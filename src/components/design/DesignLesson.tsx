@@ -12,6 +12,8 @@ import { Alert, BackHandler, Keyboard, KeyboardAvoidingView, Platform, Pressable
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { DesignLesson as Lesson, IntroCard, TwoTask, Who } from '../../data/designLessonTypes';
 import { useUserStore } from '../../store/userStore';
+import { carryKey, useCarryStore } from '../../store/carryStore';
+import { getDesignLesson } from '../../data/designLessons';
 import { isPass } from '../../utils/examResults';
 import { ART_MIN, ArtFit, ArtReport, useArtFit, useArtLayout } from './fit';
 import { useReviewStore } from '../../store/reviewStore';
@@ -78,11 +80,29 @@ export default function DesignLesson({ source }: { source: Lesson }) {
     if (lesson.exam || !done) return new Set<string>();
     return new Set(lesson.cards.filter(c => isTask(c as FlowCard) && (c as { review?: unknown }).review && Math.random() < 0.5).map(c => c.id));
   }, [lesson]);
-  const flow = useMemo(() => lessonFlow(lesson).filter(c => lesson.exam || c.type !== 'intro').map(c => {
+  // “Keçən dərsdə səhv etmişdin” (28 Nov 2026, user): tasks wrong twice in an earlier lesson open this one (max 2),
+  // in the other version. They are practice only: not part of this lesson's score, retry or schedule (src/store/carryStore.ts).
+  const carried = useMemo(() => {
+    if (lesson.exam || lesson.reviewOf) return [] as { key: string; task: FlowCard }[];
+    return useCarryStore.getState().pick(lesson.id).flatMap(item => {
+      const src0 = getDesignLesson(item.lessonId); if (!src0) return [];
+      const src = resolveLesson(src0);
+      const t = item.version === 'review' ? reviewTask(src, item.taskId) : lessonFlow(src).find(c => c.id === item.taskId);
+      if (!t || !isTask(t) || t.type === 'voice') return [];
+      return [{ key: carryKey(item.lessonId, item.taskId), task: shuffleOptions(t as FlowCard) }];
+    });
+  }, [lesson]);
+  const carriedOf = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const c of carried) { m.set(c.task.id, c.key); if (c.task.type === 'two') for (const f of c.task.fields) m.set(f.id, c.key); }
+    return m;
+  }, [carried]);
+  const carriedVerdict = useRef<Record<string, boolean>>({});
+  const flow = useMemo(() => [...carried.map(c => c.task), ...lessonFlow(lesson).filter(c => lesson.exam || c.type !== 'intro').map(c => {
     if (!isTask(c)) return c;
     const t = swapped.has(c.id) ? reviewTask(lesson, c.id) ?? c : c;
     return lesson.exam ? t : shuffleOptions(t);
-  }), [lesson, swapped]);
+  })], [lesson, swapped, carried]);
   const retry = (id: string): FlowCard | undefined => {
     if (!swapped.has(id)) return reviewTask(lesson, id);
     const main = lessonFlow(lesson).find(c => c.id === id);
@@ -366,6 +386,12 @@ export default function DesignLesson({ source }: { source: Lesson }) {
           // Practice kept out of the lesson (lesson.pool) comes in the review from tomorrow (26 Nov 2026).
           for (const t of lesson.pool ?? []) if (t.type !== 'voice') tasks.push({ taskId: t.id, difficult: false, fresh: true });
           useReviewStore.getState().registerLesson(lesson.id, tasks);
+          // Wrong on the first try and again in the retry: it opens the next lessons (shown in the other version).
+          for (const t of lessonFlow(lesson).filter(isTask)) {
+            if (t.type === 'voice') continue;
+            const ids = t.type === 'two' ? t.fields.map(f => f.id) : [t.id];
+            if (ids.some(id => all[id]?.first === 'wrong' && all[id]?.review === 'wrong')) useCarryStore.getState().add(lesson.id, t.id, swapped.has(t.id) ? 'review' : 'main');
+          }
         }
       }
       setFinish({ completed: receipt.completed });
@@ -377,6 +403,8 @@ export default function DesignLesson({ source }: { source: Lesson }) {
     // Daily review: the verdicts of the card just left are written to the schedule (a card with a wrong part counts as wrong).
     for (const [key, ok] of Object.entries(verdicts.current)) useReviewStore.getState().recordResult(key, ok);
     verdicts.current = {};
+    for (const [key, ok] of Object.entries(carriedVerdict.current)) useCarryStore.getState().answered(key, ok);
+    carriedVerdict.current = {};
     if (!reviewing && !reviewMode) useUserStore.getState().setLessonPartial(lesson.id, (index + 1) / flow.length * 100);
     if (reviewing) {
       if (reviewStep + 1 < queue.length) setReviewStep(v => v + 1);
@@ -389,7 +417,7 @@ export default function DesignLesson({ source }: { source: Lesson }) {
   };
 
   const update = (id: string, patch: Partial<TaskRecord>) => setRecords(all => { const next = { ...all, [id]: { ...all[id], ...patch } }; recordsRef.current = next; return next; });
-  const enqueue = (id: string) => { if (!reviewing && !lesson.exam && !reviewMode) setQueue(q => q.includes(id) ? q : [...q, id]); };
+  const enqueue = (id: string) => { if (!reviewing && !lesson.exam && !reviewMode && !carriedOf.has(id)) setQueue(q => q.includes(id) ? q : [...q, id]); };
   const meaningHint = Boolean(hintUsed && task?.hintAssists);
 
   const evidence = (spoken: boolean): TaskEvidence => ({
@@ -402,6 +430,12 @@ export default function DesignLesson({ source }: { source: Lesson }) {
   /** Store a confirmed verdict for one task id. */
   const store = (id: string, correct: boolean, spoken: boolean) => {
     setStreak(c => correct ? c + 1 : 0);
+    const carriedKey = !reviewing ? carriedOf.get(id) : undefined;
+    if (carriedKey) {
+      carriedVerdict.current[carriedKey] = (carriedVerdict.current[carriedKey] ?? true) && correct;
+      update(id, { first: correct ? 'correct' : 'wrong' });
+      return;
+    }
     // Qaydalar: the rule this task practises gets weaker or stronger (21 Nov 2026).
     useRulesStore.getState().recordTask(id, correct);
     if (reviewMode) {
@@ -423,6 +457,7 @@ export default function DesignLesson({ source }: { source: Lesson }) {
   };
 
   const settleUnverified = (id: string, why: Partial<TaskRecord> = {}) => {
+    if (carriedOf.has(id)) { update(id, { unverified: true, ...why }); return; }
     if (attempt) useUserStore.getState().settlePacketTask(attempt, id, 'unverified');
     if (!reviewing) update(id, { unverified: true, ...why });
   };
@@ -626,6 +661,7 @@ export default function DesignLesson({ source }: { source: Lesson }) {
     const sampleText = task.type === 'voice' && !task.repeat ? task.sample ?? (sampleShown ? task.rule.answers[0] : undefined) : undefined;
     const sampleVisible = Boolean(sampleText) && ((early && task.type === 'voice' && Boolean(task.sample)) || sampleShown);
     return <View style={[s.gap, { flex: 1 }]}>
+      {!reviewing && carriedOf.has(task.id) ? <Chip label="Keçən dərsdə səhv etmişdin" /> : null}
       {reviewing ? <View style={{ gap: 6 }}><Chip label="Təkrar" />{reviewStep === 0 ? <Text style={ds.small}>{lesson.notices.review}</Text> : null}</View> : null}
       <View style={{ gap: 4 }}>
         {/* Listening tasks: Kömək sits beside the chip, so the picture gets the room (28 Nov 2026, user: picture too small). */}

@@ -1,3 +1,4 @@
+import { useCarryStore } from '../../store/carryStore';
 import { useCallback, useEffect, useRef } from 'react';
 import { ScrollView, View, useWindowDimensions } from 'react-native';
 import { useFocusEffect } from 'expo-router';
@@ -86,6 +87,7 @@ export function HomeDashboard({ course, language, level, xp, compact = false, to
   const hydrated = useReviewStore(s => s.hydrated);
   const reviewCount = useReviewStore(s => s.dueCount());
   useEffect(() => { void useReviewStore.getState().load(); }, []);
+  useEffect(() => { void useCarryStore.getState().load(); }, []);
   useEffect(() => { if (hydrated) registerFinishedLessons(progress); }, [hydrated, progress]);
   const [first, ...rest] = sections;
   // Sticky unit header data (25 Nov 2026): title and progress of every section, shown for the one on screen.
