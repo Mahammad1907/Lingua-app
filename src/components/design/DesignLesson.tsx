@@ -244,6 +244,13 @@ export default function DesignLesson({ source }: { source: Lesson }) {
     : free.card === cardKey && contentHeight > 0 ? contentHeight - free.v
     : bottom.card === cardKey && bottom.y > 0 ? bottom.y + CONTENT_PAD : contentHeight;
   const shownHeight = (fitValue: number) => (natural - CONTENT_PAD) * fitValue + CONTENT_PAD;
+  // Visual check (28 Nov 2026, user: answers were still cut on the matching screen): the real on-screen position of the
+  // end of the task is compared with the top of the footer. If it reaches it, the card gets a lower size cap — measured,
+  // not computed, so it also catches layouts the height model gets wrong.
+  const [visualCap, setVisualCap] = useState({ card: '', v: 1, done: false, over: false });
+  const cap = visualCap.card === cardKey ? visualCap.v : 1;
+  const visualDone = visualCap.card === cardKey && visualCap.done;
+  const endRef = useRef<View>(null); const footerRef = useRef<View>(null); const startRef = useRef<View>(null);
   const ready = measured && bottom.card === cardKey;
   useEffect(() => {
     if (!ready || keyboardOpen || !viewport.h || !natural) return;
@@ -258,12 +265,28 @@ export default function DesignLesson({ source }: { source: Lesson }) {
     // 2. Teaching cards switch to compact rows, 3. then the whole card is scaled (only after the pictures are at ART_MIN).
     if (over && (full === 0 || art <= ART_MIN + 0.001)) {
       if (!dense && (current?.type === 'word' || current?.type === 'teach')) { setDense(true); return; }
-      setFit(f => Math.max(MIN_FIT, Math.min(f, (viewport.h - FIT_SAFE - CONTENT_PAD) / (natural - CONTENT_PAD))));
+      setFit(f => Math.max(MIN_FIT, Math.min(f, cap, (viewport.h - FIT_SAFE - CONTENT_PAD) / (natural - CONTENT_PAD))));
       return;
     }
     // The whole card grows back to full size when the screen has room again.
-    if (!over && fitState < 1 && viewport.h - FIT_SAFE - shownHeight(fitState) > 48) setFit(1);
-  }, [ready, natural, viewport.h, keyboardOpen, art, fitState, dense, picTick]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!over && fitState < cap && viewport.h - FIT_SAFE - shownHeight(fitState) > 48) setFit(cap);
+    if (fitState > cap) setFit(cap);
+  }, [ready, natural, viewport.h, keyboardOpen, art, fitState, dense, picTick, cap]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!ready || keyboardOpen || sheetUp || !viewport.h) return;
+    const id = setTimeout(() => {
+      const end = endRef.current, foot = footerRef.current, start = startRef.current;
+      if (!end || !foot || !start) { setVisualCap(v => v.card === cardKey && v.done ? v : { card: cardKey, v: v.card === cardKey ? v.v : 1, done: true, over: false }); return; }
+      start.measureInWindow((_sx, sy) => end.measureInWindow((_ex, ey) => foot.measureInWindow((_fx, fy) => {
+        const room = fy - FIT_SAFE / 2 - sy, used = ey - sy;
+        if (used > 0 && used > room && fitState > MIN_FIT) {
+          const next = Math.max(MIN_FIT, Math.floor(fitState * (room / used) * 100) / 100);
+          setVisualCap({ card: cardKey, v: next, done: false, over: false });
+        } else { const over = used > 0 && used > room; setVisualCap(v => v.card === cardKey && v.done && v.over === over ? v : { card: cardKey, v: v.card === cardKey ? v.v : 1, done: true, over }); }
+      })));
+    }, 40);
+    return () => clearTimeout(id);
+  }, [ready, keyboardOpen, viewport.h, fitState, art, cardKey, dense]); // eslint-disable-line react-hooks/exhaustive-deps
   const fit = keyboardOpen ? 1 : fitState;
   // No jump between cards (27 Nov 2026, user: the screen shook on every step): a new card stays invisible while it
   // is measured and shrunk to fit, then fades in once, already at its final size.
@@ -272,12 +295,13 @@ export default function DesignLesson({ source }: { source: Lesson }) {
   useEffect(() => { setSettled(false); shown.value = 0; const id = setTimeout(() => setSettled(true), 400); return () => clearTimeout(id); }, [cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (settled || !ready || !viewport.h || !natural) return;
-    const fits = keyboardOpen || shownHeight(fitState) <= viewport.h - FIT_SAFE || (fitState <= MIN_FIT && art <= ART_MIN);
+    const fits = keyboardOpen || (visualDone && fitState <= cap && shownHeight(fitState) <= viewport.h - FIT_SAFE) || (fitState <= MIN_FIT && art <= ART_MIN);
     if (fits) { const id = setTimeout(() => setSettled(true), 30); return () => clearTimeout(id); }
-  }, [settled, ready, natural, viewport.h, keyboardOpen, art, fitState, dense, picTick]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [settled, ready, natural, viewport.h, keyboardOpen, art, fitState, dense, picTick, visualDone, cap]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (settled) shown.value = withTiming(1, { duration: 160 }); }, [settled]); // eslint-disable-line react-hooks/exhaustive-deps
   const fadeStyle = useAnimatedStyle(() => ({ opacity: shown.value }));
-  const stillOverflows = keyboardOpen || (viewport.h > 0 && shownHeight(fit) > viewport.h + 1 && fit <= MIN_FIT && art <= ART_MIN);
+  // Still too tall at the smallest size: scrolling is allowed, so nothing is ever out of reach.
+  const stillOverflows = keyboardOpen || (visualCap.card === cardKey && visualCap.over) || (viewport.h > 0 && shownHeight(fit) > viewport.h + 1 && fit <= MIN_FIT && art <= ART_MIN);
   // The scaled card keeps the full width: it is laid out wider by 1/fit and centred, so it does not look narrow.
   const growable = (current?.type === 'word' || current?.type === 'teach') && !keyboardOpen && fitState === 1 && !dense && !showResult;
   const onNatural = (h: number) => {
@@ -768,7 +792,7 @@ export default function DesignLesson({ source }: { source: Lesson }) {
       {task.type === 'voice' && (!result || voiceRetry) ? <View style={s.micArea}>
         <HoldToTalk onFinal={onSpoken} onRecording={onRecording} onBusyChange={setVoiceBusy} suspended={helpOpen || explainOpen || reportOpen || menuOpen || Boolean(ruleOpen)} />
       </View> : null}
-      <View style={{ height: 0 }} onLayout={e => onWork('end', e.nativeEvent.layout.y)} />
+      <View ref={endRef} collapsable={false} style={{ height: 0 }} onLayout={e => onWork('end', e.nativeEvent.layout.y)} />
       </View>
     </View>;
   }
@@ -852,6 +876,7 @@ export default function DesignLesson({ source }: { source: Lesson }) {
       <ArtFit.Provider value={keyboardOpen ? 1 : art}><ArtReport.Provider value={reportArt}><LessonCaption.Provider value={lessonLabel(lesson)}>
       {/* Each new card fades in once it has its final size (no visible shrinking steps). */}
       <Animated.View key={cardKey} style={[{ flexGrow: 1 }, fadeStyle]}>
+        <View ref={startRef} collapsable={false} style={{ height: 0 }} />
         {learning ? <View style={{ marginTop: centerPad }} onLayout={e => onNatural(e.nativeEvent.layout.height)}>{body}</View> : body}
         <View pointerEvents="none" style={{ height: 0 }} onLayout={e => { const y = e.nativeEvent.layout.y; setBottom(b => b.card === cardKey && Math.abs(b.y - y) < 1 ? b : { card: cardKey, y }); }} />
       </Animated.View>
@@ -860,7 +885,7 @@ export default function DesignLesson({ source }: { source: Lesson }) {
     </ScrollView>
     {/* The result sheet dims the lesson behind it (taps still reach the ▶ beside sent bubbles). */}
     {sheetUp && !collapsed ? <Animated.View pointerEvents="none" entering={DimIn} style={s.dim} /> : null}
-    <View style={sheetUp ? null : [s.footer, { paddingBottom: Math.max(14, insets.bottom + 6) }]}>{footer}</View>
+    <View ref={footerRef} collapsable={false} style={sheetUp ? null : [s.footer, { paddingBottom: Math.max(14, insets.bottom + 6) }]}>{footer}</View>
 
     {help}
     {glossSheet}
