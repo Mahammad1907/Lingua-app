@@ -118,7 +118,9 @@ export function ChatThread({ partner, from, lines, mine, placeholder, mark, chip
   /** The partner's reaction, shown only after a correct check (Dərs 1: emoji only; later: taught words). */ reply?: string;
 }) {
   const now = new Date(), clock = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-  const showMine = Boolean(mine || chips);
+  // A typed message appears only once it is sent with ↑ (like a real chat — user, 28 Nov 2026: typing showed a bubble
+  // already, so ↑ seemed to do nothing). Chip answers are built in place.
+  const showMine = Boolean(chips || (mine && (posted || sent)));
   return <View style={[s.thread, shadow]}>
     <View style={s.threadHead}>
       <Avatar who={from} size={44} />

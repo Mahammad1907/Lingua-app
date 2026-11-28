@@ -702,7 +702,7 @@ export default function DesignLesson({ source }: { source: Lesson }) {
       {task.type === 'write' && letters ? <LetterBoard letters={letters} picked={picked} length={task.rule.answers[0]?.length ?? 4} disabled={locked.current}
         mark={single ? markOf(single.status) : undefined} onPick={i => pickLetters([...picked, i])} onRemove={i => pickLetters(picked.filter(x => x !== i))} /> : null}
       {task.type === 'write' && !task.tiles && !task.keypad && !letters ? <Field onSubmit={() => { if (text.trim() && !(listeningTask && !heard && !textShown && !technical)) check(); }} value={text} onChange={v => { setText(v); setChatPosted(false); if (result?.kind === 'unverified') setResult(null); }}
-        onSend={chat ? () => { if (text.trim()) setChatPosted(true); } : undefined} placeholder={listeningTask && !task.tiles ? 'Sözü bura yaz...' : task.placeholder} editable={!locked.current} state={fieldState(single?.status)} /> : null}
+        onSend={chat ? () => { if (!text.trim() || locked.current) return; setChatPosted(true); Keyboard.dismiss(); setTimeout(() => { if (!locked.current) check(); }, 650); } : undefined} placeholder={listeningTask && !task.tiles ? 'Sözü bura yaz...' : task.placeholder} editable={!locked.current} state={fieldState(single?.status)} /> : null}
       {task.type === 'two' && task.thread ? (() => {
         // “İki mesajı özün yaz” as a chat timeline (25 Nov 2026).
         const th = task.thread, fields = task.fields, at = Math.min(twoEdit, fields.length);
