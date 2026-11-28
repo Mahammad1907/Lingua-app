@@ -53,6 +53,9 @@ const MIN_FIT = 0.78;
 const SPEED_FACTOR: Record<number, number> = { 1: 1, .75: .7, .5: .47, 1.25: 1.24 };
 /** Vertical padding of the scroll content (s.content: 6 top + 16 bottom), which is not scaled. */
 const CONTENT_PAD = 22;
+// Safety room at the bottom (28 Nov 2026, user: answer chips were cut under the button). Measurements of centred work
+// areas can be off by ~12 px, so a card counts as fitting only with this much room left; otherwise it is shrunk.
+const FIT_SAFE = 24;
 
 export default function DesignLesson({ source }: { source: Lesson }) {
   const lesson = useMemo(() => resolveLesson(source), [source]);
@@ -201,18 +204,18 @@ export default function DesignLesson({ source }: { source: Lesson }) {
     const full = pics.current.card === cardKey ? Object.values(pics.current.h).reduce((a, b) => a + b, 0) : 0;
     if (full > 0) {
       const rest = shownHeight(fitState) - full * art * fitState; // everything except the pictures, as shown
-      const target = Math.max(ART_MIN, Math.min(1, Math.floor(((viewport.h - 1 - rest) / (full * fitState)) * 100) / 100));
+      const target = Math.max(ART_MIN, Math.min(1, Math.floor(((viewport.h - FIT_SAFE - rest) / (full * fitState)) * 100) / 100));
       if (Math.abs(target - art) >= 0.02 || (target === 1 && art < 1) || (target === ART_MIN && art > ART_MIN)) { setArt(target); return; }
-    } else if (art < 1 && shownHeight(fitState) <= viewport.h - 48) { setArt(1); return; }
-    const over = shownHeight(fitState) > viewport.h + 1;
+    } else if (art < 1 && shownHeight(fitState) <= viewport.h - FIT_SAFE - 48) { setArt(1); return; }
+    const over = shownHeight(fitState) > viewport.h - FIT_SAFE;
     // 2. Teaching cards switch to compact rows, 3. then the whole card is scaled (only after the pictures are at ART_MIN).
     if (over && (full === 0 || art <= ART_MIN + 0.001)) {
       if (!dense && (current?.type === 'word' || current?.type === 'teach')) { setDense(true); return; }
-      setFit(f => Math.max(MIN_FIT, Math.min(f, (viewport.h - CONTENT_PAD) / (natural - CONTENT_PAD))));
+      setFit(f => Math.max(MIN_FIT, Math.min(f, (viewport.h - FIT_SAFE - CONTENT_PAD) / (natural - CONTENT_PAD))));
       return;
     }
     // The whole card grows back to full size when the screen has room again.
-    if (!over && fitState < 1 && viewport.h - shownHeight(fitState) > 48) setFit(1);
+    if (!over && fitState < 1 && viewport.h - FIT_SAFE - shownHeight(fitState) > 48) setFit(1);
   }, [ready, natural, viewport.h, keyboardOpen, art, fitState, dense, picTick]); // eslint-disable-line react-hooks/exhaustive-deps
   const fit = keyboardOpen ? 1 : fitState;
   // No jump between cards (27 Nov 2026, user: the screen shook on every step): a new card stays invisible while it
@@ -222,7 +225,7 @@ export default function DesignLesson({ source }: { source: Lesson }) {
   useEffect(() => { setSettled(false); shown.value = 0; const id = setTimeout(() => setSettled(true), 400); return () => clearTimeout(id); }, [cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (settled || !ready || !viewport.h || !natural) return;
-    const fits = keyboardOpen || shownHeight(fitState) <= viewport.h + 1 || (fitState <= MIN_FIT && art <= ART_MIN);
+    const fits = keyboardOpen || shownHeight(fitState) <= viewport.h - FIT_SAFE || (fitState <= MIN_FIT && art <= ART_MIN);
     if (fits) { const id = setTimeout(() => setSettled(true), 30); return () => clearTimeout(id); }
   }, [settled, ready, natural, viewport.h, keyboardOpen, art, fitState, dense, picTick]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (settled) shown.value = withTiming(1, { duration: 160 }); }, [settled]); // eslint-disable-line react-hooks/exhaustive-deps
