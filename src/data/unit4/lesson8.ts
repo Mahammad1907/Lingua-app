@@ -196,6 +196,7 @@ export const lesson8: DesignLesson = {
     {
       type: 'two', id: 'u4d8_c13', number: 13, title: 'İki mesaj yaz', why: 'Atanın adını və peşəsini yazdın.', hint: 'Atan kişidir — adını Dərs 3-dəki, peşəsini Dərs 7-dəki kimi yaz.',
       prompt: 'Atanın adı Anardır, həkimdir.\nİki mesaj yaz:\n1. Adı.\n2. Peşəsi.',
+      thread: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: '👋' }], pills: ['Bu gün · 19:50', '19:51'], replies: ['😊', '👍'] },
       fields: [
         { id: 'u4d8_c13a', label: 'Birinci mesaj', placeholder: 'Adı', rule: exact('His name is Anar.'), purpose: 'adını demək', empty: 'Birinci mesajı da yaz.' },
         { id: 'u4d8_c13b', label: 'İkinci mesaj', placeholder: 'Peşəsi', rule: exact("He's a doctor.", 'He is a doctor.'), purpose: 'peşəsini demək', empty: 'İkinci mesajı da yaz.' },

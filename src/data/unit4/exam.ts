@@ -104,6 +104,7 @@ export const exam: DesignLesson = {
     {
       type: 'two', id: 'u4x_c11', number: 11, title: 'İki mesaj yaz', why: 'Bacının adını və peşəsini yazdın.',
       prompt: 'Bacının adı Laladır, tələbədir.\nİki mesaj yaz:\n1. Adı.\n2. Peşəsi.',
+      thread: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: '👋' }], pills: ['Bu gün · 16:40', '16:41'], replies: ['😊', '👍'] },
       fields: [
         { id: 'u4x_c11a', label: 'Birinci mesaj', placeholder: 'Adı', rule: exact('Her name is Lala.'), purpose: 'adını demək', empty: 'Birinci mesajı da yaz.' },
         { id: 'u4x_c11b', label: 'İkinci mesaj', placeholder: 'Peşəsi', rule: exact("She's a student.", 'She is a student.'), purpose: 'peşəsini demək', empty: 'İkinci mesajı da yaz.' },

@@ -231,6 +231,7 @@ export const lesson7_2: DesignLesson = {
     {
       type: 'two', id: 'u4d7_c14', number: 14, title: 'İki mesaj yaz', why: 'İki peşəni düzgün a və an ilə yazdın.', hint: 'Hər mesajda əvvəl kimdən danışdığını, sonra peşəsini söz kartındakı kimi yaz.',
       prompt: 'Kişi müəllimdir, qadın mühəndisdir.\nİki mesaj yaz:\n1. Kişinin peşəsi.\n2. Qadının peşəsi.',
+      thread: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: '👋' }], pills: ['Bu gün · 17:15', '17:16'], replies: ['😊', '👍'] },
       fields: [
         { id: 'u4d7_c14a', label: 'Birinci mesaj', placeholder: 'Kişinin peşəsi', rule: exact("He's a teacher.", 'He is a teacher.'), purpose: 'kişinin peşəsini demək', empty: 'Birinci mesajı da yaz.' },
         { id: 'u4d7_c14b', label: 'İkinci mesaj', placeholder: 'Qadının peşəsi', rule: exact("She's an engineer.", 'She is an engineer.'), purpose: 'qadının peşəsini demək', empty: 'İkinci mesajı da yaz.' },

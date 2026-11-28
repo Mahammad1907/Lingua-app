@@ -228,6 +228,7 @@ export const lesson5_2: DesignLesson = {
     {
       type: 'two', id: 'u4d5_c12', number: 12, title: 'İki mesaj yaz', why: 'Ailəni dedin və {f:dat} sual verdin.', hint: 'Birinci mesajda “var/yoxdur” sözlərini, ikincidə bu dərsin sual quruluşunu xatırla.',
       prompt: '{F} yazdı: “I have a brother and a sister.”\nİki mesaj yaz:\n1. Bacın var, yoxsa yox (uydura bilərsən).\n2. Soruş: oğlu varmı?',
+      thread: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'I have a brother and a sister.' }], pills: ['Bu gün · 20:02', '20:03'], replies: ['😊', '👍'] },
       fields: [
         { id: 'u4d5_c12a', label: 'Birinci mesaj', placeholder: 'Bacın var, yoxsa yox?', rule: own(MY_FAMILY, 'I have a sister.', "I don't have a sister."), purpose: 'bacın olub-olmadığını demək', empty: 'Birinci mesajı da yaz.' },
         { id: 'u4d5_c12b', label: 'İkinci mesaj', placeholder: 'Oğlu varmı — soruş', rule: said(askHave('son'), 'Do you have a son?'), purpose: 'oğlu olub-olmadığını soruşmaq', empty: 'İkinci mesajı da yaz.' },
@@ -239,6 +240,7 @@ export const lesson5_2: DesignLesson = {
       review: {
         title: 'İki mesaj yaz', why: 'Ailəni dedin və sual verdin.', hint: 'Yeni yoldaşa da əvvəl “var/yoxdur” ilə, sonra bu dərsin sual quruluşu ilə yaz.',
         prompt: 'Yeni yoldaş yazdı: “I have a son.”\nİki mesaj yaz:\n1. Qardaşın var, yoxsa yox (uydura bilərsən).\n2. Soruş: qızı varmı?',
+        thread: { partner: 'Yeni yoldaş', from: 'other', lines: [{ from: 'other', text: 'I have a son.' }], pills: ['Bu gün · 18:30', '18:31'], replies: ['😊', '👍'] },
         fields: [
           { id: 'u4d5_c12a', label: 'Birinci mesaj', placeholder: 'Qardaşın var, yoxsa yox?', rule: own(MY_FAMILY, 'I have a brother.', "I don't have a brother."), purpose: 'qardaşın olub-olmadığını demək', empty: 'Birinci mesajı da yaz.' },
           { id: 'u4d5_c12b', label: 'İkinci mesaj', placeholder: 'Qızı varmı — soruş', rule: said(askHave('daughter'), 'Do you have a daughter?'), purpose: 'qızı olub-olmadığını soruşmaq', empty: 'İkinci mesajı da yaz.' },

@@ -231,6 +231,7 @@ export const lesson6_2: DesignLesson = {
     {
       type: 'two', id: 'u3d6_c13', number: 13, title: 'İki mesaj yaz', why: 'Haradan olduğunu və harada yaşadığını soruşdun.', hint: 'Birinci mesajda haradan, ikincidə harada yaşadığını soruş.',
       prompt: 'Yeni tanış yazdı: “Hi!”\nİki mesaj yaz:\n1. Haradan olduğunu soruş.\n2. Harada yaşadığını soruş.',
+      thread: { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: 'Hi!' }], pills: ['Bu gün · 20:15', '20:16'], replies: ['😊', '👍'] },
       fields: [
         { id: 'u3d6_c13a', label: 'Birinci mesaj', placeholder: 'Haradan olduğunu soruş', rule: whereFrom, purpose: 'haradan olduğunu soruşmaq', empty: 'Birinci mesajı da yaz.' },
         { id: 'u3d6_c13b', label: 'İkinci mesaj', placeholder: 'Harada yaşadığını soruş', rule: whereLive, purpose: 'harada yaşadığını soruşmaq', empty: 'İkinci mesajı da yaz.' },

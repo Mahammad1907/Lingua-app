@@ -200,6 +200,7 @@ export const lesson2Part2: DesignLesson = {
     {
       type: 'two', id: 'u2d2_c13', number: 13, title: 'İki mesaj yaz', why: 'Nömrəni soruşdun və yazdığını yoxladın.', hint: 'Birinci mesajda sual ver, ikincidə yazdığını yoxla.',
       prompt: 'Kursun yeni üzvünə yazırsan.\nİki mesaj yaz:\n1. Nömrəsini soruş.\n2. Düz yazdığını soruş.',
+      thread: { partner: 'Kurs yoldaşı', from: 'B', lines: [{ from: 'B', text: 'Hi! 👋' }], pills: ['Bu gün · 18:40', '18:41'], replies: ['050 321 45 67', '👍'] },
       fields: [
         { id: 'u2d2_c13a', label: 'Birinci mesaj', placeholder: 'Nömrəsini soruş', rule: askPhone, purpose: 'nömrəsini soruşmaq', empty: 'Birinci mesajı da yaz.' },
         { id: 'u2d2_c13b', label: 'İkinci mesaj', placeholder: 'Düz olduğunu soruş', rule: check, purpose: 'düz olduğunu soruşmaq', empty: 'İkinci mesajı da yaz.' },
@@ -211,6 +212,7 @@ export const lesson2Part2: DesignLesson = {
       review: {
         title: 'İki mesaj yaz', why: 'Nömrəni soruşdun və yazdığını yoxladın.', hint: 'Birinci mesajda sual ver, ikincidə yazdığını yoxla.',
         prompt: 'İdman zalının yeni üzvünə yazırsan.\nİki mesaj yaz:\n1. Nömrəsini soruş.\n2. Düz yazdığını soruş.',
+        thread: { partner: 'Zalın yeni üzvü', from: 'G', lines: [{ from: 'G', text: 'Hi! 👋' }], pills: ['Bu gün · 19:05', '19:06'], replies: ['055 742 18 90', '👍'] },
         fields: [
           { id: 'u2d2_c13a', label: 'Birinci mesaj', placeholder: 'Nömrəsini soruş', rule: askPhone, purpose: 'nömrəsini soruşmaq', empty: 'Birinci mesajı da yaz.' },
           { id: 'u2d2_c13b', label: 'İkinci mesaj', placeholder: 'Düz olduğunu soruş', rule: check, purpose: 'düz olduğunu soruşmaq', empty: 'İkinci mesajı da yaz.' },
