@@ -56,3 +56,4 @@ The most important rules (details in `docs/BIRTALK.md`):
 8. A shared element changed on one screen changes on every screen (`KindChip`, `Header`, `ChoiceOption`, `Field`, `Capsule`, …). New screen types: mockup first.
 9. Lesson screens do not scroll (same on iPhone and Android): pictures shrink first, then the card scales.
 10. Run `node scripts/check-all.cjs` after every change, and never commit unless it is fully green. Never weaken `check-taught` or `check-parts` — fix the content instead. GitHub runs it on every push (`.github/workflows/check.yml`).
+11. **Repeat pool (always remember):** from Bölmə 5 on, every new lesson gets a `pool` of 3–4 extra tasks (same skill, other situation) so a repeated lesson is not the same questions; Bölmə 1–4 get theirs afterwards (`docs/BIRTALK.md` §2).

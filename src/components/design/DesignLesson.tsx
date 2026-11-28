@@ -57,10 +57,37 @@ const CONTENT_PAD = 22;
 // areas can be off by ~12 px, so a card counts as fitting only with this much room left; otherwise it is shrunk.
 const FIT_SAFE = 24;
 
+/** Choice tasks get their options in a new order (picture spots and maps keep theirs — they are placed). */
+function shuffleOptions<T extends FlowCard>(t: T): T {
+  const c = t as unknown as { type: string; options?: string[]; spots?: unknown; map?: unknown };
+  if (c.type !== 'choice' || !c.options || c.options.length < 2 || c.spots || c.map) return t;
+  const o = [...c.options];
+  for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+  return { ...t, options: o };
+}
+
 export default function DesignLesson({ source }: { source: Lesson }) {
   const lesson = useMemo(() => resolveLesson(source), [source]);
   // The opening “Bu dərsdə” screen is not shown in lessons (user, 20 Nov 2026); exams keep theirs (rules, 70 %).
-  const flow = useMemo(() => lessonFlow(lesson).filter(c => lesson.exam || c.type !== 'intro'), [lesson]);
+  // A repeated lesson is not the same lesson again (28 Nov 2026, user): once it was completed, about half of the tasks
+  // come in their second version (`review`: other situation, other answer), and on every attempt the answer options
+  // of plain choice tasks are shuffled. The first attempt keeps the written order. Exams are never changed.
+  // A swapped task's mistake comes back in its main version (see `retry`).
+  const swapped = useMemo(() => {
+    const done = useUserStore.getState().completedLessons.includes(lesson.id);
+    if (lesson.exam || !done) return new Set<string>();
+    return new Set(lesson.cards.filter(c => isTask(c as FlowCard) && (c as { review?: unknown }).review && Math.random() < 0.5).map(c => c.id));
+  }, [lesson]);
+  const flow = useMemo(() => lessonFlow(lesson).filter(c => lesson.exam || c.type !== 'intro').map(c => {
+    if (!isTask(c)) return c;
+    const t = swapped.has(c.id) ? reviewTask(lesson, c.id) ?? c : c;
+    return lesson.exam ? t : shuffleOptions(t);
+  }), [lesson, swapped]);
+  const retry = (id: string): FlowCard | undefined => {
+    if (!swapped.has(id)) return reviewTask(lesson, id);
+    const main = lessonFlow(lesson).find(c => c.id === id);
+    return main && isTask(main) ? shuffleOptions(main) : main;
+  };
   const router = useRouter(); const insets = useSafeAreaInsets(); const { height } = useWindowDimensions();
 
   const [attempt, setAttempt] = useState('');
@@ -135,7 +162,7 @@ export default function DesignLesson({ source }: { source: Lesson }) {
   const verdicts = useRef<Record<string, boolean>>({});
   const recordsRef = useRef<Record<string, TaskRecord>>({}); // for the schedule entry written when the lesson finishes
   const reviewIds = reviewing ? queue : [];
-  const current: FlowCard | undefined = showResult ? undefined : reviewing ? reviewTask(lesson, reviewIds[reviewStep]) : flow[index];
+  const current: FlowCard | undefined = showResult ? undefined : reviewing ? retry(reviewIds[reviewStep]) : flow[index];
   // “Söhbəti sırala” alternates with its word version “Söhbəti tamamla” across the course (user, 25 Nov 2026).
   const gapIds = useMemo(() => new Set(flow.filter(c => c.type === 'match' && c.mode === 'order').map(c => c.id)
     .filter((_, k) => (lesson.order + k) % 2 === 1)), [flow, lesson.order]);

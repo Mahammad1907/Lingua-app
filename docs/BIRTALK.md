@@ -41,6 +41,11 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 
 ## 2. Dərs məzmunu
 
+> **⚠ HƏMİŞƏ YADDA SAXLA — TƏKRAR HOVUZU (`pool`)** (28 Nov 2026, istifadəçi): dərs təkrar keçiləndə eyni suallar gəlməməlidir.
+> - **Bölmə 5-dən başlayaraq hər yeni dərsə `pool` yazılır** — 3–4 əlavə tapşırıq (eyni bacarıq, başqa vəziyyət), dərsin özü ilə birlikdə.
+> - **Sonra Bölmə 1–4-ə də `pool` yazılacaq** (geriyə dönüb, ayrıca iş kimi — §9).
+> - İndi işləyən: dərs bir dəfə bitəndən sonra təkrar keçiddə tapşırıqların təxminən yarısı ikinci versiyada (`review`) gəlir; seçim variantlarının sırası hər dəfə qarışır (şəkil nöqtələri və xəritə istisna); imtahan dəyişmir (`DesignLesson.tsx` → `swapped`, `shuffleOptions`).
+
 1. **Öyrədilmədən soruşma (ən vacib).** Heç bir tapşırıq (seçim, səs, nümunə, qəbul siyahısı, izah, ipucu) əvvəl öyrədilməmiş ingilis sözünü göstərmir. Qeyddə keçən söz öyrədilmiş sayılmır. İfadə öz kartından əvvəl heç yerdə görünmür. (`check-taught`)
 2. **Bir kartda bir ifadə**; yalnız eyni mənalı qısa cütlər birlikdə (Hello/Hi, Goodbye/Bye, Thank you/Thanks).
 3. **Yeni söz kartında söz-söz izah** — həmişə: ifadədəki hər yeni söz ayrıca izah olunur; yeni sözlər rənglə, bilinənlər adi rəngdə; çətin səs (th, w) üçün qısa qeyd.
@@ -190,6 +195,7 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 | 27 Noy | **Qadağa:** “Kim nə dedi?” tapşırığında bir personaj iki sətirdə danışmır (76 tapşırıq düzəldi: G · B · F · başqası); `check-written-quotes` tutur. Danışıq kartında səs dalğası (equalizer) silindi — yalnız ▶; `Waveform` komponenti koddan çıxdı. |
 | 27 Noy | Şəkil səbəbsiz kiçilmirdi: yeni kart əvvəlki kartın hündürlüyü ilə ölçülürdü. İndi yerləşdirmə yeni kartın öz ölçüsünü gözləyir; boş yer qalanda şəkil və miqyas geri böyüyür. |
 | 27 Noy | **Bölmə 1 köhnə vəziyyətə qayıtdı** (istifadəçi: çox asan olur, çətinləşəndən sonra bölərik): 8 dərs bütövdür, 12 ekrandan uzun olması problem deyil; bölmə zamanı əlavə edilmiş 24 tapşırıq və 7 “2-ci hissə” girişi silindi. Qalan yaxşı düzəlişlər (şəkillər, Kənan, I'm kartı, çat, F personajı, təkrarların silinməsi) saxlanıldı. `check-lesson-length` Bölmə 1-i yoxlamır. Bölmə 2–4 bölünmüş qalır. |
+| 28 Noy | **Təkrar keçid fərqlidir:** bitmiş dərs yenidən açılanda tapşırıqların ~yarısı `review` versiyasında gəlir (səhvi isə əsas versiyada qayıdır), seçim variantları hər dəfə qarışır. Qərar: Bölmə 5-dən hər dərsə `pool` yazılır, sonra Bölmə 1–4-ə (§2 xəbərdarlığı). |
 | 28 Noy | Cavab düymələri “Yoxla”nın altında yarımçıq kəsilirdi: ortalanmış iş sahəsinin ölçüsü ~12 px səhv ola bilir. İndi kart yalnız altda **24 px ehtiyat yer** qalanda “sığır” sayılır (`FIT_SAFE`), yoxsa şəkil/kart kiçilir — kənara dəyən heç bir ekran qalmır. |
 | 28 Noy | 10 mesaj tapşırığı (Bölmə 1, 2, 3, 4) adi sahələrlə çıxırdı, çünki `thread` könüllü idi və heç bir yoxlama tutmurdu. Hamısı söhbət tipinə keçdi; yeni `check-message-chat` belə tapşırıqda çat olmasa qırmızı çıxır. |
 | 28 Noy | Ekran düzəlişləri (istifadəçi, telefonda): **vəziyyət mətni** hər tapşırıqda ağ kartda, bənövşəyi çərçivə + ikon, son sətir qalın (`SituationCard`, 25 Noy “çərçivəsiz sətir” qərarını əvəzləyir); **səs kartı bir sətir** (avatar · kim · sürət · ▶, altında Glow Line); dinləmə tapşırığında **Kömək çipin yanında**; Yeni söz kartında şəkil **sol yuxarı küncdə**, ifadə ortada; ipucu **sarı** zolaqda; öyrənmə kartları ekranın **ortasına** düşür; səhv paneli aşağı çəkilir, “Cavaba bax” ilə açılır; sürət hər ekranda 1x; `heard` sahəsi üz-üzə danışanı göstərir. |
@@ -227,6 +233,7 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 1. Personaj adları (maskot, qız, oğlan, xarici dost) və tətbiqin yekun adı.
 2. 4 istifadə olunmayan şəkil (`d1/greet-entrance`, `d1/farewell-door`, `u3/club`, `u3/passport`) — silinsin, yoxsa harasa qoyulsun.
 3. Köhnə yoxlamalar `check-chapter-journey`, `check-lesson-voice` — silinsin?
+5. **Bölmə 1–4 üçün `pool` tapşırıqları** (hər dərsə 3–4) — Bölmə 5-dən sonra (§2-dəki xəbərdarlıq).
 4. A1 planı Bölmə 5–10 (`docs/A1_PLANI.md`; Bölmə 5 “Əşyalar və rənglər”, yeni ekran ideyası “Rəng/qiymət dükanı”).
 5. `expo-asset` paketi (`npx expo install expo-asset`) — icazə; sonra yeni Android APK.
 
