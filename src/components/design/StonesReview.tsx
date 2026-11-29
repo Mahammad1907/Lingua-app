@@ -28,7 +28,7 @@ export default function StonesReview({ pairs, goal, onSpeak, onDone }: {
   const [zone, setZone] = useState({ w: 0, h: 0 });
   const [step, setStep] = useState(0);                       // active row
   const [wrong, setWrong] = useState<Record<string, boolean>>({}); // `${row}:${side}`
-  const [burst, setBurst] = useState<{ x: number; y: number; k: number } | null>(null);
+  const [burst, setBurst] = useState<{ x: number; y: number; k: number; bad?: boolean } | null>(null);
   const [done, setDone] = useState(false);
   const missed = useRef(new Set<string>());
 
@@ -46,19 +46,24 @@ export default function StonesReview({ pairs, goal, onSpeak, onDone }: {
   const slide = useAnimatedStyle(() => ({ transform: [{ translateY: shift.value }] }));
 
   // Glowing orb: jumps along an arc from the last stone to the new one.
-  const from = useSharedValue({ x: 0, y: 0 }); const to = useSharedValue({ x: 0, y: 0 }); const t = useSharedValue(1);
+  const from = useSharedValue({ x: 0, y: 0 }); const to = useSharedValue({ x: 0, y: 0 }); const t = useSharedValue(1); const land = useSharedValue(1);
   useEffect(() => { if (zone.w) { const p = { x: zone.w / 2, y: cy(-1) }; from.value = p; to.value = p; } }, [zone.w]); // eslint-disable-line react-hooks/exhaustive-deps
   const orb = useAnimatedStyle(() => {
     const x = from.value.x + (to.value.x - from.value.x) * t.value;
-    const y = from.value.y + (to.value.y - from.value.y) * t.value - Math.sin(Math.PI * t.value) * 34;
-    return { transform: [{ translateX: x - 17 }, { translateY: y - 17 }] };
+    const arc = Math.sin(Math.PI * t.value);
+    const y = from.value.y + (to.value.y - from.value.y) * t.value - arc * 20;
+    return { transform: [{ translateX: x - 17 }, { translateY: y - 17 }, { scale: (1 + .25 * arc) * land.value }] };
   });
   const glow = useSharedValue(1);
   useEffect(() => { glow.value = withRepeat(withSequence(withTiming(1.35, { duration: 900 }), withTiming(1, { duration: 900 })), -1); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const glowStyle = useAnimatedStyle(() => ({ transform: [{ scale: glow.value }], opacity: 1.6 - glow.value }));
   const jump = (x: number, y: number) => {
     const cur = { x: from.value.x + (to.value.x - from.value.x) * t.value, y: from.value.y + (to.value.y - from.value.y) * t.value };
-    from.value = cur; to.value = { x, y }; t.value = 0; t.value = withTiming(1, { duration: 520, easing: Easing.out(Easing.quad) });
+    from.value = cur; to.value = { x, y }; t.value = 0;
+    // Arc hop (320 ms), then a soft landing on the stone.
+    t.value = withTiming(1, { duration: 320, easing: Easing.inOut(Easing.quad) }, done => {
+      if (done) land.value = withSequence(withTiming(.94, { duration: 70 }), withTiming(1, { duration: 120 }));
+    });
   };
 
   // Path: done part solid (purple → green as it grows), the newest segment drawn in; the centre guide dashed.
@@ -90,7 +95,7 @@ export default function StonesReview({ pairs, goal, onSpeak, onDone }: {
       onSpeak(p.en);
       const x = cx(row, side), y = cy(row);
       setBurst({ x, y, k: Date.now() }); jump(x, y);
-      draw.value = 0; draw.value = withTiming(1, { duration: 520 });
+      draw.value = 0; draw.value = withTiming(1, { duration: 320 });
       if (row === n - 1) {
         setDone(true);
         setTimeout(() => { jump(zone.w / 2, cy(n)); goalDraw.value = withTiming(1, { duration: 520 }); }, 420);
@@ -100,6 +105,7 @@ export default function StonesReview({ pairs, goal, onSpeak, onDone }: {
     } else {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
       missed.current.add(p.key);
+      setBurst({ x: cx(row, side), y: cy(row), k: Date.now(), bad: true });
       setWrong(w => ({ ...w, [`${row}:${side}`]: true }));
     }
   };
@@ -122,6 +128,10 @@ export default function StonesReview({ pairs, goal, onSpeak, onDone }: {
           {pairs.map((_, r) => r > step + 0 && !done ? <Path key={`w${r}`} d={`M ${r % 2 ? zone.w * .45 : 4} ${cy(r) + (r % 2 ? 14 : -6)} C ${zone.w * .3} ${cy(r) - 18}, ${zone.w * .6} ${cy(r) + 22}, ${r % 2 ? zone.w - 4 : zone.w * .58} ${cy(r) + (r % 2 ? -10 : 4)}`}
             stroke={r % 2 ? '#DCD6F5' : '#D6E8F5'} strokeWidth={3} fill="none" strokeLinecap="round" opacity={.8} /> : null)}
           <Path d={`M ${zone.w / 2} ${cy(n)} L ${zone.w / 2} ${cy(-1)}`} stroke="#CFC6F3" strokeWidth={2} strokeDasharray="6 7" />
+          {/* the path behind is lit: a wide soft glow under the line */}
+          {oldPath ? <Path d={oldPath} stroke={GREEN} strokeWidth={14} strokeLinecap="round" fill="none" opacity={.16} /> : null}
+          {lastRow >= 0 && !done ? <APath d={seg(lastRow - 1, lastRow)} stroke={GREEN} strokeWidth={14} strokeLinecap="round" fill="none" opacity={.16} strokeDasharray="400" animatedProps={drawProps} /> : null}
+          {done ? <Path d={seg(n - 2, n - 1)} stroke={GREEN} strokeWidth={14} strokeLinecap="round" fill="none" opacity={.16} /> : null}
           {oldPath ? <Path d={oldPath} stroke={GREEN} strokeWidth={4} strokeLinecap="round" fill="none" opacity={.85} /> : null}
           {lastRow >= 0 && !done ? <APath d={seg(lastRow - 1, lastRow)} stroke={GREEN} strokeWidth={4} strokeLinecap="round" fill="none" strokeDasharray="400" animatedProps={drawProps} /> : null}
           {done ? <Path d={seg(n - 2, n - 1)} stroke={GREEN} strokeWidth={4} strokeLinecap="round" fill="none" opacity={.85} /> : null}
@@ -140,7 +150,7 @@ export default function StonesReview({ pairs, goal, onSpeak, onDone }: {
           return <Stone key={`${r}:${side}`} word={word} state={state} disabled={r !== step || done || Boolean(wrong[`${r}:${side}`])}
             style={{ top: cy(r) - STONE_H / 2, left: side ? PAD + stoneW + GAP : PAD, width: stoneW }} onPress={() => tap(r, side)} />;
         }))}
-        {burst ? <Burst key={burst.k} x={burst.x} y={burst.y} /> : null}
+        {burst ? <Burst key={burst.k} x={burst.x} y={burst.y} bad={burst.bad} /> : null}
         <Animated.View pointerEvents="none" style={[s.orbWrap, orb]}>
           <Animated.View style={[s.orbGlow, glowStyle]} />
           <Svg width={34} height={34}>
@@ -156,34 +166,48 @@ export default function StonesReview({ pairs, goal, onSpeak, onDone }: {
 
 function Stone({ word, state, disabled, style, onPress }: { word: string; state: StoneState; disabled: boolean; style: object; onPress: () => void }) {
   const press = useSharedValue(1), shake = useSharedValue(0), fill = useSharedValue(state === 'right' ? 1 : 0);
+  const sink = useSharedValue(state === 'wrong' ? 1 : 0), crack = useSharedValue(state === 'wrong' ? 1 : 0);
   useEffect(() => {
     if (state === 'right' && fill.value < 1) {
-      press.value = withSequence(withTiming(.93, { duration: 90 }), withTiming(1.05, { duration: 140 }), withTiming(1, { duration: 120 }));
-      fill.value = withTiming(1, { duration: 320 });
+      // 80 ms press and spring back, then soft green.
+      press.value = withSequence(withTiming(.95, { duration: 40 }), withTiming(1, { duration: 40 }));
+      fill.value = withTiming(1, { duration: 260 });
     }
-    if (state === 'wrong') shake.value = withSequence(withTiming(-8, { duration: 50 }), withTiming(8, { duration: 60 }), withTiming(-6, { duration: 60 }), withTiming(5, { duration: 60 }), withTiming(0, { duration: 50 }));
+    if (state === 'wrong' && sink.value === 0) {
+      // Three at once: a quick shake (40 ms steps), sinking (smaller, faded, lower, thin edge), a crack drawn across.
+      shake.value = withSequence(withTiming(8, { duration: 40 }), withTiming(-8, { duration: 40 }), withTiming(5, { duration: 40 }), withTiming(-4, { duration: 40 }), withTiming(0, { duration: 40 }));
+      sink.value = withTiming(1, { duration: 240, easing: Easing.out(Easing.quad) });
+      crack.value = withDelay(60, withTiming(1, { duration: 220 }));
+    }
   }, [state]); // eslint-disable-line react-hooks/exhaustive-deps
+  const base = state === 'future' ? .45 : state === 'past' ? .3 : 1;
   const anim = useAnimatedStyle(() => ({
-    transform: [{ scale: press.value }, { translateX: shake.value }],
-    backgroundColor: interpolateColor(fill.value, [0, 1], [state === 'wrong' ? '#FEF2F2' : '#FFFFFF', '#ECFDF3']),
-    borderColor: interpolateColor(fill.value, [0, 1], [state === 'wrong' ? '#FCA5A5' : state === 'idle' ? '#7C3AED' : '#ECE8F8', GREEN]),
+    opacity: base * (1 - .58 * sink.value),
+    borderBottomWidth: 6 - 4 * sink.value,
+    transform: [{ translateX: shake.value }, { translateY: 3 * sink.value }, { scale: press.value * (1 - .07 * sink.value) }],
+    backgroundColor: sink.value > 0 ? interpolateColor(sink.value, [0, 1], ['#FFFFFF', '#FEF2F2']) : interpolateColor(fill.value, [0, 1], ['#FFFFFF', '#ECFDF3']),
+    borderColor: sink.value > 0 ? interpolateColor(sink.value, [0, 1], ['#7C3AED', '#FCA5A5'])
+      : interpolateColor(fill.value, [0, 1], [state === 'idle' ? '#7C3AED' : '#ECE8F8', GREEN]),
   }));
-  const faded = state === 'future' ? .45 : state === 'past' ? .3 : 1;
-  return <Animated.View style={[s.stone, style, { opacity: faded }, anim]}>
+  const crackProps = useAnimatedProps(() => ({ strokeDashoffset: 120 * (1 - crack.value) }));
+  return <Animated.View style={[s.stone, style, anim]}>
     <Pressable accessibilityRole="button" accessibilityLabel={word} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={s.stoneHit}>
       <Text style={[s.stoneText, state === 'wrong' && s.stoneWrong, state === 'right' && { color: '#15803D' }]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={.75}>{word}</Text>
     </Pressable>
+    {state === 'wrong' ? <Svg pointerEvents="none" style={StyleSheet.absoluteFill} viewBox="0 0 100 60" preserveAspectRatio="none">
+      <APath d="M 24 10 L 36 22 L 31 28 L 47 36 L 43 42 L 58 48" stroke="#DC2626" strokeWidth={1.6} fill="none" opacity={.75} strokeDasharray="120" animatedProps={crackProps} />
+    </Svg> : null}
   </Animated.View>;
 }
 
-/** Green ring spreading out + eight sparks flying from the stone. */
-function Burst({ x, y }: { x: number; y: number }) {
+/** A ring spreading out once; on a right stone also eight sparks (green), on a wrong one a pale red ring only. */
+function Burst({ x, y, bad }: { x: number; y: number; bad?: boolean }) {
   const v = useSharedValue(0);
   useEffect(() => { v.value = withTiming(1, { duration: 520, easing: Easing.out(Easing.quad) }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const ring = useAnimatedStyle(() => ({ opacity: .7 * (1 - v.value), transform: [{ scale: .6 + v.value * 1.4 }] }));
   return <View pointerEvents="none" style={{ position: 'absolute', left: x, top: y }}>
-    <Animated.View style={[s.ring, ring]} />
-    {Array.from({ length: 8 }, (_, i) => <Spark key={i} angle={(Math.PI * 2 * i) / 8} v={v} />)}
+    <Animated.View style={[s.ring, bad && { borderColor: '#FCA5A5' }, ring]} />
+    {bad ? null : Array.from({ length: 8 }, (_, i) => <Spark key={i} angle={(Math.PI * 2 * i) / 8} v={v} />)}
   </View>;
 }
 function Spark({ angle, v }: { angle: number; v: { value: number } }) {
