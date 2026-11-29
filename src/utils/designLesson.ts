@@ -24,12 +24,21 @@ export function taughtWords(lessons: DesignLesson[]): { key: string; en: string;
   return out;
 }
 
-/** Up to `n` rows: words missed before first (`missed`, most first), the rest at random; each with a decoy from the same pool. */
-export function pickStones(pool: { key: string; en: string; az: string }[], missed: Record<string, number>, n = 6, rnd = Math.random): StonePair[] {
+/** Smart order for the stones: due words first (most overdue first), then words never reviewed, then the ones due
+ *  soonest. `words` = each word's next due time; `skip` = keys already used on another stones screen. */
+export function smartOrder(pool: { key: string; en: string; az: string }[], words: Record<string, { due: number }>, now: number, skip = new Set<string>(), rnd = Math.random) {
+  const left = pool.filter(w => !skip.has(w.key));
+  const due = left.filter(w => words[w.key] && words[w.key].due <= now).sort((a, b) => words[a.key].due - words[b.key].due);
+  const fresh = left.filter(w => !words[w.key]).sort(() => rnd() - .5);
+  const later = left.filter(w => words[w.key] && words[w.key].due > now).sort((a, b) => words[a.key].due - words[b.key].due);
+  return { ordered: [...due, ...fresh, ...later], due: due.length };
+}
+
+/** Up to `n` rows from an already ordered list; each with a decoy from the whole pool. */
+export function pickStones(pool: { key: string; en: string; az: string }[], ordered: { key: string; en: string; az: string }[], n = 6, rnd = Math.random): StonePair[] {
   if (pool.length < 4) return [];
   const shuffled = [...pool].sort(() => rnd() - .5);
-  const ordered = [...shuffled.filter(w => missed[w.key]).sort((a, b) => missed[b.key] - missed[a.key]), ...shuffled.filter(w => !missed[w.key])];
-  const rows = ordered.slice(0, Math.min(n, pool.length - 1));
+  const rows = ordered.slice(0, Math.min(n, ordered.length, pool.length - 1));
   const answers = new Set(rows.map(w => w.key)); const usedDecoys = new Set<string>();
   // A decoy never looks like a second right answer: no shared meaning, neither word inside the other, not the same
   // first word (Thanks! / Thank you!). Each decoy once, and not a right answer of another row when possible.

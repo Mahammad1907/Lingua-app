@@ -20,7 +20,7 @@ import { ART_MIN, ArtFit, ArtReport, useArtFit, useArtLayout } from './fit';
 import { useReviewStore } from '../../store/reviewStore';
 import { useVocabularyStore } from '../../store/vocabularyStore';
 import {
-  gradeChoice, gradeDrag, gradeMatch, gradeProfile, gradeText, gradeTwo, isTask, joinTiles, lessonFlow, pickStones, taughtWords, type StonesCard, lessonTaskIds, resolveLesson, reviewTask, statusLabels, taskStatus,
+  gradeChoice, gradeDrag, gradeMatch, gradeProfile, gradeText, gradeTwo, isTask, joinTiles, lessonFlow, pickStones, smartOrder, taughtWords, type StonesCard, lessonTaskIds, resolveLesson, reviewTask, statusLabels, taskStatus,
   type FlowCard, type Graded, type TaskRecord, type TwoGraded,
 } from '../../utils/designLesson';
 import type { TaskEvidence } from '../../utils/lessonEvidence';
@@ -99,14 +99,25 @@ export default function DesignLesson({ source }: { source: Lesson }) {
     return m;
   }, [carried]);
   const carriedVerdict = useRef<Record<string, boolean>>({});
-  // “Sürətli təkrar” (29 Nov 2026, user): OLD words from the lessons before this one, on stepping stones — at the start
-  // of some lessons and in the middle of others (fixed per lesson). Not in exams, review sessions or the first lesson.
-  const stones = useMemo((): StonesCard | null => {
-    if (lesson.exam || lesson.reviewOf) return null;
+  // “Sürətli təkrar” (29 Nov 2026, user): OLD words from the lessons before this one, on stepping stones, chosen by smart
+  // review (due words first, then never-reviewed, then due soon). At the start of some lessons and in the middle of
+  // others (fixed per lesson); a second screen near the end when 9+ words are due. Not in exams, review sessions or
+  // the first lessons.
+  const stones = useMemo((): StonesCard[] => {
+    if (lesson.exam || lesson.reviewOf) return [];
     const at = designLessons.findIndex(l => l.id === lesson.id);
-    if (at <= 0) return null;
-    const pairs = pickStones(taughtWords(designLessons.slice(0, at).filter(l => !l.exam)), useCarryStore.getState().wordMisses);
-    return pairs.length >= 4 ? { type: 'stones', id: `stones-${lesson.id}`, number: 0, pairs, goal: 'Dərsə davam' } : null;
+    if (at <= 0) return [];
+    const pool = taughtWords(designLessons.slice(0, at).filter(l => !l.exam));
+    const words = useCarryStore.getState().words, now = Date.now();
+    const first = smartOrder(pool, words, now);
+    const one = pickStones(pool, first.ordered);
+    if (one.length < 4) return [];
+    const out: StonesCard[] = [{ type: 'stones', id: `stones-${lesson.id}-1`, number: 0, pairs: one, goal: 'Dərsə davam' }];
+    if (first.due >= 9) {
+      const two = pickStones(pool, smartOrder(pool, words, now, new Set(one.map(p => p.key))).ordered);
+      if (two.length >= 4) out.push({ type: 'stones', id: `stones-${lesson.id}-2`, number: 0, pairs: two, goal: 'Dərsə davam' });
+    }
+    return out;
   }, [lesson]);
   const flow = useMemo(() => {
     const own = lessonFlow(lesson).filter(c => lesson.exam || c.type !== 'intro').map(c => {
@@ -114,11 +125,14 @@ export default function DesignLesson({ source }: { source: Lesson }) {
       const t = swapped.has(c.id) ? reviewTask(lesson, c.id) ?? c : c;
       return lesson.exam ? t : shuffleOptions(t);
     });
-    if (stones) {
+    if (stones.length) {
+      // A gap between two task cards (never inside a word / explanation run), at or after `from`.
+      const gapFrom = (from: number) => { let i = from; while (i < own.length && !(isTask(own[i - 1]) && (isTask(own[i]) || own[i]?.type === 'word'))) i++; return i < own.length ? i : -1; };
       const middle = [...lesson.id].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 2 === 1;
-      let at = 0;
-      if (middle) { at = Math.floor(own.length / 2); while (at < own.length && !(isTask(own[at - 1]) && (isTask(own[at]) || own[at]?.type === 'word'))) at++; if (at >= own.length) at = 0; }
-      own.splice(at, 0, stones);
+      const firstAt = middle ? Math.max(0, gapFrom(Math.floor(own.length / 2))) : 0;
+      const secondAt = stones[1] ? gapFrom(Math.max(firstAt + 3, Math.floor(own.length * .8))) : -1;
+      if (secondAt > 0) own.splice(secondAt, 0, stones[1]);
+      own.splice(firstAt, 0, stones[0]);
     }
     return [...carried.map(c => c.task), ...own];
   }, [lesson, swapped, carried, stones]);
@@ -640,7 +654,7 @@ export default function DesignLesson({ source }: { source: Lesson }) {
     if (!current) return null;
     if (current.type === 'intro') return <IntroView card={current} title={lesson.title} size={imageSize} />;
     if (current.type === 'stones') return <StonesReview pairs={current.pairs} goal={current.goal} onSpeak={t => speak(t, 0.85)}
-      onDone={(missed, hit) => { const c = useCarryStore.getState(); missed.forEach(k => c.missWord(k)); hit.forEach(k => c.hitWord(k)); next(); }} />;
+      onDone={(missed, hit) => { const c = useCarryStore.getState(); missed.forEach(k => c.wordResult(k, false)); hit.forEach(k => c.wordResult(k, true)); next(); }} />;
     if (current.type === 'word') return <WordView card={current} onPlay={(t, r) => speak(t, r ?? 0.85)} onWord={setGloss} rate={rate} playing={playing} dense={dense}
       onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(current.word.split(/\s*·\s*/).join('. '), 0.85); }} />;
     if (current.type === 'explain') return <TeacherView card={current} onPlay={t => speak(t, 0.85)} />;
