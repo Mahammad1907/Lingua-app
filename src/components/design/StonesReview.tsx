@@ -9,14 +9,14 @@ import * as Haptics from 'expo-haptics';
 import Animated, {
   Easing, interpolateColor, useAnimatedProps, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming,
 } from 'react-native-reanimated';
-import Svg, { Path } from 'react-native-svg';
+import Svg, { Circle, Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 import Icon from './Icons';
 import { KindChip } from './parts';
 import { d, font } from './theme';
 import type { StonePair } from '../../utils/designLesson';
 
 const APath = Animated.createAnimatedComponent(Path);
-const ROW = 92, STONE_H = 58, GAP = 14, PAD = 14, END = 56;
+const ROW = 78, STONE_H = 60, GAP = 14, PAD = 16, END = 70;
 const GREEN = '#22C55E';
 
 type StoneState = 'idle' | 'future' | 'right' | 'wrong' | 'past';
@@ -41,7 +41,7 @@ export default function StonesReview({ pairs, goal, onSpeak, onDone }: {
 
   // Keep the active row a little below the middle of the zone.
   const shift = useSharedValue(0);
-  const target = (r: number) => Math.max(Math.min(0, zone.h * .58 - cy(r)), zone.h - contentH);
+  const target = (r: number) => Math.max(Math.min(0, zone.h * .64 - cy(r)), zone.h - contentH);
   useEffect(() => { if (zone.h) shift.value = withTiming(target(done ? n : step), { duration: 480, easing: Easing.out(Easing.cubic) }); }, [step, zone.h, done]); // eslint-disable-line react-hooks/exhaustive-deps
   const slide = useAnimatedStyle(() => ({ transform: [{ translateY: shift.value }] }));
 
@@ -51,7 +51,7 @@ export default function StonesReview({ pairs, goal, onSpeak, onDone }: {
   const orb = useAnimatedStyle(() => {
     const x = from.value.x + (to.value.x - from.value.x) * t.value;
     const y = from.value.y + (to.value.y - from.value.y) * t.value - Math.sin(Math.PI * t.value) * 34;
-    return { transform: [{ translateX: x - 15 }, { translateY: y - 15 }] };
+    return { transform: [{ translateX: x - 17 }, { translateY: y - 17 }] };
   });
   const glow = useSharedValue(1);
   useEffect(() => { glow.value = withRepeat(withSequence(withTiming(1.35, { duration: 900 }), withTiming(1, { duration: 900 })), -1); }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -118,6 +118,9 @@ export default function StonesReview({ pairs, goal, onSpeak, onDone }: {
       {/* Absolute: the long path must not make the zone taller than the screen (29 Nov 2026: the active row was off-screen). */}
       {zone.w > 0 ? <Animated.View style={[{ position: 'absolute', left: 0, top: 0, height: contentH, width: zone.w }, slide]}>
         <Svg width={zone.w} height={contentH} style={StyleSheet.absoluteFill}>
+          {/* soft waves behind the rows still to come, as in the design */}
+          {pairs.map((_, r) => r > step + 0 && !done ? <Path key={`w${r}`} d={`M ${r % 2 ? zone.w * .45 : 4} ${cy(r) + (r % 2 ? 14 : -6)} C ${zone.w * .3} ${cy(r) - 18}, ${zone.w * .6} ${cy(r) + 22}, ${r % 2 ? zone.w - 4 : zone.w * .58} ${cy(r) + (r % 2 ? -10 : 4)}`}
+            stroke={r % 2 ? '#DCD6F5' : '#D6E8F5'} strokeWidth={3} fill="none" strokeLinecap="round" opacity={.8} /> : null)}
           <Path d={`M ${zone.w / 2} ${cy(n)} L ${zone.w / 2} ${cy(-1)}`} stroke="#CFC6F3" strokeWidth={2} strokeDasharray="6 7" />
           {oldPath ? <Path d={oldPath} stroke={GREEN} strokeWidth={4} strokeLinecap="round" fill="none" opacity={.85} /> : null}
           {lastRow >= 0 && !done ? <APath d={seg(lastRow - 1, lastRow)} stroke={GREEN} strokeWidth={4} strokeLinecap="round" fill="none" strokeDasharray="400" animatedProps={drawProps} /> : null}
@@ -129,7 +132,7 @@ export default function StonesReview({ pairs, goal, onSpeak, onDone }: {
           <Text style={s.goalStar}>★</Text><Text style={s.goalText} numberOfLines={1}>{goal}</Text>
         </Animated.View>
         {/* Start */}
-        <View style={[s.start, { top: cy(-1) + 12, left: zone.w / 2 - 56 }]}><Text style={s.startText}>Başlanğıc</Text></View>
+        <View style={[s.start, { top: cy(-1) + 2, left: zone.w / 2 - 74 }]}><Text style={s.startText}>Başlanğıc</Text></View>
         {pairs.map((p, r) => [false, true].map(side => {
           const word = side === p.right ? p.en : p.decoy;
           const state: StoneState = r > step && !done ? 'future' : (r < step || done) ? (side === p.right ? 'right' : 'past')
@@ -140,7 +143,11 @@ export default function StonesReview({ pairs, goal, onSpeak, onDone }: {
         {burst ? <Burst key={burst.k} x={burst.x} y={burst.y} /> : null}
         <Animated.View pointerEvents="none" style={[s.orbWrap, orb]}>
           <Animated.View style={[s.orbGlow, glowStyle]} />
-          <View style={s.orb}><View style={s.orbCore} /></View>
+          <Svg width={34} height={34}>
+            <Defs><LinearGradient id="orbG" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#FB923C" /><Stop offset=".55" stopColor="#C026D3" /><Stop offset="1" stopColor="#6D28D9" /></LinearGradient></Defs>
+            <Circle cx={17} cy={17} r={15} fill="url(#orbG)" stroke="#FFFFFF" strokeWidth={3} />
+            <Circle cx={17} cy={17} r={5} fill="#FFFFFF" />
+          </Svg>
         </Animated.View>
       </Animated.View> : null}
     </View>
@@ -159,7 +166,7 @@ function Stone({ word, state, disabled, style, onPress }: { word: string; state:
   const anim = useAnimatedStyle(() => ({
     transform: [{ scale: press.value }, { translateX: shake.value }],
     backgroundColor: interpolateColor(fill.value, [0, 1], [state === 'wrong' ? '#FEF2F2' : '#FFFFFF', '#ECFDF3']),
-    borderColor: interpolateColor(fill.value, [0, 1], [state === 'wrong' ? '#FCA5A5' : state === 'idle' ? '#C4B5FD' : '#E7E3F7', GREEN]),
+    borderColor: interpolateColor(fill.value, [0, 1], [state === 'wrong' ? '#FCA5A5' : state === 'idle' ? '#7C3AED' : '#ECE8F8', GREEN]),
   }));
   const faded = state === 'future' ? .45 : state === 'past' ? .3 : 1;
   return <Animated.View style={[s.stone, style, { opacity: faded }, anim]}>
@@ -192,18 +199,18 @@ const s = StyleSheet.create({
   hintIcon: { width: 40, height: 40, borderRadius: 12, backgroundColor: '#F3F0FB', alignItems: 'center', justifyContent: 'center' },
   hintSmall: { color: '#64748B', fontSize: 14, ...font.semibold },
   hintBig: { color: d.ink, fontSize: 22, lineHeight: 28, ...font.extrabold },
-  zone: { flex: 1, minHeight: 260, borderRadius: 26, backgroundColor: '#F1EEFB', borderWidth: 1.5, borderColor: '#E4DEFA', overflow: 'hidden' },
-  stone: { position: 'absolute', height: STONE_H, borderRadius: 18, borderWidth: 1.5, borderBottomWidth: 4, shadowColor: '#4C1D95', shadowOpacity: .08, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 2 },
+  zone: { flex: 1, minHeight: 280, borderRadius: 28, backgroundColor: '#F1EFFC', borderWidth: 1.5, borderColor: '#E4DEFA', overflow: 'hidden' },
+  stone: { position: 'absolute', height: STONE_H, borderRadius: 20, borderWidth: 2, borderBottomWidth: 6, shadowColor: '#4C1D95', shadowOpacity: .08, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 2 },
   stoneHit: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
-  stoneText: { color: d.ink, fontSize: 18, textAlign: 'center', ...font.extrabold },
+  stoneText: { color: d.ink, fontSize: 19, lineHeight: 23, textAlign: 'center', ...font.extrabold },
   stoneWrong: { color: '#B91C1C', textDecorationLine: 'line-through' },
   goal: { position: 'absolute', width: 220, height: 44, borderRadius: 22, borderWidth: 1.5, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   goalStar: { color: d.action, fontSize: 18, ...font.extrabold },
   goalText: { color: d.purple, fontSize: 16, ...font.extrabold },
-  start: { position: 'absolute', width: 112, height: 30, borderRadius: 15, backgroundColor: '#FFFFFF', borderWidth: 1.5, borderColor: '#DDD6FE', alignItems: 'center', justifyContent: 'center' },
-  startText: { color: d.purple, fontSize: 13, ...font.bold },
-  orbWrap: { position: 'absolute', left: 0, top: 0, width: 30, height: 30, alignItems: 'center', justifyContent: 'center' },
-  orbGlow: { position: 'absolute', width: 30, height: 30, borderRadius: 15, backgroundColor: 'rgba(234,88,12,.35)' },
+  start: { position: 'absolute', width: 148, height: 48, paddingTop: 16, borderRadius: 24, backgroundColor: '#FFFFFF', borderWidth: 1.5, borderColor: '#DDD6FE', alignItems: 'center', justifyContent: 'center' },
+  startText: { color: '#7C3AED', fontSize: 16, ...font.extrabold },
+  orbWrap: { position: 'absolute', left: 0, top: 0, width: 34, height: 34, alignItems: 'center', justifyContent: 'center', shadowColor: '#C026D3', shadowOpacity: .55, shadowRadius: 12, shadowOffset: { width: 0, height: 0 } },
+  orbGlow: { position: 'absolute', width: 34, height: 34, borderRadius: 17, backgroundColor: 'rgba(192,38,211,.28)' },
   orb: { width: 26, height: 26, borderRadius: 13, backgroundColor: d.purple, borderWidth: 3, borderColor: '#FDBA74', alignItems: 'center', justifyContent: 'center', shadowColor: d.action, shadowOpacity: .6, shadowRadius: 10, shadowOffset: { width: 0, height: 0 }, elevation: 4 },
   orbCore: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#FFFFFF' },
   ring: { position: 'absolute', left: -40, top: -40, width: 80, height: 80, borderRadius: 40, borderWidth: 3, borderColor: GREEN },
