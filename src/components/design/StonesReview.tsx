@@ -115,7 +115,8 @@ export default function StonesReview({ pairs, goal, onSpeak, onDone }: {
       </View>
     </View>
     <View style={s.zone} onLayout={e => setZone({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
-      {zone.w > 0 ? <Animated.View style={[{ height: contentH, width: zone.w }, slide]}>
+      {/* Absolute: the long path must not make the zone taller than the screen (29 Nov 2026: the active row was off-screen). */}
+      {zone.w > 0 ? <Animated.View style={[{ position: 'absolute', left: 0, top: 0, height: contentH, width: zone.w }, slide]}>
         <Svg width={zone.w} height={contentH} style={StyleSheet.absoluteFill}>
           <Path d={`M ${zone.w / 2} ${cy(n)} L ${zone.w / 2} ${cy(-1)}`} stroke="#CFC6F3" strokeWidth={2} strokeDasharray="6 7" />
           {oldPath ? <Path d={oldPath} stroke={GREEN} strokeWidth={4} strokeLinecap="round" fill="none" opacity={.85} /> : null}

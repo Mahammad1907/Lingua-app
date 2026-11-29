@@ -17,7 +17,7 @@ export function taughtWords(lessons: DesignLesson[]): { key: string; en: string;
     const parts = en.length === az.length ? en.map((e, i) => [e, az[i]]) : [[c.word, c.az]];
     parts.forEach(([e, a], i) => {
       const word = e.trim(), mean = a.trim();
-      if (!word || !mean || /[{}\[\]…·]/.test(word + mean) || word.length > 22 || mean.length > 28 || seen.has(word.toLowerCase())) return;
+      if (!word || !mean || /[{}\[\]…·]/.test(word + mean) || /^([A-Z],\s*)+[A-Z]$/.test(word) || word.length > 22 || mean.length > 28 || seen.has(word.toLowerCase())) return;
       seen.add(word.toLowerCase()); out.push({ key: `${l.id}::${c.id}::${i}`, en: word, az: mean });
     });
   }
@@ -29,11 +29,18 @@ export function pickStones(pool: { key: string; en: string; az: string }[], miss
   if (pool.length < 4) return [];
   const shuffled = [...pool].sort(() => rnd() - .5);
   const ordered = [...shuffled.filter(w => missed[w.key]).sort((a, b) => missed[b.key] - missed[a.key]), ...shuffled.filter(w => !missed[w.key])];
-  return ordered.slice(0, Math.min(n, pool.length - 1)).map(w => {
-    // A decoy never looks like a second right answer (Goodbye! / Bye!): no shared meaning, neither word inside the other.
-    const bare = (x: string) => x.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
-    const others = shuffled.filter(o => o.key !== w.key && o.az !== w.az && !bare(o.en).includes(bare(w.en)) && !bare(w.en).includes(bare(o.en)));
-    return { key: w.key, en: w.en, az: w.az, decoy: others[Math.floor(rnd() * others.length)]?.en ?? '', right: rnd() < .5 };
+  const rows = ordered.slice(0, Math.min(n, pool.length - 1));
+  const answers = new Set(rows.map(w => w.key)); const usedDecoys = new Set<string>();
+  // A decoy never looks like a second right answer: no shared meaning, neither word inside the other, not the same
+  // first word (Thanks! / Thank you!). Each decoy once, and not a right answer of another row when possible.
+  const bare = (x: string) => x.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
+  const head = (x: string) => bare(x).slice(0, 4);
+  return rows.map(w => {
+    const ok = shuffled.filter(o => o.key !== w.key && o.az !== w.az && !bare(o.en).includes(bare(w.en)) && !bare(w.en).includes(bare(o.en))
+      && head(o.en) !== head(w.en) && !usedDecoys.has(o.key));
+    const decoy = ok.find(o => !answers.has(o.key)) ?? ok[0];
+    if (decoy) usedDecoys.add(decoy.key);
+    return { key: w.key, en: w.en, az: w.az, decoy: decoy?.en ?? '', right: rnd() < .5 };
   }).filter(p => p.decoy);
 }
 export type Verdict = 'correct' | 'wrong' | 'unknown' | 'empty';
