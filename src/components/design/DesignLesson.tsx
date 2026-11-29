@@ -51,14 +51,14 @@ const SHEET_GAP = 650;
 
 type Result = { kind: 'single'; graded: Graded } | { kind: 'two'; graded: TwoGraded } | { kind: 'unverified'; message: string; recording?: boolean; two?: TwoGraded };
 
-const MIN_FIT = 0.78;
 /** Pill label → real change of the speech rate (wider than the label so the difference is heard). */
 const SPEED_FACTOR: Record<number, number> = { 1: 1, .75: .7, .5: .47, 1.25: 1.24 };
-/** Vertical padding of the scroll content (s.content: 6 top + 16 bottom), which is not scaled. */
+/** Vertical padding of the scroll content (s.content: 6 top + 16 bottom). */
 const CONTENT_PAD = 22;
-// Safety room at the bottom (28 Nov 2026, user: answer chips were cut under the button). Measurements of centred work
-// areas can be off by ~12 px, so a card counts as fitting only with this much room left; otherwise it is shrunk.
-const FIT_SAFE = 24;
+/** One safety room at the bottom: a card fits only if this much space is left under it. */
+const FIT_SAFE = 16;
+/** Most a short Yeni söz / Öyrən card's phrase, icons and key text may grow (never the card's width). */
+const BIG_MAX = 1.25;
 
 /** Choice tasks get their options in a new order (picture spots and maps keep theirs — they are placed). */
 function shuffleOptions<T extends FlowCard>(t: T): T {
@@ -185,9 +185,8 @@ export default function DesignLesson({ source }: { source: Lesson }) {
   const [menuOpen, setMenuOpen] = useState(false); const [word, setWord] = useState<string | null>(null);
   const [finish, setFinish] = useState<{ completed: boolean } | null>(null);
   // Fixed lesson screens, the same on iPhone and Android (user, 23 Nov 2026): the card never scrolls. When it is
-  // taller than the space between header and footer, the pictures shrink first (ArtFit), then the whole card is
-  // scaled down (never below MIN_FIT) while keeping its full width. Only the open keyboard (or extreme system text
-  // sizes, below MIN_FIT) may scroll.
+  // taller than the space between header and footer, the pictures shrink first (ArtFit), then compact rows/gaps;
+  // only if it still does not fit, the page scrolls (no transform scale — 29 Nov 2026, user). The open keyboard scrolls too.
   const [viewport, setViewport] = useState({ w: 0, h: 0 });
   const [contentHeight, setContentHeight] = useState(0); const [keyboardOpen, setKeyboardOpen] = useState(false);
   // Keyboard open (25 Nov 2026): nothing shrinks (full size, easy to read); the page scrolls so the answer field sits
@@ -198,9 +197,6 @@ export default function DesignLesson({ source }: { source: Lesson }) {
     const id = setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 260);
     return () => clearTimeout(id);
   }, [keyboardOpen, contentHeight, viewport.h]);
-  const [art, setArt] = useState(1); const [fitState, setFit] = useState(1);
-  // Teaching cards start roomy; only if one does not fit do they switch to compact rows, then shrink (25 Nov 2026).
-  const [dense, setDense] = useState(false);
   useEffect(() => {
     const show = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow', () => setKeyboardOpen(true));
     const hide = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide', () => setKeyboardOpen(false));
@@ -230,130 +226,88 @@ export default function DesignLesson({ source }: { source: Lesson }) {
 
   // Each new card starts at full size and only shrinks as far as it must (no back-and-forth).
   const cardKey = `${showResult ? 'result' : reviewing ? `r${reviewStep}` : index}`;
-  // Grow (25 Nov 2026, user): a short Yeni söz / Öyrən card is scaled up as a whole (text, buttons, gaps) until it fills
-  // the screen — at most 1.25×. Measured on the card's natural height; once set it only goes down (no back-and-forth).
-  const [grow, setGrow] = useState(1); const naturalH = useRef(0);
-  const [learnH, setLearnH] = useState({ card: '', h: 0 });
-  // The previous card's height must not shrink the new one (27 Nov 2026: a short choice screen opened with a tiny
-  // picture and empty space below) — fitting waits for the new card's own size report (or 90 ms: an unchanged size
-  // sends no report, so the old value is then right).
-  const [measured, setMeasured] = useState(false);
-  // Every new screen starts at 1x (28 Nov 2026, user: 0.5x stayed on the next screen).
-  useEffect(() => { setArt(1); setFit(1); setDense(false); setGrow(1); naturalH.current = 0; setMeasured(false); setRate(1); rateRef.current = 1;
-    const id = setTimeout(() => setMeasured(true), 90); return () => clearTimeout(id); }, [cardKey]);
-  // When the screen grows back (keyboard closed), measure again from full size — otherwise a card shrunk while the
+  // Screen fit (29 Nov 2026, user: one rule instead of three layers that fought each other). The card is laid out at
+  // its NATURAL height (nothing stretches it) and measured once. Too tall → 1. pictures shrink (to ART_MIN),
+  // 2. compact rows / gaps (at most once per card), 3. the page scrolls. No transform scale. Free space is put above
+  // the work area (or the teaching card), half of it, so the content sits in the middle. A short Yeni söz / Öyrən
+  // card grows only its phrase, icons and key text (BIG_MAX), never its width; if that does not fit it goes back once.
+  // The stones screen fills the screen by itself (its path area takes the free height): it is not measured.
+  const fullCard = current?.type === 'stones';
+  const learning = current?.type === 'word' || current?.type === 'teach';
+  const centred = learning || isTask(current);
+  const freshFit = { art: 1, dense: false, big: 1, bigTried: false, scroll: false, pad: 0, done: false };
+  type FitState = typeof freshFit & { card: string };
+  const [fitS, setFitS] = useState<FitState>({ card: '', ...freshFit });
+  // State of another card (or reset) counts as fresh: a new card never inherits the old sizes.
+  const fitNow: FitState = fitS.card === cardKey ? fitS : { card: cardKey, ...freshFit };
+  const setF = (ch: Partial<typeof freshFit>) => setFitS(p => ({ ...(p.card === cardKey ? p : { card: cardKey, ...freshFit }), ...ch }));
+  const { art, dense, big } = fitNow;
+  // Keyboard open: nothing shrinks and the card is not centred (the field goes right above the button).
+  const pad = keyboardOpen || fitNow.scroll ? 0 : fitNow.pad;
+  // Every new screen starts at 1x (28 Nov 2026, user: 0.5x stayed on the next screen) and at the top of the page.
+  useEffect(() => { setRate(1); rateRef.current = 1; scrollRef.current?.scrollTo({ y: 0, animated: false }); }, [cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  // When the screen grows back (keyboard closed), fit again from full size — otherwise a card shrunk while the
   // keyboard was closing stayed small (German card, user, 25 Nov 2026).
   const lastViewH = useRef(0);
   useEffect(() => {
-    if (viewport.h > lastViewH.current + 2 && lastViewH.current > 0) { setArt(1); setFit(1); setDense(false); setGrow(1); }
+    if (viewport.h > lastViewH.current + 2 && lastViewH.current > 0) setFitS({ card: '', ...freshFit });
     lastViewH.current = viewport.h;
-  }, [viewport.h]);
-  // Natural height of the card (27 Nov 2026): the content stretches to the screen (flexGrow), so its size report never
-  // shows free space. A marker after the card gives the real bottom; pictures report their full-size height.
-  const [bottom, setBottom] = useState({ card: '', y: 0 });
+  }, [viewport.h]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Measured height of the card (with the centring pad it had when it was laid out) and full-size picture heights.
+  const [box, setBox] = useState({ card: '', h: 0, pad: 0 });
   const pics = useRef({ card: '', h: {} as Record<string, number> });
-  const [picTick, setPicTick] = useState(0);
+  const [picTick, setPicTick] = useState(0); const [kick, setKick] = useState(0);
   const reportArt = useCallback((key: string, full: number) => {
     if (pics.current.card !== cardKey) pics.current = { card: cardKey, h: {} };
     if (Math.abs((pics.current.h[key] ?? 0) - full) < 1) return;
     pics.current.h[key] = full; setPicTick(t => t + 1);
   }, [cardKey]);
-  // Task screens centre their work area (flex: 1), so the free space sits inside it: two markers give the real
-  // height of what is in it, the rest of the area is free (28 Nov 2026, the picture still stayed small).
-  const work = useRef({ card: '', h: 0, top: -1, end: -1 });
-  const [free, setFree] = useState({ card: '', v: 0 });
-  const onWork = (k: 'h' | 'top' | 'end', v: number) => {
-    if (work.current.card !== cardKey) work.current = { card: cardKey, h: 0, top: -1, end: -1 };
-    work.current[k] = v;
-    const w = work.current;
-    if (!w.h || w.top < 0 || w.end < 0) return;
-    // Negative = the work area overflows (its content is centred in a flex box, so overflow does not grow the content
-    // height): the card is then taller than measured and gets scaled (Təkrar keypad was cut, 28 Nov 2026).
-    const v2 = Math.round(w.h - 16 - (w.end - w.top - 28));
-    setFree(f => f.card === cardKey && Math.abs(f.v - v2) < 1 ? f : { card: cardKey, v: v2 });
-  };
-  const learning = current?.type === 'word' || current?.type === 'teach';
-  const natural = learning && learnH.card === cardKey && learnH.h > 0 ? learnH.h + CONTENT_PAD
-    : free.card === cardKey && contentHeight > 0 ? contentHeight - free.v
-    : bottom.card === cardKey && bottom.y > 0 ? bottom.y + CONTENT_PAD : contentHeight;
-  const shownHeight = (fitValue: number) => (natural - CONTENT_PAD) * fitValue + CONTENT_PAD;
-  // Visual check (28 Nov 2026, user: answers were still cut on the matching screen): the real on-screen position of the
-  // end of the task is compared with the top of the footer. If it reaches it, the card gets a lower size cap — measured,
-  // not computed, so it also catches layouts the height model gets wrong.
-  const [visualCap, setVisualCap] = useState({ card: '', v: 1, done: false, over: false });
-  const cap = visualCap.card === cardKey ? visualCap.v : 1;
-  const visualDone = visualCap.card === cardKey && visualCap.done;
-  const endRef = useRef<View>(null); const footerRef = useRef<View>(null); const startRef = useRef<View>(null);
-  const ready = measured && bottom.card === cardKey;
-  // The stones screen fills the screen by itself (its path area takes the free height): no shrinking.
-  const fullCard = current?.type === 'stones';
   useEffect(() => {
-    if (fullCard || !ready || keyboardOpen || !viewport.h || !natural) return;
-    // 1. Pictures: one exact size that fills the free space (never above full size, never below ART_MIN).
-    const full = pics.current.card === cardKey ? Object.values(pics.current.h).reduce((a, b) => a + b, 0) : 0;
-    if (full > 0) {
-      const rest = shownHeight(fitState) - full * art * fitState; // everything except the pictures, as shown
-      const target = Math.max(ART_MIN, Math.min(1, Math.floor(((viewport.h - FIT_SAFE - rest) / (full * fitState)) * 100) / 100));
-      if (Math.abs(target - art) >= 0.02 || (target === 1 && art < 1) || (target === ART_MIN && art > ART_MIN)) { setArt(target); return; }
-    } else if (art < 1 && shownHeight(fitState) <= viewport.h - FIT_SAFE - 48) { setArt(1); return; }
-    const over = shownHeight(fitState) > viewport.h - FIT_SAFE;
-    // 2. Teaching cards switch to compact rows, 3. then the whole card is scaled (only after the pictures are at ART_MIN).
-    if (over && (full === 0 || art <= ART_MIN + 0.001)) {
-      if (!dense && (current?.type === 'word' || current?.type === 'teach')) { setDense(true); return; }
-      setFit(f => Math.max(MIN_FIT, Math.min(f, cap, (viewport.h - FIT_SAFE - CONTENT_PAD) / (natural - CONTENT_PAD))));
+    if (fullCard || keyboardOpen || !viewport.h || box.card !== cardKey || box.h <= 0) return;
+    const f = fitNow;
+    const avail = viewport.h - CONTENT_PAD - FIT_SAFE;
+    const natural = box.h - box.pad;
+    const padFor = () => centred ? Math.max(0, Math.floor((avail - natural) / 2)) : 0;
+    if (f.done) {
+      if (f.scroll) return;
+      // The content grew later (answer shown, notice…): fit again, only downwards. Otherwise just keep it centred.
+      if (natural > avail + 1) { setF({ done: false, pad: 0 }); return; }
+      const p = padFor(); if (Math.abs(p - f.pad) > 1) setF({ pad: p });
       return;
     }
-    // The whole card grows back to full size when the screen has room again.
-    if (!over && fitState < cap && viewport.h - FIT_SAFE - shownHeight(fitState) > 48) setFit(cap);
-    if (fitState > cap) setFit(cap);
-  }, [ready, natural, viewport.h, keyboardOpen, art, fitState, dense, picTick, cap]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (natural > avail) {
+      if (f.big > 1) { setF({ big: 1, pad: 0 }); return; } // grown text did not fit: back to normal (only once)
+      const full = pics.current.card === cardKey ? Object.values(pics.current.h).reduce((a, b) => a + b, 0) : 0;
+      if (full > 0 && f.art > ART_MIN + 0.001) {
+        // 1. Pictures: the size that fits, in one step (each further step at least 0.03 smaller — no endless loop).
+        const want = Math.floor(((avail - (natural - full * f.art)) / full) * 100) / 100;
+        setF({ art: Math.max(ART_MIN, Math.min(want, f.art - 0.03)), pad: 0 }); return;
+      }
+      if (!f.dense) { setF({ dense: true, pad: 0 }); return; } // 2. compact rows / gaps — once
+      setF({ scroll: true, pad: 0, done: true }); return; // 3. still too tall: scroll
+    }
+    if (learning && !f.bigTried && !f.dense && !showResult) {
+      const g = Math.min(BIG_MAX, Math.floor((avail / natural) * 100) / 100);
+      if (g > 1.02) { setF({ big: g, bigTried: true }); return; }
+    }
+    setF({ pad: padFor(), done: true });
+  }, [box, viewport.h, keyboardOpen, picTick, cardKey, fullCard, kick]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Each step waits for the new layout (box) before the next one — never several steps on an old size. If a step did
+  // not change the layout (no new report), look again once after 150 ms, so fitting can never get stuck.
   useEffect(() => {
-    if (!ready || keyboardOpen || sheetUp || !viewport.h) return;
-    const id = setTimeout(() => {
-      const end = endRef.current, foot = footerRef.current, start = startRef.current;
-      if (!end || !foot || !start) { setVisualCap(v => v.card === cardKey && v.done ? v : { card: cardKey, v: v.card === cardKey ? v.v : 1, done: true, over: false }); return; }
-      start.measureInWindow((_sx, sy) => end.measureInWindow((_ex, ey) => foot.measureInWindow((_fx, fy) => {
-        const room = fy - FIT_SAFE / 2 - sy, used = ey - sy;
-        if (used > 0 && used > room && fitState > MIN_FIT) {
-          const next = Math.max(MIN_FIT, Math.floor(fitState * (room / used) * 100) / 100);
-          setVisualCap({ card: cardKey, v: next, done: false, over: false });
-        } else { const over = used > 0 && used > room; setVisualCap(v => v.card === cardKey && v.done && v.over === over ? v : { card: cardKey, v: v.card === cardKey ? v.v : 1, done: true, over }); }
-      })));
-    }, 40);
-    return () => clearTimeout(id);
-  }, [ready, keyboardOpen, viewport.h, fitState, art, cardKey, dense]); // eslint-disable-line react-hooks/exhaustive-deps
-  const fit = keyboardOpen ? 1 : fitState;
-  // No jump between cards (27 Nov 2026, user: the screen shook on every step): a new card stays invisible while it
-  // is measured and shrunk to fit, then fades in once, already at its final size.
+    if (fitNow.done || fullCard || keyboardOpen) return;
+    const id = setTimeout(() => setKick(k => k + 1), 150); return () => clearTimeout(id);
+  }, [fitS, fullCard, keyboardOpen]); // eslint-disable-line react-hooks/exhaustive-deps
+  // No jump between cards (27 Nov 2026, user): a new card stays invisible while it is measured and fitted, then fades
+  // in once. Safety (29 Nov 2026): after ~120 ms it is shown anyway, so a screen can never stay invisible.
   const shown = useSharedValue(0);
-  const [settled, setSettled] = useState(false);
-  useEffect(() => { setSettled(false); shown.value = 0; const id = setTimeout(() => setSettled(true), 400); return () => clearTimeout(id); }, [cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    if (settled) return;
-    if (fullCard) { const id = setTimeout(() => setSettled(true), 30); return () => clearTimeout(id); }
-    if (!ready || !viewport.h || !natural) return;
-    const fits = keyboardOpen || (visualDone && fitState <= cap && shownHeight(fitState) <= viewport.h - FIT_SAFE) || (fitState <= MIN_FIT && art <= ART_MIN);
-    if (fits) { const id = setTimeout(() => setSettled(true), 30); return () => clearTimeout(id); }
-  }, [settled, ready, natural, viewport.h, keyboardOpen, art, fitState, dense, picTick, visualDone, cap]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [settledCard, setSettledCard] = useState('');
+  const settled = settledCard === cardKey;
+  useEffect(() => { shown.value = 0; const id = setTimeout(() => setSettledCard(cardKey), 120); return () => clearTimeout(id); }, [cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!settled && (fitNow.done || fullCard || keyboardOpen)) setSettledCard(cardKey); }, [settled, fitNow.done, fullCard, keyboardOpen, cardKey]);
   useEffect(() => { if (settled) shown.value = withTiming(1, { duration: 160 }); }, [settled]); // eslint-disable-line react-hooks/exhaustive-deps
   const fadeStyle = useAnimatedStyle(() => ({ opacity: shown.value }));
-  // Still too tall at the smallest size: scrolling is allowed, so nothing is ever out of reach.
-  const stillOverflows = keyboardOpen || (visualCap.card === cardKey && visualCap.over) || (viewport.h > 0 && shownHeight(fit) > viewport.h + 1 && fit <= MIN_FIT && art <= ART_MIN);
-  // The scaled card keeps the full width: it is laid out wider by 1/fit and centred, so it does not look narrow.
-  const growable = (current?.type === 'word' || current?.type === 'teach') && !keyboardOpen && fitState === 1 && !dense && !showResult;
-  const onNatural = (h: number) => {
-    naturalH.current = h;
-    setLearnH(v => v.card === cardKey && Math.abs(v.h - h) < 1 ? v : { card: cardKey, h });
-    if (!growable || !viewport.h || h <= 0) return;
-    const room = (viewport.h - CONTENT_PAD) / h;
-    setGrow(g => g === 1 ? Math.max(1, Math.min(1.25, room)) : Math.max(1, Math.min(g, room)));
-  };
-  const scale = fit < 1 ? fit : growable ? grow : 1;
-  // Learning cards sit in the middle of the free space, not at the top with an empty bottom (28 Nov 2026, user).
-  // The offset is set in unscaled units, so the grown card still ends inside the screen.
-  const centerPad = learning && !keyboardOpen && viewport.h > 0 && learnH.card === cardKey && learnH.h > 0
-    ? Math.max(0, Math.floor((viewport.h - CONTENT_PAD - learnH.h * scale) / (2 * scale))) : 0;
-  const innerW = Math.max(0, viewport.w - 40), wideW = innerW / scale;
+  const canScroll = keyboardOpen || fitNow.scroll;
 
   useEffect(() => {
     if (attempt || reviewMode) return;
@@ -655,13 +609,13 @@ export default function DesignLesson({ source }: { source: Lesson }) {
     if (current.type === 'intro') return <IntroView card={current} title={lesson.title} size={imageSize} />;
     if (current.type === 'stones') return <StonesReview pairs={current.pairs} goal={current.goal} onSpeak={t => speak(t, 0.85)}
       onDone={(missed, hit) => { const c = useCarryStore.getState(); missed.forEach(k => c.wordResult(k, false)); hit.forEach(k => c.wordResult(k, true)); next(); }} />;
-    if (current.type === 'word') return <WordView card={current} onPlay={(t, r) => speak(t, r ?? 0.85)} onWord={setGloss} rate={rate} playing={playing} dense={dense}
+    if (current.type === 'word') return <WordView card={current} onPlay={(t, r) => speak(t, r ?? 0.85)} onWord={setGloss} rate={rate} playing={playing} dense={dense} big={big}
       onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(current.word.split(/\s*·\s*/).join('. '), 0.85); }} />;
     if (current.type === 'explain') return <TeacherView card={current} onPlay={t => speak(t, 0.85)} />;
     if (current.type === 'teach') return <LearnView chip="Öyrən" title={current.title} lead={current.lead} phrases={current.phrases.map(p => p.en)} az={[...new Set(current.phrases.map(p => p.az))].join(' · ')} shortForm={current.shortForm}
       dialog={current.phrases.length > 2 ? current.phrases : undefined}
       structure={current.structure} notes={current.notes} example={current.example} scenes={current.scenes} onPlay={(t, r) => speak(t, r ?? 0.85)} onWord={setGloss}
-      rate={rate} playing={playing} dense={dense} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(current.phrases.map(p => p.en).join('. '), 0.85); }} />;
+      rate={rate} playing={playing} dense={dense} big={big} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(current.phrases.map(p => p.en).join('. '), 0.85); }} />;
     return taskView();
   })();
 
@@ -723,7 +677,7 @@ export default function DesignLesson({ source }: { source: Lesson }) {
     // Bug fixed 13 Nov: tasks without a written sample offered “Nümunəni göstər” but showed nothing.
     const sampleText = task.type === 'voice' && !task.repeat ? task.sample ?? (sampleShown ? task.rule.answers[0] : undefined) : undefined;
     const sampleVisible = Boolean(sampleText) && ((early && task.type === 'voice' && Boolean(task.sample)) || sampleShown);
-    return <View style={[s.gap, { flex: 1 }]}>
+    return <View style={[s.gap, dense && s.gapDense]}>
       {!reviewing && carriedOf.has(task.id) ? <Chip label="Keçən dərsdə səhv etmişdin" /> : null}
       {reviewing ? <View style={{ gap: 6 }}><Chip label="Təkrar" />{reviewStep === 0 ? <Text style={ds.small}>{lesson.notices.review}</Text> : null}</View> : null}
       <View style={{ gap: 4 }}>
@@ -738,8 +692,8 @@ export default function DesignLesson({ source }: { source: Lesson }) {
         ? [task.mode === 'order' ? (task.gaps ? 'Boşluğa toxun, sonra sözü seç.' : 'Balonlara toxun, söhbəti sıraya düz.')
           : task.mode === 'reply' ? 'Cümləyə toxun, sonra cavabını seç.' : 'İfadəyə toxun, sonra mənasını seç.'] : clean} />}
       {mascotTalks && context ? <SituationCard lines={[context]} /> : null}
-      <View style={s.work} onLayout={e => onWork('h', e.nativeEvent.layout.height)}>
-        <View style={{ height: 0 }} onLayout={e => onWork('top', e.nativeEvent.layout.y)} />
+      {/* Work area at its natural height; the free space (pad) goes above it, so it sits in the middle (29 Nov 2026). */}
+      <View style={[s.work, dense && s.workDense, pad > 0 && { marginTop: pad }]}>
       {noArt ? null : scene && !spotsShown ? <ScenePicture source={scene} /> : !spotsShown ? <ImageSlot scenes={task.scenes} /> : null}
       {voiceBubble ? <AudioPanel playing={playing} onPlay={() => speak(audio!, 0.85)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio!, 0.85); }}
         avatar={<Avatar who={bubbleWho} size={48} />} title={<TapText text={audio!} style={s.audioLine} onWord={lookUp} />}
@@ -793,7 +747,7 @@ export default function DesignLesson({ source }: { source: Lesson }) {
         onSay={o => { if (sayOption(o)) say(o); }} onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'profile' ? <ProfileCard task={task} values={pairs} marks={single?.rows} notes={single?.notes} disabled={Boolean(result && result.kind !== 'unverified')}
         onSay={o => { if (sayOption(o)) say(o); }} onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
-      {(task.type === 'choice' && !task.gap && !spotsShown) ? <View style={s.gap}>{task.options.map(o => <ChoiceOption key={o} label={o} selected={choice === o} disabled={Boolean(result && result.kind !== 'unverified')}
+      {(task.type === 'choice' && !task.gap && !spotsShown) ? <View style={[s.gap, dense && s.gapDense]}>{task.options.map(o => <ChoiceOption key={o} label={o} selected={choice === o} disabled={Boolean(result && result.kind !== 'unverified')}
         state={single && choice === o ? (single.status === 'correct' ? 'correct' : single.status === 'wrong' ? 'wrong' : undefined) : undefined}
         onPress={() => { if (sayOption(o)) say(o); setChoice(o); if (result?.kind === 'unverified') setResult(null); }} />)}</View> : null}
       {task.type === 'write' && task.keypad ? <PhoneKeypad label={task.placeholder} value={text} disabled={locked.current} mark={single ? markOf(single.status) : undefined}
@@ -831,7 +785,6 @@ export default function DesignLesson({ source }: { source: Lesson }) {
       {task.type === 'voice' && (!result || voiceRetry) ? <View style={s.micArea}>
         <HoldToTalk onFinal={onSpoken} onRecording={onRecording} onBusyChange={setVoiceBusy} suspended={helpOpen || explainOpen || reportOpen || menuOpen || Boolean(ruleOpen)} />
       </View> : null}
-      <View ref={endRef} collapsable={false} style={{ height: 0 }} onLayout={e => onWork('end', e.nativeEvent.layout.y)} />
       </View>
     </View>;
   }
@@ -907,25 +860,22 @@ export default function DesignLesson({ source }: { source: Lesson }) {
     <Stack.Screen options={{ headerShown: false, gestureEnabled: false }} />
     <Header title={lessonLabel(lesson)} progress={progress} streak={streak} onBack={exit} onMenu={showResult ? undefined : () => setMenuOpen(true)} />
     {/* Fits without scrolling on normal phones; scrolls only when the content is taller (large text, keyboard). */}
-    <ScrollView ref={scrollRef} style={{ flex: 1 }} contentContainerStyle={s.content} keyboardShouldPersistTaps="handled" bounces={false} alwaysBounceVertical={false}
-      overScrollMode="never" scrollEnabled={stillOverflows} showsVerticalScrollIndicator={stillOverflows}
+    <ScrollView ref={scrollRef} style={{ flex: 1 }} contentContainerStyle={[s.content, fullCard && { flexGrow: 1 }]} keyboardShouldPersistTaps="handled" bounces={false} alwaysBounceVertical={false}
+      overScrollMode="never" scrollEnabled={canScroll} showsVerticalScrollIndicator={canScroll}
       onLayout={e => setViewport({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
-      onContentSizeChange={(_w, h) => { setContentHeight(h); setMeasured(true); }}>
-      <View style={[{ flexGrow: 1, transform: [{ scale }], transformOrigin: 'top center' },
-        scale !== 1 && innerW > 0 && { width: wideW, marginLeft: (innerW - wideW) / 2 }]}>
+      onContentSizeChange={(_w, h) => setContentHeight(h)}>
       <ArtFit.Provider value={keyboardOpen ? 1 : art}><ArtReport.Provider value={reportArt}><LessonCaption.Provider value={lessonLabel(lesson)}>
       {/* Each new card fades in once it has its final size (no visible shrinking steps). */}
-      <Animated.View key={cardKey} style={[{ flexGrow: 1 }, fadeStyle]}>
-        <View ref={startRef} collapsable={false} style={{ height: 0 }} />
-        {learning ? <View style={{ marginTop: centerPad }} onLayout={e => onNatural(e.nativeEvent.layout.height)}>{body}</View> : body}
-        <View pointerEvents="none" style={{ height: 0 }} onLayout={e => { const y = e.nativeEvent.layout.y; setBottom(b => b.card === cardKey && Math.abs(b.y - y) < 1 ? b : { card: cardKey, y }); }} />
+      {/* Natural height: only the stones screen stretches to the screen. Invisible until fitted (or ~120 ms). */}
+      <Animated.View key={cardKey} style={[fullCard && { flexGrow: 1 }, settled ? fadeStyle : { opacity: 0 }]}
+        onLayout={e => { const h = e.nativeEvent.layout.height; setBox(v => v.card === cardKey && Math.abs(v.h - h) < 1 && v.pad === pad ? v : { card: cardKey, h, pad }); }}>
+        {learning ? <View style={pad > 0 ? { marginTop: pad } : null}>{body}</View> : body}
       </Animated.View>
       </LessonCaption.Provider></ArtReport.Provider></ArtFit.Provider>
-      </View>
     </ScrollView>
     {/* The result sheet dims the lesson behind it (taps still reach the ▶ beside sent bubbles). */}
     {sheetUp && !collapsed ? <Animated.View pointerEvents="none" entering={DimIn} style={s.dim} /> : null}
-    <View ref={footerRef} collapsable={false} style={sheetUp ? null : [s.footer, { paddingBottom: Math.max(14, insets.bottom + 6) }]}>{footer}</View>
+    <View style={sheetUp ? null : [s.footer, { paddingBottom: Math.max(14, insets.bottom + 6) }]}>{footer}</View>
 
     {help}
     {glossSheet}
@@ -1092,15 +1042,17 @@ const s = StyleSheet.create({
   audioLine: { color: d.title, fontSize: 22, lineHeight: 28, ...font.extrabold },
   utilRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
   samplePill: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, paddingHorizontal: 16, borderRadius: 999, backgroundColor: '#fff', borderWidth: 1, borderColor: '#DDD6FE', flexShrink: 1 },
-  micArea: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', paddingTop: 4 },
+  micArea: { alignItems: 'center', justifyContent: 'center', paddingTop: 4 },
   examScore: { alignItems: 'center', gap: 6, padding: 18, borderRadius: 24, borderWidth: 2, backgroundColor: '#fff' },
   examPct: { fontSize: 46, lineHeight: 52, ...font.extrabold },
   screen: { flex: 1, backgroundColor: d.bg },
   dim: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(15,23,42,.25)' },
-  content: { paddingHorizontal: 20, paddingTop: 6, paddingBottom: 16, flexGrow: 1 },
+  content: { paddingHorizontal: 20, paddingTop: 6, paddingBottom: 16 },
   footer: { paddingHorizontal: 20, paddingTop: 8, gap: 10 },
   gap: { gap: 14 },
-  work: { flex: 1, justifyContent: 'center', gap: 14, paddingVertical: 8 },
+  gapDense: { gap: 8 },
+  work: { gap: 14, paddingVertical: 8 },
+  workDense: { gap: 8, paddingVertical: 2 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' },
   disc: { backgroundColor: 'rgba(142,99,232,.13)', alignItems: 'center', justifyContent: 'center' },
   goal: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 58 },

@@ -224,8 +224,9 @@ export function GapSentence({ before, after, options, value, onPick, onSay, mark
         <Text style={[s.gapText, { color: value ? color : '#B8BCCB' }]}>{value ? nameSlot(value) : '      '}</Text></View>
       {words(after).map((w, i) => <Text key={`a${i}`} style={[s.gapText, i === 0 && /^[.,!?]/.test(w) && { marginLeft: -8 }]}>{w}</Text>)}
     </View>;
-  return <View style={{ flex: 1, justifyContent: 'space-between', gap: 18 }}>
-    <View style={{ flex: 1, justifyContent: 'center', gap: 22 }}>
+  // Natural height (29 Nov 2026): no flex stretching — the lesson screen centres the work area itself.
+  return <View style={{ gap: 18 }}>
+    <View style={{ gap: 22 }}>
       {sentence}
       <View style={s.gapTools}>
         <Pressable accessibilityRole="button" accessibilityState={{ disabled: !onReplay }} disabled={!onReplay} accessibilityLabel="Dinlə" onPress={() => { tapHaptic(); onReplay?.(); }}
@@ -687,7 +688,7 @@ function Pattern({ text, small }: { text: string; small?: boolean }) {
 
 /** Teaching card for Yeni söz and Öyrən (one look, 27 Nov 2026): a white card with the phrase, its reading and the
  *  ▶ | speed capsule, then Mənası · Qısa forma · Quruluşu · Nümunə · one tip. The old mascot banner is gone. */
-export function LearnView({ chip, title, lead, phrases, az, reading, ipa, structure, notes, example, scenes, dialog, shortForm, onPlay, onWord, rate = 1, onRate, playing, dense, glossParts }: {
+export function LearnView({ chip, title, lead, phrases, az, reading, ipa, structure, notes, example, scenes, dialog, shortForm, onPlay, onWord, rate = 1, onRate, playing, dense, big = 1, glossParts }: {
   chip: string; title?: string; lead?: string; phrases: string[]; az: string; reading?: string; ipa?: string; structure?: string[];
   notes?: string[]; example?: { en: string; az: string }; scenes?: string[];
   /** A short conversation (girl and boy take turns) instead of one phrase in the banner. */
@@ -697,6 +698,7 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
   onPlay: (t: string, rate?: number) => void; onWord?: (w: string) => void;
   /** Lesson speed (1x → 0.75x → 0.5x → 1.25x), shared with every normal sound button. */ rate?: number; onRate?: () => void; playing?: boolean;
   /** Compact rows — only when the card does not fit at normal size (decided by the lesson screen). */ dense?: boolean;
+  /** A short card that has room: phrase, icons and key text grow by this factor (≤ 1.25) — the width stays (29 Nov 2026). */ big?: number;
   /** The word-by-word strip is shown under the card, so a word-by-word note would only repeat it. */ glossParts?: boolean;
 }) {
   // Approved simple card (user, 13 Nov 2026): one phrase, its reading in the bubble, then Mənası · (Quruluşu) · Nümunə · one short note.
@@ -737,13 +739,13 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
     </View>)}</View> : <View style={[s.banner, s.softShadow]}>
       {/* Yeni söz: a small picture in the top-left corner, the phrase stays centred (28 Nov 2026, user: the side picture
           pushed the text off centre). Side padding keeps long phrases clear of it on both sides. */}
-      {word && image ? <Image source={image} style={[s.wordIcon, tight && { width: 40, height: 40 }]} contentFit="cover" accessibilityIgnoresInvertColors /> : null}
-      <View style={[s.bannerBubble, word && image ? { paddingHorizontal: tight ? 52 : 60 } : null, tight && { paddingVertical: 8, gap: 4 }]}>
+      {word && image ? <Image source={image} style={[s.wordIcon, tight ? { width: 40, height: 40 } : big > 1 && { width: Math.round(48 * big), height: Math.round(48 * big) }]} contentFit="cover" accessibilityIgnoresInvertColors /> : null}
+      <View style={[s.bannerBubble, word && image ? { paddingHorizontal: tight ? 52 : Math.round(60 + 48 * (big - 1)) } : null, tight && { paddingVertical: 8, gap: 4 }]}>
         {/* Short phrase pairs on one line: “Hello! · Hi!” (user, 25 Nov 2026). */}
-        {(oneLine ? [phrases.join(' · ')] : phrases).map(p => <Text key={p} accessibilityRole="header" style={[s.bannerText, long && { fontSize: 24, lineHeight: 30 }, tight && phrases.length > 1 && !oneLine && { fontSize: 22, lineHeight: 27 }]}>{nameSlot(p)}</Text>)}
+        {(oneLine ? [phrases.join(' · ')] : phrases).map(p => <Text key={p} accessibilityRole="header" style={[s.bannerText, big > 1 && { fontSize: Math.round((long ? 24 : 30) * big), lineHeight: Math.round((long ? 30 : 36) * big) }, big === 1 && long && { fontSize: 24, lineHeight: 30 }, tight && phrases.length > 1 && !oneLine && { fontSize: 22, lineHeight: 27 }]}>{nameSlot(p)}</Text>)}
         {reading ? <Reading text={reading} /> : null}
         {/* ▶ and the lesson speed in one capsule (approved picture, 25 Nov 2026). */}
-        <View style={s.audioCapsule}><PlayButton onPress={() => onPlay(spoken)} size={44} label={playing ? 'Dinləmə gedir' : 'Dinlə'} />
+        <View style={s.audioCapsule}><PlayButton onPress={() => onPlay(spoken)} size={Math.round(44 * big)} label={playing ? 'Dinləmə gedir' : 'Dinlə'} />
           {onRate ? <View style={s.capsuleBar} /> : null}
           {onRate ? <Pressable accessibilityRole="button" accessibilityLabel={`Sürət ${rate}x. Dəyişmək üçün toxun`} onPress={() => { tapHaptic(); onRate(); }} style={({ pressed }) => [s.speedPlain, pressed && { opacity: .8 }]}>
             <Text style={s.capRateText}>{rate}x</Text></Pressable> : null}
@@ -751,7 +753,7 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
       </View>
     </View>}
     <View style={[s.info, s.softShadow, s.infoTight]}>
-      {dialog ? null : <InfoRow first icon="tag" label="Mənası" tight={tight}><Slotted text={az} style={[s.infoStrong, tight && { fontSize: 18, lineHeight: 23 }]} /></InfoRow>}
+      {dialog ? null : <InfoRow first icon="tag" label="Mənası" tight={tight}><Slotted text={az} style={[s.infoStrong, big > 1 && { fontSize: Math.round(20 * big), lineHeight: Math.round(26 * big) }, tight && { fontSize: 18, lineHeight: 23 }]} /></InfoRow>}
       {shortForm ? <View style={[s.infoRow, s.infoLine, { alignItems: 'center', paddingVertical: 6 }]} accessibilityLabel="Qısa forma">
         {/* Short forms are explained where they first appear, without grammar terms (20 Nov 2026). */}
         <View style={s.infoIcon}><Icon name="layers" size={20} color={d.purple} /></View>
@@ -768,8 +770,8 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
       {showStructure ? <InfoRow icon="layers" label="Quruluşu" tight={tight}><View style={[s.patterns, tight && { gap: 6 }]}>{structure.map(p => <Pattern key={p} text={p} small={tight} />)}</View></InfoRow> : null}
       {example ? <View style={[s.infoRow, !dialog && s.infoLine, { alignItems: 'center' }, tight && { paddingVertical: 6 }]}>
         <View style={s.infoIcon}><Icon name="chat" size={20} color={d.purple} /></View>
-        <View style={{ flex: 1, gap: 1 }}><Text style={s.rowLabel}>NÜMUNƏ</Text><TapText text={example.en} style={[s.exampleEn, tight && { fontSize: 17 }]} onWord={onWord} /><Text style={[s.moreAz, word && { color: d.slate }]}>{nameSlot(example.az)}</Text></View>
-        <PlayButton onPress={() => onPlay(example.en)} size={40} label="Nümunəni dinlə" />
+        <View style={{ flex: 1, gap: 1 }}><Text style={s.rowLabel}>NÜMUNƏ</Text><TapText text={example.en} style={[s.exampleEn, big > 1 && { fontSize: Math.round(18 * big) }, tight && { fontSize: 17 }]} onWord={onWord} /><Text style={[s.moreAz, word && { color: d.slate }]}>{nameSlot(example.az)}</Text></View>
+        <PlayButton onPress={() => onPlay(example.en)} size={Math.round(40 * big)} label="Nümunəni dinlə" />
       </View> : null}
       {note ? <View style={[s.infoRow, (example || !dialog) && s.infoLine, { alignItems: 'center' }, s.tipStrip]}>
         <View style={[s.infoIcon, s.tipIcon]}><Icon name="bulb" size={20} color="#B45309" /></View>
@@ -813,12 +815,12 @@ function Segments({ items, active, onPick }: { items: { word: string; az: string
 }
 
 /** “Yeni söz” card on the approved teaching layout. */
-export function WordView({ card, onPlay, onWord, rate, onRate, playing, dense }: { card: WordCard; onPlay: (t: string, rate?: number) => void; onWord?: (w: string) => void; rate?: number; onRate?: () => void; playing?: boolean; dense?: boolean }) {
+export function WordView({ card, onPlay, onWord, rate, onRate, playing, dense, big }: { card: WordCard; onPlay: (t: string, rate?: number) => void; onWord?: (w: string) => void; rate?: number; onRate?: () => void; playing?: boolean; dense?: boolean; big?: number }) {
   const parts = wordParts(card);
   // Cards start at the top at full size (centering them made the auto-fit shrink the text — user, 25 Nov 2026).
   return <View style={{ gap: 10 }}>
     <LearnView chip="Yeni söz" phrases={card.word.split(/\s*·\s*/)} az={card.az} reading={card.reading} ipa={card.pronunciation} structure={card.structure}
-      notes={card.notes} example={{ en: card.example, az: card.exampleAz }} scenes={card.scenes} shortForm={card.shortForm} onPlay={onPlay} onWord={onWord} rate={rate} onRate={onRate} playing={playing} dense={dense} glossParts={parts.length > 0} />
+      notes={card.notes} example={{ en: card.example, az: card.exampleAz }} scenes={card.scenes} shortForm={card.shortForm} onPlay={onPlay} onWord={onWord} rate={rate} onRate={onRate} playing={playing} dense={dense} big={big} glossParts={parts.length > 0} />
     {parts.length ? <WordParts parts={parts} onPlay={onPlay} thNote={!card.notes?.some(n => /\bth\b/i.test(n))} /> : null}
   </View>;
 }
