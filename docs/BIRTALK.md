@@ -233,6 +233,14 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 
 ## 9. Gözləyən işlər
 
+> **⚠ NÖVBƏTİ SÖHBƏTİN İŞİ — ekranın sığması (29 Nov 2026, istifadəçi: “dünəndən bəri bu xətanın qabağını ala bilmirik”).**
+> **Problem:** `DesignLesson.tsx`-də sığma sistemi üç qatdır və bir-biri ilə ziddiyyət təşkil edir: (1) hündürlük modeli (`natural`, `shownHeight`, `free`/`onWork` işarələri, `CONTENT_PAD`, `FIT_SAFE`), (2) şəkil faktoru `art`, (3) real ölçmə `visualCap` (`measureInWindow`: `startRef`/`endRef`/`footerRef`). Telefonda görünən xətalar: cavab düymələri “Yoxla”nın altında kəsilir (Uyğunlaşdır, Söhbəti tamamla); **Nömrəni yığ** (Bölmə 2, Dərs 2) sığmır, kart kiçilmir, əvəzinə ekran sürüşür və klaviaturanın altında böyük boşluq qalır (`s.work` flex:1 uzanır).
+> **Plan (istifadəçi razıdır, hissə-hissə, hər hissə ayrıca push):**
+> 1. **Sistemi sadələşdir:** üç qatı sil, bir qayda: məzmun **təbii hündürlüyündə** (flex uzanmadan) bir dəfə ölçülür; ekrandan böyükdürsə əvvəl şəkil (`art`, `ART_MIN`-ə qədər), sonra bütün kart kiçilir; ən kiçikdə də sığmırsa yalnız onda sürüşmə. Hər yeni ekran ən yuxarıdan açılır. İş sahəsi məzmundan uzun olmasın (boşluq yığılmasın). Bütün tapşırıq növlərində yoxla (söz kartları, şəkilli, klaviatura, çat, daşlar).
+> 2. **Avtomatik “Ekran yoxlaması”:** ayar (dişli) düyməsinin içində yalnız istifadəçinin görəcəyi rejim — bütün dərslərin bütün ekranlarını özü bir-bir açır, real ölçür, sonda siyahı: “sığmayan ekranlar: Bölmə X, Dərs Y, kart Z”.
+> 3. **Sürətli təkrar (daşlar), `StonesReview.tsx`:** “Başlanğıc” nişanı yol sahəsinin altında kəsilir (`END`-i artır); dalğa xətləri sözlərin üstündən keçir — sıraların **arasına** köçür, daha solğun et.
+> Qayda: hər addımdan əvvəl nə ediləcəyini de, “başla”nı gözlə.
+
 **İstifadəçinin qərarı lazımdır**
 1. Personaj adları (maskot, qız, oğlan, xarici dost) və tətbiqin yekun adı.
 2. 4 istifadə olunmayan şəkil (`d1/greet-entrance`, `d1/farewell-door`, `u3/club`, `u3/passport`) — silinsin, yoxsa harasa qoyulsun.
