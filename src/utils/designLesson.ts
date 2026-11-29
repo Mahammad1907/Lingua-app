@@ -3,7 +3,39 @@ import type { DesignLesson, DesignTask, DragTask, ExplainCard, Explanation, Intr
 import { resolveNames } from '../config/characters';
 import { assessPacketAnswer, normalizePacketAnswer, type PacketVerdict } from './packetAnswer';
 
-export type FlowCard = IntroCard | TeachCard | WordCard | ExplainCard | DesignTask;
+/** Quick review of OLD words between cards (“Addım daşları” screen, 29 Nov 2026): built at run time, not written in data. */
+export interface StonePair { key: string; en: string; az: string; decoy: string; right: boolean }
+export interface StonesCard { type: 'stones'; id: string; number: number; pairs: StonePair[]; goal: string }
+export type FlowCard = IntroCard | TeachCard | WordCard | ExplainCard | DesignTask | StonesCard;
+
+/** Words taught on the “Yeni söz” cards of the given lessons, split where a card holds two (six · seven / altı · yeddi). */
+export function taughtWords(lessons: DesignLesson[]): { key: string; en: string; az: string }[] {
+  const out: { key: string; en: string; az: string }[] = []; const seen = new Set<string>();
+  for (const l of lessons) for (const c of l.cards) {
+    if (c.type !== 'word') continue;
+    const en = c.word.split(/\s*·\s*/), az = c.az.split(/\s*·\s*/);
+    const parts = en.length === az.length ? en.map((e, i) => [e, az[i]]) : [[c.word, c.az]];
+    parts.forEach(([e, a], i) => {
+      const word = e.trim(), mean = a.trim();
+      if (!word || !mean || /[{}\[\]…·]/.test(word + mean) || word.length > 22 || mean.length > 28 || seen.has(word.toLowerCase())) return;
+      seen.add(word.toLowerCase()); out.push({ key: `${l.id}::${c.id}::${i}`, en: word, az: mean });
+    });
+  }
+  return out;
+}
+
+/** Up to `n` rows: words missed before first (`missed`, most first), the rest at random; each with a decoy from the same pool. */
+export function pickStones(pool: { key: string; en: string; az: string }[], missed: Record<string, number>, n = 6, rnd = Math.random): StonePair[] {
+  if (pool.length < 4) return [];
+  const shuffled = [...pool].sort(() => rnd() - .5);
+  const ordered = [...shuffled.filter(w => missed[w.key]).sort((a, b) => missed[b.key] - missed[a.key]), ...shuffled.filter(w => !missed[w.key])];
+  return ordered.slice(0, Math.min(n, pool.length - 1)).map(w => {
+    // A decoy never looks like a second right answer (Goodbye! / Bye!): no shared meaning, neither word inside the other.
+    const bare = (x: string) => x.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
+    const others = shuffled.filter(o => o.key !== w.key && o.az !== w.az && !bare(o.en).includes(bare(w.en)) && !bare(w.en).includes(bare(o.en)));
+    return { key: w.key, en: w.en, az: w.az, decoy: others[Math.floor(rnd() * others.length)]?.en ?? '', right: rnd() < .5 };
+  }).filter(p => p.decoy);
+}
 export type Verdict = 'correct' | 'wrong' | 'unknown' | 'empty';
 
 export interface Graded {

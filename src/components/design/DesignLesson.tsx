@@ -13,13 +13,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { DesignLesson as Lesson, IntroCard, TwoTask, Who } from '../../data/designLessonTypes';
 import { useUserStore } from '../../store/userStore';
 import { carryKey, useCarryStore } from '../../store/carryStore';
-import { getDesignLesson } from '../../data/designLessons';
+import { designLessons, getDesignLesson } from '../../data/designLessons';
+import StonesReview from './StonesReview';
 import { isPass } from '../../utils/examResults';
 import { ART_MIN, ArtFit, ArtReport, useArtFit, useArtLayout } from './fit';
 import { useReviewStore } from '../../store/reviewStore';
 import { useVocabularyStore } from '../../store/vocabularyStore';
 import {
-  gradeChoice, gradeDrag, gradeMatch, gradeProfile, gradeText, gradeTwo, isTask, joinTiles, lessonFlow, lessonTaskIds, resolveLesson, reviewTask, statusLabels, taskStatus,
+  gradeChoice, gradeDrag, gradeMatch, gradeProfile, gradeText, gradeTwo, isTask, joinTiles, lessonFlow, pickStones, taughtWords, type StonesCard, lessonTaskIds, resolveLesson, reviewTask, statusLabels, taskStatus,
   type FlowCard, type Graded, type TaskRecord, type TwoGraded,
 } from '../../utils/designLesson';
 import type { TaskEvidence } from '../../utils/lessonEvidence';
@@ -98,11 +99,29 @@ export default function DesignLesson({ source }: { source: Lesson }) {
     return m;
   }, [carried]);
   const carriedVerdict = useRef<Record<string, boolean>>({});
-  const flow = useMemo(() => [...carried.map(c => c.task), ...lessonFlow(lesson).filter(c => lesson.exam || c.type !== 'intro').map(c => {
-    if (!isTask(c)) return c;
-    const t = swapped.has(c.id) ? reviewTask(lesson, c.id) ?? c : c;
-    return lesson.exam ? t : shuffleOptions(t);
-  })], [lesson, swapped, carried]);
+  // “Sürətli təkrar” (29 Nov 2026, user): OLD words from the lessons before this one, on stepping stones — at the start
+  // of some lessons and in the middle of others (fixed per lesson). Not in exams, review sessions or the first lesson.
+  const stones = useMemo((): StonesCard | null => {
+    if (lesson.exam || lesson.reviewOf) return null;
+    const at = designLessons.findIndex(l => l.id === lesson.id);
+    if (at <= 0) return null;
+    const pairs = pickStones(taughtWords(designLessons.slice(0, at).filter(l => !l.exam)), useCarryStore.getState().wordMisses);
+    return pairs.length >= 4 ? { type: 'stones', id: `stones-${lesson.id}`, number: 0, pairs, goal: 'Dərsə davam' } : null;
+  }, [lesson]);
+  const flow = useMemo(() => {
+    const own = lessonFlow(lesson).filter(c => lesson.exam || c.type !== 'intro').map(c => {
+      if (!isTask(c)) return c;
+      const t = swapped.has(c.id) ? reviewTask(lesson, c.id) ?? c : c;
+      return lesson.exam ? t : shuffleOptions(t);
+    });
+    if (stones) {
+      const middle = [...lesson.id].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 2 === 1;
+      let at = 0;
+      if (middle) { at = Math.floor(own.length / 2); while (at < own.length && !(isTask(own[at - 1]) && (isTask(own[at]) || own[at]?.type === 'word'))) at++; if (at >= own.length) at = 0; }
+      own.splice(at, 0, stones);
+    }
+    return [...carried.map(c => c.task), ...own];
+  }, [lesson, swapped, carried, stones]);
   const retry = (id: string): FlowCard | undefined => {
     if (!swapped.has(id)) return reviewTask(lesson, id);
     const main = lessonFlow(lesson).find(c => c.id === id);
@@ -252,8 +271,10 @@ export default function DesignLesson({ source }: { source: Lesson }) {
   const visualDone = visualCap.card === cardKey && visualCap.done;
   const endRef = useRef<View>(null); const footerRef = useRef<View>(null); const startRef = useRef<View>(null);
   const ready = measured && bottom.card === cardKey;
+  // The stones screen fills the screen by itself (its path area takes the free height): no shrinking.
+  const fullCard = current?.type === 'stones';
   useEffect(() => {
-    if (!ready || keyboardOpen || !viewport.h || !natural) return;
+    if (fullCard || !ready || keyboardOpen || !viewport.h || !natural) return;
     // 1. Pictures: one exact size that fills the free space (never above full size, never below ART_MIN).
     const full = pics.current.card === cardKey ? Object.values(pics.current.h).reduce((a, b) => a + b, 0) : 0;
     if (full > 0) {
@@ -294,7 +315,9 @@ export default function DesignLesson({ source }: { source: Lesson }) {
   const [settled, setSettled] = useState(false);
   useEffect(() => { setSettled(false); shown.value = 0; const id = setTimeout(() => setSettled(true), 400); return () => clearTimeout(id); }, [cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    if (settled || !ready || !viewport.h || !natural) return;
+    if (settled) return;
+    if (fullCard) { const id = setTimeout(() => setSettled(true), 30); return () => clearTimeout(id); }
+    if (!ready || !viewport.h || !natural) return;
     const fits = keyboardOpen || (visualDone && fitState <= cap && shownHeight(fitState) <= viewport.h - FIT_SAFE) || (fitState <= MIN_FIT && art <= ART_MIN);
     if (fits) { const id = setTimeout(() => setSettled(true), 30); return () => clearTimeout(id); }
   }, [settled, ready, natural, viewport.h, keyboardOpen, art, fitState, dense, picTick, visualDone, cap]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -616,6 +639,8 @@ export default function DesignLesson({ source }: { source: Lesson }) {
     if (showResult) return lesson.exam ? <ExamResult lesson={lesson} records={records} finish={finish} /> : <ResultView lesson={lesson} records={records} finish={finish} />;
     if (!current) return null;
     if (current.type === 'intro') return <IntroView card={current} title={lesson.title} size={imageSize} />;
+    if (current.type === 'stones') return <StonesReview pairs={current.pairs} goal={current.goal} onSpeak={t => speak(t, 0.85)}
+      onDone={(missed, hit) => { const c = useCarryStore.getState(); missed.forEach(k => c.missWord(k)); hit.forEach(k => c.hitWord(k)); next(); }} />;
     if (current.type === 'word') return <WordView card={current} onPlay={(t, r) => speak(t, r ?? 0.85)} onWord={setGloss} rate={rate} playing={playing} dense={dense}
       onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(current.word.split(/\s*·\s*/).join('. '), 0.85); }} />;
     if (current.type === 'explain') return <TeacherView card={current} onPlay={t => speak(t, 0.85)} />;
@@ -803,6 +828,7 @@ export default function DesignLesson({ source }: { source: Lesson }) {
   const footer = (() => {
     if (showResult) return finish ? <MainButton label={lesson.result.button} onPress={exit} arrow /> : null;
     if (!current) return null;
+    if (current.type === 'stones') return null; // the path ends the screen by itself
     if (current.type === 'intro') return <MainButton label={current.start} onPress={next} arrow />;
     if (current.type === 'explain') return <MainButton label="Başa düşdüm" onPress={() => { useRulesStore.getState().markSeen(current.id); next(); }} arrow />;
     if (current.type === 'teach') return <MainButton label="Davam et" onPress={next} arrow />;
