@@ -883,7 +883,10 @@ export default function DesignLesson({ source }: { source: Lesson }) {
     <Sheet visible={Boolean(ruleOpen)} onClose={() => setRuleOpen(null)} tall title={ruleOpen ? ruleOfTaskTitle(ruleOpen) : ''} icon="layers">
       {ruleOpen ? <ScrollView style={{ maxHeight: 560 }}>{(() => { const c = ruleCard(ruleOpen); return c ? <TeacherView card={c} onPlay={t => speak(t, 0.85)} /> : null; })()}</ScrollView> : null}
     </Sheet>
-    <ExplainSheet onSay={t => speak(t)} visible={explainOpen} explain={result && result.kind !== 'unverified' ? result.graded.explain : undefined} onClose={() => setExplainOpen(false)} onReport={() => { setExplainOpen(false); setTimeout(() => setReportOpen(true), SHEET_GAP); }} />
+    <ExplainSheet onSay={t => speak(t)} visible={explainOpen} parts={!result || result.kind === 'unverified' ? []
+      // Two messages (30 Nov 2026, user): every wrong message gets its own explanation, not only the first one.
+      : result.kind === 'two' && current?.type === 'two' ? current.fields.flatMap(f => { const g = result.graded.fields[f.id]; return g?.status === 'wrong' && g.explain ? [{ label: f.label, explain: g.explain }] : []; })
+      : result.graded.explain ? [{ label: '', explain: result.graded.explain }] : []} onClose={() => setExplainOpen(false)} onReport={() => { setExplainOpen(false); setTimeout(() => setReportOpen(true), SHEET_GAP); }} />
     <ReportSheet visible={reportOpen} onClose={() => setReportOpen(false)} context={reportContext} />
     <MenuPopover visible={menuOpen} onClose={() => setMenuOpen(false)} top={insets.top + 58} items={[
       { label: 'Xəta bildir', icon: 'alert', onPress: () => setTimeout(() => setReportOpen(true), SHEET_GAP) },

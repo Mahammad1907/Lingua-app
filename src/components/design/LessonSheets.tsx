@@ -106,35 +106,44 @@ function englishSentence(text: string) {
   return words.length > 0 && known >= Math.max(1, Math.ceil(words.length * .6)) ? words : undefined;
 }
 
-export function ExplainSheet({ visible, explain, onClose, onReport, onSay }: { visible: boolean; explain?: Graded['explain']; onClose: () => void; onReport: () => void; onSay?: (t: string) => void }) {
+export function ExplainSheet({ visible, parts, onClose, onReport, onSay }: { visible: boolean;
+  /** One part per wrong answer; two-message tasks give one per wrong message, each with its label (30 Nov 2026). */
+  parts: { label: string; explain: NonNullable<Graded['explain']> }[]; onClose: () => void; onReport: () => void; onSay?: (t: string) => void }) {
   const [open, setOpen] = useState('');
-  if (!explain) return null;
+  if (!parts.length) return null;
   const row = (label: string, body: ReactNode, mine?: boolean) => <View style={s.exRow} key={label}>
     <Text style={ds.label}>{label}</Text>
     <View style={[s.exBox, mine && s.exMine]}>{typeof body === 'string' ? <Text style={ds.strong}>{body}</Text> : body}</View>
   </View>;
-  // Word by word: the first accepted English answer, each word with its meaning and job.
-  const right = englishSentence(explain.answers.split(/\s+\/\s+|;\s*/)[0]);
-  const mine = englishSentence(explain.yourAnswer);
-  const rightSet = new Set((right ?? []).map(w => w.toLowerCase()));
-  const yours = mine && right ? <Text style={ds.strong}>{mine.map((w, i) => {
-    const lw = w.toLowerCase(); const extra = !rightSet.has(lw); const moved = !extra && right[i]?.toLowerCase() !== lw;
-    return <Text key={i} style={extra ? s.wordExtra : moved ? s.wordMoved : undefined}>{w}{i < mine.length - 1 ? ' ' : ''}</Text>;
-  })}</Text> : explain.yourAnswer;
-  const legend = mine && right ? <Text style={ds.small}><Text style={s.wordExtra}>qırmızı</Text> — artıq və ya səhv söz · <Text style={s.wordMoved}>narıncı</Text> — yeri dəyişib</Text> : null;
+  const part = ({ label, explain }: { label: string; explain: NonNullable<Graded['explain']> }, pi: number) => {
+    // Word by word: the first accepted English answer, each word with its meaning and job.
+    const right = englishSentence(explain.answers.split(/\s+\/\s+|;\s*/)[0]);
+    const mine = englishSentence(explain.yourAnswer);
+    const rightSet = new Set((right ?? []).map(w => w.toLowerCase()));
+    const yours = mine && right ? <Text style={ds.strong}>{mine.map((w, i) => {
+      const lw = w.toLowerCase(); const extra = !rightSet.has(lw); const moved = !extra && right[i]?.toLowerCase() !== lw;
+      return <Text key={i} style={extra ? s.wordExtra : moved ? s.wordMoved : undefined}>{w}{i < mine.length - 1 ? ' ' : ''}</Text>;
+    })}</Text> : explain.yourAnswer;
+    const legend = mine && right ? <Text style={ds.small}><Text style={s.wordExtra}>qırmızı</Text> — artıq və ya səhv söz · <Text style={s.wordMoved}>narıncı</Text> — yeri dəyişib</Text> : null;
+    const key = (w: string) => `${pi}:${w}`;
+    return <View key={pi} style={{ gap: 14 }}>
+      {label ? <Text style={[ds.strong, { color: d.purple }, pi > 0 && { marginTop: 10 }]}>{label}</Text> : null}
+      {row('Sənin cavabın', <View style={{ gap: 4 }}>{typeof yours === 'string' ? <Text style={ds.strong}>{yours}</Text> : yours}{legend}</View>, true)}
+      {row('Uyğun cavablar', nameSlot(explain.answers))}
+      {right ? row('Söz-söz', <View style={{ gap: 8 }}>
+        <View style={s.wordRow}>{right.map((w, i) => <Pressable key={i} accessibilityRole="button" accessibilityHint="Mənasını gör və dinlə" onPress={() => { setOpen(key(w)); onSay?.(w); }}
+          style={[s.wordChip, open === key(w) && s.wordChipOn]}><Text style={[s.wordChipText, open === key(w) && { color: '#fff' }]}>{w}</Text></Pressable>)}</View>
+        {right.map(w => glossOf(w)).some(Boolean) ? <View style={{ gap: 4 }}>{right.map((w, i) => { const g = glossOf(w); return g ? <Text key={i} style={[ds.body, open === key(w) && { color: d.purple }]}>
+          <Text style={{ ...font.extrabold }}>{w}</Text> — {g.az}{g.role ? ` (${g.role})` : ''}</Text> : null; })}</View> : null}
+      </View>) : null}
+      {row('Səbəb', explain.reason)}
+      {row('Qısa qayda', explain.rule)}
+      {row('Yeni nümunə', nameSlot(explain.example))}
+    </View>;
+  };
   return <Sheet visible={visible} onClose={onClose} dismissible={false} title="Mənə başa sal" icon="bulb" tall
     right={<Pressable accessibilityRole="button" accessibilityLabel="Xəta bildir" onPress={onReport} hitSlop={6} style={s.flag}><Icon name="flag" size={18} color={d.lavenderText} /></Pressable>}>
-    {row('Sənin cavabın', <View style={{ gap: 4 }}>{typeof yours === 'string' ? <Text style={ds.strong}>{yours}</Text> : yours}{legend}</View>, true)}
-    {row('Uyğun cavablar', nameSlot(explain.answers))}
-    {right ? row('Söz-söz', <View style={{ gap: 8 }}>
-      <View style={s.wordRow}>{right.map((w, i) => <Pressable key={i} accessibilityRole="button" accessibilityHint="Mənasını gör və dinlə" onPress={() => { setOpen(w); onSay?.(w); }}
-        style={[s.wordChip, open === w && s.wordChipOn]}><Text style={[s.wordChipText, open === w && { color: '#fff' }]}>{w}</Text></Pressable>)}</View>
-      {right.map(w => glossOf(w)).some(Boolean) ? <View style={{ gap: 4 }}>{right.map((w, i) => { const g = glossOf(w); return g ? <Text key={i} style={[ds.body, open === w && { color: d.purple }]}>
-        <Text style={{ ...font.extrabold }}>{w}</Text> — {g.az}{g.role ? ` (${g.role})` : ''}</Text> : null; })}</View> : null}
-    </View>) : null}
-    {row('Səbəb', explain.reason)}
-    {row('Qısa qayda', explain.rule)}
-    {row('Yeni nümunə', nameSlot(explain.example))}
+    {parts.map(part)}
     {/* Placeholder (user, 25 Nov 2026): reminds us of the AI follow-up. Works once the paid AI server exists (BIRTALK §9); hide before release if still empty. */}
     <View accessibilityRole="button" accessibilityState={{ disabled: true }} accessibilityLabel="Daha çox soruş. Tezliklə" style={s.askSoon}>
       <Icon name="chat" size={18} color={d.purpleDisabledText} /><Text style={s.askSoonText}>Daha çox soruş</Text>

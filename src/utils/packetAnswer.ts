@@ -94,6 +94,12 @@ function assessNormalizedAnswer(value: string, rule: PacketRule, voice = false):
   return { status, criteria, message: status === 'correct' ? 'Cavab tapşırığa uyğundur.' : status === 'unknown' ? voice ? 'Səsli cavab dəqiq tanınmadı. Yenidən danış.' : 'Cavabını yaz.' : detected === 'unknown' ? 'Yazılışı və tapşırıqda istənən mənanı yoxla.' : `Bu hissəni tamamla: ${criteria.filter((c) => !c.passed).map((c) => c.goal).join(', ') || 'situasiyaya uyğun bir məna seç'}.` };
 }
 
+/** Contractions written without the apostrophe. Words that are also real English words (its, were, well, ill, hell,
+ *  shell, wed, id) stay out, so a real word is never rewritten. */
+const NO_APOSTROPHE: Record<string, string> = {
+  whats: "what's", thats: "that's", wheres: "where's", hows: "how's", whos: "who's", hes: "he's", shes: "she's",
+  im: "I'm", youre: "you're", theyre: "they're", dont: "don't", doesnt: "doesn't", isnt: "isn't", arent: "aren't", cant: "can't",
+};
 // Fuzz only written English spelling. Names, short grammar words and real-word
 // substitutions stay exact; recognition uncertainty is never repaired this way.
 export function assessPacketAnswer(value: string, rule: PacketRule, voice = false): PacketVerdict {
@@ -108,6 +114,16 @@ export function assessPacketAnswer(value: string, rule: PacketRule, voice = fals
   }
   const original = assessNormalizedAnswer(value, rule, voice);
   if (voice || original.status === 'correct' || !value.trim()) return original;
+  // A forgotten apostrophe (30 Nov 2026, user: “whats your telephone number?” was marked as the wrong meaning) is a
+  // small spelling slip: the answer counts, with a note. Only forms that are not other English words (never its, were, ill…).
+  const raw = value.trim().split(/\s+/);
+  const withApostrophe = raw.map(w => { const m = /^([A-Za-z]+)([.,!?]*)$/.exec(w); const fix = m && NO_APOSTROPHE[m[1].toLowerCase()];
+    return fix ? (m![1][0] === m![1][0].toUpperCase() ? fix[0].toUpperCase() + fix.slice(1) : fix) + m![2] : w; });
+  if (withApostrophe.some((w, i) => w !== raw[i])) {
+    const verdict = assessNormalizedAnswer(withApostrophe.join(' '), rule);
+    if (verdict.status === 'correct') return { ...verdict, message: 'Məna düzdür. Apostrof unudulub.',
+      spellingCorrections: raw.flatMap((w, i) => w === withApostrophe[i] ? [] : [{ before: w.replace(/[.,!?]+$/, ''), after: withApostrophe[i].replace(/[.,!?]+$/, '') }]) };
+  }
   const words = normalizePacketAnswer(value).split(' ');
   if (words.length > 40) return original;
   const targets = rule.exact || !rule.goals?.length
