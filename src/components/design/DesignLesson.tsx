@@ -690,7 +690,7 @@ export default function DesignLesson({ source }: { source: Lesson }) {
       {/* Matching screens show only the instruction (user, 25 Nov 2026): the situation line adds nothing there. */}
       {mascotTalks ? <SayBubble who="F" text={instruction} /> : <SituationCard lines={task.type === 'match'
         ? [task.mode === 'order' ? (task.gaps ? 'Boşluğa toxun, sonra sözü seç.' : 'Balonlara toxun, söhbəti sıraya düz.')
-          : task.mode === 'reply' ? 'Cümləyə toxun, sonra cavabını seç.' : 'İfadəyə toxun, sonra mənasını seç.'] : clean} />}
+          : task.mode === 'reply' ? 'Cümləyə toxun, sonra cavabını seç.' : 'İfadəyə toxun, sonra mənasını seç.'] : clean} dense={dense} />}
       {mascotTalks && context ? <SituationCard lines={[context]} /> : null}
       {/* Work area at its natural height; the free space (pad) goes above it, so it sits in the middle (29 Nov 2026). */}
       <View style={[s.work, dense && s.workDense, pad > 0 && { marginTop: pad }]}>
@@ -728,7 +728,7 @@ export default function DesignLesson({ source }: { source: Lesson }) {
         mark={single ? markOf(single.status) : undefined} onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'choice' && spotsShown && !task.map ? <SceneSpots scenes={task.scenes} spots={task.spots!} value={choice} disabled={Boolean(result && result.kind !== 'unverified')}
         mark={single ? markOf(single.status) : undefined} onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
-      {task.type === 'match' ? <MatchBoard task={task} pairs={pairs} active={activeRow} disabled={Boolean(result)} marks={single?.rows} onSay={say}
+      {task.type === 'match' ? <MatchBoard task={task} pairs={pairs} active={activeRow} disabled={Boolean(result)} marks={single?.rows} onSay={say} dense={dense}
         onActive={en => { setActiveRow(en); if (pairs[en]) setPairs(p => { const { [en]: _gone, ...rest } = p; return rest; }); setNotice(''); }}
         onPlace={az => { const target = activeRow && !pairs[activeRow] ? activeRow : task.rows.find(r => !pairs[r.en])?.en; if (!target) return;
           setPairs(p => ({ ...p, [target]: az })); setNotice(''); setActiveRow(task.rows.find(r => r.en !== target && !pairs[r.en])?.en ?? ''); }} /> : null}

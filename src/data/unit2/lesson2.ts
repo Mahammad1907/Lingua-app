@@ -177,12 +177,12 @@ export const lesson2Part2: DesignLesson = {
       type: 'write', id: 'u2d2_c12', number: 12, title: 'Cavab yaz', why: 'Nömrənin düz olduğunu təsdiqlədin.', hint: 'Nömrə düzdür — onun sualına razılıqla cavab ver.',
       prompt: 'Kurs yoldaşın nömrəni yazıb yoxlayır. Nömrə düzdür.\nTəsdiqlə.', placeholder: 'Cavabını yaz',
       chat: { partner: 'Kurs yoldaşı', from: 'G', lines: [{ from: 'G', text: '050 321 45 67? Is that right?' }] }, rule: yes,
-      variants: [other("Yes, that's right.", ex("Yes, that's right.", 'Nömrə düzdür, ona görə razılıq bildirirsən.', "Is that right? — Yes, that's right.", "Oh five five… Is that right? — Yes, that's right."))],
+      variants: [{ match: { words: ['yes', 'yeah', 'yep', 'yes yes'] }, short: "Tam cavab ver: Yes, that's right.", explain: ex("Yes, that's right.", 'Təkcə “yes” azdır. Nömrənin düz olduğunu tam ifadə ilə təsdiqlə.', "Is that right? — Yes, that's right.", "Yes, that's right.") }, other("Yes, that's right.", ex("Yes, that's right.", 'Nömrə düzdür, ona görə razılıq bildirirsən.', "Is that right? — Yes, that's right.", "Oh five five… Is that right? — Yes, that's right."))],
       review: {
         title: 'Cavab yaz', why: 'Nömrənin düz olduğunu təsdiqlədin.', hint: 'Nömrə düzdür — onun sualına razılıqla cavab ver.',
         prompt: 'İdman zalının qəbulu nömrəni mesajla yoxlayır. Nömrə düzdür.\nTəsdiqlə.', placeholder: 'Cavabını yaz',
         chat: { partner: 'İdman zalının qəbulu', from: 'B', lines: [{ from: 'B', text: '055 219 03 88? Is that right?' }] }, rule: yes,
-        variants: [other("Yes, that's right.", ex("Yes, that's right.", 'Nömrə düzdür, ona görə razılıq bildirirsən.', "Is that right? — Yes, that's right.", "Yes, that's right."))],
+        variants: [{ match: { words: ['yes', 'yeah', 'yep', 'yes yes'] }, short: "Tam cavab ver: Yes, that's right.", explain: ex("Yes, that's right.", 'Təkcə “yes” azdır. Nömrənin düz olduğunu tam ifadə ilə təsdiqlə.', "Is that right? — Yes, that's right.", "Yes, that's right.") }, other("Yes, that's right.", ex("Yes, that's right.", 'Nömrə düzdür, ona görə razılıq bildirirsən.', "Is that right? — Yes, that's right.", "Yes, that's right."))],
       },
     },
     {

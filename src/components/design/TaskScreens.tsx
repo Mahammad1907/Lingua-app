@@ -250,12 +250,12 @@ export function GapSentence({ before, after, options, value, onPick, onSay, mark
 }
 
 /** “Kim nə dedi?”: sentence bubbles with a meaning slot; meanings below. Tap a slot, then a meaning (or just a meaning: it fills the first empty slot). */
-export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disabled }: {
+export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disabled, dense }: {
   task: MatchTask; pairs: Record<string, string>; active: string; onActive: (en: string) => void; onPlace: (az: string) => void; onSay?: (t: string) => void;
-  marks?: Record<string, 'correct' | 'wrong'>; disabled?: boolean;
+  marks?: Record<string, 'correct' | 'wrong'>; disabled?: boolean; dense?: boolean;
 }) {
-  if (task.mode === 'order' && task.gaps) return <GapBoard task={task} pairs={pairs} active={active} onActive={onActive} onPlace={onPlace} onSay={onSay} marks={marks} disabled={disabled} />;
-  if (task.mode === 'order') return <OrderBoard task={task} pairs={pairs} active={active} onActive={onActive} onPlace={onPlace} onSay={onSay} marks={marks} disabled={disabled} />;
+  if (task.mode === 'order' && task.gaps) return <GapBoard task={task} pairs={pairs} active={active} onActive={onActive} onPlace={onPlace} onSay={onSay} marks={marks} disabled={disabled} dense={dense} />;
+  if (task.mode === 'order') return <OrderBoard task={task} pairs={pairs} active={active} onActive={onActive} onPlace={onPlace} onSay={onSay} marks={marks} disabled={disabled} dense={dense} />;
   const reply = task.mode === 'reply';
   const used = new Set(Object.values(pairs));
   const meanings = [...task.rows.map(r => r.az), ...task.extra].sort((a, b) => a.localeCompare(b, reply ? 'en' : 'az'));
@@ -263,21 +263,23 @@ export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, mark
   const target = active && !pairs[active] ? active : task.rows.find(r => !pairs[r.en])?.en;
   // Redesign (25 Nov 2026): one white card per sentence (avatar · sentence · ▶, full-width slot under it),
   // then the answers as a borderless 2×2 grid. Green/red only after Yoxla.
-  return <View style={{ gap: 14 }}>
-    <View style={{ gap: 10 }}>
+  // Compact (30 Nov 2026): only when the screen does not fit — smaller avatar/▶/slot/chips, tighter gaps; text sizes stay.
+  const av = dense ? 32 : 40;
+  return <View style={{ gap: dense ? 8 : 14 }}>
+    <View style={{ gap: dense ? 6 : 10 }}>
       {task.rows.map(r => {
         const value = pairs[r.en], mark = marks?.[r.en], on = target === r.en && !disabled && !value;
         const slotStyle = value ? s.mSlotFilled : on ? s.mSlotActive : s.mSlotWaiting;
-        return <View key={r.en} style={s.mCard}>
+        return <View key={r.en} style={[s.mCard, dense && s.mCardDense]}>
           <View style={s.mTop}>
-            {r.avatar ? <View style={s.mAvatar}><Image source={r.avatar} style={{ width: 40, height: 40 }} contentFit="cover" /></View> : <Avatar who={r.from ?? 'other'} size={40} />}
+            {r.avatar ? <View style={[s.mAvatar, dense && { width: av, height: av, borderRadius: av / 2 }]}><Image source={r.avatar} style={{ width: av, height: av }} contentFit="cover" /></View> : <Avatar who={r.from ?? 'other'} size={av} />}
             <Text style={s.mEn} numberOfLines={2}>{nameSlot(r.en)}</Text>
-            {onSay ? <SoundButton soft size={38} label={`Dinlə: ${r.en}`} onPress={() => onSay(r.en)} /> : null}
+            {onSay ? <SoundButton soft size={dense ? 32 : 38} label={`Dinlə: ${r.en}`} onPress={() => onSay(r.en)} /> : null}
           </View>
           <Pressable accessibilityRole="button" disabled={disabled}
             accessibilityLabel={value ? `${r.en}: ${value}. Silmək üçün toxun` : `${r.en}: ${reply ? 'cavabı' : 'mənası'} boşdur${on ? ', seçilib' : ''}`}
             onPress={() => { tapHaptic(); onActive(r.en); }}
-            style={[s.mSlot, slotStyle,
+            style={[s.mSlot, dense && { minHeight: 38 }, slotStyle,
               mark === 'correct' && { backgroundColor: d.greenSoft, borderColor: d.green, borderWidth: 1.5 }, mark === 'wrong' && { backgroundColor: d.redSoft, borderColor: d.red, borderWidth: 1.5 }]}>
             {/* Plain fade (25 Nov 2026): the spring zoom made the answer jump inside the slot. */}
             {value ? <Reanimated.View key={value} entering={FadeIn.duration(180)} style={s.mFilledRow}>
@@ -289,13 +291,13 @@ export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, mark
         </View>;
       })}
     </View>
-    <View style={s.mGrid}>
+    <View style={[s.mGrid, dense && { rowGap: 6 }]}>
       {meanings.map(m => {
         const gone = used.has(m);
         return <Reanimated.View key={`${m}|${gone}`} entering={gone ? undefined : FadeIn.duration(180)} style={s.mCell}>
           <Pressable accessibilityRole="button" accessibilityState={{ disabled: disabled || gone }} disabled={disabled || gone}
             onPress={() => { tapHaptic(); if (reply) onSay?.(m); onPlace(m); }}
-            style={({ pressed }) => [s.mChip, gone ? s.mChipUsed : shadow, pressed && { transform: [{ scale: .96 }] }]}>
+            style={({ pressed }) => [s.mChip, dense && { minHeight: 42 }, gone ? s.mChipUsed : shadow, pressed && { transform: [{ scale: .96 }] }]}>
             <Text numberOfLines={2} style={[s.mChipText, gone && { color: d.purpleDisabledText }]}>{nameSlot(m)}</Text>
           </Pressable>
         </Reanimated.View>;
@@ -313,14 +315,14 @@ function trayOrder(items: string[]): string[] {
 
 /** “Söhbəti sırala”: numbered places for each turn (girl left, boy right); tap a bubble below to put it in the next empty place,
  *  tap a placed bubble to send it back. Bubbles speak when tapped. */
-function OrderBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disabled }: {
+function OrderBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disabled, dense }: {
   task: MatchTask; pairs: Record<string, string>; active: string; onActive: (en: string) => void; onPlace: (az: string) => void; onSay?: (t: string) => void;
-  marks?: Record<string, 'correct' | 'wrong'>; disabled?: boolean;
+  marks?: Record<string, 'correct' | 'wrong'>; disabled?: boolean; dense?: boolean;
 }) {
   const used = new Set(Object.values(pairs));
   const tray = trayOrder([...task.rows.map(r => r.az), ...task.extra]);
   const speaker = new Map(task.rows.map(r => [r.az, r.from]));
-  return <View style={{ gap: 10 }}>
+  return <View style={{ gap: dense ? 6 : 10 }}>
     {task.rows.map(r => {
       const value = pairs[r.en], mark = marks?.[r.en], right = r.from === 'B';
       const color = mark === 'correct' ? d.greenText : mark === 'wrong' ? d.redText : undefined;
@@ -348,16 +350,16 @@ function OrderBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disa
 
 /** “Söhbəti tamamla” (25 Nov 2026): the conversation stands in order, each line misses one taught word.
  *  Tap a gap (or just pick — the next empty gap fills), choose the word below; tap a filled gap to take it back. */
-function GapBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disabled }: {
+function GapBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disabled, dense }: {
   task: MatchTask; pairs: Record<string, string>; active: string; onActive: (en: string) => void; onPlace: (az: string) => void; onSay?: (t: string) => void;
-  marks?: Record<string, 'correct' | 'wrong'>; disabled?: boolean;
+  marks?: Record<string, 'correct' | 'wrong'>; disabled?: boolean; dense?: boolean;
 }) {
   const used = Object.values(pairs);
   const tray = trayOrder([...task.rows.map(r => r.az), ...task.extra]);
   const target = active && !pairs[active] ? active : task.rows.find(r => !pairs[r.en])?.en;
   const left = (w: string) => tray.filter(x => x === w).length - used.filter(x => x === w).length;
   // Bigger bubbles and chips (user, 25 Nov 2026: “the screen is empty, the cards are small”); the fit still shrinks long talks.
-  return <View style={{ gap: 14 }}>
+  return <View style={{ gap: dense ? 8 : 14 }}>
     {task.rows.map(r => {
       const value = pairs[r.en], mark = marks?.[r.en], right = r.from === 'B', on = target === r.en && !disabled && !value;
       const color = mark === 'correct' ? d.greenText : mark === 'wrong' ? d.redText : d.purple;
@@ -951,6 +953,7 @@ const s = StyleSheet.create({
   pillText: { color: d.ink, fontSize: 21, ...font.extrabold },
   matchRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   mCard: { backgroundColor: '#fff', borderRadius: 20, padding: 12, gap: 10, ...shadow, shadowOpacity: .07, shadowRadius: 14, shadowOffset: { width: 0, height: 4 } },
+  mCardDense: { padding: 8, gap: 6 },
   mTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   mAvatar: { width: 40, height: 40, borderRadius: 20, overflow: 'hidden', backgroundColor: d.purpleSoft },
   mEn: { flex: 1, color: d.ink, fontSize: 17, ...font.extrabold },

@@ -41,7 +41,8 @@ const patterns: Partial<Record<PacketGoal, RegExp>> = {
   askEmail: /\bwhat is your (?:e ?-?mail)(?: address)?\b/g,
   askAge: /\bhow old are you\b/g,
   confirm: /\bis (?:that|it) (?:right|correct)\b/g,
-  confirmYes: /\byes(?: that is (?:right|correct)| it is)?\b/g,
+  // A bare “yes” is not enough (30 Nov 2026, user): the taught phrase “(Yes,) that's right.” or the short answer “Yes, it is.”
+  confirmYes: /\b(?:(?:yes )?(?:that|it) is (?:right|correct)|yes it is)\b/g,
   // Bölmə 3
   askFrom: /\bwhere are you from\b/g,
   askLive: /\bwhere do you live\b/g,
