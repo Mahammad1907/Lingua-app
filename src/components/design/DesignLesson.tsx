@@ -69,14 +69,22 @@ function shuffleOptions<T extends FlowCard>(t: T): T {
   return { ...t, options: o };
 }
 
-export default function DesignLesson({ source }: { source: Lesson }) {
+/** One measured screen of the “Ekran yoxlaması” (30 Nov 2026): how far it is over the room, and what the fit did. */
+export interface AuditRow { lessonId: string; lesson: string; unit: number; number: number; title: string; variant: 'main' | 'review'; over: number; scroll: boolean; dense: boolean; art: number; done: boolean }
+/** Screen check (developer only): open every card of the lesson one after another, measure, report, move on.
+ *  No sound, no progress, no stones / carried tasks; the review variant shows only the tasks that have one. */
+export interface LessonAudit { variant: 'main' | 'review'; onCard: (row: AuditRow) => void; onDone: () => void }
+
+export default function DesignLesson({ source, audit }: { source: Lesson; audit?: LessonAudit }) {
   const lesson = useMemo(() => resolveLesson(source), [source]);
+  const auditRef = useRef(audit); auditRef.current = audit;
   // The opening “Bu dərsdə” screen is not shown in lessons (user, 20 Nov 2026); exams keep theirs (rules, 70 %).
   // A repeated lesson is not the same lesson again (28 Nov 2026, user): once it was completed, about half of the tasks
   // come in their second version (`review`: other situation, other answer), and on every attempt the answer options
   // of plain choice tasks are shuffled. The first attempt keeps the written order. Exams are never changed.
   // A swapped task's mistake comes back in its main version (see `retry`).
   const swapped = useMemo(() => {
+    if (audit) return new Set<string>(audit.variant === 'review' ? lesson.cards.filter(c => isTask(c as FlowCard) && (c as { review?: unknown }).review).map(c => c.id) : []);
     const done = useUserStore.getState().completedLessons.includes(lesson.id);
     if (lesson.exam || !done) return new Set<string>();
     return new Set(lesson.cards.filter(c => isTask(c as FlowCard) && (c as { review?: unknown }).review && Math.random() < 0.5).map(c => c.id));
@@ -84,6 +92,7 @@ export default function DesignLesson({ source }: { source: Lesson }) {
   // “Keçən dərsdə səhv etmişdin” (28 Nov 2026, user): tasks wrong twice in an earlier lesson open this one (max 2),
   // in the other version. They are practice only: not part of this lesson's score, retry or schedule (src/store/carryStore.ts).
   const carried = useMemo(() => {
+    if (audit) return [] as { key: string; task: FlowCard }[];
     if (lesson.exam || lesson.reviewOf) return [] as { key: string; task: FlowCard }[];
     return useCarryStore.getState().pick(lesson.id).flatMap(item => {
       const src0 = getDesignLesson(item.lessonId); if (!src0) return [];
@@ -104,6 +113,7 @@ export default function DesignLesson({ source }: { source: Lesson }) {
   // others (fixed per lesson); a second screen near the end when 9+ words are due. Not in exams, review sessions or
   // the first lessons.
   const stones = useMemo((): StonesCard[] => {
+    if (audit) return [];
     if (lesson.exam || lesson.reviewOf) return [];
     const at = designLessons.findIndex(l => l.id === lesson.id);
     if (at <= 0) return [];
@@ -123,8 +133,8 @@ export default function DesignLesson({ source }: { source: Lesson }) {
     const own = lessonFlow(lesson).filter(c => lesson.exam || c.type !== 'intro').map(c => {
       if (!isTask(c)) return c;
       const t = swapped.has(c.id) ? reviewTask(lesson, c.id) ?? c : c;
-      return lesson.exam ? t : shuffleOptions(t);
-    });
+      return lesson.exam || audit ? t : shuffleOptions(t);
+    }).filter(c => !audit || audit.variant === 'main' || swapped.has(c.id));
     if (stones.length) {
       // A gap between two task cards (never inside a word / explanation run), at or after `from`.
       const gapFrom = (from: number) => { let i = from; while (i < own.length && !(isTask(own[i - 1]) && (isTask(own[i]) || own[i]?.type === 'word'))) i++; return i < own.length ? i : -1; };
@@ -308,9 +318,24 @@ export default function DesignLesson({ source }: { source: Lesson }) {
   useEffect(() => { if (settled) shown.value = withTiming(1, { duration: 160 }); }, [settled]); // eslint-disable-line react-hooks/exhaustive-deps
   const fadeStyle = useAnimatedStyle(() => ({ opacity: shown.value }));
   const canScroll = keyboardOpen || fitNow.scroll;
+  // Screen check: once the card is fitted (or after 3 s at most), note the result and open the next card.
+  const auditNow = useRef({ box, fitNow, viewH: viewport.h }); auditNow.current = { box, fitNow, viewH: viewport.h };
+  useEffect(() => {
+    const a = auditRef.current; if (!a || showResult || reviewing) return;
+    const card = flow[index]; if (!card) { a.onDone(); return; }
+    const id = setTimeout(() => {
+      const { box: b, fitNow: f, viewH } = auditNow.current;
+      const over = b.card === cardKey && b.h > 0 ? Math.round(b.h - b.pad - (viewH - CONTENT_PAD - FIT_SAFE)) : 0;
+      const title = 'title' in card && card.title ? card.title : 'word' in card && card.word ? card.word : card.type;
+      a.onCard({ lessonId: lesson.id, lesson: lessonLabel(lesson), unit: lesson.unit ?? 1, number: card.number ?? index + 1, title, variant: a.variant,
+        over, scroll: f.scroll, dense: f.dense, art: f.art, done: f.done });
+      if (index + 1 >= flow.length) a.onDone(); else setIndex(index + 1);
+    }, fitNow.done || fullCard ? 600 : 3000);
+    return () => clearTimeout(id);
+  }, [index, fitNow.done, fullCard, showResult, reviewing, flow, cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (attempt || reviewMode) return;
+    if (attempt || reviewMode || auditRef.current) return;
     const id = useUserStore.getState().beginLesson(lesson.id, 'session', [], lessonTaskIds(lesson));
     setAttempt(id);
   }, [attempt, lesson, reviewMode]);
@@ -319,6 +344,7 @@ export default function DesignLesson({ source }: { source: Lesson }) {
   useFocusEffect(useCallback(() => () => stopAudio(), [stopAudio]));
 
   const speak = useCallback((value: string, rate = 0.85, listening = false) => {
+    if (auditRef.current) return; // screen check: silent
     const request = ++sequence.current; setSoundError(false);
     // Normal-speed buttons follow the speed pill; buttons that are slow on purpose (“Yavaş”) keep their own rate.
     if (rate >= 0.8) rate = rate * (SPEED_FACTOR[rateRef.current] ?? 1);
@@ -891,6 +917,8 @@ export default function DesignLesson({ source }: { source: Lesson }) {
     <MenuPopover visible={menuOpen} onClose={() => setMenuOpen(false)} top={insets.top + 58} items={[
       { label: 'Xəta bildir', icon: 'alert', onPress: () => setTimeout(() => setReportOpen(true), SHEET_GAP) },
       ...(audio ? [{ label: 'Səs açılmır', icon: 'muted' as const, onPress: () => { stopAudio(); setTechnical(true); setTextShown(true); setTextVisible(true); } }] : []),
+      // Developer only (Expo Go / dev build), never in the store app: the screen check of every lesson screen.
+      ...(__DEV__ && !audit ? [{ label: 'Ekran yoxlaması', icon: 'layers' as const, onPress: () => { stopAudio(); router.push('/audit'); } }] : []),
     ]} />
     <WordSheet word={word} lesson={lesson} onClose={() => setWord(null)} onPlay={t => speak(t)} />
   </KeyboardAvoidingView>;

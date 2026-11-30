@@ -180,7 +180,7 @@ export function ReportSheet({ visible, onClose, context }: { visible: boolean; o
 }
 
 /** Small ⋮ dropdown. */
-export function MenuPopover({ visible, onClose, items, top }: { visible: boolean; onClose: () => void; top: number; items: { label: string; icon: 'alert' | 'muted'; onPress: () => void }[] }) {
+export function MenuPopover({ visible, onClose, items, top }: { visible: boolean; onClose: () => void; top: number; items: { label: string; icon: 'alert' | 'muted' | 'layers'; onPress: () => void }[] }) {
   return <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
     <Pressable accessibilityLabel="Menyunu bağla" style={StyleSheet.absoluteFill} onPress={onClose} />
     <View style={[s.menu, shadow, { top }]}>
