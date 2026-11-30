@@ -66,6 +66,9 @@ export function Header({ progress, onBack, onMenu, streak = 0 }: { title?: strin
 
 /** The lesson's own label (“Dərs 1”, “Bölmə imtahanı” …), given once by the lesson screen to every card. */
 export const LessonCaption = createContext('');
+/** Compact mode of the lesson screen (30 Nov 2026): true only when the card does not fit. Shared parts read it and
+ *  get tighter (padding, heights, small icons) — text sizes stay. One switch for every screen type. */
+export const DenseFit = createContext(false);
 const upAz = (v: string) => v.replace(/i/g, 'İ').toUpperCase();
 /** THE screen-type label, the same on every lesson screen (rule G7, 24 Nov 2026): icon + “DƏRS 1 · NÖV”. */
 export function KindChip({ kind, icon }: { kind: string; icon: IconName }) {
@@ -135,12 +138,15 @@ export function AudioPanel({ playing, onPlay, avatar, name, title, sub, seconds,
   const subtitle = sub ?? 'Səsli mesaj';
   // One compact card (28 Nov 2026, user: the picture had no room): avatar, who / what, ▶ and speed in one row,
   // the Glow Line under them. About 50 pt lower than the old two-row card.
-  return <View style={[s.audio, shadow]}>
+  const dense = useContext(DenseFit);
+  // A spoken sentence (title) goes under the row, full width (30 Nov 2026, user: squeezed between avatar and ▶ it
+  // broke into six lines and the screen had to scroll). The row keeps avatar · who + length · speed · ▶.
+  return <View style={[s.audio, dense && { paddingTop: 10, gap: 4 }, shadow]}>
     <View style={s.audioTop}>
       {avatar ? <View style={s.avatar}>{avatar}</View> : null}
       <View style={{ flex: 1, gap: 1 }}>
-        {title ?? (name ? <Text style={s.audioName} numberOfLines={1}>{resolveNames(name)}</Text> : null)}
-        <Text style={title || name ? s.audioSub : s.audioName} numberOfLines={1}>{resolveNames(subtitle)} · <Text accessibilityLabel={`Uzunluq ${total} saniyə`}>{mm}</Text></Text>
+        {!title && name ? <Text style={s.audioName} numberOfLines={1}>{resolveNames(name)}</Text> : null}
+        <Text style={name && !title ? s.audioSub : s.audioName} numberOfLines={1}>{resolveNames(subtitle)} · <Text accessibilityLabel={`Uzunluq ${total} saniyə`}>{mm}</Text></Text>
       </View>
       <Pressable accessibilityRole="button" accessibilityLabel={`Sürət ${rate}x. Dəyişmək üçün toxun`} onPress={() => { tapHaptic(); onRate(); }} hitSlop={6} style={({ pressed }) => [s.slowPill, s.slowPillSmall, pressed && { opacity: .8 }]}>
         <Text style={s.slowPillText}>{rate}x</Text>
@@ -149,13 +155,15 @@ export function AudioPanel({ playing, onPlay, avatar, name, title, sub, seconds,
         <Icon name={playing ? 'pause' : 'play'} size={24} color="#fff" />
       </Pop>
     </View>
-    <GlowLine active={playing} rate={rate} height={22} />
+    {title ? <View>{title}</View> : null}
+    <GlowLine active={playing} rate={rate} height={dense ? 16 : 22} />
   </View>;
 }
 
 /** The task's situation (28 Nov 2026, user: the plain grey line did not draw the eye): a white card with a purple frame
  *  and icon on every task screen; the last line — what to do — is bold. */
-export function SituationCard({ lines, dense }: { lines: string[]; dense?: boolean }) {
+export function SituationCard({ lines, dense: denseProp }: { lines: string[]; dense?: boolean }) {
+  const dense = useContext(DenseFit) || denseProp;
   const shown = lines.map(l => l.trim()).filter(Boolean);
   if (!shown.length) return null;
   // Compact (30 Nov 2026): only when the screen does not fit — less padding, same text size.
@@ -177,8 +185,9 @@ export function ChoiceOption({ label, selected, state, onPress, disabled }: { la
   }, [selected, k, tint]);
   const a = useAnimatedStyle(() => ({ transform: [{ scale: k.value }] }));
   const glow = useAnimatedStyle(() => ({ opacity: tint.value }));
+  const dense = useContext(DenseFit);
   return <APressable accessibilityRole="radio" accessibilityState={{ selected, disabled }} accessibilityLabel={label} disabled={disabled} onPress={() => { tapHaptic(); onPress(); }}
-    style={[s.choice, { borderColor: border }, state && { borderWidth: 2 }, selected && !state && { borderWidth: 2 }, a]}>
+    style={[s.choice, dense && { minHeight: 50, paddingVertical: 6 }, { borderColor: border }, state && { borderWidth: 2 }, selected && !state && { borderWidth: 2 }, a]}>
     {!state ? <Reanimated.View pointerEvents="none" style={[s.choiceTint, glow]} /> : null}
     <View style={[s.radio, selected && { borderColor: border }]}>{selected ? <View style={[s.radioDot, { backgroundColor: border }]} /> : null}</View>
     <Text style={s.choiceText}>{nameSlot(label)}</Text>
@@ -188,9 +197,10 @@ export function ChoiceOption({ label, selected, state, onPress, disabled }: { la
 export function Field({ value, onChange, placeholder, state, editable = true, label, onSubmit, onSend, sendDisabled }: { value: string; onChange: (v: string) => void; placeholder: string; state?: 'correct' | 'wrong'; editable?: boolean; label?: string; onSubmit?: () => void;
   /** Chat screens: a round purple ↑ inside the right edge sends the message. */ onSend?: () => void; sendDisabled?: boolean }) {
   const [focused, setFocused] = useState(false);
+  const dense = useContext(DenseFit);
   const input = <TextInput accessibilityLabel={label ?? placeholder} value={value} onChangeText={onChange} placeholder={placeholder} placeholderTextColor="#9A9FB2" onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
     editable={editable} autoCapitalize="none" autoCorrect={false} spellCheck={false} maxLength={200} returnKeyType={onSend ? 'send' : 'done'} onSubmitEditing={onSend ?? onSubmit} submitBehavior={onSend ? 'submit' : 'blurAndSubmit'}
-    style={[s.field, onSend && { paddingRight: 64 }, focused && s.fieldFocus, state === 'wrong' && { borderColor: d.red }, state === 'correct' && { borderColor: d.green }]} />;
+    style={[s.field, dense && { minHeight: 50 }, onSend && { paddingRight: 64 }, focused && s.fieldFocus, state === 'wrong' && { borderColor: d.red }, state === 'correct' && { borderColor: d.green }]} />;
   if (!onSend) return input;
   const off = sendDisabled || !editable || !value.trim();
   return <View>{input}

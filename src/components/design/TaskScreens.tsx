@@ -2,7 +2,7 @@
 // Principle: every task is a small conversation — speech bubbles, avatars, a message thread.
 // No paired two-column buttons, no 2×2 picture grids, no 3D button shadows, no gradients or emoji.
 import { Image } from 'expo-image';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import Reanimated, { FadeIn, FadeInDown, FadeOut, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, ClipPath, Defs, G, Path, Rect } from 'react-native-svg';
@@ -11,7 +11,7 @@ import { missingScenes, sceneImage } from '../../config/sceneImages';
 import type { ChatLine, ExplainCard, MatchTask, WordCard, Who } from '../../data/designLessonTypes';
 import { glossOf } from '../../data/unit1/glossary';
 import Icon, { type IconName } from './Icons';
-import { ds, KindChip, nameSlot, Pop, tapHaptic } from './parts';
+import { DenseFit, ds, KindChip, nameSlot, Pop, tapHaptic } from './parts';
 import { useArtFit, useArtLayout } from './fit';
 import { d, font, radius, shadow } from './theme';
 
@@ -117,21 +117,23 @@ export function ChatThread({ partner, from, lines, mine, placeholder, mark, chip
   /** ↑ was tapped (before Yoxla): the bubble pops into place and the partner “types…” for a moment. */ posted?: boolean;
   /** The partner's reaction, shown only after a correct check (Dərs 1: emoji only; later: taught words). */ reply?: string;
 }) {
+  const dense = useContext(DenseFit);
   const now = new Date(), clock = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
   // A typed message appears only once it is sent with ↑ (like a real chat — user, 28 Nov 2026: typing showed a bubble
   // already, so ↑ seemed to do nothing). Chip answers are built in place.
   const showMine = Boolean(chips || (mine && (posted || sent)));
   return <View style={[s.thread, shadow]}>
-    <View style={s.threadHead}>
-      <Avatar who={from} size={44} />
+    <View style={[s.threadHead, dense && { paddingVertical: 6 }]}>
+      <Avatar who={from} size={dense ? 34 : 44} />
       <View style={{ flex: 1 }}>
         <Text style={s.threadName} numberOfLines={1}>{nameSlot(partner)}</Text>
         <Text style={s.threadSub}>Onlayn</Text>
       </View>
       {help}
     </View>
-    <View style={s.threadBody}>
-      <View style={s.today}><Text style={s.todayText}>Bu gün</Text></View>
+    {/* Compact (30 Nov 2026): smaller head, no “Bu gün”, no minimum height — only when the screen does not fit. */}
+    <View style={[s.threadBody, dense && { gap: 6, paddingVertical: 10, minHeight: 0 }]}>
+      {dense ? null : <View style={s.today}><Text style={s.todayText}>Bu gün</Text></View>}
       {lines.map((l, i) => {
         // A message without words (👋) is not read aloud.
         const speakable = /[A-Za-z]/.test(l.text) && Boolean(onSay);

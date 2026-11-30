@@ -3,12 +3,12 @@
 // bubbles (✎ to edit, ▶ after the check) and a dashed “waiting” bubble for the next message. The input under the card
 // has a ↑ button; after ↑ the partner “types…” for half a second and the next step slides in. Yoxla opens when every
 // message is sent. The partner's reaction (emoji in Dərs 1, taught words later) appears only after a correct check.
-import { useEffect, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Reanimated, { FadeInDown } from 'react-native-reanimated';
 import type { ChatLine, Who } from '../../data/designLessonTypes';
 import Icon from './Icons';
-import { nameSlot, tapHaptic } from './parts';
+import { DenseFit, nameSlot, tapHaptic } from './parts';
 import { Avatar, Pops, SoundButton, TapText, TypingDots } from './TaskScreens';
 import { d, font, shadow } from './theme';
 
@@ -21,6 +21,7 @@ export function ChatTimeline({ partner, from, lines, steps, editing, checked, he
   /** Yoxla was pressed: bubbles are final (▶ instead of ✎). */ checked: boolean;
   help?: ReactNode; onEdit: (i: number) => void; onSay?: (t: string) => void; onWord?: (w: string) => void;
 }) {
+  const dense = useContext(DenseFit);
   // Which steps are revealed: step 0 always; step i after step i-1 was sent and the partner finished “typing”.
   const [typingAfter, setTypingAfter] = useState(-1);
   const [shown, setShown] = useState(() => Math.max(1, steps.findIndex(s => !s.sent) < 0 ? steps.length : steps.findIndex(s => !s.sent) + 1));
@@ -30,11 +31,11 @@ export function ChatTimeline({ partner, from, lines, steps, editing, checked, he
   }, [lastSent]); // eslint-disable-line react-hooks/exhaustive-deps
   return <View style={[s.card, shadow]}>
     <View style={s.head}>
-      <Avatar who={from} size={44} />
+      <Avatar who={from} size={dense ? 34 : 44} />
       <Text style={s.name} numberOfLines={1}>{nameSlot(partner)}</Text>
       {help}
     </View>
-    <View style={s.body}>
+    <View style={[s.body, dense && { gap: 8, paddingVertical: 10, minHeight: 0 }]}>
       {steps.map((st, i) => i >= shown ? null : <Reanimated.View key={st.id} entering={i ? FadeInDown.duration(320) : undefined} style={{ gap: 10 }}>
         <View style={s.pill}><Text style={s.pillText}>{st.pill}</Text></View>
         {i === 0 ? lines.map((l, k) => <View key={k} style={s.inRow}><Avatar who={l.from} size={30} /><View style={s.inBubble}><TapText text={l.text} style={s.text} onWord={onWord} /></View></View>) : null}

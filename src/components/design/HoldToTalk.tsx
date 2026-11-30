@@ -1,7 +1,7 @@
 import { AudioModule, RecordingPresets, setAudioModeAsync, useAudioPlayer, useAudioRecorder, useAudioRecorderState } from 'expo-audio';
 import * as Haptics from 'expo-haptics';
 import * as Speech from 'expo-speech';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useLessonSpeech } from '../../hooks/useLessonSpeech';
 import { SPEECH_DEBUG } from '../../utils/speechEngine';
@@ -9,6 +9,8 @@ import { safelyReadRecorder, safelyStopRecorder } from '../../utils/recordedAudi
 import type { SpokenAnswer, UnverifiedRecording } from '../../utils/speechTurn';
 import Icon from './Icons';
 import VoiceOrb, { ORB, ORB_BOX } from './VoiceOrb';
+import { DenseFit } from './parts';
+const DENSE_ORB = 0.78;
 import { d, font } from './theme';
 
 /**
@@ -154,8 +156,11 @@ function MicView({ active, level, disabled, status, message, onIn, onOut }: { ac
   // While listening only the orb is on screen (user, 25 Nov 2026): no icon, no words. Texts keep their space (opacity) so nothing jumps.
   const sub = status || 'Buraxanda cavabın göndəriləcək.';
   const hide = active ? { opacity: 0 } : null;
+  // Compact (30 Nov 2026): only when the screen does not fit — the orb is drawn smaller (its own graphic only,
+  // never the card) and the second hint line goes away.
+  const dense = useContext(DenseFit);
   return <View style={s.wrap}>
-    <View style={s.orbBox}>
+    <View style={[s.orbBox, dense && { transform: [{ scale: DENSE_ORB }], marginVertical: -45 - (ORB_BOX * (1 - DENSE_ORB)) / 2 }]}>
       <VoiceOrb active={active} disabled={disabled} level={level} />
       <Pressable accessibilityRole="button" accessibilityLabel={active ? 'Dinləyirəm. Susanda cavabın göndəriləcək.' : 'Mikrofon. Basılı saxla və danış, və ya bir dəfə toxun və danış. Susanda cavabın göndəriləcək.'} accessibilityState={{ disabled, busy: active }}
         disabled={disabled} onPressIn={pressIn} onPressOut={pressOut} style={s.mic}>
@@ -163,7 +168,7 @@ function MicView({ active, level, disabled, status, message, onIn, onOut }: { ac
       </Pressable>
     </View>
     <Text style={[s.title, hide]}>Basılı saxla və danış</Text>
-    <Text accessibilityLiveRegion="polite" style={[s.sub, hide]}>{sub}</Text>
+    {dense && !status ? null : <Text accessibilityLiveRegion="polite" style={[s.sub, hide]}>{sub}</Text>}
     {message && !active ? <Text accessibilityLiveRegion="polite" style={s.message}>{message}</Text> : null}
   </View>;
 }

@@ -34,7 +34,7 @@ import { DragBoard, ProfileCard } from './NewTaskScreens';
 import { PhotoCard } from './PhotoCard';
 import { ordinal } from '../../utils/ordinal';
 import { isEnglish, ExplainSheet, MenuPopover, ReportSheet, ResultPanel } from './LessonSheets';
-import { AudioPanel, Capsule, accentTitle, Card, Chip, ChoiceOption, Field, Header, KindChip, LessonCaption, MainButton, Sheet, SheetOption, SituationCard, ds, nameSlot } from './parts';
+import { AudioPanel, Capsule, DenseFit, accentTitle, Card, Chip, ChoiceOption, Field, Header, KindChip, LessonCaption, MainButton, Sheet, SheetOption, SituationCard, ds, nameSlot } from './parts';
 import { d, shadow, font } from './theme';
 import { sceneImage } from '../../config/sceneImages';
 import { glossOf } from '../../data/unit1/glossary';
@@ -864,14 +864,14 @@ export default function DesignLesson({ source }: { source: Lesson }) {
       overScrollMode="never" scrollEnabled={canScroll} showsVerticalScrollIndicator={canScroll}
       onLayout={e => setViewport({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
       onContentSizeChange={(_w, h) => setContentHeight(h)}>
-      <ArtFit.Provider value={keyboardOpen ? 1 : art}><ArtReport.Provider value={reportArt}><LessonCaption.Provider value={lessonLabel(lesson)}>
+      <ArtFit.Provider value={keyboardOpen ? 1 : art}><ArtReport.Provider value={reportArt}><LessonCaption.Provider value={lessonLabel(lesson)}><DenseFit.Provider value={dense}>
       {/* Each new card fades in once it has its final size (no visible shrinking steps). */}
       {/* Natural height: only the stones screen stretches to the screen. Invisible until fitted (or ~120 ms). */}
       <Animated.View key={cardKey} style={[fullCard && { flexGrow: 1 }, settled ? fadeStyle : { opacity: 0 }]}
         onLayout={e => { const h = e.nativeEvent.layout.height; setBox(v => v.card === cardKey && Math.abs(v.h - h) < 1 && v.pad === pad ? v : { card: cardKey, h, pad }); }}>
         {learning ? <View style={pad > 0 ? { marginTop: pad } : null}>{body}</View> : body}
       </Animated.View>
-      </LessonCaption.Provider></ArtReport.Provider></ArtFit.Provider>
+      </DenseFit.Provider></LessonCaption.Provider></ArtReport.Provider></ArtFit.Provider>
     </ScrollView>
     {/* The result sheet dims the lesson behind it (taps still reach the ▶ beside sent bubbles). */}
     {sheetUp && !collapsed ? <Animated.View pointerEvents="none" entering={DimIn} style={s.dim} /> : null}
