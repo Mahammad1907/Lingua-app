@@ -1,12 +1,12 @@
 // Task screens approved as mockups (21 Nov 2026): “Söz sürüklə” (drag), “Profil kartı” (profile). “Ailə ağacı” removed 25 Nov 2026 (user).
 // Code-drawn only (react-native-svg + Views); colours from theme `d`; Animated/PanResponder only; reduced motion = no movement.
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { Animated, PanResponder, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import type { DragTask, ProfileTask } from '../../data/designLessonTypes';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import Icon from './Icons';
-import { ds, nameSlot } from './parts';
+import { DenseFit, ds, nameSlot } from './parts';
 import { PhoneKeypad } from './TaskScreens';
 import { d, font, shadow } from './theme';
 
@@ -98,10 +98,12 @@ export function DragBoard({ task, placed, onChange, marks, disabled, onSay }: {
   };
   const live = Object.entries(placed).filter(([pid]) => marks?.[pid] !== 'wrong').map(([, w]) => w);
   const wrongWords = new Set(Object.entries(placed).filter(([pid]) => marks?.[pid] === 'wrong').map(([, w]) => w));
-  return <View style={{ gap: 18 }}>
+  // Compact (30 Nov 2026, screen check): smaller person dots and gaps — text sizes stay.
+  const dense = useContext(DenseFit);
+  return <View style={{ gap: dense ? 10 : 18 }}>
     <View style={t.people}>
       {task.people.map((p, i) => <View key={p.id} style={t.person}>
-        <PersonDot tint={i} size={52} />
+        <PersonDot tint={i} size={dense ? 40 : 52} />
         {p.label ? <Text numberOfLines={1} style={t.personLabel}>{nameSlot(p.label)}</Text> : null}
         <DropSlot label={p.label || `${i + 1}-ci adam`} value={placed[p.id]} mark={marks?.[p.id]} active={Boolean(selected)} disabled={disabled}
           refSet={v => { refs.current[p.id] = v; }}
@@ -131,15 +133,16 @@ export function ProfileCard({ task, values, onChange, marks, notes, disabled, on
     const next = { ...values, [id]: v }; onChange(next);
     if (advance) setActive(task.rows.find(r => r.id !== id && !next[r.id])?.id ?? id);
   };
-  return <View style={{ gap: 14 }}>
-    <View style={[t.card, shadow]}>
-      <View style={t.cardHead}><PersonDot tint={1} size={56} /><Text style={[ds.strong, { flex: 1 }]}>Profil</Text></View>
+  const dense = useContext(DenseFit);
+  return <View style={{ gap: dense ? 8 : 14 }}>
+    <View style={[t.card, dense && { padding: 10, gap: 6 }, shadow]}>
+      <View style={t.cardHead}><PersonDot tint={1} size={dense ? 36 : 56} /><Text style={[ds.strong, { flex: 1 }]}>Profil</Text></View>
       {task.rows.map(r => {
         const m = marks?.[r.id], on = active === r.id && !disabled;
         return <View key={r.id} style={{ gap: 4 }}>
           <Pressable accessibilityRole="button" disabled={disabled} onPress={() => setActive(r.id)} accessibilityState={{ selected: on }}
             accessibilityLabel={`${r.label}: ${values[r.id] || 'boş'}`} accessibilityHint="Bu sətri doldurmaq üçün toxun"
-            style={[t.row, on && t.rowOn, tone(m)]}>
+            style={[t.row, dense && { minHeight: 40 }, on && t.rowOn, tone(m)]}>
             <Text style={t.rowLabel}>{r.label}</Text>
             <Text numberOfLines={1} style={[t.rowValue, { color: ink(m, values[r.id] ? d.ink : d.purpleDisabledText) }]}>{values[r.id] ? nameSlot(values[r.id]) : '—'}</Text>
           </Pressable>

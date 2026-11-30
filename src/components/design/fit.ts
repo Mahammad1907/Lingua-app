@@ -1,9 +1,9 @@
 // Fixed lesson screens (user, 23 Nov 2026): when a card does not fit between the header and the footer, the
-// pictures shrink first (this factor, 1 → ART_MIN); only then is the whole card scaled. Same on iPhone and Android.
+// pictures shrink first (this factor, 1 → ART_MIN); then compact rows; the page scrolls only as the last resort (no card scale since 29 Nov 2026). Same on iPhone and Android.
 import { createContext, useContext, useId } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
 
-export const ART_MIN = 0.55;
+export const ART_MIN = 0.4;
 export const ArtFit = createContext(1);
 export const useArtFit = () => useContext(ArtFit);
 

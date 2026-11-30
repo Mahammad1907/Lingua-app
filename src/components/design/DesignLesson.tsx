@@ -7,7 +7,7 @@ const DimIn = new Keyframe({ 0: { opacity: 0 }, 100: { opacity: 1 } }).duration(
 import { Stack, useFocusEffect, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { setAudioModeAsync } from 'expo-audio';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, BackHandler, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { DesignLesson as Lesson, IntroCard, TwoTask, Who } from '../../data/designLessonTypes';
@@ -743,7 +743,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
         {helpButton}
       </View> : null}
       {repeat && audio ? <><AudioPanel playing={playing} onPlay={() => speak(audio, 0.85)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85); }} /><PhraseCard text={audio} stress={repeat.stress} note={repeat.note} reading={repeat.reading} /></> : null}
-      {task.type === 'choice' && task.gap && task.dialog ? <View style={{ gap: 10 }}>{task.dialog.map((l, i) => <SayBubble key={i} who={l.from} text={l.text} onPlay={() => say(l.text)} onWord={lookUp} />)}</View> : null}
+      {task.type === 'choice' && task.gap && task.dialog ? <View style={{ gap: dense ? 6 : 10 }}>{task.dialog.map((l, i) => <SayBubble key={i} who={l.from} text={l.text} onPlay={() => say(l.text)} onWord={lookUp} />)}</View> : null}
       {task.type === 'choice' && task.gap ? <GapSentence speaker={task.gap.speaker} before={task.gap.before} after={task.gap.after} options={task.options} value={choice} onSay={say}
         pieces={gapDone ? gapPieces(task.gap.before, task.answer, task.gap.after) : undefined} lit={lit?.card === task.id ? lit.index : -1}
         onReplay={gapDone ? () => playPieces(task.id, gapPieces(task.gap!.before, task.answer, task.gap!.after)) : undefined}
@@ -945,13 +945,16 @@ function IntroView({ card, title, size }: { card: IntroCard; title: string; size
 }
 
 function TwoFields({ task, values, onChange, graded, keep }: { task: TwoTask; values: Record<string, string>; onChange: (id: string, v: string) => void; graded?: TwoGraded; keep?: TwoGraded['fields'] }) {
+  const dense = useContext(DenseFit);
   if (task.form) return <FormSheet title={task.form.title} subtitle={task.form.subtitle}>{task.fields.map((f, i) => {
     const kept = keep?.[f.id]?.status === 'correct';
     const status = graded?.fields[f.id]?.status ?? (kept ? 'correct' : undefined);
-    return <View key={f.id} style={{ gap: 4 }}>
-      <Text style={[ds.label, { color: d.purple }]}>{i + 1}. {f.label}</Text>
-      <Field label={f.label} value={values[f.id] ?? ''} onChange={v => onChange(f.id, v)} placeholder={f.placeholder}
-        editable={!graded && !kept} state={status === 'correct' ? 'correct' : status === 'wrong' ? 'wrong' : undefined} />
+    // Compact (30 Nov 2026, screen check: forms were up to 200 pt too tall): the label sits beside its field.
+    return <View key={f.id} style={dense ? { flexDirection: 'row', alignItems: 'center', gap: 10 } : { gap: 4 }}>
+      <Text numberOfLines={2} style={[ds.label, { color: d.purple }, dense && { width: '36%' }]}>{i + 1}. {f.label}</Text>
+      {dense ? <View style={{ flex: 1 }}><Field label={f.label} value={values[f.id] ?? ''} onChange={v => onChange(f.id, v)} placeholder={f.placeholder}
+        editable={!graded && !kept} state={status === 'correct' ? 'correct' : status === 'wrong' ? 'wrong' : undefined} /></View> : <Field label={f.label} value={values[f.id] ?? ''} onChange={v => onChange(f.id, v)} placeholder={f.placeholder}
+        editable={!graded && !kept} state={status === 'correct' ? 'correct' : status === 'wrong' ? 'wrong' : undefined} />}
     </View>;
   })}</FormSheet>;
   return <View style={s.gap}>{task.fields.map(f => {

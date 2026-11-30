@@ -200,7 +200,7 @@ export function Field({ value, onChange, placeholder, state, editable = true, la
   const dense = useContext(DenseFit);
   const input = <TextInput accessibilityLabel={label ?? placeholder} value={value} onChangeText={onChange} placeholder={placeholder} placeholderTextColor="#9A9FB2" onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
     editable={editable} autoCapitalize="none" autoCorrect={false} spellCheck={false} maxLength={200} returnKeyType={onSend ? 'send' : 'done'} onSubmitEditing={onSend ?? onSubmit} submitBehavior={onSend ? 'submit' : 'blurAndSubmit'}
-    style={[s.field, dense && { minHeight: 50 }, onSend && { paddingRight: 64 }, focused && s.fieldFocus, state === 'wrong' && { borderColor: d.red }, state === 'correct' && { borderColor: d.green }]} />;
+    style={[s.field, dense && { minHeight: 44 }, onSend && { paddingRight: 64 }, focused && s.fieldFocus, state === 'wrong' && { borderColor: d.red }, state === 'correct' && { borderColor: d.green }]} />;
   if (!onSend) return input;
   const off = sendDisabled || !editable || !value.trim();
   return <View>{input}

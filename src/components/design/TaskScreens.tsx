@@ -89,12 +89,15 @@ export function SlowButton({ onPress, size = 48 }: { onPress: () => void; size?:
 
 /** What the other person says: avatar, the sentence and a ▶ under it. No sound wave (user, 27 Nov 2026: ▶ is enough). */
 export function SayBubble({ who, text, onPlay, onSlow, playing, onWord }: { who: Who; text: string; onPlay?: () => void; onSlow?: () => void; playing?: boolean; onWord?: (w: string) => void }) {
-  return <View style={[s.sayCard, shadow]}>
-    <Avatar who={who} size={56} />
-    <View style={{ flex: 1, gap: 8 }}>
+  // One row (30 Nov 2026, screen check: “Söhbəti tamamla” was up to 255 pt too tall): avatar · sentence · ▶ —
+  // the ▶ no longer takes its own row under the text, the avatar is smaller. Text size stays.
+  const dense = useContext(DenseFit);
+  return <View style={[s.sayCard, dense && { padding: 10 }, shadow]}>
+    <Avatar who={who} size={dense ? 36 : 44} />
+    <View style={{ flex: 1 }}>
       <TapText text={text} style={s.sayText} onWord={onWord} />
-      {onPlay ? <View style={s.sayAudio}><PlayButton onPress={onPlay} playing={playing} size={44} /></View> : null}
     </View>
+    {onPlay ? <PlayButton onPress={onPlay} playing={playing} size={dense ? 36 : 40} /> : null}
     {onSlow ? <><View style={s.vline} /><SlowButton onPress={onSlow} /></> : null}
   </View>;
 }
@@ -227,8 +230,9 @@ export function GapSentence({ before, after, options, value, onPick, onSay, mark
       {words(after).map((w, i) => <Text key={`a${i}`} style={[s.gapText, i === 0 && /^[.,!?]/.test(w) && { marginLeft: -8 }]}>{w}</Text>)}
     </View>;
   // Natural height (29 Nov 2026): no flex stretching — the lesson screen centres the work area itself.
-  return <View style={{ gap: 18 }}>
-    <View style={{ gap: 22 }}>
+  const dense = useContext(DenseFit);
+  return <View style={{ gap: dense ? 10 : 18 }}>
+    <View style={{ gap: dense ? 10 : 22 }}>
       {sentence}
       <View style={s.gapTools}>
         <Pressable accessibilityRole="button" accessibilityState={{ disabled: !onReplay }} disabled={!onReplay} accessibilityLabel="Dinlə" onPress={() => { tapHaptic(); onReplay?.(); }}
@@ -333,14 +337,14 @@ function OrderBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disa
         {r.from ? <Avatar who={r.from} size={34} /> : null}
         <Pressable accessibilityRole="button" disabled={disabled || !value} onPress={() => onActive(r.en)}
           accessibilityLabel={value ? `${r.en}: ${value}. Geri qaytarmaq üçün toxun` : `${r.en}: boş yer`}
-          style={[s.turnSlot, value ? s.turnFilled : s.slotEmpty, active === r.en && !value && s.slotActive, color && { borderColor: color, backgroundColor: mark === 'correct' ? d.greenSoft : d.redSoft }]}>
+          style={[s.turnSlot, dense && { minHeight: 38, paddingVertical: 4 }, value ? s.turnFilled : s.slotEmpty, active === r.en && !value && s.slotActive, color && { borderColor: color, backgroundColor: mark === 'correct' ? d.greenSoft : d.redSoft }]}>
           {value ? <Text style={[s.turnText, color && { color }]}>{nameSlot(value)}</Text> : null}
         </Pressable>
       </View>;
     })}
-    <View style={s.orderTray}>
+    <View style={[s.orderTray, dense && { gap: 6, padding: 8 }]}>
       {tray.filter(t => !used.has(t)).map(t => <Pressable key={t} accessibilityRole="button" accessibilityHint="Dinlə və növbəti boş yerə qoy" disabled={disabled}
-        onPress={() => { onSay?.(t); onPlace(t); }} style={({ pressed }) => [s.orderChip, pressed && { transform: [{ scale: .97 }] }]}>
+        onPress={() => { onSay?.(t); onPlace(t); }} style={({ pressed }) => [s.orderChip, dense && { minHeight: 38 }, pressed && { transform: [{ scale: .97 }] }]}>
         {speaker.get(t) ? <Avatar who={speaker.get(t)!} size={26} /> : null}
         <Text style={[s.turnText, { flex: 1 }]}>{nameSlot(t)}</Text>
         <View style={s.chipPlay}><SoundIcon size={13} /></View>
@@ -518,6 +522,7 @@ function marked(text: string, forms: string[], style: object) {
  *  lavender and shows a small Glow Line for a moment. */
 function FormCard({ on, onPlay, label, children }: { on: boolean; onPlay: () => void; label: string; children: (play: () => void) => ReactNode }) {
   const [lit, setLit] = useState(false);
+  const dense = useContext(DenseFit);
   const k = useSharedValue(1);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
@@ -528,7 +533,7 @@ function FormCard({ on, onPlay, label, children }: { on: boolean; onPlay: () => 
     timer.current = setTimeout(() => setLit(false), 1500);
   };
   const a = useAnimatedStyle(() => ({ transform: [{ scale: k.value }] }));
-  return <Reanimated.View style={[s.tvForm, on ? s.tvFormOn : null, lit && s.tvFormLit, a]}>
+  return <Reanimated.View style={[s.tvForm, dense && { padding: 8, gap: 2 }, on ? s.tvFormOn : null, lit && s.tvFormLit, a]}>
     <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={play} style={{ gap: 4 }}>
       {children(play)}
     </Pressable>
@@ -554,14 +559,16 @@ export function TeacherView({ card, onPlay }: { card: ExplainCard; onPlay: (t: s
   // The “Diqqət” box slides under the white card above it (design 24 Nov 2026) when the last section has one.
   const lastSec = card.sections[card.sections.length - 1];
   const tucked = Boolean(lastSec && (lastSec.text || lastSec.scale || lastSec.short || lastSec.build));
-  return <View style={{ gap: 12 }}>
+  // Compact (30 Nov 2026, screen check): tighter cards and gaps, smaller avatar and ▶ — text sizes stay.
+  const dense = useContext(DenseFit);
+  return <View style={{ gap: dense ? 8 : 12 }}>
     <View style={{ gap: 2 }}>
       <KindChip kind="Müəllim izahı" icon="bulb" />
       {heading ? <Text accessibilityRole="header" style={s.tvHeading}>{heading}</Text> : null}
     </View>
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-      <Avatar who="M" size={52} />
-      <View style={s.tvBubble}><View style={s.tvTail} /><Text style={ds.body}>{forms.length ? marked(card.lead, forms, { color: d.purple, ...font.extrabold })
+      <Avatar who="M" size={dense ? 40 : 52} />
+      <View style={[s.tvBubble, dense && { paddingVertical: 6 }]}><View style={s.tvTail} /><Text style={ds.body}>{forms.length ? marked(card.lead, forms, { color: d.purple, ...font.extrabold })
         : (card.focus ? card.lead.split(card.focus) : [card.lead]).map((p, i, all) => <Text key={i}>{p}{i < all.length - 1 ? <Text style={{ color: d.purple, ...font.bold }}>{card.focus}</Text> : null}</Text>)}</Text></View>
     </View>
     {card.sections.map((sec, i) => {
@@ -570,13 +577,13 @@ export function TeacherView({ card, onPlay }: { card: ExplainCard; onPlay: (t: s
         {lit => <>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
           {p.tag ? <View style={[s.tvTag, k % 2 ? { backgroundColor: d.purpleSoft } : null]}><Text style={[s.tvTagText, k % 2 ? { color: d.purple } : null]} numberOfLines={1}>{p.tag.toLocaleUpperCase('az')}</Text></View> : <View />}
-          <SoundButton size={40} label={`Dinlə: ${p.en}`} onPress={lit} />
+          <SoundButton size={dense ? 32 : 40} label={`Dinlə: ${p.en}`} onPress={lit} />
         </View>
         <Text style={s.tvFormEn} numberOfLines={1} adjustsFontSizeToFit>{nameSlot(p.en)}</Text>
         <Text style={s.tvFormAz}>{p.az}</Text>
         </>}
       </FormCard>)}</View> : null;
-      const inner = sec.text || sec.scale || sec.short || sec.build ? <View style={s.tvCard}>
+      const inner = sec.text || sec.scale || sec.short || sec.build ? <View style={[s.tvCard, dense && { padding: 12, gap: 8 }]}>
         {label}
         {sec.scale ? <View style={{ gap: 6 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={s.tvScaleEnd}>{sec.scale.left}</Text><Text style={s.tvScaleEnd}>{sec.scale.right}</Text></View>
@@ -595,7 +602,7 @@ export function TeacherView({ card, onPlay }: { card: ExplainCard; onPlay: (t: s
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
             {crossed(sec.short.full, sec.short.drop)}<Text style={[s.tvBig, { color: d.purple }]}>→</Text><Text style={[s.tvBig, { color: d.purple }]}>{sec.short.short}</Text>
             <View style={{ flex: 1 }} />
-            <SoundButton size={44} onPress={() => onPlay(`${sec.short!.full}. ${sec.short!.short}`)} />
+            <SoundButton size={dense ? 36 : 44} onPress={() => onPlay(`${sec.short!.full}. ${sec.short!.short}`)} />
           </View>
           <Text style={[ds.body, { color: d.lavenderText }]}>{sec.short.note}</Text>
         </> : null}
@@ -603,13 +610,13 @@ export function TeacherView({ card, onPlay }: { card: ExplainCard; onPlay: (t: s
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>{sec.build.parts.map((p, k) => <View key={k} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             {k ? <Text style={ds.strong}>+</Text> : null}<View style={[s.tvPair, { flex: 0, backgroundColor: k % 2 ? d.orangeSoft : d.purpleSoft }]}><Text style={ds.strong}>{nameSlot(p)}</Text></View></View>)}</View>
           {sec.build.examples.map(e => <View key={e.en} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-            <SoundButton size={36} label={`Dinlə: ${e.en}`} onPress={() => onPlay(e.en)} />
+            <SoundButton size={dense ? 30 : 36} label={`Dinlə: ${e.en}`} onPress={() => onPlay(e.en)} />
             <View style={{ flex: 1 }}><Text style={ds.strong}>{nameSlot(e.en)}</Text><Text style={[ds.body, { color: d.lavenderText }]}>{e.az}</Text></View></View>)}
         </> : null}
       </View> : null;
-      return <View key={i} style={[{ gap: 8 }, inner ? { zIndex: 1 } : null]}>{pairs && label && !inner ? label : null}{pairs}{inner}</View>;
+      return <View key={i} style={[{ gap: dense ? 6 : 8 }, inner ? { zIndex: 1 } : null]}>{pairs && label && !inner ? label : null}{pairs}{inner}</View>;
     })}
-    {card.attention ? <View style={[s.tvAttention, tucked && s.tvAttentionTucked]}>
+    {card.attention ? <View style={[s.tvAttention, tucked && s.tvAttentionTucked, dense && { padding: 10 }, dense && tucked && { paddingTop: 34 + 10 }]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Icon name="bulb" size={18} color={d.purple} /><Text style={s.tvAttentionTitle}>Diqqət:</Text></View>
       <Text style={ds.body}>{marked(card.attention, forms, bold)}</Text>
     </View> : null}
@@ -714,6 +721,7 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
   // a word that has a picture shows it small beside the phrase instead (28 Nov 2026).
   const word = chip === 'Yeni söz';
   const oneLine = phrases.length > 1 && phrases.join(' · ').length <= 18;
+  // Compact: a list of 3+ phrases (thirteen · fourteen · …) flows as one wrapped line instead of one line each (30 Nov 2026).
   // Roomy by default; compact only on cards that would not fit (user, 25 Nov 2026: “why is it squeezed”).
   const tight = Boolean(dense);
   const art = useArtFit(); const onArt = useArtLayout();
@@ -728,7 +736,7 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
   // A note that only restates the Qısa forma row (“Where's — where is-in qısası”) is hidden too (user, 25 Nov 2026).
   const restatesShort = (n: string) => Boolean(shortForm) && /qısa/i.test(n) && n.toLowerCase().includes(shortForm!.short.toLowerCase().replace('’', "'"));
   const note = notes?.[0] && !(glossParts && pureGloss(notes[0])) && !restatesShort(notes[0].replace(/’/g, "'")) ? notes[0] : '';
-  return <View style={{ gap: 10 }}>
+  return <View style={{ gap: tight ? 6 : 10 }}>
     <View style={{ gap: 4 }}>
       <KindChip kind={chip} icon={chip === 'Yeni söz' ? 'tag' : 'layers'} />
       {title ? <Text accessibilityRole="header" style={ds.title}>{title}</Text> : null}
@@ -746,7 +754,7 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
       {word && image ? <Image source={image} style={[s.wordIcon, tight ? { width: 40, height: 40 } : big > 1 && { width: Math.round(48 * big), height: Math.round(48 * big) }]} contentFit="cover" accessibilityIgnoresInvertColors /> : null}
       <View style={[s.bannerBubble, word && image ? { paddingHorizontal: tight ? 52 : Math.round(60 + 48 * (big - 1)) } : null, tight && { paddingVertical: 8, gap: 4 }]}>
         {/* Short phrase pairs on one line: “Hello! · Hi!” (user, 25 Nov 2026). */}
-        {(oneLine ? [phrases.join(' · ')] : phrases).map(p => <Text key={p} accessibilityRole="header" style={[s.bannerText, big > 1 && { fontSize: Math.round((long ? 24 : 30) * big), lineHeight: Math.round((long ? 30 : 36) * big) }, big === 1 && long && { fontSize: 24, lineHeight: 30 }, tight && phrases.length > 1 && !oneLine && { fontSize: 22, lineHeight: 27 }]}>{nameSlot(p)}</Text>)}
+        {(oneLine || (tight && phrases.length > 2) ? [phrases.join(' · ')] : phrases).map(p => <Text key={p} accessibilityRole="header" style={[s.bannerText, big > 1 && { fontSize: Math.round((long ? 24 : 30) * big), lineHeight: Math.round((long ? 30 : 36) * big) }, big === 1 && long && { fontSize: 24, lineHeight: 30 }, tight && phrases.length > 1 && !oneLine && { fontSize: 22, lineHeight: 27 }]}>{nameSlot(p)}</Text>)}
         {reading ? <Reading text={reading} /> : null}
         {/* ▶ and the lesson speed in one capsule (approved picture, 25 Nov 2026). */}
         <View style={s.audioCapsule}><PlayButton onPress={() => onPlay(spoken)} size={Math.round(44 * big)} label={playing ? 'Dinləmə gedir' : 'Dinlə'} />
@@ -1040,16 +1048,19 @@ const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'];
 const groupDigits = (v: string) => v.replace(/(\d{3})(\d{0,3})(\d{0,2})(\d*)/, (_, a, b, c, rest) => [a, b, c, rest].filter(Boolean).join(' ')) || v;
 export function PhoneKeypad({ value, onChange, disabled, mark, label }: { value: string; onChange: (v: string) => void; disabled?: boolean; mark?: Mark; label: string }) {
   const color = markColor(mark, d.ink);
-  return <View style={n.phone}>
-    <View style={[n.display, mark === 'correct' && { borderColor: d.green }, mark === 'wrong' && { borderColor: d.red }]} accessibilityLabel={`${label}: ${value || 'boş'}`}>
+  // Compact (30 Nov 2026, screen check: every keypad screen was 64 pt too tall): lower keys and display, same widths and text.
+  const dense = useContext(DenseFit);
+  const kh = dense ? 40 : 52;
+  return <View style={[n.phone, dense && { gap: 8 }]}>
+    <View style={[n.display, dense && { paddingVertical: 4 }, mark === 'correct' && { borderColor: d.green }, mark === 'wrong' && { borderColor: d.red }]} accessibilityLabel={`${label}: ${value || 'boş'}`}>
       <Text style={n.displayLabel}>{label}</Text>
-      <Text style={[n.displayText, { color }, !value && { color: d.purpleDisabledText }]} numberOfLines={1} adjustsFontSizeToFit>{value ? groupDigits(value) : '— — —'}</Text>
+      <Text style={[n.displayText, dense && { lineHeight: 34 }, { color }, !value && { color: d.purpleDisabledText }]} numberOfLines={1} adjustsFontSizeToFit>{value ? groupDigits(value) : '— — —'}</Text>
     </View>
-    <View style={n.keys}>
-      {KEYS.map((k, i) => k === '' ? <View key={i} style={n.keySpace} /> : <Pressable key={i} disabled={disabled || (k === '⌫' && !value)}
+    <View style={[n.keys, dense && { rowGap: 6 }]}>
+      {KEYS.map((k, i) => k === '' ? <View key={i} style={[n.keySpace, { height: kh }]} /> : <Pressable key={i} disabled={disabled || (k === '⌫' && !value)}
         accessibilityRole="button" accessibilityLabel={k === '⌫' ? 'Sil' : k}
         onPress={() => onChange(k === '⌫' ? value.slice(0, -1) : (value + k).slice(0, 15))}
-        style={({ pressed }) => [n.key, k === '⌫' && n.keyErase, pressed && { backgroundColor: d.purpleSoft, transform: [{ scale: .96 }] }, disabled && { opacity: .5 }]}>
+        style={({ pressed }) => [n.key, { height: kh, borderRadius: kh / 2 }, k === '⌫' && n.keyErase, pressed && { backgroundColor: d.purpleSoft, transform: [{ scale: .96 }] }, disabled && { opacity: .5 }]}>
         <Text style={[n.keyText, k === '⌫' && { color: d.purple, fontSize: 22 }]}>{k}</Text>
       </Pressable>)}
     </View>
@@ -1086,12 +1097,13 @@ export function LetterBoard({ letters, picked, onPick, onRemove, disabled, mark,
 
 /** “Formanı doldur”: a printed registration form — header band, numbered rows with a line to write on. */
 export function FormSheet({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
+  const dense = useContext(DenseFit);
   return <View style={[n.form, shadow]}>
-    <View style={n.formHead}>
+    <View style={[n.formHead, dense && { paddingVertical: 8 }]}>
       <Icon name="doc" size={22} color="#fff" />
       <View style={{ flex: 1 }}><Text style={n.formTitle}>{title}</Text>{subtitle ? <Text style={n.formSub}>{subtitle}</Text> : null}</View>
     </View>
-    <View style={n.formBody}>{children}</View>
+    <View style={[n.formBody, dense && { padding: 12, gap: 8 }]}>{children}</View>
   </View>;
 }
 
