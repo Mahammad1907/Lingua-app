@@ -154,7 +154,7 @@ export default function StonesReview({ pairs, goal, onSpeak, onDone }: {
         <Animated.View pointerEvents="none" style={[s.orbWrap, orb]}>
           <Animated.View style={[s.orbGlow, glowStyle]} />
           <Svg width={34} height={34}>
-            <Defs><LinearGradient id="orbG" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#FB923C" /><Stop offset=".55" stopColor="#C026D3" /><Stop offset="1" stopColor="#6D28D9" /></LinearGradient></Defs>
+            <Defs><LinearGradient id="orbG" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#FB923C" /><Stop offset="0.55" stopColor="#C026D3" /><Stop offset="1" stopColor="#6D28D9" /></LinearGradient></Defs>
             <Circle cx={17} cy={17} r={15} fill="url(#orbG)" stroke="#FFFFFF" strokeWidth={3} />
             <Circle cx={17} cy={17} r={5} fill="#FFFFFF" />
           </Svg>
