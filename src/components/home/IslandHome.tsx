@@ -5,7 +5,6 @@
 // circle below and enters the next one above, so the name + % labels stay clear; the current lesson is a larger
 // orange node with a breathing halo; the AI zəng card sits on the path in the middle; between two islands only the
 // section-exam trophy (no bridge, no text); tapping a lesson opens a bottom sheet with its parts.
-import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
@@ -25,7 +24,7 @@ export interface IslandLesson { id: string; number: number; title: string; phras
 /** Section exam button under the map (flag). Opens when every lesson of the section is done. */
 export interface IslandExam { id: string; percent: number | null; passed: boolean }
 
-const mascotHead = require('../../../assets/mascot/hood_head.png');
+// No mascot on the home screen (user, 2 Dec 2026): the section header is title + progress only.
 
 // The user's wavy, cloud-like island outline, drawn for a 350 × 800 box.
 const OUTLINE = 'M70 30 C110 6 150 22 176 14 C206 4 238 18 268 22 C312 28 334 70 330 110 C326 150 346 178 340 222 C334 268 312 290 320 336 C328 384 346 410 338 456 C330 500 306 520 314 566 C322 612 342 640 330 686 C318 736 280 770 228 782 C188 792 150 778 116 786 C74 796 34 770 22 728 C10 686 28 650 20 606 C12 560 -2 530 10 486 C22 442 44 420 34 374 C24 328 4 298 14 254 C24 210 48 186 40 142 C32 98 34 54 70 30 Z';
@@ -285,7 +284,6 @@ export function IslandHome({ section, sectionTitle, lessons, completed, partial,
             {headLevel > 0 ? <Circle cx={15} cy={15} r={12} stroke={toneOf(head.section).base} strokeWidth={4} fill="none" strokeLinecap="round" strokeDasharray={`${2 * Math.PI * 12 * headLevel} 80`} transform="rotate(-90 15 15)" /> : null}</Svg>
           <View><Text style={s.progressPct}>{Math.round(headLevel * 100)}%</Text><Text style={s.progressSub}>{head.done}/{head.count} dərs</Text></View>
         </View>
-        <Image source={mascotHead} style={{ width: 44, height: 40 }} contentFit="contain" accessibilityLabel="Maskot" />
       </View>
     </View>
     <ScrollView ref={scrollRef} contentContainerStyle={{ paddingTop: 4, paddingBottom: bottomSpace + 8 }} showsVerticalScrollIndicator={false}
