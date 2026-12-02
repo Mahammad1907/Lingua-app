@@ -7,6 +7,7 @@
 // section-exam trophy (no bridge, no text); tapping a lesson opens a bottom sheet with its parts.
 import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
+import { router } from 'expo-router';
 import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { AccessibilityInfo, Animated, Easing, Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { ordinal } from '../../utils/ordinal';
@@ -19,6 +20,10 @@ import { d, font, shadow } from '../design/theme';
 import { HomeIcon } from './HomeIcon';
 import LessonIcon, { type LessonIconName } from './LessonIcon';
 import { APP_NAME } from '../../utils/onboarding';
+import { useSkillStore, lessonFaded } from '../../store/skillStore';
+import { CAN_DO } from '../../data/canDo';
+import { SIGNAL_LABEL, SKILLS, needsRefresh, signalOf, skillFill } from '../../utils/skills';
+import { SignalBars, SkillRing } from '../design/SkillVisuals';
 
 export interface IslandLesson { id: string; number: number; title: string; phrases?: string; parts?: { id: string; title: string }[]; minutes?: number; icon?: LessonIconName }
 /** Section exam button under the map (flag). Opens when every lesson of the section is done. */
@@ -85,6 +90,7 @@ export function IslandHome({ section, sectionTitle, lessons, completed, partial,
   const active = locked ? -1 : lessons.findIndex(l => !isDone(l));
   const finished = count > 0 && doneCount === count;
   const examOpen = finished || allOpen;
+  const skills = useSkillStore(st => st.lessons); const nowMs = Date.now();
   const percentOf = (l: IslandLesson) => l.parts ? Math.round(l.parts.reduce((a, p) => a + partPct(p.id), 0) / l.parts.length) : partPct(l.id);
   const activePart = active >= 0 ? percentOf(lessons[active]) / 100 : 0;
   // Soft pulsing light on the part of the path being filled; still when the system asks for reduced motion.
@@ -209,22 +215,22 @@ export function IslandHome({ section, sectionTitle, lessons, completed, partial,
           onPress={() => { tapHaptic(); setOpen(lesson); }}
           style={[s.node, { left: p.x - size / 2, top: p.y - size / 2, width: size, height: size, borderRadius: size / 2 }, isHot && s.nodeHot]}>
           {isHot ? <LinearGradient colors={['#F97316', '#EA580C']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[StyleSheet.absoluteFill, { borderRadius: size / 2 }]} /> : null}
-          <Svg width={size} height={size} style={StyleSheet.absoluteFill}>
-            {lesson.parts ? lesson.parts.map((part, k) => {
-              const gap = 7, half = c / lesson.parts!.length, len = half - gap, fill = len * partPct(part.id) / 100;
-              const at = `rotate(${-90 + k * 360 / lesson.parts!.length} ${size / 2} ${size / 2})`;
-              return <G key={part.id}>
-                <Circle cx={size / 2} cy={size / 2} r={r} stroke={isHot ? 'rgba(255,255,255,.35)' : 'rgba(255,255,255,0)'} strokeWidth={4} fill="none" strokeDasharray={`${len} ${c}`} strokeDashoffset={-gap / 2} transform={at} />
-                {fill > 0 ? <Circle cx={size / 2} cy={size / 2} r={r} stroke={isHot ? '#fff' : RING} strokeWidth={4} fill="none" strokeLinecap="round"
-                  strokeDasharray={`${fill} ${c}`} strokeDashoffset={-gap / 2} transform={at} /> : null}
-              </G>;
-            }) : pct > 0 ? <Circle cx={size / 2} cy={size / 2} r={r} stroke={isHot ? '#fff' : RING} strokeWidth={4} fill="none" strokeLinecap="round"
-              strokeDasharray={`${c * pct / 100} ${c}`} transform={`rotate(-90 ${size / 2} ${size / 2})`} /> : null}
-          </Svg>
+          {/* Bacarıq halqası (approved mockup, 2 Dec 2026): 4 arcs — Dinləmə, Danışıq, Oxu, Yazı. Lessons finished before
+              the skills were recorded show their % on all four arcs. Faded skills are lighter. */}
+          {(() => {
+            const rec = skills[`${section}-${lesson.number}`];
+            const has = rec && SKILLS.some(k => rec.skills[k]);
+            const fills = Object.fromEntries(SKILLS.map(k => [k, has ? skillFill(rec!.skills[k], nowMs) : pct / 100]));
+            const faded = Object.fromEntries(SKILLS.map(k => [k, Boolean(has && needsRefresh(rec!.skills[k], nowMs))]));
+            return <SkillRing size={size} fills={fills} faded={faded} track={isHot ? 'rgba(255,255,255,.35)' : 'rgba(255,255,255,0)'} color={isHot ? '#fff' : RING} />;
+          })()}
           {/* Every circle is white with a purple glyph (grey while 0%) and the teal % ring, like the 27 Nov 2026 mockup. */}
-          <View style={[s.nodeInner, { width: size - 14, height: size - 14, borderRadius: (size - 14) / 2 }, isHot ? null : { backgroundColor: '#FFFFFF' }, !reachable && !isHot && { opacity: .55 }]}>
-            <LessonIcon name={lesson.icon ?? 'chats'} size={isHot ? 38 : 32} white={isHot} color={pct > 0 ? d.purple : '#9CA3B8'} bg={isHot ? '#EA580C' : '#FFFFFF'} />
-          </View>
+          {skills[`${section}-${lesson.number}`]?.checkPassed && !isHot
+            // Möhkəm (Bacarıq yoxlaması passed): teal circle with a white check (approved mockup).
+            ? <View style={[s.nodeInner, { width: size - 14, height: size - 14, borderRadius: (size - 14) / 2, backgroundColor: RING }]}><Icon name="check" size={30} color="#fff" stroke={3} /></View>
+            : <View style={[s.nodeInner, { width: size - 14, height: size - 14, borderRadius: (size - 14) / 2 }, isHot ? null : { backgroundColor: '#FFFFFF' }, !reachable && !isHot && { opacity: .55 }]}>
+              <LessonIcon name={lesson.icon ?? 'chats'} size={isHot ? 38 : 32} white={isHot} color={pct > 0 ? d.purple : '#9CA3B8'} bg={isHot ? '#EA580C' : '#FFFFFF'} />
+            </View>}
         </Pop>
         {/* Name + % beside the circle, no card (25 Nov 2026); parts: “17% · 2 hissə”. % came back on 2 Dec 2026 (user). */}
         <View pointerEvents="none" style={[s.label, side, { width: avail, top: p.y - 18 }]}>
@@ -256,7 +262,7 @@ export function IslandHome({ section, sectionTitle, lessons, completed, partial,
   </View>;
 
   const sheet = <LessonSheet open={open} onClose={() => setOpen(null)} lessons={lessons} active={active} locked={locked} allOpen={allOpen}
-    completed={completed} partPct={partPct} percentOf={percentOf} isDone={isDone} onOpenLesson={id => { setOpen(null); onOpenLesson(id); }} />;
+    completed={completed} partPct={partPct} percentOf={percentOf} isDone={isDone} onOpenLesson={id => { setOpen(null); onOpenLesson(id); }} section={section} />;
 
   // Following sections: only the island (the trophy of the previous section sits in the gap above it).
   if (bare) return <View>{map}{sheet}</View>;
@@ -324,11 +330,14 @@ function Breath({ x, y, size }: { x: number; y: number; size: number }) {
 /** Lesson bottom sheet (25 Nov 2026): rises from the bottom over a dimmed page, covers the tab bar. Header with the
  *  lesson icon, “DƏRS n · k HİSSƏ”, title, ✕; an orange progress bar; then one card per part — the current part white
  *  with an orange focus border and an orange “Davam →”, the others soft grey with a lavender “Başla”. No word list. */
-function LessonSheet({ open, onClose, lessons, active, locked, allOpen, completed, partPct, percentOf, isDone, onOpenLesson }: {
-  open: IslandLesson | null; onClose: () => void; lessons: IslandLesson[]; active: number; locked: boolean; allOpen: boolean; completed: string[];
+function LessonSheet({ open, onClose, lessons, active, locked, allOpen, completed, partPct, percentOf, isDone, onOpenLesson, section }: {
+  section: number; open: IslandLesson | null; onClose: () => void; lessons: IslandLesson[]; active: number; locked: boolean; allOpen: boolean; completed: string[];
   partPct: (id: string) => number; percentOf: (l: IslandLesson) => number; isDone: (l: IslandLesson) => boolean; onOpenLesson: (id: string) => void;
 }) {
   const insets = useSafeAreaInsets();
+  const skills = useSkillStore(st => st.lessons);
+  const [why, setWhy] = useState(false);
+  useEffect(() => { setWhy(false); }, [open?.id]);
   if (!open) return null;
   const pct = percentOf(open), done = isDone(open), isActive = lessons[active]?.id === open.id;
   const reachable = !locked && (done || isActive || allOpen);
@@ -336,6 +345,12 @@ function LessonSheet({ open, onClose, lessons, active, locked, allOpen, complete
   const multi = parts.length > 1;
   const current = parts.findIndex(p => !completed.includes(p.id));
   const go = (id: string) => { tapHaptic(); onOpenLesson(id); };
+  // Bacarıq sistemi (approved mockup, 2 Dec 2026): Bacarıram sentence, Bilik siqnalı (tap → what it means), and the
+  // 4th step Bacarıq yoxlaması — open from the start.
+  const mapKey = `${section}-${open.number}`; const rec = skills[mapKey];
+  const signal = signalOf({ percent: pct, checkPassed: Boolean(rec?.checkPassed), faded: lessonFaded(rec) });
+  const canDo = CAN_DO[mapKey];
+  const startCheck = () => { tapHaptic(); onClose(); router.push({ pathname: '/lesson/session', params: { id: `check:${mapKey}` } }); };
   return <Modal visible transparent animationType="none" onRequestClose={onClose} statusBarTranslucent>
     <Reanimated.View entering={FadeIn.duration(180)} style={StyleSheet.absoluteFill}><Pressable accessibilityLabel="Bağla" style={s.backdrop} onPress={onClose} /></Reanimated.View>
     <Reanimated.View entering={SlideInDown.duration(260)} style={[s.sheet, { paddingBottom: Math.max(20, insets.bottom + 10) }]}>
@@ -348,6 +363,17 @@ function LessonSheet({ open, onClose, lessons, active, locked, allOpen, complete
         </View>
         <Pressable accessibilityRole="button" accessibilityLabel="Bağla" onPress={onClose} hitSlop={10} style={s.close}><Icon name="close" size={16} color={d.inkSoft} /></Pressable>
       </View>
+      {canDo ? <Text style={s.canDo}>Bacarıram: <Text style={{ color: d.title }}>{canDo}</Text></Text> : null}
+      <Pressable accessibilityRole="button" accessibilityLabel={`Bilik siqnalı: ${SIGNAL_LABEL[signal]}. İzah üçün toxun`} onPress={() => setWhy(v => !v)} style={s.signalRow}>
+        <SignalBars level={signal} size={22} faded={lessonFaded(rec) && signal > 0} />
+        <View style={{ flex: 1 }}><Text style={s.signalTitle}>Bilik siqnalı: {SIGNAL_LABEL[signal].replace(' siqnal', '')}</Text><Text style={s.signalSub}>Bu dərsi nə qədər bildiyin</Text></View>
+        <View style={s.whyBtn}><Text style={s.whyText}>?</Text></View>
+      </Pressable>
+      {why ? <View style={s.whyBox}>
+        <Text style={s.signalSub}>Hissələri bitirdikcə güclənir, uzun müddət təkrar etməsən zəifləyir — Gündəlik təkrar yenidən gücləndirir.</Text>
+        {([[0, 'Dərsə başlamamısan'], [1, '50%-dən az'], [2, '50% və çox'], [3, 'Bütün hissələr bitib'], [4, 'Bacarıq yoxlamasından keçmisən']] as const).map(([lv, note]) =>
+          <View key={lv} style={s.whyRow}><SignalBars level={lv} size={18} /><Text style={s.whyRowText}>{SIGNAL_LABEL[lv]} · {note}</Text></View>)}
+      </View> : null}
       <View style={{ gap: 6 }}>
         <Text style={s.sheetPct}>{pct}%</Text>
         <View style={s.track}><LinearGradient colors={['#F97316', '#EA580C']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ width: `${Math.max(pct, pct ? 4 : 0)}%`, height: '100%', borderRadius: 4 }} /></View>
@@ -383,6 +409,14 @@ function LessonSheet({ open, onClose, lessons, active, locked, allOpen, complete
             : <Pop accessibilityRole="button" accessibilityLabel={`${multi ? nth + ': ' : ''}${label}`} onPress={() => go(part.id)} style={s.goSoft}><Text style={s.goSoftText}>{label}</Text></Pop>}
         </View>;
       })}
+      {reachable ? <View style={s.checkCard}>
+        <View style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}>
+          <SkillRing size={48} fills={Object.fromEntries(SKILLS.map(k => [k, rec?.checkPassed ? 1 : 0]))} />
+          <Icon name="check" size={22} color={RING_TEXT} stroke={2.6} />
+        </View>
+        <View style={{ flex: 1 }}><Text style={s.partTitle}>Bacarıq yoxlaması</Text><Text style={[s.partSub, { color: RING_TEXT }]}>{rec?.checkPassed ? 'Keçmisən · yenidən et' : '8 sual · istəsən indi et'}</Text></View>
+        <Pop accessibilityRole="button" accessibilityLabel="Bacarıq yoxlaması: yoxla" onPress={startCheck} style={s.goCheck}><Text style={s.goCheckText}>Yoxla</Text></Pop>
+      </View> : null}
     </Reanimated.View>
   </Modal>;
 }
@@ -468,6 +502,18 @@ const s = StyleSheet.create({
   sheetTitle: { color: d.title, fontSize: 24, lineHeight: 29, ...font.extrabold },
   close: { width: 32, height: 32, borderRadius: 16, backgroundColor: '#F1F2F6', alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start' },
   sheetPct: { alignSelf: 'flex-end', color: d.inkSoft, fontSize: 13, ...font.bold },
+  canDo: { color: '#475569', fontSize: 14, lineHeight: 19, ...font.bold },
+  signalRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44, borderRadius: 16, backgroundColor: '#F2FBF8', paddingVertical: 8, paddingHorizontal: 12 },
+  signalTitle: { color: d.title, fontSize: 15, ...font.extrabold },
+  signalSub: { color: d.inkSoft, fontSize: 12, lineHeight: 17, ...font.bold },
+  whyBtn: { width: 24, height: 24, borderRadius: 12, backgroundColor: '#E3F5F0', alignItems: 'center', justifyContent: 'center' },
+  whyText: { color: '#2F8F7B', fontSize: 14, ...font.extrabold },
+  whyBox: { gap: 6, borderRadius: 16, backgroundColor: '#F6F7FB', padding: 12 },
+  whyRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  whyRowText: { color: d.title, fontSize: 13, ...font.bold },
+  checkCard: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 20, backgroundColor: '#F2FBF8', borderWidth: 1.5, borderStyle: 'dashed', borderColor: '#2BA68C' },
+  goCheck: { height: 44, paddingHorizontal: 18, borderRadius: 22, backgroundColor: '#E3F5F0', alignItems: 'center', justifyContent: 'center' },
+  goCheckText: { color: '#0F6E2A', fontSize: 16, ...font.extrabold },
   track: { height: 8, borderRadius: 4, backgroundColor: '#EEF0F4', overflow: 'hidden' },
   sheetLocked: { color: d.inkSoft, fontSize: 15, ...font.bold, paddingVertical: 8 },
   partCard: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 20 },

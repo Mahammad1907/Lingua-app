@@ -34,6 +34,8 @@ interface UserState extends UserData {
   useHelp: (attemptId: string) => void;
   setLessonPartial: (lessonId: string, percent: number) => void;
   saveSectionExam: (lessonId: string, percent: number, passed: boolean) => void;
+  /** Bacarıq yoxlaması passed without the parts (2 Dec 2026): the parts count as done. No XP. */
+  completeBySkillCheck: (lessonIds: string[], percent: number) => void;
   finishLesson: (attemptId: string) => Promise<RewardReceipt>;
   claimReceipt: (id: string) => RewardReceipt | undefined;
   finishExam: (moduleId: string, answers: Record<string, boolean>, evidence?: ExamEvidence) => Promise<{ passed: boolean; xp: number; correct: number }>;
@@ -204,6 +206,19 @@ export const useUserStore = create<UserState>((set, get) => ({
       await get().saveToStorage(); return receipt;
     })();
     finishing.set(id, operation); void operation.finally(() => finishing.delete(id)).catch(() => {}); return operation;
+  },
+  completeBySkillCheck: (lessonIds, percent) => {
+    const at = new Date().toISOString();
+    set((s) => {
+      const fresh = lessonIds.filter(id => !s.completedLessons.includes(id));
+      if (!fresh.length) return {};
+      return {
+        completedLessons: [...s.completedLessons, ...fresh],
+        lessonProgress: [...s.lessonProgress, ...fresh.map(lessonId => ({ lessonId, completed: true, score: percent, correctCount: 0, wrongCount: 0, xpEarned: 0, completedAt: at }))],
+        lessonPartial: Object.fromEntries(Object.entries(s.lessonPartial).filter(([k]) => !fresh.includes(k))),
+      };
+    });
+    void get().saveToStorage().catch(() => {});
   },
   saveSectionExam: (lessonId, percent, passed) => {
     // Every attempt is kept in examHistory; sectionExams holds the best one (a later, weaker attempt never takes a pass away).

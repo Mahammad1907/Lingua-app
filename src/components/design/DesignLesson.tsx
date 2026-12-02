@@ -28,6 +28,13 @@ import type { TaskEvidence } from '../../utils/lessonEvidence';
 import type { SpokenAnswer, UnverifiedRecording } from '../../utils/speechTurn';
 import HoldToTalk from './HoldToTalk';
 import { Mascot } from './Mascot';
+import { SignalBars, SkillRing } from './SkillVisuals';
+import { mapKeyOf, useSkillStore, lessonFaded, type SkillAnswer } from '../../store/skillStore';
+import { CHECK_PASS, SIGNAL_LABEL, SKILL_LABEL, SKILLS, scoreSkillCheck, skillFill, skillOf, type CheckResult } from '../../utils/skills';
+import LessonIcon from '../home/LessonIcon';
+import { ICONS } from '../home/ApprovedHome';
+import { lessonSignal, mapLessonPercent } from '../../utils/lessonSignal';
+import { CAN_DO, CAN_DO_SHORT } from '../../data/canDo';
 import { gapVersion } from '../../utils/orderGaps';
 import { ChatTimeline } from './ChatTimeline';
 import { Avatar, ChatThread, TapText, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, SayBubble, SceneSpots, TeacherView, TileTray, WordView, LearnView, PlayButton } from './TaskScreens';
@@ -95,7 +102,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   // in the other version. They are practice only: not part of this lesson's score, retry or schedule (src/store/carryStore.ts).
   const carried = useMemo(() => {
     if (audit) return [] as { key: string; task: FlowCard }[];
-    if (lesson.exam || lesson.reviewOf) return [] as { key: string; task: FlowCard }[];
+    if (lesson.exam || lesson.reviewOf || lesson.skillCheck) return [] as { key: string; task: FlowCard }[];
     return useCarryStore.getState().pick(lesson.id).flatMap(item => {
       const src0 = getDesignLesson(item.lessonId); if (!src0) return [];
       const src = resolveLesson(src0);
@@ -107,7 +114,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   // “Əvvəlki bölmədən” (2 Dec 2026, user — interleaving): 1–2 tasks from earlier sections at the end of the lesson, from
   // lessons already finished; practice only, like the carried tasks (src/utils/mixedPractice.ts).
   const mixed = useMemo(() => {
-    if (audit) return [] as { key: string; task: FlowCard }[];
+    if (audit || lesson.skillCheck) return [] as { key: string; task: FlowCard }[];
     const completed = useUserStore.getState().completedLessons;
     return pickMixed(lesson, designLessons, { completed, skip: new Set(carried.map(c => c.key)) }).flatMap(p => {
       const src0 = getDesignLesson(p.lessonId); if (!src0) return [];
@@ -129,7 +136,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   // the first lessons.
   const stones = useMemo((): StonesCard[] => {
     if (audit) return [];
-    if (lesson.exam || lesson.reviewOf) return [];
+    if (lesson.exam || lesson.reviewOf || lesson.skillCheck) return [];
     const at = designLessons.findIndex(l => l.id === lesson.id);
     if (at <= 0) return [];
     const pool = taughtWords(designLessons.slice(0, at).filter(l => !l.exam));
@@ -209,6 +216,13 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   const [explainOpen, setExplainOpen] = useState(false); const [ruleOpen, setRuleOpen] = useState<string | null>(null); const [reportOpen, setReportOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false); const [word, setWord] = useState<string | null>(null);
   const [finish, setFinish] = useState<{ completed: boolean } | null>(null);
+  const [checkResult, setCheckResult] = useState<CheckResult | null>(null);
+  // Bilik siqnalı when the lesson opened — the lesson end shows how it changed (2 Dec 2026).
+  const [signalAtStart] = useState(() => {
+    if (lesson.exam || lesson.reviewOf || lesson.skillCheck) return 0;
+    const u = useUserStore.getState(); const k = mapKeyOf(lesson);
+    return lessonSignal(k, u.completedLessons, u.lessonPartial ?? {}, useSkillStore.getState().lessons[k]);
+  });
   // Fixed lesson screens, the same on iPhone and Android (user, 23 Nov 2026): the card never scrolls. When it is
   // taller than the space between header and footer, the pictures shrink first (ArtFit), then compact rows/gaps;
   // only if it still does not fit, the page scrolls (no transform scale — 29 Nov 2026, user). The open keyboard scrolls too.
@@ -429,7 +443,32 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   };
 
   const finishLesson = useCallback(async () => {
-    if (reviewMode) { setFinish({ completed: true }); return; }
+    if (reviewMode) {
+      // Review answers refresh the skills of the lessons they came from (the Bilik siqnalı gets stronger again).
+      const all = recordsRef.current; const by: Record<string, SkillAnswer[]> = {};
+      for (const t of lessonFlow(lesson).filter(isTask)) {
+        const src = getDesignLesson((lesson.reviewOf?.[t.id] ?? '').split('::')[0]); if (!src) continue;
+        (by[mapKeyOf(src)] ??= []).push(...skillAnswers([t], all));
+      }
+      for (const [k, list] of Object.entries(by)) useSkillStore.getState().addAnswers(k, list);
+      setFinish({ completed: true }); return;
+    }
+    if (lesson.skillCheck) {
+      // Bacarıq yoxlaması: first answers only, ≥70 % and every skill ≥1 right (src/utils/skills.ts).
+      const all = recordsRef.current; const sc = lesson.skillCheck;
+      const answers: Record<string, boolean> = {};
+      for (const t of lessonFlow(lesson).filter(isTask)) answers[t.id] = (t.type === 'two' ? t.fields.map(f => f.id) : [t.id]).every(id => all[id]?.first === 'correct');
+      const res = scoreSkillCheck(sc.items, answers);
+      useSkillStore.getState().saveCheck(sc.mapKey, sc.items, res.passed, res.percent,
+        sc.items.map(i => ({ skill: i.skill, correct: Boolean(answers[i.taskId]), assisted: false })));
+      if (useUserStore.getState().attempts?.[attempt]) useUserStore.getState().abandonLesson(attempt);
+      // Passed without the parts: the parts count as done (user, 2 Dec 2026).
+      if (res.passed) {
+        useUserStore.getState().completeBySkillCheck(sc.partIds, res.percent);
+        for (const id of sc.partIds) void useVocabularyStore.getState().addLessonWords(id);
+      }
+      setCheckResult(res); setFinish({ completed: true }); return;
+    }
     try {
       const receipt = await useUserStore.getState().finishLesson(attempt);
       if (receipt.completed) {
@@ -444,6 +483,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
           // Practice kept out of the lesson (lesson.pool) comes in the review from tomorrow (26 Nov 2026).
           for (const t of lesson.pool ?? []) if (t.type !== 'voice') tasks.push({ taskId: t.id, difficult: false, fresh: true });
           useReviewStore.getState().registerLesson(lesson.id, tasks);
+          // Bacarıq sistemi: first answers of this part go into the map lesson's 4 skills (Bilik siqnalı, halqa).
+          useSkillStore.getState().addAnswers(mapKeyOf(lesson), skillAnswers(lessonFlow(lesson).filter(isTask), all));
           // Wrong on the first try and again in the retry: it opens the next lessons (shown in the other version).
           for (const t of lessonFlow(lesson).filter(isTask)) {
             if (t.type === 'voice') continue;
@@ -463,7 +504,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     verdicts.current = {};
     for (const [key, ok] of Object.entries(carriedVerdict.current)) if (!key.startsWith('mix:')) useCarryStore.getState().answered(key, ok);
     carriedVerdict.current = {};
-    if (!reviewing && !reviewMode) useUserStore.getState().setLessonPartial(lesson.id, (index + 1) / flow.length * 100);
+    if (!reviewing && !reviewMode && !lesson.skillCheck) useUserStore.getState().setLessonPartial(lesson.id, (index + 1) / flow.length * 100);
     if (reviewing) {
       if (reviewStep + 1 < queue.length) setReviewStep(v => v + 1);
       else { setReviewing(false); setShowResult(true); void finishLesson(); }
@@ -475,7 +516,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   };
 
   const update = (id: string, patch: Partial<TaskRecord>) => setRecords(all => { const next = { ...all, [id]: { ...all[id], ...patch } }; recordsRef.current = next; return next; });
-  const enqueue = (id: string) => { if (!reviewing && !lesson.exam && !reviewMode && !carriedOf.has(id)) setQueue(q => q.includes(id) ? q : [...q, id]); };
+  const enqueue = (id: string) => { if (!reviewing && !lesson.exam && !lesson.skillCheck && !reviewMode && !carriedOf.has(id)) setQueue(q => q.includes(id) ? q : [...q, id]); };
   const meaningHint = Boolean(hintUsed && task?.hintAssists);
 
   const evidence = (spoken: boolean): TaskEvidence => ({
@@ -647,7 +688,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   // ---------- Content ----------
   const imageSize = Math.max(120, Math.min(250, (viewport || height * .6) * .32));
   const body = (() => {
-    if (showResult) return lesson.exam ? <ExamResult lesson={lesson} records={records} finish={finish} /> : <ResultView lesson={lesson} records={records} finish={finish} />;
+    if (showResult) return lesson.skillCheck ? <SkillCheckResult lesson={lesson} result={checkResult} /> : lesson.exam ? <ExamResult lesson={lesson} records={records} finish={finish} /> : <ResultView lesson={lesson} records={records} finish={finish} signalFrom={signalAtStart} />;
     if (!current) return null;
     if (current.type === 'intro') return <IntroView card={current} title={lesson.title} size={imageSize} />;
     if (current.type === 'stones') return <StonesReview pairs={current.pairs} goal={current.goal} onSpeak={t => speak(t, 0.85)}
@@ -671,7 +712,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     const spotsShown = task.type === 'choice' && Boolean(task.map || task.spots && sceneImage(task.scenes));
     const say = (t: string) => speak(t.replace(/…/g, ''), 0.85);
     // Tapping an English option reads it aloud (20 Nov 2026) — not in exams, and not in listening tasks, where it would give the answer away.
-    const sayOption = (o: string) => !lesson.exam && !listeningTask && /[A-Za-z]/.test(o) && !/[əğıöüçşƏĞİÖÜÇŞ]/.test(o) && o.split(/[^A-Za-z'’]+/).some(w => w && glossOf(w));
+    const sayOption = (o: string) => !lesson.exam && !lesson.skillCheck && !listeningTask && /[A-Za-z]/.test(o) && !/[əğıöüçşƏĞİÖÜÇŞ]/.test(o) && o.split(/[^A-Za-z'’]+/).some(w => w && glossOf(w));
     const lookUp = result ? undefined : (w: string) => { setGloss(w); if (!peeked) { setPeeked(true); (attempt && useUserStore.getState().useHelp(attempt)); } };
     // Word tiles: punctuation is never a tile; the sentence's own end mark is added automatically.
     const tiles = task.type === 'write' && task.tiles ? task.tiles.filter(t => !/^[.,!?]+$/.test(t)) : undefined;
@@ -710,7 +751,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     const scene = sceneImage(task.scenes);
     // No Kömək on the tap-to-place screens (Kim nə dedi?, Cavab cütü, Söhbəti sırala) — user, 13 Nov 2026.
     // Section exams measure without help: no Kömək at all.
-    const helpButton = !lesson.exam && !repeat && !result && task.type !== 'match' ? <Capsule tone="soft" small align="flex-end" icon="bulb" label="Kömək" onPress={() => setHelpOpen(true)} /> : null;
+    const helpButton = !lesson.exam && !lesson.skillCheck && !repeat && !result && task.type !== 'match' ? <Capsule tone="soft" small align="flex-end" icon="bulb" label="Kömək" onPress={() => setHelpOpen(true)} /> : null;
     const helpUnderAudio = Boolean(audio && !voiceBubble && !repeat);
     // Speaking screens (25 Nov 2026): a utility row under the audio card — sample pill (Dərs 1–2) left, Kömək right.
     const voiceRow = task.type === 'voice' && !repeat;
@@ -997,7 +1038,7 @@ function WordSheet({ word, lesson, onClose, onPlay }: { word: string | null; les
   </Sheet>;
 }
 
-function ResultView({ lesson, records, finish }: { lesson: Lesson; records: Record<string, TaskRecord>; finish: { completed: boolean } | null }) {
+function ResultView({ lesson, records, finish, signalFrom = 0 }: { lesson: Lesson; records: Record<string, TaskRecord>; finish: { completed: boolean } | null; signalFrom?: number }) {
   const groups = [...new Set(lesson.result.goals.map(g => g.group))];
   const color = { independent: d.greenText, assisted: d.orangeText, needsPractice: d.redText, unverified: d.lavenderText } as const;
   return <View style={s.gap}>
@@ -1005,6 +1046,7 @@ function ResultView({ lesson, records, finish }: { lesson: Lesson; records: Reco
     {!finish ? <Text style={ds.subtitle}>Nəticə saxlanılır…</Text> : finish.completed
       ? <><Text accessibilityRole="header" style={ds.title}>{lesson.result.done[0]}</Text><Text style={ds.subtitle}>{lesson.result.done[1]}</Text></>
       : <Text accessibilityRole="header" style={ds.title}>{lesson.result.incomplete}</Text>}
+    {finish && !lesson.reviewOf ? <SignalCard lesson={lesson} from={signalFrom} /> : null}
     {groups.map(group => <Card key={group} style={{ gap: 8 }}>
       <Text style={[ds.strong, { fontSize: 20 }]}>{group}</Text>
       {lesson.result.goals.filter(g => g.group === group).map(g => {
@@ -1042,6 +1084,7 @@ function kindOf(task: { type: string; chat?: unknown }, listening: boolean): { k
 
 function lessonLabel(lesson: Lesson) {
   if (lesson.reviewOf) return 'Gündəlik təkrar';
+  if (lesson.skillCheck) return 'Bacarıq yoxlaması';
   if (lesson.exam) return 'Bölmə imtahanı';
   const n = lesson.number ?? lesson.order;
   return lesson.part ? `Dərs ${n} · ${ordinal(lesson.part)} hissə` : `Dərs ${n}`;
@@ -1056,6 +1099,82 @@ export function examScore(lesson: Lesson, records: Record<string, TaskRecord>) {
   const percent = verified.length ? Math.round(correct / verified.length * 100) : 0;
   const enough = ids.length > 0 && verified.length >= Math.ceil(ids.length * .6);
   return { percent, correct, verified: verified.length, total: ids.length, enough, passed: enough && isPass(percent) };
+}
+
+/** First answers of tasks as skill answers (a `two` task is right when all its fields are; Kömək counts half). */
+function skillAnswers(tasks: FlowCard[], all: Record<string, TaskRecord>): SkillAnswer[] {
+  const out: SkillAnswer[] = [];
+  for (const t of tasks) {
+    if (!isTask(t)) continue;
+    const ids = t.type === 'two' ? t.fields.map(f => f.id) : [t.id];
+    const recs = ids.map(id => all[id]).filter(Boolean);
+    if (!recs.length || recs.some(r => r!.unverified || r!.technical)) continue;
+    out.push({ skill: skillOf(t), correct: recs.every(r => r!.first === 'correct'), assisted: recs.some(r => r!.assisted) });
+  }
+  return out;
+}
+
+/** Bilik siqnalı at the lesson end (approved mockup 2 Dec 2026): how it changed; the first time the mascot explains it. */
+function SignalCard({ lesson, from }: { lesson: Lesson; from: number }) {
+  const k = mapKeyOf(lesson);
+  const completed = useUserStore(st => st.completedLessons); const partial = useUserStore(st => st.lessonPartial) ?? {};
+  const rec = useSkillStore(st => st.lessons[k]); const introSeen = useSkillStore(st => st.signalIntroSeen);
+  const [showIntro] = useState(() => !useSkillStore.getState().signalIntroSeen);
+  useEffect(() => { if (!introSeen) useSkillStore.getState().markSignalIntro(); }, [introSeen]);
+  const now = lessonSignal(k, completed, partial, rec);
+  const up = now > from;
+  return <>
+    <View style={s.signalCard}>
+      <SignalBars level={now} size={44} faded={lessonFaded(rec)} />
+      <View style={{ flex: 1 }}>
+        <Text style={s.signalKicker}>{up ? 'BİLİK SİQNALI GÜCLƏNDİ' : 'BİLİK SİQNALI'}</Text>
+        <Text style={[ds.strong, { fontSize: 20, lineHeight: 25 }]}>{up ? `${SIGNAL_LABEL[from as 0].replace(' siqnal', '').replace('Siqnal yoxdur', 'Yox')} → ${SIGNAL_LABEL[now].replace(' siqnal', '')}` : SIGNAL_LABEL[now]}</Text>
+        <Text style={ds.small}>{`${lesson.title} · ${mapLessonPercent(k, completed, partial)}%`}</Text>
+      </View>
+    </View>
+    {/* The mascot at the top of the result screen says it once — no second mascot here. */}
+    {showIntro ? <View style={s.introRow}>
+      <View style={s.introBubble}><Text style={ds.body}>Bu, <Text style={{ ...font.extrabold }}>bilik siqnalın</Text>dır. Dərsi bitirdikcə güclənir, təkrar etməsən zəifləyir.</Text></View>
+    </View> : null}
+  </>;
+}
+
+/** Bacarıq yoxlaması result (approved mockup 2 Dec 2026): ring of the 4 skills, verdict, Bacarıram, each skill. */
+function SkillCheckResult({ lesson, result }: { lesson: Lesson; result: CheckResult | null }) {
+  if (!result) return <Text style={ds.subtitle}>Nəticə saxlanılır…</Text>;
+  const sc = lesson.skillCheck!;
+  const asked = SKILLS.filter(k => result.perSkill[k]);
+  const fills = Object.fromEntries(asked.map(k => [k, result.perSkill[k]!.right / result.perSkill[k]!.total]));
+  const canDo = CAN_DO[sc.mapKey];
+  const weak = asked.filter(k => result.perSkill[k]!.right < result.perSkill[k]!.total);
+  return <View style={s.gap}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <View style={{ width: 150, height: 150, alignItems: 'center', justifyContent: 'center' }}>
+        <SkillRing size={150} fills={fills} stroke={8} />
+        {result.passed ? <Icon name="check" size={40} color={d.greenText} /> : <Icon name="alert" size={36} color={d.orangeText} />}
+        <Text style={[ds.strong, { color: result.passed ? d.greenText : d.orangeText }]}>{result.passed ? 'Möhkəm' : 'Hələ yox'}</Text>
+      </View>
+      <View style={{ flex: 1, gap: 6 }}>
+        <Text accessibilityRole="header" style={[ds.title, { fontSize: 26, lineHeight: 31 }]}>{lesson.title}</Text>
+        <Text style={ds.subtitle}>{result.passed ? 'Yoxlamadan keçdin.' : 'Bu dəfə alınmadı.'}</Text>
+      </View>
+    </View>
+    {result.passed && canDo ? <View style={s.canDo}><Icon name="check" size={20} color={d.greenText} /><Text style={[ds.body, { flex: 1, color: d.greenText }]}><Text style={{ ...font.extrabold }}>Bacarıram: </Text>{canDo}</Text></View> : null}
+    <Card style={{ gap: 6 }}>
+      <Text style={[ds.strong, { fontSize: 20 }]}>Bacarıqlar</Text>
+      {asked.map(k => {
+        const r = result.perSkill[k]!; const ok = r.right === r.total;
+        return <View key={k} style={s.resultRow}>
+          <Text style={[ds.body, { flex: 1 }]}>{SKILL_LABEL[k]}</Text>
+          <View style={{ flexDirection: 'row', gap: 4 }} accessibilityLabel={`${r.right} / ${r.total}`}>{Array.from({ length: r.total }, (_, i) => <View key={i} style={[s.dot, i < r.right && { backgroundColor: RING_TEAL }]} />)}</View>
+          <View style={[s.status, { borderColor: ok ? d.greenText : d.redText }]}><Text style={[s.statusText, { color: ok ? d.greenText : d.redText }]}>{ok ? 'Bacarırsan' : 'Məşq lazımdır'}</Text></View>
+        </View>;
+      })}
+    </Card>
+    <Text style={ds.body}>{result.passed
+      ? weak.length ? `${weak.map(k => SKILL_LABEL[k]).join(' və ')} üzrə səhvlər Gündəlik təkrarda yenidən gələcək.` : 'Bütün bacarıqlar yerindədir.'
+      : `Keçmək üçün cavabların ən azı ${CHECK_PASS}%-i və hər bacarıqdan ən azı biri düzgün olmalıdır. Hissələrə qayıt və ya sonra yenidən yoxla.`}</Text>
+  </View>;
 }
 
 function ExamResult({ lesson, records, finish }: { lesson: Lesson; records: Record<string, TaskRecord>; finish: { completed: boolean } | null }) {
@@ -1082,11 +1201,66 @@ function ExamResult({ lesson, records, finish }: { lesson: Lesson; records: Reco
       </View>;
     })}
     {tries.length > 1 ? <Text style={ds.small}>{`Cəhd ${tries.length}${tries.some(t => t.passed) ? ' · keçmisən' : ''}`}</Text> : null}
+    {finish && score.passed ? <SectionSkills unit={lesson.unit ?? 1} /> : null}
     <Text style={ds.body}>{score.passed ? lesson.result.closing : '“Məşq lazımdır” yazılan bacarıqların dərslərinə qayıt, sonra imtahanı yenidən ver.'}</Text>
   </View>;
 }
 
+/** Bölmə sonu (approved mockup, 2 Dec 2026): the section's 4 skills in words and its 8 lessons as “Bacarıram” tiles.
+ *  No level badge, no %; a lesson not yet Möhkəm opens its Bacarıq yoxlaması. */
+function SectionSkills({ unit }: { unit: number }) {
+  const router = useRouter();
+  const lessons = useSkillStore(st => st.lessons); const now = Date.now();
+  const nums = [1, 2, 3, 4, 5, 6, 7, 8].filter(n => CAN_DO_SHORT[`${unit}-${n}`]);
+  const avg = (k: typeof SKILLS[number]) => {
+    const v = nums.map(n => lessons[`${unit}-${n}`]?.skills[k]).filter(Boolean).map(r => skillFill(r, now));
+    return v.length ? v.reduce((a, b) => a + b, 0) / v.length : -1;
+  };
+  const word = (v: number) => v >= .85 ? ['Güclü', d.greenText] as const : v >= .7 ? ['Yaxşı', '#2F8F7B'] as const : ['Məşq lazımdır', d.orangeText] as const;
+  const solid = nums.filter(n => lessons[`${unit}-${n}`]?.checkPassed).length;
+  return <>
+    <Card style={{ gap: 10 }}>
+      <Text style={[ds.strong, { fontSize: 20 }]}>Bacarıqların</Text>
+      <View style={s.skillGrid}>{SKILLS.map(k => { const v = avg(k); if (v < 0) return null; const [w, c] = word(v); return <View key={k} style={s.skillCell}>
+        <View style={s.skillHead}><Text style={ds.small}>{SKILL_LABEL[k]}</Text><Text style={[s.statusText, { color: c }]}>{w}</Text></View>
+        <View style={s.skillTrack}><View style={[s.skillFill, { width: `${Math.round(v * 100)}%` }]} /></View>
+      </View>; })}</View>
+    </Card>
+    <View style={s.chipRow}><Text style={[ds.strong, { fontSize: 18 }]}>İndi bacarıram</Text><Text style={ds.small}>{`${solid} / ${nums.length} möhkəm`}</Text></View>
+    <View style={s.tiles}>{nums.map(n => {
+      const key = `${unit}-${n}`; const ok = Boolean(lessons[key]?.checkPassed);
+      const icon = ICONS[`u${unit}_${n}`];
+      return <Pressable key={key} accessibilityRole={ok ? 'text' : 'button'} accessibilityLabel={`${CAN_DO_SHORT[key]}${ok ? ', möhkəm' : ', möhkəmləndir'}`} disabled={ok}
+        onPress={() => router.push({ pathname: '/lesson/session', params: { id: `check:${key}` } })} style={[s.tile, ok ? s.tileOk : s.tileOpen]}>
+        <View style={[s.tileIcon, !ok && { backgroundColor: '#EEF0F5' }]}>{icon ? <LessonIcon name={icon} size={22} color={ok ? d.purple : '#9CA3B8'} /> : null}</View>
+        <View style={{ flex: 1, gap: 2 }}><Text style={[s.tileText, !ok && { color: '#475569' }]}>{CAN_DO_SHORT[key]}</Text>{ok ? null : <Text style={s.tileMore}>Möhkəmləndir ›</Text>}</View>
+        {ok ? <View style={s.tileCheck}><Icon name="check" size={11} color="#fff" stroke={3} /></View> : null}
+      </Pressable>;
+    })}</View>
+  </>;
+}
+
+const RING_TEAL = '#2BA68C';
 const s = StyleSheet.create({
+  signalCard: { flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 22, borderWidth: 1, borderColor: '#BFE6CC', backgroundColor: '#F2FBF8', paddingVertical: 14, paddingHorizontal: 16 },
+  signalKicker: { color: '#2F8F7B', fontSize: 13, letterSpacing: .6, ...font.extrabold },
+  introRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
+  introBubble: { flex: 1, paddingVertical: 11, paddingHorizontal: 14, borderRadius: 20, borderTopLeftRadius: 6, backgroundColor: '#fff', shadowColor: '#5B4B9A', shadowOpacity: .08, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 2 },
+  canDo: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 22, borderWidth: 1, borderColor: '#BFE6CC', backgroundColor: '#DDF4E3', paddingVertical: 12, paddingHorizontal: 14 },
+  dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: '#E5E7EB' },
+  skillGrid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 10, columnGap: 18 },
+  skillCell: { width: '46%', gap: 5 },
+  skillHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  skillTrack: { height: 6, borderRadius: 3, backgroundColor: '#EEF0F4', overflow: 'hidden' },
+  skillFill: { height: 6, borderRadius: 3, backgroundColor: '#2BA68C' },
+  tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  tile: { width: '48.5%', minHeight: 66, flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, paddingRight: 26, borderRadius: 16 },
+  tileOk: { backgroundColor: '#fff', borderWidth: 1, borderColor: d.border },
+  tileOpen: { backgroundColor: '#F6F7FB', borderWidth: 1, borderStyle: 'dashed', borderColor: '#CBCFDC' },
+  tileIcon: { width: 32, height: 32, borderRadius: 10, backgroundColor: '#F3F0FF', alignItems: 'center', justifyContent: 'center' },
+  tileText: { color: d.title, fontSize: 13, lineHeight: 17, ...font.extrabold },
+  tileMore: { color: '#6B45C8', fontSize: 11, ...font.extrabold },
+  tileCheck: { position: 'absolute', right: 6, top: 6, width: 16, height: 16, borderRadius: 8, backgroundColor: '#2BA68C', alignItems: 'center', justifyContent: 'center' },
   chipRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   taskSub: { color: '#334155', fontSize: 20, lineHeight: 27, ...font.semibold, marginTop: -2 }, // larger, darker (user, 25 Nov 2026)
   audioLine: { color: d.title, fontSize: 22, lineHeight: 28, ...font.extrabold },

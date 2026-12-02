@@ -168,6 +168,8 @@ export interface DesignLesson {
   part?: number;
   /** Daily review session (src/data/reviewSession.ts): task or field id → review item key. Never set on course lessons. */
   reviewOf?: Record<string, string>;
+  /** Bacarıq yoxlaması (2 Dec 2026): the map lesson it checks and the questions (src/data/skillCheckSession.ts). */
+  skillCheck?: { mapKey: string; items: import('../utils/skills').CheckItem[]; partIds: string[] };
   /** Section exam: no Kömək or hints, no retry round, pass mark 70 % (docs/BOLME_2_XERITESI.md §0). */
   exam?: boolean;
   cards: (IntroCard | TeachCard | WordCard | ExplainCard | TaskWithReview)[];

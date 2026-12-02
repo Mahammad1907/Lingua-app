@@ -35,7 +35,7 @@ export function skillOf(task: DesignTask): Skill {
   }
 }
 
-const isTask = (c: DesignLesson['cards'][number]): c is DesignTask & { review?: unknown } =>
+const isTask = (c: DesignLesson['cards'][number]): c is Extract<DesignLesson['cards'][number], DesignTask> =>
   ['choice', 'write', 'two', 'voice', 'match', 'drag', 'profile'].includes(c.type);
 
 /** The skills a map lesson (all its parts) trains, with how many tasks each. */

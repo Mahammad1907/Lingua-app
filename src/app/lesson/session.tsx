@@ -22,6 +22,7 @@ import PacketLesson from '../../components/lesson/PacketLesson';
 import DesignLesson from '../../components/design/DesignLesson';
 import { getDesignLesson } from '../../data/designLessons';
 import { buildReviewLesson } from '../../data/reviewSession';
+import { buildSkillCheckLesson, CHECK_PREFIX } from '../../data/skillCheckSession';
 import { useReviewStore } from '../../store/reviewStore';
 import { localDay } from '../../utils/rewards';
 import { dueItems, SESSION_SIZE } from '../../utils/spacedReview';
@@ -30,6 +31,7 @@ export default function LessonSessionScreen() {
   const params = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   if (params.id === 'review') return <ReviewSession />;
+  if (params.id?.startsWith(CHECK_PREFIX)) return <SkillCheckSession mapKey={params.id.slice(CHECK_PREFIX.length)} />;
   const lesson = getLessonById(params.id || '');
   const content = getShortSession(params.id || '');
   const packet = getPacketLesson(params.id || '');
@@ -47,6 +49,14 @@ function ReviewSession() {
   const [session] = useState(() => buildReviewLesson(dueItems(useReviewStore.getState().items, localDay(), SESSION_SIZE), localDay()));
   if (session) return <DesignLesson key={session.id} source={session} />;
   return <View style={styles.errorScreen}><Text style={styles.title}>Bu gün təkrar yoxdur</Text><TouchableOpacity onPress={() => router.replace('/(tabs)')}><Text style={styles.link}>Ana səhifə</Text></TouchableOpacity></View>;
+}
+
+// Bacarıq yoxlaması (2 Dec 2026): the questions are fixed when the screen opens.
+function SkillCheckSession({ mapKey }: { mapKey: string }) {
+  const router = useRouter();
+  const [session] = useState(() => buildSkillCheckLesson(mapKey));
+  if (session) return <DesignLesson key={session.id} source={session} />;
+  return <View style={styles.errorScreen}><Text style={styles.title}>Yoxlama hazırlana bilmədi</Text><TouchableOpacity onPress={() => router.back()}><Text style={styles.link}>Geri qayıt</Text></TouchableOpacity></View>;
 }
 
 function ShortLesson({ lesson, content }: { lesson: Lesson; content: ShortSession }) {

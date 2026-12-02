@@ -1,4 +1,5 @@
 import { useCarryStore } from '../../store/carryStore';
+import { useSkillStore } from '../../store/skillStore';
 import { useCallback, useEffect, useRef } from 'react';
 import { ScrollView, View, useWindowDimensions } from 'react-native';
 import { useFocusEffect } from 'expo-router';
@@ -88,6 +89,7 @@ export function HomeDashboard({ course, language, level, xp, compact = false, to
   const reviewCount = useReviewStore(s => s.dueCount());
   useEffect(() => { void useReviewStore.getState().load(); }, []);
   useEffect(() => { void useCarryStore.getState().load(); }, []);
+  useEffect(() => { void useSkillStore.getState().load(); }, []);
   useEffect(() => { if (hydrated) registerFinishedLessons(progress); }, [hydrated, progress]);
   const [first, ...rest] = sections;
   // Sticky unit header data (25 Nov 2026): title and progress of every section, shown for the one on screen.
@@ -116,7 +118,7 @@ const SHORT_TITLES: Record<string, string> = {
 };
 
 /** Map icons (25 Nov 2026), keyed like SHORT_TITLES. */
-const ICONS: Record<string, LessonIconName> = {
+export const ICONS: Record<string, LessonIconName> = {
   a1_en_b1_v2_d1: 'wave', a1_en_b1_v2_d2: 'nametag', a1_en_b1_v2_d3: 'askname', a1_en_b1_v2_d4: 'smile',
   a1_en_b1_v2_d5: 'thanks', a1_en_b1_v2_d6: 'sad', a1_en_b1_v2_d7: 'confused', a1_en_b1_v2_d8: 'chats',
   u2_1: 'digits', u2_2: 'phone', u2_3: 'letters', u2_4: 'spell', u2_5: 'idcard', u2_6: 'mail', u2_7: 'age', u2_8: 'form',
