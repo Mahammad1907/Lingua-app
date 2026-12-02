@@ -75,7 +75,7 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 - **Səviyyələr:** Öyrənilir → **Bacarır** (bütün hissələr bitdi) → **Möhkəm** (Bacarıq yoxlaması ≥70%).
 - **Bacarıq yoxlaması:** dərsin 4-cü addımı, əvvəldən açıqdır — istəyən hissələri keçmədən edə bilər; keçsə hissələr də bitmiş sayılır. Hər bacarıqdan 2 sual (ən çox 8), hissələrdən və `pool`-dan; əvvəlki səhvlər öndə; ard-arda eyni dəst gəlmir (keçən dəfəki tapşırıq o biri versiyada); Kömək yoxdur; hər bacarıq ayrıca hesablanır.
 - **Yaddaşın solması:** 7 gün təkrar olunmayan bacarıq solmağa başlayır (21 gündə yarıya, ən azı qazanılanın 40%-i qalır); qazanılanın 80%-dən aşağı düşəndə Gündəlik təkrara düşür.
-- **“Bacarıram”** (CEFR can-do): hər dərsə bir cümlə (`src/data/canDo.ts`); bölmə imtahanından sonra bölmənin 8 cümləsi ✓ ilə və səviyyə nişanı (A1.1: Bölmə 1–5, A1.2: 6–10 — maketdə təsdiqlənməlidir). “CEFR sertifikatlı” deyilmir.
+- **“Bacarıram”** (CEFR can-do): hər dərsə bir cümlə və kart üçün qısa forma (`src/data/canDo.ts`). Bölmə sonu (hesabat üslubu): “Bölmə tamamlandı”, 4 bacarıq zolağı (“Bacarıqların”), 8 dərs kartı 2 sütunda (ikon + qısa forma; Möhkəm ✓, Bacarır açıq rəngli + “Möhkəmləndir ›” → Bacarıq yoxlaması), sertifikat kartı (bölmə + tarix) və “Paylaş”. **Səviyyə yazısı heç yerdə yoxdur** (2 Dek 2026, istifadəçi: A1.1/A1.2 rəsmi CEFR bölgüsü deyil, ölçülmür); yalnız mövcud “EN · A1” kurs seçimi qalır. “CEFR sertifikatlı” deyilmir.
 - **Vəziyyət (2 Dek):** məntiq + `check-skills` hazırdır; **ekranlar (halqa, Bacarıq yoxlaması, bölmə sonu) maket təsdiqindən sonra** yazılacaq. Maket: Claude artifaktı “BilTalk — Bacarıq sistemi maketləri”.
 
 ## 3. Tələffüz və səs

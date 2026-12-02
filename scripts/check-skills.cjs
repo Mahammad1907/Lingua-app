@@ -1,5 +1,6 @@
 // Bacarıq sistemi (user, 2 Dec 2026): 4 skills per map lesson, Öyrənilir → Bacarır → Möhkəm, Bacarıq yoxlaması
-// (≥70 %, open from the start, varied, earlier mistakes first), fading memory, one “Bacarıram” sentence per map lesson.
+// (≥70 %, open from the start, varied, earlier mistakes first), fading memory, one “Bacarıram” sentence (and a short
+// tile form) per map lesson. No level badge (user, 2 Dec 2026).
 // Logic only (src/utils/skills.ts, src/data/canDo.ts) — the screens are added after the mockup is approved.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -9,7 +10,7 @@ require.extensions['.ts'] = (module, filename) => module._compile(ts.transpileMo
 }).outputText, filename);
 
 const S = require('../src/utils/skills.ts');
-const { CAN_DO, levelBadge } = require('../src/data/canDo.ts');
+const { CAN_DO, CAN_DO_SHORT } = require('../src/data/canDo.ts');
 const { designLessons } = require('../src/data/designLessons.ts');
 const TASK = new Set(['choice', 'write', 'two', 'voice', 'match', 'drag', 'profile']);
 
@@ -43,7 +44,11 @@ for (const key of map.keys()) {
   assert.ok(/bilirəm\.$/.test(t), `${key}: “… bilirəm.” ilə bitməlidir`);
 }
 for (const unit of [1, 2, 3, 4]) assert.equal(Object.keys(CAN_DO).filter(k => k.startsWith(`${unit}-`)).length, 8, `Bölmə ${unit}: 8 cümlə`);
-assert.equal(levelBadge(1), 'A1.1'); assert.equal(levelBadge(6), 'A1.2');
+for (const key of map.keys()) {
+  const t = CAN_DO_SHORT[key];
+  assert.ok(t, `${key}: qısa Bacarıram yoxdur`);
+  assert.ok(t.split(' ').length <= 4 && !t.includes('…'), `${key}: qısa forma 2–4 söz olmalıdır (“${t}”)`);
+}
 
 // 3. Bacarıq yoxlaması for every map lesson.
 let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
