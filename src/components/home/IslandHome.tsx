@@ -365,7 +365,7 @@ function LessonSheet({ open, onClose, lessons, active, locked, allOpen, complete
       </View>
       {canDo ? <Text style={s.canDo}>Bacarıram: <Text style={{ color: d.title }}>{canDo}</Text></Text> : null}
       <Pressable accessibilityRole="button" accessibilityLabel={`Bilik siqnalı: ${SIGNAL_LABEL[signal]}. İzah üçün toxun`} onPress={() => setWhy(v => !v)} style={s.signalRow}>
-        <SignalBars level={signal} size={22} faded={lessonFaded(rec) && signal > 0} />
+        <SignalBars level={signal} size={22} faded={lessonFaded(rec) && signal < signalOf({ percent: pct, checkPassed: Boolean(rec?.checkPassed) })} />
         <View style={{ flex: 1 }}><Text style={s.signalTitle}>Bilik siqnalı: {SIGNAL_LABEL[signal].replace(' siqnal', '')}</Text><Text style={s.signalSub}>Bu dərsi nə qədər bildiyin</Text></View>
         <View style={s.whyBtn}><Text style={s.whyText}>?</Text></View>
       </Pressable>

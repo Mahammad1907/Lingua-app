@@ -20,11 +20,28 @@ interface SkillState {
 /** `${unit}-${number}` of a lesson part — the map lesson it belongs to. */
 export const mapKeyOf = (l: { unit?: number; number?: number; order: number }) => `${l.unit ?? 1}-${l.number ?? l.order}`;
 
+/** Saved data + answers given before it loaded: skills add up, a pass stays a pass, the newest check is kept. */
+function mergeLessons(saved: Record<string, MapLessonSkills>, mem: Record<string, MapLessonSkills>): Record<string, MapLessonSkills> {
+  const out = { ...saved };
+  for (const [k, m] of Object.entries(mem)) {
+    const s = saved[k]; if (!s) { out[k] = m; continue; }
+    const skills = { ...s.skills };
+    for (const [sk, r] of Object.entries(m.skills) as [Skill, NonNullable<LessonSkills[Skill]>][]) {
+      const a = skills[sk]; skills[sk] = a ? { right: a.right + r.right, total: a.total + r.total, at: Math.max(a.at, r.at) } : r;
+    }
+    const newer = (m.checkAt ?? 0) >= (s.checkAt ?? 0) ? m : s;
+    out[k] = { skills, checkPassed: s.checkPassed || m.checkPassed, lastCheck: newer.lastCheck, checkAt: newer.checkAt, checkPercent: newer.checkPercent };
+  }
+  return out;
+}
+
 let writes: Promise<void> = Promise.resolve();
 let loading: Promise<void> | undefined;
 
 export const useSkillStore = create<SkillState>((set, get) => {
   const save = () => {
+    // Never write before the saved data is loaded and merged (it would overwrite it).
+    if (!get().hydrated) { void get().load().then(save); return; }
     const snapshot = JSON.stringify({ lessons: get().lessons, signalIntroSeen: get().signalIntroSeen });
     writes = writes.catch(() => {}).then(() => AsyncStorage.setItem(KEY, snapshot));
     void writes.catch(() => {});
@@ -40,7 +57,7 @@ export const useSkillStore = create<SkillState>((set, get) => {
       try {
         const raw = await AsyncStorage.getItem(KEY);
         const saved = raw ? JSON.parse(raw) as { lessons?: Record<string, MapLessonSkills>; signalIntroSeen?: boolean } : {};
-        set(s => ({ lessons: { ...(saved.lessons ?? {}), ...s.lessons }, signalIntroSeen: s.signalIntroSeen || Boolean(saved.signalIntroSeen), hydrated: true }));
+        set(s => ({ lessons: mergeLessons(saved.lessons ?? {}, s.lessons), signalIntroSeen: s.signalIntroSeen || Boolean(saved.signalIntroSeen), hydrated: true }));
       } catch { set({ hydrated: true }); }
     })(),
     addAnswers: (mapKey, answers) => {

@@ -30,11 +30,12 @@ import HoldToTalk from './HoldToTalk';
 import { Mascot } from './Mascot';
 import { SignalBars, SkillRing } from './SkillVisuals';
 import { mapKeyOf, useSkillStore, lessonFaded, type SkillAnswer } from '../../store/skillStore';
-import { CHECK_PASS, SIGNAL_LABEL, SKILL_LABEL, SKILLS, scoreSkillCheck, skillFill, skillOf, type CheckResult } from '../../utils/skills';
+import { CHECK_PASS, SIGNAL_LABEL, SKILL_LABEL, SKILLS, scoreSkillCheck, signalOf, skillFill, skillOf, type CheckResult } from '../../utils/skills';
 import LessonIcon from '../home/LessonIcon';
 import { ICONS } from '../home/ApprovedHome';
 import { lessonSignal, mapLessonPercent } from '../../utils/lessonSignal';
 import { CAN_DO, CAN_DO_SHORT } from '../../data/canDo';
+import { partsOf } from '../../data/skillCheckSession';
 import { gapVersion } from '../../utils/orderGaps';
 import { ChatTimeline } from './ChatTimeline';
 import { Avatar, ChatThread, TapText, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, SayBubble, SceneSpots, TeacherView, TileTray, WordView, LearnView, PlayButton } from './TaskScreens';
@@ -246,7 +247,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   // Daily review: verdicts go to the review schedule, not to lesson progress (no attempt, XP, hearts or retry round).
   const reviewMode = Boolean(lesson.reviewOf);
   // The first two map lessons of Bölmə 1 show the spoken sample openly (by map number, so parts do not shift it).
-  const early = (lesson.unit ?? 1) === 1 && (lesson.number ?? lesson.order) <= 2;
+  const early = !lesson.skillCheck && (lesson.unit ?? 1) === 1 && (lesson.number ?? lesson.order) <= 2;
   const verdicts = useRef<Record<string, boolean>>({});
   const recordsRef = useRef<Record<string, TaskRecord>>({}); // for the schedule entry written when the lesson finishes
   const reviewIds = reviewing ? queue : [];
@@ -456,12 +457,17 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     if (lesson.skillCheck) {
       // Bacarıq yoxlaması: first answers only, ≥70 % and every skill ≥1 right (src/utils/skills.ts).
       const all = recordsRef.current; const sc = lesson.skillCheck;
-      const answers: Record<string, boolean> = {};
-      for (const t of lessonFlow(lesson).filter(isTask)) answers[t.id] = (t.type === 'two' ? t.fields.map(f => f.id) : [t.id]).every(id => all[id]?.first === 'correct');
-      const res = scoreSkillCheck(sc.items, answers);
+      const answers: Record<string, boolean> = {}; const checked = new Set<string>();
+      for (const t of lessonFlow(lesson).filter(isTask)) {
+        const recs = (t.type === 'two' ? t.fields.map(f => f.id) : [t.id]).map(id => all[id]);
+        // A task that could not be checked (skipped speaking, no recogniser, technical problem) is left out of the score.
+        if (recs.some(r => !r?.first || r.unverified || r.technical)) continue;
+        checked.add(t.id); answers[t.id] = recs.every(r => r!.first === 'correct');
+      }
+      const items = sc.items.filter(i => checked.has(i.taskId));
+      const res = scoreSkillCheck(items, answers);
       useSkillStore.getState().saveCheck(sc.mapKey, sc.items, res.passed, res.percent,
-        sc.items.map(i => ({ skill: i.skill, correct: Boolean(answers[i.taskId]), assisted: false })));
-      if (useUserStore.getState().attempts?.[attempt]) useUserStore.getState().abandonLesson(attempt);
+        items.map(i => ({ skill: i.skill, correct: Boolean(answers[i.taskId]), assisted: false })));
       // Passed without the parts: the parts count as done (user, 2 Dec 2026).
       if (res.passed) {
         useUserStore.getState().completeBySkillCheck(sc.partIds, res.percent);
@@ -713,7 +719,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     const say = (t: string) => speak(t.replace(/…/g, ''), 0.85);
     // Tapping an English option reads it aloud (20 Nov 2026) — not in exams, and not in listening tasks, where it would give the answer away.
     const sayOption = (o: string) => !lesson.exam && !lesson.skillCheck && !listeningTask && /[A-Za-z]/.test(o) && !/[əğıöüçşƏĞİÖÜÇŞ]/.test(o) && o.split(/[^A-Za-z'’]+/).some(w => w && glossOf(w));
-    const lookUp = result ? undefined : (w: string) => { setGloss(w); if (!peeked) { setPeeked(true); (attempt && useUserStore.getState().useHelp(attempt)); } };
+    // Bacarıq yoxlaması measures without help: no word meanings either.
+    const lookUp = result || lesson.skillCheck ? undefined : (w: string) => { setGloss(w); if (!peeked) { setPeeked(true); (attempt && useUserStore.getState().useHelp(attempt)); } };
     // Word tiles: punctuation is never a tile; the sentence's own end mark is added automatically.
     const tiles = task.type === 'write' && task.tiles ? task.tiles.filter(t => !/^[.,!?]+$/.test(t)) : undefined;
     const endMark = task.type === 'write' && task.tiles ? (task.rule.answers[0]?.match(/[.!?]$/)?.[0] ?? '') : '';
@@ -1125,7 +1132,7 @@ function SignalCard({ lesson, from }: { lesson: Lesson; from: number }) {
   const up = now > from;
   return <>
     <View style={s.signalCard}>
-      <SignalBars level={now} size={44} faded={lessonFaded(rec)} />
+      <SignalBars level={now} size={44} faded={lessonFaded(rec) && now < signalOf({ percent: mapLessonPercent(k, completed, partial), checkPassed: Boolean(rec?.checkPassed) })} />
       <View style={{ flex: 1 }}>
         <Text style={s.signalKicker}>{up ? 'BİLİK SİQNALI GÜCLƏNDİ' : 'BİLİK SİQNALI'}</Text>
         <Text style={[ds.strong, { fontSize: 20, lineHeight: 25 }]}>{up ? `${SIGNAL_LABEL[from as 0].replace(' siqnal', '').replace('Siqnal yoxdur', 'Yox')} → ${SIGNAL_LABEL[now].replace(' siqnal', '')}` : SIGNAL_LABEL[now]}</Text>
@@ -1149,7 +1156,7 @@ function SkillCheckResult({ lesson, result }: { lesson: Lesson; result: CheckRes
   const weak = asked.filter(k => result.perSkill[k]!.right < result.perSkill[k]!.total);
   return <View style={s.gap}>
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
-      <View style={{ width: 150, height: 150, alignItems: 'center', justifyContent: 'center' }}>
+      <View accessible accessibilityLabel={asked.map(k => `${SKILL_LABEL[k]} ${result.perSkill[k]!.right} / ${result.perSkill[k]!.total}`).join(', ')} style={{ width: 150, height: 150, alignItems: 'center', justifyContent: 'center' }}>
         <SkillRing size={150} fills={fills} stroke={8} />
         {result.passed ? <Icon name="check" size={40} color={d.greenText} /> : <Icon name="alert" size={36} color={d.orangeText} />}
         <Text style={[ds.strong, { color: result.passed ? d.greenText : d.orangeText }]}>{result.passed ? 'Möhkəm' : 'Hələ yox'}</Text>
@@ -1229,7 +1236,7 @@ function SectionSkills({ unit }: { unit: number }) {
     <View style={s.chipRow}><Text style={[ds.strong, { fontSize: 18 }]}>İndi bacarıram</Text><Text style={ds.small}>{`${solid} / ${nums.length} möhkəm`}</Text></View>
     <View style={s.tiles}>{nums.map(n => {
       const key = `${unit}-${n}`; const ok = Boolean(lessons[key]?.checkPassed);
-      const icon = ICONS[`u${unit}_${n}`];
+      const icon = ICONS[`u${unit}_${n}`] ?? ICONS[partsOf(key)[0]?.id ?? ''];
       return <Pressable key={key} accessibilityRole={ok ? 'text' : 'button'} accessibilityLabel={`${CAN_DO_SHORT[key]}${ok ? ', möhkəm' : ', möhkəmləndir'}`} disabled={ok}
         onPress={() => router.push({ pathname: '/lesson/session', params: { id: `check:${key}` } })} style={[s.tile, ok ? s.tileOk : s.tileOpen]}>
         <View style={[s.tileIcon, !ok && { backgroundColor: '#EEF0F5' }]}>{icon ? <LessonIcon name={icon} size={22} color={ok ? d.purple : '#9CA3B8'} /> : null}</View>

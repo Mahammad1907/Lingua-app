@@ -208,6 +208,7 @@ export const useUserStore = create<UserState>((set, get) => ({
     finishing.set(id, operation); void operation.finally(() => finishing.delete(id)).catch(() => {}); return operation;
   },
   completeBySkillCheck: (lessonIds, percent) => {
+    if (!get().hydrated) return; // never save over data that has not loaded yet
     const at = new Date().toISOString();
     set((s) => {
       const fresh = lessonIds.filter(id => !s.completedLessons.includes(id));
