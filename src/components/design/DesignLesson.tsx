@@ -27,6 +27,7 @@ import {
 import type { TaskEvidence } from '../../utils/lessonEvidence';
 import type { SpokenAnswer, UnverifiedRecording } from '../../utils/speechTurn';
 import HoldToTalk from './HoldToTalk';
+import { Mascot } from './Mascot';
 import { gapVersion } from '../../utils/orderGaps';
 import { ChatTimeline } from './ChatTimeline';
 import { Avatar, ChatThread, TapText, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, SayBubble, SceneSpots, TeacherView, TileTray, WordView, LearnView, PlayButton } from './TaskScreens';
@@ -44,8 +45,6 @@ import { meaningOf, taughtIn } from '../../utils/lessonLookup';
 import { getRule, ruleOfTask } from '../../data/rules';
 import { useRulesStore } from '../../store/rulesStore';
 
-const mascotFull = require('../../../assets/mascot/hood_full.png');
-const mascotHead = require('../../../assets/mascot/hood_head.png');
 
 // iOS refuses to present a sheet while the previous one is still animating closed.
 const SHEET_GAP = 650;
@@ -651,7 +650,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       onDone={(missed, hit) => { const c = useCarryStore.getState(); missed.forEach(k => c.wordResult(k, false)); hit.forEach(k => c.wordResult(k, true)); next(); }} />;
     if (current.type === 'word') return <WordView card={current} onPlay={(t, r) => speak(t, r ?? 0.85)} onWord={setGloss} rate={rate} playing={playing} dense={dense} big={big}
       onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(current.word.split(/\s*·\s*/).join('. '), 0.85); }} />;
-    if (current.type === 'explain') return <TeacherView card={current} onPlay={t => speak(t, 0.85)} />;
+    if (current.type === 'explain') return <TeacherView card={current} onPlay={t => speak(t, 0.85)} playing={playing} />;
     if (current.type === 'teach') return <LearnView chip="Öyrən" title={current.title} lead={current.lead} phrases={current.phrases.map(p => p.en)} az={[...new Set(current.phrases.map(p => p.az))].join(' · ')} shortForm={current.shortForm}
       dialog={current.phrases.length > 2 ? current.phrases : undefined}
       structure={current.structure} notes={current.notes} example={current.example} scenes={current.scenes} onPlay={(t, r) => speak(t, r ?? 0.85)} onWord={setGloss}
@@ -946,7 +945,7 @@ function IntroView({ card, title, size }: { card: IntroCard; title: string; size
     <Text style={ds.subtitle}>{card.subtitle}</Text>
     <View style={{ alignItems: 'center' }}>
       <View style={[s.disc, { width: size * 1.25, height: size * 1.1, borderRadius: size }]}>
-        <Image source={mascotFull} style={{ width: size, height: size * 1.05 }} contentFit="contain" accessibilityLabel="Maskot əl yelləyir" />
+        <Mascot mood="happy" width={size} height={size * 1.05} label="Maskot əl yelləyir" />
       </View>
     </View>
     <Card style={{ paddingVertical: 10 }}>
@@ -998,7 +997,7 @@ function ResultView({ lesson, records, finish }: { lesson: Lesson; records: Reco
   const groups = [...new Set(lesson.result.goals.map(g => g.group))];
   const color = { independent: d.greenText, assisted: d.orangeText, needsPractice: d.redText, unverified: d.lavenderText } as const;
   return <View style={s.gap}>
-    <Image source={mascotFull} style={{ width: 120, height: 130, alignSelf: 'center' }} contentFit="contain" accessibilityLabel="Maskot" />
+    <Mascot mood={!finish ? 'idle' : finish.completed ? 'happy' : 'sad'} width={120} height={130} style={{ alignSelf: 'center' }} />
     {!finish ? <Text style={ds.subtitle}>Nəticə saxlanılır…</Text> : finish.completed
       ? <><Text accessibilityRole="header" style={ds.title}>{lesson.result.done[0]}</Text><Text style={ds.subtitle}>{lesson.result.done[1]}</Text></>
       : <Text accessibilityRole="header" style={ds.title}>{lesson.result.incomplete}</Text>}

@@ -2,6 +2,7 @@
 // Principle: every task is a small conversation — speech bubbles, avatars, a message thread.
 // No paired two-column buttons, no 2×2 picture grids, no 3D button shadows, no gradients or emoji.
 import { Image } from 'expo-image';
+import { Mascot } from './Mascot';
 import { useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import Reanimated, { FadeIn, FadeInDown, FadeOut, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -15,7 +16,6 @@ import { DenseFit, ds, KindChip, nameSlot, Pop, tapHaptic } from './parts';
 import { useArtFit, useArtLayout } from './fit';
 import { d, font, radius, shadow } from './theme';
 
-const mascotHead = require('../../../assets/mascot/hood_head.png');
 
 type Mark = 'correct' | 'wrong' | undefined;
 const markColor = (m: Mark, fallback: string) => m === 'correct' ? d.greenText : m === 'wrong' ? d.redText : fallback;
@@ -24,10 +24,10 @@ const markColor = (m: Mark, fallback: string) => m === 'correct' ? d.greenText :
 const portraits = { G: require('../../../assets/characters/girl.webp'), B: require('../../../assets/characters/boy.webp'), F: require('../../../assets/characters/friend.webp') } as const;
 const portraitRole = { G: 'girl', B: 'boy', F: 'friend' } as const;
 const portraitRing = { G: d.purple, B: d.orange, F: '#14B8A6' } as const;
-export function Avatar({ who, size = 34 }: { who: Who; size?: number }) {
+export function Avatar({ who, size = 34, talking = false }: { who: Who; size?: number; talking?: boolean }) {
   // The head picture sits inside the circle with a margin, so the hood is never cut by the circle's edge.
   if (who === 'M') return <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center' }}>
-    <Image source={mascotHead} style={{ width: size * .8, height: size * .8 }} contentFit="contain" accessibilityLabel={characterAz('mascot') || 'Maskot'} />
+    <Mascot variant="head" width={size * .8} height={size * .8} talking={talking} label={characterAz('mascot') || 'Maskot'} />
   </View>;
   if (who === 'G' || who === 'B' || who === 'F') {
     const role = portraitRole[who];
@@ -547,7 +547,7 @@ function ScaleMark({ at, children }: { at: number; children: ReactNode }) {
   return <Animated.View style={[s.tvMarkAt, { left: x.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }) }]}>{children}</Animated.View>;
 }
 
-export function TeacherView({ card, onPlay }: { card: ExplainCard; onPlay: (t: string) => void }) {
+export function TeacherView({ card, onPlay, playing = false }: { card: ExplainCard; onPlay: (t: string) => void; playing?: boolean }) {
   const forms = [...new Set(card.sections.flatMap(sec => [
     ...(sec.pairs ?? []).map(p => p.en.replace(/[!?.,]+$/, '')), ...(sec.scale?.marks ?? []).map(m => m.en)]))].filter(f => /[A-Za-z]/.test(f));
   const heading = card.heading ?? card.sections[0]?.title;
@@ -567,7 +567,7 @@ export function TeacherView({ card, onPlay }: { card: ExplainCard; onPlay: (t: s
       {heading ? <Text accessibilityRole="header" style={s.tvHeading}>{heading}</Text> : null}
     </View>
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-      <Avatar who="M" size={dense ? 40 : 52} />
+      <Avatar who="M" size={dense ? 40 : 52} talking={playing} />
       <View style={[s.tvBubble, dense && { paddingVertical: 6 }]}><View style={s.tvTail} /><Text style={ds.body}>{forms.length ? marked(card.lead, forms, { color: d.purple, ...font.extrabold })
         : (card.focus ? card.lead.split(card.focus) : [card.lead]).map((p, i, all) => <Text key={i}>{p}{i < all.length - 1 ? <Text style={{ color: d.purple, ...font.bold }}>{card.focus}</Text> : null}</Text>)}</Text></View>
     </View>
