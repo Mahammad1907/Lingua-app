@@ -56,14 +56,13 @@ export function TapText({ text: raw, style, onWord }: { text: string; style: any
   })}</Text>;
 }
 
-/** THE task picture (2 Dec 2026, user: every picture the same, nothing cut): one fixed band on every screen — full
- *  width, PIC_H tall; the whole picture in the middle, the sides filled by a soft blurred copy of it. It never shrinks. */
-export const PIC_H = 140;
+/** THE task picture (2 Dec 2026, user): one fixed frame on every screen — PIC_W × PIC_H, rounded like the cards, in the
+ *  middle; the picture fills it (our pictures are 1200×670 or 1200×805, so at most a thin top/bottom edge is cut).
+ *  It never shrinks. On a form it is the form's top, with the form title on it. */
+export const PIC_W = 280, PIC_H = 156;
 export function PictureBand({ source, title, subtitle }: { source: ImageSource | number; title?: string; subtitle?: string }) {
   return <View style={s.band}>
-    <Image source={source} style={StyleSheet.absoluteFill} contentFit="cover" blurRadius={24} accessibilityIgnoresInvertColors />
-    <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,.22)' }]} />
-    <Image source={source} style={StyleSheet.absoluteFill} contentFit="contain" accessibilityIgnoresInvertColors />
+    <Image source={source} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityIgnoresInvertColors />
     {title ? <LinearGradient colors={['rgba(91,33,182,0)', 'rgba(91,33,182,.92)']} style={s.bandTitle}>
       <Icon name="doc" size={22} color="#fff" />
       <View style={{ flex: 1 }}><Text style={s.bandTitleText}>{title}</Text>{subtitle ? <Text style={s.bandSub}>{subtitle}</Text> : null}</View>
@@ -1056,7 +1055,7 @@ const s = StyleSheet.create({
   phrase: { alignItems: 'center', gap: 6, padding: 18, borderRadius: radius.card, backgroundColor: '#fff', borderWidth: 1, borderColor: d.border },
   phraseText: { color: d.ink, fontSize: 26, lineHeight: 34, textAlign: 'center', ...font.extrabold },
   phraseNote: { color: d.ink, fontSize: 15, textAlign: 'center', ...font.semibold },
-  band: { width: '100%', height: PIC_H, borderRadius: 22, overflow: 'hidden', backgroundColor: d.purpleSoft },
+  band: { width: PIC_W, maxWidth: '100%', height: PIC_H, alignSelf: 'center', borderRadius: 22, overflow: 'hidden', backgroundColor: d.purpleSoft },
   bandTitle: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingTop: 22, paddingBottom: 10 },
   bandTitleText: { color: '#fff', fontSize: 19, letterSpacing: .5, ...font.extrabold },
   bandSub: { color: '#E6DAFB', fontSize: 14, ...font.bold },
@@ -1122,7 +1121,7 @@ export function FormSheet({ title, subtitle, cover, children }: { title: string;
   const dense = useContext(DenseFit);
   // With a picture (2 Dec 2026): the picture is the form's top, the title sits on it — no separate purple bar.
   return <View style={[n.form, shadow]}>
-    {cover ? <PictureBand source={cover} title={title} subtitle={subtitle} /> : <View style={[n.formHead, dense && { paddingVertical: 8 }]}>
+    {cover ? <View style={{ paddingTop: 12 }}><PictureBand source={cover} title={title} subtitle={subtitle} /></View> : <View style={[n.formHead, dense && { paddingVertical: 8 }]}>
       <Icon name="doc" size={22} color="#fff" />
       <View style={{ flex: 1 }}><Text style={n.formTitle}>{title}</Text>{subtitle ? <Text style={n.formSub}>{subtitle}</Text> : null}</View>
     </View>}
