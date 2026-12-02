@@ -38,6 +38,7 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 10. **`package.json`, `package-lock.json`, SDK fayllarına icazəsiz toxunma.** Paket lazımdırsa əvvəl soruş; quraşdırma `npx expo install <paket>` ilə. `ios/`, `android/` əllə yaradılmır. `npm run reset-project` heç vaxt işlədilmir.
 11. İstifadəçinin e-poçtu heç yerə yazılmır. Commit sonunda sessiyanın verdiyi attribution sətirləri.
 12. Yeni qərar → bu fayla (müvafiq bölməyə + §7 tarixçəyə bir sətir).
+13. **Kodu oxumadan vacib işdə özbaşına qərar vermə** (2 Dek 2026, istifadəçi). Mövcud ekran, element və ya məntiqə toxunan iş (o cümlədən maket) əvvəlcə həmin kodu oxuyaraq qurulur: ikon, rəng, ölçü, mətn və davranış yalnız koddan götürülür, göz qərarı çəkilmir/yazılmır. Koddan götürülə bilməyən hər şey təhvildə açıq deyilir (“təxminidir”). (Səbəb: bacarıq maketində ikonlar `HomeIcon`/`Icons`-dan götürülmədən təxmini çəkilmişdi.)
 
 ## 2. Dərs məzmunu
 
