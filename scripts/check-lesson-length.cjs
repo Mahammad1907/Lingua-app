@@ -26,6 +26,23 @@ for (let i = 2; i < counts.length; i++) {
   if (counts[i][1] === counts[i - 1][1] && counts[i][1] === counts[i - 2][1]) problems.push(`${counts[i - 2][0]}, ${counts[i - 1][0]}, ${counts[i][0]}: üçü də ${counts[i][1]} ekran — uzunluq dəyişməlidir`);
 }
 
+// 2 Dec 2026 (user): a map lesson has at most 3 parts (the 4th step is Bacarıq yoxlaması); parts are numbered 1…n.
+const byMap = new Map();
+for (const l of designLessons.filter(l => !l.exam && l.number)) {
+  const key = `${l.unit ?? 1}-${l.number}`;
+  byMap.set(key, [...(byMap.get(key) ?? []), l]);
+}
+for (const [key, parts] of byMap) {
+  if (parts.length > 3) problems.push(`Bölmə ${key.replace('-', ' · Dərs ')}: ${parts.length} hissə — ən çox 3`);
+  parts.forEach((l, i) => { if ((l.part ?? 1) !== i + 1 && parts.length > 1) problems.push(`${l.id}: hissə nömrəsi ${l.part}, ${i + 1} olmalıdır`); });
+}
+// Every Müəllim izahı card lands in exactly one lesson part (src/data/explainCards.ts follows moved cards).
+const { EXPLAIN_IDS } = require('../src/data/explainCards.ts');
+for (const id of EXPLAIN_IDS) {
+  const n = designLessons.filter(l => !l.reviewOf && l.cards.some(c => c.id === id)).length;
+  if (n !== 1) problems.push(`izah kartı ${id}: ${n} dərsdə — 1 olmalıdır`);
+}
+
 // Pool: real tasks with an explanation, ids not shared with the lesson; every result goal points at a task in the lesson.
 for (const l of designLessons) {
   const flowIds = new Set(L.lessonFlow(l).filter(L.isTask).flatMap(t => [t.id, ...(t.type === 'two' ? t.fields.map(f => f.id) : [])]));

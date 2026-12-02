@@ -71,7 +71,7 @@ export const lesson2b: DesignLesson = {
       example: 'This is my grandmother.', exampleAz: 'Bu mənim nənəmdir.',
     },
     {
-      type: 'write', id: 'u4d2b_c05', number: 5, title: 'Dinlə və yaz', why: 'grandmother — grand + mother, bir söz kimi.', hint: 'Sözün iki hissəsi var: biri sənin Dərs 2a-dan bildiyin söz.',
+      type: 'write', id: 'u4d2b_c05', number: 5, title: 'Dinlə və yaz', why: 'grandmother — grand + mother, bir söz kimi.', hint: 'Sözün iki hissəsi var: biri sənin 1-ci hissədən bildiyin söz.',
       prompt: 'Eşitdiyin sözü yaz.', audio: 'grandmother', placeholder: 'Eşitdiyin sözü yaz',
       rule: exact('grandmother'),
       variants: [
@@ -111,12 +111,12 @@ export const lesson2b: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u4d2b_c12', number: 13, title: 'Səslə cavab', why: 'Ata-ananın harada olduğunu dedin: My parents are in + şəhər.', hint: 'Bu hissənin ilk söz kartını xatırla, şəhərin adını sona qoy.',
+      type: 'voice', id: 'u4d2b_c12', number: 13, title: 'Səslə cavab', why: 'Ata-ananın harada olduğunu dedin: My parents are in + şəhər.', hint: '2-ci hissədəki “ata-ana” söz kartını xatırla, şəhərin adını sona qoy.',
       prompt: '{F} sənin ailən haqqında maraqlanır.\nDe: ata-anan Bakıdadır.', reply: 'Nice!',
       rule: own(PARENTS_IN, 'My parents are in Baku.'),
       variants: [...parentsMistakes, other('My parents are in + şəhər.', ex('My parents are in Baku.', 'Ata-ananı My parents ilə, harada olduqlarını are in və şəhərlə deyirsən.', 'My parents are in Baku. — Bakıdadırlar.', 'My mother is in Baku.'))],
       review: {
-        title: 'Səslə cavab', why: 'Ata-ananın harada olduğunu dedin: My parents are in + şəhər.', hint: 'Qonşuya da ata-ananı bu hissənin ilk söz kartı ilə de, şəhəri sona qoy.',
+        title: 'Səslə cavab', why: 'Ata-ananın harada olduğunu dedin: My parents are in + şəhər.', hint: 'Qonşuya da ata-ananı 2-ci hissədəki “ata-ana” söz kartı ilə de, şəhəri sona qoy.',
         prompt: 'Qonşu sənin ailən haqqında soruşur.\nDe: ata-anan Gəncədədir.', reply: 'Nice!',
         rule: own(PARENTS_IN, 'My parents are in Ganja.'),
         variants: [...parentsMistakes, other('My parents are in + şəhər.', ex('My parents are in Ganja.', 'Ata-ananı My parents ilə, harada olduqlarını are in və şəhərlə deyirsən.', 'My parents are in Ganja. — Gəncədədirlər.', 'My mother is in Baku.'))],

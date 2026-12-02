@@ -322,9 +322,17 @@ const EXPLAINS: Record<string, { after: string; card: ExplainCard }[]> = {
 };
 
 /** Puts the explain cards after the cards they belong to and renumbers the lesson. */
+// 2 Dec 2026: a lesson has at most 3 parts, so some cards moved to another part (src/data/regroup.ts). An explain card
+// follows its Yeni söz card into whichever part of the same map lesson holds it now.
+const mapLesson = (id: string) => id.replace(/[a-z]?(_2)?$/, '');
+const ALL_EXPLAINS = Object.entries(EXPLAINS).flatMap(([key, list]) => list.map(e => ({ ...e, key })));
+/** Every explain card id (scripts/check-lesson-length.cjs checks each lands in exactly one lesson part). */
+export const EXPLAIN_IDS = ALL_EXPLAINS.map(e => e.card.id);
 export function withExplains(lesson: DesignLesson): DesignLesson {
-  const extra = EXPLAINS[lesson.id];
-  if (!extra) return lesson;
+  const ids = new Set(lesson.cards.map(c => c.id));
+  const extra = lesson.reviewOf ? EXPLAINS[lesson.id]
+    : ALL_EXPLAINS.filter(e => (e.key === lesson.id || mapLesson(e.key) === mapLesson(lesson.id)) && ids.has(e.after));
+  if (!extra || !extra.length) return lesson;
   const cards = [...lesson.cards] as DesignLesson['cards'][number][];
   for (const { after, card } of extra) {
     if (cards.some(c => c.id === card.id)) continue;

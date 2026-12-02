@@ -45,12 +45,12 @@ export const lesson2b: DesignLesson = {
         pick('at', '“at” e-poçtda @ deməkdir.', ex('the', 'Bu ölkənin adından əvvəl “the” gəlir.', "I'm from the UK. — ölkə; at — @ (e-poçtda).", "I'm from the UK.")),
       ],
       review: {
-        title: 'Sözü tamamla', why: 'the USA — “the” atılmır.', hint: 'Bu ölkənin adından əvvəl kiçik bir söz gəlir.',
-        prompt: 'Hava limanında oğlan yeni tanışa haradan olduğunu deyir.\nHansı söz çatmır?', gap: { speaker: 'B', before: "I'm from", after: 'USA.' },
+        title: 'Sözü tamamla', why: 'the UK — “the” atılmır.', hint: 'Bu ölkənin adından əvvəl kiçik bir söz gəlir.',
+        prompt: 'Hava limanında oğlan yeni tanışa haradan olduğunu deyir.\nHansı söz çatmır?', gap: { speaker: 'B', before: "I'm from", after: 'UK.' },
         options: ['at', 'the', 'my'], answer: 'the',
         variants: [
-          pick('at', '“at” e-poçtda @ deməkdir.', ex('the', 'Bu ölkənin adından əvvəl “the” gəlir.', "I'm from the USA. — ölkə; at — @ (e-poçtda).", "I'm from the USA.")),
-          pick('my', '“my” — mənim; ölkə adından əvvəl gəlmir.', ex('the', 'USA-dan əvvəl “the” gəlir.', "I'm from the USA. — düzdür; I'm from my USA. — olmur.", "I'm from the USA.")),
+          pick('at', '“at” e-poçtda @ deməkdir.', ex('the', 'Bu ölkənin adından əvvəl “the” gəlir.', "I'm from the UK. — ölkə; at — @ (e-poçtda).", "I'm from the UK.")),
+          pick('my', '“my” — mənim; ölkə adından əvvəl gəlmir.', ex('the', 'UK-dan əvvəl “the” gəlir.', "I'm from the UK. — düzdür; I'm from my UK. — olmur.", "I'm from the UK.")),
         ],
       },
     },

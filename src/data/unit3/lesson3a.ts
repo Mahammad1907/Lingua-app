@@ -165,9 +165,9 @@ export const lesson3a_2: DesignLesson = {
       review: {
         title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'from olan cümləni millət cümlələrindən ayır.',
         prompt: 'Pasport nəzarətinin növbəsində sərnişinlər danışır.\nHər cümləyə mənasını qoş.',
-        rows: [{ en: "I'm from Turkey.", az: 'Türkiyədənəm.', from: 'other' }, { en: "I'm Georgian.", az: 'Gürcüyəm.', from: 'G' }, { en: "I'm Turkish.", az: 'Türkəm.', from: 'B' }],
-        extra: ['Gürcüstandanam.'],
-        variants: [other('Bir cümlənin mənası yerində deyil.', ex("I'm from Turkey. — Türkiyədənəm; I'm Georgian. — Gürcüyəm; I'm Turkish. — Türkəm.", 'from olan cümlə ölkədir, from-suz cümlələr millətdir.', "I'm Georgian. — gürcüyəm; I'm from Georgia. — Gürcüstandanam.", "I'm from Georgia. I'm Georgian."))],
+        rows: [{ en: "I'm from Turkey.", az: 'Türkiyədənəm.', from: 'other' }, { en: "I'm Russian.", az: 'Rusam.', from: 'G' }, { en: "I'm Turkish.", az: 'Türkəm.', from: 'B' }],
+        extra: ['Rusiyadanam.'],
+        variants: [other('Bir cümlənin mənası yerində deyil.', ex("I'm from Turkey. — Türkiyədənəm; I'm Russian. — Rusam; I'm Turkish. — Türkəm.", 'from olan cümlə ölkədir, from-suz cümlələr millətdir.', "I'm Russian. — rusam; I'm from Russia. — Rusiyadanam.", "I'm from Russia. I'm Russian."))],
       },
     },
     {

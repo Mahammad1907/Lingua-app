@@ -26,10 +26,11 @@ assert.equal(new Set(orders).size, orders.length, 'duplicate lesson orders');
 const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
 const all = [...unit3Lessons, ...unit3Exam].filter(l => !only || only.includes(l.id));
 // 26 Nov 2026: lessons longer than 12 screens were split into parts (nothing removed) — 20 parts on 8 map lessons.
-assert.equal(unit3Lessons.length, 20, `Bölmə 3 has 20 lesson parts (8 map lessons): ${unit3Lessons.length}`);
+// 2 Dec 2026 (user): at most 3 parts per map lesson — Dərs 2 and 3 (were 4 parts) have 3 parts now.
+assert.equal(unit3Lessons.length, 18, `Bölmə 3 has 18 lesson parts (8 map lessons): ${unit3Lessons.length}`);
 assert.equal(unit3Exam.length, 1, 'Bölmə 3 exam');
 const numbers = unit3Lessons.map(l => `${l.number}${l.part ?? ''}`);
-assert.deepEqual(numbers, ['11', '12', '21', '22', '23', '24', '31', '32', '33', '34', '41', '42', '51', '52', '53', '61', '62', '71', '72', '8'], `map numbers/parts: ${numbers}`);
+assert.deepEqual(numbers, ['11', '12', '21', '22', '23', '31', '32', '33', '41', '42', '51', '52', '53', '61', '62', '71', '72', '8'], `map numbers/parts: ${numbers}`);
 // Rule 20 (user, 15 Nov 2026): “Azeri” is never shown, taught or accepted. Answer patterns are not shown; everything else is checked.
 const shown = (v, k = '') => typeof v === 'string' ? (k === 'pattern' ? [] : [v]) : Array.isArray(v) ? v.flatMap(x => shown(x)) : v && typeof v === 'object' ? Object.entries(v).flatMap(([kk, x]) => shown(x, kk)) : [];
 for (const l of all) for (const t of shown(l)) assert.ok(!/\bazeri\b/i.test(t), `${l.id}: “Azeri” must not appear: “${t}”`);

@@ -25,11 +25,12 @@ assert.equal(new Set(orders).size, orders.length, 'duplicate lesson orders');
 
 const all = [...unit2Lessons, ...unit1Exam, ...unit2Exam];
 // 26 Nov 2026: a lesson part is 8–12 screens, so long lessons were split (nothing removed): 1, 2, 4, 5, 6 in two parts, 3 in five, 7 in four.
-assert.ok(unit2Lessons.length === 20, `Bölmə 2 has 20 lesson parts (8 map lessons): ${unit2Lessons.length}`);
+// 2 Dec 2026 (user): at most 3 parts per map lesson — Dərs 3 (was 5) and Dərs 7 (was 4) have 3 parts now.
+assert.ok(unit2Lessons.length === 17, `Bölmə 2 has 17 lesson parts (8 map lessons): ${unit2Lessons.length}`);
 assert.equal(unit1Exam.length, 1, 'Bölmə 1 exam');
 assert.equal(unit2Exam.length, 1, 'Bölmə 2 exam');
 const numbers = unit2Lessons.map(l => `${l.number}${l.part ?? ''}`);
-assert.deepEqual(numbers, ['11', '12', '21', '22', '31', '32', '33', '34', '35', '41', '42', '51', '52', '61', '62', '71', '72', '73', '74', '8'], `map numbers/parts: ${numbers}`);
+assert.deepEqual(numbers, ['11', '12', '21', '22', '31', '32', '33', '41', '42', '51', '52', '61', '62', '71', '72', '73', '8'], `map numbers/parts: ${numbers}`);
 
 for (const raw of all) {
   const lesson = L.resolveLesson(raw);
@@ -108,7 +109,8 @@ for (const raw of all) {
 }
 
 // Typical learner mistakes are not accepted (filled in with the lessons).
-const find = id => { for (const l of all) { const r = L.resolveLesson(l); const c = r.cards.find(c => c.id === id); if (c) return c; } };
+// 2 Dec 2026: some practice moved to lesson.pool (still graded in the daily review), so it is looked up there too.
+const find = id => { for (const l of all) { const r = L.resolveLesson(l); const c = [...r.cards, ...(l.pool ?? [])].find(c => c.id === id); if (c) return c; } };
 const rejects = (id, value, voice = false) => assert.notEqual(L.gradeText(find(id), value, voice).status, 'correct', `${id}: “${value}” must not be accepted`);
 module.exports = { rejects };
 const extra = require('./check-unit2-mistakes.cjs');
