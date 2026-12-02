@@ -1,7 +1,8 @@
 // Screens for the new task kinds (approved mockups, 13 noyabr 2026).
 // Principle: every task is a small conversation — speech bubbles, avatars, a message thread.
 // No paired two-column buttons, no 2×2 picture grids, no 3D button shadows, no gradients or emoji.
-import { Image } from 'expo-image';
+import { Image, type ImageSource } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Mascot } from './Mascot';
 import { useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import Reanimated, { FadeIn, FadeInDown, FadeOut, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withSpring, withTiming } from 'react-native-reanimated';
@@ -53,6 +54,21 @@ export function TapText({ text: raw, style, onWord }: { text: string; style: any
     const word = p.replace(/^[“"(]+|[.,!?”")…]+$/g, '');
     return word && glossOf(word) ? <Text key={i} onPress={() => onWord(word)} suppressHighlighting={false} style={{ textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: d.lavenderMist }}>{p}</Text> : p;
   })}</Text>;
+}
+
+/** THE task picture (2 Dec 2026, user: every picture the same, nothing cut): one fixed band on every screen — full
+ *  width, PIC_H tall; the whole picture in the middle, the sides filled by a soft blurred copy of it. It never shrinks. */
+export const PIC_H = 140;
+export function PictureBand({ source, title, subtitle }: { source: ImageSource | number; title?: string; subtitle?: string }) {
+  return <View style={s.band}>
+    <Image source={source} style={StyleSheet.absoluteFill} contentFit="cover" blurRadius={24} accessibilityIgnoresInvertColors />
+    <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,.22)' }]} />
+    <Image source={source} style={StyleSheet.absoluteFill} contentFit="contain" accessibilityIgnoresInvertColors />
+    {title ? <LinearGradient colors={['rgba(91,33,182,0)', 'rgba(91,33,182,.92)']} style={s.bandTitle}>
+      <Icon name="doc" size={22} color="#fff" />
+      <View style={{ flex: 1 }}><Text style={s.bandTitleText}>{title}</Text>{subtitle ? <Text style={s.bandSub}>{subtitle}</Text> : null}</View>
+    </LinearGradient> : null}
+  </View>;
 }
 
 /** Temporary dashed frame where a picture will go (docs/SEKIL_SIYAHISI.md). */
@@ -728,7 +744,6 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
   // Compact: a list of 3+ phrases (thirteen · fourteen · …) flows as one wrapped line instead of one line each (30 Nov 2026).
   // Roomy by default; compact only on cards that would not fit (user, 25 Nov 2026: “why is it squeezed”).
   const tight = Boolean(dense);
-  const art = useArtFit(); const onArt = useArtLayout();
   void ipa;
   // No repeats on Yeni söz (user, 25 Nov 2026): a Quruluşu that only restates the phrase and a note that only glosses
   // the words (the strip below already does) are hidden. Rows keep their natural size (approved picture, 25 Nov 2026).
@@ -747,7 +762,7 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
       {lead ? <Text style={ds.subtitle}>{lead}</Text> : null}
     </View>
     {/* A picture only where a real scene exists (dialog cards); no empty frame. */}
-    {!word && image ? <Image onLayout={onArt} source={image} style={[s.wordImage, { height: Math.round(170 * art) }]} contentFit="cover" accessibilityIgnoresInvertColors /> : null}
+    {!word && image ? <PictureBand source={image} /> : null}
     {dialog ? <View style={[s.info, shadow, { paddingVertical: tight ? 6 : 10, gap: tight ? 4 : 10 }]}>{dialog.map((l, i) => <View key={l.en} style={s.moreRow}>
       <Avatar who={i % 2 ? 'B' : 'G'} size={tight ? 32 : 40} />
       <View style={{ flex: 1 }}><TapText text={l.en} style={s.dialogEn} onWord={onWord} /><Text style={s.moreAz}>{l.az}</Text></View>
@@ -1041,7 +1056,10 @@ const s = StyleSheet.create({
   phrase: { alignItems: 'center', gap: 6, padding: 18, borderRadius: radius.card, backgroundColor: '#fff', borderWidth: 1, borderColor: d.border },
   phraseText: { color: d.ink, fontSize: 26, lineHeight: 34, textAlign: 'center', ...font.extrabold },
   phraseNote: { color: d.ink, fontSize: 15, textAlign: 'center', ...font.semibold },
-  wordImage: { width: '100%', height: 170, borderRadius: 18, backgroundColor: d.purpleSoft },
+  band: { width: '100%', height: PIC_H, borderRadius: 22, overflow: 'hidden', backgroundColor: d.purpleSoft },
+  bandTitle: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingTop: 22, paddingBottom: 10 },
+  bandTitleText: { color: '#fff', fontSize: 19, letterSpacing: .5, ...font.extrabold },
+  bandSub: { color: '#E6DAFB', fontSize: 14, ...font.bold },
   ipa: { color: d.ink, fontSize: 14, ...font.semibold },
   exampleEn: { color: d.ink, fontSize: 18, ...font.extrabold },
 });
@@ -1100,13 +1118,14 @@ export function LetterBoard({ letters, picked, onPick, onRemove, disabled, mark,
 }
 
 /** “Formanı doldur”: a printed registration form — header band, numbered rows with a line to write on. */
-export function FormSheet({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
+export function FormSheet({ title, subtitle, cover, children }: { title: string; subtitle?: string; cover?: ImageSource | number; children: ReactNode }) {
   const dense = useContext(DenseFit);
+  // With a picture (2 Dec 2026): the picture is the form's top, the title sits on it — no separate purple bar.
   return <View style={[n.form, shadow]}>
-    <View style={[n.formHead, dense && { paddingVertical: 8 }]}>
+    {cover ? <PictureBand source={cover} title={title} subtitle={subtitle} /> : <View style={[n.formHead, dense && { paddingVertical: 8 }]}>
       <Icon name="doc" size={22} color="#fff" />
       <View style={{ flex: 1 }}><Text style={n.formTitle}>{title}</Text>{subtitle ? <Text style={n.formSub}>{subtitle}</Text> : null}</View>
-    </View>
+    </View>}
     <View style={[n.formBody, dense && { padding: 12, gap: 8 }]}>{children}</View>
   </View>;
 }

@@ -17,7 +17,7 @@ import { mixedKey, pickMixed } from '../../utils/mixedPractice';
 import { designLessons, getDesignLesson } from '../../data/designLessons';
 import StonesReview from './StonesReview';
 import { isPass } from '../../utils/examResults';
-import { ART_MID, ART_MIN, ArtFit, ArtReport, useArtFit, useArtLayout } from './fit';
+import { ART_MID, ART_MIN, ArtFit, ArtReport } from './fit';
 import { useReviewStore } from '../../store/reviewStore';
 import { useVocabularyStore } from '../../store/vocabularyStore';
 import {
@@ -38,7 +38,7 @@ import { CAN_DO, CAN_DO_SHORT } from '../../data/canDo';
 import { partsOf } from '../../data/skillCheckSession';
 import { gapVersion } from '../../utils/orderGaps';
 import { ChatTimeline } from './ChatTimeline';
-import { Avatar, ChatThread, TapText, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, SayBubble, SceneSpots, TeacherView, TileTray, WordView, LearnView, PlayButton } from './TaskScreens';
+import { Avatar, ChatThread, TapText, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, PictureBand, SayBubble, SceneSpots, TeacherView, TileTray, WordView, LearnView, PlayButton } from './TaskScreens';
 import Icon, { type IconName } from './Icons';
 import { DragBoard, ProfileCard } from './NewTaskScreens';
 import { PhotoCard } from './PhotoCard';
@@ -764,8 +764,11 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     const helpUnderAudio = Boolean(audio && !voiceBubble && !repeat);
     // Speaking screens (25 Nov 2026): a utility row under the audio card — sample pill (Dərs 1–2) left, Kömək right.
     const voiceRow = task.type === 'voice' && !repeat;
+    // Kömək sits beside the chip on every screen that has no other place for it (2 Dec 2026: one place, frees the bottom).
+    const helpBelow = !helpUnderAudio && !voiceRow && !chat && !(task.type === 'two' && task.thread) && !(task.type === 'choice' && task.gap);
     // Chat, speaking and listening screens carry no picture (BIRTALK §5.3).
-    const noArt = (task.type === 'write' && (Boolean(chat) || Boolean(task.photo))) || task.type === 'voice' || listeningTask;
+    // A form carries its picture as its own top (2 Dec 2026), so no separate picture there.
+    const noArt = (task.type === 'write' && (Boolean(chat) || Boolean(task.photo))) || task.type === 'voice' || listeningTask || (task.type === 'two' && Boolean(task.form) && Boolean(sceneImage(task.scenes)));
     // The model answer: the task's own sample, or (opened through Kömək) the first accepted answer.
     // Bug fixed 13 Nov: tasks without a written sample offered “Nümunəni göstər” but showed nothing.
     const sampleText = task.type === 'voice' && !task.repeat ? task.sample ?? (sampleShown ? task.rule.answers[0] : undefined) : undefined;
@@ -775,7 +778,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       {reviewing ? <View style={{ gap: 6 }}><Chip label="Təkrar" />{reviewStep === 0 ? <Text style={ds.small}>{lesson.notices.review}</Text> : null}</View> : null}
       <View style={{ gap: 4 }}>
         {/* Listening tasks: Kömək sits beside the chip, so the picture gets the room (28 Nov 2026, user: picture too small). */}
-        {helpUnderAudio && helpButton ? <View style={s.chipRow}><KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} /><Capsule tone="soft" small align="center" icon="bulb" label="Kömək" onPress={() => setHelpOpen(true)} /></View>
+        {helpButton && (helpUnderAudio || helpBelow) ? <View style={s.chipRow}><KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} /><Capsule tone="soft" small align="center" icon="bulb" label="Kömək" onPress={() => setHelpOpen(true)} /></View>
           : <KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} />}
         <Text accessibilityRole="header" style={ds.title}>{accentTitle(task.title)}</Text>
       </View>
@@ -873,7 +876,6 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       {task.type === 'two' && !task.thread ? <TwoFields task={task} values={two} onChange={(id, v) => { setTwo(all => ({ ...all, [id]: v })); setNotice(''); if (result?.kind === 'unverified') setResult(null); }}
         graded={result?.kind === 'two' ? result.graded : undefined} keep={reviewing ? keepFields[task.id]?.fields : undefined} /> : null}
       {/* Help sits under the answers, on the right: read the task, try, then ask for help. */}
-      {!helpUnderAudio && !voiceRow && !(chat) && !(task.type === 'two' && task.thread) && !(task.type === 'choice' && task.gap) ? helpButton : null}
       {notice ? <Text accessibilityLiveRegion="polite" style={s.notice}>{notice}</Text> : null}
       {task.type === 'voice' && (!result || voiceRetry) ? <View style={s.micArea}>
         <HoldToTalk onFinal={onSpoken} onRecording={onRecording} onBusyChange={setVoiceBusy} suspended={helpOpen || explainOpen || reportOpen || menuOpen || Boolean(ruleOpen)} />
@@ -1013,7 +1015,7 @@ function IntroView({ card, title, size }: { card: IntroCard; title: string; size
 
 function TwoFields({ task, values, onChange, graded, keep }: { task: TwoTask; values: Record<string, string>; onChange: (id: string, v: string) => void; graded?: TwoGraded; keep?: TwoGraded['fields'] }) {
   const dense = useContext(DenseFit);
-  if (task.form) return <FormSheet title={task.form.title} subtitle={task.form.subtitle}>{task.fields.map((f, i) => {
+  if (task.form) return <FormSheet title={task.form.title} subtitle={task.form.subtitle} cover={sceneImage(task.scenes)}>{task.fields.map((f, i) => {
     const kept = keep?.[f.id]?.status === 'correct';
     const status = graded?.fields[f.id]?.status ?? (kept ? 'correct' : undefined);
     // Compact (30 Nov 2026, screen check: forms were up to 200 pt too tall): the label sits beside its field.
@@ -1292,7 +1294,6 @@ const s = StyleSheet.create({
   vline: { width: 1, alignSelf: 'stretch', marginVertical: 8, backgroundColor: d.border },
   transcript: { borderRadius: 16, backgroundColor: d.purpleSoft, padding: 12, gap: 4 },
   transcriptText: { color: d.purple, fontSize: 20, ...font.extrabold },
-  scene: { width: '100%', aspectRatio: 16 / 9, borderRadius: 22, backgroundColor: d.purpleSoft },
   sampleLabel: { color: d.inkSoft, fontSize: 16, ...font.semibold },
   sampleText: { flexShrink: 1, color: d.purple, fontSize: 20, lineHeight: 26, ...font.extrabold },
   notice: { color: d.purple, fontSize: 15, ...font.bold },
@@ -1305,8 +1306,8 @@ const s = StyleSheet.create({
 function ruleOfTaskTitle(id: string) { return getRule(id)?.title ?? ''; }
 function ruleCard(id: string) { return getRule(id)?.card; }
 
-/** The task picture: width follows the ArtFit factor (height keeps the aspect), and it reports its size for fitting. */
+/** The task picture. */
 function ScenePicture({ source }: { source: NonNullable<ReturnType<typeof sceneImage>> }) {
-  const art = useArtFit(); const onArt = useArtLayout();
-  return <Image onLayout={onArt} source={source} style={[s.scene, art < 1 && { width: `${Math.round(art * 100)}%`, alignSelf: 'center' }]} contentFit="cover" accessibilityIgnoresInvertColors />;
+  // One fixed band on every screen (PictureBand, 2 Dec 2026): it no longer shrinks to fit.
+  return <PictureBand source={source} />;
 }
