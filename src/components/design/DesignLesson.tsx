@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { DesignLesson as Lesson, IntroCard, TwoTask, Who } from '../../data/designLessonTypes';
 import { useUserStore } from '../../store/userStore';
 import { carryKey, useCarryStore } from '../../store/carryStore';
+import { mixedKey, pickMixed } from '../../utils/mixedPractice';
 import { designLessons, getDesignLesson } from '../../data/designLessons';
 import StonesReview from './StonesReview';
 import { isPass } from '../../utils/examResults';
@@ -102,11 +103,24 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       return [{ key: carryKey(item.lessonId, item.taskId), task: shuffleOptions(t as FlowCard) }];
     });
   }, [lesson]);
+  // “Əvvəlki bölmədən” (2 Dec 2026, user — interleaving): 1–2 tasks from earlier sections at the end of the lesson, from
+  // lessons already finished; practice only, like the carried tasks (src/utils/mixedPractice.ts).
+  const mixed = useMemo(() => {
+    if (audit) return [] as { key: string; task: FlowCard }[];
+    const completed = useUserStore.getState().completedLessons;
+    return pickMixed(lesson, designLessons, { completed, skip: new Set(carried.map(c => c.key)) }).flatMap(p => {
+      const src0 = getDesignLesson(p.lessonId); if (!src0) return [];
+      const src = resolveLesson(src0);
+      const t = p.version === 'review' ? reviewTask(src, p.taskId) : lessonFlow(src).find(c => c.id === p.taskId);
+      if (!t || !isTask(t) || t.type === 'voice') return [];
+      return [{ key: mixedKey(p.lessonId, p.taskId), task: shuffleOptions(t as FlowCard) }];
+    });
+  }, [lesson, carried]);
   const carriedOf = useMemo(() => {
     const m = new Map<string, string>();
-    for (const c of carried) { m.set(c.task.id, c.key); if (c.task.type === 'two') for (const f of c.task.fields) m.set(f.id, c.key); }
+    for (const c of [...carried, ...mixed]) { m.set(c.task.id, c.key); if (c.task.type === 'two') for (const f of c.task.fields) m.set(f.id, c.key); }
     return m;
-  }, [carried]);
+  }, [carried, mixed]);
   const carriedVerdict = useRef<Record<string, boolean>>({});
   // “Sürətli təkrar” (29 Nov 2026, user): OLD words from the lessons before this one, on stepping stones, chosen by smart
   // review (due words first, then never-reviewed, then due soon). At the start of some lessons and in the middle of
@@ -144,8 +158,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       if (secondAt > 0) own.splice(secondAt, 0, stones[1]);
       own.splice(firstAt, 0, stones[0]);
     }
-    return [...carried.map(c => c.task), ...own];
-  }, [lesson, swapped, carried, stones]);
+    return [...carried.map(c => c.task), ...own, ...mixed.map(c => c.task)];
+  }, [lesson, swapped, carried, stones, mixed]);
   const retry = (id: string): FlowCard | undefined => {
     if (!swapped.has(id)) return reviewTask(lesson, id);
     const main = lessonFlow(lesson).find(c => c.id === id);
@@ -444,7 +458,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     // Daily review: the verdicts of the card just left are written to the schedule (a card with a wrong part counts as wrong).
     for (const [key, ok] of Object.entries(verdicts.current)) useReviewStore.getState().recordResult(key, ok);
     verdicts.current = {};
-    for (const [key, ok] of Object.entries(carriedVerdict.current)) useCarryStore.getState().answered(key, ok);
+    for (const [key, ok] of Object.entries(carriedVerdict.current)) if (!key.startsWith('mix:')) useCarryStore.getState().answered(key, ok);
     carriedVerdict.current = {};
     if (!reviewing && !reviewMode) useUserStore.getState().setLessonPartial(lesson.id, (index + 1) / flow.length * 100);
     if (reviewing) {
@@ -704,7 +718,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     const sampleText = task.type === 'voice' && !task.repeat ? task.sample ?? (sampleShown ? task.rule.answers[0] : undefined) : undefined;
     const sampleVisible = Boolean(sampleText) && ((early && task.type === 'voice' && Boolean(task.sample)) || sampleShown);
     return <View style={[s.gap, dense && s.gapDense]}>
-      {!reviewing && carriedOf.has(task.id) ? <Chip label="Keçən dərsdə səhv etmişdin" /> : null}
+      {!reviewing && carriedOf.has(task.id) ? <Chip label={carriedOf.get(task.id)!.startsWith('mix:') ? 'Əvvəlki bölmədən' : 'Keçən dərsdə səhv etmişdin'} /> : null}
       {reviewing ? <View style={{ gap: 6 }}><Chip label="Təkrar" />{reviewStep === 0 ? <Text style={ds.small}>{lesson.notices.review}</Text> : null}</View> : null}
       <View style={{ gap: 4 }}>
         {/* Listening tasks: Kömək sits beside the chip, so the picture gets the room (28 Nov 2026, user: picture too small). */}
