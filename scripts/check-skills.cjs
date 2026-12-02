@@ -82,7 +82,18 @@ for (const [key, parts] of map) {
 
 // 4. Score, pass mark, levels, fading.
 const items = [{ taskId: 'a', skill: 'listening' }, { taskId: 'b', skill: 'listening' }, { taskId: 'c', skill: 'writing' }, { taskId: 'd', skill: 'reading' }];
-assert.deepEqual(S.scoreSkillCheck(items, { a: true, b: true, c: true, d: false }).passed, true); // 75 %
+assert.deepEqual(S.scoreSkillCheck(items, { a: true, b: true, c: true, d: false }).passed, false); // 75 %, but Oxu 0/1
+assert.deepEqual(S.scoreSkillCheck([...items, { taskId: 'e', skill: 'reading' }], { a: true, b: true, c: true, d: false, e: true }).passed, true); // 80 %, every skill ≥1
+assert.deepEqual(S.scoreSkillCheck([{ taskId: 'a', skill: 'listening' }, { taskId: 'b', skill: 'listening' }, { taskId: 'c', skill: 'writing' }, { taskId: 'd', skill: 'writing' }, { taskId: 'e', skill: 'reading' }, { taskId: 'f', skill: 'reading' }, { taskId: 'g', skill: 'speaking' }, { taskId: 'h', skill: 'speaking' }],
+  { a: true, b: true, c: true, d: true, e: true, f: true, g: false, h: false }).passed, false); // 75 % but Danışıq 0/2
+// Siqnal
+assert.equal(S.signalOf({ percent: 0, checkPassed: false }), 0);
+assert.equal(S.signalOf({ percent: 30, checkPassed: false }), 1);
+assert.equal(S.signalOf({ percent: 60, checkPassed: false }), 2);
+assert.equal(S.signalOf({ percent: 100, checkPassed: false }), 3);
+assert.equal(S.signalOf({ percent: 100, checkPassed: true }), 4);
+assert.equal(S.signalOf({ percent: 100, checkPassed: true, faded: true }), 3);
+assert.equal(S.signalOf({ percent: 30, checkPassed: false, faded: true }), 1);
 assert.deepEqual(S.scoreSkillCheck(items, { a: true, b: false, c: true, d: false }).passed, false); // 50 %
 assert.deepEqual(S.scoreSkillCheck(items, { a: true, b: false, c: true, d: true }).perSkill.listening, { right: 1, total: 2 });
 assert.equal(S.CHECK_PASS, 70);

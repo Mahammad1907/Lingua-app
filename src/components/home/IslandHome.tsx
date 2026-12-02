@@ -10,7 +10,6 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { AccessibilityInfo, Animated, Easing, Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { ordinal } from '../../utils/ordinal';
-import { MASTERY_LABEL, masteryOf } from '../../utils/skills';
 import Reanimated, { Easing as REasing, FadeIn, SlideInDown, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, ClipPath, Defs, G, Path, Text as SvgText } from 'react-native-svg';
@@ -88,12 +87,6 @@ export function IslandHome({ section, sectionTitle, lessons, completed, partial,
   const examOpen = finished || allOpen;
   const percentOf = (l: IslandLesson) => l.parts ? Math.round(l.parts.reduce((a, p) => a + partPct(p.id), 0) / l.parts.length) : partPct(l.id);
   const activePart = active >= 0 ? percentOf(lessons[active]) / 100 : 0;
-  // Level under the lesson name instead of a percentage (user, 2 Dec 2026). Möhkəm comes with Bacarıq yoxlaması.
-  const levelText = (l: IslandLesson) => {
-    const n = l.parts?.length ?? 1, done = l.parts ? l.parts.filter(p => completed.includes(p.id)).length : completed.includes(l.id) ? 1 : 0;
-    const label = MASTERY_LABEL[masteryOf({ partsDone: done, parts: n, checkPassed: false })];
-    return label === MASTERY_LABEL.learning && n > 1 ? `${label} · ${done}/${n} hissə` : label;
-  };
   // Soft pulsing light on the part of the path being filled; still when the system asks for reduced motion.
   const glow = useRef(new Animated.Value(.45)).current;
   useEffect(() => {
@@ -212,7 +205,7 @@ export function IslandHome({ section, sectionTitle, lessons, completed, partial,
       return <View key={lesson.id} pointerEvents="box-none" style={StyleSheet.absoluteFill}>
         {isHot ? <Breath x={p.x} y={p.y} size={size} /> : pct > 0 ? <View pointerEvents="none" style={{ position: 'absolute', left: p.x - size / 2 - 3, top: p.y - size / 2 - 3, width: size + 6, height: size + 6, borderRadius: size / 2 + 3,
           backgroundColor: 'rgba(43,166,140,.10)', shadowColor: RING, shadowOpacity: .15 + .45 * pct / 100, shadowRadius: 4 + 8 * pct / 100, shadowOffset: { width: 0, height: 0 } }} /> : null}
-        <Pop to={.93} accessibilityRole="button" accessibilityLabel={`Dərs ${lesson.number}: ${lesson.title}, ${levelText(lesson)}${reachable ? '' : ', kilidlidir'}`}
+        <Pop to={.93} accessibilityRole="button" accessibilityLabel={`Dərs ${lesson.number}: ${lesson.title}, ${pct} faiz${reachable ? '' : ', kilidlidir'}`}
           onPress={() => { tapHaptic(); setOpen(lesson); }}
           style={[s.node, { left: p.x - size / 2, top: p.y - size / 2, width: size, height: size, borderRadius: size / 2 }, isHot && s.nodeHot]}>
           {isHot ? <LinearGradient colors={['#F97316', '#EA580C']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[StyleSheet.absoluteFill, { borderRadius: size / 2 }]} /> : null}
@@ -233,10 +226,10 @@ export function IslandHome({ section, sectionTitle, lessons, completed, partial,
             <LessonIcon name={lesson.icon ?? 'chats'} size={isHot ? 38 : 32} white={isHot} color={pct > 0 ? d.purple : '#9CA3B8'} bg={isHot ? '#EA580C' : '#FFFFFF'} />
           </View>
         </Pop>
-        {/* Name + level beside the circle (2 Dec 2026, user: no % anywhere on screen): “Bacarır”, “Öyrənilir · 1/3 hissə”. */}
+        {/* Name + % beside the circle, no card (25 Nov 2026); parts: “17% · 2 hissə”. % came back on 2 Dec 2026 (user). */}
         <View pointerEvents="none" style={[s.label, side, { width: avail, top: p.y - 18 }]}>
           <Text style={[s.labelTitle, right && { textAlign: 'right' }, !reachable && { color: '#8E93A6' }, p.y < waterEdge - 10 && level > .45 && s.onWater]} numberOfLines={1}>{lesson.title}</Text>
-          <Text style={[s.labelPct, right && { textAlign: 'right' }, { color: RING_TEXT }, p.y < waterEdge - 10 && level > .45 && s.onWater]}>{levelText(lesson)}</Text>
+          <Text style={[s.labelPct, right && { textAlign: 'right' }, { color: RING_TEXT }, p.y < waterEdge - 10 && level > .45 && s.onWater]}>{pct}%{lesson.parts ? ` · ${lesson.parts.length} hissə` : ''}</Text>
         </View>
       </View>;
     })}
@@ -286,10 +279,10 @@ export function IslandHome({ section, sectionTitle, lessons, completed, partial,
           <Text style={[s.sectionNo, { color: toneOf(head.section).dark }]}>BÖLMƏ {head.section}</Text>
           <Text accessibilityRole="header" style={s.sectionTitle} numberOfLines={1}>{head.title}</Text>
         </View>
-        <View style={s.progress} accessibilityLabel={`${head.count} dərsdən ${head.done}-i bitib`}>
+        <View style={s.progress} accessibilityLabel={`${head.done} dərs bitib, ${Math.round(headLevel * 100)} faiz`}>
           <Svg width={30} height={30}><Circle cx={15} cy={15} r={12} stroke={toneOf(head.section).soft} strokeWidth={4} fill="none" />
             {headLevel > 0 ? <Circle cx={15} cy={15} r={12} stroke={toneOf(head.section).base} strokeWidth={4} fill="none" strokeLinecap="round" strokeDasharray={`${2 * Math.PI * 12 * headLevel} 80`} transform="rotate(-90 15 15)" /> : null}</Svg>
-          <Text style={s.progressPct}>{head.done}/{head.count} dərs</Text>
+          <View><Text style={s.progressPct}>{Math.round(headLevel * 100)}%</Text><Text style={s.progressSub}>{head.done}/{head.count} dərs</Text></View>
         </View>
       </View>
     </View>
@@ -356,6 +349,7 @@ function LessonSheet({ open, onClose, lessons, active, locked, allOpen, complete
         <Pressable accessibilityRole="button" accessibilityLabel="Bağla" onPress={onClose} hitSlop={10} style={s.close}><Icon name="close" size={16} color={d.inkSoft} /></Pressable>
       </View>
       <View style={{ gap: 6 }}>
+        <Text style={s.sheetPct}>{pct}%</Text>
         <View style={s.track}><LinearGradient colors={['#F97316', '#EA580C']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ width: `${Math.max(pct, pct ? 4 : 0)}%`, height: '100%', borderRadius: 4 }} /></View>
       </View>
       {!reachable ? <Text style={s.sheetLocked}>Bu dərs əvvəlki dərsi bitirəndə açılacaq.</Text>
@@ -379,7 +373,7 @@ function LessonSheet({ open, onClose, lessons, active, locked, allOpen, complete
           </Svg>
           <View style={{ flex: 1 }}>
             <Text style={s.partTitle} numberOfLines={2}>{part.title}</Text>
-            <Text style={[s.partSub, now && { color: '#C2410C' }]}>{multi ? `${nth} · ` : ''}{partDone ? 'Bitdi' : pp ? 'Davam edir' : 'Başlanmayıb'}</Text>
+            <Text style={[s.partSub, now && { color: '#C2410C' }]}>{multi ? `${nth} · ` : ''}{pp}%</Text>
           </View>
           {!partOpen ? <Text style={s.partLocked}>{ordinal(k)} hissədən sonra</Text>
             : now ? <Pop accessibilityRole="button" accessibilityLabel={`${multi ? nth + ': ' : ''}${label}`} onPress={() => go(part.id)} style={s.goHot}>
@@ -473,6 +467,7 @@ const s = StyleSheet.create({
   sheetChipText: { color: d.purple, fontSize: 12, letterSpacing: .6, ...font.extrabold },
   sheetTitle: { color: d.title, fontSize: 24, lineHeight: 29, ...font.extrabold },
   close: { width: 32, height: 32, borderRadius: 16, backgroundColor: '#F1F2F6', alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start' },
+  sheetPct: { alignSelf: 'flex-end', color: d.inkSoft, fontSize: 13, ...font.bold },
   track: { height: 8, borderRadius: 4, backgroundColor: '#EEF0F4', overflow: 'hidden' },
   sheetLocked: { color: d.inkSoft, fontSize: 15, ...font.bold, paddingVertical: 8 },
   partCard: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 20 },

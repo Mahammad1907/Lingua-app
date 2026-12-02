@@ -89,6 +89,17 @@ export function masteryOf(state: { partsDone: number; parts: number; checkPassed
 /** A passed Bacarıq yoxlaması taken without the parts counts the parts as done (user, 2 Dec 2026). */
 export const partsDoneAfterCheck = (parts: number, partsDone: number, passed: boolean) => (passed ? parts : partsDone);
 
+// ── Siqnal (user, 2 Dec 2026): how well a lesson is known, as 0–4 signal bars ─────────────────────────────────────────
+// 0 not started · 1 started (<50 %) · 2 half or more · 3 all parts done · 4 Bacarıq yoxlaması passed.
+// The signal weakens by one bar when the lesson needs a refresh (not practised for a while, see needsRefresh);
+// Gündəlik təkrar brings it back. Never below 1 once started.
+export type Signal = 0 | 1 | 2 | 3 | 4;
+export const SIGNAL_LABEL: Record<Signal, string> = { 0: 'Siqnal yoxdur', 1: 'Zəif siqnal', 2: 'Orta siqnal', 3: 'Yaxşı siqnal', 4: 'Güclü siqnal' };
+export function signalOf(s: { percent: number; checkPassed: boolean; faded?: boolean }): Signal {
+  const base: Signal = s.checkPassed ? 4 : s.percent >= 100 ? 3 : s.percent >= 50 ? 2 : s.percent > 0 ? 1 : 0;
+  return (s.faded && base > 1 ? base - 1 : base) as Signal;
+}
+
 // ── Bacarıq yoxlaması ────────────────────────────────────────────────────────────────────────────────────────────────
 export interface CheckItem { lessonId: string; taskId: string; skill: Skill; version: 'main' | 'review' }
 
@@ -143,5 +154,7 @@ export function scoreSkillCheck(items: CheckItem[], answers: Record<string, bool
     if (answers[i.taskId]) { s.right++; right++; }
   }
   const percent = items.length ? Math.round((right / items.length) * 100) : 0;
-  return { percent, passed: percent >= CHECK_PASS, perSkill };
+  // ≥70 % overall AND at least one right answer in every skill that was asked (user, 2 Dec 2026).
+  const everySkill = Object.values(perSkill).every(s => s!.right > 0);
+  return { percent, passed: percent >= CHECK_PASS && everySkill, perSkill };
 }
