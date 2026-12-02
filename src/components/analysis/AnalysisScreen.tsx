@@ -72,10 +72,11 @@ export default function AnalysisScreen() {
       </View>
 
       <View style={[s.card, shadow, s.rowCard]}>
-        <Ring value={avg} label={`${avg}%`} sub="düzgün" />
+        {/* No % on screen (user, 2 Dec 2026): the ring shows the share, the word says what it means. */}
+        <Ring value={avg} label={avg >= 90 ? 'Möhkəm' : avg >= 70 ? 'Yaxşı' : 'Məşq'} sub="nəticə" />
         <View style={{ flex: 1, gap: 4 }}>
           <Text style={s.cardTitle}>Ümumi nəticə</Text>
-          <Text style={s.cardText}>Bitirdiyin dərslərdə cavablarının orta faizi. 90%-dən yuxarı — bacarıq möhkəmdir.</Text>
+          <Text style={s.cardText}>Bitirdiyin dərslərdə düzgün cavabların payı. Halqa nə qədər doludursa, bacarıq o qədər möhkəmdir.</Text>
         </View>
       </View>
 
@@ -126,7 +127,7 @@ const s = StyleSheet.create({
   rowCard: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   cardTitle: { color: d.ink, fontSize: 17, ...font.extrabold },
   cardText: { color: d.inkSoft, fontSize: 13, lineHeight: 19, ...font.semibold },
-  ringValue: { color: d.ink, fontSize: 22, ...font.extrabold },
+  ringValue: { color: d.ink, fontSize: 16, ...font.extrabold }, // a word now, not a % (2 Dec 2026)
   ringSub: { color: d.inkSoft, fontSize: 12, marginTop: -2, ...font.bold },
   weekLabels: { flexDirection: 'row', marginTop: 4 },
   weekCount: { color: d.purple, fontSize: 13, ...font.extrabold },

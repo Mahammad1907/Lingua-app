@@ -206,11 +206,6 @@ export default function VocabularyTest({
               <Text style={styles.resultStatLabel}>Səhv</Text>
             </View>
 
-            <View style={styles.resultStatCard}>
-              <Text style={styles.resultStatEmoji}>📊</Text>
-              <Text style={styles.resultStatValue}>{finalAccuracy}%</Text>
-              <Text style={styles.resultStatLabel}>Dəqiqlik</Text>
-            </View>
           </View>
 
           {finalWrongCount > 0 && (

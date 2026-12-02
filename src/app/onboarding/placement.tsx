@@ -123,7 +123,6 @@ export default function Placement() {
         <Text style={styles.score}>
           {score} / {questions.length}
         </Text>
-        <Text style={styles.percent}>{percent}%</Text>
 
         <View style={styles.levelBox}>
           <Text style={styles.levelLabel}>Sənin səviyyən:</Text>

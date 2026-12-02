@@ -10,7 +10,7 @@ export const exam: DesignLesson = {
   notices,
   cards: [
     {
-      type: 'intro', id: 'u3x_c01', badge: 'Bölmə 3 imtahanı', subtitle: 'Kömək yoxdur. Keçmək üçün 70% lazımdır. Keçməsən, səhv bacarıqlar təkrara düşür və imtahanı yenidən verə bilərsən.', start: 'İmtahana başla',
+      type: 'intro', id: 'u3x_c01', badge: 'Bölmə 3 imtahanı', subtitle: 'Kömək yoxdur. Keçməsən, səhv bacarıqlar təkrara düşür və imtahanı yenidən verə bilərsən.', start: 'İmtahana başla',
       goals: [
         { icon: 'chat', text: 'Ölkə, millət, dil və yaşayış yeri haqqında deyiləni anlayıram.' },
         { icon: 'wave', text: 'Haradan olduğumu, dillərimi deyir, başqası haqqında soruşuram.' },

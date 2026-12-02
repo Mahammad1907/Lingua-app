@@ -1054,8 +1054,7 @@ function ExamResult({ lesson, records, finish }: { lesson: Lesson; records: Reco
   return <View style={s.gap}>
     <View style={[s.examScore, { borderColor: tone }]}>
       <Icon name="flag" size={30} color={tone} />
-      <Text style={[s.examPct, { color: tone }]}>{score.enough ? `${score.percent}%` : '—'}</Text>
-      <Text style={[ds.strong, { color: tone, textAlign: 'center' }]}>{!score.enough ? 'Nəticə yoxlanmadı' : score.passed ? 'İmtahandan keçdin' : 'Hələ keçmədin — 70% lazımdır'}</Text>
+      <Text style={[ds.strong, { color: tone, textAlign: 'center' }]}>{!score.enough ? 'Nəticə yoxlanmadı' : score.passed ? 'İmtahandan keçdin' : 'Hələ keçmədin'}</Text>
       <Text style={[ds.small, { textAlign: 'center' }]}>{score.enough ? `${score.verified} yoxlanan cavabdan ${score.correct}-i düzgündür.` : 'Çox tapşırıq yoxlanmadı (səs və ya keçid). Yenidən cəhd et.'}</Text>
     </View>
     {lesson.result.goals.map(g => {
@@ -1065,7 +1064,7 @@ function ExamResult({ lesson, records, finish }: { lesson: Lesson; records: Reco
         <View style={[s.status, { borderColor: color[st] }]}><Text style={[s.statusText, { color: color[st] }]}>{st === 'independent' ? 'Bacarırsan' : st === 'needsPractice' ? 'Məşq lazımdır' : 'Yoxlanmadı'}</Text></View>
       </View>;
     })}
-    {tries.length > 1 ? <Text style={ds.small}>{`Cəhd ${tries.length} · ən yaxşı nəticə: ${Math.max(...tries.map(t => t.percent))}%`}</Text> : null}
+    {tries.length > 1 ? <Text style={ds.small}>{`Cəhd ${tries.length}${tries.some(t => t.passed) ? ' · keçmisən' : ''}`}</Text> : null}
     <Text style={ds.body}>{score.passed ? lesson.result.closing : '“Məşq lazımdır” yazılan bacarıqların dərslərinə qayıt, sonra imtahanı yenidən ver.'}</Text>
   </View>;
 }
@@ -1078,7 +1077,6 @@ const s = StyleSheet.create({
   samplePill: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, paddingHorizontal: 16, borderRadius: 999, backgroundColor: '#fff', borderWidth: 1, borderColor: '#DDD6FE', flexShrink: 1 },
   micArea: { alignItems: 'center', justifyContent: 'center', paddingTop: 4 },
   examScore: { alignItems: 'center', gap: 6, padding: 18, borderRadius: 24, borderWidth: 2, backgroundColor: '#fff' },
-  examPct: { fontSize: 46, lineHeight: 52, ...font.extrabold },
   screen: { flex: 1, backgroundColor: d.bg },
   dim: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(15,23,42,.25)' },
   content: { paddingHorizontal: 20, paddingTop: 6, paddingBottom: 16 },

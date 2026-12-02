@@ -17,7 +17,7 @@ export const exam: DesignLesson = {
   notices,
   cards: [
     {
-      type: 'intro', id: 'u4x_c01', badge: 'Bölmə 4 imtahanı', subtitle: 'Kömək yoxdur. Keçmək üçün 70% lazımdır. Keçməsən, səhv bacarıqlar təkrara düşür və imtahanı yenidən verə bilərsən.', start: 'İmtahana başla',
+      type: 'intro', id: 'u4x_c01', badge: 'Bölmə 4 imtahanı', subtitle: 'Kömək yoxdur. Keçməsən, səhv bacarıqlar təkrara düşür və imtahanı yenidən verə bilərsən.', start: 'İmtahana başla',
       goals: [
         { icon: 'chat', text: 'Ailə, ad, yaş və peşə haqqında deyiləni anlayıram.' },
         { icon: 'wave', text: 'Kim olduğunu soruşur, ailəmi təqdim edir, yaşı soruşuram.' },

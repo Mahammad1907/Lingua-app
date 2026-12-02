@@ -20,7 +20,7 @@ export const unit1Exam: DesignLesson[] = [{
   },
   cards: [
     {
-      type: 'intro', id: 'u1x_c01', badge: 'Bölmə 1 imtahanı', subtitle: 'Kömək və ipucu yoxdur. Keçmək üçün cavabların 70 %-i düzgün olmalıdır.', start: 'İmtahana başla',
+      type: 'intro', id: 'u1x_c01', badge: 'Bölmə 1 imtahanı', subtitle: 'Kömək və ipucu yoxdur. Keçməsən, səhv bacarıqlar təkrara düşür və imtahanı yenidən verə bilərsən.', start: 'İmtahana başla',
       goals: [
         { icon: 'wave', text: 'Salam verib sağollaşmaq, adını demək və soruşmaq.' },
         { icon: 'chat', text: 'Halını demək, təşəkkür və xahiş etmək.' },
