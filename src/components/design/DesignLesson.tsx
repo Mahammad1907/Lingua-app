@@ -70,7 +70,9 @@ function shuffleOptions<T extends FlowCard>(t: T): T {
 }
 
 /** One measured screen of the “Ekran yoxlaması” (30 Nov 2026): how far it is over the room, and what the fit did. */
-export interface AuditRow { lessonId: string; lesson: string; unit: number; number: number; title: string; variant: 'main' | 'review'; over: number; scroll: boolean; dense: boolean; art: number; done: boolean }
+export interface AuditRow { lessonId: string; lesson: string; unit: number; number: number; title: string; variant: 'main' | 'review'; over: number; scroll: boolean; dense: boolean; art: number; done: boolean;
+  /** Height on screen of the smallest picture that shrinks with the fit (pt); 0 = the screen has no such picture (2 Dec 2026). */
+  pic: number }
 /** Screen check (developer only): open every card of the lesson one after another, measure, report, move on.
  *  No sound, no progress, no stones / carried tasks; the review variant shows only the tasks that have one. */
 export interface LessonAudit { variant: 'main' | 'review'; onCard: (row: AuditRow) => void; onDone: () => void }
@@ -340,8 +342,10 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       const { box: b, fitNow: f, viewH } = auditNow.current;
       const over = b.card === cardKey && b.h > 0 ? Math.round(b.h - b.pad - (viewH - CONTENT_PAD - FIT_SAFE)) : 0;
       const title = 'title' in card && card.title ? card.title : 'word' in card && card.word ? card.word : card.type;
+      const fulls = pics.current.card === cardKey ? Object.values(pics.current.h).filter(h => h > 0) : [];
+      const pic = fulls.length ? Math.round(Math.min(...fulls) * f.art) : 0;
       a.onCard({ lessonId: lesson.id, lesson: lessonLabel(lesson), unit: lesson.unit ?? 1, number: card.number ?? index + 1, title, variant: a.variant,
-        over, scroll: f.scroll, dense: f.dense, art: f.art, done: f.done });
+        over, scroll: f.scroll, dense: f.dense, art: f.art, done: f.done, pic });
       if (index + 1 >= flow.length) a.onDone(); else setIndex(index + 1);
     }, fitNow.done || fullCard ? 600 : 3000);
     return () => clearTimeout(id);

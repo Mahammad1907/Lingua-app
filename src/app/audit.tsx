@@ -1,6 +1,7 @@
 // “Ekran yoxlaması” (30 Nov 2026, user: “birini düzəldirik, biri gedir” — fix it at the root). Developer only: opens
 // every screen of every lesson (main version, then the review version of tasks that have one) on THIS phone,
 // lets the lesson screen fit it as usual, and lists the screens that still do not fit (they would scroll).
+// 2 Dec 2026 (user): it also lists screens where a picture had to shrink too much (SMALL_PIC_PT / SMALL_ART).
 // Opened from the lesson menu (⚙) in Expo Go / a dev build. Nothing is saved; no sound is played.
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -8,6 +9,11 @@ import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } fr
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import DesignLesson, { type AuditRow } from '../components/design/DesignLesson';
 import { designLessons } from '../data/designLessons';
+
+/** A picture lower than this on screen is too small to read (pt), or shrunk below this share of its full size. */
+const SMALL_PIC_PT = 120;
+const SMALL_ART = 0.6;
+const smallPic = (r: AuditRow) => r.pic > 0 && (r.pic < SMALL_PIC_PT || r.art < SMALL_ART);
 
 export default function AuditScreen() {
   const router = useRouter(); const insets = useSafeAreaInsets(); const { width, height } = useWindowDimensions();
@@ -27,11 +33,11 @@ export default function AuditScreen() {
     return <View style={{ flex: 1 }}>
       <DesignLesson key={`${at}-${run.lesson.id}-${run.variant}`} source={run.lesson} audit={{
         variant: run.variant,
-        onCard: row => { setChecked(n => n + 1); if (row.over > 0 || row.scroll) setRows(r => [...r, row]); },
+        onCard: row => { setChecked(n => n + 1); if (row.over > 0 || row.scroll || smallPic(row)) setRows(r => [...r, row]); },
         onDone: () => setAt(a => a + 1),
       }} />
       <View style={[s.bar, { top: insets.top + 4 }]}>
-        <Text style={s.barText}>Yoxlanılır {at + 1}/{runs.length} · {checked} ekran · {rows.length} sığmır</Text>
+        <Text style={s.barText}>Yoxlanılır {at + 1}/{runs.length} · {checked} ekran · {rows.filter(r => r.over > 0 || r.scroll).length} sığmır · {rows.filter(smallPic).length} kiçik şəkil</Text>
         <Pressable accessibilityRole="button" onPress={() => setStopped(true)} hitSlop={8}><Text style={s.stop}>Dayandır</Text></Pressable>
       </View>
     </View>;
@@ -40,12 +46,13 @@ export default function AuditScreen() {
   return <View style={[s.page, { paddingTop: insets.top + 12 }]}>
     <Text style={s.h1}>Ekran yoxlaması</Text>
     <Text style={s.meta}>{stopped ? 'Dayandırıldı. ' : ''}{checked} ekran yoxlandı · ekran {Math.round(width)}×{Math.round(height)} pt</Text>
-    <Text style={[s.summary, { color: rows.length ? '#B91C1C' : '#15803D' }]}>{rows.length ? `${rows.length} ekran sığmır` : 'Bütün ekranlar sığır'}</Text>
+    {(() => { const over = rows.filter(r => r.over > 0 || r.scroll).length, small = rows.filter(smallPic).length; return <Text style={[s.summary, { color: rows.length ? '#B91C1C' : '#15803D' }]}>
+      {rows.length ? [over ? `${over} ekran sığmır` : '', small ? `${small} ekranda şəkil kiçikdir (${SMALL_PIC_PT} pt-dən az və ya ${Math.round(SMALL_ART * 100)}%-dən kiçik)` : ''].filter(Boolean).join(' · ') : 'Bütün ekranlar sığır, şəkillər normal ölçüdədir'}</Text>; })()}
     <ScrollView style={{ flex: 1 }} contentContainerStyle={{ gap: 8, paddingBottom: 16 }}>
       {rows.map((r, i) => <View key={i} style={s.row}>
         <Text style={s.rowTitle}>Bölmə {r.unit} · {r.lesson} · №{r.number}{r.variant === 'review' ? ' (2-ci variant)' : ''}</Text>
         <Text style={s.rowText}>{r.title}</Text>
-        <Text style={s.rowNote}>{r.over > 0 ? `${r.over} pt artıq` : 'ölçü yoxdur'}{r.scroll ? ' · sürüşür' : ''}{r.dense ? ' · yığcam' : ''}{r.art < 1 ? ` · şəkil ${Math.round(r.art * 100)}%` : ''}{r.done ? '' : ' · bitmədi'}</Text>
+        <Text style={s.rowNote}>{[r.over > 0 ? `${r.over} pt artıq` : r.scroll ? '' : '', r.scroll ? 'sürüşür' : '', r.dense ? 'yığcam' : '', r.pic > 0 ? `şəkil ${r.pic} pt · ${Math.round(r.art * 100)}%${smallPic(r) ? ' (kiçik)' : ''}` : '', !r.done ? 'ölçü bitmədi' : ''].filter(Boolean).join(' · ')}</Text>
       </View>)}
     </ScrollView>
     <View style={[s.actions, { paddingBottom: insets.bottom + 12 }]}>
