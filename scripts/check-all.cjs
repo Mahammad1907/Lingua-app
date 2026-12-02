@@ -10,6 +10,7 @@ const path = require('node:path');
 // Checks of screens that the app no longer shows. Kept for reference; the user decides whether to delete them.
 const OLD = {
   'check-chapter-journey.cjs': 'köhnə bölmə xəritəsi (ChapterJourney) — heç bir ekranda yoxdur; ana səhifə IslandHome-dur',
+  'check-home-render.cjs': 'köhnə ana səhifə (7 dərs, “İlk tanışlıq”, welcome.png maskotu, 4 menyu) — indiki IslandHome-u yoxlamır; 2 Dek 2026 CI-da ilk dəfə işləyəndə köhnəldiyi göründü',
   'check-lesson-voice.cjs': 'köhnə PacketLesson ekranı — Bölmə 1 dərsləri DesignLesson-da açılır; izah overlay qaydası 2 Nov 2026-da dəyişib',
 };
 
