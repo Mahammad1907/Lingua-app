@@ -784,7 +784,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       </View>
       {/* Task line (25 Nov 2026): one crisp slate subtitle under the title on every task screen — no framed box. */}
       {/* Matching screens show only the instruction (user, 25 Nov 2026): the situation line adds nothing there. */}
-      {mascotTalks ? <SayBubble who="F" text={instruction} /> : <SituationCard lines={task.type === 'match'
+      {/* Plain matching screens show no task line (3 Dec 2026, user): the title and the “Mənasını seç...” slot say it. */}
+      {task.type === 'match' && task.mode !== 'order' && task.mode !== 'reply' && !mascotTalks ? null : mascotTalks ? <SayBubble who="F" text={instruction} /> : <SituationCard lines={task.type === 'match'
         ? [task.mode === 'order' ? (task.gaps ? 'Boşluğa toxun, sonra sözü seç.' : 'Balonlara toxun, söhbəti sıraya düz.')
           : task.mode === 'reply' ? 'Cümləyə toxun, sonra cavabını seç.' : 'İfadəyə toxun, sonra mənasını seç.'] : clean} dense={dense} />}
       {mascotTalks && context ? <SituationCard lines={[context]} /> : null}

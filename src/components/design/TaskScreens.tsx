@@ -288,17 +288,19 @@ export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, mark
   // Redesign (25 Nov 2026): one white card per sentence (avatar · sentence · ▶, full-width slot under it),
   // then the answers as a borderless 2×2 grid. Green/red only after Yoxla.
   // Compact (30 Nov 2026): only when the screen does not fit — smaller avatar/▶/slot/chips, tighter gaps; text sizes stay.
-  const av = dense ? 32 : 40;
+  // One card (3 Dec 2026, screen check: “Kim nə dedi?” 125 pt too tall): the sentences are rows of ONE white card,
+  // split by thin lines, instead of a card each; sentence 16 pt.
+  const av = dense ? 28 : 36;
   return <View style={{ gap: dense ? 8 : 14 }}>
-    <View style={{ gap: dense ? 6 : 10 }}>
-      {task.rows.map(r => {
+    <View style={[s.mCard, dense && s.mCardDense, { gap: 0 }]}>
+      {task.rows.map((r, ri) => {
         const value = pairs[r.en], mark = marks?.[r.en], on = target === r.en && !disabled && !value;
         const slotStyle = value ? s.mSlotFilled : on ? s.mSlotActive : s.mSlotWaiting;
-        return <View key={r.en} style={[s.mCard, dense && s.mCardDense]}>
-          <View style={s.mTop}>
+        return <View key={r.en} style={[{ gap: dense ? 4 : 8, paddingVertical: dense ? 5 : 8 }, ri > 0 && { borderTopWidth: 1, borderTopColor: '#F1F5F9' }]}>
+          <View style={[s.mTop, dense && { gap: 8 }]}>
             {r.avatar ? <View style={[s.mAvatar, dense && { width: av, height: av, borderRadius: av / 2 }]}><Image source={r.avatar} style={{ width: av, height: av }} contentFit="cover" /></View> : <Avatar who={r.from ?? 'other'} size={av} />}
             <Text style={s.mEn} numberOfLines={2}>{nameSlot(r.en)}</Text>
-            {onSay ? <SoundButton soft size={dense ? 32 : 38} label={`Dinlə: ${r.en}`} onPress={() => onSay(r.en)} /> : null}
+            {onSay ? <SoundButton soft size={dense ? 28 : 36} label={`Dinlə: ${r.en}`} onPress={() => onSay(r.en)} /> : null}
           </View>
           <Pressable accessibilityRole="button" disabled={disabled}
             accessibilityLabel={value ? `${r.en}: ${value}. Silmək üçün toxun` : `${r.en}: ${reply ? 'cavabı' : 'mənası'} boşdur${on ? ', seçilib' : ''}`}
@@ -321,7 +323,7 @@ export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, mark
         return <Reanimated.View key={`${m}|${gone}`} entering={gone ? undefined : FadeIn.duration(180)} style={s.mCell}>
           <Pressable accessibilityRole="button" accessibilityState={{ disabled: disabled || gone }} disabled={disabled || gone}
             onPress={() => { tapHaptic(); if (reply) onSay?.(m); onPlace(m); }}
-            style={({ pressed }) => [s.mChip, dense && { minHeight: 42 }, gone ? s.mChipUsed : shadow, pressed && { transform: [{ scale: .96 }] }]}>
+            style={({ pressed }) => [s.mChip, dense && { minHeight: 38 }, gone ? s.mChipUsed : shadow, pressed && { transform: [{ scale: .96 }] }]}>
             <Text numberOfLines={2} style={[s.mChipText, gone && { color: d.purpleDisabledText }]}>{nameSlot(m)}</Text>
           </Pressable>
         </Reanimated.View>;
@@ -733,6 +735,7 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
 }) {
   // Approved simple card (user, 13 Nov 2026): one phrase, its reading in the bubble, then Mənası · (Quruluşu) · Nümunə · one short note.
   // No scrolling, no phonetic line (that stays in the word pop-up and Lüğətim).
+  const [openLines, setOpenLines] = useState<Record<number, boolean>>({});
   const image = sceneImage(scenes);
   const spoken = phrases.join('. ');
   const long = phrases.join(' ').length > 16;
@@ -757,14 +760,16 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
   return <View style={{ gap: tight ? 6 : 10 }}>
     <View style={{ gap: 4 }}>
       <KindChip kind={chip} icon={chip === 'Yeni söz' ? 'tag' : 'layers'} />
-      {title ? <Text accessibilityRole="header" style={ds.title}>{title}</Text> : null}
+      {title && !dialog ? <Text accessibilityRole="header" style={ds.title}>{title}</Text> : null}
       {lead ? <Text style={ds.subtitle}>{lead}</Text> : null}
     </View>
     {/* A picture only where a real scene exists (dialog cards); no empty frame. */}
     {!word && image ? <PictureBand source={image} /> : null}
+    {/* Dialog cards (3 Dec 2026, user): no title, 16 pt lines; a line's meaning opens under it when the line is tapped. */}
     {dialog ? <View style={[s.info, shadow, { paddingVertical: tight ? 6 : 10, gap: tight ? 4 : 10 }]}>{dialog.map((l, i) => <View key={l.en} style={s.moreRow}>
       <Avatar who={i % 2 ? 'B' : 'G'} size={tight ? 32 : 40} />
-      <View style={{ flex: 1 }}><TapText text={l.en} style={s.dialogEn} onWord={onWord} /><Text style={s.moreAz}>{l.az}</Text></View>
+      <Pressable accessibilityRole="button" accessibilityHint="Tərcüməni görmək üçün toxun" onPress={() => setOpenLines(o => ({ ...o, [i]: !o[i] }))} style={{ flex: 1 }}>
+        <Text style={s.dialogEn}>{l.en}</Text>{openLines[i] ? <Text style={s.moreAz}>{l.az}</Text> : null}</Pressable>
       <PlayButton onPress={() => onPlay(l.en)} size={tight ? 34 : 40} label={`Dinlə: ${l.en}`} />
     </View>)}</View> : <View style={[s.banner, s.softShadow]}>
       {/* Yeni söz: a small picture in the top-left corner, the phrase stays centred (28 Nov 2026, user: the side picture
@@ -938,7 +943,7 @@ const s = StyleSheet.create({
   pattern: { paddingHorizontal: 14, paddingVertical: 6, borderRadius: 999, backgroundColor: d.purpleSoft },
   patternText: { color: d.ink, fontSize: 17, ...font.extrabold },
   moreRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 2 },
-  dialogEn: { color: d.ink, fontSize: 18, lineHeight: 24, ...font.extrabold },
+  dialogEn: { color: d.ink, fontSize: 16, lineHeight: 21, ...font.extrabold },
   moreAz: { color: d.lavenderText, fontSize: 15, ...font.bold },
   sayBubble: { flex: 1, gap: 10, paddingHorizontal: 16, paddingVertical: 14, borderRadius: 22, borderTopLeftRadius: 6, backgroundColor: '#fff', borderWidth: 1, borderColor: d.border },
   sayText: { color: d.ink, fontSize: 20, lineHeight: 27, ...font.extrabold },
@@ -984,7 +989,7 @@ const s = StyleSheet.create({
   mCardDense: { padding: 8, gap: 6 },
   mTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   mAvatar: { width: 40, height: 40, borderRadius: 20, overflow: 'hidden', backgroundColor: d.purpleSoft },
-  mEn: { flex: 1, color: d.ink, fontSize: 17, ...font.extrabold },
+  mEn: { flex: 1, color: d.ink, fontSize: 16, lineHeight: 21, ...font.extrabold },
   gapLine: { fontSize: 19, lineHeight: 27 },
   gapBubble: { flex: 1, paddingHorizontal: 18, paddingVertical: 16, borderRadius: 18, borderBottomLeftRadius: 6, backgroundColor: '#fff', ...shadow, shadowOpacity: .06 },
   gapWord: { ...font.extrabold, borderRadius: 6 },
