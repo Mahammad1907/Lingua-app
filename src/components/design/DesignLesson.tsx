@@ -17,7 +17,7 @@ import { mixedKey, pickMixed } from '../../utils/mixedPractice';
 import { designLessons, getDesignLesson } from '../../data/designLessons';
 import StonesReview from './StonesReview';
 import { isPass } from '../../utils/examResults';
-import { ART_MIN, ArtFit, ArtReport, useArtFit, useArtLayout } from './fit';
+import { ART_MID, ART_MIN, ArtFit, ArtReport, useArtFit, useArtLayout } from './fit';
 import { useReviewStore } from '../../store/reviewStore';
 import { useVocabularyStore } from '../../store/vocabularyStore';
 import {
@@ -267,8 +267,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   // Each new card starts at full size and only shrinks as far as it must (no back-and-forth).
   const cardKey = `${showResult ? 'result' : reviewing ? `r${reviewStep}` : index}`;
   // Screen fit (29 Nov 2026, user: one rule instead of three layers that fought each other). The card is laid out at
-  // its NATURAL height (nothing stretches it) and measured once. Too tall → 1. pictures shrink (to ART_MIN),
-  // 2. compact rows / gaps (at most once per card), 3. the page scrolls. No transform scale. Free space is put above
+  // its NATURAL height (nothing stretches it) and measured once. Too tall → 1. pictures shrink (to ART_MID),
+  // 2. compact rows / gaps (at most once per card), 3. pictures shrink further (to ART_MIN), 4. the page scrolls. No transform scale. Free space is put above
   // the work area (or the teaching card), half of it, so the content sits in the middle. A short Yeni söz / Öyrən
   // card grows only its phrase, icons and key text (BIG_MAX), never its width; if that does not fit it goes back once.
   // The stones screen fills the screen by itself (its path area takes the free height): it is not measured.
@@ -318,13 +318,15 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     if (natural > avail) {
       if (f.big > 1) { setF({ big: 1, pad: 0 }); return; } // grown text did not fit: back to normal (only once)
       const full = pics.current.card === cardKey ? Object.values(pics.current.h).reduce((a, b) => a + b, 0) : 0;
-      if (full > 0 && f.art > ART_MIN + 0.001) {
-        // 1. Pictures: the size that fits, in one step (each further step at least 0.03 smaller — no endless loop).
+      // 1. Pictures: the size that fits, in one step (each further step at least 0.03 smaller — no endless loop),
+      //    first only down to ART_MID; 2. compact rows / gaps — once; 3. pictures further down to ART_MIN; 4. scroll.
+      const floor = f.dense ? ART_MIN : ART_MID;
+      if (full > 0 && f.art > floor + 0.001) {
         const want = Math.floor(((avail - (natural - full * f.art)) / full) * 100) / 100;
-        setF({ art: Math.max(ART_MIN, Math.min(want, f.art - 0.03)), pad: 0 }); return;
+        setF({ art: Math.max(floor, Math.min(want, f.art - 0.03)), pad: 0 }); return;
       }
-      if (!f.dense) { setF({ dense: true, pad: 0 }); return; } // 2. compact rows / gaps — once
-      setF({ scroll: true, pad: 0, done: true }); return; // 3. still too tall: scroll
+      if (!f.dense) { setF({ dense: true, pad: 0 }); return; }
+      setF({ scroll: true, pad: 0, done: true }); return;
     }
     if (learning && !f.bigTried && !f.dense && !showResult) {
       const g = Math.min(BIG_MAX, Math.floor((avail / natural) * 100) / 100);
@@ -830,8 +832,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       </ChatThread> : null}
       {/* Tile task without a chat (e.g. “Mesaj yaz”): the picked words and the tray are the whole screen (20 Nov 2026). */}
       {task.type === 'write' && task.photo ? <PhotoCard photo={task.photo} /> : null}
-      {task.type === 'write' && tiles && !chat ? <View style={{ gap: 16 }}>
-        <View style={s.transcript}><PickedChips tiles={tiles} picked={picked} disabled={locked.current} placeholder="Sözlərə toxun…" onRemove={i => pickTiles(picked.filter(x => x !== i))} /></View>
+      {task.type === 'write' && tiles && !chat ? <View style={{ gap: dense ? 8 : 16 }}>
+        <View style={[s.transcript, dense && { padding: 8 }]}><PickedChips tiles={tiles} picked={picked} disabled={locked.current} placeholder="Sözlərə toxun…" onRemove={i => pickTiles(picked.filter(x => x !== i))} /></View>
         <TileTray tiles={tiles} picked={picked} disabled={locked.current} onSay={say} onPick={i => pickTiles([...picked, i])} />
       </View> : null}
       {task.type === 'drag' ? <DragBoard task={task} placed={pairs} marks={single?.rows} disabled={Boolean(result && result.kind !== 'unverified')}

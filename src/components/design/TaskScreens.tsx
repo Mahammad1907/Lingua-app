@@ -190,9 +190,10 @@ export function TypingDots({ ms = 500, onDone }: { ms?: number; onDone?: () => v
 
 /** The reply being built: each picked word is a chip inside the learner's bubble; tapping it sends it back to its place. */
 export function PickedChips({ tiles, picked, onRemove, disabled, placeholder }: { tiles: string[]; picked: number[]; onRemove: (i: number) => void; disabled?: boolean; placeholder: string }) {
+  const dense = useContext(DenseFit);
   if (!picked.length) return <Text style={[s.bubbleText, { color: d.lavenderText }]}>{placeholder}</Text>;
   return <View style={s.chipsRow}>
-    {picked.map(i => <Pressable key={i} accessibilityRole="button" accessibilityLabel={`${tiles[i]}, geri qaytar`} disabled={disabled} onPress={() => onRemove(i)} hitSlop={4} style={s.chip}>
+    {picked.map(i => <Pressable key={i} accessibilityRole="button" accessibilityLabel={`${tiles[i]}, geri qaytar`} disabled={disabled} onPress={() => onRemove(i)} hitSlop={4} style={[s.chip, dense && { minHeight: 36 }]}>
       <Text style={s.chipText}>{nameSlot(tiles[i])}</Text>
     </Pressable>)}
   </View>;
@@ -200,11 +201,13 @@ export function PickedChips({ tiles, picked, onRemove, disabled, placeholder }: 
 
 /** Word tiles under the chat. Each word keeps its own place: a used word stays there faded; tapping a word says it and adds it. */
 export function TileTray({ tiles, picked, onPick, onSay, disabled }: { tiles: string[]; picked: number[]; onPick: (i: number) => void; onSay?: (t: string) => void; disabled?: boolean }) {
-  return <View style={s.tray}>
+  // Compact (2 Dec 2026, screen check: Mesaj yaz / Cümləni qur 23–46 pt too tall): lower tiles, smaller gaps, same text.
+  const dense = useContext(DenseFit);
+  return <View style={[s.tray, dense && { gap: 6, padding: 8 }]}>
     {tiles.map((t, i) => {
       const used = picked.includes(i);
       return <Pressable key={i} accessibilityRole="button" accessibilityLabel={used ? `${t}, artıq cavabdadır` : t} accessibilityState={{ disabled: disabled || used }}
-        disabled={disabled || used} onPress={() => { onSay?.(t); onPick(i); }} style={({ pressed }) => [s.tile, used && s.tileUsed, pressed && { transform: [{ scale: .96 }] }]}>
+        disabled={disabled || used} onPress={() => { onSay?.(t); onPick(i); }} style={({ pressed }) => [s.tile, dense && { minHeight: 38 }, used && s.tileUsed, pressed && { transform: [{ scale: .96 }] }]}>
         <Text style={[s.tileText, used && { color: d.purpleDisabledText }]}>{nameSlot(t)}</Text>
       </Pressable>;
     })}
@@ -328,24 +331,25 @@ function OrderBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disa
   const used = new Set(Object.values(pairs));
   const tray = trayOrder([...task.rows.map(r => r.az), ...task.extra]);
   const speaker = new Map(task.rows.map(r => [r.az, r.from]));
-  return <View style={{ gap: dense ? 6 : 10 }}>
+  // Compact (2 Dec 2026, screen check: 17–98 pt too tall): an empty place is lower than a filled one, smaller avatars and gaps; text stays.
+  return <View style={{ gap: dense ? 4 : 10 }}>
     {task.rows.map(r => {
       const value = pairs[r.en], mark = marks?.[r.en], right = r.from === 'B';
       const color = mark === 'correct' ? d.greenText : mark === 'wrong' ? d.redText : undefined;
       return <View key={r.en} style={[s.turn, right && { flexDirection: 'row-reverse' }]}>
         <View style={s.turnNo}><Text style={s.turnNoText}>{r.en}</Text></View>
-        {r.from ? <Avatar who={r.from} size={34} /> : null}
+        {r.from ? <Avatar who={r.from} size={dense ? 28 : 34} /> : null}
         <Pressable accessibilityRole="button" disabled={disabled || !value} onPress={() => onActive(r.en)}
           accessibilityLabel={value ? `${r.en}: ${value}. Geri qaytarmaq üçün toxun` : `${r.en}: boş yer`}
-          style={[s.turnSlot, dense && { minHeight: 38, paddingVertical: 4 }, value ? s.turnFilled : s.slotEmpty, active === r.en && !value && s.slotActive, color && { borderColor: color, backgroundColor: mark === 'correct' ? d.greenSoft : d.redSoft }]}>
+          style={[s.turnSlot, dense && { minHeight: value ? 38 : 32, paddingVertical: 4 }, value ? s.turnFilled : s.slotEmpty, active === r.en && !value && s.slotActive, color && { borderColor: color, backgroundColor: mark === 'correct' ? d.greenSoft : d.redSoft }]}>
           {value ? <Text style={[s.turnText, color && { color }]}>{nameSlot(value)}</Text> : null}
         </Pressable>
       </View>;
     })}
-    <View style={[s.orderTray, dense && { gap: 6, padding: 8 }]}>
+    <View style={[s.orderTray, dense && { gap: 4, padding: 6 }]}>
       {tray.filter(t => !used.has(t)).map(t => <Pressable key={t} accessibilityRole="button" accessibilityHint="Dinlə və növbəti boş yerə qoy" disabled={disabled}
-        onPress={() => { onSay?.(t); onPlace(t); }} style={({ pressed }) => [s.orderChip, dense && { minHeight: 38 }, pressed && { transform: [{ scale: .97 }] }]}>
-        {speaker.get(t) ? <Avatar who={speaker.get(t)!} size={26} /> : null}
+        onPress={() => { onSay?.(t); onPlace(t); }} style={({ pressed }) => [s.orderChip, dense && { minHeight: 34 }, pressed && { transform: [{ scale: .97 }] }]}>
+        {speaker.get(t) ? <Avatar who={speaker.get(t)!} size={dense ? 22 : 26} /> : null}
         <Text style={[s.turnText, { flex: 1 }]}>{nameSlot(t)}</Text>
         <View style={s.chipPlay}><SoundIcon size={13} /></View>
       </Pressable>)}
@@ -744,10 +748,10 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
     </View>
     {/* A picture only where a real scene exists (dialog cards); no empty frame. */}
     {!word && image ? <Image onLayout={onArt} source={image} style={[s.wordImage, { height: Math.round(170 * art) }]} contentFit="cover" accessibilityIgnoresInvertColors /> : null}
-    {dialog ? <View style={[s.info, shadow, { paddingVertical: 10, gap: 10 }]}>{dialog.map((l, i) => <View key={l.en} style={s.moreRow}>
-      <Avatar who={i % 2 ? 'B' : 'G'} size={40} />
+    {dialog ? <View style={[s.info, shadow, { paddingVertical: tight ? 6 : 10, gap: tight ? 4 : 10 }]}>{dialog.map((l, i) => <View key={l.en} style={s.moreRow}>
+      <Avatar who={i % 2 ? 'B' : 'G'} size={tight ? 32 : 40} />
       <View style={{ flex: 1 }}><TapText text={l.en} style={s.dialogEn} onWord={onWord} /><Text style={s.moreAz}>{l.az}</Text></View>
-      <PlayButton onPress={() => onPlay(l.en)} size={40} label={`Dinlə: ${l.en}`} />
+      <PlayButton onPress={() => onPlay(l.en)} size={tight ? 34 : 40} label={`Dinlə: ${l.en}`} />
     </View>)}</View> : <View style={[s.banner, s.softShadow]}>
       {/* Yeni söz: a small picture in the top-left corner, the phrase stays centred (28 Nov 2026, user: the side picture
           pushed the text off centre). Side padding keeps long phrases clear of it on both sides. */}
@@ -757,7 +761,7 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
         {(oneLine || (tight && phrases.length > 2) ? [phrases.join(' · ')] : phrases).map(p => <Text key={p} accessibilityRole="header" style={[s.bannerText, big > 1 && { fontSize: Math.round((long ? 24 : 30) * big), lineHeight: Math.round((long ? 30 : 36) * big) }, big === 1 && long && { fontSize: 24, lineHeight: 30 }, tight && phrases.length > 1 && !oneLine && { fontSize: 22, lineHeight: 27 }]}>{nameSlot(p)}</Text>)}
         {reading ? <Reading text={reading} /> : null}
         {/* ▶ and the lesson speed in one capsule (approved picture, 25 Nov 2026). */}
-        <View style={s.audioCapsule}><PlayButton onPress={() => onPlay(spoken)} size={Math.round(44 * big)} label={playing ? 'Dinləmə gedir' : 'Dinlə'} />
+        <View style={s.audioCapsule}><PlayButton onPress={() => onPlay(spoken)} size={tight ? 36 : Math.round(44 * big)} label={playing ? 'Dinləmə gedir' : 'Dinlə'} />
           {onRate ? <View style={s.capsuleBar} /> : null}
           {onRate ? <Pressable accessibilityRole="button" accessibilityLabel={`Sürət ${rate}x. Dəyişmək üçün toxun`} onPress={() => { tapHaptic(); onRate(); }} style={({ pressed }) => [s.speedPlain, pressed && { opacity: .8 }]}>
             <Text style={s.capRateText}>{rate}x</Text></Pressable> : null}
@@ -766,7 +770,7 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
     </View>}
     <View style={[s.info, s.softShadow, s.infoTight]}>
       {dialog ? null : <InfoRow first icon="tag" label="Mənası" tight={tight}><Slotted text={az} style={[s.infoStrong, big > 1 && { fontSize: Math.round(20 * big), lineHeight: Math.round(26 * big) }, tight && { fontSize: 18, lineHeight: 23 }]} /></InfoRow>}
-      {shortForm ? <View style={[s.infoRow, s.infoLine, { alignItems: 'center', paddingVertical: 6 }]} accessibilityLabel="Qısa forma">
+      {shortForm ? <View style={[s.infoRow, s.infoLine, { alignItems: 'center', paddingVertical: tight ? 4 : 6 }]} accessibilityLabel="Qısa forma">
         {/* Short forms are explained where they first appear, without grammar terms (20 Nov 2026). */}
         <View style={s.infoIcon}><Icon name="layers" size={20} color={d.purple} /></View>
         <View style={{ flex: 1, gap: 3 }}>
@@ -785,7 +789,7 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
         <View style={{ flex: 1, gap: 1 }}><Text style={s.rowLabel}>NÜMUNƏ</Text><TapText text={example.en} style={[s.exampleEn, big > 1 && { fontSize: Math.round(18 * big) }, tight && { fontSize: 17 }]} onWord={onWord} /><Text style={[s.moreAz, word && { color: d.slate }]}>{nameSlot(example.az)}</Text></View>
         <PlayButton onPress={() => onPlay(example.en)} size={Math.round(40 * big)} label="Nümunəni dinlə" />
       </View> : null}
-      {note ? <View style={[s.infoRow, (example || !dialog) && s.infoLine, { alignItems: 'center' }, s.tipStrip]}>
+      {note ? <View style={[s.infoRow, (example || !dialog) && s.infoLine, { alignItems: 'center' }, s.tipStrip, tight && { paddingVertical: 4 }]}>
         <View style={[s.infoIcon, s.tipIcon]}><Icon name="bulb" size={20} color="#B45309" /></View>
         <Text style={[s.noteText, s.tipText, { flex: 1 }, tight && { fontSize: 14, lineHeight: 19 }]}>{note}</Text>
       </View> : null}
@@ -796,18 +800,18 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
 /** Söz-söz (25 Nov 2026): an iOS-style segmented control. Every segment keeps its word AND meaning visible (rule:
  *  each new word explained separately); the white pill springs to the tapped word, which is spoken. Up to 4 words per
  *  row — longer phrases wrap into a second row. Under it: the active word's note (th sound). */
-function WordParts({ parts, onPlay, thNote }: { parts: { word: string; az: string; fresh?: boolean }[]; onPlay: (t: string) => void; thNote: boolean }) {
+function WordParts({ parts, onPlay, thNote, dense }: { parts: { word: string; az: string; fresh?: boolean }[]; onPlay: (t: string) => void; thNote: boolean; dense?: boolean }) {
   const [active, setActive] = useState(0);
   const rows: typeof parts[] = [];
   for (let i = 0; i < parts.length; i += 4) rows.push(parts.slice(i, i + 4));
   const note = thNote && /th/i.test(parts[active]?.word ?? '') ? 'th — dilin ucu dişlərin arasında, Thank you-dakı kimi.'
     : thNote && parts.some(p => p.fresh && /th/i.test(p.word)) ? 'th — dilin ucu dişlərin arasında, Thank you-dakı kimi.' : '';
-  return <View style={[s.parts, s.softShadow]} accessibilityLabel="Söz-söz izah">
-    {rows.map((row, r) => <Segments key={r} items={row} active={active - r * 4} onPick={k => { tapHaptic(); setActive(r * 4 + k); onPlay(row[k].word); }} />)}
+  return <View style={[s.parts, dense && { padding: 6, gap: 4 }, s.softShadow]} accessibilityLabel="Söz-söz izah">
+    {rows.map((row, r) => <Segments key={r} dense={dense} items={row} active={active - r * 4} onPick={k => { tapHaptic(); setActive(r * 4 + k); onPlay(row[k].word); }} />)}
     {note ? <Text style={s.partNote}><Text style={{ color: d.purple, ...font.extrabold }}>th</Text>{note.slice(2)}</Text> : null}
   </View>;
 }
-function Segments({ items, active, onPick }: { items: { word: string; az: string; fresh?: boolean }[]; active: number; onPick: (k: number) => void }) {
+function Segments({ items, active, onPick, dense }: { items: { word: string; az: string; fresh?: boolean }[]; active: number; onPick: (k: number) => void; dense?: boolean }) {
   const [w, setW] = useState(0);
   const seg = w / Math.max(1, items.length);
   const x = useSharedValue(0), shown = useSharedValue(active >= 0 && active < items.length ? 1 : 0);
@@ -819,7 +823,7 @@ function Segments({ items, active, onPick }: { items: { word: string; az: string
   const pill = useAnimatedStyle(() => ({ opacity: shown.value, transform: [{ translateX: x.value }] }));
   return <View style={s.segTrack} onLayout={e => setW(e.nativeEvent.layout.width - 8)}>
     {w > 0 ? <Reanimated.View pointerEvents="none" style={[s.segPill, { width: seg }, pill]} /> : null}
-    {items.map((p, k) => <Pressable key={p.word} accessibilityRole="tab" accessibilityState={{ selected: k === active }} accessibilityLabel={`${p.word}, ${p.az}. Dinlə`} onPress={() => onPick(k)} style={s.seg}>
+    {items.map((p, k) => <Pressable key={p.word} accessibilityRole="tab" accessibilityState={{ selected: k === active }} accessibilityLabel={`${p.word}, ${p.az}. Dinlə`} onPress={() => onPick(k)} style={[s.seg, dense && { paddingVertical: 3 }]}>
       <Text style={[s.segWord, p.fresh && { color: d.purple }]} numberOfLines={1} adjustsFontSizeToFit>{p.word}</Text>
       <Text style={s.segAz} numberOfLines={1} adjustsFontSizeToFit>{p.az}</Text>
     </Pressable>)}
@@ -830,10 +834,10 @@ function Segments({ items, active, onPick }: { items: { word: string; az: string
 export function WordView({ card, onPlay, onWord, rate, onRate, playing, dense, big }: { card: WordCard; onPlay: (t: string, rate?: number) => void; onWord?: (w: string) => void; rate?: number; onRate?: () => void; playing?: boolean; dense?: boolean; big?: number }) {
   const parts = wordParts(card);
   // Cards start at the top at full size (centering them made the auto-fit shrink the text — user, 25 Nov 2026).
-  return <View style={{ gap: 10 }}>
+  return <View style={{ gap: dense ? 6 : 10 }}>
     <LearnView chip="Yeni söz" phrases={card.word.split(/\s*·\s*/)} az={card.az} reading={card.reading} ipa={card.pronunciation} structure={card.structure}
       notes={card.notes} example={{ en: card.example, az: card.exampleAz }} scenes={card.scenes} shortForm={card.shortForm} onPlay={onPlay} onWord={onWord} rate={rate} onRate={onRate} playing={playing} dense={dense} big={big} glossParts={parts.length > 0} />
-    {parts.length ? <WordParts parts={parts} onPlay={onPlay} thNote={!card.notes?.some(n => /\bth\b/i.test(n))} /> : null}
+    {parts.length ? <WordParts parts={parts} onPlay={onPlay} dense={dense} thNote={!card.notes?.some(n => /\bth\b/i.test(n))} /> : null}
   </View>;
 }
 

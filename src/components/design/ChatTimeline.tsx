@@ -36,8 +36,8 @@ export function ChatTimeline({ partner, from, lines, steps, editing, checked, he
       {help}
     </View>
     <View style={[s.body, dense && { gap: 8, paddingVertical: 10, minHeight: 0 }]}>
-      {steps.map((st, i) => i >= shown ? null : <Reanimated.View key={st.id} entering={i ? FadeInDown.duration(320) : undefined} style={{ gap: 10 }}>
-        <View style={s.pill}><Text style={s.pillText}>{st.pill}</Text></View>
+      {steps.map((st, i) => i >= shown ? null : <Reanimated.View key={st.id} entering={i ? FadeInDown.duration(320) : undefined} style={{ gap: dense ? 6 : 10 }}>
+        <View style={[s.pill, dense && { paddingVertical: 2 }]}><Text style={s.pillText}>{st.pill}</Text></View>
         {i === 0 ? lines.map((l, k) => <View key={k} style={s.inRow}><Avatar who={l.from} size={30} /><View style={s.inBubble}><TapText text={l.text} style={s.text} onWord={onWord} /></View></View>) : null}
         {st.sent && editing !== i ? <View style={{ alignItems: 'flex-end', gap: 4 }}>
           <Pops on={st.sent}>

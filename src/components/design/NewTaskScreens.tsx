@@ -134,15 +134,16 @@ export function ProfileCard({ task, values, onChange, marks, notes, disabled, on
     if (advance) setActive(task.rows.find(r => r.id !== id && !next[r.id])?.id ?? id);
   };
   const dense = useContext(DenseFit);
-  return <View style={{ gap: dense ? 8 : 14 }}>
-    <View style={[t.card, dense && { padding: 10, gap: 6 }, shadow]}>
-      <View style={t.cardHead}><PersonDot tint={1} size={dense ? 36 : 56} /><Text style={[ds.strong, { flex: 1 }]}>Profil</Text></View>
+  // Compact (2 Dec 2026, screen check: 16–74 pt too tall): smaller head dot, lower rows and chips; text stays.
+  return <View style={{ gap: dense ? 6 : 14 }}>
+    <View style={[t.card, dense && { padding: 8, gap: 4 }, shadow]}>
+      <View style={t.cardHead}><PersonDot tint={1} size={dense ? 28 : 56} /><Text style={[ds.strong, { flex: 1 }]}>Profil</Text></View>
       {task.rows.map(r => {
         const m = marks?.[r.id], on = active === r.id && !disabled;
         return <View key={r.id} style={{ gap: 4 }}>
           <Pressable accessibilityRole="button" disabled={disabled} onPress={() => setActive(r.id)} accessibilityState={{ selected: on }}
             accessibilityLabel={`${r.label}: ${values[r.id] || 'boş'}`} accessibilityHint="Bu sətri doldurmaq üçün toxun"
-            style={[t.row, dense && { minHeight: 40 }, on && t.rowOn, tone(m)]}>
+            style={[t.row, dense && { minHeight: 36 }, on && t.rowOn, tone(m)]}>
             <Text style={t.rowLabel}>{r.label}</Text>
             <Text numberOfLines={1} style={[t.rowValue, { color: ink(m, values[r.id] ? d.ink : d.purpleDisabledText) }]}>{values[r.id] ? nameSlot(values[r.id]) : '—'}</Text>
           </Pressable>
@@ -151,9 +152,9 @@ export function ProfileCard({ task, values, onChange, marks, notes, disabled, on
       })}
     </View>
     {row && !disabled && row.number ? <PhoneKeypad label={row.label} value={values[row.id] ?? ''} onChange={v => set(row.id, v.replace(/\D/g, '').slice(0, 3), false)} /> : null}
-    {row && !disabled && !row.number ? <View style={t.tray}>
+    {row && !disabled && !row.number ? <View style={[t.tray, dense && { gap: 6 }]}>
       {(row.options ?? []).map(o => <Pressable key={o} accessibilityRole="radio" accessibilityState={{ selected: values[row.id] === o }} accessibilityLabel={`${row.label}: ${o}`}
-        onPress={() => { onSay?.(o); set(row.id, o, true); }} style={({ pressed }) => [t.chip, values[row.id] === o && t.chipOn, pressed && { transform: [{ scale: .96 }] }]}>
+        onPress={() => { onSay?.(o); set(row.id, o, true); }} style={({ pressed }) => [t.chip, dense && { minHeight: 40 }, values[row.id] === o && t.chipOn, pressed && { transform: [{ scale: .96 }] }]}>
         <Text style={t.chipText}>{nameSlot(o)}</Text>
       </Pressable>)}
     </View> : null}

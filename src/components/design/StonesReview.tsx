@@ -17,6 +17,8 @@ import type { StonePair } from '../../utils/designLesson';
 
 const APath = Animated.createAnimatedComponent(Path);
 const ROW = 78, STONE_H = 60, GAP = 14, PAD = 16, END = 70;
+/** Room under the “Başlanğıc” pill (2 Dec 2026, user's screenshot: the pill was cut at the bottom of the zone). */
+const FOOT = 24;
 const GREEN = '#22C55E';
 
 type StoneState = 'idle' | 'future' | 'right' | 'wrong' | 'past';
@@ -32,10 +34,10 @@ export default function StonesReview({ pairs, goal, onSpeak, onDone }: {
   const [done, setDone] = useState(false);
   const missed = useRef(new Set<string>());
 
-  const contentH = (n + 2) * ROW + END;
+  const contentH = (n + 2) * ROW + END + FOOT;
   const stoneW = zone.w ? (zone.w - PAD * 2 - GAP) / 2 : 0;
   // Centre of row r (r = -1 start, n goal), measured from the top of the content.
-  const cy = (r: number) => contentH - END / 2 - ROW * (r + 1) - 8;
+  const cy = (r: number) => contentH - END / 2 - ROW * (r + 1) - 8 - FOOT;
   const cx = (row: number, right: boolean) => (row < 0 || row >= n) ? zone.w / 2 : right ? PAD + stoneW + GAP + stoneW / 2 : PAD + stoneW / 2;
   const chosen = (r: number) => cx(r, pairs[r].right);
 
@@ -180,7 +182,9 @@ function Stone({ word, state, disabled, style, onPress }: { word: string; state:
       crack.value = withDelay(60, withTiming(1, { duration: 220 }));
     }
   }, [state]); // eslint-disable-line react-hooks/exhaustive-deps
-  const base = state === 'future' ? .45 : state === 'past' ? .3 : 1;
+  // Rows still to come are solid (2 Dec 2026, user's screenshot: the waves behind showed through the faded words);
+  // they look waiting through a pale edge and pale text instead of transparency.
+  const base = state === 'past' ? .3 : 1;
   const anim = useAnimatedStyle(() => ({
     opacity: base * (1 - .58 * sink.value),
     borderBottomWidth: 6 - 4 * sink.value,
@@ -192,7 +196,7 @@ function Stone({ word, state, disabled, style, onPress }: { word: string; state:
   const crackProps = useAnimatedProps(() => ({ strokeDashoffset: 120 * (1 - crack.value) }));
   return <Animated.View style={[s.stone, style, anim]}>
     <Pressable accessibilityRole="button" accessibilityLabel={word} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={s.stoneHit}>
-      <Text style={[s.stoneText, state === 'wrong' && s.stoneWrong, state === 'right' && { color: '#15803D' }]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={.75}>{word}</Text>
+      <Text style={[s.stoneText, state === 'future' && { color: d.purpleDisabledText }, state === 'wrong' && s.stoneWrong, state === 'right' && { color: '#15803D' }]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={.75}>{word}</Text>
     </Pressable>
     {state === 'wrong' ? <Svg pointerEvents="none" style={StyleSheet.absoluteFill} viewBox="0 0 100 60" preserveAspectRatio="none">
       <APath d="M 24 10 L 36 22 L 31 28 L 47 36 L 43 42 L 58 48" stroke="#DC2626" strokeWidth={1.6} fill="none" opacity={.75} strokeDasharray="120" animatedProps={crackProps} />

@@ -4,6 +4,9 @@ import { createContext, useContext, useId } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
 
 export const ART_MIN = 0.4;
+/** Pictures shrink only to this size before the compact rows are tried; below it only if compact rows were not enough
+ *  (2 Dec 2026, screen check: forms and choices kept 40% pictures although compact rows would have fitted them). */
+export const ART_MID = 0.6;
 export const ArtFit = createContext(1);
 export const useArtFit = () => useContext(ArtFit);
 
