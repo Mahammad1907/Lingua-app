@@ -40,7 +40,7 @@ export const unit3Pools: Record<string, TaskWithReview[]> = {
       choiceTask('Ölkənin adı', 'ABŞ ingiliscə the USA deyilir.', 'Hosteldə xəritəyə baxırsan və ABŞ-ı göstərirsən.\nİngiliscə necə deyilir?', ['the USA', 'Germany', 'France'], 'the USA',
         { 'Germany': 'Germany — Almaniya.', 'France': 'France — Fransa.' }, ex('the USA', 'ABŞ ingiliscə the USA deyilir.', 'the USA — ABŞ; Germany — Almaniya; France — Fransa.', 'the USA')),
       choiceTask('Ölkənin adı', 'Böyük Britaniya ingiliscə the UK deyilir.', 'Dil klubunda xəritədə Böyük Britaniyanı göstərirsən.\nİngiliscə necə deyilir?', ['the UK', 'Iran', 'Georgia'], 'the UK',
-        { 'Iran': 'Iran — İran.', 'Georgia': 'Georgia — Gürcüstan.' }, ex('the UK', 'Böyük Britaniya ingiliscə the UK deyilir.', 'the UK — Böyük Britaniya; England — İngiltərə; Iran — İran.', 'the UK'))),
+        { 'Iran': 'Iran — İran.', 'Georgia': 'Georgia — Gürcüstan.' }, ex('the UK', 'Böyük Britaniya ingiliscə the UK deyilir.', 'the UK — Böyük Britaniya; Iran — İran; Georgia — Gürcüstan.', 'the UK'))),
   ],
   // Dərs 3 — Azerbaijani · Turkish · Russian · Georgian · English · American · German · French · nationality
   a1_en_b3_d3b: [
