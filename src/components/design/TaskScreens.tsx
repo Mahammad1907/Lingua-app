@@ -249,20 +249,20 @@ export function GapSentence({ before, after, options, value, onPick, onSay, mark
     ? <Text style={[s.gapText, gt, s.gapCenter]}>{pieces.map((p, i) => <Text key={i} style={i === lit ? { color: d.greenText, backgroundColor: d.greenSoft } : null}>{nameSlot(p)}{p.endsWith('-') || i === pieces.length - 1 ? '' : ' '}</Text>)}</Text>
     : <View style={s.gapFlow}>
       {words(before).map((w, i) => <Text key={`b${i}`} style={[s.gapText, gt]}>{w}</Text>)}
-      <View style={[s.gapCap, value ? { borderColor: color, backgroundColor: mark === 'correct' ? d.greenSoft : mark === 'wrong' ? d.redSoft : d.purpleSoft } : null]}>
+      <View style={[s.gapCap, dense && s.gapCapDense, value ? { borderColor: color, backgroundColor: mark === 'correct' ? d.greenSoft : mark === 'wrong' ? d.redSoft : d.purpleSoft } : null]}>
         <Text style={[s.gapText, gt, { color: value ? color : '#B8BCCB' }]}>{value ? nameSlot(value) : '      '}</Text></View>
       {words(after).map((w, i) => <Text key={`a${i}`} style={[s.gapText, gt, i === 0 && /^[.,!?]/.test(w) && { marginLeft: -8 }]}>{w}</Text>)}
     </View>;
   // Natural height (29 Nov 2026): no flex stretching — the lesson screen centres the work area itself.
-  return <View style={{ gap: dense ? 8 : 18 }}>
-    <View style={{ gap: dense ? 8 : 22 }}>
+  return <View style={{ gap: dense ? 6 : 18 }}>
+    <View style={{ gap: dense ? 6 : 22 }}>
       {sentence}
       <View style={s.gapTools}>
         <Pressable accessibilityRole="button" accessibilityState={{ disabled: !onReplay }} disabled={!onReplay} accessibilityLabel="Dinlə" onPress={() => { tapHaptic(); onReplay?.(); }}
-          style={({ pressed }) => [s.gapTool, !onReplay && { opacity: .45 }, pressed && { opacity: .8 }]}>
+          style={({ pressed }) => [s.gapTool, dense && { height: 34 }, !onReplay && { opacity: .45 }, pressed && { opacity: .8 }]}>
           <SoundIcon size={18} color={d.purple} /><Text style={s.gapToolText}>Dinlə</Text></Pressable>
         {onHelp ? <Pressable accessibilityRole="button" accessibilityLabel="Kömək" onPress={() => { tapHaptic(); onHelp(); }}
-          style={({ pressed }) => [s.gapTool, s.gapToolLine, pressed && { opacity: .8 }]}>
+          style={({ pressed }) => [s.gapTool, s.gapToolLine, dense && { height: 34 }, pressed && { opacity: .8 }]}>
           <Icon name="bulb" size={18} color={d.purple} /><Text style={s.gapToolText}>Kömək</Text></Pressable> : null}
       </View>
     </View>
@@ -270,7 +270,7 @@ export function GapSentence({ before, after, options, value, onPick, onSay, mark
       {options.map(o => {
         const on = value === o;
         return <Pressable key={o} accessibilityRole="radio" accessibilityState={{ selected: on, disabled }} disabled={disabled} onPress={() => { tapHaptic(); onSay?.(o); onPick(o); }}
-          style={({ pressed }) => [s.pill, dense && { minHeight: 48 }, s.softShadow, on && s.pillOn, on && mark && { borderColor: color, backgroundColor: mark === 'correct' ? d.greenSoft : d.redSoft }, pressed && { transform: [{ scale: .96 }] }]}>
+          style={({ pressed }) => [s.pill, dense && { minHeight: 44 }, s.softShadow, on && s.pillOn, on && mark && { borderColor: color, backgroundColor: mark === 'correct' ? d.greenSoft : d.redSoft }, pressed && { transform: [{ scale: .96 }] }]}>
           <Text style={[s.pillText, on && { color }]}>{nameSlot(o)}</Text>
         </Pressable>;
       })}
@@ -313,7 +313,7 @@ export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, mark
           <Pressable accessibilityRole="button" disabled={disabled}
             accessibilityLabel={value ? `${r.en}: ${value}. Silmək üçün toxun` : `${r.en}: ${reply ? 'cavabı' : 'mənası'} boşdur${on ? ', seçilib' : ''}`}
             onPress={() => { tapHaptic(); onActive(r.en); }}
-            style={[s.mSlot, dense && { minHeight: 38 }, slotStyle,
+            style={[s.mSlot, dense && { minHeight: 34 }, slotStyle,
               mark === 'correct' && { backgroundColor: d.greenSoft, borderColor: d.green, borderWidth: 1.5 }, mark === 'wrong' && { backgroundColor: d.redSoft, borderColor: d.red, borderWidth: 1.5 }]}>
             {/* Plain fade (25 Nov 2026): the spring zoom made the answer jump inside the slot. */}
             {value ? <Reanimated.View key={value} entering={FadeIn.duration(180)} style={s.mFilledRow}>
@@ -831,7 +831,8 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
             <Text style={s.sfWord}>→</Text>
             <Pressable accessibilityRole="button" accessibilityLabel={`Dinlə: ${shortForm.short}`} onPress={() => onPlay(shortForm.short)} style={[s.sfChip, s.partChipNew]}><Text style={[s.sfWord, { color: d.purple }]}>{shortForm.short}</Text></Pressable>
           </View>
-          <Text style={s.partAz}>Danışıqda qısa deyilir, mənası eynidir. (') düşən hərfin yerini göstərir.</Text>
+          {/* Compact (3 Dec 2026, screen check B2 D2 “It's zero five zero…”: 15 pt): the same note in one line. */}
+          <Text style={s.partAz}>{tight ? "Mənası eynidir; (') düşən hərfin yeridir." : "Danışıqda qısa deyilir, mənası eynidir. (') düşən hərfin yerini göstərir."}</Text>
         </View>
       </View> : null}
       {showStructure ? <InfoRow icon="layers" label="Quruluşu" tight={tight}><View style={[s.patterns, tight && { gap: 6 }]}>{structure.map(p => <Pattern key={p} text={p} small={tight} />)}</View></InfoRow> : null}
@@ -1006,6 +1007,8 @@ const s = StyleSheet.create({
   tileText: { color: d.ink, fontSize: 17, ...font.bold },
   gapText: { color: d.ink, fontSize: 32, lineHeight: 44, ...font.extrabold },
   gapTextDense: { fontSize: 26, lineHeight: 36 },
+  // Compact gap capsule (3 Dec 2026, screen check: Sözü/Söhbəti tamamla 17–20 pt): as high as the 26 pt line, not 52.
+  gapCapDense: { minHeight: 42, minWidth: 84 },
   gapCenter: { textAlign: 'center' },
   gapFlow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', columnGap: 9, rowGap: 6 },
   gapCap: { minWidth: 96, minHeight: 52, paddingHorizontal: 14, borderRadius: 999, borderWidth: 2, borderColor: d.purple, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },

@@ -17,6 +17,12 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ### 3 dekabr (gec)
 - [ ] **Hərfi oxunuşuna qoş:** hərfin yanında ▶ yoxdur; aşağıdakı oxunuşa basanda həmin hərfin adı ingiliscə səslənir (A, E, I, J, G də düzgün oxunur?).
+- [ ] **Ekran yoxlamasını yenidən işlət** (17 ekran düzəldildi). Gözlənti: siyahıda ən çox B4 D4 “Mesaj yaz” (2-ci variant) qalır.
+- [ ] **İki mesaj yaz (B1 D8):** şəkil yoxdur, ekran sığır.
+- [ ] **Söhbəti sırala (yığcam):** “Balonlara toxun…” sətri yoxdur, aşağıdakı balonlarda ▶ yoxdur, balona toxunanda səslənir. Aydındır?
+- [ ] **Söhbəti / Sözü tamamla (yığcam):** boşluq kapsulu, Dinlə/Kömək düymələri bir az alçaq. Gözəl görünür?
+- [ ] **B2 D2 “It's zero five zero…”:** Qısa forma qeydi bir sətirdə: “Mənası eynidir; (') düşən hərfin yeridir.”
+- [ ] **B4 D5 izah “Niyə Do?”:** “Biz sonda -mı deyirik, ingiliscə əvvələ Do gəlir. Do tərcümə olunmur.”
 - [ ] **İmtahan girişi yoxdur:** Bölmə 1–4 imtahanı birbaşa 1-ci tapşırıqla başlayır; sayğac və nəticə düzgündür.
 
 ### 3 dekabr dəyişiklikləri
@@ -52,7 +58,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ## 2. Açıq işlər (Claude edəcək)
 
 - [ ] **“Səhnədə tap” (B1 D8, “Goodbye!”):** (a) nömrə dairələri personajların üzünü örtməsin (başın üstünə və ya ayaqların altına); (b) şəkil böyüsün, boşluqlar tarazlansın; (c) oğlanın yeni şəkli (Gemini, prompt yazılacaq): qapıdan çıxır, bədəni bayıra, başını geri çevirib əl edir — indiki şəkildə gələn kimi görünür.
-- [ ] Qalan 17 sığmayan ekran (planı istifadəçiyə verildi: Söhbəti sırala — təkrar təlimat sətri və ▶ dairəsi yığcamda gizlənsin; tək ekranlarda aralıqlar). “başla” gözləyir.
+- [ ] B4 D4 “Mesaj yaz” (2-ci variant, 23 pt): veb yoxlamasında sığır, telefonda sığmırdı — yeni telefon nəticəsinə görə baxılacaq.
 - [ ] **Açıq cavablı tapşırıqlar (~50)** — yeni ekran növü: əvvəl maket.
 - [ ] **Radio epizodları** — hər bölmə üçün (maket təsdiqindən sonra).
 - [ ] **Bölmə 5+**: yeni dərslər; hər dərsə 3–4 təkrar tapşırığı (qayda 11); yeni sözlər tapşırığın içində işarələnir, kart yalnız əsas ifadələrə (qayda 14).

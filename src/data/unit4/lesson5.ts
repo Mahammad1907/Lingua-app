@@ -300,7 +300,7 @@ export const explains2: { after: string; card: ExplainCard }[] = [
     lead: 'Sual qurmaq üçün əvvələ Do gəlir.', focus: 'Do',
     sections: [
       { title: 'Cümlə və sual', pairs: [{ en: 'I have a brother.', az: 'cümlə' }, { en: 'Do you have a brother?', az: 'sual' }] },
-      { title: 'Niyə Do?', text: 'Biz sonda -mı deyirik; ingiliscə əvvələ Do gəlir, Do you speak English? sualındakı kimi. Do ayrıca tərcümə olunmur.' },
+      { title: 'Niyə Do?', text: 'Biz sonda -mı deyirik, ingiliscə əvvələ Do gəlir. Do tərcümə olunmur.' },
       { title: 'Qısa cavab', pairs: [{ en: 'Yes, I do.', az: 'bəli, var' }, { en: "No, I don't.", az: 'xeyr, yoxdur' }] },
     ],
     attention: 'Sual Do ilə başlayıbsa, qısa cavabda da do gəlir.',
