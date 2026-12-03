@@ -1,0 +1,62 @@
+# BilTalk — yoxlanmalı və görüləcək işlər
+
+Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
+Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
+Son yenilənmə: **3 dekabr 2026**.
+
+---
+
+## 1. Telefonda yoxlanmalı (istifadəçi)
+
+Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə göndər.
+
+### Ən vacib
+- [ ] **Ekran yoxlaması (audit)** — yenidən işlət. Son nəticə: 32 ekran sığmır (3 Dek, 20:50). Ondan sonra 3 mərhələ düzəliş edildi (`f2c1828`, `c5eac30`) — yeni say lazımdır. Ən riskli: B1 D8 “İki mesaj yaz” (77 pt, şəkilli), B3 D5 izah (238), B4 D3 iki izah (171, 217).
+
+### 3 dekabr dəyişiklikləri
+- [ ] **Yığcam ekranlar** (yalnız sığmayanlarda): boşluq cümləsi 26 pt, seçim düymələri alçaq; “Söhbəti sırala”da boş yerlər nazik xətt; Müəllim izahında başlıq 24 pt. Oxunaqlı və gözəl görünür?
+- [ ] **Qısaldılmış izahlar:** B3 D5 (She's from), B4 D3 (his/her, her husband), B4 D5 (I have), B4 D6 (How old is she).
+- [ ] **Təkrar tapşırıqları (pool), Bölmə 1–4:** bir dərsi bitir → ertəsi gün təkrarda və bacarıq yoxlamasında dərsdə olmayan yeni tapşırıqlar gəlir?
+- [ ] **Hərf-hərf səslər** (Bölmə 2 təkrarı): ANNA, SATTAR, ALIYEV aydın, hərf-hərf oxunur?
+- [ ] **“I live here.” / “I live in Baku.”** (Bölmə 3): live “yaşamaq” kimi oxunur?
+
+### Əvvəlki, hələ yoxlanmamış
+- [ ] **Dialoq kartları:** sətrə toxunanda tərcümə açılır; başlıq yoxdur; mətn 16 pt.
+- [ ] **“Kim nə dedi?”:** cümlələr bir ağ kartda, aralarında nazik xətt.
+- [ ] **Şəkillər:** Seçim, Forma, söz kartında eyni çərçivə (280×156, dairəvi künc). Formada şəkil yuxarıda, başlıq şəklin üstündə.
+- [ ] **Kömək düyməsi:** tapşırıq növü yazısının yanında.
+- [ ] **Daş ekranı:** “Başlanğıc” altında boşluq; gələcək daşlar şəffaf deyil.
+- [ ] Bacarıq yoxlaması · siqnal kartı · 4 qövslü halqa · maskot əhval-ruhiyyəsi · qarışıq tapşırıqlar.
+- [ ] **Yenidən qruplaşdırılmış dərslər:** Bölmə 2 dərs 3, Bölmə 3 dərs 2–3, Bölmə 4 dərs 2.
+
+---
+
+## 2. Açıq işlər (Claude edəcək)
+
+- [ ] Auditin yeni nəticəsinə görə qalan sığmayan ekranları bitirmək.
+- [ ] **Açıq cavablı tapşırıqlar (~50)** — yeni ekran növü: əvvəl maket.
+- [ ] **Radio epizodları** — hər bölmə üçün (maket təsdiqindən sonra).
+- [ ] **Bölmə 5+**: yeni dərslər; hər dərsə 3–4 təkrar tapşırığı (qayda 11); yeni sözlər tapşırığın içində işarələnir, kart yalnız əsas ifadələrə (qayda 14).
+- [ ] Hazırkı ana xəritə (IslandHome) üçün yeni yoxlama skripti (köhnə `check-home-render` köhnəlib).
+
+## 3. Sənin qərarını gözləyənlər
+
+- [ ] Faizlər imtahan, Analiz və lüğət testi ekranlarına qayıtsın?
+- [ ] “Radio BilTalk” maketi — təsdiq.
+- [ ] Maskotun ağız şəkilləri — Gemini üçün prompt yazım?
+- [ ] B1 D8 “İki mesaj yaz” hələ sığmasa: söhbət ekranında şəkil qalsın, yoxsa §5.3 qaydası (söhbətdə şəkil yoxdur) tətbiq olunsun?
+
+## 4. Nəzərdə tutulanlar (icazə / hesab lazımdır)
+
+- [ ] Sertifikat və paylaşma.
+- [ ] `expo-asset` + yeni APK.
+- [ ] Sentry (xəta izləmə) və statistika.
+- [ ] Həftəlik EAS buildləri.
+- [ ] Real səslər (TTS əvəzinə).
+
+---
+
+## 5. Bitənlər (son)
+
+- **3 Dek:** Bölmə 1–4 təkrar tapşırıqları (92 yeni, 3 dəfə agent yoxlaması). Yeni `check-pools` yoxlaması və qayda 13 (məzmun dəyişəndə agent oxuyur). Audit 36 → 32; sonra 3 mərhələ yığcam düzəliş.
+- **2 Dek:** Sabit şəkil çərçivəsi 280×156; dialoq kartları; “Kim nə dedi?” bir kartda; Kömək yeri; daş ekranı.
