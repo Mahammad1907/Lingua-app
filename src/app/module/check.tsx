@@ -1,6 +1,7 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from '../../components/AppText';
 import EnergyMeter from '../../components/EnergyMeter';
 import { useUserStore } from '../../store/userStore';
 import { moduleTest, moduleUnlocked } from '../../utils/moduleAccess';

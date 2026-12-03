@@ -3,7 +3,8 @@
 import * as Speech from 'expo-speech';
 import { setAudioModeAsync } from 'expo-audio';
 import { useEffect, useMemo, useState } from 'react';
-import { BackHandler, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { BackHandler, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text, TextInput } from '../AppText';
 import Svg, { Path } from 'react-native-svg';
 import Icon, { type IconName } from '../design/Icons';
 import { HomeIcon } from '../home/HomeIcon';

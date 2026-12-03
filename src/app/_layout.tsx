@@ -3,7 +3,8 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { AppState, Text, View, Pressable } from 'react-native';
+import { AppState, View, Pressable } from 'react-native';
+import { Text } from '../components/AppText';
 import { useUserStore } from '../store/userStore';
 import { useVocabularyStore } from '../store/vocabularyStore';
 

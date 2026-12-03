@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Text } from 'react-native';
+import { Animated } from 'react-native';
+import { Text } from './AppText';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useUserStore } from '../store/userStore';
 export default function EarnedXP({ receiptId = '' }: { receiptId?: string }) {

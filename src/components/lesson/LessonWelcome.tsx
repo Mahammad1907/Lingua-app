@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '../AppText';
 import type { PacketLesson } from '../../data/b1PacketTypes';
 import { lessonIntroduction } from '../../utils/lessonGuide';
 import { newLessonWords } from '../../utils/lessonVocabulary';

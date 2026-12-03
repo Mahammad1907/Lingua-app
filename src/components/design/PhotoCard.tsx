@@ -1,6 +1,7 @@
 // “Şəkil göndərdi” (26 Nov 2026, user): the photo a task talks about is shown as a chat photo card. Until the real
 // pictures are added, the photo area is an empty frame (code-drawn people were rejected). `shows` says what goes there.
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '../AppText';
 import type { PhotoSpec } from '../../data/designLessonTypes';
 import { nameSlot } from './parts';
 import { Avatar } from './TaskScreens';

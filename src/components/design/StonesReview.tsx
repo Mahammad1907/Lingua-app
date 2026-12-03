@@ -4,7 +4,8 @@
 // orb jumps along an arc, the path is drawn to it and the next row slides to the middle. A wrong stone shakes and is
 // struck through — no window, no Yoxla. After the last row the path reaches the goal, it glows, and the lesson goes on.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../AppText';
 import * as Haptics from 'expo-haptics';
 import Animated, {
   Easing, interpolateColor, useAnimatedProps, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming,

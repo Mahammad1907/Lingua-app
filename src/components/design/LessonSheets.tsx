@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useMemo, useState, type ReactNode } from 'react';
-import { Modal, PanResponder, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Modal, PanResponder, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Text, TextInput } from '../AppText';
 import type { Graded } from '../../utils/designLesson';
 import { englishWords, glossOf } from '../../data/unit1/glossary';
 import Icon from './Icons';
@@ -41,6 +42,7 @@ export function ResultPanel({ tone, title, short, answers, parts, mine, listen, 
   onExplain?: () => void; onRule?: () => void; onReport: () => void; onContinue?: () => void; continueLabel?: string; actions?: ReactNode; collapsed: boolean; onExpand?: () => void; onCollapse: () => void;
 }) {
   const insets = useSafeAreaInsets();
+  const { height: winH } = useWindowDimensions();
   const button = onContinue ? <MainButton label={continueLabel} tone={tone === 'correct' ? 'green' : tone === 'wrong' ? 'red' : 'purple'} onPress={onContinue} /> : null;
   // The panel can be pulled down to see the question again, and opened back (28 Nov 2026, user: a wrong answer hid the task).
   const drag = useMemo(() => PanResponder.create({
@@ -64,6 +66,9 @@ export function ResultPanel({ tone, title, short, answers, parts, mine, listen, 
       <Text style={s.title}>{title}</Text>
       <Pressable accessibilityRole="button" accessibilityLabel="Xəta bildir" onPress={onReport} hitSlop={10} style={s.flag}><Icon name="flag" size={20} color="#A3A8B8" /></Pressable>
     </View>
+    {/* Small phones (360×640) or a large system font (3 Dec 2026, user): the middle part gets a height limit and scrolls
+        inside, so the title and the button always stay on screen. Normally it fits and nothing scrolls. */}
+    <ScrollView style={{ flexGrow: 0, maxHeight: Math.round(winH * .45) }} contentContainerStyle={s.panelBody} bounces={false} showsVerticalScrollIndicator={false}>
     {short ? <Text style={s.short}>{short}</Text> : null}
     {assisted ? <Text style={s.smallNote}>Köməklə qeyd olundu.</Text> : null}
     {corrections?.length ? <Text style={s.smallNote}>Kiçik yazı düzəlişi: {corrections.map(c => `${c.before} → ${c.after}`).join(', ')}</Text> : null}
@@ -95,6 +100,7 @@ export function ResultPanel({ tone, title, short, answers, parts, mine, listen, 
     {repeatFrom ? <Text style={[s.smallNote, { ...font.bold }]}>Təkrarla: {repeatFrom}</Text> : null}
     {pills.length ? <View style={s.pillRow}>{pills.map((p, i) => <View key={i} style={{ flex: 1 }}>{p}</View>)}</View> : null}
     {actions ? <View style={s.actions}>{actions}</View> : null}
+    </ScrollView>
     {button}
   </Reanimated.View>;
 }
@@ -205,6 +211,7 @@ const s = StyleSheet.create({
   flag: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center', marginLeft: 'auto' },
   panel: { backgroundColor: '#FFFFFF', borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 22, paddingTop: 6, gap: 12,
     shadowColor: '#0F172A', shadowOpacity: .12, shadowRadius: 18, shadowOffset: { width: 0, height: -4 }, elevation: 12 },
+  panelBody: { gap: 12 },
   grab: { alignSelf: 'center', paddingVertical: 6, paddingHorizontal: 20 },
   reopen: { alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 8, paddingHorizontal: 16, borderRadius: 999, backgroundColor: d.purpleSoft },
   reopenText: { ...font.bold, fontSize: 15, color: d.purple },

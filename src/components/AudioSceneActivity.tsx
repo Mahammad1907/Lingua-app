@@ -1,6 +1,7 @@
 import * as Speech from 'expo-speech';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, PanResponder, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Animated, PanResponder, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from './AppText';
 import { daySceneForOption } from '../utils/lessonArtwork';
 import { DaySceneArtwork } from './lesson/LessonArtwork3D';
 import VoiceWave from './VoiceWave';

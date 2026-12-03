@@ -2,7 +2,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { type ReactNode, useState } from 'react';
-import { ActivityIndicator, Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Text } from '../AppText';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { APP_NAME } from '../../utils/onboarding';
@@ -29,6 +30,9 @@ export function Frame({ step, back, title, subtitle, children, action, onAction,
     </Svg>
     <View style={[s.safe, { paddingTop: insets.top + 6, paddingBottom: Math.max(insets.bottom, 12), paddingLeft: Math.max(insets.left + 16, 16), paddingRight: Math.max(insets.right + 16, 16) }]}>
       <View style={s.inner}>
+        {/* Safety net for 360×640 or a large system font (3 Dec 2026, user): the top part (logo, title, choices) scrolls
+            if it does not fit, while the button below always stays on screen. When it fits, the layout is unchanged. */}
+        <ScrollView style={s.scroll} contentContainerStyle={s.scrollBody} bounces={false} showsVerticalScrollIndicator={false}>
         <View style={s.header}>
           <View style={s.logoRow}>
             {back && <Pressable accessibilityRole="button" accessibilityLabel="Geri" onPress={back} disabled={busy} style={s.back}><Text style={s.backText}>‹</Text></Pressable>}
@@ -45,6 +49,7 @@ export function Frame({ step, back, title, subtitle, children, action, onAction,
         <View style={s.body}>
           {ready ? children : <View style={s.loading}>{!error && <ActivityIndicator color={colors.purple} accessibilityLabel="Seçimlər yüklənir" />}</View>}
         </View>
+        </ScrollView>
         {error && <Pressable accessibilityRole="button" onPress={ready ? onAction : retry} style={s.error}><Text accessibilityRole="alert" style={s.errorText}>{error}</Text></Pressable>}
         <Pressable accessibilityRole="button" accessibilityState={{ disabled: !ready || busy, busy }} disabled={!ready || busy} onPress={onAction} style={({ pressed }) => [s.primary, (pressed || busy) && s.pressed, !ready && s.disabled]}>
           <LinearGradient colors={['#BF3CFF', '#7104EC']} style={[s.primaryFill, compact && s.primaryCompact]}>
@@ -98,6 +103,7 @@ export function Choices({ options, selected, onSelect, disabled = false }: {
 }
 export const s = StyleSheet.create({
   root: { flex: 1 }, safe: { flex: 1 }, inner: { flex: 1, width: '100%', maxWidth: 520, alignSelf: 'center' },
+  scroll: { flex: 1 }, scrollBody: { flexGrow: 1 },
   header: { flexShrink: 0, paddingBottom: 8 }, logoRow: { height: 46, justifyContent: 'center', alignItems: 'center' },
   logo: { fontSize: 30, fontWeight: '900', color: colors.ink }, sparkle: { color: colors.purple }, orange: { color: '#FF8500' },
   back: { position: 'absolute', left: 0, top: 0, width: 44, height: 44, borderRadius: 14, backgroundColor: '#FFFFFFD9', justifyContent: 'center', alignItems: 'center', zIndex: 1 },

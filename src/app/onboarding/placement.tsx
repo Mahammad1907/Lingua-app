@@ -1,13 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Stack, useRouter } from 'expo-router';
 import { useState } from 'react';
-import {
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
-} from 'react-native';
+import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../../components/AppText';
 
 const questions = [
   {
@@ -118,6 +113,8 @@ export default function Placement() {
 
     return (
       <View style={styles.container}>
+        {/* 360×640 or a large system font (3 Dec 2026, user): the result scrolls, the button always stays on screen. */}
+        <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} bounces={false}>
         <Text style={styles.emoji}>🎉</Text>
         <Text style={styles.title}>Test bitdi!</Text>
         <Text style={styles.score}>
@@ -128,6 +125,7 @@ export default function Placement() {
           <Text style={styles.levelLabel}>Sənin səviyyən:</Text>
           <Text style={styles.levelValue}>{level}</Text>
         </View>
+        </ScrollView>
 
         <TouchableOpacity style={styles.button} onPress={handleFinish}>
           <Text style={styles.buttonText}>Davam et</Text>

@@ -8,7 +8,8 @@ import { Stack, useFocusEffect, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { setAudioModeAsync } from 'expo-audio';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, BackHandler, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Alert, BackHandler, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Text } from '../AppText';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { DesignLesson as Lesson, IntroCard, TwoTask, Who } from '../../data/designLessonTypes';
 import { useUserStore } from '../../store/userStore';
@@ -697,7 +698,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   const reportContext = { lesson: lesson.id, card: current?.id ?? 'result', answer: task?.type === 'choice' ? choice : task?.type === 'two' ? JSON.stringify(two) : task?.type === 'drag' || task?.type === 'profile' ? JSON.stringify(pairs) : text };
 
   // ---------- Content ----------
-  const imageSize = Math.max(120, Math.min(250, (viewport || height * .6) * .32));
+  const imageSize = Math.max(120, Math.min(250, (viewport.h || height * .6) * .32));
   const body = (() => {
     if (showResult) return lesson.skillCheck ? <SkillCheckResult lesson={lesson} result={checkResult} /> : lesson.exam ? <ExamResult lesson={lesson} records={records} finish={finish} /> : <ResultView lesson={lesson} records={records} finish={finish} signalFrom={signalAtStart} />;
     if (!current) return null;

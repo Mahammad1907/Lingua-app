@@ -9,7 +9,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
-import { AccessibilityInfo, Animated, Easing, Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Modal, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Text } from '../AppText';
 import { ordinal } from '../../utils/ordinal';
 import Reanimated, { Easing as REasing, FadeIn, SlideInDown, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -338,6 +339,7 @@ function LessonSheet({ open, onClose, lessons, active, locked, allOpen, complete
   const skills = useSkillStore(st => st.lessons);
   const [why, setWhy] = useState(false);
   useEffect(() => { setWhy(false); }, [open?.id]);
+  const { height: winH } = useWindowDimensions();
   if (!open) return null;
   const pct = percentOf(open), done = isDone(open), isActive = lessons[active]?.id === open.id;
   const reachable = !locked && (done || isActive || allOpen);
@@ -353,8 +355,11 @@ function LessonSheet({ open, onClose, lessons, active, locked, allOpen, complete
   const startCheck = () => { tapHaptic(); onClose(); router.push({ pathname: '/lesson/session', params: { id: `check:${mapKey}` } }); };
   return <Modal visible transparent animationType="none" onRequestClose={onClose} statusBarTranslucent>
     <Reanimated.View entering={FadeIn.duration(180)} style={StyleSheet.absoluteFill}><Pressable accessibilityLabel="Bağla" style={s.backdrop} onPress={onClose} /></Reanimated.View>
-    <Reanimated.View entering={SlideInDown.duration(260)} style={[s.sheet, { paddingBottom: Math.max(20, insets.bottom + 10) }]}>
+    <Reanimated.View entering={SlideInDown.duration(260)} style={[s.sheet, { paddingBottom: Math.max(20, insets.bottom + 10), maxHeight: winH - insets.top - 12 }]}>
       <View style={s.handle} />
+      {/* Small phones (360×640), a 3-part lesson or the open “?” box (3 Dec 2026, user): the sheet never grows past the
+          screen top; its content scrolls inside instead. Normally it fits and nothing scrolls. */}
+      <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} contentContainerStyle={s.sheetBody} bounces={false} showsVerticalScrollIndicator={false}>
       <View style={s.sheetHead}>
         <View style={s.sheetIcon}><LessonIcon name={open.icon ?? 'chats'} size={28} /></View>
         <View style={{ flex: 1, gap: 4 }}>
@@ -417,6 +422,7 @@ function LessonSheet({ open, onClose, lessons, active, locked, allOpen, complete
         <View style={{ flex: 1 }}><Text style={s.partTitle}>Bacarıq yoxlaması</Text><Text style={[s.partSub, { color: RING_TEXT }]}>{rec?.checkPassed ? 'Keçmisən · yenidən et' : '8 sual · istəsən indi et'}</Text></View>
         <Pop accessibilityRole="button" accessibilityLabel="Bacarıq yoxlaması: yoxla" onPress={startCheck} style={s.goCheck}><Text style={s.goCheckText}>Yoxla</Text></Pop>
       </View> : null}
+      </ScrollView>
     </Reanimated.View>
   </Modal>;
 }
@@ -491,6 +497,7 @@ const s = StyleSheet.create({
   labelPct: { color: d.inkSoft, fontSize: 13, lineHeight: 16, ...font.bold },
   trophy: { position: 'absolute', width: TROPHY, height: TROPHY, borderRadius: TROPHY / 2, backgroundColor: '#FFFBF2', borderWidth: 1, borderColor: '#E9C98B', alignItems: 'center', justifyContent: 'center',
     shadowColor: '#E0A21B', shadowOpacity: .35, shadowRadius: 12, shadowOffset: { width: 0, height: 2 }, elevation: 4 },
+  sheetBody: { gap: 14 },
   backdrop: { flex: 1, backgroundColor: 'rgba(15,23,42,.25)' },
   sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, gap: 14, paddingHorizontal: 20, paddingTop: 8, backgroundColor: '#fff', borderTopLeftRadius: 28, borderTopRightRadius: 28,
     shadowColor: '#0F172A', shadowOpacity: .12, shadowRadius: 18, shadowOffset: { width: 0, height: -4 }, elevation: 12 },

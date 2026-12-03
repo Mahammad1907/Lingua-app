@@ -1,7 +1,8 @@
 import ArtworkFade, { artworkCanvas } from './ArtworkFade';
 import { Image } from 'expo-image';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Text } from '../AppText';
 export default function LessonImage({ source, fit = 'contain', style, canvasColor = artworkCanvas }: { source: number; fit?: 'cover' | 'contain'; style?: StyleProp<ViewStyle>; canvasColor?: string }) {
   return <Artwork key={typeof source === 'number' ? source : JSON.stringify(source)} source={source} fit={fit} style={style} canvasColor={canvasColor} />;
 }

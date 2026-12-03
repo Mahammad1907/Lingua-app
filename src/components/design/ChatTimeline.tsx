@@ -4,7 +4,8 @@
 // has a ↑ button; after ↑ the partner “types…” for half a second and the next step slides in. Yoxla opens when every
 // message is sent. The partner's reaction (emoji in Dərs 1, taught words later) appears only after a correct check.
 import { useContext, useEffect, useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../AppText';
 import Reanimated, { FadeInDown } from 'react-native-reanimated';
 import type { ChatLine, Who } from '../../data/designLessonTypes';
 import Icon from './Icons';

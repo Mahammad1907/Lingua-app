@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Animated, Keyboard, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Animated, Keyboard, Pressable, StyleSheet, View } from 'react-native';
+import { TextInput } from '../AppText';
 import type { SpokenAnswer, UnverifiedRecording } from '../../utils/speechTurn';
 import LessonVoiceInput from './LessonVoiceInput';
 import { LessonIcon, ink } from './LessonSurface';

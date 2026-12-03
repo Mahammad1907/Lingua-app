@@ -2,7 +2,8 @@ import { AudioModule, RecordingPresets, setAudioModeAsync, useAudioPlayer, useAu
 import * as Haptics from 'expo-haptics';
 import * as Speech from 'expo-speech';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { AppState, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AppState, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../AppText';
 import { useLessonSpeech } from '../../hooks/useLessonSpeech';
 import { SPEECH_DEBUG } from '../../utils/speechEngine';
 import { safelyReadRecorder, safelyStopRecorder } from '../../utils/recordedAudio';

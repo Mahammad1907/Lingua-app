@@ -2,7 +2,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { Text } from '../../components/AppText';
 import { Frame, Mascot, s, useOnboardingSize } from '../../components/onboarding/OnboardingUI';
 import { usePreferences } from '../../components/onboarding/usePreferences';
 import { getAllModules } from '../../data/modules';

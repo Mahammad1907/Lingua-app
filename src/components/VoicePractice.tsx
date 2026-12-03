@@ -9,7 +9,8 @@ import {
 } from 'expo-audio';
 import * as Speech from 'expo-speech';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { AppState, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from './AppText';
 import { colors } from '../constants/colors';
 
 export default function VoicePractice({ prompt, examples, onDone, last }: {

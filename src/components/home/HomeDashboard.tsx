@@ -1,6 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import EnergyMeter from '../EnergyMeter';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../AppText';
 import type { HomeCourse, HomeModuleItem } from '../../utils/homeCourse';
 import { HomeArtwork } from './HomeArtwork';
 import { HomeIcon, type HomeIconName } from './HomeIcon';
