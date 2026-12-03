@@ -742,6 +742,7 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
   // Yeni söz cards must fit the screen without scrolling (user, 21 Nov 2026): no big picture slot, tighter rows;
   // a word that has a picture shows it small beside the phrase instead (28 Nov 2026).
   const word = chip === 'Yeni söz';
+  const hero = word && Boolean(image);
   const oneLine = phrases.length > 1 && phrases.join(' · ').length <= 18;
   // Compact: a list of 3+ phrases (thirteen · fourteen · …) flows as one wrapped line instead of one line each (30 Nov 2026).
   // Roomy by default; compact only on cards that would not fit (user, 25 Nov 2026: “why is it squeezed”).
@@ -771,13 +772,16 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
       <Pressable accessibilityRole="button" accessibilityHint="Tərcüməni görmək üçün toxun" onPress={() => setOpenLines(o => ({ ...o, [i]: !o[i] }))} style={{ flex: 1 }}>
         <Text style={s.dialogEn}>{l.en}</Text>{openLines[i] ? <Text style={s.moreAz}>{l.az}</Text> : null}</Pressable>
       <PlayButton onPress={() => onPlay(l.en)} size={tight ? 34 : 40} label={`Dinlə: ${l.en}`} />
-    </View>)}</View> : <View style={[s.banner, s.softShadow]}>
-      {/* Yeni söz: a small picture in the top-left corner, the phrase stays centred (28 Nov 2026, user: the side picture
-          pushed the text off centre). Side padding keeps long phrases clear of it on both sides. */}
-      {word && image ? <Image source={image} style={[s.wordIcon, tight ? { width: 40, height: 40 } : big > 1 && { width: Math.round(48 * big), height: Math.round(48 * big) }]} contentFit="cover" accessibilityIgnoresInvertColors /> : null}
-      <View style={[s.bannerBubble, word && image ? { paddingHorizontal: tight ? 52 : Math.round(60 + 48 * (big - 1)) } : null, tight && { paddingVertical: 8, gap: 4 }]}>
+    </View>)}</View> : <View style={[s.banner, s.softShadow, hero && s.heroRow, hero && tight && { paddingVertical: 8 }]}>
+      {/* Yeni söz with a picture (3 Dec 2026, user's design): two columns — the picture in a 104 pt lavender frame on the
+          left (80 pt when the screen is tight), the phrase, reading and the [▶ | 1x] capsule centred on the right.
+          Without a picture the card stays one centred column. */}
+      {hero ? <View style={[s.heroPic, tight && { width: 80, height: 80, borderRadius: 16 }]}>
+        <Image source={image} style={{ width: '100%', height: '100%' }} contentFit="contain" accessibilityIgnoresInvertColors />
+      </View> : null}
+      <View style={[s.bannerBubble, hero && { flex: 1, paddingHorizontal: 0, paddingVertical: 0 }, tight && { paddingVertical: hero ? 0 : 8, gap: 4 }]}>
         {/* Short phrase pairs on one line: “Hello! · Hi!” (user, 25 Nov 2026). */}
-        {(oneLine || (tight && phrases.length > 2) ? [phrases.join(' · ')] : phrases).map(p => <Text key={p} accessibilityRole="header" style={[s.bannerText, big > 1 && { fontSize: Math.round((long ? 24 : 30) * big), lineHeight: Math.round((long ? 30 : 36) * big) }, big === 1 && long && { fontSize: 24, lineHeight: 30 }, tight && phrases.length > 1 && !oneLine && { fontSize: 22, lineHeight: 27 }]}>{nameSlot(p)}</Text>)}
+        {(oneLine || (tight && phrases.length > 2) ? [phrases.join(' · ')] : phrases).map(p => <Text key={p} accessibilityRole="header" style={[s.bannerText, big > 1 && { fontSize: Math.round((long ? 24 : 30) * big), lineHeight: Math.round((long ? 30 : 36) * big) }, big === 1 && long && { fontSize: 24, lineHeight: 30 }, tight && phrases.length > 1 && !oneLine && { fontSize: 22, lineHeight: 27 }, hero && long && { fontSize: tight ? 20 : 22, lineHeight: tight ? 25 : 28 }]}>{nameSlot(p)}</Text>)}
         {reading ? <Reading text={reading} /> : null}
         {/* ▶ and the lesson speed in one capsule (approved picture, 25 Nov 2026). */}
         <View style={s.audioCapsule}><PlayButton onPress={() => onPlay(spoken)} size={tight ? 36 : Math.round(44 * big)} label={playing ? 'Dinləmə gedir' : 'Dinlə'} />
@@ -923,7 +927,8 @@ const s = StyleSheet.create({
   playRound: { backgroundColor: d.purple, alignItems: 'center', justifyContent: 'center' },
   slowRound: { backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center' },
   banner: { borderRadius: 24, backgroundColor: '#fff' },
-  wordIcon: { position: 'absolute', left: 12, top: 12, zIndex: 1, width: 48, height: 48, borderRadius: 12, backgroundColor: d.purpleSoft },
+  heroRow: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 16, paddingHorizontal: 16 },
+  heroPic: { width: 104, height: 104, borderRadius: 18, backgroundColor: '#F3F0FF', padding: 8, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   bannerBubble: { alignItems: 'center', gap: 8, backgroundColor: '#fff', borderRadius: 22, paddingVertical: 20, paddingHorizontal: 10 },
   bannerText: { color: d.ink, fontSize: 30, lineHeight: 36, textAlign: 'center', ...font.extrabold },
   audioCapsule: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: d.purpleSoft, borderRadius: 999, padding: 4, paddingRight: 16 },
