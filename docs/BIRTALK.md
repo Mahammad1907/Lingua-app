@@ -44,6 +44,14 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 
 ## 2. Dərs məzmunu
 
+> **⚠ HƏMİŞƏ YADDA SAXLA — YENİ SÖZLƏR NECƏ ÖYRƏDİLİR (Bölmə 5-dən etibarən)** (3 Dek 2026, istifadəçi: “hər sözü söz kartı ilə göstərmək mənasızdır”).
+> 1. **Hər yeni söz “Lüğətim”ə düşür** — necə öyrədilməsindən asılı olmayaraq.
+> 2. **“Yeni söz” kartı yalnız bəzi sözlərə:** dərsin əsas ifadələri (ayrıca öyrətməyə dəyən, dərsin özəyi olan). Dərsdə adətən 2–4 belə kart; hər yeni söz üçün kart **yazılmır**.
+> 3. **Qalan yeni sözlər dərsin içində vurğulanır:** tapşırıq cümləsində **ilk görünəndə** bənövşəyi + alt xətt + kiçik “yeni” nişanı; toxunanda mənası və səsi açılır.
+> 4. **`check-taught`** vurğunu öyrətmə sayır — yalnız sözün **ilk** görünüşü vurğulanıbsa və mənası yazılıbsa. Yoxlama zəiflədilmir.
+> 5. **Bölmə 1–4 olduğu kimi qalır** (hər söz kartla); bu qayda yalnız yeni yazılan bölmələrə aiddir.
+> Vəziyyət: qayda qəbul edilib; vurğunun maketi və kodu hələ edilməyib (§9).
+
 > **⚠ HƏMİŞƏ YADDA SAXLA — TƏKRAR HOVUZU (`pool`)** (28 Nov 2026, istifadəçi): dərs təkrar keçiləndə eyni suallar gəlməməlidir.
 > - **Bölmə 5-dən başlayaraq hər yeni dərsə `pool` yazılır** — 3–4 əlavə tapşırıq (eyni bacarıq, başqa vəziyyət), dərsin özü ilə birlikdə.
 > - **Sonra Bölmə 1–4-ə də `pool` yazılacaq** (geriyə dönüb, ayrıca iş kimi — §9).
@@ -277,6 +285,8 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 > 2. ✅ *(kodda edildi 30 Nov, telefonda işlədilməyib)* **Avtomatik “Ekran yoxlaması”:** ayar (dişli) düyməsinin içində yalnız istifadəçinin görəcəyi rejim — bütün dərslərin bütün ekranlarını özü bir-bir açır, real ölçür, sonda siyahı: “sığmayan ekranlar: Bölmə X, Dərs Y, kart Z”.
 > 3. **Sürətli təkrar (daşlar), `StonesReview.tsx`:** “Başlanğıc” nişanı yol sahəsinin altında kəsilir (`END`-i artır); dalğa xətləri sözlərin üstündən keçir — sıraların **arasına** köçür, daha solğun et.
 > Qayda: hər addımdan əvvəl nə ediləcəyini de, “başla”nı gözlə.
+
+**Yeni sözlərin dərs içində vurğulanması** (§2 ⚠, 3 Dek): əvvəl maket (bizim komponentlərlə), sonra kod — vurğu, toxunanda məna+səs, Lüğətim, `check-taught`. Bölmə 5 yazılmazdan əvvəl hazır olmalıdır.
 
 **İstifadəçinin qərarı lazımdır**
 1. Personaj adları (maskot, qız, oğlan, xarici dost) və tətbiqin yekun adı.
