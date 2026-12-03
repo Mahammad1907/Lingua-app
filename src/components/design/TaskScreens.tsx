@@ -745,7 +745,9 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
   // Yeni söz cards must fit the screen without scrolling (user, 21 Nov 2026): no big picture slot, tighter rows;
   // a word that has a picture shows it small beside the phrase instead (28 Nov 2026).
   const word = chip === 'Yeni söz';
-  const hero = word && Boolean(image);
+  // Letter cards (“B, W”, “G, P”) get no picture (3 Dec 2026, user): the picture showed the example, not the letters.
+  const letters = phrases.join(',').split(/[\s,·]+/).filter(Boolean).every(x => /^[A-Za-z]$/.test(x));
+  const hero = word && Boolean(image) && !letters;
   const oneLine = phrases.length > 1 && phrases.join(' · ').length <= 18;
   // Compact: a list of 3+ phrases (thirteen · fourteen · …) flows as one wrapped line instead of one line each (30 Nov 2026).
   // Roomy by default; compact only on cards that would not fit (user, 25 Nov 2026: “why is it squeezed”).
@@ -777,10 +779,10 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
       <PlayButton onPress={() => onPlay(l.en)} size={tight ? 34 : 40} label={`Dinlə: ${l.en}`} />
     </View>)}</View> : <View style={[s.banner, s.softShadow, hero && s.heroRow, hero && tight && { paddingVertical: 8 }]}>
       {/* Yeni söz with a picture (3 Dec 2026, user's design): two columns — the picture in a 104 pt lavender frame on the
-          left (80 pt when the screen is tight), the phrase, reading and the [▶ | 1x] capsule centred on the right.
+          left (130 pt, 96 when tight; picture fills it, 3 Dec 2026), the phrase, reading and the [▶ | 1x] capsule centred on the right.
           Without a picture the card stays one centred column. */}
-      {hero ? <View style={[s.heroPic, tight && { width: 80, height: 80, borderRadius: 16 }]}>
-        <Image source={image} style={{ width: '100%', height: '100%' }} contentFit="contain" accessibilityIgnoresInvertColors />
+      {hero ? <View style={[s.heroPic, tight && { width: 96, height: 96, borderRadius: 16 }]}>
+        <Image source={image} style={{ width: '100%', height: '100%' }} contentFit="cover" accessibilityIgnoresInvertColors />
       </View> : null}
       <View style={[s.bannerBubble, hero && { flex: 1, paddingHorizontal: 0, paddingVertical: 0 }, tight && { paddingVertical: hero ? 0 : 8, gap: 4 }]}>
         {/* Short phrase pairs on one line: “Hello! · Hi!” (user, 25 Nov 2026). */}
@@ -931,7 +933,7 @@ const s = StyleSheet.create({
   slowRound: { backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center' },
   banner: { borderRadius: 24, backgroundColor: '#fff' },
   heroRow: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 16, paddingHorizontal: 16 },
-  heroPic: { width: 104, height: 104, borderRadius: 18, backgroundColor: '#F3F0FF', padding: 8, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  heroPic: { width: 130, height: 130, borderRadius: 20, backgroundColor: '#F3F0FF', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   bannerBubble: { alignItems: 'center', gap: 8, backgroundColor: '#fff', borderRadius: 22, paddingVertical: 20, paddingHorizontal: 10 },
   bannerText: { color: d.ink, fontSize: 30, lineHeight: 36, textAlign: 'center', ...font.extrabold },
   audioCapsule: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: d.purpleSoft, borderRadius: 999, padding: 4, paddingRight: 16 },
