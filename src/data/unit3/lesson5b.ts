@@ -252,13 +252,13 @@ export const lesson5b_2: DesignLesson = {
     {
       type: 'match', mode: 'order', id: 'u3d5b_c13', number: 13, title: 'Söhbəti sırala', why: 'Sual, cavab, yoxlama və təsdiq düz sıradadır.', hint: 'Əvvəl haradan olduğu soruşulur, sonra millət yoxlanır.',
       prompt: 'Hostelin mətbəxi. Yeni tanış qızdan otaq yoldaşını soruşur.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: "Where's he from?", from: 'other' }, { en: '2', az: "He's from Georgia.", from: 'G' }, { en: '3', az: 'Is he Georgian?', from: 'B' }, { en: '4', az: 'Yes, he is.', from: 'F' }],
+      rows: [{ en: '1', az: "Where's he from?", from: 'other' }, { en: '2', az: "He's from Georgia.", from: 'G' }, { en: '3', az: 'Is he Georgian?', from: 'other' }, { en: '4', az: 'Yes, he is.', from: 'G' }],
       extra: [],
       variants: [other('Söhbətin sırası düz deyil.', ex("Where's he from? → He's from Georgia. → Is he Georgian? → Yes, he is.", 'Sual, cavab, millətlə yoxlama, sonra qısa təsdiq.', "Is he Georgian? — sual; Yes, he is. — cavab.", "Where's he from? — He's from Georgia."))],
       review: {
         title: 'Söhbəti sırala', why: 'Yoxlama, “xeyr” cavabı, sual və cavab düz sıradadır.', hint: 'Əvvəl bəli/xeyr sualı gəlir; “xeyr”dən sonra nə soruşulur?',
         prompt: 'Qatar. Yol yoldaşı oğlandan onun tanışı olan qadını soruşur.\nBalonlara toxun, söhbəti sıraya düz.',
-        rows: [{ en: '1', az: 'Is she from Russia?', from: 'other' }, { en: '2', az: "No, she isn't.", from: 'B' }, { en: '3', az: "Where's she from?", from: 'G' }, { en: '4', az: "She's from Georgia.", from: 'F' }],
+        rows: [{ en: '1', az: 'Is she from Russia?', from: 'other' }, { en: '2', az: "No, she isn't.", from: 'B' }, { en: '3', az: "Where's she from?", from: 'other' }, { en: '4', az: "She's from Georgia.", from: 'B' }],
         extra: [],
         variants: [other('Söhbətin sırası düz deyil.', ex("Is she from Russia? → No, she isn't. → Where's she from? → She's from Georgia.", '“Xeyr” cavabından sonra haradan olduğu soruşulur.', "Is she from Russia? — bəli/xeyr sualı; Where's she from? — haradan.", "Is she from Iran? — No, she isn't."))],
       },

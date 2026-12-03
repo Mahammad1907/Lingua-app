@@ -182,13 +182,13 @@ export const lesson8: DesignLesson = {
     {
       type: 'match', mode: 'order', id: 'u4d8_c12', number: 12, title: 'Söhbəti sırala', why: 'Sual, cavab, yeni sual və cavab düz sıradadır.', hint: 'Əvvəl kim olduğu, sonra yaşı.',
       prompt: '{F} sənin şəklinə baxır.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: "And who's this?", from: 'other' }, { en: '2', az: 'This is my father.', from: 'G' }, { en: '3', az: 'How old is he?', from: 'B' }, { en: '4', az: "He's fifty.", from: 'F' }],
+      rows: [{ en: '1', az: "And who's this?", from: 'F' }, { en: '2', az: 'This is my father.', from: 'me' }, { en: '3', az: 'How old is he?', from: 'F' }, { en: '4', az: "He's fifty.", from: 'me' }],
       extra: [],
       variants: [other('Söhbətin sırası düz deyil.', ex("And who's this? → This is my father. → How old is he? → He's fifty.", 'Əvvəl kim olduğu soruşulur, sonra yaşı.', "Who's this? — kim; How old is he? — yaş.", "And who's this?"))],
       review: {
         title: 'Söhbəti sırala', why: 'Sual, cavab, yeni sual və cavab düz sıradadır.', hint: 'Əvvəl şəkildəkinin kim olduğu, sonra peşəsi.',
         prompt: '{F} sənin başqa şəklinə baxır.\nBalonlara toxun, söhbəti sıraya düz.',
-        rows: [{ en: '1', az: 'Is this your sister?', from: 'other' }, { en: '2', az: 'Yes, it is.', from: 'B' }, { en: '3', az: "What's her job?", from: 'G' }, { en: '4', az: "She's a teacher.", from: 'F' }],
+        rows: [{ en: '1', az: 'Is this your sister?', from: 'F' }, { en: '2', az: 'Yes, it is.', from: 'me' }, { en: '3', az: "What's her job?", from: 'F' }, { en: '4', az: "She's a teacher.", from: 'me' }],
         extra: [],
         variants: [other('Söhbətin sırası düz deyil.', ex("Is this your sister? → Yes, it is. → What's her job? → She's a teacher.", 'Əvvəl kim olduğu soruşulur, sonra peşəsi.', "Is this your sister? — kim; What's her job? — peşə.", 'Is this your sister?'))],
       },

@@ -218,13 +218,13 @@ export const lesson3a_2: DesignLesson = {
     {
       type: 'match', mode: 'order', id: 'u3d3a_c12', number: 12, title: 'Söhbəti sırala', why: 'Sual, cavab və tanışlıq düz sıradadır.', hint: 'Əvvəl sual gəlir; sonda tanışlığa sevinirlər.',
       prompt: 'Hostelin resepsiyası.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: 'Hi! Where are you from?', from: 'G' }, { en: '2', az: "I'm from Georgia. I'm Georgian. And you?", from: 'other' }, { en: '3', az: "I'm from Azerbaijan. I'm Azerbaijani.", from: 'B' }, { en: '4', az: 'Nice to meet you!', from: 'F' }],
+      rows: [{ en: '1', az: 'Hi! Where are you from?', from: 'G' }, { en: '2', az: "I'm from Georgia. I'm Georgian. And you?", from: 'other' }, { en: '3', az: "I'm from Azerbaijan. I'm Azerbaijani.", from: 'G' }, { en: '4', az: 'Nice to meet you!', from: 'other' }],
       extra: [],
       variants: [other('Söhbətin sırası düz deyil.', ex("Hi! Where are you from? → I'm from Georgia. I'm Georgian. And you? → I'm from Azerbaijan. I'm Azerbaijani. → Nice to meet you!", 'Sual, cavab və geri sual, sonra cavab və tanışlıq.', "Where are you from? — sual; I'm from Georgia. — cavab.", 'Hi! Where are you from?'))],
       review: {
         title: 'Söhbəti sırala', why: 'Sual, cavab və tanışlıq düz sıradadır.', hint: 'Əvvəl salam və sual gəlir; And you? soruşandan sonra o biri cavab verir.',
         prompt: 'Pasport nəzarətinin növbəsi.\nBalonlara toxun, söhbəti sıraya düz.',
-        rows: [{ en: '1', az: 'Hello! Where are you from?', from: 'other' }, { en: '2', az: "I'm from Azerbaijan. And you?", from: 'B' }, { en: '3', az: "I'm from Turkey. I'm Turkish.", from: 'G' }, { en: '4', az: 'Nice to meet you!', from: 'F' }],
+        rows: [{ en: '1', az: 'Hello! Where are you from?', from: 'other' }, { en: '2', az: "I'm from Azerbaijan. And you?", from: 'B' }, { en: '3', az: "I'm from Turkey. I'm Turkish.", from: 'other' }, { en: '4', az: 'Nice to meet you!', from: 'B' }],
         extra: [],
         variants: [other('Söhbətin sırası düz deyil.', ex("Hello! Where are you from? → I'm from Azerbaijan. And you? → I'm from Turkey. I'm Turkish. → Nice to meet you!", 'Sual, cavab və geri sual, sonra cavab və tanışlıq.', "Where are you from? — sual; And you? — geri sual.", 'Hello! Where are you from?'))],
       },

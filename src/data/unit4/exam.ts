@@ -171,7 +171,7 @@ export const exam: DesignLesson = {
     {
       type: 'match', mode: 'order', id: 'u4x_c15', number: 16, title: 'Söhbəti sırala', why: 'Qarşılama, sual, təqdim və cavab düz sıradadır.',
       prompt: '{F} evinin qapısını açır, yanında kiçik oğlan var.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: 'Hello! Welcome!', from: 'other' }, { en: '2', az: "Thank you! Who's this?", from: 'B' }, { en: '3', az: "This is my son. He's ten.", from: 'G' }, { en: '4', az: 'Hi! Nice to meet you!', from: 'F' }],
+      rows: [{ en: '1', az: 'Hello! Welcome!', from: 'F' }, { en: '2', az: "Thank you! Who's this?", from: 'me' }, { en: '3', az: "This is my son. He's ten.", from: 'F' }, { en: '4', az: 'Hi! Nice to meet you!', from: 'me' }],
       extra: [],
       variants: [other('Söhbətin sırası düz deyil.', ex("Hello! Welcome! → Thank you! Who's this? → This is my son. He's ten. → Hi! Nice to meet you!", 'Əvvəl qarşılama, sonra kim olduğunu soruşur, təqdim gəlir, sonda salam.', "Who's this? — sual; This is my son. — cavab.", 'Hello! Welcome!'))],
     },

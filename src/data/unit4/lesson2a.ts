@@ -240,13 +240,13 @@ export const lesson2a_2: DesignLesson = {
     {
       type: 'match', mode: 'order', id: 'u4d2a_c13', number: 14, title: 'Söhbəti sırala', why: 'Sual, cavab, ikinci sual və ikinci cavab düz sıradadır.', hint: 'Hər sualın cavabı onun dərhal ardınca gəlir.',
       prompt: 'Albomun səhifəsi.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: "Hi! Who's this?", from: 'other' }, { en: '2', az: 'This is my mother.', from: 'G' }, { en: '3', az: "And who's this?", from: 'B' }, { en: '4', az: 'This is my sister.', from: 'F' }],
+      rows: [{ en: '1', az: "Hi! Who's this?", from: 'other' }, { en: '2', az: 'This is my mother.', from: 'G' }, { en: '3', az: "And who's this?", from: 'other' }, { en: '4', az: 'This is my sister.', from: 'G' }],
       extra: [],
       variants: [other('Söhbətin sırası düz deyil.', ex("Hi! Who's this? → This is my mother. → And who's this? → This is my sister.", 'Sual, cavab, sonra ikinci sual və cavab.', "Who's this? — sual; This is my mother. — cavab.", "Hi! Who's this?"))],
       review: {
         title: 'Söhbəti sırala', why: 'Sual, cavab, ikinci sual və ikinci cavab düz sıradadır.', hint: 'Hər sualın cavabı onun dərhal ardınca gəlir.',
         prompt: 'Video zəng.\nBalonlara toxun, söhbəti sıraya düz.',
-        rows: [{ en: '1', az: "Who's this?", from: 'other' }, { en: '2', az: 'This is my brother.', from: 'B' }, { en: '3', az: "And who's this?", from: 'G' }, { en: '4', az: 'This is my father.', from: 'F' }],
+        rows: [{ en: '1', az: "Who's this?", from: 'other' }, { en: '2', az: 'This is my brother.', from: 'B' }, { en: '3', az: "And who's this?", from: 'other' }, { en: '4', az: 'This is my father.', from: 'B' }],
         extra: [],
         variants: [other('Söhbətin sırası düz deyil.', ex("Who's this? → This is my brother. → And who's this? → This is my father.", 'Sual, cavab, sonra ikinci sual və cavab.', "Who's this? — sual; This is my brother. — cavab.", "Who's this?"))],
       },

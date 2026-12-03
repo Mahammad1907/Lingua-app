@@ -14,6 +14,12 @@ for (const lesson of lessons) for (const card of [...(lesson.cards ?? []), ...(l
   // Every line in “Kim nə dedi?” has its own speaker (27 Nov 2026, user: the boy appeared twice in one task).
   // Not for “Söhbəti sırala” (mode 'order', 3 Dec 2026): that is a real two-person talk, the speakers take turns.
   const froms = (t.rows ?? []).map(r => r.from).filter(Boolean);
+  // “Söhbəti sırala” is a real talk (3 Dec 2026, user): turns alternate (nobody speaks twice in a row) and at most three
+  // people take part — four different avatars gave the order away.
+  if ((t.mode ?? card.mode) === 'order') {
+    if (froms.some((f, i) => i > 0 && f === froms[i - 1])) problems.push(`${lesson.id} · ${t.id}: söhbətdə eyni adam ard-arda danışır (${froms.join(', ')})`);
+    if (new Set(froms).size > 3) problems.push(`${lesson.id} · ${t.id}: söhbətdə ${new Set(froms).size} danışan var — 2 (ən çox 3) olmalıdır (${froms.join(', ')})`);
+  }
   if ((t.mode ?? card.mode) !== 'order' && new Set(froms).size !== froms.length) problems.push(`${lesson.id} · ${t.id}: eyni personaj iki sətirdə danışır (${froms.join(', ')})`);
   if (typeof t.prompt !== 'string') continue;
   const line = t.prompt.split('\n').find(l => /“[^”]+”/.test(l) && /(deyir|yazır|soruşur|edir)\s*:/.test(l));

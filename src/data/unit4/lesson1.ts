@@ -274,13 +274,13 @@ export const lesson1_2: DesignLesson = {
     {
       type: 'match', mode: 'order', id: 'u4d1_c14', number: 14, title: 'Söhbəti sırala', why: 'Qarşılama, təqdim, ad sualı və cavab düz sıradadır.', hint: 'Əvvəl qapıda salamlaşırlar; ad sualından sonra cavab gəlir.',
       prompt: '{G:gen} qapısı. {B} dostu ilə gəlir.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: 'Hello! Welcome!', from: 'G' }, { en: '2', az: 'Thank you! This is my friend.', from: 'B' }, { en: '3', az: "Hi! What's your name?", from: 'F' }, { en: '4', az: "I'm Tom. Nice to meet you!", from: 'other' }],
+      rows: [{ en: '1', az: 'Hello! Welcome!', from: 'G' }, { en: '2', az: 'Thank you! This is my friend.', from: 'B' }, { en: '3', az: "Hi! What's your name?", from: 'G' }, { en: '4', az: "I'm Tom. Nice to meet you!", from: 'other' }],
       extra: [],
       variants: [other('Söhbətin sırası düz deyil.', ex("Hello! Welcome! → Thank you! This is my friend. → Hi! What's your name? → I'm Tom. Nice to meet you!", 'Əvvəl qarşılama, sonra təqdim, sonra ad sualı və cavab.', "Hello! Welcome! — qarşılama; What's your name? — ad.", 'Hello! Welcome!'))],
       review: {
         title: 'Söhbəti sırala', why: 'Qarşılama, təqdim, ad sualı və cavab düz sıradadır.', hint: 'Əvvəl qapıda salamlaşırlar; ad sualından sonra cavab gəlir.',
         prompt: 'Ofisin girişi. {G} dostu ilə gəlir.\nBalonlara toxun, söhbəti sıraya düz.',
-        rows: [{ en: '1', az: 'Hi! Welcome!', from: 'B' }, { en: '2', az: 'Thanks! This is my friend.', from: 'G' }, { en: '3', az: "Hello! What's your name?", from: 'F' }, { en: '4', az: "I'm Anna. Nice to meet you!", from: 'other' }],
+        rows: [{ en: '1', az: 'Hi! Welcome!', from: 'B' }, { en: '2', az: 'Thanks! This is my friend.', from: 'G' }, { en: '3', az: "Hello! What's your name?", from: 'B' }, { en: '4', az: "I'm Anna. Nice to meet you!", from: 'other' }],
         extra: [],
         variants: [other('Söhbətin sırası düz deyil.', ex("Hi! Welcome! → Thanks! This is my friend. → Hello! What's your name? → I'm Anna. Nice to meet you!", 'Əvvəl qarşılama, sonra təqdim, sonra ad sualı və cavab.', "Hi! Welcome! — qarşılama; What's your name? — ad.", 'Hi! Welcome!'))],
       },

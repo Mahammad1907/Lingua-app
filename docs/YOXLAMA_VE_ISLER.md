@@ -26,6 +26,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] **“Hello Kenan” / “Bye Emily”** yazanda düz sayılır.
 - [ ] **Bölmə 4 D5, D6, D8, imtahan:** səhv cavabda “Düzgün cavab” tapşırığın özünə uyğundur (bacın yoxdursa “I don't have a sister.”, ata üçün “How old is he?”).
 
+- [ ] **Söhbəti sırala / tamamla (Dalğa 1B):** iki nəfər növbə ilə; sənin sətirlərin sağda “Sən” ilə, avatarsız; altdakı balonlarda avatar yoxdur; sığır (yığcam rejimdə də).
+
 ### Əvvəlki, hələ yoxlanmamış
 - [ ] **Dialoq kartları:** sətrə toxunanda tərcümə açılır; başlıq yoxdur; mətn 16 pt.
 - [ ] **“Kim nə dedi?”:** cümlələr bir ağ kartda, aralarında nazik xətt.
@@ -45,14 +47,14 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] **Bölmə 5+**: yeni dərslər; hər dərsə 3–4 təkrar tapşırığı (qayda 11); yeni sözlər tapşırığın içində işarələnir, kart yalnız əsas ifadələrə (qayda 14).
 - [ ] Hazırkı ana xəritə (IslandHome) üçün yeni yoxlama skripti (köhnə `check-home-render` köhnəlib).
 
+- [ ] **Audit Dalğa 2 və 3** (təsdiqlənmiş bəndlər), sonra qalan ~100 orta bənd. Qeyd: `u3d8_c14` izahında “Do you speak English?”, söhbətdə “Azerbaijani” (köhnə səhv).
+
 ## 3. Sənin qərarını gözləyənlər
 
 - [ ] Faizlər imtahan, Analiz və lüğət testi ekranlarına qayıtsın?
 - [ ] “Radio BilTalk” maketi — təsdiq.
 - [ ] Maskotun ağız şəkilləri — Gemini üçün prompt yazım?
 - [ ] B1 D8 “İki mesaj yaz” hələ sığmasa: söhbət ekranında şəkil qalsın, yoxsa §5.3 qaydası (söhbətdə şəkil yoxdur) tətbiq olunsun?
-
-- [ ] **Audit Dalğa 1B:** “Söhbəti sırala” 2 nəfərlik + “Sən” etiketi — maket və dialoq cədvəli təsdiqi.
 
 ## 4. Nəzərdə tutulanlar (icazə / hesab lazımdır)
 

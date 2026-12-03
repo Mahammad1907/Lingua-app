@@ -303,7 +303,7 @@ export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, mark
         const slotStyle = value ? s.mSlotFilled : on ? s.mSlotActive : s.mSlotWaiting;
         return <View key={r.en} style={[{ gap: dense ? 4 : 8, paddingVertical: dense ? 3 : 8 }, ri > 0 && { borderTopWidth: 1, borderTopColor: '#F1F5F9' }]}>
           <View style={[s.mTop, dense && { gap: 8 }]}>
-            {r.avatar ? <View style={[s.mAvatar, dense && { width: av, height: av, borderRadius: av / 2 }]}><Image source={r.avatar} style={{ width: av, height: av }} contentFit="cover" /></View> : <Avatar who={r.from ?? 'other'} size={av} />}
+            {r.avatar ? <View style={[s.mAvatar, dense && { width: av, height: av, borderRadius: av / 2 }]}><Image source={r.avatar} style={{ width: av, height: av }} contentFit="cover" /></View> : <Avatar who={r.from && r.from !== 'me' ? r.from : 'other'} size={av} />}
             <Text style={s.mEn} numberOfLines={2}>{nameSlot(r.en)}</Text>
             {onSay ? <SoundButton soft size={dense ? 28 : 36} label={`Dinlə: ${r.en}`} onPress={() => onSay(r.en)} /> : null}
           </View>
@@ -346,23 +346,37 @@ function trayOrder(items: string[]): string[] {
 
 /** “Söhbəti sırala”: numbered places for each turn (girl left, boy right); tap a bubble below to put it in the next empty place,
  *  tap a placed bubble to send it back. Bubbles speak when tapped. */
+/** “Söhbəti sırala / tamamla” (3 Dec 2026, user): a real two-person talk. The learner's own turns (“Sən”) stand on the
+ *  right; in a talk between two others the first speaker is on the left and the second on the right. */
+function turnOnRight(task: MatchTask, from: MatchTask['rows'][number]['from']) {
+  if (task.rows.some(r => r.from === 'me')) return from === 'me';
+  const first = task.rows[0]?.from;
+  return Boolean(from && from !== first);
+}
+
+/** The learner's own turn: a small “Sən” label in place of an avatar (3 Dec 2026, user; size of the turn number). */
+function MeTag({ dense }: { dense?: boolean }) {
+  return <View accessibilityLabel="Sən" style={[s.meTag, dense && { height: 20, minWidth: 32, paddingHorizontal: 6 }]}>
+    <Text style={[s.meTagText, dense && { fontSize: 11 }]}>Sən</Text>
+  </View>;
+}
+
 function OrderBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disabled, dense }: {
   task: MatchTask; pairs: Record<string, string>; active: string; onActive: (en: string) => void; onPlace: (az: string) => void; onSay?: (t: string) => void;
   marks?: Record<string, 'correct' | 'wrong'>; disabled?: boolean; dense?: boolean;
 }) {
   const used = new Set(Object.values(pairs));
   const tray = trayOrder([...task.rows.map(r => r.az), ...task.extra]);
-  const speaker = new Map(task.rows.map(r => [r.az, r.from]));
   // Compact (2 Dec 2026, screen check: 17–98 pt too tall): an empty place is lower than a filled one, smaller avatars and gaps; text stays.
   // 3 Dec 2026: empty places 22 pt (a thin dashed line with its number), number 20, avatars 24, chips 30 — each line is shown twice
   // (empty place + chip), so the empty places were the waste.
   return <View style={{ gap: dense ? 4 : 10 }}>
     {task.rows.map(r => {
-      const value = pairs[r.en], mark = marks?.[r.en], right = r.from === 'B';
+      const value = pairs[r.en], mark = marks?.[r.en], right = turnOnRight(task, r.from);
       const color = mark === 'correct' ? d.greenText : mark === 'wrong' ? d.redText : undefined;
       return <View key={r.en} style={[s.turn, right && { flexDirection: 'row-reverse' }]}>
         <View style={[s.turnNo, dense && { width: 20, height: 20, borderRadius: 10 }]}><Text style={[s.turnNoText, dense && { fontSize: 11 }]}>{r.en}</Text></View>
-        {r.from ? <Avatar who={r.from} size={dense ? 24 : 34} /> : null}
+        {r.from === 'me' ? <MeTag dense={dense} /> : r.from ? <Avatar who={r.from} size={dense ? 24 : 34} /> : null}
         <Pressable accessibilityRole="button" disabled={disabled || !value} onPress={() => onActive(r.en)}
           accessibilityLabel={value ? `${r.en}: ${value}. Geri qaytarmaq üçün toxun` : `${r.en}: boş yer`}
           style={[s.turnSlot, dense && { minHeight: value ? 34 : 22, paddingVertical: value ? 3 : 0 }, value ? s.turnFilled : s.slotEmpty, active === r.en && !value && s.slotActive, color && { borderColor: color, backgroundColor: mark === 'correct' ? d.greenSoft : d.redSoft }]}>
@@ -373,7 +387,6 @@ function OrderBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disa
     <View style={[s.orderTray, dense && { gap: 4, padding: 6 }]}>
       {tray.filter(t => !used.has(t)).map(t => <Pressable key={t} accessibilityRole="button" accessibilityHint="Dinlə və növbəti boş yerə qoy" disabled={disabled}
         onPress={() => { onSay?.(t); onPlace(t); }} style={({ pressed }) => [s.orderChip, dense && { minHeight: 30, gap: 8 }, pressed && { transform: [{ scale: .97 }] }]}>
-        {speaker.get(t) ? <Avatar who={speaker.get(t)!} size={dense ? 22 : 26} /> : null}
         <Text style={[s.turnText, { flex: 1 }, dense && { lineHeight: 20 }]}>{nameSlot(t)}</Text>
         <View style={[s.chipPlay, dense && { width: 22, height: 22, borderRadius: 11 }]}><SoundIcon size={dense ? 11 : 13} /></View>
       </Pressable>)}
@@ -395,11 +408,11 @@ function GapBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disabl
   // Bigger bubbles and chips (user, 25 Nov 2026: “the screen is empty, the cards are small”); the fit still shrinks long talks.
   return <View style={{ gap: dense ? 8 : 14 }}>
     {task.rows.map(r => {
-      const value = pairs[r.en], mark = marks?.[r.en], right = r.from === 'B', on = target === r.en && !disabled && !value;
+      const value = pairs[r.en], mark = marks?.[r.en], right = turnOnRight(task, r.from), on = target === r.en && !disabled && !value;
       const color = mark === 'correct' ? d.greenText : mark === 'wrong' ? d.redText : d.purple;
       const [before, after] = (r.line ?? '___').split('___');
       return <View key={r.en} style={[s.turn, right && { flexDirection: 'row-reverse' }]}>
-        {r.from ? <Avatar who={r.from} size={42} /> : null}
+        {r.from === 'me' ? <MeTag /> : r.from ? <Avatar who={r.from} size={42} /> : null}
         <View style={[s.gapBubble, right && { borderBottomRightRadius: 6, borderBottomLeftRadius: 18 }]}>
           <Text style={[s.turnText, s.gapLine]}>{nameSlot(before)}
             <Text accessibilityRole="button" onPress={disabled ? undefined : () => { tapHaptic(); onActive(r.en); }}
@@ -1038,6 +1051,8 @@ const s = StyleSheet.create({
   turn: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   turnNo: { width: 26, height: 26, borderRadius: 13, backgroundColor: d.purple, alignItems: 'center', justifyContent: 'center' },
   turnNoText: { color: '#fff', fontSize: 13, ...font.extrabold },
+  meTag: { height: 26, minWidth: 40, paddingHorizontal: 8, borderRadius: 13, backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center' },
+  meTagText: { color: d.purple, fontSize: 13, ...font.extrabold },
   turnSlot: { flex: 1, minHeight: 46, borderRadius: 16, justifyContent: 'center', paddingHorizontal: 14, paddingVertical: 8 },
   turnFilled: { backgroundColor: '#fff', borderWidth: 1, borderColor: d.border },
   turnText: { color: d.ink, fontSize: 16, lineHeight: 22, ...font.extrabold },
