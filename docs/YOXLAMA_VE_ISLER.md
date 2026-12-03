@@ -51,6 +51,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 2. Açıq işlər (Claude edəcək)
 
+- [ ] **“Səhnədə tap” (B1 D8, “Goodbye!”):** (a) nömrə dairələri personajların üzünü örtməsin (başın üstünə və ya ayaqların altına); (b) şəkil böyüsün, boşluqlar tarazlansın; (c) oğlanın yeni şəkli (Gemini, prompt yazılacaq): qapıdan çıxır, bədəni bayıra, başını geri çevirib əl edir — indiki şəkildə gələn kimi görünür.
 - [ ] Qalan 17 sığmayan ekran (planı istifadəçiyə verildi: Söhbəti sırala — təkrar təlimat sətri və ▶ dairəsi yığcamda gizlənsin; tək ekranlarda aralıqlar). “başla” gözləyir.
 - [ ] **Açıq cavablı tapşırıqlar (~50)** — yeni ekran növü: əvvəl maket.
 - [ ] **Radio epizodları** — hər bölmə üçün (maket təsdiqindən sonra).
