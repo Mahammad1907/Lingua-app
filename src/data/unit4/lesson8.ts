@@ -144,13 +144,13 @@ export const lesson8: DesignLesson = {
       prompt: 'Zəngin çatında {f} sənin ailən haqqında soruşur.\nÖz cavabını yaz (bəli də olar, xeyr də).', placeholder: 'Cavabını yaz',
       chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'Do you have a son?' }] },
       rule: own(haveReply('son'), 'Yes, I do.', "No, I don't."),
-      variants: [...HAVE_MISTAKES, ...ASK_MISTAKES, haveOther('Do you have a son?')],
+      variants: [...HAVE_MISTAKES("Yes, I do. / No, I don't."), ...ASK_MISTAKES, haveOther('Do you have a son?')],
       review: {
         title: 'Cavab yaz', why: 'Qızının olub-olmadığını yazdın.', hint: 'Bu dəfə qızın haqqında — Dərs 5-dəki qısa cavabları xatırla.',
         prompt: '{F} çatda yenə ailən haqqında soruşur.\nÖz cavabını yaz (bəli də olar, xeyr də).', placeholder: 'Cavabını yaz',
         chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'Do you have a daughter?' }] },
         rule: own(haveReply('daughter'), 'Yes, I do.', "No, I don't."),
-        variants: [...HAVE_MISTAKES, ...ASK_MISTAKES, haveOther('Do you have a daughter?')],
+        variants: [...HAVE_MISTAKES("Yes, I do. / No, I don't."), ...ASK_MISTAKES, haveOther('Do you have a daughter?')],
       },
     },
     {

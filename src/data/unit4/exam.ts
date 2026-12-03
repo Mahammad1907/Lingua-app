@@ -88,7 +88,7 @@ export const exam: DesignLesson = {
       chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'Do you have a sister?' }] },
       rule: own(haveReply('sister'), 'Yes, I do.', "No, I don't.", 'Yes, I do. I have a sister.'),
       variants: [
-        ...HAVE_MISTAKES, ...ASK_MISTAKES,
+        ...HAVE_MISTAKES("Yes, I do. / No, I don't."), ...ASK_MISTAKES,
         other("Yes, I do. / No, I don't.", ex("Yes, I do. / No, I don't.", 'Sual Do ilə başlayıb — cavabda da do gəlir.', "Yes, I do. — var; No, I don't. — yoxdur.", 'Do you have a sister? — Yes, I do.')),
       ],
     },
@@ -127,7 +127,7 @@ export const exam: DesignLesson = {
       prompt: 'Video zəngdə {f} atasının şəklini göstərir.\nAtasının neçə yaşında olduğunu soruş.', reply: "He's sixty.",
       rule: said(String.raw`^how\s+old\s+is\s+(?:he|your\s+father)\s*\??$`, 'How old is he?', 'How old is your father?'),
       variants: [
-        ...ASK_AGE_MISTAKES,
+        ...ASK_AGE_MISTAKES('How old is he?'),
         { match: { pattern: String.raw`^how\s+old\s+is\s+she\b` }, short: 'Kişi haqqında “he” deyilir.',
           explain: ex('How old is he?', 'Azərbaycancada ikisi də “o”dur, ingiliscə kişi üçün “he” gəlir.', 'How old is he? — kişi; How old is she? — qadın.', 'How old is your father?') },
         other('How old is he?', ex('How old is he?', 'Yaşı soruşanda əvvəl How old, sonra is və kim.', 'How old is he? — o; How old are you? — sən.', 'How old is your father?')),

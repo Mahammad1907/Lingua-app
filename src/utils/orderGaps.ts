@@ -31,5 +31,8 @@ export function gapVersion(task: MatchTask): MatchTask | null {
   const base = task.variants.find(v => 'other' in v.match)?.explain;
   const variants: MatchTask['variants'] = [{ match: { other: true }, short: 'Bəzi boşluqlara başqa söz lazımdır.',
     explain: { answers: full, reason: 'Hər boşluğa cümlənin mənasına uyğun söz düşür.', rule: base?.rule ?? '', example: base?.example ?? task.rows[0].az } }];
-  return { ...task, gaps: true, title: 'Söhbəti tamamla', rows, extra, variants };
+  // The order instruction (“Balonlara toxun, söhbəti sıraya düz.”) does not fit here (3 Dec 2026): the lines already
+  // stand in order, the learner fills the gaps. The situation line above it stays.
+  const prompt = task.prompt.split('\n').map(l => /Balonlara toxun|sıraya düz/.test(l) ? 'Boşluğa toxun, aşağıdan uyğun sözü seç.' : l).join('\n');
+  return { ...task, gaps: true, title: 'Söhbəti tamamla', prompt, rows, extra, variants };
 }

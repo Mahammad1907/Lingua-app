@@ -20,6 +20,12 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] **Hərf-hərf səslər** (Bölmə 2 təkrarı): ANNA, SATTAR, ALIYEV aydın, hərf-hərf oxunur?
 - [ ] **“I live here.” / “I live in Baku.”** (Bölmə 3): live “yaşamaq” kimi oxunur?
 
+### Audit Dalğa 1A (3 Dek, axşam)
+- [ ] **Söhbəti tamamla:** təlimat “Boşluğa toxun, aşağıdan uyğun sözü seç.” (köhnə “Balonlara toxun…” yox).
+- [ ] **B1 D3 “Adını soruş”, B1 D6 “Nəzakətlə soruş”:** cavab səsi tam oxunur (“I'm Nora. Nice to meet you!”, “My name is Ali.”).
+- [ ] **“Hello Kenan” / “Bye Emily”** yazanda düz sayılır.
+- [ ] **Bölmə 4 D5, D6, D8, imtahan:** səhv cavabda “Düzgün cavab” tapşırığın özünə uyğundur (bacın yoxdursa “I don't have a sister.”, ata üçün “How old is he?”).
+
 ### Əvvəlki, hələ yoxlanmamış
 - [ ] **Dialoq kartları:** sətrə toxunanda tərcümə açılır; başlıq yoxdur; mətn 16 pt.
 - [ ] **“Kim nə dedi?”:** cümlələr bir ağ kartda, aralarında nazik xətt.
@@ -45,6 +51,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] “Radio BilTalk” maketi — təsdiq.
 - [ ] Maskotun ağız şəkilləri — Gemini üçün prompt yazım?
 - [ ] B1 D8 “İki mesaj yaz” hələ sığmasa: söhbət ekranında şəkil qalsın, yoxsa §5.3 qaydası (söhbətdə şəkil yoxdur) tətbiq olunsun?
+
+- [ ] **Audit Dalğa 1B:** “Söhbəti sırala” 2 nəfərlik + “Sən” etiketi — maket və dialoq cədvəli təsdiqi.
 
 ## 4. Nəzərdə tutulanlar (icazə / hesab lazımdır)
 

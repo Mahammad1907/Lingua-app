@@ -30,18 +30,19 @@ export const haveReply = (member: string) => {
 /** The question “Do you have a son?” (optionally after “And”). “Have you a son?” is not accepted. */
 export const askHave = (member: string) => String.raw`^(?:and\s*,?\s*)?do\s+you\s+have\s+a\s+${member}\s*\??$`;
 
-/** Dərs 5: statements with “have” (used from the “I don't have” card on). */
-export const HAVE_MISTAKES: Variant[] = [
+/** Dərs 5: statements with “have” (used from the “I don't have” card on). `answer` is the task's own right answer, shown
+ *  as “Düzgün cavab” (3 Dec 2026: a fixed “I have a sister.” was shown in “no sister” and question tasks). */
+export const HAVE_MISTAKES = (answer: string): Variant[] => [
   { match: { pattern: String.raw`\b(?:i'?m|i\s+am)\s+(?:not\s+)?have\b` }, short: 'have-dən əvvəl am lazım deyil.',
-    explain: ex('I have a sister.', '“var” üçün ayrıca am lazım deyil: I have kifayətdir.', 'I have a sister. — düzdür; I am have a sister. — olmur.', 'I have a brother and a sister.') },
+    explain: ex(answer, '“var” üçün ayrıca am lazım deyil: I have kifayətdir.', 'I have a sister. — düzdür; I am have a sister. — olmur.', 'I have a brother and a sister.') },
   { match: { pattern: String.raw`^i\s+has\b|\bi\s+(?:don'?t|do\s+not)\s+has\b` }, short: 'I ilə have gəlir.',
-    explain: ex('I have a sister.', 'Bu dərsdə I ilə yalnız have öyrəndik.', 'I have a sister. — düzdür; I have — mənim var.', 'I have a son.') },
+    explain: ex(answer, 'Bu dərsdə I ilə yalnız have öyrəndik.', 'I have a sister. — düzdür; I have — mənim var.', 'I have a son.') },
   { match: { pattern: String.raw`\bhave\s+not\b|\bhaven'?t\b|^i\s+not\s+have\b` }, short: "Yoxdursa, don't have deyilir.",
-    explain: ex("I don't have a sister.", "“yoxdur” üçün have-dən əvvəl don't gəlir.", "I don't have a sister. — düzdür; I have not a sister. — olmur.", "I don't have a brother.") },
+    explain: ex(answer, "“yoxdur” üçün have-dən əvvəl don't gəlir.", "I don't have a sister. — düzdür; I have not a sister. — olmur.", "I don't have a brother.") },
   { match: { pattern: String.raw`\bhave\s+(?:brother|sister|son|daughter|friend|husband|wife)\b` }, short: 'Qardaş, bacı sözündən əvvəl a gəlir.',
-    explain: ex('I have a brother.', 'Bir qardaş, bir bacı — qabağında a gəlir.', 'I have a brother. — düzdür; I have brother. — olmur.', 'I have a brother and a sister.') },
+    explain: ex(answer, 'Bir qardaş, bir bacı — qabağında a gəlir.', 'I have a brother. — düzdür; I have brother. — olmur.', 'I have a brother and a sister.') },
   { match: { pattern: String.raw`^there\s+is\b` }, short: '“var” sözünü burada ayrıca tərcümə etmirik.',
-    explain: ex('I have a brother.', 'Ailədə kimin olduğunu I have ilə deyirik.', 'I have a brother. — mənim qardaşım var.', 'I have a sister.') },
+    explain: ex(answer, 'Ailədə kimin olduğunu I have ilə deyirik.', 'I have a brother. — mənim qardaşım var.', 'I have a sister.') },
 ];
 /** Dərs 5: the question and its short answer (used from the “Do you have a brother?” card on). */
 export const ASK_MISTAKES: Variant[] = [
@@ -76,21 +77,26 @@ export const whoAge = (p: 'he' | 'she', member: string) => {
   return String.raw`^(?:(?:${pron(p)}|this\s+is)\s+)?my\s+${member}\s*[.,!]?\s*(?:${name}\s+name\s+is\s+\p{L}+\s*[.,!]?\s*)?${pron(p)}\s+${AGE_NUMBER}${OLD}${END}$`;
 };
 
-/** Dərs 6: answers with an age. */
-export const AGE_OF_MISTAKES: Variant[] = [
+/** Dərs 6: answers with an age. `answer` is the task's own right answer (3 Dec 2026: a fixed “He's thirty.” was shown
+ *  for a sixteen-year-old sister); the he/she of the third note follows it. */
+export const AGE_OF_MISTAKES = (answer: string): Variant[] => {
+  const p = /\bhe's\b/i.test(answer) && !/\bshe's\b/i.test(answer) ? "He's" : "She's";
+  return [
   { match: { pattern: String.raw`\b(?:has|have)\b` }, short: 'Yaş “var” ilə deyilmir.',
-    explain: ex("He's thirty.", '“30 yaşı var” sözbəsöz tərcümə olunmur. Yaşı He\'s, She\'s ilə deyirik.', "He's thirty. — kişi; She's thirty. — qadın.", "How old is she? — She's twenty.") },
+    explain: ex(answer, '“30 yaşı var” sözbəsöz tərcümə olunmur. Yaşı He\'s, She\'s ilə deyirik.', "He's thirty. — kişi; She's thirty. — qadın.", "How old is she? — She's twenty.") },
   { match: { pattern: String.raw`\byears?\b(?!\s+old)` }, short: 'Yaşı demək kifayətdir.',
-    explain: ex("He's thirty.", 'Ya yalnız yaşı de, ya da years old birlikdə.', "He's thirty. — düzdür; He's thirty years. — olmur.", "How old is she? — She's twenty-five.") },
+    explain: ex(answer, 'Ya yalnız yaşı de, ya da years old birlikdə.', `${p} thirty. — düzdür; ${p} thirty years. — olmur.`, "How old is she? — She's twenty-five.") },
   { match: { pattern: String.raw`^(?:yes\s*[.,!]?\s*(?:(?:it|he|she)\s+is\s*[.,!]?\s*)?)?(?:he|she)\s+(?!is\b)(?:\d|${TENS}|${TEENS}|${UNITS})` }, short: 'he, she-dən sonra is lazımdır.',
-    explain: ex("She's twenty.", 'Azərbaycancada “-dır” şəkilçidir. İngiliscə is ayrıca gəlir: She\'s.', "She's twenty. — düzdür; She twenty. — olmur.", "How old is he? — He's thirty.") },
+    explain: ex(answer, `Azərbaycancada “-dır” şəkilçidir. İngiliscə is ayrıca gəlir: ${p}.`, `${p} twenty. — düzdür; ${p.slice(0, -2)} twenty. — olmur.`, "How old is he? — He's thirty.") },
 ];
-/** Dərs 6: the question “How old is he/she?”. */
-export const ASK_AGE_MISTAKES: Variant[] = [
+};
+/** Dərs 6: the question “How old is he/she?”. `answer` is the task's own right question (3 Dec 2026: a fixed
+ *  “How old is she?” was shown for a question about a father). */
+export const ASK_AGE_MISTAKES = (answer: string): Variant[] => [
   { match: { pattern: String.raw`^how\s+old\s+(?:he|she|your\s+\p{L}+)\s+is\b` }, short: 'Sualda is qabağa keçir.',
-    explain: ex('How old is she?', 'Sualda is he, she sözündən əvvəl gəlir.', "How old is she? — sual; She's twenty. — cavab.", 'How old is your brother?') },
+    explain: ex(answer, 'Sualda is he, she sözündən əvvəl gəlir.', "How old is she? — sual; She's twenty. — cavab.", 'How old is your brother?') },
   { match: { pattern: String.raw`^how\s+old\s+are\s+(?:he|she|your\s+(?:mother|father|brother|sister|son|daughter|grandmother|grandfather|friend|husband|wife))\b` }, short: 'Bir nəfər haqqında is gəlir.',
-    explain: ex('How old is she?', 'are you ilə gəlir; he, she və bir nəfər ilə is.', 'How old are you? — sən; How old is she? — o.', 'How old is your father?') },
+    explain: ex(answer, 'are you ilə gəlir; he, she və bir nəfər ilə is.', 'How old are you? — sən; How old is she? — o.', 'How old is your father?') },
   { match: { pattern: String.raw`\byears\b` }, short: 'Sualda years lazım deyil.',
-    explain: ex('How old is he?', 'Yaş sualı How old ilə qurulur, başqa söz lazım deyil.', 'How old is he? — düzdür; How old are you? — sən.', 'How old is your son?') },
+    explain: ex(answer, 'Yaş sualı How old ilə qurulur, başqa söz lazım deyil.', 'How old is he? — düzdür; How old are you? — sən.', 'How old is your son?') },
 ];

@@ -1,4 +1,5 @@
 import { MASCOT_NAME } from './mascot';
+import { CHARACTERS } from '../config/characters';
 import type { PacketGoal, PacketRule } from '../data/b1PacketTypes';
 import { isSafeEnglishTypo, normalizeApostrophes } from './spelling';
 import { typoConfusables } from '../data/typoConfusables';
@@ -18,6 +19,12 @@ export function normalizePacketAnswer(text: string): string {
     .replace(/\byou're\b/g, 'you are').replace(/\bdon't\b/g, 'do not').replace(/\bthat's\b/g, 'that is').replace(/\bit's\b/g, 'it is')
     .replace(/[.!?,;:“”"]/g, ' ').replace(/\s+/g, ' ').trim();
 }
+// “Hello Kenan!”, “Bye Emily!” (3 Dec 2026): the recurring characters' names (final, English, or the temporary ones) may
+// follow a greeting. Read from config/characters.ts, so a new name works without touching this file; “Kənan” = “Kenan”.
+const asciiName = (name: string) => name.toLowerCase().replace(/ə/g, 'e').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ğ/g, 'g').trim();
+const characterNames = () => new Set((['girl', 'boy', 'friend'] as const)
+  .flatMap(role => [CHARACTERS[role].az, CHARACTERS[role].en, CHARACTERS[role].temp ?? ''])
+  .map(asciiName).filter(Boolean));
 const patterns: Partial<Record<PacketGoal, RegExp>> = {
   greet: /\b(hello(?: there)?|hi(?: there)?|hey(?: there)?|hallo|hullo|good morning|good afternoon|good evening)\b/g,
   farewell: /\b(good ?bye|bye(?: bye)?|see you(?: later)?|take care|good night)\b/g,
@@ -81,7 +88,7 @@ function assessNormalizedAnswer(value: string, rule: PacketRule, voice = false):
     'busy working bored married excited single divorced sleepy angry nervous thirsty unemployed retired italian azerbaijani english spanish french tired happy sad hungry ready here there years old living live sick fine good well ok okay').split(' '));
   const plausibleName = introduction && introduction[1].split(' ').every(part => !nonNames.has(part));
   if (plausibleName && (!rule.roleName || normalizePacketAnswer(rule.roleName) === introduction[1])) { found.add('introduce'); rest = ''; }
-  if (rule.goals.length === 1 && ['greet','farewell','thanks'].includes(rule.goals[0]) && (/^(ali|leyla|murad|aysel|nora|leo|mila|tom)$/.test(rest) || rest === normalizePacketAnswer(MASCOT_NAME))) rest = '';
+  if (rule.goals.length === 1 && ['greet','farewell','thanks'].includes(rule.goals[0]) && (/^(ali|leyla|murad|aysel|nora|leo|mila|tom)$/.test(rest) || rest === normalizePacketAnswer(MASCOT_NAME) || characterNames().has(asciiName(rest)))) rest = '';
   const criteria = rule.goals.map((goal) => ({ goal: goalLabels[goal], passed: found.has(goal) }));
   const contradiction = found.has('greet') && found.has('farewell') || found.has('fine') && found.has('unwell');
   const all = criteria.every((c) => c.passed);
