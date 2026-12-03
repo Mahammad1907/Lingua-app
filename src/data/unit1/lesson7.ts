@@ -91,9 +91,9 @@ export const lesson7: DesignLesson = {
     {
       type: 'match', mode: 'order', id: 'd7_c09', number: 9, title: 'Söhbəti sırala', why: 'Əvvəl başa düşmədin, xahiş etdin, sonra cavab verdin.', hint: 'Düşün: başa düşməyəndə nə deyirsən və bundan sonra nə olur?',
       prompt: 'Oğlan çox sürətli danışır.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: 'Hellohowareyou!', from: 'B' }, { en: '2', az: 'Sorry? More slowly, please.', from: 'me' }, { en: '3', az: 'How are you?', from: 'B' }, { en: '4', az: "I'm fine, thanks.", from: 'me' }],
+      rows: [{ en: '1', az: 'Hellohowareyou! (çox sürətlə)', from: 'B' }, { en: '2', az: 'Sorry? More slowly, please.', from: 'me' }, { en: '3', az: 'How are you?', from: 'B' }, { en: '4', az: "I'm fine, thanks.", from: 'me' }],
       extra: [],
-      variants: [other('Söhbətin sırası düz deyil.', ex("Hellohowareyou! → Sorry? More slowly, please. → How are you? → I'm fine, thanks.", 'Sürətli danışdı, sən xahiş etdin, o yavaş təkrar etdi.', 'More slowly, please — çox sürətli idi; Say that again, please — eşitmədin.', "Hellohowareyou! → Sorry? More slowly, please. → How are you? → I'm fine, thanks."))],
+      variants: [other('Söhbətin sırası düz deyil.', ex("Hellohowareyou! (çox sürətlə) → Sorry? More slowly, please. → How are you? → I'm fine, thanks.", 'Sürətli danışdı, sən xahiş etdin, o yavaş təkrar etdi.', 'More slowly, please — çox sürətli idi; Say that again, please — eşitmədin.', "Hellohowareyou! (çox sürətlə) → Sorry? More slowly, please. → How are you? → I'm fine, thanks."))],
       review: {
         title: 'Söhbəti sırala', why: 'Xahiş, təkrar və cavab düz sıradadır.', hint: 'Düşün: eşitməyəndə nə deyirsən və bundan sonra nə olur?', prompt: 'Səs-küydə qızın sualını eşitmədin.\nBalonlara toxun, söhbəti sıraya düz.',
         rows: [{ en: '1', az: "Hi! What's your name?", from: 'G' }, { en: '2', az: 'Sorry? Say that again, please.', from: 'me' }, { en: '3', az: "What's your name?", from: 'G' }, { en: '4', az: 'My name is [ad]', from: 'me' }],

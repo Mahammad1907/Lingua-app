@@ -397,7 +397,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     const watchdog = setTimeout(failed, Math.max(8000, value.length * 200 / rate + 5000));
     // Slow listening: a lower rate alone is barely audible on iOS, so short pauses go between words and letters (15 Nov 2026).
     // Hyphens (letter spellings like M-A-double M-…) get a pause at any speed, so letters are not blurred together.
-    const spelled = value.replace(/\[[^\]]*\]/g, ' ').replace(/(\S)-(?=\S)/g, '$1, ');
+    // An Azerbaijani note in brackets (“Hellohowareyou! (çox sürətlə)”, 3 Dec 2026) is shown, never read in English.
+    const spelled = value.replace(/\s*\((?=[^)]*[əğıöüçşƏĞİÖÜÇŞ])[^)]*\)/g, '').replace(/\[[^\]]*\]/g, ' ').replace(/(\S)-(?=\S)/g, '$1, ');
     const text = rate < 0.5 ? spelled.replace(/\s+/g, ', ').replace(/,\s*,/g, ',') : spelled;
     // The lesson must be heard even with the iPhone's silent switch on (15 Nov 2026).
     void Speech.stop().then(() => setAudioModeAsync({ playsInSilentMode: true }).catch(() => {})).then(() => {
