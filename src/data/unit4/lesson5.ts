@@ -288,7 +288,7 @@ export const explains: { after: string; card: ExplainCard }[] = [
     lead: '“Mənim oğlum var” ingiliscə I have ilə deyilir.', focus: 'I have',
     sections: [
       { title: '“var” harada gəlir?', text: 'Biz “var” sözünü sonda deyirik. İngiliscə I have cümlənin əvvəlində gəlir.' },
-      { title: 'Necə qurulur?', build: { parts: ['I have', 'a son'], examples: [{ en: 'I have a son.', az: 'Mənim oğlum var.' }, { en: 'I have a daughter.', az: 'Mənim qızım var.' }] } },
+      { title: 'Necə qurulur?', build: { parts: ['I have', 'a son'], examples: [{ en: 'I have a son.', az: 'Mənim oğlum var.' }] } },
       { title: 'a nədir?', text: 'a bir nəfər deməkdir: a son — bir oğul. Ayrıca tərcümə olunmur. I ilə have arasına am gəlmir.' },
     ],
     attention: 'I have — iki söz. I am have demirik.',

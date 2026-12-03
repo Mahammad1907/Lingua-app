@@ -295,13 +295,13 @@ export const explains: { after: string; card: ExplainCard }[] = [
     after: 'u4d3_c06',
     card: {
       type: 'explain', id: 'u4d3_c06t', number: 0,
-      lead: 'Azərbaycancada bir söz var: “onun”. İngiliscə iki söz var: his və her.', focus: 'his və her',
+      lead: 'İngiliscə “onun” üçün iki söz var: his və her.', focus: 'his və her',
       sections: [
         { title: 'Kimin haqqında danışırsan?', pairs: [{ en: 'his', az: 'kişinin' }, { en: 'her', az: 'qadının' }] },
-        { title: 'He və she ilə necə bağlıdır?', text: 'Kişi haqqında he deyirsən, onun ailəsi üçün his. Qadın haqqında she deyirsən, onun ailəsi üçün her.' },
-        { title: 'Necə qurulur?', build: { parts: ['his / her', 'ailə sözü'], examples: [{ en: "He's my brother. This is his friend.", az: 'O, qardaşımdır. Bu, onun dostudur.' }, { en: "She's my friend. This is her mother.", az: 'O, rəfiqəmdir. Bu, onun anasıdır.' }] } },
+        { title: 'He və she ilə necə bağlıdır?', text: 'Kişi üçün he və his, qadın üçün she və her.' },
+        { title: 'Necə qurulur?', build: { parts: ['his / her', 'ailə sözü'], examples: [{ en: "He's my brother. This is his friend.", az: 'O, qardaşımdır. Bu, onun dostudur.' }] } },
       ],
-      attention: 'He’s “odur” deməkdir, his isə “onun”. Səsləri yaxındır, amma mənası başqadır.',
+      attention: 'He’s — “odur”, his — “onun”. Səsləri yaxındır.',
     },
   },
 ];
@@ -312,13 +312,12 @@ export const explains2: { after: string; card: ExplainCard }[] = [
     after: 'u4d3_c12',
     card: {
       type: 'explain', id: 'u4d3_c12t', number: 0,
-      lead: 'his yoxsa her? Kimin ailəsi olduğuna bax.', focus: 'Kimin ailəsi',
+      lead: 'his yoxsa her? Kimin ailəsidir, ona bax.', focus: 'Kimin ailəsi',
       sections: [
-        { title: 'Kimin əri, kimin həyat yoldaşı?', pairs: [{ en: 'her husband', az: 'qadının əri' }, { en: 'his wife', az: 'kişinin həyat yoldaşı' }] },
-        { title: 'Necə seçirsən?', text: 'Sonra gələn adama yox, sahibinə bax. Bacının əri kişidir, amma bacın qadındır: her husband.' },
-        { title: 'Nümunə', build: { parts: ['his / her', 'husband / wife'], examples: [{ en: 'This is my sister. This is her husband.', az: 'Bu, bacımdır. Bu, onun əridir.' }, { en: 'This is my brother. This is his wife.', az: 'Bu, qardaşımdır. Bu, onun həyat yoldaşıdır.' }] } },
+        { title: 'Kimin ailəsi?', pairs: [{ en: 'her husband', az: 'qadının əri' }, { en: 'his wife', az: 'kişinin həyat yoldaşı' }] },
+        { title: 'Necə seçirsən?', text: 'Sonrakı sözə yox, sahibinə bax: bacının əri — her husband.' },
+        { title: 'Nümunə', build: { parts: ['his / her', 'husband / wife'], examples: [{ en: 'This is my sister. This is her husband.', az: 'Bu, bacımdır. Bu, onun əridir.' }] } },
       ],
-      attention: 'Sahib kişidirsə his, qadındırsa her.',
     },
   },
 ];

@@ -354,26 +354,28 @@ function OrderBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disa
   const tray = trayOrder([...task.rows.map(r => r.az), ...task.extra]);
   const speaker = new Map(task.rows.map(r => [r.az, r.from]));
   // Compact (2 Dec 2026, screen check: 17–98 pt too tall): an empty place is lower than a filled one, smaller avatars and gaps; text stays.
+  // 3 Dec 2026: empty places 22 pt (a thin dashed line with its number), number 20, avatars 24, chips 30 — each line is shown twice
+  // (empty place + chip), so the empty places were the waste.
   return <View style={{ gap: dense ? 4 : 10 }}>
     {task.rows.map(r => {
       const value = pairs[r.en], mark = marks?.[r.en], right = r.from === 'B';
       const color = mark === 'correct' ? d.greenText : mark === 'wrong' ? d.redText : undefined;
       return <View key={r.en} style={[s.turn, right && { flexDirection: 'row-reverse' }]}>
-        <View style={s.turnNo}><Text style={s.turnNoText}>{r.en}</Text></View>
-        {r.from ? <Avatar who={r.from} size={dense ? 28 : 34} /> : null}
+        <View style={[s.turnNo, dense && { width: 20, height: 20, borderRadius: 10 }]}><Text style={[s.turnNoText, dense && { fontSize: 11 }]}>{r.en}</Text></View>
+        {r.from ? <Avatar who={r.from} size={dense ? 24 : 34} /> : null}
         <Pressable accessibilityRole="button" disabled={disabled || !value} onPress={() => onActive(r.en)}
           accessibilityLabel={value ? `${r.en}: ${value}. Geri qaytarmaq üçün toxun` : `${r.en}: boş yer`}
-          style={[s.turnSlot, dense && { minHeight: value ? 38 : 32, paddingVertical: 4 }, value ? s.turnFilled : s.slotEmpty, active === r.en && !value && s.slotActive, color && { borderColor: color, backgroundColor: mark === 'correct' ? d.greenSoft : d.redSoft }]}>
-          {value ? <Text style={[s.turnText, color && { color }]}>{nameSlot(value)}</Text> : null}
+          style={[s.turnSlot, dense && { minHeight: value ? 34 : 22, paddingVertical: value ? 3 : 0 }, value ? s.turnFilled : s.slotEmpty, active === r.en && !value && s.slotActive, color && { borderColor: color, backgroundColor: mark === 'correct' ? d.greenSoft : d.redSoft }]}>
+          {value ? <Text style={[s.turnText, dense && { lineHeight: 20 }, color && { color }]}>{nameSlot(value)}</Text> : null}
         </Pressable>
       </View>;
     })}
     <View style={[s.orderTray, dense && { gap: 4, padding: 6 }]}>
       {tray.filter(t => !used.has(t)).map(t => <Pressable key={t} accessibilityRole="button" accessibilityHint="Dinlə və növbəti boş yerə qoy" disabled={disabled}
-        onPress={() => { onSay?.(t); onPlace(t); }} style={({ pressed }) => [s.orderChip, dense && { minHeight: 34 }, pressed && { transform: [{ scale: .97 }] }]}>
+        onPress={() => { onSay?.(t); onPlace(t); }} style={({ pressed }) => [s.orderChip, dense && { minHeight: 30, gap: 8 }, pressed && { transform: [{ scale: .97 }] }]}>
         {speaker.get(t) ? <Avatar who={speaker.get(t)!} size={dense ? 22 : 26} /> : null}
-        <Text style={[s.turnText, { flex: 1 }]}>{nameSlot(t)}</Text>
-        <View style={s.chipPlay}><SoundIcon size={13} /></View>
+        <Text style={[s.turnText, { flex: 1 }, dense && { lineHeight: 20 }]}>{nameSlot(t)}</Text>
+        <View style={[s.chipPlay, dense && { width: 22, height: 22, borderRadius: 11 }]}><SoundIcon size={dense ? 11 : 13} /></View>
       </Pressable>)}
       {used.size === tray.length ? <Text style={[ds.small, { textAlign: 'center' }]}>Hamısı yerindədir. Yoxla.</Text> : null}
     </View>
@@ -587,10 +589,11 @@ export function TeacherView({ card, onPlay, playing = false }: { card: ExplainCa
   const tucked = Boolean(lastSec && (lastSec.text || lastSec.scale || lastSec.short || lastSec.build));
   // Compact (30 Nov 2026, screen check): tighter cards and gaps, smaller avatar and ▶ — text sizes stay.
   const dense = useContext(DenseFit);
-  return <View style={{ gap: dense ? 8 : 12 }}>
+  // 3 Dec 2026 (screen check, 12 cards 4–238 pt over): compact heading 24 pt, tighter form cards, cards and gaps.
+  return <View style={{ gap: dense ? 6 : 12 }}>
     <View style={{ gap: 2 }}>
       <KindChip kind="Müəllim izahı" icon="bulb" />
-      {heading ? <Text accessibilityRole="header" style={s.tvHeading}>{heading}</Text> : null}
+      {heading ? <Text accessibilityRole="header" style={[s.tvHeading, dense && { fontSize: 24, lineHeight: 29 }]}>{heading}</Text> : null}
     </View>
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
       <Avatar who="M" size={dense ? 40 : 52} talking={playing} />
@@ -605,11 +608,11 @@ export function TeacherView({ card, onPlay, playing = false }: { card: ExplainCa
           {p.tag ? <View style={[s.tvTag, k % 2 ? { backgroundColor: d.purpleSoft } : null]}><Text style={[s.tvTagText, k % 2 ? { color: d.purple } : null]} numberOfLines={1}>{p.tag.toLocaleUpperCase('az')}</Text></View> : <View />}
           <SoundButton size={dense ? 32 : 40} label={`Dinlə: ${p.en}`} onPress={lit} />
         </View>
-        <Text style={s.tvFormEn} numberOfLines={1} adjustsFontSizeToFit>{nameSlot(p.en)}</Text>
+        <Text style={[s.tvFormEn, dense && { fontSize: 24 }]} numberOfLines={1} adjustsFontSizeToFit>{nameSlot(p.en)}</Text>
         <Text style={s.tvFormAz}>{p.az}</Text>
         </>}
       </FormCard>)}</View> : null;
-      const inner = sec.text || sec.scale || sec.short || sec.build ? <View style={[s.tvCard, dense && { padding: 12, gap: 8 }]}>
+      const inner = sec.text || sec.scale || sec.short || sec.build ? <View style={[s.tvCard, dense && { padding: 10, gap: 6 }]}>
         {label}
         {sec.scale ? <View style={{ gap: 6 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={s.tvScaleEnd}>{sec.scale.left}</Text><Text style={s.tvScaleEnd}>{sec.scale.right}</Text></View>
@@ -640,7 +643,7 @@ export function TeacherView({ card, onPlay, playing = false }: { card: ExplainCa
             <View style={{ flex: 1 }}><Text style={ds.strong}>{nameSlot(e.en)}</Text><Text style={[ds.body, { color: d.lavenderText }]}>{e.az}</Text></View></View>)}
         </> : null}
       </View> : null;
-      return <View key={i} style={[{ gap: dense ? 6 : 8 }, inner ? { zIndex: 1 } : null]}>{pairs && label && !inner ? label : null}{pairs}{inner}</View>;
+      return <View key={i} style={[{ gap: dense ? 4 : 8 }, inner ? { zIndex: 1 } : null]}>{pairs && label && !inner ? label : null}{pairs}{inner}</View>;
     })}
     {card.attention ? <View style={[s.tvAttention, tucked && s.tvAttentionTucked, dense && { padding: 10 }, dense && tucked && { paddingTop: 34 + 10 }]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Icon name="bulb" size={18} color={d.purple} /><Text style={s.tvAttentionTitle}>Diqqət:</Text></View>

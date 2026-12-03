@@ -323,7 +323,7 @@ export const explains2: { after: string; card: ExplainCard }[] = [
     sections: [
       { title: 'Kim haqqında?', pairs: [{ en: 'How old is he?', az: 'kişi, oğlan' }, { en: 'How old is she?', az: 'qadın, qız' }] },
       { title: 'Sözlərin sırası', text: 'Biz “O neçə yaşındadır?” deyirik. İngiliscə sualda is he, she sözündən əvvəl gəlir.' },
-      { title: 'Cavab', build: { parts: ["She's", 'yaş'], examples: [{ en: "How old is she? — She's fourteen.", az: 'O neçə yaşındadır? — 14 yaşındadır.' }, { en: "How old is he? — He's thirty.", az: 'O neçə yaşındadır? — 30 yaşındadır.' }] } },
+      { title: 'Cavab', build: { parts: ["She's", 'yaş'], examples: [{ en: "How old is she? — She's fourteen.", az: 'O neçə yaşındadır? — 14 yaşındadır.' }] } },
     ],
     attention: '“yaşı var” sözbəsöz tərcümə olunmur. Rəqəmdən sonra tək years demirik.',
   } },

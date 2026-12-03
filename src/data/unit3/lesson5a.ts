@@ -120,13 +120,12 @@ export const lesson5a: DesignLesson = {
     {
       // “Müəllim izahı” (approved mockup, 20 Nov 2026): he's / she's in detail right after both word cards.
       type: 'explain', id: 'u3d5a_c09t', number: 10,
-      lead: "Gəl, She's from ifadəsinə yaxından baxaq.", focus: "She's from",
+      lead: "She's from ifadəsinə baxaq.", focus: "She's from",
       sections: [
         { title: 'Kim haqqında danışırsan?', pairs: [{ en: "He's", az: 'kişi' }, { en: "She's", az: 'qadın' }] },
-        { title: 'Niyə qısa yazılır?', short: { full: 'She is', drop: 'i', short: "She's", note: 'I am → I’m kimi: danışıqda belə deyilir, mənası eynidir. Apostrof (’) düşən hərfin yeridir.' } },
-        { title: 'Necə qurulur?', build: { parts: ["She's from", 'ölkə / şəhər'], examples: [{ en: "She's from France.", az: 'Fransadandır.' }, { en: "He's from Baku.", az: 'Bakıdandır.' }] } },
+        { title: 'Necə qurulur?', build: { parts: ["She's from", 'ölkə / şəhər'], examples: [{ en: "She's from France.", az: 'Fransadandır.' }] } },
       ],
-      attention: 'Biz “Fransa-dan” deyirik, “-dan” sonda gəlir. İngiliscədə from ölkədən əvvəl gəlir: from France.',
+      attention: 'She’s = She is (I’m kimi qısa). Biz “-dan” sonda deyirik, from isə ölkədən əvvəl gəlir: from France.',
     },
     {
       type: 'write', id: 'u3d5a_c10', number: 10, title: 'Mesaj yaz', why: 'Qadın haqqında — She’s from.', hint: 'Qadın haqqında yazırsan; “-dandır” hissəsi ayrıca sözdür.',
