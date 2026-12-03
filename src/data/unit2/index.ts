@@ -17,6 +17,8 @@ import { lesson7b, lesson7bPart2 } from './lesson7b';
 import { lesson8 } from './lesson8';
 import { exam } from './exam';
 import { lesson3Parts, lesson7Parts } from './regrouped';
+import { unit2Pools } from './pools';
+import { withPools } from '../poolBuild';
 
 export function ordered(lesson: DesignLesson, ids: string[]): DesignLesson {
   const byId = new Map(lesson.cards.map(c => [c.id.split('_').pop()!, c]));
@@ -51,5 +53,5 @@ export const unit2Lessons: DesignLesson[] = [
     ordered(lesson7bPart2, ['c01', 'c06', 'c15', 'c08', 'c10', 'c16', 'c09', 'c12', 'c11']),
   ]),
   ordered(lesson8, ['c01', 'c02', 'c03', 'c04', 'c05', 'c06', 'c07', 'c08', 'c09', 'c10', 'c11', 'c14', 'c12', 'c13']),
-];
+].map(withPools(unit2Pools));
 export const unit2Exam: DesignLesson[] = [exam];

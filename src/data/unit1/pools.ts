@@ -1,25 +1,9 @@
 // Bölmə 1 — repeat pool (docs/BIRTALK.md §2, rule 11; 3 Dec 2026). 3 extra tasks per lesson: same skill, another
 // situation, so a repeated lesson does not ask the same questions. They come in the daily review and the skill check,
 // never inside the lesson itself. Only words the lesson has taught (scripts/check-taught.cjs checks the pool too).
-import type { DesignTask, Explanation, TaskWithReview } from '../designLessonTypes';
-import { ex, pick } from './build';
-
-type Choice = Extract<DesignTask, { type: 'choice' }>;
-type Extra = Partial<Omit<Choice, 'type' | 'id' | 'number'>>;
-/** A choice task whose every wrong option gets the same explanation (short line per option). */
-function choiceTask(title: string, why: string, prompt: string, options: string[], answer: string,
-  shorts: Record<string, string>, explain: Explanation, more: Extra = {}): Omit<Choice, 'id' | 'number'> {
-  // A listening task shows its own (Azerbaijani) answer as “Uyğun cavab”; the English stays in the rule and the example.
-  const shown = more.audio ? { ...explain, answers: answer } : explain;
-  return {
-    type: 'choice', title, why, prompt, options, answer, ...more,
-    variants: options.filter(o => o !== answer).map(o => pick(o, shorts[o] ?? 'Bu cavab vəziyyətə uyğun gəlmir.', shown)),
-  };
-}
-function task(id: string, main: Omit<Choice, 'id' | 'number'>, review: Omit<Choice, 'id' | 'number'>): TaskWithReview {
-  const { type: _t, ...r } = review;
-  return { ...main, id, number: 90, review: r } as TaskWithReview;
-}
+import type { TaskWithReview } from '../designLessonTypes';
+import { choiceTask, task } from '../poolBuild';
+import { ex } from './build';
 
 export const unit1Pools: Record<string, TaskWithReview[]> = {
   // Dərs 1 — Hello / Hi / Goodbye / Bye
