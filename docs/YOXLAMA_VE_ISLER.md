@@ -16,6 +16,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] **Ekran yoxlaması, 3 Dek 23:36 nəticəsi: 21 sığmır.** İmtahan girişi (4) silindi; qalan 17: Söhbəti sırala (9), İki mesaj yaz / Mesaj yaz (3), Söhbəti tamamla B2 D2 №9, söz kartı B2 D2 №5, Sözü tamamla B4 D5 №4, izah B4 D5 №5, Kim nə dedi B4 D6 №3. Düzəlişdən sonra yenidən işlət.
 
 ### 3 dekabr (gec)
+- [ ] **Tapşırıq şəkli:** yer olan ekranda kart enindədir və sual ilə cavablar arasında ortadadır; sığmayan ekranda köhnə ölçüdə qalır; sürüşmə və ya sıçrama yoxdur. Sonra ekran yoxlamasını (audit) yenidən işlət.
 - [ ] **Hərfi oxunuşuna qoş:** hərfin yanında ▶ yoxdur; aşağıdakı oxunuşa basanda həmin hərfin adı ingiliscə səslənir (A, E, I, J, G də düzgün oxunur?).
 - [ ] **İmtahan girişi yoxdur:** Bölmə 1–4 imtahanı birbaşa 1-ci tapşırıqla başlayır; sayğac və nəticə düzgündür.
 

@@ -39,7 +39,7 @@ import { CAN_DO, CAN_DO_SHORT } from '../../data/canDo';
 import { partsOf } from '../../data/skillCheckSession';
 import { gapVersion } from '../../utils/orderGaps';
 import { ChatTimeline } from './ChatTimeline';
-import { Avatar, ChatThread, TapText, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, PictureBand, SayBubble, SceneSpots, TeacherView, TileTray, WordView, LearnView, PlayButton } from './TaskScreens';
+import { Avatar, ChatThread, TapText, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, PictureBand, PIC_H, PIC_W, SayBubble, SceneSpots, TeacherView, TileTray, WordView, LearnView, PlayButton } from './TaskScreens';
 import Icon, { type IconName } from './Icons';
 import { DragBoard, ProfileCard } from './NewTaskScreens';
 import { PhotoCard } from './PhotoCard';
@@ -280,7 +280,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   const fullCard = current?.type === 'stones';
   const learning = current?.type === 'word' || current?.type === 'teach';
   const centred = learning || isTask(current);
-  const freshFit = { art: 1, dense: false, big: 1, bigTried: false, scroll: false, pad: 0, done: false };
+  const freshFit = { art: 1, dense: false, big: 1, bigTried: false, wide: false, wideTried: false, scroll: false, pad: 0, done: false };
   type FitState = typeof freshFit & { card: string };
   const [fitS, setFitS] = useState<FitState>({ card: '', ...freshFit });
   // State of another card (or reset) counts as fresh: a new card never inherits the old sizes.
@@ -289,6 +289,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   const { art, dense, big } = fitNow;
   // Keyboard open: nothing shrinks and the card is not centred (the field goes right above the button).
   const pad = keyboardOpen || fitNow.scroll ? 0 : fitNow.pad;
+  // Set while the card is built: it shows a task picture (PictureBand), which may grow and is spaced evenly.
+  const band = { current: false }; // fresh on every render
   // Every new screen starts at 1x (28 Nov 2026, user: 0.5x stayed on the next screen) and at the top of the page.
   useEffect(() => { setRate(1); rateRef.current = 1; scrollRef.current?.scrollTo({ y: 0, animated: false }); }, [cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
   // When the screen grows back (keyboard closed), fit again from full size — otherwise a card shrunk while the
@@ -321,6 +323,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       return;
     }
     if (natural > avail) {
+      if (f.wide) { setF({ wide: false, pad: 0 }); return; } // the wide picture did not fit: back to the fixed frame
       if (f.big > 1) { setF({ big: 1, pad: 0 }); return; } // grown text did not fit: back to normal (only once)
       const full = pics.current.card === cardKey ? Object.values(pics.current.h).reduce((a, b) => a + b, 0) : 0;
       // 1. Pictures: the size that fits, in one step (each further step at least 0.03 smaller — no endless loop),
@@ -337,6 +340,9 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       const g = Math.min(BIG_MAX, Math.floor((avail / natural) * 100) / 100);
       if (g > 1.02) { setF({ big: g, bigTried: true }); return; }
     }
+    // Room left: the task picture takes the full card width (only if the whole screen still fits).
+    if (band.current && !f.wideTried && !f.dense && !showResult
+      && avail - natural >= Math.round((viewport.w - 40) * PIC_H / PIC_W) - PIC_H) { setF({ wide: true, wideTried: true, pad: 0 }); return; }
     setF({ pad: padFor(), done: true });
   }, [box, viewport.h, keyboardOpen, picTick, cardKey, fullCard, kick]); // eslint-disable-line react-hooks/exhaustive-deps
   // Each step waits for the new layout (box) before the next one — never several steps on an old size. If a step did
@@ -797,8 +803,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
           : task.mode === 'reply' ? 'Cümləyə toxun, sonra cavabını seç.' : 'İfadəyə toxun, sonra mənasını seç.'] : clean} dense={dense} />}
       {mascotTalks && context ? <SituationCard lines={[context]} /> : null}
       {/* Work area at its natural height; the free space (pad) goes above it, so it sits in the middle (29 Nov 2026). */}
-      <View style={[s.work, dense && s.workDense, pad > 0 && { marginTop: pad }]}>
-      {noArt ? null : scene && !spotsShown ? <ScenePicture source={scene} /> : !spotsShown ? <ImageSlot scenes={task.scenes} /> : null}
+      <View style={[s.work, dense && s.workDense, pad > 0 && !(scene && !spotsShown && !noArt) && { marginTop: pad }]}>
+      {noArt ? null : scene && !spotsShown ? <View style={{ marginVertical: (band.current = true, Math.floor(pad * 2 / 3)) }}><ScenePicture source={scene} wide={fitNow.wide && !keyboardOpen} /></View> : !spotsShown ? <ImageSlot scenes={task.scenes} /> : null}
       {voiceBubble ? <AudioPanel playing={playing} onPlay={() => speak(audio!, 0.85)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio!, 0.85); }}
         avatar={<Avatar who={bubbleWho} size={48} />} title={<TapText text={audio!} style={s.audioLine} onWord={lookUp} />}
         sub={bubbleWho === 'other' ? 'Danışan' : `{${bubbleWho}}`} seconds={Math.round(audio!.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.6)} />
@@ -962,6 +968,9 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       note={task && peeked ? 'Bu tapşırıqda söz mənasına baxdın — nəticə “Köməklə” qeyd olunacaq.' : undefined} />
   </Sheet>;
 
+  // Free height really added to the card: above and below a task picture, otherwise above the work area.
+  const added = band.current ? 2 * Math.floor(pad * 2 / 3) : pad;
+
   return <KeyboardAvoidingView style={[s.screen, { paddingTop: insets.top }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
     <Stack.Screen options={{ headerShown: false, gestureEnabled: false }} />
     <Header title={lessonLabel(lesson)} progress={progress} streak={streak} onBack={exit} onMenu={showResult ? undefined : () => setMenuOpen(true)} />
@@ -974,7 +983,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       {/* Each new card fades in once it has its final size (no visible shrinking steps). */}
       {/* Natural height: only the stones screen stretches to the screen. Invisible until fitted (or ~120 ms). */}
       <Animated.View key={cardKey} style={[fullCard && { flexGrow: 1 }, settled ? fadeStyle : { opacity: 0 }]}
-        onLayout={e => { const h = e.nativeEvent.layout.height; setBox(v => v.card === cardKey && Math.abs(v.h - h) < 1 && v.pad === pad ? v : { card: cardKey, h, pad }); }}>
+        onLayout={e => { const h = e.nativeEvent.layout.height; setBox(v => v.card === cardKey && Math.abs(v.h - h) < 1 && v.pad === added ? v : { card: cardKey, h, pad: added }); }}>
         {learning ? <View style={pad > 0 ? { marginTop: pad } : null}>{body}</View> : body}
       </Animated.View>
       </DenseFit.Provider></LessonCaption.Provider></ArtReport.Provider></ArtFit.Provider>
@@ -1318,7 +1327,7 @@ function ruleOfTaskTitle(id: string) { return getRule(id)?.title ?? ''; }
 function ruleCard(id: string) { return getRule(id)?.card; }
 
 /** The task picture. */
-function ScenePicture({ source }: { source: NonNullable<ReturnType<typeof sceneImage>> }) {
-  // One fixed band on every screen (PictureBand, 2 Dec 2026): it no longer shrinks to fit.
-  return <PictureBand source={source} />;
+function ScenePicture({ source, wide }: { source: NonNullable<ReturnType<typeof sceneImage>>; wide?: boolean }) {
+  // One band (PictureBand, 2 Dec 2026): it never shrinks to fit; with room to spare it takes the card width.
+  return <PictureBand source={source} wide={wide} />;
 }

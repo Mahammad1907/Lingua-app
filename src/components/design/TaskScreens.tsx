@@ -63,8 +63,9 @@ export function TapText({ text: raw, style, onWord }: { text: string; style: any
  *  middle; the picture fills it (our pictures are 1200×670 or 1200×805, so at most a thin top/bottom edge is cut).
  *  It never shrinks. On a form it is the form's top, with the form title on it. */
 export const PIC_W = 280, PIC_H = 156;
-export function PictureBand({ source, title, subtitle }: { source: ImageSource | number; title?: string; subtitle?: string }) {
-  return <View style={s.band}>
+export function PictureBand({ source, title, subtitle, wide }: { source: ImageSource | number; title?: string; subtitle?: string; wide?: boolean }) {
+  // wide (4 Dec 2026, user): a task picture takes the cards' width, same proportions, when the screen has room.
+  return <View style={[s.band, wide && s.bandWide]}>
     <Image source={source} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityIgnoresInvertColors />
     {title ? <LinearGradient colors={['rgba(91,33,182,0)', 'rgba(91,33,182,.92)']} style={s.bandTitle}>
       <Icon name="doc" size={22} color="#fff" />
@@ -1097,6 +1098,7 @@ const s = StyleSheet.create({
   phraseText: { color: d.ink, fontSize: 26, lineHeight: 34, textAlign: 'center', ...font.extrabold },
   phraseNote: { color: d.ink, fontSize: 15, textAlign: 'center', ...font.semibold },
   band: { width: PIC_W, maxWidth: '100%', height: PIC_H, alignSelf: 'center', borderRadius: 22, overflow: 'hidden', backgroundColor: d.purpleSoft },
+  bandWide: { width: '100%', height: undefined, aspectRatio: PIC_W / PIC_H },
   bandTitle: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingTop: 22, paddingBottom: 10 },
   bandTitleText: { color: '#fff', fontSize: 19, letterSpacing: .5, ...font.extrabold },
   bandSub: { color: '#E6DAFB', fontSize: 14, ...font.bold },
