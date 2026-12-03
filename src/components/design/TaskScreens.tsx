@@ -286,6 +286,9 @@ export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, mark
   if (task.mode === 'order' && task.gaps) return <GapBoard task={task} pairs={pairs} active={active} onActive={onActive} onPlace={onPlace} onSay={onSay} marks={marks} disabled={disabled} dense={dense} />;
   if (task.mode === 'order') return <OrderBoard task={task} pairs={pairs} active={active} onActive={onActive} onPlace={onPlace} onSay={onSay} marks={marks} disabled={disabled} dense={dense} />;
   const reply = task.mode === 'reply';
+  // Letter → reading tasks (3 Dec 2026, user): a ▶ on the letter would give the answer away, so the letter is silent
+  // and a tapped reading plays its letter's name instead. The extra (wrong) reading has no English sound.
+  const letters = task.rows.every(r => /^[A-Z]$/.test(r.en));
   const used = new Set(Object.values(pairs));
   const meanings = [...task.rows.map(r => r.az), ...task.extra].sort((a, b) => a.localeCompare(b, reply ? 'en' : 'az'));
   // The highlighted slot: the one the learner picked, otherwise the first empty one (where the next answer goes).
@@ -305,7 +308,7 @@ export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, mark
           <View style={[s.mTop, dense && { gap: 8 }]}>
             {r.avatar ? <View style={[s.mAvatar, dense && { width: av, height: av, borderRadius: av / 2 }]}><Image source={r.avatar} style={{ width: av, height: av }} contentFit="cover" /></View> : <Avatar who={r.from && r.from !== 'me' ? r.from : 'other'} size={av} />}
             <Text style={s.mEn} numberOfLines={2}>{nameSlot(r.en)}</Text>
-            {onSay ? <SoundButton soft size={dense ? 28 : 36} label={`Dinlə: ${r.en}`} onPress={() => onSay(r.en)} /> : null}
+            {onSay && !letters ? <SoundButton soft size={dense ? 28 : 36} label={`Dinlə: ${r.en}`} onPress={() => onSay(r.en)} /> : null}
           </View>
           <Pressable accessibilityRole="button" disabled={disabled}
             accessibilityLabel={value ? `${r.en}: ${value}. Silmək üçün toxun` : `${r.en}: ${reply ? 'cavabı' : 'mənası'} boşdur${on ? ', seçilib' : ''}`}
@@ -327,7 +330,7 @@ export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, mark
         const gone = used.has(m);
         return <Reanimated.View key={`${m}|${gone}`} entering={gone ? undefined : FadeIn.duration(180)} style={s.mCell}>
           <Pressable accessibilityRole="button" accessibilityState={{ disabled: disabled || gone }} disabled={disabled || gone}
-            onPress={() => { tapHaptic(); if (reply) onSay?.(m); onPlace(m); }}
+            onPress={() => { tapHaptic(); const heard = reply ? m : letters ? task.rows.find(r => r.az === m)?.en : undefined; if (heard) onSay?.(heard); onPlace(m); }}
             style={({ pressed }) => [s.mChip, dense && { minHeight: 34 }, gone ? s.mChipUsed : shadow, pressed && { transform: [{ scale: .96 }] }]}>
             <Text numberOfLines={2} style={[s.mChipText, gone && { color: d.purpleDisabledText }]}>{nameSlot(m)}</Text>
           </Pressable>
