@@ -17,11 +17,13 @@ import { lesson7, lesson7_2 } from './lesson7';
 import { lesson8 } from './lesson8';
 import { exam } from './exam';
 import { lesson2Parts, lesson3Parts } from './regrouped';
+import { unit3Pools } from './pools';
+import { withPools } from '../poolBuild';
 
 export function numbered(lesson: DesignLesson): DesignLesson {
   return { ...lesson, cards: lesson.cards.map((c, i) => ('number' in c ? { ...c, number: i + 1 } : c)) as DesignLesson['cards'] };
 }
 
 // Order: orders 23–33; the new parts (…_2) have order + 0.5 until the orders are renumbered. The exam is order 34.
-export const unit3Lessons: DesignLesson[] = [lesson1, lesson1_2, ...lesson2Parts([lesson2a, lesson2a_2, lesson2b, lesson2b_2]), ...lesson3Parts([lesson3a, lesson3a_2, lesson3b, lesson3b_2]), lesson4, lesson4_2, lesson5a, lesson5b, lesson5b_2, lesson6, lesson6_2, lesson7, lesson7_2, lesson8].map(numbered);
+export const unit3Lessons: DesignLesson[] = [lesson1, lesson1_2, ...lesson2Parts([lesson2a, lesson2a_2, lesson2b, lesson2b_2]), ...lesson3Parts([lesson3a, lesson3a_2, lesson3b, lesson3b_2]), lesson4, lesson4_2, lesson5a, lesson5b, lesson5b_2, lesson6, lesson6_2, lesson7, lesson7_2, lesson8].map(numbered).map(withPools(unit3Pools));
 export const unit3Exam: DesignLesson[] = [numbered(exam)];
