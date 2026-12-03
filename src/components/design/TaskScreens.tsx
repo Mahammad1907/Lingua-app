@@ -388,7 +388,8 @@ function OrderBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disa
       {tray.filter(t => !used.has(t)).map(t => <Pressable key={t} accessibilityRole="button" accessibilityHint="Dinlə və növbəti boş yerə qoy" disabled={disabled}
         onPress={() => { onSay?.(t); onPlace(t); }} style={({ pressed }) => [s.orderChip, dense && { minHeight: 30, gap: 8 }, pressed && { transform: [{ scale: .97 }] }]}>
         <Text style={[s.turnText, { flex: 1 }, dense && { lineHeight: 20 }]}>{nameSlot(t)}</Text>
-        <View style={[s.chipPlay, dense && { width: 22, height: 22, borderRadius: 11 }]}><SoundIcon size={dense ? 11 : 13} /></View>
+        {/* Compact (3 Dec 2026): no ▶ circle — the tap still speaks the line, and the text gets the width (fewer wrapped lines). */}
+        {dense ? null : <View style={s.chipPlay}><SoundIcon size={13} /></View>}
       </Pressable>)}
       {used.size === tray.length ? <Text style={[ds.small, { textAlign: 'center' }]}>Hamısı yerindədir. Yoxla.</Text> : null}
     </View>
@@ -412,22 +413,23 @@ function GapBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disabl
       const color = mark === 'correct' ? d.greenText : mark === 'wrong' ? d.redText : d.purple;
       const [before, after] = (r.line ?? '___').split('___');
       return <View key={r.en} style={[s.turn, right && { flexDirection: 'row-reverse' }]}>
-        {r.from === 'me' ? <MeTag /> : r.from ? <Avatar who={r.from} size={42} /> : null}
-        <View style={[s.gapBubble, right && { borderBottomRightRadius: 6, borderBottomLeftRadius: 18 }]}>
+        {r.from === 'me' ? <MeTag dense={dense} /> : r.from ? <Avatar who={r.from} size={dense ? 30 : 42} /> : null}
+        <View style={[s.gapBubble, dense && { paddingHorizontal: 14, paddingVertical: 10 }, right && { borderBottomRightRadius: 6, borderBottomLeftRadius: 18 }]}>
           <Text style={[s.turnText, s.gapLine]}>{nameSlot(before)}
             <Text accessibilityRole="button" onPress={disabled ? undefined : () => { tapHaptic(); onActive(r.en); }}
               accessibilityLabel={value ? `${value}. Geri qaytarmaq üçün toxun` : 'Boşluq'}
               style={[s.gapWord, value ? { color, textDecorationLine: 'none' } : on ? s.gapOn : s.gapEmpty]}>{value ? ` ${value} ` : ' ______ '}</Text>
             {nameSlot(after)}</Text>
         </View>
-        {onSay && value ? <SoundButton soft size={38} label="Dinlə" onPress={() => onSay(`${before}${value}${after}`)} /> : null}
+        {onSay && value ? <SoundButton soft size={dense ? 30 : 38} label="Dinlə" onPress={() => onSay(`${before}${value}${after}`)} /> : null}
       </View>;
     })}
-    <View style={s.gapTray}>
+    {/* Compact (3 Dec 2026, screen check B2 D2: 17 pt): smaller avatars, bubble padding, chips and tray gaps; text stays. */}
+    <View style={[s.gapTray, dense && { gap: 8, paddingTop: 4 }]}>
       {[...new Set(tray)].map(w => {
         const gone = left(w) <= 0;
         return <Pressable key={w} accessibilityRole="button" accessibilityState={{ disabled: disabled || gone }} disabled={disabled || gone}
-          onPress={() => { tapHaptic(); onPlace(w); }} style={({ pressed }) => [s.gapChip, gone ? s.mChipUsed : shadow, pressed && { transform: [{ scale: .96 }] }]}>
+          onPress={() => { tapHaptic(); onPlace(w); }} style={({ pressed }) => [s.gapChip, dense && { minHeight: 44 }, gone ? s.mChipUsed : shadow, pressed && { transform: [{ scale: .96 }] }]}>
           <Text style={[s.mChipText, { fontSize: 18 }, gone && { color: d.purpleDisabledText }]}>{w}</Text>
         </Pressable>;
       })}

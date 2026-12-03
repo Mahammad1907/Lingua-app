@@ -773,7 +773,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     const helpBelow = !helpUnderAudio && !voiceRow && !chat && !(task.type === 'two' && task.thread) && !(task.type === 'choice' && task.gap);
     // Chat, speaking and listening screens carry no picture (BIRTALK §5.3).
     // A form carries its picture as its own top (2 Dec 2026), so no separate picture there.
-    const noArt = (task.type === 'write' && (Boolean(chat) || Boolean(task.photo))) || task.type === 'voice' || listeningTask || (task.type === 'two' && Boolean(task.form) && Boolean(sceneImage(task.scenes)));
+    // 3 Dec 2026 (user): a two-message chat (“İki mesaj yaz”, B1 D8) carries no picture either — it did not fit (43 pt).
+    const noArt = (task.type === 'write' && (Boolean(chat) || Boolean(task.photo))) || (task.type === 'two' && Boolean(task.thread)) || task.type === 'voice' || listeningTask || (task.type === 'two' && Boolean(task.form) && Boolean(sceneImage(task.scenes)));
     // The model answer: the task's own sample, or (opened through Kömək) the first accepted answer.
     // Bug fixed 13 Nov: tasks without a written sample offered “Nümunəni göstər” but showed nothing.
     const sampleText = task.type === 'voice' && !task.repeat ? task.sample ?? (sampleShown ? task.rule.answers[0] : undefined) : undefined;
@@ -790,7 +791,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       {/* Task line (25 Nov 2026): one crisp slate subtitle under the title on every task screen — no framed box. */}
       {/* Matching screens show only the instruction (user, 25 Nov 2026): the situation line adds nothing there. */}
       {/* Plain matching screens show no task line (3 Dec 2026, user): the title and the “Mənasını seç...” slot say it. */}
-      {task.type === 'match' && task.mode !== 'order' && task.mode !== 'reply' && !mascotTalks ? null : mascotTalks ? <SayBubble who="F" text={instruction} /> : <SituationCard lines={task.type === 'match'
+      {/* Compact “Söhbəti sırala” (3 Dec 2026, screen check 17–98 pt): its fixed instruction line goes, like plain matching. */}
+      {task.type === 'match' && ((task.mode !== 'order' && task.mode !== 'reply') || (dense && task.mode === 'order' && !task.gaps)) && !mascotTalks ? null : mascotTalks ? <SayBubble who="F" text={instruction} /> : <SituationCard lines={task.type === 'match'
         ? [task.mode === 'order' ? (task.gaps ? 'Boşluğa toxun, sonra sözü seç.' : 'Balonlara toxun, söhbəti sıraya düz.')
           : task.mode === 'reply' ? 'Cümləyə toxun, sonra cavabını seç.' : 'İfadəyə toxun, sonra mənasını seç.'] : clean} dense={dense} />}
       {mascotTalks && context ? <SituationCard lines={[context]} /> : null}
