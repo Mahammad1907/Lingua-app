@@ -14,7 +14,7 @@ import { missingScenes, sceneImage } from '../../config/sceneImages';
 import type { ChatLine, ExplainCard, MatchTask, WordCard, Who } from '../../data/designLessonTypes';
 import { glossOf } from '../../data/unit1/glossary';
 import Icon, { type IconName } from './Icons';
-import { DenseFit, ds, KindChip, nameSlot, Pop, tapHaptic } from './parts';
+import { DenseFit, ds, KindChip, nameSlot, Pop, tapHaptic, TightFit } from './parts';
 import { useArtFit, useArtLayout } from './fit';
 import { d, font, radius, shadow } from './theme';
 
@@ -374,26 +374,30 @@ function OrderBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disa
   // Compact (2 Dec 2026, screen check: 17–98 pt too tall): an empty place is lower than a filled one, smaller avatars and gaps; text stays.
   // 3 Dec 2026: empty places 22 pt (a thin dashed line with its number), number 20, avatars 24, chips 30 — each line is shown twice
   // (empty place + chip), so the empty places were the waste.
-  return <View style={{ gap: dense ? 4 : 10 }}>
+  // Two steps (3 Dec 2026, user: a short talk looked tiny with lots of empty screen): `light` first (places 34, chips 40,
+  // avatars 30, ▶ stays); the old tight sizes only when light does not fit.
+  const tightFit = useContext(TightFit);
+  const tight = Boolean(dense) && tightFit, light = Boolean(dense) && !tightFit;
+  return <View style={{ gap: tight ? 4 : light ? 7 : 10 }}>
     {task.rows.map(r => {
       const value = pairs[r.en], mark = marks?.[r.en], right = turnOnRight(task, r.from);
       const color = mark === 'correct' ? d.greenText : mark === 'wrong' ? d.redText : undefined;
       return <View key={r.en} style={[s.turn, right && { flexDirection: 'row-reverse' }]}>
-        <View style={[s.turnNo, dense && { width: 20, height: 20, borderRadius: 10 }]}><Text style={[s.turnNoText, dense && { fontSize: 11 }]}>{r.en}</Text></View>
-        {r.from === 'me' ? <MeTag dense={dense} /> : r.from ? <Avatar who={r.from} size={dense ? 24 : 34} /> : null}
+        <View style={[s.turnNo, tight && { width: 20, height: 20, borderRadius: 10 }, light && { width: 24, height: 24, borderRadius: 12 }]}><Text style={[s.turnNoText, tight && { fontSize: 11 }]}>{r.en}</Text></View>
+        {r.from === 'me' ? <MeTag dense={tight} /> : r.from ? <Avatar who={r.from} size={tight ? 24 : light ? 30 : 34} /> : null}
         <Pressable accessibilityRole="button" disabled={disabled || !value} onPress={() => onActive(r.en)}
           accessibilityLabel={value ? `${r.en}: ${value}. Geri qaytarmaq üçün toxun` : `${r.en}: boş yer`}
-          style={[s.turnSlot, dense && { minHeight: value ? 34 : 22, paddingVertical: value ? 3 : 0 }, value ? s.turnFilled : s.slotEmpty, active === r.en && !value && s.slotActive, color && { borderColor: color, backgroundColor: mark === 'correct' ? d.greenSoft : d.redSoft }]}>
-          {value ? <Text style={[s.turnText, dense && { lineHeight: 20 }, color && { color }]}>{nameSlot(value)}</Text> : null}
+          style={[s.turnSlot, tight && { minHeight: value ? 34 : 22, paddingVertical: value ? 3 : 0 }, light && { minHeight: value ? 40 : 34, paddingVertical: value ? 5 : 0 }, value ? s.turnFilled : s.slotEmpty, active === r.en && !value && s.slotActive, color && { borderColor: color, backgroundColor: mark === 'correct' ? d.greenSoft : d.redSoft }]}>
+          {value ? <Text style={[s.turnText, tight && { lineHeight: 20 }, color && { color }]}>{nameSlot(value)}</Text> : null}
         </Pressable>
       </View>;
     })}
-    <View style={[s.orderTray, dense && { gap: 4, padding: 6 }]}>
+    <View style={[s.orderTray, tight && { gap: 4, padding: 6 }, light && { gap: 6, padding: 8 }]}>
       {tray.filter(t => !used.has(t)).map(t => <Pressable key={t} accessibilityRole="button" accessibilityHint="Dinlə və növbəti boş yerə qoy" disabled={disabled}
-        onPress={() => { onSay?.(t); onPlace(t); }} style={({ pressed }) => [s.orderChip, dense && { minHeight: 30, gap: 8 }, pressed && { transform: [{ scale: .97 }] }]}>
-        <Text style={[s.turnText, { flex: 1 }, dense && { lineHeight: 20 }]}>{nameSlot(t)}</Text>
-        {/* Compact (3 Dec 2026): no ▶ circle — the tap still speaks the line, and the text gets the width (fewer wrapped lines). */}
-        {dense ? null : <View style={s.chipPlay}><SoundIcon size={13} /></View>}
+        onPress={() => { onSay?.(t); onPlace(t); }} style={({ pressed }) => [s.orderChip, tight && { minHeight: 30, gap: 8 }, light && { minHeight: 40 }, pressed && { transform: [{ scale: .97 }] }]}>
+        <Text style={[s.turnText, { flex: 1 }, tight && { lineHeight: 20 }]}>{nameSlot(t)}</Text>
+        {/* Tight step (3 Dec 2026): no ▶ circle — the tap still speaks the line, and the text gets the width (fewer wrapped lines). */}
+        {tight ? null : <View style={s.chipPlay}><SoundIcon size={13} /></View>}
       </Pressable>)}
       {used.size === tray.length ? <Text style={[ds.small, { textAlign: 'center' }]}>Hamısı yerindədir. Yoxla.</Text> : null}
     </View>
@@ -411,29 +415,32 @@ function GapBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disabl
   const target = active && !pairs[active] ? active : task.rows.find(r => !pairs[r.en])?.en;
   const left = (w: string) => tray.filter(x => x === w).length - used.filter(x => x === w).length;
   // Bigger bubbles and chips (user, 25 Nov 2026: “the screen is empty, the cards are small”); the fit still shrinks long talks.
-  return <View style={{ gap: dense ? 8 : 14 }}>
+  // Two compact steps like “Söhbəti sırala” (3 Dec 2026): light first, the tight sizes only when light does not fit.
+  const tightFit = useContext(TightFit);
+  const tight = Boolean(dense) && tightFit, light = Boolean(dense) && !tightFit;
+  return <View style={{ gap: tight ? 8 : light ? 11 : 14 }}>
     {task.rows.map(r => {
       const value = pairs[r.en], mark = marks?.[r.en], right = turnOnRight(task, r.from), on = target === r.en && !disabled && !value;
       const color = mark === 'correct' ? d.greenText : mark === 'wrong' ? d.redText : d.purple;
       const [before, after] = (r.line ?? '___').split('___');
       return <View key={r.en} style={[s.turn, right && { flexDirection: 'row-reverse' }]}>
-        {r.from === 'me' ? <MeTag dense={dense} /> : r.from ? <Avatar who={r.from} size={dense ? 30 : 42} /> : null}
-        <View style={[s.gapBubble, dense && { paddingHorizontal: 14, paddingVertical: 10 }, right && { borderBottomRightRadius: 6, borderBottomLeftRadius: 18 }]}>
+        {r.from === 'me' ? <MeTag dense={tight} /> : r.from ? <Avatar who={r.from} size={tight ? 30 : light ? 36 : 42} /> : null}
+        <View style={[s.gapBubble, tight && { paddingHorizontal: 14, paddingVertical: 10 }, light && { paddingHorizontal: 16, paddingVertical: 13 }, right && { borderBottomRightRadius: 6, borderBottomLeftRadius: 18 }]}>
           <Text style={[s.turnText, s.gapLine]}>{nameSlot(before)}
             <Text accessibilityRole="button" onPress={disabled ? undefined : () => { tapHaptic(); onActive(r.en); }}
               accessibilityLabel={value ? `${value}. Geri qaytarmaq üçün toxun` : 'Boşluq'}
               style={[s.gapWord, value ? { color, textDecorationLine: 'none' } : on ? s.gapOn : s.gapEmpty]}>{value ? ` ${value} ` : ' ______ '}</Text>
             {nameSlot(after)}</Text>
         </View>
-        {onSay && value ? <SoundButton soft size={dense ? 30 : 38} label="Dinlə" onPress={() => onSay(`${before}${value}${after}`)} /> : null}
+        {onSay && value ? <SoundButton soft size={tight ? 30 : light ? 34 : 38} label="Dinlə" onPress={() => onSay(`${before}${value}${after}`)} /> : null}
       </View>;
     })}
     {/* Compact (3 Dec 2026, screen check B2 D2: 17 pt): smaller avatars, bubble padding, chips and tray gaps; text stays. */}
-    <View style={[s.gapTray, dense && { gap: 8, paddingTop: 4 }]}>
+    <View style={[s.gapTray, tight && { gap: 8, paddingTop: 4 }, light && { gap: 10, paddingTop: 8 }]}>
       {[...new Set(tray)].map(w => {
         const gone = left(w) <= 0;
         return <Pressable key={w} accessibilityRole="button" accessibilityState={{ disabled: disabled || gone }} disabled={disabled || gone}
-          onPress={() => { tapHaptic(); onPlace(w); }} style={({ pressed }) => [s.gapChip, dense && { minHeight: 44 }, gone ? s.mChipUsed : shadow, pressed && { transform: [{ scale: .96 }] }]}>
+          onPress={() => { tapHaptic(); onPlace(w); }} style={({ pressed }) => [s.gapChip, tight && { minHeight: 44 }, light && { minHeight: 50 }, gone ? s.mChipUsed : shadow, pressed && { transform: [{ scale: .96 }] }]}>
           <Text style={[s.mChipText, { fontSize: 18 }, gone && { color: d.purpleDisabledText }]}>{w}</Text>
         </Pressable>;
       })}

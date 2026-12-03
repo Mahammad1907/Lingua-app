@@ -45,7 +45,7 @@ import { DragBoard, ProfileCard } from './NewTaskScreens';
 import { PhotoCard } from './PhotoCard';
 import { ordinal } from '../../utils/ordinal';
 import { isEnglish, ExplainSheet, MenuPopover, ReportSheet, ResultPanel } from './LessonSheets';
-import { AudioPanel, Capsule, GlossBody, NewWordMark, DenseFit, accentTitle, Card, Chip, ChoiceOption, Field, Header, KindChip, LessonCaption, MainButton, Sheet, SheetOption, SituationCard, ds, nameSlot } from './parts';
+import { AudioPanel, Capsule, GlossBody, NewWordMark, DenseFit, TightFit, accentTitle, Card, Chip, ChoiceOption, Field, Header, KindChip, LessonCaption, MainButton, Sheet, SheetOption, SituationCard, ds, nameSlot } from './parts';
 import { d, shadow, font } from './theme';
 import { sceneImage } from '../../config/sceneImages';
 import { glossOf } from '../../data/unit1/glossary';
@@ -280,13 +280,16 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   const fullCard = current?.type === 'stones';
   const learning = current?.type === 'word' || current?.type === 'teach';
   const centred = learning || isTask(current);
-  const freshFit = { art: 1, dense: false, big: 1, bigTried: false, wide: false, wideTried: false, scroll: false, pad: 0, done: false };
+  // Söhbəti sırala / tamamla boards: two compact steps (light, then tight).
+  const talkBoard = Boolean(task && task.type === 'match' && task.mode === 'order');
+  const freshFit = { art: 1, dense: false, tight: false, big: 1, bigTried: false, wide: false, wideTried: false, scroll: false, pad: 0, done: false };
   type FitState = typeof freshFit & { card: string };
   const [fitS, setFitS] = useState<FitState>({ card: '', ...freshFit });
   // State of another card (or reset) counts as fresh: a new card never inherits the old sizes.
   const fitNow: FitState = fitS.card === cardKey ? fitS : { card: cardKey, ...freshFit };
   const setF = (ch: Partial<typeof freshFit>) => setFitS(p => ({ ...(p.card === cardKey ? p : { card: cardKey, ...freshFit }), ...ch }));
   const { art, dense, big } = fitNow;
+  const tight = dense && fitNow.tight;
   // Keyboard open: nothing shrinks and the card is not centred (the field goes right above the button).
   const pad = keyboardOpen || fitNow.scroll ? 0 : fitNow.pad;
   // Set while the card is built: it shows a task picture (PictureBand), which may grow and is spaced evenly.
@@ -328,6 +331,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       const full = pics.current.card === cardKey ? Object.values(pics.current.h).reduce((a, b) => a + b, 0) : 0;
       // 1. Pictures: the size that fits, in one step (each further step at least 0.03 smaller — no endless loop),
       //    first only down to ART_MID; 2. compact rows / gaps — once; 3. pictures further down to ART_MIN; 4. scroll.
+      // Conversation boards have two compact steps: light first, tight only if light does not fit (3 Dec 2026).
+      if (f.dense && !f.tight && talkBoard) { setF({ tight: true, pad: 0 }); return; }
       const floor = f.dense ? ART_MIN : ART_MID;
       if (full > 0 && f.art > floor + 0.001) {
         const want = Math.floor(((avail - (natural - full * f.art)) / full) * 100) / 100;
@@ -799,7 +804,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       {/* Matching screens show only the instruction (user, 25 Nov 2026): the situation line adds nothing there. */}
       {/* Plain matching screens show no task line (3 Dec 2026, user): the title and the “Mənasını seç...” slot say it. */}
       {/* Compact “Söhbəti sırala” (3 Dec 2026, screen check 17–98 pt): its fixed instruction line goes, like plain matching. */}
-      {task.type === 'match' && ((task.mode !== 'order' && task.mode !== 'reply') || (dense && task.mode === 'order' && !task.gaps)) && !mascotTalks ? null : mascotTalks ? <SayBubble who="F" text={instruction} /> : <SituationCard lines={task.type === 'match'
+      {task.type === 'match' && ((task.mode !== 'order' && task.mode !== 'reply') || (tight && task.mode === 'order' && !task.gaps)) && !mascotTalks ? null : mascotTalks ? <SayBubble who="F" text={instruction} /> : <SituationCard lines={task.type === 'match'
         ? [task.mode === 'order' ? (task.gaps ? 'Boşluğa toxun, sonra sözü seç.' : 'Balonlara toxun, söhbəti sıraya düz.')
           : task.mode === 'reply' ? 'Cümləyə toxun, sonra cavabını seç.' : 'İfadəyə toxun, sonra mənasını seç.'] : clean} dense={dense} />}
       {mascotTalks && context ? <SituationCard lines={[context]} /> : null}
@@ -980,14 +985,14 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       overScrollMode="never" scrollEnabled={canScroll} showsVerticalScrollIndicator={canScroll}
       onLayout={e => setViewport({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
       onContentSizeChange={(_w, h) => setContentHeight(h)}>
-      <ArtFit.Provider value={keyboardOpen ? 1 : art}><ArtReport.Provider value={reportArt}><LessonCaption.Provider value={lessonLabel(lesson)}><DenseFit.Provider value={dense}>
+      <ArtFit.Provider value={keyboardOpen ? 1 : art}><ArtReport.Provider value={reportArt}><LessonCaption.Provider value={lessonLabel(lesson)}><DenseFit.Provider value={dense}><TightFit.Provider value={!talkBoard || tight}>
       {/* Each new card fades in once it has its final size (no visible shrinking steps). */}
       {/* Natural height: only the stones screen stretches to the screen. Invisible until fitted (or ~120 ms). */}
       <Animated.View key={cardKey} style={[fullCard && { flexGrow: 1 }, settled ? fadeStyle : { opacity: 0 }]}
         onLayout={e => { const h = e.nativeEvent.layout.height; setBox(v => v.card === cardKey && Math.abs(v.h - h) < 1 && v.pad === added ? v : { card: cardKey, h, pad: added }); }}>
         {learning ? <View style={pad > 0 ? { marginTop: pad } : null}>{body}</View> : body}
       </Animated.View>
-      </DenseFit.Provider></LessonCaption.Provider></ArtReport.Provider></ArtFit.Provider>
+      </TightFit.Provider></DenseFit.Provider></LessonCaption.Provider></ArtReport.Provider></ArtFit.Provider>
     </ScrollView>
     {/* The result sheet dims the lesson behind it (taps still reach the ▶ beside sent bubbles). */}
     {sheetUp && !collapsed ? <Animated.View pointerEvents="none" entering={DimIn} style={s.dim} /> : null}
