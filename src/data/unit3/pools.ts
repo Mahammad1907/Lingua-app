@@ -136,7 +136,7 @@ export const unit3Pools: Record<string, TaskWithReview[]> = {
   a1_en_b3_d8: [
     task('b3_d8_p1',
       choiceTask('Cavab ver', 'Salamlaşma, haradan olmaq və “bəs sən?”.', 'Dil klubunda yeni tanış deyir: “Hello! Where are you from?”\nSən Bakıdansan. Nə cavab verirsən?', ["I'm from Baku. And you?", "I'm fine, thanks.", 'Yes, I do.'], "I'm from Baku. And you?",
-        { "I'm fine, thanks.": 'Halını yox, haradan olduğunu soruşur.', 'Yes, I do.': 'Bu, bəli-xeyr sualının cavabıdır, burada isə “haradan” soruşulur.' }, ex("I'm from Baku. And you?", 'Where are you from? — I’m from [ölkə]. And you? — bəs sən?', 'Where are you from? — I’m from [ölkə].', "I'm from Baku. And you?")),
+        { "I'm fine, thanks.": 'Halını yox, haradan olduğunu soruşur.', 'Yes, I do.': 'Bu, bəli-xeyr sualının cavabıdır, burada isə “haradan” soruşulur.' }, ex("I'm from Baku. And you?", 'Where are you from? — I’m from Baku. And you? — bəs sən?', 'Where are you from? — I’m from Baku.', "I'm from Baku. And you?")),
       choiceTask('Cavab ver', 'Salamlaşma, haradan olmaq və “bəs sən?”.', 'Klubda yanındakı qız deyir: “Hello! Where are you from?”\nSən Azərbaycandansan. Nə cavab verirsən?', ["I'm from Azerbaijan. And you?", 'Nice to meet you.', "No, I don't."], "I'm from Azerbaijan. And you?",
         { 'Nice to meet you.': 'Bu, tanışlıqda deyilir, sual isə haradan olduğunu soruşur.', "No, I don't.": 'Bu, bəli-xeyr sualının cavabıdır.' }, ex("I'm from Azerbaijan. And you?", 'Where are you from? — I’m from [ölkə]. And you? — bəs sən?', 'Where are you from? — I’m from [ölkə].', "I'm from Azerbaijan. And you?"))),
     task('b3_d8_p2',
