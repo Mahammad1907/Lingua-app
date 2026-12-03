@@ -18,9 +18,9 @@ export function choiceTask(title: string, why: string, prompt: string, options: 
 }
 
 /** “Kim nə dedi?”: sentences to meanings, plus one extra meaning. */
-export function matchTask(title: string, why: string, rows: MatchTask['rows'], extra: string[], reason: string, rule: string, example: string): MatchBody {
+export function matchTask(title: string, why: string, rows: MatchTask['rows'], extra: string[], reason: string, rule: string, example: string, prompt = 'Hər cümləyə mənasını qoş.'): MatchBody {
   return {
-    type: 'match', title, why, prompt: 'Hər cümləyə mənasını qoş.', rows, extra,
+    type: 'match', title, why, prompt, rows, extra,
     variants: [other('Bir cümlənin mənası yerində deyil.', ex(rows.map(r => `${r.en} — ${r.az}`).join('; '), reason, rule, example))],
   };
 }
