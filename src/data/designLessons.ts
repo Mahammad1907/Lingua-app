@@ -2,6 +2,7 @@
 // Order matters: scripts/check-taught.cjs counts words as taught in this order.
 import type { DesignLesson } from './designLessonTypes';
 import { lesson1Design } from './lesson1Design';
+import { unit1Pools } from './unit1/pools';
 import { unit1Lessons } from './unit1';
 import { unit1Exam } from './unit1/exam';
 import { unit2Exam, unit2Lessons } from './unit2';
@@ -10,5 +11,6 @@ import { unit4Exam, unit4Lessons } from './unit4';
 import { withExplains } from './explainCards';
 
 // Müəllim izahı cards are added to every lesson here (src/data/explainCards.ts, 21 Nov 2026).
-export const designLessons: DesignLesson[] = [lesson1Design, ...unit1Lessons, ...unit1Exam, ...unit2Lessons, ...unit2Exam, ...unit3Lessons, ...unit3Exam, ...unit4Lessons, ...unit4Exam].map(withExplains);
+// Lesson 1 gets its repeat pool here (the pools live in unit1/pools.ts).
+export const designLessons: DesignLesson[] = [{ ...lesson1Design, pool: unit1Pools[lesson1Design.id] }, ...unit1Lessons, ...unit1Exam, ...unit2Lessons, ...unit2Exam, ...unit3Lessons, ...unit3Exam, ...unit4Lessons, ...unit4Exam].map(withExplains);
 export const getDesignLesson = (id: string) => designLessons.find(l => l.id === id);

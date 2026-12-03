@@ -81,6 +81,8 @@ for (const raw of designLessons) {
     if (L.isTask(card)) check(card, card, '');
   }
   for (const card of lesson.cards) if (L.isTask(card) && card.review) check(card, L.reviewTask(lesson, card.id), ' (təkrar)');
+  // Repeat pool (3 Dec 2026): pool tasks come after the whole lesson, so they may use every word the lesson taught.
+  for (const t of raw.pool ?? []) if (L.isTask(t)) { check(t, t, ' (pool)'); if (t.review) check(t, L.reviewTask(lesson, t.id), ' (pool, təkrar)'); }
   here.forEach(w => known.add(w));
 }
 

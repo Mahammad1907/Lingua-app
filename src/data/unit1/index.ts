@@ -7,6 +7,7 @@ import { lesson5 } from './lesson5';
 import { lesson6 } from './lesson6';
 import { lesson7 } from './lesson7';
 import { lesson8 } from './lesson8';
+import { unit1Pools } from './pools';
 
 // Screen order per lesson (user, 13 Nov 2026): lessons must not follow one template, the same screen type never
 // comes twice in a row, and speaking is spread through the lesson instead of piling up at the end.
@@ -14,7 +15,7 @@ import { lesson8 } from './lesson8';
 function ordered(lesson: DesignLesson, ids: string[]): DesignLesson {
   const byId = new Map(lesson.cards.map(c => [c.id.split('_').pop()!, c]));
   if (ids.length !== lesson.cards.length || ids.some(id => !byId.has(id))) throw new Error(`${lesson.id}: card order does not list every card`);
-  return { ...lesson, cards: ids.map((id, i) => { const c = byId.get(id)!; return 'number' in c ? { ...c, number: i + 1 } : c; }) as DesignLesson['cards'] };
+  return { ...lesson, pool: unit1Pools[lesson.id] ?? lesson.pool, cards: ids.map((id, i) => { const c = byId.get(id)!; return 'number' in c ? { ...c, number: i + 1 } : c; }) as DesignLesson['cards'] };
 }
 
 // 27 Nov 2026 (user): Bölmə 1 lessons are whole (not split into parts); tasks that asked the same answer a third time were removed (d2_c07, d7_c06, d7_c12).
