@@ -2,14 +2,17 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Stack, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
+    ScrollView,
     StyleSheet,
     Text,
     TouchableOpacity,
     View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function Welcome() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const [level, setLevel] = useState('A1');
   const [language, setLanguage] = useState('en');
 
@@ -47,7 +50,14 @@ export default function Welcome() {
           gestureEnabled: false,
         }}
       />
-      <View style={styles.container}>
+      <ScrollView
+        style={styles.screen}
+        contentContainerStyle={[
+          styles.container,
+          { paddingTop: insets.top + 40, paddingBottom: insets.bottom + 24 },
+        ]}
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.content}>
           <Text style={styles.emoji}>🎉</Text>
           <Text style={styles.title}>Hazırsan!</Text>
@@ -87,22 +97,23 @@ export default function Welcome() {
             </Text>
           </TouchableOpacity>
         </View>
-      </View>
+      </ScrollView>
     </>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
     backgroundColor: '#0a0a0a',
+  },
+  container: {
+    flexGrow: 1,
     paddingHorizontal: 25,
-    paddingTop: 80,
-    paddingBottom: 40,
     justifyContent: 'space-between',
   },
   content: {
-    flex: 1,
+    marginBottom: 20,
   },
   emoji: {
     fontSize: 80,

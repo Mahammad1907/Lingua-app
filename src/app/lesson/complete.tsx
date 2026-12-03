@@ -4,11 +4,14 @@ import { useEffect, useState } from 'react';
 import {
   Animated,
   Image,
+  ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
 import { colors } from '../../constants/colors';
 import { getLessonById } from '../../data/lessons';
@@ -69,6 +72,13 @@ export default function CompleteScreen() {
   const lesson = getLessonById(id || '');
 
   const streak = useUserStore((s) => s.streak);
+  const insets = useSafeAreaInsets();
+  const { width: screenWidth, height: screenHeight } = useWindowDimensions();
+  // Maskot ekran ölçüsünə görə kiçilir ki, kiçik telefonlarda düymələr görünsün
+  const mascotSize = Math.round(
+    Math.max(140, Math.min(380, screenWidth - 40, screenHeight * 0.28))
+  );
+  const mascotOverlap = Math.round(mascotSize * 0.2);
 
   const [mascotFade] = useState(() => new Animated.Value(0));
   const [messageFade] = useState(() => new Animated.Value(0));
@@ -118,13 +128,27 @@ export default function CompleteScreen() {
         colors={['#0a0a1a', '#1e1b4b', '#0a0a1a']}
         style={styles.background}
       >
-        <View style={styles.container}>
+        <ScrollView
+          style={styles.scroll}
+          contentContainerStyle={[
+            styles.container,
+            {
+              paddingTop: insets.top + 10,
+              paddingBottom: insets.bottom + 20,
+            },
+          ]}
+          showsVerticalScrollIndicator={false}
+          bounces={false}
+        >
           <Animated.View
-            style={[styles.mascotWrapper, { opacity: mascotFade }]}
+            style={[
+              styles.mascotWrapper,
+              { opacity: mascotFade, marginBottom: -mascotOverlap },
+            ]}
           >
             <Image
               source={getMascot()}
-              style={styles.mascot}
+              style={{ width: mascotSize, height: mascotSize }}
               resizeMode="contain"
             />
           </Animated.View>
@@ -253,7 +277,7 @@ export default function CompleteScreen() {
               <Text style={styles.secondaryButtonText}>Ana səhifə</Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </ScrollView>
       </LinearGradient>
     </>
   );
@@ -261,24 +285,18 @@ export default function CompleteScreen() {
 
 const styles = StyleSheet.create({
   background: { flex: 1 },
+  scroll: { flex: 1 },
   container: {
-    flex: 1,
+    flexGrow: 1,
     paddingHorizontal: 20,
-    paddingTop: 10,
-    paddingBottom: 20,
     justifyContent: 'space-between',
+    gap: 12,
   },
   mascotWrapper: {
     alignItems: 'center',
-    marginBottom: -60,
-  },
-  mascot: {
-    width: 380,
-    height: 380,
   },
   messageWrapper: {
     alignItems: 'center',
-    marginTop: -30,
   },
   title: {
     fontSize: 32,

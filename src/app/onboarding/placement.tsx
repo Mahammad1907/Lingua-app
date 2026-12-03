@@ -8,6 +8,7 @@ import {
     TouchableOpacity,
     View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const questions = [
   {
@@ -64,6 +65,11 @@ const questions = [
 
 export default function Placement() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const safePadding = {
+    paddingTop: insets.top + 24,
+    paddingBottom: insets.bottom + 24,
+  };
   const [currentQ, setCurrentQ] = useState(0);
   const [score, setScore] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
@@ -117,7 +123,11 @@ export default function Placement() {
     else if (percent >= 40) level = 'A2';
 
     return (
-      <View style={styles.container}>
+      <ScrollView
+        style={styles.screen}
+        contentContainerStyle={[styles.resultContent, safePadding]}
+        showsVerticalScrollIndicator={false}
+      >
         <Text style={styles.emoji}>🎉</Text>
         <Text style={styles.title}>Test bitdi!</Text>
         <Text style={styles.score}>
@@ -133,7 +143,7 @@ export default function Placement() {
         <TouchableOpacity style={styles.button} onPress={handleFinish}>
           <Text style={styles.buttonText}>Davam et</Text>
         </TouchableOpacity>
-      </View>
+      </ScrollView>
     );
   }
 
@@ -144,7 +154,7 @@ export default function Placement() {
   return (
     <>
       <Stack.Screen options={{ gestureEnabled: true }} />
-      <View style={styles.container}>
+      <View style={[styles.container, safePadding]}>
         <View style={styles.progressContainer}>
           <View style={[styles.progressBar, { width: `${progress}%` }]} />
         </View>
@@ -195,12 +205,19 @@ export default function Placement() {
 }
 
 const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: '#0a0a0a',
+  },
   container: {
     flex: 1,
     backgroundColor: '#0a0a0a',
     paddingHorizontal: 25,
-    paddingTop: 60,
-    paddingBottom: 30,
+  },
+  resultContent: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    paddingHorizontal: 25,
   },
   progressContainer: {
     height: 8,
@@ -271,8 +288,7 @@ const styles = StyleSheet.create({
   emoji: {
     fontSize: 80,
     textAlign: 'center',
-    marginTop: 40,
-    marginBottom: 20,
+    marginBottom: 16,
   },
   title: {
     fontSize: 32,

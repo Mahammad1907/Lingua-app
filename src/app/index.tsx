@@ -5,15 +5,18 @@ import {
   ActivityIndicator,
   BackHandler,
   Platform,
+  ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function Index() {
   const router = useRouter();
   const [checking, setChecking] = useState(true);
+  const insets = useSafeAreaInsets();
 
   // Android back düyməsini blokla
   useEffect(() => {
@@ -63,7 +66,14 @@ export default function Index() {
           gestureEnabled: false,
         }}
       />
-      <View style={styles.container}>
+      <ScrollView
+        style={styles.screen}
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24 },
+        ]}
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.content}>
           <Text style={styles.emoji}>👋</Text>
           <Text style={styles.title}>Xoş gəldin!</Text>
@@ -95,7 +105,7 @@ export default function Index() {
             <Text style={styles.langName}>Rus dili</Text>
           </TouchableOpacity>
         </View>
-      </View>
+      </ScrollView>
     </>
   );
 }
@@ -104,6 +114,12 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#0a0a0a',
+    justifyContent: 'center',
+    paddingHorizontal: 30,
+  },
+  screen: { flex: 1, backgroundColor: '#0a0a0a' },
+  scrollContent: {
+    flexGrow: 1,
     justifyContent: 'center',
     paddingHorizontal: 30,
   },
@@ -119,7 +135,7 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: 18,
     color: '#888888',
-    marginBottom: 50,
+    marginBottom: 36,
     textAlign: 'center',
   },
   langButton: {

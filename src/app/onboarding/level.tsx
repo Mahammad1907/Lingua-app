@@ -1,14 +1,17 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Stack, useRouter } from 'expo-router';
 import {
+    ScrollView,
     StyleSheet,
     Text,
     TouchableOpacity,
     View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function LevelSelection() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
 
   const handleTest = async () => {
     await AsyncStorage.setItem('user_level', 'test');
@@ -23,7 +26,14 @@ export default function LevelSelection() {
   return (
     <>
       <Stack.Screen options={{ gestureEnabled: true }} />
-      <View style={styles.container}>
+      <ScrollView
+        style={styles.screen}
+        contentContainerStyle={[
+          styles.container,
+          { paddingTop: insets.top + 32, paddingBottom: insets.bottom + 24 },
+        ]}
+        showsVerticalScrollIndicator={false}
+      >
         <Text style={styles.emoji}>📊</Text>
         <Text style={styles.title}>Səviyyəni bilirsən?</Text>
         <Text style={styles.subtitle}>
@@ -75,17 +85,20 @@ export default function LevelSelection() {
             <Text style={styles.optionDesc}>Sərbəst danışıram</Text>
           </View>
         </TouchableOpacity>
-      </View>
+      </ScrollView>
     </>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
     backgroundColor: '#0a0a0a',
+  },
+  container: {
+    flexGrow: 1,
+    justifyContent: 'center',
     paddingHorizontal: 25,
-    paddingTop: 80,
   },
   emoji: {
     fontSize: 60,
@@ -103,7 +116,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#888888',
     textAlign: 'center',
-    marginBottom: 40,
+    marginBottom: 32,
   },
   optionButton: {
     flexDirection: 'row',
