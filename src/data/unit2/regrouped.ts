@@ -84,7 +84,7 @@ export function lesson7Parts(src: DesignLesson[]): DesignLesson[] {
       id: 'a1_en_b2_d7b', order: 34, part: 3, title: 'Yaşını de',
       intro: { id: y('c01'), subtitle: 'İdman zalında qeydiyyat: yaşını deyir və yazırsan.',
         goals: [{ icon: 'chat', text: 'Yaşımı deyə və yaza bilirəm.' }, { icon: 'wave', text: '25 kimi rəqəmləri eşidib tanıyıram.' }] },
-      cards: [y('c14'), y('c06'), y('c15'), y('c08'), y('c10'), y('c16'), y('c09'), y('c12'), y('c11')],
+      cards: [y('c06'), y('c15'), y('c08'), y('c14'), y('c10'), y('c16'), y('c09'), y('c12'), y('c11')],
       done: ['Dərs 7 · 3-cü hissə tamamlandı', 'Artıq yaşını deyir, yazır və formaya yaza bilirsən.'],
       goals: [
         { group: 'Tanıma', text: 'Yaş söhbətini, 25 kimi rəqəmləri və “years old”u anlamaq', tasks: [y('c14'), y('c15'), y('c12')] },
