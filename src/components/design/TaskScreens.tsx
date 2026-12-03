@@ -52,7 +52,9 @@ export function TapText({ text: raw, style, onWord }: { text: string; style: any
   const parts = text.split(/(\s+)/);
   return <Text style={style}>{parts.map((p, i) => {
     const word = p.replace(/^[“"(]+|[.,!?”")…]+$/g, '');
-    return word && glossOf(word) ? <Text key={i} onPress={() => onWord(word)} suppressHighlighting={false} style={{ textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: d.lavenderMist }}>{p}</Text> : p;
+    const g = word ? glossOf(word) : undefined;
+    // New word (Bölmə 5+): purple, bold, light-lavender background, still inside the sentence; known words: dotted underline.
+    return g ? <Text key={i} onPress={() => { tapHaptic(); onWord(word); }} suppressHighlighting={false} style={g.isNew ? { color: d.purple, backgroundColor: d.purpleSoft, ...font.extrabold } : { textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: d.lavenderMist }}>{p}</Text> : p;
   })}</Text>;
 }
 

@@ -102,22 +102,66 @@ export function MainButton({ label, onPress, disabled, tone = 'purple', arrow }:
   </Pressable>;
 }
 
-export function Sheet({ visible, onClose, children, title, icon, right, tall, dismissible = true, onDismiss }: { visible: boolean; onClose: () => void; children: ReactNode; title?: string; icon?: IconName; right?: ReactNode; tall?: boolean; dismissible?: boolean; onDismiss?: () => void }) {
+export function Sheet({ visible, onClose, children, title, icon, right, tall, dismissible = true, onDismiss, top }: { visible: boolean; onClose: () => void; children: ReactNode; title?: string; icon?: IconName; right?: ReactNode; tall?: boolean; dismissible?: boolean; onDismiss?: () => void;
+  /** Replaces the title row's left side (e.g. the “YENİ SÖZ” mark); ✕ stays on the right. */ top?: ReactNode }) {
   const insets = useSafeAreaInsets();
-  return <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} onDismiss={onDismiss} statusBarTranslucent>
-    {dismissible ? <Pressable accessibilityLabel="Bağla" style={s.backdrop} onPress={onClose} /> : <View style={s.backdrop} />}
-    <View style={[s.sheet, { paddingBottom: Math.max(18, insets.bottom + 8) }, tall && { maxHeight: '86%' }]}>
+  // White panel (3 Dec 2026, user's design, every sheet): white, 28 corners, light-gray handle and ✕,
+  // light backdrop that fades in while the panel springs up; on close it slides down before the Modal hides.
+  const [shown, setShown] = useState(visible);
+  const anim = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    if (visible) { setShown(true); anim.setValue(0); Animated.spring(anim, { toValue: 1, damping: 22, stiffness: 220, mass: 1, useNativeDriver: true }).start(); }
+    else if (shown) Animated.timing(anim, { toValue: 0, duration: 180, useNativeDriver: true }).start(() => setShown(false));
+  }, [visible]); // eslint-disable-line react-hooks/exhaustive-deps
+  const slide = { transform: [{ translateY: anim.interpolate({ inputRange: [0, 1], outputRange: [600, 0] }) }] };
+  return <Modal visible={shown} transparent animationType="none" onRequestClose={onClose} onDismiss={onDismiss} statusBarTranslucent>
+    <Animated.View style={[StyleSheet.absoluteFill, { opacity: anim.interpolate({ inputRange: [0, 1], outputRange: [0, 1], extrapolate: 'clamp' }) }]}>
+      {dismissible ? <Pressable accessibilityLabel="Bağla" style={s.backdrop} onPress={onClose} /> : <View style={s.backdrop} />}
+    </Animated.View>
+    <Animated.View style={[s.sheet, { paddingBottom: Math.max(18, insets.bottom + 8) }, tall && { maxHeight: '86%' }, slide]}>
       <View style={s.handle} />
       <View style={s.sheetTop}>
         <View style={s.sheetTitleRow}>
+          {top}
           {icon ? <View style={s.sheetIcon}><Icon name={icon} size={24} color={d.purple} /></View> : null}
           {title ? <Text accessibilityRole="header" style={s.sheetTitle}>{title}</Text> : null}
         </View>
-        <View style={s.sheetActions}>{right}<Pressable accessibilityRole="button" accessibilityLabel="Bağla" onPress={onClose} hitSlop={8} style={s.closeBtn}><Icon name="close" size={18} color={d.ink} /></Pressable></View>
+        <View style={s.sheetActions}>{right}<Pressable accessibilityRole="button" accessibilityLabel="Bağla" onPress={onClose} hitSlop={8} style={s.closeBtn}><Icon name="close" size={16} color="#64748B" /></Pressable></View>
       </View>
       <ScrollView bounces={false} contentContainerStyle={{ gap: 10 }}>{children}</ScrollView>
-    </View>
+    </Animated.View>
   </Modal>;
+}
+
+/** The word-meaning panel's body (3 Dec 2026, user's design): word + reading with our own speed · ▶, a light card with
+ *  “MƏNASI” (and “BU CÜMLƏDƏ” when written), and for a new word the “Lüğətimə əlavə olundu” strip. */
+export function GlossBody({ word, reading, meaning, role, context, isNew, rate, onRate, onPlay, note }: { word: string; reading?: string; meaning?: string; role?: string; context?: string; isNew?: boolean; rate: number; onRate: () => void; onPlay: () => void; note?: string }) {
+  return <View style={{ gap: 14 }}>
+    <View style={s.glossHead}>
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text accessibilityRole="header" style={s.glossWord}>{word}</Text>
+        {reading ? <Text style={s.glossReading}>{reading}</Text> : null}
+      </View>
+      <Pressable accessibilityRole="button" accessibilityLabel={`Sürət ${rate}x. Dəyişmək üçün toxun`} onPress={() => { tapHaptic(); onRate(); }} hitSlop={6} style={({ pressed }) => [s.slowPill, s.slowPillSmall, pressed && { opacity: .8 }]}>
+        <Text style={s.slowPillText}>{rate}x</Text>
+      </Pressable>
+      <Pop accessibilityRole="button" accessibilityLabel={`Dinlə: ${word}`} onPress={() => { tapHaptic(); onPlay(); }} style={[s.play, s.playSmall, { paddingLeft: 3 }]}>
+        <Icon name="play" size={24} color="#fff" />
+      </Pop>
+    </View>
+    {meaning || context ? <View style={s.glossCard}>
+      {meaning ? <View style={{ gap: 4 }}><Text style={s.glossLabel}>MƏNASI</Text><Text style={s.glossMeaning}>{meaning}</Text>{role ? <Text style={s.glossRole}>{role}</Text> : null}</View> : null}
+      {meaning && context ? <View style={s.glossLine} /> : null}
+      {context ? <View style={{ gap: 4 }}><Text style={s.glossLabel}>BU CÜMLƏDƏ</Text><Text style={s.glossRole}>{context}</Text></View> : null}
+    </View> : null}
+    {isNew ? <View style={s.glossSaved}><Icon name="tag" size={18} color={d.purple} /><Text style={s.glossSavedText}>Lüğətimə əlavə olundu</Text></View> : null}
+    {note ? <Text style={ds.small}>{note}</Text> : null}
+  </View>;
+}
+
+/** “YENİ SÖZ” mark for the panel's top row. */
+export function NewWordMark() {
+  return <View style={s.newMark}><Icon name="sparkle" size={14} color={d.purple} /><Text style={s.newMarkText}>YENİ SÖZ</Text></View>;
 }
 
 export function SheetOption({ label, icon, note, onPress, highlight }: { label: string; icon: IconName; note?: string; onPress: () => void; highlight?: boolean }) {
@@ -253,15 +297,27 @@ const s = StyleSheet.create({
   capsuleText: { color: d.purple, fontSize: 16, ...font.semibold },
   main: { minHeight: 60, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 10, paddingHorizontal: 20 },
   mainText: { color: '#fff', fontSize: 20, ...font.bold },
-  backdrop: { flex: 1, backgroundColor: 'rgba(42,18,64,.35)' },
-  sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: '#F4EEFD', borderTopLeftRadius: 30, borderTopRightRadius: 30, paddingHorizontal: 20, paddingTop: 10, gap: 10, maxHeight: '75%', ...shadow },
-  handle: { alignSelf: 'center', width: 48, height: 6, borderRadius: 3, backgroundColor: '#C5ADF2' },
+  backdrop: { flex: 1, backgroundColor: 'rgba(15,23,42,.25)' },
+  sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: '#FFFFFF', borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 20, paddingTop: 10, gap: 10, maxHeight: '75%', ...shadow },
+  handle: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: '#E2E8F0' },
   sheetTop: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 },
   sheetTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1, paddingTop: 6 },
   sheetIcon: { width: 44, height: 44, borderRadius: 22, backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center' },
   sheetTitle: { color: d.ink, fontSize: 26, lineHeight: 32, ...font.extrabold, flexShrink: 1 },
   sheetActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  closeBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center', ...shadow },
+  closeBtn: { width: 36, height: 36, borderRadius: 18, backgroundColor: '#F1F5F9', alignItems: 'center', justifyContent: 'center' },
+  glossHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  glossWord: { color: d.ink, fontSize: 30, lineHeight: 36, ...font.extrabold },
+  glossReading: { color: '#64748B', fontSize: 16, lineHeight: 20, ...font.semibold },
+  glossCard: { backgroundColor: '#F6F7FB', borderRadius: 18, borderWidth: 1, borderColor: '#EEF0F4', padding: 16, gap: 12 },
+  glossLabel: { color: '#94A3B8', fontSize: 12, letterSpacing: .8, ...font.extrabold },
+  glossMeaning: { color: d.ink, fontSize: 22, lineHeight: 28, ...font.extrabold },
+  glossRole: { color: '#475569', fontSize: 16, lineHeight: 22, ...font.semibold },
+  glossLine: { height: 1, backgroundColor: '#EEF0F4' },
+  glossSaved: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#F5F3FF', borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12 },
+  glossSavedText: { color: d.purple, fontSize: 15, ...font.bold },
+  newMark: { flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'center', backgroundColor: '#F5F3FF', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 },
+  newMarkText: { color: d.purple, fontSize: 12, letterSpacing: .8, ...font.extrabold },
   option: { flexDirection: 'row', alignItems: 'center', gap: 18, minHeight: 56, paddingHorizontal: 20, borderRadius: radius.field, borderWidth: 1.5, borderColor: d.borderStrong, backgroundColor: '#F2EAFE' },
   optionOrange: { backgroundColor: d.orangeSoft, borderColor: d.orange },
   optionText: { color: d.ink, fontSize: 19, ...font.bold },

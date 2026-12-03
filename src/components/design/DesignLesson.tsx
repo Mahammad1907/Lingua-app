@@ -44,7 +44,7 @@ import { DragBoard, ProfileCard } from './NewTaskScreens';
 import { PhotoCard } from './PhotoCard';
 import { ordinal } from '../../utils/ordinal';
 import { isEnglish, ExplainSheet, MenuPopover, ReportSheet, ResultPanel } from './LessonSheets';
-import { AudioPanel, Capsule, DenseFit, accentTitle, Card, Chip, ChoiceOption, Field, Header, KindChip, LessonCaption, MainButton, Sheet, SheetOption, SituationCard, ds, nameSlot } from './parts';
+import { AudioPanel, Capsule, GlossBody, NewWordMark, DenseFit, accentTitle, Card, Chip, ChoiceOption, Field, Header, KindChip, LessonCaption, MainButton, Sheet, SheetOption, SituationCard, ds, nameSlot } from './parts';
 import { d, shadow, font } from './theme';
 import { sceneImage } from '../../config/sceneImages';
 import { glossOf } from '../../data/unit1/glossary';
@@ -204,7 +204,10 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   const [collapsed, setCollapsed] = useState(false);
   const [hintUsed, setHintUsed] = useState(false); const [sampleShown, setSampleShown] = useState(false);
   // A word whose meaning is open; looking a word up during a task counts as help.
-  const [gloss, setGloss] = useState(''); const [peeked, setPeeked] = useState(false);
+  const [gloss, setGloss] = useState('');
+  const lastGloss = useRef('');
+  const [glossRate, setGlossRate] = useState(1); // meaning panel's own speed, starts at 1x
+  const [peeked, setPeeked] = useState(false);
   const [voiceRetry, setVoiceRetry] = useState(false); const [voiceRetried, setVoiceRetried] = useState(false);
   const [voiceBusy, setVoiceBusy] = useState(false);
   // Audio state.
@@ -722,7 +725,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     // Tapping an English option reads it aloud (20 Nov 2026) — not in exams, and not in listening tasks, where it would give the answer away.
     const sayOption = (o: string) => !lesson.exam && !lesson.skillCheck && !listeningTask && /[A-Za-z]/.test(o) && !/[əğıöüçşƏĞİÖÜÇŞ]/.test(o) && o.split(/[^A-Za-z'’]+/).some(w => w && glossOf(w));
     // Bacarıq yoxlaması measures without help: no word meanings either.
-    const lookUp = result || lesson.skillCheck ? undefined : (w: string) => { setGloss(w); if (!peeked) { setPeeked(true); (attempt && useUserStore.getState().useHelp(attempt)); } };
+    const lookUp = result || lesson.skillCheck ? undefined : (w: string) => { setGloss(w); setGlossRate(1); if (!peeked) { setPeeked(true); (attempt && useUserStore.getState().useHelp(attempt)); } };
     // Word tiles: punctuation is never a tile; the sentence's own end mark is added automatically.
     const tiles = task.type === 'write' && task.tiles ? task.tiles.filter(t => !/^[.,!?]+$/.test(t)) : undefined;
     const endMark = task.type === 'write' && task.tiles ? (task.rule.answers[0]?.match(/[.!?]$/)?.[0] ?? '') : '';
@@ -945,11 +948,14 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       onPress={() => { setHelpOpen(false); stopAudio(); setTextShown(true); setTextVisible(true); (attempt && useUserStore.getState().useHelp(attempt)); }} /> : null}
   </Sheet> : null;
 
-  const glossInfo = gloss ? glossOf(gloss) : undefined;
-  const glossSheet = <Sheet visible={Boolean(gloss)} onClose={() => setGloss('')} title={gloss}>
-    {glossInfo ? <><Text style={ds.strong}>{glossInfo.az}</Text>{glossInfo.role ? <Text style={ds.body}>{glossInfo.role}</Text> : null}</> : null}
-    <PlayButton onPress={() => speak(gloss)} size={48} label={`Dinlə: ${gloss}`} />
-    {task && peeked ? <Text style={ds.small}>Bu tapşırıqda söz mənasına baxdın — nəticə “Köməklə” qeyd olunacaq.</Text> : null}
+  if (gloss) lastGloss.current = gloss; // the word stays while the panel slides down
+  const glossWord = lastGloss.current;
+  const glossInfo = glossWord ? glossOf(glossWord) : undefined;
+  const glossSheet = <Sheet visible={Boolean(gloss)} onClose={() => setGloss('')} top={glossInfo?.isNew ? <NewWordMark /> : undefined}>
+    <GlossBody word={glossWord} reading={glossInfo?.reading} meaning={glossInfo?.az} role={glossInfo?.role} isNew={glossInfo?.isNew}
+      rate={glossRate} onRate={() => setGlossRate(nextOf(glossRate))}
+      onPlay={() => { const saved = rateRef.current; rateRef.current = glossRate; speak(glossWord); rateRef.current = saved; }}
+      note={task && peeked ? 'Bu tapşırıqda söz mənasına baxdın — nəticə “Köməklə” qeyd olunacaq.' : undefined} />
   </Sheet>;
 
   return <KeyboardAvoidingView style={[s.screen, { paddingTop: insets.top }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>

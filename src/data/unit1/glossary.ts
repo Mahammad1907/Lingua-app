@@ -1,5 +1,7 @@
 // Meaning and job of every English word used in Bölmə 1, for “tap a word” and the word-by-word explanation.
-export interface Gloss { az: string; role?: string }
+export interface Gloss { az: string; role?: string;
+  /** From Bölmə 5 (3 Dec 2026): reading shown next to the word, and “new word” = highlighted in tasks, “YENİ SÖZ” mark. */
+  reading?: string; isNew?: boolean }
 
 export const GLOSSARY: Record<string, Gloss> = {
   hello: { az: 'salam', role: 'görüşü başladır' },
