@@ -66,7 +66,7 @@ export const lesson2: DesignLesson = {
       shortForm: { full: "It is", short: "It's" },
       word: "It's zero five zero…", pronunciation: '/ɪts ˈzɪroʊ faɪv ˈzɪroʊ/', reading: 'its zirou fayv zirou…', az: 'Nömrəm 050…-dir.',
       structure: ["It's + nömrə"],
-      notes: ['Nömrə rəqəm-rəqəm deyilir: four five, “qırx beş” kimi yox.'],
+      notes: ['Rəqəm-rəqəm deyilir: four five, “qırx beş” yox.'],
       example: MY, exampleAz: 'Nömrəm 050 321 45 67-dir.',
     },
     {
@@ -226,7 +226,7 @@ export const lesson2Part2: DesignLesson = {
     {
       // “Söhbəti tamamla” (20 Nov 2026): turns are ready, one word is missing. Each section keeps both kinds.
       type: 'choice', id: 'u2d2_c14', number: 14, title: 'Söhbəti tamamla', why: 'Nömrə yoxlandı və təsdiq olundu.', hint: 'Oğlan “Is that right?” soruşdu — qız nömrənin düz olduğunu deyir.',
-      prompt: 'Kursda nömrə mübadiləsi.\nSöhbətdə bir söz əskikdir. Düzgün sözü seç.',
+      prompt: 'Kursda nömrə mübadiləsi. Əskik sözü seç.',
       dialog: [{ from: 'B', text: "What's your phone number?" }, { from: 'G', text: "It's zero five one, four four two, three eight, nine six." }, { from: 'B', text: 'Zero five one, four four two, three eight, nine six. Is that right?' }],
       gap: { speaker: 'G', before: "Yes, that's", after: '.' }, options: ['right', 'fine', 'name'], answer: 'right',
       variants: [
@@ -235,7 +235,7 @@ export const lesson2Part2: DesignLesson = {
       ],
       review: {
         title: 'Söhbəti tamamla', why: 'Yavaş danışmağı xahiş etdin.', hint: 'Nömrə çox sürətli deyildi — nə xahiş edirsən?',
-        prompt: 'Ofisdə nömrə mübadiləsi.\nSöhbətdə bir söz əskikdir. Düzgün sözü seç.',
+        prompt: 'Ofisdə nömrə mübadiləsi. Əskik sözü seç.',
         dialog: [{ from: 'G', text: "What's your phone number?" }, { from: 'B', text: "It's oh seven oh, two two one, eight eight, three oh." }],
         gap: { speaker: 'G', before: 'Sorry? More', after: ', please.' }, options: ['slowly', 'again', 'right'], answer: 'slowly',
         variants: [

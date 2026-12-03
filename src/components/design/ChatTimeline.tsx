@@ -31,7 +31,7 @@ export function ChatTimeline({ partner, from, lines, steps, editing, checked, he
     if (lastSent >= 0 && lastSent + 1 < steps.length && shown <= lastSent + 1 && typingAfter !== lastSent) setTypingAfter(lastSent);
   }, [lastSent]); // eslint-disable-line react-hooks/exhaustive-deps
   return <View style={[s.card, shadow]}>
-    <View style={s.head}>
+    <View style={[s.head, dense && { paddingVertical: 6 }]}>
       <Avatar who={from} size={dense ? 34 : 44} />
       <Text style={s.name} numberOfLines={1}>{nameSlot(partner)}</Text>
       {help}

@@ -223,7 +223,7 @@ export const lesson1Design: DesignLesson = {
       ],
       variants: twoVariants,
       review: {
-        scenes: ['d1/video-start', 'd1/video-end'], title: 'İki mesajı özün yaz', prompt: 'Qısa video zəngin var. Zəngdən əvvəl çatda salam, zəngdən sonra sağollaşma mesajı yaz.',
+        scenes: ['d1/video-start', 'd1/video-end'], title: 'İki mesajı özün yaz', prompt: 'Video zəngdən əvvəl salam, sonra sağollaşma mesajı yaz.',
         hint: 'Birinci mesajda zəng başlayır, ikincidə bitir.',
         thread: { partner: 'Tanışın', from: 'B', lines: [{ from: 'B', text: '👋' }], pills: ['19:00 · Zəngdən əvvəl', '📹 Zəng bitdi · 19:20'], replies: ['😊', '👋'] },
         fields: [

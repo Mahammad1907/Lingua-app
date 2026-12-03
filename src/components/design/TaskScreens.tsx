@@ -110,12 +110,12 @@ export function SayBubble({ who, text, onPlay, onSlow, playing, onWord }: { who:
   // One row (30 Nov 2026, screen check: “Söhbəti tamamla” was up to 255 pt too tall): avatar · sentence · ▶ —
   // the ▶ no longer takes its own row under the text, the avatar is smaller. Text size stays.
   const dense = useContext(DenseFit);
-  return <View style={[s.sayCard, dense && { padding: 10 }, shadow]}>
-    <Avatar who={who} size={dense ? 36 : 44} />
+  return <View style={[s.sayCard, dense && { padding: 8, gap: 10 }, shadow]}>
+    <Avatar who={who} size={dense ? 32 : 44} />
     <View style={{ flex: 1 }}>
       <TapText text={text} style={s.sayText} onWord={onWord} />
     </View>
-    {onPlay ? <PlayButton onPress={onPlay} playing={playing} size={dense ? 36 : 40} /> : null}
+    {onPlay ? <PlayButton onPress={onPlay} playing={playing} size={dense ? 32 : 40} /> : null}
     {onSlow ? <><View style={s.vline} /><SlowButton onPress={onSlow} /></> : null}
   </View>;
 }
@@ -242,18 +242,20 @@ export function GapSentence({ before, after, options, value, onPick, onSay, mark
   // the choices as large white capsules at the bottom. Dinlə works only after the check (before, it would give the answer).
   const color = mark === 'correct' ? d.greenText : mark === 'wrong' ? d.redText : d.purple;
   const words = (x: string) => nameSlot(x).split(/\s+/).filter(Boolean);
+  // Compact (3 Dec 2026, screen check): the sentence 26 pt instead of 32 and lower choice pills — only when the screen does not fit.
+  const dense = useContext(DenseFit);
+  const gt = dense ? s.gapTextDense : null;
   const sentence = pieces
-    ? <Text style={[s.gapText, s.gapCenter]}>{pieces.map((p, i) => <Text key={i} style={i === lit ? { color: d.greenText, backgroundColor: d.greenSoft } : null}>{nameSlot(p)}{p.endsWith('-') || i === pieces.length - 1 ? '' : ' '}</Text>)}</Text>
+    ? <Text style={[s.gapText, gt, s.gapCenter]}>{pieces.map((p, i) => <Text key={i} style={i === lit ? { color: d.greenText, backgroundColor: d.greenSoft } : null}>{nameSlot(p)}{p.endsWith('-') || i === pieces.length - 1 ? '' : ' '}</Text>)}</Text>
     : <View style={s.gapFlow}>
-      {words(before).map((w, i) => <Text key={`b${i}`} style={s.gapText}>{w}</Text>)}
+      {words(before).map((w, i) => <Text key={`b${i}`} style={[s.gapText, gt]}>{w}</Text>)}
       <View style={[s.gapCap, value ? { borderColor: color, backgroundColor: mark === 'correct' ? d.greenSoft : mark === 'wrong' ? d.redSoft : d.purpleSoft } : null]}>
-        <Text style={[s.gapText, { color: value ? color : '#B8BCCB' }]}>{value ? nameSlot(value) : '      '}</Text></View>
-      {words(after).map((w, i) => <Text key={`a${i}`} style={[s.gapText, i === 0 && /^[.,!?]/.test(w) && { marginLeft: -8 }]}>{w}</Text>)}
+        <Text style={[s.gapText, gt, { color: value ? color : '#B8BCCB' }]}>{value ? nameSlot(value) : '      '}</Text></View>
+      {words(after).map((w, i) => <Text key={`a${i}`} style={[s.gapText, gt, i === 0 && /^[.,!?]/.test(w) && { marginLeft: -8 }]}>{w}</Text>)}
     </View>;
   // Natural height (29 Nov 2026): no flex stretching — the lesson screen centres the work area itself.
-  const dense = useContext(DenseFit);
-  return <View style={{ gap: dense ? 10 : 18 }}>
-    <View style={{ gap: dense ? 10 : 22 }}>
+  return <View style={{ gap: dense ? 8 : 18 }}>
+    <View style={{ gap: dense ? 8 : 22 }}>
       {sentence}
       <View style={s.gapTools}>
         <Pressable accessibilityRole="button" accessibilityState={{ disabled: !onReplay }} disabled={!onReplay} accessibilityLabel="Dinlə" onPress={() => { tapHaptic(); onReplay?.(); }}
@@ -268,7 +270,7 @@ export function GapSentence({ before, after, options, value, onPick, onSay, mark
       {options.map(o => {
         const on = value === o;
         return <Pressable key={o} accessibilityRole="radio" accessibilityState={{ selected: on, disabled }} disabled={disabled} onPress={() => { tapHaptic(); onSay?.(o); onPick(o); }}
-          style={({ pressed }) => [s.pill, s.softShadow, on && s.pillOn, on && mark && { borderColor: color, backgroundColor: mark === 'correct' ? d.greenSoft : d.redSoft }, pressed && { transform: [{ scale: .96 }] }]}>
+          style={({ pressed }) => [s.pill, dense && { minHeight: 48 }, s.softShadow, on && s.pillOn, on && mark && { borderColor: color, backgroundColor: mark === 'correct' ? d.greenSoft : d.redSoft }, pressed && { transform: [{ scale: .96 }] }]}>
           <Text style={[s.pillText, on && { color }]}>{nameSlot(o)}</Text>
         </Pressable>;
       })}
@@ -299,7 +301,7 @@ export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, mark
       {task.rows.map((r, ri) => {
         const value = pairs[r.en], mark = marks?.[r.en], on = target === r.en && !disabled && !value;
         const slotStyle = value ? s.mSlotFilled : on ? s.mSlotActive : s.mSlotWaiting;
-        return <View key={r.en} style={[{ gap: dense ? 4 : 8, paddingVertical: dense ? 5 : 8 }, ri > 0 && { borderTopWidth: 1, borderTopColor: '#F1F5F9' }]}>
+        return <View key={r.en} style={[{ gap: dense ? 4 : 8, paddingVertical: dense ? 3 : 8 }, ri > 0 && { borderTopWidth: 1, borderTopColor: '#F1F5F9' }]}>
           <View style={[s.mTop, dense && { gap: 8 }]}>
             {r.avatar ? <View style={[s.mAvatar, dense && { width: av, height: av, borderRadius: av / 2 }]}><Image source={r.avatar} style={{ width: av, height: av }} contentFit="cover" /></View> : <Avatar who={r.from ?? 'other'} size={av} />}
             <Text style={s.mEn} numberOfLines={2}>{nameSlot(r.en)}</Text>
@@ -326,7 +328,7 @@ export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, mark
         return <Reanimated.View key={`${m}|${gone}`} entering={gone ? undefined : FadeIn.duration(180)} style={s.mCell}>
           <Pressable accessibilityRole="button" accessibilityState={{ disabled: disabled || gone }} disabled={disabled || gone}
             onPress={() => { tapHaptic(); if (reply) onSay?.(m); onPlace(m); }}
-            style={({ pressed }) => [s.mChip, dense && { minHeight: 38 }, gone ? s.mChipUsed : shadow, pressed && { transform: [{ scale: .96 }] }]}>
+            style={({ pressed }) => [s.mChip, dense && { minHeight: 34 }, gone ? s.mChipUsed : shadow, pressed && { transform: [{ scale: .96 }] }]}>
             <Text numberOfLines={2} style={[s.mChipText, gone && { color: d.purpleDisabledText }]}>{nameSlot(m)}</Text>
           </Pressable>
         </Reanimated.View>;
@@ -705,7 +707,7 @@ export function Reading({ text, left }: { text: string; left?: boolean }) {
 }
 
 function InfoRow({ icon, label, children, first, tight }: { icon: IconName; label: string; children: ReactNode; first?: boolean; tight?: boolean }) {
-  return <View style={[s.infoRow, !first && s.infoLine, tight && { paddingVertical: 6 }]}>
+  return <View style={[s.infoRow, !first && s.infoLine, tight && { paddingVertical: 4 }]}>
     <View style={s.infoIcon}><Icon name={icon} size={18} color={d.purple} /></View>
     <View style={{ flex: 1, gap: tight ? 2 : 4 }}><Text style={s.rowLabel}>{label.toLocaleUpperCase('az')}</Text>{children}</View>
   </View>;
@@ -777,7 +779,7 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
       <Pressable accessibilityRole="button" accessibilityHint="Tərcüməni görmək üçün toxun" onPress={() => setOpenLines(o => ({ ...o, [i]: !o[i] }))} style={{ flex: 1 }}>
         <Text style={s.dialogEn}>{l.en}</Text>{openLines[i] ? <Text style={s.moreAz}>{l.az}</Text> : null}</Pressable>
       <PlayButton onPress={() => onPlay(l.en)} size={tight ? 34 : 40} label={`Dinlə: ${l.en}`} />
-    </View>)}</View> : <View style={[s.banner, s.softShadow, hero && s.heroRow, hero && tight && { paddingVertical: 8 }]}>
+    </View>)}</View> : <View style={[s.banner, s.softShadow, hero && s.heroRow, hero && tight && { paddingVertical: 4 }]}>
       {/* Yeni söz with a picture (3 Dec 2026, user's design): two columns — the picture in a 104 pt lavender frame on the
           left (130 pt, 96 when tight; picture fills it, 3 Dec 2026), the phrase, reading and the [▶ | 1x] capsule centred on the right.
           Without a picture the card stays one centred column. */}
@@ -812,7 +814,7 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
         </View>
       </View> : null}
       {showStructure ? <InfoRow icon="layers" label="Quruluşu" tight={tight}><View style={[s.patterns, tight && { gap: 6 }]}>{structure.map(p => <Pattern key={p} text={p} small={tight} />)}</View></InfoRow> : null}
-      {example ? <View style={[s.infoRow, !dialog && s.infoLine, { alignItems: 'center' }, tight && { paddingVertical: 6 }]}>
+      {example ? <View style={[s.infoRow, !dialog && s.infoLine, { alignItems: 'center' }, tight && { paddingVertical: 4 }]}>
         <View style={s.infoIcon}><Icon name="chat" size={20} color={d.purple} /></View>
         <View style={{ flex: 1, gap: 1 }}><Text style={s.rowLabel}>NÜMUNƏ</Text><TapText text={example.en} style={[s.exampleEn, big > 1 && { fontSize: Math.round(18 * big) }, tight && { fontSize: 17 }]} onWord={onWord} /><Text style={[s.moreAz, word && { color: d.slate }]}>{nameSlot(example.az)}</Text></View>
         <PlayButton onPress={() => onPlay(example.en)} size={Math.round(40 * big)} label="Nümunəni dinlə" />
@@ -982,6 +984,7 @@ const s = StyleSheet.create({
   tileUsed: { backgroundColor: '#F7F3FC', borderStyle: 'dashed', borderColor: '#DCD0F0' },
   tileText: { color: d.ink, fontSize: 17, ...font.bold },
   gapText: { color: d.ink, fontSize: 32, lineHeight: 44, ...font.extrabold },
+  gapTextDense: { fontSize: 26, lineHeight: 36 },
   gapCenter: { textAlign: 'center' },
   gapFlow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', columnGap: 9, rowGap: 6 },
   gapCap: { minWidth: 96, minHeight: 52, paddingHorizontal: 14, borderRadius: 999, borderWidth: 2, borderColor: d.purple, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
@@ -1136,11 +1139,11 @@ export function FormSheet({ title, subtitle, cover, children }: { title: string;
   const dense = useContext(DenseFit);
   // With a picture (2 Dec 2026): the picture is the form's top, the title sits on it — no separate purple bar.
   return <View style={[n.form, shadow]}>
-    {cover ? <View style={{ paddingTop: 12 }}><PictureBand source={cover} title={title} subtitle={subtitle} /></View> : <View style={[n.formHead, dense && { paddingVertical: 8 }]}>
+    {cover ? <View style={{ paddingTop: dense ? 8 : 12 }}><PictureBand source={cover} title={title} subtitle={subtitle} /></View> : <View style={[n.formHead, dense && { paddingVertical: 8 }]}>
       <Icon name="doc" size={22} color="#fff" />
       <View style={{ flex: 1 }}><Text style={n.formTitle}>{title}</Text>{subtitle ? <Text style={n.formSub}>{subtitle}</Text> : null}</View>
     </View>}
-    <View style={[n.formBody, dense && { padding: 12, gap: 8 }]}>{children}</View>
+    <View style={[n.formBody, dense && { padding: 10, gap: 6 }]}>{children}</View>
   </View>;
 }
 

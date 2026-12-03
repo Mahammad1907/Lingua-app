@@ -85,7 +85,7 @@ export const lesson8: DesignLesson = {
     },
     {
       type: 'two', id: 'd8_c07', number: 7, scenes: ['d8/party-meet'], title: 'İki mesaj yaz', why: 'Özünü təqdim etdin və onun adını soruşdun.', hint: 'Birinci mesajda özünü təqdim et, ikincidə onun adını soruş.',
-      prompt: 'Ziyafətdə gördüyün yeni adama sonra mesaj yazırsan.\nİki mesaj yaz:\n1. Salam ver və adını de.\n2. Onun adını soruş.',
+      prompt: 'Ziyafətdə gördüyün yeni adama sonra yazırsan:\n1. Salam ver, adını de.\n2. Onun adını soruş.',
       thread: { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: '👋' }], pills: ['Bu gün · 21:10', '21:11'], replies: ['😊', '👍'] },
       fields: [
         { id: 'd8_c07a', label: 'Birinci mesaj', placeholder: 'Salam + adın', rule: greetIntro, purpose: 'salam verib adını demək', empty: 'Birinci mesajı da yaz.' },
@@ -98,7 +98,7 @@ export const lesson8: DesignLesson = {
       review: {
         scenes: ['d8/online-class'],
         title: 'İki mesaj yaz', why: 'Özünü təqdim etdin və onun adını soruşdun.', hint: 'Birinci mesajda özünü təqdim et, ikincidə onun adını soruş.',
-        prompt: 'Onlayn dərsdə yeni yoldaşa yazırsan.\nİki mesaj yaz:\n1. Salam ver və adını de.\n2. Onun adını soruş.',
+        prompt: 'Onlayn dərsdə yeni yoldaşa yazırsan:\n1. Salam ver, adını de.\n2. Onun adını soruş.',
         thread: { partner: 'Dərs yoldaşı', from: 'other', lines: [{ from: 'other', text: '👋' }], pills: ['Bu gün · 19:20', '19:21'], replies: ['😊', '👍'] },
         fields: [
           { id: 'd8_c07a', label: 'Birinci mesaj', placeholder: 'Salam + adın', rule: greetIntro, purpose: 'salam verib adını demək', empty: 'Birinci mesajı da yaz.' },
