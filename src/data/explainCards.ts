@@ -312,12 +312,12 @@ const EXPLAINS: Record<string, { after: string; card: ExplainCard }[]> = {
     }),
   ],
   a1_en_b3_d7: [E('u3d7_c06t', 'u3d7_c06', {
-    lead: 'Do you [dil]? sualına do ilə cavab verilir.', focus: 'do',
+    lead: 'Do you speak [dil]? sualına do ilə cavab verilir.', focus: 'do',
     sections: [
       { title: 'Cavablar', pairs: [{ en: 'Yes, I do.', az: 'bəli' }, { en: "No, I don't.", az: 'xeyr' }] },
       { title: 'Niyə belədir?', text: 'Sual Do ilə başlayırsa, qısa cavabda da do gəlir. “Xeyr” cavabında don\'t deyilir.' },
     ],
-    attention: 'Are you [millət]? sualına I am, Do you [dil]? sualına I do ilə cavab verilir.',
+    attention: 'Are you [millət]? sualına I am, Do you speak [dil]? sualına I do ilə cavab verilir.',
   })],
 };
 

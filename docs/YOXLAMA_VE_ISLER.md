@@ -30,6 +30,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 - [ ] **Dalğa 2:** B2 D7 3-cü hissə yaş kartı ilə başlayır, “Söhbəti sırala” ondan sonra gəlir; B1 D1 təkrarında video zəng sahələri “Zəngdən əvvəl / sonra”; B2 söz kartlarında şəkil işarəsi id yox, təsvir göstərir.
 
+- [ ] **Dalğa 3:** təkrarda (pool) seçim tapşırıqlarında Kömək düyməsi ipucu göstərir; ipucu cavabı açmır. B3 D7 “Do you speak …?” mətnləri; B4 D2 “grandmother” ipucusu; B4 imtahan “babandır, atan deyil”.
+
 ### Əvvəlki, hələ yoxlanmamış
 - [ ] **Dialoq kartları:** sətrə toxunanda tərcümə açılır; başlıq yoxdur; mətn 16 pt.
 - [ ] **“Kim nə dedi?”:** cümlələr bir ağ kartda, aralarında nazik xətt.
@@ -49,7 +51,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] **Bölmə 5+**: yeni dərslər; hər dərsə 3–4 təkrar tapşırığı (qayda 11); yeni sözlər tapşırığın içində işarələnir, kart yalnız əsas ifadələrə (qayda 14).
 - [ ] Hazırkı ana xəritə (IslandHome) üçün yeni yoxlama skripti (köhnə `check-home-render` köhnəlib).
 
-- [ ] **Audit Dalğa 3** (Bölmə 3–4, təsdiqlənmiş bəndlər), sonra qalan ~100 orta bənd. Qeyd: `u3d8_c14` izahında “Do you speak English?”, söhbətdə “Azerbaijani” (köhnə səhv).
+- [ ] Auditin qalan ~100 orta/təklif bəndi (Dalğa 1–3 bitdi).
 
 ## 3. Sənin qərarını gözləyənlər
 

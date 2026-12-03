@@ -20,7 +20,7 @@ export const lesson8: DesignLesson = {
       type: 'intro', id: 'u3d8_c01', badge: 'Bölmə söhbəti', subtitle: 'Dil klubunun ziyafəti. Öyrəndiklərin bir yerdə.', start: 'Söhbətə başla',
       goals: [
         { icon: 'chat', text: 'Yeni tanışla haradan olduğumuzu, harada yaşadığımızı və dillərimizi danışa bilirəm.' },
-        { icon: 'wave', text: 'Dostumu təqdim edə bilirəm: haradandır, millətidir.' },
+        { icon: 'wave', text: 'Dostumu təqdim edib haradan olduğunu və millətini deyə bilirəm.' },
       ],
     },
     {
@@ -98,12 +98,12 @@ export const lesson8: DesignLesson = {
       },
     },
     {
-      type: 'two', id: 'u3d8_c07', number: 7, title: 'İki mesaj yaz', why: 'Qızı təqdim etdin: haradandır və millətidir.', hint: 'Qız haqqında yazırsan — hər iki mesajı eyni sözlə başla.',
+      type: 'two', id: 'u3d8_c07', number: 7, title: 'İki mesaj yaz', why: 'Qızı təqdim etdin: haradan olduğunu və millətini dedin.', hint: 'Qız haqqında yazırsan — hər iki mesajı eyni sözlə başla.',
       prompt: 'Qız Gəncədəndir, azərbaycanlıdır.\nİki mesaj yaz:\n1. Haradan olduğunu.\n2. Millətini.',
       thread: { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: '👋' }], pills: ['Bu gün · 17:30', '17:31'], replies: ['😊', '👍'] },
       fields: [
         { id: 'u3d8_c07a', label: 'Birinci mesaj', placeholder: 'Haradandır?', rule: exact("She's from Ganja.", 'She is from Ganja.'), purpose: 'haradan olduğunu demək', empty: 'Birinci mesajı da yaz.' },
-        { id: 'u3d8_c07b', label: 'İkinci mesaj', placeholder: 'Millətidir?', rule: exact("She's Azerbaijani.", 'She is Azerbaijani.'), purpose: 'millətini demək', empty: 'İkinci mesajı da yaz.' },
+        { id: 'u3d8_c07b', label: 'İkinci mesaj', placeholder: 'Milləti nədir?', rule: exact("She's Azerbaijani.", 'She is Azerbaijani.'), purpose: 'millətini demək', empty: 'İkinci mesajı da yaz.' },
       ],
       variants: [
         { field: 'u3d8_c07a', match: { pattern: String.raw`^he\b` }, explain: ex("She's from Ganja.", 'Qız haqqında “she” deyilir, “he” oğlan üçündür.', "She's from Ganja. — qız; He's from Ganja. — oğlan.", "She's from Ganja.") },
@@ -112,11 +112,11 @@ export const lesson8: DesignLesson = {
         { field: 'u3d8_c07b', match: { other: true }, explain: ex("She's Azerbaijani.", 'Millət “from”suz yazılır: Azerbaijani.', "She's Azerbaijani. — millət; She's from Azerbaijan. — ölkə.", "She's Azerbaijani.") },
       ],
       review: {
-        title: 'İki mesaj yaz', why: 'Oğlanı təqdim etdin: haradandır və millətidir.', hint: 'Oğlan haqqında yazırsan — hər iki mesajı eyni sözlə başla.',
+        title: 'İki mesaj yaz', why: 'Oğlanı təqdim etdin: haradan olduğunu və millətini dedin.', hint: 'Oğlan haqqında yazırsan — hər iki mesajı eyni sözlə başla.',
         prompt: 'Oğlan Bakıdandır, azərbaycanlıdır.\nİki mesaj yaz:\n1. Haradan olduğunu.\n2. Millətini.',
         fields: [
           { id: 'u3d8_c07a', label: 'Birinci mesaj', placeholder: 'Haradandır?', rule: exact("He's from Baku.", 'He is from Baku.'), purpose: 'haradan olduğunu demək', empty: 'Birinci mesajı da yaz.' },
-          { id: 'u3d8_c07b', label: 'İkinci mesaj', placeholder: 'Millətidir?', rule: exact("He's Azerbaijani.", 'He is Azerbaijani.'), purpose: 'millətini demək', empty: 'İkinci mesajı da yaz.' },
+          { id: 'u3d8_c07b', label: 'İkinci mesaj', placeholder: 'Milləti nədir?', rule: exact("He's Azerbaijani.", 'He is Azerbaijani.'), purpose: 'millətini demək', empty: 'İkinci mesajı da yaz.' },
         ],
         variants: [
           { field: 'u3d8_c07a', match: { pattern: String.raw`^she\b` }, explain: ex("He's from Baku.", 'Oğlan haqqında “he” deyilir, “she” qız üçündür.', "He's from Baku. — oğlan; She's from Baku. — qız.", "He's from Baku.") },
@@ -145,13 +145,13 @@ export const lesson8: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u3d8_c09', number: 9, title: 'Dostunu təqdim et', why: 'Oğlanı təqdim etdin: haradandır və millətidir.', hint: 'Oğlan haqqında danışırsan; iki qısa cümlə de.',
-      prompt: 'Yeni tanış oğlan haqqında soruşur. Oğlan Bakıdandır, azərbaycanlıdır.\nİki cümlə ilə de: haradandır və millətidir.', audio: "Where's he from?", reply: 'Nice!',
+      type: 'voice', id: 'u3d8_c09', number: 9, title: 'Dostunu təqdim et', why: 'Oğlanı təqdim etdin: haradan olduğunu və millətini dedin.', hint: 'Oğlan haqqında danışırsan; iki qısa cümlə de.',
+      prompt: 'Yeni tanış oğlan haqqında soruşur. Oğlan Bakıdandır, azərbaycanlıdır.\nİki cümlə ilə de: haradandır və milləti nədir.', audio: "Where's he from?", reply: 'Nice!',
       rule: own(heFrom, "He's from Baku. He's Azerbaijani."),
       variants: [wrongHe, other("He's from [ölkə]. He's [millət]", ex("He's from Baku. He's Azerbaijani.", 'Əvvəl haradan olduğunu, sonra millətini de.', "He's from Baku. — haradan; He's Azerbaijani. — millət.", "He's from Baku. He's Azerbaijani."))],
       review: {
-        title: 'Dostunu təqdim et', why: 'Qızı təqdim etdin: haradandır və millətidir.', hint: 'Qız haqqında danışırsan; iki qısa cümlə de.',
-        prompt: 'Qatarda sərnişin qız haqqında soruşur. Qız Gəncədəndir, azərbaycanlıdır.\nİki cümlə ilə de: haradandır və millətidir.', audio: "Where's she from?", reply: 'Really? Nice!',
+        title: 'Dostunu təqdim et', why: 'Qızı təqdim etdin: haradan olduğunu və millətini dedin.', hint: 'Qız haqqında danışırsan; iki qısa cümlə de.',
+        prompt: 'Qatarda sərnişin qız haqqında soruşur. Qız Gəncədəndir, azərbaycanlıdır.\nİki cümlə ilə de: haradandır və milləti nədir.', audio: "Where's she from?", reply: 'Really? Nice!',
         rule: own(sheFrom, "She's from Ganja. She's Azerbaijani."),
         variants: [wrongShe, other("She's from [ölkə]. She's [millət]", ex("She's from Ganja. She's Azerbaijani.", 'Əvvəl haradan olduğunu, sonra millətini de.', "She's from Ganja. — haradan; She's Azerbaijani. — millət.", "She's from Ganja. She's Azerbaijani."))],
       },
@@ -213,7 +213,7 @@ export const lesson8: DesignLesson = {
       prompt: 'Dil klubunun ziyafəti.\nBalonlara toxun, söhbəti sıraya düz.',
       rows: [{ en: '1', az: "Hi! I'm from Baku. Where are you from?", from: 'G' }, { en: '2', az: "I'm from France.", from: 'other' }, { en: '3', az: 'Really? Do you speak Azerbaijani?', from: 'G' }, { en: '4', az: 'Yes, a little.', from: 'other' }],
       extra: [],
-      variants: [other('Söhbətin sırası düz deyil.', ex("Hi! I'm from Baku. Where are you from? → I'm from France. → Really? Do you speak Azerbaijani? → Yes, a little.", 'Əvvəl ölkə soruşulur, sonra dil.', "Where are you from? — ölkə; Do you speak English? — dil.", "Hi! I'm from Baku. Where are you from?"))],
+      variants: [other('Söhbətin sırası düz deyil.', ex("Hi! I'm from Baku. Where are you from? → I'm from France. → Really? Do you speak Azerbaijani? → Yes, a little.", 'Əvvəl ölkə soruşulur, sonra dil.', "Where are you from? — ölkə; Do you speak Azerbaijani? — dil.", "Hi! I'm from Baku. Where are you from?"))],
       review: {
         title: 'Söhbəti sırala', why: 'Sual, cavab, yoxlama və təsdiq düz sıradadır.', hint: 'Əvvəl sual gəlir; cavabı eşidən millətini yoxlayır.',
         prompt: 'Ziyafətdə iki dost başqa bir qonaq haqqında danışır.\nBalonlara toxun, söhbəti sıraya düz.',

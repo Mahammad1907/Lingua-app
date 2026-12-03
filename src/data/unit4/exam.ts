@@ -68,7 +68,7 @@ export const exam: DesignLesson = {
     },
     {
       type: 'voice', id: 'u4x_c07', number: 7, title: 'Qısa cavab ver', why: "Qısa “xeyr” cavabı verdin: No, it isn't.",
-      prompt: 'Video zəngdə {f} sənin şəklinə baxır. Şəkildəki kişi sənin baban, atan deyil.\nQısa cavab ver.', audio: 'Is this your father?', reply: 'Oh, OK!',
+      prompt: 'Video zəngdə {f} sənin şəklinə baxır. Şəkildəki kişi sənin babandır, atan deyil.\nQısa cavab ver.', audio: 'Is this your father?', reply: 'Oh, OK!',
       rule: said(noIt('he', 'grandfather'), "No, it isn't.", "No, it isn't. He's my grandfather."),
       variants: [
         ...NO_IT_MISTAKES("No, it isn't."),

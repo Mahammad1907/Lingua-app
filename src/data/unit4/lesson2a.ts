@@ -92,7 +92,7 @@ export const lesson2a: DesignLesson = {
       rule: said(String.raw`^this\s+is\s+my\s+father\s*[.!]?$`, 'This is my father.'),
       variants: [other('This is my father.', ex('This is my father.', 'Əvvəl This is, sonra my və father.', 'This is my father. — ata; This is my mother. — ana.', 'This is my father.'))],
       review: {
-        title: 'Dinlə və təkrarla', why: 'Cümləni dedin: This is my father.', hint: 'Tısbağa düyməsi ilə yavaş dinlə, sonra cümləni bir nəfəsdə de.',
+        title: 'Dinlə və təkrarla', why: 'Cümləni dedin: This is my father.', hint: 'Sürəti 0.5x et və yavaş dinlə, sonra cümləni bir nəfəsdə de.',
         prompt: 'Video zəngdə iş yoldaşı atasının şəklini göstərir.\nDinlə, sonra eyni cür de.', audio: 'This is my father.', repeat: { stress: 'fa', note: 'father — “fa**th**ər”: **th** dil dişlərin arasında, “d” kimi demə.', reading: '**th**is iz may fa**th**ər' },
         rule: said(String.raw`^this\s+is\s+my\s+father\s*[.!]?$`, 'This is my father.'),
         variants: [other('This is my father.', ex('This is my father.', 'Əvvəl This is, sonra my və father.', 'This is my father. — ata; This is my mother. — ana.', 'This is my father.'))],

@@ -80,7 +80,7 @@ export const lesson2b: DesignLesson = {
         other('Eşitdiyin söz: grandmother.', ex('grandmother', 'Eşitdiyin sözü yaz: grand + mother, boşluqsuz.', 'grandmother — nənə; mother — ana.', 'This is my grandmother.')),
       ],
       review: {
-        title: 'Dinlə və yaz', why: 'grandmother — grand + mother, bir söz kimi.', hint: 'Telefonda eşitdiyin uzun sözü iki hissəyə böl və hər hissəni ayrıca yaz.',
+        title: 'Dinlə və yaz', why: 'grandmother — grand + mother, bir söz kimi.', hint: 'Telefonda eşitdiyin uzun sözü bir söz kimi, boşluqsuz yaz.',
         prompt: 'Eşitdiyin sözü yaz.', audio: 'grandmother', placeholder: 'Eşitdiyin sözü yaz',
         rule: exact('grandmother'),
         variants: [
@@ -241,7 +241,7 @@ export const lesson2b_2: DesignLesson = {
       rule: said(String.raw`^this\s+is\s+my\s+daughter\s*[.!]?$`, 'This is my daughter.'),
       variants: [other('This is my daughter.', ex('This is my daughter.', 'Əvvəl This is my, sonra daughter.', 'This is my daughter. — qızım; This is my son. — oğlum.', 'This is my daughter.'))],
       review: {
-        title: 'Dinlə və təkrarla', why: 'Cümləni dedin: This is my daughter.', hint: 'Tısbağa düyməsi ilə yavaş dinlə, sonra cümləni bir nəfəsdə de.',
+        title: 'Dinlə və təkrarla', why: 'Cümləni dedin: This is my daughter.', hint: 'Sürəti 0.5x et və yavaş dinlə, sonra cümləni bir nəfəsdə de.',
         prompt: 'Video zəngdə qonşu qızının şəklini göstərir.\nDinlə, sonra eyni cür de.', audio: 'This is my daughter.', repeat: { stress: 'daugh', note: 'daughter — “dotər”: gh səssizdir, “q” demə.', reading: '**th**is iz may dotər' },
         rule: said(String.raw`^this\s+is\s+my\s+daughter\s*[.!]?$`, 'This is my daughter.'),
         variants: [other('This is my daughter.', ex('This is my daughter.', 'Əvvəl This is my, sonra daughter.', 'This is my daughter. — qızım; This is my son. — oğlum.', 'This is my daughter.'))],

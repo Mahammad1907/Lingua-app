@@ -57,7 +57,7 @@ export const lesson7: DesignLesson = {
     {
       type: 'word', id: 'u3d7_c04', number: 4, scenes: ['mascot/happy'],
       word: 'Yes, I do.', pronunciation: '/jɛs aɪ du/', reading: 'yes, ay du', az: 'Bəli, danışıram.',
-      structure: ['Do you [dil]? — Yes, I do.'],
+      structure: ['Do you speak [dil]? — Yes, I do.'],
       notes: ['Qısa cavabda sualdakı “do” təkrar olunur.'],
       example: 'Do you speak Russian? — Yes, I do.', exampleAz: 'Rusca danışırsan? — Bəli, danışıram.',
     },
@@ -77,7 +77,7 @@ export const lesson7: DesignLesson = {
     {
       type: 'word', id: 'u3d7_c06', number: 6, scenes: ['mascot/think'],
       word: "No, I don't.", pronunciation: '/noʊ aɪ doʊnt/', reading: 'nou, ay dont', az: 'Xeyr, danışmıram.',
-      structure: ["Do you [dil]? — No, I don't."],
+      structure: ["Do you speak [dil]? — No, I don't."],
       notes: ["don't — do not-un qısasıdır."],
       example: "Do you speak French? — No, I don't.", exampleAz: 'Fransızca danışırsan? — Xeyr, danışmıram.',
     },
@@ -121,8 +121,8 @@ export const lesson7: DesignLesson = {
   },
   vocabulary: [
     { word: 'Do you speak English?', translation: 'İngiliscə danışırsan?', example: 'Excuse me, do you speak English?', exampleAz: 'Bağışlayın, ingiliscə danışırsınız?', usageNote: 'Do you speak + dil?', pronunciation: '/du ju spik ˈɪŋɡlɪʃ/', teachCard: 'u3d7_c02' },
-    { word: 'Yes, I do.', translation: 'Bəli, danışıram.', example: 'Do you speak Russian? — Yes, I do.', exampleAz: 'Rusca danışırsan? — Bəli, danışıram.', usageNote: 'Do you [dil]? sualına qısa “bəli”.', pronunciation: '/jɛs aɪ du/', teachCard: 'u3d7_c04' },
-    { word: "No, I don't.", translation: 'Xeyr, danışmıram.', example: "Do you speak French? — No, I don't.", exampleAz: 'Fransızca danışırsan? — Xeyr, danışmıram.', usageNote: 'Do you [dil]? sualına qısa “xeyr”.', pronunciation: '/noʊ aɪ doʊnt/', teachCard: 'u3d7_c06' },
+    { word: 'Yes, I do.', translation: 'Bəli, danışıram.', example: 'Do you speak Russian? — Yes, I do.', exampleAz: 'Rusca danışırsan? — Bəli, danışıram.', usageNote: 'Do you speak [dil]? sualına qısa “bəli”.', pronunciation: '/jɛs aɪ du/', teachCard: 'u3d7_c04' },
+    { word: "No, I don't.", translation: 'Xeyr, danışmıram.', example: "Do you speak French? — No, I don't.", exampleAz: 'Fransızca danışırsan? — Xeyr, danışmıram.', usageNote: 'Do you speak [dil]? sualına qısa “xeyr”.', pronunciation: '/noʊ aɪ doʊnt/', teachCard: 'u3d7_c06' },
   ],
 };
 
@@ -194,7 +194,7 @@ export const lesson7_2: DesignLesson = {
       },
     },
     {
-      type: 'choice', id: 'u3d7_c11', number: 11, title: 'Sözü tamamla', why: '“Do you [dil]?” sualına “No, I don’t.” ilə cavab verilir.', hint: 'Sual “Are you” ilə yox, başqa sözlə başlayıb.',
+      type: 'choice', id: 'u3d7_c11', number: 11, title: 'Sözü tamamla', why: '“Do you speak [dil]?” sualına “No, I don’t.” ilə cavab verilir.', hint: 'Sual “Are you” ilə yox, başqa sözlə başlayıb.',
       prompt: 'Oğlan almanca bilmir.\nHansı söz çatmır?', gap: { speaker: 'B', before: 'No, I', after: '.' },
       options: ['am', "don't", 'not'], answer: "don't",
       variants: [
@@ -202,7 +202,7 @@ export const lesson7_2: DesignLesson = {
         pick('not', 'I-dan sonra tək “not” qalmır.', ex("No, I don't.", 'Burada “not” “do” ilə birlikdə gəlir: don’t.', "No, I don't. — düzdür; No, I not. — olmur.", "Do you speak German? — No, I don't.")),
       ],
       review: {
-        title: 'Sözü tamamla', why: '“Do you [dil]?” sualına “Yes, I do.” ilə cavab verilir.', hint: 'Sual “Are you” ilə yox, başqa sözlə başlayıb.',
+        title: 'Sözü tamamla', why: '“Do you speak [dil]?” sualına “Yes, I do.” ilə cavab verilir.', hint: 'Sual “Are you” ilə yox, başqa sözlə başlayıb.',
         prompt: 'Hostelin mətbəxində qızdan soruşurlar: “Do you speak French?”\nQız fransızca bilir. Hansı söz çatmır?', gap: { speaker: 'G', before: 'Yes, I', after: '. I speak French.' },
         options: ['am', 'speak', 'do'], answer: 'do',
         variants: [
