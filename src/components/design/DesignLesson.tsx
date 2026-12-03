@@ -154,7 +154,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     return out;
   }, [lesson]);
   const flow = useMemo(() => {
-    const own = lessonFlow(lesson).filter(c => lesson.exam || c.type !== 'intro').map(c => {
+    // No intro screen in any lesson; the exam intro was removed too (user, 3 Dec 2026). Its data stays (progressInsights goals).
+    const own = lessonFlow(lesson).filter(c => c.type !== 'intro').map(c => {
       if (!isTask(c)) return c;
       const t = swapped.has(c.id) ? reviewTask(lesson, c.id) ?? c : c;
       return lesson.exam || audit ? t : shuffleOptions(t);

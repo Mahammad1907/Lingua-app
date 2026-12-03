@@ -13,6 +13,11 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ### Ən vacib
 - [ ] **Ekran yoxlaması (audit)** — yenidən işlət. Son nəticə: 32 ekran sığmır (3 Dek, 20:50). Ondan sonra 3 mərhələ düzəliş edildi (`f2c1828`, `c5eac30`) — yeni say lazımdır. Ən riskli: B1 D8 “İki mesaj yaz” (77 pt, şəkilli), B3 D5 izah (238), B4 D3 iki izah (171, 217).
 
+- [ ] **Ekran yoxlaması, 3 Dek 23:36 nəticəsi: 21 sığmır.** İmtahan girişi (4) silindi; qalan 17: Söhbəti sırala (9), İki mesaj yaz / Mesaj yaz (3), Söhbəti tamamla B2 D2 №9, söz kartı B2 D2 №5, Sözü tamamla B4 D5 №4, izah B4 D5 №5, Kim nə dedi B4 D6 №3. Düzəlişdən sonra yenidən işlət.
+
+### 3 dekabr (gec)
+- [ ] **İmtahan girişi yoxdur:** Bölmə 1–4 imtahanı birbaşa 1-ci tapşırıqla başlayır; sayğac və nəticə düzgündür.
+
 ### 3 dekabr dəyişiklikləri
 - [ ] **Yığcam ekranlar** (yalnız sığmayanlarda): boşluq cümləsi 26 pt, seçim düymələri alçaq; “Söhbəti sırala”da boş yerlər nazik xətt; Müəllim izahında başlıq 24 pt. Oxunaqlı və gözəl görünür?
 - [ ] **Qısaldılmış izahlar:** B3 D5 (She's from), B4 D3 (his/her, her husband), B4 D5 (I have), B4 D6 (How old is she).
@@ -45,7 +50,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 2. Açıq işlər (Claude edəcək)
 
-- [ ] Auditin yeni nəticəsinə görə qalan sığmayan ekranları bitirmək.
+- [ ] Qalan 17 sığmayan ekran (planı istifadəçiyə verildi: Söhbəti sırala — təkrar təlimat sətri və ▶ dairəsi yığcamda gizlənsin; tək ekranlarda aralıqlar). “başla” gözləyir.
 - [ ] **Açıq cavablı tapşırıqlar (~50)** — yeni ekran növü: əvvəl maket.
 - [ ] **Radio epizodları** — hər bölmə üçün (maket təsdiqindən sonra).
 - [ ] **Bölmə 5+**: yeni dərslər; hər dərsə 3–4 təkrar tapşırığı (qayda 11); yeni sözlər tapşırığın içində işarələnir, kart yalnız əsas ifadələrə (qayda 14).
@@ -58,6 +63,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] Faizlər imtahan, Analiz və lüğət testi ekranlarına qayıtsın?
 - [ ] “Radio BilTalk” maketi — təsdiq.
 - [ ] Maskotun ağız şəkilləri — Gemini üçün prompt yazım?
+- [ ] B1 imtahan №14 “Söhbəti sırala”da 4 danışan var (G, B, F, other) — iki nəfərlik söhbət qaydası ilə uyğun deyil; düzəldilsin?
 - [ ] B1 D8 “İki mesaj yaz” hələ sığmasa: söhbət ekranında şəkil qalsın, yoxsa §5.3 qaydası (söhbətdə şəkil yoxdur) tətbiq olunsun?
 
 ## 4. Nəzərdə tutulanlar (icazə / hesab lazımdır)
