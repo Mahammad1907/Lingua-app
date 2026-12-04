@@ -7,18 +7,18 @@ Qərar: 4 dekabr 2026, istifadəçi. Bu plan 2 dekabrdakı "1 dəqiqəlik efir" 
 1. **Hər bölmənin sonunda bir efir olur.** A1-də 10, A2-də 14, B1-də 18, B2-də 20, cəmi 62 efir.
 2. **Hər efir başa düşüləndir.** İngiliscə hissədə yalnız həmin bölməyə qədər öyrədilmiş sözlər işlənir (`check-taught`). Hekayə bölmə mövzularına bağlı deyil, ingiliscə sətirlər isə öyrədilmiş sözlərdən yazılır.
 3. **Ardıcıllıq qorunur.** Hər efir əvvəlkinin davamıdır və növbəti efirə maraq yaradan bir cümlə ilə bitir.
-4. **İki dil (təsdiq gözləyir).** Maskot hekayəni azərbaycanca danışır, ingiliscə cümlələr (qonağın və məktubların) yalnız öyrədilmiş sözlərdəndir. İngiliscə pay tədricən artır:
+4. **Səs yalnız ingiliscədir (istifadəçi, 4 Dek).** Efirdə azərbaycanca səs qətiyyən yoxdur. Hekayənin gedişi (nə oldu, harada, kim) ekranda **qısa azərbaycanca yazı** kimi göstərilir, səslənmir — efirin hissələri arasında, karaoke ekranında. Uzunluq:
 
-| Mövsüm | Səviyyə | İngiliscə pay | Uzunluq |
-|---|---|---|---|
-| 1 | A1 | ~30% → ~60% | 3–4 dəq |
-| 2 | A2 | ~60% → ~80% | 4–5 dəq |
-| 3 | B1 | ~80% → ~95% | 4–5 dəq |
-| 4 | B2 | tam ingiliscə | 4–5 dəq |
+| Mövsüm | Səviyyə | Uzunluq |
+|---|---|---|
+| 1 | A1 | 1.5–3 dəq (bölmə irəlilədikcə uzanır) |
+| 2 | A2 | 3–4 dəq |
+| 3 | B1 | 4–5 dəq |
+| 4 | B2 | 4–5 dəq |
 
-5. **Səslər: ən çox ikisi.** Maskot hər efirdə danışır: hekayəni aparır, dinləyicilərin məktublarını da özü oxuyur ("Leyla bizə yazıb: …"). Bir efirə **ən çox 1 qonaq** qoşulur və danışır; başqa personajların sözlərini maskot çatdırır. "—" olan efirdə qonaq yoxdur, yalnız maskot danışır.
+5. **Səslər: ən çox ikisi.** Maskot hər efirdə ingiliscə danışır və dinləyicilərin məktublarını da özü oxuyur. Bir efirə **ən çox 1 qonaq** qoşulur və danışır; başqa personajların sözlərini maskot çatdırır. "—" olan efirdə qonaq yoxdur, yalnız maskot danışır.
 6. **Personajlar və adlar:** maskot (aparıcı), Leyla, Kənan, Emily. **Bütün adlar şərtidir** — son adlar sonda seçiləcək (`src/config/characters.ts`). Ssenarilərdə adlar dərslərdəki kimi yer tutucularla yazılır (`{M}`, `{G}`, `{B}`, `{F}`), son adlar yazılanda hər yerə özü düşür. Səsləndirmə adlar seçiləndən sonra edilir. Emily Bölmə 4-dən qoşulur (qayda 12). Birdəfəlik qonaqlar (satıcı, aşpaz …) adsızdır.
-7. **Efirin quruluşu:** radio musiqisi və salam → "bu gün nə oldu" (maskot) → qonaqla söhbət və ya maskotun oxuduğu məktub → yavaş təkrar → növbəti efirə maraq.
+7. **Efirin quruluşu:** radio musiqisi → ekranda yazı: "bu gün nə oldu" → maskotun salamı → qonaqla söhbət və ya maskotun oxuduğu məktub → yavaş təkrar → ekranda yazı: növbəti efirə maraq.
 8. **"Vau" klipi yoxdur** (istifadəçi qərarı).
 
 ## Mövsüm 1 — A1: "Dam altındakı radio"

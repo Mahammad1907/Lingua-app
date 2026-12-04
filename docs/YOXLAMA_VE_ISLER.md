@@ -63,7 +63,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] **“Səhnədə tap” (B1 D8, “Goodbye!”):** (a) nömrə dairələri personajların üzünü örtməsin (başın üstünə və ya ayaqların altına); (b) şəkil böyüsün, boşluqlar tarazlansın; (c) oğlanın yeni şəkli (Gemini, prompt yazılacaq): qapıdan çıxır, bədəni bayıra, başını geri çevirib əl edir — indiki şəkildə gələn kimi görünür.
 - [ ] B4 D4 “Mesaj yaz” (2-ci variant, 23 pt): veb yoxlamasında sığır, telefonda sığmırdı — yeni telefon nəticəsinə görə baxılacaq.
 - [ ] **Açıq cavablı tapşırıqlar (~50)** — yeni ekran növü: əvvəl maket.
-- [ ] **Radio efirləri** — 62 efirin plan `docs/RADIO_HEKAYE.md`-dədir; ssenarilər bölmə-bölmə yazılacaq, əvvəl 1-ci efir (maket təsdiqindən sonra).
+- [ ] **Radio efirləri** — 62 efirin planı `docs/RADIO_HEKAYE.md`-dədir; 1-ci efirin ssenarisi hazırdır (`docs/radio/efir-01.md`, istifadəçi baxmalıdır); qalanları bölmə-bölmə.
 - [ ] **Radio səhnə şəkilləri** — istifadəçi Gemini-də 4 fon çəkib söhbətə atanda `assets/radio/`-ya yerləşdirmək (promptlar `docs/RADIO_SEKIL_PROMPTLARI.md`).
 - [ ] **Bölmə 5+**: yeni dərslər; hər dərsə 3–4 təkrar tapşırığı (qayda 11); yeni sözlər tapşırığın içində işarələnir, kart yalnız əsas ifadələrə (qayda 14).
 - [ ] Hazırkı ana xəritə (IslandHome) üçün yeni yoxlama skripti (köhnə `check-home-render` köhnəlib).
@@ -75,7 +75,6 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] “Hərfi oxunuşuna qoş”: artıq variant (pe, xe, ne…) səssizdir — buna görə yanlış olduğu bilinə bilər. Ona da səs verilsin?
 - [ ] Faizlər imtahan, Analiz və lüğət testi ekranlarına qayıtsın?
 - [ ] “Radio BilTalk” maketi — təsdiq (YENİ sıra: isti studiya, `Header`/`AudioPanel`/`Avatar` koddan; köhnə sıra müqayisə üçün qalır).
-- [ ] Radio: maskot hekayəni azərbaycanca danışır, komanda ingiliscə (iki dilli efir) — təsdiq.
 - [ ] Maskotun ağız şəkilləri — Gemini üçün prompt yazım?
 - [ ] B1 imtahan №14 “Söhbəti sırala”da 4 danışan var (G, B, F, other) — iki nəfərlik söhbət qaydası ilə uyğun deyil; düzəldilsin?
 - [ ] B1 D8 “İki mesaj yaz” hələ sığmasa: söhbət ekranında şəkil qalsın, yoxsa §5.3 qaydası (söhbətdə şəkil yoxdur) tətbiq olunsun?
