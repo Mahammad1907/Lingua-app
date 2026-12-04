@@ -86,6 +86,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 4. Nəzərdə tutulanlar (icazə / hesab lazımdır)
 
+- [ ] **Növbəti addım (4 Dek axşam):** səsləndirmə — əvvəl `narrator`, `strangerF`, `strangerM` səslərini Colab-da seç, sonra manifest skripti → Colab (Voice Clone) → emal → `expo-audio` (`docs/SESLENDIRME.md`). Bulud mühitində Hugging Face ünvanları açılıb (model yükləmək üçün).
+
 - [ ] Sertifikat və paylaşma.
 - [ ] `expo-asset` + yeni APK.
 - [ ] Sentry (xəta izləmə) və statistika.
