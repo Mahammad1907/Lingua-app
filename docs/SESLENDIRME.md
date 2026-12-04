@@ -11,7 +11,7 @@ Dərslərin və Radio BilTalk efirlərinin ingiliscə səsləri bir dəfə fayl 
 ## Səs pasportu
 
 - Hər rolun bir **nümunə səsi** var: `assets/voices/<rol>.wav` + içindəki dəqiq mətn — `src/config/voices.ts`.
-- İstifadəçi qulaqla seçib (4 Dek): maskot Bili, İlora (`girl`), Luka (`boy`), Tessa (`friend`). `narrator`, `strangerF`, `strangerM` hələ seçilməyib.
+- İstifadəçi qulaqla seçib (4 Dek): maskot Bili, İlora (`girl`), Luka (`boy`), Tessa (`friend`). `narrator` (N1a, qadın), `strangerF` (F1a), `strangerM` (M1a) də seçildi (4 Dek, `colab/ses_secimi.ipynb`). Yeddi rolun hamısının nümunəsi var.
 - Bütün sətirlər **Voice Clone** ilə həmin nümunədən yaradılır (model `Qwen3-TTS-12Hz-1.7B-Base`) — səs heç vaxt dəyişmir.
 - Adlar seçilib (4 Dek): Bili, İlora, Luka, Tessa. Nümunə səslərdə köhnə şərti adlar deyilir ("Leyla", "Kanan", "Emily") — bu səsə təsir etmir.
 
@@ -36,4 +36,4 @@ Dərslərin və Radio BilTalk efirlərinin ingiliscə səsləri bir dəfə fayl 
 - [ ] Colab faylı: manifest → Voice Clone → zip.
 - [ ] Emal skripti: kəsim, -16 LUFS, m4a.
 - [ ] Tətbiqdə faylların oxunması (`expo-audio`) — `expo-speech` əvəzinə.
-- [ ] `narrator` və birdəfəlik səslər üçün nümunə seçimi — dəftər hazırdır: `colab/ses_secimi.ipynb` (hər rol üçün 3 description × 2 cəhd = 6 namizəd, kodla: N1a…M3b). İstifadəçi kodları deyir → fayl `assets/voices/<rol>.wav`, mətn və description `voices.ts`-ə.
+- [x] `narrator` və birdəfəlik səslər üçün nümunə seçimi (N1a, F1a, M1a) — dəftər: `colab/ses_secimi.ipynb` (hər rol üçün 3 description × 2 cəhd = 6 namizəd, kodla: N1a…M3b). İstifadəçi kodları deyir → fayl `assets/voices/<rol>.wav`, mətn və description `voices.ts`-ə.

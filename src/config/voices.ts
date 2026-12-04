@@ -4,7 +4,7 @@
 // Each role has a "voice passport": one reference clip the user chose by ear (assets/voices/<role>.wav) plus the exact
 // text spoken in it. All lines of a role are made with Voice Clone from that clip, so the voice never changes between
 // lessons and episodes. The clips are only for generation: the app does not play them (they are not required in code).
-// Roles without a clip yet are made with Voice Design from `description` until a clip is chosen.
+// All seven roles have a clip (4 Dec 2026).
 
 export type VoiceRole = 'mascot' | 'girl' | 'boy' | 'friend' | 'narrator' | 'strangerF' | 'strangerM';
 
@@ -55,22 +55,25 @@ export const VOICES: Record<VoiceRole, VoiceConfig> = {
     wish: 'böyük qadın, təbii Amerika tələffüzü',
   },
   // Lesson sentences and single words that nobody in the story says.
+  // Chosen by ear (4 Dec 2026): N1a — adult woman (Voice Design, seed 11).
   narrator: {
-    clip: '',
-    clipText: '',
-    description: 'An adult voice, about 30 years old. Calm, clear and neutral. Clear American English.' + VOICE_STYLE,
+    clip: 'assets/voices/narrator.wav',
+    clipText: 'Good morning. This is my friend. Coffee, please. Thank you, see you later.',
+    description: 'An adult woman, about 30 years old. Calm, clear and neutral. Clear American English.' + VOICE_STYLE,
     wish: 'sakit, aydın, neytral',
   },
   // One-time speakers (a seller, a cook, a new acquaintance …).
+  // Chosen by ear (4 Dec 2026): F1a (Voice Design, seed 11).
   strangerF: {
-    clip: '',
-    clipText: '',
+    clip: 'assets/voices/strangerF.wav',
+    clipText: 'Hello, what would you like? A small coffee? That is three dollars, please.',
     description: 'An adult woman, about 40 years old. Polite and natural. Clear American English.' + VOICE_STYLE,
     wish: 'birdəfəlik qadın',
   },
+  // Chosen by ear (4 Dec 2026): M1a (Voice Design, seed 11).
   strangerM: {
-    clip: '',
-    clipText: '',
+    clip: 'assets/voices/strangerM.wav',
+    clipText: 'Hi, I am your new neighbor. Nice to meet you. Where are you from?',
     description: 'An adult man, about 40 years old. Polite and natural. Clear American English.' + VOICE_STYLE,
     wish: 'birdəfəlik kişi',
   },

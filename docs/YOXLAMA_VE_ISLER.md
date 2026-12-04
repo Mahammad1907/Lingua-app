@@ -82,11 +82,10 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] B1 imtahan №14 “Söhbəti sırala”da 4 danışan var (G, B, F, other) — iki nəfərlik söhbət qaydası ilə uyğun deyil; düzəldilsin?
 - [ ] B1 D8 “İki mesaj yaz” hələ sığmasa: söhbət ekranında şəkil qalsın, yoxsa §5.3 qaydası (söhbətdə şəkil yoxdur) tətbiq olunsun?
 
-- [ ] **Qalan səs nümunələri:** `narrator` (adsız səs) və birdəfəlik qadın/kişi — `colab/ses_secimi.ipynb`-ni Colab-da (T4 GPU) işlət, hər rol üçün bəyəndiyin kodu de (məs. N2a, F1b, M2a) və `secim.zip`-i göndər (`docs/SESLENDIRME.md`).
 
 ## 4. Nəzərdə tutulanlar (icazə / hesab lazımdır)
 
-- [ ] **Növbəti addım (4 Dek axşam):** səsləndirmə — əvvəl `narrator`, `strangerF`, `strangerM` səslərini Colab-da seç, sonra manifest skripti → Colab (Voice Clone) → emal → `expo-audio` (`docs/SESLENDIRME.md`). Bulud mühitində Hugging Face ünvanları açılıb (model yükləmək üçün).
+- [ ] **Növbəti addım (4 Dek axşam):** səsləndirmə — səslərin hamısı seçilib; indi manifest skripti → Colab (Voice Clone) → emal → `expo-audio` (`docs/SESLENDIRME.md`). Bulud mühitində Hugging Face ünvanları açılıb (model yükləmək üçün).
 
 - [ ] Sertifikat və paylaşma.
 - [ ] `expo-asset` + yeni APK.
@@ -99,6 +98,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ## 5. Bitənlər (son)
 
 - [x] Personaj adları seçildi: **Bili, İlora, Luka, Tessa** (B-İ-L-T, 4 Dek).
+- [x] Narrator (N1a, qadın), birdəfəlik qadın (F1a) və kişi (M1a) səsləri seçildi (4 Dek) → `assets/voices/`, `src/config/voices.ts`. Növbəti: manifest skripti.
 - [x] Maskot, Leyla, Kənan, Emily səsləri seçildi (Qwen3-TTS, 4 Dek) → `assets/voices/`, `src/config/voices.ts`.
 
 - **3 Dek:** Bölmə 1–4 təkrar tapşırıqları (92 yeni, 3 dəfə agent yoxlaması). Yeni `check-pools` yoxlaması və qayda 13 (məzmun dəyişəndə agent oxuyur). Audit 36 → 32; sonra 3 mərhələ yığcam düzəliş.
