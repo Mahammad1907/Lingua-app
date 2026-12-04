@@ -79,6 +79,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] B1 imtahan №14 “Söhbəti sırala”da 4 danışan var (G, B, F, other) — iki nəfərlik söhbət qaydası ilə uyğun deyil; düzəldilsin?
 - [ ] B1 D8 “İki mesaj yaz” hələ sığmasa: söhbət ekranında şəkil qalsın, yoxsa §5.3 qaydası (söhbətdə şəkil yoxdur) tətbiq olunsun?
 
+- [ ] **Səs seçimi:** Azure-da pulsuz Speech resursu aç, regionu yaz; açarı Claude-un göstərdiyi formaya daxil et (söhbətə yazma). Sonra hər rol üçün 3 nümunə dinləyib seç (`src/config/voices.ts`).
+
 ## 4. Nəzərdə tutulanlar (icazə / hesab lazımdır)
 
 - [ ] Sertifikat və paylaşma.
