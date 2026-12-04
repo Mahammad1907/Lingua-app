@@ -21,8 +21,8 @@ interface CharacterConfig {
 }
 
 export const CHARACTERS: Record<CharacterRole, CharacterConfig> = {
-  // Main mascot: orange hood, brown face, yellow oval eyes.
-  mascot: { az: '', en: '', hyphen: true, fallback: { nom: 'dostun', gen: 'dostunun', dat: 'dostuna', acc: 'dostunu', abl: 'dostundan', loc: 'dostunda' } },
+  // Main mascot: orange hood, brown face, yellow oval eyes. Name “Bili” (4 Dec 2026, user); suffixes attach: Bilinin, Biliyə.
+  mascot: { az: 'Bili', en: '', hyphen: false, fallback: { nom: 'dostun', gen: 'dostunun', dat: 'dostuna', acc: 'dostunu', abl: 'dostundan', loc: 'dostunda' } },
   // Silver-haired girl in purple.
   girl: { az: '', en: '', hyphen: false, temp: 'Leyla', fallback: { nom: 'qız', gen: 'qızın', dat: 'qıza', acc: 'qızı', abl: 'qızdan', loc: 'qızda' } },
   // Boy in orange.

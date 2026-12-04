@@ -11,14 +11,21 @@ const names = require('../src/config/characters.ts');
 const { lesson1Design } = require('../src/data/lesson1Design.ts');
 const L = require('../src/utils/designLesson.ts');
 
-// --- Names: empty now, neutral fallback, one place to set them later.
-for (const role of ['mascot', 'girl', 'boy', 'friend']) assert.equal(names.CHARACTERS[role].az, '', `${role} name must stay empty until chosen`);
-assert.equal(names.withNames('{M} nə edir?'), 'Dostun nə edir?');
-assert.equal(names.withNames('{M:dat} kömək et'), 'Dostuna kömək et');
-assert.equal(names.withNames('{M:acc} görürsən'), 'Dostunu görürsən');
+// --- Names: the mascot is “Bili” (4 Dec 2026, user); the others stay empty until chosen, neutral fallback.
+assert.equal(names.CHARACTERS.mascot.az, 'Bili');
+for (const role of ['girl', 'boy', 'friend']) assert.equal(names.CHARACTERS[role].az, '', `${role} name must stay empty until chosen`);
+assert.equal(names.withNames('{M} nə edir?'), 'Bili nə edir?');
+assert.equal(names.withNames('{M:gen} dediyi'), 'Bilinin dediyi');
+assert.equal(names.withNames('{M:dat} kömək et'), 'Biliyə kömək et');
+assert.equal(names.withNames('{M:acc} görürsən'), 'Bilini görürsən');
+assert.equal(names.withNames('Hi{en,M}!'), 'Hi, Bili!');
+const empty = { ...names.CHARACTERS, mascot: { ...names.CHARACTERS.mascot, az: '' } };
+assert.equal(names.withNames('{M} nə edir?', empty), 'Dostun nə edir?');
+assert.equal(names.withNames('{M:dat} kömək et', empty), 'Dostuna kömək et');
+assert.equal(names.withNames('{M:acc} görürsən', empty), 'Dostunu görürsən');
 assert.equal(names.withNames('Hello{en,G}!'), 'Hello!');
 assert.equal(names.withNames('Salam{,B}!'), 'Salam!');
-const named = { ...names.CHARACTERS, mascot: { ...names.CHARACTERS.mascot, az: 'BirFox' }, girl: { ...names.CHARACTERS.girl, az: 'Leyla' }, boy: { ...names.CHARACTERS.boy, az: 'Əli', en: 'Ali' } };
+const named = { ...names.CHARACTERS, mascot: { ...names.CHARACTERS.mascot, az: 'BirFox', hyphen: true }, girl: { ...names.CHARACTERS.girl, az: 'Leyla' }, boy: { ...names.CHARACTERS.boy, az: 'Əli', en: 'Ali' } };
 assert.equal(names.withNames('{M:gen} dediyi', named), 'BirFox-un dediyi');
 assert.equal(names.withNames('{M:dat} kömək et', named), 'BirFox-a kömək et');
 assert.equal(names.withNames('{M:abl} ayrılırsan', named), 'BirFox-dan ayrılırsan');
@@ -60,7 +67,7 @@ const c3 = card('d1_c03');
 assert.equal(L.gradeChoice(c3, 'Salam verir.').status, 'correct');
 const wrong3 = L.gradeChoice(c3, 'Sağollaşır.');
 assert.equal(wrong3.status, 'wrong'); assert.equal(wrong3.explain.yourAnswer, 'Sağollaşır.');
-assert.equal(wrong3.short, 'Hi salamlaşmaq üçündür. Bu səsdə dostun salam verir.');
+assert.equal(wrong3.short, 'Hi salamlaşmaq üçündür. Bu səsdə Bili salam verir.');
 // Every choice has three options; each wrong option gets an explanation that names it correctly.
 for (const t of lesson.cards.filter(c => c.type === 'choice')) {
   for (const task of [t, L.reviewTask(lesson, t.id)]) {
@@ -108,7 +115,7 @@ const kept = L.gradeTwo(L.reviewTask(lesson, 'd1_c10'), { d1_c10a: 'xx', d1_c10b
 assert.equal(kept.fields.d1_c10a.status, 'correct'); assert.equal(kept.status, 'correct');
 const c11b = card('d1_c11b');
 assert.equal(L.gradeText(c11b, 'by', true).status, 'correct');
-assert.equal(L.gradeText(c11b, 'Hello', true).explain.example, 'Dostundan ayrılırsan: “Goodbye!”');
+assert.equal(L.gradeText(c11b, 'Hello', true).explain.example, 'Bilidən ayrılırsan: “Goodbye!”');
 
 // --- Statuses.
 assert.equal(L.taskStatus({ first: 'correct' }), 'independent');

@@ -8,6 +8,8 @@ Son yenilənmə: **4 dekabr 2026**.
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+- [ ] **Maskotun adı “Bili”:** dərslərdə “dostun” yerinə “Bili” görünür, şəkilçilər düzdür (Bilinin, Biliyə, Bilini, Bilidən); səsli cavabda “Hello, Bili” qəbul olunur (telefon “Billy” yazsa da).
+
 Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə göndər.
 
 ### Ən vacib
@@ -93,6 +95,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- [x] Maskotun adı seçildi: **Bili** (4 Dek).
 - [x] Maskot, Leyla, Kənan, Emily səsləri seçildi (Qwen3-TTS, 4 Dek) → `assets/voices/`, `src/config/voices.ts`.
 
 - **3 Dek:** Bölmə 1–4 təkrar tapşırıqları (92 yeni, 3 dəfə agent yoxlaması). Yeni `check-pools` yoxlaması və qayda 13 (məzmun dəyişəndə agent oxuyur). Audit 36 → 32; sonra 3 mərhələ yığcam düzəliş.
