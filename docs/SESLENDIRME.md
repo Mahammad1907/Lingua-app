@@ -36,7 +36,7 @@ Dərslərin və Radio BilTalk efirlərinin ingiliscə səsləri bir dəfə fayl 
   - Danışan: tapşırıqdakı `heard.who`, söhbət sətrinin `from`-u, “Qız/Oğlan deyir”; maskotun tapşırıqdakı sətri Tessa (`friend`); kimsə adsızdırsa `strangerF`, mətndə kişi/oğlan/ata… varsa `strangerM`; öyrədən kart, söz, nümunə, variantlar — `narrator`.
   - Siyahıda yoxdur: öyrənənin öz cavabı (əvvəlcədən bilinmir) — tətbiq onu `expo-speech` ilə oxuyacaq.
   - Bilərəkdən bitişik yazılan “çox sürətlə” sətirləri (`Are youfromAzerbaijan?`) olduğu kimi gedir — Colab-da qulaqla yoxlanmalı.
-- [ ] Colab faylı: manifest → Voice Clone → zip.
+- [x] Colab faylı: `colab/ses_yarat.ipynb` — manifest və nümunələri GitHub-dan götürür, Voice Clone (`Qwen3-TTS-12Hz-1.7B-Base`), fayllar Google Drive-da `BilTalk_ses/wav/<id>.wav` (yarıda qalsa davam edir), əvvəl sınaq (hər səsdən 3 cümlə), sonda `ses.zip`.
 - [ ] Emal skripti: kəsim, -16 LUFS, m4a.
 - [ ] Tətbiqdə faylların oxunması (`expo-audio`) — `expo-speech` əvəzinə.
 - [x] `narrator` və birdəfəlik səslər üçün nümunə seçimi (N1a, F1a, M1a) — dəftər: `colab/ses_secimi.ipynb` (hər rol üçün 3 description × 2 cəhd = 6 namizəd, kodla: N1a…M3b). İstifadəçi kodları deyir → fayl `assets/voices/<rol>.wav`, mətn və description `voices.ts`-ə.
