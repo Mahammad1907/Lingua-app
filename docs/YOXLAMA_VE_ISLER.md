@@ -18,7 +18,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ### 3 dekabr (gec)
 - [ ] **Tapşırıq şəkli:** yer olan ekranda kart enindədir və sual ilə cavablar arasında ortadadır; sığmayan ekranda köhnə ölçüdə qalır; sürüşmə və ya sıçrama yoxdur. Sonra ekran yoxlamasını (audit) yenidən işlət.
 - [ ] **Hərfi oxunuşuna qoş:** hərfin yanında ▶ yoxdur; aşağıdakı oxunuşa basanda həmin hərfin adı ingiliscə səslənir (A, E, I, J, G də düzgün oxunur?).
-- [ ] **Söhbəti sırala / tamamla, qısa söhbət (B1 D7):** balonlar və boş yerlər artıq xırda deyil, ekran boş qalmır.
+- [ ] **Söhbəti sırala / tamamla, qısa söhbət (B1 D7):** balonlar böyükdür (boş yer 40, balon 43 pt), ekran boş qalmır; uzun söhbətlər (B2 imtahan №16) yenə sığır.
 - [ ] **B1 D7:** “Hellohowareyou! (çox sürətlə)” görünür; toxunanda yalnız ingiliscə hissə səslənir.
 - [ ] **Ekran yoxlamasını yenidən işlət** (17 ekran düzəldildi). Gözlənti: siyahıda ən çox B4 D4 “Mesaj yaz” (2-ci variant) qalır.
 - [ ] **İki mesaj yaz (B1 D8):** şəkil yoxdur, ekran sığır.
