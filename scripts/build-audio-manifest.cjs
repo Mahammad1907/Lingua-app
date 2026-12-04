@@ -33,6 +33,7 @@ const shown = t => (t || '').replace(/…/g, '').replace(/\s+/g, ' ').trim();
  *  so the voice does not jump (docs/SESLENDIRME.md, rule 1). */
 const toSay = t => shown(t).replace(/\s*\((?=[^)]*[əğıöüçşƏĞİÖÜÇŞ])[^)]*\)/g, '').replace(/\[[^\]]*\]/g, ' ')
   .replace(/[“”"]/g, '')
+  .replace(/([a-z])([A-Z]{2,})\b/g, (_a, x, y) => x + y.toLowerCase()) // stress mark: underSTAND
   .replace(/(\S)-(?=\S)/g, '$1, ').replace(/!/g, '.').replace(/([.?,])\s+—\s+/g, '$1 ').replace(/\s+—\s+/g, ', ').replace(/\s+/g, ' ').replace(/\s+([.,?])/g, '$1').trim();
 const english = t => /[A-Za-z]/.test(t) && !AZ.test(t);
 
@@ -103,7 +104,7 @@ function task(t, src, quiet) {
   if (t.type === 'choice') {
     const listening = Boolean(t.audio);
     if (!quiet && !listening) for (const o of t.options || []) if (sayable(o)) add(n, o, src);
-    if (t.gap) add(roleOf(t.gap.speaker, ctx), `${t.gap.before}${t.answer}${t.gap.after}`, src);
+    if (t.gap) add(roleOf(t.gap.speaker, ctx), `${t.gap.before} ${t.answer}${/^[.,!?]/.test(t.gap.after) ? '' : ' '}${t.gap.after}`, src); // as gapPieces()
     for (const l of t.dialog || []) add(roleOf(l.from, ctx), l.text, src);
   }
   if (t.type === 'write') {

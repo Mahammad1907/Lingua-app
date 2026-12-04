@@ -32,10 +32,10 @@ Dərslərin və Radio BilTalk efirlərinin ingiliscə səsləri bir dəfə fayl 
 
 ## Qalan işlər
 
-- [x] Manifest skripti: `node scripts/build-audio-manifest.cjs` → `audio/audio_manifest.json` (4 Dek: 1868 sətir — narrator 1055, strangerF 387, girl 144, boy 138, strangerM 79, friend 65). Hər sətir: `id`, `role`, `text` (ekrandakı), `say` (modelə gedən: `!`→`.`, dırnaq yox, telefon nömrəsi rəqəm-rəqəm, `@`→at), `sources`. `--check` köhnəlibsə xəta verir.
+- [x] Manifest skripti: `node scripts/build-audio-manifest.cjs` → `audio/audio_manifest.json` (4 Dek: 1847 sətir — narrator 1055, strangerF 377, girl 138, boy 134, strangerM 78, friend 65). Hər sətir: `id`, `role`, `text` (ekrandakı), `say` (modelə gedən: `!`→`.`, dırnaq yox, telefon nömrəsi rəqəm-rəqəm, `@`→at), `sources`. `--check` köhnəlibsə xəta verir.
   - Danışan: tapşırıqdakı `heard.who`, söhbət sətrinin `from`-u, “Qız/Oğlan deyir”; maskotun tapşırıqdakı sətri Tessa (`friend`); kimsə adsızdırsa `strangerF`, mətndə kişi/oğlan/ata… varsa `strangerM`; öyrədən kart, söz, nümunə, variantlar — `narrator`.
   - Siyahıda yoxdur: öyrənənin öz cavabı (əvvəlcədən bilinmir) — tətbiq onu `expo-speech` ilə oxuyacaq.
-  - Bilərəkdən bitişik yazılan “çox sürətlə” sətirləri (`Are youfromAzerbaijan?`) olduğu kimi gedir — Colab-da qulaqla yoxlanmalı.
+  - “Sözü tamamla” cümləsi `gapPieces` kimi boşluqla birləşir (4 Dek düzəliş: əvvəl “isherhusband” çıxırdı). Vurğu işarəsi (underSTAND) modelə kiçik hərflə gedir. Bilərəkdən qarışıq yazılan mesaj (B1 D8 “Hiwhat'syourname?”) olduğu kimi qalır.
 - [x] Colab faylı: `colab/ses_yarat.ipynb` — manifest və nümunələri GitHub-dan götürür, Voice Clone (`Qwen3-TTS-12Hz-1.7B-Base`), fayllar Google Drive-da `BilTalk_ses/wav/<id>.wav` (yarıda qalsa davam edir), əvvəl sınaq (hər səsdən 3 cümlə), sonda `ses.zip`.
 - [ ] Emal skripti: kəsim, -16 LUFS, m4a.
 - [ ] Tətbiqdə faylların oxunması (`expo-audio`) — `expo-speech` əvəzinə.
