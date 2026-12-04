@@ -70,9 +70,10 @@ export const LessonCaption = createContext('');
 /** Compact mode of the lesson screen (30 Nov 2026): true only when the card does not fit. Shared parts read it and
  *  get tighter (padding, heights, small icons) — text sizes stay. One switch for every screen type. */
 export const DenseFit = createContext(false);
-/** Second compact step (3 Dec 2026, user: short talks looked tiny): conversation boards (Söhbəti sırala / tamamla) first
- *  shrink lightly (DenseFit only); TightFit is set only when that still does not fit, and gives the old tight sizes. */
-export const TightFit = createContext(false);
+/** Size step of a conversation board (Söhbəti sırala / tamamla), 4 Dec 2026 (user: the bubbles looked tiny with empty
+ *  screen around them): 0 full, 1 medium, 2 light, 3 tight. The lesson screen goes one step down at a time and stops at
+ *  the first one that fits; only the board shrinks in steps 1–2, the rest of the screen keeps its full size. */
+export const TalkFit = createContext(0);
 const upAz = (v: string) => v.replace(/i/g, 'İ').toUpperCase();
 /** THE screen-type label, the same on every lesson screen (rule G7, 24 Nov 2026): icon + “DƏRS 1 · NÖV”. */
 export function KindChip({ kind, icon }: { kind: string; icon: IconName }) {
