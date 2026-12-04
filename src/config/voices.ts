@@ -1,37 +1,77 @@
 // Single source of truth for the voices of the app (4 Dec 2026, user): every lesson sentence and every Radio BilTalk
 // episode takes its voice from here, and a voice is changed only here — the same way names live in characters.ts.
-// Voices are generated once as audio files (Azure Speech, en-US neural voices), not read by the phone.
-// While `voice` is empty the voice is not chosen yet; `candidates` are the ones to listen to (names to be confirmed
-// against Azure's voice list when the key is set up).
+// Voices are generated once as audio files with Qwen3-TTS (open source, Apache 2.0) in Google Colab, not read by the phone.
+// Each role has a "voice passport": one reference clip the user chose by ear (assets/voices/<role>.wav) plus the exact
+// text spoken in it. All lines of a role are made with Voice Clone from that clip, so the voice never changes between
+// lessons and episodes. The clips are only for generation: the app does not play them (they are not required in code).
+// Roles without a clip yet are made with Voice Design from `description` until a clip is chosen.
 
 export type VoiceRole = 'mascot' | 'girl' | 'boy' | 'friend' | 'narrator' | 'strangerF' | 'strangerM';
 
 export interface VoiceConfig {
-  /** Azure voice name, e.g. 'en-US-JennyNeural'. Empty = not chosen yet. */
-  voice: string;
-  /** Pitch change, e.g. '+6%'. '0%' = the voice as it is. */
-  pitch: string;
-  /** Speaking rate at 1x, e.g. '0%' (normal) or '-5%'. The speed button (0.75x, 0.5x) changes playback, not this. */
-  rate: string;
-  /** Voices to compare before choosing. */
-  candidates: string[];
-  /** What the voice should sound like. */
+  /** Reference clip, path from the project root. Empty = not chosen yet. */
+  clip: string;
+  /** Exact text spoken in the clip (Voice Clone needs it). */
+  clipText: string;
+  /** Voice Design description the clip was made from (or will be made from). */
+  description: string;
+  /** What the voice should sound like (Azerbaijani, for people). */
   wish: string;
 }
 
+/** Added to every description: without it the lines come out choppy (4 Dec 2026). */
+export const VOICE_STYLE = ' Speaks naturally and fluently, relaxed conversational pace.';
+
 export const VOICES: Record<VoiceRole, VoiceConfig> = {
-  // The mascot hosts Radio BilTalk and speaks the most: gender-neutral, young and warm, always very clear.
-  // Pitch only a little higher (5–8%): more than that blurs the pronunciation.
-  mascot: { voice: '', pitch: '+6%', rate: '0%', candidates: ['en-US-AnaNeural', 'en-US-AvaNeural', 'en-US-EmmaNeural'], wish: 'cinsi bilinməyən, gənc, isti, çox aydın' },
-  // Leyla (temporary name): young girl, friendly.
-  girl: { voice: '', pitch: '0%', rate: '0%', candidates: ['en-US-JennyNeural', 'en-US-AriaNeural', 'en-US-SaraNeural'], wish: 'gənc qız, mehriban' },
-  // Kənan (temporary name): young boy, energetic.
-  boy: { voice: '', pitch: '0%', rate: '0%', candidates: ['en-US-BrandonNeural', 'en-US-AndrewNeural', 'en-US-JacobNeural'], wish: 'gənc oğlan, enerjili' },
+  // The mascot hosts Radio BilTalk and speaks the most: gender-neutral young adult, warm, always very clear.
+  mascot: {
+    clip: 'assets/voices/mascot.wav',
+    clipText: "Hello! I'm fine, thanks. And you?",
+    description:
+      'A young adult voice, about 25 years old, gender-neutral, warm and friendly. Calm, confident radio host. Very clear. Not a child.',
+    wish: 'cinsi bilinməyən, gənc böyük, isti, çox aydın; uşaq səsi deyil',
+  },
+  // Leyla (temporary name): young woman, friendly.
+  girl: {
+    clip: 'assets/voices/girl.wav',
+    clipText: 'Hi! My name is Leyla. Nice to meet you! How are you?',
+    description:
+      'A young woman, about 20 years old. Friendly, bright and cheerful. Clear American English. Not a child.' + VOICE_STYLE,
+    wish: 'gənc qız, mehriban',
+  },
+  // Kənan (temporary name): young man, energetic.
+  boy: {
+    clip: 'assets/voices/boy.wav',
+    clipText: "Hello! I'm Kanan. How are you? I'm fine, thanks.",
+    description:
+      'A young man, about 20 years old. Energetic, friendly and a little funny. Clear American English.' + VOICE_STYLE,
+    wish: 'gənc oğlan, enerjili',
+  },
   // Emily (temporary name): the friend from the USA, an adult woman with a natural American accent.
-  friend: { voice: '', pitch: '0%', rate: '0%', candidates: ['en-US-MichelleNeural', 'en-US-NancyNeural', 'en-US-AvaNeural'], wish: 'böyük qadın, təbii Amerika tələffüzü' },
+  friend: {
+    clip: 'assets/voices/friend.wav',
+    clipText: "Hi! I'm Emily. Nice to meet you too! How are you?",
+    description: 'An adult woman, about 35 years old. Calm, kind, natural American accent. Very clear.' + VOICE_STYLE,
+    wish: 'böyük qadın, təbii Amerika tələffüzü',
+  },
   // Lesson sentences and single words that nobody in the story says.
-  narrator: { voice: '', pitch: '0%', rate: '0%', candidates: ['en-US-JennyNeural', 'en-US-GuyNeural', 'en-US-EmmaNeural'], wish: 'sakit, aydın, neytral' },
+  narrator: {
+    clip: '',
+    clipText: '',
+    description: 'An adult voice, about 30 years old. Calm, clear and neutral. Clear American English.' + VOICE_STYLE,
+    wish: 'sakit, aydın, neytral',
+  },
   // One-time speakers (a seller, a cook, a new acquaintance …).
-  strangerF: { voice: '', pitch: '0%', rate: '0%', candidates: ['en-US-AmberNeural', 'en-US-CoraNeural', 'en-US-MonicaNeural'], wish: 'birdəfəlik qadın' },
-  strangerM: { voice: '', pitch: '0%', rate: '0%', candidates: ['en-US-DavisNeural', 'en-US-TonyNeural', 'en-US-ChristopherNeural'], wish: 'birdəfəlik kişi' },
+  strangerF: {
+    clip: '',
+    clipText: '',
+    description: 'An adult woman, about 40 years old. Polite and natural. Clear American English.' + VOICE_STYLE,
+    wish: 'birdəfəlik qadın',
+  },
+  strangerM: {
+    clip: '',
+    clipText: '',
+    description: 'An adult man, about 40 years old. Polite and natural. Clear American English.' + VOICE_STYLE,
+    wish: 'birdəfəlik kişi',
+  },
 };

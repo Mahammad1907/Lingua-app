@@ -79,7 +79,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] B1 imtahan №14 “Söhbəti sırala”da 4 danışan var (G, B, F, other) — iki nəfərlik söhbət qaydası ilə uyğun deyil; düzəldilsin?
 - [ ] B1 D8 “İki mesaj yaz” hələ sığmasa: söhbət ekranında şəkil qalsın, yoxsa §5.3 qaydası (söhbətdə şəkil yoxdur) tətbiq olunsun?
 
-- [ ] **Səs seçimi:** Azure-da pulsuz Speech resursu aç, regionu yaz; açarı Claude-un göstərdiyi formaya daxil et (söhbətə yazma). Sonra hər rol üçün 3 nümunə dinləyib seç (`src/config/voices.ts`).
+- [ ] **Qalan səs nümunələri:** `narrator` (adsız səs) və birdəfəlik qadın/kişi — Colab-da Voice Design ilə yaradıb qulaqla seç (`docs/SESLENDIRME.md`).
 
 ## 4. Nəzərdə tutulanlar (icazə / hesab lazımdır)
 
@@ -87,11 +87,13 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] `expo-asset` + yeni APK.
 - [ ] Sentry (xəta izləmə) və statistika.
 - [ ] Həftəlik EAS buildləri.
-- [ ] Real səslər (TTS əvəzinə).
+- [ ] Real səslər (TTS əvəzinə): manifest skripti → Colab (Voice Clone) → emal (kəsim, -16 LUFS, m4a) → `expo-audio` (`docs/SESLENDIRME.md`).
 
 ---
 
 ## 5. Bitənlər (son)
+
+- [x] Maskot, Leyla, Kənan, Emily səsləri seçildi (Qwen3-TTS, 4 Dek) → `assets/voices/`, `src/config/voices.ts`.
 
 - **3 Dek:** Bölmə 1–4 təkrar tapşırıqları (92 yeni, 3 dəfə agent yoxlaması). Yeni `check-pools` yoxlaması və qayda 13 (məzmun dəyişəndə agent oxuyur). Audit 36 → 32; sonra 3 mərhələ yığcam düzəliş.
 - **2 Dek:** Sabit şəkil çərçivəsi 280×156; dialoq kartları; “Kim nə dedi?” bir kartda; Kömək yeri; daş ekranı.
