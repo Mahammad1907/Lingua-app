@@ -2,7 +2,7 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **3 dekabr 2026**.
+Son yenilənmə: **4 dekabr 2026**.
 
 ---
 
@@ -11,25 +11,25 @@ Son yenilənmə: **3 dekabr 2026**.
 Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə göndər.
 
 ### Ən vacib
-- [ ] **Ekran yoxlaması (audit)** — yenidən işlət. Son nəticə: 32 ekran sığmır (3 Dek, 20:50). Ondan sonra 3 mərhələ düzəliş edildi (`f2c1828`, `c5eac30`) — yeni say lazımdır. Ən riskli: B1 D8 “İki mesaj yaz” (77 pt, şəkilli), B3 D5 izah (238), B4 D3 iki izah (171, 217).
+- [ ] **Ekran yoxlamasını (audit) yenidən işlət** və nəticəni göndər. Əvvəlki: 21 sığmır (3 Dek 23:36). Düzəlişdən sonra vebdə (390×763) siyahıdakıların hamısı sığır; gözlənti — ən çox B4 D4 “Mesaj yaz” (2-ci variant) qalır. Əvvəl `git pull` və `npx expo start --clear`.
 
-- [ ] **Ekran yoxlaması, 3 Dek 23:36 nəticəsi: 21 sığmır.** İmtahan girişi (4) silindi; qalan 17: Söhbəti sırala (9), İki mesaj yaz / Mesaj yaz (3), Söhbəti tamamla B2 D2 №9, söz kartı B2 D2 №5, Sözü tamamla B4 D5 №4, izah B4 D5 №5, Kim nə dedi B4 D6 №3. Düzəlişdən sonra yenidən işlət.
+### Axşam yoxla (4 Dek) — ekranın sığması
+- [ ] **Söhbəti sırala, qısa söhbət (B1 D7):** balonlar böyükdür (boş yer 40, balon 43 pt), ekran boş qalmır.
+- [ ] **B1 D7:** “Hellohowareyou! (çox sürətlə)” görünür; toxunanda yalnız ingiliscə hissə səslənir.
+- [ ] **Uzun söhbət (B2 imtahan №16, B3 D3 2-ci hissə №5):** sığır. Ən sıx pillədə “Balonlara toxun…” sətri və balonlardakı ▶ gizlənir, balona toxunanda yenə səslənir — aydındır?
+- [ ] **Söhbəti tamamla (B2 D2 2-ci hissə №9) və Sözü tamamla (B4 D5 №4):** sığır; boşluq kapsulu, Dinlə/Kömək düymələri bir az alçaq — gözəl görünür?
+- [ ] **İki mesaj yaz (B1 D8):** şəkil yoxdur, ekran sığır, boş görünmür?
+- [ ] **Kim nə dedi (B4 D6 №3):** sığır.
+- [ ] **B2 D2 “It's zero five zero…”:** sığır; Qısa forma qeydi bir sətirdə: “Mənası eynidir; (') düşən hərfin yeridir.”
+- [ ] **B4 D5 izah “Niyə Do?”:** sığır; mətn: “Biz sonda -mı deyirik, ingiliscə əvvələ Do gəlir. Do tərcümə olunmur.”
+- [ ] **İmtahan girişi yoxdur:** Bölmə 1–4 imtahanı birbaşa 1-ci tapşırıqla başlayır; sayğac və nəticə düzgündür.
 
 ### 3 dekabr (gec)
 - [ ] **Tapşırıq şəkli:** yer olan ekranda kart enindədir və sual ilə cavablar arasında ortadadır; sığmayan ekranda köhnə ölçüdə qalır; sürüşmə və ya sıçrama yoxdur. Sonra ekran yoxlamasını (audit) yenidən işlət.
 - [ ] **Hərfi oxunuşuna qoş:** hərfin yanında ▶ yoxdur; aşağıdakı oxunuşa basanda həmin hərfin adı ingiliscə səslənir (A, E, I, J, G də düzgün oxunur?).
-- [ ] **Söhbəti sırala / tamamla, qısa söhbət (B1 D7):** balonlar və boş yerlər artıq xırda deyil, ekran boş qalmır.
-- [ ] **B1 D7:** “Hellohowareyou! (çox sürətlə)” görünür; toxunanda yalnız ingiliscə hissə səslənir.
-- [ ] **Ekran yoxlamasını yenidən işlət** (17 ekran düzəldildi). Gözlənti: siyahıda ən çox B4 D4 “Mesaj yaz” (2-ci variant) qalır.
-- [ ] **İki mesaj yaz (B1 D8):** şəkil yoxdur, ekran sığır.
-- [ ] **Söhbəti sırala (yığcam):** “Balonlara toxun…” sətri yoxdur, aşağıdakı balonlarda ▶ yoxdur, balona toxunanda səslənir. Aydındır?
-- [ ] **Söhbəti / Sözü tamamla (yığcam):** boşluq kapsulu, Dinlə/Kömək düymələri bir az alçaq. Gözəl görünür?
-- [ ] **B2 D2 “It's zero five zero…”:** Qısa forma qeydi bir sətirdə: “Mənası eynidir; (') düşən hərfin yeridir.”
-- [ ] **B4 D5 izah “Niyə Do?”:** “Biz sonda -mı deyirik, ingiliscə əvvələ Do gəlir. Do tərcümə olunmur.”
-- [ ] **İmtahan girişi yoxdur:** Bölmə 1–4 imtahanı birbaşa 1-ci tapşırıqla başlayır; sayğac və nəticə düzgündür.
 
 ### 3 dekabr dəyişiklikləri
-- [ ] **Yığcam ekranlar** (yalnız sığmayanlarda): boşluq cümləsi 26 pt, seçim düymələri alçaq; “Söhbəti sırala”da boş yerlər nazik xətt; Müəllim izahında başlıq 24 pt. Oxunaqlı və gözəl görünür?
+- [ ] **Yığcam ekranlar** (yalnız sığmayanlarda): boşluq cümləsi 26 pt, seçim düymələri alçaq; Müəllim izahında başlıq 24 pt. Oxunaqlı və gözəl görünür? (“Söhbəti sırala” üçün bax: “Axşam yoxla”.)
 - [ ] **Qısaldılmış izahlar:** B3 D5 (She's from), B4 D3 (his/her, her husband), B4 D5 (I have), B4 D6 (How old is she).
 - [ ] **Təkrar tapşırıqları (pool), Bölmə 1–4:** bir dərsi bitir → ertəsi gün təkrarda və bacarıq yoxlamasında dərsdə olmayan yeni tapşırıqlar gəlir?
 - [ ] **Hərf-hərf səslər** (Bölmə 2 təkrarı): ANNA, SATTAR, ALIYEV aydın, hərf-hərf oxunur?

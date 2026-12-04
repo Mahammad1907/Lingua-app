@@ -45,7 +45,7 @@ import { DragBoard, ProfileCard } from './NewTaskScreens';
 import { PhotoCard } from './PhotoCard';
 import { ordinal } from '../../utils/ordinal';
 import { isEnglish, ExplainSheet, MenuPopover, ReportSheet, ResultPanel } from './LessonSheets';
-import { AudioPanel, Capsule, GlossBody, NewWordMark, DenseFit, TightFit, accentTitle, Card, Chip, ChoiceOption, Field, Header, KindChip, LessonCaption, MainButton, Sheet, SheetOption, SituationCard, ds, nameSlot } from './parts';
+import { AudioPanel, Capsule, GlossBody, NewWordMark, DenseFit, TalkFit, accentTitle, Card, Chip, ChoiceOption, Field, Header, KindChip, LessonCaption, MainButton, Sheet, SheetOption, SituationCard, ds, nameSlot } from './parts';
 import { d, shadow, font } from './theme';
 import { sceneImage } from '../../config/sceneImages';
 import { glossOf } from '../../data/unit1/glossary';
@@ -280,16 +280,17 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   const fullCard = current?.type === 'stones';
   const learning = current?.type === 'word' || current?.type === 'teach';
   const centred = learning || isTask(current);
-  // Söhbəti sırala / tamamla boards: two compact steps (light, then tight).
+  // Söhbəti sırala / tamamla boards shrink in steps (TalkFit: full → medium → light → tight), 4 Dec 2026.
   const talkBoard = Boolean(task && task.type === 'match' && task.mode === 'order');
-  const freshFit = { art: 1, dense: false, tight: false, big: 1, bigTried: false, wide: false, wideTried: false, scroll: false, pad: 0, done: false };
+  const freshFit = { art: 1, dense: false, talk: 0, big: 1, bigTried: false, wide: false, wideTried: false, scroll: false, pad: 0, done: false };
   type FitState = typeof freshFit & { card: string };
   const [fitS, setFitS] = useState<FitState>({ card: '', ...freshFit });
   // State of another card (or reset) counts as fresh: a new card never inherits the old sizes.
   const fitNow: FitState = fitS.card === cardKey ? fitS : { card: cardKey, ...freshFit };
   const setF = (ch: Partial<typeof freshFit>) => setFitS(p => ({ ...(p.card === cardKey ? p : { card: cardKey, ...freshFit }), ...ch }));
   const { art, dense, big } = fitNow;
-  const tight = dense && fitNow.tight;
+  const talk = talkBoard ? fitNow.talk : 0;
+  const tight = talk >= 3;
   // Keyboard open: nothing shrinks and the card is not centred (the field goes right above the button).
   const pad = keyboardOpen || fitNow.scroll ? 0 : fitNow.pad;
   // Set while the card is built: it shows a task picture (PictureBand), which may grow and is spaced evenly.
@@ -328,11 +329,13 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     if (natural > avail) {
       if (f.wide) { setF({ wide: false, pad: 0 }); return; } // the wide picture did not fit: back to the fixed frame
       if (f.big > 1) { setF({ big: 1, pad: 0 }); return; } // grown text did not fit: back to normal (only once)
+      // A conversation board first shrinks itself, one step at a time (medium, then light) — the rest stays full size.
+      if (talkBoard && f.talk < 2) { setF({ talk: f.talk + 1, pad: 0 }); return; }
       const full = pics.current.card === cardKey ? Object.values(pics.current.h).reduce((a, b) => a + b, 0) : 0;
       // 1. Pictures: the size that fits, in one step (each further step at least 0.03 smaller — no endless loop),
       //    first only down to ART_MID; 2. compact rows / gaps — once; 3. pictures further down to ART_MIN; 4. scroll.
-      // Conversation boards have two compact steps: light first, tight only if light does not fit (3 Dec 2026).
-      if (f.dense && !f.tight && talkBoard) { setF({ tight: true, pad: 0 }); return; }
+      // Then the rest of the screen goes compact (board stays light); the tight board only if that does not fit either.
+      if (f.dense && talkBoard && f.talk < 3) { setF({ talk: 3, pad: 0 }); return; }
       const floor = f.dense ? ART_MIN : ART_MID;
       if (full > 0 && f.art > floor + 0.001) {
         const want = Math.floor(((avail - (natural - full * f.art)) / full) * 100) / 100;
@@ -985,14 +988,14 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       overScrollMode="never" scrollEnabled={canScroll} showsVerticalScrollIndicator={canScroll}
       onLayout={e => setViewport({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
       onContentSizeChange={(_w, h) => setContentHeight(h)}>
-      <ArtFit.Provider value={keyboardOpen ? 1 : art}><ArtReport.Provider value={reportArt}><LessonCaption.Provider value={lessonLabel(lesson)}><DenseFit.Provider value={dense}><TightFit.Provider value={!talkBoard || tight}>
+      <ArtFit.Provider value={keyboardOpen ? 1 : art}><ArtReport.Provider value={reportArt}><LessonCaption.Provider value={lessonLabel(lesson)}><DenseFit.Provider value={dense}><TalkFit.Provider value={talk}>
       {/* Each new card fades in once it has its final size (no visible shrinking steps). */}
       {/* Natural height: only the stones screen stretches to the screen. Invisible until fitted (or ~120 ms). */}
       <Animated.View key={cardKey} style={[fullCard && { flexGrow: 1 }, settled ? fadeStyle : { opacity: 0 }]}
         onLayout={e => { const h = e.nativeEvent.layout.height; setBox(v => v.card === cardKey && Math.abs(v.h - h) < 1 && v.pad === added ? v : { card: cardKey, h, pad: added }); }}>
         {learning ? <View style={pad > 0 ? { marginTop: pad } : null}>{body}</View> : body}
       </Animated.View>
-      </TightFit.Provider></DenseFit.Provider></LessonCaption.Provider></ArtReport.Provider></ArtFit.Provider>
+      </TalkFit.Provider></DenseFit.Provider></LessonCaption.Provider></ArtReport.Provider></ArtFit.Provider>
     </ScrollView>
     {/* The result sheet dims the lesson behind it (taps still reach the ▶ beside sent bubbles). */}
     {sheetUp && !collapsed ? <Animated.View pointerEvents="none" entering={DimIn} style={s.dim} /> : null}
