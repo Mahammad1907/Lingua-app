@@ -1,4 +1,5 @@
-import { MASCOT_NAME } from './mascot';
+import { nameVariants, plainName } from '../config/characters';
+import { MASCOT_HEARD } from './mascot';
 import { normalizeApostrophes } from './spelling';
 export type VoiceIntent = 'greeting' | 'introduce' | 'meet' | 'feeling' | 'repeat' | 'farewell';
 export interface SpokenVerdict { correct: boolean; message: string; countAsAttempt?: boolean }
@@ -12,18 +13,22 @@ export function checkSpokenAnswer(text: string, intent: VoiceIntent, name = ''):
   const input = normalizeSpeech(text);
   if (!input) return { correct: false, countAsAttempt: false, message: 'Səsin mətni alınmadı. Yenidən danış; səhv kimi hesablanmır.' };
   let correct = false;
-  const mascot = normalizeSpeech(MASCOT_NAME);
-  const withoutMascot = mascot && input.endsWith(` ${mascot}`) ? input.slice(0, -(mascot.length + 1)) : input;
+  const mascots = MASCOT_HEARD.map(normalizeSpeech).filter(Boolean);
+  const endName = mascots.find(m => input.endsWith(` ${m}`));
+  const withoutMascot = endName ? input.slice(0, -(endName.length + 1)) : input;
   switch (intent) {
     case 'greeting':
       correct = /^(hi|hello|hey|good morning|good afternoon|good evening)$/.test(withoutMascot);
       break;
     case 'introduce': {
       const expected = normalizeSpeech(name);
+      const names = expected ? nameVariants(name) : [];
       const greetingPrefix = /^(hi|hello) /.exec(input);
       const afterGreeting = greetingPrefix ? input.slice(greetingPrefix[0].length) : input;
-      const introduction = mascot && afterGreeting.startsWith(`${mascot} `) ? afterGreeting.slice(mascot.length + 1) : afterGreeting;
-      correct = Boolean(expected) && [`i am ${expected}`, `my name is ${expected}`].includes(introduction);
+      const startName = mascots.find(m => afterGreeting.startsWith(`${m} `));
+      const introduction = startName ? afterGreeting.slice(startName.length + 1) : afterGreeting;
+      const said = /^(?:i am|my name is) (.+)$/.exec(introduction);
+      correct = Boolean(expected) && Boolean(said) && names.includes(plainName(said![1]));
       if (!correct && /^(i am|my name is) /.test(introduction)) {
         return { correct: false, countAsAttempt: false, message: 'Eşidilən ad yazdığın ada uyğun gəlmədi. Səs tanıma adını səhv eşidə bilər; yoxlayıb yenidən danış.' };
       }

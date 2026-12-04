@@ -1,4 +1,5 @@
-import { Animated, StyleSheet, Text, View } from 'react-native';
+import { Animated, StyleSheet, View } from 'react-native';
+import { Text } from '../AppText';
 import { useLessonTextMotion } from './LessonTextMotion';
 import { ink } from './LessonSurface';
 

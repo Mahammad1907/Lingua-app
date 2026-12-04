@@ -1,0 +1,105 @@
+# BilTalk — yoxlanmalı və görüləcək işlər
+
+Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
+Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
+Son yenilənmə: **4 dekabr 2026**.
+
+---
+
+## 1. Telefonda yoxlanmalı (istifadəçi)
+
+- [ ] **Personaj adları:** dərslərdə və Bölmə 1 imtahanında Leyla/Əli yerinə İlora/Luka, sonrakı bölmələrdə Tessa görünür; ingiliscə cümlədə “Ilora”, azərbaycanca “İlora”; şəkilçilər düzdür (Lukanın, Lukaya, İloradır). Səslə “I’m Ilora” deyəndə qəbul olunur.
+- [ ] **Maskotun adı “Bili”:** dərslərdə “dostun” yerinə “Bili” görünür, şəkilçilər düzdür (Bilinin, Biliyə, Bilini, Bilidən); səsli cavabda “Hello, Bili” qəbul olunur (telefon “Billy” yazsa da).
+
+Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə göndər.
+
+### Ən vacib
+- [ ] **Ekran yoxlamasını (audit) yenidən işlət** və nəticəni göndər. Əvvəlki: 21 sığmır (3 Dek 23:36). Düzəlişdən sonra vebdə (390×763) siyahıdakıların hamısı sığır; gözlənti — ən çox B4 D4 “Mesaj yaz” (2-ci variant) qalır. Əvvəl `git pull` və `npx expo start --clear`.
+
+### Axşam yoxla (4 Dek) — ekranın sığması
+- [ ] **Söhbəti sırala, qısa söhbət (B1 D7):** balonlar böyükdür (boş yer 40, balon 43 pt), ekran boş qalmır.
+- [ ] **B1 D7:** “Hellohowareyou! (çox sürətlə)” görünür; toxunanda yalnız ingiliscə hissə səslənir.
+- [ ] **Uzun söhbət (B2 imtahan №16, B3 D3 2-ci hissə №5):** sığır. Ən sıx pillədə “Balonlara toxun…” sətri və balonlardakı ▶ gizlənir, balona toxunanda yenə səslənir — aydındır?
+- [ ] **Söhbəti tamamla (B2 D2 2-ci hissə №9) və Sözü tamamla (B4 D5 №4):** sığır; boşluq kapsulu, Dinlə/Kömək düymələri bir az alçaq — gözəl görünür?
+- [ ] **İki mesaj yaz (B1 D8):** şəkil yoxdur, ekran sığır, boş görünmür?
+- [ ] **Kim nə dedi (B4 D6 №3):** sığır.
+- [ ] **B2 D2 “It's zero five zero…”:** sığır; Qısa forma qeydi bir sətirdə: “Mənası eynidir; (') düşən hərfin yeridir.”
+- [ ] **B4 D5 izah “Niyə Do?”:** sığır; mətn: “Biz sonda -mı deyirik, ingiliscə əvvələ Do gəlir. Do tərcümə olunmur.”
+- [ ] **İmtahan girişi yoxdur:** Bölmə 1–4 imtahanı birbaşa 1-ci tapşırıqla başlayır; sayğac və nəticə düzgündür.
+
+### 3 dekabr (gec)
+- [ ] **Tapşırıq şəkli:** yer olan ekranda kart enindədir və sual ilə cavablar arasında ortadadır; sığmayan ekranda köhnə ölçüdə qalır; sürüşmə və ya sıçrama yoxdur. Sonra ekran yoxlamasını (audit) yenidən işlət.
+- [ ] **Hərfi oxunuşuna qoş:** hərfin yanında ▶ yoxdur; aşağıdakı oxunuşa basanda həmin hərfin adı ingiliscə səslənir (A, E, I, J, G də düzgün oxunur?).
+
+### 3 dekabr dəyişiklikləri
+- [ ] **Yığcam ekranlar** (yalnız sığmayanlarda): boşluq cümləsi 26 pt, seçim düymələri alçaq; Müəllim izahında başlıq 24 pt. Oxunaqlı və gözəl görünür? (“Söhbəti sırala” üçün bax: “Axşam yoxla”.)
+- [ ] **Qısaldılmış izahlar:** B3 D5 (She's from), B4 D3 (his/her, her husband), B4 D5 (I have), B4 D6 (How old is she).
+- [ ] **Təkrar tapşırıqları (pool), Bölmə 1–4:** bir dərsi bitir → ertəsi gün təkrarda və bacarıq yoxlamasında dərsdə olmayan yeni tapşırıqlar gəlir?
+- [ ] **Hərf-hərf səslər** (Bölmə 2 təkrarı): ANNA, SATTAR, ALIYEV aydın, hərf-hərf oxunur?
+- [ ] **“I live here.” / “I live in Baku.”** (Bölmə 3): live “yaşamaq” kimi oxunur?
+
+### Audit Dalğa 1A (3 Dek, axşam)
+- [ ] **Söhbəti tamamla:** təlimat “Boşluğa toxun, aşağıdan uyğun sözü seç.” (köhnə “Balonlara toxun…” yox).
+- [ ] **B1 D3 “Adını soruş”, B1 D6 “Nəzakətlə soruş”:** cavab səsi tam oxunur (“I'm Nora. Nice to meet you!”, “My name is Ali.”).
+- [ ] **“Hello Kenan” / “Bye Emily”** yazanda düz sayılır.
+- [ ] **Bölmə 4 D5, D6, D8, imtahan:** səhv cavabda “Düzgün cavab” tapşırığın özünə uyğundur (bacın yoxdursa “I don't have a sister.”, ata üçün “How old is he?”).
+
+- [ ] **Söhbəti sırala / tamamla (Dalğa 1B):** iki nəfər növbə ilə; sənin sətirlərin sağda “Sən” ilə, avatarsız; altdakı balonlarda avatar yoxdur; sığır (yığcam rejimdə də).
+
+- [ ] **Dalğa 2:** B2 D7 3-cü hissə yaş kartı ilə başlayır, “Söhbəti sırala” ondan sonra gəlir; B1 D1 təkrarında video zəng sahələri “Zəngdən əvvəl / sonra”; B2 söz kartlarında şəkil işarəsi id yox, təsvir göstərir.
+
+- [ ] **Dalğa 3:** təkrarda (pool) seçim tapşırıqlarında Kömək düyməsi ipucu göstərir; ipucu cavabı açmır. B3 D7 “Do you speak …?” mətnləri; B4 D2 “grandmother” ipucusu; B4 imtahan “babandır, atan deyil”.
+
+### Əvvəlki, hələ yoxlanmamış
+- [ ] **Dialoq kartları:** sətrə toxunanda tərcümə açılır; başlıq yoxdur; mətn 16 pt.
+- [ ] **“Kim nə dedi?”:** cümlələr bir ağ kartda, aralarında nazik xətt.
+- [ ] **Şəkillər:** Seçim, Forma, söz kartında eyni çərçivə (280×156, dairəvi künc). Formada şəkil yuxarıda, başlıq şəklin üstündə.
+- [ ] **Kömək düyməsi:** tapşırıq növü yazısının yanında.
+- [ ] **Daş ekranı:** “Başlanğıc” altında boşluq; gələcək daşlar şəffaf deyil.
+- [ ] Bacarıq yoxlaması · siqnal kartı · 4 qövslü halqa · maskot əhval-ruhiyyəsi · qarışıq tapşırıqlar.
+- [ ] **Yenidən qruplaşdırılmış dərslər:** Bölmə 2 dərs 3, Bölmə 3 dərs 2–3, Bölmə 4 dərs 2.
+
+---
+
+## 2. Açıq işlər (Claude edəcək)
+
+- [ ] **“Səhnədə tap” (B1 D8, “Goodbye!”):** (a) nömrə dairələri personajların üzünü örtməsin (başın üstünə və ya ayaqların altına); (b) şəkil böyüsün, boşluqlar tarazlansın; (c) oğlanın yeni şəkli (Gemini, prompt yazılacaq): qapıdan çıxır, bədəni bayıra, başını geri çevirib əl edir — indiki şəkildə gələn kimi görünür.
+- [ ] B4 D4 “Mesaj yaz” (2-ci variant, 23 pt): veb yoxlamasında sığır, telefonda sığmırdı — yeni telefon nəticəsinə görə baxılacaq.
+- [ ] **Açıq cavablı tapşırıqlar (~50)** — yeni ekran növü: əvvəl maket.
+- [ ] **Radio efirləri** — 62 efirin planı `docs/RADIO_HEKAYE.md`-dədir; 1-ci efirin ssenarisi hazırdır (`docs/radio/efir-01.md`, istifadəçi baxmalıdır); qalanları bölmə-bölmə.
+- [ ] **Radio səhnə şəkilləri** — istifadəçi Gemini-də 4 fon çəkib söhbətə atanda `assets/radio/`-ya yerləşdirmək (promptlar `docs/RADIO_SEKIL_PROMPTLARI.md`).
+- [ ] **Bölmə 5+**: yeni dərslər; hər dərsə 3–4 təkrar tapşırığı (qayda 11); yeni sözlər tapşırığın içində işarələnir, kart yalnız əsas ifadələrə (qayda 14).
+- [ ] Hazırkı ana xəritə (IslandHome) üçün yeni yoxlama skripti (köhnə `check-home-render` köhnəlib).
+
+- [ ] Auditin qalan ~100 orta/təklif bəndi (Dalğa 1–3 bitdi).
+
+## 3. Sənin qərarını gözləyənlər
+
+- [ ] “Hərfi oxunuşuna qoş”: artıq variant (pe, xe, ne…) səssizdir — buna görə yanlış olduğu bilinə bilər. Ona da səs verilsin?
+- [ ] Faizlər imtahan, Analiz və lüğət testi ekranlarına qayıtsın?
+- [ ] “Radio BilTalk” maketi — təsdiq (YENİ sıra: isti studiya, `Header`/`AudioPanel`/`Avatar` koddan; köhnə sıra müqayisə üçün qalır).
+- [ ] Maskotun ağız şəkilləri — Gemini üçün prompt yazım?
+- [ ] B1 imtahan №14 “Söhbəti sırala”da 4 danışan var (G, B, F, other) — iki nəfərlik söhbət qaydası ilə uyğun deyil; düzəldilsin?
+- [ ] B1 D8 “İki mesaj yaz” hələ sığmasa: söhbət ekranında şəkil qalsın, yoxsa §5.3 qaydası (söhbətdə şəkil yoxdur) tətbiq olunsun?
+
+- [ ] **Qalan səs nümunələri:** `narrator` (adsız səs) və birdəfəlik qadın/kişi — Colab-da Voice Design ilə yaradıb qulaqla seç (`docs/SESLENDIRME.md`).
+
+## 4. Nəzərdə tutulanlar (icazə / hesab lazımdır)
+
+- [ ] **Növbəti addım (4 Dek axşam):** səsləndirmə — əvvəl `narrator`, `strangerF`, `strangerM` səslərini Colab-da seç, sonra manifest skripti → Colab (Voice Clone) → emal → `expo-audio` (`docs/SESLENDIRME.md`). Bulud mühitində Hugging Face ünvanları açılıb (model yükləmək üçün).
+
+- [ ] Sertifikat və paylaşma.
+- [ ] `expo-asset` + yeni APK.
+- [ ] Sentry (xəta izləmə) və statistika.
+- [ ] Həftəlik EAS buildləri.
+- [ ] Real səslər (TTS əvəzinə): manifest skripti → Colab (Voice Clone) → emal (kəsim, -16 LUFS, m4a) → `expo-audio` (`docs/SESLENDIRME.md`).
+
+---
+
+## 5. Bitənlər (son)
+
+- [x] Personaj adları seçildi: **Bili, İlora, Luka, Tessa** (B-İ-L-T, 4 Dek).
+- [x] Maskot, Leyla, Kənan, Emily səsləri seçildi (Qwen3-TTS, 4 Dek) → `assets/voices/`, `src/config/voices.ts`.
+
+- **3 Dek:** Bölmə 1–4 təkrar tapşırıqları (92 yeni, 3 dəfə agent yoxlaması). Yeni `check-pools` yoxlaması və qayda 13 (məzmun dəyişəndə agent oxuyur). Audit 36 → 32; sonra 3 mərhələ yığcam düzəliş.
+- **2 Dek:** Sabit şəkil çərçivəsi 280×156; dialoq kartları; “Kim nə dedi?” bir kartda; Kömək yeri; daş ekranı.

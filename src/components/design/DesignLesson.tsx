@@ -1,0 +1,1342 @@
+import { Image } from 'expo-image';
+import * as Haptics from 'expo-haptics';
+import Animated, { Keyframe, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+
+// New step (25 Nov 2026): a short fade + 8px slide-up. Reanimated skips layout animations under Reduce Motion.
+const DimIn = new Keyframe({ 0: { opacity: 0 }, 100: { opacity: 1 } }).duration(220);
+import { Stack, useFocusEffect, useRouter } from 'expo-router';
+import * as Speech from 'expo-speech';
+import { setAudioModeAsync } from 'expo-audio';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { Alert, BackHandler, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Text } from '../AppText';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import type { DesignLesson as Lesson, IntroCard, TwoTask, Who } from '../../data/designLessonTypes';
+import { useUserStore } from '../../store/userStore';
+import { carryKey, useCarryStore } from '../../store/carryStore';
+import { mixedKey, pickMixed } from '../../utils/mixedPractice';
+import { designLessons, getDesignLesson } from '../../data/designLessons';
+import StonesReview from './StonesReview';
+import { isPass } from '../../utils/examResults';
+import { ART_MID, ART_MIN, ArtFit, ArtReport } from './fit';
+import { useReviewStore } from '../../store/reviewStore';
+import { useVocabularyStore } from '../../store/vocabularyStore';
+import {
+  gradeChoice, gradeDrag, gradeMatch, gradeProfile, gradeText, gradeTwo, isTask, joinTiles, lessonFlow, pickStones, smartOrder, taughtWords, type StonesCard, lessonTaskIds, resolveLesson, reviewTask, statusLabels, taskStatus,
+  type FlowCard, type Graded, type TaskRecord, type TwoGraded,
+} from '../../utils/designLesson';
+import type { TaskEvidence } from '../../utils/lessonEvidence';
+import type { SpokenAnswer, UnverifiedRecording } from '../../utils/speechTurn';
+import HoldToTalk from './HoldToTalk';
+import { Mascot } from './Mascot';
+import { SignalBars, SkillRing } from './SkillVisuals';
+import { mapKeyOf, useSkillStore, lessonFaded, type SkillAnswer } from '../../store/skillStore';
+import { CHECK_PASS, SIGNAL_LABEL, SKILL_LABEL, SKILLS, scoreSkillCheck, signalOf, skillFill, skillOf, type CheckResult } from '../../utils/skills';
+import LessonIcon from '../home/LessonIcon';
+import { ICONS } from '../home/ApprovedHome';
+import { lessonSignal, mapLessonPercent } from '../../utils/lessonSignal';
+import { CAN_DO, CAN_DO_SHORT } from '../../data/canDo';
+import { partsOf } from '../../data/skillCheckSession';
+import { gapVersion } from '../../utils/orderGaps';
+import { ChatTimeline } from './ChatTimeline';
+import { Avatar, ChatThread, TapText, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, PictureBand, PIC_H, PIC_W, SayBubble, SceneSpots, TeacherView, TileTray, WordView, LearnView, PlayButton } from './TaskScreens';
+import Icon, { type IconName } from './Icons';
+import { DragBoard, ProfileCard } from './NewTaskScreens';
+import { PhotoCard } from './PhotoCard';
+import { ordinal } from '../../utils/ordinal';
+import { isEnglish, ExplainSheet, MenuPopover, ReportSheet, ResultPanel } from './LessonSheets';
+import { AudioPanel, Capsule, GlossBody, NewWordMark, DenseFit, TalkFit, accentTitle, Card, Chip, ChoiceOption, Field, Header, KindChip, LessonCaption, MainButton, Sheet, SheetOption, SituationCard, ds, nameSlot } from './parts';
+import { d, shadow, font } from './theme';
+import { sceneImage } from '../../config/sceneImages';
+import { glossOf } from '../../data/unit1/glossary';
+import { characterAz } from '../../config/characters';
+import { meaningOf, taughtIn } from '../../utils/lessonLookup';
+import { getRule, ruleOfTask } from '../../data/rules';
+import { useRulesStore } from '../../store/rulesStore';
+
+
+// iOS refuses to present a sheet while the previous one is still animating closed.
+const SHEET_GAP = 650;
+
+type Result = { kind: 'single'; graded: Graded } | { kind: 'two'; graded: TwoGraded } | { kind: 'unverified'; message: string; recording?: boolean; two?: TwoGraded };
+
+/** Pill label → real change of the speech rate (wider than the label so the difference is heard). */
+const SPEED_FACTOR: Record<number, number> = { 1: 1, .75: .7, .5: .47, 1.25: 1.24 };
+/** Vertical padding of the scroll content (s.content: 6 top + 16 bottom). */
+const CONTENT_PAD = 22;
+/** One safety room at the bottom: a card fits only if this much space is left under it. */
+const FIT_SAFE = 16;
+/** Most a short Yeni söz / Öyrən card's phrase, icons and key text may grow (never the card's width). */
+const BIG_MAX = 1.25;
+
+/** Choice tasks get their options in a new order (picture spots and maps keep theirs — they are placed). */
+function shuffleOptions<T extends FlowCard>(t: T): T {
+  const c = t as unknown as { type: string; options?: string[]; spots?: unknown; map?: unknown };
+  if (c.type !== 'choice' || !c.options || c.options.length < 2 || c.spots || c.map) return t;
+  const o = [...c.options];
+  for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+  return { ...t, options: o };
+}
+
+/** One measured screen of the “Ekran yoxlaması” (30 Nov 2026): how far it is over the room, and what the fit did. */
+export interface AuditRow { lessonId: string; lesson: string; unit: number; number: number; title: string; variant: 'main' | 'review'; over: number; scroll: boolean; dense: boolean; art: number; done: boolean;
+  /** Height on screen of the smallest picture that shrinks with the fit (pt); 0 = the screen has no such picture (2 Dec 2026). */
+  pic: number }
+/** Screen check (developer only): open every card of the lesson one after another, measure, report, move on.
+ *  No sound, no progress, no stones / carried tasks; the review variant shows only the tasks that have one. */
+export interface LessonAudit { variant: 'main' | 'review'; onCard: (row: AuditRow) => void; onDone: () => void }
+
+export default function DesignLesson({ source, audit }: { source: Lesson; audit?: LessonAudit }) {
+  const lesson = useMemo(() => resolveLesson(source), [source]);
+  const auditRef = useRef(audit); auditRef.current = audit;
+  // The opening “Bu dərsdə” screen is not shown in lessons (user, 20 Nov 2026); exams keep theirs (rules, 70 %).
+  // A repeated lesson is not the same lesson again (28 Nov 2026, user): once it was completed, about half of the tasks
+  // come in their second version (`review`: other situation, other answer), and on every attempt the answer options
+  // of plain choice tasks are shuffled. The first attempt keeps the written order. Exams are never changed.
+  // A swapped task's mistake comes back in its main version (see `retry`).
+  const swapped = useMemo(() => {
+    if (audit) return new Set<string>(audit.variant === 'review' ? lesson.cards.filter(c => isTask(c as FlowCard) && (c as { review?: unknown }).review).map(c => c.id) : []);
+    const done = useUserStore.getState().completedLessons.includes(lesson.id);
+    if (lesson.exam || !done) return new Set<string>();
+    return new Set(lesson.cards.filter(c => isTask(c as FlowCard) && (c as { review?: unknown }).review && Math.random() < 0.5).map(c => c.id));
+  }, [lesson]);
+  // “Keçən dərsdə səhv etmişdin” (28 Nov 2026, user): tasks wrong twice in an earlier lesson open this one (max 2),
+  // in the other version. They are practice only: not part of this lesson's score, retry or schedule (src/store/carryStore.ts).
+  const carried = useMemo(() => {
+    if (audit) return [] as { key: string; task: FlowCard }[];
+    if (lesson.exam || lesson.reviewOf || lesson.skillCheck) return [] as { key: string; task: FlowCard }[];
+    return useCarryStore.getState().pick(lesson.id).flatMap(item => {
+      const src0 = getDesignLesson(item.lessonId); if (!src0) return [];
+      const src = resolveLesson(src0);
+      const t = item.version === 'review' ? reviewTask(src, item.taskId) : lessonFlow(src).find(c => c.id === item.taskId);
+      if (!t || !isTask(t) || t.type === 'voice') return [];
+      return [{ key: carryKey(item.lessonId, item.taskId), task: shuffleOptions(t as FlowCard) }];
+    });
+  }, [lesson]);
+  // “Əvvəlki bölmədən” (2 Dec 2026, user — interleaving): 1–2 tasks from earlier sections at the end of the lesson, from
+  // lessons already finished; practice only, like the carried tasks (src/utils/mixedPractice.ts).
+  const mixed = useMemo(() => {
+    if (audit || lesson.skillCheck) return [] as { key: string; task: FlowCard }[];
+    const completed = useUserStore.getState().completedLessons;
+    return pickMixed(lesson, designLessons, { completed, skip: new Set(carried.map(c => c.key)) }).flatMap(p => {
+      const src0 = getDesignLesson(p.lessonId); if (!src0) return [];
+      const src = resolveLesson(src0);
+      const t = p.version === 'review' ? reviewTask(src, p.taskId) : lessonFlow(src).find(c => c.id === p.taskId);
+      if (!t || !isTask(t) || t.type === 'voice') return [];
+      return [{ key: mixedKey(p.lessonId, p.taskId), task: shuffleOptions(t as FlowCard) }];
+    });
+  }, [lesson, carried]);
+  const carriedOf = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const c of [...carried, ...mixed]) { m.set(c.task.id, c.key); if (c.task.type === 'two') for (const f of c.task.fields) m.set(f.id, c.key); }
+    return m;
+  }, [carried, mixed]);
+  const carriedVerdict = useRef<Record<string, boolean>>({});
+  // “Sürətli təkrar” (29 Nov 2026, user): OLD words from the lessons before this one, on stepping stones, chosen by smart
+  // review (due words first, then never-reviewed, then due soon). At the start of some lessons and in the middle of
+  // others (fixed per lesson); a second screen near the end when 9+ words are due. Not in exams, review sessions or
+  // the first lessons.
+  const stones = useMemo((): StonesCard[] => {
+    if (audit) return [];
+    if (lesson.exam || lesson.reviewOf || lesson.skillCheck) return [];
+    const at = designLessons.findIndex(l => l.id === lesson.id);
+    if (at <= 0) return [];
+    const pool = taughtWords(designLessons.slice(0, at).filter(l => !l.exam));
+    const words = useCarryStore.getState().words, now = Date.now();
+    const first = smartOrder(pool, words, now);
+    const one = pickStones(pool, first.ordered);
+    if (one.length < 4) return [];
+    const out: StonesCard[] = [{ type: 'stones', id: `stones-${lesson.id}-1`, number: 0, pairs: one, goal: 'Dərsə davam' }];
+    if (first.due >= 9) {
+      const two = pickStones(pool, smartOrder(pool, words, now, new Set(one.map(p => p.key))).ordered);
+      if (two.length >= 4) out.push({ type: 'stones', id: `stones-${lesson.id}-2`, number: 0, pairs: two, goal: 'Dərsə davam' });
+    }
+    return out;
+  }, [lesson]);
+  const flow = useMemo(() => {
+    // No intro screen in any lesson; the exam intro was removed too (user, 3 Dec 2026). Its data stays (progressInsights goals).
+    const own = lessonFlow(lesson).filter(c => c.type !== 'intro').map(c => {
+      if (!isTask(c)) return c;
+      const t = swapped.has(c.id) ? reviewTask(lesson, c.id) ?? c : c;
+      return lesson.exam || audit ? t : shuffleOptions(t);
+    }).filter(c => !audit || audit.variant === 'main' || swapped.has(c.id));
+    if (stones.length) {
+      // A gap between two task cards (never inside a word / explanation run), at or after `from`.
+      const gapFrom = (from: number) => { let i = from; while (i < own.length && !(isTask(own[i - 1]) && (isTask(own[i]) || own[i]?.type === 'word'))) i++; return i < own.length ? i : -1; };
+      const middle = [...lesson.id].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 2 === 1;
+      const firstAt = middle ? Math.max(0, gapFrom(Math.floor(own.length / 2))) : 0;
+      const secondAt = stones[1] ? gapFrom(Math.max(firstAt + 3, Math.floor(own.length * .8))) : -1;
+      if (secondAt > 0) own.splice(secondAt, 0, stones[1]);
+      own.splice(firstAt, 0, stones[0]);
+    }
+    return [...carried.map(c => c.task), ...own, ...mixed.map(c => c.task)];
+  }, [lesson, swapped, carried, stones, mixed]);
+  const retry = (id: string): FlowCard | undefined => {
+    if (!swapped.has(id)) return reviewTask(lesson, id);
+    const main = lessonFlow(lesson).find(c => c.id === id);
+    return main && isTask(main) ? shuffleOptions(main) : main;
+  };
+  const router = useRouter(); const insets = useSafeAreaInsets(); const { height } = useWindowDimensions();
+
+  const [attempt, setAttempt] = useState('');
+  const [index, setIndex] = useState(0);
+  // Audio speed: tapping the pill cycles 1x → 0.75x → 0.5x → 1.25x; kept for the whole lesson (23 Nov 2026).
+  const [rate, setRate] = useState(1);
+  // The chosen speed applies to every play button of the lesson (user, 23 Nov 2026). The real speech rates are
+  // spread wider than the labels, because a small change (0.85 → 0.64) is hardly heard, above all on iPhone.
+  const rateRef = useRef(1); rateRef.current = rate;
+  const nextOf = (r: number) => r === 1 ? .75 : r === .75 ? .5 : r === .5 ? 1.25 : 1;
+  const [streak, setStreak] = useState(0);
+  const [queue, setQueue] = useState<string[]>([]);
+  const [reviewing, setReviewing] = useState(false);
+  const [reviewStep, setReviewStep] = useState(0);
+  const [showResult, setShowResult] = useState(false);
+  const [records, setRecords] = useState<Record<string, TaskRecord>>({});
+  const [keepFields, setKeepFields] = useState<Record<string, { fields: TwoGraded['fields']; values: Record<string, string> }>>({});
+
+  // Current answer state.
+  const [choice, setChoice] = useState(''); const [text, setText] = useState('');
+  const [two, setTwo] = useState<Record<string, string>>({});
+  // Chat screens (25 Nov 2026): ↑ “sends” a message before Yoxla. twoSent = sent messages of a two-message chat, twoEdit = the one being typed.
+  const [twoSent, setTwoSent] = useState<Record<string, boolean>>({}); const [twoEdit, setTwoEdit] = useState(0); const [chatPosted, setChatPosted] = useState(false);
+  const [picked, setPicked] = useState<number[]>([]);
+  const [pairs, setPairs] = useState<Record<string, string>>({}); const [activeRow, setActiveRow] = useState('');
+  const [result, setResult] = useState<Result | null>(null);
+  const [notice, setNotice] = useState('');
+  const [collapsed, setCollapsed] = useState(false);
+  const [hintUsed, setHintUsed] = useState(false); const [sampleShown, setSampleShown] = useState(false);
+  // A word whose meaning is open; looking a word up during a task counts as help.
+  const [gloss, setGloss] = useState('');
+  const lastGloss = useRef('');
+  const [glossRate, setGlossRate] = useState(1); // meaning panel's own speed, starts at 1x
+  const [peeked, setPeeked] = useState(false);
+  const [voiceRetry, setVoiceRetry] = useState(false); const [voiceRetried, setVoiceRetried] = useState(false);
+  const [voiceBusy, setVoiceBusy] = useState(false);
+  // Audio state.
+  const [playing, setPlaying] = useState(false); const [heard, setHeard] = useState(false);
+  const [soundError, setSoundError] = useState(false);
+  const [textShown, setTextShown] = useState(false); const [textVisible, setTextVisible] = useState(false);
+  const [technical, setTechnical] = useState(false);
+  // Sheets.
+  const [helpOpen, setHelpOpen] = useState(false); const [hintOpen, setHintOpen] = useState(false);
+  const [explainOpen, setExplainOpen] = useState(false); const [ruleOpen, setRuleOpen] = useState<string | null>(null); const [reportOpen, setReportOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false); const [word, setWord] = useState<string | null>(null);
+  const [finish, setFinish] = useState<{ completed: boolean } | null>(null);
+  const [checkResult, setCheckResult] = useState<CheckResult | null>(null);
+  // Bilik siqnalı when the lesson opened — the lesson end shows how it changed (2 Dec 2026).
+  const [signalAtStart] = useState(() => {
+    if (lesson.exam || lesson.reviewOf || lesson.skillCheck) return 0;
+    const u = useUserStore.getState(); const k = mapKeyOf(lesson);
+    return lessonSignal(k, u.completedLessons, u.lessonPartial ?? {}, useSkillStore.getState().lessons[k]);
+  });
+  // Fixed lesson screens, the same on iPhone and Android (user, 23 Nov 2026): the card never scrolls. When it is
+  // taller than the space between header and footer, the pictures shrink first (ArtFit), then compact rows/gaps;
+  // only if it still does not fit, the page scrolls (no transform scale — 29 Nov 2026, user). The open keyboard scrolls too.
+  const [viewport, setViewport] = useState({ w: 0, h: 0 });
+  const [contentHeight, setContentHeight] = useState(0); const [keyboardOpen, setKeyboardOpen] = useState(false);
+  // Keyboard open (25 Nov 2026): nothing shrinks (full size, easy to read); the page scrolls so the answer field sits
+  // right above the main button and stays there while the message grows.
+  const scrollRef = useRef<ScrollView>(null);
+  useEffect(() => {
+    if (!keyboardOpen) { scrollRef.current?.scrollTo({ y: 0, animated: true }); return; }
+    const id = setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 260);
+    return () => clearTimeout(id);
+  }, [keyboardOpen, contentHeight, viewport.h]);
+  useEffect(() => {
+    const show = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow', () => setKeyboardOpen(true));
+    const hide = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide', () => setKeyboardOpen(false));
+    return () => { show.remove(); hide.remove(); };
+  }, []);
+
+  const sequence = useRef(0); const locked = useRef(false); const tokens = useRef(0);
+  // Daily review: verdicts go to the review schedule, not to lesson progress (no attempt, XP, hearts or retry round).
+  const reviewMode = Boolean(lesson.reviewOf);
+  // The first two map lessons of Bölmə 1 show the spoken sample openly (by map number, so parts do not shift it).
+  const early = !lesson.skillCheck && (lesson.unit ?? 1) === 1 && (lesson.number ?? lesson.order) <= 2;
+  const verdicts = useRef<Record<string, boolean>>({});
+  const recordsRef = useRef<Record<string, TaskRecord>>({}); // for the schedule entry written when the lesson finishes
+  const reviewIds = reviewing ? queue : [];
+  const current: FlowCard | undefined = showResult ? undefined : reviewing ? retry(reviewIds[reviewStep]) : flow[index];
+  // “Söhbəti sırala” alternates with its word version “Söhbəti tamamla” across the course (user, 25 Nov 2026).
+  const gapIds = useMemo(() => new Set(flow.filter(c => c.type === 'match' && c.mode === 'order').map(c => c.id)
+    .filter((_, k) => (lesson.order + k) % 2 === 1)), [flow, lesson.order]);
+  const task = useMemo(() => {
+    const t0 = isTask(current) ? current : undefined;
+    return t0 && t0.type === 'match' && t0.mode === 'order' && gapIds.has(t0.id) ? gapVersion(t0) ?? t0 : t0;
+  }, [current, gapIds]);
+  // A speaker label at the start (“{F}: …”, “Dostun: …”) is never read aloud or shown (user, 25 Nov 2026).
+  const rawAudio = task && (task.type === 'choice' || task.type === 'write' || task.type === 'voice' || task.type === 'drag' || task.type === 'profile') ? task.audio : undefined;
+  const audio = rawAudio?.replace(/^(?:\{[A-Za-z:]+\}|[^\s:]*[əğıöüşçƏĞİÖÜŞÇ][^\s:]*):\s+/, '');
+  const listeningTask = Boolean(audio && task?.type !== 'voice');
+
+  // Each new card starts at full size and only shrinks as far as it must (no back-and-forth).
+  const cardKey = `${showResult ? 'result' : reviewing ? `r${reviewStep}` : index}`;
+  // Screen fit (29 Nov 2026, user: one rule instead of three layers that fought each other). The card is laid out at
+  // its NATURAL height (nothing stretches it) and measured once. Too tall → 1. pictures shrink (to ART_MID),
+  // 2. compact rows / gaps (at most once per card), 3. pictures shrink further (to ART_MIN), 4. the page scrolls. No transform scale. Free space is put above
+  // the work area (or the teaching card), half of it, so the content sits in the middle. A short Yeni söz / Öyrən
+  // card grows only its phrase, icons and key text (BIG_MAX), never its width; if that does not fit it goes back once.
+  // The stones screen fills the screen by itself (its path area takes the free height): it is not measured.
+  const fullCard = current?.type === 'stones';
+  const learning = current?.type === 'word' || current?.type === 'teach';
+  const centred = learning || isTask(current);
+  // Söhbəti sırala / tamamla boards shrink in steps (TalkFit: full → medium → light → tight), 4 Dec 2026.
+  const talkBoard = Boolean(task && task.type === 'match' && task.mode === 'order');
+  const freshFit = { art: 1, dense: false, talk: 0, big: 1, bigTried: false, wide: false, wideTried: false, scroll: false, pad: 0, done: false };
+  type FitState = typeof freshFit & { card: string };
+  const [fitS, setFitS] = useState<FitState>({ card: '', ...freshFit });
+  // State of another card (or reset) counts as fresh: a new card never inherits the old sizes.
+  const fitNow: FitState = fitS.card === cardKey ? fitS : { card: cardKey, ...freshFit };
+  const setF = (ch: Partial<typeof freshFit>) => setFitS(p => ({ ...(p.card === cardKey ? p : { card: cardKey, ...freshFit }), ...ch }));
+  const { art, dense, big } = fitNow;
+  const talk = talkBoard ? fitNow.talk : 0;
+  const tight = talk >= 3;
+  // Keyboard open: nothing shrinks and the card is not centred (the field goes right above the button).
+  const pad = keyboardOpen || fitNow.scroll ? 0 : fitNow.pad;
+  // Set while the card is built: it shows a task picture (PictureBand), which may grow and is spaced evenly.
+  const band = { current: false }; // fresh on every render
+  // Every new screen starts at 1x (28 Nov 2026, user: 0.5x stayed on the next screen) and at the top of the page.
+  useEffect(() => { setRate(1); rateRef.current = 1; scrollRef.current?.scrollTo({ y: 0, animated: false }); }, [cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  // When the screen grows back (keyboard closed), fit again from full size — otherwise a card shrunk while the
+  // keyboard was closing stayed small (German card, user, 25 Nov 2026).
+  const lastViewH = useRef(0);
+  useEffect(() => {
+    if (viewport.h > lastViewH.current + 2 && lastViewH.current > 0) setFitS({ card: '', ...freshFit });
+    lastViewH.current = viewport.h;
+  }, [viewport.h]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Measured height of the card (with the centring pad it had when it was laid out) and full-size picture heights.
+  const [box, setBox] = useState({ card: '', h: 0, pad: 0 });
+  const pics = useRef({ card: '', h: {} as Record<string, number> });
+  const [picTick, setPicTick] = useState(0); const [kick, setKick] = useState(0);
+  const reportArt = useCallback((key: string, full: number) => {
+    if (pics.current.card !== cardKey) pics.current = { card: cardKey, h: {} };
+    if (Math.abs((pics.current.h[key] ?? 0) - full) < 1) return;
+    pics.current.h[key] = full; setPicTick(t => t + 1);
+  }, [cardKey]);
+  useEffect(() => {
+    if (fullCard || keyboardOpen || !viewport.h || box.card !== cardKey || box.h <= 0) return;
+    const f = fitNow;
+    const avail = viewport.h - CONTENT_PAD - FIT_SAFE;
+    const natural = box.h - box.pad;
+    const padFor = () => centred ? Math.max(0, Math.floor((avail - natural) / 2)) : 0;
+    if (f.done) {
+      if (f.scroll) return;
+      // The content grew later (answer shown, notice…): fit again, only downwards. Otherwise just keep it centred.
+      if (natural > avail + 1) { setF({ done: false, pad: 0 }); return; }
+      const p = padFor(); if (Math.abs(p - f.pad) > 1) setF({ pad: p });
+      return;
+    }
+    if (natural > avail) {
+      if (f.wide) { setF({ wide: false, pad: 0 }); return; } // the wide picture did not fit: back to the fixed frame
+      if (f.big > 1) { setF({ big: 1, pad: 0 }); return; } // grown text did not fit: back to normal (only once)
+      // A conversation board first shrinks itself, one step at a time (medium, then light) — the rest stays full size.
+      if (talkBoard && f.talk < 2) { setF({ talk: f.talk + 1, pad: 0 }); return; }
+      const full = pics.current.card === cardKey ? Object.values(pics.current.h).reduce((a, b) => a + b, 0) : 0;
+      // 1. Pictures: the size that fits, in one step (each further step at least 0.03 smaller — no endless loop),
+      //    first only down to ART_MID; 2. compact rows / gaps — once; 3. pictures further down to ART_MIN; 4. scroll.
+      // Then the rest of the screen goes compact (board stays light); the tight board only if that does not fit either.
+      if (f.dense && talkBoard && f.talk < 3) { setF({ talk: 3, pad: 0 }); return; }
+      const floor = f.dense ? ART_MIN : ART_MID;
+      if (full > 0 && f.art > floor + 0.001) {
+        const want = Math.floor(((avail - (natural - full * f.art)) / full) * 100) / 100;
+        setF({ art: Math.max(floor, Math.min(want, f.art - 0.03)), pad: 0 }); return;
+      }
+      if (!f.dense) { setF({ dense: true, pad: 0 }); return; }
+      setF({ scroll: true, pad: 0, done: true }); return;
+    }
+    if (learning && !f.bigTried && !f.dense && !showResult) {
+      const g = Math.min(BIG_MAX, Math.floor((avail / natural) * 100) / 100);
+      if (g > 1.02) { setF({ big: g, bigTried: true }); return; }
+    }
+    // Room left: the task picture takes the full card width (only if the whole screen still fits).
+    if (band.current && !f.wideTried && !f.dense && !showResult
+      && avail - natural >= Math.round((viewport.w - 40) * PIC_H / PIC_W) - PIC_H) { setF({ wide: true, wideTried: true, pad: 0 }); return; }
+    setF({ pad: padFor(), done: true });
+  }, [box, viewport.h, keyboardOpen, picTick, cardKey, fullCard, kick]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Each step waits for the new layout (box) before the next one — never several steps on an old size. If a step did
+  // not change the layout (no new report), look again once after 150 ms, so fitting can never get stuck.
+  useEffect(() => {
+    if (fitNow.done || fullCard || keyboardOpen) return;
+    const id = setTimeout(() => setKick(k => k + 1), 150); return () => clearTimeout(id);
+  }, [fitS, fullCard, keyboardOpen]); // eslint-disable-line react-hooks/exhaustive-deps
+  // No jump between cards (27 Nov 2026, user): a new card stays invisible while it is measured and fitted, then fades
+  // in once. Safety (29 Nov 2026): after ~120 ms it is shown anyway, so a screen can never stay invisible.
+  const shown = useSharedValue(0);
+  const [settledCard, setSettledCard] = useState('');
+  const settled = settledCard === cardKey;
+  useEffect(() => { shown.value = 0; const id = setTimeout(() => setSettledCard(cardKey), 120); return () => clearTimeout(id); }, [cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!settled && (fitNow.done || fullCard || keyboardOpen)) setSettledCard(cardKey); }, [settled, fitNow.done, fullCard, keyboardOpen, cardKey]);
+  useEffect(() => { if (settled) shown.value = withTiming(1, { duration: 160 }); }, [settled]); // eslint-disable-line react-hooks/exhaustive-deps
+  const fadeStyle = useAnimatedStyle(() => ({ opacity: shown.value }));
+  const canScroll = keyboardOpen || fitNow.scroll;
+  // Screen check: once the card is fitted (or after 3 s at most), note the result and open the next card.
+  const auditNow = useRef({ box, fitNow, viewH: viewport.h }); auditNow.current = { box, fitNow, viewH: viewport.h };
+  useEffect(() => {
+    const a = auditRef.current; if (!a || showResult || reviewing) return;
+    const card = flow[index]; if (!card) { a.onDone(); return; }
+    const id = setTimeout(() => {
+      const { box: b, fitNow: f, viewH } = auditNow.current;
+      const over = b.card === cardKey && b.h > 0 ? Math.round(b.h - b.pad - (viewH - CONTENT_PAD - FIT_SAFE)) : 0;
+      const title = 'title' in card && card.title ? card.title : 'word' in card && card.word ? card.word : card.type;
+      const fulls = pics.current.card === cardKey ? Object.values(pics.current.h).filter(h => h > 0) : [];
+      const pic = fulls.length ? Math.round(Math.min(...fulls) * f.art) : 0;
+      a.onCard({ lessonId: lesson.id, lesson: lessonLabel(lesson), unit: lesson.unit ?? 1, number: card.number ?? index + 1, title, variant: a.variant,
+        over, scroll: f.scroll, dense: f.dense, art: f.art, done: f.done, pic });
+      if (index + 1 >= flow.length) a.onDone(); else setIndex(index + 1);
+    }, fitNow.done || fullCard ? 600 : 3000);
+    return () => clearTimeout(id);
+  }, [index, fitNow.done, fullCard, showResult, reviewing, flow, cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (attempt || reviewMode || auditRef.current) return;
+    const id = useUserStore.getState().beginLesson(lesson.id, 'session', [], lessonTaskIds(lesson));
+    setAttempt(id);
+  }, [attempt, lesson, reviewMode]);
+
+  const stopAudio = useCallback(() => { sequence.current += 1; setPlaying(false); void Speech.stop(); }, []);
+  useFocusEffect(useCallback(() => () => stopAudio(), [stopAudio]));
+
+  const speak = useCallback((value: string, rate = 0.85, listening = false) => {
+    if (auditRef.current) return; // screen check: silent
+    const request = ++sequence.current; setSoundError(false);
+    // Normal-speed buttons follow the speed pill; buttons that are slow on purpose (“Yavaş”) keep their own rate.
+    if (rate >= 0.8) rate = rate * (SPEED_FACTOR[rateRef.current] ?? 1);
+    const failed = () => { if (request !== sequence.current) return; setPlaying(false); if (listening) setSoundError(true); };
+    const watchdog = setTimeout(failed, Math.max(8000, value.length * 200 / rate + 5000));
+    // Slow listening: a lower rate alone is barely audible on iOS, so short pauses go between words and letters (15 Nov 2026).
+    // Hyphens (letter spellings like M-A-double M-…) get a pause at any speed, so letters are not blurred together.
+    // An Azerbaijani note in brackets (“Hellohowareyou! (çox sürətlə)”, 3 Dec 2026) is shown, never read in English.
+    const spelled = value.replace(/\s*\((?=[^)]*[əğıöüçşƏĞİÖÜÇŞ])[^)]*\)/g, '').replace(/\[[^\]]*\]/g, ' ').replace(/(\S)-(?=\S)/g, '$1, ');
+    const text = rate < 0.5 ? spelled.replace(/\s+/g, ', ').replace(/,\s*,/g, ',') : spelled;
+    // The lesson must be heard even with the iPhone's silent switch on (15 Nov 2026).
+    void Speech.stop().then(() => setAudioModeAsync({ playsInSilentMode: true }).catch(() => {})).then(() => {
+      if (request !== sequence.current) { clearTimeout(watchdog); return; }
+      setPlaying(true);
+      Speech.speak(text, {
+        language: 'en-US', rate,
+        onDone: () => { clearTimeout(watchdog); if (request === sequence.current) { setPlaying(false); if (listening) setHeard(true); } },
+        onStopped: () => { clearTimeout(watchdog); if (request === sequence.current) setPlaying(false); },
+        onError: () => { clearTimeout(watchdog); failed(); },
+      });
+    }).catch(() => { clearTimeout(watchdog); failed(); });
+  }, []);
+
+  // “Sözü tamamla”: after the answer the full sentence is read piece by piece and each piece lights up green
+  // (letters one by one in spellings like M-A-double M-…). Nothing is read before the answer (15 Nov 2026).
+  const [lit, setLit] = useState<{ card: string; index: number } | null>(null);
+  const playPieces = useCallback((card: string, pieces: string[]) => {
+    const request = ++sequence.current;
+    const step = (i: number) => {
+      if (request !== sequence.current) return;
+      if (i >= pieces.length) { setLit(null); setPlaying(false); return; }
+      setLit({ card, index: i }); setPlaying(true);
+      const spoken = pieces[i].replace(/[-.,!?]+$/, '').replace(/…/g, '');
+      if (!spoken) { step(i + 1); return; }
+      Speech.speak(spoken, { language: 'en-US', rate: 0.85 * (SPEED_FACTOR[rateRef.current] ?? 1), onDone: () => setTimeout(() => step(i + 1), 120), onStopped: () => setLit(null), onError: () => step(i + 1) });
+    };
+    void Speech.stop().then(() => setAudioModeAsync({ playsInSilentMode: true }).catch(() => {})).then(() => step(0));
+  }, []);
+  const gapDone = Boolean(task?.type === 'choice' && task.gap && result && result.kind !== 'unverified');
+  useEffect(() => {
+    if (!gapDone || !task || task.type !== 'choice' || !task.gap) return;
+    playPieces(task.id, gapPieces(task.gap.before, task.answer, task.gap.after));
+  }, [gapDone]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // New words go into “Lüğətim” the moment they are first taught (no duplicates).
+  useEffect(() => {
+    if (current?.type !== 'teach' && current?.type !== 'word') return;
+    const words = lesson.vocabulary.filter(v => v.teachCard === current.id).map(v => v.word);
+    if (words.length) void useVocabularyStore.getState().addTaughtWords(lesson.id, words).catch(() => {});
+  }, [current, lesson]);
+
+  // Two-message retry: the part that was already correct stays filled and locked.
+  const reviewKey = reviewing ? reviewIds[reviewStep] : '';
+  useEffect(() => {
+    const kept = reviewKey ? keepFields[reviewKey] : undefined;
+    if (!kept) return;
+    const ok = Object.entries(kept.values).filter(([id]) => kept.fields[id]?.status === 'correct');
+    setTwo(Object.fromEntries(ok)); setTwoSent(Object.fromEntries(ok.map(([id]) => [id, true])));
+  }, [reviewKey, keepFields]);
+
+  const resetCard = () => {
+    stopAudio(); Keyboard.dismiss(); locked.current = false;
+    setChoice(''); setText(''); setTwo({}); setTwoSent({}); setTwoEdit(0); setChatPosted(false); setPicked([]); setPairs({}); setActiveRow(''); setResult(null); setNotice(''); setCollapsed(false); setHintUsed(false); setVoiceRetry(false); setVoiceRetried(false);
+    setHeard(false); setSoundError(false); setTextShown(false); setTextVisible(false); setTechnical(false);
+    setHelpOpen(false); setHintOpen(false); setExplainOpen(false); setSampleShown(false); setGloss(''); setPeeked(false);
+  };
+
+  const finishLesson = useCallback(async () => {
+    if (reviewMode) {
+      // Review answers refresh the skills of the lessons they came from (the Bilik siqnalı gets stronger again).
+      const all = recordsRef.current; const by: Record<string, SkillAnswer[]> = {};
+      for (const t of lessonFlow(lesson).filter(isTask)) {
+        const src = getDesignLesson((lesson.reviewOf?.[t.id] ?? '').split('::')[0]); if (!src) continue;
+        (by[mapKeyOf(src)] ??= []).push(...skillAnswers([t], all));
+      }
+      for (const [k, list] of Object.entries(by)) useSkillStore.getState().addAnswers(k, list);
+      setFinish({ completed: true }); return;
+    }
+    if (lesson.skillCheck) {
+      // Bacarıq yoxlaması: first answers only, ≥70 % and every skill ≥1 right (src/utils/skills.ts).
+      const all = recordsRef.current; const sc = lesson.skillCheck;
+      const answers: Record<string, boolean> = {}; const checked = new Set<string>();
+      for (const t of lessonFlow(lesson).filter(isTask)) {
+        const recs = (t.type === 'two' ? t.fields.map(f => f.id) : [t.id]).map(id => all[id]);
+        // A task that could not be checked (skipped speaking, no recogniser, technical problem) is left out of the score.
+        if (recs.some(r => !r?.first || r.unverified || r.technical)) continue;
+        checked.add(t.id); answers[t.id] = recs.every(r => r!.first === 'correct');
+      }
+      const items = sc.items.filter(i => checked.has(i.taskId));
+      const res = scoreSkillCheck(items, answers);
+      useSkillStore.getState().saveCheck(sc.mapKey, sc.items, res.passed, res.percent,
+        items.map(i => ({ skill: i.skill, correct: Boolean(answers[i.taskId]), assisted: false })));
+      // Passed without the parts: the parts count as done (user, 2 Dec 2026).
+      if (res.passed) {
+        useUserStore.getState().completeBySkillCheck(sc.partIds, res.percent);
+        for (const id of sc.partIds) void useVocabularyStore.getState().addLessonWords(id);
+      }
+      setCheckResult(res); setFinish({ completed: true }); return;
+    }
+    try {
+      const receipt = await useUserStore.getState().finishLesson(attempt);
+      if (receipt.completed) {
+        await useVocabularyStore.getState().addLessonWords(lesson.id);
+        // Every task of a finished lesson enters the 1 / 3 / 7 / 14 day schedule (difficult ones tomorrow, the rest in 3 days).
+        if (!lesson.exam) {
+          const all = recordsRef.current;
+          const tasks: { taskId: string; difficult: boolean; fresh?: boolean }[] = lessonFlow(lesson).filter(isTask).filter(t => t.type !== 'voice').map(t => ({
+            taskId: t.id,
+            difficult: (t.type === 'two' ? t.fields.map(f => f.id) : [t.id]).some(id => all[id]?.first === 'wrong' || all[id]?.assisted || all[id]?.unverified),
+          }));
+          // Practice kept out of the lesson (lesson.pool) comes in the review from tomorrow (26 Nov 2026).
+          for (const t of lesson.pool ?? []) if (t.type !== 'voice') tasks.push({ taskId: t.id, difficult: false, fresh: true });
+          useReviewStore.getState().registerLesson(lesson.id, tasks);
+          // Bacarıq sistemi: first answers of this part go into the map lesson's 4 skills (Bilik siqnalı, halqa).
+          useSkillStore.getState().addAnswers(mapKeyOf(lesson), skillAnswers(lessonFlow(lesson).filter(isTask), all));
+          // Wrong on the first try and again in the retry: it opens the next lessons (shown in the other version).
+          for (const t of lessonFlow(lesson).filter(isTask)) {
+            if (t.type === 'voice') continue;
+            const ids = t.type === 'two' ? t.fields.map(f => f.id) : [t.id];
+            if (ids.some(id => all[id]?.first === 'wrong' && all[id]?.review === 'wrong')) useCarryStore.getState().add(lesson.id, t.id, swapped.has(t.id) ? 'review' : 'main');
+          }
+        }
+      }
+      setFinish({ completed: receipt.completed });
+    } catch { setFinish({ completed: false }); }
+  }, [attempt, lesson, reviewMode]);
+
+  const next = () => {
+    resetCard();
+    // Daily review: the verdicts of the card just left are written to the schedule (a card with a wrong part counts as wrong).
+    for (const [key, ok] of Object.entries(verdicts.current)) useReviewStore.getState().recordResult(key, ok);
+    verdicts.current = {};
+    for (const [key, ok] of Object.entries(carriedVerdict.current)) if (!key.startsWith('mix:')) useCarryStore.getState().answered(key, ok);
+    carriedVerdict.current = {};
+    if (!reviewing && !reviewMode && !lesson.skillCheck) useUserStore.getState().setLessonPartial(lesson.id, (index + 1) / flow.length * 100);
+    if (reviewing) {
+      if (reviewStep + 1 < queue.length) setReviewStep(v => v + 1);
+      else { setReviewing(false); setShowResult(true); void finishLesson(); }
+      return;
+    }
+    if (index + 1 < flow.length) { setIndex(v => v + 1); return; }
+    if (queue.length) { setReviewing(true); setReviewStep(0); return; }
+    setShowResult(true); void finishLesson();
+  };
+
+  const update = (id: string, patch: Partial<TaskRecord>) => setRecords(all => { const next = { ...all, [id]: { ...all[id], ...patch } }; recordsRef.current = next; return next; });
+  const enqueue = (id: string) => { if (!reviewing && !lesson.exam && !lesson.skillCheck && !reviewMode && !carriedOf.has(id)) setQueue(q => q.includes(id) ? q : [...q, id]); };
+  const meaningHint = Boolean(hintUsed && task?.hintAssists);
+
+  const evidence = (spoken: boolean): TaskEvidence => ({
+    input: spoken ? 'spoken' : 'written',
+    assisted: Boolean(reviewing || meaningHint || sampleShown || peeked || (task?.type === 'voice' && task.sample && early)),
+    listening: Boolean(listeningTask && heard && !textShown && !technical),
+    technicalText: Boolean(listeningTask && technical), transcriptShown: Boolean(listeningTask && textShown && !technical),
+  });
+
+  /** Store a confirmed verdict for one task id. */
+  const store = (id: string, correct: boolean, spoken: boolean) => {
+    setStreak(c => correct ? c + 1 : 0);
+    const carriedKey = !reviewing ? carriedOf.get(id) : undefined;
+    if (carriedKey) {
+      carriedVerdict.current[carriedKey] = (carriedVerdict.current[carriedKey] ?? true) && correct;
+      update(id, { first: correct ? 'correct' : 'wrong' });
+      return;
+    }
+    // Qaydalar: the rule this task practises gets weaker or stronger (21 Nov 2026).
+    useRulesStore.getState().recordTask(id, correct);
+    if (reviewMode) {
+      const key = lesson.reviewOf?.[id];
+      if (key) verdicts.current[key] = (verdicts.current[key] ?? true) && correct;
+      update(id, { first: correct ? 'correct' : 'wrong', assisted: evidence(spoken).assisted });
+      return;
+    }
+    const s = useUserStore.getState();
+    if (reviewing) {
+      if (correct) s.recordTask(attempt, id, true, `${id}:review:${++tokens.current}`, evidence(spoken));
+      else s.settlePacketTask(attempt, id, 'needsPractice');
+      update(id, { review: correct ? 'correct' : 'wrong' });
+      return;
+    }
+    s.recordTask(attempt, id, correct, `${id}:${++tokens.current}`, evidence(spoken));
+    update(id, { first: correct ? 'correct' : 'wrong', assisted: evidence(spoken).assisted });
+    if (!correct) enqueue(task!.id);
+  };
+
+  const settleUnverified = (id: string, why: Partial<TaskRecord> = {}) => {
+    if (carriedOf.has(id)) { update(id, { unverified: true, ...why }); return; }
+    if (attempt) useUserStore.getState().settlePacketTask(attempt, id, 'unverified');
+    if (!reviewing) update(id, { unverified: true, ...why });
+  };
+
+  const textHelpActive = listeningTask && (textShown || technical);
+
+  // A light buzz for confirmed verdicts only (never for unverified or technical states).
+  // Opening Kömək shows the hint; a meaning hint makes a correct answer “Köməklə”.
+  useEffect(() => {
+    if (!helpOpen || !task?.hint || hintUsed) return;
+    setHintUsed(true);
+    if (task.hintAssists) (attempt && useUserStore.getState().useHelp(attempt));
+  }, [helpOpen, task, hintUsed, attempt]);
+
+  useEffect(() => {
+    if (!result || result.kind === 'unverified') return;
+    const status = result.graded.status;
+    if (status === 'correct') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    else if (status === 'wrong') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
+  }, [result]);
+
+  const check = () => {
+    if (!task || locked.current || result) return;
+    if (task.type === 'two') {
+      const graded = gradeTwo(task, two, reviewing ? keepFields[task.id]?.fields : undefined);
+      if (graded.status === 'empty') { setNotice(graded.emptyNotice ?? ''); return; }
+      if (graded.status === 'unknown') { setResult({ kind: 'unverified', message: lesson.notices.unknown, two: graded }); return; }
+      setNotice(''); locked.current = true; Keyboard.dismiss();
+      for (const field of task.fields) {
+        if (reviewing && keepFields[task.id]?.fields[field.id]?.status === 'correct') continue;
+        const status = graded.fields[field.id].status;
+        // A part that could not be assessed is never stored as a language mistake.
+        if (status === 'unknown') settleUnverified(field.id); else store(field.id, status === 'correct', false);
+      }
+      if (!reviewing && graded.status === 'wrong') { setKeepFields(k => ({ ...k, [task.id]: { fields: graded.fields, values: two } })); enqueue(task.id); }
+      setResult({ kind: 'two', graded });
+      return;
+    }
+    if (task.type === 'match') {
+      const graded = gradeMatch(task, pairs);
+      if (graded.status === 'empty') { setNotice(task.mode === 'order' ? (task.gaps ? 'Bütün boşluqları doldur.' : 'Bütün balonları yerləşdir.') : task.mode === 'reply' ? 'Hər cümləyə bir cavab qoy.' : 'Hər cümləyə bir məna qoy.'); return; }
+      setNotice(''); locked.current = true; store(task.id, graded.status === 'correct', false);
+      setResult({ kind: 'single', graded });
+      return;
+    }
+    // Ailə ağacı = choice; Söz sürüklə / Profil kartı keep their answers in `pairs` (person/row id → word).
+    const graded = task.type === 'choice' ? gradeChoice(task, choice) : task.type === 'write' ? gradeText(task, text)
+      : task.type === 'drag' ? gradeDrag(task, pairs) : task.type === 'profile' ? gradeProfile(task, pairs) : undefined;
+    if (graded?.status === 'empty' && (task.type === 'drag' || task.type === 'profile')) { setNotice(task.type === 'drag' ? 'Hər adamın altına bir söz qoy.' : 'Kartın bütün sətirlərini doldur.'); return; }
+    if (!graded || graded.status === 'empty') return;
+    Keyboard.dismiss();
+    // Text help or a sound problem: the answer is practice, never a listening result or a language error.
+    if (textHelpActive) {
+      locked.current = true; settleUnverified(task.id, { listeningUnverified: true, technical });
+      setResult({ kind: 'single', graded: { ...graded, status: graded.status === 'correct' ? 'correct' : 'unknown' } });
+      return;
+    }
+    if (graded.status === 'unknown') { setResult({ kind: 'unverified', message: lesson.notices.unknown }); return; }
+    locked.current = true; store(task.id, graded.status === 'correct', false);
+    setResult({ kind: 'single', graded });
+  };
+
+  const continueUnverified = () => {
+    if (!task) return;
+    if (task.type === 'two') {
+      const parts = result?.kind === 'unverified' ? result.two?.fields : undefined;
+      locked.current = true;
+      task.fields.forEach(f => {
+        if (reviewing && keepFields[task.id]?.fields[f.id]?.status === 'correct') return;
+        const status = parts?.[f.id]?.status;
+        if (status === 'correct' || status === 'wrong') store(f.id, status === 'correct', false); else settleUnverified(f.id);
+      });
+    } else settleUnverified(task.id);
+    next();
+  };
+
+  const cannotListen = () => {
+    if (!task) return;
+    stopAudio(); settleUnverified(task.id, { listeningUnverified: true });
+    next();
+  };
+
+  const skipVoice = () => {
+    if (!task) return;
+    const s = useUserStore.getState();
+    if (attempt) { s.recordTask(attempt, task.id, null, `${task.id}:skip`); s.settlePacketTask(attempt, task.id, 'skipped'); }
+    if (!reviewing) update(task.id, { unverified: true });
+    next();
+  };
+
+  const onSpoken = (answer: SpokenAnswer): string | null => {
+    if (!task || task.type !== 'voice' || locked.current || (result && result.kind !== 'unverified' && !voiceRetry)) return null;
+    const graded = gradeText(task, answer.text, true);
+    if (graded.status === 'unknown' || graded.status === 'empty') {
+      // A retry that is not recognised keeps the first verdict on screen.
+      if (voiceRetry) { setNotice(lesson.notices.voiceUnknown); return null; }
+      setResult({ kind: 'unverified', message: lesson.notices.voiceUnknown }); return null;
+    }
+    locked.current = true;
+    if (voiceRetry) {
+      // The first verdict stays recorded; the retry is practice and only updates the panel.
+      setResult({ kind: 'single', graded }); setVoiceRetry(false); setCollapsed(false);
+    } else { store(task.id, graded.status === 'correct', true); setResult({ kind: 'single', graded }); }
+    if (graded.status === 'correct' && task.reply) setTimeout(() => speak(task.reply!), 350);
+    return null;
+  };
+  const onRecording = (_recording: UnverifiedRecording) => {
+    if (!task || locked.current || (result && result.kind !== 'unverified')) return;
+    setResult({ kind: 'unverified', recording: true, message: 'Səsin yazıldı, amma bu cihazda yoxlanmadı. Yenidən danışa və ya yoxlanmadan davam edə bilərsən.' });
+  };
+
+  const exit = useCallback(() => {
+    if (voiceBusy) return;
+    stopAudio();
+    if (showResult) { router.replace('/(tabs)'); return; }
+    Alert.alert('Dərsdən çıxırsan?', 'Bu dərsdəki irəliləyiş saxlanmayacaq.', [
+      { text: 'Davam et', style: 'cancel' },
+      { text: 'Çıx', style: 'destructive', onPress: () => { if (attempt) useUserStore.getState().abandonLesson(attempt); router.replace('/(tabs)'); } },
+    ]);
+  }, [attempt, router, showResult, stopAudio, voiceBusy]);
+  useFocusEffect(useCallback(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => { exit(); return true; });
+    return () => sub.remove();
+  }, [exit]));
+
+  const progress = showResult ? 1 : reviewing ? .9 + .1 * reviewStep / Math.max(1, queue.length) : .9 * index / Math.max(1, flow.length - 1);
+  const reportContext = { lesson: lesson.id, card: current?.id ?? 'result', answer: task?.type === 'choice' ? choice : task?.type === 'two' ? JSON.stringify(two) : task?.type === 'drag' || task?.type === 'profile' ? JSON.stringify(pairs) : text };
+
+  // ---------- Content ----------
+  const imageSize = Math.max(120, Math.min(250, (viewport.h || height * .6) * .32));
+  const body = (() => {
+    if (showResult) return lesson.skillCheck ? <SkillCheckResult lesson={lesson} result={checkResult} /> : lesson.exam ? <ExamResult lesson={lesson} records={records} finish={finish} /> : <ResultView lesson={lesson} records={records} finish={finish} signalFrom={signalAtStart} />;
+    if (!current) return null;
+    if (current.type === 'intro') return <IntroView card={current} title={lesson.title} size={imageSize} />;
+    if (current.type === 'stones') return <StonesReview pairs={current.pairs} goal={current.goal} onSpeak={t => speak(t, 0.85)}
+      onDone={(missed, hit) => { const c = useCarryStore.getState(); missed.forEach(k => c.wordResult(k, false)); hit.forEach(k => c.wordResult(k, true)); next(); }} />;
+    if (current.type === 'word') return <WordView card={current} onPlay={(t, r) => speak(t, r ?? 0.85)} onWord={setGloss} rate={rate} playing={playing} dense={dense} big={big}
+      onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(current.word.split(/\s*·\s*/).join('. '), 0.85); }} />;
+    if (current.type === 'explain') return <TeacherView card={current} onPlay={t => speak(t, 0.85)} playing={playing} />;
+    if (current.type === 'teach') return <LearnView chip="Öyrən" title={current.title} lead={current.lead} phrases={current.phrases.map(p => p.en)} az={[...new Set(current.phrases.map(p => p.az))].join(' · ')} shortForm={current.shortForm}
+      dialog={current.phrases.length > 2 ? current.phrases : undefined}
+      structure={current.structure} notes={current.notes} example={current.example} scenes={current.scenes} onPlay={(t, r) => speak(t, r ?? 0.85)} onWord={setGloss}
+      rate={rate} playing={playing} dense={dense} big={big} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(current.phrases.map(p => p.en).join('. '), 0.85); }} />;
+    return taskView();
+  })();
+
+  function taskView() {
+    if (!task) return null;
+    const single = result?.kind === 'single' ? result.graded : undefined;
+    const fieldState = (status?: string) => status === 'correct' ? 'correct' as const : status === 'wrong' ? 'wrong' as const : undefined;
+    const markOf = (status: string) => status === 'correct' ? 'correct' as const : status === 'wrong' ? 'wrong' as const : undefined;
+    const repeat = task.type === 'voice' ? task.repeat : undefined;
+    const spotsShown = task.type === 'choice' && Boolean(task.map || task.spots && sceneImage(task.scenes));
+    const say = (t: string) => speak(t.replace(/…/g, ''), 0.85);
+    // Tapping an English option reads it aloud (20 Nov 2026) — not in exams, and not in listening tasks, where it would give the answer away.
+    const sayOption = (o: string) => !lesson.exam && !lesson.skillCheck && !listeningTask && /[A-Za-z]/.test(o) && !/[əğıöüçşƏĞİÖÜÇŞ]/.test(o) && o.split(/[^A-Za-z'’]+/).some(w => w && glossOf(w));
+    // Bacarıq yoxlaması measures without help: no word meanings either.
+    const lookUp = result || lesson.skillCheck ? undefined : (w: string) => { setGloss(w); setGlossRate(1); if (!peeked) { setPeeked(true); (attempt && useUserStore.getState().useHelp(attempt)); } };
+    // Word tiles: punctuation is never a tile; the sentence's own end mark is added automatically.
+    const tiles = task.type === 'write' && task.tiles ? task.tiles.filter(t => !/^[.,!?]+$/.test(t)) : undefined;
+    const endMark = task.type === 'write' && task.tiles ? (task.rule.answers[0]?.match(/[.!?]$/)?.[0] ?? '') : '';
+    const letters = task.type === 'write' ? task.letters : undefined;
+    const pickLetters = (next: number[]) => {
+      if (!letters) return;
+      setPicked(next); setText(next.map(i => letters[i]).join(''));
+      if (result?.kind === 'unverified') setResult(null);
+    };
+    const pickTiles = (next: number[]) => {
+      if (!tiles) return;
+      setPicked(next); setText(next.length ? joinTiles(next.map(i => tiles[i])) + endMark : '');
+      if (result?.kind === 'unverified') setResult(null);
+    };
+    // “X deyir: “…”” in the task text becomes a speech bubble, so the quote is never a faint line.
+    const lines = task.prompt.split('\n');
+    const quoteAt = lines.findIndex(l => /“[^”]+”/.test(l) && /(deyir|yazır|soruşur|edir)\s*:/.test(l));
+    const quote = quoteAt >= 0 ? lines[quoteAt].match(/“([^”]+)”/)![1] : undefined;
+    const subject = quoteAt >= 0 ? lines[quoteAt].split(/\s/)[0] : '';
+    // The mascot is the teacher (Müəllim izahı) — never a speaker in a task: such lines are the friend {F} (28 Nov 2026).
+    const quoteWho: Who = /^Qız/.test(subject) ? 'G' : /^Oğlan/.test(subject) ? 'B' : task.speaker === 'mascot' ? 'F' : 'other';
+    const clean = lines.map((l, i) => i === quoteAt ? l.replace(/\s*:\s*“[^”]+”/, '.').replace(/\.\.$/, '.') : l);
+    const context = clean.length > 1 ? clean[0] : '';
+    const instruction = clean.length > 1 ? clean.slice(1).join('\n') : clean[0];
+    // Voice tasks: the counterpart's line is shown in a bubble (it is not listening evidence).
+    const voiceBubble = task.type === 'voice' && audio && !repeat;
+    const bubbleText = voiceBubble ? audio! : quote;
+    const bubbleWho: Who = voiceBubble ? (task.speaker === 'mascot' ? 'F' : 'other') : quoteWho;
+    const mascotTalks = task.speaker === 'mascot' && !audio && !quote;
+    // A WRITTEN quote (“mesajda yazır: …”) is a message, not speech (27 Nov 2026, rule 6): it is shown as a chat
+    // with the sender's name and avatar — no ▶ and no sound wave.
+    const written = quoteAt >= 0 && /(mesaj|yazır|yazıb|yazdı)/i.test(lines[quoteAt]);
+    const quoteChat = written && quote ? { partner: quoteWho === 'G' ? '{G}' : quoteWho === 'B' ? '{B}' : quoteWho === 'F' ? '{F}' : 'Yeni tanış', from: quoteWho, lines: [{ from: quoteWho, text: quote }], reply: undefined as string | undefined } : undefined;
+    const chat = task.type === 'write' ? task.chat ?? quoteChat : undefined;
+    const scene = sceneImage(task.scenes);
+    // No Kömək on the tap-to-place screens (Kim nə dedi?, Cavab cütü, Söhbəti sırala) — user, 13 Nov 2026.
+    // Section exams measure without help: no Kömək at all.
+    const helpButton = !lesson.exam && !lesson.skillCheck && !repeat && !result && task.type !== 'match' ? <Capsule tone="soft" small align="flex-end" icon="bulb" label="Kömək" onPress={() => setHelpOpen(true)} /> : null;
+    const helpUnderAudio = Boolean(audio && !voiceBubble && !repeat);
+    // Speaking screens (25 Nov 2026): a utility row under the audio card — sample pill (Dərs 1–2) left, Kömək right.
+    const voiceRow = task.type === 'voice' && !repeat;
+    // Kömək sits beside the chip on every screen that has no other place for it (2 Dec 2026: one place, frees the bottom).
+    const helpBelow = !helpUnderAudio && !voiceRow && !chat && !(task.type === 'two' && task.thread) && !(task.type === 'choice' && task.gap);
+    // Chat, speaking and listening screens carry no picture (BIRTALK §5.3).
+    // A form carries its picture as its own top (2 Dec 2026), so no separate picture there.
+    // 3 Dec 2026 (user): a two-message chat (“İki mesaj yaz”, B1 D8) carries no picture either — it did not fit (43 pt).
+    const noArt = (task.type === 'write' && (Boolean(chat) || Boolean(task.photo))) || (task.type === 'two' && Boolean(task.thread)) || task.type === 'voice' || listeningTask || (task.type === 'two' && Boolean(task.form) && Boolean(sceneImage(task.scenes)));
+    // The model answer: the task's own sample, or (opened through Kömək) the first accepted answer.
+    // Bug fixed 13 Nov: tasks without a written sample offered “Nümunəni göstər” but showed nothing.
+    const sampleText = task.type === 'voice' && !task.repeat ? task.sample ?? (sampleShown ? task.rule.answers[0] : undefined) : undefined;
+    const sampleVisible = Boolean(sampleText) && ((early && task.type === 'voice' && Boolean(task.sample)) || sampleShown);
+    return <View style={[s.gap, dense && s.gapDense]}>
+      {!reviewing && carriedOf.has(task.id) ? <Chip label={carriedOf.get(task.id)!.startsWith('mix:') ? 'Əvvəlki bölmədən' : 'Keçən dərsdə səhv etmişdin'} /> : null}
+      {reviewing ? <View style={{ gap: 6 }}><Chip label="Təkrar" />{reviewStep === 0 ? <Text style={ds.small}>{lesson.notices.review}</Text> : null}</View> : null}
+      <View style={{ gap: 4 }}>
+        {/* Listening tasks: Kömək sits beside the chip, so the picture gets the room (28 Nov 2026, user: picture too small). */}
+        {helpButton && (helpUnderAudio || helpBelow) ? <View style={s.chipRow}><KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} /><Capsule tone="soft" small align="center" icon="bulb" label="Kömək" onPress={() => setHelpOpen(true)} /></View>
+          : <KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} />}
+        <Text accessibilityRole="header" style={ds.title}>{accentTitle(task.title)}</Text>
+      </View>
+      {/* Task line (25 Nov 2026): one crisp slate subtitle under the title on every task screen — no framed box. */}
+      {/* Matching screens show only the instruction (user, 25 Nov 2026): the situation line adds nothing there. */}
+      {/* Plain matching screens show no task line (3 Dec 2026, user): the title and the “Mənasını seç...” slot say it. */}
+      {/* Compact “Söhbəti sırala” (3 Dec 2026, screen check 17–98 pt): its fixed instruction line goes, like plain matching. */}
+      {task.type === 'match' && ((task.mode !== 'order' && task.mode !== 'reply') || (tight && task.mode === 'order' && !task.gaps)) && !mascotTalks ? null : mascotTalks ? <SayBubble who="F" text={instruction} /> : <SituationCard lines={task.type === 'match'
+        ? [task.mode === 'order' ? (task.gaps ? 'Boşluğa toxun, sonra sözü seç.' : 'Balonlara toxun, söhbəti sıraya düz.')
+          : task.mode === 'reply' ? 'Cümləyə toxun, sonra cavabını seç.' : 'İfadəyə toxun, sonra mənasını seç.'] : clean} dense={dense} />}
+      {mascotTalks && context ? <SituationCard lines={[context]} /> : null}
+      {/* Work area at its natural height; the free space (pad) goes above it, so it sits in the middle (29 Nov 2026). */}
+      <View style={[s.work, dense && s.workDense, pad > 0 && !(scene && !spotsShown && !noArt) && { marginTop: pad }]}>
+      {noArt ? null : scene && !spotsShown ? <View style={{ marginVertical: (band.current = true, Math.floor(pad * 2 / 3)) }}><ScenePicture source={scene} wide={fitNow.wide && !keyboardOpen} /></View> : !spotsShown ? <ImageSlot scenes={task.scenes} /> : null}
+      {voiceBubble ? <AudioPanel playing={playing} onPlay={() => speak(audio!, 0.85)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio!, 0.85); }}
+        avatar={<Avatar who={bubbleWho} size={48} />} title={<TapText text={audio!} style={s.audioLine} onWord={lookUp} />}
+        sub={bubbleWho === 'other' ? 'Danışan' : `{${bubbleWho}}`} seconds={Math.round(audio!.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.6)} />
+        : quoteChat && task.type !== 'write' ? <ChatThread partner={quoteChat.partner} from={quoteChat.from} lines={quoteChat.lines} mine="" placeholder="" onWord={lookUp} />
+        : bubbleText && !quoteChat ? <SayBubble who={bubbleWho} text={bubbleText} onWord={listeningTask ? undefined : lookUp} playing={playing} onPlay={() => speak(bubbleText, 0.85)} /> : null}
+      {audio && !voiceBubble && !repeat ? <AudioPanel playing={playing} onPlay={() => speak(audio, 0.85, listeningTask)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, listeningTask); }}
+        avatar={<Avatar who={task.heard?.who ?? quoteWho} size={48} />} sub={task.heard?.sub}
+        name={task.heard ? task.heard.name ?? (task.heard.who === 'other' ? 'Dostun' : `{${task.heard.who}}`) : quoteWho === 'other' ? 'Dostun' : `{${quoteWho}}`}
+        seconds={Math.round(audio.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.8)} /> : null}
+      {soundError && !textShown ? <Card style={{ gap: 10 }}><Text style={ds.body}>{lesson.notices.soundFailed}</Text>
+        <View style={s.row}><Capsule small icon="retry" label="Yenidən dinlə" onPress={() => speak(audio!, 0.85, true)} /><Capsule small icon="doc" label="Mətnlə davam et" onPress={() => { setTechnical(true); setTextShown(true); setTextVisible(true); }} /></View></Card> : null}
+      {textVisible && audio && listeningTask ? <Pressable accessibilityRole="button" accessibilityHint="Mətni gizlətmək üçün toxun" onPress={() => setTextVisible(false)} style={s.transcript}>
+        <Text style={s.transcriptText}>{nameSlot(audio)}</Text>
+        <Text style={ds.small}>Audio mətnini görürsən. Bu hissədə dinləmə yoxlanmadı.</Text>
+      </Pressable> : null}
+      {voiceRow && (sampleVisible || helpButton) ? <View style={s.utilRow}>
+        {sampleVisible && sampleText ? <Pressable accessibilityRole="button" accessibilityLabel={`Nümunə: ${nameSlot(sampleText)}. Dinlə`} onPress={() => say(sampleText)} style={({ pressed }) => [s.samplePill, pressed && { opacity: .8 }]}>
+          <Text style={s.sampleLabel}>Nümunə:</Text><Text style={s.sampleText} numberOfLines={1}>{nameSlot(sampleText)}</Text><SoundIcon size={16} color={d.purple} />
+        </Pressable> : <View />}
+        {helpButton}
+      </View> : null}
+      {repeat && audio ? <><AudioPanel playing={playing} onPlay={() => speak(audio, 0.85)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85); }} /><PhraseCard text={audio} stress={repeat.stress} note={repeat.note} reading={repeat.reading} /></> : null}
+      {task.type === 'choice' && task.gap && task.dialog ? <View style={{ gap: dense ? 4 : 10 }}>{task.dialog.map((l, i) => <SayBubble key={i} who={l.from} text={l.text} onPlay={() => say(l.text)} onWord={lookUp} />)}</View> : null}
+      {task.type === 'choice' && task.gap ? <GapSentence speaker={task.gap.speaker} before={task.gap.before} after={task.gap.after} options={task.options} value={choice} onSay={say}
+        pieces={gapDone ? gapPieces(task.gap.before, task.answer, task.gap.after) : undefined} lit={lit?.card === task.id ? lit.index : -1}
+        onReplay={gapDone ? () => playPieces(task.id, gapPieces(task.gap!.before, task.answer, task.gap!.after)) : undefined}
+        onHelp={helpButton && !helpUnderAudio ? () => setHelpOpen(true) : undefined}
+        disabled={Boolean(result && result.kind !== 'unverified')} mark={single ? markOf(single.status) : undefined}
+        onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
+      {task.type === 'choice' && task.map ? <CountryMap map={task.map} options={task.options} value={choice} disabled={Boolean(result && result.kind !== 'unverified')}
+        mark={single ? markOf(single.status) : undefined} onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
+      {task.type === 'choice' && spotsShown && !task.map ? <SceneSpots scenes={task.scenes} spots={task.spots!} value={choice} disabled={Boolean(result && result.kind !== 'unverified')}
+        mark={single ? markOf(single.status) : undefined} onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
+      {task.type === 'match' ? <MatchBoard task={task} pairs={pairs} active={activeRow} disabled={Boolean(result)} marks={single?.rows} onSay={say} dense={dense}
+        onActive={en => { setActiveRow(en); if (pairs[en]) setPairs(p => { const { [en]: _gone, ...rest } = p; return rest; }); setNotice(''); }}
+        onPlace={az => { const target = activeRow && !pairs[activeRow] ? activeRow : task.rows.find(r => !pairs[r.en])?.en; if (!target) return;
+          setPairs(p => ({ ...p, [target]: az })); setNotice(''); setActiveRow(task.rows.find(r => r.en !== target && !pairs[r.en])?.en ?? ''); }} /> : null}
+      {chat ? <ChatThread partner={chat.partner} from={chat.from} lines={chat.lines} onSay={say} onWord={lookUp} placeholder={tiles ? 'Sözlərə toxun…' : 'Sənin cavabın…'}
+        mine={text} mark={single ? markOf(single.status) : undefined} help={helpButton} sent={Boolean(result && result.kind !== 'unverified')} posted={chatPosted} reply={chat.reply}
+        chips={tiles ? <PickedChips tiles={tiles} picked={picked} disabled={locked.current} placeholder="Sözlərə toxun…" onRemove={i => pickTiles(picked.filter(x => x !== i))} /> : undefined}>
+        {tiles ? <TileTray tiles={tiles} picked={picked} disabled={locked.current} onSay={say} onPick={i => pickTiles([...picked, i])} /> : null}
+      </ChatThread> : null}
+      {/* Tile task without a chat (e.g. “Mesaj yaz”): the picked words and the tray are the whole screen (20 Nov 2026). */}
+      {task.type === 'write' && task.photo ? <PhotoCard photo={task.photo} /> : null}
+      {task.type === 'write' && tiles && !chat ? <View style={{ gap: dense ? 8 : 16 }}>
+        <View style={[s.transcript, dense && { padding: 8 }]}><PickedChips tiles={tiles} picked={picked} disabled={locked.current} placeholder="Sözlərə toxun…" onRemove={i => pickTiles(picked.filter(x => x !== i))} /></View>
+        <TileTray tiles={tiles} picked={picked} disabled={locked.current} onSay={say} onPick={i => pickTiles([...picked, i])} />
+      </View> : null}
+      {task.type === 'drag' ? <DragBoard task={task} placed={pairs} marks={single?.rows} disabled={Boolean(result && result.kind !== 'unverified')}
+        onSay={o => { if (sayOption(o)) say(o); }} onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
+      {task.type === 'profile' ? <ProfileCard task={task} values={pairs} marks={single?.rows} notes={single?.notes} disabled={Boolean(result && result.kind !== 'unverified')}
+        onSay={o => { if (sayOption(o)) say(o); }} onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
+      {(task.type === 'choice' && !task.gap && !spotsShown) ? <View style={[s.gap, dense && s.gapDense]}>{task.options.map(o => <ChoiceOption key={o} label={o} selected={choice === o} disabled={Boolean(result && result.kind !== 'unverified')}
+        state={single && choice === o ? (single.status === 'correct' ? 'correct' : single.status === 'wrong' ? 'wrong' : undefined) : undefined}
+        onPress={() => { if (sayOption(o)) say(o); setChoice(o); if (result?.kind === 'unverified') setResult(null); }} />)}</View> : null}
+      {task.type === 'write' && task.keypad ? <PhoneKeypad label={task.placeholder} value={text} disabled={locked.current} mark={single ? markOf(single.status) : undefined}
+        onChange={v => { setText(v.replace(/\D/g, '')); if (result?.kind === 'unverified') setResult(null); }} /> : null}
+      {task.type === 'write' && letters ? <LetterBoard letters={letters} picked={picked} length={task.rule.answers[0]?.length ?? 4} disabled={locked.current}
+        mark={single ? markOf(single.status) : undefined} onPick={i => pickLetters([...picked, i])} onRemove={i => pickLetters(picked.filter(x => x !== i))} /> : null}
+      {task.type === 'write' && !task.tiles && !task.keypad && !letters ? <Field onSubmit={() => { if (text.trim() && !(listeningTask && !heard && !textShown && !technical)) check(); }} value={text} onChange={v => { setText(v); setChatPosted(false); if (result?.kind === 'unverified') setResult(null); }}
+        onSend={chat ? () => { if (!text.trim() || locked.current) return; setChatPosted(true); Keyboard.dismiss(); setTimeout(() => { if (!locked.current) check(); }, 650); } : undefined} placeholder={listeningTask && !task.tiles ? 'Sözü bura yaz...' : task.placeholder} editable={!locked.current} state={fieldState(single?.status)} /> : null}
+      {task.type === 'two' && task.thread ? (() => {
+        // “İki mesajı özün yaz” as a chat timeline (25 Nov 2026).
+        const th = task.thread, fields = task.fields, at = Math.min(twoEdit, fields.length);
+        const graded = result?.kind === 'two' ? result.graded : undefined;
+        const steps = fields.map((f, i) => ({ id: f.id, pill: th.pills[i] ?? '', placeholder: f.placeholder, mine: two[f.id] ?? '', sent: Boolean(twoSent[f.id]),
+          mark: markOf(graded?.fields[f.id]?.status ?? ''), reply: th.replies?.[i] }));
+        const cur = fields[at];
+        const send = () => {
+          if (!cur || !(two[cur.id] ?? '').trim()) return;
+          const sent = { ...twoSent, [cur.id]: true }; setTwoSent(sent);
+          const nextAt = fields.findIndex(f => !sent[f.id]); setTwoEdit(nextAt < 0 ? fields.length : nextAt);
+          if (nextAt < 0) Keyboard.dismiss();
+          setNotice(''); if (result?.kind === 'unverified') setResult(null);
+        };
+        return <View style={{ gap: 12 }}>
+          <ChatTimeline partner={th.partner} from={th.from} lines={th.lines} steps={steps} editing={cur ? at : -1} checked={Boolean(graded)} help={helpButton}
+            onSay={say} onWord={lookUp} onEdit={i => { if (locked.current) return; setTwoSent(s0 => { const { [fields[i].id]: _x, ...rest } = s0; return rest; }); setTwoEdit(i); }} />
+          <Field value={cur ? two[cur.id] ?? '' : ''} placeholder={cur ? cur.placeholder : 'Mesajlar hazırdır'} label={cur?.label} editable={Boolean(cur) && !locked.current}
+            onChange={v => { if (!cur) return; setTwo(all => ({ ...all, [cur.id]: v })); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} onSend={send} />
+        </View>;
+      })() : null}
+      {task.type === 'two' && !task.thread ? <TwoFields task={task} values={two} onChange={(id, v) => { setTwo(all => ({ ...all, [id]: v })); setNotice(''); if (result?.kind === 'unverified') setResult(null); }}
+        graded={result?.kind === 'two' ? result.graded : undefined} keep={reviewing ? keepFields[task.id]?.fields : undefined} /> : null}
+      {/* Help sits under the answers, on the right: read the task, try, then ask for help. */}
+      {notice ? <Text accessibilityLiveRegion="polite" style={s.notice}>{notice}</Text> : null}
+      {task.type === 'voice' && (!result || voiceRetry) ? <View style={s.micArea}>
+        <HoldToTalk onFinal={onSpoken} onRecording={onRecording} onBusyChange={setVoiceBusy} suspended={helpOpen || explainOpen || reportOpen || menuOpen || Boolean(ruleOpen)} />
+      </View> : null}
+      </View>
+    </View>;
+  }
+
+  // The post-check sheet replaces the padded footer (edge to edge, own safe-area padding).
+  const sheetUp = Boolean(!showResult && task && result);
+  // ---------- Footer ----------
+  const footer = (() => {
+    if (showResult) return finish ? <MainButton label={lesson.result.button} onPress={exit} arrow /> : null;
+    if (!current) return null;
+    if (current.type === 'stones') return null; // the path ends the screen by itself
+    if (current.type === 'intro') return <MainButton label={current.start} onPress={next} arrow />;
+    if (current.type === 'explain') return <MainButton label="Başa düşdüm" onPress={() => { useRulesStore.getState().markSeen(current.id); next(); }} arrow />;
+    if (current.type === 'teach') return <MainButton label="Davam et" onPress={next} arrow />;
+    if (current.type === 'word') return <MainButton label="Davam et" onPress={next} arrow />;
+    if (!task) return null;
+    if (result?.kind === 'unverified') return <ResultPanel tone="neutral" title="Yoxlanmadı" short={result.message} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)}
+      actions={<>{task.type === 'voice' && !result.recording ? <Capsule small label="Keç" onPress={skipVoice} /> : null}<Capsule small icon="retry" label="Yenidən cəhd et" onPress={() => { setResult(null); setCollapsed(false); }} /></>}
+      onContinue={task.type === 'voice' && !result.recording ? undefined : continueUnverified} continueLabel="Yoxlanmadı ilə davam et" />;
+    if (result) {
+      const graded = result.graded;
+      const textHelp = textHelpActive && result.kind === 'single';
+      if (textHelp) return <ResultPanel tone="neutral" title={graded.status === 'correct' ? 'Cavab uyğundur' : 'Mətnlə məşq etdin'} short={technical ? lesson.result.technical : 'Audio mətnini gördün. Dinləmə yoxlanmadı.'}
+        collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)} onContinue={next} />;
+      // Sheet content (25 Nov 2026): diff rows for two-part answers, phrases to hear again after a correct answer.
+      const english = (x?: string) => Boolean(x && isEnglish(x));
+      const parts = result.kind === 'two' && task.type === 'two' ? task.fields.map(f => ({ label: f.label, ok: result.graded.fields[f.id]?.status === 'correct', mine: (two[f.id] ?? '').trim() || undefined,
+        answer: f.rule.answers.slice(0, 2).join(' / ') })) : undefined;
+      const mineText = task.type === 'write' ? text.trim() : task.type === 'choice' ? choice : undefined;
+      const listen = parts ? parts.map(p => p.mine ?? '').filter(english)
+        : task.type === 'voice' ? [task.rule.answers[0]].filter(english)
+        // Listening: hear the recording again (not the Azerbaijani option you picked).
+        : listeningTask && audio ? [audio].filter(english) : [mineText ?? ''].filter(english);
+      const assistedNow = !reviewing && Boolean(meaningHint || sampleShown || peeked || (task.type === 'voice' && task.sample && early));
+      if (graded.status === 'correct') return <ResultPanel tone="correct" title={assistedNow ? 'Düzgündür' : 'Əla!'} short={task.why} listen={listen} onSay={t => speak(t.replace(/…/g, ''), 0.85)} corrections={result.kind === 'single' ? result.graded.spellingCorrections : undefined}
+        assisted={assistedNow} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)} onContinue={next} />;
+      return <ResultPanel tone="wrong" title="Bir daha baxaq" short={graded.short} answers={graded.explain?.answers} parts={parts} mine={mineText} onSay={t => speak(t.replace(/…/g, ''), 0.85)}
+        onRule={ruleOfTask(task.id) ? () => setRuleOpen(ruleOfTask(task.id)!.id) : undefined}
+        meaning={meaningOf(graded.explain?.answers)} repeatFrom={taughtIn(graded.explain?.answers, lesson)} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)}
+        onExplain={graded.explain ? () => setExplainOpen(true) : undefined} onReport={() => setReportOpen(true)} onContinue={next}
+        actions={task.type === 'voice' && !reviewing && !voiceRetried ? <Capsule small icon="retry" label="Yenidən cəhd et" onPress={() => { locked.current = false; setVoiceRetry(true); setVoiceRetried(true); setCollapsed(true); }} /> : undefined} />;
+    }
+    const empty = task.type === 'choice' ? !choice : task.type === 'drag' ? task.people.some(p => !pairs[p.id])
+      : task.type === 'profile' ? task.rows.some(r => !(pairs[r.id] ?? '').trim()) : task.type === 'write' ? !text.trim() : task.type === 'two' ? (task.thread ? task.fields.some(f => !twoSent[f.id]) : !Object.values(two).some(v => v.trim()))
+      : task.type === 'match' ? task.rows.some(r => !pairs[r.en]) : true;
+    const needsAudio = listeningTask && !heard && !textShown && !technical;
+    return <View style={{ gap: 12 }}>
+      {listeningTask ? <Capsule tone="ghost" icon="muted" label="İndi dinləyə bilmirəm" onPress={cannotListen} /> : null}
+      {/* Speaking: no main button — a quiet “can't speak now” link sits at the bottom instead (replaces the “Keç” pill). */}
+      {task.type === 'voice' ? <Capsule tone="ghost" icon="micOff" label="İndi danışa bilmirəm" onPress={skipVoice} disabled={voiceBusy} /> : <MainButton label="Yoxla" disabled={empty || needsAudio} onPress={check} />}
+      {needsAudio && !empty ? <Text style={[ds.small, { textAlign: 'center' }]}>Əvvəlcə səsi dinlə.</Text> : null}
+    </View>;
+  })();
+
+  // Kömək: step 1 is the hint (shown at once); step 2 shows a model (voice) or the audio text (listening). Step 2 counts as help.
+  const helpSample = task?.type === 'voice' && !task.repeat ? task.sample ?? task.rule.answers[0] : undefined;
+  const help = task ? <Sheet visible={helpOpen} onClose={() => setHelpOpen(false)} title="Kömək" icon="bulb">
+    {task.hint ? <Text style={ds.strong}>{task.hint}</Text> : null}
+    {helpSample && !(early && task.type === 'voice' && task.sample) && !sampleShown ? <SheetOption icon="doc" highlight label="Nümunəni göstər" note="Nümunəyə baxıb desən, nəticə “Köməklə” olacaq."
+      onPress={() => { setHelpOpen(false); setSampleShown(true); (attempt && useUserStore.getState().useHelp(attempt)); }} /> : null}
+    {listeningTask ? <SheetOption icon="doc" label="Mətnlə davam et" note="Dinləmə yoxlanmamış qalacaq."
+      onPress={() => { setHelpOpen(false); stopAudio(); setTextShown(true); setTextVisible(true); (attempt && useUserStore.getState().useHelp(attempt)); }} /> : null}
+  </Sheet> : null;
+
+  if (gloss) lastGloss.current = gloss; // the word stays while the panel slides down
+  const glossWord = lastGloss.current;
+  const glossInfo = glossWord ? glossOf(glossWord) : undefined;
+  const glossSheet = <Sheet visible={Boolean(gloss)} onClose={() => setGloss('')} top={glossInfo?.isNew ? <NewWordMark /> : undefined}>
+    <GlossBody word={glossWord} reading={glossInfo?.reading} meaning={glossInfo?.az} role={glossInfo?.role} isNew={glossInfo?.isNew}
+      rate={glossRate} onRate={() => setGlossRate(nextOf(glossRate))}
+      onPlay={() => { const saved = rateRef.current; rateRef.current = glossRate; speak(glossWord); rateRef.current = saved; }}
+      note={task && peeked ? 'Bu tapşırıqda söz mənasına baxdın — nəticə “Köməklə” qeyd olunacaq.' : undefined} />
+  </Sheet>;
+
+  // Free height really added to the card: above and below a task picture, otherwise above the work area.
+  const added = band.current ? 2 * Math.floor(pad * 2 / 3) : pad;
+
+  return <KeyboardAvoidingView style={[s.screen, { paddingTop: insets.top }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <Stack.Screen options={{ headerShown: false, gestureEnabled: false }} />
+    <Header title={lessonLabel(lesson)} progress={progress} streak={streak} onBack={exit} onMenu={showResult ? undefined : () => setMenuOpen(true)} />
+    {/* Fits without scrolling on normal phones; scrolls only when the content is taller (large text, keyboard). */}
+    <ScrollView ref={scrollRef} style={{ flex: 1 }} contentContainerStyle={[s.content, fullCard && { flexGrow: 1 }]} keyboardShouldPersistTaps="handled" bounces={false} alwaysBounceVertical={false}
+      overScrollMode="never" scrollEnabled={canScroll} showsVerticalScrollIndicator={canScroll}
+      onLayout={e => setViewport({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
+      onContentSizeChange={(_w, h) => setContentHeight(h)}>
+      <ArtFit.Provider value={keyboardOpen ? 1 : art}><ArtReport.Provider value={reportArt}><LessonCaption.Provider value={lessonLabel(lesson)}><DenseFit.Provider value={dense}><TalkFit.Provider value={talk}>
+      {/* Each new card fades in once it has its final size (no visible shrinking steps). */}
+      {/* Natural height: only the stones screen stretches to the screen. Invisible until fitted (or ~120 ms). */}
+      <Animated.View key={cardKey} style={[fullCard && { flexGrow: 1 }, settled ? fadeStyle : { opacity: 0 }]}
+        onLayout={e => { const h = e.nativeEvent.layout.height; setBox(v => v.card === cardKey && Math.abs(v.h - h) < 1 && v.pad === added ? v : { card: cardKey, h, pad: added }); }}>
+        {learning ? <View style={pad > 0 ? { marginTop: pad } : null}>{body}</View> : body}
+      </Animated.View>
+      </TalkFit.Provider></DenseFit.Provider></LessonCaption.Provider></ArtReport.Provider></ArtFit.Provider>
+    </ScrollView>
+    {/* The result sheet dims the lesson behind it (taps still reach the ▶ beside sent bubbles). */}
+    {sheetUp && !collapsed ? <Animated.View pointerEvents="none" entering={DimIn} style={s.dim} /> : null}
+    <View style={sheetUp ? null : [s.footer, { paddingBottom: Math.max(14, insets.bottom + 6) }]}>{footer}</View>
+
+    {help}
+    {glossSheet}
+    {/* “Qaydaya bax” (21 Nov 2026): the rule behind a wrong answer, without leaving the lesson. */}
+    <Sheet visible={Boolean(ruleOpen)} onClose={() => setRuleOpen(null)} tall title={ruleOpen ? ruleOfTaskTitle(ruleOpen) : ''} icon="layers">
+      {ruleOpen ? <ScrollView style={{ maxHeight: 560 }}>{(() => { const c = ruleCard(ruleOpen); return c ? <TeacherView card={c} onPlay={t => speak(t, 0.85)} /> : null; })()}</ScrollView> : null}
+    </Sheet>
+    <ExplainSheet onSay={t => speak(t)} visible={explainOpen} parts={!result || result.kind === 'unverified' ? []
+      // Two messages (30 Nov 2026, user): every wrong message gets its own explanation, not only the first one.
+      : result.kind === 'two' && current?.type === 'two' ? current.fields.flatMap(f => { const g = result.graded.fields[f.id]; return g?.status === 'wrong' && g.explain ? [{ label: f.label, explain: g.explain }] : []; })
+      : result.graded.explain ? [{ label: '', explain: result.graded.explain }] : []} onClose={() => setExplainOpen(false)} onReport={() => { setExplainOpen(false); setTimeout(() => setReportOpen(true), SHEET_GAP); }} />
+    <ReportSheet visible={reportOpen} onClose={() => setReportOpen(false)} context={reportContext} />
+    <MenuPopover visible={menuOpen} onClose={() => setMenuOpen(false)} top={insets.top + 58} items={[
+      { label: 'Xəta bildir', icon: 'alert', onPress: () => setTimeout(() => setReportOpen(true), SHEET_GAP) },
+      ...(audio ? [{ label: 'Səs açılmır', icon: 'muted' as const, onPress: () => { stopAudio(); setTechnical(true); setTextShown(true); setTextVisible(true); } }] : []),
+      // Developer only (Expo Go / dev build), never in the store app: the screen check of every lesson screen.
+      ...(__DEV__ && !audit ? [{ label: 'Ekran yoxlaması', icon: 'layers' as const, onPress: () => { stopAudio(); router.push('/audit'); } }] : []),
+    ]} />
+    <WordSheet word={word} lesson={lesson} onClose={() => setWord(null)} onPlay={t => speak(t)} />
+  </KeyboardAvoidingView>;
+}
+
+// ---------- Cards ----------
+function IntroView({ card, title, size }: { card: IntroCard; title: string; size: number }) {
+  return <View style={s.gap}>
+    <Chip label={card.badge} />
+    <Text accessibilityRole="header" style={[ds.title, { fontSize: 34, lineHeight: 40 }]}>{title}</Text>
+    <Text style={ds.subtitle}>{card.subtitle}</Text>
+    <View style={{ alignItems: 'center' }}>
+      <View style={[s.disc, { width: size * 1.25, height: size * 1.1, borderRadius: size }]}>
+        <Mascot mood="happy" width={size} height={size * 1.05} label="Maskot əl yelləyir" />
+      </View>
+    </View>
+    <Card style={{ paddingVertical: 10 }}>
+      <Text style={[ds.strong, { fontSize: 24, lineHeight: 30, marginBottom: 4 }]}>Bu dərsdə</Text>
+      {card.goals.map((g, i) => <View key={g.text} style={[s.goal, i > 0 && { borderTopWidth: 1, borderTopColor: d.border }]}>
+        <View style={s.goalIcon}><Icon name={g.icon} size={30} color={d.purple} stroke={1.8} /></View><View style={s.vline} /><Text style={[ds.strong, { flex: 1 }]}>{g.text}</Text>
+      </View>)}
+    </Card>
+  </View>;
+}
+
+function TwoFields({ task, values, onChange, graded, keep }: { task: TwoTask; values: Record<string, string>; onChange: (id: string, v: string) => void; graded?: TwoGraded; keep?: TwoGraded['fields'] }) {
+  const dense = useContext(DenseFit);
+  if (task.form) return <FormSheet title={task.form.title} subtitle={task.form.subtitle} cover={sceneImage(task.scenes)}>{task.fields.map((f, i) => {
+    const kept = keep?.[f.id]?.status === 'correct';
+    const status = graded?.fields[f.id]?.status ?? (kept ? 'correct' : undefined);
+    // Compact (30 Nov 2026, screen check: forms were up to 200 pt too tall): the label sits beside its field.
+    return <View key={f.id} style={dense ? { flexDirection: 'row', alignItems: 'center', gap: 10 } : { gap: 4 }}>
+      <Text numberOfLines={2} style={[ds.label, { color: d.purple }, dense && { width: '36%' }]}>{i + 1}. {f.label}</Text>
+      {dense ? <View style={{ flex: 1 }}><Field label={f.label} value={values[f.id] ?? ''} onChange={v => onChange(f.id, v)} placeholder={f.placeholder}
+        editable={!graded && !kept} state={status === 'correct' ? 'correct' : status === 'wrong' ? 'wrong' : undefined} /></View> : <Field label={f.label} value={values[f.id] ?? ''} onChange={v => onChange(f.id, v)} placeholder={f.placeholder}
+        editable={!graded && !kept} state={status === 'correct' ? 'correct' : status === 'wrong' ? 'wrong' : undefined} />}
+    </View>;
+  })}</FormSheet>;
+  return <View style={s.gap}>{task.fields.map(f => {
+    const kept = keep?.[f.id]?.status === 'correct';
+    const status = graded?.fields[f.id]?.status ?? (kept ? 'correct' : undefined);
+    return <View key={f.id} style={{ gap: 6 }}>
+      <Text style={ds.strong}>{f.label}</Text>
+      <Field label={f.label} value={values[f.id] ?? ''} onChange={v => onChange(f.id, v)} placeholder={f.placeholder}
+        editable={!graded && !kept} state={status === 'correct' ? 'correct' : status === 'wrong' ? 'wrong' : undefined} />
+    </View>;
+  })}</View>;
+}
+
+function WordSheet({ word, lesson, onClose, onPlay }: { word: string | null; lesson: Lesson; onClose: () => void; onPlay: (t: string) => void }) {
+  const v = lesson.vocabulary.find(x => x.word === word);
+  if (!v) return null;
+  return <Sheet visible={Boolean(word)} onClose={onClose} title={v.word}>
+    <View style={s.row}><Text style={ds.small}>{v.pronunciation}</Text><PlayButton onPress={() => onPlay(v.word)} size={40} label={`Dinlə: ${v.word}`} /></View>
+    <Text style={ds.label}>Mənası</Text><Text style={ds.strong}>{v.translation}</Text>
+    <Text style={ds.body}>{v.usageNote}</Text>
+    <Text style={ds.label}>Nümunə</Text>
+    <View style={s.row}><View style={{ flex: 1 }}><Text style={ds.strong}>{v.example}</Text><Text style={ds.small}>{v.exampleAz}</Text></View><PlayButton onPress={() => onPlay(v.example)} size={40} label="Nümunəni dinlə" /></View>
+  </Sheet>;
+}
+
+function ResultView({ lesson, records, finish, signalFrom = 0 }: { lesson: Lesson; records: Record<string, TaskRecord>; finish: { completed: boolean } | null; signalFrom?: number }) {
+  const groups = [...new Set(lesson.result.goals.map(g => g.group))];
+  const color = { independent: d.greenText, assisted: d.orangeText, needsPractice: d.redText, unverified: d.lavenderText } as const;
+  return <View style={s.gap}>
+    <Mascot mood={!finish ? 'idle' : finish.completed ? 'happy' : 'sad'} width={120} height={130} style={{ alignSelf: 'center' }} />
+    {!finish ? <Text style={ds.subtitle}>Nəticə saxlanılır…</Text> : finish.completed
+      ? <><Text accessibilityRole="header" style={ds.title}>{lesson.result.done[0]}</Text><Text style={ds.subtitle}>{lesson.result.done[1]}</Text></>
+      : <Text accessibilityRole="header" style={ds.title}>{lesson.result.incomplete}</Text>}
+    {finish && !lesson.reviewOf ? <SignalCard lesson={lesson} from={signalFrom} /> : null}
+    {groups.map(group => <Card key={group} style={{ gap: 8 }}>
+      <Text style={[ds.strong, { fontSize: 20 }]}>{group}</Text>
+      {lesson.result.goals.filter(g => g.group === group).map(g => {
+        const r = records[g.tasks[0]]; const st = taskStatus(r);
+        return <View key={g.text} style={s.resultRow}>
+          <Text style={[ds.body, { flex: 1 }]}>{g.text}</Text>
+          <View style={[s.status, { borderColor: color[st] }]}><Text style={[s.statusText, { color: color[st] }]}>{statusLabels[st]}</Text></View>
+          {r?.technical ? <Text style={[ds.small, { width: '100%' }]}>{lesson.result.technical}</Text> : null}
+        </View>;
+      })}
+    </Card>)}
+    <Text style={ds.body}>{lesson.result.closing}</Text>
+  </View>;
+}
+
+/** Pieces read one by one after a gap answer: words, and single letters inside spellings (M-A-double M → M · A · double M). */
+export function gapPieces(before: string, answer: string, after: string) {
+  const text = `${before} ${answer}${/^[.,!?]/.test(after) ? '' : ' '}${after}`.replace(/\s+/g, ' ').trim();
+  return text.replace(/double /g, 'double\u00a0').split(' ').flatMap(w => w.includes('-') ? w.split('-').map((x, i, all) => i < all.length - 1 ? `${x}-` : x) : [w]).map(x => x.replace(/\u00a0/g, ' ')).filter(Boolean);
+}
+
+/** Header line: “Dərs 3” (Bölmə 1), “Dərs 1 · 2-ci hissə” (map lesson with parts), “Bölmə imtahanı”. */
+/** What the learner does on a task, for the shared “DƏRS 1 · NÖV” chip (rule G7, 24 Nov 2026). */
+function kindOf(task: { type: string; chat?: unknown }, listening: boolean): { kind: string; icon: IconName } {
+  if (listening) return { kind: 'Dinləmə', icon: 'play' };
+  switch (task.type) {
+    case 'write': case 'two': return { kind: 'Yazı', icon: task.chat ? 'chat' : 'doc' };
+    case 'voice': return { kind: 'Danışıq', icon: 'mic' };
+    case 'match': return { kind: 'Uyğunlaşdır', icon: 'layers' };
+    case 'drag': return { kind: 'Yerləşdir', icon: 'layers' };
+    case 'profile': return { kind: 'Anket', icon: 'doc' };
+    default: return { kind: 'Seçim', icon: 'check' };
+  }
+}
+
+function lessonLabel(lesson: Lesson) {
+  if (lesson.reviewOf) return 'Gündəlik təkrar';
+  if (lesson.skillCheck) return 'Bacarıq yoxlaması';
+  if (lesson.exam) return 'Bölmə imtahanı';
+  const n = lesson.number ?? lesson.order;
+  return lesson.part ? `Dərs ${n} · ${ordinal(lesson.part)} hissə` : `Dərs ${n}`;
+}
+
+/** Exam score: only verified first answers count (Expo Go cannot check speech — those stay “Yoxlanmadı”).
+ *  Pass = at least 70 % of the verified answers, and at least 60 % of the tasks verified. */
+export function examScore(lesson: Lesson, records: Record<string, TaskRecord>) {
+  const ids = lessonTaskIds(lesson).required.concat(lessonTaskIds(lesson).optional);
+  const verified = ids.filter(id => records[id]?.first);
+  const correct = verified.filter(id => records[id]?.first === 'correct').length;
+  const percent = verified.length ? Math.round(correct / verified.length * 100) : 0;
+  const enough = ids.length > 0 && verified.length >= Math.ceil(ids.length * .6);
+  return { percent, correct, verified: verified.length, total: ids.length, enough, passed: enough && isPass(percent) };
+}
+
+/** First answers of tasks as skill answers (a `two` task is right when all its fields are; Kömək counts half). */
+function skillAnswers(tasks: FlowCard[], all: Record<string, TaskRecord>): SkillAnswer[] {
+  const out: SkillAnswer[] = [];
+  for (const t of tasks) {
+    if (!isTask(t)) continue;
+    const ids = t.type === 'two' ? t.fields.map(f => f.id) : [t.id];
+    const recs = ids.map(id => all[id]).filter(Boolean);
+    if (!recs.length || recs.some(r => r!.unverified || r!.technical)) continue;
+    out.push({ skill: skillOf(t), correct: recs.every(r => r!.first === 'correct'), assisted: recs.some(r => r!.assisted) });
+  }
+  return out;
+}
+
+/** Bilik siqnalı at the lesson end (approved mockup 2 Dec 2026): how it changed; the first time the mascot explains it. */
+function SignalCard({ lesson, from }: { lesson: Lesson; from: number }) {
+  const k = mapKeyOf(lesson);
+  const completed = useUserStore(st => st.completedLessons); const partial = useUserStore(st => st.lessonPartial) ?? {};
+  const rec = useSkillStore(st => st.lessons[k]); const introSeen = useSkillStore(st => st.signalIntroSeen);
+  const [showIntro] = useState(() => !useSkillStore.getState().signalIntroSeen);
+  useEffect(() => { if (!introSeen) useSkillStore.getState().markSignalIntro(); }, [introSeen]);
+  const now = lessonSignal(k, completed, partial, rec);
+  const up = now > from;
+  return <>
+    <View style={s.signalCard}>
+      <SignalBars level={now} size={44} faded={lessonFaded(rec) && now < signalOf({ percent: mapLessonPercent(k, completed, partial), checkPassed: Boolean(rec?.checkPassed) })} />
+      <View style={{ flex: 1 }}>
+        <Text style={s.signalKicker}>{up ? 'BİLİK SİQNALI GÜCLƏNDİ' : 'BİLİK SİQNALI'}</Text>
+        <Text style={[ds.strong, { fontSize: 20, lineHeight: 25 }]}>{up ? `${SIGNAL_LABEL[from as 0].replace(' siqnal', '').replace('Siqnal yoxdur', 'Yox')} → ${SIGNAL_LABEL[now].replace(' siqnal', '')}` : SIGNAL_LABEL[now]}</Text>
+        <Text style={ds.small}>{`${lesson.title} · ${mapLessonPercent(k, completed, partial)}%`}</Text>
+      </View>
+    </View>
+    {/* The mascot at the top of the result screen says it once — no second mascot here. */}
+    {showIntro ? <View style={s.introRow}>
+      <View style={s.introBubble}><Text style={ds.body}>Bu, <Text style={{ ...font.extrabold }}>bilik siqnalın</Text>dır. Dərsi bitirdikcə güclənir, təkrar etməsən zəifləyir.</Text></View>
+    </View> : null}
+  </>;
+}
+
+/** Bacarıq yoxlaması result (approved mockup 2 Dec 2026): ring of the 4 skills, verdict, Bacarıram, each skill. */
+function SkillCheckResult({ lesson, result }: { lesson: Lesson; result: CheckResult | null }) {
+  if (!result) return <Text style={ds.subtitle}>Nəticə saxlanılır…</Text>;
+  const sc = lesson.skillCheck!;
+  const asked = SKILLS.filter(k => result.perSkill[k]);
+  const fills = Object.fromEntries(asked.map(k => [k, result.perSkill[k]!.right / result.perSkill[k]!.total]));
+  const canDo = CAN_DO[sc.mapKey];
+  const weak = asked.filter(k => result.perSkill[k]!.right < result.perSkill[k]!.total);
+  return <View style={s.gap}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <View accessible accessibilityLabel={asked.map(k => `${SKILL_LABEL[k]} ${result.perSkill[k]!.right} / ${result.perSkill[k]!.total}`).join(', ')} style={{ width: 150, height: 150, alignItems: 'center', justifyContent: 'center' }}>
+        <SkillRing size={150} fills={fills} stroke={8} />
+        {result.passed ? <Icon name="check" size={40} color={d.greenText} /> : <Icon name="alert" size={36} color={d.orangeText} />}
+        <Text style={[ds.strong, { color: result.passed ? d.greenText : d.orangeText }]}>{result.passed ? 'Möhkəm' : 'Hələ yox'}</Text>
+      </View>
+      <View style={{ flex: 1, gap: 6 }}>
+        <Text accessibilityRole="header" style={[ds.title, { fontSize: 26, lineHeight: 31 }]}>{lesson.title}</Text>
+        <Text style={ds.subtitle}>{result.passed ? 'Yoxlamadan keçdin.' : 'Bu dəfə alınmadı.'}</Text>
+      </View>
+    </View>
+    {result.passed && canDo ? <View style={s.canDo}><Icon name="check" size={20} color={d.greenText} /><Text style={[ds.body, { flex: 1, color: d.greenText }]}><Text style={{ ...font.extrabold }}>Bacarıram: </Text>{canDo}</Text></View> : null}
+    <Card style={{ gap: 6 }}>
+      <Text style={[ds.strong, { fontSize: 20 }]}>Bacarıqlar</Text>
+      {asked.map(k => {
+        const r = result.perSkill[k]!; const ok = r.right === r.total;
+        return <View key={k} style={s.resultRow}>
+          <Text style={[ds.body, { flex: 1 }]}>{SKILL_LABEL[k]}</Text>
+          <View style={{ flexDirection: 'row', gap: 4 }} accessibilityLabel={`${r.right} / ${r.total}`}>{Array.from({ length: r.total }, (_, i) => <View key={i} style={[s.dot, i < r.right && { backgroundColor: RING_TEAL }]} />)}</View>
+          <View style={[s.status, { borderColor: ok ? d.greenText : d.redText }]}><Text style={[s.statusText, { color: ok ? d.greenText : d.redText }]}>{ok ? 'Bacarırsan' : 'Məşq lazımdır'}</Text></View>
+        </View>;
+      })}
+    </Card>
+    <Text style={ds.body}>{result.passed
+      ? weak.length ? `${weak.map(k => SKILL_LABEL[k]).join(' və ')} üzrə səhvlər Gündəlik təkrarda yenidən gələcək.` : 'Bütün bacarıqlar yerindədir.'
+      : `Keçmək üçün cavabların ən azı ${CHECK_PASS}%-i və hər bacarıqdan ən azı biri düzgün olmalıdır. Hissələrə qayıt və ya sonra yenidən yoxla.`}</Text>
+  </View>;
+}
+
+function ExamResult({ lesson, records, finish }: { lesson: Lesson; records: Record<string, TaskRecord>; finish: { completed: boolean } | null }) {
+  const score = examScore(lesson, records);
+  const saved = useRef(false);
+  const tries = useUserStore(st => st.examHistory?.[lesson.id]) ?? [];
+  useEffect(() => {
+    if (!finish || saved.current || !score.enough) return;
+    saved.current = true; useUserStore.getState().saveSectionExam(lesson.id, score.percent, score.passed);
+  }, [finish, lesson.id, score.enough, score.percent, score.passed]);
+  const color = { independent: d.greenText, assisted: d.orangeText, needsPractice: d.redText, unverified: d.lavenderText } as const;
+  const tone = !score.enough ? d.lavenderText : score.passed ? d.greenText : d.redText;
+  return <View style={s.gap}>
+    <View style={[s.examScore, { borderColor: tone }]}>
+      <Icon name="flag" size={30} color={tone} />
+      <Text style={[ds.strong, { color: tone, textAlign: 'center' }]}>{!score.enough ? 'Nəticə yoxlanmadı' : score.passed ? 'İmtahandan keçdin' : 'Hələ keçmədin'}</Text>
+      <Text style={[ds.small, { textAlign: 'center' }]}>{score.enough ? `${score.verified} yoxlanan cavabdan ${score.correct}-i düzgündür.` : 'Çox tapşırıq yoxlanmadı (səs və ya keçid). Yenidən cəhd et.'}</Text>
+    </View>
+    {lesson.result.goals.map(g => {
+      const st = g.tasks.every(id => records[id]?.first === 'correct') ? 'independent' as const : g.tasks.some(id => records[id]?.first === 'wrong') ? 'needsPractice' as const : 'unverified' as const;
+      return <View key={g.text} style={s.resultRow}>
+        <Text style={[ds.body, { flex: 1 }]}>{g.text}</Text>
+        <View style={[s.status, { borderColor: color[st] }]}><Text style={[s.statusText, { color: color[st] }]}>{st === 'independent' ? 'Bacarırsan' : st === 'needsPractice' ? 'Məşq lazımdır' : 'Yoxlanmadı'}</Text></View>
+      </View>;
+    })}
+    {tries.length > 1 ? <Text style={ds.small}>{`Cəhd ${tries.length}${tries.some(t => t.passed) ? ' · keçmisən' : ''}`}</Text> : null}
+    {finish && score.passed ? <SectionSkills unit={lesson.unit ?? 1} /> : null}
+    <Text style={ds.body}>{score.passed ? lesson.result.closing : '“Məşq lazımdır” yazılan bacarıqların dərslərinə qayıt, sonra imtahanı yenidən ver.'}</Text>
+  </View>;
+}
+
+/** Bölmə sonu (approved mockup, 2 Dec 2026): the section's 4 skills in words and its 8 lessons as “Bacarıram” tiles.
+ *  No level badge, no %; a lesson not yet Möhkəm opens its Bacarıq yoxlaması. */
+function SectionSkills({ unit }: { unit: number }) {
+  const router = useRouter();
+  const lessons = useSkillStore(st => st.lessons); const now = Date.now();
+  const nums = [1, 2, 3, 4, 5, 6, 7, 8].filter(n => CAN_DO_SHORT[`${unit}-${n}`]);
+  const avg = (k: typeof SKILLS[number]) => {
+    const v = nums.map(n => lessons[`${unit}-${n}`]?.skills[k]).filter(Boolean).map(r => skillFill(r, now));
+    return v.length ? v.reduce((a, b) => a + b, 0) / v.length : -1;
+  };
+  const word = (v: number) => v >= .85 ? ['Güclü', d.greenText] as const : v >= .7 ? ['Yaxşı', '#2F8F7B'] as const : ['Məşq lazımdır', d.orangeText] as const;
+  const solid = nums.filter(n => lessons[`${unit}-${n}`]?.checkPassed).length;
+  return <>
+    <Card style={{ gap: 10 }}>
+      <Text style={[ds.strong, { fontSize: 20 }]}>Bacarıqların</Text>
+      <View style={s.skillGrid}>{SKILLS.map(k => { const v = avg(k); if (v < 0) return null; const [w, c] = word(v); return <View key={k} style={s.skillCell}>
+        <View style={s.skillHead}><Text style={ds.small}>{SKILL_LABEL[k]}</Text><Text style={[s.statusText, { color: c }]}>{w}</Text></View>
+        <View style={s.skillTrack}><View style={[s.skillFill, { width: `${Math.round(v * 100)}%` }]} /></View>
+      </View>; })}</View>
+    </Card>
+    <View style={s.chipRow}><Text style={[ds.strong, { fontSize: 18 }]}>İndi bacarıram</Text><Text style={ds.small}>{`${solid} / ${nums.length} möhkəm`}</Text></View>
+    <View style={s.tiles}>{nums.map(n => {
+      const key = `${unit}-${n}`; const ok = Boolean(lessons[key]?.checkPassed);
+      const icon = ICONS[`u${unit}_${n}`] ?? ICONS[partsOf(key)[0]?.id ?? ''];
+      return <Pressable key={key} accessibilityRole={ok ? 'text' : 'button'} accessibilityLabel={`${CAN_DO_SHORT[key]}${ok ? ', möhkəm' : ', möhkəmləndir'}`} disabled={ok}
+        onPress={() => router.push({ pathname: '/lesson/session', params: { id: `check:${key}` } })} style={[s.tile, ok ? s.tileOk : s.tileOpen]}>
+        <View style={[s.tileIcon, !ok && { backgroundColor: '#EEF0F5' }]}>{icon ? <LessonIcon name={icon} size={22} color={ok ? d.purple : '#9CA3B8'} /> : null}</View>
+        <View style={{ flex: 1, gap: 2 }}><Text style={[s.tileText, !ok && { color: '#475569' }]}>{CAN_DO_SHORT[key]}</Text>{ok ? null : <Text style={s.tileMore}>Möhkəmləndir ›</Text>}</View>
+        {ok ? <View style={s.tileCheck}><Icon name="check" size={11} color="#fff" stroke={3} /></View> : null}
+      </Pressable>;
+    })}</View>
+  </>;
+}
+
+const RING_TEAL = '#2BA68C';
+const s = StyleSheet.create({
+  signalCard: { flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 22, borderWidth: 1, borderColor: '#BFE6CC', backgroundColor: '#F2FBF8', paddingVertical: 14, paddingHorizontal: 16 },
+  signalKicker: { color: '#2F8F7B', fontSize: 13, letterSpacing: .6, ...font.extrabold },
+  introRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
+  introBubble: { flex: 1, paddingVertical: 11, paddingHorizontal: 14, borderRadius: 20, borderTopLeftRadius: 6, backgroundColor: '#fff', shadowColor: '#5B4B9A', shadowOpacity: .08, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 2 },
+  canDo: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 22, borderWidth: 1, borderColor: '#BFE6CC', backgroundColor: '#DDF4E3', paddingVertical: 12, paddingHorizontal: 14 },
+  dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: '#E5E7EB' },
+  skillGrid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 10, columnGap: 18 },
+  skillCell: { width: '46%', gap: 5 },
+  skillHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  skillTrack: { height: 6, borderRadius: 3, backgroundColor: '#EEF0F4', overflow: 'hidden' },
+  skillFill: { height: 6, borderRadius: 3, backgroundColor: '#2BA68C' },
+  tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  tile: { width: '48.5%', minHeight: 66, flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, paddingRight: 26, borderRadius: 16 },
+  tileOk: { backgroundColor: '#fff', borderWidth: 1, borderColor: d.border },
+  tileOpen: { backgroundColor: '#F6F7FB', borderWidth: 1, borderStyle: 'dashed', borderColor: '#CBCFDC' },
+  tileIcon: { width: 32, height: 32, borderRadius: 10, backgroundColor: '#F3F0FF', alignItems: 'center', justifyContent: 'center' },
+  tileText: { color: d.title, fontSize: 13, lineHeight: 17, ...font.extrabold },
+  tileMore: { color: '#6B45C8', fontSize: 11, ...font.extrabold },
+  tileCheck: { position: 'absolute', right: 6, top: 6, width: 16, height: 16, borderRadius: 8, backgroundColor: '#2BA68C', alignItems: 'center', justifyContent: 'center' },
+  chipRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  taskSub: { color: '#334155', fontSize: 20, lineHeight: 27, ...font.semibold, marginTop: -2 }, // larger, darker (user, 25 Nov 2026)
+  audioLine: { color: d.title, fontSize: 22, lineHeight: 28, ...font.extrabold },
+  utilRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+  samplePill: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, paddingHorizontal: 16, borderRadius: 999, backgroundColor: '#fff', borderWidth: 1, borderColor: '#DDD6FE', flexShrink: 1 },
+  micArea: { alignItems: 'center', justifyContent: 'center', paddingTop: 4 },
+  examScore: { alignItems: 'center', gap: 6, padding: 18, borderRadius: 24, borderWidth: 2, backgroundColor: '#fff' },
+  screen: { flex: 1, backgroundColor: d.bg },
+  dim: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(15,23,42,.25)' },
+  content: { paddingHorizontal: 20, paddingTop: 6, paddingBottom: 16 },
+  footer: { paddingHorizontal: 20, paddingTop: 8, gap: 10 },
+  gap: { gap: 14 },
+  gapDense: { gap: 8 },
+  work: { gap: 14, paddingVertical: 8 },
+  workDense: { gap: 8, paddingVertical: 2 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' },
+  disc: { backgroundColor: 'rgba(142,99,232,.13)', alignItems: 'center', justifyContent: 'center' },
+  goal: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 58 },
+  goalIcon: { width: 44, alignItems: 'center' },
+  vline: { width: 1, alignSelf: 'stretch', marginVertical: 8, backgroundColor: d.border },
+  transcript: { borderRadius: 16, backgroundColor: d.purpleSoft, padding: 12, gap: 4 },
+  transcriptText: { color: d.purple, fontSize: 20, ...font.extrabold },
+  sampleLabel: { color: d.inkSoft, fontSize: 16, ...font.semibold },
+  sampleText: { flexShrink: 1, color: d.purple, fontSize: 20, lineHeight: 26, ...font.extrabold },
+  notice: { color: d.purple, fontSize: 15, ...font.bold },
+  resultRow: { flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap', paddingVertical: 4 },
+  status: { borderWidth: 1.5, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+  statusText: { fontSize: 13, ...font.bold },
+});
+
+// Qaydaya bax helpers.
+function ruleOfTaskTitle(id: string) { return getRule(id)?.title ?? ''; }
+function ruleCard(id: string) { return getRule(id)?.card; }
+
+/** The task picture. */
+function ScenePicture({ source, wide }: { source: NonNullable<ReturnType<typeof sceneImage>>; wide?: boolean }) {
+  // One band (PictureBand, 2 Dec 2026): it never shrinks to fit; with room to spare it takes the card width.
+  return <PictureBand source={source} wide={wide} />;
+}

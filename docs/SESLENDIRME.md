@@ -1,0 +1,39 @@
+# Səsləndirmə — qaydalar və yol (4 dekabr 2026)
+
+Dərslərin və Radio BilTalk efirlərinin ingiliscə səsləri bir dəfə fayl kimi yaradılır və tətbiqə qoyulur. Telefon özü oxumur.
+
+## Model
+
+- **Qwen3-TTS** (Alibaba Qwen, açıq mənbə, Apache 2.0 — ticari istifadə olar). 10 dil, o cümlədən ingilis, rus, alman.
+- Yaratmaq üçün GPU lazımdır → **Google Colab** (pulsuz T4). Hugging Face demosunun gündəlik limiti azdır, yalnız sınaq üçün.
+- Sınanıb, rədd edilib: Azure (Microsoft hesabı açılmadı), Google Cloud (kart, $50 bloku), Kokoro (kəsik-kəsik, ton xoş deyil), Qwen standart ayarlarla (kəsik və səhvli).
+
+## Səs pasportu
+
+- Hər rolun bir **nümunə səsi** var: `assets/voices/<rol>.wav` + içindəki dəqiq mətn — `src/config/voices.ts`.
+- İstifadəçi qulaqla seçib (4 Dek): maskot Bili, İlora (`girl`), Luka (`boy`), Tessa (`friend`). `narrator`, `strangerF`, `strangerM` hələ seçilməyib.
+- Bütün sətirlər **Voice Clone** ilə həmin nümunədən yaradılır (model `Qwen3-TTS-12Hz-1.7B-Base`) — səs heç vaxt dəyişmir.
+- Adlar seçilib (4 Dek): Bili, İlora, Luka, Tessa. Nümunə səslərdə köhnə şərti adlar deyilir ("Leyla", "Kanan", "Emily") — bu səsə təsir etmir.
+
+## Vacib ayarlar (bunsuz səs kəsik-kəsik çıxır)
+
+- `non_streaming_mode=True`, `max_new_tokens=2048` — Hugging Face demosunun öz kodundan.
+- Hər description-un sonuna `VOICE_STYLE` (`voices.ts`).
+- Sürət ayarı yoxdur: temp description-da ("relaxed pace"), yavaş dinləmə tətbiqdəki 1x / 0.75x / 0.5x düyməsi ilə.
+
+## Faylların hazırlanması (Gemini məsləhəti, qəbul edildi)
+
+1. **Mətn:** ekranda necə yazılıbsa elə qalır; modelə gedən mətndə `!` lazım olanda `.` və ya `,` olur (səs həddən artıq qalxmasın). Hər cümlədə qulaqla yoxlanır.
+2. **Fasilə:** bir faylda bir neçə cümlə varsa, aralarında 0.3 s.
+3. **Kəsim:** əvvəl və sondakı səssizlik kəsilir (ffmpeg `silenceremove`), toxunanda səs gecikməsin.
+4. **Səs səviyyəsi:** hamısı -16 LUFS (ffmpeg `loudnorm`) — dərsdən dərsə eyni ucalıq.
+5. **Format:** mono, 48–64 kbps `.m4a` (AAC) — `.wav`-dan ~10–15 dəfə kiçik.
+6. **Toplu:** dərslərdəki bütün ingiliscə mətnlər danışanı ilə bir `audio_manifest.json`-a çıxarılır → Colab hamısını bir dəfəyə yaradır → zip → burada 3–5-ci addımlar → `assets/`.
+
+## Qalan işlər
+
+- [ ] Manifest skripti (dərslərdən bütün ingiliscə mətnlər + danışan).
+- [ ] Colab faylı: manifest → Voice Clone → zip.
+- [ ] Emal skripti: kəsim, -16 LUFS, m4a.
+- [ ] Tətbiqdə faylların oxunması (`expo-audio`) — `expo-speech` əvəzinə.
+- [ ] `narrator` və birdəfəlik səslər üçün nümunə seçimi.
