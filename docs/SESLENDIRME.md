@@ -36,4 +36,4 @@ Dərslərin və Radio BilTalk efirlərinin ingiliscə səsləri bir dəfə fayl 
 - [ ] Colab faylı: manifest → Voice Clone → zip.
 - [ ] Emal skripti: kəsim, -16 LUFS, m4a.
 - [ ] Tətbiqdə faylların oxunması (`expo-audio`) — `expo-speech` əvəzinə.
-- [ ] `narrator` və birdəfəlik səslər üçün nümunə seçimi.
+- [ ] `narrator` və birdəfəlik səslər üçün nümunə seçimi — dəftər hazırdır: `colab/ses_secimi.ipynb` (hər rol üçün 3 description × 2 cəhd = 6 namizəd, kodla: N1a…M3b). İstifadəçi kodları deyir → fayl `assets/voices/<rol>.wav`, mətn və description `voices.ts`-ə.

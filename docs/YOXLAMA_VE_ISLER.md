@@ -82,7 +82,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] B1 imtahan №14 “Söhbəti sırala”da 4 danışan var (G, B, F, other) — iki nəfərlik söhbət qaydası ilə uyğun deyil; düzəldilsin?
 - [ ] B1 D8 “İki mesaj yaz” hələ sığmasa: söhbət ekranında şəkil qalsın, yoxsa §5.3 qaydası (söhbətdə şəkil yoxdur) tətbiq olunsun?
 
-- [ ] **Qalan səs nümunələri:** `narrator` (adsız səs) və birdəfəlik qadın/kişi — Colab-da Voice Design ilə yaradıb qulaqla seç (`docs/SESLENDIRME.md`).
+- [ ] **Qalan səs nümunələri:** `narrator` (adsız səs) və birdəfəlik qadın/kişi — `colab/ses_secimi.ipynb`-ni Colab-da (T4 GPU) işlət, hər rol üçün bəyəndiyin kodu de (məs. N2a, F1b, M2a) və `secim.zip`-i göndər (`docs/SESLENDIRME.md`).
 
 ## 4. Nəzərdə tutulanlar (icazə / hesab lazımdır)
 
