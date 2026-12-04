@@ -32,7 +32,10 @@ Dərslərin və Radio BilTalk efirlərinin ingiliscə səsləri bir dəfə fayl 
 
 ## Qalan işlər
 
-- [ ] Manifest skripti (dərslərdən bütün ingiliscə mətnlər + danışan).
+- [x] Manifest skripti: `node scripts/build-audio-manifest.cjs` → `audio/audio_manifest.json` (4 Dek: 1868 sətir — narrator 1055, strangerF 387, girl 144, boy 138, strangerM 79, friend 65). Hər sətir: `id`, `role`, `text` (ekrandakı), `say` (modelə gedən: `!`→`.`, dırnaq yox, telefon nömrəsi rəqəm-rəqəm, `@`→at), `sources`. `--check` köhnəlibsə xəta verir.
+  - Danışan: tapşırıqdakı `heard.who`, söhbət sətrinin `from`-u, “Qız/Oğlan deyir”; maskotun tapşırıqdakı sətri Tessa (`friend`); kimsə adsızdırsa `strangerF`, mətndə kişi/oğlan/ata… varsa `strangerM`; öyrədən kart, söz, nümunə, variantlar — `narrator`.
+  - Siyahıda yoxdur: öyrənənin öz cavabı (əvvəlcədən bilinmir) — tətbiq onu `expo-speech` ilə oxuyacaq.
+  - Bilərəkdən bitişik yazılan “çox sürətlə” sətirləri (`Are youfromAzerbaijan?`) olduğu kimi gedir — Colab-da qulaqla yoxlanmalı.
 - [ ] Colab faylı: manifest → Voice Clone → zip.
 - [ ] Emal skripti: kəsim, -16 LUFS, m4a.
 - [ ] Tətbiqdə faylların oxunması (`expo-audio`) — `expo-speech` əvəzinə.
