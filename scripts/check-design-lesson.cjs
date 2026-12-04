@@ -11,20 +11,30 @@ const names = require('../src/config/characters.ts');
 const { lesson1Design } = require('../src/data/lesson1Design.ts');
 const L = require('../src/utils/designLesson.ts');
 
-// --- Names: the mascot is “Bili” (4 Dec 2026, user); the others stay empty until chosen, neutral fallback.
-assert.equal(names.CHARACTERS.mascot.az, 'Bili');
-for (const role of ['girl', 'boy', 'friend']) assert.equal(names.CHARACTERS[role].az, '', `${role} name must stay empty until chosen`);
+// --- Names (4 Dec 2026, user): B-İ-L-T — Bili, İlora, Luka, Tessa; a name left empty falls back to a neutral word.
+assert.deepEqual(['mascot', 'girl', 'boy', 'friend'].map(r => names.CHARACTERS[r].az), ['Bili', 'İlora', 'Luka', 'Tessa']);
+assert.equal(names.withNames('{G:gen} çantası, {B:dat} de, {F:abl} soruş'), 'İloranın çantası, Lukaya de, Tessadan soruş');
+assert.equal(names.withNames('Hi{en,G}! Bye{en,B}!'), 'Hi, Ilora! Bye, Luka!');
+assert.equal(names.legacyNames('Mən Əliyəm. Əlinin adı. Əliyə de. Leyladır. Leylagildən. Ona görə adı Ali-dir.'),
+  'Mən Lukayam. Lukanın adı. Lukaya de. İloradır. İloragildən. Ona görə adı Lukadır.');
+assert.equal(names.legacyNames('Hello. My name is Leyla. Alice'), 'Hello. My name is Ilora. Alice');
+assert.equal(names.legacyNames('Səsdə “I’m Leyla” deyilir: “Mən Leylayam”.'), 'Səsdə “I’m Ilora” deyilir: “Mən İlorayam”.');
+assert.equal(names.legacyNames('Salam, Leyla!'), 'Salam, İlora!');
+assert.equal(names.legacyNames('Hello. My name ___ Leyla.'), 'Hello. My name ___ Ilora.');
+assert.equal(names.legacyNames('Məsələn: Hello. I’m Leyla. Leyla yerinə öz adını yaz.'), 'Məsələn: Hello. I’m Ilora. İlora yerinə öz adını yaz.');
+assert.equal(names.legacyNames('Bili yazıb: My name are Leyla.'), 'Bili yazıb: My name are Ilora.');
+assert.deepEqual(names.nameVariants('Ilora'), ['ilora', 'elora', 'alora', 'illora']);
 assert.equal(names.withNames('{M} nə edir?'), 'Bili nə edir?');
 assert.equal(names.withNames('{M:gen} dediyi'), 'Bilinin dediyi');
 assert.equal(names.withNames('{M:dat} kömək et'), 'Biliyə kömək et');
 assert.equal(names.withNames('{M:acc} görürsən'), 'Bilini görürsən');
 assert.equal(names.withNames('Hi{en,M}!'), 'Hi, Bili!');
-const empty = { ...names.CHARACTERS, mascot: { ...names.CHARACTERS.mascot, az: '' } };
+const empty = Object.fromEntries(Object.entries(names.CHARACTERS).map(([r, c]) => [r, { ...c, az: '', en: '' }]));
 assert.equal(names.withNames('{M} nə edir?', empty), 'Dostun nə edir?');
 assert.equal(names.withNames('{M:dat} kömək et', empty), 'Dostuna kömək et');
 assert.equal(names.withNames('{M:acc} görürsən', empty), 'Dostunu görürsən');
-assert.equal(names.withNames('Hello{en,G}!'), 'Hello!');
-assert.equal(names.withNames('Salam{,B}!'), 'Salam!');
+assert.equal(names.withNames('Hello{en,G}!', empty), 'Hello!');
+assert.equal(names.withNames('Salam{,B}!', empty), 'Salam!');
 const named = { ...names.CHARACTERS, mascot: { ...names.CHARACTERS.mascot, az: 'BirFox', hyphen: true }, girl: { ...names.CHARACTERS.girl, az: 'Leyla' }, boy: { ...names.CHARACTERS.boy, az: 'Əli', en: 'Ali' } };
 assert.equal(names.withNames('{M:gen} dediyi', named), 'BirFox-un dediyi');
 assert.equal(names.withNames('{M:dat} kömək et', named), 'BirFox-a kömək et');
@@ -101,7 +111,7 @@ assert.equal(L.gradeText(c7b, 'Goodbye').explain.rule, 'Eşitdiyini yazmaq tapş
 assert.equal(L.gradeText(c7b, 'Hello').explain.rule, 'Səsdə eşitdiyin sözü yaz.');
 const c9 = card('d1_c09');
 assert.equal(L.gradeText(c9, 'Bye!').status, 'correct');
-assert.equal(L.gradeText(c9, 'Hi').explain.reason, 'Oğlan gedir, salam isə görüşü bitirmir.');
+assert.equal(L.gradeText(c9, 'Hi').explain.reason, 'Luka gedir, salam isə görüşü bitirmir.');
 const c10 = card('d1_c10');
 assert.equal(L.gradeTwo(c10, { d1_c10a: 'Hello!', d1_c10b: 'Bye!' }).status, 'correct');
 const swapped = L.gradeTwo(c10, { d1_c10a: 'Bye!', d1_c10b: 'Hi!' });

@@ -11,9 +11,9 @@ Dərslərin və Radio BilTalk efirlərinin ingiliscə səsləri bir dəfə fayl 
 ## Səs pasportu
 
 - Hər rolun bir **nümunə səsi** var: `assets/voices/<rol>.wav` + içindəki dəqiq mətn — `src/config/voices.ts`.
-- İstifadəçi qulaqla seçib (4 Dek): maskot, Leyla (`girl`), Kənan (`boy`), Emily (`friend`). `narrator`, `strangerF`, `strangerM` hələ seçilməyib.
+- İstifadəçi qulaqla seçib (4 Dek): maskot Bili, İlora (`girl`), Luka (`boy`), Tessa (`friend`). `narrator`, `strangerF`, `strangerM` hələ seçilməyib.
 - Bütün sətirlər **Voice Clone** ilə həmin nümunədən yaradılır (model `Qwen3-TTS-12Hz-1.7B-Base`) — səs heç vaxt dəyişmir.
-- Adlar şərtidir. Nümunədəki adın ("Leyla", "Kanan", "Emily") dəyişməsi səsə təsir etmir; son adlar seçiləndən sonra səsləndirmə.
+- Adlar seçilib (4 Dek): Bili, İlora, Luka, Tessa. Nümunə səslərdə köhnə şərti adlar deyilir ("Leyla", "Kanan", "Emily") — bu səsə təsir etmir.
 
 ## Vacib ayarlar (bunsuz səs kəsik-kəsik çıxır)
 

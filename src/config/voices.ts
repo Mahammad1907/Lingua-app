@@ -31,7 +31,7 @@ export const VOICES: Record<VoiceRole, VoiceConfig> = {
       'A young adult voice, about 25 years old, gender-neutral, warm and friendly. Calm, confident radio host. Very clear. Not a child.',
     wish: 'cinsi bilinməyən, gənc böyük, isti, çox aydın; uşaq səsi deyil',
   },
-  // Leyla (temporary name): young woman, friendly.
+  // İlora (girl, 4 Dec 2026): young woman, friendly. The clip still says the old placeholder name — that does not change the voice.
   girl: {
     clip: 'assets/voices/girl.wav',
     clipText: 'Hi! My name is Leyla. Nice to meet you! How are you?',
@@ -39,7 +39,7 @@ export const VOICES: Record<VoiceRole, VoiceConfig> = {
       'A young woman, about 20 years old. Friendly, bright and cheerful. Clear American English. Not a child.' + VOICE_STYLE,
     wish: 'gənc qız, mehriban',
   },
-  // Kənan (temporary name): young man, energetic.
+  // Luka (boy): young man, energetic.
   boy: {
     clip: 'assets/voices/boy.wav',
     clipText: "Hello! I'm Kanan. How are you? I'm fine, thanks.",
@@ -47,7 +47,7 @@ export const VOICES: Record<VoiceRole, VoiceConfig> = {
       'A young man, about 20 years old. Energetic, friendly and a little funny. Clear American English.' + VOICE_STYLE,
     wish: 'gənc oğlan, enerjili',
   },
-  // Emily (temporary name): the friend from the USA, an adult woman with a natural American accent.
+  // Tessa (friend): the friend from the USA, an adult woman with a natural American accent.
   friend: {
     clip: 'assets/voices/friend.wav',
     clipText: "Hi! I'm Emily. Nice to meet you too! How are you?",

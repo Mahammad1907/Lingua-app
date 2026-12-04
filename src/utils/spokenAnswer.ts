@@ -1,3 +1,4 @@
+import { nameVariants, plainName } from '../config/characters';
 import { MASCOT_HEARD } from './mascot';
 import { normalizeApostrophes } from './spelling';
 export type VoiceIntent = 'greeting' | 'introduce' | 'meet' | 'feeling' | 'repeat' | 'farewell';
@@ -21,11 +22,13 @@ export function checkSpokenAnswer(text: string, intent: VoiceIntent, name = ''):
       break;
     case 'introduce': {
       const expected = normalizeSpeech(name);
+      const names = expected ? nameVariants(name) : [];
       const greetingPrefix = /^(hi|hello) /.exec(input);
       const afterGreeting = greetingPrefix ? input.slice(greetingPrefix[0].length) : input;
       const startName = mascots.find(m => afterGreeting.startsWith(`${m} `));
       const introduction = startName ? afterGreeting.slice(startName.length + 1) : afterGreeting;
-      correct = Boolean(expected) && [`i am ${expected}`, `my name is ${expected}`].includes(introduction);
+      const said = /^(?:i am|my name is) (.+)$/.exec(introduction);
+      correct = Boolean(expected) && Boolean(said) && names.includes(plainName(said![1]));
       if (!correct && /^(i am|my name is) /.test(introduction)) {
         return { correct: false, countAsAttempt: false, message: 'Eşidilən ad yazdığın ada uyğun gəlmədi. Səs tanıma adını səhv eşidə bilər; yoxlayıb yenidən danış.' };
       }

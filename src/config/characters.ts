@@ -16,6 +16,8 @@ interface CharacterConfig {
   hyphen: boolean;
   /** Temporary name (25 Nov 2026, user) — shown only by `{N:X}` where a task must give a name, until `az` is chosen. */
   temp?: string;
+  /** How English speech recognition may write the name; all count as the name in spoken and typed answers. */
+  heard?: string[];
   /** Neutral Azerbaijani words used while the name is empty. */
   fallback: Record<AzCase, string>;
 }
@@ -23,13 +25,14 @@ interface CharacterConfig {
 export const CHARACTERS: Record<CharacterRole, CharacterConfig> = {
   // Main mascot: orange hood, brown face, yellow oval eyes. Name “Bili” (4 Dec 2026, user); suffixes attach: Bilinin, Biliyə.
   mascot: { az: 'Bili', en: '', hyphen: false, fallback: { nom: 'dostun', gen: 'dostunun', dat: 'dostuna', acc: 'dostunu', abl: 'dostundan', loc: 'dostunda' } },
+  // Names (4 Dec 2026, user): B-İ-L-T — Bili, İlora, Luka, Tessa (BilTalk). None of them is used elsewhere in lessons.
   // Silver-haired girl in purple.
-  girl: { az: '', en: '', hyphen: false, temp: 'Leyla', fallback: { nom: 'qız', gen: 'qızın', dat: 'qıza', acc: 'qızı', abl: 'qızdan', loc: 'qızda' } },
+  girl: { az: 'İlora', en: 'Ilora', hyphen: false, temp: 'İlora', heard: ['elora', 'alora', 'illora'], fallback: { nom: 'qız', gen: 'qızın', dat: 'qıza', acc: 'qızı', abl: 'qızdan', loc: 'qızda' } },
   // Boy in orange.
-  boy: { az: '', en: '', hyphen: false, temp: 'Kənan', fallback: { nom: 'oğlan', gen: 'oğlanın', dat: 'oğlana', acc: 'oğlanı', abl: 'oğlandan', loc: 'oğlanda' } },
+  boy: { az: 'Luka', en: '', hyphen: false, temp: 'Luka', heard: ['luca', 'louka'], fallback: { nom: 'oğlan', gen: 'oğlanın', dat: 'oğlana', acc: 'oğlanı', abl: 'oğlandan', loc: 'oğlanda' } },
   // Third recurring human (18 Nov 2026, user): the foreign friend — a woman from the USA who speaks English.
   // Used from Bölmə 4 on, where the learner already knows her. One-time foreign speakers stay unnamed (“Yeni tanış”).
-  friend: { az: '', en: '', hyphen: false, temp: 'Emily', fallback: { nom: 'dostun', gen: 'dostunun', dat: 'dostuna', acc: 'dostunu', abl: 'dostundan', loc: 'dostunda' } }, // no “xarici” (user, 25 Nov 2026)
+  friend: { az: 'Tessa', en: '', hyphen: false, temp: 'Tessa', heard: ['tesa', 'tessah'], fallback: { nom: 'dostun', gen: 'dostunun', dat: 'dostuna', acc: 'dostunu', abl: 'dostundan', loc: 'dostunda' } }, // no “xarici” (user, 25 Nov 2026)
 };
 
 const VOWELS = 'aıoueəiöü';
@@ -66,6 +69,64 @@ export function characterEn(role: CharacterRole, config = CHARACTERS): string {
 }
 
 export const hasCharacterName = (role: CharacterRole, config = CHARACTERS) => Boolean(config[role].az.trim());
+
+/** Lower-case, Latin-only form of a name, for comparing answers (“İlora” → “ilora”, “Kənan” → “kenan”). */
+export const plainName = (name: string) => name.toLocaleLowerCase('az').replace(/\u0307/g, '').replace(/ə/g, 'e').replace(/ı/g, 'i')
+  .replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ğ/g, 'g').trim();
+
+/** Every spelling that counts as this name: if it is a recurring character's name, also its English form and `heard`. */
+export function nameVariants(name: string, config = CHARACTERS): string[] {
+  const plain = plainName(name);
+  const role = (['girl', 'boy', 'friend'] as const).find(r => [config[r].az, config[r].en, config[r].temp ?? '']
+    .some(n => n.trim() && plainName(n) === plain));
+  if (!role) return [plain];
+  const c = config[role];
+  return [...new Set([c.az, c.en, c.temp ?? '', ...(c.heard ?? [])].map(plainName).filter(Boolean))];
+}
+
+// Older lessons (Bölmə 1 packets and exams) have the placeholder names Leyla (girl) and Əli / Ali (boy) written into
+// their data. Once a name is chosen it replaces them, and suffixes follow the new name's vowels (Əlinin → Lukanın).
+const LETTERS = '[a-zəıöüğçş]';
+function harmonize(suffix: string, name: string): string {
+  const lastAz = [...name.toLocaleLowerCase('az')].reverse().find(ch => VOWELS.includes(ch)) ?? 'a';
+  const four = ({ a: 'ı', ı: 'ı', o: 'u', u: 'u', e: 'i', ə: 'i', i: 'i', ö: 'ü', ü: 'ü' } as Record<string, string>)[lastAz] ?? 'ı';
+  const two = 'aıou'.includes(lastAz) ? 'a' : 'ə';
+  // “-gil” never changes, and what follows it agrees with “gil” itself (İloragildən).
+  const at = suffix.indexOf('gil');
+  const head = at < 0 ? suffix : suffix.slice(0, at);
+  return head.replace(/[ıiuü]/g, four).replace(/[aə]/g, two) + (at < 0 ? '' : suffix.slice(at));
+}
+// English or Azerbaijani spelling (Ilora / İlora): a name with a suffix is Azerbaijani; otherwise the part of the
+// sentence just before it decides — Latin words with no Azerbaijani letters (“My name is ”, “Hello. I’m ”) mean English.
+const AZ_LETTERS = /[əğışçöüƏĞİŞÇÖÜ]/; // not “I”: English uses it too
+const AZ_WORDS = /(?:^|[^\p{L}])(?:salam|adın|ad|rol|bu|amma|indi|sonra|onun|deyir|nümunə)(?:[^\p{L}]|$)/iu;
+function englishAt(text: string, offset: number): boolean {
+  const before = (text.slice(0, offset).split(/[\n:“”"—]|\.\s/).pop() ?? '').slice(-12);
+  if (!AZ_LETTERS.test(text) && !AZ_WORDS.test(text)) return true;
+  return /[A-Za-z]/.test(before) && !AZ_LETTERS.test(before) && !AZ_WORDS.test(before);
+}
+function swapName(text: string, pattern: RegExp, role: CharacterRole, config: typeof CHARACTERS): string {
+  if (!hasCharacterName(role, config)) return text;
+  const c = config[role];
+  return text.replace(pattern, (_all, dash: string | undefined, suffix: string | undefined, offset: number) => {
+    const name = !suffix && englishAt(text, offset) ? characterEn(role, config) : c.az;
+    return `${name}${suffix && c.hyphen ? '-' : ''}${suffix ? harmonize(suffix, name) : ''}`;
+  });
+}
+export function legacyNames<T>(value: T, config = CHARACTERS): T {
+  const swap = (text: string) => {
+    let out = swapName(text, new RegExp(`(?<!\\p{L})Leyla(-?)(${LETTERS}*)`, 'gu'), 'girl', config);
+    out = swapName(out, new RegExp(`(?<!\\p{L})Əli(-?)(${LETTERS}*)`, 'gu'), 'boy', config);
+    out = swapName(out, new RegExp(`(?<!\\p{L})Ali(?:(-)(${LETTERS}+))?(?!\\p{L})`, 'gu'), 'boy', config);
+    return out;
+  };
+  if (typeof value === 'string') return swap(value) as T;
+  if (Array.isArray(value)) return value.map(item => legacyNames(item, config)) as T;
+  if (value && typeof value === 'object') return Object.fromEntries(
+    Object.entries(value).map(([key, item]) => [swap(key), legacyNames(item, config)]),
+  ) as T;
+  return value;
+}
 
 const roles: Record<string, CharacterRole> = { m: 'mascot', g: 'girl', b: 'boy', f: 'friend' };
 

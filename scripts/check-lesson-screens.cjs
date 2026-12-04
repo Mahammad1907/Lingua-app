@@ -44,7 +44,7 @@ for (const original of packetFlow(nameLesson)) {
     if (audio) assert.ok(audioMeaning(nameLesson, audio), `lesson 2 listening/voice phrase has an authored meaning: ${card.id}`);
   }
 }
-assert.equal(audioMeaning(nameLesson, "hi. i'm ali"), "hi. i'm ali — Salam. Mən Əliyəm.");
+assert.equal(audioMeaning(nameLesson, "hi. i'm luka"), "hi. i'm luka — Salam. Mən Lukayam.");
 assert.equal(microphoneLevel(undefined), 0);
 assert.equal(microphoneLevel(-160), 0);
 assert.equal(microphoneLevel(0), 1);

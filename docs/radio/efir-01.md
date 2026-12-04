@@ -1,10 +1,10 @@
 # Radio BilTalk — 1-ci efir (Bölmə 1-in sonu)
 
-- **Qonaq:** Leyla `{G}` (telefonla)
-- **Səslər:** maskot `{M}`, Leyla `{G}` — yalnız ingiliscə
+- **Qonaq:** İlora `{G}` (telefonla)
+- **Səslər:** maskot `{M}`, İlora `{G}` — yalnız ingiliscə
 - **Uzunluq:** ~1.5 dəq (yavaş təkrarla birlikdə)
 - **Sözlər:** yalnız Bölmə 1-də öyrədilənlər: Hello, Hi, Goodbye, Bye, I'm, My name is, What's your name?, Nice to meet you, You too, How are you?, I'm fine / OK, thanks, And you?, Thank you, You're welcome, please, Excuse me, Sorry, No problem, I don't understand, Again, please, Slowly, please.
-- Adlar şərtidir: `{M}` və `{G}` son adlarla əvəz olunur. Səsləndirmə adlar seçiləndən sonra edilir.
+- `{M}` = Bili, `{G}` = İlora (ingiliscə Ilora) — adlar `characters.ts`-dən düşür.
 - **Ekran yazısı** = azərbaycanca, səslənmir.
 
 ---
@@ -28,7 +28,7 @@
 **{G}:** I'm fine, thanks. And you?
 **{M}:** I'm fine! Thank you!
 
-> **Ekran yazısı:** Leyla çox sürətli danışır.
+> **Ekran yazısı:** İlora çox sürətli danışır.
 
 **{G}:** *(çox sürətlə)* What's your name again?
 **{M}:** Sorry? Slowly, please.
@@ -56,14 +56,14 @@
 
 **[Radio musiqisi]**
 
-> **Ekran yazısı (son):** Leyla zəngi bitirəndə dedi ki, sabah studiyaya bir dostu gələcək… Görəsən, kimdir?
+> **Ekran yazısı (son):** İlora zəngi bitirəndə dedi ki, sabah studiyaya bir dostu gələcək… Görəsən, kimdir?
 
 ---
 
 ## Yoxlama
 
 - [x] Azərbaycanca səs yoxdur; azərbaycanca yalnız ekran yazılarındadır.
-- [x] İki səs: maskot və bir qonaq (Leyla).
+- [x] İki səs: maskot və bir qonaq (İlora).
 - [x] İngiliscə sətirlərdə Bölmə 1-də öyrədilməyən söz yoxdur. "Radio" və "BilTalk" sözləri səslənmir, radio adı ekranda görünür.
 - [ ] Kodda `check-taught` ilə avtomatik yoxlama: efirlər tətbiqə qoşulanda.
-- [x] Son, 2-ci efirə bağlanır: Kənan gəlir.
+- [x] Son, 2-ci efirə bağlanır: Luka gəlir.

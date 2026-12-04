@@ -71,7 +71,7 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 12. **Səhvlər dərsin sonunda** yeni vəziyyətdə, eyni bacarıqla təkrar gəlir; sonsuz dövr yoxdur. **İki dəfə səhv** (ilk cəhd + dərsin sonundakı təkrar) edilən tapşırıq növbəti dərslərin **əvvəlində** “Keçən dərsdə səhv etmişdin” başlığı ilə gəlir (28 Nov 2026): ən çoxu 2 tapşırıq, hər dəfə o biri versiyada, düz cavabla siyahıdan çıxır, ən çoxu 3 dərs; imtahanda gəlmir; dərsin balına, təkrarına, cədvəlinə qarışmır (`src/store/carryStore.ts`). Keç / texniki problem / qiymətləndirilməyən cavab “Yoxlanmadı” qalır. Qəbul edilmiş kiçik yazı fərqi səhv deyil (düzəlişi göstərilir).
 13. Nümunə əvvəlcədən yalnız Dərs 1–2-də görünür; sonra yalnız Kömək ilə.
 14. **Yer tutucular:** öyrənənin görəcəyi mətndə “…” qalmır — `[ad]`, `[soyad]`, `[ölkə]`, `[şəhər]`, `[millət]`, `[yaş]`, `[dil]`, `[nömrə]`; mümkünsə konkret nümunə. Boşluq `______`. İcazəli: `Twelve…`, `L… A… N…`. (`check-placeholders`)
-15. **Personajlar** (`src/config/characters.ts`, adlar hələ boşdur): maskot `{M}` (boş olanda “Dostun”), qız `{G}`, oğlan `{B}`, **xarici dost `{F}`** (qadın, ABŞ-dan, ingiliscə danışır; Bölmə 4-dən). Birdəfəlik xaricilər adsız “Yeni tanış”. Dördüncü adlı personaj yoxdur. Dostun adını bilirsən — ad soruşan “yeni tanış”dır. Adlar lüğət sözü deyil, vurğulanmır. Öyrənənin öz adı istənilən ad ola bilər; rol verilibsə o ad qorunur.
+15. **Personajlar** (`src/config/characters.ts`; adlar 4 Dek seçildi: Bili, İlora, Luka, Tessa — B-İ-L-T): maskot `{M}`, qız `{G}`, oğlan `{B}`, **xarici dost `{F}`** (qadın, ABŞ-dan, ingiliscə danışır; Bölmə 4-dən). Birdəfəlik xaricilər adsız “Yeni tanış”. Dördüncü adlı personaj yoxdur. Dostun adını bilirsən — ad soruşan “yeni tanış”dır. Adlar lüğət sözü deyil, vurğulanmır. Öyrənənin öz adı istənilən ad ola bilər; rol verilibsə o ad qorunur.
 16. Maskot adı **Bili** (4 Dek 2026, istifadəçi) — yalnız `src/config/characters.ts`-də (`mascot.az`), oradan `MASCOT_NAME`-ə və bütün dərslərə düşür (`{M}` və köhnə “BirFox”). Şəkilçi bitişik: Bilinin, Biliyə, Bilini, Bilidən, Biliyəm (`check-mascot-name`, `check-design-lesson`). Ticari marka yoxlaması mağazadan əvvəl: WIPO, Azərbaycan Əqli Mülkiyyət Agentliyi. Tətbiq adı “BilTalk” da müvəqqətidir — mərkəzdən dəyişdirilə bilən olmalıdır.
 17. **“Azeri” sözü qadağandır** — yalnız “Azerbaijani”.
 18. Başlıq, tərcümə və ingilis cümləsi eyni zamandadır; “edə bilirəm” cümlələri həqiqətən edilən işi deyir.
@@ -96,7 +96,7 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 3. **Səs tanıma:** telefonun öz tanıması (`expo-speech-recognition`) əsasdır. Expo Go-da işləmir → səsli cavablar “Yoxlanmadı” — normaldır. Sınaq Android development build ilə. Azure qurulmayıb, hələlik lazım deyil; pullu bulud variantı sonra.
 4. Mikrofon: basılı saxla və danış (bir toxunuşla da işləyir), buraxanda bir dəfə göndərilir; texniki problem/səssizlik cəza deyil.
 5. Hazır cümləni oxumaq müstəqil cavab sübutu deyil; mətni göstərmək (“Səsi başa düşmürəm”) həmin tapşırığın dinləmə sübutunu silir, ürək almır.
-6. **Səslər yalnız `src/config/voices.ts`-dən** (4 Dek 2026, istifadəçi): hər rolun (maskot, Leyla, Kənan, Emily, adsız səs, birdəfəlik qadın/kişi) səsi yalnız orada yazılır; dərslər də, Radio efirləri də oradan götürür, dəyişiklik yalnız orada. Model **Qwen3-TTS** (açıq mənbə, Colab-da); hər rolun “səs pasportu” — istifadəçinin seçdiyi nümunə `assets/voices/<rol>.wav`, bütün sətirlər ondan Voice Clone ilə. Maskot: cinsi bilinməyən, gənc böyük, isti, çox aydın, uşaq səsi deyil. Format, kəsim, səs səviyyəsi: `docs/SESLENDIRME.md`. Son səsləndirmə adlar seçiləndən sonra.
+6. **Səslər yalnız `src/config/voices.ts`-dən** (4 Dek 2026, istifadəçi): hər rolun (maskot Bili, İlora, Luka, Tessa, adsız səs, birdəfəlik qadın/kişi) səsi yalnız orada yazılır; dərslər də, Radio efirləri də oradan götürür, dəyişiklik yalnız orada. Model **Qwen3-TTS** (açıq mənbə, Colab-da); hər rolun “səs pasportu” — istifadəçinin seçdiyi nümunə `assets/voices/<rol>.wav`, bütün sətirlər ondan Voice Clone ilə. Maskot: cinsi bilinməyən, gənc böyük, isti, çox aydın, uşaq səsi deyil. Format, kəsim, səs səviyyəsi: `docs/SESLENDIRME.md`. Son səsləndirmə adlar seçiləndən sonra.
 
 ## 4. Ekran dizaynı
 
@@ -149,7 +149,7 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 | Müəllim izahları / qaydalar | `src/data/explainCards.ts` / `src/data/rules.ts` |
 | Ana səhifə | `src/components/home/IslandHome.tsx`, `ApprovedHome.tsx`, `src/utils/homeCourse.ts` |
 | İmtahan / təkrar | `src/utils/examResults.ts` / `spacedReview.ts`, `src/store/reviewStore.ts`, `src/data/reviewSession.ts` |
-| Personaj adları / maskot adı | `src/config/characters.ts` / `src/utils/mascot.ts` |
+| Personaj adları / maskot adı | `src/config/characters.ts` (Bili, İlora, Luka, Tessa) / `src/utils/mascot.ts` |
 | Şəkil yerləri | `src/config/sceneImages.ts` |
 | Test girişi (bütün bölmələr açıq) | `src/config/testAccess.ts` → `[1, 2, 3, 4]` (buraxılışdan əvvəl `[]`) |
 
@@ -242,6 +242,7 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 | 4 Dek | **Səslər bir yerdə:** `src/config/voices.ts` (rol → Azure səsi, ton, sürət, 3 namizəd); hələ heç bir kod istifadə etmir, səslər seçilməyib (§3.6). Səsləndirmə yolu: Azure ilə bir dəfə fayl yaratmaq (abunə yoxdur), dərslər də efirlər də. |
 | 4 Dek (axşam) | **Səslər seçildi:** Azure/Google/Kokoro əvəzinə Qwen3-TTS (açıq mənbə). İstifadəçi maskot, Leyla, Kənan, Emily səslərini qulaqla seçdi → `assets/voices/`; `voices.ts` nümunə + mətn + description. Kəsik səsin səbəbi `non_streaming_mode` idi. Fayl qaydaları (m4a, -16 LUFS, kəsim, 0.3 s fasilə, manifest): `docs/SESLENDIRME.md`. |
 | 4 Dek (axşam) | **Maskotun adı: Bili** (istifadəçi). `characters.ts` → `mascot.az = 'Bili'`, şəkilçi bitişik (`hyphen: false`); `mascotText` saitlə bitən ada “y” bitişdirir (Biliyəm). Ad ingiliscə “Billy” kimi eşidilir — istifadəçi bilir, qəbul etdi. Leyla, Kənan, Emily hələ şərtidir. |
+| 4 Dek (axşam) | **Personaj adları: B-İ-L-T** (istifadəçi) — Bili, **İlora** (qız; ingiliscə Ilora), **Luka** (oğlan), **Tessa** (ABŞ-dan dost); baş hərflər BilTalk. Dərslərdə heç biri başqa yerdə işlənmir. Köhnə Bölmə 1 paketlərində və imtahanlarda yazılmış Leyla / Əli / Ali avtomatik dəyişir, şəkilçi yeni ada uyğunlaşır (Əlinin → Lukanın) — `legacyNames`, `characters.ts`; dərsdə İngiliscə cümlədə Ilora, azərbaycanca İlora. Səs tanıma üçün `heard` (Elora, Luca, Tesa …). Bölmə 4-dəki ana “Leyla” başqa personajdır, dəyişmir. |
 | 4 Dek | **Radio BilTalk planı** (istifadəçi): hər bölmənin sonunda bir efir, cəmi 62 (A1 10, A2 14, B1 18, B2 20); hekayə bölmə mövzularına bağlı deyil, ardıcıldır — 4 mövsüm: dam altındakı radio → radio furqonu → festival → dünyaya canlı (`docs/RADIO_HEKAYE.md`). Hər efir başa düşüləndir (yalnız öyrədilmiş sözlər); **səs yalnız ingiliscə** — azərbaycanca səs qətiyyən yoxdur, hekayə ekranda qısa azərbaycanca yazı ilə gedir; uzunluq A1 1.5–3 dəq, A2 3–4, B1/B2 4–5; maskot + ən çox 1 qonaq (iki səs), adlar şərtidir (yer tutucular). “Vau” klipi yoxdur. 2 Dek-dəki “1 dəqiqəlik efir” əvəzlənir. Maket: YENİ sıra (isti studiya, koddakı `Header`/`AudioPanel`/`Avatar`/`Icon`). Səhnə şəkilləri: 4 fon, personajsız (`docs/RADIO_SEKIL_PROMPTLARI.md`). Fon 2D + personaj 3D üslubu dəyişmir. |
 | 4 Dek | **Söhbət lövhəsi pillə-pillə kiçilir** (istifadəçi: balonlar böyüsün): tam (46) → orta (boş yer 40, balon 43, avatar 32) → yüngül (34/40) → sıx; ilk sığan pillədə dayanır, orta və yüngül pillədə ekranın qalanı tam ölçüdə qalır (`TalkFit` 0–3, `TightFit` əvəzinə). Veb yoxlaması: siyahıdakı ekranlar yenə sığır; B1 D7 orta pillədə açılır. Telefonda yoxlanmayıb. |
 | 3 Dek (gec) | **Söhbət lövhələrində iki pilləli yığcam rejim** (istifadəçi: qısa söhbət çox xırda görünürdü, ekran boş qalırdı): Söhbəti sırala / tamamla əvvəl yüngül kiçilir (boş yer 34, balon 40, avatar 30, təlimat və ▶ qalır), yalnız sığmayanda köhnə sıx ölçülər (`TightFit`). B1 D7: “Hellohowareyou! (çox sürətlə)” — mötərizədəki azərbaycanca qeyd səslənmir (`speak`). Veb yoxlaması: siyahıdakı ekranların hamısı yenə sığır. Telefonda yoxlanmayıb. |
@@ -278,7 +279,7 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 
 | Köhnə | Yerinə |
 |---|---|
-| İnsan personajları Əli / Leyla (26 Okt) | Adlar boşdur, `{G}` `{B}` (12 Noy); görünüş 3D üslubdan |
+| İnsan personajları Əli / Leyla (26 Okt) | Adlar `{G}` `{B}` (12 Noy) → İlora, Luka (4 Dek); görünüş 3D üslubdan |
 | Retro 2D personaj üslubu (3 Noy) | 3D oyuncaq dünyası (11 Noy) |
 | Səs `en-GB` (11 Noy) | `en-US` (13 Noy) |
 | Öyrətmə kartında “Davam et” yaşıl (12 Noy), izahda yaşıl “Başa düşdüm” (20 Noy) | Narıncı (24 Noy, G6); yaşıl yalnız düz cavabdan sonra |
