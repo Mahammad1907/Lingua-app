@@ -97,6 +97,7 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 4. Mikrofon: basılı saxla və danış (bir toxunuşla da işləyir), buraxanda bir dəfə göndərilir; texniki problem/səssizlik cəza deyil.
 5. Hazır cümləni oxumaq müstəqil cavab sübutu deyil; mətni göstərmək (“Səsi başa düşmürəm”) həmin tapşırığın dinləmə sübutunu silir, ürək almır.
 6. **Səslər yalnız `src/config/voices.ts`-dən** (4 Dek 2026, istifadəçi): hər rolun (maskot Bili, İlora, Luka, Tessa, adsız səs, birdəfəlik qadın/kişi) səsi yalnız orada yazılır; dərslər də, Radio efirləri də oradan götürür, dəyişiklik yalnız orada. Model **Qwen3-TTS** (açıq mənbə, Colab-da); hər rolun “səs pasportu” — istifadəçinin seçdiyi nümunə `assets/voices/<rol>.wav`, bütün sətirlər ondan Voice Clone ilə. Maskot: cinsi bilinməyən, gənc böyük, isti, çox aydın, uşaq səsi deyil. Format, kəsim, səs səviyyəsi: `docs/SESLENDIRME.md`. Son səsləndirmə adlar seçiləndən sonra.
+7. **Səs faylları və tətbiqin ölçüsü** (5 Dek 2026, istifadəçi: “mütləq yadda qalsın”): tətbiqin içində yalnız ilk bölmələrin səsləri qalır (indi Bölmə 1–4, ~29 MB). **Bölmə 5-dən başlayaraq** bölmənin səsləri bölmə açılanda internetdən yüklənir və telefonda saxlanır; Radio BilTalk efirləri də belə. Səbəb: 62 bölmənin səsi ~450–600 MB + radio ~100 MB — hamısı tətbiqin içində olsa, tətbiq 600 MB-dan böyük olar. Bu yükləmə Bölmə 5-in səsləri hazırlanmazdan əvvəl qurulmalıdır (yer: bulud saxlancı, internet yoxdursa TTS).
 
 ## 4. Ekran dizaynı
 
@@ -250,6 +251,7 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 | 3 Dek (gec) | **İmtahanın giriş ekranı silindi** (istifadəçi; Ekran yoxlaması 21 sığmayan, 4-ü imtahan girişi idi, 70–86 pt): imtahan birbaşa 1-ci tapşırıqla başlayır. Kartın məlumatı (`intro`, hədəflər) data-da qalır — Analiz (`progressInsights`) hədəfləri oradan götürür. “Kömək yoxdur…” cümləsi artıq görünmür. Telefonda yoxlanmayıb. |
 | 3 Dek | **Yeni fayl `docs/YOXLAMA_VE_ISLER.md` (istifadəçi):** telefonda yoxlanmalılar, açıq işlər, qərar gözləyənlər, nəzərdə tutulanlar, bitənlər. Hər söhbətin əvvəlində oxunur, sonunda yenilənir (AGENTS.md qayda 15). |
 | 3 Dek | İstifadəçi: “Hərfi oxunuşuna qoş”da hərf səslənmir (▶ silindi — cavabı deyirdi); oxunuş variantına toxunanda uyğun hərfin adı səslənir; artıq variant səssizdir. `MatchBoard`, sətirlərin hamısı tək böyük hərfdirsə. Telefonda yoxlanmayıb. |
+| 5 Dek | Səs faylları: tətbiqin içində yalnız Bölmə 1–4; Bölmə 5-dən səslər bölmə açılanda yüklənir (§3.7, ölçü ~600 MB+ olmasın). |
 | 4 Dek | İstifadəçi: tapşırıq şəkli yer olanda kart enində (280×156 nisbəti saxlanır) və boşluq şəklin üstü/altı arasında bölünür; sığmırsa 280×156 (2 Dek “sabit çərçivə” qərarını dəyişir). Forma üzlüyü, öyrənmə kartı və “Səhnədə tap” dəyişmədi. Telefonda yoxlanmayıb. |
 | 2 Dek | **Şəkil hər ekranda eyni** (istifadəçi): `PictureBand` — sabit çərçivə 280×156 pt (`PIC_W`×`PIC_H`), ortada, küncləri 22 (kartlar kimi), şəkil çərçivəni doldurur (1200×805 şəkillərdə yuxarı/aşağıdan nazik kənar kəsilir), bulanıq fon və solan kənar yoxdur; heç vaxt kiçilmir (tapşırıq şəkli, Yeni söz/Öyrən kartı). Formada şəkil formanın başıdır, başlıq şəklin üstündə. **Kömək** hər ekranda növ çipinin yanında (söhbət/danışıq/boşluq ekranlarında öz yerində qalır). Səhnədə tap və xəritə əvvəlki kimi kiçilə bilir. Maket: dizayn kanvası “Şəkil ölçüsü”. Telefonda yoxlanmayıb. |
 | 2 Dek | Ekran yoxlamasının 2-ci nəticəsi (1055 ekran: 58 sığmır, 31-də şəkil kiçik), Mərhələ A: sığma sırası şəkil → 0.6 → yığcam → 0.4 → sürüşmə (forma və seçimlərdə şəkil böyük qalsın); yığcam rejimdə (şrift eyni) Söhbəti sırala (boş yer 32, avatar kiçik), söz daşları (`TileTray`, `PickedChips`), `ProfileCard`, Yeni söz/Öyrən (dialoq sətirləri, ▶, qeyd zolağı, söz-söz), `ChatTimeline`; daşlar ekranı: “Başlanğıc” kəsilmir, gələcək daşlar şəffaf deyil (dalğalar sözün üstündən görünmür). Uzun izahlar (Mərhələ B) qalır. Telefonda yoxlanmayıb. |
@@ -316,6 +318,7 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 5. `expo-asset` paketi (`npx expo install expo-asset`) — icazə; sonra yeni Android APK.
 
 **Sonraya saxlanılıb (sıra ilə)**
+0. ⚠ Bölmə 5-dən səslərin internetdən yüklənməsi — §3.7 (Bölmə 5-in səsindən əvvəl).
 6. Bölmə 5+ yazılması.
 7. Şəkillər (hamısı birdən, `SEKIL_SIYAHISI.md`) və səsləndirmə (hər personaj üçün TTS səsi, fayllar buludda).
 8a. **“Daha çox soruş”** (25 Nov qərarı): “Mənə başa sal” hazır, yoxlanmış izah olaraq qalır; altında AI ilə əlavə sual düyməsi — indi yalnız “tezliklə” yer tutucusu (`LessonSheets.tsx`), AI serveri qurulanda işə düşür (AI müəllim və AI zəng ilə eyni server; izahın və dərsin sözlərinə əsaslanır).

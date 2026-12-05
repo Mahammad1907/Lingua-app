@@ -88,6 +88,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 4. Nəzərdə tutulanlar (icazə / hesab lazımdır)
 
+- [ ] ⚠ **Mütləq (5 Dek, istifadəçi):** Bölmə 5-dən səslər tətbiqin içinə qoyulmur — bölmə açılanda internetdən yüklənir və telefonda qalır (radio da). Bölmə 5 səsləndirilməzdən əvvəl qurulmalı (`docs/BIRTALK.md` §3.7).
+
 - [ ] **Növbəti addım (4 Dek axşam):** səsləndirmə — səslərin hamısı seçilib, manifest (`audio/audio_manifest.json`) və Colab faylı (`colab/ses_yarat.ipynb`) hazırdır; 1847 səs hazırdır, yoxlanıb, emal olunub (`assets/audio/`) və dərs ekranına qoşulub (`expo-audio`, 5 Dek; telefonda sınanmalı). Qalan: başqa ekranlar (əlifba, qaydalar, lüğət) və söz-söz oxunuş hələ TTS (`docs/SESLENDIRME.md`). Bulud mühitində Hugging Face ünvanları açılıb (model yükləmək üçün).
 
 - [ ] Sertifikat və paylaşma.
