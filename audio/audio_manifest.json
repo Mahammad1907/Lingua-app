@@ -1944,7 +1944,7 @@
    "id": "girl_5d18a903b2",
    "role": "girl",
    "text": "D",
-   "say": "D",
+   "say": "Dee.",
    "sources": [
     "a1_en_b2_d3b/u2d3b_c12/review"
    ]
@@ -2909,7 +2909,7 @@
    "id": "girl_8ac4d55697",
    "role": "girl",
    "text": "T",
-   "say": "T",
+   "say": "Tee.",
    "sources": [
     "a1_en_b2_d3a/u2d3a_c13"
    ]
@@ -3208,7 +3208,7 @@
    "id": "narrator_f50d926918",
    "role": "narrator",
    "text": "a",
-   "say": "a",
+   "say": "uh.",
    "sources": [
     "a1_en_b4_d5/u4d5_c14",
     "a1_en_b4_d5/u4d5_c14/review",
@@ -3326,7 +3326,7 @@
    "id": "narrator_6f025c31f4",
    "role": "narrator",
    "text": "am",
-   "say": "am",
+   "say": "Am.",
    "sources": [
     "a1_en_b1_v2_d2/d2_c04",
     "a1_en_b1_v2_d2/d2_c04/review",
@@ -3834,7 +3834,7 @@
    "id": "narrator_a6272fc8ad",
    "role": "narrator",
    "text": "D",
-   "say": "D",
+   "say": "Dee.",
    "sources": [
     "a1_en_b2_d3a/u2d3a_c15",
     "a1_en_b2_d3b/u2d3b_c03"
@@ -4245,7 +4245,7 @@
    "id": "narrator_94c792e083",
    "role": "narrator",
    "text": "E",
-   "say": "E",
+   "say": "Ee.",
    "sources": [
     "a1_en_b2_d3a/u2d3a_c09t",
     "a1_en_b2_d3a/u2d3a_c15",
@@ -4256,7 +4256,7 @@
    "id": "narrator_c1926291c7",
    "role": "narrator",
    "text": "E, five.",
-   "say": "E, five.",
+   "say": "Ee, five.",
    "sources": [
     "a1_en_b2_d3a/u2d3a_c16"
    ]
@@ -4265,7 +4265,7 @@
    "id": "narrator_7c90ee0bd8",
    "role": "narrator",
    "text": "E, I",
-   "say": "E, I",
+   "say": "Ee, eye.",
    "sources": [
     "a1_en_b2_d3a/u2d3a_c09",
     "a1_en_b2_d3a/vocabulary"
@@ -4275,7 +4275,7 @@
    "id": "narrator_7505cb5e22",
    "role": "narrator",
    "text": "E, I.",
-   "say": "E, I.",
+   "say": "Ee, eye.",
    "sources": [
     "a1_en_b2_d3a/u2d3a_c09",
     "a1_en_b2_d3a/u2d3a_c12",
@@ -8983,7 +8983,7 @@
    "id": "narrator_21b26f5fd0",
    "role": "narrator",
    "text": "It's A-double B-A-S-O-V-A at mail dot com.",
-   "say": "It's A, double B, A, S, O, V, A at mail dot com.",
+   "say": "It's A. Double B. A, S, O, V, A, at mail dot com.",
    "sources": [
     "a1_en_b2_d6_2/u2d6_c09"
    ]
@@ -9669,7 +9669,7 @@
    "id": "narrator_f0b18e91e0",
    "role": "narrator",
    "text": "M",
-   "say": "M",
+   "say": "Em.",
    "sources": [
     "a1_en_b2_d3a/u2d3a_c03t",
     "a1_en_b2_d3a/u2d3a_c04/review"
@@ -9844,7 +9844,7 @@
    "id": "narrator_eaa28f623c",
    "role": "narrator",
    "text": "Ms.",
-   "say": "Ms.",
+   "say": "Miz.",
    "sources": [
     "a1_en_b2_d5_2/u2d5_c08t",
     "a1_en_b2_d5_2/u2d5_c09",
@@ -10156,7 +10156,7 @@
    "id": "narrator_46a512a6b9",
    "role": "narrator",
    "text": "N",
-   "say": "N",
+   "say": "En.",
    "sources": [
     "a1_en_b2_d3a/u2d3a_c04",
     "a1_en_b2_d3a/u2d3a_c04/review"
@@ -10854,7 +10854,7 @@
    "id": "narrator_88fbc040f3",
    "role": "narrator",
    "text": "S!",
-   "say": "S.",
+   "say": "Ess.",
    "sources": [
     "a1_en_b2_d3a/u2d3a_c13",
     "a1_en_b2_d3a/u2d3a_c13/review",
@@ -11732,7 +11732,7 @@
    "id": "narrator_63655002fc",
    "role": "narrator",
    "text": "ten",
-   "say": "ten",
+   "say": "Ten.",
    "sources": [
     "a1_en_b2_d1b/u2d1b_c06",
     "a1_en_b2_d1b/u2d1b_c08/review",
@@ -14384,7 +14384,7 @@
    "id": "strangerF_34c9be7611",
    "role": "strangerF",
    "text": "E, five.",
-   "say": "E, five.",
+   "say": "Ee, five.",
    "sources": [
     "a1_en_b2_d3a/u2d3a_c16"
    ]
@@ -16115,7 +16115,7 @@
    "id": "strangerF_2a83f5d010",
    "role": "strangerF",
    "text": "It's A-double B-A-S-O-V-A at mail dot com.",
-   "say": "It's A, double B, A, S, O, V, A at mail dot com.",
+   "say": "It's A. Double B. A, S, O, V, A, at mail dot com.",
    "sources": [
     "a1_en_b2_d6_2/u2d6_c09"
    ]

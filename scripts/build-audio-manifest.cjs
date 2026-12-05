@@ -39,6 +39,13 @@ const toSay = t => shown(t).replace(/\s*\((?=[^)]*[əğıöüçşƏĞİÖÜÇŞ]
   .replace(/[^\x00-\x7F’]+/gu, m => (/[·→–]/.test(m) ? '. ' : ' ')).replace(/\s+/g, ' ').replace(/\s+([.,?])/g, '$1')
   .replace(/,([.?])/g, '$1').replace(/([.?])\s*\./g, '$1').replace(/,$/, '.').trim();
 const english = t => /[A-Za-z]/.test(t) && !AZ.test(t);
+/** 5 Dec 2026 (Whisper check, 5 tries each): the model cannot say these alone — it gives silence, “hmm” or babble.
+ *  They go to the model written as they sound (key: the model text before this step); the screen still shows the text. */
+const SPOKEN = {
+  E: 'Ee.', 'S.': 'Ess.', T: 'Tee.', N: 'En.', M: 'Em.', D: 'Dee.', 'E, I': 'Ee, eye.', 'E, I.': 'Ee, eye.',
+  'E, five.': 'Ee, five.', ten: 'Ten.', a: 'uh.', am: 'Am.', 'Ms.': 'Miz.',
+  "It's A, double B, A, S, O, V, A at mail dot com.": "It's A. Double B. A, S, O, V, A, at mail dot com.",
+};
 
 // Who → role. The mascot never speaks inside a task (28 Nov 2026): its lines there are the friend {F}.
 const ROLE_OF = { M: 'mascot', G: 'girl', B: 'boy', F: 'friend' };
@@ -51,7 +58,8 @@ const entries = new Map();
 function add(role, text, source) {
   const t = shown(text);
   if (!t || !english(t)) return;
-  const say = sayNumbers(toSay(t)).replace(/\s+/g, ' ').trim();
+  const base = sayNumbers(toSay(t)).replace(/\s+/g, ' ').trim();
+  const say = SPOKEN[base] ?? base;
   if (!say || !/[A-Za-z]/.test(say)) return;
   const key = `${role}\n${t}`;
   let e = entries.get(key);
