@@ -34,7 +34,10 @@ const shown = t => (t || '').replace(/…/g, '').replace(/\s+/g, ' ').trim();
 const toSay = t => shown(t).replace(/\s*\((?=[^)]*[əğıöüçşƏĞİÖÜÇŞ])[^)]*\)/g, '').replace(/\[[^\]]*\]/g, ' ')
   .replace(/[“”"]/g, '')
   .replace(/([a-z])([A-Z]{2,})\b/g, (_a, x, y) => x + y.toLowerCase()) // stress mark: underSTAND
-  .replace(/(\S)-(?=\S)/g, '$1, ').replace(/!/g, '.').replace(/([.?,])\s+—\s+/g, '$1 ').replace(/\s+—\s+/g, ', ').replace(/\s+/g, ' ').replace(/\s+([.,?])/g, '$1').trim();
+  .replace(/(\S)-(?=\S)/g, '$1, ').replace(/!/g, '.').replace(/([.?,])\s+—\s+/g, '$1 ').replace(/\s+—\s+/g, ', ').replace(/\s+/g, ' ').replace(/\s+([.,?])/g, '$1')
+  // 5 Dec 2026 (Whisper check): no emoji, list marks (· → –) become pauses, a name slot leaves no “Hi,.”, no comma at the end.
+  .replace(/[^\x00-\x7F’]+/gu, m => (/[·→–]/.test(m) ? '. ' : ' ')).replace(/\s+/g, ' ').replace(/\s+([.,?])/g, '$1')
+  .replace(/,([.?])/g, '$1').replace(/([.?])\s*\./g, '$1').replace(/,$/, '.').trim();
 const english = t => /[A-Za-z]/.test(t) && !AZ.test(t);
 
 // Who → role. The mascot never speaks inside a task (28 Nov 2026): its lines there are the friend {F}.

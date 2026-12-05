@@ -85,7 +85,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 4. Nəzərdə tutulanlar (icazə / hesab lazımdır)
 
-- [ ] **Növbəti addım (4 Dek axşam):** səsləndirmə — səslərin hamısı seçilib, manifest (`audio/audio_manifest.json`) və Colab faylı (`colab/ses_yarat.ipynb`) hazırdır; istifadəçi əvvəl sınağı dinləyir, sonra hamısını yaradır → → emal → `expo-audio` (`docs/SESLENDIRME.md`). Bulud mühitində Hugging Face ünvanları açılıb (model yükləmək üçün).
+- [ ] **Növbəti addım (4 Dek axşam):** səsləndirmə — səslərin hamısı seçilib, manifest (`audio/audio_manifest.json`) və Colab faylı (`colab/ses_yarat.ipynb`) hazırdır; 1847 səs yaradıldı və Whisper ilə yoxlandı (5 Dek); 63 pis sətir `colab/ses_tekrar.ipynb` ilə yenidən → → emal → `expo-audio` (`docs/SESLENDIRME.md`). Bulud mühitində Hugging Face ünvanları açılıb (model yükləmək üçün).
 
 - [ ] Sertifikat və paylaşma.
 - [ ] `expo-asset` + yeni APK.

@@ -422,7 +422,7 @@
    "id": "boy_ebe5499a8a",
    "role": "boy",
    "text": "Hi! 👋",
-   "say": "Hi. 👋",
+   "say": "Hi.",
    "sources": [
     "a1_en_b2_d2_2/u2d2_c13"
    ]
@@ -2209,7 +2209,7 @@
    "id": "girl_cd4164c009",
    "role": "girl",
    "text": "Hi! 👋",
-   "say": "Hi. 👋",
+   "say": "Hi.",
    "sources": [
     "a1_en_b2_d2_2/u2d2_c13/review"
    ]
@@ -3239,7 +3239,7 @@
    "id": "narrator_ddc878574f",
    "role": "narrator",
    "text": "a brother · a sister",
-   "say": "a brother · a sister",
+   "say": "a brother. a sister",
    "sources": [
     "a1_en_b4_d5/vocabulary"
    ]
@@ -3727,7 +3727,7 @@
    "id": "narrator_5d0d93ea02",
    "role": "narrator",
    "text": "Bye, [ad]!",
-   "say": "Bye,.",
+   "say": "Bye.",
    "sources": [
     "a1_en_b1_v2_d2/d2_p2"
    ]
@@ -4840,7 +4840,7 @@
    "id": "narrator_6b833ca5c8",
    "role": "narrator",
    "text": "fine,",
-   "say": "fine,",
+   "say": "fine.",
    "sources": [
     "a1_en_b1_v2_d5/d5_c09",
     "a1_en_b1_v2_d5/d5_c09/review"
@@ -5246,7 +5246,7 @@
    "id": "narrator_6ec5453254",
    "role": "narrator",
    "text": "Goodbye, [ad]!",
-   "say": "Goodbye,.",
+   "say": "Goodbye.",
    "sources": [
     "a1_en_b1_v2_d2/d2_p2/review"
    ]
@@ -5286,7 +5286,7 @@
    "id": "narrator_f556f2ec47",
    "role": "narrator",
    "text": "Goodbye!. Bye!",
-   "say": "Goodbye.. Bye.",
+   "say": "Goodbye. Bye.",
    "sources": [
     "a1_en_b1_v2_d1/d1_c06"
    ]
@@ -5907,7 +5907,7 @@
    "id": "narrator_5cfd85de49",
    "role": "narrator",
    "text": "Hello, [ad]!",
-   "say": "Hello,.",
+   "say": "Hello.",
    "sources": [
     "a1_en_b1_v2_d2/d2_p2/review"
    ]
@@ -6166,7 +6166,7 @@
    "id": "narrator_a94e7f96e7",
    "role": "narrator",
    "text": "Hello! What's your name? → My name is [ad] → Nice to meet you. → You too.",
-   "say": "Hello. What's your name? → My name is → Nice to meet you. → You too.",
+   "say": "Hello. What's your name? My name is. Nice to meet you. You too.",
    "sources": [
     "a1_en_b1_v2_d8/d8_c08/review"
    ]
@@ -6197,7 +6197,7 @@
    "id": "narrator_d3ff3a5f0d",
    "role": "narrator",
    "text": "Hello!. Hi!",
-   "say": "Hello.. Hi.",
+   "say": "Hello. Hi.",
    "sources": [
     "a1_en_b1_v2_d1/d1_c02"
    ]
@@ -6306,7 +6306,7 @@
    "id": "narrator_1cd776df89",
    "role": "narrator",
    "text": "Hi, [ad]!",
-   "say": "Hi,.",
+   "say": "Hi.",
    "sources": [
     "a1_en_b1_v2_d2/d2_p2"
    ]
@@ -6380,7 +6380,7 @@
    "id": "narrator_7707db3a2f",
    "role": "narrator",
    "text": "Hi! How are you? → I'm fine, thanks. And you? → I'm OK. What's your name? → I'm [ad]. Nice to meet you!",
-   "say": "Hi. How are you? → I'm fine, thanks. And you? → I'm OK. What's your name? → I'm. Nice to meet you.",
+   "say": "Hi. How are you? I'm fine, thanks. And you? I'm OK. What's your name? I'm. Nice to meet you.",
    "sources": [
     "a1_en_b1_v2_d8/d8_c08"
    ]
@@ -6573,7 +6573,7 @@
    "id": "narrator_e612e0b150",
    "role": "narrator",
    "text": "Hi! What's your name? → Sorry? Say that again, please. → What's your name? → My name is [ad]",
-   "say": "Hi. What's your name? → Sorry? Say that again, please. → What's your name? → My name is",
+   "say": "Hi. What's your name? Sorry? Say that again, please. What's your name? My name is",
    "sources": [
     "a1_en_b1_v2_d7/d7_c09/review"
    ]
@@ -9568,7 +9568,7 @@
    "id": "narrator_79591c7064",
    "role": "narrator",
    "text": "Lankaran,",
-   "say": "Lankaran,",
+   "say": "Lankaran.",
    "sources": [
     "a1_en_b3_d6_2/u3d6_c09/review"
    ]
@@ -9746,7 +9746,7 @@
    "id": "narrator_ac0da839bd",
    "role": "narrator",
    "text": "me,",
-   "say": "me,",
+   "say": "me.",
    "sources": [
     "a1_en_b1_v2_d6/d6_c09",
     "a1_en_b1_v2_d6/d6_c09/review"
@@ -10985,7 +10985,7 @@
    "id": "narrator_8acc2b3f88",
    "role": "narrator",
    "text": "Shaki,",
-   "say": "Shaki,",
+   "say": "Shaki.",
    "sources": [
     "a1_en_b3_d6_2/u3d6_c09"
    ]
@@ -11865,7 +11865,7 @@
    "id": "narrator_fa5448f42a",
    "role": "narrator",
    "text": "Thank you!. Thanks!",
-   "say": "Thank you.. Thanks.",
+   "say": "Thank you. Thanks.",
    "sources": [
     "a1_en_b1_v2_d5/d5_c03"
    ]
@@ -12060,7 +12060,7 @@
    "id": "narrator_b8e23b9597",
    "role": "narrator",
    "text": "thirteen – nineteen",
-   "say": "thirteen – nineteen",
+   "say": "thirteen. nineteen",
    "sources": [
     "a1_en_b2_d7a/vocabulary"
    ]
@@ -12127,7 +12127,7 @@
    "id": "narrator_3c57e83fac",
    "role": "narrator",
    "text": "thirty · forty · fifty · sixty",
-   "say": "thirty · forty · fifty · sixty",
+   "say": "thirty. forty. fifty. sixty",
    "sources": [
     "a1_en_b2_d7a_2/vocabulary"
    ]
@@ -13437,7 +13437,7 @@
    "id": "narrator_5e09b97723",
    "role": "narrator",
    "text": "Where's he from? · Where's she from?",
-   "say": "Where's he from? · Where's she from?",
+   "say": "Where's he from? Where's she from?",
    "sources": [
     "a1_en_b3_d5b/vocabulary"
    ]
@@ -13446,7 +13446,7 @@
    "id": "narrator_fba481184c",
    "role": "narrator",
    "text": "Where's he from?. Where's she from?",
-   "say": "Where's he from?. Where's she from?",
+   "say": "Where's he from? Where's she from?",
    "sources": [
     "a1_en_b3_d5b/u3d5b_c02"
    ]
@@ -13570,7 +13570,7 @@
    "id": "narrator_d01de8e74e",
    "role": "narrator",
    "text": "Who's he? · Who's she?",
-   "say": "Who's he? · Who's she?",
+   "say": "Who's he? Who's she?",
    "sources": [
     "a1_en_b4_d4_2/vocabulary"
    ]
@@ -13588,7 +13588,7 @@
    "id": "narrator_aae328fccb",
    "role": "narrator",
    "text": "Who's he?. Who's she?",
-   "say": "Who's he?. Who's she?",
+   "say": "Who's he? Who's she?",
    "sources": [
     "a1_en_b4_d4_2/u4d4_c10"
    ]
