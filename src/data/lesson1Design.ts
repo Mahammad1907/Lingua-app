@@ -43,13 +43,13 @@ export const lesson1Design: DesignLesson = {
       example: 'Hello{en,G}!', exampleAz: 'Salam{,G}!',
     },
     {
-      type: 'choice', id: 'd1_c03', why: 'Hi salamdır — {m} salam verir.', speaker: 'mascot', number: 3, title: 'Dinlə və anla', prompt: 'Səsi dinlə. {M} nə edir?',
+      type: 'choice', id: 'd1_c03', why: 'Hi salamdır — {g} salam verir.', speaker: 'G', number: 3, title: 'Dinlə və anla', prompt: 'Səsi dinlə. {G} nə edir?',
       audio: 'Hi!', options: ['Salam verir.', 'Sağollaşır.', 'Təşəkkür edir.'], answer: 'Salam verir.',
       hint: 'Bu söz görüş başlayanda deyilir, yoxsa bitəndə?', hintAssists: true,
-      variants: [{ match: { option: 'Təşəkkür edir.' }, short: 'Hi təşəkkür deyil, salamdır. Bu səsdə {m} salam verir.', explain: {
+      variants: [{ match: { option: 'Təşəkkür edir.' }, short: 'Hi təşəkkür deyil, salamdır. Bu səsdə {g} salam verir.', explain: {
         answers: 'Salam verir.', reason: 'Səsdə “Hi!” deyilir — bu, təşəkkür yox, salamdır.',
         rule: 'Hello və Hi salam vermək üçün işlənir.', example: 'Bir tanışın səninlə qarşılaşır və “Hello!” deyir. O, salam verir.' } },
-      { match: { other: true }, short: 'Hi salamlaşmaq üçündür. Bu səsdə {m} salam verir.', explain: {
+      { match: { other: true }, short: 'Hi salamlaşmaq üçündür. Bu səsdə {g} salam verir.', explain: {
         answers: 'Salam verir.', reason: 'Səsdə “Hi!” deyilir — bu, sağollaşma yox, salamdır.',
         rule: 'Hello və Hi salam vermək üçün işlənir.', example: 'Bir tanışın səninlə qarşılaşır və “Hello!” deyir. O, salam verir.' } }],
       review: { why: 'Hello salamdır — danışan salam verir.',
@@ -88,24 +88,24 @@ export const lesson1Design: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'd1_c05', why: 'Salama salamla cavab verdin.', hint: 'Salama salamla cavab ver.', speaker: 'mascot', number: 5, title: 'Salama səslə cavab ver', prompt: '{M} sənə salam verir. Səslə cavab ver.',
+      type: 'voice', id: 'd1_c05', why: 'Salama salamla cavab verdin.', hint: 'Salama salamla cavab ver.', speaker: 'G', number: 5, title: 'Salama səslə cavab ver', prompt: '{G} sənə salam verir. Səslə cavab ver.',
       audio: 'Hello!', sample: 'Hi!', rule: { answers: ['Hi!', 'Hello!'], goals: ['greet'] },
       variants: [
-        { match: { goal: 'farewell' }, short: '{M} salam verir. Cavabın da salamlaşma olmalıdır.', explain: {
-          answers: 'səslə Hi! / Hello!', reason: 'Dediyin sağollaşma görüşü bitirir; burada {m:gen} salamına qarşılıq verilir.',
+        { match: { goal: 'farewell' }, short: '{G} salam verir. Cavabın da salamlaşma olmalıdır.', explain: {
+          answers: 'səslə Hi! / Hello!', reason: 'Dediyin sağollaşma görüşü bitirir; burada {g:gen} salamına qarşılıq verilir.',
           rule: 'Salama salamla cavab verə bilərsən.', example: 'Biri “Hi!” deyir. Sən “Hello!” deyə cavab verirsən.' } },
         { match: { other: true }, explain: {
-          answers: 'səslə Hi! / Hello!', reason: 'Bu cavab {m:gen} salamına qarşılıq vermir.',
-          rule: 'Qarşı tərəf salam verəndə salam ifadəsi ilə cavab ver.', example: '{M} “Hello!” deyir, sən “Hi!” deyirsən.' } },
+          answers: 'səslə Hi! / Hello!', reason: 'Bu cavab {g:gen} salamına qarşılıq vermir.',
+          rule: 'Qarşı tərəf salam verəndə salam ifadəsi ilə cavab ver.', example: '{G} “Hello!” deyir, sən “Hi!” deyirsən.' } },
       ],
       review: {
-        speaker: 'mascot', title: 'Salama səslə cavab ver', hint: 'Salama salamla cavab ver.', prompt: '{M} “Hi!” deyir.\nOnun salamına səslə cavab ver.', audio: 'Hi!', rule: { answers: ['Hello!', 'Hi!'], goals: ['greet'] },
+        speaker: 'G', title: 'Salama səslə cavab ver', hint: 'Salama salamla cavab ver.', prompt: '{G} “Hi!” deyir.\nOnun salamına səslə cavab ver.', audio: 'Hi!', rule: { answers: ['Hello!', 'Hi!'], goals: ['greet'] },
         variants: [
-          { match: { goal: 'farewell' }, short: '{M} salam verir. Cavabın da salamlaşma olmalıdır.', explain: {
-            answers: 'səslə Hi! / Hello!', reason: 'Dediyin sağollaşma görüşü bitirir; burada {m:gen} salamına qarşılıq verilir.',
+          { match: { goal: 'farewell' }, short: '{G} salam verir. Cavabın da salamlaşma olmalıdır.', explain: {
+            answers: 'səslə Hi! / Hello!', reason: 'Dediyin sağollaşma görüşü bitirir; burada {g:gen} salamına qarşılıq verilir.',
             rule: 'Salama salamla cavab verə bilərsən.', example: 'Qarşı tərəf “Hello!” deyir, sən “Hi!” deyirsən.' } },
           { match: { other: true }, explain: {
-            answers: 'səslə Hi! / Hello!', reason: 'Bu cavab {m:gen} salamına qarşılıq vermir.',
+            answers: 'səslə Hi! / Hello!', reason: 'Bu cavab {g:gen} salamına qarşılıq vermir.',
             rule: 'Qarşı tərəf salam verəndə salam ifadəsi ilə cavab ver.', example: 'Qarşı tərəf “Hello!” deyir, sən “Hi!” deyirsən.' } },
         ],
       },
@@ -166,21 +166,21 @@ export const lesson1Design: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'd1_c08', why: 'Sağollaşmaya sağollaşma ilə cavab verdin.', hint: 'Gedən adama sağollaşma ilə cavab ver.', speaker: 'mascot', number: 9, title: 'Sağollaşmaya səslə cavab ver', prompt: '{M} səninlə sağollaşır.\nSən də səslə sağollaş.',
+      type: 'voice', id: 'd1_c08', why: 'Sağollaşmaya sağollaşma ilə cavab verdin.', hint: 'Gedən adama sağollaşma ilə cavab ver.', speaker: 'G', number: 9, title: 'Sağollaşmaya səslə cavab ver', prompt: '{G} səninlə sağollaşır.\nSən də səslə sağollaş.',
       audio: 'Goodbye!', rule: farewell,
       variants: [
-        { match: { goal: 'greet' }, short: 'Bu ifadə salamlaşmaq üçündür. {M} isə səninlə sağollaşır.', explain: {
-          answers: 'səslə Goodbye! / Bye!', reason: 'Hello və Hi görüşü başladır, {m} isə səninlə sağollaşır.',
+        { match: { goal: 'greet' }, short: 'Bu ifadə salamlaşmaq üçündür. {G} isə səninlə sağollaşır.', explain: {
+          answers: 'səslə Goodbye! / Bye!', reason: 'Hello və Hi görüşü başladır, {g} isə səninlə sağollaşır.',
           rule: 'Sağollaşmaya sağollaşma ilə cavab ver.', example: 'Qarşı tərəf “Bye!” deyir. Sən “Goodbye!” deyirsən.' } },
         { match: { other: true }, explain: {
           answers: 'səslə Goodbye! / Bye!', reason: 'Bu cavab sağollaşmaya sağollaşma ilə qarşılıq vermir.',
           rule: 'Görüş bitəndə sağollaşma ifadəsi işlət.', example: 'Tanışın “Goodbye!” deyir. Sən “Bye!” deyirsən.' } },
       ],
       review: {
-        speaker: 'mascot', title: 'Sağollaşmaya səslə cavab ver', hint: 'Gedən adama sağollaşma ilə cavab ver.', prompt: '{M} gedir və “Bye!” deyir.\nSən də səslə sağollaş.', audio: 'Bye!', rule: farewell,
+        speaker: 'G', title: 'Sağollaşmaya səslə cavab ver', hint: 'Gedən adama sağollaşma ilə cavab ver.', prompt: '{G} gedir və “Bye!” deyir.\nSən də səslə sağollaş.', audio: 'Bye!', rule: farewell,
         variants: [
-          { match: { goal: 'greet' }, short: 'Bu ifadə salamlaşmaq üçündür. {M} isə səninlə sağollaşır.', explain: {
-            answers: 'səslə Goodbye! / Bye!', reason: 'Hello və Hi görüşü başladır, {m} isə səninlə sağollaşır.',
+          { match: { goal: 'greet' }, short: 'Bu ifadə salamlaşmaq üçündür. {G} isə səninlə sağollaşır.', explain: {
+            answers: 'səslə Goodbye! / Bye!', reason: 'Hello və Hi görüşü başladır, {g} isə səninlə sağollaşır.',
             rule: 'Sağollaşmaya sağollaşma ilə cavab ver.', example: 'Qarşı tərəf “Bye!” deyir. Sən “Goodbye!” deyirsən.' } },
           { match: { other: true }, explain: {
             answers: 'səslə Goodbye! / Bye!', reason: 'Bu cavab sağollaşmaya sağollaşma ilə qarşılıq vermir.',
@@ -234,22 +234,22 @@ export const lesson1Design: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'd1_c11a', why: 'Görüşü salamla özün başlatdın.', hint: 'Görüş başlayır və ilk sözü sən deyirsən.', speaker: 'mascot', number: 12, title: 'Salamı sən başlat', prompt: '{M:acc} görürsən.\nSalamı sən başlat.',
+      type: 'voice', id: 'd1_c11a', why: 'Görüşü salamla özün başlatdın.', hint: 'Görüş başlayır və ilk sözü sən deyirsən.', speaker: 'G', number: 12, title: 'Salamı sən başlat', prompt: '{G:acc} görürsən.\nSalamı sən başlat.',
       rule: greet, reply: 'Hi!',
       variants: [
         { match: { goal: 'farewell' }, explain: {
           answers: 'səslə Hello! / Hi!', reason: 'Yeni qarşılaşırsan, sağollaşma isə görüşü bitirir.',
-          rule: 'Yeni görüşü salamla başlat.', example: '{M:acc} görürsən və “Hello!” deyirsən.' } },
+          rule: 'Yeni görüşü salamla başlat.', example: '{G:acc} görürsən və “Hello!” deyirsən.' } },
         { match: { other: true }, explain: {
           answers: 'səslə Hello! / Hi!', reason: 'Dediyin söz salam deyil.',
           rule: 'Qarşı tərəfə salam ifadəsi de.', example: 'Yeni görüşdə əvvəl sən “Hi!” deyirsən.' } },
       ],
       review: {
-        speaker: 'mascot', title: 'Salamı sən başlat', hint: 'Görüş başlayır və ilk sözü sən deyirsən.', prompt: 'Yeni gün {m:acc} görürsən. Salamı sən başlat.', rule: greet, reply: 'Hello!',
+        speaker: 'G', title: 'Salamı sən başlat', hint: 'Görüş başlayır və ilk sözü sən deyirsən.', prompt: 'Yeni gün {g:acc} görürsən. Salamı sən başlat.', rule: greet, reply: 'Hello!',
         variants: [
           { match: { goal: 'farewell' }, explain: {
             answers: 'səslə Hello! / Hi!', reason: 'Yeni qarşılaşırsan, sağollaşma isə görüşü bitirir.',
-            rule: 'Yeni görüşü salamla başlat.', example: '{M:acc} görürsən və “Hello!” deyirsən.' } },
+            rule: 'Yeni görüşü salamla başlat.', example: '{G:acc} görürsən və “Hello!” deyirsən.' } },
           { match: { other: true }, explain: {
             answers: 'səslə Hello! / Hi!', reason: 'Dediyin söz salam deyil.',
             rule: 'Qarşı tərəfə salam ifadəsi de.', example: 'Yeni görüşdə əvvəl sən “Hi!” deyirsən.' } },
@@ -257,22 +257,22 @@ export const lesson1Design: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'd1_c11b', why: 'Görüşü sağollaşma ilə özün bitirdin.', hint: 'Ayrılarkən nə deyirsən?', speaker: 'mascot', number: 13, title: 'Sağollaşmanı sən başlat', prompt: 'Bir az sonra görüş bitir.\n{M:abl} ayrılırsan, sağollaş.',
+      type: 'voice', id: 'd1_c11b', why: 'Görüşü sağollaşma ilə özün bitirdin.', hint: 'Ayrılarkən nə deyirsən?', speaker: 'G', number: 13, title: 'Sağollaşmanı sən başlat', prompt: 'Bir az sonra görüş bitir.\n{G:abl} ayrılırsan, sağollaş.',
       rule: farewell, reply: 'Bye!',
       variants: [
         { match: { goal: 'greet' }, explain: {
           answers: 'səslə Goodbye! / Bye!', reason: 'Görüş bitir, salam isə yeni görüşü başladır.',
-          rule: 'Ayrılarkən sağollaşmanı başlat.', example: '{M:abl} ayrılırsan: “Goodbye!”' } },
+          rule: 'Ayrılarkən sağollaşmanı başlat.', example: '{G:abl} ayrılırsan: “Goodbye!”' } },
         { match: { other: true }, explain: {
           answers: 'səslə Goodbye! / Bye!', reason: 'Dediyin söz sağollaşma deyil.',
           rule: 'Görüşü sağollaşma ilə bitir.', example: 'Getməzdən əvvəl “Bye!” deyirsən.' } },
       ],
       review: {
-        speaker: 'mascot', title: 'Sağollaşmanı sən başlat', hint: 'Ayrılarkən nə deyirsən?', prompt: 'Yeni görüşünüz bitir. {M:abl} ayrılarkən sağollaş.', rule: farewell, reply: 'Goodbye!',
+        speaker: 'G', title: 'Sağollaşmanı sən başlat', hint: 'Ayrılarkən nə deyirsən?', prompt: 'Yeni görüşünüz bitir. {G:abl} ayrılarkən sağollaş.', rule: farewell, reply: 'Goodbye!',
         variants: [
           { match: { goal: 'greet' }, explain: {
             answers: 'səslə Goodbye! / Bye!', reason: 'Görüş bitir, salam isə yeni görüşü başladır.',
-            rule: 'Ayrılarkən sağollaşmanı başlat.', example: '{M:abl} ayrılırsan: “Goodbye!”' } },
+            rule: 'Ayrılarkən sağollaşmanı başlat.', example: '{G:abl} ayrılırsan: “Goodbye!”' } },
           { match: { other: true }, explain: {
             answers: 'səslə Goodbye! / Bye!', reason: 'Dediyin söz sağollaşma deyil.',
             rule: 'Görüşü sağollaşma ilə bitir.', example: 'Getməzdən əvvəl “Bye!” deyirsən.' } },

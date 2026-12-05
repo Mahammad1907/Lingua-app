@@ -114,20 +114,20 @@ export const lesson7: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'd7_c11', number: 11, speaker: 'mascot', title: 'Təkrar istə', why: 'Təkrarı nəzakətlə istədin.', hint: 'Dərsin “bir də” xahişini xatırla.',
-      prompt: 'Səs-küydə {m} nəsə dedi, eşitmədin.\nBir də deməsini xahiş et.', audio: 'Hello! How are you?', sample: 'Sorry? Say that again, please.', rule: again,
+      type: 'voice', id: 'd7_c11', number: 11, speaker: 'B', title: 'Təkrar istə', why: 'Təkrarı nəzakətlə istədin.', hint: 'Dərsin “bir də” xahişini xatırla.',
+      prompt: 'Səs-küydə {b} nəsə dedi, eşitmədin.\nBir də deməsini xahiş et.', audio: 'Hello! How are you?', sample: 'Sorry? Say that again, please.', rule: again,
       variants: [other('Say that again, please.', ex('Sorry? Say that again, please.', 'Eşitmədin — bir də deməsini istəyirsən.', 'Sorry? Say that again, please. — eşitmədin; Sorry? I don’t understand. — başa düşmürsən.', 'Say that again, please.'))],
       review: {
-        speaker: 'mascot', title: 'Təkrar istə', why: 'Təkrarı nəzakətlə istədin.', hint: 'Dərsin “bir də” xahişini xatırla.', prompt: 'Səs-küylü yerdə {m} nəsə dedi.\nBir də deməsini xahiş et.', audio: "What's your name?", rule: again,
+        speaker: 'B', title: 'Təkrar istə', why: 'Təkrarı nəzakətlə istədin.', hint: 'Dərsin “bir də” xahişini xatırla.', prompt: 'Səs-küylü yerdə {b} nəsə dedi.\nBir də deməsini xahiş et.', audio: 'Hi! How are you?', rule: again,
         variants: [other('Say that again, please.', ex('Say that again, please.', 'Səs-küydə eşitmədin — bir də deməsini istəyirsən.', 'Say that again, please — eşitmədin; More slowly, please — çox sürətli idi.', 'Sorry? Say that again, please.'))],
       },
     },
     {
-      type: 'voice', id: 'd7_c13', number: 13, speaker: 'mascot', title: 'İndi başa düşdün', why: 'Halını dedin və təşəkkür etdin.', hint: 'Əvvəl halını de, sonra təşəkkür et.',
-      prompt: '{M} yavaş təkrar edir: “How are you?”\nCavab ver və təşəkkür et.', audio: 'How are you?', rule: goal(['feeling', 'thanks'], ["I'm fine, thanks!", "I'm OK, thank you!"]),
+      type: 'voice', id: 'd7_c13', number: 13, speaker: 'B', title: 'İndi başa düşdün', why: 'Halını dedin və təşəkkür etdin.', hint: 'Əvvəl halını de, sonra təşəkkür et.',
+      prompt: '{B} yavaş təkrar edir: “How are you?”\nCavab ver və təşəkkür et.', audio: 'How are you?', rule: goal(['feeling', 'thanks'], ["I'm fine, thanks!", "I'm OK, thank you!"]),
       variants: [other('Halın + thanks.', ex("I'm fine, thanks!", 'İndi sualı başa düşdün: halını de və təşəkkür et.', 'Halın + thanks.', "I'm OK, thank you!"))],
       review: {
-        speaker: 'mascot', title: 'İndi başa düşdün', why: 'Halını dedin və təşəkkür etdin.', hint: 'Əvvəl halını de, sonra təşəkkür et.', prompt: '{M} yavaş soruşur: “How are you?”\nCavab ver və təşəkkür et.', audio: 'How are you?', rule: goal(['feeling', 'thanks'], ["I'm OK, thank you!", "I'm fine, thanks!"]),
+        speaker: 'B', title: 'İndi başa düşdün', why: 'Halını dedin və təşəkkür etdin.', hint: 'Əvvəl halını de, sonra təşəkkür et.', prompt: '{B} yavaş soruşur: “How are you?”\nCavab ver və təşəkkür et.', audio: 'How are you?', rule: goal(['feeling', 'thanks'], ["I'm OK, thank you!", "I'm fine, thanks!"]),
         variants: [other('Halın + thanks.', ex("I'm OK, thank you!", 'Halını de və təşəkkür et.', 'Halın + thanks.', "I'm fine, thanks!"))],
       },
     },

@@ -128,23 +128,23 @@ export const lesson4: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'd4_c10', number: 10, speaker: 'mascot', title: 'Səslə cavab ver', why: 'Halını dedin və sualı qaytardın.', hint: 'İki hissə: öz halını de, sonra eyni sualı ona qaytar.',
-      prompt: '{M} soruşur.\nCavab ver və sualı geri qaytar.', audio: 'How are you?', sample: "I'm fine, thanks. And you?", rule: answerBack,
-      variants: [other('Halını de və “And you?” soruş.', ex("I'm fine, thanks. And you?", '{M} halını soruşdu — halını deyib eyni sualı ona qaytarırsan.', 'Halın + And you?', "I'm OK. And you?"))],
+      type: 'voice', id: 'd4_c10', number: 10, speaker: 'G', title: 'Səslə cavab ver', why: 'Halını dedin və sualı qaytardın.', hint: 'İki hissə: öz halını de, sonra eyni sualı ona qaytar.',
+      prompt: '{G} soruşur.\nCavab ver və sualı geri qaytar.', audio: 'How are you?', sample: "I'm fine, thanks. And you?", rule: answerBack,
+      variants: [other('Halını de və “And you?” soruş.', ex("I'm fine, thanks. And you?", '{G} halını soruşdu — halını deyib eyni sualı ona qaytarırsan.', 'Halın + And you?', "I'm OK. And you?"))],
       review: {
-        speaker: 'mascot', title: 'Səslə cavab ver', why: 'Halını dedin və sualı qaytardın.', hint: 'İki hissə: öz halını de, sonra eyni sualı ona qaytar.', prompt: 'Axşam {m} yenə soruşur.\nCavab ver və sualı geri qaytar.', audio: 'How are you?', sample: "I'm OK. And you?", rule: answerBack,
-        variants: [other('Halını de və “And you?” soruş.', ex("I'm OK. And you?", '{M} halını soruşdu — halını deyib eyni sualı ona qaytarırsan.', 'Halın + And you?', "I'm fine, thanks. And you?"))],
+        speaker: 'G', title: 'Səslə cavab ver', why: 'Halını dedin və sualı qaytardın.', hint: 'İki hissə: öz halını de, sonra eyni sualı ona qaytar.', prompt: 'Axşam {g} yenə soruşur.\nCavab ver və sualı geri qaytar.', audio: 'How are you?', sample: "I'm OK. And you?", rule: answerBack,
+        variants: [other('Halını de və “And you?” soruş.', ex("I'm OK. And you?", '{G} halını soruşdu — halını deyib eyni sualı ona qaytarırsan.', 'Halın + And you?', "I'm fine, thanks. And you?"))],
       },
     },
     {
-      type: 'voice', id: 'd4_c11', number: 11, speaker: 'mascot', title: 'Söhbəti sən başlat', why: 'Salam verib onun halını soruşdun.', hint: 'Əvvəl salam ver, sonra onun halını soruş.',
-      prompt: '{M:acc} görürsən.\nSalam ver və onun halını soruş.', rule: goal(['greet', 'askFeeling'], ['Hi! How are you?', 'Hello! How are you?']), reply: "I'm fine, thanks!",
+      type: 'voice', id: 'd4_c11', number: 11, speaker: 'G', title: 'Söhbəti sən başlat', why: 'Salam verib onun halını soruşdun.', hint: 'Əvvəl salam ver, sonra onun halını soruş.',
+      prompt: '{G:acc} görürsən.\nSalam ver və onun halını soruş.', rule: goal(['greet', 'askFeeling'], ['Hi! How are you?', 'Hello! How are you?']), reply: "I'm fine, thanks!",
       variants: [
         insteadOf('feeling', 'Öz halını demək yox — onun halını soruş.', ex('Hi! How are you?', 'Burada sən soruşursan.', 'Salam + How are you?', 'Hello! How are you?')),
         other('Salam və sual ikisi də lazımdır.', ex('Hi! How are you?', 'Görüş salamla başlayır, sonra hal soruşulur.', 'Salam + How are you?', 'Hello! How are you?')),
       ],
       review: {
-        speaker: 'mascot', title: 'Söhbəti sən başlat', why: 'Salam verib onun halını soruşdun.', hint: 'Əvvəl salam ver, sonra onun halını soruş.', prompt: 'Səhər {m:acc} görürsən.\nSalam ver və onun halını soruş.', rule: goal(['greet', 'askFeeling'], ['Hello! How are you?', 'Hi! How are you?']), reply: "I'm OK, thanks!",
+        speaker: 'G', title: 'Söhbəti sən başlat', why: 'Salam verib onun halını soruşdun.', hint: 'Əvvəl salam ver, sonra onun halını soruş.', prompt: 'Səhər {g:acc} görürsən.\nSalam ver və onun halını soruş.', rule: goal(['greet', 'askFeeling'], ['Hello! How are you?', 'Hi! How are you?']), reply: "I'm OK, thanks!",
         variants: [other('Salam və sual ikisi də lazımdır.', ex('Hello! How are you?', 'Görüş salamla başlayır, sonra hal soruşulur.', 'Salam + How are you?', 'Hi! How are you?'))],
       },
     },

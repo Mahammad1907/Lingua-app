@@ -72,7 +72,7 @@ export const lesson1b: DesignLesson = {
       example: 'Eight, nine, ten!', exampleAz: 'Səkkiz, doqquz, on!',
     },
     {
-      type: 'write', id: 'u2d1b_c07', number: 7, keypad: true, speaker: 'mascot', title: 'Nömrəni yığ', why: 'nine, eight, seven, six — 9876.', hint: 'Hər rəqəmi eşidən kimi bas; lazım olsa, yavaş dinlə.',
+      type: 'write', id: 'u2d1b_c07', number: 7, keypad: true, title: 'Nömrəni yığ', why: 'nine, eight, seven, six — 9876.', hint: 'Hər rəqəmi eşidən kimi bas; lazım olsa, yavaş dinlə.',
       prompt: 'Eşitdiyin rəqəmləri yığ.', audio: 'Nine, eight, seven, six.', placeholder: 'Qısa nömrə',
       rule: exact('9876'),
       variants: [other('Rəqəmləri bir-bir dinlə.', ex('9876', 'Səsdə dörd rəqəm var və sıra ilə yığılır.', 'Nine, eight, seven, six. — 9876; Six, seven, eight, nine. — 6789.', 'Nine, eight, seven, six.'))],

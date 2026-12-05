@@ -8,7 +8,7 @@ type Who = 'M' | 'G' | 'B' | 'F' | 'other';
 interface Line { from: Who | 'me'; text: string }
 /** The fields of a task that carry speech (any task type; missing fields are simply absent). */
 export interface VoicedTask {
-  type: string; prompt?: string; speaker?: 'mascot'; audio?: string; reply?: string;
+  type: string; prompt?: string; speaker?: 'mascot' | 'G' | 'B' | 'F'; audio?: string; reply?: string;
   heard?: { who: Who; name?: string; sub?: string };
   repeat?: unknown; answer?: string;
   gap?: { speaker?: Who; before: string; after: string };
@@ -29,6 +29,10 @@ export const spokenAudio = (raw?: string) => raw?.replace(/^(?:\{[A-Za-z:]+\}|[^
 const MALE = /\b(kişi|oğlan|ata|atası|qardaş|baba|əmi|dayı|müdir|aşpaz|sürücü|polis|ofisiant|satıcı oğlan|cənab|Mr\.?)\b/i;
 const ROLE_OF: Record<string, VoiceRole> = { G: 'girl', B: 'boy', F: 'friend' };
 
+/** The partner of a task with a `speaker` (legacy 'mascot' = the friend, 28 Nov 2026). */
+export const partnerOf = (task: { speaker?: 'mascot' | 'G' | 'B' | 'F' }): Who | undefined =>
+  task.speaker === 'mascot' ? 'F' : task.speaker;
+
 /** M is the friend inside a task: the mascot is the teacher and never a speaker there (28 Nov 2026). */
 export function roleOfWho(who: Who | 'me' | undefined, context: string): VoiceRole {
   if (!who || who === 'other') return MALE.test(context) ? 'strangerM' : 'strangerF';
@@ -41,7 +45,7 @@ export function roleOfWho(who: Who | 'me' | undefined, context: string): VoiceRo
 export function quoteOf(task: VoicedTask): { who: Who; text: string; heard: boolean } | undefined {
   const line = (task.prompt || '').split('\n').find(l => /“[^”]+”/.test(l) && /(deyir|yazır|soruşur|edir)\s*:/.test(l));
   if (!line) return undefined;
-  const who: Who = /^Qız/.test(line) ? 'G' : /^Oğlan/.test(line) ? 'B' : task.speaker === 'mascot' ? 'F' : 'other';
+  const who: Who = /^Qız/.test(line) ? 'G' : /^Oğlan/.test(line) ? 'B' : partnerOf(task) ?? 'other';
   return { who, text: line.match(/“([^”]+)”/)![1], heard: !/(mesaj|yazır|yazıb|yazdı)/i.test(line) };
 }
 
@@ -51,7 +55,7 @@ export function voicedLines(task: VoicedTask): { role: VoiceRole; text: string }
   const out: { role: VoiceRole; text: string }[] = [];
   const add = (role: VoiceRole, text?: string) => { if (text) out.push({ role, text }); };
   const quote = quoteOf(task);
-  const counterpart = roleOfWho(task.speaker === 'mascot' ? 'F' : 'other', ctx);
+  const counterpart = roleOfWho(partnerOf(task) ?? 'other', ctx);
   if (quote?.heard) add(roleOfWho(quote.who, ctx), quote.text);
   const audio = spokenAudio(task.audio);
   if (audio) {

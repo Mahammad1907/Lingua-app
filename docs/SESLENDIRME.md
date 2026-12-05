@@ -50,5 +50,6 @@ Dərslərin və Radio BilTalk efirlərinin ingiliscə səsləri bir dəfə fayl 
   - Oynatma: `src/utils/lessonAudio.ts` — bir pleyer, yeni səs köhnəni dayandırır; sürət düyməsi (0.5x/0.75x/1.25x) və “Yavaş” `setPlaybackRate` ilə (ton dəyişmir).
   - Hələ telefon səsi (TTS) qalanlar: öyrənənin öz cavabı, “Sözü tamamla”-da söz-söz oxunuş, əlifba/qaydalar/lüğət səhifələri, köhnə PacketLesson.
   - Tətbiqə ~29 MB əlavə olunur (1847 m4a).
+- [ ] **İlora, Lamir, Tessa yeni səslər** (5 Dek, istifadəçi: köhnələr pis/uşaq kimi idi). Kokoro sınandı — yaşlı səsləndi; Qwen Voice Design ilə 36 namizəd, tonu (pyin) böyük insan aralığında olanlar göndərildi (qadın 205–265 Hz, kişi 120–160 Hz): G4b, B4a, T6c seçildi → `assets/voices/`. Bu rolların ~350 sətri CPU-da yenidən yaradılır (`seed 1234`), sonra Whisper yoxlaması və emal.
 - [ ] ⚠ **Bölmə 5-dən səslər internetdən** (istifadəçi qərarı, 5 Dek): tətbiqin içində yalnız Bölmə 1–4; sonrakı bölmələrin və radionun səsi bölmə açılanda yüklənir, telefonda saxlanır (62 bölmə hamısı içəridə ~600 MB+ olardı). `docs/BIRTALK.md` §3.7.
 - [x] `narrator` və birdəfəlik səslər üçün nümunə seçimi (N1a, F1a, M1a) — dəftər: `colab/ses_secimi.ipynb` (hər rol üçün 3 description × 2 cəhd = 6 namizəd, kodla: N1a…M3b). İstifadəçi kodları deyir → fayl `assets/voices/<rol>.wav`, mətn və description `voices.ts`-ə.

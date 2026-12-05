@@ -8,11 +8,12 @@ Son yenilənmə: **4 dekabr 2026**.
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
-- [ ] **Personaj adları:** dərslərdə və Bölmə 1 imtahanında Leyla/Əli yerinə İlora/Luka, sonrakı bölmələrdə Tessa görünür; ingiliscə cümlədə “Ilora”, azərbaycanca “İlora”; şəkilçilər düzdür (Lukanın, Lukaya, İloradır). Səslə “I’m Ilora” deyəndə qəbul olunur.
+- [ ] **Personaj adları:** dərslərdə və Bölmə 1 imtahanında Leyla/Əli yerinə İlora/Lamir (5 Dek: Luka → Lamir; Lamirin, Lamirə, Lamirəm), sonrakı bölmələrdə Tessa görünür; ingiliscə cümlədə “Ilora”, azərbaycanca “İlora”; şəkilçilər düzdür (Lukanın, Lukaya, İloradır). Səslə “I’m Ilora” deyəndə qəbul olunur.
 - [ ] **Maskotun adı “Bili”:** dərslərdə “dostun” yerinə “Bili” görünür, şəkilçilər düzdür (Bilinin, Biliyə, Bilini, Bilidən); səsli cavabda “Hello, Bili” qəbul olunur (telefon “Billy” yazsa da).
 
 Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə göndər.
 
+- [ ] **Bili tapşırıqlarda danışmır (5 Dek):** Bölmə 1-də salam/hal/təşəkkür/üzr səsli tapşırıqlarında tərəf-müqabil İlora və ya Lamirdir (şəkli, adı, səsi); Bili yalnız izahda.
 - [ ] **Yazılmış səslər dərsdə (5 Dek, telefonda sınanmayıb):** dərsdə ▶ basanda robot səs yox, yeni səslər çalınır; personaj öz səsi ilə danışır (Luka — oğlan, İlora — qız, kafe işçisi — qadın, kişi — kişi); 0.75x / 0.5x yavaşladır; başqa ▶ basanda əvvəlki dayanır; iPhone səssiz rejimdə də eşidilir; öz cavabın hələ telefon səsi ilə oxunur.
 - [ ] **Səslər (5 Dek):** `dinle.zip`-dəki 14 riskli faylı dinlə (tək hərflər, am, ten, a, Ms., double B/M) — təbii səslənir? Pis olanın nömrəsini de.
 
@@ -102,7 +103,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
-- [x] Personaj adları seçildi: **Bili, İlora, Luka, Tessa** (B-İ-L-T, 4 Dek).
+- [x] Personaj adları seçildi: **Bili, İlora, Luka, Tessa** (B-İ-L-T, 4 Dek); 5 Dek: Luka → **Lamir**.
 - [x] Narrator (N1a, qadın), birdəfəlik qadın (F1a) və kişi (M1a) səsləri seçildi (4 Dek) → `assets/voices/`, `src/config/voices.ts`. Növbəti: manifest skripti.
 - [x] Maskot, Leyla, Kənan, Emily səsləri seçildi (Qwen3-TTS, 4 Dek) → `assets/voices/`, `src/config/voices.ts`.
 

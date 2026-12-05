@@ -22,8 +22,9 @@ interface BaseTask {
   /** A hint that points to the meaning makes a correct answer “Köməklə”. Format/approach hints do not. */
   hintAssists?: boolean;
   variants: Variant[];
-  /** The mascot speaks or is talked about in this task: its avatar is shown so learners know who “dostun” is. */
-  speaker?: 'mascot';
+  /** The character the learner talks to in this task (5 Dec 2026, user: Bili is the teacher, not a speaker — the partner
+   *  is chosen by the scene: İlora G, Lamir B, Tessa F from Bölmə 4). Legacy 'mascot' = Tessa (28 Nov 2026 rule). */
+  speaker?: 'mascot' | 'G' | 'B' | 'F';
   /** Who is heard on a listening card when it is not a voice message (face to face): avatar, name and the line under it
    *  (28 Nov 2026, the bus stop showed “Dostun · Səsli mesaj”). */
   heard?: { who: 'G' | 'B' | 'F' | 'other'; name?: string; sub: string };

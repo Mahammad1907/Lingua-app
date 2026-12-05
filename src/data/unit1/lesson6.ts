@@ -130,23 +130,23 @@ export const lesson6: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'd6_c11', number: 11, speaker: 'mascot', title: 'Üzrü qəbul et', why: 'Üzrü qəbul etdin.', hint: '{M} üzr istədi — üzrü necə qəbul edirsən?',
-      prompt: '{M} deyir: “Sorry!”\nÜzrünü qəbul et.', audio: 'Sorry!', sample: 'No problem.', rule: noProblem,
-      variants: [other('Üzrə cavab: No problem.', ex('No problem.', '{M} üzr istədi, sən isə “Eybi yox” deyirsən.', 'Sorry → No problem.', 'No problem.'))],
+      type: 'voice', id: 'd6_c11', number: 11, speaker: 'G', title: 'Üzrü qəbul et', why: 'Üzrü qəbul etdin.', hint: '{G} üzr istədi — üzrü necə qəbul edirsən?',
+      prompt: '{G} deyir: “Sorry!”\nÜzrünü qəbul et.', audio: 'Sorry!', sample: 'No problem.', rule: noProblem,
+      variants: [other('Üzrə cavab: No problem.', ex('No problem.', '{G} üzr istədi, sən isə “Eybi yox” deyirsən.', 'Sorry → No problem.', 'No problem.'))],
       review: {
-        speaker: 'mascot', title: 'Üzrü qəbul et', why: 'Üzrü qəbul etdin.', hint: '{M} üzr istədi — üzrü necə qəbul edirsən?', prompt: '{M} gecikdi və deyir: “I’m sorry!”\nÜzrünü qəbul et.', audio: "I'm sorry!", rule: noProblem,
+        speaker: 'G', title: 'Üzrü qəbul et', why: 'Üzrü qəbul etdin.', hint: '{G} üzr istədi — üzrü necə qəbul edirsən?', prompt: '{G} gecikdi və deyir: “I’m sorry!”\nÜzrünü qəbul et.', audio: "I'm sorry!", rule: noProblem,
         variants: [other('Üzrə cavab: No problem.', ex('No problem.', 'Üzrə “Eybi yox” deyirsən.', 'Sorry → No problem.', 'Sorry! — No problem.'))],
       },
     },
     {
-      type: 'voice', id: 'd6_c12', number: 12, speaker: 'mascot', title: 'Üzr istə', why: 'Səhvə görə üzr istədin.', hint: 'Səhv sənindir — nə deyirsən?',
-      prompt: '{M:gen} ayağına təsadüfən basdın.\nÜzr istə.', rule: sorry, reply: 'No problem!',
+      type: 'voice', id: 'd6_c12', number: 12, speaker: 'G', title: 'Üzr istə', why: 'Səhvə görə üzr istədin.', hint: 'Səhv sənindir — nə deyirsən?',
+      prompt: '{G:gen} ayağına təsadüfən basdın.\nÜzr istə.', rule: sorry, reply: 'No problem!',
       variants: [
         insteadOf('attention', '“Excuse me” diqqət üçündür — burada səhv etmisən.', ex('Sorry!', 'Səhvə görə “Sorry” deyilir.', 'Səhv → Sorry.', "I'm sorry!")),
         other('Üzr ifadəsi de.', ex('Sorry!', 'Səhv sənindir, üzr istəyirsən.', 'Səhv → Sorry.', "I'm sorry!")),
       ],
       review: {
-        speaker: 'mascot', title: 'Üzr istə', why: 'Səhvə görə üzr istədin.', hint: 'Səhv sənindir — nə deyirsən?', prompt: '{M:gen} kitabını səhvən yerə saldın.\nÜzr istə.', rule: sorry, reply: 'No problem!',
+        speaker: 'G', title: 'Üzr istə', why: 'Səhvə görə üzr istədin.', hint: 'Səhv sənindir — nə deyirsən?', prompt: '{G:gen} kitabını səhvən yerə saldın.\nÜzr istə.', rule: sorry, reply: 'No problem!',
         variants: [other('Üzr ifadəsi de.', ex('Sorry!', 'Səhv sənindir, üzr istəyirsən.', 'Səhv → Sorry.', 'Sorry!'))],
       },
     },

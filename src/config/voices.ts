@@ -31,28 +31,29 @@ export const VOICES: Record<VoiceRole, VoiceConfig> = {
       'A young adult voice, about 25 years old, gender-neutral, warm and friendly. Calm, confident radio host. Very clear. Not a child.',
     wish: 'cinsi bilinməyən, gənc böyük, isti, çox aydın; uşaq səsi deyil',
   },
-  // İlora (girl, 4 Dec 2026): young woman, friendly. The clip still says the old placeholder name — that does not change the voice.
+  // İlora (girl). New voice 5 Dec 2026 (user: the old one sounded like a child): G4b — Voice Design, seed 22, CPU; pitch ~230 Hz.
   girl: {
     clip: 'assets/voices/girl.wav',
-    clipText: 'Hi! My name is Leyla. Nice to meet you! How are you?',
+    clipText: "Hi! Nice to meet you. How are you? I am fine, thank you.",
     description:
-      'A young woman, about 20 years old. Friendly, bright and cheerful. Clear American English. Not a child.' + VOICE_STYLE,
-    wish: 'gənc qız, mehriban',
+      "An adult woman in her late twenties, about 28 years old. Friendly, warm, medium-pitched voice, like a young office worker. Clear American English. An adult voice, NOT a child, NOT a teenager, NOT cartoon-like. Normal speaking pitch for an adult. Speaks naturally and fluently, at a calm, clear pace. Studio-quality microphone, no noise.",
+    wish: 'cavan qadın (~28), mehriban, normal böyük insan səsi; uşaq səsi deyil',
   },
-  // Luka (boy): young man, energetic.
+  // Lamir (boy). New voice 5 Dec 2026: B4a — Voice Design, seed 11, CPU; pitch ~150 Hz.
   boy: {
     clip: 'assets/voices/boy.wav',
-    clipText: "Hello! I'm Kanan. How are you? I'm fine, thanks.",
+    clipText: "Hello! How are you? I am fine, thanks. This is my friend.",
     description:
-      'A young man, about 20 years old. Energetic, friendly and a little funny. Clear American English.' + VOICE_STYLE,
-    wish: 'gənc oğlan, enerjili',
+      "An adult man in his late twenties, about 28 years old. Friendly, relaxed, medium-pitched voice. Clear American English. An adult voice, NOT a child, NOT a teenager, NOT cartoon-like. Normal speaking pitch for an adult. Speaks naturally and fluently, at a calm, clear pace. Studio-quality microphone, no noise.",
+    wish: 'cavan kişi (~28), rahat, mehriban; uşaq səsi deyil',
   },
-  // Tessa (friend): the friend from the USA, an adult woman with a natural American accent.
+  // Tessa (friend from the USA). New voice 5 Dec 2026: T6c — Voice Design, seed 33, CPU; pitch ~265 Hz.
   friend: {
     clip: 'assets/voices/friend.wav',
-    clipText: "Hi! I'm Emily. Nice to meet you too! How are you?",
-    description: 'An adult woman, about 35 years old. Calm, kind, natural American accent. Very clear.' + VOICE_STYLE,
-    wish: 'böyük qadın, təbii Amerika tələffüzü',
+    clipText: "Hi! I am from the USA. Nice to see you again. See you later!",
+    description:
+      "An adult American woman, about 28 years old. Clear, friendly and confident, medium-low pitch. Natural American accent. An adult voice, NOT a child, NOT a teenager, NOT cartoon-like. Normal speaking pitch for an adult. Speaks naturally and fluently, at a calm, clear pace. Studio-quality microphone, no noise.",
+    wish: 'cavan amerikalı qadın (~28), aydın, mehriban',
   },
   // Lesson sentences and single words that nobody in the story says.
   // Chosen by ear (4 Dec 2026): N1a — adult woman (Voice Design, seed 11).

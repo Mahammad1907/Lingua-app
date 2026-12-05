@@ -7,15 +7,15 @@
   },
   "girl": {
    "clip": "assets/voices/girl.wav",
-   "clipText": "Hi! My name is Leyla. Nice to meet you! How are you?"
+   "clipText": "Hi! Nice to meet you. How are you? I am fine, thank you."
   },
   "boy": {
    "clip": "assets/voices/boy.wav",
-   "clipText": "Hello! I'm Kanan. How are you? I'm fine, thanks."
+   "clipText": "Hello! How are you? I am fine, thanks. This is my friend."
   },
   "friend": {
    "clip": "assets/voices/friend.wav",
-   "clipText": "Hi! I'm Emily. Nice to meet you too! How are you?"
+   "clipText": "Hi! I am from the USA. Nice to see you again. See you later!"
   },
   "narrator": {
    "clip": "assets/voices/narrator.wav",
@@ -329,6 +329,8 @@
    "text": "Hello!",
    "say": "Hello.",
    "sources": [
+    "a1_en_b1_v2_d2/d2_c08",
+    "a1_en_b1_v2_d2/d2_c09",
     "a1_en_b1_v2_d3/d3_c04",
     "a1_en_b1_exam/u1x_c09",
     "a1_en_b2_d7a_2/u2d7b_c13/review"
@@ -351,6 +353,7 @@
    "sources": [
     "a1_en_b1_v2_d4/d4_c07/review",
     "a1_en_b1_v2_d5/d5_c09/review",
+    "a1_en_b1_v2_d7/d7_c11",
     "a1_en_b2_d2/u2d2_c04/review"
    ]
   },
@@ -414,7 +417,9 @@
    "text": "Hi!",
    "say": "Hi.",
    "sources": [
+    "a1_en_b1_v2_d2/d2_c08/review",
     "a1_en_b1_v2_d2/d2_c05",
+    "a1_en_b1_v2_d2/d2_c09/review",
     "a1_en_b2_d5/u2d5_c07/review"
    ]
   },
@@ -425,6 +430,15 @@
    "say": "Hi.",
    "sources": [
     "a1_en_b2_d2_2/u2d2_c13"
+   ]
+  },
+  {
+   "id": "boy_a7688d8b99",
+   "role": "boy",
+   "text": "Hi! How are you?",
+   "say": "Hi. How are you?",
+   "sources": [
+    "a1_en_b1_v2_d7/d7_c11/review"
    ]
   },
   {
@@ -497,10 +511,10 @@
    "say": "How are you?",
    "sources": [
     "a1_en_b1_v2_d5/d5_c13",
+    "a1_en_b1_v2_d7/d7_c13",
+    "a1_en_b1_v2_d7/d7_c13/review",
     "a1_en_b1_v2_d8/d8_c13/review",
-    "a1_en_b1_exam/u1x_c11",
-    "a1_en_b3_d1/u3d1_c15/review",
-    "a1_en_b3_d2a/u3d2a_c16"
+    "a1_en_b1_exam/u1x_c11"
    ]
   },
   {
@@ -1060,6 +1074,7 @@
    "text": "Thank you!",
    "say": "Thank you.",
    "sources": [
+    "a1_en_b1_v2_d5/d5_c11",
     "a1_en_b4_d1_2/u4d1_c10/review"
    ]
   },
@@ -1069,6 +1084,7 @@
    "text": "Thanks!",
    "say": "Thanks.",
    "sources": [
+    "a1_en_b1_v2_d5/d5_c11/review",
     "a1_en_b1_v2_d5/d5_c06/review",
     "a1_en_b1_v2_d5/d5_c07/review",
     "a1_en_b1_v2_d5/d5_c13/review"
@@ -1258,6 +1274,8 @@
    "text": "You're welcome!",
    "say": "You're welcome.",
    "sources": [
+    "a1_en_b1_v2_d5/d5_c12",
+    "a1_en_b1_v2_d5/d5_c12/review",
     "a1_en_b1_v2_d5/d5_p3/review"
    ]
   },
@@ -1295,8 +1313,6 @@
    "text": "Bye!",
    "say": "Bye.",
    "sources": [
-    "a1_en_b1_v2_d1/d1_c08/review",
-    "a1_en_b1_v2_d1/d1_c11b",
     "a1_en_b1_v2_d2/d2_c05"
    ]
   },
@@ -1351,11 +1367,10 @@
    "text": "Goodbye!",
    "say": "Goodbye.",
    "sources": [
-    "a1_en_b1_v2_d1/d1_c08",
-    "a1_en_b1_v2_d1/d1_c11b/review",
     "a1_en_b1_v2_d2/d2_c05/review",
     "a1_en_b1_v2_d4/d4_c02/review",
-    "a1_en_b1_v2_d8/d8_c05/review"
+    "a1_en_b1_v2_d8/d8_c05/review",
+    "a1_en_b1_exam/u1x_c11"
    ]
   },
   {
@@ -1373,42 +1388,7 @@
    "text": "Hello!",
    "say": "Hello.",
    "sources": [
-    "a1_en_b1_v2_d1/d1_c05",
-    "a1_en_b1_v2_d1/d1_c11a/review",
-    "a1_en_b1_v2_d2/d2_c08",
-    "a1_en_b1_v2_d2/d2_c09",
     "a1_en_b1_v2_d5/d5_c13/review"
-   ]
-  },
-  {
-   "id": "friend_c9751e6794",
-   "role": "friend",
-   "text": "Hello! How are you?",
-   "say": "Hello. How are you?",
-   "sources": [
-    "a1_en_b1_v2_d7/d7_c11",
-    "a1_en_b1_v2_d8/d8_c10/review"
-   ]
-  },
-  {
-   "id": "friend_7354241730",
-   "role": "friend",
-   "text": "Hi!",
-   "say": "Hi.",
-   "sources": [
-    "a1_en_b1_v2_d1/d1_c05/review",
-    "a1_en_b1_v2_d1/d1_c11a",
-    "a1_en_b1_v2_d2/d2_c08/review",
-    "a1_en_b1_v2_d2/d2_c09/review"
-   ]
-  },
-  {
-   "id": "friend_368cadf120",
-   "role": "friend",
-   "text": "Hi! How are you?",
-   "say": "Hi. How are you?",
-   "sources": [
-    "a1_en_b1_v2_d8/d8_c10"
    ]
   },
   {
@@ -1417,11 +1397,7 @@
    "text": "How are you?",
    "say": "How are you?",
    "sources": [
-    "a1_en_b1_v2_d4/d4_c10",
-    "a1_en_b1_v2_d4/d4_c10/review",
-    "a1_en_b1_v2_d6/d6_c02",
-    "a1_en_b1_v2_d7/d7_c13",
-    "a1_en_b1_v2_d7/d7_c13/review"
+    "a1_en_b1_v2_d6/d6_c02"
    ]
   },
   {
@@ -1458,15 +1434,6 @@
    "say": "I live in Baku.",
    "sources": [
     "a1_en_b3_d6_2/b3_d6_p2/review"
-   ]
-  },
-  {
-   "id": "friend_6fa2b7f053",
-   "role": "friend",
-   "text": "I'm fine, thanks!",
-   "say": "I'm fine, thanks.",
-   "sources": [
-    "a1_en_b1_v2_d4/d4_c11"
    ]
   },
   {
@@ -1524,33 +1491,6 @@
    ]
   },
   {
-   "id": "friend_ef84c2a87e",
-   "role": "friend",
-   "text": "I'm OK, thanks!",
-   "say": "I'm OK, thanks.",
-   "sources": [
-    "a1_en_b1_v2_d4/d4_c11/review"
-   ]
-  },
-  {
-   "id": "friend_f1f1c37e6f",
-   "role": "friend",
-   "text": "I'm sorry!",
-   "say": "I'm sorry.",
-   "sources": [
-    "a1_en_b1_v2_d6/d6_c11/review"
-   ]
-  },
-  {
-   "id": "friend_ff268574c5",
-   "role": "friend",
-   "text": "I’m sorry!",
-   "say": "I’m sorry.",
-   "sources": [
-    "a1_en_b1_v2_d6/d6_c11/review"
-   ]
-  },
-  {
    "id": "friend_d9f5c06d32",
    "role": "friend",
    "text": "Is that right?",
@@ -1577,16 +1517,6 @@
     "a1_en_b1_v2_d3/d3_c13/review",
     "a1_en_b1_v2_d4/d4_c02",
     "a1_en_b1_v2_d5/d5_c13"
-   ]
-  },
-  {
-   "id": "friend_d40456a369",
-   "role": "friend",
-   "text": "No problem!",
-   "say": "No problem.",
-   "sources": [
-    "a1_en_b1_v2_d6/d6_c12",
-    "a1_en_b1_v2_d6/d6_c12/review"
    ]
   },
   {
@@ -1692,15 +1622,6 @@
    ]
   },
   {
-   "id": "friend_cbd030e277",
-   "role": "friend",
-   "text": "Sorry!",
-   "say": "Sorry.",
-   "sources": [
-    "a1_en_b1_v2_d6/d6_c11"
-   ]
-  },
-  {
    "id": "friend_c242c6d5f8",
    "role": "friend",
    "text": "Sorry?",
@@ -1710,48 +1631,12 @@
    ]
   },
   {
-   "id": "friend_423133b5d7",
-   "role": "friend",
-   "text": "Thank you!",
-   "say": "Thank you.",
-   "sources": [
-    "a1_en_b1_v2_d5/d5_c11"
-   ]
-  },
-  {
-   "id": "friend_08ee9b91c5",
-   "role": "friend",
-   "text": "Thank you! Bye!",
-   "say": "Thank you. Bye.",
-   "sources": [
-    "a1_en_b1_v2_d8/d8_c12"
-   ]
-  },
-  {
-   "id": "friend_13e7a52080",
-   "role": "friend",
-   "text": "Thanks!",
-   "say": "Thanks.",
-   "sources": [
-    "a1_en_b1_v2_d5/d5_c11/review"
-   ]
-  },
-  {
    "id": "friend_b1a2bf1df9",
    "role": "friend",
    "text": "Thanks! — You're welcome.",
    "say": "Thanks. You're welcome.",
    "sources": [
     "a1_en_b2_d2_2/u2d2_c10"
-   ]
-  },
-  {
-   "id": "friend_4612875177",
-   "role": "friend",
-   "text": "Thanks! Goodbye!",
-   "say": "Thanks. Goodbye.",
-   "sources": [
-    "a1_en_b1_v2_d8/d8_c12/review"
    ]
   },
   {
@@ -1833,7 +1718,6 @@
    "text": "What's your name?",
    "say": "What's your name?",
    "sources": [
-    "a1_en_b1_v2_d7/d7_c11/review",
     "a1_en_b1_v2_d8/d8_c13/review"
    ]
   },
@@ -1854,16 +1738,6 @@
    "say": "You too.",
    "sources": [
     "a1_en_b1_v2_d3/d3_c13"
-   ]
-  },
-  {
-   "id": "friend_9b38dfbe61",
-   "role": "friend",
-   "text": "You're welcome!",
-   "say": "You're welcome.",
-   "sources": [
-    "a1_en_b1_v2_d5/d5_c12",
-    "a1_en_b1_v2_d5/d5_c12/review"
    ]
   },
   {
@@ -1938,6 +1812,16 @@
    "say": "Are you Turkish?",
    "sources": [
     "a1_en_b3_d7/u3d7_c07"
+   ]
+  },
+  {
+   "id": "girl_bf9d60452d",
+   "role": "girl",
+   "text": "Bye!",
+   "say": "Bye.",
+   "sources": [
+    "a1_en_b1_v2_d1/d1_c08/review",
+    "a1_en_b1_v2_d1/d1_c11b"
    ]
   },
   {
@@ -2058,6 +1942,16 @@
    ]
   },
   {
+   "id": "girl_354e90ce05",
+   "role": "girl",
+   "text": "Goodbye!",
+   "say": "Goodbye.",
+   "sources": [
+    "a1_en_b1_v2_d1/d1_c08",
+    "a1_en_b1_v2_d1/d1_c11b/review"
+   ]
+  },
+  {
    "id": "girl_1fb6ca22e8",
    "role": "girl",
    "text": "H-E- double L-O.",
@@ -2135,10 +2029,11 @@
    "text": "Hello!",
    "say": "Hello.",
    "sources": [
+    "a1_en_b1_v2_d1/d1_c05",
+    "a1_en_b1_v2_d1/d1_c11a/review",
     "a1_en_b1_v2_d2/d2_c05/review",
     "a1_en_b1_v2_d4/d4_c02",
-    "a1_en_b1_v2_d8/d8_c05/review",
-    "a1_en_b4_d1_2/u4d1_c10/review"
+    "a1_en_b1_v2_d8/d8_c05/review"
    ]
   },
   {
@@ -2148,6 +2043,15 @@
    "say": "Hello. Email, please.",
    "sources": [
     "a1_en_b2_d8/u2d8_c12/review"
+   ]
+  },
+  {
+   "id": "girl_66a9dd8c11",
+   "role": "girl",
+   "text": "Hello! How are you?",
+   "say": "Hello. How are you?",
+   "sources": [
+    "a1_en_b1_v2_d8/d8_c10/review"
    ]
   },
   {
@@ -2201,6 +2105,8 @@
    "text": "Hi!",
    "say": "Hi.",
    "sources": [
+    "a1_en_b1_v2_d1/d1_c05/review",
+    "a1_en_b1_v2_d1/d1_c11a",
     "a1_en_b1_v2_d3/d3_c04/review",
     "a1_en_b1_v2_d3/d3_c13/review"
    ]
@@ -2222,6 +2128,7 @@
    "sources": [
     "a1_en_b1_v2_d4/d4_c07",
     "a1_en_b1_v2_d5/d5_c09",
+    "a1_en_b1_v2_d8/d8_c10",
     "a1_en_b1_exam/u1x_c07"
    ]
   },
@@ -2315,9 +2222,10 @@
    "say": "How are you?",
    "sources": [
     "a1_en_b1_v2_d4/d4_c06/review",
+    "a1_en_b1_v2_d4/d4_c10",
+    "a1_en_b1_v2_d4/d4_c10/review",
     "a1_en_b1_v2_d5/d5_c06/review",
-    "a1_en_b3_d1_2/u3d1_c10/review",
-    "a1_en_b4_d8/b4_d8_p3/review"
+    "a1_en_b3_d1_2/u3d1_c10/review"
    ]
   },
   {
@@ -2440,6 +2348,15 @@
    "sources": [
     "a1_en_b3_d3b/u3d3b_c15",
     "a1_en_b3_d3b/u3d3b_c13/review"
+   ]
+  },
+  {
+   "id": "girl_e24321d9d2",
+   "role": "girl",
+   "text": "I'm fine, thanks!",
+   "say": "I'm fine, thanks.",
+   "sources": [
+    "a1_en_b1_v2_d4/d4_c11"
    ]
   },
   {
@@ -2580,6 +2497,15 @@
    ]
   },
   {
+   "id": "girl_69628ee31b",
+   "role": "girl",
+   "text": "I'm OK, thanks!",
+   "say": "I'm OK, thanks.",
+   "sources": [
+    "a1_en_b1_v2_d4/d4_c11/review"
+   ]
+  },
+  {
    "id": "girl_6603f23e72",
    "role": "girl",
    "text": "I'm OK. Bye!",
@@ -2603,7 +2529,17 @@
    "text": "I'm sorry!",
    "say": "I'm sorry.",
    "sources": [
+    "a1_en_b1_v2_d6/d6_c11/review",
     "a1_en_b1_v2_d8/d8_c13/review"
+   ]
+  },
+  {
+   "id": "girl_8f3fbf2301",
+   "role": "girl",
+   "text": "I’m sorry!",
+   "say": "I’m sorry.",
+   "sources": [
+    "a1_en_b1_v2_d6/d6_c11/review"
    ]
   },
   {
@@ -2797,6 +2733,16 @@
    ]
   },
   {
+   "id": "girl_7d021deab8",
+   "role": "girl",
+   "text": "No problem!",
+   "say": "No problem.",
+   "sources": [
+    "a1_en_b1_v2_d6/d6_c12",
+    "a1_en_b1_v2_d6/d6_c12/review"
+   ]
+  },
+  {
    "id": "girl_38bf22c62a",
    "role": "girl",
    "text": "No problem.",
@@ -2839,6 +2785,24 @@
    "say": "One, two, three",
    "sources": [
     "a1_en_b2_d1b/u2d1b_c09"
+   ]
+  },
+  {
+   "id": "girl_c15c34f798",
+   "role": "girl",
+   "text": "Really? Nice!",
+   "say": "Really? Nice.",
+   "sources": [
+    "a1_en_b3_d5a/u3d5a_c08"
+   ]
+  },
+  {
+   "id": "girl_8d6d73884c",
+   "role": "girl",
+   "text": "Really? Thanks!",
+   "say": "Really? Thanks.",
+   "sources": [
+    "a1_en_b3_d5a/u3d5a_c08/review"
    ]
   },
   {
@@ -2892,6 +2856,7 @@
    "text": "Sorry!",
    "say": "Sorry.",
    "sources": [
+    "a1_en_b1_v2_d6/d6_c11",
     "a1_en_b1_v2_d8/d8_c05"
    ]
   },
@@ -2928,12 +2893,30 @@
    ]
   },
   {
+   "id": "girl_5f2da16a42",
+   "role": "girl",
+   "text": "Thank you! Bye!",
+   "say": "Thank you. Bye.",
+   "sources": [
+    "a1_en_b1_v2_d8/d8_c12"
+   ]
+  },
+  {
    "id": "girl_c7349710fd",
    "role": "girl",
    "text": "Thanks!",
    "say": "Thanks.",
    "sources": [
     "a1_en_b1_exam/u1x_c11"
+   ]
+  },
+  {
+   "id": "girl_6b3a11e9f7",
+   "role": "girl",
+   "text": "Thanks! Goodbye!",
+   "say": "Thanks. Goodbye.",
+   "sources": [
+    "a1_en_b1_v2_d8/d8_c12/review"
    ]
   },
   {
@@ -3733,10 +3716,10 @@
    ]
   },
   {
-   "id": "narrator_0f292c86d1",
+   "id": "narrator_0040080d62",
    "role": "narrator",
-   "text": "Bye, Luka!",
-   "say": "Bye, Luka.",
+   "text": "Bye, Lamir!",
+   "say": "Bye, Lamir.",
    "sources": [
     "a1_en_b1_v2_d1/d1_c06",
     "a1_en_b1_v2_d1/vocabulary"
@@ -6324,10 +6307,10 @@
    ]
   },
   {
-   "id": "narrator_3f18cabe8e",
+   "id": "narrator_ea5ebda9e8",
    "role": "narrator",
-   "text": "Hi, Luka!",
-   "say": "Hi, Luka.",
+   "text": "Hi, Lamir!",
+   "say": "Hi, Lamir.",
    "sources": [
     "a1_en_b1_v2_d1/vocabulary"
    ]
@@ -13640,10 +13623,10 @@
    ]
   },
   {
-   "id": "narrator_2f0a4c2226",
+   "id": "narrator_371bed6313",
    "role": "narrator",
-   "text": "Who's this? — This is Luka.",
-   "say": "Who's this? This is Luka.",
+   "text": "Who's this? — This is Lamir.",
+   "say": "Who's this? This is Lamir.",
    "sources": [
     "a1_en_b4_d1_2/u4d1_c12"
    ]
@@ -18078,17 +18061,7 @@
    "text": "Really? Nice!",
    "say": "Really? Nice.",
    "sources": [
-    "a1_en_b3_d5a/u3d5a_c08",
     "a1_en_b4_d7_2/u4d7_c11"
-   ]
-  },
-  {
-   "id": "strangerM_e081129e35",
-   "role": "strangerM",
-   "text": "Really? Thanks!",
-   "say": "Really? Thanks.",
-   "sources": [
-    "a1_en_b3_d5a/u3d5a_c08/review"
    ]
   },
   {

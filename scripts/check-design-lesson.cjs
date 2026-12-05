@@ -11,12 +11,12 @@ const names = require('../src/config/characters.ts');
 const { lesson1Design } = require('../src/data/lesson1Design.ts');
 const L = require('../src/utils/designLesson.ts');
 
-// --- Names (4 Dec 2026, user): B-İ-L-T — Bili, İlora, Luka, Tessa; a name left empty falls back to a neutral word.
-assert.deepEqual(['mascot', 'girl', 'boy', 'friend'].map(r => names.CHARACTERS[r].az), ['Bili', 'İlora', 'Luka', 'Tessa']);
-assert.equal(names.withNames('{G:gen} çantası, {B:dat} de, {F:abl} soruş'), 'İloranın çantası, Lukaya de, Tessadan soruş');
-assert.equal(names.withNames('Hi{en,G}! Bye{en,B}!'), 'Hi, Ilora! Bye, Luka!');
+// --- Names (4 Dec 2026, user): B-İ-L-T — Bili, İlora, Lamir (Luka until 5 Dec), Tessa; a name left empty falls back to a neutral word.
+assert.deepEqual(['mascot', 'girl', 'boy', 'friend'].map(r => names.CHARACTERS[r].az), ['Bili', 'İlora', 'Lamir', 'Tessa']);
+assert.equal(names.withNames('{G:gen} çantası, {B:dat} de, {F:abl} soruş'), 'İloranın çantası, Lamirə de, Tessadan soruş');
+assert.equal(names.withNames('Hi{en,G}! Bye{en,B}!'), 'Hi, Ilora! Bye, Lamir!');
 assert.equal(names.legacyNames('Mən Əliyəm. Əlinin adı. Əliyə de. Leyladır. Leylagildən. Ona görə adı Ali-dir.'),
-  'Mən Lukayam. Lukanın adı. Lukaya de. İloradır. İloragildən. Ona görə adı Lukadır.');
+  'Mən Lamirəm. Lamirin adı. Lamirə de. İloradır. İloragildən. Ona görə adı Lamirdir.');
 assert.equal(names.legacyNames('Hello. My name is Leyla. Alice'), 'Hello. My name is Ilora. Alice');
 assert.equal(names.legacyNames('Səsdə “I’m Leyla” deyilir: “Mən Leylayam”.'), 'Səsdə “I’m Ilora” deyilir: “Mən İlorayam”.');
 assert.equal(names.legacyNames('Salam, Leyla!'), 'Salam, İlora!');
@@ -57,10 +57,11 @@ assert.deepEqual(ids.required, ['d1_c03', 'd1_c04', 'd1_c07a', 'd1_c07b', 'd1_c0
 assert.deepEqual(ids.optional, ['d1_c05', 'd1_c08', 'd1_c11a', 'd1_c11b']);
 const card = id => flow.find(c => c.id === id);
 const doc = fs.readFileSync(require.resolve('../docs/BirTalk_Ders_1_Yekun.md'), 'utf8');
-// Every learner-facing explanation sentence exists in the final document (names written as BirFox there).
+// Every learner-facing explanation sentence exists in the final document (the partner written as BirFox there;
+// since 5 Dec 2026 the partner is İlora {G}, no longer the mascot {M}).
 const docText = doc.replace(/BirFox(-[a-zəüöı]+)?/g, 'X');
 for (const c of lesson1Design.cards) for (const v of c.variants ?? []) for (const part of ['rule', 'reason', 'example']) {
-  const sentence = v.explain[part].replace(/\{[Mm](:\w+)?\}/g, 'X').replace(/\{B\}/g, 'Kənan').replace('{purpose}', '{salam vermək / sağollaşmaq}');
+  const sentence = v.explain[part].replace(/\{[MmGg](:\w+)?\}/g, 'X').replace(/\{B\}/g, 'Kənan').replace('{purpose}', '{salam vermək / sağollaşmaq}');
   assert.ok(docText.includes(sentence), `${c.id} ${part} copied from the document: ${sentence}`);
 }
 // Every task has a hint and a five-part explanation; retries keep id, type and modality.
@@ -77,7 +78,7 @@ const c3 = card('d1_c03');
 assert.equal(L.gradeChoice(c3, 'Salam verir.').status, 'correct');
 const wrong3 = L.gradeChoice(c3, 'Sağollaşır.');
 assert.equal(wrong3.status, 'wrong'); assert.equal(wrong3.explain.yourAnswer, 'Sağollaşır.');
-assert.equal(wrong3.short, 'Hi salamlaşmaq üçündür. Bu səsdə Bili salam verir.');
+assert.equal(wrong3.short, 'Hi salamlaşmaq üçündür. Bu səsdə İlora salam verir.');
 // Every choice has three options; each wrong option gets an explanation that names it correctly.
 for (const t of lesson.cards.filter(c => c.type === 'choice')) {
   for (const task of [t, L.reviewTask(lesson, t.id)]) {
@@ -111,7 +112,7 @@ assert.equal(L.gradeText(c7b, 'Goodbye').explain.rule, 'Eşitdiyini yazmaq tapş
 assert.equal(L.gradeText(c7b, 'Hello').explain.rule, 'Səsdə eşitdiyin sözü yaz.');
 const c9 = card('d1_c09');
 assert.equal(L.gradeText(c9, 'Bye!').status, 'correct');
-assert.equal(L.gradeText(c9, 'Hi').explain.reason, 'Luka gedir, salam isə görüşü bitirmir.');
+assert.equal(L.gradeText(c9, 'Hi').explain.reason, 'Lamir gedir, salam isə görüşü bitirmir.');
 const c10 = card('d1_c10');
 assert.equal(L.gradeTwo(c10, { d1_c10a: 'Hello!', d1_c10b: 'Bye!' }).status, 'correct');
 const swapped = L.gradeTwo(c10, { d1_c10a: 'Bye!', d1_c10b: 'Hi!' });
@@ -125,7 +126,7 @@ const kept = L.gradeTwo(L.reviewTask(lesson, 'd1_c10'), { d1_c10a: 'xx', d1_c10b
 assert.equal(kept.fields.d1_c10a.status, 'correct'); assert.equal(kept.status, 'correct');
 const c11b = card('d1_c11b');
 assert.equal(L.gradeText(c11b, 'by', true).status, 'correct');
-assert.equal(L.gradeText(c11b, 'Hello', true).explain.example, 'Bilidən ayrılırsan: “Goodbye!”');
+assert.equal(L.gradeText(c11b, 'Hello', true).explain.example, 'İloradan ayrılırsan: “Goodbye!”');
 
 // --- Statuses.
 assert.equal(L.taskStatus({ first: 'correct' }), 'independent');

@@ -8,7 +8,7 @@ import { Stack, useFocusEffect, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { setAudioModeAsync } from 'expo-audio';
 import { audioFor, playAudioFile, stopAudioFile } from '../../utils/lessonAudio';
-import { roleForText } from '../../utils/voiceRole';
+import { partnerOf, roleForText } from '../../utils/voiceRole';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, BackHandler, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from '../AppText';
@@ -772,16 +772,17 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     const quoteAt = lines.findIndex(l => /“[^”]+”/.test(l) && /(deyir|yazır|soruşur|edir)\s*:/.test(l));
     const quote = quoteAt >= 0 ? lines[quoteAt].match(/“([^”]+)”/)![1] : undefined;
     const subject = quoteAt >= 0 ? lines[quoteAt].split(/\s/)[0] : '';
-    // The mascot is the teacher (Müəllim izahı) — never a speaker in a task: such lines are the friend {F} (28 Nov 2026).
-    const quoteWho: Who = /^Qız/.test(subject) ? 'G' : /^Oğlan/.test(subject) ? 'B' : task.speaker === 'mascot' ? 'F' : 'other';
+    // The mascot is the teacher (Müəllim izahı) — never a speaker in a task: the partner is İlora, Lamir or Tessa (5 Dec 2026).
+    const partner = partnerOf(task);
+    const quoteWho: Who = /^Qız/.test(subject) ? 'G' : /^Oğlan/.test(subject) ? 'B' : partner ?? 'other';
     const clean = lines.map((l, i) => i === quoteAt ? l.replace(/\s*:\s*“[^”]+”/, '.').replace(/\.\.$/, '.') : l);
     const context = clean.length > 1 ? clean[0] : '';
     const instruction = clean.length > 1 ? clean.slice(1).join('\n') : clean[0];
     // Voice tasks: the counterpart's line is shown in a bubble (it is not listening evidence).
     const voiceBubble = task.type === 'voice' && audio && !repeat;
     const bubbleText = voiceBubble ? audio! : quote;
-    const bubbleWho: Who = voiceBubble ? (task.speaker === 'mascot' ? 'F' : 'other') : quoteWho;
-    const mascotTalks = task.speaker === 'mascot' && !audio && !quote;
+    const bubbleWho: Who = voiceBubble ? partner ?? 'other' : quoteWho;
+    const mascotTalks = Boolean(partner) && !audio && !quote;
     // A WRITTEN quote (“mesajda yazır: …”) is a message, not speech (27 Nov 2026, rule 6): it is shown as a chat
     // with the sender's name and avatar — no ▶ and no sound wave.
     const written = quoteAt >= 0 && /(mesaj|yazır|yazıb|yazdı)/i.test(lines[quoteAt]);
@@ -817,7 +818,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       {/* Matching screens show only the instruction (user, 25 Nov 2026): the situation line adds nothing there. */}
       {/* Plain matching screens show no task line (3 Dec 2026, user): the title and the “Mənasını seç...” slot say it. */}
       {/* Compact “Söhbəti sırala” (3 Dec 2026, screen check 17–98 pt): its fixed instruction line goes, like plain matching. */}
-      {task.type === 'match' && ((task.mode !== 'order' && task.mode !== 'reply') || (tight && task.mode === 'order' && !task.gaps)) && !mascotTalks ? null : mascotTalks ? <SayBubble who="F" text={instruction} /> : <SituationCard lines={task.type === 'match'
+      {task.type === 'match' && ((task.mode !== 'order' && task.mode !== 'reply') || (tight && task.mode === 'order' && !task.gaps)) && !mascotTalks ? null : mascotTalks ? <SayBubble who={partner!} text={instruction} /> : <SituationCard lines={task.type === 'match'
         ? [task.mode === 'order' ? (task.gaps ? 'Boşluğa toxun, sonra sözü seç.' : 'Balonlara toxun, söhbəti sıraya düz.')
           : task.mode === 'reply' ? 'Cümləyə toxun, sonra cavabını seç.' : 'İfadəyə toxun, sonra mənasını seç.'] : clean} dense={dense} />}
       {mascotTalks && context ? <SituationCard lines={[context]} /> : null}

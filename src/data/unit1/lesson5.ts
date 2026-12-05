@@ -134,14 +134,14 @@ export const lesson5: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'd5_c11', number: 11, speaker: 'mascot', title: 'Təşəkkürə cavab ver', why: 'Təşəkkürə düzgün cavab verdin.', hint: 'Təşəkkürə “Dəyməz” mənasında cavab ver.',
-      prompt: '{M:dat} kömək etdin. O deyir: “Thank you!”\nCavab ver.', audio: 'Thank you!', sample: "You're welcome.", rule: welcome,
+      type: 'voice', id: 'd5_c11', number: 11, speaker: 'B', title: 'Təşəkkürə cavab ver', why: 'Təşəkkürə düzgün cavab verdin.', hint: 'Təşəkkürə “Dəyməz” mənasında cavab ver.',
+      prompt: '{B:dat} kömək etdin. O deyir: “Thank you!”\nCavab ver.', audio: 'Thank you!', sample: "You're welcome.", rule: welcome,
       variants: [
         insteadOf('thanks', 'Təşəkkürü qaytarmırsan — cavab verirsən.', ex("You're welcome.", 'Təşəkkürə təşəkkürlə yox, “Dəyməz” ilə cavab verilir.', 'Thank you → You’re welcome.', "You're welcome.")),
         other('Təşəkkürə cavab: You’re welcome.', ex("You're welcome.", 'Sən kömək etdin, ona görə “Dəyməz” deyirsən.', 'Thank you → You’re welcome.', "You're welcome.")),
       ],
       review: {
-        speaker: 'mascot', title: 'Təşəkkürə cavab ver', why: 'Təşəkkürə düzgün cavab verdin.', hint: 'Təşəkkürə “Dəyməz” mənasında cavab ver.', prompt: '{M:dat} su verdin. O deyir: “Thanks!”\nCavab ver.', audio: 'Thanks!', rule: welcome,
+        speaker: 'B', title: 'Təşəkkürə cavab ver', why: 'Təşəkkürə düzgün cavab verdin.', hint: 'Təşəkkürə “Dəyməz” mənasında cavab ver.', prompt: '{B:dat} su verdin. O deyir: “Thanks!”\nCavab ver.', audio: 'Thanks!', rule: welcome,
         variants: [other('Təşəkkürə cavab: You’re welcome.', ex("You're welcome.", 'Sən kömək etdin, ona görə “Dəyməz” deyirsən.', 'Thanks → You’re welcome.', "You're welcome."))],
       },
     },
@@ -159,11 +159,11 @@ export const lesson5: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'd5_c12', number: 12, speaker: 'mascot', title: 'Nümunəsiz təşəkkür et', why: 'Təşəkkürü özün dedin.', hint: 'Sənə kömək edəndə nə deyirsən?',
-      prompt: '{M} sənə çətir verir.\nTəşəkkür et.', rule: thanks, reply: "You're welcome!",
+      type: 'voice', id: 'd5_c12', number: 12, speaker: 'B', title: 'Nümunəsiz təşəkkür et', why: 'Təşəkkürü özün dedin.', hint: 'Sənə kömək edəndə nə deyirsən?',
+      prompt: '{B} sənə çətir verir.\nTəşəkkür et.', rule: thanks, reply: "You're welcome!",
       variants: [other('Təşəkkür ifadəsi de.', ex('Thank you! / Thanks!', 'Sənə nəsə verəndə təşəkkür edirsən.', 'Kimsə sənə kömək edəndə və ya nəsə verəndə təşəkkür edirsən.', 'Thank you!'))],
       review: {
-        speaker: 'mascot', title: 'Nümunəsiz təşəkkür et', why: 'Təşəkkürü özün dedin.', hint: 'Sənə kömək edəndə nə deyirsən?', prompt: '{M} sənə qapını açır.\nTəşəkkür et.', rule: thanks, reply: "You're welcome!",
+        speaker: 'B', title: 'Nümunəsiz təşəkkür et', why: 'Təşəkkürü özün dedin.', hint: 'Sənə kömək edəndə nə deyirsən?', prompt: '{B} sənə qapını açır.\nTəşəkkür et.', rule: thanks, reply: "You're welcome!",
         variants: [other('Təşəkkür ifadəsi de.', ex('Thank you! / Thanks!', 'Sənə kömək edəndə təşəkkür edirsən.', 'Kimsə sənə kömək edəndə və ya nəsə verəndə təşəkkür edirsən.', 'Thanks!'))],
       },
     },

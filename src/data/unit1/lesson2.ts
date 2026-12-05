@@ -102,20 +102,20 @@ export const lesson2: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'd2_c08', number: 8, speaker: 'mascot', title: 'Özünü səslə təqdim et', why: 'Salam verdin və adını dedin.', hint: 'Əvvəl salam, sonra adın.',
+      type: 'voice', id: 'd2_c08', number: 8, speaker: 'B', title: 'Özünü səslə təqdim et', why: 'Salam verdin və adını dedin.', hint: 'Əvvəl salam, sonra adın.',
       prompt: 'Yeni tanışın salam verir.\nSalam ver və adını de.', audio: 'Hello!', sample: "Hello! I'm [ad]", rule: greetIntroEarly,
       variants: [other('Salam və adın ikisi də lazımdır.', ex("Hello! I'm [ad]", 'Tanışın salam verdi, sən də salam verib adını deyirsən.', 'Salam + I’m + adın.', 'Hi! I’m [ad]'))],
       review: {
-        speaker: 'mascot', title: 'Özünü səslə təqdim et', why: 'Salam verdin və adını dedin.', hint: 'Əvvəl salam, sonra adın.', prompt: 'Kursda yeni yoldaşın salam verir.\nSalam ver və adını de.', audio: 'Hi!', sample: "Hi! My name is [ad]", rule: greetIntro,
+        speaker: 'B', title: 'Özünü səslə təqdim et', why: 'Salam verdin və adını dedin.', hint: 'Əvvəl salam, sonra adın.', prompt: 'Kursda yeni yoldaşın salam verir.\nSalam ver və adını de.', audio: 'Hi!', sample: "Hi! My name is [ad]", rule: greetIntro,
         variants: [other('Salam və adın ikisi də lazımdır.', ex("Hi! My name is [ad]", 'Yoldaşın salam verdi, sən də salam verib adını deyirsən.', 'Salam + I’m / My name is + adın.', "Hello! I'm [ad]"))],
       },
     },
     {
-      type: 'voice', id: 'd2_c09', number: 9, speaker: 'mascot', title: 'Nümunəsiz de', why: 'Özünü nümunəsiz təqdim etdin.', hint: 'Əvvəl salam, sonra adın.',
+      type: 'voice', id: 'd2_c09', number: 9, speaker: 'B', title: 'Nümunəsiz de', why: 'Özünü nümunəsiz təqdim etdin.', hint: 'Əvvəl salam, sonra adın.',
       prompt: 'Kursda yeni müəllimlə tanış olursan.\nSalam ver və adını de.', rule: greetIntro, reply: 'Hello!',
       variants: [other('Salam və adın ikisi də lazımdır.', ex("Hello! I'm [ad]", 'Tanışlıqda əvvəl salam, sonra ad gəlir.', 'Salam + I’m / My name is + adın.', 'Hi! My name is [ad]'))],
       review: {
-        speaker: 'mascot', title: 'Nümunəsiz de', why: 'Özünü nümunəsiz təqdim etdin.', hint: 'Əvvəl salam, sonra adın.', prompt: 'Yeni qrupla tanış olursan.\nSalam ver və adını de.', rule: greetIntro, reply: 'Hi!',
+        speaker: 'B', title: 'Nümunəsiz de', why: 'Özünü nümunəsiz təqdim etdin.', hint: 'Əvvəl salam, sonra adın.', prompt: 'Yeni qrupla tanış olursan.\nSalam ver və adını de.', rule: greetIntro, reply: 'Hi!',
         variants: [other('Salam və adın ikisi də lazımdır.', ex("Hi! I'm [ad]", 'Tanışlıqda əvvəl salam, sonra ad gəlir.', 'Salam + I’m / My name is + adın.', 'Hello! My name is [ad]'))],
       },
     },

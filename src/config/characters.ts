@@ -25,11 +25,11 @@ interface CharacterConfig {
 export const CHARACTERS: Record<CharacterRole, CharacterConfig> = {
   // Main mascot: orange hood, brown face, yellow oval eyes. Name “Bili” (4 Dec 2026, user); suffixes attach: Bilinin, Biliyə.
   mascot: { az: 'Bili', en: '', hyphen: false, fallback: { nom: 'dostun', gen: 'dostunun', dat: 'dostuna', acc: 'dostunu', abl: 'dostundan', loc: 'dostunda' } },
-  // Names (4 Dec 2026, user): B-İ-L-T — Bili, İlora, Luka, Tessa (BilTalk). None of them is used elsewhere in lessons.
+  // Names (4 Dec 2026, user): B-İ-L-T — Bili, İlora, Lamir, Tessa (BilTalk; the boy was Luka until 5 Dec 2026). None of them is used elsewhere in lessons.
   // Silver-haired girl in purple.
   girl: { az: 'İlora', en: 'Ilora', hyphen: false, temp: 'İlora', heard: ['elora', 'alora', 'illora'], fallback: { nom: 'qız', gen: 'qızın', dat: 'qıza', acc: 'qızı', abl: 'qızdan', loc: 'qızda' } },
   // Boy in orange.
-  boy: { az: 'Luka', en: '', hyphen: false, temp: 'Luka', heard: ['luca', 'louka'], fallback: { nom: 'oğlan', gen: 'oğlanın', dat: 'oğlana', acc: 'oğlanı', abl: 'oğlandan', loc: 'oğlanda' } },
+  boy: { az: 'Lamir', en: '', hyphen: false, temp: 'Lamir', heard: ['lameer', 'lamear', 'lemir', 'la mir', 'lamia'], fallback: { nom: 'oğlan', gen: 'oğlanın', dat: 'oğlana', acc: 'oğlanı', abl: 'oğlandan', loc: 'oğlanda' } },
   // Third recurring human (18 Nov 2026, user): the foreign friend — a woman from the USA who speaks English.
   // Used from Bölmə 4 on, where the learner already knows her. One-time foreign speakers stay unnamed (“Yeni tanış”).
   friend: { az: 'Tessa', en: '', hyphen: false, temp: 'Tessa', heard: ['tesa', 'tessah'], fallback: { nom: 'dostun', gen: 'dostunun', dat: 'dostuna', acc: 'dostunu', abl: 'dostundan', loc: 'dostunda' } }, // no “xarici” (user, 25 Nov 2026)
@@ -85,7 +85,7 @@ export function nameVariants(name: string, config = CHARACTERS): string[] {
 }
 
 // Older lessons (Bölmə 1 packets and exams) have the placeholder names Leyla (girl) and Əli / Ali (boy) written into
-// their data. Once a name is chosen it replaces them, and suffixes follow the new name's vowels (Əlinin → Lukanın).
+// their data. Once a name is chosen it replaces them, and suffixes follow the new name's vowels and ending (Əlinin → Lamirin, Əliyəm → Lamirəm).
 const LETTERS = '[a-zəıöüğçş]';
 function harmonize(suffix: string, name: string): string {
   const lastAz = [...name.toLocaleLowerCase('az')].reverse().find(ch => VOWELS.includes(ch)) ?? 'a';
@@ -110,7 +110,10 @@ function swapName(text: string, pattern: RegExp, role: CharacterRole, config: ty
   const c = config[role];
   return text.replace(pattern, (_all, dash: string | undefined, suffix: string | undefined, offset: number) => {
     const name = !suffix && englishAt(text, offset) ? characterEn(role, config) : c.az;
-    return `${name}${suffix && c.hyphen ? '-' : ''}${suffix ? harmonize(suffix, name) : ''}`;
+    // The old names end in a vowel (Leyla, Əli): after a consonant the buffer n / y goes (Əlinin → Lamirin, Əliyə → Lamirə).
+    const consonantEnd = !VOWELS.includes((name.toLocaleLowerCase('az').slice(-1)));
+    const tail = suffix && consonantEnd ? suffix.replace(/^[ny](?=[aıoueəiöü])/, '') : suffix;
+    return `${name}${tail && c.hyphen ? '-' : ''}${tail ? harmonize(tail, name) : ''}`;
   });
 }
 export function legacyNames<T>(value: T, config = CHARACTERS): T {

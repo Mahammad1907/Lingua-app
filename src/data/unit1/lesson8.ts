@@ -137,15 +137,15 @@ export const lesson8: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'd8_c10', number: 10, speaker: 'mascot', title: 'Söhbət: salam və hal', why: 'Salam verdin, halını dedin və soruşdun.', hint: 'Üç hissə: salam, öz halın, sualı geri qaytar.',
-      prompt: '{M} ziyafətdə səni görür.\nSalam ver, halını de və onu da soruş.', audio: 'Hi! How are you?', rule: goal(['greet', 'feeling', 'askFeeling'], ["Hi! I'm fine, thanks. And you?"]),
+      type: 'voice', id: 'd8_c10', number: 10, speaker: 'G', title: 'Söhbət: salam və hal', why: 'Salam verdin, halını dedin və soruşdun.', hint: 'Üç hissə: salam, öz halın, sualı geri qaytar.',
+      prompt: '{G} ziyafətdə səni görür.\nSalam ver, halını de və onu da soruş.', audio: 'Hi! How are you?', rule: goal(['greet', 'feeling', 'askFeeling'], ["Hi! I'm fine, thanks. And you?"]),
       variants: [
         insteadOf('farewell', 'Görüş yeni başlayır.', ex("Hi! I'm fine, thanks. And you?", 'Sağollaşma sonda olur.', 'Salam + halın + And you?', "Hello! I'm OK. And you?")),
-        other('Üç hissə: salam, halın, sual.', ex("Hi! I'm fine, thanks. And you?", '{M} salam verib halını soruşdu.', 'Salam + halın + And you?', "Hello! I'm OK. And you?")),
+        other('Üç hissə: salam, halın, sual.', ex("Hi! I'm fine, thanks. And you?", '{G} salam verib halını soruşdu.', 'Salam + halın + And you?', "Hello! I'm OK. And you?")),
       ],
       review: {
-        speaker: 'mascot', title: 'Söhbət: salam və hal', why: 'Salam verdin, halını dedin və soruşdun.', hint: 'Üç hissə: salam, öz halın, sualı geri qaytar.', prompt: 'Ertəsi gün {m} yenə soruşur.\nSalam ver, halını de və onu da soruş.', audio: 'Hello! How are you?', rule: goal(['greet', 'feeling', 'askFeeling'], ["Hello! I'm OK. And you?"]),
-        variants: [other('Üç hissə: salam, halın, sual.', ex("Hello! I'm OK. And you?", '{M} salam verib halını soruşdu.', 'Salam + halın + And you?', "Hi! I'm fine, thanks. And you?"))],
+        speaker: 'G', title: 'Söhbət: salam və hal', why: 'Salam verdin, halını dedin və soruşdun.', hint: 'Üç hissə: salam, öz halın, sualı geri qaytar.', prompt: 'Ertəsi gün {g} yenə soruşur.\nSalam ver, halını de və onu da soruş.', audio: 'Hello! How are you?', rule: goal(['greet', 'feeling', 'askFeeling'], ["Hello! I'm OK. And you?"]),
+        variants: [other('Üç hissə: salam, halın, sual.', ex("Hello! I'm OK. And you?", '{G} salam verib halını soruşdu.', 'Salam + halın + And you?', "Hi! I'm fine, thanks. And you?"))],
       },
     },
     {
@@ -171,14 +171,14 @@ export const lesson8: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'd8_c12', number: 12, speaker: 'mascot', title: 'Söhbət: sağollaşma', why: 'Təşəkkürə cavab verib sağollaşdın.', hint: 'Əvvəl təşəkkürə cavab ver, sonra sağollaş.',
-      prompt: 'Ziyafət sənin evindədir və bitir. {M} deyir: “Thank you! Bye!”\nCavab ver və sağollaş.', audio: 'Thank you! Bye!', rule: goal(['welcome', 'farewell'], ["You're welcome. Bye!"]),
+      type: 'voice', id: 'd8_c12', number: 12, speaker: 'G', title: 'Söhbət: sağollaşma', why: 'Təşəkkürə cavab verib sağollaşdın.', hint: 'Əvvəl təşəkkürə cavab ver, sonra sağollaş.',
+      prompt: 'Ziyafət sənin evindədir və bitir. {G} deyir: “Thank you! Bye!”\nCavab ver və sağollaş.', audio: 'Thank you! Bye!', rule: goal(['welcome', 'farewell'], ["You're welcome. Bye!"]),
       variants: [
         insteadOf('greet', 'Ziyafət bitir — salam yox, sağollaşma.', ex("You're welcome. Bye!", 'Görüş bitir.', 'You’re welcome + Bye!', "You're welcome. Goodbye!")),
-        other('İki hissə: cavab və sağollaşma.', ex("You're welcome. Bye!", '{M} təşəkkür edib sağollaşdı.', 'You’re welcome + Bye!', "You're welcome. Goodbye!")),
+        other('İki hissə: cavab və sağollaşma.', ex("You're welcome. Bye!", '{G} təşəkkür edib sağollaşdı.', 'You’re welcome + Bye!', "You're welcome. Goodbye!")),
       ],
       review: {
-        speaker: 'mascot', title: 'Söhbət: sağollaşma', why: 'Təşəkkürə cavab verib sağollaşdın.', hint: 'Əvvəl təşəkkürə cavab ver, sonra sağollaş.', prompt: 'Qonaqlar gedir. {M} deyir: “Thanks! Goodbye!”\nCavab ver və sağollaş.', audio: 'Thanks! Goodbye!', rule: goal(['welcome', 'farewell'], ["You're welcome. Goodbye!"]),
+        speaker: 'G', title: 'Söhbət: sağollaşma', why: 'Təşəkkürə cavab verib sağollaşdın.', hint: 'Əvvəl təşəkkürə cavab ver, sonra sağollaş.', prompt: 'Qonaqlar gedir. {G} deyir: “Thanks! Goodbye!”\nCavab ver və sağollaş.', audio: 'Thanks! Goodbye!', rule: goal(['welcome', 'farewell'], ["You're welcome. Goodbye!"]),
         variants: [other('İki hissə: cavab və sağollaşma.', ex("You're welcome. Goodbye!", 'Təşəkkürə cavab verib sağollaşırsan.', 'You’re welcome + Goodbye!', "You're welcome. Bye!"))],
       },
     },

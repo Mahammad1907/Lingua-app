@@ -99,13 +99,13 @@ export const lesson5a: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u3d5a_c08', number: 8, title: 'Səslə cavab', why: 'Kişi haqqında haradan olduğunu dedin.', hint: 'Kişi haqqında danışırsan; sonra ölkənin adı gəlir.',
-      prompt: 'Video zəngdə {M} ekrandakı kişini soruşur. O kişi Gürcüstandandır.\nDe: o, Gürcüstandandır.', reply: 'Really? Nice!',
+      type: 'voice', id: 'u3d5a_c08', number: 8, speaker: 'G', title: 'Səslə cavab', why: 'Kişi haqqında haradan olduğunu dedin.', hint: 'Kişi haqqında danışırsan; sonra ölkənin adı gəlir.',
+      prompt: 'Video zəngdə {G} ekrandakı kişini soruşur. O kişi Gürcüstandandır.\nDe: o, Gürcüstandandır.', reply: 'Really? Nice!',
       rule: heFrom('Georgia'),
       variants: [wrongPerson('she', 'Georgia'), noIs("He's from Georgia."), other("He's from + ölkə.", ex("He's from Georgia.", 'Kişi haqqında He’s from, sonra ölkə.', "He's from Georgia. — kişi; She is from Georgia. — qadın.", "He's from Turkey."))],
       review: {
         title: 'Səslə cavab', why: 'Kişi haqqında haradan olduğunu dedin.', hint: 'Yanındakı adam kişidir; sonra ölkənin adı gəlir.',
-        prompt: 'Qatarda dostun yanındakı yaşlı kişini soruşur. Kişi Rusiyadandır.\nDe: o, Rusiyadandır.', reply: 'Really? Thanks!',
+        prompt: 'Qatarda {G} yanındakı yaşlı kişini soruşur. Kişi Rusiyadandır.\nDe: o, Rusiyadandır.', reply: 'Really? Thanks!',
         rule: heFrom('Russia'),
         variants: [wrongPerson('she', 'Russia'), noIs("He's from Russia."), other("He's from + ölkə.", ex("He's from Russia.", 'Kişi haqqında He’s from, sonra ölkə.', "He's from Russia. — kişi; She's from Russia. — qadın.", "He's from Turkey."))],
       },
