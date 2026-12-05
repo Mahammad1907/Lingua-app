@@ -7,7 +7,7 @@ Takes the .wav files made in Colab (colab/ses_yarat.ipynb) and writes assets/aud
      than the 0.4 s meter window is measured played 4 times in a row) and one plain gain is applied, so the voice is not
      pumped; when a peak would pass -1 dBTP a fast limiter takes off at most 6 dB, beyond that the gain is lowered;
      the finished .m4a is measured again and made quieter if AAC pushed a peak over -1 dBFS;
-  3. mono AAC 64 kbps .m4a, 44.1 kHz (plays on iPhone and Android).
+  3. mono AAC .m4a, 44.1 kHz (plays on iPhone and Android): 96 kbps since 5 Dec 2026 (64 kbps before; less hiss).
   0. first each role is slowed to ~140 words a minute (TEMPO, rubberband: pitch unchanged).
 
 Usage: python3 scripts/process-audio.py <folder with wav/ and audio_manifest.json> [--only id1,id2]
@@ -28,7 +28,9 @@ OUT = os.environ.get('AUDIO_OUT') or os.path.join(ROOT, 'assets', 'audio')
 # rubberband slows the voice down without changing its pitch. 1 = as generated.
 # DNSMOS check (5 Dec): girl/boy/friend at 0.7–0.78 lost clarity (signal 2.95 → 2.14 for boy); at ~0.9 nothing is lost,
 # so they are slowed only a little (user's choice) — the 0.75x button in the app is for slower listening.
-TEMPO = {'mascot': 0.94, 'girl': 0.92, 'boy': 0.90, 'friend': 0.90, 'narrator': 0.94, 'strangerF': 0.92, 'strangerM': 0.85}
+# New İlora / Lamir / Tessa voices (5 Dec 2026): DNSMOS of their lines drops below tempo 0.85 (girl 2.70 → 2.47 at 0.85),
+# so girl/boy 0.9 and friend 0.85 (Tessa speaks fastest).
+TEMPO = {'mascot': 0.94, 'girl': 0.90, 'boy': 0.90, 'friend': 0.85, 'narrator': 0.94, 'strangerF': 0.92, 'strangerM': 0.85}
 if os.environ.get('AUDIO_TEMPO'):
     TEMPO = {role: float(os.environ['AUDIO_TEMPO']) for role in TEMPO}
 TARGET = -16.0
@@ -80,7 +82,7 @@ def process(src, dst, role=''):
     for _ in range(4):
         chain = f'{TRIM},volume={gain:.2f}dB' + (f',{LIMITER}' if peak + gain > PEAK else '')
         subprocess.run(['ffmpeg', '-hide_banner', '-v', 'error', '-y', '-i', src, '-af', chain,
-                        '-ac', '1', '-ar', '44100', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', dst],
+                        '-ac', '1', '-ar', '44100', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', dst],
                        check=True)
         out = file_peak(dst)
         if out <= PEAK:
