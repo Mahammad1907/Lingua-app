@@ -23,9 +23,10 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.environ.get('AUDIO_OUT') or os.path.join(ROOT, 'assets', 'audio')
-# Speed per role (5 Dec 2026, user: “too fast”). The model speaks at ~170–230 words a minute; A1 learners need ~140.
+# Speed per role (5 Dec 2026, user: “too fast”). The model speaks at ~170–230 words a minute; A1 learners need ~140;
+# at 140 the user found it too slow (5 Dec), so ~155.
 # rubberband slows the voice down without changing its pitch. 1 = as generated.
-TEMPO = {'mascot': 0.85, 'girl': 0.70, 'boy': 0.64, 'friend': 0.62, 'narrator': 0.85, 'strangerF': 0.83, 'strangerM': 0.77}
+TEMPO = {'mascot': 0.94, 'girl': 0.78, 'boy': 0.71, 'friend': 0.69, 'narrator': 0.94, 'strangerF': 0.92, 'strangerM': 0.85}
 if os.environ.get('AUDIO_TEMPO'):
     TEMPO = {role: float(os.environ['AUDIO_TEMPO']) for role in TEMPO}
 TARGET = -16.0
