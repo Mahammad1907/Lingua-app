@@ -8,6 +8,7 @@ Takes the .wav files made in Colab (colab/ses_yarat.ipynb) and writes assets/aud
      pumped; when a peak would pass -1 dBTP a fast limiter takes off at most 6 dB, beyond that the gain is lowered;
      the finished .m4a is measured again and made quieter if AAC pushed a peak over -1 dBFS;
   3. mono AAC 64 kbps .m4a, 44.1 kHz (plays on iPhone and Android).
+  0. first each role is slowed to ~140 words a minute (TEMPO, rubberband: pitch unchanged).
 
 Usage: python3 scripts/process-audio.py <folder with wav/ and audio_manifest.json> [--only id1,id2]
 Needs ffmpeg. Prints a short report; files whose loudness could not reach -16 LUFS are listed.
@@ -18,8 +19,15 @@ import re
 import subprocess
 import sys
 
+import tempfile
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'assets', 'audio')
+OUT = os.environ.get('AUDIO_OUT') or os.path.join(ROOT, 'assets', 'audio')
+# Speed per role (5 Dec 2026, user: “too fast”). The model speaks at ~170–230 words a minute; A1 learners need ~140.
+# rubberband slows the voice down without changing its pitch. 1 = as generated.
+TEMPO = {'mascot': 0.85, 'girl': 0.70, 'boy': 0.64, 'friend': 0.62, 'narrator': 0.85, 'strangerF': 0.83, 'strangerM': 0.77}
+if os.environ.get('AUDIO_TEMPO'):
+    TEMPO = {role: float(os.environ['AUDIO_TEMPO']) for role in TEMPO}
 TARGET = -16.0
 PEAK = -1.0
 TRIM = ('silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,'
@@ -45,7 +53,18 @@ def file_peak(path):
     return float(re.findall(r'Peak:\s+(-?[\d.]+|-inf) dBFS', run.stderr)[-1].replace('-inf', '-200'))
 
 
-def process(src, dst):
+def slow(src, role, tmp):
+    tempo = TEMPO.get(role, 1)
+    if tempo >= 0.999:
+        return src
+    subprocess.run(['ffmpeg', '-hide_banner', '-v', 'error', '-y', '-i', src, '-af', f'rubberband=tempo={tempo}:detector=soft:window=long',
+                    tmp], check=True)
+    return tmp
+
+
+def process(src, dst, role=''):
+    tmp = os.path.join(tempfile.gettempdir(), 'biltalk_slow.wav')
+    src = slow(src, role, tmp)
     loud, peak = measure(src)
     if loud == float('-inf') or loud < -70:
         loud, peak = measure(src, loops=3)
@@ -83,7 +102,7 @@ def main():
         if not os.path.exists(wav):
             missing.append(e['id'])
             continue
-        loud, gain, lim = process(wav, os.path.join(OUT, e['id'] + '.m4a'))
+        loud, gain, lim = process(wav, os.path.join(OUT, e['id'] + '.m4a'), e['role'])
         if lim:
             limited.append(f"{e['id']} ({loud:.1f} LUFS, {gain:+.1f} dB) {e['text']}")
         done += 1
