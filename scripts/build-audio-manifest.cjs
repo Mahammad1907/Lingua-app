@@ -12,8 +12,12 @@ const { designLessons } = require('../src/data/designLessons.ts');
 const { resolveLesson } = require('../src/utils/designLesson.ts');
 const { VOICES } = require('../src/config/voices.ts');
 const { glossOf } = require('../src/data/unit1/glossary.ts');
+const { voicedLines, audioKey } = require('../src/utils/voiceRole.ts');
 
 const OUT = path.join(__dirname, '..', 'audio', 'audio_manifest.json');
+// The app's list of recordings (text → voice → file). Only lines whose .m4a exists; the rest stay on expo-speech.
+const INDEX = path.join(__dirname, '..', 'src', 'data', 'audioFiles.ts');
+const AUDIO_DIR = path.join(__dirname, '..', 'assets', 'audio');
 const AZ = /[əğıöüçşƏĞİÖÜÇŞ]|\b(dolab|verir|salam|oturan|adam|Masada)\b|\d+-(ci|cı|cu|cü)\b/;
 
 // Numbers as the lessons teach them: a phone number digit by digit, a small number as a word.
@@ -28,7 +32,7 @@ const sayNumbers = t => t
   .replace(/@/g, ' at ').replace(/\.com\b/g, ' dot com');
 
 /** What the screen shows → what the app plays (same rules as speak() in DesignLesson.tsx). */
-const shown = t => (t || '').replace(/…/g, '').replace(/\s+/g, ' ').trim();
+const shown = audioKey;
 /** What the model reads: no Azerbaijani note in brackets, no [ad] slot, letters of a spelling apart, and “!” as “.”
  *  so the voice does not jump (docs/SESLENDIRME.md, rule 1). */
 const toSay = t => shown(t).replace(/\s*\((?=[^)]*[əğıöüçşƏĞİÖÜÇŞ])[^)]*\)/g, '').replace(/\[[^\]]*\]/g, ' ')
@@ -47,12 +51,7 @@ const SPOKEN = {
   "It's A, double B, A, S, O, V, A at mail dot com.": "It's A. Double B. A, S, O, V, A, at mail dot com.",
 };
 
-// Who → role. The mascot never speaks inside a task (28 Nov 2026): its lines there are the friend {F}.
-const ROLE_OF = { M: 'mascot', G: 'girl', B: 'boy', F: 'friend' };
-/** Someone without a character: a man when the task says so, else a woman. */
-const MALE = /\b(kişi|oğlan|ata|atası|qardaş|baba|əmi|dayı|müdir|aşpaz|sürücü|polis|ofisiant|satıcı oğlan|cənab|Mr\.?)\b/i;
-const stranger = context => (MALE.test(context || '') ? 'strangerM' : 'strangerF');
-const roleOf = (who, context) => (who === 'other' || !who ? stranger(context) : who === 'M' ? 'friend' : ROLE_OF[who] ?? 'narrator');
+// Who says a line: src/utils/voiceRole.ts (the lesson screen picks the recording with the same rule).
 
 const entries = new Map();
 function add(role, text, source) {
@@ -97,40 +96,18 @@ function learnCard(c, src) {
 const sayable = o => o.split(/[^A-Za-z'’]+/).some(w => w && glossOf(w));
 function task(t, src, quiet) {
   const n = 'narrator';
-  const ctx = `${t.prompt || ''} ${t.heard?.name || ''} ${t.heard?.sub || ''}`;
-  // A quote in the task line (“Qız deyir: “…””) is spoken; a written one (mesaj, yazır) is a message, not sound.
-  const quoteLine = (t.prompt || '').split('\n').find(l => /“[^”]+”/.test(l) && /(deyir|yazır|soruşur|edir)\s*:/.test(l));
-  const quoteWho = quoteLine ? (/^Qız/.test(quoteLine) ? 'G' : /^Oğlan/.test(quoteLine) ? 'B' : t.speaker === 'mascot' ? 'F' : 'other') : 'other';
-  if (quoteLine && !/(mesaj|yazır|yazıb|yazdı)/i.test(quoteLine)) add(roleOf(quoteWho, ctx), quoteLine.match(/“([^”]+)”/)[1], src);
-  if (t.audio) {
-    if (t.type === 'voice' && t.repeat) add(n, t.audio, src); // model phrase to imitate
-    else if (t.type === 'voice') add(roleOf(t.speaker === 'mascot' ? 'F' : 'other', ctx), t.audio, src);
-    else add(roleOf(t.heard?.who ?? quoteWho, ctx), t.audio, src);
-  }
+  for (const l of voicedLines(t)) add(l.role, l.text, src);
   if (t.type === 'voice') {
-    if (t.reply) add(roleOf(t.speaker === 'mascot' ? 'F' : 'other', ctx), t.reply, src);
     if (t.sample) add(n, t.sample, src);
     if (t.rule?.answers?.[0]) add(n, t.rule.answers[0], src);
   }
   if (t.type === 'choice') {
     const listening = Boolean(t.audio);
     if (!quiet && !listening) for (const o of t.options || []) if (sayable(o)) add(n, o, src);
-    if (t.gap) add(roleOf(t.gap.speaker, ctx), `${t.gap.before} ${t.answer}${/^[.,!?]/.test(t.gap.after) ? '' : ' '}${t.gap.after}`, src); // as gapPieces()
-    for (const l of t.dialog || []) add(roleOf(l.from, ctx), l.text, src);
   }
-  if (t.type === 'write') {
-    for (const l of t.chat?.lines || []) add(roleOf(l.from, ctx), l.text, src);
-    if (t.chat?.reply) add(roleOf(t.chat.from, ctx), t.chat.reply, src);
-    for (const w of t.tiles || []) if (!/^[.,!?]+$/.test(w)) add(n, w, src);
-  }
-  if (t.type === 'two' && t.thread) {
-    for (const l of t.thread.lines || []) add(roleOf(l.from, ctx), l.text, src);
-    for (const r of t.thread.replies || []) add(roleOf(t.thread.from, ctx), r, src);
-  }
-  if (t.type === 'match') for (const r of t.rows || []) {
-    add(r.from && r.from !== 'me' ? roleOf(r.from, ctx) : n, r.en, src);
-    if (t.mode === 'reply') add(n, r.az, src);
-  }
+  if (t.type === 'write') for (const w of t.tiles || []) if (!/^[.,!?]+$/.test(w)) add(n, w, src);
+  if (t.type === 'match' && t.mode === 'reply') for (const r of t.rows || []) add(n, r.az, src);
+  if (t.type === 'match') for (const r of t.rows || []) if (!r.from || r.from === 'me') add(n, r.en, src);
   for (const v of t.variants || []) add(n, v.explain?.example, src);
 }
 
@@ -155,13 +132,33 @@ const json = JSON.stringify(manifest, null, 1) + '\n';
 const missing = Object.entries(VOICES).filter(([, v]) => !v.clip).map(([r]) => r);
 if (missing.length) { console.error(`Nümunəsi olmayan rol: ${missing.join(', ')}`); process.exit(1); }
 
+const byText = {};
+for (const e of list) {
+  if (!fs.existsSync(path.join(AUDIO_DIR, `${e.id}.m4a`))) continue;
+  (byText[e.text] ??= []).push(e);
+}
+const index = [
+  '// Made by scripts/build-audio-manifest.cjs from audio/audio_manifest.json — do not edit by hand.',
+  '// Text as the screen shows it (audioKey) → voice → recorded file (assets/audio, docs/SESLENDIRME.md).',
+  "import type { VoiceRole } from '../config/voices';",
+  '',
+  'export const AUDIO_FILES: Record<string, Partial<Record<VoiceRole, number>>> = {',
+  ...Object.keys(byText).sort().map(t => `  ${JSON.stringify(t)}: { ${byText[t].map(e => `${e.role}: require('../../assets/audio/${e.id}.m4a')`).join(', ')} },`),
+  '};',
+  '',
+].join('\n');
+const recorded = Object.values(byText).reduce((n, l) => n + l.length, 0);
+
 if (process.argv.includes('--check')) {
   const old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
   if (old !== json) { console.error('audio/audio_manifest.json köhnədir: node scripts/build-audio-manifest.cjs'); process.exit(1); }
-  console.log(`audio manifest: ${list.length} sətir, aktualdır`);
+  const oldIndex = fs.existsSync(INDEX) ? fs.readFileSync(INDEX, 'utf8') : '';
+  if (oldIndex !== index) { console.error('src/data/audioFiles.ts köhnədir: node scripts/build-audio-manifest.cjs'); process.exit(1); }
+  console.log(`audio manifest: ${list.length} sətir, ${recorded} səs faylı, aktualdır`);
 } else {
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, json);
+  fs.writeFileSync(INDEX, index);
   const by = {}; for (const e of list) by[e.role] = (by[e.role] || 0) + 1;
-  console.log(`audio/audio_manifest.json: ${list.length} sətir`, by);
+  console.log(`audio/audio_manifest.json: ${list.length} sətir`, by, `· src/data/audioFiles.ts: ${recorded} fayl`);
 }

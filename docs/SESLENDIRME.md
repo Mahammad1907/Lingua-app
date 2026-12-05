@@ -44,5 +44,10 @@ Dərslərin və Radio BilTalk efirlərinin ingiliscə səsləri bir dəfə fayl 
 - [x] Sürət (5 Dek, istifadəçi “çox sürətli”): `process-audio.py`-də `TEMPO` (rubberband, ton dəyişmir). 140 söz/dəq çox yavaş göründü → narrator/qadın/kişi ~160 (6–15% yavaş). DNSMOS ölçdü: güclü yavaşlatmada Luka/İlora/Tessa təmizliyini itirir (Luka 2.95 → 2.14) → onlar yalnız 8–10% (istifadəçi seçimi, 1-ci variant): Luka ~205, İlora ~194, Tessa ~221 söz/dəq. Daha yavaş — tətbiqdəki 0.75x.
 - [x] Keyfiyyət balı (DNSMOS P.808, 5 Dek): nümunələr 3.6–4.0, yaradılanlar orta 2.85–3.22. Tək sözlərə sistem ədalətsiz aşağı bal verir; uzun cümlələrdən (878) yalnız 9-u < 2.6. Paket: PyPI `speechmos` (modellər içində, internetsiz).
 - [ ] İstifadəçi riskli 14 faylı qulaqla yoxlayır (am, E, a, Ms., ten, N, M, D, T, S, E-I, double B, Ms. Hasanov, double M).
-- [ ] Tətbiqdə faylların oxunması (`expo-audio`) — `expo-speech` əvəzinə.
+- [x] Tətbiqdə faylların oxunması (`expo-audio`, 5 Dek): dərs ekranında (`DesignLesson`) `speak()` əvvəl yazılmış faylı axtarır, tapmasa `expo-speech` oxuyur.
+  - Kim deyir: `src/utils/voiceRole.ts` — manifest skripti də, ekran da eyni qaydanı işlədir, ona görə sətir həmişə öz personajının səsi ilə çalınır (eyni mətn bir neçə səsdə varsa, tapşırıqdakı danışanınki seçilir; yoxdursa narrator).
+  - Siyahı: `src/data/audioFiles.ts` (mətn → səs → fayl), `node scripts/build-audio-manifest.cjs` yaradır; yalnız `assets/audio/`-da olan fayllar.
+  - Oynatma: `src/utils/lessonAudio.ts` — bir pleyer, yeni səs köhnəni dayandırır; sürət düyməsi (0.5x/0.75x/1.25x) və “Yavaş” `setPlaybackRate` ilə (ton dəyişmir).
+  - Hələ telefon səsi (TTS) qalanlar: öyrənənin öz cavabı, “Sözü tamamla”-da söz-söz oxunuş, əlifba/qaydalar/lüğət səhifələri, köhnə PacketLesson.
+  - Tətbiqə ~29 MB əlavə olunur (1847 m4a).
 - [x] `narrator` və birdəfəlik səslər üçün nümunə seçimi (N1a, F1a, M1a) — dəftər: `colab/ses_secimi.ipynb` (hər rol üçün 3 description × 2 cəhd = 6 namizəd, kodla: N1a…M3b). İstifadəçi kodları deyir → fayl `assets/voices/<rol>.wav`, mətn və description `voices.ts`-ə.

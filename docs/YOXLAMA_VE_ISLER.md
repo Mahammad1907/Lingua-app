@@ -13,6 +13,7 @@ Son yenilənmə: **4 dekabr 2026**.
 
 Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə göndər.
 
+- [ ] **Yazılmış səslər dərsdə (5 Dek, telefonda sınanmayıb):** dərsdə ▶ basanda robot səs yox, yeni səslər çalınır; personaj öz səsi ilə danışır (Luka — oğlan, İlora — qız, kafe işçisi — qadın, kişi — kişi); 0.75x / 0.5x yavaşladır; başqa ▶ basanda əvvəlki dayanır; iPhone səssiz rejimdə də eşidilir; öz cavabın hələ telefon səsi ilə oxunur.
 - [ ] **Səslər (5 Dek):** `dinle.zip`-dəki 14 riskli faylı dinlə (tək hərflər, am, ten, a, Ms., double B/M) — təbii səslənir? Pis olanın nömrəsini de.
 
 ### Ən vacib
@@ -87,7 +88,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 4. Nəzərdə tutulanlar (icazə / hesab lazımdır)
 
-- [ ] **Növbəti addım (4 Dek axşam):** səsləndirmə — səslərin hamısı seçilib, manifest (`audio/audio_manifest.json`) və Colab faylı (`colab/ses_yarat.ipynb`) hazırdır; 1847 səs hazırdır, yoxlanıb və emal olunub (`assets/audio/`, 5 Dek); qalan → → emal → `expo-audio` (`docs/SESLENDIRME.md`). Bulud mühitində Hugging Face ünvanları açılıb (model yükləmək üçün).
+- [ ] **Növbəti addım (4 Dek axşam):** səsləndirmə — səslərin hamısı seçilib, manifest (`audio/audio_manifest.json`) və Colab faylı (`colab/ses_yarat.ipynb`) hazırdır; 1847 səs hazırdır, yoxlanıb, emal olunub (`assets/audio/`) və dərs ekranına qoşulub (`expo-audio`, 5 Dek; telefonda sınanmalı). Qalan: başqa ekranlar (əlifba, qaydalar, lüğət) və söz-söz oxunuş hələ TTS (`docs/SESLENDIRME.md`). Bulud mühitində Hugging Face ünvanları açılıb (model yükləmək üçün).
 
 - [ ] Sertifikat və paylaşma.
 - [ ] `expo-asset` + yeni APK.

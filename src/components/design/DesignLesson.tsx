@@ -7,6 +7,8 @@ const DimIn = new Keyframe({ 0: { opacity: 0 }, 100: { opacity: 1 } }).duration(
 import { Stack, useFocusEffect, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { setAudioModeAsync } from 'expo-audio';
+import { audioFor, playAudioFile, stopAudioFile } from '../../utils/lessonAudio';
+import { roleForText } from '../../utils/voiceRole';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, BackHandler, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from '../AppText';
@@ -268,6 +270,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   const rawAudio = task && (task.type === 'choice' || task.type === 'write' || task.type === 'voice' || task.type === 'drag' || task.type === 'profile') ? task.audio : undefined;
   const audio = rawAudio?.replace(/^(?:\{[A-Za-z:]+\}|[^\s:]*[əğıöüşçƏĞİÖÜŞÇ][^\s:]*):\s+/, '');
   const listeningTask = Boolean(audio && task?.type !== 'voice');
+  const taskRef = useRef(task); // speak() picks the voice of the line's speaker in this task
+  useEffect(() => { taskRef.current = task; }, [task]);
 
   // Each new card starts at full size and only shrinks as far as it must (no back-and-forth).
   const cardKey = `${showResult ? 'result' : reviewing ? `r${reviewStep}` : index}`;
@@ -393,7 +397,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     setAttempt(id);
   }, [attempt, lesson, reviewMode]);
 
-  const stopAudio = useCallback(() => { sequence.current += 1; setPlaying(false); void Speech.stop(); }, []);
+  const stopAudio = useCallback(() => { sequence.current += 1; setPlaying(false); stopAudioFile(); void Speech.stop(); }, []);
   useFocusEffect(useCallback(() => () => stopAudio(), [stopAudio]));
 
   const speak = useCallback((value: string, rate = 0.85, listening = false) => {
@@ -409,12 +413,17 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     const spelled = value.replace(/\s*\((?=[^)]*[əğıöüçşƏĞİÖÜÇŞ])[^)]*\)/g, '').replace(/\[[^\]]*\]/g, ' ').replace(/(\S)-(?=\S)/g, '$1, ');
     const text = rate < 0.5 ? spelled.replace(/\s+/g, ', ').replace(/,\s*,/g, ',') : spelled;
     // The lesson must be heard even with the iPhone's silent switch on (15 Nov 2026).
+    // A recorded line (assets/audio, docs/SESLENDIRME.md) plays in its speaker's voice; anything else is read by expo-speech.
+    stopAudioFile();
+    const file = audioFor(value, roleForText(taskRef.current, value));
     void Speech.stop().then(() => setAudioModeAsync({ playsInSilentMode: true }).catch(() => {})).then(() => {
       if (request !== sequence.current) { clearTimeout(watchdog); return; }
       setPlaying(true);
+      const done = () => { clearTimeout(watchdog); if (request === sequence.current) { setPlaying(false); if (listening) setHeard(true); } };
+      if (file !== undefined && playAudioFile(file, rate, done)) return;
       Speech.speak(text, {
         language: 'en-US', rate,
-        onDone: () => { clearTimeout(watchdog); if (request === sequence.current) { setPlaying(false); if (listening) setHeard(true); } },
+        onDone: done,
         onStopped: () => { clearTimeout(watchdog); if (request === sequence.current) setPlaying(false); },
         onError: () => { clearTimeout(watchdog); failed(); },
       });
@@ -426,6 +435,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   const [lit, setLit] = useState<{ card: string; index: number } | null>(null);
   const playPieces = useCallback((card: string, pieces: string[]) => {
     const request = ++sequence.current;
+    stopAudioFile();
     const step = (i: number) => {
       if (request !== sequence.current) return;
       if (i >= pieces.length) { setLit(null); setPlaying(false); return; }
