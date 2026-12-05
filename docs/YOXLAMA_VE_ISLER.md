@@ -13,6 +13,8 @@ Son yenilənmə: **4 dekabr 2026**.
 
 Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə göndər.
 
+- [ ] **Səslər (5 Dek):** `dinle.zip`-dəki 14 riskli faylı dinlə (tək hərflər, am, ten, a, Ms., double B/M) — təbii səslənir? Pis olanın nömrəsini de.
+
 ### Ən vacib
 - [ ] **Ekran yoxlamasını (audit) yenidən işlət** və nəticəni göndər. Əvvəlki: 21 sığmır (3 Dek 23:36). Düzəlişdən sonra vebdə (390×763) siyahıdakıların hamısı sığır; gözlənti — ən çox B4 D4 “Mesaj yaz” (2-ci variant) qalır. Əvvəl `git pull` və `npx expo start --clear`.
 
@@ -85,7 +87,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 4. Nəzərdə tutulanlar (icazə / hesab lazımdır)
 
-- [ ] **Növbəti addım (4 Dek axşam):** səsləndirmə — səslərin hamısı seçilib, manifest (`audio/audio_manifest.json`) və Colab faylı (`colab/ses_yarat.ipynb`) hazırdır; 1847 səs yaradıldı və Whisper ilə yoxlandı (5 Dek); 63 pis sətir `colab/ses_tekrar.ipynb` ilə yenidən → → emal → `expo-audio` (`docs/SESLENDIRME.md`). Bulud mühitində Hugging Face ünvanları açılıb (model yükləmək üçün).
+- [ ] **Növbəti addım (4 Dek axşam):** səsləndirmə — səslərin hamısı seçilib, manifest (`audio/audio_manifest.json`) və Colab faylı (`colab/ses_yarat.ipynb`) hazırdır; 1847 səs hazırdır, yoxlanıb və emal olunub (`assets/audio/`, 5 Dek); qalan → → emal → `expo-audio` (`docs/SESLENDIRME.md`). Bulud mühitində Hugging Face ünvanları açılıb (model yükləmək üçün).
 
 - [ ] Sertifikat və paylaşma.
 - [ ] `expo-asset` + yeni APK.

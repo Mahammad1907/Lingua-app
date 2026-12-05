@@ -39,9 +39,10 @@ def measure(path, loops=0):
 
 
 def file_peak(path):
-    run = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'astats=measure_overall=Peak_level:measure_perchannel=none',
-                          '-f', 'null', '-'], capture_output=True, text=True, check=True)
-    return float(re.findall(r'Peak level dB: (-?[\d.]+|-inf)', run.stderr)[-1].replace('-inf', '-200'))
+    """Sample peak of the decoded .m4a, as a player sees it (ebur128; astats missed AAC overshoot, 5 Dec 2026)."""
+    run = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128=peak=sample', '-f', 'null', '-'],
+                         capture_output=True, text=True, check=True)
+    return float(re.findall(r'Peak:\s+(-?[\d.]+|-inf) dBFS', run.stderr)[-1].replace('-inf', '-200'))
 
 
 def process(src, dst):
@@ -54,7 +55,7 @@ def process(src, dst):
     if limited:
         gain -= over - MAX_LIMIT
     # AAC can add a little to a peak: the finished file is measured, and if it passes -1 dBFS it is made again quieter.
-    for _ in range(3):
+    for _ in range(4):
         chain = f'{TRIM},volume={gain:.2f}dB' + (f',{LIMITER}' if peak + gain > PEAK else '')
         subprocess.run(['ffmpeg', '-hide_banner', '-v', 'error', '-y', '-i', src, '-af', chain,
                         '-ac', '1', '-ar', '44100', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', dst],
