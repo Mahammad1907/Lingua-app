@@ -1,5 +1,5 @@
-// Single source of truth for the voices of the app (4 Dec 2026, user): every lesson sentence and every Radio BilTalk
-// episode takes its voice from here, and a voice is changed only here — the same way names live in characters.ts.
+// Single source of truth for the voices of the app (4 Dec 2026, user): every lesson sentence and every BilTalk Audio-Serial
+// episode (6 Dec 2026, replaces Radio BilTalk) takes its voice from here, and a voice is changed only here — the same way names live in characters.ts.
 // Voices are generated once as audio files with Qwen3-TTS (open source, Apache 2.0) in Google Colab, not read by the phone.
 // Each role has a "voice passport": one reference clip the user chose by ear (assets/voices/<role>.wav) plus the exact
 // text spoken in it. All lines of a role are made with Voice Clone from that clip, so the voice never changes between
@@ -23,7 +23,8 @@ export interface VoiceConfig {
 export const VOICE_STYLE = ' Speaks naturally and fluently, relaxed conversational pace.';
 
 export const VOICES: Record<VoiceRole, VoiceConfig> = {
-  // The mascot hosts Radio BilTalk and speaks the most: gender-neutral young adult, warm, always very clear.
+  // Bili (mascot): teacher in lessons, a regular character in the Audio-Serial (no host since 6 Dec 2026).
+  // Gender-neutral young adult, warm, always very clear. The description below is the one the clip was made from.
   mascot: {
     clip: 'assets/voices/mascot.wav',
     clipText: "Hello! I'm fine, thanks. And you?",

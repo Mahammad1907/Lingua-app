@@ -1,8 +1,21 @@
 # Səsləndirmə — qaydalar və yol (4 dekabr 2026)
 
-Dərslərin və Radio BilTalk efirlərinin ingiliscə səsləri bir dəfə fayl kimi yaradılır və tətbiqə qoyulur. Telefon özü oxumur.
+Dərslərin və BilTalk Audio-Serial hissələrinin ingiliscə səsləri bir dəfə fayl kimi yaradılır və tətbiqə qoyulur. Telefon özü oxumur.
 
-## Model
+## Sınaq: Google Gemini TTS (6 Dek 2026, istifadəçi seçdi)
+
+- Səbəb: ucuz (bütün kurs + serial təxminən $20–40, qiymət saytda yoxlanmalı), emosiyanı göstərişlə idarə etmək olur, iki nəfərlik dialoq birlikdə yaradılır. Hazır səslər (~30), klonlama yoxdur — ona görə seçilsə dərslər də yenidən yazılır ki, personaj hər yerdə eyni səslənsin.
+- Gemini API (Google AI Studio açarı) Google Cloud hesabından fərqlidir; Google Cloud əvvəl kart/$50 bloku səbəbi ilə rədd edilmişdi (yuxarıdakı “Sınanıb, rədd edilib”) — AI Studio-da bu problem olub-olmadığı açar alınanda bilinəcək.
+- Pilot: hər rol üçün 3 namizəd → istifadəçi seçir → `docs/serial/hisse-01.md` + 10 dərs sətri. Model adı və API sənəddən yoxlanır (yaddaşdan yox).
+- Serial üçün emal: hər sətir ayrıca (və ya iki nəfərlik dialoq birlikdə), 3 cəhd + Whisper ilə ən yaxşısı, təbii fasilələr, yüngül otaq əks-sədası, fon ~25 dB aşağı + ducking, sonda -16 LUFS:
+
+```bash
+ffmpeg -i dialog.wav -stream_loop -1 -i cafe.wav -filter_complex \
+ "[1]volume=-25dB[bg];[bg][0]sidechaincompress=threshold=0.05:ratio=4[duck];\
+  [0][duck]amix=inputs=2:duration=first,loudnorm=I=-16:TP=-1.5" -c:a aac -b:a 96k hisse-01.m4a
+```
+
+## Model (indiki: Qwen3)
 
 - **Qwen3-TTS** (Alibaba Qwen, açıq mənbə, Apache 2.0 — ticari istifadə olar). 10 dil, o cümlədən ingilis, rus, alman.
 - Yaratmaq üçün GPU lazımdır → **Google Colab** (pulsuz T4). Hugging Face demosunun gündəlik limiti azdır, yalnız sınaq üçün.
@@ -51,5 +64,5 @@ Dərslərin və Radio BilTalk efirlərinin ingiliscə səsləri bir dəfə fayl 
   - Hələ telefon səsi (TTS) qalanlar: öyrənənin öz cavabı, “Sözü tamamla”-da söz-söz oxunuş, əlifba/qaydalar/lüğət səhifələri, köhnə PacketLesson.
   - Tətbiqə ~29 MB əlavə olunur (1847 m4a).
 - [x] **İlora, Lamir, Tessa yeni səslər** (5 Dek, istifadəçi: köhnələr pis/uşaq kimi idi). Kokoro sınandı — yaşlı səsləndi; Qwen Voice Design ilə 36 namizəd, tonu (pyin) böyük insan aralığında olanlar göndərildi (qadın 205–265 Hz, kişi 120–160 Hz): G4b, B4a, T6c seçildi → `assets/voices/`. Bu rolların 338 sətri CPU-da yenidən yaradıldı (`seed 1234`; Whisper ilə 5 pis sətir 3 cəhddən ən yaxşısı ilə əvəzləndi), emal: temp İlora/Lamir 0.9, Tessa 0.85 (DNSMOS 0.85-dən aşağı düşür), AAC 96 kbps. Tessa hələ tezdir (~220 söz/dəq) — yavaş üçün 0.75x.
-- [ ] ⚠ **Bölmə 5-dən səslər internetdən** (istifadəçi qərarı, 5 Dek): tətbiqin içində yalnız Bölmə 1–4; sonrakı bölmələrin və radionun səsi bölmə açılanda yüklənir, telefonda saxlanır (62 bölmə hamısı içəridə ~600 MB+ olardı). `docs/BIRTALK.md` §3.7.
+- [ ] ⚠ **Bölmə 5-dən səslər internetdən** (istifadəçi qərarı, 5 Dek): tətbiqin içində yalnız Bölmə 1–4; sonrakı bölmələrin və serialın səsi bölmə açılanda yüklənir, telefonda saxlanır (62 bölmə hamısı içəridə ~600 MB+ olardı). `docs/BIRTALK.md` §3.7.
 - [x] `narrator` və birdəfəlik səslər üçün nümunə seçimi (N1a, F1a, M1a) — dəftər: `colab/ses_secimi.ipynb` (hər rol üçün 3 description × 2 cəhd = 6 namizəd, kodla: N1a…M3b). İstifadəçi kodları deyir → fayl `assets/voices/<rol>.wav`, mətn və description `voices.ts`-ə.

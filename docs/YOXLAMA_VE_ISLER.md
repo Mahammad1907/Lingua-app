@@ -71,8 +71,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] **“Səhnədə tap” (B1 D8, “Goodbye!”):** (a) nömrə dairələri personajların üzünü örtməsin (başın üstünə və ya ayaqların altına); (b) şəkil böyüsün, boşluqlar tarazlansın; (c) oğlanın yeni şəkli (Gemini, prompt yazılacaq): qapıdan çıxır, bədəni bayıra, başını geri çevirib əl edir — indiki şəkildə gələn kimi görünür.
 - [ ] B4 D4 “Mesaj yaz” (2-ci variant, 23 pt): veb yoxlamasında sığır, telefonda sığmırdı — yeni telefon nəticəsinə görə baxılacaq.
 - [ ] **Açıq cavablı tapşırıqlar (~50)** — yeni ekran növü: əvvəl maket.
-- [ ] **Radio efirləri** — 62 efirin planı `docs/RADIO_HEKAYE.md`-dədir; 1-ci efirin ssenarisi hazırdır (`docs/radio/efir-01.md`, istifadəçi baxmalıdır); qalanları bölmə-bölmə.
-- [ ] **Radio səhnə şəkilləri** — istifadəçi Gemini-də 4 fon çəkib söhbətə atanda `assets/radio/`-ya yerləşdirmək (promptlar `docs/RADIO_SEKIL_PROMPTLARI.md`).
+- [ ] **Audio-Serial pilotu (Gemini TTS)** — hər rol üçün 3 Gemini səs namizədi → istifadəçi seçir → 1-ci hissə (`docs/serial/hisse-01.md`) fon və effektlərlə + Bölmə 1-dən 10 dərs sətri (Qwen ilə müqayisə). API açarı lazımdır; fon/effekt səsləri yalnız CC0/ticari icazəli.
+- [ ] **Audio-Serial ssenariləri** — plan `docs/SERIAL_HEKAYE.md`; 2-ci hissədən bölmə-bölmə.
 - [ ] **Bölmə 5+**: yeni dərslər; hər dərsə 3–4 təkrar tapşırığı (qayda 11); yeni sözlər tapşırığın içində işarələnir, kart yalnız əsas ifadələrə (qayda 14).
 - [ ] Hazırkı ana xəritə (IslandHome) üçün yeni yoxlama skripti (köhnə `check-home-render` köhnəlib).
 
@@ -82,7 +82,9 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 - [ ] “Hərfi oxunuşuna qoş”: artıq variant (pe, xe, ne…) səssizdir — buna görə yanlış olduğu bilinə bilər. Ona da səs verilsin?
 - [ ] Faizlər imtahan, Analiz və lüğət testi ekranlarına qayıtsın?
-- [ ] “Radio BilTalk” maketi — təsdiq (YENİ sıra: isti studiya, `Header`/`AudioPanel`/`Avatar` koddan; köhnə sıra müqayisə üçün qalır).
+- [ ] **Audio-Serial hekayə xətti** — Bakı → Yol → London → Qayıdış (`docs/SERIAL_HEKAYE.md`): təsdiq?
+- [ ] Audio-Serial: ilk 4 hissə (~2–3 MB) tətbiqin içində qalsın ki, ilk mükafat internetsiz açılsın?
+- [ ] Pilotdan sonra: səs modeli Gemini TTS-ə keçsin? (keçsə Bölmə 1–4-ün 1847 sətri də yenidən yazılır)
 - [ ] Maskotun ağız şəkilləri — Gemini üçün prompt yazım?
 - [ ] B1 imtahan №14 “Söhbəti sırala”da 4 danışan var (G, B, F, other) — iki nəfərlik söhbət qaydası ilə uyğun deyil; düzəldilsin?
 - [ ] B1 D8 “İki mesaj yaz” hələ sığmasa: söhbət ekranında şəkil qalsın, yoxsa §5.3 qaydası (söhbətdə şəkil yoxdur) tətbiq olunsun?
@@ -90,7 +92,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 4. Nəzərdə tutulanlar (icazə / hesab lazımdır)
 
-- [ ] ⚠ **Mütləq (5 Dek, istifadəçi):** Bölmə 5-dən səslər tətbiqin içinə qoyulmur — bölmə açılanda internetdən yüklənir və telefonda qalır (radio da). Bölmə 5 səsləndirilməzdən əvvəl qurulmalı (`docs/BIRTALK.md` §3.7).
+- [ ] ⚠ **Mütləq (5 Dek, istifadəçi):** Bölmə 5-dən səslər tətbiqin içinə qoyulmur — bölmə açılanda internetdən yüklənir və telefonda qalır (Audio-Serial da). Bölmə 5 səsləndirilməzdən əvvəl qurulmalı (`docs/BIRTALK.md` §3.7).
 
 - [ ] **Növbəti addım (4 Dek axşam):** səsləndirmə — səslərin hamısı seçilib, manifest (`audio/audio_manifest.json`) və Colab faylı (`colab/ses_yarat.ipynb`) hazırdır; 1847 səs hazırdır, yoxlanıb, emal olunub (`assets/audio/`) və dərs ekranına qoşulub (`expo-audio`, 5 Dek; telefonda sınanmalı). Qalan: başqa ekranlar (əlifba, qaydalar, lüğət) və söz-söz oxunuş hələ TTS (`docs/SESLENDIRME.md`). Bulud mühitində Hugging Face ünvanları açılıb (model yükləmək üçün).
 
