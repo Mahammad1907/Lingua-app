@@ -88,6 +88,6 @@ export const VOICES: Record<VoiceRole, VoiceConfig> = {
     clipText: 'Hi, I am your new neighbor. Nice to meet you. Where are you from?',
     description: 'An adult man, about 40 years old. Polite and natural. Clear American English.' + VOICE_STYLE,
     wish: 'birdəfəlik kişi',
-    cloudVoice: '',
+    cloudVoice: 'Alnilam',
   },
 };

@@ -38,7 +38,9 @@ const shown = audioKey;
 const toSay = t => shown(t).replace(/\s*\((?=[^)]*[əğıöüçşƏĞİÖÜÇŞ])[^)]*\)/g, '').replace(/\[[^\]]*\]/g, ' ')
   .replace(/[“”"]/g, '')
   .replace(/([a-z])([A-Z]{2,})\b/g, (_a, x, y) => x + y.toLowerCase()) // stress mark: underSTAND
-  .replace(/(\S)-(?=\S)/g, '$1, ').replace(/!/g, '.').replace(/([.?,])\s+—\s+/g, '$1 ').replace(/\s+—\s+/g, ', ').replace(/\s+/g, ' ').replace(/\s+([.,?])/g, '$1')
+  // 6 Dec 2026: “twenty-five” stays one number (Chirp read “twenty, five” as two: “20. 5”); only spelled letters split.
+  .replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)-(one|two|three|four|five|six|seven|eight|nine)\b/gi, '$1~$2')
+  .replace(/(\S)-(?=\S)/g, '$1, ').replace(/~/g, '-').replace(/!/g, '.').replace(/([.?,])\s+—\s+/g, '$1 ').replace(/\s+—\s+/g, ', ').replace(/\s+/g, ' ').replace(/\s+([.,?])/g, '$1')
   // 5 Dec 2026 (Whisper check): no emoji, list marks (· → –) become pauses, a name slot leaves no “Hi,.”, no comma at the end.
   .replace(/[^\x00-\x7F’]+/gu, m => (/[·→–]/.test(m) ? '. ' : ' ')).replace(/\s+/g, ' ').replace(/\s+([.,?])/g, '$1')
   .replace(/,([.?])/g, '$1').replace(/([.?])\s*\./g, '$1').replace(/,$/, '.').trim();

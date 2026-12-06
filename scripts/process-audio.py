@@ -2,7 +2,8 @@
 """Lesson audio, step 3–5 of docs/SESLENDIRME.md (5 Dec 2026).
 
 Takes the .wav files made in Colab (colab/ses_yarat.ipynb) and writes assets/audio/<id>.m4a:
-  1. silence at the start and the end is cut (a tap plays at once), 0.05 s is kept so no sound is clipped;
+  1. silence and breath noise at the start and the end are cut (a tap plays at once): below -40 dB over 30 ms,
+     0.08 s kept at the start and 0.1 s at the end so no sound is clipped;
   2. every file gets the same loudness, -16 LUFS: the loudness is measured (ffmpeg loudnorm, pass 1; a clip shorter
      than the 0.4 s meter window is measured played 4 times in a row) and one plain gain is applied, so the voice is not
      pumped; when a peak would pass -1 dBTP a fast limiter takes off at most 6 dB, beyond that the gain is lowered;
@@ -35,8 +36,10 @@ if os.environ.get('AUDIO_TEMPO'):
     TEMPO = {role: float(os.environ['AUDIO_TEMPO']) for role in TEMPO}
 TARGET = -16.0
 PEAK = -1.0
-TRIM = ('silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,'
-        'areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse')
+# Cut by loudness over 30 ms (rms), not by single samples: Chirp 3 HD wavs start with ~0.5 s of breath/noise at
+# about -44 dB, which a -50 dB sample-peak cut kept (6 Dec 2026: files were ~40% longer than speech).
+TRIM = ('silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.08:detection=rms:window=0.03,'
+        'areverse,silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.1:detection=rms:window=0.03,areverse')
 
 
 MAX_LIMIT = 6.0

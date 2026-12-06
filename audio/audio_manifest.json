@@ -788,7 +788,7 @@
    "id": "boy_5d27011546",
    "role": "boy",
    "text": "I'm twenty-five.",
-   "say": "I'm twenty, five.",
+   "say": "I'm twenty-five.",
    "sources": [
     "a1_en_b4_d6/u4d6_c03"
    ]
@@ -2373,7 +2373,7 @@
    "id": "girl_fcc32f53dc",
    "role": "girl",
    "text": "I'm forty-two years old.",
-   "say": "I'm forty, two years old.",
+   "say": "I'm forty-two years old.",
    "sources": [
     "a1_en_b2_d7b/u2d7b_c12/review"
    ]
@@ -2564,7 +2564,7 @@
    "id": "girl_d7e6f39d91",
    "role": "girl",
    "text": "I'm twenty-five. How old are you?",
-   "say": "I'm twenty, five. How old are you?",
+   "say": "I'm twenty-five. How old are you?",
    "sources": [
     "a1_en_b2_d7b/u2d7b_c16"
    ]
@@ -5575,7 +5575,7 @@
    "id": "narrator_53b6cbd30a",
    "role": "narrator",
    "text": "He's fifty-five.",
-   "say": "He's fifty, five.",
+   "say": "He's fifty-five.",
    "sources": [
     "a1_en_b4_d6_2/u4d6_profile"
    ]
@@ -5788,7 +5788,7 @@
    "id": "narrator_7029afcecb",
    "role": "narrator",
    "text": "He's sixty-five.",
-   "say": "He's sixty, five.",
+   "say": "He's sixty-five.",
    "sources": [
     "a1_en_b4_d8/u4d8_c10"
    ]
@@ -5797,7 +5797,7 @@
    "id": "narrator_9209a45578",
    "role": "narrator",
    "text": "He's sixty-two.",
-   "say": "He's sixty, two.",
+   "say": "He's sixty-two.",
    "sources": [
     "a1_en_b4_d6_2/u4d6_c10/review"
    ]
@@ -5824,7 +5824,7 @@
    "id": "narrator_1ee6657357",
    "role": "narrator",
    "text": "He's thirty-four.",
-   "say": "He's thirty, four.",
+   "say": "He's thirty-four.",
    "sources": [
     "a1_en_b4_exam/u4x_profile"
    ]
@@ -5843,7 +5843,7 @@
    "id": "narrator_3a5e12b445",
    "role": "narrator",
    "text": "He's twenty-five.",
-   "say": "He's twenty, five.",
+   "say": "He's twenty-five.",
    "sources": [
     "a1_en_b4_d7_2/u4d7_profile/review"
    ]
@@ -6845,7 +6845,7 @@
    "id": "narrator_06017764f6",
    "role": "narrator",
    "text": "How old are you? — I'm twenty-five.",
-   "say": "How old are you? I'm twenty, five.",
+   "say": "How old are you? I'm twenty-five.",
    "sources": [
     "a1_en_b2_d7b/u2d7b_c08",
     "a1_en_b2_d7b/vocabulary"
@@ -6879,7 +6879,7 @@
    "id": "narrator_2095ca6793",
    "role": "narrator",
    "text": "How old is he? — He's fifty-five.",
-   "say": "How old is he? He's fifty, five.",
+   "say": "How old is he? He's fifty-five.",
    "sources": [
     "a1_en_b4_d6_2/u4d6_c12"
    ]
@@ -6899,7 +6899,7 @@
    "id": "narrator_03efa75f81",
    "role": "narrator",
    "text": "How old is he? — He's sixty-five.",
-   "say": "How old is he? He's sixty, five.",
+   "say": "How old is he? He's sixty-five.",
    "sources": [
     "a1_en_b4_d6_2/u4d6_c12/review"
    ]
@@ -6971,7 +6971,7 @@
    "id": "narrator_7395482691",
    "role": "narrator",
    "text": "How old is she? — She's twenty-five.",
-   "say": "How old is she? She's twenty, five.",
+   "say": "How old is she? She's twenty-five.",
    "sources": [
     "a1_en_b4_d6_2/u4d6_c10",
     "a1_en_b4_d6_2/u4d6_c10/review",
@@ -7701,7 +7701,7 @@
    "id": "narrator_793f1a9e25",
    "role": "narrator",
    "text": "I'm forty-two years old.",
-   "say": "I'm forty, two years old.",
+   "say": "I'm forty-two years old.",
    "sources": [
     "a1_en_b2_d7b/u2d7b_c12/review"
    ]
@@ -8428,7 +8428,7 @@
    "id": "narrator_cffdf05510",
    "role": "narrator",
    "text": "I'm thirty-five. And you?",
-   "say": "I'm thirty, five. And you?",
+   "say": "I'm thirty-five. And you?",
    "sources": [
     "a1_en_b2_d8/u2d8_c14/review"
    ]
@@ -8528,7 +8528,7 @@
    "id": "narrator_0488743b40",
    "role": "narrator",
    "text": "I'm twenty-five years old.",
-   "say": "I'm twenty, five years old.",
+   "say": "I'm twenty-five years old.",
    "sources": [
     "a1_en_b2_d7b/u2d7b_c10",
     "a1_en_b2_d7b/u2d7b_c16",
@@ -8541,7 +8541,7 @@
    "id": "narrator_c3bc52182a",
    "role": "narrator",
    "text": "I'm twenty-five.",
-   "say": "I'm twenty, five.",
+   "say": "I'm twenty-five.",
    "sources": [
     "a1_en_b2_d7b/u2d7b_c08",
     "a1_en_b2_d7b/u2d7b_c08t",
@@ -8554,7 +8554,7 @@
    "id": "narrator_7d0c036a87",
    "role": "narrator",
    "text": "I'm twenty-five. And you?",
-   "say": "I'm twenty, five. And you?",
+   "say": "I'm twenty-five. And you?",
    "sources": [
     "a1_en_b2_d8/u2d8_c13",
     "a1_en_b2_d8/u2d8_c13/review"
@@ -11350,7 +11350,7 @@
    "id": "narrator_e99978dd4b",
    "role": "narrator",
    "text": "She's thirty-six.",
-   "say": "She's thirty, six.",
+   "say": "She's thirty-six.",
    "sources": [
     "a1_en_b4_d8/u4d8_c10/review"
    ]
@@ -12681,7 +12681,7 @@
    "id": "narrator_ce888b61e7",
    "role": "narrator",
    "text": "twenty-five",
-   "say": "twenty, five",
+   "say": "twenty-five",
    "sources": [
     "a1_en_b2_d7b/u2d7b_c06",
     "a1_en_b2_d7b/vocabulary"
@@ -12691,7 +12691,7 @@
    "id": "narrator_69da3cde23",
    "role": "narrator",
    "text": "Twenty-five, thirty-two, forty-one.",
-   "say": "Twenty, five, thirty, two, forty, one.",
+   "say": "Twenty-five, thirty-two, forty-one.",
    "sources": [
     "a1_en_b2_d7b/u2d7b_c06",
     "a1_en_b2_d7b/u2d7b_c15",
@@ -15882,7 +15882,7 @@
    "id": "strangerF_6f779afeab",
    "role": "strangerF",
    "text": "I'm thirty-two.",
-   "say": "I'm thirty, two.",
+   "say": "I'm thirty-two.",
    "sources": [
     "a1_en_b2_d8/u2d8_c13"
    ]
@@ -15948,7 +15948,7 @@
    "id": "strangerF_0f314a772b",
    "role": "strangerF",
    "text": "Is he sixty-five?",
-   "say": "Is he sixty, five?",
+   "say": "Is he sixty-five?",
    "sources": [
     "a1_en_b4_d8/u4d8_c10"
    ]
@@ -15993,7 +15993,7 @@
    "id": "strangerF_661e510b83",
    "role": "strangerF",
    "text": "Is she thirty-six?",
-   "say": "Is she thirty, six?",
+   "say": "Is she thirty-six?",
    "sources": [
     "a1_en_b4_d8/u4d8_c10/review"
    ]
@@ -17129,7 +17129,7 @@
    "id": "strangerF_ffea65d019",
    "role": "strangerF",
    "text": "This is my brother. He's thirty-four. He's a doctor.",
-   "say": "This is my brother. He's thirty, four. He's a doctor.",
+   "say": "This is my brother. He's thirty-four. He's a doctor.",
    "sources": [
     "a1_en_b4_exam/u4x_profile"
    ]
@@ -17138,7 +17138,7 @@
    "id": "strangerF_15e0a4108e",
    "role": "strangerF",
    "text": "This is my brother. He's twenty-five. He's a student.",
-   "say": "This is my brother. He's twenty, five. He's a student.",
+   "say": "This is my brother. He's twenty-five. He's a student.",
    "sources": [
     "a1_en_b4_d7_2/u4d7_profile/review"
    ]
@@ -17183,7 +17183,7 @@
    "id": "strangerF_08818a06c2",
    "role": "strangerF",
    "text": "This is my father. He's fifty-five.",
-   "say": "This is my father. He's fifty, five.",
+   "say": "This is my father. He's fifty-five.",
    "sources": [
     "a1_en_b4_d6_2/u4d6_profile"
    ]
@@ -17672,7 +17672,7 @@
    "id": "strangerM_def6c4b54d",
    "role": "strangerM",
    "text": "Forty-one.",
-   "say": "Forty, one.",
+   "say": "Forty-one.",
    "sources": [
     "a1_en_b2_d7b/u2d7b_c15/review"
    ]
@@ -18197,7 +18197,7 @@
    "id": "strangerM_4b3d559561",
    "role": "strangerM",
    "text": "Thirty-two.",
-   "say": "Thirty, two.",
+   "say": "Thirty-two.",
    "sources": [
     "a1_en_b2_d7b/u2d7b_c15"
    ]
