@@ -1,0 +1,21 @@
+# Every push runs the course checks (26 Nov 2026, user: “these mistakes must never come back”).
+# A red mark on the commit means a lesson rule is broken (untaught word, unpractised word in a part,
+# stale hint after a split, lesson length, compile …). Fix it before going on.
+name: BilTalk yoxlamaları
+on:
+  push:
+  pull_request:
+jobs:
+  check-all:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # react-test-renderer is not in package.json (it must not change without the user's permission), so CI installs it
+      # only here, without saving, at the same version as react — then check-home-render and check-onboarding-flow run too.
+      - run: npm install --no-save react-test-renderer@19.2.3
+      - run: node scripts/check-all.cjs
