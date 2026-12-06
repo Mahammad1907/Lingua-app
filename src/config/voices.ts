@@ -17,6 +17,10 @@ export interface VoiceConfig {
   description: string;
   /** What the voice should sound like (Azerbaijani, for people). */
   wish: string;
+  /** Google voice chosen by ear (6 Dec 2026, user). The same name exists in Chirp 3 HD (`en-US-Chirp3-HD-<name>`, Cloud
+   *  Text-to-Speech) and in Gemini TTS, so a character keeps one voice in lessons, the Audio-Serial and the AI call.
+   *  Empty = not chosen yet. Used by scripts/tts-generate.py; `clip` above is the older Qwen3 voice. */
+  cloudVoice: string;
 }
 
 /** Added to every description: without it the lines come out choppy (4 Dec 2026). */
@@ -31,6 +35,7 @@ export const VOICES: Record<VoiceRole, VoiceConfig> = {
     description:
       'A young adult voice, about 25 years old, gender-neutral, warm and friendly. Calm, confident radio host. Very clear. Not a child.',
     wish: 'cinsi bilinməyən, gənc böyük, isti, çox aydın; uşaq səsi deyil',
+    cloudVoice: 'Achird',
   },
   // İlora (girl). New voice 5 Dec 2026 (user: the old one sounded like a child): G4b — Voice Design, seed 22, CPU; pitch ~230 Hz.
   girl: {
@@ -39,6 +44,7 @@ export const VOICES: Record<VoiceRole, VoiceConfig> = {
     description:
       "An adult woman in her late twenties, about 28 years old. Friendly, warm, medium-pitched voice, like a young office worker. Clear American English. An adult voice, NOT a child, NOT a teenager, NOT cartoon-like. Normal speaking pitch for an adult. Speaks naturally and fluently, at a calm, clear pace. Studio-quality microphone, no noise.",
     wish: 'cavan qadın (~28), mehriban, normal böyük insan səsi; uşaq səsi deyil',
+    cloudVoice: 'Laomedeia',
   },
   // Lamir (boy). New voice 5 Dec 2026: B4a — Voice Design, seed 11, CPU; pitch ~150 Hz.
   boy: {
@@ -47,6 +53,7 @@ export const VOICES: Record<VoiceRole, VoiceConfig> = {
     description:
       "An adult man in his late twenties, about 28 years old. Friendly, relaxed, medium-pitched voice. Clear American English. An adult voice, NOT a child, NOT a teenager, NOT cartoon-like. Normal speaking pitch for an adult. Speaks naturally and fluently, at a calm, clear pace. Studio-quality microphone, no noise.",
     wish: 'cavan kişi (~28), rahat, mehriban; uşaq səsi deyil',
+    cloudVoice: 'Iapetus',
   },
   // Tessa (friend from the USA). New voice 5 Dec 2026: T6c — Voice Design, seed 33, CPU; pitch ~265 Hz.
   friend: {
@@ -55,6 +62,7 @@ export const VOICES: Record<VoiceRole, VoiceConfig> = {
     description:
       "An adult American woman, about 28 years old. Clear, friendly and confident, medium-low pitch. Natural American accent. An adult voice, NOT a child, NOT a teenager, NOT cartoon-like. Normal speaking pitch for an adult. Speaks naturally and fluently, at a calm, clear pace. Studio-quality microphone, no noise.",
     wish: 'cavan amerikalı qadın (~28), aydın, mehriban',
+    cloudVoice: 'Kore',
   },
   // Lesson sentences and single words that nobody in the story says.
   // Chosen by ear (4 Dec 2026): N1a — adult woman (Voice Design, seed 11).
@@ -63,6 +71,7 @@ export const VOICES: Record<VoiceRole, VoiceConfig> = {
     clipText: 'Good morning. This is my friend. Coffee, please. Thank you, see you later.',
     description: 'An adult woman, about 30 years old. Calm, clear and neutral. Clear American English.' + VOICE_STYLE,
     wish: 'sakit, aydın, neytral',
+    cloudVoice: 'Despina',
   },
   // One-time speakers (a seller, a cook, a new acquaintance …).
   // Chosen by ear (4 Dec 2026): F1a (Voice Design, seed 11).
@@ -71,6 +80,7 @@ export const VOICES: Record<VoiceRole, VoiceConfig> = {
     clipText: 'Hello, what would you like? A small coffee? That is three dollars, please.',
     description: 'An adult woman, about 40 years old. Polite and natural. Clear American English.' + VOICE_STYLE,
     wish: 'birdəfəlik qadın',
+    cloudVoice: 'Gacrux',
   },
   // Chosen by ear (4 Dec 2026): M1a (Voice Design, seed 11).
   strangerM: {
@@ -78,5 +88,6 @@ export const VOICES: Record<VoiceRole, VoiceConfig> = {
     clipText: 'Hi, I am your new neighbor. Nice to meet you. Where are you from?',
     description: 'An adult man, about 40 years old. Polite and natural. Clear American English.' + VOICE_STYLE,
     wish: 'birdəfəlik kişi',
+    cloudVoice: '',
   },
 };

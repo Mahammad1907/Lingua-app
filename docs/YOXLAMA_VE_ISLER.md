@@ -71,7 +71,11 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] **“Səhnədə tap” (B1 D8, “Goodbye!”):** (a) nömrə dairələri personajların üzünü örtməsin (başın üstünə və ya ayaqların altına); (b) şəkil böyüsün, boşluqlar tarazlansın; (c) oğlanın yeni şəkli (Gemini, prompt yazılacaq): qapıdan çıxır, bədəni bayıra, başını geri çevirib əl edir — indiki şəkildə gələn kimi görünür.
 - [ ] B4 D4 “Mesaj yaz” (2-ci variant, 23 pt): veb yoxlamasında sığır, telefonda sığmırdı — yeni telefon nəticəsinə görə baxılacaq.
 - [ ] **Açıq cavablı tapşırıqlar (~50)** — yeni ekran növü: əvvəl maket.
-- [ ] **Audio-Serial pilotu (Gemini TTS)** — hər rol üçün 3 Gemini səs namizədi → istifadəçi seçir → 1-ci hissə (`docs/serial/hisse-01.md`) fon və effektlərlə + Bölmə 1-dən 10 dərs sətri (Qwen ilə müqayisə). API açarı lazımdır; fon/effekt səsləri yalnız CC0/ticari icazəli.
+- [ ] **Emosiya kitabxanası (Gemini, pulsuz limit, 7 Dek 12:00-dan sonra)** — hər personaj üçün gülüş, ah, “Hmm…”, “Oh!”; 1-ci hissəni emosiyalarla yenidən yığmaq; Gemini və Chirp səsinin uyğunluğu.
+- [ ] **Bölmə 1–4 Chirp ilə yenidən** (1844 sətir, `scripts/tts-generate.py`) — istifadəçi müqayisəni bəyənəndən sonra; `strangerM` səsi seçilməlidir.
+- [ ] **Bilinin Azərbaycan dilində 3 nümunə cümləsi** (Gemini; Cloud TTS-də az-AZ yoxdur) — `docs/AI_ZENG.md` §5.
+- [ ] **Zəng maketi** — `docs/AI_ZENG.md`.
+- [ ] ~~Audio-Serial pilotu (Gemini TTS)~~ → 1-ci hissə Chirp ilə hazırdır (6 Dek, fon səsləri müvəqqəti, kodla yaradılıb — real CC0 səslər lazımdır). — hər rol üçün 3 Gemini səs namizədi → istifadəçi seçir → 1-ci hissə (`docs/serial/hisse-01.md`) fon və effektlərlə + Bölmə 1-dən 10 dərs sətri (Qwen ilə müqayisə). API açarı lazımdır; fon/effekt səsləri yalnız CC0/ticari icazəli.
 - [ ] **Audio-Serial ssenariləri** — plan `docs/SERIAL_HEKAYE.md`; 2-ci hissədən bölmə-bölmə.
 - [ ] **Bölmə 5+**: yeni dərslər; hər dərsə 3–4 təkrar tapşırığı (qayda 11); yeni sözlər tapşırığın içində işarələnir, kart yalnız əsas ifadələrə (qayda 14).
 - [ ] Hazırkı ana xəritə (IslandHome) üçün yeni yoxlama skripti (köhnə `check-home-render` köhnəlib).
@@ -82,6 +86,9 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 - [ ] “Hərfi oxunuşuna qoş”: artıq variant (pe, xe, ne…) səssizdir — buna görə yanlış olduğu bilinə bilər. Ona da səs verilsin?
 - [ ] Faizlər imtahan, Analiz və lüğət testi ekranlarına qayıtsın?
+- [ ] **Dinlə (6 Dek):** dərs səsləri köhnə/yeni müqayisəsi + birdəfəlik kişi (SM1 Charon / SM2 Alnilam / SM3 Schedar) — artefakt “Dərs səsləri: köhnə və yeni”.
+- [ ] Google Cloud: 2-step verification **8 dekabra qədər**.
+- [ ] Birbank: Google-un $50 bloku (6 Dek, RRN 634018647527) və 15.48 ₼ ƏDV qayıtdımı (~13 Dek yoxla).
 - [ ] **Audio-Serial hekayə xətti** — Bakı → Yol → London → Qayıdış (`docs/SERIAL_HEKAYE.md`): təsdiq?
 - [ ] Audio-Serial: ilk 4 hissə (~2–3 MB) tətbiqin içində qalsın ki, ilk mükafat internetsiz açılsın?
 - [ ] Pilotdan sonra: səs modeli Gemini TTS-ə keçsin? (keçsə Bölmə 1–4-ün 1847 sətri də yenidən yazılır)
