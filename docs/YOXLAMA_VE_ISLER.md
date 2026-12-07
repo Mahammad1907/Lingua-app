@@ -92,7 +92,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] Birbank: Google-un $50 bloku (6 Dek, RRN 634018647527) və 15.48 ₼ ƏDV qayıtdımı (~13 Dek yoxla).
 - [ ] **Audio-Serial hekayə xətti — “Bilinin kafesi” (7 Dek, istifadəçi “kafe olsun”):** oxu və təsdiq et / dəyiş (`docs/SERIAL_HEKAYE.md`). 1-ci hissənin ssenarisi uyğunlaşdırıldı (`docs/serial/hisse-01.md`); səsi yenidən yığılmalı.
 - [x] **Bili 2D** təsdiqləndi (7 Dek): `docs/2d/bili.jpg` — üslub “yumşaq düz”, indiqo üz, ulduz nişanı.
-- [ ] **2D personaj kartları:** İlora, Lamir, Tessa — promptlar `docs/IKI_D_KECID.md`; yaradıb göndər. Personajlar gənc yetkin (25–28) — təsdiqləndi.
+- [x] **2D personaj kartları** (7 Dek): İlora, Lamir, Tessa — `docs/2d/` (ChatGPT ilə).
+- [ ] **2D avatarlar** (`assets/characters/*.webp`, söhbət tapşırıqlarındakı dəyirmi üzlər) kartlardan kəsilib hazırdır — tətbiqə qoyulsunmu?
 - [ ] Audio-Serial: ilk 4 hissə (~2–3 MB) tətbiqin içində qalsın ki, ilk mükafat internetsiz açılsın?
 - [ ] Pilotdan sonra: səs modeli Gemini TTS-ə keçsin? (keçsə Bölmə 1–4-ün 1847 sətri də yenidən yazılır)
 - [ ] Maskotun ağız şəkilləri — Gemini üçün prompt yazım?

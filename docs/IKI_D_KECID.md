@@ -18,15 +18,23 @@
 | Rol | Ad | İndiki görünüş (saxlanır) |
 |---|---|---|
 | mascot | **Bili** — ✅ **2D təsdiqləndi (7 Dek): `docs/2d/bili.jpg`** | Kiçik, yumru maskot; narıncı başlıqlı plaş `#EA580C` (kölgə `#C2410C`), başlığın uzun ucu yana əyilib; **üz tünd indiqo kölgədir** `#2B2350` (dəri rəngi deyil), iri yuvarlaq ağ gözlər, tünd bəbək və kiçik parıltı; açıq-bənövşəyi qaşlar və ağız `#C4B5FD` (dodaq, qırmızı yoxdur); əllər və ayaqlar da `#2B2350`, əlcək formasında; sinədə **bənövşəyi ulduz nişanı** `#8E63E8` (ağ haşiyə). Konturu yoxdur. |
-| girl | **İlora** | Gümüşü qısa saç (küt kəsim), saçda bənövşəyi ulduz sancaq, bənövşəyi köynək, üstündə ağ ulduz; isti açıq-qəhvəyi dəri. |
-| boy | **Lamir** | Tünd qəhvəyi, yuxarı daranmış saç; narıncı kapüşonlu, içində bənövşəyi köynək; bənövşəyi bel çantası, narıncı şalvar, göy idman ayaqqabısı. |
-| friend | **Tessa** (Bölmə 4-dən) | Tünd dəri, böyük qara qıvrım saç, saçda narıncı ulduz sancaq; ağ köynək, üstündə bənövşəyi jilet, jiletdə narıncı ulduz. |
+| girl | **İlora** — ✅ **2D: `docs/2d/ilora.png`** (7 Dek) | Lavanda rəngli qısa saç (küt kəsim, yan kəkil), bənövşəyi ulduz sancaq; isti açıq-qəhvəyi dəri; bənövşəyi köynək, ağ ulduz; tünd indiqo şalvar, kəmər; bənövşəyi-ağ kedlər. Köhnə 3D: gümüşü saç. |
+| boy | **Lamir** — ✅ **2D: `docs/2d/lamir.png`** (7 Dek) | Tünd qəhvəyi, yuxarı daranmış saç; isti açıq-qəhvəyi dəri; narıncı kapüşonlu (ağ bağlar, sinədə bənövşəyi ulduz), içində bənövşəyi köynək; bənövşəyi çanta; tünd indiqo şalvar; göy kedlər. |
+| friend | **Tessa** (Bölmə 4-dən) — ✅ **2D: `docs/2d/tessa.png`** (7 Dek) | Tünd dəri, böyük qara qıvrım saç, narıncı ulduz sancaq; ağ köynək üstündə bənövşəyi jilet, jiletdə narıncı ulduz; tünd indiqo şalvar; narıncı kedlər. Digər ikisindən bir az gənc görünür — istifadəçi belə qəbul etdi. |
 
 Ton palitrası (`src/components/design/theme.ts`): narıncı `#EA580C`, bənövşəyi `#5B21B6` / `#8E63E8`, açıq fon `#F6F7FB`, tünd mətn `#1C1A2E`.
 
 > **Yaş:** personajlar **gənc yetkindir (25–28)**, uşaq deyil (istifadəçi təsdiq etdi, 7 Dek). İndiki 3D şəkillər oyuncaq-uşaq kimi görünürdü; səsləri də gəncdir (5 Dek: “uşaq səsi olmasın”).
 
-## Üslub sınağı — 3 variant
+## Necə alındı (7 Dek) — sonrakı şəkillər üçün qaydalar
+
+- **Üslub: “yumşaq düz” (A).** B və C sınanmadı — Bili A ilə alındı və bəyənildi.
+- **Bili Gemini ilə**, **insan personajları ChatGPT ilə** çəkildi (pulsuz versiya): Gemini insanları ya uşaq, ya da başqa üslubda (nazik, korporativ) çəkirdi; ChatGPT eyni üzü 6 pozada saxladı.
+- İnsan personajı promptunda: **İloranın kartını üslub üçün əlavə et**, “about 5 heads tall, young adult, not a teenager”, şalvar **tünd indiqo `#2B2350`**, **“no burst marks”** (ChatGPT özü ətrafa bənövşəyi “partlayış” işarələri çəkir).
+- Eyni söhbətdə düzəliş istəmək yaxşı işləyir: “keep everything exactly, change only …”.
+- Personajlar sevimli üslubda 18–20 yaşlı görünür (istifadəçi qəbul etdi); Bili onların belinə çatır.
+
+## Üslub sınağı — 3 variant (tarixçə)
 
 Hər üslubda **eyni 3 şəkil** yaradılır, sonra birini seçirsən:
 
