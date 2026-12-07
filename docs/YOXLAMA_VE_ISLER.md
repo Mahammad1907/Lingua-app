@@ -9,6 +9,7 @@ Son yenilənmə: **7 dekabr 2026**.
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
 ### 🆕 6–7 dekabr
+- [ ] **Serial 1-ci hissəni dinlə (7 Dek):** `audio/serial/hisse-01.mp3` — sözlər aydındır, fon səsləri (yağış, qapı zəngi, fincan, qəhvə maşını, telefon, açarlar) tanınır, son kədərli səslənir? Saatın tıqqıltısı mane olmur?
 - [ ] **Telefonda sına (6 Dek):** Bölmə 1–4 yeni Chirp səsləri ilə — səs gecikmir, kəsilmir, sürət uyğundur? Şübhəli sətirlər artefaktda: “Bölmə 1–4: yeni səslər” (xüsusən “Azerbaijani”, tək hərflər, səhv cümlələr səhvi “düzəltmədən” oxunurmu). Müqayisə (“Dərs səsləri: köhnə və yeni”) bəyənildi; birdəfəlik kişi — Alnilam.
 - [ ] **Yaşlar (6 Dek):** “I'm twenty-five”, “He's fifty-five” bir rəqəm kimi oxunur (əvvəl “twenty, five” — iki rəqəm kimi idi).
 - [ ] **Səs dərhal başlayır (6 Dek):** ▶ basanda gecikmə yoxdur (faylların əvvəlindəki nəfəs səsi kəsildi).
@@ -81,7 +82,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] **Tətbiq böyüməsin** (istifadəçi, 7 Dek): səslər 44 MB qalır; yükləmə sistemi qurulanda Bölmə 2–4-ü yükləməyə köçürmək və kiçik format (64k / Opus) təklif et — `docs/BIRTALK.md` §3.7.
 - [ ] **2D keçidi** (`docs/IKI_D_KECID.md`, 114 şəkil): Bölmə 1, 2, 3 səhnələri, ana səhifə, onboarding, xəritə, ikon üçün promptlar (köhnə prompt sənədlərindən, toxunulan yerlərin sırası saxlanır); fayl adı və ölçü eyni.
 - [ ] **Bili tətbiqdə 2D:** `assets/mascot/hood_*` və köhnə tülkü “BirFox” şəkilləri (`fox_*`, `home/fox.webp`) → yeni Bili (`docs/2d/bili.jpg`-dən, lazım olan pozalar üçün prompt).
-- [ ] **Serial 1-ci hissə yenidən yığılsın** — yeni ssenari (“Bilinin kafesi”: boş kafe, sonda ev sahibinin açarları), Chirp + emosiya kitabxanası; real CC0 fon səsləri.
+- [x] **Serial 1-ci hissə yenidən yığıldı** (7 Dek) — `audio/serial/hisse-01.mp3` (81 san; Chirp + emosiyalar + Wikimedia CC0/ictimai mülkiyyət fon səsləri, `audio/serial/README.md`). Gemini rəyi ilə 2 dəfə düzəldildi (8.5/10). İstifadəçi dinləməlidir.
 - [ ] **Serial pleyeri maketi** (pleylist, bağlı hissələr, susqun altyazı, 2D örtük şəkilləri — yüklənir, tətbiqdə deyil).
 - [ ] **Bilinin Azərbaycan dilində 3 nümunə cümləsi** (Gemini; Cloud TTS-də az-AZ yoxdur) — `docs/AI_ZENG.md` §5.
 - [ ] **Zəng maketi** — `docs/AI_ZENG.md`.

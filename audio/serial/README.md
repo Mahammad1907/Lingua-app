@@ -1,0 +1,21 @@
+# Audio-Serial səsləri (7 dekabr 2026)
+
+Tətbiqə qoşulmur (`assets/` xaricində, `require()` yoxdur) — yükləmə sistemi qurulanda oradan endirilir (AGENTS.md qayda 16).
+
+- `hisse-01.mp3` — 1-ci hissə “Yağışlı kafe” (81 san, mono MP3 64 kbps, -16 LUFS). Ssenari `docs/serial/hisse-01.md`, yığma skripti `scripts/serial-hisse-01.py`.
+- Sözlər: Chirp 3 HD (Bili Achird, İlora Laomedeia, ev sahibi Alnilam). Emosiyalar: `audio/emotions/` (Bili sigh, oh-sad; İlora chuckle, laugh).
+- Kodla yaradılan səslər (müəllif hüququ yoxdur): addımlar, stul, telefonun melodiyası (öz 4 notlu melodiyamız), qəhvə maşınının buxar fısıltısı.
+- Yoxlama: Whisper bütün sətirləri eşidir (İlora qəhvə maşınının altında qəsdən zəifdir); Gemini (səs rejissoru kimi) 2-ci variantı 8.5/10 qiymətləndirdi. İstifadəçi hələ dinləməyib.
+
+## Fon səsləri — Wikimedia Commons (hamısı CC0 / ictimai mülkiyyət)
+
+| Fayl | Lisenziya | Müəllif | Mənbə |
+|---|---|---|---|
+| Rain against the window.ogg | Public domain | cori | https://commons.wikimedia.org/wiki/File:Rain_against_the_window.ogg |
+| Clock (tic tac).ogg | CC0 | Saaabaaato | https://commons.wikimedia.org/wiki/File:Clock_(tic_tac).ogg |
+| Windchimes.ogg | Public domain | Esc861 | https://commons.wikimedia.org/wiki/File:Windchimes.ogg |
+| Closing an old door.ogg | Public domain | ezwa | https://commons.wikimedia.org/wiki/File:Closing_an_old_door.ogg |
+| Kitchen tidy up.ogg | Public domain | starlite | https://commons.wikimedia.org/wiki/File:Kitchen_tidy_up.ogg |
+| Espresso machine.ogg | Public domain | hugh | https://commons.wikimedia.org/wiki/File:Espresso_machine.ogg |
+
+İstifadə: yağış (fon), saat (çox sakit), külək zəngləri (qapı zəngi kimi), köhnə qapının bağlanması, mətbəx yazısından fincanın düşməsi (33.6 san) və açarlar (31.6 san), espresso maşınının pompası (sakit, buxarın altında).

@@ -1,0 +1,117 @@
+"""Audio-Serial, 1-ci hissə “Yağışlı kafe” — yığma skripti (7 Dek 2026). Ssenari: docs/serial/hisse-01.md; mənbələr: audio/serial/README.md.
+
+Usage: python3 scripts/serial-hisse-01.py <work dir>
+  <work dir>/ep1b/   — Chirp wavs, named md5('who|text|rate')[:10].wav (Cloud TTS, voices in the README)
+  <work dir>/sfx/src/ — the Wikimedia files listed in audio/serial/README.md (spaces → _)
+Writes <work dir>/ep1b/hisse-01.mp3; copy it to audio/serial/. Needs ffmpeg and numpy.
+"""
+import os,sys
+os.chdir(sys.argv[1]); ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import json,subprocess,hashlib,numpy as np,wave
+SR=24000; D='ep1b'; X='sfx/src/'; E=ROOT+'/audio/emotions/'
+rng=np.random.default_rng(3)
+def load(f,ss=0,t=None):
+    a=['ffmpeg','-loglevel','error','-ss',str(ss)]+(['-t',str(t)] if t else [])+['-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-']
+    return np.frombuffer(subprocess.run(a,capture_output=True,check=True).stdout,np.float32).copy()
+def rms(x): return float(np.sqrt(np.mean(x**2))+1e-9)
+def db(x,d): return x/rms(x)*10**(d/20)        # set RMS level in dBFS
+def pk(x,d): return x/np.abs(x).max()*10**(d/20) # set peak in dBFS
+def fade(x,a=0.01,b=0.05):
+    n=len(x); x=x.copy(); ia=int(a*SR); ib=int(b*SR)
+    if ia: x[:ia]*=np.linspace(0,1,ia)
+    if ib: x[-ib:]*=np.linspace(1,0,ib)
+    return x
+def line(who,t,r=1.0):
+    k=hashlib.md5(f'{who}|{t}|{r}'.encode()).hexdigest()[:10]
+    a=load(f'{D}/{k}.wav'); nz=np.where(np.abs(a)>0.01)[0]; a=a[max(nz[0]-600,0):nz[-1]+1200]
+    return db(a,-20)
+def emo(role,name,d=-22): return db(load(f'{E}{role}/{name}.m4a'),d)
+def env(n,a=0.002,r=0.3):
+    t=np.arange(n)/SR; return np.minimum(1,t/a)*np.exp(-t/r)
+from numpy.fft import rfft,irfft,rfftfreq
+def band(x,lo,hi):
+    X=rfft(x); f=rfftfreq(len(x),1/SR); X[(f<lo)|(f>hi)]=0; return irfft(X,len(x))
+def steps(k=4,gap=0.32,heavy=False):
+    x=np.zeros(int((0.3+k*gap)*SR))
+    for i in range(k):
+        n=int(.09*SR); b=band(rng.standard_normal(n),60,300 if heavy else 500)*env(n,.002,.035 if heavy else .025)
+        o=int((.05+i*gap)*SR); x[o:o+n]+=b*rng.uniform(.8,1)
+    return pk(band(x,40,250 if heavy else 350),-18 if heavy else -21)
+def chair():
+    n=int(.5*SR); c=band(rng.standard_normal(n),200,1200)*np.linspace(1,.2,n)*(1+.5*np.sin(np.arange(n)/SR*2*np.pi*23))
+    return pk(fade(c,.02,.1),-24)
+def ringtone():   # original 4-note marimba pattern, ours
+    notes=[(1047,0),(1319,.15),(1568,.30),(1319,.45)]; one=np.zeros(int(.9*SR))
+    for f,t0 in notes:
+        n=int(.35*SR); t=np.arange(n)/SR; s=(np.sin(2*np.pi*f*t)+.3*np.sin(2*np.pi*4*f*t)*np.exp(-t/.02))*env(n,.002,.09)
+        o=int(t0*SR); one[o:o+n]+=s[:len(one)-o]
+    x=np.concatenate([one,np.zeros(int(.25*SR)),one]); return pk(band(x,300,5000),-16)
+def keys():
+    x=np.zeros(int(1.2*SR))
+    for i in range(14):
+        n=int(.25*SR); t=np.arange(n)/SR; f=rng.uniform(2500,6500)
+        s=sum(np.sin(2*np.pi*f*m*t)*w for m,w in [(1,1),(1.47,.6),(2.09,.4),(2.76,.3)])*env(n,.001,.03)
+        o=int((rng.uniform(0,.5) if i<10 else rng.uniform(.75,.9))*SR); x[o:o+n]+=s*rng.uniform(.3,1)
+    thud=band(rng.standard_normal(int(.08*SR)),80,600)*env(int(.08*SR),.001,.02); o=int(.8*SR); x[o:o+len(thud)]+=thud*2
+    return pk(x,-18)
+chime=lambda: pk(fade(load(X+'Windchimes.ogg',0.6,2.2),.01,.6),-18)
+doorclose=lambda: pk(fade(load(X+'Closing_an_old_door.ogg',3.2,1.6),.01,.3),-16)
+cup=lambda: pk(fade(load(X+'Kitchen_tidy_up.ogg',33.6,1.4),.005,.3),-11)
+realkeys=lambda: pk(fade(load(X+'Kitchen_tidy_up.ogg',31.6,1.4),.005,.3),-15)
+def espresso(d):
+    n=int(d*SR); h=band(rng.standard_normal(n),1800,9000); jit=1+.25*np.convolve(rng.standard_normal(n),np.ones(2400)/2400,'same')*30
+    h=db(h*jit,-27); pump=db(band(load(X+'Espresso_machine.ogg',1.5,d)[:n],60,1500),-36)
+    x=h+np.pad(pump,(0,n-len(pump)))
+    return fade(x,.45,.9)
+
+# timeline: (kind, payload, gap after)
+T=[]; voice=np.zeros(int(150*SR)); t=2.5; marks={}
+def put(x,at=None,gain=1.0):
+    global voice
+    o=int((t if at is None else at)*SR)
+    if o+len(x)>len(voice): voice=np.concatenate([voice,np.zeros(o+len(x)-len(voice)+SR)])
+    voice[o:o+len(x)]+=x*gain
+def say(x,gap=0.35):
+    global t; put(x); t+=len(x)/SR+gap
+def wait(s):
+    global t; t+=s
+# opening: empty café, rain, clock; Bili sighs
+wait(1.0); say(emo('mascot','sigh',-26),1.2)
+marks['door1']=t; put(chime()); wait(0.5); put(doorclose(),t+0.6); wait(1.0); put(steps(4)); wait(1.4); put(chair()); wait(0.7)
+say(line('G','Excuse me...'),0.3); say(line('M','Hi!'),0.3); say(line('G','Hi!'),0.5)
+put(cup()); wait(0.6)
+say(line('G','Oh! Sorry! Sorry!',1.12),0.3); say(line('M','No problem!'),0.35); say(line('G','Thank you.'),0.35); say(line('M',"You're welcome."),0.7)
+say(line('M',"Hello! I'm Bili. What's your name?"),0.15)
+il=line('G','My name is Ilora.'); es=espresso(len(il)/SR+2.0); put(es,t-0.4); say(il*0.4,0.9)
+say(line('M',"Sorry? I don't understand. Again, please."),0.3)
+say(emo('girl','chuckle',-25),0.05); say(line('G','My name is Ilora!',1.05),0.35)
+say(line('M','Ilora! Nice to meet you.'),0.3); say(line('G','You too!'),0.7)
+say(line('M','How are you, Ilora?'),0.35); say(line('G',"I'm OK, thanks. And you?"),0.35); say(line('M',"I'm fine, thank you."),0.6)
+put(ringtone()); wait(1.6)
+say(line('G','Hi! ... OK, OK. Bye!',1.25),0.3); say(line('G','Sorry, Bili! Nice to meet you! Bye!',1.7),0.4)
+say(line('M','Sorry? Slowly, please.'),0.4)
+say(emo('girl','laugh',-26),0.1); say(line('G','Nice... to... meet... you.',0.7),0.25)
+say(line('M','You too!'),0.6)
+say(line('G','Bye, Bili!'),0.3); say(line('M','Goodbye, Ilora!'),0.4)
+put(steps(3)); wait(0.9); put(chime()); wait(0.8); put(doorclose()); wait(2.0)
+marks['rainlow']=t
+# alone; then the landlord
+wait(2.5); marks['door2']=t; put(chime()); wait(0.6); put(doorclose(),t+0.5); wait(0.9); put(steps(5,0.42,heavy=True)); wait(2.2)
+put(realkeys(),t-0.6,0.8); wait(0.4)
+say(line('K','Excuse me.',0.95),0.6); say(line('K','Bili?',0.95),1.6); say(line('K','Sorry.',0.9),0.5)
+kk=realkeys(); put(kk*0.7); wait(2.8)
+say(emo('mascot','oh-sad',-24),0.5); say(line('M','OK.',0.9)*0.8,0.3)
+wait(0.8); put(doorclose()*0.7); wait(3.5)
+n=int(t*SR); voice=voice[:n]
+# beds: rain (louder at door openings), clock
+rain=load(X+'Rain_against_the_window.ogg',5); rain=np.tile(rain,n//len(rain)+1)[:n]; rain=db(band(rain,80,9000),-36)
+clock=load(X+'Clock_(tic_tac).ogg'); clock=np.tile(clock,n//len(clock)+1)[:n]; clock=db(band(clock,1500,10000),-54)
+g=np.ones(n)
+for k in ('door1','door2'):
+    o=int(marks[k]*SR); m=int(2.2*SR); g[o:o+m]+=1.5*np.sin(np.linspace(0,np.pi,m))
+fi=np.minimum(1,np.arange(n)/(2*SR)); fo=np.minimum(1,(n-np.arange(n))/(3*SR))
+mix=voice+(rain*g+clock)*fi*fo
+mix=mix/np.abs(mix).max()*0.89
+with wave.open(f'{D}/mix.wav','wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype(np.int16).tobytes())
+subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'{D}/mix.wav','-af','loudnorm=I=-16:TP=-1.5','-ar','44100','-ac','1','-c:a','libmp3lame','-b:a','64k',f'{D}/hisse-01.mp3'],check=True)
+print('dur',round(t,1))
