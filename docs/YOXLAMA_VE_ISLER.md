@@ -2,11 +2,17 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **4 dekabr 2026**.
+Son yenilənmə: **7 dekabr 2026**.
 
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 🆕 6–7 dekabr
+- [ ] **Telefonda sına (6 Dek):** Bölmə 1–4 yeni Chirp səsləri ilə — səs gecikmir, kəsilmir, sürət uyğundur? Şübhəli sətirlər artefaktda: “Bölmə 1–4: yeni səslər” (xüsusən “Azerbaijani”, tək hərflər, səhv cümlələr səhvi “düzəltmədən” oxunurmu). Müqayisə (“Dərs səsləri: köhnə və yeni”) bəyənildi; birdəfəlik kişi — Alnilam.
+- [ ] **Yaşlar (6 Dek):** “I'm twenty-five”, “He's fifty-five” bir rəqəm kimi oxunur (əvvəl “twenty, five” — iki rəqəm kimi idi).
+- [ ] **Səs dərhal başlayır (6 Dek):** ▶ basanda gecikmə yoxdur (faylların əvvəlindəki nəfəs səsi kəsildi).
+- [ ] **Yeni 2D avatarlar (7 Dek):** söhbət tapşırıqlarında İlora, Lamir, Tessanın dəyirmi üzləri yeni 2D şəkillərdir (lavanda saçlı İlora, narıncı kapüşonlu Lamir, qıvrım saçlı Tessa); dairəyə düz sığır, kəsilmir, küncdəki yellənən əl pis görünmür? Bili hələ köhnədir (sonra).
 
 - [ ] **Personaj adları:** dərslərdə və Bölmə 1 imtahanında Leyla/Əli yerinə İlora/Lamir (5 Dek: Luka → Lamir; Lamirin, Lamirə, Lamirəm), sonrakı bölmələrdə Tessa görünür; ingiliscə cümlədə “Ilora”, azərbaycanca “İlora”; şəkilçilər düzdür (Lukanın, Lukaya, İloradır). Səslə “I’m Ilora” deyəndə qəbul olunur.
 - [ ] **Maskotun adı “Bili”:** dərslərdə “dostun” yerinə “Bili” görünür, şəkilçilər düzdür (Bilinin, Biliyə, Bilini, Bilidən); səsli cavabda “Hello, Bili” qəbul olunur (telefon “Billy” yazsa da).
@@ -73,7 +79,10 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] **Açıq cavablı tapşırıqlar (~50)** — yeni ekran növü: əvvəl maket.
 - [ ] **Emosiya kitabxanası (Gemini, pulsuz limit, 7 Dek 12:00-dan sonra)** — hər personaj üçün gülüş, ah, “Hmm…”, “Oh!”; 1-ci hissəni emosiyalarla yenidən yığmaq; Gemini və Chirp səsinin uyğunluğu.
 - [ ] **Tətbiq böyüməsin** (istifadəçi, 7 Dek): səslər 44 MB qalır; yükləmə sistemi qurulanda Bölmə 2–4-ü yükləməyə köçürmək və kiçik format (64k / Opus) təklif et — `docs/BIRTALK.md` §3.7.
-- [x] **Bölmə 1–4 Chirp ilə yenidən** — 6 Dek hazırdır (1844 sətir, ~44 MB). Telefonda sınanmalıdır (yuxarıda).
+- [ ] **2D keçidi** (`docs/IKI_D_KECID.md`, 114 şəkil): Bölmə 1, 2, 3 səhnələri, ana səhifə, onboarding, xəritə, ikon üçün promptlar (köhnə prompt sənədlərindən, toxunulan yerlərin sırası saxlanır); fayl adı və ölçü eyni.
+- [ ] **Bili tətbiqdə 2D:** `assets/mascot/hood_*` və köhnə tülkü “BirFox” şəkilləri (`fox_*`, `home/fox.webp`) → yeni Bili (`docs/2d/bili.jpg`-dən, lazım olan pozalar üçün prompt).
+- [ ] **Serial 1-ci hissə yenidən yığılsın** — yeni ssenari (“Bilinin kafesi”: boş kafe, sonda ev sahibinin açarları), Chirp + emosiya kitabxanası; real CC0 fon səsləri.
+- [ ] **Serial pleyeri maketi** (pleylist, bağlı hissələr, susqun altyazı, 2D örtük şəkilləri — yüklənir, tətbiqdə deyil).
 - [ ] **Bilinin Azərbaycan dilində 3 nümunə cümləsi** (Gemini; Cloud TTS-də az-AZ yoxdur) — `docs/AI_ZENG.md` §5.
 - [ ] **Zəng maketi** — `docs/AI_ZENG.md`.
 - [ ] ~~Audio-Serial pilotu (Gemini TTS)~~ → 1-ci hissə Chirp ilə hazırdır (6 Dek, fon səsləri müvəqqəti, kodla yaradılıb — real CC0 səslər lazımdır). — hər rol üçün 3 Gemini səs namizədi → istifadəçi seçir → 1-ci hissə (`docs/serial/hisse-01.md`) fon və effektlərlə + Bölmə 1-dən 10 dərs sətri (Qwen ilə müqayisə). API açarı lazımdır; fon/effekt səsləri yalnız CC0/ticari icazəli.
@@ -87,15 +96,11 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 - [ ] “Hərfi oxunuşuna qoş”: artıq variant (pe, xe, ne…) səssizdir — buna görə yanlış olduğu bilinə bilər. Ona da səs verilsin?
 - [ ] Faizlər imtahan, Analiz və lüğət testi ekranlarına qayıtsın?
-- [ ] **Telefonda sına (6 Dek):** Bölmə 1–4 yeni Chirp səsləri ilə — səs gecikmir, kəsilmir, sürət uyğundur? Şübhəli sətirlər artefaktda: “Bölmə 1–4: yeni səslər” (xüsusən “Azerbaijani”, tək hərflər, səhv cümlələr səhvi “düzəltmədən” oxunurmu). Müqayisə (“Dərs səsləri: köhnə və yeni”) bəyənildi; birdəfəlik kişi — Alnilam.
 - [ ] Google Cloud: 2-step verification **8 dekabra qədər**.
 - [ ] Birbank: Google-un $50 bloku (6 Dek, RRN 634018647527) və 15.48 ₼ ƏDV qayıtdımı (~13 Dek yoxla).
 - [ ] **Audio-Serial hekayə xətti — “Bilinin kafesi” (7 Dek, istifadəçi “kafe olsun”):** oxu və təsdiq et / dəyiş (`docs/SERIAL_HEKAYE.md`). 1-ci hissənin ssenarisi uyğunlaşdırıldı (`docs/serial/hisse-01.md`); səsi yenidən yığılmalı.
-- [x] **Bili 2D** təsdiqləndi (7 Dek): `docs/2d/bili.jpg` — üslub “yumşaq düz”, indiqo üz, ulduz nişanı.
-- [x] **2D personaj kartları** (7 Dek): İlora, Lamir, Tessa — `docs/2d/` (ChatGPT ilə).
-- [ ] **2D avatarlar** (`assets/characters/*.webp`, söhbət tapşırıqlarındakı dəyirmi üzlər) kartlardan kəsilib hazırdır — tətbiqə qoyulsunmu?
-- [ ] Audio-Serial: ilk 4 hissə (~2–3 MB) tətbiqin içində qalsın ki, ilk mükafat internetsiz açılsın?
-- [ ] Pilotdan sonra: səs modeli Gemini TTS-ə keçsin? (keçsə Bölmə 1–4-ün 1847 sətri də yenidən yazılır)
+- [ ] Audio-Serial: ilk 4 hissə (~2–3 MB) tətbiqin içində qalsın? (7 Dek “tətbiq böyüməsin” qaydasına görə məsləhət: yox, hamısı yüklənsin)
+- [ ] Heç yerdə işlənməyən Expo şablon şəkilləri (`assets/images/react-logo*`, `expo-*`, `tabIcons/`, `home/approved_*`, `vocab/nice_to_meet_you.png`) silinsin?
 - [ ] Maskotun ağız şəkilləri — Gemini üçün prompt yazım?
 - [ ] B1 imtahan №14 “Söhbəti sırala”da 4 danışan var (G, B, F, other) — iki nəfərlik söhbət qaydası ilə uyğun deyil; düzəldilsin?
 - [ ] B1 D8 “İki mesaj yaz” hələ sığmasa: söhbət ekranında şəkil qalsın, yoxsa §5.3 qaydası (söhbətdə şəkil yoxdur) tətbiq olunsun?
@@ -116,6 +121,14 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ---
 
 ## 5. Bitənlər (son)
+
+- **7 Dek:** Serialın hekayəsi **“Bilinin kafesi”** (istifadəçi; sevgi xətti və yeni əsas personaj yoxdur; `docs/SERIAL_HEKAYE.md`), 1-ci hissənin ssenarisi uyğunlaşdırıldı. **Bütün şəkillər 2D** qərarı; üslub “yumşaq düz”.
+- [x] **Bili 2D** təsdiqləndi (7 Dek): `docs/2d/bili.jpg` — üslub “yumşaq düz”, indiqo üz, ulduz nişanı.
+- [x] **2D personaj kartları** (7 Dek): İlora, Lamir, Tessa — `docs/2d/` (ChatGPT ilə).
+- [x] **2D avatarlar tətbiqdə** (7 Dek): `assets/characters/girl|boy|friend.webp` kartlardan kəsildi (256×256, krem fon) — telefonda yoxlanmalı (yuxarıda).
+- [x] “Tətbiq böyüməsin” qaydası yazıldı (AGENTS.md 16, BIRTALK §3.7).
+- **6 Dek:** Səslər Google-a keçdi: Chirp 3 HD (pulsuz limit), Gemini $30 əvvəlcədən ödəmə istədiyi üçün yalnız emosiyalar üçün. Personaj səsləri seçildi (`voices.ts` → `cloudVoice`; birdəfəlik kişi Alnilam). `scripts/tts-generate.py`. Zəng planı `docs/AI_ZENG.md`.
+- [x] **Bölmə 1–4 Chirp ilə yenidən** — 6 Dek hazırdır (1844 sətir, ~44 MB). Telefonda sınanmalıdır (yuxarıda).
 
 - [x] Personaj adları seçildi: **Bili, İlora, Luka, Tessa** (B-İ-L-T, 4 Dek); 5 Dek: Luka → **Lamir**.
 - [x] Narrator (N1a, qadın), birdəfəlik qadın (F1a) və kişi (M1a) səsləri seçildi (4 Dek) → `assets/voices/`, `src/config/voices.ts`. Növbəti: manifest skripti.
