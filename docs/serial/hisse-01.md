@@ -80,7 +80,7 @@
 - [x] Səhnə ekransız başa düşülür (qapı, yağış, fincan, telefon).
 - [x] Sual, fasilə yoxdur; təkrar hekayənin içindədir.
 - [x] İngiliscə sətirlərdə Bölmə 1-də öyrədilməyən söz yoxdur (+ “Oh” nidası) — əl ilə yoxlanıb.
-- [ ] `check-taught` ilə avtomatik yoxlama — serial tətbiqə qoşulanda.
+- [x] Avtomatik söz yoxlaması: `node scripts/check-serial.cjs` (7 Dek, `check-all`-da).
 - [x] Qarmaq səslə: ev sahibinin açarları və “Sorry.” → 2-ci hissə (pul sayılır).
 - [x] Səsləndirmə (7 Dek): Chirp + emosiya kitabxanası + Wikimedia CC0 fon səsləri → `audio/serial/hisse-01.mp3` (81 san), skript `scripts/serial-hisse-01.py`. Bilinin “(gülür) You too!” gülüşü çıxarıldı — öskürək kimi səslənirdi (Gemini rəyi); ev sahibinin sətri üç hissədə (fasilələrlə), Bilinin “Oh…” emosiya kitabxanasındandır.
 - [ ] İstifadəçinin dinləməsi.

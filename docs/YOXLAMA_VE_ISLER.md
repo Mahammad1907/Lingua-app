@@ -2,13 +2,14 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **7 dekabr 2026**.
+Son yenilənmə: **7 dekabr 2026** (axşam).
 
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
 ### 🆕 6–7 dekabr
+- [ ] **Serial 2-ci hissəni dinlə (7 Dek, axşam):** `audio/serial/hisse-02.mp3` (111 san) — əskinasların sayılması, qaçan addımlar, damcı və təmir, qələm tanınır? Lamirin “L-A-M-I-R”i və sürətli nömrəsi aydındır? Son (“Fifty. … No.”) kədərlidir? Uzunluq yaxşıdır, yoxsa qısaldım? Ssenari: `docs/serial/hisse-02.md`.
 - [ ] **Serial 1-ci hissəni dinlə (7 Dek):** `audio/serial/hisse-01.mp3` — sözlər aydındır, fon səsləri (yağış, qapı zəngi, fincan, qəhvə maşını, telefon, açarlar) tanınır, son kədərli səslənir? Saatın tıqqıltısı mane olmur?
 - [ ] **Telefonda sına (6 Dek):** Bölmə 1–4 yeni Chirp səsləri ilə — səs gecikmir, kəsilmir, sürət uyğundur? Şübhəli sətirlər artefaktda: “Bölmə 1–4: yeni səslər” (xüsusən “Azerbaijani”, tək hərflər, səhv cümlələr səhvi “düzəltmədən” oxunurmu). Müqayisə (“Dərs səsləri: köhnə və yeni”) bəyənildi; birdəfəlik kişi — Alnilam.
 - [ ] **Yaşlar (6 Dek):** “I'm twenty-five”, “He's fifty-five” bir rəqəm kimi oxunur (əvvəl “twenty, five” — iki rəqəm kimi idi).
@@ -87,7 +88,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] **Bilinin Azərbaycan dilində 3 nümunə cümləsi** (Gemini; Cloud TTS-də az-AZ yoxdur) — `docs/AI_ZENG.md` §5.
 - [ ] **Zəng maketi** — `docs/AI_ZENG.md`.
 - [ ] ~~Audio-Serial pilotu (Gemini TTS)~~ → 1-ci hissə Chirp ilə hazırdır (6 Dek, fon səsləri müvəqqəti, kodla yaradılıb — real CC0 səslər lazımdır). — hər rol üçün 3 Gemini səs namizədi → istifadəçi seçir → 1-ci hissə (`docs/serial/hisse-01.md`) fon və effektlərlə + Bölmə 1-dən 10 dərs sətri (Qwen ilə müqayisə). API açarı lazımdır; fon/effekt səsləri yalnız CC0/ticari icazəli.
-- [ ] **Audio-Serial ssenariləri** — plan `docs/SERIAL_HEKAYE.md`; 2-ci hissədən bölmə-bölmə.
+- [ ] **Audio-Serial ssenariləri** — plan `docs/SERIAL_HEKAYE.md`; 1–2 hazırdır, növbəti 3-cü hissə (Bölmə 3, turistlər). Hər ssenari `node scripts/check-serial.cjs`-dən keçir.
+- [ ] Serial 2-ci hissəyə Gemini rəyi (7 Dek limit doldu, 429) — limit açılanda.
 - [ ] **Bölmə 5+**: yeni dərslər; hər dərsə 3–4 təkrar tapşırığı (qayda 11); yeni sözlər tapşırığın içində işarələnir, kart yalnız əsas ifadələrə (qayda 14).
 - [ ] Hazırkı ana xəritə (IslandHome) üçün yeni yoxlama skripti (köhnə `check-home-render` köhnəlib).
 
@@ -123,6 +125,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- **7 Dek (axşam):** Serial 2-ci hissə “Pul çatmır”: ssenari (`docs/serial/hisse-02.md`, agent yoxladı, düzəldildi), səs (`audio/serial/hisse-02.mp3` + `.json`, Chirp + emosiyalar + Wikimedia CC0/PD), skriptlər `serial-hisse-02.py`, `serial-tts.py` indi hissə nömrəsi alır. Yeni yoxlama `scripts/check-serial.cjs` (serial ssenarilərində yalnız öyrədilmiş sözlər). İş birbaşa `claude/lesson1-new-screens`-ə (istifadəçinin icazəsi ilə).
 - **7 Dek (günorta):** Emosiya kitabxanası (42 səs, `audio/emotions/`); serial 1-ci hissə yenidən yığıldı (Chirp + emosiyalar + Wikimedia CC0 fon, `audio/serial/`, skriptlər `scripts/serial-tts.py`, `scripts/serial-hisse-01.py`); pleyer maketi (işıq, kim danışır, son ekran); serial planı 64 hissə (2 xüsusi). Mühitə `commons.wikimedia.org`, `upload.wikimedia.org` əlavə edildi.
 - **7 Dek:** Serialın hekayəsi **“Bilinin kafesi”** (istifadəçi; sevgi xətti və yeni əsas personaj yoxdur; `docs/SERIAL_HEKAYE.md`), 1-ci hissənin ssenarisi uyğunlaşdırıldı. **Bütün şəkillər 2D** qərarı; üslub “yumşaq düz”.
 - [x] **Bili 2D** təsdiqləndi (7 Dek): `docs/2d/bili.jpg` — üslub “yumşaq düz”, indiqo üz, ulduz nişanı.

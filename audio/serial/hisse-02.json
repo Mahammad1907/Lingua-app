@@ -1,0 +1,453 @@
+{
+ "duration": 110.86,
+ "scene": "Ertəsi axşam. Yenə yağış. Bili kassada pulu sayır.",
+ "events": [
+  {
+   "type": "sfx",
+   "icon": "money",
+   "az": "Pul sayılır",
+   "start": 2.5,
+   "end": 2.85
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Ten...",
+   "az": "On…",
+   "start": 2.82,
+   "end": 3.35
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Twenty...",
+   "az": "İyirmi…",
+   "start": 4.22,
+   "end": 4.76
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Thirty...",
+   "az": "Otuz…",
+   "start": 5.63,
+   "end": 6.14
+  },
+  {
+   "type": "sfx",
+   "icon": "bell",
+   "az": "Qapının zəngi",
+   "start": 6.39,
+   "end": 8.59
+  },
+  {
+   "type": "sfx",
+   "icon": "money",
+   "az": "Bili pulu tez yığışdırır",
+   "start": 6.59,
+   "end": 7.99
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Hi, Bili!",
+   "az": "Salam, Bili!",
+   "start": 8.79,
+   "end": 9.5
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Ilora! Hi! How are you?",
+   "az": "İlora! Salam! Necəsən?",
+   "start": 9.8,
+   "end": 11.76
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "I'm fine, thanks!",
+   "az": "Yaxşıyam, sağ ol!",
+   "start": 12.06,
+   "end": 13.1
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Lamir? ... Lamir!",
+   "az": "Lamir? … Lamir!",
+   "start": 13.6,
+   "end": 15.33
+  },
+  {
+   "type": "sfx",
+   "icon": "steps",
+   "az": "Qaçan addımlar",
+   "start": 15.53,
+   "end": 17.03
+  },
+  {
+   "type": "sfx",
+   "icon": "bell",
+   "az": "Qapının zəngi",
+   "start": 16.63,
+   "end": 18.83
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "Sorry! Sorry! Hi!",
+   "az": "Bağışlayın! Bağışlayın! Salam!",
+   "start": 17.63,
+   "end": 19.07
+  },
+  {
+   "type": "emotion",
+   "who": "G",
+   "az": "İlora gülür",
+   "start": 19.27,
+   "end": 20.27
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "Hello! My name is Lamir.",
+   "az": "Salam! Mənim adım Lamirdir.",
+   "start": 20.42,
+   "end": 22.01
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Sorry? Lamir? How do you spell it?",
+   "az": "Bağışla? Lamir? Necə yazılır?",
+   "start": 22.31,
+   "end": 24.24
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "L-A-M-I-R.",
+   "az": "L-A-M-I-R.",
+   "start": 24.54,
+   "end": 26.36
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Lamir! Nice to meet you. I'm Bili.",
+   "az": "Lamir! Tanış olduğuma şadam. Mən Biliyəm.",
+   "start": 26.71,
+   "end": 28.89
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "You too!",
+   "az": "Mən də!",
+   "start": 29.19,
+   "end": 29.95
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Tea?",
+   "az": "Çay?",
+   "start": 30.45,
+   "end": 30.89
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Tea, please!",
+   "az": "Çay, zəhmət olmasa!",
+   "start": 31.19,
+   "end": 32.31
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "Tea, please!",
+   "az": "Çay, zəhmət olmasa!",
+   "start": 32.56,
+   "end": 33.61
+  },
+  {
+   "type": "sfx",
+   "icon": "tea",
+   "az": "Çay süzülür",
+   "start": 33.91,
+   "end": 36.91
+  },
+  {
+   "type": "sfx",
+   "icon": "cup",
+   "az": "Fincanlar",
+   "start": 36.51,
+   "end": 36.86
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "Thank you!",
+   "az": "Sağ ol!",
+   "start": 37.36,
+   "end": 37.91
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "You're welcome.",
+   "az": "Dəyməz.",
+   "start": 38.21,
+   "end": 38.73
+  },
+  {
+   "type": "sfx",
+   "icon": "drip",
+   "az": "Kran damcılayır",
+   "start": 39.33,
+   "end": 41.83
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "Hm?",
+   "az": "Hm?",
+   "start": 41.13,
+   "end": 42.24
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "Oh!",
+   "az": "Ah!",
+   "start": 43.54,
+   "end": 44.17
+  },
+  {
+   "type": "sfx",
+   "icon": "tools",
+   "az": "Lamir kranı düzəldir",
+   "start": 45.17,
+   "end": 48.17
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Oh! Thank you, Lamir!",
+   "az": "Ah! Sağ ol, Lamir!",
+   "start": 48.27,
+   "end": 49.91
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "No problem!",
+   "az": "Eybi yox!",
+   "start": 50.21,
+   "end": 51.01
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Lamir, what's your phone number?",
+   "az": "Lamir, telefon nömrən neçədir?",
+   "start": 51.61,
+   "end": 52.73
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "It's oh five five, two eight one, four six, nine three.",
+   "az": "055 281 46 93.",
+   "start": 53.03,
+   "end": 57.12
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Sorry? More slowly, please.",
+   "az": "Bağışla? Bir az yavaş, zəhmət olmasa.",
+   "start": 57.47,
+   "end": 59.82
+  },
+  {
+   "type": "emotion",
+   "who": "G",
+   "az": "İlora gülür",
+   "start": 59.97,
+   "end": 61.07
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "Oh five five... two eight one... four six... nine three.",
+   "az": "055… 281… 46… 93.",
+   "start": 61.17,
+   "end": 66.85
+  },
+  {
+   "type": "sfx",
+   "icon": "pencil",
+   "az": "Bili nömrəni yazır",
+   "start": 67.0,
+   "end": 71.2
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Oh five five, two eight one, four six, nine three. Is that right?",
+   "az": "055 281 46 93. Düzdür?",
+   "start": 67.2,
+   "end": 74.14
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "Yes, that's right.",
+   "az": "Bəli, düzdür.",
+   "start": 74.44,
+   "end": 75.8
+  },
+  {
+   "type": "sfx",
+   "icon": "steps",
+   "az": "Addımlar qapıya",
+   "start": 76.7,
+   "end": 78.7
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "Bye, Bili!",
+   "az": "Sağ ol, Bili!",
+   "start": 78.3,
+   "end": 78.89
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Bye, Lamir!",
+   "az": "Sağ ol, Lamir!",
+   "start": 79.14,
+   "end": 80.0
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Bili... are you OK?",
+   "az": "Bili… sən yaxşısan?",
+   "start": 81.0,
+   "end": 82.67
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "I'm OK.",
+   "az": "Yaxşıyam.",
+   "start": 83.97,
+   "end": 84.65
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "I'm fine, thanks.",
+   "az": "Yaxşıyam, sağ ol.",
+   "start": 85.55,
+   "end": 86.54
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "OK. Bye, Bili!",
+   "az": "Yaxşı. Sağ ol, Bili!",
+   "start": 87.44,
+   "end": 88.54
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Bye, Ilora.",
+   "az": "Sağ ol, İlora.",
+   "start": 88.94,
+   "end": 90.34
+  },
+  {
+   "type": "sfx",
+   "icon": "door",
+   "az": "Qapı bağlanır",
+   "start": 90.84,
+   "end": 93.04
+  },
+  {
+   "type": "emotion",
+   "who": "M",
+   "az": "Bili ah çəkir",
+   "start": 94.04,
+   "end": 94.6
+  },
+  {
+   "type": "sfx",
+   "icon": "money",
+   "az": "Pul sayılır",
+   "start": 95.4,
+   "end": 95.75
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Ten...",
+   "az": "On…",
+   "start": 95.72,
+   "end": 96.25
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Twenty...",
+   "az": "İyirmi…",
+   "start": 97.12,
+   "end": 97.66
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Thirty...",
+   "az": "Otuz…",
+   "start": 98.53,
+   "end": 99.04
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Forty...",
+   "az": "Qırx…",
+   "start": 99.91,
+   "end": 100.3
+  },
+  {
+   "type": "sfx",
+   "icon": "money",
+   "az": "Son əskinas",
+   "start": 100.85,
+   "end": 101.35
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Fifty.",
+   "az": "Əlli.",
+   "start": 101.45,
+   "end": 102.06
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "No.",
+   "az": "Yox.",
+   "start": 105.26,
+   "end": 105.86
+  }
+ ]
+}

@@ -48,7 +48,7 @@ Qərar: 6 dekabr 2026, istifadəçi. Bu plan “Radio BilTalk”u (2 və 4 Dek: 
 | № | Bölmə | Səslər | Hissə | Qarmaq (son səs) |
 |---|---|---|---|---|
 | 1 | A1·1 salamlaşma | Bili, İlora, kişi | Boş kafe, yağış. Bili tək, ah çəkir. Yeganə müştəri İlora girir: tanışlıq, fincan düşür, qəhvə maşını səsi altında “Again, please”. | Açar cingiltisi; kişi səsi: “Excuse me. Bili? … Sorry.” Bili: “Oh… OK.” |
-| 2 | A1·2 adlar, rəqəmlər | Bili, İlora, Lamir | İlora dostu Lamiri gətirir. Bili kassada pulu sayır: “Twenty… thirty… forty…” — susur. Telefon nömrələri yazılır: “Call me.” | Bili: “Fifty. … No.” Sükut, yağış. |
+| 2 | A1·2 adlar, rəqəmlər | Bili, İlora, Lamir | İlora dostu Lamiri gətirir. Bili kassada pulu sayır: “Twenty… thirty… forty…” — susur. Lamir gecikir, adını hərf-hərf deyir, kranı düzəldir; nömrəsini çox sürətlə deyir → “More slowly, please”. ✅ Ssenari və səs: `docs/serial/hisse-02.md` (7 Dek; “Call me” Bölmə 2-də yoxdur, çıxarıldı). | Bili: “Fifty. … No.” Sükut, yağış. |
 | 3 | A1·3 ölkələr | Bili, İlora, turistlər | Yağışdan qaçan turistlər girir: “I'm from France.” “I'm from Turkey.” Kafe bir anlıq dolur. | İlora: “Bili! … Hello, France! Hello, Turkey!” — fikir doğulur (gülüş). |
 | 4 | A1·4 ailə | İlora, Tessa, Bili | ABŞ-dan İloranın dostu Tessa gəlir. Divarda köhnə şəkil: “This is my grandmother. This is the café.” | Telefon; Bili: “Grandmother? … Yes. … OK.” — nənə gəlir. |
 | 5 | A1·5 əşyalar | Lamir, Bili, Tessa | Təmir: köhnə əşyalar — “What's this?” “It's a lamp.” Lamir hər şeyi düzəldir. | Bir şey qırılır; işıq sönür. |
@@ -135,4 +135,5 @@ Ev sahibi bir ay vaxt verib: kafe pul qazanmasa, bağlanır. Dostlar yeni dad v�
 - Hekayə xəttinin təsdiqi (7 Dek, 3-cü variant: “Bilinin kafesi”).
 - Ssenarilər bölmə-bölmə yazılır, `docs/serial/hisse-NN.md`.
 - Ekranlar: pleyer, pleylist, susqun alt yazı — əvvəl maket (köhnə “Radio” maketi keçərsizdir).
-- Kod: yükləmə və keş sistemi (§3.7), arxa fonda oxutma, `check-taught` serial ssenarilərinə də.
+- Kod: yükləmə və keş sistemi (§3.7), arxa fonda oxutma.
+- ✅ Söz yoxlaması: `scripts/check-serial.cjs` (7 Dek) — hər `docs/serial/hisse-NN.md`-nin ingiliscə sətirləri o hissənin bölməsinə qədər öyrədilmiş sözlərlə (check-taught-un saydığı kartlar), adlar və nidalar (oh, ah, hm, hmm, mm, ha); `check-all`-da işləyir.
