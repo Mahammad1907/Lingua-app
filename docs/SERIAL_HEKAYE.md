@@ -1,4 +1,4 @@
-# BilTalk Audio-Serial — hekayə planı (62 hissə)
+# BilTalk Audio-Serial — hekayə planı (64 hissə)
 
 Qərar: 6 dekabr 2026, istifadəçi. Bu plan “Radio BilTalk”u (2 və 4 Dek: studiya, aparıcı, efir) tam əvəz edir. Səbəb: radio formatı Duolingo Radio-ya bənzəyirdi və süni hiss olunurdu.
 
@@ -6,7 +6,7 @@ Qərar: 6 dekabr 2026, istifadəçi. Bu plan “Radio BilTalk”u (2 və 4 Dek: 
 
 ## Qaydalar
 
-1. **Hər bölmədən sonra bir hissə**, bölmə bitəndə açılır. A1 10, A2 14, B1 18, B2 20 — cəmi 62.
+1. **Hər bölmədən sonra bir hissə**, bölmə bitəndə açılır. A1 10, A2 14, B1 18, B2 20 = 62 + **2 xüsusi hissə** (A1 və A2 mövsümlərinin finalı, səviyyə imtahanından sonra açılır; istifadəçi, 7 Dek) — cəmi **64**.
 2. **Hər hissə başa düşüləndir.** İngiliscə sətirlərdə yalnız həmin bölməyə qədər öyrədilmiş söz və qrammatika (`check-taught`). Nidalar (Oh, Hm, Ha-ha) ayrıca icazəli siyahıdadır.
 3. **Studiya, aparıcı, dinləyici məktubu yoxdur.** Bili, İlora, Lamir, Tessa real məkanlarda (kafe, küçə, ev, hava limanı …) öz aralarında təbii danışırlar. **Bili serialda adi personaj kimi danışır** — 5 Dek qərarına (“Bili tapşırıqlarda danışmır”) istisna, o qərar yalnız dərs tapşırıqlarına aiddir.
 4. **Səs yalnız ingiliscə.** Azərbaycanca səs yoxdur.
@@ -57,6 +57,7 @@ Qərar: 6 dekabr 2026, istifadəçi. Bu plan “Radio BilTalk”u (2 və 4 Dek: 
 | 8 | A1·8 vaxt | Lamir, Bili | Açılış günü, səhər saat yeddi. Lamir gecikir (zarafat); hər şey tələsik. | Qapı zəngi: ilk müştəri — “Hello! … What time is it?” |
 | 9 | A1·9 şəhər | Tessa, Lamir, müştəri | Müştəri: “There's a new café. It's next to the park.” Tessa gedib baxır — rəqib eyni menyunu yazıb. | Tessa telefonda: “Lamir… it's our menu.” |
 | 10 | A1·10 bacarıqlar | hamı | Kim nə bacarır: “I can cook.” “I can play music.” Gecə kafedə kiçik konsert — kafe dolur. | Qapıda kişi səsi (1-ci hissədəki): “Bili? … One month.” |
+| 11 | ⭐ Xüsusi: A1 imtahanından sonra | hamı, nənə (köhnə yazıda) | **“Köhnə kaset”.** Bir ay başlamazdan əvvəlki gecə: işıq sönür, şam yanır. Lamir anbarda köhnə kaset tapır — 40 il əvvəl, kafenin açılış günü: gənc nənənin səsi “Hello! Welcome! This is my café.”, gülüşlər, fincanlar, musiqi. Dostlar susub dinləyir. | Kaset bitir; Bili: “One month. … OK. We can do it.” Yağış ilk dəfə dayanır — quş səsi. |
 
 ### Mövsüm 2 — A2: “Bir ay”
 
@@ -64,68 +65,69 @@ Ev sahibi bir ay vaxt verib: kafe pul qazanmasa, bağlanır. Dostlar yeni dad v�
 
 | № | Bölmə | Hissə | Qarmaq |
 |---|---|---|---|
-| 11 | A2·1 | Plan: “Xüsusi menyu lazımdır.” Lamirin köhnə maşını ilə reseptlərin dalınca. | Maşın çətinliklə işə düşür. |
-| 12 | A2·2 | Şəki: mehmanxanada qarışıq otaqlar, şəkərbura ustası. | Usta: “Come back tomorrow.” |
-| 13 | A2·3 | Tbilisi: küçə yeməkləri, Tessa adamlarla danışır. | Bakıdan zəng: kafedə su axır. |
-| 14 | A2·4 | Kənddə maşın xarab olur; bir ailədə qalırlar, nənəyə bənzər ev sahibəsi. | Ev sahibəsi reseptini verir — bir şərtlə. |
-| 15 | A2·5 | Şərt: bazar günü onun bazarda satışına kömək. Lamir bazarda azır. | Lamirin telefonu sönür. |
-| 16 | A2·6 | Lamir tapılır; qayıdış yolu, hamı yorğun, ilk mübahisə. | Tessa: “I'm going home.” Qapı çırpılır. |
-| 17 | A2·7 | Bakıda: nənə xəstələnir, Bili tək qalır. | Bili ah çəkir; qapı zəngi — Tessa qayıdıb. |
-| 18 | A2·8 | Barışıq; gecə hər kəs kafedə bir xatirə danışır. | İlora: “I have an idea.” |
-| 19 | A2·9 | Fikir: ingiliscə danışıq gecələri (“English evening”) — xarici tələbələr gəlir. | Rəqib eyni gecəni elan edir. |
-| 20 | A2·10 | İloranın ad günü kafedə; sürpriz, amma tort yanır. | Gülüş; sonra telefon: yerli qəzetdən jurnalist. |
-| 21 | A2·11 | Müsahibə; Bili həyəcandan hər şeyi qarışdırır. | Məqalə çıxır — başlıq səhvdir (rəqibin adı). |
-| 22 | A2·12 | Düzəliş, müştərilər qayıdır; yoxlama gəlir. | Müfəttiş: “Next week. Again.” |
-| 23 | A2·13 | Hər şeyi hazırlayırlar; dostlar arasında yorğunluq və barışıq. | Ayın son günü; ev sahibi qapıda. |
-| 24 | A2·14 | Hesab: kafe qalır! Amma ev sahibi bir məktub verir: Londonda kafe müsabiqəsi. | “Do you want to go?” — sükut, sonra dörd səs: “Yes!” |
+| 12 | A2·1 | Plan: “Xüsusi menyu lazımdır.” Lamirin köhnə maşını ilə reseptlərin dalınca. | Maşın çətinliklə işə düşür. |
+| 13 | A2·2 | Şəki: mehmanxanada qarışıq otaqlar, şəkərbura ustası. | Usta: “Come back tomorrow.” |
+| 14 | A2·3 | Tbilisi: küçə yeməkləri, Tessa adamlarla danışır. | Bakıdan zəng: kafedə su axır. |
+| 15 | A2·4 | Kənddə maşın xarab olur; bir ailədə qalırlar, nənəyə bənzər ev sahibəsi. | Ev sahibəsi reseptini verir — bir şərtlə. |
+| 16 | A2·5 | Şərt: bazar günü onun bazarda satışına kömək. Lamir bazarda azır. | Lamirin telefonu sönür. |
+| 17 | A2·6 | Lamir tapılır; qayıdış yolu, hamı yorğun, ilk mübahisə. | Tessa: “I'm going home.” Qapı çırpılır. |
+| 18 | A2·7 | Bakıda: nənə xəstələnir, Bili tək qalır. | Bili ah çəkir; qapı zəngi — Tessa qayıdıb. |
+| 19 | A2·8 | Barışıq; gecə hər kəs kafedə bir xatirə danışır. | İlora: “I have an idea.” |
+| 20 | A2·9 | Fikir: ingiliscə danışıq gecələri (“English evening”) — xarici tələbələr gəlir. | Rəqib eyni gecəni elan edir. |
+| 21 | A2·10 | İloranın ad günü kafedə; sürpriz, amma tort yanır. | Gülüş; sonra telefon: yerli qəzetdən jurnalist. |
+| 22 | A2·11 | Müsahibə; Bili həyəcandan hər şeyi qarışdırır. | Məqalə çıxır — başlıq səhvdir (rəqibin adı). |
+| 23 | A2·12 | Düzəliş, müştərilər qayıdır; yoxlama gəlir. | Müfəttiş: “Next week. Again.” |
+| 24 | A2·13 | Hər şeyi hazırlayırlar; dostlar arasında yorğunluq və barışıq. | Ayın son günü; ev sahibi qapıda. |
+| 25 | A2·14 | Hesab: kafe qalır! Amma ev sahibi bir məktub verir: Londonda kafe müsabiqəsi. | “Do you want to go?” — sükut, sonra dörd səs: “Yes!” |
+| 26 | ⭐ Xüsusi: A2 imtahanından sonra | **“Yola salma”.** London ərəfəsi: kafedə vida gecəsi; nənə hər birinə kiçik hədiyyə və bir cümləlik məsləhət verir; Tessa telefonuna səsli gündəlik yazır. Sonra hava limanı. | Pasport yoxlaması: “Where's your passport, Lamir?” — Lamir: “…Oh no.” (təkrarlanan zarafat) |
 
 ### Mövsüm 3 — B1: “London” (müsabiqə)
 
 | № | Bölmə | Hissə | Qarmaq |
 |---|---|---|---|
-| 25 | B1·1 | Londona gəliş, kiçik mənzil, səs-küylü qonşu. Kafeyə nənə baxır. | Müsabiqə qaydaları: hər komanda 3 nəfər — biri kənarda qalmalıdır. |
-| 26 | B1·2 | Kim kənarda qalacaq? Lamir könüllü olur. | Lamir tək çıxır. |
-| 27 | B1·3 | Lamir London kafesində müvəqqəti işə düzəlir. | Lamirin müdiri: müsabiqənin münsifidir. |
-| 28 | B1·4 | Metroda resept dəftəri itir. | İtmiş əşyalar ofisi: “Sorry. Nothing.” |
-| 29 | B1·5 | Yaddaşdan reseptləri yenidən yazırlar; hər kəs bir parçanı xatırlayır. | Nənənin zəngi: bir inqrediyent səhvdir. |
-| 30 | B1·6 | İlk tur: Bili səhnədə həyəcanlanır. | Nəticə: ikinci tura keçdilər — sonuncu yerdən. |
-| 31 | B1·7 | Mənzildə kirayə problemi, ev sahibi ilə danışıq. | Elektrik kəsilir — sınaq gecəsi. |
-| 32 | B1·8 | Dostlar arasında mübahisə: kimin fikri vacibdir? | İlora tək gecə gəzintisinə çıxır. |
-| 33 | B1·9 | Lamir Bakıya qayıtmaq istəyir. | Lamirin çamadanı bağlanır. |
-| 34 | B1·10 | Açıq söhbət; Lamir qalır, gizli kömək edir. | Resept dəftəri tapılır — kimsə qapıya qoyub. |
-| 35 | B1·11 | Tessanın ailəsi Londona gəlir, kömək edir. | Rəqib komanda: Bakıdakı rəqib kafe! |
-| 36 | B1·12 | Bili nənəsinin kafeni necə açdığını danışır. | Bilinin yeni fikri. |
-| 37 | B1·13 | Hazırlıq; Bili xəstələnir, həkim. | Həkim: “Rest. Two days.” Final sabahdır. |
-| 38 | B1·14 | Finalda Bilinin yerinə Lamir çıxır. | Münsif: “Your story, please.” |
-| 39 | B1·15 | Komanda kafenin hekayəsini danışır. | Nəticə elan edilir — kəsilir. |
-| 40 | B1·16 | İkinci yer; amma bir London kafesi onlara iş təklif edir. | Təklif hamıya deyil — yalnız İloraya. |
-| 41 | B1·17 | Yeni il gecəsi Londonda: hər kəs öz arzusunu deyir. | İlora: “I'm staying.” |
-| 42 | B1·18 | Ayrılıq: İlora qalır, digərləri Bakıya qayıdır. | Hava limanı; qatar və təyyarə səsləri, sükut. |
+| 27 | B1·1 | Londona gəliş, kiçik mənzil, səs-küylü qonşu. Kafeyə nənə baxır. | Müsabiqə qaydaları: hər komanda 3 nəfər — biri kənarda qalmalıdır. |
+| 28 | B1·2 | Kim kənarda qalacaq? Lamir könüllü olur. | Lamir tək çıxır. |
+| 29 | B1·3 | Lamir London kafesində müvəqqəti işə düzəlir. | Lamirin müdiri: müsabiqənin münsifidir. |
+| 30 | B1·4 | Metroda resept dəftəri itir. | İtmiş əşyalar ofisi: “Sorry. Nothing.” |
+| 31 | B1·5 | Yaddaşdan reseptləri yenidən yazırlar; hər kəs bir parçanı xatırlayır. | Nənənin zəngi: bir inqrediyent səhvdir. |
+| 32 | B1·6 | İlk tur: Bili səhnədə həyəcanlanır. | Nəticə: ikinci tura keçdilər — sonuncu yerdən. |
+| 33 | B1·7 | Mənzildə kirayə problemi, ev sahibi ilə danışıq. | Elektrik kəsilir — sınaq gecəsi. |
+| 34 | B1·8 | Dostlar arasında mübahisə: kimin fikri vacibdir? | İlora tək gecə gəzintisinə çıxır. |
+| 35 | B1·9 | Lamir Bakıya qayıtmaq istəyir. | Lamirin çamadanı bağlanır. |
+| 36 | B1·10 | Açıq söhbət; Lamir qalır, gizli kömək edir. | Resept dəftəri tapılır — kimsə qapıya qoyub. |
+| 37 | B1·11 | Tessanın ailəsi Londona gəlir, kömək edir. | Rəqib komanda: Bakıdakı rəqib kafe! |
+| 38 | B1·12 | Bili nənəsinin kafeni necə açdığını danışır. | Bilinin yeni fikri. |
+| 39 | B1·13 | Hazırlıq; Bili xəstələnir, həkim. | Həkim: “Rest. Two days.” Final sabahdır. |
+| 40 | B1·14 | Finalda Bilinin yerinə Lamir çıxır. | Münsif: “Your story, please.” |
+| 41 | B1·15 | Komanda kafenin hekayəsini danışır. | Nəticə elan edilir — kəsilir. |
+| 42 | B1·16 | İkinci yer; amma bir London kafesi onlara iş təklif edir. | Təklif hamıya deyil — yalnız İloraya. |
+| 43 | B1·17 | Yeni il gecəsi Londonda: hər kəs öz arzusunu deyir. | İlora: “I'm staying.” |
+| 44 | B1·18 | Ayrılıq: İlora qalır, digərləri Bakıya qayıdır. | Hava limanı; qatar və təyyarə səsləri, sükut. |
 
 ### Mövsüm 4 — B2: “Hər kəsin yolu”
 
 | № | Bölmə | Hissə |
 |---|---|---|
-| 43 | B2·1 | İlora London kafesində; Bakıda kafe onsuz. |
-| 44 | B2·2 | Video zənglər, saat fərqi qarışır. |
-| 45 | B2·3 | Lamirin öz təmir emalatxanası üçün ideyası. |
-| 46 | B2·4 | Bankla danışıq, kredit. |
-| 47 | B2·5 | Kafe haqqında yalan şərh yayılır; dostlar faktları yoxlayır. |
-| 48 | B2·6 | Tessa kafenin hekayəsi haqqında kitab yazmağa başlayır. |
-| 49 | B2·7 | Məhəllədə yaşıl həyət layihəsi; rəqib kafe ilə birlikdə. |
-| 50 | B2·8 | Nənə kafeni Biliyə vermək istəyir — Bili qorxur. |
-| 51 | B2·9 | İloranın seçimi: London, yoxsa Bakı? |
-| 52 | B2·10 | Lamirin işi uğursuz olur. |
-| 53 | B2·11 | Dostlar ona kömək edir; kafedə emalatxana küncü. |
-| 54 | B2·12 | Tessanın kitabı rədd edilir. |
-| 55 | B2·13 | Yenidən cəhd; kafedə oxu gecəsi. |
-| 56 | B2·14 | Bili qərar verir: kafe onundur. |
-| 57 | B2·15 | Böyük yenidən açılış planı. |
-| 58 | B2·16 | Hazırlıq; hər şey səhv gedir. |
-| 59 | B2·17 | Açılış günü: İlora gəlmir… |
-| 60 | B2·18 | …qapı zəngi — İlora Londondan gəlib. |
-| 61 | B2·19 | Böyük qərarlar: kim harada qalır. |
-| 62 | B2·20 | Son: eyni yağışlı kafe, indi dolu. Qapı zəngi, yeni bir səs: “Hello! What's your name?” — dairə bağlanır. |
+| 45 | B2·1 | İlora London kafesində; Bakıda kafe onsuz. |
+| 46 | B2·2 | Video zənglər, saat fərqi qarışır. |
+| 47 | B2·3 | Lamirin öz təmir emalatxanası üçün ideyası. |
+| 48 | B2·4 | Bankla danışıq, kredit. |
+| 49 | B2·5 | Kafe haqqında yalan şərh yayılır; dostlar faktları yoxlayır. |
+| 50 | B2·6 | Tessa kafenin hekayəsi haqqında kitab yazmağa başlayır. |
+| 51 | B2·7 | Məhəllədə yaşıl həyət layihəsi; rəqib kafe ilə birlikdə. |
+| 52 | B2·8 | Nənə kafeni Biliyə vermək istəyir — Bili qorxur. |
+| 53 | B2·9 | İloranın seçimi: London, yoxsa Bakı? |
+| 54 | B2·10 | Lamirin işi uğursuz olur. |
+| 55 | B2·11 | Dostlar ona kömək edir; kafedə emalatxana küncü. |
+| 56 | B2·12 | Tessanın kitabı rədd edilir. |
+| 57 | B2·13 | Yenidən cəhd; kafedə oxu gecəsi. |
+| 58 | B2·14 | Bili qərar verir: kafe onundur. |
+| 59 | B2·15 | Böyük yenidən açılış planı. |
+| 60 | B2·16 | Hazırlıq; hər şey səhv gedir. |
+| 61 | B2·17 | Açılış günü: İlora gəlmir… |
+| 62 | B2·18 | …qapı zəngi — İlora Londondan gəlib. |
+| 63 | B2·19 | Böyük qərarlar: kim harada qalır. |
+| 64 | B2·20 | Son: eyni yağışlı kafe, indi dolu. Qapı zəngi, yeni bir səs: “Hello! What's your name?” — dairə bağlanır. |
 
 ## Növbəti addımlar
 
