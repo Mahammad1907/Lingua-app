@@ -265,3 +265,11 @@ Style: exactly the same clean flat 2D style as the attached "Bili" character she
 | `assets/lessons/u3/word-usa.webp` | 320×320 | 4 | sceneImages.ts |
 
 **Cəmi: 114 şəkil, ~11.9 MB.**
+
+## Serial örtüyü: “Bilinin kafesi” (7 Dek)
+
+Pleyerin örtüyü (maket: “Serial pleyeri — maket”). Personajsız çəkilir — avatarlar kodla üstünə qoyulur, işıq (qapı açılanda soyuq, sonda qaranlıq) da kodla dəyişir, ona görə bir şəkil bütün mövsümə yarayır. Prompta `docs/2d/bili.jpg` üslub üçün əlavə edilir.
+
+> Illustration for an audio-drama player cover, landscape 3:2. Style: exactly the same clean flat 2D style as the attached "Bili" character sheet — simple rounded shapes, no outlines, flat colour fills with one soft shade per shape, very subtle paper-grain texture; no 3D, no render lighting, no glossy highlights. Scene: the inside of a small, old, cosy family café in Baku on a rainy evening, completely empty — no people, no characters, no animals. Left third: a big wooden window with rain streaks and dark blue-purple evening outside, a few blurred warm city lights. Centre-right: a wooden counter with an old coffee machine, a few cups, a small plant; one warm hanging lamp above the counter giving a soft golden glow. Right edge: part of the entrance door with a small brass bell above it. On the wall: an old round clock and one small framed photo (no readable content). Two empty small tables with chairs in the front. Keep the lower-left quarter calm and plain (simple floor and table shapes) and the top band calm — the app puts avatars and a caption there. Mood: warm but a little lonely and quiet. Palette: deep purple-blue evening #2B2546 / #3D3463, warm wood browns, golden lamp light, small accents of orange #EA580C and purple #8E63E8, dark ink #1C1A2E. No text, no letters, no logos anywhere. Must not resemble any existing film, game or app.
+
+Sonra: 1200×800 webp, `audio/serial/` yanında saxlanır (tətbiqə qoşulmur, serial kimi yüklənir).
