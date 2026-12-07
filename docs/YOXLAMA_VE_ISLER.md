@@ -90,7 +90,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] **Telefonda sına (6 Dek):** Bölmə 1–4 yeni Chirp səsləri ilə — səs gecikmir, kəsilmir, sürət uyğundur? Şübhəli sətirlər artefaktda: “Bölmə 1–4: yeni səslər” (xüsusən “Azerbaijani”, tək hərflər, səhv cümlələr səhvi “düzəltmədən” oxunurmu). Müqayisə (“Dərs səsləri: köhnə və yeni”) bəyənildi; birdəfəlik kişi — Alnilam.
 - [ ] Google Cloud: 2-step verification **8 dekabra qədər**.
 - [ ] Birbank: Google-un $50 bloku (6 Dek, RRN 634018647527) və 15.48 ₼ ƏDV qayıtdımı (~13 Dek yoxla).
-- [ ] **Audio-Serial hekayə xətti — 2-ci variant (7 Dek):** sirr “Elvin” (İloranın itkin qardaşı), hər hissə səsli qarmaqla bitir, sevgi xətti yoxdur, dostluq (`docs/SERIAL_HEKAYE.md`): oxu və təsdiq et / dəyiş. Elvinin səsi seçilməlidir (namizəd Charon).
+- [ ] **Audio-Serial hekayə xətti — “Bilinin kafesi” (7 Dek, istifadəçi “kafe olsun”):** oxu və təsdiq et / dəyiş (`docs/SERIAL_HEKAYE.md`). 1-ci hissənin ssenarisi uyğunlaşdırıldı (`docs/serial/hisse-01.md`); səsi yenidən yığılmalı.
 - [ ] Audio-Serial: ilk 4 hissə (~2–3 MB) tətbiqin içində qalsın ki, ilk mükafat internetsiz açılsın?
 - [ ] Pilotdan sonra: səs modeli Gemini TTS-ə keçsin? (keçsə Bölmə 1–4-ün 1847 sətri də yenidən yazılır)
 - [ ] Maskotun ağız şəkilləri — Gemini üçün prompt yazım?
