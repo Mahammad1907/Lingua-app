@@ -2,7 +2,7 @@
 
 Tətbiqə qoşulmur (`assets/` xaricində, `require()` yoxdur) — yükləmə sistemi qurulanda oradan endirilir (AGENTS.md qayda 16).
 
-- `hisse-01.mp3` — 1-ci hissə “Yağışlı kafe” (81 san, mono MP3 64 kbps, -16 LUFS). Ssenari `docs/serial/hisse-01.md`, yığma skripti `scripts/serial-hisse-01.py`.
+- `hisse-01.mp3` — 1-ci hissə “Yağışlı kafe” (83 san, mono MP3 64 kbps, -16 LUFS). Ssenari `docs/serial/hisse-01.md`, yığma skripti `scripts/serial-hisse-01.py`.
 - Sözlər: Chirp 3 HD (Bili Achird, İlora Laomedeia, ev sahibi Alnilam). Emosiyalar: `audio/emotions/` (Bili sigh, oh-sad; İlora chuckle, laugh).
 - Kodla yaradılan səslər (müəllif hüququ yoxdur): addımlar, stul, telefonun melodiyası (öz 4 notlu melodiyamız), qəhvə maşınının buxar fısıltısı.
 - Yoxlama: Whisper bütün sətirləri eşidir (İlora qəhvə maşınının altında qəsdən zəifdir); Gemini (səs rejissoru kimi) 2-ci variantı 8.5/10 qiymətləndirdi. İstifadəçi hələ dinləməyib.

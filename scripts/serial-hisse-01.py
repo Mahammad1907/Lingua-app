@@ -101,15 +101,15 @@ put(realkeys(),t-0.6,0.8); wait(0.4)
 say(line('K','Excuse me.',0.95),0.6); say(line('K','Bili?',0.95),1.6); say(line('K','Sorry.',0.9),0.5)
 kk=realkeys(); put(kk*0.7); wait(2.8)
 say(emo('mascot','oh-sad',-24),0.5); say(line('M','OK.',0.9)*0.8,0.3)
-wait(0.8); put(doorclose()*0.7); wait(3.5)
+wait(0.8); put(doorclose()*0.7); wait(5.5)
 n=int(t*SR); voice=voice[:n]
 # beds: rain (louder at door openings), clock
-rain=load(X+'Rain_against_the_window.ogg',5); rain=np.tile(rain,n//len(rain)+1)[:n]; rain=db(band(rain,80,9000),-36)
+rain=load(X+'Rain_against_the_window.ogg',5); rain=np.tile(rain,n//len(rain)+1)[:n]; rain=db(band(rain,80,9000),-38)
 clock=load(X+'Clock_(tic_tac).ogg'); clock=np.tile(clock,n//len(clock)+1)[:n]; clock=db(band(clock,1500,10000),-54)
 g=np.ones(n)
 for k in ('door1','door2'):
     o=int(marks[k]*SR); m=int(2.2*SR); g[o:o+m]+=1.5*np.sin(np.linspace(0,np.pi,m))
-fi=np.minimum(1,np.arange(n)/(2*SR)); fo=np.minimum(1,(n-np.arange(n))/(3*SR))
+fi=np.minimum(1,np.arange(n)/(2*SR)); fo=np.minimum(1,(n-np.arange(n))/(4.5*SR))
 mix=voice+(rain*g+clock)*fi*fo
 mix=mix/np.abs(mix).max()*0.89
 with wave.open(f'{D}/mix.wav','wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype(np.int16).tobytes())
