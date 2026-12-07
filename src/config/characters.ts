@@ -23,7 +23,7 @@ interface CharacterConfig {
 }
 
 export const CHARACTERS: Record<CharacterRole, CharacterConfig> = {
-  // Main mascot: orange hood, brown face, yellow oval eyes. Name “Bili” (4 Dec 2026, user); suffixes attach: Bilinin, Biliyə.
+  // Main mascot: orange hooded cloak, dark indigo face, white round eyes, purple star badge (2D, 7 Dec 2026: docs/2d/bili.jpg; the old 3D had a brown face and yellow eyes). Name “Bili” (4 Dec 2026, user); suffixes attach: Bilinin, Biliyə.
   mascot: { az: 'Bili', en: '', hyphen: false, fallback: { nom: 'dostun', gen: 'dostunun', dat: 'dostuna', acc: 'dostunu', abl: 'dostundan', loc: 'dostunda' } },
   // Names (4 Dec 2026, user): B-İ-L-T — Bili, İlora, Lamir, Tessa (BilTalk; the boy was Luka until 5 Dec 2026). None of them is used elsewhere in lessons.
   // Silver-haired girl in purple.

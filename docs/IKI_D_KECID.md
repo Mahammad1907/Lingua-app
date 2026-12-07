@@ -13,9 +13,11 @@
 
 ## Personajlar (koddan: `src/config/characters.ts`, indiki şəkillər)
 
+**Bilinin 2D görünüşü necə seçildi (7 Dek):** 1) köhnə görünüş (qəhvəyi üz, parlayan sarı gözlər) Ulduz Döyüşlərindəki “Jawa”-lara bənzəyirdi → gözlər ağ-yuvarlaq, sinəyə ulduz nişanı; 2) tünd qəhvəyi üz + iri ağ gözlər + qırmızı dodaq irqçi karikaturaya (“blackface”) bənzəyə bilərdi → üz tünd indiqo “sehrli kölgə”, ağız sadə açıq-bənövşəyi; 3) üzdəki 3D parıltı silindi; 4) 5-ci pozada əllərin konturu proqramla silindi (Gemini hər düzəlişdə başqa yeri pozurdu). Bu qaydalar Bilinin bütün şəkillərinə aiddir.
+
 | Rol | Ad | İndiki görünüş (saxlanır) |
 |---|---|---|
-| mascot | **Bili** | Kiçik, yumru maskot; narıncı başlıqlı plaş (başlığın ucu yana əyilib), tünd qəhvəyi üz, parlayan sarı oval gözlər, kiçik təbəssüm, qəhvəyi əlcək-əllər və ayaqlar. Rəng: `#EA580C` / `#F27A12`. |
+| mascot | **Bili** — ✅ **2D təsdiqləndi (7 Dek): `docs/2d/bili.jpg`** | Kiçik, yumru maskot; narıncı başlıqlı plaş `#EA580C` (kölgə `#C2410C`), başlığın uzun ucu yana əyilib; **üz tünd indiqo kölgədir** `#2B2350` (dəri rəngi deyil), iri yuvarlaq ağ gözlər, tünd bəbək və kiçik parıltı; açıq-bənövşəyi qaşlar və ağız `#C4B5FD` (dodaq, qırmızı yoxdur); əllər və ayaqlar da `#2B2350`, əlcək formasında; sinədə **bənövşəyi ulduz nişanı** `#8E63E8` (ağ haşiyə). Konturu yoxdur. |
 | girl | **İlora** | Gümüşü qısa saç (küt kəsim), saçda bənövşəyi ulduz sancaq, bənövşəyi köynək, üstündə ağ ulduz; isti açıq-qəhvəyi dəri. |
 | boy | **Lamir** | Tünd qəhvəyi, yuxarı daranmış saç; narıncı kapüşonlu, içində bənövşəyi köynək; bənövşəyi bel çantası, narıncı şalvar, göy idman ayaqqabısı. |
 | friend | **Tessa** (Bölmə 4-dən) | Tünd dəri, böyük qara qıvrım saç, saçda narıncı ulduz sancaq; ağ köynək, üstündə bənövşəyi jilet, jiletdə narıncı ulduz. |
@@ -55,6 +57,34 @@ Hər üslubda **eyni 3 şəkil** yaradılır, sonra birini seçirsən:
 1. **Bili:** `Character sheet of “Bili”, a small round mascot wearing an orange hooded cloak whose hood tip curls to one side; dark brown face, glowing yellow oval eyes, small smile, brown mitten hands and small brown feet. Three poses side by side on a white background: front view waving, happy laughing, sad. Square 1:1.`
 2. **Dörd dost:** `Four friends standing side by side on a white background, full body, friendly poses: Bili (the small orange-hooded mascot, at knee-to-waist height), Ilora (young woman, short silver bob, purple star hair clip, purple T-shirt with a white star), Lamir (young man, dark brown swept-up hair, orange hoodie over a purple shirt, purple backpack, blue sneakers), Tessa (young American woman, dark skin, big black curly hair with an orange star clip, white shirt with a purple vest with an orange star). Horizontal 3:2.`
 3. **Avtobus dayanacağı:** `Bus stop in Baku. Three buses side by side, left to right, each with a big, sharp, clearly readable route number on top: 7, 6, 5 (exactly in this order, nothing covering them). A driver sits in the middle bus. In front, on the right, Lamir (young man, dark brown swept-up hair, orange hoodie, purple backpack) stands looking at the buses. Background: warm sandstone Baku buildings and green trees. Horizontal 3:2, nothing important near the edges.`
+
+## Personaj kartlarının promptları (7 Dek)
+
+Hər prompta iki şəkil əlavə et: `docs/2d/bili.jpg` (üslub üçün) və personajın indiki şəkli (`assets/characters/…`).
+
+### İlora (istinad: `assets/characters/girl.webp`)
+
+```
+Design the 2D version of "Ilora", a young woman: short silver-grey bob haircut with a small purple star hair clip, warm light-brown skin, a purple T-shirt with a small white star on the chest, dark-indigo trousers, white sneakers with purple details.
+
+Style: exactly the same clean flat 2D style as the attached "Bili" character sheet — simple rounded shapes, no outlines, flat colour fills with one soft shade per shape, very subtle paper-grain texture; no 3D, no plastic toy look, no render lighting, no glossy highlights. The other attached picture shows only the character's look (hair, clothes, colours) — redraw fully in the 2D style. Proportions: a stylized young adult (about 25–28 years old), not a child, about 5 heads tall, friendly and natural facial features (no exaggerated lips or eyes), simple dot-like eyes with a small shine, small nose, gentle smile. Character sheet on a plain white background, square 1:1, six poses in two rows, same size, same face, same clothes in every pose: 1) front view, standing, waving; 2) true side view (profile, facing right), walking; 3) laughing; 4) sad, looking down; 5) surprised, hands on cheeks; 6) thinking, hand under the chin. Hands always clearly visible, no outlines anywhere. Palette must fit the app: orange #EA580C, purple #5B21B6 and #8E63E8, dark ink #1C1A2E. No text. Must not resemble any existing film, game or app character.
+```
+
+### Lamir (istinad: `assets/characters/boy.webp`)
+
+```
+Design the 2D version of "Lamir", a young man: dark brown swept-up hair, warm light-brown skin, an orange hoodie with white drawstrings over a purple T-shirt, a purple backpack, orange cargo trousers, blue sneakers.
+
+Style: exactly the same clean flat 2D style as the attached "Bili" character sheet — simple rounded shapes, no outlines, flat colour fills with one soft shade per shape, very subtle paper-grain texture; no 3D, no plastic toy look, no render lighting, no glossy highlights. The other attached picture shows only the character's look (hair, clothes, colours) — redraw fully in the 2D style. Proportions: a stylized young adult (about 25–28 years old), not a child, about 5 heads tall, friendly and natural facial features (no exaggerated lips or eyes), simple dot-like eyes with a small shine, small nose, gentle smile. Character sheet on a plain white background, square 1:1, six poses in two rows, same size, same face, same clothes in every pose: 1) front view, standing, waving; 2) true side view (profile, facing right), walking; 3) laughing; 4) sad, looking down; 5) surprised, hands on cheeks; 6) thinking, hand under the chin. Hands always clearly visible, no outlines anywhere. Palette must fit the app: orange #EA580C, purple #5B21B6 and #8E63E8, dark ink #1C1A2E. No text. Must not resemble any existing film, game or app character.
+```
+
+### Tessa (istinad: `assets/characters/friend.webp`)
+
+```
+Design the 2D version of "Tessa", a young American woman: dark brown skin, big black curly hair with a small orange star hair clip, a white shirt under a purple vest with a small orange star on it, dark-indigo trousers, orange sneakers.
+
+Style: exactly the same clean flat 2D style as the attached "Bili" character sheet — simple rounded shapes, no outlines, flat colour fills with one soft shade per shape, very subtle paper-grain texture; no 3D, no plastic toy look, no render lighting, no glossy highlights. The other attached picture shows only the character's look (hair, clothes, colours) — redraw fully in the 2D style. Proportions: a stylized young adult (about 25–28 years old), not a child, about 5 heads tall, friendly and natural facial features (no exaggerated lips or eyes), simple dot-like eyes with a small shine, small nose, gentle smile. Character sheet on a plain white background, square 1:1, six poses in two rows, same size, same face, same clothes in every pose: 1) front view, standing, waving; 2) true side view (profile, facing right), walking; 3) laughing; 4) sad, looking down; 5) surprised, hands on cheeks; 6) thinking, hand under the chin. Hands always clearly visible, no outlines anywhere. Palette must fit the app: orange #EA580C, purple #5B21B6 and #8E63E8, dark ink #1C1A2E. No text. Must not resemble any existing film, game or app character.
+```
 
 ## Ardıcıllıq
 
