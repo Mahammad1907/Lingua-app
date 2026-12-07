@@ -66,42 +66,49 @@ def espresso(d):
 
 # timeline: (kind, payload, gap after)
 T=[]; voice=np.zeros(int(150*SR)); t=2.5; marks={}
-def put(x,at=None,gain=1.0):
+EV=[]  # timeline for the player (subtitles, sound notes): audio/serial/hisse-01.json
+def put(x,at=None,gain=1.0,ev=None):
     global voice
-    o=int((t if at is None else at)*SR)
+    at=t if at is None else at; o=int(at*SR)
     if o+len(x)>len(voice): voice=np.concatenate([voice,np.zeros(o+len(x)-len(voice)+SR)])
     voice[o:o+len(x)]+=x*gain
-def say(x,gap=0.35):
-    global t; put(x); t+=len(x)/SR+gap
+    if ev: EV.append(dict(ev,start=round(at,2),end=round(at+len(x)/SR,2)))
+def say(x,gap=0.35,ev=None):
+    global t; put(x,ev=ev); t+=len(x)/SR+gap
 def wait(s):
     global t; t+=s
+def sfx(icon,az): return {'type':'sfx','icon':icon,'az':az}
+def emote(who,az): return {'type':'emotion','who':who,'az':az}
+def L(who,text,az,rate=1.0,gap=0.35,gain=1.0):
+    say(line(who,text,rate)*gain,gap,ev={'type':'line','who':who,'en':text,'az':az})
 # opening: empty café, rain, clock; Bili sighs
-wait(1.0); say(emo('mascot','sigh',-26),1.2)
-marks['door1']=t; put(chime()); wait(0.5); put(doorclose(),t+0.6); wait(1.0); put(steps(4)); wait(1.4); put(chair()); wait(0.7)
-say(line('G','Excuse me...'),0.3); say(line('M','Hi!'),0.3); say(line('G','Hi!'),0.5)
-put(cup()); wait(0.6)
-say(line('G','Oh! Sorry! Sorry!',1.12),0.3); say(line('M','No problem!'),0.35); say(line('G','Thank you.'),0.35); say(line('M',"You're welcome."),0.7)
-say(line('M',"Hello! I'm Bili. What's your name?"),0.15)
-il=line('G','My name is Ilora.'); es=espresso(len(il)/SR+2.0); put(es,t-0.4); say(il*0.4,0.9)
-say(line('M',"Sorry? I don't understand. Again, please."),0.3)
-say(emo('girl','chuckle',-25),0.05); say(line('G','My name is Ilora!',1.05),0.35)
-say(line('M','Ilora! Nice to meet you.'),0.3); say(line('G','You too!'),0.7)
-say(line('M','How are you, Ilora?'),0.35); say(line('G',"I'm OK, thanks. And you?"),0.35); say(line('M',"I'm fine, thank you."),0.6)
-put(ringtone()); wait(1.6)
-say(line('G','Hi! ... OK, OK. Bye!',1.25),0.3); say(line('G','Sorry, Bili! Nice to meet you! Bye!',1.7),0.4)
-say(line('M','Sorry? Slowly, please.'),0.4)
-say(emo('girl','laugh',-26),0.1); say(line('G','Nice... to... meet... you.',0.7),0.25)
-say(line('M','You too!'),0.6)
-say(line('G','Bye, Bili!'),0.3); say(line('M','Goodbye, Ilora!'),0.4)
-put(steps(3)); wait(0.9); put(chime()); wait(0.8); put(doorclose()); wait(2.0)
+wait(1.0); say(emo('mascot','sigh',-26),1.2,ev=emote('M','Bili ah çəkir'))
+marks['door1']=t; put(chime(),ev=sfx('bell','Qapının zəngi')); wait(0.5); put(doorclose(),t+0.6); wait(1.0); put(steps(4),ev=sfx('steps','Addımlar')); wait(1.4); put(chair()); wait(0.7)
+L('G','Excuse me...','Bağışlayın…',gap=0.3); L('M','Hi!','Salam!',gap=0.3); L('G','Hi!','Salam!',gap=0.5)
+put(cup(),ev=sfx('cup','Fincan düşür')); wait(0.6)
+L('G','Oh! Sorry! Sorry!','Ay! Bağışla! Bağışla!',1.12,0.3); L('M','No problem!','Eybi yox!'); L('G','Thank you.','Sağ ol.'); L('M',"You're welcome.",'Dəyməz.',gap=0.7)
+L('M',"Hello! I'm Bili. What's your name?",'Salam! Mən Biliyəm. Sənin adın nədir?',gap=0.15)
+il=line('G','My name is Ilora.'); es=espresso(len(il)/SR+2.0); put(es,t-0.4,ev=sfx('coffee','Qəhvə maşını'))
+say(il*0.4,0.9,ev={'type':'line','who':'G','en':'My name is Ilora.','az':'Mənim adım İloradır.','muffled':True})
+L('M',"Sorry? I don't understand. Again, please.",'Bağışla? Başa düşmürəm. Bir daha, zəhmət olmasa.',gap=0.3)
+say(emo('girl','chuckle',-25),0.05,ev=emote('G','İlora gülür')); L('G','My name is Ilora!','Mənim adım İloradır!',1.05)
+L('M','Ilora! Nice to meet you.','İlora! Tanış olduğuma şadam.',gap=0.3); L('G','You too!','Mən də!',gap=0.7)
+L('M','How are you, Ilora?','Necəsən, İlora?'); L('G',"I'm OK, thanks. And you?",'Normalam, sağ ol. Bəs sən?'); L('M',"I'm fine, thank you.",'Yaxşıyam, sağ ol.',gap=0.6)
+put(ringtone(),ev=sfx('phone','Telefon zəng çalır')); wait(1.6)
+L('G','Hi! ... OK, OK. Bye!','Salam! … Yaxşı, yaxşı. Sağ ol!',1.25,0.3); L('G','Sorry, Bili! Nice to meet you! Bye!','Bağışla, Bili! Tanış olduğuma şadam! Sağ ol!',1.7,0.4)
+L('M','Sorry? Slowly, please.','Bağışla? Yavaş, zəhmət olmasa.',gap=0.4)
+say(emo('girl','laugh',-26),0.1,ev=emote('G','İlora gülür')); L('G','Nice... to... meet... you.','Tanış… olduğuma… şadam.',0.7,0.25)
+L('M','You too!','Mən də!',gap=0.6)
+L('G','Bye, Bili!','Sağ ol, Bili!',gap=0.3); L('M','Goodbye, Ilora!','Sağ ol, İlora!',gap=0.4)
+put(steps(3)); wait(0.9); put(chime(),ev=sfx('door','Qapı bağlanır')); wait(0.8); put(doorclose()); wait(2.0)
 marks['rainlow']=t
 # alone; then the landlord
-wait(2.5); marks['door2']=t; put(chime()); wait(0.6); put(doorclose(),t+0.5); wait(0.9); put(steps(5,0.42,heavy=True)); wait(2.2)
-put(realkeys(),t-0.6,0.8); wait(0.4)
-say(line('K','Excuse me.',0.95),0.6); say(line('K','Bili?',0.95),1.6); say(line('K','Sorry.',0.9),0.5)
-kk=realkeys(); put(kk*0.7); wait(2.8)
-say(emo('mascot','oh-sad',-24),0.5); say(line('M','OK.',0.9)*0.8,0.3)
-wait(0.8); put(doorclose()*0.7); wait(5.5)
+wait(2.5); marks['door2']=t; put(chime(),ev=sfx('bell','Qapının zəngi')); wait(0.6); put(doorclose(),t+0.5); wait(0.9); put(steps(5,0.42,heavy=True),ev=sfx('steps','Ağır addımlar')); wait(2.2)
+put(realkeys(),t-0.6,0.8,ev=sfx('keys','Açarlar')); wait(0.4)
+L('K','Excuse me.','Bağışlayın.',0.95,0.6); L('K','Bili?','Bili?',0.95,1.6); L('K','Sorry.','Bağışla.',0.9,0.5)
+kk=realkeys(); put(kk*0.7,ev=sfx('keys','Açarları piştaxtaya qoyur')); wait(2.8)
+say(emo('mascot','oh-sad',-24),0.5,ev=emote('M','Bili kədərlə: “Oh…”')); L('M','OK.','Yaxşı.',0.9,0.3,0.8)
+wait(0.8); put(doorclose()*0.7,ev=sfx('door','Qapı bağlanır')); wait(5.5)
 n=int(t*SR); voice=voice[:n]
 # beds: rain (louder at door openings), clock
 rain=load(X+'Rain_against_the_window.ogg',5); rain=np.tile(rain,n//len(rain)+1)[:n]; rain=db(band(rain,80,9000),-38)
@@ -115,3 +122,4 @@ mix=mix/np.abs(mix).max()*0.89
 with wave.open(f'{D}/mix.wav','wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype(np.int16).tobytes())
 subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'{D}/mix.wav','-af','loudnorm=I=-16:TP=-1.5','-ar','44100','-ac','1','-c:a','libmp3lame','-b:a','64k',f'{D}/hisse-01.mp3'],check=True)
 print('dur',round(t,1))
+json.dump({'duration':round(t,2),'scene':'Bakı. Yağışlı axşam. Bilinin nənəsinin kafesi — bu gün yenə boşdur.','events':sorted(EV,key=lambda e:e['start'])},open(f'{D}/hisse-01.json','w'),ensure_ascii=False,indent=1)

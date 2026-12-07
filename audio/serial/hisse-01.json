@@ -1,0 +1,328 @@
+{
+ "duration": 82.93,
+ "scene": "Bakı. Yağışlı axşam. Bilinin nənəsinin kafesi — bu gün yenə boşdur.",
+ "events": [
+  {
+   "type": "emotion",
+   "who": "M",
+   "az": "Bili ah çəkir",
+   "start": 3.5,
+   "end": 4.06
+  },
+  {
+   "type": "sfx",
+   "icon": "bell",
+   "az": "Qapının zəngi",
+   "start": 5.26,
+   "end": 7.46
+  },
+  {
+   "type": "sfx",
+   "icon": "steps",
+   "az": "Addımlar",
+   "start": 6.76,
+   "end": 8.34
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Excuse me...",
+   "az": "Bağışlayın…",
+   "start": 8.86,
+   "end": 9.78
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Hi!",
+   "az": "Salam!",
+   "start": 10.08,
+   "end": 10.49
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Hi!",
+   "az": "Salam!",
+   "start": 10.79,
+   "end": 11.13
+  },
+  {
+   "type": "sfx",
+   "icon": "cup",
+   "az": "Fincan düşür",
+   "start": 11.63,
+   "end": 13.03
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Oh! Sorry! Sorry!",
+   "az": "Ay! Bağışla! Bağışla!",
+   "start": 12.23,
+   "end": 14.51
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "No problem!",
+   "az": "Eybi yox!",
+   "start": 14.81,
+   "end": 15.73
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Thank you.",
+   "az": "Sağ ol.",
+   "start": 16.08,
+   "end": 16.69
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "You're welcome.",
+   "az": "Dəyməz.",
+   "start": 17.04,
+   "end": 17.56
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Hello! I'm Bili. What's your name?",
+   "az": "Salam! Mən Biliyəm. Sənin adın nədir?",
+   "start": 18.26,
+   "end": 20.68
+  },
+  {
+   "type": "sfx",
+   "icon": "coffee",
+   "az": "Qəhvə maşını",
+   "start": 20.43,
+   "end": 23.99
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "My name is Ilora.",
+   "az": "Mənim adım İloradır.",
+   "muffled": true,
+   "start": 20.83,
+   "end": 22.39
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Sorry? I don't understand. Again, please.",
+   "az": "Bağışla? Başa düşmürəm. Bir daha, zəhmət olmasa.",
+   "start": 23.29,
+   "end": 25.81
+  },
+  {
+   "type": "emotion",
+   "who": "G",
+   "az": "İlora gülür",
+   "start": 26.11,
+   "end": 27.83
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "My name is Ilora!",
+   "az": "Mənim adım İloradır!",
+   "start": 27.88,
+   "end": 29.39
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Ilora! Nice to meet you.",
+   "az": "İlora! Tanış olduğuma şadam.",
+   "start": 29.74,
+   "end": 31.38
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "You too!",
+   "az": "Mən də!",
+   "start": 31.68,
+   "end": 32.31
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "How are you, Ilora?",
+   "az": "Necəsən, İlora?",
+   "start": 33.01,
+   "end": 34.09
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "I'm OK, thanks. And you?",
+   "az": "Normalam, sağ ol. Bəs sən?",
+   "start": 34.44,
+   "end": 36.88
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "I'm fine, thank you.",
+   "az": "Yaxşıyam, sağ ol.",
+   "start": 37.23,
+   "end": 38.14
+  },
+  {
+   "type": "sfx",
+   "icon": "phone",
+   "az": "Telefon zəng çalır",
+   "start": 38.74,
+   "end": 40.79
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Hi! ... OK, OK. Bye!",
+   "az": "Salam! … Yaxşı, yaxşı. Sağ ol!",
+   "start": 40.34,
+   "end": 42.3
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Sorry, Bili! Nice to meet you! Bye!",
+   "az": "Bağışla, Bili! Tanış olduğuma şadam! Sağ ol!",
+   "start": 42.6,
+   "end": 43.96
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Sorry? Slowly, please.",
+   "az": "Bağışla? Yavaş, zəhmət olmasa.",
+   "start": 44.36,
+   "end": 46.26
+  },
+  {
+   "type": "emotion",
+   "who": "G",
+   "az": "İlora gülür",
+   "start": 46.66,
+   "end": 48.98
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Nice... to... meet... you.",
+   "az": "Tanış… olduğuma… şadam.",
+   "start": 49.08,
+   "end": 53.27
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "You too!",
+   "az": "Mən də!",
+   "start": 53.52,
+   "end": 54.12
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Bye, Bili!",
+   "az": "Sağ ol, Bili!",
+   "start": 54.72,
+   "end": 55.32
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Goodbye, Ilora!",
+   "az": "Sağ ol, İlora!",
+   "start": 55.62,
+   "end": 56.61
+  },
+  {
+   "type": "sfx",
+   "icon": "door",
+   "az": "Qapı bağlanır",
+   "start": 57.91,
+   "end": 60.11
+  },
+  {
+   "type": "sfx",
+   "icon": "bell",
+   "az": "Qapının zəngi",
+   "start": 63.21,
+   "end": 65.41
+  },
+  {
+   "type": "sfx",
+   "icon": "steps",
+   "az": "Ağır addımlar",
+   "start": 64.71,
+   "end": 67.11
+  },
+  {
+   "type": "sfx",
+   "icon": "keys",
+   "az": "Açarlar",
+   "start": 66.31,
+   "end": 67.71
+  },
+  {
+   "type": "line",
+   "who": "K",
+   "en": "Excuse me.",
+   "az": "Bağışlayın.",
+   "start": 67.31,
+   "end": 67.88
+  },
+  {
+   "type": "line",
+   "who": "K",
+   "en": "Bili?",
+   "az": "Bili?",
+   "start": 68.48,
+   "end": 69.08
+  },
+  {
+   "type": "line",
+   "who": "K",
+   "en": "Sorry.",
+   "az": "Bağışla.",
+   "start": 70.68,
+   "end": 71.18
+  },
+  {
+   "type": "sfx",
+   "icon": "keys",
+   "az": "Açarları piştaxtaya qoyur",
+   "start": 71.68,
+   "end": 73.08
+  },
+  {
+   "type": "emotion",
+   "who": "M",
+   "az": "Bili kədərlə: “Oh…”",
+   "start": 74.48,
+   "end": 75.34
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "OK.",
+   "az": "Yaxşı.",
+   "start": 75.84,
+   "end": 76.33
+  },
+  {
+   "type": "sfx",
+   "icon": "door",
+   "az": "Qapı bağlanır",
+   "start": 77.43,
+   "end": 79.03
+  }
+ ]
+}
