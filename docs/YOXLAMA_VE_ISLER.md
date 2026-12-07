@@ -123,6 +123,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- **7 Dek (günorta):** Emosiya kitabxanası (42 səs, `audio/emotions/`); serial 1-ci hissə yenidən yığıldı (Chirp + emosiyalar + Wikimedia CC0 fon, `audio/serial/`, skriptlər `scripts/serial-tts.py`, `scripts/serial-hisse-01.py`); pleyer maketi (işıq, kim danışır, son ekran); serial planı 64 hissə (2 xüsusi). Mühitə `commons.wikimedia.org`, `upload.wikimedia.org` əlavə edildi.
 - **7 Dek:** Serialın hekayəsi **“Bilinin kafesi”** (istifadəçi; sevgi xətti və yeni əsas personaj yoxdur; `docs/SERIAL_HEKAYE.md`), 1-ci hissənin ssenarisi uyğunlaşdırıldı. **Bütün şəkillər 2D** qərarı; üslub “yumşaq düz”.
 - [x] **Bili 2D** təsdiqləndi (7 Dek): `docs/2d/bili.jpg` — üslub “yumşaq düz”, indiqo üz, ulduz nişanı.
 - [x] **2D personaj kartları** (7 Dek): İlora, Lamir, Tessa — `docs/2d/` (ChatGPT ilə).
