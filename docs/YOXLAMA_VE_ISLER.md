@@ -77,7 +77,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] **“Səhnədə tap” (B1 D8, “Goodbye!”):** (a) nömrə dairələri personajların üzünü örtməsin (başın üstünə və ya ayaqların altına); (b) şəkil böyüsün, boşluqlar tarazlansın; (c) oğlanın yeni şəkli (Gemini, prompt yazılacaq): qapıdan çıxır, bədəni bayıra, başını geri çevirib əl edir — indiki şəkildə gələn kimi görünür.
 - [ ] B4 D4 “Mesaj yaz” (2-ci variant, 23 pt): veb yoxlamasında sığır, telefonda sığmırdı — yeni telefon nəticəsinə görə baxılacaq.
 - [ ] **Açıq cavablı tapşırıqlar (~50)** — yeni ekran növü: əvvəl maket.
-- [ ] **Emosiya kitabxanası (Gemini, pulsuz limit, 7 Dek 12:00-dan sonra)** — hər personaj üçün gülüş, ah, “Hmm…”, “Oh!”; 1-ci hissəni emosiyalarla yenidən yığmaq; Gemini və Chirp səsinin uyğunluğu.
+- [ ] **Emosiya kitabxanası** — 7 Dek Gemini ilə yaradıldı (6 personaj × 7–10 səs + Bilinin azərbaycanca nümunəsi), artefakt “Emosiya səsləri”. İstifadəçi yaxşılarını seçir (M2, İ1 …) → kitabxana; sonra 1-ci hissə yeni ssenari ilə yığılır. Gemini göstərişi yenə səsli oxudu (kəsildi), bəzən sıranı dəyişir.
 - [ ] **Tətbiq böyüməsin** (istifadəçi, 7 Dek): səslər 44 MB qalır; yükləmə sistemi qurulanda Bölmə 2–4-ü yükləməyə köçürmək və kiçik format (64k / Opus) təklif et — `docs/BIRTALK.md` §3.7.
 - [ ] **2D keçidi** (`docs/IKI_D_KECID.md`, 114 şəkil): Bölmə 1, 2, 3 səhnələri, ana səhifə, onboarding, xəritə, ikon üçün promptlar (köhnə prompt sənədlərindən, toxunulan yerlərin sırası saxlanır); fayl adı və ölçü eyni.
 - [ ] **Bili tətbiqdə 2D:** `assets/mascot/hood_*` və köhnə tülkü “BirFox” şəkilləri (`fox_*`, `home/fox.webp`) → yeni Bili (`docs/2d/bili.jpg`-dən, lazım olan pozalar üçün prompt).
