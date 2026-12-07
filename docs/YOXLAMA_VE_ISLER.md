@@ -72,6 +72,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] B4 D4 “Mesaj yaz” (2-ci variant, 23 pt): veb yoxlamasında sığır, telefonda sığmırdı — yeni telefon nəticəsinə görə baxılacaq.
 - [ ] **Açıq cavablı tapşırıqlar (~50)** — yeni ekran növü: əvvəl maket.
 - [ ] **Emosiya kitabxanası (Gemini, pulsuz limit, 7 Dek 12:00-dan sonra)** — hər personaj üçün gülüş, ah, “Hmm…”, “Oh!”; 1-ci hissəni emosiyalarla yenidən yığmaq; Gemini və Chirp səsinin uyğunluğu.
+- [ ] **Tətbiq böyüməsin** (istifadəçi, 7 Dek): səslər 44 MB qalır; yükləmə sistemi qurulanda Bölmə 2–4-ü yükləməyə köçürmək və kiçik format (64k / Opus) təklif et — `docs/BIRTALK.md` §3.7.
 - [x] **Bölmə 1–4 Chirp ilə yenidən** — 6 Dek hazırdır (1844 sətir, ~44 MB). Telefonda sınanmalıdır (yuxarıda).
 - [ ] **Bilinin Azərbaycan dilində 3 nümunə cümləsi** (Gemini; Cloud TTS-də az-AZ yoxdur) — `docs/AI_ZENG.md` §5.
 - [ ] **Zəng maketi** — `docs/AI_ZENG.md`.
