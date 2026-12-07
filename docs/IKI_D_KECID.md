@@ -22,7 +22,7 @@
 
 Ton palitrası (`src/components/design/theme.ts`): narıncı `#EA580C`, bənövşəyi `#5B21B6` / `#8E63E8`, açıq fon `#F6F7FB`, tünd mətn `#1C1A2E`.
 
-> **Yaş (seçim lazımdır):** indiki 3D personajlar oyuncaq-uşaq kimi görünür, səsləri isə ~25–28 yaşlı gənclərdir (5 Dek: “uşaq səsi olmasın”). Promptlarda **gənc yetkin (25–28)** yazılıb — istifadəçi təsdiq etməlidir.
+> **Yaş:** personajlar **gənc yetkindir (25–28)**, uşaq deyil (istifadəçi təsdiq etdi, 7 Dek). İndiki 3D şəkillər oyuncaq-uşaq kimi görünürdü; səsləri də gəncdir (5 Dek: “uşaq səsi olmasın”).
 
 ## Üslub sınağı — 3 variant
 
@@ -58,7 +58,7 @@ Hər üslubda **eyni 3 şəkil** yaradılır, sonra birini seçirsən:
 
 ## Ardıcıllıq
 
-1. Üslub sınağı (3 × 3 şəkil) → istifadəçi seçir; yaş təsdiqi.
+1. Üslub sınağı (3 × 3 şəkil) → istifadəçi seçir.
 2. Personaj kartları (4 personaj) təsdiqlənir.
 3. Promptlar bölmə-bölmə (köhnə prompt sənədlərindən, üslub sətri dəyişir): əvvəl Bili və personajlar, sonra Bölmə 1, 2, 3, ana səhifə, onboarding, xəritə, ikon.
 4. Fayllar əvəzlənir, ölçü yoxlanır, `check-all`; telefonda sınaq.
