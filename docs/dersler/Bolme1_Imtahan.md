@@ -4,7 +4,7 @@ Bölmə 1 · İlk tanışlıq. Bu sənəd `src/data/unit1/exam.ts`-dən yaradıl
 
 ## Giriş — Giriş
 
-Kömək və ipucu yoxdur. Keçmək üçün cavabların 70 %-i düzgün olmalıdır.
+Kömək və ipucu yoxdur. Keçməsən, səhv bacarıqlar təkrara düşür və imtahanı yenidən verə bilərsən.
 
 - Salam verib sağollaşmaq, adını demək və soruşmaq.
 - Halını demək, təşəkkür və xahiş etmək.

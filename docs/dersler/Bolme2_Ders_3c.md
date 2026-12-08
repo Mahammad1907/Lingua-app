@@ -1,145 +1,193 @@
-# Dərs 3 · 3-ci hissə — Hərflər 3: USA, GPS, DJ
+# Dərs 3 · 3-ci hissə — Hərflər 3: OK, HD, QR
 
 Bölmə 2 · Şəxsi məlumat. Bu sənəd `src/data/unit2/lesson3c.ts`-dən yaradılıb — mətni orada dəyiş, sonra `node scripts/export-unit1-docs.cjs`.
 
 ## Giriş — Giriş
 
-Hər çətin hərfi tanış qısaltma ilə öyrənirsən: USA, GPS, DJ.
+Son hərflər: O K, H, Q R, Y Z. İndi hərfləri özün deyirsən — adın da daxil.
 
-- U A, G P, J hərflərini eşidib tanıyıram.
-- G ilə J-ni qarışdırmıram.
+- O K, H, Q R, Y Z hərflərini tanıyıram.
+- Kodu və adımı hərf-hərf deyə bilirəm.
 
 ## Kart 2 — Yeni söz
 
-**U, A** — U — “yu”, A — “ey”
+**O, K** — O — “ou”, K — “key”
 
-Oxunuşu: yu, ey · IPA: /ju/ · /eɪ/
+Oxunuşu: ou, key · IPA: /oʊ/ · /keɪ/
 
-Nümunə: **USA** — ABŞ (yu-es-ey)
+Nümunə: **OK** — OK (ou-key)
 
-Qeyd: A — “ey” oxunur, “a” yox; U — “yu”.
+Qeyd: OK iki hərfdir: O və K.
 
-## Kart 3 — Kim nə dedi?: Hərfi oxunuşuna qoş
+## Kart 3 — Dinlə və təkrarla: Dinlə və təkrarla
 
-**Tapşırıq:** Hava limanında tabloda hərflər var. Hər hərfə onun ingiliscə oxunuşunu qoş.  
-**Cütlər:** A — ey; U — yu; I — ay · artıq: a  
-**İpucu:** Bir oxunuş Azərbaycan əlifbasındandır — o, artıqdır.  
-**Düzgün olanda:** Hər hərfin ingiliscə adını tapdın.  
-- *İzah (başqa səhvdə):* Bir hərfin oxunuşu yerində deyil. — Uyğun: A — ey; U — yu; I — ay. Səbəb: Hər hərfin ingiliscə oxunuşunu tap. Qayda: A — ey; U — yu. Nümunə: USA  
+**Tapşırıq:** Kursda müəllim səsli hərfləri oxuyur. Dinlə, sonra eyni cür de.  
+**Səs:** A, E, I, O, U.  
+**Qəbul:** dəqiq: A, E, I, O, U. / AEIOU  
+**İpucu:** Əvvəl yavaş dinlə, sonra hərfləri bir-bir de.  
+**Düzgün olanda:** Səsli hərfləri dedin: ey, i, ay, ou, yu.  
+- *İzah (başqa səhvdə):* Bir daha dinlə və yavaş de. — Uyğun: A, E, I, O, U. Səbəb: Hər hərfi ingiliscə oxunuşla de. Qayda: A — ey; E — i. Nümunə: A, E, I, O, U.  
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Maşın nömrələrində hərflər var. Hər hərfə onun ingiliscə oxunuşunu qoş.  
-**Cütlər:** J — cey; G — ci; P — pi · artıq: pe  
-**İpucu:** Əvvəl ən əmin olduğun hərfi yerinə qoy.  
-**Düzgün olanda:** Hər hərfin ingiliscə adını tapdın.  
-- *İzah (başqa səhvdə):* Bir hərfin oxunuşu yerində deyil. — Uyğun: J — cey; G — ci; P — pi. Səbəb: Hər hərfin ingiliscə oxunuşunu tap. Qayda: G — ci; J — cey. Nümunə: D, J.  
+**Tapşırıq:** Hava limanında işçi kodları oxuyur. Dinlə, sonra eyni cür de.  
+**Səs:** G, J, R.  
+**Qəbul:** dəqiq: G, J, R. / GJR  
+**İpucu:** Azərbaycan əlifbasındakı oxunuşa aldanma.  
+**Düzgün olanda:** Hərfləri dedin: G — ci, J — cey.  
+- *İzah (başqa səhvdə):* Bir daha dinlə və yavaş de. — Uyğun: G, J, R. Səbəb: Hər hərfi ingiliscə oxunuşla de. Qayda: G — ci; J — cey. Nümunə: G, J, R.  
 
 ## Kart 4 — Yeni söz
 
-**G, P** — G — “ci”, P — “pi”
+**H, D** — H — “eyç”
 
-Oxunuşu: ci, pi · IPA: /dʒi/ · /pi/
+Oxunuşu: eyç, di · IPA: /eɪtʃ/ · /di/
 
-Nümunə: **GPS** — GPS (ci-pi-es)
+Nümunə: **HD** — HD (eyç-di)
 
-Qeyd: G — “ci” oxunur, “ge” yox.
+Qeyd: H — “eyç”, “aş” yox.
 
 ## Kart 5 — Hərfləri tut: Hərfləri tut
 
 **Tapşırıq:** Eşitdiyin hərflərə toxun.  
-**Səs:** G, V, A.  
-**Hərflər:** G V A E I P  
-**Qəbul:** dəqiq: GVA  
-**İpucu:** Hər hərfi eşidən kimi toxun; “ci” və “ey” səslərinə diqqət et.  
-**Düzgün olanda:** G-V-A — Cenevrə hava limanının kodu.  
-- *İzah (başqa səhvdə):* Hərfləri bir-bir dinlə. — Uyğun: GVA. Səbəb: Səsdə üç hərf var: ci, vi, ey. Qayda: G — ci; A — ey. Nümunə: G, V, A.  
+**Səs:** H, K, G.  
+**Hərflər:** H K G J A E  
+**Qəbul:** dəqiq: HKG  
+**İpucu:** Hər hərfi eşidən kimi toxun; ilk hərf “aş” deyil.  
+**Düzgün olanda:** H-K-G — Honkonq hava limanının kodu.  
+- *İzah (başqa səhvdə):* Hərfləri bir-bir dinlə. — Uyğun: HKG. Səbəb: Səsdə üç hərf var: eyç, key, ci. Qayda: H — eyç; G — ci. Nümunə: H, K, G.  
 
 **Təkrar (yeni vəziyyət):**
 
 **Tapşırıq:** Eşitdiyin hərflərə toxun.  
-**Səs:** L, I, S.  
-**Hərflər:** L I S E A F  
-**Qəbul:** dəqiq: LIS  
-**İpucu:** Hər hərfi eşidən kimi toxun; ortadakı hərfin oxunuşu “ay”dır.  
-**Düzgün olanda:** L-I-S — Lissabon hava limanının kodu.  
-- *İzah (başqa səhvdə):* Hərfləri bir-bir dinlə. — Uyğun: LIS. Səbəb: Səsdə üç hərf var: el, ay, es. Qayda: I — ay; E — i. Nümunə: L, I, S.  
+**Səs:** D, O, H.  
+**Hərflər:** D O H A U E  
+**Qəbul:** dəqiq: DOH  
+**İpucu:** Hər hərfi eşidən kimi toxun; ortadakı hərf “ou” oxunur.  
+**Düzgün olanda:** D-O-H — Doha hava limanının kodu.  
+- *İzah (başqa səhvdə):* Hərfləri bir-bir dinlə. — Uyğun: DOH. Səbəb: Səsdə üç hərf var: di, ou, eyç. Qayda: O — ou; H — eyç. Nümunə: D, O, H.  
 
 ## Kart 6 — Yeni söz
 
-**D, J** — J — “cey”
+**Q, R** — QR kod
 
-Oxunuşu: di, cey · IPA: /di/ · /dʒeɪ/
+Oxunuşu: kyu, ar · IPA: /kju/ · /ɑr/
 
-Nümunə: **DJ** — DJ (di-cey)
+Nümunə: **QR** — QR (kyu-ar)
 
-Qeyd: J — “cey”; G isə “ci”.
+Qeyd: R — “ar”, “er” yox; Q — “kyu”.
 
 ## Kart 7 — Müəllim izahı
 
-G və J bizdə başqa cür oxunur.
+Q və R-in adları bizimkindən çox fərqlidir.
 
 **1 · Necə oxunur?**
-- G · “ci”
-- J · “cey”
+- Q · “kyu”
+- R · “ar”
 
-**2 · Necə ayırırsan?**
-İkisi də “c” səsi ilə başlayır. G-nin sonunda “i”, J-nin sonunda “ey” var.
+**2 · Harada görürsən?**
+QR kodda bu iki hərfi yan-yana görürsən: “kyu-ar”.
 
-Diqqət et: A — “ey”, J — “cey”: sonları eynidir, diqqətlə dinlə.
+Diqqət et: K — “key”, Q — “kyu”: ikisi də “k” səsi ilə başlayır.
 
-## Kart 8 — Səhnədə tap: Səhnədə tap
+## Kart 8 — Səslə cavab: Kodu de
 
-**Tapşırıq:** Hava limanında üç qapı var. Elan sənin qapını deyir. Şəkildə həmin qapını tap.  
-**Səs:** J, four.  
-**Seçimlər:** G4 qapısı / J4 qapısı / A4 qapısı — **düzgün:** J4 qapısı  
-**İpucu:** “ci” ilə “cey”i ayır: sonunda “ey” var, yoxsa yox?  
+**Tapşırıq:** Hava limanında dostun soruşur hansı uçuşa minirsən. Biletində “LHR” yazılıb (London). Kodu hərf-hərf de.  
+**Qəbul:** dəqiq: L, H, R. · öz məlumatı: /^(?:it'?s\s+)?l[\s,.-]*h[\s,.-]*r[.!]?$/  
+**İpucu:** Hər hərfi ayrıca de; son hərf “er” deyil.  
+**Düzgün olanda:** Kodu ingiliscə hərf-hərf dedin.  
+- *İzah (başqa səhvdə):* Hərf-hərf de. — Uyğun: L, H, R. Səbəb: Hər hərfi ingiliscə oxunuşla, ayrı-ayrı de. Qayda: H — eyç; R — ar. Nümunə: L, H, R.  
+
+**Təkrar (yeni vəziyyət):**
+
+**Tapşırıq:** Taksi sürücüsü soruşur hansı uçuşdur. Biletində “JFK” yazılıb (Nyu-York). Kodu hərf-hərf de.  
+**Qəbul:** dəqiq: J, F, K. · öz məlumatı: /^(?:it'?s\s+)?j[\s,.-]*f[\s,.-]*k[.!]?$/  
+**İpucu:** Hər hərfi ayrıca de; ilk hərf “je” deyil.  
+**Düzgün olanda:** Kodu ingiliscə hərf-hərf dedin.  
+- *İzah (başqa səhvdə):* Hərf-hərf de. — Uyğun: J, F, K. Səbəb: Hər hərfi ingiliscə oxunuşla, ayrı-ayrı de. Qayda: J — cey; G — ci. Nümunə: J, F, K.  
+
+## Kart 9 — Yeni söz
+
+**Y, Z** — Y — “uay”, Z — “zi”
+
+Oxunuşu: uay, zi · IPA: /waɪ/ · /zi/
+
+Nümunə: **Y, Z.** — uay, zi
+
+Qeyd: Y — “uay”, “ye” yox; Z Amerikada “zi”.
+
+## Kart 10 — Səhnədə tap: Səhnədə tap
+
+**Tapşırıq:** Tabloda üç uçuş var. Elan birini deyir. Şəkildə həmin uçuşu tap.  
+**Səs:** G, Y, D.  
+**Seçimlər:** JFK — Nyu-York / GYD — Bakı / IST — İstanbul — **düzgün:** GYD — Bakı  
+**İpucu:** Üç hərfin hər birinə ayrıca qulaq as.  
+**Düzgün olanda:** G-Y-D — Bakı.  
+- *İzah (“JFK — Nyu-York” seçiləndə):* Səsdə “cey, ef, key” yoxdur. — Uyğun: GYD — Bakı. Səbəb: Səsdə “ci, uay, di” deyilir. Qayda: G — ci; J — cey. Nümunə: G, Y, D.  
+- *İzah (“IST — İstanbul” seçiləndə):* Səsdə “ay, es, ti” yoxdur. — Uyğun: GYD — Bakı. Səbəb: Səsdə “ci, uay, di” deyilir. Qayda: Y — uay; I — ay. Nümunə: G, Y, D.  
+
+**Təkrar (yeni vəziyyət):**
+
+**Tapşırıq:** Başqa tabloda üç uçuş var. Elan birini deyir. Şəkildə həmin uçuşu tap.  
+**Səs:** Z, A, G.  
+**Seçimlər:** ZAG — Zaqreb / GVA — Cenevrə / CDG — Paris — **düzgün:** ZAG — Zaqreb  
+**İpucu:** İlk hərfə qulaq as: “zi”, “si”, yoxsa “ci”?  
+**Düzgün olanda:** Z-A-G — Zaqreb.  
+- *İzah (“GVA — Cenevrə” seçiləndə):* Səsdə “ci, vi, ey” yoxdur. — Uyğun: ZAG — Zaqreb. Səbəb: Səsdə “zi, ey, ci” deyilir. Qayda: Z — zi; G — ci. Nümunə: Z, A, G.  
+- *İzah (“CDG — Paris” seçiləndə):* Səsdə “si, di, ci” yoxdur. — Uyğun: ZAG — Zaqreb. Səbəb: Səsdə “zi, ey, ci” deyilir. Qayda: Z — zi; C — si. Nümunə: Z, A, G.  
+
+## Kart 11 — Səslə cavab: Adını hərf-hərf de
+
+**Tapşırıq:** Müəllim adını soruşur. Adını hərf-hərf de (Ş → SH, Ə → A).  
+**Səs:** What's your name?  
+**Qəbul:** məna:  — nümunə: It's A-L-I. · öz məlumatı: /^(?:(?:it'?s|my (?:first |last )?name is)\s+)?(?:(?:(?:double\s+)?\p{L}(?:[\s,.-]+|$)){2,}|\p{L}{2,}[.!]?)$/  
+**İpucu:** Adının hər hərfini ingiliscə oxunuşla, ayrı-ayrı de.  
+**Düzgün olanda:** Adını hərf-hərf dedin.  
+- *İzah (başqa səhvdə):* It's + hərflər. — Uyğun: It's [ad]. Səbəb: Adını hərf-hərf de: hər hərfin ingiliscə oxunuşu ilə. Qayda: A — ey; E — i. Nümunə: A, E, I, O, U.  
+
+**Təkrar (yeni vəziyyət):**
+
+**Tapşırıq:** Qeydiyyatçı adını yoxlayır. Adını hərf-hərf de (Ş → SH, Ə → A).  
+**Səs:** Your name, please?  
+**Qəbul:** məna:  — nümunə: It's A-L-I. · öz məlumatı: /^(?:(?:it'?s|my (?:first |last )?name is)\s+)?(?:(?:(?:double\s+)?\p{L}(?:[\s,.-]+|$)){2,}|\p{L}{2,}[.!]?)$/  
+**İpucu:** Adının hər hərfini ingiliscə oxunuşla, ayrı-ayrı de.  
+**Düzgün olanda:** Adını hərf-hərf dedin.  
+- *İzah (başqa səhvdə):* It's + hərflər. — Uyğun: It's [ad]. Səbəb: Adını hərf-hərf de: hər hərfin ingiliscə oxunuşu ilə. Qayda: G — ci; J — cey. Nümunə: A, E, I, O, U.  
+
+## Kart 12 — Seç: Dinlə və seç
+
+**Tapşırıq:** Kassada növbə kodu elan olunur. Hansı koddur?  
+**Səs:** Q, Z.  
+**Seçimlər:** QZ / KZ / QS — **düzgün:** QZ  
+**İpucu:** Birinci hərf “kyu”, ikinci “zi” kimi səslənir.  
+**Düzgün olanda:** Q — “kyu”, Z — “zi”.  
+- *İzah (“KZ” seçiləndə):* K “key” oxunur, səsdə “kyu” var. — Uyğun: QZ. Səbəb: Səsdəki “kyu” — Q-dur. Qayda: Q — kyu; K — key. Nümunə: Q, Z.  
+- *İzah (“QS” seçiləndə):* S “es” oxunur, səsdə “zi” var. — Uyğun: QZ. Səbəb: Səsdəki “zi” — Z-dir. Qayda: Z — zi; S — es. Nümunə: Q, Z.  
+
+**Təkrar (yeni vəziyyət):**
+
+**Tapşırıq:** Hava limanında qapının hərfi elan olunur. Hansı hərfdir?  
+**Səs:** J.  
+**Seçimlər:** G / J / Z — **düzgün:** J  
+**İpucu:** “ci” ilə “cey”i ayır.  
 **Düzgün olanda:** J — “cey”.  
-- *İzah (“G4 qapısı” seçiləndə):* G — “ci”, səsdə “cey” var. — Uyğun: J4 qapısı. Səbəb: Səsdə “cey” deyilir — bu, J-dir. Qayda: J — cey; G — ci. Nümunə: J, four.  
-- *İzah (“A4 qapısı” seçiləndə):* A — “ey”, səsdə “cey” var. — Uyğun: J4 qapısı. Səbəb: Səsdə “cey” deyilir — bu, J-dir. Qayda: J — cey; A — ey. Nümunə: J, four.  
-
-**Təkrar (yeni vəziyyət):**
-
-**Tapşırıq:** Başqa terminaldasan. Elan sənin qapını deyir. Şəkildə həmin qapını tap.  
-**Səs:** G, two.  
-**Seçimlər:** J2 qapısı / E2 qapısı / G2 qapısı — **düzgün:** G2 qapısı  
-**İpucu:** “ci” ilə “cey”i ayır: sonunda “ey” var, yoxsa yox?  
-**Düzgün olanda:** G — “ci”.  
-- *İzah (“J2 qapısı” seçiləndə):* J — “cey”, səsdə “ci” var. — Uyğun: G2 qapısı. Səbəb: Səsdə “ci” deyilir — bu, G-dir. Qayda: G — ci; J — cey. Nümunə: G, two.  
-- *İzah (“E2 qapısı” seçiləndə):* E — “i”, səsdə “ci” var. — Uyğun: G2 qapısı. Səbəb: Səsdə “ci” deyilir — bu, G-dir. Qayda: G — ci; E — i. Nümunə: G, two.  
-
-## Kart 9 — Seç: Dinlə və seç
-
-**Tapşırıq:** Hava limanında elan uçuşun ölkəsini hərf-hərf deyir. Hansıdır?  
-**Səs:** U, S, A.  
-**Seçimlər:** USI / USA / ASU — **düzgün:** USA  
-**İpucu:** Sonuncu hərfin oxunuşuna qulaq as — kartı xatırla.  
-**Düzgün olanda:** U-S-A: A — “ey”.  
-- *İzah (“USI” seçiləndə):* I “ay” oxunur, səsdə “ey” var. — Uyğun: USA. Səbəb: Sonuncu hərf “ey”dir — A. Qayda: A — ey; I — ay. Nümunə: USA  
-- *İzah (“ASU” seçiləndə):* Hərflərin sırası tərsdir. — Uyğun: USA. Səbəb: Əvvəl “yu”, sonra “es”, sonra “ey” deyilir. Qayda: U — yu; A — ey. Nümunə: USA  
-
-**Təkrar (yeni vəziyyət):**
-
-**Tapşırıq:** Toyda aparıcı musiqini verən adamı çağırır. Hansı qısaltmanı eşitdin?  
-**Səs:** D, J.  
-**Seçimlər:** DG / TJ / DJ — **düzgün:** DJ  
-**İpucu:** İkinci hərfin sonunda “ey” var, yoxsa yox?  
-**Düzgün olanda:** D-J: J — “cey”.  
-- *İzah (“DG” seçiləndə):* G “ci” oxunur, səsdə “cey” var. — Uyğun: DJ. Səbəb: İkinci hərf “cey”dir — J. Qayda: J — cey; G — ci. Nümunə: DJ  
-- *İzah (“TJ” seçiləndə):* T “ti” oxunur, səsdə “di” var. — Uyğun: DJ. Səbəb: İlk hərf “di”dir — D. Qayda: D — di; T — ti. Nümunə: DJ  
+- *İzah (“G” seçiləndə):* G “ci” oxunur, səsdə “cey” var. — Uyğun: J. Səbəb: Səsdəki “cey” — J-dir. Qayda: J — cey; G — ci. Nümunə: DJ  
+- *İzah (“Z” seçiləndə):* Z “zi” oxunur, səsdə “cey” var. — Uyğun: J. Səbəb: Səsdəki “cey” — J-dir. Qayda: J — cey; Z — zi. Nümunə: DJ  
 
 ## Nəticə
 
-Dərs 3 · 3-cü hissə tamamlandı — U A, G P, J hərflərini tanıyırsan, G ilə J-ni ayırırsan.
+Dərs 3 · 3-cü hissə tamamlandı — Bütün hərfləri tanıyırsan, kodu və adını hərf-hərf deyə bilirsən.
 
-- Tanıma: Eşitdiyin hərfi və qısaltmanı tanımaq
+- Tanıma: Eşitdiyin hərfi və kodu tanımaq
+- Danışıq: Hərfləri, kodu və adını hərf-hərf demək
 
-Növbəti hissə — C D, B W: CD, BMW.
+Növbəti dərs — hərf-hərf de: oteldə adını və şəhərini.
 
 ## Lüğətim
 
 | Söz | Tərcümə | Nümunə |
 |---|---|---|
-| U, A | yu, ey | USA — ABŞ |
-| G, P | ci, pi | GPS — GPS |
-| D, J | di, cey | DJ — DJ |
+| O, K | ou, key | OK — OK |
+| H, D | eyç, di | HD — HD |
+| Q, R | kyu, ar | QR — QR kod |
+| Y, Z | uay, zi | Y, Z. — uay, zi |

@@ -4,9 +4,9 @@ Bölmə 3 · Haradansan. Bu sənəd `src/data/unit3/lesson3a.ts`-dən yaradılı
 
 ## Giriş — Giriş
 
-Pasport nəzarətində və hosteldə millətini deyirsən.
+Pasport nəzarətində və hosteldə millətini deyir, rus qonaqlarla tanış olursan.
 
-- Azərbaycanlı və türk sözlərini eşidib tanıyıram.
+- Azərbaycanlı, türk və rus sözlərini eşidib tanıyıram.
 - Millətimi deyə bilirəm.
 
 ## Kart 2 — Yeni söz
@@ -50,11 +50,11 @@ Diqqət et: Millət adı da böyük hərflə yazılır: Azerbaijani.
 
 **Tapşırıq:** Hostel resepsiyasında qız özü haqqında deyir. Eşitdiyin cümlənin tərcüməsini seç.  
 **Səs:** I'm from Azerbaijan.  
-**Seçimlər:** Mən azərbaycanlıyam. / Mən Azərbaycandanam. / Adım Gəncədir. — **düzgün:** Mən Azərbaycandanam.  
+**Seçimlər:** Mən azərbaycanlıyam. / Mən Azərbaycandanam. / Mən Bakıdanam. — **düzgün:** Mən Azərbaycandanam.  
 **İpucu:** Sözdən əvvəl kiçik bir söz var, ya yox — qulaq as.  
 **Düzgün olanda:** from Azerbaijan — Azərbaycandan (ölkə).  
 - *İzah (“Mən azərbaycanlıyam.” seçiləndə):* Səsdə “from” var — bu, ölkədir. — Uyğun: Mən Azərbaycandanam. Səbəb: from ölkədən əvvəl gəlir: haradan olduğunu deyir. Qayda: I'm from Azerbaijan. — ölkə; I'm Azerbaijani. — millət. Nümunə: I'm from Azerbaijan.  
-- *İzah (“Adım Gəncədir.” seçiləndə):* Səsdə ad yoxdur. — Uyğun: Mən Azərbaycandanam. Səbəb: Səsdə my name is yoxdur, from var. Qayda: I'm from Azerbaijan. — ölkə; My name is [ad] — ad. Nümunə: I'm from Azerbaijan.  
+- *İzah (“Mən Bakıdanam.” seçiləndə):* Səsdə şəhər adı yoxdur. — Uyğun: Mən Azərbaycandanam. Səbəb: Səsdə Baku yox, Azerbaijan deyilir. Qayda: I'm from Azerbaijan. — ölkə; I'm from Baku. — şəhər. Nümunə: I'm from Azerbaijan.  
 
 ## Kart 5 — Yeni söz
 
@@ -142,15 +142,57 @@ Qeyd: Millət sözü böyük hərflə yazılır.
 **Düzgün olanda:** Millətini dedin; Turkish — “törkiş”.  
 - *İzah (başqa səhvdə):* Bir daha dinlə və yavaş de. — Uyğun: I'm Turkish. Səbəb: Millət sözünün sonunda “ş” səsi var: Turkish. Qayda: I'm Turkish. — millət; I'm from Turkey. — ölkə. Nümunə: I'm Turkish.  
 
+## Kart 10 — Yeni söz
+
+**Russian** — rus
+
+Oxunuşu: raşən · IPA: /ˈrʌʃən/
+
+Quruluşu: Russia — ölkə; Russian — millət.
+
+Nümunə: **I'm from Russia. I'm Russian.** — Mən Rusiyadanam. Rusam.
+
+Qeyd: Sonda “n” var: Russia + n.
+
+## Kart 11 — Müəllim izahı
+
+from-dan sonra ölkə gəlir, millətdən əvvəl from yoxdur.
+
+**1 · İki cümlə**
+- I'm from Turkey. · ölkə
+- I'm Turkish. · millət
+
+**2 · Necə qurulur?**
+- I'm + millət
+- **I'm from Russia. I'm Russian.** — Mən Rusiyadanam. Rusam.
+
+Diqqət et: “I'm from Turkish” olmur: from-dan sonra ölkə gəlir.
+
+## Kart 12 — Kim nə dedi?: Kim nə dedi?
+
+**Tapşırıq:** Hostelin resepsiyasında qonaqlar özlərini təqdim edir. Hər cümləyə mənasını qoş.  
+**Cütlər:** I'm Azerbaijani. — Azərbaycanlıyam.; I'm Turkish. — Türkəm.; I'm Russian. — Rusam. · artıq: Rusiyadanam.  
+**İpucu:** Əvvəl ən əmin olduğun cümləni yerinə qoy.  
+**Düzgün olanda:** Hər cümlənin mənasını tapdın.  
+- *İzah (başqa səhvdə):* Bir cümlənin mənası yerində deyil. — Uyğun: I'm Azerbaijani. — Azərbaycanlıyam; I'm Turkish. — Türkəm; I'm Russian. — Rusam. Səbəb: Cümlələrdə from yoxdur — hamısı millətdir. Qayda: I'm Russian. — rusam; I'm from Russia. — Rusiyadanam. Nümunə: I'm from Russia. I'm Russian.  
+
+**Təkrar (yeni vəziyyət):**
+
+**Tapşırıq:** Pasport nəzarətinin növbəsində sərnişinlər danışır. Hər cümləyə mənasını qoş.  
+**Cütlər:** I'm from Turkey. — Türkiyədənəm.; I'm Russian. — Rusam.; I'm Turkish. — Türkəm. · artıq: Rusiyadanam.  
+**İpucu:** from olan cümləni millət cümlələrindən ayır.  
+**Düzgün olanda:** Hər cümlənin mənasını tapdın.  
+- *İzah (başqa səhvdə):* Bir cümlənin mənası yerində deyil. — Uyğun: I'm from Turkey. — Türkiyədənəm; I'm Russian. — Rusam; I'm Turkish. — Türkəm. Səbəb: from olan cümlə ölkədir, from-suz cümlələr millətdir. Qayda: I'm Russian. — rusam; I'm from Russia. — Rusiyadanam. Nümunə: I'm from Russia. I'm Russian.  
+
 ## Nəticə
 
-Dərs 3 · 1-ci hissə tamamlandı — Artıq ölkə ilə milləti ayırır, azərbaycanlı və türk sözlərini tanıyırsan.
+Dərs 3 · 1-ci hissə tamamlandı — Artıq ölkə ilə milləti ayırır, azərbaycanlı, türk və rus sözlərini tanıyırsan.
 
 - Tanıma: Ölkə ilə milləti eşidib ayırmaq
 - Yazı: Eşitdiyin milləti yazmaq
 - Danışıq: Millət sözünü düzgün demək
 
-Növbəti hissə — rus və gürcü.
+Növbəti hissə — gürcü, ingilis, amerikalı və alman.
 
 ## Lüğətim
 
@@ -158,3 +200,4 @@ Növbəti hissə — rus və gürcü.
 |---|---|---|
 | I'm Azerbaijani. | Mən azərbaycanlıyam. | I'm from Azerbaijan. I'm Azerbaijani. — Mən Azərbaycandanam. Azərbaycanlıyam. |
 | Turkish | türk | I'm from Turkey. I'm Turkish. — Mən Türkiyədənəm. Türkəm. |
+| Russian | rus | I'm from Russia. I'm Russian. — Mən Rusiyadanam. Rusam. |

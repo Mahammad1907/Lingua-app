@@ -84,6 +84,16 @@
 - İlora nəyisə hiss edir: “Are you OK?” — Bili düzünü demir: “I'm fine.”
 - **Qarmaq:** pul çatmır — “Fifty. … No.” → 3-cü hissə: yağışdan qaçan turistlər.
 
+## Səs mənzərəsi
+
+| Qat | Necə | 1-ci hissədən fərqi |
+|---|---|---|
+| Fon | gecə, yüngül çiskin (başqa yazı, NASA, Public domain) | Pəncərə yağışı yox, çiskin |
+| Küçə | qapı üç dəfə açılanda küçə səsi içəri girir | 1-ci hissədə küçə yox idi |
+| Saat | yalnız başda və Bili tək qalanda; adamlar olanda eşidilmir | 1-ci hissədə bütün hissə boyu |
+| Effektlər | qapı zəngi (imza), kağız, pul, çay, alət, qələm | Yeni: pul, alət, qələm |
+| Miks | `scripts/serial_mix.py`: danışıqda fon −6 dB, effektlər −3 dB; 3.5 s fade-in | — |
+
 ## Yoxlama
 
 - [x] Studiya, aparıcı, azərbaycanca səs yoxdur.

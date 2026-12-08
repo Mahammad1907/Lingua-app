@@ -8,6 +8,7 @@ Writes <work dir>/ep2/hisse-02.mp3 and hisse-02.json; copy them to audio/serial/
 import os,sys
 os.chdir(sys.argv[1]); ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import json,subprocess,hashlib,numpy as np,wave
+sys.path.insert(0,os.path.join(ROOT,'scripts')); from serial_mix import finish,loop,env_from  # shared mix: ducking, levels, balance check
 from numpy.fft import rfft,irfft,rfftfreq
 SR=24000; D='ep2'; X='sfx/src/'; E=ROOT+'/audio/emotions/'
 rng=np.random.default_rng(5)
@@ -84,13 +85,14 @@ tools=lambda: pk(fade(load(X+'Tools_Ratchet.ogg',0.0,3.0),.05,.4),-17)
 pencil=lambda d: pk(fade(load(X+'Pencil_scratchings.ogg',3.0,d),.1,.3),-30)
 
 # ---- timeline ----
-voice=np.zeros(int(150*SR)); t=2.0; marks={}
+voice=np.zeros(int(150*SR)); speech=np.zeros(len(voice)); t=2.0; marks={}
 EV=[]  # timeline for the player (subtitles, sound notes): audio/serial/hisse-02.json
 def put(x,at=None,gain=1.0,ev=None):
-    global voice
+    global voice,speech
     at=t if at is None else at; o=int(at*SR)
-    if o+len(x)>len(voice): voice=np.concatenate([voice,np.zeros(o+len(x)-len(voice)+SR)])
-    voice[o:o+len(x)]+=x*gain
+    if o+len(x)>len(voice): voice=np.concatenate([voice,np.zeros(o+len(x)-len(voice)+SR)]); speech=np.pad(speech,(0,len(voice)-len(speech)))
+    if ev and ev.get('type') in ('line','emotion'): speech[o:o+len(x)]+=x*gain   # speech: lines and emotions
+    else: voice[o:o+len(x)]+=x*gain                                              # everything else: sound effects
     if ev: EV.append(dict(ev,start=round(at,2),end=round(at+len(x)/SR,2)))
 def say(x,gap=0.35,ev=None):
     global t; put(x,ev=ev); t+=len(x)/SR+gap
@@ -153,7 +155,7 @@ L('G','Bili... are you OK?','Bili… sən yaxşısan?',0.92,1.3,0.9)
 L('M',"I'm OK.",'Yaxşıyam.',0.92,0.9); L('M',"I'm fine, thanks.",'Yaxşıyam, sağ ol.',0.95,0.9)
 L('G','OK. Bye, Bili!','Yaxşı. Hələlik, Bili!',0.95,0.4)
 L('M','Bye, Ilora.','Hələlik, İlora.',0.9,0.5,0.85)
-put(chime(),ev=sfx('door','Qapı bağlanır')); wait(0.7); put(doorclose()); wait(2.5)
+marks['door3']=t; put(chime(),ev=sfx('door','Qapı bağlanır')); wait(0.7); put(doorclose()); wait(2.5)
 marks['alone']=t
 # 7. Hook: counting again
 say(emo('mascot','sigh',-27),0.8,ev=emote('M','Bili ah çəkir'))
@@ -161,17 +163,15 @@ count(['Ten...','Twenty...','Thirty...','Forty...'],['On…','İyirmi…','Otuz�
 put(note(15,coin=True),ev=sfx('money','Son əskinas')); wait(0.6)
 L('M','Fifty.','Əlli.',0.88,3.2,0.75)
 L('M','No.','Yox.',0.8,5.0,0.7)
-n=int(t*SR); voice=voice[:n]
-# beds: rain (louder at door openings), clock
-rain=load(X+'Rain_against_the_window.ogg',5); rain=np.tile(rain,n//len(rain)+1)[:n]; rain=db(band(rain,80,9000),-38)
-clock=load(X+'Clock_(tic_tac).ogg'); clock=np.tile(clock,n//len(clock)+1)[:n]; clock=db(band(clock,1500,10000),-54)
-g=np.ones(n)
-for k in ('door1','door2'):
-    o=int(marks[k]*SR); m=int(2.2*SR); g[o:o+m]+=1.5*np.sin(np.linspace(0,np.pi,m))[:len(g[o:o+m])]
-fi=np.minimum(1,np.arange(n)/(2*SR)); fo=np.minimum(1,(n-np.arange(n))/(4.5*SR))
-mix=voice+(rain*g+clock)*fi*fo
-mix=mix/np.abs(mix).max()*0.89
-with wave.open(f'{D}/mix.wav','wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype(np.int16).tobytes())
-subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'{D}/mix.wav','-af','loudnorm=I=-16:TP=-1.5','-ar','44100','-ac','1','-c:a','libmp3lame','-b:a','64k',f'{D}/hisse-02.mp3'],check=True)
-print('dur',round(t,1))
-json.dump({'duration':round(t,2),'scene':'Ertəsi axşam. Yenə yağış. Bili kassada pulu sayır.','events':sorted(EV,key=lambda e:e['start'])},open(f'{D}/hisse-02.json','w'),ensure_ascii=False,indent=1)
+def swell(n,at,dur=2.4,amt=1.0):
+    x=np.zeros(n); o=int(at*SR); m=int(dur*SR); seg=amt*np.sin(np.linspace(0,np.pi,m)); x[o:o+m]+=seg[:len(x[o:o+m])]; return x
+n=int(t*SR)
+# beds (episode 2, night): light drizzle (not the window rain of episode 1); the street comes in when the door opens;
+# the clock only while Bili is alone (start and end)
+rain=loop(db(band(load(X+'Listening_to_Raindrops_(1035382_-_drizzle_loop).mp3'),150,9000),-45),n)
+street=loop(db(band(load(X+'Sunday_in_the_city_street_noise1.ogg',20,60),60,6000),-44),n)
+clock=loop(db(band(load(X+'Clock_(tic_tac).ogg'),1500,10000),-58),n)
+doors=[marks['door1'],marks['door2'],marks['door3']]
+gs=sum(swell(n,d,2.6,1.0) for d in doors); gr=1+sum(swell(n,d,2.6,0.6) for d in doors)
+gc=env_from(n,[(0,1),(marks['door1'],1),(marks['door1']+1.5,0),(marks['alone']-1,0),(marks['alone']+1,1),(t+1,1)])
+finish(D,'hisse-02','Ertəsi axşam. Yenə yağış. Bili kassada pulu sayır.',t,speech,voice,rain*gr+street*gs+clock*gc,EV)

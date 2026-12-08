@@ -23,7 +23,9 @@ Qərar: 6 dekabr 2026, istifadəçi. Bu plan “Radio BilTalk”u (2 və 4 Dek: 
 | B1 | 3–4 dəq |
 | B2 | 4–5 dəqiqəyədək |
 
-10. **Canlı mühit:** hər hissənin arxasında çox zəif fon səsi (kafe uğultusu, yağış, küçə …), nitqdən ~25 dB aşağı; danışıq başlayanda bir az da sakitləşir. Səs effektləri ayrıca trekdir. Fon və effekt faylları yalnız lisenziyası təmiz (CC0 və ya ticari icazəli) mənbələrdən. Qarışdırma: ffmpeg (`docs/SESLENDIRME.md`).
+10. **Canlı mühit:** hər hissənin arxasında çox zəif fon səsi (kafe uğultusu, yağış, küçə …), nitqdən ~25 dB aşağı; danışıq gedəndə fon və effektlər avtomatik daha da enir (ducking: fon −6 dB, effektlər −3 dB), başda 3.5 s fade-in, sonda fade-out. Səs effektləri ayrıca trekdir. Hamısını `scripts/serial_mix.py` edir; hissə yığılanda nitq ilə fon arasındakı fərqi ölçüb çap edir və **20 dB-dən azdırsa yığmağı dayandırır** (8 Dek, Gemini rəyindən sonra: əvvəl ~13 dB idi). Fon və effekt faylları yalnız lisenziyası təmiz (CC0 və ya Public domain; CC BY / CC BY-SA yox) mənbələrdən, siyahı `audio/serial/README.md`-də.
+    - **Hər hissənin səs mənzərəsi fərqlidir** (istifadəçi, 8 Dek: “hər dəfə arxa plan eyni olanda pis olur”). Eyni yağış/uğultu ard-arda iki hissədə təkrarlanmır: yağışın növü (pəncərə, çiskin, veranda), küçə səsi, saat, izdiham hissədən-hissəyə dəyişir. Sabit qalan yalnız kafenin **qapı zəngidir** (serialın imzası). Hər ssenaridə “Səs mənzərəsi” cədvəli olur: fon, nə vaxt güclənir/zəifləyir, əvvəlki hissədən fərqi. Agent yoxlamasında sual: “ard-arda dinləyəndə nə təkrar gəlir?”
+    - **Şəhərlər:** Bakıdan başqa Azərbaycan şəhəri işlənmir — həm serialda, həm dərslərdə (istifadəçi, 8 Dek). Başqa şəhər lazımdırsa xarici şəhər (London, İstanbul, Tbilisi, Berlin, Paris …) və ya adsız yer (“dağ kəndi”). `scripts/check-cities.cjs` yoxlayır.
 11. **Susqun alt yazı:** oynayarkən mətn və tərcümə standart olaraq gizlidir. Bir toxunuşla açılır (karaoke, sözə toxunanda söz vərəqi). Pleyerin üstündə 1 sətirlik azərbaycanca səhnə kartı (“Bakı. Yağışlı axşam. Kafe.”) — səslənmir, hekayəni başa düşmək üçün vacib deyil.
 12. **Pleylist və arxa fon:** açılmış hissələr ard-arda çalır, ekran bağlı da, kilid ekranında idarə olunur (Spotify kimi). Bu, development build tələb edir (Expo Go-da yoxdur); kod yazılanda layihənin Expo SDK sənədlərindən yoxlanır.
 13. **Fayllar tətbiqin içində deyil:** server/CDN-dən yüklənir və telefonda keşlənir (bölmə səsləri ilə eyni sistem, `docs/BIRTALK.md` §3.7). İstisna təklifi: ilk 4 hissə (~2–3 MB) içəridə qalsın ki, ilk mükafat internetsiz də dərhal açılsın — istifadəçi qərarı gözləyir.
@@ -66,7 +68,7 @@ Ev sahibi bir ay vaxt verib: kafe pul qazanmasa, bağlanır. Dostlar yeni dad v�
 | № | Bölmə | Hissə | Qarmaq |
 |---|---|---|---|
 | 12 | A2·1 | Plan: “Xüsusi menyu lazımdır.” Lamirin köhnə maşını ilə reseptlərin dalınca. | Maşın çətinliklə işə düşür. |
-| 13 | A2·2 | Şəki: mehmanxanada qarışıq otaqlar, şəkərbura ustası. | Usta: “Come back tomorrow.” |
+| 13 | A2·2 | Dağ kəndi (adsız): mehmanxanada qarışıq otaqlar, köhnə şirniyyat ustası. | Usta: “Come back tomorrow.” |
 | 14 | A2·3 | Tbilisi: küçə yeməkləri, Tessa adamlarla danışır. | Bakıdan zəng: kafedə su axır. |
 | 15 | A2·4 | Kənddə maşın xarab olur; bir ailədə qalırlar, nənəyə bənzər ev sahibəsi. | Ev sahibəsi reseptini verir — bir şərtlə. |
 | 16 | A2·5 | Şərt: bazar günü onun bazarda satışına kömək. Lamir bazarda azır. | Lamirin telefonu sönür. |

@@ -205,9 +205,9 @@ export const lesson3_2: DesignLesson = {
         chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'Is he your brother?' }] },
         rule: yesOwner('he', 'his', 'wife'),
         variants: [
-          wrongOwner('his', 'Yes, he is. This is his wife.', 'This is my brother. His wife is from Ganja.', 'Həyat yoldaşı qardaşınındır, qardaşın kişidir — his.'),
-          ownerNotIs('his', 'Yes, he is. This is his wife.', 'This is my brother. His wife is from Ganja.'),
-          other('Yes, he is. This is his wife.', ex('Yes, he is. This is his wife.', 'Əvvəl qısa “bəli”, sonra qardaşının həyat yoldaşı: his wife.', 'his wife — kişinin həyat yoldaşı; her husband — qadının əri.', 'This is my brother. His wife is from Ganja.')),
+          wrongOwner('his', 'Yes, he is. This is his wife.', 'This is my brother. His wife is from Istanbul.', 'Həyat yoldaşı qardaşınındır, qardaşın kişidir — his.'),
+          ownerNotIs('his', 'Yes, he is. This is his wife.', 'This is my brother. His wife is from Istanbul.'),
+          other('Yes, he is. This is his wife.', ex('Yes, he is. This is his wife.', 'Əvvəl qısa “bəli”, sonra qardaşının həyat yoldaşı: his wife.', 'his wife — kişinin həyat yoldaşı; her husband — qadının əri.', 'This is my brother. His wife is from Istanbul.')),
         ],
       },
     },

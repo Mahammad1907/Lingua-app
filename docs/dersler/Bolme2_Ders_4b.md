@@ -15,7 +15,7 @@ Otel resepsiyasında adını hərf-hərf deyirsən və nəzakətlə xahiş edirs
 
 Oxunuşu: kən yu spel it, pliz? · IPA: /kən ju spel ɪt pliz/
 
-Nümunə: **Lankaran? Can you spell it, please?** — Lənkəran? Hərf-hərf deyə bilərsən, zəhmət olmasa?
+Nümunə: **Berlin? Can you spell it, please?** — Berlin? Hərf-hərf deyə bilərsən, zəhmət olmasa?
 
 Qeyd: Daha nəzakətli xahişdir.
 
@@ -25,7 +25,7 @@ Qeyd: Daha nəzakətli xahişdir.
 **Cütlər:** Can you spell it, please? — Hərf-hərf deyə bilərsən, zəhmət olmasa?; It's B-A-K-U. — B-A-K-U (hərflər).; double L — qoşa L · artıq: iki dəfə de  
 **İpucu:** Əvvəl ən əmin olduğun cümləni yerinə qoy.  
 **Düzgün olanda:** Hər cümlənin mənasını tapdın.  
-- *İzah (başqa səhvdə):* Bir cümlənin mənası yerində deyil. — Uyğun: Can you spell it, please? — Hərf-hərf deyə bilərsən, zəhmət olmasa?; It's B-A-K-U. — B-A-K-U (hərflər).; double L — qoşa L. Səbəb: Xahiş, hərflər və qoşa hərf fərqli şeylərdir. Qayda: Can you spell it, please? — xahiş; It's B-A-K-U. — cavab. Nümunə: Lankaran? Can you spell it, please?  
+- *İzah (başqa səhvdə):* Bir cümlənin mənası yerində deyil. — Uyğun: Can you spell it, please? — Hərf-hərf deyə bilərsən, zəhmət olmasa?; It's B-A-K-U. — B-A-K-U (hərflər).; double L — qoşa L. Səbəb: Xahiş, hərflər və qoşa hərf fərqli şeylərdir. Qayda: Can you spell it, please? — xahiş; It's B-A-K-U. — cavab. Nümunə: Berlin? Can you spell it, please?  
 
 **Təkrar (yeni vəziyyət):**
 
@@ -33,16 +33,16 @@ Qeyd: Daha nəzakətli xahişdir.
 **Cütlər:** How do you spell it? — Hərf-hərf necə yazılır?; Sorry? More slowly, please. — Bağışlayın? Daha yavaş, zəhmət olmasa.; Can you spell it, please? — Hərf-hərf deyə bilərsən, zəhmət olmasa? · artıq: Adın nədir?  
 **İpucu:** Əvvəl ən əmin olduğun cümləni yerinə qoy.  
 **Düzgün olanda:** Hər cümlənin mənasını tapdın.  
-- *İzah (başqa səhvdə):* Bir cümlənin mənası yerində deyil. — Uyğun: How do you spell it? — Hərf-hərf necə yazılır?; Sorry? More slowly, please. — Bağışlayın? Daha yavaş, zəhmət olmasa.; Can you spell it, please? — Hərf-hərf deyə bilərsən, zəhmət olmasa? Səbəb: Sual, yavaşlıq xahişi və nəzakətli xahiş fərqlidir. Qayda: More slowly, please. — yavaş; Can you spell it, please? — hərf-hərf. Nümunə: Ganja? Can you spell it, please?  
+- *İzah (başqa səhvdə):* Bir cümlənin mənası yerində deyil. — Uyğun: How do you spell it? — Hərf-hərf necə yazılır?; Sorry? More slowly, please. — Bağışlayın? Daha yavaş, zəhmət olmasa.; Can you spell it, please? — Hərf-hərf deyə bilərsən, zəhmət olmasa? Səbəb: Sual, yavaşlıq xahişi və nəzakətli xahiş fərqlidir. Qayda: More slowly, please. — yavaş; Can you spell it, please? — hərf-hərf. Nümunə: London? Can you spell it, please?  
 
 ## Kart 4 — Səslə cavab: Hərf-hərf soruş
 
 **Tapşırıq:** Oteldə qonaq şəhərini deyir, sən onu tanımırsan. Hərf-hərf deməsini nəzakətlə xahiş et.  
-**Səs:** It's Shamakhi.  
+**Səs:** It's Tbilisi.  
 **Qəbul:** məna: askSpell — nümunə: Can you spell it, please? / How do you spell it?  
 **İpucu:** Bu dərsin nəzakətli xahişini xatırla.  
 **Düzgün olanda:** Hərf-hərf deməyi nəzakətlə xahiş etdin.  
-- *İzah (başqa səhvdə):* Can you spell it, please? — Uyğun: Can you spell it, please? Səbəb: Adı tanımırsan — hərf-hərf deməsini xahiş edirsən. Qayda: Can you spell it, please? — hərf-hərf; Say that again, please. — bir də. Nümunə: Shamakhi? Can you spell it, please?  
+- *İzah (başqa səhvdə):* Can you spell it, please? — Uyğun: Can you spell it, please? Səbəb: Adı tanımırsan — hərf-hərf deməsini xahiş edirsən. Qayda: Can you spell it, please? — hərf-hərf; Say that again, please. — bir də. Nümunə: Tbilisi? Can you spell it, please?  
 
 **Təkrar (yeni vəziyyət):**
 
@@ -56,12 +56,12 @@ Qeyd: Daha nəzakətli xahişdir.
 ## Kart 5 — Seç: Dinlə və anla
 
 **Tapşırıq:** Otel resepsiyasındasan. Şəhərinin adını dedin. Resepsiyaçı nə istəyir?  
-**Səs:** Ganja? How do you spell it?  
+**Səs:** Baku? How do you spell it?  
 **Seçimlər:** Hərf-hərf deməyini istəyir. / Şəhərin adını soruşur. / Yavaş danışmağını istəyir. — **düzgün:** Hərf-hərf deməyini istəyir.  
 **İpucu:** Sualın sonundakı yeni sözə qulaq as.  
 **Düzgün olanda:** “spell” — hərf-hərf demək.  
-- *İzah (“Şəhərin adını soruşur.” seçiləndə):* Adı artıq dedin — indi hərfləri istəyir. — Uyğun: Hərf-hərf deməyini istəyir. Səbəb: O, adı təkrar edir və “spell” deyir — hərfləri istəyir. Qayda: How do you spell it? — hərf-hərf; More slowly, please. — yavaş. Nümunə: Ganja? How do you spell it?  
-- *İzah (“Yavaş danışmağını istəyir.” seçiləndə):* Səsdə “slowly” yoxdur. — Uyğun: Hərf-hərf deməyini istəyir. Səbəb: Səsdə “slowly” yox, “spell” var. Qayda: How do you spell it? — hərf-hərf; More slowly, please. — yavaş. Nümunə: Ganja? How do you spell it?  
+- *İzah (“Şəhərin adını soruşur.” seçiləndə):* Adı artıq dedin — indi hərfləri istəyir. — Uyğun: Hərf-hərf deməyini istəyir. Səbəb: O, adı təkrar edir və “spell” deyir — hərfləri istəyir. Qayda: How do you spell it? — hərf-hərf; More slowly, please. — yavaş. Nümunə: Baku? How do you spell it?  
+- *İzah (“Yavaş danışmağını istəyir.” seçiləndə):* Səsdə “slowly” yoxdur. — Uyğun: Hərf-hərf deməyini istəyir. Səbəb: Səsdə “slowly” yox, “spell” var. Qayda: How do you spell it? — hərf-hərf; More slowly, please. — yavaş. Nümunə: Baku? How do you spell it?  
 
 **Təkrar (yeni vəziyyət):**
 
@@ -80,7 +80,7 @@ Qeyd: Daha nəzakətli xahişdir.
 **Qəbul:** məna: askSpell — nümunə: Can you spell it, please? / How do you spell it?  
 **İpucu:** Bu hissənin nəzakətli xahişini xatırla.  
 **Düzgün olanda:** Hərf-hərf yazmağı nəzakətlə xahiş etdin.  
-- *İzah (başqa səhvdə):* Can you spell it, please? — Uyğun: Can you spell it, please? Səbəb: Adı tanımırsan — hərf-hərf yazmasını xahiş edirsən. Qayda: Can you spell it, please? — hərf-hərf; Say that again, please. — bir də. Nümunə: Lankaran? Can you spell it, please?  
+- *İzah (başqa səhvdə):* Can you spell it, please? — Uyğun: Can you spell it, please? Səbəb: Adı tanımırsan — hərf-hərf yazmasını xahiş edirsən. Qayda: Can you spell it, please? — hərf-hərf; Say that again, please. — bir də. Nümunə: Tbilisi? Can you spell it, please?  
 
 **Təkrar (yeni vəziyyət):**
 
@@ -94,18 +94,18 @@ Qeyd: Daha nəzakətli xahişdir.
 ## Kart 7 — Söhbəti sırala: Söhbəti sırala
 
 **Tapşırıq:** Otel resepsiyası. Balonlara toxun, söhbəti sıraya düz.  
-**Düzgün sıra:** 1. Lankaran? How do you spell it? → 2. It's L-A-N-K-A-R-A-N. → 3. Sorry? More slowly, please. → 4. L… A… N… K… A… R… A… N.  
+**Düzgün sıra:** 1. Istanbul? How do you spell it? → 2. It's I-S-T-A-N-B-U-L. → 3. Sorry? More slowly, please. → 4. I… S… T… A… N… B… U… L.  
 **İpucu:** Əvvəl sual gəlir; çox sürətli olanda nə xahiş edirsən?  
 **Düzgün olanda:** Sual, hərflər, xahiş və yavaş təkrar düz sıradadır.  
-- *İzah (başqa səhvdə):* Söhbətin sırası düz deyil. — Uyğun: Lankaran? How do you spell it? → It's L-A-N-K-A-R-A-N. → Sorry? More slowly, please. → L… A… N… Səbəb: Sual, hərflər, sonra yavaş təkrar xahişi. Qayda: How do you spell it? — sual; More slowly, please. — xahiş. Nümunə: Lankaran? How do you spell it?  
+- *İzah (başqa səhvdə):* Söhbətin sırası düz deyil. — Uyğun: Istanbul? How do you spell it? → It's I-S-T-A-N-B-U-L. → Sorry? More slowly, please. → I… S… T… Səbəb: Sual, hərflər, sonra yavaş təkrar xahişi. Qayda: How do you spell it? — sual; More slowly, please. — xahiş. Nümunə: Istanbul? How do you spell it?  
 
 **Təkrar (yeni vəziyyət):**
 
 **Tapşırıq:** Hava limanında qeydiyyat. Balonlara toxun, söhbəti sıraya düz.  
-**Düzgün sıra:** 1. Ganja? Can you spell it, please? → 2. It's G-A-N-J-A. → 3. G-A-N-J-A. Is that right? → 4. Yes, that's right.  
+**Düzgün sıra:** 1. Paris? Can you spell it, please? → 2. It's P-A-R-I-S. → 3. P-A-R-I-S. Is that right? → 4. Yes, that's right.  
 **İpucu:** Əvvəl xahiş gəlir; hərfləri eşidən onları yoxlayır.  
 **Düzgün olanda:** Xahiş, hərflər, yoxlama və təsdiq düz sıradadır.  
-- *İzah (başqa səhvdə):* Söhbətin sırası düz deyil. — Uyğun: Ganja? Can you spell it, please? → It's G-A-N-J-A. → G-A-N-J-A. Is that right? → Yes, that's right. Səbəb: Xahiş, hərflər, yoxlama, sonra təsdiq. Qayda: Is that right? — yoxlama; Yes, that's right. — təsdiq. Nümunə: Ganja? Can you spell it, please?  
+- *İzah (başqa səhvdə):* Söhbətin sırası düz deyil. — Uyğun: Paris? Can you spell it, please? → It's P-A-R-I-S. → P-A-R-I-S. Is that right? → Yes, that's right. Səbəb: Xahiş, hərflər, yoxlama, sonra təsdiq. Qayda: Is that right? — yoxlama; Yes, that's right. — təsdiq. Nümunə: Paris? Can you spell it, please?  
 
 ## Kart 8 — Yaz: Dinlə və yaz
 
@@ -141,7 +141,7 @@ Qeyd: Daha nəzakətli xahişdir.
 **Qəbul:** məna:  — nümunə: It's A-L-I. · öz məlumatı: /^(?:(?:it'?s|my (?:first |last )?name is)\s+)?(?:(?:(?:double\s+)?\p{L}(?:[\s,.-]+|$)){2,}|\p{L}{2,}[.!]?)$/  
 **İpucu:** Adının hər hərfini ingiliscə oxunuşla, ayrı-ayrı de.  
 **Düzgün olanda:** Adını hərf-hərf dedin.  
-- *İzah (başqa səhvdə):* It's + hərflər. — Uyğun: It's [ad]. Səbəb: Adını hərf-hərf de: hər hərfin ingiliscə oxunuşu ilə. Qayda: Can you spell it, please? — It's G-A-N-J-A. Nümunə: It's G-A-N-J-A.  
+- *İzah (başqa səhvdə):* It's + hərflər. — Uyğun: It's [ad]. Səbəb: Adını hərf-hərf de: hər hərfin ingiliscə oxunuşu ilə. Qayda: Can you spell it, please? — It's L-O-N-D-O-N. Nümunə: It's L-O-N-D-O-N.  
 
 ## Nəticə
 
@@ -157,4 +157,4 @@ Növbəti dərs — ad və soyad: qeydiyyat vərəqi.
 
 | Söz | Tərcümə | Nümunə |
 |---|---|---|
-| Can you spell it, please? | Hərf-hərf deyə bilərsən, zəhmət olmasa? | Lankaran? Can you spell it, please? — Lənkəran? Hərf-hərf deyə bilərsən, zəhmət olmasa? |
+| Can you spell it, please? | Hərf-hərf deyə bilərsən, zəhmət olmasa? | Berlin? Can you spell it, please? — Berlin? Hərf-hərf deyə bilərsən, zəhmət olmasa? |

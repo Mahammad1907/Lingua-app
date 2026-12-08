@@ -89,15 +89,15 @@ export const exam: DesignLesson = {
       prompt: 'Dil klubunun çatında yeni üzv soruşur.\nHarada yaşadığını yaz (istəsən, istənilən şəhər).', placeholder: 'Cavabını yaz',
       chat: { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: 'Hi! Where do you live?' }] },
       rule: own(LIVE, 'I live in Baku.'),
-      variants: [...LIVE_MISTAKES, other('I live in + şəhər.', ex('I live in Baku.', 'Harada yaşadığını “I live in” ilə yazırsan.', "I live in Baku. — harada yaşayıram; I'm from Baku. — haradanam.", 'Where do you live? — I live in Ganja.'))],
+      variants: [...LIVE_MISTAKES, other('I live in + şəhər.', ex('I live in Baku.', 'Harada yaşadığını “I live in” ilə yazırsan.', "I live in Baku. — harada yaşayıram; I'm from Baku. — haradanam.", 'Where do you live? — I live in London.'))],
     },
     {
       type: 'write', id: 'u3x_c11', number: 11, title: 'Dinlə və yaz', why: 'Yaşadığı şəhər “live in”dən sonra gəlir: Baku.',
-      prompt: 'Qatarda sərnişin özü haqqında danışır.\nO hansı şəhərdə yaşayır? Şəhərin adını ingiliscə yaz.', audio: "I'm from Ganja, but I live in Baku.", placeholder: 'Şəhər',
+      prompt: 'Qatarda sərnişin özü haqqında danışır.\nO hansı şəhərdə yaşayır? Şəhərin adını ingiliscə yaz.', audio: "I'm from Istanbul, but I live in Baku.", placeholder: 'Şəhər',
       rule: exact('Baku'),
       variants: [
-        { match: { words: ['Ganja'] }, short: 'Gəncə haradan olduğudur.', explain: ex('Baku', '“from”dan sonra gəldiyi yer, “live in”dən sonra yaşadığı yer gəlir.', "I'm from Ganja. — haradan; I live in Baku. — harada yaşayır.", "I'm from Ganja, but I live in Baku.") },
-        other('Yaşadığı şəhəri yaz.', ex('Baku', '“live in”dən sonrakı şəhərə qulaq as.', "I live in Baku. — harada yaşayır; I'm from Ganja. — haradan.", "I'm from Ganja, but I live in Baku.")),
+        { match: { words: ['Istanbul'] }, short: 'İstanbul haradan olduğudur.', explain: ex('Baku', '“from”dan sonra gəldiyi yer, “live in”dən sonra yaşadığı yer gəlir.', "I'm from Istanbul. — haradan; I live in Baku. — harada yaşayır.", "I'm from Istanbul, but I live in Baku.") },
+        other('Yaşadığı şəhəri yaz.', ex('Baku', '“live in”dən sonrakı şəhərə qulaq as.', "I live in Baku. — harada yaşayır; I'm from Istanbul. — haradan.", "I'm from Istanbul, but I live in Baku.")),
       ],
     },
     {

@@ -69,9 +69,9 @@ export const exam: DesignLesson = {
     },
     {
       type: 'voice', id: 'u2x_c08', number: 8, title: 'Hərf-hərf soruş', why: 'Hərf-hərf deməyi nəzakətlə xahiş etdin.',
-      prompt: 'Oteldə qonaq şəhərini deyir, sən onu tanımırsan.\nHərf-hərf deməsini nəzakətlə xahiş et.', audio: "It's Gabala.", reply: "It's G-A-B-A-L-A.",
+      prompt: 'Oteldə qonaq şəhərini deyir, sən onu tanımırsan.\nHərf-hərf deməsini nəzakətlə xahiş et.', audio: "It's Tbilisi.", reply: "It's T-B-I-L-I-S-I.",
       rule: goal(['askSpell'], ['Can you spell it, please?', 'How do you spell it?']),
-      variants: [other('Can you spell it, please?', ex('Can you spell it, please?', 'Adı tanımırsan — hərf-hərf deməsini xahiş edirsən.', 'Can you spell it, please? — hərf-hərf; Say that again, please. — bir də.', 'Gabala? Can you spell it, please?'))],
+      variants: [other('Can you spell it, please?', ex('Can you spell it, please?', 'Adı tanımırsan — hərf-hərf deməsini xahiş edirsən.', 'Can you spell it, please? — hərf-hərf; Say that again, please. — bir də.', 'Tbilisi? Can you spell it, please?'))],
     },
     {
       type: 'write', id: 'u2x_c09', number: 9, keypad: true, title: 'Nömrəni yığ', why: 'oh — sıfır; nömrəni rəqəm-rəqəm yığdın.',
@@ -91,8 +91,8 @@ export const exam: DesignLesson = {
     {
       type: 'write', id: 'u2x_c11', number: 11, title: 'Mesaj yaz', why: 'E-poçtunu yazdın.',
       prompt: 'Yeni iş yoldaşı yazır.\nÖz e-poçtunu yaz (istəsən, uydurma).', placeholder: 'Cavabını yaz',
-      chat: { partner: 'Yeni iş yoldaşı', from: 'G', lines: [{ from: 'G', text: "Hi! What's your email?" }] }, rule: own(EMAIL, "It's ganja5@mail.com."),
-      variants: [other('ad@mail.com', ex("It's ganja5@mail.com.", 'Yazanda “at” yox, @; “dot” yox, nöqtə yazılır.', 'at — @; dot — nöqtə.', "It's G-A-N-J-A five at mail dot com."))],
+      chat: { partner: 'Yeni iş yoldaşı', from: 'G', lines: [{ from: 'G', text: "Hi! What's your email?" }] }, rule: own(EMAIL, "It's paris5@mail.com."),
+      variants: [other('ad@mail.com', ex("It's paris5@mail.com.", 'Yazanda “at” yox, @; “dot” yox, nöqtə yazılır.', 'at — @; dot — nöqtə.', "It's P-A-R-I-S five at mail dot com."))],
     },
     {
       type: 'choice', id: 'u2x_c12', number: 12, title: 'Dinlə və seç', why: '“fourteen” — 14, vurğu sonda.',

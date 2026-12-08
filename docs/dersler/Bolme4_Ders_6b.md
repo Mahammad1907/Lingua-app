@@ -66,13 +66,12 @@ Biz “O neçə yaşındadır?” deyirik. İngiliscə sualda is he, she sözün
 **3 · Cavab**
 - She's + yaş
 - **How old is she? — She's fourteen.** — O neçə yaşındadır? — 14 yaşındadır.
-- **How old is he? — He's thirty.** — O neçə yaşındadır? — 30 yaşındadır.
 
 Diqqət et: “yaşı var” sözbəsöz tərcümə olunmur. Rəqəmdən sonra tək years demirik.
 
 ## Kart 6 — Seç: Düz sualı seç
 
-**Tapşırıq:** Video zəngdə dostun nənəsinin şəklini göstərir. Nənəsinin yaşını soruşmaq istəyirsən. Hansı sual düzdür?  
+**Tapşırıq:** Video zəngdə Tessa nənəsinin şəklini göstərir. Nənəsinin yaşını soruşmaq istəyirsən. Hansı sual düzdür?  
 **Seçimlər:** How old she is? / How old is he? / How old is she? — **düzgün:** How old is she?  
 **İpucu:** Şəkildə kim var — və is sualda harada durur?  
 **Düzgün olanda:** Qadın haqqında: How old is she?  
@@ -90,14 +89,14 @@ Diqqət et: “yaşı var” sözbəsöz tərcümə olunmur. Rəqəmdən sonra t
 
 ## Kart 7 — Səslə cavab: Yaşını de
 
-**Tapşırıq:** Dostun sənin ailə şəklinə baxır və bacını soruşur. De: o, 16 yaşındadır.  
+**Tapşırıq:** Tessa sənin ailə şəklinə baxır və bacını soruşur. De: o, 16 yaşındadır.  
 **Səs:** Is this your sister? How old is she?  
 **Qəbul:** dəqiq: She's sixteen. · öz məlumatı: /^(?:yes\s*[.,!]?\s*(?:(?:it|she)\s+is\s*[.,!]?\s*)?)?she(?:'?s|\s+is)\s+(?:sixteen|16)(?:\s+years\s+old)?\s*[.!]?$/  
 **İpucu:** Bacın haqqında de — “yaşındadır” üçün ayrıca söz lazım deyil.  
 **Düzgün olanda:** She's + yaş: She's sixteen.  
-- *İzah (başqa səhvdə):* Yaş “var” ilə deyilmir. — Uyğun: He's thirty. Səbəb: “30 yaşı var” sözbəsöz tərcümə olunmur. Yaşı He's, She's ilə deyirik. Qayda: He's thirty. — kişi; She's thirty. — qadın. Nümunə: How old is she? — She's twenty.  
-- *İzah (başqa səhvdə):* Yaşı demək kifayətdir. — Uyğun: He's thirty. Səbəb: Ya yalnız yaşı de, ya da years old birlikdə. Qayda: He's thirty. — düzdür; He's thirty years. — olmur. Nümunə: How old is she? — She's twenty-five.  
-- *İzah (başqa səhvdə):* he, she-dən sonra is lazımdır. — Uyğun: She's twenty. Səbəb: Azərbaycancada “-dır” şəkilçidir. İngiliscə is ayrıca gəlir: She's. Qayda: She's twenty. — düzdür; She twenty. — olmur. Nümunə: How old is he? — He's thirty.  
+- *İzah (başqa səhvdə):* Yaş “var” ilə deyilmir. — Uyğun: She's sixteen. Səbəb: “30 yaşı var” sözbəsöz tərcümə olunmur. Yaşı He's, She's ilə deyirik. Qayda: He's thirty. — kişi; She's thirty. — qadın. Nümunə: How old is she? — She's twenty.  
+- *İzah (başqa səhvdə):* Yaşı demək kifayətdir. — Uyğun: She's sixteen. Səbəb: Ya yalnız yaşı de, ya da years old birlikdə. Qayda: She's thirty. — düzdür; She's thirty years. — olmur. Nümunə: How old is she? — She's twenty-five.  
+- *İzah (başqa səhvdə):* he, she-dən sonra is lazımdır. — Uyğun: She's sixteen. Səbəb: Azərbaycancada “-dır” şəkilçidir. İngiliscə is ayrıca gəlir: She's. Qayda: She's twenty. — düzdür; She twenty. — olmur. Nümunə: How old is he? — He's thirty.  
 - *İzah (başqa səhvdə):* Qadın haqqında She's deyilir. — Uyğun: She's sixteen. Səbəb: Şəkildə qadındır — she. Qayda: He's thirty. — kişi; She's thirty. — qadın. Nümunə: How old is she? — She's twenty.  
 - *İzah (başqa səhvdə):* sixty — 60; 16 sixteen-dir. — Uyğun: She's sixteen. Səbəb: Vurğu sondadır: six-TEEN — 16. Qayda: six-TEEN — 16; sixty — 60. Nümunə: She's sixteen.  
 - *İzah (başqa səhvdə):* He's / She's + yaş. — Uyğun: She's sixteen. Səbəb: Yaşı He's və ya She's ilə deyirsən, sonra rəqəm. Qayda: He's thirty. — kişi; She's thirty. — qadın. Nümunə: How old is he? — He's forty.  
@@ -109,15 +108,15 @@ Diqqət et: “yaşı var” sözbəsöz tərcümə olunmur. Rəqəmdən sonra t
 **Qəbul:** dəqiq: He's sixty-two. · öz məlumatı: /^(?:yes\s*[.,!]?\s*(?:(?:it|he)\s+is\s*[.,!]?\s*)?)?he(?:'?s|\s+is)\s+(?:sixty[- ]?two|62)(?:\s+years\s+old)?\s*[.!]?$/  
 **İpucu:** Baban haqqında de — “yaşındadır” üçün ayrıca söz lazım deyil.  
 **Düzgün olanda:** He's + yaş: He's sixty-two.  
-- *İzah (başqa səhvdə):* Yaş “var” ilə deyilmir. — Uyğun: He's thirty. Səbəb: “30 yaşı var” sözbəsöz tərcümə olunmur. Yaşı He's, She's ilə deyirik. Qayda: He's thirty. — kişi; She's thirty. — qadın. Nümunə: How old is she? — She's twenty.  
-- *İzah (başqa səhvdə):* Yaşı demək kifayətdir. — Uyğun: He's thirty. Səbəb: Ya yalnız yaşı de, ya da years old birlikdə. Qayda: He's thirty. — düzdür; He's thirty years. — olmur. Nümunə: How old is she? — She's twenty-five.  
-- *İzah (başqa səhvdə):* he, she-dən sonra is lazımdır. — Uyğun: She's twenty. Səbəb: Azərbaycancada “-dır” şəkilçidir. İngiliscə is ayrıca gəlir: She's. Qayda: She's twenty. — düzdür; She twenty. — olmur. Nümunə: How old is he? — He's thirty.  
+- *İzah (başqa səhvdə):* Yaş “var” ilə deyilmir. — Uyğun: He's sixty-two. Səbəb: “30 yaşı var” sözbəsöz tərcümə olunmur. Yaşı He's, She's ilə deyirik. Qayda: He's thirty. — kişi; She's thirty. — qadın. Nümunə: How old is she? — She's twenty.  
+- *İzah (başqa səhvdə):* Yaşı demək kifayətdir. — Uyğun: He's sixty-two. Səbəb: Ya yalnız yaşı de, ya da years old birlikdə. Qayda: He's thirty. — düzdür; He's thirty years. — olmur. Nümunə: How old is she? — She's twenty-five.  
+- *İzah (başqa səhvdə):* he, she-dən sonra is lazımdır. — Uyğun: He's sixty-two. Səbəb: Azərbaycancada “-dır” şəkilçidir. İngiliscə is ayrıca gəlir: He's. Qayda: He's twenty. — düzdür; He twenty. — olmur. Nümunə: How old is he? — He's thirty.  
 - *İzah (başqa səhvdə):* Kişi haqqında He's deyilir. — Uyğun: He's sixty-two. Səbəb: Şəkildə kişidir — he. Qayda: He's thirty. — kişi; She's thirty. — qadın. Nümunə: How old is she? — She's twenty.  
 - *İzah (başqa səhvdə):* He's / She's + yaş. — Uyğun: He's sixty-two. Səbəb: Yaşı He's və ya She's ilə deyirsən, sonra rəqəm. Qayda: He's thirty. — kişi; She's thirty. — qadın. Nümunə: How old is he? — He's forty.  
 
 ## Kart 8 — undefined: Profil kartı
 
-**Tapşırıq:** Dostun ad günü şəklində bir kişini göstərir. Dinlə və kartı doldur.  
+**Tapşırıq:** Tessa ad günü şəklində bir kişini göstərir. Dinlə və kartı doldur.  
 **Səs:** This is my father. He's fifty-five.  
 **İpucu:** İki cümləni ayrıca tut: birincisi kim olduğunu, ikincisi yaşını deyir.  
 **Düzgün olanda:** This is my father. — ata; He's fifty-five. — 55 yaşındadır.  
@@ -139,14 +138,14 @@ Diqqət et: “yaşı var” sözbəsöz tərcümə olunmur. Rəqəmdən sonra t
 
 ## Kart 9 — Mesaj yaz (sözlərdən): Sualı qur
 
-**Tapşırıq:** Şəkildə dostunun nənəsidir. Yaşını soruş. Sözlərdən sual qur.  
+**Tapşırıq:** Şəkildə Tessanın nənəsidir. Yaşını soruş. Sözlərdən sual qur.  
 **Sözlər:** old · grandmother · is · How · your · are · you · ?  
 **Qəbul:** dəqiq: How old is your grandmother?  
 **İpucu:** Bu dərsin yaş sualını xatırla, sonda kimin nənəsi olduğunu qoy.  
 **Düzgün olanda:** How old + is + kim?  
-- *İzah (başqa səhvdə):* Sualda is qabağa keçir. — Uyğun: How old is she? Səbəb: Sualda is he, she sözündən əvvəl gəlir. Qayda: How old is she? — sual; She's twenty. — cavab. Nümunə: How old is your brother?  
-- *İzah (başqa səhvdə):* Bir nəfər haqqında is gəlir. — Uyğun: How old is she? Səbəb: are you ilə gəlir; he, she və bir nəfər ilə is. Qayda: How old are you? — sən; How old is she? — o. Nümunə: How old is your father?  
-- *İzah (başqa səhvdə):* Sualda years lazım deyil. — Uyğun: How old is he? Səbəb: Yaş sualı How old ilə qurulur, başqa söz lazım deyil. Qayda: How old is he? — düzdür; How old are you? — sən. Nümunə: How old is your son?  
+- *İzah (başqa səhvdə):* Sualda is qabağa keçir. — Uyğun: How old is your grandmother? Səbəb: Sualda is he, she sözündən əvvəl gəlir. Qayda: How old is she? — sual; She's twenty. — cavab. Nümunə: How old is your brother?  
+- *İzah (başqa səhvdə):* Bir nəfər haqqında is gəlir. — Uyğun: How old is your grandmother? Səbəb: are you ilə gəlir; he, she və bir nəfər ilə is. Qayda: How old are you? — sən; How old is she? — o. Nümunə: How old is your father?  
+- *İzah (başqa səhvdə):* Sualda years lazım deyil. — Uyğun: How old is your grandmother? Səbəb: Yaş sualı How old ilə qurulur, başqa söz lazım deyil. Qayda: How old is he? — düzdür; How old are you? — sən. Nümunə: How old is your son?  
 - *İzah (başqa səhvdə):* How old is your grandmother? — Uyğun: How old is your grandmother? Səbəb: Əvvəl How old, sonra is, sonra your grandmother. Qayda: How old is your grandmother? — o; How old are you? — sən. Nümunə: How old is your father?  
 
 **Təkrar (yeni vəziyyət):**
@@ -156,9 +155,9 @@ Diqqət et: “yaşı var” sözbəsöz tərcümə olunmur. Rəqəmdən sonra t
 **Qəbul:** dəqiq: How old is your son?  
 **İpucu:** Bu dərsin yaş sualı ilə qur, sonda kimin oğlu olduğunu qoy.  
 **Düzgün olanda:** How old + is + kim?  
-- *İzah (başqa səhvdə):* Sualda is qabağa keçir. — Uyğun: How old is she? Səbəb: Sualda is he, she sözündən əvvəl gəlir. Qayda: How old is she? — sual; She's twenty. — cavab. Nümunə: How old is your brother?  
-- *İzah (başqa səhvdə):* Bir nəfər haqqında is gəlir. — Uyğun: How old is she? Səbəb: are you ilə gəlir; he, she və bir nəfər ilə is. Qayda: How old are you? — sən; How old is she? — o. Nümunə: How old is your father?  
-- *İzah (başqa səhvdə):* Sualda years lazım deyil. — Uyğun: How old is he? Səbəb: Yaş sualı How old ilə qurulur, başqa söz lazım deyil. Qayda: How old is he? — düzdür; How old are you? — sən. Nümunə: How old is your son?  
+- *İzah (başqa səhvdə):* Sualda is qabağa keçir. — Uyğun: How old is your son? Səbəb: Sualda is he, she sözündən əvvəl gəlir. Qayda: How old is she? — sual; She's twenty. — cavab. Nümunə: How old is your brother?  
+- *İzah (başqa səhvdə):* Bir nəfər haqqında is gəlir. — Uyğun: How old is your son? Səbəb: are you ilə gəlir; he, she və bir nəfər ilə is. Qayda: How old are you? — sən; How old is she? — o. Nümunə: How old is your father?  
+- *İzah (başqa səhvdə):* Sualda years lazım deyil. — Uyğun: How old is your son? Səbəb: Yaş sualı How old ilə qurulur, başqa söz lazım deyil. Qayda: How old is he? — düzdür; How old are you? — sən. Nümunə: How old is your son?  
 - *İzah (başqa səhvdə):* How old is your son? — Uyğun: How old is your son? Səbəb: Əvvəl How old, sonra is, sonra your son. Qayda: How old is your son? — o; How old are you? — sən. Nümunə: How old is your daughter?  
 
 ## Kart 10 — Formanı doldur: Vərəqi doldur
@@ -185,14 +184,14 @@ Diqqət et: “yaşı var” sözbəsöz tərcümə olunmur. Rəqəmdən sonra t
 
 ## Kart 11 — Dialoqu tamamla: Mesaj yaz
 
-**Tapşırıq:** Dostun bacın haqqında yazır. Yaz: o, bacımdır; yaşını da de (uydura bilərsən).  
-**Yazışma (Dostun):** “Who's she? How old is she?”  
+**Tapşırıq:** Tessa bacın haqqında yazır. Yaz: o, bacımdır; yaşını da de (uydura bilərsən).  
+**Yazışma (Tessa):** “Who's she? How old is she?”  
 **Qəbul:** məna:  — nümunə: She's my sister. She's twenty. · öz məlumatı: /^(?:(?:she(?:'?s|\s+is)|this\s+is)\s+)?my\s+sister\s*[.,!]?\s*(?:her\s+name\s+is\s+\p{L}+\s*[.,!]?\s*)?she(?:'?s|\s+is)\s+(?:\d{1,3}|(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ]?(?:one|two|three|four|five|six|seven|eight|nine))?|(?:ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)|(?:one|two|three|four|five|six|seven|eight|nine))(?:\s+years\s+old)?\s*[.!]?$/  
 **İpucu:** İki cümlə yaz: əvvəl bacının kim olduğunu, sonra yaşını.  
 **Düzgün olanda:** Kim olduğunu və yaşını dedin.  
-- *İzah (başqa səhvdə):* Yaş “var” ilə deyilmir. — Uyğun: He's thirty. Səbəb: “30 yaşı var” sözbəsöz tərcümə olunmur. Yaşı He's, She's ilə deyirik. Qayda: He's thirty. — kişi; She's thirty. — qadın. Nümunə: How old is she? — She's twenty.  
-- *İzah (başqa səhvdə):* Yaşı demək kifayətdir. — Uyğun: He's thirty. Səbəb: Ya yalnız yaşı de, ya da years old birlikdə. Qayda: He's thirty. — düzdür; He's thirty years. — olmur. Nümunə: How old is she? — She's twenty-five.  
-- *İzah (başqa səhvdə):* he, she-dən sonra is lazımdır. — Uyğun: She's twenty. Səbəb: Azərbaycancada “-dır” şəkilçidir. İngiliscə is ayrıca gəlir: She's. Qayda: She's twenty. — düzdür; She twenty. — olmur. Nümunə: How old is he? — He's thirty.  
+- *İzah (başqa səhvdə):* Yaş “var” ilə deyilmir. — Uyğun: She's my sister. She's twenty. Səbəb: “30 yaşı var” sözbəsöz tərcümə olunmur. Yaşı He's, She's ilə deyirik. Qayda: He's thirty. — kişi; She's thirty. — qadın. Nümunə: How old is she? — She's twenty.  
+- *İzah (başqa səhvdə):* Yaşı demək kifayətdir. — Uyğun: She's my sister. She's twenty. Səbəb: Ya yalnız yaşı de, ya da years old birlikdə. Qayda: She's thirty. — düzdür; She's thirty years. — olmur. Nümunə: How old is she? — She's twenty-five.  
+- *İzah (başqa səhvdə):* he, she-dən sonra is lazımdır. — Uyğun: She's my sister. She's twenty. Səbəb: Azərbaycancada “-dır” şəkilçidir. İngiliscə is ayrıca gəlir: She's. Qayda: She's twenty. — düzdür; She twenty. — olmur. Nümunə: How old is he? — He's thirty.  
 - *İzah (başqa səhvdə):* Qadın haqqında She's deyilir. — Uyğun: She's my sister. She's twenty. Səbəb: Şəkildə qadındır — she. Qayda: He's thirty. — kişi; She's thirty. — qadın. Nümunə: How old is she? — She's twenty.  
 - *İzah (başqa səhvdə):* She's my sister. She's [yaş]. — Uyğun: She's my sister. She's twenty. Səbəb: Əvvəl kim olduğunu, sonra yaşını de. Qayda: She's my sister. — kim; She's twenty. — yaş. Nümunə: He's my brother. He's thirty.  
 
@@ -203,9 +202,9 @@ Diqqət et: “yaşı var” sözbəsöz tərcümə olunmur. Rəqəmdən sonra t
 **Qəbul:** məna:  — nümunə: He's my brother. He's thirty. · öz məlumatı: /^(?:(?:he(?:'?s|\s+is)|this\s+is)\s+)?my\s+brother\s*[.,!]?\s*(?:his\s+name\s+is\s+\p{L}+\s*[.,!]?\s*)?he(?:'?s|\s+is)\s+(?:\d{1,3}|(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ]?(?:one|two|three|four|five|six|seven|eight|nine))?|(?:ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)|(?:one|two|three|four|five|six|seven|eight|nine))(?:\s+years\s+old)?\s*[.!]?$/  
 **İpucu:** İki cümlə yaz: əvvəl qardaşının kim olduğunu, sonra yaşını.  
 **Düzgün olanda:** Kim olduğunu və yaşını dedin.  
-- *İzah (başqa səhvdə):* Yaş “var” ilə deyilmir. — Uyğun: He's thirty. Səbəb: “30 yaşı var” sözbəsöz tərcümə olunmur. Yaşı He's, She's ilə deyirik. Qayda: He's thirty. — kişi; She's thirty. — qadın. Nümunə: How old is she? — She's twenty.  
-- *İzah (başqa səhvdə):* Yaşı demək kifayətdir. — Uyğun: He's thirty. Səbəb: Ya yalnız yaşı de, ya da years old birlikdə. Qayda: He's thirty. — düzdür; He's thirty years. — olmur. Nümunə: How old is she? — She's twenty-five.  
-- *İzah (başqa səhvdə):* he, she-dən sonra is lazımdır. — Uyğun: She's twenty. Səbəb: Azərbaycancada “-dır” şəkilçidir. İngiliscə is ayrıca gəlir: She's. Qayda: She's twenty. — düzdür; She twenty. — olmur. Nümunə: How old is he? — He's thirty.  
+- *İzah (başqa səhvdə):* Yaş “var” ilə deyilmir. — Uyğun: He's my brother. He's thirty. Səbəb: “30 yaşı var” sözbəsöz tərcümə olunmur. Yaşı He's, She's ilə deyirik. Qayda: He's thirty. — kişi; She's thirty. — qadın. Nümunə: How old is she? — She's twenty.  
+- *İzah (başqa səhvdə):* Yaşı demək kifayətdir. — Uyğun: He's my brother. He's thirty. Səbəb: Ya yalnız yaşı de, ya da years old birlikdə. Qayda: He's thirty. — düzdür; He's thirty years. — olmur. Nümunə: How old is she? — She's twenty-five.  
+- *İzah (başqa səhvdə):* he, she-dən sonra is lazımdır. — Uyğun: He's my brother. He's thirty. Səbəb: Azərbaycancada “-dır” şəkilçidir. İngiliscə is ayrıca gəlir: He's. Qayda: He's twenty. — düzdür; He twenty. — olmur. Nümunə: How old is he? — He's thirty.  
 - *İzah (başqa səhvdə):* Kişi haqqında He's deyilir. — Uyğun: He's my brother. He's thirty. Səbəb: Şəkildə kişidir — he. Qayda: He's thirty. — kişi; She's thirty. — qadın. Nümunə: How old is she? — She's twenty.  
 - *İzah (başqa səhvdə):* He's my brother. He's [yaş]. — Uyğun: He's my brother. He's thirty. Səbəb: Əvvəl kim olduğunu, sonra yaşını de. Qayda: He's my brother. — kim; He's thirty. — yaş. Nümunə: She's my sister. She's twenty.  
 

@@ -164,9 +164,9 @@ export const exam: DesignLesson = {
     {
       type: 'match', id: 'u4x_c14', number: 15, title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.',
       prompt: '{F} ailə albomundakı yazıları oxuyur.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: 'My parents are in Ganja.', az: 'Valideynlərim Gəncədədir.', from: 'other' }, { en: 'This is my son.', az: 'Bu mənim oğlumdur.', from: 'G' }, { en: "I don't have a brother.", az: 'Mənim qardaşım yoxdur.', from: 'B' }],
+      rows: [{ en: 'My parents are in London.', az: 'Valideynlərim Londondadır.', from: 'other' }, { en: 'This is my son.', az: 'Bu mənim oğlumdur.', from: 'G' }, { en: "I don't have a brother.", az: 'Mənim qardaşım yoxdur.', from: 'B' }],
       extra: ['Bu mənim qızımdır.'],
-      variants: [other('Bir cümlənin mənası yerində deyil.', ex("My parents are in Ganja. — Valideynlərim Gəncədədir.; This is my son. — Bu mənim oğlumdur.; I don't have a brother. — Mənim qardaşım yoxdur.", 'parents — valideynlər, son — oğul, I don’t have — yoxdur.', "This is my son. — oğul; This is my daughter. — qız.", 'I have a sister.'))],
+      variants: [other('Bir cümlənin mənası yerində deyil.', ex("My parents are in London. — Valideynlərim Londondadır.; This is my son. — Bu mənim oğlumdur.; I don't have a brother. — Mənim qardaşım yoxdur.", 'parents — valideynlər, son — oğul, I don’t have — yoxdur.', "This is my son. — oğul; This is my daughter. — qız.", 'I have a sister.'))],
     },
     {
       type: 'match', mode: 'order', id: 'u4x_c15', number: 16, title: 'Söhbəti sırala', why: 'Qarşılama, sual, təqdim və cavab düz sıradadır.',

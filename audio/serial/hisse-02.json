@@ -1,6 +1,11 @@
 {
  "duration": 113.07,
  "scene": "Ertəsi axşam. Yenə yağış. Bili kassada pulu sayır.",
+ "balance": {
+  "speech_dbfs": -21.3,
+  "bed_gap_db": 26.2,
+  "bed_gap_under_speech_db": 29.2
+ },
  "events": [
   {
    "type": "sfx",

@@ -117,23 +117,23 @@ Qeyd: “I'm fine” ilə yaxındır.
 
 ## Kart 10 — Səslə cavab: Səslə cavab ver
 
-**Tapşırıq:** Dostun soruşur. Cavab ver və sualı geri qaytar.  
+**Tapşırıq:** İlora soruşur. Cavab ver və sualı geri qaytar.  
 **Səs:** How are you?  
 **Qəbul:** məna: feeling + askFeeling — nümunə: I'm fine, thanks. And you? / I'm OK. And you?  
 **Nümunə göstərilir:** I'm fine, thanks. And you?  
 **İpucu:** İki hissə: öz halını de, sonra eyni sualı ona qaytar.  
 **Düzgün olanda:** Halını dedin və sualı qaytardın.  
-- *İzah (başqa səhvdə):* Halını de və “And you?” soruş. — Uyğun: I'm fine, thanks. And you? Səbəb: Dostun halını soruşdu — halını deyib eyni sualı ona qaytarırsan. Qayda: Halın + And you? Nümunə: I'm OK. And you?  
+- *İzah (başqa səhvdə):* Halını de və “And you?” soruş. — Uyğun: I'm fine, thanks. And you? Səbəb: İlora halını soruşdu — halını deyib eyni sualı ona qaytarırsan. Qayda: Halın + And you? Nümunə: I'm OK. And you?  
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Axşam dostun yenə soruşur. Cavab ver və sualı geri qaytar.  
+**Tapşırıq:** Axşam İlora yenə soruşur. Cavab ver və sualı geri qaytar.  
 **Səs:** How are you?  
 **Qəbul:** məna: feeling + askFeeling — nümunə: I'm fine, thanks. And you? / I'm OK. And you?  
 **Nümunə göstərilir:** I'm OK. And you?  
 **İpucu:** İki hissə: öz halını de, sonra eyni sualı ona qaytar.  
 **Düzgün olanda:** Halını dedin və sualı qaytardın.  
-- *İzah (başqa səhvdə):* Halını de və “And you?” soruş. — Uyğun: I'm OK. And you? Səbəb: Dostun halını soruşdu — halını deyib eyni sualı ona qaytarırsan. Qayda: Halın + And you? Nümunə: I'm fine, thanks. And you?  
+- *İzah (başqa səhvdə):* Halını de və “And you?” soruş. — Uyğun: I'm OK. And you? Səbəb: İlora halını soruşdu — halını deyib eyni sualı ona qaytarırsan. Qayda: Halın + And you? Nümunə: I'm fine, thanks. And you?  
 
 ## Kart 11 — Sözü tamamla: Söhbəti tamamla
 
@@ -173,7 +173,7 @@ Qeyd: “I'm fine” ilə yaxındır.
 
 ## Kart 13 — Səslə cavab: Söhbəti sən başlat
 
-**Tapşırıq:** Dostunu görürsən. Salam ver və onun halını soruş.  
+**Tapşırıq:** İloranı görürsən. Salam ver və onun halını soruş.  
 **Qəbul:** məna: greet + askFeeling — nümunə: Hi! How are you? / Hello! How are you?  
 **İpucu:** Əvvəl salam ver, sonra onun halını soruş.  
 **Düzgün olanda:** Salam verib onun halını soruşdun.  
@@ -182,7 +182,7 @@ Qeyd: “I'm fine” ilə yaxındır.
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Səhər dostunu görürsən. Salam ver və onun halını soruş.  
+**Tapşırıq:** Səhər İloranı görürsən. Salam ver və onun halını soruş.  
 **Qəbul:** məna: greet + askFeeling — nümunə: Hello! How are you? / Hi! How are you?  
 **İpucu:** Əvvəl salam ver, sonra onun halını soruş.  
 **Düzgün olanda:** Salam verib onun halını soruşdun.  

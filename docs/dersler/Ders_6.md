@@ -104,21 +104,21 @@ Qeyd: Üzrü qəbul edəndə deyilir.
 
 ## Kart 9 — Səslə cavab: Üzrü qəbul et
 
-**Tapşırıq:** Dostun deyir: “Sorry!” Üzrünü qəbul et.  
+**Tapşırıq:** İlora deyir: “Sorry!” Üzrünü qəbul et.  
 **Səs:** Sorry!  
 **Qəbul:** məna: noProblem — nümunə: No problem.  
 **Nümunə göstərilir:** No problem.  
-**İpucu:** Dostun üzr istədi — üzrü necə qəbul edirsən?  
+**İpucu:** İlora üzr istədi — üzrü necə qəbul edirsən?  
 **Düzgün olanda:** Üzrü qəbul etdin.  
-- *İzah (başqa səhvdə):* Üzrə cavab: No problem. — Uyğun: No problem. Səbəb: Dostun üzr istədi, sən isə “Eybi yox” deyirsən. Qayda: Sorry → No problem. Nümunə: No problem.  
+- *İzah (başqa səhvdə):* Üzrə cavab: No problem. — Uyğun: No problem. Səbəb: İlora üzr istədi, sən isə “Eybi yox” deyirsən. Qayda: Sorry → No problem. Nümunə: No problem.  
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Dostun gecikdi və deyir: “I’m sorry!” Üzrünü qəbul et.  
+**Tapşırıq:** İlora gecikdi və deyir: “I’m sorry!” Üzrünü qəbul et.  
 **Səs:** I'm sorry!  
 **Qəbul:** məna: noProblem — nümunə: No problem.  
 **Nümunə göstərilir:** No problem.  
-**İpucu:** Dostun üzr istədi — üzrü necə qəbul edirsən?  
+**İpucu:** İlora üzr istədi — üzrü necə qəbul edirsən?  
 **Düzgün olanda:** Üzrü qəbul etdin.  
 - *İzah (başqa səhvdə):* Üzrə cavab: No problem. — Uyğun: No problem. Səbəb: Üzrə “Eybi yox” deyirsən. Qayda: Sorry → No problem. Nümunə: Sorry! — No problem.  
 
@@ -158,7 +158,7 @@ Qeyd: Üzrü qəbul edəndə deyilir.
 
 ## Kart 12 — Səslə cavab: Üzr istə
 
-**Tapşırıq:** Dostunun ayağına təsadüfən basdın. Üzr istə.  
+**Tapşırıq:** İloranın ayağına təsadüfən basdın. Üzr istə.  
 **Qəbul:** məna: sorry — nümunə: Sorry! / I'm sorry.  
 **İpucu:** Səhv sənindir — nə deyirsən?  
 **Düzgün olanda:** Səhvə görə üzr istədin.  
@@ -167,7 +167,7 @@ Qeyd: Üzrü qəbul edəndə deyilir.
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Dostunun kitabını səhvən yerə saldın. Üzr istə.  
+**Tapşırıq:** İloranın kitabını səhvən yerə saldın. Üzr istə.  
 **Qəbul:** məna: sorry — nümunə: Sorry! / I'm sorry.  
 **İpucu:** Səhv sənindir — nə deyirsən?  
 **Düzgün olanda:** Səhvə görə üzr istədin.  

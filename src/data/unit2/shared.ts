@@ -45,7 +45,7 @@ export const EMAIL = String.raw`^(?:(?:it'?s|my email is)\s+)?[\w.+-]+@[\w-]+(?:
 /** Own e-mail said aloud: “It's K-B at mail dot com.” (also with @ and . from speech recognition). “et” / “nöqtə” are not accepted. */
 export const EMAIL_SAID = String.raw`^(?:(?:it'?s|it is|my email is)\s+)?[\p{L}\d ._-]+?(?:\s*@\s*|\s+at\s+)[\p{L}\d_-]+(?:\s*\.\s*|\s+dot\s+)\p{L}{2,}[.!]?$`;
 
-/** A word said letter by letter (“H, K, G”, “It's G-A-N-J-A”); a double letter may be said as “double L”. */
+/** A word said letter by letter (“H, K, G”, “It's B-E-R-L-I-N”); a double letter may be said as “double L”. */
 export function spelled(word: string): string {
   const up = word.toUpperCase();
   const parts: string[] = [];

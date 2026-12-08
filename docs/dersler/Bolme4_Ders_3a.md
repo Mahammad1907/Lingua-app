@@ -4,7 +4,7 @@ Bölmə 4 · Ailə və insanlar. Bu sənəd `src/data/unit4/lesson3a.ts`-dən ya
 
 ## Giriş — Giriş
 
-Dostun ailə yeməyinin şəklini göstərir. Sən də ailəni təqdim edirsən: onun (kişinin) adı, onun (qadının) adı.
+Tessa ailə yeməyinin şəklini göstərir. Sən də ailəni təqdim edirsən: onun (kişinin) adı, onun (qadının) adı.
 
 - his və her fərqini eşidib seçə bilirəm.
 - Kişinin və qadının adını deyə bilirəm: His name is [ad]. / Her name is [ad].
@@ -22,22 +22,22 @@ Qeyd: his — kişinin: atanın, qardaşının, dostunun.
 
 ## Kart 3 — Seç: Dinlə və seç
 
-**Tapşırıq:** Ailə yeməyinin şəklində dostun masadakı bir kişini göstərir. Bu, kimin ailəsidir?  
+**Tapşırıq:** Ailə yeməyinin şəklində Tessa masadakı bir kişini göstərir. Bu, kimin ailəsidir?  
 **Səs:** This is his family.  
-**Seçimlər:** Sənin ailən / O kişinin ailəsi / Dostunun öz ailəsi — **düzgün:** O kişinin ailəsi  
+**Seçimlər:** Sənin ailən / O kişinin ailəsi / Tessanın öz ailəsi — **düzgün:** O kişinin ailəsi  
 **İpucu:** family sözündən əvvəlki sözə qulaq as.  
 **Düzgün olanda:** “his family” — o kişinin ailəsi.  
 - *İzah (“Sənin ailən” seçiləndə):* Sənin ailən olsaydı, your deyərdi. — Uyğun: O kişinin ailəsi. Səbəb: Səsdə your yox, his var: kişinin. Qayda: his family — onun (kişinin); your family — sənin. Nümunə: He's my brother. This is his friend.  
-- *İzah (“Dostunun öz ailəsi” seçiləndə):* Öz ailəsi olsaydı, my deyərdi. — Uyğun: O kişinin ailəsi. Səbəb: Səsdə my yox, his var: kişinin. Qayda: his family — onun (kişinin); my family — mənim. Nümunə: He's my brother. This is his friend.  
+- *İzah (“Tessanın öz ailəsi” seçiləndə):* Öz ailəsi olsaydı, my deyərdi. — Uyğun: O kişinin ailəsi. Səbəb: Səsdə my yox, his var: kişinin. Qayda: his family — onun (kişinin); my family — mənim. Nümunə: He's my brother. This is his friend.  
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Video zəngdə oğlan ekranda qardaşını və yanındakı gənci göstərir. Yanındakı gənc kimdir?  
+**Tapşırıq:** Video zəngdə Lamir ekranda qardaşını və yanındakı gənci göstərir. Yanındakı gənc kimdir?  
 **Səs:** He's my brother. This is his friend.  
-**Seçimlər:** Qardaşının dostu / Oğlanın öz dostu / Sənin dostun — **düzgün:** Qardaşının dostu  
+**Seçimlər:** Qardaşının dostu / Lamirin öz dostu / Sənin dostun — **düzgün:** Qardaşının dostu  
 **İpucu:** friend sözündən əvvəlki sözə qulaq as.  
 **Düzgün olanda:** “his friend” — qardaşının dostu.  
-- *İzah (“Oğlanın öz dostu” seçiləndə):* Öz dostu olsaydı, my friend deyərdi. — Uyğun: Qardaşının dostu. Səbəb: Əvvəl qardaşını göstərir, sonra his friend deyir: qardaşının. Qayda: his friend — onun (kişinin); my friend — mənim. Nümunə: This is his family.  
+- *İzah (“Lamirin öz dostu” seçiləndə):* Öz dostu olsaydı, my friend deyərdi. — Uyğun: Qardaşının dostu. Səbəb: Əvvəl qardaşını göstərir, sonra his friend deyir: qardaşının. Qayda: his friend — onun (kişinin); my friend — mənim. Nümunə: This is his family.  
 - *İzah (“Sənin dostun” seçiləndə):* Sənin dostun olsaydı, your friend deyərdi. — Uyğun: Qardaşının dostu. Səbəb: Səsdə your yox, his var. Qayda: his friend — onun; your friend — sənin. Nümunə: This is his family.  
 
 ## Kart 4 — Yeni söz
@@ -86,25 +86,24 @@ Qeyd: her — qadının: ananın, bacının, rəfiqənin.
 
 ## Kart 7 — Müəllim izahı
 
-Azərbaycancada bir söz var: “onun”. İngiliscə iki söz var: his və her.
+İngiliscə “onun” üçün iki söz var: his və her.
 
 **1 · Kimin haqqında danışırsan?**
 - his · kişinin
 - her · qadının
 
 **2 · He və she ilə necə bağlıdır?**
-Kişi haqqında he deyirsən, onun ailəsi üçün his. Qadın haqqında she deyirsən, onun ailəsi üçün her.
+Kişi üçün he və his, qadın üçün she və her.
 
 **3 · Necə qurulur?**
 - his / her + ailə sözü
 - **He's my brother. This is his friend.** — O, qardaşımdır. Bu, onun dostudur.
-- **She's my friend. This is her mother.** — O, rəfiqəmdir. Bu, onun anasıdır.
 
-Diqqət et: He’s “odur” deməkdir, his isə “onun”. Səsləri yaxındır, amma mənası başqadır.
+Diqqət et: He’s — “odur”, his — “onun”. Səsləri yaxındır.
 
 ## Kart 8 — Sözü tamamla: Sözü tamamla
 
-**Tapşırıq:** Dostun bacısını göstərir, sonra onun ailəsini. Hansı söz çatmır?  
+**Tapşırıq:** Tessa bacısını göstərir, sonra onun ailəsini. Hansı söz çatmır?  
 **Cümlə:** This is ___ family.  
 **Seçimlər:** his / her / she's — **düzgün:** her  
 **İpucu:** Ailə kimindir: kişinin, yoxsa qadının?  
@@ -114,7 +113,7 @@ Diqqət et: He’s “odur” deməkdir, his isə “onun”. Səsləri yaxınd�
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Video zəngdə oğlan qardaşını göstərir: “He's my brother.” Sonra qardaşının dostunu göstərir. Hansı söz çatmır?  
+**Tapşırıq:** Video zəngdə Lamir qardaşını göstərir: “He's my brother.” Sonra qardaşının dostunu göstərir. Hansı söz çatmır?  
 **Cümlə:** This is ___ friend.  
 **Seçimlər:** he's / her / his — **düzgün:** his  
 **İpucu:** Dost kimindir: kişinin, yoxsa qadının?  

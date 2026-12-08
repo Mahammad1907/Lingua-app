@@ -74,6 +74,15 @@
 | Sonda maskotun “yavaş təkrar”ı | Yoxdur; təkrar hekayənin içində |
 | Qarmaq ekran yazısı ilə | Qarmaq səslə: ev sahibi açarları gətirir — kafe bağlanır? (7 Dek; əvvəl: Lamir qapıda) |
 
+## Səs mənzərəsi
+
+| Qat | Necə | Fərqi |
+|---|---|---|
+| Fon | pəncərəyə dəyən yağış (bütün hissə boyu), divar saatı (bütün hissə boyu) | Serialın ilk, sakit şəkli: boş kafe |
+| Güclənir | qapı açılanda yağış bir anlıq artır | — |
+| Effektlər | qapı zəngi (imza), qapı, fincan, açar, espresso maşınının uğultusu | — |
+| Miks | `scripts/serial_mix.py`: danışıqda fon −6 dB, effektlər −3 dB; 3.5 s fade-in | — |
+
 ## Yoxlama
 
 - [x] Studiya, aparıcı, azərbaycanca səs yoxdur.
@@ -82,5 +91,5 @@
 - [x] İngiliscə sətirlərdə Bölmə 1-də öyrədilməyən söz yoxdur (+ “Oh” nidası) — əl ilə yoxlanıb.
 - [x] Avtomatik söz yoxlaması: `node scripts/check-serial.cjs` (7 Dek, `check-all`-da).
 - [x] Qarmaq səslə: ev sahibinin açarları və “Sorry.” → 2-ci hissə (pul sayılır).
-- [x] Səsləndirmə (7 Dek): Chirp + emosiya kitabxanası + Wikimedia CC0 fon səsləri → `audio/serial/hisse-01.mp3` (81 san), skript `scripts/serial-hisse-01.py`. Bilinin “(gülür) You too!” gülüşü çıxarıldı — öskürək kimi səslənirdi (Gemini rəyi); ev sahibinin sətri üç hissədə (fasilələrlə), Bilinin “Oh…” emosiya kitabxanasındandır.
+- [x] Səsləndirmə (7 Dek): Chirp + emosiya kitabxanası + Wikimedia CC0 fon səsləri → `audio/serial/hisse-01.mp3` (82 san; 8 Dek yeni miks), skript `scripts/serial-hisse-01.py`. Bilinin “(gülür) You too!” gülüşü çıxarıldı — öskürək kimi səslənirdi (Gemini rəyi); ev sahibinin sətri üç hissədə (fasilələrlə), Bilinin “Oh…” emosiya kitabxanasındandır.
 - [ ] İstifadəçinin dinləməsi.

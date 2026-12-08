@@ -4,9 +4,9 @@ Bölmə 3 · Haradansan. Bu sənəd `src/data/unit3/lesson2a.ts`-dən yaradılı
 
 ## Giriş — Giriş
 
-Hava limanında, qatarda və hosteldə qonşu ölkələrin adlarını eşidirsən: Türkiyə, Gürcüstan.
+Hava limanında, qatarda və hosteldə qonşu ölkələrin adlarını eşidirsən: Türkiyə, Gürcüstan, Rusiya.
 
-- Türkiyə və Gürcüstanın ingiliscə adını eşidib tanıyıram.
+- Türkiyə, Gürcüstan və Rusiyanın ingiliscə adını eşidib tanıyıram.
 - “Hansı ölkədənsən?” sualını başa düşürəm.
 
 ## Kart 2 — Yeni söz
@@ -147,14 +147,44 @@ Qeyd: “corcə” oxunur; ABŞ-da da Georgia adlı ştat var.
 **Düzgün olanda:** Hər cümləyə uyğun cavabı tapdın.  
 - *İzah (başqa səhvdə):* Bir cavab yerində deyil. — Uyğun: Hi! I'm from Turkey. → Me too!; Nice to meet you. → You too.; What country are you from? → I'm from Georgia. Səbəb: Eyni yerə “Me too!”, tanışlığa “You too.”, ölkə sualına ölkə ilə cavab verilir. Qayda: Me too! — mən də; You too. — sənə də. Nümunə: What country are you from? — I'm from Georgia.  
 
+## Kart 11 — Yeni söz
+
+**Russia** — Rusiya
+
+Oxunuşu: raşə · IPA: /ˈrʌʃə/
+
+Nümunə: **I'm from Russia.** — Rusiyadanam.
+
+Qeyd: “Rusiya” yox, “raşə” oxunur.
+
+## Kart 12 — Seç: Dinlə və seç
+
+**Tapşırıq:** Hostelin resepsiyasında yeni gələn qonaq danışır. O hansı ölkədəndir?  
+**Səs:** Hello! I'm from Russia.  
+**Seçimlər:** Rusiya / Türkiyə / Gürcüstan — **düzgün:** Rusiya  
+**İpucu:** Cümlənin sonundakı ölkə adına qulaq as.  
+**Düzgün olanda:** Russia — Rusiya.  
+- *İzah (“Türkiyə” seçiləndə):* Səsdə “Turkey” yoxdur. — Uyğun: Rusiya. Səbəb: Səsdə “Russia” — “raşə” var. Qayda: I'm from Russia. — Rusiyadan; I'm from Turkey. — Türkiyədən. Nümunə: Hello! I'm from Russia.  
+- *İzah (“Gürcüstan” seçiləndə):* Səsdə “Georgia” yoxdur. — Uyğun: Rusiya. Səbəb: Səsdə “raşə” var, “corcə” yox. Qayda: I'm from Russia. — Rusiyadan; I'm from Georgia. — Gürcüstandan. Nümunə: Hello! I'm from Russia.  
+
+**Təkrar (yeni vəziyyət):**
+
+**Tapşırıq:** Kafedə yeni tanış haradan olduğunu deyir. O hansı ölkədəndir?  
+**Səs:** Hi! I'm from Georgia.  
+**Seçimlər:** Türkiyə / Gürcüstan / Rusiya — **düzgün:** Gürcüstan  
+**İpucu:** Cümlənin sonundakı ölkə adına qulaq as.  
+**Düzgün olanda:** Georgia — Gürcüstan.  
+- *İzah (“Türkiyə” seçiləndə):* Səsdə “Turkey” yoxdur. — Uyğun: Gürcüstan. Səbəb: Səsdə “Georgia” — “corcə” var. Qayda: I'm from Georgia. — Gürcüstandan; I'm from Turkey. — Türkiyədən. Nümunə: Hi! I'm from Georgia.  
+- *İzah (“Rusiya” seçiləndə):* Səsdə “Russia” yoxdur. — Uyğun: Gürcüstan. Səbəb: Səsdə “corcə” var, “raşə” yox. Qayda: I'm from Georgia. — Gürcüstandan; I'm from Russia. — Rusiyadan. Nümunə: Hi! I'm from Georgia.  
+
 ## Nəticə
 
-Dərs 2 · 1-ci hissə tamamlandı — Artıq “country” sözünü, Türkiyə və Gürcüstanın ingiliscə adını tanıyırsan.
+Dərs 2 · 1-ci hissə tamamlandı — Artıq “country” sözünü, Türkiyə, Gürcüstan və Rusiyanın ingiliscə adını tanıyırsan.
 
 - Tanıma: Ölkə sualını və ölkə adlarını tanımaq
 - Danışıq: Ölkənin adını düzgün demək
 
-Növbəti hissə — Rusiya və İran.
+Növbəti hissə — İran, Böyük Britaniya və İngiltərə.
 
 ## Lüğətim
 
@@ -163,3 +193,4 @@ Növbəti hissə — Rusiya və İran.
 | country | ölkə | What country are you from? — I'm from Azerbaijan. — Hansı ölkədənsən? — Azərbaycandanam. |
 | Turkey | Türkiyə | I'm from Turkey. — Türkiyədənəm. |
 | Georgia | Gürcüstan | I'm from Georgia. — Gürcüstandanam. |
+| Russia | Rusiya | I'm from Russia. — Rusiyadanam. |

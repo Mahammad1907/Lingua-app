@@ -69,25 +69,27 @@ Quruluşu: It's + nömrə
 
 Nümunə: **It's zero five zero, three two one, four five, six seven.** — Nömrəm 050 321 45 67-dir.
 
-Qeyd: Nömrə rəqəm-rəqəm deyilir: four five, “qırx beş” kimi yox.
+Qeyd: Rəqəm-rəqəm deyilir: four five, “qırx beş” yox.
 
-## Kart 6 — Nömrəni yığ: Nömrəni yığ
+## Kart 6 — Səslə cavab: Nömrəni de
 
-**Tapşırıq:** Eşitdiyin nömrəni yığ.  
-**Səs:** It's zero five five, two eight one, four zero, nine six.  
-**Qəbul:** dəqiq: 0552814096  
-**İpucu:** Hər rəqəmi eşidən kimi bas; ilk rəqəmi də unutma.  
-**Düzgün olanda:** Nömrəni rəqəm-rəqəm yığdın.  
-- *İzah (başqa səhvdə):* Rəqəmləri bir-bir yoxla. — Uyğun: 0552814096. Səbəb: Nömrə rəqəm-rəqəm deyilir və elə də yığılır. Qayda: It's zero five five… — 055; It's five five… — 55. Nümunə: It's zero five five, two eight one, four zero, nine six.  
+**Tapşırıq:** Kurs yoldaşın soruşur: “What's your phone number?” Öz nömrəni de (istəsən, uydurma nömrə).  
+**Səs:** What's your phone number?  
+**Qəbul:** məna:  — nümunə: It's zero five zero, three two one, four five, six seven. · öz məlumatı: /^(?:it'?s\s+|it is\s+|my (?:phone )?number is\s+)?(?:(?:zero|o(?:h)|one|two|three|four|five|six|seven|eight|nine|\d)[\s,.-]*){7,15}[.!]?$/  
+**İpucu:** Kartdakı kimi başla və rəqəmləri bir-bir de.  
+**Düzgün olanda:** Nömrəni rəqəm-rəqəm dedin.  
+- *İzah (başqa səhvdə):* Nömrə “phone number”dur. — Uyğun: It's 050 321 45 67. Səbəb: Telefonun özü yox, nömrəsi deyilir: “It’s” + rəqəmlər. Qayda: It's 050 321 45 67. — düzdür; My phone is 050… — olmur. Nümunə: What's your phone number? — It's 050 321 45 67.  
+- *İzah (başqa səhvdə):* It's + nömrə. — Uyğun: It's zero five zero, three two one, four five, six seven. Səbəb: Nömrəni “It’s” ilə başla və rəqəmləri bir-bir de. Qayda: What's your phone number? — It's zero five zero… Nümunə: It's zero five five, two one nine, zero three, eight eight.  
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Eşitdiyin rəqəmləri yığ.  
-**Səs:** It's zero seven oh, three three nine, one oh, two five.  
-**Qəbul:** dəqiq: 0703391025  
-**İpucu:** Hər rəqəmi eşidən kimi bas; “ou” səsini unutma.  
-**Düzgün olanda:** Nömrəni rəqəm-rəqəm yığdın.  
-- *İzah (başqa səhvdə):* Rəqəmləri bir-bir yoxla. — Uyğun: 0703391025. Səbəb: Nömrədə həm “zero”, həm “oh” var — ikisi də sıfırdır. Qayda: It's zero seven oh… — 070; It's seven… — 7. Nümunə: It's zero seven oh, three three nine, one oh, two five.  
+**Tapşırıq:** Ofisdə yeni iş yoldaşı nömrəni soruşur. Öz nömrəni de (istəsən, uydurma nömrə).  
+**Səs:** Excuse me, what's your phone number?  
+**Qəbul:** məna:  — nümunə: It's zero five zero, three two one, four five, six seven. · öz məlumatı: /^(?:it'?s\s+|it is\s+|my (?:phone )?number is\s+)?(?:(?:zero|o(?:h)|one|two|three|four|five|six|seven|eight|nine|\d)[\s,.-]*){7,15}[.!]?$/  
+**İpucu:** Kartdakı kimi başla və rəqəmləri bir-bir de.  
+**Düzgün olanda:** Nömrəni rəqəm-rəqəm dedin.  
+- *İzah (başqa səhvdə):* Nömrə “phone number”dur. — Uyğun: It's 050 321 45 67. Səbəb: Telefonun özü yox, nömrəsi deyilir: “It’s” + rəqəmlər. Qayda: It's 050 321 45 67. — düzdür; My phone is 050… — olmur. Nümunə: What's your phone number? — It's 050 321 45 67.  
+- *İzah (başqa səhvdə):* It's + nömrə. — Uyğun: It's zero five zero, three two one, four five, six seven. Səbəb: Nömrəni “It’s” ilə başla və rəqəmləri bir-bir de. Qayda: What's your phone number? — It's zero five zero… Nümunə: It's zero five zero, three two one, four five, six seven.  
 
 ## Kart 7 — Yeni söz
 
@@ -114,25 +116,23 @@ Telefon nömrəsində rəqəmlər bir-bir deyilir: 050 — “oh five oh”, “
 
 Diqqət et: Rəqəmləri qrup-qrup de, qrupların arasında qısa fasilə ver.
 
-## Kart 9 — Səslə cavab: Nömrəni de
+## Kart 9 — Nömrəni yığ: Nömrəni yığ
 
-**Tapşırıq:** Kurs yoldaşın soruşur: “What's your phone number?” Öz nömrəni de (istəsən, uydurma nömrə).  
-**Səs:** What's your phone number?  
-**Qəbul:** məna:  — nümunə: It's zero five zero, three two one, four five, six seven. · öz məlumatı: /^(?:it'?s\s+|it is\s+|my (?:phone )?number is\s+)?(?:(?:zero|o(?:h)|one|two|three|four|five|six|seven|eight|nine|\d)[\s,.-]*){7,15}[.!]?$/  
-**İpucu:** Kartdakı kimi başla və rəqəmləri bir-bir de.  
-**Düzgün olanda:** Nömrəni rəqəm-rəqəm dedin.  
-- *İzah (başqa səhvdə):* Nömrə “phone number”dur. — Uyğun: It's 050 321 45 67. Səbəb: Telefonun özü yox, nömrəsi deyilir: “It’s” + rəqəmlər. Qayda: It's 050 321 45 67. — düzdür; My phone is 050… — olmur. Nümunə: What's your phone number? — It's 050 321 45 67.  
-- *İzah (başqa səhvdə):* It's + nömrə. — Uyğun: It's zero five zero, three two one, four five, six seven. Səbəb: Nömrəni “It’s” ilə başla və rəqəmləri bir-bir de. Qayda: What's your phone number? — It's zero five zero… Nümunə: It's zero five five, two one nine, zero three, eight eight.  
+**Tapşırıq:** Eşitdiyin nömrəni yığ.  
+**Səs:** It's zero five five, two eight one, four oh, nine six.  
+**Qəbul:** dəqiq: 0552814096  
+**İpucu:** Hər rəqəmi eşidən kimi bas; ilk rəqəmi də unutma.  
+**Düzgün olanda:** Nömrəni rəqəm-rəqəm yığdın.  
+- *İzah (başqa səhvdə):* Rəqəmləri bir-bir yoxla. — Uyğun: 0552814096. Səbəb: Nömrə rəqəm-rəqəm deyilir və elə də yığılır; oh da 0-dır. Qayda: It's zero five five… — 055; four oh — 40. Nümunə: It's zero five five, two eight one, four oh, nine six.  
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Ofisdə yeni iş yoldaşı nömrəni soruşur. Öz nömrəni de (istəsən, uydurma nömrə).  
-**Səs:** Excuse me, what's your phone number?  
-**Qəbul:** məna:  — nümunə: It's zero five zero, three two one, four five, six seven. · öz məlumatı: /^(?:it'?s\s+|it is\s+|my (?:phone )?number is\s+)?(?:(?:zero|o(?:h)|one|two|three|four|five|six|seven|eight|nine|\d)[\s,.-]*){7,15}[.!]?$/  
-**İpucu:** Kartdakı kimi başla və rəqəmləri bir-bir de.  
-**Düzgün olanda:** Nömrəni rəqəm-rəqəm dedin.  
-- *İzah (başqa səhvdə):* Nömrə “phone number”dur. — Uyğun: It's 050 321 45 67. Səbəb: Telefonun özü yox, nömrəsi deyilir: “It’s” + rəqəmlər. Qayda: It's 050 321 45 67. — düzdür; My phone is 050… — olmur. Nümunə: What's your phone number? — It's 050 321 45 67.  
-- *İzah (başqa səhvdə):* It's + nömrə. — Uyğun: It's zero five zero, three two one, four five, six seven. Səbəb: Nömrəni “It’s” ilə başla və rəqəmləri bir-bir de. Qayda: What's your phone number? — It's zero five zero… Nümunə: It's zero five zero, three two one, four five, six seven.  
+**Tapşırıq:** Eşitdiyin rəqəmləri yığ.  
+**Səs:** It's zero seven oh, three three nine, one oh, two five.  
+**Qəbul:** dəqiq: 0703391025  
+**İpucu:** Hər rəqəmi eşidən kimi bas; “ou” səsini unutma.  
+**Düzgün olanda:** Nömrəni rəqəm-rəqəm yığdın.  
+- *İzah (başqa səhvdə):* Rəqəmləri bir-bir yoxla. — Uyğun: 0703391025. Səbəb: Nömrədə həm “zero”, həm “oh” var — ikisi də sıfırdır. Qayda: It's zero seven oh… — 070; It's seven… — 7. Nümunə: It's zero seven oh, three three nine, one oh, two five.  
 
 ## Nəticə
 

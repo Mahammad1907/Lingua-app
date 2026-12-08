@@ -18,7 +18,7 @@ Oxunuşu: helou · hay · IPA: /həˈloʊ/ · /haɪ/
 
 Quruluşu: Hello! · Hello, [ad]!
 
-Nümunə: **Hello!** — Salam!
+Nümunə: **Hello, Ilora!** — Salam, İlora!
 
 Qeyd: Hi daha qeyri-rəsmidir.
 
@@ -37,13 +37,13 @@ Diqqət et: Hello və Hi görüşün əvvəlində deyilir.
 
 ## Kart 4 — Seç: Dinlə və anla
 
-**Tapşırıq:** Səsi dinlə. Dostun nə edir?  
+**Tapşırıq:** Səsi dinlə. İlora nə edir?  
 **Səs:** Hi!  
 **Seçimlər:** Salam verir. / Sağollaşır. / Təşəkkür edir. — **düzgün:** Salam verir.  
 **İpucu:** Bu söz görüş başlayanda deyilir, yoxsa bitəndə?  
-**Düzgün olanda:** Hi salamdır — dostun salam verir.  
-- *İzah (“Təşəkkür edir.” seçiləndə):* Hi təşəkkür deyil, salamdır. Bu səsdə dostun salam verir. — Uyğun: Salam verir. Səbəb: Səsdə “Hi!” deyilir — bu, təşəkkür yox, salamdır. Qayda: Hello və Hi salam vermək üçün işlənir. Nümunə: Bir tanışın səninlə qarşılaşır və “Hello!” deyir. O, salam verir.  
-- *İzah (başqa səhvdə):* Hi salamlaşmaq üçündür. Bu səsdə dostun salam verir. — Uyğun: Salam verir. Səbəb: Səsdə “Hi!” deyilir — bu, sağollaşma yox, salamdır. Qayda: Hello və Hi salam vermək üçün işlənir. Nümunə: Bir tanışın səninlə qarşılaşır və “Hello!” deyir. O, salam verir.  
+**Düzgün olanda:** Hi salamdır — İlora salam verir.  
+- *İzah (“Təşəkkür edir.” seçiləndə):* Hi təşəkkür deyil, salamdır. Bu səsdə İlora salam verir. — Uyğun: Salam verir. Səbəb: Səsdə “Hi!” deyilir — bu, təşəkkür yox, salamdır. Qayda: Hello və Hi salam vermək üçün işlənir. Nümunə: Bir tanışın səninlə qarşılaşır və “Hello!” deyir. O, salam verir.  
+- *İzah (başqa səhvdə):* Hi salamlaşmaq üçündür. Bu səsdə İlora salam verir. — Uyğun: Salam verir. Səbəb: Səsdə “Hi!” deyilir — bu, sağollaşma yox, salamdır. Qayda: Hello və Hi salam vermək üçün işlənir. Nümunə: Bir tanışın səninlə qarşılaşır və “Hello!” deyir. O, salam verir.  
 
 **Təkrar (yeni vəziyyət):**
 
@@ -77,25 +77,25 @@ Diqqət et: Hello və Hi görüşün əvvəlində deyilir.
 
 ## Kart 6 — Səslə cavab: Salama səslə cavab ver
 
-**Tapşırıq:** Dostun sənə salam verir. Səslə cavab ver.  
+**Tapşırıq:** İlora sənə salam verir. Səslə cavab ver.  
 **Səs:** Hello!  
 **Qəbul:** məna: greet — nümunə: Hi! / Hello!  
 **Nümunə göstərilir:** Hi!  
 **İpucu:** Salama salamla cavab ver.  
 **Düzgün olanda:** Salama salamla cavab verdin.  
-- *İzah (cavab “farewell” işini görəndə):* Dostun salam verir. Cavabın da salamlaşma olmalıdır. — Uyğun: səslə Hi! / Hello! Səbəb: Dediyin sağollaşma görüşü bitirir; burada dostunun salamına qarşılıq verilir. Qayda: Salama salamla cavab verə bilərsən. Nümunə: Biri “Hi!” deyir. Sən “Hello!” deyə cavab verirsən.  
-- *İzah (başqa səhvdə):* Uyğun: səslə Hi! / Hello! Səbəb: Bu cavab dostunun salamına qarşılıq vermir. Qayda: Qarşı tərəf salam verəndə salam ifadəsi ilə cavab ver. Nümunə: Dostun “Hello!” deyir, sən “Hi!” deyirsən.  
+- *İzah (cavab “farewell” işini görəndə):* İlora salam verir. Cavabın da salamlaşma olmalıdır. — Uyğun: səslə Hi! / Hello! Səbəb: Dediyin sağollaşma görüşü bitirir; burada İloranın salamına qarşılıq verilir. Qayda: Salama salamla cavab verə bilərsən. Nümunə: Biri “Hi!” deyir. Sən “Hello!” deyə cavab verirsən.  
+- *İzah (başqa səhvdə):* Uyğun: səslə Hi! / Hello! Səbəb: Bu cavab İloranın salamına qarşılıq vermir. Qayda: Qarşı tərəf salam verəndə salam ifadəsi ilə cavab ver. Nümunə: İlora “Hello!” deyir, sən “Hi!” deyirsən.  
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Dostun “Hi!” deyir. Onun salamına səslə cavab ver.  
+**Tapşırıq:** İlora “Hi!” deyir. Onun salamına səslə cavab ver.  
 **Səs:** Hi!  
 **Qəbul:** məna: greet — nümunə: Hello! / Hi!  
 **Nümunə göstərilir:** Hi!  
 **İpucu:** Salama salamla cavab ver.  
 **Düzgün olanda:** Salama salamla cavab verdin.  
-- *İzah (cavab “farewell” işini görəndə):* Dostun salam verir. Cavabın da salamlaşma olmalıdır. — Uyğun: səslə Hi! / Hello! Səbəb: Dediyin sağollaşma görüşü bitirir; burada dostunun salamına qarşılıq verilir. Qayda: Salama salamla cavab verə bilərsən. Nümunə: Qarşı tərəf “Hello!” deyir, sən “Hi!” deyirsən.  
-- *İzah (başqa səhvdə):* Uyğun: səslə Hi! / Hello! Səbəb: Bu cavab dostunun salamına qarşılıq vermir. Qayda: Qarşı tərəf salam verəndə salam ifadəsi ilə cavab ver. Nümunə: Qarşı tərəf “Hello!” deyir, sən “Hi!” deyirsən.  
+- *İzah (cavab “farewell” işini görəndə):* İlora salam verir. Cavabın da salamlaşma olmalıdır. — Uyğun: səslə Hi! / Hello! Səbəb: Dediyin sağollaşma görüşü bitirir; burada İloranın salamına qarşılıq verilir. Qayda: Salama salamla cavab verə bilərsən. Nümunə: Qarşı tərəf “Hello!” deyir, sən “Hi!” deyirsən.  
+- *İzah (başqa səhvdə):* Uyğun: səslə Hi! / Hello! Səbəb: Bu cavab İloranın salamına qarşılıq vermir. Qayda: Qarşı tərəf salam verəndə salam ifadəsi ilə cavab ver. Nümunə: Qarşı tərəf “Hello!” deyir, sən “Hi!” deyirsən.  
 
 ## Kart 7 — Yeni söz
 
@@ -105,7 +105,7 @@ Oxunuşu: qudbay · bay · IPA: /ˌɡʊdˈbaɪ/ · /baɪ/
 
 Quruluşu: Goodbye! · Bye, [ad]!
 
-Nümunə: **Bye!** — Hələlik!
+Nümunə: **Bye, Lamir!** — Hələlik, Lamir!
 
 Qeyd: Görüş bitəndə deyilir. Bye daha qeyri-rəsmidir.
 
@@ -151,41 +151,41 @@ Qeyd: Görüş bitəndə deyilir. Bye daha qeyri-rəsmidir.
 
 ## Kart 10 — Səslə cavab: Sağollaşmaya səslə cavab ver
 
-**Tapşırıq:** Dostun səninlə sağollaşır. Sən də səslə sağollaş.  
+**Tapşırıq:** İlora səninlə sağollaşır. Sən də səslə sağollaş.  
 **Səs:** Goodbye!  
 **Qəbul:** məna: farewell — nümunə: Goodbye! / Bye!  
 **İpucu:** Gedən adama sağollaşma ilə cavab ver.  
 **Düzgün olanda:** Sağollaşmaya sağollaşma ilə cavab verdin.  
-- *İzah (cavab “greet” işini görəndə):* Bu ifadə salamlaşmaq üçündür. Dostun isə səninlə sağollaşır. — Uyğun: səslə Goodbye! / Bye! Səbəb: Hello və Hi görüşü başladır, dostun isə səninlə sağollaşır. Qayda: Sağollaşmaya sağollaşma ilə cavab ver. Nümunə: Qarşı tərəf “Bye!” deyir. Sən “Goodbye!” deyirsən.  
+- *İzah (cavab “greet” işini görəndə):* Bu ifadə salamlaşmaq üçündür. İlora isə səninlə sağollaşır. — Uyğun: səslə Goodbye! / Bye! Səbəb: Hello və Hi görüşü başladır, İlora isə səninlə sağollaşır. Qayda: Sağollaşmaya sağollaşma ilə cavab ver. Nümunə: Qarşı tərəf “Bye!” deyir. Sən “Goodbye!” deyirsən.  
 - *İzah (başqa səhvdə):* Uyğun: səslə Goodbye! / Bye! Səbəb: Bu cavab sağollaşmaya sağollaşma ilə qarşılıq vermir. Qayda: Görüş bitəndə sağollaşma ifadəsi işlət. Nümunə: Tanışın “Goodbye!” deyir. Sən “Bye!” deyirsən.  
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Dostun gedir və “Bye!” deyir. Sən də səslə sağollaş.  
+**Tapşırıq:** İlora gedir və “Bye!” deyir. Sən də səslə sağollaş.  
 **Səs:** Bye!  
 **Qəbul:** məna: farewell — nümunə: Goodbye! / Bye!  
 **İpucu:** Gedən adama sağollaşma ilə cavab ver.  
 **Düzgün olanda:** Sağollaşmaya sağollaşma ilə cavab verdin.  
-- *İzah (cavab “greet” işini görəndə):* Bu ifadə salamlaşmaq üçündür. Dostun isə səninlə sağollaşır. — Uyğun: səslə Goodbye! / Bye! Səbəb: Hello və Hi görüşü başladır, dostun isə səninlə sağollaşır. Qayda: Sağollaşmaya sağollaşma ilə cavab ver. Nümunə: Qarşı tərəf “Bye!” deyir. Sən “Goodbye!” deyirsən.  
+- *İzah (cavab “greet” işini görəndə):* Bu ifadə salamlaşmaq üçündür. İlora isə səninlə sağollaşır. — Uyğun: səslə Goodbye! / Bye! Səbəb: Hello və Hi görüşü başladır, İlora isə səninlə sağollaşır. Qayda: Sağollaşmaya sağollaşma ilə cavab ver. Nümunə: Qarşı tərəf “Bye!” deyir. Sən “Goodbye!” deyirsən.  
 - *İzah (başqa səhvdə):* Uyğun: səslə Goodbye! / Bye! Səbəb: Bu cavab sağollaşmaya sağollaşma ilə qarşılıq vermir. Qayda: Görüş bitəndə sağollaşma ifadəsi işlət. Nümunə: Tanışın “Goodbye!” deyir. Sən “Bye!” deyirsən.  
 
-## Kart 11 — Yaz: Oğlana kömək et
+## Kart 11 — Yaz: Lamirə kömək et
 
-**Tapşırıq:** Oğlan görüşü bitirib gedir, amma “Hello!” deyir. Onun yerinə uyğun sağollaşma yaz.  
+**Tapşırıq:** Lamir görüşü bitirib gedir, amma “Hello!” deyir. Onun yerinə uyğun sağollaşma yaz.  
 **Qəbul:** məna: farewell — nümunə: Goodbye! / Bye!  
 **İpucu:** Gedən adam salam verir, yoxsa sağollaşır?  
-**Düzgün olanda:** Oğlan gedir — ona Bye və ya Goodbye yaraşır.  
-- *İzah (cavab “greet” işini görəndə):* Bu ifadə salamlaşmaq üçündür. Burada görüş bitir və sağollaşmaq lazımdır. — Uyğun: Goodbye! / Bye! Səbəb: Oğlan gedir, salam isə görüşü bitirmir. Qayda: Görüşün sonunda sağollaş. Nümunə: Tanışınla söhbəti bitirirsən: “Bye!”  
-- *İzah (başqa səhvdə):* Uyğun: Goodbye! / Bye! Səbəb: Yazdığın söz sağollaşma deyil. Qayda: İfadəni vəziyyətin başlanmasına və ya bitməsinə uyğun seç. Nümunə: Oğlan qapıdan çıxarkən “Goodbye!” deyir.  
+**Düzgün olanda:** Lamir gedir — ona Bye və ya Goodbye yaraşır.  
+- *İzah (cavab “greet” işini görəndə):* Bu ifadə salamlaşmaq üçündür. Burada görüş bitir və sağollaşmaq lazımdır. — Uyğun: Goodbye! / Bye! Səbəb: Lamir gedir, salam isə görüşü bitirmir. Qayda: Görüşün sonunda sağollaş. Nümunə: Tanışınla söhbəti bitirirsən: “Bye!”  
+- *İzah (başqa səhvdə):* Uyğun: Goodbye! / Bye! Səbəb: Yazdığın söz sağollaşma deyil. Qayda: İfadəni vəziyyətin başlanmasına və ya bitməsinə uyğun seç. Nümunə: Lamir qapıdan çıxarkən “Goodbye!” deyir.  
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Oğlan qonaqlıqdan gedir, amma “Hi!” deyir. Onun yerinə uyğun sağollaşma yaz.  
+**Tapşırıq:** Lamir qonaqlıqdan gedir, amma “Hi!” deyir. Onun yerinə uyğun sağollaşma yaz.  
 **Qəbul:** məna: farewell — nümunə: Goodbye! / Bye!  
 **İpucu:** Gedən adam salam verir, yoxsa sağollaşır?  
-**Düzgün olanda:** Oğlan gedir — ona Bye və ya Goodbye yaraşır.  
-- *İzah (cavab “greet” işini görəndə):* Bu ifadə salamlaşmaq üçündür. Burada görüş bitir və sağollaşmaq lazımdır. — Uyğun: Goodbye! / Bye! Səbəb: Oğlan gedir, salam isə görüşü bitirmir. Qayda: Görüşün sonunda sağollaş. Nümunə: Tanışınla söhbəti bitirirsən: “Bye!”  
-- *İzah (başqa səhvdə):* Uyğun: Goodbye! / Bye! Səbəb: Yazdığın söz sağollaşma deyil. Qayda: İfadəni vəziyyətin başlanmasına və ya bitməsinə uyğun seç. Nümunə: Oğlan qapıdan çıxarkən “Goodbye!” deyir.  
+**Düzgün olanda:** Lamir gedir — ona Bye və ya Goodbye yaraşır.  
+- *İzah (cavab “greet” işini görəndə):* Bu ifadə salamlaşmaq üçündür. Burada görüş bitir və sağollaşmaq lazımdır. — Uyğun: Goodbye! / Bye! Səbəb: Lamir gedir, salam isə görüşü bitirmir. Qayda: Görüşün sonunda sağollaş. Nümunə: Tanışınla söhbəti bitirirsən: “Bye!”  
+- *İzah (başqa səhvdə):* Uyğun: Goodbye! / Bye! Səbəb: Yazdığın söz sağollaşma deyil. Qayda: İfadəni vəziyyətin başlanmasına və ya bitməsinə uyğun seç. Nümunə: Lamir qapıdan çıxarkən “Goodbye!” deyir.  
 
 ## Kart 12 — İki mesaj yaz: İki mesajı özün yaz
 
@@ -201,50 +201,50 @@ Qeyd: Görüş bitəndə deyilir. Bye daha qeyri-rəsmidir.
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Qısa video zəngin var. Zəngdən əvvəl çatda salam, zəngdən sonra sağollaşma mesajı yaz.  
-**Görüşdən əvvəl:** məna: greet — nümunə: Hello! / Hi!  
-**Görüşdən sonra:** məna: farewell — nümunə: Goodbye! / Bye!  
+**Tapşırıq:** Video zəngdən əvvəl salam, sonra sağollaşma mesajı yaz.  
+**Zəngdən əvvəl:** məna: greet — nümunə: Hello! / Hi!  
+**Zəngdən sonra:** məna: farewell — nümunə: Goodbye! / Bye!  
 **İpucu:** Birinci mesajda zəng başlayır, ikincidə bitir.  
 **Düzgün olanda:** Əvvəldə salam, sonda sağollaşma.  
 - *İzah (iki mesajın yeri dəyişəndə):* Uyğun: Əvvəl Hello! / Hi!; sonda Goodbye! / Bye! Səbəb: Sağollaşmanı başlanğıcda, salamı isə sonda yazmısan. Qayda: Salam görüşü başladır; sağollaşma bitirir. Nümunə: Başlanğıc: “Hi!” Son: “Bye!”  
-- *İzah (“Görüşdən əvvəl” sahəsində cavab “farewell” işini görəndə):* Uyğun: Hello! / Hi! Səbəb: Bu sahə görüşün başlanğıcı üçündür; yazdığın sağollaşma görüşü bitirir. Qayda: Əvvəl salam ver, ayrılarkən sağollaş. Nümunə: Görüş başlayır: “Hello!” Görüş bitir: “Bye!”  
-- *İzah (“Görüşdən sonra” sahəsində cavab “greet” işini görəndə):* Birinci mesaj uyğundur. İkinci mesajda görüşü bitirən ifadə lazımdır. — Uyğun: Goodbye! / Bye! Səbəb: İkinci sahədə ayrılırsan, Hello və Hi isə görüşü başladır. Qayda: Görüşün sonunda sağollaşma yaz. Nümunə: Söhbət bitir: “Goodbye!”  
+- *İzah (“Zəngdən əvvəl” sahəsində cavab “farewell” işini görəndə):* Uyğun: Hello! / Hi! Səbəb: Bu sahə görüşün başlanğıcı üçündür; yazdığın sağollaşma görüşü bitirir. Qayda: Əvvəl salam ver, ayrılarkən sağollaş. Nümunə: Görüş başlayır: “Hello!” Görüş bitir: “Bye!”  
+- *İzah (“Zəngdən sonra” sahəsində cavab “greet” işini görəndə):* Birinci mesaj uyğundur. İkinci mesajda görüşü bitirən ifadə lazımdır. — Uyğun: Goodbye! / Bye! Səbəb: İkinci sahədə ayrılırsan, Hello və Hi isə görüşü başladır. Qayda: Görüşün sonunda sağollaşma yaz. Nümunə: Söhbət bitir: “Goodbye!”  
 - *İzah (başqa səhvdə):* Uyğun: Başlanğıc üçün Hello! / Hi!; son üçün Goodbye! / Bye! Səbəb: Bu mesaj görüşün bu anına uyğun deyil. Qayda: Hər mesajı görüşün həmin anına uyğun yaz. Nümunə: Əvvəl “Hello!”, ayrılarkən “Goodbye!”  
 
 ## Kart 13 — Səslə cavab: Salamı sən başlat
 
-**Tapşırıq:** Dostunu görürsən. Salamı sən başlat.  
+**Tapşırıq:** İloranı görürsən. Salamı sən başlat.  
 **Qəbul:** məna: greet — nümunə: Hello! / Hi!  
 **İpucu:** Görüş başlayır və ilk sözü sən deyirsən.  
 **Düzgün olanda:** Görüşü salamla özün başlatdın.  
-- *İzah (cavab “farewell” işini görəndə):* Uyğun: səslə Hello! / Hi! Səbəb: Yeni qarşılaşırsan, sağollaşma isə görüşü bitirir. Qayda: Yeni görüşü salamla başlat. Nümunə: Dostunu görürsən və “Hello!” deyirsən.  
+- *İzah (cavab “farewell” işini görəndə):* Uyğun: səslə Hello! / Hi! Səbəb: Yeni qarşılaşırsan, sağollaşma isə görüşü bitirir. Qayda: Yeni görüşü salamla başlat. Nümunə: İloranı görürsən və “Hello!” deyirsən.  
 - *İzah (başqa səhvdə):* Uyğun: səslə Hello! / Hi! Səbəb: Dediyin söz salam deyil. Qayda: Qarşı tərəfə salam ifadəsi de. Nümunə: Yeni görüşdə əvvəl sən “Hi!” deyirsən.  
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Yeni gün dostunu görürsən. Salamı sən başlat.  
+**Tapşırıq:** Yeni gün İloranı görürsən. Salamı sən başlat.  
 **Qəbul:** məna: greet — nümunə: Hello! / Hi!  
 **İpucu:** Görüş başlayır və ilk sözü sən deyirsən.  
 **Düzgün olanda:** Görüşü salamla özün başlatdın.  
-- *İzah (cavab “farewell” işini görəndə):* Uyğun: səslə Hello! / Hi! Səbəb: Yeni qarşılaşırsan, sağollaşma isə görüşü bitirir. Qayda: Yeni görüşü salamla başlat. Nümunə: Dostunu görürsən və “Hello!” deyirsən.  
+- *İzah (cavab “farewell” işini görəndə):* Uyğun: səslə Hello! / Hi! Səbəb: Yeni qarşılaşırsan, sağollaşma isə görüşü bitirir. Qayda: Yeni görüşü salamla başlat. Nümunə: İloranı görürsən və “Hello!” deyirsən.  
 - *İzah (başqa səhvdə):* Uyğun: səslə Hello! / Hi! Səbəb: Dediyin söz salam deyil. Qayda: Qarşı tərəfə salam ifadəsi de. Nümunə: Yeni görüşdə əvvəl sən “Hi!” deyirsən.  
 
 ## Kart 14 — Səslə cavab: Sağollaşmanı sən başlat
 
-**Tapşırıq:** Bir az sonra görüş bitir. Dostundan ayrılırsan, sağollaş.  
+**Tapşırıq:** Bir az sonra görüş bitir. İloradan ayrılırsan, sağollaş.  
 **Qəbul:** məna: farewell — nümunə: Goodbye! / Bye!  
 **İpucu:** Ayrılarkən nə deyirsən?  
 **Düzgün olanda:** Görüşü sağollaşma ilə özün bitirdin.  
-- *İzah (cavab “greet” işini görəndə):* Uyğun: səslə Goodbye! / Bye! Səbəb: Görüş bitir, salam isə yeni görüşü başladır. Qayda: Ayrılarkən sağollaşmanı başlat. Nümunə: Dostundan ayrılırsan: “Goodbye!”  
+- *İzah (cavab “greet” işini görəndə):* Uyğun: səslə Goodbye! / Bye! Səbəb: Görüş bitir, salam isə yeni görüşü başladır. Qayda: Ayrılarkən sağollaşmanı başlat. Nümunə: İloradan ayrılırsan: “Goodbye!”  
 - *İzah (başqa səhvdə):* Uyğun: səslə Goodbye! / Bye! Səbəb: Dediyin söz sağollaşma deyil. Qayda: Görüşü sağollaşma ilə bitir. Nümunə: Getməzdən əvvəl “Bye!” deyirsən.  
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Yeni görüşünüz bitir. Dostundan ayrılarkən sağollaş.  
+**Tapşırıq:** Yeni görüşünüz bitir. İloradan ayrılarkən sağollaş.  
 **Qəbul:** məna: farewell — nümunə: Goodbye! / Bye!  
 **İpucu:** Ayrılarkən nə deyirsən?  
 **Düzgün olanda:** Görüşü sağollaşma ilə özün bitirdin.  
-- *İzah (cavab “greet” işini görəndə):* Uyğun: səslə Goodbye! / Bye! Səbəb: Görüş bitir, salam isə yeni görüşü başladır. Qayda: Ayrılarkən sağollaşmanı başlat. Nümunə: Dostundan ayrılırsan: “Goodbye!”  
+- *İzah (cavab “greet” işini görəndə):* Uyğun: səslə Goodbye! / Bye! Səbəb: Görüş bitir, salam isə yeni görüşü başladır. Qayda: Ayrılarkən sağollaşmanı başlat. Nümunə: İloradan ayrılırsan: “Goodbye!”  
 - *İzah (başqa səhvdə):* Uyğun: səslə Goodbye! / Bye! Səbəb: Dediyin söz sağollaşma deyil. Qayda: Görüşü sağollaşma ilə bitir. Nümunə: Getməzdən əvvəl “Bye!” deyirsən.  
 
 ## Nəticə
@@ -269,7 +269,7 @@ Növbəti dərsdə bu ifadələri yeni vəziyyətlərdə istifadə edəcəyik.
 
 | Söz | Tərcümə | Nümunə |
 |---|---|---|
-| Hello | Salam | Hello! — Salam! |
-| Hi | Salam | Hi! — Salam! |
-| Goodbye | Görüşənədək | Goodbye! — Görüşənədək! |
-| Bye | Hələlik | Bye! — Hələlik! |
+| Hello | Salam | Hello, Ilora! — Salam, İlora! |
+| Hi | Salam | Hi, Lamir! — Salam, Lamir! |
+| Goodbye | Görüşənədək | Goodbye, Ilora! — Görüşənədək, İlora! |
+| Bye | Hələlik | Bye, Lamir! — Hələlik, Lamir! |

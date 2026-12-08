@@ -21,7 +21,7 @@ Qeyd: How old are you? — hərfi mənası “nə qədər yaşlısan?”: yaş b
 
 ## Kart 3 — Kim nə dedi?: Kim nə dedi?
 
-**Tapşırıq:** Dostun video zəngdə ad günü şəkillərini göstərir. Hər cümləyə mənasını qoş.  
+**Tapşırıq:** Tessa video zəngdə ad günü şəkillərini göstərir. Hər cümləyə mənasını qoş.  
 **Cütlər:** My grandfather is old. — Babam yaşlıdır.; How old are you? — Neçə yaşın var?; I'm twenty-five. — 25 yaşındayam. · artıq: Babam 25 yaşındadır.  
 **Düzgün olanda:** old — yaşlı; How old — neçə yaş.  
 - *İzah (başqa səhvdə):* Bir cümlənin mənası yerində deyil. — Uyğun: My grandfather is old. — Babam yaşlıdır.; How old are you? — Neçə yaşın var?; I'm twenty-five. — 25 yaşındayam. Səbəb: old tək gələndə “yaşlı” deməkdir; How old isə yaş sualıdır. Qayda: My grandfather is old. — yaşlıdır; How old are you? — neçə yaş. Nümunə: How old are you? — I'm thirty.  
@@ -47,7 +47,7 @@ Qeyd: you ilə are, he ilə is gəlir.
 
 ## Kart 5 — Seç: Dinlə və anla
 
-**Tapşırıq:** Dostun şəkildəki oğlanı göstərir. Qız soruşur. Qız nəyi soruşur?  
+**Tapşırıq:** Tessa şəkildəki oğlanı göstərir. İlora soruşur. İlora nəyi soruşur?  
 **Səs:** Is this your son? How old is he?  
 **Seçimlər:** Oğlunun adı nədir? / Oğlun neçə yaşındadır? / Oğlun haradandır? — **düzgün:** Oğlun neçə yaşındadır?  
 **İpucu:** Sualın ikinci hissəsindəki ikinci sözə qulaq as.  
@@ -67,7 +67,7 @@ Qeyd: you ilə are, he ilə is gəlir.
 
 ## Kart 6 — Mesaj yaz (sözlərdən): Sualı qur
 
-**Tapşırıq:** Şəkildə dostunun kiçik oğludur. Yaşını soruş. Sözlərdən sual qur.  
+**Tapşırıq:** Şəkildə Tessanın kiçik oğludur. Yaşını soruş. Sözlərdən sual qur.  
 **Sözlər:** old · How · is · he · are · you · ?  
 **Qəbul:** dəqiq: How old is he?  
 **İpucu:** Bu dərsin yaş sualını xatırla: kişi haqqında soruşursan.  
@@ -89,7 +89,7 @@ Qeyd: you ilə are, he ilə is gəlir.
 
 ## Kart 7 — Seç: Düz sualı seç
 
-**Tapşırıq:** Video zəngdə dostun qardaşının şəklini göstərir. Qardaşının yaşını soruşmaq istəyirsən. Hansı sual düzdür?  
+**Tapşırıq:** Video zəngdə Tessa qardaşının şəklini göstərir. Qardaşının yaşını soruşmaq istəyirsən. Hansı sual düzdür?  
 **Seçimlər:** How old are you? / How old is he? / How old he is? — **düzgün:** How old is he?  
 **İpucu:** Sən haqqında yox, qardaşı haqqında soruşursan — is harada durur?  
 **Düzgün olanda:** Kişi haqqında: How old is he?  
@@ -125,7 +125,7 @@ Qeyd: you ilə are, he ilə is gəlir.
 
 ## Kart 9 — Səslə cavab: Səslə soruş
 
-**Tapşırıq:** Video zəngdə dostun qardaşının şəklini göstərir. Soruş: o neçə yaşındadır?  
+**Tapşırıq:** Video zəngdə Tessa qardaşının şəklini göstərir. Soruş: o neçə yaşındadır?  
 **Qəbul:** dəqiq: How old is he? · öz məlumatı: /^(?:and\s*,?\s*)?how\s+old\s+is\s+(?:he|your\s+brother)\s*\??$/  
 **İpucu:** Kişi haqqında yaş sualı qur — is harada durur?  
 **Düzgün olanda:** Yaşını soruşdun: How old is he?  

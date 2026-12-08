@@ -4,7 +4,7 @@ Bölmə 2 · Şəxsi məlumat. Bu sənəd `src/data/unit2/lesson7a.ts`-dən yara
 
 ## Giriş — Giriş
 
-İdman zalında dolab, kod və təkrarlar — hamısı rəqəmdir.
+İdman zalında dolab, kod, Wi-Fi və təkrarlar — hamısı rəqəmdir.
 
 - 11–20 rəqəmlərini eşidib tanıyıram.
 - 13–19-u düzgün vurğu ilə deyirəm.
@@ -137,10 +137,10 @@ Qeyd: Vurğu əvvəldədir: TWEN-ty.
 ## Kart 11 — Cavab cütü: Cavab cütü
 
 **Tapşırıq:** Zalda təkrarları birlikdə sayırsınız. Sıraya toxun, sonra onun davamını seç.  
-**Cütlər:** Eleven, twelve… — Thirteen!; Eighteen, nineteen… — Twenty!; Fourteen, fifteen… — Sixteen! · artıq: Ten!  
+**Cütlər:** Eleven, twelve… — Thirteen!; Eighteen, nineteen… — Twenty!; Fifteen, sixteen… — Seventeen! · artıq: Ten!  
 **İpucu:** Hər sıranın son rəqəmindən sonra hansının gəldiyini düşün.  
 **Düzgün olanda:** Hər sıranı düz davam etdirdin.  
-- *İzah (başqa səhvdə):* Bir sıranın davamı yerində deyil. — Uyğun: Eleven, twelve… — Thirteen!; Eighteen, nineteen… — Twenty!; Fourteen, fifteen… — Sixteen! Səbəb: Hər sıra son rəqəmdən sonra davam edir. Qayda: Twelve… → thirteen; Nineteen… → twenty. Nümunə: Eighteen, nineteen, twenty!  
+- *İzah (başqa səhvdə):* Bir sıranın davamı yerində deyil. — Uyğun: Eleven, twelve… — Thirteen!; Eighteen, nineteen… — Twenty!; Fifteen, sixteen… — Seventeen! Səbəb: Hər sıra son rəqəmdən sonra davam edir. Qayda: Twelve… → thirteen; Nineteen… → twenty. Nümunə: Eighteen, nineteen, twenty!  
 
 **Təkrar (yeni vəziyyət):**
 
@@ -150,14 +150,52 @@ Qeyd: Vurğu əvvəldədir: TWEN-ty.
 **Düzgün olanda:** Geriyə sayımı düz davam etdirdin.  
 - *İzah (başqa səhvdə):* Bir sıranın davamı yerində deyil. — Uyğun: Twenty, nineteen… — Eighteen!; Thirteen, twelve… — Eleven!; Seventeen, sixteen… — Fifteen! Səbəb: Geriyə sayanda hər sıra bir rəqəm azalır. Qayda: Twelve… → eleven; Sixteen… → fifteen. Nümunə: Twenty, nineteen, eighteen!  
 
+## Kart 12 — Hərfləri tut: Hərfləri tut
+
+**Tapşırıq:** Eşitdiyin hərflərə toxun.  
+**Səs:** G, Y, M.  
+**Hərflər:** G Y M J I N  
+**Qəbul:** dəqiq: GYM  
+**İpucu:** Hər hərfi eşidən kimi toxun; “ci” və “cey”, “uay” və “ay” fərqinə qulaq as.  
+**Düzgün olanda:** G-Y-M — zalın Wi-Fi adı.  
+- *İzah (başqa səhvdə):* Hərfləri bir-bir dinlə. — Uyğun: GYM. Səbəb: Səsdə üç hərf var: ci, uay, em. Qayda: G — ci; Y — uay. Nümunə: G, Y, M.  
+
+**Təkrar (yeni vəziyyət):**
+
+**Tapşırıq:** Eşitdiyin hərflərə toxun.  
+**Səs:** P, double O, L.  
+**Hərflər:** P O O L U Q  
+**Qəbul:** dəqiq: POOL  
+**İpucu:** Hər hərfi eşidən kimi toxun; qoşa hərfə diqqət et.  
+**Düzgün olanda:** P-O-O-L — hovuzun Wi-Fi adı.  
+- *İzah (başqa səhvdə):* Hərfləri bir-bir dinlə. — Uyğun: POOL. Səbəb: Səsdə “pi, double O, el” deyilir: double O — OO. Qayda: double O — OO; double L — LL. Nümunə: P, double O, L.  
+
+## Kart 13 — Nömrəni yığ: Kodu yığ
+
+**Tapşırıq:** Eşitdiyin rəqəmləri yığ.  
+**Səs:** Fourteen, twenty.  
+**Qəbul:** dəqiq: 1420  
+**İpucu:** Hər sözü eşidəndə iki rəqəm yığ.  
+**Düzgün olanda:** fourteen, twenty — 1420.  
+- *İzah (başqa səhvdə):* Hər sözdə iki rəqəm var. — Uyğun: 1420. Səbəb: fourteen — 14, twenty — 20; sıra ilə yığılır. Qayda: Fourteen, twenty. — 1420; Twenty, fourteen. — 2014. Nümunə: Fourteen, twenty.  
+
+**Təkrar (yeni vəziyyət):**
+
+**Tapşırıq:** Eşitdiyin rəqəmləri yığ.  
+**Səs:** Eighteen, sixteen.  
+**Qəbul:** dəqiq: 1816  
+**İpucu:** Hər sözü eşidəndə iki rəqəm yığ.  
+**Düzgün olanda:** eighteen, sixteen — 1816.  
+- *İzah (başqa səhvdə):* Hər sözdə iki rəqəm var. — Uyğun: 1816. Səbəb: eighteen — 18, sixteen — 16. Qayda: Eighteen, sixteen. — 1816; Sixteen, eighteen. — 1618. Nümunə: Eighteen, sixteen.  
+
 ## Nəticə
 
-Dərs 7 · 1-ci hissə tamamlandı — Artıq 11–20 rəqəmlərini tanıyır və sayırsan.
+Dərs 7 · 1-ci hissə tamamlandı — Artıq 11–20 rəqəmlərini tanıyır, sayır və eşitdiyin kodu yığırsan.
 
-- Tanıma: 11–20 rəqəmlərini eşidib tanımaq
+- Tanıma: 11–20 rəqəmlərini və hərfləri eşidib tanımaq
 - Danışıq: 13–19-u vurğu ilə demək
 
-Növbəti hissə — 11–20 idman zalında: dolab, kod, Wi-Fi.
+Növbəti hissə — zalda dolabın nömrəsi, 30–60 və yaş sualı: How old are you?
 
 ## Lüğətim
 

@@ -35,10 +35,10 @@ export const lesson7: DesignLesson = {
       review: {
         title: 'Dinlə və anla', why: '“a teacher” — müəllim; iş deyilir.', hint: 'Cümlənin sonundakı yeni sözə qulaq as.',
         prompt: 'Kafedə yeni tanış telefondakı şəkildəki kişini göstərir.\nO nə deyir?', audio: "He's a teacher.",
-        options: ['O gürcüdür.', 'O Gəncədəndir.', 'O müəllimdir.'], answer: 'O müəllimdir.',
+        options: ['O gürcüdür.', 'O Londondandır.', 'O müəllimdir.'], answer: 'O müəllimdir.',
         variants: [
-          pick('O gürcüdür.', 'Səsdə millət yox, iş deyilir.', ex('O müəllimdir.', 'Səsdə “a teacher” var: bu, işdir, millət deyil.', "He's a teacher. — iş; He's Georgian. — millət.", "He's from Ganja.")),
-          pick('O Gəncədəndir.', 'Səsdə “from” yoxdur.', ex('O müəllimdir.', 'Gəncədən olmaq “from” ilə deyilir; burada “a teacher” eşidilir.', "He's a teacher. — iş; He's from Ganja. — haradan.", "He's Georgian.")),
+          pick('O gürcüdür.', 'Səsdə millət yox, iş deyilir.', ex('O müəllimdir.', 'Səsdə “a teacher” var: bu, işdir, millət deyil.', "He's a teacher. — iş; He's Georgian. — millət.", "He's from London.")),
+          pick('O Londondandır.', 'Səsdə “from” yoxdur.', ex('O müəllimdir.', 'Londondan olmaq “from” ilə deyilir; burada “a teacher” eşidilir.', "He's a teacher. — iş; He's from London. — haradan.", "He's Georgian.")),
         ],
       },
     },
@@ -65,7 +65,7 @@ export const lesson7: DesignLesson = {
       type: 'match', id: 'u4d7_c05', number: 5, title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.',
       prompt: '{F} albomdakı şəkillərin altına yazılar qoyub.\nHər cümləyə mənasını qoş.',
       rows: [{ en: "She's a teacher.", az: 'O müəllimdir.', from: 'other' }, { en: "He's a student.", az: 'O tələbədir.', from: 'G' }, { en: "He's from Baku.", az: 'O Bakıdandır.', from: 'B' }],
-      extra: ['O Gəncədəndir.'],
+      extra: ['O Londondandır.'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex("She's a teacher. — O müəllimdir.; He's a student. — O tələbədir.; He's from Baku. — O Bakıdandır.", 'a teacher və a student işdir, from olan cümlə yerdir.', "He's a student. — iş; He's from Baku. — haradan.", "She's a teacher."))],
       review: {
         title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.',

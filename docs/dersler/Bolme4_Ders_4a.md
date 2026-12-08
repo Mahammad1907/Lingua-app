@@ -4,7 +4,7 @@ Bölmə 4 · Ailə və insanlar. Bu sənəd `src/data/unit4/lesson4a.ts`-dən ya
 
 ## Giriş — Giriş
 
-Video zəngdə dostun ilə ailə şəkillərinə baxırsınız: kimdir, sənin ananmı, qardaşınmı?
+Video zəngdə Tessa ilə ailə şəkillərinə baxırsınız: kimdir, sənin ananmı, qardaşınmı?
 
 - “Bu sənin bacındır?” sualını başa düşürəm.
 - “Bu sənin anandır?” kimi sual verə bilirəm.
@@ -24,23 +24,23 @@ Qeyd: What’s your name? sualından tanışdır: you — sən, your — sənin.
 
 ## Kart 3 — Sözü tamamla: Sözü tamamla
 
-**Tapşırıq:** Video zəngdə dostuna bacının şəklini göstərirsən. Dostun soruşur. Hansı söz çatmır?  
+**Tapşırıq:** Video zəngdə Tessaya bacının şəklini göstərirsən. Tessa soruşur. Hansı söz çatmır?  
 **Cümlə:** Is she ___ sister?  
 **Seçimlər:** you / your / my — **düzgün:** your  
 **İpucu:** Bacı kimindir — şəkli kim göstərir?  
 **Düzgün olanda:** “sənin bacın” — your sister.  
 - *İzah (“you” seçiləndə):* you — “sən”, your — “sənin”. — Uyğun: your. Səbəb: Ailə sözündən əvvəl “sənin” lazımdır: your. Qayda: What's your name? — your; How are you? — you. Nümunə: Is she your sister?  
-- *İzah (“my” seçiləndə):* Dostun öz bacısını yox, sənin bacını soruşur. — Uyğun: your. Səbəb: my — “mənim”, your — “sənin”. Qayda: my sister — mənim bacım; your sister — sənin bacın. Nümunə: Is she your sister?  
+- *İzah (“my” seçiləndə):* Tessa öz bacısını yox, sənin bacını soruşur. — Uyğun: your. Səbəb: my — “mənim”, your — “sənin”. Qayda: my sister — mənim bacım; your sister — sənin bacın. Nümunə: Is she your sister?  
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Ailə yeməyində oğlanın yanında yaşlı bir kişi oturub. Yeni tanış oğlandan soruşur. Hansı söz çatmır?  
+**Tapşırıq:** Ailə yeməyində Lamirin yanında yaşlı bir kişi oturub. Yeni tanış Lamirdən soruşur. Hansı söz çatmır?  
 **Cümlə:** Is he ___ father?  
 **Seçimlər:** my / you / your — **düzgün:** your  
 **İpucu:** Ata kimindir — yeni tanış kimə sual verir?  
 **Düzgün olanda:** “sənin atan” — your father.  
 - *İzah (“you” seçiləndə):* you — “sən”, your — “sənin”. — Uyğun: your. Səbəb: Ailə sözündən əvvəl “sənin” lazımdır: your. Qayda: What's your name? — your; How are you? — you. Nümunə: Is she your sister?  
-- *İzah (“my” seçiləndə):* Yeni tanış öz atasını yox, oğlanın atasını soruşur. — Uyğun: your. Səbəb: my — “mənim”, your — “sənin”. Qayda: my father — mənim atam; your father — sənin atan. Nümunə: Is she your sister?  
+- *İzah (“my” seçiləndə):* Yeni tanış öz atasını yox, Lamirin atasını soruşur. — Uyğun: your. Səbəb: my — “mənim”, your — “sənin”. Qayda: my father — mənim atam; your father — sənin atan. Nümunə: Is she your sister?  
 
 ## Kart 4 — Yeni söz
 
@@ -56,7 +56,7 @@ Qeyd: Is — sualı başladır, this — bu, your — sənin, mother — ana.
 
 ## Kart 5 — Seç: Dinlə və anla
 
-**Tapşırıq:** Video zəngdə dostun sənin şəklinə baxır. O nə soruşur?  
+**Tapşırıq:** Video zəngdə Tessa sənin şəklinə baxır. O nə soruşur?  
 **Səs:** Is this your sister?  
 **Seçimlər:** Bu sənin bacındır? / Bu, mənim bacımdır. / Bacının adı nədir? — **düzgün:** Bu sənin bacındır?  
 **İpucu:** Sual Is ilə başlayır — kimin bacısını soruşur?  
@@ -66,7 +66,7 @@ Qeyd: Is — sualı başladır, this — bu, your — sənin, mother — ana.
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Ailə yeməyində yeni tanış oğlanın telefonundakı şəklə baxır. O nə soruşur?  
+**Tapşırıq:** Ailə yeməyində yeni tanış Lamirin telefonundakı şəklə baxır. O nə soruşur?  
 **Səs:** Is this your father?  
 **Seçimlər:** Bu, mənim atamdır. / Atanın adı nədir? / Bu sənin atandır? — **düzgün:** Bu sənin atandır?  
 **İpucu:** Sual Is ilə başlayır — kimin atasını soruşur?  
@@ -76,7 +76,7 @@ Qeyd: Is — sualı başladır, this — bu, your — sənin, mother — ana.
 
 ## Kart 6 — Mesaj yaz (sözlərdən): Mesaj yaz
 
-**Tapşırıq:** Dostunun yanında yaşlı kişi var. Sözlərdən sual qur: atasıdır?  
+**Tapşırıq:** Tessanın yanında yaşlı kişi var. Sözlərdən sual qur: atasıdır?  
 **Sözlər:** Is · this · your · father · you · This · is · ?  
 **Qəbul:** dəqiq: Is this your father?  
 **İpucu:** Bəli/xeyr sualında hansı söz birinci gəlir?  
@@ -89,7 +89,7 @@ Qeyd: Is — sualı başladır, this — bu, your — sənin, mother — ana.
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Qızın yanında kiçik qız var. Sözlərdən sual qur: bacısıdır?  
+**Tapşırıq:** İloranın yanında kiçik qız var. Sözlərdən sual qur: bacısıdır?  
 **Sözlər:** sister · Is · you · your · this · Do · ?  
 **Qəbul:** dəqiq: Is this your sister?  
 **İpucu:** Bu da bəli/xeyr sualıdır — söz sırasında hansı söz qabağa keçir?  
@@ -114,7 +114,7 @@ Qeyd: Sualda this, cavabda it gəlir. Sonda is qısalmır.
 
 ## Kart 8 — Cavab cütü: Cavab cütü
 
-**Tapşırıq:** Video zəngdə dostun sənə suallar verir. Suala toxun, sonra onun cavabını seç.  
+**Tapşırıq:** Video zəngdə Tessa sənə suallar verir. Suala toxun, sonra onun cavabını seç.  
 **Cütlər:** Is this your brother? — Yes, it is.; Are you from Baku? — Yes, I am.; Is she Turkish? — Yes, she is. · artıq: No, I don't.  
 **İpucu:** Sualın ilk iki sözünə bax: cavabda hansı söz qayıdır?  
 **Düzgün olanda:** Hər suala uyğun qısa cavabı tapdın.  
@@ -123,14 +123,14 @@ Qeyd: Sualda this, cavabda it gəlir. Sonda is qısalmır.
 **Təkrar (yeni vəziyyət):**
 
 **Tapşırıq:** Ailə yeməyində yeni tanış suallar verir. Suala toxun, sonra onun cavabını seç.  
-**Cütlər:** Is this your father? — Yes, it is.; Is he from Ganja? — Yes, he is.; Do you speak English? — Yes, I do. · artıq: Yes, I am.  
+**Cütlər:** Is this your father? — Yes, it is.; Is he from Baku? — Yes, he is.; Do you speak English? — Yes, I do. · artıq: Yes, I am.  
 **İpucu:** Əvvəl this olan sualı tap.  
 **Düzgün olanda:** Hər suala uyğun qısa cavabı tapdın.  
-- *İzah (başqa səhvdə):* Bir cavab yerində deyil. — Uyğun: Is this your father? — Yes, it is.; Is he from Ganja? — Yes, he is.; Do you speak English? — Yes, I do. Səbəb: Sualdakı söz cavabda qayıdır: this → it, he → he, do → do. Qayda: Is this your father? — Yes, it is.; Do you speak English? — Yes, I do. Nümunə: Is this your sister? — Yes, it is.  
+- *İzah (başqa səhvdə):* Bir cavab yerində deyil. — Uyğun: Is this your father? — Yes, it is.; Is he from Baku? — Yes, he is.; Do you speak English? — Yes, I do. Səbəb: Sualdakı söz cavabda qayıdır: this → it, he → he, do → do. Qayda: Is this your father? — Yes, it is.; Do you speak English? — Yes, I do. Nümunə: Is this your sister? — Yes, it is.  
 
 ## Kart 9 — Səslə cavab: Qısa cavab ver
 
-**Tapşırıq:** Video zəngdə dostun sənin şəklinə baxır. Şəkildəki qadın sənin anandır. Qısa cavab ver.  
+**Tapşırıq:** Video zəngdə Tessa sənin şəklinə baxır. Şəkildəki qadın sənin anandır. Qısa cavab ver.  
 **Səs:** Is this your mother?  
 **Qəbul:** dəqiq: Yes, it is. · öz məlumatı: /^yes\s*[.,!]?\s*(?:it|she)\s+is\s*[.!]?(?:\s*(?:she(?:'s|’s|\s+is)|this\s+is)\s+my\s+mother\s*[.!]?)?$/  
 **İpucu:** Şəkildəki qadın sənin anandır — “bəli” cavabının sonunda is tam deyilir.  

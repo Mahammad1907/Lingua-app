@@ -1,162 +1,207 @@
-# Dərs 3 · 2-ci hissə — Hərflər 2: E yoxsa I?
+# Dərs 3 · 2-ci hissə — Hərflər 2: USA, GPS, CD, BMW
 
 Bölmə 2 · Şəxsi məlumat. Bu sənəd `src/data/unit2/lesson3b.ts`-dən yaradılıb — mətni orada dəyiş, sonra `node scripts/export-unit1-docs.cjs`.
 
 ## Giriş — Giriş
 
-Ən çox qarışan cüt: E və I. Maşın nömrəsində, parkinqdə, biletdə.
+Hər çətin hərfi tanış qısaltma ilə öyrənirsən: USA, GPS, DJ, CD, BMW.
 
-- E ilə I-ni eşidib ayırıram.
-- Hərf və rəqəmli nömrəni eşidib yazıram.
+- U A, G P, J, C D, B W hərflərini eşidib tanıyıram.
+- G ilə J-ni qarışdırmıram.
 
 ## Kart 2 — Yeni söz
 
-**E, I** — E — “i”, I — “ay”
+**U, A** — U — “yu”, A — “ey”
 
-Oxunuşu: i, ay · IPA: /i/ · /aɪ/
+Oxunuşu: yu, ey · IPA: /ju/ · /eɪ/
 
-Nümunə: **E, I.** — i, ay
+Nümunə: **USA** — ABŞ (yu-es-ey)
 
-Qeyd: Ən çox qarışan cüt: E “i” oxunur, I isə “ay”.
+Qeyd: A — “ey” oxunur, “a” yox; U — “yu”.
 
-## Kart 3 — Müəllim izahı
+## Kart 3 — Kim nə dedi?: Hərfi oxunuşuna qoş
 
-E və I ən çox qarışan cütdür.
-
-**1 · Necə oxunur?**
-- E · “i”
-- I · “ay”
-
-**2 · Niyə qarışır?**
-Bizim “i” səsi ingiliscə E hərfinin adıdır. I hərfi isə “ay” deyilir.
-
-Diqqət et: Adını hərf-hərf deyəndə E və I-yə xüsusi diqqət et.
-
-## Kart 4 — Kim nə dedi?: Hərfi oxunuşuna qoş
-
-**Tapşırıq:** Qatar biletində hərflər var. Hər hərfə onun ingiliscə oxunuşunu qoş.  
-**Cütlər:** E — i; I — ay; D — di · artıq: e  
+**Tapşırıq:** Hava limanında tabloda hərflər var. Hər hərfə onun ingiliscə oxunuşunu qoş.  
+**Cütlər:** A — ey; U — yu; D — di · artıq: a  
 **İpucu:** Bir oxunuş Azərbaycan əlifbasındandır — o, artıqdır.  
 **Düzgün olanda:** Hər hərfin ingiliscə adını tapdın.  
-- *İzah (başqa səhvdə):* Bir hərfin oxunuşu yerində deyil. — Uyğun: E — i; I — ay; D — di. Səbəb: Hər hərfin ingiliscə oxunuşunu tap. Qayda: E — i; I — ay. Nümunə: E, I.  
+- *İzah (başqa səhvdə):* Bir hərfin oxunuşu yerində deyil. — Uyğun: A — ey; U — yu; D — di. Səbəb: Hər hərfin ingiliscə oxunuşunu tap. Qayda: A — ey; D — di. Nümunə: USA  
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Otelin otaq kartlarında hərflər var. Hər hərfə onun ingiliscə oxunuşunu qoş.  
-**Cütlər:** I — ay; V — vi; E — i · artıq: ve  
+**Tapşırıq:** Maşın nömrələrində hərflər var. Hər hərfə onun ingiliscə oxunuşunu qoş.  
+**Cütlər:** J — cey; G — ci; P — pi · artıq: pe  
 **İpucu:** Əvvəl ən əmin olduğun hərfi yerinə qoy.  
 **Düzgün olanda:** Hər hərfin ingiliscə adını tapdın.  
-- *İzah (başqa səhvdə):* Bir hərfin oxunuşu yerində deyil. — Uyğun: I — ay; V — vi; E — i. Səbəb: Hər hərfin ingiliscə oxunuşunu tap. Qayda: I — ay; E — i. Nümunə: E, I.  
+- *İzah (başqa səhvdə):* Bir hərfin oxunuşu yerində deyil. — Uyğun: J — cey; G — ci; P — pi. Səbəb: Hər hərfin ingiliscə oxunuşunu tap. Qayda: G — ci; J — cey. Nümunə: D, J.  
 
-## Kart 5 — Yaz: Dinlə və yaz
+## Kart 4 — Yeni söz
 
-**Tapşırıq:** Nömrəni yaz.  
-**Səs:** Ten, S, E, five, one, seven.  
-**Qəbul:** dəqiq: 10 SE 517 / 10-SE-517 / 10SE517 / 10 SE517 / 10SE 517 / 10-SE 517 / 10 SE-517  
-**İpucu:** Əvvəl rəqəm, sonra iki hərf, sonra yenə rəqəmlər gəlir.  
-**Düzgün olanda:** 10 SE 517 — rəqəm, iki hərf, rəqəmlər.  
-- *İzah (başqa səhvdə):* Hərfləri və rəqəmləri yoxla. — Uyğun: 10 SE 517. Səbəb: Səsdə ten, S, E, five, one, seven deyilir; E “i” oxunur. Qayda: E — i; I — ay. Nümunə: Ten, S, E, five, one, seven.  
+**G, P** — G — “ci”, P — “pi”
 
-**Təkrar (yeni vəziyyət):**
+Oxunuşu: ci, pi · IPA: /dʒi/ · /pi/
 
-**Tapşırıq:** Nömrəni yaz.  
-**Səs:** Ten, D, I, two, zero, four.  
-**Qəbul:** dəqiq: 10 DI 204 / 10-DI-204 / 10DI204 / 10 DI204 / 10DI 204 / 10-DI 204 / 10 DI-204  
-**İpucu:** Əvvəl rəqəm, sonra iki hərf, sonra yenə rəqəmlər gəlir.  
-**Düzgün olanda:** 10 DI 204 — rəqəm, iki hərf, rəqəmlər.  
-- *İzah (başqa səhvdə):* Hərfləri və rəqəmləri yoxla. — Uyğun: 10 DI 204. Səbəb: Səsdə ten, D, I, two, zero, four deyilir; I “ay” oxunur. Qayda: I — ay; E — i. Nümunə: Ten, D, I, two, zero, four.  
+Nümunə: **GPS** — GPS (ci-pi-es)
 
-## Kart 6 — Seç: Dinlə və seç
+Qeyd: G — “ci” oxunur, “ge” yox.
 
-**Tapşırıq:** Konfransda işçi sənin zalını deyir. Hansı zaldır?  
-**Səs:** E, five.  
-**Seçimlər:** I5 / E5 / T5 — **düzgün:** E5  
-**İpucu:** Hərfdən sonra rəqəm gəlir — hərfin oxunuşuna qulaq as.  
-**Düzgün olanda:** E — “i”.  
-- *İzah (“I5” seçiləndə):* I “ay” oxunur, səsdə “i” var. — Uyğun: E5. Səbəb: Səsdəki “i” — E-dir. Qayda: E — i; I — ay. Nümunə: E, five.  
-- *İzah (“T5” seçiləndə):* T “ti” oxunur, səsdə yalnız “i” var. — Uyğun: E5. Səbəb: Səsdə tək “i” deyilir — bu, E-dir. Qayda: E — i; T — ti. Nümunə: E, five.  
-
-**Təkrar (yeni vəziyyət):**
-
-**Tapşırıq:** Kinoda qapıdakı işçi sənin sıranı deyir. Hansı sıradır?  
-**Səs:** I, two.  
-**Seçimlər:** E2 / D2 / I2 — **düzgün:** I2  
-**İpucu:** Hərfdən sonra rəqəm gəlir — hərfin oxunuşuna qulaq as.  
-**Düzgün olanda:** I — “ay”.  
-- *İzah (“E2” seçiləndə):* E “i” oxunur, səsdə “ay” var. — Uyğun: I2. Səbəb: Səsdəki “ay” — I-dir. Qayda: I — ay; E — i. Nümunə: I, two.  
-- *İzah (“D2” seçiləndə):* D “di” oxunur, səsdə “ay” var. — Uyğun: I2. Səbəb: Səsdəki “ay” — I-dir. Qayda: I — ay; D — di. Nümunə: I, two.  
-
-## Kart 7 — Hərfləri tut: Hərfləri tut
+## Kart 5 — Hərfləri tut: Hərfləri tut
 
 **Tapşırıq:** Eşitdiyin hərflərə toxun.  
-**Səs:** T, E, D.  
-**Hərflər:** T E D I V M  
-**Qəbul:** dəqiq: TED  
-**İpucu:** Hər hərfi eşidən kimi toxun; “i” və “ay” fərqinə qulaq as.  
-**Düzgün olanda:** T-E-D — çıxışlar konfransının adı.  
-- *İzah (başqa səhvdə):* Hərfləri bir-bir dinlə. — Uyğun: TED. Səbəb: Səsdə üç hərf var: ti, i, di. Qayda: E — i; I — ay. Nümunə: T, E, D.  
+**Səs:** G, P, S.  
+**Hərflər:** G P S A E V  
+**Qəbul:** dəqiq: GPS  
+**İpucu:** Hər hərfi eşidən kimi toxun; “ci” və “pi” səslərinə diqqət et.  
+**Düzgün olanda:** G-P-S — xəritədə yer tapan sistem.  
+- *İzah (başqa səhvdə):* Hərfləri bir-bir dinlə. — Uyğun: GPS. Səbəb: Səsdə üç hərf var: ci, pi, es. Qayda: G — ci; P — pi. Nümunə: G, P, S.  
 
 **Təkrar (yeni vəziyyət):**
 
 **Tapşırıq:** Eşitdiyin hərflərə toxun.  
-**Səs:** I, T.  
-**Hərflər:** I T E D F V  
-**Qəbul:** dəqiq: IT  
-**İpucu:** Hər hərfi eşidən kimi toxun; ilk hərfin oxunuşu “ay”dır.  
-**Düzgün olanda:** I-T — ofisin kompüter şöbəsi.  
-- *İzah (başqa səhvdə):* Hərfləri bir-bir dinlə. — Uyğun: IT. Səbəb: Səsdə iki hərf var: ay, ti. Qayda: I — ay; E — i. Nümunə: I, T.  
+**Səs:** L, I, S.  
+**Hərflər:** L I S E A F  
+**Qəbul:** dəqiq: LIS  
+**İpucu:** Hər hərfi eşidən kimi toxun; ortadakı hərfin oxunuşu “ay”dır.  
+**Düzgün olanda:** L-I-S — Lissabon hava limanının kodu.  
+- *İzah (başqa səhvdə):* Hərfləri bir-bir dinlə. — Uyğun: LIS. Səbəb: Səsdə üç hərf var: el, ay, es. Qayda: I — ay; E — i. Nümunə: L, I, S.  
+
+## Kart 6 — Yeni söz
+
+**D, J** — J — “cey”
+
+Oxunuşu: di, cey · IPA: /di/ · /dʒeɪ/
+
+Nümunə: **DJ** — DJ (di-cey)
+
+Qeyd: J — “cey”; G isə “ci”.
+
+## Kart 7 — Müəllim izahı
+
+G və J bizdə başqa cür oxunur.
+
+**1 · Necə oxunur?**
+- G · “ci”
+- J · “cey”
+
+**2 · Necə ayırırsan?**
+İkisi də “c” səsi ilə başlayır. G-nin sonunda “i”, J-nin sonunda “ey” var.
+
+Diqqət et: A — “ey”, J — “cey”: sonları eynidir, diqqətlə dinlə.
 
 ## Kart 8 — Səhnədə tap: Səhnədə tap
 
-**Tapşırıq:** Ofisin parkinqində üç zona var. Mühafizəçi sənin yerini deyir. Şəkildə həmin zonanı tap.  
-**Səs:** D, five.  
-**Seçimlər:** T5 zonası / D5 zonası / V5 zonası — **düzgün:** D5 zonası  
-**İpucu:** Üç hərf eyni səslə bitir — ilk səsə qulaq as.  
+**Tapşırıq:** Hava limanında üç qapı var. Elan sənin qapını deyir. Şəkildə həmin qapını tap.  
+**Səs:** J, four.  
+**Seçimlər:** G4 qapısı / J4 qapısı / A4 qapısı — **düzgün:** J4 qapısı  
+**İpucu:** “ci” ilə “cey”i ayır: sonunda “ey” var, yoxsa yox?  
+**Düzgün olanda:** J — “cey”.  
+- *İzah (“G4 qapısı” seçiləndə):* G — “ci”, səsdə “cey” var. — Uyğun: J4 qapısı. Səbəb: Səsdə “cey” deyilir — bu, J-dir. Qayda: J — cey; G — ci. Nümunə: J, four.  
+- *İzah (“A4 qapısı” seçiləndə):* A — “ey”, səsdə “cey” var. — Uyğun: J4 qapısı. Səbəb: Səsdə “cey” deyilir — bu, J-dir. Qayda: J — cey; A — ey. Nümunə: J, four.  
+
+**Təkrar (yeni vəziyyət):**
+
+**Tapşırıq:** Başqa terminaldasan. Elan sənin qapını deyir. Şəkildə həmin qapını tap.  
+**Səs:** G, two.  
+**Seçimlər:** J2 qapısı / E2 qapısı / G2 qapısı — **düzgün:** G2 qapısı  
+**İpucu:** “ci” ilə “cey”i ayır: sonunda “ey” var, yoxsa yox?  
+**Düzgün olanda:** G — “ci”.  
+- *İzah (“J2 qapısı” seçiləndə):* J — “cey”, səsdə “ci” var. — Uyğun: G2 qapısı. Səbəb: Səsdə “ci” deyilir — bu, G-dir. Qayda: G — ci; J — cey. Nümunə: G, two.  
+- *İzah (“E2 qapısı” seçiləndə):* E — “i”, səsdə “ci” var. — Uyğun: G2 qapısı. Səbəb: Səsdə “ci” deyilir — bu, G-dir. Qayda: G — ci; E — i. Nümunə: G, two.  
+
+## Kart 9 — Yeni söz
+
+**C, D** — C — “si”
+
+Oxunuşu: si, di · IPA: /si/ · /di/
+
+Nümunə: **CD** — CD (si-di)
+
+Qeyd: C — “si”, “ce” yox.
+
+## Kart 10 — Seç: Dinlə və seç
+
+**Tapşırıq:** Avtobusda sürücü sənin yerini deyir. Hansı yerdir?  
+**Səs:** D, seven.  
+**Seçimlər:** D7 / C7 / G7 — **düzgün:** D7  
+**İpucu:** Hərfdən sonra rəqəm gəlir — hərfin ilk səsinə qulaq as.  
 **Düzgün olanda:** D — “di”.  
-- *İzah (“T5 zonası” seçiləndə):* T — “ti”, səsdə “di” var. — Uyğun: D5 zonası. Səbəb: Səsdə “di” deyilir — bu, D-dir. Qayda: D — di; T — ti. Nümunə: D, five.  
-- *İzah (“V5 zonası” seçiləndə):* V — “vi”, səsdə “di” var. — Uyğun: D5 zonası. Səbəb: Səsdə “di” deyilir — bu, D-dir. Qayda: D — di; V — vi. Nümunə: D, five.  
+- *İzah (“C7” seçiləndə):* C “si” oxunur, səsdə “di” var. — Uyğun: D7. Səbəb: Səsdəki “di” — D-dir. Qayda: D — di; C — si. Nümunə: D, seven.  
+- *İzah (“G7” seçiləndə):* G “ci” oxunur, səsdə “di” var. — Uyğun: D7. Səbəb: Səsdəki “di” — D-dir. Qayda: D — di; G — ci. Nümunə: D, seven.  
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Ticarət mərkəzinin parkinqində üç zona var. Dostun yerini deyir. Şəkildə həmin zonanı tap.  
-**Səs:** V, two.  
-**Seçimlər:** V2 zonası / T2 zonası / E2 zonası — **düzgün:** V2 zonası  
-**İpucu:** Üç hərf eyni səslə bitir — ilk səsə qulaq as.  
-**Düzgün olanda:** V — “vi”.  
-- *İzah (“T2 zonası” seçiləndə):* T — “ti”, səsdə “vi” var. — Uyğun: V2 zonası. Səbəb: Səsdə “vi” deyilir — bu, V-dir. Qayda: V — vi; T — ti. Nümunə: V, two.  
-- *İzah (“E2 zonası” seçiləndə):* E — “i”, səsdə “vi” var. — Uyğun: V2 zonası. Səbəb: Səsdə “vi” deyilir — bu, V-dir. Qayda: V — vi; E — i. Nümunə: V, two.  
+**Tapşırıq:** Qatarda konduktor sənin vaqonunu deyir. Hansı vaqondur?  
+**Səs:** B, three.  
+**Seçimlər:** B3 / P3 / D3 — **düzgün:** B3  
+**İpucu:** Hərfdən sonra rəqəm gəlir — hərfin ilk səsinə qulaq as.  
+**Düzgün olanda:** B — “bi”.  
+- *İzah (“P3” seçiləndə):* P “pi” oxunur, səsdə “bi” var. — Uyğun: B3. Səbəb: Səsdəki “bi” — B-dir. Qayda: B — bi; P — pi. Nümunə: B, three.  
+- *İzah (“D3” seçiləndə):* D “di” oxunur, səsdə “bi” var. — Uyğun: B3. Səbəb: Səsdəki “bi” — B-dir. Qayda: B — bi; D — di. Nümunə: B, three.  
 
-## Kart 9 — Seç: Cütü ayır: E yoxsa I?
+## Kart 11 — Yeni söz
 
-**Tapşırıq:** Qatar biletində vaqonun hərfi var. Elan deyir. Hansı hərfdir?  
-**Səs:** E.  
-**Seçimlər:** I / E / T — **düzgün:** E  
-**İpucu:** Kartı xatırla: hansı hərf “i”, hansı “ay” oxunur?  
-**Düzgün olanda:** E — “i”.  
-- *İzah (“I” seçiləndə):* I “ay” oxunur, səsdə “i” var. — Uyğun: E. Səbəb: Səsdəki “i” — E-dir. Qayda: E — i; I — ay. Nümunə: E, I.  
-- *İzah (“T” seçiləndə):* T “ti” oxunur, səsdə yalnız “i” var. — Uyğun: E. Səbəb: Səsdə tək “i” deyilir — bu, E-dir. Qayda: E — i; T — ti. Nümunə: E, I.  
+**B, W** — W — “dabəlyu”
+
+Oxunuşu: bi, dabəlyu · IPA: /bi/ · /ˈdʌbəlju/
+
+Nümunə: **BMW** — BMW (bi-em-dabəlyu)
+
+Qeyd: W — “dabəlyu”, “ve” yox.
+
+## Kart 12 — Seç: Dinlə və seç
+
+**Tapşırıq:** Ofisin parkinqində mühafizəçi maşının markasını hərf-hərf deyir. Hansıdır?  
+**Səs:** B, M, W.  
+**Seçimlər:** BMV / BMW / PMW — **düzgün:** BMW  
+**İpucu:** Sonuncu hərf üç hecadır — kartı xatırla.  
+**Düzgün olanda:** B-M-W: W — “dabəlyu”.  
+- *İzah (“BMV” seçiləndə):* V “vi” oxunur, səsdə “dabəlyu” var. — Uyğun: BMW. Səbəb: Sonuncu hərf “dabəlyu”dur — W. Qayda: W — dabəlyu; V — vi. Nümunə: BMW  
+- *İzah (“PMW” seçiləndə):* P “pi” oxunur, səsdə “bi” var. — Uyğun: BMW. Səbəb: İlk hərf “bi”dir — B. Qayda: B — bi; P — pi. Nümunə: BMW  
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Konsertdə qapıdakı işçi sıranın hərfini deyir. Hansı hərfdir?  
-**Səs:** I.  
-**Seçimlər:** E / D / I — **düzgün:** I  
-**İpucu:** Kartı xatırla: hansı hərf “i”, hansı “ay” oxunur?  
-**Düzgün olanda:** I — “ay”.  
-- *İzah (“E” seçiləndə):* E “i” oxunur, səsdə “ay” var. — Uyğun: I. Səbəb: Səsdəki “ay” — I-dir. Qayda: I — ay; E — i. Nümunə: E, I.  
-- *İzah (“D” seçiləndə):* D “di” oxunur, səsdə “ay” var. — Uyğun: I. Səbəb: Səsdəki “ay” — I-dir. Qayda: I — ay; D — di. Nümunə: E, I.  
+**Tapşırıq:** Taksidə sürücü telefonunda nəyi açdığını deyir. Hansıdır?  
+**Səs:** G, P, S.  
+**Seçimlər:** JPS / GPS / GBS — **düzgün:** GPS  
+**İpucu:** İlk hərfin oxunuşuna qulaq as.  
+**Düzgün olanda:** G-P-S: G — “ci”.  
+- *İzah (“JPS” seçiləndə):* J “cey” oxunur, səsdə “ci” var. — Uyğun: GPS. Səbəb: İlk hərf “ci”dir — G. Qayda: G — ci; J — cey. Nümunə: GPS  
+- *İzah (“GBS” seçiləndə):* B “bi” oxunur, səsdə “pi” var. — Uyğun: GPS. Səbəb: Ortadakı hərf “pi”dir — P. Qayda: P — pi; B — bi. Nümunə: GPS  
+
+## Kart 13 — Hərfləri tut: Hərfləri tut
+
+**Tapşırıq:** Eşitdiyin hərflərə toxun.  
+**Səs:** C, N, N.  
+**Hərflər:** C N N S G E  
+**Qəbul:** dəqiq: CNN  
+**İpucu:** Hər hərfi eşidən kimi toxun; “si” və “ci” fərqinə qulaq as.  
+**Düzgün olanda:** C-N-N — xəbər kanalı.  
+- *İzah (başqa səhvdə):* Hərfləri bir-bir dinlə. — Uyğun: CNN. Səbəb: Səsdə üç hərf var: si, en, en. Qayda: C — si; G — ci. Nümunə: C, N, N.  
+
+**Təkrar (yeni vəziyyət):**
+
+**Tapşırıq:** Eşitdiyin hərflərə toxun.  
+**Səs:** B, B, C.  
+**Hərflər:** B B C P D G  
+**Qəbul:** dəqiq: BBC  
+**İpucu:** Hər hərfi eşidən kimi toxun; “bi” və “pi” fərqinə qulaq as.  
+**Düzgün olanda:** B-B-C — xəbər kanalı.  
+- *İzah (başqa səhvdə):* Hərfləri bir-bir dinlə. — Uyğun: BBC. Səbəb: Səsdə üç hərf var: bi, bi, si. Qayda: B — bi; P — pi. Nümunə: B, B, C.  
 
 ## Nəticə
 
-Dərs 3 · 2-ci hissə tamamlandı — E ilə I-ni ayırırsan və hərfli nömrələri eşidib yazırsan.
+Dərs 3 · 2-ci hissə tamamlandı — U A, G P, J, C D, B W hərflərini tanıyırsan, G ilə J-ni ayırırsan.
 
-- Tanıma: Eşitdiyin hərfi tanımaq, E ilə I-ni ayırmaq
-- Yazı: Maşın nömrəsini eşidib yazmaq
+- Tanıma: Eşitdiyin hərfi və qısaltmanı tanımaq
 
-Növbəti hissə — U A, G P, J: USA, GPS, DJ.
+Növbəti hissə — O K, H, Q R, Y Z və hərfləri özün deyirsən.
 
 ## Lüğətim
 
 | Söz | Tərcümə | Nümunə |
 |---|---|---|
-| E, I | i, ay | E, I. — i, ay |
+| U, A | yu, ey | USA — ABŞ |
+| G, P | ci, pi | GPS — GPS |
+| D, J | di, cey | DJ — DJ |
+| C, D | si, di | CD — CD |
+| B, W | bi, dabəlyu | BMW — BMW |

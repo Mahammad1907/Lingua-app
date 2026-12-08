@@ -27,8 +27,8 @@ Qeyd: Ölkənin adı böyük hərflə yazılır; vurğu sondadır.
 **Qəbul:** məna:  — nümunə: I'm from Azerbaijan. · öz məlumatı: /^(?:i'?m|i am)\s+from\s+(?!(?:azerbaijani|turkish|russian|georgian|english|american|german|french|british|azeri)\b)(?:the\s+)?\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2}(?:\s*,\s*(?:the\s+)?\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2})?\s*[.!]?(?:\s*and you\s*\??)?$/  
 **İpucu:** Azərbaycancadakı “-dan” ingiliscə yerin adından əvvəl ayrıca gəlir.  
 **Düzgün olanda:** Haradan olduğunu dedin.  
-- *İzah (başqa səhvdə):* Haradan olduğunu deyəndə “from” lazımdır. — Uyğun: I'm from Azerbaijan. Səbəb: Azərbaycancada “-dan” şəkilçidir; ingiliscə yerin adından əvvəl ayrıca “from” gəlir. Qayda: I'm from Ganja. — haradan; I'm fine. — hal. Nümunə: Where are you from? — I'm from Azerbaijan.  
-- *İzah (başqa səhvdə):* I-dan sonra am lazımdır. — Uyğun: I'm from Azerbaijan. Səbəb: Azərbaycancada “-am” şəkilçidir, ingiliscə I-dan sonra ayrıca gəlir. Qayda: I'm from Ganja. — düzdür; I from Ganja. — olmur. Nümunə: Where are you from? — I'm from Azerbaijan.  
+- *İzah (başqa səhvdə):* Haradan olduğunu deyəndə “from” lazımdır. — Uyğun: I'm from Azerbaijan. Səbəb: Azərbaycancada “-dan” şəkilçidir; ingiliscə yerin adından əvvəl ayrıca “from” gəlir. Qayda: I'm from Baku. — haradan; I'm fine. — hal. Nümunə: Where are you from? — I'm from Azerbaijan.  
+- *İzah (başqa səhvdə):* I-dan sonra am lazımdır. — Uyğun: I'm from Azerbaijan. Səbəb: Azərbaycancada “-am” şəkilçidir, ingiliscə I-dan sonra ayrıca gəlir. Qayda: I'm from Baku. — düzdür; I from Baku. — olmur. Nümunə: Where are you from? — I'm from Azerbaijan.  
 - *İzah (başqa səhvdə):* I'm from + ölkə və ya şəhər. — Uyğun: I'm from Azerbaijan. Səbəb: Sual haradan olduğunu soruşur — I’m from və yerin adı. Qayda: I'm from Azerbaijan. — haradan; My name is [ad] — ad. Nümunə: Where are you from? — I'm from Baku.  
 
 **Təkrar (yeni vəziyyət):**
@@ -38,9 +38,9 @@ Qeyd: Ölkənin adı böyük hərflə yazılır; vurğu sondadır.
 **Qəbul:** məna:  — nümunə: I'm from Azerbaijan. · öz məlumatı: /^(?:i'?m|i am)\s+from\s+(?!(?:azerbaijani|turkish|russian|georgian|english|american|german|french|british|azeri)\b)(?:the\s+)?\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2}(?:\s*,\s*(?:the\s+)?\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2})?\s*[.!]?(?:\s*and you\s*\??)?$/  
 **İpucu:** Cavabı “mən” sözü ilə başla, yerin adından əvvəl “-dan” sözünü unutma.  
 **Düzgün olanda:** Haradan olduğunu dedin.  
-- *İzah (başqa səhvdə):* Haradan olduğunu deyəndə “from” lazımdır. — Uyğun: I'm from Azerbaijan. Səbəb: Azərbaycancada “-dan” şəkilçidir; ingiliscə yerin adından əvvəl ayrıca “from” gəlir. Qayda: I'm from Ganja. — haradan; I'm fine. — hal. Nümunə: Where are you from? — I'm from Azerbaijan.  
-- *İzah (başqa səhvdə):* I-dan sonra am lazımdır. — Uyğun: I'm from Azerbaijan. Səbəb: Azərbaycancada “-am” şəkilçidir, ingiliscə I-dan sonra ayrıca gəlir. Qayda: I'm from Ganja. — düzdür; I from Ganja. — olmur. Nümunə: Where are you from? — I'm from Azerbaijan.  
-- *İzah (başqa səhvdə):* I'm from + ölkə və ya şəhər. — Uyğun: I'm from Azerbaijan. Səbəb: Sual haradan olduğunu soruşur — I’m from və yerin adı. Qayda: I'm from Azerbaijan. — haradan; I'm fine. — hal. Nümunə: Where are you from? — I'm from Ganja.  
+- *İzah (başqa səhvdə):* Haradan olduğunu deyəndə “from” lazımdır. — Uyğun: I'm from Azerbaijan. Səbəb: Azərbaycancada “-dan” şəkilçidir; ingiliscə yerin adından əvvəl ayrıca “from” gəlir. Qayda: I'm from Baku. — haradan; I'm fine. — hal. Nümunə: Where are you from? — I'm from Azerbaijan.  
+- *İzah (başqa səhvdə):* I-dan sonra am lazımdır. — Uyğun: I'm from Azerbaijan. Səbəb: Azərbaycancada “-am” şəkilçidir, ingiliscə I-dan sonra ayrıca gəlir. Qayda: I'm from Baku. — düzdür; I from Baku. — olmur. Nümunə: Where are you from? — I'm from Azerbaijan.  
+- *İzah (başqa səhvdə):* I'm from + ölkə və ya şəhər. — Uyğun: I'm from Azerbaijan. Səbəb: Sual haradan olduğunu soruşur — I’m from və yerin adı. Qayda: I'm from Azerbaijan. — haradan; I'm fine. — hal. Nümunə: Where are you from? — I'm from Baku.  
 
 ## Kart 4 — Sözü tamamla: Sözü tamamla
 
@@ -55,12 +55,12 @@ Qeyd: Ölkənin adı böyük hərflə yazılır; vurğu sondadır.
 **Təkrar (yeni vəziyyət):**
 
 **Tapşırıq:** Kafedə oğlan yeni tanışa haradan olduğunu deyir. Hansı söz çatmır?  
-**Cümlə:** I'm ___ Ganja.  
+**Cümlə:** I'm ___ Baku.  
 **Seçimlər:** is / from / my — **düzgün:** from  
 **İpucu:** Azərbaycancada bu, şəhərin sonuna şəkilçi kimi qoşulur.  
-**Düzgün olanda:** from — “-dan”: I’m from Ganja.  
-- *İzah (“is” seçiləndə):* I’m-dan sonra “is” gəlmir. — Uyğun: from. Səbəb: I’m artıq “mən [ad]-am” deməkdir; haradan — from. Qayda: I'm from Ganja. — düzdür; I'm is Ganja. — olmur. Nümunə: I'm from Ganja.  
-- *İzah (“my” seçiləndə):* “my” — mənim; burada haradan olduğunu deyir. — Uyğun: from. Səbəb: Haradan olduğunu deyəndə “from” gəlir. Qayda: I'm from Ganja. — haradan; My name is [ad] — ad. Nümunə: I'm from Ganja.  
+**Düzgün olanda:** from — “-dan”: I’m from Baku.  
+- *İzah (“is” seçiləndə):* I’m-dan sonra “is” gəlmir. — Uyğun: from. Səbəb: I’m artıq “mən [ad]-am” deməkdir; haradan — from. Qayda: I'm from Baku. — düzdür; I'm is Baku. — olmur. Nümunə: I'm from Baku.  
+- *İzah (“my” seçiləndə):* “my” — mənim; burada haradan olduğunu deyir. — Uyğun: from. Səbəb: Haradan olduğunu deyəndə “from” gəlir. Qayda: I'm from Baku. — haradan; My name is [ad] — ad. Nümunə: I'm from Baku.  
 
 ## Kart 5 — Yeni söz
 
@@ -75,16 +75,16 @@ Qeyd: Qarşındakı ilə eyni olanda deyilir; “You too” isə “sənə də�
 ## Kart 6 — Cavab cütü: Cavab cütü
 
 **Tapşırıq:** Dil klubunda söhbət. Hər cümləyə uyğun cavabı qoş.  
-**Cütlər:** Where are you from? — I'm from Ganja.; I'm from Baku. — Me too!; Nice to meet you. — You too. · artıq: I'm fine, thanks.  
+**Cütlər:** Where are you from? — I'm from Paris.; I'm from Baku. — Me too!; Nice to meet you. — You too. · artıq: I'm fine, thanks.  
 **Düzgün olanda:** Hər cümləyə uyğun cavabı tapdın.  
-- *İzah (başqa səhvdə):* Bir cavab yerində deyil. — Uyğun: Where are you from? → I'm from Ganja.; I'm from Baku. → Me too!; Nice to meet you. → You too. Səbəb: Sual, eyni yer və tanışlıq fərqli cavab istəyir. Qayda: Me too! — mən də; You too. — sənə də. Nümunə: I'm from Baku. — Me too!  
+- *İzah (başqa səhvdə):* Bir cavab yerində deyil. — Uyğun: Where are you from? → I'm from Paris.; I'm from Baku. → Me too!; Nice to meet you. → You too. Səbəb: Sual, eyni yer və tanışlıq fərqli cavab istəyir. Qayda: Me too! — mən də; You too. — sənə də. Nümunə: I'm from Baku. — Me too!  
 
 **Təkrar (yeni vəziyyət):**
 
 **Tapşırıq:** Hostelin mətbəxində söhbət. Hər cümləyə uyğun cavabı qoş.  
-**Cütlər:** Hi! I'm from Azerbaijan. — Me too!; How are you? — I'm fine, thanks.; Where are you from? — I'm from Lankaran. · artıq: You too.  
+**Cütlər:** Hi! I'm from Azerbaijan. — Me too!; How are you? — I'm fine, thanks.; Where are you from? — I'm from Tbilisi. · artıq: You too.  
 **Düzgün olanda:** Hər cümləyə uyğun cavabı tapdın.  
-- *İzah (başqa səhvdə):* Bir cavab yerində deyil. — Uyğun: Hi! I'm from Azerbaijan. → Me too!; How are you? → I'm fine, thanks.; Where are you from? → I'm from Lankaran. Səbəb: Eyni yer, hal və sual fərqli cavab istəyir. Qayda: Me too! — mən də; I'm fine, thanks. — hal. Nümunə: I'm from Azerbaijan. — Me too!  
+- *İzah (başqa səhvdə):* Bir cavab yerində deyil. — Uyğun: Hi! I'm from Azerbaijan. → Me too!; How are you? → I'm fine, thanks.; Where are you from? → I'm from Tbilisi. Səbəb: Eyni yer, hal və sual fərqli cavab istəyir. Qayda: Me too! — mən də; I'm fine, thanks. — hal. Nümunə: I'm from Azerbaijan. — Me too!  
 
 ## Kart 7 — Dialoqu tamamla: Dialoqu tamamla
 
@@ -98,19 +98,19 @@ Qeyd: Qarşındakı ilə eyni olanda deyilir; “You too” isə “sənə də�
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** İş yoldaşın haradan olduğunu yazdı. Sən də Gəncədənsən. Qısa cavab yaz.  
-**Yazışma (İş yoldaşı):** “I'm from Ganja.”  
-**Qəbul:** dəqiq: Me too! / Me too. / Me too! I'm from Ganja. / Me too. I'm from Ganja.  
+**Tapşırıq:** İş yoldaşın haradan olduğunu yazdı. Sən də Bakıdansan. Qısa cavab yaz.  
+**Yazışma (İş yoldaşı):** “I'm from Baku.”  
+**Qəbul:** dəqiq: Me too! / Me too. / Me too! I'm from Baku. / Me too. I'm from Baku.  
 **İpucu:** Sən də eyni şəhərdənsən — “mən də” necə deyilir?  
 **Düzgün olanda:** Me too — sən də oradansan.  
-- *İzah (başqa səhvdə):* “You too” — sənə də; burada “mən də” lazımdır. — Uyğun: Me too! Səbəb: O, Gəncədən olduğunu dedi; sən də — “mən də”. Qayda: Me too! — mən də; You too. — sənə də. Nümunə: I'm from Ganja. — Me too!  
-- *İzah (başqa səhvdə):* Me too! — Uyğun: Me too! Səbəb: Burada qısa cavab istənir: sən də Gəncədənsən. Qayda: Me too! — qısa cavab; I'm from Ganja. — tam cümlə. Nümunə: I'm from Ganja. — Me too!  
+- *İzah (başqa səhvdə):* “You too” — sənə də; burada “mən də” lazımdır. — Uyğun: Me too! Səbəb: O, Bakıdan olduğunu dedi; sən də — “mən də”. Qayda: Me too! — mən də; You too. — sənə də. Nümunə: I'm from Baku. — Me too!  
+- *İzah (başqa səhvdə):* Me too! — Uyğun: Me too! Səbəb: Burada qısa cavab istənir: sən də Bakıdansan. Qayda: Me too! — qısa cavab; I'm from Baku. — tam cümlə. Nümunə: I'm from Baku. — Me too!  
 
 ## Kart 8 — Səslə cavab: Haradan olduğunu soruş
 
 **Tapşırıq:** Klubda yeni tanışla salamlaşdın, adını da bilirsən. Haradan olduğunu soruş.  
 **Qəbul:** məna: askFrom — nümunə: Where are you from?  
-**İpucu:** Bu dərsin ilk sualını xatırla.  
+**İpucu:** 1-ci hissənin ilk sualını xatırla.  
 **Düzgün olanda:** Haradan olduğunu soruşdun.  
 - *İzah (cavab “askName” işini görəndə):* Adını artıq bilirsən — haradan olduğunu soruş. — Uyğun: Where are you from? Səbəb: Ad yox, haradan olduğu lazımdır. Qayda: Where are you from? — haradan; What's your name? — ad. Nümunə: Hello! Where are you from?  
 - *İzah (başqa səhvdə):* Where are you from? — Uyğun: Where are you from? Səbəb: Haradan olduğunu soruşursan: Where are you from? Qayda: Where are you from? — haradan; How are you? — hal. Nümunə: Hi! Where are you from?  
@@ -119,7 +119,7 @@ Qeyd: Qarşındakı ilə eyni olanda deyilir; “You too” isə “sənə də�
 
 **Tapşırıq:** Hostelin mətbəxində yeni tanışla çay içirsən. Haradan olduğunu soruş.  
 **Qəbul:** məna: askFrom — nümunə: Where are you from?  
-**İpucu:** Bu dərsin ilk sualını xatırla.  
+**İpucu:** 1-ci hissənin ilk sualını xatırla.  
 **Düzgün olanda:** Haradan olduğunu soruşdun.  
 - *İzah (cavab “askFeeling” işini görəndə):* Hal yox, haradan olduğunu soruş. — Uyğun: Where are you from? Səbəb: Hal yox, haradan olduğu lazımdır. Qayda: Where are you from? — haradan; How are you? — hal. Nümunə: Hi! Where are you from?  
 - *İzah (başqa səhvdə):* Where are you from? — Uyğun: Where are you from? Səbəb: Haradan olduğunu soruşursan: Where are you from? Qayda: Where are you from? — haradan; What's your name? — ad. Nümunə: Hi! Where are you from?  

@@ -3,8 +3,8 @@ const assert = require('node:assert/strict');
 const L = require('../../src/utils/designLesson.ts');
 module.exports = (rejects, find) => {
   const accepts = (id, value, voice = false) => assert.equal(L.gradeText(find(id), value, voice).status, 'correct', `${id}: “${value}” must be accepted`);
-  rejects('u3d1_c05', "I'm Ganja.");
-  rejects('u3d1_c05', 'I from Ganja.');
+  rejects('u3d1_c05', "I'm Baku.");
+  rejects('u3d1_c05', 'I from Baku.');
   rejects('u3d1_c07', "I'm Azerbaijan.", true);
   rejects('u3d1_c07', 'I from Azerbaijan.', true);
   rejects('u3d1_c07', "I'm from Azerbaijani.");

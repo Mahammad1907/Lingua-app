@@ -90,9 +90,9 @@ export const lesson7: DesignLesson = {
       review: {
         title: 'Cavab cütü', why: 'Hər suala uyğun qısa cavabı tapdın.',
         prompt: 'Hostelin mətbəxində suallar.\nSuala toxun, sonra onun cavabını seç.',
-        rows: [{ en: 'Do you speak French?', az: "No, I don't.", from: 'other' }, { en: 'Are you from Iran?', az: 'Yes, I am.', from: 'G' }, { en: 'Where do you live?', az: 'I live in Ganja.', from: 'B' }],
+        rows: [{ en: 'Do you speak French?', az: "No, I don't.", from: 'other' }, { en: 'Are you from Iran?', az: 'Yes, I am.', from: 'G' }, { en: 'Where do you live?', az: 'I live in Baku.', from: 'B' }],
         extra: ['More slowly, please.'],
-        variants: [other('Bir sualın cavabı yerində deyil.', ex("Do you speak French? — No, I don't.; Are you from Iran? — Yes, I am.; Where do you live? — I live in Ganja.", '“Do you” sualına “do” ilə, “Are you” sualına “am” ilə cavab verilir.', "Do you speak French? — No, I don't.; Are you from Iran? — Yes, I am.", "Do you speak French? — No, I don't."))],
+        variants: [other('Bir sualın cavabı yerində deyil.', ex("Do you speak French? — No, I don't.; Are you from Iran? — Yes, I am.; Where do you live? — I live in Baku.", '“Do you” sualına “do” ilə, “Are you” sualına “am” ilə cavab verilir.', "Do you speak French? — No, I don't.; Are you from Iran? — Yes, I am.", "Do you speak French? — No, I don't."))],
       },
     },
     {

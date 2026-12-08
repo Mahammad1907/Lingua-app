@@ -72,10 +72,10 @@ Diqqət et: Adı hərf-hərf de, sonra at və dot.
 ## Kart 6 — Söhbəti sırala: Söhbəti sırala
 
 **Tapşırıq:** Ofisdə e-poçt mübadiləsi. Balonlara toxun, söhbəti sıraya düz.  
-**Düzgün sıra:** 1. What's your email? → 2. It's ganja five at mail dot com. → 3. Ganja? How do you spell it? → 4. G-A-N-J-A five at mail dot com.  
+**Düzgün sıra:** 1. What's your email? → 2. It's paris five at mail dot com. → 3. Paris? How do you spell it? → 4. P-A-R-I-S five at mail dot com.  
 **İpucu:** Əvvəl sual gəlir; sözü tanımayan nə soruşur?  
 **Düzgün olanda:** Sual, ünvan, hərf-hərf xahişi və hərflər düz sıradadır.  
-- *İzah (başqa səhvdə):* Söhbətin sırası düz deyil. — Uyğun: What's your email? → It's ganja five at mail dot com. → Ganja? How do you spell it? → G-A-N-J-A five at mail dot com. Səbəb: Sual, ünvan, hərf-hərf xahişi, sonra hərflər. Qayda: How do you spell it? — xahiş; G-A-N-J-A — hərflər. Nümunə: What's your email?  
+- *İzah (başqa səhvdə):* Söhbətin sırası düz deyil. — Uyğun: What's your email? → It's paris five at mail dot com. → Paris? How do you spell it? → P-A-R-I-S five at mail dot com. Səbəb: Sual, ünvan, hərf-hərf xahişi, sonra hərflər. Qayda: How do you spell it? — xahiş; P-A-R-I-S — hərflər. Nümunə: What's your email?  
 
 **Təkrar (yeni vəziyyət):**
 
@@ -92,7 +92,7 @@ Diqqət et: Adı hərf-hərf de, sonra at və dot.
 **Qəbul:** məna:  — nümunə: It's K-B at mail dot com. · öz məlumatı: /^(?:(?:it'?s|it is|my email is)\s+)?[\p{L}\d ._-]+?(?:\s*@\s*|\s+at\s+)[\p{L}\d_-]+(?:\s*\.\s*|\s+dot\s+)\p{L}{2,}[.!]?$/  
 **İpucu:** Ünvanı hərf-hərf de; işarələri ingiliscə de.  
 **Düzgün olanda:** Ünvanını dedin: @ — at, nöqtə — dot.  
-- *İzah (başqa səhvdə):* It's [ad] at mail dot com. — Uyğun: It's K-B at mail dot com. Səbəb: @ “at”, nöqtə “dot” deyilir, “et” və “nöqtə” yox. Qayda: at — @; dot — nöqtə. Nümunə: It's G-A-N-J-A five at mail dot com.  
+- *İzah (başqa səhvdə):* It's [ad] at mail dot com. — Uyğun: It's K-B at mail dot com. Səbəb: @ “at”, nöqtə “dot” deyilir, “et” və “nöqtə” yox. Qayda: at — @; dot — nöqtə. Nümunə: It's P-A-R-I-S five at mail dot com.  
 
 **Təkrar (yeni vəziyyət):**
 
@@ -107,21 +107,21 @@ Diqqət et: Adı hərf-hərf de, sonra at və dot.
 
 **Tapşırıq:** Kurs yoldaşın mesaj yazır. Öz e-poçtunu yaz (istəsən, uydurma).  
 **Yazışma (Kurs yoldaşı):** “Hi! What's your email?”  
-**Qəbul:** məna:  — nümunə: ganja5@mail.com · öz məlumatı: /^(?:(?:it'?s|my email is)\s+)?[\w.+-]+@[\w-]+(?:\.[\w-]+)+\.?$/  
+**Qəbul:** məna:  — nümunə: paris5@mail.com · öz məlumatı: /^(?:(?:it'?s|my email is)\s+)?[\w.+-]+@[\w-]+(?:\.[\w-]+)+\.?$/  
 **İpucu:** Ünvanı işarələrlə yaz: @ və nöqtə.  
 **Düzgün olanda:** E-poçtunu yazdın: @ və nöqtə ilə.  
-- *İzah (başqa səhvdə):* Sözlər yox, işarələr yaz: @ və nöqtə. — Uyğun: ganja5@mail.com. Səbəb: “at” @ ilə, “dot” nöqtə ilə yazılır. Qayda: at — @; dot — nöqtə. Nümunə: It's K-B at mail dot com.  
-- *İzah (başqa səhvdə):* Ünvanı yoxla. — Uyğun: ganja5@mail.com. Səbəb: Ünvanda @ və nöqtə olur, boşluq olmur. Qayda: at — @; dot — nöqtə. Nümunə: It's K-B at mail dot com.  
+- *İzah (başqa səhvdə):* Sözlər yox, işarələr yaz: @ və nöqtə. — Uyğun: paris5@mail.com. Səbəb: “at” @ ilə, “dot” nöqtə ilə yazılır. Qayda: at — @; dot — nöqtə. Nümunə: It's K-B at mail dot com.  
+- *İzah (başqa səhvdə):* Ünvanı yoxla. — Uyğun: paris5@mail.com. Səbəb: Ünvanda @ və nöqtə olur, boşluq olmur. Qayda: at — @; dot — nöqtə. Nümunə: It's K-B at mail dot com.  
 
 **Təkrar (yeni vəziyyət):**
 
 **Tapşırıq:** Yeni iş yoldaşı mesaj yazır. Öz e-poçtunu yaz (istəsən, uydurma).  
 **Yazışma (Yeni iş yoldaşı):** “Hello! Email, please.”  
-**Qəbul:** məna:  — nümunə: ganja5@mail.com · öz məlumatı: /^(?:(?:it'?s|my email is)\s+)?[\w.+-]+@[\w-]+(?:\.[\w-]+)+\.?$/  
+**Qəbul:** məna:  — nümunə: paris5@mail.com · öz məlumatı: /^(?:(?:it'?s|my email is)\s+)?[\w.+-]+@[\w-]+(?:\.[\w-]+)+\.?$/  
 **İpucu:** Ünvanı işarələrlə yaz: @ və nöqtə.  
 **Düzgün olanda:** E-poçtunu yazdın: @ və nöqtə ilə.  
-- *İzah (başqa səhvdə):* Sözlər yox, işarələr yaz: @ və nöqtə. — Uyğun: ganja5@mail.com. Səbəb: “at” @ ilə, “dot” nöqtə ilə yazılır. Qayda: at — @; dot — nöqtə. Nümunə: It's K-B at mail dot com.  
-- *İzah (başqa səhvdə):* Ünvanı yoxla. — Uyğun: ganja5@mail.com. Səbəb: Ünvanda @ və nöqtə olur, boşluq olmur. Qayda: at — @; dot — nöqtə. Nümunə: It's K-B at mail dot com.  
+- *İzah (başqa səhvdə):* Sözlər yox, işarələr yaz: @ və nöqtə. — Uyğun: paris5@mail.com. Səbəb: “at” @ ilə, “dot” nöqtə ilə yazılır. Qayda: at — @; dot — nöqtə. Nümunə: It's K-B at mail dot com.  
+- *İzah (başqa səhvdə):* Ünvanı yoxla. — Uyğun: paris5@mail.com. Səbəb: Ünvanda @ və nöqtə olur, boşluq olmur. Qayda: at — @; dot — nöqtə. Nümunə: It's K-B at mail dot com.  
 
 ## Kart 9 — Sözü tamamla: Sözü tamamla
 
@@ -135,13 +135,13 @@ Diqqət et: Adı hərf-hərf de, sonra at və dot.
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Qız e-poçtunu deyir: ganja5@mail.com. Hansı söz çatmır?  
-**Cümlə:** It's G-A-N-J-A five at mail ___ com.  
+**Tapşırıq:** Qız e-poçtunu deyir: paris5@mail.com. Hansı söz çatmır?  
+**Cümlə:** It's P-A-R-I-S five at mail ___ com.  
 **Seçimlər:** dot / nöqtə / at — **düzgün:** dot  
 **İpucu:** Nöqtə ingiliscə necə deyilir? Azərbaycanca sözə aldanma.  
 **Düzgün olanda:** . — dot.  
-- *İzah (“nöqtə” seçiləndə):* İngiliscə ünvanda nöqtə “dot” deyilir. — Uyğun: dot. Səbəb: Nöqtə ingiliscə “dot” deyilir. Qayda: dot — nöqtə; at — @. Nümunə: It's G-A-N-J-A five at mail dot com.  
-- *İzah (“at” seçiləndə):* “at” @ işarəsidir. — Uyğun: dot. Səbəb: Bu yerdə nöqtə var, @ yox. Qayda: at — @; dot — nöqtə. Nümunə: It's G-A-N-J-A five at mail dot com.  
+- *İzah (“nöqtə” seçiləndə):* İngiliscə ünvanda nöqtə “dot” deyilir. — Uyğun: dot. Səbəb: Nöqtə ingiliscə “dot” deyilir. Qayda: dot — nöqtə; at — @. Nümunə: It's P-A-R-I-S five at mail dot com.  
+- *İzah (“at” seçiləndə):* “at” @ işarəsidir. — Uyğun: dot. Səbəb: Bu yerdə nöqtə var, @ yox. Qayda: at — @; dot — nöqtə. Nümunə: It's P-A-R-I-S five at mail dot com.  
 
 ## Kart 10 — Formanı doldur: Formanı doldur
 
@@ -149,23 +149,23 @@ Diqqət et: Adı hərf-hərf de, sonra at və dot.
 **Forma:** Yeni işçi — Ofis qeydiyyatı  
 **First name:** məna:  — nümunə: [ad]  
 **Last name:** məna:  — nümunə: Mammadova  
-**Email:** məna:  — nümunə: ganja5@mail.com  
+**Email:** məna:  — nümunə: paris5@mail.com  
 **İpucu:** Hər sətrin başlığını oxu; e-poçtda @ və nöqtə olmalıdır.  
 **Düzgün olanda:** Adını, soyadını və e-poçtunu yazdın.  
 - *İzah (“First name” səhv olanda):* Uyğun: [ad]. Səbəb: Bu sətirdə yalnız adın lazımdır. Qayda: First name — adın; Last name — soyadın. Nümunə: My first name is [ad]  
 - *İzah (“Last name” səhv olanda):* Uyğun: Mammadova. Səbəb: Bu sətirdə yalnız soyadın lazımdır. Qayda: First name — adın; Last name — soyadın. Nümunə: My last name is Mammadova.  
-- *İzah (“Email” səhv olanda):* Uyğun: ganja5@mail.com. Səbəb: Ünvanda @ və nöqtə olur, söz yox. Qayda: at — @; dot — nöqtə. Nümunə: It's K-B at mail dot com.  
+- *İzah (“Email” səhv olanda):* Uyğun: paris5@mail.com. Səbəb: Ünvanda @ və nöqtə olur, söz yox. Qayda: at — @; dot — nöqtə. Nümunə: It's K-B at mail dot com.  
 
 **Təkrar (yeni vəziyyət):**
 
 **Tapşırıq:** Kitabxanaya yazılırsan. Vərəqi doldur (istəsən, uydurma e-poçt yaz).  
 **Forma:** Kitabxana — Yeni oxucu  
-**Email:** məna:  — nümunə: ganja5@mail.com  
+**Email:** məna:  — nümunə: paris5@mail.com  
 **Last name:** məna:  — nümunə: Mammadova  
 **First name:** məna:  — nümunə: [ad]  
 **İpucu:** Hər sətrin başlığını oxu; sıra fərqli ola bilər.  
 **Düzgün olanda:** Adını, soyadını və e-poçtunu yazdın.  
-- *İzah (“Email” səhv olanda):* Uyğun: ganja5@mail.com. Səbəb: Ünvanda @ və nöqtə olur, söz yox. Qayda: at — @; dot — nöqtə. Nümunə: It's K-B at mail dot com.  
+- *İzah (“Email” səhv olanda):* Uyğun: paris5@mail.com. Səbəb: Ünvanda @ və nöqtə olur, söz yox. Qayda: at — @; dot — nöqtə. Nümunə: It's K-B at mail dot com.  
 - *İzah (“Last name” səhv olanda):* Uyğun: Mammadova. Səbəb: Bu sətirdə yalnız soyadın lazımdır. Qayda: Last name — soyadın; First name — adın. Nümunə: My last name is Mammadova.  
 - *İzah (“First name” səhv olanda):* Uyğun: [ad]. Səbəb: Bu sətirdə yalnız adın lazımdır. Qayda: Last name — soyadın; First name — adın. Nümunə: My first name is [ad]  
 

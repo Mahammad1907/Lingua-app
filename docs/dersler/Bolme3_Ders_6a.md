@@ -86,9 +86,9 @@ Diqqət et: Biz “-da” hissəsini sonda deyirik. İngiliscə in şəhərdən 
 **Qəbul:** məna:  — nümunə: I live in [şəhər] · öz məlumatı: /^i\s+live\s+(?:in\s+(?!he(?:re)\b)(?:the\s+)?\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2}(?:\s*,\s*(?:the\s+)?\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2})?|he(?:re))\s*[.!]?$/  
 **İpucu:** “-da” ingiliscə şəhərdən əvvəl ayrıca gəlir.  
 **Düzgün olanda:** Harada yaşadığını dedin.  
-- *İzah (başqa səhvdə):* Şəhərdən əvvəl “in” gəlir. — Uyğun: I live in Baku. Səbəb: Şəhərdə yaşayırsan — “in”: Bakıda. Qayda: I live in Baku. — düzdür; I live at Baku. — olmur. Nümunə: Where do you live? — I live in Ganja.  
-- *İzah (başqa səhvdə):* Burada I-dan sonra birbaşa live gəlir. — Uyğun: I live in Baku. Səbəb: “yaşayıram” üçün I-dan sonra am lazım deyil: I live. Qayda: I live in Baku. — düzdür; I'm live in Baku. — olmur. Nümunə: Where do you live? — I live in Ganja.  
-- *İzah (başqa səhvdə):* I live in + şəhər. — Uyğun: I live in [şəhər]. Səbəb: Harada yaşadığını I live in ilə deyirsən. Qayda: I live in Baku. — yaşayıram; I'm from Baku. — Bakıdanam. Nümunə: Where do you live? — I live in Ganja.  
+- *İzah (başqa səhvdə):* Şəhərdən əvvəl “in” gəlir. — Uyğun: I live in Baku. Səbəb: Şəhərdə yaşayırsan — “in”: Bakıda. Qayda: I live in Baku. — düzdür; I live at Baku. — olmur. Nümunə: Where do you live? — I live in London.  
+- *İzah (başqa səhvdə):* Burada I-dan sonra birbaşa live gəlir. — Uyğun: I live in Baku. Səbəb: “yaşayıram” üçün I-dan sonra am lazım deyil: I live. Qayda: I live in Baku. — düzdür; I'm live in Baku. — olmur. Nümunə: Where do you live? — I live in Berlin.  
+- *İzah (başqa səhvdə):* I live in + şəhər. — Uyğun: I live in [şəhər]. Səbəb: Harada yaşadığını I live in ilə deyirsən. Qayda: I live in Baku. — yaşayıram; I'm from Baku. — Bakıdanam. Nümunə: Where do you live? — I live in London.  
 
 **Təkrar (yeni vəziyyət):**
 
@@ -97,14 +97,14 @@ Diqqət et: Biz “-da” hissəsini sonda deyirik. İngiliscə in şəhərdən 
 **Qəbul:** məna:  — nümunə: I live in [şəhər] · öz məlumatı: /^i\s+live\s+(?:in\s+(?!he(?:re)\b)(?:the\s+)?\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2}(?:\s*,\s*(?:the\s+)?\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2})?|he(?:re))\s*[.!]?$/  
 **İpucu:** “-da” ingiliscə şəhərdən əvvəl ayrıca gəlir.  
 **Düzgün olanda:** Harada yaşadığını dedin.  
-- *İzah (başqa səhvdə):* Şəhərdən əvvəl “in” gəlir. — Uyğun: I live in Baku. Səbəb: Şəhərdə yaşayırsan — “in”: Bakıda. Qayda: I live in Baku. — düzdür; I live at Baku. — olmur. Nümunə: Where do you live? — I live in Ganja.  
-- *İzah (başqa səhvdə):* Burada I-dan sonra birbaşa live gəlir. — Uyğun: I live in Baku. Səbəb: “yaşayıram” üçün I-dan sonra am lazım deyil: I live. Qayda: I live in Baku. — düzdür; I'm live in Baku. — olmur. Nümunə: Where do you live? — I live in Ganja.  
-- *İzah (başqa səhvdə):* I live in + şəhər. — Uyğun: I live in [şəhər]. Səbəb: Harada yaşadığını I live in ilə deyirsən. Qayda: I live in Ganja. — yaşayıram; I'm from Ganja. — Gəncədənəm. Nümunə: Where do you live? — I live in Baku.  
+- *İzah (başqa səhvdə):* Şəhərdən əvvəl “in” gəlir. — Uyğun: I live in Baku. Səbəb: Şəhərdə yaşayırsan — “in”: Bakıda. Qayda: I live in Baku. — düzdür; I live at Baku. — olmur. Nümunə: Where do you live? — I live in London.  
+- *İzah (başqa səhvdə):* Burada I-dan sonra birbaşa live gəlir. — Uyğun: I live in Baku. Səbəb: “yaşayıram” üçün I-dan sonra am lazım deyil: I live. Qayda: I live in Baku. — düzdür; I'm live in Baku. — olmur. Nümunə: Where do you live? — I live in Berlin.  
+- *İzah (başqa səhvdə):* I live in + şəhər. — Uyğun: I live in [şəhər]. Səbəb: Harada yaşadığını I live in ilə deyirsən. Qayda: I live in Paris. — yaşayıram; I'm from Paris. — Parisdənəm. Nümunə: Where do you live? — I live in Baku.  
 
 ## Kart 8 — Mesaj yaz (sözlərdən): Mesaj yaz
 
-**Tapşırıq:** Yeni tanış çatda Gəncədən olduğunu yazdı. Harada yaşadığını soruş: sözlərdən sual qur.  
-**Yazışma (Yeni tanış):** “Hi! I'm from Ganja.”  
+**Tapşırıq:** Yeni tanış çatda İstanbuldan olduğunu yazdı. Harada yaşadığını soruş: sözlərdən sual qur.  
+**Yazışma (Yeni tanış):** “Hi! I'm from Istanbul.”  
 **Sözlər:** Where · do · you · live · ? · are · from  
 **Qəbul:** dəqiq: Where do you live?  
 **İpucu:** Bu dərsin ilk sualını xatırla: “are” yox, başqa kiçik söz.  
@@ -135,13 +135,13 @@ Diqqət et: Biz “-da” hissəsini sonda deyirik. İngiliscə in şəhərdən 
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Şəhər turu avtobusunda bələdçi harada yaşadığını deyir. Hansı söz çatmır?  
-**Cümlə:** I live ___ Ganja.  
+**Tapşırıq:** Şəhər turu avtobusunda turist qadın harada yaşadığını deyir. Hansı söz çatmır?  
+**Cümlə:** I live ___ London.  
 **Seçimlər:** from / in / at — **düzgün:** in  
 **İpucu:** Azərbaycancada bu, şəhərin sonuna “-da” kimi qoşulur.  
-**Düzgün olanda:** Şəhərdən əvvəl in gəlir: I live in Ganja.  
-- *İzah (“at” seçiləndə):* Şəhərdən əvvəl “in” gəlir. — Uyğun: in. Səbəb: Şəhərdə yaşayır — “in”: Gəncədə. Qayda: I live in Ganja. — düzdür; I live at Ganja. — olmur. Nümunə: Where do you live? — I live in Ganja.  
-- *İzah (“from” seçiləndə):* “from” — haradan; burada harada yaşadığını deyir. — Uyğun: in. Səbəb: live-dan sonra şəhər “in” ilə gəlir. Qayda: I live in Ganja. — harada yaşayır; I'm from Ganja. — haradan. Nümunə: Where do you live? — I live in Ganja.  
+**Düzgün olanda:** Şəhərdən əvvəl in gəlir: I live in London.  
+- *İzah (“at” seçiləndə):* Şəhərdən əvvəl “in” gəlir. — Uyğun: in. Səbəb: Şəhərdə yaşayır — “in”: Londonda. Qayda: I live in London. — düzdür; I live at London. — olmur. Nümunə: Where do you live? — I live in London.  
+- *İzah (“from” seçiləndə):* “from” — haradan; burada harada yaşadığını deyir. — Uyğun: in. Səbəb: live-dan sonra şəhər “in” ilə gəlir. Qayda: I live in London. — harada yaşayır; I'm from London. — haradan. Nümunə: Where do you live? — I live in London.  
 
 ## Kart 10 — Dialoqu tamamla: Dialoqu tamamla
 
@@ -150,8 +150,8 @@ Diqqət et: Biz “-da” hissəsini sonda deyirik. İngiliscə in şəhərdən 
 **Qəbul:** məna:  — nümunə: I live in [şəhər] · öz məlumatı: /^i\s+live\s+(?:in\s+(?!he(?:re)\b)(?:the\s+)?\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2}(?:\s*,\s*(?:the\s+)?\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2})?|he(?:re))\s*[.!]?$/  
 **İpucu:** “-da” ingiliscə şəhərdən əvvəl ayrıca gəlir.  
 **Düzgün olanda:** Harada yaşadığını yazdın.  
-- *İzah (başqa səhvdə):* Şəhərdən əvvəl “in” gəlir. — Uyğun: I live in Baku. Səbəb: Şəhərdə yaşayırsan — “in”: Bakıda. Qayda: I live in Baku. — düzdür; I live at Baku. — olmur. Nümunə: Where do you live? — I live in Ganja.  
-- *İzah (başqa səhvdə):* Burada I-dan sonra birbaşa live gəlir. — Uyğun: I live in Baku. Səbəb: “yaşayıram” üçün I-dan sonra am lazım deyil: I live. Qayda: I live in Baku. — düzdür; I'm live in Baku. — olmur. Nümunə: Where do you live? — I live in Ganja.  
+- *İzah (başqa səhvdə):* Şəhərdən əvvəl “in” gəlir. — Uyğun: I live in Baku. Səbəb: Şəhərdə yaşayırsan — “in”: Bakıda. Qayda: I live in Baku. — düzdür; I live at Baku. — olmur. Nümunə: Where do you live? — I live in London.  
+- *İzah (başqa səhvdə):* Burada I-dan sonra birbaşa live gəlir. — Uyğun: I live in Baku. Səbəb: “yaşayıram” üçün I-dan sonra am lazım deyil: I live. Qayda: I live in Baku. — düzdür; I'm live in Baku. — olmur. Nümunə: Where do you live? — I live in Berlin.  
 - *İzah (başqa səhvdə):* I live in + şəhər. — Uyğun: I live in Baku. Səbəb: Sual harada yaşadığını soruşur — I live in və şəhərin adı. Qayda: I live in Baku. — harada yaşayıram; I'm from Baku. — haradan. Nümunə: Where do you live? — I live in Baku.  
 
 **Təkrar (yeni vəziyyət):**
@@ -161,9 +161,9 @@ Diqqət et: Biz “-da” hissəsini sonda deyirik. İngiliscə in şəhərdən 
 **Qəbul:** məna:  — nümunə: I live in [şəhər] · öz məlumatı: /^i\s+live\s+(?:in\s+(?!he(?:re)\b)(?:the\s+)?\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2}(?:\s*,\s*(?:the\s+)?\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2})?|he(?:re))\s*[.!]?$/  
 **İpucu:** “-da” ingiliscə şəhərdən əvvəl ayrıca gəlir.  
 **Düzgün olanda:** Harada yaşadığını yazdın.  
-- *İzah (başqa səhvdə):* Şəhərdən əvvəl “in” gəlir. — Uyğun: I live in Baku. Səbəb: Şəhərdə yaşayırsan — “in”: Bakıda. Qayda: I live in Baku. — düzdür; I live at Baku. — olmur. Nümunə: Where do you live? — I live in Ganja.  
-- *İzah (başqa səhvdə):* Burada I-dan sonra birbaşa live gəlir. — Uyğun: I live in Baku. Səbəb: “yaşayıram” üçün I-dan sonra am lazım deyil: I live. Qayda: I live in Baku. — düzdür; I'm live in Baku. — olmur. Nümunə: Where do you live? — I live in Ganja.  
-- *İzah (başqa səhvdə):* I live in + şəhər. — Uyğun: I live in Ganja. Səbəb: Sual harada yaşadığını soruşur — I live in və şəhərin adı. Qayda: I live in Ganja. — harada yaşayıram; I'm from Ganja. — haradan. Nümunə: Where do you live? — I live in Ganja.  
+- *İzah (başqa səhvdə):* Şəhərdən əvvəl “in” gəlir. — Uyğun: I live in Baku. Səbəb: Şəhərdə yaşayırsan — “in”: Bakıda. Qayda: I live in Baku. — düzdür; I live at Baku. — olmur. Nümunə: Where do you live? — I live in London.  
+- *İzah (başqa səhvdə):* Burada I-dan sonra birbaşa live gəlir. — Uyğun: I live in Baku. Səbəb: “yaşayıram” üçün I-dan sonra am lazım deyil: I live. Qayda: I live in Baku. — düzdür; I'm live in Baku. — olmur. Nümunə: Where do you live? — I live in Berlin.  
+- *İzah (başqa səhvdə):* I live in + şəhər. — Uyğun: I live in Berlin. Səbəb: Sual harada yaşadığını soruşur — I live in və şəhərin adı. Qayda: I live in Berlin. — harada yaşayıram; I'm from Berlin. — haradan. Nümunə: Where do you live? — I live in Berlin.  
 
 ## Nəticə
 

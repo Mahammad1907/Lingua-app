@@ -4,7 +4,7 @@ Bölmə 2 · Şəxsi məlumat. Bu sənəd `src/data/unit2/exam.ts`-dən yaradıl
 
 ## Giriş — Giriş
 
-Kömək yoxdur. Keçmək üçün 70% lazımdır. Keçməsən, səhv bacarıqlar təkrara düşür və imtahanı yenidən verə bilərsən.
+Kömək yoxdur. Keçməsən, səhv bacarıqlar təkrara düşür və imtahanı yenidən verə bilərsən.
 
 - Rəqəmləri, hərfləri və şəxsi məlumatı eşidib anlayıram.
 - Nömrəmi və yaşımı deyir, hərf-hərf deməyi xahiş edirəm.
@@ -66,10 +66,10 @@ Kömək yoxdur. Keçmək üçün 70% lazımdır. Keçməsən, səhv bacarıqlar 
 ## Kart 8 — Səslə cavab: Hərf-hərf soruş
 
 **Tapşırıq:** Oteldə qonaq şəhərini deyir, sən onu tanımırsan. Hərf-hərf deməsini nəzakətlə xahiş et.  
-**Səs:** It's Gabala.  
+**Səs:** It's Tbilisi.  
 **Qəbul:** məna: askSpell — nümunə: Can you spell it, please? / How do you spell it?  
 **Düzgün olanda:** Hərf-hərf deməyi nəzakətlə xahiş etdin.  
-- *İzah (başqa səhvdə):* Can you spell it, please? — Uyğun: Can you spell it, please? Səbəb: Adı tanımırsan — hərf-hərf deməsini xahiş edirsən. Qayda: Can you spell it, please? — hərf-hərf; Say that again, please. — bir də. Nümunə: Gabala? Can you spell it, please?  
+- *İzah (başqa səhvdə):* Can you spell it, please? — Uyğun: Can you spell it, please? Səbəb: Adı tanımırsan — hərf-hərf deməsini xahiş edirsən. Qayda: Can you spell it, please? — hərf-hərf; Say that again, please. — bir də. Nümunə: Tbilisi? Can you spell it, please?  
 
 ## Kart 9 — Nömrəni yığ: Nömrəni yığ
 
@@ -92,9 +92,9 @@ Kömək yoxdur. Keçmək üçün 70% lazımdır. Keçməsən, səhv bacarıqlar 
 
 **Tapşırıq:** Yeni iş yoldaşı yazır. Öz e-poçtunu yaz (istəsən, uydurma).  
 **Yazışma (Yeni iş yoldaşı):** “Hi! What's your email?”  
-**Qəbul:** məna:  — nümunə: It's ganja5@mail.com. · öz məlumatı: /^(?:(?:it'?s|my email is)\s+)?[\w.+-]+@[\w-]+(?:\.[\w-]+)+\.?$/  
+**Qəbul:** məna:  — nümunə: It's paris5@mail.com. · öz məlumatı: /^(?:(?:it'?s|my email is)\s+)?[\w.+-]+@[\w-]+(?:\.[\w-]+)+\.?$/  
 **Düzgün olanda:** E-poçtunu yazdın.  
-- *İzah (başqa səhvdə):* ad@mail.com — Uyğun: It's ganja5@mail.com. Səbəb: Yazanda “at” yox, @; “dot” yox, nöqtə yazılır. Qayda: at — @; dot — nöqtə. Nümunə: It's G-A-N-J-A five at mail dot com.  
+- *İzah (başqa səhvdə):* ad@mail.com — Uyğun: It's paris5@mail.com. Səbəb: Yazanda “at” yox, @; “dot” yox, nöqtə yazılır. Qayda: at — @; dot — nöqtə. Nümunə: It's P-A-R-I-S five at mail dot com.  
 
 ## Kart 12 — Seç: Dinlə və seç
 

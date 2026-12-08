@@ -4,8 +4,8 @@ const L = require('../../src/utils/designLesson.ts');
 module.exports = (rejects, find) => {
   rejects('u4d2b_c05', 'grand mother');
   rejects('u4d2b_c05', 'mother');
-  rejects('u4d2b_c07', 'My grandmother in Ganja.');
-  rejects('u4d2b_c07', 'My grandmother are in Ganja.');
+  rejects('u4d2b_c07', 'My grandfather in Istanbul.');
+  rejects('u4d2b_c07', 'My grandfather are in Istanbul.');
   rejects('u4d2b_c11', 'This is my son.', true);
   rejects('u4d2b_c11', 'This is daughter.', true);
   rejects('u4d2b_c12', 'My parents is in Baku.', true);

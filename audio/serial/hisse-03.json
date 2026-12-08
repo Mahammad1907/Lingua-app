@@ -1,6 +1,11 @@
 {
- "duration": 74.34,
+ "duration": 70.49,
  "scene": "Bir neçə gün sonra. Güclü yağış. Kafedə yeganə müştəri İloradır.",
+ "balance": {
+  "speech_dbfs": -21.4,
+  "bed_gap_db": 21.7,
+  "bed_gap_under_speech_db": 23.4
+ },
  "events": [
   {
    "type": "emotion",
@@ -135,179 +140,164 @@
   {
    "type": "line",
    "who": "G",
-   "en": "I'm from Ganja, but I live in Baku.",
-   "az": "Mən Gəncədənəm, amma Bakıda yaşayıram.",
+   "en": "Me too!",
+   "az": "Mən də!",
    "start": 36.76,
-   "end": 38.89
+   "end": 37.44
   },
   {
    "type": "line",
    "who": "S",
-   "en": "Ganja?",
-   "az": "Gəncə?",
-   "start": 39.19,
-   "end": 39.88
-  },
-  {
-   "type": "emotion",
-   "who": "G",
-   "az": "İlora gülür",
-   "start": 40.13,
-   "end": 40.93
-  },
-  {
-   "type": "line",
-   "who": "G",
-   "en": "Yes! Ganja!",
-   "az": "Hə! Gəncə!",
-   "start": 40.98,
-   "end": 42.68
+   "en": "Hello, Baku!",
+   "az": "Salam, Bakı!",
+   "start": 37.79,
+   "end": 38.83
   },
   {
    "type": "sfx",
    "icon": "money",
    "az": "Turistlər pulu verir",
-   "start": 44.38,
-   "end": 44.88
+   "start": 40.53,
+   "end": 41.03
   },
   {
    "type": "line",
    "who": "S",
    "en": "Thank you! Bye!",
    "az": "Təşəkkür edirəm! Hələlik!",
-   "start": 45.78,
-   "end": 47.09
+   "start": 41.93,
+   "end": 43.24
   },
   {
    "type": "line",
    "who": "M",
    "en": "Goodbye! Thank you!",
    "az": "Görüşənədək! Təşəkkür edirəm!",
-   "start": 47.39,
-   "end": 48.91
+   "start": 43.54,
+   "end": 45.06
   },
   {
    "type": "sfx",
    "icon": "door",
    "az": "Qapı bağlanır",
-   "start": 49.21,
-   "end": 51.41
+   "start": 45.36,
+   "end": 47.56
   },
   {
    "type": "sfx",
    "icon": "money",
    "az": "Pul sayılır",
-   "start": 52.41,
-   "end": 52.76
+   "start": 48.56,
+   "end": 48.91
   },
   {
    "type": "line",
    "who": "M",
    "en": "Ten...",
    "az": "On…",
-   "start": 52.66,
-   "end": 53.19
+   "start": 48.81,
+   "end": 49.34
   },
   {
    "type": "line",
    "who": "M",
    "en": "Twenty...",
    "az": "İyirmi…",
-   "start": 53.79,
-   "end": 54.18
+   "start": 49.94,
+   "end": 50.33
   },
   {
    "type": "line",
    "who": "M",
    "en": "Thirty...",
    "az": "Otuz…",
-   "start": 54.78,
-   "end": 55.27
+   "start": 50.93,
+   "end": 51.42
   },
   {
    "type": "line",
    "who": "M",
    "en": "Forty...",
    "az": "Qırx…",
-   "start": 55.87,
-   "end": 56.37
+   "start": 52.02,
+   "end": 52.51
   },
   {
    "type": "line",
    "who": "M",
    "en": "Fifty...",
    "az": "Əlli…",
-   "start": 56.97,
-   "end": 57.48
+   "start": 53.11,
+   "end": 53.63
   },
   {
    "type": "sfx",
    "icon": "money",
    "az": "Daha bir əskinas",
-   "start": 57.83,
-   "end": 58.33
+   "start": 53.98,
+   "end": 54.48
   },
   {
    "type": "line",
    "who": "M",
    "en": "Sixty!",
    "az": "Altmış!",
-   "start": 58.38,
-   "end": 58.78
+   "start": 54.53,
+   "end": 54.93
   },
   {
    "type": "line",
    "who": "G",
    "en": "France... Turkey...",
    "az": "Fransa… Türkiyə…",
-   "start": 59.78,
-   "end": 61.35
+   "start": 55.93,
+   "end": 57.5
   },
   {
    "type": "line",
    "who": "G",
    "en": "Bili!",
    "az": "Bili!",
-   "start": 62.05,
-   "end": 62.67
+   "start": 58.2,
+   "end": 58.81
   },
   {
    "type": "line",
    "who": "M",
    "en": "Yes?",
    "az": "Hə?",
-   "start": 62.92,
-   "end": 63.47
+   "start": 59.06,
+   "end": 59.62
   },
   {
    "type": "sfx",
    "icon": "chalk",
    "az": "İlora lövhəyə yazır",
-   "start": 63.87,
-   "end": 67.47
+   "start": 60.02,
+   "end": 63.62
   },
   {
    "type": "line",
    "who": "G",
    "en": "Hello, France! Hello, Turkey!",
    "az": "Salam, Fransa! Salam, Türkiyə!",
-   "start": 64.47,
-   "end": 66.2
+   "start": 60.62,
+   "end": 62.35
   },
   {
    "type": "line",
    "who": "M",
    "en": "Sorry? I don't understand.",
    "az": "Bağışla? Başa düşmürəm.",
-   "start": 67.6,
-   "end": 69.32
+   "start": 63.75,
+   "end": 65.47
   },
   {
    "type": "emotion",
    "who": "G",
    "az": "İlora gülür",
-   "start": 69.52,
-   "end": 71.84
+   "start": 65.67,
+   "end": 67.99
   }
  ]
 }

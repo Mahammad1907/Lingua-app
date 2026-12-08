@@ -4,10 +4,10 @@ Bölmə 2 · Şəxsi məlumat. Bu sənəd `src/data/unit2/lesson3a.ts`-dən yara
 
 ## Giriş — Giriş
 
-Adını ingiliscə hərflərlə yazmaqdan başlayırıq, sonra hərfləri qulaqla tanıyırsan.
+Adını ingiliscə hərflərlə yazmaqdan başlayırıq, sonra hərfləri qulaqla tanıyırsan. Sonda ən çox qarışan cüt: E və I.
 
 - Adımı latın hərfləri ilə yazıram.
-- F L M N S X, T V, I D hərflərini eşidib tanıyıram.
+- F L M N S X, T V, I D hərflərini tanıyır, E ilə I-ni ayırıram.
 
 ## Kart 2 — Dialoqu tamamla: Adını yaz
 
@@ -53,10 +53,10 @@ Diqqət et: M bizdəki kimidir, F-də isə səslər yerini dəyişir: “fe” y
 ## Kart 5 — Kim nə dedi?: Hərfi oxunuşuna qoş
 
 **Tapşırıq:** Telefonda SMS yazırsan. Klaviaturada hərflər var. Hər hərfə onun ingiliscə oxunuşunu qoş.  
-**Cütlər:** X — eks; L — el; S — es · artıq: xe  
+**Cütlər:** X — eks; L — el; F — ef; N — en · artıq: xe  
 **İpucu:** Bir oxunuş Azərbaycan əlifbasındandır — o, artıqdır.  
 **Düzgün olanda:** Hər hərfin ingiliscə adını tapdın.  
-- *İzah (başqa səhvdə):* Bir hərfin oxunuşu yerində deyil. — Uyğun: X — eks; L — el; S — es. Səbəb: Hər hərfin ingiliscə oxunuşunu tap. Qayda: X — eks; S — es. Nümunə: SMS  
+- *İzah (başqa səhvdə):* Bir hərfin oxunuşu yerində deyil. — Uyğun: X — eks; L — el; F — ef; N — en. Səbəb: Hər hərfin ingiliscə oxunuşunu tap. Qayda: X — eks; F — ef; N — en. Nümunə: SMS  
 
 **Təkrar (yeni vəziyyət):**
 
@@ -142,14 +142,57 @@ Qeyd: I — “ay” oxunur, “i” yox.
 **Düzgün olanda:** Hər qısaltmanın son hərfini tapdın.  
 - *İzah (başqa səhvdə):* Bir qısaltmanın sonu yerində deyil. — Uyğun: M, T… — V!; F… — X!; S, M… — S! Səbəb: Qısaltmaları xatırla: MTV, FX, SMS. Qayda: MTV — em-ti-vi; FX — ef-eks. Nümunə: SMS  
 
+## Kart 11 — Yeni söz
+
+**E, I** — E — “i”, I — “ay”
+
+Oxunuşu: i, ay · IPA: /i/ · /aɪ/
+
+Nümunə: **E, I.** — i, ay
+
+Qeyd: Ən çox qarışan cüt: E “i” oxunur, I isə “ay”.
+
+## Kart 12 — Müəllim izahı
+
+E və I ən çox qarışan cütdür.
+
+**1 · Necə oxunur?**
+- E · “i”
+- I · “ay”
+
+**2 · Niyə qarışır?**
+Bizim “i” səsi ingiliscə E hərfinin adıdır. I hərfi isə “ay” deyilir.
+
+Diqqət et: Adını hərf-hərf deyəndə E və I-yə xüsusi diqqət et.
+
+## Kart 13 — Seç: Cütü ayır: E yoxsa I?
+
+**Tapşırıq:** Qatar biletində vaqonun hərfi var. Elan deyir. Hansı hərfdir?  
+**Səs:** E.  
+**Seçimlər:** I / E / T — **düzgün:** E  
+**İpucu:** Kartı xatırla: hansı hərf “i”, hansı “ay” oxunur?  
+**Düzgün olanda:** E — “i”.  
+- *İzah (“I” seçiləndə):* I “ay” oxunur, səsdə “i” var. — Uyğun: E. Səbəb: Səsdəki “i” — E-dir. Qayda: E — i; I — ay. Nümunə: E, I.  
+- *İzah (“T” seçiləndə):* T “ti” oxunur, səsdə yalnız “i” var. — Uyğun: E. Səbəb: Səsdə tək “i” deyilir — bu, E-dir. Qayda: E — i; T — ti. Nümunə: E, I.  
+
+**Təkrar (yeni vəziyyət):**
+
+**Tapşırıq:** Konsertdə qapıdakı işçi sıranın hərfini deyir. Hansı hərfdir?  
+**Səs:** I.  
+**Seçimlər:** E / D / I — **düzgün:** I  
+**İpucu:** Kartı xatırla: hansı hərf “i”, hansı “ay” oxunur?  
+**Düzgün olanda:** I — “ay”.  
+- *İzah (“E” seçiləndə):* E “i” oxunur, səsdə “ay” var. — Uyğun: I. Səbəb: Səsdəki “ay” — I-dir. Qayda: I — ay; E — i. Nümunə: E, I.  
+- *İzah (“D” seçiləndə):* D “di” oxunur, səsdə “ay” var. — Uyğun: I. Səbəb: Səsdəki “ay” — I-dir. Qayda: I — ay; D — di. Nümunə: E, I.  
+
 ## Nəticə
 
-Dərs 3 · 1-ci hissə tamamlandı — Adını latın hərfləri ilə yazdın və F L M N S X, T V, I D hərflərini eşidib tanıyırsan.
+Dərs 3 · 1-ci hissə tamamlandı — Adını latın hərfləri ilə yazdın, F L M N S X, T V, I D hərflərini tanıyır və E ilə I-ni ayırırsan.
 
-- Tanıma: Eşitdiyin hərfi və qısaltmanı tanımaq
+- Tanıma: Eşitdiyin hərfi və qısaltmanı tanımaq, E ilə I-ni ayırmaq
 - Yazı: Adını latın hərfləri ilə yazmaq
 
-Növbəti hissə — E və I: ən çox qarışan cüt.
+Növbəti hissə — U A, G P, J, C D, B W: USA, GPS, DJ, CD, BMW.
 
 ## Lüğətim
 
@@ -158,3 +201,4 @@ Növbəti hissə — E və I: ən çox qarışan cüt.
 | F, L, M, N, S, X | ef, el, em, en, es, eks | SMS — SMS (es-em-es) |
 | T, V | ti, vi | TV — TV (ti-vi) |
 | I, D | ay, di | ID, please. — Vəsiqə, zəhmət olmasa. |
+| E, I | i, ay | E, I. — i, ay |

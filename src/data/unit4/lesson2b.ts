@@ -1,5 +1,5 @@
 // Bölmə 4 · Dərs 2b — Ailə (2) (parents · grandmother · grandfather · son · daughter)
-// Albomun ikinci səhifəsi. “My parents are in Baku.” — are yalnız hazır cümlə kimi. Feil -s (lives) yoxdur: “My grandmother is in Ganja.”
+// Albomun ikinci səhifəsi. “My parents are in Baku.” — are yalnız hazır cümlə kimi. Feil -s (lives) yoxdur: “My grandmother is in Berlin.”
 // Spiral: ailə sözləri (Dərs 2a), This is my…, Who's this?, in + şəhər (Bölmə 3).
 // Tipik səhvlər: grandmother yazılışı, daughter oxunuşu (dotır), son ↔ sun, “My parents is”.
 import type { DesignLesson, ExplainCard, Variant } from '../designLessonTypes';
@@ -20,9 +20,9 @@ const parentsMistakes: Variant[] = [
 ];
 const grandMistakes: Variant[] = [
   { match: { pattern: String.raw`^my\s+grandmother\s+(?:in|from)\b` }, short: 'in-dən əvvəl is gəlir.',
-    explain: ex('My grandmother is in Ganja.', 'Azərbaycancada “-dadır” şəkilçidir; ingiliscə is ayrıca söz kimi gəlir.', 'My grandmother is in Ganja. — düzdür; My grandmother in Ganja. — olmur.', 'My mother is in Baku.') },
+    explain: ex('My grandmother is in Berlin.', 'Azərbaycancada “-dədir” şəkilçidir; ingiliscə is ayrıca söz kimi gəlir.', 'My grandmother is in Berlin. — düzdür; My grandmother in Berlin. — olmur.', 'My mother is in Baku.') },
   { match: { pattern: String.raw`^my\s+grandmother\s+are\b` }, short: 'Bir nəfər üçün is gəlir.',
-    explain: ex('My grandmother is in Ganja.', 'Nənə bir nəfərdir: My grandmother is. Ata-ana iki nəfərdir: My parents are.', 'My grandmother is in Ganja. — bir nəfər; My parents are in Baku. — iki nəfər.', 'My mother is in Baku.') },
+    explain: ex('My grandmother is in Berlin.', 'Nənə bir nəfərdir: My grandmother is. Ata-ana iki nəfərdir: My parents are.', 'My grandmother is in Berlin. — bir nəfər; My parents are in Baku. — iki nəfər.', 'My mother is in Baku.') },
 ];
 const noMy = (word: string, example: string): Variant => ({
   match: { pattern: String.raw`^this\s+is\s+${word}\b` }, short: `${word}-dən əvvəl my lazımdır.`,
@@ -48,11 +48,11 @@ export const lesson2b: DesignLesson = {
     },
     {
       type: 'choice', id: 'u4d2b_c03', number: 3, title: 'Dinlə və anla', why: 'My parents are in + şəhər — ata-anasının harada olduğunu deyir.', hint: 'Cümlənin əvvəlindəki sözə və sonundakı şəhərə qulaq as.',
-      prompt: '{F} albomun ikinci səhifəsində bir şəkil göstərir.\nO nə deyir?', audio: 'My parents are in Ganja.',
-      options: ['Ata-anasının Gəncədə olduğunu deyir.', 'Özünün Gəncədə olduğunu deyir.', 'Ata-anasının Gəncədən olduğunu deyir.'], answer: 'Ata-anasının Gəncədə olduğunu deyir.',
+      prompt: '{F} albomun ikinci səhifəsində bir şəkil göstərir.\nO nə deyir?', audio: 'My parents are in London.',
+      options: ['Ata-anasının Londonda olduğunu deyir.', 'Özünün Londonda olduğunu deyir.', 'Ata-anasının Londondan olduğunu deyir.'], answer: 'Ata-anasının Londonda olduğunu deyir.',
       variants: [
-        pick('Özünün Gəncədə olduğunu deyir.', 'Cümlə “My parents” ilə başlayır, özü haqqında deyil.', ex('Ata-anasının Gəncədə olduğunu deyir.', 'Cümlə My parents ilə başlayır — ata-anadan danışır.', "My parents are in Ganja. — ata-anam; I'm in Ganja. — mən.", 'My parents are in Ganja.')),
-        pick('Ata-anasının Gəncədən olduğunu deyir.', 'Səsdə from yoxdur, in var — harada olduğunu deyir.', ex('Ata-anasının Gəncədə olduğunu deyir.', 'Şəhərdən əvvəl in var; from yox. Bu, hazırda harada olduqlarını deyir.', 'are in Ganja — Gəncədədirlər; are from Ganja — Gəncədəndirlər.', 'My parents are in Ganja.')),
+        pick('Özünün Londonda olduğunu deyir.', 'Cümlə “My parents” ilə başlayır, özü haqqında deyil.', ex('Ata-anasının Londonda olduğunu deyir.', 'Cümlə My parents ilə başlayır — ata-anadan danışır.', "My parents are in London. — ata-anam; I'm in London. — mən.", 'My parents are in London.')),
+        pick('Ata-anasının Londondan olduğunu deyir.', 'Səsdə from yoxdur, in var — harada olduğunu deyir.', ex('Ata-anasının Londonda olduğunu deyir.', 'Şəhərdən əvvəl in var; from yox. Bu, hazırda harada olduqlarını deyir.', 'are in London — Londondadırlar; are from London — Londondandırlar.', 'My parents are in London.')),
       ],
       review: {
         title: 'Dinlə və anla', why: 'My parents are in + şəhər — ata-anasının harada olduğunu deyir.', hint: 'İş yoldaşının ilk sözü kimləri göstərir və onlar haradadır — qulaq as.',
@@ -97,17 +97,17 @@ export const lesson2b: DesignLesson = {
       example: 'This is my grandfather.', exampleAz: 'Bu mənim babamdır.',
     },
     {
-      type: 'write', id: 'u4d2b_c07', number: 7, title: 'Mesaj yaz', why: 'My grandfather is in Ganja. — babanın harada olduğunu dedin.', hint: 'Əvvəl kimin babası olduğunu de, şəhər cümlənin sonunda gəlir.',
-      prompt: 'Baban Gəncədədir.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
+      type: 'write', id: 'u4d2b_c07', number: 7, title: 'Mesaj yaz', why: 'My grandfather is in Istanbul. — babanın harada olduğunu dedin.', hint: 'Əvvəl kimin babası olduğunu de, şəhər cümlənin sonunda gəlir.',
+      prompt: 'Baban İstanbuldadır.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
       chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'My grandmother is in London. And your grandfather?' }] },
-      tiles: ['My', 'grandfather', 'is', 'in', 'Ganja', '.', 'are', 'from'], rule: exact('My grandfather is in Ganja.'),
-      variants: [...grandMistakes.map(v => JSON.parse(JSON.stringify(v).replace(/grandmother/g, 'grandfather').replace(/Nənə bir nəfərdir/g, 'Baba bir nəfərdir'))), other('Sıra: My grandfather is in Ganja.', ex('My grandfather is in Ganja.', 'Əvvəl My grandfather, sonra is in və şəhər.', 'My grandfather is in Ganja. — babam Gəncədədir.', 'My mother is in Baku.'))],
+      tiles: ['My', 'grandfather', 'is', 'in', 'Istanbul', '.', 'are', 'from'], rule: exact('My grandfather is in Istanbul.'),
+      variants: [...grandMistakes.map(v => JSON.parse(JSON.stringify(v).replace(/grandmother/g, 'grandfather').replace(/Nənə bir nəfərdir/g, 'Baba bir nəfərdir').replace(/Berlin/g, 'Istanbul'))), other('Sıra: My grandfather is in Istanbul.', ex('My grandfather is in Istanbul.', 'Əvvəl My grandfather, sonra is in və şəhər.', 'My grandfather is in Istanbul. — babam İstanbuldadır.', 'My mother is in Baku.'))],
       review: {
-        title: 'Mesaj yaz', why: 'My grandmother is in Ganja. — nənənin harada olduğunu dedin.', hint: 'İş yoldaşına da əvvəl kimin nənəsi olduğunu de, şəhəri sona saxla.',
-        prompt: 'Nənən Gəncədədir.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
+        title: 'Mesaj yaz', why: 'My grandmother is in Berlin. — nənənin harada olduğunu dedin.', hint: 'İş yoldaşına da əvvəl kimin nənəsi olduğunu de, şəhəri sona saxla.',
+        prompt: 'Nənən Berlindədir.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
         chat: { partner: 'İş yoldaşı', from: 'other', lines: [{ from: 'other', text: 'My grandmother is in Baku. And your grandmother?' }] },
-        tiles: ['is', 'Ganja', 'My', 'in', 'grandmother', '.', 'from', 'are'], rule: exact('My grandmother is in Ganja.'),
-        variants: [...grandMistakes, other('Sıra: My grandmother is in Ganja.', ex('My grandmother is in Ganja.', 'Əvvəl My grandmother, sonra is in və şəhər.', 'My grandmother is in Ganja. — nənəm Gəncədədir.', 'My mother is in Baku.'))],
+        tiles: ['is', 'Berlin', 'My', 'in', 'grandmother', '.', 'from', 'are'], rule: exact('My grandmother is in Berlin.'),
+        variants: [...grandMistakes, other('Sıra: My grandmother is in Berlin.', ex('My grandmother is in Berlin.', 'Əvvəl My grandmother, sonra is in və şəhər.', 'My grandmother is in Berlin. — nənəm Berlindədir.', 'My mother is in Baku.'))],
       },
     },
     {
@@ -117,9 +117,9 @@ export const lesson2b: DesignLesson = {
       variants: [...parentsMistakes, other('My parents are in + şəhər.', ex('My parents are in Baku.', 'Ata-ananı My parents ilə, harada olduqlarını are in və şəhərlə deyirsən.', 'My parents are in Baku. — Bakıdadırlar.', 'My mother is in Baku.'))],
       review: {
         title: 'Səslə cavab', why: 'Ata-ananın harada olduğunu dedin: My parents are in + şəhər.', hint: 'Qonşuya da ata-ananı 2-ci hissədəki “ata-ana” söz kartı ilə de, şəhəri sona qoy.',
-        prompt: 'Qonşu sənin ailən haqqında soruşur.\nDe: ata-anan Gəncədədir.', reply: 'Nice!',
-        rule: own(PARENTS_IN, 'My parents are in Ganja.'),
-        variants: [...parentsMistakes, other('My parents are in + şəhər.', ex('My parents are in Ganja.', 'Ata-ananı My parents ilə, harada olduqlarını are in və şəhərlə deyirsən.', 'My parents are in Ganja. — Gəncədədirlər.', 'My mother is in Baku.'))],
+        prompt: 'Qonşu sənin ailən haqqında soruşur.\nDe: ata-anan Parisdədir.', reply: 'Nice!',
+        rule: own(PARENTS_IN, 'My parents are in Paris.'),
+        variants: [...parentsMistakes, other('My parents are in + şəhər.', ex('My parents are in Paris.', 'Ata-ananı My parents ilə, harada olduqlarını are in və şəhərlə deyirsən.', 'My parents are in Paris. — Parisdədirlər.', 'My mother is in Baku.'))],
       },
     },
   ],
@@ -250,9 +250,9 @@ export const lesson2b_2: DesignLesson = {
     {
       type: 'match', mode: 'order', id: 'u4d2b_c14', number: 14, title: 'Söhbəti sırala', why: 'Sual, cavab və davamı düz sıradadır.', hint: 'Hər sualın cavabı onun dərhal ardınca gəlir.',
       prompt: 'Albomun ikinci səhifəsi.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: "Hi! Who's this?", from: 'other' }, { en: '2', az: "This is my grandfather. He's from Ganja.", from: 'B' }, { en: '3', az: "Really? And who's this?", from: 'other' }, { en: '4', az: 'This is my daughter.', from: 'B' }],
+      rows: [{ en: '1', az: "Hi! Who's this?", from: 'other' }, { en: '2', az: "This is my grandfather. He's from Baku.", from: 'B' }, { en: '3', az: "Really? And who's this?", from: 'other' }, { en: '4', az: 'This is my daughter.', from: 'B' }],
       extra: [],
-      variants: [other('Söhbətin sırası düz deyil.', ex("Hi! Who's this? → This is my grandfather. He's from Ganja. → Really? And who's this? → This is my daughter.", 'Sual, cavab, təəccüb və ikinci sual, ikinci cavab.', "Who's this? — sual; This is my grandfather. — cavab.", "Hi! Who's this?"))],
+      variants: [other('Söhbətin sırası düz deyil.', ex("Hi! Who's this? → This is my grandfather. He's from Baku. → Really? And who's this? → This is my daughter.", 'Sual, cavab, təəccüb və ikinci sual, ikinci cavab.', "Who's this? — sual; This is my grandfather. — cavab.", "Hi! Who's this?"))],
       review: {
         title: 'Söhbəti sırala', why: 'Sual, cavab və davamı düz sıradadır.', hint: 'Hər sualın cavabı onun dərhal ardınca gəlir.',
         prompt: 'Video zəng.\nBalonlara toxun, söhbəti sıraya düz.',

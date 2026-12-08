@@ -109,7 +109,7 @@ Qeyd: Qısa cavabın sonunda I am qısalmır.
 **Düzgün olanda:** Qısa “bəli” cavabı yazdın: Yes, I am.  
 - *İzah (başqa səhvdə):* Qısa cavabın sonunda I'm olmur. — Uyğun: Yes, I am. Səbəb: Cavab I-la bitəndə am qısalmır, ayrıca deyilir. Qayda: Yes, I am. — düzdür; Yes, I'm. — olmur. Nümunə: Are you from Baku? — Yes, I am.  
 - *İzah (başqa səhvdə):* Sual sənə verilib — özün haqqında cavab ver. — Uyğun: Yes, I am. Səbəb: Sual “sən” haqqındadır; cavabda “mən” deyirsən: I am. Qayda: Yes, I am. — mən; Yes, you are. — sən. Nümunə: Are you from Baku? — Yes, I am.  
-- *İzah (başqa səhvdə):* Sən oradansan — cavab “bəli”dir. — Uyğun: Yes, I am. Səbəb: Sual düz yeri soruşur; “bəli” cavabı lazımdır. Qayda: Yes, I am. — düzdür; Yes, I'm. — olmur. Nümunə: Are you from Baku? — Yes, I am.  
+- *İzah (başqa səhvdə):* Sən oradansan — cavab “bəli”dir. — Uyğun: Yes, I am. Səbəb: Sual düz yeri soruşur; “bəli” cavabı lazımdır. Qayda: Yes, I am. — bəli; No, I'm not. — xeyr. Nümunə: Are you from Baku? — Yes, I am.  
 - *İzah (başqa səhvdə):* Yes, I am. — Uyğun: Yes, I am. Səbəb: Sual bəli/xeyr sualıdır; sən Bakıdansan — qısa “bəli” cavabı. Qayda: Yes, I am. — düzdür; Yes, I'm. — olmur. Nümunə: Are you from Baku? — Yes, I am.  
 
 **Təkrar (yeni vəziyyət):**
@@ -121,7 +121,7 @@ Qeyd: Qısa cavabın sonunda I am qısalmır.
 **Düzgün olanda:** Qısa “bəli” cavabı yazdın: Yes, I am.  
 - *İzah (başqa səhvdə):* Qısa cavabın sonunda I'm olmur. — Uyğun: Yes, I am. Səbəb: Cavab I-la bitəndə am qısalmır, ayrıca deyilir. Qayda: Yes, I am. — düzdür; Yes, I'm. — olmur. Nümunə: Are you Azerbaijani? — Yes, I am.  
 - *İzah (başqa səhvdə):* Sual sənə verilib — özün haqqında cavab ver. — Uyğun: Yes, I am. Səbəb: Sual “sən” haqqındadır; cavabda “mən” deyirsən: I am. Qayda: Yes, I am. — mən; Yes, you are. — sən. Nümunə: Are you Azerbaijani? — Yes, I am.  
-- *İzah (başqa səhvdə):* Sən oradansan — cavab “bəli”dir. — Uyğun: Yes, I am. Səbəb: Sual düz yeri soruşur; “bəli” cavabı lazımdır. Qayda: Yes, I am. — düzdür; Yes, I'm. — olmur. Nümunə: Are you Azerbaijani? — Yes, I am.  
+- *İzah (başqa səhvdə):* Sən oradansan — cavab “bəli”dir. — Uyğun: Yes, I am. Səbəb: Sual düz yeri soruşur; “bəli” cavabı lazımdır. Qayda: Yes, I am. — bəli; No, I'm not. — xeyr. Nümunə: Are you Azerbaijani? — Yes, I am.  
 - *İzah (başqa səhvdə):* Yes, I am. — Uyğun: Yes, I am. Səbəb: Sual bəli/xeyr sualıdır; sən azərbaycanlısan — qısa “bəli” cavabı. Qayda: Yes, I am. — düzdür; Yes, I'm. — olmur. Nümunə: Are you Azerbaijani? — Yes, I am.  
 
 ## Kart 9 — Səslə cavab: Səslə cavab
@@ -133,7 +133,7 @@ Qeyd: Qısa cavabın sonunda I am qısalmır.
 **Düzgün olanda:** Qısa “bəli” cavabı verdin: Yes, I am.  
 - *İzah (başqa səhvdə):* Qısa cavabın sonunda I'm olmur. — Uyğun: Yes, I am. Səbəb: Cavab I-la bitəndə am qısalmır, ayrıca deyilir. Qayda: Yes, I am. — düzdür; Yes, I'm. — olmur. Nümunə: Are you from Azerbaijan? — Yes, I am.  
 - *İzah (başqa səhvdə):* Sual sənə verilib — özün haqqında cavab ver. — Uyğun: Yes, I am. Səbəb: Sual “sən” haqqındadır; cavabda “mən” deyirsən: I am. Qayda: Yes, I am. — mən; Yes, you are. — sən. Nümunə: Are you from Azerbaijan? — Yes, I am.  
-- *İzah (başqa səhvdə):* Sən oradansan — cavab “bəli”dir. — Uyğun: Yes, I am. Səbəb: Sual düz yeri soruşur; “bəli” cavabı lazımdır. Qayda: Yes, I am. — düzdür; Yes, I'm. — olmur. Nümunə: Are you from Azerbaijan? — Yes, I am.  
+- *İzah (başqa səhvdə):* Sən oradansan — cavab “bəli”dir. — Uyğun: Yes, I am. Səbəb: Sual düz yeri soruşur; “bəli” cavabı lazımdır. Qayda: Yes, I am. — bəli; No, I'm not. — xeyr. Nümunə: Are you from Azerbaijan? — Yes, I am.  
 - *İzah (başqa səhvdə):* Yes, I am. — Uyğun: Yes, I am. Səbəb: Sual bəli/xeyr sualıdır; sən Azərbaycandansan — qısa “bəli” cavabı. Qayda: Yes, I am. — düzdür; Yes, I'm. — olmur. Nümunə: Are you from Azerbaijan? — Yes, I am.  
 
 **Təkrar (yeni vəziyyət):**
@@ -145,7 +145,7 @@ Qeyd: Qısa cavabın sonunda I am qısalmır.
 **Düzgün olanda:** Qısa “bəli” cavabı verdin: Yes, I am.  
 - *İzah (başqa səhvdə):* Qısa cavabın sonunda I'm olmur. — Uyğun: Yes, I am. Səbəb: Cavab I-la bitəndə am qısalmır, ayrıca deyilir. Qayda: Yes, I am. — düzdür; Yes, I'm. — olmur. Nümunə: Are you Azerbaijani? — Yes, I am.  
 - *İzah (başqa səhvdə):* Sual sənə verilib — özün haqqında cavab ver. — Uyğun: Yes, I am. Səbəb: Sual “sən” haqqındadır; cavabda “mən” deyirsən: I am. Qayda: Yes, I am. — mən; Yes, you are. — sən. Nümunə: Are you Azerbaijani? — Yes, I am.  
-- *İzah (başqa səhvdə):* Sən oradansan — cavab “bəli”dir. — Uyğun: Yes, I am. Səbəb: Sual düz yeri soruşur; “bəli” cavabı lazımdır. Qayda: Yes, I am. — düzdür; Yes, I'm. — olmur. Nümunə: Are you Azerbaijani? — Yes, I am.  
+- *İzah (başqa səhvdə):* Sən oradansan — cavab “bəli”dir. — Uyğun: Yes, I am. Səbəb: Sual düz yeri soruşur; “bəli” cavabı lazımdır. Qayda: Yes, I am. — bəli; No, I'm not. — xeyr. Nümunə: Are you Azerbaijani? — Yes, I am.  
 - *İzah (başqa səhvdə):* Yes, I am. — Uyğun: Yes, I am. Səbəb: Sual bəli/xeyr sualıdır; sən azərbaycanlısan — qısa “bəli” cavabı. Qayda: Yes, I am. — düzdür; Yes, I'm. — olmur. Nümunə: Are you Azerbaijani? — Yes, I am.  
 
 ## Nəticə

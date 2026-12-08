@@ -4,7 +4,7 @@ Bölmə 4 · Ailə və insanlar. Bu sənəd `src/data/unit4/exam.ts`-dən yarad�
 
 ## Giriş — Giriş
 
-Kömək yoxdur. Keçmək üçün 70% lazımdır. Keçməsən, səhv bacarıqlar təkrara düşür və imtahanı yenidən verə bilərsən.
+Kömək yoxdur. Keçməsən, səhv bacarıqlar təkrara düşür və imtahanı yenidən verə bilərsən.
 
 - Ailə, ad, yaş və peşə haqqında deyiləni anlayıram.
 - Kim olduğunu soruşur, ailəmi təqdim edir, yaşı soruşuram.
@@ -12,7 +12,7 @@ Kömək yoxdur. Keçmək üçün 70% lazımdır. Keçməsən, səhv bacarıqlar 
 
 ## Kart 2 — Səslə cavab: Kim olduğunu soruş
 
-**Tapşırıq:** Parkda dostun ilə görüşürsən. Onun yanında tanımadığın bir qadın var. Dostundan qadının kim olduğunu soruş.  
+**Tapşırıq:** Parkda Tessa ilə görüşürsən. Onun yanında tanımadığın bir qadın var. Tessadan qadının kim olduğunu soruş.  
 **Qəbul:** dəqiq: Who's this? / Who's she? · öz məlumatı: /^(?:excuse me[,.]?\s*)?who(?:'s|’s|\s+is)\s+(?:this|she)\s*\??$/  
 **Düzgün olanda:** Kim olduğunu soruşdun: Who’s this?  
 - *İzah (başqa səhvdə):* Sualda is lazımdır: Who’s this? — Uyğun: Who's this? Səbəb: Azərbaycancada “kimdir” bir sözdür; ingiliscə is ayrıca gəlir: Who’s. Qayda: Who's this? — düzdür; Who this? — olmur. Nümunə: Who's this? — This is my friend.  
@@ -22,7 +22,7 @@ Kömək yoxdur. Keçmək üçün 70% lazımdır. Keçməsən, səhv bacarıqlar 
 
 ## Kart 3 — Sözü tamamla: Sözü tamamla
 
-**Tapşırıq:** Dostun bacısını, sonra yanındakı kişini göstərir. Hansı söz çatmır?  
+**Tapşırıq:** Tessa bacısını, sonra yanındakı kişini göstərir. Hansı söz çatmır?  
 **Cümlə:** And this is ___ husband.  
 **Seçimlər:** his / her / she's — **düzgün:** her  
 **Düzgün olanda:** Bacının əri — her husband.  
@@ -40,7 +40,7 @@ Kömək yoxdur. Keçmək üçün 70% lazımdır. Keçməsən, səhv bacarıqlar 
 
 ## Kart 5 — Mesaj yaz (sözlərdən): Sualı qur
 
-**Tapşırıq:** Dostunun yanında kiçik qız var. Sözlərdən sual qur: qızıdır?  
+**Tapşırıq:** Tessanın yanında kiçik qız var. Sözlərdən sual qur: qızıdır?  
 **Sözlər:** Is · this · you · daughter · This · your · is · ?  
 **Qəbul:** dəqiq: Is this your daughter?  
 **Düzgün olanda:** Sual Is this ilə başlayır.  
@@ -52,7 +52,7 @@ Kömək yoxdur. Keçmək üçün 70% lazımdır. Keçməsən, səhv bacarıqlar 
 
 ## Kart 6 — Səslə cavab: Qısa cavab ver
 
-**Tapşırıq:** Video zəngdə dostun sənin şəklinə baxır. Şəkildəki kişi sənin baban, atan deyil. Qısa cavab ver.  
+**Tapşırıq:** Video zəngdə Tessa sənin şəklinə baxır. Şəkildəki kişi sənin babandır, atan deyil. Qısa cavab ver.  
 **Səs:** Is this your father?  
 **Qəbul:** dəqiq: No, it isn't. / No, it isn't. He's my grandfather. · öz məlumatı: /^no\s*[,.!]?\s*(?:(?:it|he)(?:\s+(?:isn'?t|isn’t|is\s+not)|(?:'s|’s)\s+not)\s*[.!]?(?:\s*(?:he(?:'s|’s|\s+is)|this\s+is)\s+my\s+grandfather\s*[.!]?)?|(?:he(?:'s|’s|\s+is)|this\s+is)\s+my\s+grandfather\s*[.!]?)$/  
 **Düzgün olanda:** Qısa “xeyr” cavabı verdin: No, it isn't.  
@@ -64,22 +64,22 @@ Kömək yoxdur. Keçmək üçün 70% lazımdır. Keçməsən, səhv bacarıqlar 
 
 ## Kart 7 — Cavab cütü: Cavab cütü
 
-**Tapşırıq:** Ailə yeməyində dostun sənə suallar verir. Suala toxun, sonra onun cavabını seç.  
+**Tapşırıq:** Ailə yeməyində Tessa sənə suallar verir. Suala toxun, sonra onun cavabını seç.  
 **Cütlər:** Do you have a son? — No, I don't.; Is she your wife? — Yes, she is.; How old is he? — He's ten. · artıq: Yes, I am.  
 **Düzgün olanda:** Hər suala uyğun qısa cavabı tapdın.  
 - *İzah (başqa səhvdə):* Bir sualın cavabı yerində deyil. — Uyğun: Do you have a son? — No, I don't.; Is she your wife? — Yes, she is.; How old is he? — He's ten. Səbəb: Do ilə suala do ilə, Is she ilə suala she is ilə, yaş sualına yaşla cavab verilir. Qayda: Do you have a son? — No, I don't.; How old is he? — He's ten. Nümunə: Is she your wife? — Yes, she is.  
 
 ## Kart 8 — Dialoqu tamamla: Cavab yaz
 
-**Tapşırıq:** Dostun çatda soruşur. Düzünü yaz: bacın var, yoxsa yox? (istəsən, uydurma)  
-**Yazışma (Dostun):** “Do you have a sister?”  
+**Tapşırıq:** Tessa çatda soruşur. Düzünü yaz: bacın var, yoxsa yox? (istəsən, uydurma)  
+**Yazışma (Tessa):** “Do you have a sister?”  
 **Qəbul:** məna:  — nümunə: Yes, I do. / No, I don't. / Yes, I do. I have a sister. · öz məlumatı: /^(?:yes\s*,?\s*i\s+do|no\s*,?\s*i\s+(?:don['’]?t|do\s+not)|yes\s*,?\s*i\s+do\s*[.,!]?\s*i\s+have\s+a\s+sister(?:\s+and\s+a\s+(?:brother|sister|son|daughter|friend|husband|wife))?|no\s*,?\s*i\s+(?:don['’]?t|do\s+not)\s*[.,!]?\s*i\s+(?:don['’]?t|do\s+not)\s+have\s+a\s+sister(?:\s+(?:and|or)\s+a\s+(?:brother|sister|son|daughter|friend|husband|wife))?|yes\s*,?\s*i\s+have\s+a\s+sister(?:\s+and\s+a\s+(?:brother|sister|son|daughter|friend|husband|wife))?|no\s*,?\s*i\s+(?:don['’]?t|do\s+not)\s+have\s+a\s+sister(?:\s+(?:and|or)\s+a\s+(?:brother|sister|son|daughter|friend|husband|wife))?|i\s+have\s+a\s+sister(?:\s+and\s+a\s+(?:brother|sister|son|daughter|friend|husband|wife))?|i\s+(?:don['’]?t|do\s+not)\s+have\s+a\s+sister(?:\s+(?:and|or)\s+a\s+(?:brother|sister|son|daughter|friend|husband|wife))?)(?:\s*(?:[.,]|and|but)\s*(?:but\s+|and\s+)?(?:i\s+have\s+a\s+(?:brother|sister|son|daughter|friend|husband|wife)(?:\s+and\s+a\s+(?:brother|sister|son|daughter|friend|husband|wife))?|i\s+(?:don['’]?t|do\s+not)\s+have\s+a\s+(?:brother|sister|son|daughter|friend|husband|wife)(?:\s+(?:and|or)\s+a\s+(?:brother|sister|son|daughter|friend|husband|wife))?))?\s*[.!]?(?:\s*and you\s*\??)?$/  
 **Düzgün olanda:** Do ilə suala do ilə cavab verdin.  
-- *İzah (başqa səhvdə):* have-dən əvvəl am lazım deyil. — Uyğun: I have a sister. Səbəb: “var” üçün ayrıca am lazım deyil: I have kifayətdir. Qayda: I have a sister. — düzdür; I am have a sister. — olmur. Nümunə: I have a brother and a sister.  
-- *İzah (başqa səhvdə):* I ilə have gəlir. — Uyğun: I have a sister. Səbəb: Bu dərsdə I ilə yalnız have öyrəndik. Qayda: I have a sister. — düzdür; I have — mənim var. Nümunə: I have a son.  
-- *İzah (başqa səhvdə):* Yoxdursa, don't have deyilir. — Uyğun: I don't have a sister. Səbəb: “yoxdur” üçün have-dən əvvəl don't gəlir. Qayda: I don't have a sister. — düzdür; I have not a sister. — olmur. Nümunə: I don't have a brother.  
-- *İzah (başqa səhvdə):* Qardaş, bacı sözündən əvvəl a gəlir. — Uyğun: I have a brother. Səbəb: Bir qardaş, bir bacı — qabağında a gəlir. Qayda: I have a brother. — düzdür; I have brother. — olmur. Nümunə: I have a brother and a sister.  
-- *İzah (başqa səhvdə):* “var” sözünü burada ayrıca tərcümə etmirik. — Uyğun: I have a brother. Səbəb: Ailədə kimin olduğunu I have ilə deyirik. Qayda: I have a brother. — mənim qardaşım var. Nümunə: I have a sister.  
+- *İzah (başqa səhvdə):* have-dən əvvəl am lazım deyil. — Uyğun: Yes, I do. / No, I don't. Səbəb: “var” üçün ayrıca am lazım deyil: I have kifayətdir. Qayda: I have a sister. — düzdür; I am have a sister. — olmur. Nümunə: I have a brother and a sister.  
+- *İzah (başqa səhvdə):* I ilə have gəlir. — Uyğun: Yes, I do. / No, I don't. Səbəb: Bu dərsdə I ilə yalnız have öyrəndik. Qayda: I have a sister. — düzdür; I have — mənim var. Nümunə: I have a son.  
+- *İzah (başqa səhvdə):* Yoxdursa, don't have deyilir. — Uyğun: Yes, I do. / No, I don't. Səbəb: “yoxdur” üçün have-dən əvvəl don't gəlir. Qayda: I don't have a sister. — düzdür; I have not a sister. — olmur. Nümunə: I don't have a brother.  
+- *İzah (başqa səhvdə):* Qardaş, bacı sözündən əvvəl a gəlir. — Uyğun: Yes, I do. / No, I don't. Səbəb: Bir qardaş, bir bacı — qabağında a gəlir. Qayda: I have a brother. — düzdür; I have brother. — olmur. Nümunə: I have a brother and a sister.  
+- *İzah (başqa səhvdə):* “var” sözünü burada ayrıca tərcümə etmirik. — Uyğun: Yes, I do. / No, I don't. Səbəb: Ailədə kimin olduğunu I have ilə deyirik. Qayda: I have a brother. — mənim qardaşım var. Nümunə: I have a sister.  
 - *İzah (başqa səhvdə):* Sual Do ilə başlayır. — Uyğun: Do you have a brother? Səbəb: Biz sonda -mı deyirik; ingiliscə əvvələ Do gəlir. Qayda: Do you have a brother? — sual; I have a brother. — cümlə. Nümunə: Do you have a sister? — Yes, I do.  
 - *İzah (başqa səhvdə):* are və have birlikdə gəlmir. — Uyğun: Do you have a brother? Səbəb: Bu sualda are yox, Do gəlir. Qayda: Do you have a brother? — düzdür; Are you have a brother? — olmur. Nümunə: Do you have a son? — No, I don't.  
 - *İzah (başqa səhvdə):* Qısa cavabda do təkrar olunur. — Uyğun: Yes, I do. / No, I don't. Səbəb: Sual Do ilə başlayıb — qısa cavabda da do gəlir. Qayda: Yes, I do. — var; No, I don't. — yoxdur. Nümunə: Do you have a sister? — Yes, I do.  
@@ -88,7 +88,7 @@ Kömək yoxdur. Keçmək üçün 70% lazımdır. Keçməsən, səhv bacarıqlar 
 
 ## Kart 9 — Seç: Seç
 
-**Tapşırıq:** Video zəngdə dostun ananın şəklinə baxıb soruşur: “What’s her job?” Anan mühəndisdir. Nə deyirsən?  
+**Tapşırıq:** Video zəngdə Tessa ananın şəklinə baxıb soruşur: “What’s her job?” Anan mühəndisdir. Nə deyirsən?  
 **Seçimlər:** She's a engineer. / He's an engineer. / She's an engineer. — **düzgün:** She's an engineer.  
 **Düzgün olanda:** Qadın haqqında she; engineer-dən əvvəl an.  
 - *İzah (“She's a engineer.” seçiləndə):* engineer-dən əvvəl a yox, an gəlir. — Uyğun: She's an engineer. Səbəb: engineer e səsi ilə başlayır: belə sözdən əvvəl an gəlir. Qayda: She's an engineer. — düzdür; She's a engineer. — olmur. Nümunə: He's a doctor.  
@@ -105,7 +105,7 @@ Kömək yoxdur. Keçmək üçün 70% lazımdır. Keçməsən, səhv bacarıqlar 
 - *İzah (“Birinci mesaj” səhv olanda):* Adın əvvəlində is lazımdır. — Uyğun: Her name is Lala. Səbəb: Azərbaycancada “-dır” şəkilçidir, ingiliscə ayrıca söz kimi gəlir: is. Qayda: My name is [ad]. — kimi: name, sonra is, sonra ad. Nümunə: This is my sister. Her name is Lala.  
 - *İzah (“Birinci mesaj” səhv olanda):* Sıra: əvvəl name, sonra is. — Uyğun: Her name is Lala. Səbəb: My name is [ad]. sırası kimidir: kimin, name, is, ad. Qayda: My name is [ad]. — sıra eynidir. Nümunə: This is my sister. Her name is Lala.  
 - *İzah (“Birinci mesaj” səhv olanda):* Her name is Lala. — Uyğun: Her name is Lala. Səbəb: Qadının adını demək üçün Her name is yazırsan. Qayda: Her name is Lala. — qadın; His name is Anar. — kişi. Nümunə: This is my sister.  
-- *İzah (“İkinci mesaj” səhv olanda):* Qız haqqında “she” deyilir. — Uyğun: She's a student. Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə qız üçün “she” gəlir. Qayda: She's a student. — qız; He's a student. — oğlan. Nümunə: He's a doctor.  
+- *İzah (“İkinci mesaj” səhv olanda):* Qadın haqqında “she” deyilir. — Uyğun: She's a student. Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə qadın və qız üçün “she” gəlir. Qayda: She's a student. — qadın; He's a student. — kişi. Nümunə: He's a doctor.  
 - *İzah (“İkinci mesaj” səhv olanda):* Peşə sözündən əvvəl a və ya an lazımdır. — Uyğun: She's a student. Səbəb: Biz “həkimdir” deyirik, ingiliscə peşə sözündən əvvəl a və ya an gəlir. Qayda: She's a student. — düzdür; She's student. — olmur. Nümunə: He's a doctor.  
 - *İzah (“İkinci mesaj” səhv olanda):* Bu sözdən əvvəl an yox, a gəlir. — Uyğun: She's a student. Səbəb: student s səsi ilə başlayır: an yox, a gəlir. Qayda: She's a student. — düzdür; She's an student. — olmur. Nümunə: She's an engineer.  
 - *İzah (“İkinci mesaj” səhv olanda):* engineer-dən əvvəl a yox, an gəlir. — Uyğun: She's a student. Səbəb: engineer e səsi ilə başlayır: belə sözdən əvvəl an gəlir. Qayda: She's a student. — düzdür; She's a engineer. — olmur. Nümunə: He's a doctor.  
@@ -113,18 +113,18 @@ Kömək yoxdur. Keçmək üçün 70% lazımdır. Keçməsən, səhv bacarıqlar 
 
 ## Kart 11 — Səslə cavab: Yaşını soruş
 
-**Tapşırıq:** Video zəngdə dostun atasının şəklini göstərir. Atasının neçə yaşında olduğunu soruş.  
+**Tapşırıq:** Video zəngdə Tessa atasının şəklini göstərir. Atasının neçə yaşında olduğunu soruş.  
 **Qəbul:** dəqiq: How old is he? / How old is your father? · öz məlumatı: /^how\s+old\s+is\s+(?:he|your\s+father)\s*\??$/  
 **Düzgün olanda:** Kişinin yaşını soruşdun: How old is he?  
-- *İzah (başqa səhvdə):* Sualda is qabağa keçir. — Uyğun: How old is she? Səbəb: Sualda is he, she sözündən əvvəl gəlir. Qayda: How old is she? — sual; She's twenty. — cavab. Nümunə: How old is your brother?  
-- *İzah (başqa səhvdə):* Bir nəfər haqqında is gəlir. — Uyğun: How old is she? Səbəb: are you ilə gəlir; he, she və bir nəfər ilə is. Qayda: How old are you? — sən; How old is she? — o. Nümunə: How old is your father?  
+- *İzah (başqa səhvdə):* Sualda is qabağa keçir. — Uyğun: How old is he? Səbəb: Sualda is he, she sözündən əvvəl gəlir. Qayda: How old is she? — sual; She's twenty. — cavab. Nümunə: How old is your brother?  
+- *İzah (başqa səhvdə):* Bir nəfər haqqında is gəlir. — Uyğun: How old is he? Səbəb: are you ilə gəlir; he, she və bir nəfər ilə is. Qayda: How old are you? — sən; How old is she? — o. Nümunə: How old is your father?  
 - *İzah (başqa səhvdə):* Sualda years lazım deyil. — Uyğun: How old is he? Səbəb: Yaş sualı How old ilə qurulur, başqa söz lazım deyil. Qayda: How old is he? — düzdür; How old are you? — sən. Nümunə: How old is your son?  
 - *İzah (başqa səhvdə):* Kişi haqqında “he” deyilir. — Uyğun: How old is he? Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə kişi üçün “he” gəlir. Qayda: How old is he? — kişi; How old is she? — qadın. Nümunə: How old is your father?  
 - *İzah (başqa səhvdə):* How old is he? — Uyğun: How old is he? Səbəb: Yaşı soruşanda əvvəl How old, sonra is və kim. Qayda: How old is he? — o; How old are you? — sən. Nümunə: How old is your father?  
 
 ## Kart 12 — undefined: Profil kartı
 
-**Tapşırıq:** Video zəngdə dostun albomdakı bir kişini göstərir. Dinlə və kartı doldur.  
+**Tapşırıq:** Video zəngdə Tessa albomdakı bir kişini göstərir. Dinlə və kartı doldur.  
 **Səs:** This is my brother. He's thirty-four. He's a doctor.  
 **Düzgün olanda:** brother — qardaş; thirty-four — 34; a doctor — həkim.  
 - *İzah (“father” seçiləndə):* Səsdə father yox, brother deyilir. — Uyğun: brother. Səbəb: Birinci cümlə This is my brother ilə bitir — qardaş. Qayda: brother — qardaş; father — ata. Nümunə: This is my brother.  
@@ -136,7 +136,7 @@ Kömək yoxdur. Keçmək üçün 70% lazımdır. Keçməsən, səhv bacarıqlar 
 
 ## Kart 13 — Yaz: Şəklin altına yaz
 
-**Tapşırıq:** Ailə şəkillərini dostuna göndərirsən. Şəkildə sənin anan var. Şəklin altına yaz: “Bu mənim anamdır.”  
+**Tapşırıq:** Ailə şəkillərini Tessaya göndərirsən. Şəkildə sənin anan var. Şəklin altına yaz: “Bu mənim anamdır.”  
 **Qəbul:** məna:  — nümunə: This is my mother. · öz məlumatı: /^(?:this\s+is|she(?:'s|’s|\s+is))\s+my\s+mother\s*[.!]?$/  
 **Düzgün olanda:** Ananı təqdim etdin: This is my mother.  
 - *İzah (başqa səhvdə):* This ilə are olmur: is gəlir. — Uyğun: This is my mother. Səbəb: Azərbaycancada “-dır” sonda gəlir; ingiliscə o, This-dən sonra ayrıca gəlir: is. Qayda: This is my mother. — düzdür; This are my mother. — olmur. Nümunə: This is my family.  
@@ -146,14 +146,14 @@ Kömək yoxdur. Keçmək üçün 70% lazımdır. Keçməsən, səhv bacarıqlar 
 
 ## Kart 14 — Kim nə dedi?: Kim nə dedi?
 
-**Tapşırıq:** Dostun ailə albomundakı yazıları oxuyur. Hər cümləyə mənasını qoş.  
-**Cütlər:** My parents are in Ganja. — Valideynlərim Gəncədədir.; This is my son. — Bu mənim oğlumdur.; I don't have a brother. — Mənim qardaşım yoxdur. · artıq: Bu mənim qızımdır.  
+**Tapşırıq:** Tessa ailə albomundakı yazıları oxuyur. Hər cümləyə mənasını qoş.  
+**Cütlər:** My parents are in London. — Valideynlərim Londondadır.; This is my son. — Bu mənim oğlumdur.; I don't have a brother. — Mənim qardaşım yoxdur. · artıq: Bu mənim qızımdır.  
 **Düzgün olanda:** Hər cümlənin mənasını tapdın.  
-- *İzah (başqa səhvdə):* Bir cümlənin mənası yerində deyil. — Uyğun: My parents are in Ganja. — Valideynlərim Gəncədədir.; This is my son. — Bu mənim oğlumdur.; I don't have a brother. — Mənim qardaşım yoxdur. Səbəb: parents — valideynlər, son — oğul, I don’t have — yoxdur. Qayda: This is my son. — oğul; This is my daughter. — qız. Nümunə: I have a sister.  
+- *İzah (başqa səhvdə):* Bir cümlənin mənası yerində deyil. — Uyğun: My parents are in London. — Valideynlərim Londondadır.; This is my son. — Bu mənim oğlumdur.; I don't have a brother. — Mənim qardaşım yoxdur. Səbəb: parents — valideynlər, son — oğul, I don’t have — yoxdur. Qayda: This is my son. — oğul; This is my daughter. — qız. Nümunə: I have a sister.  
 
 ## Kart 15 — Söhbəti sırala: Söhbəti sırala
 
-**Tapşırıq:** Dostun evinin qapısını açır, yanında kiçik oğlan var. Balonlara toxun, söhbəti sıraya düz.  
+**Tapşırıq:** Tessa evinin qapısını açır, yanında kiçik oğlan var. Balonlara toxun, söhbəti sıraya düz.  
 **Düzgün sıra:** 1. Hello! Welcome! → 2. Thank you! Who's this? → 3. This is my son. He's ten. → 4. Hi! Nice to meet you!  
 **Düzgün olanda:** Qarşılama, sual, təqdim və cavab düz sıradadır.  
 - *İzah (başqa səhvdə):* Söhbətin sırası düz deyil. — Uyğun: Hello! Welcome! → Thank you! Who's this? → This is my son. He's ten. → Hi! Nice to meet you! Səbəb: Əvvəl qarşılama, sonra kim olduğunu soruşur, təqdim gəlir, sonda salam. Qayda: Who's this? — sual; This is my son. — cavab. Nümunə: Hello! Welcome!  

@@ -50,7 +50,7 @@ The most important rules (details in `docs/BIRTALK.md`):
 2. Never claim device testing that did not happen; say what was and was not checked.
 3. Do not touch `package.json`, `package-lock.json` or SDK files without permission. Never run `npm run reset-project`.
 4. Work only on branch `claude/lesson1-new-screens`.
-5. No untaught English word in any task, hint or explanation (`check-taught`). One phrase per card. No placeholder “…” for learners.
+5. No untaught English word in any task, hint or explanation (`check-taught`). No Azerbaijani city except Baku, in lessons or the serial (`check-cities`, user 8 Dec 2026). One phrase per card. No placeholder “…” for learners.
 6. The situation must fit the screen: face to face → speak, message → write (`docs/MENTIQ_YOXLAMASI.md`).
 7. Forward buttons and the progress bar are mascot orange (`d.action`); after an answer the button is green (correct) / red (wrong). The listening icon is ▶ everywhere (`SoundButton`).
 8. A shared element changed on one screen changes on every screen (`KindChip`, `Header`, `ChoiceOption`, `Field`, `Capsule`, …). New screen types: mockup first.

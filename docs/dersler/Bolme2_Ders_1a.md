@@ -166,7 +166,7 @@ Qeyd: five “v” ilə bitir: fayv.
 **Düzgün sıra:** 1. Excuse me. Four, please. → 2. Sorry? Say that again, please. → 3. Four, please. Thank you! → 4. You're welcome.  
 **İpucu:** Düşün: eşitməyən nə deyir və bundan sonra nə olur?  
 **Düzgün olanda:** Xahiş, təkrar, təşəkkür və cavab düz sıradadır.  
-- *İzah (başqa səhvdə):* Söhbətin sırası düz deyil. — Uyğun: Excuse me. Four, please. → Sorry? Say that again, please. → Four, please. Thank you! → You're welcome. Səbəb: Oğlan eşitmədi və təkrar istədi; qız yenə dedi və təşəkkür etdi. Qayda: Sorry? Say that again, please. — eşitmədin; Thank you! — You're welcome. Nümunə: Sorry? Say that again, please.  
+- *İzah (başqa səhvdə):* Söhbətin sırası düz deyil. — Uyğun: Excuse me. Four, please. → Sorry? Say that again, please. → Four, please. Thank you! → You're welcome. Səbəb: Sən eşitmədin və təkrar istədin; qız yenə dedi və təşəkkür etdi. Qayda: Sorry? Say that again, please. — eşitmədin; Thank you! — You're welcome. Nümunə: Sorry? Say that again, please.  
 
 **Təkrar (yeni vəziyyət):**
 
@@ -174,7 +174,7 @@ Qeyd: five “v” ilə bitir: fayv.
 **Düzgün sıra:** 1. Hello! One tea, please. → 2. Sorry? Say that again, please. → 3. One tea, please. Thank you! → 4. You're welcome.  
 **İpucu:** Düşün: eşitməyən nə deyir və bundan sonra nə olur?  
 **Düzgün olanda:** Sifariş, təkrar, təşəkkür və cavab düz sıradadır.  
-- *İzah (başqa səhvdə):* Söhbətin sırası düz deyil. — Uyğun: Hello! One tea, please. → Sorry? Say that again, please. → One tea, please. Thank you! → You're welcome. Səbəb: Qız eşitmədi və təkrar istədi; sifariş yenə deyildi. Qayda: Sorry? Say that again, please. — eşitmədin; Thank you! — You're welcome. Nümunə: One tea, please.  
+- *İzah (başqa səhvdə):* Söhbətin sırası düz deyil. — Uyğun: Hello! One tea, please. → Sorry? Say that again, please. → One tea, please. Thank you! → You're welcome. Səbəb: Sən eşitmədin və təkrar istədin; oğlan sifarişi yenə dedi. Qayda: Sorry? Say that again, please. — eşitmədin; Thank you! — You're welcome. Nümunə: One tea, please.  
 
 ## Kart 13 — Yaz: Dinlə və yaz
 

@@ -4,7 +4,7 @@ Bölmə 4 · Ailə və insanlar. Bu sənəd `src/data/unit4/lesson5a.ts`-dən ya
 
 ## Giriş — Giriş
 
-Dostun video zəngdə ailə albomunu göstərir və sənin ailəni soruşur.
+Tessa video zəngdə ailə albomunu göstərir və sənin ailəni soruşur.
 
 - Qardaşım, bacım olduğunu deyə bilirəm.
 - Ailəm haqqında eşitdiyimi başa düşürəm.
@@ -32,7 +32,6 @@ Biz “var” sözünü sonda deyirik. İngiliscə I have cümlənin əvvəlind�
 **2 · Necə qurulur?**
 - I have + a son
 - **I have a son.** — Mənim oğlum var.
-- **I have a daughter.** — Mənim qızım var.
 
 **3 · a nədir?**
 a bir nəfər deməkdir: a son — bir oğul. Ayrıca tərcümə olunmur. I ilə have arasına am gəlmir.
@@ -41,7 +40,7 @@ Diqqət et: I have — iki söz. I am have demirik.
 
 ## Kart 4 — Sözü tamamla: Sözü tamamla
 
-**Tapşırıq:** Dostun video zəngdə şəkildəki kiçik oğlanı göstərir. Hansı söz çatmır?  
+**Tapşırıq:** Tessa video zəngdə şəkildəki kiçik oğlanı göstərir. Hansı söz çatmır?  
 **Cümlə:** I ___ a son. His name is Leo.  
 **Seçimlər:** have / am have / am — **düzgün:** have  
 **İpucu:** “Mənim oğlum var” deyir — “var” üçün bu dərsin ilk söz kartını xatırla.  
@@ -71,7 +70,7 @@ Qeyd: a son kimi: bir qardaş, bir bacı haqqında qabağında a gəlir. a ayrı
 
 ## Kart 6 — Seç: Dinlə və anla
 
-**Tapşırıq:** Qız video zəngdə dostuna ailəsindən danışır. Qız nə deyir?  
+**Tapşırıq:** İlora video zəngdə Tessaya ailəsindən danışır. İlora nə deyir?  
 **Səs:** I have a sister.  
 **Seçimlər:** Mənim bacım var. / Bu, mənim bacımdır. / Mənim qardaşım var. — **düzgün:** Mənim bacım var.  
 **İpucu:** Cümlə “This is” ilə başlayır, yoxsa başqa sözlə?  
@@ -91,7 +90,7 @@ Qeyd: a son kimi: bir qardaş, bir bacı haqqında qabağında a gəlir. a ayrı
 
 ## Kart 7 — Mesaj yaz (sözlərdən): Cümlə qur
 
-**Tapşırıq:** Dostun mesajda ailən haqqında soruşur. Qardaşın var. Sözlərdən cümlə qur.  
+**Tapşırıq:** Tessa mesajda ailən haqqında soruşur. Qardaşın var. Sözlərdən cümlə qur.  
 **Sözlər:** have · I · brother · a · am · sister · .  
 **Qəbul:** dəqiq: I have a brother.  
 **İpucu:** “var” üçün bu dərsin ilk söz kartını xatırla, sonra a və ailə sözü.  
@@ -113,7 +112,7 @@ Qeyd: a son kimi: bir qardaş, bir bacı haqqında qabağında a gəlir. a ayrı
 
 ## Kart 8 — Səslə cavab: Səslə de
 
-**Tapşırıq:** Video zəngdə dostun sənin ailən haqqında maraqlanır. Qardaşın və bacın var. Bunu de.  
+**Tapşırıq:** Video zəngdə Tessa sənin ailən haqqında maraqlanır. Qardaşın və bacın var. Bunu de.  
 **Qəbul:** dəqiq: I have a brother and a sister. · öz məlumatı: /^(?:hi\s*[,!.]?\s*)?i\s+have\s+a\s+(?:brother\s+and\s+a\s+sister|sister\s+and\s+a\s+brother)\s*[.!]?$/  
 **İpucu:** Əvvəl “var” üçün I have, sonra iki ailə sözünü and ilə birləşdir.  
 **Düzgün olanda:** “Qardaşım və bacım var” — I have a brother and a sister.  
@@ -133,8 +132,8 @@ Qeyd: a son kimi: bir qardaş, bir bacı haqqında qabağında a gəlir. a ayrı
 
 ## Kart 9 — Dialoqu tamamla: Mesaj yaz
 
-**Tapşırıq:** Dostun ailəsi haqqında yazdı. Cavab yaz: qardaşın, yoxsa bacın var? (uydura bilərsən)  
-**Yazışma (Dostun):** “I have a son. And you?”  
+**Tapşırıq:** Tessa ailəsi haqqında yazdı. Cavab yaz: qardaşın, yoxsa bacın var? (uydura bilərsən)  
+**Yazışma (Tessa):** “I have a son. And you?”  
 **Qəbul:** məna:  — nümunə: I have a sister. / I have a brother. · öz məlumatı: /^(?:hi\s*[,!.]?\s*)?i\s+have\s+a\s+(?:brother|sister|son|daughter)(?:\s+and\s+a\s+(?:brother|sister|son|daughter))?\s*[.!]?$/  
 **İpucu:** I have ilə başla, sonra a və ailə sözü.  
 **Düzgün olanda:** Ailəndə kimin olduğunu özün dedin: I have…  

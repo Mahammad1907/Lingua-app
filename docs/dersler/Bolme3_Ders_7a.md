@@ -47,7 +47,7 @@ Qeyd: Do sualı başladır, ayrıca tərcümə olunmur.
 
 Oxunuşu: yes, ay du · IPA: /jɛs aɪ du/
 
-Quruluşu: Do you [dil]? — Yes, I do.
+Quruluşu: Do you speak [dil]? — Yes, I do.
 
 Nümunə: **Do you speak Russian? — Yes, I do.** — Rusca danışırsan? — Bəli, danışıram.
 
@@ -79,7 +79,7 @@ Qeyd: Qısa cavabda sualdakı “do” təkrar olunur.
 
 Oxunuşu: nou, ay dont · IPA: /noʊ aɪ doʊnt/
 
-Quruluşu: Do you [dil]? — No, I don't.
+Quruluşu: Do you speak [dil]? — No, I don't.
 
 Nümunə: **Do you speak French? — No, I don't.** — Fransızca danışırsan? — Xeyr, danışmıram.
 
@@ -87,7 +87,7 @@ Qeyd: don't — do not-un qısasıdır.
 
 ## Kart 7 — Müəllim izahı
 
-Do you [dil]? sualına do ilə cavab verilir.
+Do you speak [dil]? sualına do ilə cavab verilir.
 
 **1 · Cavablar**
 - Yes, I do. · bəli
@@ -96,7 +96,7 @@ Do you [dil]? sualına do ilə cavab verilir.
 **2 · Niyə belədir?**
 Sual Do ilə başlayırsa, qısa cavabda da do gəlir. “Xeyr” cavabında don't deyilir.
 
-Diqqət et: Are you [millət]? sualına I am, Do you [dil]? sualına I do ilə cavab verilir.
+Diqqət et: Are you [millət]? sualına I am, Do you speak [dil]? sualına I do ilə cavab verilir.
 
 ## Kart 8 — Cavab cütü: Cavab cütü
 
@@ -108,9 +108,9 @@ Diqqət et: Are you [millət]? sualına I am, Do you [dil]? sualına I do ilə c
 **Təkrar (yeni vəziyyət):**
 
 **Tapşırıq:** Hostelin mətbəxində suallar. Suala toxun, sonra onun cavabını seç.  
-**Cütlər:** Do you speak French? — No, I don't.; Are you from Iran? — Yes, I am.; Where do you live? — I live in Ganja. · artıq: More slowly, please.  
+**Cütlər:** Do you speak French? — No, I don't.; Are you from Iran? — Yes, I am.; Where do you live? — I live in Baku. · artıq: More slowly, please.  
 **Düzgün olanda:** Hər suala uyğun qısa cavabı tapdın.  
-- *İzah (başqa səhvdə):* Bir sualın cavabı yerində deyil. — Uyğun: Do you speak French? — No, I don't.; Are you from Iran? — Yes, I am.; Where do you live? — I live in Ganja. Səbəb: “Do you” sualına “do” ilə, “Are you” sualına “am” ilə cavab verilir. Qayda: Do you speak French? — No, I don't.; Are you from Iran? — Yes, I am. Nümunə: Do you speak French? — No, I don't.  
+- *İzah (başqa səhvdə):* Bir sualın cavabı yerində deyil. — Uyğun: Do you speak French? — No, I don't.; Are you from Iran? — Yes, I am.; Where do you live? — I live in Baku. Səbəb: “Do you” sualına “do” ilə, “Are you” sualına “am” ilə cavab verilir. Qayda: Do you speak French? — No, I don't.; Are you from Iran? — Yes, I am. Nümunə: Do you speak French? — No, I don't.  
 
 ## Kart 9 — Səslə cavab: Səslə cavab
 

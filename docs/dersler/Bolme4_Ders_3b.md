@@ -4,7 +4,7 @@ Bölmə 4 · Ailə və insanlar. Bu sənəd `src/data/unit4/lesson3b.ts`-dən ya
 
 ## Giriş — Giriş
 
-Dostun ailə yeməyinin şəklini göstərir. Bacının ərini və qardaşının həyat yoldaşını təqdim edirsən.
+Tessa ailə yeməyinin şəklini göstərir. Bacının ərini və qardaşının həyat yoldaşını təqdim edirsən.
 
 - Ər və həyat yoldaşı sözlərini eşidib tanıyıram.
 - Bacımın ərini və qardaşımın həyat yoldaşını təqdim edə bilirəm.
@@ -22,28 +22,28 @@ Qeyd: Vurğu birinci hecadadır: HAZ-bənd.
 
 ## Kart 3 — Seç: Dinlə və seç
 
-**Tapşırıq:** Ailə yeməyinin şəklində dostun bacısını, sonra yanındakı kişini göstərir. Bu kişi kimdir?  
+**Tapşırıq:** Ailə yeməyinin şəklində Tessa bacısını, sonra yanındakı kişini göstərir. Bu kişi kimdir?  
 **Səs:** This is my sister. This is her husband.  
-**Seçimlər:** Bacısının əri / Dostunun qardaşı / Dostunun atası — **düzgün:** Bacısının əri  
+**Seçimlər:** Bacısının əri / Tessanın qardaşı / Tessanın atası — **düzgün:** Bacısının əri  
 **İpucu:** Əvvəl kimi göstərdiyinə, sonra husband-dan əvvəlki sözə qulaq as.  
 **Düzgün olanda:** “her husband” — bacısının əri.  
-- *İzah (“Dostunun qardaşı” seçiləndə):* Səsdə brother yoxdur, husband var. — Uyğun: Bacısının əri. Səbəb: Əvvəl bacısını göstərir, sonra her husband deyir: bacısının əri. Qayda: her husband — qadının əri; my brother — qardaşım. Nümunə: This is my sister. This is her husband.  
-- *İzah (“Dostunun atası” seçiləndə):* Səsdə father yoxdur, husband var. — Uyğun: Bacısının əri. Səbəb: husband — ər; her — bacısının. Qayda: her husband — qadının əri; my father — atam. Nümunə: This is my sister. This is her husband.  
+- *İzah (“Tessanın qardaşı” seçiləndə):* Səsdə brother yoxdur, husband var. — Uyğun: Bacısının əri. Səbəb: Əvvəl bacısını göstərir, sonra her husband deyir: bacısının əri. Qayda: her husband — qadının əri; my brother — qardaşım. Nümunə: This is my sister. This is her husband.  
+- *İzah (“Tessanın atası” seçiləndə):* Səsdə father yoxdur, husband var. — Uyğun: Bacısının əri. Səbəb: husband — ər; her — bacısının. Qayda: her husband — qadının əri; my father — atam. Nümunə: This is my sister. This is her husband.  
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Video zəngdə oğlan qardaşını, sonra yanındakı qadını göstərir. Bu qadın kimdir?  
+**Tapşırıq:** Video zəngdə Lamir qardaşını, sonra yanındakı qadını göstərir. Bu qadın kimdir?  
 **Səs:** This is my brother. This is his wife.  
-**Seçimlər:** Oğlanın bacısı / Qardaşının həyat yoldaşı / Oğlanın anası — **düzgün:** Qardaşının həyat yoldaşı  
+**Seçimlər:** Lamirin bacısı / Qardaşının həyat yoldaşı / Lamirin anası — **düzgün:** Qardaşının həyat yoldaşı  
 **İpucu:** Əvvəl kimi göstərdiyinə, sonra wife-dan əvvəlki sözə qulaq as.  
 **Düzgün olanda:** “his wife” — qardaşının həyat yoldaşı.  
-- *İzah (“Oğlanın bacısı” seçiləndə):* Səsdə sister yoxdur, wife var. — Uyğun: Qardaşının həyat yoldaşı. Səbəb: Əvvəl qardaşını göstərir, sonra his wife deyir: qardaşının həyat yoldaşı. Qayda: his wife — kişinin həyat yoldaşı; my sister — bacım. Nümunə: This is my brother. This is his wife.  
-- *İzah (“Oğlanın anası” seçiləndə):* Səsdə mother yoxdur, wife var. — Uyğun: Qardaşının həyat yoldaşı. Səbəb: wife — həyat yoldaşı; his — qardaşının. Qayda: his wife — kişinin həyat yoldaşı; my mother — anam. Nümunə: This is my brother. This is his wife.  
+- *İzah (“Lamirin bacısı” seçiləndə):* Səsdə sister yoxdur, wife var. — Uyğun: Qardaşının həyat yoldaşı. Səbəb: Əvvəl qardaşını göstərir, sonra his wife deyir: qardaşının həyat yoldaşı. Qayda: his wife — kişinin həyat yoldaşı; my sister — bacım. Nümunə: This is my brother. This is his wife.  
+- *İzah (“Lamirin anası” seçiləndə):* Səsdə mother yoxdur, wife var. — Uyğun: Qardaşının həyat yoldaşı. Səbəb: wife — həyat yoldaşı; his — qardaşının. Qayda: his wife — kişinin həyat yoldaşı; my mother — anam. Nümunə: This is my brother. This is his wife.  
 
 ## Kart 4 — Dialoqu tamamla: Dialoqu tamamla
 
 **Tapşırıq:** Çatda şəklinə baxırlar: bacın və onun əri. Yaz: bəli, o bacımdır. Bu da onun əridir.  
-**Yazışma (Dostun):** “Is she your sister?”  
+**Yazışma (Tessa):** “Is she your sister?”  
 **Qəbul:** dəqiq: Yes, she is. This is her husband. · öz məlumatı: /^yes\s*[.,!]?\s*(?:(?:she\s+is|she(?:'s|’s|\s+is)\s+my\s+sister)\s*[.,!]?\s*)?(?:and\s+)?(?:this\s+is|he(?:'s|’s|\s+is))\s+her\s+husband\s*[.!]?$/  
 **İpucu:** Əvvəl suala qısa cavab ver, sonra ərin kimin əri olduğunu düşün.  
 **Düzgün olanda:** Bacının əri — her husband.  
@@ -54,13 +54,13 @@ Qeyd: Vurğu birinci hecadadır: HAZ-bənd.
 **Təkrar (yeni vəziyyət):**
 
 **Tapşırıq:** Çatda şəklinə baxırlar: qardaşın və həyat yoldaşı. Yaz: bəli, o qardaşımdır. Bu da onun həyat yoldaşıdır.  
-**Yazışma (Dostun):** “Is he your brother?”  
+**Yazışma (Tessa):** “Is he your brother?”  
 **Qəbul:** dəqiq: Yes, he is. This is his wife. · öz məlumatı: /^yes\s*[.,!]?\s*(?:(?:he\s+is|he(?:'s|’s|\s+is)\s+my\s+brother)\s*[.,!]?\s*)?(?:and\s+)?(?:this\s+is|she(?:'s|’s|\s+is))\s+his\s+wife\s*[.!]?$/  
 **İpucu:** Əvvəl suala qısa cavab ver, sonra həyat yoldaşının kimin həyat yoldaşı olduğunu düşün.  
 **Düzgün olanda:** Qardaşının həyat yoldaşı — his wife.  
-- *İzah (başqa səhvdə):* Kişinin — his. — Uyğun: Yes, he is. This is his wife. Səbəb: Həyat yoldaşı qardaşınındır, qardaşın kişidir — his. Qayda: his — kişinin; her — qadının. Nümunə: This is my brother. His wife is from Ganja.  
-- *İzah (başqa səhvdə):* “onun” üçün his lazımdır, he’s yox. — Uyğun: Yes, he is. This is his wife. Səbəb: He’s “odur” deməkdir. “Onun” üçün his deyilir. Qayda: He's my brother. — odur; His name is Elvin. — onun. Nümunə: This is my brother. His wife is from Ganja.  
-- *İzah (başqa səhvdə):* Yes, he is. This is his wife. — Uyğun: Yes, he is. This is his wife. Səbəb: Əvvəl qısa “bəli”, sonra qardaşının həyat yoldaşı: his wife. Qayda: his wife — kişinin həyat yoldaşı; her husband — qadının əri. Nümunə: This is my brother. His wife is from Ganja.  
+- *İzah (başqa səhvdə):* Kişinin — his. — Uyğun: Yes, he is. This is his wife. Səbəb: Həyat yoldaşı qardaşınındır, qardaşın kişidir — his. Qayda: his — kişinin; her — qadının. Nümunə: This is my brother. His wife is from Istanbul.  
+- *İzah (başqa səhvdə):* “onun” üçün his lazımdır, he’s yox. — Uyğun: Yes, he is. This is his wife. Səbəb: He’s “odur” deməkdir. “Onun” üçün his deyilir. Qayda: He's my brother. — odur; His name is Elvin. — onun. Nümunə: This is my brother. His wife is from Istanbul.  
+- *İzah (başqa səhvdə):* Yes, he is. This is his wife. — Uyğun: Yes, he is. This is his wife. Səbəb: Əvvəl qısa “bəli”, sonra qardaşının həyat yoldaşı: his wife. Qayda: his wife — kişinin həyat yoldaşı; her husband — qadının əri. Nümunə: This is my brother. His wife is from Istanbul.  
 
 ## Kart 5 — Yeni söz
 
@@ -74,25 +74,23 @@ Qeyd: w “u” kimi başlayır: uayf.
 
 ## Kart 6 — Müəllim izahı
 
-his yoxsa her? Kimin ailəsi olduğuna bax.
+his yoxsa her? Kimin ailəsidir, ona bax.
 
-**1 · Kimin əri, kimin həyat yoldaşı?**
+**1 · Kimin ailəsi?**
 - her husband · qadının əri
 - his wife · kişinin həyat yoldaşı
 
 **2 · Necə seçirsən?**
-Sonra gələn adama yox, sahibinə bax. Bacının əri kişidir, amma bacın qadındır: her husband.
+Sonrakı sözə yox, sahibinə bax: bacının əri — her husband.
 
 **3 · Nümunə**
 - his / her + husband / wife
 - **This is my sister. This is her husband.** — Bu, bacımdır. Bu, onun əridir.
-- **This is my brother. This is his wife.** — Bu, qardaşımdır. Bu, onun həyat yoldaşıdır.
 
-Diqqət et: Sahib kişidirsə his, qadındırsa her.
 
 ## Kart 7 — Səslə cavab: Səslə cavab
 
-**Tapşırıq:** Telefonunda dostuna şəkil göstərirsən: qardaşın və həyat yoldaşı. De: bu, qardaşımdır. Bu da onun həyat yoldaşıdır.  
+**Tapşırıq:** Telefonunda Tessaya şəkil göstərirsən: qardaşın və həyat yoldaşı. De: bu, qardaşımdır. Bu da onun həyat yoldaşıdır.  
 **Səs:** Who's this?  
 **Qəbul:** dəqiq: This is my brother. This is his wife. / This is his wife. · öz məlumatı: /^(?:(?:this\s+is|he(?:'s|’s|\s+is))\s+my\s+brother\s*[.,!]?\s*)?(?:and\s+)?(?:this\s+is|she(?:'s|’s|\s+is))\s+his\s+wife\s*[.!]?$/  
 **İpucu:** Həyat yoldaşı kimindir: kişinin, yoxsa qadının?  
@@ -122,7 +120,7 @@ Diqqət et: Sahib kişidirsə his, qadındırsa her.
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Video zəngdə dostun yeni şəkillər göstərir. Hər cümləni mənasına uyğun gətir.  
+**Tapşırıq:** Video zəngdə Tessa yeni şəkillər göstərir. Hər cümləni mənasına uyğun gətir.  
 **Cütlər:** This is his wife. — Bu, onun (kişinin) həyat yoldaşıdır.; Her name is Lala. — Onun adı Laladır.; This is my husband. — Bu, mənim ərimdir. · artıq: Bu, onun (qadının) əridir.  
 **İpucu:** his və her-dən sonrakı sözə fikir ver.  
 **Düzgün olanda:** Hər cümlənin mənasını tapdın.  
@@ -130,7 +128,7 @@ Diqqət et: Sahib kişidirsə his, qadındırsa her.
 
 ## Kart 9 — undefined: Söz sürüklə
 
-**Tapşırıq:** Ailə yeməyinin şəklində dostun iki nəfəri göstərir. Dinlə və hər adamın altına sözü qoy.  
+**Tapşırıq:** Ailə yeməyinin şəklində Tessa iki nəfəri göstərir. Dinlə və hər adamın altına sözü qoy.  
 **Səs:** This is my brother. His name is Elvin. This is his wife. Her name is Lala.  
 **İpucu:** Hər adı eşidəndə ondan əvvəlki cümləyə fikir ver.  
 **Düzgün olanda:** His name is Elvin — qardaşı; Her name is Lala — onun həyat yoldaşı.  

@@ -83,7 +83,7 @@ Qeyd: th — dil ucu dişlərin arasında.
 
 ## Kart 7 — Səslə cavab: Təkrar istə
 
-**Tapşırıq:** Səs-küydə dostun nəsə dedi, eşitmədin. Bir də deməsini xahiş et.  
+**Tapşırıq:** Səs-küydə Lamir nəsə dedi, eşitmədin. Bir də deməsini xahiş et.  
 **Səs:** Hello! How are you?  
 **Qəbul:** məna: repeat — nümunə: Say that again, please. / Sorry? Say that again, please. / Again, please.  
 **Nümunə göstərilir:** Sorry? Say that again, please.  
@@ -93,8 +93,8 @@ Qeyd: th — dil ucu dişlərin arasında.
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Səs-küylü yerdə dostun nəsə dedi. Bir də deməsini xahiş et.  
-**Səs:** What's your name?  
+**Tapşırıq:** Səs-küylü yerdə Lamir nəsə dedi. Bir də deməsini xahiş et.  
+**Səs:** Hi! How are you?  
 **Qəbul:** məna: repeat — nümunə: Say that again, please. / Sorry? Say that again, please. / Again, please.  
 **Nümunə göstərilir:** Sorry? Say that again, please.  
 **İpucu:** Dərsin “bir də” xahişini xatırla.  
@@ -114,10 +114,10 @@ Qeyd: Çox sürətli danışanda deyilir.
 ## Kart 9 — Söhbəti sırala: Söhbəti sırala
 
 **Tapşırıq:** Oğlan çox sürətli danışır. Balonlara toxun, söhbəti sıraya düz.  
-**Düzgün sıra:** 1. Hellohowareyou! → 2. Sorry? More slowly, please. → 3. How are you? → 4. I'm fine, thanks.  
+**Düzgün sıra:** 1. Hellohowareyou! (çox sürətlə) → 2. Sorry? More slowly, please. → 3. How are you? → 4. I'm fine, thanks.  
 **İpucu:** Düşün: başa düşməyəndə nə deyirsən və bundan sonra nə olur?  
 **Düzgün olanda:** Əvvəl başa düşmədin, xahiş etdin, sonra cavab verdin.  
-- *İzah (başqa səhvdə):* Söhbətin sırası düz deyil. — Uyğun: Hellohowareyou! → Sorry? More slowly, please. → How are you? → I'm fine, thanks. Səbəb: Sürətli danışdı, sən xahiş etdin, o yavaş təkrar etdi. Qayda: More slowly, please — çox sürətli idi; Say that again, please — eşitmədin. Nümunə: Hellohowareyou! → Sorry? More slowly, please. → How are you? → I'm fine, thanks.  
+- *İzah (başqa səhvdə):* Söhbətin sırası düz deyil. — Uyğun: Hellohowareyou! (çox sürətlə) → Sorry? More slowly, please. → How are you? → I'm fine, thanks. Səbəb: Sürətli danışdı, sən xahiş etdin, o yavaş təkrar etdi. Qayda: More slowly, please — çox sürətli idi; Say that again, please — eşitmədin. Nümunə: Hellohowareyou! (çox sürətlə) → Sorry? More slowly, please. → How are you? → I'm fine, thanks.  
 
 **Təkrar (yeni vəziyyət):**
 
@@ -181,7 +181,7 @@ Qeyd: Çox sürətli danışanda deyilir.
 
 ## Kart 13 — Səslə cavab: İndi başa düşdün
 
-**Tapşırıq:** Dostun yavaş təkrar edir: “How are you?” Cavab ver və təşəkkür et.  
+**Tapşırıq:** Lamir yavaş təkrar edir: “How are you?” Cavab ver və təşəkkür et.  
 **Səs:** How are you?  
 **Qəbul:** məna: feeling + thanks — nümunə: I'm fine, thanks! / I'm OK, thank you!  
 **İpucu:** Əvvəl halını de, sonra təşəkkür et.  
@@ -190,7 +190,7 @@ Qeyd: Çox sürətli danışanda deyilir.
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Dostun yavaş soruşur: “How are you?” Cavab ver və təşəkkür et.  
+**Tapşırıq:** Lamir yavaş soruşur: “How are you?” Cavab ver və təşəkkür et.  
 **Səs:** How are you?  
 **Qəbul:** məna: feeling + thanks — nümunə: I'm OK, thank you! / I'm fine, thanks!  
 **İpucu:** Əvvəl halını de, sonra təşəkkür et.  

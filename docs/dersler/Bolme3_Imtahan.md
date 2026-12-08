@@ -4,7 +4,7 @@ Bölmə 3 · Haradansan. Bu sənəd `src/data/unit3/exam.ts`-dən yaradılıb �
 
 ## Giriş — Giriş
 
-Kömək yoxdur. Keçmək üçün 70% lazımdır. Keçməsən, səhv bacarıqlar təkrara düşür və imtahanı yenidən verə bilərsən.
+Kömək yoxdur. Keçməsən, səhv bacarıqlar təkrara düşür və imtahanı yenidən verə bilərsən.
 
 - Ölkə, millət, dil və yaşayış yeri haqqında deyiləni anlayıram.
 - Haradan olduğumu, dillərimi deyir, başqası haqqında soruşuram.
@@ -17,7 +17,7 @@ Kömək yoxdur. Keçmək üçün 70% lazımdır. Keçməsən, səhv bacarıqlar 
 **Qəbul:** məna:  — nümunə: I'm from Azerbaijan. / I'm from Baku. · öz məlumatı: /^(?:i'?m|i am)\s+from\s+(?!(?:azerbaijani|turkish|russian|georgian|english|american|german|french|british|azeri)\b)(?:the\s+)?\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2}(?:\s*,\s*(?:the\s+)?\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2})?\s*[.!]?(?:\s*and you\s*\??)?$/  
 **Düzgün olanda:** Haradan olduğunu “I’m from” ilə dedin.  
 - *İzah (başqa səhvdə):* Ölkədən əvvəl “from” lazımdır. — Uyğun: I'm from Azerbaijan. Səbəb: Haradan olduğunu deyəndə “from” gəlir: Azərbaycandan. Qayda: I'm from Azerbaijan. — haradan; I'm Azerbaijani. — millət. Nümunə: Where are you from? — I'm from Baku.  
-- *İzah (başqa səhvdə):* I-dan sonra am lazımdır. — Uyğun: I'm from Azerbaijan. Səbəb: Azərbaycancada “-am” şəkilçidir, ingiliscə I-dan sonra ayrıca gəlir. Qayda: I'm from Baku. — düzdür; I from Baku. — olmur. Nümunə: Where are you from? — I'm from Ganja.  
+- *İzah (başqa səhvdə):* I-dan sonra am lazımdır. — Uyğun: I'm from Azerbaijan. Səbəb: Azərbaycancada “-am” şəkilçidir, ingiliscə I-dan sonra ayrıca gəlir. Qayda: I'm from Baku. — düzdür; I from Baku. — olmur. Nümunə: Where are you from? — I'm from London.  
 - *İzah (başqa səhvdə):* “from”dan sonra ölkə gəlir, millət yox. — Uyğun: I'm from Azerbaijan. Səbəb: Azerbaijani millətdir; “from”dan sonra ölkə və ya şəhər gəlir. Qayda: I'm from Azerbaijan. — ölkə; I'm Azerbaijani. — millət. Nümunə: I'm from Azerbaijan. I'm Azerbaijani.  
 - *İzah (başqa səhvdə):* I'm from + ölkə. — Uyğun: I'm from Azerbaijan. Səbəb: Haradan olduğunu “I’m from” ilə deyirsən. Qayda: I'm from Azerbaijan. — haradan; I'm Azerbaijani. — millət. Nümunə: Where are you from? — I'm from Baku.  
 
@@ -87,18 +87,18 @@ Kömək yoxdur. Keçmək üçün 70% lazımdır. Keçməsən, səhv bacarıqlar 
 **Yazışma (Yeni tanış):** “Hi! Where do you live?”  
 **Qəbul:** məna:  — nümunə: I live in Baku. · öz məlumatı: /^i\s+live\s+(?:in\s+(?!he(?:re)\b)(?:the\s+)?\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2}(?:\s*,\s*(?:the\s+)?\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2})?|he(?:re))\s*[.!]?$/  
 **Düzgün olanda:** Harada yaşadığını “I live in” ilə yazdın.  
-- *İzah (başqa səhvdə):* Şəhərdən əvvəl “in” gəlir. — Uyğun: I live in Baku. Səbəb: Şəhərdə yaşayırsan — “in”: Bakıda. Qayda: I live in Baku. — düzdür; I live at Baku. — olmur. Nümunə: Where do you live? — I live in Ganja.  
-- *İzah (başqa səhvdə):* Burada I-dan sonra birbaşa live gəlir. — Uyğun: I live in Baku. Səbəb: “yaşayıram” üçün I-dan sonra am lazım deyil: I live. Qayda: I live in Baku. — düzdür; I'm live in Baku. — olmur. Nümunə: Where do you live? — I live in Ganja.  
-- *İzah (başqa səhvdə):* I live in + şəhər. — Uyğun: I live in Baku. Səbəb: Harada yaşadığını “I live in” ilə yazırsan. Qayda: I live in Baku. — harada yaşayıram; I'm from Baku. — haradanam. Nümunə: Where do you live? — I live in Ganja.  
+- *İzah (başqa səhvdə):* Şəhərdən əvvəl “in” gəlir. — Uyğun: I live in Baku. Səbəb: Şəhərdə yaşayırsan — “in”: Bakıda. Qayda: I live in Baku. — düzdür; I live at Baku. — olmur. Nümunə: Where do you live? — I live in London.  
+- *İzah (başqa səhvdə):* Burada I-dan sonra birbaşa live gəlir. — Uyğun: I live in Baku. Səbəb: “yaşayıram” üçün I-dan sonra am lazım deyil: I live. Qayda: I live in Baku. — düzdür; I'm live in Baku. — olmur. Nümunə: Where do you live? — I live in Berlin.  
+- *İzah (başqa səhvdə):* I live in + şəhər. — Uyğun: I live in Baku. Səbəb: Harada yaşadığını “I live in” ilə yazırsan. Qayda: I live in Baku. — harada yaşayıram; I'm from Baku. — haradanam. Nümunə: Where do you live? — I live in London.  
 
 ## Kart 11 — Yaz: Dinlə və yaz
 
 **Tapşırıq:** Qatarda sərnişin özü haqqında danışır. O hansı şəhərdə yaşayır? Şəhərin adını ingiliscə yaz.  
-**Səs:** I'm from Ganja, but I live in Baku.  
+**Səs:** I'm from Istanbul, but I live in Baku.  
 **Qəbul:** dəqiq: Baku  
 **Düzgün olanda:** Yaşadığı şəhər “live in”dən sonra gəlir: Baku.  
-- *İzah (başqa səhvdə):* Gəncə haradan olduğudur. — Uyğun: Baku. Səbəb: “from”dan sonra gəldiyi yer, “live in”dən sonra yaşadığı yer gəlir. Qayda: I'm from Ganja. — haradan; I live in Baku. — harada yaşayır. Nümunə: I'm from Ganja, but I live in Baku.  
-- *İzah (başqa səhvdə):* Yaşadığı şəhəri yaz. — Uyğun: Baku. Səbəb: “live in”dən sonrakı şəhərə qulaq as. Qayda: I live in Baku. — harada yaşayır; I'm from Ganja. — haradan. Nümunə: I'm from Ganja, but I live in Baku.  
+- *İzah (başqa səhvdə):* İstanbul haradan olduğudur. — Uyğun: Baku. Səbəb: “from”dan sonra gəldiyi yer, “live in”dən sonra yaşadığı yer gəlir. Qayda: I'm from Istanbul. — haradan; I live in Baku. — harada yaşayır. Nümunə: I'm from Istanbul, but I live in Baku.  
+- *İzah (başqa səhvdə):* Yaşadığı şəhəri yaz. — Uyğun: Baku. Səbəb: “live in”dən sonrakı şəhərə qulaq as. Qayda: I live in Baku. — harada yaşayır; I'm from Istanbul. — haradan. Nümunə: I'm from Istanbul, but I live in Baku.  
 
 ## Kart 12 — Səslə cavab: Dillərini de
 

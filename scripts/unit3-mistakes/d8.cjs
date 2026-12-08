@@ -7,7 +7,7 @@ module.exports = (rejects, find, rejectsField) => {
   rejects('u3d8_c09', "He's from Baku. He's Azeri.", true);
   rejects('u3d8_c12', 'I live at Baku.');
   rejects('u3d8_c12', "I'm live in Baku.");
-  rejectsField('u3d8_c07', 'u3d8_c07a', "He's from Ganja.");
+  rejectsField('u3d8_c07', 'u3d8_c07a', "He's from Baku.");
   rejectsField('u3d8_c07', 'u3d8_c07b', "She's Azerbaijan.");
   rejectsField('u3d8_c07', 'u3d8_c07b', "She's Azeri.");
 };

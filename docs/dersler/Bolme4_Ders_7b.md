@@ -4,7 +4,7 @@ Bölmə 4 · Ailə və insanlar. Bu sənəd `src/data/unit4/lesson7b.ts`-dən ya
 
 ## Giriş — Giriş
 
-Dostun albomun ofis şəkillərini göstərir. Peşəni soruşur, sən cavab verirsən.
+Tessa albomundakı ofis şəkillərini göstərir. Peşəni soruşur, sən cavab verirsən.
 
 - a və an fərqini seçə bilirəm.
 - Ailə üzvünün peşəsi soruşulanda cavab verə bilirəm.
@@ -26,8 +26,8 @@ Qeyd: Vurğu sonuncu hecadadır: en-ci-NİR.
 a və an: sözün ilk səsinə bax.
 
 **1 · Hansı nə vaxt?**
-- a doctor · d kimi səslə
-- an engineer · e kimi səslə
+- a doctor · d səsi ilə başlayır
+- an engineer · e səsi ilə başlayır
 
 **2 · Necə qurulur?**
 a, e, i, o, u səsləri ilə başlayan sözdən əvvəl an gəlir. Qalan səslərdən əvvəl a gəlir.
@@ -77,7 +77,7 @@ Qeyd: what’s — nədir, his — onun (kişinin), job — iş, peşə; qadın 
 **Düzgün olanda:** Peşəsini dedin: He's a doctor.  
 - *İzah (başqa səhvdə):* Peşə sözündən əvvəl a və ya an lazımdır. — Uyğun: He's a doctor. Səbəb: Biz “həkimdir” deyirik, ingiliscə peşə sözündən əvvəl a və ya an gəlir. Qayda: He's a doctor. — düzdür; He's doctor. — olmur. Nümunə: She's an engineer.  
 - *İzah (başqa səhvdə):* Bu sözdən əvvəl an yox, a gəlir. — Uyğun: He's a doctor. Səbəb: doctor d səsi ilə başlayır: an yox, a gəlir. Qayda: He's a doctor. — düzdür; He's an doctor. — olmur. Nümunə: She's an engineer.  
-- *İzah (başqa səhvdə):* Oğlan haqqında “he” deyilir. — Uyğun: He's a doctor. Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə oğlan üçün “he” gəlir. Qayda: He's a doctor. — oğlan; She's a doctor. — qız. Nümunə: She's an engineer.  
+- *İzah (başqa səhvdə):* Kişi haqqında “he” deyilir. — Uyğun: He's a doctor. Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə kişi və oğlan üçün “he” gəlir. Qayda: He's a doctor. — kişi; She's a doctor. — qadın. Nümunə: She's an engineer.  
 - *İzah (başqa səhvdə):* He's a doctor. — Uyğun: He's a doctor. Səbəb: Sual kişi haqqındadır: He's, sonra a və peşə. Qayda: What's his job? — He's a doctor.; What's her job? — She's an engineer. Nümunə: What's his job? — He's a teacher.  
 
 **Təkrar (yeni vəziyyət):**
@@ -89,12 +89,12 @@ Qeyd: what’s — nədir, his — onun (kişinin), job — iş, peşə; qadın 
 **Düzgün olanda:** Peşəsini dedin: She's an engineer.  
 - *İzah (başqa səhvdə):* Peşə sözündən əvvəl a və ya an lazımdır. — Uyğun: She's an engineer. Səbəb: Biz “həkimdir” deyirik, ingiliscə peşə sözündən əvvəl a və ya an gəlir. Qayda: She's an engineer. — düzdür; She's engineer. — olmur. Nümunə: He's a doctor.  
 - *İzah (başqa səhvdə):* engineer-dən əvvəl a yox, an gəlir. — Uyğun: She's an engineer. Səbəb: engineer e səsi ilə başlayır: belə sözdən əvvəl an gəlir. Qayda: She's an engineer. — düzdür; She's a engineer. — olmur. Nümunə: He's a doctor.  
-- *İzah (başqa səhvdə):* Qız haqqında “she” deyilir. — Uyğun: She's an engineer. Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə qız üçün “she” gəlir. Qayda: She's an engineer. — qız; He's an engineer. — oğlan. Nümunə: He's a doctor.  
+- *İzah (başqa səhvdə):* Qadın haqqında “she” deyilir. — Uyğun: She's an engineer. Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə qadın və qız üçün “she” gəlir. Qayda: She's an engineer. — qadın; He's an engineer. — kişi. Nümunə: He's a doctor.  
 - *İzah (başqa səhvdə):* She's an engineer. — Uyğun: She's an engineer. Səbəb: Sual qadın haqqındadır: She's, sonra an və peşə. Qayda: What's her job? — She's an engineer.; What's his job? — He's a doctor. Nümunə: What's her job? — She's a teacher.  
 
 ## Kart 7 — undefined: Profil kartı
 
-**Tapşırıq:** Video zəngdə dostun albomdakı bir qadını göstərir. Dinlə və kartı doldur.  
+**Tapşırıq:** Video zəngdə Tessa albomdakı bir qadını göstərir. Dinlə və kartı doldur.  
 **Səs:** This is my mother. She's fifty. She's a teacher.  
 **İpucu:** Üç cümləni ayrıca tut: kim, neçə yaşında, nə işləyir.  
 **Düzgün olanda:** mother — ana; fifty — 50; a teacher — müəllim.  
@@ -120,7 +120,7 @@ Qeyd: what’s — nədir, his — onun (kişinin), job — iş, peşə; qadın 
 
 ## Kart 8 — Dinlə və təkrarla: Dinlə və təkrarla
 
-**Tapşırıq:** Dostun albomdakı qadını təqdim edir. Dinlə, sonra eyni cür de.  
+**Tapşırıq:** Tessa albomdakı qadını təqdim edir. Dinlə, sonra eyni cür de.  
 **Səs:** She's an engineer.  
 **Qəbul:** dəqiq: She's an engineer. / She is an engineer.  
 **İpucu:** Əvvəl yavaş dinlə, sonra an-ı engineer ilə birlikdə de.  
@@ -143,11 +143,11 @@ Qeyd: what’s — nədir, his — onun (kişinin), job — iş, peşə; qadın 
 **İkinci mesaj:** dəqiq: She's an engineer. / She is an engineer.  
 **İpucu:** Hər mesajda əvvəl kimdən danışdığını, sonra peşəsini söz kartındakı kimi yaz.  
 **Düzgün olanda:** İki peşəni düzgün a və an ilə yazdın.  
-- *İzah (“Birinci mesaj” səhv olanda):* Oğlan haqqında “he” deyilir. — Uyğun: He's a teacher. Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə oğlan üçün “he” gəlir. Qayda: He's a teacher. — oğlan; She's a teacher. — qız. Nümunə: She's an engineer.  
+- *İzah (“Birinci mesaj” səhv olanda):* Kişi haqqında “he” deyilir. — Uyğun: He's a teacher. Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə kişi və oğlan üçün “he” gəlir. Qayda: He's a teacher. — kişi; She's a teacher. — qadın. Nümunə: She's an engineer.  
 - *İzah (“Birinci mesaj” səhv olanda):* Peşə sözündən əvvəl a və ya an lazımdır. — Uyğun: He's a teacher. Səbəb: Biz “həkimdir” deyirik, ingiliscə peşə sözündən əvvəl a və ya an gəlir. Qayda: He's a teacher. — düzdür; He's teacher. — olmur. Nümunə: She's an engineer.  
 - *İzah (“Birinci mesaj” səhv olanda):* Bu sözdən əvvəl an yox, a gəlir. — Uyğun: He's a teacher. Səbəb: teacher t səsi ilə başlayır: an yox, a gəlir. Qayda: He's a teacher. — düzdür; He's an teacher. — olmur. Nümunə: She's an engineer.  
 - *İzah (“Birinci mesaj” səhv olanda):* He's a teacher. — Uyğun: He's a teacher. Səbəb: Kişinin peşəsini yazırsan: He's, sonra a və peşə. Qayda: He's a teacher. — kişi; She's an engineer. — qadın. Nümunə: He's a doctor.  
-- *İzah (“İkinci mesaj” səhv olanda):* Qız haqqında “she” deyilir. — Uyğun: She's an engineer. Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə qız üçün “she” gəlir. Qayda: She's an engineer. — qız; He's an engineer. — oğlan. Nümunə: He's a doctor.  
+- *İzah (“İkinci mesaj” səhv olanda):* Qadın haqqında “she” deyilir. — Uyğun: She's an engineer. Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə qadın və qız üçün “she” gəlir. Qayda: She's an engineer. — qadın; He's an engineer. — kişi. Nümunə: He's a doctor.  
 - *İzah (“İkinci mesaj” səhv olanda):* Peşə sözündən əvvəl a və ya an lazımdır. — Uyğun: She's an engineer. Səbəb: Biz “həkimdir” deyirik, ingiliscə peşə sözündən əvvəl a və ya an gəlir. Qayda: She's an engineer. — düzdür; She's engineer. — olmur. Nümunə: He's a doctor.  
 - *İzah (“İkinci mesaj” səhv olanda):* engineer-dən əvvəl a yox, an gəlir. — Uyğun: She's an engineer. Səbəb: engineer e səsi ilə başlayır: belə sözdən əvvəl an gəlir. Qayda: She's an engineer. — düzdür; She's a engineer. — olmur. Nümunə: He's a doctor.  
 - *İzah (“İkinci mesaj” səhv olanda):* She's an engineer. — Uyğun: She's an engineer. Səbəb: Qadının peşəsini yazırsan: She's, sonra an və peşə. Qayda: She's an engineer. — qadın; He's a teacher. — kişi. Nümunə: She's a teacher.  
@@ -159,11 +159,11 @@ Qeyd: what’s — nədir, his — onun (kişinin), job — iş, peşə; qadın 
 **İkinci mesaj:** dəqiq: She's a doctor. / She is a doctor.  
 **İpucu:** Bu albomda peşələr yer dəyişib — kişini və qadını qarışdırma.  
 **Düzgün olanda:** İki peşəni düzgün a və an ilə yazdın.  
-- *İzah (“Birinci mesaj” səhv olanda):* Oğlan haqqında “he” deyilir. — Uyğun: He's an engineer. Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə oğlan üçün “he” gəlir. Qayda: He's an engineer. — oğlan; She's an engineer. — qız. Nümunə: She's a doctor.  
+- *İzah (“Birinci mesaj” səhv olanda):* Kişi haqqında “he” deyilir. — Uyğun: He's an engineer. Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə kişi və oğlan üçün “he” gəlir. Qayda: He's an engineer. — kişi; She's an engineer. — qadın. Nümunə: She's a doctor.  
 - *İzah (“Birinci mesaj” səhv olanda):* Peşə sözündən əvvəl a və ya an lazımdır. — Uyğun: He's an engineer. Səbəb: Biz “həkimdir” deyirik, ingiliscə peşə sözündən əvvəl a və ya an gəlir. Qayda: He's an engineer. — düzdür; He's engineer. — olmur. Nümunə: She's a doctor.  
 - *İzah (“Birinci mesaj” səhv olanda):* engineer-dən əvvəl a yox, an gəlir. — Uyğun: He's an engineer. Səbəb: engineer e səsi ilə başlayır: belə sözdən əvvəl an gəlir. Qayda: He's an engineer. — düzdür; He's a engineer. — olmur. Nümunə: She's a doctor.  
 - *İzah (“Birinci mesaj” səhv olanda):* He's an engineer. — Uyğun: He's an engineer. Səbəb: Kişinin peşəsini yazırsan: He's, sonra an və peşə. Qayda: He's an engineer. — kişi; She's a doctor. — qadın. Nümunə: He's a teacher.  
-- *İzah (“İkinci mesaj” səhv olanda):* Qız haqqında “she” deyilir. — Uyğun: She's a doctor. Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə qız üçün “she” gəlir. Qayda: She's a doctor. — qız; He's a doctor. — oğlan. Nümunə: He's an engineer.  
+- *İzah (“İkinci mesaj” səhv olanda):* Qadın haqqında “she” deyilir. — Uyğun: She's a doctor. Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə qadın və qız üçün “she” gəlir. Qayda: She's a doctor. — qadın; He's a doctor. — kişi. Nümunə: He's an engineer.  
 - *İzah (“İkinci mesaj” səhv olanda):* Peşə sözündən əvvəl a və ya an lazımdır. — Uyğun: She's a doctor. Səbəb: Biz “həkimdir” deyirik, ingiliscə peşə sözündən əvvəl a və ya an gəlir. Qayda: She's a doctor. — düzdür; She's doctor. — olmur. Nümunə: He's an engineer.  
 - *İzah (“İkinci mesaj” səhv olanda):* Bu sözdən əvvəl an yox, a gəlir. — Uyğun: She's a doctor. Səbəb: doctor d səsi ilə başlayır: an yox, a gəlir. Qayda: She's a doctor. — düzdür; She's an doctor. — olmur. Nümunə: He's an engineer.  
 - *İzah (“İkinci mesaj” səhv olanda):* She's a doctor. — Uyğun: She's a doctor. Səbəb: Qadının peşəsini yazırsan: She's, sonra a və peşə. Qayda: She's a doctor. — qadın; He's an engineer. — kişi. Nümunə: She's a teacher.  
@@ -176,7 +176,7 @@ Dərs 7 · 2-ci hissə tamamlandı — Artıq peşə sualını başa düşür v�
 - Yazı: Peşəni düzgün a və ya an ilə yazmaq
 - Danışıq: Peşəni soruşanda cavab vermək və cümləni düzgün təkrarlamaq
 
-Növbəti dərs — Bölmə söhbəti: dostun ilə video zəngdə ailəni təqdim edirsən.
+Növbəti dərs — Bölmə söhbəti: Tessa ilə video zəngdə ailəni təqdim edirsən.
 
 ## Lüğətim
 

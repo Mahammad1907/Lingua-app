@@ -9,12 +9,12 @@ const askFrom = goal(['askFrom'], ['Where are you from?']);
 const myOrigin = own(FROM, "I'm from Azerbaijan.");
 /** “I'm from <city>.” for a fixed city (the task gives the city). */
 const fromCity = (city: string) => said(String.raw`^(?:i'?m|i am)\s+from\s+${city.toLowerCase()}\s*[.!]?$`, `I'm from ${city}.`);
-/** “I'm Ganja” (from is missing) and “I from Ganja” (am is missing) — typical Azerbaijani-speaker slips. */
+/** “I'm Baku” (from is missing) and “I from Baku” (am is missing) — typical Azerbaijani-speaker slips. */
 const fromMistakes = (model: string, example: string): Variant[] => [
   { match: { pattern: String.raw`^(?:i'?m|i am)\s+(?!from\b)\p{L}` }, short: 'Haradan olduğunu deyəndə “from” lazımdır.',
-    explain: ex(model, 'Azərbaycancada “-dan” şəkilçidir; ingiliscə yerin adından əvvəl ayrıca “from” gəlir.', "I'm from Ganja. — haradan; I'm fine. — hal.", example) },
+    explain: ex(model, 'Azərbaycancada “-dan” şəkilçidir; ingiliscə yerin adından əvvəl ayrıca “from” gəlir.', "I'm from Baku. — haradan; I'm fine. — hal.", example) },
   { match: { pattern: String.raw`^i\s+from\b` }, short: 'I-dan sonra am lazımdır.',
-    explain: ex(model, 'Azərbaycancada “-am” şəkilçidir, ingiliscə I-dan sonra ayrıca gəlir.', "I'm from Ganja. — düzdür; I from Ganja. — olmur.", example) },
+    explain: ex(model, 'Azərbaycancada “-am” şəkilçidir, ingiliscə I-dan sonra ayrıca gəlir.', "I'm from Baku. — düzdür; I from Baku. — olmur.", example) },
 ];
 
 export const lesson1: DesignLesson = {
@@ -62,39 +62,39 @@ export const lesson1: DesignLesson = {
     },
     {
       type: 'write', id: 'u3d1_c05', number: 5, title: 'Mesaj yaz', why: 'I’m from + şəhər — haradan olduğunu dedin.', hint: 'Bölmə 1-dəki “I’m” ilə başla.',
-      prompt: 'Sən Gəncədənsən.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
+      prompt: 'Sən Bakıdansan.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
       chat: { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: 'Hi! Where are you from?' }] },
-      tiles: ["I'm", 'from', 'Ganja', '.', 'is', 'my', 'I'], rule: exact("I'm from Ganja."),
+      tiles: ["I'm", 'from', 'Baku', '.', 'is', 'my', 'I'], rule: exact("I'm from Baku."),
       variants: [
-        ...fromMistakes("I'm from Ganja.", "Where are you from? — I'm from Ganja."),
-        other("I'm from + şəhər.", ex("I'm from Ganja.", 'Haradan olduğunu deyirsən: I’m, from, sonra şəhər.', "I'm from Ganja. — haradan; My name is [ad] — ad.", "Where are you from? — I'm from Ganja.")),
+        ...fromMistakes("I'm from Baku.", "Where are you from? — I'm from Baku."),
+        other("I'm from + şəhər.", ex("I'm from Baku.", 'Haradan olduğunu deyirsən: I’m, from, sonra şəhər.', "I'm from Baku. — haradan; My name is [ad] — ad.", "Where are you from? — I'm from Baku.")),
       ],
       review: {
         title: 'Mesaj yaz', why: 'I’m from + şəhər — haradan olduğunu dedin.', hint: 'Bölmə 1-dəki “I’m” ilə başla.',
-        prompt: 'Sən Şamaxıdansan.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
+        prompt: 'Sən Tbilisidənsən.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
         chat: { partner: 'İş yoldaşı', from: 'G', lines: [{ from: 'G', text: 'Where are you from?' }] },
-        tiles: ['Shamakhi', 'from', "I'm", '.', 'at', 'you', 'is'], rule: exact("I'm from Shamakhi."),
+        tiles: ['Tbilisi', 'from', "I'm", '.', 'at', 'you', 'is'], rule: exact("I'm from Tbilisi."),
         variants: [
-          ...fromMistakes("I'm from Shamakhi.", "Where are you from? — I'm from Shamakhi."),
-          other("I'm from + şəhər.", ex("I'm from Shamakhi.", 'Haradan olduğunu deyirsən: I’m, from, sonra şəhər.', "I'm from Shamakhi. — haradan; My name is [ad] — ad.", "Where are you from? — I'm from Shamakhi.")),
+          ...fromMistakes("I'm from Tbilisi.", "Where are you from? — I'm from Tbilisi."),
+          other("I'm from + şəhər.", ex("I'm from Tbilisi.", 'Haradan olduğunu deyirsən: I’m, from, sonra şəhər.', "I'm from Tbilisi. — haradan; My name is [ad] — ad.", "Where are you from? — I'm from Tbilisi.")),
         ],
       },
     },
     {
       type: 'voice', id: 'u3d1_c14', number: 6, title: 'Səslə cavab', why: 'I’m from + şəhər — haradan olduğunu dedin.', hint: 'Şəhərin adından əvvəl “-dan” sözü ayrıca gəlir.',
-      prompt: 'Dil klubunda yeni tanış səninlə danışır. Sən Gəncədənsən.\nCavab ver.', audio: 'Hi! Where are you from?', reply: 'Nice to meet you!',
-      rule: fromCity('Ganja'),
+      prompt: 'Dil klubunda yeni tanış səninlə danışır. Sən Londondansan.\nCavab ver.', audio: 'Hi! Where are you from?', reply: 'Nice to meet you!',
+      rule: fromCity('London'),
       variants: [
-        ...fromMistakes("I'm from Ganja.", "Where are you from? — I'm from Ganja."),
-        other("I'm from + şəhər.", ex("I'm from Ganja.", 'Sual haradan olduğunu soruşur — I’m from və şəhərin adı.', "I'm from Ganja. — haradan; My name is [ad] — ad.", "Where are you from? — I'm from Ganja.")),
+        ...fromMistakes("I'm from London.", "Where are you from? — I'm from London."),
+        other("I'm from + şəhər.", ex("I'm from London.", 'Sual haradan olduğunu soruşur — I’m from və şəhərin adı.', "I'm from London. — haradan; My name is [ad] — ad.", "Where are you from? — I'm from London.")),
       ],
       review: {
         title: 'Səslə cavab', why: 'I’m from + şəhər — haradan olduğunu dedin.', hint: 'Cavabı “mən” sözü ilə başla, şəhərdən əvvəl “-dan” sözünü unutma.',
-        prompt: 'Kursun ilk günüdür, müəllim hər kəsdən soruşur. Sən Lənkərandansan.\nCavab ver.', audio: 'Hello! Where are you from?', reply: 'Thank you!',
-        rule: fromCity('Lankaran'),
+        prompt: 'Kursun ilk günüdür, müəllim hər kəsdən soruşur. Sən Parisdənsən.\nCavab ver.', audio: 'Hello! Where are you from?', reply: 'Thank you!',
+        rule: fromCity('Paris'),
         variants: [
-          ...fromMistakes("I'm from Lankaran.", "Where are you from? — I'm from Lankaran."),
-          other("I'm from + şəhər.", ex("I'm from Lankaran.", 'Sual haradan olduğunu soruşur — I’m from və şəhərin adı.', "I'm from Lankaran. — haradan; I'm fine. — hal.", "Where are you from? — I'm from Lankaran.")),
+          ...fromMistakes("I'm from Paris.", "Where are you from? — I'm from Paris."),
+          other("I'm from + şəhər.", ex("I'm from Paris.", 'Sual haradan olduğunu soruşur — I’m from və şəhərin adı.', "I'm from Paris. — haradan; I'm fine. — hal.", "Where are you from? — I'm from Paris.")),
         ],
       },
     },
@@ -107,15 +107,15 @@ export const lesson1: DesignLesson = {
       review: {
         title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.',
         prompt: 'Hostelin mətbəxində tanışlıq.\nHər cümləyə mənasını qoş.',
-        rows: [{ en: "I'm from Ganja.", az: 'Gəncədənəm.', from: 'other' }, { en: 'Hi! Where are you from?', az: 'Salam! Haradansan?', from: 'G' }, { en: 'How are you?', az: 'Necəsən?', from: 'B' }],
+        rows: [{ en: "I'm from Istanbul.", az: 'İstanbuldanam.', from: 'other' }, { en: 'Hi! Where are you from?', az: 'Salam! Haradansan?', from: 'G' }, { en: 'How are you?', az: 'Necəsən?', from: 'B' }],
         extra: ['Adın nədir?'],
-        variants: [other('Bir cümlənin mənası yerində deyil.', ex("I'm from Ganja. — Gəncədənəm.; Hi! Where are you from? — Salam! Haradansan?; How are you? — Necəsən?", 'Sualda where və from var — haradan; cavabda I’m from və şəhər.', 'Where are you from? — haradan; How are you? — hal.', "Where are you from? — I'm from Ganja."))],
+        variants: [other('Bir cümlənin mənası yerində deyil.', ex("I'm from Istanbul. — İstanbuldanam.; Hi! Where are you from? — Salam! Haradansan?; How are you? — Necəsən?", 'Sualda where və from var — haradan; cavabda I’m from və şəhər.', 'Where are you from? — haradan; How are you? — hal.', "Where are you from? — I'm from Istanbul."))],
       },
     },
     {
       type: 'write', id: 'u3d1_c16', number: 8, title: 'Dialoqu tamamla', why: 'Haradan olduğunu soruşdun.', hint: 'Bu dərsin ilk kartındakı sualı xatırla.',
       prompt: 'Dil klubunun çatında yeni tanış yazır.\nHaradan olduğunu soruş.', placeholder: 'Sualın',
-      chat: { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: "Hi! I'm Anna." }], reply: "I'm from Shamakhi." },
+      chat: { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: "Hi! I'm Anna." }], reply: "I'm from Berlin." },
       rule: askFrom,
       variants: [
         insteadOf('askName', 'Adını artıq yazıb — haradan olduğunu soruş.', ex('Where are you from?', 'Ad artıq bəllidir, haradan olduğu lazımdır.', "Where are you from? — haradan; What's your name? — ad.", 'Hi! Where are you from?')),
@@ -124,7 +124,7 @@ export const lesson1: DesignLesson = {
       review: {
         title: 'Dialoqu tamamla', why: 'Haradan olduğunu soruşdun.', hint: 'Bu dərsin ilk kartındakı sualı xatırla.',
         prompt: 'Kursun qrup çatına yeni üzv qoşuldu və yazır.\nHaradan olduğunu soruş.', placeholder: 'Sualın',
-        chat: { partner: 'Yeni üzv', from: 'other', lines: [{ from: 'other', text: 'Hello! My name is Murad.' }], reply: "I'm from Ganja." },
+        chat: { partner: 'Yeni üzv', from: 'other', lines: [{ from: 'other', text: 'Hello! My name is Murad.' }], reply: "I'm from Baku." },
         rule: askFrom,
         variants: [
           insteadOf('askName', 'Adını artıq yazıb — haradan olduğunu soruş.', ex('Where are you from?', 'Ad artıq bəllidir, haradan olduğu lazımdır.', "Where are you from? — haradan; What's your name? — ad.", 'Hello! Where are you from?')),
@@ -183,7 +183,7 @@ export const lesson1_2: DesignLesson = {
         rule: myOrigin,
         variants: [
           ...fromMistakes("I'm from Azerbaijan.", "Where are you from? — I'm from Azerbaijan."),
-          other("I'm from + ölkə və ya şəhər.", ex("I'm from Azerbaijan.", 'Sual haradan olduğunu soruşur — I’m from və yerin adı.', "I'm from Azerbaijan. — haradan; I'm fine. — hal.", "Where are you from? — I'm from Ganja.")),
+          other("I'm from + ölkə və ya şəhər.", ex("I'm from Azerbaijan.", 'Sual haradan olduğunu soruşur — I’m from və yerin adı.', "I'm from Azerbaijan. — haradan; I'm fine. — hal.", "Where are you from? — I'm from Baku.")),
         ],
       },
     },
@@ -196,12 +196,12 @@ export const lesson1_2: DesignLesson = {
         pick('is', 'I’m-dan sonra “is” gəlmir.', ex('from', 'I’m artıq “mən [ad]-am” deməkdir; haradan — from.', "I'm from Baku. — düzdür; I'm is Baku. — olmur.", "I'm from Baku.")),
       ],
       review: {
-        title: 'Sözü tamamla', why: 'from — “-dan”: I’m from Ganja.', hint: 'Azərbaycancada bu, şəhərin sonuna şəkilçi kimi qoşulur.',
-        prompt: 'Kafedə oğlan yeni tanışa haradan olduğunu deyir.\nHansı söz çatmır?', gap: { speaker: 'B', before: "I'm", after: 'Ganja.' },
+        title: 'Sözü tamamla', why: 'from — “-dan”: I’m from Baku.', hint: 'Azərbaycancada bu, şəhərin sonuna şəkilçi kimi qoşulur.',
+        prompt: 'Kafedə oğlan yeni tanışa haradan olduğunu deyir.\nHansı söz çatmır?', gap: { speaker: 'B', before: "I'm", after: 'Baku.' },
         options: ['is', 'from', 'my'], answer: 'from',
         variants: [
-          pick('is', 'I’m-dan sonra “is” gəlmir.', ex('from', 'I’m artıq “mən [ad]-am” deməkdir; haradan — from.', "I'm from Ganja. — düzdür; I'm is Ganja. — olmur.", "I'm from Ganja.")),
-          pick('my', '“my” — mənim; burada haradan olduğunu deyir.', ex('from', 'Haradan olduğunu deyəndə “from” gəlir.', "I'm from Ganja. — haradan; My name is [ad] — ad.", "I'm from Ganja.")),
+          pick('is', 'I’m-dan sonra “is” gəlmir.', ex('from', 'I’m artıq “mən [ad]-am” deməkdir; haradan — from.', "I'm from Baku. — düzdür; I'm is Baku. — olmur.", "I'm from Baku.")),
+          pick('my', '“my” — mənim; burada haradan olduğunu deyir.', ex('from', 'Haradan olduğunu deyəndə “from” gəlir.', "I'm from Baku. — haradan; My name is [ad] — ad.", "I'm from Baku.")),
         ],
       },
     },
@@ -214,15 +214,15 @@ export const lesson1_2: DesignLesson = {
     {
       type: 'match', mode: 'reply', id: 'u3d1_c10', number: 10, title: 'Cavab cütü', why: 'Hər cümləyə uyğun cavabı tapdın.',
       prompt: 'Dil klubunda söhbət.\nHər cümləyə uyğun cavabı qoş.',
-      rows: [{ en: 'Where are you from?', az: "I'm from Ganja.", from: 'other' }, { en: "I'm from Baku.", az: 'Me too!', from: 'G' }, { en: 'Nice to meet you.', az: 'You too.', from: 'B' }],
+      rows: [{ en: 'Where are you from?', az: "I'm from Paris.", from: 'other' }, { en: "I'm from Baku.", az: 'Me too!', from: 'G' }, { en: 'Nice to meet you.', az: 'You too.', from: 'B' }],
       extra: ["I'm fine, thanks."],
-      variants: [other('Bir cavab yerində deyil.', ex("Where are you from? → I'm from Ganja.; I'm from Baku. → Me too!; Nice to meet you. → You too.", 'Sual, eyni yer və tanışlıq fərqli cavab istəyir.', 'Me too! — mən də; You too. — sənə də.', "I'm from Baku. — Me too!"))],
+      variants: [other('Bir cavab yerində deyil.', ex("Where are you from? → I'm from Paris.; I'm from Baku. → Me too!; Nice to meet you. → You too.", 'Sual, eyni yer və tanışlıq fərqli cavab istəyir.', 'Me too! — mən də; You too. — sənə də.', "I'm from Baku. — Me too!"))],
       review: {
         title: 'Cavab cütü', why: 'Hər cümləyə uyğun cavabı tapdın.',
         prompt: 'Hostelin mətbəxində söhbət.\nHər cümləyə uyğun cavabı qoş.',
-        rows: [{ en: "Hi! I'm from Azerbaijan.", az: 'Me too!', from: 'other' }, { en: 'How are you?', az: "I'm fine, thanks.", from: 'G' }, { en: 'Where are you from?', az: "I'm from Lankaran.", from: 'B' }],
+        rows: [{ en: "Hi! I'm from Azerbaijan.", az: 'Me too!', from: 'other' }, { en: 'How are you?', az: "I'm fine, thanks.", from: 'G' }, { en: 'Where are you from?', az: "I'm from Tbilisi.", from: 'B' }],
         extra: ['You too.'],
-        variants: [other('Bir cavab yerində deyil.', ex("Hi! I'm from Azerbaijan. → Me too!; How are you? → I'm fine, thanks.; Where are you from? → I'm from Lankaran.", 'Eyni yer, hal və sual fərqli cavab istəyir.', "Me too! — mən də; I'm fine, thanks. — hal.", "I'm from Azerbaijan. — Me too!"))],
+        variants: [other('Bir cavab yerində deyil.', ex("Hi! I'm from Azerbaijan. → Me too!; How are you? → I'm fine, thanks.; Where are you from? → I'm from Tbilisi.", 'Eyni yer, hal və sual fərqli cavab istəyir.', "Me too! — mən də; I'm fine, thanks. — hal.", "I'm from Azerbaijan. — Me too!"))],
       },
     },
     {
@@ -236,18 +236,18 @@ export const lesson1_2: DesignLesson = {
       ],
       review: {
         title: 'Dialoqu tamamla', why: 'Me too — sən də oradansan.', hint: 'Sən də eyni şəhərdənsən — “mən də” necə deyilir?',
-        prompt: 'İş yoldaşın haradan olduğunu yazdı. Sən də Gəncədənsən.\nQısa cavab yaz.', placeholder: 'Cavabın',
-        chat: { partner: 'İş yoldaşı', from: 'G', lines: [{ from: 'G', text: "I'm from Ganja." }] },
-        rule: exact('Me too!', 'Me too.', "Me too! I'm from Ganja.", "Me too. I'm from Ganja."),
+        prompt: 'İş yoldaşın haradan olduğunu yazdı. Sən də Bakıdansan.\nQısa cavab yaz.', placeholder: 'Cavabın',
+        chat: { partner: 'İş yoldaşı', from: 'G', lines: [{ from: 'G', text: "I'm from Baku." }] },
+        rule: exact('Me too!', 'Me too.', "Me too! I'm from Baku.", "Me too. I'm from Baku."),
         variants: [
-          { match: { words: ['You too'] }, short: '“You too” — sənə də; burada “mən də” lazımdır.', explain: ex('Me too!', 'O, Gəncədən olduğunu dedi; sən də — “mən də”.', 'Me too! — mən də; You too. — sənə də.', "I'm from Ganja. — Me too!") },
-          other('Me too!', ex('Me too!', 'Burada qısa cavab istənir: sən də Gəncədənsən.', "Me too! — qısa cavab; I'm from Ganja. — tam cümlə.", "I'm from Ganja. — Me too!")),
+          { match: { words: ['You too'] }, short: '“You too” — sənə də; burada “mən də” lazımdır.', explain: ex('Me too!', 'O, Bakıdan olduğunu dedi; sən də — “mən də”.', 'Me too! — mən də; You too. — sənə də.', "I'm from Baku. — Me too!") },
+          other('Me too!', ex('Me too!', 'Burada qısa cavab istənir: sən də Bakıdansan.', "Me too! — qısa cavab; I'm from Baku. — tam cümlə.", "I'm from Baku. — Me too!")),
         ],
       },
     },
     {
       type: 'voice', id: 'u3d1_c12', number: 12, title: 'Haradan olduğunu soruş', why: 'Haradan olduğunu soruşdun.', hint: '1-ci hissənin ilk sualını xatırla.',
-      prompt: 'Klubda yeni tanışla salamlaşdın, adını da bilirsən.\nHaradan olduğunu soruş.', reply: "I'm from Lankaran.",
+      prompt: 'Klubda yeni tanışla salamlaşdın, adını da bilirsən.\nHaradan olduğunu soruş.', reply: "I'm from London.",
       rule: askFrom,
       variants: [
         insteadOf('askName', 'Adını artıq bilirsən — haradan olduğunu soruş.', ex('Where are you from?', 'Ad yox, haradan olduğu lazımdır.', "Where are you from? — haradan; What's your name? — ad.", 'Hello! Where are you from?')),
@@ -255,7 +255,7 @@ export const lesson1_2: DesignLesson = {
       ],
       review: {
         title: 'Haradan olduğunu soruş', why: 'Haradan olduğunu soruşdun.', hint: '1-ci hissənin ilk sualını xatırla.',
-        prompt: 'Hostelin mətbəxində yeni tanışla çay içirsən.\nHaradan olduğunu soruş.', reply: "I'm from Ganja.",
+        prompt: 'Hostelin mətbəxində yeni tanışla çay içirsən.\nHaradan olduğunu soruş.', reply: "I'm from Istanbul.",
         rule: askFrom,
         variants: [
           insteadOf('askFeeling', 'Hal yox, haradan olduğunu soruş.', ex('Where are you from?', 'Hal yox, haradan olduğu lazımdır.', 'Where are you from? — haradan; How are you? — hal.', 'Hi! Where are you from?')),
@@ -276,7 +276,7 @@ export const lesson1_2: DesignLesson = {
       review: {
         title: 'Söhbəti tamamla', why: 'Eşitmədiyin şeyi təkrar istədin.', hint: 'Eşitmədin — bir də deməsini xahiş et.',
         prompt: 'Qatarda söhbət.\nSöhbətdə bir söz əskikdir. Düzgün sözü seç.',
-        dialog: [{ from: 'other', text: 'Excuse me, where are you from?' }, { from: 'B', text: "I'm from Shamakhi." }],
+        dialog: [{ from: 'other', text: 'Excuse me, where are you from?' }, { from: 'B', text: "I'm from Baku." }],
         gap: { speaker: 'other', before: 'Sorry? Say that', after: ', please.' }, options: ['again', 'slowly', 'too'], answer: 'again',
         variants: [
           pick('slowly', '“slowly” “More slowly” içində gəlir; burada eşitmədin.', ex('again', 'Eşitməyəndə “Say that again” deyirsən.', 'Say that again, please. — bir də; More slowly, please. — yavaş.', 'Sorry? Say that again, please.')),

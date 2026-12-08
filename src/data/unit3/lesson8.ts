@@ -6,11 +6,11 @@ import { ex, exact, other, pick } from '../unit1/build';
 import { FROM_MISTAKES, FROM_RETURN, LIVE, LIVE_MISTAKES, notices, own, resultTexts } from './shared';
 
 const heFrom = String.raw`^(?:he'?s|he is)\s+from\s+baku\s*[.,!]?\s*(?:he'?s|he is)\s+azerbaijani\s*[.!]?$`;
-const sheFrom = String.raw`^(?:she'?s|she is)\s+from\s+ganja\s*[.,!]?\s*(?:she'?s|she is)\s+azerbaijani\s*[.!]?$`;
+const sheFrom = String.raw`^(?:she'?s|she is)\s+from\s+baku\s*[.,!]?\s*(?:she'?s|she is)\s+azerbaijani\s*[.!]?$`;
 const wrongHe = { match: { pattern: String.raw`^she\b` }, short: 'Oğlan haqqında “he” deyilir.',
   explain: ex("He's from Baku. He's Azerbaijani.", 'Azərbaycancada ikisi də “o”dur, ingiliscə oğlan üçün “he” gəlir.', "He's from Baku. — oğlan; She's from Baku. — qız.", "He's from Baku. He's Azerbaijani.") };
 const wrongShe = { match: { pattern: String.raw`^he\b` }, short: 'Qız haqqında “she” deyilir.',
-  explain: ex("She's from Ganja. She's Azerbaijani.", 'Azərbaycancada ikisi də “o”dur, ingiliscə qız üçün “she” gəlir.', "She's from Ganja. — qız; He's from Ganja. — oğlan.", "She's from Ganja. She's Azerbaijani.") };
+  explain: ex("She's from Baku. She's Azerbaijani.", 'Azərbaycancada ikisi də “o”dur, ingiliscə qız üçün “she” gəlir.', "She's from Baku. — qız; He's from Baku. — oğlan.", "She's from Baku. She's Azerbaijani.") };
 
 export const lesson8: DesignLesson = {
   id: 'a1_en_b3_d8', order: 57, unit: 3, number: 8, title: 'Dil klubu', section: 'Haradansan',
@@ -44,12 +44,12 @@ export const lesson8: DesignLesson = {
         pick('Gürcüdür, Gürcüstanda yaşayır.', 'Yaşadığı yer Gürcüstan deyil.', ex('Gürcüstandandır, Bakıda yaşayır.', '“live in”dən sonra Baku gəlir.', "I'm from Georgia. — haradan; I live in Baku. — harada yaşayır.", "I'm from Georgia, but I live in Baku.")),
       ],
       review: {
-        title: 'Dinlə və anla', why: '“from Germany” — haradan; “live in Ganja” — harada yaşayır.', hint: '“from” və “live in”dən sonrakı yerlərə qulaq as.',
-        prompt: 'Kafedə yeni tanış özü haqqında danışır.\nOnun haqqında nə düzdür?', audio: "I'm from Germany, but I live here, in Ganja.",
-        options: ['Gəncədəndir, Almaniyada yaşayır.', 'Almaniyadandır, Gəncədə yaşayır.', 'Almandır, Almaniyada yaşayır.'], answer: 'Almaniyadandır, Gəncədə yaşayır.',
+        title: 'Dinlə və anla', why: '“from Germany” — haradan; “live in Baku” — harada yaşayır.', hint: '“from” və “live in”dən sonrakı yerlərə qulaq as.',
+        prompt: 'Kafedə yeni tanış özü haqqında danışır.\nOnun haqqında nə düzdür?', audio: "I'm from Germany, but I live here, in Baku.",
+        options: ['Bakıdandır, Almaniyada yaşayır.', 'Almaniyadandır, Bakıda yaşayır.', 'Almandır, Almaniyada yaşayır.'], answer: 'Almaniyadandır, Bakıda yaşayır.',
         variants: [
-          pick('Gəncədəndir, Almaniyada yaşayır.', 'Yerlər tərsinə düşüb.', ex('Almaniyadandır, Gəncədə yaşayır.', '“from”dan sonra gəldiyi yer, “live”dan sonra yaşadığı yer gəlir.', "I'm from Germany. — haradan; I live in Ganja. — harada yaşayır.", "I'm from Germany, but I live here, in Ganja.")),
-          pick('Almandır, Almaniyada yaşayır.', 'Yaşadığı yer Almaniya deyil.', ex('Almaniyadandır, Gəncədə yaşayır.', '“here, in Ganja” — burada, Gəncədə.', "I'm from Germany. — haradan; I live here, in Ganja. — harada yaşayır.", "I'm from Germany, but I live here, in Ganja.")),
+          pick('Bakıdandır, Almaniyada yaşayır.', 'Yerlər tərsinə düşüb.', ex('Almaniyadandır, Bakıda yaşayır.', '“from”dan sonra gəldiyi yer, “live”dan sonra yaşadığı yer gəlir.', "I'm from Germany. — haradan; I live in Baku. — harada yaşayır.", "I'm from Germany, but I live here, in Baku.")),
+          pick('Almandır, Almaniyada yaşayır.', 'Yaşadığı yer Almaniya deyil.', ex('Almaniyadandır, Bakıda yaşayır.', '“here, in Baku” — burada, Bakıda.', "I'm from Germany. — haradan; I live here, in Baku. — harada yaşayır.", "I'm from Germany, but I live here, in Baku.")),
         ],
       },
     },
@@ -61,8 +61,8 @@ export const lesson8: DesignLesson = {
       review: {
         title: 'Haradan olduğunu de', why: 'Haradan olduğunu dedin və sualı qaytardın.', hint: 'Əvvəl haradan olduğunu de, sonra qısa qarşı sualı əlavə et.',
         prompt: 'Qatarda yanındakı sərnişin səninlə tanış olur.\nHaradan olduğunu de və ondan da soruş.', audio: 'Nice to meet you! Where are you from?', reply: "I'm from the UK.",
-        rule: own(FROM_RETURN, "I'm from Azerbaijan. And you?", "I'm from Ganja. Where are you from?"),
-        variants: [...FROM_MISTAKES, other("I'm from [ölkə]. And you?", ex("I'm from Azerbaijan. And you?", 'Haradan olduğunu “I’m from” ilə de, sonra “And you?” ilə soruş.', "I'm from Ganja. — haradan; Where are you from? — qarşı sual.", "I'm from Ganja. And you?"))],
+        rule: own(FROM_RETURN, "I'm from Azerbaijan. And you?", "I'm from Baku. Where are you from?"),
+        variants: [...FROM_MISTAKES, other("I'm from [ölkə]. And you?", ex("I'm from Azerbaijan. And you?", 'Haradan olduğunu “I’m from” ilə de, sonra “And you?” ilə soruş.', "I'm from Baku. — haradan; Where are you from? — qarşı sual.", "I'm from Baku. And you?"))],
       },
     },
     {
@@ -99,15 +99,15 @@ export const lesson8: DesignLesson = {
     },
     {
       type: 'two', id: 'u3d8_c07', number: 7, title: 'İki mesaj yaz', why: 'Qızı təqdim etdin: haradan olduğunu və millətini dedin.', hint: 'Qız haqqında yazırsan — hər iki mesajı eyni sözlə başla.',
-      prompt: 'Qız Gəncədəndir, azərbaycanlıdır.\nİki mesaj yaz:\n1. Haradan olduğunu.\n2. Millətini.',
+      prompt: 'Qız Bakıdandır, azərbaycanlıdır.\nİki mesaj yaz:\n1. Haradan olduğunu.\n2. Millətini.',
       thread: { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: '👋' }], pills: ['Bu gün · 17:30', '17:31'], replies: ['😊', '👍'] },
       fields: [
-        { id: 'u3d8_c07a', label: 'Birinci mesaj', placeholder: 'Haradandır?', rule: exact("She's from Ganja.", 'She is from Ganja.'), purpose: 'haradan olduğunu demək', empty: 'Birinci mesajı da yaz.' },
+        { id: 'u3d8_c07a', label: 'Birinci mesaj', placeholder: 'Haradandır?', rule: exact("She's from Baku.", 'She is from Baku.'), purpose: 'haradan olduğunu demək', empty: 'Birinci mesajı da yaz.' },
         { id: 'u3d8_c07b', label: 'İkinci mesaj', placeholder: 'Milləti nədir?', rule: exact("She's Azerbaijani.", 'She is Azerbaijani.'), purpose: 'millətini demək', empty: 'İkinci mesajı da yaz.' },
       ],
       variants: [
-        { field: 'u3d8_c07a', match: { pattern: String.raw`^he\b` }, explain: ex("She's from Ganja.", 'Qız haqqında “she” deyilir, “he” oğlan üçündür.', "She's from Ganja. — qız; He's from Ganja. — oğlan.", "She's from Ganja.") },
-        { field: 'u3d8_c07a', match: { other: true }, explain: ex("She's from Ganja.", 'Haradan olduğunu “from” ilə yazırsan.', "She's from Ganja. — haradan; She's Azerbaijani. — millət.", "She's from Ganja.") },
+        { field: 'u3d8_c07a', match: { pattern: String.raw`^he\b` }, explain: ex("She's from Baku.", 'Qız haqqında “she” deyilir, “he” oğlan üçündür.', "She's from Baku. — qız; He's from Baku. — oğlan.", "She's from Baku.") },
+        { field: 'u3d8_c07a', match: { other: true }, explain: ex("She's from Baku.", 'Haradan olduğunu “from” ilə yazırsan.', "She's from Baku. — haradan; She's Azerbaijani. — millət.", "She's from Baku.") },
         { field: 'u3d8_c07b', match: { pattern: String.raw`^he\b` }, explain: ex("She's Azerbaijani.", 'Qız haqqında “she” deyilir, “he” oğlan üçündür.', "She's Azerbaijani. — qız; He's Azerbaijani. — oğlan.", "She's Azerbaijani.") },
         { field: 'u3d8_c07b', match: { other: true }, explain: ex("She's Azerbaijani.", 'Millət “from”suz yazılır: Azerbaijani.', "She's Azerbaijani. — millət; She's from Azerbaijan. — ölkə.", "She's Azerbaijani.") },
       ],
@@ -151,9 +151,9 @@ export const lesson8: DesignLesson = {
       variants: [wrongHe, other("He's from [ölkə]. He's [millət]", ex("He's from Baku. He's Azerbaijani.", 'Əvvəl haradan olduğunu, sonra millətini de.', "He's from Baku. — haradan; He's Azerbaijani. — millət.", "He's from Baku. He's Azerbaijani."))],
       review: {
         title: 'Dostunu təqdim et', why: 'Qızı təqdim etdin: haradan olduğunu və millətini dedin.', hint: 'Qız haqqında danışırsan; iki qısa cümlə de.',
-        prompt: 'Qatarda sərnişin qız haqqında soruşur. Qız Gəncədəndir, azərbaycanlıdır.\nİki cümlə ilə de: haradandır və milləti nədir.', audio: "Where's she from?", reply: 'Really? Nice!',
-        rule: own(sheFrom, "She's from Ganja. She's Azerbaijani."),
-        variants: [wrongShe, other("She's from [ölkə]. She's [millət]", ex("She's from Ganja. She's Azerbaijani.", 'Əvvəl haradan olduğunu, sonra millətini de.', "She's from Ganja. — haradan; She's Azerbaijani. — millət.", "She's from Ganja. She's Azerbaijani."))],
+        prompt: 'Qatarda sərnişin qız haqqında soruşur. Qız Bakıdandır, azərbaycanlıdır.\nİki cümlə ilə de: haradandır və milləti nədir.', audio: "Where's she from?", reply: 'Really? Nice!',
+        rule: own(sheFrom, "She's from Baku. She's Azerbaijani."),
+        variants: [wrongShe, other("She's from [ölkə]. She's [millət]", ex("She's from Baku. She's Azerbaijani.", 'Əvvəl haradan olduğunu, sonra millətini de.', "She's from Baku. — haradan; She's Azerbaijani. — millət.", "She's from Baku. She's Azerbaijani."))],
       },
     },
     {
@@ -172,7 +172,7 @@ export const lesson8: DesignLesson = {
       type: 'match', mode: 'reply', id: 'u3d8_c11', number: 11, title: 'Cavab cütü', why: 'Hər suala uyğun cavabı tapdın.',
       prompt: 'Ziyafətdə suallar.\nSuala toxun, sonra onun cavabını seç.',
       rows: [{ en: 'Do you speak Russian?', az: 'Yes, a little.', from: 'other' }, { en: 'Are you from Iran?', az: "No, I'm not.", from: 'G' }, { en: "Is he Turkish?", az: 'Yes, he is.', from: 'B' }],
-      extra: ['I live in Ganja.'],
+      extra: ['I live in Paris.'],
       variants: [other('Bir sualın cavabı yerində deyil.', ex("Do you speak Russian? — Yes, a little.; Are you from Iran? — No, I'm not.; Is he Turkish? — Yes, he is.", 'Dil, sən və o haqqında suallar fərqli cavab istəyir.', "Are you from Iran? — No, I'm not.; Is he Turkish? — Yes, he is.", 'Do you speak Russian? — Yes, a little.'))],
       review: {
         title: 'Cavab cütü', why: 'Hər suala uyğun cavabı tapdın.',
@@ -187,20 +187,20 @@ export const lesson8: DesignLesson = {
       prompt: 'Ziyafətdən sonra yeni tanış yazır.\nHarada yaşadığını yaz (istəsən, istənilən şəhər).', placeholder: 'Cavabını yaz',
       chat: { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: 'Hi! Nice to meet you! Where do you live?' }] },
       rule: own(LIVE, 'I live in Baku.'),
-      variants: [...LIVE_MISTAKES, other('I live in + şəhər.', ex('I live in Baku.', 'Harada yaşadığını “I live in” ilə yazırsan.', 'I live in Baku. — harada yaşayıram; I’m from Baku. — haradanam.', 'Where do you live? — I live in Ganja.'))],
+      variants: [...LIVE_MISTAKES, other('I live in + şəhər.', ex('I live in Baku.', 'Harada yaşadığını “I live in” ilə yazırsan.', 'I live in Baku. — harada yaşayıram; I’m from Baku. — haradanam.', 'Where do you live? — I live in Berlin.'))],
       review: {
         title: 'Mesaj yaz', why: 'Harada yaşadığını yazdın.', hint: 'Şəhərindən əvvəl kiçik bir söz lazımdır.',
         prompt: 'Klubun çatında yeni üzv hamıdan soruşur.\nHarada yaşadığını yaz (istəsən, istənilən şəhər).', placeholder: 'Cavabını yaz',
-        chat: { partner: 'Yeni üzv', from: 'other', lines: [{ from: 'other', text: "Hello! I live in Sumgayit. Where do you live?" }] },
-        rule: own(LIVE, 'I live in Ganja.'),
-        variants: [...LIVE_MISTAKES, other('I live in + şəhər.', ex('I live in Ganja.', 'Harada yaşadığını “I live in” ilə yazırsan.', 'I live in Ganja. — harada yaşayıram; I’m from Ganja. — haradanam.', 'Where do you live? — I live in Baku.'))],
+        chat: { partner: 'Yeni üzv', from: 'other', lines: [{ from: 'other', text: "Hello! I live in London. Where do you live?" }] },
+        rule: own(LIVE, 'I live in Baku.'),
+        variants: [...LIVE_MISTAKES, other('I live in + şəhər.', ex('I live in Baku.', 'Harada yaşadığını “I live in” ilə yazırsan.', 'I live in Baku. — harada yaşayıram; I’m from Baku. — haradanam.', 'Where do you live? — I live in London.'))],
       },
     },
     {
-      type: 'voice', id: 'u3d8_c13', number: 13, repeat: { stress: 'live', note: 'live — “liv”, qısa “i” ilə.', reading: 'aym fram gəncə, bat ay liv in baku' }, title: 'Dinlə və təkrarla', why: 'Cümləni dedin: from — haradan, live in — harada.', hint: 'Əvvəl yavaş dinlə, sonra cümləni iki hissədə de.',
-      prompt: 'Ziyafətdə qız özü haqqında deyir.\nDinlə, sonra eyni cür de.', audio: "I'm from Ganja, but I live in Baku.",
-      rule: exact("I'm from Ganja, but I live in Baku.", "I'm from Ganja but I live in Baku."),
-      variants: [other('Bir daha dinlə və yavaş de.', ex("I'm from Ganja, but I live in Baku.", 'İki hissə “but” ilə birləşir: haradan, amma harada yaşayır.', "I'm from Ganja. — haradan; I live in Baku. — harada yaşayır.", "I'm from Ganja, but I live in Baku."))],
+      type: 'voice', id: 'u3d8_c13', number: 13, repeat: { stress: 'live', note: 'live — “liv”, qısa “i” ilə.', reading: 'aym fram istanbul, bat ay liv in baku' }, title: 'Dinlə və təkrarla', why: 'Cümləni dedin: from — haradan, live in — harada.', hint: 'Əvvəl yavaş dinlə, sonra cümləni iki hissədə de.',
+      prompt: 'Ziyafətdə qız özü haqqında deyir.\nDinlə, sonra eyni cür de.', audio: "I'm from Istanbul, but I live in Baku.",
+      rule: exact("I'm from Istanbul, but I live in Baku.", "I'm from Istanbul but I live in Baku."),
+      variants: [other('Bir daha dinlə və yavaş de.', ex("I'm from Istanbul, but I live in Baku.", 'İki hissə “but” ilə birləşir: haradan, amma harada yaşayır.', "I'm from Istanbul. — haradan; I live in Baku. — harada yaşayır.", "I'm from Istanbul, but I live in Baku."))],
       review: {
         repeat: { stress: 'speak', note: 'speak — “spik”, uzun “i” ilə.', reading: 'ay spik əzərbaycani ənd ə litl inqliş' }, title: 'Dinlə və təkrarla', why: 'Cümləni dedin: and — və, a little — bir az.', hint: 'Əvvəl yavaş dinlə, sonra cümləni iki hissədə de.',
         prompt: 'Video zəngdə oğlan dilləri haqqında deyir.\nDinlə, sonra eyni cür de.', audio: 'I speak Azerbaijani and a little English.',

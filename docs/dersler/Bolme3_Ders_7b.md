@@ -97,7 +97,7 @@ Qeyd: Dilin adı millət sözü ilə eynidir: Russian — rus, rus dili.
 **Cümlə:** No, I ___ .  
 **Seçimlər:** am / don't / not — **düzgün:** don't  
 **İpucu:** Sual “Are you” ilə yox, başqa sözlə başlayıb.  
-**Düzgün olanda:** “Do you [dil]?” sualına “No, I don’t.” ilə cavab verilir.  
+**Düzgün olanda:** “Do you speak [dil]?” sualına “No, I don’t.” ilə cavab verilir.  
 - *İzah (“am” seçiləndə):* “am” ilə “Are you [millət]?” sualına cavab verilir. — Uyğun: No, I don't. Səbəb: Sual “Do” ilə başlayıb, cavabda da “do” işlənir. Qayda: Do you speak German? — No, I don't.; Are you German? — No, I'm not. Nümunə: Do you speak German? — No, I don't.  
 - *İzah (“not” seçiləndə):* I-dan sonra tək “not” qalmır. — Uyğun: No, I don't. Səbəb: Burada “not” “do” ilə birlikdə gəlir: don’t. Qayda: No, I don't. — düzdür; No, I not. — olmur. Nümunə: Do you speak German? — No, I don't.  
 
@@ -107,7 +107,7 @@ Qeyd: Dilin adı millət sözü ilə eynidir: Russian — rus, rus dili.
 **Cümlə:** Yes, I ___ . I speak French.  
 **Seçimlər:** am / speak / do — **düzgün:** do  
 **İpucu:** Sual “Are you” ilə yox, başqa sözlə başlayıb.  
-**Düzgün olanda:** “Do you [dil]?” sualına “Yes, I do.” ilə cavab verilir.  
+**Düzgün olanda:** “Do you speak [dil]?” sualına “Yes, I do.” ilə cavab verilir.  
 - *İzah (“am” seçiləndə):* “am” ilə “Are you [millət]?” sualına cavab verilir. — Uyğun: Yes, I do. Səbəb: Sual “Do” ilə başlayıb, cavabda da “do” işlənir. Qayda: Do you speak French? — Yes, I do.; Are you French? — Yes, I am. Nümunə: Do you speak French? — Yes, I do.  
 - *İzah (“speak” seçiləndə):* Qısa cavabda “speak” təkrar olunmur. — Uyğun: Yes, I do. Səbəb: Qısa cavabda sualdakı “do” işlənir. Qayda: Yes, I do. — düzdür; Yes, I speak. — olmur. Nümunə: Do you speak French? — Yes, I do.  
 

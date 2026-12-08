@@ -195,9 +195,9 @@ export const lesson4_2: DesignLesson = {
     {
       type: 'match', mode: 'reply', id: 'u3d4_c09', number: 9, title: 'Cavab cütü', why: 'Hər cümləyə uyğun cavabı tapdın.', hint: 'Əvvəl sualları ayır: biri “haradan?”, biri “[ölkə]-dansan?” soruşur.',
       prompt: 'Hostelin mətbəxində yeni tanışlar danışır.\nCümləyə toxun, sonra ona uyğun cavabı seç.',
-      rows: [{ en: 'Where are you from?', az: "I'm from Ganja.", from: 'other' }, { en: "I'm from France.", az: 'Really? Me too!', from: 'G' }, { en: 'Are you from Russia?', az: "No, I'm not.", from: 'B' }],
+      rows: [{ en: 'Where are you from?', az: "I'm from London.", from: 'other' }, { en: "I'm from France.", az: 'Really? Me too!', from: 'G' }, { en: 'Are you from Russia?', az: "No, I'm not.", from: 'B' }],
       extra: ['Nice to meet you.'],
-      variants: [other('Bir cavab yerində deyil.', ex("Where are you from? — I'm from Ganja.; I'm from France. — Really? Me too!; Are you from Russia? — No, I'm not.", '“Haradan?” sualına yer deyilir, “[ölkə]-dansan?” sualına bəli və ya xeyr.', "Where are you from? — I'm from Ganja. ; Are you from Russia? — No, I'm not.", 'Are you from Russia?'))],
+      variants: [other('Bir cavab yerində deyil.', ex("Where are you from? — I'm from London.; I'm from France. — Really? Me too!; Are you from Russia? — No, I'm not.", '“Haradan?” sualına yer deyilir, “[ölkə]-dansan?” sualına bəli və ya xeyr.', "Where are you from? — I'm from London. ; Are you from Russia? — No, I'm not.", 'Are you from Russia?'))],
       review: {
         title: 'Cavab cütü', why: 'Hər cümləyə uyğun cavabı tapdın.', hint: 'Əvvəl “[ölkə]-dansan?” sualını tap.',
         prompt: 'Qatarda sərnişinlər tanış olur.\nCümləyə toxun, sonra ona uyğun cavabı seç.',
@@ -214,10 +214,10 @@ export const lesson4_2: DesignLesson = {
       variants: [other('Really?', ex('Really?', 'Gözləmədiyin bir şey eşidəndə təəccüb bildirirsən.', 'Really? — təəccüb; Me too. — mən də.', "I'm from Baku too! — Really?"))],
       review: {
         title: 'Dialoqu tamamla', why: 'Təəccübünü bildirdin: Really?', hint: 'Təəccüb edəndə deyilən bu dərsin sözünü yaz.',
-        prompt: 'Qatarda tanış olduğun adama mesajda Gəncədən olduğunu yazdın. O cavab yazır.\nTəəccübünü bildir.', placeholder: 'Cavabın',
-        chat: { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: "I'm from Ganja too!" }] },
+        prompt: 'Qatarda tanış olduğun adama mesajda İstanbuldan olduğunu yazdın. O cavab yazır.\nTəəccübünü bildir.', placeholder: 'Cavabın',
+        chat: { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: "I'm from Istanbul too!" }] },
         rule: exact('Really?'),
-        variants: [other('Really?', ex('Really?', 'Gözləmədiyin bir şey eşidəndə təəccüb bildirirsən.', 'Really? — təəccüb; Me too. — mən də.', "I'm from Ganja too! — Really?"))],
+        variants: [other('Really?', ex('Really?', 'Gözləmədiyin bir şey eşidəndə təəccüb bildirirsən.', 'Really? — təəccüb; Me too. — mən də.', "I'm from Istanbul too! — Really?"))],
       },
     },
     {

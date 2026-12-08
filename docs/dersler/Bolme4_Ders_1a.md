@@ -4,7 +4,7 @@ Bölmə 4 · Ailə və insanlar. Bu sənəd `src/data/unit4/lesson1a.ts`-dən ya
 
 ## Giriş — Giriş
 
-Dostun sənə evinin qapısını açır və ailə albomunu göstərir. Bir tanışını təqdim edir, kim olduğunu soruşursan.
+Tessa sənə evinin qapısını açır və ailə albomunu göstərir. Bir tanışını təqdim edir, kim olduğunu soruşursan.
 
 - Başqasını təqdim edə bilirəm.
 - Şəkildəki adamın kim olduğunu soruşa bilirəm.
@@ -38,7 +38,7 @@ Diqqət et: Azərbaycancada “-dır” sonda gəlir. İngiliscə is adın əvv�
 
 ## Kart 4 — Seç: Dinlə və anla
 
-**Tapşırıq:** Dostunun qapısındasan. O, yanındakı adamı sənə göstərir. O nə edir?  
+**Tapşırıq:** Tessanın qapısındasan. O, yanındakı adamı sənə göstərir. O nə edir?  
 **Səs:** Hi! This is Anna.  
 **Seçimlər:** Yanındakı adamı təqdim edir. / Özünü təqdim edir. / Adını soruşur. — **düzgün:** Yanındakı adamı təqdim edir.  
 **İpucu:** İlk iki sözə qulaq as: danışan özündən, yoxsa başqasından danışır?  
@@ -100,7 +100,7 @@ Qeyd: my — mənim, friend — dost: “dostum” ingiliscə iki sözdür.
 
 ## Kart 8 — Sözü tamamla: Sözü tamamla
 
-**Tapşırıq:** Parkda dostun yanındakı qızı sənə təqdim edir. Hansı söz çatmır?  
+**Tapşırıq:** Parkda Tessa yanındakı qızı sənə təqdim edir. Hansı söz çatmır?  
 **Cümlə:** Hi! This ___ my friend.  
 **Seçimlər:** is / are / am — **düzgün:** is  
 **İpucu:** Bir nəfəri təqdim edir — “-dır” üçün hansı söz lazımdır?  
@@ -110,7 +110,7 @@ Qeyd: my — mənim, friend — dost: “dostum” ingiliscə iki sözdür.
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Kafedə oğlan yanındakı oğlanı sənə təqdim edir. Hansı söz çatmır?  
+**Tapşırıq:** Kafedə Lamir yanındakı oğlanı sənə təqdim edir. Hansı söz çatmır?  
 **Cümlə:** Hello! This ___ Tom.  
 **Seçimlər:** am / is / are — **düzgün:** is  
 **İpucu:** Yanındakı adamı təqdim edir — This-dən sonra hansı söz gəlir?  
@@ -121,7 +121,7 @@ Qeyd: my — mənim, friend — dost: “dostum” ingiliscə iki sözdür.
 ## Kart 9 — Mesaj yaz (sözlərdən): Mesaj yaz
 
 **Tapşırıq:** Qrupa öz dostunu əlavə etdin. Sözlərdən cavab qur.  
-**Yazışma (Dostun):** “Hi!”  
+**Yazışma (Tessa):** “Hi!”  
 **Sözlər:** This · is · my · friend · . · are · I'm  
 **Qəbul:** dəqiq: This is my friend.  
 **İpucu:** Təqdim cümləsi bu dərsin ilk söz kartındakı kimi başlayır.  
@@ -146,7 +146,7 @@ Qeyd: my — mənim, friend — dost: “dostum” ingiliscə iki sözdür.
 
 ## Kart 10 — Dinlə və təkrarla: Dinlə və təkrarla
 
-**Tapşırıq:** Dostun qapıda yanındakı qızı sənə təqdim edir. Dinlə, sonra eyni cür de.  
+**Tapşırıq:** Tessa qapıda yanındakı qızı sənə təqdim edir. Dinlə, sonra eyni cür de.  
 **Səs:** This is my friend.  
 **Qəbul:** dəqiq: This is my friend. · öz məlumatı: /^this\s+is\s+my\s+friend\s*[.!]?$/  
 **İpucu:** Əvvəl yavaş dinlə, sonra cümləni iki hissədə de.  
@@ -158,7 +158,7 @@ Qeyd: my — mənim, friend — dost: “dostum” ingiliscə iki sözdür.
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Kafedə oğlan yanındakı oğlanı sənə təqdim edir. Dinlə, sonra eyni cür de.  
+**Tapşırıq:** Kafedə Lamir yanındakı oğlanı sənə təqdim edir. Dinlə, sonra eyni cür de.  
 **Səs:** This is my friend.  
 **Qəbul:** dəqiq: This is my friend. · öz məlumatı: /^this\s+is\s+my\s+friend\s*[.!]?$/  
 **İpucu:** Sürət düyməsi ilə yavaş dinlə, sonra cümləni bir nəfəsdə de.  

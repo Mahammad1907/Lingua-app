@@ -15,7 +15,7 @@ Otel resepsiyasında şəhərlər və soyadlar hərf-hərf deyilir.
 
 Oxunuşu: hau du yu spel it? · IPA: /haʊ du ju spel ɪt/
 
-Nümunə: **Ganja? How do you spell it?** — Gəncə? Hərf-hərf necə yazılır?
+Nümunə: **Tbilisi? How do you spell it?** — Tbilisi? Hərf-hərf necə yazılır?
 
 Qeyd: spell — hərf-hərf demək.
 
@@ -27,7 +27,7 @@ Qeyd: spell — hərf-hərf demək.
 **Qəbul:** dəqiq: How do you spell it?  
 **İpucu:** Azərbaycancada olmayan kiçik bir söz ingiliscə sualda lazımdır.  
 **Düzgün olanda:** How-dan sonra “do” gəlir.  
-- *İzah (başqa səhvdə):* Sıra: How do you spell it? — Uyğun: How do you spell it? Səbəb: How-dan sonra “do” gəlir, sonra you spell it. Qayda: How do you spell it? — hərf-hərf; What's your name? — ad. Nümunə: Ganja? How do you spell it?  
+- *İzah (başqa səhvdə):* Sıra: How do you spell it? — Uyğun: How do you spell it? Səbəb: How-dan sonra “do” gəlir, sonra you spell it. Qayda: How do you spell it? — hərf-hərf; What's your name? — ad. Nümunə: Tbilisi? How do you spell it?  
 
 **Təkrar (yeni vəziyyət):**
 
@@ -37,7 +37,7 @@ Qeyd: spell — hərf-hərf demək.
 **Qəbul:** dəqiq: How do you spell it?  
 **İpucu:** Azərbaycancada olmayan kiçik bir söz ingiliscə sualda lazımdır.  
 **Düzgün olanda:** How-dan sonra “do” gəlir.  
-- *İzah (başqa səhvdə):* Sıra: How do you spell it? — Uyğun: How do you spell it? Səbəb: How-dan sonra “do” gəlir, sonra you spell it. Qayda: How do you spell it? — hərf-hərf; What's your name? — ad. Nümunə: Shamakhi? How do you spell it?  
+- *İzah (başqa səhvdə):* Sıra: How do you spell it? — Uyğun: How do you spell it? Səbəb: How-dan sonra “do” gəlir, sonra you spell it. Qayda: How do you spell it? — hərf-hərf; What's your name? — ad. Nümunə: Berlin? How do you spell it?  
 
 ## Kart 4 — Yeni söz
 
@@ -53,12 +53,12 @@ Nümunə: **How do you spell it? — It's B-A-K-U.** — Hərf-hərf necə yazı
 ## Kart 5 — Hərfləri tut: Hərfləri tut
 
 **Tapşırıq:** Eşitdiyin hərflərə toxun.  
-**Səs:** It's G-A-N-J-A.  
-**Hərflər:** G A N J A E Y K  
-**Qəbul:** dəqiq: GANJA  
+**Səs:** It's R-I-G-A.  
+**Hərflər:** R I G A J E Y K  
+**Qəbul:** dəqiq: RIGA  
 **İpucu:** Hər hərfi eşidən kimi toxun; “ci” və “cey” fərqinə qulaq as.  
-**Düzgün olanda:** G-A-N-J-A — Gəncə.  
-- *İzah (başqa səhvdə):* Hərfləri bir-bir dinlə. — Uyğun: GANJA. Səbəb: Səsdə G, A, N, J, A deyilir: G “ci”, J “cey”. Qayda: G — ci; J — cey. Nümunə: It's G-A-N-J-A.  
+**Düzgün olanda:** R-I-G-A — Riqa.  
+- *İzah (başqa səhvdə):* Hərfləri bir-bir dinlə. — Uyğun: RIGA. Səbəb: Səsdə R, I, G, A deyilir: G “ci” oxunur, J isə “cey”. Qayda: G — ci; J — cey. Nümunə: It's R-I-G-A.  
 
 **Təkrar (yeni vəziyyət):**
 
@@ -148,6 +148,6 @@ Növbəti hissə — nəzakətli xahiş: Can you spell it, please?
 
 | Söz | Tərcümə | Nümunə |
 |---|---|---|
-| How do you spell it? | Hərf-hərf necə yazılır? | Ganja? How do you spell it? — Gəncə? Hərf-hərf necə yazılır? |
+| How do you spell it? | Hərf-hərf necə yazılır? | Tbilisi? How do you spell it? — Tbilisi? Hərf-hərf necə yazılır? |
 | It's B-A-K-U. | B-A-K-U-dur. | How do you spell it? — It's B-A-K-U. — Hərf-hərf necə yazılır? — B-A-K-U. |
 | double | qoşa | Hello — H-E-double L-O. — Hello — H-E-qoşa L-O. |

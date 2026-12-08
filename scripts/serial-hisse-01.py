@@ -8,6 +8,7 @@ Writes <work dir>/ep1b/hisse-01.mp3; copy it to audio/serial/. Needs ffmpeg and 
 import os,sys
 os.chdir(sys.argv[1]); ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import json,subprocess,hashlib,numpy as np,wave
+sys.path.insert(0,os.path.join(ROOT,'scripts')); from serial_mix import finish,loop,env_from  # shared mix: ducking, levels, balance check
 SR=24000; D='ep1b'; X='sfx/src/'; E=ROOT+'/audio/emotions/'
 rng=np.random.default_rng(3)
 def load(f,ss=0,t=None):
@@ -60,18 +61,20 @@ cup=lambda: pk(fade(load(X+'Kitchen_tidy_up.ogg',33.6,1.4),.005,.3),-11)
 realkeys=lambda: pk(fade(load(X+'Kitchen_tidy_up.ogg',31.6,1.4),.005,.3),-15)
 def espresso(d):
     n=int(d*SR); h=band(rng.standard_normal(n),1800,9000); jit=1+.25*np.convolve(rng.standard_normal(n),np.ones(2400)/2400,'same')*30
-    h=db(h*jit,-27); pump=db(band(load(X+'Espresso_machine.ogg',1.5,d)[:n],60,1500),-36)
+    h=db(h*jit,-27); tt=np.arange(n)/SR; buzz=sum(np.sin(2*np.pi*50*k*tt)/k for k in range(1,9))*(1+.15*np.sin(2*np.pi*3*tt))  # vibratory pump, made in code
+    pump=db(band(buzz+.3*rng.standard_normal(n),60,1500),-36)
     x=h+np.pad(pump,(0,n-len(pump)))
     return fade(x,.45,.9)
 
 # timeline: (kind, payload, gap after)
-T=[]; voice=np.zeros(int(150*SR)); t=2.5; marks={}
+T=[]; voice=np.zeros(int(150*SR)); speech=np.zeros(len(voice)); t=2.5; marks={}
 EV=[]  # timeline for the player (subtitles, sound notes): audio/serial/hisse-01.json
 def put(x,at=None,gain=1.0,ev=None):
-    global voice
+    global voice,speech
     at=t if at is None else at; o=int(at*SR)
-    if o+len(x)>len(voice): voice=np.concatenate([voice,np.zeros(o+len(x)-len(voice)+SR)])
-    voice[o:o+len(x)]+=x*gain
+    if o+len(x)>len(voice): voice=np.concatenate([voice,np.zeros(o+len(x)-len(voice)+SR)]); speech=np.pad(speech,(0,len(voice)-len(speech)))
+    if ev and ev.get('type') in ('line','emotion'): speech[o:o+len(x)]+=x*gain   # speech: lines and emotions
+    else: voice[o:o+len(x)]+=x*gain                                              # everything else: sound effects
     if ev: EV.append(dict(ev,start=round(at,2),end=round(at+len(x)/SR,2)))
 def say(x,gap=0.35,ev=None):
     global t; put(x,ev=ev); t+=len(x)/SR+gap
@@ -109,17 +112,11 @@ L('K','Excuse me.','Bağışlayın.',0.95,0.6); L('K','Bili?','Bili?',0.95,1.6);
 kk=realkeys(); put(kk*0.7,ev=sfx('keys','Açarları piştaxtaya qoyur')); wait(2.8)
 say(emo('mascot','oh-sad',-24),0.5,ev=emote('M','Bili kədərlə: “Oh…”')); L('M','OK.','Yaxşı.',0.9,0.3,0.8)
 wait(0.8); put(doorclose()*0.7,ev=sfx('door','Qapı bağlanır')); wait(5.5)
-n=int(t*SR); voice=voice[:n]
-# beds: rain (louder at door openings), clock
-rain=load(X+'Rain_against_the_window.ogg',5); rain=np.tile(rain,n//len(rain)+1)[:n]; rain=db(band(rain,80,9000),-38)
-clock=load(X+'Clock_(tic_tac).ogg'); clock=np.tile(clock,n//len(clock)+1)[:n]; clock=db(band(clock,1500,10000),-54)
-g=np.ones(n)
-for k in ('door1','door2'):
-    o=int(marks[k]*SR); m=int(2.2*SR); g[o:o+m]+=1.5*np.sin(np.linspace(0,np.pi,m))
-fi=np.minimum(1,np.arange(n)/(2*SR)); fo=np.minimum(1,(n-np.arange(n))/(4.5*SR))
-mix=voice+(rain*g+clock)*fi*fo
-mix=mix/np.abs(mix).max()*0.89
-with wave.open(f'{D}/mix.wav','wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype(np.int16).tobytes())
-subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'{D}/mix.wav','-af','loudnorm=I=-16:TP=-1.5','-ar','44100','-ac','1','-c:a','libmp3lame','-b:a','64k',f'{D}/hisse-01.mp3'],check=True)
-print('dur',round(t,1))
-json.dump({'duration':round(t,2),'scene':'Bakı. Yağışlı axşam. Bilinin nənəsinin kafesi — bu gün yenə boşdur.','events':sorted(EV,key=lambda e:e['start'])},open(f'{D}/hisse-01.json','w'),ensure_ascii=False,indent=1)
+def swell(n,at,dur=2.4,amt=1.0):
+    x=np.zeros(n); o=int(at*SR); m=int(dur*SR); seg=amt*np.sin(np.linspace(0,np.pi,m)); x[o:o+m]+=seg[:len(x[o:o+m])]; return x
+n=int(t*SR)
+# beds (episode 1): rain against the window, the clock all through — the first, quiet picture of the café
+rain=loop(db(band(load(X+'Rain_against_the_window.ogg',5),80,9000),-44),n)
+clock=loop(db(band(load(X+'Clock_(tic_tac).ogg'),1500,10000),-58),n)
+g=1+swell(n,marks['door1'],2.2,1.5)+swell(n,marks['door2'],2.2,1.5)
+finish(D,'hisse-01','Bakı. Yağışlı axşam. Bilinin nənəsinin kafesi — bu gün yenə boşdur.',t,speech,voice,rain*g+clock,EV)

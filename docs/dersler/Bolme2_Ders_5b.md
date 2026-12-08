@@ -85,7 +85,7 @@ Diqqət et: Mr. və Ms. soyaddan əvvəl gəlir, sonunda nöqtə qoyulur. Ms. �
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Ofisdə yeni müdirin yanına gəlir. O kişidir, soyadı Aliyev. Ona nəzakətlə salam ver.  
+**Tapşırıq:** Ofisdə yeni müdirin yanına gedirsən. O kişidir, soyadı Aliyev. Ona nəzakətlə salam ver.  
 **Qəbul:** dəqiq: Hello, Mr. Aliyev! / Hi, Mr. Aliyev! · öz məlumatı: /^(?:hello|hi)[,!]?\s+Mr\.?\s+Aliyev\s*[!.]?$/  
 **İpucu:** Müdir kişidir — soyaddan əvvəl hansı söz gəlir?  
 **Düzgün olanda:** Müdirə nəzakətlə salam verdin.  

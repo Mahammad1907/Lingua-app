@@ -270,7 +270,7 @@ export const lesson2b_2: DesignLesson = {
         title: 'Cavab ver və soruş', why: 'Haradan olduğunu dedin və ondan da soruşdun.', hint: 'Əvvəl öz cavabını de, sonra Bölmə 1-dən tanıdığın qısa geri sualı əlavə et.',
         prompt: 'Qatarda yanındakı sərnişin soruşur.\nHaradan olduğunu de və ondan da soruş.', audio: 'Excuse me, where are you from?', reply: "I'm from France.",
         rule: fromAndAsk,
-        variants: [...fromMistakes, other("I'm from [ölkə]. And you?", ex("I'm from Azerbaijan. And you?", 'Əvvəl haradan olduğunu deyirsən, sonra qısa sualla ondan soruşursan.', "I'm from Azerbaijan. And you? — cavab və sual; Me too! — mən də.", "I'm from Ganja. And you?"))],
+        variants: [...fromMistakes, other("I'm from [ölkə]. And you?", ex("I'm from Azerbaijan. And you?", 'Əvvəl haradan olduğunu deyirsən, sonra qısa sualla ondan soruşursan.', "I'm from Azerbaijan. And you? — cavab və sual; Me too! — mən də.", "I'm from Baku. And you?"))],
       },
     },
   ],

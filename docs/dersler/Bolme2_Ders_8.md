@@ -44,22 +44,22 @@ Bu sualların hamısını Bölmə 2-də öyrəndin. İndi özün cavab verirsən
 ## Kart 4 — Hərfləri tut: Hərfləri tut
 
 **Tapşırıq:** Eşitdiyin hərflərə toxun.  
-**Səs:** It's S-H-E-K-I.  
-**Hərflər:** S H E K I A Y G  
-**Qəbul:** dəqiq: SHEKI  
+**Səs:** It's B-E-R-L-I-N.  
+**Hərflər:** B E R L I N A Y G  
+**Qəbul:** dəqiq: BERLIN  
 **İpucu:** Hər hərfi eşidən kimi toxun; “i” və “ay” fərqinə qulaq as.  
-**Düzgün olanda:** S-H-E-K-I — Şəki.  
-- *İzah (başqa səhvdə):* Hərfləri bir-bir dinlə. — Uyğun: SHEKI. Səbəb: Səsdə S, H, E, K, I deyilir: E “i”, I “ay”. Qayda: E — i; I — ay. Nümunə: It's S-H-E-K-I.  
+**Düzgün olanda:** B-E-R-L-I-N — Berlin.  
+- *İzah (başqa səhvdə):* Hərfləri bir-bir dinlə. — Uyğun: BERLIN. Səbəb: Səsdə B, E, R, L, I, N deyilir: E “i”, I “ay”. Qayda: E — i; I — ay. Nümunə: It's B-E-R-L-I-N.  
 
 **Təkrar (yeni vəziyyət):**
 
 **Tapşırıq:** Eşitdiyin hərflərə toxun.  
-**Səs:** It's Q-U-B-A.  
-**Hərflər:** Q U B A G K O W  
-**Qəbul:** dəqiq: QUBA  
+**Səs:** It's T-O-K-Y-O.  
+**Hərflər:** T O K Y O Q U A  
+**Qəbul:** dəqiq: TOKYO  
 **İpucu:** Hər hərfi eşidən kimi toxun; “kyu” və “key” fərqinə qulaq as.  
-**Düzgün olanda:** Q-U-B-A — Quba.  
-- *İzah (başqa səhvdə):* Hərfləri bir-bir dinlə. — Uyğun: QUBA. Səbəb: Səsdə Q, U, B, A deyilir: Q “kyu”. Qayda: Q — kyu; K — key. Nümunə: It's Q-U-B-A.  
+**Düzgün olanda:** T-O-K-Y-O — Tokio.  
+- *İzah (başqa səhvdə):* Hərfləri bir-bir dinlə. — Uyğun: TOKYO. Səbəb: Səsdə T, O, K, Y, O deyilir: K “key”, Q “kyu” deyil. Qayda: K — key; Q — kyu. Nümunə: It's T-O-K-Y-O.  
 
 ## Kart 5 — Səslə cavab: Nömrəni de
 
@@ -151,7 +151,7 @@ Bu sualların hamısını Bölmə 2-də öyrəndin. İndi özün cavab verirsən
 **Qəbul:** məna:  — nümunə: It's A-L-I. · öz məlumatı: /^(?:(?:it'?s|my (?:first |last )?name is)\s+)?(?:(?:(?:double\s+)?\p{L}(?:[\s,.-]+|$)){2,}|\p{L}{2,}[.!]?)$/  
 **İpucu:** Adının hər hərfini ingiliscə oxunuşla, ayrı-ayrı de.  
 **Düzgün olanda:** Adını hərf-hərf dedin.  
-- *İzah (başqa səhvdə):* It's + hərflər. — Uyğun: It's [ad]. Səbəb: Adını hərf-hərf de: hər hərfin ingiliscə oxunuşu ilə. Qayda: Can you spell it, please? — It's G-A-N-J-A. Nümunə: It's B-A-K-U.  
+- *İzah (başqa səhvdə):* It's + hərflər. — Uyğun: It's [ad]. Səbəb: Adını hərf-hərf de: hər hərfin ingiliscə oxunuşu ilə. Qayda: Can you spell it, please? — It's L-O-N-D-O-N. Nümunə: It's B-A-K-U.  
 
 ## Kart 10 — Formanı doldur: Formanı doldur
 
@@ -175,13 +175,13 @@ Bu sualların hamısını Bölmə 2-də öyrəndin. İndi özün cavab verirsən
 **Last name:** məna:  — nümunə: Mammadova  
 **First name:** məna:  — nümunə: [ad]  
 **How old are you?:** məna:  — nümunə: 25  
-**Email:** məna:  — nümunə: ganja5@mail.com  
+**Email:** məna:  — nümunə: paris5@mail.com  
 **İpucu:** Hər sətrin başlığını oxu; sıra fərqli ola bilər.  
 **Düzgün olanda:** Vərəqi tam doldurdun.  
 - *İzah (“Last name” səhv olanda):* Uyğun: Mammadova. Səbəb: Bu sətirdə yalnız soyadın lazımdır. Qayda: Last name — soyadın; First name — adın. Nümunə: My last name is Mammadova.  
 - *İzah (“First name” səhv olanda):* Uyğun: [ad]. Səbəb: Bu sətirdə yalnız adın lazımdır. Qayda: Last name — soyadın; First name — adın. Nümunə: My first name is [ad]  
 - *İzah (“How old are you?” səhv olanda):* Uyğun: 25. Səbəb: Bu sətirdə yaşın lazımdır. Qayda: 25 — rəqəmlə; I'm twenty-five. — cümlə ilə. Nümunə: I'm twenty-five.  
-- *İzah (“Email” səhv olanda):* Uyğun: ganja5@mail.com. Səbəb: Ünvanda @ və nöqtə olur, söz yox. Qayda: at — @; dot — nöqtə. Nümunə: It's G-A-N-J-A five at mail dot com.  
+- *İzah (“Email” səhv olanda):* Uyğun: paris5@mail.com. Səbəb: Ünvanda @ və nöqtə olur, söz yox. Qayda: at — @; dot — nöqtə. Nümunə: It's P-A-R-I-S five at mail dot com.  
 
 ## Kart 11 — Sözü tamamla: Sözü tamamla
 
@@ -223,19 +223,19 @@ Bu sualların hamısını Bölmə 2-də öyrəndin. İndi özün cavab verirsən
 
 **Tapşırıq:** Ziyafətdən sonra yeni tanış yazır. Öz e-poçtunu yaz (istəsən, uydurma).  
 **Yazışma (Yeni tanış):** “Hi! Nice to meet you! What's your email?”  
-**Qəbul:** məna:  — nümunə: It's ganja5@mail.com. · öz məlumatı: /^(?:(?:it'?s|my email is)\s+)?[\w.+-]+@[\w-]+(?:\.[\w-]+)+\.?$/  
+**Qəbul:** məna:  — nümunə: It's paris5@mail.com. · öz məlumatı: /^(?:(?:it'?s|my email is)\s+)?[\w.+-]+@[\w-]+(?:\.[\w-]+)+\.?$/  
 **İpucu:** Ünvanı @ və nöqtə ilə yaz.  
 **Düzgün olanda:** E-poçtunu yazdın.  
-- *İzah (başqa səhvdə):* ad@mail.com — Uyğun: It's ganja5@mail.com. Səbəb: Yazanda “at” yox, @; “dot” yox, nöqtə yazılır. Qayda: at — @; dot — nöqtə. Nümunə: It's G-A-N-J-A five at mail dot com.  
+- *İzah (başqa səhvdə):* ad@mail.com — Uyğun: It's paris5@mail.com. Səbəb: Yazanda “at” yox, @; “dot” yox, nöqtə yazılır. Qayda: at — @; dot — nöqtə. Nümunə: It's P-A-R-I-S five at mail dot com.  
 
 **Təkrar (yeni vəziyyət):**
 
 **Tapşırıq:** Kurs müəllimi hamıdan e-poçt istəyir. Öz e-poçtunu yaz (istəsən, uydurma).  
 **Yazışma (Kurs müəllimi):** “Hello! Email, please.”  
-**Qəbul:** məna:  — nümunə: It's ganja5@mail.com. · öz məlumatı: /^(?:(?:it'?s|my email is)\s+)?[\w.+-]+@[\w-]+(?:\.[\w-]+)+\.?$/  
+**Qəbul:** məna:  — nümunə: It's paris5@mail.com. · öz məlumatı: /^(?:(?:it'?s|my email is)\s+)?[\w.+-]+@[\w-]+(?:\.[\w-]+)+\.?$/  
 **İpucu:** Ünvanı @ və nöqtə ilə yaz.  
 **Düzgün olanda:** E-poçtunu yazdın.  
-- *İzah (başqa səhvdə):* ad@mail.com — Uyğun: It's ganja5@mail.com. Səbəb: Yazanda @ və nöqtə işarəsi qoyulur. Qayda: at — @; dot — nöqtə. Nümunə: It's ganja5@mail.com.  
+- *İzah (başqa səhvdə):* ad@mail.com — Uyğun: It's paris5@mail.com. Səbəb: Yazanda @ və nöqtə işarəsi qoyulur. Qayda: at — @; dot — nöqtə. Nümunə: It's paris5@mail.com.  
 
 ## Kart 14 — Səslə cavab: Yaşını de və soruş
 

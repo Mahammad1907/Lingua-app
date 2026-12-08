@@ -43,10 +43,10 @@ export const lesson3a: DesignLesson = {
       review: {
         title: 'Dinlə və seç', why: 'from Azerbaijan — Azərbaycandan (ölkə).', hint: 'Sözdən əvvəl kiçik bir söz var, ya yox — qulaq as.',
         prompt: 'Hostel resepsiyasında qız özü haqqında deyir.\nEşitdiyin cümlənin tərcüməsini seç.', audio: "I'm from Azerbaijan.",
-        options: ['Mən azərbaycanlıyam.', 'Mən Azərbaycandanam.', 'Adım Gəncədir.'], answer: 'Mən Azərbaycandanam.',
+        options: ['Mən azərbaycanlıyam.', 'Mən Azərbaycandanam.', 'Mən Bakıdanam.'], answer: 'Mən Azərbaycandanam.',
         variants: [
           pick('Mən azərbaycanlıyam.', 'Səsdə “from” var — bu, ölkədir.', ex('Mən Azərbaycandanam.', 'from ölkədən əvvəl gəlir: haradan olduğunu deyir.', "I'm from Azerbaijan. — ölkə; I'm Azerbaijani. — millət.", "I'm from Azerbaijan.")),
-          pick('Adım Gəncədir.', 'Səsdə ad yoxdur.', ex('Mən Azərbaycandanam.', 'Səsdə my name is yoxdur, from var.', "I'm from Azerbaijan. — ölkə; My name is [ad] — ad.", "I'm from Azerbaijan.")),
+          pick('Mən Bakıdanam.', 'Səsdə şəhər adı yoxdur.', ex('Mən Azərbaycandanam.', 'Səsdə Baku yox, Azerbaijan deyilir.', "I'm from Azerbaijan. — ölkə; I'm from Baku. — şəhər.", "I'm from Azerbaijan.")),
         ],
       },
     },

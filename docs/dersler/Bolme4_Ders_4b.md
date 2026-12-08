@@ -4,7 +4,7 @@ Bölmə 4 · Ailə və insanlar. Bu sənəd `src/data/unit4/lesson4b.ts`-dən ya
 
 ## Giriş — Giriş
 
-Video zəngdə dostun ilə ailə şəkillərinə baxmağa davam edirsiniz: xeyr, bu o deyil — bəs kimdir?
+Video zəngdə Tessa ilə ailə şəkillərinə baxmağa davam edirsiniz: xeyr, bu o deyil — bəs kimdir?
 
 - “Xeyr, deyil” deyə bilirəm.
 - Şəkildəki kişinin və qadının kim olduğunu soruşa bilirəm.
@@ -40,7 +40,7 @@ Diqqət et: “Yes, it's.” olmur: “bəli” cavabının sonunda is tam deyil
 
 ## Kart 4 — Səslə cavab: Qısa cavab ver
 
-**Tapşırıq:** Video zəngdə dostun sənin şəklinə baxır. Şəkildəki qız sənin rəfiqəndir, bacın deyil. Qısa cavab ver.  
+**Tapşırıq:** Video zəngdə Tessa sənin şəklinə baxır. Şəkildəki qız sənin rəfiqəndir, bacın deyil. Qısa cavab ver.  
 **Səs:** Is this your sister?  
 **Qəbul:** dəqiq: No, it isn't. · öz məlumatı: /^no\s*[,.!]?\s*(?:(?:it|she)(?:\s+(?:isn'?t|isn’t|is\s+not)|(?:'s|’s)\s+not)\s*[.!]?(?:\s*(?:she(?:'s|’s|\s+is)|this\s+is)\s+my\s+friend\s*[.!]?)?|(?:she(?:'s|’s|\s+is)|this\s+is)\s+my\s+friend\s*[.!]?)$/  
 **İpucu:** Şəkildəki qız sənin bacın deyil — “xeyr” cavabının sonunu xatırla.  
@@ -98,7 +98,7 @@ Qeyd: Who’s — kim(dir); kişi üçün he, qadın üçün she.
 
 ## Kart 7 — Səslə cavab: Səslə soruş
 
-**Tapşırıq:** Video zəngdə dostun öz şəklini göstərir: yanında yaşlı bir qadın var. Soruş: bu sənin anandır?  
+**Tapşırıq:** Video zəngdə Tessa öz şəklini göstərir: yanında yaşlı bir qadın var. Soruş: bu sənin anandır?  
 **Qəbul:** dəqiq: Is this your mother? · öz məlumatı: /^is\s+(?:this|s?he)\s+your\s+mother\s*\??$/  
 **İpucu:** Bəli/xeyr sualı qur — söz sırasına diqqət et.  
 **Düzgün olanda:** Bəli/xeyr sualı verdin: Is this your mother?  
@@ -110,7 +110,7 @@ Qeyd: Who’s — kim(dir); kişi üçün he, qadın üçün she.
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Ailə yeməyində oğlan yanındakı gənci göstərir. Oğlandan soruş: bu sənin qardaşındır?  
+**Tapşırıq:** Ailə yeməyində Lamir yanındakı gənci göstərir. Lamirdən soruş: bu sənin qardaşındır?  
 **Qəbul:** dəqiq: Is this your brother? · öz məlumatı: /^is\s+(?:this|s?he)\s+your\s+brother\s*\??$/  
 **İpucu:** Yanındakı gənc haqqında bəli/xeyr sualı qur — söz sırasına diqqət et.  
 **Düzgün olanda:** Bəli/xeyr sualı verdin: Is this your brother?  
@@ -122,7 +122,7 @@ Qeyd: Who’s — kim(dir); kişi üçün he, qadın üçün she.
 
 ## Kart 8 — Seç: Dinlə və seç
 
-**Tapşırıq:** Video zəngdə dostun sənin ailə şəklinə baxır. Şəkildə atan və anan var. Dostun kimi soruşur?  
+**Tapşırıq:** Video zəngdə Tessa sənin ailə şəklinə baxır. Şəkildə atan və anan var. Tessa kimi soruşur?  
 **Səs:** Who's she?  
 **Seçimlər:** Atanı / Ananı / Səni — **düzgün:** Ananı  
 **İpucu:** Who’s-dan sonrakı sözə qulaq as.  
@@ -142,8 +142,8 @@ Qeyd: Who’s — kim(dir); kişi üçün he, qadın üçün she.
 
 ## Kart 9 — Dialoqu tamamla: Dialoqu tamamla
 
-**Tapşırıq:** Dostun çatda sənin şəklinə baxıb yazır. Şəkildəki oğlan sənin qardaşındır. Cavab yaz.  
-**Yazışma (Dostun):** “Who's he?”  
+**Tapşırıq:** Tessa çatda sənin şəklinə baxıb yazır. Şəkildəki oğlan sənin qardaşındır. Cavab yaz.  
+**Yazışma (Tessa):** “Who's he?”  
 **Qəbul:** dəqiq: He's my brother. · öz məlumatı: /^(?:he(?:'s|’s|\s+is)|this\s+is)\s+my\s+brother\s*[.!]?(?:\s*his\s+name\s+is\s+\p{L}[\p{L}'’-]*\s*[.!]?)?$/  
 **İpucu:** Oğlan haqqında “o” üçün uyğun sözü seç, sonra kimin qardaşı olduğunu de.  
 **Düzgün olanda:** Qardaşını təqdim etdin: He’s my brother.  
@@ -155,8 +155,8 @@ Qeyd: Who’s — kim(dir); kişi üçün he, qadın üçün she.
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Dostun çatda sənin köhnə şəklinə baxıb yazır. Şəkildəki yaşlı qadın sənin nənəndir. Cavab yaz.  
-**Yazışma (Dostun):** “Who's she?”  
+**Tapşırıq:** Tessa çatda sənin köhnə şəklinə baxıb yazır. Şəkildəki yaşlı qadın sənin nənəndir. Cavab yaz.  
+**Yazışma (Tessa):** “Who's she?”  
 **Qəbul:** dəqiq: She's my grandmother. · öz məlumatı: /^(?:she(?:'s|’s|\s+is)|this\s+is)\s+my\s+grandmother\s*[.!]?(?:\s*her\s+name\s+is\s+\p{L}[\p{L}'’-]*\s*[.!]?)?$/  
 **İpucu:** Nənən haqqında “o” üçün uyğun sözü seç, sonra kimin nənəsi olduğunu de.  
 **Düzgün olanda:** Nənəni təqdim etdin: She’s my grandmother.  
@@ -168,7 +168,7 @@ Qeyd: Who’s — kim(dir); kişi üçün he, qadın üçün she.
 
 ## Kart 10 — Söhbəti sırala: Söhbəti sırala
 
-**Tapşırıq:** Video zəng. Dostun oğlanın şəklindəki adamları soruşur. Balonlara toxun, söhbəti sıraya düz.  
+**Tapşırıq:** Video zəng. Tessa Lamirin şəklindəki adamları soruşur. Balonlara toxun, söhbəti sıraya düz.  
 **Düzgün sıra:** 1. Is this your mother? → 2. No, it isn't. → 3. Who's she? → 4. She's my grandmother.  
 **İpucu:** Bəli/xeyr sualı ilə başla; “xeyr”dən sonra kim olduğu soruşulur.  
 **Düzgün olanda:** “Xeyr” cavabından sonra “kimdir?” sualı və cavab gəlir.  
@@ -176,7 +176,7 @@ Qeyd: Who’s — kim(dir); kişi üçün he, qadın üçün she.
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Ailə yeməyi. Yeni tanış qızın albomundakı şəklə baxır. Balonlara toxun, söhbəti sıraya düz.  
+**Tapşırıq:** Ailə yeməyi. Yeni tanış İloranın albomundakı şəklə baxır. Balonlara toxun, söhbəti sıraya düz.  
 **Düzgün sıra:** 1. Is this your father? → 2. No, it isn't. → 3. Who's he? → 4. He's my grandfather. His name is Kamal.  
 **İpucu:** Əvvəl bəli/xeyr sualı gəlir; “xeyr”dən sonra nə soruşulur?  
 **Düzgün olanda:** “Xeyr” cavabından sonra “kimdir?” sualı və cavab gəlir.  

@@ -118,9 +118,9 @@ export const lesson4: DesignLesson = {
       review: {
         title: 'Cavab cütü', why: 'Hər suala uyğun qısa cavabı tapdın.', hint: 'Əvvəl this olan sualı tap.',
         prompt: 'Ailə yeməyində yeni tanış suallar verir.\nSuala toxun, sonra onun cavabını seç.',
-        rows: [{ en: 'Is this your father?', az: 'Yes, it is.', from: 'other' }, { en: 'Is he from Ganja?', az: 'Yes, he is.', from: 'G' }, { en: 'Do you speak English?', az: 'Yes, I do.', from: 'B' }],
+        rows: [{ en: 'Is this your father?', az: 'Yes, it is.', from: 'other' }, { en: 'Is he from Baku?', az: 'Yes, he is.', from: 'G' }, { en: 'Do you speak English?', az: 'Yes, I do.', from: 'B' }],
         extra: ['Yes, I am.'],
-        variants: [other('Bir cavab yerində deyil.', ex('Is this your father? — Yes, it is.; Is he from Ganja? — Yes, he is.; Do you speak English? — Yes, I do.', 'Sualdakı söz cavabda qayıdır: this → it, he → he, do → do.', 'Is this your father? — Yes, it is.; Do you speak English? — Yes, I do.', 'Is this your sister? — Yes, it is.'))],
+        variants: [other('Bir cavab yerində deyil.', ex('Is this your father? — Yes, it is.; Is he from Baku? — Yes, he is.; Do you speak English? — Yes, I do.', 'Sualdakı söz cavabda qayıdır: this → it, he → he, do → do.', 'Is this your father? — Yes, it is.; Do you speak English? — Yes, I do.', 'Is this your sister? — Yes, it is.'))],
       },
     },
     {

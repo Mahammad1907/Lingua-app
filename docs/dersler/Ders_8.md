@@ -60,22 +60,22 @@ Bu söhbətdə ilk dörd dərsin hamısı var. Sən də belə danışa bilirsən
 
 ## Kart 5 — Səslə cavab: Söhbət: salam və hal
 
-**Tapşırıq:** Dostun ziyafətdə səni görür. Salam ver, halını de və onu da soruş.  
+**Tapşırıq:** İlora ziyafətdə səni görür. Salam ver, halını de və onu da soruş.  
 **Səs:** Hi! How are you?  
 **Qəbul:** məna: greet + feeling + askFeeling — nümunə: Hi! I'm fine, thanks. And you?  
 **İpucu:** Üç hissə: salam, öz halın, sualı geri qaytar.  
 **Düzgün olanda:** Salam verdin, halını dedin və soruşdun.  
 - *İzah (cavab “farewell” işini görəndə):* Görüş yeni başlayır. — Uyğun: Hi! I'm fine, thanks. And you? Səbəb: Sağollaşma sonda olur. Qayda: Salam + halın + And you? Nümunə: Hello! I'm OK. And you?  
-- *İzah (başqa səhvdə):* Üç hissə: salam, halın, sual. — Uyğun: Hi! I'm fine, thanks. And you? Səbəb: Dostun salam verib halını soruşdu. Qayda: Salam + halın + And you? Nümunə: Hello! I'm OK. And you?  
+- *İzah (başqa səhvdə):* Üç hissə: salam, halın, sual. — Uyğun: Hi! I'm fine, thanks. And you? Səbəb: İlora salam verib halını soruşdu. Qayda: Salam + halın + And you? Nümunə: Hello! I'm OK. And you?  
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Ertəsi gün dostun yenə soruşur. Salam ver, halını de və onu da soruş.  
+**Tapşırıq:** Ertəsi gün İlora yenə soruşur. Salam ver, halını de və onu da soruş.  
 **Səs:** Hello! How are you?  
 **Qəbul:** məna: greet + feeling + askFeeling — nümunə: Hello! I'm OK. And you?  
 **İpucu:** Üç hissə: salam, öz halın, sualı geri qaytar.  
 **Düzgün olanda:** Salam verdin, halını dedin və soruşdun.  
-- *İzah (başqa səhvdə):* Üç hissə: salam, halın, sual. — Uyğun: Hello! I'm OK. And you? Səbəb: Dostun salam verib halını soruşdu. Qayda: Salam + halın + And you? Nümunə: Hi! I'm fine, thanks. And you?  
+- *İzah (başqa səhvdə):* Üç hissə: salam, halın, sual. — Uyğun: Hello! I'm OK. And you? Səbəb: İlora salam verib halını soruşdu. Qayda: Salam + halın + And you? Nümunə: Hi! I'm fine, thanks. And you?  
 
 ## Kart 6 — Kim nə dedi?: Kim nə dedi?
 
@@ -145,7 +145,7 @@ Bu söhbətdə ilk dörd dərsin hamısı var. Sən də belə danışa bilirsən
 
 ## Kart 10 — İki mesaj yaz: İki mesaj yaz
 
-**Tapşırıq:** Ziyafətdə gördüyün yeni adama sonra mesaj yazırsan. İki mesaj yaz: 1. Salam ver və adını de. 2. Onun adını soruş.  
+**Tapşırıq:** Ziyafətdə gördüyün yeni adama sonra yazırsan: 1. Salam ver, adını de. 2. Onun adını soruş.  
 **Birinci mesaj:** məna: greet + introduce — nümunə: Hi! I'm [ad] / Hello! My name is [ad]  
 **İkinci mesaj:** məna: askName — nümunə: What's your name?  
 **İpucu:** Birinci mesajda özünü təqdim et, ikincidə onun adını soruş.  
@@ -155,7 +155,7 @@ Bu söhbətdə ilk dörd dərsin hamısı var. Sən də belə danışa bilirsən
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Onlayn dərsdə yeni yoldaşa yazırsan. İki mesaj yaz: 1. Salam ver və adını de. 2. Onun adını soruş.  
+**Tapşırıq:** Onlayn dərsdə yeni yoldaşa yazırsan: 1. Salam ver, adını de. 2. Onun adını soruş.  
 **Birinci mesaj:** məna: greet + introduce — nümunə: Hi! I'm [ad] / Hello! My name is [ad]  
 **İkinci mesaj:** məna: askName — nümunə: What's your name?  
 **İpucu:** Birinci mesajda özünü təqdim et, ikincidə onun adını soruş.  
@@ -199,17 +199,17 @@ Bu söhbətdə ilk dörd dərsin hamısı var. Sən də belə danışa bilirsən
 
 ## Kart 13 — Səslə cavab: Söhbət: sağollaşma
 
-**Tapşırıq:** Ziyafət sənin evindədir və bitir. Dostun deyir: “Thank you! Bye!” Cavab ver və sağollaş.  
+**Tapşırıq:** Ziyafət sənin evindədir və bitir. İlora deyir: “Thank you! Bye!” Cavab ver və sağollaş.  
 **Səs:** Thank you! Bye!  
 **Qəbul:** məna: welcome + farewell — nümunə: You're welcome. Bye!  
 **İpucu:** Əvvəl təşəkkürə cavab ver, sonra sağollaş.  
 **Düzgün olanda:** Təşəkkürə cavab verib sağollaşdın.  
 - *İzah (cavab “greet” işini görəndə):* Ziyafət bitir — salam yox, sağollaşma. — Uyğun: You're welcome. Bye! Səbəb: Görüş bitir. Qayda: You’re welcome + Bye! Nümunə: You're welcome. Goodbye!  
-- *İzah (başqa səhvdə):* İki hissə: cavab və sağollaşma. — Uyğun: You're welcome. Bye! Səbəb: Dostun təşəkkür edib sağollaşdı. Qayda: You’re welcome + Bye! Nümunə: You're welcome. Goodbye!  
+- *İzah (başqa səhvdə):* İki hissə: cavab və sağollaşma. — Uyğun: You're welcome. Bye! Səbəb: İlora təşəkkür edib sağollaşdı. Qayda: You’re welcome + Bye! Nümunə: You're welcome. Goodbye!  
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Qonaqlar gedir. Dostun deyir: “Thanks! Goodbye!” Cavab ver və sağollaş.  
+**Tapşırıq:** Qonaqlar gedir. İlora deyir: “Thanks! Goodbye!” Cavab ver və sağollaş.  
 **Səs:** Thanks! Goodbye!  
 **Qəbul:** məna: welcome + farewell — nümunə: You're welcome. Goodbye!  
 **İpucu:** Əvvəl təşəkkürə cavab ver, sonra sağollaş.  

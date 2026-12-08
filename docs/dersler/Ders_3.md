@@ -11,7 +11,7 @@ Bölmə 1 · İlk tanışlıq. Bu sənəd `src/data/unit1/lesson3.ts`-dən yarad
 
 ## Kart 2 — Seç: Oxu və anla
 
-**Tapşırıq:** Qız yazır: “Hi! I’m Leyla” O nə edir?  
+**Tapşırıq:** Qız yazır: “Hi! I’m Ilora” O nə edir?  
 **Seçimlər:** Adını soruşur. / Adını deyir. / Sağollaşır. — **düzgün:** Adını deyir.  
 **İpucu:** Qız sual verir, yoxsa özü haqqında nəsə deyir?  
 **Düzgün olanda:** I’m [ad] ilə adını deyir.  
@@ -20,7 +20,7 @@ Bölmə 1 · İlk tanışlıq. Bu sənəd `src/data/unit1/lesson3.ts`-dən yarad
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Oğlan yazır: “Hello! My name is Kənan” O nə edir?  
+**Tapşırıq:** Oğlan yazır: “Hello! My name is Lamir” O nə edir?  
 **Seçimlər:** Sağollaşır. / Adını soruşur. / Adını deyir. — **düzgün:** Adını deyir.  
 **İpucu:** Oğlan sual verir, yoxsa özü haqqında nəsə deyir?  
 **Düzgün olanda:** My name is [ad] ilə adını deyir.  
@@ -144,7 +144,7 @@ Qeyd: “Nice to meet you”ya qısa cavabdır.
 
 **Tapşırıq:** Yeni tanışın deyir: “Hi!” Onun adını soruş.  
 **Qəbul:** məna: askName — nümunə: What's your name?  
-**İpucu:** 1-ci hissədə öyrəndiyin sualı xatırla.  
+**İpucu:** Bu dərsin əvvəlində öyrəndiyin ad sualını xatırla.  
 **Düzgün olanda:** Adı düzgün soruşdun.  
 - *İzah (başqa səhvdə):* Adı soruşmaq üçün sual lazımdır. — Uyğun: What's your name? Səbəb: Adını demək yox, onun adını soruşmaq lazımdır. Qayda: What’s your name? Nümunə: Hi! What's your name?  
 
@@ -152,7 +152,7 @@ Qeyd: “Nice to meet you”ya qısa cavabdır.
 
 **Tapşırıq:** Kursda yeni yoldaş var. Onun adını soruş.  
 **Qəbul:** məna: askName — nümunə: What's your name?  
-**İpucu:** 1-ci hissədə öyrəndiyin sualı xatırla.  
+**İpucu:** Bu dərsin əvvəlində öyrəndiyin ad sualını xatırla.  
 **Düzgün olanda:** Adı düzgün soruşdun.  
 - *İzah (başqa səhvdə):* Adı soruşmaq üçün sual lazımdır. — Uyğun: What's your name? Səbəb: Sən onun adını öyrənmək istəyirsən. Qayda: What’s your name? Nümunə: Hello! What's your name?  
 
@@ -177,7 +177,7 @@ Qeyd: “Nice to meet you”ya qısa cavabdır.
 
 ## Kart 13 — Yaz: Adını yaz
 
-**Tapşırıq:** Qız mesajda adını yazıb soruşur: “Hi! I’m Leyla. What’s your name?” Adını yaz.  
+**Tapşırıq:** Qız mesajda adını yazıb soruşur: “Hi! I’m Ilora. What’s your name?” Adını yaz.  
 **Qəbul:** məna: introduce — nümunə: I'm [ad] / My name is [ad]  
 **İpucu:** Dərs 2-də adını necə deyirdin, onu xatırla.  
 **Düzgün olanda:** Sualı başa düşdün və adını dedin.  

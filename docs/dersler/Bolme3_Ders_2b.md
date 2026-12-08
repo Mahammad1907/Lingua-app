@@ -4,42 +4,22 @@ Bölmə 3 · Haradansan. Bu sənəd `src/data/unit3/lesson2b.ts`-dən yaradılı
 
 ## Giriş — Giriş
 
-Hostelin resepsiyasında və kurs sinfində Rusiya və İrandan gələnlərlə tanış olursan.
+Hostelin resepsiyasında, kurs sinfində və hava limanında İrandan və Böyük Britaniyadan gələnlərlə tanış olursan.
 
-- Rusiya və İranın ingiliscə adını eşidib tanıyıram.
-- Hansı ölkədən olduğumu deyə bilirəm.
+- İran, Böyük Britaniya və İngiltərənin ingiliscə adını eşidib tanıyıram.
+- “the” sözünü ölkə adının əvvəlində yerində işlədirəm.
 
 ## Kart 2 — Yeni söz
 
-**Russia** — Rusiya
+**Iran** — İran
 
-Oxunuşu: raşə · IPA: /ˈrʌʃə/
+Oxunuşu: iran · IPA: /ɪˈrɑn/
 
-Nümunə: **I'm from Russia.** — Rusiyadanam.
+Nümunə: **I'm from Iran.** — İrandanam.
 
-Qeyd: “Rusiya” yox, “raşə” oxunur.
+Qeyd: Vurğu sondadır.
 
-## Kart 3 — Seç: Dinlə və seç
-
-**Tapşırıq:** Hostelin resepsiyasında yeni gələn qonaq danışır. O hansı ölkədəndir?  
-**Səs:** Hello! I'm from Russia.  
-**Seçimlər:** Rusiya / Türkiyə / Gürcüstan — **düzgün:** Rusiya  
-**İpucu:** Cümlənin sonundakı ölkə adına qulaq as.  
-**Düzgün olanda:** Russia — Rusiya.  
-- *İzah (“Türkiyə” seçiləndə):* Səsdə “Turkey” yoxdur. — Uyğun: Rusiya. Səbəb: Səsdə “Russia” — “raşə” var. Qayda: I'm from Russia. — Rusiyadan; I'm from Turkey. — Türkiyədən. Nümunə: Hello! I'm from Russia.  
-- *İzah (“Gürcüstan” seçiləndə):* Səsdə “Georgia” yoxdur. — Uyğun: Rusiya. Səbəb: Səsdə “raşə” var, “corcə” yox. Qayda: I'm from Russia. — Rusiyadan; I'm from Georgia. — Gürcüstandan. Nümunə: Hello! I'm from Russia.  
-
-**Təkrar (yeni vəziyyət):**
-
-**Tapşırıq:** Kafedə yeni tanış haradan olduğunu deyir. O hansı ölkədəndir?  
-**Səs:** Hi! I'm from Georgia.  
-**Seçimlər:** Türkiyə / Gürcüstan / Rusiya — **düzgün:** Gürcüstan  
-**İpucu:** Cümlənin sonundakı ölkə adına qulaq as.  
-**Düzgün olanda:** Georgia — Gürcüstan.  
-- *İzah (“Türkiyə” seçiləndə):* Səsdə “Turkey” yoxdur. — Uyğun: Gürcüstan. Səbəb: Səsdə “Georgia” — “corcə” var. Qayda: I'm from Georgia. — Gürcüstandan; I'm from Turkey. — Türkiyədən. Nümunə: Hi! I'm from Georgia.  
-- *İzah (“Rusiya” seçiləndə):* Səsdə “Russia” yoxdur. — Uyğun: Gürcüstan. Səbəb: Səsdə “corcə” var, “raşə” yox. Qayda: I'm from Georgia. — Gürcüstandan; I'm from Russia. — Rusiyadan. Nümunə: Hi! I'm from Georgia.  
-
-## Kart 4 — Hərfləri tut: Hərfləri tut
+## Kart 3 — Hərfləri tut: Hərfləri tut
 
 **Tapşırıq:** Eşitdiyin hərflərə toxun.  
 **Səs:** It's R-U-S-S-I-A.  
@@ -59,17 +39,7 @@ Qeyd: “Rusiya” yox, “raşə” oxunur.
 **Düzgün olanda:** I-R-A-N — İran.  
 - *İzah (başqa səhvdə):* Hərfləri bir-bir dinlə. — Uyğun: IRAN. Səbəb: Səsdə I, R, A, N deyilir: I “ay”, A “ey” oxunur. Qayda: I — ay; A — ey. Nümunə: It's I-R-A-N.  
 
-## Kart 5 — Yeni söz
-
-**Iran** — İran
-
-Oxunuşu: iran · IPA: /ɪˈrɑn/
-
-Nümunə: **I'm from Iran.** — İrandanam.
-
-Qeyd: Vurğu sondadır.
-
-## Kart 6 — Xəritədə tap: Xəritədə tap
+## Kart 4 — Xəritədə tap: Xəritədə tap
 
 **Tapşırıq:** Qatarda yeni tanış haradan olduğunu deyir. Dinlə və xəritədə ölkəyə toxun.  
 **Səs:** I'm from Georgia.  
@@ -89,7 +59,7 @@ Qeyd: Vurğu sondadır.
 - *İzah (“Iran” seçiləndə):* Səsdə “Iran” yox, “Russia” deyilir. — Uyğun: Russia. Səbəb: Russia “raşə” kimi oxunur və Rusiyadır. Qayda: I'm from Russia. — Rusiyadanam; I'm from Iran. — İrandanam. Nümunə: I'm from Russia.  
 - *İzah (“Georgia” seçiləndə):* Səsdə “Georgia” yox, “Russia” deyilir. — Uyğun: Russia. Səbəb: Russia “raşə” kimi oxunur və Rusiyadır. Qayda: I'm from Russia. — Rusiyadanam; I'm from Georgia. — Gürcüstandanam. Nümunə: I'm from Russia.  
 
-## Kart 7 — Kim nə dedi?: Kim nə dedi?
+## Kart 5 — Kim nə dedi?: Kim nə dedi?
 
 **Tapşırıq:** Kurs sinfində dünya xəritəsinin qarşısında söhbət. Hər cümləyə mənasını qoş.  
 **Cütlər:** I'm from Iran. — İrandanam.; I'm from Georgia. — Gürcüstandanam.; What country are you from? — Hansı ölkədənsən? · artıq: Rusiyadanam.  
@@ -105,11 +75,11 @@ Qeyd: Vurğu sondadır.
 **Düzgün olanda:** Hər cümlənin mənasını tapdın.  
 - *İzah (başqa səhvdə):* Bir cümlənin mənası yerində deyil. — Uyğun: I'm from Russia. — Rusiyadanam.; I'm from Turkey. — Türkiyədənəm.; Where are you from? — Haradansan? Səbəb: Ölkə adları fərqlidir; sual “where” ilə başlayır. Qayda: I'm from Russia. — Rusiyadan; I'm from Turkey. — Türkiyədən. Nümunə: Where are you from?  
 
-## Kart 8 — Yaz: Yaz
+## Kart 6 — Yaz: Yaz
 
 **Tapşırıq:** Hava limanında tabloda “Istanbul” var, dostun çatda soruşur. Ölkəsini ingiliscə yaz.  
 **Qəbul:** dəqiq: Turkey  
-**İpucu:** İstanbul hansı ölkədədir — bu dərsdəki ingiliscə adını xatırla.  
+**İpucu:** İstanbul hansı ölkədədir — 1-ci hissədəki ingiliscə adını xatırla.  
 **Düzgün olanda:** İstanbul Türkiyədədir — Turkey.  
 - *İzah (başqa səhvdə):* İngiliscə bu ölkənin adı başqa cür yazılır. — Uyğun: Turkey. Səbəb: Türkiyə ingiliscə Turkey yazılır. Qayda: I'm from Turkey. — Türkiyədən; I'm from Russia. — Rusiyadan. Nümunə: I'm from Turkey.  
 - *İzah (başqa səhvdə):* Ölkənin ingiliscə adını yaz. — Uyğun: Turkey. Səbəb: İstanbul Türkiyədədir; ingiliscə Turkey. Qayda: I'm from Turkey. — Türkiyədən; I'm from Iran. — İrandan. Nümunə: I'm from Turkey.  
@@ -118,12 +88,12 @@ Qeyd: Vurğu sondadır.
 
 **Tapşırıq:** Qatar tablosunda “Tbilisi” var, dostun çatda soruşur. Ölkəsini ingiliscə yaz.  
 **Qəbul:** dəqiq: Georgia  
-**İpucu:** Tbilisi hansı ölkədədir — bu dərsdəki ingiliscə adını xatırla.  
+**İpucu:** Tbilisi hansı ölkədədir — 1-ci hissədəki ingiliscə adını xatırla.  
 **Düzgün olanda:** Tbilisi Gürcüstandadır — Georgia.  
 - *İzah (başqa səhvdə):* İngiliscə bu ölkənin adı başqa cür yazılır. — Uyğun: Georgia. Səbəb: Gürcüstan ingiliscə Georgia yazılır. Qayda: I'm from Georgia. — Gürcüstandan; I'm from Russia. — Rusiyadan. Nümunə: I'm from Georgia.  
 - *İzah (başqa səhvdə):* Ölkənin ingiliscə adını yaz. — Uyğun: Georgia. Səbəb: Tbilisi Gürcüstandadır; ingiliscə Georgia. Qayda: I'm from Georgia. — Gürcüstandan; I'm from Turkey. — Türkiyədən. Nümunə: I'm from Georgia.  
 
-## Kart 9 — Səslə cavab: Səslə cavab
+## Kart 7 — Səslə cavab: Səslə cavab
 
 **Tapşırıq:** Hava limanında pasport nəzarətində işçi soruşur. Hansı ölkədən olduğunu de.  
 **Səs:** What country are you from?  
@@ -145,19 +115,80 @@ Qeyd: Vurğu sondadır.
 - *İzah (başqa səhvdə):* I-dan sonra am lazımdır. — Uyğun: I'm from Azerbaijan. Səbəb: Azərbaycancada “-am” şəkilçidir, ingiliscə I-dan sonra ayrıca gəlir. Qayda: I'm from Azerbaijan. — düzdür; I from Azerbaijan. — olmur. Nümunə: What country are you from? — I'm from Azerbaijan.  
 - *İzah (başqa səhvdə):* I'm from + ölkə. — Uyğun: I'm from Azerbaijan. Səbəb: Sual ölkəni soruşur — I’m from və ölkənin adı. Qayda: I'm from Azerbaijan. — ölkə; I'm fine. — hal. Nümunə: What country are you from? — I'm from Azerbaijan.  
 
+## Kart 8 — Yeni söz
+
+**the UK** — Böyük Britaniya
+
+Oxunuşu: **th**ə yu-key · IPA: /ðə ˌjuˈkeɪ/
+
+Quruluşu: from + the UK
+
+Nümunə: **I'm from the UK.** — Böyük Britaniyadanam.
+
+Qeyd: Bu ölkənin adından əvvəl “the” gəlir və atılmır.
+
+## Kart 9 — Sözü tamamla: Sözü tamamla
+
+**Tapşırıq:** Hosteldə yeni tanış haradan olduğunu deyir. Hansı söz çatmır?  
+**Cümlə:** I'm from ___ UK.  
+**Seçimlər:** the / is / at — **düzgün:** the  
+**İpucu:** Bu ölkənin adından əvvəl kiçik bir söz gəlir.  
+**Düzgün olanda:** the UK — “the” atılmır.  
+- *İzah (“is” seçiləndə):* “from is” olmur. — Uyğun: the. Səbəb: UK-dan əvvəl “the” gəlir. Qayda: I'm from the UK. — düzdür; I'm from is UK. — olmur. Nümunə: I'm from the UK.  
+- *İzah (“at” seçiləndə):* “at” e-poçtda @ deməkdir. — Uyğun: the. Səbəb: Bu ölkənin adından əvvəl “the” gəlir. Qayda: I'm from the UK. — ölkə; at — @ (e-poçtda). Nümunə: I'm from the UK.  
+
+**Təkrar (yeni vəziyyət):**
+
+**Tapşırıq:** Hava limanında oğlan yeni tanışa haradan olduğunu deyir. Hansı söz çatmır?  
+**Cümlə:** I'm from ___ UK.  
+**Seçimlər:** at / the / my — **düzgün:** the  
+**İpucu:** Bu ölkənin adından əvvəl kiçik bir söz gəlir.  
+**Düzgün olanda:** the UK — “the” atılmır.  
+- *İzah (“at” seçiləndə):* “at” e-poçtda @ deməkdir. — Uyğun: the. Səbəb: Bu ölkənin adından əvvəl “the” gəlir. Qayda: I'm from the UK. — ölkə; at — @ (e-poçtda). Nümunə: I'm from the UK.  
+- *İzah (“my” seçiləndə):* “my” — mənim; ölkə adından əvvəl gəlmir. — Uyğun: the. Səbəb: UK-dan əvvəl “the” gəlir. Qayda: I'm from the UK. — düzdür; I'm from my UK. — olmur. Nümunə: I'm from the UK.  
+
+## Kart 10 — Yeni söz
+
+**England** — İngiltərə
+
+Oxunuşu: inqlənd · IPA: /ˈɪŋɡlənd/
+
+Nümunə: **I'm from England.** — İngiltərədənəm.
+
+Qeyd: England-dən əvvəl “the” gəlmir.
+
+## Kart 11 — Seç: Seçim
+
+**Tapşırıq:** Hosteldə yeni tanış Londondandır. Sən soruşursan: “Where are you from?” O necə cavab verər?  
+**Seçimlər:** I'm from England. / I'm from the England. / I'm England. — **düzgün:** I'm from England.  
+**İpucu:** Hər variantı yavaş oxu: hansında bütün sözlər yerindədir?  
+**Düzgün olanda:** “I’m from England.” — from var, the yoxdur.  
+- *İzah (“I'm from the England.” seçiləndə):* England-dən əvvəl “the” gəlmir. — Uyğun: I'm from England. Səbəb: “the” yalnız bəzi ölkələrdən əvvəl gəlir. Qayda: I'm from England. — “the”siz; I'm from the UK. — “the” ilə. Nümunə: I'm from England.  
+- *İzah (“I'm England.” seçiləndə):* “from” çatmır. — Uyğun: I'm from England. Səbəb: Haradan olduğunu deyəndə “from” lazımdır. Qayda: I'm from England. — haradan; I'm fine. — hal. Nümunə: I'm from England.  
+
+**Təkrar (yeni vəziyyət):**
+
+**Tapşırıq:** Qatarda yeni tanış İstanbuldandır. Sən soruşursan: “What country are you from?” O necə cavab verər?  
+**Seçimlər:** I'm from the Turkey. / I from Turkey. / I'm from Turkey. — **düzgün:** I'm from Turkey.  
+**İpucu:** Hər variantı yavaş oxu: hansında bütün sözlər yerindədir?  
+**Düzgün olanda:** “I’m from Turkey.” — I’m və from yerindədir.  
+- *İzah (“I'm from the Turkey.” seçiləndə):* Turkey-dən əvvəl “the” gəlmir. — Uyğun: I'm from Turkey. Səbəb: “the” yalnız bəzi ölkələrdən əvvəl gəlir. Qayda: I'm from Turkey. — “the”siz; I'm from the UK. — “the” ilə. Nümunə: I'm from Turkey.  
+- *İzah (“I from Turkey.” seçiləndə):* I-dan sonra am lazımdır. — Uyğun: I'm from Turkey. Səbəb: Azərbaycancada “-am” şəkilçidir, ingiliscə I-dan sonra ayrıca gəlir. Qayda: I'm from Turkey. — düzdür; I from Turkey. — olmur. Nümunə: I'm from Turkey.  
+
 ## Nəticə
 
-Dərs 2 · 2-ci hissə tamamlandı — Artıq qonşu ölkələrin ingiliscə adını tanıyır və hansı ölkədən olduğunu deyə bilirsən.
+Dərs 2 · 2-ci hissə tamamlandı — Artıq Rusiya və İranın adını hərf-hərf tutur, Böyük Britaniya və İngiltərənin ingiliscə adını tanıyır, hansı ölkədən olduğunu deyirsən.
 
-- Tanıma: Ölkə adlarını eşidib tanımaq
+- Tanıma: Ölkə adlarını və “the”-ni tanımaq
 - Yazı: Ölkənin ingiliscə adını yazmaq
 - Danışıq: Hansı ölkədən olduğunu demək
 
-Növbəti hissə — daha uzaq ölkələr: İngiltərə, ABŞ, Almaniya, Fransa.
+Növbəti hissə — ABŞ, Almaniya və Fransa.
 
 ## Lüğətim
 
 | Söz | Tərcümə | Nümunə |
 |---|---|---|
-| Russia | Rusiya | I'm from Russia. — Rusiyadanam. |
 | Iran | İran | I'm from Iran. — İrandanam. |
+| the UK | Böyük Britaniya | I'm from the UK. — Böyük Britaniyadanam. |
+| England | İngiltərə | I'm from England. — İngiltərədənəm. |

@@ -99,7 +99,7 @@ Qeyd: He's — he is-in qısası, “hiz” oxunur.
 
 ## Kart 8 — Səslə cavab: Səslə cavab
 
-**Tapşırıq:** Video zəngdə Dostun ekrandakı kişini soruşur. O kişi Gürcüstandandır. De: o, Gürcüstandandır.  
+**Tapşırıq:** Video zəngdə İlora ekrandakı kişini soruşur. O kişi Gürcüstandandır. De: o, Gürcüstandandır.  
 **Qəbul:** dəqiq: He's from Georgia. · öz məlumatı: /^he(?:'s|’s|\s+is)\s+from\s+georgia\s*[.!]?$/  
 **İpucu:** Kişi haqqında danışırsan; sonra ölkənin adı gəlir.  
 **Düzgün olanda:** Kişi haqqında haradan olduğunu dedin.  
@@ -109,7 +109,7 @@ Qeyd: He's — he is-in qısası, “hiz” oxunur.
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Qatarda dostun yanındakı yaşlı kişini soruşur. Kişi Rusiyadandır. De: o, Rusiyadandır.  
+**Tapşırıq:** Qatarda İlora yanındakı yaşlı kişini soruşur. Kişi Rusiyadandır. De: o, Rusiyadandır.  
 **Qəbul:** dəqiq: He's from Russia. · öz məlumatı: /^he(?:'s|’s|\s+is)\s+from\s+russia\s*[.!]?$/  
 **İpucu:** Yanındakı adam kişidir; sonra ölkənin adı gəlir.  
 **Düzgün olanda:** Kişi haqqında haradan olduğunu dedin.  
@@ -131,21 +131,17 @@ Qeyd: She's — she is-in qısası, “şiz” oxunur.
 
 ## Kart 10 — Müəllim izahı
 
-Gəl, She's from ifadəsinə yaxından baxaq.
+She's from ifadəsinə baxaq.
 
 **1 · Kim haqqında danışırsan?**
 - He's · kişi
 - She's · qadın
 
-**2 · Niyə qısa yazılır?**
-- She is → She's (düşən: i). I am → I’m kimi: danışıqda belə deyilir, mənası eynidir. Apostrof (’) düşən hərfin yeridir.
-
-**3 · Necə qurulur?**
+**2 · Necə qurulur?**
 - She's from + ölkə / şəhər
 - **She's from France.** — Fransadandır.
-- **He's from Baku.** — Bakıdandır.
 
-Diqqət et: Biz “Fransa-dan” deyirik, “-dan” sonda gəlir. İngiliscədə from ölkədən əvvəl gəlir: from France.
+Diqqət et: She’s = She is (I’m kimi qısa). Biz “-dan” sonda deyirik, from isə ölkədən əvvəl gəlir: from France.
 
 ## Kart 11 — Mesaj yaz (sözlərdən): Mesaj yaz
 
@@ -159,7 +155,7 @@ Diqqət et: Biz “Fransa-dan” deyirik, “-dan” sonda gəlir. İngiliscəd�
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Hostelin çatına yazırsan: otaq yoldaşın İrandandır. Sözlərdən cümlə qur.  
+**Tapşırıq:** Hostelin çatına yazırsan: yeni otaq yoldaşın İrandan olan bir oğlandır. Sözlərdən cümlə qur.  
 **Sözlər:** from · He's · She's · Iran · at · Turkish · .  
 **Qəbul:** dəqiq: He's from Iran. · öz məlumatı: /^he(?:'s|’s|\s+is)\s+from\s+iran\s*[.!]?$/  
 **İpucu:** Kişi haqqında yazırsan; “-dandır” hissəsi ayrıca sözdür.  
@@ -178,7 +174,7 @@ Diqqət et: Biz “Fransa-dan” deyirik, “-dan” sonda gəlir. İngiliscəd�
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Hostelin mətbəxində qız İngiltərədən olan tanışı təqdim edir. Qız nə deyir?  
+**Tapşırıq:** Hostelin mətbəxində qız İngiltərədən olan oğlan tanışını təqdim edir. Qız nə deyir?  
 **Seçimlər:** He from England. / She's from England. / He's from England. — **düzgün:** He's from England.  
 **İpucu:** Kim haqqında danışırsan və “-dandır” hissəsi harada?  
 **Düzgün olanda:** Kişi haqqında — He’s from England.  

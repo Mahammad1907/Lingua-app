@@ -71,6 +71,7 @@ Nümunə: **Is that right? — Yes, that's right.** — Düzdür? — Bəli, dü
 **Qəbul:** məna: confirmYes — nümunə: Yes, that's right.  
 **İpucu:** Nömrə düzdür — onun sualına razılıqla cavab ver.  
 **Düzgün olanda:** Nömrənin düz olduğunu təsdiqlədin.  
+- *İzah (başqa səhvdə):* Tam cavab ver: Yes, that's right. — Uyğun: Yes, that's right. Səbəb: Təkcə “yes” azdır. Nömrənin düz olduğunu tam ifadə ilə təsdiqlə. Qayda: Is that right? — Yes, that's right. Nümunə: Yes, that's right.  
 - *İzah (başqa səhvdə):* Yes, that's right. — Uyğun: Yes, that's right. Səbəb: Nömrə düzdür, ona görə razılıq bildirirsən. Qayda: Is that right? — Yes, that's right. Nümunə: Oh five five… Is that right? — Yes, that's right.  
 
 **Təkrar (yeni vəziyyət):**
@@ -80,6 +81,7 @@ Nümunə: **Is that right? — Yes, that's right.** — Düzdür? — Bəli, dü
 **Qəbul:** məna: confirmYes — nümunə: Yes, that's right.  
 **İpucu:** Nömrə düzdür — onun sualına razılıqla cavab ver.  
 **Düzgün olanda:** Nömrənin düz olduğunu təsdiqlədin.  
+- *İzah (başqa səhvdə):* Tam cavab ver: Yes, that's right. — Uyğun: Yes, that's right. Səbəb: Təkcə “yes” azdır. Nömrənin düz olduğunu tam ifadə ilə təsdiqlə. Qayda: Is that right? — Yes, that's right. Nümunə: Yes, that's right.  
 - *İzah (başqa səhvdə):* Yes, that's right. — Uyğun: Yes, that's right. Səbəb: Nömrə düzdür, ona görə razılıq bildirirsən. Qayda: Is that right? — Yes, that's right. Nümunə: Yes, that's right.  
 
 ## Kart 7 — Səslə cavab: Nömrəni yoxla
@@ -122,7 +124,7 @@ Nümunə: **Is that right? — Yes, that's right.** — Düzdür? — Bəli, dü
 
 ## Kart 9 — Sözü tamamla: Söhbəti tamamla
 
-**Tapşırıq:** Kursda nömrə mübadiləsi. Söhbətdə bir söz əskikdir. Düzgün sözü seç.  
+**Tapşırıq:** Kursda nömrə mübadiləsi. Əskik sözü seç.  
 **Cümlə:** Yes, that's ___ .  
 **Seçimlər:** right / fine / name — **düzgün:** right  
 **İpucu:** Oğlan “Is that right?” soruşdu — qız nömrənin düz olduğunu deyir.  
@@ -132,7 +134,7 @@ Nümunə: **Is that right? — Yes, that's right.** — Düzdür? — Bəli, dü
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Ofisdə nömrə mübadiləsi. Söhbətdə bir söz əskikdir. Düzgün sözü seç.  
+**Tapşırıq:** Ofisdə nömrə mübadiləsi. Əskik sözü seç.  
 **Cümlə:** Sorry? More ___ , please.  
 **Seçimlər:** slowly / again / right — **düzgün:** slowly  
 **İpucu:** Nömrə çox sürətli deyildi — nə xahiş edirsən?  

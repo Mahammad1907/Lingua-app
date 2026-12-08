@@ -66,7 +66,7 @@ Qeyd: Təşəkkürə cavabdır.
 
 ## Kart 6 — Səslə cavab: Təşəkkürə cavab ver
 
-**Tapşırıq:** Dostuna kömək etdin. O deyir: “Thank you!” Cavab ver.  
+**Tapşırıq:** Lamirə kömək etdin. O deyir: “Thank you!” Cavab ver.  
 **Səs:** Thank you!  
 **Qəbul:** məna: welcome — nümunə: You're welcome.  
 **Nümunə göstərilir:** You're welcome.  
@@ -77,7 +77,7 @@ Qeyd: Təşəkkürə cavabdır.
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Dostuna su verdin. O deyir: “Thanks!” Cavab ver.  
+**Tapşırıq:** Lamirə su verdin. O deyir: “Thanks!” Cavab ver.  
 **Səs:** Thanks!  
 **Qəbul:** məna: welcome — nümunə: You're welcome.  
 **Nümunə göstərilir:** You're welcome.  
@@ -201,7 +201,7 @@ Diqqət et: please təşəkkürə cavab deyil. Təşəkkürə You're welcome. de
 
 ## Kart 14 — Səslə cavab: Nümunəsiz təşəkkür et
 
-**Tapşırıq:** Dostun sənə çətir verir. Təşəkkür et.  
+**Tapşırıq:** Lamir sənə çətir verir. Təşəkkür et.  
 **Qəbul:** məna: thanks — nümunə: Thank you! / Thanks!  
 **İpucu:** Sənə kömək edəndə nə deyirsən?  
 **Düzgün olanda:** Təşəkkürü özün dedin.  
@@ -209,7 +209,7 @@ Diqqət et: please təşəkkürə cavab deyil. Təşəkkürə You're welcome. de
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Dostun sənə qapını açır. Təşəkkür et.  
+**Tapşırıq:** Lamir sənə qapını açır. Təşəkkür et.  
 **Qəbul:** məna: thanks — nümunə: Thank you! / Thanks!  
 **İpucu:** Sənə kömək edəndə nə deyirsən?  
 **Düzgün olanda:** Təşəkkürü özün dedin.  

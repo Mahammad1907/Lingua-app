@@ -4,7 +4,7 @@ Bölmə 4 · Ailə və insanlar. Bu sənəd `src/data/unit4/lesson7a.ts`-dən ya
 
 ## Giriş — Giriş
 
-Dostun ailə albomunun iş şəkillərini göstərir: xəstəxana, məktəb, ofis.
+Tessa ailə albomunun iş şəkillərini göstərir: xəstəxana, məktəb, ofis.
 
 - Peşə sözlərini tanıya bilirəm.
 - Ailə üzvünün peşəsini a ilə deyə bilirəm.
@@ -23,7 +23,7 @@ Qeyd: Vurğu birinci hecadadır: Ti-çır.
 
 ## Kart 3 — Seç: Dinlə və anla
 
-**Tapşırıq:** Dostun albomda məktəbdəki qadını göstərir. O nə deyir?  
+**Tapşırıq:** Tessa albomda məktəbdəki qadını göstərir. O nə deyir?  
 **Səs:** She's a teacher.  
 **Seçimlər:** O müəllimdir. / O türkdür. / O Bakıdandır. — **düzgün:** O müəllimdir.  
 **İpucu:** Cümlənin sonundakı sözə qulaq as.  
@@ -35,15 +35,15 @@ Qeyd: Vurğu birinci hecadadır: Ti-çır.
 
 **Tapşırıq:** Kafedə yeni tanış telefondakı şəkildəki kişini göstərir. O nə deyir?  
 **Səs:** He's a teacher.  
-**Seçimlər:** O gürcüdür. / O Gəncədəndir. / O müəllimdir. — **düzgün:** O müəllimdir.  
+**Seçimlər:** O gürcüdür. / O Londondandır. / O müəllimdir. — **düzgün:** O müəllimdir.  
 **İpucu:** Cümlənin sonundakı yeni sözə qulaq as.  
 **Düzgün olanda:** “a teacher” — müəllim; iş deyilir.  
-- *İzah (“O gürcüdür.” seçiləndə):* Səsdə millət yox, iş deyilir. — Uyğun: O müəllimdir. Səbəb: Səsdə “a teacher” var: bu, işdir, millət deyil. Qayda: He's a teacher. — iş; He's Georgian. — millət. Nümunə: He's from Ganja.  
-- *İzah (“O Gəncədəndir.” seçiləndə):* Səsdə “from” yoxdur. — Uyğun: O müəllimdir. Səbəb: Gəncədən olmaq “from” ilə deyilir; burada “a teacher” eşidilir. Qayda: He's a teacher. — iş; He's from Ganja. — haradan. Nümunə: He's Georgian.  
+- *İzah (“O gürcüdür.” seçiləndə):* Səsdə millət yox, iş deyilir. — Uyğun: O müəllimdir. Səbəb: Səsdə “a teacher” var: bu, işdir, millət deyil. Qayda: He's a teacher. — iş; He's Georgian. — millət. Nümunə: He's from London.  
+- *İzah (“O Londondandır.” seçiləndə):* Səsdə “from” yoxdur. — Uyğun: O müəllimdir. Səbəb: Londondan olmaq “from” ilə deyilir; burada “a teacher” eşidilir. Qayda: He's a teacher. — iş; He's from London. — haradan. Nümunə: He's Georgian.  
 
 ## Kart 4 — Dinlə və təkrarla: Dinlə və təkrarla
 
-**Tapşırıq:** Dostun albomda məktəbdəki qadını təqdim edir. Dinlə, sonra eyni cür de.  
+**Tapşırıq:** Tessa albomda məktəbdəki qadını təqdim edir. Dinlə, sonra eyni cür de.  
 **Səs:** She's a teacher.  
 **Qəbul:** dəqiq: She's a teacher. / She is a teacher.  
 **İpucu:** Əvvəl yavaş dinlə, sonra a-nı teacher ilə birlikdə de.  
@@ -73,8 +73,8 @@ Qeyd: Vurğu birinci hecadadır: STU-dənt.
 
 ## Kart 6 — Kim nə dedi?: Kim nə dedi?
 
-**Tapşırıq:** Dostun albomdakı şəkillərin altına yazılar qoyub. Hər cümləyə mənasını qoş.  
-**Cütlər:** She's a teacher. — O müəllimdir.; He's a student. — O tələbədir.; He's from Baku. — O Bakıdandır. · artıq: O Gəncədəndir.  
+**Tapşırıq:** Tessa albomdakı şəkillərin altına yazılar qoyub. Hər cümləyə mənasını qoş.  
+**Cütlər:** She's a teacher. — O müəllimdir.; He's a student. — O tələbədir.; He's from Baku. — O Bakıdandır. · artıq: O Londondandır.  
 **Düzgün olanda:** Hər cümlənin mənasını tapdın.  
 - *İzah (başqa səhvdə):* Bir cümlənin mənası yerində deyil. — Uyğun: She's a teacher. — O müəllimdir.; He's a student. — O tələbədir.; He's from Baku. — O Bakıdandır. Səbəb: a teacher və a student işdir, from olan cümlə yerdir. Qayda: He's a student. — iş; He's from Baku. — haradan. Nümunə: She's a teacher.  
 
@@ -121,7 +121,7 @@ Diqqət et: “He's doctor.” olmur: a atılmır.
 **İpucu:** Kişidən danış, peşəni bu dərsin söz kartındakı kimi qur.  
 **Düzgün olanda:** Peşə sözündən əvvəl a gəlir: a doctor.  
 - *İzah (başqa səhvdə):* Peşə sözündən əvvəl a və ya an lazımdır. — Uyğun: He's a doctor. Səbəb: Biz “həkimdir” deyirik, ingiliscə peşə sözündən əvvəl a və ya an gəlir. Qayda: He's a doctor. — düzdür; He's doctor. — olmur. Nümunə: She's a teacher.  
-- *İzah (başqa səhvdə):* Oğlan haqqında “he” deyilir. — Uyğun: He's a doctor. Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə oğlan üçün “he” gəlir. Qayda: He's a doctor. — oğlan; She's a doctor. — qız. Nümunə: She's a teacher.  
+- *İzah (başqa səhvdə):* Kişi haqqında “he” deyilir. — Uyğun: He's a doctor. Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə kişi və oğlan üçün “he” gəlir. Qayda: He's a doctor. — kişi; She's a doctor. — qadın. Nümunə: She's a teacher.  
 - *İzah (başqa səhvdə):* Sıra: He's a doctor. — Uyğun: He's a doctor. Səbəb: Əvvəl He's, sonra a, sonra peşə. Qayda: He's a doctor. — kişi; She's a doctor. — qadın. Nümunə: She's a teacher.  
 
 **Təkrar (yeni vəziyyət):**
@@ -132,7 +132,7 @@ Diqqət et: “He's doctor.” olmur: a atılmır.
 **İpucu:** Qadından danış, peşəni bu dərsin söz kartındakı kimi qur.  
 **Düzgün olanda:** Peşə sözündən əvvəl a gəlir: a teacher.  
 - *İzah (başqa səhvdə):* Peşə sözündən əvvəl a və ya an lazımdır. — Uyğun: She's a teacher. Səbəb: Biz “həkimdir” deyirik, ingiliscə peşə sözündən əvvəl a və ya an gəlir. Qayda: She's a teacher. — düzdür; She's teacher. — olmur. Nümunə: He's a doctor.  
-- *İzah (başqa səhvdə):* Qız haqqında “she” deyilir. — Uyğun: She's a teacher. Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə qız üçün “she” gəlir. Qayda: She's a teacher. — qız; He's a teacher. — oğlan. Nümunə: He's a doctor.  
+- *İzah (başqa səhvdə):* Qadın haqqında “she” deyilir. — Uyğun: She's a teacher. Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə qadın və qız üçün “she” gəlir. Qayda: She's a teacher. — qadın; He's a teacher. — kişi. Nümunə: He's a doctor.  
 - *İzah (başqa səhvdə):* Sıra: She's a teacher. — Uyğun: She's a teacher. Səbəb: Əvvəl She's, sonra a, sonra peşə. Qayda: She's a teacher. — qadın; He's a teacher. — kişi. Nümunə: He's a doctor.  
 
 ## Nəticə

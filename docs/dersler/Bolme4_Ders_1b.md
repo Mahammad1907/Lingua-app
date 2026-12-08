@@ -4,7 +4,7 @@ Bölmə 4 · Ailə və insanlar. Bu sənəd `src/data/unit4/lesson1b.ts`-dən ya
 
 ## Giriş — Giriş
 
-Dostun ailə albomunu göstərir. Tanımadığın adamın kim olduğunu soruşursan, sonra qonağı qarşılayırsan.
+Tessa ailə albomunu göstərir. Tanımadığın adamın kim olduğunu soruşursan, sonra qonağı qarşılayırsan.
 
 - Şəkildəki adamın kim olduğunu soruşa bilirəm.
 - Kim olduğunu soruşana cavab verə bilirəm.
@@ -24,7 +24,7 @@ Qeyd: Who’s = Who is: who — kim, ’s — “-dır”, this — bu.
 
 ## Kart 3 — Səslə cavab: Səslə soruş
 
-**Tapşırıq:** Dostunun ailə albomunda tanımadığın bir adam var. Dostundan kim olduğunu soruş.  
+**Tapşırıq:** Tessanın ailə albomunda tanımadığın bir adam var. Tessadan kim olduğunu soruş.  
 **Qəbul:** dəqiq: Who's this? · öz məlumatı: /^who(?:'s|\s+is)\s+this\s*\??$/  
 **İpucu:** Albomdakı adamı göstərib soruş — sual sözü cümlənin əvvəlində gəlir.  
 **Düzgün olanda:** Kim olduğunu soruşdun: Who’s this?  
@@ -34,7 +34,7 @@ Qeyd: Who’s = Who is: who — kim, ’s — “-dır”, this — bu.
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Video zəngdə dostun qrup şəkli göstərir. Şəkildəki qadını tanımırsan. Kim olduğunu soruş.  
+**Tapşırıq:** Video zəngdə Tessa qrup şəkli göstərir. Şəkildəki qadını tanımırsan. Kim olduğunu soruş.  
 **Qəbul:** dəqiq: Who's this? · öz məlumatı: /^who(?:'s|\s+is)\s+this\s*\??$/  
 **İpucu:** Şəkildəki qadını göstərib soruş — sual sözü cümlənin əvvəlində gəlir.  
 **Düzgün olanda:** Kim olduğunu soruşdun: Who’s this?  
@@ -44,7 +44,7 @@ Qeyd: Who’s = Who is: who — kim, ’s — “-dır”, this — bu.
 
 ## Kart 4 — Cavab cütü: Cavab cütü
 
-**Tapşırıq:** Dostunun qapısında hamı bir-birini tanıyır. Cümləyə toxun, sonra ona uyğun cavabı seç.  
+**Tapşırıq:** Tessanın qapısında hamı bir-birini tanıyır. Cümləyə toxun, sonra ona uyğun cavabı seç.  
 **Cütlər:** Who's this? — This is my friend.; What's your name? — I'm Tom.; Nice to meet you. — You too. · artıq: Goodbye.  
 **İpucu:** Əvvəl kim, ad və tanışlıq sualını ayır.  
 **Düzgün olanda:** Hər cümləyə uyğun cavabı tapdın.  
@@ -70,7 +70,7 @@ Qeyd: Qonağı qarşılayanda deyilir.
 
 ## Kart 6 — Seç: Dinlə və anla
 
-**Tapşırıq:** Dostunun evinə ilk dəfə gəlirsən. O, qapını açır. O nə deyir?  
+**Tapşırıq:** Tessanın evinə ilk dəfə gəlirsən. O, qapını açır. O nə deyir?  
 **Səs:** Hello! Welcome!  
 **Seçimlər:** Səni qarşılayır. / Sənə təşəkkür edir. / Səninlə sağollaşır. — **düzgün:** Səni qarşılayır.  
 **İpucu:** Salamdan sonrakı sözə qulaq as.  
@@ -90,31 +90,31 @@ Qeyd: Qonağı qarşılayanda deyilir.
 
 ## Kart 7 — Dialoqu tamamla: Dialoqu tamamla
 
-**Tapşırıq:** Dostun çatda şəkildəki adamı soruşur. O, dostundur, adı: Kənan. Onu təqdim et.  
-**Yazışma (Dostun):** “Who's this?”  
-**Qəbul:** məna:  — nümunə: This is Kənan. / This is my friend. · öz məlumatı: /^(?:this\s+is\s+(?:my\s+friend(?:\s+(?!(?:friend|my|me|are|is|am|he|she|i)\b)(?!.*\bfriend\b)\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2})?|(?!(?:friend|my|me|are|is|am|he|she|i)\b)(?!.*\bfriend\b)\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2})|(?:he|she)(?:'s|\s+is)\s+my\s+friend)\s*[.!]?$/  
-**İpucu:** Cavab bu dərsin ilk söz kartındakı kimi başlayır.  
+**Tapşırıq:** Tessa çatda şəkildəki adamı soruşur. O, dostundur, adı: Lamir. Onu təqdim et.  
+**Yazışma (Tessa):** “Who's this?”  
+**Qəbul:** məna:  — nümunə: This is Lamir. / This is my friend. · öz məlumatı: /^(?:this\s+is\s+(?:my\s+friend(?:\s+(?!(?:friend|my|me|are|is|am|he|she|i)\b)(?!.*\bfriend\b)\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2})?|(?!(?:friend|my|me|are|is|am|he|she|i)\b)(?!.*\bfriend\b)\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2})|(?:he|she)(?:'s|\s+is)\s+my\s+friend)\s*[.!]?$/  
+**İpucu:** Cavab 1-ci hissənin ilk söz kartındakı kimi başlayır.  
 **Düzgün olanda:** Kim olduğunu dedin: This is + ad.  
-- *İzah (başqa səhvdə):* This ilə are olmur: is gəlir. — Uyğun: This is Kənan. Səbəb: Azərbaycancada “-dır” sonda gəlir; ingiliscə o, This-dən sonra ayrıca gəlir: is. Qayda: This is Tom. — düzdür; This are Tom. — olmur. Nümunə: Who's this? — This is Kənan.  
-- *İzah (başqa səhvdə):* Ailə və dost sözündən əvvəl my lazımdır. — Uyğun: This is Kənan. Səbəb: Azərbaycancada “dostum” bir sözdür; ingiliscə “mənim” ayrıca gəlir: my friend. Qayda: This is my friend. — düzdür; This is friend my. — olmur. Nümunə: Who's this? — This is Kənan.  
-- *İzah (başqa səhvdə):* Başqasını təqdim edəndə This is deyilir. — Uyğun: This is Kənan. Səbəb: I’m özünü təqdim edir; başqasını This is ilə təqdim edirsən. Qayda: I'm Tom. — özüm; This is Tom. — başqası. Nümunə: Who's this? — This is Kənan.  
-- *İzah (başqa səhvdə):* This is + ad. — Uyğun: This is Kənan. Səbəb: Başqasını təqdim edəndə This is, sonra ad və ya my friend deyirsən. Qayda: This is Kənan. — ad; This is my friend. — dost. Nümunə: Who's this? — This is Kənan.  
+- *İzah (başqa səhvdə):* This ilə are olmur: is gəlir. — Uyğun: This is Lamir. Səbəb: Azərbaycancada “-dır” sonda gəlir; ingiliscə o, This-dən sonra ayrıca gəlir: is. Qayda: This is Tom. — düzdür; This are Tom. — olmur. Nümunə: Who's this? — This is Lamir.  
+- *İzah (başqa səhvdə):* Ailə və dost sözündən əvvəl my lazımdır. — Uyğun: This is Lamir. Səbəb: Azərbaycancada “dostum” bir sözdür; ingiliscə “mənim” ayrıca gəlir: my friend. Qayda: This is my friend. — düzdür; This is friend my. — olmur. Nümunə: Who's this? — This is Lamir.  
+- *İzah (başqa səhvdə):* Başqasını təqdim edəndə This is deyilir. — Uyğun: This is Lamir. Səbəb: I’m özünü təqdim edir; başqasını This is ilə təqdim edirsən. Qayda: I'm Tom. — özüm; This is Tom. — başqası. Nümunə: Who's this? — This is Lamir.  
+- *İzah (başqa səhvdə):* This is + ad. — Uyğun: This is Lamir. Səbəb: Başqasını təqdim edəndə This is, sonra ad və ya my friend deyirsən. Qayda: This is Lamir. — ad; This is my friend. — dost. Nümunə: Who's this? — This is Lamir.  
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** İş yoldaşı çatda şəkildəki adamı soruşur. O, dostundur, adı: Leyla. Onu təqdim et.  
+**Tapşırıq:** İş yoldaşı çatda şəkildəki adamı soruşur. O, dostundur, adı: İlora. Onu təqdim et.  
 **Yazışma (İş yoldaşı):** “Who's this?”  
-**Qəbul:** məna:  — nümunə: This is Leyla. / This is my friend. · öz məlumatı: /^(?:this\s+is\s+(?:my\s+friend(?:\s+(?!(?:friend|my|me|are|is|am|he|she|i)\b)(?!.*\bfriend\b)\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2})?|(?!(?:friend|my|me|are|is|am|he|she|i)\b)(?!.*\bfriend\b)\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2})|(?:he|she)(?:'s|\s+is)\s+my\s+friend)\s*[.!]?$/  
-**İpucu:** Yeni yoldaşa da dostunu bu dərsin ilk söz kartındakı kimi göstər.  
+**Qəbul:** məna:  — nümunə: This is Ilora. / This is my friend. · öz məlumatı: /^(?:this\s+is\s+(?:my\s+friend(?:\s+(?!(?:friend|my|me|are|is|am|he|she|i)\b)(?!.*\bfriend\b)\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2})?|(?!(?:friend|my|me|are|is|am|he|she|i)\b)(?!.*\bfriend\b)\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2})|(?:he|she)(?:'s|\s+is)\s+my\s+friend)\s*[.!]?$/  
+**İpucu:** Yeni yoldaşa da dostunu 1-ci hissənin ilk söz kartındakı kimi göstər.  
 **Düzgün olanda:** Kim olduğunu dedin: This is + ad.  
-- *İzah (başqa səhvdə):* This ilə are olmur: is gəlir. — Uyğun: This is Leyla. Səbəb: Azərbaycancada “-dır” sonda gəlir; ingiliscə o, This-dən sonra ayrıca gəlir: is. Qayda: This is Tom. — düzdür; This are Tom. — olmur. Nümunə: Who's this? — This is Leyla.  
-- *İzah (başqa səhvdə):* Ailə və dost sözündən əvvəl my lazımdır. — Uyğun: This is Leyla. Səbəb: Azərbaycancada “dostum” bir sözdür; ingiliscə “mənim” ayrıca gəlir: my friend. Qayda: This is my friend. — düzdür; This is friend my. — olmur. Nümunə: Who's this? — This is Leyla.  
-- *İzah (başqa səhvdə):* Başqasını təqdim edəndə This is deyilir. — Uyğun: This is Leyla. Səbəb: I’m özünü təqdim edir; başqasını This is ilə təqdim edirsən. Qayda: I'm Tom. — özüm; This is Tom. — başqası. Nümunə: Who's this? — This is Leyla.  
-- *İzah (başqa səhvdə):* This is + ad. — Uyğun: This is Leyla. Səbəb: Başqasını təqdim edəndə This is, sonra ad və ya my friend deyirsən. Qayda: This is Leyla. — ad; This is my friend. — dost. Nümunə: Who's this? — This is Leyla.  
+- *İzah (başqa səhvdə):* This ilə are olmur: is gəlir. — Uyğun: This is Ilora. Səbəb: Azərbaycancada “-dır” sonda gəlir; ingiliscə o, This-dən sonra ayrıca gəlir: is. Qayda: This is Tom. — düzdür; This are Tom. — olmur. Nümunə: Who's this? — This is Ilora.  
+- *İzah (başqa səhvdə):* Ailə və dost sözündən əvvəl my lazımdır. — Uyğun: This is Ilora. Səbəb: Azərbaycancada “dostum” bir sözdür; ingiliscə “mənim” ayrıca gəlir: my friend. Qayda: This is my friend. — düzdür; This is friend my. — olmur. Nümunə: Who's this? — This is Ilora.  
+- *İzah (başqa səhvdə):* Başqasını təqdim edəndə This is deyilir. — Uyğun: This is Ilora. Səbəb: I’m özünü təqdim edir; başqasını This is ilə təqdim edirsən. Qayda: I'm Tom. — özüm; This is Tom. — başqası. Nümunə: Who's this? — This is Ilora.  
+- *İzah (başqa səhvdə):* This is + ad. — Uyğun: This is Ilora. Səbəb: Başqasını təqdim edəndə This is, sonra ad və ya my friend deyirsən. Qayda: This is Ilora. — ad; This is my friend. — dost. Nümunə: Who's this? — This is Ilora.  
 
 ## Kart 8 — Səslə cavab: Səslə cavab
 
-**Tapşırıq:** Dostun ilk dəfə sənin evinə gəlir. Qapını açırsan. Onu qarşıla.  
+**Tapşırıq:** Tessa ilk dəfə sənin evinə gəlir. Qapını açırsan. Onu qarşıla.  
 **Qəbul:** dəqiq: Hello! Welcome! · öz məlumatı: /^(?:(?:hello|hi)[,!.\s]+)?welcome\s*[.!]?$/  
 **İpucu:** Qonaq gələndə deyilən yeni sözü xatırla.  
 **Düzgün olanda:** Qonağı qarşıladın: Welcome!  
@@ -134,7 +134,7 @@ Qeyd: Qonağı qarşılayanda deyilir.
 
 ## Kart 9 — Söhbəti sırala: Söhbəti sırala
 
-**Tapşırıq:** Qızın qapısı. Oğlan dostu ilə gəlir. Balonlara toxun, söhbəti sıraya düz.  
+**Tapşırıq:** İloranın qapısı. Lamir dostu ilə gəlir. Balonlara toxun, söhbəti sıraya düz.  
 **Düzgün sıra:** 1. Hello! Welcome! → 2. Thank you! This is my friend. → 3. Hi! What's your name? → 4. I'm Tom. Nice to meet you!  
 **İpucu:** Əvvəl qapıda salamlaşırlar; ad sualından sonra cavab gəlir.  
 **Düzgün olanda:** Qarşılama, təqdim, ad sualı və cavab düz sıradadır.  
@@ -142,7 +142,7 @@ Qeyd: Qonağı qarşılayanda deyilir.
 
 **Təkrar (yeni vəziyyət):**
 
-**Tapşırıq:** Ofisin girişi. Qız dostu ilə gəlir. Balonlara toxun, söhbəti sıraya düz.  
+**Tapşırıq:** Ofisin girişi. İlora dostu ilə gəlir. Balonlara toxun, söhbəti sıraya düz.  
 **Düzgün sıra:** 1. Hi! Welcome! → 2. Thanks! This is my friend. → 3. Hello! What's your name? → 4. I'm Anna. Nice to meet you!  
 **İpucu:** Əvvəl qapıda salamlaşırlar; ad sualından sonra cavab gəlir.  
 **Düzgün olanda:** Qarşılama, təqdim, ad sualı və cavab düz sıradadır.  

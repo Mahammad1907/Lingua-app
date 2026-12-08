@@ -8,6 +8,7 @@ Writes <work dir>/ep3/hisse-03.mp3 and hisse-03.json; copy them to audio/serial/
 import os,sys
 os.chdir(sys.argv[1]); ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import json,subprocess,hashlib,numpy as np,wave
+sys.path.insert(0,os.path.join(ROOT,'scripts')); from serial_mix import finish,loop,env_from  # shared mix: ducking, levels, balance check
 from numpy.fft import rfft,irfft,rfftfreq
 SR=24000; D='ep3'; X='sfx/src/'; E=ROOT+'/audio/emotions/'
 rng=np.random.default_rng(7)
@@ -81,13 +82,14 @@ def crowd(d):   # people murmuring and laughing behind; words are filtered out (
     return db(fade(band(x,120,1100),1.2,2.5),-34)
 chalk=lambda d: pk(fade(load(X+'Chalkboard-writing.ogg',1.5,d),.08,.3),-21)
 # ---- timeline ----
-voice=np.zeros(int(150*SR)); t=2.0; marks={}
+voice=np.zeros(int(150*SR)); speech=np.zeros(len(voice)); t=2.0; marks={}
 EV=[]  # timeline for the player (subtitles, sound notes): audio/serial/hisse-03.json
 def put(x,at=None,gain=1.0,ev=None):
-    global voice
+    global voice,speech
     at=t if at is None else at; o=int(at*SR)
-    if o+len(x)>len(voice): voice=np.concatenate([voice,np.zeros(o+len(x)-len(voice)+SR)])
-    voice[o:o+len(x)]+=x*gain
+    if o+len(x)>len(voice): voice=np.concatenate([voice,np.zeros(o+len(x)-len(voice)+SR)]); speech=np.pad(speech,(0,len(voice)-len(speech)))
+    if ev and ev.get('type') in ('line','emotion'): speech[o:o+len(x)]+=x*gain   # speech: lines and emotions
+    else: voice[o:o+len(x)]+=x*gain                                              # everything else: sound effects
     if ev: EV.append(dict(ev,start=round(at,2),end=round(at+len(x)/SR,2)))
 def say(x,gap=0.35,ev=None):
     global t; put(x,ev=ev); t+=len(x)/SR+gap
@@ -123,9 +125,8 @@ L('S',"I'm from France.",'Mən Fransadanam.',gap=0.35)
 L('S',"She's from Turkey. She's Turkish.",'O, Türkiyədəndir. Türkdür.',gap=0.3)
 L('S','And you? Where are you from?','Bəs siz? Siz haradansınız?',gap=0.3)
 L('M',"I'm from Baku.",'Mən Bakıdanam.',gap=0.3)
-L('G',"I'm from Ganja, but I live in Baku.",'Mən Gəncədənəm, amma Bakıda yaşayıram.',0.95,0.3,1.15)
-L('S','Ganja?','Gəncə?',0.95,0.25)
-say(emo('girl','chuckle',-25,0.8),0.05,ev=emote('G','İlora gülür')); L('G','Yes! Ganja!','Hə! Gəncə!',gap=0.8)
+L('G','Me too!','Mən də!',gap=0.35)
+put(cup(),t-0.1,0.8); L('S','Hello, Baku!','Salam, Bakı!',1.0,0.8)
 # 3. Rain weakens, they pay and leave
 marks['rain_down']=t
 put(steps(4,0.3)); put(wheels(1.4),t+0.3); wait(0.9)
@@ -145,18 +146,16 @@ L('G','Hello, France! Hello, Turkey!','Salam, Fransa! Salam, Türkiyə!',0.95,0.
 wait(max(0,len(ch)/SR-2.6))
 L('M',"Sorry? I don't understand.",'Bağışla? Başa düşmürəm.',gap=0.2)
 say(emo('girl','laugh',-25),2.5,ev=emote('G','İlora gülür'))
-n=int(t*SR); voice=voice[:n]
-# beds: heavy rain that weakens after the tourists, clock, the tourists' murmur
-rain=load(X+'Rain_against_the_window.ogg',5); rain=np.tile(rain,n//len(rain)+1)[:n]; rain=db(band(rain,80,9000),-33)
-clock=load(X+'Clock_(tic_tac).ogg'); clock=np.tile(clock,n//len(clock)+1)[:n]; clock=db(band(clock,1500,10000),-54)
-g=np.ones(n); o=int(marks['rain_down']*SR); m=int(6*SR); g[o:o+m]=np.linspace(1,.35,m)[:len(g[o:o+m])]; g[o+m:]=.35
-for k in ('door1','door2'):
-    o=int(marks[k]*SR); m=int(2.2*SR); g[o:o+m]+=1.2*np.sin(np.linspace(0,np.pi,m))[:len(g[o:o+m])]
-a=int(marks['crowd_in']*SR); b=int(marks['crowd_out']*SR); cr=np.zeros(n); cr[a:b]=crowd((b-a)/SR)
-fi=np.minimum(1,np.arange(n)/(2*SR)); fo=np.minimum(1,(n-np.arange(n))/(4.0*SR))
-mix=voice+(rain*g+clock+cr)*fi*fo
-mix=mix/np.abs(mix).max()*0.89
-with wave.open(f'{D}/mix.wav','wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype(np.int16).tobytes())
-subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'{D}/mix.wav','-af','loudnorm=I=-16:TP=-1.5','-ar','44100','-ac','1','-c:a','libmp3lame','-b:a','64k',f'{D}/hisse-03.mp3'],check=True)
-print('dur',round(t,1))
-json.dump({'duration':round(t,2),'scene':'Bir neçə gün sonra. Güclü yağış. Kafedə yeganə müştəri İloradır.','events':sorted(EV,key=lambda e:e['start'])},open(f'{D}/hisse-03.json','w'),ensure_ascii=False,indent=1)
+def swell(n,at,dur=2.4,amt=1.0):
+    x=np.zeros(n); o=int(at*SR); m=int(dur*SR); seg=amt*np.sin(np.linspace(0,np.pi,m)); x[o:o+m]+=seg[:len(x[o:o+m])]; return x
+n=int(t*SR)
+# beds (episode 3, daytime): a downpour (another recording) that weakens after the tourists; the street when the door opens;
+# the tourists' murmur; the clock only before they come and after they leave
+rain=loop(db(band(load(X+'Rain_on_a_veranda_and_t.ogg'),80,10000),-42),n)
+street=loop(db(band(load(X+'Sunday_in_the_city_street_noise1.ogg',90,40),60,6000),-44),n)
+clock=loop(db(band(load(X+'Clock_(tic_tac).ogg'),1500,10000),-58),n)
+gr=env_from(n,[(0,1),(marks['rain_down'],1),(marks['rain_down']+6,.35),(t+1,.35)])+swell(n,marks['door1'],2.4,0.8)+swell(n,marks['door2'],2.4,0.4)
+gs=swell(n,marks['door1'],2.6,1.0)+swell(n,marks['door2'],2.6,1.0)
+gc=env_from(n,[(0,1),(marks['door1'],1),(marks['door1']+1.5,0),(marks['crowd_out'],0),(marks['crowd_out']+2,1),(t+1,1)])
+a=int(marks['crowd_in']*SR); b=int(marks['crowd_out']*SR); cr=np.zeros(n); cr[a:b]=crowd((b-a)/SR)*10**(-5/20)
+finish(D,'hisse-03','Bir neçə gün sonra. Güclü yağış. Kafedə yeganə müştəri İloradır.',t,speech,voice,rain*gr+street*gs+clock*gc+cr,EV)
