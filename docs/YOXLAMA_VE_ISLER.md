@@ -15,7 +15,7 @@ Son yenilənmə: **8 dekabr 2026**.
 - [ ] **Bölmə 5 xəritədə açılır** (test girişi `[1, 2, 3, 4, 5]`): “Əşyalar və rənglər”, Dərs 1-in iki hissəsi. Səs faylı hələ yoxdur — ▶ telefonun öz səsi ilə oxuyur (gözlənilən).
 - [ ] **1a:** Tessa “What's this?” oyunu; “It's a pen.” kartı; vurğu **bag** (c05 variantlarında), **key** (c07 dialoqunda). Dialoqlu “Söhbəti tamamla”, şəkilli “Mesaj yaz” (Lamirin şəkli), “Cavab cütü” sığır?
 - [ ] **1b:** “It's an umbrella.” kartı, sonra **a / an izahı** (3 bölmə: a doctor / an engineer → a key / an umbrella → yazılışa aldanma) — izah ekranı sığır? Vurğu **cup** (c23 dialoqu), **book** (c24 sitat balonu). “Dinlə və yaz: umbrella”, “Söhbəti sırala”.
-- [ ] Danışıq: “It's a key.” / “What's this?” tanınır; “It's key.”, “It's an key.”, “What this?” qəbul olunmur.
+- [ ] Danışıq: “It's a phone.” / “It's my phone.” (c09), “It's a bag.” (1b sonu), “What's this?” / “What's that?” (1b əvvəli) tanınır; “It's phone.”, “It's an bag.”, “What this?” qəbul olunmur.
 
 ### 🆕 8 dekabr — yeni söz vurğusu
 - [ ] **Vurğu — indi Bölmə 5 Dərs 1-də yoxla** (bag, key, cup, book) — yeni söz bənövşəyi, lavanda fonlu, alt xəttli, yanında kiçik “YENİ”; toxunanda məna + səs pəncərəsi (“YENİ SÖZ”, “BU CÜMLƏDƏ”, “Lüğətimə əlavə olundu”); cavab “Köməklə” olmur; variantın içindəki yeni sözə toxunanda variant seçilmir; söz Lüğətim-də var; sonrakı ekranda söz adi (nöqtəli alt xətt). iPhone və Android-də “YENİ” nişanının yeri və alt xəttin rəngi (Android alt xətti mətnin rəngində çəkir).
