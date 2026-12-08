@@ -80,7 +80,7 @@ def gather():   # Bili quickly sweeps the money together
     sh=pk(fade(load(X+'Shaking_coins_in_palm.ogg',0.3,1.0),.01,.3),-28)
     x=np.pad(x,(0,max(0,len(sh)-len(x)))); x[:len(sh)]+=sh; return x
 pour=lambda: pk(fade(load(X+'Boiling_water_being_poured_into_a_mug_for_tea.ogg',2.6,3.0),.3,.6),-26)
-tools=lambda: pk(fade(load(X+'Tools_Ratchet.ogg',0.0,3.0),.05,.4),-21)
+tools=lambda: pk(fade(load(X+'Tools_Ratchet.ogg',0.0,3.0),.05,.4),-17)
 pencil=lambda d: pk(fade(load(X+'Pencil_scratchings.ogg',3.0,d),.1,.3),-30)
 
 # ---- timeline ----
@@ -135,11 +135,11 @@ put(drip(3,0.7),ev=sfx('drip','Kran damcılayır')); wait(1.8)
 E_line('B','boy','hmm','Hm?','Hm?',-23,0.3)
 put(drip(2,0.6)); wait(1.0)
 E_line('B','boy','oh','Oh!','Ah!',-22,0.4)
-put(steps(3,0.25)); wait(0.6); put(tools(),ev=sfx('tools','Lamir kranı düzəldir')); put(drip(2,0.9)*0.7,t); wait(3.1)
+put(steps(3,0.25)); wait(0.6); put(tools(),ev=sfx('tools','Lamir kranı düzəldir')); put(drip(2,0.9)*0.7,t); wait(3.6)
 L('M','Oh! Thank you, Lamir!','Ah! Sağ ol, Lamir!',gap=0.3); L('B','No problem!','Eybi yox!',gap=0.6)
 # 5. Phone number
 L('M',"Lamir, what's your phone number?",'Lamir, telefon nömrən neçədir?',gap=0.3)
-L('B',"It's oh five five, two eight one, four six, nine three.",'055 281 46 93.',1.55,0.35)
+L('B',"It's oh five five, two eight one, four six, nine three.",'055 281 46 93.',1.4,0.35)
 L('M','Sorry? More slowly, please.','Bağışla? Bir az yavaş, zəhmət olmasa.',gap=0.15)
 say(emo('girl','laugh',-27,1.1),0.1,ev=emote('G','İlora gülür'))
 L('B','Oh five five... two eight one... four six... nine three.','055… 281… 46… 93.',0.9,0.35)

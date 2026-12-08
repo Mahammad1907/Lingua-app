@@ -1,5 +1,5 @@
 {
- "duration": 110.86,
+ "duration": 113.07,
  "scene": "Ertəsi axşam. Yenə yağış. Bili kassada pulu sayır.",
  "events": [
   {
@@ -237,217 +237,217 @@
    "who": "M",
    "en": "Oh! Thank you, Lamir!",
    "az": "Ah! Sağ ol, Lamir!",
-   "start": 48.27,
-   "end": 49.91
+   "start": 48.77,
+   "end": 50.41
   },
   {
    "type": "line",
    "who": "B",
    "en": "No problem!",
    "az": "Eybi yox!",
-   "start": 50.21,
-   "end": 51.01
+   "start": 50.71,
+   "end": 51.51
   },
   {
    "type": "line",
    "who": "M",
    "en": "Lamir, what's your phone number?",
    "az": "Lamir, telefon nömrən neçədir?",
-   "start": 51.61,
-   "end": 52.73
+   "start": 52.11,
+   "end": 53.23
   },
   {
    "type": "line",
    "who": "B",
    "en": "It's oh five five, two eight one, four six, nine three.",
    "az": "055 281 46 93.",
-   "start": 53.03,
-   "end": 57.12
+   "start": 53.53,
+   "end": 59.33
   },
   {
    "type": "line",
    "who": "M",
    "en": "Sorry? More slowly, please.",
    "az": "Bağışla? Bir az yavaş, zəhmət olmasa.",
-   "start": 57.47,
-   "end": 59.82
+   "start": 59.68,
+   "end": 62.03
   },
   {
    "type": "emotion",
    "who": "G",
    "az": "İlora gülür",
-   "start": 59.97,
-   "end": 61.07
+   "start": 62.18,
+   "end": 63.28
   },
   {
    "type": "line",
    "who": "B",
    "en": "Oh five five... two eight one... four six... nine three.",
    "az": "055… 281… 46… 93.",
-   "start": 61.17,
-   "end": 66.85
+   "start": 63.38,
+   "end": 69.06
   },
   {
    "type": "sfx",
    "icon": "pencil",
    "az": "Bili nömrəni yazır",
-   "start": 67.0,
-   "end": 71.2
+   "start": 69.2,
+   "end": 73.41
   },
   {
    "type": "line",
    "who": "M",
    "en": "Oh five five, two eight one, four six, nine three. Is that right?",
    "az": "055 281 46 93. Düzdür?",
-   "start": 67.2,
-   "end": 74.14
+   "start": 69.41,
+   "end": 76.35
   },
   {
    "type": "line",
    "who": "B",
    "en": "Yes, that's right.",
    "az": "Bəli, düzdür.",
-   "start": 74.44,
-   "end": 75.8
+   "start": 76.65,
+   "end": 78.01
   },
   {
    "type": "sfx",
    "icon": "steps",
    "az": "Addımlar qapıya",
-   "start": 76.7,
-   "end": 78.7
+   "start": 78.91,
+   "end": 80.91
   },
   {
    "type": "line",
    "who": "B",
    "en": "Bye, Bili!",
    "az": "Sağ ol, Bili!",
-   "start": 78.3,
-   "end": 78.89
+   "start": 80.51,
+   "end": 81.1
   },
   {
    "type": "line",
    "who": "M",
    "en": "Bye, Lamir!",
    "az": "Sağ ol, Lamir!",
-   "start": 79.14,
-   "end": 80.0
+   "start": 81.35,
+   "end": 82.21
   },
   {
    "type": "line",
    "who": "G",
    "en": "Bili... are you OK?",
    "az": "Bili… sən yaxşısan?",
-   "start": 81.0,
-   "end": 82.67
+   "start": 83.21,
+   "end": 84.88
   },
   {
    "type": "line",
    "who": "M",
    "en": "I'm OK.",
    "az": "Yaxşıyam.",
-   "start": 83.97,
-   "end": 84.65
+   "start": 86.18,
+   "end": 86.86
   },
   {
    "type": "line",
    "who": "M",
    "en": "I'm fine, thanks.",
    "az": "Yaxşıyam, sağ ol.",
-   "start": 85.55,
-   "end": 86.54
+   "start": 87.76,
+   "end": 88.75
   },
   {
    "type": "line",
    "who": "G",
    "en": "OK. Bye, Bili!",
    "az": "Yaxşı. Sağ ol, Bili!",
-   "start": 87.44,
-   "end": 88.54
+   "start": 89.65,
+   "end": 90.75
   },
   {
    "type": "line",
    "who": "M",
    "en": "Bye, Ilora.",
    "az": "Sağ ol, İlora.",
-   "start": 88.94,
-   "end": 90.34
+   "start": 91.15,
+   "end": 92.55
   },
   {
    "type": "sfx",
    "icon": "door",
    "az": "Qapı bağlanır",
-   "start": 90.84,
-   "end": 93.04
+   "start": 93.05,
+   "end": 95.25
   },
   {
    "type": "emotion",
    "who": "M",
    "az": "Bili ah çəkir",
-   "start": 94.04,
-   "end": 94.6
+   "start": 96.25,
+   "end": 96.81
   },
   {
    "type": "sfx",
    "icon": "money",
    "az": "Pul sayılır",
-   "start": 95.4,
-   "end": 95.75
+   "start": 97.61,
+   "end": 97.96
   },
   {
    "type": "line",
    "who": "M",
    "en": "Ten...",
    "az": "On…",
-   "start": 95.72,
-   "end": 96.25
+   "start": 97.93,
+   "end": 98.46
   },
   {
    "type": "line",
    "who": "M",
    "en": "Twenty...",
    "az": "İyirmi…",
-   "start": 97.12,
-   "end": 97.66
+   "start": 99.33,
+   "end": 99.87
   },
   {
    "type": "line",
    "who": "M",
    "en": "Thirty...",
    "az": "Otuz…",
-   "start": 98.53,
-   "end": 99.04
+   "start": 100.74,
+   "end": 101.25
   },
   {
    "type": "line",
    "who": "M",
    "en": "Forty...",
    "az": "Qırx…",
-   "start": 99.91,
-   "end": 100.3
+   "start": 102.12,
+   "end": 102.51
   },
   {
    "type": "sfx",
    "icon": "money",
    "az": "Son əskinas",
-   "start": 100.85,
-   "end": 101.35
+   "start": 103.06,
+   "end": 103.56
   },
   {
    "type": "line",
    "who": "M",
    "en": "Fifty.",
    "az": "Əlli.",
-   "start": 101.45,
-   "end": 102.06
+   "start": 103.66,
+   "end": 104.27
   },
   {
    "type": "line",
    "who": "M",
    "en": "No.",
    "az": "Yox.",
-   "start": 105.26,
-   "end": 105.86
+   "start": 107.47,
+   "end": 108.07
   }
  ]
 }
