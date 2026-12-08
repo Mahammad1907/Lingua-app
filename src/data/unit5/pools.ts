@@ -9,9 +9,9 @@ export const unit5Pools: Record<string, TaskWithReview[]> = {
   // Dərs 1 — What's this? · It's a pen. · It's an umbrella. · bag · key · book · cup. Vəziyyətlər: mağaza vitrini; məktəb çantası; {B}-nin otağı.
   a1_en_b5_d1_2: [
     task('b5_d1_p1',
-      choiceTask('Cavabı seç', 'umbrella “a” səsi ilə başlayır: an umbrella.', 'Mağaza vitrinində çətir var. Dostun soruşur: “What\'s this?”\nNə cavab verirsən?', ["It's a umbrella.", "It's an umbrella.", "It's umbrella."], "It's an umbrella.",
+      choiceTask('Cavabı seç', 'umbrella “a” səsi ilə başlayır: an umbrella.', 'Mağaza vitrinində çətir var. Dostun səninlə ingiliscə məşq edir: “What\'s this?”\nNə cavab verirsən?', ["It's a umbrella.", "It's an umbrella.", "It's umbrella."], "It's an umbrella.",
         { "It's a umbrella.": 'umbrella “a” səsi ilə başlayır: an gəlir.', "It's umbrella.": 'Əşyadan əvvəl an lazımdır.' }, ex("It's an umbrella.", 'umbrella “a” səsi ilə başlayır, ona görə an gəlir.', "It's an umbrella. — düzdür; It's a umbrella. — olmur.", "What's this? — It's an umbrella."), { hint: 'Əşyanın adının ilk səsini de, sonra a və an-dan birini seç.' }),
-      choiceTask('Cavabı seç', 'cup k səsi ilə başlayır: a cup.', 'Mağaza vitrinində fincan var. Dostun soruşur: “What\'s this?”\nNə cavab verirsən?', ["It's an cup.", "It's cup.", "It's a cup."], "It's a cup.",
+      choiceTask('Cavabı seç', 'cup k səsi ilə başlayır: a cup.', 'Mağaza vitrinində fincan var. Dostun səninlə ingiliscə məşq edir: “What\'s this?”\nNə cavab verirsən?', ["It's an cup.", "It's cup.", "It's a cup."], "It's a cup.",
         { "It's an cup.": 'cup k səsi ilə başlayır: a gəlir.', "It's cup.": 'Əşyadan əvvəl a lazımdır.' }, ex("It's a cup.", 'cup k səsi ilə başlayır, ona görə a gəlir.', "It's a cup. — düzdür; It's an cup. — olmur.", "What's this? — It's a cup."), { hint: 'Əşyanın adının ilk səsini de, sonra a və an-dan birini seç.' })),
     task('b5_d1_p2',
       matchTask('Kim nə dedi?', 'Hər cümlədə başqa əşya və ya sual var.', [{ en: "It's a book.", az: 'Bu kitabdır.', from: 'G' }, { en: "It's a pen.", az: 'Bu qələmdir.', from: 'B' }, { en: "What's this?", az: 'Bu nədir?', from: 'F' }], ['Bu kimdir?'],

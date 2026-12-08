@@ -109,7 +109,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 3. Sənin qərarını gözləyənlər
 
-- [ ] **Bölmə 5 Dərs 1b-də 3 yeni vahid** (kart It's an umbrella. + vurğu book, cup). Xəritənin qaydası “hissədə 4–6”, amma xəritənin öz bölgüsü 1a-ya 4, 1b-yə 3 verir (cəmi 7). `check-unit5`-də istisna kimi yazıldı. Saxlayaq, yoxsa 1b-yə 1 söz əlavə edək (məs. phone-u vurğu kimi yox — bilinir; yeni söz lazımdır)?
+- [ ] **Bölmə 5 Dərs 1b-də 3 yeni vahid** (kart It's an umbrella. + vurğu book, cup). Xəritənin qaydası “hissədə 4–6”, amma xəritənin öz bölgüsü 1a-ya 4, 1b-yə 3 verir (cəmi 7). `check-unit5`-də istisna kimi yazıldı. Belə saxlayaq, yoxsa 1b-yə bir yeni söz də əlavə edək?
 - [ ] “Hərfi oxunuşuna qoş”: artıq variant (pe, xe, ne…) səssizdir — buna görə yanlış olduğu bilinə bilər. Ona da səs verilsin?
 - [ ] Faizlər imtahan, Analiz və lüğət testi ekranlarına qayıtsın?
 - [ ] Google Cloud: 2-step verification **8 dekabra qədər**.

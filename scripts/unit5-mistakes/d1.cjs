@@ -15,6 +15,6 @@ module.exports = (rejects) => {
   rejects('u5d1_c26', 'ambrella');
   rejects('u5d1_c27', "It's an cup.");
   rejects('u5d1_c27', "It's cup.");
-  rejects('u5d1_c28', "It's key.", true);
-  rejects('u5d1_c28', "It's an key.", true);
+  rejects('u5d1_c28', "It's phone.", true);
+  rejects('u5d1_c28', "It's an phone.", true);
 };

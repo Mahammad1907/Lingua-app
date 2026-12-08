@@ -15,6 +15,8 @@ Bu siyahı bu günə qədər tapılan **bütün səhv növlərindən** yığıl�
 7. **Cavab təxmin olunmur:** dinləmədən/oxumadan, məntiqlə (“hər ikisi ilə ortaq olan” variant), başlıqdan/vəziyyət sətrindən, dərsin “əsas cavabı” olduğuna görə tapılmır. Təkrar versiyada başqa hədəf.
 8. **Vəziyyət ekrana uyğundur** (üz-üzə → danışıq/dinləmə, mesaj → yazı); ssenari özü-özünə zidd deyil (axtarılan əşya əldə görünmür və s.); danışan personaj hekayəyə uyğundur.
 9. **Mətn:** öyrədilməmiş ingilis sözü heç yerdə yoxdur (nəticə panelindəki sətirlər də daxil); Azərbaycanca təbiidir; qısa izah seçilən variantın özünə aiddir.
+9a. **Hekayə ardıcıllığı** (8 Dek, Bölmə 5 Dərs 1-də tapıldı): dərsi əvvəldən sona **bir hekayə kimi** oxu — öyrənən əvvəl gördüyü/adını dediyi şeyi sonra “bilmirəm” demir; əşya kimdədirsə, ondadır; qonaq ev sahibinin çantasını açmır; eyni əşya ardıcıl tapşırıqlarda təkrar soruşulmur. **Düzəlişdən sonra** dəyişən tapşırıq yenidən hekayədə oxunur.
+9b. **Başqa düz cavab:** hər danışıq və yazı tapşırığında soruş: “real adam başqa necə **düz** cavab verərdi?” (her/my/Lamir's, qısa cavab, It is). Ya o cavab qəbul olunur, ya da vəziyyət elə yazılır ki, o cavab çıxmasın (məs. “İloranın açarı” yox, “stolun üstündəki açar”).
 
 ## C. Sənəd və iddialar
 10. Maketin/hesabatın izahındakı **hər iddia doğrudur** (rəqəmlər ölçülüb, “koddakı kimidir” deyilən yer həqiqətən elədir; yeni olan “yeni” yazılıb).
