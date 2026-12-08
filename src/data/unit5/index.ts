@@ -7,6 +7,7 @@ import { lesson2 } from './lesson2';
 import { lesson3, lesson3_2 } from './lesson3';
 import { lesson4, lesson4_2 } from './lesson4';
 import { lesson5, lesson5_2 } from './lesson5';
+import { lesson6 } from './lesson6';
 import { unit5Pools } from './pools';
 import { withPools } from '../poolBuild';
 
@@ -15,6 +16,6 @@ export function numbered(lesson: DesignLesson): DesignLesson {
 }
 
 // Order 77 on: right after the Bölmə 4 exam (order 76).
-export const unit5Lessons: DesignLesson[] = [lesson1, lesson1_2, lesson2, lesson3, lesson3_2, lesson4, lesson4_2, lesson5, lesson5_2].map(numbered).map(withPools(unit5Pools));
+export const unit5Lessons: DesignLesson[] = [lesson1, lesson1_2, lesson2, lesson3, lesson3_2, lesson4, lesson4_2, lesson5, lesson5_2, lesson6].map(numbered).map(withPools(unit5Pools));
 // The Bölmə 5 exam is written after Dərs 8.
 export const unit5Exam: DesignLesson[] = [];

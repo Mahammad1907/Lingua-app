@@ -11,6 +11,13 @@ Son yenilənmə: **8 dekabr 2026**.
 ### 🆕 8 dekabr — kodla çəkilmiş “Səhnədə tap”
 - [ ] **Bölmə 5-in Dərs 3a (otaq) və Dərs 5a (rəf) tapşırıqları yazılandan sonra yoxla:** səhnə sürüşmədən sığır (kiçik telefonda da); 3 nömrə əşyaların yanında, kəsilmir; toxunanda nömrə bənövşəyi + yerin ətrafında halqa; Yoxla → yaşıl/qırmızı; ekran oxuyucu “2: stulun altı” deyir. Kod: `DrawnScene` (TaskScreens.tsx), yoxlama `check-drawn`.
 
+### 🆕 8 dekabr (gecə) — Bölmə 5, Dərs 6 “Bir qələm ala bilərəm?” (bir hissə)
+- [ ] **Dərs 6 xəritədə açılır** (Dərs 5-dən sonra, bir hissə: 12 ekran + izah). Səs faylı yoxdur — ▶ telefonun öz səsi ilə.
+- [ ] Kartlar “Can I have a pen, please?”, “Sure.”, “Here you go.”, sonra **Can I have…? izahı** — sığır? Vurğu **charger** (c09 sitatında).
+- [ ] **“Yerləşdir”** (c08, Bölmə 5-də ilk dəfə): Tessa əvvəl Lamirə, sonra İloraya verir → pen / notebook adların altına sürüşür və toxunaraq da qoyulur? Ad yazıları (Lamir, İlora) görünür?
+- [ ] **“İki mesaj”** (c12): Lamirə “Sure.” və “It's on the table.” — çat xətti, ↑ ilə göndər, ✎ ilə düzəlt işləyir?
+- [ ] Danışıq: “Can I have a pen, please?” / “Can I have a pen?” (c04), “Sure. Here you go.” / “Here you are.” (c10) tanınır; “Can I have pen?”, “Can I take a pen?”, “Here is go.”, “Here it is!” (verəndə) qəbul olunmur.
+
 ### 🆕 8 dekabr (gecə) — Bölmə 5, Dərs 5 “Hansı rəngdədir?” (5a, 5b)
 - [ ] **Dərs 5 xəritədə açılır** (Dərs 4-dən sonra, iki hissə: 5a 10 ekran, 5b 9 ekran + izah). Səs faylı yoxdur — ▶ telefonun öz səsi ilə.
 - [ ] **5a:** kartlar “It's black.”, “What color is it?”; **rəf səhnəsi** (c06, ilk dəfə real dərsdə): Tessa “My bag is white.” → ağ çanta; qara və ağ fincan, ağ çanta rəfdə düz rənglərlə çəkilir? Vurğu **white** (c06 balonu), **red** (c07 variantlarında). “Söhbəti sırala”, söz kartları (“It's white.”).
@@ -131,6 +138,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 - [ ] Auditin qalan ~100 orta/təklif bəndi (Dalğa 1–3 bitdi).
 
+- [ ] **“Səhnəyə qoy” maketi** (yeni ekran, §1.19): eşitdiyin/oxuduğun yerə əşyanı çəkilmiş otaq/rəf səhnəsində sürüşdürmək; `DrawnScene` kodundan; Duolingo-da yoxdur. Maket → istifadəçinin təsdiqi → kod.
+
 ## 3. Sənin qərarını gözləyənlər
 
 - [ ] “Hərfi oxunuşuna qoş”: artıq variant (pe, xe, ne…) səssizdir — buna görə yanlış olduğu bilinə bilər. Ona da səs verilsin?
@@ -162,6 +171,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- **8 Dek (gecə):** Bölmə 5, Dərs 6 “Bir qələm ala bilərəm?” (bir hissə) xəritəyə görə yazıldı: 3 kart, vurğu charger, Can I have…? izahı, “Yerləşdir” və “İki mesaj” ekranları, öyrənən həm istəyir, həm verir; 3 pool tapşırığı (otel/kafe, ofis/məktəb, cavab cütü). Yeni qayda §1.19 — Duolingo-ya oxşamasın. Agent: Sonnet — məzmun.
 - **8 Dek (gecə):** Dərs 5 məntiq düzəlişi: c09 (və təkrarı) — “What color is your umbrella/cup?” → “It's red.” (əvvəl əldəki ağ çətirin rəngi soruşulurdu); c05 — rəngi indi görməyən soruşur; c21 — “hansı rəng olsa” izahı. Agent: Sonnet — məzmun yoxlaması.
 - **8 Dek (gecə):** Bölmə 5, Dərs 5 “Hansı rəngdədir?” (5a + 5b) xəritəyə görə yazıldı: 2 kart, 5 vurğu sözü (white, red, blue, green, brown), rəng izahı 5b-də, rəf səhnəsi 5a-da, 3 pool tapşırığı (mağaza, taksi, ofis). Agentlər: Sonnet — məzmun, Opus — cavab qəlibləri və rəf səhnəsi.
 - **8 Dek (gecə):** Bölmə 5, Dərs 4 “Açarlarım haradadır?” (4a + 4b) xəritəyə görə yazıldı: 3 kart (Here they are! istifadəçi razılığı ilə əlavə), vurğu shoes / glasses / jacket, iki izah (cəm -s; It's ↔ They're), 3 pool tapşırığı (məktəb, idman zalı, hava limanı). Agentlər: Sonnet — məzmun, Opus — cavab qəlibləri və pool köməkçisi.

@@ -71,7 +71,7 @@ Bir gün ərzində: səhər İlora evdə açarını, telefonunu axtarır; Tessa 
 - **Səhv:** “What color it is?”, “It's black color”, “My bag black”, “It's a black” (a ilə rəng); oxunuş: color → “kolor” deyil, white → “vayt” deyil.
 - **İzah kartı (1):** rəng adı tək işlənir (“rəngdədir” sözü yoxdur); a black bag — rəng isimdən əvvəl (yalnız tanıma). Yazılış: color (Amerika) — colour (Britaniya), bir cümlə.
 
-### Dərs 6 — Bir qələm ala bilərəm? (Can I have a pen, please?)
+### Dərs 6 — Bir qələm ala bilərəm? (Can I have a pen, please?) — 1 hissə — ✅ yazıldı 8 Dek (`src/data/unit5/lesson6.ts`, pool `pools.ts`; 4 yeni vahid iki hissəyə çatmır — Dərs 2 kimi bir hissə, 12 ekran + izah; hazır “Yerləşdir” (c08, kimə nə verilir) və “İki mesaj” (c12) ekranları ilk dəfə Bölmə 5-də; öyrənən həm istəyir (c04, c13), həm verir — “Sure. Here you go.” (c10); Dərs 5-in rəfi c11-in təkrarında, Dərs 3-ün yeri c12-də)
 - **Kart (3):** Can I have a pen, please? · Sure. · Here you go. (bütöv ifadə: “buyur”; “go” ayrıca öyrədilmir)
 - **Vurğu (1):** charger
 - **Götürür → Əlavə edir:** Dərs 5-in rəfi (“Is this your bag? — Yes, it is. — Here you go.”) + Bölmə 2-nin Can you spell it? (can) + Bölmə 4-ün I don't have → xahiş etmək və vermək; “Sorry, I don't have a charger.”

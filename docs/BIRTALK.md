@@ -17,7 +17,7 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 ## 0. Layihə və istifadəçi
 
 - **BilTalk**: Azərbaycan dilində danışanlara ingilis dili öyrədən mobil tətbiq. A1, “CEFR A1 təsvirlərinə əsaslanır” — “CEFR sertifikatlı” deyilmir. Auditoriya **böyüklərdir** (kurs, iş, kafe, küçə — “sinifdə uşaq” yox).
-- Kurs planı: A1 10 bölmə, A2 14, B1 18, B2 20. Hazırdır: **Bölmə 1–4** (`src/data/lesson1Design.ts`, `src/data/unit1..unit4/`); Bölmə 5 yazılır (`src/data/unit5/`, 8 Dek: Dərs 1–5).
+- Kurs planı: A1 10 bölmə, A2 14, B1 18, B2 20. Hazırdır: **Bölmə 1–4** (`src/data/lesson1Design.ts`, `src/data/unit1..unit4/`); Bölmə 5 yazılır (`src/data/unit5/`, 8 Dek: Dərs 1–6).
 - Repo `Mahammad1907/Lingua-app`, iş branch-i **`claude/lesson1-new-screens`** (bütün iş yalnız bura gedir).
 - Stack: Expo, React Native, expo-router, zustand (AsyncStorage), expo-speech, expo-image, react-native-svg, reanimated, Nunito şrifti.
 - İstifadəçi tək işləyir (müəllim, ana dilli yoxlayıcı, test edən adam yoxdur). Windows 10 PowerShell, iPhone (Expo Go), evdə Android telefon.
@@ -93,6 +93,8 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 19. **Vəziyyət ekrana uyğun olmalıdır** (G8): üz-üzə görüş / göstərmək / zəng → danışmaq; mesaj / çat / e-poçt → yazmaq; cavab real həyatda belə deyilir/yazılır; təlimat düz cavablardan birini kənarda qoymur. Bütün qaydalar: `MENTIQ_YOXLAMASI.md` (L1–L21). **Mesaj yazmaq tapşırığı (İki mesaj yaz) həmişə söhbət tipindədir** — `thread` (çat, qarşı tərəfin cavabı); forma/vərəq tapşırıqları istisnadır (28 Nov 2026, `check-message-chat`).
 20. **İngilis təbiiliyi** (18 Nov, bütün yeni mətnə): sadə, yayğın dərslik forması; idiom/sabit birləşmə real işləndiyi yoxlanmadan girmir; hər bölmədən sonra ayrıca təbiilik yoxlayıcısı; B1–B2 real mətnə əsaslanır; “Şikayət et” düzəliş kanalıdır; bölmə təhvilində “ana dilli yoxlamasından keçməyib” yazılır.
 21. **Dərslik qərarları (A1):** ad — “What's your name?”; “Nice to meet you.” adlardan sonra; “Excuse me” yalnız diqqət çəkmək / yad adam-işçi; anlamayanda “Sorry?”, “Say that again, please.”, “More slowly, please.”, “I don't understand.”; “I'm good / I'm fine, thanks. And you?”; “I'm not great.”; Mr. / Ms. nöqtə ilə. “Yes, I'm.” / “Yes, she's.” qəbul olunmur.
+
+19. **⚠ Duolingo-ya oxşamasın** (8 Dek 2026, istifadəçi: “Duolingo oxşarı qəti olmasın”). Yeni ekran növü Duolingo-dakı ekranların təkrarı olmur (sözlərdən cümlə qurmaq, söz ↔ məna cütləri, şəkildən seç, rol oyunu söhbəti və s.); maketdə bu ayrıca yoxlanır və təhvildə deyilir: “Duolingo-da var/yoxdur”. Mövcud söz daşları və cütləşdirmə hələlik qalır (bütün bölmələrdə işlənir), amma dərslərdə azaldılır; Bölmə 5-də kodda hazır olub az işlənən ekranlar da (Yerləşdir `drag`, İki mesaj `two`, Profil `profile`) istifadə olunur. Növbəti yeni ekran: **“Səhnəyə qoy”** — eşitdiyin/oxuduğun yerə əşyanı çəkilmiş səhnədə sürüşdürmək (əvvəl maket).
 
 ## 2a. Bacarıq sistemi (2 Dek 2026, istifadəçi — Duolingo-ya bənzəməsin, ulduz yoxdur)
 
@@ -276,6 +278,7 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 | 7 Dek | **Serial ssenariləri avtomatik yoxlanır:** `scripts/check-serial.cjs` (`check-all`-da) — hər `docs/serial/hisse-NN.md`-də ingiliscə sətirlər yalnız o hissənin bölməsinə qədər öyrədilmiş sözlərdən (check-taught-un saydığı kartlar), adlardan və nidalardan (oh, ah, hm, hmm, mm, ha). Zəiflədilmir — ssenari düzəlir. 2-ci hissə “Pul çatmır” hazırdır. **Branch:** bulud sessiyası özünə təsadüfi adlı branch verir; istifadəçi (7 Dek) işin birbaşa `claude/lesson1-new-screens`-ə push edilməsinə icazə verdi — yeni söhbətdə ilk mesajda bunu yazmaq lazımdır. |
 | 8 Dek | **Azərbaycan şəhərləri yalnız Bakı** (istifadəçi): Bölmə 2–4-də Gəncə, Sumqayıt, Şəki və b. → London, İstanbul, Tbilisi, Berlin, Paris; G/J hərf məşqi Riga, K/Q məşqi Tokyo; e-poçt ganja5 → paris5. 59 yeni səs (Chirp), köhnələri silindi, `assets/audio` 44 MB qaldı. `scripts/check-cities.cjs` (`check-all`-da). Serialın 3-cü hissəsində turist “Hello, Baku!” deyir. **Serial miksi:** `scripts/serial_mix.py` — fon/effekt −6 dB, danışıqda ducking, fade-in, balans 20 dB-dən az olsa yığmır; hər hissənin səs mənzərəsi fərqlidir (`docs/SERIAL_HEKAYE.md` qayda 10). Köhnə `docs/dersler/Bolme2–4_Ders_N.md` ixracları (bölünmədən əvvəlki) silindi. |
 | 8 Dek | **Qırmızı qayda (§1.16):** yoxlama agentləri işin çətinliyinə görə seçilir — Opus çətin, Sonnet orta, Haiku sadə iş. Yeni söz vurğusu: B variantı seçildi (lavanda fon + bənövşəyi + alt xətt + “YENİ” nişanı); yeni vurğulanmış sözə toxunmaq cavabı “Köməklə” etmir. |
+| 8 Dek | **Duolingo-ya oxşamasın (§1.19):** yeni ekranlar Duolingo-dakıların təkrarı olmur; dərslərdə seçim və söz daşları azaldılır, hazır `drag`/`two` ekranları da işlənir (Bölmə 5 Dərs 6). Növbəti yeni ekran “Səhnəyə qoy” — əvvəl maket. |
 | 8 Dek | **Kodla çəkilmiş “Səhnədə tap”** (Bölmə 5): `drawn` sahəsi (otaq/rəf, 3 yer, nömrə əşyanın yanında, seçiləndə halqa), `DrawnScene` (60%-dən kiçilmir — istifadəçinin icazəsi ilə), `check-drawn` (3 variant, nömrə arası, kənar, əşyanın üstünə düşməmək, təxmin olunmamaq, Azərbaycanca adlar). Dinləmə əvəzinə oxu (kiçik telefona sığsın). Yoxlama siyahısı `docs/YOXLAMA_SIYAHISI.md`; limitə qənaət qaydası §1.18. |
 | 8 Dek (gec) | **Bölmə 5 Dərs 2** yazıldı (bir hissə + pool): kafedə qalan əşyalar — What's that? və sahiblik ’s (It's Lamir's.); izah: ’s = -ın/-in, It's-dəki ’s-dən fərqi, this ↔ that. `check-taught` pool-u adlar yerinə qoyulmuş halda yoxlayır. |
 | 8 Dek (gecə) | **Bölmə 5 Dərs 3** yazıldı (3a + 3b + pool): İloranın evində itən əşyalar — Where's my phone?, on / under (kartda), Here it is!; vurğu table, box, bed; izah (3b): in / on / under sözdən əvvəl, “-da” iki cür. Lüğətə on, under, chair; `check-taught`-da izah və ipucu mətnlərində “on” tək başına ingiliscə əlaməti sayılmır (on bir — Azərbaycanca), əvvəl “on” heç sayılmırdı. |
@@ -350,7 +353,7 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 
 **Sonraya saxlanılıb (sıra ilə)**
 0. ⚠ Bölmə 5-dən səslərin internetdən yüklənməsi — §3.7 (Bölmə 5-in səsindən əvvəl).
-6. Bölmə 5+ yazılması — Bölmə 5 Dərs 1–5 hazırdır (8 Dek); növbəti: Dərs 6 (Can I have a pen, please?).
+6. Bölmə 5+ yazılması — Bölmə 5 Dərs 1–6 hazırdır (8 Dek); növbəti: Dərs 7 (Where are you? — mesaj). Ondan əvvəl “Səhnəyə qoy” ekranının maketi (§1.19).
 7. Şəkillər (hamısı birdən, `SEKIL_SIYAHISI.md`) və səsləndirmə (hər personaj üçün TTS səsi, fayllar buludda).
 8a. **“Daha çox soruş”** (25 Nov qərarı): “Mənə başa sal” hazır, yoxlanmış izah olaraq qalır; altında AI ilə əlavə sual düyməsi — indi yalnız “tezliklə” yer tutucusu (`LessonSheets.tsx`), AI serveri qurulanda işə düşür (AI müəllim və AI zəng ilə eyni server; izahın və dərsin sözlərinə əsaslanır).
 8. AI zəng: real AI API, pullu server; əvvəl maket (gələn zəng / danışıq / zəng bitdi); yalnız öyrədilmiş sözlərlə.

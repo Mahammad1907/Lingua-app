@@ -106,4 +106,22 @@ export const unit5Pools: Record<string, TaskWithReview[]> = {
       matchTask('Hansı rəng?', 'Hər cümlədə başqa əşya və rəng var.', [{ en: 'My pen is green.', az: 'Qələmim yaşıldır.', from: 'B' }, { en: 'My key is red.', az: 'Açarım qırmızıdır.', from: 'G' }, { en: 'My book is black.', az: 'Kitabım qaradır.', from: 'F' }], ['Qələmim mavidir.'],
         'Əvvəl əşya, sonra rəng: My + əşya + is + rəng.', 'My pen is green. — qələm, yaşıl; My key is red. — açar, qırmızı.', 'My pen is green.', 'Ofisdə iş günü başlayır, hər kəs öz əşyasını tanıdır. {G}, {F} və {B} rəngini deyir.\nHər cümləyə mənasını qoş.')),
   ],
+  // Dərs 6 — Can I have a pen, please? · Sure. · Here you go. · charger. Vəziyyətlər: otel; ofis/məktəb; kafe.
+  a1_en_b5_d6: [
+    task('b5_d6_p1',
+      choiceTask('Nə deyirsən?', 'Nəzakətli xahiş: Can I have a key, please?', 'Oteldəsən, resepsiyadasan. Otağının açarı lazımdır.\nNə deyirsən?', ['Can I a key, please?', 'Can I have key, please?', 'Can I have a key, please?'], 'Can I have a key, please?',
+        { 'Can I a key, please?': 'have lazımdır: Can I have…?', 'Can I have key, please?': 'Əşyadan əvvəl a lazımdır.' }, ex('Can I have a key, please?', 'Xahiş: Can I have + a + əşya, please?', 'Can I have a key, please? — düzdür; Can I have key? — olmur.', 'Can I have a key, please? — Sure.'), { hint: 'Can I-dən sonra nə gəlir? Əşyadan əvvəl a varmı?' }),
+      choiceTask('Nə deyirsən?', 'Nəzakətli xahiş: Can I have a cup, please?', 'Kafedəsən, çay üçün fincan lazımdır.\nKafe işçisinə nə deyirsən?', ['Can I have a cup, please?', 'Can I have cup, please?', 'Can I a cup, please?'], 'Can I have a cup, please?',
+        { 'Can I a cup, please?': 'have lazımdır: Can I have…?', 'Can I have cup, please?': 'Əşyadan əvvəl a lazımdır.' }, ex('Can I have a cup, please?', 'Xahiş: Can I have + a + əşya, please?', 'Can I have a cup, please? — düzdür; Can I a cup? — olmur.', 'Can I have a cup, please? — Sure.'), { hint: 'Can I-dən sonra nə gəlir? Əşyadan əvvəl a varmı?' })),
+    task('b5_d6_p2',
+      choiceTask('Cavabı seç', 'Şarj cihazın yoxdur: Sorry, I don’t have a charger.', 'Ofisdə iş yoldaşın soruşur: “Can I have a charger, please?”\nSənin şarj cihazın yoxdur. Nə deyirsən?', ['Sure. Here you go.', "Sorry, I don't have a charger.", "Sorry, I don't have charger."], "Sorry, I don't have a charger.",
+        { 'Sure. Here you go.': 'Səndə şarj cihazı yoxdur — verə bilməzsən.', "Sorry, I don't have charger.": 'Əşyadan əvvəl a lazımdır.' }, ex("Sorry, I don't have a charger.", 'Əşya səndə yoxdursa: Sorry, I don’t have a + əşya.', "Sure. Here you go. — var; Sorry, I don't have a charger. — yoxdur.", "Can I have a charger, please? — Sorry, I don't have a charger."), { hint: 'Səndə şarj cihazı varmı? Əşyadan əvvəl a lazımdırmı?' }),
+      choiceTask('Cavabı seç', 'Qələmin var, verirsən: Sure. Here you go.', 'Məktəbdə sinif yoldaşın soruşur: “Can I have a pen, please?”\nSənin iki qələmin var. Nə deyirsən?', ["Sorry, I don't have a pen.", 'Yes, it is.', 'Sure. Here you go.'], 'Sure. Here you go.',
+        { "Sorry, I don't have a pen.": 'Səndə iki qələm var — verə bilərsən.', 'Yes, it is.': 'Yes, it is. — Is this…? sualının cavabıdır.' }, ex('Sure. Here you go.', 'Əşya səndə varsa: Sure. Here you go.', "Sure. Here you go. — var; Sorry, I don't have a pen. — yoxdur.", 'Can I have a pen, please? — Sure. Here you go.'), { hint: 'Səndə qələm varmı? Bu, sual, yoxsa xahişdir?' })),
+    task('b5_d6_p3',
+      reply(matchTask('Cavab cütü', 'Hər suala uyğun cavab tapıldı.', [{ en: 'Can I have a pen, please?', az: 'Sure. Here you go.', from: 'G' }, { en: 'What color is it?', az: "It's red.", from: 'F' }, { en: "Where's my phone?", az: "It's on the table.", from: 'B' }], ['Yes, it is.'],
+        'Can I have — xahiş, What color — rəng, Where — yer.', 'Can I have a pen, please? — Sure. Here you go.', 'Can I have a pen, please? — Sure. Here you go.', 'Dil kafesində hər kəs bir şey deyir: {G}, {F} və {B}.\nHər suala cavabını qoş.')),
+      reply(matchTask('Cavab cütü', 'Hər suala uyğun cavab tapıldı.', [{ en: 'Can I have a tea, please?', az: 'Sure!', from: 'B' }, { en: 'Is this your bag?', az: "No, it isn't.", from: 'G' }, { en: 'Where are my keys?', az: "They're in your bag.", from: 'F' }], ["It's black."],
+        'Can I have — xahiş, Is this…? — Yes/No, Where — yer.', 'Can I have a tea, please? — Sure!', 'Can I have a tea, please? — Sure!', 'Ofisdə hər kəs bir şey deyir: {B}, {G} və {F}.\nHər suala cavabını qoş.'))),
+  ],
 };

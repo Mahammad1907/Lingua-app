@@ -42,6 +42,7 @@ export const CAN_DO: Record<string, string> = {
   '5-3': 'İtən əşyanın harada olduğunu soruşub deyə bilirəm.',
   '5-4': 'Bir neçə əşyanın harada olduğunu soruşub deyə bilirəm.',
   '5-5': 'Əşyanın rəngini soruşub deyə bilirəm.',
+  '5-6': 'Nəzakətlə bir şey istəyə, verə və ya “yoxdur” deyə bilirəm.',
 };
 
 /** Short form for the section-end tiles (2–4 words): what the learner can do now. The full sentence stays in the lesson
@@ -61,6 +62,7 @@ export const CAN_DO_SHORT: Record<string, string> = {
   '5-3': 'Yeri soruşub deyirəm',
   '5-4': 'Çox əşyanı soruşuram',
   '5-5': 'Rəngi deyirəm',
+  '5-6': 'Xahiş edirəm',
 };
 
 export const canDoFor = (unit: number, number: number) => CAN_DO[`${unit}-${number}`];
