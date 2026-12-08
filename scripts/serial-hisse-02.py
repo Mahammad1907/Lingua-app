@@ -148,11 +148,11 @@ L('M','Oh five five, two eight one, four six, nine three. Is that right?','055 2
 L('B',"Yes, that's right.",'Bəli, düzdür.',gap=0.9)
 # 6. Leaving
 put(steps(5,0.34),ev=sfx('steps','Addımlar qapıya')); wait(1.6)
-L('B','Bye, Bili!','Sağ ol, Bili!',gap=0.25); L('M','Bye, Lamir!','Sağ ol, Lamir!',gap=1.0)
+L('B','Bye, Bili!','Hələlik, Bili!',gap=0.25); L('M','Bye, Lamir!','Hələlik, Lamir!',gap=1.0)
 L('G','Bili... are you OK?','Bili… sən yaxşısan?',0.92,1.3,0.9)
 L('M',"I'm OK.",'Yaxşıyam.',0.92,0.9); L('M',"I'm fine, thanks.",'Yaxşıyam, sağ ol.',0.95,0.9)
-L('G','OK. Bye, Bili!','Yaxşı. Sağ ol, Bili!',0.95,0.4)
-L('M','Bye, Ilora.','Sağ ol, İlora.',0.9,0.5,0.85)
+L('G','OK. Bye, Bili!','Yaxşı. Hələlik, Bili!',0.95,0.4)
+L('M','Bye, Ilora.','Hələlik, İlora.',0.9,0.5,0.85)
 put(chime(),ev=sfx('door','Qapı bağlanır')); wait(0.7); put(doorclose()); wait(2.5)
 marks['alone']=t
 # 7. Hook: counting again

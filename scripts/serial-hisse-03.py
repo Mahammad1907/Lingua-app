@@ -130,8 +130,8 @@ say(emo('girl','chuckle',-25,0.8),0.05,ev=emote('G','İlora gülür')); L('G','Y
 marks['rain_down']=t
 put(steps(4,0.3)); put(wheels(1.4),t+0.3); wait(0.9)
 put(note(3,coin=True),gain=1.5,ev=sfx('money','Turistlər pulu verir')); wait(0.35); put(note(4),gain=1.4); wait(0.35); put(note(5,coin=True),gain=1.5); wait(0.7)
-L('S','Thank you! Bye!','Sağ olun! Sağ olun!',gap=0.3)
-L('M','Goodbye! Thank you!','Sağ olun! Təşəkkür edirəm!',gap=0.3)
+L('S','Thank you! Bye!','Təşəkkür edirəm! Hələlik!',gap=0.3)
+L('M','Goodbye! Thank you!','Görüşənədək! Təşəkkür edirəm!',gap=0.3)
 marks['door2']=t; put(chime(),ev=sfx('door','Qapı bağlanır')); put(wheels(1.6),t+0.2); wait(1.2); put(doorclose()); marks['crowd_out']=t; wait(2.0)
 # 4. Counting again — sixty
 count(['Ten...','Twenty...','Thirty...','Forty...','Fifty...'],['On…','İyirmi…','Otuz…','Qırx…','Əlli…'],first=10)

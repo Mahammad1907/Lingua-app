@@ -1,4 +1,4 @@
-# Audio-Serial səsləri (7 dekabr 2026)
+# Audio-Serial səsləri (7–8 dekabr 2026)
 
 Tətbiqə qoşulmur (`assets/` xaricində, `require()` yoxdur) — yükləmə sistemi qurulanda oradan endirilir (AGENTS.md qayda 16).
 

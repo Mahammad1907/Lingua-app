@@ -5,14 +5,14 @@
 - **Məkan:** Bakı, Bilinin nənəsinin kafesi, gündüz, güclü yağış; İlora piştaxtanın yanında çay içir
 - **Fon:** güclü yağış + saat (nitqdən ~25 dB aşağı); turistlər içəridə olanda arxada adamların sözsüz uğultusu və gülüşlər
 - **Səslər:** Bili `{M}`, İlora `{G}`, bir turist (Fransadan; birdəfəlik qadın `strangerF`) — 3 səs (qayda 8). Turistin dostları danışmır: arxadakı uğultuda söz seçilmir. Birdəfəlik kişi səsi (`strangerM`) işlənmir — 1-ci hissədə ev sahibi idi, 10-cu hissədə qayıdır. Yalnız ingiliscə.
-- **Uzunluq:** ~1.5 dəq
+- **Uzunluq:** ~1.5 dəq (alındı: 74 san)
 - **Sözlər:** yalnız Bölmə 1–3-də öyrədilənlər. Bölmə 3-dən: *Where are you from? · I'm from … · She's from … · She's Turkish. · but · I live in … · Do you speak English? · a little*; France, Turkey, Turkish. Əvvəlkilərdən: *Hello, Excuse me, Sorry? More slowly, please, I don't understand, Yes, OK, Tea, please, Thank you, Bye, Goodbye*, rəqəmlər (one … five, ten … sixty), Baku, Ganja. Yoxlama: `node scripts/check-serial.cjs`.
 - **Səhnə kartı** (ekranda, səslənmir, vacib deyil): “Bir neçə gün sonra. Güclü yağış. Kafedə yeganə müştəri İloradır.”
 - Mötərizədəki qeydlər səslənmir: səs modelinə emosiya göstərişi və ya səs effektidir.
 
 ---
 
-**[SFX: güclü yağış; saat; çay qaşığı fincanda]**
+**[SFX: güclü yağış; saat]**
 **{M}:** *(ah çəkir)*
 **[SFX: birdən qapı açılır, qapı zəngi; yağış gurlayır; çamadan təkərləri, çoxlu addım, gülüş və uğultu — bir dəstə turist yağışdan qaçıb girir]**
 
@@ -21,7 +21,7 @@
 **Turist:** *(gülür, yavaş)* Do… you… speak… English?
 **{M}:** Yes, a little.
 **Turist:** Tea, please!
-**[SFX: arxada dostları gülür, uğultu]**
+**[SFX: arxada dostlarının uğultusu]**
 **{M}:** *(fincanları sayır, sevinclə)* One, two, three, four, five… OK!
 **[SFX: çaynik; fincanlar bir-bir piştaxtaya; kafe səs-küylüdür]**
 
@@ -34,7 +34,7 @@
 **Turist:** *(çaşqın)* Ganja?
 **{G}:** *(gülür)* Yes! Ganja!
 
-**[SFX: yağış zəifləyir; turistlər çamadanları götürür, stullar çəkilir; əskinaslar və sikkələr piştaxtaya qoyulur]**
+**[SFX: yağış zəifləyir; turistlər çamadanları götürür, addımlar; əskinaslar və sikkələr piştaxtaya qoyulur]**
 **Turist:** Thank you! Bye!
 **{M}:** *(sevinclə)* Goodbye! Thank you!
 **[SFX: qapı zəngi, qapı bağlanır; uğultu kəsilir — yalnız saat və zəif yağış]**

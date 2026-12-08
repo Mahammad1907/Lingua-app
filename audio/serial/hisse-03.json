@@ -174,7 +174,7 @@
    "type": "line",
    "who": "S",
    "en": "Thank you! Bye!",
-   "az": "Sağ olun! Sağ olun!",
+   "az": "Təşəkkür edirəm! Hələlik!",
    "start": 45.78,
    "end": 47.09
   },
@@ -182,7 +182,7 @@
    "type": "line",
    "who": "M",
    "en": "Goodbye! Thank you!",
-   "az": "Sağ olun! Təşəkkür edirəm!",
+   "az": "Görüşənədək! Təşəkkür edirəm!",
    "start": 47.39,
    "end": 48.91
   },

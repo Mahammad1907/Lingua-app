@@ -184,7 +184,7 @@
    "type": "line",
    "who": "G",
    "en": "Hi! ... OK, OK. Bye!",
-   "az": "Salam! … Yaxşı, yaxşı. Sağ ol!",
+   "az": "Salam! … Yaxşı, yaxşı. Hələlik!",
    "start": 40.34,
    "end": 42.3
   },
@@ -192,7 +192,7 @@
    "type": "line",
    "who": "G",
    "en": "Sorry, Bili! Nice to meet you! Bye!",
-   "az": "Bağışla, Bili! Tanış olduğuma şadam! Sağ ol!",
+   "az": "Bağışla, Bili! Tanış olduğuma şadam! Hələlik!",
    "start": 42.6,
    "end": 43.96
   },
@@ -231,7 +231,7 @@
    "type": "line",
    "who": "G",
    "en": "Bye, Bili!",
-   "az": "Sağ ol, Bili!",
+   "az": "Hələlik, Bili!",
    "start": 54.72,
    "end": 55.32
   },
@@ -239,7 +239,7 @@
    "type": "line",
    "who": "M",
    "en": "Goodbye, Ilora!",
-   "az": "Sağ ol, İlora!",
+   "az": "Görüşənədək, İlora!",
    "start": 55.62,
    "end": 56.61
   },

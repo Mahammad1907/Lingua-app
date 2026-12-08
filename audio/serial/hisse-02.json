@@ -321,7 +321,7 @@
    "type": "line",
    "who": "B",
    "en": "Bye, Bili!",
-   "az": "Sağ ol, Bili!",
+   "az": "Hələlik, Bili!",
    "start": 80.51,
    "end": 81.1
   },
@@ -329,7 +329,7 @@
    "type": "line",
    "who": "M",
    "en": "Bye, Lamir!",
-   "az": "Sağ ol, Lamir!",
+   "az": "Hələlik, Lamir!",
    "start": 81.35,
    "end": 82.21
   },
@@ -361,7 +361,7 @@
    "type": "line",
    "who": "G",
    "en": "OK. Bye, Bili!",
-   "az": "Yaxşı. Sağ ol, Bili!",
+   "az": "Yaxşı. Hələlik, Bili!",
    "start": 89.65,
    "end": 90.75
   },
@@ -369,7 +369,7 @@
    "type": "line",
    "who": "M",
    "en": "Bye, Ilora.",
-   "az": "Sağ ol, İlora.",
+   "az": "Hələlik, İlora.",
    "start": 91.15,
    "end": 92.55
   },

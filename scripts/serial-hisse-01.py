@@ -95,11 +95,11 @@ say(emo('girl','chuckle',-25),0.05,ev=emote('G','İlora gülür')); L('G','My na
 L('M','Ilora! Nice to meet you.','İlora! Tanış olduğuma şadam.',gap=0.3); L('G','You too!','Mən də!',gap=0.7)
 L('M','How are you, Ilora?','Necəsən, İlora?'); L('G',"I'm OK, thanks. And you?",'Normalam, sağ ol. Bəs sən?'); L('M',"I'm fine, thank you.",'Yaxşıyam, sağ ol.',gap=0.6)
 put(ringtone(),ev=sfx('phone','Telefon zəng çalır')); wait(1.6)
-L('G','Hi! ... OK, OK. Bye!','Salam! … Yaxşı, yaxşı. Sağ ol!',1.25,0.3); L('G','Sorry, Bili! Nice to meet you! Bye!','Bağışla, Bili! Tanış olduğuma şadam! Sağ ol!',1.7,0.4)
+L('G','Hi! ... OK, OK. Bye!','Salam! … Yaxşı, yaxşı. Hələlik!',1.25,0.3); L('G','Sorry, Bili! Nice to meet you! Bye!','Bağışla, Bili! Tanış olduğuma şadam! Hələlik!',1.7,0.4)
 L('M','Sorry? Slowly, please.','Bağışla? Yavaş, zəhmət olmasa.',gap=0.4)
 say(emo('girl','laugh',-26),0.1,ev=emote('G','İlora gülür')); L('G','Nice... to... meet... you.','Tanış… olduğuma… şadam.',0.7,0.25)
 L('M','You too!','Mən də!',gap=0.6)
-L('G','Bye, Bili!','Sağ ol, Bili!',gap=0.3); L('M','Goodbye, Ilora!','Sağ ol, İlora!',gap=0.4)
+L('G','Bye, Bili!','Hələlik, Bili!',gap=0.3); L('M','Goodbye, Ilora!','Görüşənədək, İlora!',gap=0.4)
 put(steps(3)); wait(0.9); put(chime(),ev=sfx('door','Qapı bağlanır')); wait(0.8); put(doorclose()); wait(2.0)
 marks['rainlow']=t
 # alone; then the landlord
