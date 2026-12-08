@@ -11,8 +11,14 @@ Son yenilənmə: **8 dekabr 2026**.
 ### 🆕 8 dekabr — kodla çəkilmiş “Səhnədə tap”
 - [ ] **Bölmə 5-in Dərs 3a (otaq) və Dərs 5a (rəf) tapşırıqları yazılandan sonra yoxla:** səhnə sürüşmədən sığır (kiçik telefonda da); 3 nömrə əşyaların yanında, kəsilmir; toxunanda nömrə bənövşəyi + yerin ətrafında halqa; Yoxla → yaşıl/qırmızı; ekran oxuyucu “2: stulun altı” deyir. Kod: `DrawnScene` (TaskScreens.tsx), yoxlama `check-drawn`.
 
+### 🆕 8 dekabr (axşam) — Bölmə 5, Dərs 1 “Bu nədir?” (1a, 1b)
+- [ ] **Bölmə 5 xəritədə açılır** (test girişi `[1, 2, 3, 4, 5]`): “Əşyalar və rənglər”, Dərs 1-in iki hissəsi. Səs faylı hələ yoxdur — ▶ telefonun öz səsi ilə oxuyur (gözlənilən).
+- [ ] **1a:** Tessa “What's this?” oyunu; “It's a pen.” kartı; vurğu **bag** (c05 variantlarında), **key** (c07 dialoqunda). Dialoqlu “Söhbəti tamamla”, şəkilli “Mesaj yaz” (Lamirin şəkli), “Cavab cütü” sığır?
+- [ ] **1b:** “It's an umbrella.” kartı, sonra **a / an izahı** (3 bölmə: a doctor / an engineer → a key / an umbrella → yazılışa aldanma) — izah ekranı sığır? Vurğu **cup** (c23 dialoqu), **book** (c24 sitat balonu). “Dinlə və yaz: umbrella”, “Söhbəti sırala”.
+- [ ] Danışıq: “It's a key.” / “What's this?” tanınır; “It's key.”, “It's an key.”, “What this?” qəbul olunmur.
+
 ### 🆕 8 dekabr — yeni söz vurğusu
-- [ ] **Vurğu telefonda hələ görünmür:** Bölmə 5-in ilk dərsi yazılandan sonra yoxla — yeni söz bənövşəyi, lavanda fonlu, alt xəttli, yanında kiçik “YENİ”; toxunanda məna + səs pəncərəsi (“YENİ SÖZ”, “BU CÜMLƏDƏ”, “Lüğətimə əlavə olundu”); cavab “Köməklə” olmur; variantın içindəki yeni sözə toxunanda variant seçilmir; söz Lüğətim-də var; sonrakı ekranda söz adi (nöqtəli alt xətt). iPhone və Android-də “YENİ” nişanının yeri və alt xəttin rəngi (Android alt xətti mətnin rəngində çəkir).
+- [ ] **Vurğu — indi Bölmə 5 Dərs 1-də yoxla** (bag, key, cup, book) — yeni söz bənövşəyi, lavanda fonlu, alt xəttli, yanında kiçik “YENİ”; toxunanda məna + səs pəncərəsi (“YENİ SÖZ”, “BU CÜMLƏDƏ”, “Lüğətimə əlavə olundu”); cavab “Köməklə” olmur; variantın içindəki yeni sözə toxunanda variant seçilmir; söz Lüğətim-də var; sonrakı ekranda söz adi (nöqtəli alt xətt). iPhone və Android-də “YENİ” nişanının yeri və alt xəttin rəngi (Android alt xətti mətnin rəngində çəkir).
 
 ### 🆕 6–7 dekabr
 - [ ] **Şəhərlər dəyişdi (8 Dek):** Bölmə 2–4-də Bakıdan başqa Azərbaycan şəhəri yoxdur — London, İstanbul, Tbilisi, Berlin, Paris; hərf məşqlərində **Riga** (G/J) və **Tokyo** (K/Q) — bəyənirsən? 59 yeni səs (Chirp): telefonda bir neçəsini dinlə, xüsusən “Tbilisi” tək sözü (Whisper tanımadı, cümlə içində tanıdı) və “paris five at mail dot com”. Bölmə 4-də Tessanın valideynləri Londondadır.
@@ -103,6 +109,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 3. Sənin qərarını gözləyənlər
 
+- [ ] **Bölmə 5 Dərs 1b-də 3 yeni vahid** (kart It's an umbrella. + vurğu book, cup). Xəritənin qaydası “hissədə 4–6”, amma xəritənin öz bölgüsü 1a-ya 4, 1b-yə 3 verir (cəmi 7). `check-unit5`-də istisna kimi yazıldı. Saxlayaq, yoxsa 1b-yə 1 söz əlavə edək (məs. phone-u vurğu kimi yox — bilinir; yeni söz lazımdır)?
 - [ ] “Hərfi oxunuşuna qoş”: artıq variant (pe, xe, ne…) səssizdir — buna görə yanlış olduğu bilinə bilər. Ona da səs verilsin?
 - [ ] Faizlər imtahan, Analiz və lüğət testi ekranlarına qayıtsın?
 - [ ] Google Cloud: 2-step verification **8 dekabra qədər**.
@@ -132,6 +139,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- **8 Dek (axşam):** Bölmə 5, Dərs 1 (1a + 1b, 9 + 10 ekran) xəritəyə görə yazıldı: 3 kart, 4 vurğu sözü, a/an izahı, 3 pool tapşırığı (`src/data/unit5/`), modul 5 və test girişi, `check-unit5.cjs` (xəritədəki kart/vurğu, 4–6 vahid, pool), `unit5-mistakes/d1.cjs`, `canDo` 5-1. `check-all` 38/38 yaşıl. Sonnet agenti yoxladı, düzəlişdən sonra eyni agent yenidən yoxladı. Telefonda yoxlanmayıb.
 - **8 Dek (günorta):** Azərbaycan şəhərləri yalnız Bakı (istifadəçi): Bölmə 2–4 məzmunu (agentlər + yoxlama), 59 yeni səs, köhnə 60 səs silindi (`assets/audio` 44 MB), `scripts/check-cities.cjs`, köhnə dərs sənədi ixracları silindi. Serial: `scripts/serial_mix.py` (Gemini rəyi: fon −6 dB, ducking, fade-in; balans ≥20 dB yoxlanır), hər hissəyə fərqli fon və “Səs mənzərəsi” cədvəli, `docs/SERIAL_HEKAYE.md` qayda 10 (müxtəliflik + şəhərlər), 13-cü hissədə Şəki → adsız dağ kəndi. Yeni miksə Gemini: 2-ci hissə 10/10, 3-cü 9/10.
 - **8 Dek:** Yeni söz vurğusu (Bölmə 5+): maket → B variantı seçildi; kod (`src/data/freshWords.ts`, `TapText`/`WordMarks`, `ChoiceOption.renderLabel`, `DesignLesson`), `check-taught` + `scripts/lib/fresh-words.cjs`, özünü yoxlama `check-fresh-words`. Yeni vurğulanmış sözə toxunmaq “Köməklə” etmir. Qırmızı qayda: yoxlama agentləri çətinliyə görə (Opus/Sonnet/Haiku). Telefonda yoxlanmayıb.
 - **8 Dek:** Serial 3-cü hissə “Yağışdan qaçanlar”: ssenari (`docs/serial/hisse-03.md`; iki agent yoxladı — 4 səs → 3, diktor səsi çıxdı, digər düzəlişlər), səs (`audio/serial/hisse-03.mp3` + `.json`, 74 san, Gemini 9/10). 2-ci hissəyə Gemini rəyi (8.5/10) və iki düzəliş. AI zəng sona saxlandı. Serial tərcümələrində Bye = “Hələlik”, Goodbye = “Görüşənədək” (dərslərdəki kimi; 1–3-cü hissələr).

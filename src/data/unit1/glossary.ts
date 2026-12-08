@@ -173,6 +173,8 @@ export const GLOSSARY: Record<string, Gloss> = {
   student: { az: 'tələbə' },
   doctor: { az: 'həkim' },
   engineer: { az: 'mühəndis' },
+  pen: { az: 'qələm' },
+  umbrella: { az: 'çətir' },
 };
 
 /** Words of an English sentence, as they appear (without punctuation). */

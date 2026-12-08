@@ -79,6 +79,20 @@ export const modules: Module[] = [
     finalReviewId: 'a1_en_b4_d8',
     hasSpeakingPractice: false,
   },
+  {
+    // docs/BOLME_5_XERITESI.md — 8 map lessons, written one by one (8 Dec 2026: Dərs 1 = 2 parts). Add each new part here.
+    id: 'module_5',
+    title: 'Things and colors',
+    titleAz: 'Əşyalar və rənglər',
+    description: '8 dərs: bu nədir, bu kimindir, harada, rənglər, xahiş etmək, mesaj və bölmə söhbəti',
+    language: 'en',
+    level: 'A1',
+    order: 5,
+    phase: 1,
+    icon: '🎒',
+    lessonIds: ['a1_en_b5_d1', 'a1_en_b5_d1_2'],
+    hasSpeakingPractice: false,
+  },
 ];
 
 // ═══════════════════════════════════════

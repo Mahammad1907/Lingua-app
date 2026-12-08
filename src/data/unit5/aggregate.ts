@@ -1,0 +1,8 @@
+// Müəllim izahı cards and Qaydalar names of Bölmə 5 (each lesson file exports its explains and `ruleMeta`).
+import type { ExplainCard } from '../designLessonTypes';
+import { explains2 as e_lesson1_2, ruleMeta as r_lesson1 } from './lesson1';
+
+export const unit5Explains: Record<string, { after: string; card: ExplainCard }[]> = {
+  a1_en_b5_d1_2: e_lesson1_2,
+};
+export const unit5RuleMeta = { ...r_lesson1 };

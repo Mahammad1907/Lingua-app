@@ -21,7 +21,7 @@ Bir gün ərzində: səhər İlora evdə açarını, telefonunu axtarır; Tessa 
 
 ## 2. Dərslər — id-lər `a1_en_b5_d1 … d8`, imtahan `a1_en_b5_exam` (order 77-dən; hissələr yazılanda `…a/…b`)
 
-### Dərs 1 — Bu nədir? (What's this?) — 2 hissə (1a, 1b)
+### Dərs 1 — Bu nədir? (What's this?) — 2 hissə (1a, 1b) — ✅ yazıldı 8 Dek (`src/data/unit5/lesson1.ts`, pool `pools.ts`)
 - **Kart (3):** What's this? · It's a pen. · It's an umbrella.
 - **Vurğu:** 1a — bag · key · 1b — book · cup (umbrella kartda)
 - **Götürür → Əlavə edir:** Bölmə 4-dən This is…, What's…?, a/an (a doctor, an engineer) → indi əşyalarla; a/an tam izah.
