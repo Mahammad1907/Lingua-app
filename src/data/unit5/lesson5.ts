@@ -183,9 +183,9 @@ export const lesson5: DesignLesson = {
       review: {
         title: 'Söhbəti sırala', why: 'Sual, cavab, rəng sualı və rəng düz sıradadır.', hint: 'Əvvəl “sənindir?”, sonra cavab; rəng sualından sonra rəng gəlir.',
         prompt: 'Ofisdə {G} masada bir fincan tapır.\nBalonlara toxun, söhbəti sıraya düz.',
-        rows: [{ en: '1', az: 'Is this your cup?', from: 'G' }, { en: '2', az: "No, it isn't.", from: 'B' }, { en: '3', az: 'What color is it?', from: 'G' }, { en: '4', az: "It's black.", from: 'B' }],
+        rows: [{ en: '1', az: 'Is this your cup?', from: 'G' }, { en: '2', az: "No, it isn't.", from: 'B' }, { en: '3', az: 'What color is it?', from: 'G' }, { en: '4', az: "It's red.", from: 'B' }],
         extra: [],
-        variants: [other('Söhbətin sırası düz deyil.', ex("Is this your cup? → No, it isn't. → What color is it? → It's black.", 'Hər sualdan sonra onun cavabı gəlir.', "What color is it? — It's black.", "Is this your cup? — No, it isn't."))],
+        variants: [other('Söhbətin sırası düz deyil.', ex("Is this your cup? → No, it isn't. → What color is it? → It's red.", 'Hər sualdan sonra onun cavabı gəlir.', "What color is it? — It's red.", "Is this your cup? — No, it isn't."))],
       },
     },
     {
@@ -249,18 +249,18 @@ export const lesson5_2: DesignLesson = {
     {
       type: 'choice', id: 'u5d5_c22', number: 3, title: 'Cavabı seç', why: 'Çətir qırmızı deyil, mavidir: No, it’s blue.', hint: 'Çətir qırmızıdırmı? Tək rəngdən əvvəl a lazımdırmı?',
       prompt: '{F} rəfdən mavi çətir götürür. {G} uzaqdan soruşur: “Is it red?”\n{F} nə cavab verir?',
-      options: ["No, it's blue.", "Yes, it's blue.", "Yes, it's a blue."], answer: "No, it's blue.",
+      options: ["No, it's blue.", "Yes, it's red.", "No, it's a blue."], answer: "No, it's blue.",
       variants: [
-        pick("Yes, it's blue.", 'Çətir qırmızı deyil — “yox” lazımdır.', ex("No, it's blue.", 'Sual “qırmızıdır?” idi; çətir mavidir, ona görə No.', "Is it red? — No, it's blue.", "Is it red? — No, it's blue.")),
-        pick("Yes, it's a blue.", 'Çətir qırmızı deyil, həm də tək rəngdən əvvəl a gəlmir.', ex("No, it's blue.", 'Çətir mavidir — No; tək rəngdən əvvəl a yoxdur.', "It's blue. — düzdür; It's a blue. — olmur.", "Is it red? — No, it's blue.")),
+        pick("Yes, it's red.", 'Çətir qırmızı deyil, mavidir.', ex("No, it's blue.", 'Sual “qırmızıdır?” idi; çətir mavidir, ona görə No və əsl rəng.', "Is it red? — No, it's blue.", "Is it red? — No, it's blue.")),
+        pick("No, it's a blue.", 'Tək rəngdən əvvəl a gəlmir.', ex("No, it's blue.", 'Tək rəngdən əvvəl a yoxdur.', "It's blue. — düzdür; It's a blue. — olmur.", "Is it red? — No, it's blue.")),
       ],
       review: {
         title: 'Cavabı seç', why: 'Çanta ağ deyil, mavidir: No, it’s blue.', hint: 'Çanta ağdırmı? Tək rəngdən əvvəl a lazımdırmı?',
         prompt: 'Ofisdə {G} mavi çanta tapır. {B} soruşur: “Is it white?”\n{G} nə cavab verir?',
-        options: ["Yes, it's a blue.", "No, it's blue.", "Yes, it's blue."], answer: "No, it's blue.",
+        options: ["No, it's a blue.", "No, it's blue.", "Yes, it's white."], answer: "No, it's blue.",
         variants: [
-          pick("Yes, it's blue.", 'Çanta ağ deyil — “yox” lazımdır.', ex("No, it's blue.", 'Sual “ağdır?” idi; çanta mavidir, ona görə No.', "Is it white? — No, it's blue.", "Is it white? — No, it's blue.")),
-          pick("Yes, it's a blue.", 'Çanta ağ deyil, həm də tək rəngdən əvvəl a gəlmir.', ex("No, it's blue.", 'Çanta mavidir — No; tək rəngdən əvvəl a yoxdur.', "It's blue. — düzdür; It's a blue. — olmur.", "Is it white? — No, it's blue.")),
+          pick("Yes, it's white.", 'Çanta ağ deyil, mavidir.', ex("No, it's blue.", 'Sual “ağdır?” idi; çanta mavidir, ona görə No və əsl rəng.', "Is it white? — No, it's blue.", "Is it white? — No, it's blue.")),
+          pick("No, it's a blue.", 'Tək rəngdən əvvəl a gəlmir.', ex("No, it's blue.", 'Tək rəngdən əvvəl a yoxdur.', "It's blue. — düzdür; It's a blue. — olmur.", "Is it white? — No, it's blue.")),
         ],
       },
     },
