@@ -90,7 +90,7 @@ export const modules: Module[] = [
     order: 5,
     phase: 1,
     icon: '🎒',
-    lessonIds: ['a1_en_b5_d1', 'a1_en_b5_d1_2'],
+    lessonIds: ['a1_en_b5_d1', 'a1_en_b5_d1_2', 'a1_en_b5_d2'],
     hasSpeakingPractice: false,
   },
 ];

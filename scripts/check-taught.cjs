@@ -100,7 +100,8 @@ for (const raw of designLessons) {
   for (const t of raw.pool ?? []) for (const v of lesson.vocabulary || []) if (v.teachCard === t.id) problems.push(`Dərs ${lesson.order} ${t.id} (pool): pool tapşırığı yeni söz öyrədə bilməz (“${v.word}”)`);
   for (const card of lesson.cards) if (L.isTask(card) && card.review) check(card, L.reviewTask(lesson, card.id), ' (təkrar)');
   // Repeat pool (3 Dec 2026): pool tasks come after the whole lesson, so they may use every word the lesson taught.
-  for (const t of raw.pool ?? []) if (L.isTask(t)) { check(t, t, ' (pool)'); if (t.review) check(t, L.reviewTask(lesson, t.id), ' (pool, təkrar)'); }
+  // The pool is checked with the names filled in (as the screen shows it), like the lesson's own cards.
+  for (const t of lesson.pool ?? []) if (L.isTask(t)) { check(t, t, ' (pool)'); if (t.review) check(t, L.reviewTask(lesson, t.id), ' (pool, təkrar)'); }
   here.forEach(w => known.add(w));
 }
 

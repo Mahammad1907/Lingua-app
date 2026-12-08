@@ -3,6 +3,7 @@
 // Cards are written in their final order in each lesson file; numbered() only renumbers them 1…n.
 import type { DesignLesson } from '../designLessonTypes';
 import { lesson1, lesson1_2 } from './lesson1';
+import { lesson2 } from './lesson2';
 import { unit5Pools } from './pools';
 import { withPools } from '../poolBuild';
 
@@ -11,6 +12,6 @@ export function numbered(lesson: DesignLesson): DesignLesson {
 }
 
 // Order 77 on: right after the Bölmə 4 exam (order 76).
-export const unit5Lessons: DesignLesson[] = [lesson1, lesson1_2].map(numbered).map(withPools(unit5Pools));
+export const unit5Lessons: DesignLesson[] = [lesson1, lesson1_2, lesson2].map(numbered).map(withPools(unit5Pools));
 // The Bölmə 5 exam is written after Dərs 8.
 export const unit5Exam: DesignLesson[] = [];

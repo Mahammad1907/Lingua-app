@@ -17,7 +17,7 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 ## 0. Layihə və istifadəçi
 
 - **BilTalk**: Azərbaycan dilində danışanlara ingilis dili öyrədən mobil tətbiq. A1, “CEFR A1 təsvirlərinə əsaslanır” — “CEFR sertifikatlı” deyilmir. Auditoriya **böyüklərdir** (kurs, iş, kafe, küçə — “sinifdə uşaq” yox).
-- Kurs planı: A1 10 bölmə, A2 14, B1 18, B2 20. Hazırdır: **Bölmə 1–4** (`src/data/lesson1Design.ts`, `src/data/unit1..unit4/`); Bölmə 5 yazılır (`src/data/unit5/`, 8 Dek: Dərs 1).
+- Kurs planı: A1 10 bölmə, A2 14, B1 18, B2 20. Hazırdır: **Bölmə 1–4** (`src/data/lesson1Design.ts`, `src/data/unit1..unit4/`); Bölmə 5 yazılır (`src/data/unit5/`, 8 Dek: Dərs 1, Dərs 2).
 - Repo `Mahammad1907/Lingua-app`, iş branch-i **`claude/lesson1-new-screens`** (bütün iş yalnız bura gedir).
 - Stack: Expo, React Native, expo-router, zustand (AsyncStorage), expo-speech, expo-image, react-native-svg, reanimated, Nunito şrifti.
 - İstifadəçi tək işləyir (müəllim, ana dilli yoxlayıcı, test edən adam yoxdur). Windows 10 PowerShell, iPhone (Expo Go), evdə Android telefon.
@@ -277,6 +277,7 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 | 8 Dek | **Azərbaycan şəhərləri yalnız Bakı** (istifadəçi): Bölmə 2–4-də Gəncə, Sumqayıt, Şəki və b. → London, İstanbul, Tbilisi, Berlin, Paris; G/J hərf məşqi Riga, K/Q məşqi Tokyo; e-poçt ganja5 → paris5. 59 yeni səs (Chirp), köhnələri silindi, `assets/audio` 44 MB qaldı. `scripts/check-cities.cjs` (`check-all`-da). Serialın 3-cü hissəsində turist “Hello, Baku!” deyir. **Serial miksi:** `scripts/serial_mix.py` — fon/effekt −6 dB, danışıqda ducking, fade-in, balans 20 dB-dən az olsa yığmır; hər hissənin səs mənzərəsi fərqlidir (`docs/SERIAL_HEKAYE.md` qayda 10). Köhnə `docs/dersler/Bolme2–4_Ders_N.md` ixracları (bölünmədən əvvəlki) silindi. |
 | 8 Dek | **Qırmızı qayda (§1.16):** yoxlama agentləri işin çətinliyinə görə seçilir — Opus çətin, Sonnet orta, Haiku sadə iş. Yeni söz vurğusu: B variantı seçildi (lavanda fon + bənövşəyi + alt xətt + “YENİ” nişanı); yeni vurğulanmış sözə toxunmaq cavabı “Köməklə” etmir. |
 | 8 Dek | **Kodla çəkilmiş “Səhnədə tap”** (Bölmə 5): `drawn` sahəsi (otaq/rəf, 3 yer, nömrə əşyanın yanında, seçiləndə halqa), `DrawnScene` (60%-dən kiçilmir — istifadəçinin icazəsi ilə), `check-drawn` (3 variant, nömrə arası, kənar, əşyanın üstünə düşməmək, təxmin olunmamaq, Azərbaycanca adlar). Dinləmə əvəzinə oxu (kiçik telefona sığsın). Yoxlama siyahısı `docs/YOXLAMA_SIYAHISI.md`; limitə qənaət qaydası §1.18. |
+| 8 Dek (gec) | **Bölmə 5 Dərs 2** yazıldı (bir hissə + pool): kafedə qalan əşyalar — What's that? və sahiblik ’s (It's Lamir's.); izah: ’s = -ın/-in, It's-dəki ’s-dən fərqi, this ↔ that. `check-taught` pool-u adlar yerinə qoyulmuş halda yoxlayır. |
 | 8 Dek (axşam) | **Bölmə 5 Dərs 1** yazıldı (1a, 1b + pool): Tessa ilə “What's this?” məşq oyunu; a/an izahı Bölmə 4-ün a doctor / an engineer-indən davam edir. Bölmə 5 test girişinə əlavə olundu. Yeni `check-unit5` xəritəni (kart, vurğu, 4–6 vahid, pool) yoxlayır; Qərar: izah kartı olan hissədə 3 vahid də olar (1b belə qalır). Yoxlama siyahısına 9a (hekayə ardıcıllığı) və 9b (başqa düz cavab) əlavə olundu. |
 | 4 Dek | İstifadəçi: tapşırıq şəkli yer olanda kart enində (280×156 nisbəti saxlanır) və boşluq şəklin üstü/altı arasında bölünür; sığmırsa 280×156 (2 Dek “sabit çərçivə” qərarını dəyişir). Forma üzlüyü, öyrənmə kartı və “Səhnədə tap” dəyişmədi. Telefonda yoxlanmayıb. |
 | 2 Dek | **Şəkil hər ekranda eyni** (istifadəçi): `PictureBand` — sabit çərçivə 280×156 pt (`PIC_W`×`PIC_H`), ortada, küncləri 22 (kartlar kimi), şəkil çərçivəni doldurur (1200×805 şəkillərdə yuxarı/aşağıdan nazik kənar kəsilir), bulanıq fon və solan kənar yoxdur; heç vaxt kiçilmir (tapşırıq şəkli, Yeni söz/Öyrən kartı). Formada şəkil formanın başıdır, başlıq şəklin üstündə. **Kömək** hər ekranda növ çipinin yanında (söhbət/danışıq/boşluq ekranlarında öz yerində qalır). Səhnədə tap və xəritə əvvəlki kimi kiçilə bilir. Maket: dizayn kanvası “Şəkil ölçüsü”. Telefonda yoxlanmayıb. |
@@ -346,7 +347,7 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 
 **Sonraya saxlanılıb (sıra ilə)**
 0. ⚠ Bölmə 5-dən səslərin internetdən yüklənməsi — §3.7 (Bölmə 5-in səsindən əvvəl).
-6. Bölmə 5+ yazılması — Bölmə 5 Dərs 1 hazırdır (8 Dek); növbəti: Dərs 2.
+6. Bölmə 5+ yazılması — Bölmə 5 Dərs 1 və Dərs 2 hazırdır (8 Dek); növbəti: Dərs 3.
 7. Şəkillər (hamısı birdən, `SEKIL_SIYAHISI.md`) və səsləndirmə (hər personaj üçün TTS səsi, fayllar buludda).
 8a. **“Daha çox soruş”** (25 Nov qərarı): “Mənə başa sal” hazır, yoxlanmış izah olaraq qalır; altında AI ilə əlavə sual düyməsi — indi yalnız “tezliklə” yer tutucusu (`LessonSheets.tsx`), AI serveri qurulanda işə düşür (AI müəllim və AI zəng ilə eyni server; izahın və dərsin sözlərinə əsaslanır).
 8. AI zəng: real AI API, pullu server; əvvəl maket (gələn zəng / danışıq / zəng bitdi); yalnız öyrədilmiş sözlərlə.

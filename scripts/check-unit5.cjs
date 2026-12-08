@@ -31,12 +31,13 @@ const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
 const all = [...unit5Lessons, ...unit5Exam].filter(l => !only || only.includes(l.id));
 // Lessons are written one by one; this list grows with them (final: 8 map lessons, at most 3 parts each, then the exam).
 const numbers = unit5Lessons.map(l => `${l.number}${l.part ?? ''}`);
-assert.deepEqual(numbers, ['11', '12'], `map numbers/parts: ${numbers}`);
+assert.deepEqual(numbers, ['11', '12', '2'], `map numbers/parts: ${numbers}`);
 assert.ok(unit5Exam.length <= 1, 'Bölmə 5 exam');
 // The map (docs/BOLME_5_XERITESI.md §2): Yeni söz cards (phrases) and highlighted words of each part, exactly.
 const MAP = {
   a1_en_b5_d1: { cards: ["What's this?", "It's a pen."], fresh: ['bag', 'key'] },
   a1_en_b5_d1_2: { cards: ["It's an umbrella."], fresh: ['cup', 'book'] },
+  a1_en_b5_d2: { cards: ["What's that?", "It's {NE:B}'s."], fresh: ['laptop', 'notebook', 'wallet'] },
 };
 // 4–6 new units per part (map rule); a part with a Müəllim izahı card may have 3 (user, 8 Dec 2026: the rule itself is a load).
 const hasExplain = l => l.cards.some(c => c.type === 'explain') || (unit5Explains[l.id] || []).length > 0;
@@ -173,4 +174,6 @@ console.log(`PASS: Bölmə 5 (${unit5Lessons.length} lesson parts${unit5Exam.len
 
 // Checklist 9b (8 Dec 2026): other RIGHT answers a real speaker would give are accepted, not marked wrong.
 const accepts = (id, value) => assert.equal(L.gradeText(find(id), value, true).status, 'correct', `${id}: “${value}” must be accepted`);
-for (const [id, v] of [['u5d1_c09', "It's my phone."], ['u5d1_c09', 'A phone.'], ['u5d1_c28', "It's her bag."], ['u5d1_c28', 'It is a bag.'], ['u5d1_c21', 'What is it?'], ['u5d1_c21', 'What is this?'], ['u5d1_c21', "What's that?"]]) accepts(id, v);
+for (const [id, v] of [['u5d1_c09', "It's my phone."], ['u5d1_c09', 'A phone.'], ['u5d1_c28', "It's her bag."], ['u5d1_c28', 'It is a bag.'], ['u5d1_c21', 'What is it?'], ['u5d1_c21', 'What is this?'], ['u5d1_c21', "What's that?"],
+  ['u5d2_c04', 'What is that?'], ['u5d2_c04', 'What is it?'], ['u5d2_c09', "No, it's Lamir's."], ['u5d2_c09', "It's Lamir's cup."], ['u5d2_c09', "No, it is not. It is Lamir's."], ['u5d2_c09', 'Lamirs.'],
+  ['u5d2_c12', 'Lamir, is this your laptop?'], ['u5d2_c12', 'Hi! Is that your laptop?']]) accepts(id, v);

@@ -11,6 +11,12 @@ Son yenilənmə: **8 dekabr 2026**.
 ### 🆕 8 dekabr — kodla çəkilmiş “Səhnədə tap”
 - [ ] **Bölmə 5-in Dərs 3a (otaq) və Dərs 5a (rəf) tapşırıqları yazılandan sonra yoxla:** səhnə sürüşmədən sığır (kiçik telefonda da); 3 nömrə əşyaların yanında, kəsilmir; toxunanda nömrə bənövşəyi + yerin ətrafında halqa; Yoxla → yaşıl/qırmızı; ekran oxuyucu “2: stulun altı” deyir. Kod: `DrawnScene` (TaskScreens.tsx), yoxlama `check-drawn`.
 
+### 🆕 8 dekabr (gec) — Bölmə 5, Dərs 2 “Bu sənindir?”
+- [ ] **Dərs 2 xəritədə açılır** (Bölmə 5, Dərs 1-dən sonra, bir hissə, 11 ekran). Səs faylı yoxdur — ▶ telefonun öz səsi ilə.
+- [ ] Kartlar “What's that?”, “It's Lamir's.”, sonra **’s izahı** (3 bölmə: Lamir's bag / Tessa's cup / Ilora's key → iki ’s-i qarışdırma → this və that) — izah ekranı sığır? Vurğu **laptop** (c05 variantlarında), **notebook** (c08 dialoqunda), **wallet** (c10 çatında).
+- [ ] Danışıq: “What's that?” / “What is it?” (c04), “No, it isn't. It's Lamir's.” / “It's Lamir's cup.” (c09) tanınır; “What's this?” (uzaqdakı əşya), “It's Lamir.”, “It's Lamir cup.” qəbul olunmur. Telefon “Lamir's”-i necə yazır (Lamirs, Lamia's)?
+- [ ] Yazı: c10 söz kartları (“No, it's Lamir's.”), c12 mesaj “Is this your laptop?” — “Lamir, is this your laptop?” də qəbul olunur.
+
 ### 🆕 8 dekabr (axşam) — Bölmə 5, Dərs 1 “Bu nədir?” (1a, 1b)
 - [ ] **Bölmə 5 xəritədə açılır** (test girişi `[1, 2, 3, 4, 5]`): “Əşyalar və rənglər”, Dərs 1-in iki hissəsi. Səs faylı hələ yoxdur — ▶ telefonun öz səsi ilə oxuyur (gözlənilən).
 - [ ] **1a:** Tessa “What's this?” oyunu; “It's a pen.” kartı; vurğu **bag** (c05 variantlarında), **key** (c07 dialoqunda). Dialoqlu “Söhbəti tamamla”, şəkilli “Mesaj yaz” (Lamirin şəkli), “Cavab cütü” sığır?
@@ -138,6 +144,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- **8 Dek (gec):** Bölmə 5, Dərs 2 “Bu sənindir?” (bir hissə, 11 ekran) xəritəyə görə yazıldı: kart What's that? və It's Lamir's., vurğu laptop / notebook / wallet, ’s və this/that izahı, 3 pool tapşırığı (idman zalı, avtobus, ofis), `unit5-mistakes/d2.cjs`, `canDo` 5-2, modul 5. `check-taught` pool-u adlar yerinə qoyulmuş halda yoxlayır (ekrandakı kimi; əvvəl `{NE:B}` kimi işarələri oxuyurdu — zəiflətmə deyil). `check-all` 38/38 yaşıl. Telefonda yoxlanmayıb.
 - **8 Dek (gec):** Qərar: Müəllim izahı kartı olan hissədə 3 yeni vahid də olar (Bölmə 5 xəritəsi, `check-unit5`); 1b belə qalır. Dərs 1-də hekayə ziddiyyətləri və başqa düz cavablar düzəldildi; yoxlama siyahısına 9a, 9b.
 - **8 Dek (axşam):** Bölmə 5, Dərs 1 (1a + 1b, 9 + 10 ekran) xəritəyə görə yazıldı: 3 kart, 4 vurğu sözü, a/an izahı, 3 pool tapşırığı (`src/data/unit5/`), modul 5 və test girişi, `check-unit5.cjs` (xəritədəki kart/vurğu, 4–6 vahid, pool), `unit5-mistakes/d1.cjs`, `canDo` 5-1. `check-all` 38/38 yaşıl. Sonnet agenti yoxladı, düzəlişdən sonra eyni agent yenidən yoxladı. Telefonda yoxlanmayıb.
 - **8 Dek (günorta):** Azərbaycan şəhərləri yalnız Bakı (istifadəçi): Bölmə 2–4 məzmunu (agentlər + yoxlama), 59 yeni səs, köhnə 60 səs silindi (`assets/audio` 44 MB), `scripts/check-cities.cjs`, köhnə dərs sənədi ixracları silindi. Serial: `scripts/serial_mix.py` (Gemini rəyi: fon −6 dB, ducking, fade-in; balans ≥20 dB yoxlanır), hər hissəyə fərqli fon və “Səs mənzərəsi” cədvəli, `docs/SERIAL_HEKAYE.md` qayda 10 (müxtəliflik + şəhərlər), 13-cü hissədə Şəki → adsız dağ kəndi. Yeni miksə Gemini: 2-ci hissə 10/10, 3-cü 9/10.

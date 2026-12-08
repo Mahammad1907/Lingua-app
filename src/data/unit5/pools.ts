@@ -24,4 +24,23 @@ export const unit5Pools: Record<string, TaskWithReview[]> = {
       choiceTask('Nə soruşursan?', 'What’s this? — əşyanın nə olduğunu soruşur.', '{B:gen} otağında, rəfdə tanımadığın başqa bir əşya var.\n{B:abl} nə soruşursan?', ["Who's this?", "What's this?", 'What this?'], "What's this?",
         { 'What this?': 'Sualda is lazımdır: What’s this?', "Who's this?": 'Who’s this? adamı soruşur, əşyanı yox.' }, ex("What's this?", 'Əşyanın nə olduğunu What’s this? ilə soruşursan.', "What's this? — əşya; Who's this? — adam.", "What's this? — It's a pen."), { hint: 'Diqqət et: rəfdəki şey adam deyil — sualın düz qurulmasına bax.' })),
   ],
+
+  // Dərs 2 — What's that? · It's Lamir's. · laptop · notebook · wallet. Vəziyyətlər: idman zalı; avtobus; ofis masası.
+  a1_en_b5_d2: [
+    task('b5_d2_p1',
+      choiceTask('Cavabı seç', '{NE:B}’s — {B:gen}: ’s kimin olduğunu deyir.', 'İdman zalında skamyada pul kisəsi qalıb. {F} onu göstərib səndən soruşur: “Is this your wallet?”\nBu, {B:gen} pul kisəsidir. Nə cavab verirsən?', ["No, it's {NE:B}.", "No, it's {NE:B}'s.", "No, he's {NE:B}'s."], "No, it's {NE:B}'s.",
+        { "No, it's {NE:B}.": 'Kimin olduğunu ’s deyir: {NE:B}’s.', "No, he's {NE:B}'s.": 'Əşya üçün he yox, it deyilir.' }, ex("No, it's {NE:B}'s.", 'Kimin olduğunu ad + ’s ilə deyirsən; əşya üçün it.', "It's {NE:B}'s. — {B:gen}; It's {NE:B}. — başqa məna.", "Is this your wallet? — No, it's {NE:B}'s."), { hint: 'Əşya kimindir? Adın sonunda nə olmalıdır?' }),
+      choiceTask('Cavabı seç', '{NE:G}’s — {G:gen}: ’s kimin olduğunu deyir.', 'İdman zalında skamyada dəftər qalıb. {F} onu göstərib səndən soruşur: “Is this your notebook?”\nBu, {G:gen} dəftəridir. Nə cavab verirsən?', ["No, she's {NE:G}'s.", "No, it's {NE:G}.", "No, it's {NE:G}'s."], "No, it's {NE:G}'s.",
+        { "No, it's {NE:G}.": 'Kimin olduğunu ’s deyir: {NE:G}’s.', "No, she's {NE:G}'s.": 'Əşya üçün she yox, it deyilir.' }, ex("No, it's {NE:G}'s.", 'Kimin olduğunu ad + ’s ilə deyirsən; əşya üçün it.', "It's {NE:G}'s. — {G:gen}; It's {NE:G}. — başqa məna.", "Is this your notebook? — No, it's {NE:G}'s."), { hint: 'Diqqət et: dəftər adam deyil — cavab nə ilə başlamalıdır?' })),
+    task('b5_d2_p2',
+      choiceTask('Nə soruşursan?', 'What’s that? — uzaqdakı əşyanı soruşur.', 'Avtobusdasan. Arxa oturacaqda, səndən uzaqda bir əşya qalıb. {F} o oturacağın yanındadır.\n{F:abl} nə soruşursan?', ["What's this?", "What's that?", "Who's that?"], "What's that?",
+        { "What's this?": 'Əşya uzaqdadır: that.', "Who's that?": 'Who’s adam üçündür; əşya üçün What’s.' }, ex("What's that?", 'Uzaqdakı əşyanı What’s that? ilə soruşursan.', "What's this? — yaxında; What's that? — uzaqda.", "What's that? — It's a bag."), { hint: 'Əşya yaxındadır, yoxsa uzaqda?' }),
+      choiceTask('Nə soruşursan?', 'What’s that? — uzaqdakı əşyanı soruşur.', 'Avtobusdasan. Qapının yanında, səndən uzaqda bir əşya qalıb. {G} qapının yanında dayanıb.\n{G:abl} nə soruşursan?', ["Who's that?", "What's that?", "What's this?"], "What's that?",
+        { "What's this?": 'Əşya uzaqdadır: that.', "Who's that?": 'Who’s adam üçündür; əşya üçün What’s.' }, ex("What's that?", 'Uzaqdakı əşyanı What’s that? ilə soruşursan.', "What's this? — yaxında; What's that? — uzaqda.", "What's that? — It's an umbrella."), { hint: 'Soruşduğun şey adamdır, yoxsa əşya? Yaxında, yoxsa uzaqda?' })),
+    task('b5_d2_p3',
+      matchTask('Kim nə dedi?', 'Hər cümlədə başqa sahib və əşya var.', [{ en: "It's {NE:F}'s laptop.", az: 'Bu, {F:gen} noutbukudur.', from: 'G' }, { en: "It's {NE:B}'s notebook.", az: 'Bu, {B:gen} dəftəridir.', from: 'F' }, { en: "It's {NE:G}'s cup.", az: 'Bu, {G:gen} fincanıdır.', from: 'B' }], ['Bu, {B:gen} fincanıdır.'],
+        'Hər cümlədə ’s-dən əvvəlki ad sahibi, ondan sonrakı söz əşyanı deyir.', "{NE:F}'s laptop — {F:gen} noutbuku; {NE:B}'s notebook — {B:gen} dəftəri.", "It's {NE:B}'s notebook.", 'Ofisdə masanın üstündə əşyalar var. {G}, {F} və {B} kimin nəyi olduğunu deyir.\nHər cümləyə mənasını qoş.'),
+      matchTask('Kim nə dedi?', 'Hər cümlədə başqa sahib və əşya var.', [{ en: "It's {NE:G}'s wallet.", az: 'Bu, {G:gen} pul kisəsidir.', from: 'B' }, { en: "It's {NE:F}'s pen.", az: 'Bu, {F:gen} qələmidir.', from: 'G' }, { en: "It's {NE:B}'s book.", az: 'Bu, {B:gen} kitabıdır.', from: 'F' }], ['Bu, {G:gen} kitabıdır.'],
+        'Hər cümlədə ’s-dən əvvəlki ad sahibi, ondan sonrakı söz əşyanı deyir.', "{NE:G}'s wallet — {G:gen} pul kisəsi; {NE:F}'s pen — {F:gen} qələmi.", "It's {NE:F}'s pen.", 'Ofisdə iş günü bitib, masada əşyalar qalıb. {G}, {F} və {B} kimin nəyi olduğunu deyir.\nHər cümləyə mənasını qoş.')),
+  ],
 };

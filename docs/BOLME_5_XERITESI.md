@@ -30,7 +30,7 @@ Bir gün ərzində: səhər İlora evdə açarını, telefonunu axtarır; Tessa 
 - **Səhv:** “It's umbrella” (a/an atmaq), “It's a umbrella”, “What this?”, “This is pen”; oxunuş: key → “kei” deyil “ki”, umbrella vurğusu (um-BRE-la).
 - **İzah kartı (1):** a / an — hərfə yox, **səsə** görə: an umbrella, a bag (Bölmə 4 Dərs 7-nin davamı).
 
-### Dərs 2 — Bu sənindir? (Is this your cup?)
+### Dərs 2 — Bu sənindir? (Is this your cup?) — ✅ yazıldı 8 Dek (`src/data/unit5/lesson2.ts`, bir hissə, pool `pools.ts`)
 - **Kart (2):** What's that? · It's Lamir's.
 - **Vurğu (3):** laptop · notebook · wallet
 - **Götürür → Əlavə edir:** Dərs 1-in əşyaları + Bölmə 4-ün “Is this your …? — Yes, it is. / No, it isn't.” (artıq bilinir, kart yox) → əşyalarla; yeni: “What's that?” (that bilinir — “Is that right?”; burada yeni məna: uzaqdakı əşya), sahiblik 's.
