@@ -117,7 +117,7 @@ export const lesson3: DesignLesson = {
       gap: { speaker: 'F', before: "It's", after: 'the table.' },
       options: ['on', 'in', 'at'], answer: 'on',
       variants: [
-        pick('in', 'in — içində; masanın üstü üçün on.', ex('on', 'Azərbaycancada “masada” deyirik; ingiliscə üstündə — on, içində — in.', "It's on the table. — üstündə; It's in the bag. — içində.", "It's on the table.")),
+        pick('in', 'Masanın üstü üçün on deyilir.', ex('on', 'Əşya masanın üstündədirsə, on the table deyirsən.', "It's on the table. — düzdür; It's in the table. — burada olmur.", "It's on the table.")),
         pick('at', 'Masanın üstü üçün on deyilir.', ex('on', 'Əşya masanın üstündədirsə, on the table deyirsən.', "It's on the table. — düzdür; It's at the table. — burada olmur.", "It's on the table.")),
       ],
       review: {
@@ -127,7 +127,7 @@ export const lesson3: DesignLesson = {
         gap: { speaker: 'G', before: "It's", after: 'the table.' },
         options: ['at', 'on', 'in'], answer: 'on',
         variants: [
-          pick('in', 'in — içində; masanın üstü üçün on.', ex('on', 'Azərbaycancada “masada” deyirik; ingiliscə üstündə — on, içində — in.', "It's on the table. — üstündə; It's in the bag. — içində.", "It's on the table.")),
+          pick('in', 'Masanın üstü üçün on deyilir.', ex('on', 'Əşya masanın üstündədirsə, on the table deyirsən.', "It's on the table. — düzdür; It's in the table. — burada olmur.", "It's on the table.")),
           pick('at', 'Masanın üstü üçün on deyilir.', ex('on', 'Əşya masanın üstündədirsə, on the table deyirsən.', "It's on the table. — düzdür; It's at the table. — burada olmur.", "It's on the table.")),
         ],
       },
@@ -242,10 +242,10 @@ export const lesson3_2: DesignLesson = {
       rule: said(isAt('on', 'chair', 'pen'), "It's on the chair."),
       variants: [...placeMistakes('on', 'chair', "It's on the chair.", "Where's my pen? — It's on the chair."), other("It's on the chair.", ex("It's on the chair.", 'Yeri It’s on the + əşya ilə deyirsən.', "It's on the chair. — üstündə; It's under the chair. — altında.", "Where's my pen? — It's on the chair."))],
       review: {
-        title: 'Səslə cavab', why: 'Fincanın yerini dedin: It’s on the table.', hint: 'Fincan masanın üstündədir: əvvəl “üstündə”, sonra the və masa.',
-        prompt: 'Kafedə {B} fincanını axtarır və səndən soruşur. Sən fincanı görürsən — masanın üstündədir.\nCavab ver.', audio: "Where's my cup?", reply: 'Oh, thanks!',
-        rule: said(isAt('on', 'table', 'cup'), "It's on the table."),
-        variants: [...placeMistakes('on', 'table', "It's on the table.", "Where's my cup? — It's on the table."), other("It's on the table.", ex("It's on the table.", 'Yeri It’s on the + əşya ilə deyirsən.', "It's on the table. — üstündə; It's under the chair. — altında.", "Where's my cup? — It's on the table."))],
+        title: 'Səslə cavab', why: 'Pul kisəsinin yerini dedin: It’s on the table.', hint: 'Pul kisəsi masanın üstündədir: əvvəl “üstündə”, sonra the və masa.',
+        prompt: 'Kafedə {B} pul kisəsini axtarır və səndən soruşur. Sən pul kisəsini görürsən — masanın üstündədir.\nCavab ver.', audio: "Where's my wallet?", reply: 'Oh, thanks!',
+        rule: said(isAt('on', 'table', 'wallet'), "It's on the table."),
+        variants: [...placeMistakes('on', 'table', "It's on the table.", "Where's my wallet? — It's on the table."), other("It's on the table.", ex("It's on the table.", 'Yeri It’s on the + əşya ilə deyirsən.', "It's on the table. — üstündə; It's under the chair. — altında.", "Where's my wallet? — It's on the table."))],
       },
     },
     {
@@ -275,9 +275,9 @@ export const lesson3_2: DesignLesson = {
     },
     {
       type: 'voice', id: 'u5d3_c24', number: 5, title: 'Dinlə və təkrarla', why: 'Cümləni dedin: Here it is!', hint: 'Əvvəl yavaş dinlə: here it is bir nəfəsdə, sevinclə deyilir.',
-      prompt: '{F} {G:gen} açarını tapıb ona verir.\nDinlə, sonra eyni cür de.', audio: 'Here it is!', repeat: { stress: 'Here', note: 'it is birləşir: “hi-ri-tiz”; vurğu here-dədir.', reading: 'hi-ri-tiz' },
+      prompt: '{F} {G:gen} fincanını tapıb ona verir.\nDinlə, sonra eyni cür de.', audio: 'Here it is!', repeat: { stress: 'Here', note: 'it is birləşir: “hi-ri-tiz”; vurğu here-dədir.', reading: 'hi-ri-tiz' },
       rule: said(HERE, 'Here it is!'),
-      variants: [...hereMistakes, other('Here it is!', ex('Here it is!', 'Tapdığını verəndə Here it is! deyirsən.', 'Here it is! — budur; It is here. — buradadır.', "Where's my key? — Here it is!"))],
+      variants: [...hereMistakes, other('Here it is!', ex('Here it is!', 'Tapdığını verəndə Here it is! deyirsən.', 'Here it is! — budur; It is here. — buradadır.', "Where's my cup? — Here it is!"))],
       review: {
         title: 'Dinlə və təkrarla', why: 'Cümləni dedin: Here it is!', hint: 'Sürət düyməsi ilə yavaş dinlə, sonra cümləni bir nəfəsdə de.',
         prompt: 'Kafedə {G} {B:gen} açarını stulun altından götürüb ona verir.\nDinlə, sonra eyni cür de.', audio: 'Here it is!', repeat: { stress: 'Here', note: 'it is birləşir: “hi-ri-tiz”; vurğu here-dədir.', reading: 'hi-ri-tiz' },
