@@ -1,6 +1,6 @@
 # Bölmə 5 — "Əşyalar və rənglər": xəritə
 
-Versiya 1.1 (layihə; Sonnet yoxlamasından sonra düzəldilib) · 8 dekabr 2026 · Status: **istifadəçinin təsdiqini gözləyir**. Mətn `src/data/unit5/` içində yazılacaq.
+Versiya 1.3 (layihə; son yoxlamadan sonra: that, in, zəncir istinadları, D5 kartı, D7 pool; Sonnet yoxlaması + istifadəçinin sualından sonra: glasses → D4, D8 pool, səs asılılığı) · 8 dekabr 2026 · Status: **istifadəçinin təsdiqini gözləyir**. Mətn `src/data/unit5/` içində yazılacaq.
 
 Əsas: `docs/BIRTALK.md` §2 (⚠ gündəlik cümlələr və zəncirvari dərslər; ⚠ yeni sözlər — kart + vurğu; ⚠ `pool`), `docs/DERS_STANDARTI.md`, `docs/IZAH_STANDARTI.md`, `docs/AZ_OYRENEN_SEHVLERI.md`, nümunə: `docs/BOLME_4_XERITESI.md`, `src/data/unit4/`.
 
@@ -12,7 +12,7 @@ Versiya 1.1 (layihə; Sonnet yoxlamasından sonra düzəldilib) · 8 dekabr 2026
 - Bir hissədə 4–6 yeni vahid (kart + vurğu birlikdə); hissə 8–12 ekran; dərs ən çox 3 hissə (+ yekun test addımı). Dərs 8-də və imtahanda yeni söz yoxdur.
 - Personajlar: `{G}` İlora, `{B}` Lamir (“kömək et” tapşırıqlarında səhv edən), `{F}` Tessa (ABŞ). Maskot yalnız müəllim izahında.
 
-**Artıq bilinən (Bölmə 1–4, `check-taught`-un sayından):** This is, What's, It's, Is this your…?, Yes, it is. / No, it isn't., my/your/his/her, Where's (he from), here, in (I live in), at (e-poçtda), that, the, can (Can you spell it?), please, thanks, Sorry, I have / I don't have / Do you have…?, a/an (a brother, a doctor, an engineer), phone (phone number), tea, OK.
+**Artıq bilinən (Bölmə 1–4, `check-taught`-un sayından):** This is, What's, It's, Is this your…?, Yes, it is. / No, it isn't., my/your/his/her, Where's (he from), here, in (I live in), at (e-poçtda), that (Is that right?), the, can (Can you spell it?), please, thanks, Sorry, I have / I don't have / Do you have…?, a/an (a brother, a doctor, an engineer), phone (phone number), tea, OK.
 
 **⚠ Sənin qərarın lazımdır — color / colour:** səs hər yerdə en-US, Tessa ABŞ-dandır, “Mr.” nöqtəli yazılır (Amerika üslubu). Təklif: **color** (Amerika yazılışı). Britaniya yazılışı “colour” izahda bir cümlə ilə qeyd olunur.
 
@@ -32,8 +32,8 @@ Bir gün ərzində: səhər İlora evdə açarını, telefonunu axtarır; Tessa 
 
 ### Dərs 2 — Bu sənindir? (Is this your cup?)
 - **Kart (2):** What's that? · It's Lamir's.
-- **Vurğu (3):** laptop · notebook · glasses (“eynək”, həmişə cəm — yalnız tanıma, cəmin izahı Dərs 4-də)
-- **Götürür → Əlavə edir:** Dərs 1-in əşyaları + Bölmə 4-ün “Is this your …? — Yes, it is. / No, it isn't.” (artıq bilinir, kart yox) → əşyalarla; yeni: that (uzaqdakı), sahiblik 's.
+- **Vurğu (3):** laptop · notebook · wallet
+- **Götürür → Əlavə edir:** Dərs 1-in əşyaları + Bölmə 4-ün “Is this your …? — Yes, it is. / No, it isn't.” (artıq bilinir, kart yox) → əşyalarla; yeni: “What's that?” (that bilinir — “Is that right?”; burada yeni məna: uzaqdakı əşya), sahiblik 's.
 - **Məqsəd:** masada qalan əşyanın kimin olduğunu soruşuram və deyirəm.
 - **Məkan:** dil kafesində dərsdən sonra masada qalan əşyalar.
 - **Səhv:** “It's Lamir bag” (’s atmaq), “It's the bag of Lamir” (kalka), “It's Lamirs”, “Is this you pen?”; It's Lamir's ↔ He's Lamir qarışması; it ↔ he/she sürüşməsi (əşya üçün “he”).
@@ -42,7 +42,7 @@ Bir gün ərzində: səhər İlora evdə açarını, telefonunu axtarır; Tessa 
 ### Dərs 3 — Telefonum haradadır? (Where's my phone?) — 2 hissə (3a, 3b)
 - **Kart (4):** Where's my phone? · It's on the table. · It's under the chair. · Here it is!
 - **Vurğu (2):** 3a — table · 3b — bed (chair kartda)
-- **Götürür → Əlavə edir:** Dərs 1–2-nin əşyaları (“Is this your phone? — No, it isn't. … Where's my phone?”) və Bölmə 3-ün Where's…? → indi yer; in-in yeni mənası (içində: It's in the bag), on, under.
+- **Götürür → Əlavə edir:** Dərs 1–2-nin əşyaları (“Is this your bag? — No, it isn't. It's Lamir's.” → “Where's my bag?”) və Bölmə 3-ün Where's…? → indi yer: on, under (kartda); in — söz bilinir (“I live in”), yeni mənası (içində: It's in the bag) **Müəllim izahı kartında** öyrədilir — izah kartı “in”-li ilk tapşırıqdan **əvvəl** gəlir (`check-taught` izah kartını öyrətmə sayır).
 - **Məqsəd:** itən əşyanı soruşuram, harada olduğunu deyirəm, tapanda “Here it is!”.
 - **Məkan:** səhər evdə, İlora tələsir.
 - **Yeni ekran:** **“Hara qoy?”** — maket təsdiqlənsə: `{B}` deyir “It's under the chair.” → öyrənən telefonu kodla çəkilmiş otaqda deyilən yerə qoyur (dinləyib tapır, oyun deyil).
@@ -51,22 +51,22 @@ Bir gün ərzində: səhər İlora evdə açarını, telefonunu axtarır; Tessa 
 
 ### Dərs 4 — Açarlarım haradadır? — 2 hissə (4a cəm, 4b They're)
 - **4a Kart (1):** Where are my keys?
-- **4a Vurğu (1):** shoes (+ Dərs 1–2-nin sözləri cəmdə: keys, books, pens — yeni söz deyil, cəm forması)
+- **4a Vurğu (2):** shoes · glasses (“eynək” — həmişə cəm: “Where are my glasses?”; heç vaxt “Is this your glasses?”) (+ Dərs 1–2-nin sözləri cəmdə: keys, books, pens — yeni söz deyil, cəm forması)
 - **4b Kart (1):** They're in your bag.
 - **4b Vurğu (1):** jacket (tək əşya ilə “It's…” müqayisəsi üçün)
 - **Götürür → Əlavə edir:** Dərs 3-ün “Where's my phone? — It's on the table.” → 4a: çox əşya: -s, Where are…? → 4b: cavabda They're.
 - **Məqsəd:** bir neçə əşyanı soruşuram və deyirəm.
 - **Məkan:** İlora çıxmazdan əvvəl qapıda; `{B}` kömək edir (və səhv edir).
 - **Yeni ekran:** “Hara qoy?” — ikinci dəfə, cəm əşyalarla.
-- **Səhv:** “Where is my keys?”, “They is”, “It's in your bag” (cəm üçün), “keyes”, “Where are my key?”; oxunuş: they're — th /ð/ (dilin ucu dişlər arasında; Bölmə 4-də yalnız oxunuş qeydi idi → burada qısa məşq).
+- **Səhv:** “Where is my keys?”, “Where is my glasses?”, “They is”, “It's in your bag” (cəm üçün), “keyes”, “Where are my key?”; oxunuş: they're — th /ð/ (dilin ucu dişlər arasında; Bölmə 4-də yalnız oxunuş qeydi idi → burada qısa məşq).
 - **İzah kartı (2):** 4a: cəm -s (key → keys); 4b: bir əşya → It's, çox → They're. Qısa tapşırıq aralarında.
 
 ### Dərs 5 — Hansı rəngdədir? (What color is your bag?) — 2 hissə (5a, 5b)
-- **Kart (1):** What color is it?
-- **Vurğu (6):** 5a — black · white · red · 5b — blue · green · brown
+- **Kart (2):** What color is it? · It's black.
+- **Vurğu (5):** 5a — white · red · 5b — blue · green · brown
 - **Götürür → Əlavə edir:** Dərs 3–4-ün itmiş əşyası (“Where's my bag? — It's not here.”) → təsvir: rəng; “My bag is black.”, “Is it red? — No, it's blue.”
 - **Məqsəd:** itmiş əşyanın rəngini deyirəm və soruşuram.
-- **Məkan:** kafenin “itmiş əşyalar” rəfi; `{F}` İloraya kömək edir (üz-üzə → danışıq tapşırığı mütləq).
+- **Məkan:** kafenin “itmiş əşyalar” rəfi; `{F}` İloraya kömək edir (üz-üzə → danışıq tapşırığı mütləq). Rəfdə İloranın çətiri yoxdur: “Is this your umbrella? — No, it isn't. My umbrella is red.” (Dərs 7-yə körpü).
 - **Yeni ekran:** **“Rəngə toxun”** — dinləmə hissəsi: `{F}` deyir “It's the black bag.” → öyrənən rəfdə rəngə toxunur; əlavə olaraq danışıq: öyrənən öz çantasının rəngini deyir.
 - **Səhv:** “What color it is?”, “It's black color”, “My bag black”, “It's a black” (a ilə rəng); oxunuş: color → “kolor” deyil, white → “vayt” deyil.
 - **İzah kartı (1):** rəng adı tək işlənir (“rəngdədir” sözü yoxdur); a black bag — rəng isimdən əvvəl (yalnız tanıma). Yazılış: color (Amerika) — colour (Britaniya), bir cümlə.
@@ -74,7 +74,7 @@ Bir gün ərzində: səhər İlora evdə açarını, telefonunu axtarır; Tessa 
 ### Dərs 6 — Bir qələm ala bilərəm? (Can I have a pen, please?)
 - **Kart (3):** Can I have a pen, please? · Sure. · Here you go. (bütöv ifadə: “buyur”; “go” ayrıca öyrədilmir)
 - **Vurğu (1):** charger
-- **Götürür → Əlavə edir:** Dərs 5-in rəfi (“Is this your charger? — Yes, it is. — Here you go.”) + Bölmə 2-nin Can you spell it? (can) + Bölmə 4-ün I don't have → xahiş etmək və vermək; “Sorry, I don't have a charger.”
+- **Götürür → Əlavə edir:** Dərs 5-in rəfi (“Is this your bag? — Yes, it is. — Here you go.”) + Bölmə 2-nin Can you spell it? (can) + Bölmə 4-ün I don't have → xahiş etmək və vermək; “Sorry, I don't have a charger.”
 - **Məqsəd:** bir şey istəyirəm, verirəm və ya “yoxdur” deyirəm.
 - **Məkan:** dil kafesində dərs; telefonun enerjisi bitir (charger), qələm lazımdır; kafedə “Can I have a tea, please?” (tea, cup bilinir).
 - **Səhv:** “Give me pen” (kobud), “Can I a pen?”, “Can I have pen?”, “Can I take a pen?” (götürə bilərəm kalkası), “Here is go”. Qəbul olunan variant: “Here you are.”
@@ -83,7 +83,7 @@ Bir gün ərzində: səhər İlora evdə açarını, telefonunu axtarır; Tessa 
 ### Dərs 7 — Mesaj: çətirin məndədir! (Where are you?)
 - **Kart (3):** Where are you? · I'm at home. · I have your umbrella!
 - **Vurğu (2):** work (at work) · café (at the café) — home kartda
-- **Götürür → Əlavə edir:** Dərs 6-nın kafesi — İlora çətirini orada unudub (Dərs 1: umbrella, Dərs 2: “Is this your umbrella?”, Dərs 5: rəngi) → at-ın yeni mənası (yerdə: at home, at work, at the café) və mesajla razılaşmaq.
+- **Götürür → Əlavə edir:** Dərs 6-nın kafesi — İlora çətirini orada unudub (Dərs 1: umbrella; Dərs 5: rəfdə yox idi, rəngi qırmızı — “My umbrella is red.”) → at-ın yeni mənası (yerdə: at home, at work, at the café) və mesajla razılaşmaq.
 - **Məqsəd:** mesajla harada olduğumu deyirəm, əşyanı qaytarmaq üçün razılaşıram.
 - **Məkan:** axşam, `{F}` ilə çat (mesaj → yazılır, qayda 6).
 - **Səhv:** “I'm in home”, “I'm at the home”, “Where you are?”, “I have you umbrella”; oxunuş: work → “vork” deyil.
@@ -105,7 +105,8 @@ Vəziyyət Azərbaycanca təsvir olunur; ingiliscə mətndə yalnız öyrədilmi
 - D4: səfərə hazırlıq; idmandan sonra ayaqqabı; nənənin eynəyi.
 - D5: mağazada rəng seçmək; taksidə unudulan çanta; dostun telefonu.
 - D6: ofisdə qələm; qatarda şarj cihazı; kafedə çay.
-- D7: `{G}` ilə mesaj (işdədir); `{B}` ilə mesaj (evdədir); açar kimdədir.
+- D7: `{G}` ilə mesaj (işdədir); `{B}` ilə mesaj (evdədir); açarı tapmaq: “Do you have my key? — Yes, I have your key!”
+- D8: `{B}` ilə kafedə görüş (qələm, şarj cihazı); `{G}` ilə səhər evdə açar axtarışı; `{F}` ilə mesaj (çantanın rəngi); itmiş əşyalar rəfində telefon. Yeni söz yoxdur.
 
 ## 4. Yeni ekranlar (əvvəl maket — AGENTS qayda 8)
 1. **“Hara qoy?”** — D3, D4, D8: kodla çəkilmiş səhnə (masa, stul, çarpayı, çanta), əşyanı on / in / under yerinə sürüşdürmək; şəkil lazım deyil.
@@ -113,5 +114,8 @@ Vəziyyət Azərbaycanca təsvir olunur; ingiliscə mətndə yalnız öyrədilmi
 
 Hər iki ekran dinləmə əsaslıdır (deyilən cümləni başa düşüb göstərmək) — sərbəst oyun deyil.
 
-## 5. Yoxlama
+## 5. Asılılıq — səslər
+Bölmə 5-in səsləri tətbiqin içinə **qoyulmur** (AGENTS qayda 16, `docs/BIRTALK.md` §3.7): bölmə açılanda internetdən yüklənir. Bu yükləmə sistemi hələ yoxdur — dərsləri yazmağa mane olmur, amma Bölmə 5 səsləndirilməzdən **əvvəl** qurulmalıdır.
+
+## 6. Yoxlama
 `check-all` (xüsusilə `check-taught` — vurğu qaydaları, `check-pools`, `check-parts`, `check-lesson-length`), `check-unit5.cjs` (yazılacaq), qayda 13: hər dərsdən sonra Sonnet agenti `git diff`-i məna və təbiilik üçün oxuyur; kod/ekran işi — Opus.
