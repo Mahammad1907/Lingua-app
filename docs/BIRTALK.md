@@ -55,6 +55,11 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 > 7. **Görünüş — B variantı** (8 Dek, istifadəçi): bənövşəyi + lavanda fon + alt xətt + kiçik “YENİ”; toxunanda kodda olan məna pəncərəsi. **Yeni vurğulanmış sözə toxunmaq cavabı “Köməklə” etmir** (istifadəçi: “olmasın”); bilinən sözlərə toxunmaq əvvəlki kimi “Köməklə”. Vurğu yalnız tapşırığın ilk göstərilişində (dərs içi təkrarda və “Keçən dərsdə səhv etmişdin”də yox). Sonrakı dərslərdə söz adi bilinən sözdür (toxunanda mənası).
 > Kod: `src/data/freshWords.ts`, `TapText` + `WordMarks` (`TaskScreens.tsx`), `ChoiceOption.renderLabel`, `DesignLesson.tsx`; yoxlama: `check-taught` → `scripts/lib/fresh-words.cjs`, özünü yoxlama `check-fresh-words`. Telefonda hələ yoxlanmayıb (Bölmə 5 məzmunu yoxdur).
 
+> **⚠ QIRMIZI QAYDA — GÜNDƏLİK HƏYAT CÜMLƏLƏRİ VƏ ZƏNCİRVARİ DƏRSLƏR (Bölmə 5-dən etibarən)** (8 Dek 2026, istifadəçi: “kitab sözlərindən çox gündəlik həyatdakı cümlələrə önəm verək”, “dərslər zəncirvari bir-birini tamamlayaraq yazılsın”).
+> 1. **Gündəlik cümlə əsasdır:** dərsin özəyi real həyatda deyilən hazır cümlələrdir (“Where's my phone?”, “Can I have a pen?”, “Here you go.”); sözlər siyahı kimi yox, bu cümlələrin içində öyrədilir (vurğu, §2 ⚠ yeni sözlər). Kitab dili ilə danışıq fərqlənəndə danışıq forması seçilir, neytral/qeyri-rəsmi fərqi qısa izah olunur. Vəziyyətlər real: ev, yol, kafe, mağaza, mesajlaşma.
+> 2. **Zəncirvari:** hər dərs əvvəlki dərsin üstünə qurulur və onu tamamlayır — əvvəlki dərsin cümlələri yeni vəziyyətdə yenidən işlənir, yeni dərs bir addım əlavə edir (yeni söz/quruluş), bölmənin sonunda dərslər birlikdə bir bütöv bacarıq verir. Heç bir dərs “ayrıca ada” kimi yazılmır; bölmə planında hər dərs üçün “əvvəlkindən nə götürür → nə əlavə edir” yazılır.
+> 3. CEFR (A1): konkret ehtiyaclar üçün tanış gündəlik ifadələr; mövzular CEFR-in A1 sahələrindən kənara çıxmır.
+
 > **⚠ HƏMİŞƏ YADDA SAXLA — TƏKRAR HOVUZU (`pool`)** (28 Nov 2026, istifadəçi): dərs təkrar keçiləndə eyni suallar gəlməməlidir.
 > - **Bölmə 5-dən başlayaraq hər yeni dərsə `pool` yazılır** — 3–4 əlavə tapşırıq (eyni bacarıq, başqa vəziyyət), dərsin özü ilə birlikdə.
 > - **Sonra Bölmə 1–4-ə də `pool` yazılacaq** (geriyə dönüb, ayrıca iş kimi — §9).
