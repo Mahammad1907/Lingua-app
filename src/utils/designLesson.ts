@@ -112,7 +112,8 @@ function pickVariant(variants: Variant[], value: string, voice: boolean, field?:
     if ('words' in m) return m.words.some(w => normalizePacketAnswer(w) === words);
     if ('goal' in m) return fulfils(value, m.goal, voice);
     if ('option' in m) return m.option === value;
-    if ('pattern' in m) return new RegExp(m.pattern, 'iu').test(value.trim());
+    // Curly apostrophes (phone keyboards) are straightened, as the rule check does (8 Dec 2026).
+    if ('pattern' in m) return new RegExp(m.pattern, 'iu').test(value.trim().replace(/[’‘]/g, "'"));
     return false;
   });
 }
@@ -125,7 +126,7 @@ const COMMON_SLIPS: Variant[] = [
   { match: { pattern: String.raw`^\s*it'?s\s+that'?s?\s+right\b|^\s*its\s+thats?\s+right\b` }, short: 'Soruşanda Is ilə başla: Is that right?',
     explain: { answers: 'Is that right?', reason: 'Düz olduğunu soruşursan — sual Is ilə başlayır, It’s ilə yox.', rule: 'Is that right? — sualdır; It’s [ad] — cavabdır.', example: "Oh five five… Is that right?" } },
 ];
-const commonSlip = (value: string) => COMMON_SLIPS.find(v => 'pattern' in v.match && new RegExp(v.match.pattern, 'iu').test(value.trim()));
+const commonSlip = (value: string) => COMMON_SLIPS.find(v => 'pattern' in v.match && new RegExp(v.match.pattern, 'iu').test(value.trim().replace(/[’‘]/g, "'")));
 /** A common slip names the slip, but the right answer always comes from THIS task (27 Nov 2026: a name question
  *  showed “What's your phone number?” as the answer). The slip's own answer is used only when the task has none. */
 const slipExplain = (slip: Variant, own: Variant | undefined, value: string, purpose?: string): Graded['explain'] => {

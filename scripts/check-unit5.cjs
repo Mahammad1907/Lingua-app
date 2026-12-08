@@ -186,5 +186,5 @@ for (const [id, v] of [['u5d1_c09', "It's my phone."], ['u5d1_c09', 'A phone.'],
   ['u5d3_c11', 'Where is my phone?'], ['u5d3_c11', "Ilora, where's my phone?"], ['u5d3_c11', "Sorry, where's my phone?"],
   ['u5d3_c21', 'On the chair.'], ['u5d3_c21', 'The pen is on the chair.'], ['u5d3_c09', "Oh, it's on the table."], ['u5d3_c11', "Oh, where's my phone?"], ['u5d3_c24', 'Here it is.'], ['u5d3_c28', "It's here!"], ['u5d3_c28', 'Here it is, Ilora!'], ['u5d3_c28', 'Oh, here it is!'],
   ['u5d4_c04', 'Where are my keys, Lamir?'], ['u5d4_c04', 'Sorry, where are my keys?'], ['u5d4_c10', 'Ilora, where are my shoes?'],
-  ['u5d4_c29', 'In your bag.'], ['u5d4_c29', 'They are in your bag.'], ['u5d4_c29', 'Your keys are in your bag.'], ['u5d4_c29', "Oh, they're in your bag!"],
+  ['u5d4_c29', 'In your bag.'], ['u5d4_c29', 'They are in your bag.'], ['u5d4_c29', 'Your books are in your bag.'], ['u5d4_c29', "Ilora, they're in your bag."], ['u5d4_c04', 'Hi, Lamir, where are my keys?'], ['u5d4_c29', "Oh, they're in your bag!"],
   ['u5d4_c26', "They're here!"], ['u5d4_c26', 'Here they are, Ilora!'], ['u5d4_c22', 'They are in your bag.'], ['u5d4_c22', 'There in your bag.'], ['u5d4_c29', 'Their in your bag.']]) accepts(id, v);
