@@ -9,8 +9,8 @@ import { notices, resultTexts, said } from '../unit3/shared';
 
 const SECTION = 'Əşyalar və rənglər';
 
-/** Asking what a thing is: “What's this?” / “What is this?” (also “What is it?” — natural, it is known). “What this?” and “Who's this?” are not accepted. */
-const WHATS_THIS = String.raw`^what(?:'s|’s|\s+is)\s+(?:this|it)\s*\??$`;
+/** Asking what a thing is: “What's this?” / “What is this?” (also “What is it?” and “What's that?” — natural and right; checklist 9b). “What this?” and “Who's this?” are not accepted. */
+const WHATS_THIS = String.raw`^what(?:'s|’s|\s+is)\s+(?:this|that|it)\s*\??$`;
 /** Naming a thing: “It's a pen.” / “It is a pen.” / “This is a pen.” / short “A pen.”. The article is never dropped. */
 const named = (art: 'a' | 'an', thing: string) => String.raw`^(?:(?:it(?:'s|’s|\s+is)|this\s+is)\s+)?${art}\s+${thing}\s*[.!]?$`;
 /** An answer about a thing (8 Dec, checklist 9b): besides a/an, an owner word is also right — “It's my phone.”, “It's her bag.” */
@@ -54,7 +54,7 @@ export const lesson1: DesignLesson = {
       example: "What's this? — It's my phone.", exampleAz: 'Bu nədir? — Bu mənim telefonumdur.',
     },
     {
-      type: 'choice', id: 'u5d1_c03', number: 3, title: 'Dinlə və anla', why: 'What’s this? — əşyanın nə olduğunu soruşur.', hint: 'İlk sözə qulaq as: sual əşya, adam, yoxsa ad haqqındadır?',
+      type: 'choice', id: 'u5d1_c03', number: 3, title: 'Dinlə və anla', why: 'What’s this? — əşyanın nə olduğunu soruşur.', hint: 'Sualın hamısına qulaq as: kim, nə, yoxsa ad soruşulur?',
       prompt: '{F} oyuna başlayır: {G:gen} stolundan kiçik bir əşya götürüb sənə göstərir.\nO nə soruşur?', audio: "What's this?",
       options: ['Bu nədir?', 'Bu kimdir?', 'Adın nədir?'], answer: 'Bu nədir?',
       variants: [
@@ -110,7 +110,7 @@ export const lesson1: DesignLesson = {
     },
     {
       type: 'choice', id: 'u5d1_c07', number: 7, title: 'Söhbəti tamamla', why: 'pen p səsi ilə başlayır: It’s a pen.', hint: 'Qələmin adı hansı səslə başlayır? Ona uyğun sözü seç.',
-      prompt: '{F} əvvəl {G:gen} açarını, sonra qələmini göstərir.\nHansı söz çatmır?',
+      prompt: '{F} əvvəl {G:gen} açarını, sonra stolun üstündəki qələmi göstərir.\nHansı söz çatmır?',
       dialog: [{ from: 'F', text: "What's this?" }, { from: 'G', text: "It's my key." }, { from: 'F', text: 'And this?' }],
       gap: { speaker: 'G', before: "It's", after: 'pen.' },
       options: ['a', 'an', 'is'], answer: 'a',
@@ -204,8 +204,8 @@ export const lesson1_2: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u5d1_c21', number: 2, title: 'Səslə soruş', why: 'Əşyanın nə olduğunu soruşdun: What’s this?', hint: 'Bükülmüş şeyi göstərib soruş — sual sözü cümlənin əvvəlində gəlir.',
-      prompt: '{G} əlində kağıza bükülmüş kiçik bir şey tutur.\n{G:abl} bunun nə olduğunu soruş.', reply: "It's a pen.",
+      type: 'voice', id: 'u5d1_c21', number: 2, title: 'Səslə soruş', why: 'Əşyanın nə olduğunu soruşdun: What’s this?', hint: 'Əlindəki bükülmüş şeyi göstərib soruş — sual sözü cümlənin əvvəlində gəlir.',
+      prompt: '{G} sənə kağıza bükülmüş kiçik bir şey verir.\n{G:abl} bunun nə olduğunu soruş.', reply: "It's a pen.",
       rule: said(WHATS_THIS, "What's this?"),
       variants: [...askMistakes, other("What's this?", ex("What's this?", 'Əşyanın nə olduğunu What’s this? ilə soruşursan.', "What's this? — əşya; Who's this? — adam.", "What's this? — It's a pen."))],
       review: {
@@ -275,7 +275,7 @@ export const lesson1_2: DesignLesson = {
       },
     },
     {
-      type: 'write', id: 'u5d1_c26', number: 7, title: 'Dinlə və yaz', why: 'umbrella — ortada iki l yazılır.', hint: 'Sözün sonuna yaxın hərflərin sayına diqqət et.',
+      type: 'write', id: 'u5d1_c26', number: 7, title: 'Dinlə və yaz', why: 'umbrella — sonuna yaxın iki l yazılır.', hint: 'Sözün sonuna yaxın hərflərin sayına diqqət et.',
       prompt: 'Eşitdiyin sözü yaz.', audio: 'umbrella', placeholder: 'Eşitdiyin sözü yaz',
       rule: exact('umbrella'),
       variants: [
@@ -284,7 +284,7 @@ export const lesson1_2: DesignLesson = {
         other('Eşitdiyin söz: umbrella.', ex('umbrella', 'Eşitdiyin sözü hərf-hərf yaz: u-m-b-r-e-l-l-a.', 'umbrella — çətir.', "It's an umbrella.")),
       ],
       review: {
-        title: 'Dinlə və yaz', why: 'umbrella — ortada iki l yazılır.', hint: 'Əvvəl yavaş dinlə, sonra sözü hərf-hərf yaz.',
+        title: 'Dinlə və yaz', why: 'umbrella — sonuna yaxın iki l yazılır.', hint: 'Əvvəl yavaş dinlə, sonra sözü hərf-hərf yaz.',
         prompt: 'Eşitdiyin sözü yaz.', audio: 'umbrella', placeholder: 'Eşitdiyin sözü yaz',
         rule: exact('umbrella'),
         variants: [
@@ -302,7 +302,7 @@ export const lesson1_2: DesignLesson = {
       variants: [...thingMistakes('a', 'cup', 'k', "It's a cup.", "What's this? — It's a cup."), other("It's a cup.", ex("It's a cup.", 'Əvvəl It’s, sonra a və əşyanın adı.', "It's a cup. — fincan; It's an umbrella. — çətir.", "What's this? — It's a cup."))],
       review: {
         title: 'Mesaj yaz', why: 'umbrella “a” səsi ilə başlayır: It’s an umbrella.', hint: 'Əşyanın adı hansı səslə başlayır? a və an-dan birini seç.',
-        prompt: 'Sən {F:dat} mağazadakı çətirin şəklini göndərdin. {F} soruşur.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
+        prompt: 'Sən {F:dat} mağazadakı çətirin şəklini göndərdin, şəkil bulanıq çıxıb. {F} soruşur.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
         chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: "What's this?" }] },
         tiles: ['a', "It's", 'umbrella', 'is', '.', 'an'], rule: exact("It's an umbrella."),
         variants: [...thingMistakes('an', 'umbrella', '“a”', "It's an umbrella.", "What's this? — It's an umbrella."), other("It's an umbrella.", ex("It's an umbrella.", 'Əvvəl It’s, sonra an və əşyanın adı.', "It's an umbrella. — çətir; It's a cup. — fincan.", "What's this? — It's an umbrella."))],
