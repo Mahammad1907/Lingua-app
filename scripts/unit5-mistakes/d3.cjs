@@ -10,8 +10,8 @@ module.exports = (rejects) => {
   rejects('u5d3_c11', 'Where my phone?', true);
   rejects('u5d3_c11', 'Where is my phone is?', true);
   rejects('u5d3_c11', "What's my phone?", true);
-  rejects('u5d3_c21', "It's on the chair.", true);
-  rejects('u5d3_c21', "It's under chair.", true);
+  rejects('u5d3_c21', "It's under the chair.", true);
+  rejects('u5d3_c21', "It's on chair.", true);
   rejects('u5d3_c24', 'Here is it!', true);
   rejects('u5d3_c27', "It's on Ilora's bag.");
   rejects('u5d3_c27', "It's in Ilora bag.");
