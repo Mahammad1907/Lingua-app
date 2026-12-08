@@ -106,12 +106,12 @@ export const lesson4: DesignLesson = {
         pick('Where my shoes?', 'Sualda are lazımdır.', ex('Where are my shoes?', 'Azərbaycancada “haradadır” bir sözdür; ingiliscə are ayrıca gəlir.', 'Where are my shoes? — düzdür; Where my shoes? — olmur.', 'Where are my shoes?')),
       ],
       review: {
-        title: 'Sualı seç', why: 'Kitab çoxdur: Where are my books?', hint: 'Kitablar bir dənədir, yoxsa çox? Where-dən sonra hansı söz gəlməlidir?',
-        prompt: 'Kafedə {F} kitablarını axtarır.\nO nə soruşur?',
-        options: ['Where my books?', 'Where are my books?', "Where's my books?"], answer: 'Where are my books?',
+        title: 'Sualı seç', why: 'Açar çoxdur: Where are my keys?', hint: 'Açarlar bir dənədir, yoxsa çox? Where-dən sonra hansı söz gəlməlidir?',
+        prompt: 'Kafedə {F} açarlarını axtarır.\nO nə soruşur?',
+        options: ['Where my keys?', 'Where are my keys?', "Where's my keys?"], answer: 'Where are my keys?',
         variants: [
-          pick("Where's my books?", 'Where’s bir əşya üçündür.', ex('Where are my books?', 'books — çox əşya; onunla Where are gəlir.', "Where's my book? — bir; Where are my books? — çox.", 'Where are my books?')),
-          pick('Where my books?', 'Sualda are lazımdır.', ex('Where are my books?', 'Azərbaycancada “haradadır” bir sözdür; ingiliscə are ayrıca gəlir.', 'Where are my books? — düzdür; Where my books? — olmur.', 'Where are my books?')),
+          pick("Where's my keys?", 'Where’s bir əşya üçündür.', ex('Where are my keys?', 'keys — çox əşya; onunla Where are gəlir.', "Where's my key? — bir; Where are my keys? — çox.", 'Where are my keys?')),
+          pick('Where my keys?', 'Sualda are lazımdır.', ex('Where are my keys?', 'Azərbaycancada “haradadır” bir sözdür; ingiliscə are ayrıca gəlir.', 'Where are my keys? — düzdür; Where my keys? — olmur.', 'Where are my keys?')),
         ],
       },
     },
@@ -129,7 +129,7 @@ export const lesson4: DesignLesson = {
       ],
       review: {
         title: 'Səhnədə tap', why: 'under the chair — stulun altında.', hint: 'Cavabda iki söz vacibdir: harada (üstündə/altında) və nəyin (masa/stul).',
-        prompt: 'Kafedə {F} soruşur: “Where are my books?” {G} deyir: “Under the chair.”\nKitablar haradadır? Səhnədə toxun.',
+        prompt: 'Kafedə {F} soruşur: “Where are my pens?” {G} deyir: “Under the chair.”\nQələmlər haradadır? Səhnədə toxun.',
         options: ['masanın altı', 'masanın üstü', 'stulun altı'], answer: 'stulun altı',
         drawn: { scene: 'room', spots: [
           { option: 'masanın üstü', pin: [84, 58], ring: [84, 76, 44, 14] },
@@ -318,15 +318,15 @@ export const lesson4_2: DesignLesson = {
       },
     },
     {
-      type: 'match', mode: 'reply', id: 'u5d4_c27', number: 8, title: 'Cavab cütü', why: 'Bir əşyaya It’s, çox əşyaya They’re ilə cavab verildi.', hint: 'Sualın əvvəlinə bax: Where’s, Where are, yoxsa Is this? Cavab ona uyğun başlayır.',
-      prompt: 'Qapıda son sual-cavab: {G} soruşur, {B} cavab verir.\nHər suala cavabını qoş.',
-      rows: [{ en: "Where's my jacket?", az: "It's on the chair.", from: 'G' }, { en: 'Where are my keys?', az: "They're in your bag.", from: 'G' }, { en: 'Is this your bag?', az: 'Yes, it is.', from: 'G' }],
+      type: 'match', mode: 'reply', id: 'u5d4_c27', number: 8, title: 'Cavab cütü', why: 'Where’s sualına It’s, Where are sualına They’re, Is this…? sualına Yes/No ilə cavab verildi.', hint: 'Sualın əvvəlinə bax: Where’s, Where are, yoxsa Is this? Cavab ona uyğun başlayır.',
+      prompt: 'Qapıda son sual-cavab: {G}, {B} və qonşu soruşur.\nHər suala cavabını qoş.',
+      rows: [{ en: "Where's my jacket?", az: "It's on the chair.", from: 'G' }, { en: 'Where are my keys?', az: "They're in your bag.", from: 'B' }, { en: 'Is this your bag?', az: 'Yes, it is.', from: 'other' }],
       extra: ["I'm fine, thanks."],
       variants: [other('Bir sualın cavabı yerində deyil.', ex("Where's my jacket? — It's on the chair.; Where are my keys? — They're in your bag.; Is this your bag? — Yes, it is.", 'Where’s sualına It’s, Where are sualına They’re ilə cavab verilir; Is this…? sualına Yes, it is.', "Where's my jacket? — It's…; Where are my keys? — They're…", "Where are my keys? — They're in your bag."))],
       review: {
-        title: 'Cavab cütü', why: 'Bir əşyaya It’s, çox əşyaya They’re ilə cavab verildi.', hint: 'Sualın əvvəlinə bax: Where’s, Where are, yoxsa Is this? Cavab ona uyğun başlayır.',
-        prompt: 'Kafedə çıxmazdan əvvəl {F} soruşur, {G} cavab verir.\nHər suala cavabını qoş.',
-        rows: [{ en: 'Where are my books?', az: "They're on the table.", from: 'F' }, { en: "Where's my phone?", az: "It's in your bag.", from: 'F' }, { en: 'Is this your cup?', az: "No, it isn't.", from: 'F' }],
+        title: 'Cavab cütü', why: 'Where’s sualına It’s, Where are sualına They’re, Is this…? sualına Yes/No ilə cavab verildi.', hint: 'Sualın əvvəlinə bax: Where’s, Where are, yoxsa Is this? Cavab ona uyğun başlayır.',
+        prompt: 'Kafedə çıxmazdan əvvəl {F}, {G} və {B} soruşur.\nHər suala cavabını qoş.',
+        rows: [{ en: 'Where are my books?', az: "They're on the table.", from: 'F' }, { en: "Where's my phone?", az: "It's in your bag.", from: 'G' }, { en: 'Is this your cup?', az: "No, it isn't.", from: 'B' }],
         extra: ["I'm fine, thanks."],
         variants: [other('Bir sualın cavabı yerində deyil.', ex("Where are my books? — They're on the table.; Where's my phone? — It's in your bag.; Is this your cup? — No, it isn't.", 'Where’s sualına It’s, Where are sualına They’re ilə cavab verilir; Is this…? sualına Yes/No.', "Where's my phone? — It's…; Where are my books? — They're…", "Where are my books? — They're on the table."))],
       },
@@ -339,7 +339,7 @@ export const lesson4_2: DesignLesson = {
       variants: [...theyMistakes('Kitablar çoxdur', "They're on the table.", "Where are my books? — They're on the table."), other("They're on the table.", ex("They're on the table.", 'Əvvəl They’re, sonra on the table.', "They're on the table. — çox; It's on the table. — bir.", "Where are my books? — They're on the table."))],
       review: {
         title: 'Mesaj yaz', why: 'Ayaqqabıların yerini yazdın: They’re under the chair.', hint: 'Ayaqqabılar çoxdur — cavab nə ilə başlayır? Sonra “altında” və stul.',
-        prompt: '{B} sənə yazır. Onun ayaqqabıları dünən sənin evində qalıb — indi stulun altındadır.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
+        prompt: '{B} sənə yazır. Onun ayaqqabıları səhər burada qalıb — sən onları stulun altında görürsən.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
         chat: { partner: '{B}', from: 'other', lines: [{ from: 'other', text: 'Hi! Where are my shoes?' }], reply: 'Oh, OK! Thank you!' },
         tiles: ['under', "It's", 'chair', 'the', '.', "They're", 'is'], rule: said(theyAt('under', 'the\\s+chair', 'shoes'), "They're under the chair."),
         variants: [...theyMistakes('Ayaqqabılar çoxdur', "They're under the chair.", "Where are my shoes? — They're under the chair."), other("They're under the chair.", ex("They're under the chair.", 'Əvvəl They’re, sonra under the chair.', "They're under the chair. — çox; It's under the chair. — bir.", "Where are my shoes? — They're under the chair."))],
