@@ -1,6 +1,6 @@
 # Zəng — plan (6 dekabr 2026, istifadəçi ilə müzakirə)
 
-Hələ kod yoxdur. Yeni ekran növüdür → **əvvəl maket** (qayda 8). Ana səhifədəki “AI zəng · gündə 1 · 3 dəq · tezliklə” kartı və boş “AI müəllim” ekranı bu planın yeridir.
+Hələ kod yoxdur. **Sona saxlanır** (istifadəçi, 8 Dek): development build, server və yükləmə sistemi hazır olandan sonra. Yeni ekran növüdür → **əvvəl maket** (qayda 8). Ana səhifədəki “AI zəng · gündə 1 · 3 dəq · tezliklə” kartı və boş “AI müəllim” ekranı bu planın yeridir.
 
 ## 1. İki pillə
 

@@ -2,7 +2,7 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **7 dekabr 2026** (axşam).
+Son yenilənmə: **8 dekabr 2026**.
 
 ---
 
@@ -85,8 +85,6 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] **Bili tətbiqdə 2D:** `assets/mascot/hood_*` və köhnə tülkü “BirFox” şəkilləri (`fox_*`, `home/fox.webp`) → yeni Bili (`docs/2d/bili.jpg`-dən, lazım olan pozalar üçün prompt).
 - [x] **Serial 1-ci hissə yenidən yığıldı** (7 Dek) — `audio/serial/hisse-01.mp3` (81 san; Chirp + emosiyalar + Wikimedia CC0/ictimai mülkiyyət fon səsləri, `audio/serial/README.md`). Gemini rəyi ilə 2 dəfə düzəldildi (8.5/10). İstifadəçi dinləməlidir.
 - [x] **Serial pleyeri maketi** (7 Dek) — artefakt “Serial pleyeri — maket” (https://claude.ai/artifact/VaL1A1rcLR1brxDe3WSERT): əsl 1-ci hissə çalır; səhnə kartı, yağışlı kafe örtüyü (yer tutucu), səs anlarında ikon nişanı (zəng yırğalanır, fincan aşır, telefon titrəyir…), gizli alt yazı (karaoke, toxun → tərcümə, səs/emosiya qeydləri), irəliləmə xəttində səs nöqtələri, 5 san geri, 1×/0.75×, hissələr siyahısı yoxdur (istifadəçi, 7 Dek: “hissələr görsənməsin”), sonda “2-ci hissə Bölmə 2-dən sonra”. Səhnəyə görə işıq (qapı açılanda soyuq, ev sahibi gələndən sonra kafe qaralır), son ekran (“Davamı var…”, eşidilən 4 ifadə ▶ və “Lüğətim”ə +, Yenidən dinlə / Davam et). Kafe örtüyünün promptu `docs/IKI_D_KECID.md`-də — istifadəçi şəkli yaradır. Örtükdə kim danışır: danışanın avatarı böyüyür, öz rəngində döyünən halqa, adı (emosiyada “İlora gülür”), susan solğun — alt yazı gizli olanda da. Vaxtlar `audio/serial/hisse-01.json`-dan (yığma skripti yazır). **İstifadəçi baxmalıdır.** Telefonun titrəməsi və kilid ekranı maketdə yoxdur.
-- [ ] **Bilinin Azərbaycan dilində 3 nümunə cümləsi** (Gemini; Cloud TTS-də az-AZ yoxdur) — `docs/AI_ZENG.md` §5.
-- [ ] **Zəng maketi** — `docs/AI_ZENG.md`.
 - [ ] ~~Audio-Serial pilotu (Gemini TTS)~~ → 1-ci hissə Chirp ilə hazırdır (6 Dek, fon səsləri müvəqqəti, kodla yaradılıb — real CC0 səslər lazımdır). — hər rol üçün 3 Gemini səs namizədi → istifadəçi seçir → 1-ci hissə (`docs/serial/hisse-01.md`) fon və effektlərlə + Bölmə 1-dən 10 dərs sətri (Qwen ilə müqayisə). API açarı lazımdır; fon/effekt səsləri yalnız CC0/ticari icazəli.
 - [ ] **Audio-Serial ssenariləri** — plan `docs/SERIAL_HEKAYE.md`; 1–2 hazırdır, növbəti 3-cü hissə (Bölmə 3, turistlər). Hər ssenari `node scripts/check-serial.cjs`-dən keçir.
 - [ ] Serial 2-ci hissəyə Gemini rəyi (7 Dek limit doldu, 429) — limit açılanda.
@@ -111,6 +109,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 4. Nəzərdə tutulanlar (icazə / hesab lazımdır)
 
+- [ ] **Zəng — sona saxlanır** (istifadəçi, 8 Dek): dərslər və serial ondan asılı deyil; development build, server/yükləmə sistemi və daha çox öyrədilmiş söz hazır olandan sonra qurulur (`docs/AI_ZENG.md`). Ora daxildir: zəng maketi; Bilinin Azərbaycan dilində 3 nümunə cümləsi (Gemini; Cloud TTS-də az-AZ yoxdur, §5) — bu sonuncu istənilən vaxt erkən də edilə bilər.
 - [ ] ⚠ **Mütləq (5 Dek, istifadəçi):** Bölmə 5-dən səslər tətbiqin içinə qoyulmur — bölmə açılanda internetdən yüklənir və telefonda qalır (Audio-Serial da). Bölmə 5 səsləndirilməzdən əvvəl qurulmalı (`docs/BIRTALK.md` §3.7).
 
 - [ ] **Növbəti addım (4 Dek axşam):** səsləndirmə — səslərin hamısı seçilib, manifest (`audio/audio_manifest.json`) və Colab faylı (`colab/ses_yarat.ipynb`) hazırdır; 1847 səs hazırdır, yoxlanıb, emal olunub (`assets/audio/`) və dərs ekranına qoşulub (`expo-audio`, 5 Dek; telefonda sınanmalı). Qalan: başqa ekranlar (əlifba, qaydalar, lüğət) və söz-söz oxunuş hələ TTS (`docs/SESLENDIRME.md`). Bulud mühitində Hugging Face ünvanları açılıb (model yükləmək üçün).
