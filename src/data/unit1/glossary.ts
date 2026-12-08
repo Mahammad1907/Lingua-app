@@ -175,6 +175,9 @@ export const GLOSSARY: Record<string, Gloss> = {
   engineer: { az: 'mühəndis' },
   pen: { az: 'qələm' },
   umbrella: { az: 'çətir' },
+  on: { az: 'üstündə', role: 'yer: on the table — masanın üstündə; sözdən əvvəl gəlir' },
+  under: { az: 'altında', role: 'yer: under the chair — stulun altında; sözdən əvvəl gəlir' },
+  chair: { az: 'stul' },
 };
 
 /** Words of an English sentence, as they appear (without punctuation). */

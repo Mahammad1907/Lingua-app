@@ -11,6 +11,12 @@ Son yenilənmə: **8 dekabr 2026**.
 ### 🆕 8 dekabr — kodla çəkilmiş “Səhnədə tap”
 - [ ] **Bölmə 5-in Dərs 3a (otaq) və Dərs 5a (rəf) tapşırıqları yazılandan sonra yoxla:** səhnə sürüşmədən sığır (kiçik telefonda da); 3 nömrə əşyaların yanında, kəsilmir; toxunanda nömrə bənövşəyi + yerin ətrafında halqa; Yoxla → yaşıl/qırmızı; ekran oxuyucu “2: stulun altı” deyir. Kod: `DrawnScene` (TaskScreens.tsx), yoxlama `check-drawn`.
 
+### 🆕 8 dekabr (gecə) — Bölmə 5, Dərs 3 “Telefonum haradadır?” (3a, 3b)
+- [ ] **Dərs 3 xəritədə açılır** (Dərs 2-dən sonra, iki hissə: 3a 11 ekran, 3b 9 ekran + izah). Səs faylı yoxdur — ▶ telefonun öz səsi ilə.
+- [ ] **3a:** kartlar “Where's my phone?”, “It's on the table.”, “It's under the chair.”; vurğu **table** (c02 sitat balonu “It's a table!”). **Səhnədə tap** (c08, ilk dəfə real dərsdə): Tessa “It's under the chair.” → stulun altı; təkrarda “It's on the table.” → masanın üstü — yuxarıdakı “Səhnədə tap” bəndi ilə birlikdə yoxla.
+- [ ] **3b:** kart “Here it is!”, sonra **in / on / under izahı** (3 bölmə: on the table / under the chair / in the bag → “-da” iki cür → the unudulmur) — izah ekranı sığır? Vurğu **box** (c23 variantlarında), **bed** (c25 sitatında). “Söhbəti sırala”, c27 söz kartları (“It's in Ilora's bag.”).
+- [ ] Danışıq: “It's on the table.” / “On the table.” / “Your key is on the table.” (c09), “Where's my phone?” / “Ilora, where's my phone?” (c11), “Here it is!” / “It's here!” (c24, c28) tanınır; “It's in the table.”, “It's on table.”, “Where my phone?”, “Here is it!” qəbul olunmur. Telefon “Ilora”-nı necə yazır?
+
 ### 🆕 8 dekabr (gec) — Bölmə 5, Dərs 2 “Bu sənindir?”
 - [ ] **Dərs 2 xəritədə açılır** (Bölmə 5, Dərs 1-dən sonra, bir hissə, 11 ekran). Səs faylı yoxdur — ▶ telefonun öz səsi ilə.
 - [ ] Kartlar “What's that?”, “It's Lamir's.”, sonra **’s izahı** (3 bölmə: Lamir's bag / Tessa's cup / Ilora's key → iki ’s-i qarışdırma → this və that) — izah ekranı sığır? Vurğu **laptop** (c05 variantlarında), **notebook** (c08 dialoqunda), **wallet** (c10 çatında).
@@ -144,6 +150,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- **8 Dek (gecə):** Bölmə 5, Dərs 3 “Telefonum haradadır?” (3a + 3b) xəritəyə görə yazıldı: 4 kart, vurğu table / box / bed, in/on/under izahı 3b-də, 3 pool tapşırığı (maşın, ofis, otel), ilk “Səhnədə tap” tapşırığı (otaq). Lüğətə on, under, chair. Agentlər: Sonnet — məzmun, Opus — check-taught dəyişikliyi və səhnə.
 - **8 Dek (gec):** Bölmə 5, Dərs 2 “Bu sənindir?” (bir hissə, 11 ekran) xəritəyə görə yazıldı: kart What's that? və It's Lamir's., vurğu laptop / notebook / wallet, ’s və this/that izahı, 3 pool tapşırığı (idman zalı, avtobus, ofis), `unit5-mistakes/d2.cjs`, `canDo` 5-2, modul 5. `check-taught` pool-u adlar yerinə qoyulmuş halda yoxlayır (ekrandakı kimi; əvvəl `{NE:B}` kimi işarələri oxuyurdu — zəiflətmə deyil). `check-all` 38/38 yaşıl. Telefonda yoxlanmayıb.
 - **8 Dek (gec):** Qərar: Müəllim izahı kartı olan hissədə 3 yeni vahid də olar (Bölmə 5 xəritəsi, `check-unit5`); 1b belə qalır. Dərs 1-də hekayə ziddiyyətləri və başqa düz cavablar düzəldildi; yoxlama siyahısına 9a, 9b.
 - **8 Dek (axşam):** Bölmə 5, Dərs 1 (1a + 1b, 9 + 10 ekran) xəritəyə görə yazıldı: 3 kart, 4 vurğu sözü, a/an izahı, 3 pool tapşırığı (`src/data/unit5/`), modul 5 və test girişi, `check-unit5.cjs` (xəritədəki kart/vurğu, 4–6 vahid, pool), `unit5-mistakes/d1.cjs`, `canDo` 5-1. `check-all` 38/38 yaşıl. Sonnet agenti yoxladı, düzəlişdən sonra eyni agent yenidən yoxladı. Telefonda yoxlanmayıb.

@@ -36,7 +36,10 @@ const words = text => {
 };
 const GLOSS = new Set(Object.keys(GLOSSARY).flatMap(k => words(k)));
 // English text = it has letters and at least one word from the English glossary (Azerbaijani options are skipped).
-const english = text => /[a-z]/i.test(text || '') && !/[əğıöüşçƏĞİÖÜŞÇ]/.test(text) && words(text).some(w => GLOSS.has(w));
+// “on” is also Azerbaijani (on bir = eleven), so alone it does not make a text English; any other glossary word does.
+// (Before Bölmə 5 Dərs 3, 8 Dec 2026, “on” was not in the glossary at all, so this finds strictly more than before.)
+const BOTH = new Set(['on']);
+const english = text => /[a-z]/i.test(text || '') && !/[əğıöüşçƏĞİÖÜŞÇ]/.test(text) && words(text).some(w => GLOSS.has(w) && !BOTH.has(w));
 
 function teaches(card) {
   if (card.type === 'word') return [card.word, card.example, ...(card.structure || [])];

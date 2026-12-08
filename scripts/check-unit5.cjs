@@ -31,13 +31,15 @@ const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
 const all = [...unit5Lessons, ...unit5Exam].filter(l => !only || only.includes(l.id));
 // Lessons are written one by one; this list grows with them (final: 8 map lessons, at most 3 parts each, then the exam).
 const numbers = unit5Lessons.map(l => `${l.number}${l.part ?? ''}`);
-assert.deepEqual(numbers, ['11', '12', '2'], `map numbers/parts: ${numbers}`);
+assert.deepEqual(numbers, ['11', '12', '2', '31', '32'], `map numbers/parts: ${numbers}`);
 assert.ok(unit5Exam.length <= 1, 'Bölmə 5 exam');
 // The map (docs/BOLME_5_XERITESI.md §2): Yeni söz cards (phrases) and highlighted words of each part, exactly.
 const MAP = {
   a1_en_b5_d1: { cards: ["What's this?", "It's a pen."], fresh: ['bag', 'key'] },
   a1_en_b5_d1_2: { cards: ["It's an umbrella."], fresh: ['cup', 'book'] },
   a1_en_b5_d2: { cards: ["What's that?", "It's {NE:B}'s."], fresh: ['laptop', 'notebook', 'wallet'] },
+  a1_en_b5_d3: { cards: ["Where's my phone?", "It's on the table.", "It's under the chair."], fresh: ['table'] },
+  a1_en_b5_d3_2: { cards: ['Here it is!'], fresh: ['box', 'bed'] },
 };
 // 4–6 new units per part (map rule); a part with a Müəllim izahı card may have 3 (user, 8 Dec 2026: the rule itself is a load).
 const hasExplain = l => l.cards.some(c => c.type === 'explain') || (unit5Explains[l.id] || []).length > 0;
@@ -177,4 +179,7 @@ const accepts = (id, value) => assert.equal(L.gradeText(find(id), value, true).s
 for (const [id, v] of [['u5d1_c09', "It's my phone."], ['u5d1_c09', 'A phone.'], ['u5d1_c28', "It's her bag."], ['u5d1_c28', 'It is a bag.'], ['u5d1_c21', 'What is it?'], ['u5d1_c21', 'What is this?'], ['u5d1_c21', "What's that?"],
   ['u5d2_c04', 'What is that?'], ['u5d2_c04', 'What is it?'], ['u5d2_c09', "No, it's Lamir's."], ['u5d2_c09', "It's Lamir's cup."], ['u5d2_c09', "No, it is not. It is Lamir's."], ['u5d2_c09', 'Lamirs.'],
   ['u5d2_c12', 'Lamir, is this your laptop?'], ['u5d2_c12', 'Hi! Is that your laptop?'],
-  ['u5d2_c04', 'Tessa, what is that?'], ['u5d2_c04', "What's that, Tessa?"], ['u5d2_c04', "Excuse me, what's that?"], ['u5d2_c09', "No, that's Lamir's."], ['u5d2_c12', 'Is this your laptop, Lamir?']]) accepts(id, v);
+  ['u5d2_c04', 'Tessa, what is that?'], ['u5d2_c04', "What's that, Tessa?"], ['u5d2_c04', "Excuse me, what's that?"], ['u5d2_c09', "No, that's Lamir's."], ['u5d2_c12', 'Is this your laptop, Lamir?'],
+  ['u5d3_c09', 'On the table.'], ['u5d3_c09', 'Your key is on the table.'], ['u5d3_c09', "It's on the table, Ilora."], ['u5d3_c09', 'It is on the table!'],
+  ['u5d3_c11', 'Where is my phone?'], ['u5d3_c11', "Ilora, where's my phone?"], ['u5d3_c11', "Sorry, where's my phone?"],
+  ['u5d3_c21', 'Under the chair.'], ['u5d3_c24', 'Here it is.'], ['u5d3_c28', "It's here!"], ['u5d3_c28', 'Here it is, Ilora!'], ['u5d3_c28', 'Oh, here it is!']]) accepts(id, v);

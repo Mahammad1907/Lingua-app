@@ -43,4 +43,24 @@ export const unit5Pools: Record<string, TaskWithReview[]> = {
       matchTask('Kimin nəyidir?', 'Hər cümlədə başqa sahib və əşya var.', [{ en: "It's {NE:G}'s wallet.", az: 'Bu, {G:gen} pul kisəsidir.', from: 'B' }, { en: "It's {NE:F}'s pen.", az: 'Bu, {F:gen} qələmidir.', from: 'G' }, { en: "It's {NE:B}'s book.", az: 'Bu, {B:gen} kitabıdır.', from: 'F' }], ['Bu, {G:gen} kitabıdır.'],
         'Hər cümlədə ’s-dən əvvəlki ad sahibi, ondan sonrakı söz əşyanı deyir.', "{NE:G}'s wallet — {G:gen} pul kisəsi; {NE:F}'s pen — {F:gen} qələmi.", "It's {NE:F}'s pen.", 'Ofisdə iş günü bitib, masada əşyalar qalıb. {G}, {F} və {B} kimin nəyi olduğunu deyir.\nHər cümləyə mənasını qoş.')),
   ],
+
+  // Dərs 3 — Where's my phone? · It's on the table. · It's under the chair. · Here it is! · table · chair · box · bed; in/on/under.
+  // Vəziyyətlər: maşın; ofis; otel otağı.
+  a1_en_b5_d3_2: [
+    task('b5_d3_p1',
+      choiceTask('Cavabı seç', 'Açar onun çantasının içindədir: in your bag.', 'Maşındasınız. {F} açarını axtarır: “Where\'s my key?”\nSən açarı onun çantasının içində görürsən. Nə deyirsən?', ["It's on your bag.", "It's in your bag.", "It's in my bag."], "It's in your bag.",
+        { "It's on your bag.": 'on — üstündə; içində — in.', "It's in my bag.": 'Çanta {F:gen}, sənin yox: your bag.' }, ex("It's in your bag.", 'Açar çantanın içindədir — in; çanta onundur — your.', "in your bag — sənin çantanın içində; on your bag — üstündə.", "Where's my key? — It's in your bag."), { hint: 'Açar çantanın harasındadır? Çanta kimindir — sənin, yoxsa onun?' }),
+      choiceTask('Cavabı seç', 'Telefon onun çantasının içindədir: in your bag.', 'Maşındasınız. {G} telefonunu axtarır: “Where\'s my phone?”\nSən telefonu onun çantasının içində görürsən. Nə deyirsən?', ["It's in my bag.", "It's under your bag.", "It's in your bag."], "It's in your bag.",
+        { "It's under your bag.": 'under — altında; içində — in.', "It's in my bag.": 'Çanta {G:gen}, sənin yox: your bag.' }, ex("It's in your bag.", 'Telefon çantanın içindədir — in; çanta onundur — your.', "in your bag — sənin çantanın içində; under your bag — altında.", "Where's my phone? — It's in your bag."), { hint: 'Telefon çantanın harasındadır? Çanta kimindir — sənin, yoxsa onun?' })),
+    task('b5_d3_p2',
+      choiceTask('Cavabı seç', 'Telefon masanın üstündədir: on the table.', 'Ofisdə {B} telefonunu axtarır: “Where\'s my phone?”\nTelefon masanın üstündədir. Nə deyirsən?', ["It's in the table.", "It's on table.", "It's on the table."], "It's on the table.",
+        { "It's in the table.": 'in — içində; masanın üstü üçün on.', "It's on table.": 'table-dan əvvəl the lazımdır.' }, ex("It's on the table.", 'Üstündə — on; hamının bildiyi masadan əvvəl the.', "It's on the table. — düzdür; It's on table. — olmur.", "Where's my phone? — It's on the table."), { hint: 'Telefon masanın üstündədir — hansı söz “üstündə” deməkdir? the yerindədirmi?' }),
+      choiceTask('Cavabı seç', 'Çanta masanın altındadır: under the table.', 'Ofisdə {F} çantasını axtarır: “Where\'s my bag?”\nÇanta masanın altındadır. Nə deyirsən?', ["It's under the table.", "It's on the table.", "It's under table."], "It's under the table.",
+        { "It's on the table.": 'on — üstündə; altında — under.', "It's under table.": 'table-dan əvvəl the lazımdır.' }, ex("It's under the table.", 'Altında — under; hamının bildiyi masadan əvvəl the.', "It's under the table. — düzdür; It's under table. — olmur.", "Where's my bag? — It's under the table."), { hint: 'Çanta masanın altındadır — hansı söz “altında” deməkdir? the yerindədirmi?' })),
+    task('b5_d3_p3',
+      matchTask('Harada?', 'Hər cümlədə başqa yer var.', [{ en: "It's on the bed.", az: 'Çarpayının üstündədir.', from: 'G' }, { en: "It's in the box.", az: 'Qutunun içindədir.', from: 'F' }, { en: "It's under the chair.", az: 'Stulun altındadır.', from: 'B' }], ['Çarpayının altındadır.'],
+        'on — üstündə, in — içində, under — altında; sonra əşya gəlir.', "on the bed — çarpayının üstündə; in the box — qutunun içində.", "Where's my phone? — It's on the bed.", 'Otel otağında hər kəs bir əşyasını axtarır. {G}, {F} və {B} yerini deyir.\nHər cümləyə mənasını qoş.'),
+      matchTask('Harada?', 'Hər cümlədə başqa yer var.', [{ en: "It's under the bed.", az: 'Çarpayının altındadır.', from: 'F' }, { en: "It's on the chair.", az: 'Stulun üstündədir.', from: 'B' }, { en: "It's in the bag.", az: 'Çantanın içindədir.', from: 'G' }], ['Qutunun içindədir.'],
+        'on — üstündə, in — içində, under — altında; sonra əşya gəlir.', "under the bed — çarpayının altında; on the chair — stulun üstündə.", "Where's my key? — It's in the bag.", 'Otel otağında çıxmazdan əvvəl hər kəs əşyasını axtarır. {G}, {F} və {B} yerini deyir.\nHər cümləyə mənasını qoş.')),
+  ],
 };

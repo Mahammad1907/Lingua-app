@@ -39,15 +39,15 @@ Bir gün ərzində: səhər İlora evdə açarını, telefonunu axtarır; Tessa 
 - **Səhv:** “It's Lamir bag” (’s atmaq), “It's the bag of Lamir” (kalka), “It's Lamirs”, “Is this you pen?”; It's Lamir's ↔ He's Lamir qarışması; it ↔ he/she sürüşməsi (əşya üçün “he”).
 - **İzah kartı (1):** Lamir's = Lamirin (’s = -ın/-in; It's-dəki ’s ilə qarışdırma); this ↔ that (yaxın/uzaq).
 
-### Dərs 3 — Telefonum haradadır? (Where's my phone?) — 2 hissə (3a, 3b)
-- **Kart (4):** Where's my phone? · It's on the table. · It's under the chair. · Here it is!
-- **Vurğu (2):** 3a — table · 3b — bed (chair kartda)
+### Dərs 3 — Telefonum haradadır? (Where's my phone?) — 2 hissə (3a, 3b) — ✅ yazıldı 8 Dek (`src/data/unit5/lesson3.ts`, pool `pools.ts` — 3b-də)
+- **Kart (4):** 3a — Where's my phone? · It's on the table. · It's under the chair. · 3b — Here it is!
+- **Vurğu (3):** 3a — table (kartdan əvvəl, “What's that? — It's a table!”) · 3b — box · bed (chair kartda). **Qərar (8 Dek, istifadəçi “başla”):** table kartda olduğu üçün 3a-da kartdan əvvəl vurğulanır; 3b-yə box əlavə olundu (3b-də 3 vahid + izah), izah kartı 3b-yə keçdi.
 - **Götürür → Əlavə edir:** Dərs 1–2-nin əşyaları (“Is this your bag? — No, it isn't. It's Lamir's.” → “Where's my bag?”) və Bölmə 3-ün Where's…? → indi yer: on, under (kartda); in — söz bilinir (“I live in”), yeni mənası (içində: It's in the bag) **Müəllim izahı kartında** öyrədilir — izah kartı “in”-li ilk tapşırıqdan **əvvəl** gəlir (`check-taught` izah kartını öyrətmə sayır).
 - **Məqsəd:** itən əşyanı soruşuram, harada olduğunu deyirəm, tapanda “Here it is!”.
-- **Məkan:** səhər evdə, İlora tələsir.
+- **Məkan:** ertəsi gün səhər İloranın evində (Dərs 2 günorta/axşam idi), İlora tələsir; Tessa yenə qonaqdır, sən də oradasan; Lamir yalnız mesajla.
 - **Ekran:** “Səhnədə tap” (kodla çəkilmiş otaq, oxu) — §4.
 - **Səhv:** “It's in the table” (Azərbaycanca -da = in/on), “Where my phone?”, “It's on table” (the atmaq), “Where is my phone is?”; oxunuş: where → “vere” deyil (w).
-- **İzah kartı (1):** in / on / under — Azərbaycanca sözün sonunda (-da, üstündə, altında), ingiliscə sözdən **əvvəl**; “masada” = on the table, “çantada” = in the bag.
+- **İzah kartı (1, 3b-nin əvvəlində):** in / on / under — Azərbaycanca sözün sonunda (-da, üstündə, altında), ingiliscə sözdən **əvvəl**; “masada” = on the table, “çantada” = in the bag.
 
 ### Dərs 4 — Açarlarım haradadır? — 2 hissə (4a cəm, 4b They're)
 - **4a Kart (1):** Where are my keys?
