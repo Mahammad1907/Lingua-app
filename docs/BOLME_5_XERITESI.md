@@ -1,0 +1,117 @@
+# Bölmə 5 — "Əşyalar və rənglər": xəritə
+
+Versiya 1.1 (layihə; Sonnet yoxlamasından sonra düzəldilib) · 8 dekabr 2026 · Status: **istifadəçinin təsdiqini gözləyir**. Mətn `src/data/unit5/` içində yazılacaq.
+
+Əsas: `docs/BIRTALK.md` §2 (⚠ gündəlik cümlələr və zəncirvari dərslər; ⚠ yeni sözlər — kart + vurğu; ⚠ `pool`), `docs/DERS_STANDARTI.md`, `docs/IZAH_STANDARTI.md`, `docs/AZ_OYRENEN_SEHVLERI.md`, nümunə: `docs/BOLME_4_XERITESI.md`, `src/data/unit4/`.
+
+**Bölmə 5-in yeni qaydaları (ilk dəfə burada):**
+- **Kart + vurğu:** hər dərsdə yalnız 2–4 əsas ifadə “Yeni söz” kartı alır; qalan yeni sözlər tapşırığın içində **ilk görünəndə vurğulanır** (`vocabulary.teachCard` = tapşırıq id-si, `reading`, `example`). Aşağıda: **Kart:** və **Vurğu:**.
+- **Zəncirvari:** hər dərsdə “**Götürür → Əlavə edir**” sətri. Əvvəlki dərsin cümlələri yeni vəziyyətdə ən azı 2 tapşırıqda yenidən işlənir.
+- **Gündəlik cümlə:** dərsin özəyi real həyatda deyilən cümlədir; kitab siyahısı yoxdur.
+- **`pool`:** hər dərsə 3–4 əlavə tapşırıq (eyni bacarıq, başqa vəziyyət). Pool yeni söz öyrətmir.
+- Bir hissədə 4–6 yeni vahid (kart + vurğu birlikdə); hissə 8–12 ekran; dərs ən çox 3 hissə (+ yekun test addımı). Dərs 8-də və imtahanda yeni söz yoxdur.
+- Personajlar: `{G}` İlora, `{B}` Lamir (“kömək et” tapşırıqlarında səhv edən), `{F}` Tessa (ABŞ). Maskot yalnız müəllim izahında.
+
+**Artıq bilinən (Bölmə 1–4, `check-taught`-un sayından):** This is, What's, It's, Is this your…?, Yes, it is. / No, it isn't., my/your/his/her, Where's (he from), here, in (I live in), at (e-poçtda), that, the, can (Can you spell it?), please, thanks, Sorry, I have / I don't have / Do you have…?, a/an (a brother, a doctor, an engineer), phone (phone number), tea, OK.
+
+**⚠ Sənin qərarın lazımdır — color / colour:** səs hər yerdə en-US, Tessa ABŞ-dandır, “Mr.” nöqtəli yazılır (Amerika üslubu). Təklif: **color** (Amerika yazılışı). Britaniya yazılışı “colour” izahda bir cümlə ilə qeyd olunur.
+
+## 1. Hekayə — “Tələsik gün”
+Bir gün ərzində: səhər İlora evdə açarını, telefonunu axtarır; Tessa ona qonaq gəlib, evdəki əşyaları soruşur; dil kafesində masada unudulan əşyalar; dərsdə qələm borc alınır; axşam Tessa İloranın çətirini tapır və mesaj yazır. Hər dərs günün növbəti anıdır — dərslər bir-birinin davamıdır.
+
+## 2. Dərslər — id-lər `a1_en_b5_d1 … d8`, imtahan `a1_en_b5_exam` (order 77-dən; hissələr yazılanda `…a/…b`)
+
+### Dərs 1 — Bu nədir? (What's this?) — 2 hissə (1a, 1b)
+- **Kart (3):** What's this? · It's a pen. · It's an umbrella.
+- **Vurğu:** 1a — bag · key · 1b — book · cup (umbrella kartda)
+- **Götürür → Əlavə edir:** Bölmə 4-dən This is…, What's…?, a/an (a doctor, an engineer) → indi əşyalarla; a/an tam izah.
+- **Məqsəd:** əşyanın nə olduğunu soruşuram və deyirəm.
+- **Məkan:** `{F}` İloranın evinə qonaq gəlib, stolun üstündəkiləri göstərib soruşur.
+- **Səhv:** “It's umbrella” (a/an atmaq), “It's a umbrella”, “What this?”, “This is pen”; oxunuş: key → “kei” deyil “ki”, umbrella vurğusu (um-BRE-la).
+- **İzah kartı (1):** a / an — hərfə yox, **səsə** görə: an umbrella, a bag (Bölmə 4 Dərs 7-nin davamı).
+
+### Dərs 2 — Bu sənindir? (Is this your cup?)
+- **Kart (2):** What's that? · It's Lamir's.
+- **Vurğu (3):** laptop · notebook · glasses (“eynək”, həmişə cəm — yalnız tanıma, cəmin izahı Dərs 4-də)
+- **Götürür → Əlavə edir:** Dərs 1-in əşyaları + Bölmə 4-ün “Is this your …? — Yes, it is. / No, it isn't.” (artıq bilinir, kart yox) → əşyalarla; yeni: that (uzaqdakı), sahiblik 's.
+- **Məqsəd:** masada qalan əşyanın kimin olduğunu soruşuram və deyirəm.
+- **Məkan:** dil kafesində dərsdən sonra masada qalan əşyalar.
+- **Səhv:** “It's Lamir bag” (’s atmaq), “It's the bag of Lamir” (kalka), “It's Lamirs”, “Is this you pen?”; It's Lamir's ↔ He's Lamir qarışması; it ↔ he/she sürüşməsi (əşya üçün “he”).
+- **İzah kartı (1):** Lamir's = Lamirin (’s = -ın/-in; It's-dəki ’s ilə qarışdırma); this ↔ that (yaxın/uzaq).
+
+### Dərs 3 — Telefonum haradadır? (Where's my phone?) — 2 hissə (3a, 3b)
+- **Kart (4):** Where's my phone? · It's on the table. · It's under the chair. · Here it is!
+- **Vurğu (2):** 3a — table · 3b — bed (chair kartda)
+- **Götürür → Əlavə edir:** Dərs 1–2-nin əşyaları (“Is this your phone? — No, it isn't. … Where's my phone?”) və Bölmə 3-ün Where's…? → indi yer; in-in yeni mənası (içində: It's in the bag), on, under.
+- **Məqsəd:** itən əşyanı soruşuram, harada olduğunu deyirəm, tapanda “Here it is!”.
+- **Məkan:** səhər evdə, İlora tələsir.
+- **Yeni ekran:** **“Hara qoy?”** — maket təsdiqlənsə: `{B}` deyir “It's under the chair.” → öyrənən telefonu kodla çəkilmiş otaqda deyilən yerə qoyur (dinləyib tapır, oyun deyil).
+- **Səhv:** “It's in the table” (Azərbaycanca -da = in/on), “Where my phone?”, “It's on table” (the atmaq), “Where is my phone is?”; oxunuş: where → “vere” deyil (w).
+- **İzah kartı (1):** in / on / under — Azərbaycanca sözün sonunda (-da, üstündə, altında), ingiliscə sözdən **əvvəl**; “masada” = on the table, “çantada” = in the bag.
+
+### Dərs 4 — Açarlarım haradadır? — 2 hissə (4a cəm, 4b They're)
+- **4a Kart (1):** Where are my keys?
+- **4a Vurğu (1):** shoes (+ Dərs 1–2-nin sözləri cəmdə: keys, books, pens — yeni söz deyil, cəm forması)
+- **4b Kart (1):** They're in your bag.
+- **4b Vurğu (1):** jacket (tək əşya ilə “It's…” müqayisəsi üçün)
+- **Götürür → Əlavə edir:** Dərs 3-ün “Where's my phone? — It's on the table.” → 4a: çox əşya: -s, Where are…? → 4b: cavabda They're.
+- **Məqsəd:** bir neçə əşyanı soruşuram və deyirəm.
+- **Məkan:** İlora çıxmazdan əvvəl qapıda; `{B}` kömək edir (və səhv edir).
+- **Yeni ekran:** “Hara qoy?” — ikinci dəfə, cəm əşyalarla.
+- **Səhv:** “Where is my keys?”, “They is”, “It's in your bag” (cəm üçün), “keyes”, “Where are my key?”; oxunuş: they're — th /ð/ (dilin ucu dişlər arasında; Bölmə 4-də yalnız oxunuş qeydi idi → burada qısa məşq).
+- **İzah kartı (2):** 4a: cəm -s (key → keys); 4b: bir əşya → It's, çox → They're. Qısa tapşırıq aralarında.
+
+### Dərs 5 — Hansı rəngdədir? (What color is your bag?) — 2 hissə (5a, 5b)
+- **Kart (1):** What color is it?
+- **Vurğu (6):** 5a — black · white · red · 5b — blue · green · brown
+- **Götürür → Əlavə edir:** Dərs 3–4-ün itmiş əşyası (“Where's my bag? — It's not here.”) → təsvir: rəng; “My bag is black.”, “Is it red? — No, it's blue.”
+- **Məqsəd:** itmiş əşyanın rəngini deyirəm və soruşuram.
+- **Məkan:** kafenin “itmiş əşyalar” rəfi; `{F}` İloraya kömək edir (üz-üzə → danışıq tapşırığı mütləq).
+- **Yeni ekran:** **“Rəngə toxun”** — dinləmə hissəsi: `{F}` deyir “It's the black bag.” → öyrənən rəfdə rəngə toxunur; əlavə olaraq danışıq: öyrənən öz çantasının rəngini deyir.
+- **Səhv:** “What color it is?”, “It's black color”, “My bag black”, “It's a black” (a ilə rəng); oxunuş: color → “kolor” deyil, white → “vayt” deyil.
+- **İzah kartı (1):** rəng adı tək işlənir (“rəngdədir” sözü yoxdur); a black bag — rəng isimdən əvvəl (yalnız tanıma). Yazılış: color (Amerika) — colour (Britaniya), bir cümlə.
+
+### Dərs 6 — Bir qələm ala bilərəm? (Can I have a pen, please?)
+- **Kart (3):** Can I have a pen, please? · Sure. · Here you go. (bütöv ifadə: “buyur”; “go” ayrıca öyrədilmir)
+- **Vurğu (1):** charger
+- **Götürür → Əlavə edir:** Dərs 5-in rəfi (“Is this your charger? — Yes, it is. — Here you go.”) + Bölmə 2-nin Can you spell it? (can) + Bölmə 4-ün I don't have → xahiş etmək və vermək; “Sorry, I don't have a charger.”
+- **Məqsəd:** bir şey istəyirəm, verirəm və ya “yoxdur” deyirəm.
+- **Məkan:** dil kafesində dərs; telefonun enerjisi bitir (charger), qələm lazımdır; kafedə “Can I have a tea, please?” (tea, cup bilinir).
+- **Səhv:** “Give me pen” (kobud), “Can I a pen?”, “Can I have pen?”, “Can I take a pen?” (götürə bilərəm kalkası), “Here is go”. Qəbul olunan variant: “Here you are.”
+- **İzah kartı (1):** Can I have…? = nəzakətli xahiş (“ala bilərəm?”); can-ın “bacarmaq” mənası Bölmə 10-da.
+
+### Dərs 7 — Mesaj: çətirin məndədir! (Where are you?)
+- **Kart (3):** Where are you? · I'm at home. · I have your umbrella!
+- **Vurğu (2):** work (at work) · café (at the café) — home kartda
+- **Götürür → Əlavə edir:** Dərs 6-nın kafesi — İlora çətirini orada unudub (Dərs 1: umbrella, Dərs 2: “Is this your umbrella?”, Dərs 5: rəngi) → at-ın yeni mənası (yerdə: at home, at work, at the café) və mesajla razılaşmaq.
+- **Məqsəd:** mesajla harada olduğumu deyirəm, əşyanı qaytarmaq üçün razılaşıram.
+- **Məkan:** axşam, `{F}` ilə çat (mesaj → yazılır, qayda 6).
+- **Səhv:** “I'm in home”, “I'm at the home”, “Where you are?”, “I have you umbrella”; oxunuş: work → “vork” deyil.
+- **İzah kartı (1):** at home (the yoxdur) ↔ at the café.
+
+### Dərs 8 — Bölmə söhbəti
+- **Yeni söz yoxdur.** Müəllim izahı kartı yoxdur.
+- **Məqsəd:** `{F}` ilə görüş: çətiri qaytarır, rəngini soruşur, “Is this your…?”, “Where's…?”, “Can I have…?”. Dərs 1–7 qarışıq, günün sonu.
+- **Ekran:** söhbət, səs, “Hara qoy?” bir dəfə (maket təsdiqlənsə).
+
+### İmtahan — Bölmə 5 imtahanı
+- Hər dərsdən (1–7) ən azı bir tapşırıq, 12–15 tapşırıq, yeni söz yoxdur, keçid 70% (ekranda göstərilmir).
+
+## 3. Pool mövzuları (hər dərsə 3–4, başqa vəziyyət)
+Vəziyyət Azərbaycanca təsvir olunur; ingiliscə mətndə yalnız öyrədilmiş sözlər (avtobus, maşın, çamadan, taksi, zal ingiliscə yazılmır).
+- D1: mağaza vitrini; məktəb çantası; `{B}`-nin otağı.
+- D2: idman zalında unudulan əşyalar; avtobusda; ofis masası.
+- D3: maşında açar; ofisdə telefon; otaqda kitab.
+- D4: səfərə hazırlıq; idmandan sonra ayaqqabı; nənənin eynəyi.
+- D5: mağazada rəng seçmək; taksidə unudulan çanta; dostun telefonu.
+- D6: ofisdə qələm; qatarda şarj cihazı; kafedə çay.
+- D7: `{G}` ilə mesaj (işdədir); `{B}` ilə mesaj (evdədir); açar kimdədir.
+
+## 4. Yeni ekranlar (əvvəl maket — AGENTS qayda 8)
+1. **“Hara qoy?”** — D3, D4, D8: kodla çəkilmiş səhnə (masa, stul, çarpayı, çanta), əşyanı on / in / under yerinə sürüşdürmək; şəkil lazım deyil.
+2. **“Rəngə toxun”** — D5 (+ imtahan): dinləyib rəfdə rəngə toxunmaq; real vəziyyət (itmiş əşyalar rəfi), oyun kimi yox (Duolingo-ya bənzəməməli); D5-də danışıq tapşırığı ilə birlikdə.
+
+Hər iki ekran dinləmə əsaslıdır (deyilən cümləni başa düşüb göstərmək) — sərbəst oyun deyil.
+
+## 5. Yoxlama
+`check-all` (xüsusilə `check-taught` — vurğu qaydaları, `check-pools`, `check-parts`, `check-lesson-length`), `check-unit5.cjs` (yazılacaq), qayda 13: hər dərsdən sonra Sonnet agenti `git diff`-i məna və təbiilik üçün oxuyur; kod/ekran işi — Opus.
