@@ -45,7 +45,7 @@ Bir gün ərzində: səhər İlora evdə açarını, telefonunu axtarır; Tessa 
 - **Götürür → Əlavə edir:** Dərs 1–2-nin əşyaları (“Is this your bag? — No, it isn't. It's Lamir's.” → “Where's my bag?”) və Bölmə 3-ün Where's…? → indi yer: on, under (kartda); in — söz bilinir (“I live in”), yeni mənası (içində: It's in the bag) **Müəllim izahı kartında** öyrədilir — izah kartı “in”-li ilk tapşırıqdan **əvvəl** gəlir (`check-taught` izah kartını öyrətmə sayır).
 - **Məqsəd:** itən əşyanı soruşuram, harada olduğunu deyirəm, tapanda “Here it is!”.
 - **Məkan:** səhər evdə, İlora tələsir.
-- **Yeni ekran:** **“Hara qoy?”** — maket təsdiqlənsə: `{B}` deyir “It's under the chair.” → öyrənən telefonu kodla çəkilmiş otaqda deyilən yerə qoyur (dinləyib tapır, oyun deyil).
+- **Ekran:** “Səhnədə tap” (kodla çəkilmiş otaq, oxu) — §4.
 - **Səhv:** “It's in the table” (Azərbaycanca -da = in/on), “Where my phone?”, “It's on table” (the atmaq), “Where is my phone is?”; oxunuş: where → “vere” deyil (w).
 - **İzah kartı (1):** in / on / under — Azərbaycanca sözün sonunda (-da, üstündə, altında), ingiliscə sözdən **əvvəl**; “masada” = on the table, “çantada” = in the bag.
 
@@ -57,7 +57,7 @@ Bir gün ərzində: səhər İlora evdə açarını, telefonunu axtarır; Tessa 
 - **Götürür → Əlavə edir:** Dərs 3-ün “Where's my phone? — It's on the table.” → 4a: çox əşya: -s, Where are…? → 4b: cavabda They're.
 - **Məqsəd:** bir neçə əşyanı soruşuram və deyirəm.
 - **Məkan:** İlora çıxmazdan əvvəl qapıda; `{B}` kömək edir (və səhv edir).
-- **Yeni ekran:** “Hara qoy?” — ikinci dəfə, cəm əşyalarla.
+- **Ekran:** “Səhnədə tap” otaqda, cəm əşyalarla (§4).
 - **Səhv:** “Where is my keys?”, “Where is my glasses?”, “They is”, “It's in your bag” (cəm üçün), “keyes”, “Where are my key?”; oxunuş: they're — th /ð/ (dilin ucu dişlər arasında; Bölmə 4-də yalnız oxunuş qeydi idi → burada qısa məşq).
 - **İzah kartı (2):** 4a: cəm -s (key → keys); 4b: bir əşya → It's, çox → They're. Qısa tapşırıq aralarında.
 
@@ -67,7 +67,7 @@ Bir gün ərzində: səhər İlora evdə açarını, telefonunu axtarır; Tessa 
 - **Götürür → Əlavə edir:** Dərs 3–4-ün itmiş əşyası (“Where's my bag? — It's not here.”) → təsvir: rəng; “My bag is black.”, “Is it red? — No, it's blue.”
 - **Məqsəd:** itmiş əşyanın rəngini deyirəm və soruşuram.
 - **Məkan:** kafenin “itmiş əşyalar” rəfi; `{F}` İloraya kömək edir (üz-üzə → danışıq tapşırığı mütləq). Rəfdə İloranın çətiri yoxdur: “Is this your umbrella? — No, it isn't. My umbrella is red.” (Dərs 7-yə körpü).
-- **Yeni ekran:** **“Rəngə toxun”** — dinləmə hissəsi: `{F}` deyir “It's the black bag.” → öyrənən rəfdə rəngə toxunur; əlavə olaraq danışıq: öyrənən öz çantasının rəngini deyir.
+- **Ekran:** “Səhnədə tap” itmiş əşyalar rəfində (oxu, §4) + danışıq: öyrənən öz çantasının rəngini deyir.
 - **Səhv:** “What color it is?”, “It's black color”, “My bag black”, “It's a black” (a ilə rəng); oxunuş: color → “kolor” deyil, white → “vayt” deyil.
 - **İzah kartı (1):** rəng adı tək işlənir (“rəngdədir” sözü yoxdur); a black bag — rəng isimdən əvvəl (yalnız tanıma). Yazılış: color (Amerika) — colour (Britaniya), bir cümlə.
 
@@ -92,7 +92,7 @@ Bir gün ərzində: səhər İlora evdə açarını, telefonunu axtarır; Tessa 
 ### Dərs 8 — Bölmə söhbəti
 - **Yeni söz yoxdur.** Müəllim izahı kartı yoxdur.
 - **Məqsəd:** `{F}` ilə görüş: çətiri qaytarır, rəngini soruşur, “Is this your…?”, “Where's…?”, “Can I have…?”. Dərs 1–7 qarışıq, günün sonu.
-- **Ekran:** söhbət, səs, “Hara qoy?” bir dəfə (maket təsdiqlənsə).
+- **Ekran:** söhbət, səs, “Səhnədə tap” bir dəfə.
 
 ### İmtahan — Bölmə 5 imtahanı
 - Hər dərsdən (1–7) ən azı bir tapşırıq, 12–15 tapşırıq, yeni söz yoxdur, keçid 70% (ekranda göstərilmir).
@@ -108,11 +108,12 @@ Vəziyyət Azərbaycanca təsvir olunur; ingiliscə mətndə yalnız öyrədilmi
 - D7: `{G}` ilə mesaj (işdədir); `{B}` ilə mesaj (evdədir); açarı tapmaq: “Do you have my key? — Yes, I have your key!”
 - D8: `{B}` ilə kafedə görüş (qələm, şarj cihazı); `{G}` ilə səhər evdə açar axtarışı; `{F}` ilə mesaj (çantanın rəngi); itmiş əşyalar rəfində telefon. Yeni söz yoxdur.
 
-## 4. Yeni ekranlar (əvvəl maket — AGENTS qayda 8)
-1. **“Hara qoy?”** — D3, D4, D8: kodla çəkilmiş səhnə (masa, stul, çarpayı, çanta), əşyanı on / in / under yerinə sürüşdürmək; şəkil lazım deyil.
-2. **“Rəngə toxun”** — D5 (+ imtahan): dinləyib rəfdə rəngə toxunmaq; real vəziyyət (itmiş əşyalar rəfi), oyun kimi yox (Duolingo-ya bənzəməməli); D5-də danışıq tapşırığı ilə birlikdə.
-
-Hər iki ekran dinləmə əsaslıdır (deyilən cümləni başa düşüb göstərmək) — sərbəst oyun deyil.
+## 4. Ekranlar — “Səhnədə tap” kodla çəkilmiş səhnə ilə (8 Dek 2026, istifadəçi qərarı Claude-a buraxdı)
+Yeni ekran növü **yoxdur**. “Hara qoy?” (sürükləmə) və “Rəngə toxun” ləğv edildi; əvəzində mövcud **“Səhnədə tap”** (SceneSpots: nömrəli yerlər) işlənir, yalnız şəkil fotoşəkil deyil, **kodla çəkilir** (CountryMap kimi). Maket: Opus yoxlamasından keçib (“ready”), telefonda yoxlanmayıb.
+- **Oxu tapşırığıdır, dinləmə deyil:** cümlə balonda (SayBubble, ▶ ilə dinləmək olur). Səbəb: dinləmə versiyası kiçik telefonda (375×667, 360×640) sığmırdı, sürüşmə isə qadağandır. Oxu versiyası 360×640-da da sürüşmədən sığır.
+- **3 variant**, düz cavab məntiqlə tapılmır. Dərs 3a: `{F}` Tessa deyir “It's under the chair.” → masanın üstü / stulun altı (düz) / masanın altı. Dərs 5a: `{G}` İlora deyir “My bag is white.” → qırmızı fincan / ağ fincan / ağ çanta (düz). Prompt: “Tessa deyir: “…”” + sual sətri (vəziyyət kartı 2 sətir qalır).
+- **Kodda yeni:** kodla çəkilən səhnə komponenti (otaq, rəf); kiçik səhnədə nömrə 32 px; seçilən yerin ətrafında halqa; bu səhnələr 60%-dən kiçilmir (nömrələr arası ≥52 px). Səhv cavabda düz yer səhnədə göstərilmir (mövcud “Səhnədə tap” kimi).
+- Dərs 4 (They're in your bag), Dərs 8 və imtahanda eyni ekran, başqa hədəflə; təkrar versiyada başqa hədəf.
 
 ## 5. Asılılıq — səslər
 Bölmə 5-in səsləri tətbiqin içinə **qoyulmur** (AGENTS qayda 16, `docs/BIRTALK.md` §3.7): bölmə açılanda internetdən yüklənir. Bu yükləmə sistemi hələ yoxdur — dərsləri yazmağa mane olmur, amma Bölmə 5 səsləndirilməzdən **əvvəl** qurulmalıdır.
