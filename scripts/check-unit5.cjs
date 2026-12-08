@@ -38,10 +38,8 @@ const MAP = {
   a1_en_b5_d1: { cards: ["What's this?", "It's a pen."], fresh: ['bag', 'key'] },
   a1_en_b5_d1_2: { cards: ["It's an umbrella."], fresh: ['cup', 'book'] },
 };
-// 4–6 new units per part (map rule). Exceptions only by the user's decision, written here with the reason.
-const FEW_UNITS = {
-  a1_en_b5_d1_2: 'xəritə: 1b-də 3 vahid (kart It’s an umbrella. + vurğu book, cup); 8 Dek 2026 — istifadəçinin qərarı gözlənilir',
-};
+// 4–6 new units per part (map rule); a part with a Müəllim izahı card may have 3 (user, 8 Dec 2026: the rule itself is a load).
+const hasExplain = l => l.cards.some(c => c.type === 'explain') || (unit5Explains[l.id] || []).length > 0;
 for (const l of unit5Lessons) {
   const m = MAP[l.id];
   assert.ok(m, `${l.id}: xəritədə yazılmayıb (MAP)`);
@@ -51,8 +49,8 @@ for (const l of unit5Lessons) {
   const fresh = l.vocabulary.filter(v => taskIds.has(v.teachCard)).map(v => v.word);
   assert.deepEqual(fresh, m.fresh, `${l.id}: vurğulanan sözlər xəritədəki kimi deyil: ${fresh}`);
   const units = cards.length + fresh.length;
-  if (!FEW_UNITS[l.id]) assert.ok(units >= 4 && units <= 6, `${l.id}: 4–6 yeni vahid (${units})`);
-  else assert.ok(units >= 3 && units <= 6, `${l.id}: ${units} yeni vahid (istisna: ${FEW_UNITS[l.id]})`);
+  const min = hasExplain(l) ? 3 : 4;
+  assert.ok(units >= min && units <= 6, `${l.id}: ${min}–6 yeni vahid olmalıdır (${units})${min === 3 ? ' — izah kartı var' : ''}`);
 }
 // Pool (BIRTALK §2 ⚠): 3–4 extra tasks on the last part of every map lesson (not the talk, not the exam).
 const byLesson = new Map();

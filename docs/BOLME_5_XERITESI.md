@@ -9,7 +9,7 @@ Versiya 1.3 (layihə; son yoxlamadan sonra: that, in, zəncir istinadları, D5 k
 - **Zəncirvari:** hər dərsdə “**Götürür → Əlavə edir**” sətri. Əvvəlki dərsin cümlələri yeni vəziyyətdə ən azı 2 tapşırıqda yenidən işlənir.
 - **Gündəlik cümlə:** dərsin özəyi real həyatda deyilən cümlədir; kitab siyahısı yoxdur.
 - **`pool`:** hər dərsə 3–4 əlavə tapşırıq (eyni bacarıq, başqa vəziyyət). Pool yeni söz öyrətmir.
-- Bir hissədə 4–6 yeni vahid (kart + vurğu birlikdə); hissə 8–12 ekran; dərs ən çox 3 hissə (+ yekun test addımı). Dərs 8-də və imtahanda yeni söz yoxdur.
+- Bir hissədə 4–6 yeni vahid (kart + vurğu birlikdə; Müəllim izahı kartı olan hissədə 3 də olar — izahın qaydası özü yükdür, istifadəçi 8 Dek 2026); hissə 8–12 ekran; dərs ən çox 3 hissə (+ yekun test addımı). Dərs 8-də və imtahanda yeni söz yoxdur.
 - Personajlar: `{G}` İlora, `{B}` Lamir (“kömək et” tapşırıqlarında səhv edən), `{F}` Tessa (ABŞ). Maskot yalnız müəllim izahında.
 
 **Artıq bilinən (Bölmə 1–4, `check-taught`-un sayından):** This is, What's, It's, Is this your…?, Yes, it is. / No, it isn't., my/your/his/her, Where's (he from), here, in (I live in), at (e-poçtda), that (Is that right?), the, can (Can you spell it?), please, thanks, Sorry, I have / I don't have / Do you have…?, a/an (a brother, a doctor, an engineer), phone (phone number), tea, OK.

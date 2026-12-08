@@ -109,7 +109,6 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 3. Sənin qərarını gözləyənlər
 
-- [ ] **Bölmə 5 Dərs 1b-də 3 yeni vahid** (kart It's an umbrella. + vurğu book, cup). Xəritənin qaydası “hissədə 4–6”, amma xəritənin öz bölgüsü 1a-ya 4, 1b-yə 3 verir (cəmi 7). `check-unit5`-də istisna kimi yazıldı. Belə saxlayaq, yoxsa 1b-yə bir yeni söz də əlavə edək?
 - [ ] “Hərfi oxunuşuna qoş”: artıq variant (pe, xe, ne…) səssizdir — buna görə yanlış olduğu bilinə bilər. Ona da səs verilsin?
 - [ ] Faizlər imtahan, Analiz və lüğət testi ekranlarına qayıtsın?
 - [ ] Google Cloud: 2-step verification **8 dekabra qədər**.
@@ -139,6 +138,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- **8 Dek (gec):** Qərar: Müəllim izahı kartı olan hissədə 3 yeni vahid də olar (Bölmə 5 xəritəsi, `check-unit5`); 1b belə qalır. Dərs 1-də hekayə ziddiyyətləri və başqa düz cavablar düzəldildi; yoxlama siyahısına 9a, 9b.
 - **8 Dek (axşam):** Bölmə 5, Dərs 1 (1a + 1b, 9 + 10 ekran) xəritəyə görə yazıldı: 3 kart, 4 vurğu sözü, a/an izahı, 3 pool tapşırığı (`src/data/unit5/`), modul 5 və test girişi, `check-unit5.cjs` (xəritədəki kart/vurğu, 4–6 vahid, pool), `unit5-mistakes/d1.cjs`, `canDo` 5-1. `check-all` 38/38 yaşıl. Sonnet agenti yoxladı, düzəlişdən sonra eyni agent yenidən yoxladı. Telefonda yoxlanmayıb.
 - **8 Dek (günorta):** Azərbaycan şəhərləri yalnız Bakı (istifadəçi): Bölmə 2–4 məzmunu (agentlər + yoxlama), 59 yeni səs, köhnə 60 səs silindi (`assets/audio` 44 MB), `scripts/check-cities.cjs`, köhnə dərs sənədi ixracları silindi. Serial: `scripts/serial_mix.py` (Gemini rəyi: fon −6 dB, ducking, fade-in; balans ≥20 dB yoxlanır), hər hissəyə fərqli fon və “Səs mənzərəsi” cədvəli, `docs/SERIAL_HEKAYE.md` qayda 10 (müxtəliflik + şəhərlər), 13-cü hissədə Şəki → adsız dağ kəndi. Yeni miksə Gemini: 2-ci hissə 10/10, 3-cü 9/10.
 - **8 Dek:** Yeni söz vurğusu (Bölmə 5+): maket → B variantı seçildi; kod (`src/data/freshWords.ts`, `TapText`/`WordMarks`, `ChoiceOption.renderLabel`, `DesignLesson`), `check-taught` + `scripts/lib/fresh-words.cjs`, özünü yoxlama `check-fresh-words`. Yeni vurğulanmış sözə toxunmaq “Köməklə” etmir. Qırmızı qayda: yoxlama agentləri çətinliyə görə (Opus/Sonnet/Haiku). Telefonda yoxlanmayıb.
