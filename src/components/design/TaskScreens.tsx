@@ -4,7 +4,7 @@
 import { Image, type ImageSource } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Mascot } from './Mascot';
-import { useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import Reanimated, { FadeIn, FadeInDown, FadeOut, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
@@ -46,16 +46,42 @@ export function Avatar({ who, size = 34, talking = false }: { who: Who; size?: n
   </View>;
 }
 
-/** English text whose known words can be tapped (meaning + sound). Other characters stay plain. */
-export function TapText({ text: raw, style, onWord }: { text: string; style: any; onWord?: (w: string) => void }) {
+/** Word marks of the screen (8 Dec 2026): `fresh` — the words this task teaches by highlighting (Bölmə 5+, first
+ *  appearance only, from src/data/freshWords.ts); `extra` — meanings of words highlighted in earlier lessons, so they stay
+ *  tappable later. Given by the lesson screen; empty elsewhere. */
+export interface FreshMark { word: string; az: string; reading?: string; context?: string }
+export const WordMarks = createContext<{ fresh: Map<string, FreshMark>; extra?: (w: string) => unknown }>({ fresh: new Map() });
+const markKey = (w: string) => w.toLowerCase().replace(/[’‘]/g, "'");
+const bare = (p: string) => p.replace(/^[“"(]+|[.,!?”")…]+$/g, '');
+/** A new word is found with every non-letter stripped from both ends (“bag:”, ‘bag’, bag—) — the same as check-taught. */
+export const freshBare = (p: string) => p.replace(/^[^A-Za-z'’]+|[^A-Za-z'’]+$/g, '').replace(/^['’]+|['’]+$/g, '');
+
+/** The small “YENİ” mark right after a highlighted word (variant B, user 8 Dec 2026). */
+function FreshTag() {
+  return <View style={s.freshTag} accessible={false}><Text style={s.freshTagText}>YENİ</Text></View>;
+}
+
+/** English text whose known words can be tapped (meaning + sound). Other characters stay plain.
+ *  A new word of this task (Bölmə 5+) is highlighted: purple, lavender background, underline and “YENİ” — tappable even
+ *  when the rest of the text is not (`freshOnly`: only the new words are tappable, e.g. inside an answer option). */
+export function TapText({ text: raw, style, onWord, freshOnly }: { text: string; style: any; onWord?: (w: string) => void; freshOnly?: boolean }) {
   const text = nameSlot(raw);
-  if (!onWord) return <Text style={style}>{text}</Text>;
+  const marks = useContext(WordMarks);
   const parts = text.split(/(\s+)/);
+  const hasFresh = marks.fresh.size > 0 && parts.some(p => marks.fresh.has(markKey(freshBare(p))));
+  if (!onWord && !hasFresh) return <Text style={style}>{text}</Text>;
   return <Text style={style}>{parts.map((p, i) => {
-    const word = p.replace(/^[“"(]+|[.,!?”")…]+$/g, '');
-    const g = word ? glossOf(word) : undefined;
-    // New word (Bölmə 5+): purple, bold, light-lavender background, still inside the sentence; known words: dotted underline.
-    return g ? <Text key={i} onPress={() => { tapHaptic(); onWord(word); }} suppressHighlighting={false} style={g.isNew ? { color: d.purple, backgroundColor: d.purpleSoft, ...font.extrabold } : { textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: d.lavenderMist }}>{p}</Text> : p;
+    const fw = freshBare(p);
+    if (fw && marks.fresh.has(markKey(fw))) {
+      const word = fw, at = p.indexOf(word);
+      return <Text key={i}>{p.slice(0, at)}<Text onPress={onWord ? () => { tapHaptic(); onWord(word); } : undefined} suppressHighlighting={false}
+        accessibilityRole={onWord ? 'button' : undefined} accessibilityLabel={`Yeni söz: ${word}`} style={s.fresh}>{word}</Text><FreshTag />{p.slice(at + word.length)}</Text>;
+    }
+    const word = bare(p);
+    if (!word || !onWord || freshOnly) return p;
+    const g = glossOf(word) ?? marks.extra?.(word);
+    // Known words: dotted underline, tap → meaning.
+    return g ? <Text key={i} onPress={() => { tapHaptic(); onWord(word); }} suppressHighlighting={false} style={{ textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: d.lavenderMist }}>{p}</Text> : p;
   })}</Text>;
 }
 
@@ -991,6 +1017,10 @@ const s = StyleSheet.create({
   moreAz: { color: d.lavenderText, fontSize: 15, ...font.bold },
   sayBubble: { flex: 1, gap: 10, paddingHorizontal: 16, paddingVertical: 14, borderRadius: 22, borderTopLeftRadius: 6, backgroundColor: '#fff', borderWidth: 1, borderColor: d.border },
   sayText: { color: d.ink, fontSize: 20, lineHeight: 27, ...font.extrabold },
+  // Highlighted new word, variant B (8 Dec 2026): purple + lavender background + underline; the “YENİ” mark follows it.
+  fresh: { color: d.purple, backgroundColor: d.purpleSoft, textDecorationLine: 'underline', textDecorationStyle: 'solid', textDecorationColor: d.lavender, ...font.extrabold },
+  freshTag: { marginLeft: 2, paddingHorizontal: 5, paddingVertical: 1, borderRadius: 999, borderWidth: 1, borderColor: d.lavenderMist, backgroundColor: d.purpleTint, transform: [{ translateY: -7 }] },
+  freshTagText: { color: d.purple, fontSize: 9, lineHeight: 11, letterSpacing: .5, ...font.extrabold },
   sayAudio: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   outChips: { backgroundColor: d.purpleSoft, borderColor: d.borderStrong, paddingHorizontal: 8, paddingVertical: 8 },
   chipsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, justifyContent: 'flex-end' },

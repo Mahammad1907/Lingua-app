@@ -21,7 +21,7 @@ Bu sənəd yalnız istiqaməti göstərir. Hər bölmə yazılmazdan əvvəl öz
 ## Bölmələrin qısa təsviri
 
 - **Bölmə 4. Ailə və insanlar:** `{F}` dostu ailə şəkillərini göstərir, `{G}` və `{B}` öz ailəsini təqdim edir. Burada he/she (Bölmə 3) və qısa formalar (he's, she's, who's) təkrarlanır, "my/your" ilə yanaşı "his/her" öyrədilir.
-- **Bölmə 5. Əşyalar və rənglər:** sinifdə, otaqda və çantada olan əşyalar öyrədilir. a/an və cəmdə -s ilk dəfə burada gəlir. Qısa formalar What's və It's təkrarlanır.
+- **Bölmə 5. Əşyalar və rənglər:** (8 Dek 2026, istifadəçi təsdiqlədi: mövzu qalır, yanaşma gündəlik vəziyyətlərdir — telefonu/açarı axtarmaq, kiminsə əşyasını soruşmaq, bir şey istəmək, rəngini demək; dərslər zəncirvari, BIRTALK §2) gündəlik əşyalar real cümlələrin içində öyrədilir. a/an və cəmdə -s ilk dəfə burada gəlir. Qısa formalar What's və It's təkrarlanır.
 - **Bölmə 6. Yemək və içki:** meyvə, yemək və içki sözləri, kafedə sifariş, xoşladığını və xoşlamadığını demək. "don't" Bölmə 1-də keçilib, burada yeni mənada işlənir.
 - **Bölmə 7. Alış-veriş:** Bölmə 2-dəki rəqəmlər 100-ə qədər genişlənir. Qiymət, ölçü və geyim öyrədilir. Bölmə 5-dəki rənglər də burada təkrarlanır.
 - **Bölmə 8. Gündəlik həyat:** saat, həftənin günləri və gündəlik işlər. Bu, ilk feil qrupudur (get up, work, eat, sleep).

@@ -183,7 +183,11 @@ export interface DesignLesson {
   };
   /** Shared notices. */
   notices: { soundFailed: string; unknown: string; voiceUnknown: string; micFailed: string; review: string };
-  vocabulary: { word: string; translation: string; example: string; exampleAz: string; usageNote: string; pronunciation: string; teachCard: string }[];
+  /** Words of the lesson (→ “Lüğətim” when their teachCard is shown). teachCard is a Yeni söz / Öyrən card, or — Bölmə 5+,
+   *  8 Dec 2026 — a TASK: then the word is highlighted inside that task where it first appears (purple, lavender, underline,
+   *  “YENİ”; tap → meaning + sound, not “Köməklə”). Such a word needs `reading` (Azerbaijani letters, e.g. “beq”) and an
+   *  `example` from that task (shown as “BU CÜMLƏDƏ”). Rules: src/data/freshWords.ts, scripts/lib/fresh-words.cjs. */
+  vocabulary: { word: string; translation: string; example: string; exampleAz: string; usageNote: string; pronunciation: string; teachCard: string; reading?: string }[];
 }
 /** A task with its retry version (new situation, same skill and answer method). */
 export type TaskWithReview = { [K in DesignTask['type']]: Extract<DesignTask, { type: K }> & { review?: ReviewOf<Extract<DesignTask, { type: K }>> } }[DesignTask['type']];
