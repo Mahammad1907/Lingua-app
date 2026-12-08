@@ -32,7 +32,7 @@ const colorMistakes = (model: string, example: string, wrongColor = true): Varia
   return [
     { match: { pattern: String.raw`\b(?:${COLORS})\s+colou?r\b` }, short: `color sözü lazım deyil: ${model}`,
       explain: ex(model, 'Azərbaycancada “qara rəngdədir” deyə bilərik; ingiliscə rəngin adı tək işlənir.', `It's ${right}. — düzdür; It's ${right} color. — olmur.`, example) },
-    { match: { pattern: String.raw`\ban?\s+(?:${COLORS})\s*[.!]?$` }, short: `Rəngdən əvvəl a gəlmir: ${model}`,
+    { match: { pattern: String.raw`\ban?\s+(?:${COLORS})\s*[.!]?$` }, short: `Tək rəngdən əvvəl a gəlmir: ${model}`,
       explain: ex(model, 'a əşyadan əvvəl gəlir (a bag); tək rəngdən əvvəl a yoxdur.', `It's ${right}. — düzdür; It's a ${right}. — olmur.`, example) },
     { match: { pattern: String.raw`${lead}(?:my|your|the)\s+\p{L}+\s+(?:${COLORS})\b` }, short: `is lazımdır: My bag is ${right}.`,
       explain: ex(model, 'Azərbaycancada “çantam qaradır” bir sözlə deyilir; ingiliscə is ayrıca gəlir.', `My bag is ${right}. — düzdür; My bag ${right}. — olmur.`, example) },
@@ -60,7 +60,7 @@ export const lesson5: DesignLesson = {
   notices,
   cards: [
     {
-      type: 'intro', id: 'u5d5_c01', badge: SECTION, subtitle: 'Günortadan sonra dil kafesindəsiniz. {G} çətirini yenə itirib. Kafedə itmiş əşyalar rəfi var — {F} və sən ona kömək edirsiniz.', start: 'Dərsə başla',
+      type: 'intro', id: 'u5d5_c01', badge: SECTION, subtitle: 'Günortadan sonra dil kafesindəsiniz, {F} də gəlib. {G} çətirini yenə itirib. Kafedə itmiş əşyalar rəfi var — {F} və sən ona kömək edirsiniz.', start: 'Dərsə başla',
       goals: [
         { icon: 'chat', text: 'Əşyanın rəngini deyə bilirəm.' },
         { icon: 'wave', text: 'Əşyanın hansı rəngdə olduğunu soruşa bilirəm.' },
@@ -100,24 +100,24 @@ export const lesson5: DesignLesson = {
       example: "What color is it? — It's black.", exampleAz: 'Hansı rəngdədir? — Qaradır.',
     },
     {
-      type: 'choice', id: 'u5d5_c05', number: 5, title: 'Söhbəti tamamla', why: 'Rəngin adı tək işlənir: It’s black.', hint: 'Rəngdən əvvəl a, rəngdən sonra color lazımdırmı?',
+      type: 'choice', id: 'u5d5_c05', number: 5, title: 'Söhbəti tamamla', why: 'Rəngin adı tək işlənir: It’s black.', hint: 'Tək rəngdən əvvəl a, sonra color lazımdırmı?',
       prompt: '{F} rəfdəki fincanı göstərib soruşur. Fincan qaradır.\nHansı söz çatmır?',
       dialog: [{ from: 'F', text: 'What color is it?' }],
       gap: { speaker: 'G', before: "It's", after: '.' },
       options: ['black', 'a black', 'black color'], answer: 'black',
       variants: [
-        pick('a black', 'Rəngdən əvvəl a gəlmir.', ex('black', 'a əşyadan əvvəl gəlir (a cup); tək rəngdən əvvəl a yoxdur.', "It's black. — düzdür; It's a black. — olmur.", "What color is it? — It's black.")),
+        pick('a black', 'Tək rəngdən əvvəl a gəlmir.', ex('black', 'a əşyadan əvvəl gəlir (a cup); tək rəngdən əvvəl a yoxdur.', "It's black. — düzdür; It's a black. — olmur.", "What color is it? — It's black.")),
         pick('black color', 'color sözü lazım deyil.', ex('black', 'İngiliscə rəngin adı tək işlənir.', "It's black. — düzdür; It's black color. — olmur.", "What color is it? — It's black.")),
       ],
       review: {
-        title: 'Söhbəti tamamla', why: 'Rəngin adı tək işlənir: It’s black.', hint: 'Rəngdən əvvəl a, rəngdən sonra color lazımdırmı?',
-        prompt: 'Ofisdə {B} {G:gen} çantasını göstərib soruşur. Çanta qaradır.\nHansı söz çatmır?',
+        title: 'Söhbəti tamamla', why: 'Rəngin adı tək işlənir: It’s red.', hint: 'Tək rəngdən əvvəl a, sonra color lazımdırmı?',
+        prompt: 'Ofisdə {B} {G:gen} çantasını göstərib soruşur. Çanta qırmızıdır.\nHansı söz çatmır?',
         dialog: [{ from: 'B', text: 'What color is it?' }],
         gap: { speaker: 'G', before: "It's", after: '.' },
-        options: ['black color', 'black', 'a black'], answer: 'black',
+        options: ['red color', 'red', 'a red'], answer: 'red',
         variants: [
-          pick('a black', 'Rəngdən əvvəl a gəlmir.', ex('black', 'a əşyadan əvvəl gəlir (a bag); tək rəngdən əvvəl a yoxdur.', "It's black. — düzdür; It's a black. — olmur.", "What color is it? — It's black.")),
-          pick('black color', 'color sözü lazım deyil.', ex('black', 'İngiliscə rəngin adı tək işlənir.', "It's black. — düzdür; It's black color. — olmur.", "What color is it? — It's black.")),
+          pick('a red', 'Tək rəngdən əvvəl a gəlmir.', ex('red', 'a əşyadan əvvəl gəlir (a bag); tək rəngdən əvvəl a yoxdur.', "It's red. — düzdür; It's a red. — olmur.", "What color is it? — It's red.")),
+          pick('red color', 'color sözü lazım deyil.', ex('red', 'İngiliscə rəngin adı tək işlənir.', "It's red. — düzdür; It's red color. — olmur.", "What color is it? — It's red.")),
         ],
       },
     },
@@ -132,7 +132,7 @@ export const lesson5: DesignLesson = {
       ],
       review: {
         title: 'Səhnədə tap', why: 'My bag is black. — qara çanta.', hint: 'Cümlədə iki şey var: əşya (çanta/fincan) və rəng.',
-        prompt: 'Ofisdə {B} çantasını axtarır. {B} deyir: “My bag is black.”\nOnun çantası hansıdır? Rəfdə toxun.',
+        prompt: 'Ofisdəki rəfdə {B} çantasını axtarır. {B} deyir: “My bag is black.”\nOnun çantası hansıdır? Rəfdə toxun.',
         options: ['ağ fincan', 'qara fincan', 'qara çanta'], answer: 'qara çanta',
         drawn: shelf(['ağ fincan', 'qara fincan', 'qara çanta'], ['white', 'black', 'black']),
         variants: [
@@ -161,9 +161,9 @@ export const lesson5: DesignLesson = {
     },
     {
       type: 'voice', id: 'u5d5_c08', number: 8, title: 'Səslə soruş', why: 'Rəngi soruşdun: What color is it?', hint: 'Sual “hansı rəng” ilə başlayır, sonra is və it.',
-      prompt: '{G} deyir ki, rəfdə çətiri yoxdur. Sən kafe işçisinə də demək istəyirsən.\n{G:abl} çətirin rəngini soruş.', reply: "It's red!",
-      rule: said(whatColor('umbrella'), 'What color is it?', 'What color is your umbrella?'),
-      variants: [...whatColorMistakes('umbrella'), other('What color is it?', ex('What color is it?', 'Rəngi What color is it? ilə soruşursan.', 'What color is it? — rəng; Where is it? — yer.', 'What color is your umbrella?'))],
+      prompt: '{F} deyir ki, dünən telefonunu da burada unudub. Sən rəfdə axtarmaq istəyirsən.\n{F:abl} telefonun rəngini soruş.', reply: "It's white!",
+      rule: said(whatColor('phone'), 'What color is it?', 'What color is your phone?'),
+      variants: [...whatColorMistakes('phone'), other('What color is it?', ex('What color is it?', 'Rəngi What color is it? ilə soruşursan.', 'What color is it? — rəng; Where is it? — yer.', 'What color is your phone?'))],
       review: {
         title: 'Səslə soruş', why: 'Rəngi soruşdun: What color is it?', hint: 'Sual “hansı rəng” ilə başlayır, sonra is və it.',
         prompt: 'Ofisdə {B} çantasını tapa bilmir. Sən axtarmağa kömək etmək istəyirsən.\n{B:abl} çantanın rəngini soruş.', reply: "It's black!",
@@ -174,27 +174,27 @@ export const lesson5: DesignLesson = {
     {
       type: 'match', mode: 'order', id: 'u5d5_c09', number: 9, title: 'Söhbəti sırala', why: 'Sual, cavab, rəng sualı və rəng düz sıradadır.', hint: 'Əvvəl “sənindir?”, sonra cavab; rəng sualından sonra rəng gəlir.',
       prompt: '{F} rəfdən daha bir çətir götürür.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: 'Is this your umbrella?', from: 'F' }, { en: '2', az: "No, it isn't.", from: 'G' }, { en: '3', az: 'What color is it?', from: 'F' }, { en: '4', az: "It's red.", from: 'G' }],
+      rows: [{ en: '1', az: 'Is this your umbrella?', from: 'F' }, { en: '2', az: "No, it isn't.", from: 'G' }, { en: '3', az: 'What color is it?', from: 'F' }, { en: '4', az: "It's white.", from: 'G' }],
       extra: [],
-      variants: [other('Söhbətin sırası düz deyil.', ex("Is this your umbrella? → No, it isn't. → What color is it? → It's red.", 'Hər sualdan sonra onun cavabı gəlir.', "What color is it? — It's red.", "Is this your umbrella? — No, it isn't."))],
+      variants: [other('Söhbətin sırası düz deyil.', ex("Is this your umbrella? → No, it isn't. → What color is it? → It's white.", 'Hər sualdan sonra onun cavabı gəlir.', "What color is it? — It's white.", "Is this your umbrella? — No, it isn't."))],
       review: {
         title: 'Söhbəti sırala', why: 'Sual, cavab, rəng sualı və rəng düz sıradadır.', hint: 'Əvvəl “sənindir?”, sonra cavab; rəng sualından sonra rəng gəlir.',
         prompt: 'Ofisdə {G} masada bir fincan tapır.\nBalonlara toxun, söhbəti sıraya düz.',
-        rows: [{ en: '1', az: 'Is this your cup?', from: 'G' }, { en: '2', az: "No, it isn't.", from: 'B' }, { en: '3', az: 'What color is it?', from: 'G' }, { en: '4', az: "It's white.", from: 'B' }],
+        rows: [{ en: '1', az: 'Is this your cup?', from: 'G' }, { en: '2', az: "No, it isn't.", from: 'B' }, { en: '3', az: 'What color is it?', from: 'G' }, { en: '4', az: "It's black.", from: 'B' }],
         extra: [],
-        variants: [other('Söhbətin sırası düz deyil.', ex("Is this your cup? → No, it isn't. → What color is it? → It's white.", 'Hər sualdan sonra onun cavabı gəlir.', "What color is it? — It's white.", "Is this your cup? — No, it isn't."))],
+        variants: [other('Söhbətin sırası düz deyil.', ex("Is this your cup? → No, it isn't. → What color is it? → It's black.", 'Hər sualdan sonra onun cavabı gəlir.', "What color is it? — It's black.", "Is this your cup? — No, it isn't."))],
       },
     },
     {
       type: 'write', id: 'u5d5_c10', number: 10, title: 'Mesaj yaz', why: 'Fincanının rəngini yazdın: It’s white.', hint: 'Rəngin adı tək: əvvəl It’s, sonra rəng — a və color lazım deyil.',
       prompt: 'Sən dünən kafedə fincanını unutmusan, o ağdır. {B} sənə yazır.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
-      chat: { partner: '{B}', from: 'other', lines: [{ from: 'other', text: 'Hi! I have your cup! What color is it?' }], reply: 'OK! Here it is!' },
+      chat: { partner: '{B}', from: 'other', lines: [{ from: 'other', text: 'Hi! I have your cup! What color is it?' }], reply: 'OK! Thanks!' },
       tiles: ["It's", 'white', '.', 'a', 'color', 'is'], rule: said(colorIs('white', 'cup'), "It's white."),
       variants: [...colorMistakes("It's white.", "What color is it? — It's white."), other("It's white.", ex("It's white.", 'Rəngi It’s + rəng ilə deyirsən.', "It's white. — ağdır; It's red. — qırmızıdır.", "What color is it? — It's white."))],
       review: {
         title: 'Mesaj yaz', why: 'Çantanın rəngini yazdın: It’s red.', hint: 'Rəngin adı tək: əvvəl It’s, sonra rəng — a və color lazım deyil.',
         prompt: 'Sən ofisdə çantanı unutmusan, o qırmızıdır. {F} sənə yazır.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
-        chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'Hi! I have your bag! What color is it?' }], reply: 'OK! Here it is!' },
+        chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'Hi! I have your bag! What color is it?' }], reply: 'OK! Thanks!' },
         tiles: ['color', 'red', 'is', "It's", 'a', '.'], rule: said(colorIs('red', 'bag'), "It's red."),
         variants: [...colorMistakes("It's red.", "What color is it? — It's red."), other("It's red.", ex("It's red.", 'Rəngi It’s + rəng ilə deyirsən.', "It's red. — qırmızıdır; It's white. — ağdır.", "What color is it? — It's red."))],
       },
@@ -244,20 +244,20 @@ export const lesson5_2: DesignLesson = {
       },
     },
     {
-      type: 'choice', id: 'u5d5_c22', number: 3, title: 'Cavabı seç', why: 'Çətir qırmızı deyil, mavidir: No, it’s blue.', hint: 'Çətir qırmızıdırmı? Rəngin adından əvvəl a lazımdırmı?',
+      type: 'choice', id: 'u5d5_c22', number: 3, title: 'Cavabı seç', why: 'Çətir qırmızı deyil, mavidir: No, it’s blue.', hint: 'Çətir qırmızıdırmı? Tək rəngdən əvvəl a lazımdırmı?',
       prompt: '{F} rəfdən mavi çətir götürür. {G} uzaqdan soruşur: “Is it red?”\n{F} nə cavab verir?',
-      options: ["No, it's blue.", "Yes, it's blue.", "No, it's a blue."], answer: "No, it's blue.",
+      options: ["No, it's blue.", "Yes, it's blue.", "Yes, it's a blue."], answer: "No, it's blue.",
       variants: [
         pick("Yes, it's blue.", 'Çətir qırmızı deyil — “yox” lazımdır.', ex("No, it's blue.", 'Sual “qırmızıdır?” idi; çətir mavidir, ona görə No.', "Is it red? — No, it's blue.", "Is it red? — No, it's blue.")),
-        pick("No, it's a blue.", 'Rəngdən əvvəl a gəlmir.', ex("No, it's blue.", 'Tək rəngdən əvvəl a yoxdur.', "It's blue. — düzdür; It's a blue. — olmur.", "Is it red? — No, it's blue.")),
+        pick("Yes, it's a blue.", 'Çətir qırmızı deyil, həm də tək rəngdən əvvəl a gəlmir.', ex("No, it's blue.", 'Çətir mavidir — No; tək rəngdən əvvəl a yoxdur.', "It's blue. — düzdür; It's a blue. — olmur.", "Is it red? — No, it's blue.")),
       ],
       review: {
-        title: 'Cavabı seç', why: 'Çanta ağ deyil, mavidir: No, it’s blue.', hint: 'Çanta ağdırmı? Rəngin adından əvvəl a lazımdırmı?',
+        title: 'Cavabı seç', why: 'Çanta ağ deyil, mavidir: No, it’s blue.', hint: 'Çanta ağdırmı? Tək rəngdən əvvəl a lazımdırmı?',
         prompt: 'Ofisdə {G} mavi çanta tapır. {B} soruşur: “Is it white?”\n{G} nə cavab verir?',
-        options: ["No, it's a blue.", "No, it's blue.", "Yes, it's blue."], answer: "No, it's blue.",
+        options: ["Yes, it's a blue.", "No, it's blue.", "Yes, it's blue."], answer: "No, it's blue.",
         variants: [
           pick("Yes, it's blue.", 'Çanta ağ deyil — “yox” lazımdır.', ex("No, it's blue.", 'Sual “ağdır?” idi; çanta mavidir, ona görə No.', "Is it white? — No, it's blue.", "Is it white? — No, it's blue.")),
-          pick("No, it's a blue.", 'Rəngdən əvvəl a gəlmir.', ex("No, it's blue.", 'Tək rəngdən əvvəl a yoxdur.', "It's blue. — düzdür; It's a blue. — olmur.", "Is it white? — No, it's blue.")),
+          pick("Yes, it's a blue.", 'Çanta ağ deyil, həm də tək rəngdən əvvəl a gəlmir.', ex("No, it's blue.", 'Çanta mavidir — No; tək rəngdən əvvəl a yoxdur.', "It's blue. — düzdür; It's a blue. — olmur.", "Is it white? — No, it's blue.")),
         ],
       },
     },
@@ -269,7 +269,7 @@ export const lesson5_2: DesignLesson = {
       options: ['red', 'green', 'a red'], answer: 'red',
       variants: [
         pick('green', 'Rəfdəki yaşıldır — onunku deyil.', ex('red', '{G:gen} çətiri qırmızıdır: red.', 'My umbrella is red. — qırmızı; green — yaşıl.', "No, it isn't. My umbrella is red.")),
-        pick('a red', 'Rəngdən əvvəl a gəlmir.', ex('red', 'Tək rəngdən əvvəl a yoxdur.', 'My umbrella is red. — düzdür; My umbrella is a red. — olmur.', "No, it isn't. My umbrella is red.")),
+        pick('a red', 'Tək rəngdən əvvəl a gəlmir.', ex('red', 'Tək rəngdən əvvəl a yoxdur.', 'My umbrella is red. — düzdür; My umbrella is a red. — olmur.', "No, it isn't. My umbrella is red.")),
       ],
       review: {
         title: 'Söhbəti tamamla', why: '{B:gen} çantası qaradır: My bag is black.', hint: 'Masadakı çanta yaşıldır; {B:gen} öz çantası hansı rəngdədir?',
@@ -279,7 +279,7 @@ export const lesson5_2: DesignLesson = {
         options: ['a black', 'black', 'green'], answer: 'black',
         variants: [
           pick('green', 'Masadakı yaşıldır — onunku deyil.', ex('black', '{B:gen} çantası qaradır: black.', 'My bag is black. — qara; green — yaşıl.', "No, it isn't. My bag is black.")),
-          pick('a black', 'Rəngdən əvvəl a gəlmir.', ex('black', 'Tək rəngdən əvvəl a yoxdur.', 'My bag is black. — düzdür; My bag is a black. — olmur.', "No, it isn't. My bag is black.")),
+          pick('a black', 'Tək rəngdən əvvəl a gəlmir.', ex('black', 'Tək rəngdən əvvəl a yoxdur.', 'My bag is black. — düzdür; My bag is a black. — olmur.', "No, it isn't. My bag is black.")),
         ],
       },
     },
@@ -315,7 +315,7 @@ export const lesson5_2: DesignLesson = {
     },
     {
       type: 'write', id: 'u5d5_c26', number: 7, title: 'Mesaj yaz', why: 'Düz cavab verdin: No, it’s red.', hint: '{G:gen} çətiri yaşıl deyil — əvvəl “yox”, sonra əsl rəngi.',
-      prompt: '{B} sənə yazır, {G:gen} çətirinin rəngini soruşur. Sən bilirsən: o qırmızıdır.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
+      prompt: '{B} sənə yazır, {G:gen} çətiri haqqında soruşur. Sən bilirsən: o qırmızıdır.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
       chat: { partner: '{B}', from: 'other', lines: [{ from: 'other', text: "Hi! Is {NE:G}'s umbrella green?" }], reply: 'OK! Thanks!' },
       tiles: ['No,', "it's", 'red', '.', 'green', 'a', 'Yes,'], rule: said(String.raw`^no[,.!]?\s*(?:(?:it's|it\s+is)\s+)?red\s*[.!]?$`, "No, it's red."),
       variants: [
@@ -324,7 +324,7 @@ export const lesson5_2: DesignLesson = {
         other("No, it's red.", ex("No, it's red.", 'Əvvəl No, sonra əsl rəng: it’s red.', "Is it green? — No, it's red.", "Is {NE:G}'s umbrella green? — No, it's red."))],
       review: {
         title: 'Mesaj yaz', why: 'Düz cavab verdin: No, it’s blue.', hint: 'Sənin çantan qəhvəyi deyil — əvvəl “yox”, sonra əsl rəngi.',
-        prompt: '{F} sənə yazır, sənin çantanın rəngini soruşur. Sənin çantan mavidir.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
+        prompt: '{F} sənə yazır, sənin çantan haqqında soruşur. Sənin çantan mavidir.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
         chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'Hi! Is your bag brown?' }], reply: 'OK! Thanks!' },
         tiles: ['blue', 'Yes,', '.', 'a', "it's", 'No,', 'brown'], rule: said(String.raw`^no[,.!]?\s*(?:(?:it's|it\s+is|my\s+bag\s+is)\s+)?blue\s*[.!]?$`, "No, it's blue."),
         variants: [
@@ -336,7 +336,7 @@ export const lesson5_2: DesignLesson = {
     {
       type: 'match', mode: 'reply', id: 'u5d5_c27', number: 8, title: 'Cavab cütü', why: 'Hər suala uyğun cavab tapıldı.', hint: 'Sualın əvvəlinə bax: What color, Is this, yoxsa Where?',
       prompt: 'Kafedə hər kəs bir şey soruşur: {F}, {G} və kafe işçisi.\nHər suala cavabını qoş.',
-      rows: [{ en: 'What color is it?', az: "It's brown.", from: 'F' }, { en: 'Is this your umbrella?', az: "No, it isn't.", from: 'G' }, { en: "Where's my phone?", az: "It's in your bag.", from: 'other' }],
+      rows: [{ en: 'What color is it?', az: "It's brown.", from: 'G' }, { en: 'Is this your umbrella?', az: "No, it isn't.", from: 'F' }, { en: "Where's my phone?", az: "It's in your bag.", from: 'other' }],
       extra: ["I'm fine, thanks."],
       variants: [other('Bir sualın cavabı yerində deyil.', ex("What color is it? — It's brown.; Is this your umbrella? — No, it isn't.; Where's my phone? — It's in your bag.", 'What color — rəng, Is this…? — Yes/No, Where — yer.', "What color is it? — It's brown.", "What color is it? — It's brown."))],
       review: {
@@ -348,17 +348,17 @@ export const lesson5_2: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u5d5_c28', number: 9, title: 'Səslə cavab', why: 'Düz cavab verdin: No, it’s green.', hint: 'Rəfdəki çətir qırmızı deyil — əvvəl “yox”, sonra əsl rəngi.',
-      prompt: '{G} uzaqdan rəfdəki çətiri görür və səndən soruşur. Sən yaxındasan: çətir yaşıldır.\nCavab ver.', audio: 'Is it red?', reply: 'Oh no! My umbrella is red.',
-      rule: said(String.raw`^(?:(?:oh|${NAMES})[,!.]?\s*){0,2}no[,.!]?\s*(?:(?:(?:it\s+isn't|it's\s+not|it\s+is\s+not)(?:\s+(?:red|black))?[,.!]?\s*)?(?:it's|it\s+is)\s+)?green(?:[,\s]+${NAMES})?\s*[.!]?$`, "No, it's green."),
+      type: 'voice', id: 'u5d5_c28', number: 9, title: 'Səslə cavab', why: 'Düz cavab verdin: No, it’s white.', hint: 'Rəfdəki telefon qara deyil — əvvəl “yox”, sonra əsl rəngi.',
+      prompt: '{G} uzaqdan rəfdəki telefonu görür və səndən soruşur. Sən yaxındasan: telefon ağdır.\nCavab ver.', audio: 'Is it black?', reply: "Oh! It's {NE:F}'s phone!",
+      rule: said(String.raw`^(?:(?:oh|${NAMES})[,!.]?\s*){0,2}no[,.!]?\s*(?:(?:(?:it\s+isn't|it's\s+not|it\s+is\s+not)(?:\s+black)?[,.!]?\s*)?(?:it's|it\s+is)\s+)?white(?:[,\s]+${NAMES})?\s*[.!]?$`, "No, it's white."),
       variants: [
-        { match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+){0,2}yes\b` }, short: 'Çətir qırmızı deyil — No lazımdır.', explain: ex("No, it's green.", 'Sual “qırmızıdır?” idi; çətir yaşıldır, ona görə No.', "Is it red? — No, it's green.", "Is it red? — No, it's green.") },
-        ...colorMistakes("No, it's green.", "Is it red? — No, it's green."),
-        other("No, it's green.", ex("No, it's green.", 'Əvvəl No, sonra əsl rəng: it’s green.', "Is it red? — No, it's green.", "Is it red? — No, it's green."))],
+        { match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+){0,2}yes\b` }, short: 'Telefon qara deyil — No lazımdır.', explain: ex("No, it's white.", 'Sual “qaradır?” idi; telefon ağdır, ona görə No.', "Is it black? — No, it's white.", "Is it black? — No, it's white.") },
+        ...colorMistakes("No, it's white.", "Is it black? — No, it's white."),
+        other("No, it's white.", ex("No, it's white.", 'Əvvəl No, sonra əsl rəng: it’s white.', "Is it black? — No, it's white.", "Is it black? — No, it's white."))],
       review: {
         title: 'Səslə cavab', why: 'Düz cavab verdin: No, it’s brown.', hint: 'Masadakı çanta qara deyil — əvvəl “yox”, sonra əsl rəngi.',
         prompt: 'Ofisdə {B} uzaqdan masadakı çantanı görür və səndən soruşur. Sən yaxındasan: çanta qəhvəyidir.\nCavab ver.', audio: 'Is it black?', reply: 'Oh! Thanks!',
-        rule: said(String.raw`^(?:(?:oh|${NAMES})[,!.]?\s*){0,2}no[,.!]?\s*(?:(?:(?:it\s+isn't|it's\s+not|it\s+is\s+not)(?:\s+(?:red|black))?[,.!]?\s*)?(?:it's|it\s+is)\s+)?brown(?:[,\s]+${NAMES})?\s*[.!]?$`, "No, it's brown."),
+        rule: said(String.raw`^(?:(?:oh|${NAMES})[,!.]?\s*){0,2}no[,.!]?\s*(?:(?:(?:it\s+isn't|it's\s+not|it\s+is\s+not)(?:\s+black)?[,.!]?\s*)?(?:it's|it\s+is)\s+)?brown(?:[,\s]+${NAMES})?\s*[.!]?$`, "No, it's brown."),
         variants: [
           { match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+){0,2}yes\b` }, short: 'Çanta qara deyil — No lazımdır.', explain: ex("No, it's brown.", 'Sual “qaradır?” idi; çanta qəhvəyidir, ona görə No.', "Is it black? — No, it's brown.", "Is it black? — No, it's brown.") },
           ...colorMistakes("No, it's brown.", "Is it black? — No, it's brown."),
@@ -374,7 +374,7 @@ export const lesson5_2: DesignLesson = {
       { group: 'Yazı', text: 'Mesajla rəngi düzəltmək', tasks: ['u5d5_c26'] },
       { group: 'Danışıq', text: 'Öz əşyanın və başqa əşyanın rəngini demək', tasks: ['u5d5_c21', 'u5d5_c24', 'u5d5_c28'] },
     ],
-    closing: 'Növbəti dərs — xahiş: Can I have a pen, please?', button: resultTexts.button,
+    closing: 'Növbəti dərs — xahiş etmək: qələm istəmək.', button: resultTexts.button,
     technical: resultTexts.technical, unverified: resultTexts.unverified,
   },
   vocabulary: [

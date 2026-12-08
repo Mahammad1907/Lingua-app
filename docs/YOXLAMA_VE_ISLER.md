@@ -14,7 +14,7 @@ Son yenilənmə: **8 dekabr 2026**.
 ### 🆕 8 dekabr (gecə) — Bölmə 5, Dərs 5 “Hansı rəngdədir?” (5a, 5b)
 - [ ] **Dərs 5 xəritədə açılır** (Dərs 4-dən sonra, iki hissə: 5a 10 ekran, 5b 9 ekran + izah). Səs faylı yoxdur — ▶ telefonun öz səsi ilə.
 - [ ] **5a:** kartlar “It's black.”, “What color is it?”; **rəf səhnəsi** (c06, ilk dəfə real dərsdə): Tessa “My bag is white.” → ağ çanta; qara və ağ fincan, ağ çanta rəfdə düz rənglərlə çəkilir? Vurğu **white** (c06 balonu), **red** (c07 variantlarında). “Söhbəti sırala”, söz kartları (“It's white.”).
-- [ ] **5b:** əvvəl öz çantanın rəngi (c21 — qara/ağ/qırmızı hamısı qəbul), sonra **rəng izahı** (rəngdədir yoxdur → a black bag → color/colour) — sığır? Vurğu **blue** (c22), **green** (c23 dialoqu), **brown** (c25 balonu). Danışıq: “No, it's green.” / “No, it isn't. It's green.” (c28).
+- [ ] **5b:** əvvəl öz çantanın rəngi (c21 — qara/ağ/qırmızı hamısı qəbul), sonra **rəng izahı** (rəngdədir yoxdur → a black bag → color/colour) — sığır? Vurğu **blue** (c22), **green** (c23 dialoqu), **brown** (c25 balonu). Danışıq: “No, it's white.” / “No, it isn't. It's white.” (c28, rəfdəki ağ telefon — Tessanınkı).
 - [ ] Telefon “color”-u necə yazır (colour də qəbul olunur)? “It's black color.”, “It's a black.”, “What color it is?” qəbul olunmur.
 
 ### 🆕 8 dekabr (gecə) — Bölmə 5, Dərs 4 “Açarlarım haradadır?” (4a, 4b)

@@ -190,6 +190,6 @@ for (const [id, v] of [['u5d1_c09', "It's my phone."], ['u5d1_c09', 'A phone.'],
   ['u5d4_c04', 'Where are my keys, Lamir?'], ['u5d4_c04', 'Sorry, where are my keys?'], ['u5d4_c10', 'Ilora, where are my shoes?'],
   ['u5d4_c29', 'In your bag.'], ['u5d4_c29', 'They are in your bag.'], ['u5d4_c29', 'Your books are in your bag.'], ['u5d4_c29', "Ilora, they're in your bag."], ['u5d4_c04', 'Hi, Lamir, where are my keys?'], ['u5d4_c29', "Oh, they're in your bag!"],
   ['u5d4_c26', "They're here!"], ['u5d4_c26', 'Here they are, Ilora!'], ['u5d4_c22', 'They are in your bag.'],
-  ['u5d5_c08', 'What colour is it?'], ['u5d5_c08', 'What color is your umbrella?'], ['u5d5_c08', 'Ilora, what color is it?'],
+  ['u5d5_c08', 'What colour is it?'], ['u5d5_c08', 'What color is your phone?'], ['u5d5_c08', 'Tessa, what color is it?'],
   ['u5d5_c21', 'White.'], ['u5d5_c21', 'My bag is red.'], ['u5d5_c21', 'It is black.'], ['u5d5_c24', 'Blue.'], ['u5d5_c24', 'Oh, it’s blue.'],
-  ['u5d5_c28', 'No, green.'], ['u5d5_c28', "No, it isn't. It's green."], ['u5d5_c28', "No, it's not, it's green."], ['u5d5_c28', "No, it isn't red. It's green."], ['u5d4_c22', 'There in your bag.'], ['u5d4_c29', 'Their in your bag.']]) accepts(id, v);
+  ['u5d5_c28', 'No, white.'], ['u5d5_c28', "No, it isn't. It's white."], ['u5d5_c28', "No, it's not, it's white."], ['u5d5_c28', "No, it isn't black. It's white."], ['u5d4_c22', 'There in your bag.'], ['u5d4_c29', 'Their in your bag.']]) accepts(id, v);

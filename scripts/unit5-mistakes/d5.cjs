@@ -12,9 +12,9 @@ module.exports = (rejects) => {
   rejects('u5d5_c24', "It's green.", true);
   rejects('u5d5_c26', "Yes, it's red.");
   rejects('u5d5_c26', "No, it's a red.");
-  rejects('u5d5_c28', "Yes, it's green.", true);
-  rejects('u5d5_c28', "No, it's red.", true);
-  rejects('u5d5_c28', "No, it isn't green.", true);
-  rejects('u5d5_c28', "No, it's not green.", true);
+  rejects('u5d5_c28', "Yes, it's white.", true);
+  rejects('u5d5_c28', "No, it's black.", true);
+  rejects('u5d5_c28', "No, it isn't white.", true);
+  rejects('u5d5_c28', "No, it's not white.", true);
   rejects('u5d5_c24', "Yes, it's blue.", true);
 };
