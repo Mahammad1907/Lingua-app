@@ -15,6 +15,14 @@ const { designLessons } = require('../src/data/designLessons.ts');
 // Words that are not vocabulary: placeholders and the learner's own name slot.
 const FREE = new Set(['…', 'sonda', 'ex', 'cuse']); // Azerbaijani words inside explanations, stress marks like ex-CUSE
 const { GLOSSARY } = require('../src/data/unit1/glossary.ts');
+// Yeni söz vurğusu (Bölmə 5+, 8 Dec 2026): a word taught by highlighting inside a task (its vocabulary teachCard is the task).
+const { freshProblems } = require('./lib/fresh-words.cjs');
+const textsOf = (value, out = []) => {
+  if (typeof value === 'string') out.push(value);
+  else if (Array.isArray(value)) value.forEach(v => textsOf(v, out));
+  else if (value && typeof value === 'object') for (const [k, v] of Object.entries(value)) if (!['review', 'id', 'scenes', 'pronunciation', 'reading', 'icon', 'speaker', 'from'].includes(k)) textsOf(v, out);
+  return out;
+};
 // A contraction teaches its parts too: I'm = I + am, what's = what + is.
 const PARTS = { "'m": ['am'], "'s": ['is'], "'re": ['are'], "n't": ['not'] };
 const words = text => {
@@ -76,10 +84,20 @@ for (const raw of designLessons) {
       if (missing.length) problems.push(`Dərs ${lesson.order} ${card.id}${label} ${where}: “${text}” — öyrədilməyib: ${missing.join(', ')}`);
     }
   };
-  for (const card of lesson.cards) {
+  lesson.cards.forEach((card, i) => {
     teaches(card).forEach(text => words(text).forEach(w => here.add(w)));
-    if (L.isTask(card)) check(card, card, '');
-  }
+    if (!L.isTask(card)) return;
+    // Highlighted new words: taught here only if highlighted at their first appearance, with meaning (never weaken).
+    const entries = (lesson.vocabulary || []).filter(v => v.teachCard === card.id);
+    if (entries.length) {
+      const earlier = lesson.cards.slice(0, i).filter(c => c.type !== 'intro').flatMap(c => textsOf(c));
+      problems.push(...freshProblems({ task: card, entries, known: here, earlier, unit: raw.unit, where: `Dərs ${lesson.order} ${card.id}` }));
+      entries.forEach(v => words(v.word).forEach(w => here.add(w)));
+    }
+    check(card, card, '');
+  });
+  // A pool task comes after the whole lesson: it cannot teach a new word.
+  for (const t of raw.pool ?? []) for (const v of lesson.vocabulary || []) if (v.teachCard === t.id) problems.push(`Dərs ${lesson.order} ${t.id} (pool): pool tapşırığı yeni söz öyrədə bilməz (“${v.word}”)`);
   for (const card of lesson.cards) if (L.isTask(card) && card.review) check(card, L.reviewTask(lesson, card.id), ' (təkrar)');
   // Repeat pool (3 Dec 2026): pool tasks come after the whole lesson, so they may use every word the lesson taught.
   for (const t of raw.pool ?? []) if (L.isTask(t)) { check(t, t, ' (pool)'); if (t.review) check(t, L.reviewTask(lesson, t.id), ' (pool, təkrar)'); }

@@ -8,6 +8,9 @@ Son yenilənmə: **8 dekabr 2026**.
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 8 dekabr — yeni söz vurğusu
+- [ ] **Vurğu telefonda hələ görünmür:** Bölmə 5-in ilk dərsi yazılandan sonra yoxla — yeni söz bənövşəyi, lavanda fonlu, alt xəttli, yanında kiçik “YENİ”; toxunanda məna + səs pəncərəsi (“YENİ SÖZ”, “BU CÜMLƏDƏ”, “Lüğətimə əlavə olundu”); cavab “Köməklə” olmur; variantın içindəki yeni sözə toxunanda variant seçilmir; söz Lüğətim-də var; sonrakı ekranda söz adi (nöqtəli alt xətt). iPhone və Android-də “YENİ” nişanının yeri və alt xəttin rəngi (Android alt xətti mətnin rəngində çəkir).
+
 ### 🆕 6–7 dekabr
 - [ ] **Serial 3-cü hissəni dinlə (8 Dek):** `audio/serial/hisse-03.mp3` (74 san) — turist İloradan seçilir? Çamadan, uğultu, çay, pul, təbaşir tanınır? Sonda İloranın fikri (“Hello, France! Hello, Turkey!”) başa düşülür? Ssenari: `docs/serial/hisse-03.md`.
 - [ ] **Serial 2-ci hissəni dinlə (7 Dek, axşam; 8 Dek düzəldildi):** `audio/serial/hisse-02.mp3` (113 san) — əskinasların sayılması, qaçan addımlar, damcı və təmir, qələm tanınır? Lamirin “L-A-M-I-R”i və sürətli nömrəsi aydındır? Son (“Fifty. … No.”) kədərlidir? Uzunluq yaxşıdır, yoxsa qısaldım? Ssenari: `docs/serial/hisse-02.md`.
@@ -124,6 +127,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- **8 Dek:** Yeni söz vurğusu (Bölmə 5+): maket → B variantı seçildi; kod (`src/data/freshWords.ts`, `TapText`/`WordMarks`, `ChoiceOption.renderLabel`, `DesignLesson`), `check-taught` + `scripts/lib/fresh-words.cjs`, özünü yoxlama `check-fresh-words`. Yeni vurğulanmış sözə toxunmaq “Köməklə” etmir. Qırmızı qayda: yoxlama agentləri çətinliyə görə (Opus/Sonnet/Haiku). Telefonda yoxlanmayıb.
 - **8 Dek:** Serial 3-cü hissə “Yağışdan qaçanlar”: ssenari (`docs/serial/hisse-03.md`; iki agent yoxladı — 4 səs → 3, diktor səsi çıxdı, digər düzəlişlər), səs (`audio/serial/hisse-03.mp3` + `.json`, 74 san, Gemini 9/10). 2-ci hissəyə Gemini rəyi (8.5/10) və iki düzəliş. AI zəng sona saxlandı. Serial tərcümələrində Bye = “Hələlik”, Goodbye = “Görüşənədək” (dərslərdəki kimi; 1–3-cü hissələr).
 - **7 Dek (axşam):** Serial 2-ci hissə “Pul çatmır”: ssenari (`docs/serial/hisse-02.md`, agent yoxladı, düzəldildi), səs (`audio/serial/hisse-02.mp3` + `.json`, Chirp + emosiyalar + Wikimedia CC0/PD), skriptlər `serial-hisse-02.py`, `serial-tts.py` indi hissə nömrəsi alır. Yeni yoxlama `scripts/check-serial.cjs` (serial ssenarilərində yalnız öyrədilmiş sözlər). İş birbaşa `claude/lesson1-new-screens`-ə (istifadəçinin icazəsi ilə).
 - **7 Dek (günorta):** Emosiya kitabxanası (42 səs, `audio/emotions/`); serial 1-ci hissə yenidən yığıldı (Chirp + emosiyalar + Wikimedia CC0 fon, `audio/serial/`, skriptlər `scripts/serial-tts.py`, `scripts/serial-hisse-01.py`); pleyer maketi (işıq, kim danışır, son ekran); serial planı 64 hissə (2 xüsusi). Mühitə `commons.wikimedia.org`, `upload.wikimedia.org` əlavə edildi.

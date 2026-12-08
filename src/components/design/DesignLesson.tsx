@@ -41,7 +41,8 @@ import { CAN_DO, CAN_DO_SHORT } from '../../data/canDo';
 import { partsOf } from '../../data/skillCheckSession';
 import { gapVersion } from '../../utils/orderGaps';
 import { ChatTimeline } from './ChatTimeline';
-import { Avatar, ChatThread, TapText, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, PictureBand, PIC_H, PIC_W, SayBubble, SceneSpots, TeacherView, TileTray, WordView, LearnView, PlayButton } from './TaskScreens';
+import { freshGlossOf, freshKey, freshWordsOf, type FreshWord } from '../../data/freshWords';
+import { Avatar, ChatThread, TapText, WordMarks, freshBare, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, PictureBand, PIC_H, PIC_W, SayBubble, SceneSpots, TeacherView, TileTray, WordView, LearnView, PlayButton } from './TaskScreens';
 import Icon, { type IconName } from './Icons';
 import { DragBoard, ProfileCard } from './NewTaskScreens';
 import { PhotoCard } from './PhotoCard';
@@ -87,6 +88,8 @@ export interface AuditRow { lessonId: string; lesson: string; unit: number; numb
 /** Screen check (developer only): open every card of the lesson one after another, measure, report, move on.
  *  No sound, no progress, no stones / carried tasks; the review variant shows only the tasks that have one. */
 export interface LessonAudit { variant: 'main' | 'review'; onCard: (row: AuditRow) => void; onDone: () => void }
+
+const NO_FRESH = new Map<string, FreshWord>();
 
 export default function DesignLesson({ source, audit }: { source: Lesson; audit?: LessonAudit }) {
   const lesson = useMemo(() => resolveLesson(source), [source]);
@@ -266,6 +269,10 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     const t0 = isTask(current) ? current : undefined;
     return t0 && t0.type === 'match' && t0.mode === 'order' && gapIds.has(t0.id) ? gapVersion(t0) ?? t0 : t0;
   }, [current, gapIds]);
+  // Yeni söz vurğusu (Bölmə 5+, 8 Dec 2026): the words this task teaches by highlighting — only on its first showing in
+  // the lesson (not in a retry, nor when it comes back as “Keçən dərsdə səhv etmişdin”).
+  const freshHere = useMemo(() => task && !reviewing && !carriedOf.has(task.id) ? freshWordsOf(lesson, task.id) : NO_FRESH, [task, reviewing, carriedOf, lesson]);
+  const wordMarks = useMemo(() => ({ fresh: freshHere, extra: freshGlossOf }), [freshHere]);
   // A speaker label at the start (“{F}: …”, “Dostun: …”) is never read aloud or shown (user, 25 Nov 2026).
   const rawAudio = task && (task.type === 'choice' || task.type === 'write' || task.type === 'voice' || task.type === 'drag' || task.type === 'profile') ? task.audio : undefined;
   const audio = rawAudio?.replace(/^(?:\{[A-Za-z:]+\}|[^\s:]*[əğıöüşçƏĞİÖÜŞÇ][^\s:]*):\s+/, '');
@@ -454,7 +461,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
 
   // New words go into “Lüğətim” the moment they are first taught (no duplicates).
   useEffect(() => {
-    if (current?.type !== 'teach' && current?.type !== 'word') return;
+    if (current?.type !== 'teach' && current?.type !== 'word' && !isTask(current)) return; // a task: its highlighted new words (Bölmə 5+)
     const words = lesson.vocabulary.filter(v => v.teachCard === current.id).map(v => v.word);
     if (words.length) void useVocabularyStore.getState().addTaughtWords(lesson.id, words).catch(() => {});
   }, [current, lesson]);
@@ -752,7 +759,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     // Tapping an English option reads it aloud (20 Nov 2026) — not in exams, and not in listening tasks, where it would give the answer away.
     const sayOption = (o: string) => !lesson.exam && !lesson.skillCheck && !listeningTask && /[A-Za-z]/.test(o) && !/[əğıöüçşƏĞİÖÜÇŞ]/.test(o) && o.split(/[^A-Za-z'’]+/).some(w => w && glossOf(w));
     // Bacarıq yoxlaması measures without help: no word meanings either.
-    const lookUp = result || lesson.skillCheck ? undefined : (w: string) => { setGloss(w); setGlossRate(1); if (!peeked) { setPeeked(true); (attempt && useUserStore.getState().useHelp(attempt)); } };
+    const lookUp = result || lesson.skillCheck ? undefined : (w: string) => { setGloss(w); setGlossRate(1); if (freshHere.has(freshKey(w))) return; /* a highlighted new word is there to be learnt — not “Köməklə” (user, 8 Dec 2026) */ if (!peeked) { setPeeked(true); (attempt && useUserStore.getState().useHelp(attempt)); } };
     // Word tiles: punctuation is never a tile; the sentence's own end mark is added automatically.
     const tiles = task.type === 'write' && task.tiles ? task.tiles.filter(t => !/^[.,!?]+$/.test(t)) : undefined;
     const endMark = task.type === 'write' && task.tiles ? (task.rule.answers[0]?.match(/[.!?]$/)?.[0] ?? '') : '';
@@ -878,6 +885,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       {task.type === 'profile' ? <ProfileCard task={task} values={pairs} marks={single?.rows} notes={single?.notes} disabled={Boolean(result && result.kind !== 'unverified')}
         onSay={o => { if (sayOption(o)) say(o); }} onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {(task.type === 'choice' && !task.gap && !spotsShown) ? <View style={[s.gap, dense && s.gapDense]}>{task.options.map(o => <ChoiceOption key={o} label={o} selected={choice === o} disabled={Boolean(result && result.kind !== 'unverified')}
+        renderLabel={freshHere.size && o.split(/\s+/).some(w => freshHere.has(freshKey(freshBare(w)))) ? st => <TapText text={o} style={st} onWord={lookUp} freshOnly /> : undefined}
         state={single && choice === o ? (single.status === 'correct' ? 'correct' : single.status === 'wrong' ? 'wrong' : undefined) : undefined}
         onPress={() => { if (sayOption(o)) say(o); setChoice(o); if (result?.kind === 'unverified') setResult(null); }} />)}</View> : null}
       {task.type === 'write' && task.keypad ? <PhoneKeypad label={task.placeholder} value={text} disabled={locked.current} mark={single ? markOf(single.status) : undefined}
@@ -980,12 +988,13 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
 
   if (gloss) lastGloss.current = gloss; // the word stays while the panel slides down
   const glossWord = lastGloss.current;
-  const glossInfo = glossWord ? glossOf(glossWord) : undefined;
+  const glossFresh: FreshWord | undefined = glossWord ? freshHere.get(freshKey(glossWord)) : undefined;
+  const glossInfo = glossWord ? glossFresh ? { az: glossFresh.az, reading: glossFresh.reading, role: undefined, isNew: true } : glossOf(glossWord) ?? freshGlossOf(glossWord) : undefined;
   const glossSheet = <Sheet visible={Boolean(gloss)} onClose={() => setGloss('')} top={glossInfo?.isNew ? <NewWordMark /> : undefined}>
-    <GlossBody word={glossWord} reading={glossInfo?.reading} meaning={glossInfo?.az} role={glossInfo?.role} isNew={glossInfo?.isNew}
+    <GlossBody word={glossWord} reading={glossInfo?.reading} meaning={glossInfo?.az} role={glossInfo && 'role' in glossInfo ? glossInfo.role : undefined} isNew={glossInfo && 'isNew' in glossInfo ? glossInfo.isNew : undefined} context={glossFresh?.context}
       rate={glossRate} onRate={() => setGlossRate(nextOf(glossRate))}
       onPlay={() => { const saved = rateRef.current; rateRef.current = glossRate; speak(glossWord); rateRef.current = saved; }}
-      note={task && peeked ? 'Bu tapşırıqda söz mənasına baxdın — nəticə “Köməklə” qeyd olunacaq.' : undefined} />
+      note={task && peeked && !glossFresh ? 'Bu tapşırıqda söz mənasına baxdın — nəticə “Köməklə” qeyd olunacaq.' : undefined} />
   </Sheet>;
 
   // Free height really added to the card: above and below a task picture, otherwise above the work area.
@@ -1004,7 +1013,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       {/* Natural height: only the stones screen stretches to the screen. Invisible until fitted (or ~120 ms). */}
       <Animated.View key={cardKey} style={[fullCard && { flexGrow: 1 }, settled ? fadeStyle : { opacity: 0 }]}
         onLayout={e => { const h = e.nativeEvent.layout.height; setBox(v => v.card === cardKey && Math.abs(v.h - h) < 1 && v.pad === added ? v : { card: cardKey, h, pad: added }); }}>
-        {learning ? <View style={pad > 0 ? { marginTop: pad } : null}>{body}</View> : body}
+        <WordMarks.Provider value={wordMarks}>{learning ? <View style={pad > 0 ? { marginTop: pad } : null}>{body}</View> : body}</WordMarks.Provider>
       </Animated.View>
       </TalkFit.Provider></DenseFit.Provider></LessonCaption.Provider></ArtReport.Provider></ArtFit.Provider>
     </ScrollView>

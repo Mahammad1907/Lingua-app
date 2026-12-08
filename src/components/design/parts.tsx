@@ -224,7 +224,8 @@ export function SituationCard({ lines, dense: denseProp }: { lines: string[]; de
   </View>;
 }
 
-export function ChoiceOption({ label, selected, state, onPress, disabled }: { label: string; selected: boolean; state?: 'correct' | 'wrong'; onPress: () => void; disabled?: boolean }) {
+export function ChoiceOption({ label, selected, state, onPress, disabled, renderLabel }: { label: string; selected: boolean; state?: 'correct' | 'wrong'; onPress: () => void; disabled?: boolean;
+  /** Draws the label itself in the option's text style (8 Dec 2026: an option with a highlighted new word, TapText). */ renderLabel?: (style: any) => ReactNode }) {
   const border = state === 'wrong' ? d.red : state === 'correct' ? d.green : selected ? d.purple : d.borderStrong;
   // Selecting springs the card 0.98 → 1 and fades the purple border/tint in (25 Nov 2026).
   const k = useSharedValue(1), tint = useSharedValue(selected ? 1 : 0);
@@ -239,7 +240,7 @@ export function ChoiceOption({ label, selected, state, onPress, disabled }: { la
     style={[s.choice, dense && { minHeight: 50, paddingVertical: 6 }, { borderColor: border }, state && { borderWidth: 2 }, selected && !state && { borderWidth: 2 }, a]}>
     {!state ? <Reanimated.View pointerEvents="none" style={[s.choiceTint, glow]} /> : null}
     <View style={[s.radio, selected && { borderColor: border }]}>{selected ? <View style={[s.radioDot, { backgroundColor: border }]} /> : null}</View>
-    <Text style={s.choiceText}>{nameSlot(label)}</Text>
+    {renderLabel ? renderLabel(s.choiceText) : <Text style={s.choiceText}>{nameSlot(label)}</Text>}
   </APressable>;
 }
 

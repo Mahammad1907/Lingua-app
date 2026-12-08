@@ -51,7 +51,9 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 > 3. **Qalan yeni sözlər dərsin içində vurğulanır:** tapşırıq cümləsində **ilk görünəndə** bənövşəyi + alt xətt + kiçik “yeni” nişanı; toxunanda mənası və səsi açılır.
 > 4. **`check-taught`** vurğunu öyrətmə sayır — yalnız sözün **ilk** görünüşü vurğulanıbsa və mənası yazılıbsa. Yoxlama zəiflədilmir.
 > 5. **Bölmə 1–4 olduğu kimi qalır** (hər söz kartla); bu qayda yalnız yeni yazılan bölmələrə aiddir.
-> Vəziyyət: qayda qəbul edilib; vurğunun maketi və kodu hələ edilməyib (§9).
+> 6. **Necə yazılır (8 Dek 2026, kod hazırdır):** sözün `vocabulary` girişində `teachCard` = **tapşırığın id-si** (kart deyil), üstəlik `reading` (Azərbaycan hərfləri ilə, “beq”), `example` — həmin tapşırıqdakı cümlə, `exampleAz`. Söz tək söz olmalıdır (ifadə → Yeni söz kartı). Görünən yerlər: tapşırıq mətnindəki sitat balonu, danışıq tapşırığında tərəfin sətri, çat sətirləri, boşluqlu tapşırığın dialoqu, adi seçim variantları (xəritə/səhnə nöqtələri yox). Pool tapşırığı yeni söz öyrətmir.
+> 7. **Görünüş — B variantı** (8 Dek, istifadəçi): bənövşəyi + lavanda fon + alt xətt + kiçik “YENİ”; toxunanda kodda olan məna pəncərəsi. **Yeni vurğulanmış sözə toxunmaq cavabı “Köməklə” etmir** (istifadəçi: “olmasın”); bilinən sözlərə toxunmaq əvvəlki kimi “Köməklə”. Vurğu yalnız tapşırığın ilk göstərilişində (dərs içi təkrarda və “Keçən dərsdə səhv etmişdin”də yox). Sonrakı dərslərdə söz adi bilinən sözdür (toxunanda mənası).
+> Kod: `src/data/freshWords.ts`, `TapText` + `WordMarks` (`TaskScreens.tsx`), `ChoiceOption.renderLabel`, `DesignLesson.tsx`; yoxlama: `check-taught` → `scripts/lib/fresh-words.cjs`, özünü yoxlama `check-fresh-words`. Telefonda hələ yoxlanmayıb (Bölmə 5 məzmunu yoxdur).
 
 > **⚠ HƏMİŞƏ YADDA SAXLA — TƏKRAR HOVUZU (`pool`)** (28 Nov 2026, istifadəçi): dərs təkrar keçiləndə eyni suallar gəlməməlidir.
 > - **Bölmə 5-dən başlayaraq hər yeni dərsə `pool` yazılır** — 3–4 əlavə tapşırıq (eyni bacarıq, başqa vəziyyət), dərsin özü ilə birlikdə.
@@ -317,7 +319,7 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 > 3. **Sürətli təkrar (daşlar), `StonesReview.tsx`:** “Başlanğıc” nişanı yol sahəsinin altında kəsilir (`END`-i artır); dalğa xətləri sözlərin üstündən keçir — sıraların **arasına** köçür, daha solğun et.
 > Qayda: hər addımdan əvvəl nə ediləcəyini de, “başla”nı gözlə.
 
-**Yeni sözlərin dərs içində vurğulanması** (§2 ⚠, 3 Dek): əvvəl maket (bizim komponentlərlə), sonra kod — vurğu, toxunanda məna+səs, Lüğətim, `check-taught`. Bölmə 5 yazılmazdan əvvəl hazır olmalıdır.
+~~**Yeni sözlərin dərs içində vurğulanması**~~ — 8 Dek 2026 edildi (§2 ⚠, B variantı); telefonda Bölmə 5-in ilk dərsində yoxlanacaq.
 
 **İstifadəçinin qərarı lazımdır**
 1. Personaj adları (maskot, qız, oğlan, xarici dost) və tətbiqin yekun adı.
