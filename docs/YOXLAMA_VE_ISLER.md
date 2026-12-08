@@ -11,6 +11,12 @@ Son yenilənmə: **8 dekabr 2026**.
 ### 🆕 8 dekabr — kodla çəkilmiş “Səhnədə tap”
 - [ ] **Bölmə 5-in Dərs 3a (otaq) və Dərs 5a (rəf) tapşırıqları yazılandan sonra yoxla:** səhnə sürüşmədən sığır (kiçik telefonda da); 3 nömrə əşyaların yanında, kəsilmir; toxunanda nömrə bənövşəyi + yerin ətrafında halqa; Yoxla → yaşıl/qırmızı; ekran oxuyucu “2: stulun altı” deyir. Kod: `DrawnScene` (TaskScreens.tsx), yoxlama `check-drawn`.
 
+### 🆕 8 dekabr (gecə) — Bölmə 5, Dərs 5 “Hansı rəngdədir?” (5a, 5b)
+- [ ] **Dərs 5 xəritədə açılır** (Dərs 4-dən sonra, iki hissə: 5a 10 ekran, 5b 9 ekran + izah). Səs faylı yoxdur — ▶ telefonun öz səsi ilə.
+- [ ] **5a:** kartlar “It's black.”, “What color is it?”; **rəf səhnəsi** (c06, ilk dəfə real dərsdə): Tessa “My bag is white.” → ağ çanta; qara və ağ fincan, ağ çanta rəfdə düz rənglərlə çəkilir? Vurğu **white** (c06 balonu), **red** (c07 variantlarında). “Söhbəti sırala”, söz kartları (“It's white.”).
+- [ ] **5b:** əvvəl öz çantanın rəngi (c21 — qara/ağ/qırmızı hamısı qəbul), sonra **rəng izahı** (rəngdədir yoxdur → a black bag → color/colour) — sığır? Vurğu **blue** (c22), **green** (c23 dialoqu), **brown** (c25 balonu). Danışıq: “No, it's green.” / “No, it isn't. It's green.” (c28).
+- [ ] Telefon “color”-u necə yazır (colour də qəbul olunur)? “It's black color.”, “It's a black.”, “What color it is?” qəbul olunmur.
+
 ### 🆕 8 dekabr (gecə) — Bölmə 5, Dərs 4 “Açarlarım haradadır?” (4a, 4b)
 - [ ] **Dərs 4 xəritədə açılır** (Dərs 3-dən sonra, iki hissə: 4a 10 ekran + izah, 4b 10 ekran + izah). Səs faylı yoxdur — ▶ telefonun öz səsi ilə.
 - [ ] **4a:** kart “Where are my keys?”, sonra **cəm -s izahı** (key → keys, book → books, pen → pens; Where's / Where are) — sığır? Vurğu **shoes** (c05 variantlarında), **glasses** (c07 dialoqunda “My glasses!”). “Səhnədə tap” (c06): “Under the table.” → masanın altı.
@@ -156,6 +162,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- **8 Dek (gecə):** Bölmə 5, Dərs 5 “Hansı rəngdədir?” (5a + 5b) xəritəyə görə yazıldı: 2 kart, 5 vurğu sözü (white, red, blue, green, brown), rəng izahı 5b-də, rəf səhnəsi 5a-da, 3 pool tapşırığı (mağaza, taksi, ofis). Agentlər: Sonnet — məzmun, Opus — cavab qəlibləri və rəf səhnəsi.
 - **8 Dek (gecə):** Bölmə 5, Dərs 4 “Açarlarım haradadır?” (4a + 4b) xəritəyə görə yazıldı: 3 kart (Here they are! istifadəçi razılığı ilə əlavə), vurğu shoes / glasses / jacket, iki izah (cəm -s; It's ↔ They're), 3 pool tapşırığı (məktəb, idman zalı, hava limanı). Agentlər: Sonnet — məzmun, Opus — cavab qəlibləri və pool köməkçisi.
 - **8 Dek (gecə):** Bölmə 5, Dərs 3 “Telefonum haradadır?” (3a + 3b) xəritəyə görə yazıldı: 4 kart, vurğu table / box / bed, in/on/under izahı 3b-də, 3 pool tapşırığı (maşın, ofis, otel), ilk “Səhnədə tap” tapşırığı (otaq). Lüğətə on, under, chair. Agentlər: Sonnet — məzmun, Opus — check-taught dəyişikliyi və səhnə.
 - **8 Dek (gec):** Bölmə 5, Dərs 2 “Bu sənindir?” (bir hissə, 11 ekran) xəritəyə görə yazıldı: kart What's that? və It's Lamir's., vurğu laptop / notebook / wallet, ’s və this/that izahı, 3 pool tapşırığı (idman zalı, avtobus, ofis), `unit5-mistakes/d2.cjs`, `canDo` 5-2, modul 5. `check-taught` pool-u adlar yerinə qoyulmuş halda yoxlayır (ekrandakı kimi; əvvəl `{NE:B}` kimi işarələri oxuyurdu — zəiflətmə deyil). `check-all` 38/38 yaşıl. Telefonda yoxlanmayıb.

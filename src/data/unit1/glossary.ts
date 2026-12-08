@@ -183,6 +183,14 @@ export const GLOSSARY: Record<string, Gloss> = {
   shoes: { az: 'ayaqqabılar' },
   glasses: { az: 'eynək' },
   jacket: { az: 'gödəkcə' },
+  color: { az: 'rəng' },
+  colour: { az: 'rəng (Britaniya yazılışı)' },
+  black: { az: 'qara' },
+  white: { az: 'ağ' },
+  red: { az: 'qırmızı' },
+  blue: { az: 'mavi, göy' },
+  green: { az: 'yaşıl' },
+  brown: { az: 'qəhvəyi' },
 };
 
 /** Words of an English sentence, as they appear (without punctuation). */

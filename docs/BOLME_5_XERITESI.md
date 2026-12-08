@@ -61,7 +61,7 @@ Bir gün ərzində: səhər İlora evdə açarını, telefonunu axtarır; Tessa 
 - **Səhv:** “Where is my keys?”, “Where is my glasses?”, “They is”, “It's in your bag” (cəm üçün), “keyes”, “Where are my key?”; oxunuş: they're — th /ð/ (dilin ucu dişlər arasında; Bölmə 4-də yalnız oxunuş qeydi idi → burada qısa məşq).
 - **İzah kartı (2):** 4a: cəm -s (key → keys); 4b: bir əşya → It's, çox → They're. Qısa tapşırıq aralarında.
 
-### Dərs 5 — Hansı rəngdədir? (What color is your bag?) — 2 hissə (5a, 5b)
+### Dərs 5 — Hansı rəngdədir? (What color is your bag?) — 2 hissə (5a, 5b) — ✅ yazıldı 8 Dek (`src/data/unit5/lesson5.ts`, pool `pools.ts` — 5b-də; kart sırası It's black. → What color is it?; izah 5b-də; rəf səhnəsi yalnız 5a-da — koddakı rəf mavi/yaşıl/qəhvəyi çəkmir)
 - **Kart (2):** What color is it? · It's black.
 - **Vurğu (5):** 5a — white · red · 5b — blue · green · brown
 - **Götürür → Əlavə edir:** Dərs 3–4-ün itmiş əşyası (“Where's my bag? — It's not here.”) → təsvir: rəng; “My bag is black.”, “Is it red? — No, it's blue.”

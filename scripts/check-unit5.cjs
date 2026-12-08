@@ -31,7 +31,7 @@ const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
 const all = [...unit5Lessons, ...unit5Exam].filter(l => !only || only.includes(l.id));
 // Lessons are written one by one; this list grows with them (final: 8 map lessons, at most 3 parts each, then the exam).
 const numbers = unit5Lessons.map(l => `${l.number}${l.part ?? ''}`);
-assert.deepEqual(numbers, ['11', '12', '2', '31', '32', '41', '42'], `map numbers/parts: ${numbers}`);
+assert.deepEqual(numbers, ['11', '12', '2', '31', '32', '41', '42', '51', '52'], `map numbers/parts: ${numbers}`);
 assert.ok(unit5Exam.length <= 1, 'Bölmə 5 exam');
 // The map (docs/BOLME_5_XERITESI.md §2): Yeni söz cards (phrases) and highlighted words of each part, exactly.
 const MAP = {
@@ -42,6 +42,8 @@ const MAP = {
   a1_en_b5_d3_2: { cards: ['Here it is!'], fresh: ['box', 'bed'] },
   a1_en_b5_d4: { cards: ['Where are my keys?'], fresh: ['shoes', 'glasses'] },
   a1_en_b5_d4_2: { cards: ["They're in your bag.", 'Here they are!'], fresh: ['jacket'] },
+  a1_en_b5_d5: { cards: ["It's black.", 'What color is it?'], fresh: ['white', 'red'] },
+  a1_en_b5_d5_2: { cards: [], fresh: ['blue', 'green', 'brown'] },
 };
 // 4–6 new units per part (map rule); a part with a Müəllim izahı card may have 3 (user, 8 Dec 2026: the rule itself is a load).
 const hasExplain = l => l.cards.some(c => c.type === 'explain') || (unit5Explains[l.id] || []).length > 0;
@@ -187,4 +189,7 @@ for (const [id, v] of [['u5d1_c09', "It's my phone."], ['u5d1_c09', 'A phone.'],
   ['u5d3_c21', 'On the chair.'], ['u5d3_c21', 'The pen is on the chair.'], ['u5d3_c09', "Oh, it's on the table."], ['u5d3_c11', "Oh, where's my phone?"], ['u5d3_c24', 'Here it is.'], ['u5d3_c28', "It's here!"], ['u5d3_c28', 'Here it is, Ilora!'], ['u5d3_c28', 'Oh, here it is!'],
   ['u5d4_c04', 'Where are my keys, Lamir?'], ['u5d4_c04', 'Sorry, where are my keys?'], ['u5d4_c10', 'Ilora, where are my shoes?'],
   ['u5d4_c29', 'In your bag.'], ['u5d4_c29', 'They are in your bag.'], ['u5d4_c29', 'Your books are in your bag.'], ['u5d4_c29', "Ilora, they're in your bag."], ['u5d4_c04', 'Hi, Lamir, where are my keys?'], ['u5d4_c29', "Oh, they're in your bag!"],
-  ['u5d4_c26', "They're here!"], ['u5d4_c26', 'Here they are, Ilora!'], ['u5d4_c22', 'They are in your bag.'], ['u5d4_c22', 'There in your bag.'], ['u5d4_c29', 'Their in your bag.']]) accepts(id, v);
+  ['u5d4_c26', "They're here!"], ['u5d4_c26', 'Here they are, Ilora!'], ['u5d4_c22', 'They are in your bag.'],
+  ['u5d5_c08', 'What colour is it?'], ['u5d5_c08', 'What color is your umbrella?'], ['u5d5_c08', 'Ilora, what color is it?'],
+  ['u5d5_c21', 'White.'], ['u5d5_c21', 'My bag is red.'], ['u5d5_c21', 'It is black.'], ['u5d5_c24', 'Blue.'], ['u5d5_c24', 'Oh, it’s blue.'],
+  ['u5d5_c28', 'No, green.'], ['u5d5_c28', "No, it isn't. It's green."], ['u5d5_c28', "No, it's not, it's green."], ['u5d4_c22', 'There in your bag.'], ['u5d4_c29', 'Their in your bag.']]) accepts(id, v);

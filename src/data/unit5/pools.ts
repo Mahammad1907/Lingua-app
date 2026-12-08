@@ -86,4 +86,24 @@ export const unit5Pools: Record<string, TaskWithReview[]> = {
       reply(matchTask('Harada?', 'Bir əşyaya It’s, çox əşyaya They’re ilə cavab verildi.', [{ en: 'Where are my keys?', az: "They're on the table.", from: 'B' }, { en: "Where's my phone?", az: "It's in your bag.", from: 'G' }, { en: 'Is this your bag?', az: 'Yes, it is.', from: 'F' }], ["I'm fine, thanks."],
         'Where’s sualına It’s, Where are sualına They’re, Is this…? sualına Yes/No ilə cavab verilir.', "Where's my phone? — It's in your bag.; Where are my keys? — They're on the table.", "Where are my keys? — They're on the table.", 'Hava limanında uçuşdan əvvəl hər kəs bir şey soruşur: {G}, {F} və {B}.\nHər suala cavabını qoş.'))),
   ],
+
+  // Dərs 5 — It's black. · What color is it? · white · red · blue · green · brown; rəng tək işlənir.
+  // Vəziyyətlər: mağaza; taksi; ofis.
+  a1_en_b5_d5_2: [
+    task('b5_d5_p1',
+      choiceTask('Cavabı seç', 'Rəngin adı tək işlənir: It’s green.', 'Mağazada satıcı səndən soruşur: “What color is your bag?”\nSənin çantan yaşıldır. Nə deyirsən?', ["It's green color.", "It's green.", "It's a green."], "It's green.",
+        { "It's green color.": 'color sözü lazım deyil.', "It's a green.": 'Rəngdən əvvəl a gəlmir.' }, ex("It's green.", 'Rəngin adı tək işlənir: a və color lazım deyil.', "It's green. — düzdür; It's green color. — olmur.", "What color is your bag? — It's green."), { hint: 'Rəngdən əvvəl a, sonra color lazımdırmı?' }),
+      choiceTask('Cavabı seç', 'Rəngin adı tək işlənir: It’s brown.', 'Mağazada satıcı səndən soruşur: “What color is your jacket?”\nSənin gödəkcən qəhvəyidir. Nə deyirsən?', ["It's a brown.", "It's brown color.", "It's brown."], "It's brown.",
+        { "It's brown color.": 'color sözü lazım deyil.', "It's a brown.": 'Rəngdən əvvəl a gəlmir.' }, ex("It's brown.", 'Rəngin adı tək işlənir: a və color lazım deyil.', "It's brown. — düzdür; It's a brown. — olmur.", "What color is your jacket? — It's brown."), { hint: 'Rəngdən əvvəl a, sonra color lazımdırmı?' })),
+    task('b5_d5_p2',
+      choiceTask('Nə deyirsən?', 'Telefon qara deyil, ağdır: No, it’s white.', 'Taksidə telefonunu unutmusan. Sürücü zəng edib soruşur: “Is your phone black?”\nSənin telefonun ağdır. Nə deyirsən?', ["Yes, it's white.", "No, it's white.", 'No, my phone white.'], "No, it's white.",
+        { "Yes, it's white.": 'Telefon qara deyil — No lazımdır.', 'No, my phone white.': 'is lazımdır: My phone is white.' }, ex("No, it's white.", 'Sual “qaradır?” idi; telefon ağdır: No, it’s white.', "Is it black? — No, it's white.", "Is your phone black? — No, it's white."), { hint: 'Sualdakı rəng düzdürmü? Cümlədə is yerindədirmi?' }),
+      choiceTask('Nə deyirsən?', 'Çanta mavi deyil, qırmızıdır: No, it’s red.', 'Taksidə çantanı unutmusan. Sürücü zəng edib soruşur: “Is your bag blue?”\nSənin çantan qırmızıdır. Nə deyirsən?', ['No, my bag red.', "Yes, it's red.", "No, it's red."], "No, it's red.",
+        { "Yes, it's red.": 'Çanta mavi deyil — No lazımdır.', 'No, my bag red.': 'is lazımdır: My bag is red.' }, ex("No, it's red.", 'Sual “mavidir?” idi; çanta qırmızıdır: No, it’s red.', "Is it blue? — No, it's red.", "Is your bag blue? — No, it's red."), { hint: 'Sualdakı rəng düzdürmü? Cümlədə is yerindədirmi?' })),
+    task('b5_d5_p3',
+      matchTask('Hansı rəng?', 'Hər cümlədə başqa əşya və rəng var.', [{ en: 'My cup is blue.', az: 'Fincanım mavidir.', from: 'G' }, { en: 'My bag is brown.', az: 'Çantam qəhvəyidir.', from: 'F' }, { en: 'My phone is white.', az: 'Telefonum ağdır.', from: 'B' }], ['Fincanım yaşıldır.'],
+        'Əvvəl əşya, sonra rəng: My + əşya + is + rəng.', 'My cup is blue. — fincan, mavi; My bag is brown. — çanta, qəhvəyi.', 'My cup is blue.', 'Ofisdə hər kəs öz əşyasını tanıdır. {G}, {F} və {B} rəngini deyir.\nHər cümləyə mənasını qoş.'),
+      matchTask('Hansı rəng?', 'Hər cümlədə başqa əşya və rəng var.', [{ en: 'My pen is green.', az: 'Qələmim yaşıldır.', from: 'B' }, { en: 'My key is red.', az: 'Açarım qırmızıdır.', from: 'G' }, { en: 'My book is black.', az: 'Kitabım qaradır.', from: 'F' }], ['Qələmim mavidir.'],
+        'Əvvəl əşya, sonra rəng: My + əşya + is + rəng.', 'My pen is green. — qələm, yaşıl; My key is red. — açar, qırmızı.', 'My pen is green.', 'Ofisdə iş günü başlayır, hər kəs öz əşyasını tanıdır. {G}, {F} və {B} rəngini deyir.\nHər cümləyə mənasını qoş.')),
+  ],
 };
