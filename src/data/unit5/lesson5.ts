@@ -34,11 +34,14 @@ const colorMistakes = (model: string, example: string, wrongColor = true): Varia
       explain: ex(model, 'Azərbaycancada “qara rəngdədir” deyə bilərik; ingiliscə rəngin adı tək işlənir.', `It's ${right}. — düzdür; It's ${right} color. — olmur.`, example) },
     { match: { pattern: String.raw`\ban?\s+(?:${COLORS})\s*[.!]?$` }, short: `Tək rəngdən əvvəl a gəlmir: ${model}`,
       explain: ex(model, 'a əşyadan əvvəl gəlir (a bag); tək rəngdən əvvəl a yoxdur.', `It's ${right}. — düzdür; It's a ${right}. — olmur.`, example) },
-    { match: { pattern: String.raw`${lead}(?:my|your|the)\s+\p{L}+\s+(?:${COLORS})\b` }, short: `is lazımdır: My bag is ${right}.`,
+    { match: { pattern: String.raw`${lead}(?:my|your|the)\s+\p{L}+\s+(?:${COLORS})\b` }, short: `is lazımdır: əşyadan sonra is, sonra ${right}.`,
       explain: ex(model, 'Azərbaycancada “çantam qaradır” bir sözlə deyilir; ingiliscə is ayrıca gəlir.', `My bag is ${right}. — düzdür; My bag ${right}. — olmur.`, example) },
     { match: { pattern: String.raw`${lead}it\s+(?:${COLORS})\b` }, short: `is lazımdır: ${model}`,
       explain: ex(model, 'It’s = It is; is atılmır.', `It's ${right}. — düzdür; It ${right}. — olmur.`, example) },
-    ...(wrongColor ? [{ match: { pattern: String.raw`\b(?:${others})\s*[.!]?$` }, short: `Rəng başqadır: ${model}`,
+    // “No, it isn't black.” is true but says only what it is not (the lookbehind keeps it out of “another colour”).
+    { match: { pattern: String.raw`\b(?:not|isn't)\s+(?:${COLORS})\s*[.!]?$` }, short: `Düzdür, indi əsl rəngi de: ${model}`,
+      explain: ex(model, 'Hansı rəng olmadığını dedin; əsl rəngi də de.', `${model}`, example) },
+    ...(wrongColor ? [{ match: { pattern: String.raw`(?<!\b(?:not|isn't)\s+)\b(?:${others})\s*[.!]?$` }, short: `Rəng başqadır: ${model}`,
       explain: ex(model, `Vəziyyətə bax: düz rəng ${right}.`, `${model}`, example) }] : []),
   ];
 };
