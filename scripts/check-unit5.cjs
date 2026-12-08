@@ -176,4 +176,5 @@ console.log(`PASS: Bölmə 5 (${unit5Lessons.length} lesson parts${unit5Exam.len
 const accepts = (id, value) => assert.equal(L.gradeText(find(id), value, true).status, 'correct', `${id}: “${value}” must be accepted`);
 for (const [id, v] of [['u5d1_c09', "It's my phone."], ['u5d1_c09', 'A phone.'], ['u5d1_c28', "It's her bag."], ['u5d1_c28', 'It is a bag.'], ['u5d1_c21', 'What is it?'], ['u5d1_c21', 'What is this?'], ['u5d1_c21', "What's that?"],
   ['u5d2_c04', 'What is that?'], ['u5d2_c04', 'What is it?'], ['u5d2_c09', "No, it's Lamir's."], ['u5d2_c09', "It's Lamir's cup."], ['u5d2_c09', "No, it is not. It is Lamir's."], ['u5d2_c09', 'Lamirs.'],
-  ['u5d2_c12', 'Lamir, is this your laptop?'], ['u5d2_c12', 'Hi! Is that your laptop?']]) accepts(id, v);
+  ['u5d2_c12', 'Lamir, is this your laptop?'], ['u5d2_c12', 'Hi! Is that your laptop?'],
+  ['u5d2_c04', 'Tessa, what is that?'], ['u5d2_c04', "What's that, Tessa?"], ['u5d2_c04', "Excuse me, what's that?"], ['u5d2_c09', "No, that's Lamir's."], ['u5d2_c12', 'Is this your laptop, Lamir?']]) accepts(id, v);

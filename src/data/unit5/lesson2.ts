@@ -13,17 +13,17 @@ import { notices, resultTexts, said } from '../unit3/shared';
 const SECTION = 'Əşyalar və rənglər';
 
 /** The characters' names as speech recognition may write them (src/config/characters.ts `heard`). */
-const WHO = {
+const WHO: Record<'B' | 'F' | 'G', string> = {
   B: String.raw`(?:{NE:B}|lameer|lamear|lemir|la\s+mir|lamia)`,
   F: String.raw`(?:{NE:F}|tesa|tessah)`,
   G: String.raw`(?:{NE:G}|elora|alora|illora)`,
-} as const;
-/** Asking about a thing far away: “What's that?” / “What is that?” (also “What is it?” — natural and right; checklist 9b). */
-const WHATS_THAT = String.raw`^what(?:'s|\s+is)\s+(?:that|it)\s*\??$`;
+};
+/** Asking about a thing far away: “What's that?” / “What is that?” (also “What is it?”, with “Excuse me” or the friend's name — checklist 9b). */
+const WHATS_THAT = String.raw`^(?:(?:excuse\s+me|${WHO.F}|${WHO.G})[,!.]?\s*)?what(?:'s\s+that|\s+is\s+(?:that|it))(?:[,\s]+${WHO.F}|[,\s]+${WHO.G})?\s*\??$`;
 /** Saying whose a thing is (spoken): “It's Lamir's.”, “No, it isn't. It's Lamir's.”, “No, it's Lamir's cup.”.
  *  Speech recognition does not hear the apostrophe, so “Lamirs” counts in speech; “It's Lamir.” does not. */
 const owned = (who: keyof typeof WHO, thing: string) =>
-  String.raw`^(?:no[,.!]?\s*(?:(?:it\s+isn't|it\s+is\s+not|it's\s+not)[,.!]?\s*)?)?(?:(?:it's|it\s+is)\s+)?${WHO[who]}'?s(?:\s+${thing})?\s*[.!]?$`;
+  String.raw`^(?:no[,.!]?\s*(?:(?:it\s+isn't|it\s+is\s+not|it's\s+not)[,.!]?\s*)?)?(?:(?:it's|it\s+is|that's|that\s+is|this\s+is)\s+)?${WHO[who]}'?s(?:\s+${thing})?\s*[.!]?$`;
 
 /** Typical mistakes when saying whose a thing is (`model` is the right answer, `name` the owner in English text). */
 const ownerMistakes = (who: keyof typeof WHO, name: string, thing: string, model: string, example: string): Variant[] => [
@@ -42,9 +42,9 @@ const thatMistakes: Variant[] = [
   { match: { pattern: String.raw`^who(?:'s|\s+is)\s+that\b` }, short: 'Who’s — adam üçündür; əşya üçün What’s.',
     explain: ex("What's that?", 'Əşyanı What’s that? ilə soruşursan; Who’s that? adamı soruşur.', "What's that? — əşya; Who's that? — adam.", "What's that? — It's an umbrella.") },
 ];
-/** Asking if a thing is someone's, in a message: “Is this your laptop?” (also “Is it…”, “Is that…”, “Lamir, is this…”, “Hi! Is this…”). */
+/** Asking if a thing is someone's, in a message: “Is this your laptop?” (also “Is it…”, “Is that…”, “Lamir, is this…”, “…, Lamir?”, “Hi! Is this…”). */
 const askYour = (who: keyof typeof WHO, thing: string) =>
-  String.raw`^(?:(?:hi|hello)[,!.]?\s*)?(?:${WHO[who]}[,!.]?\s*)?is\s+(?:this|that|it)\s+your\s+${thing}\s*\??$`;
+  String.raw`^(?:(?:hi|hello)[,!.]?\s*)?(?:${WHO[who]}[,!.]?\s*)?is\s+(?:this|that|it)\s+your\s+${thing}(?:[,\s]+${WHO[who]})?\s*\??$`;
 const askYourMistakes = (thing: string): Variant[] => [
   { match: { pattern: String.raw`\byou\s+${thing}\b` }, short: 'Sahiblik üçün your lazımdır.',
     explain: ex(`Is this your ${thing}?`, 'you — sən; your — sənin. Əşyadan əvvəl your gəlir.', `Is this your ${thing}? — düzdür; Is this you ${thing}? — olmur.`, `Is this your ${thing}?`) },
@@ -97,14 +97,14 @@ export const lesson2: DesignLesson = {
       variants: [...thatMistakes, other("What's that?", ex("What's that?", 'Uzaqdakı əşyanı What’s that? ilə soruşursan.', "What's this? — yaxında; What's that? — uzaqda.", "What's that? — It's a book."))],
       review: {
         title: 'Səslə soruş', why: 'Uzaqdakı əşyanı soruşdun: What’s that?', hint: 'Əşya səndən uzaqdadır — sualın sonunda hansı söz gəlir?',
-        prompt: 'Kafedə rəfin ən yuxarısında bir əşya var, səndən uzaqdadır. {G} rəfin yanında dayanıb.\n{G:abl} onun nə olduğunu soruş.', reply: "It's an umbrella!",
+        prompt: 'Kafedə pəncərənin yanındakı masada bir əşya var, səndən uzaqdadır. {G} o masanın yanındadır.\n{G:abl} onun nə olduğunu soruş.', reply: "It's an umbrella!",
         rule: said(WHATS_THAT, "What's that?"),
         variants: [...thatMistakes, other("What's that?", ex("What's that?", 'Uzaqdakı əşyanı What’s that? ilə soruşursan.', "What's this? — yaxında; What's that? — uzaqda.", "What's that? — It's an umbrella."))],
       },
     },
     {
       type: 'choice', id: 'u5d2_c05', number: 5, title: 'Cavabı seç', why: 'laptop l səsi ilə başlayır: It’s a laptop.', hint: 'Əşyanın adı hansı səslə başlayır? Ondan əvvəl nə gəlməlidir?',
-      prompt: 'Masanın o başında, sənin yanında noutbuk qalıb. {G} uzaqdadır, onu yaxşı görmür və soruşur: “What\'s that?”\nNə cavab verirsən?',
+      prompt: 'Masanın bu başında, sənin yanında noutbuk qalıb. {G} masanın o başındadır, onu yaxşı görmür və soruşur: “What\'s that?”\nNə cavab verirsən?',
       options: ["It's a laptop.", "It's laptop.", "It's an laptop."], answer: "It's a laptop.",
       variants: [
         pick("It's laptop.", 'Əşyadan əvvəl a lazımdır.', ex("It's a laptop.", 'Azərbaycancada çox vaxt “bir” demirik; ingiliscə bir əşyadan əvvəl a atılmır.', "It's a laptop. — düzdür; It's laptop. — olmur.", "What's that? — It's a laptop.")),
@@ -186,24 +186,24 @@ export const lesson2: DesignLesson = {
       prompt: 'Bu gün kafedə eşitdiyin suallar və cavablar.\nCümləyə toxun, sonra ona uyğun cavabı seç.',
       rows: [{ en: "What's that?", az: "It's a wallet.", from: 'F' }, { en: 'Is this your notebook?', az: "No, it's {NE:B}'s.", from: 'G' }, { en: "Who's this?", az: 'This is my friend.', from: 'other' }],
       extra: ["I'm fine, thanks."],
-      variants: [other('Bir cavab yerində deyil.', ex("What's that? — It's a wallet.; Is this your notebook? — No, it's {NE:B}'s.; Who's this? — This is my friend.", 'Əşyanı soruşana It’s a…, “sənindir?” sualına No və kimin olduğu, adamı soruşana This is….', "Is this your notebook? — No, it's {NE:B}'s.", "Is this your notebook? — No, it's {NE:B}'s."))],
+      variants: [other('Bir cavab yerində deyil.', ex("What's that? — It's a wallet.; Is this your notebook? — No, it's {NE:B}'s.; Who's this? — This is my friend.", 'Əşyanı soruşana It’s a wallet; “sənindir?” sualına No və kimin olduğu; adamı soruşana This is my friend.', "Is this your notebook? — No, it's {NE:B}'s.", "Is this your notebook? — No, it's {NE:B}'s."))],
       review: {
         title: 'Cavab cütü', why: 'Hər suala uyğun cavabı tapdın.', hint: 'Əvvəl “Bu sənindir?” sualını tap.',
         prompt: 'Axşam dostlar kafedə yenə görüşür və masadakı əşyalardan danışır.\nCümləyə toxun, sonra ona uyğun cavabı seç.',
         rows: [{ en: "What's that?", az: "It's a laptop.", from: 'G' }, { en: 'Is this your cup?', az: "No, it's {NE:F}'s.", from: 'B' }, { en: "What's your name?", az: "I'm Tom.", from: 'other' }],
         extra: ['You too.'],
-        variants: [other('Bir cavab yerində deyil.', ex("What's that? — It's a laptop.; Is this your cup? — No, it's {NE:F}'s.; What's your name? — I'm Tom.", 'Əşyanı soruşana It’s a…, “sənindir?” sualına No və kimin olduğu, adı soruşana I’m….', "Is this your cup? — No, it's {NE:F}'s.", "Is this your cup? — No, it's {NE:F}'s."))],
+        variants: [other('Bir cavab yerində deyil.', ex("What's that? — It's a laptop.; Is this your cup? — No, it's {NE:F}'s.; What's your name? — I'm Tom.", 'Əşyanı soruşana It’s a laptop; “sənindir?” sualına No və kimin olduğu; adı soruşana I’m Tom.', "Is this your cup? — No, it's {NE:F}'s.", "Is this your cup? — No, it's {NE:F}'s."))],
       },
     },
     {
       type: 'write', id: 'u5d2_c12', number: 12, title: 'Mesaj yaz', why: 'Noutbukun onun olub-olmadığını soruşdun: Is this your laptop?', hint: 'Sualda is əvvəldə gəlir; “sənin” — your.',
-      prompt: 'Axşamdır. {B} sənə yazır. Kafedə qalan noutbuk indi səndədir — şəklini ona göndərdin.\nSoruş: bu onun noutbukudur?', placeholder: 'Mesajını yaz',
+      prompt: 'Axşamdır. {B} sənə yazır. Kafedə qalan noutbuk indi səndədir — şəklini ona göndərdin.\nSoruş: bu sənin noutbukundur?', placeholder: 'Mesajını yaz',
       chat: { partner: '{B}', from: 'other', lines: [{ from: 'other', text: "Hi! I don't have my laptop!" }], reply: 'Yes, it is! Thank you!' },
       rule: said(askYour('B', 'laptop'), 'Is this your laptop?', 'Is it your laptop?'),
       variants: [...askYourMistakes('laptop'), other('Is this your laptop?', ex('Is this your laptop?', 'Sənindir? sualı: Is this your + əşya?', 'Is this your laptop? — sual; This is my laptop. — xəbər.', 'Is this your laptop? — Yes, it is.'))],
       review: {
         title: 'Mesaj yaz', why: 'Çətirin onun olub-olmadığını soruşdun: Is this your umbrella?', hint: 'Sualda is əvvəldə gəlir; “sənin” — your.',
-        prompt: 'Axşamdır. {F} sənə yazır. Kafedə qalan çətir indi səndədir — şəklini ona göndərdin.\nSoruş: bu onun çətiridir?', placeholder: 'Mesajını yaz',
+        prompt: 'Axşamdır. {F} sənə yazır. Kafedə qalan çətir indi səndədir — şəklini ona göndərdin.\nSoruş: bu sənin çətirindir?', placeholder: 'Mesajını yaz',
         chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: "Hi! I don't have my umbrella!" }], reply: 'Yes, it is! Thanks!' },
         rule: said(askYour('F', 'umbrella'), 'Is this your umbrella?', 'Is it your umbrella?'),
         variants: [...askYourMistakes('umbrella'), other('Is this your umbrella?', ex('Is this your umbrella?', 'Sənindir? sualı: Is this your + əşya?', 'Is this your umbrella? — sual; This is my umbrella. — xəbər.', 'Is this your umbrella? — Yes, it is.'))],

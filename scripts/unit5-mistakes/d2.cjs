@@ -4,6 +4,7 @@ module.exports = (rejects) => {
   rejects('u5d2_c04', "What's this?", true);
   rejects('u5d2_c04', 'What that?', true);
   rejects('u5d2_c04', "Who's that?", true);
+  rejects('u5d2_c04', "What's it?", true);
   rejects('u5d2_c09', "No, it isn't. It's Lamir.", true);
   rejects('u5d2_c09', "It's Lamir cup.", true);
   rejects('u5d2_c09', "It's the cup of Lamir.", true);

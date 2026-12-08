@@ -14,8 +14,8 @@ Son yenilənmə: **8 dekabr 2026**.
 ### 🆕 8 dekabr (gec) — Bölmə 5, Dərs 2 “Bu sənindir?”
 - [ ] **Dərs 2 xəritədə açılır** (Bölmə 5, Dərs 1-dən sonra, bir hissə, 11 ekran). Səs faylı yoxdur — ▶ telefonun öz səsi ilə.
 - [ ] Kartlar “What's that?”, “It's Lamir's.”, sonra **’s izahı** (3 bölmə: Lamir's bag / Tessa's cup / Ilora's key → iki ’s-i qarışdırma → this və that) — izah ekranı sığır? Vurğu **laptop** (c05 variantlarında), **notebook** (c08 dialoqunda), **wallet** (c10 çatında).
-- [ ] Danışıq: “What's that?” / “What is it?” (c04), “No, it isn't. It's Lamir's.” / “It's Lamir's cup.” (c09) tanınır; “What's this?” (uzaqdakı əşya), “It's Lamir.”, “It's Lamir cup.” qəbul olunmur. Telefon “Lamir's”-i necə yazır (Lamirs, Lamia's)?
-- [ ] Yazı: c10 söz kartları (“No, it's Lamir's.”), c12 mesaj “Is this your laptop?” — “Lamir, is this your laptop?” də qəbul olunur.
+- [ ] Danışıq: “What's that?” / “What is it?” / “Excuse me, what's that?” / “Tessa, what's that?” (c04), “No, it isn't. It's Lamir's.” / “It's Lamir's cup.” / “No, that's Lamir's.” (c09) tanınır; “What's this?” (uzaqdakı əşya), “It's Lamir.”, “It's Lamir cup.” qəbul olunmur. Telefon “Lamir's”-i necə yazır (Lamirs, Lamia's)?
+- [ ] Yazı: c10 söz kartları (“No, it's Lamir's.”), c12 mesaj “Is this your laptop?” — “Lamir, is this your laptop?” və “Is this your laptop, Lamir?” də qəbul olunur.
 
 ### 🆕 8 dekabr (axşam) — Bölmə 5, Dərs 1 “Bu nədir?” (1a, 1b)
 - [ ] **Bölmə 5 xəritədə açılır** (test girişi `[1, 2, 3, 4, 5]`): “Əşyalar və rənglər”, Dərs 1-in iki hissəsi. Səs faylı hələ yoxdur — ▶ telefonun öz səsi ilə oxuyur (gözlənilən).
