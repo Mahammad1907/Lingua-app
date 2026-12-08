@@ -48,7 +48,7 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
    2. Ölçmələri (sığma, məsafə, kontrast, ekran görüntüsü) **özün** apar — ucuzdur.
    3. Sonda yalnız **bir** agent yoxlayır. Düzəliş olarsa, **eyni agentə qısa sual** verilir (SendMessage) — yeni agentə sıfırdan oxutmaq yoxdur.
    4. Agentə bütün faylları yox, **yalnız lazım olan hissələri** (fayl + sətir aralığı) göstər.
-   5. **Səhvlər gözdən qaçmasın:** təhvildən əvvəl Claude **`docs/YOXLAMA_SIYAHISI.md`**-dəki hər bəndi özü keçir; son agent də **eyni siyahı** ilə yoxlayır; düzəlişdən sonra eyni agent **bütün işi** yenidən yoxlayır. Yeni səhv növü siyahıya əlavə olunur.
+   5. **Səhvlər gözdən qaçmasın:** təhvildən əvvəl Claude **`docs/YOXLAMA_SIYAHISI.md`**-dəki hər bəndi özü keçir; son agent də **eyni siyahı** ilə, siyahının **E bölməsinə** görə (nə göstərilir, hansı konkret suallar) yoxlayır; düzəlişdən sonra eyni agent **bütün işi** yenidən yoxlayır. Yeni səhv növü siyahıya əlavə olunur.
 
 ## 2. Dərs məzmunu
 
