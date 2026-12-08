@@ -162,6 +162,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- **8 Dek (gecə):** Dərs 5 məntiq düzəlişi: c09 (və təkrarı) — “What color is your umbrella/cup?” → “It's red.” (əvvəl əldəki ağ çətirin rəngi soruşulurdu); c05 — rəngi indi görməyən soruşur; c21 — “hansı rəng olsa” izahı. Agent: Sonnet — məzmun yoxlaması.
 - **8 Dek (gecə):** Bölmə 5, Dərs 5 “Hansı rəngdədir?” (5a + 5b) xəritəyə görə yazıldı: 2 kart, 5 vurğu sözü (white, red, blue, green, brown), rəng izahı 5b-də, rəf səhnəsi 5a-da, 3 pool tapşırığı (mağaza, taksi, ofis). Agentlər: Sonnet — məzmun, Opus — cavab qəlibləri və rəf səhnəsi.
 - **8 Dek (gecə):** Bölmə 5, Dərs 4 “Açarlarım haradadır?” (4a + 4b) xəritəyə görə yazıldı: 3 kart (Here they are! istifadəçi razılığı ilə əlavə), vurğu shoes / glasses / jacket, iki izah (cəm -s; It's ↔ They're), 3 pool tapşırığı (məktəb, idman zalı, hava limanı). Agentlər: Sonnet — məzmun, Opus — cavab qəlibləri və pool köməkçisi.
 - **8 Dek (gecə):** Bölmə 5, Dərs 3 “Telefonum haradadır?” (3a + 3b) xəritəyə görə yazıldı: 4 kart, vurğu table / box / bed, in/on/under izahı 3b-də, 3 pool tapşırığı (maşın, ofis, otel), ilk “Səhnədə tap” tapşırığı (otaq). Lüğətə on, under, chair. Agentlər: Sonnet — məzmun, Opus — check-taught dəyişikliyi və səhnə.

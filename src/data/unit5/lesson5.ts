@@ -104,9 +104,9 @@ export const lesson5: DesignLesson = {
     },
     {
       type: 'choice', id: 'u5d5_c05', number: 5, title: 'Söhbəti tamamla', why: 'Rəngin adı tək işlənir: It’s black.', hint: 'Tək rəngdən əvvəl a, sonra color lazımdırmı?',
-      prompt: '{F} rəfdəki fincanı göstərib soruşur. Fincan qaradır.\nHansı söz çatmır?',
-      dialog: [{ from: 'F', text: 'What color is it?' }],
-      gap: { speaker: 'G', before: "It's", after: '.' },
+      prompt: '{G} rəfdə {F:gen} fincanını axtarır və {F:abl} soruşur. Fincan qaradır.\nHansı söz çatmır?',
+      dialog: [{ from: 'G', text: 'What color is it?' }],
+      gap: { speaker: 'F', before: "It's", after: '.' },
       options: ['black', 'a black', 'black color'], answer: 'black',
       variants: [
         pick('a black', 'Tək rəngdən əvvəl a gəlmir.', ex('black', 'a əşyadan əvvəl gəlir (a cup); tək rəngdən əvvəl a yoxdur.', "It's black. — düzdür; It's a black. — olmur.", "What color is it? — It's black.")),
@@ -114,7 +114,7 @@ export const lesson5: DesignLesson = {
       ],
       review: {
         title: 'Söhbəti tamamla', why: 'Rəngin adı tək işlənir: It’s red.', hint: 'Tək rəngdən əvvəl a, sonra color lazımdırmı?',
-        prompt: 'Ofisdə {B} {G:gen} çantasını göstərib soruşur. Çanta qırmızıdır.\nHansı söz çatmır?',
+        prompt: 'Ofisdə {B} {G:gen} çantasını axtarmağa kömək edir və {G:abl} soruşur. Çanta qırmızıdır.\nHansı söz çatmır?',
         dialog: [{ from: 'B', text: 'What color is it?' }],
         gap: { speaker: 'G', before: "It's", after: '.' },
         options: ['red color', 'red', 'a red'], answer: 'red',
@@ -177,15 +177,15 @@ export const lesson5: DesignLesson = {
     {
       type: 'match', mode: 'order', id: 'u5d5_c09', number: 9, title: 'Söhbəti sırala', why: 'Sual, cavab, rəng sualı və rəng düz sıradadır.', hint: 'Əvvəl “sənindir?”, sonra cavab; rəng sualından sonra rəng gəlir.',
       prompt: '{F} rəfdən daha bir çətir götürür.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: 'Is this your umbrella?', from: 'F' }, { en: '2', az: "No, it isn't.", from: 'G' }, { en: '3', az: 'What color is it?', from: 'F' }, { en: '4', az: "It's white.", from: 'G' }],
+      rows: [{ en: '1', az: 'Is this your umbrella?', from: 'F' }, { en: '2', az: "No, it isn't.", from: 'G' }, { en: '3', az: 'What color is your umbrella?', from: 'F' }, { en: '4', az: "It's red.", from: 'G' }],
       extra: [],
-      variants: [other('Söhbətin sırası düz deyil.', ex("Is this your umbrella? → No, it isn't. → What color is it? → It's white.", 'Hər sualdan sonra onun cavabı gəlir.', "What color is it? — It's white.", "Is this your umbrella? — No, it isn't."))],
+      variants: [other('Söhbətin sırası düz deyil.', ex("Is this your umbrella? → No, it isn't. → What color is your umbrella? → It's red.", 'Hər sualdan sonra onun cavabı gəlir.', "What color is your umbrella? — It's red.", "Is this your umbrella? — No, it isn't."))],
       review: {
         title: 'Söhbəti sırala', why: 'Sual, cavab, rəng sualı və rəng düz sıradadır.', hint: 'Əvvəl “sənindir?”, sonra cavab; rəng sualından sonra rəng gəlir.',
         prompt: 'Ofisdə {G} masada bir fincan tapır.\nBalonlara toxun, söhbəti sıraya düz.',
-        rows: [{ en: '1', az: 'Is this your cup?', from: 'G' }, { en: '2', az: "No, it isn't.", from: 'B' }, { en: '3', az: 'What color is it?', from: 'G' }, { en: '4', az: "It's red.", from: 'B' }],
+        rows: [{ en: '1', az: 'Is this your cup?', from: 'G' }, { en: '2', az: "No, it isn't.", from: 'B' }, { en: '3', az: 'What color is your cup?', from: 'G' }, { en: '4', az: "It's red.", from: 'B' }],
         extra: [],
-        variants: [other('Söhbətin sırası düz deyil.', ex("Is this your cup? → No, it isn't. → What color is it? → It's red.", 'Hər sualdan sonra onun cavabı gəlir.', "What color is it? — It's red.", "Is this your cup? — No, it isn't."))],
+        variants: [other('Söhbətin sırası düz deyil.', ex("Is this your cup? → No, it isn't. → What color is your cup? → It's red.", 'Hər sualdan sonra onun cavabı gəlir.', "What color is your cup? — It's red.", "Is this your cup? — No, it isn't."))],
       },
     },
     {
@@ -236,12 +236,12 @@ export const lesson5_2: DesignLesson = {
     },
     {
       type: 'voice', id: 'u5d5_c21', number: 2, title: 'Səslə cavab', why: 'Çantanın rəngini dedin.', hint: 'Öz çantanın rəngini de: əvvəl It’s, sonra rəng (qara, ağ və ya qırmızı).',
-      prompt: '{F} səndən öz çantanın rəngini soruşur. Çantan qara, ağ və ya qırmızıdırsa, rəngini de.\nCavab ver.', audio: 'What color is your bag?', reply: 'Oh, nice!',
+      prompt: '{F} səndən öz çantanın rəngini soruşur. Çantanın rəngini de (qara, ağ və ya qırmızı — hansı olsa).\nCavab ver.', audio: 'What color is your bag?', reply: 'Oh, nice!',
       rule: said(colorIs('black|white|red', 'bag'), "It's black.", "It's white.", "It's red.", 'My bag is black.'),
       variants: [...colorMistakes("It's black.", "What color is your bag? — It's black.", false), other("It's black.", ex("It's black. / It's white. / It's red.", 'Rəngi It’s + rəng ilə deyirsən.', "It's black. — qaradır; My bag is red. — çantam qırmızıdır.", "What color is your bag? — It's black."))],
       review: {
         title: 'Səslə cavab', why: 'Telefonunun rəngini dedin.', hint: 'Öz telefonunun rəngini de: əvvəl It’s, sonra rəng (qara, ağ və ya qırmızı).',
-        prompt: 'Ofisdə {B} səndən telefonunun rəngini soruşur. Telefonun qara, ağ və ya qırmızıdırsa, rəngini de.\nCavab ver.', audio: 'What color is your phone?', reply: 'Oh, OK!',
+        prompt: 'Ofisdə {B} səndən telefonunun rəngini soruşur. Telefonunun rəngini de (qara, ağ və ya qırmızı — hansı olsa).\nCavab ver.', audio: 'What color is your phone?', reply: 'Oh, OK!',
         rule: said(colorIs('black|white|red', 'phone'), "It's black.", "It's white.", "It's red.", 'My phone is black.'),
         variants: [...colorMistakes("It's black.", "What color is your phone? — It's black.", false), other("It's black.", ex("It's black. / It's white. / It's red.", 'Rəngi It’s + rəng ilə deyirsən.', "It's black. — qaradır; My phone is white. — telefonum ağdır.", "What color is your phone? — It's black."))],
       },
