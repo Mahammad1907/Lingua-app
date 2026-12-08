@@ -4,18 +4,18 @@
 import { Image, type ImageSource } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Mascot } from './Mascot';
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import Reanimated, { FadeIn, FadeInDown, FadeOut, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withSpring, withTiming } from 'react-native-reanimated';
-import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { Text } from '../AppText';
-import Svg, { Circle, ClipPath, Defs, G, Path, Rect } from 'react-native-svg';
+import Svg, { Circle, ClipPath, Defs, Ellipse, G, Path, Rect } from 'react-native-svg';
 import { characterAz, hasCharacterName } from '../../config/characters';
 import { missingScenes, sceneImage } from '../../config/sceneImages';
-import type { ChatLine, ExplainCard, MatchTask, WordCard, Who } from '../../data/designLessonTypes';
+import type { ChatLine, DrawnScene as DrawnSceneData, ExplainCard, MatchTask, WordCard, Who } from '../../data/designLessonTypes';
 import { glossOf } from '../../data/unit1/glossary';
 import Icon, { type IconName } from './Icons';
 import { DenseFit, ds, KindChip, nameSlot, Pop, tapHaptic, TalkFit } from './parts';
-import { useArtFit, useArtLayout } from './fit';
+import { ArtReport, useArtFit, useArtLayout } from './fit';
 import { d, font, radius, shadow } from './theme';
 
 
@@ -492,6 +492,63 @@ export function SceneSpots({ scenes, spots, value, onPick, mark, disabled }: {
         onPress={() => onPick(sp.option)} hitSlop={10}
         style={[s.spot, { left: `${sp.x}%`, top: `${sp.y}%`, borderColor: color, backgroundColor: on ? color : '#fff' }, on && { shadowColor: color, shadowOpacity: .4, shadowRadius: 8 }]}>
         <Text style={[s.spotText, { color: on ? '#fff' : d.purple }]}>{i + 1}</Text>
+      </Pressable>;
+    })}
+  </View>;
+}
+
+// ---------- “Səhnədə tap” with a code-drawn scene (Bölmə 5, 8 Dec 2026, approved mockup docs/BOLME_5_XERITESI.md §4) ----------
+const SCENE_OUT = '#3A2E55';
+// Red items are a rose red (#D9485F), clearly apart from the wrong-answer red (#B42318) shown after a check.
+const SCENE_COLOR = { black: '#1F2937', white: '#F8FAFC', red: '#D9485F' } as const;
+const WOOD = '#C9A27A', WOOD_DARK = '#B08560';
+/** A room with a table and a chair (flat 2D, like the maps). */
+function RoomArt() {
+  return <>
+    <Rect x={0} y={0} width={300} height={194} fill="#FFF8EE" /><Rect x={0} y={166} width={300} height={28} fill="#EFE3D3" />
+    <Rect x={24} y={88} width={120} height={9} rx={3} fill={WOOD} stroke={SCENE_OUT} strokeWidth={1.4} />
+    <Rect x={32} y={97} width={7} height={69} fill={WOOD_DARK} stroke={SCENE_OUT} strokeWidth={1} /><Rect x={129} y={97} width={7} height={69} fill={WOOD_DARK} stroke={SCENE_OUT} strokeWidth={1} />
+    <Rect x={180} y={44} width={8} height={66} rx={2} fill={WOOD} stroke={SCENE_OUT} strokeWidth={1} /><Rect x={180} y={106} width={80} height={8} rx={3} fill={WOOD} stroke={SCENE_OUT} strokeWidth={1.4} />
+    <Rect x={182} y={114} width={7} height={52} fill={WOOD_DARK} stroke={SCENE_OUT} strokeWidth={1} /><Rect x={251} y={114} width={7} height={52} fill={WOOD_DARK} stroke={SCENE_OUT} strokeWidth={1} />
+  </>;
+}
+/** A lost-and-found shelf (two boards) with bags and cups; a cool wall so white items stand out. */
+function ShelfArt({ items }: { items: NonNullable<DrawnSceneData['spots'][number]['item']>[] }) {
+  return <>
+    <Rect x={0} y={0} width={300} height={194} fill="#E9EDF3" />
+    <Rect x={8} y={84} width={284} height={9} rx={3} fill={WOOD} stroke={SCENE_OUT} strokeWidth={1} /><Rect x={8} y={178} width={284} height={9} rx={3} fill={WOOD} stroke={SCENE_OUT} strokeWidth={1} />
+    <Rect x={8} y={6} width={7} height={181} fill={WOOD_DARK} /><Rect x={285} y={6} width={7} height={181} fill={WOOD_DARK} />
+    {items.map((it, i) => <G key={i} transform={`translate(${it.at[0]} ${it.at[1]}) scale(1.35)`}>
+      {it.kind === 'bag'
+        ? <><Path d="M0 14h44l4 28h-52z" fill={SCENE_COLOR[it.color]} stroke={SCENE_OUT} strokeWidth={1.6} /><Path d="M11 14c0-11 22-11 22 0" fill="none" stroke={SCENE_OUT} strokeWidth={2.4} /></>
+        : <><Path d="M0 0h30l-4 32h-22z" fill={SCENE_COLOR[it.color]} stroke={SCENE_OUT} strokeWidth={1.6} /><Path d="M30 6c10 0 10 14 -2 14" fill="none" stroke={SCENE_OUT} strokeWidth={1.6} /></>}
+    </G>)}
+  </>;
+}
+/** The scene shrinks with the screen like a picture, but never below 60% (user-approved exception, 8 Dec 2026): the
+ *  numbered circles must stay ≥52 px apart. Below 80% the circles are 32 px (hitSlop keeps the touch area ≥52 px). */
+export function DrawnScene({ drawn, value, onPick, mark, disabled }: {
+  drawn: DrawnSceneData; value: string; onPick: (o: string) => void; mark?: Mark; disabled?: boolean;
+}) {
+  // Report the full height with OUR factor (the clamped one), so the lesson screen's picture maths stays right.
+  const art = Math.max(.6, useArtFit()); const report = useContext(ArtReport); const key = useId();
+  const onArt = report ? (e: LayoutChangeEvent) => report(key, e.nativeEvent.layout.height / art) : undefined;
+  const small = art < .8;
+  const picked = drawn.spots.find(sp => sp.option === value);
+  const ringColor = markColor(mark, d.purple);
+  return <View onLayout={onArt} style={[s.mapBox, { backgroundColor: 'transparent' }, art < 1 && { width: `${Math.round(art * 100)}%`, alignSelf: 'center' }]}
+    accessibilityLabel="Səhnə: nömrəyə toxun">
+    <Svg width="100%" height="100%" viewBox="0 0 300 194">
+      {drawn.scene === 'room' ? <RoomArt /> : <ShelfArt items={drawn.spots.flatMap(sp => sp.item ? [sp.item] : [])} />}
+      {picked ? <Ellipse cx={picked.ring[0]} cy={picked.ring[1]} rx={picked.ring[2]} ry={picked.ring[3]} fill="none" stroke={ringColor} strokeWidth={3} /> : null}
+    </Svg>
+    {drawn.spots.map((sp, i) => {
+      const on = value === sp.option;
+      const color = on ? markColor(mark, d.purple) : d.purple;
+      return <Pressable key={sp.option} accessibilityRole="radio" accessibilityLabel={`${i + 1}: ${sp.option}`} accessibilityState={{ selected: on, disabled }} disabled={disabled}
+        onPress={() => onPick(sp.option)} hitSlop={10}
+        style={[s.spot, small && s.spotSmall, { left: `${(sp.pin[0] / 300) * 100}%`, top: `${(sp.pin[1] / 194) * 100}%`, borderColor: color, backgroundColor: on ? color : '#fff' }, on && { shadowColor: color, shadowOpacity: .4, shadowRadius: 8 }]}>
+        <Text style={[s.spotText, small && { fontSize: 16 }, { color: on ? '#fff' : d.purple }]}>{i + 1}</Text>
       </Pressable>;
     })}
   </View>;
@@ -1109,6 +1166,7 @@ const s = StyleSheet.create({
   chipPlay: { width: 26, height: 26, borderRadius: 13, backgroundColor: d.purple, alignItems: 'center', justifyContent: 'center', paddingLeft: 2 },
   scene: { width: '100%', aspectRatio: 1.55, borderRadius: 24, overflow: 'hidden', backgroundColor: d.purpleSoft, borderWidth: 1, borderColor: d.border },
   spot: { position: 'absolute', width: 40, height: 40, marginLeft: -20, marginTop: -20, borderRadius: 20, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  spotSmall: { width: 32, height: 32, marginLeft: -16, marginTop: -16, borderRadius: 16 },
   spotText: { fontSize: 18, ...font.extrabold },
   tvTail: { position: 'absolute', left: -7, top: '50%', marginTop: -7, width: 14, height: 14, backgroundColor: '#fff', borderLeftWidth: 1.5, borderBottomWidth: 1.5, borderColor: d.purpleSoft, transform: [{ rotate: '45deg' }] },
   tvScaleSpan: { position: 'absolute', height: 8, borderRadius: 4, backgroundColor: '#B3A9D6' },

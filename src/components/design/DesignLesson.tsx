@@ -42,7 +42,7 @@ import { partsOf } from '../../data/skillCheckSession';
 import { gapVersion } from '../../utils/orderGaps';
 import { ChatTimeline } from './ChatTimeline';
 import { freshGlossOf, freshKey, freshWordsOf, type FreshWord } from '../../data/freshWords';
-import { Avatar, ChatThread, TapText, WordMarks, freshBare, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, PictureBand, PIC_H, PIC_W, SayBubble, SceneSpots, TeacherView, TileTray, WordView, LearnView, PlayButton } from './TaskScreens';
+import { Avatar, ChatThread, DrawnScene, TapText, WordMarks, freshBare, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, PictureBand, PIC_H, PIC_W, SayBubble, SceneSpots, TeacherView, TileTray, WordView, LearnView, PlayButton } from './TaskScreens';
 import Icon, { type IconName } from './Icons';
 import { DragBoard, ProfileCard } from './NewTaskScreens';
 import { PhotoCard } from './PhotoCard';
@@ -74,8 +74,8 @@ const BIG_MAX = 1.25;
 
 /** Choice tasks get their options in a new order (picture spots and maps keep theirs — they are placed). */
 function shuffleOptions<T extends FlowCard>(t: T): T {
-  const c = t as unknown as { type: string; options?: string[]; spots?: unknown; map?: unknown };
-  if (c.type !== 'choice' || !c.options || c.options.length < 2 || c.spots || c.map) return t;
+  const c = t as unknown as { type: string; options?: string[]; spots?: unknown; map?: unknown; drawn?: unknown };
+  if (c.type !== 'choice' || !c.options || c.options.length < 2 || c.spots || c.map || c.drawn) return t;
   const o = [...c.options];
   for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
   return { ...t, options: o };
@@ -754,7 +754,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     const fieldState = (status?: string) => status === 'correct' ? 'correct' as const : status === 'wrong' ? 'wrong' as const : undefined;
     const markOf = (status: string) => status === 'correct' ? 'correct' as const : status === 'wrong' ? 'wrong' as const : undefined;
     const repeat = task.type === 'voice' ? task.repeat : undefined;
-    const spotsShown = task.type === 'choice' && Boolean(task.map || task.spots && sceneImage(task.scenes));
+    const spotsShown = task.type === 'choice' && Boolean(task.map || task.drawn || task.spots && sceneImage(task.scenes));
     const say = (t: string) => speak(t.replace(/…/g, ''), 0.85);
     // Tapping an English option reads it aloud (20 Nov 2026) — not in exams, and not in listening tasks, where it would give the answer away.
     const sayOption = (o: string) => !lesson.exam && !lesson.skillCheck && !listeningTask && /[A-Za-z]/.test(o) && !/[əğıöüçşƏĞİÖÜÇŞ]/.test(o) && o.split(/[^A-Za-z'’]+/).some(w => w && glossOf(w));
@@ -863,7 +863,9 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
         onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'choice' && task.map ? <CountryMap map={task.map} options={task.options} value={choice} disabled={Boolean(result && result.kind !== 'unverified')}
         mark={single ? markOf(single.status) : undefined} onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
-      {task.type === 'choice' && spotsShown && !task.map ? <SceneSpots scenes={task.scenes} spots={task.spots!} value={choice} disabled={Boolean(result && result.kind !== 'unverified')}
+      {task.type === 'choice' && task.drawn ? <DrawnScene drawn={task.drawn} value={choice} disabled={Boolean(result && result.kind !== 'unverified')}
+        mark={single ? markOf(single.status) : undefined} onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
+      {task.type === 'choice' && spotsShown && !task.map && !task.drawn ? <SceneSpots scenes={task.scenes} spots={task.spots!} value={choice} disabled={Boolean(result && result.kind !== 'unverified')}
         mark={single ? markOf(single.status) : undefined} onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'match' ? <MatchBoard task={task} pairs={pairs} active={activeRow} disabled={Boolean(result)} marks={single?.rows} onSay={say} dense={dense}
         onActive={en => { setActiveRow(en); if (pairs[en]) setPairs(p => { const { [en]: _gone, ...rest } = p; return rest; }); setNotice(''); }}

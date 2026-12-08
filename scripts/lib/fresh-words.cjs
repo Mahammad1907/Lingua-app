@@ -20,7 +20,7 @@ function visibleTexts(t) {
   if (t.type === 'two' && t.thread) t.thread.lines.forEach(l => out.push(l.text));
   if (t.type === 'choice' && t.gap && t.dialog) t.dialog.forEach(l => out.push(l.text));
   // A list with scene spots or a map shows numbers, not the options' text: no highlight there.
-  if (t.type === 'choice' && !t.gap && !t.spots && !t.map) out.push(...t.options);
+  if (t.type === 'choice' && !t.gap && !t.spots && !t.map && !t.drawn) out.push(...t.options);
   return out;
 }
 

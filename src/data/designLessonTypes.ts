@@ -48,7 +48,16 @@ export interface ChoiceTask extends BaseTask {
   /** “Xəritədə tap” (Bölmə 3): the options are country names (shown only as numbers on a code-drawn map, see CountryMap).
    *  neighbours: Russia, Georgia, Turkey, Iran (+ Azerbaijan); world: the USA, the UK/England, France, Germany, Russia, Turkey. */
   map?: 'neighbours' | 'world';
+  /** “Səhnədə tap” with a CODE-DRAWN scene (Bölmə 5, 8 Dec 2026, approved mockup): no picture file — a simple 2D room or
+   *  lost-and-found shelf drawn in code (like the maps). One spot per option; the options are Azerbaijani place/item names
+   *  (read as “2: stulun altı”), never shown as text. See DrawnScene (TaskScreens.tsx) and check-drawn. */
+  drawn?: DrawnScene;
 }
+/** Coordinates are in the scene's 300×194 viewBox. pin = the numbered circle (beside the place/item, never on top of it);
+ *  ring = the ellipse drawn around the place/item when it is picked (cx, cy, rx, ry); item = what stands on the shelf. */
+export interface DrawnSpot { option: string; pin: [number, number]; ring: [number, number, number, number];
+  item?: { kind: 'bag' | 'cup'; color: 'black' | 'white' | 'red'; at: [number, number] } }
+export interface DrawnScene { scene: 'room' | 'shelf'; spots: DrawnSpot[] }
 export interface WriteTask extends BaseTask {
   type: 'write'; audio?: string; placeholder: string; rule: PacketRule;
   /** “Nömrəni yığ” (Bölmə 2): the answer is typed on a phone keypad (digits only). `placeholder` is the screen label. */

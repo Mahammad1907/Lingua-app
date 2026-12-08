@@ -14,7 +14,7 @@ const sourceOf = l => l.exam ? `src/data/unit${l.unit ?? 1}/exam.ts` : l.order =
 const headOf = l => l.exam ? `Bölmə ${l.unit ?? 1} imtahanı` : `Dərs ${l.number ?? l.order}${l.part ? ` · ${l.part}-ci hissə` : ''} — ${l.title}`;
 
 const SCREEN = { explain: 'Müəllim izahı', keypad: 'Nömrəni yığ', letters: 'Hərfləri tut', form: 'Formanı doldur', choice: 'Seç', gap: 'Sözü tamamla', scene: 'Səhnədə tap', map: 'Xəritədə tap', write: 'Yaz', chat: 'Dialoqu tamamla', tiles: 'Mesaj yaz (sözlərdən)', voice: 'Səslə cavab', repeat: 'Dinlə və təkrarla', match: 'Kim nə dedi?', order: 'Söhbəti sırala', reply: 'Cavab cütü', two: 'İki mesaj yaz', word: 'Yeni söz', teach: 'Öyrətmə / səhnə', intro: 'Giriş' };
-const kind = t => t.type === 'two' && t.form ? 'form' : t.type === 'write' ? (t.keypad ? 'keypad' : t.letters ? 'letters' : t.tiles ? 'tiles' : t.chat ? 'chat' : 'write') : t.type === 'choice' ? (t.gap ? 'gap' : t.map ? 'map' : t.spots ? 'scene' : 'choice') : t.type === 'voice' ? (t.repeat ? 'repeat' : 'voice') : t.type === 'match' ? (t.mode && t.mode !== 'meaning' ? t.mode : 'match') : t.type;
+const kind = t => t.type === 'two' && t.form ? 'form' : t.type === 'write' ? (t.keypad ? 'keypad' : t.letters ? 'letters' : t.tiles ? 'tiles' : t.chat ? 'chat' : 'write') : t.type === 'choice' ? (t.gap ? 'gap' : t.map ? 'map' : t.spots || t.drawn ? 'scene' : 'choice') : t.type === 'voice' ? (t.repeat ? 'repeat' : 'voice') : t.type === 'match' ? (t.mode && t.mode !== 'meaning' ? t.mode : 'match') : t.type;
 const rule = r => r.exact ? `dəqiq: ${r.answers.join(' / ')}` : `məna: ${(r.goals || []).join(' + ')} — nümunə: ${r.answers.join(' / ')}`;
 
 function task(t, out) {

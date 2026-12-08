@@ -8,6 +8,9 @@ Son yenilənmə: **8 dekabr 2026**.
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 8 dekabr — kodla çəkilmiş “Səhnədə tap”
+- [ ] **Bölmə 5-in Dərs 3a (otaq) və Dərs 5a (rəf) tapşırıqları yazılandan sonra yoxla:** səhnə sürüşmədən sığır (kiçik telefonda da); 3 nömrə əşyaların yanında, kəsilmir; toxunanda nömrə bənövşəyi + yerin ətrafında halqa; Yoxla → yaşıl/qırmızı; ekran oxuyucu “2: stulun altı” deyir. Kod: `DrawnScene` (TaskScreens.tsx), yoxlama `check-drawn`.
+
 ### 🆕 8 dekabr — yeni söz vurğusu
 - [ ] **Vurğu telefonda hələ görünmür:** Bölmə 5-in ilk dərsi yazılandan sonra yoxla — yeni söz bənövşəyi, lavanda fonlu, alt xəttli, yanında kiçik “YENİ”; toxunanda məna + səs pəncərəsi (“YENİ SÖZ”, “BU CÜMLƏDƏ”, “Lüğətimə əlavə olundu”); cavab “Köməklə” olmur; variantın içindəki yeni sözə toxunanda variant seçilmir; söz Lüğətim-də var; sonrakı ekranda söz adi (nöqtəli alt xətt). iPhone və Android-də “YENİ” nişanının yeri və alt xəttin rəngi (Android alt xətti mətnin rəngində çəkir).
 
