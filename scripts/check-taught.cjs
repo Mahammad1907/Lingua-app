@@ -36,10 +36,12 @@ const words = text => {
 };
 const GLOSS = new Set(Object.keys(GLOSSARY).flatMap(k => words(k)));
 // English text = it has letters and at least one word from the English glossary (Azerbaijani options are skipped).
-// “on” is also Azerbaijani (on bir = eleven), so alone it does not make a text English; any other glossary word does.
+// “on” is also Azerbaijani (on bir = eleven): inside Azerbaijani explanations and hints (izah, ipucu) it alone does not
+// make a text English; any other glossary word does. Options, tiles, answers etc. count it as usual.
 // (Before Bölmə 5 Dərs 3, 8 Dec 2026, “on” was not in the glossary at all, so this finds strictly more than before.)
 const BOTH = new Set(['on']);
-const english = text => /[a-z]/i.test(text || '') && !/[əğıöüşçƏĞİÖÜŞÇ]/.test(text) && words(text).some(w => GLOSS.has(w) && !BOTH.has(w));
+const english = (text, label) => /[a-z]/i.test(text || '') && !/[əğıöüşçƏĞİÖÜŞÇ]/.test(text)
+  && words(text).some(w => GLOSS.has(w) && !(BOTH.has(w) && (label === 'izah' || label === 'ipucu')));
 
 function teaches(card) {
   if (card.type === 'word') return [card.word, card.example, ...(card.structure || [])];
@@ -49,7 +51,7 @@ function teaches(card) {
 }
 function asks(t) {
   const out = [];
-  const add = (label, text) => { if (text && english(text)) out.push([label, text]); };
+  const add = (label, text) => { if (text && english(text, label)) out.push([label, text]); };
   if (t.audio) add('audio', t.audio);
   if (t.type === 'choice') { t.options.forEach(o => add('option', o)); if (t.gap) { add('gap', t.gap.before); add('gap', t.gap.after); } }
   if (t.type === 'write') { t.rule.answers.forEach(a => add('qəbul', a)); t.chat?.lines.forEach(l => add('chat', l.text)); add('reply', t.chat?.reply); t.tiles?.forEach(x => add('tile', x)); }
