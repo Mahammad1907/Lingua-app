@@ -1,6 +1,6 @@
 # Bölmə 5 — "Əşyalar və rənglər": xəritə
 
-Versiya 1.3 (layihə; son yoxlamadan sonra: that, in, zəncir istinadları, D5 kartı, D7 pool; Sonnet yoxlaması + istifadəçinin sualından sonra: glasses → D4, D8 pool, səs asılılığı) · 8 dekabr 2026 · Status: **istifadəçinin təsdiqini gözləyir**. Mətn `src/data/unit5/` içində yazılacaq.
+Versiya 1.3 (layihə; son yoxlamadan sonra: that, in, zəncir istinadları, D5 kartı, D7 pool; Sonnet yoxlaması + istifadəçinin sualından sonra: glasses → D4, D8 pool, səs asılılığı) · 8 dekabr 2026 · Status: **istifadəçi təsdiqlədi (8 Dek 2026)**; yazılış **color** (Amerika) — istifadəçinin qərarı. Mətn `src/data/unit5/` içində yazılacaq.
 
 Əsas: `docs/BIRTALK.md` §2 (⚠ gündəlik cümlələr və zəncirvari dərslər; ⚠ yeni sözlər — kart + vurğu; ⚠ `pool`), `docs/DERS_STANDARTI.md`, `docs/IZAH_STANDARTI.md`, `docs/AZ_OYRENEN_SEHVLERI.md`, nümunə: `docs/BOLME_4_XERITESI.md`, `src/data/unit4/`.
 
@@ -14,7 +14,7 @@ Versiya 1.3 (layihə; son yoxlamadan sonra: that, in, zəncir istinadları, D5 k
 
 **Artıq bilinən (Bölmə 1–4, `check-taught`-un sayından):** This is, What's, It's, Is this your…?, Yes, it is. / No, it isn't., my/your/his/her, Where's (he from), here, in (I live in), at (e-poçtda), that (Is that right?), the, can (Can you spell it?), please, thanks, Sorry, I have / I don't have / Do you have…?, a/an (a brother, a doctor, an engineer), phone (phone number), tea, OK.
 
-**⚠ Sənin qərarın lazımdır — color / colour:** səs hər yerdə en-US, Tessa ABŞ-dandır, “Mr.” nöqtəli yazılır (Amerika üslubu). Təklif: **color** (Amerika yazılışı). Britaniya yazılışı “colour” izahda bir cümlə ilə qeyd olunur.
+**Qərar (8 Dek 2026) — color:** səs hər yerdə en-US, Tessa ABŞ-dandır, “Mr.” nöqtəli yazılır (Amerika üslubu). Təklif: **color** (Amerika yazılışı). Britaniya yazılışı “colour” izahda bir cümlə ilə qeyd olunur.
 
 ## 1. Hekayə — “Tələsik gün”
 Bir gün ərzində: səhər İlora evdə açarını, telefonunu axtarır; Tessa ona qonaq gəlib, evdəki əşyaları soruşur; dil kafesində masada unudulan əşyalar; dərsdə qələm borc alınır; axşam Tessa İloranın çətirini tapır və mesaj yazır. Hər dərs günün növbəti anıdır — dərslər bir-birinin davamıdır.
