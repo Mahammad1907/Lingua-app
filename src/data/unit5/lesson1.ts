@@ -13,6 +13,8 @@ const SECTION = 'Əşyalar və rənglər';
 const WHATS_THIS = String.raw`^what(?:'s|’s|\s+is)\s+(?:this|it)\s*\??$`;
 /** Naming a thing: “It's a pen.” / “It is a pen.” / “This is a pen.” / short “A pen.”. The article is never dropped. */
 const named = (art: 'a' | 'an', thing: string) => String.raw`^(?:(?:it(?:'s|’s|\s+is)|this\s+is)\s+)?${art}\s+${thing}\s*[.!]?$`;
+/** An answer about a thing (8 Dec, checklist 9b): besides a/an, an owner word is also right — “It's my phone.”, “It's her bag.” */
+const answered = (art: 'a' | 'an', thing: string) => String.raw`^(?:(?:it(?:'s|’s|\s+is)|this\s+is)\s+)?(?:${art}|my|your|her|his)\s+${thing}\s*[.!]?$`;
 
 /** Typical mistakes when naming a thing (`art` is the right article, `sound` the first sound of the word, e.g. “p”). */
 const thingMistakes = (art: 'a' | 'an', thing: string, sound: string, model: string, example: string): Variant[] => {
@@ -143,14 +145,14 @@ export const lesson1: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u5d1_c09', number: 9, title: 'Səslə cavab', why: 'Əşyanın nə olduğunu dedin: It’s a key.', hint: 'Cavabı It’s ilə başla; açarın ingiliscə adını xatırla.',
-      prompt: 'Oyun davam edir: {F} stolun üstündəki açarı götürüb soruşur.\nCavab ver.', audio: "What's this?", reply: 'Thank you!',
-      rule: said(named('a', 'key'), "It's a key."),
-      variants: [...thingMistakes('a', 'key', 'k', "It's a key.", "What's this? — It's a key."), other("It's a key.", ex("It's a key.", 'Əşyanın nə olduğunu It’s a + əşya ilə deyirsən.', "It's a key. — açar; It's a bag. — çanta.", "What's this? — It's a key."))],
+      type: 'voice', id: 'u5d1_c09', number: 9, title: 'Səslə cavab', why: 'Əşyanın nə olduğunu dedin: It’s a phone.', hint: 'Cavabı It’s ilə başla; telefonun ingiliscə adını xatırla.',
+      prompt: 'Oyun davam edir: {F} stolun üstündəki telefonu götürüb soruşur.\nCavab ver.', audio: "What's this?", reply: 'Thank you!',
+      rule: said(answered('a', 'phone'), "It's a phone."),
+      variants: [...thingMistakes('a', 'phone', 'f', "It's a phone.", "What's this? — It's a phone."), other("It's a phone.", ex("It's a phone.", 'Əşyanın nə olduğunu It’s a + əşya ilə deyirsən.', "It's a phone. — telefon; It's a bag. — çanta.", "What's this? — It's a phone."))],
       review: {
         title: 'Səslə cavab', why: 'Əşyanın nə olduğunu dedin: It’s a bag.', hint: 'Cavabı It’s ilə başla; çantanın ingiliscə adını xatırla.',
         prompt: 'Dil kafesində {B} səninlə məşq edir: masadakı çantanı göstərib soruşur.\nCavab ver.', audio: "What's this?", reply: 'Thanks!',
-        rule: said(named('a', 'bag'), "It's a bag."),
+        rule: said(answered('a', 'bag'), "It's a bag."),
         variants: [...thingMistakes('a', 'bag', 'b', "It's a bag.", "What's this? — It's a bag."), other("It's a bag.", ex("It's a bag.", 'Əşyanın nə olduğunu It’s a + əşya ilə deyirsən.', "It's a bag. — çanta; It's a pen. — qələm.", "What's this? — It's a bag."))],
       },
     },
@@ -294,7 +296,7 @@ export const lesson1_2: DesignLesson = {
     },
     {
       type: 'write', id: 'u5d1_c27', number: 8, title: 'Mesaj yaz', why: 'cup k səsi ilə başlayır: It’s a cup.', hint: 'Əşyanın adı hansı səslə başlayır? a və an-dan birini seç.',
-      prompt: 'Sən {B:dat} {G:gen} fincanının şəklini göndərdin. {B} soruşur.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
+      prompt: 'Sən {B:dat} stolun üstündəki fincanın şəklini göndərdin. {B} soruşur.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
       chat: { partner: '{B}', from: 'other', lines: [{ from: 'other', text: "What's this?" }] },
       tiles: ["It's", 'an', 'cup', '.', 'a', 'is'], rule: exact("It's a cup."),
       variants: [...thingMistakes('a', 'cup', 'k', "It's a cup.", "What's this? — It's a cup."), other("It's a cup.", ex("It's a cup.", 'Əvvəl It’s, sonra a və əşyanın adı.', "It's a cup. — fincan; It's an umbrella. — çətir.", "What's this? — It's a cup."))],
@@ -307,11 +309,11 @@ export const lesson1_2: DesignLesson = {
       },
     },
     {
-      type: 'match', mode: 'order', id: 'u5d1_c29', number: 10, title: 'Söhbəti sırala', why: 'Sual, cavab, ikinci sual və cavab düz sıradadır.', hint: 'Hər sualdan sonra onun cavabı gəlir; çətir birinci göstərilir.',
-      prompt: '{F} əvvəl çətiri, sonra fincanı göstərir.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: "What's this?", from: 'F' }, { en: '2', az: "It's my umbrella.", from: 'G' }, { en: '3', az: 'And this?', from: 'F' }, { en: '4', az: "It's a cup.", from: 'G' }],
+      type: 'match', mode: 'order', id: 'u5d1_c29', number: 10, title: 'Söhbəti sırala', why: 'Sual, cavab, ikinci sual və cavab düz sıradadır.', hint: 'Hər sualdan sonra onun cavabı gəlir; qələm birinci göstərilir.',
+      prompt: '{F} əvvəl qələmi, sonra kitabı göstərir.\nBalonlara toxun, söhbəti sıraya düz.',
+      rows: [{ en: '1', az: "What's this?", from: 'F' }, { en: '2', az: "It's my pen.", from: 'G' }, { en: '3', az: 'And this?', from: 'F' }, { en: '4', az: "It's a book.", from: 'G' }],
       extra: [],
-      variants: [other('Söhbətin sırası düz deyil.', ex("What's this? → It's my umbrella. → And this? → It's a cup.", 'Əvvəl çətir haqqında sual və cavab, sonra fincan haqqında.', "What's this? — sual; It's my umbrella. — cavab.", "What's this? — It's my umbrella."))],
+      variants: [other('Söhbətin sırası düz deyil.', ex("What's this? → It's my pen. → And this? → It's a book.", 'Əvvəl qələm haqqında sual və cavab, sonra kitab haqqında.', "What's this? — sual; It's my pen. — cavab.", "What's this? — It's my pen."))],
       review: {
         title: 'Söhbəti sırala', why: 'Sual, cavab, ikinci sual və cavab düz sıradadır.', hint: 'Hər sualdan sonra onun cavabı gəlir; açar birinci göstərilir.',
         prompt: 'Kafedə {G} {B:dat} əvvəl açarını, sonra kitabını göstərir.\nBalonlara toxun, söhbəti sıraya düz.',
@@ -321,14 +323,14 @@ export const lesson1_2: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u5d1_c28', number: 9, title: 'Səslə cavab', why: 'Əşyanın nə olduğunu dedin: It’s a phone.', hint: 'Cavabı It’s ilə başla; telefonun adının ilk səsinə görə a və ya an seç.',
-      prompt: 'Oyun davam edir: {F} stolun üstündəki telefonu götürüb soruşur.\nCavab ver.', audio: "What's this?", reply: 'Thanks!',
-      rule: said(named('a', 'phone'), "It's a phone."),
-      variants: [...thingMistakes('a', 'phone', 'f', "It's a phone.", "What's this? — It's a phone."), other("It's a phone.", ex("It's a phone.", 'Əşyanın nə olduğunu It’s a + əşya ilə deyirsən.', "It's a phone. — telefon; It's an umbrella. — çətir.", "What's this? — It's a phone."))],
+      type: 'voice', id: 'u5d1_c28', number: 9, title: 'Səslə cavab', why: 'Əşyanın nə olduğunu dedin: It’s a bag.', hint: 'Cavabı It’s ilə başla; çantanın adının ilk səsinə görə a və ya an seç.',
+      prompt: 'Oyun davam edir: {F} qapının yanındakı çantanı göstərib soruşur.\nCavab ver.', audio: "What's this?", reply: 'Thanks!',
+      rule: said(answered('a', 'bag'), "It's a bag."),
+      variants: [...thingMistakes('a', 'bag', 'b', "It's a bag.", "What's this? — It's a bag."), other("It's a bag.", ex("It's a bag.", 'Əşyanın nə olduğunu It’s a + əşya ilə deyirsən.', "It's a bag. — çanta; It's an umbrella. — çətir.", "What's this? — It's a bag."))],
       review: {
         title: 'Səslə cavab', why: 'Əşyanın nə olduğunu dedin: It’s a cup.', hint: 'Cavabı It’s ilə başla; fincanın adının ilk səsinə görə a və ya an seç.',
         prompt: 'Dil kafesində {B} səninlə məşq edir: masadakı fincanı göstərib soruşur.\nCavab ver.', audio: "What's this?", reply: 'Thank you!',
-        rule: said(named('a', 'cup'), "It's a cup."),
+        rule: said(answered('a', 'cup'), "It's a cup."),
         variants: [...thingMistakes('a', 'cup', 'k', "It's a cup.", "What's this? — It's a cup."), other("It's a cup.", ex("It's a cup.", 'Əşyanın nə olduğunu It’s a + əşya ilə deyirsən.', "It's a cup. — fincan; It's an umbrella. — çətir.", "What's this? — It's a cup."))],
       },
     },

@@ -172,3 +172,7 @@ const dir = require('node:path').join(__dirname, 'unit5-mistakes');
 for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.cjs') && (!only || only.some(id => id.endsWith(`_${f.replace('.cjs', '')}`)))).sort() : []) require(`${dir}/${f}`)(rejects, find, rejectsField);
 
 console.log(`PASS: Bölmə 5 (${unit5Lessons.length} lesson parts${unit5Exam.length ? ' and its exam' : ''}) — map cards and highlighted words, pools, structure, new screens, options, explanations, model answers, reviews, vocabulary, typical mistakes, no “Azeri”.`);
+
+// Checklist 9b (8 Dec 2026): other RIGHT answers a real speaker would give are accepted, not marked wrong.
+const accepts = (id, value) => assert.equal(L.gradeText(find(id), value, true).status, 'correct', `${id}: “${value}” must be accepted`);
+for (const [id, v] of [['u5d1_c09', "It's my phone."], ['u5d1_c09', 'A phone.'], ['u5d1_c28', "It's her bag."], ['u5d1_c28', 'It is a bag.'], ['u5d1_c21', 'What is it?'], ['u5d1_c21', 'What is this?']]) accepts(id, v);
