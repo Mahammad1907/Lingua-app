@@ -6,6 +6,9 @@ module.exports = (rejects, find, rejectsField) => {
   rejects('u5d6_c04', 'Can I have pen, please?', true);
   rejects('u5d6_c04', 'Can I take a pen, please?', true);
   rejects('u5d6_c04', 'Can I have a book, please?', true);
+  rejects('u5d6_c04', 'Can I have my pen, please?', true);
+  rejects('u5d6_c04', 'Can I have an pen?', true);
+  rejects('u5d6_c13', 'Can I have my charger, please?');
   rejects('u5d6_c10', 'Sure. Here is go.', true);
   rejects('u5d6_c10', 'Here it is!', true);
   rejects('u5d6_c10', "Sorry, I don't have a pen.", true);

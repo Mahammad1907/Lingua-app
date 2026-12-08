@@ -194,5 +194,5 @@ for (const [id, v] of [['u5d1_c09', "It's my phone."], ['u5d1_c09', 'A phone.'],
   ['u5d5_c08', 'What colour is it?'], ['u5d5_c08', 'What color is your phone?'], ['u5d5_c08', 'Tessa, what color is it?'],
   ['u5d5_c21', 'White.'], ['u5d5_c21', 'My bag is red.'], ['u5d5_c21', 'It is black.'], ['u5d5_c24', 'Blue.'], ['u5d5_c24', 'Oh, it’s blue.'],
   ['u5d5_c28', 'No, white.'], ['u5d5_c28', "No, it isn't. It's white."], ['u5d5_c28', "No, it's not, it's white."], ['u5d5_c28', "No, it isn't black. It's white."], ['u5d4_c22', 'There in your bag.'], ['u5d4_c29', 'Their in your bag.'],
-  ['u5d6_c04', 'Can I have a pen?'], ['u5d6_c04', 'Tessa, can I have a pen, please?'], ['u5d6_c04', 'Sorry, can I have a pen please'], ['u5d6_c04', 'Can I have your pen, please?'],
+  ['u5d6_c04', 'Can I have a pen?'], ['u5d6_c04', 'Tessa, can I have a pen, please?'], ['u5d6_c04', 'Sorry, can I have a pen please'], ['u5d6_c04', 'Can I have your pen, please?'], ['u5d6_c04', 'Please, can I have a pen?'],
   ['u5d6_c10', 'Here you are.'], ['u5d6_c10', 'Sure, here you go, Ilora!'], ['u5d6_c10', 'Here you go.'], ['u5d6_c10', 'OK, here you go.']]) accepts(id, v);
