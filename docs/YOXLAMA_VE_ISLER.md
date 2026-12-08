@@ -11,6 +11,12 @@ Son yenilənmə: **8 dekabr 2026**.
 ### 🆕 8 dekabr — kodla çəkilmiş “Səhnədə tap”
 - [ ] **Bölmə 5-in Dərs 3a (otaq) və Dərs 5a (rəf) tapşırıqları yazılandan sonra yoxla:** səhnə sürüşmədən sığır (kiçik telefonda da); 3 nömrə əşyaların yanında, kəsilmir; toxunanda nömrə bənövşəyi + yerin ətrafında halqa; Yoxla → yaşıl/qırmızı; ekran oxuyucu “2: stulun altı” deyir. Kod: `DrawnScene` (TaskScreens.tsx), yoxlama `check-drawn`.
 
+### 🆕 8 dekabr (gecə) — Bölmə 5, Dərs 4 “Açarlarım haradadır?” (4a, 4b)
+- [ ] **Dərs 4 xəritədə açılır** (Dərs 3-dən sonra, iki hissə: 4a 10 ekran + izah, 4b 10 ekran + izah). Səs faylı yoxdur — ▶ telefonun öz səsi ilə.
+- [ ] **4a:** kart “Where are my keys?”, sonra **cəm -s izahı** (key → keys, book → books, pen → pens; Where's / Where are) — sığır? Vurğu **shoes** (c05 variantlarında), **glasses** (c07 dialoqunda “My glasses!”). “Səhnədə tap” (c06): “Under the table.” → masanın altı.
+- [ ] **4b:** kart “They're in your bag.”, sonra **It's ↔ They're izahı** (th səsi) — sığır? “Dinlə və təkrarla” (th), vurğu **jacket** (c23 sitatında), kart “Here they are!”, “Cavab cütü”.
+- [ ] Danışıq: “Where are my keys?” / “Sorry, where are my keys?” (c04), “Here they are!” / “They're here!” (c26), “They're in your bag.” / “In your bag.” (c29) tanınır; “Where is my keys?”, “Where are my key?”, “Here it is!” (eynək üçün), “It's in your bag.” (açarlar üçün) qəbul olunmur. Telefon “they're”-ni necə yazır (there, their)?
+
 ### 🆕 8 dekabr (gecə) — Bölmə 5, Dərs 3 “Telefonum haradadır?” (3a, 3b)
 - [ ] **Dərs 3 xəritədə açılır** (Dərs 2-dən sonra, iki hissə: 3a 11 ekran, 3b 9 ekran + izah). Səs faylı yoxdur — ▶ telefonun öz səsi ilə.
 - [ ] **3a:** kartlar “Where's my phone?”, “It's on the table.”, “It's under the chair.”; vurğu **table** (c02 sitat balonu “It's a table!”). **Səhnədə tap** (c08, ilk dəfə real dərsdə): Tessa “It's under the chair.” → stulun altı; təkrarda “It's on the table.” → masanın üstü — yuxarıdakı “Səhnədə tap” bəndi ilə birlikdə yoxla.
@@ -150,6 +156,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- **8 Dek (gecə):** Bölmə 5, Dərs 4 “Açarlarım haradadır?” (4a + 4b) xəritəyə görə yazıldı: 3 kart (Here they are! istifadəçi razılığı ilə əlavə), vurğu shoes / glasses / jacket, iki izah (cəm -s; It's ↔ They're), 3 pool tapşırığı (məktəb, idman zalı, hava limanı). Agentlər: Sonnet — məzmun, Opus — cavab qəlibləri və pool köməkçisi.
 - **8 Dek (gecə):** Bölmə 5, Dərs 3 “Telefonum haradadır?” (3a + 3b) xəritəyə görə yazıldı: 4 kart, vurğu table / box / bed, in/on/under izahı 3b-də, 3 pool tapşırığı (maşın, ofis, otel), ilk “Səhnədə tap” tapşırığı (otaq). Lüğətə on, under, chair. Agentlər: Sonnet — məzmun, Opus — check-taught dəyişikliyi və səhnə.
 - **8 Dek (gec):** Bölmə 5, Dərs 2 “Bu sənindir?” (bir hissə, 11 ekran) xəritəyə görə yazıldı: kart What's that? və It's Lamir's., vurğu laptop / notebook / wallet, ’s və this/that izahı, 3 pool tapşırığı (idman zalı, avtobus, ofis), `unit5-mistakes/d2.cjs`, `canDo` 5-2, modul 5. `check-taught` pool-u adlar yerinə qoyulmuş halda yoxlayır (ekrandakı kimi; əvvəl `{NE:B}` kimi işarələri oxuyurdu — zəiflətmə deyil). `check-all` 38/38 yaşıl. Telefonda yoxlanmayıb.
 - **8 Dek (gec):** Qərar: Müəllim izahı kartı olan hissədə 3 yeni vahid də olar (Bölmə 5 xəritəsi, `check-unit5`); 1b belə qalır. Dərs 1-də hekayə ziddiyyətləri və başqa düz cavablar düzəldildi; yoxlama siyahısına 9a, 9b.

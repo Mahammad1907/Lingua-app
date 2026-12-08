@@ -178,6 +178,11 @@ export const GLOSSARY: Record<string, Gloss> = {
   on: { az: 'üstündə', role: 'yer: on the table — masanın üstündə; sözdən əvvəl gəlir' },
   under: { az: 'altında', role: 'yer: under the chair — stulun altında; sözdən əvvəl gəlir' },
   chair: { az: 'stul' },
+  they: { az: 'onlar', role: 'çox əşya: They’re on the table.' },
+  keys: { az: 'açarlar' },
+  shoes: { az: 'ayaqqabılar' },
+  glasses: { az: 'eynək' },
+  jacket: { az: 'gödəkcə' },
 };
 
 /** Words of an English sentence, as they appear (without punctuation). */

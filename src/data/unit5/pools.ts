@@ -3,7 +3,10 @@
 // lesson, and never teach a new word (check-taught). Checked by check-pools.
 import type { TaskWithReview } from '../designLessonTypes';
 import { choiceTask, matchTask, task } from '../poolBuild';
-import { ex } from '../unit1/build';
+import { ex, other } from '../unit1/build';
+
+/** A matchTask as “Cavab cütü” (question → answer) instead of meaning pairs. */
+const reply = <T extends ReturnType<typeof matchTask>>(m: T): T => ({ ...m, mode: 'reply', variants: [other('Bir sualın cavabı yerində deyil.', m.variants[0].explain)] }) as T;
 
 export const unit5Pools: Record<string, TaskWithReview[]> = {
   // Dərs 1 — What's this? · It's a pen. · It's an umbrella. · bag · key · book · cup. Vəziyyətlər: mağaza vitrini; məktəb çantası; {B}-nin otağı.
@@ -62,5 +65,25 @@ export const unit5Pools: Record<string, TaskWithReview[]> = {
         'on — üstündə, in — içində, under — altında; sonra əşya gəlir.', "on the bed — çarpayının üstündə; in the box — qutunun içində.", "Where's my phone? — It's on the bed.", 'Otel otağında hər kəs bir əşyasını axtarır. {G}, {F} və {B} yerini deyir.\nHər cümləyə mənasını qoş.'),
       matchTask('Harada?', 'Hər cümlədə başqa yer var.', [{ en: "It's under the bed.", az: 'Çarpayının altındadır.', from: 'F' }, { en: "It's on the chair.", az: 'Stulun üstündədir.', from: 'B' }, { en: "It's in the bag.", az: 'Çantanın içindədir.', from: 'G' }], ['Qutunun içindədir.'],
         'on — üstündə, in — içində, under — altında; sonra əşya gəlir.', "under the bed — çarpayının altında; on the chair — stulun üstündə.", "Where's my key? — It's in the bag.", 'Otel otağında çıxmazdan əvvəl hər kəs əşyasını axtarır. {G}, {F} və {B} yerini deyir.\nHər cümləyə mənasını qoş.')),
+  ],
+
+  // Dərs 4 — Where are my keys? · They're in your bag. · Here they are! · shoes · glasses · jacket; -s, It's ↔ They're.
+  // Vəziyyətlər: məktəb; idman zalı; hava limanı.
+  a1_en_b5_d4_2: [
+    task('b5_d4_p1',
+      choiceTask('Cavabı seç', 'Qələmlər çoxdur: They’re in your bag.', 'Məktəbdə dostun soruşur: “Where are my pens?”\nQələmlər onun çantasının içindədir. Nə deyirsən?', ["It's in your bag.", "They're in your bag.", "They're in my bag."], "They're in your bag.",
+        { "It's in your bag.": 'It’s bir əşya üçündür; qələmlər çoxdur.', "They're in my bag.": 'Çanta dostunundur: your bag.' }, ex("They're in your bag.", 'Çox əşya — They’re; çanta onundur — your.', "They're in your bag. — çox; It's in your bag. — bir.", "Where are my pens? — They're in your bag."), { hint: 'Qələm bir dənədir, yoxsa çox? Çanta kimindir?' }),
+      choiceTask('Cavabı seç', 'Kitablar çoxdur: They’re in your bag.', 'Məktəbdə dostun soruşur: “Where are my books?”\nKitablar onun çantasının içindədir. Nə deyirsən?', ["They're in my bag.", "It's in your bag.", "They're in your bag."], "They're in your bag.",
+        { "It's in your bag.": 'It’s bir əşya üçündür; kitablar çoxdur.', "They're in my bag.": 'Çanta dostunundur: your bag.' }, ex("They're in your bag.", 'Çox əşya — They’re; çanta onundur — your.', "They're in your bag. — çox; It's in your bag. — bir.", "Where are my books? — They're in your bag."), { hint: 'Kitab bir dənədir, yoxsa çox? Çanta kimindir?' })),
+    task('b5_d4_p2',
+      choiceTask('Nə soruşursan?', 'Ayaqqabı çoxdur: Where are my shoes?', 'İdman zalında ayaqqabılarını tapa bilmirsən. {B} yanındadır.\n{B:abl} nə soruşursan?', ["Where's my shoes?", 'Where are my shoes?', 'Where my shoes?'], 'Where are my shoes?',
+        { "Where's my shoes?": 'Where’s bir əşya üçündür.', 'Where my shoes?': 'Sualda are lazımdır.' }, ex('Where are my shoes?', 'Çox əşya — Where are my + əşyalar?', "Where's my bag? — bir; Where are my shoes? — çox.", 'Where are my shoes?'), { hint: 'Where-dən sonra hansı söz gəlməlidir — is, are, yoxsa heç nə?' }),
+      choiceTask('Nə soruşursan?', 'Açar çoxdur: Where are my keys?', 'İdman zalında açarlarını tapa bilmirsən. {F} yanındadır.\n{F:abl} nə soruşursan?', ['Where are my keys?', 'Where are my key?', "Where's my keys?"], 'Where are my keys?',
+        { "Where's my keys?": 'Where’s bir əşya üçündür.', 'Where are my key?': 'Sözün sonunda -s lazımdır: keys.' }, ex('Where are my keys?', 'Çox əşya — Where are my + keys?', "Where's my key? — bir; Where are my keys? — çox.", 'Where are my keys?'), { hint: 'Açar çoxdur: Where-dən sonrakı sözə və açar sözünün sonuna bax.' })),
+    task('b5_d4_p3',
+      reply(matchTask('Harada?', 'Bir əşyaya It’s, çox əşyaya They’re ilə cavab verildi.', [{ en: "Where's my jacket?", az: "It's on the chair.", from: 'G' }, { en: 'Where are my glasses?', az: "They're in your bag.", from: 'F' }, { en: 'Where are my shoes?', az: "They're under the chair.", from: 'B' }], ["It's in your bag."],
+        'Where’s sualına It’s, Where are sualına They’re ilə cavab verilir.', "Where's my jacket? — It's…; Where are my glasses? — They're…", "Where are my glasses? — They're in your bag.", 'Hava limanında hər kəs bir əşyasını axtarır. {G}, {F} və {B} soruşur.\nHər suala cavabını qoş.')),
+      reply(matchTask('Harada?', 'Bir əşyaya It’s, çox əşyaya They’re ilə cavab verildi.', [{ en: 'Where are my keys?', az: "They're on the table.", from: 'B' }, { en: "Where's my phone?", az: "It's in your bag.", from: 'G' }, { en: 'Where are my books?', az: "They're under the table.", from: 'F' }], ["It's on the table."],
+        'Where’s sualına It’s, Where are sualına They’re ilə cavab verilir.', "Where's my phone? — It's…; Where are my keys? — They're…", "Where are my keys? — They're on the table.", 'Hava limanında uçuşdan əvvəl hər kəs əşyasını axtarır. {G}, {F} və {B} soruşur.\nHər suala cavabını qoş.'))),
   ],
 };

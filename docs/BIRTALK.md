@@ -17,7 +17,7 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 ## 0. Layihə və istifadəçi
 
 - **BilTalk**: Azərbaycan dilində danışanlara ingilis dili öyrədən mobil tətbiq. A1, “CEFR A1 təsvirlərinə əsaslanır” — “CEFR sertifikatlı” deyilmir. Auditoriya **böyüklərdir** (kurs, iş, kafe, küçə — “sinifdə uşaq” yox).
-- Kurs planı: A1 10 bölmə, A2 14, B1 18, B2 20. Hazırdır: **Bölmə 1–4** (`src/data/lesson1Design.ts`, `src/data/unit1..unit4/`); Bölmə 5 yazılır (`src/data/unit5/`, 8 Dek: Dərs 1, Dərs 2, Dərs 3).
+- Kurs planı: A1 10 bölmə, A2 14, B1 18, B2 20. Hazırdır: **Bölmə 1–4** (`src/data/lesson1Design.ts`, `src/data/unit1..unit4/`); Bölmə 5 yazılır (`src/data/unit5/`, 8 Dek: Dərs 1–4).
 - Repo `Mahammad1907/Lingua-app`, iş branch-i **`claude/lesson1-new-screens`** (bütün iş yalnız bura gedir).
 - Stack: Expo, React Native, expo-router, zustand (AsyncStorage), expo-speech, expo-image, react-native-svg, reanimated, Nunito şrifti.
 - İstifadəçi tək işləyir (müəllim, ana dilli yoxlayıcı, test edən adam yoxdur). Windows 10 PowerShell, iPhone (Expo Go), evdə Android telefon.
@@ -279,6 +279,7 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 | 8 Dek | **Kodla çəkilmiş “Səhnədə tap”** (Bölmə 5): `drawn` sahəsi (otaq/rəf, 3 yer, nömrə əşyanın yanında, seçiləndə halqa), `DrawnScene` (60%-dən kiçilmir — istifadəçinin icazəsi ilə), `check-drawn` (3 variant, nömrə arası, kənar, əşyanın üstünə düşməmək, təxmin olunmamaq, Azərbaycanca adlar). Dinləmə əvəzinə oxu (kiçik telefona sığsın). Yoxlama siyahısı `docs/YOXLAMA_SIYAHISI.md`; limitə qənaət qaydası §1.18. |
 | 8 Dek (gec) | **Bölmə 5 Dərs 2** yazıldı (bir hissə + pool): kafedə qalan əşyalar — What's that? və sahiblik ’s (It's Lamir's.); izah: ’s = -ın/-in, It's-dəki ’s-dən fərqi, this ↔ that. `check-taught` pool-u adlar yerinə qoyulmuş halda yoxlayır. |
 | 8 Dek (gecə) | **Bölmə 5 Dərs 3** yazıldı (3a + 3b + pool): İloranın evində itən əşyalar — Where's my phone?, on / under (kartda), Here it is!; vurğu table, box, bed; izah (3b): in / on / under sözdən əvvəl, “-da” iki cür. Lüğətə on, under, chair; `check-taught`-da izah və ipucu mətnlərində “on” tək başına ingiliscə əlaməti sayılmır (on bir — Azərbaycanca), əvvəl “on” heç sayılmırdı. |
+| 8 Dek (gecə) | **Bölmə 5 Dərs 4** yazıldı (4a + 4b + pool): qapıda itən əşyalar — Where are my keys?, cəm -s izahı; They're in your bag., It's ↔ They're izahı (th səsi), Here they are! (istifadəçi qərarı ilə əlavə kart); vurğu shoes, glasses, jacket. |
 | 8 Dek (axşam) | **Bölmə 5 Dərs 1** yazıldı (1a, 1b + pool): Tessa ilə “What's this?” məşq oyunu; a/an izahı Bölmə 4-ün a doctor / an engineer-indən davam edir. Bölmə 5 test girişinə əlavə olundu. Yeni `check-unit5` xəritəni (kart, vurğu, 4–6 vahid, pool) yoxlayır; Qərar: izah kartı olan hissədə 3 vahid də olar (1b belə qalır). Yoxlama siyahısına 9a (hekayə ardıcıllığı) və 9b (başqa düz cavab) əlavə olundu. |
 | 4 Dek | İstifadəçi: tapşırıq şəkli yer olanda kart enində (280×156 nisbəti saxlanır) və boşluq şəklin üstü/altı arasında bölünür; sığmırsa 280×156 (2 Dek “sabit çərçivə” qərarını dəyişir). Forma üzlüyü, öyrənmə kartı və “Səhnədə tap” dəyişmədi. Telefonda yoxlanmayıb. |
 | 2 Dek | **Şəkil hər ekranda eyni** (istifadəçi): `PictureBand` — sabit çərçivə 280×156 pt (`PIC_W`×`PIC_H`), ortada, küncləri 22 (kartlar kimi), şəkil çərçivəni doldurur (1200×805 şəkillərdə yuxarı/aşağıdan nazik kənar kəsilir), bulanıq fon və solan kənar yoxdur; heç vaxt kiçilmir (tapşırıq şəkli, Yeni söz/Öyrən kartı). Formada şəkil formanın başıdır, başlıq şəklin üstündə. **Kömək** hər ekranda növ çipinin yanında (söhbət/danışıq/boşluq ekranlarında öz yerində qalır). Səhnədə tap və xəritə əvvəlki kimi kiçilə bilir. Maket: dizayn kanvası “Şəkil ölçüsü”. Telefonda yoxlanmayıb. |
@@ -348,7 +349,7 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 
 **Sonraya saxlanılıb (sıra ilə)**
 0. ⚠ Bölmə 5-dən səslərin internetdən yüklənməsi — §3.7 (Bölmə 5-in səsindən əvvəl).
-6. Bölmə 5+ yazılması — Bölmə 5 Dərs 1, 2, 3 hazırdır (8 Dek); növbəti: Dərs 4.
+6. Bölmə 5+ yazılması — Bölmə 5 Dərs 1–4 hazırdır (8 Dek); növbəti: Dərs 5 (rənglər, 5a-da otaq səhnəsi əvəzinə rəf).
 7. Şəkillər (hamısı birdən, `SEKIL_SIYAHISI.md`) və səsləndirmə (hər personaj üçün TTS səsi, fayllar buludda).
 8a. **“Daha çox soruş”** (25 Nov qərarı): “Mənə başa sal” hazır, yoxlanmış izah olaraq qalır; altında AI ilə əlavə sual düyməsi — indi yalnız “tezliklə” yer tutucusu (`LessonSheets.tsx`), AI serveri qurulanda işə düşür (AI müəllim və AI zəng ilə eyni server; izahın və dərsin sözlərinə əsaslanır).
 8. AI zəng: real AI API, pullu server; əvvəl maket (gələn zəng / danışıq / zəng bitdi); yalnız öyrədilmiş sözlərlə.

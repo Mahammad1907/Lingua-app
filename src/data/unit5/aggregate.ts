@@ -3,10 +3,13 @@ import type { ExplainCard } from '../designLessonTypes';
 import { explains2 as e_lesson1_2, ruleMeta as r_lesson1 } from './lesson1';
 import { explains as e_lesson2, ruleMeta as r_lesson2 } from './lesson2';
 import { explains2 as e_lesson3_2, ruleMeta as r_lesson3 } from './lesson3';
+import { explains as e_lesson4, explains2 as e_lesson4_2, ruleMeta as r_lesson4 } from './lesson4';
 
 export const unit5Explains: Record<string, { after: string; card: ExplainCard }[]> = {
   a1_en_b5_d1_2: e_lesson1_2,
   a1_en_b5_d2: e_lesson2,
   a1_en_b5_d3_2: e_lesson3_2,
+  a1_en_b5_d4: e_lesson4,
+  a1_en_b5_d4_2: e_lesson4_2,
 };
-export const unit5RuleMeta = { ...r_lesson1, ...r_lesson2, ...r_lesson3 };
+export const unit5RuleMeta = { ...r_lesson1, ...r_lesson2, ...r_lesson3, ...r_lesson4 };

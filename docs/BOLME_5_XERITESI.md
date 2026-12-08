@@ -49,10 +49,10 @@ Bir gün ərzində: səhər İlora evdə açarını, telefonunu axtarır; Tessa 
 - **Səhv:** “It's in the table” (Azərbaycanca -da = in/on), “Where my phone?”, “It's on table” (the atmaq), “Where is my phone is?”; oxunuş: where → “vere” deyil (w).
 - **İzah kartı (1, 3b-nin əvvəlində):** in / on / under — Azərbaycanca sözün sonunda (-da, üstündə, altında), ingiliscə sözdən **əvvəl**; “masada” = on the table, “çantada” = in the bag.
 
-### Dərs 4 — Açarlarım haradadır? — 2 hissə (4a cəm, 4b They're)
+### Dərs 4 — Açarlarım haradadır? — 2 hissə (4a cəm, 4b They're) — ✅ yazıldı 8 Dek (`src/data/unit5/lesson4.ts`, pool `pools.ts` — 4b-də)
 - **4a Kart (1):** Where are my keys?
 - **4a Vurğu (2):** shoes · glasses (“eynək” — həmişə cəm: “Where are my glasses?”; heç vaxt “Is this your glasses?”) (+ Dərs 1–2-nin sözləri cəmdə: keys, books, pens — yeni söz deyil, cəm forması)
-- **4b Kart (1):** They're in your bag.
+- **4b Kart (2):** They're in your bag. · Here they are! (8 Dek, istifadəçi “başla”: 4b-də izah kartı ilə ən azı 3 vahid olsun — Dərs 3-ün Here it is!-nin cəmi)
 - **4b Vurğu (1):** jacket (tək əşya ilə “It's…” müqayisəsi üçün)
 - **Götürür → Əlavə edir:** Dərs 3-ün “Where's my phone? — It's on the table.” → 4a: çox əşya: -s, Where are…? → 4b: cavabda They're.
 - **Məqsəd:** bir neçə əşyanı soruşuram və deyirəm.
