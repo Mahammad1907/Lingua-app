@@ -118,7 +118,7 @@ Bunlar silinmir, üstünə qurulur.
     - Sözlər: vaxtı çatan sözü olan tapşırıq, ən çox 2 (ən çox söz tutan birinci). Gündəlik təkrarda düz cavab tapşırığın bütün vaxtı çatan sözlərini qaldırır (Lüğətim testi kimi; söz sayı limiti yoxdur — düz uyğunlaşdırma hər cütü bildiyini göstərir; endirmədə isə ≤3 limiti qalır).
     - Boş qalan yerlər yenə vaxtı keçmiş tapşırıqlara gedir. Cəmi ≤10. 6-dan çox vaxtı keçmiş varsa və əlavələr yerləri doldurursa, qalanlar ana səhifədə sayılmağa davam edir — ikinci təkrar onları gətirir.
     - **Vaxtı keçmiş tapşırıq yoxdursa, təkrar yoxdur** — əlavələr təkrarı özü başlatmır (ana səhifədəki say vaxtı keçmişləri sayır).
-    - Dünən/bu gün **qiymətlənən** (və ya cədvələ düşən) tapşırıq əlavə kimi seçilmir; göstərilib buraxılan və ya “yoxlanmadı” olan sayılmır (gün yalnız qiymətdə yazılır). Vaxtı çatmamış əlavə düz cavabla uzağa getmir (`gradeReview`: yalnız gün yazılır); səhv cavab onu tezləşdirir.
+    - Dünən/bu gün **qiymətlənən** (və ya cədvələ düşən) **vaxtı çatmamış** tapşırıq əlavə kimi seçilmir (vaxtı çatan tapşırıq həmişə gələ bilər); göstərilib buraxılan və ya “yoxlanmadı” olan sayılmır (gün yalnız qiymətdə yazılır). Vaxtı çatmamış əlavə düz cavabla uzağa getmir (`gradeReview`: yalnız gün yazılır); səhv cavab onu tezləşdirir.
     - Səsli tapşırıq, imtahan və silinmiş tapşırıq seçilmir (əvvəl seçilib sonra atılırdı, sessiya qısalırdı).
   - **“Bir az da məşq”:** məntiq hazırdır (`extraPractice`, `bringTomorrow`, `reviewStore.bringTomorrow`), **ekranı yoxdur** — yeni ekran elementidir, qayda §1.7: əvvəl maket (6-cı addım).
 
