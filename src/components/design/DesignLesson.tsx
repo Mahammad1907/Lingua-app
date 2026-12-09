@@ -41,15 +41,17 @@ import { CAN_DO, CAN_DO_SHORT } from '../../data/canDo';
 import { partsOf } from '../../data/skillCheckSession';
 import { gapVersion } from '../../utils/orderGaps';
 import { ChatTimeline } from './ChatTimeline';
+import { LiveChat, type LiveChatTurnDone } from './LiveChat';
 import { freshGlossOf, freshKey, freshWordsOf, type FreshWord } from '../../data/freshWords';
-import { Avatar, ChatThread, DrawnScene, TapText, WordMarks, freshBare, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, PictureBand, PIC_H, PIC_W, SayBubble, SceneSpots, TeacherView, TileTray, WordView, LearnView, PlayButton } from './TaskScreens';
+import { Avatar, ChatThread, DrawnScene, TapText, WordMarks, freshBare, SoundButton, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, PictureBand, PIC_H, PIC_W, SayBubble, SceneSpots, TeacherView, TileTray, WordView, LearnView, PlayButton } from './TaskScreens';
 import Icon, { type IconName } from './Icons';
 import { DragBoard, ProfileCard, ScenePlaceBoard } from './NewTaskScreens';
 import { ROOM_PLACES } from '../../data/scenePlaces';
 import { PhotoCard } from './PhotoCard';
 import { ordinal } from '../../utils/ordinal';
+import { CALL_KIND_LABEL, callSpeaker, liveChatWrongReact, speakerLabel, taskOriginOrder } from '../../utils/liveChat';
 import { isEnglish, ExplainSheet, MenuPopover, ReportSheet, ResultPanel } from './LessonSheets';
-import { AudioPanel, Capsule, GlossBody, NewWordMark, DenseFit, TalkFit, accentTitle, Card, Chip, ChoiceOption, Field, Header, KindChip, LessonCaption, MainButton, Sheet, SheetOption, SituationCard, ds, nameSlot } from './parts';
+import { AudioPanel, CallPanel, Capsule, GlossBody, NewWordMark, DenseFit, TalkFit, accentTitle, Card, Chip, ChoiceOption, Field, Header, KindChip, LessonCaption, MainButton, Sheet, SheetOption, SituationCard, ds, nameSlot } from './parts';
 import { d, shadow, font } from './theme';
 import { sceneImage } from '../../config/sceneImages';
 import { glossOf } from '../../data/unit1/glossary';
@@ -220,6 +222,12 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const [twoSent, setTwoSent] = useState<Record<string, boolean>>({}); const [twoEdit, setTwoEdit] = useState(0); const [chatPosted, setChatPosted] = useState(false);
   const [picked, setPicked] = useState<number[]>([]);
   const [pairs, setPairs] = useState<Record<string, string>>({}); const [activeRow, setActiveRow] = useState('');
+  // Canlı söhbət (9 Dec 2026): turn-by-turn state for `match` mode: 'reply'.
+  const [liveTurn, setLiveTurn] = useState(0);
+  const [livePick, setLivePick] = useState('');
+  const [liveDone, setLiveDone] = useState<LiveChatTurnDone[]>([]);
+  const [liveWrong, setLiveWrong] = useState<{ pick: string; graded: Graded } | null>(null);
+  const liveRecorded = useRef(false);
   const [result, setResult] = useState<Result | null>(null);
   const [notice, setNotice] = useState('');
   const [collapsed, setCollapsed] = useState(false);
@@ -294,6 +302,12 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const rawAudio = task && (task.type === 'choice' || task.type === 'write' || task.type === 'voice' || task.type === 'drag' || task.type === 'profile') ? task.audio : undefined;
   const audio = rawAudio?.replace(/^(?:\{[A-Za-z:]+\}|[^\s:]*[əğıöüşçƏĞİÖÜŞÇ][^\s:]*):\s+/, '');
   const listeningTask = Boolean(audio && task?.type !== 'voice');
+  const liveChatTask = Boolean(task && task.type === 'match' && task.mode === 'reply');
+  const callTask = Boolean(task && task.type === 'choice' && audio && task.callKind);
+  const liveWrongReact = useMemo(
+    () => task && task.type === 'match' && task.mode === 'reply' ? liveChatWrongReact(task, taskOriginOrder(task.id, designLessons, lesson.order)) : undefined,
+    [task, lesson.order],
+  );
   const taskRef = useRef(task); // speak() picks the voice of the line's speaker in this task
   useEffect(() => { taskRef.current = task; }, [task]);
 
@@ -545,8 +559,10 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   }, [reviewKey, keepFields]);
 
   const resetCard = () => {
-    stopAudio(); Keyboard.dismiss(); locked.current = false;
-    setChoice(''); setText(''); setTwo({}); setTwoSent({}); setTwoEdit(0); setChatPosted(false); setPicked([]); setPairs({}); setActiveRow(''); setResult(null); setNotice(''); setCollapsed(false); setHintUsed(false); setVoiceRetry(false); setVoiceRetried(false);
+    stopAudio(); Keyboard.dismiss(); locked.current = false; liveRecorded.current = false;
+    setChoice(''); setText(''); setTwo({}); setTwoSent({}); setTwoEdit(0); setChatPosted(false); setPicked([]); setPairs({}); setActiveRow('');
+    setLiveTurn(0); setLivePick(''); setLiveDone([]); setLiveWrong(null);
+    setResult(null); setNotice(''); setCollapsed(false); setHintUsed(false); setVoiceRetry(false); setVoiceRetried(false);
     setHeard(false); setSoundError(false); setTextShown(false); setTextVisible(false); setTechnical(false);
     setHelpOpen(false); setHintOpen(false); setExplainOpen(false); setSampleShown(false); setGloss(''); setPeeked(false);
   };
@@ -744,9 +760,48 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       setResult({ kind: 'two', graded });
       return;
     }
+    if (task.type === 'match' && task.mode === 'reply') {
+      if (liveWrong) return;
+      const row = task.rows[liveTurn];
+      if (!row || !livePick) return;
+      if (livePick !== row.az) {
+        const wrongPairs = { ...Object.fromEntries(task.rows.map(r => [r.en, r.az])), [row.en]: livePick };
+        const graded = gradeMatch(task, wrongPairs);
+        setNotice('');
+        // One mistake marks the task wrong via the existing grading/store path; retrying the turn never flips it to correct.
+        if (!liveRecorded.current) {
+          liveRecorded.current = true;
+          store(task.id, false, false, graded.kind);
+          const seen = wrongSeen.current[wrongSeen.current.length - 1];
+          if (seen && !reviewing && seen.id === task.id && graded.explain?.yourAnswer && graded.explain.answers) {
+            seen.mine = graded.explain.yourAnswer;
+            seen.right = graded.explain.answers;
+          }
+        }
+        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
+        setLiveWrong({ pick: livePick, graded });
+        return;
+      }
+      const nextDone = [...liveDone, { en: row.en, az: row.az, from: row.from }];
+      setLiveDone(nextDone);
+      setLivePick('');
+      setNotice('');
+      if (liveTurn + 1 < task.rows.length) {
+        void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+        setLiveTurn(t => t + 1);
+        return;
+      }
+      locked.current = true;
+      if (!liveRecorded.current) {
+        liveRecorded.current = true;
+        store(task.id, true, false);
+      }
+      setResult({ kind: 'single', graded: { status: 'correct', rows: Object.fromEntries(task.rows.map(r => [r.en, 'correct' as const])) } });
+      return;
+    }
     if (task.type === 'match') {
       const graded = gradeMatch(task, pairs);
-      if (graded.status === 'empty') { setNotice(task.mode === 'order' ? (task.gaps ? 'Bütün boşluqları doldur.' : 'Bütün balonları yerləşdir.') : task.mode === 'reply' ? 'Hər cümləyə bir cavab qoy.' : 'Hər cümləyə bir məna qoy.'); return; }
+      if (graded.status === 'empty') { setNotice(task.mode === 'order' ? (task.gaps ? 'Bütün boşluqları doldur.' : 'Bütün balonları yerləşdir.') : 'Hər cümləyə bir məna qoy.'); return; }
       setNotice(''); locked.current = true; store(task.id, graded.status === 'correct', false, graded.kind);
       setResult({ kind: 'single', graded });
       return;
@@ -837,7 +892,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   }, [exit]));
 
   const progress = showResult ? 1 : reviewing ? .9 + .1 * reviewStep / Math.max(1, queue.length) : .9 * index / Math.max(1, flow.length - 1);
-  const reportContext = { lesson: lesson.id, card: current?.id ?? 'result', answer: task?.type === 'choice' ? choice : task?.type === 'two' ? JSON.stringify(two) : task?.type === 'drag' || task?.type === 'profile' ? JSON.stringify(pairs) : text };
+  const reportContext = { lesson: lesson.id, card: current?.id ?? 'result', answer: task?.type === 'choice' ? choice : task?.type === 'two' ? JSON.stringify(two) : liveChatTask ? livePick : task?.type === 'drag' || task?.type === 'profile' ? JSON.stringify(pairs) : text };
 
   // ---------- Content ----------
   const imageSize = Math.max(120, Math.min(250, (viewport.h || height * .6) * .32));
@@ -909,10 +964,11 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     const quoteChat = written && quote ? { partner: quoteWho === 'G' ? '{G}' : quoteWho === 'B' ? '{B}' : quoteWho === 'F' ? '{F}' : 'Yeni tanış', from: quoteWho, lines: [{ from: quoteWho, text: quote }], reply: undefined as string | undefined } : undefined;
     const chat = task.type === 'write' ? task.chat ?? quoteChat : undefined;
     const scene = sceneImage(task.scenes);
-    // No Kömək on the tap-to-place screens (Kim nə dedi?, Cavab cütü, Söhbəti sırala) — user, 13 Nov 2026.
+    // No Kömək on the tap-to-place screens (Kim nə dedi?, Söhbəti sırala) — user, 13 Nov 2026.
+    // Canlı söhbət (`match` mode: 'reply') shows Kömək when the task has a hint (9 Dec 2026 mockup).
     // Section exams measure without help: no Kömək at all.
     // No Kömək on “Səhnəyə qoy” either (user, 9 Dec 2026): a hint would translate the sentence and give the places away.
-    const helpButton = !lesson.exam && !lesson.skillCheck && !repeat && !result && task.type !== 'match' && !(task.type === 'drag' && task.scene) ? <Capsule tone="soft" small align="flex-end" icon="bulb" label="Kömək" onPress={() => setHelpOpen(true)} /> : null;
+    const helpButton = !lesson.exam && !lesson.skillCheck && !repeat && !result && !liveWrong && (task.type !== 'match' || (task.mode === 'reply' && Boolean(task.hint))) && !(task.type === 'drag' && task.scene) ? <Capsule tone="soft" small align="flex-end" icon="bulb" label="Kömək" onPress={() => setHelpOpen(true)} /> : null;
     const helpUnderAudio = Boolean(audio && !voiceBubble && !repeat);
     // Speaking screens (25 Nov 2026): a utility row under the audio card — sample pill (Dərs 1–2) left, Kömək right.
     const voiceRow = task.type === 'voice' && !repeat;
@@ -933,15 +989,17 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         {/* Listening tasks: Kömək sits beside the chip, so the picture gets the room (28 Nov 2026, user: picture too small). */}
         {helpButton && (helpUnderAudio || helpBelow) ? <View style={s.chipRow}><KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} /><Capsule tone="soft" small align="center" icon="bulb" label="Kömək" onPress={() => setHelpOpen(true)} /></View>
           : <KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} />}
-        <Text accessibilityRole="header" style={ds.title}>{accentTitle(task.title)}</Text>
+        <Text accessibilityRole="header" style={ds.title}>{accentTitle(callTask ? 'Zəng' : liveChatTask ? 'Canlı söhbət' : task.title)}</Text>
       </View>
       {/* Task line (25 Nov 2026): one crisp slate subtitle under the title on every task screen — no framed box. */}
       {/* Matching screens show only the instruction (user, 25 Nov 2026): the situation line adds nothing there. */}
       {/* Plain matching screens show no task line (3 Dec 2026, user): the title and the “Mənasını seç...” slot say it. */}
       {/* Compact “Söhbəti sırala” (3 Dec 2026, screen check 17–98 pt): its fixed instruction line goes, like plain matching. */}
-      {task.type === 'match' && ((task.mode !== 'order' && task.mode !== 'reply') || (tight && task.mode === 'order' && !task.gaps)) && !mascotTalks ? null : mascotTalks ? <SayBubble who={partner!} text={instruction} /> : <SituationCard lines={task.type === 'match'
+      {/* Canlı söhbət / Zəng: hide SituationCard once ResultPanel is up so the chat/call stays uncovered on 360×640. */}
+      {(liveChatTask && (Boolean(liveWrong) || Boolean(result))) || (callTask && Boolean(result)) || (task.type === 'match' && ((task.mode !== 'order' && task.mode !== 'reply') || (tight && task.mode === 'order' && !task.gaps)) && !mascotTalks) ? null : mascotTalks ? <SayBubble who={partner!} text={instruction} /> : <SituationCard lines={task.type === 'match'
         ? [task.mode === 'order' ? (task.gaps ? 'Boşluğa toxun, sonra sözü seç.' : 'Balonlara toxun, söhbəti sıraya düz.')
-          : task.mode === 'reply' ? 'Cümləyə toxun, sonra cavabını seç.' : 'İfadəyə toxun, sonra mənasını seç.'] : clean} dense={dense}
+          : task.mode === 'reply' ? (context && !dense ? context : 'Hər suala uyğun cavabı seç.') : 'İfadəyə toxun, sonra mənasını seç.']
+          .concat(task.type === 'match' && task.mode === 'reply' && context && !dense ? ['Hər suala uyğun cavabı seç.'] : []) : clean} dense={dense}
         who={noteWriter ? <Avatar who={noteWriter} size={34} /> : undefined} />}
       {mascotTalks && context ? <SituationCard lines={[context]} /> : null}
       {/* Work area at its natural height; the free space (pad) goes above it, so it sits in the middle (29 Nov 2026). */}
@@ -952,10 +1010,29 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         sub={bubbleWho === 'other' ? 'Danışan' : `{${bubbleWho}}`} seconds={Math.round(audio!.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.6)} />
         : quoteChat && task.type !== 'write' ? <ChatThread partner={quoteChat.partner} from={quoteChat.from} lines={quoteChat.lines} mine="" placeholder="" onWord={lookUp} />
         : bubbleText && !quoteChat ? <SayBubble who={bubbleWho} text={bubbleText} onWord={listeningTask ? undefined : lookUp} playing={playing} onPlay={() => speak(bubbleText, 0.85)} /> : null}
-      {audio && !voiceBubble && !repeat ? <AudioPanel playing={playing} onPlay={() => speak(audio, 0.85, listeningTask)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, listeningTask); }}
+      {audio && !voiceBubble && !repeat && callTask && task.type === 'choice' && task.callKind ? (() => {
+        const caller = callSpeaker(task);
+        const callChecked = Boolean(result && result.kind !== 'unverified');
+        return <CallPanel playing={playing} heard={heard} onPlay={() => speak(audio, 0.85, listeningTask)} rate={rate}
+          onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, listeningTask); }}
+          avatar={<Avatar who={caller.who} size={dense ? 58 : 76} />} name={caller.name} kindLabel={CALL_KIND_LABEL[task.callKind]}
+          seconds={Math.round(audio.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.8)}
+          transcript={callChecked ? <TapText text={audio} style={s.callTranscriptText} onWord={lookUp} /> : undefined} />;
+      })() : null}
+      {audio && !voiceBubble && !repeat && !callTask ? <AudioPanel playing={playing} onPlay={() => speak(audio, 0.85, listeningTask)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, listeningTask); }}
         avatar={<Avatar who={task.heard?.who ?? quoteWho} size={48} />} sub={task.heard?.sub}
         name={task.heard ? task.heard.name ?? (task.heard.who === 'other' ? 'Dostun' : `{${task.heard.who}}`) : quoteWho === 'other' ? 'Dostun' : `{${quoteWho}}`}
         seconds={Math.round(audio.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.8)} /> : null}
+      {callTask && task.type === 'choice' && task.callReact && single?.status === 'correct' ? (
+        <View style={[s.callReact, shadow]}>
+          <Avatar who={task.callReact.who} size={dense ? 30 : 34} />
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <Text style={s.callReactWho}>{speakerLabel(task.callReact.who)}</Text>
+            <Text style={s.callReactText}>{task.callReact.text}</Text>
+          </View>
+          <SoundButton soft size={28} label={`Dinlə: ${task.callReact.text}`} onPress={() => say(task.callReact!.text)} />
+        </View>
+      ) : null}
       {soundError && !textShown ? <Card style={{ gap: 10 }}><Text style={ds.body}>{lesson.notices.soundFailed}</Text>
         <View style={s.row}><Capsule small icon="retry" label="Yenidən dinlə" onPress={() => speak(audio!, 0.85, true)} /><Capsule small icon="doc" label="Mətnlə davam et" onPress={() => { setTechnical(true); setTextShown(true); setTextVisible(true); }} /></View></Card> : null}
       {textVisible && audio && listeningTask ? <Pressable accessibilityRole="button" accessibilityHint="Mətni gizlətmək üçün toxun" onPress={() => setTextVisible(false)} style={s.transcript}>
@@ -982,7 +1059,11 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         mark={single ? markOf(single.status) : undefined} onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'choice' && spotsShown && !task.map && !task.drawn ? <SceneSpots scenes={task.scenes} spots={task.spots!} value={choice} disabled={Boolean(result && result.kind !== 'unverified')}
         mark={single ? markOf(single.status) : undefined} onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
-      {task.type === 'match' ? <MatchBoard task={task} pairs={pairs} active={activeRow} disabled={Boolean(result)} marks={single?.rows} onSay={say} dense={dense}
+      {task.type === 'match' && task.mode === 'reply' ? (
+        <LiveChat task={task} turn={liveTurn} done={liveDone} pick={livePick} wrong={liveWrong} wrongReact={liveWrongReact}
+          finished={Boolean(result && result.kind !== 'unverified')} onPick={o => { setLivePick(o); setNotice(''); }} onSay={say} onWord={lookUp} />
+      ) : null}
+      {task.type === 'match' && task.mode !== 'reply' ? <MatchBoard task={task} pairs={pairs} active={activeRow} disabled={Boolean(result)} marks={single?.rows} onSay={say} dense={dense}
         onActive={en => { setActiveRow(en); if (pairs[en]) setPairs(p => { const { [en]: _gone, ...rest } = p; return rest; }); setNotice(''); }}
         onPlace={az => { const target = activeRow && !pairs[activeRow] ? activeRow : task.rows.find(r => !pairs[r.en])?.en; if (!target) return;
           setPairs(p => ({ ...p, [target]: az })); setNotice(''); setActiveRow(task.rows.find(r => r.en !== target && !pairs[r.en])?.en ?? ''); }} /> : null}
@@ -1003,7 +1084,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         onSay={o => { if (sayOption(o)) say(o); }} onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'profile' ? <ProfileCard task={task} values={pairs} marks={single?.rows} notes={single?.notes} disabled={Boolean(result && result.kind !== 'unverified')}
         onSay={o => { if (sayOption(o)) say(o); }} onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
-      {(task.type === 'choice' && !task.gap && !spotsShown) ? <View style={[s.gap, dense && s.gapDense]}>{task.options.map(o => <ChoiceOption key={o} label={o} selected={choice === o} disabled={Boolean(result && result.kind !== 'unverified')}
+      {(task.type === 'choice' && !task.gap && !spotsShown) ? <View style={[s.gap, dense && s.gapDense]}>{(callTask && single ? task.options.filter(o => o === choice) : task.options).map(o => <ChoiceOption key={o} label={o} selected={choice === o} disabled={Boolean(result && result.kind !== 'unverified')}
         renderLabel={freshHere.size && o.split(/\s+/).some(w => freshHere.has(freshKey(freshBare(w)))) ? st => <TapText text={o} style={st} onWord={lookUp} freshOnly /> : undefined}
         state={single && choice === o ? (single.status === 'correct' ? 'correct' : single.status === 'wrong' ? 'wrong' : undefined) : undefined}
         onPress={() => { if (sayOption(o)) say(o); setChoice(o); if (result?.kind === 'unverified') setResult(null); }} />)}</View> : null}
@@ -1046,7 +1127,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   }
 
   // The post-check sheet replaces the padded footer (edge to edge, own safe-area padding).
-  const sheetUp = Boolean(!showResult && task && result);
+  const sheetUp = Boolean(!showResult && task && (result || liveWrong));
   // ---------- Footer ----------
   const footer = (() => {
     if (showResult) return finish ? <MainButton label={onExit ? 'Plana qayıt' : lesson.result.button} onPress={exit} arrow /> : null;
@@ -1057,6 +1138,11 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     if (current.type === 'teach') return <MainButton label="Davam et" onPress={next} arrow />;
     if (current.type === 'word') return <MainButton label="Davam et" onPress={next} arrow />;
     if (!task) return null;
+    if (liveWrong) return <ResultPanel tone="wrong" title="Bir daha baxaq" short={liveWrong.graded.short}
+      onRule={ruleOfTask(task.id) ? () => setRuleOpen(ruleOfTask(task.id)!.id) : undefined}
+      onExplain={liveWrong.graded.explain ? () => setExplainOpen(true) : undefined}
+      onReport={() => setReportOpen(true)} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)}
+      onContinue={() => { setLiveWrong(null); setLivePick(''); setCollapsed(false); }} continueLabel="Yenidən seç" />;
     if (result?.kind === 'unverified') return <ResultPanel tone="neutral" title="Yoxlanmadı" short={result.message} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)}
       actions={<>{task.type === 'voice' && !result.recording ? <Capsule small label="Keç" onPress={skipVoice} /> : null}<Capsule small icon="retry" label="Yenidən cəhd et" onPress={() => { setResult(null); setCollapsed(false); }} /></>}
       onContinue={task.type === 'voice' && !result.recording ? undefined : continueUnverified} continueLabel="Yoxlanmadı ilə davam et" />;
@@ -1078,6 +1164,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         ? task.people.filter(p => sceneRows?.[p.id] === 'wrong').map(p => `${p.label ?? p.id} ${ROOM_PLACES[task.answers[p.id]]?.az ?? ''}: ${task.answers[p.id]}.`).join(' ') : undefined;
       const mineText = task.type === 'write' ? text.trim() : task.type === 'choice' ? choice : undefined;
       const listen = task.type === 'drag' && task.scene && task.say ? task.people.map(p => task.say?.[p.id] ?? '').filter(english)
+        : liveChatTask && task.type === 'match' ? task.rows.map(r => r.az).filter(english)
         : parts ? parts.map(p => p.mine ?? '').filter(english)
         : task.type === 'voice' ? [task.rule.answers[0]].filter(english)
         // Listening: hear the recording again (not the Azerbaijani option you picked).
@@ -1089,11 +1176,12 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         onRule={ruleOfTask(task.id) ? () => setRuleOpen(ruleOfTask(task.id)!.id) : undefined}
         meaning={meaningOf(graded.explain?.answers)} repeatFrom={taughtIn(graded.explain?.answers, lesson)} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)}
         onExplain={graded.explain ? () => setExplainOpen(true) : undefined} onReport={() => setReportOpen(true)} onContinue={next}
-        actions={task.type === 'voice' && !reviewing && !voiceRetried ? <Capsule small icon="retry" label="Yenidən cəhd et" onPress={() => { locked.current = false; setVoiceRetry(true); setVoiceRetried(true); setCollapsed(true); }} /> : undefined} />;
+        actions={callTask && audio ? <Capsule small tone="soft" icon="retry" label="Yenidən dinlə" onPress={() => speak(audio, 0.85, false)} />
+          : task.type === 'voice' && !reviewing && !voiceRetried ? <Capsule small icon="retry" label="Yenidən cəhd et" onPress={() => { locked.current = false; setVoiceRetry(true); setVoiceRetried(true); setCollapsed(true); }} /> : undefined} />;
     }
     const empty = task.type === 'choice' ? !choice : task.type === 'drag' ? task.people.some(p => !pairs[p.id])
       : task.type === 'profile' ? task.rows.some(r => !(pairs[r.id] ?? '').trim()) : task.type === 'write' ? !text.trim() : task.type === 'two' ? (task.thread ? task.fields.some(f => !twoSent[f.id]) : !Object.values(two).some(v => v.trim()))
-      : task.type === 'match' ? task.rows.some(r => !pairs[r.en]) : true;
+      : liveChatTask ? !livePick : task.type === 'match' ? task.rows.some(r => !pairs[r.en]) : true;
     const needsAudio = listeningTask && !heard && !textShown && !technical;
     return <View style={{ gap: 12 }}>
       {listeningTask ? <Capsule tone="ghost" icon="muted" label="İndi dinləyə bilmirəm" onPress={cannotListen} /> : null}
@@ -1144,8 +1232,9 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       </Animated.View>
       </TalkFit.Provider></DenseFit.Provider></LessonCaption.Provider></ArtReport.Provider></ArtFit.Provider>
     </ScrollView>
-    {/* The result sheet dims the lesson behind it (taps still reach the ▶ beside sent bubbles). */}
-    {sheetUp && !collapsed ? <Animated.View pointerEvents="none" entering={DimIn} style={s.dim} /> : null}
+    {/* The result sheet dims the lesson behind it (taps still reach the ▶ beside sent bubbles).
+        Canlı söhbət and Zəng keep their conversation / call card bright and uncovered above the sheet. */}
+    {sheetUp && !collapsed && !liveChatTask && !callTask ? <Animated.View pointerEvents="none" entering={DimIn} style={s.dim} /> : null}
     <View style={sheetUp ? null : [s.footer, { paddingBottom: Math.max(14, insets.bottom + 6) }]}>{footer}</View>
 
     {help}
@@ -1154,7 +1243,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     <Sheet visible={Boolean(ruleOpen)} onClose={() => setRuleOpen(null)} tall title={ruleOpen ? ruleOfTaskTitle(ruleOpen) : ''} icon="layers">
       {ruleOpen ? <ScrollView style={{ maxHeight: 560 }}>{(() => { const c = ruleCard(ruleOpen); return c ? <TeacherView card={c} onPlay={t => speak(t, 0.85)} /> : null; })()}</ScrollView> : null}
     </Sheet>
-    <ExplainSheet onSay={t => speak(t)} visible={explainOpen} parts={!result || result.kind === 'unverified' ? []
+    <ExplainSheet onSay={t => speak(t)} visible={explainOpen} parts={liveWrong?.graded.explain ? [{ label: '', explain: liveWrong.graded.explain }] : !result || result.kind === 'unverified' ? []
       // Two messages (30 Nov 2026, user): every wrong message gets its own explanation, not only the first one.
       : result.kind === 'two' && current?.type === 'two' ? current.fields.flatMap(f => { const g = result.graded.fields[f.id]; return g?.status === 'wrong' && g.explain ? [{ label: f.label, explain: g.explain }] : []; })
       : result.graded.explain ? [{ label: '', explain: result.graded.explain }] : []} onClose={() => setExplainOpen(false)} onReport={() => { setExplainOpen(false); setTimeout(() => setReportOpen(true), SHEET_GAP); }} />
@@ -1258,12 +1347,13 @@ export function gapPieces(before: string, answer: string, after: string) {
 
 /** Header line: “Dərs 3” (Bölmə 1), “Dərs 1 · 2-ci hissə” (map lesson with parts), “Bölmə imtahanı”. */
 /** What the learner does on a task, for the shared “DƏRS 1 · NÖV” chip (rule G7, 24 Nov 2026). */
-function kindOf(task: { type: string; chat?: unknown; scene?: unknown }, listening: boolean): { kind: string; icon: IconName } {
+function kindOf(task: { type: string; chat?: unknown; scene?: unknown; mode?: string; callKind?: unknown }, listening: boolean): { kind: string; icon: IconName } {
+  if (listening && task.callKind) return { kind: 'Zəng', icon: 'phone' };
   if (listening) return { kind: 'Dinləmə', icon: 'play' };
   switch (task.type) {
     case 'write': case 'two': return { kind: 'Yazı', icon: task.chat ? 'chat' : 'doc' };
     case 'voice': return { kind: 'Danışıq', icon: 'mic' };
-    case 'match': return { kind: 'Uyğunlaşdır', icon: 'layers' };
+    case 'match': return task.mode === 'reply' ? { kind: 'Canlı söhbət', icon: 'chat' } : { kind: 'Uyğunlaşdır', icon: 'layers' };
     case 'drag': return { kind: task.scene ? 'Səhnəyə qoy' : 'Yerləşdir', icon: 'layers' };
     case 'profile': return { kind: 'Anket', icon: 'doc' };
     default: return { kind: 'Seçim', icon: 'check' };
@@ -1452,6 +1542,10 @@ const s = StyleSheet.create({
   chipRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   taskSub: { color: '#334155', fontSize: 20, lineHeight: 27, ...font.semibold, marginTop: -2 }, // larger, darker (user, 25 Nov 2026)
   audioLine: { color: d.title, fontSize: 22, lineHeight: 28, ...font.extrabold },
+  callTranscriptText: { color: d.ink, fontSize: 15, lineHeight: 20, ...font.extrabold },
+  callReact: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#A7F3D0', borderRadius: 16, paddingHorizontal: 12, paddingVertical: 8 },
+  callReactWho: { color: d.inkSoft, fontSize: 12, lineHeight: 15, ...font.bold },
+  callReactText: { color: d.ink, fontSize: 15.5, lineHeight: 20, ...font.extrabold },
   utilRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
   samplePill: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, paddingHorizontal: 16, borderRadius: 999, backgroundColor: '#fff', borderWidth: 1, borderColor: '#DDD6FE', flexShrink: 1 },
   micArea: { alignItems: 'center', justifyContent: 'center', paddingTop: 4 },

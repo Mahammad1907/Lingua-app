@@ -209,6 +209,42 @@ export function AudioPanel({ playing, onPlay, avatar, name, title, sub, seconds,
   </View>;
 }
 
+/** “Zəng” card (9 Dec 2026 approved mockup): large caller avatar, name, call-kind badge + duration, revealed sentence
+ *  only after checking (`transcript`), and the shared BilTalk audio bar (GlowLine, 1x speed pill, purple ▶/⏸). */
+export function CallPanel({ playing, heard, onPlay, avatar, name, kindLabel, seconds, rate = 1, onRate, transcript }: {
+  playing: boolean; heard?: boolean; onPlay: () => void; avatar: ReactNode; name: string; kindLabel: string;
+  seconds?: number; rate?: number; onRate: () => void; transcript?: ReactNode;
+}) {
+  const total = Math.max(1, Math.round((seconds ?? 2) / rate));
+  const mm = `0:${String(total).padStart(2, '0')}`;
+  const dense = useContext(DenseFit);
+  return <View style={[s.audio, dense && { paddingTop: 10, paddingBottom: 6, gap: 6 }, shadow]}>
+    <View style={[s.callHero, dense && { gap: 10 }]}>
+      <View style={[s.callAvatarWrap, !heard && s.callHalo]}>{avatar}</View>
+      <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
+        <Text style={[s.callName, dense && { fontSize: 17, lineHeight: 21 }]} numberOfLines={1}>{resolveNames(name)}</Text>
+        <View style={s.callMetaRow}>
+          <View style={s.callBadge}>
+            <Icon name="phone" size={11} color={d.purple} />
+            <Text style={s.callBadgeText}>{kindLabel}</Text>
+          </View>
+          <Text style={s.callTime} accessibilityLabel={`Uzunluq ${total} saniyə`}>{mm}</Text>
+        </View>
+        {transcript ? <View style={s.callTranscript}>{transcript}</View> : null}
+      </View>
+    </View>
+    <View style={s.callAudioBar}>
+      <View style={{ flex: 1, minWidth: 0 }}><GlowLine active={playing} rate={rate} height={dense ? 16 : 20} /></View>
+      <Pressable accessibilityRole="button" accessibilityLabel={`Sürət ${rate}x. Dəyişmək üçün toxun`} onPress={() => { tapHaptic(); onRate(); }} hitSlop={6} style={({ pressed }) => [s.slowPill, s.slowPillSmall, pressed && { opacity: .8 }]}>
+        <Text style={s.slowPillText}>{rate}x</Text>
+      </Pressable>
+      <Pop accessibilityRole="button" accessibilityLabel={playing ? 'Dinləmə gedir' : 'Səsi dinlə'} onPress={() => { tapHaptic(); onPlay(); }} style={[s.play, s.playSmall, !playing && { paddingLeft: 3 }]}>
+        <Icon name={playing ? 'pause' : 'play'} size={22} color="#fff" />
+      </Pop>
+    </View>
+  </View>;
+}
+
 /** The task's situation (28 Nov 2026, user: the plain grey line did not draw the eye): a white card with a purple frame
  *  and icon on every task screen; the last line — what to do — is bold. */
 export function SituationCard({ lines, dense: denseProp, who }: { lines: string[]; dense?: boolean;
@@ -357,4 +393,14 @@ const s = StyleSheet.create({
   fieldFocus: { borderWidth: 2, borderColor: d.purple, shadowColor: d.violetLight, shadowOpacity: 0.22, shadowRadius: 10, shadowOffset: { width: 0, height: 0 }, elevation: 2 },
   field: { minHeight: 60, borderRadius: 18, borderWidth: 1, borderColor: d.border, backgroundColor: '#FFFFFF', paddingHorizontal: 20, fontSize: 20, color: d.ink, ...font.semibold },
   card: { borderRadius: radius.card, borderWidth: 1, borderColor: d.border, backgroundColor: d.surface, padding: 16 },
+  callHero: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  callAvatarWrap: { borderRadius: 999, padding: 3 },
+  callHalo: { borderWidth: 2, borderColor: 'rgba(142,99,232,0.45)' },
+  callName: { color: d.title, fontSize: 19, lineHeight: 23, ...font.extrabold },
+  callMetaRow: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' },
+  callBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: d.purpleSoft, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
+  callBadgeText: { color: d.purple, fontSize: 11.5, ...font.extrabold },
+  callTime: { color: d.inkSoft, fontSize: 13, ...font.bold },
+  callTranscript: { alignSelf: 'flex-start', marginTop: 2, backgroundColor: d.purpleTint, borderWidth: 1, borderColor: '#DDD6FE', borderRadius: 10, paddingHorizontal: 9, paddingVertical: 3 },
+  callAudioBar: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingTop: 6, borderTopWidth: 1, borderTopColor: '#EEF0F5' },
 });
