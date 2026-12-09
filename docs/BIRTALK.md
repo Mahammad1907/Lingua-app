@@ -334,6 +334,8 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 
 ## 9. Gözləyən işlər
 
+> **▶ NÖVBƏTİ SÖHBƏTİN İŞİ (9 Dek 2026, istifadəçi):** ağıllı öyrənimi bitirmək — `docs/AGILLI_OYRENIM.md` §6 addım 3 (söz yaddaşı; əvvəl `check-taught`-un söz tanıma kodunu oxu), sonra 4 (ağıllı təkrar), 5 (fərdi plan), 6 (ekran — maket əvvəl). 1-ci hissə (səhv növləri) bitib: `src/utils/errorKinds.ts`, `src/store/mistakeStore.ts`, `scripts/check-error-kinds.cjs`. Sonra: Bölmə 5 Dərs 7 (`docs/BOLME_5_XERITESI.md`). Gözləyən: `docs/EKRAN_STRATEGIYASI.md` təsdiqi. Ən sonda: bulud yaddaşı (`docs/YOXLAMA_VE_ISLER.md` §2).
+>
 > **Yeni böyük işlər (9 Dek 2026):** `docs/EKRAN_STRATEGIYASI.md` (17 ekran, təsdiq gözləyir) və `docs/AGILLI_OYRENIM.md` (səhv növləri, söz yaddaşı, ağıllı təkrar, fərdi plan; sıra §6, suallar §7).
 
 > **⚠ NÖVBƏTİ SÖHBƏTİN İŞİ — ekranın sığması (29 Nov 2026, istifadəçi: “dünəndən bəri bu xətanın qabağını ala bilmirik”).**
