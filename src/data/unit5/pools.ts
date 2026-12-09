@@ -2,7 +2,7 @@
 // last part: the same skill in another situation. They come in the daily review and the skill check, never inside the
 // lesson, and never teach a new word (check-taught). Checked by check-pools.
 import type { TaskWithReview } from '../designLessonTypes';
-import { choiceTask, matchTask, task } from '../poolBuild';
+import { choiceTask, matchTask, sceneTask, task } from '../poolBuild';
 import { ex, other } from '../unit1/build';
 
 /** A matchTask as “Cavab cütü” (question → answer) instead of meaning pairs. */
@@ -65,6 +65,16 @@ export const unit5Pools: Record<string, TaskWithReview[]> = {
         'on — üstündə, in — içində, under — altında; sonra əşya gəlir.', "on the bed — çarpayının üstündə; in the box — qutunun içində.", "Where's my phone? — It's on the bed.", 'Otel otağında hər kəs bir əşyasını axtarır. {G}, {F} və {B} yerini deyir.\nHər cümləyə mənasını qoş.'),
       matchTask('Harada?', 'Hər cümlədə başqa yer var.', [{ en: "It's under the bed.", az: 'Çarpayının altındadır.', from: 'F' }, { en: "It's on the chair.", az: 'Stulun üstündədir.', from: 'B' }, { en: "It's in the bag.", az: 'Çantanın içindədir.', from: 'G' }], ['Qutunun içindədir.'],
         'on — üstündə, in — içində, under — altında; sonra əşya gəlir.', "under the bed — çarpayının altında; on the chair — stulun üstündə.", "Where's my key? — It's in the bag.", 'Otel otağında çıxmazdan əvvəl hər kəs əşyasını axtarır. {G}, {F} və {B} yerini deyir.\nHər cümləyə mənasını qoş.')),
+    // “Səhnəyə qoy” (9 Dec 2026): you cannot find your things; read the note and put them on their places in the drawn room.
+    task('b5_d3_p4',
+      sceneTask('Əşyalar haradadır?', 'Telefon stulun altındadır, açar masanın üstündədir.', '{F} kağıza yazıb: “Your phone is under the chair. Your key is on the table.”\nƏşyaları qeyddəki yerə qoy.',
+        'under — altında, on — üstündə; sonra yer gəlir: the table, the chair.',
+        { phone: ['phone', 'under the chair', 'Your phone is under the chair.'], key: ['key', 'on the table', 'Your key is on the table.'] },
+        ex('Your phone is under the chair. Your key is on the table.', 'under — altında, on — üstündə; sonra yer: the table, the chair.', 'under the chair — stulun altında; on the table — masanın üstündə.', "Where's my phone? — It's under the chair.")),
+      sceneTask('Əşyalar haradadır?', 'Açar masanın altındadır, telefon stulun üstündədir.', '{G} kağıza yazıb: “Your key is under the table. Your phone is on the chair.”\nƏşyaları qeyddəki yerə qoy.',
+        'under — altında, on — üstündə; sonra yer gəlir: the table, the chair.',
+        { key: ['key', 'under the table', 'Your key is under the table.'], phone: ['phone', 'on the chair', 'Your phone is on the chair.'] },
+        ex('Your key is under the table. Your phone is on the chair.', 'under — altında, on — üstündə; sonra yer: the table, the chair.', 'under the table — masanın altında; on the chair — stulun üstündə.', "Where's my key? — It's under the table."))),
   ],
 
   // Dərs 4 — Where are my keys? · They're in your bag. · Here they are! · shoes · glasses · jacket; -s, It's ↔ They're.
@@ -85,6 +95,16 @@ export const unit5Pools: Record<string, TaskWithReview[]> = {
         'Where’s sualına It’s, Where are sualına They’re, Is this…? sualına Yes/No ilə cavab verilir.', "Where's my jacket? — It's on the chair.; Where are my glasses? — They're in your bag.", "Where are my glasses? — They're in your bag.", 'Hava limanında hər kəs bir şey soruşur: {G}, {F} və {B}.\nHər suala cavabını qoş.')),
       reply(matchTask('Harada?', 'Bir əşyaya It’s, çox əşyaya They’re ilə cavab verildi.', [{ en: 'Where are my keys?', az: "They're on the table.", from: 'B' }, { en: "Where's my phone?", az: "It's in your bag.", from: 'G' }, { en: 'Is this your bag?', az: 'Yes, it is.', from: 'F' }], ["I'm fine, thanks."],
         'Where’s sualına It’s, Where are sualına They’re, Is this…? sualına Yes/No ilə cavab verilir.', "Where's my phone? — It's in your bag.; Where are my keys? — They're on the table.", "Where are my keys? — They're on the table.", 'Hava limanında uçuşdan əvvəl hər kəs bir şey soruşur: {G}, {F} və {B}.\nHər suala cavabını qoş.'))),
+    // “Səhnəyə qoy” (9 Dec 2026): many things — are; read the note and put them on their places in the drawn room.
+    task('b5_d4_p4',
+      sceneTask('Əşyalar haradadır?', 'Açarlar stulun altındadır, eynək masanın üstündədir.', '{B} kağıza yazıb: “Your keys are under the chair. Your glasses are on the table.”\nƏşyaları qeyddəki yerə qoy.',
+        'under — altında, on — üstündə; sonra yer gəlir: the table, the chair.',
+        { keys: ['keys', 'under the chair', 'Your keys are under the chair.'], glasses: ['glasses', 'on the table', 'Your glasses are on the table.'] },
+        ex('Your keys are under the chair. Your glasses are on the table.', 'Çox əşya — are; under — altında, on — üstündə.', 'Your keys are under the chair. — açarların stulun altındadır.', "Where are my keys? — They're under the chair.")),
+      sceneTask('Əşyalar haradadır?', 'Eynək masanın altındadır, açarlar stulun üstündədir.', '{F} kağıza yazıb: “Your glasses are under the table. Your keys are on the chair.”\nƏşyaları qeyddəki yerə qoy.',
+        'under — altında, on — üstündə; sonra yer gəlir: the table, the chair.',
+        { glasses: ['glasses', 'under the table', 'Your glasses are under the table.'], keys: ['keys', 'on the chair', 'Your keys are on the chair.'] },
+        ex('Your glasses are under the table. Your keys are on the chair.', 'Çox əşya — are; under — altında, on — üstündə.', 'Your glasses are under the table. — eynəyin masanın altındadır.', "Where are my glasses? — They're under the table."))),
   ],
 
   // Dərs 5 — It's black. · What color is it? · white · red · blue · green · brown; rəng tək işlənir.

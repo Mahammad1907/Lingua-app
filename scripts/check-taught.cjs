@@ -112,7 +112,7 @@ for (const raw of designLessons) {
 
 // Variety (user, 13 Nov 2026): no template. The same screen type never comes twice in a row
 // (except the turns of one conversation, e.g. c11a + c11b), and no two lessons share the same last three screens.
-const kind = c => !L.isTask(c) ? c.type : c.type === 'two' && c.form ? 'form' : c.type === 'write' ? (c.keypad ? 'keypad' : c.letters ? 'letters' : c.tiles ? 'tiles' : c.chat ? 'chat' : 'write') : c.type === 'choice' ? (c.gap ? 'gap' : c.map ? 'map' : c.spots || c.drawn ? 'scene' : 'choice') : c.type === 'voice' ? (c.repeat ? 'repeat' : 'voice') : c.type === 'match' ? (c.mode === 'order' ? 'order' : c.mode === 'reply' ? 'pairs' : 'match') : c.type;
+const kind = c => !L.isTask(c) ? c.type : c.type === 'two' && c.form ? 'form' : c.type === 'write' ? (c.keypad ? 'keypad' : c.letters ? 'letters' : c.tiles ? 'tiles' : c.chat ? 'chat' : 'write') : c.type === 'choice' ? (c.gap ? 'gap' : c.map ? 'map' : c.spots || c.drawn ? 'scene' : 'choice') : c.type === 'voice' ? (c.repeat ? 'repeat' : 'voice') : c.type === 'match' ? (c.mode === 'order' ? 'order' : c.mode === 'reply' ? 'pairs' : 'match') : c.type === 'drag' && c.scene ? 'place' : c.type;
 const endings = new Map();
 for (const raw of designLessons) {
   const cards = raw.cards;

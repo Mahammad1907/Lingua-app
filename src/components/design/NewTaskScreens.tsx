@@ -1,14 +1,16 @@
 // Task screens approved as mockups (21 Nov 2026): “Söz sürüklə” (drag), “Profil kartı” (profile). “Ailə ağacı” removed 25 Nov 2026 (user).
 // Code-drawn only (react-native-svg + Views); colours from theme `d`; Animated/PanResponder only; reduced motion = no movement.
-import { useContext, useEffect, useRef, useState } from 'react';
-import { Animated, PanResponder, Pressable, StyleSheet, View } from 'react-native';
+import { useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { Animated, PanResponder, Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { Text } from '../AppText';
-import Svg, { Circle, Path } from 'react-native-svg';
+import Svg, { Circle, Ellipse, Path, Rect as SvgRect } from 'react-native-svg';
 import type { DragTask, ProfileTask } from '../../data/designLessonTypes';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import Icon from './Icons';
 import { DenseFit, ds, nameSlot } from './parts';
-import { PhoneKeypad } from './TaskScreens';
+import { PhoneKeypad, RoomArt } from './TaskScreens';
+import { ROOM_PLACES } from '../../data/scenePlaces';
+import { ArtReport, useArtFit } from './fit';
 import { d, font, shadow } from './theme';
 
 type Mark = 'correct' | 'wrong' | undefined;
@@ -40,16 +42,18 @@ function useShake(on: boolean) {
 
 type Rect = { x: number; y: number; w: number; h: number };
 
-function DragChip({ word, selected, wrong, disabled, onTap, onDrop, onGrab }: {
+function DragChip({ word, selected, wrong, disabled, onTap, onDrop, onGrab, onMove, icon, hint = 'Seç, sonra adamın altındakı boş yerə toxun. Və ya sürüklə.' }: {
   word: string; selected: boolean; wrong: boolean; disabled?: boolean; onTap: () => void; onDrop: (x: number, y: number) => boolean; onGrab: () => void;
+  /** While dragging: the finger's window position (“Səhnəyə qoy” lights the nearest place). */
+  onMove?: (x: number, y: number) => void; icon?: ReactNode; hint?: string;
 }) {
   const reduced = useReducedMotion();
   const pos = useRef(new Animated.ValueXY()).current;
-  const cb = useRef({ onTap, onDrop, onGrab, disabled, reduced }); cb.current = { onTap, onDrop, onGrab, disabled, reduced };
+  const cb = useRef({ onTap, onDrop, onGrab, onMove, disabled, reduced }); cb.current = { onTap, onDrop, onGrab, onMove, disabled, reduced };
   const pan = useRef(PanResponder.create({
     onStartShouldSetPanResponder: () => !cb.current.disabled,
     onPanResponderGrant: () => cb.current.onGrab(),
-    onPanResponderMove: Animated.event([null, { dx: pos.x, dy: pos.y }], { useNativeDriver: false }),
+    onPanResponderMove: Animated.event([null, { dx: pos.x, dy: pos.y }], { useNativeDriver: false, listener: (...args: unknown[]) => { const g = args[1] as { moveX: number; moveY: number; dx: number; dy: number }; if (Math.abs(g.dx) + Math.abs(g.dy) > 8) cb.current.onMove?.(g.moveX, g.moveY); } }),
     onPanResponderTerminationRequest: () => false,
     onPanResponderRelease: (_e, g) => {
       const moved = Math.abs(g.dx) + Math.abs(g.dy) > 8;
@@ -61,10 +65,10 @@ function DragChip({ word, selected, wrong, disabled, onTap, onDrop, onGrab }: {
     onPanResponderTerminate: () => pos.setValue({ x: 0, y: 0 }),
   })).current;
   return <Animated.View {...pan.panHandlers} accessible accessibilityRole="button" accessibilityState={{ selected, disabled }}
-    accessibilityLabel={`${word}${selected ? ', seçilib' : ''}`} accessibilityHint="Seç, sonra adamın altındakı boş yerə toxun. Və ya sürüklə."
+    accessibilityLabel={`${word}${selected ? ', seçilib' : ''}`} accessibilityHint={hint}
     onAccessibilityTap={onTap} accessibilityActions={[{ name: 'activate' }]} onAccessibilityAction={e => { if (e.nativeEvent.actionName === 'activate') onTap(); }}
-    style={[t.chip, selected && t.chipOn, wrong && { borderColor: d.red, borderWidth: 2 }, { transform: pos.getTranslateTransform(), zIndex: 9 }]}>
-    <Text style={[t.chipText, wrong && { color: d.redText }]}>{nameSlot(word)}</Text>
+    style={[t.chip, icon ? t.chipIcon : null, selected && t.chipOn, wrong && { borderColor: d.red, borderWidth: 2 }, { transform: pos.getTranslateTransform(), zIndex: 9 }]}>
+    {icon}<Text style={[t.chipText, wrong && { color: d.redText }]}>{nameSlot(word)}</Text>
   </Animated.View>;
 }
 
@@ -122,6 +126,115 @@ export function DragBoard({ task, placed, onChange, marks, disabled, onSay }: {
   </View>;
 }
 
+// ---------- “Səhnəyə qoy” (9 Dec 2026, approved mockup) ----------
+/** A small code-drawn item, its bottom centre at (0, 0) of a 32×28 box (x −16…16, y −27…1). */
+function ItemArt({ item }: { item: string }) {
+  if (item === 'phone') return <><SvgRect x={-8} y={-27} width={16} height={26} rx={3.5} fill="#1F2937" stroke="#3A2E55" strokeWidth={1} /><SvgRect x={-5.6} y={-23.6} width={11.2} height={18} rx={1.6} fill="#93C5FD" /><Circle cx={0} cy={-3.6} r={1} fill="#6B7280" /></>;
+  if (item === 'key') return <><Circle cx={-8} cy={-6} r={5.4} fill="none" stroke="#A16207" strokeWidth={2.6} /><Path d="M-2.6 -6h15M8 -6v4.4M11.6 -6v3.4" stroke="#CA8A04" strokeWidth={2.6} strokeLinecap="round" fill="none" /></>;
+  if (item === 'keys') return <><Circle cx={-10} cy={-9} r={3.2} fill="none" stroke="#6B7280" strokeWidth={1.6} /><Path d="M-8 -7l12 -6M1 -11.5l1.6 3M4 -13l1.6 3" stroke="#CA8A04" strokeWidth={2.4} strokeLinecap="round" fill="none" /><Path d="M-8 -7l14 3M3 -4.6l-.8 3.2M6 -4l-.8 3.2" stroke="#A16207" strokeWidth={2.4} strokeLinecap="round" fill="none" /></>;
+  if (item === 'glasses') return <><Circle cx={-7.5} cy={-6} r={5.6} fill="rgba(191,219,254,.55)" stroke="#1F2937" strokeWidth={2} /><Circle cx={7.5} cy={-6} r={5.6} fill="rgba(191,219,254,.55)" stroke="#1F2937" strokeWidth={2} /><Path d="M-2 -7q2-2 4 0M-13 -7l-3-2M13 -7l3-2" stroke="#1F2937" strokeWidth={1.8} fill="none" strokeLinecap="round" /></>;
+  return null;
+}
+const ITEM_DRAWN = new Set(['phone', 'key', 'keys', 'glasses']);
+function ItemIcon({ item, size = 26 }: { item: string; size?: number }) {
+  return ITEM_DRAWN.has(item) ? <Svg width={size} height={size} viewBox="-16 -27 32 30"><ItemArt item={item} /></Svg> : null;
+}
+
+/** An item standing on the scene: drops in softly when it is put down (no movement with reduced motion). */
+function PutItem({ item, x, y, k }: { item: string; x: number; y: number; k: number }) {
+  const reduced = useReducedMotion();
+  const [drop] = useState(() => new Animated.Value(reduced ? 1 : 0));
+  useEffect(() => { if (!reduced) Animated.spring(drop, { toValue: 1, friction: 5, tension: 120, useNativeDriver: true }).start(); }, [drop, reduced]);
+  const w = 32 * k, h = 30 * k;
+  return <Animated.View pointerEvents="none" style={{ position: 'absolute', left: x * k - w / 2, top: (y - 27) * k, width: w, height: h,
+    opacity: drop, transform: [{ translateY: drop.interpolate({ inputRange: [0, 1], outputRange: [-9 * k, 0] }) }] }}>
+    <Svg width={w} height={h} viewBox="-16 -27 32 30">
+      <Ellipse cx={0} cy={0} rx={item === 'phone' ? 9 : 12} ry={2.6} fill="rgba(58,46,85,.2)" />
+      <ItemArt item={item} />
+    </Svg>
+  </Animated.View>;
+}
+
+/** “Səhnəyə qoy”: placed = item id → place (ROOM_PLACES key). Tap an item then a place, or drag the item onto a place;
+ *  the nearest place lights up while dragging. Tap a place with an item to send it back. After a check a right place gets
+ *  a green ring and ✓, a wrong one a red ✕ and the item goes back to the tray with a red border. Place names are never
+ *  shown as text (screen readers hear them). The scene shrinks with the screen but never below 84%: the places stay
+ *  ≥52 px apart on a 360 px phone. */
+export function ScenePlaceBoard({ task, placed, onChange, marks, disabled, onSay }: {
+  task: DragTask; placed: Record<string, string>; onChange: (next: Record<string, string>) => void; marks?: Record<string, 'correct' | 'wrong'>; disabled?: boolean; onSay?: (w: string) => void;
+}) {
+  const [selected, setSelected] = useState('');
+  const [hover, setHover] = useState<string | null>(null); // null = not dragging; '' = dragging, no place near
+  const [width, setWidth] = useState(0);
+  const box = useRef<View | null>(null);
+  const rect = useRef<Rect | null>(null);
+  const art = Math.max(.84, useArtFit()); const report = useContext(ArtReport); const key = useId();
+  const onLayout = (e: LayoutChangeEvent) => { setWidth(e.nativeEvent.layout.width); report?.(key, e.nativeEvent.layout.height / art); };
+  const k = width / 300;
+  const places = task.chips.filter(c => ROOM_PLACES[c]);
+  const label = (id: string) => task.people.find(p => p.id === id)?.label ?? id;
+  const live = Object.entries(placed).filter(([id]) => marks?.[id] !== 'wrong');
+  const at = Object.fromEntries(live.map(([id, pl]) => [pl, id]));
+  const wrongAt = new Set(Object.entries(placed).filter(([id]) => marks?.[id] === 'wrong').map(([, pl]) => pl));
+  const rightAt = new Set(Object.entries(placed).filter(([id]) => marks?.[id] === 'correct').map(([, pl]) => pl));
+  const measure = () => box.current?.measureInWindow((x, y, w, h) => { rect.current = { x, y, w, h }; });
+  const nearest = (x: number, y: number) => {
+    const r = rect.current; if (!r || !r.w) return '';
+    const vx = (x - r.x) / r.w * 300, vy = (y - r.y) / r.h * 194;
+    let best = '', bestD = 1;
+    for (const p of places) {
+      const [cx, cy, rx, ry] = ROOM_PLACES[p].ring;
+      const dist = ((vx - cx) / (rx + 14)) ** 2 + ((vy - cy) / (ry + 16)) ** 2;
+      if (dist < bestD) { bestD = dist; best = p; }
+    }
+    return best;
+  };
+  const put = (item: string, place: string) => {
+    const next = Object.fromEntries(Object.entries(placed).filter(([id, pl]) => id !== item && !(pl === place && marks?.[id] !== 'wrong')));
+    onChange({ ...next, [item]: place }); setSelected(''); setHover(null);
+  };
+  const active = Boolean(selected) || hover !== null;
+  const hint = disabled ? '' : hover !== null ? (hover ? 'Burax — yer seçildi.' : 'Əşyanı halqanın üstünə gətir.') : selected ? 'İndi səhnədə yerə toxun.' : '';
+  return <View style={{ gap: 14 }}>
+    <View ref={box} collapsable={false} onLayout={onLayout} style={[t.sceneBox, art < 1 && { width: `${Math.round(art * 100)}%` }]}>
+      <Svg width="100%" height="100%" viewBox="0 0 300 194">
+        <RoomArt />
+        {places.map(p => {
+          const [cx, cy, rx, ry] = ROOM_PLACES[p].ring;
+          const ok = rightAt.has(p), bad = wrongAt.has(p), on = hover === p, full = Boolean(at[p]);
+          const stroke = ok ? d.green : bad ? d.red : on ? d.purple : active ? '#7C5BD6' : d.lavender;
+          const solid = ok || bad || on;
+          return <Ellipse key={p} cx={cx} cy={cy} rx={rx} ry={ry} stroke={stroke} strokeWidth={solid ? 3 : 2} strokeDasharray={solid ? undefined : '5 4'}
+            opacity={solid || active ? 1 : full ? 0 : .7} fill={on ? 'rgba(237,233,254,.85)' : active && !full ? 'rgba(237,233,254,.45)' : 'none'} />;
+        })}
+      </Svg>
+      {k ? live.map(([id, pl]) => ROOM_PLACES[pl] && ITEM_DRAWN.has(id) ? <PutItem key={`${id}-${pl}`} item={id} x={ROOM_PLACES[pl].at[0]} y={ROOM_PLACES[pl].at[1]} k={k} /> : null) : null}
+      {k ? places.filter(p => rightAt.has(p) || wrongAt.has(p)).map(p => {
+        const ok = rightAt.has(p), [ax, ay] = ROOM_PLACES[p].at;
+        return <View key={`m-${p}`} pointerEvents="none" style={[t.badge, { left: (ok ? ax + 17 : ax) * k, top: (ay - (ok ? 26 : 12)) * k, backgroundColor: ok ? d.green : '#fff', borderColor: ok ? '#fff' : d.redText }]}>
+          <Icon name={ok ? 'check' : 'close'} size={11} color={ok ? '#fff' : d.redText} stroke={3} />
+        </View>;
+      }) : null}
+      {places.map(p => {
+        const [cx, cy, rx, ry] = ROOM_PLACES[p].ring, item = at[p];
+        const w = Math.max(52, rx * 2.3), h = Math.max(44, ry * 2.4);
+        return <Pressable key={`hit-${p}`} accessibilityRole="button" disabled={disabled}
+          accessibilityLabel={`${ROOM_PLACES[p].name}: ${item ? label(item) : wrongAt.has(p) ? 'səhv yer, əşya geri qayıtdı' : 'boş'}${item && !disabled ? '. Geri qaytarmaq üçün toxun' : ''}`}
+          onPress={() => { if (selected) put(selected, p); else if (item) { const { [item]: _gone, ...rest } = placed; onChange(rest); } }}
+          style={{ position: 'absolute', left: `${cx / 3}%`, top: `${cy / 1.94}%`, width: w, height: h, marginLeft: -w / 2, marginTop: -h / 2, borderRadius: h / 2 }} />;
+      })}
+      {hint ? <View pointerEvents="none" style={t.sceneHint}><Text style={t.sceneHintText}>{hint}</Text></View> : null}
+    </View>
+    <View style={[t.tray, { minHeight: 48 }]}>
+      {task.people.filter(p => !live.some(([id]) => id === p.id)).map(p => <DragChip key={p.id} word={p.label ?? p.id} icon={<ItemIcon item={p.id} />}
+        selected={selected === p.id} wrong={marks?.[p.id] === 'wrong'} disabled={disabled} hint="Seç, sonra səhnədə yerə toxun. Və ya sürüklə."
+        onGrab={() => { measure(); setHover(null); }} onTap={() => { setHover(null); onSay?.(p.label ?? p.id); setSelected(v => v === p.id ? '' : p.id); }}
+        onMove={(x, y) => { const n = nearest(x, y); setHover(h => h === n ? h : n); }}
+        onDrop={(x, y) => { const n = nearest(x, y); setHover(null); if (!n) return false; put(p.id, n); return true; }} />)}
+    </View>
+  </View>;
+}
+
 // ---------- “Profil kartı” ----------
 /** values = row id → chip or digits. The active row's chips (or the keypad for a number row) are shown under the card. */
 export function ProfileCard({ task, values, onChange, marks, notes, disabled, onSay }: {
@@ -172,6 +285,11 @@ const t = StyleSheet.create({
   tray: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center' },
   chip: { minHeight: 48, minWidth: 64, paddingHorizontal: 18, borderRadius: 24, borderWidth: 1, borderColor: d.borderStrong, backgroundColor: d.surfaceStrong, alignItems: 'center', justifyContent: 'center' },
   chipOn: { borderWidth: 2, borderColor: d.orange, backgroundColor: d.orangeSoft },
+  chipIcon: { flexDirection: 'row', gap: 8, paddingLeft: 12 },
+  sceneBox: { width: '100%', aspectRatio: 1.55, borderRadius: 18, overflow: 'hidden', borderWidth: 1, borderColor: d.border, alignSelf: 'center' },
+  sceneHint: { position: 'absolute', top: 8, alignSelf: 'center', paddingHorizontal: 12, paddingVertical: 4, borderRadius: 999, backgroundColor: 'rgba(255,255,255,.94)', ...shadow },
+  sceneHintText: { color: d.purple, fontSize: 14, ...font.bold },
+  badge: { position: 'absolute', width: 18, height: 18, marginLeft: -9, marginTop: -9, borderRadius: 9, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5 },
   chipText: { color: d.ink, fontSize: 18, ...font.extrabold },
   card: { borderRadius: 22, backgroundColor: d.surfaceStrong, borderWidth: 1, borderColor: d.border, padding: 14, gap: 10 },
   cardHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },

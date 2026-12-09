@@ -44,7 +44,8 @@ import { ChatTimeline } from './ChatTimeline';
 import { freshGlossOf, freshKey, freshWordsOf, type FreshWord } from '../../data/freshWords';
 import { Avatar, ChatThread, DrawnScene, TapText, WordMarks, freshBare, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, PictureBand, PIC_H, PIC_W, SayBubble, SceneSpots, TeacherView, TileTray, WordView, LearnView, PlayButton } from './TaskScreens';
 import Icon, { type IconName } from './Icons';
-import { DragBoard, ProfileCard } from './NewTaskScreens';
+import { DragBoard, ProfileCard, ScenePlaceBoard } from './NewTaskScreens';
+import { ROOM_PLACES } from '../../data/scenePlaces';
 import { PhotoCard } from './PhotoCard';
 import { ordinal } from '../../utils/ordinal';
 import { isEnglish, ExplainSheet, MenuPopover, ReportSheet, ResultPanel } from './LessonSheets';
@@ -650,7 +651,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     // Ailə ağacı = choice; Söz sürüklə / Profil kartı keep their answers in `pairs` (person/row id → word).
     const graded = task.type === 'choice' ? gradeChoice(task, choice) : task.type === 'write' ? gradeText(task, text)
       : task.type === 'drag' ? gradeDrag(task, pairs) : task.type === 'profile' ? gradeProfile(task, pairs) : undefined;
-    if (graded?.status === 'empty' && (task.type === 'drag' || task.type === 'profile')) { setNotice(task.type === 'drag' ? 'Hər adamın altına bir söz qoy.' : 'Kartın bütün sətirlərini doldur.'); return; }
+    if (graded?.status === 'empty' && (task.type === 'drag' || task.type === 'profile')) { setNotice(task.type === 'drag' ? (task.scene ? 'Hər əşyanı səhnədə yerinə qoy.' : 'Hər adamın altına bir söz qoy.') : 'Kartın bütün sətirlərini doldur.'); return; }
     if (!graded || graded.status === 'empty') return;
     Keyboard.dismiss();
     // Text help or a sound problem: the answer is practice, never a listening result or a language error.
@@ -798,7 +799,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     const scene = sceneImage(task.scenes);
     // No Kömək on the tap-to-place screens (Kim nə dedi?, Cavab cütü, Söhbəti sırala) — user, 13 Nov 2026.
     // Section exams measure without help: no Kömək at all.
-    const helpButton = !lesson.exam && !lesson.skillCheck && !repeat && !result && task.type !== 'match' ? <Capsule tone="soft" small align="flex-end" icon="bulb" label="Kömək" onPress={() => setHelpOpen(true)} /> : null;
+    // No Kömək on “Səhnəyə qoy” either (user, 9 Dec 2026): a hint would translate the sentence and give the places away.
+    const helpButton = !lesson.exam && !lesson.skillCheck && !repeat && !result && task.type !== 'match' && !(task.type === 'drag' && task.scene) ? <Capsule tone="soft" small align="flex-end" icon="bulb" label="Kömək" onPress={() => setHelpOpen(true)} /> : null;
     const helpUnderAudio = Boolean(audio && !voiceBubble && !repeat);
     // Speaking screens (25 Nov 2026): a utility row under the audio card — sample pill (Dərs 1–2) left, Kömək right.
     const voiceRow = task.type === 'voice' && !repeat;
@@ -882,7 +884,9 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
         <View style={[s.transcript, dense && { padding: 8 }]}><PickedChips tiles={tiles} picked={picked} disabled={locked.current} placeholder="Sözlərə toxun…" onRemove={i => pickTiles(picked.filter(x => x !== i))} /></View>
         <TileTray tiles={tiles} picked={picked} disabled={locked.current} onSay={say} onPick={i => pickTiles([...picked, i])} />
       </View> : null}
-      {task.type === 'drag' ? <DragBoard task={task} placed={pairs} marks={single?.rows} disabled={Boolean(result && result.kind !== 'unverified')}
+      {task.type === 'drag' && task.scene ? <ScenePlaceBoard task={task} placed={pairs} marks={single?.rows} disabled={Boolean(result && result.kind !== 'unverified')}
+        onSay={o => { if (sayOption(o)) say(o); }} onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
+      {task.type === 'drag' && !task.scene ? <DragBoard task={task} placed={pairs} marks={single?.rows} disabled={Boolean(result && result.kind !== 'unverified')}
         onSay={o => { if (sayOption(o)) say(o); }} onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'profile' ? <ProfileCard task={task} values={pairs} marks={single?.rows} notes={single?.notes} disabled={Boolean(result && result.kind !== 'unverified')}
         onSay={o => { if (sayOption(o)) say(o); }} onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
@@ -950,17 +954,25 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
         collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)} onContinue={next} />;
       // Sheet content (25 Nov 2026): diff rows for two-part answers, phrases to hear again after a correct answer.
       const english = (x?: string) => Boolean(x && isEnglish(x));
+      const sceneRows = result.kind === 'single' ? result.graded.rows : undefined;
       const parts = result.kind === 'two' && task.type === 'two' ? task.fields.map(f => ({ label: f.label, ok: result.graded.fields[f.id]?.status === 'correct', mine: (two[f.id] ?? '').trim() || undefined,
-        answer: f.rule.answers.slice(0, 2).join(' / ') })) : undefined;
+        answer: f.rule.answers.slice(0, 2).join(' / ') }))
+        // “Səhnəyə qoy”: one row per item — ✓ its place, or ✕ your place → the right place (9 Dec 2026 mockup).
+        : task.type === 'drag' && task.scene && result.kind === 'single' && graded.status === 'wrong' ? task.people.map(p => ({ label: p.label ?? p.id, ok: sceneRows?.[p.id] === 'correct', mine: pairs[p.id], answer: task.answers[p.id] }))
+        : undefined;
+      // Its short line names every misplaced item: “phone stulun altındadır: under the chair.”
+      const sceneShort = task.type === 'drag' && task.scene && graded.status === 'wrong'
+        ? task.people.filter(p => sceneRows?.[p.id] === 'wrong').map(p => `${p.label ?? p.id} ${ROOM_PLACES[task.answers[p.id]]?.az ?? ''}: ${task.answers[p.id]}.`).join(' ') : undefined;
       const mineText = task.type === 'write' ? text.trim() : task.type === 'choice' ? choice : undefined;
-      const listen = parts ? parts.map(p => p.mine ?? '').filter(english)
+      const listen = task.type === 'drag' && task.scene && task.say ? task.people.map(p => task.say?.[p.id] ?? '').filter(english)
+        : parts ? parts.map(p => p.mine ?? '').filter(english)
         : task.type === 'voice' ? [task.rule.answers[0]].filter(english)
         // Listening: hear the recording again (not the Azerbaijani option you picked).
         : listeningTask && audio ? [audio].filter(english) : [mineText ?? ''].filter(english);
       const assistedNow = !reviewing && Boolean(meaningHint || sampleShown || peeked || (task.type === 'voice' && task.sample && early));
       if (graded.status === 'correct') return <ResultPanel tone="correct" title={assistedNow ? 'Düzgündür' : 'Əla!'} short={task.why} listen={listen} onSay={t => speak(t.replace(/…/g, ''), 0.85)} corrections={result.kind === 'single' ? result.graded.spellingCorrections : undefined}
         assisted={assistedNow} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)} onContinue={next} />;
-      return <ResultPanel tone="wrong" title="Bir daha baxaq" short={graded.short} answers={graded.explain?.answers} parts={parts} mine={mineText} onSay={t => speak(t.replace(/…/g, ''), 0.85)}
+      return <ResultPanel tone="wrong" title="Bir daha baxaq" short={sceneShort ?? graded.short} answers={graded.explain?.answers} parts={parts} mine={mineText} onSay={t => speak(t.replace(/…/g, ''), 0.85)}
         onRule={ruleOfTask(task.id) ? () => setRuleOpen(ruleOfTask(task.id)!.id) : undefined}
         meaning={meaningOf(graded.explain?.answers)} repeatFrom={taughtIn(graded.explain?.answers, lesson)} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)}
         onExplain={graded.explain ? () => setExplainOpen(true) : undefined} onReport={() => setReportOpen(true)} onContinue={next}
@@ -1132,13 +1144,13 @@ export function gapPieces(before: string, answer: string, after: string) {
 
 /** Header line: “Dərs 3” (Bölmə 1), “Dərs 1 · 2-ci hissə” (map lesson with parts), “Bölmə imtahanı”. */
 /** What the learner does on a task, for the shared “DƏRS 1 · NÖV” chip (rule G7, 24 Nov 2026). */
-function kindOf(task: { type: string; chat?: unknown }, listening: boolean): { kind: string; icon: IconName } {
+function kindOf(task: { type: string; chat?: unknown; scene?: unknown }, listening: boolean): { kind: string; icon: IconName } {
   if (listening) return { kind: 'Dinləmə', icon: 'play' };
   switch (task.type) {
     case 'write': case 'two': return { kind: 'Yazı', icon: task.chat ? 'chat' : 'doc' };
     case 'voice': return { kind: 'Danışıq', icon: 'mic' };
     case 'match': return { kind: 'Uyğunlaşdır', icon: 'layers' };
-    case 'drag': return { kind: 'Yerləşdir', icon: 'layers' };
+    case 'drag': return { kind: task.scene ? 'Səhnəyə qoy' : 'Yerləşdir', icon: 'layers' };
     case 'profile': return { kind: 'Anket', icon: 'doc' };
     default: return { kind: 'Seçim', icon: 'check' };
   }

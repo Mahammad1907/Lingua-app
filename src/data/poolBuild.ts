@@ -1,10 +1,12 @@
 // Builders for the repeat pool (docs/BIRTALK.md §2, rule 11): compact choice / match tasks with a review version.
-import type { DesignLesson, DesignTask, Explanation, MatchTask, TaskWithReview } from './designLessonTypes';
+import type { DesignLesson, DesignTask, DragTask, Explanation, MatchTask, TaskWithReview } from './designLessonTypes';
+import { ROOM_PLACES } from './scenePlaces';
 import { ex, other, pick } from './unit1/build';
 
 type Choice = Extract<DesignTask, { type: 'choice' }>;
 type ChoiceBody = Omit<Choice, 'id' | 'number'>;
 type MatchBody = Omit<MatchTask, 'id' | 'number'>;
+type DragBody = Omit<DragTask, 'id' | 'number'>;
 
 /** A choice task whose every wrong option gets the same explanation (a short line per option). */
 export function choiceTask(title: string, why: string, prompt: string, options: string[], answer: string,
@@ -25,7 +27,20 @@ export function matchTask(title: string, why: string, rows: MatchTask['rows'], e
   };
 }
 
-export function task(id: string, main: ChoiceBody | MatchBody, review: ChoiceBody | MatchBody): TaskWithReview {
+/** “Səhnəyə qoy” (9 Dec 2026): put each item on its place in the code-drawn room. `items` = item id (SCENE_ITEMS) →
+ *  [English word, place, whole sentence]. Every room place is offered; the sentence is heard again after a right answer. */
+export function sceneTask(title: string, why: string, prompt: string, hint: string, items: Record<string, [string, string, string]>, explain: Explanation): DragBody {
+  const ids = Object.keys(items);
+  return {
+    type: 'drag', scene: 'room', title, why, prompt, hint, chips: Object.keys(ROOM_PLACES),
+    people: ids.map(id => ({ id, label: items[id][0] })),
+    answers: Object.fromEntries(ids.map(id => [id, items[id][1]])),
+    say: Object.fromEntries(ids.map(id => [id, items[id][2]])),
+    variants: [other('Bir əşyanın yeri cümlədəki kimi deyil.', explain)],
+  };
+}
+
+export function task(id: string, main: ChoiceBody | MatchBody | DragBody, review: ChoiceBody | MatchBody | DragBody): TaskWithReview {
   const { type: _t, ...r } = review;
   return { ...main, id, number: 90, review: r } as TaskWithReview;
 }

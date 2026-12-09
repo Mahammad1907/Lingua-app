@@ -503,7 +503,7 @@ const SCENE_OUT = '#3A2E55';
 const SCENE_COLOR = { black: '#1F2937', white: '#F8FAFC', red: '#D9485F' } as const;
 const WOOD = '#C9A27A', WOOD_DARK = '#B08560';
 /** A room with a table and a chair (flat 2D, like the maps). */
-function RoomArt() {
+export function RoomArt() {
   return <>
     <Rect x={0} y={0} width={300} height={194} fill="#FFF8EE" /><Rect x={0} y={166} width={300} height={28} fill="#EFE3D3" />
     <Rect x={24} y={88} width={120} height={9} rx={3} fill={WOOD} stroke={SCENE_OUT} strokeWidth={1.4} />

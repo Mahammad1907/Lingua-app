@@ -92,4 +92,35 @@ const profR = L.reviewTask(lesson, 'x_profile');
 assert.equal(L.gradeProfile(profR, { who, age: '41', job: 'doctor' }).status, 'correct');
 assert.equal(L.gradeProfile(profR, { who, age: '30', job: 'teacher' }).status, 'wrong');
 
-console.log('PASS: new screens — drag / profile: types (samples + Bölmə 4 files), isTask, names, review variants, grading, per-row notes, goal ids.');
+// “Səhnəyə qoy” (9 Dec 2026): every scene task in every lesson and pool, main and review — known places and drawn items,
+// one item per place, the model answer is right, a swap is wrong and explained, each item's sentence names its place.
+const { designLessons } = require('../src/data/designLessons.ts');
+const { ROOM_PLACES, SCENE_ITEMS } = require('../src/data/scenePlaces.ts');
+let scenes = 0;
+for (const l of designLessons) for (const c of [...l.cards, ...(l.pool ?? [])]) {
+  if (c.type !== 'drag' || !c.scene) continue;
+  for (const t of [c, { ...c, ...c.review }]) {
+    const where = `${l.id} ${c.id}${t === c ? '' : ' review'}`; scenes++;
+    assert.equal(t.scene, 'room', `${where}: scene is the room`);
+    for (const ch of t.chips) assert.ok(ROOM_PLACES[ch], `${where}: “${ch}” is a room place`);
+    for (const p of t.people) {
+      assert.ok(SCENE_ITEMS.includes(p.id), `${where}: “${p.id}” has a drawing`);
+      assert.ok(t.chips.includes(t.answers[p.id]), `${where}: ${p.id} has its place`);
+      const said = t.say?.[p.id] ?? '';
+      assert.ok(said.includes(p.label) && said.includes(t.answers[p.id]), `${where}: sentence for ${p.id} names it and its place`);
+      assert.ok(t.prompt.includes(said), `${where}: the message says “${said}”`);
+    }
+    const places = t.people.map(p => t.answers[p.id]);
+    assert.equal(new Set(places).size, places.length, `${where}: one item per place`);
+    assert.ok(t.hint && t.why, `${where}: hint and why`);
+    assert.equal(L.gradeDrag(t, t.answers).status, 'correct', `${where}: model answer`);
+    if (t.people.length > 1) {
+      const [a, b] = t.people;
+      const g = L.gradeDrag(t, { ...t.answers, [a.id]: t.answers[b.id], [b.id]: t.answers[a.id] });
+      assert.ok(g.status === 'wrong' && g.explain?.reason, `${where}: swapped places explained`);
+    }
+  }
+}
+assert.ok(scenes >= 4, `scene tasks found (${scenes})`);
+
+console.log('PASS: new screens — drag / profile / Səhnəyə qoy (scene tasks): types (samples + Bölmə 4 files), isTask, names, review variants, grading, per-row notes, goal ids.');
