@@ -615,6 +615,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     technicalText: Boolean(listeningTask && technical), transcriptShown: Boolean(listeningTask && textShown && !technical),
   });
 
+  /** Fərdi plan: every daily review card that ends (answered, Köməklə, unverified or skipped) is time done today. */
+  const markReviewed = () => { if (reviewMode && !reviewing && task && shownAt.current.id === timerKey) shownAt.current.reviewed = true; };
   /** Store a confirmed verdict for one task id. `kind`: why a wrong answer is wrong (docs/AGILLI_OYRENIM.md §1). */
   const store = (id: string, correct: boolean, spoken: boolean, kind?: ErrorKind) => {
     setStreak(c => correct ? c + 1 : 0);
@@ -626,8 +628,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     }
     // Qaydalar: the rule this task practises gets weaker or stronger (21 Nov 2026).
     useRulesStore.getState().recordTask(id, correct);
-    // Fərdi plan: every answered daily review card (Köməklə too) is time done today.
-    if (reviewMode && !reviewing && task && shownAt.current.id === timerKey) shownAt.current.reviewed = true;
+    markReviewed();
     // Error kinds: only an independent first answer (not the end-of-lesson retry, not Köməklə).
     const kinds = task && kindRecord({ task, id, correct, kind, reviewing, assisted: evidence(spoken).assisted, carried: Boolean(carriedKey) });
     if (kinds) useMistakeStore.getState().record(kinds.practised, kinds.correct, kinds.wrongKind);
@@ -668,6 +669,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   };
 
   const settleUnverified = (id: string, why: Partial<TaskRecord> = {}) => {
+    markReviewed();
     if (carriedOf.has(id)) { update(id, { unverified: true, ...why }); return; }
     if (attempt) useUserStore.getState().settlePacketTask(attempt, id, 'unverified');
     if (!reviewing) update(id, { unverified: true, ...why });
@@ -753,6 +755,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
 
   const skipVoice = () => {
     if (!task) return;
+    markReviewed();
     const s = useUserStore.getState();
     if (attempt) { s.recordTask(attempt, task.id, null, `${task.id}:skip`); s.settlePacketTask(attempt, task.id, 'skipped'); }
     if (!reviewing) update(task.id, { unverified: true });
