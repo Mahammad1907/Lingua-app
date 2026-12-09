@@ -11,7 +11,8 @@ import { d, font, shadow } from '../design/theme';
 import Icon from '../design/Icons';
 import { MainButton, Sheet } from '../design/parts';
 import { AnalysisCards } from '../analysis/AnalysisScreen';
-import { todayPlan, type TodayPlan } from '../../data/todayPlan';
+import type { TodayPlan } from '../../data/todayPlan';
+import { plannedToday } from '../../data/reviewSession';
 import { useMistakeStore } from '../../store/mistakeStore';
 import { usePlanStore } from '../../store/planStore';
 import { useWordMemoryStore } from '../../store/wordMemoryStore';
@@ -34,12 +35,13 @@ export default function PlanScreen() {
   const [tab, setTab] = useState<'today' | 'progress'>('today');
   const [data, setData] = useState<TodayPlan | null>(null);
   const [sheet, setSheet] = useState(false);
+  const [version, setVersion] = useState(0);
   const refresh = useCallback(() => {
     let live = true;
     void useWordMemoryStore.getState().load().catch(() => {});
-    void todayPlan().then(t => { if (live) setData(t); }, () => {});
+    void plannedToday().then(t => { if (live && t) setData(t); }, () => {});
     return () => { live = false; };
-  }, []);
+  }, [version]); // eslint-disable-line react-hooks/exhaustive-deps
   // Coming back from the review or a lesson part shows what is left.
   useFocusEffect(refresh);
   const view = data ? planView(data.facts) : null;
@@ -64,7 +66,7 @@ export default function PlanScreen() {
       {tab === 'today' ? view ? <TodayCard view={view} /> : null : <Progress />}
     </ScrollView>
     {tab === 'today' && view?.button ? <View style={[s.footer, { paddingBottom: Math.max(insets.bottom, 12) + 8 }]}><MainButton label={view.button.label} onPress={start} /></View> : null}
-    <PlanSheet visible={sheet} minutes={data?.minutes ?? 10} goal={data?.goal} onClose={() => setSheet(false)} onSaved={() => { setSheet(false); refresh(); }} />
+    <PlanSheet visible={sheet} minutes={data?.minutes ?? 10} goal={data?.goal} onClose={() => setSheet(false)} onSaved={() => { setSheet(false); setVersion(v => v + 1); }} />
   </View>;
 }
 
@@ -160,17 +162,18 @@ function Progress() {
 /** “Planı dəyiş”: the daily minutes and the goal, saved in the onboarding preferences (the plan reads them from there). */
 function PlanSheet({ visible, minutes, goal, onClose, onSaved }: { visible: boolean; minutes: number; goal?: GoalId; onClose: () => void; onSaved: () => void }) {
   const [m, setM] = useState(minutes);
-  const [g, setG] = useState<GoalId>(goal ?? 'daily');
+  // No stored goal stays no goal unless one is picked (never a silent “daily”, as in reviewSession).
+  const [g, setG] = useState<GoalId | undefined>(goal);
   const [error, setError] = useState('');
   const [wasOpen, setWasOpen] = useState(false);
   // Each opening starts from the saved choice.
-  if (visible !== wasOpen) { setWasOpen(visible); if (visible) { setM(minutes); setG(goal ?? 'daily'); setError(''); } }
+  if (visible !== wasOpen) { setWasOpen(visible); if (visible) { setM(minutes); setG(goal); setError(''); } }
   const save = async () => {
     try {
       const raw = await AsyncStorage.getItem(ONBOARDING_KEY);
       let saved: Record<string, unknown> = {};
       try { const v: unknown = raw ? JSON.parse(raw) : null; if (v && typeof v === 'object') saved = v as Record<string, unknown>; } catch { /* broken value: rewritten below */ }
-      await AsyncStorage.setItem(ONBOARDING_KEY, JSON.stringify({ ...saved, minutes: m, goal: g }));
+      await AsyncStorage.setItem(ONBOARDING_KEY, JSON.stringify({ ...saved, minutes: m, ...(g ? { goal: g } : {}) }));
       onSaved();
     } catch { setError('Saxlanmadı. Yenidən cəhd et.'); }
   };

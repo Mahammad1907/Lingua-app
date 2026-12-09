@@ -63,7 +63,8 @@ function ReviewSession({ onExit, keys }: { onExit?: () => void; keys?: string })
   }, [keys]);
   if (session === null) return <View style={styles.errorScreen} />;
   if (session) return <DesignLesson key={session.id} source={session} onExit={onExit} />;
-  return <View style={styles.errorScreen}><Text style={styles.title}>Bu gün təkrar yoxdur</Text><TouchableOpacity onPress={() => router.replace('/(tabs)')}><Text style={styles.link}>Ana səhifə</Text></TouchableOpacity></View>;
+  return <View style={styles.errorScreen}><Text style={styles.title}>{keys ? 'Bu tapşırıqlar indi açılmadı' : 'Bu gün təkrar yoxdur'}</Text>
+    <TouchableOpacity onPress={() => onExit ? onExit() : router.replace('/(tabs)')}><Text style={styles.link}>{onExit ? 'Plana qayıt' : 'Ana səhifə'}</Text></TouchableOpacity></View>;
 }
 
 // Bacarıq yoxlaması (2 Dec 2026): the questions are fixed when the screen opens.

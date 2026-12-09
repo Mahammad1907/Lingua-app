@@ -12,8 +12,7 @@ import type { HomeCourse } from '../../utils/homeCourse';
 import { HomeDashboard as OriginalHomeDashboard } from './HomeDashboard';
 import { useReviewStore } from '../../store/reviewStore';
 import { useLastOpenedStore } from '../../store/lastOpenedStore';
-import { registerFinishedLessons } from '../../data/reviewSession';
-import { todayPlan } from '../../data/todayPlan';
+import { plannedToday, registerFinishedLessons } from '../../data/reviewSession';
 import { planView } from '../../utils/planView';
 import { IslandHome, IslandNavigation, NAV_HEIGHT, type IslandLesson } from './IslandHome';
 import type { LessonIconName } from './LessonIcon';
@@ -58,13 +57,15 @@ export function HomeDashboard({ course, language, level, xp, compact = false, to
   }, [current, screenH]);
   useFocusEffect(useCallback(() => { scrollToCurrent(); }, [scrollToCurrent]));
   // Today's plan line (Planım): read again each time the home comes back (after a review, a lesson or a plan change).
-  const [plan, setPlan] = useState<{ line: string; count: string; review?: number }>();
+  // The card's count is the session's length (the review's real picks); a used-up day says the review is extra.
+  const [plan, setPlan] = useState<{ line: string; count: string; review?: number; sub?: string }>();
   useFocusEffect(useCallback(() => {
     let live = true;
-    void todayPlan().then(t => {
-      if (!live) return;
-      const v = planView(t.facts);
-      setPlan({ ...v.home, review: t.plan.review > 0 ? t.plan.review + t.plan.extra : undefined });
+    void plannedToday().then(t => {
+      if (!live || !t) return;
+      const v = planView(t.facts), p = t.plan;
+      setPlan({ ...v.home, review: p.review > 0 ? p.review + p.weak + p.extra : undefined,
+        sub: p.review === 0 && t.dueTotal > 0 && v.state === 'done' ? `${t.dueTotal} ifadə · könüllü` : undefined });
     }, () => {});
     return () => { live = false; };
   }, [completed.length]));
@@ -114,8 +115,8 @@ export function HomeDashboard({ course, language, level, xp, compact = false, to
   const placed = (order: number) => (y: number) => { activeY.current[order] = y; if (order === current) scrollToCurrent(); };
   const after = rest.map(m => <View key={m.id} onLayout={e => {
     sectionTop.current[m.order] = e.nativeEvent.layout.y; if (m.order === current) scrollToCurrent();
-  }}><IslandHome {...shared} {...sectionProps(m)} review={{ count: plan?.review ?? reviewCount }} bare onActiveY={placed(m.order)} /></View>);
-  return <IslandHome {...shared} {...sectionProps(first)} review={{ count: plan?.review ?? reviewCount }} after={after} scrollRef={scrollRef} onActiveY={placed(first.order)}
+  }}><IslandHome {...shared} {...sectionProps(m)} review={{ count: plan?.review ?? reviewCount, sub: plan?.sub }} bare onActiveY={placed(m.order)} /></View>);
+  return <IslandHome {...shared} {...sectionProps(first)} review={{ count: plan?.review ?? reviewCount, sub: plan?.sub }} after={after} scrollRef={scrollRef} onActiveY={placed(first.order)}
     sticky={sticky} sectionTops={sectionTop} />;
 }
 

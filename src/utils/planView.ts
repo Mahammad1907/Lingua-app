@@ -39,6 +39,15 @@ export interface PlanView {
   home: { line: string; count: string };
 }
 
+/** The plan with the review counts the session really picked (`smartReview` reasons): due → review, kind/rule → weak,
+ *  skill/word → extra. Minutes and `spread` follow; the part does not change. */
+export function withPicks(p: DailyPlan, n: { review: number; weak: number; extra: number }, sec: number, dueTotal: number, partSeconds = 0): DailyPlan {
+  const mins = (s: number) => s > 0 ? Math.ceil(s / 60) : 0;
+  const newSeconds = p.newPart ? partSeconds : 0;
+  return { ...p, ...n, spread: dueTotal > n.review,
+    minutes: { review: mins((n.review + n.extra) * sec), weak: mins(n.weak * sec), new: mins(newSeconds), total: mins((n.review + n.weak + n.extra) * sec + newSeconds) } };
+}
+
 export function planView(f: PlanFacts): PlanView {
   const p = f.plan, sec = f.secondsPerTask;
   const doneReview = f.log?.review ?? 0, partDone = f.log?.partSeconds !== undefined;
@@ -53,7 +62,7 @@ export function planView(f: PlanFacts): PlanView {
   // Review
   if (reviewTasks > 0) {
     const why = ['Bu ifadələrin təkrar vaxtı çatıb.'];
-    if (f.overdue > 0) why.push(`${f.overdue} ifadənin günü keçib — bu gün təkrar etməsən unudulmağa başlayır.`);
+    if (f.overdue > 0) why.push(`${f.overdue} ifadənin günü artıq keçib.`);
     if (p.extra > 0) why.push(`Vaxt qalır, ona görə ${p.extra} köhnə tapşırıq da gəlir: solmağa başlayan bacarıq və ya söz.`);
     if (p.spread) why.push(`Qalan ${f.dueTotal - p.review} tapşırıq sonrakı günlərə paylanır — bir günə yığılmır.`);
     rows.push({ key: 'review', tone: 'review', title: `${reviewTasks} təkrar`, short: `vaxtı çatıb · ${p.minutes.review} dəq`, why: why.join(' ') });

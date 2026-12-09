@@ -11,7 +11,10 @@ import { mapKeyOf, useSkillStore } from '../store/skillStore';
 import { useWordMemoryStore } from '../store/wordMemoryStore';
 import { taskKinds, weakKinds } from '../utils/errorKinds';
 import { needsRefresh, skillFill, skillOf, SKILLS } from '../utils/skills';
-import { smartReview, type ReviewInfo } from '../utils/smartReview';
+import { smartReview, type PickReason, type ReviewInfo } from '../utils/smartReview';
+import { withPicks } from '../utils/planView';
+import { localDay } from '../utils/rewards';
+import type { TodayPlan } from './todayPlan';
 import { dueWords } from '../utils/wordMemory';
 import { ruleOfTask } from './rules';
 import { TASK_WORDS } from './taskWords';
@@ -80,6 +83,21 @@ export function reviewInfo(item: ReviewItem): ReviewInfo | undefined {
 /** Ağıllı təkrar (docs/AGILLI_OYRENIM.md §3): today's review items. Loads every store it reads first (the lesson screen
  *  and the Qaydalar tab may not have loaded them); a store that cannot be read only leaves its extras out. */
 export async function smartReviewItems(today: string): Promise<ReviewItem[]> {
+  return (await reviewPicks(today)).picks.map(p => p.item);
+}
+
+/** Today's plan with the review counts the session will really have (a plan's weak and refresh places are only time —
+ *  smartReview fills them when it finds such a task; free places go back to due tasks). Planım and the home card use it. */
+export async function plannedToday(today = localDay()): Promise<TodayPlan | undefined> {
+  const r = await reviewPicks(today);
+  if (!r.plan) return undefined;
+  if (!r.planned) return r.plan;
+  const n = (...why: PickReason[]) => r.picks.filter(p => why.includes(p.reason)).length;
+  const plan = withPicks(r.plan.plan, { review: n('due'), weak: n('kind', 'rule'), extra: n('skill', 'word') }, r.plan.facts.secondsPerTask, r.plan.facts.dueTotal, r.plan.part?.seconds);
+  return { ...r.plan, plan, facts: { ...r.plan.facts, plan, overdue: r.picks.filter(p => p.reason === 'due' && p.item.dueDay < today).length } };
+}
+
+async function reviewPicks(today: string) {
   await Promise.all([useReviewStore, useMistakeStore, useRulesStore, useSkillStore, useWordMemoryStore].map(s => s.getState().load().catch(() => {})));
   const now = Date.now();
   // No stored choice (or a failed read) = no goal: every pool task fits, never a silent “daily”.
@@ -88,19 +106,21 @@ export async function smartReviewItems(today: string): Promise<ReviewItem[]> {
   const weakRules = weakRuleIds();
   // The session is as long as today's plan says (fərdi plan: the chosen minutes, the learner's speed, room for a part).
   // A failure to build the plan never takes the review away: the session falls back to its usual size.
-  const plan = await todayPlan(today).then(t => t.plan, () => undefined);
+  const full = await todayPlan(today, i => Boolean(reviewInfo(i))).catch(() => undefined);
+  const plan = full?.plan;
   // Today's planned time is used up: the review stays open as voluntary practice at its usual size (never blocked).
   const planned = plan && plan.review > 0 ? plan : undefined;
   const faded = Object.entries(useSkillStore.getState().lessons).flatMap(([mapKey, rec]) => SKILLS
     .filter(k => needsRefresh(rec.skills[k], now))
     .map(k => { const r = rec.skills[k]!; return { key: `${mapKey}:${k}`, left: skillFill(r, now) / (r.right / r.total) }; }))
     .sort((a, b) => a.left - b.left || a.key.localeCompare(b.key)).map(x => x.key);
-  return smartReview({
+  const picks = smartReview({
     items: useReviewStore.getState().items, today, info: reviewInfo,
     weakKinds: weakKinds(useMistakeStore.getState().stats, now),
     weakRules, faded, goal, size: planned ? planned.review + planned.weak + planned.extra : undefined, dueFirst: planned?.review,
     dueWords: dueWords(useWordMemoryStore.getState().items, today).map(i => i.taskId),
-  }).map(p => p.item);
+  });
+  return { picks, plan: full, planned: Boolean(planned) };
 }
 
 /** Lessons finished before the schedule existed enter it once: difficult tasks (practiceNeeds) tomorrow, the rest in 3 days. */

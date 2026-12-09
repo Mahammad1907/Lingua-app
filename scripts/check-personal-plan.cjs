@@ -219,7 +219,7 @@ const P = require('../src/utils/personalPlan.ts');
   assert.match(dl, /c\.sum \+= Math\.min\(MAX_SECONDS, \(now - c\.at\) \/ 1000\)/, 'each card clipped (a pause does not count)');
   assert.match(dl, /const regularPart = !reviewMode && !lesson\.skillCheck && !lesson\.exam && !audit;/, 'only regular parts, never the audit');
   assert.match(dl, /if \(finish\?\.completed && regularPart && !wasDone\.current\)/, 'a new part only when not finished before');
-  assert.match(dl, /const markReviewed = \(\) => \{ if \(reviewMode && !reviewing && task && shownAt\.current\.id === timerKey\) shownAt\.current\.reviewed = true; \};/, 'every ended review card is time done today');
+  assert.match(dl, /const markReviewed = \(\) => \{ if \(reviewMode && !reviewing && !lesson\.id\.startsWith\('extra:'\) && task && shownAt\.current\.id === timerKey\) shownAt\.current\.reviewed = true; \};/, 'every ended review card is time done today (not the offered extra practice)');
   assert.equal((dl.match(/markReviewed\(\);/g) || []).length, 3, 'answered, unverified (and cannot listen) and skipped voice');
   assert.match(dl, /if \(prev\.reviewed && !audit\) usePlanStore\.getState\(\)\.reviewed\(seconds\);/);
   assert.match(src('src/data/reviewSession.ts'), /const goal = rawGoal \? parsePreferences\(rawGoal\)\.goal : undefined;/, 'no stored goal = no goal');

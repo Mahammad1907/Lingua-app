@@ -120,10 +120,16 @@ assert.equal(S.bringTomorrow(sched, ['b'], today), sched, 'nothing to move: same
   useReviewStore.setState({ hydrated: true, items: {
     [`${u5.id}:u5d1_c05`]: it(u5.id, 'u5d1_c05', { dueDay: '2000-01-01' }),
     [`${u5b.id}:${poolArticle.id}`]: it(u5b.id, poolArticle.id, { dueDay: '2999-01-01', lastDay: '2000-01-01' }),
+    'gone:x': it('gone', 'x', { dueDay: '2000-01-01' }), // a removed lesson: never counted, never shown
   } });
   useMistakeStore.setState({ hydrated: true, stats: { article: { right: 0, wrong: 2, last: 'wrong', at: now } } });
   const picked = await R.smartReviewItems(require('../src/utils/rewards.ts').localDay());
   assert.deepEqual(picked.map(i => i.taskId), ['u5d1_c05', poolArticle.id], 'due task + weak-kind pool task');
+  // Planım counts exactly what the session will show (a plan place with no task to fill is not promised).
+  const planned = await R.plannedToday(require('../src/utils/rewards.ts').localDay());
+  assert.equal(planned.dueTotal, 1, 'a stale item is not a due task for the plan either');
+  assert.deepEqual([planned.plan.review, planned.plan.weak, planned.plan.extra], [1, 1, 0], 'the plan = the picks');
+  assert.equal(planned.facts.plan, planned.plan);
   const lesson = R.buildReviewLesson(picked, '2026-12-09');
   assert.equal(lesson.cards.length, 2, 'the review lesson shows both');
 

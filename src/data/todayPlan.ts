@@ -21,6 +21,7 @@ import { cardSeconds, dailyPlan, daysBetween, taskSeconds, type DailyPlan, type 
 import { localDay } from '../utils/rewards';
 import { dueItems } from '../utils/spacedReview';
 import type { LessonProgress } from './types';
+import type { ReviewItem } from '../utils/spacedReview';
 
 /** Weak Qaydalar rules, weakest first (the daily review practises them). */
 export function weakRuleIds(): string[] {
@@ -61,15 +62,16 @@ export function lastNewDay(progress: readonly LessonProgress[], newPartDay?: str
 
 export interface TodayPlan { plan: DailyPlan; part?: NextPart; minutes: number; goal?: GoalId; dueTotal: number; facts: PlanFacts }
 
-/** Today's plan. Loads the stores it reads (a store that cannot be read counts as empty). */
-export async function todayPlan(today = localDay()): Promise<TodayPlan> {
+/** Today's plan. Loads the stores it reads (a store that cannot be read counts as empty). `valid`: the review items the
+ *  daily review can show (reviewSession passes reviewInfo), so the plan counts the same due items the session does. */
+export async function todayPlan(today = localDay(), valid: (i: ReviewItem) => boolean = () => true): Promise<TodayPlan> {
   await Promise.all([useReviewStore, useMistakeStore, useRulesStore, usePlanStore].map(s => s.getState().load().catch(() => {})));
   const raw = await AsyncStorage.getItem(ONBOARDING_KEY).catch(() => null);
   const prefs = raw ? parsePreferences(raw) : undefined;
   const minutes = prefs?.minutes ?? 10;
   const u = useUserStore.getState(), p = usePlanStore.getState();
   const items = useReviewStore.getState().items;
-  const due = dueItems(items, today), dueTotal = due.length;
+  const due = dueItems(items, today).filter(valid), dueTotal = due.length;
   const kinds = weakKinds(useMistakeStore.getState().stats, Date.now()), rules = weakRuleIds();
   const weak = kinds.length + rules.length;
   const section = currentSection(u.completedLessons, u);

@@ -60,7 +60,9 @@ import { useRulesStore } from '../../store/rulesStore';
 import { useMistakeStore } from '../../store/mistakeStore';
 import { useWordMemoryStore } from '../../store/wordMemoryStore';
 import { usePlanStore } from '../../store/planStore';
-import { MAX_SECONDS } from '../../utils/personalPlan';
+import { goalFits, MAX_SECONDS } from '../../utils/personalPlan';
+import { ONBOARDING_KEY, parsePreferences, type GoalId } from '../../utils/onboarding';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { extraPractice } from '../../utils/smartReview';
 import { reviewInfo } from '../../data/reviewSession';
 import ExtraOffer, { type ExtraPick } from './ExtraOffer';
@@ -332,13 +334,18 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   // kind are offered after a finished lesson part or daily review; they are already in the schedule (pool tasks enter it
   // when the part is finished), so “Sabaha saxla” only makes sure they come tomorrow.
   const wrongSeen = useRef<{ id: string; kind: ErrorKind; mine?: string; right?: string }[]>([]);
+  const goal = useRef<GoalId | undefined>(undefined);
+  useEffect(() => {
+    void AsyncStorage.getItem(ONBOARDING_KEY).then(raw => { goal.current = raw ? parsePreferences(raw).goal : undefined; }, () => {});
+  }, []);
   const extra = useMemo((): ExtraPick | null => {
     if (!showResult || !finish?.completed || lesson.id.startsWith('extra:') || !(reviewMode ? !audit : regularPart)) return null;
     const items = useReviewStore.getState().items;
     const inSession = new Set(Object.values(lesson.reviewOf ?? {}));
-    const from = reviewMode ? new Set([...inSession].map(k => k.slice(0, k.indexOf(':')))) : new Set([lesson.id]);
+    const from = reviewMode ? new Set([...inSession].map(k => items[k]?.lessonId)) : new Set([lesson.id]);
+    // Pool tasks of another goal are not offered (as in the daily review, smartReview `goal`).
     const pool = Object.values(items).filter(i => from.has(i.lessonId) && !inSession.has(i.key))
-      .flatMap(i => { const info = reviewInfo(i); return info?.pool ? [{ id: i.key, kinds: info.kinds }] : []; });
+      .flatMap(i => { const info = reviewInfo(i); return info?.pool && goalFits(info.context, goal.current) ? [{ id: i.key, kinds: info.kinds }] : []; });
     const pick = extraPractice(wrongSeen.current.map(w => w.kind), pool);
     if (!pick) return null;
     const example = wrongSeen.current.find(w => w.kind === pick.kind && w.mine && w.right);
@@ -637,7 +644,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   });
 
   /** Fərdi plan: every daily review card that ends (answered, Köməklə, unverified or skipped) is time done today. */
-  const markReviewed = () => { if (reviewMode && !reviewing && task && shownAt.current.id === timerKey) shownAt.current.reviewed = true; };
+  // “Bir az da məşq” (extra:) is practice on top of the day, not the day's review: its time is not counted as done.
+  const markReviewed = () => { if (reviewMode && !reviewing && !lesson.id.startsWith('extra:') && task && shownAt.current.id === timerKey) shownAt.current.reviewed = true; };
   /** Store a confirmed verdict for one task id. `kind`: why a wrong answer is wrong (docs/AGILLI_OYRENIM.md §1). */
   const store = (id: string, correct: boolean, spoken: boolean, kind?: ErrorKind) => {
     setStreak(c => correct ? c + 1 : 0);
@@ -755,7 +763,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     locked.current = true; store(task.id, graded.status === 'correct', false, graded.kind);
     // The learner's own answer and the right one, for the “Bir az da məşq” example (this session only).
     const seen = wrongSeen.current[wrongSeen.current.length - 1];
-    if (seen && seen.id === task.id && graded.status === 'wrong' && graded.explain?.yourAnswer && graded.explain.answers) { seen.mine = graded.explain.yourAnswer; seen.right = graded.explain.answers; }
+    if (seen && !reviewing && seen.id === task.id && graded.status === 'wrong' && graded.explain?.yourAnswer && graded.explain.answers) { seen.mine = graded.explain.yourAnswer; seen.right = graded.explain.answers; }
     setResult({ kind: 'single', graded });
   };
 

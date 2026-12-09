@@ -1,6 +1,6 @@
 // “Bir az da məşq” (docs/AGILLI_OYRENIM.md §3, mockup v4 approved 9 Dec 2026): optional, after a finished lesson part
 // or daily review in which one error kind went wrong 2+ times. Never changes the score. “Sabaha saxla” keeps the tasks
-// for tomorrow's review (they are in the schedule already; bringTomorrow makes sure they are not later).
+// in the review queue from tomorrow (they are in the schedule already; bringTomorrow makes sure they are not due later).
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
@@ -16,7 +16,7 @@ export default function ExtraOffer({ pick, review, onTake }: { pick: ExtraPick; 
   const [saved, setSaved] = useState(false);
   const n = pick.taskIds.length;
   const minutes = Math.max(1, Math.round(n * taskSeconds(usePlanStore.getState().timing) / 60));
-  if (saved) return <Text accessibilityLiveRegion="polite" style={s.saved}>Yaxşı. Bu {n} tapşırıq sabahkı təkrara düşdü.</Text>;
+  if (saved) return <Text accessibilityLiveRegion="polite" style={s.saved}>Yaxşı. Bu {n} tapşırıq sabahdan təkrar növbəsindədir.</Text>;
   return <View style={s.card}>
     <Text style={s.label}>BİR AZ DA MƏŞQ</Text>
     <Text style={s.text}>Bu {review ? 'təkrarda' : 'dərsdə'} “{ERROR_KIND_LABEL[pick.kind]}” mövzusunda {pick.times} dəfə səhv etdin{pick.mine && pick.right ? ':' : '.'}</Text>

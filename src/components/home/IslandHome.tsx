@@ -78,7 +78,7 @@ export function IslandHome({ section, sectionTitle, lessons, completed, partial,
   hasNext?: boolean;
   /** Sticky header data for every section (first island only) and where each section starts on the page. */
   sticky?: { section: number; title: string; done: number; count: number }[]; sectionTops?: { current: Record<number, number> };
-  streak: number; xp: number; languageLabel: string; topInset: number; bottomSpace: number; review: { count: number };
+  streak: number; xp: number; languageLabel: string; topInset: number; bottomSpace: number; review: { count: number; sub?: string };
   /** Today's plan line under the daily review (Planım, 9 Dec 2026); before it is read, the line shows only its name. */
   plan?: { line: string; count: string };
   onSelectLanguage: () => void; onOpenLesson: (id: string) => void; onAnalysis: () => void; onReview: () => void; onNextSection?: () => void;
@@ -304,7 +304,7 @@ export function IslandHome({ section, sectionTitle, lessons, completed, partial,
             <View style={s.reviewIcon}><HomeIcon name="repeat" color="#F97316" size={22} /></View>
             <View style={{ flex: 1 }}>
               <Text style={s.reviewTitle}>Gündəlik təkrar</Text>
-              <Text style={s.reviewSub} numberOfLines={1}>{review.count ? `Bu gün ${review.count} ifadə` : 'Səhvlərin burada toplanacaq'}</Text>
+              <Text style={s.reviewSub} numberOfLines={1}>{review.sub ?? (review.count ? `Bu gün ${review.count} ifadə` : 'Səhvlərin burada toplanacaq')}</Text>
             </View>
             <Pop accessibilityRole="button" accessibilityLabel="Gündəlik təkrara başla" onPress={() => { tapHaptic(); onReview(); }} style={s.reviewBtn}>
               <LinearGradient colors={['#F97316', '#EA580C']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[StyleSheet.absoluteFill, { borderRadius: 18 }]} />

@@ -51,13 +51,14 @@ const row = (v, key) => v.rows.find(r => r.key === key);
   v = V.planView(f);
   const p = f.plan;
   assert.equal(v.state, 'today');
-  assert.equal(v.totalTasks, p.review + p.extra + p.weak + (p.newPart ? part.tasks : 0), 'total = every planned task');
+  assert.deepEqual([p.review, p.extra, p.weak, p.newPart], [8, 4, 1, false], 'the plan of this day (8 due, 4 refresh, 1 weak; the part waits)');
+  assert.equal(v.count, '0 / 13 tapşırıq');
   assert.equal(v.title, `~${p.minutes.total} dəqiqə`); assert.equal(v.home.line, `Bugünkü plan · ~${p.minutes.total} dəq`); assert.equal(v.home.count, v.count);
   assert.equal(row(v, 'review').title, `${p.review + p.extra} təkrar`);
-  assert.match(row(v, 'review').why, /3 ifadənin günü keçib/);
+  assert.match(row(v, 'review').why, /3 ifadənin günü artıq keçib./);
   assert.equal(row(v, 'weak').short, `“am / is / are” · ${p.minutes.weak} dəq`);
   assert.equal(row(v, 'weak').why, 'Son cavablarında “am / is / are” mövzusunda səhv var. Eyni qaydadan, başqa vəziyyətdə 1 tapşırıq.');
-  assert.ok(sum(v) <= 600 + 1e-9 || p.minutes.total > 10, 'the bar never shows more than the day unless the part makes it longer');
+  assert.equal(sum(v), 600, 'the bar is the chosen day');
   assert.deepEqual(v.button, { label: 'Planı başla', target: 'review' }, 'review first');
 
   // ── forced part (2+ days without one) ──
@@ -92,8 +93,8 @@ const row = (v, key) => v.rows.find(r => r.key === key);
   assert.equal(row(v, 'part').title, 'Yeni hissə keçildi');
   assert.deepEqual(v.button, { label: 'Bir az da təkrar', target: 'review' }, 'more review is voluntary');
   assert.equal(v.home.line, 'Bugünkü plan bitdi');
-  v = V.planView({ ...f, dueTotal: 0, plan: { ...f.plan } });
-  assert.equal(v.button, undefined, 'nothing due: no button');
+  v = V.planView(facts({ due: 0, done: { review: 8, reviewSeconds: 340, partSeconds: 260 } }, { log }));
+  assert.equal(v.state, 'done'); assert.equal(v.button, undefined, 'nothing due: no button');
 
   // ── nothing to do (no due, no part ready) ──
   v = V.planView({ ...facts({ due: 0 }), part: undefined, plan: P.dailyPlan({ minutes: 10, secondsPerTask: 30, due: 0, weak: 0, daysSinceNew: 1 }), left: undefined });
@@ -114,6 +115,7 @@ const row = (v, key) => v.rows.find(r => r.key === key);
     const x = V.planView(facts(input, { daysSinceNew: days, log: doneReview ? { answered: doneReview, right: doneReview, review: doneReview, reviewSeconds: doneReview * 30 } : undefined }));
     const q = P.dailyPlan({ minutes, secondsPerTask: 30, due, weak, daysSinceNew: days, part: { lessonId: 'x', tasks: 5, seconds: 240 }, done: input.done });
     assert.equal(x.totalTasks - x.doneTasks, q.review + q.extra + q.weak + (q.newPart ? 5 : 0));
+    assert.ok(Math.abs(sum(x) - Math.max(minutes * 60, (doneReview * 30) + (q.review + q.weak + q.extra) * 30 + (q.newPart ? 240 : 0))) < 1e-9, 'the bar = the day (or longer only by a whole part)');
     assert.ok(x.bar.every(b => b.seconds > 0) && x.rows.length >= 2);
     if (q.review + q.weak > 0) assert.equal(x.button.target, 'review'); else if (q.newPart) assert.equal(x.button.target, 'part');
     for (const r of x.rows) assert.ok(!/undefined|NaN|Infinity/.test(r.title + r.short + (r.why ?? '')), `clean text: ${r.title}`);
@@ -121,6 +123,15 @@ const row = (v, key) => v.rows.find(r => r.key === key);
   }
   // No suffix glued to a quoted name (“Sual qurmaq”-də would be wrong Azerbaijani).
   assert.ok(!/”-/.test(fs.readFileSync(path.join(__dirname, '../src/utils/planView.ts'), 'utf8')) && !/”-/.test(fs.readFileSync(path.join(__dirname, '../src/components/design/ExtraOffer.tsx'), 'utf8')));
+
+  // ── the plan with the session's real picks: places with no task to fill go back, minutes and spread follow ──
+  let q = P.dailyPlan({ minutes: 10, secondsPerTask: 30, due: 2, weak: 2, daysSinceNew: 0, part: { lessonId: 'x', tasks: 5, seconds: 240 } });
+  assert.deepEqual([q.review, q.weak, q.extra], [2, 2, 4]);
+  q = V.withPicks(q, { review: 2, weak: 1, extra: 0 }, 30, 2, 240);
+  v = V.planView({ ...facts({ due: 2 }), plan: q });
+  assert.equal(row(v, 'review').title, '2 təkrar'); assert.ok(!/köhnə tapşırıq/.test(row(v, 'review').why), 'no refresh promised when none was found');
+  assert.equal(v.count, `0 / ${2 + 1 + (q.newPart ? 5 : 0)} tapşırıq`); assert.equal(q.minutes.review, 1); assert.equal(q.spread, false);
+  assert.equal(V.withPicks(q, { review: 6, weak: 0, extra: 0 }, 30, 9).spread, true);
 
   // ── İrəliləyiş ──
   const now = Date.UTC(2026, 11, 9, 12), day = 864e5;
@@ -161,7 +172,8 @@ const row = (v, key) => v.rows.find(r => r.key === key);
   const screen = src('src/components/plan/PlanScreen.tsx');
   assert.match(screen, /useFocusEffect\(refresh\)/, 'the plan is read again when the screen comes back');
   assert.match(screen, /params: \{ id: data\.part\.lessonId, from: 'plan' \}/); assert.match(screen, /params: \{ id: 'review', from: 'plan' \}/);
-  assert.match(screen, /JSON\.stringify\(\{ \.\.\.saved, minutes: m, goal: g \}\)/, '“Planı dəyiş” keeps the other preferences');
+  assert.match(screen, /JSON\.stringify\(\{ \.\.\.saved, minutes: m, \.\.\.\(g \? \{ goal: g \} : \{\}\) \}\)/, '“Planı dəyiş” keeps the other preferences; no goal is invented');
+  assert.match(screen, /plannedToday\(\)/, 'the screen shows the plan with the session’s real picks');
   assert.match(screen, /<AnalysisCards \/>/, 'Analiz cards stay under İrəliləyiş');
   const session = src('src/app/lesson/session.tsx');
   assert.match(session, /params\.from === 'plan' && router\.canGoBack\(\) \? \(\) => router\.back\(\) : undefined/);
@@ -174,7 +186,8 @@ const row = (v, key) => v.rows.find(r => r.key === key);
   assert.match(dl, /usePlanStore\.getState\(\)\.partDone\(lessonClock\.current\.sum, lessonTaskIds\(lesson\)\.required\.length\)/);
   const home = src('src/components/home/IslandHome.tsx');
   assert.match(home, /const REVIEW_H = 84 \+ PLAN_ROW_H;/, 'the map leaves room for the plan line');
-  assert.match(src('src/components/home/ApprovedHome.tsx'), /review=\{\{ count: plan\?\.review \?\? reviewCount \}\}/);
+  assert.match(src('src/components/home/ApprovedHome.tsx'), /review=\{\{ count: plan\?\.review \?\? reviewCount, sub: plan\?\.sub \}\}/);
+  assert.match(src('src/components/home/ApprovedHome.tsx'), /review: p\.review > 0 \? p\.review \+ p\.weak \+ p\.extra : undefined/, 'the card count = the session length');
   assert.match(src('src/data/reviewSession.ts'), /id: `\$\{extra \? 'extra' : 'review'\}:\$\{today\}`/);
 
   console.log('check-plan-screen: Planım rows, counts, bar, button, forecast, İrəliləyiş lists, today facts, wiring, “Bir az da məşq”.');
