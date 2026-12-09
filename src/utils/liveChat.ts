@@ -27,7 +27,7 @@ function stableHash(value: string): number {
 export function liveChatOptions(task: Pick<MatchTask, 'id' | 'rows' | 'extra'>, turnIndex: number): string[] {
   const row = task.rows[turnIndex];
   if (!row) return [];
-  const right = row.az;
+  const right = row.az.trim();
   const seen = new Set<string>([right]);
   const distractors: string[] = [];
   const push = (candidate: string) => {
@@ -38,10 +38,6 @@ export function liveChatOptions(task: Pick<MatchTask, 'id' | 'rows' | 'extra'>, 
   };
   for (const r of task.rows.slice(turnIndex + 1)) push(r.az);
   for (const x of task.extra ?? []) push(x);
-  // Safety fallback if a future task has no extra on its final turn: keep at least 2 options.
-  if (distractors.length === 0) {
-    for (const r of task.rows.slice(0, turnIndex)) push(r.az);
-  }
   const picked = [right, ...distractors.slice(0, 2)];
   return picked.sort((a, b) => {
     const diff = stableHash(`${task.id}:${turnIndex}:${a}`) - stableHash(`${task.id}:${turnIndex}:${b}`);
@@ -75,13 +71,13 @@ export function liveChatWrongReact(
   return originOrder >= SORRY_TAUGHT_ORDER ? DEFAULT_WRONG_REACT : undefined;
 }
 
-/** Human-readable speaker label shown above a bubble or on a call card. */
+/** Human-readable speaker label shown above a bubble (empty for unnamed `other` so prompt roles are never contradicted). */
 export function speakerLabel(who: Who | 'me' | undefined): string {
   if (who === 'G') return characterAz('girl');
   if (who === 'B') return characterAz('boy');
   if (who === 'F') return characterAz('friend');
   if (who === 'me') return 'Sən';
-  return 'Yeni tanış';
+  return '';
 }
 
 /** Resolves caller avatar & display name for a Zəng card without altering audio voice mappings. */

@@ -55,11 +55,14 @@ export function LiveChat({
   const row = task.rows[activeIndex];
   const options = useMemo(() => liveChatOptions(task, activeIndex), [task, activeIndex]);
   const who: Who = row?.from && row.from !== 'me' ? row.from : 'other';
+  const whoLabel = speakerLabel(who);
+  const lastDone = done.length ? done[done.length - 1] : undefined;
+  const earlierDoneCount = Math.max(0, done.length - 1);
   const stepText = `${finished ? total : activeIndex + 1} / ${total}`;
   const showOptions = !finished && !wrong;
 
   return (
-    <View style={{ gap: dense ? 8 : 12 }}>
+    <View style={{ gap: dense ? 6 : 12 }}>
       <View style={[s.card, shadow]}>
         {/* Generic header: “Söhbət” + N / M + step dots (never a single person's name) */}
         <View style={[s.head, dense && s.headDense]}>
@@ -88,12 +91,13 @@ export function LiveChat({
           <View style={[s.body, s.bodyTight]}>
             {done.map((item, idx) => {
               const itemWho: Who = item.from && item.from !== 'me' ? item.from : 'other';
+              const itemName = speakerLabel(itemWho);
               return (
                 <View key={item.en} style={[s.miniPair, idx === done.length - 1 && s.miniPairLast]}>
                   <View style={s.miniLeft}>
                     <Avatar who={itemWho} size={dense ? 22 : 26} />
                     <View style={{ flex: 1, minWidth: 0 }}>
-                      <Text style={s.miniWho} numberOfLines={1}>{speakerLabel(itemWho)}</Text>
+                      {itemName ? <Text style={s.miniWho} numberOfLines={1}>{itemName}</Text> : null}
                       <Text style={s.miniQ} numberOfLines={1}>{nameSlot(item.en)}</Text>
                     </View>
                   </View>
@@ -107,25 +111,34 @@ export function LiveChat({
           </View>
         ) : (
           <View style={[s.body, (dense || Boolean(wrong)) && s.bodyTight]}>
-            {/* Earlier completed turns compressed into crisp green strips so 360x640 never scrolls */}
-            {done.map(item => {
-              const itemWho: Who = item.from && item.from !== 'me' ? item.from : 'other';
+            {/* Completed turns collapse to a single strip (latest turn + “✓ N” counter for earlier ones) so 360×640 never scrolls;
+                hidden while dense wrong-feedback sheet is open so the wrong turn + reaction bubble stay uncovered. */}
+            {lastDone && !(dense && wrong) ? (() => {
+              const itemWho: Who = lastDone.from && lastDone.from !== 'me' ? lastDone.from : 'other';
+              const itemName = speakerLabel(itemWho);
               return (
-                <View key={item.en} style={s.doneStrip}>
-                  <Icon name="check" size={12} color={d.greenText} stroke={3} />
+                <View style={s.doneStrip}>
+                  {earlierDoneCount > 0 ? (
+                    <View style={s.doneCountBadge} accessibilityLabel={`${earlierDoneCount} əvvəlki növbə tamamlanıb`}>
+                      <Icon name="check" size={10} color={d.greenText} stroke={3} />
+                      <Text style={s.doneCountText}>{earlierDoneCount}</Text>
+                    </View>
+                  ) : (
+                    <Icon name="check" size={12} color={d.greenText} stroke={3} />
+                  )}
                   <Text style={s.doneStripText} numberOfLines={1}>
-                    {speakerLabel(itemWho)}: {nameSlot(item.en)} → {nameSlot(item.az)}
+                    {itemName ? `${itemName}: ` : ''}{nameSlot(lastDone.en)} → {nameSlot(lastDone.az)}
                   </Text>
                 </View>
               );
-            })}
+            })() : null}
 
             {/* Current incoming speaker turn */}
             {row ? (
               <Reanimated.View key={row.en} entering={FadeInDown.duration(220)} style={s.inRow}>
                 <Avatar who={who} size={dense || wrong ? 28 : 34} />
                 <View style={s.inCol}>
-                  <Text style={s.speaker}>{speakerLabel(who)}</Text>
+                  {whoLabel ? <Text style={s.speaker}>{whoLabel}</Text> : null}
                   <View style={[s.inBubble, (dense || Boolean(wrong)) && s.inBubbleCompact]}>
                     <TapText
                       text={row.en}
@@ -155,9 +168,8 @@ export function LiveChat({
                 </View>
                 {wrongReact ? (
                   <Reanimated.View entering={FadeInDown.duration(220)} style={s.inRow}>
-                    <Avatar who={who} size={dense ? 26 : 28} />
+                    <Avatar who={who} size={dense ? 24 : 28} />
                     <View style={s.inCol}>
-                      <Text style={s.speaker}>{speakerLabel(who)}</Text>
                       <View style={[s.inBubble, s.inBubbleCompact, s.reactBubble]}>
                         <Text style={[s.bubbleText, s.bubbleTextCompact]}>{wrongReact}</Text>
                         {onSay ? (
@@ -175,13 +187,13 @@ export function LiveChat({
               </>
             ) : pick ? (
               <View style={s.outRow}>
-                <View style={s.outPicked}>
-                  <Text style={s.outPickedText}>{nameSlot(pick)}</Text>
+                <View style={[s.outPicked, dense && s.outCompact]}>
+                  <Text style={[s.outPickedText, dense && s.outCompactText]}>{nameSlot(pick)}</Text>
                 </View>
               </View>
             ) : (
-              <View style={s.outWaiting}>
-                <Text style={s.outWaitingText}>Cavabın…</Text>
+              <View style={[s.outWaiting, dense && s.outCompact]}>
+                <Text style={[s.outWaitingText, dense && s.outCompactText]}>Cavabın…</Text>
               </View>
             )}
           </View>
@@ -190,12 +202,13 @@ export function LiveChat({
 
       {/* Up to 3 reply choices (hidden while wrong/finished ResultPanel is up so chat is never covered) */}
       {showOptions ? (
-        <View style={{ gap: dense ? 6 : 10 }}>
+        <View style={{ gap: dense ? 5 : 10 }}>
           {options.map(opt => (
             <ChoiceOption
               key={opt}
               label={opt}
               selected={pick === opt}
+              compact={dense}
               onPress={() => onPick(opt)}
             />
           ))}
@@ -224,13 +237,19 @@ const s = StyleSheet.create({
   dotActive: { width: 16, backgroundColor: d.purple },
   dotTodo: { width: 7, backgroundColor: '#CBD5E1' },
   body: { paddingHorizontal: 12, paddingVertical: 10, gap: 8 },
-  bodyTight: { paddingHorizontal: 10, paddingVertical: 7, gap: 5 },
+  bodyTight: { paddingHorizontal: 10, paddingVertical: 5, gap: 4 },
   doneStrip: {
     flexDirection: 'row', alignItems: 'center', gap: 6,
-    paddingHorizontal: 9, paddingVertical: 4, borderRadius: 10,
+    paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10,
     backgroundColor: '#ECFDF5', borderWidth: 1, borderColor: '#A7F3D0',
   },
-  doneStripText: { flex: 1, color: d.greenText, fontSize: 12.5, lineHeight: 16, ...font.bold },
+  doneCountBadge: {
+    flexDirection: 'row', alignItems: 'center', gap: 2,
+    paddingHorizontal: 5, paddingVertical: 1, borderRadius: 999,
+    backgroundColor: '#D1FAE5',
+  },
+  doneCountText: { color: d.greenText, fontSize: 11, lineHeight: 14, ...font.extrabold },
+  doneStripText: { flex: 1, color: d.greenText, fontSize: 12, lineHeight: 16, ...font.bold },
   inRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
   inCol: { flex: 1, alignItems: 'flex-start', minWidth: 0 },
   speaker: { color: d.inkSoft, fontSize: 11.5, lineHeight: 14, ...font.bold, marginBottom: 2, marginLeft: 2 },
@@ -259,6 +278,8 @@ const s = StyleSheet.create({
     borderWidth: 1.5, borderStyle: 'dashed', borderColor: d.violet, backgroundColor: '#FFFFFF',
   },
   outWaitingText: { color: d.violet, fontSize: 15, lineHeight: 20, ...font.bold },
+  outCompact: { paddingHorizontal: 12, paddingVertical: 4 },
+  outCompactText: { fontSize: 14, lineHeight: 18 },
   miniPair: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8,
     paddingVertical: 5, borderBottomWidth: 1, borderBottomColor: '#EAE8F3',
