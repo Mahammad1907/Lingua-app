@@ -114,7 +114,8 @@ export interface DragTask extends BaseTask {
   type: 'drag'; audio?: string; people: { id: string; label?: string }[]; chips: string[]; answers: Record<string, string>;
   /** “Səhnəyə qoy” (9 Dec 2026, approved mockup): the items (people = item ids from SCENE_ITEMS, label = the English word)
    *  are put on a code-drawn room; the chips are the room's places (English, keys of ROOM_PLACES in src/data/scenePlaces.ts).
-   *  answers = item id → place. A place holds one item; places without an item stay empty. No Kömək on this screen. */
+   *  answers = item id → place. A place holds one item; places without an item stay empty. No Kömək on this screen,
+   *  so `hint` is never shown there (kept: every task has one, check-unit5/check-new-screens). */
   scene?: 'room';
   /** “Səhnəyə qoy”: the whole sentence per item (item id → sentence), heard again after a correct answer. */
   say?: Record<string, string>;

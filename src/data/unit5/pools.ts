@@ -100,11 +100,11 @@ export const unit5Pools: Record<string, TaskWithReview[]> = {
       sceneTask('Əşyalar haradadır?', 'Açarlar stulun altındadır, eynək masanın üstündədir.', '{B} kağıza yazıb: “Your keys are under the chair. Your glasses are on the table.”\nƏşyaları qeyddəki yerə qoy.',
         'under — altında, on — üstündə; sonra yer gəlir: the table, the chair.',
         { keys: ['keys', 'under the chair', 'Your keys are under the chair.'], glasses: ['glasses', 'on the table', 'Your glasses are on the table.'] },
-        ex('Your keys are under the chair. Your glasses are on the table.', 'Çox əşya — are; under — altında, on — üstündə.', 'Your keys are under the chair. — açarların stulun altındadır.', "Where are my keys? — They're under the chair.")),
+        ex('Your keys are under the chair. Your glasses are on the table.', 'under — altında, on — üstündə; sonra yer: the table, the chair.', 'Your keys are under the chair. — açarların stulun altındadır.', "Where are my keys? — They're under the chair.")),
       sceneTask('Əşyalar haradadır?', 'Eynək masanın altındadır, açarlar stulun üstündədir.', '{F} kağıza yazıb: “Your glasses are under the table. Your keys are on the chair.”\nƏşyaları qeyddəki yerə qoy.',
         'under — altında, on — üstündə; sonra yer gəlir: the table, the chair.',
         { glasses: ['glasses', 'under the table', 'Your glasses are under the table.'], keys: ['keys', 'on the chair', 'Your keys are on the chair.'] },
-        ex('Your glasses are under the table. Your keys are on the chair.', 'Çox əşya — are; under — altında, on — üstündə.', 'Your glasses are under the table. — eynəyin masanın altındadır.', "Where are my glasses? — They're under the table."))),
+        ex('Your glasses are under the table. Your keys are on the chair.', 'under — altında, on — üstündə; sonra yer: the table, the chair.', 'Your glasses are under the table. — eynəyin masanın altındadır.', "Where are my glasses? — They're under the table."))),
   ],
 
   // Dərs 5 — It's black. · What color is it? · white · red · blue · green · brown; rəng tək işlənir.

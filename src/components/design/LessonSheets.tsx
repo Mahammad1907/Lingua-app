@@ -124,7 +124,8 @@ export function ExplainSheet({ visible, parts, onClose, onReport, onSay }: { vis
   const part = ({ label, explain }: { label: string; explain: NonNullable<Graded['explain']> }, pi: number) => {
     // Word by word: the first accepted English answer, each word with its meaning and job.
     const right = englishSentence(explain.answers.split(/\s+\/\s+|;\s*/)[0]);
-    const mine = englishSentence(explain.yourAnswer);
+    // Slot answers (“phone — on the table; key — …”) are not a sentence: no word-by-word diff for them.
+    const mine = /\s—\s/.test(explain.yourAnswer) ? undefined : englishSentence(explain.yourAnswer);
     const rightSet = new Set((right ?? []).map(w => w.toLowerCase()));
     const yours = mine && right ? <Text style={ds.strong}>{mine.map((w, i) => {
       const lw = w.toLowerCase(); const extra = !rightSet.has(lw); const moved = !extra && right[i]?.toLowerCase() !== lw;

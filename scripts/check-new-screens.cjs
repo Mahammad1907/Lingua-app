@@ -99,7 +99,7 @@ const { ROOM_PLACES, SCENE_ITEMS } = require('../src/data/scenePlaces.ts');
 let scenes = 0;
 for (const l of designLessons) for (const c of [...l.cards, ...(l.pool ?? [])]) {
   if (c.type !== 'drag' || !c.scene) continue;
-  for (const t of [c, { ...c, ...c.review }]) {
+  for (const t of [c, L.reviewTask(l, c.id)]) {
     const where = `${l.id} ${c.id}${t === c ? '' : ' review'}`; scenes++;
     assert.equal(t.scene, 'room', `${where}: scene is the room`);
     for (const ch of t.chips) assert.ok(ROOM_PLACES[ch], `${where}: “${ch}” is a room place`);
