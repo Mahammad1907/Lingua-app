@@ -178,6 +178,21 @@ export function SheetOption({ label, icon, note, onPress, highlight }: { label: 
   </View>;
 }
 
+/** Shared audio controls (speed pill + purple ▶/⏸, with optional inline GlowLine) used by AudioPanel and CallPanel. */
+function AudioBar({ playing, onPlay, rate, onRate, waveHeight }: {
+  playing: boolean; onPlay: () => void; rate: number; onRate: () => void; waveHeight?: number;
+}) {
+  return <>
+    {waveHeight ? <View style={{ flex: 1, minWidth: 0 }}><GlowLine active={playing} rate={rate} height={waveHeight} /></View> : null}
+    <Pressable accessibilityRole="button" accessibilityLabel={`Sürət ${rate}x. Dəyişmək üçün toxun`} onPress={() => { tapHaptic(); onRate(); }} hitSlop={6} style={({ pressed }) => [s.slowPill, s.slowPillSmall, pressed && { opacity: .8 }]}>
+      <Text style={s.slowPillText}>{rate}x</Text>
+    </Pressable>
+    <Pop accessibilityRole="button" accessibilityLabel={playing ? 'Dinləmə gedir' : 'Səsi dinlə'} onPress={() => { tapHaptic(); onPlay(); }} style={[s.play, s.playSmall, !playing && { paddingLeft: 3 }]}>
+      <Icon name={playing ? 'pause' : 'play'} size={24} color="#fff" />
+    </Pop>
+  </>;
+}
+
 /** THE audio card, shared by every listening / speaking screen (one row since 28 Nov 2026): avatar badge, bold title +
  *  muted subtitle with the length, the speed pill (1x → 0.75x → 0.5x → 1.25x) and purple ▶/⏸; the Glow Line below. */
 export function AudioPanel({ playing, onPlay, avatar, name, title, sub, seconds, rate = 1, onRate }: { playing: boolean; onPlay: () => void; avatar?: ReactNode; name?: string;
@@ -197,12 +212,7 @@ export function AudioPanel({ playing, onPlay, avatar, name, title, sub, seconds,
         {!title && name ? <Text style={s.audioName} numberOfLines={1}>{resolveNames(name)}</Text> : null}
         <Text style={name && !title ? s.audioSub : s.audioName} numberOfLines={1}>{resolveNames(subtitle)} · <Text accessibilityLabel={`Uzunluq ${total} saniyə`}>{mm}</Text></Text>
       </View>
-      <Pressable accessibilityRole="button" accessibilityLabel={`Sürət ${rate}x. Dəyişmək üçün toxun`} onPress={() => { tapHaptic(); onRate(); }} hitSlop={6} style={({ pressed }) => [s.slowPill, s.slowPillSmall, pressed && { opacity: .8 }]}>
-        <Text style={s.slowPillText}>{rate}x</Text>
-      </Pressable>
-      <Pop accessibilityRole="button" accessibilityLabel={playing ? 'Dinləmə gedir' : 'Səsi dinlə'} onPress={() => { tapHaptic(); onPlay(); }} style={[s.play, s.playSmall, !playing && { paddingLeft: 3 }]}>
-        <Icon name={playing ? 'pause' : 'play'} size={24} color="#fff" />
-      </Pop>
+      <AudioBar playing={playing} onPlay={onPlay} rate={rate} onRate={onRate} />
     </View>
     {title ? <View>{title}</View> : null}
     <GlowLine active={playing} rate={rate} height={dense ? 16 : 22} />
@@ -218,11 +228,11 @@ export function CallPanel({ playing, heard, onPlay, avatar, name, kindLabel, sec
   const total = Math.max(1, Math.round((seconds ?? 2) / rate));
   const mm = `0:${String(total).padStart(2, '0')}`;
   const dense = useContext(DenseFit);
-  return <View style={[s.audio, dense && { paddingTop: 10, paddingBottom: 6, gap: 6 }, shadow]}>
-    <View style={[s.callHero, dense && { gap: 10 }]}>
+  return <View style={[s.audio, dense && { paddingTop: 8, paddingBottom: 6, gap: 4 }, shadow]}>
+    <View style={[s.callHero, dense && { gap: 8 }]}>
       <View style={[s.callAvatarWrap, !heard && s.callHalo]}>{avatar}</View>
-      <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
-        <Text style={[s.callName, dense && { fontSize: 17, lineHeight: 21 }]} numberOfLines={1}>{resolveNames(name)}</Text>
+      <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+        <Text style={[s.callName, dense && { fontSize: 16.5, lineHeight: 20 }]} numberOfLines={1}>{resolveNames(name)}</Text>
         <View style={s.callMetaRow}>
           <View style={s.callBadge}>
             <Icon name="phone" size={11} color={d.purple} />
@@ -230,18 +240,16 @@ export function CallPanel({ playing, heard, onPlay, avatar, name, kindLabel, sec
           </View>
           <Text style={s.callTime} accessibilityLabel={`Uzunluq ${total} saniyə`}>{mm}</Text>
         </View>
-        {transcript ? <View style={s.callTranscript}>{transcript}</View> : null}
+        {!dense && transcript ? <View style={s.callTranscript}>{transcript}</View> : null}
       </View>
+      {dense ? <AudioBar playing={playing} onPlay={onPlay} rate={rate} onRate={onRate} /> : null}
     </View>
-    <View style={s.callAudioBar}>
-      <View style={{ flex: 1, minWidth: 0 }}><GlowLine active={playing} rate={rate} height={dense ? 16 : 20} /></View>
-      <Pressable accessibilityRole="button" accessibilityLabel={`Sürət ${rate}x. Dəyişmək üçün toxun`} onPress={() => { tapHaptic(); onRate(); }} hitSlop={6} style={({ pressed }) => [s.slowPill, s.slowPillSmall, pressed && { opacity: .8 }]}>
-        <Text style={s.slowPillText}>{rate}x</Text>
-      </Pressable>
-      <Pop accessibilityRole="button" accessibilityLabel={playing ? 'Dinləmə gedir' : 'Səsi dinlə'} onPress={() => { tapHaptic(); onPlay(); }} style={[s.play, s.playSmall, !playing && { paddingLeft: 3 }]}>
-        <Icon name={playing ? 'pause' : 'play'} size={22} color="#fff" />
-      </Pop>
-    </View>
+    {dense && transcript ? <View style={s.callTranscript}>{transcript}</View> : null}
+    {dense ? <GlowLine active={playing} rate={rate} height={14} /> : (
+      <View style={s.callAudioBar}>
+        <AudioBar playing={playing} onPlay={onPlay} rate={rate} onRate={onRate} waveHeight={20} />
+      </View>
+    )}
   </View>;
 }
 
@@ -261,7 +269,8 @@ export function SituationCard({ lines, dense: denseProp, who }: { lines: string[
   </View>;
 }
 
-export function ChoiceOption({ label, selected, state, onPress, disabled, renderLabel }: { label: string; selected: boolean; state?: 'correct' | 'wrong'; onPress: () => void; disabled?: boolean;
+export function ChoiceOption({ label, selected, state, onPress, disabled, compact, renderLabel }: { label: string; selected: boolean; state?: 'correct' | 'wrong'; onPress: () => void; disabled?: boolean;
+  /** Tighter 44 px row for dense multi-element screens like Canlı söhbət on 360×640. */ compact?: boolean;
   /** Draws the label itself in the option's text style (8 Dec 2026: an option with a highlighted new word, TapText). */ renderLabel?: (style: any) => ReactNode }) {
   const border = state === 'wrong' ? d.red : state === 'correct' ? d.green : selected ? d.purple : d.borderStrong;
   // Selecting springs the card 0.98 → 1 and fades the purple border/tint in (25 Nov 2026).
@@ -273,11 +282,12 @@ export function ChoiceOption({ label, selected, state, onPress, disabled, render
   const a = useAnimatedStyle(() => ({ transform: [{ scale: k.value }] }));
   const glow = useAnimatedStyle(() => ({ opacity: tint.value }));
   const dense = useContext(DenseFit);
+  const textStyle = compact ? [s.choiceText, s.choiceTextCompact] : s.choiceText;
   return <APressable accessibilityRole="radio" accessibilityState={{ selected, disabled }} accessibilityLabel={label} disabled={disabled} onPress={() => { tapHaptic(); onPress(); }}
-    style={[s.choice, dense && { minHeight: 50, paddingVertical: 6 }, { borderColor: border }, state && { borderWidth: 2 }, selected && !state && { borderWidth: 2 }, a]}>
+    style={[s.choice, dense && { minHeight: 50, paddingVertical: 6 }, compact && s.choiceCompact, { borderColor: border }, state && { borderWidth: 2 }, selected && !state && { borderWidth: 2 }, a]}>
     {!state ? <Reanimated.View pointerEvents="none" style={[s.choiceTint, glow]} /> : null}
-    <View style={[s.radio, selected && { borderColor: border }]}>{selected ? <View style={[s.radioDot, { backgroundColor: border }]} /> : null}</View>
-    {renderLabel ? renderLabel(s.choiceText) : <Text style={s.choiceText}>{nameSlot(label)}</Text>}
+    <View style={[s.radio, compact && s.radioCompact, selected && { borderColor: border }]}>{selected ? <View style={[s.radioDot, compact && s.radioDotCompact, { backgroundColor: border }]} /> : null}</View>
+    {renderLabel ? renderLabel(textStyle) : <Text style={textStyle}>{nameSlot(label)}</Text>}
   </APressable>;
 }
 
@@ -387,9 +397,13 @@ const s = StyleSheet.create({
   choiceTint: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderRadius: radius.field - 1, backgroundColor: d.purpleTint },
   send: { position: 'absolute', right: 8, top: 8, bottom: 8, aspectRatio: 1, borderRadius: 999, backgroundColor: d.purple, alignItems: 'center', justifyContent: 'center' },
   choice: { flexDirection: 'row', alignItems: 'center', gap: 16, minHeight: 64, paddingHorizontal: 20, borderRadius: radius.field, borderWidth: 1, backgroundColor: d.surface, overflow: 'hidden' },
+  choiceCompact: { minHeight: 44, paddingVertical: 4, paddingHorizontal: 14, gap: 12 },
   radio: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: d.borderStrong, alignItems: 'center', justifyContent: 'center' },
+  radioCompact: { width: 22, height: 22, borderRadius: 11 },
   radioDot: { width: 14, height: 14, borderRadius: 7 },
+  radioDotCompact: { width: 11, height: 11, borderRadius: 5.5 },
   choiceText: { color: d.ink, fontSize: 19, ...font.bold, flex: 1 },
+  choiceTextCompact: { fontSize: 16.5, lineHeight: 21 },
   fieldFocus: { borderWidth: 2, borderColor: d.purple, shadowColor: d.violetLight, shadowOpacity: 0.22, shadowRadius: 10, shadowOffset: { width: 0, height: 0 }, elevation: 2 },
   field: { minHeight: 60, borderRadius: 18, borderWidth: 1, borderColor: d.border, backgroundColor: '#FFFFFF', paddingHorizontal: 20, fontSize: 20, color: d.ink, ...font.semibold },
   card: { borderRadius: radius.card, borderWidth: 1, borderColor: d.border, backgroundColor: d.surface, padding: 16 },
