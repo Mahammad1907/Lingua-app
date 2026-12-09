@@ -39,6 +39,9 @@ export const WEAK_TASKS = 2;
 export const FULL_UNDER = 0.4;
 /** A new part comes at least every this many days, however heavy the review (progress never stops). */
 export const NEW_AT_LEAST_EVERY = 2;
+/** Refresh extras of the daily review (faded skills + due Lüğətim words: smartReview SKILL_MAX + WORD_MAX); they take
+ *  only time that is left over. */
+export const REFRESH_TASKS = 4;
 
 export interface NextPart {
   lessonId: string;
@@ -59,9 +62,13 @@ export interface DailyPlanInput {
   daysSinceNew: number;
   /** The next lesson part; undefined when the course has none ready. */
   part?: NextPart;
+  /** Already done today: review answers and, when a new part was finished today, its measured seconds. */
+  done?: { review: number; partSeconds?: number };
 }
 export interface DailyPlan {
   review: number; weak: number;
+  /** Refresh extras (faded skill / due word tasks) in the leftover time; they ride with the review. */
+  extra: number;
   /** The next part comes today (whole). */
   newPart: boolean;
   /** True when it comes only because NEW_AT_LEAST_EVERY days passed without one. */
@@ -74,29 +81,36 @@ export interface DailyPlan {
 
 export function dailyPlan(i: DailyPlanInput): DailyPlan {
   const sec = Number.isFinite(i.secondsPerTask) && i.secondsPerTask > 0 ? i.secondsPerTask : TASK_SECONDS;
-  const budget = i.minutes * 60;
+  // What was already done today comes off the day (the order of review and part does not change the day's length).
+  const doneReview = i.done?.review ?? 0, partDone = i.done?.partSeconds !== undefined;
+  const budget = Math.max(0, i.minutes * 60 - doneReview * sec - (i.done?.partSeconds ?? 0));
   const fit = (seconds: number) => Math.max(0, Math.floor(seconds / sec));
+  // At least one due task a day — unless some review was already done today.
+  const least = doneReview > 0 ? 0 : 1;
   // Weak-place tasks ride with the review, so they come only on a day with review (smartReview needs a due task).
   const weakFor = (review: number, room: number) => review > 0 ? Math.max(0, Math.min(WEAK_TASKS, i.weak, room - review)) : 0;
-  let review = Math.min(i.due, Math.max(1, fit(budget)));
+  let review = Math.min(i.due, Math.max(least, fit(budget)));
   let weak = weakFor(review, fit(budget));
   const used = (review + weak) * sec;
   let newPart = false, forced = false;
-  if (i.part) {
-    // A day with no review takes the whole part, even one longer than the chosen time (a part cannot be split).
-    if (review + weak === 0 || (used <= budget * FULL_UNDER && used + i.part.seconds <= budget)) newPart = true;
+  // One new part a day: after it is done, the rest of the day is review.
+  if (i.part && !partDone) {
+    // A day with no review takes the whole part, even one longer than the chosen time (a part cannot be split) — unless
+    // the day is already used up.
+    if ((review + weak === 0 && budget > 0) || (used <= budget * FULL_UNDER && used + i.part.seconds <= budget)) newPart = true;
     else if (i.daysSinceNew >= NEW_AT_LEAST_EVERY) {
       newPart = forced = true;
       // Missed days (4.4): the review makes room for the part; at least one due task stays.
       const room = fit(budget - i.part.seconds);
-      review = Math.min(review, Math.max(i.due > 0 ? 1 : 0, room));
+      review = Math.min(review, Math.max(i.due > 0 ? least : 0, room));
       weak = weakFor(review, room);
     }
   }
   const newSeconds = newPart && i.part ? i.part.seconds : 0;
+  const extra = review > 0 ? Math.min(REFRESH_TASKS, fit(budget - (review + weak) * sec - newSeconds)) : 0;
   const mins = (s: number) => s > 0 ? Math.ceil(s / 60) : 0;
-  return { review, weak, newPart, forced, spread: i.due > review,
-    minutes: { review: mins(review * sec), weak: mins(weak * sec), new: mins(newSeconds), total: mins((review + weak) * sec + newSeconds) } };
+  return { review, weak, extra, newPart, forced, spread: i.due > review,
+    minutes: { review: mins((review + extra) * sec), weak: mins(weak * sec), new: mins(newSeconds), total: mins((review + weak + extra) * sec + newSeconds) } };
 }
 
 /** Whole days from `fromDay` to `today` (both local YYYY-MM-DD); Infinity without a day. */
@@ -125,7 +139,9 @@ export const goalFits = (context: PlanContext | undefined, goal: GoalId | undefi
 
 // ── 4.5 The week ───────────────────────────────────────────────────────────────────────────────────────
 /** Verified independent answers of one day (the same answers error kinds count — never unverified or Köməklə). */
-export interface DayLog { answered: number; right: number }
+export interface DayLog { answered: number; right: number;
+  /** Of them, answers in the daily review (fərdi plan: done today). */ review?: number;
+  /** A new lesson part finished today: its measured seconds. */ partSeconds?: number }
 export interface WeekSummary {
   answered: number; right: number;
   /** Right answers in %; null under WEEK_MIN answers (too few to say anything). */

@@ -98,6 +98,9 @@ export function reviewTask(lesson: DesignLesson, id: string): DesignTask | undef
 }
 
 /** Task ids the progress store tracks. Written/choice answers are required; voice can be skipped. */
+/** Cards of a lesson part as DesignLesson shows them (the intro card is never shown) — for the plan's part time. */
+export const partCards = (lesson: DesignLesson) => lessonFlow(lesson).filter(c => c.type !== 'intro').length;
+
 export function lessonTaskIds(lesson: DesignLesson) {
   const flow = lessonFlow(lesson).filter(isTask);
   const required = flow.flatMap(t => t.type === 'two' ? t.fields.map(f => f.id) : t.type === 'voice' ? [] : [t.id]);

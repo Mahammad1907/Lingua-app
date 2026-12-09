@@ -14,9 +14,13 @@ export const KEEP_DAYS = 35;
 interface PlanState {
   /** Seconds per answered task / per lesson card (personalPlan taskSeconds / cardSeconds). */
   timing: Timing; cardTiming: Timing; days: Record<string, DayLog>; hydrated: boolean;
+  /** The last day (local) a lesson part that was not finished before was finished (a repeated lesson does not count). */
+  newPartDay?: string;
   load: () => Promise<void>;
-  /** One verified independent answer (counted for the day). */
-  answered: (correct: boolean) => void;
+  /** One verified independent answer (counted for the day); `review` = in the daily review. */
+  answered: (correct: boolean, review?: boolean) => void;
+  /** A lesson part not finished before was finished now; `seconds` = how long it took (each card clipped). */
+  partDone: (seconds: number) => void;
   /** How long one answered task took, from shown to the next card. */
   timed: (seconds: number) => void;
   /** A finished lesson part: its seconds per card (each card's time clipped first, so a pause does not count). */
@@ -25,17 +29,21 @@ interface PlanState {
 
 const validTiming = (t: unknown): t is Timing => Boolean(t) && typeof (t as Timing).n === 'number' && typeof (t as Timing).sum === 'number';
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const validDay = (d: unknown): d is DayLog => Boolean(d) && typeof (d as DayLog).answered === 'number' && typeof (d as DayLog).right === 'number';
+const optNumber = (v: unknown) => v === undefined || typeof v === 'number';
+const validDay = (d: unknown): d is DayLog => Boolean(d) && typeof (d as DayLog).answered === 'number' && typeof (d as DayLog).right === 'number'
+  && optNumber((d as DayLog).review) && optNumber((d as DayLog).partSeconds);
 
 let loading: Promise<void> | undefined;
 let writes: Promise<void> = Promise.resolve();
 
 export const usePlanStore = create<PlanState>((set, get) => {
   /** Every change waits for the stored value; a failed read drops it (answers in that moment are lost, never saved over). */
+  /** The day logs without the ones older than KEEP_DAYS. */
+  const recent = (today: string) => { const oldest = addDays(today, -KEEP_DAYS); return Object.fromEntries(Object.entries(get().days).filter(([d]) => d > oldest)); };
   const change = (apply: () => void) => {
     get().load().then(() => {
       apply();
-      const snapshot = JSON.stringify({ timing: get().timing, cardTiming: get().cardTiming, days: get().days });
+      const snapshot = JSON.stringify({ timing: get().timing, cardTiming: get().cardTiming, days: get().days, newPartDay: get().newPartDay });
       writes = writes.catch(() => {}).then(() => AsyncStorage.setItem(KEY, snapshot));
       void writes.catch(() => {});
     }, () => {});
@@ -48,23 +56,28 @@ export const usePlanStore = create<PlanState>((set, get) => {
       let raw: string | null;
       try { raw = await AsyncStorage.getItem(KEY); } catch (error) { loading = undefined; throw error; }
       try {
-        const v = raw ? JSON.parse(raw) as { timing?: unknown; cardTiming?: unknown; days?: Record<string, unknown> } : null;
+        const v = raw ? JSON.parse(raw) as { timing?: unknown; cardTiming?: unknown; days?: Record<string, unknown>; newPartDay?: unknown } : null;
         if (v && typeof v === 'object') {
           // Nothing is in memory yet: every change waits for this load.
           const days = Object.fromEntries(Object.entries(v.days ?? {}).filter(([k, d]) => DAY.test(k) && validDay(d))) as Record<string, DayLog>;
-          set({ days, timing: validTiming(v.timing) ? v.timing : { n: 0, sum: 0 }, cardTiming: validTiming(v.cardTiming) ? v.cardTiming : { n: 0, sum: 0 } });
+          set({ days, newPartDay: typeof v.newPartDay === 'string' && DAY.test(v.newPartDay) ? v.newPartDay : undefined, timing: validTiming(v.timing) ? v.timing : { n: 0, sum: 0 }, cardTiming: validTiming(v.cardTiming) ? v.cardTiming : { n: 0, sum: 0 } });
         }
       } catch { /* A broken value only resets the plan's measurements. */ }
       set({ hydrated: true });
     })();
     return loading;
   },
-  answered: correct => change(() => {
-    const today = localDay(), oldest = addDays(today, -KEEP_DAYS);
-    const days = Object.fromEntries(Object.entries(get().days).filter(([d]) => d > oldest));
+  answered: (correct, review) => change(() => {
+    const today = localDay(), days = recent(today);
     const log = days[today] ?? { answered: 0, right: 0 };
-    days[today] = { answered: log.answered + 1, right: log.right + (correct ? 1 : 0) };
+    days[today] = { ...log, answered: log.answered + 1, right: log.right + (correct ? 1 : 0), ...(review ? { review: (log.review ?? 0) + 1 } : {}) };
     set({ days });
+  }),
+  partDone: seconds => change(() => {
+    const today = localDay(), days = recent(today);
+    const log = days[today] ?? { answered: 0, right: 0 };
+    days[today] = { ...log, partSeconds: (log.partSeconds ?? 0) + Math.max(0, seconds) };
+    set({ days, newPartDay: today });
   }),
   timed: seconds => change(() => set({ timing: addTiming(get().timing, seconds) })),
   lessonTimed: secondsPerCard => change(() => set({ cardTiming: addTiming(get().cardTiming, secondsPerCard) })),

@@ -12,7 +12,7 @@ import { usePlanStore } from '../store/planStore';
 import { useUserStore } from '../store/userStore';
 import { weakKinds } from '../utils/errorKinds';
 import { buildHomeCourse } from '../utils/homeCourse';
-import { lessonFlow, lessonTaskIds } from '../utils/designLesson';
+import { lessonTaskIds, partCards } from '../utils/designLesson';
 import { ONBOARDING_KEY, parsePreferences, type GoalId } from '../utils/onboarding';
 import { cardSeconds, dailyPlan, daysBetween, taskSeconds, type DailyPlan, type NextPart } from '../utils/personalPlan';
 import { localDay } from '../utils/rewards';
@@ -25,8 +25,9 @@ export function weakRuleIds(): string[] {
     .sort((a, b) => (b[1].wrong - b[1].right) - (a[1].wrong - a[1].right) || a[0].localeCompare(b[0])).map(([id]) => id);
 }
 
-/** The next lesson part: the first unfinished lesson of the current section (as the home map counts it); none when the
- *  section's lessons are all done (its exam comes next) or the course has no section ready. */
+/** The next lesson part: the first unfinished lesson of the current section (the home map's “current” rule); none when
+ *  the course has no section ready. With test access (TEST_OPEN_SECTIONS) a section whose lessons are done but whose
+ *  exam is not passed no longer counts as current, so the next section's lesson is offered — as the map does. */
 export function nextLessonPart(completedLessons: readonly string[], u: { placementResults: Parameters<typeof buildHomeCourse>[0]['placementResults']; sectionExams?: Parameters<typeof buildHomeCourse>[0]['sectionExams'] }, secondsPerCard: number): NextPart | undefined {
   const course = buildHomeCourse({ modules: getAllModules(), language: 'en', level: 'A1', completedLessons,
     availableLessonIds: new Set(lessons.map(l => l.id)), placementResults: u.placementResults, sectionExams: u.sectionExams });
@@ -35,11 +36,13 @@ export function nextLessonPart(completedLessons: readonly string[], u: { placeme
   const id = current && getModuleById(current.id)?.lessonIds.find(x => !done.has(x) && getDesignLesson(x) && !getDesignLesson(x)!.exam);
   const lesson = id ? getDesignLesson(id) : undefined;
   if (!lesson) return undefined;
-  return { lessonId: lesson.id, tasks: lessonTaskIds(lesson).required.length, seconds: Math.round(lessonFlow(lesson).length * secondsPerCard) };
+  return { lessonId: lesson.id, tasks: lessonTaskIds(lesson).required.length, seconds: Math.round(partCards(lesson) * secondsPerCard) };
 }
 
-/** The last day (local) a lesson part was really finished — not a part opened by a passed “Bilirəm” check (no evidence). */
-export function lastNewDay(progress: readonly LessonProgress[]): string | undefined {
+/** The last day (local) a new lesson part was finished: planStore.newPartDay (a repeated lesson does not count). Before
+ *  that was recorded, the latest finished part with evidence (not one opened by a passed “Bilirəm” check). */
+export function lastNewDay(progress: readonly LessonProgress[], newPartDay?: string): string | undefined {
+  if (newPartDay) return newPartDay;
   const days = progress.filter(p => p.completed && p.evidence && p.completedAt).map(p => localDay(new Date(p.completedAt!)));
   return days.sort().pop();
 }
@@ -56,6 +59,8 @@ export async function todayPlan(today = localDay()): Promise<TodayPlan> {
   const dueTotal = dueItems(useReviewStore.getState().items, today).length;
   const weak = weakKinds(useMistakeStore.getState().stats, Date.now()).length + weakRuleIds().length;
   const part = nextLessonPart(u.completedLessons, u, cardSeconds(p.cardTiming));
-  const plan = dailyPlan({ minutes, secondsPerTask: taskSeconds(p.timing), due: dueTotal, weak, daysSinceNew: daysBetween(lastNewDay(u.lessonProgress), today), part });
+  const log = p.days[today];
+  const plan = dailyPlan({ minutes, secondsPerTask: taskSeconds(p.timing), due: dueTotal, weak, part,
+    daysSinceNew: daysBetween(lastNewDay(u.lessonProgress, p.newPartDay), today), done: { review: log?.review ?? 0, partSeconds: log?.partSeconds } });
   return { plan, part, minutes, goal: prefs?.goal, dueTotal };
 }

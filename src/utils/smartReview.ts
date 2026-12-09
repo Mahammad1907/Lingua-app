@@ -53,8 +53,10 @@ export interface SmartInput {
   dueWords: readonly string[];
   /** The learner's goal: a labelled pool task of another goal is not taken as an extra (fərdi plan §4.3). */
   goal?: GoalId;
-  /** Session size from today's plan (review + weak, fərdi plan §4.2); default SESSION_SIZE. */
+  /** Session size from today's plan (review + weak + refresh extras, fərdi plan §4.2); default SESSION_SIZE. */
   size?: number;
+  /** Due tasks taken before the extras (the plan's review count), so the extras keep their room; default DUE_MAX. */
+  dueFirst?: number;
 }
 
 export function smartReview(o: SmartInput): ReviewPick[] {
@@ -68,7 +70,7 @@ export function smartReview(o: SmartInput): ReviewPick[] {
   const taken = new Set<string>();
   const take = (item: ReviewItem, reason: PickReason) => { picks.push({ item, reason }); taken.add(item.key); };
   const size = Math.max(1, o.size ?? SESSION_SIZE);
-  due.slice(0, Math.min(DUE_MAX, size)).forEach(i => take(i, 'due'));
+  due.slice(0, Math.min(DUE_MAX, size, o.dueFirst ?? DUE_MAX)).forEach(i => take(i, 'due'));
 
   const yesterday = addDays(o.today, -1);
   const fits = (i: ReviewItem) => { const x = infos.get(i.key)!; return !x.pool || goalFits(x.context, o.goal); };
