@@ -1,6 +1,7 @@
 // Error kinds (docs/AGILLI_OYRENIM.md §1, 9 Dec 2026).
-// 1. From Bölmə 5 on every specific wrong-answer variant (not `other`) of every task, its review version and its pool
-//    has a kind from ERROR_KINDS. Bölmə 1–4 are only reported (tagged / not yet).
+// 1. Every specific wrong-answer variant (not `other`) of every task, its review version and its pool has a kind from
+//    ERROR_KINDS — from Bölmə 1 on (9 Dec 2026, user decision: Bölmə 1–4 tagged too, src/data/errorKindTags.ts; before
+//    that only Bölmə 5+ was required). Every key of the Bölmə 1–4 table names a real variant (no stale lines).
 // 2. Grading carries the variant's kind; the strength rules (decay, weak, strong) and taskKinds work as described.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -12,7 +13,7 @@ const E = require('../src/utils/errorKinds.ts');
 const L = require('../src/utils/designLesson.ts');
 const { designLessons } = require('../src/data/designLessons.ts');
 
-const FROM_UNIT = 5;
+const FROM_UNIT = 1;
 const errors = [];
 const report = {};
 let checked = 0;
@@ -34,7 +35,17 @@ for (const lesson of designLessons) {
     }
   }
 }
-assert.ok(checked >= 150, `Bölmə ${FROM_UNIT}+ variantları tapılmadı (${checked})`);
+assert.ok(checked >= 1600, `Bölmə ${FROM_UNIT}+ variantları tapılmadı (${checked})`);
+// The Bölmə 1–4 table: every line names a variant that exists (a changed wrong answer must update its line).
+const { KIND_TAGS, kindTagKey } = require('../src/data/errorKindTags.ts');
+const keys = new Set();
+for (const lesson of designLessons) for (const card of [...lesson.cards, ...(lesson.pool ?? [])]) {
+  if (!L.isTask(card)) continue;
+  for (const v of card.variants) keys.add(kindTagKey(lesson.id, card.id, 'main', v));
+  for (const v of card.review?.variants ?? []) keys.add(kindTagKey(lesson.id, card.id, 'review', v));
+}
+for (const k of Object.keys(KIND_TAGS)) if (!keys.has(k)) errors.push(`errorKindTags.ts: “${k}” heç bir variantı göstərmir (köhnə sətir)`);
+assert.ok(Object.keys(KIND_TAGS).length >= 1300, 'Bölmə 1–4 table present');
 if (errors.length) { console.error(`check-error-kinds: ${errors.length} FAIL\n  ${errors.slice(0, 40).join('\n  ')}`); process.exit(1); }
 
 // ── grading carries the kind ──

@@ -55,8 +55,9 @@ Bunlar silinmir, üstünə qurulur.
 - **Düzələn köhnə xəta (9 Dek):** `rulesStore` dərs ekranında yüklənmirdi. Qaydalar bölməsi açılmamış dərs keçiləndə (cavablar, “Başa düşdüm”) köhnə statistika, “görüldü” və ulduzların üstünə yazılırdı. İndi əvvəl yüklənir, sonra yazır (yeni `mistakeStore` də belədir).
 
 - **Yoxlama skripti** `check-error-kinds.cjs`:
-  - Bölmə 5+ dərslərində hər yanlış variantın (`other`-dən başqa) `kind`-i olmalıdır: əsas, təkrar və pool versiyaları. Yoxdursa skript səhv verir.
-  - Bölmə 1–4 üçün yalnız hesabat verir.
+  - **Bütün bölmələrdə** (9 Dek-dən, istifadəçi qərarı) hər yanlış variantın (`other`-dən başqa) `kind`-i olmalıdır: əsas, təkrar və pool versiyaları. Yoxdursa skript səhv verir.
+  - **Bölmə 1–4:** növlər cədvəldədir — `src/data/errorKindTags.ts` (1311 sətir, açar `dərs|tapşırıq|main/review|cavab`), dərslər yığılanda tətbiq olunur (`withKindTags`). Səbəb: o bölmələrin variantları köməkçi funksiyalarda və dövrlərdə qurulur; 1311 çağırışı əl ilə dəyişmək riskli idi. Hər izah əl ilə oxunub növ verilib (Bölmə 5 standartı: dinləmədə — `hearing`, an/yer uyğunsuzluğu — `situation`, deyilənə cavab deyil — `reply`, söz/cümlə mənası — `meaning`); Sonnet agenti yoxladı. Bölmə 1–4-də yanlış cavab dəyişəndə cədvəldəki sətir də dəyişir — skript köhnə sətri tutur.
+  - Bölmə 5+ növü variantın özündə yazır (`pick(…, 'article')`).
   - Siyahıda olmayan növə icazə verməz.
 
 ## 2. Söz yaddaşı
