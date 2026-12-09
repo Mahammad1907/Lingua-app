@@ -1,7 +1,9 @@
 const assert = require('node:assert/strict'), fs = require('node:fs'), Module = require('node:module'), ts = require('typescript');
 const { createStore } = require('zustand/vanilla');
 const original = Module._load; let disk = null, fail = false, delayed;
-const storage = { getItem: async () => delayed ? new Promise(resolve => { delayed = resolve; }) : disk, setItem: async (_key, value) => { if(fail) throw Error('storage unavailable'); disk=value; } };
+// Only Lüğətim's own key is the `disk` under test; other stores' keys (e.g. the word memory, 9 Dec 2026) live apart.
+const VOCAB = '@birtalk_vocabulary', other = new Map();
+const storage = { getItem: async key => key !== VOCAB ? other.get(key) ?? null : delayed ? new Promise(resolve => { delayed = resolve; }) : disk, setItem: async (key, value) => { if (key !== VOCAB) { other.set(key, value); return; } if(fail) throw Error('storage unavailable'); disk=value; } };
 Module._load = function(id,...args) { if(id==='@react-native-async-storage/async-storage')return storage;if(id==='zustand')return {create:createStore};return original.call(this,id,...args); };
 require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true,resolveJsonModule:true}}).outputText,f);
 const { b1Packet }=require('../src/data/b1Course.ts'), { newLessonWords }=require('../src/utils/lessonVocabulary.ts'), { vocabularyKey }=require('../src/utils/vocabularyIdentity.ts');

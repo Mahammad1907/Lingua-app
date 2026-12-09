@@ -73,8 +73,20 @@ Bunlar silinmir, üstünə qurulur.
   | İşarələnmiş yeni sözə toxunub mənasına baxdı | Söz tez qayıdır. Bu, səhv sayılmır. |
   | Sözün olduğu tapşırıq səhv oldu | Səhv sözlə bağlıdırsa (`meaning` və ya `spelling` növü), söz aşağı düşür |
 
-- **Tapşırıq → söz əlaqəsi.** Skriptlə qurulan bir siyahı olacaq (`data/taskWords.ts`). Mənbə `check-taught`-un söz tanıma qaydasıdır.
-  - ⚠️ Bu qayda hələ oxunmayıb. Yazmazdan əvvəl `scripts/lib`-dəki kod oxunur, sonra qərar verilir.
+- **Tapşırıq → söz əlaqəsi (kodda, 9 Dek).** `src/data/taskWords.ts` skriptlə qurulur: `node scripts/build-task-words.cjs` (qayda `scripts/lib/task-words.cjs`). Dərs dəyişəndə yenidən işlədilir, yoxsa `check-word-memory` səhv verir.
+  - `check-taught` oxundu: o, hər ingilis sözünü ayrıca tanıyır (bütün mətnlərdə). Söz yaddaşı üçün bu çox genişdir — tapşırıqdakı hər söz səhvə görə düşərdi. Ona görə qayda belədir:
+    - Yalnız **Lüğətim sözləri** sayılır (bu dərsin və əvvəlki dərslərin `vocabulary`-si, adlar yerinə qoyulmuş). Boşluqlu yazılar (`[nömrə]`, `{NE:B}`) sayılmır; “a · b” yazısında hər hissə ayrıca.
+    - Söz tapşırığın **hədəf cavabında** axtarılır (düz variant, ilk qəbul olunan cavab, sürüklə/profil cavabları, uyğunlaşdırma sətirləri), bütöv sözlərlə, ardıcıl. Hədəfdə Lüğətim sözü yoxdursa (cavab Azərbaycancadır: “bag nə deməkdir?”), tapşırığın göstərdiyi/səsləndirdiyi ingiliscə götürülür (audio, mətndəki “…”).
+    - Əsas və təkrar versiyanın ayrı siyahısı var (`dərsId:id` və `dərsId:id@review`): səhv yalnız ekrandakı versiyanın sözlərini endirir (gündəlik təkrar və dəyişdirilmiş tapşırıq təkrar versiyanı göstərir). İki mesajlı tapşırıqda hər sahənin öz sözləri var (id = sahə id).
+  - Nəticə: `node scripts/build-task-words.cjs` sayını yazır (`check-word-memory` də).
+- **Kod (9 Dek):** `src/utils/wordMemory.ts` (saf funksiyalar), `src/store/wordMemoryStore.ts` (öz açarı `@birtalk_word_memory_v1`), yoxlama `scripts/check-word-memory.cjs`. Maddə açarı `w:<vocabularyKey>` — söz id-si yox, sözün özü (Lüğətim də sözləri belə ayırır; id-lər dərsdə sıra dəyişəndə dəyişə bilər).
+- **Dəqiq qaydalar (9 Dek, kodda):**
+  - Söz Lüğətimə düşəndə yaddaşa girir: 3 gün sonra (müstəqil düz cavab kimi). Lüğətimdə əvvəldən olan sözlər bir dəfə, yüklənəndə girir.
+  - Mənaya baxmaq (vurğulanan yeni söz və ya tapşırıqda toxunulan **tək sözlü** Lüğətim sözü — toxunuş bir söz verir, “nice to meet you” kimi ifadələr toxunuşla tapılmır): ən gec sabah qayıdır, bir pillə aşağı, səhv sayılmır; gündə bir dəfə.
+  - Lüğətim testi (səhifə testi və “Səhv sözlər”): səhv — iki pillə aşağı; düz — bir pillə yuxarı, **yalnız vaxtı çatıbsa** (eyni səhifəni bu gün 3 dəfə keçmək sözü 30 günə atmasın).
+  - Tapşırıqda səhv: yalnız müstəqil ilk cavab (səhv növləri ilə eyni — `kindRecord`; dərs, gündəlik təkrar və bölmə imtahanı sayılır, bacarıq yoxlaması sayılmır — o yalnız ölçür), növü `meaning` və ya `spelling`, tapşırıqda **ən çox 3** Lüğətim sözü olanda. Çox sözlü tapşırıqda (uyğunlaşdırma, sürüklə) səhvin hansı sözə aid olduğu bilinmir — söz dəyişmir.
+  - Düz cavab tapşırıqda sözü yuxarı qaldırmır (3-cü hissə: təkrarda vaxtı çatan söz tapşırıqla gələndə qərar veriləcək).
+  - Heç biri dərsin balına təsir etmir.
 
 - **Təkrarda söz necə gəlir.** Söz təkbaşına, situasiyasız gəlmir. Ya sözün olduğu tapşırığın başqa versiyası gəlir, ya da Lüğətim testi. Bu, ekran strategiyasındakı ≤15% situasiyasız tapşırıq hədəfi ilə uyğundur.
 
@@ -153,7 +165,7 @@ Bunlar silinmir, üstünə qurulur.
    - avtomatik növlər;
    - `check-error-kinds`;
    - Bölmə 5-in yanlış variantlarına `kind` yazılır. Bu məzmun dəyişikliyidir, qayda 13 ilə Sonnet agenti `git diff`-i yoxlayır.
-3. **Söz yaddaşı** (2-ci hissə): əvvəl `check-taught` söz tanıması oxunur.
+3. ✅ *(kodda edildi 9 Dek, telefonda yoxlanmayıb)* **Söz yaddaşı** (2-ci hissə): `taskWords.ts`, `wordMemory.ts`, `wordMemoryStore`, `check-word-memory`; siqnallar dərs ekranında, Lüğətim testində və “Səhv sözlər”də.
 4. **Ağıllı təkrar** (3-cü hissə): seçici, “Bir az da məşq”, `check-smart-review` testi.
 5. **Fərdi plan məntiqi** (4-cü hissə): saf funksiyalar, test və vaxt ölçmə.
 6. **Ekran:** maket → təsdiq → kod.

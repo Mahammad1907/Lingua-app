@@ -58,6 +58,9 @@ import { meaningOf, taughtIn } from '../../utils/lessonLookup';
 import { getRule, ruleOfTask } from '../../data/rules';
 import { useRulesStore } from '../../store/rulesStore';
 import { useMistakeStore } from '../../store/mistakeStore';
+import { useWordMemoryStore } from '../../store/wordMemoryStore';
+import { TASK_WORDS } from '../../data/taskWords';
+import { wordsOfMistake } from '../../utils/wordMemory';
 import { kindRecord, type ErrorKind } from '../../utils/errorKinds';
 
 
@@ -466,7 +469,10 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   useEffect(() => {
     if (current?.type !== 'teach' && current?.type !== 'word' && !isTask(current)) return; // a task: its highlighted new words (Bölmə 5+)
     const words = lesson.vocabulary.filter(v => v.teachCard === current.id).map(v => v.word);
-    if (words.length) void useVocabularyStore.getState().addTaughtWords(lesson.id, words).catch(() => {});
+    if (!words.length) return;
+    // Söz yaddaşı: queued now, so a look-up of the new word on this card always finds it (docs/AGILLI_OYRENIM.md §2).
+    useWordMemoryStore.getState().register(words.map(word => ({ word, lessonId: lesson.id })));
+    void useVocabularyStore.getState().addTaughtWords(lesson.id, words).catch(() => {});
   }, [current, lesson]);
 
   // Two-message retry: the part that was already correct stays filled and locked.
@@ -588,6 +594,14 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     // Error kinds: only an independent first answer (not the end-of-lesson retry, not Köməklə).
     const kinds = task && kindRecord({ task, id, correct, kind, reviewing, assisted: evidence(spoken).assisted, carried: Boolean(carriedKey) });
     if (kinds) useMistakeStore.getState().record(kinds.practised, kinds.correct, kinds.wrongKind);
+    // Söz yaddaşı: the same independent answer, wrong for not knowing a word (meaning / spelling), lowers that word.
+    if (kinds && !kinds.correct) {
+      const key = reviewMode ? lesson.reviewOf?.[id] : undefined;
+      const from = key ? key.slice(0, key.indexOf(':')) : lesson.id;
+      // The version on screen: the daily review and a swapped task show the review version (its own word list).
+      const shown = reviewMode || (task && swapped.has(task.id)) ? TASK_WORDS[`${from}:${id}@review`] : undefined;
+      useWordMemoryStore.getState().lapsed(wordsOfMistake(kinds.wrongKind, shown ?? TASK_WORDS[`${from}:${id}`]));
+    }
     if (reviewMode) {
       const key = lesson.reviewOf?.[id];
       if (key) verdicts.current[key] = (verdicts.current[key] ?? true) && correct;
@@ -765,7 +779,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     // Tapping an English option reads it aloud (20 Nov 2026) — not in exams, and not in listening tasks, where it would give the answer away.
     const sayOption = (o: string) => !lesson.exam && !lesson.skillCheck && !listeningTask && /[A-Za-z]/.test(o) && !/[əğıöüçşƏĞİÖÜÇŞ]/.test(o) && o.split(/[^A-Za-z'’]+/).some(w => w && glossOf(w));
     // Bacarıq yoxlaması measures without help: no word meanings either.
-    const lookUp = result || lesson.skillCheck ? undefined : (w: string) => { setGloss(w); setGlossRate(1); if (freshHere.has(freshKey(w))) return; /* a highlighted new word is there to be learnt — not “Köməklə” (user, 8 Dec 2026) */ if (!peeked) { setPeeked(true); (attempt && useUserStore.getState().useHelp(attempt)); } };
+    // Söz yaddaşı: a looked-up Lüğətim word comes back sooner (not a mistake; words not in Lüğətim change nothing).
+    const lookUp = result || lesson.skillCheck ? undefined : (w: string) => { setGloss(w); setGlossRate(1); useWordMemoryStore.getState().peeked(w); if (freshHere.has(freshKey(w))) return; /* a highlighted new word is there to be learnt — not “Köməklə” (user, 8 Dec 2026) */ if (!peeked) { setPeeked(true); (attempt && useUserStore.getState().useHelp(attempt)); } };
     // Word tiles: punctuation is never a tile; the sentence's own end mark is added automatically.
     const tiles = task.type === 'write' && task.tiles ? task.tiles.filter(t => !/^[.,!?]+$/.test(t)) : undefined;
     const endMark = task.type === 'write' && task.tiles ? (task.rule.answers[0]?.match(/[.!?]$/)?.[0] ?? '') : '';
