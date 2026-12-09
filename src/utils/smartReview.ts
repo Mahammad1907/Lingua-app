@@ -77,11 +77,11 @@ export function smartReview(o: SmartInput): ReviewPick[] {
   for (const f of o.faded) { if (n >= SKILL_MAX || !room()) break; const i = best(x => `${x.mapKey}:${x.skill}` === f); if (i) { take(i, 'skill'); n++; } }
 
   const wanted = new Set(o.dueWords);
-  const hits = (i: ReviewInfo) => i.words.filter(w => wanted.has(w)).length;
   const covered = new Set(picks.flatMap(p => infos.get(p.item.key)!.words));
+  // Due words no earlier pick brings yet.
+  const hits = (i: ReviewInfo) => i.words.filter(w => wanted.has(w) && !covered.has(w)).length;
   for (n = 0; n < WORD_MAX && room(); n++) {
-    const open = (i: ReviewInfo) => i.words.some(w => wanted.has(w) && !covered.has(w));
-    const list = free().filter(i => open(infos.get(i.key)!)).sort((a, b) => hits(infos.get(b.key)!) - hits(infos.get(a.key)!) || rank(a, b));
+    const list = free().filter(i => hits(infos.get(i.key)!) > 0).sort((a, b) => hits(infos.get(b.key)!) - hits(infos.get(a.key)!) || rank(a, b));
     if (!list.length) break;
     take(list[0], 'word');
     infos.get(list[0].key)!.words.forEach(w => covered.add(w));
