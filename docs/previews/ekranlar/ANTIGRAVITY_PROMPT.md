@@ -32,6 +32,8 @@ Hər ekran üçün 3 vəziyyət çək: başlanğıc, səhv cavabdan sonra, düz 
 - **Bakıdan başqa Azərbaycan şəhəri olmaz.**
 - **Personajlar:** Tessa ABŞ-dandır, ingilis dili onun ana dilidir — səhv ingiliscə danışmır. Bili yalnız müəllimdir, tapşırıqda danışan tərəf deyil.
 - **Situasiya ekrana uyğun olmalıdır:** üz-üzə danışmaq bir ekrandır, mesaj başqa ekrandır (`docs/MENTIQ_YOXLAMASI.md`).
+- **Emoji və koddan olmayan ikon işlətmə.** İkonlar yalnız `src/components/design/Icons.tsx`-dəkilərdir. Ekranda istifadə olunmayan ikonu (məs. `turtle` — yavaş dinləmə heç bir ekranda yoxdur) gətirmə.
+- **Səs dalğası çəkmə:** istifadəçinin qərarıdır (27 Noy 2026) — ▶ kifayətdir (`SayBubble`).
 - **Səhv ingiliscə cümlə səsləndirilmir** (öz rəyindəki qayda).
 - **Mövcud məlumat dəyişmir.** Hər yeni sahəni və ya yeni sətri ayrıca siyahıla.
 
