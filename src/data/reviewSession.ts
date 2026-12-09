@@ -16,10 +16,10 @@ import { withPicks } from '../utils/planView';
 import { localDay } from '../utils/rewards';
 import type { TodayPlan } from './todayPlan';
 import { dueWords } from '../utils/wordMemory';
-import { ruleOfTask } from './rules';
+import { getRule, ruleOfTask } from './rules';
 import { TASK_WORDS } from './taskWords';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { ONBOARDING_KEY, parsePreferences } from '../utils/onboarding';
+import { ONBOARDING_KEY, storedGoal } from '../utils/onboarding';
 import { designLessons, getDesignLesson } from './designLessons';
 import type { DesignLesson, TaskWithReview } from './designLessonTypes';
 import type { LessonProgress } from './types';
@@ -94,7 +94,9 @@ export async function plannedToday(today = localDay()): Promise<TodayPlan | unde
   if (!r.planned) return r.plan;
   const n = (...why: PickReason[]) => r.picks.filter(p => why.includes(p.reason)).length;
   const plan = withPicks(r.plan.plan, { review: n('due'), weak: n('kind', 'rule'), extra: n('skill', 'word') }, r.plan.facts.secondsPerTask, r.plan.facts.dueTotal, r.plan.part?.seconds);
-  return { ...r.plan, plan, facts: { ...r.plan.facts, plan, overdue: r.picks.filter(p => p.reason === 'due' && p.item.dueDay < today).length } };
+  // The weak row names what was really picked: a rule when no kind task was found.
+  const weakLabel = n('kind') === 0 && n('rule') > 0 ? getRule(weakRuleIds()[0])?.title : r.plan.facts.weakLabel;
+  return { ...r.plan, plan, facts: { ...r.plan.facts, plan, weakLabel, overdue: r.picks.filter(p => p.reason === 'due' && p.item.dueDay < today).length } };
 }
 
 async function reviewPicks(today: string) {
@@ -102,7 +104,7 @@ async function reviewPicks(today: string) {
   const now = Date.now();
   // No stored choice (or a failed read) = no goal: every pool task fits, never a silent “daily”.
   const rawGoal = await AsyncStorage.getItem(ONBOARDING_KEY).catch(() => null);
-  const goal = rawGoal ? parsePreferences(rawGoal).goal : undefined;
+  const goal = storedGoal(rawGoal);
   const weakRules = weakRuleIds();
   // The session is as long as today's plan says (fərdi plan: the chosen minutes, the learner's speed, room for a part).
   // A failure to build the plan never takes the review away: the session falls back to its usual size.

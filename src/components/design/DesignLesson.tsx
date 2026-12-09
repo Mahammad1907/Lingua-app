@@ -61,7 +61,7 @@ import { useMistakeStore } from '../../store/mistakeStore';
 import { useWordMemoryStore } from '../../store/wordMemoryStore';
 import { usePlanStore } from '../../store/planStore';
 import { goalFits, MAX_SECONDS } from '../../utils/personalPlan';
-import { ONBOARDING_KEY, parsePreferences, type GoalId } from '../../utils/onboarding';
+import { ONBOARDING_KEY, storedGoal, type GoalId } from '../../utils/onboarding';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { extraPractice } from '../../utils/smartReview';
 import { reviewInfo } from '../../data/reviewSession';
@@ -336,7 +336,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const wrongSeen = useRef<{ id: string; kind: ErrorKind; mine?: string; right?: string }[]>([]);
   const goal = useRef<GoalId | undefined>(undefined);
   useEffect(() => {
-    void AsyncStorage.getItem(ONBOARDING_KEY).then(raw => { goal.current = raw ? parsePreferences(raw).goal : undefined; }, () => {});
+    void AsyncStorage.getItem(ONBOARDING_KEY).then(raw => { goal.current = storedGoal(raw); }, () => {});
   }, []);
   const extra = useMemo((): ExtraPick | null => {
     if (!showResult || !finish?.completed || lesson.id.startsWith('extra:') || !(reviewMode ? !audit : regularPart)) return null;

@@ -16,7 +16,7 @@ import type { PlanFacts } from '../utils/planView';
 import { getRule } from './rules';
 import { buildHomeCourse } from '../utils/homeCourse';
 import { lessonTaskIds, partCards } from '../utils/designLesson';
-import { ONBOARDING_KEY, parsePreferences, type GoalId } from '../utils/onboarding';
+import { ONBOARDING_KEY, parsePreferences, storedGoal, type GoalId } from '../utils/onboarding';
 import { cardSeconds, dailyPlan, daysBetween, taskSeconds, type DailyPlan, type NextPart } from '../utils/personalPlan';
 import { localDay } from '../utils/rewards';
 import { dueItems } from '../utils/spacedReview';
@@ -89,5 +89,5 @@ export async function todayPlan(today = localDay(), valid: (i: ReviewItem) => bo
     weakLabel: kinds.length ? ERROR_KIND_LABEL[kinds[0]] : rules.length ? getRule(rules[0])?.title : undefined,
     started: Object.keys(items).length > 0 || u.completedLessons.length > 0, measured: p.timing.n,
     left: section && section.left.length ? { unit: section.unit, parts: section.left.length } : undefined };
-  return { plan, part, minutes, goal: prefs?.goal, dueTotal, facts };
+  return { plan, part, minutes, goal: storedGoal(raw), dueTotal, facts };
 }

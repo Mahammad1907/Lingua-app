@@ -14,6 +14,7 @@ import { useReviewStore } from '../../store/reviewStore';
 import { useLastOpenedStore } from '../../store/lastOpenedStore';
 import { plannedToday, registerFinishedLessons } from '../../data/reviewSession';
 import { planView } from '../../utils/planView';
+import { SESSION_SIZE } from '../../utils/spacedReview';
 import { IslandHome, IslandNavigation, NAV_HEIGHT, type IslandLesson } from './IslandHome';
 import type { LessonIconName } from './LessonIcon';
 export { NAV_HEIGHT };
@@ -65,7 +66,7 @@ export function HomeDashboard({ course, language, level, xp, compact = false, to
       if (!live || !t) return;
       const v = planView(t.facts), p = t.plan;
       setPlan({ ...v.home, review: p.review > 0 ? p.review + p.weak + p.extra : undefined,
-        sub: p.review === 0 && t.dueTotal > 0 && v.state === 'done' ? `${t.dueTotal} ifadə · könüllü` : undefined });
+        sub: p.review === 0 && t.dueTotal > 0 ? `${Math.min(t.dueTotal, SESSION_SIZE)} ifadə · könüllü` : undefined });
     }, () => {});
     return () => { live = false; };
   }, [completed.length]));

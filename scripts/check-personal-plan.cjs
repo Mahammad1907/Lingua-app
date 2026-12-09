@@ -222,7 +222,7 @@ const P = require('../src/utils/personalPlan.ts');
   assert.match(dl, /const markReviewed = \(\) => \{ if \(reviewMode && !reviewing && !lesson\.id\.startsWith\('extra:'\) && task && shownAt\.current\.id === timerKey\) shownAt\.current\.reviewed = true; \};/, 'every ended review card is time done today (not the offered extra practice)');
   assert.equal((dl.match(/markReviewed\(\);/g) || []).length, 3, 'answered, unverified (and cannot listen) and skipped voice');
   assert.match(dl, /if \(prev\.reviewed && !audit\) usePlanStore\.getState\(\)\.reviewed\(seconds\);/);
-  assert.match(src('src/data/reviewSession.ts'), /const goal = rawGoal \? parsePreferences\(rawGoal\)\.goal : undefined;/, 'no stored goal = no goal');
+  assert.match(src('src/data/reviewSession.ts'), /const goal = storedGoal\(rawGoal\);/, 'no stored goal = no goal');
 
   console.log('check-personal-plan: task and card time, daily plan (whole part or none, forced part, cap, spread), next part, session size, start, goal (also in smartReview), week, planStore, wiring.');
 })().catch(e => { console.error(e); process.exit(1); });
