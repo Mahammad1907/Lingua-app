@@ -128,3 +128,10 @@ Köhnə tapşırıqlar silinmir, **çevrilir**: eyni cümlə və eyni bacarıq q
 - **Sürətli təkrar (addım daşları) dəyişmədən qalır** — istifadəçinin qərarıdır (9 Dek 2026).
 - Bölmə imtahanı, Gündəlik təkrar, Bacarıq yoxlaması (çərçivə kimi) qalır. İçindəki tapşırıqlar yeni ekranlardan gəlir.
 - `check-taught`, `check-parts` zəiflədilmir.
+
+## 10. Qərar — ilk iki ekran (istifadəçi, 9 Dek 2026)
+
+- **Duolingo-oxşar ekranlardan tam imtina; dərslər 0-dan yazılmır** — köhnə tapşırıqlar yeni ekranda göstərilir.
+- **Canlı söhbət** (`match`, `mode: 'reply'`) və **Zəng** (`choice` + `audio`, yalnız `callKind` olan tapşırıq) maketi təsdiqləndi: `docs/previews/ekranlar/antigravity-maket.html` (v2, commit `c7eefa9`; şəkil `antigravity-maket.png`). Claude və Antigravity maketləri birləşdirildi: görünüş koddan (Antigravity), davranış (növbə-növbə, personaj reaksiyası “Sorry?” / “Oh, OK!”, zəngin öz başlığı) Claude-dan.
+- Kodu Antigravity yazır (tapşırıq: `docs/previews/ekranlar/ANTIGRAVITY_KOD_PROMPT.md`), sonda Claude bir Opus agentlə yoxlayır.
+- Sonraya: təkrar dinləmədə 0.75x; Zəng → “özün cavab ver” zənciri (Missiya); təkrarda 3-cü növbə səslə; səhv yaddaşına görə distraktor (ayrıca yoxlama ilə).

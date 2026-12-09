@@ -161,6 +161,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 3. Sənin qərarını gözləyənlər
 
+- [x] **Canlı söhbət + Zəng maketi təsdiqləndi (9 Dek):** `docs/previews/ekranlar/antigravity-maket.html` — kodu Antigravity yazır (`ANTIGRAVITY_KOD_PROMPT.md`), Claude Opus agentlə yoxlayacaq (`EKRAN_STRATEGIYASI.md` §10).
+
 - [x] **“Planım” maketi təsdiqləndi (9 Dek, v4):** https://claude.ai/artifact/KeivQLjjyrVfXjxKE2kEk6 — kodu yazıldı (9 Dek). Həftə qərarı (istifadəçi, 9 Dek): Bacarıq yoxlaması və imtahan cavabları cavab sayına daxildir, keçilən hissəyə yox.
 
 - [ ] **Ağıllı öyrənim (9 Dek):** `docs/AGILLI_OYRENIM.md` §7 — 3 sual (təkrar yığılanda yeni dərs; “Bir az da məşq” könüllü; səhv növləri siyahısı).
