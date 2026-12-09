@@ -2,7 +2,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { localDay } from '../utils/rewards';
-import { dueItems, gradeItem, registerItem, SESSION_SIZE, type ReviewItem } from '../utils/spacedReview';
+import { dueItems, registerItem, SESSION_SIZE, type ReviewItem } from '../utils/spacedReview';
+import { bringTomorrow, gradeReview } from '../utils/smartReview';
 
 const KEY = '@birtalk_review_schedule';
 interface ReviewState {
@@ -10,8 +11,10 @@ interface ReviewState {
   load: () => Promise<void>;
   /** After a lesson is finished: every task enters the schedule (difficult ones tomorrow, the rest in 3 days). */
   registerLesson: (lessonId: string, tasks: { taskId: string; difficult: boolean; fresh?: boolean }[]) => void;
-  /** A confirmed verdict in a review session. */
+  /** A confirmed verdict in a review session (an extra that was not due is not pushed away by a right answer). */
   recordResult: (key: string, correct: boolean) => void;
+  /** “Bir az da məşq” skipped: these items come tomorrow at the latest. */
+  bringTomorrow: (keys: string[]) => void;
   dueCount: (day?: string) => number;
   resetAll: () => void;
 }
@@ -41,8 +44,13 @@ export const useReviewStore = create<ReviewState>((set, get) => {
     },
     recordResult: (key, correct) => {
       const item = get().items[key]; if (!item) return;
-      set(s => ({ items: { ...s.items, [key]: gradeItem(item, correct, localDay()) } }));
+      set(s => ({ items: { ...s.items, [key]: gradeReview(item, correct, localDay()) } }));
       save();
+    },
+    bringTomorrow: keys => {
+      const next = bringTomorrow(get().items, keys, localDay());
+      if (next === get().items) return;
+      set({ items: next }); save();
     },
     dueCount: (day = localDay()) => Math.min(SESSION_SIZE, dueItems(get().items, day).length),
     resetAll: () => { set({ items: {} }); save(); },

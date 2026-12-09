@@ -110,6 +110,18 @@ Bunlar silinmir, üstünə qurulur.
 
 - **Dəyişməyənlər:** dərsin özü və sırası. Sürətli təkrar (addım daşları) da olduğu kimi qalır.
 
+- **Kodda (9 Dek, telefonda yoxlanmayıb):** `src/utils/smartReview.ts` (saf), `src/data/reviewSession.ts` → `reviewInfo`, `smartReviewItems`; təkrar ekranı (`session.tsx`) seçimi açılanda bir dəfə edir; yoxlama `scripts/check-smart-review.cjs` (paketsiz işləyir, real dərslərlə).
+  - **Dəqiq qaydalar:**
+    - Vaxtı keçmiş tapşırıqların sırası köhnə qaydadır (26 Noy istifadəçi qərarı: əvvəl ən çox səhv edilən, sonra ən çox gecikən).
+    - Zəif yer: **hər zəif növ/qayda üçün bir tapşırıq**, cəmi 2 (əvvəl növlər, sonra qaydalar) — iki fərqli zəiflik bir növün iki tapşırığından yaxşıdır. Pool tapşırığı birinci seçilir.
+    - Solan bacarıq: hər solan bacarıq üçün bir tapşırıq, ən çox 2 (ən çox solan birinci).
+    - Sözlər: vaxtı çatan sözü olan tapşırıq, ən çox 2 (ən çox söz tutan birinci). Gündəlik təkrarda düz cavab vaxtı çatan sözü qaldırır (Lüğətim testi kimi).
+    - Boş qalan yerlər yenə vaxtı keçmiş tapşırıqlara gedir. Cəmi ≤10.
+    - **Vaxtı keçmiş tapşırıq yoxdursa, təkrar yoxdur** — əlavələr təkrarı özü başlatmır (ana səhifədəki say vaxtı keçmişləri sayır).
+    - Dünən/bu gün göstərilən və ya qiymətlənən tapşırıq əlavə kimi seçilmir. Vaxtı çatmamış əlavə düz cavabla uzağa getmir (`gradeReview`: yalnız gün yazılır); səhv cavab onu tezləşdirir.
+    - Səsli tapşırıq, imtahan və silinmiş tapşırıq seçilmir (əvvəl seçilib sonra atılırdı, sessiya qısalırdı).
+  - **“Bir az da məşq”:** məntiq hazırdır (`extraPractice`, `bringTomorrow`, `reviewStore.bringTomorrow`), **ekranı yoxdur** — yeni ekran elementidir, qayda §1.7: əvvəl maket (6-cı addım).
+
 ## 4. Fərdi plan
 
 **Məqsəd:** hər öyrənənin öz başlanğıcı, öz gündəlik yükü, öz vurğusu olsun.
@@ -166,7 +178,7 @@ Bunlar silinmir, üstünə qurulur.
    - `check-error-kinds`;
    - Bölmə 5-in yanlış variantlarına `kind` yazılır. Bu məzmun dəyişikliyidir, qayda 13 ilə Sonnet agenti `git diff`-i yoxlayır.
 3. ✅ *(kodda edildi 9 Dek, telefonda yoxlanmayıb)* **Söz yaddaşı** (2-ci hissə): `taskWords.ts`, `wordMemory.ts`, `wordMemoryStore`, `check-word-memory`; siqnallar dərs ekranında, Lüğətim testində və “Səhv sözlər”də.
-4. **Ağıllı təkrar** (3-cü hissə): seçici, “Bir az da məşq”, `check-smart-review` testi.
+4. ✅ *(kodda edildi 9 Dek, telefonda yoxlanmayıb)* **Ağıllı təkrar** (3-cü hissə): seçici, `check-smart-review`; “Bir az da məşq”in yalnız məntiqi (ekranı 6-cı addımda, maketlə).
 5. **Fərdi plan məntiqi** (4-cü hissə): saf funksiyalar, test və vaxt ölçmə.
 6. **Ekran:** maket → təsdiq → kod.
 

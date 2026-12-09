@@ -596,12 +596,15 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     if (kinds) useMistakeStore.getState().record(kinds.practised, kinds.correct, kinds.wrongKind);
     // Söz yaddaşı: the same independent answer, wrong for not knowing a word (meaning / spelling), lowers that word.
     // Bacarıq yoxlaması only measures: it never moves a word (docs/AGILLI_OYRENIM.md §2).
-    if (kinds && !kinds.correct && !lesson.skillCheck) {
+    if (kinds && !lesson.skillCheck) {
       const key = reviewMode ? lesson.reviewOf?.[id] : undefined;
       const from = key ? key.slice(0, key.indexOf(':')) : lesson.id;
       // The version on screen: the daily review and a swapped task show the review version (its own word list).
-      const shown = reviewMode || (task && swapped.has(task.id)) ? TASK_WORDS[`${from}:${id}@review`] : undefined;
-      useWordMemoryStore.getState().lapsed(wordsOfMistake(kinds.wrongKind, shown ?? TASK_WORDS[`${from}:${id}`]));
+      const shown = (reviewMode || (task && swapped.has(task.id)) ? TASK_WORDS[`${from}:${id}@review`] : undefined) ?? TASK_WORDS[`${from}:${id}`];
+      if (!kinds.correct) useWordMemoryStore.getState().lapsed(wordsOfMistake(kinds.wrongKind, shown));
+      // Ağıllı təkrar (§3): in the daily review a due word comes inside a task — a right answer counts like a right
+      // Lüğətim test answer (only due words move up).
+      else if (reviewMode && shown?.length) useWordMemoryStore.getState().tested([...shown], []);
     }
     if (reviewMode) {
       const key = lesson.reviewOf?.[id];

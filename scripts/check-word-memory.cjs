@@ -101,9 +101,10 @@ assert.ok(W.isWordItem(bag)); assert.ok(!W.isWordItem({ ...bag, key: 'L1:t1' }))
 const src = f => fs.readFileSync(path.join(root, f), 'utf8');
 const lessonScreen = src('src/components/design/DesignLesson.tsx');
 assert.match(lessonScreen, /useWordMemoryStore\.getState\(\)\.peeked\(w\)/, 'lesson: a look-up reaches the word memory');
-assert.match(lessonScreen, /wordsOfMistake\(kinds\.wrongKind, shown \?\? TASK_WORDS\[/, 'lesson: only an independent wrong answer (kindRecord) lowers words');
-assert.match(lessonScreen, /reviewMode \|\| \(task && swapped\.has\(task\.id\)\) \? TASK_WORDS\[`\$\{from\}:\$\{id\}@review`\]/, 'lesson: the review version uses its own word list');
-assert.match(lessonScreen, /if \(kinds && !kinds\.correct && !lesson\.skillCheck\)/, 'lesson: a skill check never moves a word');
+assert.match(lessonScreen, /if \(!kinds\.correct\) useWordMemoryStore\.getState\(\)\.lapsed\(wordsOfMistake\(kinds\.wrongKind, shown\)\)/, 'lesson: only an independent wrong answer (kindRecord) lowers words');
+assert.match(lessonScreen, /reviewMode \|\| \(task && swapped\.has\(task\.id\)\) \? TASK_WORDS\[`\$\{from\}:\$\{id\}@review`\] : undefined\) \?\? TASK_WORDS\[`\$\{from\}:\$\{id\}`\]/, 'lesson: the review version uses its own word list');
+assert.match(lessonScreen, /if \(kinds && !lesson\.skillCheck\)/, 'lesson: a skill check never moves a word');
+assert.match(lessonScreen, /else if \(reviewMode && shown\?\.length\) useWordMemoryStore\.getState\(\)\.tested\(\[\.\.\.shown\], \[\]\)/, 'daily review: a right answer raises due words only (testWord)');
 assert.match(lessonScreen, /useWordMemoryStore\.getState\(\)\.register\(/, 'lesson: a taught word enters the memory');
 const vocab = src('src/store/vocabularyStore.ts');
 assert.match(vocab, /testedWords\(state\.allWords, finalCorrectWordIds, wrongWordIds\)/, 'Lüğətim test reaches the word memory');

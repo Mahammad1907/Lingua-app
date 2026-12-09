@@ -21,11 +21,10 @@ import { getPacketLesson } from '../../data/b1Course';
 import PacketLesson from '../../components/lesson/PacketLesson';
 import DesignLesson from '../../components/design/DesignLesson';
 import { getDesignLesson } from '../../data/designLessons';
-import { buildReviewLesson } from '../../data/reviewSession';
+import { buildReviewLesson, smartReviewItems } from '../../data/reviewSession';
 import { buildSkillCheckLesson, CHECK_PREFIX } from '../../data/skillCheckSession';
-import { useReviewStore } from '../../store/reviewStore';
 import { localDay } from '../../utils/rewards';
-import { dueItems, SESSION_SIZE } from '../../utils/spacedReview';
+import type { DesignLesson as DesignLessonData } from '../../data/designLessonTypes';
 
 export default function LessonSessionScreen() {
   const params = useLocalSearchParams<{ id: string }>();
@@ -43,10 +42,18 @@ export default function LessonSessionScreen() {
   return <ShortLesson key={lesson.id} lesson={lesson} content={content} />;
 }
 
-// Daily review: the due tasks are fixed when the screen opens, so answering does not reshuffle the session.
+// Daily review: the tasks are chosen once when the screen opens (ağıllı təkrar, src/utils/smartReview.ts), so answering
+// does not reshuffle the session. The choice reads several stores, so it waits for them (a moment of empty screen).
 function ReviewSession() {
   const router = useRouter();
-  const [session] = useState(() => buildReviewLesson(dueItems(useReviewStore.getState().items, localDay(), SESSION_SIZE), localDay()));
+  const [session, setSession] = useState<DesignLessonData | undefined | null>(null);
+  useEffect(() => {
+    let live = true;
+    const today = localDay();
+    void smartReviewItems(today).then(items => buildReviewLesson(items, today), () => undefined).then(s => { if (live) setSession(s); });
+    return () => { live = false; };
+  }, []);
+  if (session === null) return <View style={styles.errorScreen} />;
   if (session) return <DesignLesson key={session.id} source={session} />;
   return <View style={styles.errorScreen}><Text style={styles.title}>Bu gün təkrar yoxdur</Text><TouchableOpacity onPress={() => router.replace('/(tabs)')}><Text style={styles.link}>Ana səhifə</Text></TouchableOpacity></View>;
 }

@@ -4,6 +4,16 @@ import { isTask, reviewTask } from '../utils/designLesson';
 import { addDays, type ReviewItem } from '../utils/spacedReview';
 import { ordinal } from '../utils/ordinal';
 import { useReviewStore } from '../store/reviewStore';
+import { useMistakeStore } from '../store/mistakeStore';
+import { strengthOf, useRulesStore } from '../store/rulesStore';
+import { mapKeyOf, useSkillStore } from '../store/skillStore';
+import { useWordMemoryStore } from '../store/wordMemoryStore';
+import { taskKinds, weakKinds } from '../utils/errorKinds';
+import { needsRefresh, skillFill, skillOf, SKILLS } from '../utils/skills';
+import { smartReview, type ReviewInfo } from '../utils/smartReview';
+import { dueWords } from '../utils/wordMemory';
+import { ruleOfTask } from './rules';
+import { TASK_WORDS } from './taskWords';
 import { designLessons, getDesignLesson } from './designLessons';
 import type { DesignLesson, TaskWithReview } from './designLessonTypes';
 import type { LessonProgress } from './types';
@@ -45,6 +55,42 @@ export function buildReviewLesson(items: ReviewItem[], today: string): DesignLes
       button: 'Ana səhifəyə qayıt', technical: base.result.technical, unverified: base.result.unverified,
     },
   };
+}
+
+/** What a review item is (src/utils/smartReview.ts), from the version the review shows; undefined = not reviewable. */
+export function reviewInfo(item: ReviewItem): ReviewInfo | undefined {
+  const lesson = getDesignLesson(item.lessonId);
+  const source = lesson ? [...lesson.cards, ...(lesson.pool ?? [])].find(c => c.id === item.taskId) : undefined;
+  if (!lesson || lesson.exam || !source || !reviewable(source)) return undefined;
+  const task = reviewTask(lesson, item.taskId) as TaskWithReview | undefined;
+  if (!task) return undefined;
+  const words = new Set<string>();
+  for (const id of new Set([task.id, ...fieldIds(task)])) {
+    const key = `${lesson.id}:${id}`;
+    (TASK_WORDS[`${key}@review`] ?? TASK_WORDS[key] ?? []).forEach(w => words.add(w));
+  }
+  return { kinds: taskKinds(task), rule: ruleOfTask(item.taskId)?.id, skill: skillOf(task), mapKey: mapKeyOf(lesson),
+    words: [...words], pool: Boolean(lesson.pool?.some(t => t.id === item.taskId)) };
+}
+
+/** Ağıllı təkrar (docs/AGILLI_OYRENIM.md §3): today's review items. Loads every store it reads first (the lesson screen
+ *  and the Qaydalar tab may not have loaded them); a store that cannot be read only leaves its extras out. */
+export async function smartReviewItems(today: string): Promise<ReviewItem[]> {
+  await Promise.all([useReviewStore, useMistakeStore, useRulesStore, useSkillStore, useWordMemoryStore].map(s => s.getState().load().catch(() => {})));
+  const now = Date.now();
+  const rules = useRulesStore.getState().stats;
+  const weakRules = Object.entries(rules).filter(([, s]) => strengthOf(s) === 'weak')
+    .sort((a, b) => (b[1].wrong - b[1].right) - (a[1].wrong - a[1].right) || a[0].localeCompare(b[0])).map(([id]) => id);
+  const faded = Object.entries(useSkillStore.getState().lessons).flatMap(([mapKey, rec]) => SKILLS
+    .filter(k => needsRefresh(rec.skills[k], now))
+    .map(k => { const r = rec.skills[k]!; return { key: `${mapKey}:${k}`, left: skillFill(r, now) / (r.right / r.total) }; }))
+    .sort((a, b) => a.left - b.left || a.key.localeCompare(b.key)).map(x => x.key);
+  return smartReview({
+    items: useReviewStore.getState().items, today, info: reviewInfo,
+    weakKinds: weakKinds(useMistakeStore.getState().stats, now),
+    weakRules, faded,
+    dueWords: dueWords(useWordMemoryStore.getState().items, today).map(i => i.taskId),
+  }).map(p => p.item);
 }
 
 /** Lessons finished before the schedule existed enter it once: difficult tasks (practiceNeeds) tomorrow, the rest in 3 days. */
