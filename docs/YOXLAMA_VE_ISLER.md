@@ -148,6 +148,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 3. Sənin qərarını gözləyənlər
 
+- [ ] **Ekran strategiyası (9 Dek):** `docs/EKRAN_STRATEGIYASI.md` — 17 ekran, 7 növ çıxır, 6 yeni, Missiya, metriklər. Təsdiq et → ilk maket Missiya.
+
 - [ ] “Hərfi oxunuşuna qoş”: artıq variant (pe, xe, ne…) səssizdir — buna görə yanlış olduğu bilinə bilər. Ona da səs verilsin?
 - [ ] Faizlər imtahan, Analiz və lüğət testi ekranlarına qayıtsın?
 - [ ] Google Cloud: 2-step verification **8 dekabra qədər**.
