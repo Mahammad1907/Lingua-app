@@ -44,7 +44,8 @@ export default function StonesReview({ pairs, goal, onSpeak, onDone }: {
 
   // Keep the active row a little below the middle of the zone.
   const shift = useSharedValue(0);
-  const target = (r: number) => Math.max(Math.min(0, zone.h * .64 - cy(r)), zone.h - contentH);
+  // First row: the path's bottom sits on the zone's bottom, so the “Başlanğıc” pill is never cut (9 Dec 2026).
+  const target = (r: number) => r <= 0 ? Math.min(0, zone.h - contentH) : Math.max(Math.min(0, zone.h * .64 - cy(r)), zone.h - contentH);
   useEffect(() => { if (zone.h) shift.value = withTiming(target(done ? n : step), { duration: 480, easing: Easing.out(Easing.cubic) }); }, [step, zone.h, done]); // eslint-disable-line react-hooks/exhaustive-deps
   const slide = useAnimatedStyle(() => ({ transform: [{ translateY: shift.value }] }));
 
@@ -127,9 +128,9 @@ export default function StonesReview({ pairs, goal, onSpeak, onDone }: {
       {/* Absolute: the long path must not make the zone taller than the screen (29 Nov 2026: the active row was off-screen). */}
       {zone.w > 0 ? <Animated.View style={[{ position: 'absolute', left: 0, top: 0, height: contentH, width: zone.w }, slide]}>
         <Svg width={zone.w} height={contentH} style={StyleSheet.absoluteFill}>
-          {/* soft waves behind the rows still to come, as in the design */}
-          {pairs.map((_, r) => r > step + 0 && !done ? <Path key={`w${r}`} d={`M ${r % 2 ? zone.w * .45 : 4} ${cy(r) + (r % 2 ? 14 : -6)} C ${zone.w * .3} ${cy(r) - 18}, ${zone.w * .6} ${cy(r) + 22}, ${r % 2 ? zone.w - 4 : zone.w * .58} ${cy(r) + (r % 2 ? -10 : 4)}`}
-            stroke={r % 2 ? '#DCD6F5' : '#D6E8F5'} strokeWidth={3} fill="none" strokeLinecap="round" opacity={.8} /> : null)}
+          {/* soft waves in the gaps BETWEEN the rows still to come, never over a word (9 Dec 2026, user's screenshot) */}
+          {pairs.map((_, r) => r > step && r < n - 1 && !done ? <Path key={`w${r}`} d={`M ${PAD + 6} ${cy(r) - ROW / 2} C ${zone.w * .3} ${cy(r) - ROW / 2 - 5}, ${zone.w * .6} ${cy(r) - ROW / 2 + 5}, ${zone.w - PAD - 6} ${cy(r) - ROW / 2}`}
+            stroke={r % 2 ? '#DCD6F5' : '#D6E8F5'} strokeWidth={2} fill="none" strokeLinecap="round" opacity={.45} /> : null)}
           <Path d={`M ${zone.w / 2} ${cy(n)} L ${zone.w / 2} ${cy(-1)}`} stroke="#CFC6F3" strokeWidth={2} strokeDasharray="6 7" />
           {/* the path behind is lit: a wide soft glow under the line */}
           {oldPath ? <Path d={oldPath} stroke={GREEN} strokeWidth={14} strokeLinecap="round" fill="none" opacity={.16} /> : null}

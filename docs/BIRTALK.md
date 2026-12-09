@@ -339,7 +339,7 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 > **Plan (istifadəçi razıdır, hissə-hissə, hər hissə ayrıca push):**
 > 1. ✅ *(kodda edildi 29 Nov, telefonda yoxlanmayıb)* **Sistemi sadələşdir:** üç qatı sil, bir qayda: məzmun **təbii hündürlüyündə** (flex uzanmadan) bir dəfə ölçülür; ekrandan böyükdürsə əvvəl şəkil (`art`, `ART_MIN`-ə qədər), sonra bütün kart kiçilir; ən kiçikdə də sığmırsa yalnız onda sürüşmə. Hər yeni ekran ən yuxarıdan açılır. İş sahəsi məzmundan uzun olmasın (boşluq yığılmasın). Bütün tapşırıq növlərində yoxla (söz kartları, şəkilli, klaviatura, çat, daşlar).
 > 2. ✅ *(kodda edildi 30 Nov, telefonda işlədilməyib)* **Avtomatik “Ekran yoxlaması”:** ayar (dişli) düyməsinin içində yalnız istifadəçinin görəcəyi rejim — bütün dərslərin bütün ekranlarını özü bir-bir açır, real ölçür, sonda siyahı: “sığmayan ekranlar: Bölmə X, Dərs Y, kart Z”.
-> 3. **Sürətli təkrar (daşlar), `StonesReview.tsx`:** “Başlanğıc” nişanı yol sahəsinin altında kəsilir (`END`-i artır); dalğa xətləri sözlərin üstündən keçir — sıraların **arasına** köçür, daha solğun et.
+> 3. ✅ **Sürətli təkrar (daşlar), `StonesReview.tsx` (9 Dek):** ilk sırada yol aşağı dayanır — “Başlanğıc” kəsilmir; dalğalar sıraların **arasındakı** boşluqda, nazik və solğun. Telefonda yoxlanmayıb.
 > Qayda: hər addımdan əvvəl nə ediləcəyini de, “başla”nı gözlə.
 
 ~~**Yeni sözlərin dərs içində vurğulanması**~~ — 8 Dek 2026 edildi (§2 ⚠, B variantı); telefonda Bölmə 5-in ilk dərsində yoxlanacaq.

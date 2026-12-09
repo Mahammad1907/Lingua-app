@@ -121,7 +121,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] **“Kim nə dedi?”:** cümlələr bir ağ kartda, aralarında nazik xətt.
 - [ ] **Şəkillər:** Seçim, Forma, söz kartında eyni çərçivə (280×156, dairəvi künc). Formada şəkil yuxarıda, başlıq şəklin üstündə.
 - [ ] **Kömək düyməsi:** tapşırıq növü yazısının yanında.
-- [ ] **Daş ekranı:** “Başlanğıc” altında boşluq; gələcək daşlar şəffaf deyil.
+- [ ] **Daş ekranı (9 Dek yenidən):** ilk sırada “Başlanğıc” tam görünür (altı kəsilmir, kiçik telefonda da); dalğa xətləri sözlərin üstündən keçmir — yalnız sıraların arasında, solğun.
 - [ ] Bacarıq yoxlaması · siqnal kartı · 4 qövslü halqa · maskot əhval-ruhiyyəsi · qarışıq tapşırıqlar.
 - [ ] **Yenidən qruplaşdırılmış dərslər:** Bölmə 2 dərs 3, Bölmə 3 dərs 2–3, Bölmə 4 dərs 2.
 
