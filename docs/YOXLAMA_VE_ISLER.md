@@ -8,6 +8,11 @@ Son yenilənmə: **8 dekabr 2026**.
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 9 dekabr — yeni ekran “Səhnəyə qoy” (Dərs 3/4 təkrar hovuzu)
+- [ ] **Necə görmək olar:** Dərs 3b və ya 4b-ni bitir, sonra təkrarda / Bacarıq yoxlamasında “SƏHNƏYƏ QOY” çipli tapşırıq çıxır (b5_d3_p4, b5_d4_p4). Yoxla: Kömək düyməsi **yoxdur**; əşyanı barmaqla sürükləyəndə narıncı olub qalxır, ən yaxın halqa bənövşəyi yanır, “Burax — yer seçildi.”; buraxanda əşya yumşaq enib oturur; toxun → yerə toxun da işləyir; yerdəki əşyaya toxunanda geri qayıdır.
+- [ ] Yoxla → düz: yaşıl halqa + ✓, paneldə “TƏLƏFFÜZÜ DİNLƏ” cümlələri; səhv: yerdə ✕, əşya qırmızı haşiyə ilə geri, panel hər əşya üçün ✓/✕ sətri + “phone stulun altındadır: under the chair.”
+- [ ] Kiçik telefonda (360×640) sürüşmədən sığır; stulun üstü / stulun altı toxunuşda qarışmır; iPhone və Android-də sürükləmə barmağın altında qalır.
+
 ### 🆕 8 dekabr — kodla çəkilmiş “Səhnədə tap”
 - [ ] **Bölmə 5-in Dərs 3a (otaq) və Dərs 5a (rəf) tapşırıqları yazılandan sonra yoxla:** səhnə sürüşmədən sığır (kiçik telefonda da); 3 nömrə əşyaların yanında, kəsilmir; toxunanda nömrə bənövşəyi + yerin ətrafında halqa; Yoxla → yaşıl/qırmızı; ekran oxuyucu “2: stulun altı” deyir. Kod: `DrawnScene` (TaskScreens.tsx), yoxlama `check-drawn`.
 
@@ -139,7 +144,6 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 - [ ] Auditin qalan ~100 orta/təklif bəndi (Dalğa 1–3 bitdi).
 
-- [ ] **“Səhnəyə qoy” maketi** (yeni ekran, §1.19): eşitdiyin/oxuduğun yerə əşyanı çəkilmiş otaq/rəf səhnəsində sürüşdürmək; `DrawnScene` kodundan; Duolingo-da yoxdur. Maket hazırdır, peşəkar versiya (9 Dek): https://claude.ai/artifact/UPWUHSzeh8hGrgPUjTTWuU — tam dərs ekranı (koddan), sürükləmə + toxun-qoy, 2 nümunə (Dərs 3/4), 6 vəziyyət yan-yana, kiçik telefon 360×640; Opus agenti yoxladı, düzəlişdən sonra təkrar yoxladı. **İstifadəçidən gözlənir:** 1) maketi təsdiq; 2) bu ekranda Kömək olsun, ya yox (kodda “toxunub-qoy ekranlarında Kömək yoxdur” qeydi var, 13 Noy) → sonra kod.
 
 ## 3. Sənin qərarını gözləyənlər
 
@@ -172,6 +176,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- **9 Dek:** “Səhnəyə qoy” — maket peşəkar versiya (https://claude.ai/artifact/UPWUHSzeh8hGrgPUjTTWuU), istifadəçi təsdiqi (Kömək yoxdur), kodda yazıldı: `ScenePlaceBoard` (NewTaskScreens.tsx), `DragTask.scene`, `src/data/scenePlaces.ts`; Dərs 3 və Dərs 4 pool-una bir tapşırıq (b5_d3_p4, b5_d4_p4); yoxlama `check-new-screens`. Agent: Opus — maket, kod və məzmun yoxlaması (iki dəfə, düzəlişdən sonra təkrar). Telefonda yoxlanmayıb.
 - **8 Dek (gecə):** Bölmə 5, Dərs 6 “Bir qələm olar?” (bir hissə) xəritəyə görə yazıldı: 3 kart, vurğu charger, Can I have…? izahı, “Yerləşdir” və “İki mesaj” ekranları, öyrənən həm istəyir, həm verir; 3 pool tapşırığı (otel/kafe, ofis/məktəb, cavab cütü). Yeni qayda §1.19 — Duolingo-ya oxşamasın. Agent: Sonnet — məzmun.
 - **8 Dek (gecə):** Dərs 5 məntiq düzəlişi: c09 (və təkrarı) — “What color is your umbrella/cup?” → “It's red.” (əvvəl əldəki ağ çətirin rəngi soruşulurdu); c05 — rəngi indi görməyən soruşur; c21 — “hansı rəng olsa” izahı. Agent: Sonnet — məzmun yoxlaması.
 - **8 Dek (gecə):** Bölmə 5, Dərs 5 “Hansı rəngdədir?” (5a + 5b) xəritəyə görə yazıldı: 2 kart, 5 vurğu sözü (white, red, blue, green, brown), rəng izahı 5b-də, rəf səhnəsi 5a-da, 3 pool tapşırığı (mağaza, taksi, ofis). Agentlər: Sonnet — məzmun, Opus — cavab qəlibləri və rəf səhnəsi.

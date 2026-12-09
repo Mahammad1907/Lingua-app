@@ -56,7 +56,7 @@ function DragChip({ word, selected, wrong, disabled, onTap, onDrop, onGrab, onMo
   const pan = useRef(PanResponder.create({
     onStartShouldSetPanResponder: () => !cb.current.disabled,
     onPanResponderGrant: () => cb.current.onGrab(),
-    onPanResponderMove: Animated.event([null, { dx: pos.x, dy: pos.y }], { useNativeDriver: false, listener: (...args: unknown[]) => { const g = args[1] as { moveX: number; moveY: number; dx: number; dy: number }; if (Math.abs(g.dx) + Math.abs(g.dy) > 8 && cb.current.onMove) { if (!cb.current.lifted && !cb.current.reduced) setLifted(true); cb.current.onMove(g.moveX, g.moveY); } } }),
+    onPanResponderMove: Animated.event([null, { dx: pos.x, dy: pos.y }], { useNativeDriver: false, listener: (...args: unknown[]) => { const g = args[1] as { moveX: number; moveY: number; dx: number; dy: number }; if (Math.abs(g.dx) + Math.abs(g.dy) > 8 && cb.current.onMove) { if (!cb.current.lifted) setLifted(true); cb.current.onMove(g.moveX, g.moveY); } } }),
     onPanResponderTerminationRequest: () => false,
     onPanResponderRelease: (_e, g) => {
       const moved = Math.abs(g.dx) + Math.abs(g.dy) > 8;
@@ -71,7 +71,7 @@ function DragChip({ word, selected, wrong, disabled, onTap, onDrop, onGrab, onMo
   return <Animated.View {...pan.panHandlers} accessible accessibilityRole="button" accessibilityState={{ selected, disabled }}
     accessibilityLabel={`${word}${selected ? ', seçilib' : ''}`} accessibilityHint={hint}
     onAccessibilityTap={onTap} accessibilityActions={[{ name: 'activate' }]} onAccessibilityAction={e => { if (e.nativeEvent.actionName === 'activate') onTap(); }}
-    style={[t.chip, icon ? t.chipIcon : null, selected && t.chipOn, wrong && { borderColor: d.red, borderWidth: 2 }, lifted && [t.chipOn, t.chipLifted], { transform: [...pos.getTranslateTransform(), ...(lifted ? [{ scale: 1.08 }, { rotate: '-3deg' }] : [])], zIndex: 9 }]}>
+    style={[t.chip, icon ? t.chipIcon : null, selected && t.chipOn, wrong && { borderColor: d.red, borderWidth: 2 }, lifted && [t.chipOn, t.chipLifted], { transform: [...pos.getTranslateTransform(), ...(lifted && !reduced ? [{ scale: 1.08 }, { rotate: '-3deg' }] : [])], zIndex: 9 }]}>
     {icon}<Text style={[t.chipText, wrong && { color: d.redText }]}>{nameSlot(word)}</Text>
   </Animated.View>;
 }
