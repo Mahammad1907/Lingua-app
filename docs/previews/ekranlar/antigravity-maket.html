@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BilTalk — Yeni Ekran Maketləri (Canlı söhbət &amp; Zəng) · Antigravity</title>
+  <title>BilTalk — Yeni Ekran Maketləri v2 (Canlı söhbət &amp; Zəng) · Antigravity</title>
   <style>
     /* Real Nunito fonts from assets/fonts/ (src/components/design/theme.ts) */
     @font-face {
@@ -216,7 +216,7 @@
     }
 
     .status-bar {
-      height: 22px;
+      height: 20px;
       padding: 0 18px;
       display: flex;
       align-items: center;
@@ -236,9 +236,9 @@
       flex-shrink: 0;
     }
     .round-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 21px;
+      width: 40px;
+      height: 40px;
+      border-radius: 20px;
       background: #FFFFFF;
       display: flex;
       align-items: center;
@@ -260,7 +260,7 @@
     }
     .dots {
       width: 24px;
-      height: 36px;
+      height: 34px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -272,10 +272,10 @@
       flex: 1;
       min-height: 0;
       overflow: hidden;
-      padding: 0 16px;
+      padding: 0 16px 6px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .chip-row {
@@ -296,7 +296,7 @@
     }
     .kind-text {
       color: var(--purple);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.5px;
       white-space: nowrap;
@@ -309,13 +309,13 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      min-height: 34px;
-      padding: 0 12px;
+      min-height: 32px;
+      padding: 0 11px;
       border-radius: 999px;
       background: var(--purple-soft);
       border: 1px solid var(--border);
       color: var(--purple);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       box-shadow: var(--shadow-card);
       flex-shrink: 0;
@@ -325,18 +325,18 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      min-height: 32px;
+      min-height: 30px;
       padding: 0 12px;
       color: var(--ink-soft);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       align-self: center;
     }
 
     /* Accent title (parts.tsx:268-275) */
     .title {
-      font-size: 26px;
-      line-height: 30px;
+      font-size: 24px;
+      line-height: 28px;
       font-weight: 800;
       letter-spacing: -0.4px;
       color: var(--title);
@@ -346,17 +346,17 @@
     /* SituationCard (parts.tsx:333-336, dense) */
     .situation {
       display: flex;
-      gap: 10px;
-      align-items: flex-start;
+      gap: 9px;
+      align-items: center;
       background: #FFFFFF;
-      border-radius: 16px;
+      border-radius: 15px;
       border: 1.5px solid #DDD6FE;
-      padding: 8px 12px;
+      padding: 6px 11px;
     }
     .situation-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
       background: #F3F0FB;
       display: flex;
       align-items: center;
@@ -371,14 +371,14 @@
     }
     .situation-text {
       color: var(--slate);
-      font-size: 14px;
-      line-height: 18.5px;
+      font-size: 13.5px;
+      line-height: 17.5px;
       font-weight: 600;
     }
     .situation-ask {
       color: var(--ink);
-      font-size: 14.5px;
-      line-height: 19px;
+      font-size: 14px;
+      line-height: 18px;
       font-weight: 800;
     }
 
@@ -409,7 +409,7 @@
 
     /* ChatTimeline card & bubbles (ChatTimeline.tsx:66-80) */
     .chat-card {
-      border-radius: 22px;
+      border-radius: 20px;
       background: #F7F6FC;
       border: 1px solid #EEF0F5;
       box-shadow: var(--shadow-card);
@@ -420,7 +420,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 7px 12px;
+      padding: 6px 12px;
       background: #FFFFFF;
       border-bottom: 1px solid #EEF0F5;
     }
@@ -435,8 +435,15 @@
       font-size: 14px;
       font-weight: 800;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    }
+    .chat-head-step {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--purple);
+      background: var(--purple-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
     .turn-dots {
       display: flex;
@@ -450,31 +457,39 @@
       background: #CBD5E1;
     }
     .tdot.done { width: 7px; background: var(--green); }
-    .tdot.active { width: 18px; background: var(--purple); }
+    .tdot.active { width: 16px; background: var(--purple); }
     .tdot.todo { width: 7px; background: #CBD5E1; }
 
     .chat-body {
-      padding: 9px 11px;
+      padding: 8px 11px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
-    .chat-pill {
-      align-self: center;
-      background: #E9E7F1;
-      border-radius: 999px;
-      padding: 2px 10px;
-      color: var(--ink-soft);
-      font-size: 11.5px;
-      font-weight: 600;
+    .chat-body.tight {
+      padding: 6px 10px;
+      gap: 4px;
     }
     .in-row {
       display: flex;
       align-items: flex-end;
       gap: 7px;
     }
+    .in-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .speaker-name {
+      font-size: 11px;
+      line-height: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-bottom: 2px;
+      margin-left: 2px;
+    }
     .in-bubble {
-      max-width: 82%;
       padding: 7px 12px;
       border-radius: 18px;
       border-bottom-left-radius: 6px;
@@ -483,9 +498,18 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      max-width: 100%;
+    }
+    .in-bubble.nowrap {
+      white-space: nowrap;
     }
     .in-bubble.compact {
-      padding: 5px 10px;
+      padding: 4px 10px;
+      gap: 6px;
+    }
+    .in-bubble.react {
+      background: #FFFFFF;
+      border: 1px solid #DDD6FE;
     }
     .bubble-text {
       color: var(--ink);
@@ -494,60 +518,55 @@
       font-weight: 700;
     }
     .bubble-text.compact {
-      font-size: 14px;
-      line-height: 18px;
-    }
-    .speaker-name {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-soft);
-      margin-bottom: 2px;
-      margin-left: 2px;
+      font-size: 13.5px;
+      line-height: 17.5px;
     }
     .sound-mini {
-      width: 26px;
-      height: 26px;
-      border-radius: 13px;
+      width: 24px;
+      height: 24px;
+      border-radius: 12px;
       background: var(--purple-soft);
       border: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       padding-left: 2px;
-      cursor: pointer;
       flex-shrink: 0;
     }
     .out-row {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 2px;
     }
     .out-bubble {
-      max-width: 82%;
-      padding: 7px 14px;
+      max-width: 86%;
+      padding: 6px 13px;
       border-radius: 18px;
       border-bottom-right-radius: 6px;
       background: var(--purple);
       color: #FFFFFF;
-      font-size: 15px;
-      line-height: 19.5px;
+      font-size: 14.5px;
+      line-height: 19px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
     .out-bubble.ok {
       background: var(--green-text);
-      padding: 5px 12px;
-      font-size: 14px;
+      padding: 4px 11px;
+      font-size: 13px;
+      line-height: 17px;
     }
     .out-bubble.wrong {
       background: var(--red-text);
+      padding: 4px 12px;
+      font-size: 13.5px;
+      line-height: 18px;
+      text-decoration: line-through;
     }
     .out-waiting {
       align-self: flex-end;
-      max-width: 82%;
       padding: 7px 14px;
       border-radius: 18px;
       border-bottom-right-radius: 6px;
@@ -557,41 +576,68 @@
       font-size: 14.5px;
       line-height: 19px;
       font-weight: 700;
+      white-space: nowrap;
     }
     .turn-done-strip {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      padding: 4px 8px;
+      padding: 3px 8px;
       border-radius: 10px;
       background: #ECFDF5;
       border: 1px solid #A7F3D0;
       color: var(--green-text);
-      font-size: 12px;
+      font-size: 11.5px;
+      line-height: 15px;
       font-weight: 700;
     }
-    .turn-sep {
-      height: 1px;
-      background: #E8E6F2;
-      margin: 1px 0;
+    .turn-mini-pair {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 0;
+      border-bottom: 1px solid #EAE8F3;
+    }
+    .turn-mini-pair .out-bubble { flex-shrink: 0; white-space: nowrap; }
+    .turn-mini-pair:last-child { border-bottom: none; padding-bottom: 0; }
+    .turn-mini-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .turn-mini-q {
+      font-size: 12px;
+      line-height: 15px;
+      font-weight: 700;
+      color: var(--slate);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .turn-mini-who {
+      font-size: 10px;
+      line-height: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
     }
 
-    /* Video Call / Audio Card (AudioPanel parts.tsx:337-349) */
+    /* Video Call Card — large 76px İlora avatar + embedded AudioPanel (▶, 1x, GlowLine) */
     .call-card {
       background: #FFFFFF;
       border: 1px solid #EEF0F5;
-      border-radius: 24px;
-      padding: 11px 14px 7px;
+      border-radius: 22px;
+      padding: 10px 13px 8px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
       box-shadow: var(--shadow-card);
     }
-    .call-top {
+    .call-hero {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
     .call-avatar-wrap {
       position: relative;
@@ -602,69 +648,92 @@
       inset: -4px;
       border-radius: 999px;
       border: 2px solid rgba(142, 99, 232, 0.55);
-      animation: ringPulse 1.6s ease-out infinite;
       pointer-events: none;
     }
-    @keyframes ringPulse {
-      0% { transform: scale(0.96); opacity: 0.7; }
-      100% { transform: scale(1.22); opacity: 0; }
-    }
-    .call-info {
+    .call-hero-info {
       flex: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 1px;
+      gap: 3px;
     }
-    .call-name-row {
+    .call-name {
+      color: var(--title);
+      font-size: 19px;
+      line-height: 22px;
+      font-weight: 800;
+    }
+    .call-meta-row {
       display: flex;
       align-items: center;
       gap: 6px;
-    }
-    .call-name {
-      color: var(--ink);
-      font-size: 17px;
-      line-height: 21px;
-      font-weight: 800;
+      flex-wrap: wrap;
     }
     .call-badge {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       background: var(--purple-soft);
       color: var(--purple);
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.4px;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
     }
-    .call-sub {
+    .call-time {
       color: var(--ink-soft);
-      font-size: 13.5px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .call-transcript {
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--purple-tint);
+      border: 1px solid #DDD6FE;
+      border-radius: 10px;
+      padding: 3px 9px;
+      color: var(--ink);
+      font-size: 14px;
       line-height: 18px;
-      font-weight: 600;
+      font-weight: 800;
+      align-self: flex-start;
+    }
+    /* Embedded BilTalk AudioPanel bar */
+    .audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #EEF0F5;
+    }
+    .audio-wave-wrap {
+      flex: 1;
+      min-width: 0;
+      height: 22px;
+      display: flex;
+      align-items: center;
     }
     .slow-pill {
-      min-height: 38px;
-      min-width: 50px;
+      min-height: 36px;
+      min-width: 48px;
       padding: 0 9px;
       border-radius: 999px;
       background: var(--purple-soft);
       color: var(--purple);
-      font-size: 15.5px;
+      font-size: 14.5px;
       font-weight: 800;
       border: none;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      cursor: pointer;
     }
     .play-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 22px;
       background: var(--purple);
       border: none;
       display: flex;
@@ -673,40 +742,52 @@
       padding-left: 3px;
       box-shadow: 0 3px 10px rgba(91, 33, 182, 0.25);
       flex-shrink: 0;
-      cursor: pointer;
     }
-    .glow-slot {
-      height: 20px;
+
+    /* Tessa reaction row on 2C */
+    .reaction-row {
       display: flex;
       align-items: center;
-      justify-content: center;
-      position: relative;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid #A7F3D0;
+      border-radius: 16px;
+      padding: 6px 10px;
+      box-shadow: var(--shadow-card);
     }
-    .pre-listen {
-      font-size: 12.5px;
+    .reaction-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .reaction-who {
+      font-size: 12px;
       font-weight: 700;
-      color: var(--purple);
+      color: var(--ink-soft);
+    }
+    .reaction-text {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
     }
 
     /* ChoiceOption (parts.tsx:351-356, dense) */
     .options {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
     .choice {
       display: flex;
       align-items: center;
-      gap: 13px;
-      min-height: 48px;
-      padding: 6px 15px;
-      border-radius: 16px;
+      gap: 12px;
+      min-height: 45px;
+      padding: 5px 14px;
+      border-radius: 15px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
-    }
-    .choice.selected {
-      border: 2px solid var(--purple);
-      background: var(--purple-tint);
     }
     .choice.correct {
       border: 2px solid var(--green);
@@ -717,45 +798,44 @@
       background: var(--surface);
     }
     .radio {
-      width: 24px;
-      height: 24px;
-      border-radius: 12px;
+      width: 22px;
+      height: 22px;
+      border-radius: 11px;
       border: 2px solid var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-    .choice.selected .radio { border-color: var(--purple); }
     .choice.correct .radio { border-color: var(--green); }
     .choice.wrong .radio { border-color: var(--red); }
     .radio-dot {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 6px;
     }
     .choice-text {
       color: var(--ink);
-      font-size: 16.5px;
-      line-height: 21px;
+      font-size: 16px;
+      line-height: 20px;
       font-weight: 700;
       flex: 1;
     }
 
     /* Footer & MainButton (parts.tsx:99-108, 305-306) */
     .footer {
-      padding: 6px 16px 12px;
+      padding: 4px 16px 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
     .main-btn {
-      min-height: 52px;
+      min-height: 48px;
       border-radius: 999px;
       border: none;
       font-family: inherit;
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -782,42 +862,34 @@
       box-shadow: 0 6px 14px rgba(220, 38, 38, 0.28);
     }
 
-    /* ResultPanel (LessonSheets.tsx:213-244) */
-    .sheet-dim {
-      position: absolute;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.16);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      z-index: 10;
-    }
+    /* ResultPanel (LessonSheets.tsx:213-244) — replaces footer in flex flow so content above is NEVER covered! */
     .result-panel {
       background: #FFFFFF;
-      border-top-left-radius: 28px;
-      border-top-right-radius: 28px;
-      padding: 6px 18px 14px;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 6px 16px 12px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.12);
+      gap: 7px;
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.11);
+      flex-shrink: 0;
     }
     .grab {
-      width: 40px;
-      height: 5px;
+      width: 38px;
+      height: 4px;
       border-radius: 3px;
       background: #D9DCE5;
-      margin: 2px auto 0;
+      margin: 1px auto 0;
     }
     .rp-title-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
     .rp-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 17px;
+      width: 30px;
+      height: 30px;
+      border-radius: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -827,37 +899,37 @@
     .rp-badge.err { background: #EF4444; }
     .rp-title {
       color: var(--title);
-      font-size: 22px;
-      line-height: 26px;
+      font-size: 20px;
+      line-height: 24px;
       font-weight: 800;
       flex: 1;
     }
     .rp-short {
       color: var(--slate);
-      font-size: 15px;
-      line-height: 20px;
+      font-size: 13.5px;
+      line-height: 18px;
       font-weight: 600;
     }
     .rp-diff {
       background: #FFF9F9;
       border: 1px solid #FDE2E4;
-      border-radius: 18px;
-      padding: 10px 12px;
+      border-radius: 15px;
+      padding: 7px 11px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
     .rp-mint {
       background: #ECFDF5;
       border: 1px solid #A7F3D0;
-      border-radius: 18px;
-      padding: 10px 12px;
+      border-radius: 15px;
+      padding: 7px 11px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 5px;
     }
     .rp-label {
-      font-size: 11.5px;
+      font-size: 11px;
       letter-spacing: 0.7px;
       font-weight: 800;
     }
@@ -871,32 +943,32 @@
     }
     .rp-struck {
       color: #E57373;
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-weight: 600;
       text-decoration: line-through;
     }
     .rp-arrow {
       color: var(--ink-soft);
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-weight: 700;
     }
     .say-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
     }
     .say-chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      min-height: 34px;
-      padding: 0 11px;
+      gap: 5px;
+      min-height: 30px;
+      padding: 0 9px;
       border-radius: 999px;
       background: #FFFFFF;
       color: var(--title);
-      font-size: 14.5px;
+      font-size: 13px;
       font-weight: 800;
-      box-shadow: 0 2px 6px rgba(91, 75, 154, 0.1);
+      box-shadow: 0 2px 5px rgba(91, 75, 154, 0.1);
     }
     .say-chip.lav {
       background: var(--purple-soft);
@@ -905,19 +977,21 @@
     }
     .rp-pills {
       display: flex;
-      gap: 8px;
+      gap: 6px;
     }
     .rp-pill {
       flex: 1;
-      min-height: 36px;
+      min-height: 32px;
+      padding: 0 8px;
       border-radius: 999px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      font-size: 13px;
+      gap: 5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--purple);
+      white-space: nowrap;
     }
     .rp-pill.neutral {
       background: #F8F7FC;
@@ -960,8 +1034,8 @@
     <!-- Header bar -->
     <div class="topbar">
       <div>
-        <h1>BilTalk — İlk 2 Yeni Ekran Maketi (Antigravity)</h1>
-        <p>6 telefon kadrı (360×640, sürüşmür) · real kod tokenləri, Nunito şrifti, <code>assets/characters/*.webp</code> avatarları</p>
+        <h1>BilTalk — Yeni Ekran Maketləri v2 (Canlı söhbət &amp; Zəng)</h1>
+        <p>6 telefon kadrı (360×640, sürüşmür) · real kod komponentləri, Nunito şrifti, <code>assets/characters/*.webp</code> avatarları</p>
       </div>
       <div id="fitSummary" class="fit-pill">Ölçülür</div>
     </div>
@@ -1007,7 +1081,7 @@
 
               <div class="situation">
                 <div class="situation-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 3v4h4M10 12h5M10 15.5h5M10 9h2" stroke="#5B21B6" stroke-width="2" stroke-linecap="round"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 3v4h4M10 12h5M10 15.5h5M10 9h2" stroke="#5B21B6" stroke-width="2" stroke-linecap="round"/></svg>
                 </div>
                 <div class="situation-lines">
                   <div class="situation-text">Bu gün kafedə eşitdiyin suallar.</div>
@@ -1015,32 +1089,31 @@
                 </div>
               </div>
 
-              <!-- Live conversation card (ChatTimeline.tsx tokens) -->
+              <!-- Live conversation card: header is "Kafedə söhbət" + 1 / 3 (no single person name) -->
               <div class="chat-card">
                 <div class="chat-head">
                   <div class="chat-head-left">
-                    <div class="avatar f" style="width:26px;height:26px"><img src="../../../assets/characters/friend.webp" alt="Tessa" /></div>
-                    <span class="chat-head-title">Kafedə söhbət · Tessa</span>
+                    <span class="chat-head-title">Kafedə söhbət</span>
+                    <span class="chat-head-step">1 / 3</span>
                   </div>
                   <div class="turn-dots" aria-label="Növbə 1 / 3">
                     <span class="tdot active"></span><span class="tdot todo"></span><span class="tdot todo"></span>
                   </div>
                 </div>
                 <div class="chat-body">
-                  <div class="chat-pill">Kafedə · Növbə 1 / 3</div>
                   <div class="in-row">
                     <div class="avatar f" style="width:32px;height:32px"><img src="../../../assets/characters/friend.webp" alt="Tessa" /></div>
-                    <div>
+                    <div class="in-col">
                       <div class="speaker-name">Tessa</div>
-                      <div class="in-bubble">
+                      <div class="in-bubble nowrap">
                         <span class="bubble-text">What's that?</span>
                         <button type="button" class="sound-mini" aria-label="Dinlə: What's that?">
-                          <svg width="13" height="13" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#5B21B6"/></svg>
+                          <svg width="12" height="12" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#5B21B6"/></svg>
                         </button>
                       </div>
                     </div>
                   </div>
-                  <div class="out-waiting">Cavabını aşağıdan seç</div>
+                  <div class="out-waiting">Cavabın…</div>
                 </div>
               </div>
 
@@ -1065,10 +1138,10 @@
               <button type="button" class="main-btn disabled" disabled>Yoxla</button>
             </div>
           </div>
-          <p class="frame-caption">Başlanğıc: Tessa kafedə sual verir (▶ ilə dinlənir), öyrənən 3 real cavabdan birini seçir.</p>
+          <p class="frame-caption">Başlanğıc: Tessa 1 sətirdə sual verir (▶), “Cavabın…” slotu açılır və 3 variant göstərilir.</p>
         </div>
 
-        <!-- 1B: Səhv cavabdan sonra -->
+        <!-- 1B: Səhv cavabdan sonra (eyni növbədə yenidən seçim, "Sorry?" reaksiyası, vərəq söhbəti örtmür) -->
         <div class="frame-col">
           <div class="frame-tag">1B · Səhv cavabdan sonra (Növbə 2 / 3)</div>
           <div class="phone" data-frame="1B">
@@ -1093,94 +1166,84 @@
 
               <div class="title">Canlı <span class="accent">söhbət</span></div>
 
-              <div class="situation">
-                <div class="situation-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 3v4h4M10 12h5M10 15.5h5M10 9h2" stroke="#5B21B6" stroke-width="2" stroke-linecap="round"/></svg>
-                </div>
-                <div class="situation-lines">
-                  <div class="situation-text">Bu gün kafedə eşitdiyin suallar.</div>
-                  <div class="situation-ask">Hər suala uyğun cavabı seç.</div>
-                </div>
-              </div>
-
+              <!-- Full conversation stays 100% visible above the compact ResultPanel -->
               <div class="chat-card">
                 <div class="chat-head">
                   <div class="chat-head-left">
-                    <div class="avatar g" style="width:26px;height:26px"><img src="../../../assets/characters/girl.webp" alt="İlora" /></div>
-                    <span class="chat-head-title">Kafedə söhbət · İlora</span>
+                    <span class="chat-head-title">Kafedə söhbət</span>
+                    <span class="chat-head-step">2 / 3</span>
                   </div>
                   <div class="turn-dots">
                     <span class="tdot done"></span><span class="tdot active"></span><span class="tdot todo"></span>
                   </div>
                 </div>
-                <div class="chat-body">
-                  <!-- Turn 1 completed compact strip so Turn 2 stays visible above ResultPanel with 0px shift -->
+                <div class="chat-body tight">
                   <div class="turn-done-strip">
                     <svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0F6E2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-                    <span>1. What's that? → It's a wallet.</span>
+                    <span>Tessa: What's that? → It's a wallet.</span>
                   </div>
-                  <!-- Turn 2 wrong (no ▶ on wrong bubble!) -->
+                  <!-- Turn 2 question -->
                   <div class="in-row">
-                    <div class="avatar g" style="width:30px;height:30px"><img src="../../../assets/characters/girl.webp" alt="İlora" /></div>
-                    <div>
+                    <div class="avatar g" style="width:28px;height:28px"><img src="../../../assets/characters/girl.webp" alt="İlora" /></div>
+                    <div class="in-col">
                       <div class="speaker-name">İlora</div>
                       <div class="in-bubble compact">
                         <span class="bubble-text compact">Is this your notebook?</span>
                         <button type="button" class="sound-mini" aria-label="Dinlə: Is this your notebook?">
-                          <svg width="12" height="12" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#5B21B6"/></svg>
+                          <svg width="11" height="11" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#5B21B6"/></svg>
                         </button>
                       </div>
                     </div>
                   </div>
+                  <!-- Learner wrong bubble: red + line-through, NO ▶ -->
                   <div class="out-row">
                     <div class="out-bubble wrong">I'm fine, thanks.</div>
                   </div>
+                  <!-- Partner real reaction: "Sorry?" (taught in Unit 1 Lesson 7) with ▶ -->
+                  <div class="in-row">
+                    <div class="avatar g" style="width:28px;height:28px"><img src="../../../assets/characters/girl.webp" alt="İlora" /></div>
+                    <div class="in-col">
+                      <div class="speaker-name">İlora</div>
+                      <div class="in-bubble compact react nowrap">
+                        <span class="bubble-text compact">Sorry?</span>
+                        <button type="button" class="sound-mini" aria-label="Dinlə: Sorry?">
+                          <svg width="11" height="11" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#5B21B6"/></svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- Post-check ResultPanel (wrong) — LessonSheets.tsx -->
-            <div class="sheet-dim">
-              <div class="result-panel">
-                <div class="grab"></div>
-                <div class="rp-title-row">
-                  <div class="rp-badge err">
-                    <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 6v8" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="18" r="1.4" fill="#FFFFFF"/></svg>
-                  </div>
-                  <div class="rp-title">Bir daha baxaq</div>
-                  <svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" stroke="#A3A8B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            <!-- Compact ResultPanel below chat (does NOT cover chat); retries same turn! -->
+            <div class="result-panel">
+              <div class="grab"></div>
+              <div class="rp-title-row">
+                <div class="rp-badge err">
+                  <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 6v8" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="18" r="1.4" fill="#FFFFFF"/></svg>
                 </div>
-                <div class="rp-short">Bir cavab yerində deyil.</div>
-                <div class="rp-diff">
-                  <div class="rp-label err">UYĞUN CAVAB</div>
-                  <div class="rp-one-row">
-                    <svg width="15" height="15" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#EF4444" stroke-width="2.8" stroke-linecap="round"/></svg>
-                    <span class="rp-struck">I'm fine, thanks.</span>
-                    <span class="rp-arrow">→</span>
-                    <span class="say-chip lav">
-                      <svg width="13" height="13" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#5B21B6"/></svg>
-                      <span>No, it's Lamir's.</span>
-                    </span>
-                  </div>
-                </div>
-                <div class="rp-pills">
-                  <div class="rp-pill neutral">
-                    <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-                    <span>Qaydaya bax</span>
-                  </div>
-                  <div class="rp-pill soft">
-                    <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" stroke="#5B21B6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-                    <span>Mənə başa sal</span>
-                  </div>
-                </div>
-                <button type="button" class="main-btn red">Davam et</button>
+                <div class="rp-title">Bir daha baxaq</div>
+                <svg width="17" height="17" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" stroke="#A3A8B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
               </div>
+              <div class="rp-short">Bir cavab yerində deyil. İlora dəftərin kimin olduğunu soruşur — bu növbədə yenidən seç.</div>
+              <div class="rp-pills">
+                <div class="rp-pill neutral">
+                  <svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                  <span>Qaydaya bax</span>
+                </div>
+                <div class="rp-pill soft">
+                  <svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" stroke="#5B21B6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                  <span>Mənə başa sal</span>
+                </div>
+              </div>
+              <button type="button" class="main-btn red">Yenidən seç</button>
             </div>
           </div>
-          <p class="frame-caption">Səhv cavab: yanlış cavab qırmızıdır və səsləndirilmir, paneldə yalnız düz cavabda ▶ var.</p>
+          <p class="frame-caption">Səhv cavab: qırmızı xətli balon + İlora “Sorry?” (▶) deyir, vərəq söhbəti örtmədən eyni növbədə yenidən seçdirir.</p>
         </div>
 
-        <!-- 1C: Düz cavabdan sonra -->
+        <!-- 1C: Düz cavabdan sonra (3/3 növbə yaşıl görünür + "Əla!" vərəqi söhbəti örtmür) -->
         <div class="frame-col">
           <div class="frame-tag">1C · Düz cavabdan sonra (3 / 3)</div>
           <div class="phone" data-frame="1C">
@@ -1205,47 +1268,59 @@
 
               <div class="title">Canlı <span class="accent">söhbət</span></div>
 
-              <div class="situation">
-                <div class="situation-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 3v4h4M10 12h5M10 15.5h5M10 9h2" stroke="#5B21B6" stroke-width="2" stroke-linecap="round"/></svg>
-                </div>
-                <div class="situation-lines">
-                  <div class="situation-text">Bu gün kafedə eşitdiyin suallar.</div>
-                  <div class="situation-ask">Hər suala uyğun cavabı seç.</div>
-                </div>
-              </div>
-
+              <!-- All 3 completed turns visible in green above ResultPanel -->
               <div class="chat-card">
                 <div class="chat-head">
                   <div class="chat-head-left">
-                    <div class="avatar other" style="width:26px;height:26px">
-                      <svg width="18" height="18" viewBox="0 0 40 40"><circle cx="20" cy="15" r="8" fill="#B9A9E8"/><path d="M5 40c1-9 7-14 15-14s14 5 15 14z" fill="#B9A9E8"/></svg>
-                    </div>
-                    <span class="chat-head-title">Kafedə söhbət · 3 / 3</span>
+                    <span class="chat-head-title">Kafedə söhbət</span>
+                    <span class="chat-head-step" style="background:#DDF4E3;color:#0F6E2A">3 / 3</span>
                   </div>
                   <div class="turn-dots">
                     <span class="tdot done"></span><span class="tdot done"></span><span class="tdot done"></span>
                   </div>
                 </div>
-                <div class="chat-body">
-                  <!-- Turns 1–2 completed strip -->
-                  <div class="turn-done-strip">
-                    <svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0F6E2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-                    <span>1. It's a wallet. · 2. No, it's Lamir's.</span>
-                  </div>
-                  <!-- Turn 3 (other) -->
-                  <div class="in-row">
-                    <div class="avatar other" style="width:30px;height:30px">
-                      <svg width="21" height="21" viewBox="0 0 40 40"><circle cx="20" cy="15" r="8" fill="#B9A9E8"/><path d="M5 40c1-9 7-14 15-14s14 5 15 14z" fill="#B9A9E8"/></svg>
+                <div class="chat-body tight">
+                  <!-- Turn 1 -->
+                  <div class="turn-mini-pair">
+                    <div class="turn-mini-left">
+                      <div class="avatar f" style="width:24px;height:24px"><img src="../../../assets/characters/friend.webp" alt="Tessa" /></div>
+                      <div>
+                        <div class="turn-mini-who">Tessa</div>
+                        <div class="turn-mini-q">What's that?</div>
+                      </div>
                     </div>
-                    <div>
-                      <div class="speaker-name">Yeni tanış</div>
-                      <div class="in-bubble compact"><span class="bubble-text compact">Who's this?</span></div>
-                    </div>
-                  </div>
-                  <div class="out-row">
                     <div class="out-bubble ok">
-                      <svg width="13" height="13" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                      <svg width="11" height="11" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                      <span>It's a wallet.</span>
+                    </div>
+                  </div>
+                  <!-- Turn 2 -->
+                  <div class="turn-mini-pair">
+                    <div class="turn-mini-left">
+                      <div class="avatar g" style="width:24px;height:24px"><img src="../../../assets/characters/girl.webp" alt="İlora" /></div>
+                      <div>
+                        <div class="turn-mini-who">İlora</div>
+                        <div class="turn-mini-q">Is this your notebook?</div>
+                      </div>
+                    </div>
+                    <div class="out-bubble ok">
+                      <svg width="11" height="11" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                      <span>No, it's Lamir's.</span>
+                    </div>
+                  </div>
+                  <!-- Turn 3 -->
+                  <div class="turn-mini-pair">
+                    <div class="turn-mini-left">
+                      <div class="avatar other" style="width:24px;height:24px">
+                        <svg width="17" height="17" viewBox="0 0 40 40"><circle cx="20" cy="15" r="8" fill="#B9A9E8"/><path d="M5 40c1-9 7-14 15-14s14 5 15 14z" fill="#B9A9E8"/></svg>
+                      </div>
+                      <div>
+                        <div class="turn-mini-who">Yeni tanış</div>
+                        <div class="turn-mini-q">Who's this?</div>
+                      </div>
+                    </div>
+                    <div class="out-bubble ok">
+                      <svg width="11" height="11" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
                       <span>This is my friend.</span>
                     </div>
                   </div>
@@ -1253,55 +1328,53 @@
               </div>
             </div>
 
-            <!-- Post-check ResultPanel (correct) — LessonSheets.tsx -->
-            <div class="sheet-dim">
-              <div class="result-panel">
-                <div class="grab"></div>
-                <div class="rp-title-row">
-                  <div class="rp-badge ok">
-                    <svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-                  </div>
-                  <div class="rp-title">Əla!</div>
-                  <svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" stroke="#A3A8B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            <!-- Post-check ResultPanel (correct) — LessonSheets.tsx, chat stays visible above -->
+            <div class="result-panel">
+              <div class="grab"></div>
+              <div class="rp-title-row">
+                <div class="rp-badge ok">
+                  <svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
                 </div>
-                <div class="rp-short">Hər suala uyğun cavabı tapdın.</div>
-                <div class="rp-mint">
-                  <div class="rp-label ok">TƏLƏFFÜZÜ DİNLƏ</div>
-                  <div class="say-chips">
-                    <span class="say-chip">
-                      <svg width="13" height="13" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#5B21B6"/></svg>
-                      <span>It's a wallet.</span>
-                    </span>
-                    <span class="say-chip">
-                      <svg width="13" height="13" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#5B21B6"/></svg>
-                      <span>No, it's Lamir's.</span>
-                    </span>
-                    <span class="say-chip">
-                      <svg width="13" height="13" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#5B21B6"/></svg>
-                      <span>This is my friend.</span>
-                    </span>
-                  </div>
-                </div>
-                <button type="button" class="main-btn green">Davam et</button>
+                <div class="rp-title">Əla!</div>
+                <svg width="17" height="17" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" stroke="#A3A8B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
               </div>
+              <div class="rp-short">Hər suala uyğun cavabı tapdın.</div>
+              <div class="rp-mint">
+                <div class="rp-label ok">TƏLƏFFÜZÜ DİNLƏ</div>
+                <div class="say-chips">
+                  <span class="say-chip">
+                    <svg width="12" height="12" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#5B21B6"/></svg>
+                    <span>It's a wallet.</span>
+                  </span>
+                  <span class="say-chip">
+                    <svg width="12" height="12" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#5B21B6"/></svg>
+                    <span>No, it's Lamir's.</span>
+                  </span>
+                  <span class="say-chip">
+                    <svg width="12" height="12" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#5B21B6"/></svg>
+                    <span>This is my friend.</span>
+                  </span>
+                </div>
+              </div>
+              <button type="button" class="main-btn green">Davam et</button>
             </div>
           </div>
-          <p class="frame-caption">Düz cavab: 3 növbə yaşıl tamamlanır, bütün düz cavablar ▶ ilə təkrar dinlənə bilir.</p>
+          <p class="frame-caption">Düz cavab: 3 növbənin hamısı yaşıl görünür, “Əla!” vərəqi söhbəti örtmədən açılır.</p>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         EKRAN 2: ZƏNG / SƏSLİ MESAJ (u4d5_c05)
+         EKRAN 2: ZƏNG (u4d5_c05)
          ========================================================= -->
     <section class="section">
       <div class="section-head">
-        <h2>2. Zəng / səsli mesaj — köhnə “Dinlə və anla” (<code>type: 'choice' + audio</code>) əvəzi</h2>
+        <h2>2. Zəng — köhnə “Dinlə və anla” (<code>type: 'choice' + audio</code>) əvəzi</h2>
         <div class="meta">Məlumat: <code>src/data/unit4/lesson5.ts</code> · <code>u4d5_c05</code> (İlora video zəngdə · “I have a sister.”)</div>
       </div>
 
       <div class="grid-3">
-        <!-- 2A: Başlanğıc -->
+        <!-- 2A: Başlanğıc (başlıq: Zəng, 76px İlora avatarı, cümlə yazısı GİZLİ) -->
         <div class="frame-col">
           <div class="frame-tag">2A · Başlanğıc (Dinləmədən əvvəl)</div>
           <div class="phone" data-frame="2A">
@@ -1328,11 +1401,11 @@
                 </div>
               </div>
 
-              <div class="title">Dinlə <span class="accent">və anla</span></div>
+              <div class="title">Zəng</div>
 
               <div class="situation">
                 <div class="situation-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 3v4h4M10 12h5M10 15.5h5M10 9h2" stroke="#5B21B6" stroke-width="2" stroke-linecap="round"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 3v4h4M10 12h5M10 15.5h5M10 9h2" stroke="#5B21B6" stroke-width="2" stroke-linecap="round"/></svg>
                 </div>
                 <div class="situation-lines">
                   <div class="situation-text">İlora video zəngdə Tessaya ailəsindən danışır.</div>
@@ -1340,32 +1413,34 @@
                 </div>
               </div>
 
-              <!-- Video call AudioPanel card -->
+              <!-- Call card with 76px İlora avatar + embedded AudioPanel (▶, 1x, GlowLine). Sentence text HIDDEN before answer! -->
               <div class="call-card">
-                <div class="call-top">
+                <div class="call-hero">
                   <div class="call-avatar-wrap">
                     <span class="call-ring"></span>
-                    <div class="avatar g" style="width:46px;height:46px"><img src="../../../assets/characters/girl.webp" alt="İlora" /></div>
+                    <div class="avatar g" style="width:76px;height:76px"><img src="../../../assets/characters/girl.webp" alt="İlora" /></div>
                   </div>
-                  <div class="call-info">
-                    <div class="call-name-row">
-                      <span class="call-name">İlora</span>
+                  <div class="call-hero-info">
+                    <div class="call-name">İlora</div>
+                    <div class="call-meta-row">
                       <span class="call-badge">
-                        <svg width="10" height="10" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2 2A15.5 15.5 0 014.5 5.5a2 2 0 012-2z" stroke="#5B21B6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-                        VİDEO ZƏNG
+                        <svg width="11" height="11" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2 2A15.5 15.5 0 014.5 5.5a2 2 0 012-2z" stroke="#5B21B6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                        Video zəng
                       </span>
+                      <span class="call-time">0:02</span>
                     </div>
-                    <div class="call-sub">Tessaya zəng · 0:02</div>
+                  </div>
+                </div>
+                <div class="audio-bar">
+                  <div class="audio-wave-wrap">
+                    <svg width="100%" height="20" viewBox="0 0 200 20" preserveAspectRatio="none">
+                      <rect x="0" y="9" width="200" height="2" rx="1" fill="#DDD6FE"/>
+                    </svg>
                   </div>
                   <button type="button" class="slow-pill">1x</button>
                   <button type="button" class="play-btn" aria-label="Səsi dinlə">
-                    <svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#FFFFFF"/></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#FFFFFF"/></svg>
                   </button>
-                </div>
-                <div class="glow-slot">
-                  <svg width="100%" height="20" viewBox="0 0 296 20" preserveAspectRatio="none">
-                    <rect x="0" y="9" width="296" height="2" rx="1" fill="#DDD6FE"/>
-                  </svg>
                 </div>
               </div>
 
@@ -1388,16 +1463,16 @@
 
             <div class="footer">
               <div class="capsule-ghost">
-                <svg width="17" height="17" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" stroke="#6B6F82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M16 10l4 4M20 10l-4 4" stroke="#6B6F82" stroke-width="2" stroke-linecap="round"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" stroke="#6B6F82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M16 10l4 4M20 10l-4 4" stroke="#6B6F82" stroke-width="2" stroke-linecap="round"/></svg>
                 <span>İndi dinləyə bilmirəm</span>
               </div>
               <button type="button" class="main-btn disabled" disabled>Yoxla</button>
             </div>
           </div>
-          <p class="frame-caption">Başlanğıc: İloranın video zəng kartı (▶ + 1x); səsi dinləmədən Yoxla açılmır.</p>
+          <p class="frame-caption">Başlanğıc: 76 px İlora zəng kartı (▶, 1x, GlowLine); cümlə mətni cavabdan əvvəl gizlidir.</p>
         </div>
 
-        <!-- 2B: Səhv cavabdan sonra -->
+        <!-- 2B: Səhv cavabdan sonra (cümlə yazısı görünür + "Yenidən dinlə" düyməsi, səhv səslənmir) -->
         <div class="frame-col">
           <div class="frame-tag">2B · Səhv cavabdan sonra</div>
           <div class="phone" data-frame="2B">
@@ -1420,99 +1495,83 @@
                 </div>
               </div>
 
-              <div class="title">Dinlə <span class="accent">və anla</span></div>
+              <div class="title">Zəng</div>
 
-              <div class="situation">
-                <div class="situation-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 3v4h4M10 12h5M10 15.5h5M10 9h2" stroke="#5B21B6" stroke-width="2" stroke-linecap="round"/></svg>
-                </div>
-                <div class="situation-lines">
-                  <div class="situation-text">İlora video zəngdə Tessaya ailəsindən danışır.</div>
-                  <div class="situation-ask">İlora nə deyir?</div>
-                </div>
-              </div>
-
-              <!-- Video call AudioPanel card (played, GlowLine settled) -->
+              <!-- Call card: sentence text revealed ONLY after answer -->
               <div class="call-card">
-                <div class="call-top">
-                  <div class="avatar g" style="width:46px;height:46px"><img src="../../../assets/characters/girl.webp" alt="İlora" /></div>
-                  <div class="call-info">
-                    <div class="call-name-row">
-                      <span class="call-name">İlora</span>
+                <div class="call-hero">
+                  <div class="avatar g" style="width:76px;height:76px"><img src="../../../assets/characters/girl.webp" alt="İlora" /></div>
+                  <div class="call-hero-info">
+                    <div class="call-name">İlora</div>
+                    <div class="call-meta-row">
                       <span class="call-badge">
-                        <svg width="10" height="10" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2 2A15.5 15.5 0 014.5 5.5a2 2 0 012-2z" stroke="#5B21B6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-                        VİDEO ZƏNG
+                        <svg width="11" height="11" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2 2A15.5 15.5 0 014.5 5.5a2 2 0 012-2z" stroke="#5B21B6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                        Video zəng
                       </span>
+                      <span class="call-time">0:02</span>
                     </div>
-                    <div class="call-sub">Tessaya zəng · 0:02</div>
+                    <div class="call-transcript">I have a sister.</div>
+                  </div>
+                </div>
+                <div class="audio-bar">
+                  <div class="audio-wave-wrap">
+                    <svg width="100%" height="20" viewBox="0 0 200 20" preserveAspectRatio="none">
+                      <rect x="0" y="9" width="200" height="2" rx="1" fill="#DDD6FE"/>
+                    </svg>
                   </div>
                   <button type="button" class="slow-pill">1x</button>
                   <button type="button" class="play-btn" aria-label="Yenidən dinlə">
-                    <svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#FFFFFF"/></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#FFFFFF"/></svg>
                   </button>
-                </div>
-                <div class="glow-slot">
-                  <svg width="100%" height="20" viewBox="0 0 296 20" preserveAspectRatio="none">
-                    <rect x="0" y="9" width="296" height="2" rx="1" fill="#DDD6FE"/>
-                  </svg>
                 </div>
               </div>
 
+              <!-- Selected wrong option visible above ResultPanel -->
               <div class="options">
-                <div class="choice">
-                  <span class="radio"></span>
-                  <span class="choice-text">Mənim bacım var.</span>
-                </div>
                 <div class="choice wrong">
                   <span class="radio"><span class="radio-dot" style="background:#DC2626"></span></span>
                   <span class="choice-text">Bu, mənim bacımdır.</span>
                 </div>
-                <div class="choice">
-                  <span class="radio"></span>
-                  <span class="choice-text">Mənim qardaşım var.</span>
-                </div>
               </div>
             </div>
 
-            <!-- Post-check ResultPanel (wrong) — no ▶ on Azerbaijani option! -->
-            <div class="sheet-dim">
-              <div class="result-panel">
-                <div class="grab"></div>
-                <div class="rp-title-row">
-                  <div class="rp-badge err">
-                    <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 6v8" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="18" r="1.4" fill="#FFFFFF"/></svg>
-                  </div>
-                  <div class="rp-title">Bir daha baxaq</div>
-                  <svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" stroke="#A3A8B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            <!-- ResultPanel (wrong): "Yenidən dinlə" button + no ▶ on Azerbaijani option -->
+            <div class="result-panel">
+              <div class="grab"></div>
+              <div class="rp-title-row">
+                <div class="rp-badge err">
+                  <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 6v8" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="18" r="1.4" fill="#FFFFFF"/></svg>
                 </div>
-                <div class="rp-short">Səsdə “This is” yoxdur, “I have” var.</div>
-                <div class="rp-diff">
-                  <div class="rp-label err">UYĞUN CAVAB</div>
-                  <div class="rp-one-row">
-                    <svg width="15" height="15" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#EF4444" stroke-width="2.8" stroke-linecap="round"/></svg>
-                    <span class="rp-struck">Bu, mənim bacımdır.</span>
-                    <span class="rp-arrow">→</span>
-                    <span class="say-chip lav">Mənim bacım var.</span>
-                  </div>
-                </div>
-                <div class="rp-pills">
-                  <div class="rp-pill neutral">
-                    <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-                    <span>Qaydaya bax</span>
-                  </div>
-                  <div class="rp-pill soft">
-                    <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" stroke="#5B21B6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-                    <span>Mənə başa sal</span>
-                  </div>
-                </div>
-                <button type="button" class="main-btn red">Davam et</button>
+                <div class="rp-title">Bir daha baxaq</div>
+                <svg width="17" height="17" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" stroke="#A3A8B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
               </div>
+              <div class="rp-short">Səsdə “This is” yoxdur, “I have” var.</div>
+              <div class="rp-diff">
+                <div class="rp-label err">UYĞUN CAVAB</div>
+                <div class="rp-one-row">
+                  <svg width="14" height="14" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#EF4444" stroke-width="2.8" stroke-linecap="round"/></svg>
+                  <span class="rp-struck">Bu, mənim bacımdır.</span>
+                  <span class="rp-arrow">→</span>
+                  <span class="say-chip lav">Mənim bacım var.</span>
+                </div>
+              </div>
+              <div class="rp-pills">
+                <div class="rp-pill soft">
+                  <svg width="14" height="14" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 4v4.5h4.5" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                  <span>Yenidən dinlə</span>
+                </div>
+                <div class="rp-pill neutral">
+                  <svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" stroke="#5B21B6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                  <span>Mənə başa sal</span>
+                </div>
+              </div>
+              <button type="button" class="main-btn red">Davam et</button>
             </div>
           </div>
-          <p class="frame-caption">Səhv cavab: izah səsdəki fərqi göstərir, azərbaycanca variantda ▶ olmur.</p>
+          <p class="frame-caption">Səhv cavab: cümlə mətni açılır, “Yenidən dinlə” düyməsi gəlir, səhv cümlə səslənmir.</p>
         </div>
 
-        <!-- 2C: Düz cavabdan sonra -->
+        <!-- 2C: Düz cavabdan sonra (cümlə yazısı + Tessanın "Oh, OK!" reaksiyası + "Əla!" vərəqi) -->
         <div class="frame-col">
           <div class="frame-tag">2C · Düz cavabdan sonra</div>
           <div class="phone" data-frame="2C">
@@ -1535,99 +1594,96 @@
                 </div>
               </div>
 
-              <div class="title">Dinlə <span class="accent">və anla</span></div>
+              <div class="title">Zəng</div>
 
-              <div class="situation">
-                <div class="situation-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 3v4h4M10 12h5M10 15.5h5M10 9h2" stroke="#5B21B6" stroke-width="2" stroke-linecap="round"/></svg>
-                </div>
-                <div class="situation-lines">
-                  <div class="situation-text">İlora video zəngdə Tessaya ailəsindən danışır.</div>
-                  <div class="situation-ask">İlora nə deyir?</div>
-                </div>
-              </div>
-
-              <!-- Video call AudioPanel card (active GlowLine wave from GlowLine.tsx) -->
+              <!-- Call card with active GlowLine wave & revealed transcript -->
               <div class="call-card">
-                <div class="call-top">
-                  <div class="avatar g" style="width:46px;height:46px"><img src="../../../assets/characters/girl.webp" alt="İlora" /></div>
-                  <div class="call-info">
-                    <div class="call-name-row">
-                      <span class="call-name">İlora</span>
+                <div class="call-hero">
+                  <div class="avatar g" style="width:76px;height:76px"><img src="../../../assets/characters/girl.webp" alt="İlora" /></div>
+                  <div class="call-hero-info">
+                    <div class="call-name">İlora</div>
+                    <div class="call-meta-row">
                       <span class="call-badge">
-                        <svg width="10" height="10" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2 2A15.5 15.5 0 014.5 5.5a2 2 0 012-2z" stroke="#5B21B6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-                        VİDEO ZƏNG
+                        <svg width="11" height="11" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2 2A15.5 15.5 0 014.5 5.5a2 2 0 012-2z" stroke="#5B21B6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                        Video zəng
                       </span>
+                      <span class="call-time">0:02</span>
                     </div>
-                    <div class="call-sub">Tessaya zəng · 0:02</div>
+                    <div class="call-transcript">I have a sister.</div>
+                  </div>
+                </div>
+                <div class="audio-bar">
+                  <div class="audio-wave-wrap">
+                    <svg width="100%" height="20" viewBox="0 0 200 20" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="glowGrad" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0" stop-color="#C4B5FD" stop-opacity="0.6"/>
+                          <stop offset="0.34" stop-color="#6D28D9"/>
+                          <stop offset="0.5" stop-color="#A855F7"/>
+                          <stop offset="0.62" stop-color="#F97316"/>
+                          <stop offset="0.8" stop-color="#7C3AED"/>
+                          <stop offset="1" stop-color="#C4B5FD" stop-opacity="0.6"/>
+                        </linearGradient>
+                      </defs>
+                      <rect x="0" y="9" width="200" height="2" rx="1" fill="#DDD6FE"/>
+                      <path d="M0,10 Q50,9 76,4 Q100,1 124,4 Q150,9 200,10 Q150,11 124,16 Q100,19 76,16 Q50,11 0,10 Z" fill="#C4B5FD" fill-opacity="0.28"/>
+                      <path d="M0,10 Q56,9 80,5.5 Q100,3 120,5.5 Q144,9 200,10 Q144,11 120,14.5 Q100,17 80,14.5 Q56,11 0,10 Z" fill="url(#glowGrad)"/>
+                    </svg>
                   </div>
                   <button type="button" class="slow-pill">1x</button>
                   <button type="button" class="play-btn" style="padding-left:0" aria-label="Dinləmə gedir">
-                    <svg width="20" height="20" viewBox="0 0 24 24"><rect x="7" y="5" width="3.5" height="14" rx="1" fill="#FFFFFF"/><rect x="13.5" y="5" width="3.5" height="14" rx="1" fill="#FFFFFF"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24"><rect x="7" y="5" width="3.5" height="14" rx="1" fill="#FFFFFF"/><rect x="13.5" y="5" width="3.5" height="14" rx="1" fill="#FFFFFF"/></svg>
                   </button>
-                </div>
-                <div class="glow-slot">
-                  <!-- Exact GlowLine.tsx gradient & swelling wave -->
-                  <svg width="100%" height="20" viewBox="0 0 296 20" preserveAspectRatio="none">
-                    <defs>
-                      <linearGradient id="glowGrad" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0" stop-color="#C4B5FD" stop-opacity="0.6"/>
-                        <stop offset="0.34" stop-color="#6D28D9"/>
-                        <stop offset="0.5" stop-color="#A855F7"/>
-                        <stop offset="0.62" stop-color="#F97316"/>
-                        <stop offset="0.8" stop-color="#7C3AED"/>
-                        <stop offset="1" stop-color="#C4B5FD" stop-opacity="0.6"/>
-                      </linearGradient>
-                    </defs>
-                    <rect x="0" y="9" width="296" height="2" rx="1" fill="#DDD6FE"/>
-                    <path d="M0,10 Q74,9 112,4 Q148,1 184,4 Q222,9 296,10 Q222,11 184,16 Q148,19 112,16 Q74,11 0,10 Z" fill="#C4B5FD" fill-opacity="0.28"/>
-                    <path d="M0,10 Q80,9 118,5.5 Q148,3 178,5.5 Q216,9 296,10 Q216,11 178,14.5 Q148,17 118,14.5 Q80,11 0,10 Z" fill="url(#glowGrad)"/>
-                  </svg>
                 </div>
               </div>
 
+              <!-- Tessa's short reaction in the call (taught in Unit 3) -->
+              <div class="reaction-row">
+                <div class="avatar f" style="width:34px;height:34px"><img src="../../../assets/characters/friend.webp" alt="Tessa" /></div>
+                <div class="reaction-body">
+                  <div>
+                    <div class="reaction-who">Tessa</div>
+                    <div class="reaction-text">Oh, OK!</div>
+                  </div>
+                </div>
+                <button type="button" class="sound-mini" aria-label="Dinlə: Oh, OK!">
+                  <svg width="12" height="12" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#5B21B6"/></svg>
+                </button>
+              </div>
+
+              <!-- Selected correct option -->
               <div class="options">
                 <div class="choice correct">
                   <span class="radio"><span class="radio-dot" style="background:#169A3A"></span></span>
                   <span class="choice-text">Mənim bacım var.</span>
                 </div>
-                <div class="choice">
-                  <span class="radio"></span>
-                  <span class="choice-text">Bu, mənim bacımdır.</span>
-                </div>
-                <div class="choice">
-                  <span class="radio"></span>
-                  <span class="choice-text">Mənim qardaşım var.</span>
-                </div>
               </div>
             </div>
 
             <!-- Post-check ResultPanel (correct) — replays English audio with ▶ -->
-            <div class="sheet-dim">
-              <div class="result-panel">
-                <div class="grab"></div>
-                <div class="rp-title-row">
-                  <div class="rp-badge ok">
-                    <svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-                  </div>
-                  <div class="rp-title">Əla!</div>
-                  <svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" stroke="#A3A8B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            <div class="result-panel">
+              <div class="grab"></div>
+              <div class="rp-title-row">
+                <div class="rp-badge ok">
+                  <svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
                 </div>
-                <div class="rp-short">“I have a sister” — bacım var.</div>
-                <div class="rp-mint">
-                  <div class="rp-label ok">TƏLƏFFÜZÜ DİNLƏ</div>
-                  <div class="say-chips">
-                    <span class="say-chip">
-                      <svg width="13" height="13" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#5B21B6"/></svg>
-                      <span>I have a sister.</span>
-                    </span>
-                  </div>
-                </div>
-                <button type="button" class="main-btn green">Davam et</button>
+                <div class="rp-title">Əla!</div>
+                <svg width="17" height="17" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" stroke="#A3A8B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
               </div>
+              <div class="rp-short">“I have a sister” — bacım var.</div>
+              <div class="rp-mint">
+                <div class="rp-label ok">TƏLƏFFÜZÜ DİNLƏ</div>
+                <div class="say-chips">
+                  <span class="say-chip">
+                    <svg width="12" height="12" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#5B21B6"/></svg>
+                    <span>I have a sister.</span>
+                  </span>
+                </div>
+              </div>
+              <button type="button" class="main-btn green">Davam et</button>
             </div>
           </div>
-          <p class="frame-caption">Düz cavab: seçilmiş variant yaşıldır, eşidilən ingiliscə cümlə ▶ ilə yenidən dinlənir.</p>
+          <p class="frame-caption">Düz cavab: cümlə mətni və Tessanın “Oh, OK!” reaksiyası görünür, cümlə ▶ ilə dinlənir.</p>
         </div>
       </div>
     </section>
@@ -1644,27 +1700,26 @@
         </ul>
       </div>
       <div>
-        <h3>Təxmini olanlar</h3>
+        <h3>Təxmini olanlar (kodda hələ yoxdur)</h3>
         <ul>
           <li>Status çubuğu (<code>09:41 · 5G · 100%</code>) — cihazın sistem panelidir.</li>
-          <li><code>GlowLine</code> 2C kadrında statik SVG əyrisidir (tətbiqdə Reanimated kadr-kadr dalğalanır).</li>
-          <li><code>Zəng</code> kartındakı <code>VİDEO ZƏNG</code> etiketi və nəbz halqası yeni dizayn təklifidir (kodda hələ yoxdur).</li>
-          <li><code>ResultPanel</code> kadrlarında alt vərəq açıq halda göstərilib; tətbiqdə tutacaqdan aşağı çəkilə bilir.</li>
+          <li><code>Canlı söhbət</code>: başlıqdakı <code>1 / 3</code> nişanı, 3 növbə nöqtəsi, bitmiş növbə zolağı və <code>Sorry?</code> reaksiya balonu.</li>
+          <li><code>Zəng</code>: 76 px böyük İlora avatarı, nəbz halqası, <code>Video zəng</code> nişanı, cavabdan sonra açılan mətn zolağı və Tessanın <code>Oh, OK!</code> reaksiya kartı.</li>
+          <li><code>GlowLine</code> 2C kadrında statik SVG əyrisidir (tətbiqdə Reanimated ilə canlı dalğalanır).</li>
         </ul>
       </div>
       <div>
-        <h3>Məlumat və qaydalar</h3>
+        <h3>Yeni məzmun / sahələr (dərs məlumatına)</h3>
         <ul>
-          <li>Öyrədilməmiş ingiliscə söz: <strong>0</strong> (yalnız <code>u5d2_c11</code> və <code>u4d5_c05</code> mətnləri).</li>
-          <li>Placeholder “…” / Bakıdan başqa şəhər / səhv ingiliscə səs: <strong>0</strong>.</li>
-          <li>Sığma (360×640): bütün 6 kadrda avtomatik <code>scrollHeight ≤ clientHeight</code> yoxlaması.</li>
+          <li><code>Canlı söhbət</code> (1B): <code>wrongReact: "Sorry?"</code> (B1 D7-dən öyrədilib; 1 ortaq standart sətir bütün 27 tapşırığa uyğundur) + istəyə bağlı <code>rows[i].wrongHint</code> (növbəyə xas 1 sətirlik yönəltmə).</li>
+          <li><code>Zəng</code> (2C): <code>callReact: { who: 'F', text: 'Oh, OK!' }</code> (B3-dən öyrədilib) + <code>callKind: 'video' | 'phone' | 'voice'</code>.</li>
+          <li><code>1A</code> gözləmə yazısı: <code>"Cavabın…"</code> (istifadəçi seçimi).</li>
         </ul>
       </div>
     </section>
   </div>
 
   <script>
-    // Measure exact 360x640 non-scrolling fit on load and after font load
     function measureAll() {
       const phones = Array.from(document.querySelectorAll('.phone'));
       const issues = [];
@@ -1684,10 +1739,10 @@
       const pill = document.getElementById('fitSummary');
       if (!issues.length) {
         pill.className = 'fit-pill';
-        pill.textContent = `✓ 6/6 kadr · 360×640 · 0 px daşma`;
+        pill.textContent = '6/6 kadr · 360×640 · 0 px daşma';
       } else {
         pill.className = 'fit-pill warn';
-        pill.textContent = `⚠ ${issues.join(' · ')}`;
+        pill.textContent = issues.join(' · ');
       }
     }
     window.addEventListener('load', measureAll);
