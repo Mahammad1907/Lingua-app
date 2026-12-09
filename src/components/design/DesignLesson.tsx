@@ -654,7 +654,9 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   };
 
   const update = (id: string, patch: Partial<TaskRecord>) => setRecords(all => { const next = { ...all, [id]: { ...all[id], ...patch } }; recordsRef.current = next; return next; });
-  const enqueue = (id: string) => { if (!reviewing && !lesson.exam && !lesson.skillCheck && !reviewMode && !carriedOf.has(id)) setQueue(q => q.includes(id) ? q : [...q, id]); };
+  /** A wrong task returns in this lesson's retry round only here (the same test as enqueue) — the result text must not promise more. */
+  const comesBack = (id: string) => !reviewing && !lesson.exam && !lesson.skillCheck && !reviewMode && !carriedOf.has(id);
+  const enqueue = (id: string) => { if (comesBack(id)) setQueue(q => q.includes(id) ? q : [...q, id]); };
   const meaningHint = Boolean(hintUsed && task?.hintAssists);
 
   const evidence = (spoken: boolean): TaskEvidence => ({
@@ -997,10 +999,11 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {/* Matching screens show only the instruction (user, 25 Nov 2026): the situation line adds nothing there. */}
       {/* Plain matching screens show no task line (3 Dec 2026, user): the title and the “Mənasını seç...” slot say it. */}
       {/* Compact “Söhbəti sırala” (3 Dec 2026, screen check 17–98 pt): its fixed instruction line goes, like plain matching. */}
-      {/* Canlı söhbət / Zəng: hide SituationCard once ResultPanel is up (or in dense LiveChat) so the chat/call fits 360×640. */}
-      {(liveChatTask && (dense || Boolean(liveWrong) || Boolean(result))) || (callTask && Boolean(result)) || (task.type === 'match' && ((task.mode !== 'order' && task.mode !== 'reply') || (tight && task.mode === 'order' && !task.gaps)) && !mascotTalks) ? null : mascotTalks ? <SayBubble who={partner!} text={instruction} /> : <SituationCard lines={task.type === 'match'
+      {/* Canlı söhbət / Zəng: hide SituationCard once ResultPanel is up so the chat/call fits 360×640. Dense LiveChat keeps the
+          situation (context line only) on turn 1, so the learner always reads it; from turn 2 on the chat itself carries it. */}
+      {(liveChatTask && ((dense && liveTurn > 0) || Boolean(liveWrong) || Boolean(result))) || (callTask && Boolean(result)) || (task.type === 'match' && ((task.mode !== 'order' && task.mode !== 'reply') || (tight && task.mode === 'order' && !task.gaps)) && !mascotTalks) ? null : mascotTalks ? <SayBubble who={partner!} text={instruction} /> : <SituationCard lines={task.type === 'match'
         ? [task.mode === 'order' ? (task.gaps ? 'Boşluğa toxun, sonra sözü seç.' : 'Balonlara toxun, söhbəti sıraya düz.')
-          : task.mode === 'reply' ? (context && !dense ? context : 'Hər suala uyğun cavabı seç.') : 'İfadəyə toxun, sonra mənasını seç.']
+          : task.mode === 'reply' ? (context || 'Hər suala uyğun cavabı seç.') : 'İfadəyə toxun, sonra mənasını seç.']
           .concat(task.type === 'match' && task.mode === 'reply' && context && !dense ? ['Hər suala uyğun cavabı seç.'] : []) : clean} dense={dense}
         who={noteWriter ? <Avatar who={noteWriter} size={34} /> : undefined} />}
       {mascotTalks && context ? <SituationCard lines={[context]} /> : null}
@@ -1173,7 +1176,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         : listeningTask && audio ? [audio].filter(english) : [mineText ?? ''].filter(english);
       const assistedNow = !reviewing && Boolean(meaningHint || sampleShown || peeked || (task.type === 'voice' && task.sample && early));
       const liveAfterWrong = liveChatTask && liveHadWrong;
-      if (graded.status === 'correct') return <ResultPanel tone="correct" title={liveAfterWrong || assistedNow ? 'Düzgündür' : 'Əla!'} short={liveAfterWrong ? 'Bir səhvin var idi — bu tapşırıq təkrarda yenə gələcək.' : task.why} listen={listen} onSay={t => speak(t.replace(/…/g, ''), 0.85)} corrections={result.kind === 'single' ? result.graded.spellingCorrections : undefined}
+      if (graded.status === 'correct') return <ResultPanel tone="correct" title={liveAfterWrong || assistedNow ? 'Düzgündür' : 'Əla!'} short={liveAfterWrong ? (comesBack(task.id) ? 'Bir səhvin var idi — bu tapşırıq təkrarda yenə gələcək.' : 'Bir səhvin var idi.') : task.why} listen={listen} onSay={t => speak(t.replace(/…/g, ''), 0.85)} corrections={result.kind === 'single' ? result.graded.spellingCorrections : undefined}
         assisted={assistedNow} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)} onContinue={next} />;
       return <ResultPanel tone="wrong" title="Bir daha baxaq" short={sceneShort ?? graded.short} answers={graded.explain?.answers} parts={parts} mine={mineText} onSay={t => speak(t.replace(/…/g, ''), 0.85)}
         onRule={ruleOfTask(task.id) ? () => setRuleOpen(ruleOfTask(task.id)!.id) : undefined}
