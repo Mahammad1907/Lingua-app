@@ -4,7 +4,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { localDay } from '../utils/rewards';
-import { addTiming, type DayLog, type Timing } from '../utils/personalPlan';
+import { addTiming, MAX_SECONDS, type DayLog, type Timing } from '../utils/personalPlan';
 import { addDays } from '../utils/spacedReview';
 
 const KEY = '@birtalk_plan_v1';
@@ -17,12 +17,14 @@ interface PlanState {
   /** The last day (local) a lesson part that was not finished before was finished (a repeated lesson does not count). */
   newPartDay?: string;
   load: () => Promise<void>;
-  /** One verified independent answer (counted for the day); `review` = in the daily review. */
-  answered: (correct: boolean, review?: boolean) => void;
+  /** One verified independent answer (counted for the day). */
+  answered: (correct: boolean) => void;
   /** A lesson part not finished before was finished now; `seconds` = how long it took (each card clipped). */
   partDone: (seconds: number) => void;
-  /** How long one answered task took, from shown to the next card. */
+  /** How long one independently answered task took, from shown to the next card (the learner's speed). */
   timed: (seconds: number) => void;
+  /** One answered daily review card (Köməklə too) and its seconds: done today, so the plan gives only the rest. */
+  reviewed: (seconds: number) => void;
   /** A finished lesson part: its seconds per card (each card's time clipped first, so a pause does not count). */
   lessonTimed: (secondsPerCard: number) => void;
 }
@@ -31,7 +33,7 @@ const validTiming = (t: unknown): t is Timing => Boolean(t) && typeof (t as Timi
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const optNumber = (v: unknown) => v === undefined || typeof v === 'number';
 const validDay = (d: unknown): d is DayLog => Boolean(d) && typeof (d as DayLog).answered === 'number' && typeof (d as DayLog).right === 'number'
-  && optNumber((d as DayLog).review) && optNumber((d as DayLog).partSeconds);
+  && optNumber((d as DayLog).review) && optNumber((d as DayLog).reviewSeconds) && optNumber((d as DayLog).partSeconds);
 
 let loading: Promise<void> | undefined;
 let writes: Promise<void> = Promise.resolve();
@@ -67,10 +69,10 @@ export const usePlanStore = create<PlanState>((set, get) => {
     })();
     return loading;
   },
-  answered: (correct, review) => change(() => {
+  answered: correct => change(() => {
     const today = localDay(), days = recent(today);
     const log = days[today] ?? { answered: 0, right: 0 };
-    days[today] = { ...log, answered: log.answered + 1, right: log.right + (correct ? 1 : 0), ...(review ? { review: (log.review ?? 0) + 1 } : {}) };
+    days[today] = { ...log, answered: log.answered + 1, right: log.right + (correct ? 1 : 0) };
     set({ days });
   }),
   partDone: seconds => change(() => {
@@ -80,6 +82,12 @@ export const usePlanStore = create<PlanState>((set, get) => {
     set({ days, newPartDay: today });
   }),
   timed: seconds => change(() => set({ timing: addTiming(get().timing, seconds) })),
+  reviewed: seconds => change(() => {
+    const today = localDay(), days = recent(today);
+    const log = days[today] ?? { answered: 0, right: 0 };
+    days[today] = { ...log, review: (log.review ?? 0) + 1, reviewSeconds: (log.reviewSeconds ?? 0) + Math.min(MAX_SECONDS, Math.max(0, seconds)) };
+    set({ days });
+  }),
   lessonTimed: secondsPerCard => change(() => set({ cardTiming: addTiming(get().cardTiming, secondsPerCard) })),
 };
 });

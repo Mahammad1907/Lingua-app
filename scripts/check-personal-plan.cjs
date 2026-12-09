@@ -83,6 +83,13 @@ const P = require('../src/utils/personalPlan.ts');
   assert.deepEqual([d.review, d.newPart], [0, false], 'the day is used up');
   d = plan({ due: 30, done: { review: 5 } });
   assert.equal(d.review, 15, 'reopening the review: only what is left of the day');
+  d = plan({ due: 30, done: { review: 5, reviewSeconds: 240 } });
+  assert.equal(d.review, 12, 'the measured review seconds come off the day');
+  d = plan({ minutes: 10, secondsPerTask: 35, due: 30, done: { review: 17 } });
+  assert.deepEqual([d.review, d.newPart], [0, false], 'seconds left after the review: no part that does not fit');
+  d = plan({ due: 0, done: { review: 5 }, part: { lessonId: 'x', tasks: 7, seconds: 600 } });
+  assert.equal(d.newPart, false, 'review emptied today: a part longer than the rest of the day does not come');
+  assert.equal(plan({ due: 0, done: { review: 5 } }).newPart, true, '…one that fits does');
 
   assert.equal(P.daysBetween(undefined, '2026-12-09'), Infinity);
   assert.equal(P.daysBetween('2026-12-09', '2026-12-09'), 0);
@@ -141,7 +148,7 @@ const P = require('../src/utils/personalPlan.ts');
   let slowWrites = true;
   const setItem = storage.setItem;
   storage.setItem = async (k, v) => { if (slowWrites) await new Promise(r => setTimeout(r, 5)); disk.set(k, v); };
-  usePlanStore.getState().answered(true, true); usePlanStore.getState().timed(10);
+  usePlanStore.getState().answered(true); usePlanStore.getState().timed(10); usePlanStore.getState().reviewed(30);
   usePlanStore.getState().lessonTimed(40); usePlanStore.getState().partDone(200);
   usePlanStore.getState().answered(false);
   usePlanStore.getState().answered(true); usePlanStore.getState().timed(500);
@@ -150,7 +157,7 @@ const P = require('../src/utils/personalPlan.ts');
   const saved = JSON.parse(disk.get(KEY));
   assert.deepEqual(saved.timing, { n: 4, sum: 40 + 10 + P.MAX_SECONDS }, 'timing added in order, last write wins');
   assert.deepEqual(saved.cardTiming, { n: 1, sum: 40 }, 'card time saved');
-  assert.deepEqual(saved.days[today], { answered: 3, right: 2, review: 1, partSeconds: 200 });
+  assert.deepEqual(saved.days[today], { answered: 3, right: 2, review: 1, reviewSeconds: 30, partSeconds: 200 });
   assert.equal(saved.newPartDay, today, 'new part day saved');
   assert.deepEqual(saved.days[recent], { answered: 2, right: 1 });
   assert.ok(!saved.days[old], 'old days pruned'); assert.ok(!saved.days.bad && !saved.days.notADay, 'broken or not-a-day entries dropped on load');
@@ -174,7 +181,10 @@ const P = require('../src/utils/personalPlan.ts');
   assert.equal(sized(undefined), 10, 'default SESSION_SIZE');
   const withExtras = S.smartReview({ items: { ...many, sk: item('sk') }, today: '2026-12-09', info: i => i.key === 'sk' ? { ...base, skill: 'speaking', mapKey: '2-3' } : base,
     weakKinds: [], weakRules: [], faded: ['2-3:speaking'], dueWords: [], size: 4 + 1, dueFirst: 4 }).map(p => p.item.key);
-  assert.ok(withExtras.includes('sk'), 'the plan leaves room for a refresh extra'); assert.equal(sized(3), 3); assert.equal(sized(14), 14); assert.equal(sized(0), 1, 'at least one');
+  assert.ok(withExtras.includes('sk'), 'the plan leaves room for a refresh extra');
+  const full = S.smartReview({ items: { ...many, sk: item('sk') }, today: '2026-12-09', info: i => i.key === 'sk' ? { ...base, skill: 'speaking', mapKey: '2-3' } : base,
+    weakKinds: [], weakRules: [], faded: ['2-3:speaking'], dueWords: [], size: 12, dueFirst: 12 }).map(p => p.item.key);
+  assert.ok(!full.includes('sk') && full.length === 12, 'all 12 planned due tasks; no extra the plan gave no time'); assert.equal(sized(3), 3); assert.equal(sized(14), 14); assert.equal(sized(0), 1, 'at least one');
 
   // ── today's plan from the stores (real lessons) ──
   const T = require('../src/data/todayPlan.ts');
@@ -197,19 +207,20 @@ const P = require('../src/utils/personalPlan.ts');
   // ── wiring ──
   const src = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
   const dl = src('src/components/design/DesignLesson.tsx');
-  assert.match(dl, /if \(kinds\) \{\s*if \(task && shownAt\.current\.id === timerKey\) shownAt\.current\.counted = true;\s*if \(!audit\) usePlanStore\.getState\(\)\.answered\(kinds\.correct, reviewMode\);/,
+  assert.match(dl, /if \(kinds\) \{\s*if \(task && shownAt\.current\.id === timerKey\) shownAt\.current\.counted = true;\s*if \(!audit\) usePlanStore\.getState\(\)\.answered\(kinds\.correct\);/,
     'DesignLesson counts the same verified independent answers as the error kinds');
-  assert.match(dl, /if \(prev\.counted && !audit\) usePlanStore\.getState\(\)\.timed\(\(Date\.now\(\) - prev\.at\) \/ 1000\);/, 'time: shown → next card');
+  assert.match(dl, /if \(prev\.counted && !audit\) usePlanStore\.getState\(\)\.timed\(seconds\);/, 'time: shown → next card');
   assert.match(dl, /const timerKey = task \? `\$\{cardKey\}:\$\{task\.id\}` : '';/, 'the timer is keyed on the card');
   assert.match(dl, /if \(timerKey === prev\.id\) return;/, 'a re-render of the same card does not restart the time');
   assert.ok(dl.indexOf('const cardKey =') < dl.indexOf('const timerKey ='), 'cardKey is declared before the timer');
   assert.match(src('src/data/reviewSession.ts'), /context: task\.context/);
-  assert.match(src('src/data/reviewSession.ts'), /size: plan \? plan\.review \+ plan\.weak \+ plan\.extra : undefined, dueFirst: plan\?\.review,/, 'the review is as long as the plan');
+  assert.match(src('src/data/reviewSession.ts'), /size: planned \? planned\.review \+ planned\.weak \+ planned\.extra : undefined, dueFirst: planned\?\.review,/, 'the review is as long as the plan');
   assert.match(dl, /usePlanStore\.getState\(\)\.lessonTimed\(c\.sum \/ flow\.length\)/, 'a finished lesson part measures seconds per card');
   assert.match(dl, /c\.sum \+= Math\.min\(MAX_SECONDS, \(now - c\.at\) \/ 1000\)/, 'each card clipped (a pause does not count)');
   assert.match(dl, /const regularPart = !reviewMode && !lesson\.skillCheck && !lesson\.exam && !audit;/, 'only regular parts, never the audit');
   assert.match(dl, /if \(finish\?\.completed && regularPart && !wasDone\.current\)/, 'a new part only when not finished before');
-  assert.match(dl, /if \(!audit\) usePlanStore\.getState\(\)\.answered\(kinds\.correct, reviewMode\)/, 'review answers counted apart');
+  assert.match(dl, /if \(reviewMode && !reviewing && task && shownAt\.current\.id === timerKey\) shownAt\.current\.reviewed = true;/, 'every answered review card is time done today');
+  assert.match(dl, /if \(prev\.reviewed && !audit\) usePlanStore\.getState\(\)\.reviewed\(seconds\);/);
   assert.match(src('src/data/reviewSession.ts'), /const goal = rawGoal \? parsePreferences\(rawGoal\)\.goal : undefined;/, 'no stored goal = no goal');
 
   console.log('check-personal-plan: task and card time, daily plan (whole part or none, forced part, cap, spread), next part, session size, start, goal (also in smartReview), week, planStore, wiring.');

@@ -88,7 +88,8 @@ export async function smartReviewItems(today: string): Promise<ReviewItem[]> {
   // The session is as long as today's plan says (fərdi plan: the chosen minutes, the learner's speed, room for a part).
   // A failure to build the plan never takes the review away: the session falls back to its usual size.
   const plan = await todayPlan(today).then(t => t.plan, () => undefined);
-  if (plan && plan.review === 0) return [];
+  // Today's planned time is used up: the review stays open as voluntary practice at its usual size (never blocked).
+  const planned = plan && plan.review > 0 ? plan : undefined;
   const faded = Object.entries(useSkillStore.getState().lessons).flatMap(([mapKey, rec]) => SKILLS
     .filter(k => needsRefresh(rec.skills[k], now))
     .map(k => { const r = rec.skills[k]!; return { key: `${mapKey}:${k}`, left: skillFill(r, now) / (r.right / r.total) }; }))
@@ -96,7 +97,7 @@ export async function smartReviewItems(today: string): Promise<ReviewItem[]> {
   return smartReview({
     items: useReviewStore.getState().items, today, info: reviewInfo,
     weakKinds: weakKinds(useMistakeStore.getState().stats, now),
-    weakRules, faded, goal, size: plan ? plan.review + plan.weak + plan.extra : undefined, dueFirst: plan?.review,
+    weakRules, faded, goal, size: planned ? planned.review + planned.weak + planned.extra : undefined, dueFirst: planned?.review,
     dueWords: dueWords(useWordMemoryStore.getState().items, today).map(i => i.taskId),
   }).map(p => p.item);
 }

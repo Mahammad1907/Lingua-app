@@ -62,8 +62,8 @@ export interface DailyPlanInput {
   daysSinceNew: number;
   /** The next lesson part; undefined when the course has none ready. */
   part?: NextPart;
-  /** Already done today: review answers and, when a new part was finished today, its measured seconds. */
-  done?: { review: number; partSeconds?: number };
+  /** Already done today: review tasks and their measured seconds; when a new part was finished today, its seconds. */
+  done?: { review: number; reviewSeconds?: number; partSeconds?: number };
 }
 export interface DailyPlan {
   review: number; weak: number;
@@ -83,7 +83,7 @@ export function dailyPlan(i: DailyPlanInput): DailyPlan {
   const sec = Number.isFinite(i.secondsPerTask) && i.secondsPerTask > 0 ? i.secondsPerTask : TASK_SECONDS;
   // What was already done today comes off the day (the order of review and part does not change the day's length).
   const doneReview = i.done?.review ?? 0, partDone = i.done?.partSeconds !== undefined;
-  const budget = Math.max(0, i.minutes * 60 - doneReview * sec - (i.done?.partSeconds ?? 0));
+  const budget = Math.max(0, i.minutes * 60 - (i.done?.reviewSeconds ?? doneReview * sec) - (i.done?.partSeconds ?? 0));
   const fit = (seconds: number) => Math.max(0, Math.floor(seconds / sec));
   // At least one due task a day — unless some review was already done today.
   const least = doneReview > 0 ? 0 : 1;
@@ -97,7 +97,8 @@ export function dailyPlan(i: DailyPlanInput): DailyPlan {
   if (i.part && !partDone) {
     // A day with no review takes the whole part, even one longer than the chosen time (a part cannot be split) — unless
     // the day is already used up.
-    if ((review + weak === 0 && budget > 0) || (used <= budget * FULL_UNDER && used + i.part.seconds <= budget)) newPart = true;
+    // (Only a day with no review at all — not one whose review is used up or done.)
+    if ((i.due === 0 && doneReview === 0 && budget > 0) || (used <= budget * FULL_UNDER && used + i.part.seconds <= budget)) newPart = true;
     else if (i.daysSinceNew >= NEW_AT_LEAST_EVERY) {
       newPart = forced = true;
       // Missed days (4.4): the review makes room for the part; at least one due task stays.
@@ -140,7 +141,7 @@ export const goalFits = (context: PlanContext | undefined, goal: GoalId | undefi
 // ── 4.5 The week ───────────────────────────────────────────────────────────────────────────────────────
 /** Verified independent answers of one day (the same answers error kinds count — never unverified or Köməklə). */
 export interface DayLog { answered: number; right: number;
-  /** Of them, answers in the daily review (fərdi plan: done today). */ review?: number;
+  /** Daily review tasks done today (one per card) and their measured seconds (fərdi plan: done today). */ review?: number; reviewSeconds?: number;
   /** A new lesson part finished today: its measured seconds. */ partSeconds?: number }
 export interface WeekSummary {
   answered: number; right: number;

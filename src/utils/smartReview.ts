@@ -70,7 +70,8 @@ export function smartReview(o: SmartInput): ReviewPick[] {
   const taken = new Set<string>();
   const take = (item: ReviewItem, reason: PickReason) => { picks.push({ item, reason }); taken.add(item.key); };
   const size = Math.max(1, o.size ?? SESSION_SIZE);
-  due.slice(0, Math.min(DUE_MAX, size, o.dueFirst ?? DUE_MAX)).forEach(i => take(i, 'due'));
+  // With a plan, all its due tasks come first (the extras get only the room the plan left them).
+  due.slice(0, Math.min(size, o.dueFirst ?? DUE_MAX)).forEach(i => take(i, 'due'));
 
   const yesterday = addDays(o.today, -1);
   const fits = (i: ReviewItem) => { const x = infos.get(i.key)!; return !x.pool || goalFits(x.context, o.goal); };

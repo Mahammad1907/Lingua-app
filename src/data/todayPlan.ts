@@ -61,6 +61,6 @@ export async function todayPlan(today = localDay()): Promise<TodayPlan> {
   const part = nextLessonPart(u.completedLessons, u, cardSeconds(p.cardTiming));
   const log = p.days[today];
   const plan = dailyPlan({ minutes, secondsPerTask: taskSeconds(p.timing), due: dueTotal, weak, part,
-    daysSinceNew: daysBetween(lastNewDay(u.lessonProgress, p.newPartDay), today), done: { review: log?.review ?? 0, partSeconds: log?.partSeconds } });
+    daysSinceNew: daysBetween(lastNewDay(u.lessonProgress, p.newPartDay), today), done: { review: log?.review ?? 0, reviewSeconds: log?.reviewSeconds, partSeconds: log?.partSeconds } });
   return { plan, part, minutes, goal: prefs?.goal, dueTotal };
 }

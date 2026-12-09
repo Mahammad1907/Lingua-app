@@ -269,7 +269,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   const verdicts = useRef<Record<string, boolean>>({});
   // Fərdi plan (docs/AGILLI_OYRENIM.md §4.2): how long an answered task stays — from shown to the next card (feedback,
   // explanation and reply audio included), so the plan's minutes are real minutes.
-  const shownAt = useRef({ id: '', at: 0, counted: false });
+  const shownAt = useRef({ id: '', at: 0, counted: false, reviewed: false });
   const recordsRef = useRef<Record<string, TaskRecord>>({}); // for the schedule entry written when the lesson finishes
   const reviewIds = reviewing ? queue : [];
   const current: FlowCard | undefined = showResult ? undefined : reviewing ? retry(reviewIds[reviewStep]) : flow[index];
@@ -299,8 +299,10 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   useEffect(() => {
     const prev = shownAt.current;
     if (timerKey === prev.id) return;
-    if (prev.counted && !audit) usePlanStore.getState().timed((Date.now() - prev.at) / 1000);
-    shownAt.current = { id: timerKey, at: Date.now(), counted: false };
+    const seconds = (Date.now() - prev.at) / 1000;
+    if (prev.counted && !audit) usePlanStore.getState().timed(seconds);
+    if (prev.reviewed && !audit) usePlanStore.getState().reviewed(seconds);
+    shownAt.current = { id: timerKey, at: Date.now(), counted: false, reviewed: false };
   }, [timerKey]);
   // Fərdi plan: how long a whole lesson part takes, per card of the lesson (teaching cards, explanations and the
   // end-of-lesson retry included), so a new part's minutes are real minutes. Each card's time is clipped to MAX_SECONDS
@@ -624,6 +626,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     }
     // Qaydalar: the rule this task practises gets weaker or stronger (21 Nov 2026).
     useRulesStore.getState().recordTask(id, correct);
+    // Fərdi plan: every answered daily review card (Köməklə too) is time done today.
+    if (reviewMode && !reviewing && task && shownAt.current.id === timerKey) shownAt.current.reviewed = true;
     // Error kinds: only an independent first answer (not the end-of-lesson retry, not Köməklə).
     const kinds = task && kindRecord({ task, id, correct, kind, reviewing, assisted: evidence(spoken).assisted, carried: Boolean(carriedKey) });
     if (kinds) useMistakeStore.getState().record(kinds.practised, kinds.correct, kinds.wrongKind);
@@ -631,7 +635,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     // taken once, when the next card comes (effect above).
     if (kinds) {
       if (task && shownAt.current.id === timerKey) shownAt.current.counted = true;
-      if (!audit) usePlanStore.getState().answered(kinds.correct, reviewMode);
+      if (!audit) usePlanStore.getState().answered(kinds.correct);
     }
     // Söz yaddaşı: the same independent answer, wrong for not knowing a word (meaning / spelling), lowers that word.
     // Bacarıq yoxlaması only measures: it never moves a word (docs/AGILLI_OYRENIM.md §2).
