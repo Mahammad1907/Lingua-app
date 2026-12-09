@@ -8,6 +8,11 @@ Son yenilənmə: **9 dekabr 2026**.
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 9 dekabr — yeni ekranlar “Canlı söhbət” və “Zəng”
+- [ ] **Canlı söhbət (Bölmə 5, Dərs 2, tapşırıq 11 — `u5d2_c11`):** kart başlığı “Söhbət · 1 / 3”, 3 növbə ard-arda gəlir; səhv seçimdə öyrənənin balonu qırmızı və üstündən xətt çəkilmiş olur (səslənmir), qarşı tərəf “Sorry?” (▶) deyir, vərəq söhbəti örtmədən “Yenidən seç” açır; eyni növbədə yenidən seçib bitirəndə tapşırıq yenə səhv sayılır (dərsin sonunda təkrar növbəsinə düşür). 3/3 düz olanda “Əla!” və “TƏLƏFFÜZÜ DİNLƏ” ▶ çipləri görünür. (Bölmə 1 Dərs 5-də “Sorry?” göstərilmir.)
+- [ ] **Zəng (Bölmə 4, Dərs 5, tapşırıq 5 — `u4d5_c05`):** başlıq “Zəng”, `KindChip` “DƏRS 5 · ZƏNG” (`phone` ikonu), 76 px İlora avatarı + “Video zəng” + `1x` / ▶ / `GlowLine`; cümlə mətni (“I have a sister.”) yalnız cavabdan sonra açılır; düz cavabda Tessanın “Oh, OK!” (▶) reaksiyası görünür; səhv cavabda “Yenidən dinlə” düyməsi işləyir, səhv cümlə səslənmir.
+- [ ] **Kiçik ekran (360×640 / iPhone SE):** həm Canlı söhbət (ən uzun `reply` tapşırıqları daxil), həm də Zəng sürüşmədən sığır, `ResultPanel` söhbəti və zəng kartını örtmür.
+
 - [ ] **Qaydalar (9 Dek):** dərsdə “Başa düşdüm” bas və bir neçə tapşırığa cavab ver, sonra Qaydalar bölməsini aç — əvvəlki ulduzlar, “görüldü” və güc nişanları itməyib. (Səhv növləri hələ ekranda görünmür — yalnız yadda saxlanır.)
 - [ ] **Gündəlik təkrar → bacarıq halqası (9 Dek):** təkrarı bitir, sonra o dərsin bacarıq halqası/siqnalı təzələnir (əvvəl yazılmırdı). Ana səhifədə dili/səviyyəni dəyiş — tətbiq çökmür.
 - [ ] **Gündəlik təkrar (9 Dek, ağıllı təkrar):** bir neçə dərs bitir, növbəti gün (və ya telefonda tarixi irəli çəkib) ana səhifədən “Gündəlik təkrar”ı aç — tapşırıqlar gəlir, ən çox 10; açılanda bir an boş ekran ola bilər. Səhv etdiyin növdən (məs. he/she) təkrarda tapşırıq gəlir.

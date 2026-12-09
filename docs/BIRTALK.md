@@ -160,7 +160,8 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 |---|---|
 | Dərs axını, ekranın sığması, sürət | `src/components/design/DesignLesson.tsx`, `fit.ts` |
 | Tapşırıq ekranları (TeacherView, ChatThread, LearnView/WordView, SoundButton, …) | `src/components/design/TaskScreens.tsx`, `NewTaskScreens.tsx` |
-| Ortaq hissələr (Header, AudioPanel, ChoiceOption, Field, Capsule, KindChip, `ds`) | `src/components/design/parts.tsx` |
+| Canlı söhbət (`match` `mode: 'reply'`) və Zəng (`choice` + `audio` + `callKind`) | `src/components/design/LiveChat.tsx`, `src/utils/liveChat.ts`, `CallPanel` (`parts.tsx`), yoxlama `scripts/check-live-screens.cjs` |
+| Ortaq hissələr (Header, AudioPanel, CallPanel, ChoiceOption, Field, Capsule, KindChip, `ds`) | `src/components/design/parts.tsx` |
 | Nəticə paneli, “Mənə başa sal”, Kömək | `src/components/design/LessonSheets.tsx` |
 | Rənglər | `src/components/design/theme.ts` |
 | Tiplər / qiymətləndirmə | `src/data/designLessonTypes.ts` / `src/utils/designLesson.ts`, `packetAnswer.ts` |
@@ -172,6 +173,8 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 | Personaj adları / maskot adı | `src/config/characters.ts` (Bili, İlora, Lamir, Tessa) / `src/utils/mascot.ts` |
 | Şəkil yerləri | `src/config/sceneImages.ts` |
 | Test girişi (bütün bölmələr açıq) | `src/config/testAccess.ts` → `[1, 2, 3, 4, 5]` (buraxılışdan əvvəl `[]`) |
+
+- **Canlı söhbət və Zəng qaydaları (9 Dek 2026):** `MatchTask` `mode: 'reply'` tapşırıqları `LiveChat.tsx`-də növbə-növbə açılır; `wrongReact` (standart `"Sorry?"`) yalnız sözləri o dərsə qədər öyrədilibsə (B1 D7+) göstərilir, səhv seçim tapşırığı səhv qeyd edir (`Yenidən seç` düzə çevirmir). Zəng ekranı (`CallPanel`) yalnız `ChoiceTask.callKind` (`'video' | 'phone' | 'voice'`) veriləndə açılır (prompt-dan təxmin edilmir); `callReact` yalnız düz cavabdan sonra və öyrədilmiş sözlərlə göstərilir (`check-taught`, `check-live-screens`).
 
 **Yoxlamalar — hər dəyişiklikdən sonra:**
 ```
