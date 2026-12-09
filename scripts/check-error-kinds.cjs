@@ -62,6 +62,13 @@ const swapped = L.gradeTwo(swapTask, { d1_c10a: 'Goodbye!', d1_c10b: 'Hello!' })
 assert.equal(swapped.status, 'wrong', 'swapped messages are wrong');
 assert.deepEqual([swapped.fields.d1_c10a.kind, swapped.fields.d1_c10b.kind], ['order', undefined], 'swapped: one kind, on the first field');
 
+// ── what one answer records (the lesson screen's gate) ──
+const base = { task: choice, id: choice.id, kind: 'article', reviewing: false, assisted: false, carried: false };
+assert.deepEqual(E.kindRecord({ ...base, correct: false }), { practised: ['article'], correct: false, wrongKind: 'article' });
+assert.deepEqual(E.kindRecord({ ...base, correct: true }), { practised: ['article'], correct: true, wrongKind: undefined }, 'a right answer passes no wrong kind');
+for (const flag of ['reviewing', 'assisted', 'carried']) assert.equal(E.kindRecord({ ...base, correct: false, [flag]: true }), null, `${flag}: nothing recorded`);
+assert.deepEqual(E.kindRecord({ ...base, task: two, id: 'u5d6_c12b', correct: true }).practised, kindsB, 'a field id gives the field\'s kinds');
+
 // ── strength over time ──
 const DAY = 864e5, t0 = Date.UTC(2026, 11, 9);
 let s = {};

@@ -8,6 +8,8 @@ Son yenilənmə: **8 dekabr 2026**.
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+- [ ] **Qaydalar (9 Dek):** dərsdə “Başa düşdüm” bas və bir neçə tapşırığa cavab ver, sonra Qaydalar bölməsini aç — əvvəlki ulduzlar, “görüldü” və güc nişanları itməyib. (Səhv növləri hələ ekranda görünmür — yalnız yadda saxlanır.)
+
 ### 🆕 9 dekabr — yeni ekran “Səhnəyə qoy” (Dərs 3/4 təkrar hovuzu)
 - [ ] **Necə görmək olar:** Dərs 3b və ya 4b-ni bitir, sonra təkrarda / Bacarıq yoxlamasında “SƏHNƏYƏ QOY” çipli tapşırıq çıxır (b5_d3_p4, b5_d4_p4). Yoxla: Kömək düyməsi **yoxdur**; əşyanı barmaqla sürükləyəndə narıncı olub qalxır, ən yaxın halqa bənövşəyi yanır, “Burax — yer seçildi.”; buraxanda əşya yumşaq enib oturur; toxun → yerə toxun da işləyir; yerdəki əşyaya toxunanda geri qayıdır.
 - [ ] Yoxla → düz: yaşıl halqa + ✓, paneldə “TƏLƏFFÜZÜ DİNLƏ” cümlələri; səhv: yerdə ✕, əşya qırmızı haşiyə ilə geri, panel hər əşya üçün ✓/✕ sətri + “phone stulun altındadır: under the chair.”
@@ -129,7 +131,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 2. Açıq işlər (Claude edəcək)
 
-- [ ] **Ağıllı öyrənim sistemi** (`docs/AGILLI_OYRENIM.md` §6): səhv növləri → söz yaddaşı → ağıllı təkrar → fərdi plan → ekran (maket əvvəl).
+- [ ] **Ağıllı öyrənim sistemi** (`docs/AGILLI_OYRENIM.md` §6): ~~səhv növləri~~ ✅ → söz yaddaşı (növbəti) → ağıllı təkrar → fərdi plan → ekran (maket əvvəl).
+- [ ] Çıxışda (`resetAll`) təkrar, bacarıq, lüğət, qaydalar və səhv növləri yaddaşı silinmir — köhnə, bütün tətbiqə aid; sənin qərarınla ayrıca düzəldilir.
 
 - [ ] **“Səhnədə tap” (B1 D8, “Goodbye!”):** (a) nömrə dairələri personajların üzünü örtməsin (başın üstünə və ya ayaqların altına); (b) şəkil böyüsün, boşluqlar tarazlansın; (c) oğlanın yeni şəkli (Gemini, prompt yazılacaq): qapıdan çıxır, bədəni bayıra, başını geri çevirib əl edir — indiki şəkildə gələn kimi görünür.
 - [ ] B4 D4 “Mesaj yaz” (2-ci variant, 23 pt): veb yoxlamasında sığır, telefonda sığmırdı — yeni telefon nəticəsinə görə baxılacaq.
@@ -182,6 +185,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ---
 
 ## 5. Bitənlər (son)
+
+- 9 Dek: **Səhv növləri** (ağıllı öyrənimin 1-ci hissəsi) — 18 növ, Bölmə 5-in 394 yanlış variantı növlü, `mistakeStore`, `check-error-kinds`; Qaydalar yaddaşının üstünə yazılma xətası düzəldi. Telefonda yoxlanmayıb.
 
 - **9 Dek:** “Səhnəyə qoy” — maket peşəkar versiya (https://claude.ai/artifact/UPWUHSzeh8hGrgPUjTTWuU), istifadəçi təsdiqi (Kömək yoxdur), kodda yazıldı: `ScenePlaceBoard` (NewTaskScreens.tsx), `DragTask.scene`, `src/data/scenePlaces.ts`; Dərs 3 və Dərs 4 pool-una bir tapşırıq (b5_d3_p4, b5_d4_p4); yoxlama `check-new-screens`. Agent: Opus — maket, kod və məzmun yoxlaması (iki dəfə, düzəlişdən sonra təkrar). Telefonda yoxlanmayıb.
 - **8 Dek (gecə):** Bölmə 5, Dərs 6 “Bir qələm olar?” (bir hissə) xəritəyə görə yazıldı: 3 kart, vurğu charger, Can I have…? izahı, “Yerləşdir” və “İki mesaj” ekranları, öyrənən həm istəyir, həm verir; 3 pool tapşırığı (otel/kafe, ofis/məktəb, cavab cütü). Yeni qayda §1.19 — Duolingo-ya oxşamasın. Agent: Sonnet — məzmun.

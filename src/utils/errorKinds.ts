@@ -43,6 +43,14 @@ export function taskKinds(task: Pick<DesignTask, 'variants'> & { fields?: { id: 
   return [...new Set(kinds)];
 }
 
+/** What one graded answer records (docs/AGILLI_OYRENIM.md §1), or null when it records nothing: the end-of-lesson
+ *  retry, a Köməklə answer and a carried task never count. A right answer never passes a mistake's kind on. */
+export function kindRecord(a: { task: Pick<DesignTask, 'id' | 'variants'> & { fields?: { id: string }[] }; id: string; correct: boolean;
+  kind?: ErrorKind; reviewing: boolean; assisted: boolean; carried: boolean }): { practised: ErrorKind[]; correct: boolean; wrongKind?: ErrorKind } | null {
+  if (a.reviewing || a.assisted || a.carried) return null;
+  return { practised: taskKinds(a.task, a.id === a.task.id ? undefined : a.id), correct: a.correct, wrongKind: a.correct ? undefined : a.kind };
+}
+
 // ── Strength per kind ────────────────────────────────────────────────────────────────────────────
 export interface KindStat { right: number; wrong: number; last: 'right' | 'wrong'; at: number }
 export type KindStrength = 'new' | 'weak' | 'learning' | 'strong';

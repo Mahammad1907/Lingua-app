@@ -58,7 +58,7 @@ import { meaningOf, taughtIn } from '../../utils/lessonLookup';
 import { getRule, ruleOfTask } from '../../data/rules';
 import { useRulesStore } from '../../store/rulesStore';
 import { useMistakeStore } from '../../store/mistakeStore';
-import { taskKinds, type ErrorKind } from '../../utils/errorKinds';
+import { kindRecord, type ErrorKind } from '../../utils/errorKinds';
 
 
 // iOS refuses to present a sheet while the previous one is still animating closed.
@@ -586,7 +586,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     // Qaydalar: the rule this task practises gets weaker or stronger (21 Nov 2026).
     useRulesStore.getState().recordTask(id, correct);
     // Error kinds: only an independent first answer (not the end-of-lesson retry, not Köməklə).
-    if (task && !reviewing && !evidence(spoken).assisted) useMistakeStore.getState().record(taskKinds(task, id === task.id ? undefined : id), correct, correct ? undefined : kind);
+    const kinds = task && kindRecord({ task, id, correct, kind, reviewing, assisted: evidence(spoken).assisted, carried: Boolean(carriedKey) });
+    if (kinds) useMistakeStore.getState().record(kinds.practised, kinds.correct, kinds.wrongKind);
     if (reviewMode) {
       const key = lesson.reviewOf?.[id];
       if (key) verdicts.current[key] = (verdicts.current[key] ?? true) && correct;
