@@ -53,6 +53,8 @@ export interface SmartInput {
   dueWords: readonly string[];
   /** The learner's goal: a labelled pool task of another goal is not taken as an extra (fərdi plan §4.3). */
   goal?: GoalId;
+  /** Session size from today's plan (review + weak, fərdi plan §4.2); default SESSION_SIZE. */
+  size?: number;
 }
 
 export function smartReview(o: SmartInput): ReviewPick[] {
@@ -65,7 +67,8 @@ export function smartReview(o: SmartInput): ReviewPick[] {
   const picks: ReviewPick[] = [];
   const taken = new Set<string>();
   const take = (item: ReviewItem, reason: PickReason) => { picks.push({ item, reason }); taken.add(item.key); };
-  due.slice(0, DUE_MAX).forEach(i => take(i, 'due'));
+  const size = Math.max(1, o.size ?? SESSION_SIZE);
+  due.slice(0, Math.min(DUE_MAX, size)).forEach(i => take(i, 'due'));
 
   const yesterday = addDays(o.today, -1);
   const fits = (i: ReviewItem) => { const x = infos.get(i.key)!; return !x.pool || goalFits(x.context, o.goal); };
@@ -74,7 +77,7 @@ export function smartReview(o: SmartInput): ReviewPick[] {
   const rank = (a: ReviewItem, b: ReviewItem) => Number(infos.get(b.key)!.pool) - Number(infos.get(a.key)!.pool)
     || Number(isDue(b, o.today)) - Number(isDue(a, o.today)) || a.stage - b.stage || a.dueDay.localeCompare(b.dueDay) || a.key.localeCompare(b.key);
   const best = (want: (i: ReviewInfo) => boolean) => free().filter(i => want(infos.get(i.key)!)).sort(rank)[0];
-  const room = () => picks.length < SESSION_SIZE;
+  const room = () => picks.length < size;
 
   let n = 0;
   for (const k of o.weakKinds) { if (n >= WEAK_MAX || !room()) break; const i = best(x => x.kinds.includes(k)); if (i) { take(i, 'kind'); n++; } }

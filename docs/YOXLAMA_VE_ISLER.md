@@ -156,7 +156,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 3. Sənin qərarını gözləyənlər
 
-- [ ] **“Mənim planım” maketi (9 Dek):** https://claude.ai/artifact/KeivQLjjyrVfXjxKE2kEk6 — 3 ekran: ana səhifədə “Gündəlik təkrar” kartına plan sətri; Analiz ekranının başında “Planım və irəliləyişim” (bugünkü plan + dəqiqə seçimi, möhkəm/öyrənilir/zəif, bu həftə, məqsəd/başlanğıc); təkrarın sonunda “Bir az da məşq” təklifi. Təsdiq → kod. Həmçinin: həftəyə Bacarıq yoxlaması/imtahan cavabları da daxil olsun? Ağır günlərdə yarım hissə hər gün gəlsin?
+- [ ] **“Mənim planım” maketi (9 Dek):** https://claude.ai/artifact/KeivQLjjyrVfXjxKE2kEk6 — 3 ekran: ana səhifədə “Gündəlik təkrar” kartına plan sətri; Analiz ekranının başında “Planım və irəliləyişim” (bugünkü plan + dəqiqə seçimi, möhkəm/öyrənilir/zəif, bu həftə, məqsəd/başlanğıc); təkrarın sonunda “Bir az da məşq” təklifi. Təsdiq → kod. Həmçinin: həftəyə Bacarıq yoxlaması/imtahan cavabları da daxil olsun? (Yarım hissə çıxarıldı: dərs ortada dayana bilmir.)
 
 - [ ] **Ağıllı öyrənim (9 Dek):** `docs/AGILLI_OYRENIM.md` §7 — 3 sual (təkrar yığılanda yeni dərs; “Bir az da məşq” könüllü; səhv növləri siyahısı).
 

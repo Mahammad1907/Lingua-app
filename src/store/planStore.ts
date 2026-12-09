@@ -12,12 +12,15 @@ const KEY = '@birtalk_plan_v1';
 export const KEEP_DAYS = 35;
 
 interface PlanState {
-  timing: Timing; days: Record<string, DayLog>; hydrated: boolean;
+  /** Seconds per answered task / per lesson card (personalPlan taskSeconds / cardSeconds). */
+  timing: Timing; cardTiming: Timing; days: Record<string, DayLog>; hydrated: boolean;
   load: () => Promise<void>;
   /** One verified independent answer (counted for the day). */
   answered: (correct: boolean) => void;
   /** How long one answered task took, from shown to the next card. */
   timed: (seconds: number) => void;
+  /** A finished lesson part: its seconds per card (each card's time clipped first, so a pause does not count). */
+  lessonTimed: (secondsPerCard: number) => void;
 }
 
 const validTiming = (t: unknown): t is Timing => Boolean(t) && typeof (t as Timing).n === 'number' && typeof (t as Timing).sum === 'number';
@@ -32,24 +35,24 @@ export const usePlanStore = create<PlanState>((set, get) => {
   const change = (apply: () => void) => {
     get().load().then(() => {
       apply();
-      const snapshot = JSON.stringify({ timing: get().timing, days: get().days });
+      const snapshot = JSON.stringify({ timing: get().timing, cardTiming: get().cardTiming, days: get().days });
       writes = writes.catch(() => {}).then(() => AsyncStorage.setItem(KEY, snapshot));
       void writes.catch(() => {});
     }, () => {});
   };
   return {
-  timing: { n: 0, sum: 0 }, days: {}, hydrated: false,
+  timing: { n: 0, sum: 0 }, cardTiming: { n: 0, sum: 0 }, days: {}, hydrated: false,
   load: () => {
     if (get().hydrated) return Promise.resolve();
     loading ??= (async () => {
       let raw: string | null;
       try { raw = await AsyncStorage.getItem(KEY); } catch (error) { loading = undefined; throw error; }
       try {
-        const v = raw ? JSON.parse(raw) as { timing?: unknown; days?: Record<string, unknown> } : null;
+        const v = raw ? JSON.parse(raw) as { timing?: unknown; cardTiming?: unknown; days?: Record<string, unknown> } : null;
         if (v && typeof v === 'object') {
           // Nothing is in memory yet: every change waits for this load.
           const days = Object.fromEntries(Object.entries(v.days ?? {}).filter(([k, d]) => DAY.test(k) && validDay(d))) as Record<string, DayLog>;
-          set({ days, timing: validTiming(v.timing) ? v.timing : { n: 0, sum: 0 } });
+          set({ days, timing: validTiming(v.timing) ? v.timing : { n: 0, sum: 0 }, cardTiming: validTiming(v.cardTiming) ? v.cardTiming : { n: 0, sum: 0 } });
         }
       } catch { /* A broken value only resets the plan's measurements. */ }
       set({ hydrated: true });
@@ -64,5 +67,6 @@ export const usePlanStore = create<PlanState>((set, get) => {
     set({ days });
   }),
   timed: seconds => change(() => set({ timing: addTiming(get().timing, seconds) })),
+  lessonTimed: secondsPerCard => change(() => set({ cardTiming: addTiming(get().cardTiming, secondsPerCard) })),
 };
 });

@@ -5,7 +5,8 @@ import { addDays, type ReviewItem } from '../utils/spacedReview';
 import { ordinal } from '../utils/ordinal';
 import { useReviewStore } from '../store/reviewStore';
 import { useMistakeStore } from '../store/mistakeStore';
-import { strengthOf, useRulesStore } from '../store/rulesStore';
+import { useRulesStore } from '../store/rulesStore';
+import { todayPlan, weakRuleIds } from './todayPlan';
 import { mapKeyOf, useSkillStore } from '../store/skillStore';
 import { useWordMemoryStore } from '../store/wordMemoryStore';
 import { taskKinds, weakKinds } from '../utils/errorKinds';
@@ -83,9 +84,9 @@ export async function smartReviewItems(today: string): Promise<ReviewItem[]> {
   // No stored choice (or a failed read) = no goal: every pool task fits, never a silent “daily”.
   const rawGoal = await AsyncStorage.getItem(ONBOARDING_KEY).catch(() => null);
   const goal = rawGoal ? parsePreferences(rawGoal).goal : undefined;
-  const rules = useRulesStore.getState().stats;
-  const weakRules = Object.entries(rules).filter(([, s]) => strengthOf(s) === 'weak')
-    .sort((a, b) => (b[1].wrong - b[1].right) - (a[1].wrong - a[1].right) || a[0].localeCompare(b[0])).map(([id]) => id);
+  const weakRules = weakRuleIds();
+  // The session is as long as today's plan says (fərdi plan: the chosen minutes, the learner's speed, room for a part).
+  const { plan } = await todayPlan(today);
   const faded = Object.entries(useSkillStore.getState().lessons).flatMap(([mapKey, rec]) => SKILLS
     .filter(k => needsRefresh(rec.skills[k], now))
     .map(k => { const r = rec.skills[k]!; return { key: `${mapKey}:${k}`, left: skillFill(r, now) / (r.right / r.total) }; }))
@@ -93,7 +94,7 @@ export async function smartReviewItems(today: string): Promise<ReviewItem[]> {
   return smartReview({
     items: useReviewStore.getState().items, today, info: reviewInfo,
     weakKinds: weakKinds(useMistakeStore.getState().stats, now),
-    weakRules, faded, goal,
+    weakRules, faded, goal, size: plan.review + plan.weak,
     dueWords: dueWords(useWordMemoryStore.getState().items, today).map(i => i.taskId),
   }).map(p => p.item);
 }

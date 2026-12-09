@@ -60,6 +60,7 @@ import { useRulesStore } from '../../store/rulesStore';
 import { useMistakeStore } from '../../store/mistakeStore';
 import { useWordMemoryStore } from '../../store/wordMemoryStore';
 import { usePlanStore } from '../../store/planStore';
+import { MAX_SECONDS } from '../../utils/personalPlan';
 import { TASK_WORDS } from '../../data/taskWords';
 import { wordsOfMistake } from '../../utils/wordMemory';
 import { kindRecord, type ErrorKind } from '../../utils/errorKinds';
@@ -301,6 +302,19 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     if (prev.counted) usePlanStore.getState().timed((Date.now() - prev.at) / 1000);
     shownAt.current = { id: timerKey, at: Date.now(), counted: false };
   }, [timerKey]);
+  // Fərdi plan: how long a whole lesson part takes, per card of the lesson (teaching cards, explanations and the
+  // end-of-lesson retry included), so a new part's minutes are real minutes. Each card's time is clipped to MAX_SECONDS
+  // (a learner who left the phone on the table). Only regular lesson parts (not the review, checks or exams).
+  const lessonClock = useRef({ at: Date.now(), sum: 0, done: false });
+  useEffect(() => {
+    const c = lessonClock.current, now = Date.now();
+    if (c.done) return;
+    c.sum += Math.min(MAX_SECONDS, (now - c.at) / 1000); c.at = now;
+    if (showResult) {
+      c.done = true;
+      if (!reviewMode && !lesson.skillCheck && !lesson.exam && flow.length) usePlanStore.getState().lessonTimed(c.sum / flow.length);
+    }
+  }, [cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
   // Screen fit (29 Nov 2026, user: one rule instead of three layers that fought each other). The card is laid out at
   // its NATURAL height (nothing stretches it) and measured once. Too tall → 1. pictures shrink (to ART_MID),
   // 2. compact rows / gaps (at most once per card), 3. pictures shrink further (to ART_MIN), 4. the page scrolls. No transform scale. Free space is put above

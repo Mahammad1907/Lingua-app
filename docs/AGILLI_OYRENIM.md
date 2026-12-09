@@ -138,7 +138,7 @@ Bunlar silinmir, üstünə qurulur.
   1. Vaxtı çatan təkrar.
   2. Zəif yer. 1–2 tapşırıq.
   3. Qalan vaxta yeni dərs hissəsi.
-- **Yeni dərsin payı tədricən azalır (istifadəçinin qərarı, 9 Dek):** təkrar vaxtın 40%-inə qədərdirsə, yeni hissə tam gəlir. 40–70% arasıdırsa, yarım hissə gəlir (2–3 tapşırıq). 70%-dən çoxdursa, o gün yeni hissə olmur. Amma ən geci 2 gündə bir yeni hissə mütləq gəlir. Yük birdən kəsilmir, irəliləyiş dayanmır.
+- **Yeni hissə (istifadəçinin qərarı, 9 Dek; dəqiqləşdi 9 Dek):** təkrar vaxtın 40%-inə qədərdirsə və hissə qalan vaxta sığırsa, yeni hissə bütöv gəlir; yoxsa o gün yeni hissə olmur. Amma ən geci 2 gündə bir bütöv hissə mütləq gəlir — təkrar ona yer verir. **Yarım hissə yoxdur:** dərs ortada dayanıb sonra davam edə bilmir (çıxanda irəliləyiş saxlanmır) və hissələr onsuz da kiçikdir (3–12 tapşırıq, Bölmə 5-də orta 5). İrəliləyiş dayanmır.
 
 ### 4.3 Məqsədə görə vurğu
 - Dərslərin sırası və məzmunu **hamı üçün eynidir**.
@@ -161,14 +161,16 @@ Bunlar silinmir, üstünə qurulur.
 ### 4.7 Kodda (9 Dek 2026)
 - `src/utils/personalPlan.ts` — saf funksiyalar:
   - `taskSeconds` / `addTiming`: başlanğıc 30 san 5 ölçü kimi sayılır, sonra öyrənənin öz ortası; bir ölçü 5–120 san arasına kəsilir (telefonu masada unudan “10 dəqiqə yavaş” sayılmır). Orta son ~50 tapşırığa görədir, köhnələr tədricən azalır — sürətlənən öyrənənin ortası da dəyişir.
-  - `dailyPlan`: büdcə = dəqiqə ÷ tapşırıq müddəti; zəif yer ≤2, yalnız təkrar olan gün; yeni hissə tam / yarım (≤3) / yox (40% / 70%), 2 gün yeni hissə bitməyibsa yarım mütləq (yarım hissə hissəni bitirmir, ona görə bir hissə bitənə qədər hər gün yarım gəlir — daha çox irəliləyiş, bilərəkdən).
-  - **Gün seçilən vaxtdan uzun olmur:** təkrar yeni tapşırıqlara yer verir, qalanı sonrakı günlərə (`spread`); təkrarın yanında sığmayan tam hissə yarım gəlir. Vaxtı çatan təkrar varsa, ən azı 1 təkrar tapşırığı qalır (yarım hissə günün hamısını almır). Yeganə istisna: təkrar olmayan gün bütöv hissə gəlir, hissə büdcədən uzun olsa da.
+  - `dailyPlan` (saniyə ilə): təkrar = tapşırıq × öyrənənin tapşırıq müddəti; yeni hissə = hissənin kartları × öyrənənin kart müddəti (`cardSeconds`: öyrətmə kartları, izahlar, dərs sonu təkrarı daxil). Zəif yer ≤2, yalnız təkrar olan gün. Yeni hissə bütöv və ya heç; 2 gün hissə keçilməyibsə mütləq (`forced`).
+  - **Gün seçilən vaxtdan uzun olmur:** təkrar yeni hissəyə yer verir, qalanı sonrakı günlərə (`spread`). Vaxtı çatan təkrar varsa, ən azı 1 təkrar tapşırığı qalır. İstisna: hissə bölünmür — bütöv hissə günün vaxtından uzundursa (çox yavaş öyrənən, 5 dəq), o gün hissə + 1 təkrar olur.
+  - **Gündəlik təkrarın ölçüsü plandan gəlir** (`smartReview` `size` = təkrar + zəif yer; əvvəl həmişə ≤10 idi).
+- `src/data/todayPlan.ts`: bugünkü plan saxlanan məlumatdan — seçilən dəqiqə (onboarding), öyrənənin sürəti (`planStore`), vaxtı çatan təkrar, zəif növ və qaydalar, cari bölmənin növbəti hissəsi (`nextLessonPart`, ana xəritə kimi), son yeni hissə günü (`lastNewDay`; “Bilirəm” ilə açılan hissə sayılmır).
   - `startSuggestion`: kurs A1-dir, hamı Bölmə 1-dən; “bilirəm” deyənə qısa yoxlamalar təklif olunur.
   - `goalFits`: etiketli pool tapşırığı başqa məqsədə aid olsa, ağıllı təkrar onu əlavə kimi götürmür; vaxtı çatmış tapşırıq heç vaxt atılmır (`smartReview` `goal`, `reviewSession` məqsədi onboarding-dən oxuyur; seçim yoxdursa məqsəd də yoxdur — hamısı uyğundur). Hələ heç bir tapşırıq etiketli deyil — davranış dəyişmir.
   - `weekSummary`: son 7 təqvim günü — cavab, düz %, (5-dən az cavabda % yoxdur), keçilən hissə (hər hissə üçün bir gün), bu həftə məşq edilib möhkəm olan və indi zəif olan növlər, bir cümlə təklif.
 - `src/store/planStore.ts` (`@birtalk_plan_v1`): hər gün yoxlanmış müstəqil cavab sayı (35 gün saxlanır) və tapşırıq müddəti. Bal dəyişmir.
   - Sayılan cavablar səhv növlərinin saydığı cavablardır: Köməklə, dərs sonu təkrarı və yoxlanmamış cavab sayılmır; Bacarıq yoxlaması və imtahan cavabları sayılır (onlar da yoxlanmış müstəqil cavabdır). İki mesajlı tapşırıq 2 cavab sayılır.
-  - Müddət: cavab verilən tapşırıq görünəndən **növbəti karta** qədər (nəticə, izah, cavab səsi daxil), kart başına bir dəfə (dərs sonu təkrarında eyni tapşırıq yeni kartdır) — planın dəqiqələri əsl dəqiqə olsun. Öyrətmə kartları ölçülmür.
+  - Müddət: cavab verilən tapşırıq görünəndən **növbəti karta** qədər (nəticə, izah, cavab səsi daxil), kart başına bir dəfə (dərs sonu təkrarında eyni tapşırıq yeni kartdır) — planın dəqiqələri əsl dəqiqə olsun. Ayrıca bitən hər dərs hissəsinin bütün vaxtı ölçülür (hər kart ≤120 san kəsilir) və kartların sayına bölünür (`lessonTimed` → kart müddəti) — öyrətmə kartları və izahlar da hesaba düşür.
   - Yaddaş oxunmasa, o anın cavabları itir, saxlanmış dəyərin üstünə yazılmır.
 - Yoxlama: `scripts/check-personal-plan.cjs`.
 - Ekran (dəqiqə seçimi, plan sətirləri, həftə) 6-cı addımdadır.

@@ -24,17 +24,29 @@ export const addTiming = (t: Timing, seconds: number): Timing => {
 };
 /** The learner's seconds per task: the estimate blended with what was measured. */
 export const taskSeconds = (t: Timing | undefined) => (TASK_SECONDS * PRIOR_TASKS + (t?.sum ?? 0)) / (PRIOR_TASKS + (t?.n ?? 0));
+/** First estimate per lesson card (seconds) — the map's “~N dəq” uses the same half a minute per card. */
+export const CARD_SECONDS = 30;
+/** The learner's seconds per lesson card (teaching cards, explanations and tasks together), from finished lessons. */
+export const cardSeconds = (t: Timing | undefined) => (CARD_SECONDS * PRIOR_TASKS + (t?.sum ?? 0)) / (PRIOR_TASKS + (t?.n ?? 0));
 
 // ── 4.2 / 4.4 Today's plan ─────────────────────────────────────────────────────────────────────────────
+// Everything is in seconds: review tasks cost the learner's seconds per task (taskSeconds), the next lesson part costs its
+// cards × the learner's seconds per lesson card (partSeconds — teaching cards and explanations included).
 /** Weak-place tasks a day (they come inside the daily review, smartReview WEAK_MAX). */
 export const WEAK_TASKS = 2;
-/** New part share (user, 9 Dec 2026): review ≤40 % of the time → a whole part; 40–70 % → half (2–3 tasks); more → none. */
+/** A whole new part comes when the review takes ≤40 % of the time and the part still fits (user, 9 Dec 2026; parts are
+ *  small, 3–12 tasks, and a lesson cannot stop in the middle — so no half part). */
 export const FULL_UNDER = 0.4;
-export const HALF_UNDER = 0.7;
-export const HALF_TASKS = 3;
 /** A new part comes at least every this many days, however heavy the review (progress never stops). */
 export const NEW_AT_LEAST_EVERY = 2;
 
+export interface NextPart {
+  lessonId: string;
+  /** Answered tasks of the part (shown as “N tapşırıq”). */
+  tasks: number;
+  /** Estimated seconds for the whole part (all its cards). */
+  seconds: number;
+}
 export interface DailyPlanInput {
   /** Chosen daily minutes (5 / 10 / 15 / 20). */
   minutes: number;
@@ -43,48 +55,48 @@ export interface DailyPlanInput {
   due: number;
   /** Weak error kinds / rules (0 = none). */
   weak: number;
-  /** Days since a new lesson part was last finished (Infinity = never). A forced half does not finish a part, so after
-   *  two heavy days a half comes every day until a part is finished (more progress, by choice). */
+  /** Days since a new lesson part was last finished (Infinity = never). */
   daysSinceNew: number;
-  /** Tasks of the next lesson part (0 = the course has no next part). */
-  partTasks: number;
+  /** The next lesson part; undefined when the course has none ready. */
+  part?: NextPart;
 }
 export interface DailyPlan {
-  /** Tasks that fit in the chosen minutes. */
-  budget: number;
   review: number; weak: number;
-  newPart: 'full' | 'half' | 'none';
-  newTasks: number;
-  /** Estimated minutes per line (rounded up; 0 when the line is empty). */
-  minutes: { review: number; weak: number; new: number };
+  /** The next part comes today (whole). */
+  newPart: boolean;
+  /** True when it comes only because NEW_AT_LEAST_EVERY days passed without one. */
+  forced: boolean;
+  /** Estimated minutes per line (rounded up; 0 when the line is empty) and in all (rounded once). */
+  minutes: { review: number; weak: number; new: number; total: number };
   /** True when today's review was cut to the chosen time: the rest waits for the next days (4.4 — no catch-up day). */
   spread: boolean;
 }
 
 export function dailyPlan(i: DailyPlanInput): DailyPlan {
-  const seconds = Number.isFinite(i.secondsPerTask) && i.secondsPerTask > 0 ? i.secondsPerTask : TASK_SECONDS;
-  const budget = Math.max(1, Math.floor(i.minutes * 60 / seconds));
+  const sec = Number.isFinite(i.secondsPerTask) && i.secondsPerTask > 0 ? i.secondsPerTask : TASK_SECONDS;
+  const budget = i.minutes * 60;
+  const fit = (seconds: number) => Math.max(0, Math.floor(seconds / sec));
   // Weak-place tasks ride with the review, so they come only on a day with review (smartReview needs a due task).
   const weakFor = (review: number, room: number) => review > 0 ? Math.max(0, Math.min(WEAK_TASKS, i.weak, room - review)) : 0;
-  let review = Math.min(i.due, budget);
-  let weak = weakFor(review, budget);
-  const share = (review + weak) / budget;
-  let newPart: DailyPlan['newPart'] = share <= FULL_UNDER ? 'full' : share <= HALF_UNDER ? 'half' : 'none';
-  if (newPart === 'none' && i.daysSinceNew >= NEW_AT_LEAST_EVERY) newPart = 'half';
-  if (i.partTasks <= 0) newPart = 'none';
-  // A whole part that does not fit next to the review comes as a half (a day with no review takes the whole part).
-  if (newPart === 'full' && review + weak > 0 && review + weak + i.partTasks > budget) newPart = 'half';
-  // A half never takes the whole day from a due review: one review task stays (a 1-task day goes to the new part).
-  const halfRoom = review > 0 && budget > 1 ? budget - 1 : budget;
-  const newTasks = newPart === 'full' ? i.partTasks : newPart === 'half' ? Math.min(HALF_TASKS, i.partTasks, halfRoom) : 0;
-  // Missed days (4.4): the day is never longer than the chosen time — the review makes room for the new tasks and
-  // what does not fit waits for the next days.
-  if (newPart === 'half' && review + weak + newTasks > budget) {
-    review = Math.min(review, Math.max(0, budget - newTasks));
-    weak = weakFor(review, budget - newTasks);
+  let review = Math.min(i.due, Math.max(1, fit(budget)));
+  let weak = weakFor(review, fit(budget));
+  const used = (review + weak) * sec;
+  let newPart = false, forced = false;
+  if (i.part) {
+    // A day with no review takes the whole part, even one longer than the chosen time (a part cannot be split).
+    if (review + weak === 0 || (used <= budget * FULL_UNDER && used + i.part.seconds <= budget)) newPart = true;
+    else if (i.daysSinceNew >= NEW_AT_LEAST_EVERY) {
+      newPart = forced = true;
+      // Missed days (4.4): the review makes room for the part; at least one due task stays.
+      const room = fit(budget - i.part.seconds);
+      review = Math.min(review, Math.max(i.due > 0 ? 1 : 0, room));
+      weak = weakFor(review, room);
+    }
   }
-  const mins = (n: number) => n ? Math.ceil(n * seconds / 60) : 0;
-  return { budget, review, weak, newPart, newTasks, minutes: { review: mins(review), weak: mins(weak), new: mins(newTasks) }, spread: i.due > review };
+  const newSeconds = newPart && i.part ? i.part.seconds : 0;
+  const mins = (s: number) => s > 0 ? Math.ceil(s / 60) : 0;
+  return { review, weak, newPart, forced, spread: i.due > review,
+    minutes: { review: mins(review * sec), weak: mins(weak * sec), new: mins(newSeconds), total: mins((review + weak) * sec + newSeconds) } };
 }
 
 /** Whole days from `fromDay` to `today` (both local YYYY-MM-DD); Infinity without a day. */
