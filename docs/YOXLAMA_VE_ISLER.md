@@ -139,7 +139,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 - [ ] Auditin qalan ~100 orta/təklif bəndi (Dalğa 1–3 bitdi).
 
-- [ ] **“Səhnəyə qoy” maketi** (yeni ekran, §1.19): eşitdiyin/oxuduğun yerə əşyanı çəkilmiş otaq/rəf səhnəsində sürüşdürmək; `DrawnScene` kodundan; Duolingo-da yoxdur. Maket hazırdır (8 Dek): https://claude.ai/artifact/UPWUHSzeh8hGrgPUjTTWuU → istifadəçinin təsdiqi → kod.
+- [ ] **“Səhnəyə qoy” maketi** (yeni ekran, §1.19): eşitdiyin/oxuduğun yerə əşyanı çəkilmiş otaq/rəf səhnəsində sürüşdürmək; `DrawnScene` kodundan; Duolingo-da yoxdur. Maket hazırdır, peşəkar versiya (9 Dek): https://claude.ai/artifact/UPWUHSzeh8hGrgPUjTTWuU — tam dərs ekranı (koddan), sürükləmə + toxun-qoy, 2 nümunə (Dərs 3/4), 6 vəziyyət yan-yana, kiçik telefon 360×640; Opus agenti yoxladı, düzəlişdən sonra təkrar yoxladı. **İstifadəçidən gözlənir:** 1) maketi təsdiq; 2) bu ekranda Kömək olsun, ya yox (kodda “toxunub-qoy ekranlarında Kömək yoxdur” qeydi var, 13 Noy) → sonra kod.
 
 ## 3. Sənin qərarını gözləyənlər
 
