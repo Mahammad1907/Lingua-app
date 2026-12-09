@@ -51,8 +51,9 @@ function Bar({ label, value, max, note, color = d.purple }: { label: string; val
   </View>;
 }
 
-export default function AnalysisScreen() {
-  const router = useRouter(); const insets = useSafeAreaInsets();
+/** Analiz's cards (stats, result ring, 7 days, skills, can-do, hardest phrases): shown under Planım → İrəliləyiş. */
+export function AnalysisCards() {
+  const router = useRouter();
   const progress = useUserStore(st => st.lessonProgress) as Parameters<typeof weekActivity>[0];
   const streak = useUserStore(st => st.streak); const xp = useUserStore(st => st.xp);
   const done = progress.filter(p => p.completed);
@@ -60,12 +61,7 @@ export default function AnalysisScreen() {
   const goals = canDo(done); const hard = hardPhrases(done).slice(0, 8);
   const reached = goals.filter(g => g.status === 'independent').length;
   const maxSkill = Math.max(1, skills.written, skills.spoken, skills.listening + skills.listeningHelp);
-  return <View style={[s.screen, { paddingTop: insets.top }]}>
-    <View style={s.top}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Geri" onPress={() => router.back()} style={s.back}><Icon name="back" size={20} color={d.ink} /></Pressable>
-      <Text accessibilityRole="header" style={s.title}>Analiz</Text>
-    </View>
-    <ScrollView contentContainerStyle={[s.body, { paddingBottom: insets.bottom + 24 }]}>
+  return <>
       <View style={s.stats}>
         <View style={[s.stat, shadow]}><HomeIcon name="bolt" color={d.orange} size={20} /><Text style={s.statValue}>{streak}</Text><Text style={s.statLabel}>gün ardıcıl</Text></View>
         <View style={[s.stat, shadow]}><Text style={[s.statValue, { color: '#C99A00' }]}>★ {xp}</Text><Text style={s.statLabel}>xal</Text></View>
@@ -110,6 +106,18 @@ export default function AnalysisScreen() {
           : <Text style={s.cardText}>Hələ səhv toplanmayıb. Dərslərdə səhv etdiyin ifadələr burada görünəcək.</Text>}
         {hard.length ? <Pressable accessibilityRole="button" onPress={() => router.push('/vocabulary/wrong-words-list')} style={s.cta}><Text style={s.ctaText}>Bunları təkrarla</Text></Pressable> : null}
       </View>
+  </>;
+}
+
+export default function AnalysisScreen() {
+  const router = useRouter(); const insets = useSafeAreaInsets();
+  return <View style={[s.screen, { paddingTop: insets.top }]}>
+    <View style={s.top}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Geri" onPress={() => router.back()} style={s.back}><Icon name="back" size={20} color={d.ink} /></Pressable>
+      <Text accessibilityRole="header" style={s.title}>Analiz</Text>
+    </View>
+    <ScrollView contentContainerStyle={[s.body, { paddingBottom: insets.bottom + 24 }]}>
+      <AnalysisCards />
     </ScrollView>
   </View>;
 }

@@ -11,7 +11,11 @@ Son yenilənmə: **9 dekabr 2026**.
 - [ ] **Qaydalar (9 Dek):** dərsdə “Başa düşdüm” bas və bir neçə tapşırığa cavab ver, sonra Qaydalar bölməsini aç — əvvəlki ulduzlar, “görüldü” və güc nişanları itməyib. (Səhv növləri hələ ekranda görünmür — yalnız yadda saxlanır.)
 - [ ] **Gündəlik təkrar (9 Dek, ağıllı təkrar):** bir neçə dərs bitir, növbəti gün (və ya telefonda tarixi irəli çəkib) ana səhifədən “Gündəlik təkrar”ı aç — tapşırıqlar gəlir, ən çox 10; açılanda bir an boş ekran ola bilər. Səhv etdiyin növdən (məs. he/she) təkrarda tapşırıq gəlir.
 - [ ] **Söz yaddaşı (9 Dek):** görünən dəyişiklik yoxdur; Lüğətim testi və “Səhv sözlər” əvvəlki kimi işləyir (pozulmayıb).
-- [ ] **Fərdi plan (9 Dek):** görünən dəyişiklik yoxdur (ekranı hələ yoxdur); dərsdə cavab vermək əvvəlki kimi işləyir, ləngimə yoxdur.
+- [ ] **Fərdi plan (9 Dek):** dərsdə cavab vermək əvvəlki kimi işləyir, ləngimə yoxdur.
+- [ ] **Planım (9 Dek, yeni ekran):** ana səhifədə “Gündəlik təkrar” kartının altında “Bugünkü plan · ~N dəq · 0 / M tapşırıq” sətri var; xəritə kartın altında kəsilmir (kiçik telefonda da). Sətrə (və ya yuxarıdakı qrafik düyməsinə) toxun → “Planım” açılır: “Bu gün” — dəqiqə, tapşırıq sayı, rəngli zolaq, 3 sətir; “Niyə?” izahı açılıb-bağlanır; proqnoz sətri. “Planı başla” → əvvəl təkrar; bitəndə “Plana qayıt” səni Planıma qaytarır, say artıb (məs. 8 / 13), düymə “Davam et” → yeni hissə. Hər ikisi bitəndə “Bugünkü plan bitdi”.
+- [ ] **Planım — İrəliləyiş:** “Diqqət istəyir” (səhv etdiyin növ “zəif”), “Sözlər”, “Bu həftə” sütunları (bu günün düz/səhv cavabları görünür), altında köhnə Analiz kartları.
+- [ ] **Planı dəyiş:** sağ yuxarı düymə → panel; 5 dəq seç, “Yadda saxla” → plan kiçilir; tətbiqi bağlayıb açanda seçim qalır.
+- [ ] **Bir az da məşq:** bir dərs hissəsində (pool-u olan, məs. Bölmə 5) eyni səhvi (məs. am/is/are) 2 dəfə et → nəticə ekranında narıncı “BİR AZ DA MƏŞQ” kartı, “Sən / Düz” nümunəsi; “Məşq et” → 1–2 tapşırıq; “Sabaha saxla” → yaşıl “sabahkı təkrara düşdü”.
 
 ### 🆕 9 dekabr — yeni ekran “Səhnəyə qoy” (Dərs 3/4 təkrar hovuzu)
 - [ ] **Necə görmək olar:** Dərs 3b və ya 4b-ni bitir, sonra təkrarda / Bacarıq yoxlamasında “SƏHNƏYƏ QOY” çipli tapşırıq çıxır (b5_d3_p4, b5_d4_p4). Yoxla: Kömək düyməsi **yoxdur**; əşyanı barmaqla sürükləyəndə narıncı olub qalxır, ən yaxın halqa bənövşəyi yanır, “Burax — yer seçildi.”; buraxanda əşya yumşaq enib oturur; toxun → yerə toxun da işləyir; yerdəki əşyaya toxunanda geri qayıdır.
@@ -134,8 +138,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 2. Açıq işlər (Claude edəcək)
 
-- [ ] **Ana səhifə “Gündəlik təkrar” kartı:** indi `dueCount()` (≤10) göstərir, təkrar isə plandan gəlir (fərqli ola bilər) — ekran addımında kart planın rəqəmini göstərməlidir.
-- [ ] **Ağıllı öyrənim sistemi** (`docs/AGILLI_OYRENIM.md` §6): ~~səhv növləri~~ ✅ → ~~söz yaddaşı~~ ✅ → ~~ağıllı təkrar~~ ✅ → ~~fərdi plan~~ ✅ → ekran (maket təsdiqləndi 9 Dek — kod növbədə) (maket əvvəl; “Bir az da məşq” təklifi də).
+- [ ] **Ağıllı öyrənim sistemi** (`docs/AGILLI_OYRENIM.md` §6): ~~səhv növləri~~ ✅ → ~~söz yaddaşı~~ ✅ → ~~ağıllı təkrar~~ ✅ → ~~fərdi plan~~ ✅ → ~~ekran~~ ✅ (9 Dek kodda; telefonda yoxlanmalı — §1).
 - [ ] **Bulud yaddaşı (istifadəçi, 9 Dek: “sonda edərik”):** irəliləyiş Supabase-də hesaba yazılır, çıxışda telefon təmizlənir, girişdə geri gəlir. Plan: `docs/BULUD_YADDAS.md` (yazılacaq), `user_state` cədvəli + RLS (SQL-i istifadəçi işlədir), `cloudSync.ts`, `check-cloud-sync`. Lazım: Supabase layihəsi və `.env` (URL, açar). Bu işə qədər çıxışda yaddaş silinmir (köhnə vəziyyət).
 
 - [ ] **“Səhnədə tap” (B1 D8, “Goodbye!”):** (a) nömrə dairələri personajların üzünü örtməsin (başın üstünə və ya ayaqların altına); (b) şəkil böyüsün, boşluqlar tarazlansın; (c) oğlanın yeni şəkli (Gemini, prompt yazılacaq): qapıdan çıxır, bədəni bayıra, başını geri çevirib əl edir — indiki şəkildə gələn kimi görünür.
@@ -157,7 +160,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 3. Sənin qərarını gözləyənlər
 
-- [x] **“Planım” maketi təsdiqləndi (9 Dek, v4):** https://claude.ai/artifact/KeivQLjjyrVfXjxKE2kEk6 — növbəti: ekranın kodu. Açıq sual: həftəyə Bacarıq yoxlaması/imtahan cavabları da daxil olsun?
+- [x] **“Planım” maketi təsdiqləndi (9 Dek, v4):** https://claude.ai/artifact/KeivQLjjyrVfXjxKE2kEk6 — kodu yazıldı (9 Dek). Həftə qərarı (istifadəçi, 9 Dek): Bacarıq yoxlaması və imtahan cavabları cavab sayına daxildir, keçilən hissəyə yox.
 
 - [ ] **Ağıllı öyrənim (9 Dek):** `docs/AGILLI_OYRENIM.md` §7 — 3 sual (təkrar yığılanda yeni dərs; “Bir az da məşq” könüllü; səhv növləri siyahısı).
 
@@ -192,6 +195,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- 9 Dek: **Planım ekranı** (ağıllı öyrənimin 6-cı addımı): Bu gün / İrəliləyiş, Planı dəyiş, ana səhifə plan sətri, “Bir az da məşq”; `check-plan-screen` (`docs/AGILLI_OYRENIM.md` §4.7). Telefonda yoxlanmayıb.
 - 9 Dek: **Fərdi plan məntiqi** (ağıllı öyrənimin 5-ci addımı) — gündəlik plan, tapşırıq müddətinin ölçülməsi, məqsəd etiketi, həftəlik baxış (`docs/AGILLI_OYRENIM.md` §4.7). Ekranı yoxdur; telefonda yoxlanmayıb.
 
 - 9 Dek: **Bölmə 1–4-ə səhv növləri** (istifadəçi qərarı): 1311 yanlış variant növlü — cədvəl `src/data/errorKindTags.ts` (əl ilə, izah-izah; Sonnet agenti yoxladı, 9 düzəliş). `check-error-kinds` indi Bölmə 1-dən hamısını tələb edir. Ağıllı təkrar bütün kursda işləyir. Telefonda yoxlanmayıb.

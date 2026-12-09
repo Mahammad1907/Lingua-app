@@ -2,7 +2,7 @@ import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { d } from './theme';
 
 export type IconName = 'back' | 'dots' | 'bulb' | 'play' | 'pause' | 'turtle' | 'mic' | 'flag' | 'close' | 'check' | 'alert'
-  | 'muted' | 'doc' | 'wave' | 'chat' | 'bye' | 'arrow' | 'tag' | 'layers' | 'speaker' | 'retry' | 'stop' | 'chart' | 'phone' | 'search' | 'micOff' | 'up' | 'edit' | 'sparkle' | 'bang';
+  | 'muted' | 'doc' | 'wave' | 'chat' | 'bye' | 'arrow' | 'tag' | 'layers' | 'speaker' | 'retry' | 'stop' | 'chart' | 'phone' | 'search' | 'micOff' | 'up' | 'edit' | 'sparkle' | 'bang' | 'sliders' | 'trend';
 
 export default function Icon({ name, size = 22, color = d.purple, stroke = 2 }: { name: IconName; size?: number; color?: string; stroke?: number }) {
   const p = { stroke: color, strokeWidth: stroke, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, fill: 'none' };
@@ -22,6 +22,8 @@ export default function Icon({ name, size = 22, color = d.purple, stroke = 2 }: 
     {name === 'bang' ? <><Path d="M12 6v8" {...p} /><Circle cx={12} cy={18} r={1.4} fill={color} /></> : null}
     {name === 'flag' ? <Path d="M5 21V4M5 4h11l-2 4 2 4H5" {...p} /> : null}
     {name === 'chart' ? <Path d="M4 20V10M10 20V4M16 20v-7M22 20H2" {...p} /> : null}
+    {name === 'sliders' ? <><Path d="M4 7h10M18 7h2M4 17h4M12 17h8" {...p} /><Circle cx={16} cy={7} r={2} {...p} /><Circle cx={10} cy={17} r={2} {...p} /></> : null}
+    {name === 'trend' ? <Path d="M4 19l5-6 4 3 7-9M15 7h5v5" {...p} /> : null}
     {name === 'stop' ? <Rect x={6.5} y={6.5} width={11} height={11} rx={2.5} fill={color} /> : null}
     {name === 'close' ? <Path d="M6 6l12 12M18 6L6 18" {...p} /> : null}
     {name === 'check' ? <Path d="M5 12.5l4.5 4.5L19 7.5" {...p} /> : null}

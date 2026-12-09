@@ -142,7 +142,7 @@ export const goalFits = (context: PlanContext | undefined, goal: GoalId | undefi
 /** Verified independent answers of one day (the same answers error kinds count — never unverified or Köməklə). */
 export interface DayLog { answered: number; right: number;
   /** Daily review tasks done today (one per card) and their measured seconds (fərdi plan: done today). */ review?: number; reviewSeconds?: number;
-  /** A new lesson part finished today: its measured seconds. */ partSeconds?: number }
+  /** A new lesson part finished today: its measured seconds and its answered tasks. */ partSeconds?: number; partTasks?: number }
 export interface WeekSummary {
   answered: number; right: number;
   /** Right answers in %; null under WEEK_MIN answers (too few to say anything). */

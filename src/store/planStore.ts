@@ -19,8 +19,9 @@ interface PlanState {
   load: () => Promise<void>;
   /** One verified independent answer (counted for the day). */
   answered: (correct: boolean) => void;
-  /** A lesson part not finished before was finished now; `seconds` = how long it took (each card clipped). */
-  partDone: (seconds: number) => void;
+  /** A lesson part not finished before was finished now; `seconds` = how long it took (each card clipped), `tasks` = its
+   *  answered tasks (Planım counts them as done today). */
+  partDone: (seconds: number, tasks?: number) => void;
   /** How long one independently answered task took, from shown to the next card (the learner's speed). */
   timed: (seconds: number) => void;
   /** One answered daily review card (Köməklə too) and its seconds: done today, so the plan gives only the rest. */
@@ -33,7 +34,7 @@ const validTiming = (t: unknown): t is Timing => Boolean(t) && typeof (t as Timi
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const optNumber = (v: unknown) => v === undefined || typeof v === 'number';
 const validDay = (d: unknown): d is DayLog => Boolean(d) && typeof (d as DayLog).answered === 'number' && typeof (d as DayLog).right === 'number'
-  && optNumber((d as DayLog).review) && optNumber((d as DayLog).reviewSeconds) && optNumber((d as DayLog).partSeconds);
+  && optNumber((d as DayLog).review) && optNumber((d as DayLog).reviewSeconds) && optNumber((d as DayLog).partSeconds) && optNumber((d as DayLog).partTasks);
 
 let loading: Promise<void> | undefined;
 let writes: Promise<void> = Promise.resolve();
@@ -75,10 +76,10 @@ export const usePlanStore = create<PlanState>((set, get) => {
     days[today] = { ...log, answered: log.answered + 1, right: log.right + (correct ? 1 : 0) };
     set({ days });
   }),
-  partDone: seconds => change(() => {
+  partDone: (seconds, tasks = 0) => change(() => {
     const today = localDay(), days = recent(today);
     const log = days[today] ?? { answered: 0, right: 0 };
-    days[today] = { ...log, partSeconds: (log.partSeconds ?? 0) + Math.max(0, seconds) };
+    days[today] = { ...log, partSeconds: (log.partSeconds ?? 0) + Math.max(0, seconds), partTasks: (log.partTasks ?? 0) + Math.max(0, tasks) };
     set({ days, newPartDay: today });
   }),
   timed: seconds => change(() => set({ timing: addTiming(get().timing, seconds) })),

@@ -121,7 +121,7 @@ Bunlar silinmir, üstünə qurulur.
     - **Vaxtı keçmiş tapşırıq yoxdursa, təkrar yoxdur** — əlavələr təkrarı özü başlatmır (ana səhifədəki say vaxtı keçmişləri sayır).
     - Dünən/bu gün **qiymətlənən** (və ya cədvələ düşən) **vaxtı çatmamış** tapşırıq əlavə kimi seçilmir (vaxtı çatan tapşırıq həmişə gələ bilər); göstərilib buraxılan və ya “yoxlanmadı” olan sayılmır (gün yalnız qiymətdə yazılır). Vaxtı çatmamış əlavə düz cavabla uzağa getmir (`gradeReview`: yalnız gün yazılır); səhv cavab onu tezləşdirir.
     - Səsli tapşırıq, imtahan və silinmiş tapşırıq seçilmir (əvvəl seçilib sonra atılırdı, sessiya qısalırdı).
-  - **“Bir az da məşq”:** məntiq hazırdır (`extraPractice`, `bringTomorrow`, `reviewStore.bringTomorrow`), **ekranı yoxdur** — yeni ekran elementidir, qayda §1.7: əvvəl maket (6-cı addım).
+  - **“Bir az da məşq”** (ekranı 9 Dek, maket v4; telefonda yoxlanmayıb): yeni dərs hissəsi və ya gündəlik təkrar bitəndə, bu sessiyada eyni səhv növü 2+ dəfə müstəqil ilk cavabda səhv olubsa, nəticə ekranında kart çıxır (`src/components/design/ExtraOffer.tsx`). Tapşırıqlar həmin dərs(lər)in pool tapşırıqlarıdır (sessiyada olmayan); öyrənənin öz cavabı və düzü (“Sən / Düz”) yalnız bu sessiyanın yaddaşındadır, heç yerə yazılmır. “Məşq et” — yalnız o tapşırıqlardan ayrıca qısa sessiya (`extra:` id, sonunda yenidən təklif yoxdur; balı dəyişmir, cavablar təkrar cədvəlinə `gradeReview` kimi düşür). “Sabaha saxla” — `bringTomorrow` (pool tapşırıqları hissə bitəndə cədvələ onsuz da sabaha düşür). Bacarıq yoxlaması, imtahan və ekran yoxlamasında təklif yoxdur.
 
 ## 4. Fərdi plan
 
@@ -164,7 +164,7 @@ Bunlar silinmir, üstünə qurulur.
   - `dailyPlan` (saniyə ilə): təkrar = tapşırıq × öyrənənin tapşırıq müddəti; yeni hissə = hissənin kartları × öyrənənin kart müddəti (`cardSeconds`: öyrətmə kartları, izahlar, dərs sonu təkrarı daxil). Zəif yer ≤2, yalnız təkrar olan gün. Yeni hissə bütöv və ya heç; 2 gün hissə keçilməyibsə mütləq (`forced`).
   - **Gün seçilən vaxtdan uzun olmur:** təkrar yeni hissəyə yer verir, qalanı sonrakı günlərə (`spread`). Vaxtı çatan təkrar varsa, ən azı 1 təkrar tapşırığı qalır. İstisna: hissə bölünmür — bütöv hissə günün vaxtından uzundursa (çox yavaş öyrənən, 5 dəq), o gün hissə + 1 təkrar olur.
   - **Gündəlik təkrarın ölçüsü plandan gəlir** (`smartReview` `size` = təkrar + zəif yer + təzələmə əlavələri, `dueFirst` = təkrar; əvvəl həmişə ≤10 idi). Təzələmə əlavələri (solan bacarıq + vaxtı çatan söz, ≤4) yalnız artıq qalan vaxta düşür.
-  - **Bu gün edilən iş gündən çıxılır:** bitən hər təkrar kartının ölçülən vaxtı (`DayLog.review`, `reviewSeconds`; Köməklə, yoxlanmamış və buraxılan da) və bu gün keçilən yeni hissənin vaxtı (`partSeconds`). Ona görə ardıcıllıq (əvvəl təkrar, ya əvvəl hissə) günü uzatmır; gündə bir yeni hissə; təkrarı yenidən açan yalnız günün qalanını alır. Gün bitibsə təkrar bağlanmır — könüllü məşq kimi adi ölçüdə açılır (ekranda bunu demək 6-cı addımdadır).
+  - **Bu gün edilən iş gündən çıxılır:** bitən hər təkrar kartının ölçülən vaxtı (`DayLog.review`, `reviewSeconds`; Köməklə, yoxlanmamış və buraxılan da) və bu gün keçilən yeni hissənin vaxtı (`partSeconds`). Ona görə ardıcıllıq (əvvəl təkrar, ya əvvəl hissə) günü uzatmır; gündə bir yeni hissə; təkrarı yenidən açan yalnız günün qalanını alır. Gün bitibsə təkrar bağlanmır — könüllü məşq kimi adi ölçüdə açılır (Planımda “Bugünkü plan bitdi” + “Bir az da təkrar”).
   - “Təkrarsız gün bütöv hissə alır” istisnası yalnız bu gün heç təkrar olmayan gündür; təkrarı bitən gündə hissə yalnız qalan vaxta sığırsa (və ya 2 gün keçibsə) gəlir.
   - **Yeni hissə günü** (`planStore.newPartDay`) yalnız əvvəl keçilməmiş hissə bitəndə yazılır — köhnə dərsi təkrar keçmək yeni hissə sayılmır. Ekran yoxlaması (audit) heç nə saymır.
 - `src/data/todayPlan.ts`: bugünkü plan saxlanan məlumatdan — seçilən dəqiqə (onboarding), öyrənənin sürəti (`planStore`), vaxtı çatan təkrar, zəif növ və qaydalar, cari bölmənin növbəti hissəsi (`nextLessonPart`, ana xəritə kimi), son yeni hissə günü (`lastNewDay`; “Bilirəm” ilə açılan hissə sayılmır).
@@ -176,7 +176,12 @@ Bunlar silinmir, üstünə qurulur.
   - Müddət: cavab verilən tapşırıq görünəndən **növbəti karta** qədər (nəticə, izah, cavab səsi daxil), kart başına bir dəfə (dərs sonu təkrarında eyni tapşırıq yeni kartdır) — planın dəqiqələri əsl dəqiqə olsun. Ayrıca bitən hər dərs hissəsinin bütün vaxtı ölçülür (hər kart ≤120 san kəsilir) və kartların sayına bölünür (`lessonTimed` → kart müddəti) — öyrətmə kartları və izahlar da hesaba düşür.
   - Yaddaş oxunmasa, o anın cavabları itir, saxlanmış dəyərin üstünə yazılmır.
 - Yoxlama: `scripts/check-personal-plan.cjs`.
-- Ekran (dəqiqə seçimi, plan sətirləri, həftə) 6-cı addımdadır.
+- **Ekran “Planım”** (9 Dek, maket v4 təsdiqlənmiş; telefonda yoxlanmayıb) — `src/components/plan/PlanScreen.tsx`, `/analysis` marşrutu (Analizin yeri; Analizin kartları “İrəliləyiş”in altında qalır). Bütün mətnlər və rəqəmlər `src/utils/planView.ts`-dən (saf), faktlar `todayPlan().facts`-dan. Yoxlama: `scripts/check-plan-screen.cjs`.
+  - **Bu gün:** başlıq “~N dəqiqə” (iş başlayandan sonra “~N dəqiqə qalıb”), “görülən / cəmi tapşırıq” (cəmi = görülən + qalan plan; hissənin tapşırıqları `DayLog.partTasks`), gün zolağı (görülən · təkrar · zəif yer · hissə · boş vaxt — seçilən dəqiqələrin payı), 3 sətir və “Niyə?” izahı (təkrar: günü keçənlər, təzələmə əlavələri, sonrakı günlərə paylanan; zəif yer: ən zəif növ/qayda; hissə: məcburi / təkrarsız gün / vaxt qalır; sığmayanda “Sabah mütləq gəlir” və ya “Ən gec birigün gəlir”), proqnoz (“Bölmə N: hazır K hissə qalıb — bu tempdə ~a–b günə keçilər”: gündə ən çox 1, 2 gündə ən az 1 hissə, bu gündən sayılır). İlk gün: “Təkrar hələ yoxdur”, proqnoz yox; ilk 5 ölçüyə qədər “vaxt təxminidir” qeydi.
+  - **Düymə:** “Planı başla” (əvvəl təkrar, sonra hissə; iş başlayıbsa “Davam et”); gün bitibsə “Bir az da təkrar” (vaxtı çatan varsa, könüllü). Plandan açılan sessiya bitəndə (və ya çıxanda) Planıma qayıdır, nəticə düyməsi “Plana qayıt”.
+  - **İrəliləyiş:** “Diqqət istəyir” (məşq edilən növlər: zəif → öyrənilir → möhkəm, 3-ü görünür, “Hamısı (N)”), “Sözlər” (möhkəm = növbəti yoxlama 14+ gün sonra, unudulmaq üzrə = vaxtı çatıb, qalanı öyrənilir), “Bu həftə” (son 7 gün düz/səhv sütunları, `weekSummary.next` cümləsi; keçilən hissəyə imtahan və “Bilirəm” ilə açılan hissə düşmür, cavab sayına Bacarıq yoxlaması və imtahan düşür — istifadəçi, 9 Dek), sonra Analizin kartları.
+  - **“Planı dəyiş”** (sağ yuxarı düymə): gündə 5/10/15/20 dəqiqə və məqsəd; onboarding seçimlərinə (`@birtalk_onboarding_v1`) yazılır, digər seçimlər qorunur.
+  - **Ana səhifə:** “Gündəlik təkrar” kartının altında plan sətri (“Bugünkü plan · ~N dəq · a / b tapşırıq”, toxun → Planım); kartdakı “Bu gün N ifadə” plandakı təkrar sayıdır (plan yoxdursa vaxtı çatanlar, ≤10). Kart 46 px hündürləşdi, xəritənin hündürlüyü bunu nəzərə alır. Yuxarıdakı qrafik düyməsi indi “Planım” açır.
 
 ## 5. “Mənim planım və irəliləyişim” ekranı
 
@@ -199,9 +204,9 @@ Bunlar silinmir, üstünə qurulur.
    - `check-error-kinds`;
    - Bölmə 5-in yanlış variantlarına `kind` yazılır. Bu məzmun dəyişikliyidir, qayda 13 ilə Sonnet agenti `git diff`-i yoxlayır.
 3. ✅ *(kodda edildi 9 Dek, telefonda yoxlanmayıb)* **Söz yaddaşı** (2-ci hissə): `taskWords.ts`, `wordMemory.ts`, `wordMemoryStore`, `check-word-memory`; siqnallar dərs ekranında, Lüğətim testində və “Səhv sözlər”də.
-4. ✅ *(kodda edildi 9 Dek, telefonda yoxlanmayıb)* **Ağıllı təkrar** (3-cü hissə): seçici, `check-smart-review`; “Bir az da məşq”in yalnız məntiqi (ekranı 6-cı addımda, maketlə).
-5. ✅ *(kodda edildi 9 Dek, telefonda yoxlanmayıb; ekranı yoxdur)* **Fərdi plan məntiqi** (4-cü hissə): saf funksiyalar, test və vaxt ölçmə. Kod: §4.7.
-6. **Ekran:** maket → təsdiq → kod.
+4. ✅ *(kodda edildi 9 Dek, telefonda yoxlanmayıb)* **Ağıllı təkrar** (3-cü hissə): seçici, `check-smart-review`; “Bir az da məşq” (ekranı 6-cı addımda edildi).
+5. ✅ *(kodda edildi 9 Dek, telefonda yoxlanmayıb)* **Fərdi plan məntiqi** (4-cü hissə): saf funksiyalar, test və vaxt ölçmə. Kod: §4.7.
+6. ✅ *(kodda edildi 9 Dek, telefonda yoxlanmayıb)* **Ekran:** maket v4 təsdiqləndi → “Planım” ekranı, ana səhifə plan sətri, “Planı dəyiş”, “Bir az da məşq”. Kod: §4.7, `check-plan-screen`.
 
 **Yoxlama:**
 - Koda Opus agenti baxır: bütün təkrar və balı təsir edən məntiq. Məzmun etiketlərinə Sonnet agenti baxır.

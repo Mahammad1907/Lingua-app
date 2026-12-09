@@ -61,7 +61,7 @@ function splitCubic(p0: Pt, p1: Pt, p2: Pt, p3: Pt, t: number) {
   const a = lerp(p0, p1, t), b = lerp(p1, p2, t), c = lerp(p2, p3, t), ab = lerp(a, b, t), bc = lerp(b, c, t), e = lerp(ab, bc, t);
   return `M${p0.x} ${p0.y} C${a.x} ${a.y} ${ab.x} ${ab.y} ${e.x} ${e.y}`;
 }
-export function IslandHome({ section, sectionTitle, lessons, completed, partial, locked, streak, xp, languageLabel, topInset, bottomSpace, review,
+export function IslandHome({ section, sectionTitle, lessons, completed, partial, locked, streak, xp, languageLabel, topInset, bottomSpace, review, plan,
   onSelectLanguage, onOpenLesson, onAnalysis, onReview, exam, allOpen = false, bare = false, after, scrollRef, onActiveY, focusId, sticky, sectionTops }: {
   section: number; sectionTitle: string; lessons: IslandLesson[]; completed: string[]; partial: Record<string, number>; locked: boolean;
   nextSection?: { title: string; available: boolean };
@@ -79,6 +79,8 @@ export function IslandHome({ section, sectionTitle, lessons, completed, partial,
   /** Sticky header data for every section (first island only) and where each section starts on the page. */
   sticky?: { section: number; title: string; done: number; count: number }[]; sectionTops?: { current: Record<number, number> };
   streak: number; xp: number; languageLabel: string; topInset: number; bottomSpace: number; review: { count: number };
+  /** Today's plan line under the daily review (Planım, 9 Dec 2026); before it is read, the line shows only its name. */
+  plan?: { line: string; count: string };
   onSelectLanguage: () => void; onOpenLesson: (id: string) => void; onAnalysis: () => void; onReview: () => void; onNextSection?: () => void;
 }) {
   const { width, height } = useWindowDimensions();
@@ -276,7 +278,7 @@ export function IslandHome({ section, sectionTitle, lessons, completed, partial,
           <View style={s.langChip}><Text style={s.langText}>{languageLabel}</Text><HomeIcon name="down" color={d.purple} size={13} /></View>
         </Pressable>
         <View style={{ flexDirection: 'row', gap: 6 }}>
-          <Pressable accessibilityRole="button" accessibilityLabel="Analiz" onPress={onAnalysis} style={s.pill}><Icon name="chart" size={17} color={d.purple} /></Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel="Planım" onPress={onAnalysis} style={s.pill}><Icon name="chart" size={17} color={d.purple} /></Pressable>
           <View style={s.pill} accessibilityLabel={`${streak} gün ardıcıl`}><HomeIcon name="bolt" color="#F97316" size={15} /><Text style={s.pillText}>{streak}</Text></View>
           <View style={s.pill} accessibilityLabel={`${xp} xal`}><Text style={[s.pillText, { color: '#E0A21B' }]}>★</Text><Text style={s.pillText}>{xp}</Text></View>
         </View>
@@ -297,16 +299,24 @@ export function IslandHome({ section, sectionTitle, lessons, completed, partial,
       onScroll={e => onScroll(e.nativeEvent.contentOffset.y)} scrollEventThrottle={48}>
       {/* Daily review: dark gradient hero (25 Nov 2026). */}
       <View style={s.reviewWrap}>
-        <LinearGradient colors={['#1E1B4B', '#3B1E7A']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.review}>
-          <View style={s.reviewIcon}><HomeIcon name="repeat" color="#F97316" size={22} /></View>
-          <View style={{ flex: 1 }}>
-            <Text style={s.reviewTitle}>Gündəlik təkrar</Text>
-            <Text style={s.reviewSub} numberOfLines={1}>{review.count ? `Bu gün ${review.count} ifadə` : 'Səhvlərin burada toplanacaq'}</Text>
+        <LinearGradient colors={['#1E1B4B', '#3B1E7A']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.reviewBox}>
+          <View style={s.review}>
+            <View style={s.reviewIcon}><HomeIcon name="repeat" color="#F97316" size={22} /></View>
+            <View style={{ flex: 1 }}>
+              <Text style={s.reviewTitle}>Gündəlik təkrar</Text>
+              <Text style={s.reviewSub} numberOfLines={1}>{review.count ? `Bu gün ${review.count} ifadə` : 'Səhvlərin burada toplanacaq'}</Text>
+            </View>
+            <Pop accessibilityRole="button" accessibilityLabel="Gündəlik təkrara başla" onPress={() => { tapHaptic(); onReview(); }} style={s.reviewBtn}>
+              <LinearGradient colors={['#F97316', '#EA580C']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[StyleSheet.absoluteFill, { borderRadius: 18 }]} />
+              <Text style={s.reviewBtnText}>Başla</Text>
+            </Pop>
           </View>
-          <Pop accessibilityRole="button" accessibilityLabel="Gündəlik təkrara başla" onPress={() => { tapHaptic(); onReview(); }} style={s.reviewBtn}>
-            <LinearGradient colors={['#F97316', '#EA580C']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[StyleSheet.absoluteFill, { borderRadius: 18 }]} />
-            <Text style={s.reviewBtnText}>Başla</Text>
-          </Pop>
+          {/* Planım (mockup v4, 9 Dec 2026): today's plan in one line; tap → the plan. */}
+          <Pressable accessibilityRole="button" accessibilityLabel={`${plan?.line ?? 'Bugünkü plan'}${plan?.count ? `, ${plan.count}` : ''}. Planı aç`} onPress={() => { tapHaptic(); onAnalysis(); }} style={s.planRow}>
+            <Text style={s.planLine} numberOfLines={1}>{plan?.line ?? 'Bugünkü plan'}</Text>
+            {plan?.count ? <Text style={s.planCount} numberOfLines={1}>{plan.count}</Text> : null}
+            <HomeIcon name="chevron" color="#C7C2E8" size={16} />
+          </Pressable>
         </LinearGradient>
       </View>
       {map}
@@ -454,8 +464,10 @@ export function IslandNavigation({ bottomInset, onNavigate, active = 'learn' }: 
 /** Height the floating menu takes above the safe area. */
 export const NAV_HEIGHT = 74;
 
-/** Height of the daily-review card plus its margins (taken from the island's height so the map still fits). */
-const REVIEW_H = 84;
+/** Height of the daily-review card (review row 70 + plan row PLAN_ROW_H) plus its margins (taken from the island's
+ *  height so the map still fits). */
+const PLAN_ROW_H = 46;
+const REVIEW_H = 84 + PLAN_ROW_H;
 const AI_CARD_H = 52;
 
 const s = StyleSheet.create({
@@ -476,7 +488,11 @@ const s = StyleSheet.create({
   progressPct: { color: d.title, fontSize: 13, lineHeight: 15, ...font.extrabold },
   progressSub: { color: d.inkSoft, fontSize: 12, lineHeight: 15, ...font.bold },
   reviewWrap: { marginHorizontal: 16, marginBottom: 14, borderRadius: 24, shadowColor: '#1E1B4B', shadowOpacity: .25, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 5 },
-  review: { flexDirection: 'row', alignItems: 'center', gap: 12, height: 70, paddingHorizontal: 14, borderRadius: 24 },
+  reviewBox: { paddingHorizontal: 14, borderRadius: 24 },
+  review: { flexDirection: 'row', alignItems: 'center', gap: 12, height: 70 },
+  planRow: { flexDirection: 'row', alignItems: 'center', gap: 8, height: PLAN_ROW_H, borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,.14)' },
+  planLine: { flex: 1, color: '#fff', fontSize: 14, ...font.extrabold },
+  planCount: { color: '#C7C2E8', fontSize: 13, ...font.bold },
   reviewIcon: { width: 42, height: 42, borderRadius: 13, backgroundColor: 'rgba(255,255,255,.12)', borderWidth: 1, borderColor: 'rgba(255,255,255,.18)', alignItems: 'center', justifyContent: 'center' },
   reviewTitle: { color: '#fff', fontSize: 17, ...font.extrabold },
   reviewSub: { color: '#C7C2E8', fontSize: 13, ...font.bold },

@@ -27,7 +27,8 @@ const fieldIds = (t: TaskWithReview) => t.type === 'two' ? t.fields.map(f => f.i
 
 const label = (l: DesignLesson) => `Bölmə ${l.unit ?? 1} · Dərs ${l.number ?? l.order}${l.part ? ` · ${ordinal(l.part)} hissə` : ''}`;
 
-export function buildReviewLesson(items: ReviewItem[], today: string): DesignLesson | undefined {
+/** `extra`: the “Bir az da məşq” tasks after a lesson or review (no further offer at its end). */
+export function buildReviewLesson(items: ReviewItem[], today: string, extra = false): DesignLesson | undefined {
   const cards: DesignLesson['cards'] = [];
   const goals: DesignLesson['result']['goals'] = [];
   const reviewOf: Record<string, string> = {};
@@ -49,11 +50,11 @@ export function buildReviewLesson(items: ReviewItem[], today: string): DesignLes
   }
   if (!base || !cards.length) return undefined;
   return {
-    id: `review:${today}`, order: 0, title: 'Gündəlik təkrar', section: 'Təkrar', cards, reviewOf,
+    id: `${extra ? 'extra' : 'review'}:${today}`, order: 0, title: extra ? 'Bir az da məşq' : 'Gündəlik təkrar', section: 'Təkrar', cards, reviewOf,
     notices: base.notices, vocabulary: [],
     result: {
-      done: ['Təkrar tamamlandı', 'Cavabların növbəti təkrarın vaxtını müəyyən edir.'],
-      incomplete: 'Təkrar tamamlanmadı.', goals,
+      done: [extra ? 'Məşq tamamlandı' : 'Təkrar tamamlandı', 'Cavabların növbəti təkrarın vaxtını müəyyən edir.'],
+      incomplete: extra ? 'Məşq tamamlanmadı.' : 'Təkrar tamamlanmadı.', goals,
       closing: 'Çətin gələnlər tezliklə yenidən gələcək, rahat olanlar isə daha gec.',
       button: 'Ana səhifəyə qayıt', technical: base.result.technical, unverified: base.result.unverified,
     },

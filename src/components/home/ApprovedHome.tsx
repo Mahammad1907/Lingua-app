@@ -1,6 +1,6 @@
 import { useCarryStore } from '../../store/carryStore';
 import { useSkillStore } from '../../store/skillStore';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ScrollView, View, useWindowDimensions } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { getPacketLesson } from '../../data/b1Course';
@@ -13,6 +13,8 @@ import { HomeDashboard as OriginalHomeDashboard } from './HomeDashboard';
 import { useReviewStore } from '../../store/reviewStore';
 import { useLastOpenedStore } from '../../store/lastOpenedStore';
 import { registerFinishedLessons } from '../../data/reviewSession';
+import { todayPlan } from '../../data/todayPlan';
+import { planView } from '../../utils/planView';
 import { IslandHome, IslandNavigation, NAV_HEIGHT, type IslandLesson } from './IslandHome';
 import type { LessonIconName } from './LessonIcon';
 export { NAV_HEIGHT };
@@ -55,6 +57,17 @@ export function HomeDashboard({ course, language, level, xp, compact = false, to
     setTimeout(() => scrollRef.current?.scrollTo({ y, animated: false }), 0);
   }, [current, screenH]);
   useFocusEffect(useCallback(() => { scrollToCurrent(); }, [scrollToCurrent]));
+  // Today's plan line (Planım): read again each time the home comes back (after a review, a lesson or a plan change).
+  const [plan, setPlan] = useState<{ line: string; count: string; review?: number }>();
+  useFocusEffect(useCallback(() => {
+    let live = true;
+    void todayPlan().then(t => {
+      if (!live) return;
+      const v = planView(t.facts);
+      setPlan({ ...v.home, review: t.plan.review > 0 ? t.plan.review + t.plan.extra : undefined });
+    }, () => {});
+    return () => { live = false; };
+  }, [completed.length]));
   if (language !== 'en' || level !== 'A1' || !sections.length) {
     return <OriginalHomeDashboard course={course} language={language} level={level} xp={xp}
       compact={compact} topInset={topInset} onSelect={onSelect} onOpen={onOpen} />;
@@ -82,7 +95,7 @@ export function HomeDashboard({ course, language, level, xp, compact = false, to
       focusId: unit === current ? lastLesson ?? undefined : undefined,
       onOpenLesson: (id: string) => { rememberOpened(unit, id); if (onLesson) onLesson(id); else onOpen(module.id); } };
   };
-  const shared = { streak, xp, languageLabel: `${language.toUpperCase()} · ${level}`, topInset, bottomSpace,
+  const shared = { streak, xp, languageLabel: `${language.toUpperCase()} · ${level}`, topInset, bottomSpace, plan,
     onSelectLanguage: onSelect, onAnalysis: () => onNavigate?.('analysis'), onReview: () => onNavigate?.('review') };
   // Daily review card: tasks due today in the 1 / 3 / 7 / 14 day schedule (lessons finished earlier enter it once).
   const hydrated = useReviewStore(s => s.hydrated);
@@ -101,8 +114,8 @@ export function HomeDashboard({ course, language, level, xp, compact = false, to
   const placed = (order: number) => (y: number) => { activeY.current[order] = y; if (order === current) scrollToCurrent(); };
   const after = rest.map(m => <View key={m.id} onLayout={e => {
     sectionTop.current[m.order] = e.nativeEvent.layout.y; if (m.order === current) scrollToCurrent();
-  }}><IslandHome {...shared} {...sectionProps(m)} review={{ count: reviewCount }} bare onActiveY={placed(m.order)} /></View>);
-  return <IslandHome {...shared} {...sectionProps(first)} review={{ count: reviewCount }} after={after} scrollRef={scrollRef} onActiveY={placed(first.order)}
+  }}><IslandHome {...shared} {...sectionProps(m)} review={{ count: plan?.review ?? reviewCount }} bare onActiveY={placed(m.order)} /></View>);
+  return <IslandHome {...shared} {...sectionProps(first)} review={{ count: plan?.review ?? reviewCount }} after={after} scrollRef={scrollRef} onActiveY={placed(first.order)}
     sticky={sticky} sectionTops={sectionTop} />;
 }
 

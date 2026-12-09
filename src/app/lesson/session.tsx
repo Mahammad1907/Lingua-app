@@ -24,19 +24,22 @@ import { getDesignLesson } from '../../data/designLessons';
 import { buildReviewLesson, smartReviewItems } from '../../data/reviewSession';
 import { buildSkillCheckLesson, CHECK_PREFIX } from '../../data/skillCheckSession';
 import { localDay } from '../../utils/rewards';
+import { useReviewStore } from '../../store/reviewStore';
 import type { DesignLesson as DesignLessonData } from '../../data/designLessonTypes';
 
 export default function LessonSessionScreen() {
-  const params = useLocalSearchParams<{ id: string }>();
+  const params = useLocalSearchParams<{ id: string; from?: string; keys?: string }>();
   const router = useRouter();
-  if (params.id === 'review') return <ReviewSession />;
+  // Opened from Planım: leaving goes back there (it shows what is left of the day).
+  const onExit = params.from === 'plan' && router.canGoBack() ? () => router.back() : undefined;
+  if (params.id === 'review') return <ReviewSession onExit={onExit} keys={params.keys} />;
   if (params.id?.startsWith(CHECK_PREFIX)) return <SkillCheckSession mapKey={params.id.slice(CHECK_PREFIX.length)} />;
   const lesson = getLessonById(params.id || '');
   const content = getShortSession(params.id || '');
   const packet = getPacketLesson(params.id || '');
   // Bölmə 1 runs on the new screens (src/data/designLessons.ts). Other lessons keep the previous screens.
   const design = getDesignLesson(params.id || '');
-  if (design) return <DesignLesson key={design.id} source={design} />;
+  if (design) return <DesignLesson key={design.id} source={design} onExit={onExit} />;
   if (packet) return <PacketLesson key={packet.id} packet={packet} />;
   if (!lesson || !content) return <View style={styles.errorScreen}><Text style={styles.title}>Dərs tapılmadı</Text><TouchableOpacity onPress={() => router.back()}><Text style={styles.link}>Geri qayıt</Text></TouchableOpacity></View>;
   return <ShortLesson key={lesson.id} lesson={lesson} content={content} />;
@@ -44,17 +47,22 @@ export default function LessonSessionScreen() {
 
 // Daily review: the tasks are chosen once when the screen opens (ağıllı təkrar, src/utils/smartReview.ts), so answering
 // does not reshuffle the session. The choice reads several stores, so it waits for them (a moment of empty screen).
-function ReviewSession() {
+// `keys`: “Bir az da məşq” — exactly these review items (pool tasks of one error kind), not the daily choice.
+function ReviewSession({ onExit, keys }: { onExit?: () => void; keys?: string }) {
   const router = useRouter();
   const [session, setSession] = useState<DesignLessonData | undefined | null>(null);
   useEffect(() => {
     let live = true;
     const today = localDay();
-    void smartReviewItems(today).then(items => buildReviewLesson(items, today), () => undefined).then(s => { if (live) setSession(s); });
+    const picked = keys?.split(',').filter(Boolean);
+    const items = picked?.length
+      ? useReviewStore.getState().load().then(() => picked.map(k => useReviewStore.getState().items[k]).filter(Boolean)).then(list => buildReviewLesson(list, today, true))
+      : smartReviewItems(today).then(list => buildReviewLesson(list, today));
+    void items.then(s => s, () => undefined).then(s => { if (live) setSession(s); });
     return () => { live = false; };
-  }, []);
+  }, [keys]);
   if (session === null) return <View style={styles.errorScreen} />;
-  if (session) return <DesignLesson key={session.id} source={session} />;
+  if (session) return <DesignLesson key={session.id} source={session} onExit={onExit} />;
   return <View style={styles.errorScreen}><Text style={styles.title}>Bu gün təkrar yoxdur</Text><TouchableOpacity onPress={() => router.replace('/(tabs)')}><Text style={styles.link}>Ana səhifə</Text></TouchableOpacity></View>;
 }
 

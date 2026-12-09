@@ -9,7 +9,7 @@ import * as Speech from 'expo-speech';
 import { setAudioModeAsync } from 'expo-audio';
 import { audioFor, playAudioFile, stopAudioFile } from '../../utils/lessonAudio';
 import { partnerOf, roleForText } from '../../utils/voiceRole';
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Alert, BackHandler, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from '../AppText';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -61,6 +61,9 @@ import { useMistakeStore } from '../../store/mistakeStore';
 import { useWordMemoryStore } from '../../store/wordMemoryStore';
 import { usePlanStore } from '../../store/planStore';
 import { MAX_SECONDS } from '../../utils/personalPlan';
+import { extraPractice } from '../../utils/smartReview';
+import { reviewInfo } from '../../data/reviewSession';
+import ExtraOffer, { type ExtraPick } from './ExtraOffer';
 import { TASK_WORDS } from '../../data/taskWords';
 import { wordsOfMistake } from '../../utils/wordMemory';
 import { kindRecord, type ErrorKind } from '../../utils/errorKinds';
@@ -99,7 +102,8 @@ export interface LessonAudit { variant: 'main' | 'review'; onCard: (row: AuditRo
 
 const NO_FRESH = new Map<string, FreshWord>();
 
-export default function DesignLesson({ source, audit }: { source: Lesson; audit?: LessonAudit }) {
+export default function DesignLesson({ source, audit, onExit }: { source: Lesson; audit?: LessonAudit;
+  /** Where leaving goes (Planım opens a session and gets it back); default: the home map. */ onExit?: () => void }) {
   const lesson = useMemo(() => resolveLesson(source), [source]);
   const auditRef = useRef(audit); auditRef.current = audit;
   // The opening “Bu dərsdə” screen is not shown in lessons (user, 20 Nov 2026); exams keep theirs (rules, 70 %).
@@ -321,8 +325,25 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     }
   }, [cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    if (finish?.completed && regularPart && !wasDone.current) { wasDone.current = true; usePlanStore.getState().partDone(lessonClock.current.sum); }
+    if (finish?.completed && regularPart && !wasDone.current) { wasDone.current = true; usePlanStore.getState().partDone(lessonClock.current.sum, lessonTaskIds(lesson).required.length); }
   }, [finish]); // eslint-disable-line react-hooks/exhaustive-deps
+  // “Bir az da məşq” (docs/AGILLI_OYRENIM.md §3, mockup v4): this session's independent mistakes (kind and, for a single
+  // answer, the learner's own answer — in memory only). When one kind went wrong EXTRA_MIN+ times, 1–2 pool tasks of that
+  // kind are offered after a finished lesson part or daily review; they are already in the schedule (pool tasks enter it
+  // when the part is finished), so “Sabaha saxla” only makes sure they come tomorrow.
+  const wrongSeen = useRef<{ id: string; kind: ErrorKind; mine?: string; right?: string }[]>([]);
+  const extra = useMemo((): ExtraPick | null => {
+    if (!showResult || !finish?.completed || lesson.id.startsWith('extra:') || !(reviewMode ? !audit : regularPart)) return null;
+    const items = useReviewStore.getState().items;
+    const inSession = new Set(Object.values(lesson.reviewOf ?? {}));
+    const from = reviewMode ? new Set([...inSession].map(k => k.slice(0, k.indexOf(':')))) : new Set([lesson.id]);
+    const pool = Object.values(items).filter(i => from.has(i.lessonId) && !inSession.has(i.key))
+      .flatMap(i => { const info = reviewInfo(i); return info?.pool ? [{ id: i.key, kinds: info.kinds }] : []; });
+    const pick = extraPractice(wrongSeen.current.map(w => w.kind), pool);
+    if (!pick) return null;
+    const example = wrongSeen.current.find(w => w.kind === pick.kind && w.mine && w.right);
+    return { ...pick, times: wrongSeen.current.filter(w => w.kind === pick.kind).length, mine: example?.mine, right: example?.right };
+  }, [showResult, finish]); // eslint-disable-line react-hooks/exhaustive-deps
   // Screen fit (29 Nov 2026, user: one rule instead of three layers that fought each other). The card is laid out at
   // its NATURAL height (nothing stretches it) and measured once. Too tall → 1. pictures shrink (to ART_MID),
   // 2. compact rows / gaps (at most once per card), 3. pictures shrink further (to ART_MIN), 4. the page scrolls. No transform scale. Free space is put above
@@ -632,6 +653,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     // Error kinds: only an independent first answer (not the end-of-lesson retry, not Köməklə).
     const kinds = task && kindRecord({ task, id, correct, kind, reviewing, assisted: evidence(spoken).assisted, carried: Boolean(carriedKey) });
     if (kinds) useMistakeStore.getState().record(kinds.practised, kinds.correct, kinds.wrongKind);
+    // “Bir az da məşq”: the kinds of this session's independent mistakes (kept in memory only, never stored).
+    if (kinds && !kinds.correct && kinds.wrongKind) wrongSeen.current.push({ id, kind: kinds.wrongKind });
     // Fərdi plan: the same independent answers count for the day (a two-message task answers twice); the task's time is
     // taken once, when the next card comes (effect above).
     if (kinds) {
@@ -730,6 +753,9 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     }
     if (graded.status === 'unknown') { setResult({ kind: 'unverified', message: lesson.notices.unknown }); return; }
     locked.current = true; store(task.id, graded.status === 'correct', false, graded.kind);
+    // The learner's own answer and the right one, for the “Bir az da məşq” example (this session only).
+    const seen = wrongSeen.current[wrongSeen.current.length - 1];
+    if (seen && seen.id === task.id && graded.status === 'wrong' && graded.explain?.yourAnswer && graded.explain.answers) { seen.mine = graded.explain.yourAnswer; seen.right = graded.explain.answers; }
     setResult({ kind: 'single', graded });
   };
 
@@ -786,12 +812,13 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   const exit = useCallback(() => {
     if (voiceBusy) return;
     stopAudio();
-    if (showResult) { router.replace('/(tabs)'); return; }
+    const leave = () => { if (onExit) onExit(); else router.replace('/(tabs)'); };
+    if (showResult) { leave(); return; }
     Alert.alert('Dərsdən çıxırsan?', 'Bu dərsdəki irəliləyiş saxlanmayacaq.', [
       { text: 'Davam et', style: 'cancel' },
-      { text: 'Çıx', style: 'destructive', onPress: () => { if (attempt) useUserStore.getState().abandonLesson(attempt); router.replace('/(tabs)'); } },
+      { text: 'Çıx', style: 'destructive', onPress: () => { if (attempt) useUserStore.getState().abandonLesson(attempt); leave(); } },
     ]);
-  }, [attempt, router, showResult, stopAudio, voiceBusy]);
+  }, [attempt, router, showResult, stopAudio, voiceBusy, onExit]);
   useFocusEffect(useCallback(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => { exit(); return true; });
     return () => sub.remove();
@@ -803,7 +830,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   // ---------- Content ----------
   const imageSize = Math.max(120, Math.min(250, (viewport.h || height * .6) * .32));
   const body = (() => {
-    if (showResult) return lesson.skillCheck ? <SkillCheckResult lesson={lesson} result={checkResult} /> : lesson.exam ? <ExamResult lesson={lesson} records={records} finish={finish} /> : <ResultView lesson={lesson} records={records} finish={finish} signalFrom={signalAtStart} />;
+    if (showResult) return lesson.skillCheck ? <SkillCheckResult lesson={lesson} result={checkResult} /> : lesson.exam ? <ExamResult lesson={lesson} records={records} finish={finish} /> : <ResultView lesson={lesson} records={records} finish={finish} signalFrom={signalAtStart}
+      extra={extra ? <ExtraOffer pick={extra} review={reviewMode} onTake={() => { stopAudio(); router.replace({ pathname: '/lesson/session', params: { id: 'review', keys: extra.taskIds.join(','), ...(onExit ? { from: 'plan' } : {}) } }); }} /> : null} />;
     if (!current) return null;
     if (current.type === 'intro') return <IntroView card={current} title={lesson.title} size={imageSize} />;
     if (current.type === 'stones') return <StonesReview pairs={current.pairs} goal={current.goal} onSpeak={t => speak(t, 0.85)}
@@ -1009,7 +1037,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   const sheetUp = Boolean(!showResult && task && result);
   // ---------- Footer ----------
   const footer = (() => {
-    if (showResult) return finish ? <MainButton label={lesson.result.button} onPress={exit} arrow /> : null;
+    if (showResult) return finish ? <MainButton label={onExit ? 'Plana qayıt' : lesson.result.button} onPress={exit} arrow /> : null;
     if (!current) return null;
     if (current.type === 'stones') return null; // the path ends the screen by itself
     if (current.type === 'intro') return <MainButton label={current.start} onPress={next} arrow />;
@@ -1185,7 +1213,7 @@ function WordSheet({ word, lesson, onClose, onPlay }: { word: string | null; les
   </Sheet>;
 }
 
-function ResultView({ lesson, records, finish, signalFrom = 0 }: { lesson: Lesson; records: Record<string, TaskRecord>; finish: { completed: boolean } | null; signalFrom?: number }) {
+function ResultView({ lesson, records, finish, signalFrom = 0, extra }: { lesson: Lesson; records: Record<string, TaskRecord>; finish: { completed: boolean } | null; signalFrom?: number; extra?: ReactNode }) {
   const groups = [...new Set(lesson.result.goals.map(g => g.group))];
   const color = { independent: d.greenText, assisted: d.orangeText, needsPractice: d.redText, unverified: d.lavenderText } as const;
   return <View style={s.gap}>
@@ -1193,6 +1221,7 @@ function ResultView({ lesson, records, finish, signalFrom = 0 }: { lesson: Lesso
     {!finish ? <Text style={ds.subtitle}>Nəticə saxlanılır…</Text> : finish.completed
       ? <><Text accessibilityRole="header" style={ds.title}>{lesson.result.done[0]}</Text><Text style={ds.subtitle}>{lesson.result.done[1]}</Text></>
       : <Text accessibilityRole="header" style={ds.title}>{lesson.result.incomplete}</Text>}
+    {extra}
     {finish && !lesson.reviewOf ? <SignalCard lesson={lesson} from={signalFrom} /> : null}
     {groups.map(group => <Card key={group} style={{ gap: 8 }}>
       <Text style={[ds.strong, { fontSize: 20 }]}>{group}</Text>
