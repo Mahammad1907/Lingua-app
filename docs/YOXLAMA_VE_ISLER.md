@@ -134,7 +134,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 2. Açıq işlər (Claude edəcək)
 
-- [ ] **Ağıllı öyrənim sistemi** (`docs/AGILLI_OYRENIM.md` §6): ~~səhv növləri~~ ✅ → ~~söz yaddaşı~~ ✅ → ~~ağıllı təkrar~~ ✅ → ~~fərdi plan~~ ✅ → ekran (növbəti) (maket əvvəl; “Bir az da məşq” təklifi də).
+- [ ] **Ağıllı öyrənim sistemi** (`docs/AGILLI_OYRENIM.md` §6): ~~səhv növləri~~ ✅ → ~~söz yaddaşı~~ ✅ → ~~ağıllı təkrar~~ ✅ → ~~fərdi plan~~ ✅ → ekran (maket hazırdır, təsdiq gözləyir) (maket əvvəl; “Bir az da məşq” təklifi də).
 - [ ] **Bulud yaddaşı (istifadəçi, 9 Dek: “sonda edərik”):** irəliləyiş Supabase-də hesaba yazılır, çıxışda telefon təmizlənir, girişdə geri gəlir. Plan: `docs/BULUD_YADDAS.md` (yazılacaq), `user_state` cədvəli + RLS (SQL-i istifadəçi işlədir), `cloudSync.ts`, `check-cloud-sync`. Lazım: Supabase layihəsi və `.env` (URL, açar). Bu işə qədər çıxışda yaddaş silinmir (köhnə vəziyyət).
 
 - [ ] **“Səhnədə tap” (B1 D8, “Goodbye!”):** (a) nömrə dairələri personajların üzünü örtməsin (başın üstünə və ya ayaqların altına); (b) şəkil böyüsün, boşluqlar tarazlansın; (c) oğlanın yeni şəkli (Gemini, prompt yazılacaq): qapıdan çıxır, bədəni bayıra, başını geri çevirib əl edir — indiki şəkildə gələn kimi görünür.
@@ -155,6 +155,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 
 ## 3. Sənin qərarını gözləyənlər
+
+- [ ] **“Mənim planım” maketi (9 Dek):** https://claude.ai/artifact/KeivQLjjyrVfXjxKE2kEk6 — 3 ekran: ana səhifədə “Gündəlik təkrar” kartına plan sətri; Analiz ekranının başında “Planım və irəliləyişim” (bugünkü plan + dəqiqə seçimi, möhkəm/öyrənilir/zəif, bu həftə, məqsəd/başlanğıc); təkrarın sonunda “Bir az da məşq” təklifi. Təsdiq → kod. Həmçinin: həftəyə Bacarıq yoxlaması/imtahan cavabları da daxil olsun? Ağır günlərdə yarım hissə hər gün gəlsin?
 
 - [ ] **Ağıllı öyrənim (9 Dek):** `docs/AGILLI_OYRENIM.md` §7 — 3 sual (təkrar yığılanda yeni dərs; “Bir az da məşq” könüllü; səhv növləri siyahısı).
 
