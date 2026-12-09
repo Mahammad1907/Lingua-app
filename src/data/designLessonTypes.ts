@@ -33,6 +33,9 @@ interface BaseTask {
   heard?: { who: 'G' | 'B' | 'F' | 'other'; name?: string; sub: string };
   /** Planned scene image(s) — see docs/SEKIL_SIYAHISI.md. Registered in src/config/sceneImages.ts; nothing is shown until the file exists. */
   scenes?: string[];
+  /** Fərdi plan (docs/AGILLI_OYRENIM.md §4.3): the learner goal a POOL task's situation suits. Unlabelled = everyone.
+   *  Lessons themselves are the same for everyone; only pool tasks (and Missiyalar) follow the goal. */
+  context?: 'daily' | 'career' | 'travel' | 'education';
 }
 /** Who speaks in a chat bubble or sentence: mascot, girl, boy or someone unnamed. */
 /** M mascot · G girl · B boy · F the foreign friend (curly hair) · other: someone without a character. */

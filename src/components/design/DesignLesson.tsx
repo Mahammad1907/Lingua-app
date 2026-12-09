@@ -59,6 +59,7 @@ import { getRule, ruleOfTask } from '../../data/rules';
 import { useRulesStore } from '../../store/rulesStore';
 import { useMistakeStore } from '../../store/mistakeStore';
 import { useWordMemoryStore } from '../../store/wordMemoryStore';
+import { usePlanStore } from '../../store/planStore';
 import { TASK_WORDS } from '../../data/taskWords';
 import { wordsOfMistake } from '../../utils/wordMemory';
 import { kindRecord, type ErrorKind } from '../../utils/errorKinds';
@@ -265,6 +266,9 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
   // The first two map lessons of Bölmə 1 show the spoken sample openly (by map number, so parts do not shift it).
   const early = !lesson.skillCheck && (lesson.unit ?? 1) === 1 && (lesson.number ?? lesson.order) <= 2;
   const verdicts = useRef<Record<string, boolean>>({});
+  // Fərdi plan (docs/AGILLI_OYRENIM.md §4.2): how long an answered task stays — from shown to the next card (feedback,
+  // explanation and reply audio included), so the plan's minutes are real minutes.
+  const shownAt = useRef({ id: '', at: 0, counted: false });
   const recordsRef = useRef<Record<string, TaskRecord>>({}); // for the schedule entry written when the lesson finishes
   const reviewIds = reviewing ? queue : [];
   const current: FlowCard | undefined = showResult ? undefined : reviewing ? retry(reviewIds[reviewStep]) : flow[index];
@@ -275,6 +279,12 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     const t0 = isTask(current) ? current : undefined;
     return t0 && t0.type === 'match' && t0.mode === 'order' && gapIds.has(t0.id) ? gapVersion(t0) ?? t0 : t0;
   }, [current, gapIds]);
+  useEffect(() => {
+    const prev = shownAt.current, id = task?.id ?? '';
+    if (id === prev.id) return; // a re-render of the same task (the end-of-lesson retry builds a new object each time)
+    if (prev.counted) usePlanStore.getState().timed((Date.now() - prev.at) / 1000);
+    shownAt.current = { id, at: Date.now(), counted: false };
+  }, [task]);
   // Yeni söz vurğusu (Bölmə 5+, 8 Dec 2026): the words this task teaches by highlighting — only on its first showing in
   // the lesson (not in a retry, nor when it comes back as “Keçən dərsdə səhv etmişdin”).
   const freshHere = useMemo(() => task && !reviewing && !carriedOf.has(task.id) ? freshWordsOf(lesson, task.id) : NO_FRESH, [task, reviewing, carriedOf, lesson]);
@@ -594,6 +604,12 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     // Error kinds: only an independent first answer (not the end-of-lesson retry, not Köməklə).
     const kinds = task && kindRecord({ task, id, correct, kind, reviewing, assisted: evidence(spoken).assisted, carried: Boolean(carriedKey) });
     if (kinds) useMistakeStore.getState().record(kinds.practised, kinds.correct, kinds.wrongKind);
+    // Fərdi plan: the same independent answers count for the day (a two-message task answers twice); the task's time is
+    // taken once, when the next card comes (effect above).
+    if (kinds) {
+      if (task && shownAt.current.id === task.id) shownAt.current.counted = true;
+      usePlanStore.getState().answered(kinds.correct);
+    }
     // Söz yaddaşı: the same independent answer, wrong for not knowing a word (meaning / spelling), lowers that word.
     // Bacarıq yoxlaması only measures: it never moves a word (docs/AGILLI_OYRENIM.md §2).
     if (kinds && !lesson.skillCheck) {

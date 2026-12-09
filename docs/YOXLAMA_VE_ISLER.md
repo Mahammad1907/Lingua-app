@@ -2,7 +2,7 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **8 dekabr 2026**.
+Son yenilənmə: **9 dekabr 2026**.
 
 ---
 
@@ -11,6 +11,7 @@ Son yenilənmə: **8 dekabr 2026**.
 - [ ] **Qaydalar (9 Dek):** dərsdə “Başa düşdüm” bas və bir neçə tapşırığa cavab ver, sonra Qaydalar bölməsini aç — əvvəlki ulduzlar, “görüldü” və güc nişanları itməyib. (Səhv növləri hələ ekranda görünmür — yalnız yadda saxlanır.)
 - [ ] **Gündəlik təkrar (9 Dek, ağıllı təkrar):** bir neçə dərs bitir, növbəti gün (və ya telefonda tarixi irəli çəkib) ana səhifədən “Gündəlik təkrar”ı aç — tapşırıqlar gəlir, ən çox 10; açılanda bir an boş ekran ola bilər. Səhv etdiyin növdən (məs. he/she) təkrarda tapşırıq gəlir.
 - [ ] **Söz yaddaşı (9 Dek):** görünən dəyişiklik yoxdur; Lüğətim testi və “Səhv sözlər” əvvəlki kimi işləyir (pozulmayıb).
+- [ ] **Fərdi plan (9 Dek):** görünən dəyişiklik yoxdur (ekranı hələ yoxdur); dərsdə cavab vermək əvvəlki kimi işləyir, ləngimə yoxdur.
 
 ### 🆕 9 dekabr — yeni ekran “Səhnəyə qoy” (Dərs 3/4 təkrar hovuzu)
 - [ ] **Necə görmək olar:** Dərs 3b və ya 4b-ni bitir, sonra təkrarda / Bacarıq yoxlamasında “SƏHNƏYƏ QOY” çipli tapşırıq çıxır (b5_d3_p4, b5_d4_p4). Yoxla: Kömək düyməsi **yoxdur**; əşyanı barmaqla sürükləyəndə narıncı olub qalxır, ən yaxın halqa bənövşəyi yanır, “Burax — yer seçildi.”; buraxanda əşya yumşaq enib oturur; toxun → yerə toxun da işləyir; yerdəki əşyaya toxunanda geri qayıdır.
@@ -133,7 +134,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 2. Açıq işlər (Claude edəcək)
 
-- [ ] **Ağıllı öyrənim sistemi** (`docs/AGILLI_OYRENIM.md` §6): ~~səhv növləri~~ ✅ → ~~söz yaddaşı~~ ✅ → ~~ağıllı təkrar~~ ✅ → fərdi plan (növbəti) → ekran (maket əvvəl; “Bir az da məşq” təklifi də).
+- [ ] **Ağıllı öyrənim sistemi** (`docs/AGILLI_OYRENIM.md` §6): ~~səhv növləri~~ ✅ → ~~söz yaddaşı~~ ✅ → ~~ağıllı təkrar~~ ✅ → ~~fərdi plan~~ ✅ → ekran (növbəti) (maket əvvəl; “Bir az da məşq” təklifi də).
 - [ ] **Bulud yaddaşı (istifadəçi, 9 Dek: “sonda edərik”):** irəliləyiş Supabase-də hesaba yazılır, çıxışda telefon təmizlənir, girişdə geri gəlir. Plan: `docs/BULUD_YADDAS.md` (yazılacaq), `user_state` cədvəli + RLS (SQL-i istifadəçi işlədir), `cloudSync.ts`, `check-cloud-sync`. Lazım: Supabase layihəsi və `.env` (URL, açar). Bu işə qədər çıxışda yaddaş silinmir (köhnə vəziyyət).
 
 - [ ] **“Səhnədə tap” (B1 D8, “Goodbye!”):** (a) nömrə dairələri personajların üzünü örtməsin (başın üstünə və ya ayaqların altına); (b) şəkil böyüsün, boşluqlar tarazlansın; (c) oğlanın yeni şəkli (Gemini, prompt yazılacaq): qapıdan çıxır, bədəni bayıra, başını geri çevirib əl edir — indiki şəkildə gələn kimi görünür.
@@ -187,6 +188,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ---
 
 ## 5. Bitənlər (son)
+
+- 9 Dek: **Fərdi plan məntiqi** (ağıllı öyrənimin 5-ci addımı) — gündəlik plan, tapşırıq müddətinin ölçülməsi, məqsəd etiketi, həftəlik baxış (`docs/AGILLI_OYRENIM.md` §4.7). Ekranı yoxdur; telefonda yoxlanmayıb.
 
 - 9 Dek: **Bölmə 1–4-ə səhv növləri** (istifadəçi qərarı): 1311 yanlış variant növlü — cədvəl `src/data/errorKindTags.ts` (əl ilə, izah-izah; Sonnet agenti yoxladı, 9 düzəliş). `check-error-kinds` indi Bölmə 1-dən hamısını tələb edir. Ağıllı təkrar bütün kursda işləyir. Telefonda yoxlanmayıb.
 - 9 Dek: **Ağıllı təkrar** (3-cü hissə) və **söz yaddaşı** (2-ci hissə) — kodda, telefonda yoxlanmayıb (`docs/AGILLI_OYRENIM.md` §2–3).

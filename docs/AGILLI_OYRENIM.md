@@ -158,6 +158,21 @@ Bunlar silinmir, üstünə qurulur.
 ### 4.6 Öyrənən dəyişə bilər
 - Dəqiqəni, məqsədi və başlanğıcı istənilən vaxt dəyişmək olur. Plan dərhal yenidən qurulur.
 
+### 4.7 Kodda (9 Dek 2026)
+- `src/utils/personalPlan.ts` — saf funksiyalar:
+  - `taskSeconds` / `addTiming`: başlanğıc 30 san 5 ölçü kimi sayılır, sonra öyrənənin öz ortası; bir ölçü 5–120 san arasına kəsilir (telefonu masada unudan “10 dəqiqə yavaş” sayılmır). Təxminən son 50 tapşırıq tam sayılır — sürətlənən öyrənənin ortası da dəyişir.
+  - `dailyPlan`: büdcə = dəqiqə ÷ tapşırıq müddəti; zəif yer ≤2, yalnız təkrar olan gün; yeni hissə tam / yarım (≤3) / yox (40% / 70%), 2 gün yeni hissə bitməyibsa yarım mütləq (yarım hissə hissəni bitirmir, ona görə bir hissə bitənə qədər hər gün yarım gəlir — daha çox irəliləyiş, bilərəkdən).
+  - **Gün seçilən vaxtdan uzun olmur:** təkrar yeni tapşırıqlara yer verir, qalanı sonrakı günlərə (`spread`); təkrarın yanında sığmayan tam hissə yarım gəlir. Yeganə istisna: təkrar olmayan gün bütöv hissə gəlir, hissə büdcədən uzun olsa da.
+  - `startSuggestion`: kurs A1-dir, hamı Bölmə 1-dən; “bilirəm” deyənə qısa yoxlamalar təklif olunur.
+  - `goalFits`: etiketli pool tapşırığı başqa məqsədə aid olsa, ağıllı təkrar onu əlavə kimi götürmür; vaxtı çatmış tapşırıq heç vaxt atılmır (`smartReview` `goal`, `reviewSession` məqsədi onboarding-dən oxuyur; seçim yoxdursa məqsəd də yoxdur — hamısı uyğundur). Hələ heç bir tapşırıq etiketli deyil — davranış dəyişmir.
+  - `weekSummary`: son 7 təqvim günü — cavab, düz %, (5-dən az cavabda % yoxdur), keçilən hissə (hər hissə üçün bir gün), bu həftə məşq edilib möhkəm olan və indi zəif olan növlər, bir cümlə təklif.
+- `src/store/planStore.ts` (`@birtalk_plan_v1`): hər gün yoxlanmış müstəqil cavab sayı (35 gün saxlanır) və tapşırıq müddəti. Bal dəyişmir.
+  - Sayılan cavablar səhv növlərinin saydığı cavablardır: Köməklə, dərs sonu təkrarı və yoxlanmamış cavab sayılmır; Bacarıq yoxlaması və imtahan cavabları sayılır (onlar da yoxlanmış müstəqil cavabdır). İki mesajlı tapşırıq 2 cavab sayılır.
+  - Müddət: cavab verilən tapşırıq görünəndən **növbəti karta** qədər (nəticə, izah, cavab səsi daxil), tapşırıq başına bir dəfə — planın dəqiqələri əsl dəqiqə olsun. Öyrətmə kartları ölçülmür.
+  - Yaddaş oxunmasa, o anın cavabları itir, saxlanmış dəyərin üstünə yazılmır.
+- Yoxlama: `scripts/check-personal-plan.cjs`.
+- Ekran (dəqiqə seçimi, plan sətirləri, həftə) 6-cı addımdadır.
+
 ## 5. “Mənim planım və irəliləyişim” ekranı
 
 - **Yeni ekrandır, əvvəl maket hazırlanır** (qayda 8, 12). Harada olacağı maket addımında kod oxunduqdan sonra təklif olunur: Ana səhifə kartı və ya ayrıca səhifə.
@@ -180,7 +195,7 @@ Bunlar silinmir, üstünə qurulur.
    - Bölmə 5-in yanlış variantlarına `kind` yazılır. Bu məzmun dəyişikliyidir, qayda 13 ilə Sonnet agenti `git diff`-i yoxlayır.
 3. ✅ *(kodda edildi 9 Dek, telefonda yoxlanmayıb)* **Söz yaddaşı** (2-ci hissə): `taskWords.ts`, `wordMemory.ts`, `wordMemoryStore`, `check-word-memory`; siqnallar dərs ekranında, Lüğətim testində və “Səhv sözlər”də.
 4. ✅ *(kodda edildi 9 Dek, telefonda yoxlanmayıb)* **Ağıllı təkrar** (3-cü hissə): seçici, `check-smart-review`; “Bir az da məşq”in yalnız məntiqi (ekranı 6-cı addımda, maketlə).
-5. **Fərdi plan məntiqi** (4-cü hissə): saf funksiyalar, test və vaxt ölçmə.
+5. ✅ *(kodda edildi 9 Dek, telefonda yoxlanmayıb; ekranı yoxdur)* **Fərdi plan məntiqi** (4-cü hissə): saf funksiyalar, test və vaxt ölçmə. Kod: §4.7.
 6. **Ekran:** maket → təsdiq → kod.
 
 **Yoxlama:**

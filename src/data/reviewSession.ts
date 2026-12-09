@@ -14,6 +14,8 @@ import { smartReview, type ReviewInfo } from '../utils/smartReview';
 import { dueWords } from '../utils/wordMemory';
 import { ruleOfTask } from './rules';
 import { TASK_WORDS } from './taskWords';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { ONBOARDING_KEY, parsePreferences } from '../utils/onboarding';
 import { designLessons, getDesignLesson } from './designLessons';
 import type { DesignLesson, TaskWithReview } from './designLessonTypes';
 import type { LessonProgress } from './types';
@@ -70,7 +72,7 @@ export function reviewInfo(item: ReviewItem): ReviewInfo | undefined {
     (TASK_WORDS[`${key}@review`] ?? TASK_WORDS[key] ?? []).forEach(w => words.add(w));
   }
   return { kinds: taskKinds(task), rule: ruleOfTask(item.taskId)?.id, skill: skillOf(task), mapKey: mapKeyOf(lesson),
-    words: [...words], pool: Boolean(lesson.pool?.some(t => t.id === item.taskId)) };
+    words: [...words], pool: Boolean(lesson.pool?.some(t => t.id === item.taskId)), context: task.context };
 }
 
 /** Ağıllı təkrar (docs/AGILLI_OYRENIM.md §3): today's review items. Loads every store it reads first (the lesson screen
@@ -78,6 +80,9 @@ export function reviewInfo(item: ReviewItem): ReviewInfo | undefined {
 export async function smartReviewItems(today: string): Promise<ReviewItem[]> {
   await Promise.all([useReviewStore, useMistakeStore, useRulesStore, useSkillStore, useWordMemoryStore].map(s => s.getState().load().catch(() => {})));
   const now = Date.now();
+  // No stored choice (or a failed read) = no goal: every pool task fits, never a silent “daily”.
+  const rawGoal = await AsyncStorage.getItem(ONBOARDING_KEY).catch(() => null);
+  const goal = rawGoal ? parsePreferences(rawGoal).goal : undefined;
   const rules = useRulesStore.getState().stats;
   const weakRules = Object.entries(rules).filter(([, s]) => strengthOf(s) === 'weak')
     .sort((a, b) => (b[1].wrong - b[1].right) - (a[1].wrong - a[1].right) || a[0].localeCompare(b[0])).map(([id]) => id);
@@ -88,7 +93,7 @@ export async function smartReviewItems(today: string): Promise<ReviewItem[]> {
   return smartReview({
     items: useReviewStore.getState().items, today, info: reviewInfo,
     weakKinds: weakKinds(useMistakeStore.getState().stats, now),
-    weakRules, faded,
+    weakRules, faded, goal,
     dueWords: dueWords(useWordMemoryStore.getState().items, today).map(i => i.taskId),
   }).map(p => p.item);
 }

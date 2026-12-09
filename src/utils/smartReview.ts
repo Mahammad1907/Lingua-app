@@ -12,6 +12,8 @@
 // Never twice: one item once per session; an item shown or graded yesterday or today is not taken as an extra.
 import type { ErrorKind } from './errorKinds';
 import type { Skill } from './skills';
+import type { GoalId } from './onboarding';
+import { goalFits, type PlanContext } from './personalPlan';
 import { addDays, dueItems, gradeItem, isDue, SESSION_SIZE, type ReviewItem } from './spacedReview';
 
 export const DUE_MAX = 6;
@@ -31,6 +33,8 @@ export interface ReviewInfo {
   words: readonly string[];
   /** A pool task: practice kept out of the lesson. */
   pool: boolean;
+  /** The goal a pool task suits (fərdi plan §4.3); unlabelled = everyone. */
+  context?: PlanContext;
 }
 export type PickReason = 'due' | 'kind' | 'rule' | 'skill' | 'word';
 export interface ReviewPick { item: ReviewItem; reason: PickReason }
@@ -47,6 +51,8 @@ export interface SmartInput {
   faded: readonly string[];
   /** Due Lüğətim words (vocabularyKey), most needed first. */
   dueWords: readonly string[];
+  /** The learner's goal: a labelled pool task of another goal is not taken as an extra (fərdi plan §4.3). */
+  goal?: GoalId;
 }
 
 export function smartReview(o: SmartInput): ReviewPick[] {
@@ -62,11 +68,12 @@ export function smartReview(o: SmartInput): ReviewPick[] {
   due.slice(0, DUE_MAX).forEach(i => take(i, 'due'));
 
   const yesterday = addDays(o.today, -1);
-  const free = () => Object.values(valid).filter(i => !taken.has(i.key) && (isDue(i, o.today) || i.lastDay < yesterday));
+  const fits = (i: ReviewItem) => { const x = infos.get(i.key)!; return !x.pool || goalFits(x.context, o.goal); };
+  const free = () => Object.values(valid).filter(i => !taken.has(i.key) && (isDue(i, o.today) || i.lastDay < yesterday) && fits(i));
   // Best extra: a pool task first, then a due one, then the least known, then the soonest due.
   const rank = (a: ReviewItem, b: ReviewItem) => Number(infos.get(b.key)!.pool) - Number(infos.get(a.key)!.pool)
     || Number(isDue(b, o.today)) - Number(isDue(a, o.today)) || a.stage - b.stage || a.dueDay.localeCompare(b.dueDay) || a.key.localeCompare(b.key);
-  const best = (fits: (i: ReviewInfo) => boolean) => free().filter(i => fits(infos.get(i.key)!)).sort(rank)[0];
+  const best = (want: (i: ReviewInfo) => boolean) => free().filter(i => want(infos.get(i.key)!)).sort(rank)[0];
   const room = () => picks.length < SESSION_SIZE;
 
   let n = 0;
