@@ -160,15 +160,15 @@ Bunlar silinmir, üstünə qurulur.
 
 ### 4.7 Kodda (9 Dek 2026)
 - `src/utils/personalPlan.ts` — saf funksiyalar:
-  - `taskSeconds` / `addTiming`: başlanğıc 30 san 5 ölçü kimi sayılır, sonra öyrənənin öz ortası; bir ölçü 5–120 san arasına kəsilir (telefonu masada unudan “10 dəqiqə yavaş” sayılmır). Təxminən son 50 tapşırıq tam sayılır — sürətlənən öyrənənin ortası da dəyişir.
+  - `taskSeconds` / `addTiming`: başlanğıc 30 san 5 ölçü kimi sayılır, sonra öyrənənin öz ortası; bir ölçü 5–120 san arasına kəsilir (telefonu masada unudan “10 dəqiqə yavaş” sayılmır). Orta son ~50 tapşırığa görədir, köhnələr tədricən azalır — sürətlənən öyrənənin ortası da dəyişir.
   - `dailyPlan`: büdcə = dəqiqə ÷ tapşırıq müddəti; zəif yer ≤2, yalnız təkrar olan gün; yeni hissə tam / yarım (≤3) / yox (40% / 70%), 2 gün yeni hissə bitməyibsa yarım mütləq (yarım hissə hissəni bitirmir, ona görə bir hissə bitənə qədər hər gün yarım gəlir — daha çox irəliləyiş, bilərəkdən).
-  - **Gün seçilən vaxtdan uzun olmur:** təkrar yeni tapşırıqlara yer verir, qalanı sonrakı günlərə (`spread`); təkrarın yanında sığmayan tam hissə yarım gəlir. Yeganə istisna: təkrar olmayan gün bütöv hissə gəlir, hissə büdcədən uzun olsa da.
+  - **Gün seçilən vaxtdan uzun olmur:** təkrar yeni tapşırıqlara yer verir, qalanı sonrakı günlərə (`spread`); təkrarın yanında sığmayan tam hissə yarım gəlir. Vaxtı çatan təkrar varsa, ən azı 1 təkrar tapşırığı qalır (yarım hissə günün hamısını almır). Yeganə istisna: təkrar olmayan gün bütöv hissə gəlir, hissə büdcədən uzun olsa da.
   - `startSuggestion`: kurs A1-dir, hamı Bölmə 1-dən; “bilirəm” deyənə qısa yoxlamalar təklif olunur.
   - `goalFits`: etiketli pool tapşırığı başqa məqsədə aid olsa, ağıllı təkrar onu əlavə kimi götürmür; vaxtı çatmış tapşırıq heç vaxt atılmır (`smartReview` `goal`, `reviewSession` məqsədi onboarding-dən oxuyur; seçim yoxdursa məqsəd də yoxdur — hamısı uyğundur). Hələ heç bir tapşırıq etiketli deyil — davranış dəyişmir.
   - `weekSummary`: son 7 təqvim günü — cavab, düz %, (5-dən az cavabda % yoxdur), keçilən hissə (hər hissə üçün bir gün), bu həftə məşq edilib möhkəm olan və indi zəif olan növlər, bir cümlə təklif.
 - `src/store/planStore.ts` (`@birtalk_plan_v1`): hər gün yoxlanmış müstəqil cavab sayı (35 gün saxlanır) və tapşırıq müddəti. Bal dəyişmir.
   - Sayılan cavablar səhv növlərinin saydığı cavablardır: Köməklə, dərs sonu təkrarı və yoxlanmamış cavab sayılmır; Bacarıq yoxlaması və imtahan cavabları sayılır (onlar da yoxlanmış müstəqil cavabdır). İki mesajlı tapşırıq 2 cavab sayılır.
-  - Müddət: cavab verilən tapşırıq görünəndən **növbəti karta** qədər (nəticə, izah, cavab səsi daxil), tapşırıq başına bir dəfə — planın dəqiqələri əsl dəqiqə olsun. Öyrətmə kartları ölçülmür.
+  - Müddət: cavab verilən tapşırıq görünəndən **növbəti karta** qədər (nəticə, izah, cavab səsi daxil), kart başına bir dəfə (dərs sonu təkrarında eyni tapşırıq yeni kartdır) — planın dəqiqələri əsl dəqiqə olsun. Öyrətmə kartları ölçülmür.
   - Yaddaş oxunmasa, o anın cavabları itir, saxlanmış dəyərin üstünə yazılmır.
 - Yoxlama: `scripts/check-personal-plan.cjs`.
 - Ekran (dəqiqə seçimi, plan sətirləri, həftə) 6-cı addımdadır.

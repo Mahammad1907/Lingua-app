@@ -74,7 +74,9 @@ export function dailyPlan(i: DailyPlanInput): DailyPlan {
   if (i.partTasks <= 0) newPart = 'none';
   // A whole part that does not fit next to the review comes as a half (a day with no review takes the whole part).
   if (newPart === 'full' && review + weak > 0 && review + weak + i.partTasks > budget) newPart = 'half';
-  const newTasks = newPart === 'full' ? i.partTasks : newPart === 'half' ? Math.min(HALF_TASKS, i.partTasks) : 0;
+  // A half never takes the whole day from a due review: one review task stays (a 1-task day goes to the new part).
+  const halfRoom = review > 0 && budget > 1 ? budget - 1 : budget;
+  const newTasks = newPart === 'full' ? i.partTasks : newPart === 'half' ? Math.min(HALF_TASKS, i.partTasks, halfRoom) : 0;
   // Missed days (4.4): the day is never longer than the chosen time — the review makes room for the new tasks and
   // what does not fit waits for the next days.
   if (newPart === 'half' && review + weak + newTasks > budget) {

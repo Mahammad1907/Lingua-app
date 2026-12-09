@@ -279,12 +279,6 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     const t0 = isTask(current) ? current : undefined;
     return t0 && t0.type === 'match' && t0.mode === 'order' && gapIds.has(t0.id) ? gapVersion(t0) ?? t0 : t0;
   }, [current, gapIds]);
-  useEffect(() => {
-    const prev = shownAt.current, id = task?.id ?? '';
-    if (id === prev.id) return; // a re-render of the same task (the end-of-lesson retry builds a new object each time)
-    if (prev.counted) usePlanStore.getState().timed((Date.now() - prev.at) / 1000);
-    shownAt.current = { id, at: Date.now(), counted: false };
-  }, [task]);
   // Yeni söz vurğusu (Bölmə 5+, 8 Dec 2026): the words this task teaches by highlighting — only on its first showing in
   // the lesson (not in a retry, nor when it comes back as “Keçən dərsdə səhv etmişdin”).
   const freshHere = useMemo(() => task && !reviewing && !carriedOf.has(task.id) ? freshWordsOf(lesson, task.id) : NO_FRESH, [task, reviewing, carriedOf, lesson]);
@@ -298,6 +292,15 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
 
   // Each new card starts at full size and only shrinks as far as it must (no back-and-forth).
   const cardKey = `${showResult ? 'result' : reviewing ? `r${reviewStep}` : index}`;
+  // Fərdi plan timer, keyed on the card (not the task id): the same task coming back right after itself (the retry)
+  // is a new showing; a re-render of one card (the retry builds a new object each time) is not.
+  const timerKey = task ? `${cardKey}:${task.id}` : '';
+  useEffect(() => {
+    const prev = shownAt.current;
+    if (timerKey === prev.id) return;
+    if (prev.counted) usePlanStore.getState().timed((Date.now() - prev.at) / 1000);
+    shownAt.current = { id: timerKey, at: Date.now(), counted: false };
+  }, [timerKey]);
   // Screen fit (29 Nov 2026, user: one rule instead of three layers that fought each other). The card is laid out at
   // its NATURAL height (nothing stretches it) and measured once. Too tall → 1. pictures shrink (to ART_MID),
   // 2. compact rows / gaps (at most once per card), 3. pictures shrink further (to ART_MIN), 4. the page scrolls. No transform scale. Free space is put above
@@ -607,7 +610,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     // Fərdi plan: the same independent answers count for the day (a two-message task answers twice); the task's time is
     // taken once, when the next card comes (effect above).
     if (kinds) {
-      if (task && shownAt.current.id === task.id) shownAt.current.counted = true;
+      if (task && shownAt.current.id === timerKey) shownAt.current.counted = true;
       usePlanStore.getState().answered(kinds.correct);
     }
     // Söz yaddaşı: the same independent answer, wrong for not knowing a word (meaning / spelling), lowers that word.

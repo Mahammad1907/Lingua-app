@@ -63,10 +63,14 @@ const P = require('../src/utils/personalPlan.ts');
   assert.equal(d.newPart, 'half'); assert.ok(d.review + d.weak + d.newTasks <= d.budget);
   d = plan({ minutes: 5, due: 0, partTasks: 14 });
   assert.equal(d.newPart, 'full', 'a day with no review takes the whole part');
-  for (const due of [0, 3, 7, 12, 20, 60]) for (const days of [0, 2]) for (const minutes of [5, 10, 20]) {
-    const x = plan({ minutes, due, weak: 3, daysSinceNew: days, partTasks: 6 });
-    assert.ok(x.newPart === 'full' && x.review + x.weak === 0 || x.review + x.weak + x.newTasks <= x.budget, `fits: ${minutes}m due ${due}`);
+  for (const due of [0, 1, 3, 7, 12, 20, 60]) for (const days of [0, 2]) for (const minutes of [5, 10, 20]) for (const secondsPerTask of [10, 30, 120]) {
+    const x = plan({ minutes, secondsPerTask, due, weak: 3, daysSinceNew: days, partTasks: 6 });
+    const tag = `${minutes}m ${secondsPerTask}s due ${due} days ${days}`;
+    assert.ok(x.newPart === 'full' && x.review + x.weak === 0 || x.review + x.weak + x.newTasks <= x.budget, `fits: ${tag}`);
+    if (due > 0 && x.budget > 1) assert.ok(x.review >= 1, `a due review keeps at least one task: ${tag}`);
   }
+  d = P.dailyPlan({ minutes: 5, secondsPerTask: 120, due: 5, weak: 0, daysSinceNew: 2, partTasks: 6 }); // budget 2
+  assert.deepEqual([d.review, d.newTasks, d.newPart], [1, 1, 'half'], 'small budget: one review + one new');
   assert.equal(P.dailyPlan({ minutes: 10, secondsPerTask: 0, due: 0, weak: 0, daysSinceNew: 0, partTasks: 1 }).budget, 20, 'bad seconds → estimate');
   assert.equal(plan({ due: 5 }).spread, false);
   assert.equal(plan({ partTasks: 0 }).newPart, 'none', 'course finished');
@@ -159,10 +163,12 @@ const P = require('../src/utils/personalPlan.ts');
   // ── wiring ──
   const src = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
   const dl = src('src/components/design/DesignLesson.tsx');
-  assert.match(dl, /if \(kinds\) \{\s*if \(task && shownAt\.current\.id === task\.id\) shownAt\.current\.counted = true;\s*usePlanStore\.getState\(\)\.answered\(kinds\.correct\);/,
+  assert.match(dl, /if \(kinds\) \{\s*if \(task && shownAt\.current\.id === timerKey\) shownAt\.current\.counted = true;\s*usePlanStore\.getState\(\)\.answered\(kinds\.correct\);/,
     'DesignLesson counts the same verified independent answers as the error kinds');
   assert.match(dl, /if \(prev\.counted\) usePlanStore\.getState\(\)\.timed\(\(Date\.now\(\) - prev\.at\) \/ 1000\);/, 'time: shown → next card');
-  assert.match(dl, /if \(id === prev\.id\) return;/, 'a re-render of the same task does not restart the time');
+  assert.match(dl, /const timerKey = task \? `\$\{cardKey\}:\$\{task\.id\}` : '';/, 'the timer is keyed on the card');
+  assert.match(dl, /if \(timerKey === prev\.id\) return;/, 'a re-render of the same card does not restart the time');
+  assert.ok(dl.indexOf('const cardKey =') < dl.indexOf('const timerKey ='), 'cardKey is declared before the timer');
   assert.match(src('src/data/reviewSession.ts'), /context: task\.context/);
   assert.match(src('src/data/reviewSession.ts'), /weakRules, faded, goal,/);
   assert.match(src('src/data/reviewSession.ts'), /const goal = rawGoal \? parsePreferences\(rawGoal\)\.goal : undefined;/, 'no stored goal = no goal');
