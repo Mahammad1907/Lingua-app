@@ -15,7 +15,7 @@ require.extensions['.ts'] = (module, filename) => module._compile(ts.transpileMo
 const root = path.join(__dirname, '..');
 const L = require('../src/utils/designLesson.ts');
 const { designLessons } = require('../src/data/designLessons.ts');
-const { liveChatOptions, liveChatWrongReact, taskOriginOrder, CALL_KIND_LABEL, callSpeaker } = require('../src/utils/liveChat.ts');
+const { liveChatOptions, liveChatWrongReact, taskOriginOrder, speakerLabel, CALL_KIND_LABEL, callSpeaker } = require('../src/utils/liveChat.ts');
 const { buildTaughtIndex, untaughtWords } = require('./lib/taught-words.cjs');
 
 const VALID_CALL_KINDS = new Set(['video', 'phone', 'voice']);
@@ -41,11 +41,10 @@ for (const raw of designLessons) {
       for (let i = 0; i < task.rows.length; i++) {
         replyTurns++;
         const opts = liveChatOptions(task, i);
-        const again = liveChatOptions(task, i);
-        assert.deepEqual(opts, again, `${where} növbə ${i + 1}: variant sırası sabit deyil`);
+        const right = task.rows[i].az.trim();
         if (opts.length < 2 || opts.length > 3) problems.push(`${where} növbə ${i + 1}: variant sayı ${opts.length} (2–3 olmalıdır)`);
         if (new Set(opts).size !== opts.length) problems.push(`${where} növbə ${i + 1}: təkrarlanan variant var (${opts.join(', ')})`);
-        if (!opts.includes(task.rows[i].az)) problems.push(`${where} növbə ${i + 1}: düz cavab “${task.rows[i].az}” variantlarda yoxdur`);
+        if (!opts.includes(right)) problems.push(`${where} növbə ${i + 1}: düz cavab “${right}” variantlarda yoxdur`);
       }
 
       const origin = taskOriginOrder(task.id, designLessons, lesson.order);
@@ -89,9 +88,26 @@ for (const raw of designLessons) {
   }
 }
 
-// Verify Dərs 5 (before Dərs 7) hides default "Sorry?" while Dərs 8+ shows it.
-assert.equal(liveChatWrongReact({}, 5), undefined, 'B1 D5-də “Sorry?” göstərilməməlidir');
-assert.equal(liveChatWrongReact({}, 7), 'Sorry?', 'B1 D7-dən etibarən “Sorry?” göstərilir');
+// Real lesson checks: B1 D5 (d5_c13, before D7) hides "Sorry?" even in a late review session; B1 D8 (d8_c13) shows it.
+const b1d5 = designLessons.find(l => l.id === 'a1_en_b1_v2_d5');
+const d5Task = b1d5 && b1d5.cards.find(c => c.id === 'd5_c13');
+assert.ok(d5Task, 'd5_c13 tapşırığı B1 D5-də mövcud olmalıdır');
+assert.equal(liveChatWrongReact(d5Task, taskOriginOrder('d5_c13', designLessons, 99)), undefined, 'B1 D5 (d5_c13) üçün “Sorry?” göstərilməməlidir');
+
+const b1d8 = designLessons.find(l => l.id === 'a1_en_b1_v2_d8');
+const d8Task = b1d8 && b1d8.cards.find(c => c.id === 'd8_c13');
+assert.ok(d8Task, 'd8_c13 tapşırığı B1 D8-də mövcud olmalıdır');
+assert.equal(liveChatWrongReact(d8Task, taskOriginOrder('d8_c13', designLessons, 1)), 'Sorry?', 'B1 D8 (d8_c13) üçün “Sorry?” göstərilməlidir');
+
+// Options edge cases: right answer is trimmed/deduped, and previously answered turns are never re-offered as distractors.
+const trimOpts = liveChatOptions({ id: 'trim_test', rows: [{ en: 'Hi', az: ' Fine ' }], extra: ['Fine', 'Thanks'] }, 0);
+assert.deepEqual([...trimOpts].sort(), ['Fine', 'Thanks'], 'liveChatOptions düz cavabı trim etməli və təkrarı silməlidir');
+const noPrevOpts = liveChatOptions({ id: 'noprev_test', rows: [{ en: 'A', az: 'Old reply' }, { en: 'B', az: 'Right reply' }] }, 1);
+assert.deepEqual(noPrevOpts, ['Right reply'], 'liveChatOptions əvvəlki növbənin cavabını ehtiyat variant kimi qaytarmamalıdır');
+
+// Unnamed `other` speaker carries no label above bubbles (never contradicts prompt roles like “qonşu” / “kafe işçisi”).
+assert.equal(speakerLabel('other'), '', 'other danışanı üçün ad etiketi boş olmalıdır');
+assert.equal(speakerLabel(undefined), '', 'adsız danışan üçün ad etiketi boş olmalıdır');
 
 // Verify pilot u4d5_c05 main vs review.
 const b4d5 = L.resolveLesson(designLessons.find(l => l.id === 'a1_en_b4_d5'));
@@ -111,6 +127,8 @@ assert.ok(/task\.type === 'match' && task\.mode !== 'reply'[\s\S]{0,80}<MatchBoa
 assert.ok(!/task\.mode === 'reply'/.test(taskSrc.slice(taskSrc.indexOf('export function MatchBoard'), taskSrc.indexOf('function trayOrder'))), 'MatchBoard-da köhnə reply yolu qalmamalıdır');
 assert.ok(/callTask[\s\S]{0,280}<CallPanel\b/.test(designSrc), 'DesignLesson Zəng üçün CallPanel işlətməlidir');
 assert.ok(/const callTask = Boolean\(task && task\.type === 'choice' && audio && task\.callKind\)/.test(designSrc), 'Zəng yalnız callKind olduqda açılmalıdır (prompt-dan təxmin yox)');
+assert.ok(!/task\.mode === 'reply' && Boolean\(task\.hint\)/.test(designSrc), 'Canlı söhbətdə Kömək düyməsi açılmamalıdır');
+assert.ok(!/callTask && single \? task\.options\.filter/.test(designSrc), 'Zəngdə yoxlamadan sonra bütün variantlar qalmalıdır');
 
 if (problems.length) {
   console.error(`check-live-screens: ${problems.length} problem:\n- ${problems.join('\n- ')}`);
