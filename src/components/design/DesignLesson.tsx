@@ -595,7 +595,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     const kinds = task && kindRecord({ task, id, correct, kind, reviewing, assisted: evidence(spoken).assisted, carried: Boolean(carriedKey) });
     if (kinds) useMistakeStore.getState().record(kinds.practised, kinds.correct, kinds.wrongKind);
     // Söz yaddaşı: the same independent answer, wrong for not knowing a word (meaning / spelling), lowers that word.
-    if (kinds && !kinds.correct) {
+    // Bacarıq yoxlaması only measures: it never moves a word (docs/AGILLI_OYRENIM.md §2).
+    if (kinds && !kinds.correct && !lesson.skillCheck) {
       const key = reviewMode ? lesson.reviewOf?.[id] : undefined;
       const from = key ? key.slice(0, key.indexOf(':')) : lesson.id;
       // The version on screen: the daily review and a swapped task show the review version (its own word list).

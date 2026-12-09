@@ -103,6 +103,7 @@ const lessonScreen = src('src/components/design/DesignLesson.tsx');
 assert.match(lessonScreen, /useWordMemoryStore\.getState\(\)\.peeked\(w\)/, 'lesson: a look-up reaches the word memory');
 assert.match(lessonScreen, /wordsOfMistake\(kinds\.wrongKind, shown \?\? TASK_WORDS\[/, 'lesson: only an independent wrong answer (kindRecord) lowers words');
 assert.match(lessonScreen, /reviewMode \|\| \(task && swapped\.has\(task\.id\)\) \? TASK_WORDS\[`\$\{from\}:\$\{id\}@review`\]/, 'lesson: the review version uses its own word list');
+assert.match(lessonScreen, /if \(kinds && !kinds\.correct && !lesson\.skillCheck\)/, 'lesson: a skill check never moves a word');
 assert.match(lessonScreen, /useWordMemoryStore\.getState\(\)\.register\(/, 'lesson: a taught word enters the memory');
 const vocab = src('src/store/vocabularyStore.ts');
 assert.match(vocab, /testedWords\(state\.allWords, finalCorrectWordIds, wrongWordIds\)/, 'Lüğətim test reaches the word memory');

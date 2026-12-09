@@ -32,6 +32,7 @@ export const useWordMemoryStore = create<WordMemoryState>((set, get) => {
     void writes.catch(() => {});
   };
   // A storage read that failed leaves the memory unloaded: the change is dropped, never saved over the stored items.
+  // (A dropped registration is made up at the next start: Lüğətim's load registers every word it holds.)
   const mutate = (change: (items: Record<string, WordItem>, today: string) => Record<string, WordItem>) => {
     get().load().then(() => {
       const items = get().items, next = change(items, localDay());
