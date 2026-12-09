@@ -211,13 +211,14 @@ export function AudioPanel({ playing, onPlay, avatar, name, title, sub, seconds,
 
 /** The task's situation (28 Nov 2026, user: the plain grey line did not draw the eye): a white card with a purple frame
  *  and icon on every task screen; the last line — what to do — is bold. */
-export function SituationCard({ lines, dense: denseProp }: { lines: string[]; dense?: boolean }) {
+export function SituationCard({ lines, dense: denseProp, who }: { lines: string[]; dense?: boolean;
+  /** The writer's round face in place of the icon (9 Dec 2026, “Səhnəyə qoy”: the note's writer), same 34 px. */ who?: ReactNode }) {
   const dense = useContext(DenseFit) || denseProp;
   const shown = lines.map(l => l.trim()).filter(Boolean);
   if (!shown.length) return null;
   // Compact (30 Nov 2026): only when the screen does not fit — less padding, same text size.
   return <View style={[s.situation, dense && { paddingVertical: 8 }]} accessibilityRole="text">
-    <View style={s.situationIcon}><Icon name="doc" size={18} color={d.purple} /></View>
+    {who ?? <View style={s.situationIcon}><Icon name="doc" size={18} color={d.purple} /></View>}
     <View style={{ flex: 1, gap: 2 }}>
       {shown.map((l, i) => <Text key={i} style={i === shown.length - 1 ? s.situationAsk : s.situationText}>{resolveNames(l)}</Text>)}
     </View>

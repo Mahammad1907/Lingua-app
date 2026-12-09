@@ -11,6 +11,7 @@ Son yenilənmə: **8 dekabr 2026**.
 ### 🆕 9 dekabr — yeni ekran “Səhnəyə qoy” (Dərs 3/4 təkrar hovuzu)
 - [ ] **Necə görmək olar:** Dərs 3b və ya 4b-ni bitir, sonra təkrarda / Bacarıq yoxlamasında “SƏHNƏYƏ QOY” çipli tapşırıq çıxır (b5_d3_p4, b5_d4_p4). Yoxla: Kömək düyməsi **yoxdur**; əşyanı barmaqla sürükləyəndə narıncı olub qalxır, ən yaxın halqa bənövşəyi yanır, “Burax — yer seçildi.”; buraxanda əşya yumşaq enib oturur; toxun → yerə toxun da işləyir; yerdəki əşyaya toxunanda geri qayıdır.
 - [ ] Yoxla → düz: yaşıl halqa + ✓, paneldə “TƏLƏFFÜZÜ DİNLƏ” cümlələri; səhv: yerdə ✕, əşya qırmızı haşiyə ilə geri, panel hər əşya üçün ✓/✕ sətri + “phone stulun altındadır: under the chair.”
+- [ ] Tapşırıq kartında sənəd ikonunun yerində qeydi yazanın dəyirmi üzü görünür (Tessa/İlora/Lamir, öz halqa rəngi ilə).
 - [ ] Kiçik telefonda (360×640) sürüşmədən sığır; stulun üstü / stulun altı toxunuşda qarışmır; iPhone və Android-də sürükləmə barmağın altında qalır.
 
 ### 🆕 8 dekabr — kodla çəkilmiş “Səhnədə tap”

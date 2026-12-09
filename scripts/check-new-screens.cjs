@@ -113,6 +113,7 @@ for (const l of designLessons) for (const c of [...l.cards, ...(l.pool ?? [])]) 
     const places = t.people.map(p => t.answers[p.id]);
     assert.equal(new Set(places).size, places.length, `${where}: one item per place`);
     assert.ok(t.hint && t.why, `${where}: hint and why`);
+    assert.ok(/^\{[FGB]\} kağıza yazıb: “/.test(t.prompt), `${where}: the note's writer ({F}/{G}/{B}) comes first, so the card shows their face`);
     assert.equal(L.gradeDrag(t, t.answers).status, 'correct', `${where}: model answer`);
     if (t.people.length > 1) {
       const [a, b] = t.people;
