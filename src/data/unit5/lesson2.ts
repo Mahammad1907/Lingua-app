@@ -28,28 +28,28 @@ const owned = (who: keyof typeof WHO, thing: string) =>
 /** Typical mistakes when saying whose a thing is (`model` is the right answer, `name` the owner in English text). */
 const ownerMistakes = (who: keyof typeof WHO, name: string, thing: string, model: string, example: string): Variant[] => [
   { match: { pattern: String.raw`\bof\s+${WHO[who]}\b` }, short: `Belə deyilir: ${name}'s ${thing}.`,
-    explain: ex(model, `Azərbaycancada sahib əşyadan əvvəl gəlir — ingiliscə də elə: ad + ’s + əşya. Başqa söz lazım deyil.`, `${name}'s ${thing} — ad + ’s + əşya.`, example) },
+    explain: ex(model, `Azərbaycancada sahib əşyadan əvvəl gəlir — ingiliscə də elə: ad + ’s + əşya. Başqa söz lazım deyil.`, `${name}'s ${thing} — ad + ’s + əşya.`, example), kind: 'possessive' as const },
   { match: { pattern: String.raw`^(?:no[,.!]?\s*)?(?:he|she)(?:'s|\s+is)\b` }, short: 'Əşya üçün he/she yox, it deyilir.',
-    explain: ex(model, 'He və she adam üçündür; əşya haqqında It’s ilə danışırsan.', `${model} — düzdür; He's ${name}'s. — olmur.`, example) },
+    explain: ex(model, 'He və she adam üçündür; əşya haqqında It’s ilə danışırsan.', `${model} — düzdür; He's ${name}'s. — olmur.`, example), kind: 'pronoun' as const },
   { match: { pattern: String.raw`\b${WHO[who]}\b(?!['’])` }, short: `Kimin olduğunu ’s deyir: ${name}'s.`,
-    explain: ex(model, `Azərbaycancada “-ın, -in” şəkilçisi var; ingiliscə adın sonuna ’s gəlir.`, `${name}'s — düzdür; It's ${name}. — başqa məna verir.`, example) },
+    explain: ex(model, `Azərbaycancada “-ın, -in” şəkilçisi var; ingiliscə adın sonuna ’s gəlir.`, `${name}'s — düzdür; It's ${name}. — başqa məna verir.`, example), kind: 'possessive' as const },
 ];
 const thatMistakes: Variant[] = [
   { match: { pattern: String.raw`^what(?:'s|\s+is)\s+this\b` }, short: 'Əşya uzaqdadır: that.',
-    explain: ex("What's that?", 'this — yaxındakı əşya (bu), that — uzaqdakı əşya (o).', "What's this? — yaxında; What's that? — uzaqda.", "What's that? — It's an umbrella.") },
+    explain: ex("What's that?", 'this — yaxındakı əşya (bu), that — uzaqdakı əşya (o).', "What's this? — yaxında; What's that? — uzaqda.", "What's that? — It's an umbrella."), kind: 'pronoun' as const },
   { match: { pattern: String.raw`^what\s+that\b` }, short: 'Sualda is lazımdır: What’s that?',
-    explain: ex("What's that?", 'Azərbaycancada “nədir” bir sözdür; ingiliscə is ayrıca gəlir: What’s = What is.', "What's that? — düzdür; What that? — olmur.", "What's that? — It's an umbrella.") },
+    explain: ex("What's that?", 'Azərbaycancada “nədir” bir sözdür; ingiliscə is ayrıca gəlir: What’s = What is.', "What's that? — düzdür; What that? — olmur.", "What's that? — It's an umbrella."), kind: 'question' as const },
   { match: { pattern: String.raw`^who(?:'s|\s+is)\s+that\b` }, short: 'Who’s — adam üçündür; əşya üçün What’s.',
-    explain: ex("What's that?", 'Əşyanı What’s that? ilə soruşursan; Who’s that? adamı soruşur.', "What's that? — əşya; Who's that? — adam.", "What's that? — It's an umbrella.") },
+    explain: ex("What's that?", 'Əşyanı What’s that? ilə soruşursan; Who’s that? adamı soruşur.', "What's that? — əşya; Who's that? — adam.", "What's that? — It's an umbrella."), kind: 'question' as const },
 ];
 /** Asking if a thing is someone's, in a message: “Is this your laptop?” (also “Is it…”, “Is that…”, “Lamir, is this…”, “…, Lamir?”, “Hi! Is this…”). */
 const askYour = (who: keyof typeof WHO, thing: string) =>
   String.raw`^(?:(?:hi|hello)[,!.]?\s*)?(?:${WHO[who]}[,!.]?\s*)?is\s+(?:this|that|it)\s+your\s+${thing}(?:[,\s]+${WHO[who]})?\s*\??$`;
 const askYourMistakes = (thing: string): Variant[] => [
   { match: { pattern: String.raw`\byou\s+${thing}\b` }, short: 'Sahiblik üçün your lazımdır.',
-    explain: ex(`Is this your ${thing}?`, 'you — sən; your — sənin. Əşyadan əvvəl your gəlir.', `Is this your ${thing}? — düzdür; Is this you ${thing}? — olmur.`, `Is this your ${thing}?`) },
+    explain: ex(`Is this your ${thing}?`, 'you — sən; your — sənin. Əşyadan əvvəl your gəlir.', `Is this your ${thing}? — düzdür; Is this you ${thing}? — olmur.`, `Is this your ${thing}?`), kind: 'possessive' as const },
   { match: { pattern: String.raw`^this\s+is\s+your\b` }, short: 'Sualda is əvvələ keçir: Is this…?',
-    explain: ex(`Is this your ${thing}?`, 'Azərbaycancada sual intonasiya ilə qurulur; ingiliscə is cümlənin əvvəlinə keçir.', `Is this your ${thing}? — sual; This is your ${thing}. — xəbər.`, `Is this your ${thing}?`) },
+    explain: ex(`Is this your ${thing}?`, 'Azərbaycancada sual intonasiya ilə qurulur; ingiliscə is cümlənin əvvəlinə keçir.', `Is this your ${thing}? — sual; This is your ${thing}. — xəbər.`, `Is this your ${thing}?`), kind: 'question' as const },
 ];
 
 export const lesson2: DesignLesson = {
@@ -77,16 +77,16 @@ export const lesson2: DesignLesson = {
       prompt: '{F} kafedə masaları yığışdırır və bir əşyanı göstərib soruşur.\nO nə soruşur?', audio: "What's that?",
       options: ['O nədir?', 'Bu nədir?', 'Bu kimdir?'], answer: 'O nədir?',
       variants: [
-        pick('Bu nədir?', 'Səsdə this yoxdur.', ex('O nədir?', 'Bu nədir? — What’s this?; səsdə that var — uzaqdakı əşya.', "What's this? — bu; What's that? — o.", "What's that?")),
-        pick('Bu kimdir?', 'Səsdə Who’s və this yoxdur.', ex('O nədir?', 'Bu kimdir? — Who’s this?; səsdə What’s that? var — uzaqdakı əşya haqqındadır.', "What's that? — əşya; Who's this? — adam.", "What's that?")),
+        pick('Bu nədir?', 'Səsdə this yoxdur.', ex('O nədir?', 'Bu nədir? — What’s this?; səsdə that var — uzaqdakı əşya.', "What's this? — bu; What's that? — o.", "What's that?"), 'hearing'),
+        pick('Bu kimdir?', 'Səsdə Who’s və this yoxdur.', ex('O nədir?', 'Bu kimdir? — Who’s this?; səsdə What’s that? var — uzaqdakı əşya haqqındadır.', "What's that? — əşya; Who's this? — adam.", "What's that?"), 'hearing'),
       ],
       review: {
         title: 'Dinlə və anla', why: 'What’s that? — uzaqdakı əşyanın nə olduğunu soruşur.', hint: 'Sualın əvvəlinə və sonuna qulaq as: nə, yoxsa kim? bu, yoxsa o?',
         prompt: 'Kafedə {G} rəfin ən yuxarısındakı bir şeyi göstərib soruşur.\nO nə soruşur?', audio: "What's that?",
         options: ['Bu kimdir?', 'O nədir?', 'Bu nədir?'], answer: 'O nədir?',
         variants: [
-          pick('Bu nədir?', 'Səsdə this yoxdur.', ex('O nədir?', 'Bu nədir? — What’s this?; səsdə that var — uzaqdakı əşya.', "What's this? — bu; What's that? — o.", "What's that?")),
-          pick('Bu kimdir?', 'Səsdə Who’s və this yoxdur.', ex('O nədir?', 'Bu kimdir? — Who’s this?; səsdə What’s that? var — uzaqdakı əşya haqqındadır.', "What's that? — əşya; Who's this? — adam.", "What's that?")),
+          pick('Bu nədir?', 'Səsdə this yoxdur.', ex('O nədir?', 'Bu nədir? — What’s this?; səsdə that var — uzaqdakı əşya.', "What's this? — bu; What's that? — o.", "What's that?"), 'hearing'),
+          pick('Bu kimdir?', 'Səsdə Who’s və this yoxdur.', ex('O nədir?', 'Bu kimdir? — Who’s this?; səsdə What’s that? var — uzaqdakı əşya haqqındadır.', "What's that? — əşya; Who's this? — adam.", "What's that?"), 'hearing'),
         ],
       },
     },
@@ -107,16 +107,16 @@ export const lesson2: DesignLesson = {
       prompt: 'Masanın bu başında, sənin yanında noutbuk qalıb. {G} masanın o başındadır, onu yaxşı görmür və soruşur: “What\'s that?”\nNə cavab verirsən?',
       options: ["It's a laptop.", "It's laptop.", "It's an laptop."], answer: "It's a laptop.",
       variants: [
-        pick("It's laptop.", 'Əşyadan əvvəl a lazımdır.', ex("It's a laptop.", 'Azərbaycancada çox vaxt “bir” demirik; ingiliscə bir əşyadan əvvəl a atılmır.', "It's a laptop. — düzdür; It's laptop. — olmur.", "What's that? — It's a laptop.")),
-        pick("It's an laptop.", 'laptop l səsi ilə başlayır: a gəlir.', ex("It's a laptop.", 'laptop l səsi ilə başlayır; an yalnız söz a, e, i, o, u kimi səslə başlayanda gəlir.', "It's a laptop. — düzdür; It's an laptop. — olmur.", "What's that? — It's a laptop.")),
+        pick("It's laptop.", 'Əşyadan əvvəl a lazımdır.', ex("It's a laptop.", 'Azərbaycancada çox vaxt “bir” demirik; ingiliscə bir əşyadan əvvəl a atılmır.', "It's a laptop. — düzdür; It's laptop. — olmur.", "What's that? — It's a laptop."), 'article'),
+        pick("It's an laptop.", 'laptop l səsi ilə başlayır: a gəlir.', ex("It's a laptop.", 'laptop l səsi ilə başlayır; an yalnız söz a, e, i, o, u kimi səslə başlayanda gəlir.', "It's a laptop. — düzdür; It's an laptop. — olmur.", "What's that? — It's a laptop."), 'article'),
       ],
       review: {
         title: 'Cavabı seç', why: 'laptop l səsi ilə başlayır: It’s a laptop.', hint: 'Əşyanın adının ilk səsinə bax, sonra a və an-dan birini seç.',
         prompt: 'Kafedə qonşu masada noutbuk var. {F} onu uzaqdan göstərib soruşur: “What\'s that?”\nNə cavab verirsən?',
         options: ["It's an laptop.", "It's a laptop.", "It's laptop."], answer: "It's a laptop.",
         variants: [
-          pick("It's laptop.", 'Əşyadan əvvəl a lazımdır.', ex("It's a laptop.", 'Azərbaycancada çox vaxt “bir” demirik; ingiliscə bir əşyadan əvvəl a atılmır.', "It's a laptop. — düzdür; It's laptop. — olmur.", "What's that? — It's a laptop.")),
-          pick("It's an laptop.", 'laptop l səsi ilə başlayır: a gəlir.', ex("It's a laptop.", 'laptop l səsi ilə başlayır; an yalnız söz a, e, i, o, u kimi səslə başlayanda gəlir.', "It's a laptop. — düzdür; It's an laptop. — olmur.", "What's that? — It's a laptop.")),
+          pick("It's laptop.", 'Əşyadan əvvəl a lazımdır.', ex("It's a laptop.", 'Azərbaycancada çox vaxt “bir” demirik; ingiliscə bir əşyadan əvvəl a atılmır.', "It's a laptop. — düzdür; It's laptop. — olmur.", "What's that? — It's a laptop."), 'article'),
+          pick("It's an laptop.", 'laptop l səsi ilə başlayır: a gəlir.', ex("It's a laptop.", 'laptop l səsi ilə başlayır; an yalnız söz a, e, i, o, u kimi səslə başlayanda gəlir.', "It's a laptop. — düzdür; It's an laptop. — olmur.", "What's that? — It's a laptop."), 'article'),
         ],
       },
     },
@@ -134,8 +134,8 @@ export const lesson2: DesignLesson = {
       gap: { speaker: 'G', before: "It's", after: 'notebook.' },
       options: ["{NE:B}'s", '{NE:B}', '{NE:B}s'], answer: "{NE:B}'s",
       variants: [
-        pick('{NE:B}', 'Kimin olduğunu ’s deyir.', ex("{NE:B}'s", 'Azərbaycancada “-ın, -in” şəkilçisi var; ingiliscə adın sonuna ’s gəlir.', "It's {NE:B}'s notebook. — düzdür; It's {NE:B} notebook. — olmur.", "It's {NE:B}'s notebook.")),
-        pick('{NE:B}s', '’s-də apostrof (’) yazılır.', ex("{NE:B}'s", 'Sahiblikdə s-dən əvvəl apostrof yazılır: {NE:B}’s.', "{NE:B}'s — düzdür; {NE:B}s — olmur.", "It's {NE:B}'s notebook.")),
+        pick('{NE:B}', 'Kimin olduğunu ’s deyir.', ex("{NE:B}'s", 'Azərbaycancada “-ın, -in” şəkilçisi var; ingiliscə adın sonuna ’s gəlir.', "It's {NE:B}'s notebook. — düzdür; It's {NE:B} notebook. — olmur.", "It's {NE:B}'s notebook."), 'possessive'),
+        pick('{NE:B}s', '’s-də apostrof (’) yazılır.', ex("{NE:B}'s", 'Sahiblikdə s-dən əvvəl apostrof yazılır: {NE:B}’s.', "{NE:B}'s — düzdür; {NE:B}s — olmur.", "It's {NE:B}'s notebook."), 'spelling'),
       ],
       review: {
         title: 'Söhbəti tamamla', why: '{NE:B}’s — {B:gen}: ’s kimin olduğunu deyir.', hint: 'Noutbuk kimindir? Adın sonunda ’s necə yazılır?',
@@ -144,8 +144,8 @@ export const lesson2: DesignLesson = {
         gap: { speaker: 'F', before: "It's", after: 'laptop.' },
         options: ['{NE:B}s', "{NE:B}'s", '{NE:B}'], answer: "{NE:B}'s",
         variants: [
-          pick('{NE:B}', 'Kimin olduğunu ’s deyir.', ex("{NE:B}'s", 'Azərbaycancada “-ın, -in” şəkilçisi var; ingiliscə adın sonuna ’s gəlir.', "It's {NE:B}'s laptop. — düzdür; It's {NE:B} laptop. — olmur.", "It's {NE:B}'s laptop.")),
-          pick('{NE:B}s', '’s-də apostrof (’) yazılır.', ex("{NE:B}'s", 'Sahiblikdə s-dən əvvəl apostrof yazılır: {NE:B}’s.', "{NE:B}'s — düzdür; {NE:B}s — olmur.", "It's {NE:B}'s laptop.")),
+          pick('{NE:B}', 'Kimin olduğunu ’s deyir.', ex("{NE:B}'s", 'Azərbaycancada “-ın, -in” şəkilçisi var; ingiliscə adın sonuna ’s gəlir.', "It's {NE:B}'s laptop. — düzdür; It's {NE:B} laptop. — olmur.", "It's {NE:B}'s laptop."), 'possessive'),
+          pick('{NE:B}s', '’s-də apostrof (’) yazılır.', ex("{NE:B}'s", 'Sahiblikdə s-dən əvvəl apostrof yazılır: {NE:B}’s.', "{NE:B}'s — düzdür; {NE:B}s — olmur.", "It's {NE:B}'s laptop."), 'spelling'),
         ],
       },
     },
@@ -168,7 +168,7 @@ export const lesson2: DesignLesson = {
       tiles: ['No,', "it's", "{NE:B}'s", '.', '{NE:B}', 'is'], rule: exact("No, it's {NE:B}'s.", "No, it's {NE:B}'s wallet."),
       variants: [...ownerMistakes('B', '{NE:B}', 'wallet', "No, it's {NE:B}'s.", "Is this your wallet? — No, it's {NE:B}'s."),
         { match: { pattern: String.raw`^no,?\s+is\b` }, short: 'is-dən əvvəl it lazımdır: it’s.',
-          explain: ex("No, it's {NE:B}'s.", 'Azərbaycancada “-dır” sözə qoşulur; ingiliscə it ayrıca deyilir: it’s = it is.', "No, it's {NE:B}'s. — düzdür; No, is {NE:B}'s. — olmur.", "Is this your wallet? — No, it's {NE:B}'s.") },
+          explain: ex("No, it's {NE:B}'s.", 'Azərbaycancada “-dır” sözə qoşulur; ingiliscə it ayrıca deyilir: it’s = it is.', "No, it's {NE:B}'s. — düzdür; No, is {NE:B}'s. — olmur.", "Is this your wallet? — No, it's {NE:B}'s."), kind: 'be' as const },
         other("No, it's {NE:B}'s.", ex("No, it's {NE:B}'s.", 'Əvvəl No, sonra it’s və ad + ’s.', "It's {NE:B}'s. — {B:gen}; It's my wallet. — mənim.", "Is this your wallet? — No, it's {NE:B}'s."))],
       review: {
         title: 'Mesaj yaz', why: 'Dəftərin kimin olduğunu yazdın: {NE:G}’s.', hint: 'Əvvəl “xeyr”, sonra kimin olduğu — adın sonunda ’s.',
@@ -177,7 +177,7 @@ export const lesson2: DesignLesson = {
         tiles: ['{NE:G}', 'is', "it's", 'No,', '.', "{NE:G}'s"], rule: exact("No, it's {NE:G}'s.", "No, it's {NE:G}'s notebook."),
         variants: [...ownerMistakes('G', '{NE:G}', 'notebook', "No, it's {NE:G}'s.", "Is this your notebook? — No, it's {NE:G}'s."),
           { match: { pattern: String.raw`^no,?\s+is\b` }, short: 'is-dən əvvəl it lazımdır: it’s.',
-            explain: ex("No, it's {NE:G}'s.", 'Azərbaycancada “-dır” sözə qoşulur; ingiliscə it ayrıca deyilir: it’s = it is.', "No, it's {NE:G}'s. — düzdür; No, is {NE:G}'s. — olmur.", "Is this your notebook? — No, it's {NE:G}'s.") },
+            explain: ex("No, it's {NE:G}'s.", 'Azərbaycancada “-dır” sözə qoşulur; ingiliscə it ayrıca deyilir: it’s = it is.', "No, it's {NE:G}'s. — düzdür; No, is {NE:G}'s. — olmur.", "Is this your notebook? — No, it's {NE:G}'s."), kind: 'be' as const },
           other("No, it's {NE:G}'s.", ex("No, it's {NE:G}'s.", 'Əvvəl No, sonra it’s və ad + ’s.', "It's {NE:G}'s. — {G:gen}; It's my notebook. — mənim.", "Is this your notebook? — No, it's {NE:G}'s."))],
       },
     },

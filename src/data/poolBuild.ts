@@ -2,20 +2,25 @@
 import type { DesignLesson, DesignTask, DragTask, Explanation, MatchTask, TaskWithReview } from './designLessonTypes';
 import { ROOM_PLACES } from './scenePlaces';
 import { ex, other, pick } from './unit1/build';
+import type { ErrorKind } from '../utils/errorKinds';
 
 type Choice = Extract<DesignTask, { type: 'choice' }>;
 type ChoiceBody = Omit<Choice, 'id' | 'number'>;
 type MatchBody = Omit<MatchTask, 'id' | 'number'>;
 type DragBody = Omit<DragTask, 'id' | 'number'>;
 
-/** A choice task whose every wrong option gets the same explanation (a short line per option). */
+/** A choice task whose every wrong option gets the same explanation (a short line per option).
+ *  A short may come with its error kind: [short, kind] (docs/AGILLI_OYRENIM.md §1). */
 export function choiceTask(title: string, why: string, prompt: string, options: string[], answer: string,
-  shorts: Record<string, string>, explain: Explanation, more: Partial<Omit<Choice, 'type' | 'id' | 'number'>> = {}): ChoiceBody {
+  shorts: Record<string, string | [string, ErrorKind]>, explain: Explanation, more: Partial<Omit<Choice, 'type' | 'id' | 'number'>> = {}): ChoiceBody {
   // A listening task shows its own (Azerbaijani) answer as “Uyğun cavab”; the English stays in the rule and the example.
   const shown = more.audio ? { ...explain, answers: answer } : explain;
   return {
     type: 'choice', title, why, prompt, options, answer, ...more,
-    variants: options.filter(o => o !== answer).map(o => pick(o, shorts[o] ?? 'Bu cavab vəziyyətə uyğun gəlmir.', shown)),
+    variants: options.filter(o => o !== answer).map(o => {
+      const [short, kind] = Array.isArray(shorts[o]) ? shorts[o] : [shorts[o] ?? 'Bu cavab vəziyyətə uyğun gəlmir.', undefined];
+      return pick(o, short, shown, kind);
+    }),
   };
 }
 

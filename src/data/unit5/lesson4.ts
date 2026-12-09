@@ -27,25 +27,25 @@ const HERE_THEY = String.raw`^(?:(?:oh|look|yes|${NAMES})[,!.]?\s*){0,2}(?:here\
 /** `one` — the single form, only where it was taught (shoe, glass are not: then the comparison uses bag). */
 const whereAreMistakes = (things: string, one?: string): Variant[] => [
   { match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+){0,2}where(?:'s|\s+is)\s+my\b` }, short: `${things} -s ilə bitir: Where are…?`,
-    explain: ex(`Where are my ${things}?`, 'Bir əşya üçün Where’s, çox əşya üçün Where are soruşursan.', `Where's my ${one ?? 'bag'}? — bir; Where are my ${things}? — çox.`, `Where are my ${things}?`) },
+    explain: ex(`Where are my ${things}?`, 'Bir əşya üçün Where’s, çox əşya üçün Where are soruşursan.', `Where's my ${one ?? 'bag'}? — bir; Where are my ${things}? — çox.`, `Where are my ${things}?`), kind: 'plural' as const },
   ...(one ? [{ match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+){0,2}where\s+are\s+my\s+${one}\s*\??$` }, short: `Sözün sonunda -s lazımdır: ${things}.`,
-    explain: ex(`Where are my ${things}?`, `Çox əşya: ${one} → ${things}; Where are ilə sonu -s olan söz gəlir.`, `Where are my ${things}? — düzdür; Where are my ${one}? — olmur.`, `Where are my ${things}?`) }] : []),
+    explain: ex(`Where are my ${things}?`, `Çox əşya: ${one} → ${things}; Where are ilə sonu -s olan söz gəlir.`, `Where are my ${things}? — düzdür; Where are my ${one}? — olmur.`, `Where are my ${things}?`), kind: 'plural' as const }] : []),
   { match: { pattern: String.raw`^where\s+my\b` }, short: 'Sualda are lazımdır: Where are my…?',
-    explain: ex(`Where are my ${things}?`, 'Azərbaycancada “haradadır” bir sözdür; ingiliscə are ayrıca gəlir.', `Where are my ${things}? — düzdür; Where my ${things}? — olmur.`, `Where are my ${things}?`) },
+    explain: ex(`Where are my ${things}?`, 'Azərbaycancada “haradadır” bir sözdür; ingiliscə are ayrıca gəlir.', `Where are my ${things}? — düzdür; Where my ${things}? — olmur.`, `Where are my ${things}?`), kind: 'question' as const },
 ];
 const theyMistakes = (things: string, model: string, example: string): Variant[] => [
   { match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+){0,2}they\s+(?:in|on|under)\b` }, short: 'they-dən sonra are lazımdır: They’re.',
-    explain: ex(model, 'They’re = They are; are atılmır.', "They're on the table. — düzdür; They on the table. — olmur.", example) },
+    explain: ex(model, 'They’re = They are; are atılmır.', "They're on the table. — düzdür; They on the table. — olmur.", example), kind: 'be' as const },
   { match: { pattern: String.raw`\bthey\s+is\b` }, short: 'they ilə are gəlir: They’re = They are.',
-    explain: ex(model, 'Çox əşya üçün they, onunla is yox, are gəlir.', "They're on the table. — düzdür; They is on the table. — olmur.", example) },
+    explain: ex(model, 'Çox əşya üçün they, onunla is yox, are gəlir.', "They're on the table. — düzdür; They is on the table. — olmur.", example), kind: 'be' as const },
   { match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+){0,2}(?:it's|it\s+is)\b` }, short: `${things}: They’re.`,
-    explain: ex(model, 'Bir əşya üçün It’s, çox əşya üçün They’re deyirsən.', "It's on the table. — bir; They're on the table. — çox.", example) },
+    explain: ex(model, 'Bir əşya üçün It’s, çox əşya üçün They’re deyirsən.', "It's on the table. — bir; They're on the table. — çox.", example), kind: 'plural' as const },
 ];
 const hereTheyMistakes = (things: string, example: string): Variant[] => [
   { match: { pattern: String.raw`\bhere\s+it\s+is\b|\bit's\s+here\b|\bit\s+is\s+here\b` }, short: `${things}: Here they are!`,
-    explain: ex('Here they are!', 'Bir əşya — Here it is!, çox əşya — Here they are!', 'Here it is! — bir; Here they are! — çox.', example) },
+    explain: ex('Here they are!', 'Bir əşya — Here it is!, çox əşya — Here they are!', 'Here it is! — bir; Here they are! — çox.', example), kind: 'plural' as const },
   { match: { pattern: String.raw`\bhere\s+are\s+they\b` }, short: 'Sıra belədir: Here they are!',
-    explain: ex('Here they are!', 'Əvvəl here, sonra they are gəlir — Here it is! kimi.', 'Here they are! — düzdür; Here are they! — olmur.', example) },
+    explain: ex('Here they are!', 'Əvvəl here, sonra they are gəlir — Here it is! kimi.', 'Here they are! — düzdür; Here are they! — olmur.', example), kind: 'order' as const },
 ];
 
 export const lesson4: DesignLesson = {
@@ -72,16 +72,16 @@ export const lesson4: DesignLesson = {
       prompt: '{G} qapının yanında səndən nəsə soruşur.\nO nə soruşur?', audio: 'Where are my keys?',
       options: ['Açarım haradadır?', 'Açarlarım haradadır?', 'Bunlar sənin açarlarındır?'], answer: 'Açarlarım haradadır?',
       variants: [
-        pick('Açarım haradadır?', 'Səsdə are və keys var — çox açar.', ex('Açarlarım haradadır?', 'Bir açar olsaydı, Where’s my key? deyərdi; səsdə are və sonu -s olan keys var.', "Where's my key? — açarım; Where are my keys? — açarlarım.", 'Where are my keys?')),
-        pick('Bunlar sənin açarlarındır?', 'Səs Where ilə başlayır — yer soruşulur.', ex('Açarlarım haradadır?', 'Səs Where ilə başlayır — harada olduğu soruşulur; “sənindir?” sualı Is ilə başlayır.', 'Where are my keys? — harada?', 'Where are my keys?')),
+        pick('Açarım haradadır?', 'Səsdə are və keys var — çox açar.', ex('Açarlarım haradadır?', 'Bir açar olsaydı, Where’s my key? deyərdi; səsdə are və sonu -s olan keys var.', "Where's my key? — açarım; Where are my keys? — açarlarım.", 'Where are my keys?'), 'hearing'),
+        pick('Bunlar sənin açarlarındır?', 'Səs Where ilə başlayır — yer soruşulur.', ex('Açarlarım haradadır?', 'Səs Where ilə başlayır — harada olduğu soruşulur; “sənindir?” sualı Is ilə başlayır.', 'Where are my keys? — harada?', 'Where are my keys?'), 'hearing'),
       ],
       review: {
         title: 'Dinlə və anla', why: 'Where are my books? — çox kitab soruşulur: kitablarım.', hint: 'Sualın ortasındakı sözə (is, yoxsa are?) və sonuna qulaq as.',
         prompt: 'Kafedə {B} səndən nəsə soruşur.\nO nə soruşur?', audio: 'Where are my books?',
         options: ['Bunlar sənin kitablarındır?', 'Kitabım haradadır?', 'Kitablarım haradadır?'], answer: 'Kitablarım haradadır?',
         variants: [
-          pick('Kitabım haradadır?', 'Səsdə are və books var — çox kitab.', ex('Kitablarım haradadır?', 'Bir kitab olsaydı, Where’s my book? deyərdi; səsdə are və sonu -s olan books var.', "Where's my book? — kitabım; Where are my books? — kitablarım.", 'Where are my books?')),
-          pick('Bunlar sənin kitablarındır?', 'Səs Where ilə başlayır — yer soruşulur.', ex('Kitablarım haradadır?', 'Səs Where ilə başlayır — harada olduğu soruşulur; “sənindir?” sualı Is ilə başlayır.', 'Where are my books? — harada?', 'Where are my books?')),
+          pick('Kitabım haradadır?', 'Səsdə are və books var — çox kitab.', ex('Kitablarım haradadır?', 'Bir kitab olsaydı, Where’s my book? deyərdi; səsdə are və sonu -s olan books var.', "Where's my book? — kitabım; Where are my books? — kitablarım.", 'Where are my books?'), 'hearing'),
+          pick('Bunlar sənin kitablarındır?', 'Səs Where ilə başlayır — yer soruşulur.', ex('Kitablarım haradadır?', 'Səs Where ilə başlayır — harada olduğu soruşulur; “sənindir?” sualı Is ilə başlayır.', 'Where are my books? — harada?', 'Where are my books?'), 'hearing'),
         ],
       },
     },
@@ -102,16 +102,16 @@ export const lesson4: DesignLesson = {
       prompt: '{G} ayaqqabılarını axtarır.\nO nə soruşur?',
       options: ["Where's my shoes?", 'Where are my shoes?', 'Where my shoes?'], answer: 'Where are my shoes?',
       variants: [
-        pick("Where's my shoes?", 'Where’s bir əşya üçündür.', ex('Where are my shoes?', 'shoes — çox əşya; onunla Where are gəlir.', "Where's my bag? — bir; Where are my shoes? — çox.", 'Where are my shoes?')),
-        pick('Where my shoes?', 'Sualda are lazımdır.', ex('Where are my shoes?', 'Azərbaycancada “haradadır” bir sözdür; ingiliscə are ayrıca gəlir.', 'Where are my shoes? — düzdür; Where my shoes? — olmur.', 'Where are my shoes?')),
+        pick("Where's my shoes?", 'Where’s bir əşya üçündür.', ex('Where are my shoes?', 'shoes — çox əşya; onunla Where are gəlir.', "Where's my bag? — bir; Where are my shoes? — çox.", 'Where are my shoes?'), 'question'),
+        pick('Where my shoes?', 'Sualda are lazımdır.', ex('Where are my shoes?', 'Azərbaycancada “haradadır” bir sözdür; ingiliscə are ayrıca gəlir.', 'Where are my shoes? — düzdür; Where my shoes? — olmur.', 'Where are my shoes?'), 'question'),
       ],
       review: {
         title: 'Sualı seç', why: 'Açar çoxdur: Where are my keys?', hint: 'Açarlar bir dənədir, yoxsa çox? Where-dən sonra hansı söz gəlməlidir?',
         prompt: 'Kafedə {F} açarlarını axtarır.\nO nə soruşur?',
         options: ['Where my keys?', 'Where are my keys?', "Where's my keys?"], answer: 'Where are my keys?',
         variants: [
-          pick("Where's my keys?", 'Where’s bir əşya üçündür.', ex('Where are my keys?', 'keys — çox əşya; onunla Where are gəlir.', "Where's my key? — bir; Where are my keys? — çox.", 'Where are my keys?')),
-          pick('Where my keys?', 'Sualda are lazımdır.', ex('Where are my keys?', 'Azərbaycancada “haradadır” bir sözdür; ingiliscə are ayrıca gəlir.', 'Where are my keys? — düzdür; Where my keys? — olmur.', 'Where are my keys?')),
+          pick("Where's my keys?", 'Where’s bir əşya üçündür.', ex('Where are my keys?', 'keys — çox əşya; onunla Where are gəlir.', "Where's my key? — bir; Where are my keys? — çox.", 'Where are my keys?'), 'question'),
+          pick('Where my keys?', 'Sualda are lazımdır.', ex('Where are my keys?', 'Azərbaycancada “haradadır” bir sözdür; ingiliscə are ayrıca gəlir.', 'Where are my keys? — düzdür; Where my keys? — olmur.', 'Where are my keys?'), 'question'),
         ],
       },
     },
@@ -124,8 +124,8 @@ export const lesson4: DesignLesson = {
         { option: 'stulun altı', pin: [220, 150], ring: [220, 142, 30, 22] },
         { option: 'masanın altı', pin: [84, 140], ring: [84, 134, 40, 24] }] },
       variants: [
-        pick('masanın üstü', 'under — altında, on — üstündə.', ex('masanın altı', 'Cavabda under var — altında; table — masa.', 'under the table — masanın altında; on the table — masanın üstündə.', 'Under the table.')),
-        pick('stulun altı', 'table — masa, chair — stul.', ex('masanın altı', 'Cavabda table var — masa; under — altında.', 'under the table — masanın altında; under the chair — stulun altında.', 'Under the table.')),
+        pick('masanın üstü', 'under — altında, on — üstündə.', ex('masanın altı', 'Cavabda under var — altında; table — masa.', 'under the table — masanın altında; on the table — masanın üstündə.', 'Under the table.'), 'preposition'),
+        pick('stulun altı', 'table — masa, chair — stul.', ex('masanın altı', 'Cavabda table var — masa; under — altında.', 'under the table — masanın altında; under the chair — stulun altında.', 'Under the table.'), 'meaning'),
       ],
       review: {
         title: 'Səhnədə tap', why: 'under the chair — stulun altında.', hint: 'Cavabda iki söz vacibdir: harada (üstündə/altında) və nəyin (masa/stul).',
@@ -136,8 +136,8 @@ export const lesson4: DesignLesson = {
           { option: 'stulun altı', pin: [220, 150], ring: [220, 142, 30, 22] },
           { option: 'masanın altı', pin: [84, 140], ring: [84, 134, 40, 24] }] },
         variants: [
-          pick('masanın altı', 'chair — stul, table — masa.', ex('stulun altı', 'Cavabda chair var — stul; under — altında.', 'under the chair — stulun altında; under the table — masanın altında.', 'Under the chair.')),
-          pick('masanın üstü', 'under — altında, on — üstündə.', ex('stulun altı', 'Cavabda under var — altında; chair — stul.', 'under the chair — stulun altında; on the table — masanın üstündə.', 'Under the chair.')),
+          pick('masanın altı', 'chair — stul, table — masa.', ex('stulun altı', 'Cavabda chair var — stul; under — altında.', 'under the chair — stulun altında; under the table — masanın altında.', 'Under the chair.'), 'meaning'),
+          pick('masanın üstü', 'under — altında, on — üstündə.', ex('stulun altı', 'Cavabda under var — altında; chair — stul.', 'under the chair — stulun altında; on the table — masanın üstündə.', 'Under the chair.'), 'preposition'),
         ],
       },
     },
@@ -148,8 +148,8 @@ export const lesson4: DesignLesson = {
       gap: { speaker: 'G', before: 'Where', after: 'my glasses?' },
       options: ['are', 'is', 'am'], answer: 'are',
       variants: [
-        pick('is', 'glasses çox əşya kimidir: are.', ex('are', 'Azərbaycancada “eynək” bir sözdür, ingiliscə glasses -s ilə bitir — çox əşya kimi deyilir: Where are.', 'Where are my glasses? — düzdür; Where is my glasses? — olmur.', 'Where are my glasses?')),
-        pick('am', 'am yalnız I ilə gəlir.', ex('are', 'I am deyirik; əşyalar üçün are gəlir.', "I'm here. — I am; Where are my glasses? — are.", 'Where are my glasses?')),
+        pick('is', 'glasses çox əşya kimidir: are.', ex('are', 'Azərbaycancada “eynək” bir sözdür, ingiliscə glasses -s ilə bitir — çox əşya kimi deyilir: Where are.', 'Where are my glasses? — düzdür; Where is my glasses? — olmur.', 'Where are my glasses?'), 'plural'),
+        pick('am', 'am yalnız I ilə gəlir.', ex('are', 'I am deyirik; əşyalar üçün are gəlir.', "I'm here. — I am; Where are my glasses? — are.", 'Where are my glasses?'), 'be'),
       ],
       review: {
         title: 'Söhbəti tamamla', why: 'shoes çox əşyadır: Where are my shoes?', hint: 'shoes-un sonunda -s var — sualın ortasında hansı söz gəlməlidir?',
@@ -158,8 +158,8 @@ export const lesson4: DesignLesson = {
         gap: { speaker: 'B', before: 'Where', after: 'my shoes?' },
         options: ['am', 'are', 'is'], answer: 'are',
         variants: [
-          pick('is', 'shoes çox əşyadır: are.', ex('are', 'Sonu -s olan çox əşya ilə Where are gəlir.', 'Where are my shoes? — düzdür; Where is my shoes? — olmur.', 'Where are my shoes?')),
-          pick('am', 'am yalnız I ilə gəlir.', ex('are', 'I am deyirik; əşyalar üçün are gəlir.', "I'm here. — I am; Where are my shoes? — are.", 'Where are my shoes?')),
+          pick('is', 'shoes çox əşyadır: are.', ex('are', 'Sonu -s olan çox əşya ilə Where are gəlir.', 'Where are my shoes? — düzdür; Where is my shoes? — olmur.', 'Where are my shoes?'), 'plural'),
+          pick('am', 'am yalnız I ilə gəlir.', ex('are', 'I am deyirik; əşyalar üçün are gəlir.', "I'm here. — I am; Where are my shoes? — are.", 'Where are my shoes?'), 'be'),
         ],
       },
     },
@@ -182,16 +182,16 @@ export const lesson4: DesignLesson = {
       prompt: '{B} {G:dat} kömək etmək istəyir, amma sualı səhv deyir: “Where is your keys?”\nDüz sual hansıdır?',
       options: ['Where is your key?', 'Where are your keys?', 'Where are your key?'], answer: 'Where are your keys?',
       variants: [
-        pick('Where is your key?', '{G:gen} açarları çoxdur — bir açar yox.', ex('Where are your keys?', 'Açarlar çoxdur: Where are + keys.', "Where's your key? — bir; Where are your keys? — çox.", 'Where are your keys?')),
-        pick('Where are your key?', 'Sözün sonunda -s lazımdır: keys.', ex('Where are your keys?', 'Where are ilə sonu -s olan söz gəlir.', 'Where are your keys? — düzdür; Where are your key? — olmur.', 'Where are your keys?')),
+        pick('Where is your key?', '{G:gen} açarları çoxdur — bir açar yox.', ex('Where are your keys?', 'Açarlar çoxdur: Where are + keys.', "Where's your key? — bir; Where are your keys? — çox.", 'Where are your keys?'), 'plural'),
+        pick('Where are your key?', 'Sözün sonunda -s lazımdır: keys.', ex('Where are your keys?', 'Where are ilə sonu -s olan söz gəlir.', 'Where are your keys? — düzdür; Where are your key? — olmur.', 'Where are your keys?'), 'plural'),
       ],
       review: {
         title: 'Düzünü seç', why: 'Kitab çoxdur: Where are your books?', hint: '{B} çox kitab soruşur — ortadakı söz və sonundakı -s buna uyğundurmu?',
         prompt: 'Kafedə {B} {F:dat} kömək etmək istəyir, amma sualı səhv deyir: “Where is your books?”\nDüz sual hansıdır?',
         options: ['Where are your books?', 'Where are your book?', 'Where is your book?'], answer: 'Where are your books?',
         variants: [
-          pick('Where is your book?', '{F:gen} kitabları çoxdur — bir kitab yox.', ex('Where are your books?', 'Kitablar çoxdur: Where are + books.', "Where's your book? — bir; Where are your books? — çox.", 'Where are your books?')),
-          pick('Where are your book?', 'Sözün sonunda -s lazımdır: books.', ex('Where are your books?', 'Where are ilə sonu -s olan söz gəlir.', 'Where are your books? — düzdür; Where are your book? — olmur.', 'Where are your books?')),
+          pick('Where is your book?', '{F:gen} kitabları çoxdur — bir kitab yox.', ex('Where are your books?', 'Kitablar çoxdur: Where are + books.', "Where's your book? — bir; Where are your books? — çox.", 'Where are your books?'), 'plural'),
+          pick('Where are your book?', 'Sözün sonunda -s lazımdır: books.', ex('Where are your books?', 'Where are ilə sonu -s olan söz gəlir.', 'Where are your books? — düzdür; Where are your book? — olmur.', 'Where are your books?'), 'plural'),
         ],
       },
     },
@@ -263,16 +263,16 @@ export const lesson4_2: DesignLesson = {
       prompt: '{G} soruşur: “Where\'s my jacket?”\nGödəkcə stulun üstündədir. Nə deyirsən?',
       options: ["They're on the chair.", "It's on the chair.", "They is on the chair."], answer: "It's on the chair.",
       variants: [
-        pick("They're on the chair.", 'They’re çox əşya üçündür; gödəkcə birdir.', ex("It's on the chair.", 'Bir əşya — It’s, çox əşya — They’re.', "It's on the chair. — bir; They're on the chair. — çox.", "Where's my jacket? — It's on the chair.")),
-        pick('They is on the chair.', 'they ilə is gəlmir; gödəkcə isə birdir.', ex("It's on the chair.", 'Gödəkcə bir əşyadır: It’s.', "It's on the chair. — düzdür; They is on the chair. — olmur.", "Where's my jacket? — It's on the chair.")),
+        pick("They're on the chair.", 'They’re çox əşya üçündür; gödəkcə birdir.', ex("It's on the chair.", 'Bir əşya — It’s, çox əşya — They’re.', "It's on the chair. — bir; They're on the chair. — çox.", "Where's my jacket? — It's on the chair."), 'plural'),
+        pick('They is on the chair.', 'they ilə is gəlmir; gödəkcə isə birdir.', ex("It's on the chair.", 'Gödəkcə bir əşyadır: It’s.', "It's on the chair. — düzdür; They is on the chair. — olmur.", "Where's my jacket? — It's on the chair."), 'plural'),
       ],
       review: {
         title: 'Cavabı seç', why: 'Ayaqqabılar çoxdur: They’re under the table.', hint: 'Ayaqqabılar iki dənədir — bir əşya, yoxsa çox? Cavab ona uyğun başlayır.',
         prompt: 'İdman zalında {F} soruşur: “Where are my shoes?”\nAyaqqabılar masanın altındadır. Nə deyirsən?',
         options: ["It's under the table.", 'They is under the table.', "They're under the table."], answer: "They're under the table.",
         variants: [
-          pick("It's under the table.", 'It’s bir əşya üçündür; ayaqqabılar çoxdur.', ex("They're under the table.", 'Bir əşya — It’s, çox əşya — They’re.', "They're under the table. — çox; It's under the table. — bir.", "Where are my shoes? — They're under the table.")),
-          pick('They is under the table.', 'they ilə are gəlir: They’re.', ex("They're under the table.", 'They’re = They are; they ilə is gəlmir.', "They're under the table. — düzdür; They is under the table. — olmur.", "Where are my shoes? — They're under the table.")),
+          pick("It's under the table.", 'It’s bir əşya üçündür; ayaqqabılar çoxdur.', ex("They're under the table.", 'Bir əşya — It’s, çox əşya — They’re.', "They're under the table. — çox; It's under the table. — bir.", "Where are my shoes? — They're under the table."), 'plural'),
+          pick('They is under the table.', 'they ilə are gəlir: They’re.', ex("They're under the table.", 'They’re = They are; they ilə is gəlmir.', "They're under the table. — düzdür; They is under the table. — olmur.", "Where are my shoes? — They're under the table."), 'be'),
         ],
       },
     },
@@ -283,8 +283,8 @@ export const lesson4_2: DesignLesson = {
       gap: { speaker: 'B', before: 'Oh!', after: 'on the chair.' },
       options: ["It's", "They're", 'They'], answer: "They're",
       variants: [
-        pick("It's", 'It’s bir əşya üçündür; qələmlər çoxdur.', ex("They're", 'Çox əşya üçün They’re deyirsən.', "They're on the chair. — çox; It's on the chair. — bir.", "Where are my pens? — They're on the chair.")),
-        pick('They', 'they-dən sonra are lazımdır: They’re.', ex("They're", 'They’re = They are; are atılmır.', "They're on the chair. — düzdür; They on the chair. — olmur.", "Where are my pens? — They're on the chair.")),
+        pick("It's", 'It’s bir əşya üçündür; qələmlər çoxdur.', ex("They're", 'Çox əşya üçün They’re deyirsən.', "They're on the chair. — çox; It's on the chair. — bir.", "Where are my pens? — They're on the chair."), 'plural'),
+        pick('They', 'they-dən sonra are lazımdır: They’re.', ex("They're", 'They’re = They are; are atılmır.', "They're on the chair. — düzdür; They on the chair. — olmur.", "Where are my pens? — They're on the chair."), 'be'),
       ],
       review: {
         title: 'Söhbəti tamamla', why: 'Açarlar çoxdur: They’re on the table.', hint: '{B} nəyi soruşur — bir əşya, yoxsa çox?',
@@ -293,8 +293,8 @@ export const lesson4_2: DesignLesson = {
         gap: { speaker: 'F', before: 'Oh!', after: 'on the table.' },
         options: ['They', "It's", "They're"], answer: "They're",
         variants: [
-          pick("It's", 'It’s bir əşya üçündür; açarlar çoxdur.', ex("They're", 'Çox əşya üçün They’re deyirsən.', "They're on the table. — çox; It's on the table. — bir.", "Where are my keys? — They're on the table.")),
-          pick('They', 'they-dən sonra are lazımdır: They’re.', ex("They're", 'They’re = They are; are atılmır.', "They're on the table. — düzdür; They on the table. — olmur.", "Where are my keys? — They're on the table.")),
+          pick("It's", 'It’s bir əşya üçündür; açarlar çoxdur.', ex("They're", 'Çox əşya üçün They’re deyirsən.', "They're on the table. — çox; It's on the table. — bir.", "Where are my keys? — They're on the table."), 'plural'),
+          pick('They', 'they-dən sonra are lazımdır: They’re.', ex("They're", 'They’re = They are; are atılmır.', "They're on the table. — düzdür; They on the table. — olmur.", "Where are my keys? — They're on the table."), 'be'),
         ],
       },
     },
@@ -350,7 +350,7 @@ export const lesson4_2: DesignLesson = {
       prompt: '{G} qapıda soruşur. Sən görmüşdün: kitablarını öz çantasına qoymuşdu.\nCavab ver.', audio: 'Where are my books?', reply: 'Oh, yes! Thanks! Bye!',
       rule: said(theyAt('in', 'your\\s+bag', 'books', true), "They're in your bag."),
       variants: [...theyMistakes('Kitablar çoxdur', "They're in your bag.", "Where are my books? — They're in your bag."),
-        { match: { pattern: String.raw`\bin\s+my\s+bag\b` }, short: 'Çanta onundur: your bag.', explain: ex("They're in your bag.", 'Çanta {G:gen}dır — ona danışırsan: your bag.', "in your bag — sənin çantanda; in my bag — mənim çantamda.", "Where are my books? — They're in your bag.") },
+        { match: { pattern: String.raw`\bin\s+my\s+bag\b` }, short: 'Çanta onundur: your bag.', explain: ex("They're in your bag.", 'Çanta {G:gen}dır — ona danışırsan: your bag.', "in your bag — sənin çantanda; in my bag — mənim çantamda.", "Where are my books? — They're in your bag."), kind: 'possessive' as const },
         other("They're in your bag.", ex("They're in your bag.", 'Çox əşyanın yerini They’re ilə deyirsən.', "They're in your bag. — çox; It's in your bag. — bir.", "Where are my books? — They're in your bag."))],
       review: {
         title: 'Səslə cavab', why: 'Eynəyin yerini dedin: They’re on the table.', hint: 'glasses çox əşya kimidir — cavab It’s ilə başlamır; sonra “üstündə” və masa.',

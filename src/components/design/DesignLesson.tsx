@@ -57,6 +57,8 @@ import { characterAz } from '../../config/characters';
 import { meaningOf, taughtIn } from '../../utils/lessonLookup';
 import { getRule, ruleOfTask } from '../../data/rules';
 import { useRulesStore } from '../../store/rulesStore';
+import { useMistakeStore } from '../../store/mistakeStore';
+import { taskKinds, type ErrorKind } from '../../utils/errorKinds';
 
 
 // iOS refuses to present a sheet while the previous one is still animating closed.
@@ -572,8 +574,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     technicalText: Boolean(listeningTask && technical), transcriptShown: Boolean(listeningTask && textShown && !technical),
   });
 
-  /** Store a confirmed verdict for one task id. */
-  const store = (id: string, correct: boolean, spoken: boolean) => {
+  /** Store a confirmed verdict for one task id. `kind`: why a wrong answer is wrong (docs/AGILLI_OYRENIM.md §1). */
+  const store = (id: string, correct: boolean, spoken: boolean, kind?: ErrorKind) => {
     setStreak(c => correct ? c + 1 : 0);
     const carriedKey = !reviewing ? carriedOf.get(id) : undefined;
     if (carriedKey) {
@@ -583,6 +585,8 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     }
     // Qaydalar: the rule this task practises gets weaker or stronger (21 Nov 2026).
     useRulesStore.getState().recordTask(id, correct);
+    // Error kinds: only an independent first answer (not the end-of-lesson retry, not Köməklə).
+    if (task && !reviewing && !evidence(spoken).assisted) useMistakeStore.getState().record(taskKinds(task, id === task.id ? undefined : id), correct, correct ? undefined : kind);
     if (reviewMode) {
       const key = lesson.reviewOf?.[id];
       if (key) verdicts.current[key] = (verdicts.current[key] ?? true) && correct;
@@ -635,7 +639,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
         if (reviewing && keepFields[task.id]?.fields[field.id]?.status === 'correct') continue;
         const status = graded.fields[field.id].status;
         // A part that could not be assessed is never stored as a language mistake.
-        if (status === 'unknown') settleUnverified(field.id); else store(field.id, status === 'correct', false);
+        if (status === 'unknown') settleUnverified(field.id); else store(field.id, status === 'correct', false, graded.fields[field.id].kind);
       }
       if (!reviewing && graded.status === 'wrong') { setKeepFields(k => ({ ...k, [task.id]: { fields: graded.fields, values: two } })); enqueue(task.id); }
       setResult({ kind: 'two', graded });
@@ -644,7 +648,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     if (task.type === 'match') {
       const graded = gradeMatch(task, pairs);
       if (graded.status === 'empty') { setNotice(task.mode === 'order' ? (task.gaps ? 'Bütün boşluqları doldur.' : 'Bütün balonları yerləşdir.') : task.mode === 'reply' ? 'Hər cümləyə bir cavab qoy.' : 'Hər cümləyə bir məna qoy.'); return; }
-      setNotice(''); locked.current = true; store(task.id, graded.status === 'correct', false);
+      setNotice(''); locked.current = true; store(task.id, graded.status === 'correct', false, graded.kind);
       setResult({ kind: 'single', graded });
       return;
     }
@@ -661,7 +665,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       return;
     }
     if (graded.status === 'unknown') { setResult({ kind: 'unverified', message: lesson.notices.unknown }); return; }
-    locked.current = true; store(task.id, graded.status === 'correct', false);
+    locked.current = true; store(task.id, graded.status === 'correct', false, graded.kind);
     setResult({ kind: 'single', graded });
   };
 
@@ -673,7 +677,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
       task.fields.forEach(f => {
         if (reviewing && keepFields[task.id]?.fields[f.id]?.status === 'correct') return;
         const status = parts?.[f.id]?.status;
-        if (status === 'correct' || status === 'wrong') store(f.id, status === 'correct', false); else settleUnverified(f.id);
+        if (status === 'correct' || status === 'wrong') store(f.id, status === 'correct', false, parts?.[f.id]?.kind); else settleUnverified(f.id);
       });
     } else settleUnverified(task.id);
     next();
@@ -705,7 +709,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     if (voiceRetry) {
       // The first verdict stays recorded; the retry is practice and only updates the panel.
       setResult({ kind: 'single', graded }); setVoiceRetry(false); setCollapsed(false);
-    } else { store(task.id, graded.status === 'correct', true); setResult({ kind: 'single', graded }); }
+    } else { store(task.id, graded.status === 'correct', true, graded.kind); setResult({ kind: 'single', graded }); }
     if (graded.status === 'correct' && task.reply) setTimeout(() => speak(task.reply!), 350);
     return null;
   };

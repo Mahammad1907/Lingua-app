@@ -2,6 +2,7 @@
 import type { DesignLesson, DesignTask, DragTask, ExplainCard, Explanation, IntroCard, MatchTask, ProfileTask, ReviewOf, TeachCard, TwoTask, Variant, WordCard } from '../data/designLessonTypes';
 import { resolveNames } from '../config/characters';
 import { assessPacketAnswer, normalizePacketAnswer, type PacketVerdict } from './packetAnswer';
+import type { ErrorKind } from './errorKinds';
 
 /** Quick review of OLD words between cards (“Addım daşları” screen, 29 Nov 2026): built at run time, not written in data. */
 export interface StonePair { key: string; en: string; az: string; decoy: string; right: boolean }
@@ -65,7 +66,11 @@ export interface Graded {
   rows?: Record<string, 'correct' | 'wrong'>;
   /** “Söz sürüklə” / “Profil kartı”: a short reason under each wrong slot or row. */
   notes?: Record<string, string>;
+  /** Why it is wrong (docs/AGILLI_OYRENIM.md §1): the matched variant's kind. Absent = no known kind. */
+  kind?: ErrorKind;
 }
+/** The kind of the variant that explained a mistake, as a spread (no `kind: undefined` key). */
+const kindOf = (v: Variant | undefined) => (v?.kind ? { kind: v.kind } : {});
 
 export interface TwoGraded { fields: Record<string, Graded>; status: Verdict; short?: string; explain?: Graded['explain']; emptyNotice?: string }
 
@@ -121,9 +126,9 @@ function pickVariant(variants: Variant[], value: string, voice: boolean, field?:
 /** Typical slips that are wrong in ANY task (15 Nov 2026): when the task has no specific variant for them,
  *  the explanation names the slip itself instead of a general “other” text. Only taught English is quoted. */
 const COMMON_SLIPS: Variant[] = [
-  { match: { pattern: String.raw`\bwhat'?s\s+is\b` }, short: 'What’s = What is — is ikinci dəfə yazılmır.',
+  { kind: 'be', match: { pattern: String.raw`\bwhat'?s\s+is\b` }, short: 'What’s = What is — is ikinci dəfə yazılmır.',
     explain: { answers: "What's your name?", reason: 'What’s artıq “What is” deməkdir; sonra yenə is yazanda söz iki dəfə olur.', rule: 'What’s your name? — düzdür; What’s is your name? — olmur.', example: "What's your name?" } },
-  { match: { pattern: String.raw`^\s*it'?s\s+that'?s?\s+right\b|^\s*its\s+thats?\s+right\b` }, short: 'Soruşanda Is ilə başla: Is that right?',
+  { kind: 'question', match: { pattern: String.raw`^\s*it'?s\s+that'?s?\s+right\b|^\s*its\s+thats?\s+right\b` }, short: 'Soruşanda Is ilə başla: Is that right?',
     explain: { answers: 'Is that right?', reason: 'Düz olduğunu soruşursan — sual Is ilə başlayır, It’s ilə yox.', rule: 'Is that right? — sualdır; It’s [ad] — cavabdır.', example: "Oh five five… Is that right?" } },
 ];
 const commonSlip = (value: string) => COMMON_SLIPS.find(v => 'pattern' in v.match && new RegExp(v.match.pattern, 'iu').test(value.trim().replace(/[’‘]/g, "'")));
@@ -155,14 +160,14 @@ export function ownDataFix(value: string, rule: { pattern?: string }): { fixed: 
 const withOwnFix = (graded: Graded, value: string, rule: { pattern?: string }): Graded => {
   const fix = ownDataFix(value, rule);
   if (!fix || graded.status !== 'wrong') return graded;
-  return { ...graded, short: fix.reason, explain: { answers: fix.fixed, reason: fix.reason, rule: '', example: '', ...(graded.explain ? { rule: graded.explain.rule, example: graded.explain.example } : {}), yourAnswer: value } as Graded['explain'] };
+  return { ...graded, kind: 'spelling', short: fix.reason, explain: { answers: fix.fixed, reason: fix.reason, rule: '', example: '', ...(graded.explain ? { rule: graded.explain.rule, example: graded.explain.example } : {}), yourAnswer: value } as Graded['explain'] };
 };
 
 export function gradeChoice(task: Pick<Extract<DesignTask, { type: 'choice' }>, 'answer' | 'variants'>, option: string): Graded {
   if (!option) return { status: 'empty' };
   if (option === task.answer) return { status: 'correct' };
   const variant = task.variants.find(v => 'option' in v.match && v.match.option === option) ?? task.variants.find(v => 'other' in v.match);
-  return { status: 'wrong', short: variant?.short ?? variant?.explain.reason, explain: explainOf(variant, option) };
+  return { status: 'wrong', short: variant?.short ?? variant?.explain.reason, explain: explainOf(variant, option), ...kindOf(variant) };
 }
 
 /** Written and spoken answers. `voice` relaxes known speech-recognition spellings only. */
@@ -186,7 +191,7 @@ export function gradeText(task: Extract<DesignTask, { type: 'write' | 'voice' }>
   const slip = (!variant || 'other' in variant.match) ? commonSlip(value) : undefined;
   const used = slip ?? variant;
   const explain = ownAnswer(slip ? slipExplain(slip, variant, value) : explainOf(variant, value), task.rule, p => assessPacketAnswer(p, task.rule, false).status === 'correct');
-  return withOwnFix({ status: 'wrong', short: used?.short ?? used?.explain.reason, explain }, value, task.rule);
+  return withOwnFix({ status: 'wrong', short: used?.short ?? used?.explain.reason, explain, ...kindOf(used) }, value, task.rule);
 }
 
 /** Tiles in the order the learner tapped them, as one sentence (“My name is Leyla .” → “My name is Leyla.”). */
@@ -201,7 +206,7 @@ export function gradeMatch(task: MatchTask, pairs: Record<string, string>): Grad
   const wrong = task.rows.find(r => rows[r.en] === 'wrong')!;
   const variant = task.variants.find(v => 'option' in v.match && v.match.option === wrong.en) ?? task.variants.find(v => 'other' in v.match);
   const yourAnswer = task.rows.filter(r => rows[r.en] === 'wrong').map(r => `${r.en} — ${pairs[r.en]}`).join('; ');
-  return { status: 'wrong', rows, short: variant?.short ?? variant?.explain.reason, explain: explainOf(variant, yourAnswer) };
+  return { status: 'wrong', rows, short: variant?.short ?? variant?.explain.reason, explain: explainOf(variant, yourAnswer), ...kindOf(variant) };
 }
 
 /** “Ailə ağacı”: the same as a choice. */
@@ -219,7 +224,7 @@ function gradeSlots(variants: Variant[], slots: { id: string; label: string; val
   const notes = Object.fromEntries(wrong.map(w => { const v = pick(w); return [w.id, v?.short ?? v?.explain.reason ?? '']; }));
   const variant = pick(wrong[0]);
   const yourAnswer = wrong.map(x => `${x.label} — ${x.value}`).join('; ');
-  return { status: 'wrong', rows, notes, short: variant?.short ?? variant?.explain.reason, explain: explainOf(variant, yourAnswer) };
+  return { status: 'wrong', rows, notes, short: variant?.short ?? variant?.explain.reason, explain: explainOf(variant, yourAnswer), ...kindOf(variant) };
 }
 
 /** “Söz sürüklə”: placed = person id → chip. Every slot right = correct. */
@@ -253,7 +258,7 @@ export function gradeTwo(task: TwoTask, values: Record<string, string>, keep: Re
   if (swapped) {
     const variant = task.variants.find(v => 'swapped' in v.match);
     const explain = explainOf(variant, `Əvvəldə “${values[first.id]}”; sonda “${values[second.id]}”`);
-    for (const f of task.fields) fields[f.id] = { status: 'wrong', short: variant?.explain.reason, explain };
+    for (const f of task.fields) fields[f.id] = { status: 'wrong', short: variant?.explain.reason, explain, ...kindOf(variant) };
     return { fields, status: 'wrong', short: variant?.explain.reason, explain };
   }
   for (const field of task.fields) {
@@ -262,8 +267,8 @@ export function gradeTwo(task: TwoTask, values: Record<string, string>, keep: Re
     const short = variant?.short && !(field.id === second.id && fields[first.id].status !== 'correct') ? variant.short : variant?.explain.reason.replace('{purpose}', field.purpose);
     const slip = (!variant || 'other' in variant.match) ? commonSlip(values[field.id]) : undefined;
     const accepts = (p: string) => assessPacketAnswer(p, field.rule, false).status === 'correct';
-    fields[field.id] = withOwnFix(slip ? { status: 'wrong', short: slip.short, explain: ownAnswer(slipExplain(slip, variant, values[field.id], field.purpose), field.rule, accepts) }
-      : { status: 'wrong', short, explain: ownAnswer(explainOf(variant, values[field.id], field.purpose), field.rule, accepts) }, values[field.id], field.rule);
+    fields[field.id] = withOwnFix(slip ? { status: 'wrong', short: slip.short, explain: ownAnswer(slipExplain(slip, variant, values[field.id], field.purpose), field.rule, accepts), ...kindOf(slip) }
+      : { status: 'wrong', short, explain: ownAnswer(explainOf(variant, values[field.id], field.purpose), field.rule, accepts), ...kindOf(variant) }, values[field.id], field.rule);
   }
   const statuses = task.fields.map(f => fields[f.id].status);
   const wrong = task.fields.find(f => fields[f.id].status === 'wrong');

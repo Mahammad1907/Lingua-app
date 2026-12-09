@@ -42,11 +42,15 @@ export const useRulesStore = create<RulesState>((set, get) => ({
   recordTask: (taskId, correct) => {
     const rule = ruleOfTask(taskId);
     if (!rule) return;
-    set(s => {
-      const old = s.stats[rule.id] ?? { wrong: 0, right: 0, last: 'right' as const };
-      return { stats: { ...s.stats, [rule.id]: { wrong: old.wrong + (correct ? 0 : 1), right: old.right + (correct ? 1 : 0), last: correct ? 'right' : 'wrong' } } };
+    // Stored stats load first (9 Dec 2026): the lesson screen never loaded them, so an answer given before the
+    // Qaydalar tab was opened saved only this session's stats over the stored ones.
+    void get().load().then(() => {
+      set(s => {
+        const old = s.stats[rule.id] ?? { wrong: 0, right: 0, last: 'right' as const };
+        return { stats: { ...s.stats, [rule.id]: { wrong: old.wrong + (correct ? 0 : 1), right: old.right + (correct ? 1 : 0), last: correct ? 'right' : 'wrong' } } };
+      });
+      save(get());
     });
-    save(get());
   },
 }));
 

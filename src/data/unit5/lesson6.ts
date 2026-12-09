@@ -25,25 +25,25 @@ const askMistakes = (model: string, example: string, article = true): Variant[] 
   const lead = String.raw`^(?:\p{L}+[,!.]?\s+){0,2}`;
   return [
     { match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+){0,2}give\s+me\b` }, short: `Bu, əmr kimi kobud səslənir. Nəzakətlə: ${model}`,
-      explain: ex(model, 'Azərbaycancada “ver mənə” deyə bilərik; ingiliscə xahiş Can I have…? ilə başlayır.', `${model} — nəzakətli xahiş.`, example) },
+      explain: ex(model, 'Azərbaycancada “ver mənə” deyə bilərik; ingiliscə xahiş Can I have…? ilə başlayır.', `${model} — nəzakətli xahiş.`, example), kind: 'polite' as const },
     { match: { pattern: String.raw`${lead}can\s+i\s+take\b` }, short: `Burada “götürmək” yox, have deyilir: ${model}`,
-      explain: ex(model, '“Götürə bilərəm?” sözbəsöz çevrilmir; xahiş Can I have…? ilə olur.', `${model} — düzdür.`, example) },
+      explain: ex(model, '“Götürə bilərəm?” sözbəsöz çevrilmir; xahiş Can I have…? ilə olur.', `${model} — düzdür.`, example), kind: 'literal' as const },
     { match: { pattern: String.raw`${lead}can\s+i\s+have\s+my\b` }, short: `my — sənin əşyandır; başqasınınkını istəyəndə a və ya your: ${model}`,
-      explain: ex(model, 'Öz əşyanı istəmirsən: a pen və ya your pen.', `${model} — düzdür; Can I have my pen? — burada olmur.`, example) },
+      explain: ex(model, 'Öz əşyanı istəmirsən: a pen və ya your pen.', `${model} — düzdür; Can I have my pen? — burada olmur.`, example), kind: 'possessive' as const },
     { match: { pattern: String.raw`${lead}can\s+i\s+(?:a|an|the|your|my)\b` }, short: `have lazımdır: ${model}`,
-      explain: ex(model, 'Can I-dən sonra have gəlir.', `${model} — düzdür; Can I a pen? — olmur.`, example) },
+      explain: ex(model, 'Can I-dən sonra have gəlir.', `${model} — düzdür; Can I a pen? — olmur.`, example), kind: 'missing' as const },
     ...(article ? [{ match: { pattern: String.raw`${lead}can\s+i\s+have\s+(?!a\b|an\b|the\b|your\b|my\b)\p{L}+` }, short: `Əşyadan əvvəl a lazımdır: ${model}`,
-      explain: ex(model, 'Bir əşyanı istəyəndə a deyilir: a pen.', `${model} — düzdür; Can I have pen? — olmur.`, example) }] : []),
+      explain: ex(model, 'Bir əşyanı istəyəndə a deyilir: a pen.', `${model} — düzdür; Can I have pen? — olmur.`, example), kind: 'article' as const }] : []),
   ];
 };
 
 /** Giving: “Sure. Here you go.”, “Here you are.”, “Sure, here you go, Ilora!” */
 const HERE_YOU_GO = String.raw`^(?:(?:sure|yes|ok(?:ay)?|oh|${NAMES})[,!.]?\s*){0,2}here\s+you\s+(?:go|are)(?:[,\s]+${NAMES})?\s*[.!]?$`;
 const giveMistakes = (thing: string, example: string): Variant[] => [
-  { match: { pattern: String.raw`\bhere\s+is\s+go\b` }, short: 'Bütöv ifadədir: Here you go.', explain: ex('Sure. Here you go.', 'Here you go. sözbəsöz qurulmur — bütöv ifadədir: “buyur”.', 'Here you go. — düzdür; Here is go. — olmur.', example) },
-  { match: { pattern: String.raw`\bhere\s+it\s+is\b` }, short: 'Here it is! — əsasən tapanda deyilir; burada verəndə: Here you go.', explain: ex('Sure. Here you go.', 'Here it is! — “budur!” (tapanda); bu dərsdə verəndə Here you go. — “buyur” deyirik.', 'Here you go. — verəndə; Here it is! — tapanda.', example) },
-  { match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+){0,2}sorry\b|\bdon't\s+have\b` }, short: `Səndə ${thing} var — verə bilərsən.`, explain: ex('Sure. Here you go.', 'Əşya səndə varsa: Sure. Here you go.', "Sure. Here you go. — var; Sorry, I don't have… — yoxdur.", example) },
-  { match: { pattern: String.raw`\byes,?\s+it\s+is\b` }, short: 'Yes, it is. — Is this…? sualının cavabıdır.', explain: ex('Sure. Here you go.', 'Xahişə Sure. ilə razılaşıb Here you go. deyə verirsən.', 'Can I have a pen? — Sure. Here you go.; Is this your pen? — Yes, it is.', example) },
+  { match: { pattern: String.raw`\bhere\s+is\s+go\b` }, short: 'Bütöv ifadədir: Here you go.', explain: ex('Sure. Here you go.', 'Here you go. sözbəsöz qurulmur — bütöv ifadədir: “buyur”.', 'Here you go. — düzdür; Here is go. — olmur.', example), kind: 'reply' as const },
+  { match: { pattern: String.raw`\bhere\s+it\s+is\b` }, short: 'Here it is! — əsasən tapanda deyilir; burada verəndə: Here you go.', explain: ex('Sure. Here you go.', 'Here it is! — “budur!” (tapanda); bu dərsdə verəndə Here you go. — “buyur” deyirik.', 'Here you go. — verəndə; Here it is! — tapanda.', example), kind: 'reply' as const },
+  { match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+){0,2}sorry\b|\bdon't\s+have\b` }, short: `Səndə ${thing} var — verə bilərsən.`, explain: ex('Sure. Here you go.', 'Əşya səndə varsa: Sure. Here you go.', "Sure. Here you go. — var; Sorry, I don't have… — yoxdur.", example), kind: 'situation' as const },
+  { match: { pattern: String.raw`\byes,?\s+it\s+is\b` }, short: 'Yes, it is. — Is this…? sualının cavabıdır.', explain: ex('Sure. Here you go.', 'Xahişə Sure. ilə razılaşıb Here you go. deyə verirsən.', 'Can I have a pen? — Sure. Here you go.; Is this your pen? — Yes, it is.', example), kind: 'reply' as const },
 ];
 
 export const lesson6: DesignLesson = {
@@ -91,8 +91,8 @@ export const lesson6: DesignLesson = {
       gap: { speaker: 'F', before: '', after: '' },
       options: ['Yes, it is.', 'Sure.', "It's a pen."], answer: 'Sure.',
       variants: [
-        pick('Yes, it is.', 'Yes, it is. — Is this…? sualının cavabıdır.', ex('Sure.', 'Xahişə Sure. ilə cavab verirlər.', 'Can I have a pen? — Sure.; Is this your pen? — Yes, it is.', 'Can I have a pen, please? — Sure.')),
-        pick("It's a pen.", 'Bu, What’s this? sualının cavabıdır.', ex('Sure.', 'Xahişə Sure. ilə cavab verirlər.', "Can I have a pen? — Sure.; What's this? — It's a pen.", 'Can I have a pen, please? — Sure.')),
+        pick('Yes, it is.', 'Yes, it is. — Is this…? sualının cavabıdır.', ex('Sure.', 'Xahişə Sure. ilə cavab verirlər.', 'Can I have a pen? — Sure.; Is this your pen? — Yes, it is.', 'Can I have a pen, please? — Sure.'), 'reply'),
+        pick("It's a pen.", 'Bu, What’s this? sualının cavabıdır.', ex('Sure.', 'Xahişə Sure. ilə cavab verirlər.', "Can I have a pen? — Sure.; What's this? — It's a pen.", 'Can I have a pen, please? — Sure.'), 'reply'),
       ],
       review: {
         title: 'Söhbəti tamamla', why: 'Xahişə “olar” cavabı: Sure.', hint: 'Bu, “bu nədir?” sualı deyil — xahişdir. Hansı cavab “olar” deyir?',
@@ -101,8 +101,8 @@ export const lesson6: DesignLesson = {
         gap: { speaker: 'G', before: '', after: '' },
         options: ["It's a cup.", 'Sure.', 'Yes, it is.'], answer: 'Sure.',
         variants: [
-          pick('Yes, it is.', 'Yes, it is. — Is this…? sualının cavabıdır.', ex('Sure.', 'Xahişə Sure. ilə cavab verirlər.', 'Can I have a cup? — Sure.; Is this your cup? — Yes, it is.', 'Can I have a cup, please? — Sure.')),
-          pick("It's a cup.", 'Bu, What’s this? sualının cavabıdır.', ex('Sure.', 'Xahişə Sure. ilə cavab verirlər.', "Can I have a cup? — Sure.; What's this? — It's a cup.", 'Can I have a cup, please? — Sure.')),
+          pick('Yes, it is.', 'Yes, it is. — Is this…? sualının cavabıdır.', ex('Sure.', 'Xahişə Sure. ilə cavab verirlər.', 'Can I have a cup? — Sure.; Is this your cup? — Yes, it is.', 'Can I have a cup, please? — Sure.'), 'reply'),
+          pick("It's a cup.", 'Bu, What’s this? sualının cavabıdır.', ex('Sure.', 'Xahişə Sure. ilə cavab verirlər.', "Can I have a cup? — Sure.; What's this? — It's a cup.", 'Can I have a cup, please? — Sure.'), 'reply'),
         ],
       },
     },
@@ -118,8 +118,8 @@ export const lesson6: DesignLesson = {
       prompt: '{F} çantasından əvvəl {B:dat}, sonra {G:dat} bir şey verir.\nDinlə və hər adamın altına sözü qoy.', audio: "Here you go. It's a pen. Here you go. It's a book.",
       people: [{ id: 'b', label: '{B}' }, { id: 'g', label: '{G}' }], chips: ['notebook', 'book', 'pen'], answers: { b: 'pen', g: 'book' },
       variants: [
-        { field: 'b', ...pick('notebook', 'Birinci cümlədə pen deyilir.', ex('{B} — pen', 'Birinci verilən qələmdir: It’s a pen.', 'pen — qələm; notebook — dəftər.', "Here you go. It's a pen.")) },
-        { field: 'g', ...pick('notebook', 'İkinci cümlədə book deyilir.', ex('{G} — book', 'İkinci verilən kitabdır: It’s a book.', 'book — kitab; notebook — dəftər.', "Here you go. It's a book.")) },
+        { field: 'b', ...pick('notebook', 'Birinci cümlədə pen deyilir.', ex('{B} — pen', 'Birinci verilən qələmdir: It’s a pen.', 'pen — qələm; notebook — dəftər.', "Here you go. It's a pen."), 'situation') },
+        { field: 'g', ...pick('notebook', 'İkinci cümlədə book deyilir.', ex('{G} — book', 'İkinci verilən kitabdır: It’s a book.', 'book — kitab; notebook — dəftər.', "Here you go. It's a book."), 'situation') },
         other('Sözlərin yeri dəyişib.', ex('{B} — pen; {G} — book', 'Birinci deyilən birinci adama, ikincisi ikinci adama verilir.', 'pen — qələm; book — kitab.', "Here you go. It's a pen.")),
       ],
       review: {
@@ -127,8 +127,8 @@ export const lesson6: DesignLesson = {
         prompt: 'Ofisdə {G} əvvəl {F:dat}, sonra {B:dat} bir şey verir.\nDinlə və hər adamın altına sözü qoy.', audio: "Here you go. It's a cup. Here you go. It's a key.",
         people: [{ id: 'f', label: '{F}' }, { id: 'b', label: '{B}' }], chips: ['key', 'cup', 'book'], answers: { f: 'cup', b: 'key' },
         variants: [
-          { field: 'f', ...pick('book', 'Birinci cümlədə cup deyilir.', ex('{F} — cup', 'Birinci verilən fincandır: It’s a cup.', 'cup — fincan; book — kitab.', "Here you go. It's a cup.")) },
-          { field: 'b', ...pick('book', 'İkinci cümlədə key deyilir.', ex('{B} — key', 'İkinci verilən açardır: It’s a key.', 'key — açar; book — kitab.', "Here you go. It's a key.")) },
+          { field: 'f', ...pick('book', 'Birinci cümlədə cup deyilir.', ex('{F} — cup', 'Birinci verilən fincandır: It’s a cup.', 'cup — fincan; book — kitab.', "Here you go. It's a cup."), 'situation') },
+          { field: 'b', ...pick('book', 'İkinci cümlədə key deyilir.', ex('{B} — key', 'İkinci verilən açardır: It’s a key.', 'key — açar; book — kitab.', "Here you go. It's a key."), 'situation') },
           other('Sözlərin yeri dəyişib.', ex('{F} — cup; {B} — key', 'Birinci deyilən birinci adama, ikincisi ikinci adama verilir.', 'cup — fincan; key — açar.', "Here you go. It's a cup.")),
         ],
       },
@@ -138,16 +138,16 @@ export const lesson6: DesignLesson = {
       prompt: '{B:gen} telefonunun şarjı bitir. O, {G:dat} deyir: “Can I have a charger, please?”\n{G:gen} şarj cihazı yoxdur. {G} nə deyir?',
       options: ["No, it isn't.", 'Sure. Here you go.', "Sorry, I don't have a charger."], answer: "Sorry, I don't have a charger.",
       variants: [
-        pick('Sure. Here you go.', '{G:gen} şarj cihazı yoxdur — verə bilməz.', ex("Sorry, I don't have a charger.", 'Əşya səndə yoxdursa: Sorry, I don’t have a + əşya.', "Sure. Here you go. — var, verirsən; Sorry, I don't have a charger. — yoxdur.", "Can I have a charger, please? — Sorry, I don't have a charger.")),
-        pick("No, it isn't.", 'No, it isn’t. — Is this…? sualının cavabıdır.', ex("Sorry, I don't have a charger.", 'Xahişə “yoxdur” cavabı: Sorry, I don’t have a + əşya.', "Is this your charger? — No, it isn't.; Can I have a charger? — Sorry, I don't have a charger.", "Can I have a charger, please? — Sorry, I don't have a charger.")),
+        pick('Sure. Here you go.', '{G:gen} şarj cihazı yoxdur — verə bilməz.', ex("Sorry, I don't have a charger.", 'Əşya səndə yoxdursa: Sorry, I don’t have a + əşya.', "Sure. Here you go. — var, verirsən; Sorry, I don't have a charger. — yoxdur.", "Can I have a charger, please? — Sorry, I don't have a charger."), 'situation'),
+        pick("No, it isn't.", 'No, it isn’t. — Is this…? sualının cavabıdır.', ex("Sorry, I don't have a charger.", 'Xahişə “yoxdur” cavabı: Sorry, I don’t have a + əşya.', "Is this your charger? — No, it isn't.; Can I have a charger? — Sorry, I don't have a charger.", "Can I have a charger, please? — Sorry, I don't have a charger."), 'reply'),
       ],
       review: {
         title: 'Cavabı seç', why: '{B:gen} qələmi yoxdur: Sorry, I don’t have a pen.', hint: '{B:gen} qələmi varmı? Bu, “sənindir?” sualıdır, yoxsa xahiş?',
         prompt: 'Ofisdə {F} {B:dat} deyir: “Can I have a pen, please?”\n{B:gen} qələmi yoxdur. {B} nə deyir?',
         options: ['Sure. Here you go.', "Sorry, I don't have a pen.", "No, it isn't."], answer: "Sorry, I don't have a pen.",
         variants: [
-          pick('Sure. Here you go.', '{B:gen} qələmi yoxdur — verə bilməz.', ex("Sorry, I don't have a pen.", 'Əşya səndə yoxdursa: Sorry, I don’t have a + əşya.', "Sure. Here you go. — var, verirsən; Sorry, I don't have a pen. — yoxdur.", "Can I have a pen, please? — Sorry, I don't have a pen.")),
-          pick("No, it isn't.", 'No, it isn’t. — Is this…? sualının cavabıdır.', ex("Sorry, I don't have a pen.", 'Xahişə “yoxdur” cavabı: Sorry, I don’t have a + əşya.', "Is this your pen? — No, it isn't.; Can I have a pen? — Sorry, I don't have a pen.", "Can I have a pen, please? — Sorry, I don't have a pen.")),
+          pick('Sure. Here you go.', '{B:gen} qələmi yoxdur — verə bilməz.', ex("Sorry, I don't have a pen.", 'Əşya səndə yoxdursa: Sorry, I don’t have a + əşya.', "Sure. Here you go. — var, verirsən; Sorry, I don't have a pen. — yoxdur.", "Can I have a pen, please? — Sorry, I don't have a pen."), 'situation'),
+          pick("No, it isn't.", 'No, it isn’t. — Is this…? sualının cavabıdır.', ex("Sorry, I don't have a pen.", 'Xahişə “yoxdur” cavabı: Sorry, I don’t have a + əşya.', "Is this your pen? — No, it isn't.; Can I have a pen? — Sorry, I don't have a pen.", "Can I have a pen, please? — Sorry, I don't have a pen."), 'reply'),
         ],
       },
     },
@@ -187,8 +187,8 @@ export const lesson6: DesignLesson = {
       ],
       variants: [
         forField('u5d6_c12a', other('Sure.', ex('Sure.', 'Xahişə razılaşanda Sure. yazırsan.', 'Can I have your book? — Sure.', 'Can I have your book, please? — Sure.'))),
-        forField('u5d6_c12b', { match: { pattern: String.raw`\bon\s+table\b` }, short: 'the lazımdır: on the table.', explain: ex("It's on the table.", 'Masa hamının bildiyi masadır: the table.', "It's on the table. — düzdür; It's on table. — olmur.", "Where's my book? — It's on the table.") }),
-        forField('u5d6_c12b', { match: { pattern: String.raw`\b(?:in|under|at)\s+the\s+table\b` }, short: 'Kitab masanın üstündədir: on the table.', explain: ex("It's on the table.", 'Üstündə — on; içində — in; altında — under.', "It's on the table. — üstündə; It's under the table. — altında.", "Where's my book? — It's on the table.") }),
+        forField('u5d6_c12b', { match: { pattern: String.raw`\bon\s+table\b` }, short: 'the lazımdır: on the table.', explain: ex("It's on the table.", 'Masa hamının bildiyi masadır: the table.', "It's on the table. — düzdür; It's on table. — olmur.", "Where's my book? — It's on the table."), kind: 'article' as const }),
+        forField('u5d6_c12b', { match: { pattern: String.raw`\b(?:in|under|at)\s+the\s+table\b` }, short: 'Kitab masanın üstündədir: on the table.', explain: ex("It's on the table.", 'Üstündə — on; içində — in; altında — under.', "It's on the table. — üstündə; It's under the table. — altında.", "Where's my book? — It's on the table."), kind: 'preposition' as const }),
         forField('u5d6_c12b', other("It's on the table.", ex("It's on the table.", 'Yeri It’s + on the table ilə deyirsən.', "It's on the table. — masanın üstündədir.", "Where's my book? — It's on the table."))),
       ],
       review: {
@@ -201,8 +201,8 @@ export const lesson6: DesignLesson = {
         ],
         variants: [
           forField('u5d6_c12a', other('Sure.', ex('Sure.', 'Xahişə razılaşanda Sure. yazırsan.', 'Can I have your pen? — Sure.', 'Can I have your pen, please? — Sure.'))),
-          forField('u5d6_c12b', { match: { pattern: String.raw`\bin\s+box\b` }, short: 'the lazımdır: in the box.', explain: ex("It's in the box.", 'Qutu hamının bildiyi qutudur: the box.', "It's in the box. — düzdür; It's in box. — olmur.", "Where's my pen? — It's in the box.") }),
-          forField('u5d6_c12b', { match: { pattern: String.raw`\b(?:on|under|at)\s+the\s+box\b` }, short: 'Qələm qutunun içindədir: in the box.', explain: ex("It's in the box.", 'İçində — in; üstündə — on; altında — under.', "It's in the box. — içində; It's on the box. — üstündə.", "Where's my pen? — It's in the box.") }),
+          forField('u5d6_c12b', { match: { pattern: String.raw`\bin\s+box\b` }, short: 'the lazımdır: in the box.', explain: ex("It's in the box.", 'Qutu hamının bildiyi qutudur: the box.', "It's in the box. — düzdür; It's in box. — olmur.", "Where's my pen? — It's in the box."), kind: 'article' as const }),
+          forField('u5d6_c12b', { match: { pattern: String.raw`\b(?:on|under|at)\s+the\s+box\b` }, short: 'Qələm qutunun içindədir: in the box.', explain: ex("It's in the box.", 'İçində — in; üstündə — on; altında — under.', "It's in the box. — içində; It's on the box. — üstündə.", "Where's my pen? — It's in the box."), kind: 'preposition' as const }),
           forField('u5d6_c12b', other("It's in the box.", ex("It's in the box.", 'Yeri It’s + in the box ilə deyirsən.', "It's in the box. — qutunun içindədir.", "Where's my pen? — It's in the box."))),
         ],
       },

@@ -27,28 +27,35 @@ Bunlar silinmir, üstünə qurulur.
 
 **Məqsəd:** sistem “səhv etdi”dən əlavə “**niyə** səhv etdi” sualına da cavab bilsin.
 
-- **Siyahı.** Səhv növləri 10–12 sabit növdən ibarətdir. İlk təklif:
+- **Siyahı (kodda, 9 Dek):** `src/utils/errorKinds.ts` → `ERROR_KINDS`, 18 növ. Bölmə 5-in 234 izahından çıxarılıb, `AZ_OYRENEN_SEHVLERI.md` ilə tutuşdurulub.
 
-  | Növ | Növ |
-  |---|---|
-  | `be` (am / is / are) | `question` (sual forması) |
-  | `article` (a / an / the) | `spelling` (hərf səhvi) |
-  | `order` (söz sırası) | `meaning` (söz mənası qarışıb) |
-  | `preposition` (ön söz) | `hearing` (eşidib qarışdırdı) |
-  | `pronoun` (he / she / it) | `polite` (nəzakət, yerinə uyğun söz) |
-  | `missing` (söz düşüb) | |
+  | Növ | Öyrənənə görünən ad | Növ | Öyrənənə görünən ad |
+  |---|---|---|---|
+  | `article` | a / an / the | `do` | do / does (gələcək bölmələr) |
+  | `be` | am / is / are | `verb-s` | Feldə -s (gələcək bölmələr) |
+  | `question` | Sual qurmaq | `literal` | Sözbəsöz tərcümə (“color” artıq, “take” əvəzinə have) |
+  | `plural` | Tək və cəm | `missing` | Buraxılan söz |
+  | `pronoun` | he / she / it, this / that | `meaning` | Sözün mənası |
+  | `possessive` | Kimindir: my, your, ’s | `spelling` | Yazılış |
+  | `preposition` | Yer sözləri: on, in, under | `hearing` | Dinləyib anlamaq |
+  | `order` | Söz sırası | `situation` | Vəziyyətə diqqət (rəng, yer, kimdə nə var) |
+  | | | `reply` | Uyğun cavab (suala uyğun cavab növü) |
+  | | | `polite` | Nəzakət |
 
-  Son siyahı `AZ_OYRENEN_SEHVLERI.md` və mövcud izahlar oxunduqdan sonra qəti olur.
+  - Azərbaycanlı üçün ən vacibləri `pronoun` (he/she — ikisi də “o”), `be` (“çantam qaradır” — is yoxdur) və `literal`.
+  - Siyahı məlumatla böyüyür: `other` variantlarının səhvləri növsüz qalır. Tez-tez rast gəlinən növsüz səhv yeni növ olur.
 
 - **Növ haradan gəlir:**
-  1. Yanlış cavab variantına (`Variant`) yeni sahə əlavə olunur: `kind?: ErrorKind`. Məzmunu yazan bunu əl ilə qoyur. Təxmin edilmir.
-  2. Bəzi növlər avtomatik tapılır: hərf səhvi `answerCheck`-dən, söz sırası “eyni sözlər, başqa sıra” halından.
-  3. Növ tapılmayan səhv `unknown` olur. Belə səhv qaydaya və bacarığa sayılır, növə sayılmır.
+  1. Yanlış cavab variantına (`Variant`) yeni sahə əlavə olunur: `kind?: ErrorKind`. Məzmunu yazan bunu qoyur: `pick(…, 'article')`, `other(…, kind)`, pool-da `[qısa izah, növ]`. Mətn əsasında təxmin edilmir.
+  2. Ümumi səhvlərin (`COMMON_SLIPS`) və öz e-poçt düzəlişinin (`spelling`) öz növü var.
+  3. Növ tapılmayan səhv növsüz qalır. Belə səhv qaydaya və bacarığa sayılır, növə sayılmır.
+  4. Düz cavab tapşırığın bütün növlərini gücləndirir (tapşırığın variantlarındakı növlər — `taskKinds`). Səhv cavab yalnız öz növünü zəiflədir.
 
-- **Saxlanma.** Yeni `store/mistakeStore.ts` hər növ üçün düz və səhv sayını saxlayır. Köhnə səhvlərin çəkisi zamanla azalır, `rulesStore` kimi. Yalnız **müstəqil ilk cavab** sayılır. Köməklə cavab düz sayılmır, səhv də sayılmır.
+- **Saxlanma.** Yeni `store/mistakeStore.ts` hər növ üçün düz və səhv sayını saxlayır. Köhnə cavabların çəkisi 14 gündə yarıya düşür. Zəif: son cavab səhvdirsə və ya səhvlər çoxdursa. Möhkəm: düz cavablar səhvlərdən təxminən 3 çoxdursa. Yalnız **müstəqil ilk cavab** sayılır (gündəlik təkrar da daxil). Köməklə cavab və dərs sonundakı təkrar cəhd sayılmır. Bal heç vaxt dəyişmir.
+- **Düzələn köhnə xəta (9 Dek):** `rulesStore` dərs ekranında yüklənmirdi. Qaydalar bölməsi açılmamış dərs keçiləndə köhnə statistikanın üstünə yazılırdı. İndi əvvəl yüklənir, sonra yazır (yeni `mistakeStore` də belədir).
 
 - **Yoxlama skripti** `check-error-kinds.cjs`:
-  - Bölmə 5+ dərslərində hər yanlış variantın `kind`-i olmalıdır. Yoxdursa skript səhv verir.
+  - Bölmə 5+ dərslərində hər yanlış variantın (`other`-dən başqa) `kind`-i olmalıdır: əsas, təkrar və pool versiyaları. Yoxdursa skript səhv verir.
   - Bölmə 1–4 üçün yalnız hesabat verir.
   - Siyahıda olmayan növə icazə verməz.
 
@@ -83,7 +90,11 @@ Bunlar silinmir, üstünə qurulur.
 
 - **Təkrarlanmasın.** Eyni tapşırıq bir sessiyada iki dəfə gəlmir. Dünən göstərilən versiya bu gün göstərilmir.
 
-- **Dərsin sonunda.** Bir səhv növü dərsdə 2+ dəfə səhv olubsa, sonda “Bir az da məşq” gəlir: o növdən 1–2 pool tapşırığı. Bu hissə **könüllüdür**, keçmək olar. Dərsin balına təsir etmir.
+- **Dərsin sonunda (istifadəçinin qərarı, 9 Dek).** “Bir az da məşq” könüllüdür:
+  - yalnız eyni səhv növü dərsdə 2+ dəfə olanda çıxır;
+  - 1–2 pool tapşırığıdır, ən çox 1 dəqiqə çəkir;
+  - keçilsə, həmin tapşırıqlar avtomatik sabahkı təkrara düşür;
+  - dərsin balına təsir etmir.
 
 - **Dəyişməyənlər:** dərsin özü və sırası. Sürətli təkrar (addım daşları) da olduğu kimi qalır.
 
@@ -99,10 +110,10 @@ Bunlar silinmir, üstünə qurulur.
 - Plan seçilən dəqiqəyə görə qurulur: 5 / 10 / 15 / 20 dəqiqə.
 - Tapşırığın orta müddəti əvvəlcə **təxmini 30 saniyə** götürülür. Sonra telefonda öyrənənin öz orta müddəti ölçülür və plan ona uyğunlaşır.
 - Bölgü:
-  1. Vaxtı çatan təkrar. Vaxtın ən çox 40%-i.
+  1. Vaxtı çatan təkrar.
   2. Zəif yer. 1–2 tapşırıq.
   3. Qalan vaxta yeni dərs hissəsi.
-- Təkrar çox yığılıbsa (vaxtın 70%-indən çox), o gün yeni dərs təklif olunmur. Ən geci 2 gündə bir yeni hissə yenə gəlir ki, irəliləyiş dayanmasın.
+- **Yeni dərsin payı tədricən azalır (istifadəçinin qərarı, 9 Dek):** təkrar vaxtın 40%-inə qədərdirsə, yeni hissə tam gəlir. 40–70% arasıdırsa, yarım hissə gəlir (2–3 tapşırıq). 70%-dən çoxdursa, o gün yeni hissə olmur. Amma ən geci 2 gündə bir yeni hissə mütləq gəlir. Yük birdən kəsilmir, irəliləyiş dayanmır.
 
 ### 4.3 Məqsədə görə vurğu
 - Dərslərin sırası və məzmunu **hamı üçün eynidir**.
@@ -137,7 +148,7 @@ Bunlar silinmir, üstünə qurulur.
 ## 6. Sıra (hər addım ayrıca commit, check-all yaşıl)
 
 1. ✅ Bu sənəd.
-2. **Səhv növləri** (1-ci hissə):
+2. ✅ *(kodda edildi 9 Dek, telefonda yoxlanmayıb)* **Səhv növləri** (1-ci hissə):
    - tip və `mistakeStore`;
    - avtomatik növlər;
    - `check-error-kinds`;
@@ -153,8 +164,8 @@ Bunlar silinmir, üstünə qurulur.
 
 **Paket:** yeni paket lazım deyil. `package.json`-a toxunulmur. Saxlanma mövcud AsyncStorage ilə olur, `store`-lardakı kimi.
 
-## 7. Sənin qərarını gözləyənlər
+## 7. Qərarlar (istifadəçi, 9 Dek 2026)
 
-1. Təkrar çox yığılanda o gün yeni dərs təklif olunmasın? Təklif: **bəli**, amma 2 gündən bir yeni hissə yenə gəlsin.
-2. Dərs sonundakı “Bir az da məşq” könüllü olsun? Təklif: **bəli**.
-3. Səhv növlərinin siyahısı (1-ci hissə): əlavə etmək və ya çıxarmaq istədiyin növ var?
+1. Təkrar yığılanda yeni dərsin payı tədricən azalır (§4.2).
+2. “Bir az da məşq” könüllüdür, ağıllı təklif olunur, keçilən tapşırıq sabaha düşür (§3).
+3. Səhv növləri siyahısına `plural`, `verb-s`, `do` əlavə olunur. Siyahı məlumatla böyüyür (§1).

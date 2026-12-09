@@ -1,4 +1,5 @@
 import type { PacketGoal, PacketRule } from './b1PacketTypes';
+import type { ErrorKind } from '../utils/errorKinds';
 
 /** Five-part “Mənə başa sal” explanation. “Sənin cavabın” is always the learner's actual answer. */
 export interface Explanation { answers: string; reason: string; rule: string; example: string }
@@ -12,7 +13,9 @@ export type VariantMatch =
   | { pattern: string }          // the raw answer matches this regular expression (typical mistakes in learner data, Bölmə 2)
   | { other: true };             // any other confirmed wrong answer
 
-export interface Variant { match: VariantMatch; short?: string; explain: Explanation; field?: string }
+/** `kind`: why this answer is wrong (docs/AGILLI_OYRENIM.md §1) — required on every specific variant from Bölmə 5 on
+ *  (scripts/check-error-kinds.cjs); an `other` variant may leave it out (its mistake has no known kind). */
+export interface Variant { match: VariantMatch; short?: string; explain: Explanation; field?: string; kind?: ErrorKind }
 
 interface BaseTask {
   id: string; number: number; title: string; prompt: string;

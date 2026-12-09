@@ -25,26 +25,26 @@ const HERE = String.raw`^(?:(?:oh|look|yes|${NAMES})[,!.]?\s*)?(?:here\s+it\s+is
 
 const whereMistakes = (thing: string): Variant[] => [
   { match: { pattern: String.raw`^where\s+my\b` }, short: 'Sualda is lazımdır: Where’s my…?',
-    explain: ex(`Where's my ${thing}?`, 'Azərbaycancada “haradadır” bir sözdür; ingiliscə is ayrıca gəlir: Where’s = Where is.', `Where's my ${thing}? — düzdür; Where my ${thing}? — olmur.`, `Where's my ${thing}?`) },
+    explain: ex(`Where's my ${thing}?`, 'Azərbaycancada “haradadır” bir sözdür; ingiliscə is ayrıca gəlir: Where’s = Where is.', `Where's my ${thing}? — düzdür; Where my ${thing}? — olmur.`, `Where's my ${thing}?`), kind: 'question' as const },
   { match: { pattern: String.raw`^where(?:'s|\s+is)\s+my\s+\p{L}+\s+is\b` }, short: 'is bir dəfə deyilir.',
-    explain: ex(`Where's my ${thing}?`, 'Where’s-in içində is artıq var; cümlənin sonunda yenə is gəlmir.', `Where's my ${thing}? — düzdür; Where is my ${thing} is? — olmur.`, `Where's my ${thing}?`) },
+    explain: ex(`Where's my ${thing}?`, 'Where’s-in içində is artıq var; cümlənin sonunda yenə is gəlmir.', `Where's my ${thing}? — düzdür; Where is my ${thing} is? — olmur.`, `Where's my ${thing}?`), kind: 'be' as const },
   { match: { pattern: String.raw`^what(?:'s|\s+is)\b` }, short: 'Yeri Where’s ilə soruşurlar.',
-    explain: ex(`Where's my ${thing}?`, 'What’s — nədir; harada olduğunu Where’s ilə soruşursan.', `Where's my ${thing}? — harada; What's this? — nə.`, `Where's my ${thing}?`) },
+    explain: ex(`Where's my ${thing}?`, 'What’s — nədir; harada olduğunu Where’s ilə soruşursan.', `Where's my ${thing}? — harada; What's this? — nə.`, `Where's my ${thing}?`), kind: 'question' as const },
 ];
 /** Typical mistakes when saying where a thing is (`prep` the right word, `az` its meaning: üstündə / altında / içində). */
 const placeMistakes = (prep: 'on' | 'under' | 'in', place: string, model: string, example: string): Variant[] => [
   { match: { pattern: String.raw`\b(?:on|under|in|at)\s+${place}\b` }, short: `${place}-dən əvvəl the lazımdır.`,
-    explain: ex(model, `Hər iki tərəfin bildiyi əşyadan əvvəl the gəlir: ${prep} the ${place}.`, `${prep} the ${place} — düzdür; ${prep} ${place} — olmur.`, example) },
+    explain: ex(model, `Hər iki tərəfin bildiyi əşyadan əvvəl the gəlir: ${prep} the ${place}.`, `${prep} the ${place} — düzdür; ${prep} ${place} — olmur.`, example), kind: 'article' as const },
   ...(prep !== 'in' ? [{ match: { pattern: String.raw`\bin\s+the\s+${place}\b` }, short: `in — içində; burada ${prep} lazımdır.`,
-    explain: ex(model, `Azərbaycancada “-da” həm üstündə, həm içində ola bilir; ingiliscə üstündə — on, altında — under, içində — in.`, `${prep} the ${place} — düzdür; in the ${place} — içində deməkdir.`, example) }] : []),
+    explain: ex(model, `Azərbaycancada “-da” həm üstündə, həm içində ola bilir; ingiliscə üstündə — on, altında — under, içində — in.`, `${prep} the ${place} — düzdür; in the ${place} — içində deməkdir.`, example), kind: 'preposition' as const }] : []),
   ...(prep !== 'on' ? [{ match: { pattern: String.raw`\bon\s+the\s+${place}\b` }, short: `on — üstündə; burada ${prep} lazımdır.`,
-    explain: ex(model, `on — üstündə deməkdir; əşya ${prep === 'in' ? 'içindədir' : 'altındadır'}.`, `${prep} the ${place} — düzdür; on the ${place} — üstündə deməkdir.`, example) }] : []),
+    explain: ex(model, `on — üstündə deməkdir; əşya ${prep === 'in' ? 'içindədir' : 'altındadır'}.`, `${prep} the ${place} — düzdür; on the ${place} — üstündə deməkdir.`, example), kind: 'preposition' as const }] : []),
   ...(prep !== 'under' ? [{ match: { pattern: String.raw`\bunder\s+the\s+${place}\b` }, short: `under — altında; burada ${prep} lazımdır.`,
-    explain: ex(model, `under — altında deməkdir; əşya ${prep === 'in' ? 'içindədir' : 'üstündədir'}.`, `${prep} the ${place} — düzdür; under the ${place} — altında deməkdir.`, example) }] : []),
+    explain: ex(model, `under — altında deməkdir; əşya ${prep === 'in' ? 'içindədir' : 'üstündədir'}.`, `${prep} the ${place} — düzdür; under the ${place} — altında deməkdir.`, example), kind: 'preposition' as const }] : []),
 ];
 const hereMistakes: Variant[] = [
   { match: { pattern: String.raw`^here\s+is\s+it\b|^here\s+is\s*[.!]?$` }, short: 'Sıra belədir: Here it is!',
-    explain: ex('Here it is!', 'Tapdığını verəndə əvvəl here, sonra it is gəlir.', 'Here it is! — düzdür; Here is it! — olmur.', "Where's my key? — Here it is!") },
+    explain: ex('Here it is!', 'Tapdığını verəndə əvvəl here, sonra it is gəlir.', 'Here it is! — düzdür; Here is it! — olmur.', "Where's my key? — Here it is!"), kind: 'order' as const },
 ];
 
 export const lesson3: DesignLesson = {
@@ -64,16 +64,16 @@ export const lesson3: DesignLesson = {
       prompt: '{F} küncdəki balaca, qəribə masanı göstərir. {G} gülüb deyir: “It\'s a table!”\n{F} bundan əvvəl nə soruşmuşdu?',
       options: ["What's that?", "Who's that?", "What's your name?"], answer: "What's that?",
       variants: [
-        pick("Who's that?", 'Who’s that? adamı soruşur.', ex("What's that?", 'Cavabda əşya var — masa; uzaqdakı əşyanı What’s that? ilə soruşurlar.', "What's that? — It's a table! ; Who's that? — adam.", "What's that? — It's a table!")),
-        pick("What's your name?", 'Bu, ad sualıdır.', ex("What's that?", 'Ad soruşana I’m… ilə cavab verirlər; It’s a table! əşyanın nə olduğunu deyir.', "What's that? — It's a table! ; What's your name? — I'm Tom.", "What's that? — It's a table!")),
+        pick("Who's that?", 'Who’s that? adamı soruşur.', ex("What's that?", 'Cavabda əşya var — masa; uzaqdakı əşyanı What’s that? ilə soruşurlar.', "What's that? — It's a table! ; Who's that? — adam.", "What's that? — It's a table!"), 'question'),
+        pick("What's your name?", 'Bu, ad sualıdır.', ex("What's that?", 'Ad soruşana I’m… ilə cavab verirlər; It’s a table! əşyanın nə olduğunu deyir.', "What's that? — It's a table! ; What's your name? — I'm Tom.", "What's that? — It's a table!"), 'reply'),
       ],
       review: {
         title: 'Sual nə idi?', why: 'It’s my table. — What’s that? sualının cavabıdır.', hint: 'Cavabda əşya var — sual adam, ad, yoxsa əşya haqqında idi?',
         prompt: 'Kafedə {B} pəncərənin yanındakı masanı göstərib deyir: “It\'s my table.”\n{F} bundan əvvəl nə soruşmuşdu?',
         options: ["What's your name?", "What's that?", "Who's that?"], answer: "What's that?",
         variants: [
-          pick("Who's that?", 'Who’s that? adamı soruşur.', ex("What's that?", 'Cavabda əşya var — masa; uzaqdakı əşyanı What’s that? ilə soruşurlar.', "What's that? — It's my table. ; Who's that? — adam.", "What's that? — It's my table.")),
-          pick("What's your name?", 'Bu, ad sualıdır.', ex("What's that?", 'Ad soruşana I’m… ilə cavab verirlər; It’s my table. əşyanın kimin olduğunu deyir.', "What's that? — It's my table. ; What's your name? — I'm Tom.", "What's that? — It's my table.")),
+          pick("Who's that?", 'Who’s that? adamı soruşur.', ex("What's that?", 'Cavabda əşya var — masa; uzaqdakı əşyanı What’s that? ilə soruşurlar.', "What's that? — It's my table. ; Who's that? — adam.", "What's that? — It's my table."), 'question'),
+          pick("What's your name?", 'Bu, ad sualıdır.', ex("What's that?", 'Ad soruşana I’m… ilə cavab verirlər; It’s my table. əşyanın kimin olduğunu deyir.', "What's that? — It's my table. ; What's your name? — I'm Tom.", "What's that? — It's my table."), 'reply'),
         ],
       },
     },
@@ -90,16 +90,16 @@ export const lesson3: DesignLesson = {
       prompt: '{G} səndən nəsə soruşur.\nO nə soruşur?', audio: "Where's my phone?",
       options: ['Telefonum haradadır?', 'Bu sənin telefonundur?', 'Bu nədir?'], answer: 'Telefonum haradadır?',
       variants: [
-        pick('Bu sənin telefonundur?', 'Səsdə Is this your yoxdur.', ex('Telefonum haradadır?', 'Səsdə Where’s my phone? var — yer soruşulur; “sənindir?” sualı Is this your… ilə başlayır.', "Where's my phone? — harada; Is this your phone? — sənindir?", "Where's my phone?")),
-        pick('Bu nədir?', 'Səsdə What’s yoxdur.', ex('Telefonum haradadır?', 'Səs Where’s ilə başlayır — harada olduğu soruşulur, nə olduğu yox.', "Where's my phone? — harada; What's this? — nə.", "Where's my phone?")),
+        pick('Bu sənin telefonundur?', 'Səsdə Is this your yoxdur.', ex('Telefonum haradadır?', 'Səsdə Where’s my phone? var — yer soruşulur; “sənindir?” sualı Is this your… ilə başlayır.', "Where's my phone? — harada; Is this your phone? — sənindir?", "Where's my phone?"), 'hearing'),
+        pick('Bu nədir?', 'Səsdə What’s yoxdur.', ex('Telefonum haradadır?', 'Səs Where’s ilə başlayır — harada olduğu soruşulur, nə olduğu yox.', "Where's my phone? — harada; What's this? — nə.", "Where's my phone?"), 'hearing'),
       ],
       review: {
         title: 'Dinlə və anla', why: 'Where’s my bag? — çantanın harada olduğunu soruşur.', hint: 'Sualın ilk sözünə qulaq as: əşyanın nə olduğu, kimin olduğu, yoxsa yeri soruşulur?',
         prompt: 'Kafedə {B} səndən nəsə soruşur.\nO nə soruşur?', audio: "Where's my bag?",
         options: ['Bu sənin çantandır?', 'Çantam haradadır?', 'Bu nədir?'], answer: 'Çantam haradadır?',
         variants: [
-          pick('Bu sənin çantandır?', 'Səsdə Is this your yoxdur.', ex('Çantam haradadır?', 'Səsdə Where’s my bag? var — yer soruşulur; “sənindir?” sualı Is this your… ilə başlayır.', "Where's my bag? — harada; Is this your bag? — sənindir?", "Where's my bag?")),
-          pick('Bu nədir?', 'Səsdə What’s yoxdur.', ex('Çantam haradadır?', 'Səs Where’s ilə başlayır — harada olduğu soruşulur, nə olduğu yox.', "Where's my bag? — harada; What's this? — nə.", "Where's my bag?")),
+          pick('Bu sənin çantandır?', 'Səsdə Is this your yoxdur.', ex('Çantam haradadır?', 'Səsdə Where’s my bag? var — yer soruşulur; “sənindir?” sualı Is this your… ilə başlayır.', "Where's my bag? — harada; Is this your bag? — sənindir?", "Where's my bag?"), 'hearing'),
+          pick('Bu nədir?', 'Səsdə What’s yoxdur.', ex('Çantam haradadır?', 'Səs Where’s ilə başlayır — harada olduğu soruşulur, nə olduğu yox.', "Where's my bag? — harada; What's this? — nə.", "Where's my bag?"), 'hearing'),
         ],
       },
     },
@@ -117,8 +117,8 @@ export const lesson3: DesignLesson = {
       gap: { speaker: 'F', before: "It's", after: 'the table.' },
       options: ['on', 'in', 'at'], answer: 'on',
       variants: [
-        pick('in', 'Masanın üstü üçün on deyilir.', ex('on', 'Əşya masanın üstündədirsə, on the table deyirsən.', "It's on the table. — düzdür; It's in the table. — burada olmur.", "It's on the table.")),
-        pick('at', 'Masanın üstü üçün on deyilir.', ex('on', 'Əşya masanın üstündədirsə, on the table deyirsən.', "It's on the table. — düzdür; It's at the table. — burada olmur.", "It's on the table.")),
+        pick('in', 'Masanın üstü üçün on deyilir.', ex('on', 'Əşya masanın üstündədirsə, on the table deyirsən.', "It's on the table. — düzdür; It's in the table. — burada olmur.", "It's on the table."), 'preposition'),
+        pick('at', 'Masanın üstü üçün on deyilir.', ex('on', 'Əşya masanın üstündədirsə, on the table deyirsən.', "It's on the table. — düzdür; It's at the table. — burada olmur.", "It's on the table."), 'preposition'),
       ],
       review: {
         title: 'Söhbəti tamamla', why: 'Fincan masanın üstündədir: on the table.', hint: 'Fincan masanın üstündədir, içində deyil — “üstündə” hansı sözdür?',
@@ -127,8 +127,8 @@ export const lesson3: DesignLesson = {
         gap: { speaker: 'G', before: "It's", after: 'the table.' },
         options: ['at', 'on', 'in'], answer: 'on',
         variants: [
-          pick('in', 'Masanın üstü üçün on deyilir.', ex('on', 'Əşya masanın üstündədirsə, on the table deyirsən.', "It's on the table. — düzdür; It's in the table. — burada olmur.", "It's on the table.")),
-          pick('at', 'Masanın üstü üçün on deyilir.', ex('on', 'Əşya masanın üstündədirsə, on the table deyirsən.', "It's on the table. — düzdür; It's at the table. — burada olmur.", "It's on the table.")),
+          pick('in', 'Masanın üstü üçün on deyilir.', ex('on', 'Əşya masanın üstündədirsə, on the table deyirsən.', "It's on the table. — düzdür; It's in the table. — burada olmur.", "It's on the table."), 'preposition'),
+          pick('at', 'Masanın üstü üçün on deyilir.', ex('on', 'Əşya masanın üstündədirsə, on the table deyirsən.', "It's on the table. — düzdür; It's at the table. — burada olmur.", "It's on the table."), 'preposition'),
         ],
       },
     },
@@ -148,8 +148,8 @@ export const lesson3: DesignLesson = {
         { option: 'stulun altı', pin: [220, 150], ring: [220, 142, 30, 22] },
         { option: 'masanın altı', pin: [84, 140], ring: [84, 134, 40, 24] }] },
       variants: [
-        pick('masanın üstü', 'under — altında, on — üstündə.', ex('stulun altı', 'Cümlədə under var — altında; chair — stul.', 'under the chair — stulun altında; on the table — masanın üstündə.', "It's under the chair.")),
-        pick('masanın altı', 'chair — stul, table — masa.', ex('stulun altı', 'Cümlədə chair var — stul; under — altında.', 'under the chair — stulun altında; under the table — masanın altında.', "It's under the chair.")),
+        pick('masanın üstü', 'under — altında, on — üstündə.', ex('stulun altı', 'Cümlədə under var — altında; chair — stul.', 'under the chair — stulun altında; on the table — masanın üstündə.', "It's under the chair."), 'preposition'),
+        pick('masanın altı', 'chair — stul, table — masa.', ex('stulun altı', 'Cümlədə chair var — stul; under — altında.', 'under the chair — stulun altında; under the table — masanın altında.', "It's under the chair."), 'meaning'),
       ],
       review: {
         title: 'Səhnədə tap', why: 'on the table — masanın üstündə.', hint: 'Cümlədə iki söz vacibdir: harada (üstündə/altında) və nəyin (masa/stul).',
@@ -160,8 +160,8 @@ export const lesson3: DesignLesson = {
           { option: 'stulun altı', pin: [220, 150], ring: [220, 142, 30, 22] },
           { option: 'masanın altı', pin: [84, 140], ring: [84, 134, 40, 24] }] },
         variants: [
-          pick('stulun altı', 'on — üstündə, table — masa.', ex('masanın üstü', 'Cümlədə on var — üstündə; table — masa.', 'on the table — masanın üstündə; under the chair — stulun altında.', "It's on the table.")),
-          pick('masanın altı', 'on — üstündə, under — altında.', ex('masanın üstü', 'Cümlədə on var — üstündə, under yox.', 'on the table — masanın üstündə; under the table — masanın altında.', "It's on the table.")),
+          pick('stulun altı', 'on — üstündə, table — masa.', ex('masanın üstü', 'Cümlədə on var — üstündə; table — masa.', 'on the table — masanın üstündə; under the chair — stulun altında.', "It's on the table."), 'preposition'),
+          pick('masanın altı', 'on — üstündə, under — altında.', ex('masanın üstü', 'Cümlədə on var — üstündə, under yox.', 'on the table — masanın üstündə; under the table — masanın altında.', "It's on the table."), 'preposition'),
         ],
       },
     },
@@ -260,16 +260,16 @@ export const lesson3_2: DesignLesson = {
       prompt: '{G} soruşur: “Where\'s my notebook?”\nSən dəftəri qutunun içində görürsən. Nə deyirsən?',
       options: ["It's in the box.", "It's on the box.", "It's under the box."], answer: "It's in the box.",
       variants: [
-        pick("It's on the box.", 'on — üstündə; içində — in.', ex("It's in the box.", 'Dəftər qutunun içindədir; içində — in.', "It's in the box. — içində; It's on the box. — üstündə.", "Where's my notebook? — It's in the box.")),
-        pick("It's under the box.", 'under — altında; içində — in.', ex("It's in the box.", 'Dəftər qutunun altında deyil, içindədir; içində — in.', "It's in the box. — içində; It's under the box. — altında.", "Where's my notebook? — It's in the box.")),
+        pick("It's on the box.", 'on — üstündə; içində — in.', ex("It's in the box.", 'Dəftər qutunun içindədir; içində — in.', "It's in the box. — içində; It's on the box. — üstündə.", "Where's my notebook? — It's in the box."), 'preposition'),
+        pick("It's under the box.", 'under — altında; içində — in.', ex("It's in the box.", 'Dəftər qutunun altında deyil, içindədir; içində — in.', "It's in the box. — içində; It's under the box. — altında.", "Where's my notebook? — It's in the box."), 'preposition'),
       ],
       review: {
         title: 'Cavabı seç', why: 'Telefon qutunun üstündədir: on the box.', hint: 'Telefon qutunun üstündədir — “üstündə” hansı sözdür?',
         prompt: 'Kafedə {B} soruşur: “Where\'s my phone?”\nSən telefonu qutunun üstündə görürsən. Nə deyirsən?',
         options: ["It's under the box.", "It's in the box.", "It's on the box."], answer: "It's on the box.",
         variants: [
-          pick("It's in the box.", 'in — içində; üstündə — on.', ex("It's on the box.", 'Telefon qutunun üstündədir; üstündə — on.', "It's on the box. — üstündə; It's in the box. — içində.", "Where's my phone? — It's on the box.")),
-          pick("It's under the box.", 'under — altında; üstündə — on.', ex("It's on the box.", 'Telefon qutunun altında deyil, üstündədir; üstündə — on.', "It's on the box. — üstündə; It's under the box. — altında.", "Where's my phone? — It's on the box.")),
+          pick("It's in the box.", 'in — içində; üstündə — on.', ex("It's on the box.", 'Telefon qutunun üstündədir; üstündə — on.', "It's on the box. — üstündə; It's in the box. — içində.", "Where's my phone? — It's on the box."), 'preposition'),
+          pick("It's under the box.", 'under — altında; üstündə — on.', ex("It's on the box.", 'Telefon qutunun altında deyil, üstündədir; üstündə — on.', "It's on the box. — üstündə; It's under the box. — altında.", "Where's my phone? — It's on the box."), 'preposition'),
         ],
       },
     },
@@ -290,16 +290,16 @@ export const lesson3_2: DesignLesson = {
       prompt: '{F} çarpayının altına baxıb deyir: “It\'s under the bed.”\n{G} bundan əvvəl nə soruşmuşdu?',
       options: ["Where's my book?", "What's that?", 'Is this your book?'], answer: "Where's my book?",
       variants: [
-        pick("What's that?", 'What’s that? əşyanın nə olduğunu soruşur.', ex("Where's my book?", 'Cavab yer deyir — under the bed; yeri Where’s ilə soruşurlar.', "Where's my book? — It's under the bed. ; What's that? — It's a book.", "Where's my book? — It's under the bed.")),
-        pick('Is this your book?', 'Bu suala Yes, it is. və ya No, it isn’t. ilə cavab verilir.', ex("Where's my book?", 'Cavab yer deyir — under the bed; “sənindir?” sualına yer demirlər.', "Where's my book? — It's under the bed. ; Is this your book? — Yes, it is.", "Where's my book? — It's under the bed.")),
+        pick("What's that?", 'What’s that? əşyanın nə olduğunu soruşur.', ex("Where's my book?", 'Cavab yer deyir — under the bed; yeri Where’s ilə soruşurlar.', "Where's my book? — It's under the bed. ; What's that? — It's a book.", "Where's my book? — It's under the bed."), 'question'),
+        pick('Is this your book?', 'Bu suala Yes, it is. və ya No, it isn’t. ilə cavab verilir.', ex("Where's my book?", 'Cavab yer deyir — under the bed; “sənindir?” sualına yer demirlər.', "Where's my book? — It's under the bed. ; Is this your book? — Yes, it is.", "Where's my book? — It's under the bed."), 'reply'),
       ],
       review: {
         title: 'Sual nə idi?', why: 'It’s on the bed. — Where’s my phone? sualının cavabıdır.', hint: 'Cavab yer deyir — hansı sual yer soruşur?',
         prompt: 'Oteldə {B} çarpayıya baxıb deyir: “It\'s on the bed.”\n{F} bundan əvvəl nə soruşmuşdu?',
         options: ['Is this your phone?', "Where's my phone?", "What's that?"], answer: "Where's my phone?",
         variants: [
-          pick("What's that?", 'What’s that? əşyanın nə olduğunu soruşur.', ex("Where's my phone?", 'Cavab yer deyir — on the bed; yeri Where’s ilə soruşurlar.', "Where's my phone? — It's on the bed. ; What's that? — It's a phone.", "Where's my phone? — It's on the bed.")),
-          pick('Is this your phone?', 'Bu suala Yes, it is. və ya No, it isn’t. ilə cavab verilir.', ex("Where's my phone?", 'Cavab yer deyir — on the bed; “sənindir?” sualına yer demirlər.', "Where's my phone? — It's on the bed. ; Is this your phone? — Yes, it is.", "Where's my phone? — It's on the bed.")),
+          pick("What's that?", 'What’s that? əşyanın nə olduğunu soruşur.', ex("Where's my phone?", 'Cavab yer deyir — on the bed; yeri Where’s ilə soruşurlar.', "Where's my phone? — It's on the bed. ; What's that? — It's a phone.", "Where's my phone? — It's on the bed."), 'question'),
+          pick('Is this your phone?', 'Bu suala Yes, it is. və ya No, it isn’t. ilə cavab verilir.', ex("Where's my phone?", 'Cavab yer deyir — on the bed; “sənindir?” sualına yer demirlər.', "Where's my phone? — It's on the bed. ; Is this your phone? — Yes, it is.", "Where's my phone? — It's on the bed."), 'reply'),
         ],
       },
     },
@@ -323,8 +323,8 @@ export const lesson3_2: DesignLesson = {
       chat: { partner: '{B}', from: 'other', lines: [{ from: 'other', text: "Hi! Where's my wallet?" }], reply: 'Oh, thank you!' },
       tiles: ["It's", 'in', "{NE:G}'s", 'bag', '.', 'on', '{NE:G}'], rule: said(String.raw`^(?:it's|it\s+is)\s+in\s+{NE:G}'s\s+bag\s*[.!]?$`, "It's in {NE:G}'s bag."),
       variants: [
-        { match: { pattern: String.raw`\bon\s+{NE:G}` }, short: 'on — üstündə; içində — in.', explain: ex("It's in {NE:G}'s bag.", 'Pul kisəsi çantanın içindədir; içində — in.', "in the bag — içində; on the bag — üstündə.", "Where's my wallet? — It's in {NE:G}'s bag.") },
-        { match: { pattern: String.raw`\b{NE:G}\s+bag\b` }, short: 'Çanta kimindir? Adın sonunda ’s.', explain: ex("It's in {NE:G}'s bag.", 'Kimin olduğunu ’s deyir: {NE:G}’s bag — {G:gen} çantası.', "{NE:G}'s bag — düzdür; {NE:G} bag — olmur.", "Where's my wallet? — It's in {NE:G}'s bag.") },
+        { match: { pattern: String.raw`\bon\s+{NE:G}` }, short: 'on — üstündə; içində — in.', explain: ex("It's in {NE:G}'s bag.", 'Pul kisəsi çantanın içindədir; içində — in.', "in the bag — içində; on the bag — üstündə.", "Where's my wallet? — It's in {NE:G}'s bag."), kind: 'preposition' as const },
+        { match: { pattern: String.raw`\b{NE:G}\s+bag\b` }, short: 'Çanta kimindir? Adın sonunda ’s.', explain: ex("It's in {NE:G}'s bag.", 'Kimin olduğunu ’s deyir: {NE:G}’s bag — {G:gen} çantası.', "{NE:G}'s bag — düzdür; {NE:G} bag — olmur.", "Where's my wallet? — It's in {NE:G}'s bag."), kind: 'possessive' as const },
         other("It's in {NE:G}'s bag.", ex("It's in {NE:G}'s bag.", 'Əvvəl It’s, sonra in və kimin çantası.', "It's in {NE:G}'s bag. — {G:gen} çantasının içində.", "Where's my wallet? — It's in {NE:G}'s bag."))],
       review: {
         title: 'Mesaj yaz', why: 'Çətirin yerini yazdın: in {NE:F}’s bag.', hint: 'Çətir çantanın içindədir — “içində” hansı sözdür? Çanta kimindir?',
@@ -332,8 +332,8 @@ export const lesson3_2: DesignLesson = {
         chat: { partner: '{G}', from: 'other', lines: [{ from: 'other', text: "Hi! Where's my umbrella?" }], reply: 'Oh, OK! Thanks!' },
         tiles: ['on', "{NE:F}'s", '.', "It's", '{NE:F}', 'bag', 'in'], rule: said(String.raw`^(?:it's|it\s+is)\s+in\s+{NE:F}'s\s+bag\s*[.!]?$`, "It's in {NE:F}'s bag."),
         variants: [
-          { match: { pattern: String.raw`\bon\s+{NE:F}` }, short: 'on — üstündə; içində — in.', explain: ex("It's in {NE:F}'s bag.", 'Çətir çantanın içindədir; içində — in.', "in the bag — içində; on the bag — üstündə.", "Where's my umbrella? — It's in {NE:F}'s bag.") },
-          { match: { pattern: String.raw`\b{NE:F}\s+bag\b` }, short: 'Çanta kimindir? Adın sonunda ’s.', explain: ex("It's in {NE:F}'s bag.", 'Kimin olduğunu ’s deyir: {NE:F}’s bag — {F:gen} çantası.', "{NE:F}'s bag — düzdür; {NE:F} bag — olmur.", "Where's my umbrella? — It's in {NE:F}'s bag.") },
+          { match: { pattern: String.raw`\bon\s+{NE:F}` }, short: 'on — üstündə; içində — in.', explain: ex("It's in {NE:F}'s bag.", 'Çətir çantanın içindədir; içində — in.', "in the bag — içində; on the bag — üstündə.", "Where's my umbrella? — It's in {NE:F}'s bag."), kind: 'preposition' as const },
+          { match: { pattern: String.raw`\b{NE:F}\s+bag\b` }, short: 'Çanta kimindir? Adın sonunda ’s.', explain: ex("It's in {NE:F}'s bag.", 'Kimin olduğunu ’s deyir: {NE:F}’s bag — {F:gen} çantası.', "{NE:F}'s bag — düzdür; {NE:F} bag — olmur.", "Where's my umbrella? — It's in {NE:F}'s bag."), kind: 'possessive' as const },
           other("It's in {NE:F}'s bag.", ex("It's in {NE:F}'s bag.", 'Əvvəl It’s, sonra in və kimin çantası.', "It's in {NE:F}'s bag. — {F:gen} çantasının içində.", "Where's my umbrella? — It's in {NE:F}'s bag."))],
       },
     },

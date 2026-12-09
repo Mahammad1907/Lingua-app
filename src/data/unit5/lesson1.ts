@@ -21,16 +21,16 @@ const thingMistakes = (art: 'a' | 'an', thing: string, sound: string, model: str
   const wrong = art === 'a' ? 'an' : 'a';
   return [
     { match: { pattern: String.raw`^(?:it'?s|it’s|it\s+is|this\s+is)\s+${thing}\b` }, short: `Əşyadan əvvəl ${art} lazımdır.`,
-      explain: ex(model, `Azərbaycancada çox vaxt “bir” demirik; ingiliscə bir əşyadan əvvəl ${art} atılmır.`, `${model} — düzdür; It's ${thing}. — olmur.`, example) },
+      explain: ex(model, `Azərbaycancada çox vaxt “bir” demirik; ingiliscə bir əşyadan əvvəl ${art} atılmır.`, `${model} — düzdür; It's ${thing}. — olmur.`, example), kind: 'article' as const },
     { match: { pattern: String.raw`\b${wrong}\s+${thing}\b` }, short: `${thing} ${sound} səsi ilə başlayır: ${art} gəlir.`,
-      explain: ex(model, `${thing} ${sound} səsi ilə başlayır — ona görə ${art} gəlir.`, `${model} — düzdür; It's ${wrong} ${thing}. — olmur.`, example) },
+      explain: ex(model, `${thing} ${sound} səsi ilə başlayır — ona görə ${art} gəlir.`, `${model} — düzdür; It's ${wrong} ${thing}. — olmur.`, example), kind: 'article' as const },
   ];
 };
 const askMistakes: Variant[] = [
   { match: { pattern: String.raw`^who(?:'s|’s|\s+is)\s+this\b` }, short: 'Who’s — adam üçündür; əşya üçün What’s.',
-    explain: ex("What's this?", 'Əşyanın nə olduğunu What’s this? ilə soruşursan; Who’s this? adamı soruşur.', "What's this? — əşya; Who's this? — adam.", "What's this? — It's a pen.") },
+    explain: ex("What's this?", 'Əşyanın nə olduğunu What’s this? ilə soruşursan; Who’s this? adamı soruşur.', "What's this? — əşya; Who's this? — adam.", "What's this? — It's a pen."), kind: 'question' as const },
   { match: { pattern: String.raw`^what\s+this\b` }, short: 'Sualda is lazımdır: What’s this?',
-    explain: ex("What's this?", 'Azərbaycancada “nədir” bir sözdür; ingiliscə is ayrıca gəlir: What’s = What is.', "What's this? — düzdür; What this? — olmur.", "What's this? — It's a pen.") },
+    explain: ex("What's this?", 'Azərbaycancada “nədir” bir sözdür; ingiliscə is ayrıca gəlir: What’s = What is.', "What's this? — düzdür; What this? — olmur.", "What's this? — It's a pen."), kind: 'question' as const },
 ];
 
 export const lesson1: DesignLesson = {
@@ -58,16 +58,16 @@ export const lesson1: DesignLesson = {
       prompt: '{F} oyuna başlayır: {G:gen} stolundan kiçik bir əşya götürüb sənə göstərir.\nO nə soruşur?', audio: "What's this?",
       options: ['Bu nədir?', 'Bu kimdir?', 'Adın nədir?'], answer: 'Bu nədir?',
       variants: [
-        pick('Bu kimdir?', 'Səsdə Who’s yoxdur.', ex('Bu nədir?', 'Adamı Who’s this? ilə soruşurlar; səsdə What’s this? var — əşya haqqındadır.', "What's this? — əşya; Who's this? — adam.", "What's this?")),
-        pick('Adın nədir?', 'Səsdə name yoxdur.', ex('Bu nədir?', 'Ad soruşanda What’s your name? deyilir; burada What’s-dan sonra this gəlir.', "What's this? — əşya; What's your name? — ad.", "What's this?")),
+        pick('Bu kimdir?', 'Səsdə Who’s yoxdur.', ex('Bu nədir?', 'Adamı Who’s this? ilə soruşurlar; səsdə What’s this? var — əşya haqqındadır.', "What's this? — əşya; Who's this? — adam.", "What's this?"), 'hearing'),
+        pick('Adın nədir?', 'Səsdə name yoxdur.', ex('Bu nədir?', 'Ad soruşanda What’s your name? deyilir; burada What’s-dan sonra this gəlir.', "What's this? — əşya; What's your name? — ad.", "What's this?"), 'hearing'),
       ],
       review: {
         title: 'Dinlə və anla', why: 'What’s this? — əşyanın nə olduğunu soruşur.', hint: 'What’s-dan sonrakı sözə qulaq as: ad, yoxsa bu?',
         prompt: 'Kafedə {B} telefonda sənə bir şəkil göstərir.\nO nə soruşur?', audio: "Hi! What's this?",
         options: ['Adın nədir?', 'Bu nədir?', 'Bu kimdir?'], answer: 'Bu nədir?',
         variants: [
-          pick('Bu kimdir?', 'Səsdə Who’s yoxdur.', ex('Bu nədir?', 'Adamı Who’s this? ilə soruşurlar; səsdə What’s this? var — əşya haqqındadır.', "What's this? — əşya; Who's this? — adam.", "Hi! What's this?")),
-          pick('Adın nədir?', 'Səsdə name yoxdur.', ex('Bu nədir?', 'Ad soruşanda What’s your name? deyilir; burada What’s-dan sonra this gəlir.', "What's this? — əşya; What's your name? — ad.", "Hi! What's this?")),
+          pick('Bu kimdir?', 'Səsdə Who’s yoxdur.', ex('Bu nədir?', 'Adamı Who’s this? ilə soruşurlar; səsdə What’s this? var — əşya haqqındadır.', "What's this? — əşya; Who's this? — adam.", "Hi! What's this?"), 'hearing'),
+          pick('Adın nədir?', 'Səsdə name yoxdur.', ex('Bu nədir?', 'Ad soruşanda What’s your name? deyilir; burada What’s-dan sonra this gəlir.', "What's this? — əşya; What's your name? — ad.", "Hi! What's this?"), 'hearing'),
         ],
       },
     },
@@ -83,16 +83,16 @@ export const lesson1: DesignLesson = {
       prompt: '{F} oyunu davam etdirir: {G:gen} çantasını göstərib soruşur: “What\'s this?”\nNecə cavab verirsən?',
       options: ["It's a bag.", "It's bag.", "It's an bag."], answer: "It's a bag.",
       variants: [
-        pick("It's bag.", 'Əşyadan əvvəl a lazımdır.', ex("It's a bag.", 'Azərbaycancada çox vaxt “bir” demirik; ingiliscə bir əşyadan əvvəl a atılmır.', "It's a bag. — düzdür; It's bag. — olmur.", "What's this? — It's a bag.")),
-        pick("It's an bag.", 'bag b səsi ilə başlayır: a gəlir.', ex("It's a bag.", 'bag b səsi ilə başlayır; an yalnız söz a, e, i, o, u kimi səslə başlayanda gəlir.', "It's a bag. — düzdür; It's an bag. — olmur.", "What's this? — It's a bag.")),
+        pick("It's bag.", 'Əşyadan əvvəl a lazımdır.', ex("It's a bag.", 'Azərbaycancada çox vaxt “bir” demirik; ingiliscə bir əşyadan əvvəl a atılmır.', "It's a bag. — düzdür; It's bag. — olmur.", "What's this? — It's a bag."), 'article'),
+        pick("It's an bag.", 'bag b səsi ilə başlayır: a gəlir.', ex("It's a bag.", 'bag b səsi ilə başlayır; an yalnız söz a, e, i, o, u kimi səslə başlayanda gəlir.', "It's a bag. — düzdür; It's an bag. — olmur.", "What's this? — It's a bag."), 'article'),
       ],
       review: {
         title: 'Cavabı seç', why: 'bag b səsi ilə başlayır: It’s a bag.', hint: 'Əşyanın adının ilk səsinə bax, sonra a və an-dan birini seç.',
         prompt: 'Dil kafesində {B} səninlə məşq edir: stulun üstündəki çantanı göstərib soruşur: “What\'s this?”\nNecə cavab verirsən?',
         options: ["It's an bag.", "It's a bag.", "It's bag."], answer: "It's a bag.",
         variants: [
-          pick("It's bag.", 'Əşyadan əvvəl a lazımdır.', ex("It's a bag.", 'Azərbaycancada çox vaxt “bir” demirik; ingiliscə bir əşyadan əvvəl a atılmır.', "It's a bag. — düzdür; It's bag. — olmur.", "What's this? — It's a bag.")),
-          pick("It's an bag.", 'bag b səsi ilə başlayır: a gəlir.', ex("It's a bag.", 'bag b səsi ilə başlayır; an yalnız söz a, e, i, o, u kimi səslə başlayanda gəlir.', "It's a bag. — düzdür; It's an bag. — olmur.", "What's this? — It's a bag.")),
+          pick("It's bag.", 'Əşyadan əvvəl a lazımdır.', ex("It's a bag.", 'Azərbaycancada çox vaxt “bir” demirik; ingiliscə bir əşyadan əvvəl a atılmır.', "It's a bag. — düzdür; It's bag. — olmur.", "What's this? — It's a bag."), 'article'),
+          pick("It's an bag.", 'bag b səsi ilə başlayır: a gəlir.', ex("It's a bag.", 'bag b səsi ilə başlayır; an yalnız söz a, e, i, o, u kimi səslə başlayanda gəlir.', "It's a bag. — düzdür; It's an bag. — olmur.", "What's this? — It's a bag."), 'article'),
         ],
       },
     },
@@ -115,8 +115,8 @@ export const lesson1: DesignLesson = {
       gap: { speaker: 'G', before: "It's", after: 'pen.' },
       options: ['a', 'an', 'is'], answer: 'a',
       variants: [
-        pick('an', 'pen p səsi ilə başlayır: an yox, a gəlir.', ex('a', 'pen p səsi ilə başlayır; an yalnız söz a, e, i, o, u kimi səslə başlayanda gəlir.', "It's a pen. — düzdür; It's an pen. — olmur.", "It's a pen.")),
-        pick('is', 'It’s artıq “It is” deməkdir.', ex('a', 'It’s-in içində is var; is ikinci dəfə gəlmir, əşyadan əvvəl a lazımdır.', "It's a pen. — düzdür; It's is pen. — olmur.", "It's a pen.")),
+        pick('an', 'pen p səsi ilə başlayır: an yox, a gəlir.', ex('a', 'pen p səsi ilə başlayır; an yalnız söz a, e, i, o, u kimi səslə başlayanda gəlir.', "It's a pen. — düzdür; It's an pen. — olmur.", "It's a pen."), 'article'),
+        pick('is', 'It’s artıq “It is” deməkdir.', ex('a', 'It’s-in içində is var; is ikinci dəfə gəlmir, əşyadan əvvəl a lazımdır.', "It's a pen. — düzdür; It's is pen. — olmur.", "It's a pen."), 'be'),
       ],
       review: {
         title: 'Söhbəti tamamla', why: 'key k səsi ilə başlayır: It’s a key.', hint: 'Açarın adı hansı səslə başlayır? Ona uyğun sözü seç.',
@@ -125,8 +125,8 @@ export const lesson1: DesignLesson = {
         gap: { speaker: 'G', before: "It's", after: 'key.' },
         options: ['is', 'a', 'an'], answer: 'a',
         variants: [
-          pick('an', 'key k səsi ilə başlayır: an yox, a gəlir.', ex('a', 'key k səsi ilə başlayır; an yalnız söz a, e, i, o, u kimi səslə başlayanda gəlir.', "It's a key. — düzdür; It's an key. — olmur.", "It's a key.")),
-          pick('is', 'It’s artıq “It is” deməkdir.', ex('a', 'It’s-in içində is var; is ikinci dəfə gəlmir, əşyadan əvvəl a lazımdır.', "It's a key. — düzdür; It's is key. — olmur.", "It's a key.")),
+          pick('an', 'key k səsi ilə başlayır: an yox, a gəlir.', ex('a', 'key k səsi ilə başlayır; an yalnız söz a, e, i, o, u kimi səslə başlayanda gəlir.', "It's a key. — düzdür; It's an key. — olmur.", "It's a key."), 'article'),
+          pick('is', 'It’s artıq “It is” deməkdir.', ex('a', 'It’s-in içində is var; is ikinci dəfə gəlmir, əşyadan əvvəl a lazımdır.', "It's a key. — düzdür; It's is key. — olmur.", "It's a key."), 'be'),
         ],
       },
     },
@@ -229,8 +229,8 @@ export const lesson1_2: DesignLesson = {
       gap: { speaker: 'G', before: "It's", after: 'umbrella.' },
       options: ['an', 'a', 'is'], answer: 'an',
       variants: [
-        pick('a', 'umbrella “a” səsi ilə başlayır: an gəlir.', ex('an', 'umbrella u ilə yazılır, amma “a” səsi ilə deyilir — belə sözdən əvvəl an gəlir.', "It's an umbrella. — düzdür; It's a umbrella. — olmur.", "It's an umbrella.")),
-        pick('is', 'It’s artıq “It is” deməkdir.', ex('an', 'It’s-in içində is var; is ikinci dəfə gəlmir, əşyadan əvvəl an lazımdır.', "It's an umbrella. — düzdür; It's is umbrella. — olmur.", "It's an umbrella.")),
+        pick('a', 'umbrella “a” səsi ilə başlayır: an gəlir.', ex('an', 'umbrella u ilə yazılır, amma “a” səsi ilə deyilir — belə sözdən əvvəl an gəlir.', "It's an umbrella. — düzdür; It's a umbrella. — olmur.", "It's an umbrella."), 'article'),
+        pick('is', 'It’s artıq “It is” deməkdir.', ex('an', 'It’s-in içində is var; is ikinci dəfə gəlmir, əşyadan əvvəl an lazımdır.', "It's an umbrella. — düzdür; It's is umbrella. — olmur.", "It's an umbrella."), 'be'),
       ],
       review: {
         title: 'Söhbəti tamamla', why: 'umbrella “a” səsi ilə başlayır: It’s an umbrella.', hint: 'İkinci əşyanın adı hansı səslə başlayır? Ona uyğun sözü seç.',
@@ -239,8 +239,8 @@ export const lesson1_2: DesignLesson = {
         gap: { speaker: 'G', before: "It's", after: 'umbrella.' },
         options: ['a', 'is', 'an'], answer: 'an',
         variants: [
-          pick('a', 'umbrella “a” səsi ilə başlayır: an gəlir.', ex('an', 'umbrella u ilə yazılır, amma “a” səsi ilə deyilir — belə sözdən əvvəl an gəlir.', "It's an umbrella. — düzdür; It's a umbrella. — olmur.", "It's an umbrella.")),
-          pick('is', 'It’s artıq “It is” deməkdir.', ex('an', 'It’s-in içində is var; is ikinci dəfə gəlmir, əşyadan əvvəl an lazımdır.', "It's an umbrella. — düzdür; It's is umbrella. — olmur.", "It's an umbrella.")),
+          pick('a', 'umbrella “a” səsi ilə başlayır: an gəlir.', ex('an', 'umbrella u ilə yazılır, amma “a” səsi ilə deyilir — belə sözdən əvvəl an gəlir.', "It's an umbrella. — düzdür; It's a umbrella. — olmur.", "It's an umbrella."), 'article'),
+          pick('is', 'It’s artıq “It is” deməkdir.', ex('an', 'It’s-in içində is var; is ikinci dəfə gəlmir, əşyadan əvvəl an lazımdır.', "It's an umbrella. — düzdür; It's is umbrella. — olmur.", "It's an umbrella."), 'be'),
         ],
       },
     },
@@ -249,16 +249,16 @@ export const lesson1_2: DesignLesson = {
       prompt: '{G} rəfdəki kitabı göstərib deyir: “It\'s a book.”\n{F} bundan əvvəl nə soruşmuşdu?',
       options: ["Who's this?", "What's this?", "What's your name?"], answer: "What's this?",
       variants: [
-        pick("Who's this?", 'Who’s this? adamı soruşur.', ex("What's this?", 'Cavabda əşya var — kitab; əşyanı What’s this? ilə soruşurlar.', "What's this? — It's a book. ; Who's this? — This is my friend.", "What's this? — It's a book.")),
-        pick("What's your name?", 'Bu, ad sualıdır.', ex("What's this?", 'Ad soruşana I’m… ilə cavab verirlər; It’s a book. əşyanın nə olduğunu deyir.', "What's this? — It's a book. ; What's your name? — I'm Tom.", "What's this? — It's a book.")),
+        pick("Who's this?", 'Who’s this? adamı soruşur.', ex("What's this?", 'Cavabda əşya var — kitab; əşyanı What’s this? ilə soruşurlar.', "What's this? — It's a book. ; Who's this? — This is my friend.", "What's this? — It's a book."), 'question'),
+        pick("What's your name?", 'Bu, ad sualıdır.', ex("What's this?", 'Ad soruşana I’m… ilə cavab verirlər; It’s a book. əşyanın nə olduğunu deyir.', "What's this? — It's a book. ; What's your name? — I'm Tom.", "What's this? — It's a book."), 'reply'),
       ],
       review: {
         title: 'Sual nə idi?', why: 'It’s my book. — What’s this? sualının cavabıdır.', hint: 'Cavab adam və ya ad haqqında deyil — nə haqqındadır?',
         prompt: 'Kafedə {B} masadakı kitabı göstərib deyir: “It\'s my book.”\n{F} bundan əvvəl nə soruşmuşdu?',
         options: ["What's this?", "What's your name?", "Who's this?"], answer: "What's this?",
         variants: [
-          pick("Who's this?", 'Who’s this? adamı soruşur.', ex("What's this?", 'Cavabda əşya var — kitab; əşyanı What’s this? ilə soruşurlar.', "What's this? — It's my book. ; Who's this? — This is my friend.", "What's this? — It's my book.")),
-          pick("What's your name?", 'Bu, ad sualıdır.', ex("What's this?", 'Ad soruşana I’m… ilə cavab verirlər; It’s my book. əşyanın nə olduğunu deyir.', "What's this? — It's my book. ; What's your name? — I'm Tom.", "What's this? — It's my book.")),
+          pick("Who's this?", 'Who’s this? adamı soruşur.', ex("What's this?", 'Cavabda əşya var — kitab; əşyanı What’s this? ilə soruşurlar.', "What's this? — It's my book. ; Who's this? — This is my friend.", "What's this? — It's my book."), 'question'),
+          pick("What's your name?", 'Bu, ad sualıdır.', ex("What's this?", 'Ad soruşana I’m… ilə cavab verirlər; It’s my book. əşyanın nə olduğunu deyir.', "What's this? — It's my book. ; What's your name? — I'm Tom.", "What's this? — It's my book."), 'reply'),
         ],
       },
     },
@@ -280,7 +280,7 @@ export const lesson1_2: DesignLesson = {
       rule: exact('umbrella'),
       variants: [
         { match: { pattern: String.raw`^(?:u|a)mbrel+a?$|^ambrel+a$|^umbrela$` }, short: 'Yazılış: u-m-b-r-e-l-l-a.',
-          explain: ex('umbrella', 'Söz u ilə yazılır, amma “a” kimi deyilir; sonda iki l, sonra a gəlir.', 'umbrella — düzdür; umbrela, ambrella — olmur.', "It's an umbrella.") },
+          explain: ex('umbrella', 'Söz u ilə yazılır, amma “a” kimi deyilir; sonda iki l, sonra a gəlir.', 'umbrella — düzdür; umbrela, ambrella — olmur.', "It's an umbrella."), kind: 'spelling' as const },
         other('Eşitdiyin söz: umbrella.', ex('umbrella', 'Eşitdiyin sözü hərf-hərf yaz: u-m-b-r-e-l-l-a.', 'umbrella — çətir.', "It's an umbrella.")),
       ],
       review: {
@@ -289,7 +289,7 @@ export const lesson1_2: DesignLesson = {
         rule: exact('umbrella'),
         variants: [
           { match: { pattern: String.raw`^(?:u|a)mbrel+a?$|^ambrel+a$|^umbrela$` }, short: 'Yazılış: u-m-b-r-e-l-l-a.',
-            explain: ex('umbrella', 'Söz u ilə yazılır, amma “a” kimi deyilir; sonda iki l, sonra a gəlir.', 'umbrella — düzdür; umbrela, ambrella — olmur.', "It's an umbrella.") },
+            explain: ex('umbrella', 'Söz u ilə yazılır, amma “a” kimi deyilir; sonda iki l, sonra a gəlir.', 'umbrella — düzdür; umbrela, ambrella — olmur.', "It's an umbrella."), kind: 'spelling' as const },
           other('Eşitdiyin söz: umbrella.', ex('umbrella', 'Eşitdiyin sözü hərf-hərf yaz: u-m-b-r-e-l-l-a.', 'umbrella — çətir.', "It's an umbrella.")),
         ],
       },
