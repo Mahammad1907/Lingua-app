@@ -334,6 +334,8 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 
 ## 9. Gözləyən işlər
 
+> **Yeni böyük işlər (9 Dek 2026):** `docs/EKRAN_STRATEGIYASI.md` (17 ekran, təsdiq gözləyir) və `docs/AGILLI_OYRENIM.md` (səhv növləri, söz yaddaşı, ağıllı təkrar, fərdi plan; sıra §6, suallar §7).
+
 > **⚠ NÖVBƏTİ SÖHBƏTİN İŞİ — ekranın sığması (29 Nov 2026, istifadəçi: “dünəndən bəri bu xətanın qabağını ala bilmirik”).**
 > **Problem:** `DesignLesson.tsx`-də sığma sistemi üç qatdır və bir-biri ilə ziddiyyət təşkil edir: (1) hündürlük modeli (`natural`, `shownHeight`, `free`/`onWork` işarələri, `CONTENT_PAD`, `FIT_SAFE`), (2) şəkil faktoru `art`, (3) real ölçmə `visualCap` (`measureInWindow`: `startRef`/`endRef`/`footerRef`). Telefonda görünən xətalar: cavab düymələri “Yoxla”nın altında kəsilir (Uyğunlaşdır, Söhbəti tamamla); **Nömrəni yığ** (Bölmə 2, Dərs 2) sığmır, kart kiçilmir, əvəzinə ekran sürüşür və klaviaturanın altında böyük boşluq qalır (`s.work` flex:1 uzanır).
 > **Plan (istifadəçi razıdır, hissə-hissə, hər hissə ayrıca push):**

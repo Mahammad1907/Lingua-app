@@ -129,6 +129,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 2. Açıq işlər (Claude edəcək)
 
+- [ ] **Ağıllı öyrənim sistemi** (`docs/AGILLI_OYRENIM.md` §6): səhv növləri → söz yaddaşı → ağıllı təkrar → fərdi plan → ekran (maket əvvəl).
+
 - [ ] **“Səhnədə tap” (B1 D8, “Goodbye!”):** (a) nömrə dairələri personajların üzünü örtməsin (başın üstünə və ya ayaqların altına); (b) şəkil böyüsün, boşluqlar tarazlansın; (c) oğlanın yeni şəkli (Gemini, prompt yazılacaq): qapıdan çıxır, bədəni bayıra, başını geri çevirib əl edir — indiki şəkildə gələn kimi görünür.
 - [ ] B4 D4 “Mesaj yaz” (2-ci variant, 23 pt): veb yoxlamasında sığır, telefonda sığmırdı — yeni telefon nəticəsinə görə baxılacaq.
 - [ ] **Açıq cavablı tapşırıqlar (~50)** — yeni ekran növü: əvvəl maket.
@@ -147,6 +149,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 
 ## 3. Sənin qərarını gözləyənlər
+
+- [ ] **Ağıllı öyrənim (9 Dek):** `docs/AGILLI_OYRENIM.md` §7 — 3 sual (təkrar yığılanda yeni dərs; “Bir az da məşq” könüllü; səhv növləri siyahısı).
 
 - [ ] **Ekran strategiyası (9 Dek):** `docs/EKRAN_STRATEGIYASI.md` — 17 ekran, 7 növ çıxır, 6 yeni, Missiya, metriklər. Təsdiq et → ilk maket Missiya.
 
