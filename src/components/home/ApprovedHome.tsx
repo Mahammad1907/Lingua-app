@@ -70,6 +70,14 @@ export function HomeDashboard({ course, language, level, xp, compact = false, to
     }, () => {});
     return () => { live = false; };
   }, [completed.length]));
+  // Hooks stay above the early return below (a language or level change must not change their number).
+  // Daily review card: tasks due today in the 1 / 3 / 7 / 14 day schedule (lessons finished earlier enter it once).
+  const hydrated = useReviewStore(s => s.hydrated);
+  const reviewCount = useReviewStore(s => s.dueCount());
+  useEffect(() => { void useReviewStore.getState().load(); }, []);
+  useEffect(() => { void useCarryStore.getState().load(); }, []);
+  useEffect(() => { void useSkillStore.getState().load(); }, []);
+  useEffect(() => { if (hydrated) registerFinishedLessons(progress); }, [hydrated, progress]);
   if (language !== 'en' || level !== 'A1' || !sections.length) {
     return <OriginalHomeDashboard course={course} language={language} level={level} xp={xp}
       compact={compact} topInset={topInset} onSelect={onSelect} onOpen={onOpen} />;
@@ -99,13 +107,6 @@ export function HomeDashboard({ course, language, level, xp, compact = false, to
   };
   const shared = { streak, xp, languageLabel: `${language.toUpperCase()} · ${level}`, topInset, bottomSpace, plan,
     onSelectLanguage: onSelect, onAnalysis: () => onNavigate?.('analysis'), onReview: () => onNavigate?.('review') };
-  // Daily review card: tasks due today in the 1 / 3 / 7 / 14 day schedule (lessons finished earlier enter it once).
-  const hydrated = useReviewStore(s => s.hydrated);
-  const reviewCount = useReviewStore(s => s.dueCount());
-  useEffect(() => { void useReviewStore.getState().load(); }, []);
-  useEffect(() => { void useCarryStore.getState().load(); }, []);
-  useEffect(() => { void useSkillStore.getState().load(); }, []);
-  useEffect(() => { if (hydrated) registerFinishedLessons(progress); }, [hydrated, progress]);
   const [first, ...rest] = sections;
   // Sticky unit header data (25 Nov 2026): title and progress of every section, shown for the one on screen.
   const sticky = sections.map(m => {

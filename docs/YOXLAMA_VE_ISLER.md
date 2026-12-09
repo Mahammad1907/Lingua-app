@@ -9,6 +9,7 @@ Son yenilənmə: **9 dekabr 2026**.
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
 - [ ] **Qaydalar (9 Dek):** dərsdə “Başa düşdüm” bas və bir neçə tapşırığa cavab ver, sonra Qaydalar bölməsini aç — əvvəlki ulduzlar, “görüldü” və güc nişanları itməyib. (Səhv növləri hələ ekranda görünmür — yalnız yadda saxlanır.)
+- [ ] **Gündəlik təkrar → bacarıq halqası (9 Dek):** təkrarı bitir, sonra o dərsin bacarıq halqası/siqnalı təzələnir (əvvəl yazılmırdı). Ana səhifədə dili/səviyyəni dəyiş — tətbiq çökmür.
 - [ ] **Gündəlik təkrar (9 Dek, ağıllı təkrar):** bir neçə dərs bitir, növbəti gün (və ya telefonda tarixi irəli çəkib) ana səhifədən “Gündəlik təkrar”ı aç — tapşırıqlar gəlir, ən çox 10; açılanda bir an boş ekran ola bilər. Səhv etdiyin növdən (məs. he/she) təkrarda tapşırıq gəlir.
 - [ ] **Söz yaddaşı (9 Dek):** görünən dəyişiklik yoxdur; Lüğətim testi və “Səhv sözlər” əvvəlki kimi işləyir (pozulmayıb).
 - [ ] **Fərdi plan (9 Dek):** dərsdə cavab vermək əvvəlki kimi işləyir, ləngimə yoxdur.
@@ -195,6 +196,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- 9 Dek: **3 köhnə səhv düzəldildi** (Planım yoxlamasında tapılmışdı): (1) gündəlik təkrarın cavabları bacarıq halqalarına yazılmırdı (açar `::` ilə bölünürdü, düzü `:`); (2) ana səhifədə hook-lar erkən `return`-dən sonra idi (dil/səviyyə dəyişəndə çökə bilərdi); (3) yeni hissənin vaxtı “Nəticə saxlanılır…” zamanı çıxanda itirdi — indi dərs saxlananda yazılır. Telefonda yoxlanmayıb; `check-plan-screen`/`check-personal-plan` bunu qoruyur.
 - 9 Dek: **Planım ekranı** (ağıllı öyrənimin 6-cı addımı): Bu gün / İrəliləyiş, Planı dəyiş, ana səhifə plan sətri, “Bir az da məşq”; `check-plan-screen` (`docs/AGILLI_OYRENIM.md` §4.7). Telefonda yoxlanmayıb.
 - 9 Dek: **Fərdi plan məntiqi** (ağıllı öyrənimin 5-ci addımı) — gündəlik plan, tapşırıq müddətinin ölçülməsi, məqsəd etiketi, həftəlik baxış (`docs/AGILLI_OYRENIM.md` §4.7). Ekranı yoxdur; telefonda yoxlanmayıb.
 

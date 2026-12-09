@@ -326,9 +326,6 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       if (regularPart && flow.length) usePlanStore.getState().lessonTimed(c.sum / flow.length);
     }
   }, [cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    if (finish?.completed && regularPart && !wasDone.current) { wasDone.current = true; usePlanStore.getState().partDone(lessonClock.current.sum, lessonTaskIds(lesson).required.length); }
-  }, [finish]); // eslint-disable-line react-hooks/exhaustive-deps
   // “Bir az da məşq” (docs/AGILLI_OYRENIM.md §3, mockup v4): this session's independent mistakes (kind and, for a single
   // answer, the learner's own answer — in memory only). When one kind went wrong EXTRA_MIN+ times, 1–2 pool tasks of that
   // kind are offered after a finished lesson part or daily review; they are already in the schedule (pool tasks enter it
@@ -559,7 +556,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       // Review answers refresh the skills of the lessons they came from (the Bilik siqnalı gets stronger again).
       const all = recordsRef.current; const by: Record<string, SkillAnswer[]> = {};
       for (const t of lessonFlow(lesson).filter(isTask)) {
-        const src = getDesignLesson((lesson.reviewOf?.[t.id] ?? '').split('::')[0]); if (!src) continue;
+        const key = lesson.reviewOf?.[t.id] ?? ''; const src = getDesignLesson(key.slice(0, key.indexOf(':'))); if (!src) continue; // key = `${lessonId}:${taskId}`
         (by[mapKeyOf(src)] ??= []).push(...skillAnswers([t], all));
       }
       for (const [k, list] of Object.entries(by)) useSkillStore.getState().addAnswers(k, list);
@@ -589,6 +586,13 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     try {
       const receipt = await useUserStore.getState().finishLesson(attempt);
       if (receipt.completed) {
+        // Fərdi plan: a part not finished before counts as the day's new part. Recorded here (not in an effect after the
+        // result screen shows), so leaving while “Nəticə saxlanılır…” is on screen does not lose it.
+        if (regularPart && !wasDone.current) {
+          wasDone.current = true;
+          const c = lessonClock.current;
+          usePlanStore.getState().partDone(c.done ? c.sum : c.sum + Math.min(MAX_SECONDS, (Date.now() - c.at) / 1000), lessonTaskIds(lesson).required.length);
+        }
         await useVocabularyStore.getState().addLessonWords(lesson.id);
         // Every task of a finished lesson enters the 1 / 3 / 7 / 14 day schedule (difficult ones tomorrow, the rest in 3 days).
         if (!lesson.exam) {
@@ -612,7 +616,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       }
       setFinish({ completed: receipt.completed });
     } catch { setFinish({ completed: false }); }
-  }, [attempt, lesson, reviewMode]);
+  }, [attempt, lesson, reviewMode, regularPart]);
 
   const next = () => {
     resetCard();
