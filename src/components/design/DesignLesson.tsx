@@ -661,7 +661,7 @@ export default function DesignLesson({ source, audit }: { source: Lesson; audit?
     // Text help or a sound problem: the answer is practice, never a listening result or a language error.
     if (textHelpActive) {
       locked.current = true; settleUnverified(task.id, { listeningUnverified: true, technical });
-      setResult({ kind: 'single', graded: { ...graded, status: graded.status === 'correct' ? 'correct' : 'unknown' } });
+      setResult({ kind: 'single', graded: { ...graded, kind: undefined, status: graded.status === 'correct' ? 'correct' : 'unknown' } });
       return;
     }
     if (graded.status === 'unknown') { setResult({ kind: 'unverified', message: lesson.notices.unknown }); return; }

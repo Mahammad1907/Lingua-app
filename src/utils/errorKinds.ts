@@ -34,9 +34,12 @@ export const ERROR_KIND_LABEL: Record<ErrorKind, string> = {
 
 export const isErrorKind = (v: unknown): v is ErrorKind => typeof v === 'string' && (ERROR_KINDS as readonly string[]).includes(v);
 
-/** Kinds a task (or one field of a two-field task) practises: the kinds of its wrong-answer variants. */
-export function taskKinds(task: Pick<DesignTask, 'variants'>, field?: string): ErrorKind[] {
-  const kinds = (task.variants as Variant[]).filter(v => !field || !v.field || v.field === field).map(v => v.kind).filter(isErrorKind);
+/** Kinds a task (or one field of a two-field task) practises: the kinds of its wrong-answer variants.
+ *  For a field: that field's variants; the task-wide ones (no `field`) count on the first field only, so one answer
+ *  never strengthens a kind twice. */
+export function taskKinds(task: Pick<DesignTask, 'variants'> & { fields?: { id: string }[] }, field?: string): ErrorKind[] {
+  const first = task.fields?.[0]?.id;
+  const kinds = (task.variants as Variant[]).filter(v => !field || (v.field ? v.field === field : field === first)).map(v => v.kind).filter(isErrorKind);
   return [...new Set(kinds)];
 }
 
@@ -65,11 +68,13 @@ export function addKindAnswer(stats: Record<string, KindStat>, practised: ErrorK
   return next;
 }
 
-/** weak: the last answer was wrong, or mistakes outweigh right answers; strong: about three right answers more than wrong. */
+/** A last mistake keeps a kind weak only this long; after that the weights decide (an old slip must not stay weak forever). */
+export const RECENT_DAYS = 28;
+/** weak: a recent last mistake, or mistakes outweigh right answers; strong: about three right answers more than wrong. */
 export function kindStrength(stat: KindStat | undefined, now: number): KindStrength {
   if (!stat) return 'new';
   const d = decay(stat, now);
-  if (stat.last === 'wrong' || d.wrong > d.right) return 'weak';
+  if ((stat.last === 'wrong' && now - stat.at < RECENT_DAYS * 864e5) || d.wrong > d.right) return 'weak';
   return d.right - d.wrong >= 2.5 ? 'strong' : 'learning';
 }
 

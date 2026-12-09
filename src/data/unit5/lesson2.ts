@@ -168,7 +168,7 @@ export const lesson2: DesignLesson = {
       tiles: ['No,', "it's", "{NE:B}'s", '.', '{NE:B}', 'is'], rule: exact("No, it's {NE:B}'s.", "No, it's {NE:B}'s wallet."),
       variants: [...ownerMistakes('B', '{NE:B}', 'wallet', "No, it's {NE:B}'s.", "Is this your wallet? — No, it's {NE:B}'s."),
         { match: { pattern: String.raw`^no,?\s+is\b` }, short: 'is-dən əvvəl it lazımdır: it’s.',
-          explain: ex("No, it's {NE:B}'s.", 'Azərbaycancada “-dır” sözə qoşulur; ingiliscə it ayrıca deyilir: it’s = it is.', "No, it's {NE:B}'s. — düzdür; No, is {NE:B}'s. — olmur.", "Is this your wallet? — No, it's {NE:B}'s."), kind: 'be' as const },
+          explain: ex("No, it's {NE:B}'s.", 'Azərbaycancada “-dır” sözə qoşulur; ingiliscə it ayrıca deyilir: it’s = it is.', "No, it's {NE:B}'s. — düzdür; No, is {NE:B}'s. — olmur.", "Is this your wallet? — No, it's {NE:B}'s."), kind: 'missing' as const },
         other("No, it's {NE:B}'s.", ex("No, it's {NE:B}'s.", 'Əvvəl No, sonra it’s və ad + ’s.', "It's {NE:B}'s. — {B:gen}; It's my wallet. — mənim.", "Is this your wallet? — No, it's {NE:B}'s."))],
       review: {
         title: 'Mesaj yaz', why: 'Dəftərin kimin olduğunu yazdın: {NE:G}’s.', hint: 'Əvvəl “xeyr”, sonra kimin olduğu — adın sonunda ’s.',
@@ -177,7 +177,7 @@ export const lesson2: DesignLesson = {
         tiles: ['{NE:G}', 'is', "it's", 'No,', '.', "{NE:G}'s"], rule: exact("No, it's {NE:G}'s.", "No, it's {NE:G}'s notebook."),
         variants: [...ownerMistakes('G', '{NE:G}', 'notebook', "No, it's {NE:G}'s.", "Is this your notebook? — No, it's {NE:G}'s."),
           { match: { pattern: String.raw`^no,?\s+is\b` }, short: 'is-dən əvvəl it lazımdır: it’s.',
-            explain: ex("No, it's {NE:G}'s.", 'Azərbaycancada “-dır” sözə qoşulur; ingiliscə it ayrıca deyilir: it’s = it is.', "No, it's {NE:G}'s. — düzdür; No, is {NE:G}'s. — olmur.", "Is this your notebook? — No, it's {NE:G}'s."), kind: 'be' as const },
+            explain: ex("No, it's {NE:G}'s.", 'Azərbaycancada “-dır” sözə qoşulur; ingiliscə it ayrıca deyilir: it’s = it is.', "No, it's {NE:G}'s. — düzdür; No, is {NE:G}'s. — olmur.", "Is this your notebook? — No, it's {NE:G}'s."), kind: 'missing' as const },
           other("No, it's {NE:G}'s.", ex("No, it's {NE:G}'s.", 'Əvvəl No, sonra it’s və ad + ’s.', "It's {NE:G}'s. — {G:gen}; It's my notebook. — mənim.", "Is this your notebook? — No, it's {NE:G}'s."))],
       },
     },

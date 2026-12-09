@@ -160,7 +160,7 @@ export function ownDataFix(value: string, rule: { pattern?: string }): { fixed: 
 const withOwnFix = (graded: Graded, value: string, rule: { pattern?: string }): Graded => {
   const fix = ownDataFix(value, rule);
   if (!fix || graded.status !== 'wrong') return graded;
-  return { ...graded, kind: 'spelling', short: fix.reason, explain: { answers: fix.fixed, reason: fix.reason, rule: '', example: '', ...(graded.explain ? { rule: graded.explain.rule, example: graded.explain.example } : {}), yourAnswer: value } as Graded['explain'] };
+  return { ...graded, short: fix.reason, explain: { answers: fix.fixed, reason: fix.reason, rule: '', example: '', ...(graded.explain ? { rule: graded.explain.rule, example: graded.explain.example } : {}), yourAnswer: value } as Graded['explain'] };
 };
 
 export function gradeChoice(task: Pick<Extract<DesignTask, { type: 'choice' }>, 'answer' | 'variants'>, option: string): Graded {
@@ -258,7 +258,8 @@ export function gradeTwo(task: TwoTask, values: Record<string, string>, keep: Re
   if (swapped) {
     const variant = task.variants.find(v => 'swapped' in v.match);
     const explain = explainOf(variant, `Əvvəldə “${values[first.id]}”; sonda “${values[second.id]}”`);
-    for (const f of task.fields) fields[f.id] = { status: 'wrong', short: variant?.explain.reason, explain, ...kindOf(variant) };
+    // The kind is one mistake: recorded once, on the first field.
+    for (const f of task.fields) fields[f.id] = { status: 'wrong', short: variant?.explain.reason, explain, ...(f.id === first.id ? kindOf(variant) : {}) };
     return { fields, status: 'wrong', short: variant?.explain.reason, explain };
   }
   for (const field of task.fields) {

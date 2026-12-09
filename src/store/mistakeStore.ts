@@ -1,6 +1,8 @@
 // Error kinds per learner (docs/AGILLI_OYRENIM.md §1, 9 Dec 2026): how each kind of mistake goes over time.
 // Kept apart from lesson progress and grading: it never changes a score, it only feeds review and the plan.
-// Only independent first answers count (not Köməklə, not the end-of-lesson retry; unverified never reaches it).
+// Only independent answers count: a lesson's first answer and a daily-review answer (both say what the learner can do
+// alone today). Not Köməklə, not the end-of-lesson retry, not carried tasks; unverified never reaches it.
+// Drag, profile and match cards record the first wrong slot's kind only (the one the explanation shows).
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { addKindAnswer, isErrorKind, type ErrorKind, type KindStat } from '../utils/errorKinds';

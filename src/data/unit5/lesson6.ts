@@ -40,7 +40,7 @@ const askMistakes = (model: string, example: string, article = true): Variant[] 
 /** Giving: “Sure. Here you go.”, “Here you are.”, “Sure, here you go, Ilora!” */
 const HERE_YOU_GO = String.raw`^(?:(?:sure|yes|ok(?:ay)?|oh|${NAMES})[,!.]?\s*){0,2}here\s+you\s+(?:go|are)(?:[,\s]+${NAMES})?\s*[.!]?$`;
 const giveMistakes = (thing: string, example: string): Variant[] => [
-  { match: { pattern: String.raw`\bhere\s+is\s+go\b` }, short: 'Bütöv ifadədir: Here you go.', explain: ex('Sure. Here you go.', 'Here you go. sözbəsöz qurulmur — bütöv ifadədir: “buyur”.', 'Here you go. — düzdür; Here is go. — olmur.', example), kind: 'reply' as const },
+  { match: { pattern: String.raw`\bhere\s+is\s+go\b` }, short: 'Bütöv ifadədir: Here you go.', explain: ex('Sure. Here you go.', 'Here you go. sözbəsöz qurulmur — bütöv ifadədir: “buyur”.', 'Here you go. — düzdür; Here is go. — olmur.', example), kind: 'literal' as const },
   { match: { pattern: String.raw`\bhere\s+it\s+is\b` }, short: 'Here it is! — əsasən tapanda deyilir; burada verəndə: Here you go.', explain: ex('Sure. Here you go.', 'Here it is! — “budur!” (tapanda); bu dərsdə verəndə Here you go. — “buyur” deyirik.', 'Here you go. — verəndə; Here it is! — tapanda.', example), kind: 'reply' as const },
   { match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+){0,2}sorry\b|\bdon't\s+have\b` }, short: `Səndə ${thing} var — verə bilərsən.`, explain: ex('Sure. Here you go.', 'Əşya səndə varsa: Sure. Here you go.', "Sure. Here you go. — var; Sorry, I don't have… — yoxdur.", example), kind: 'situation' as const },
   { match: { pattern: String.raw`\byes,?\s+it\s+is\b` }, short: 'Yes, it is. — Is this…? sualının cavabıdır.', explain: ex('Sure. Here you go.', 'Xahişə Sure. ilə razılaşıb Here you go. deyə verirsən.', 'Can I have a pen? — Sure. Here you go.; Is this your pen? — Yes, it is.', example), kind: 'reply' as const },
@@ -118,8 +118,8 @@ export const lesson6: DesignLesson = {
       prompt: '{F} çantasından əvvəl {B:dat}, sonra {G:dat} bir şey verir.\nDinlə və hər adamın altına sözü qoy.', audio: "Here you go. It's a pen. Here you go. It's a book.",
       people: [{ id: 'b', label: '{B}' }, { id: 'g', label: '{G}' }], chips: ['notebook', 'book', 'pen'], answers: { b: 'pen', g: 'book' },
       variants: [
-        { field: 'b', ...pick('notebook', 'Birinci cümlədə pen deyilir.', ex('{B} — pen', 'Birinci verilən qələmdir: It’s a pen.', 'pen — qələm; notebook — dəftər.', "Here you go. It's a pen."), 'situation') },
-        { field: 'g', ...pick('notebook', 'İkinci cümlədə book deyilir.', ex('{G} — book', 'İkinci verilən kitabdır: It’s a book.', 'book — kitab; notebook — dəftər.', "Here you go. It's a book."), 'situation') },
+        { field: 'b', ...pick('notebook', 'Birinci cümlədə pen deyilir.', ex('{B} — pen', 'Birinci verilən qələmdir: It’s a pen.', 'pen — qələm; notebook — dəftər.', "Here you go. It's a pen."), 'hearing') },
+        { field: 'g', ...pick('notebook', 'İkinci cümlədə book deyilir.', ex('{G} — book', 'İkinci verilən kitabdır: It’s a book.', 'book — kitab; notebook — dəftər.', "Here you go. It's a book."), 'hearing') },
         other('Sözlərin yeri dəyişib.', ex('{B} — pen; {G} — book', 'Birinci deyilən birinci adama, ikincisi ikinci adama verilir.', 'pen — qələm; book — kitab.', "Here you go. It's a pen.")),
       ],
       review: {
@@ -127,8 +127,8 @@ export const lesson6: DesignLesson = {
         prompt: 'Ofisdə {G} əvvəl {F:dat}, sonra {B:dat} bir şey verir.\nDinlə və hər adamın altına sözü qoy.', audio: "Here you go. It's a cup. Here you go. It's a key.",
         people: [{ id: 'f', label: '{F}' }, { id: 'b', label: '{B}' }], chips: ['key', 'cup', 'book'], answers: { f: 'cup', b: 'key' },
         variants: [
-          { field: 'f', ...pick('book', 'Birinci cümlədə cup deyilir.', ex('{F} — cup', 'Birinci verilən fincandır: It’s a cup.', 'cup — fincan; book — kitab.', "Here you go. It's a cup."), 'situation') },
-          { field: 'b', ...pick('book', 'İkinci cümlədə key deyilir.', ex('{B} — key', 'İkinci verilən açardır: It’s a key.', 'key — açar; book — kitab.', "Here you go. It's a key."), 'situation') },
+          { field: 'f', ...pick('book', 'Birinci cümlədə cup deyilir.', ex('{F} — cup', 'Birinci verilən fincandır: It’s a cup.', 'cup — fincan; book — kitab.', "Here you go. It's a cup."), 'hearing') },
+          { field: 'b', ...pick('book', 'İkinci cümlədə key deyilir.', ex('{B} — key', 'İkinci verilən açardır: It’s a key.', 'key — açar; book — kitab.', "Here you go. It's a key."), 'hearing') },
           other('Sözlərin yeri dəyişib.', ex('{F} — cup; {B} — key', 'Birinci deyilən birinci adama, ikincisi ikinci adama verilir.', 'cup — fincan; key — açar.', "Here you go. It's a cup.")),
         ],
       },

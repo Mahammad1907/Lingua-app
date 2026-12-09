@@ -47,12 +47,12 @@ Bunlar silinmir, üstünə qurulur.
 
 - **Növ haradan gəlir:**
   1. Yanlış cavab variantına (`Variant`) yeni sahə əlavə olunur: `kind?: ErrorKind`. Məzmunu yazan bunu qoyur: `pick(…, 'article')`, `other(…, kind)`, pool-da `[qısa izah, növ]`. Mətn əsasında təxmin edilmir.
-  2. Ümumi səhvlərin (`COMMON_SLIPS`) və öz e-poçt düzəlişinin (`spelling`) öz növü var.
+  2. Ümumi səhvlərin (`COMMON_SLIPS`) öz növü var. Öz e-poçt ünvanının düzəlişi (`at`, `dot`) növ dəyişmir: bu, ingilis yazılışı deyil.
   3. Növ tapılmayan səhv növsüz qalır. Belə səhv qaydaya və bacarığa sayılır, növə sayılmır.
-  4. Düz cavab tapşırığın bütün növlərini gücləndirir (tapşırığın variantlarındakı növlər — `taskKinds`). Səhv cavab yalnız öz növünü zəiflədir.
+  4. Düz cavab tapşırığın bütün növlərini gücləndirir (tapşırığın variantlarındakı növlər — `taskKinds`). İki mesajlı tapşırıqda hər sahə öz növlərini sayır, ümumi növlər bir dəfə sayılır. Səhv cavab yalnız öz növünü zəiflədir. Yerləşdir, Profil və Uyğunlaşdır kartlarında yalnız birinci səhv yerin növü yazılır (izahda göstərilən).
 
-- **Saxlanma.** Yeni `store/mistakeStore.ts` hər növ üçün düz və səhv sayını saxlayır. Köhnə cavabların çəkisi 14 gündə yarıya düşür. Zəif: son cavab səhvdirsə və ya səhvlər çoxdursa. Möhkəm: düz cavablar səhvlərdən təxminən 3 çoxdursa. Yalnız **müstəqil ilk cavab** sayılır (gündəlik təkrar da daxil). Köməklə cavab və dərs sonundakı təkrar cəhd sayılmır. Bal heç vaxt dəyişmir.
-- **Düzələn köhnə xəta (9 Dek):** `rulesStore` dərs ekranında yüklənmirdi. Qaydalar bölməsi açılmamış dərs keçiləndə köhnə statistikanın üstünə yazılırdı. İndi əvvəl yüklənir, sonra yazır (yeni `mistakeStore` də belədir).
+- **Saxlanma.** Yeni `store/mistakeStore.ts` hər növ üçün düz və səhv sayını saxlayır. Köhnə cavabların çəkisi 14 gündə yarıya düşür. Zəif: son cavab səhvdirsə (son 28 gündə) və ya səhvlər çoxdursa. Möhkəm: düz cavablar səhvlərdən təxminən 3 çoxdursa. Yalnız **müstəqil ilk cavab** sayılır (gündəlik təkrar da daxil). Köməklə cavab və dərs sonundakı təkrar cəhd sayılmır. Bal heç vaxt dəyişmir.
+- **Düzələn köhnə xəta (9 Dek):** `rulesStore` dərs ekranında yüklənmirdi. Qaydalar bölməsi açılmamış dərs keçiləndə (cavablar, “Başa düşdüm”) köhnə statistika, “görüldü” və ulduzların üstünə yazılırdı. İndi əvvəl yüklənir, sonra yazır (yeni `mistakeStore` də belədir).
 
 - **Yoxlama skripti** `check-error-kinds.cjs`:
   - Bölmə 5+ dərslərində hər yanlış variantın (`other`-dən başqa) `kind`-i olmalıdır: əsas, təkrar və pool versiyaları. Yoxdursa skript səhv verir.

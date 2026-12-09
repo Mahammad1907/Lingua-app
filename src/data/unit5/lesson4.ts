@@ -102,7 +102,7 @@ export const lesson4: DesignLesson = {
       prompt: '{G} ayaqqabılarını axtarır.\nO nə soruşur?',
       options: ["Where's my shoes?", 'Where are my shoes?', 'Where my shoes?'], answer: 'Where are my shoes?',
       variants: [
-        pick("Where's my shoes?", 'Where’s bir əşya üçündür.', ex('Where are my shoes?', 'shoes — çox əşya; onunla Where are gəlir.', "Where's my bag? — bir; Where are my shoes? — çox.", 'Where are my shoes?'), 'question'),
+        pick("Where's my shoes?", 'Where’s bir əşya üçündür.', ex('Where are my shoes?', 'shoes — çox əşya; onunla Where are gəlir.', "Where's my bag? — bir; Where are my shoes? — çox.", 'Where are my shoes?'), 'plural'),
         pick('Where my shoes?', 'Sualda are lazımdır.', ex('Where are my shoes?', 'Azərbaycancada “haradadır” bir sözdür; ingiliscə are ayrıca gəlir.', 'Where are my shoes? — düzdür; Where my shoes? — olmur.', 'Where are my shoes?'), 'question'),
       ],
       review: {
@@ -110,7 +110,7 @@ export const lesson4: DesignLesson = {
         prompt: 'Kafedə {F} açarlarını axtarır.\nO nə soruşur?',
         options: ['Where my keys?', 'Where are my keys?', "Where's my keys?"], answer: 'Where are my keys?',
         variants: [
-          pick("Where's my keys?", 'Where’s bir əşya üçündür.', ex('Where are my keys?', 'keys — çox əşya; onunla Where are gəlir.', "Where's my key? — bir; Where are my keys? — çox.", 'Where are my keys?'), 'question'),
+          pick("Where's my keys?", 'Where’s bir əşya üçündür.', ex('Where are my keys?', 'keys — çox əşya; onunla Where are gəlir.', "Where's my key? — bir; Where are my keys? — çox.", 'Where are my keys?'), 'plural'),
           pick('Where my keys?', 'Sualda are lazımdır.', ex('Where are my keys?', 'Azərbaycancada “haradadır” bir sözdür; ingiliscə are ayrıca gəlir.', 'Where are my keys? — düzdür; Where my keys? — olmur.', 'Where are my keys?'), 'question'),
         ],
       },

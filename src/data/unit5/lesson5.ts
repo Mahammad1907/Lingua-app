@@ -83,7 +83,7 @@ export const lesson5: DesignLesson = {
       options: ['qara çanta', 'qara fincan', 'ağ çanta'], answer: 'qara çanta',
       variants: [
         pick('qara fincan', 'Səsdə cup yox, bag var.', ex('qara çanta', 'Səsdə bag — çanta, black — qara.', "It's a bag. — çanta; It's a cup. — fincan.", "It's a bag. It's black."), 'hearing'),
-        pick('ağ çanta', 'Əşya düzdür, amma rəng black — qaradır.', ex('qara çanta', 'İkinci cümlə əşyanın rəngini deyir: It’s black — qaradır.', "It's a bag. — əşya; It's black. — rəng.", "It's a bag. It's black."), 'situation'),
+        pick('ağ çanta', 'Əşya düzdür, amma rəng black — qaradır.', ex('qara çanta', 'İkinci cümlə əşyanın rəngini deyir: It’s black — qaradır.', "It's a bag. — əşya; It's black. — rəng.", "It's a bag. It's black."), 'hearing'),
       ],
       review: {
         title: 'Dinlə və anla', why: 'It’s a cup. It’s black. — qara fincan.', hint: 'İki şeyə qulaq as: əşyanın adı və rəngi.',
@@ -91,7 +91,7 @@ export const lesson5: DesignLesson = {
         options: ['qara çanta', 'ağ fincan', 'qara fincan'], answer: 'qara fincan',
         variants: [
           pick('qara çanta', 'Səsdə bag yox, cup var.', ex('qara fincan', 'Səsdə cup — fincan, black — qara.', "It's a cup. — fincan; It's a bag. — çanta.", "It's a cup. It's black."), 'hearing'),
-          pick('ağ fincan', 'Əşya düzdür, amma rəng black — qaradır.', ex('qara fincan', 'İkinci cümlə əşyanın rəngini deyir: It’s black — qaradır.', "It's a cup. — əşya; It's black. — rəng.", "It's a cup. It's black."), 'situation'),
+          pick('ağ fincan', 'Əşya düzdür, amma rəng black — qaradır.', ex('qara fincan', 'İkinci cümlə əşyanın rəngini deyir: It’s black — qaradır.', "It's a cup. — əşya; It's black. — rəng.", "It's a cup. It's black."), 'hearing'),
         ],
       },
     },
@@ -130,8 +130,8 @@ export const lesson5: DesignLesson = {
       options: ['qara fincan', 'ağ fincan', 'ağ çanta'], answer: 'ağ çanta',
       drawn: shelf(['qara fincan', 'ağ fincan', 'ağ çanta'], ['black', 'white', 'white']),
       variants: [
-        pick('ağ fincan', 'Rəng düzdür, amma cümlədə cup yox, bag var.', ex('ağ çanta', 'My bag — çantam; white — ağ.', 'My bag is white. — ağ çanta; My cup is white. — ağ fincan.', 'My bag is white.'), 'situation'),
-        pick('qara fincan', 'Cümlədə bag və white var.', ex('ağ çanta', 'My bag — çantam; white — ağ; black — qara.', 'My bag is white. — ağ çanta.', 'My bag is white.'), 'situation'),
+        pick('ağ fincan', 'Rəng düzdür, amma cümlədə cup yox, bag var.', ex('ağ çanta', 'My bag — çantam; white — ağ.', 'My bag is white. — ağ çanta; My cup is white. — ağ fincan.', 'My bag is white.'), 'meaning'),
+        pick('qara fincan', 'Cümlədə bag və white var.', ex('ağ çanta', 'My bag — çantam; white — ağ; black — qara.', 'My bag is white. — ağ çanta.', 'My bag is white.'), 'meaning'),
       ],
       review: {
         title: 'Səhnədə tap', why: 'My bag is black. — qara çanta.', hint: 'Cümlədə iki şey var: əşya (çanta/fincan) və rəng.',
@@ -139,8 +139,8 @@ export const lesson5: DesignLesson = {
         options: ['ağ fincan', 'qara fincan', 'qara çanta'], answer: 'qara çanta',
         drawn: shelf(['ağ fincan', 'qara fincan', 'qara çanta'], ['white', 'black', 'black']),
         variants: [
-          pick('qara fincan', 'Rəng düzdür, amma cümlədə cup yox, bag var.', ex('qara çanta', 'My bag — çantam; black — qara.', 'My bag is black. — qara çanta; My cup is black. — qara fincan.', 'My bag is black.'), 'situation'),
-          pick('ağ fincan', 'Cümlədə bag və black var.', ex('qara çanta', 'My bag — çantam; black — qara.', 'My bag is black. — qara çanta.', 'My bag is black.'), 'situation'),
+          pick('qara fincan', 'Rəng düzdür, amma cümlədə cup yox, bag var.', ex('qara çanta', 'My bag — çantam; black — qara.', 'My bag is black. — qara çanta; My cup is black. — qara fincan.', 'My bag is black.'), 'meaning'),
+          pick('ağ fincan', 'Cümlədə bag və black var.', ex('qara çanta', 'My bag — çantam; black — qara.', 'My bag is black. — qara çanta.', 'My bag is black.'), 'meaning'),
         ],
       },
     },
@@ -304,7 +304,7 @@ export const lesson5_2: DesignLesson = {
       options: ["What's this?", 'What color is it?', 'Where is it?'], answer: 'What color is it?',
       variants: [
         pick("What's this?", 'Bu suala It’s a bag. ilə cavab verilir.', ex('What color is it?', 'Cavab rəng deyir — brown; rəngi What color is it? ilə soruşurlar.', "What color is it? — It's brown. ; What's this? — It's a bag.", "What color is it? — It's brown."), 'reply'),
-        pick('Where is it?', 'Bu suala yer ilə cavab verilir.', ex('What color is it?', 'Cavab yer yox, rəng deyir.', "What color is it? — It's brown. ; Where is it? — It's on the table.", "What color is it? — It's brown."), 'reply'),
+        pick('Where is it?', 'Bu suala yer ilə cavab verilir.', ex('What color is it?', 'Cavab yer yox, rəng deyir.', "What color is it? — It's brown. ; Where is it? — It's on the table.", "What color is it? — It's brown."), 'question'),
       ],
       review: {
         title: 'Sual nə idi?', why: 'It’s brown. — What color is it? sualının cavabıdır.', hint: 'Cavab rəng deyir — hansı sual rəng soruşur?',
@@ -312,7 +312,7 @@ export const lesson5_2: DesignLesson = {
         options: ['Where is it?', "What's this?", 'What color is it?'], answer: 'What color is it?',
         variants: [
           pick("What's this?", 'Bu suala It’s a cup. ilə cavab verilir.', ex('What color is it?', 'Cavab rəng deyir — brown; rəngi What color is it? ilə soruşurlar.', "What color is it? — It's brown. ; What's this? — It's a cup.", "What color is it? — It's brown."), 'reply'),
-          pick('Where is it?', 'Bu suala yer ilə cavab verilir.', ex('What color is it?', 'Cavab yer yox, rəng deyir.', "What color is it? — It's brown. ; Where is it? — It's on the table.", "What color is it? — It's brown."), 'reply'),
+          pick('Where is it?', 'Bu suala yer ilə cavab verilir.', ex('What color is it?', 'Cavab yer yox, rəng deyir.', "What color is it? — It's brown. ; Where is it? — It's on the table.", "What color is it? — It's brown."), 'question'),
         ],
       },
     },
