@@ -4,7 +4,7 @@ const ts = require('typescript');
 require.extensions['.ts'] = (module, filename) => {
   let source = fs.readFileSync(filename, 'utf8');
   // Simulate choosing another name in the single config file (a foreign-style name written with a hyphen).
-  if (filename.endsWith('/config/characters.ts')) source = source.replace(/mascot: \{ az: '[^']*', en: '[^']*', hyphen: (?:true|false)/, "mascot: { az: 'Lopuki', en: '', hyphen: true");
+  if (filename.replace(/\\/g, '/').endsWith('/config/characters.ts')) source = source.replace(/mascot: \{ az: '[^']*', en: '[^']*', hyphen: (?:true|false)/, "mascot: { az: 'Lopuki', en: '', hyphen: true");
   module._compile(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true } }).outputText, filename);
 };
 const { mascotText, resolveMascot } = require('../src/utils/mascot.ts');

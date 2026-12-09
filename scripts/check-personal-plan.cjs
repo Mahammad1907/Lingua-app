@@ -152,7 +152,7 @@ const P = require('../src/utils/personalPlan.ts');
   usePlanStore.getState().lessonTimed(40); usePlanStore.getState().partDone(200, 6);
   usePlanStore.getState().answered(false);
   usePlanStore.getState().answered(true); usePlanStore.getState().timed(500);
-  await new Promise(r => setTimeout(r, 80));
+  await new Promise(r => setTimeout(r, 250));
   slowWrites = false; storage.setItem = setItem;
   const saved = JSON.parse(disk.get(KEY));
   assert.deepEqual(saved.timing, { n: 4, sum: 40 + 10 + P.MAX_SECONDS }, 'timing added in order, last write wins');

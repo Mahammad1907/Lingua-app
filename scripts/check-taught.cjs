@@ -13,25 +13,14 @@ const L = require('../src/utils/designLesson.ts');
 const { designLessons } = require('../src/data/designLessons.ts');
 
 // Words that are not vocabulary: placeholders and the learner's own name slot.
-const FREE = new Set(['…', 'sonda', 'ex', 'cuse']); // Azerbaijani words inside explanations, stress marks like ex-CUSE
 const { GLOSSARY } = require('../src/data/unit1/glossary.ts');
 // Yeni söz vurğusu (Bölmə 5+, 8 Dec 2026): a word taught by highlighting inside a task (its vocabulary teachCard is the task).
 const { freshProblems } = require('./lib/fresh-words.cjs');
+const { words, teaches, collectLessonNames, untaughtWords } = require('./lib/taught-words.cjs');
 const textsOf = (value, out = []) => {
   if (typeof value === 'string') out.push(value);
   else if (Array.isArray(value)) value.forEach(v => textsOf(v, out));
   else if (value && typeof value === 'object') for (const [k, v] of Object.entries(value)) if (!['review', 'id', 'scenes', 'pronunciation', 'reading', 'icon', 'speaker', 'from'].includes(k)) textsOf(v, out);
-  return out;
-};
-// A contraction teaches its parts too: I'm = I + am, what's = what + is.
-const PARTS = { "'m": ['am'], "'s": ['is'], "'re": ['are'], "n't": ['not'] };
-const words = text => {
-  const out = [];
-  for (const w of (text || '').replace(/\b[a-z]+-[A-Z]{2,}\b/g, ' ').replace(/[’‘]/g, "'").toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) || []) {
-    if (w.length > 14) continue; // deliberately run-together “fast speech” lines, not vocabulary
-    out.push(w);
-    for (const [end, extra] of Object.entries(PARTS)) if (w.endsWith(end)) { out.push(w.slice(0, -end.length).replace(/^do$/, 'do'), ...extra); }
-  }
   return out;
 };
 const GLOSS = new Set(Object.keys(GLOSSARY).flatMap(k => words(k)));
@@ -43,17 +32,11 @@ const BOTH = new Set(['on']);
 const english = (text, label) => /[a-z]/i.test(text || '') && !/[əğıöüşçƏĞİÖÜŞÇ]/.test(text)
   && words(text).some(w => GLOSS.has(w) && !(BOTH.has(w) && (label === 'izah' || label === 'ipucu')));
 
-function teaches(card) {
-  if (card.type === 'word') return [card.word, card.example, ...(card.structure || [])];
-  if (card.type === 'explain') return card.sections.flatMap(x => [...(x.pairs || []).map(p => p.en), ...(x.short ? [x.short.full, x.short.short] : []), ...(x.build ? [x.build.parts[0], ...x.build.examples.map(e => e.en)] : [])]);
-  if (card.type === 'teach') return [...card.phrases.map(p => p.en), ...(card.structure || []), card.example?.en];
-  return [];
-}
 function asks(t) {
   const out = [];
   const add = (label, text) => { if (text && english(text, label)) out.push([label, text]); };
   if (t.audio) add('audio', t.audio);
-  if (t.type === 'choice') { t.options.forEach(o => add('option', o)); if (t.gap) { add('gap', t.gap.before); add('gap', t.gap.after); } }
+  if (t.type === 'choice') { t.options.forEach(o => add('option', o)); if (t.gap) { add('gap', t.gap.before); add('gap', t.gap.after); } add('callReact', t.callReact?.text); }
   if (t.type === 'write') { t.rule.answers.forEach(a => add('qəbul', a)); t.chat?.lines.forEach(l => add('chat', l.text)); add('reply', t.chat?.reply); t.tiles?.forEach(x => add('tile', x)); }
   if (t.type === 'two' && t.form) { add('form', t.form.title); add('form', t.form.subtitle); t.fields.forEach(f => add('form', f.label)); }
   if (t.type === 'two') t.fields.forEach(f => f.rule.answers.forEach(a => add('qəbul', a)));
@@ -66,6 +49,7 @@ function asks(t) {
   if (t.type === 'match') {
     if (t.mode !== 'order') t.rows.forEach(r => add('row', r.en));
     if (t.mode === 'reply' || t.mode === 'order') { t.rows.forEach(r => add(t.mode === 'order' ? 'turn' : 'reply', r.az)); t.extra.forEach(x => add('extra', x)); }
+    if (t.wrongReact) add('wrongReact', t.wrongReact);
   }
   // Explanations, examples and hints may not show untaught English either (reviewer rule, 14 Nov 2026).
   for (const v of t.variants || []) for (const x of [v.explain?.answers, v.explain?.rule, v.explain?.example]) if (x) x.split(/[;/—→·]|\s-\s/).forEach(part => add('izah', part));
@@ -81,11 +65,11 @@ const problems = [];
 for (const raw of designLessons) {
   const lesson = L.resolveLesson(raw);
   // Names used in the lesson are not vocabulary.
-  for (const m of JSON.stringify(lesson).matchAll(/\b([A-Z][a-z]{2,})\b/g)) if (!['Hello', 'Hi', 'Bye', 'Goodbye', 'Nice', 'What', 'How', 'And', 'Yes', 'No', 'You', 'See', 'Good', 'Thanks', 'Thank', 'Excuse', 'Sorry', 'Fine', 'Where', 'This', 'My', 'Are', 'Is', 'Not', 'Me', 'Please', 'Welcome'].includes(m[1])) names.add(m[1].toLowerCase());
+  collectLessonNames(lesson, names);
   const here = new Set(known);
   const check = (card, t, label) => {
     for (const [where, text] of asks(t)) {
-      const missing = [...new Set(words(text).filter(w => !here.has(w) && !names.has(w) && !FREE.has(w)))];
+      const missing = untaughtWords(text, here, names);
       if (missing.length) problems.push(`Dərs ${lesson.order} ${card.id}${label} ${where}: “${text}” — öyrədilməyib: ${missing.join(', ')}`);
     }
   };

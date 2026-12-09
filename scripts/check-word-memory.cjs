@@ -22,7 +22,7 @@ const { TASK_WORDS } = require('../src/data/taskWords.ts');
 
 // ── 1. taskWords.ts ──
 const built = buildTaskWords(designLessons, L);
-const onDisk = fs.readFileSync(path.join(root, 'src/data/taskWords.ts'), 'utf8');
+const onDisk = fs.readFileSync(path.join(root, 'src/data/taskWords.ts'), 'utf8').replace(/\r\n/g, '\n');
 assert.equal(onDisk, renderTaskWords(built), 'src/data/taskWords.ts köhnədir — işlət: node scripts/build-task-words.cjs');
 assert.ok(Object.keys(TASK_WORDS).length >= 400, `taskWords: çox az tapşırıq (${Object.keys(TASK_WORDS).length})`);
 
