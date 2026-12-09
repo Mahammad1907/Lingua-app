@@ -72,7 +72,7 @@ export const lesson4: DesignLesson = {
     },
     {
       type: 'choice', id: 'u4d4_c16', number: 5, title: 'Dinlə və anla', why: 'Is this your sister? — “Bu sənin bacındır?” sualıdır.', hint: 'Sual Is ilə başlayır — kimin bacısını soruşur?',
-      prompt: 'Video zəngdə {f} sənin şəklinə baxır.\nO nə soruşur?', audio: 'Is this your sister?',
+      prompt: 'Video zəngdə {f} sənin şəklinə baxır.\nO nə soruşur?', audio: 'Is this your sister?', callKind: 'video',
       options: ['Bu sənin bacındır?', 'Bu, mənim bacımdır.', 'Bacının adı nədir?'], answer: 'Bu sənin bacındır?',
       variants: [
         pick('Bu, mənim bacımdır.', 'Səsdə my yox, your var; cümlə də Is ilə başlayır — sualdır.', ex('Bu sənin bacındır?', 'Is ilə başlayan cümlə sualdır; your — sənin.', 'Is this your sister? — sual; This is my sister. — cümlə.', 'Is this your father?')),
@@ -80,7 +80,7 @@ export const lesson4: DesignLesson = {
       ],
       review: {
         title: 'Dinlə və anla', why: 'Is this your father? — “Bu sənin atandır?” sualıdır.', hint: 'Sual Is ilə başlayır — kimin atasını soruşur?',
-        prompt: 'Ailə yeməyində yeni tanış {b:gen} telefonundakı şəklə baxır.\nO nə soruşur?', audio: 'Is this your father?',
+        prompt: 'Ailə yeməyində yeni tanış {b:gen} telefonundakı şəklə baxır.\nO nə soruşur?', audio: 'Is this your father?', callKind: undefined,
         options: ['Bu, mənim atamdır.', 'Atanın adı nədir?', 'Bu sənin atandır?'], answer: 'Bu sənin atandır?',
         variants: [
           pick('Bu, mənim atamdır.', 'Səsdə my yox, your var; cümlə də Is ilə başlayır — sualdır.', ex('Bu sənin atandır?', 'Is ilə başlayan cümlə sualdır; your — sənin.', 'Is this your father? — sual; This is my father. — cümlə.', 'Is this your father?')),
@@ -226,7 +226,7 @@ export const lesson4_2: DesignLesson = {
     },
     {
       type: 'choice', id: 'u4d4_c12', number: 12, title: 'Dinlə və seç', why: '“she” — qadını soruşur.', hint: 'Who’s-dan sonrakı sözə qulaq as.',
-      prompt: 'Video zəngdə {f} sənin ailə şəklinə baxır. Şəkildə atan və anan var.\n{F} kimi soruşur?', audio: "Who's she?",
+      prompt: 'Video zəngdə {f} sənin ailə şəklinə baxır. Şəkildə atan və anan var.\n{F} kimi soruşur?', audio: "Who's she?", callKind: 'video',
       options: ['Atanı', 'Ananı', 'Səni'], answer: 'Ananı',
       variants: [
         pick('Atanı', 'Atan kişidir — onun üçün he olardı.', ex('Ananı', 'Səsdə she var: qadın haqqında soruşur.', "Who's she? — qadın; Who's he? — kişi.", "Who's she? — She's my sister.")),
@@ -234,7 +234,7 @@ export const lesson4_2: DesignLesson = {
       ],
       review: {
         title: 'Dinlə və seç', why: '“he” — kişini soruşur.', hint: 'Yeni tanışın sualındakı son sözə qulaq as: kişi, yoxsa qadın?',
-        prompt: 'Ailə yeməyində yeni tanış divardakı şəklə baxır. Şəkildə nənən və baban var.\nO kimi soruşur?', audio: "Who's he?",
+        prompt: 'Ailə yeməyində yeni tanış divardakı şəklə baxır. Şəkildə nənən və baban var.\nO kimi soruşur?', audio: "Who's he?", callKind: undefined,
         options: ['Səni', 'Nənəni', 'Babanı'], answer: 'Babanı',
         variants: [
           pick('Nənəni', 'Nənən qadındır — onun üçün she olardı.', ex('Babanı', 'Səsdə he var: kişi haqqında soruşur.', "Who's he? — kişi; Who's she? — qadın.", "Who's he? — He's my brother.")),

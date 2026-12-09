@@ -56,7 +56,7 @@ export const lesson2b: DesignLesson = {
       ],
       review: {
         title: 'Dinlə və anla', why: 'My parents are in + şəhər — ata-anasının harada olduğunu deyir.', hint: 'İş yoldaşının ilk sözü kimləri göstərir və onlar haradadır — qulaq as.',
-        prompt: 'Video zəngdə iş yoldaşın ailə şəkli göstərir.\nO nə deyir?', audio: 'My parents are in Baku.',
+        prompt: 'Video zəngdə iş yoldaşın ailə şəkli göstərir.\nO nə deyir?', audio: 'My parents are in Baku.', callKind: 'video',
         options: ['Özünün Bakıda olduğunu deyir.', 'Ata-anasının Bakıdan olduğunu deyir.', 'Ata-anasının Bakıda olduğunu deyir.'], answer: 'Ata-anasının Bakıda olduğunu deyir.',
         variants: [
           pick('Özünün Bakıda olduğunu deyir.', 'Cümlə “My parents” ilə başlayır, özü haqqında deyil.', ex('Ata-anasının Bakıda olduğunu deyir.', 'Cümlə My parents ilə başlayır — ata-anadan danışır.', "My parents are in Baku. — ata-anam; I'm in Baku. — mən.", 'My parents are in Baku.')),

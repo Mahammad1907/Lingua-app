@@ -43,7 +43,7 @@ export const lesson3: DesignLesson = {
       ],
       review: {
         title: 'Dinlə və seç', why: '“his friend” — qardaşının dostu.', hint: 'friend sözündən əvvəlki sözə qulaq as.',
-        prompt: 'Video zəngdə {b} ekranda qardaşını və yanındakı gənci göstərir.\nYanındakı gənc kimdir?', audio: "He's my brother. This is his friend.",
+        prompt: 'Video zəngdə {b} ekranda qardaşını və yanındakı gənci göstərir.\nYanındakı gənc kimdir?', audio: "He's my brother. This is his friend.", callKind: 'video',
         options: ['Qardaşının dostu', '{B:gen} öz dostu', 'Sənin dostun'], answer: 'Qardaşının dostu',
         variants: [
           pick('{B:gen} öz dostu', 'Öz dostu olsaydı, my friend deyərdi.', ex('Qardaşının dostu', 'Əvvəl qardaşını göstərir, sonra his friend deyir: qardaşının.', 'his friend — onun (kişinin); my friend — mənim.', 'This is his family.')),
@@ -181,7 +181,7 @@ export const lesson3_2: DesignLesson = {
       ],
       review: {
         title: 'Dinlə və seç', why: '“his wife” — qardaşının həyat yoldaşı.', hint: 'Əvvəl kimi göstərdiyinə, sonra wife-dan əvvəlki sözə qulaq as.',
-        prompt: 'Video zəngdə {b} qardaşını, sonra yanındakı qadını göstərir.\nBu qadın kimdir?', audio: 'This is my brother. This is his wife.',
+        prompt: 'Video zəngdə {b} qardaşını, sonra yanındakı qadını göstərir.\nBu qadın kimdir?', audio: 'This is my brother. This is his wife.', callKind: 'video',
         options: ['{B:gen} bacısı', 'Qardaşının həyat yoldaşı', '{B:gen} anası'], answer: 'Qardaşının həyat yoldaşı',
         variants: [
           pick('{B:gen} bacısı', 'Səsdə sister yoxdur, wife var.', ex('Qardaşının həyat yoldaşı', 'Əvvəl qardaşını göstərir, sonra his wife deyir: qardaşının həyat yoldaşı.', 'his wife — kişinin həyat yoldaşı; my sister — bacım.', 'This is my brother. This is his wife.')),

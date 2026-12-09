@@ -40,7 +40,7 @@ export const lesson2a: DesignLesson = {
       ],
       review: {
         title: 'Dinlə və anla', why: 'family — ailə; This is my family. — ailəsini göstərir.', hint: 'Ekrandakı şəkil haqqında deyilən son sözə qulaq as.',
-        prompt: 'Video zəngdə iş yoldaşın ekrana bir şəkil tutur.\nO nə deyir?', audio: 'Hello! This is my family.',
+        prompt: 'Video zəngdə iş yoldaşın ekrana bir şəkil tutur.\nO nə deyir?', audio: 'Hello! This is my family.', callKind: 'video',
         options: ['Dostunu göstərir.', 'Adını deyir.', 'Ailəsini göstərir.'], answer: 'Ailəsini göstərir.',
         variants: [
           pick('Dostunu göstərir.', 'Səsdə friend yox, family var.', ex('Ailəsini göstərir.', 'Cümlənin sonunda family var — ailə, dost deyil.', 'my family — ailəm; my friend — dostum.', 'Hello! This is my family.')),
@@ -229,7 +229,7 @@ export const lesson2a_2: DesignLesson = {
       ],
       review: {
         title: 'Dinlə və anla', why: 'brother — qardaş; This is my brother. — qardaşını göstərir.', hint: 'Cümlənin sonundakı ailə sözünə qulaq as.',
-        prompt: 'Video zəngdə iş yoldaşın ekrana bir oğlanın şəklini tutur.\nO nə deyir?', audio: 'Hello! This is my brother.',
+        prompt: 'Video zəngdə iş yoldaşın ekrana bir oğlanın şəklini tutur.\nO nə deyir?', audio: 'Hello! This is my brother.', callKind: 'video',
         options: ['Atasını göstərir.', 'Qardaşını göstərir.', 'Bacısını göstərir.'], answer: 'Qardaşını göstərir.',
         variants: [
           pick('Atasını göstərir.', 'Səsdə father yox, brother var.', ex('Qardaşını göstərir.', 'Cümlənin sonunda brother var — qardaş.', 'my brother — qardaşım; my father — atam.', 'This is my brother.')),

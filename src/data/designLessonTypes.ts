@@ -58,6 +58,11 @@ export interface ChoiceTask extends BaseTask {
    *  lost-and-found shelf drawn in code (like the maps). One spot per option; the options are Azerbaijani place/item names
    *  (read as “2: stulun altı”), never shown as text. See DrawnScene (TaskScreens.tsx) and check-drawn. */
   drawn?: DrawnScene;
+  /** “Zəng” (9 Dec 2026, approved mockup): shown as a call / voice-message card instead of the plain AudioPanel.
+   *  Set only when the task's situation is genuinely a video call, phone call or voice message (MENTIQ_YOXLAMASI.md). */
+  callKind?: 'video' | 'phone' | 'voice';
+  /** Partner's short reaction shown after a correct check on a Zəng task (taught words only, checked by check-taught). */
+  callReact?: { who: 'G' | 'B' | 'F' | 'other'; text: string };
 }
 /** Coordinates are in the scene's 300×194 viewBox. pin = the numbered circle (beside the place/item, never on top of it);
  *  ring = the ellipse drawn around the place/item when it is picked (cx, cy, rx, ry); item = what stands on the shelf. */
@@ -113,6 +118,8 @@ export interface MatchTask extends BaseTask {
   gaps?: boolean;
   /** Extra meanings that fit no sentence. */
   extra: string[];
+  /** “Canlı söhbət” (`mode: 'reply'`, 9 Dec 2026): partner's short reaction on a wrong turn (default “Sorry?”, shown only once taught). */
+  wrongReact?: string;
 }
 /** “Söz sürüklə” (21 Nov 2026): word chips are dragged (or tapped, then a slot tapped) into the slot under each person.
  *  `answers` = person id → chip. Extra chips are distractors. Variants: `{ option: wrong chip }`, `field` = person id (optional). */

@@ -66,7 +66,7 @@ export const lesson5: DesignLesson = {
     },
     {
       type: 'choice', id: 'u4d5_c05', number: 5, title: 'Dinlə və anla', why: '“I have a sister” — bacım var.', hint: 'Cümlə “This is” ilə başlayır, yoxsa başqa sözlə?',
-      prompt: '{G} video zəngdə {f:dat} ailəsindən danışır.\n{G} nə deyir?', audio: 'I have a sister.',
+      prompt: '{G} video zəngdə {f:dat} ailəsindən danışır.\n{G} nə deyir?', audio: 'I have a sister.', callKind: 'video', callReact: { who: 'F', text: 'Oh, OK!' },
       options: ['Mənim bacım var.', 'Bu, mənim bacımdır.', 'Mənim qardaşım var.'], answer: 'Mənim bacım var.',
       variants: [
         pick('Bu, mənim bacımdır.', 'Səsdə “This is” yoxdur, “I have” var.', ex('Mənim bacım var.', 'Səsdə şəkil göstərmək yoxdur — I have deyir.', 'I have a sister. — bacım var; This is my sister. — bu, bacımdır.', 'I have a brother and a sister.')),
@@ -74,7 +74,7 @@ export const lesson5: DesignLesson = {
       ],
       review: {
         title: 'Dinlə və anla', why: '“I have a brother and a sister” — qardaşım və bacım var.', hint: 'Cümlədəki ailə sözlərini say və başlanğıca qulaq as.',
-        prompt: 'Kursda yeni yoldaş ailəsi haqqında danışır.\nO nə deyir?', audio: 'I have a brother and a sister.',
+        prompt: 'Kursda yeni yoldaş ailəsi haqqında danışır.\nO nə deyir?', audio: 'I have a brother and a sister.', callKind: undefined, callReact: undefined,
         options: ['Bu, qardaşım və bacımdır.', 'Qardaşım və bacım var.', 'Qardaşım var, bacım yoxdur.'], answer: 'Qardaşım və bacım var.',
         variants: [
           pick('Bu, qardaşım və bacımdır.', 'Səsdə “This is” yoxdur, “I have” var.', ex('Qardaşım və bacım var.', 'O, şəkil göstərmir — I have deyir.', 'I have a brother. — qardaşım var; This is my brother. — bu, qardaşımdır.', 'I have a brother and a sister.')),

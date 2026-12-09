@@ -37,7 +37,7 @@ export const lesson5a: DesignLesson = {
     },
     {
       type: 'choice', id: 'u3d5a_c03', number: 3, title: 'Dinlə və seç', why: '“he” — kişi haqqında.', hint: 'Cümlənin birinci sözünə qulaq as.',
-      prompt: 'Qız video zəngdədir, ekranda bir kişi və bir qadın görünür.\nQız kim haqqında danışır?', audio: 'He is OK.',
+      prompt: 'Qız video zəngdədir, ekranda bir kişi və bir qadın görünür.\nQız kim haqqında danışır?', audio: 'He is OK.', callKind: 'video',
       options: ['Kişi haqqında', 'Qadın haqqında', 'Özü haqqında'], answer: 'Kişi haqqında',
       variants: [
         pick('Qadın haqqında', 'Səsdə “he” var — bu, kişidir.', ex('Kişi haqqında', '“he” kişi və ya oğlan haqqında deyilir.', 'He is OK. — o (kişi); I am OK. — mən.', 'He is fine, thanks.')),
@@ -45,7 +45,7 @@ export const lesson5a: DesignLesson = {
       ],
       review: {
         title: 'Dinlə və seç', why: '“she” — qadın haqqında.', hint: 'Cümlənin birinci sözünə qulaq as.',
-        prompt: 'Qatarda oğlan telefonla danışır, yanında yaşlı bir qadın oturub.\nOğlan kim haqqında danışır?', audio: 'She is not great.',
+        prompt: 'Qatarda oğlan telefonla danışır, yanında yaşlı bir qadın oturub.\nOğlan kim haqqında danışır?', audio: 'She is not great.', callKind: undefined,
         options: ['Özü haqqında', 'Bir kişi haqqında', 'Bir qadın haqqında'], answer: 'Bir qadın haqqında',
         variants: [
           pick('Özü haqqında', 'Özü haqqında “I” deyərdi.', ex('Bir qadın haqqında', 'Səsdə “I” yox, “she” var.', "She is not great. — o (qadın); I'm not great. — mən.", "She's from France.")),
