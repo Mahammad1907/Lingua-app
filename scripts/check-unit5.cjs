@@ -31,7 +31,7 @@ const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
 const all = [...unit5Lessons, ...unit5Exam].filter(l => !only || only.includes(l.id));
 // Lessons are written one by one; this list grows with them (final: 8 map lessons, at most 3 parts each, then the exam).
 const numbers = unit5Lessons.map(l => `${l.number}${l.part ?? ''}`);
-assert.deepEqual(numbers, ['11', '12', '2', '31', '32', '41', '42', '51', '52', '6', '7'], `map numbers/parts: ${numbers}`);
+assert.deepEqual(numbers, ['11', '12', '2', '31', '32', '41', '42', '51', '52', '6', '7', '8'], `map numbers/parts: ${numbers}`);
 assert.ok(unit5Exam.length <= 1, 'Bölmə 5 exam');
 // The map (docs/BOLME_5_XERITESI.md §2): Yeni söz cards (phrases) and highlighted words of each part, exactly.
 const MAP = {
@@ -46,6 +46,8 @@ const MAP = {
   a1_en_b5_d5_2: { cards: [], fresh: ['blue', 'green', 'brown'] },
   a1_en_b5_d6: { cards: ['Can I have a pen, please?', 'Sure.', 'Here you go.'], fresh: ['charger'] },
   a1_en_b5_d7: { cards: ['Where are you?', "I'm at home.", 'I have your umbrella!'], fresh: ['work', 'cafe'] },
+  // Dərs 8 — Bölmə söhbəti: yeni söz yoxdur (xəritə §1).
+  a1_en_b5_d8: { cards: [], fresh: [], talk: true },
 };
 // 4–6 new units per part (map rule); a part with a Müəllim izahı card may have 3 (user, 8 Dec 2026: the rule itself is a load).
 const hasExplain = l => l.cards.some(c => c.type === 'explain') || (unit5Explains[l.id] || []).length > 0;
@@ -58,6 +60,7 @@ for (const l of unit5Lessons) {
   const fresh = l.vocabulary.filter(v => taskIds.has(v.teachCard)).map(v => v.word);
   assert.deepEqual(fresh, m.fresh, `${l.id}: vurğulanan sözlər xəritədəki kimi deyil: ${fresh}`);
   const units = cards.length + fresh.length;
+  if (m.talk) { assert.equal(units, 0, `${l.id}: Bölmə söhbətində yeni söz yoxdur (${units})`); assert.ok(!hasExplain(l), `${l.id}: Bölmə söhbətində izah kartı yoxdur`); continue; }
   const min = hasExplain(l) ? 3 : 4;
   assert.ok(units >= min && units <= 6, `${l.id}: ${min}–6 yeni vahid olmalıdır (${units})${min === 3 ? ' — izah kartı var' : ''}`);
 }
@@ -198,4 +201,8 @@ for (const [id, v] of [['u5d1_c09', "It's my phone."], ['u5d1_c09', 'A phone.'],
   ['u5d6_c04', 'Can I have a pen?'], ['u5d6_c04', 'Tessa, can I have a pen, please?'], ['u5d6_c04', 'Sorry, can I have a pen please'], ['u5d6_c04', 'Can I have your pen, please?'], ['u5d6_c04', 'Please, can I have a pen?'],
   ['u5d6_c10', 'Here you are.'], ['u5d6_c10', 'Sure, here you go, Ilora!'], ['u5d6_c10', 'Here you go.'], ['u5d6_c10', 'OK, here you go.'],
   ['u5d7_c05', "I'm home."], ['u5d7_c05', 'At home.'], ['u5d7_c05', "Hi! I'm at home, Ilora."], ['u5d7_c05', 'I am at home.'], ['u5d7_c07', 'At work.'], ['u5d7_c07', "Sorry, I'm at work."],
-  ['u5d7_c09', 'I have your umbrella.'], ['u5d7_c09', 'Oh, I have your umbrella, Ilora!'], ['u5d7_c09', 'Yes, I have your umbrella!']]) accepts(id, v);
+  ['u5d7_c09', 'I have your umbrella.'], ['u5d7_c09', 'Oh, I have your umbrella, Ilora!'], ['u5d7_c09', 'Yes, I have your umbrella!'],
+  ['u5d8_c04', 'Yes, it is.'], ['u5d8_c04', 'Oh, yes, it is! Thank you, Tessa!'], ['u5d8_c07', "I'm in the cafe."], ['u5d8_c07', 'At the cafe.'], ['u5d8_c07', "Hi! I'm at the cafe, Lamir."],
+  ['u5d8_c08', 'Tessa, can I have a pen, please?'], ['u5d8_c08', 'Can I have your pen?'], ['u5d8_c10', "No, it isn't. It's black."], ['u5d8_c10', "No, it's not. My bag is black."], ['u5d8_c10', 'No, it is not, my bag is black.'], ['u5d8_c10', 'No, my bag is black.'], ['u5d8_c08', 'Hi! Can I have a pen?'],
+  ['u5x_c02', "It's my book."], ['u5x_c02', 'A book.'], ['u5x_c03', "No, it's Ilora's."], ['u5x_c03', "No, it isn't. It's Ilora's notebook."], ['u5x_c05', 'Under the chair.'],
+  ['u5x_c07', "Oh, here they are!"], ['u5x_c09', 'My phone is blue.'], ['u5x_c09', 'Blue.'], ['u5x_c12', "I'm home."], ['u5x_c13', 'Oh, I have your wallet, Lamir!']]) accepts(id, v);

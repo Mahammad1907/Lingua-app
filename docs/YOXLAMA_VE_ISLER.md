@@ -2,11 +2,18 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **9 dekabr 2026**.
+Son yenilənmə: **10 dekabr 2026**.
 
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 🆕 10 dekabr — Bölmə 5: Dərs 7, Dərs 8 və Bölmə 5 imtahanı (bölmə tam yazıldı)
+- [ ] **Xəritə:** Dərs 6-dan sonra Dərs 7 “Çətirin məndədir!”, Dərs 8 “Bölmə söhbəti”, sonra **Bölmə 5 imtahanı** açılır. Səs faylı yoxdur — ▶ telefonun öz səsi ilə. (Dərs 7 əvvəlki commit-də xəritə siyahısına düşməmişdi — indi `modules.ts`-də var.)
+- [ ] **Dərs 7:** kartlar “Where are you?”, “I'm at home.”, “I have your umbrella!”; vurğu **work** (c06 mesajında) və **cafe** (c07 çatında); c07-dən sonra **at home / at the cafe izahı** sığır? c03 **səsli mesaj** (Zəng ekranı), c11 **Canlı söhbət** (3 mesaj).
+- [ ] **Dərs 7 danışıq/yazı:** “I'm at home.” / “I'm home.” qəbul; “I'm in home.”, “I'm at the home.”, “I at home.” rədd və öz izahı ilə. c09: “I have your umbrella!” qəbul; “I have you umbrella”, “Here it is!” rədd.
+- [ ] **Dərs 8:** öyrətmə kartı (5 cümlə), c05 **rəf səhnəsi** (ağ/qırmızı fincan, qara çanta — sığır, nömrələr kəsilmir?), c06 Canlı söhbət, c11 “Söhbəti sırala”, c13 “İki mesaj”. Yeni söz və izah kartı yoxdur.
+- [ ] **İmtahan:** 14 tapşırıq, ipucu/Kömək yoxdur, c04 otaq səhnəsi; sonda nəticə qrupları (Bu nədir?, Harada?, Rəng, Xahiş, Mesaj).
 
 ### 🆕 9 dekabr — yeni ekranlar “Canlı söhbət” və “Zəng”
 - [ ] **Canlı söhbət (Bölmə 5, Dərs 2, tapşırıq 11 — `u5d2_c11`):** kart başlığı “Söhbət · 1 / 3”, 3 növbə ard-arda gəlir; səhv seçimdə öyrənənin balonu qırmızı və üstündən xətt çəkilmiş olur (səslənmir), qarşı tərəf “Sorry?” (▶) deyir, vərəq söhbəti örtmədən “Yenidən seç” açır; eyni növbədə yenidən seçib bitirəndə tapşırıq yenə səhv sayılır (dərsin sonunda təkrar növbəsinə düşür). 3/3 düz olanda “Əla!” və “TƏLƏFFÜZÜ DİNLƏ” ▶ çipləri görünür. (Bölmə 1 Dərs 5-də “Sorry?” göstərilmir.)
@@ -204,6 +211,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- 10 Dek: **Bölmə 5 tam yazıldı** — Dərs 7 “Çətirin məndədir!”, Dərs 8 “Bölmə söhbəti”, Bölmə 5 imtahanı (14 tapşırıq); D7 və D8 pool-ları; “Bacarıram” 5-7, 5-8; `check-unit5` D8 (yeni söz yoxdur) qaydası. Məzmunu Sonnet agenti yoxladı (qayda 13), düzəlişlərdən sonra yenidən yoxladı. Telefonda yoxlanmayıb; səs faylları yoxdur.
 - 9 Dek: **3 köhnə səhv düzəldildi** (Planım yoxlamasında tapılmışdı): (1) gündəlik təkrarın cavabları bacarıq halqalarına yazılmırdı (açar `::` ilə bölünürdü, düzü `:`); (2) ana səhifədə hook-lar erkən `return`-dən sonra idi (dil/səviyyə dəyişəndə çökə bilərdi); (3) yeni hissənin vaxtı “Nəticə saxlanılır…” zamanı çıxanda itirdi — indi dərs saxlananda yazılır. Telefonda yoxlanmayıb; `check-plan-screen`/`check-personal-plan` bunu qoruyur.
 - 9 Dek: **Planım ekranı** (ağıllı öyrənimin 6-cı addımı): Bu gün / İrəliləyiş, Planı dəyiş, ana səhifə plan sətri, “Bir az da məşq”; `check-plan-screen` (`docs/AGILLI_OYRENIM.md` §4.7). Telefonda yoxlanmayıb.
 - 9 Dek: **Fərdi plan məntiqi** (ağıllı öyrənimin 5-ci addımı) — gündəlik plan, tapşırıq müddətinin ölçülməsi, məqsəd etiketi, həftəlik baxış (`docs/AGILLI_OYRENIM.md` §4.7). Ekranı yoxdur; telefonda yoxlanmayıb.

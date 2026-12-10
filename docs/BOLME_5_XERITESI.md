@@ -89,12 +89,12 @@ Bir gün ərzində: səhər İlora evdə açarını, telefonunu axtarır; Tessa 
 - **Səhv:** “I'm in home”, “I'm at the home”, “Where you are?”, “I have you umbrella”; oxunuş: work → “vork” deyil.
 - **İzah kartı (1):** at home (the yoxdur) ↔ at the café.
 
-### Dərs 8 — Bölmə söhbəti
+### Dərs 8 — Bölmə söhbəti — ✅ yazıldı 10 Dek (`src/data/unit5/lesson8.ts`, bir hissə, 13 ekran; pool 4 tapşırıq `pools.ts`; boşluq tapşırığında öyrənən danışan ola bilmir (kodda `Who`-da 'me' yoxdur) — cavabı başqa personaj verir; Lamir əsas hekayədə işdədir; Sonnet rəyi)
 - **Yeni söz yoxdur.** Müəllim izahı kartı yoxdur.
 - **Məqsəd:** `{F}` ilə görüş: çətiri qaytarır, rəngini soruşur, “Is this your…?”, “Where's…?”, “Can I have…?”. Dərs 1–7 qarışıq, günün sonu.
 - **Ekran:** söhbət, səs, “Səhnədə tap” bir dəfə.
 
-### İmtahan — Bölmə 5 imtahanı
+### İmtahan — Bölmə 5 imtahanı — ✅ yazıldı 10 Dek (`src/data/unit5/exam.ts`, 14 tapşırıq, order 89; Sonnet rəyi)
 - Hər dərsdən (1–7) ən azı bir tapşırıq, 12–15 tapşırıq, yeni söz yoxdur, keçid 70% (ekranda göstərilmir).
 
 ## 3. Pool mövzuları (hər dərsə 3–4, başqa vəziyyət)

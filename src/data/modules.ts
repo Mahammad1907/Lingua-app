@@ -90,7 +90,8 @@ export const modules: Module[] = [
     order: 5,
     phase: 1,
     icon: '🎒',
-    lessonIds: ['a1_en_b5_d1', 'a1_en_b5_d1_2', 'a1_en_b5_d2', 'a1_en_b5_d3', 'a1_en_b5_d3_2', 'a1_en_b5_d4', 'a1_en_b5_d4_2', 'a1_en_b5_d5', 'a1_en_b5_d5_2', 'a1_en_b5_d6'],
+    lessonIds: ['a1_en_b5_d1', 'a1_en_b5_d1_2', 'a1_en_b5_d2', 'a1_en_b5_d3', 'a1_en_b5_d3_2', 'a1_en_b5_d4', 'a1_en_b5_d4_2', 'a1_en_b5_d5', 'a1_en_b5_d5_2', 'a1_en_b5_d6', 'a1_en_b5_d7', 'a1_en_b5_d8'],
+    finalReviewId: 'a1_en_b5_d8',
     hasSpeakingPractice: false,
   },
 ];
