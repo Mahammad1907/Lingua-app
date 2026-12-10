@@ -8,8 +8,8 @@ import { notices, resultTexts, said } from '../unit3/shared';
 const NAMES = String.raw`(?:{NE:G}|elora|alora|illora|{NE:F}|tesa|tessah|{NE:B}|lameer|lamear|lemir|lamia)`;
 const LEAD = String.raw`^(?:(?:hi|hello|oh|sorry|ok(?:ay)?|look|yes|${NAMES})[,!.]?\s*){0,2}`;
 const TAIL = String.raw`(?:[,\s]+${NAMES})?\s*[.!]*$`;
-/** Without yes/look: for answers about a place (“Yes, I'm at home.” is not an answer to “Where are you?”). */
-const LEAD_PLACE = String.raw`^(?:(?:hi|hello|oh|sorry|ok(?:ay)?|${NAMES})[,!.]?\s*){0,2}`;
+/** Without yes: for answers about a place (“Yes, I'm at home.” is not an answer to “Where are you?”). */
+const LEAD_PLACE = String.raw`^(?:(?:hi|hello|oh|sorry|ok(?:ay)?|look|${NAMES})[,!.]?\s*){0,2}`;
 
 /** Small shared mistakes: “What this”, “It's book”, “They is”… — each with its own explanation. */
 const v = (pattern: string, short: string, model: string, reason: string, rule: string, example: string, kind: Variant['kind']): Variant =>
@@ -74,20 +74,20 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'choice', id: 'u5x_c06', number: 6, title: 'Söhbəti tamamla', why: 'İngiliscə glasses cəm sayılır: They’re on the table.',
-      prompt: '{G} eynəyini axtarır, {B:abl} soruşur. Eynək masanın üstündədir.\nHansı cavab uyğundur?',
-      dialog: [{ from: 'G', text: 'Where are my glasses?' }],
+      type: 'choice', id: 'u5x_c06', number: 6, title: 'Söhbəti tamamla', why: 'Açarlar çoxdur: They’re on the chair.',
+      prompt: '{G} açarlarını axtarır, {B:abl} soruşur. Açarlar stulun üstündədir.\nHansı cavab uyğundur?',
+      dialog: [{ from: 'G', text: 'Where are my keys?' }],
       gap: { speaker: 'B', before: '', after: '' },
-      options: ["It's on the table.", "They're on the table.", 'They on the table.'], answer: "They're on the table.",
+      options: ["It's on the chair.", "They're on the chair.", 'They on the chair.'], answer: "They're on the chair.",
       variants: [
-        pick("It's on the table.", 'İngiliscə glasses cəm sayılır — They’re.', ex("They're on the table.", 'Bir əşya — It’s, çox (və glasses) — They’re.', "They're on the table. — eynək; It's on the table. — bir əşya.", "Where are my glasses? — They're on the table."), 'pronoun'),
-        pick('They on the table.', 'are lazımdır: They’re = They are.', ex("They're on the table.", 'They-dən sonra are gəlir.', "They're on the table. — düzdür; They on the table. — olmur.", "Where are my glasses? — They're on the table."), 'be'),
+        pick("It's on the chair.", 'keys çoxdur — They’re.', ex("They're on the chair.", 'Bir əşya — It’s, çox — They’re.', "They're on the chair. — açarlar; It's on the chair. — bir əşya.", "Where are my keys? — They're on the chair."), 'pronoun'),
+        pick('They on the chair.', 'are lazımdır: They’re = They are.', ex("They're on the chair.", 'They-dən sonra are gəlir.', "They're on the chair. — düzdür; They on the chair. — olmur.", "Where are my keys? — They're on the chair."), 'be'),
       ],
     },
     {
       type: 'voice', id: 'u5x_c07', number: 7, title: 'Tapanda de', why: 'Çox əşyanı tapanda: Here they are!',
       prompt: '{F} ayaqqabılarını axtarır. Sən onları çarpayının altında görürsən və barmağınla göstərirsən.\nNə deyirsən?', audio: 'Where are my shoes?', reply: 'Oh, thanks!',
-      rule: said(String.raw`^(?:(?:oh|look|yes|${NAMES})[,!.]?\s*){0,2}(?:here\s+they\s+are|they're\s+here|they\s+are\s+here)${TAIL}`, 'Here they are!'),
+      rule: said(String.raw`^(?:(?:oh|look|yes|${NAMES})[,!.]?\s*){0,2}(?:here\s+they\s+are|they're\s+here|they\s+are\s+here|(?:they're|they\s+are)\s+under\s+the\s+bed)${TAIL}`, 'Here they are!', "They're under the bed."),
       variants: [
         v(String.raw`\bhere\s+it\s+is\b`, 'Ayaqqabılar çoxdur — Here they are!', 'Here they are!', 'Çox əşyanı tapanda they deyilir.', 'Here they are! — çox; Here it is! — bir.', 'Where are my shoes? — Here they are!', 'pronoun'),
         v(String.raw`\bhere\s+you\s+(?:go|are)\b`, 'Here you go. — verəndə; tapanda Here they are!', 'Here they are!', 'Tapıb göstərəndə: Here they are!', 'Here they are! — tapanda; Here you go. — verəndə.', 'Where are my shoes? — Here they are!', 'reply'),
@@ -128,14 +128,14 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'choice', id: 'u5x_c11', number: 11, title: 'Söhbəti tamamla', why: '{G:gen} şarj cihazı yoxdur: Sorry, I don\'t have a charger.',
-      prompt: 'Qatarda {F} {G:abl} şarj cihazı istəyir. {G:gen} şarj cihazı evdə qalıb.\nHansı cavab uyğundur?',
-      dialog: [{ from: 'F', text: 'Can I have a charger, please?' }],
+      type: 'choice', id: 'u5x_c11', number: 11, title: 'Söhbəti tamamla', why: '{G:gen} kitabı yanında yoxdur: Sorry, I don\'t have a book.',
+      prompt: 'Qatarda {F} {G:abl} kitab istəyir. {G:gen} kitabı evdə qalıb.\nHansı cavab uyğundur?',
+      dialog: [{ from: 'F', text: 'Can I have a book, please?' }],
       gap: { speaker: 'G', before: '', after: '' },
-      options: ['Sure. Here you go.', "Sorry, I don't have a charger.", "No, it isn't."], answer: "Sorry, I don't have a charger.",
+      options: ['Sure. Here you go.', "Sorry, I don't have a book.", "No, it isn't."], answer: "Sorry, I don't have a book.",
       variants: [
-        pick('Sure. Here you go.', '{G:gen} şarj cihazı yanında deyil — verə bilməz.', ex("Sorry, I don't have a charger.", 'Əşya yoxdursa: Sorry, I don’t have…', "Sorry, I don't have a charger. — yoxdur; Sure. Here you go. — var.", "Can I have a charger, please? — Sorry, I don't have a charger."), 'situation'),
-        pick("No, it isn't.", 'No, it isn’t. — Is this…? sualının cavabıdır.', ex("Sorry, I don't have a charger.", 'Xahişə “yoxdur” deyəndə: Sorry, I don’t have…', "Can I have…? — Sorry, I don't have…; Is this…? — No, it isn't.", "Can I have a charger, please? — Sorry, I don't have a charger."), 'reply'),
+        pick('Sure. Here you go.', '{G:gen} kitabı yanında deyil — verə bilməz.', ex("Sorry, I don't have a book.", 'Əşya yoxdursa: Sorry, I don’t have…', "Sorry, I don't have a book. — yoxdur; Sure. Here you go. — var.", "Can I have a book, please? — Sorry, I don't have a book."), 'situation'),
+        pick("No, it isn't.", 'No, it isn’t. — Is this…? sualının cavabıdır.', ex("Sorry, I don't have a book.", 'Xahişə “yoxdur” deyəndə: Sorry, I don’t have…', "Can I have…? — Sorry, I don't have…; Is this…? — No, it isn't.", "Can I have a book, please? — Sorry, I don't have a book."), 'reply'),
       ],
     },
     {
