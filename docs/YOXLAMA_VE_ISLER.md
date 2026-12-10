@@ -211,6 +211,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- 10 Dek: istifadəçi **ekran sırasını** (Situasiya cavabı → Boşluq → Mesaj yazısı → Tərcüməçi ol → Missiya → Mesajı düzəlt) və **“hər bölməyə 1 mövzu ekranı”** qaydasını təsdiqlədi — `docs/EKRAN_STRATEGIYASI.md` §11–12.
 - 10 Dek: **Bölmə 5 tam yazıldı** — Dərs 7 “Çətirin məndədir!”, Dərs 8 “Bölmə söhbəti”, Bölmə 5 imtahanı (14 tapşırıq); D7 və D8 pool-ları; “Bacarıram” 5-7, 5-8; `check-unit5` D8 (yeni söz yoxdur) qaydası. Məzmunu Sonnet agenti yoxladı (qayda 13), düzəlişlərdən sonra yenidən yoxladı. Telefonda yoxlanmayıb; səs faylları yoxdur.
 - 9 Dek: **3 köhnə səhv düzəldildi** (Planım yoxlamasında tapılmışdı): (1) gündəlik təkrarın cavabları bacarıq halqalarına yazılmırdı (açar `::` ilə bölünürdü, düzü `:`); (2) ana səhifədə hook-lar erkən `return`-dən sonra idi (dil/səviyyə dəyişəndə çökə bilərdi); (3) yeni hissənin vaxtı “Nəticə saxlanılır…” zamanı çıxanda itirdi — indi dərs saxlananda yazılır. Telefonda yoxlanmayıb; `check-plan-screen`/`check-personal-plan` bunu qoruyur.
 - 9 Dek: **Planım ekranı** (ağıllı öyrənimin 6-cı addımı): Bu gün / İrəliləyiş, Planı dəyiş, ana səhifə plan sətri, “Bir az da məşq”; `check-plan-screen` (`docs/AGILLI_OYRENIM.md` §4.7). Telefonda yoxlanmayıb.

@@ -135,3 +135,18 @@ Köhnə tapşırıqlar silinmir, **çevrilir**: eyni cümlə və eyni bacarıq q
 - **Canlı söhbət** (`match`, `mode: 'reply'`) və **Zəng** (`choice` + `audio`, yalnız `callKind` olan tapşırıq) maketi təsdiqləndi: `docs/previews/ekranlar/antigravity-maket.html` (v2, commit `c7eefa9`; şəkil `antigravity-maket.png`). Claude və Antigravity maketləri birləşdirildi: görünüş koddan (Antigravity), davranış (növbə-növbə, personaj reaksiyası “Sorry?” / “Oh, OK!”, zəngin öz başlığı) Claude-dan.
 - Kodu Antigravity yazır (tapşırıq: `docs/previews/ekranlar/ANTIGRAVITY_KOD_PROMPT.md`), sonda Claude bir Opus agentlə yoxlayır.
 - Sonraya: təkrar dinləmədə 0.75x; Zəng → “özün cavab ver” zənciri (Missiya); təkrarda 3-cü növbə səslə; səhv yaddaşına görə distraktor (ayrıca yoxlama ilə).
+
+## 11. Qərar — növbəti ekranların sırası (istifadəçi təsdiqlədi, 10 Dek 2026)
+Claude və Antigravity təklifləri birləşdirildi. Sıra (mötərizədə — indiki tapşırıqlardan neçəsinə uyğun gəlir):
+1. **Situasiya cavabı** (~140) — vəziyyət verilir, öyrənən özü cavab qurur.
+2. **Boşluq tamamla** (~86) — mövcud `gap` rejimi genişlənir.
+3. **Mesaj yazısı** (41, söz daşlarını əvəz edir) — Bölmə 1–2-də söz zolağı açıq qalır.
+4. **Tərcüməçi ol** (49).
+5. **Missiya** — dərsin sonunda 2–3 ekran bir hekayədə (§5).
+6. **Mesajı düzəlt** — yalnız təkrarda.
+- “Kim düz deyir?” çıxarıldı. `repeat` (25) tələffüz məşqi kimi qalır. `order` mövcud boşluq rejimi ilə işlənir. Uyğunlaşma (adaptivlik) əvvəlcə yalnız gündəlik təkrarda.
+- Müxtəliflik: ekrana kontekst “dərisi”; `check-screens` qaydaları — eyni ekran ard-arda iki dəfə gəlmir, dərsdə ≥5 növ, bir ekran ≤30%.
+- Hər yeni ekran: əvvəl maket, təsdiq, sonra kod (AGENTS qayda 8).
+
+## 12. Qayda — hər bölməyə öz mövzu ekranı (istifadəçi təsdiqlədi, 10 Dek 2026)
+Hər bölmədə **1 mövzu ekranı** olur — bölmənin mövzusuna uyğun, kodla çəkilmiş səhnə (Bölmə 5-in itmiş əşyalar rəfi və otağı kimi; şəkil faylı yox — tətbiqin ölçüsü böyümür, AGENTS qayda 16). Yeni ekran növü deyil: mövcud tapşırıq növünün (məs. “Səhnədə tap”) bölməyə xas səhnəsidir. Hər yeni səhnə əvvəl maketlə təsdiqlənir. Bölmə 1–4-ə sonradan əlavə olunur.
