@@ -144,4 +144,22 @@ export const unit5Pools: Record<string, TaskWithReview[]> = {
       reply(matchTask('Cavab cütü', 'Hər suala uyğun cavab tapıldı.', [{ en: 'Can I have a tea, please?', az: 'Sure!', from: 'B' }, { en: 'Is this your bag?', az: "No, it isn't.", from: 'G' }, { en: 'Where are my keys?', az: "They're in your bag.", from: 'F' }], ["It's black."],
         'Can I have — xahiş, Is this…? — Yes/No, Where — yer.', 'Can I have a tea, please? — Sure!', 'Can I have a tea, please? — Sure!', 'Ofisdə hər kəs bir şey deyir: {B}, {G} və {F}.\nHər suala cavabını qoş.'))),
   ],
+  // Dərs 7 — Where are you? · I'm at home. · I have your umbrella! · work · cafe. Vəziyyətlər: {G} ilə mesaj (işdədir); {B} ilə mesaj (evdədir); açarı tapmaq.
+  a1_en_b5_d7: [
+    task('b5_d7_p1',
+      choiceTask('Cavabı seç', 'İşdə — at work, the olmadan.', '{G} işdədir. {F} ona yazır: “Where are you?”\n{G} nə yazır?', ["I'm at the work.", "I'm at work.", "I'm in work."], "I'm at work.",
+        { "I'm at the work.": ['work-dan əvvəl the yoxdur: at work.', 'article'], "I'm in work.": ['İşdə — at: at work.', 'preposition'] }, ex("I'm at work.", 'at home, at work — the olmadan.', "I'm at work. — düzdür; I'm at the work. — olmur.", "Where are you? — I'm at work."), { hint: 'Yerdən əvvəl hansı söz gəlir? the lazımdırmı?' }),
+      choiceTask('Cavabı seç', 'Evdə — at home, the olmadan.', '{B} evdədir. {G} ona yazır: “Where are you?”\n{B} nə yazır?', ["I'm in home.", "I'm at the home.", "I'm at home."], "I'm at home.",
+        { "I'm in home.": ['Evdə — at: at home.', 'preposition'], "I'm at the home.": ['home-dan əvvəl the yoxdur: at home.', 'article'] }, ex("I'm at home.", 'at home — the olmadan.', "I'm at home. — düzdür; I'm in home. — olmur.", "Where are you? — I'm at home."), { hint: 'Yerdən əvvəl hansı söz gəlir? the lazımdırmı?' })),
+    task('b5_d7_p2',
+      choiceTask('Cavabı seç', 'Açar səndədir: Yes, I have your key!', '{B} sənə yazır: “Do you have my key?”\nOnun açarı sənin çantandadır. Nə yazırsan?', ['Yes, I have my key!', 'Yes, I have your key!', 'Yes, I have you key!'], 'Yes, I have your key!',
+        { 'Yes, I have my key!': ['Açar onundur — your.', 'possessive'], 'Yes, I have you key!': ['“Sənin” — your, you yox.', 'possessive'] }, ex('Yes, I have your key!', 'Açar onundur, səndədir: I have your key!', 'I have your key! — onun açarı; I have my key! — öz açarın.', 'Do you have my key? — Yes, I have your key!'), { hint: 'Açar kimindir? “Sənin” ingiliscə necədir?' }),
+      choiceTask('Cavabı seç', 'Çətir səndədir: Yes, I have your umbrella!', '{F} sənə yazır: “Do you have my umbrella?”\nOnun çətiri sənin maşınındadır. Nə yazırsan?', ['Yes, I have your umbrella!', 'Yes, it is!', 'Yes, I have my umbrella!'], 'Yes, I have your umbrella!',
+        { 'Yes, I have my umbrella!': ['Çətir onundur — your.', 'possessive'], 'Yes, it is!': ['Yes, it is. — Is this…? sualının cavabıdır.', 'reply'] }, ex('Yes, I have your umbrella!', 'Çətir onundur, səndədir: I have your umbrella!', 'Do you have…? — Yes, I have…; Is this…? — Yes, it is.', 'Do you have my umbrella? — Yes, I have your umbrella!'), { hint: 'Çətir kimindir — sənin, yoxsa onun? Ona “sənin çətirin” deyirsən: your.' })),
+    task('b5_d7_p3',
+      reply(matchTask('Mesajlara cavab', 'Hər mesaja uyğun cavab tapıldı.', [{ en: 'Where are you?', az: "I'm at the cafe.", from: 'G' }, { en: 'Do you have my key?', az: 'Yes, I have your key!', from: 'B' }, { en: 'What color is your key?', az: "It's black.", from: 'F' }], ["I'm fine, thanks."],
+        'Where — yer, Do you have…? — have ilə cavab, What color — rəng.', "Where are you? — I'm at the cafe.", "Where are you? — I'm at the cafe.", 'Sən kafedəsən. Telefonuna üç mesaj gəlir: {G}, {B} və {F} yazıb.\nHər mesaja uyğun cavabı seç.')),
+      reply(matchTask('Mesajlara cavab', 'Hər mesaja uyğun cavab tapıldı.', [{ en: 'Where are you?', az: "I'm at home.", from: 'F' }, { en: 'Do you have my umbrella?', az: 'Yes, I have your umbrella!', from: 'B' }, { en: 'Is this your pen?', az: 'Yes, it is! Thanks!', from: 'G' }], ["It's black."],
+        'Where are you? — yer, Do you have…? — have ilə cavab, Is this…? — Yes, it is.', "Where are you? — I'm at home.", "Where are you? — I'm at home.", 'Axşam evdəsən. Telefonuna üç mesaj gəlir: {F}, {B} və {G} yazıb ({G} qələmin şəklini də göndərib).\nHər mesaja uyğun cavabı seç.'))),
+  ],
 };

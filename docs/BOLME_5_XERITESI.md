@@ -80,7 +80,7 @@ Bir gün ərzində: səhər İlora evdə açarını, telefonunu axtarır; Tessa 
 - **Səhv:** “Give me pen” (kobud), “Can I a pen?”, “Can I have pen?”, “Can I take a pen?” (götürə bilərəm kalkası), “Here is go”, verəndə “Here it is!”. Qəbul olunan variant: “Here you are.”
 - **İzah kartı (1):** Can I have…? = nəzakətli xahiş (“… olar?”); can-ın “bacarmaq” mənası sonra (Bölmə 10); izah kartında “sonra öyrənəcəksən”.
 
-### Dərs 7 — Mesaj: çətirin məndədir! (Where are you?)
+### Dərs 7 — Mesaj: çətirin məndədir! (Where are you?) — ✅ yazıldı 10 Dek (`src/data/unit5/lesson7.ts`, bir hissə, pool `pools.ts`; yazılış **cafe** — tətbiqin söz yoxlaması yalnız a–z hərflərini tanıyır, “café” də qəbul olunur; izah c07-dən sonra; Sonnet rəyi)
 - **Kart (3):** Where are you? · I'm at home. · I have your umbrella!
 - **Vurğu (2):** work (at work) · café (at the café) — home kartda
 - **Götürür → Əlavə edir:** Dərs 6-nın kafesi — İlora çətirini orada unudub (Dərs 1: umbrella; Dərs 5: rəfdə yox idi, rəngi qırmızı — “My umbrella is red.”) → at-ın yeni mənası (yerdə: at home, at work, at the café) və mesajla razılaşmaq.
