@@ -5,6 +5,7 @@ import { designLessons } from './designLessons';
 import type { DesignLesson, ExplainCard } from './designLessonTypes';
 import { unit4RuleMeta } from './unit4/aggregate';
 import { unit5RuleMeta } from './unit5/aggregate';
+import { unit6RuleMeta } from './unit6/aggregate';
 import { ordinal } from '../utils/ordinal';
 
 export type RuleTopic = 'polite' | 'order' | 'questions' | 'short' | 'sound' | 'numbers' | 'letters' | 'country';
@@ -58,6 +59,7 @@ export const RULE_META: Record<string, { title: string; eg: string; topic: RuleT
   u3d6_c04t: { title: 'Harada yaşadığımı necə deyim?', eg: "I live in Baku.", topic: 'order' },
   ...unit4RuleMeta,
   ...unit5RuleMeta,
+  ...unit6RuleMeta,
   u3d7_c06t: { title: 'Dil sualına necə cavab verim?', eg: "Yes, I do. · No, I don't.", topic: 'short' },
 };
 

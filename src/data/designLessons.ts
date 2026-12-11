@@ -9,10 +9,11 @@ import { unit2Exam, unit2Lessons } from './unit2';
 import { unit3Exam, unit3Lessons } from './unit3';
 import { unit4Exam, unit4Lessons } from './unit4';
 import { unit5Exam, unit5Lessons } from './unit5';
+import { unit6Exam, unit6Lessons } from './unit6';
 import { withExplains } from './explainCards';
 import { withKindTags } from './errorKindTags';
 
 // Müəllim izahı cards are added to every lesson here (src/data/explainCards.ts, 21 Nov 2026).
 // Lesson 1 gets its repeat pool here (the pools live in unit1/pools.ts).
-export const designLessons: DesignLesson[] = [{ ...lesson1Design, pool: unit1Pools[lesson1Design.id] }, ...unit1Lessons, ...unit1Exam, ...unit2Lessons, ...unit2Exam, ...unit3Lessons, ...unit3Exam, ...unit4Lessons, ...unit4Exam, ...unit5Lessons, ...unit5Exam].map(withExplains).map(withKindTags);
+export const designLessons: DesignLesson[] = [{ ...lesson1Design, pool: unit1Pools[lesson1Design.id] }, ...unit1Lessons, ...unit1Exam, ...unit2Lessons, ...unit2Exam, ...unit3Lessons, ...unit3Exam, ...unit4Lessons, ...unit4Exam, ...unit5Lessons, ...unit5Exam, ...unit6Lessons, ...unit6Exam].map(withExplains).map(withKindTags);
 export const getDesignLesson = (id: string) => designLessons.find(l => l.id === id);

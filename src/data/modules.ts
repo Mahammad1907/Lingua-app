@@ -94,6 +94,20 @@ export const modules: Module[] = [
     finalReviewId: 'a1_en_b5_d8',
     hasSpeakingPractice: false,
   },
+  {
+    id: 'module_6',
+    title: 'Food and drink',
+    titleAz: 'Yemək və içki',
+    description: '8 dərs: çay yoxsa qəhvə, sevirəm və sevmirəm, meyvələr, acmışam, kafedə sifariş, süfrədə, ən sevdiyin yemək və bölmə söhbəti',
+    language: 'en',
+    level: 'A1',
+    order: 6,
+    phase: 1,
+    icon: '☕',
+    lessonIds: ['a1_en_b6_d1', 'a1_en_b6_d2', 'a1_en_b6_d3', 'a1_en_b6_d4', 'a1_en_b6_d5', 'a1_en_b6_d6', 'a1_en_b6_d7', 'a1_en_b6_d8'],
+    finalReviewId: 'a1_en_b6_d8',
+    hasSpeakingPractice: false,
+  },
 ];
 
 // ═══════════════════════════════════════

@@ -45,6 +45,14 @@ export const CAN_DO: Record<string, string> = {
   '5-6': 'Nəzakətlə bir şey istəyə, verə və ya “yoxdur” deyə bilirəm.',
   '5-7': 'Mesajla harada olduğumu soruşub deyə, əşyanın məndə olduğunu deyə bilirəm.',
   '5-8': 'Əşyanın kimin olduğunu, rəngini və yerini deyə, nəzakətlə istəyə və mesajla yaza bilirəm.',
+  '6-1': 'Təklif olunan içkini seçə və ya nəzakətlə “yox, sağ ol” deyə bilirəm.',
+  '6-2': 'Nəyi sevdiyimi və sevmədiyimi deyə, başqasından soruşa bilirəm.',
+  '6-3': 'Hansı meyvəni sevdiyimi və meyvənin nə olduğunu deyə bilirəm.',
+  '6-4': 'Ac və ya susuz olduğumu deyə, evdə yemək olub-olmadığını soruşa bilirəm.',
+  '6-5': 'Kafedə yemək və içki istəyə, “başqa bir şey?” sualına cavab verə bilirəm.',
+  '6-6': 'Yeməyi tərifləyə, doyduğumu deyib nəzakətlə imtina edə bilirəm.',
+  '6-7': 'Mesajla ən sevdiyim yeməyi və içkini yaza, soruşa bilirəm.',
+  '6-8': 'Süfrədə və kafedə yemək-içki haqqında danışa, mesajla yaza bilirəm.',
 };
 
 /** Short form for the section-end tiles (2–4 words): what the learner can do now. The full sentence stays in the lesson
@@ -67,6 +75,14 @@ export const CAN_DO_SHORT: Record<string, string> = {
   '5-6': 'Xahiş edirəm',
   '5-7': 'Harada olduğumu deyirəm',
   '5-8': 'Əşyalar haqqında danışıram',
+  '6-1': 'İçki seçirəm',
+  '6-2': 'Sevdiyimi deyirəm',
+  '6-3': 'Meyvələri deyirəm',
+  '6-4': 'Acdığımı deyirəm',
+  '6-5': 'Kafedə sifariş edirəm',
+  '6-6': 'Yeməyi tərifləyirəm',
+  '6-7': 'Sevimli yeməyimi yazıram',
+  '6-8': 'Yemək haqqında danışıram',
 };
 
 export const canDoFor = (unit: number, number: number) => CAN_DO[`${unit}-${number}`];
