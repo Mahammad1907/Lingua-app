@@ -12,9 +12,9 @@ export const TAIL = String.raw`(?:[,\s]+${NAMES})?\s*[.!]*$`;
 export const v = (pattern: string, short: string, model: string, reason: string, rule: string, example: string, kind: Variant['kind']): Variant =>
   ({ match: { pattern }, short, explain: ex(model, reason, rule, example), kind });
 
-/** “I like coffee.”, “Yes, I like coffee.”, “Yes, please. I like sugar.”, “Oh, I really like tea, Ilora!” */
+/** “I like coffee.”, “Yes, I like coffee.”, “Yes, please. I like sugar.”, “Yes, thanks. I like sugar.”, “Sure. I like sugar.”, “Oh, I really like tea, Ilora!” */
 export const like = (thing: string) =>
-  String.raw`${LEAD}(?:(?:yes|ok(?:ay)?)[,!.]?\s*(?:please[,!.]?\s*|i\s+do[,!.]?\s*)?)?i\s+(?:really\s+)?like\s+${thing}${TAIL}`;
+  String.raw`${LEAD}(?:(?:yes|sure|ok(?:ay)?|thanks|thank\s+you)[,!.]?\s*(?:(?:please|thanks|thank\s+you|i\s+do)[,!.]?\s*)?)?i\s+(?:really\s+)?like\s+${thing}${TAIL}`;
 /** “I don't like milk.”, “No, thanks. I don't like milk.”, “Sorry, I don't like milk.” */
 export const dontLike = (thing: string) =>
   String.raw`${LEAD}(?:no[,!.]?\s*(?:thanks|thank\s+you)?[,!.]?\s*)?(?:sorry[,!.]?\s*)?(?:no[,!.]?\s*i\s+don't[,!.]?\s*)?i\s+(?:don't|do\s+not)\s+like\s+${thing}${TAIL}`;

@@ -23,4 +23,11 @@ module.exports = [
   ['u6x_c11', 'A salad, please.'], ['u6x_c11', 'Yes! Can I have a salad, please?'],
   ['u6x_c13', "No, thank you. I'm full."], ['u6x_c13', "It's delicious! No, thanks. I'm full."], ['u6x_c13', "I'm full, thanks."],
   ['u6x_c14', 'My favourite food is cake!'], ['u6x_c14', 'My favorite food is dolma.'], ['u6x_c14', 'My favorite food is pizza. And you?'],
+  // 11 Dec review (9b): more right answers.
+  ['u6d2_c09', 'Yes, thanks. I like sugar.'], ['u6d2_c09', 'Sure. I like sugar.'], ['u6d4_c07', "Yes, thanks. I'm hungry."], ['u6d4_c07', "Thanks! I'm hungry."],
+  ['u6d4_c10', "Water, thanks. I'm thirsty."], ['u6d4_c10', "Can I have water, please? I'm thirsty."], ['u6d5_c12', 'Yes, please. A salad.'], ['u6d5_c12', 'Yes, please, a salad.'],
+  ['u6d8_c06', 'Yes, please. A sandwich.'], ['u6d6_c11', "Thanks, I'm full."], ['u6d6_c11', "No, I'm full, thanks."], ['u6d6_c11', "Sorry, I'm full."],
+  ['u6d6_c11', "No, thanks. I'm full. It's delicious!"], ['u6d6_c08', "Thanks, I'm full."], ['u6d8_c12', "Sorry, I'm full."], ['u6x_c13', "Thanks, I'm full."],
+  ['u6d7_c11', "My favorite food is pizza. What's your favorite food?"], ['u6x_c14', "My favorite food is pizza. What's your favorite food?"],
+  ['u6d8_c11', "My favorite drink is tea. What's your favorite drink?"], ['u6x_c11', 'Salad, please.'],
 ];

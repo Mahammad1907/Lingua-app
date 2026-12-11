@@ -2,11 +2,19 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **10 dekabr 2026**.
+Son yenilənmə: **11 dekabr 2026**.
 
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 🆕 11 dekabr — Bölmə 6 “Yemək və içki”: 8 dərs və imtahan (səs yoxdur)
+- [ ] **Xəritə:** Bölmə 5 imtahanından sonra Bölmə 6 açılır (test girişi `[1, 2, 3, 4, 5, 6]`): Dərs 1 “Çay, yoxsa qəhvə?”, 2 “Qəhvə sevirəm”, 3 “Bazarda”, 4 “Acmışam”, 5 “Kafedə”, 6 “Çox dadlıdır!”, 7 “Ən sevdiyin yemək”, 8 “Bölmə söhbəti”, sonra **Bölmə 6 imtahanı**. Hamısı bir hissəlidir (giriş ekranından başqa 10–12 ekran). Səs faylı yoxdur — ▶ telefonun öz səsi ilə. Ana səhifədə Bölmə 6-nın şəkli hələ köhnə yer tutucudur (saat) — gözlənilən.
+- [ ] **Kartlar və izahlar:** Dərs 1 “Tea or coffee?”, “Coffee, please.”, “No, thanks.” + seçim sualı izahı; Dərs 2 “I like coffee.”, “I don't like milk.”, “Do you like tea?” + izah; Dərs 3 “I like apples.”, “It's an orange.” + izah; Dərs 4 “I'm hungry.”, “I'm thirsty.” + izah; Dərs 5 “Anything else?”, “That's all, thanks.” (izah yoxdur); Dərs 6 “It's delicious!”, “I'm full.” (izah yoxdur); Dərs 7 “What's your favorite food?”, “My favorite drink is tea.” + favorite / favourite izahı; Dərs 8 öyrətmə kartı (6 cümlə). İzah kartları sığır, sürüşmə yoxdur?
+- [ ] **Vurğu (yeni söz tapşırığın içində):** Dərs 5 sandwich (c03), salad (c08 dialoqunda); Dərs 6 soup (c02), cake (c08 çatında); Dərs 7 pizza (c06), chocolate (c08). Toxunanda məna pəncərəsi, söz Lüğətim-də?
+- [ ] **Danışıq/yazı — qəbul:** “Coffee, please.”, “A coffee, please.”, “No, thank you.”, “Yes, I do.”, “I'm full, thanks.”, “That's it, thanks.”, “My favourite food is cake!” (Britaniya yazılışı da). **Rədd və öz izahı ilə:** “Yes, please.” (seçim sualına), “I not like milk”, “I am like apples”, “I hungry”, “It's all, thanks”, “Can I a salad?”, “I full”, “My favorite food pizza”.
+- [ ] **İki mesaj** (Dərs 5 c11, Dərs 7 c08, Dərs 8 c13): iki sahə ayrıca yoxlanır, biri boş qalanda “boş” sayılır?
+- [ ] **İmtahan:** 15 tapşırıq, ipucu/Kömək yoxdur; sonda nəticə qrupları (Təklif və seçim, Sevirəm/sevmirəm, Acam/susamışam/doymuşam, Kafedə, Tərif və ən sevdiyin).
 
 ### 🆕 10 dekabr — Bölmə 5-in səsləri (tətbiqdə hələ yoxdur)
 - [ ] Bölmə 5-in 624 səsi yaradıldı → `audio-remote/unit5/` (tətbiqin içində deyil, yükləmə sistemi gözlənilir). Qulaqla bir neçə faylı dinlə (Lamir, İlora, Tessa adları; “cafe”, “work”, “charger”) — kompüterdə açılır. Tətbiqdə Bölmə 5 hələ telefonun öz səsi ilə oxuyur.

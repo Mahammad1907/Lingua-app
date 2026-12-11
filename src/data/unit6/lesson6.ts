@@ -18,9 +18,9 @@ const IT_IS = String.raw`(?:it's|it\s+is)\s+(?:really\s+)?delicious`;
 /** “It's delicious!”, “Oh, it's delicious!”, “Yes! It's delicious!” */
 const DELICIOUS = String.raw`${LEAD}(?:yes[,!.]?\s*)?${IT_IS}${TAIL}`;
 /** “No, thanks. I'm full.”, “I'm full, thanks.”, “It's delicious! No, thanks. I'm full.” */
-const FULL = String.raw`${LEAD}(?:${IT_IS}[,!.]?\s*)?(?:no[,!.]?\s*(?:thanks|thank\s+you)[,!.]?\s*)?${AM}full(?:[,!.]?\s*(?:thanks|thank\s+you))?${TAIL}`;
+const FULL = String.raw`${LEAD}(?:${IT_IS}[,!.]?\s*)?(?:(?:no|sorry)[,!.]?\s*)?(?:(?:thanks|thank\s+you)[,!.]?\s*)?${AM}full(?:[,!.]?\s*(?:thanks|thank\s+you))?(?:[,!.]?\s*${IT_IS})?${TAIL}`;
 /** “Soup?” when you are hungry: “Yes, please. I'm hungry.” */
-const HUNGRY = String.raw`${LEAD}(?:(?:yes|ok(?:ay)?)[,!.]?\s*(?:please[,!.]?\s*)?)?${AM}hungry${TAIL}`;
+const HUNGRY = String.raw`${LEAD}(?:(?:yes|sure|ok(?:ay)?|thanks|thank\s+you)[,!.]?\s*(?:(?:please|thanks|thank\s+you)[,!.]?\s*)?)?${AM}hungry${TAIL}`;
 
 /** “I'm full.” when you say no to more food. */
 const fullMistakes = (model: string, example: string): Variant[] => [
@@ -117,7 +117,7 @@ export const lesson6: DesignLesson = {
     },
     {
       type: 'choice', id: 'u6d6_c07', number: 7, title: 'Dinlə və anla', why: 'It’s delicious! — “çox dadlıdır!”', hint: 'delicious, full, hungry — hansını eşidirsən?',
-      prompt: '{F} nənənin plovunu dadır və {G:dat} deyir.\n{F} nə deyir?', audio: "Oh, it's delicious!",
+      prompt: '{G} nənənin plovunu dadır və {F:dat} deyir.\n{G} nə deyir?', audio: "Oh, it's delicious!",
       options: ['Doymuşam.', 'Çox dadlıdır!', 'Acmışam.'], answer: 'Çox dadlıdır!',
       variants: [
         pick('Doymuşam.', 'Doymuşam — I’m full. Səsdə It’s delicious! var.', ex('Çox dadlıdır!', 'delicious — çox dadlı; full — tox.', "It's delicious! — çox dadlıdır!; I'm full. — doymuşam.", "Oh, it's delicious!"), 'hearing'),
@@ -125,11 +125,11 @@ export const lesson6: DesignLesson = {
       ],
       review: {
         title: 'Dinlə və anla', why: 'I’m full. — “doymuşam”.', hint: 'delicious, full, hungry — hansını eşidirsən?',
-        prompt: 'Restoranda {B} yeməyini bitirir. Ofisiant ona yenə çörək təklif edir.\n{B} nə deyir?', audio: "No, thanks. I'm full.",
-        options: ['Çox dadlıdır!', 'Acmışam.', 'Yox, sağ ol. Doymuşam.'], answer: 'Yox, sağ ol. Doymuşam.',
+        prompt: 'Restoranda ofisiant {B:dat} yenə çörək təklif edir.\n{B} nə deyir?', audio: "No, thanks. I'm full.",
+        options: ['Çox dadlıdır!', 'Yox, sağ ol. Acmışam.', 'Yox, sağ ol. Doymuşam.'], answer: 'Yox, sağ ol. Doymuşam.',
         variants: [
           pick('Çox dadlıdır!', 'Çox dadlıdır — It’s delicious! Səsdə I’m full. var.', ex('Yox, sağ ol. Doymuşam.', 'full — tox; delicious — çox dadlı.', "I'm full. — doymuşam; It's delicious! — çox dadlıdır!", "No, thanks. I'm full."), 'hearing'),
-          pick('Acmışam.', 'Acmışam — I’m hungry. Səsdə I’m full. var.', ex('Yox, sağ ol. Doymuşam.', 'full — tox; hungry — ac.', "I'm full. — doymuşam; I'm hungry. — acmışam.", "No, thanks. I'm full."), 'hearing'),
+          pick('Yox, sağ ol. Acmışam.', 'Acmışam — I’m hungry. Səsdə I’m full. var.', ex('Yox, sağ ol. Doymuşam.', 'full — tox; hungry — ac.', "I'm full. — doymuşam; I'm hungry. — acmışam.", "No, thanks. I'm full."), 'hearing'),
         ],
       },
     },
@@ -158,9 +158,9 @@ export const lesson6: DesignLesson = {
       review: {
         title: 'Söhbət', why: '{F:gen} hər sözünə uyğun cavab verdin.',
         prompt: '{F:gen} evində axşam yeməyidir. {F} sənə suallar verir.\nHər sözünə uyğun cavabı seç.',
-        rows: [{ en: 'More tea?', az: "No, thanks. I'm full.", from: 'F' }, { en: 'Cake?', az: 'Yes, please.', from: 'F' }, { en: 'Do you like the cake?', az: "Yes, I do. It's delicious!", from: 'F' }],
+        rows: [{ en: 'Cake?', az: 'Yes, please.', from: 'F' }, { en: 'Do you like the cake?', az: "Yes, I do. It's delicious!", from: 'F' }, { en: 'More tea?', az: "No, thanks. I'm full.", from: 'F' }],
         extra: ["I'm too!"],
-        variants: [other('Bir cavab yerində deyil.', ex("More tea? — No, thanks. I'm full.; Cake? — Yes, please.; Do you like the cake? — Yes, I do. It's delicious!", 'Doymusansa — No, thanks. I’m full.; təklifə — Yes, please.; Do you like…? — Yes, I do.', "More tea? — No, thanks. I'm full.", "Do you like the cake? — Yes, I do. It's delicious!"))],
+        variants: [other('Bir cavab yerində deyil.', ex("Cake? — Yes, please.; Do you like the cake? — Yes, I do. It's delicious!; More tea? — No, thanks. I'm full.", 'Təklifə — Yes, please.; Do you like…? — Yes, I do.; doymusansa — No, thanks. I’m full.', "Do you like the cake? — Yes, I do. It's delicious!", "More tea? — No, thanks. I'm full."))],
       },
     },
     {

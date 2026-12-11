@@ -14,6 +14,6 @@ module.exports = (rejects, find, rejectsField) => {
   rejects('u6d8_c12', 'No, thanks. I full.');
   rejects('u6d8_c12', "Yes, I'm hungry.");
   rejectsField('u6d8_c13', 'u6d8_c13a', 'Yes, I am.');
-  rejectsField('u6d8_c13', 'u6d8_c13b', 'What your favorite food?');
-  rejectsField('u6d8_c13', 'u6d8_c13b', "What's your favorite drink?");
+  rejectsField('u6d8_c13', 'u6d8_c13b', 'What your favorite drink?');
+  rejectsField('u6d8_c13', 'u6d8_c13b', "What's your favorite food?");
 };

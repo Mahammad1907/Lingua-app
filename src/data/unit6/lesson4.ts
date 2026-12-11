@@ -13,10 +13,10 @@ import { LEAD, SECTION, TAIL, v } from './shared';
 
 const AM = String.raw`(?:i'm|i\s+am)\s+(?:really\s+)?`;
 /** “I'm hungry.”, “Yes, please. I'm hungry.”, “Oh, I'm hungry, Ilora!” */
-const HUNGRY = String.raw`${LEAD}(?:(?:yes|ok(?:ay)?)[,!.]?\s*(?:please[,!.]?\s*)?)?${AM}hungry${TAIL}`;
+const HUNGRY = String.raw`${LEAD}(?:(?:yes|sure|ok(?:ay)?|thanks|thank\s+you)[,!.]?\s*(?:(?:please|thanks|thank\s+you)[,!.]?\s*)?)?${AM}hungry${TAIL}`;
 /** “Water, please. I'm thirsty.” or “I'm thirsty. Water, please.” */
 const thirstyFor = (thing: string) =>
-  String.raw`${LEAD}(?:(?:a\s+)?${thing}(?:[,\s]+please)?[,!.]?\s*${AM}thirsty|${AM}thirsty[,!.]?\s*(?:a\s+)?${thing}(?:[,\s]+please)?)${TAIL}`;
+  String.raw`${LEAD}(?:(?:(?:can|could)\s+i\s+have\s+)?(?:a\s+)?${thing}(?:[,\s]+(?:please|thanks|thank\s+you))?[,!.?]?\s*${AM}thirsty|${AM}thirsty[,!.]?\s*(?:(?:can|could)\s+i\s+have\s+)?(?:a\s+)?${thing}(?:[,\s]+(?:please|thanks|thank\s+you))?)${TAIL.replace('[.!]', '[.!?]')}`;
 /** “Are you hungry?” — “Yes, I am.”, “Yes, I am. I'm hungry.”, “Yes, I'm hungry.” */
 const YES_I_AM = String.raw`${LEAD}yes[,!.]?\s*(?:i\s+am(?:[,!.]?\s*${AM}hungry)?|${AM}hungry)${TAIL}`;
 

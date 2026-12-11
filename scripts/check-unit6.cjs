@@ -124,9 +124,20 @@ for (const raw of all) {
           assert.equal(L.gradeText(t, word, false).status, 'correct', `${where}: letters build the answer`);
         }
         if (t.tiles) {
-          const words = t.rule.answers[0].replace(/([?.!])$/, ' $1').split(' ');
-          for (const w of words) assert.ok(t.tiles.includes(w), `${where}: tile “${w}” exists`);
-          assert.equal(L.gradeText(t, L.joinTiles(words), false).status, 'correct', `${where}: tiles build the answer`);
+          // Every listed answer is buildable, each tile used once (11 Dec 2026: “Yes, I do. I like juice.” needed two “I” tiles).
+          for (const answer of t.rule.answers) {
+            const pool = [...t.tiles];
+            const words = [];
+            let rest = answer;
+            while (rest) {
+              // Longest unused tile that starts the rest (a word tile ends at a space or before final punctuation).
+              const fits = pool.filter(w => rest.startsWith(w) && (/^[?.!]$/.test(w) || rest.length === w.length || /^[\s?.!]/.test(rest.slice(w.length)))).sort((a, b) => b.length - a.length);
+              assert.ok(fits.length, `${where}: tiles (each once) build “${answer}” — stuck at “${rest}”`);
+              words.push(fits[0]); pool.splice(pool.indexOf(fits[0]), 1);
+              rest = rest.slice(fits[0].length).trimStart();
+            }
+            assert.equal(L.gradeText(t, L.joinTiles(words), false).status, 'correct', `${where}: tiles build “${answer}”`);
+          }
         }
       }
       // New screens (21 Nov 2026): model answer accepted, a wrong answer explained.

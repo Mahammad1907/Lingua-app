@@ -65,7 +65,7 @@ export const lesson3: DesignLesson = {
     },
     {
       type: 'choice', id: 'u6d3_c05', number: 6, title: 'Söhbəti tamamla', why: 'Meyvənin adını an ilə dedin: It’s an orange.', hint: 'orange sait səslə başlayır. Bir meyvə — a, yoxsa an?',
-      prompt: '{F} bir meyvəni göstərib {G:abl} soruşur. Bu, portağaldır.\nHansı cavab uyğundur?',
+      prompt: '{F} və {G} oyun oynayır: {F} meyvəni göstərir, {G} adını ingiliscə deyir. Bu, portağaldır.\nHansı cavab uyğundur?',
       dialog: [{ from: 'F', text: "What's this?" }],
       gap: { speaker: 'G', before: '', after: '' },
       options: ["It's a orange.", "It's an orange.", "It's orange."], answer: "It's an orange.",
@@ -75,7 +75,7 @@ export const lesson3: DesignLesson = {
       ],
       review: {
         title: 'Söhbəti tamamla', why: 'Meyvənin adını an ilə dedin: It’s an apple.', hint: 'apple sait səslə başlayır. Bir meyvə — a, yoxsa an?',
-        prompt: 'Ofisdə {B} {G:gen} masasındakı meyvəni göstərib soruşur. Bu, almadır.\nHansı cavab uyğundur?',
+        prompt: 'Ofisdə {B} uzaqdan {G:gen} masasındakı meyvəni görür və soruşur. Bu, almadır.\nHansı cavab uyğundur?',
         dialog: [{ from: 'B', text: "What's this?" }],
         gap: { speaker: 'G', before: '', after: '' },
         options: ["It's an apple.", "It's apple.", "It's a apple."], answer: "It's an apple.",
@@ -101,7 +101,7 @@ export const lesson3: DesignLesson = {
     },
     {
       type: 'choice', id: 'u6d3_c07', number: 8, title: 'Düz cümləni seç', why: 'Ümumiyyətlə sevəndə cəm: I like bananas.', hint: 'Bananı ümumiyyətlə sevir. the lazımdır? am lazımdır?',
-      prompt: '{G} sarı bananları göstərir və demək istəyir: “Banan sevirəm.”\nHansı cümlə düzdür?',
+      prompt: '{G} demək istəyir ki, ümumiyyətlə banan sevir: “Banan sevirəm.”\nHansı cümlə düzdür?',
       options: ['I like the bananas.', 'I am like bananas.', 'I like bananas.'], answer: 'I like bananas.',
       variants: [
         pick('I like the bananas.', 'Ümumiyyətlə sevəndə the olmur.', ex('I like bananas.', 'the göz qabağındakı konkret şeylər üçündür. Bananı ümumiyyətlə sevəndə the yoxdur.', 'I like bananas. — banan sevirəm (ümumiyyətlə).', 'Do you like bananas? — Yes, I do. I like bananas.'), 'article'),
@@ -118,11 +118,11 @@ export const lesson3: DesignLesson = {
       },
     },
     {
-      type: 'match', mode: 'order', id: 'u6d3_c08', number: 9, title: 'Söhbəti sırala', why: 'Sual, cavab, “sevirəm” və “mən də” düz sıradadır.', hint: 'Əvvəl “bu nədir?”, sonra meyvənin adı; Me too! sonda gəlir.',
+      type: 'match', mode: 'order', id: 'u6d3_c08', number: 9, title: 'Söhbəti sırala', why: 'Sual, cavab, yeni təklif və cavab düz sıradadır.', hint: 'Əvvəl banan sualı və “yox” cavabı, sonra başqa meyvə təklifi.',
       prompt: 'Bazarda {F} və {G} piştaxtanın yanındadır.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: "What's this?", from: 'F' }, { en: '2', az: "It's an orange.", from: 'G' }, { en: '3', az: 'Oh! I like oranges.', from: 'F' }, { en: '4', az: 'Me too!', from: 'G' }],
+      rows: [{ en: '1', az: 'Do you like bananas?', from: 'G' }, { en: '2', az: "No, I don't.", from: 'F' }, { en: '3', az: 'Oranges?', from: 'G' }, { en: '4', az: 'Yes! I like oranges.', from: 'F' }],
       extra: [],
-      variants: [other('Söhbətin sırası düz deyil.', ex("What's this? → It's an orange. → Oh! I like oranges. → Me too!", 'Əvvəl sual və cavab, sonra “sevirəm”, sonda “mən də”.', "What's this? — It's an orange.", 'I like oranges. — Me too!'))],
+      variants: [other('Söhbətin sırası düz deyil.', ex("Do you like bananas? → No, I don't. → Oranges? → Yes! I like oranges.", 'Əvvəl sual və cavab, sonra yeni təklif və cavab.', "Do you like bananas? — No, I don't.", 'I like oranges. — Me too!'))],
       review: {
         title: 'Söhbəti sırala', why: 'Sual, cavab, ikinci sual və cavab düz sıradadır.', hint: 'Əvvəl “bu nədir?”, sonra adı; “sevirsən?” sualından sonra cavab.',
         prompt: 'Ofisdə {B} {F:gen} masasındakı meyvəni görür.\nBalonlara toxun, söhbəti sıraya düz.',
@@ -134,12 +134,12 @@ export const lesson3: DesignLesson = {
     {
       type: 'match', mode: 'reply', id: 'u6d3_c09', number: 10, title: 'Söhbət', why: '{F:gen} hər sözünə uyğun cavab verdin.',
       prompt: 'Bazarda {F} sənə suallar verir.\nHər sözünə uyğun cavabı seç.',
-      rows: [{ en: 'Do you like bananas?', az: 'Yes, I do.', from: 'F' }, { en: "What's this?", az: "It's an orange.", from: 'F' }, { en: 'Apples or oranges?', az: 'Apples, please.', from: 'F' }],
+      rows: [{ en: 'Do you like bananas?', az: 'Yes, I do.', from: 'F' }, { en: 'Is this your bag?', az: 'Yes, it is.', from: 'F' }, { en: 'Apples or oranges?', az: 'Apples, please.', from: 'F' }],
       extra: ['Yes, I am.'],
-      variants: [other('Bir cavab yerində deyil.', ex("Do you like bananas? — Yes, I do.; What's this? — It's an orange.; Apples or oranges? — Apples, please.", 'Do you like…? — Yes, I do.; What’s this? — It’s an…; seçim sualına — seçdiyin şey.', 'Do you like bananas? — Yes, I do.', "What's this? — It's an orange."))],
+      variants: [other('Bir cavab yerində deyil.', ex("Do you like bananas? — Yes, I do.; Is this your bag? — Yes, it is.; Apples or oranges? — Apples, please.", 'Do you like…? — Yes, I do.; Is this…? — Yes, it is.; seçim sualına — seçdiyin şey.', 'Do you like bananas? — Yes, I do.', 'Apples or oranges? — Apples, please.'))],
       review: {
         title: 'Söhbət', why: '{B:gen} hər sözünə uyğun cavab verdin.',
-        prompt: 'Ofisdə {B} meyvə qabını gətirib sənə suallar verir.\nHər sözünə uyğun cavabı seç.',
+        prompt: 'Ofisdə {B} uzaqdan sənin masandakı meyvə qabını görür və sənə suallar verir.\nHər sözünə uyğun cavabı seç.',
         rows: [{ en: 'Bananas or apples?', az: 'Bananas, please.', from: 'B' }, { en: 'Do you like oranges?', az: "No, I don't.", from: 'B' }, { en: "What's this?", az: "It's an apple.", from: 'B' }],
         extra: ['Yes, I like.'],
         variants: [other('Bir cavab yerində deyil.', ex("Bananas or apples? — Bananas, please.; Do you like oranges? — No, I don't.; What's this? — It's an apple.", 'Seçim sualına — seçdiyin şey; Do you like…? — No, I don’t.; What’s this? — It’s an…', 'Bananas or apples? — Bananas, please.', "What's this? — It's an apple."))],
@@ -164,7 +164,7 @@ export const lesson3: DesignLesson = {
     },
     {
       type: 'voice', id: 'u6d3_c11', number: 12, title: 'Səslə cavab', why: 'Seçdin: Apples, please.', hint: 'Yes demə — seçdiyin meyvəni de, sonda please. Meyvələr cəmdir.',
-      prompt: '{G} satıcıya pul verir və səndən soruşur. Sən alma istəyirsən.\nCavab ver.', audio: 'Apples or bananas?', reply: 'OK!',
+      prompt: '{G} meyvə almaq istəyir və səndən soruşur. Sən alma istəyirsən.\nCavab ver.', audio: 'Apples or bananas?', reply: 'OK!',
       rule: said(choose('apples'), 'Apples, please.'),
       variants: [
         v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|sure|ok(?:ay)?)\b`, 'Bu, hə/yox sualı deyil — seçim sualıdır: Apples, please.', 'Apples, please.', 'or — “yoxsa”: cavabda seçdiyin şeyin adı gəlir.', 'Apples, please. — düzdür; Yes, please. — olmur.', 'Apples or bananas? — Apples, please.', 'reply'),
@@ -196,8 +196,8 @@ export const lesson3: DesignLesson = {
   vocabulary: [
     { word: 'I like apples.', translation: 'Alma sevirəm.', example: 'Do you like apples? — Yes, I do. I like apples.', exampleAz: 'Alma sevirsən? — Hə. Alma sevirəm.', usageNote: 'Ümumiyyətlə sevəndə cəm: apples. apple — alma.', pronunciation: '/aɪ laɪk ˈæpəlz/', teachCard: 'u6d3_c02' },
     { word: "It's an orange.", translation: 'Bu, portağaldır.', example: "What's this? — It's an orange.", exampleAz: 'Bu nədir? — Portağaldır.', usageNote: 'orange — portağal, həm də narıncı rəng. Oxunuşu: orınc.', pronunciation: '/ɪts ən ˈɔrɪndʒ/', teachCard: 'u6d3_c04' },
-    { word: 'bananas', translation: 'banan (cəm)', reading: 'bıne-nız', example: 'I like bananas.', exampleAz: 'Banan sevirəm.', usageNote: 'Bir ədəd: a banana. Vurğu ortadadır: bı-NE-nız.', pronunciation: '/bəˈnænə/', teachCard: 'u6d3_c07' },
-    { word: 'lemons', translation: 'limon (cəm)', reading: 'lemınz', example: "Do you like lemons? — No, I don't.", exampleAz: 'Limon sevirsən? — Yox.', usageNote: 'Bir ədəd: a lemon. Vurğu birinci hecadadır: LE-mınz.', pronunciation: '/ˈlɛmən/', teachCard: 'u6d3_c10' },
+    { word: 'bananas', translation: 'banan (cəm)', reading: 'bıne-nız', example: 'I like bananas.', exampleAz: 'Banan sevirəm.', usageNote: 'Bir ədəd: a banana. Vurğu ortadadır: bı-NE-nız.', pronunciation: '/bəˈnænəz/', teachCard: 'u6d3_c07' },
+    { word: 'lemons', translation: 'limon (cəm)', reading: 'lemınz', example: "Do you like lemons? — No, I don't.", exampleAz: 'Limon sevirsən? — Yox.', usageNote: 'Bir ədəd: a lemon. Vurğu birinci hecadadır: LE-mınz.', pronunciation: '/ˈlɛmənz/', teachCard: 'u6d3_c10' },
   ],
 };
 
@@ -209,7 +209,7 @@ export const explains: { after: string; card: ExplainCard }[] = [
     sections: [
       { title: 'Ümumiyyətlə sevirəm', text: 'Bir almanı yox, almanı ümumiyyətlə sevirsən — sonuna -s gəlir. İçki isə -s almır.', pairs: [{ en: 'I like apples.', az: 'Alma sevirəm.' }, { en: 'I like oranges.', az: 'Portağal sevirəm.' }, { en: 'I like coffee.', az: 'Qəhvə sevirəm.', tag: '-s yoxdur' }] },
       { title: 'Bir meyvə', text: 'Bir meyvəni göstərəndə: a və ya an. Sait səsdən əvvəl — an.', pairs: [{ en: "It's an apple.", az: 'Bu, almadır.' }, { en: "It's an orange.", az: 'Bu, portağaldır.' }] },
-      { title: 'orange — iki məna', text: 'an varsa — meyvədir; an yoxdursa — rəngdir.', pairs: [{ en: "It's an orange.", az: 'Portağaldır.' }, { en: "It's orange.", az: 'Narıncıdır.' }] },
+      { title: 'orange — iki məna', text: 'It’s an orange — meyvədir; It’s orange — rəngdir. Cəmdə (I like oranges) yenə meyvədir.', pairs: [{ en: "It's an orange.", az: 'Portağaldır.' }, { en: "It's orange.", az: 'Narıncıdır.' }] },
     ],
     attention: '“I like apple” olmur: ümumiyyətlə sevəndə cəm — I like apples.',
   } },

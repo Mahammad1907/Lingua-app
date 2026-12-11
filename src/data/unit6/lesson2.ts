@@ -46,10 +46,10 @@ export const lesson2: DesignLesson = {
       review: {
         title: 'Dinlə və anla', why: 'I like juice. — “şirə sevirəm”.', hint: 'Ortadakı söz like-dır: “sevirəm”.',
         prompt: 'Ofisdə nahar fasiləsidir. {B} şirəsini götürüb deyir.\n{B} nə deyir?', audio: 'I like juice.',
-        options: ['Şirə olar?', 'Şirə sevirəm.', 'Şirə istəmirəm.'], answer: 'Şirə sevirəm.',
+        options: ['Şirə olar?', 'Şirə sevirəm.', 'Şirə sevmirəm.'], answer: 'Şirə sevirəm.',
         variants: [
           pick('Şirə olar?', 'Səsdə Can I have…? yoxdur — I like var.', ex('Şirə sevirəm.', 'I like — “sevirəm”.', 'I like juice. — şirə sevirəm; Can I have a juice? — şirə olar?', 'I like juice.'), 'hearing'),
-          pick('Şirə istəmirəm.', 'Səsdə don’t yoxdur.', ex('Şirə sevirəm.', 'I like — “sevirəm”; “sevmirəm” — I don’t like.', "I like juice. — sevirəm; I don't like juice. — sevmirəm.", 'I like juice.'), 'hearing'),
+          pick('Şirə sevmirəm.', 'Səsdə don’t yoxdur.', ex('Şirə sevirəm.', 'I like — “sevirəm”; “sevmirəm” — I don’t like.', "I like juice. — sevirəm; I don't like juice. — sevmirəm.", 'I like juice.'), 'hearing'),
         ],
       },
     },
@@ -61,7 +61,7 @@ export const lesson2: DesignLesson = {
       example: "I like tea. I don't like milk.", exampleAz: 'Çay sevirəm. Süd sevmirəm.',
     },
     {
-      type: 'voice', id: 'u6d2_c05', number: 5, title: 'Səslə cavab', why: 'Nəzakətlə imtina etdin və səbəbini dedin.', hint: 'Əvvəl Dərs 1-in nəzakətli “yox”unu de, sonra “süd sevmirəm”.',
+      type: 'voice', id: 'u6d2_c05', number: 5, title: 'Səslə cavab', why: 'Nəzakətlə imtina etdin və səbəbini dedin.', hint: 'Əvvəl nəzakətlə “yox, sağ ol” de, sonra “süd sevmirəm”.',
       prompt: '{G} qəhvənə süd qatmaq istəyir. Sən süd sevmirsən.\nNəzakətlə imtina et və süd sevmədiyini de.', audio: 'Milk?', reply: 'OK!',
       rule: said(dontLike('milk'), "No, thanks. I don't like milk.", "I don't like milk."),
       variants: [onlyNo("No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."), ...likeMistakes("No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."),
@@ -105,11 +105,11 @@ export const lesson2: DesignLesson = {
       },
     },
     {
-      type: 'match', mode: 'order', id: 'u6d2_c08', number: 10, title: 'Söhbəti sırala', why: 'Sual, cavab, “mən də” və təklif düz sıradadır.', hint: 'Əvvəl sual, sonra cavab; Me too! cavabdan sonra gəlir, axırda süd təklifi.',
+      type: 'match', mode: 'order', id: 'u6d2_c08', number: 10, title: 'Söhbəti sırala', why: 'Təklif, cavab, “mən də” və yeni təklif düz sıradadır.', hint: 'Əvvəl şirə təklifi, sonra cavab; Me too! “I like coffee.”-dən sonra gəlir, axırda süd.',
       prompt: 'Süfrədə {G} və {F} danışır.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: 'Do you like coffee?', from: 'G' }, { en: '2', az: 'Yes, I do. I like coffee.', from: 'F' }, { en: '3', az: 'Me too! Milk?', from: 'G' }, { en: '4', az: "No, thanks. I don't like milk.", from: 'F' }],
+      rows: [{ en: '1', az: 'Juice?', from: 'G' }, { en: '2', az: 'No, thanks. I like coffee.', from: 'F' }, { en: '3', az: 'Me too! Milk?', from: 'G' }, { en: '4', az: "No, thanks. I don't like milk.", from: 'F' }],
       extra: [],
-      variants: [other('Söhbətin sırası düz deyil.', ex("Do you like coffee? → Yes, I do. I like coffee. → Me too! Milk? → No, thanks. I don't like milk.", 'Əvvəl sual və cavab, sonra “mən də”, axırda təklif və imtina.', 'Do you like coffee? — Yes, I do.', "Milk? — No, thanks. I don't like milk."))],
+      variants: [other('Söhbətin sırası düz deyil.', ex("Juice? → No, thanks. I like coffee. → Me too! Milk? → No, thanks. I don't like milk.", 'Əvvəl təklif və cavab, sonra “mən də” və yeni təklif, axırda imtina.', 'Juice? — No, thanks. I like coffee.', "Milk? — No, thanks. I don't like milk."))],
       review: {
         title: 'Söhbəti sırala', why: 'Seçim sualı, cavab, təklif və imtina düz sıradadır.', hint: 'Əvvəl “çay, yoxsa qəhvə?”, sonra seçim; süd təklifi ondan sonra gəlir.',
         prompt: 'Ofisdə {B} çay hazırlayır və səndən soruşur.\nBalonlara toxun, söhbəti sıraya düz.',
@@ -138,15 +138,15 @@ export const lesson2: DesignLesson = {
     {
       type: 'write', id: 'u6d2_c10', number: 9, title: 'Mesaj yaz', why: 'Yazdın: Yes, I do. I like juice.', hint: 'Sual Do ilə başlayır: əvvəl qısa cavab, sonra “şirə sevirəm”.',
       prompt: '{B} hələ kafedədir, sənə şirə alıb. O sənə yazır. Sən şirə sevirsən.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
-      chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: 'Hi! I have your juice. Do you like juice?' }], reply: 'Me too! 😄' },
-      tiles: ['Yes,', 'I', 'do.', 'like', 'juice', '.', 'am', "don't"], rule: said(`(?:${yesIDo('juice')})|(?:${like('juice')})`, 'Yes, I do. I like juice.', 'Yes, I do.'),
+      chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: "Hi! I'm at the cafe. Do you like juice?" }], reply: 'Me too! 😄' },
+      tiles: ['Yes,', 'I', 'do.', 'I', 'like', 'juice', '.', 'am', "don't"], rule: said(`(?:${yesIDo('juice')})|(?:${like('juice')})`, 'Yes, I do. I like juice.', 'Yes, I do.'),
       variants: [...doMistakes('Yes, I do. I like juice.', 'Do you like juice? — Yes, I do. I like juice.'), ...likeMistakes('Yes, I do. I like juice.', 'Do you like juice? — Yes, I do. I like juice.'),
         other('Yes, I do. I like juice.', ex('Yes, I do. I like juice.', 'Do you like…? — Yes, I do.; sonra istəsən: I like…', 'Yes, I do. I like juice. — hə, şirə sevirəm.', 'Do you like juice? — Yes, I do.'))],
       review: {
         title: 'Mesaj yaz', why: 'Yazdın: Yes, I do. I like tea.', hint: 'Sual Do ilə başlayır: əvvəl qısa cavab, sonra “çay sevirəm”.',
         prompt: 'Axşamdır. {F} sənə çay almaq istəyir və yazır. Sən çay sevirsən.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
         chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Hi! Do you like tea?' }], reply: 'Me too! 😄' },
-        tiles: ['like', 'Yes,', 'tea', 'am', 'I', '.', 'do.', "don't"], rule: said(`(?:${yesIDo('tea')})|(?:${like('tea')})`, 'Yes, I do. I like tea.', 'Yes, I do.'),
+        tiles: ['like', 'Yes,', 'tea', 'I', 'am', 'I', '.', 'do.', "don't"], rule: said(`(?:${yesIDo('tea')})|(?:${like('tea')})`, 'Yes, I do. I like tea.', 'Yes, I do.'),
         variants: [...doMistakes('Yes, I do. I like tea.', 'Do you like tea? — Yes, I do. I like tea.'), ...likeMistakes('Yes, I do. I like tea.', 'Do you like tea? — Yes, I do. I like tea.'),
           other('Yes, I do. I like tea.', ex('Yes, I do. I like tea.', 'Do you like…? — Yes, I do.; sonra istəsən: I like…', 'Yes, I do. I like tea. — hə, çay sevirəm.', 'Do you like tea? — Yes, I do.'))],
       },

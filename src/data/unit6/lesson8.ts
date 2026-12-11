@@ -18,14 +18,14 @@ const choose = (thing: string) =>
   String.raw`${LEAD}(?:(?:can|could)\s+i\s+have\s+(?:a\s+)?${thing}(?:[,\s]+please)?|(?:a\s+)?${thing}(?:[,\s]+(?:please|thanks|thank\s+you))?)${END}`;
 /** “Can I have a sandwich, please?”, “Yes, a sandwich, please.” */
 const haveA = (thing: string) =>
-  String.raw`${LEAD}(?:(?:yes|ok(?:ay)?)[,!.]?\s*)?(?:(?:please[,!.]?\s*)?(?:can|could)\s+i\s+have\s+(?:a\s+)?${thing}(?:[,\s]+please)?|(?:and\s+)?(?:a\s+)?${thing}(?:[,\s]+please)?)${END}`;
+  String.raw`${LEAD}(?:(?:yes|sure|ok(?:ay)?)[,!.]?\s*(?:please[,!.]?\s*)?)?(?:(?:and\s+)?(?:please[,!.]?\s*)?(?:can|could)\s+i\s+have\s+(?:a\s+)?${thing}(?:[,\s]+please)?|(?:and\s+)?(?:a\s+)?${thing}(?:[,\s]+please)?)${END}`;
 const IT_IS = String.raw`(?:it's|it\s+is)\s+(?:really\s+)?(?:delicious|great)`;
 /** “Yes, I do. It's delicious!”, “Yes! It's delicious!”, “It's delicious!” */
 const YES_DELICIOUS = String.raw`${LEAD}(?:yes[,!.]?\s*(?:i\s+do[,!.]?\s*)?(?:i\s+(?:really\s+)?like\s+it[,!.]?\s*)?)?${IT_IS}${TAIL}`;
 /** “No, thanks. I'm full.”, “I'm full, thanks.” */
-const FULL = String.raw`${LEAD}(?:no[,!.]?\s*(?:thanks|thank\s+you)[,!.]?\s*)?${AM}full(?:[,!.]?\s*(?:thanks|thank\s+you))?${TAIL}`;
+const FULL = String.raw`${LEAD}(?:(?:(?:it's|it\s+is)\s+(?:really\s+)?delicious)[,!.]?\s*)?(?:(?:no|sorry)[,!.]?\s*)?(?:(?:thanks|thank\s+you)[,!.]?\s*)?${AM}full(?:[,!.]?\s*(?:thanks|thank\s+you))?(?:[,!.]?\s*(?:(?:it's|it\s+is)\s+(?:really\s+)?delicious))?${TAIL}`;
 /** “My favorite drink is tea.” (any drink); “Tea! My favorite drink is tea.” */
-const MY_DRINK = String.raw`${LEAD}(?:\p{L}+[!.]\s*)?my\s+${FAV}\s+drink\s+is\s+\p{L}+(?:\s+\p{L}+)?(?:[,!.]?\s*and\s+you)?${END}`;
+const MY_DRINK = String.raw`${LEAD}(?:\p{L}+[!.]\s*)?my\s+${FAV}\s+drink\s+is\s+\p{L}+(?:\s+\p{L}+)?(?:[,!.]?\s*(?:and\s+you|(?:what's|what\s+is)\s+your\s+${FAV}\s+(?:food|drink))\s*\?*)?${END}`;
 const WHATS_FOOD = String.raw`${LEAD}(?:(?:and\s+you\s*\?|ok(?:ay)?[,!.]?)\s*)?(?:what's|what\s+is)\s+your\s+${FAV}\s+food(?:[,\s]+\p{L}+)?\s*\?*$`;
 
 const fullMistakes = (model: string, example: string): Variant[] => [
@@ -193,20 +193,20 @@ export const lesson8: DesignLesson = {
     {
       type: 'match', mode: 'order', id: 'u6d8_c10', number: 10, title: 'Söhbəti sırala', why: 'Seçim sualı, sifariş, “başqa nəsə?” və cavab düz sıradadır.', hint: 'Əvvəl işçi soruşur, sonra {F} sifariş verir.',
       prompt: '{F} kassada özünə qəhvə alır.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: 'Coffee or tea?', from: 'other' }, { en: '2', az: 'Coffee, please. And a cake, please.', from: 'F' }, { en: '3', az: 'Sure. Anything else?', from: 'other' }, { en: '4', az: "That's all, thanks.", from: 'F' }],
+      rows: [{ en: '1', az: 'Coffee or tea?', from: 'other' }, { en: '2', az: 'Coffee, please. And a sandwich, please.', from: 'F' }, { en: '3', az: 'Sure. Anything else?', from: 'other' }, { en: '4', az: "That's all, thanks.", from: 'F' }],
       extra: [],
-      variants: [other('Söhbətin sırası düz deyil.', ex("Coffee or tea? → Coffee, please. And a cake, please. → Sure. Anything else? → That's all, thanks.", 'Əvvəl seçim sualı, sonra sifariş, sonra “başqa nəsə?”, sonda “bu qədər”.', 'Coffee or tea? — Coffee, please.', "Anything else? — That's all, thanks."))],
+      variants: [other('Söhbətin sırası düz deyil.', ex("Coffee or tea? → Coffee, please. And a sandwich, please. → Sure. Anything else? → That's all, thanks.", 'Əvvəl seçim sualı, sonra sifariş, sonra “başqa nəsə?”, sonda “bu qədər”.', 'Coffee or tea? — Coffee, please.', "Anything else? — That's all, thanks."))],
       review: {
-        title: 'Söhbəti sırala', why: 'Təklif, imtina, tərif və “mən də” düz sıradadır.', hint: 'Əvvəl {G} təklif edir və {B} imtina edir; Me too! sonda gəlir.',
+        title: 'Söhbəti sırala', why: 'Sual, tərif, təklif və imtina düz sıradadır.', hint: 'Əvvəl {G} şorba haqqında soruşur, sonra yenə təklif edir; {B} doyub.',
         prompt: 'Restoranda {G} və {B} şam yeməyindədir.\nBalonlara toxun, söhbəti sıraya düz.',
-        rows: [{ en: '1', az: 'More soup?', from: 'G' }, { en: '2', az: "No, thanks. I'm full.", from: 'B' }, { en: '3', az: "It's delicious!", from: 'B' }, { en: '4', az: 'Me too!', from: 'G' }],
+        rows: [{ en: '1', az: 'Do you like the soup?', from: 'G' }, { en: '2', az: "Yes! It's delicious!", from: 'B' }, { en: '3', az: 'More soup?', from: 'G' }, { en: '4', az: "No, thanks. I'm full.", from: 'B' }],
         extra: [],
-        variants: [other('Söhbətin sırası düz deyil.', ex("More soup? → No, thanks. I'm full. → It's delicious! → Me too!", 'Əvvəl təklif və imtina, sonra tərif.', "More soup? — No, thanks. I'm full.", "It's delicious!"))],
+        variants: [other('Söhbətin sırası düz deyil.', ex("Do you like the soup? → Yes! It's delicious! → More soup? → No, thanks. I'm full.", 'Əvvəl sual və tərif, sonra təklif və imtina.', "Do you like the soup? — Yes! It's delicious!", "More soup? — No, thanks. I'm full."))],
       },
     },
     {
       type: 'voice', id: 'u6d8_c11', number: 11, title: 'Səslə cavab', why: 'Ən sevdiyin içkini dedin.', hint: 'My favorite + drink + is + içkinin adı. Hər içki olar.',
-      prompt: '{F} çayını içir və soruşur. Ən sevdiyin içki hansıdır?\nÖz cavabını de.', audio: "What's your favorite drink?", reply: 'Oh, nice!',
+      prompt: '{F} qəhvəsini içir və soruşur. Ən sevdiyin içki hansıdır?\nÖz cavabını tam cümlə ilə de.', audio: "What's your favorite drink?", reply: 'Oh, nice!',
       rule: said(MY_DRINK, 'My favorite drink is tea.', 'My favorite drink is coffee.'),
       variants: [
         v(String.raw`\bmy\s+${FAV}\s+drink\s+(?!is\b)\p{L}`, 'is lazımdır: My favorite drink is…', 'My favorite drink is tea.', 'Azərbaycanca “-dır” şəkilçisidir; ingiliscə is ayrı söz kimi gəlir.', 'My favorite drink is tea. — düzdür; My favorite drink tea. — olmur.', "What's your favorite drink? — My favorite drink is tea.", 'be'),
@@ -215,7 +215,7 @@ export const lesson8: DesignLesson = {
         other('My favorite drink is tea.', ex('My favorite drink is tea.', 'My favorite + drink + is + ad.', 'My favorite drink is tea. — ən sevdiyim içki çaydır.', "What's your favorite drink? — My favorite drink is tea."))],
       review: {
         title: 'Səslə cavab', why: 'Ən sevdiyin içkini dedin.', hint: 'My favorite + drink + is + içkinin adı. Hər içki olar.',
-        prompt: 'Ofisdə {B} soruşur. Ən sevdiyin içki hansıdır?\nÖz cavabını de.', audio: "What's your favorite drink?", reply: 'Me too! 😄',
+        prompt: 'Ofisdə {B} soruşur. Ən sevdiyin içki hansıdır?\nÖz cavabını tam cümlə ilə de.', audio: "What's your favorite drink?", reply: 'Me too! 😄',
         rule: said(MY_DRINK, 'My favorite drink is coffee.', 'My favorite drink is tea.'),
         variants: [
           v(String.raw`\bmy\s+${FAV}\s+drink\s+(?!is\b)\p{L}`, 'is lazımdır: My favorite drink is…', 'My favorite drink is coffee.', 'Azərbaycanca “-dır” şəkilçisidir; ingiliscə is ayrı söz kimi gəlir.', 'My favorite drink is coffee. — düzdür; My favorite drink coffee. — olmur.', "What's your favorite drink? — My favorite drink is coffee.", 'be'),
@@ -241,21 +241,21 @@ export const lesson8: DesignLesson = {
       },
     },
     {
-      type: 'two', id: 'u6d8_c13', number: 13, title: 'İki mesaj yaz', why: 'Kafeni bəyəndiyini yazdın və ən sevdiyi yeməyi soruşdun.', hint: 'Birinci mesaj Do you like…? sualına cavabdır. İkincidə What’s your… ilə soruş.',
-      prompt: 'Gecə {F} evdən sənə yazır. Sən kafeni çox bəyəndin.\nİki mesaj yaz:\n1. Kafeni sevdiyini de.\n2. {F:abl} ən sevdiyi yeməyi soruş.',
-      thread: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "Hi! I'm at home. 😊 Do you like the cafe?" }], pills: ['Bu gün · 21:30', '21:31'], replies: ['Me too! 😄', 'Pizza! 🍕'] },
+      type: 'two', id: 'u6d8_c13', number: 13, title: 'İki mesaj yaz', why: 'Kafeni bəyəndiyini yazdın və ən sevdiyi içkini soruşdun.', hint: 'Birinci mesaj Do you like…? sualına cavabdır. İkincidə What’s your… ilə soruş.',
+      prompt: 'Gecə {F} evdən sənə yazır. Sən kafeni çox bəyəndin.\nİki mesaj yaz:\n1. Kafeni bəyəndiyini de.\n2. {F:abl} ən sevdiyi içkini soruş.',
+      thread: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "Hi! I'm at home. 😊 Do you like the cafe?" }], pills: ['Bu gün · 21:30', '21:31'], replies: ['Me too! 😄', 'Coffee! ☕'] },
       fields: [
-        { id: 'u6d8_c13a', label: 'Birinci mesaj', placeholder: 'Sevdiyini de', rule: said(`(?:${yesIDo('(?:the\\s+)?cafe')})|(?:${like('(?:the\\s+)?cafe')})|(?:${YES_DELICIOUS.replace('(?:delicious|great)', 'great')})`, 'Yes, I do.', 'I like the cafe.'), purpose: 'kafeni sevdiyini demək', empty: 'Birinci mesajı da yaz.' },
-        { id: 'u6d8_c13b', label: 'İkinci mesaj', placeholder: 'Ən sevdiyi yeməyi soruş', rule: said(WHATS_FOOD, "What's your favorite food?"), purpose: 'ən sevdiyi yeməyi soruşmaq', empty: 'İkinci mesajı da yaz.' },
+        { id: 'u6d8_c13a', label: 'Birinci mesaj', placeholder: 'Sevdiyini de', rule: said(`(?:${yesIDo('(?:the\\s+)?cafe')})|(?:${like('(?:the\\s+)?cafe')})|(?:${like('it')})|(?:${YES_DELICIOUS.replace('(?:delicious|great)', 'great')})`, 'Yes, I do.', 'I like the cafe.'), purpose: 'kafeni sevdiyini demək', empty: 'Birinci mesajı da yaz.' },
+        { id: 'u6d8_c13b', label: 'İkinci mesaj', placeholder: 'Ən sevdiyi içkini soruş', rule: said(WHATS_FOOD.replace('food', 'drink'), "What's your favorite drink?"), purpose: 'ən sevdiyi içkini soruşmaq', empty: 'İkinci mesajı da yaz.' },
       ],
       variants: [
         forField('u6d8_c13a', { match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+)?yes[,!.]?\s*i\s+am\b` }, short: 'Sual Do ilə başlayır — cavabda do: Yes, I do.', explain: ex('Yes, I do.', 'Do you…? — Yes, I do.; Are you…? — Yes, I am.', 'Do you like the cafe? — Yes, I do.', 'Do you like the cafe? — Yes, I do.'), kind: 'do' }),
         forField('u6d8_c13a', { match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+)?yes[,!.]?\s*i\s+like\s*[.!]*$` }, short: 'Qısa cavab: Yes, I do. ya da tam: I like the cafe.', explain: ex('Yes, I do.', 'like-dan sonra nəyi sevdiyini de, ya da qısa: Yes, I do.', 'Yes, I do. — düzdür; Yes, I like. — olmur.', 'Do you like the cafe? — Yes, I do.'), kind: 'do' }),
         forField('u6d8_c13a', other('Yes, I do.', ex('Yes, I do.', 'Do you like…? sualına Yes, I do. ilə cavab verirsən.', 'Yes, I do. — hə, sevirəm.', 'Do you like the cafe? — Yes, I do.'))),
-        forField('u6d8_c13b', { match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+)?what\s+your\b` }, short: '’s lazımdır: What’s your…?', explain: ex("What's your favorite food?", 'What’s = What is.', "What's your favorite food? — düzdür; What your… — olmur.", "What's your favorite food? — Pizza!"), kind: 'be' }),
-        forField('u6d8_c13b', { match: { pattern: String.raw`\b(?:what's|what\s+is)\s+you\s+favou?rite\b` }, short: '“Sənin” — your: What’s your…?', explain: ex("What's your favorite food?", 'you — “sən”, your — “sənin”.', "What's your favorite food? — düzdür; What's you favorite… — olmur.", "What's your favorite food? — Pizza!"), kind: 'possessive' }),
-        forField('u6d8_c13b', { match: { pattern: String.raw`\bdrink\b` }, short: 'Tapşırıq yeməyi soruşur: food.', explain: ex("What's your favorite food?", 'food — yemək; drink — içki.', "What's your favorite food? — ən sevdiyin yemək nədir?", "What's your favorite food? — Pizza!"), kind: 'meaning' }),
-        forField('u6d8_c13b', other("What's your favorite food?", ex("What's your favorite food?", 'Soruşanda: What’s your favorite + food?', "What's your favorite food? — ən sevdiyin yemək nədir?", "What's your favorite food? — Pizza!"))),
+        forField('u6d8_c13b', { match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+)?what\s+your\b` }, short: '’s lazımdır: What’s your…?', explain: ex("What's your favorite drink?", 'What’s = What is.', "What's your favorite drink? — düzdür; What your… — olmur.", "What's your favorite drink? — Coffee!"), kind: 'be' }),
+        forField('u6d8_c13b', { match: { pattern: String.raw`\b(?:what's|what\s+is)\s+you\s+favou?rite\b` }, short: '“Sənin” — your: What’s your…?', explain: ex("What's your favorite drink?", 'you — “sən”, your — “sənin”.', "What's your favorite drink? — düzdür; What's you favorite… — olmur.", "What's your favorite drink? — Coffee!"), kind: 'possessive' }),
+        forField('u6d8_c13b', { match: { pattern: String.raw`\bfood\b` }, short: 'Tapşırıq içkini soruşur: drink.', explain: ex("What's your favorite drink?", 'drink — içki; food — yemək.', "What's your favorite drink? — ən sevdiyin içki nədir?", "What's your favorite drink? — Coffee!"), kind: 'meaning' }),
+        forField('u6d8_c13b', other("What's your favorite drink?", ex("What's your favorite drink?", 'Soruşanda: What’s your favorite + drink?', "What's your favorite drink? — ən sevdiyin içki nədir?", "What's your favorite drink? — Coffee!"))),
       ],
       review: {
         title: 'İki mesaj yaz', why: 'Şokoladı sevdiyini yazdın və ən sevdiyi yeməyi soruşdun.', hint: 'Birinci mesaj Do you like…? sualına cavabdır. İkincidə What’s your… ilə soruş.',

@@ -14,8 +14,8 @@ const choose = (thing: string) =>
 const YES_HUNGRY = String.raw`${LEAD}(?:yes[,!.]?\s*i\s+am(?:[,!.]?\s*${AM}hungry)?|(?:yes[,!.]?\s*)?${AM}hungry)${TAIL}`;
 const ALL = String.raw`(?:that's|that\s+is)\s+(?:all|it)`;
 const THATS_ALL = String.raw`(?:${LEAD}(?:no[,!.]?\s*(?:thanks|thank\s+you)?[,!.]?\s*)?(?:${ALL}(?:[,!.]?\s*(?:thanks|thank\s+you))?|(?:thanks|thank\s+you)[,!.]?\s*${ALL})${TAIL})|(?:${LEAD}no[,!.]?\s*(?:thanks|thank\s+you)${TAIL})`;
-const FULL = String.raw`${LEAD}(?:(?:it's|it\s+is)\s+(?:really\s+)?delicious[,!.]?\s*)?(?:no[,!.]?\s*(?:thanks|thank\s+you)[,!.]?\s*)?${AM}full(?:[,!.]?\s*(?:thanks|thank\s+you))?${TAIL}`;
-const MY_FOOD = String.raw`${LEAD}(?:\p{L}+[!.]\s*)?my\s+${FAV}\s+food\s+is\s+(?:a\s+)?\p{L}+(?:\s+\p{L}+){0,2}(?:[,!.]?\s*and\s+you)?${END}`;
+const FULL = String.raw`${LEAD}(?:(?:(?:it's|it\s+is)\s+(?:really\s+)?delicious)[,!.]?\s*)?(?:(?:no|sorry)[,!.]?\s*)?(?:(?:thanks|thank\s+you)[,!.]?\s*)?${AM}full(?:[,!.]?\s*(?:thanks|thank\s+you))?(?:[,!.]?\s*(?:(?:it's|it\s+is)\s+(?:really\s+)?delicious))?${TAIL}`;
+const MY_FOOD = String.raw`${LEAD}(?:\p{L}+[!.]\s*)?my\s+${FAV}\s+food\s+is\s+(?:a\s+)?\p{L}+(?:\s+\p{L}+){0,2}(?:[,!.]?\s*(?:and\s+you|(?:what's|what\s+is)\s+your\s+${FAV}\s+(?:food|drink))\s*\?*)?${END}`;
 
 const be = (pattern: string, short: string, model: string, reason: string, rule: string, example: string): Variant => v(pattern, short, model, reason, rule, example, 'be');
 
@@ -74,9 +74,9 @@ export const exam: DesignLesson = {
     {
       type: 'choice', id: 'u6x_c06', number: 6, title: 'Dinlə və anla', why: '“I like oranges.” — portağal sevirəm.',
       prompt: 'Bazarda {F} meyvələrə baxır və deyir.\n{F} nə deyir?', audio: 'Oh! I like oranges.',
-      options: ['Bu portağaldır.', 'Portağal sevmirəm.', 'Portağal sevirəm.'], answer: 'Portağal sevirəm.',
+      options: ['Bu, portağaldır.', 'Portağal sevmirəm.', 'Portağal sevirəm.'], answer: 'Portağal sevirəm.',
       variants: [
-        pick('Bu portağaldır.', 'Bu portağaldır — It’s an orange. Səsdə I like var.', ex('Portağal sevirəm.', 'I like — sevirəm.', "I like oranges. — portağal sevirəm; It's an orange. — bu portağaldır.", 'I like oranges.'), 'hearing'),
+        pick('Bu, portağaldır.', 'Bu portağaldır — It’s an orange. Səsdə I like var.', ex('Portağal sevirəm.', 'I like — sevirəm.', "I like oranges. — portağal sevirəm; It's an orange. — bu portağaldır.", 'I like oranges.'), 'hearing'),
         pick('Portağal sevmirəm.', 'Sevmirəm — I don’t like. Səsdə don’t yoxdur.', ex('Portağal sevirəm.', 'I like — sevirəm; I don’t like — sevmirəm.', "I like oranges. — sevirəm; I don't like oranges. — sevmirəm.", 'I like oranges.'), 'hearing'),
       ],
     },
@@ -122,8 +122,8 @@ export const exam: DesignLesson = {
     },
     {
       type: 'write', id: 'u6x_c11', number: 11, title: 'Mesaj yaz', why: 'Nəzakətlə istədin: Can I have a salad, please?',
-      prompt: '{F} kafedədir və sənə yazır. Sən bir salat istəyirsən.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
-      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "I'm at the cafe! Are you hungry? 😊" }], reply: 'Sure! 😊' },
+      prompt: '{F} kafedədir, sənə də yemək alacaq. O sənə yazır. Sən bir salat istəyirsən.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
+      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "I'm at the cafe! Sandwich or salad? 😊" }], reply: 'Sure! 😊' },
       tiles: ['Can', 'I', 'have', 'a', 'salad,', 'please', '?', 'an', 'am'], rule: said(String.raw`${LEAD}(?:yes[,!.]?\s*)?(?:(?:can|could)\s+i\s+have\s+(?:a\s+)?salad(?:[,\s]+please)?|(?:a\s+)?salad(?:[,\s]+please)?)${END}`, 'Can I have a salad, please?'),
       variants: [
         v(String.raw`\bcan\s+i\s+(?:a|an)\s+`, 'have lazımdır: Can I have…?', 'Can I have a salad, please?', 'İstəyəndə Can I have…? deyirsən — have buraxılmır.', 'Can I have a salad, please? — düzdür; Can I a salad? — olmur.', 'Can I have a salad, please?', 'missing'),
@@ -155,7 +155,7 @@ export const exam: DesignLesson = {
     },
     {
       type: 'write', id: 'u6x_c14', number: 14, title: 'Mesaj yaz', why: 'Ən sevdiyin yeməyi yazdın.',
-      prompt: 'Gecə {F} sənə yazır. Ən sevdiyin yemək hansıdır?\nÖz cavabını yaz.', placeholder: 'Mesajını yaz',
+      prompt: 'Gecə {F} sənə yazır. Ən sevdiyin yemək hansıdır?\nÖz cavabını tam cümlə ilə yaz.', placeholder: 'Mesajını yaz',
       chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "What's your favorite food? 😊" }], reply: 'Oh, nice! 😋' },
       rule: said(MY_FOOD, 'My favorite food is pizza.', 'My favorite food is cake.'),
       variants: [

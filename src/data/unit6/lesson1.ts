@@ -1,7 +1,7 @@
 // Bölmə 6 · Dərs 1 — Çay, yoxsa qəhvə? (Tea or coffee? · Coffee, please. · No, thanks.)
 // docs/BOLME_6_XERITESI.md. “Şənbə günü”: Bölmə 5 dil kafesində bitdi, axşam sən {F:dat} yazdın ki, onun qələmi səndədir.
 // İndi şənbə səhəridir: sən və {F} {G:gen} evinə səhər yeməyinə gəlmisiniz. Əvvəl qələmi qaytarırsan (c02), sonra {G}
-// çay-qəhvə təklif edir. {B} kafedədir, sonra gələcək — mesajla soruşur (c10). Bir hissəli dərsdir (3 kart + water, juice).
+// çay-qəhvə təklif edir. {B} kafedədir — mesajla soruşur (c10). Bir hissəli dərsdir (3 kart + water, juice).
 // Götürür → Əlavə edir: Bölmə 4-ün Do you have…? — Yes, I do., Bölmə 5-in Here you go. / Is this your…? / tea, cup →
 // “yoxsa” sualı (or), cavabda şeyin adı + please, nəzakətlə imtina (No, thanks.).
 // Kart: Tea or coffee? · Coffee, please. · No, thanks. Vurğu: water, juice. İzah: seçim sualına Yes/No ilə cavab verilmir.
@@ -99,7 +99,7 @@ export const lesson1: DesignLesson = {
       ],
       review: {
         title: 'Dinlə və anla', why: 'Water or juice? — “su, yoxsa şirə?”', hint: 'Ortadakı kiçik sözə qulaq as: or — “yoxsa”.',
-        prompt: 'Ofisdə {B} masasının yanında səndən soruşur.\n{B} nə soruşur?', audio: 'Water or juice?',
+        prompt: 'Ofisdə {B} sənin masana gəlib soruşur.\n{B} nə soruşur?', audio: 'Water or juice?',
         options: ['Su, yoxsa şirə?', 'Su istəyirsən?', 'Bu, şirədir?'], answer: 'Su, yoxsa şirə?',
         variants: [
           pick('Su istəyirsən?', 'Sualda iki içki var: water və juice.', ex('Su, yoxsa şirə?', 'or — “yoxsa”: iki şeydən birini seçmək üçün sualdır.', 'Water or juice? — su, yoxsa şirə?', 'Water or juice?'), 'hearing'),
@@ -135,10 +135,10 @@ export const lesson1: DesignLesson = {
     },
     {
       type: 'match', mode: 'reply', id: 'u6d1_c08', number: 11, title: 'Söhbət', why: '{G:gen} hər sözünə uyğun cavab verdin.',
-      prompt: 'Süfrə hazırdır. {G} süfrəyə fincanlar qoyur, sənə təklif edir və soruşur.\nHər sözünə uyğun cavabı seç.',
-      rows: [{ en: 'Tea or coffee?', az: 'Tea, please.', from: 'G' }, { en: 'Tea?', az: 'No, thanks.', from: 'G' }, { en: 'Is this your cup?', az: 'Yes, it is.', from: 'G' }],
-      extra: ['Here you go.'],
-      variants: [other('Bir cavab yerində deyil.', ex('Tea or coffee? — Tea, please.; Tea? — No, thanks.; Is this your cup? — Yes, it is.', 'Seçim sualına — seçdiyin şey; təklifə — No, thanks.; Is this…? — Yes, it is.', 'Tea or coffee? — Tea, please.', 'Tea? — No, thanks.'))],
+      prompt: 'Süfrə hazırdır, sənin qəhvən artıq var. {G} fincanları düzür, sənə təklif edir, soruşur və xahiş edir.\nHər sözünə uyğun cavabı seç.',
+      rows: [{ en: 'Is this your cup?', az: 'Yes, it is.', from: 'G' }, { en: 'Tea?', az: 'No, thanks.', from: 'G' }, { en: 'Can I have a cup, please?', az: 'Sure. Here you go.', from: 'G' }],
+      extra: ['Coffee, please.'],
+      variants: [other('Bir cavab yerində deyil.', ex('Is this your cup? — Yes, it is.; Tea? — No, thanks.; Can I have a cup, please? — Sure. Here you go.', 'Is this…? — Yes, it is.; təklifə — No, thanks.; xahişə — Sure. Here you go.', 'Tea? — No, thanks.', 'Can I have a cup, please? — Sure. Here you go.'))],
       review: {
         title: 'Söhbət', why: '{F:gen} hər sözünə uyğun cavab verdin.',
         prompt: 'Kafedəsiniz. {F} sənə təklif edir və xahiş edir.\nHər sözünə uyğun cavabı seç.',
@@ -171,16 +171,16 @@ export const lesson1: DesignLesson = {
     },
     {
       type: 'write', id: 'u6d1_c10', number: 10, title: 'Mesaj yaz', why: 'Seçdin: Juice, please.', hint: 'Yes yazma — seçdiyin şeyin adı, sonra please.',
-      prompt: '{B} kafedədir, sonra {G:gen} evinə gələcək. O sənə yazır. Sən şirə istəyirsən.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
+      prompt: '{B} kafedədir və sənə içki almaq istəyir. O sənə yazır. Sən şirə istəyirsən.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
       chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: "Hi! I'm at the cafe. Coffee or juice?" }], reply: 'OK! 👍' },
       tiles: ['Yes,', 'Juice,', 'please', 'Coffee,', '.', 'thanks'], rule: said(choose('juice'), 'Juice, please.'),
       variants: [...chooseMistakes('juice', 'coffee', 'Juice, please.', 'Coffee or juice? — Juice, please.'), other('Juice, please.', ex('Juice, please.', 'Seçim sualına seçdiyin şeyin adı ilə cavab verirsən.', 'Juice, please. — şirə, zəhmət olmasa.', 'Coffee or juice? — Juice, please.'))],
       review: {
         title: 'Mesaj yaz', why: 'Seçdin: Water, please.', hint: 'Yes yazma — seçdiyin şeyin adı, sonra please.',
         prompt: '{F} mağazadadır, sənə içki alacaq. O sənə yazır. Sən su istəyirsən.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
-        chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Hi! Tea or water?' }], reply: 'OK! 👍' },
-        tiles: ['please', 'Tea,', 'Yes,', '.', 'Water,', 'thanks'], rule: said(choose('water'), 'Water, please.'),
-        variants: [...chooseMistakes('water', 'tea', 'Water, please.', 'Tea or water? — Water, please.'), other('Water, please.', ex('Water, please.', 'Seçim sualına seçdiyin şeyin adı ilə cavab verirsən.', 'Water, please. — su, zəhmət olmasa.', 'Tea or water? — Water, please.'))],
+        chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Hi! Juice or water?' }], reply: 'OK! 👍' },
+        tiles: ['please', 'Juice,', 'Yes,', '.', 'Water,', 'thanks'], rule: said(choose('water'), 'Water, please.'),
+        variants: [...chooseMistakes('water', 'juice', 'Water, please.', 'Juice or water? — Water, please.'), other('Water, please.', ex('Water, please.', 'Seçim sualına seçdiyin şeyin adı ilə cavab verirsən.', 'Water, please. — su, zəhmət olmasa.', 'Juice or water? — Water, please.'))],
       },
     },
     {

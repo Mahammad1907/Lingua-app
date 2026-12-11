@@ -17,7 +17,7 @@ import { LEAD, SECTION, TAIL, like, v, yesIDo } from './shared';
 const FAV = String.raw`favou?rite`;
 /** “My favorite food is cake.”, “My favourite drink is coffee!”; `thing` is a pattern (one food or any word). */
 const myFavorite = (kind: 'food' | 'drink', thing: string) =>
-  String.raw`${LEAD}(?:(?:oh|ok(?:ay)?)[,!.]?\s*)?my\s+${FAV}\s+${kind}\s+is\s+(?:a\s+)?${thing}(?:[,!.]?\s*and\s+you\s*\?)?${TAIL.replace('[.!]*$', '[.!?]*$')}`;
+  String.raw`${LEAD}(?:(?:oh|ok(?:ay)?)[,!.]?\s*)?my\s+${FAV}\s+${kind}\s+is\s+(?:a\s+)?${thing}(?:[,!.]?\s*(?:and\s+you\s*\?|(?:what's|what\s+is)\s+your\s+${FAV}\s+(?:food|drink)\s*\?))?${TAIL.replace('[.!]*$', '[.!?]*$')}`;
 /** “What's your favorite drink?”, “And you? What's your favourite drink?” */
 const whatsYour = (kind: 'food' | 'drink') =>
   String.raw`${LEAD}(?:(?:and\s+you\s*\?|ok(?:ay)?[,!.]?)\s*)?(?:what's|what\s+is)\s+your\s+${FAV}\s+${kind}(?:[,\s]+\p{L}+)?\s*\?*$`;
@@ -43,7 +43,7 @@ export const lesson7: DesignLesson = {
   notices,
   cards: [
     {
-      type: 'intro', id: 'u6d7_c01', badge: SECTION, subtitle: 'Gecədir, sən evdəsən. {F} sənə mesaj yazır: o, Bakının yeməklərini öyrənmək istəyir.', start: 'Dərsə başla',
+      type: 'intro', id: 'u6d7_c01', badge: SECTION, subtitle: 'Axşamdır, sən evdəsən. {F} sənə mesaj yazır.', start: 'Dərsə başla',
       goals: [
         { icon: 'chat', text: 'Ən sevdiyim yeməyi və içkini yaza bilirəm.' },
         { icon: 'wave', text: 'Dostumun ən sevdiyi yeməyi soruşa bilirəm.' },
@@ -133,18 +133,18 @@ export const lesson7: DesignLesson = {
         v(String.raw`\bfood\b`, 'Sual içki haqqındadır: drink.', 'My favorite drink is coffee.', 'food — yemək; drink — içki.', 'My favorite drink is coffee.', "What's your favorite drink? — My favorite drink is coffee.", 'meaning'),
         other('My favorite drink is coffee.', ex('My favorite drink is coffee.', 'My favorite + drink + is + ad.', 'My favorite drink is coffee. — ən sevdiyim içki qəhvədir.', "What's your favorite drink? — My favorite drink is coffee."))],
       review: {
-        title: 'Mesaj yaz', why: 'Yazdın: My favorite food is cake.', hint: 'My favorite + food + is + yeməyin adı.',
-        prompt: '{G} soruşur. Sən ən çox tortu sevirsən.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
-        chat: { partner: '{G}', from: 'G', lines: [{ from: 'G', text: "What's your favorite food?" }], reply: 'Me too! 😄' },
-        tiles: ['is', 'food', 'My', 'cake', 'favorite', '.', 'drink', 'are'], rule: said(myFavorite('food', 'cake'), 'My favorite food is cake.'),
-        variants: [...favMistakes('food', 'My favorite food is cake.', "What's your favorite food? — My favorite food is cake."),
-          other('My favorite food is cake.', ex('My favorite food is cake.', 'My favorite + food + is + ad.', 'My favorite food is cake. — ən sevdiyim yemək tortdur.', "What's your favorite food? — My favorite food is cake."))],
+        title: 'Mesaj yaz', why: 'Yazdın: My favorite food is pizza.', hint: 'My favorite + food + is + yeməyin adı.',
+        prompt: '{G} soruşur. Sən ən çox pizzanı sevirsən.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
+        chat: { partner: '{G}', from: 'G', lines: [{ from: 'G', text: "What's your favorite food?" }], reply: 'Oh, nice! 😋' },
+        tiles: ['is', 'food', 'My', 'pizza', 'favorite', '.', 'drink', 'are'], rule: said(myFavorite('food', 'pizza'), 'My favorite food is pizza.'),
+        variants: [...favMistakes('food', 'My favorite food is pizza.', "What's your favorite food? — My favorite food is pizza."),
+          other('My favorite food is pizza.', ex('My favorite food is pizza.', 'My favorite + food + is + ad.', 'My favorite food is pizza. — ən sevdiyim yemək pizzadır.', "What's your favorite food? — My favorite food is pizza."))],
       },
     },
     {
       type: 'two', id: 'u6d7_c08', number: 8, title: 'İki mesaj yaz', why: 'Şokoladı sevdiyini yazdın və ən sevdiyi içkini soruşdun.', hint: 'Birinci mesaj Do you like…? sualına cavabdır. İkincidə What’s your… ilə soruş.',
-      prompt: '{F} şokolad alıb və sənə yazır. Sən şokoladı sevirsən.\nİki mesaj yaz:\n1. Sevdiyini de.\n2. {F:abl} ən sevdiyi içkini soruş.',
-      thread: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'I have chocolate! 🍫 Do you like chocolate?' }], pills: ['Bu gün · 22:10', '22:11'], replies: ['Great! 😄', 'Tea! 🍵'] },
+      prompt: '{G} şokolad alıb və sənə yazır. Sən şokoladı sevirsən.\nİki mesaj yaz:\n1. Sevdiyini de.\n2. {G:abl} ən sevdiyi içkini soruş.',
+      thread: { partner: '{G}', from: 'G', lines: [{ from: 'G', text: 'I have chocolate! 🍫 Do you like chocolate?' }], pills: ['Bu gün · 20:10', '20:11'], replies: ['Great! 😄', 'Tea! 🍵'] },
       fields: [
         { id: 'u6d7_c08a', label: 'Birinci mesaj', placeholder: 'Sevdiyini de', rule: said(`(?:${yesIDo('chocolate')})|(?:${like('chocolate')})`, 'Yes, I do.', 'I like chocolate.'), purpose: 'sevdiyini demək', empty: 'Birinci mesajı da yaz.' },
         { id: 'u6d7_c08b', label: 'İkinci mesaj', placeholder: 'Ən sevdiyi içkini soruş', rule: said(whatsYour('drink'), "What's your favorite drink?"), purpose: 'ən sevdiyi içkini soruşmaq', empty: 'İkinci mesajı da yaz.' },
@@ -173,17 +173,17 @@ export const lesson7: DesignLesson = {
       },
     },
     {
-      type: 'match', mode: 'reply', id: 'u6d7_c09', number: 9, title: 'Söhbət', why: '{F:gen} hər mesajına uyğun cavab verdin.',
-      prompt: '{F} sənə mesajlar yazır.\nHər mesajına uyğun cavabı seç.',
-      rows: [{ en: "What's your favorite food?", az: 'My favorite food is cake.', from: 'F' }, { en: 'Do you like pizza?', az: 'Yes, I do.', from: 'F' }, { en: "What's your favorite drink?", az: 'My favorite drink is tea.', from: 'F' }],
+      type: 'match', mode: 'reply', id: 'u6d7_c09', number: 9, title: 'Söhbət', why: '{B:gen} hər mesajına uyğun cavab verdin.',
+      prompt: 'Sonra {B} də sənə yazır.\nHər mesajına uyğun cavabı seç.',
+      rows: [{ en: "What's your favorite food?", az: 'My favorite food is pizza.', from: 'B' }, { en: 'Do you like chocolate?', az: 'Yes, I do.', from: 'B' }, { en: "What's your favorite drink?", az: 'My favorite drink is coffee.', from: 'B' }],
       extra: ['Yes, I am.'],
-      variants: [other('Bir cavab yerində deyil.', ex("What's your favorite food? — My favorite food is cake.; Do you like pizza? — Yes, I do.; What's your favorite drink? — My favorite drink is tea.", 'What’s your favorite…? — My favorite… is…; Do you like…? — Yes, I do.', "What's your favorite food? — My favorite food is cake.", "What's your favorite drink? — My favorite drink is tea."))],
+      variants: [other('Bir cavab yerində deyil.', ex("What's your favorite food? — My favorite food is pizza.; Do you like chocolate? — Yes, I do.; What's your favorite drink? — My favorite drink is coffee.", 'What’s your favorite…? — My favorite… is…; Do you like…? — Yes, I do.', "What's your favorite food? — My favorite food is pizza.", "What's your favorite drink? — My favorite drink is coffee."))],
       review: {
         title: 'Söhbət', why: '{G:gen} hər mesajına uyğun cavab verdin.',
         prompt: '{G} sənə mesajlar yazır.\nHər mesajına uyğun cavabı seç.',
-        rows: [{ en: 'Do you like chocolate?', az: "No, I don't.", from: 'G' }, { en: "What's your favorite drink?", az: 'My favorite drink is juice.', from: 'G' }, { en: "What's your favorite food?", az: 'My favorite food is pizza.', from: 'G' }],
-        extra: ['My favorite drink are juice.'],
-        variants: [other('Bir cavab yerində deyil.', ex("Do you like chocolate? — No, I don't.; What's your favorite drink? — My favorite drink is juice.; What's your favorite food? — My favorite food is pizza.", 'Do you like…? — No, I don’t.; What’s your favorite…? — My favorite… is…', "What's your favorite drink? — My favorite drink is juice.", "What's your favorite food? — My favorite food is pizza."))],
+        rows: [{ en: 'Do you like milk?', az: "No, I don't.", from: 'G' }, { en: "What's your favorite drink?", az: 'My favorite drink is coffee.', from: 'G' }, { en: "What's your favorite food?", az: 'My favorite food is pizza.', from: 'G' }],
+        extra: ['My favorite drink are tea.'],
+        variants: [other('Bir cavab yerində deyil.', ex("Do you like milk? — No, I don't.; What's your favorite drink? — My favorite drink is coffee.; What's your favorite food? — My favorite food is pizza.", 'Do you like…? — No, I don’t.; What’s your favorite…? — My favorite… is…', "What's your favorite drink? — My favorite drink is coffee.", "What's your favorite food? — My favorite food is pizza."))],
       },
     },
     {
@@ -195,22 +195,22 @@ export const lesson7: DesignLesson = {
       review: {
         title: 'Söhbəti sırala', why: 'Sual, cavab, “bəs sən?” və onun cavabı düz sıradadır.', hint: 'Əvvəl {G} soruşur, sonra sən cavab verib “bəs sən?” deyirsən.',
         prompt: 'Çatda {G} ilə yazışırsan.\nBalonlara toxun, mesajları sıraya düz.',
-        rows: [{ en: '1', az: "What's your favorite drink?", from: 'G' }, { en: '2', az: 'My favorite drink is tea. And you?', from: 'me' }, { en: '3', az: 'My favorite drink is coffee.', from: 'G' }, { en: '4', az: 'Oh, nice!', from: 'me' }],
+        rows: [{ en: '1', az: "What's your favorite drink?", from: 'G' }, { en: '2', az: 'My favorite drink is coffee. And you?', from: 'me' }, { en: '3', az: 'My favorite drink is tea.', from: 'G' }, { en: '4', az: 'Oh, nice!', from: 'me' }],
         extra: [],
-        variants: [other('Mesajların sırası düz deyil.', ex("What's your favorite drink? → My favorite drink is tea. And you? → My favorite drink is coffee. → Oh, nice!", 'Əvvəl sual, sonra cavab və “bəs sən?”, sonra onun cavabı.', "What's your favorite drink? — My favorite drink is tea.", 'And you? — My favorite drink is coffee.'))],
+        variants: [other('Mesajların sırası düz deyil.', ex("What's your favorite drink? → My favorite drink is coffee. And you? → My favorite drink is tea. → Oh, nice!", 'Əvvəl sual, sonra cavab və “bəs sən?”, sonra onun cavabı.', "What's your favorite drink? — My favorite drink is coffee.", 'And you? — My favorite drink is tea.'))],
       },
     },
     {
       type: 'write', id: 'u6d7_c11', number: 11, title: 'Mesaj yaz', why: 'Ən sevdiyin yeməyi yazdın.', hint: 'My favorite + food + is + yeməyin adı. Hər yemək olar: pizza, cake, chocolate…',
-      prompt: 'Gecə {F} son mesajını yazır. Ən sevdiyin yemək hansıdır?\nÖz cavabını yaz.', placeholder: 'Mesajını yaz',
-      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "OK! 😊 What's your favorite food?" }], reply: 'Oh, nice! 😋' },
+      prompt: 'Gec saatda {G} yenə sənə yazır. Ən sevdiyin yemək hansıdır?\nÖz cavabını tam cümlə ilə yaz.', placeholder: 'Mesajını yaz',
+      chat: { partner: '{G}', from: 'G', lines: [{ from: 'G', text: "Hi! 😊 What's your favorite food?" }], reply: 'Oh, nice! 😋' },
       rule: said(myFavorite('food', ANY), 'My favorite food is pizza.', 'My favorite food is cake.'),
       variants: [...favMistakes('food', 'My favorite food is pizza.', "What's your favorite food? — My favorite food is pizza."),
         v(String.raw`\bmy\s+${FAV}\s+drink\b`, 'Sual yemək haqqındadır: food.', 'My favorite food is pizza.', 'food — yemək; drink — içki.', 'My favorite food is pizza.', "What's your favorite food? — My favorite food is pizza.", 'meaning'),
         other('My favorite food is pizza.', ex('My favorite food is pizza.', 'My favorite + food + is + ad.', 'My favorite food is pizza. — ən sevdiyim yemək pizzadır.', "What's your favorite food? — My favorite food is pizza."))],
       review: {
         title: 'Mesaj yaz', why: 'Ən sevdiyin içkini yazdın.', hint: 'My favorite + drink + is + içkinin adı. Hər içki olar: tea, coffee, juice…',
-        prompt: 'Axşam {B} soruşur. Ən sevdiyin içki hansıdır?\nÖz cavabını yaz.', placeholder: 'Mesajını yaz',
+        prompt: 'Axşam {B} soruşur. Ən sevdiyin içki hansıdır?\nÖz cavabını tam cümlə ilə yaz.', placeholder: 'Mesajını yaz',
         chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: "What's your favorite drink?" }], reply: 'Oh, nice! 😄' },
         rule: said(myFavorite('drink', ANY), 'My favorite drink is tea.', 'My favorite drink is coffee.'),
         variants: [...favMistakes('drink', 'My favorite drink is tea.', "What's your favorite drink? — My favorite drink is tea."),

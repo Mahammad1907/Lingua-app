@@ -17,7 +17,7 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 ## 0. Layihə və istifadəçi
 
 - **BilTalk**: Azərbaycan dilində danışanlara ingilis dili öyrədən mobil tətbiq. A1, “CEFR A1 təsvirlərinə əsaslanır” — “CEFR sertifikatlı” deyilmir. Auditoriya **böyüklərdir** (kurs, iş, kafe, küçə — “sinifdə uşaq” yox).
-- Kurs planı: A1 10 bölmə, A2 14, B1 18, B2 20. Hazırdır: **Bölmə 1–4** (`src/data/lesson1Design.ts`, `src/data/unit1..unit4/`); Bölmə 5 yazıldı (`src/data/unit5/`, 10 Dek: Dərs 1–8 + imtahan; səsləri yaradılıb, `audio-remote/unit5/`-də gözləyir — tətbiqə yükləmə sistemi ilə gələcək, §3.7).
+- Kurs planı: A1 10 bölmə, A2 14, B1 18, B2 20. Hazırdır: **Bölmə 1–4** (`src/data/lesson1Design.ts`, `src/data/unit1..unit4/`); Bölmə 5 yazıldı (`src/data/unit5/`, 10 Dek: Dərs 1–8 + imtahan; səsləri yaradılıb, `audio-remote/unit5/`-də gözləyir — tətbiqə yükləmə sistemi ilə gələcək, §3.7). Bölmə 6 “Yemək və içki” yazıldı (`src/data/unit6/`, 11 Dek: Dərs 1–8 + imtahan, səs yoxdur; xəritə `docs/BOLME_6_XERITESI.md`).
 - Repo `Mahammad1907/Lingua-app`, iş branch-i **`claude/lesson1-new-screens`** (bütün iş yalnız bura gedir).
 - Stack: Expo, React Native, expo-router, zustand (AsyncStorage), expo-speech, expo-image, react-native-svg, reanimated, Nunito şrifti.
 - İstifadəçi tək işləyir (müəllim, ana dilli yoxlayıcı, test edən adam yoxdur). Windows 10 PowerShell, iPhone (Expo Go), evdə Android telefon.
@@ -315,6 +315,7 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 | 30 Noy | “Uyğunlaşdır” sığmırdı (sürüşürdü): yığcam rejim `MatchBoard`/`OrderBoard`/`GapBoard` və `SituationCard`-a da çatır (avatar/▶/slot/daş kiçilir, boşluqlar azalır, şrift eyni). Bölmə 2 Dərs 2 “Cavab yaz” (`u2d2_c12`): tək “yes” artıq keçmir — “(Yes,) that's right.” / “Yes, it is.”; tək “yes/yeah” üçün “Tam cavab ver” izahı. Telefonda yoxlanmayıb. |
 | 29 Noy | **Ekranın sığması sadələşdi** (1-ci addım): üç qat (hündürlük modeli, `visualCap`/`measureInWindow`, `free`/`onWork` işarələri) silindi; `flex:1`/`flexGrow` dartmaları çıxdı (`s.content`, `s.work`, tapşırıq kökü, `micArea`, “Hansı söz çatmır?”); `transform scale` (0.78) ləğv. Bir qayda: təbii hündürlük → şəkil → yığcam (bir dəfə) → sürüşmə; hər addım yeni ölçünü gözləyir. Telefonda yoxlanmayıb. |
 | 27 Noy | Şəkil hələ də kiçik qalırdı: məzmun ekrana dartıldığı üçün (flexGrow) boş yer heç ölçülmürdü, şəkil 0.15 addımla kiçilib geri böyümürdü. İndi kartın sonunda işarə real hündürlüyü, hər şəkil öz ölçüsünü bildirir; şəkil boş yeri dolduran **dəqiq ölçünü bir addımda** alır (`fit.ts` `useArtLayout`, `ScenePicture`). 28 Noy: tapşırıq ekranında boş yer iş sahəsinin (`s.work`, ortalanır) içindədir — iki işarə ilə ölçülür (`onWork`). |
+| 11 Dek | **Bölmə 6 “Yemək və içki”** yazıldı (`src/data/unit6/`, order 90–98): 8 bir hissəli dərs (hər birinə 3 pool tapşırığı, Dərs 8 söhbət — pool-suz) və imtahan (15 tapşırıq). Hekayə Bölmə 5-dən davam edir: {G:gen} evi, bazar, kafe. Yeni `check-unit6.cjs`, tipik səhvlər `scripts/unit6-mistakes/`. Səs yoxdur; mövzu ekranı (səhər süfrəsi səhnəsi) hələ maket gözləyir; “Sifariş vərəqi” yeni ekran ideyası bu bölmədə işlənmədi. Telefonda yoxlanmayıb. |
 
 > **Dəyişməz qayda (26 Noy 2026):** dərs, hissə və ya tapşırıq dəyişəndə (o cümlədən dərsi hissələrə bölmək) `node scripts/check-all.cjs` tam yaşıl olmadan commit edilmir. `check-taught` (öyrədilməmiş söz) və `check-parts` (sonrakı hissədə köhnə “bu dərsin əvvəli” ipucu; öyrədilən söz/hərf öz hissəsinin düzgün cavabında məşq olunmalıdır) heç vaxt zəiflədilmir — səhv tapılırsa məzmun düzəlir, yoxlama yox. GitHub-da hər push `.github/workflows/check.yml` ilə avtomatik yoxlanır; commit qırmızıdırsa, əvvəl onu düzəlt.
 
@@ -367,7 +368,7 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 
 **Sonraya saxlanılıb (sıra ilə)**
 0. ⚠ Bölmə 5-dən səslərin internetdən yüklənməsi — §3.7 (Bölmə 5-in səsindən əvvəl).
-6. Bölmə 5+ yazılması — Bölmə 5 Dərs 1–6 hazırdır (8 Dek); növbəti: Dərs 7 (Where are you? — mesaj). “Səhnəyə qoy” ekranı hazırdır (9 Dek: `DragTask.scene`, `ScenePlaceBoard`, Dərs 3/4 pool-u; Kömək yoxdur).
+6. Bölmə 5+ yazılması — Bölmə 5 və Bölmə 6 tam yazılıb (10–11 Dek); növbəti: Bölmə 7 (`docs/A1_PLANI.md`). Bölmə 6-nın mövzu ekranı (səhər süfrəsi səhnəsi) — əvvəl maket. “Səhnəyə qoy” ekranı hazırdır (9 Dek: `DragTask.scene`, `ScenePlaceBoard`, Dərs 3/4 pool-u; Kömək yoxdur).
 7. Şəkillər (hamısı birdən, `SEKIL_SIYAHISI.md`) və səsləndirmə (hər personaj üçün TTS səsi, fayllar buludda).
 8a. **“Daha çox soruş”** (25 Nov qərarı): “Mənə başa sal” hazır, yoxlanmış izah olaraq qalır; altında AI ilə əlavə sual düyməsi — indi yalnız “tezliklə” yer tutucusu (`LessonSheets.tsx`), AI serveri qurulanda işə düşür (AI müəllim və AI zəng ilə eyni server; izahın və dərsin sözlərinə əsaslanır).
 8. AI zəng: real AI API, pullu server; əvvəl maket (gələn zəng / danışıq / zəng bitdi); yalnız öyrədilmiş sözlərlə.
