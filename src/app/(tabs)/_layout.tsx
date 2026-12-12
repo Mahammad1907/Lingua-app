@@ -1,5 +1,6 @@
 import { Tabs } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '../../components/AppText';
 
 function TabIcon({ emoji, focused }: { emoji: string; focused: boolean }) {
   return (

@@ -1,0 +1,303 @@
+{
+ "duration": 70.49,
+ "scene": "Bir neçə gün sonra. Güclü yağış. Kafedə yeganə müştəri İloradır.",
+ "balance": {
+  "speech_dbfs": -21.4,
+  "bed_gap_db": 21.7,
+  "bed_gap_under_speech_db": 23.4
+ },
+ "events": [
+  {
+   "type": "emotion",
+   "who": "M",
+   "az": "Bili ah çəkir",
+   "start": 3.2,
+   "end": 3.76
+  },
+  {
+   "type": "sfx",
+   "icon": "bell",
+   "az": "Qapının zəngi",
+   "start": 4.76,
+   "end": 6.96
+  },
+  {
+   "type": "sfx",
+   "icon": "suitcase",
+   "az": "Çamadanlar, turistlər girir",
+   "start": 5.16,
+   "end": 7.36
+  },
+  {
+   "type": "line",
+   "who": "S",
+   "en": "Excuse me! Do you speak English?",
+   "az": "Bağışlayın! İngiliscə danışırsınız?",
+   "start": 7.36,
+   "end": 9.0
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Sorry? More slowly, please.",
+   "az": "Bağışlayın? Bir az yavaş, zəhmət olmasa.",
+   "start": 9.3,
+   "end": 11.12
+  },
+  {
+   "type": "emotion",
+   "who": "S",
+   "az": "Turist gülür",
+   "start": 11.27,
+   "end": 11.71
+  },
+  {
+   "type": "line",
+   "who": "S",
+   "en": "Do... you... speak... English?",
+   "az": "İngiliscə… danışırsınız?",
+   "start": 11.81,
+   "end": 15.1
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Yes, a little.",
+   "az": "Bəli, bir az.",
+   "start": 15.4,
+   "end": 16.59
+  },
+  {
+   "type": "line",
+   "who": "S",
+   "en": "Tea, please!",
+   "az": "Çay, zəhmət olmasa!",
+   "start": 16.89,
+   "end": 18.05
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "One, two, three, four, five... OK!",
+   "az": "Bir, iki, üç, dörd, beş… Oldu!",
+   "start": 18.55,
+   "end": 23.66
+  },
+  {
+   "type": "sfx",
+   "icon": "tea",
+   "az": "Çay süzülür",
+   "start": 23.96,
+   "end": 26.96
+  },
+  {
+   "type": "sfx",
+   "icon": "cup",
+   "az": "Beş fincan",
+   "start": 25.96,
+   "end": 26.31
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Hello! Where are you from?",
+   "az": "Salam! Haradansınız?",
+   "start": 27.76,
+   "end": 29.08
+  },
+  {
+   "type": "line",
+   "who": "S",
+   "en": "I'm from France.",
+   "az": "Mən Fransadanam.",
+   "start": 29.38,
+   "end": 30.56
+  },
+  {
+   "type": "line",
+   "who": "S",
+   "en": "She's from Turkey. She's Turkish.",
+   "az": "O, Türkiyədəndir. Türkdür.",
+   "start": 30.91,
+   "end": 33.06
+  },
+  {
+   "type": "line",
+   "who": "S",
+   "en": "And you? Where are you from?",
+   "az": "Bəs siz? Siz haradansınız?",
+   "start": 33.36,
+   "end": 35.25
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "I'm from Baku.",
+   "az": "Mən Bakıdanam.",
+   "start": 35.55,
+   "end": 36.46
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Me too!",
+   "az": "Mən də!",
+   "start": 36.76,
+   "end": 37.44
+  },
+  {
+   "type": "line",
+   "who": "S",
+   "en": "Hello, Baku!",
+   "az": "Salam, Bakı!",
+   "start": 37.79,
+   "end": 38.83
+  },
+  {
+   "type": "sfx",
+   "icon": "money",
+   "az": "Turistlər pulu verir",
+   "start": 40.53,
+   "end": 41.03
+  },
+  {
+   "type": "line",
+   "who": "S",
+   "en": "Thank you! Bye!",
+   "az": "Təşəkkür edirəm! Hələlik!",
+   "start": 41.93,
+   "end": 43.24
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Goodbye! Thank you!",
+   "az": "Görüşənədək! Təşəkkür edirəm!",
+   "start": 43.54,
+   "end": 45.06
+  },
+  {
+   "type": "sfx",
+   "icon": "door",
+   "az": "Qapı bağlanır",
+   "start": 45.36,
+   "end": 47.56
+  },
+  {
+   "type": "sfx",
+   "icon": "money",
+   "az": "Pul sayılır",
+   "start": 48.56,
+   "end": 48.91
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Ten...",
+   "az": "On…",
+   "start": 48.81,
+   "end": 49.34
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Twenty...",
+   "az": "İyirmi…",
+   "start": 49.94,
+   "end": 50.33
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Thirty...",
+   "az": "Otuz…",
+   "start": 50.93,
+   "end": 51.42
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Forty...",
+   "az": "Qırx…",
+   "start": 52.02,
+   "end": 52.51
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Fifty...",
+   "az": "Əlli…",
+   "start": 53.11,
+   "end": 53.63
+  },
+  {
+   "type": "sfx",
+   "icon": "money",
+   "az": "Daha bir əskinas",
+   "start": 53.98,
+   "end": 54.48
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Sixty!",
+   "az": "Altmış!",
+   "start": 54.53,
+   "end": 54.93
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "France... Turkey...",
+   "az": "Fransa… Türkiyə…",
+   "start": 55.93,
+   "end": 57.5
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Bili!",
+   "az": "Bili!",
+   "start": 58.2,
+   "end": 58.81
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Yes?",
+   "az": "Hə?",
+   "start": 59.06,
+   "end": 59.62
+  },
+  {
+   "type": "sfx",
+   "icon": "chalk",
+   "az": "İlora lövhəyə yazır",
+   "start": 60.02,
+   "end": 63.62
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Hello, France! Hello, Turkey!",
+   "az": "Salam, Fransa! Salam, Türkiyə!",
+   "start": 60.62,
+   "end": 62.35
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Sorry? I don't understand.",
+   "az": "Bağışla? Başa düşmürəm.",
+   "start": 63.75,
+   "end": 65.47
+  },
+  {
+   "type": "emotion",
+   "who": "G",
+   "az": "İlora gülür",
+   "start": 65.67,
+   "end": 67.99
+  }
+ ]
+}

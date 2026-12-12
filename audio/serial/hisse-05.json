@@ -1,0 +1,425 @@
+{
+ "duration": 104.21,
+ "scene": "Həmin həftə. Axşam. Nənə gəlməmiş kafe təmir olunur.",
+ "balance": {
+  "speech_dbfs": -21.4,
+  "bed_gap_db": 26.1,
+  "bed_gap_under_speech_db": 28.3
+ },
+ "events": [
+  {
+   "type": "sfx",
+   "icon": "chair",
+   "az": "Bili stulları qaldırır",
+   "start": 2.6,
+   "end": 6.1
+  },
+  {
+   "type": "sfx",
+   "icon": "bell",
+   "az": "Qapının zəngi",
+   "start": 5.8,
+   "end": 8.0
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "Bili? Are you OK?",
+   "az": "Bili? Yaxşısan?",
+   "start": 8.0,
+   "end": 10.36
+  },
+  {
+   "type": "emotion",
+   "who": "M",
+   "az": "Bili ah çəkir",
+   "start": 10.76,
+   "end": 11.32
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "My grandmother...",
+   "az": "Nənəm…",
+   "start": 11.52,
+   "end": 12.51
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "Oh. Your grandmother.",
+   "az": "Hə. Nənən.",
+   "start": 13.01,
+   "end": 15.83
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Hm.",
+   "az": "Hm.",
+   "start": 16.43,
+   "end": 17.03
+  },
+  {
+   "type": "sfx",
+   "icon": "phone",
+   "az": "Bili Lamirə zəng edir",
+   "start": 17.63,
+   "end": 21.63
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Lamir! Where are you?",
+   "az": "Lamir! Haradasan?",
+   "start": 21.93,
+   "end": 23.29
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "Sorry! Sorry! I'm here! I'm here!",
+   "az": "Bağışla! Bağışla! Buradayam! Buradayam!",
+   "start": 23.59,
+   "end": 25.47
+  },
+  {
+   "type": "sfx",
+   "icon": "bell",
+   "az": "Elə həmin an qapı zəngi — Lamir gəldi",
+   "start": 24.57,
+   "end": 26.77
+  },
+  {
+   "type": "emotion",
+   "who": "F",
+   "az": "Tessa gülür",
+   "start": 26.07,
+   "end": 26.86
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Tessa, this is my friend. This is Lamir.",
+   "az": "Tessa, bu mənim dostumdur. Bu, Lamirdir.",
+   "start": 27.36,
+   "end": 29.64
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "Hi! Nice to meet you!",
+   "az": "Salam! Tanış olmağıma şadam!",
+   "start": 29.94,
+   "end": 31.91
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "Nice to meet you!",
+   "az": "Tanış olmağıma şadam!",
+   "start": 32.21,
+   "end": 33.14
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "Hm. Where are my keys?",
+   "az": "Hm. Açarlarım haradadır?",
+   "start": 33.94,
+   "end": 36.54
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "Your keys?",
+   "az": "Sənin açarların?",
+   "start": 36.84,
+   "end": 37.79
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "My keys! Where are my keys?",
+   "az": "Açarlarım! Açarlarım haradadır?",
+   "start": 38.09,
+   "end": 41.08
+  },
+  {
+   "type": "sfx",
+   "icon": "bag",
+   "az": "Lamir çantasını eşələyir",
+   "start": 41.28,
+   "end": 43.88
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "In the bag?",
+   "az": "Çantada?",
+   "start": 41.68,
+   "end": 42.54
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "No.",
+   "az": "Yox.",
+   "start": 42.84,
+   "end": 43.6
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "On the table?",
+   "az": "Masanın üstündə?",
+   "start": 44.0,
+   "end": 44.79
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "No...",
+   "az": "Yox…",
+   "start": 45.09,
+   "end": 45.78
+  },
+  {
+   "type": "sfx",
+   "icon": "keys",
+   "az": "Açarlar stulun altında cingildəyir",
+   "start": 46.48,
+   "end": 47.88
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Lamir! Here they are! Under the chair!",
+   "az": "Lamir! Budur! Stulun altında!",
+   "start": 47.78,
+   "end": 50.7
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "Oh! Thank you!",
+   "az": "Oo! Sağ ol!",
+   "start": 51.0,
+   "end": 52.24
+  },
+  {
+   "type": "sfx",
+   "icon": "tools",
+   "az": "Alətlər",
+   "start": 53.14,
+   "end": 54.14
+  },
+  {
+   "type": "sfx",
+   "icon": "hammer",
+   "az": "Çəkic",
+   "start": 56.14,
+   "end": 57.8
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "Bili, can I have a pen, please?",
+   "az": "Bili, bir qələm verə bilərsən?",
+   "start": 57.74,
+   "end": 60.03
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Sure. Here you go.",
+   "az": "Əlbəttə. Buyur.",
+   "start": 60.33,
+   "end": 61.48
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "Thank you!",
+   "az": "Sağ ol!",
+   "start": 61.78,
+   "end": 62.28
+  },
+  {
+   "type": "sfx",
+   "icon": "pen",
+   "az": "Lamir divara işarə qoyur",
+   "start": 62.58,
+   "end": 63.78
+  },
+  {
+   "type": "sfx",
+   "icon": "umbrella",
+   "az": "Tessa piştaxtanın altında nəsə tapır",
+   "start": 64.18,
+   "end": 65.88
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "What's this?",
+   "az": "Bu nədir?",
+   "start": 65.18,
+   "end": 65.9
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "Oh! An umbrella.",
+   "az": "Oo! Çətir.",
+   "start": 66.5,
+   "end": 68.37
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "An umbrella? What color is it?",
+   "az": "Çətir? Nə rəngdədir?",
+   "start": 68.67,
+   "end": 70.46
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "Red.",
+   "az": "Qırmızı.",
+   "start": 70.76,
+   "end": 71.24
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "Lamir, is this your umbrella?",
+   "az": "Lamir, bu sənin çətirindir?",
+   "start": 71.64,
+   "end": 73.66
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "No.",
+   "az": "Yox.",
+   "start": 73.96,
+   "end": 74.72
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Red...",
+   "az": "Qırmızı…",
+   "start": 76.22,
+   "end": 76.57
+  },
+  {
+   "type": "emotion",
+   "who": "M",
+   "az": "Bili gülür",
+   "start": 76.87,
+   "end": 78.7
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Hello, Baku! She's from France! It's her umbrella!",
+   "az": "Salam, Bakı! O, Fransadandır! Onun çətiridir!",
+   "start": 78.9,
+   "end": 82.16
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "France?",
+   "az": "Fransa?",
+   "start": 82.51,
+   "end": 83.16
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Yes! Hello, France!",
+   "az": "Hə! Salam, Fransa!",
+   "start": 83.46,
+   "end": 85.26
+  },
+  {
+   "type": "emotion",
+   "who": "M",
+   "az": "Bili gülür",
+   "start": 85.36,
+   "end": 87.2
+  },
+  {
+   "type": "sfx",
+   "icon": "tools",
+   "az": "Lamir drili götürür",
+   "start": 88.2,
+   "end": 89.2
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "OK... one, two, three!",
+   "az": "Yaxşı… bir, iki, üç!",
+   "start": 89.6,
+   "end": 91.88
+  },
+  {
+   "type": "sfx",
+   "icon": "drill",
+   "az": "Lamir divarı deşir",
+   "start": 91.98,
+   "end": 94.18
+  },
+  {
+   "type": "sfx",
+   "icon": "spark",
+   "az": "Elektrik çartıltısı — işıq sönür",
+   "start": 93.63,
+   "end": 94.33
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "Oh!",
+   "az": "Oo!",
+   "start": 96.03,
+   "end": 96.54
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "Bili?",
+   "az": "Bili?",
+   "start": 97.04,
+   "end": 97.67
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Lamir...?",
+   "az": "Lamir…?",
+   "start": 98.27,
+   "end": 99.06
+  },
+  {
+   "type": "emotion",
+   "who": "B",
+   "az": "Lamir: “Oh…”",
+   "start": 99.96,
+   "end": 100.59
+  },
+  {
+   "type": "line",
+   "who": "B",
+   "en": "Sorry.",
+   "az": "Bağışlayın.",
+   "start": 100.79,
+   "end": 101.21
+  }
+ ]
+}

@@ -1,0 +1,286 @@
+# BilTalk — yoxlanmalı və görüləcək işlər
+
+Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
+Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
+Son yenilənmə: **12 dekabr 2026**.
+
+---
+
+## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 🆕 12 dekabr — Bölmə 5–6 səsləri internetdən yüklənir
+- [ ] İnternet açıq: Bölmə 5-in (və ya 6-nın) bir dərsini aç, ~1 dəqiqə qal (fon rejimində ~26 MB yüklənir). ▶ basanda personajın yazılmış səsi gəlir? İlk dəqiqədə hələ telefonun səsi ola bilər — normaldır.
+- [ ] Dərsdən çıx, yenidən gir: hamısı yazılmış səs ilə?
+- [ ] İnterneti söndür, tətbiqi bağla-aç: Bölmə 5 dərsində səs hələ də yazılmış səsdir (telefonda qalıb)?
+- [ ] Yeni quraşdırılmış tətbiqdə internet yoxdur: Bölmə 5 dərsi açılır, ▶ telefonun səsi ilə oxuyur, heç nə donmur.
+- [ ] iPhone: Ayarlar → Ümumi → iPhone yaddaşı → BilTalk: “Sənədlər və məlumatlar” Bölmə 5 açandan sonra ~26 MB artır (cache), iCloud ehtiyatında BilTalk böyümür.
+- [ ] Android-də yükləmə zamanı tətbiqi bağla, yenidən aç: yarımçıq səs çalmır (sonra tam yüklənir).
+
+### 🆕 12 dekabr — Bölmə 6-nın səsləri (dərs açılanda yüklənir)
+- [ ] 452 səs yaradıldı → `audio-remote/en/unit6/` (tətbiqin içində deyil, yükləmə sistemi gözlənilir). Qulaqla bir neçə faylı dinlə: adlar, “tea”, “cheese”, “soup”, “cake”, “lemons”; tək sözlük “am.” (Whisper tanımadı). Tətbiqdə Bölmə 6 hələ telefonun öz səsi ilə oxuyur.
+
+### 🆕 11 dekabr — Bölmə 6 “Yemək və içki”: 8 dərs və imtahan (səs yoxdur)
+- [ ] **Xəritə:** Bölmə 5 imtahanından sonra Bölmə 6 açılır (test girişi `[1, 2, 3, 4, 5, 6]`): Dərs 1 “Çay, yoxsa qəhvə?”, 2 “Qəhvə sevirəm”, 3 “Bazarda”, 4 “Acmışam”, 5 “Kafedə”, 6 “Çox dadlıdır!”, 7 “Ən sevdiyin yemək”, 8 “Bölmə söhbəti”, sonra **Bölmə 6 imtahanı**. Hamısı bir hissəlidir (giriş ekranından başqa 10–12 ekran). Səs faylı yoxdur — ▶ telefonun öz səsi ilə. Ana səhifədə Bölmə 6-nın şəkli hələ köhnə yer tutucudur (saat) — gözlənilən.
+- [ ] **Kartlar və izahlar:** Dərs 1 “Tea or coffee?”, “Coffee, please.”, “No, thanks.” + seçim sualı izahı; Dərs 2 “I like coffee.”, “I don't like milk.”, “Do you like tea?” + izah; Dərs 3 “I like apples.”, “It's an orange.” + izah; Dərs 4 “I'm hungry.”, “I'm thirsty.” + izah; Dərs 5 “Anything else?”, “That's all, thanks.” (izah yoxdur); Dərs 6 “It's delicious!”, “I'm full.” (izah yoxdur); Dərs 7 “What's your favorite food?”, “My favorite drink is tea.” + favorite / favourite izahı; Dərs 8 öyrətmə kartı (6 cümlə). İzah kartları sığır, sürüşmə yoxdur?
+- [ ] **Vurğu (yeni söz tapşırığın içində):** Dərs 5 sandwich (c03), salad (c08 dialoqunda); Dərs 6 soup (c02), cake (c08 çatında); Dərs 7 pizza (c06), chocolate (c08). Toxunanda məna pəncərəsi, söz Lüğətim-də?
+- [ ] **Danışıq/yazı — qəbul:** “Coffee, please.”, “A coffee, please.”, “No, thank you.”, “Yes, I do.”, “I'm full, thanks.”, “That's it, thanks.”, “My favourite food is cake!” (Britaniya yazılışı da). **Rədd və öz izahı ilə:** “Yes, please.” (seçim sualına), “I not like milk”, “I am like apples”, “I hungry”, “It's all, thanks”, “Can I a salad?”, “I full”, “My favorite food pizza”.
+- [ ] **İki mesaj** (Dərs 5 c11, Dərs 7 c08, Dərs 8 c13): iki sahə ayrıca yoxlanır, biri boş qalanda “boş” sayılır?
+- [ ] **İmtahan:** 15 tapşırıq, ipucu/Kömək yoxdur; sonda nəticə qrupları (Təklif və seçim, Sevirəm/sevmirəm, Acam/susamışam/doymuşam, Kafedə, Tərif və ən sevdiyin).
+
+### 🆕 10 dekabr — Bölmə 5-in səsləri (tətbiqdə hələ yoxdur)
+- [ ] Bölmə 5-in 624 səsi yaradıldı → `audio-remote/en/unit5/` (tətbiqin içində deyil, yükləmə sistemi gözlənilir). Qulaqla bir neçə faylı dinlə (Lamir, İlora, Tessa adları; “cafe”, “work”, “charger”) — kompüterdə açılır. Tətbiqdə Bölmə 5 hələ telefonun öz səsi ilə oxuyur.
+
+### 🆕 10 dekabr — Bölmə 5: Dərs 7, Dərs 8 və Bölmə 5 imtahanı (bölmə tam yazıldı)
+- [ ] **Xəritə:** Dərs 6-dan sonra Dərs 7 “Çətirin məndədir!”, Dərs 8 “Bölmə söhbəti”, sonra **Bölmə 5 imtahanı** açılır. Səs faylı yoxdur — ▶ telefonun öz səsi ilə. (Dərs 7 əvvəlki commit-də xəritə siyahısına düşməmişdi — indi `modules.ts`-də var.)
+- [ ] **Dərs 7:** kartlar “Where are you?”, “I'm at home.”, “I have your umbrella!”; vurğu **work** (c06 mesajında) və **cafe** (c07 çatında); c07-dən sonra **at home / at the cafe izahı** sığır? c03 **səsli mesaj** (Zəng ekranı), c11 **Canlı söhbət** (3 mesaj).
+- [ ] **Dərs 7 danışıq/yazı:** “I'm at home.” / “I'm home.” qəbul; “I'm in home.”, “I'm at the home.”, “I at home.” rədd və öz izahı ilə. c09: “I have your umbrella!” qəbul; “I have you umbrella”, “Here it is!” rədd.
+- [ ] **Dərs 8:** öyrətmə kartı (5 cümlə), c05 **rəf səhnəsi** (ağ/qırmızı fincan, qara çanta — sığır, nömrələr kəsilmir?), c06 Canlı söhbət, c11 “Söhbəti sırala”, c13 “İki mesaj”. Yeni söz və izah kartı yoxdur.
+- [ ] **İmtahan:** 14 tapşırıq, ipucu/Kömək yoxdur, c04 otaq səhnəsi; sonda nəticə qrupları (Bu nədir?, Harada?, Rəng, Xahiş, Mesaj).
+
+### 🆕 9 dekabr — yeni ekranlar “Canlı söhbət” və “Zəng”
+- [ ] **Canlı söhbət (Bölmə 5, Dərs 2, tapşırıq 11 — `u5d2_c11`):** kart başlığı “Söhbət · 1 / 3”, 3 növbə ard-arda gəlir; səhv seçimdə öyrənənin balonu qırmızı və üstündən xətt çəkilmiş olur (səslənmir), qarşı tərəf “Sorry?” (▶) deyir, vərəq söhbəti örtmədən “Yenidən seç” açır; eyni növbədə yenidən seçib bitirəndə tapşırıq yenə səhv sayılır (dərsin sonunda təkrar növbəsinə düşür). 3/3 düz olanda “Əla!” və “TƏLƏFFÜZÜ DİNLƏ” ▶ çipləri görünür. (Bölmə 1 Dərs 5-də “Sorry?” göstərilmir.)
+- [ ] **Zəng (Bölmə 4, Dərs 5, tapşırıq 5 — `u4d5_c05`):** başlıq “Zəng”, `KindChip` “DƏRS 5 · ZƏNG” (`phone` ikonu), 76 px İlora avatarı + “Video zəng” + `1x` / ▶ / `GlowLine`; cümlə mətni (“I have a sister.”) yalnız cavabdan sonra açılır; düz cavabda Tessanın “Oh, OK!” (▶) reaksiyası görünür; səhv cavabda “Yenidən dinlə” düyməsi işləyir, səhv cümlə səslənmir.
+- [ ] **Kiçik ekran (360×640 / iPhone SE):** həm Canlı söhbət (ən uzun `reply` tapşırıqları daxil), həm də Zəng sürüşmədən sığır, `ResultPanel` söhbəti və zəng kartını örtmür.
+- [ ] **Canlı söhbətin 1-ci növbəsi, uzun situasiya (Opus təxmini, ölçülməyib):** ən uzun 11 tapşırıqda (məs. B5 D2 tapşırıq 11 “Kafedə hər kəs bir şey soruşur…”, B5 D4 pool) kiçik telefonda ekran ~20 pt sürüşə bilər. Sürüşürsə de — həll: situasiya cümləsini qısaltmaq (məzmun) və ya kiçik ekranda kartın ikonunu gizlətmək.
+
+- [ ] **Qaydalar (9 Dek):** dərsdə “Başa düşdüm” bas və bir neçə tapşırığa cavab ver, sonra Qaydalar bölməsini aç — əvvəlki ulduzlar, “görüldü” və güc nişanları itməyib. (Səhv növləri hələ ekranda görünmür — yalnız yadda saxlanır.)
+- [ ] **Gündəlik təkrar → bacarıq halqası (9 Dek):** təkrarı bitir, sonra o dərsin bacarıq halqası/siqnalı təzələnir (əvvəl yazılmırdı). Ana səhifədə dili/səviyyəni dəyiş — tətbiq çökmür.
+- [ ] **Gündəlik təkrar (9 Dek, ağıllı təkrar):** bir neçə dərs bitir, növbəti gün (və ya telefonda tarixi irəli çəkib) ana səhifədən “Gündəlik təkrar”ı aç — tapşırıqlar gəlir, ən çox 10; açılanda bir an boş ekran ola bilər. Səhv etdiyin növdən (məs. he/she) təkrarda tapşırıq gəlir.
+- [ ] **Söz yaddaşı (9 Dek):** görünən dəyişiklik yoxdur; Lüğətim testi və “Səhv sözlər” əvvəlki kimi işləyir (pozulmayıb).
+- [ ] **Fərdi plan (9 Dek):** dərsdə cavab vermək əvvəlki kimi işləyir, ləngimə yoxdur.
+- [ ] **Planım (9 Dek, yeni ekran):** ana səhifədə “Gündəlik təkrar” kartının altında “Bugünkü plan · ~N dəq · 0 / M tapşırıq” sətri var; xəritə kartın altında kəsilmir (kiçik telefonda da). Sətrə (və ya yuxarıdakı qrafik düyməsinə) toxun → “Planım” açılır: “Bu gün” — dəqiqə, tapşırıq sayı, rəngli zolaq, 3 sətir; “Niyə?” izahı açılıb-bağlanır; proqnoz sətri. “Planı başla” → əvvəl təkrar; bitəndə “Plana qayıt” səni Planıma qaytarır, say artıb (məs. 8 / 13), düymə “Davam et” → yeni hissə. Hər ikisi bitəndə “Bugünkü plan bitdi”.
+- [ ] **Planım — İrəliləyiş:** “Diqqət istəyir” (səhv etdiyin növ “zəif”), “Sözlər”, “Bu həftə” sütunları (bu günün düz/səhv cavabları görünür), altında köhnə Analiz kartları.
+- [ ] **Planı dəyiş:** sağ yuxarı düymə → panel; 5 dəq seç, “Yadda saxla” → plan kiçilir; tətbiqi bağlayıb açanda seçim qalır.
+- [ ] **Bir az da məşq:** bir dərs hissəsində (pool-u olan, məs. Bölmə 5) eyni səhvi (məs. am/is/are) 2 dəfə et → nəticə ekranında narıncı “BİR AZ DA MƏŞQ” kartı, “Sən / Düz” nümunəsi; “Məşq et” → 1–2 tapşırıq; “Sabaha saxla” → yaşıl “sabahdan təkrar növbəsindədir”.
+
+### 🆕 9 dekabr — yeni ekran “Səhnəyə qoy” (Dərs 3/4 təkrar hovuzu)
+- [ ] **Necə görmək olar:** Dərs 3b və ya 4b-ni bitir, sonra təkrarda / Bacarıq yoxlamasında “SƏHNƏYƏ QOY” çipli tapşırıq çıxır (b5_d3_p4, b5_d4_p4). Yoxla: Kömək düyməsi **yoxdur**; əşyanı barmaqla sürükləyəndə narıncı olub qalxır, ən yaxın halqa bənövşəyi yanır, “Burax — yer seçildi.”; buraxanda əşya yumşaq enib oturur; toxun → yerə toxun da işləyir; yerdəki əşyaya toxunanda geri qayıdır.
+- [ ] Yoxla → düz: yaşıl halqa + ✓, paneldə “TƏLƏFFÜZÜ DİNLƏ” cümlələri; səhv: yerdə ✕, əşya qırmızı haşiyə ilə geri, panel hər əşya üçün ✓/✕ sətri + “phone stulun altındadır: under the chair.”
+- [ ] Tapşırıq kartında sənəd ikonunun yerində qeydi yazanın dəyirmi üzü görünür (Tessa/İlora/Lamir, öz halqa rəngi ilə).
+- [ ] Kiçik telefonda (360×640) sürüşmədən sığır; stulun üstü / stulun altı toxunuşda qarışmır; iPhone və Android-də sürükləmə barmağın altında qalır.
+
+### 🆕 8 dekabr — kodla çəkilmiş “Səhnədə tap”
+- [ ] **Bölmə 5-in Dərs 3a (otaq) və Dərs 5a (rəf) tapşırıqları yazılandan sonra yoxla:** səhnə sürüşmədən sığır (kiçik telefonda da); 3 nömrə əşyaların yanında, kəsilmir; toxunanda nömrə bənövşəyi + yerin ətrafında halqa; Yoxla → yaşıl/qırmızı; ekran oxuyucu “2: stulun altı” deyir. Kod: `DrawnScene` (TaskScreens.tsx), yoxlama `check-drawn`.
+
+### 🆕 8 dekabr (gecə) — Bölmə 5, Dərs 6 “Bir qələm olar?” (bir hissə)
+- [ ] **Dərs 6 xəritədə açılır** (Dərs 5-dən sonra, bir hissə: 12 ekran + izah). Səs faylı yoxdur — ▶ telefonun öz səsi ilə.
+- [ ] Kartlar “Can I have a pen, please?”, “Sure.”, “Here you go.”, sonra **Can I have…? izahı** — sığır? Vurğu **charger** (c09 sitatında).
+- [ ] **“Yerləşdir”** (c08, Bölmə 5-də ilk dəfə): Tessa əvvəl Lamirə, sonra İloraya verir → pen / book adların altına sürüşür və toxunaraq da qoyulur? Ad yazıları (Lamir, İlora) görünür?
+- [ ] **“İki mesaj”** (c12): Lamirə “Sure.” və “It's on the table.” — çat xətti, ↑ ilə göndər, ✎ ilə düzəlt işləyir?
+- [ ] “Söhbəti sırala” (c11: xahiş → İlora “yoxdur” → Tessa verir → Thanks!) və son ekran — söz daşları ilə mesaj (c13: “Can I have your charger, please?”; “my” daşı yanlışdır).
+- [ ] Danışıq: “Can I have a pen, please?” / “Can I have a pen?” / “Please, can I have a pen?” (c04), “Sure. Here you go.” / “Here you are.” (c10) tanınır; “Can I have pen?”, “Can I have my pen?”, “Can I take a pen?”, “Here is go.”, “Here it is!” (verəndə) qəbul olunmur.
+
+### 🆕 8 dekabr (gecə) — Bölmə 5, Dərs 5 “Hansı rəngdədir?” (5a, 5b)
+- [ ] **Dərs 5 xəritədə açılır** (Dərs 4-dən sonra, iki hissə: 5a 10 ekran, 5b 9 ekran + izah). Səs faylı yoxdur — ▶ telefonun öz səsi ilə.
+- [ ] **5a:** kartlar “It's black.”, “What color is it?”; **rəf səhnəsi** (c06, ilk dəfə real dərsdə): Tessa “My bag is white.” → ağ çanta; qara və ağ fincan, ağ çanta rəfdə düz rənglərlə çəkilir? Vurğu **white** (c06 balonu), **red** (c07 variantlarında). “Söhbəti sırala”, söz kartları (“It's white.”).
+- [ ] **5b:** əvvəl öz çantanın rəngi (c21 — qara/ağ/qırmızı hamısı qəbul), sonra **rəng izahı** (rəngdədir yoxdur → a black bag → color/colour) — sığır? Vurğu **blue** (c22), **green** (c23 dialoqu), **brown** (c25 balonu). Danışıq: “No, it's white.” / “No, it isn't. It's white.” (c28, rəfdəki ağ telefon — Tessanınkı).
+- [ ] Telefon “color”-u necə yazır (colour də qəbul olunur)? “It's black color.”, “It's a black.”, “What color it is?” qəbul olunmur.
+
+### 🆕 8 dekabr (gecə) — Bölmə 5, Dərs 4 “Açarlarım haradadır?” (4a, 4b)
+- [ ] **Dərs 4 xəritədə açılır** (Dərs 3-dən sonra, iki hissə: 4a 10 ekran + izah, 4b 10 ekran + izah). Səs faylı yoxdur — ▶ telefonun öz səsi ilə.
+- [ ] **4a:** kart “Where are my keys?”, sonra **cəm -s izahı** (key → keys, book → books, pen → pens; Where's / Where are) — sığır? Vurğu **shoes** (c05 variantlarında), **glasses** (c07 dialoqunda “My glasses!”). “Səhnədə tap” (c06): “Under the table.” → masanın altı.
+- [ ] **4b:** kart “They're in your bag.”, sonra **It's ↔ They're izahı** (th səsi) — sığır? “Dinlə və təkrarla” (th), vurğu **jacket** (c23 sitatında), kart “Here they are!”, “Cavab cütü”.
+- [ ] Danışıq: “Where are my keys?” / “Sorry, where are my keys?” (c04), “Here they are!” / “They're here!” (c26), “They're in your bag.” / “In your bag.” (c29) tanınır; “Where is my keys?”, “Where are my key?”, “Here it is!” (eynək üçün), “It's in your bag.” (açarlar üçün) qəbul olunmur. Telefon “they're”-ni necə yazır (there, their)?
+
+### 🆕 8 dekabr (gecə) — Bölmə 5, Dərs 3 “Telefonum haradadır?” (3a, 3b)
+- [ ] **Dərs 3 xəritədə açılır** (Dərs 2-dən sonra, iki hissə: 3a 11 ekran, 3b 9 ekran + izah). Səs faylı yoxdur — ▶ telefonun öz səsi ilə.
+- [ ] **3a:** kartlar “Where's my phone?”, “It's on the table.”, “It's under the chair.”; vurğu **table** (c02 sitat balonu “It's a table!”). **Səhnədə tap** (c08, ilk dəfə real dərsdə): Tessa “It's under the chair.” → stulun altı; təkrarda “It's on the table.” → masanın üstü — yuxarıdakı “Səhnədə tap” bəndi ilə birlikdə yoxla.
+- [ ] **3b:** kart “Here it is!”, sonra **in / on / under izahı** (3 bölmə: on the table / under the chair / in the bag → “-da” iki cür → the unudulmur) — izah ekranı sığır? Vurğu **box** (c23 variantlarında), **bed** (c25 sitatında). “Söhbəti sırala”, c27 söz kartları (“It's in Ilora's bag.”).
+- [ ] Danışıq: “It's on the table.” / “On the table.” / “Your key is on the table.” (c09), “Where's my phone?” / “Ilora, where's my phone?” (c11), “Here it is!” / “It's here!” (c24, c28) tanınır; “It's in the table.”, “It's on table.”, “Where my phone?”, “Here is it!” qəbul olunmur. Telefon “Ilora”-nı necə yazır?
+
+### 🆕 8 dekabr (gec) — Bölmə 5, Dərs 2 “Bu sənindir?”
+- [ ] **Dərs 2 xəritədə açılır** (Bölmə 5, Dərs 1-dən sonra, bir hissə, 11 ekran). Səs faylı yoxdur — ▶ telefonun öz səsi ilə.
+- [ ] Kartlar “What's that?”, “It's Lamir's.”, sonra **’s izahı** (3 bölmə: Lamir's bag / Tessa's cup / Ilora's key → iki ’s-i qarışdırma → this və that) — izah ekranı sığır? Vurğu **laptop** (c05 variantlarında), **notebook** (c08 dialoqunda), **wallet** (c10 çatında).
+- [ ] Danışıq: “What's that?” / “What is it?” / “Excuse me, what's that?” / “Tessa, what's that?” (c04), “No, it isn't. It's Lamir's.” / “It's Lamir's cup.” / “No, that's Lamir's.” (c09) tanınır; “What's this?” (uzaqdakı əşya), “It's Lamir.”, “It's Lamir cup.” qəbul olunmur. Telefon “Lamir's”-i necə yazır (Lamirs, Lamia's)?
+- [ ] Yazı: c10 söz kartları (“No, it's Lamir's.”), c12 mesaj “Is this your laptop?” — “Lamir, is this your laptop?” və “Is this your laptop, Lamir?” də qəbul olunur.
+
+### 🆕 8 dekabr (axşam) — Bölmə 5, Dərs 1 “Bu nədir?” (1a, 1b)
+- [ ] **Bölmə 5 xəritədə açılır** (test girişi `[1, 2, 3, 4, 5]`): “Əşyalar və rənglər”, Dərs 1-in iki hissəsi. Səs faylı hələ yoxdur — ▶ telefonun öz səsi ilə oxuyur (gözlənilən).
+- [ ] **1a:** Tessa “What's this?” oyunu; “It's a pen.” kartı; vurğu **bag** (c05 variantlarında), **key** (c07 dialoqunda). Dialoqlu “Söhbəti tamamla”, şəkilli “Mesaj yaz” (Lamirin şəkli), “Cavab cütü” sığır?
+- [ ] **1b:** “It's an umbrella.” kartı, sonra **a / an izahı** (3 bölmə: a doctor / an engineer → a key / an umbrella → yazılışa aldanma) — izah ekranı sığır? Vurğu **cup** (c23 dialoqu), **book** (c24 sitat balonu). “Dinlə və yaz: umbrella”, “Söhbəti sırala”.
+- [ ] Danışıq: “It's a phone.” / “It's my phone.” (c09), “It's a bag.” (1b sonu), “What's this?” / “What's that?” (1b əvvəli) tanınır; “It's phone.”, “It's an bag.”, “What this?” qəbul olunmur.
+
+### 🆕 8 dekabr — yeni söz vurğusu
+- [ ] **Vurğu — indi Bölmə 5 Dərs 1-də yoxla** (bag, key, cup, book) — yeni söz bənövşəyi, lavanda fonlu, alt xəttli, yanında kiçik “YENİ”; toxunanda məna + səs pəncərəsi (“YENİ SÖZ”, “BU CÜMLƏDƏ”, “Lüğətimə əlavə olundu”); cavab “Köməklə” olmur; variantın içindəki yeni sözə toxunanda variant seçilmir; söz Lüğətim-də var; sonrakı ekranda söz adi (nöqtəli alt xətt). iPhone və Android-də “YENİ” nişanının yeri və alt xəttin rəngi (Android alt xətti mətnin rəngində çəkir).
+
+### 🆕 6–7 dekabr
+- [ ] **Şəhərlər dəyişdi (8 Dek):** Bölmə 2–4-də Bakıdan başqa Azərbaycan şəhəri yoxdur — London, İstanbul, Tbilisi, Berlin, Paris; hərf məşqlərində **Riga** (G/J) və **Tokyo** (K/Q) — bəyənirsən? 59 yeni səs (Chirp): telefonda bir neçəsini dinlə, xüsusən “Tbilisi” tək sözü (Whisper tanımadı, cümlə içində tanıdı) və “paris five at mail dot com”. Bölmə 4-də Tessanın valideynləri Londondadır.
+- [ ] **Serialın yeni miksi (8 Dek, hər 3 hissə yenidən yığıldı):** fon və effektlər 6 dB aşağı, danışıqda daha da enir, başda yumşaq giriş; hər hissənin fonu fərqlidir (1 — pəncərə yağışı + saat, 2 — gecə çiskini + küçə, 3 — gündüz leysanı + izdiham). İndi sözlər aydındır? Fon həddindən artıq sakit deyil? 3-cü hissədə “Ganja?” çıxdı — turist indi “Hello, Baku!” deyir.
+- [ ] **Nənənin səsini seç (12 Dek):** `audio/serial/nene-numune/` — Achernar, Vindemiatrix, Sulafat (hər biri ~8 san). Necə dinləmək: `docs/serial/nene-ses-numuneleri.md`. Seçəndən sonra 6-cı hissə səsləndirilir. Ssenarini də oxu: `docs/serial/hisse-06.md`.
+- [ ] **Serial 5-ci hissəni dinlə (12 Dek):** `audio/serial/hisse-05.mp3` (1:44) — Lamir gecikir, açarları, çətir (“Hello, Baku! She's from France! It's her umbrella!” başa düşülür?), dril və işığın sönməsi. Effektlərin çoxu kodla yaradılıb (Wikimedia endirmələri bağlı idi) — süni səslənən varmı? Külək plandan çıxdı. Ssenari: `docs/serial/hisse-05.md`.
+- [ ] **Serial 4-cü hissəni dinlə (12 Dek):** `audio/serial/hisse-04.mp3` (1:41) — Tessa (Kore) İlora və Bilidən seçilir? Başdakı süpürgə tanınır (Gemini dalğa/sprey kimi eşitdi)? Qağayılar xoşuna gəlir? Bilinin yeni zəng melodiyası? Sonda nənənin zəngi qarmaq kimi işləyir? Uzunluq (1:41) belə qalır — istifadəçi, 12 Dek. Ssenari: `docs/serial/hisse-04.md`.
+- [ ] **Serial 3-cü hissəni dinlə (8 Dek):** `audio/serial/hisse-03.mp3` (71 san) — turist İloradan seçilir? Çamadan, uğultu, çay, pul, təbaşir tanınır? Sonda İloranın fikri (“Hello, France! Hello, Turkey!”) başa düşülür? Ssenari: `docs/serial/hisse-03.md`.
+- [ ] **Serial 2-ci hissəni dinlə (7 Dek, axşam; 8 Dek düzəldildi):** `audio/serial/hisse-02.mp3` (113 san) — əskinasların sayılması, qaçan addımlar, damcı və təmir, qələm tanınır? Lamirin “L-A-M-I-R”i və sürətli nömrəsi aydındır? Son (“Fifty. … No.”) kədərlidir? Uzunluq yaxşıdır, yoxsa qısaldım? Ssenari: `docs/serial/hisse-02.md`.
+- [ ] **Serial 1-ci hissəni dinlə (7 Dek):** `audio/serial/hisse-01.mp3` — sözlər aydındır, fon səsləri (yağış, qapı zəngi, fincan, qəhvə maşını, telefon, açarlar) tanınır, son kədərli səslənir? Saatın tıqqıltısı mane olmur?
+- [ ] **Telefonda sına (6 Dek):** Bölmə 1–4 yeni Chirp səsləri ilə — səs gecikmir, kəsilmir, sürət uyğundur? Şübhəli sətirlər artefaktda: “Bölmə 1–4: yeni səslər” (xüsusən “Azerbaijani”, tək hərflər, səhv cümlələr səhvi “düzəltmədən” oxunurmu). Müqayisə (“Dərs səsləri: köhnə və yeni”) bəyənildi; birdəfəlik kişi — Alnilam.
+- [ ] **Yaşlar (6 Dek):** “I'm twenty-five”, “He's fifty-five” bir rəqəm kimi oxunur (əvvəl “twenty, five” — iki rəqəm kimi idi).
+- [ ] **Səs dərhal başlayır (6 Dek):** ▶ basanda gecikmə yoxdur (faylların əvvəlindəki nəfəs səsi kəsildi).
+- [ ] **Yeni 2D avatarlar (7 Dek):** söhbət tapşırıqlarında İlora, Lamir, Tessanın dəyirmi üzləri yeni 2D şəkillərdir (lavanda saçlı İlora, narıncı kapüşonlu Lamir, qıvrım saçlı Tessa); dairəyə düz sığır, kəsilmir, küncdəki yellənən əl pis görünmür? Bili hələ köhnədir (sonra).
+
+- [ ] **Personaj adları:** dərslərdə və Bölmə 1 imtahanında Leyla/Əli yerinə İlora/Lamir (5 Dek: Luka → Lamir; Lamirin, Lamirə, Lamirəm), sonrakı bölmələrdə Tessa görünür; ingiliscə cümlədə “Ilora”, azərbaycanca “İlora”; şəkilçilər düzdür (Lukanın, Lukaya, İloradır). Səslə “I’m Ilora” deyəndə qəbul olunur.
+- [ ] **Maskotun adı “Bili”:** dərslərdə “dostun” yerinə “Bili” görünür, şəkilçilər düzdür (Bilinin, Biliyə, Bilini, Bilidən); səsli cavabda “Hello, Bili” qəbul olunur (telefon “Billy” yazsa da).
+
+Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə göndər.
+
+- [ ] **İlora, Lamir, Tessanın yeni səsləri (5 Dek):** böyük insan səsidir (uşaq kimi deyil), aydındır, metal/xışıltı yoxdur? Tessa çox tez danışırmı?
+- [ ] **Bili tapşırıqlarda danışmır (5 Dek):** Bölmə 1-də salam/hal/təşəkkür/üzr səsli tapşırıqlarında tərəf-müqabil İlora və ya Lamirdir (şəkli, adı, səsi); Bili yalnız izahda.
+- [ ] **Yazılmış səslər dərsdə (5 Dek, telefonda sınanmayıb):** dərsdə ▶ basanda robot səs yox, yeni səslər çalınır; personaj öz səsi ilə danışır (Luka — oğlan, İlora — qız, kafe işçisi — qadın, kişi — kişi); 0.75x / 0.5x yavaşladır; başqa ▶ basanda əvvəlki dayanır; iPhone səssiz rejimdə də eşidilir; öz cavabın hələ telefon səsi ilə oxunur.
+- [ ] **Səslər (5 Dek):** `dinle.zip`-dəki 14 riskli faylı dinlə (tək hərflər, am, ten, a, Ms., double B/M) — təbii səslənir? Pis olanın nömrəsini de.
+
+### Ən vacib
+- [ ] **Ekran yoxlamasını (audit) yenidən işlət** və nəticəni göndər. Əvvəlki: 21 sığmır (3 Dek 23:36). Düzəlişdən sonra vebdə (390×763) siyahıdakıların hamısı sığır; gözlənti — ən çox B4 D4 “Mesaj yaz” (2-ci variant) qalır. Əvvəl `git pull` və `npx expo start --clear`.
+
+### Axşam yoxla (4 Dek) — ekranın sığması
+- [ ] **Söhbəti sırala, qısa söhbət (B1 D7):** balonlar böyükdür (boş yer 40, balon 43 pt), ekran boş qalmır.
+- [ ] **B1 D7:** “Hellohowareyou! (çox sürətlə)” görünür; toxunanda yalnız ingiliscə hissə səslənir.
+- [ ] **Uzun söhbət (B2 imtahan №16, B3 D3 2-ci hissə №5):** sığır. Ən sıx pillədə “Balonlara toxun…” sətri və balonlardakı ▶ gizlənir, balona toxunanda yenə səslənir — aydındır?
+- [ ] **Söhbəti tamamla (B2 D2 2-ci hissə №9) və Sözü tamamla (B4 D5 №4):** sığır; boşluq kapsulu, Dinlə/Kömək düymələri bir az alçaq — gözəl görünür?
+- [ ] **İki mesaj yaz (B1 D8):** şəkil yoxdur, ekran sığır, boş görünmür?
+- [ ] **Kim nə dedi (B4 D6 №3):** sığır.
+- [ ] **B2 D2 “It's zero five zero…”:** sığır; Qısa forma qeydi bir sətirdə: “Mənası eynidir; (') düşən hərfin yeridir.”
+- [ ] **B4 D5 izah “Niyə Do?”:** sığır; mətn: “Biz sonda -mı deyirik, ingiliscə əvvələ Do gəlir. Do tərcümə olunmur.”
+- [ ] **İmtahan girişi yoxdur:** Bölmə 1–4 imtahanı birbaşa 1-ci tapşırıqla başlayır; sayğac və nəticə düzgündür.
+
+### 3 dekabr (gec)
+- [ ] **Tapşırıq şəkli:** yer olan ekranda kart enindədir və sual ilə cavablar arasında ortadadır; sığmayan ekranda köhnə ölçüdə qalır; sürüşmə və ya sıçrama yoxdur. Sonra ekran yoxlamasını (audit) yenidən işlət.
+- [ ] **Hərfi oxunuşuna qoş:** hərfin yanında ▶ yoxdur; aşağıdakı oxunuşa basanda həmin hərfin adı ingiliscə səslənir (A, E, I, J, G də düzgün oxunur?).
+
+### 3 dekabr dəyişiklikləri
+- [ ] **Yığcam ekranlar** (yalnız sığmayanlarda): boşluq cümləsi 26 pt, seçim düymələri alçaq; Müəllim izahında başlıq 24 pt. Oxunaqlı və gözəl görünür? (“Söhbəti sırala” üçün bax: “Axşam yoxla”.)
+- [ ] **Qısaldılmış izahlar:** B3 D5 (She's from), B4 D3 (his/her, her husband), B4 D5 (I have), B4 D6 (How old is she).
+- [ ] **Təkrar tapşırıqları (pool), Bölmə 1–4:** bir dərsi bitir → ertəsi gün təkrarda və bacarıq yoxlamasında dərsdə olmayan yeni tapşırıqlar gəlir?
+- [ ] **Hərf-hərf səslər** (Bölmə 2 təkrarı): ANNA, SATTAR, ALIYEV aydın, hərf-hərf oxunur?
+- [ ] **“I live here.” / “I live in Baku.”** (Bölmə 3): live “yaşamaq” kimi oxunur?
+
+### Audit Dalğa 1A (3 Dek, axşam)
+- [ ] **Söhbəti tamamla:** təlimat “Boşluğa toxun, aşağıdan uyğun sözü seç.” (köhnə “Balonlara toxun…” yox).
+- [ ] **B1 D3 “Adını soruş”, B1 D6 “Nəzakətlə soruş”:** cavab səsi tam oxunur (“I'm Nora. Nice to meet you!”, “My name is Ali.”).
+- [ ] **“Hello Kenan” / “Bye Emily”** yazanda düz sayılır.
+- [ ] **Bölmə 4 D5, D6, D8, imtahan:** səhv cavabda “Düzgün cavab” tapşırığın özünə uyğundur (bacın yoxdursa “I don't have a sister.”, ata üçün “How old is he?”).
+
+- [ ] **Söhbəti sırala / tamamla (Dalğa 1B):** iki nəfər növbə ilə; sənin sətirlərin sağda “Sən” ilə, avatarsız; altdakı balonlarda avatar yoxdur; sığır (yığcam rejimdə də).
+
+- [ ] **Dalğa 2:** B2 D7 3-cü hissə yaş kartı ilə başlayır, “Söhbəti sırala” ondan sonra gəlir; B1 D1 təkrarında video zəng sahələri “Zəngdən əvvəl / sonra”; B2 söz kartlarında şəkil işarəsi id yox, təsvir göstərir.
+
+- [ ] **Dalğa 3:** təkrarda (pool) seçim tapşırıqlarında Kömək düyməsi ipucu göstərir; ipucu cavabı açmır. B3 D7 “Do you speak …?” mətnləri; B4 D2 “grandmother” ipucusu; B4 imtahan “babandır, atan deyil”.
+
+### Əvvəlki, hələ yoxlanmamış
+- [ ] **Dialoq kartları:** sətrə toxunanda tərcümə açılır; başlıq yoxdur; mətn 16 pt.
+- [ ] **“Kim nə dedi?”:** cümlələr bir ağ kartda, aralarında nazik xətt.
+- [ ] **Şəkillər:** Seçim, Forma, söz kartında eyni çərçivə (280×156, dairəvi künc). Formada şəkil yuxarıda, başlıq şəklin üstündə.
+- [ ] **Kömək düyməsi:** tapşırıq növü yazısının yanında.
+- [ ] **Daş ekranı (9 Dek yenidən):** ilk sırada “Başlanğıc” tam görünür (altı kəsilmir, kiçik telefonda da); dalğa xətləri sözlərin üstündən keçmir — yalnız sıraların arasında, solğun.
+- [ ] Bacarıq yoxlaması · siqnal kartı · 4 qövslü halqa · maskot əhval-ruhiyyəsi · qarışıq tapşırıqlar.
+- [ ] **Yenidən qruplaşdırılmış dərslər:** Bölmə 2 dərs 3, Bölmə 3 dərs 2–3, Bölmə 4 dərs 2.
+
+---
+
+## 2. Açıq işlər (Claude edəcək)
+
+- [ ] **Ağıllı öyrənim sistemi** (`docs/AGILLI_OYRENIM.md` §6): ~~səhv növləri~~ ✅ → ~~söz yaddaşı~~ ✅ → ~~ağıllı təkrar~~ ✅ → ~~fərdi plan~~ ✅ → ~~ekran~~ ✅ (9 Dek kodda; telefonda yoxlanmalı — §1).
+- [ ] **Bulud yaddaşı (istifadəçi, 9 Dek: “sonda edərik”):** irəliləyiş Supabase-də hesaba yazılır, çıxışda telefon təmizlənir, girişdə geri gəlir. Plan: `docs/BULUD_YADDAS.md` (yazılacaq), `user_state` cədvəli + RLS (SQL-i istifadəçi işlədir), `cloudSync.ts`, `check-cloud-sync`. Lazım: Supabase layihəsi və `.env` (URL, açar). Bu işə qədər çıxışda yaddaş silinmir (köhnə vəziyyət).
+
+- [ ] **“Səhnədə tap” (B1 D8, “Goodbye!”):** (a) nömrə dairələri personajların üzünü örtməsin (başın üstünə və ya ayaqların altına); (b) şəkil böyüsün, boşluqlar tarazlansın; (c) oğlanın yeni şəkli (Gemini, prompt yazılacaq): qapıdan çıxır, bədəni bayıra, başını geri çevirib əl edir — indiki şəkildə gələn kimi görünür.
+- [ ] B4 D4 “Mesaj yaz” (2-ci variant, 23 pt): veb yoxlamasında sığır, telefonda sığmırdı — yeni telefon nəticəsinə görə baxılacaq.
+- [ ] **Açıq cavablı tapşırıqlar (~50)** — yeni ekran növü: əvvəl maket.
+- [ ] **Emosiya kitabxanası** — 7 Dek: 42 səs seçilib kəsildi → `audio/emotions/` (676 KB, tətbiqə qoşulmur; `audio/emotions/README.md`). Seçim: ölçmə + Whisper + istifadəçinin Gemini Pro dinləməsi. **Qalıb:** 7 səs yenidən yaradılmalı (Bili chuckle/oh, Tessa laugh/oh-sad/gasp, qadın sigh; kişi oh-sad şübhəli) — Gemini TTS gündəlik limiti ilə.
+- [ ] **Tətbiq böyüməsin** (istifadəçi, 7 Dek): səslər 44 MB qalır; yükləmə sistemi qurulanda Bölmə 2–4-ü yükləməyə köçürmək və kiçik format (64k / Opus) təklif et — `docs/BIRTALK.md` §3.7.
+- [ ] **2D keçidi** (`docs/IKI_D_KECID.md`, 114 şəkil): Bölmə 1, 2, 3 səhnələri, ana səhifə, onboarding, xəritə, ikon üçün promptlar (köhnə prompt sənədlərindən, toxunulan yerlərin sırası saxlanır); fayl adı və ölçü eyni.
+- [ ] **Bili tətbiqdə 2D:** `assets/mascot/hood_*` və köhnə tülkü “BirFox” şəkilləri (`fox_*`, `home/fox.webp`) → yeni Bili (`docs/2d/bili.jpg`-dən, lazım olan pozalar üçün prompt).
+- [x] **Serial 1-ci hissə yenidən yığıldı** (7 Dek) — `audio/serial/hisse-01.mp3` (81 san; Chirp + emosiyalar + Wikimedia CC0/ictimai mülkiyyət fon səsləri, `audio/serial/README.md`). Gemini rəyi ilə 2 dəfə düzəldildi (8.5/10). İstifadəçi dinləməlidir.
+- [x] **Serial pleyeri maketi** (7 Dek) — artefakt “Serial pleyeri — maket” (https://claude.ai/artifact/VaL1A1rcLR1brxDe3WSERT): əsl 1-ci hissə çalır; səhnə kartı, yağışlı kafe örtüyü (yer tutucu), səs anlarında ikon nişanı (zəng yırğalanır, fincan aşır, telefon titrəyir…), gizli alt yazı (karaoke, toxun → tərcümə, səs/emosiya qeydləri), irəliləmə xəttində səs nöqtələri, 5 san geri, 1×/0.75×, hissələr siyahısı yoxdur (istifadəçi, 7 Dek: “hissələr görsənməsin”), sonda “2-ci hissə Bölmə 2-dən sonra”. Səhnəyə görə işıq (qapı açılanda soyuq, ev sahibi gələndən sonra kafe qaralır), son ekran (“Davamı var…”, eşidilən 4 ifadə ▶ və “Lüğətim”ə +, Yenidən dinlə / Davam et). Kafe örtüyünün promptu `docs/IKI_D_KECID.md`-də — istifadəçi şəkli yaradır. Örtükdə kim danışır: danışanın avatarı böyüyür, öz rəngində döyünən halqa, adı (emosiyada “İlora gülür”), susan solğun — alt yazı gizli olanda da. Vaxtlar `audio/serial/hisse-01.json`-dan (yığma skripti yazır). **İstifadəçi baxmalıdır.** Telefonun titrəməsi və kilid ekranı maketdə yoxdur.
+- [ ] ~~Audio-Serial pilotu (Gemini TTS)~~ → 1-ci hissə Chirp ilə hazırdır (6 Dek, fon səsləri müvəqqəti, kodla yaradılıb — real CC0 səslər lazımdır). — hər rol üçün 3 Gemini səs namizədi → istifadəçi seçir → 1-ci hissə (`docs/serial/hisse-01.md`) fon və effektlərlə + Bölmə 1-dən 10 dərs sətri (Qwen ilə müqayisə). API açarı lazımdır; fon/effekt səsləri yalnız CC0/ticari icazəli.
+- [ ] **Audio-Serial ssenariləri** — plan `docs/SERIAL_HEKAYE.md`; 1–3 hazırdır, növbəti 4-cü hissə (Bölmə 4, Tessa gəlir). Hər ssenari `node scripts/check-serial.cjs`-dən keçir.
+- [ ] **Bölmə 5+**: yeni dərslər; hər dərsə 3–4 təkrar tapşırığı (qayda 11); yeni sözlər tapşırığın içində işarələnir, kart yalnız əsas ifadələrə (qayda 14).
+- [ ] Hazırkı ana xəritə (IslandHome) üçün yeni yoxlama skripti (köhnə `check-home-render` köhnəlib).
+
+- [ ] Auditin qalan ~100 orta/təklif bəndi (Dalğa 1–3 bitdi).
+
+
+## 3. Sənin qərarını gözləyənlər
+
+- [ ] **Ödənişli offline qovluğu ehtiyat nüsxədən çıxarılsın (düymədən əvvəl):** `expo-file-system` bunu edə bilmir; kiçik native modul (iOS `isExcludedFromBackup`) və Android backup qaydaları (config plugin) lazımdır — yeni development build tələb edir. Nə vaxt edək? (12 Dek)
+
+- [x] **Canlı söhbət + Zəng maketi təsdiqləndi (9 Dek):** `docs/previews/ekranlar/antigravity-maket.html` — kodu Antigravity yazır (`ANTIGRAVITY_KOD_PROMPT.md`), Claude Opus agentlə yoxlayacaq (`EKRAN_STRATEGIYASI.md` §10).
+
+- [x] **“Planım” maketi təsdiqləndi (9 Dek, v4):** https://claude.ai/artifact/KeivQLjjyrVfXjxKE2kEk6 — kodu yazıldı (9 Dek). Həftə qərarı (istifadəçi, 9 Dek): Bacarıq yoxlaması və imtahan cavabları cavab sayına daxildir, keçilən hissəyə yox.
+
+- [ ] **Ağıllı öyrənim (9 Dek):** `docs/AGILLI_OYRENIM.md` §7 — 3 sual (təkrar yığılanda yeni dərs; “Bir az da məşq” könüllü; səhv növləri siyahısı).
+
+- [ ] **Ekran strategiyası (9 Dek):** `docs/EKRAN_STRATEGIYASI.md` — 17 ekran, 7 növ çıxır, 6 yeni, Missiya, metriklər. Təsdiq et → ilk maket Missiya.
+
+- [ ] “Hərfi oxunuşuna qoş”: artıq variant (pe, xe, ne…) səssizdir — buna görə yanlış olduğu bilinə bilər. Ona da səs verilsin?
+- [ ] Faizlər imtahan, Analiz və lüğət testi ekranlarına qayıtsın?
+- [ ] Google Cloud: 2-step verification **8 dekabra qədər**.
+- [ ] Birbank: Google-un $50 bloku (6 Dek, RRN 634018647527) və 15.48 ₼ ƏDV qayıtdımı (~13 Dek yoxla).
+- [ ] **Audio-Serial hekayə xətti — “Bilinin kafesi” (7 Dek, istifadəçi “kafe olsun”):** oxu və təsdiq et / dəyiş (`docs/SERIAL_HEKAYE.md`). 1-ci hissənin ssenarisi uyğunlaşdırıldı (`docs/serial/hisse-01.md`); səsi yenidən yığılmalı.
+- [ ] Audio-Serial: ilk 4 hissə (~2–3 MB) tətbiqin içində qalsın? (7 Dek “tətbiq böyüməsin” qaydasına görə məsləhət: yox, hamısı yüklənsin)
+- [ ] Heç yerdə işlənməyən Expo şablon şəkilləri (`assets/images/react-logo*`, `expo-*`, `tabIcons/`, `home/approved_*`, `vocab/nice_to_meet_you.png`) silinsin?
+- [ ] Maskotun ağız şəkilləri — Gemini üçün prompt yazım?
+- [ ] B1 imtahan №14 “Söhbəti sırala”da 4 danışan var (G, B, F, other) — iki nəfərlik söhbət qaydası ilə uyğun deyil; düzəldilsin?
+- [ ] B1 D8 “İki mesaj yaz” hələ sığmasa: söhbət ekranında şəkil qalsın, yoxsa §5.3 qaydası (söhbətdə şəkil yoxdur) tətbiq olunsun?
+
+
+## 4. Nəzərdə tutulanlar (icazə / hesab lazımdır)
+
+- [ ] **Zəng — sona saxlanır** (istifadəçi, 8 Dek): dərslər və serial ondan asılı deyil; development build, server/yükləmə sistemi və daha çox öyrədilmiş söz hazır olandan sonra qurulur (`docs/AI_ZENG.md`). Ora daxildir: zəng maketi; Bilinin Azərbaycan dilində 3 nümunə cümləsi (Gemini; Cloud TTS-də az-AZ yoxdur, §5) — bu sonuncu istənilən vaxt erkən də edilə bilər.
+- [ ] ⚠ **Mütləq (5 Dek, istifadəçi):** Bölmə 5-dən səslər tətbiqin içinə qoyulmur — bölmə açılanda internetdən yüklənir və telefonda qalır (Audio-Serial da). Bölmə 5 səsləndirilməzdən əvvəl qurulmalı (`docs/BIRTALK.md` §3.7).
+
+- [ ] **Növbəti addım (4 Dek axşam):** səsləndirmə — səslərin hamısı seçilib, manifest (`audio/audio_manifest.json`) və Colab faylı (`colab/ses_yarat.ipynb`) hazırdır; 1847 səs hazırdır, yoxlanıb, emal olunub (`assets/audio/`) və dərs ekranına qoşulub (`expo-audio`, 5 Dek; telefonda sınanmalı). Qalan: başqa ekranlar (əlifba, qaydalar, lüğət) və söz-söz oxunuş hələ TTS (`docs/SESLENDIRME.md`). Bulud mühitində Hugging Face ünvanları açılıb (model yükləmək üçün).
+
+- [ ] Sertifikat və paylaşma.
+- [ ] `expo-asset` + yeni APK.
+- [ ] Sentry (xəta izləmə) və statistika.
+- [ ] Həftəlik EAS buildləri.
+- [ ] Real səslər (TTS əvəzinə): manifest skripti → Colab (Voice Clone) → emal (kəsim, -16 LUFS, m4a) → `expo-audio` (`docs/SESLENDIRME.md`).
+
+---
+
+## 5. Bitənlər (son)
+
+- **12 Dek (axşam):** Serial 6-cı hissənin ssenarisi “Nənənin mətbəxi” (`docs/serial/hisse-06.md`, check-serial, Sonnet agent iki tur); nənə üçün 3 səs nümunəsi; mətbəx fonu üçün CC0/PD mənbələr tapıldı (endirmə 429). Səsləndirmə gözləyir.
+- **12 Dek (günorta):** Serial 5-ci hissə “Təmir günü” (Bölmə 5): ssenari (`docs/serial/hisse-05.md`, check-serial, Sonnet agent iki tur), səs (`audio/serial/hisse-05.mp3` + `.json`, 104 san, Whisper OK, Gemini 8.5/10), `scripts/serial-hisse-05.py`. Telefonda yoxlanmayıb.
+- 12 Dek: **Səslər Cache-ə, offline qovluğu, dil qovluğu** (istifadəçi qərarı): pulsuz yükləmə `Paths.cache/audio/en/`, ödənişli offline üçün `offline-audio/en/` + `downloadUnitForOffline` (düymə yoxdur), fayllar `audio-remote/en/unitN`, ünvan yeni commit-də. Köhnə `Documents/audio` qovluğu bir dəfə silinir. Telefonda yoxlanmayıb.
+- 12 Dek: **Səs yükləmə sistemi** (Bölmə 5–6): `src/utils/remoteAudio.ts`, `src/config/remoteAudio.ts`, `src/data/remoteAudioFiles.ts`, `check-remote-audio`. Opus agent yoxladı, düzəldildi (Android yarımçıq fayl → `.part`, CI-də commit yoxlaması, bir xəta hamısını dayandırmır). Telefonda yoxlanmayıb.
+
+- 12 Dek: **Bölmə 6 səsləndirildi** (Chirp, 452 sətir, ~12 MB) — `audio-remote/en/unit6/`, tətbiqə qoşulmayıb (qayda 16). Whisper yoxlaması: 10 şübhəli sətir yenidən yaradıldı. Qulaqla yoxlanmayıb.
+- **12 Dek:** Serial 4-cü hissə “Divardakı şəkil” (Bölmə 4): ssenari (`docs/serial/hisse-04.md`, check-serial, Sonnet agent yoxladı, düzəldildi), səs (`audio/serial/hisse-04.mp3` + `.json`, 101 san, Whisper OK, Gemini 8.5/10), `scripts/serial-hisse-04.py`; `serial-tts.py`-yə Tessa (Kore). Telefonda yoxlanmayıb.
+- 10 Dek: **Bölmə 5 səsləndirildi** (Chirp, 624 sətir, ~15 MB) — `audio-remote/en/unit5/`, tətbiqə qoşulmayıb (qayda 16). Whisper yoxlaması: 10 şübhəli sətir yenidən yaradıldı. Qulaqla yoxlanmayıb.
+- 10 Dek: istifadəçi **ekran sırasını** (Situasiya cavabı → Boşluq → Mesaj yazısı → Tərcüməçi ol → Missiya → Mesajı düzəlt) və **“hər bölməyə 1 mövzu ekranı”** qaydasını təsdiqlədi — `docs/EKRAN_STRATEGIYASI.md` §11–12.
+- 10 Dek: **Bölmə 5 tam yazıldı** — Dərs 7 “Çətirin məndədir!”, Dərs 8 “Bölmə söhbəti”, Bölmə 5 imtahanı (14 tapşırıq); D7 və D8 pool-ları; “Bacarıram” 5-7, 5-8; `check-unit5` D8 (yeni söz yoxdur) qaydası. Məzmunu Sonnet agenti yoxladı (qayda 13), düzəlişlərdən sonra yenidən yoxladı. Telefonda yoxlanmayıb; səs faylları yoxdur.
+- 9 Dek: **3 köhnə səhv düzəldildi** (Planım yoxlamasında tapılmışdı): (1) gündəlik təkrarın cavabları bacarıq halqalarına yazılmırdı (açar `::` ilə bölünürdü, düzü `:`); (2) ana səhifədə hook-lar erkən `return`-dən sonra idi (dil/səviyyə dəyişəndə çökə bilərdi); (3) yeni hissənin vaxtı “Nəticə saxlanılır…” zamanı çıxanda itirdi — indi dərs saxlananda yazılır. Telefonda yoxlanmayıb; `check-plan-screen`/`check-personal-plan` bunu qoruyur.
+- 9 Dek: **Planım ekranı** (ağıllı öyrənimin 6-cı addımı): Bu gün / İrəliləyiş, Planı dəyiş, ana səhifə plan sətri, “Bir az da məşq”; `check-plan-screen` (`docs/AGILLI_OYRENIM.md` §4.7). Telefonda yoxlanmayıb.
+- 9 Dek: **Fərdi plan məntiqi** (ağıllı öyrənimin 5-ci addımı) — gündəlik plan, tapşırıq müddətinin ölçülməsi, məqsəd etiketi, həftəlik baxış (`docs/AGILLI_OYRENIM.md` §4.7). Ekranı yoxdur; telefonda yoxlanmayıb.
+
+- 9 Dek: **Bölmə 1–4-ə səhv növləri** (istifadəçi qərarı): 1311 yanlış variant növlü — cədvəl `src/data/errorKindTags.ts` (əl ilə, izah-izah; Sonnet agenti yoxladı, 9 düzəliş). `check-error-kinds` indi Bölmə 1-dən hamısını tələb edir. Ağıllı təkrar bütün kursda işləyir. Telefonda yoxlanmayıb.
+- 9 Dek: **Ağıllı təkrar** (3-cü hissə) və **söz yaddaşı** (2-ci hissə) — kodda, telefonda yoxlanmayıb (`docs/AGILLI_OYRENIM.md` §2–3).
+- 9 Dek: **Səhv növləri** (ağıllı öyrənimin 1-ci hissəsi) — 18 növ, Bölmə 5-in 394 yanlış variantı növlü, `mistakeStore`, `check-error-kinds`; Qaydalar yaddaşının üstünə yazılma xətası düzəldi. Telefonda yoxlanmayıb.
+
+- **9 Dek:** “Səhnəyə qoy” — maket peşəkar versiya (https://claude.ai/artifact/UPWUHSzeh8hGrgPUjTTWuU), istifadəçi təsdiqi (Kömək yoxdur), kodda yazıldı: `ScenePlaceBoard` (NewTaskScreens.tsx), `DragTask.scene`, `src/data/scenePlaces.ts`; Dərs 3 və Dərs 4 pool-una bir tapşırıq (b5_d3_p4, b5_d4_p4); yoxlama `check-new-screens`. Agent: Opus — maket, kod və məzmun yoxlaması (iki dəfə, düzəlişdən sonra təkrar). Telefonda yoxlanmayıb.
+- **8 Dek (gecə):** Bölmə 5, Dərs 6 “Bir qələm olar?” (bir hissə) xəritəyə görə yazıldı: 3 kart, vurğu charger, Can I have…? izahı, “Yerləşdir” və “İki mesaj” ekranları, öyrənən həm istəyir, həm verir; 3 pool tapşırığı (otel/kafe, ofis/məktəb, cavab cütü). Yeni qayda §1.19 — Duolingo-ya oxşamasın. Agent: Sonnet — məzmun.
+- **8 Dek (gecə):** Dərs 5 məntiq düzəlişi: c09 (və təkrarı) — “What color is your umbrella/cup?” → “It's red.” (əvvəl əldəki ağ çətirin rəngi soruşulurdu); c05 — rəngi indi görməyən soruşur; c21 — “hansı rəng olsa” izahı. Agent: Sonnet — məzmun yoxlaması.
+- **8 Dek (gecə):** Bölmə 5, Dərs 5 “Hansı rəngdədir?” (5a + 5b) xəritəyə görə yazıldı: 2 kart, 5 vurğu sözü (white, red, blue, green, brown), rəng izahı 5b-də, rəf səhnəsi 5a-da, 3 pool tapşırığı (mağaza, taksi, ofis). Agentlər: Sonnet — məzmun, Opus — cavab qəlibləri və rəf səhnəsi.
+- **8 Dek (gecə):** Bölmə 5, Dərs 4 “Açarlarım haradadır?” (4a + 4b) xəritəyə görə yazıldı: 3 kart (Here they are! istifadəçi razılığı ilə əlavə), vurğu shoes / glasses / jacket, iki izah (cəm -s; It's ↔ They're), 3 pool tapşırığı (məktəb, idman zalı, hava limanı). Agentlər: Sonnet — məzmun, Opus — cavab qəlibləri və pool köməkçisi.
+- **8 Dek (gecə):** Bölmə 5, Dərs 3 “Telefonum haradadır?” (3a + 3b) xəritəyə görə yazıldı: 4 kart, vurğu table / box / bed, in/on/under izahı 3b-də, 3 pool tapşırığı (maşın, ofis, otel), ilk “Səhnədə tap” tapşırığı (otaq). Lüğətə on, under, chair. Agentlər: Sonnet — məzmun, Opus — check-taught dəyişikliyi və səhnə.
+- **8 Dek (gec):** Bölmə 5, Dərs 2 “Bu sənindir?” (bir hissə, 11 ekran) xəritəyə görə yazıldı: kart What's that? və It's Lamir's., vurğu laptop / notebook / wallet, ’s və this/that izahı, 3 pool tapşırığı (idman zalı, avtobus, ofis), `unit5-mistakes/d2.cjs`, `canDo` 5-2, modul 5. `check-taught` pool-u adlar yerinə qoyulmuş halda yoxlayır (ekrandakı kimi; əvvəl `{NE:B}` kimi işarələri oxuyurdu — zəiflətmə deyil). `check-all` 38/38 yaşıl. Telefonda yoxlanmayıb.
+- **8 Dek (gec):** Qərar: Müəllim izahı kartı olan hissədə 3 yeni vahid də olar (Bölmə 5 xəritəsi, `check-unit5`); 1b belə qalır. Dərs 1-də hekayə ziddiyyətləri və başqa düz cavablar düzəldildi; yoxlama siyahısına 9a, 9b.
+- **8 Dek (axşam):** Bölmə 5, Dərs 1 (1a + 1b, 9 + 10 ekran) xəritəyə görə yazıldı: 3 kart, 4 vurğu sözü, a/an izahı, 3 pool tapşırığı (`src/data/unit5/`), modul 5 və test girişi, `check-unit5.cjs` (xəritədəki kart/vurğu, 4–6 vahid, pool), `unit5-mistakes/d1.cjs`, `canDo` 5-1. `check-all` 38/38 yaşıl. Sonnet agenti yoxladı, düzəlişdən sonra eyni agent yenidən yoxladı. Telefonda yoxlanmayıb.
+- **8 Dek (günorta):** Azərbaycan şəhərləri yalnız Bakı (istifadəçi): Bölmə 2–4 məzmunu (agentlər + yoxlama), 59 yeni səs, köhnə 60 səs silindi (`assets/audio` 44 MB), `scripts/check-cities.cjs`, köhnə dərs sənədi ixracları silindi. Serial: `scripts/serial_mix.py` (Gemini rəyi: fon −6 dB, ducking, fade-in; balans ≥20 dB yoxlanır), hər hissəyə fərqli fon və “Səs mənzərəsi” cədvəli, `docs/SERIAL_HEKAYE.md` qayda 10 (müxtəliflik + şəhərlər), 13-cü hissədə Şəki → adsız dağ kəndi. Yeni miksə Gemini: 2-ci hissə 10/10, 3-cü 9/10.
+- **8 Dek:** Yeni söz vurğusu (Bölmə 5+): maket → B variantı seçildi; kod (`src/data/freshWords.ts`, `TapText`/`WordMarks`, `ChoiceOption.renderLabel`, `DesignLesson`), `check-taught` + `scripts/lib/fresh-words.cjs`, özünü yoxlama `check-fresh-words`. Yeni vurğulanmış sözə toxunmaq “Köməklə” etmir. Qırmızı qayda: yoxlama agentləri çətinliyə görə (Opus/Sonnet/Haiku). Telefonda yoxlanmayıb.
+- **8 Dek:** Serial 3-cü hissə “Yağışdan qaçanlar”: ssenari (`docs/serial/hisse-03.md`; iki agent yoxladı — 4 səs → 3, diktor səsi çıxdı, digər düzəlişlər), səs (`audio/serial/hisse-03.mp3` + `.json`, 74 san, Gemini 9/10). 2-ci hissəyə Gemini rəyi (8.5/10) və iki düzəliş. AI zəng sona saxlandı. Serial tərcümələrində Bye = “Hələlik”, Goodbye = “Görüşənədək” (dərslərdəki kimi; 1–3-cü hissələr).
+- **7 Dek (axşam):** Serial 2-ci hissə “Pul çatmır”: ssenari (`docs/serial/hisse-02.md`, agent yoxladı, düzəldildi), səs (`audio/serial/hisse-02.mp3` + `.json`, Chirp + emosiyalar + Wikimedia CC0/PD), skriptlər `serial-hisse-02.py`, `serial-tts.py` indi hissə nömrəsi alır. Yeni yoxlama `scripts/check-serial.cjs` (serial ssenarilərində yalnız öyrədilmiş sözlər). İş birbaşa `claude/lesson1-new-screens`-ə (istifadəçinin icazəsi ilə).
+- **7 Dek (günorta):** Emosiya kitabxanası (42 səs, `audio/emotions/`); serial 1-ci hissə yenidən yığıldı (Chirp + emosiyalar + Wikimedia CC0 fon, `audio/serial/`, skriptlər `scripts/serial-tts.py`, `scripts/serial-hisse-01.py`); pleyer maketi (işıq, kim danışır, son ekran); serial planı 64 hissə (2 xüsusi). Mühitə `commons.wikimedia.org`, `upload.wikimedia.org` əlavə edildi.
+- **7 Dek:** Serialın hekayəsi **“Bilinin kafesi”** (istifadəçi; sevgi xətti və yeni əsas personaj yoxdur; `docs/SERIAL_HEKAYE.md`), 1-ci hissənin ssenarisi uyğunlaşdırıldı. **Bütün şəkillər 2D** qərarı; üslub “yumşaq düz”.
+- [x] **Bili 2D** təsdiqləndi (7 Dek): `docs/2d/bili.jpg` — üslub “yumşaq düz”, indiqo üz, ulduz nişanı.
+- [x] **2D personaj kartları** (7 Dek): İlora, Lamir, Tessa — `docs/2d/` (ChatGPT ilə).
+- [x] **2D avatarlar tətbiqdə** (7 Dek): `assets/characters/girl|boy|friend.webp` kartlardan kəsildi (256×256, krem fon) — telefonda yoxlanmalı (yuxarıda).
+- [x] “Tətbiq böyüməsin” qaydası yazıldı (AGENTS.md 16, BIRTALK §3.7).
+- **6 Dek:** Səslər Google-a keçdi: Chirp 3 HD (pulsuz limit), Gemini $30 əvvəlcədən ödəmə istədiyi üçün yalnız emosiyalar üçün. Personaj səsləri seçildi (`voices.ts` → `cloudVoice`; birdəfəlik kişi Alnilam). `scripts/tts-generate.py`. Zəng planı `docs/AI_ZENG.md`.
+- [x] **Bölmə 1–4 Chirp ilə yenidən** — 6 Dek hazırdır (1844 sətir, ~44 MB). Telefonda sınanmalıdır (yuxarıda).
+
+- [x] Personaj adları seçildi: **Bili, İlora, Luka, Tessa** (B-İ-L-T, 4 Dek); 5 Dek: Luka → **Lamir**.
+- [x] Narrator (N1a, qadın), birdəfəlik qadın (F1a) və kişi (M1a) səsləri seçildi (4 Dek) → `assets/voices/`, `src/config/voices.ts`. Növbəti: manifest skripti.
+- [x] Maskot, Leyla, Kənan, Emily səsləri seçildi (Qwen3-TTS, 4 Dek) → `assets/voices/`, `src/config/voices.ts`.
+
+- **3 Dek:** Bölmə 1–4 təkrar tapşırıqları (92 yeni, 3 dəfə agent yoxlaması). Yeni `check-pools` yoxlaması və qayda 13 (məzmun dəyişəndə agent oxuyur). Audit 36 → 32; sonra 3 mərhələ yığcam düzəliş.
+- **2 Dek:** Sabit şəkil çərçivəsi 280×156; dialoq kartları; “Kim nə dedi?” bir kartda; Kömək yeri; daş ekranı.

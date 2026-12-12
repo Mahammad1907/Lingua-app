@@ -1,5 +1,6 @@
 import type { PropsWithChildren } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../AppText';
 import { LessonIcon, ink } from './LessonSurface';
 
 // UI only; the existing recorder/recognizer continues to own native resources.

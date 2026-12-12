@@ -1,0 +1,205 @@
+// Audio manifest (4 Dec 2026, docs/SESLENDIRME.md): every English line the lesson screens can play, with the role that
+// says it (src/config/voices.ts). Colab reads this file and makes one file per entry with Voice Clone.
+// Usage: node scripts/build-audio-manifest.cjs            → writes audio/audio_manifest.json
+//        node scripts/build-audio-manifest.cjs --check    → fails if the file on disk is out of date
+// Lines that are not known in advance (the learner's own answer) are not here: the app reads those with expo-speech.
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const ts = require('typescript');
+require.extensions['.ts'] = (m, f) => m._compile(ts.transpileModule(fs.readFileSync(f, 'utf8'), { compilerOptions: { module: 1, target: 9, esModuleInterop: true, resolveJsonModule: true } }).outputText, f);
+const { designLessons } = require('../src/data/designLessons.ts');
+const { resolveLesson } = require('../src/utils/designLesson.ts');
+const { VOICES } = require('../src/config/voices.ts');
+const { glossOf } = require('../src/data/unit1/glossary.ts');
+const { voicedLines, audioKey } = require('../src/utils/voiceRole.ts');
+
+const OUT = path.join(__dirname, '..', 'audio', 'audio_manifest.json');
+// The app's list of recordings (text → voice → file). Only lines whose .m4a exists; the rest stay on expo-speech.
+const INDEX = path.join(__dirname, '..', 'src', 'data', 'audioFiles.ts');
+const AUDIO_DIR = path.join(__dirname, '..', 'assets', 'audio');
+// Bölmə 5+ (AGENTS rule 16): recordings kept outside the app (audio-remote/<lang>/unitN/<id>.m4a, lang from src/config/remoteAudio.ts), downloaded when a lesson of the
+// unit opens (src/utils/remoteAudio.ts). Their list has no require(), so it adds nothing to the app's size.
+const REMOTE_LANG = /REMOTE_AUDIO_LANG = '([a-z]+)'/.exec(fs.readFileSync(path.join(__dirname, '..', 'src', 'config', 'remoteAudio.ts'), 'utf8'))?.[1];
+if (!REMOTE_LANG) throw new Error("src/config/remoteAudio.ts: REMOTE_AUDIO_LANG = '<dil>' tapılmadı (məs. 'en')");
+const REMOTE_DIR = path.join(__dirname, '..', 'audio-remote', REMOTE_LANG);
+const REMOTE_INDEX = path.join(__dirname, '..', 'src', 'data', 'remoteAudioFiles.ts');
+const AZ = /[əğıöüçşƏĞİÖÜÇŞ]|\b(dolab|verir|salam|oturan|adam|Masada)\b|\d+-(ci|cı|cu|cü)\b/;
+
+// Numbers as the lessons teach them: a phone number digit by digit, a small number as a word.
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+  'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const numberWord = n => n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? `-${ONES[n % 10]}` : '');
+const digits = g => g.split('').map(d => ONES[+d]).join(' ');
+const sayNumbers = t => t
+  .replace(/\b\d+(?: \d+){2,}\b/g, all => all.split(' ').map(digits).join(', '))   // 050 321 45 67
+  .replace(/\d+/g, g => (g.length > 2 || (g.length > 1 && g[0] === '0') ? digits(g) : numberWord(+g)))
+  .replace(/@/g, ' at ').replace(/\.com\b/g, ' dot com');
+
+/** What the screen shows → what the app plays (same rules as speak() in DesignLesson.tsx). */
+const shown = audioKey;
+/** What the model reads: no Azerbaijani note in brackets, no [ad] slot, letters of a spelling apart, and “!” as “.”
+ *  so the voice does not jump (docs/SESLENDIRME.md, rule 1). */
+const toSay = t => shown(t).replace(/\s*\((?=[^)]*[əğıöüçşƏĞİÖÜÇŞ])[^)]*\)/g, '').replace(/\[[^\]]*\]/g, ' ')
+  .replace(/[“”"]/g, '')
+  .replace(/([a-z])([A-Z]{2,})\b/g, (_a, x, y) => x + y.toLowerCase()) // stress mark: underSTAND
+  // 6 Dec 2026: “twenty-five” stays one number (Chirp read “twenty, five” as two: “20. 5”); only spelled letters split.
+  .replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)-(one|two|three|four|five|six|seven|eight|nine)\b/gi, '$1~$2')
+  .replace(/(\S)-(?=\S)/g, '$1, ').replace(/~/g, '-').replace(/!/g, '.').replace(/([.?,])\s+—\s+/g, '$1 ').replace(/\s+—\s+/g, ', ').replace(/\s+/g, ' ').replace(/\s+([.,?])/g, '$1')
+  // 5 Dec 2026 (Whisper check): no emoji, list marks (· → –) become pauses, a name slot leaves no “Hi,.”, no comma at the end.
+  .replace(/[^\x00-\x7F’]+/gu, m => (/[·→–]/.test(m) ? '. ' : ' ')).replace(/\s+/g, ' ').replace(/\s+([.,?])/g, '$1')
+  .replace(/,([.?])/g, '$1').replace(/([.?])\s*\./g, '$1').replace(/,$/, '.').trim();
+const english = t => /[A-Za-z]/.test(t) && !AZ.test(t);
+/** 5 Dec 2026 (Whisper check, 5 tries each): the model cannot say these alone — it gives silence, “hmm” or babble.
+ *  They go to the model written as they sound (key: the model text before this step); the screen still shows the text. */
+const SPOKEN = {
+  E: 'Ee.', 'S.': 'Ess.', T: 'Tee.', N: 'En.', M: 'Em.', D: 'Dee.', 'E, I': 'Ee, eye.', 'E, I.': 'Ee, eye.',
+  'E, five.': 'Ee, five.', ten: 'Ten.', a: 'uh.', am: 'Am.', 'Ms.': 'Miz.',
+  "It's A, double B, A, S, O, V, A at mail dot com.": "It's A. Double B. A, S, O, V, A, at mail dot com.",
+};
+
+// Who says a line: src/utils/voiceRole.ts (the lesson screen picks the recording with the same rule).
+
+const entries = new Map();
+function add(role, text, source) {
+  const t = shown(text);
+  if (!t || !english(t)) return;
+  const base = sayNumbers(toSay(t)).replace(/\s+/g, ' ').trim();
+  const say = SPOKEN[base] ?? base;
+  if (!say || !/[A-Za-z]/.test(say)) return;
+  const key = `${role}\n${t}`;
+  let e = entries.get(key);
+  if (!e) {
+    const id = `${role}_${crypto.createHash('sha1').update(key).digest('hex').slice(0, 10)}`;
+    e = { id, role, text: t, say, sources: [] };
+    entries.set(key, e);
+  }
+  if (e.sources.length < 5 && !e.sources.includes(source)) e.sources.push(source);
+}
+
+function learnCard(c, src) {
+  const n = 'narrator';
+  if (c.type === 'teach') {
+    for (const p of c.phrases || []) add(n, p.en, src);
+    if (c.example) add(n, c.example.en, src);
+    if (c.shortForm) { add(n, c.shortForm.full, src); add(n, c.shortForm.short, src); }
+  } else if (c.type === 'word') {
+    add(n, c.word.split(/\s*·\s*/).join('. '), src);
+    for (const w of c.word.split(/\s*·\s*/)) add(n, w, src);
+    add(n, c.example, src);
+    if (c.shortForm) { add(n, c.shortForm.full, src); add(n, c.shortForm.short, src); }
+  } else if (c.type === 'explain') {
+    for (const s of c.sections || []) {
+      for (const p of s.pairs || []) add(n, p.en, src);
+      for (const m of s.scale?.marks || []) add(n, m.en, src);
+      if (s.short) add(n, `${s.short.full}. ${s.short.short}`, src);
+      for (const e of s.build?.examples || []) add(n, e.en, src);
+    }
+  }
+}
+
+// Tapping an option reads it only outside exams and listening tasks, and only when a word of it is in the glossary
+// (sayOption in DesignLesson.tsx).
+const sayable = o => o.split(/[^A-Za-z'’]+/).some(w => w && glossOf(w));
+function task(t, src, quiet) {
+  const n = 'narrator';
+  for (const l of voicedLines(t)) add(l.role, l.text, src);
+  if (t.type === 'voice') {
+    if (t.sample) add(n, t.sample, src);
+    if (t.rule?.answers?.[0]) add(n, t.rule.answers[0], src);
+  }
+  if (t.type === 'choice') {
+    const listening = Boolean(t.audio);
+    if (!quiet && !listening) for (const o of t.options || []) if (sayable(o)) add(n, o, src);
+  }
+  if (t.type === 'write') for (const w of t.tiles || []) if (!/^[.,!?]+$/.test(w)) add(n, w, src);
+  if (t.type === 'match' && t.mode === 'reply') for (const r of t.rows || []) add(n, r.az, src);
+  if (t.type === 'match') for (const r of t.rows || []) if (!r.from || r.from === 'me') add(n, r.en, src);
+  for (const v of t.variants || []) add(n, v.explain?.example, src);
+}
+
+for (const raw of designLessons) {
+  const lesson = resolveLesson(raw);
+  const cards = [...(lesson.cards || []), ...(lesson.pool || [])];
+  for (const c of cards) {
+    const src = `${lesson.id}/${c.id}`;
+    if (['intro', 'teach', 'word', 'explain'].includes(c.type)) { learnCard(c, src); continue; }
+    const quiet = Boolean(lesson.exam || lesson.skillCheck);
+    task(c, src, quiet);
+    if (c.review) task({ ...c, ...c.review }, `${src}/review`, quiet);
+  }
+  for (const v of lesson.vocabulary || []) { add('narrator', v.word, `${lesson.id}/vocabulary`); add('narrator', v.example, `${lesson.id}/vocabulary`); }
+}
+
+const list = [...entries.values()].sort((a, b) => a.role.localeCompare(b.role) || a.text.localeCompare(b.text));
+const voices = Object.fromEntries(Object.entries(VOICES).map(([role, v]) => [role, { clip: v.clip, clipText: v.clipText }]));
+const manifest = { note: 'Made by scripts/build-audio-manifest.cjs — do not edit by hand.', voices, entries: list };
+const json = JSON.stringify(manifest, null, 1) + '\n';
+
+const missing = Object.entries(VOICES).filter(([, v]) => !v.clip).map(([r]) => r);
+if (missing.length) { console.error(`Nümunəsi olmayan rol: ${missing.join(', ')}`); process.exit(1); }
+
+const byText = {};
+for (const e of list) {
+  if (!fs.existsSync(path.join(AUDIO_DIR, `${e.id}.m4a`))) continue;
+  (byText[e.text] ??= []).push(e);
+}
+const index = [
+  '// Made by scripts/build-audio-manifest.cjs from audio/audio_manifest.json — do not edit by hand.',
+  '// Text as the screen shows it (audioKey) → voice → recorded file (assets/audio, docs/SESLENDIRME.md).',
+  "import type { VoiceRole } from '../config/voices';",
+  '',
+  'export const AUDIO_FILES: Record<string, Partial<Record<VoiceRole, number>>> = {',
+  ...Object.keys(byText).sort().map(t => `  ${JSON.stringify(t)}: { ${byText[t].map(e => `${e.role}: require('../../assets/audio/${e.id}.m4a')`).join(', ')} },`),
+  '};',
+  '',
+].join('\n');
+const recorded = Object.values(byText).reduce((n, l) => n + l.length, 0);
+
+// Remote recordings: where each file lies (unitN/<id>) and which files a unit's lessons need. A line shared by two units
+// is recorded once (in the folder of the unit voiced first), so a unit's list may point into another unit's folder.
+const remoteFolders = fs.existsSync(REMOTE_DIR) ? fs.readdirSync(REMOTE_DIR).filter(d => /^unit\d+$/.test(d)).sort() : [];
+const remotePath = {};
+for (const d of remoteFolders) for (const f of fs.readdirSync(path.join(REMOTE_DIR, d))) if (f.endsWith('.m4a')) remotePath[f.slice(0, -4)] ??= `${d}/${f.slice(0, -4)}`;
+const remoteByText = {};
+const remoteUnits = {};
+for (const e of list) {
+  if (fs.existsSync(path.join(AUDIO_DIR, `${e.id}.m4a`)) || !remotePath[e.id]) continue;
+  (remoteByText[e.text] ??= []).push(e);
+  for (const s of e.sources) { const u = +(/^a1_en_b(\d+)_/.exec(s)?.[1] ?? 0); if (u) (remoteUnits[u] ??= new Set()).add(remotePath[e.id]); }
+}
+const remoteIndex = [
+  '// Made by scripts/build-audio-manifest.cjs from audio/audio_manifest.json and audio-remote/ — do not edit by hand.',
+  '// Recordings kept OUTSIDE the app (AGENTS rule 16): text (audioKey) → voice → path under audio-remote/<lang> (unitN/<id>, no .m4a).',
+  '// They are downloaded when a lesson of the unit opens (src/utils/remoteAudio.ts); no require(), so the app does not grow.',
+  "import type { VoiceRole } from '../config/voices';",
+  '',
+  'export const REMOTE_AUDIO_FILES: Record<string, Partial<Record<VoiceRole, string>>> = {',
+  ...Object.keys(remoteByText).sort().map(t => `  ${JSON.stringify(t)}: { ${remoteByText[t].map(e => `${e.role}: '${remotePath[e.id]}'`).join(', ')} },`),
+  '};',
+  '',
+  '/** Unit → every remote file its lessons can play (downloaded when one of its lessons opens). */',
+  'export const REMOTE_AUDIO_UNITS: Record<number, string[]> = {',
+  ...Object.keys(remoteUnits).map(Number).sort((a, b) => a - b).map(u => `  ${u}: [${[...remoteUnits[u]].sort().map(p => `'${p}'`).join(', ')}],`),
+  '};',
+  '',
+].join('\n');
+const remote = Object.values(remoteByText).reduce((n, l) => n + l.length, 0);
+
+if (process.argv.includes('--check')) {
+  const old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+  if (old !== json) { console.error('audio/audio_manifest.json köhnədir: node scripts/build-audio-manifest.cjs'); process.exit(1); }
+  const oldIndex = fs.existsSync(INDEX) ? fs.readFileSync(INDEX, 'utf8') : '';
+  if (oldIndex !== index) { console.error('src/data/audioFiles.ts köhnədir: node scripts/build-audio-manifest.cjs'); process.exit(1); }
+  const oldRemote = fs.existsSync(REMOTE_INDEX) ? fs.readFileSync(REMOTE_INDEX, 'utf8') : '';
+  if (oldRemote !== remoteIndex) { console.error('src/data/remoteAudioFiles.ts köhnədir: node scripts/build-audio-manifest.cjs'); process.exit(1); }
+  console.log(`audio manifest: ${list.length} sətir, ${recorded} səs faylı tətbiqdə, ${remote} yüklənən (audio-remote), aktualdır`);
+} else {
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  fs.writeFileSync(OUT, json);
+  fs.writeFileSync(INDEX, index);
+  fs.writeFileSync(REMOTE_INDEX, remoteIndex);
+  const by = {}; for (const e of list) by[e.role] = (by[e.role] || 0) + 1;
+  console.log(`audio/audio_manifest.json: ${list.length} sətir`, by, `· src/data/audioFiles.ts: ${recorded} fayl · src/data/remoteAudioFiles.ts: ${remote} fayl`);
+}

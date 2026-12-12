@@ -9,7 +9,8 @@ import {
 } from 'expo-audio';
 import * as Speech from 'expo-speech';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { AppState, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from './AppText';
 import { colors } from '../constants/colors';
 
 export default function VoicePractice({ prompt, examples, onDone, last }: {
@@ -123,7 +124,7 @@ export default function VoicePractice({ prompt, examples, onDone, last }: {
       player.pause();
       await Speech.stop();
       await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
-      Speech.speak(text, { language: 'en-GB', rate: 0.75 });
+      Speech.speak(text, { language: 'en-US', rate: 0.75 });
     } catch {
       setMessage('Nümunənin səsi açıla bilmədi. Mətni oxuyub məşq edə bilərsən.');
     }

@@ -1,0 +1,220 @@
+// Bölmə 6 · Dərs 4 — Acmışam (I'm hungry. · I'm thirsty.)
+// docs/BOLME_6_XERITESI.md. Günorta bazardan {G:gen} evinə qayıdırsınız. {F} acıb, hamı susayıb; {G} mətbəxdə çörək, pendir
+// təklif edir. {B} evdə yumurta bişirir və mesaj yazır (c09). Bir hissəli dərsdir (2 kart + bread, cheese, eggs).
+// Götürür → Əlavə edir: Dərs 3-ün bazarı, Dərs 1-in seçim sualı (Water or juice?), Dərs 2-nin Yes, please., Bölmə 3-ün Me too!,
+// Bölmə 2-nin Are you…? — Yes, I am. → acmaq, susamaq (I'm + söz), “mən də”.
+// Kart: I'm hungry. · I'm thirsty. Vurğu: bread, cheese, eggs. İzah: acam / susamışam — I'm (am), have yox; mən də — Me too!
+// Ekranlar: Dinlə və təkrarla (c03), dinləmə (c05), Söhbəti tamamla (c06), səslə cavab (c07, c10), cümlə seç (c08), mesaj (c09).
+// Tipik səhvlər: “I hungry”, “I have hungry”, “I'm hunger”, “I too”; oxunuş: hungry — “hanqri”, thirsty — th, cheese — uzun “i”.
+import type { DesignLesson, ExplainCard, Variant } from '../designLessonTypes';
+import { ex, other, pick } from '../unit1/build';
+import { notices, resultTexts, said } from '../unit3/shared';
+import { LEAD, SECTION, TAIL, v } from './shared';
+
+const AM = String.raw`(?:i'm|i\s+am)\s+(?:really\s+)?`;
+/** “I'm hungry.”, “Yes, please. I'm hungry.”, “Oh, I'm hungry, Ilora!” */
+const HUNGRY = String.raw`${LEAD}(?:(?:yes|sure|ok(?:ay)?|thanks|thank\s+you)[,!.]?\s*(?:(?:please|thanks|thank\s+you)[,!.]?\s*)?)?${AM}hungry${TAIL}`;
+/** “Water, please. I'm thirsty.” or “I'm thirsty. Water, please.” */
+const thirstyFor = (thing: string) =>
+  String.raw`${LEAD}(?:(?:(?:can|could)\s+i\s+have\s+)?(?:a\s+)?${thing}(?:[,\s]+(?:please|thanks|thank\s+you))?[,!.?]?\s*${AM}thirsty|${AM}thirsty[,!.]?\s*(?:(?:can|could)\s+i\s+have\s+)?(?:a\s+)?${thing}(?:[,\s]+(?:please|thanks|thank\s+you))?)${TAIL.replace('[.!]', '[.!?]')}`;
+/** “Are you hungry?” — “Yes, I am.”, “Yes, I am. I'm hungry.”, “Yes, I'm hungry.” */
+const YES_I_AM = String.raw`${LEAD}yes[,!.]?\s*(?:i\s+am(?:[,!.]?\s*${AM}hungry)?|${AM}hungry)${TAIL}`;
+
+/** Hungry and thirsty take am: “I'm hungry”, not “I hungry” / “I have hungry” / “I'm hunger”. */
+const amMistakes = (word: 'hungry' | 'thirsty', model: string, example: string): Variant[] => [
+  v(String.raw`\bi\s+(?:really\s+)?${word}\b`, `am lazımdır: I'm ${word}.`, model, `${word} “ac/susuz” deməkdir; “-am” hissəsini I’m verir.`, `I'm ${word}. — düzdür; I ${word}. — olmur.`, example, 'be'),
+  v(String.raw`\bi\s+have\s+(?:a\s+)?(?:${word}|hunger|thirst)\b`, `Acam — I’m ${word}; have yox.`, model, 'Azərbaycanca “aclığım var” demirik; ingiliscə də I’m + söz.', `I'm ${word}. — düzdür; I have ${word}. — olmur.`, example, 'literal'),
+  v(String.raw`\b(?:i'm|i\s+am)\s+(?:hunger|thirst)\b`, `Söz belədir: ${word}.`, model, `I’m-dən sonra ${word} gəlir.`, `I'm ${word}. — düzdür.`, example, 'spelling'),
+];
+
+export const lesson4: DesignLesson = {
+  id: 'a1_en_b6_d4', order: 93, unit: 6, number: 4, title: 'Acmışam', section: SECTION,
+  notices,
+  cards: [
+    {
+      type: 'intro', id: 'u6d4_c01', badge: SECTION, subtitle: 'Günortadır. Bazardan {G:gen} evinə qayıtmısınız. Hamı acıb və susayıb, {G} mətbəxdə süfrə açır.', start: 'Dərsə başla',
+      goals: [
+        { icon: 'chat', text: 'Acdığımı və susadığımı deyə bilirəm.' },
+        { icon: 'wave', text: '“Mən də” deyə bilirəm.' },
+        { icon: 'bye', text: 'Mesajla acdığımı yaza bilirəm.' },
+      ],
+    },
+    {
+      type: 'word', id: 'u6d4_c02', number: 2, scenes: ['mascot/point'],
+      word: "I'm hungry.", pronunciation: '/aɪm ˈhʌŋɡri/', reading: 'aym hanqri', az: 'Acmışam.',
+      structure: ["I'm + hungry."],
+      notes: ['hungry — ac. “Acam” — I’m hungry: am lazımdır, have yox. u burada “a” kimi: HAN-qri.'],
+      example: "I'm hungry. — Me too!", exampleAz: 'Acmışam. — Mən də!',
+    },
+    {
+      type: 'voice', id: 'u6d4_c03', number: 3, title: 'Dinlə və təkrarla', why: 'Cümləni dedin: I’m hungry.', hint: 'Əvvəl yavaş dinlə: I’m qısadır, hungry-də vurğu birinci hecadadır.',
+      prompt: 'Bazardan sonra {G:gen} evinə qayıdırsınız. {F} deyir ki, acıb.\nDinlə, sonra eyni cür de.', audio: "I'm hungry.", repeat: { stress: 'hun', note: 'hungry — “hanqri”: u burada “a” kimi, ng birləşir.', reading: 'aym HAN-qri' },
+      rule: said(HUNGRY, "I'm hungry."),
+      variants: [...amMistakes('hungry', "I'm hungry.", "I'm hungry. — Me too!"), other("I'm hungry.", ex("I'm hungry.", 'Acdığını I’m hungry. ilə deyirsən.', "I'm hungry. — acmışam.", "I'm hungry. — Me too!"))],
+      review: {
+        title: 'Dinlə və təkrarla', why: 'Cümləni dedin: I’m hungry.', hint: 'Sürət düyməsi ilə yavaş dinlə, sonra cümləni bir nəfəsdə de.',
+        prompt: 'Ofisdə günortadır. {B} saata baxıb deyir ki, acıb.\nDinlə, sonra eyni cür de.', audio: "I'm hungry.", repeat: { stress: 'hun', note: 'hungry — “hanqri”: u burada “a” kimi, ng birləşir.', reading: 'aym HAN-qri' },
+        rule: said(HUNGRY, "I'm hungry."),
+        variants: [...amMistakes('hungry', "I'm hungry.", "I'm hungry. — Me too!"), other("I'm hungry.", ex("I'm hungry.", 'Acdığını I’m hungry. ilə deyirsən.', "I'm hungry. — acmışam.", "I'm hungry. — Me too!"))],
+      },
+    },
+    {
+      type: 'word', id: 'u6d4_c04', number: 4, scenes: ['mascot/point'],
+      word: "I'm thirsty.", pronunciation: '/aɪm ˈθɜrsti/', reading: 'aym **th**örsti', az: 'Susamışam.',
+      structure: ["I'm + thirsty."],
+      notes: ['thirsty — susuz. th — dilin ucu dişlərin arasında; “t” və “s” yox. Vurğu birinci hecadadır.'],
+      example: "I'm thirsty. Water, please.", exampleAz: 'Susamışam. Su, zəhmət olmasa.',
+    },
+    {
+      type: 'choice', id: 'u6d4_c05', number: 6, title: 'Dinlə və anla', why: 'I’m thirsty. — “susamışam”.', hint: 'hungry — ac, thirsty — susuz. Hansını eşidirsən?',
+      prompt: '{G} mətbəxdə su stəkanlarını qoyur. {F} ona deyir.\n{F} nə deyir?', audio: "I'm thirsty.",
+      options: ['Acmışam.', 'Susamışam.', 'Mən də!'], answer: 'Susamışam.',
+      variants: [
+        pick('Acmışam.', 'Acmışam — I’m hungry. Səsdə thirsty var.', ex('Susamışam.', 'thirsty — susuz; hungry — ac.', "I'm thirsty. — susamışam; I'm hungry. — acmışam.", "I'm thirsty."), 'hearing'),
+        pick('Mən də!', 'Mən də — Me too! Səsdə I’m thirsty var.', ex('Susamışam.', 'I’m thirsty — susamışam.', "I'm thirsty. — susamışam; Me too! — mən də.", "I'm thirsty."), 'hearing'),
+      ],
+      review: {
+        title: 'Dinlə və anla', why: 'I’m hungry. — “acmışam”.', hint: 'hungry — ac, thirsty — susuz. Hansını eşidirsən?',
+        prompt: 'Ofisdə günortadır. {B} sənin masana gəlib deyir.\n{B} nə deyir?', audio: "I'm hungry.",
+        options: ['Susamışam.', 'Mən də!', 'Acmışam.'], answer: 'Acmışam.',
+        variants: [
+          pick('Susamışam.', 'Susamışam — I’m thirsty. Səsdə hungry var.', ex('Acmışam.', 'hungry — ac; thirsty — susuz.', "I'm hungry. — acmışam; I'm thirsty. — susamışam.", "I'm hungry."), 'hearing'),
+          pick('Mən də!', 'Mən də — Me too! Səsdə I’m hungry var.', ex('Acmışam.', 'I’m hungry — acmışam.', "I'm hungry. — acmışam; Me too! — mən də.", "I'm hungry."), 'hearing'),
+        ],
+      },
+    },
+    {
+      type: 'choice', id: 'u6d4_c06', number: 7, title: 'Söhbəti tamamla', why: '{G} də acıb: Me too!', hint: '“Mən də” ingiliscə iki sözdür. Bölmə 3-dən xatırla.',
+      prompt: '{F} {G:dat} deyir ki, acıb. {G} də acıb.\nHansı cavab uyğundur?',
+      dialog: [{ from: 'F', text: "I'm hungry." }],
+      gap: { speaker: 'G', before: '', after: '' },
+      options: ['I too!', 'Me too!', "I'm too!"], answer: 'Me too!',
+      variants: [
+        pick('I too!', '“Mən də” — Me too!, I too yox.', ex('Me too!', 'Qısa “mən də” — Me too!', "I'm hungry. — Me too!", "I'm hungry. — Me too!"), 'pronoun'),
+        pick("I'm too!", '“Mən də” — Me too!', ex('Me too!', 'Qısa “mən də” — Me too! Burada I’m lazım deyil.', "I'm hungry. — Me too!", "I'm hungry. — Me too!"), 'pronoun'),
+      ],
+      review: {
+        title: 'Söhbəti tamamla', why: '{G} də susayıb: Me too!', hint: '“Mən də” ingiliscə iki sözdür.',
+        prompt: 'Ofisdə {B} {G:dat} deyir ki, susayıb. {G} də susayıb.\nHansı cavab uyğundur?',
+        dialog: [{ from: 'B', text: "I'm thirsty." }],
+        gap: { speaker: 'G', before: '', after: '' },
+        options: ["I'm too!", 'I too!', 'Me too!'], answer: 'Me too!',
+        variants: [
+          pick('I too!', '“Mən də” — Me too!, I too yox.', ex('Me too!', 'Qısa “mən də” — Me too!', "I'm thirsty. — Me too!", "I'm thirsty. — Me too!"), 'pronoun'),
+          pick("I'm too!", '“Mən də” — Me too!', ex('Me too!', 'Qısa “mən də” — Me too! Burada I’m lazım deyil.', "I'm thirsty. — Me too!", "I'm thirsty. — Me too!"), 'pronoun'),
+        ],
+      },
+    },
+    {
+      type: 'voice', id: 'u6d4_c07', number: 8, title: 'Səslə cavab', why: 'Razılaşdın və acdığını dedin.', hint: 'Əvvəl “hə, zəhmət olmasa”, sonra “acmışam”.',
+      prompt: '{G} çörək kəsir və sənə təklif edir. Sən acsan.\nRazılaş və acdığını de.', audio: 'Bread?', reply: 'Here you go!',
+      rule: said(HUNGRY, "Yes, please. I'm hungry.", "I'm hungry."),
+      variants: [...amMistakes('hungry', "Yes, please. I'm hungry.", "Bread? — Yes, please. I'm hungry."),
+        v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|ok(?:ay)?)[,!.]?\s*(?:please)?\s*[.!]*$`, 'Razılaşdın. Acdığını da de: I’m hungry.', "Yes, please. I'm hungry.", 'Tapşırıq iki şey istəyir: razılaşmaq və acdığını demək.', "Yes, please. I'm hungry. — tam cavab.", "Bread? — Yes, please. I'm hungry.", 'missing'),
+        v(String.raw`\bthirsty\b`, 'Sən acsan: hungry.', "Yes, please. I'm hungry.", 'hungry — ac; thirsty — susuz.', "I'm hungry. — acmışam; I'm thirsty. — susamışam.", "Bread? — Yes, please. I'm hungry.", 'meaning'),
+        other("Yes, please. I'm hungry.", ex("Yes, please. I'm hungry.", 'Razılaşırsan və acdığını deyirsən.', "I'm hungry. — acmışam.", "Bread? — Yes, please. I'm hungry."))],
+      review: {
+        title: 'Səslə cavab', why: 'Razılaşdın və acdığını dedin.', hint: 'Əvvəl “hə, zəhmət olmasa”, sonra “acmışam”.',
+        prompt: 'Kafedə {B} sənə öz çörəyindən təklif edir. Sən acsan.\nRazılaş və acdığını de.', audio: 'Bread?', reply: 'Here you go!',
+        rule: said(HUNGRY, "Yes, please. I'm hungry.", "I'm hungry."),
+        variants: [...amMistakes('hungry', "Yes, please. I'm hungry.", "Bread? — Yes, please. I'm hungry."),
+          v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|ok(?:ay)?)[,!.]?\s*(?:please)?\s*[.!]*$`, 'Razılaşdın. Acdığını da de: I’m hungry.', "Yes, please. I'm hungry.", 'Tapşırıq iki şey istəyir: razılaşmaq və acdığını demək.', "Yes, please. I'm hungry. — tam cavab.", "Bread? — Yes, please. I'm hungry.", 'missing'),
+          other("Yes, please. I'm hungry.", ex("Yes, please. I'm hungry.", 'Razılaşırsan və acdığını deyirsən.', "I'm hungry. — acmışam.", "Bread? — Yes, please. I'm hungry."))],
+      },
+    },
+    {
+      type: 'choice', id: 'u6d4_c08', number: 9, title: 'Düz cavabı seç', why: '{F} pendir istəyir və acdığını deyir.', hint: 'Acam — I’m + hungry. am lazımdır, have yox.',
+      prompt: '{G} soyuducudan pendir çıxarır və {F:abl} soruşur: “Cheese?”\n{F} pendir istəyir və acıb. O nə deyir?',
+      options: ["Yes, please. I'm hungry.", 'Yes, please. I hungry.', 'Yes, please. I have hungry.'], answer: "Yes, please. I'm hungry.",
+      variants: [
+        pick('Yes, please. I hungry.', 'am lazımdır: I’m hungry.', ex("Yes, please. I'm hungry.", 'hungry “ac” deməkdir; “-am” hissəsini I’m verir.', "I'm hungry. — düzdür; I hungry. — olmur.", "Cheese? — Yes, please. I'm hungry."), 'be'),
+        pick('Yes, please. I have hungry.', 'Acam — I’m hungry; have yox.', ex("Yes, please. I'm hungry.", 'Azərbaycanca “aclığım var” demirik; ingiliscə də I’m + hungry.', "I'm hungry. — düzdür; I have hungry. — olmur.", "Cheese? — Yes, please. I'm hungry."), 'literal'),
+      ],
+      review: {
+        title: 'Düz cavabı seç', why: '{B} su istəyir və susadığını deyir.', hint: 'Susamışam — I’m + thirsty. am lazımdır, have yox.',
+        prompt: 'Ofisdə {G} {B:abl} soruşur: “Water?”\n{B} su istəyir və susayıb. O nə deyir?',
+        options: ['Yes, please. I thirsty.', "Yes, please. I'm thirsty.", 'Yes, please. I have thirsty.'], answer: "Yes, please. I'm thirsty.",
+        variants: [
+          pick('Yes, please. I thirsty.', 'am lazımdır: I’m thirsty.', ex("Yes, please. I'm thirsty.", 'thirsty “susuz” deməkdir; “-am” hissəsini I’m verir.', "I'm thirsty. — düzdür; I thirsty. — olmur.", "Water? — Yes, please. I'm thirsty."), 'be'),
+          pick('Yes, please. I have thirsty.', 'Susamışam — I’m thirsty; have yox.', ex("Yes, please. I'm thirsty.", 'ingiliscə I’m + thirsty.', "I'm thirsty. — düzdür; I have thirsty. — olmur.", "Water? — Yes, please. I'm thirsty."), 'literal'),
+        ],
+      },
+    },
+    {
+      type: 'write', id: 'u6d4_c09', number: 10, title: 'Mesaj yaz', why: 'Yazdın: Yes, I am. I’m hungry.', hint: 'Sual Are ilə başlayır. Qısa cavabda am gəlir, sonra “acmışam”.',
+      prompt: '{B} evdə yemək bişirir və sənə yazır. Sən hələ çox acsan.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
+      chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: 'Hi! I have eggs and cheese. Are you hungry? 🍳' }], reply: 'OK! 😄' },
+      tiles: ['Yes,', 'I', 'am.', "I'm", 'hungry', '.', 'have', 'do.'], rule: said(YES_I_AM, "Yes, I am. I'm hungry.", 'Yes, I am.'),
+      variants: [
+        v(String.raw`^(?:\p{L}+[,!.]?\s+)?yes[,!.]?\s*i\s+do\b`, 'Sual Are ilə başlayır — cavabda am: Yes, I am.', "Yes, I am. I'm hungry.", 'Are you…? — Yes, I am.; Do you…? — Yes, I do.', "Are you hungry? — Yes, I am.", "Are you hungry? — Yes, I am. I'm hungry.", 'be'),
+        v(String.raw`^(?:\p{L}+[,!.]?\s+)?yes[,!.]?\s*i'm\s*[.!]*$`, 'Qısa cavabın sonunda I’m olmur: Yes, I am.', "Yes, I am. I'm hungry.", 'Qısa cavab tam yazılır: Yes, I am.', 'Are you hungry? — Yes, I am.', "Are you hungry? — Yes, I am. I'm hungry.", 'be'),
+        ...amMistakes('hungry', "Yes, I am. I'm hungry.", "Are you hungry? — Yes, I am. I'm hungry."),
+        other("Yes, I am. I'm hungry.", ex("Yes, I am. I'm hungry.", 'Are you…? sualına Yes, I am. ilə cavab verirsən.', "Yes, I am. I'm hungry. — hə, acmışam.", "Are you hungry? — Yes, I am."))],
+      review: {
+        title: 'Mesaj yaz', why: 'Yazdın: Yes, I am. I’m hungry.', hint: 'Sual Are ilə başlayır. Qısa cavabda am gəlir, sonra “acmışam”.',
+        prompt: 'İş günüdür, günortadır. {F} kafedən sənə yazır. Sən acsan.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
+        chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "I'm at the cafe. I have bread and cheese. Are you hungry?" }], reply: 'OK! 😄' },
+        tiles: ["I'm", 'do.', 'Yes,', 'hungry', 'am.', 'I', '.', 'have'], rule: said(YES_I_AM, "Yes, I am. I'm hungry.", 'Yes, I am.'),
+        variants: [
+          v(String.raw`^(?:\p{L}+[,!.]?\s+)?yes[,!.]?\s*i\s+do\b`, 'Sual Are ilə başlayır — cavabda am: Yes, I am.', "Yes, I am. I'm hungry.", 'Are you…? — Yes, I am.; Do you…? — Yes, I do.', "Are you hungry? — Yes, I am.", "Are you hungry? — Yes, I am. I'm hungry.", 'be'),
+          ...amMistakes('hungry', "Yes, I am. I'm hungry.", "Are you hungry? — Yes, I am. I'm hungry."),
+          other("Yes, I am. I'm hungry.", ex("Yes, I am. I'm hungry.", 'Are you…? sualına Yes, I am. ilə cavab verirsən.', "Yes, I am. I'm hungry. — hə, acmışam.", "Are you hungry? — Yes, I am."))],
+      },
+    },
+    {
+      type: 'voice', id: 'u6d4_c10', number: 11, title: 'Səslə cavab', why: 'Su istədin və susadığını dedin.', hint: 'Yes demə — seçdiyin içkini de, sonra “susamışam”.',
+      prompt: 'Yeməkdən sonra {F} içki tökür və səndən soruşur. Sən susamısan, su istəyirsən.\nSu istə və susadığını de.', audio: 'Water or juice?', reply: 'Here you go!',
+      rule: said(thirstyFor('water'), "Water, please. I'm thirsty.", "I'm thirsty. Water, please."),
+      variants: [...amMistakes('thirsty', "Water, please. I'm thirsty.", "Water or juice? — Water, please. I'm thirsty."),
+        v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|sure|ok(?:ay)?)\b`, 'Bu, hə/yox sualı deyil — seçim sualıdır.', "Water, please. I'm thirsty.", 'or — “yoxsa”: cavabda seçdiyin şeyin adı gəlir.', "Water, please. — düzdür; Yes, please. — olmur.", "Water or juice? — Water, please. I'm thirsty.", 'reply'),
+        v(String.raw`\bjuice\b`, 'Sən su istəyirsən: Water, please.', "Water, please. I'm thirsty.", 'Tapşırıqda nə istədiyin yazılıb — onu seç.', "Water, please. I'm thirsty.", "Water or juice? — Water, please. I'm thirsty.", 'situation'),
+        v(String.raw`\bhungry\b`, 'Sən susamısan: thirsty.', "Water, please. I'm thirsty.", 'thirsty — susuz; hungry — ac.', "I'm thirsty. — susamışam; I'm hungry. — acmışam.", "Water or juice? — Water, please. I'm thirsty.", 'meaning'),
+        v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:a\s+)?water(?:[,\s]+please)?\s*[.!]*$`, 'Su istədin. Susadığını da de: I’m thirsty.', "Water, please. I'm thirsty.", 'Tapşırıq iki şey istəyir: seçmək və susadığını demək.', "Water, please. I'm thirsty. — tam cavab.", "Water or juice? — Water, please. I'm thirsty.", 'missing'),
+        other("Water, please. I'm thirsty.", ex("Water, please. I'm thirsty.", 'Seçdiyin içki + please, sonra I’m thirsty.', "I'm thirsty. — susamışam.", "Water or juice? — Water, please. I'm thirsty."))],
+      review: {
+        title: 'Səslə cavab', why: 'Su istədin və susadığını dedin.', hint: 'Yes demə — seçdiyin içkini de, sonra “susamışam”.',
+        prompt: 'Ofisdə iclasdan sonra {B} səndən soruşur. Sən susamısan, su istəyirsən.\nSu istə və susadığını de.', audio: 'Tea or water?', reply: 'Here you go!',
+        rule: said(thirstyFor('water'), "Water, please. I'm thirsty.", "I'm thirsty. Water, please."),
+        variants: [...amMistakes('thirsty', "Water, please. I'm thirsty.", "Tea or water? — Water, please. I'm thirsty."),
+          v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|sure|ok(?:ay)?)\b`, 'Bu, hə/yox sualı deyil — seçim sualıdır.', "Water, please. I'm thirsty.", 'or — “yoxsa”: cavabda seçdiyin şeyin adı gəlir.', "Water, please. — düzdür; Yes, please. — olmur.", "Tea or water? — Water, please. I'm thirsty.", 'reply'),
+          v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:a\s+)?water(?:[,\s]+please)?\s*[.!]*$`, 'Su istədin. Susadığını da de: I’m thirsty.', "Water, please. I'm thirsty.", 'Tapşırıq iki şey istəyir: seçmək və susadığını demək.', "Water, please. I'm thirsty. — tam cavab.", "Tea or water? — Water, please. I'm thirsty.", 'missing'),
+          other("Water, please. I'm thirsty.", ex("Water, please. I'm thirsty.", 'Seçdiyin içki + please, sonra I’m thirsty.', "I'm thirsty. — susamışam.", "Tea or water? — Water, please. I'm thirsty."))],
+      },
+    },
+  ],
+  result: {
+    done: ['Dərs 4 tamamlandı', 'Artıq acdığını, susadığını və “mən də” deyirsən.'],
+    incomplete: resultTexts.incomplete,
+    goals: [
+      { group: 'Tanıma', text: '“Acmışam / susamışam” cümləsini anlamaq və düz cavabı seçmək', tasks: ['u6d4_c05', 'u6d4_c06', 'u6d4_c08'] },
+      { group: 'Danışıq', text: 'Acdığını və susadığını demək, təklifə cavab vermək', tasks: ['u6d4_c03', 'u6d4_c07', 'u6d4_c10'] },
+      { group: 'Yazı', text: '“Acsan?” sualına mesajla cavab vermək', tasks: ['u6d4_c09'] },
+    ],
+    closing: 'Növbəti dərs — kafedə sifariş.', button: resultTexts.button,
+    technical: resultTexts.technical, unverified: resultTexts.unverified,
+  },
+  vocabulary: [
+    { word: "I'm hungry.", translation: 'Acmışam.', example: "I'm hungry. — Me too!", exampleAz: 'Acmışam. — Mən də!', usageNote: 'I’m + hungry; have yox. Oxunuş: hanqri.', pronunciation: '/aɪm ˈhʌŋɡri/', teachCard: 'u6d4_c02' },
+    { word: "I'm thirsty.", translation: 'Susamışam.', example: "I'm thirsty. Water, please.", exampleAz: 'Susamışam. Su, zəhmət olmasa.', usageNote: 'th — dilin ucu dişlərin arasında.', pronunciation: '/aɪm ˈθɜrsti/', teachCard: 'u6d4_c04' },
+    { word: 'bread', translation: 'çörək', reading: 'bred', example: "Bread? — Yes, please. I'm hungry.", exampleAz: 'Çörək? — Hə, zəhmət olmasa. Acmışam.', usageNote: 'ea burada qısa “e”: bred.', pronunciation: '/brɛd/', teachCard: 'u6d4_c07' },
+    { word: 'cheese', translation: 'pendir', reading: 'çiiz', example: "Cheese? — Yes, please. I'm hungry.", exampleAz: 'Pendir? — Hə, zəhmət olmasa. Acmışam.', usageNote: 'ee — uzun “i”, sonu “z”: çiiz.', pronunciation: '/tʃiz/', teachCard: 'u6d4_c08' },
+    { word: 'eggs', translation: 'yumurta (cəm)', reading: 'eqz', example: 'I have eggs and cheese.', exampleAz: 'Yumurta və pendirim var.', usageNote: 'Bir ədəd: an egg.', pronunciation: '/ɛɡz/', teachCard: 'u6d4_c09' },
+  ],
+};
+
+// Müəllim izahı: hungry / thirsty go with I'm (not have, not without am); “me too” is Me too!
+export const explains: { after: string; card: ExplainCard }[] = [
+  { after: 'u6d4_c04', card: {
+    type: 'explain', id: 'u6d4_c04t', number: 0,
+    lead: 'Acam, susamışam — ingiliscə I’m ilə deyilir.', focus: "I'm",
+    sections: [
+      { title: 'I’m + söz', text: 'hungry — ac, thirsty — susuz. “-am” hissəsini I’m verir. have işlənmir.', pairs: [{ en: "I'm hungry.", az: 'Acmışam.' }, { en: "I'm thirsty.", az: 'Susamışam.' }] },
+      { title: 'Mən də', text: 'Kimsə acdığını deyir, sən də acsan — qısa cavab:', pairs: [{ en: "I'm hungry. — Me too!", az: 'Acmışam. — Mən də!' }] },
+    ],
+    attention: '“I hungry” və “I have hungry” olmur. Düzü: I’m hungry.',
+  } },
+];
+
+export const ruleMeta: Record<string, { title: string; eg: string; topic: 'questions' | 'short' | 'order' | 'polite' | 'sound' | 'numbers' | 'letters' | 'country' }> = {
+  u6d4_c04t: { title: 'Acam, susamışam necə deyilir?', eg: "I'm hungry. I'm thirsty.", topic: 'short' },
+};

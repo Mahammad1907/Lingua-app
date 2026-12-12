@@ -1,6 +1,6 @@
 // Onboarding preferences describe the learner's choices, never assessment evidence.
 export const ONBOARDING_KEY = '@birtalk_onboarding_v1';
-export const APP_NAME = 'BirTalk';
+export const APP_NAME = 'BilTalk';
 export const goals = [
   { id: 'daily', title: 'Gündəlik ünsiyyət', description: 'Tanışlıq və gündəlik həyat üçün', short: 'Tanışlıq və gündəlik həyat', icon: '💬' },
   { id: 'education', title: 'Təhsil', description: 'İmtahanlar, təqaüd və akademik məqsədlər', short: 'İmtahan və akademik məqsədlər', icon: '🎓' },
@@ -22,6 +22,11 @@ export interface OnboardingPreferences {
   goal: GoalId; levelChoice: LevelId; minutes: number;
 }
 export const defaultPreferences: OnboardingPreferences = { goal: 'daily', levelChoice: 'beginner', minutes: 10 };
+/** The goal the learner actually chose; undefined when none is stored (never a silent “daily” — the plan and the
+ *  review then take every pool task). */
+export function storedGoal(raw: string | null): GoalId | undefined {
+  try { const v: unknown = raw ? JSON.parse(raw) : null; const g = v && typeof v === 'object' ? (v as { goal?: unknown }).goal : undefined; return goals.find(x => x.id === g)?.id; } catch { return undefined; }
+}
 export function parsePreferences(raw: string | null, legacyLevel?: string | null): OnboardingPreferences {
   let saved: Partial<OnboardingPreferences> = {};
   try { const value: unknown = raw ? JSON.parse(raw) : null; if (value && typeof value === 'object') saved = value; } catch { /* Recover invalid preference JSON without touching lesson progress. */ }
