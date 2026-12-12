@@ -1,5 +1,5 @@
 // Made by scripts/build-audio-manifest.cjs from audio/audio_manifest.json and audio-remote/ — do not edit by hand.
-// Recordings kept OUTSIDE the app (AGENTS rule 16): text (audioKey) → voice → path under audio-remote (unitN/<id>, no .m4a).
+// Recordings kept OUTSIDE the app (AGENTS rule 16): text (audioKey) → voice → path under audio-remote/<lang> (unitN/<id>, no .m4a).
 // They are downloaded when a lesson of the unit opens (src/utils/remoteAudio.ts); no require(), so the app does not grow.
 import type { VoiceRole } from '../config/voices';
 

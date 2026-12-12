@@ -18,9 +18,10 @@ const OUT = path.join(__dirname, '..', 'audio', 'audio_manifest.json');
 // The app's list of recordings (text → voice → file). Only lines whose .m4a exists; the rest stay on expo-speech.
 const INDEX = path.join(__dirname, '..', 'src', 'data', 'audioFiles.ts');
 const AUDIO_DIR = path.join(__dirname, '..', 'assets', 'audio');
-// Bölmə 5+ (AGENTS rule 16): recordings kept outside the app (audio-remote/unitN/<id>.m4a), downloaded when a lesson of the
+// Bölmə 5+ (AGENTS rule 16): recordings kept outside the app (audio-remote/<lang>/unitN/<id>.m4a, lang from src/config/remoteAudio.ts), downloaded when a lesson of the
 // unit opens (src/utils/remoteAudio.ts). Their list has no require(), so it adds nothing to the app's size.
-const REMOTE_DIR = path.join(__dirname, '..', 'audio-remote');
+const REMOTE_LANG = /REMOTE_AUDIO_LANG = '([a-z]+)'/.exec(fs.readFileSync(path.join(__dirname, '..', 'src', 'config', 'remoteAudio.ts'), 'utf8'))[1];
+const REMOTE_DIR = path.join(__dirname, '..', 'audio-remote', REMOTE_LANG);
 const REMOTE_INDEX = path.join(__dirname, '..', 'src', 'data', 'remoteAudioFiles.ts');
 const AZ = /[əğıöüçşƏĞİÖÜÇŞ]|\b(dolab|verir|salam|oturan|adam|Masada)\b|\d+-(ci|cı|cu|cü)\b/;
 
@@ -169,7 +170,7 @@ for (const e of list) {
 }
 const remoteIndex = [
   '// Made by scripts/build-audio-manifest.cjs from audio/audio_manifest.json and audio-remote/ — do not edit by hand.',
-  '// Recordings kept OUTSIDE the app (AGENTS rule 16): text (audioKey) → voice → path under audio-remote (unitN/<id>, no .m4a).',
+  '// Recordings kept OUTSIDE the app (AGENTS rule 16): text (audioKey) → voice → path under audio-remote/<lang> (unitN/<id>, no .m4a).',
   '// They are downloaded when a lesson of the unit opens (src/utils/remoteAudio.ts); no require(), so the app does not grow.',
   "import type { VoiceRole } from '../config/voices';",
   '',

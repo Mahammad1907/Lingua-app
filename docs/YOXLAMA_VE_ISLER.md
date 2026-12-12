@@ -13,10 +13,11 @@ Son yenilənmə: **12 dekabr 2026**.
 - [ ] Dərsdən çıx, yenidən gir: hamısı yazılmış səs ilə?
 - [ ] İnterneti söndür, tətbiqi bağla-aç: Bölmə 5 dərsində səs hələ də yazılmış səsdir (telefonda qalıb)?
 - [ ] Yeni quraşdırılmış tətbiqdə internet yoxdur: Bölmə 5 dərsi açılır, ▶ telefonun səsi ilə oxuyur, heç nə donmur.
+- [ ] iPhone: Ayarlar → Ümumi → iPhone yaddaşı → BilTalk: “Sənədlər və məlumatlar” Bölmə 5 açandan sonra ~26 MB artır (cache), iCloud ehtiyatında BilTalk böyümür.
 - [ ] Android-də yükləmə zamanı tətbiqi bağla, yenidən aç: yarımçıq səs çalmır (sonra tam yüklənir).
 
 ### 🆕 12 dekabr — Bölmə 6-nın səsləri (dərs açılanda yüklənir)
-- [ ] 452 səs yaradıldı → `audio-remote/unit6/` (tətbiqin içində deyil, yükləmə sistemi gözlənilir). Qulaqla bir neçə faylı dinlə: adlar, “tea”, “cheese”, “soup”, “cake”, “lemons”; tək sözlük “am.” (Whisper tanımadı). Tətbiqdə Bölmə 6 hələ telefonun öz səsi ilə oxuyur.
+- [ ] 452 səs yaradıldı → `audio-remote/en/unit6/` (tətbiqin içində deyil, yükləmə sistemi gözlənilir). Qulaqla bir neçə faylı dinlə: adlar, “tea”, “cheese”, “soup”, “cake”, “lemons”; tək sözlük “am.” (Whisper tanımadı). Tətbiqdə Bölmə 6 hələ telefonun öz səsi ilə oxuyur.
 
 ### 🆕 11 dekabr — Bölmə 6 “Yemək və içki”: 8 dərs və imtahan (səs yoxdur)
 - [ ] **Xəritə:** Bölmə 5 imtahanından sonra Bölmə 6 açılır (test girişi `[1, 2, 3, 4, 5, 6]`): Dərs 1 “Çay, yoxsa qəhvə?”, 2 “Qəhvə sevirəm”, 3 “Bazarda”, 4 “Acmışam”, 5 “Kafedə”, 6 “Çox dadlıdır!”, 7 “Ən sevdiyin yemək”, 8 “Bölmə söhbəti”, sonra **Bölmə 6 imtahanı**. Hamısı bir hissəlidir (giriş ekranından başqa 10–12 ekran). Səs faylı yoxdur — ▶ telefonun öz səsi ilə. Ana səhifədə Bölmə 6-nın şəkli hələ köhnə yer tutucudur (saat) — gözlənilən.
@@ -27,7 +28,7 @@ Son yenilənmə: **12 dekabr 2026**.
 - [ ] **İmtahan:** 15 tapşırıq, ipucu/Kömək yoxdur; sonda nəticə qrupları (Təklif və seçim, Sevirəm/sevmirəm, Acam/susamışam/doymuşam, Kafedə, Tərif və ən sevdiyin).
 
 ### 🆕 10 dekabr — Bölmə 5-in səsləri (tətbiqdə hələ yoxdur)
-- [ ] Bölmə 5-in 624 səsi yaradıldı → `audio-remote/unit5/` (tətbiqin içində deyil, yükləmə sistemi gözlənilir). Qulaqla bir neçə faylı dinlə (Lamir, İlora, Tessa adları; “cafe”, “work”, “charger”) — kompüterdə açılır. Tətbiqdə Bölmə 5 hələ telefonun öz səsi ilə oxuyur.
+- [ ] Bölmə 5-in 624 səsi yaradıldı → `audio-remote/en/unit5/` (tətbiqin içində deyil, yükləmə sistemi gözlənilir). Qulaqla bir neçə faylı dinlə (Lamir, İlora, Tessa adları; “cafe”, “work”, “charger”) — kompüterdə açılır. Tətbiqdə Bölmə 5 hələ telefonun öz səsi ilə oxuyur.
 
 ### 🆕 10 dekabr — Bölmə 5: Dərs 7, Dərs 8 və Bölmə 5 imtahanı (bölmə tam yazıldı)
 - [ ] **Xəritə:** Dərs 6-dan sonra Dərs 7 “Çətirin məndədir!”, Dərs 8 “Bölmə söhbəti”, sonra **Bölmə 5 imtahanı** açılır. Səs faylı yoxdur — ▶ telefonun öz səsi ilə. (Dərs 7 əvvəlki commit-də xəritə siyahısına düşməmişdi — indi `modules.ts`-də var.)
@@ -196,7 +197,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 3. Sənin qərarını gözləyənlər
 
-- [ ] **Yüklənən səslər iCloud ehtiyat nüsxəsinə düşür (iOS):** fayllar `Documents`-dədir (silinmir, offline üçün yaxşı). Apple yenidən yüklənə bilən faylların orada saxlanmasını sevmir (App Store yoxlamasında irad ola bilər). Seçim: (a) belə qalsın; (b) `Cache` qovluğu — sistem yer azalanda silə bilər, yenidən yüklənir; (c) Documents + “ehtiyat nüsxəyə düşməsin” işarəsi (əlavə paket/kod lazım ola bilər). Opus agentin qeydi, 12 Dek.
+- [ ] **Ödənişli offline qovluğu ehtiyat nüsxədən çıxarılsın (düymədən əvvəl):** `expo-file-system` bunu edə bilmir; kiçik native modul (iOS `isExcludedFromBackup`) və Android backup qaydaları (config plugin) lazımdır — yeni development build tələb edir. Nə vaxt edək? (12 Dek)
 
 - [x] **Canlı söhbət + Zəng maketi təsdiqləndi (9 Dek):** `docs/previews/ekranlar/antigravity-maket.html` — kodu Antigravity yazır (`ANTIGRAVITY_KOD_PROMPT.md`), Claude Opus agentlə yoxlayacaq (`EKRAN_STRATEGIYASI.md` §10).
 
@@ -235,11 +236,12 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- 12 Dek: **Səslər Cache-ə, offline qovluğu, dil qovluğu** (istifadəçi qərarı): pulsuz yükləmə `Paths.cache/audio/en/`, ödənişli offline üçün `offline-audio/en/` + `downloadUnitForOffline` (düymə yoxdur), fayllar `audio-remote/en/unitN`, ünvan yeni commit-də. Köhnə `Documents/audio` qovluğu bir dəfə silinir. Telefonda yoxlanmayıb.
 - 12 Dek: **Səs yükləmə sistemi** (Bölmə 5–6): `src/utils/remoteAudio.ts`, `src/config/remoteAudio.ts`, `src/data/remoteAudioFiles.ts`, `check-remote-audio`. Opus agent yoxladı, düzəldildi (Android yarımçıq fayl → `.part`, CI-də commit yoxlaması, bir xəta hamısını dayandırmır). Telefonda yoxlanmayıb.
 
-- 12 Dek: **Bölmə 6 səsləndirildi** (Chirp, 452 sətir, ~12 MB) — `audio-remote/unit6/`, tətbiqə qoşulmayıb (qayda 16). Whisper yoxlaması: 10 şübhəli sətir yenidən yaradıldı. Qulaqla yoxlanmayıb.
+- 12 Dek: **Bölmə 6 səsləndirildi** (Chirp, 452 sətir, ~12 MB) — `audio-remote/en/unit6/`, tətbiqə qoşulmayıb (qayda 16). Whisper yoxlaması: 10 şübhəli sətir yenidən yaradıldı. Qulaqla yoxlanmayıb.
 - **12 Dek:** Serial 4-cü hissə “Divardakı şəkil” (Bölmə 4): ssenari (`docs/serial/hisse-04.md`, check-serial, Sonnet agent yoxladı, düzəldildi), səs (`audio/serial/hisse-04.mp3` + `.json`, 101 san, Whisper OK, Gemini 8.5/10), `scripts/serial-hisse-04.py`; `serial-tts.py`-yə Tessa (Kore). Telefonda yoxlanmayıb.
-- 10 Dek: **Bölmə 5 səsləndirildi** (Chirp, 624 sətir, ~15 MB) — `audio-remote/unit5/`, tətbiqə qoşulmayıb (qayda 16). Whisper yoxlaması: 10 şübhəli sətir yenidən yaradıldı. Qulaqla yoxlanmayıb.
+- 10 Dek: **Bölmə 5 səsləndirildi** (Chirp, 624 sətir, ~15 MB) — `audio-remote/en/unit5/`, tətbiqə qoşulmayıb (qayda 16). Whisper yoxlaması: 10 şübhəli sətir yenidən yaradıldı. Qulaqla yoxlanmayıb.
 - 10 Dek: istifadəçi **ekran sırasını** (Situasiya cavabı → Boşluq → Mesaj yazısı → Tərcüməçi ol → Missiya → Mesajı düzəlt) və **“hər bölməyə 1 mövzu ekranı”** qaydasını təsdiqlədi — `docs/EKRAN_STRATEGIYASI.md` §11–12.
 - 10 Dek: **Bölmə 5 tam yazıldı** — Dərs 7 “Çətirin məndədir!”, Dərs 8 “Bölmə söhbəti”, Bölmə 5 imtahanı (14 tapşırıq); D7 və D8 pool-ları; “Bacarıram” 5-7, 5-8; `check-unit5` D8 (yeni söz yoxdur) qaydası. Məzmunu Sonnet agenti yoxladı (qayda 13), düzəlişlərdən sonra yenidən yoxladı. Telefonda yoxlanmayıb; səs faylları yoxdur.
 - 9 Dek: **3 köhnə səhv düzəldildi** (Planım yoxlamasında tapılmışdı): (1) gündəlik təkrarın cavabları bacarıq halqalarına yazılmırdı (açar `::` ilə bölünürdü, düzü `:`); (2) ana səhifədə hook-lar erkən `return`-dən sonra idi (dil/səviyyə dəyişəndə çökə bilərdi); (3) yeni hissənin vaxtı “Nəticə saxlanılır…” zamanı çıxanda itirdi — indi dərs saxlananda yazılır. Telefonda yoxlanmayıb; `check-plan-screen`/`check-personal-plan` bunu qoruyur.

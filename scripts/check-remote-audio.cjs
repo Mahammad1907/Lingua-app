@@ -1,7 +1,7 @@
 // Recordings kept outside the app (AGENTS rule 16, src/utils/remoteAudio.ts, 12 Dec 2026):
 //  1. audio/audio_manifest.json, src/data/audioFiles.ts and src/data/remoteAudioFiles.ts are up to date;
 //  2. Bölmə 1–4: every line has a file inside the app (assets/audio);
-//  3. every voiced remote unit (audio-remote/unitN) has a file for each of its lines; a unit not voiced yet is only listed;
+//  3. every voiced remote unit (audio-remote/<lang>/unitN) has a file for each of its lines; a unit not voiced yet is only listed;
 //  4. nothing under audio-remote is require()d into the app (it would grow the app);
 //  5. REMOTE_AUDIO_BASE points at a commit of this repository that holds every remote file the app lists.
 const assert = require('node:assert/strict');
@@ -14,7 +14,12 @@ execFileSync('node', [path.join(__dirname, 'build-audio-manifest.cjs'), '--check
 
 const entries = JSON.parse(fs.readFileSync(path.join(ROOT, 'audio', 'audio_manifest.json'), 'utf8')).entries;
 const bundled = id => fs.existsSync(path.join(ROOT, 'assets', 'audio', `${id}.m4a`));
-const remoteDir = path.join(ROOT, 'audio-remote');
+const config = fs.readFileSync(path.join(ROOT, 'src', 'config', 'remoteAudio.ts'), 'utf8');
+const lang = /REMOTE_AUDIO_LANG = '([a-z]+)'/.exec(config)?.[1];
+assert.ok(lang, 'src/config/remoteAudio.ts: REMOTE_AUDIO_LANG (məs. \'en\') yoxdur');
+const remoteDir = path.join(ROOT, 'audio-remote', lang);
+const stray = fs.readdirSync(path.join(ROOT, 'audio-remote')).filter(d => /^unit\d+$/.test(d));
+assert.equal(stray.length, 0, `audio-remote/${stray[0]}: səslər dil qovluğunda olmalıdır (audio-remote/${lang}/…)`);
 const voicedUnits = fs.existsSync(remoteDir) ? fs.readdirSync(remoteDir).filter(d => /^unit\d+$/.test(d)).map(d => +d.slice(4)) : [];
 const remote = id => voicedUnits.some(u => fs.existsSync(path.join(remoteDir, `unit${u}`, `${id}.m4a`)));
 const unitsOf = e => [...new Set(e.sources.map(s => +(/^a1_en_b(\d+)_/.exec(s)?.[1] ?? 0)).filter(Boolean))];
@@ -26,7 +31,7 @@ for (const e of entries) {
 }
 for (const u of Object.keys(missing).map(Number)) {
   assert.ok(u >= 5, `Bölmə ${u}: ${missing[u].length} sətrin səsi tətbiqdə yoxdur (məs. “${missing[u][0]}”)`);
-  assert.ok(!voicedUnits.includes(u), `Bölmə ${u} səsləndirilib, amma ${missing[u].length} sətrin faylı yoxdur (məs. “${missing[u][0]}”) — audio-remote/unit${u}`);
+  assert.ok(!voicedUnits.includes(u), `Bölmə ${u} səsləndirilib, amma ${missing[u].length} sətrin faylı yoxdur (məs. “${missing[u][0]}”) — audio-remote/${lang}/unit${u}`);
 }
 
 // 4. No require() of audio-remote anywhere in the app's code.
@@ -36,13 +41,12 @@ for (const f of walk(path.join(ROOT, 'src')).filter(f => /\.(ts|tsx|js)$/.test(f
 }
 
 // 5. The download address: https, a fixed commit, and that commit holds every listed file.
-const config = fs.readFileSync(path.join(ROOT, 'src', 'config', 'remoteAudio.ts'), 'utf8');
-const base = /REMOTE_AUDIO_BASE = '([^']+)'/.exec(config)?.[1];
-assert.ok(base && base.startsWith('https://') && base.endsWith('/audio-remote'), 'REMOTE_AUDIO_BASE: https://…/audio-remote');
+const base = /REMOTE_AUDIO_BASE = `([^`]+)`/.exec(config)?.[1];
+assert.ok(base && base.startsWith('https://') && base.endsWith('/audio-remote/${REMOTE_AUDIO_LANG}'), 'REMOTE_AUDIO_BASE: https://…/audio-remote/${REMOTE_AUDIO_LANG}');
 const sha = /\/([0-9a-f]{40})\//.exec(base)?.[1];
 assert.ok(sha, 'REMOTE_AUDIO_BASE: budaq yox, sabit commit (40 simvol) olmalıdır');
 const listed = [...fs.readFileSync(path.join(ROOT, 'src', 'data', 'remoteAudioFiles.ts'), 'utf8').matchAll(/'(unit\d+\/[a-zA-Z]+_[0-9a-f]+)'/g)].map(m => m[1]);
-const lsTree = () => { try { return execFileSync('git', ['ls-tree', '-r', '--name-only', sha, 'audio-remote'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
+const lsTree = () => { try { return execFileSync('git', ['ls-tree', '-r', '--name-only', sha, `audio-remote/${lang}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
 let tree = lsTree();
 if (tree === null && process.env.CI) {
   // A shallow clone (GitHub Actions) lacks the commit: fetch only its trees, no audio files.
@@ -54,7 +58,7 @@ if (tree === null) {
   console.log(`check-remote-audio: commit ${sha.slice(0, 7)} bu klonda yoxdur — 5-ci yoxlama buraxıldı (git fetch)`);
 } else {
   const have = new Set(tree.split('\n'));
-  const absent = [...new Set(listed)].filter(p => !have.has(`audio-remote/${p}.m4a`));
+  const absent = [...new Set(listed)].filter(p => !have.has(`audio-remote/${lang}/${p}.m4a`));
   assert.equal(absent.length, 0, `REMOTE_AUDIO_BASE commit-ində ${absent.length} fayl yoxdur (məs. ${absent[0]}) — yeni səsləri commit et, sonra commit-i src/config/remoteAudio.ts-də dəyiş`);
 }
 
