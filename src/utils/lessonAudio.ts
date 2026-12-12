@@ -1,15 +1,19 @@
 // Recorded lesson audio (5 Dec 2026, docs/SESLENDIRME.md): a line that has a file in assets/audio is played from it
-// in its character's voice; any other line (the learner's own answer, a line not recorded yet) stays on expo-speech.
-import { createAudioPlayer, type AudioPlayer, type AudioStatus } from 'expo-audio';
+// in its character's voice; Bölmə 5+ lines come from the downloaded copy (src/utils/remoteAudio.ts, AGENTS rule 16);
+// any other line (the learner's own answer, a line not recorded or not downloaded yet) stays on expo-speech.
+import { createAudioPlayer, type AudioPlayer, type AudioSource, type AudioStatus } from 'expo-audio';
 import type { VoiceRole } from '../config/voices';
 import { AUDIO_FILES } from '../data/audioFiles';
+import { remoteAudioFor } from './remoteAudio';
 import { audioKey } from './voiceRole';
 
-/** The recording of a line: its speaker's voice, else the narrator's, else any voice that recorded the same text. */
-export function audioFor(text: string, role: VoiceRole = 'narrator'): number | undefined {
+/** The recording of a line: its speaker's voice, else the narrator's, else any voice that recorded the same text.
+ *  First the file inside the app, then a downloaded one (Bölmə 5+). */
+export function audioFor(text: string, role: VoiceRole = 'narrator'): AudioSource | undefined {
   const voices = AUDIO_FILES[audioKey(text)];
-  if (!voices) return undefined;
-  return voices[role] ?? voices.narrator ?? Object.values(voices)[0];
+  const own = voices?.[role] ?? voices?.narrator;
+  if (own !== undefined) return own;
+  return remoteAudioFor(text, role) ?? (voices ? Object.values(voices)[0] : undefined);
 }
 
 // One player for the whole app: a new line replaces the old one, so two lines never sound together.
@@ -27,7 +31,7 @@ function onStatus(status: AudioStatus) {
 
 /** Plays a recording. `rate` is the speech rate of speak() (0.85 = normal), so the speed pill and “Yavaş” keep working.
  *  Returns false if the file could not be started (the caller then uses expo-speech). */
-export function playAudioFile(source: number, rate: number, onDone: () => void): boolean {
+export function playAudioFile(source: AudioSource, rate: number, onDone: () => void): boolean {
   try {
     const speed = Math.min(2, Math.max(0.5, rate / 0.85));
     turn += 1;

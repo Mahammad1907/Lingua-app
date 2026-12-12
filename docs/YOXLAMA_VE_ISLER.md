@@ -8,7 +8,14 @@ Son yenilənmə: **12 dekabr 2026**.
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
-### 🆕 12 dekabr — Bölmə 6-nın səsləri (tətbiqdə hələ yoxdur)
+### 🆕 12 dekabr — Bölmə 5–6 səsləri internetdən yüklənir
+- [ ] İnternet açıq: Bölmə 5-in (və ya 6-nın) bir dərsini aç, ~1 dəqiqə qal (fon rejimində ~26 MB yüklənir). ▶ basanda personajın yazılmış səsi gəlir? İlk dəqiqədə hələ telefonun səsi ola bilər — normaldır.
+- [ ] Dərsdən çıx, yenidən gir: hamısı yazılmış səs ilə?
+- [ ] İnterneti söndür, tətbiqi bağla-aç: Bölmə 5 dərsində səs hələ də yazılmış səsdir (telefonda qalıb)?
+- [ ] Yeni quraşdırılmış tətbiqdə internet yoxdur: Bölmə 5 dərsi açılır, ▶ telefonun səsi ilə oxuyur, heç nə donmur.
+- [ ] Android-də yükləmə zamanı tətbiqi bağla, yenidən aç: yarımçıq səs çalmır (sonra tam yüklənir).
+
+### 🆕 12 dekabr — Bölmə 6-nın səsləri (dərs açılanda yüklənir)
 - [ ] 452 səs yaradıldı → `audio-remote/unit6/` (tətbiqin içində deyil, yükləmə sistemi gözlənilir). Qulaqla bir neçə faylı dinlə: adlar, “tea”, “cheese”, “soup”, “cake”, “lemons”; tək sözlük “am.” (Whisper tanımadı). Tətbiqdə Bölmə 6 hələ telefonun öz səsi ilə oxuyur.
 
 ### 🆕 11 dekabr — Bölmə 6 “Yemək və içki”: 8 dərs və imtahan (səs yoxdur)
@@ -189,6 +196,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 3. Sənin qərarını gözləyənlər
 
+- [ ] **Yüklənən səslər iCloud ehtiyat nüsxəsinə düşür (iOS):** fayllar `Documents`-dədir (silinmir, offline üçün yaxşı). Apple yenidən yüklənə bilən faylların orada saxlanmasını sevmir (App Store yoxlamasında irad ola bilər). Seçim: (a) belə qalsın; (b) `Cache` qovluğu — sistem yer azalanda silə bilər, yenidən yüklənir; (c) Documents + “ehtiyat nüsxəyə düşməsin” işarəsi (əlavə paket/kod lazım ola bilər). Opus agentin qeydi, 12 Dek.
+
 - [x] **Canlı söhbət + Zəng maketi təsdiqləndi (9 Dek):** `docs/previews/ekranlar/antigravity-maket.html` — kodu Antigravity yazır (`ANTIGRAVITY_KOD_PROMPT.md`), Claude Opus agentlə yoxlayacaq (`EKRAN_STRATEGIYASI.md` §10).
 
 - [x] **“Planım” maketi təsdiqləndi (9 Dek, v4):** https://claude.ai/artifact/KeivQLjjyrVfXjxKE2kEk6 — kodu yazıldı (9 Dek). Həftə qərarı (istifadəçi, 9 Dek): Bacarıq yoxlaması və imtahan cavabları cavab sayına daxildir, keçilən hissəyə yox.
@@ -225,6 +234,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ---
 
 ## 5. Bitənlər (son)
+
+- 12 Dek: **Səs yükləmə sistemi** (Bölmə 5–6): `src/utils/remoteAudio.ts`, `src/config/remoteAudio.ts`, `src/data/remoteAudioFiles.ts`, `check-remote-audio`. Opus agent yoxladı, düzəldildi (Android yarımçıq fayl → `.part`, CI-də commit yoxlaması, bir xəta hamısını dayandırmır). Telefonda yoxlanmayıb.
 
 - 12 Dek: **Bölmə 6 səsləndirildi** (Chirp, 452 sətir, ~12 MB) — `audio-remote/unit6/`, tətbiqə qoşulmayıb (qayda 16). Whisper yoxlaması: 10 şübhəli sətir yenidən yaradıldı. Qulaqla yoxlanmayıb.
 - **12 Dek:** Serial 4-cü hissə “Divardakı şəkil” (Bölmə 4): ssenari (`docs/serial/hisse-04.md`, check-serial, Sonnet agent yoxladı, düzəldildi), səs (`audio/serial/hisse-04.mp3` + `.json`, 101 san, Whisper OK, Gemini 8.5/10), `scripts/serial-hisse-04.py`; `serial-tts.py`-yə Tessa (Kore). Telefonda yoxlanmayıb.

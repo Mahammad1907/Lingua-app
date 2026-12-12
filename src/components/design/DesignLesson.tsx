@@ -8,6 +8,7 @@ import { Stack, useFocusEffect, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { setAudioModeAsync } from 'expo-audio';
 import { audioFor, playAudioFile, stopAudioFile } from '../../utils/lessonAudio';
+import { prefetchUnitAudio } from '../../utils/remoteAudio';
 import { partnerOf, roleForText } from '../../utils/voiceRole';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Alert, BackHandler, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
@@ -278,6 +279,9 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     const hide = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide', () => setKeyboardOpen(false));
     return () => { show.remove(); hide.remove(); };
   }, []);
+  // Bölmə 5+ recordings are not inside the app (AGENTS rule 16): opening a lesson downloads its unit's files in the
+  // background; until a file is on the phone its line is read by expo-speech.
+  useEffect(() => { void prefetchUnitAudio(lesson.unit); }, [lesson.unit]);
 
   const sequence = useRef(0); const locked = useRef(false); const tokens = useRef(0);
   // Daily review: verdicts go to the review schedule, not to lesson progress (no attempt, XP, hearts or retry round).

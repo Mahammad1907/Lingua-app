@@ -18,6 +18,10 @@ const OUT = path.join(__dirname, '..', 'audio', 'audio_manifest.json');
 // The app's list of recordings (text → voice → file). Only lines whose .m4a exists; the rest stay on expo-speech.
 const INDEX = path.join(__dirname, '..', 'src', 'data', 'audioFiles.ts');
 const AUDIO_DIR = path.join(__dirname, '..', 'assets', 'audio');
+// Bölmə 5+ (AGENTS rule 16): recordings kept outside the app (audio-remote/unitN/<id>.m4a), downloaded when a lesson of the
+// unit opens (src/utils/remoteAudio.ts). Their list has no require(), so it adds nothing to the app's size.
+const REMOTE_DIR = path.join(__dirname, '..', 'audio-remote');
+const REMOTE_INDEX = path.join(__dirname, '..', 'src', 'data', 'remoteAudioFiles.ts');
 const AZ = /[əğıöüçşƏĞİÖÜÇŞ]|\b(dolab|verir|salam|oturan|adam|Masada)\b|\d+-(ci|cı|cu|cü)\b/;
 
 // Numbers as the lessons teach them: a phone number digit by digit, a small number as a word.
@@ -151,16 +155,49 @@ const index = [
 ].join('\n');
 const recorded = Object.values(byText).reduce((n, l) => n + l.length, 0);
 
+// Remote recordings: where each file lies (unitN/<id>) and which files a unit's lessons need. A line shared by two units
+// is recorded once (in the folder of the unit voiced first), so a unit's list may point into another unit's folder.
+const remoteFolders = fs.existsSync(REMOTE_DIR) ? fs.readdirSync(REMOTE_DIR).filter(d => /^unit\d+$/.test(d)).sort() : [];
+const remotePath = {};
+for (const d of remoteFolders) for (const f of fs.readdirSync(path.join(REMOTE_DIR, d))) if (f.endsWith('.m4a')) remotePath[f.slice(0, -4)] ??= `${d}/${f.slice(0, -4)}`;
+const remoteByText = {};
+const remoteUnits = {};
+for (const e of list) {
+  if (fs.existsSync(path.join(AUDIO_DIR, `${e.id}.m4a`)) || !remotePath[e.id]) continue;
+  (remoteByText[e.text] ??= []).push(e);
+  for (const s of e.sources) { const u = +(/^a1_en_b(\d+)_/.exec(s)?.[1] ?? 0); if (u) (remoteUnits[u] ??= new Set()).add(remotePath[e.id]); }
+}
+const remoteIndex = [
+  '// Made by scripts/build-audio-manifest.cjs from audio/audio_manifest.json and audio-remote/ — do not edit by hand.',
+  '// Recordings kept OUTSIDE the app (AGENTS rule 16): text (audioKey) → voice → path under audio-remote (unitN/<id>, no .m4a).',
+  '// They are downloaded when a lesson of the unit opens (src/utils/remoteAudio.ts); no require(), so the app does not grow.',
+  "import type { VoiceRole } from '../config/voices';",
+  '',
+  'export const REMOTE_AUDIO_FILES: Record<string, Partial<Record<VoiceRole, string>>> = {',
+  ...Object.keys(remoteByText).sort().map(t => `  ${JSON.stringify(t)}: { ${remoteByText[t].map(e => `${e.role}: '${remotePath[e.id]}'`).join(', ')} },`),
+  '};',
+  '',
+  '/** Unit → every remote file its lessons can play (downloaded when one of its lessons opens). */',
+  'export const REMOTE_AUDIO_UNITS: Record<number, string[]> = {',
+  ...Object.keys(remoteUnits).map(Number).sort((a, b) => a - b).map(u => `  ${u}: [${[...remoteUnits[u]].sort().map(p => `'${p}'`).join(', ')}],`),
+  '};',
+  '',
+].join('\n');
+const remote = Object.values(remoteByText).reduce((n, l) => n + l.length, 0);
+
 if (process.argv.includes('--check')) {
   const old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
   if (old !== json) { console.error('audio/audio_manifest.json köhnədir: node scripts/build-audio-manifest.cjs'); process.exit(1); }
   const oldIndex = fs.existsSync(INDEX) ? fs.readFileSync(INDEX, 'utf8') : '';
   if (oldIndex !== index) { console.error('src/data/audioFiles.ts köhnədir: node scripts/build-audio-manifest.cjs'); process.exit(1); }
-  console.log(`audio manifest: ${list.length} sətir, ${recorded} səs faylı, aktualdır`);
+  const oldRemote = fs.existsSync(REMOTE_INDEX) ? fs.readFileSync(REMOTE_INDEX, 'utf8') : '';
+  if (oldRemote !== remoteIndex) { console.error('src/data/remoteAudioFiles.ts köhnədir: node scripts/build-audio-manifest.cjs'); process.exit(1); }
+  console.log(`audio manifest: ${list.length} sətir, ${recorded} səs faylı tətbiqdə, ${remote} yüklənən (audio-remote), aktualdır`);
 } else {
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, json);
   fs.writeFileSync(INDEX, index);
+  fs.writeFileSync(REMOTE_INDEX, remoteIndex);
   const by = {}; for (const e of list) by[e.role] = (by[e.role] || 0) + 1;
-  console.log(`audio/audio_manifest.json: ${list.length} sətir`, by, `· src/data/audioFiles.ts: ${recorded} fayl`);
+  console.log(`audio/audio_manifest.json: ${list.length} sətir`, by, `· src/data/audioFiles.ts: ${recorded} fayl · src/data/remoteAudioFiles.ts: ${remote} fayl`);
 }
