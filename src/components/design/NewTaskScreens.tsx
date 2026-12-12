@@ -4,11 +4,11 @@ import { useContext, useEffect, useId, useRef, useState, type ReactNode } from '
 import { Animated, PanResponder, Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { Text } from '../AppText';
 import Svg, { Circle, Defs, Ellipse, LinearGradient, Path, Rect as SvgRect, Stop } from 'react-native-svg';
-import type { DragTask, ProfileTask } from '../../data/designLessonTypes';
+import type { ChoiceTask, DragTask, ProfileTask } from '../../data/designLessonTypes';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import Icon from './Icons';
 import { DenseFit, ds, nameSlot } from './parts';
-import { PhoneKeypad, RoomArt } from './TaskScreens';
+import { FormSheet, PhoneKeypad, RoomArt } from './TaskScreens';
 import { ROOM_PLACES } from '../../data/scenePlaces';
 import { ArtReport, useArtFit } from './fit';
 import { d, font, shadow } from './theme';
@@ -126,6 +126,124 @@ export function DragBoard({ task, placed, onChange, marks, disabled, onSay }: {
           const hit = task.people.find(p => { const r = rects.current[p.id]; return r && x >= r.x - 8 && x <= r.x + r.w + 8 && y >= r.y - 8 && y <= r.y + r.h + 8; });
           if (!hit) return false; put(hit.id, c); return true;
         }} />)}
+    </View>
+  </View>;
+}
+
+// ---------- Bölmə 6 (12 Dec 2026, approved mockups): “Qutuya qoy”, “Vərəqdə işarələ”, “Menyudan seç” ----------
+/** Fruit drawn in code for “Qutuya qoy” chips (24×24, from the approved mockup; portağal added for the review version). */
+function FruitIcon({ item, size = 24 }: { item: string; size?: number }) {
+  const line = { stroke: '#3A2E55', strokeWidth: 1.4, strokeLinejoin: 'round' as const };
+  const art = item === 'alma' ? <><Path d="M12 7c-3-2-8-1-8 5s4 8 6 8c1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 6-2 6-8s-5-7-8-5z" fill="#D9485F" {...line} /><Path d="M12 7c0-2 1-3.5 3-4" stroke="#3A2E55" strokeWidth={1.4} fill="none" strokeLinecap="round" /></>
+    : item === 'banan' ? <Path d="M5 8c2 9 10 12 15 8-6 1-11-2-13-8z" fill="#F4C430" {...line} />
+    : item === 'limon' ? <Path d="M3.5 12c0-4 4-7 8.5-7s8.5 3 8.5 7-4 7-8.5 7-8.5-3-8.5-7z" fill="#FCE38A" {...line} />
+    : item === 'portağal' ? <><Circle cx={12} cy={13} r={7.5} fill="#F59E0B" {...line} /><Path d="M12 5.5c1-2 3-2.6 4.6-2.2-.6 1.8-2.4 2.8-4.6 2.2z" fill="#4CA65A" {...line} /></>
+    : null;
+  return art ? <Svg width={size} height={size} viewBox="0 0 24 24">{art}</Svg> : null;
+}
+
+/** “Qutuya qoy” (DragTask with `boxes`): placed = item id → box (chip). Tap an item then a box, or drag it onto a box; a box
+ *  holds any number of items; tap an item in a box to send it back. After a check a wrong item goes back to the tray with a
+ *  red border and its box turns red with ✕; right items stay green in their box. */
+export function SortBoard({ task, placed, onChange, marks, disabled, onSay }: {
+  task: DragTask; placed: Record<string, string>; onChange: (next: Record<string, string>) => void; marks?: Record<string, 'correct' | 'wrong'>; disabled?: boolean; onSay?: (w: string) => void;
+}) {
+  const [selected, setSelected] = useState('');
+  const refs = useRef<Record<string, View | null>>({});
+  const rects = useRef<Record<string, Rect>>({});
+  const boxes = Object.entries(task.boxes ?? {});
+  const measure = () => boxes.forEach(([b]) => refs.current[b]?.measureInWindow((x, y, w, h) => { rects.current[b] = { x, y, w, h }; }));
+  const nameOf = (id: string) => task.people.find(p => p.id === id)?.label || id;
+  const put = (item: string, box: string) => { onChange({ ...placed, [item]: box }); setSelected(''); };
+  const takeBack = (item: string) => { const { [item]: _gone, ...rest } = placed; onChange(rest); };
+  const dense = useContext(DenseFit);
+  return <View style={{ gap: dense ? 10 : 18 }}>
+    <View style={{ flexDirection: 'row', gap: 12 }}>
+      {boxes.map(([box, mark]) => {
+        const inside = task.people.filter(p => placed[p.id] === box && marks?.[p.id] !== 'wrong');
+        const x = task.people.some(p => placed[p.id] === box && marks?.[p.id] === 'wrong');
+        const ready = Boolean(selected) && !disabled;
+        return <View key={box} style={{ flex: 1, gap: 6, alignItems: 'center' }}>
+          <Text style={t.personLabel}>{mark} {box}</Text>
+          <View ref={v => { refs.current[box] = v; }} collapsable={false} style={{ alignSelf: 'stretch' }}>
+            {/* VoiceOver reads the box as one element, so its items are listed in the label and taken back by an action. */}
+            <Pressable accessibilityRole="button" disabled={disabled} onPress={() => { if (selected) put(selected, box); }}
+              accessibilityLabel={`${box} qutusu: ${inside.map(p => `${nameOf(p.id)}${marks?.[p.id] === 'correct' ? ', düzdür' : ''}`).join(', ') || 'boş'}${x ? ', səhv var' : ''}`}
+              accessibilityActions={disabled ? undefined : inside.map(p => ({ name: p.id, label: `${nameOf(p.id)} geri qaytar` }))}
+              onAccessibilityAction={e => { if (!disabled && inside.some(p => p.id === e.nativeEvent.actionName)) takeBack(e.nativeEvent.actionName); }}
+              style={[t.box, dense && { minHeight: 96 }, inside.length || x ? t.boxFilled : null, ready && t.slotActive, x && { borderColor: d.red, borderWidth: 2, backgroundColor: d.redSoft }]}>
+              {x ? <Icon name="close" size={18} color={d.redText} /> : null}
+              {inside.map(p => {
+                const m = marks?.[p.id];
+                return <Pressable key={p.id} accessibilityRole="button" disabled={disabled} onPress={() => { if (selected) put(selected, box); else takeBack(p.id); }}
+                  accessibilityLabel={`${nameOf(p.id)}${disabled ? '' : selected ? `, ${nameOf(selected)} bu qutuya qoymaq üçün toxun` : ', geri qaytarmaq üçün toxun'}`}
+                  style={[t.boxItem, m === 'correct' && { borderWidth: 2, borderColor: d.green, backgroundColor: d.greenSoft }]}>
+                  <FruitIcon item={p.id} /><Text style={[t.chipText, { color: ink(m, d.purple) }]}>{nameSlot(nameOf(p.id))}</Text>
+                </Pressable>;
+              })}
+            </Pressable>
+          </View>
+        </View>;
+      })}
+    </View>
+    <View style={[t.tray, { minHeight: 48 }]}>
+      {task.people.filter(p => !placed[p.id] || marks?.[p.id] === 'wrong').map(p => <DragChip key={p.id} word={nameOf(p.id)} selected={selected === p.id} wrong={marks?.[p.id] === 'wrong'} disabled={disabled}
+        icon={<FruitIcon item={p.id} />} hint="Seç, sonra qutuya toxun. Və ya sürüklə."
+        onGrab={measure} onTap={() => { onSay?.(nameOf(p.id)); setSelected(v => v === p.id ? '' : p.id); }}
+        onDrop={(x, y) => {
+          const hit = boxes.find(([b]) => { const r = rects.current[b]; return r && x >= r.x - 8 && x <= r.x + r.w + 8 && y >= r.y - 8 && y <= r.y + r.h + 8; });
+          if (!hit) return false; put(p.id, hit[0]); return true;
+        }} />)}
+    </View>
+  </View>;
+}
+
+/** “Vərəqdə işarələ” (ChoiceTask with `sheet`): a printed order form, every option a checkbox, two to a row. After a check:
+ *  a right tick green, a wrong tick red, a missed option dashed green with “buraxılıb”. */
+export function OrderSheet({ sheet, options, ticked, onToggle, marks, disabled }: {
+  sheet: NonNullable<ChoiceTask['sheet']>; options: string[]; ticked: string[]; onToggle: (o: string) => void; marks?: Record<string, 'correct' | 'wrong'>; disabled?: boolean;
+}) {
+  const dense = useContext(DenseFit);
+  return <FormSheet title={sheet.title} subtitle={sheet.subtitle}>
+    <View accessibilityLabel="Sifariş vərəqi" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: dense ? 8 : 14 }}>
+      {options.map(o => {
+        const on = ticked.includes(o), m = marks?.[o];
+        const state = m === 'wrong' ? (on ? 'bad' : 'miss') : m === 'correct' && on ? 'ok' : on ? 'on' : '';
+        const edge = state === 'ok' ? d.green : state === 'bad' ? d.red : state === 'on' ? d.purple : d.borderStrong;
+        return <Pressable key={o} accessibilityRole="checkbox" accessibilityState={{ checked: on, disabled }} accessibilityLabel={`${o}${state === 'miss' ? ', buraxılıb' : state === 'bad' ? ', səhv' : state === 'ok' ? ', düzdür' : ''}`}
+          disabled={disabled} onPress={() => onToggle(o)}
+          style={[t.row, t.sheetRow, dense && { minHeight: 36 }, state === 'on' && t.rowOn, tone(state === 'ok' ? 'correct' : state === 'bad' ? 'wrong' : undefined), state === 'ok' || state === 'bad' ? { borderWidth: 2 } : null,
+            state === 'miss' && { borderWidth: 2, borderStyle: 'dashed', borderColor: d.green }]}>
+          <View style={[t.tick, { borderColor: edge, backgroundColor: on ? edge : '#fff' }]}>
+            {on ? <Svg width={14} height={14} viewBox="0 0 24 24"><Path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" fill="none" /></Svg> : null}
+          </View>
+          <View><Text style={[t.rowValue, { flex: 0, color: state === 'ok' ? d.greenText : state === 'bad' ? d.redText : d.ink }]}>{o}</Text>
+            {state === 'miss' ? <Text style={t.missed}>buraxılıb</Text> : null}</View>
+        </Pressable>;
+      })}
+    </View>
+  </FormSheet>;
+}
+
+/** “Menyudan seç” (ChoiceTask with `menu`): the options written on a café chalkboard in a wooden frame. Rows follow
+ *  the approved mockup: ChoiceOption's dense size (50) on a normal screen, its compact size (44) when DenseFit is on; light text on the dark board. As in the mockup, only the picked row is marked. */
+export function MenuBoard({ options, value, onPick, mark, disabled }: {
+  options: string[]; value: string; onPick: (o: string) => void; mark?: 'correct' | 'wrong'; disabled?: boolean;
+}) {
+  const dense = useContext(DenseFit);
+  return <View style={[t.menuFrame, shadow]}>
+    <View accessibilityRole="radiogroup" accessibilityLabel="Kafe menyusu" style={[t.menuBoard, { padding: dense ? 8 : 12, gap: dense ? 4 : 6 }]}>
+      {options.map(o => {
+        const on = value === o;
+        const c = on ? (mark === 'correct' ? '#22C55E' : mark === 'wrong' ? '#EF4444' : '#C4B5FD') : 'transparent';
+        return <Pressable key={o} accessibilityRole="radio" accessibilityState={{ selected: on, disabled }} accessibilityLabel={o} disabled={disabled} onPress={() => onPick(o)}
+          style={[t.menuRow, { minHeight: dense ? 44 : 50, paddingHorizontal: dense ? 14 : 20, gap: dense ? 12 : 16, borderColor: c }, on && { backgroundColor: 'rgba(255,255,255,.10)' }]}>
+          <View style={[t.menuRadio, dense && { width: 22, height: 22, borderRadius: 11 }, { borderColor: on ? c : 'rgba(248,250,252,.55)' }]}>
+            {on ? <View style={{ width: dense ? 11 : 14, height: dense ? 11 : 14, borderRadius: dense ? 5.5 : 7, backgroundColor: c }} /> : null}
+          </View>
+          <Text style={[t.menuText, dense && { fontSize: 16.5 }]}>{nameSlot(o)}</Text>
+        </Pressable>;
+      })}
     </View>
   </View>;
 }
@@ -307,4 +425,15 @@ const t = StyleSheet.create({
   rowOn: { borderColor: d.purple, borderWidth: 2, backgroundColor: d.purpleSoft },
   rowLabel: { width: 52, color: d.lavenderText, fontSize: 15, ...font.extrabold },
   rowValue: { flex: 1, fontSize: 19, ...font.extrabold },
+  box: { minHeight: 132, borderRadius: 14, borderWidth: 1.5, borderStyle: 'dashed', borderColor: d.borderStrong, backgroundColor: d.surface, padding: 8, flexDirection: 'row', flexWrap: 'wrap', alignContent: 'flex-start', alignItems: 'center', justifyContent: 'center', gap: 6 },
+  boxFilled: { borderStyle: 'solid', backgroundColor: d.purpleSoft },
+  boxItem: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40, paddingLeft: 8, paddingRight: 12, borderRadius: 20, borderWidth: 1, borderColor: d.borderStrong, backgroundColor: d.purpleSoft },
+  sheetRow: { flexBasis: '40%', flexGrow: 1 },
+  tick: { width: 22, height: 22, borderRadius: 6, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  missed: { color: d.greenText, fontSize: 12, ...font.bold },
+  menuFrame: { borderRadius: 18, padding: 8, backgroundColor: '#C9A27A', borderWidth: 1.4, borderColor: '#3A2E55' },
+  menuBoard: { borderRadius: 12, backgroundColor: '#2F3A36', borderWidth: 1, borderColor: '#B08560' },
+  menuRow: { flexDirection: 'row', alignItems: 'center', borderRadius: 16, borderWidth: 2 },
+  menuRadio: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  menuText: { flex: 1, color: '#F8FAFC', fontSize: 19, ...font.bold },
 });

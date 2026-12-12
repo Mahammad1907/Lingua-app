@@ -2,7 +2,7 @@
 // check-taught catches untaught words; this one catches the meaning mistakes an agent review found by hand:
 //  1. a word spelled after It's is written like the lessons (It's B-A-K-U.), not with commas; letter lists (M, T, V.) keep commas;
 //     ([ad]-type slots are allowed: the screen shows them as a lavender pill and speech leaves them out — TaskScreens/RulesScreen.)
-//  3. the explanation belongs to this task: its answer/example is the task's own answer, audio or gap sentence;
+//  3. the explanation belongs to this task: its answer/example is the task's own answer, audio or gap sentence (drawn scene: the quoted sentence);
 //  4. a country or nationality named in the rule appears in the task itself (no leftover from an old option);
 //  5. a name's gender fits: a girl does not say a boy's name, his/he goes with a man, her/she with a woman;
 //  6. the review version is another situation (other prompt; other audio; other rows);
@@ -49,6 +49,13 @@ function checkOne(where, t, main) {
       const letters = x => (x || '').toUpperCase().replace(/[^A-Z]/g, '');
       const fits = has(ex.example, t.audio) || has(t.audio, ex.example) || letters(t.audio).endsWith(letters(ex.example)) || letters(ex.example).includes(letters(t.audio));
       if (!fits) bad(where, `izahın nümunəsi (“${ex.example}”) audio ilə (“${t.audio}”) eyni deyil`);
+    } else if (t.drawn) {
+      // Drawn scenes have Azerbaijani options by rule (check-drawn), even ones with no Azerbaijani letter (“pendir”):
+      // here the example must be the sentence the person says in the task (12 Dec 2026, Bölmə 6 süfrə).
+      const quote = (t.prompt.match(/“([^”]+)”/) || [])[1];
+      if (!ex.answers.split(' / ').some(a => norm(a) === norm(t.answer))) bad(where, `izahdakı cavab (“${ex.answers}”) tapşırığın cavabı deyil (“${t.answer}”)`);
+      if (!quote) bad(where, 'səhnə tapşırığında deyilən cümlə (“…”) yoxdur');
+      else if (!has(ex.example, quote)) bad(where, `izahın nümunəsi (“${ex.example}”) tapşırıqdakı cümlə (“${quote}”) deyil`);
     } else if (/[a-z]/i.test(t.answer) && !/[əğıöüşçƏĞİÖÜŞÇ]/.test(t.answer)) {
       if (!ex.answers.split(' / ').some(a => norm(a) === norm(t.answer))) bad(where, `izahdakı cavab (“${ex.answers}”) tapşırığın cavabı deyil (“${t.answer}”)`);
       if (!has(ex.example, t.answer) && !has(t.answer, ex.example)) bad(where, `izahın nümunəsi (“${ex.example}”) cavabı (“${t.answer}”) göstərmir`);

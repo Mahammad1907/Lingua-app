@@ -234,18 +234,32 @@ export function TypingDots({ ms = 500, onDone }: { ms?: number; onDone?: () => v
 }
 
 /** The reply being built: each picked word is a chip inside the learner's bubble; tapping it sends it back to its place. */
-export function PickedChips({ tiles, picked, onRemove, disabled, placeholder }: { tiles: string[]; picked: number[]; onRemove: (i: number) => void; disabled?: boolean; placeholder: string }) {
+export function PickedChips({ tiles, picked, onRemove, disabled, placeholder, extra }: { tiles: string[]; picked: number[]; onRemove: (i: number) => void; disabled?: boolean; placeholder: string;
+  /** An emoji added to the reply (Bölmə 6, approved mockup): one more chip after the words; tapping it takes it away. */ extra?: { label: string; onRemove: () => void } }) {
   const dense = useContext(DenseFit);
-  if (!picked.length) return <Text style={[s.bubbleText, { color: d.lavenderText }]}>{placeholder}</Text>;
+  if (!picked.length && !extra) return <Text style={[s.bubbleText, { color: d.lavenderText }]}>{placeholder}</Text>;
   return <View style={s.chipsRow}>
     {picked.map(i => <Pressable key={i} accessibilityRole="button" accessibilityLabel={`${tiles[i]}, geri qaytar`} disabled={disabled} onPress={() => onRemove(i)} hitSlop={4} style={[s.chip, dense && { minHeight: 36 }]}>
       <Text style={s.chipText}>{nameSlot(tiles[i])}</Text>
     </Pressable>)}
+    {extra ? <Pressable accessibilityRole="button" accessibilityLabel={`Emoji ${extra.label}, geri qaytar`} disabled={disabled} onPress={extra.onRemove} hitSlop={4} style={[s.chip, dense && { minHeight: 36 }]}>
+      <Text style={s.chipText}>{extra.label}</Text>
+    </Pressable> : null}
   </View>;
 }
 
+/** Emoji keys after the word tiles (Bölmə 6, 12 Dec 2026, approved mockup): one may be added to the reply; never graded. */
+export function EmojiKeys({ emoji, value, onPick, disabled }: { emoji: string[]; value: string; onPick: (e: string) => void; disabled?: boolean }) {
+  const dense = useContext(DenseFit);
+  return <>{emoji.map(e => <Pressable key={e} accessibilityRole="button" accessibilityLabel={`Emoji ${e}`} accessibilityState={{ selected: value === e, disabled }} disabled={disabled}
+    onPress={() => onPick(value === e ? '' : e)} style={({ pressed }) => [s.emojiKey, dense && { minHeight: 38 }, value === e && s.emojiKeyOn, pressed && { transform: [{ scale: .96 }] }]}>
+    <Text style={s.emojiText}>{e}</Text>
+  </Pressable>)}</>;
+}
+
 /** Word tiles under the chat. Each word keeps its own place: a used word stays there faded; tapping a word says it and adds it. */
-export function TileTray({ tiles, picked, onPick, onSay, disabled }: { tiles: string[]; picked: number[]; onPick: (i: number) => void; onSay?: (t: string) => void; disabled?: boolean }) {
+export function TileTray({ tiles, picked, onPick, onSay, disabled, extra }: { tiles: string[]; picked: number[]; onPick: (i: number) => void; onSay?: (t: string) => void; disabled?: boolean;
+  /** Keys after the tiles in the same row (EmojiKeys). */ extra?: ReactNode }) {
   // Compact (2 Dec 2026, screen check: Mesaj yaz / Cümləni qur 23–46 pt too tall): lower tiles, smaller gaps, same text.
   const dense = useContext(DenseFit);
   return <View style={[s.tray, dense && { gap: 6, padding: 8 }]}>
@@ -256,6 +270,7 @@ export function TileTray({ tiles, picked, onPick, onSay, disabled }: { tiles: st
         <Text style={[s.tileText, used && { color: d.purpleDisabledText }]}>{nameSlot(t)}</Text>
       </Pressable>;
     })}
+    {extra}
   </View>;
 }
 
@@ -511,6 +526,21 @@ export function RoomArt() {
     <Rect x={182} y={114} width={7} height={52} fill={WOOD_DARK} stroke={SCENE_OUT} strokeWidth={1} /><Rect x={251} y={114} width={7} height={52} fill={WOOD_DARK} stroke={SCENE_OUT} strokeWidth={1} />
   </>;
 }
+/** A breakfast table (Bölmə 6, 12 Dec 2026, approved mockup “Səhnədə tap — səhər yeməyi süfrəsi”): from left to right tea in
+ *  a cup, bread, milk in a glass, cheese, juice in a glass, two eggs on a plate. Keep in step with TABLE in check-drawn. */
+export function TableArt() {
+  return <>
+    <Rect x={0} y={0} width={300} height={194} fill="#FFF8EE" /><Rect x={0} y={166} width={300} height={28} fill="#EFE3D3" />
+    <Rect x={10} y={112} width={280} height={9} rx={3} fill={WOOD} stroke={SCENE_OUT} strokeWidth={1.4} />
+    <Rect x={22} y={121} width={7} height={45} fill={WOOD_DARK} stroke={SCENE_OUT} strokeWidth={1} /><Rect x={271} y={121} width={7} height={45} fill={WOOD_DARK} stroke={SCENE_OUT} strokeWidth={1} />
+    <G transform="translate(19 80)"><Path d="M0 0h30l-4 32h-22z" fill="#F8FAFC" stroke={SCENE_OUT} strokeWidth={1.6} /><Path d="M1.6 4.5h26.8l-.4 3.5h-26z" fill="#B7793F" /><Path d="M30 6c10 0 10 14 -2 14" fill="none" stroke={SCENE_OUT} strokeWidth={1.6} /></G>
+    <G><Rect x={62} y={94} width={36} height={18} rx={9} fill="#D9A35F" stroke={SCENE_OUT} strokeWidth={1.6} /><Path d="M71 99l4 8M79 99l4 8M87 99l4 8" stroke="#F3D19C" strokeWidth={2} strokeLinecap="round" /></G>
+    <G transform="translate(114 78)"><Path d="M0 0h24l-3 34h-18z" fill="#F8FAFC" stroke={SCENE_OUT} strokeWidth={1.6} /><Path d="M3 6.5h18" stroke="#CBD5E1" strokeWidth={1.2} /></G>
+    <G><Path d="M154 112h36v-17l-36 9z" fill="#FCD34D" stroke={SCENE_OUT} strokeWidth={1.6} strokeLinejoin="round" /><Circle cx={166} cy={106} r={2.2} fill="#F59E0B" /><Circle cx={178} cy={103} r={2} fill="#F59E0B" /><Circle cx={182} cy={108.5} r={1.8} fill="#F59E0B" /></G>
+    <G transform="translate(206 78)"><Path d="M0 0h24l-3 34h-18z" fill="#FFFFFF" stroke={SCENE_OUT} strokeWidth={1.6} /><Path d="M1.3 6.5h21.4l-2.4 26h-16.6z" fill="#FB923C" /></G>
+    <G><Ellipse cx={264} cy={111} rx={22} ry={3.5} fill="#FFFFFF" stroke={SCENE_OUT} strokeWidth={1.4} /><Ellipse cx={256} cy={99} rx={8} ry={10.5} fill="#FDF2E0" stroke={SCENE_OUT} strokeWidth={1.6} /><Ellipse cx={272} cy={99} rx={8} ry={10.5} fill="#FDF2E0" stroke={SCENE_OUT} strokeWidth={1.6} /></G>
+  </>;
+}
 /** A lost-and-found shelf (two boards) with bags and cups; a cool wall so white items stand out. */
 function ShelfArt({ items }: { items: NonNullable<DrawnSceneData['spots'][number]['item']>[] }) {
   return <>
@@ -538,7 +568,7 @@ export function DrawnScene({ drawn, value, onPick, mark, disabled }: {
   return <View onLayout={onArt} style={[s.mapBox, { backgroundColor: 'transparent' }, art < 1 && { width: `${Math.round(art * 100)}%`, alignSelf: 'center' }]}
     accessibilityLabel="Səhnə: nömrəyə toxun">
     <Svg width="100%" height="100%" viewBox="0 0 300 194">
-      {drawn.scene === 'room' ? <RoomArt /> : <ShelfArt items={drawn.spots.flatMap(sp => sp.item ? [sp.item] : [])} />}
+      {drawn.scene === 'room' ? <RoomArt /> : drawn.scene === 'table' ? <TableArt /> : <ShelfArt items={drawn.spots.flatMap(sp => sp.item ? [sp.item] : [])} />}
       {picked ? <Ellipse cx={picked.ring[0]} cy={picked.ring[1]} rx={picked.ring[2]} ry={picked.ring[3]} fill="none" stroke={ringColor} strokeWidth={3} /> : null}
     </Svg>
     {drawn.spots.map((sp, i) => {
@@ -1101,6 +1131,9 @@ const s = StyleSheet.create({
   tile: { minHeight: 44, minWidth: 44, paddingHorizontal: 16, borderRadius: 22, borderWidth: 1, borderColor: '#C5ADF2', backgroundColor: '#F4EEFD', alignItems: 'center', justifyContent: 'center' },
   tileUsed: { backgroundColor: '#F7F3FC', borderStyle: 'dashed', borderColor: '#DCD0F0' },
   tileText: { color: d.ink, fontSize: 17, ...font.bold },
+  emojiKey: { minHeight: 44, minWidth: 48, paddingHorizontal: 10, borderRadius: 14, borderWidth: 1, borderColor: d.border, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
+  emojiKeyOn: { borderColor: d.purple, backgroundColor: d.purpleSoft },
+  emojiText: { fontSize: 22 },
   gapText: { color: d.ink, fontSize: 32, lineHeight: 44, ...font.extrabold },
   gapTextDense: { fontSize: 26, lineHeight: 36 },
   // Compact gap capsule (3 Dec 2026, screen check: Sözü/Söhbəti tamamla 17–20 pt): as high as the 26 pt line, not 52.

@@ -31,11 +31,13 @@ export const averageScore = (progress: Saved[]) => progress.length ? Math.round(
 
 /** The English phrase a task practises, for the “hard phrases” list. */
 function phraseOf(task: DesignTask, id: string): string | undefined {
+  // Bölmə 6 “Vərəqdə işarələ” / “Qutuya qoy”: the answer is in Azerbaijani; the English practised is the recording.
+  if (task.type === 'choice' && task.sheet) return task.audio;
   if (task.type === 'choice') return /[a-z]/i.test(task.answer) && !/[əğışçöü]/i.test(task.answer) ? task.answer : undefined;
   if (task.type === 'write' || task.type === 'voice') return task.rule.answers[0];
   if (task.type === 'two') return task.fields.find(f => f.id === id)?.rule.answers[0];
   if (task.type === 'match') return task.rows[0]?.en;
-  if (task.type === 'drag') return Object.values(task.answers)[0];
+  if (task.type === 'drag') return task.boxes ? task.audio : Object.values(task.answers)[0];
   if (task.type === 'profile') return task.rows.find(r => r.id === id)?.answer ?? task.rows[0]?.answer;
   return undefined;
 }

@@ -1,5 +1,5 @@
 // Builders for the repeat pool (docs/BIRTALK.md §2, rule 11): compact choice / match tasks with a review version.
-import type { DesignLesson, DesignTask, DragTask, Explanation, MatchTask, TaskWithReview } from './designLessonTypes';
+import type { DesignLesson, DesignTask, DragTask, Explanation, MatchTask, TaskWithReview, WriteTask } from './designLessonTypes';
 import { ROOM_PLACES } from './scenePlaces';
 import { ex, other, pick } from './unit1/build';
 import type { ErrorKind } from '../utils/errorKinds';
@@ -8,6 +8,7 @@ type Choice = Extract<DesignTask, { type: 'choice' }>;
 type ChoiceBody = Omit<Choice, 'id' | 'number'>;
 type MatchBody = Omit<MatchTask, 'id' | 'number'>;
 type DragBody = Omit<DragTask, 'id' | 'number'>;
+type WriteBody = Omit<WriteTask, 'id' | 'number'>;
 
 /** A choice task whose every wrong option gets the same explanation (a short line per option).
  *  A short may come with its error kind: [short, kind] (docs/AGILLI_OYRENIM.md §1). */
@@ -45,7 +46,7 @@ export function sceneTask(title: string, why: string, prompt: string, hint: stri
   };
 }
 
-export function task(id: string, main: ChoiceBody | MatchBody | DragBody, review: ChoiceBody | MatchBody | DragBody): TaskWithReview {
+export function task(id: string, main: ChoiceBody | MatchBody | DragBody | WriteBody, review: ChoiceBody | MatchBody | DragBody | WriteBody): TaskWithReview {
   const { type: _t, ...r } = review;
   return { ...main, id, number: 90, review: r } as TaskWithReview;
 }

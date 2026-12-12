@@ -1,12 +1,35 @@
 // Bölmə 6 — repeat pool (docs/BIRTALK.md §2 ⚠ pool; docs/BOLME_6_XERITESI.md §3). 3–4 extra tasks per map lesson: the same
 // skill in another situation. They come in the daily review and the skill check, never inside the lesson, and never teach
 // a new word (check-taught). Checked by check-pools.
-import type { TaskWithReview } from '../designLessonTypes';
+import type { DrawnSpot, Explanation, TaskWithReview, Variant } from '../designLessonTypes';
 import { choiceTask, matchTask, task } from '../poolBuild';
-import { ex, other } from '../unit1/build';
+import { ex, other, pick } from '../unit1/build';
+import { said } from '../unit3/shared';
+import { favMistakes, myFavorite } from './lesson7';
+import { v } from './shared';
 
 /** A matchTask as “Canlı söhbət” (question → answer) instead of meaning pairs. */
 const reply = <T extends ReturnType<typeof matchTask>>(m: T): T => ({ ...m, mode: 'reply', variants: [other('Bir sualın cavabı yerində deyil.', m.variants[0].explain)] }) as T;
+
+// ---------- New screens (12 Dec 2026, approved mockups; user: süfrə only in Dərs 2 and Dərs 4) ----------
+// Süfrə (TableArt, src/components/design/TaskScreens.tsx): pins and rings from the approved mockup. The bottom row's pins
+// stand at y 62 (mockup 68): at 68 the eggs pin touched the egg plate (check-drawn keeps pins 25 units from a drawn thing).
+const TOP: Record<string, Omit<DrawnSpot, 'option'>> = {
+  çay: { pin: [34, 48], ring: [37, 96, 25, 22] }, süd: { pin: [126, 48], ring: [126, 95, 20, 23] }, şirə: { pin: [218, 48], ring: [218, 95, 20, 23] },
+};
+const BOTTOM: Record<string, Omit<DrawnSpot, 'option'>> = {
+  çörək: { pin: [80, 62], ring: [80, 103, 25, 15] }, pendir: { pin: [172, 62], ring: [172, 103, 25, 14] }, yumurta: { pin: [264, 62], ring: [264, 101, 26, 16] },
+};
+const table = (row: typeof TOP, options: string[]) => ({ scene: 'table' as const, spots: options.map(option => ({ option, ...row[option] })) });
+/** “Qutuya qoy” / “Vərəqdə işarələ”: one explanation per item or option (variant `field`), all heard on the recording. */
+const each = (field: string, short: string, explain: Explanation): Variant => ({ field, ...other(short, explain, 'hearing') });
+
+const LIKE_A = ex('alma → Sevir, banan → Sevir, limon → Sevmir', 'I like — sevirəm; I don’t like — sevmirəm.', "I like lemons. — limon sevirəm; I don't like lemons. — limon sevmirəm.", "I like apples. I like bananas. I don't like lemons.");
+const LIKE_B = ex('portağal → Sevir, banan → Sevmir, limon → Sevir', 'I like — sevirəm; I don’t like — sevmirəm.', "I like bananas. — banan sevirəm; I don't like bananas. — banan sevmirəm.", "I like oranges. I don't like bananas. I like lemons.");
+const ORDER_A = "Can I have a sandwich, please? Water, please. That's all, thanks.";
+const ORDER_B = "Can I have a salad, please? Tea, please. That's all, thanks.";
+const SHEET_A = ex('sendviç, su', '{B} iki şey istədi: a sandwich və water. That’s all — başqa heç nə.', 'sandwich — sendviç; water — su; salad — salat; coffee — qəhvə.', ORDER_A);
+const SHEET_B = ex('salat, çay', '{F} iki şey istədi: a salad və tea. That’s all — başqa heç nə.', 'salad — salat; tea — çay; juice — şirə; cheese — pendir.', ORDER_B);
 
 export const unit6Pools: Record<string, TaskWithReview[]> = {
   // Dərs 1 — Tea or coffee? · Coffee, please. · No, thanks. · water · juice. Vəziyyətlər: ofis; qatar; {B:gen} evi.
@@ -44,6 +67,21 @@ export const unit6Pools: Record<string, TaskWithReview[]> = {
         'Do you like…? — Yes, I do.; təklifə — No, thanks.; seçim sualına — seçdiyin şey.', 'Do you like tea? — Yes, I do.; Milk? — No, thanks.', 'Do you like tea? — Yes, I do.', 'Axşam {G} sənə çay dəvəti yazır.\nHər mesajına uyğun cavabı seç.')),
       reply(matchTask('Söhbət', '{B:gen} hər sözünə uyğun cavab verdin.', [{ en: 'Do you like milk?', az: "No, I don't.", from: 'B' }, { en: 'Sugar?', az: 'Yes, please.', from: 'B' }, { en: 'Coffee or juice?', az: 'Coffee, please.', from: 'B' }], ['Yes, I like.'],
         "Do you like…? — No, I don't.; təklifə — Yes, please.; seçim sualına — seçdiyin şey.", "Do you like milk? — No, I don't.; Sugar? — Yes, please.", "Do you like milk? — No, I don't.", 'Ofisdə {B} qəhvə hazırlayır və səndən soruşur.\nHər sözünə uyğun cavabı seç.'))),
+    task('b6_d2_p4',
+      { type: 'choice', title: 'Səhnədə tap', why: 'I don’t like milk. — süd sevmir; Juice, please. — şirə istəyir.', hint: '{F} iki şey deyir: nəyi sevmir və nə istəyir.',
+        prompt: 'Səhər yeməyidir. {F} deyir: “I don\'t like milk. Juice, please.”\n{F:dat} nə verəcəksən? Süfrədə toxun.',
+        options: ['çay', 'süd', 'şirə'], answer: 'şirə', drawn: table(TOP, ['çay', 'süd', 'şirə']),
+        variants: [
+          pick('süd', '{F} süd sevmir: I don’t like milk. O, şirə istəyir: Juice, please.', ex('şirə', 'I don’t like — sevmirəm: {F} südü sevmir, şirə istəyir.', "I like milk. — süd sevirəm; I don't like milk. — süd sevmirəm.", "I don't like milk. Juice, please."), 'do'),
+          pick('çay', '{F} çay demədi. O, şirə istəyir: Juice, please.', ex('şirə', 'Juice, please. — şirə istəyir.', 'juice — şirə; tea — çay; milk — süd.', "I don't like milk. Juice, please."), 'meaning'),
+        ] },
+      { title: 'Səhnədə tap', why: 'I don’t like juice. — şirə sevmir; Tea, please. — çay istəyir.', hint: '{B} iki şey deyir: nəyi sevmir və nə istəyir.',
+        prompt: 'Bazar günü səhər yeməyidir. {B} deyir: “I don\'t like juice. Tea, please.”\n{B:dat} nə verəcəksən? Süfrədə toxun.',
+        options: ['çay', 'süd', 'şirə'], answer: 'çay', drawn: table(TOP, ['çay', 'süd', 'şirə']),
+        variants: [
+          pick('şirə', '{B} şirə sevmir: I don’t like juice. O, çay istəyir: Tea, please.', ex('çay', 'I don’t like — sevmirəm: {B} şirəni sevmir, çay istəyir.', "I like juice. — şirə sevirəm; I don't like juice. — şirə sevmirəm.", "I don't like juice. Tea, please."), 'do'),
+          pick('süd', '{B} süd demədi. O, çay istəyir: Tea, please.', ex('çay', 'Tea, please. — çay istəyir.', 'tea — çay; milk — süd; juice — şirə.', "I don't like juice. Tea, please."), 'meaning'),
+        ] }),
   ],
   // Dərs 3 — I like apples. · It's an orange. · bananas · lemons. Vəziyyətlər: mağaza; {B:gen} çantası; mesaj.
   a1_en_b6_d3: [
@@ -62,6 +100,21 @@ export const unit6Pools: Record<string, TaskWithReview[]> = {
         "Do you like…? — No, I don't.; seçim sualına — seçdiyin şey; What's this? — It's an…", "Do you like lemons? — No, I don't.; Apples or bananas? — Apples, please.", "Do you like lemons? — No, I don't.", '{G} mağazadan sənə mesaj yazır, şəkil göndərir.\nHər mesajına uyğun cavabı seç.')),
       reply(matchTask('Söhbət', '{B:gen} hər sözünə uyğun cavab verdin.', [{ en: 'Do you like apples?', az: 'Yes, I do.', from: 'B' }, { en: 'Oranges or lemons?', az: 'Oranges, please.', from: 'B' }, { en: 'Tea?', az: 'No, thanks.', from: 'B' }], ["It's a orange."],
         'Do you like…? — Yes, I do.; seçim sualına — seçdiyin şey; təklifə — No, thanks.', 'Do you like apples? — Yes, I do.; Tea? — No, thanks.', 'Oranges or lemons? — Oranges, please.', 'Ofisdə {B} meyvə qabını gətirib səndən soruşur.\nHər sözünə uyğun cavabı seç.'))),
+    task('b6_d3_p4',
+      { type: 'drag', title: 'Qutuya qoy', why: 'I like — sevir; I don’t like — sevmir: alma və banan sevir, limon sevmir.', hint: 'Hər meyvədə qulaq as: like — sevir, don’t like — sevmir.',
+        prompt: 'Bazarda {F} meyvə dadır.\nHər meyvəni öz qutusuna qoy.', audio: "I like apples. I like bananas. I don't like lemons.",
+        people: [{ id: 'alma', label: 'alma' }, { id: 'banan', label: 'banan' }, { id: 'limon', label: 'limon' }], chips: ['Sevir', 'Sevmir'], boxes: { Sevir: '👍', Sevmir: '👎' },
+        answers: { alma: 'Sevir', banan: 'Sevir', limon: 'Sevmir' },
+        variants: [
+          each('alma', '{F} almanı sevir: I like apples.', LIKE_A), each('banan', '{F} bananı sevir: I like bananas.', LIKE_A), each('limon', '{F} limonu sevmir: I don’t like lemons.', LIKE_A),
+        ] },
+      { title: 'Qutuya qoy', why: 'I like — sevir; I don’t like — sevmir: portağal və limon sevir, banan sevmir.', hint: 'Hər meyvədə qulaq as: like — sevir, don’t like — sevmir.',
+        prompt: 'Ofisdə {B} meyvə qabına baxır.\nHər meyvəni öz qutusuna qoy.', audio: "I like oranges. I don't like bananas. I like lemons.",
+        people: [{ id: 'portağal', label: 'portağal' }, { id: 'banan', label: 'banan' }, { id: 'limon', label: 'limon' }], chips: ['Sevir', 'Sevmir'], boxes: { Sevir: '👍', Sevmir: '👎' },
+        answers: { portağal: 'Sevir', banan: 'Sevmir', limon: 'Sevir' },
+        variants: [
+          each('portağal', '{B} portağalı sevir: I like oranges.', LIKE_B), each('banan', '{B} bananı sevmir: I don’t like bananas.', LIKE_B), each('limon', '{B} limonu sevir: I like lemons.', LIKE_B),
+        ] }),
   ],
   // Dərs 4 — I'm hungry. · I'm thirsty. · bread · cheese · eggs. Vəziyyətlər: idmandan sonra; ofis; mesaj.
   a1_en_b6_d4: [
@@ -80,14 +133,24 @@ export const unit6Pools: Record<string, TaskWithReview[]> = {
         'Are you…? — Yes, I am.; seçim sualına — seçdiyin şey; “susamışam” deyənə — Me too!', 'Are you hungry? — Yes, I am.; I\'m thirsty. — Me too!', 'Are you hungry? — Yes, I am.', 'Axşam {B} sənə mesajlar yazır.\nHər mesajına uyğun cavabı seç.')),
       reply(matchTask('Mesajlar', '{F:gen} hər mesajına uyğun cavab verdin.', [{ en: 'Are you thirsty?', az: 'Yes, I am.', from: 'F' }, { en: 'Bread?', az: 'Yes, please.', from: 'F' }, { en: "I'm hungry.", az: 'Me too!', from: 'F' }], ["I'm too!"],
         'Are you…? — Yes, I am.; təklifə — Yes, please.; “acmışam” deyənə — Me too!', 'Are you thirsty? — Yes, I am.; I\'m hungry. — Me too!', "I'm hungry. — Me too!", '{F} kafedən sənə mesajlar yazır.\nHər mesajına uyğun cavabı seç.'))),
+    task('b6_d4_p4',
+      { type: 'choice', title: 'Səhnədə tap', why: 'Can I have the cheese, please? — pendir istəyir.', hint: 'Cümlənin sonuna qulaq as: {G} nəyi istəyir?',
+        prompt: '{G} idmandan gəlib. {G} deyir: “I\'m hungry. Can I have the cheese, please?”\nO nə istəyir? Süfrədə toxun.',
+        options: ['çörək', 'pendir', 'yumurta'], answer: 'pendir', drawn: table(BOTTOM, ['çörək', 'pendir', 'yumurta']),
+        variants: [
+          pick('çörək', 'Cümlədə bread yox, cheese var: pendir.', ex('pendir', 'cheese — pendir; bread — çörək.', 'Can I have the cheese, please? — pendiri verə bilərsən?', "I'm hungry. Can I have the cheese, please?"), 'meaning'),
+          pick('yumurta', 'Cümlədə eggs yox, cheese var: pendir.', ex('pendir', 'cheese — pendir; eggs — yumurta.', 'Can I have the cheese, please? — pendiri verə bilərsən?', "I'm hungry. Can I have the cheese, please?"), 'meaning'),
+        ] },
+      { title: 'Səhnədə tap', why: 'Can I have the eggs, please? — yumurta istəyir.', hint: 'Cümlənin sonuna qulaq as: {F} nəyi istəyir?',
+        prompt: 'Səhər {F} işə gedir. {F} deyir: “I\'m hungry. Can I have the eggs, please?”\nO nə istəyir? Süfrədə toxun.',
+        options: ['çörək', 'pendir', 'yumurta'], answer: 'yumurta', drawn: table(BOTTOM, ['çörək', 'pendir', 'yumurta']),
+        variants: [
+          pick('çörək', 'Cümlədə bread yox, eggs var: yumurta.', ex('yumurta', 'eggs — yumurta; bread — çörək.', 'Can I have the eggs, please? — yumurtaları verə bilərsən?', "I'm hungry. Can I have the eggs, please?"), 'meaning'),
+          pick('pendir', 'Cümlədə cheese yox, eggs var: yumurta.', ex('yumurta', 'eggs — yumurta; cheese — pendir.', 'Can I have the eggs, please? — yumurtaları verə bilərsən?', "I'm hungry. Can I have the eggs, please?"), 'meaning'),
+        ] }),
   ],
   // Dərs 5 — Anything else? · That's all, thanks. · sandwich · salad. Vəziyyətlər: vağzal kafesi; ofisin kafesi; dostun üçün sifariş.
   a1_en_b6_d5: [
-    task('b6_d5_p1',
-      choiceTask('Düz cümləni seç', 'Nəzakətlə istədin: Can I have a salad, please?', 'Vağzalda kafedəsən. Salat istəyirsən.\nNəzakətlə necə istəyirsən?', ['I have a salad, please.', 'Can I have a salad, please?', 'Can I a salad, please?'], 'Can I have a salad, please?',
-        { 'Can I a salad, please?': ['have lazımdır: Can I have…?', 'missing'], 'I have a salad, please.': ['I have — “məndə var”. İstəyəndə: Can I have…?', 'question'] }, ex('Can I have a salad, please?', 'İstəyəndə Can I have…? deyirsən — have buraxılmır.', 'Can I have a salad, please? — düzdür; Can I a salad? — olmur.', 'Can I have a salad, please?'), { hint: 'Kafedə istək Can I have… ilə başlayır, sonda please.' }),
-      choiceTask('Düz cümləni seç', 'Nəzakətlə istədin: Can I have a juice, please?', 'Vağzalın kafesində şirə istəyirsən.\nNəzakətlə necə istəyirsən?', ['Can I a juice, please?', 'I have a juice, please.', 'Can I have a juice, please?'], 'Can I have a juice, please?',
-        { 'Can I a juice, please?': ['have lazımdır: Can I have…?', 'missing'], 'I have a juice, please.': ['I have — “məndə var”. İstəyəndə: Can I have…?', 'question'] }, ex('Can I have a juice, please?', 'İstəyəndə Can I have…? deyirsən — have buraxılmır.', 'Can I have a juice, please? — düzdür; Can I a juice? — olmur.', 'Can I have a juice, please?'), { hint: 'Kafedə istək Can I have… ilə başlayır, sonda please.' })),
     task('b6_d5_p2',
       choiceTask('Cavabı seç', 'Nəzakətlə dedin ki, başqa heç nə lazım deyil.', 'Ofisin kafesində işçi qəhvəni verir: “Anything else?”\nSənə başqa heç nə lazım deyil. Nə deyirsən?', ["It's all, thanks.", 'No.', "That's all, thanks."], "That's all, thanks.",
         { "It's all, thanks.": ['Bu qədər — That’s all.', 'literal'], 'No.': ['Yalnız “No.” sərt səslənir. thanks əlavə et.', 'polite'] }, ex("That's all, thanks.", 'Başqa heç nə istəmirsənsə: That’s all, thanks.', "That's all, thanks. — düzdür; It's all. — olmur.", "Anything else? — That's all, thanks."), { hint: 'Kafedə “bu qədər, sağ ol” necə deyilir?' }),
@@ -98,6 +161,34 @@ export const unit6Pools: Record<string, TaskWithReview[]> = {
         'Başqa heç nə istəmirsənsə — That’s all, thanks.; Are you…? — Yes, I am.; seçim sualına — seçdiyin şey.', "Anything else? — That's all, thanks.", 'Are you hungry? — Yes, I am.', 'Vağzalın kafesində işçi sənə suallar verir.\nHər sözünə uyğun cavabı seç.')),
       reply(matchTask('Mesajlar', '{F:gen} hər mesajına uyğun cavab verdin.', [{ en: 'Coffee or tea?', az: 'Tea, please.', from: 'F' }, { en: 'Anything else?', az: 'Yes, a sandwich, please.', from: 'F' }, { en: 'Are you thirsty?', az: 'Yes, I am.', from: 'F' }], ["No, I don't."],
         'Seçim sualına — seçdiyin şey; başqa nəsə istəyirsənsə — Yes, + şey + please.; Are you…? — Yes, I am.', 'Anything else? — Yes, a sandwich, please.', 'Coffee or tea? — Tea, please.', '{F} kafedən sənin üçün sifariş verir və sənə yazır.\nHər mesajına uyğun cavabı seç.'))),
+    task('b6_d5_p4',
+      { type: 'choice', title: 'Vərəqdə işarələ', why: '{B} sendviç və su istədi: Can I have a sandwich, please? Water, please.', hint: '{B} neçə şey istəyir? please-dən əvvəlki sözlərə qulaq as.',
+        prompt: 'Kafedə {B} sifariş verir.\n{B} nə istədi? Vərəqdə işarələ.', audio: ORDER_A,
+        options: ['sendviç', 'salat', 'qəhvə', 'su'], answer: 'sendviç, su', sheet: { title: 'SİFARİŞ', subtitle: 'Dil kafesi · {B}', answers: ['sendviç', 'su'] },
+        variants: [
+          each('sendviç', '{B} sendviç istədi: Can I have a sandwich, please?', SHEET_A),
+          each('salat', '{B} salat istəmədi. O dedi: Can I have a sandwich, please?', SHEET_A),
+          each('qəhvə', '{B} qəhvə istəmədi. O dedi: Water, please. That’s all, thanks.', SHEET_A),
+          each('su', '{B} su da istədi: Water, please.', SHEET_A),
+        ] },
+      { title: 'Vərəqdə işarələ', why: '{F} salat və çay istədi: Can I have a salad, please? Tea, please.', hint: '{F} neçə şey istəyir? please-dən əvvəlki sözlərə qulaq as.',
+        prompt: 'Hava limanının kafesində {F} sifariş verir.\n{F} nə istədi? Vərəqdə işarələ.', audio: ORDER_B,
+        options: ['çay', 'salat', 'pendir', 'şirə'], answer: 'çay, salat', sheet: { title: 'SİFARİŞ', subtitle: 'Hava limanı kafesi · {F}', answers: ['çay', 'salat'] },
+        variants: [
+          each('çay', '{F} çay da istədi: Tea, please.', SHEET_B),
+          each('salat', '{F} salat istədi: Can I have a salad, please?', SHEET_B),
+          each('pendir', '{F} pendir istəmədi. O dedi: Can I have a salad, please?', SHEET_B),
+          each('şirə', '{F} şirə istəmədi. O dedi: Tea, please. That’s all, thanks.', SHEET_B),
+        ] }),
+    task('b6_d5_p5',
+      choiceTask('Menyudan seç', '{B} acdır və salat sevmir: sendviç uyğundur.', 'Kafedə {B} deyir: “I\'m hungry. I don\'t like salad.”\nMenyuda ona yemək seç.', ['Sandwich', 'Salad', 'Coffee', 'Juice'], 'Sandwich',
+        { Salad: ['{B} salat sevmir: I don’t like salad. O acdır, ona sendviç lazımdır.', 'meaning'], Coffee: ['{B} acdır: ona yemək lazımdır. Coffee — içkidir.', 'situation'], Juice: ['{B} acdır: ona yemək lazımdır. Juice — içkidir.', 'situation'] },
+        ex('Sandwich', 'I’m hungry — acam: yemək lazımdır. I don’t like salad — salat olmaz.', "hungry — ac; I don't like salad. — salat sevmirəm.", "I'm hungry. I don't like salad. — A sandwich, please."),
+        { menu: true, hint: '{B} acdır — ona yemək lazımdır. Hansını sevmir?' }),
+      choiceTask('Menyudan seç', '{G} susayıb və qəhvə sevmir: şirə uyğundur.', 'Ofisin kafesində {G} deyir: “I\'m thirsty. I don\'t like coffee.”\nMenyuda ona içki seç.', ['Salad', 'Coffee', 'Sandwich', 'Juice'], 'Juice',
+        { Coffee: ['{G} qəhvə sevmir: I don’t like coffee. O susayıb, ona şirə lazımdır.', 'meaning'], Salad: ['{G} susayıb: ona içki lazımdır. Salad — yeməkdir.', 'situation'], Sandwich: ['{G} susayıb: ona içki lazımdır. Sandwich — yeməkdir.', 'situation'] },
+        ex('Juice', 'I’m thirsty — susamışam: içki lazımdır. I don’t like coffee — qəhvə olmaz.', "thirsty — susamış; I don't like coffee. — qəhvə sevmirəm.", "I'm thirsty. I don't like coffee. — Juice, please."),
+        { menu: true, hint: '{G} susayıb — ona içki lazımdır. Hansını sevmir?' })),
   ],
   // Dərs 6 — It's delicious! · I'm full. · soup · cake. Vəziyyətlər: {F:gen} evində tort; restoranda şorba; doymaq.
   a1_en_b6_d6: [
@@ -134,5 +225,20 @@ export const unit6Pools: Record<string, TaskWithReview[]> = {
         'What’s your favorite…? — My favorite… is…; Do you like…? — Yes, I do.', "What's your favorite drink? — My favorite drink is coffee.", 'Do you like chocolate? — Yes, I do.', 'Axşam {B} sənə mesajlar yazır.\nHər mesajına uyğun cavabı seç.')),
       reply(matchTask('Mesajlar', '{G:gen} hər mesajına uyğun cavab verdin.', [{ en: 'Do you like pizza?', az: "No, I don't.", from: 'G' }, { en: "What's your favorite food?", az: 'My favorite food is cake.', from: 'G' }, { en: "What's your favorite drink?", az: 'My favorite drink is water.', from: 'G' }], ['My favorite is food.'],
         'Do you like…? — No, I don’t.; What’s your favorite…? — My favorite… is…', "What's your favorite food? — My favorite food is cake.", "What's your favorite drink? — My favorite drink is water.", '{G} sənə mesajlar yazır.\nHər mesajına uyğun cavabı seç.'))),
+    task('b6_d7_p4',
+      { type: 'write', title: 'Mesaj yaz', why: 'Yazdın: My favorite food is pizza.', hint: 'My favorite + food + is + yeməyin adı.',
+        prompt: 'Ən sevdiyin yemək pizzadır.\n{F:dat} cavab yaz.', placeholder: 'Sözlərə toxun',
+        chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "What's your favorite food?" }], reply: 'Me too! 🍕' },
+        tiles: ['My', 'favorite', 'food', 'is', 'drink', 'pizza'], emoji: ['🍕', '😋'], rule: said(myFavorite('food', 'pizza'), 'My favorite food is pizza.'),
+        variants: [...favMistakes('food', 'My favorite food is pizza.', "What's your favorite food? — My favorite food is pizza."),
+          v(String.raw`\bdrink\b`, 'Pizza içki deyil, yeməkdir: food. drink — içki.', 'My favorite food is pizza.', 'food — yemək; drink — içki.', 'My favorite food is pizza.', "What's your favorite food? — My favorite food is pizza.", 'meaning'),
+          other('My favorite food is pizza.', ex('My favorite food is pizza.', 'My favorite + food + is + ad.', 'My favorite food is pizza. — ən sevdiyim yemək pizzadır.', "What's your favorite food? — My favorite food is pizza."))] },
+      { title: 'Mesaj yaz', why: 'Yazdın: My favorite drink is tea.', hint: 'My favorite + drink + is + içkinin adı.',
+        prompt: 'Ən sevdiyin içki çaydır.\n{B:dat} cavab yaz.', placeholder: 'Sözlərə toxun',
+        chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: "What's your favorite drink?" }], reply: 'Me too! 🍵' },
+        tiles: ['My', 'favorite', 'drink', 'is', 'food', 'tea'], emoji: ['🍵', '😊'], rule: said(myFavorite('drink', 'tea'), 'My favorite drink is tea.'),
+        variants: [...favMistakes('drink', 'My favorite drink is tea.', "What's your favorite drink? — My favorite drink is tea."),
+          v(String.raw`\bfood\b`, 'Çay yemək deyil, içkidir: drink. food — yemək.', 'My favorite drink is tea.', 'food — yemək; drink — içki.', 'My favorite drink is tea.', "What's your favorite drink? — My favorite drink is tea.", 'meaning'),
+          other('My favorite drink is tea.', ex('My favorite drink is tea.', 'My favorite + drink + is + ad.', 'My favorite drink is tea. — ən sevdiyim içki çaydır.', "What's your favorite drink? — My favorite drink is tea."))] }),
   ],
 };

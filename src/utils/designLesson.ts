@@ -230,6 +230,18 @@ function gradeSlots(variants: Variant[], slots: { id: string; label: string; val
   return { status: 'wrong', rows, notes, short: variant?.short ?? variant?.explain.reason, explain: explainOf(variant, yourAnswer), ...kindOf(variant) };
 }
 
+/** “Vərəqdə işarələ” (Bölmə 6): `ticked` = the options ticked. Each option is one row: right when ticked exactly if it is
+ *  in `sheet.answers`. A wrong tick and a missed option each get their own note (variant `field` = the option). */
+export const SHEET_SEP = '|';
+export const sheetPicks = (value: string) => value ? value.split(SHEET_SEP).filter(Boolean) : [];
+export function gradeSheet(task: Pick<Extract<DesignTask, { type: 'choice' }>, 'options' | 'sheet' | 'variants'>, ticked: string[]): Graded {
+  if (!ticked.length || !task.sheet) return { status: 'empty' };
+  const need = new Set(task.sheet.answers);
+  const graded = gradeSlots(task.variants, task.options.map(o => ({ id: o, label: o, value: ticked.includes(o) ? 'işarələnib' : 'işarələnməyib', ok: ticked.includes(o) === need.has(o) })));
+  // “Sənin cavabın”: what was ticked, in option order (not one line per row).
+  return graded.explain ? { ...graded, explain: { ...graded.explain, yourAnswer: task.options.filter(o => ticked.includes(o)).join(', ') } } : graded;
+}
+
 /** “Söz sürüklə”: placed = person id → chip. Every slot right = correct. */
 export function gradeDrag(task: DragTask, placed: Record<string, string>): Graded {
   if (task.people.some(p => !placed[p.id])) return { status: 'empty' };

@@ -24,7 +24,7 @@ import { ART_MID, ART_MIN, ArtFit, ArtReport } from './fit';
 import { useReviewStore } from '../../store/reviewStore';
 import { useVocabularyStore } from '../../store/vocabularyStore';
 import {
-  gradeChoice, gradeDrag, gradeMatch, gradeProfile, gradeText, gradeTwo, isTask, joinTiles, lessonFlow, pickStones, smartOrder, taughtWords, type StonesCard, lessonTaskIds, resolveLesson, reviewTask, statusLabels, taskStatus,
+  gradeChoice, gradeDrag, gradeMatch, gradeProfile, gradeSheet, gradeText, sheetPicks, SHEET_SEP, gradeTwo, isTask, joinTiles, lessonFlow, pickStones, smartOrder, taughtWords, type StonesCard, lessonTaskIds, resolveLesson, reviewTask, statusLabels, taskStatus,
   type FlowCard, type Graded, type TaskRecord, type TwoGraded,
 } from '../../utils/designLesson';
 import type { TaskEvidence } from '../../utils/lessonEvidence';
@@ -43,9 +43,9 @@ import { gapVersion } from '../../utils/orderGaps';
 import { ChatTimeline } from './ChatTimeline';
 import { LiveChat, type LiveChatTurnDone } from './LiveChat';
 import { freshGlossOf, freshKey, freshWordsOf, type FreshWord } from '../../data/freshWords';
-import { Avatar, ChatThread, DrawnScene, TapText, WordMarks, freshBare, SoundButton, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, PictureBand, PIC_H, PIC_W, SayBubble, SceneSpots, TeacherView, TileTray, WordView, LearnView, PlayButton } from './TaskScreens';
+import { Avatar, ChatThread, DrawnScene, TapText, WordMarks, freshBare, SoundButton, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, PictureBand, PIC_H, PIC_W, SayBubble, SceneSpots, TeacherView, TileTray, EmojiKeys, WordView, LearnView, PlayButton } from './TaskScreens';
 import Icon, { type IconName } from './Icons';
-import { DragBoard, ProfileCard, ScenePlaceBoard } from './NewTaskScreens';
+import { DragBoard, MenuBoard, OrderSheet, ProfileCard, ScenePlaceBoard, SortBoard } from './NewTaskScreens';
 import { ROOM_PLACES } from '../../data/scenePlaces';
 import { PhotoCard } from './PhotoCard';
 import { ordinal } from '../../utils/ordinal';
@@ -87,10 +87,11 @@ const FIT_SAFE = 16;
 /** Most a short Yeni söz / Öyrən card's phrase, icons and key text may grow (never the card's width). */
 const BIG_MAX = 1.25;
 
-/** Choice tasks get their options in a new order (picture spots and maps keep theirs — they are placed). */
+/** Choice tasks get their options in a new order (picture spots and maps keep theirs — they are placed; a printed order
+ *  sheet keeps its printed order, so “Sənin cavabın” and the right answer read in the same order). */
 function shuffleOptions<T extends FlowCard>(t: T): T {
-  const c = t as unknown as { type: string; options?: string[]; spots?: unknown; map?: unknown; drawn?: unknown };
-  if (c.type !== 'choice' || !c.options || c.options.length < 2 || c.spots || c.map || c.drawn) return t;
+  const c = t as unknown as { type: string; options?: string[]; spots?: unknown; map?: unknown; drawn?: unknown; sheet?: unknown };
+  if (c.type !== 'choice' || !c.options || c.options.length < 2 || c.spots || c.map || c.drawn || c.sheet) return t;
   const o = [...c.options];
   for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
   return { ...t, options: o };
@@ -221,6 +222,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   // Chat screens (25 Nov 2026): ↑ “sends” a message before Yoxla. twoSent = sent messages of a two-message chat, twoEdit = the one being typed.
   const [twoSent, setTwoSent] = useState<Record<string, boolean>>({}); const [twoEdit, setTwoEdit] = useState(0); const [chatPosted, setChatPosted] = useState(false);
   const [picked, setPicked] = useState<number[]>([]);
+  // Emoji added to a tile reply (Bölmə 6 chat): shown in the bubble, never graded.
+  const [emoji, setEmoji] = useState('');
   const [pairs, setPairs] = useState<Record<string, string>>({}); const [activeRow, setActiveRow] = useState('');
   // Canlı söhbət (9 Dec 2026): turn-by-turn state for `match` mode: 'reply'.
   const [liveTurn, setLiveTurn] = useState(0);
@@ -561,7 +564,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
 
   const resetCard = () => {
     stopAudio(); Keyboard.dismiss(); locked.current = false; liveRecorded.current = false;
-    setChoice(''); setText(''); setTwo({}); setTwoSent({}); setTwoEdit(0); setChatPosted(false); setPicked([]); setPairs({}); setActiveRow('');
+    setChoice(''); setText(''); setTwo({}); setTwoSent({}); setTwoEdit(0); setChatPosted(false); setPicked([]); setEmoji(''); setPairs({}); setActiveRow('');
     setLiveTurn(0); setLivePick(''); setLiveDone([]); setLiveWrong(null); setLiveHadWrong(false);
     setResult(null); setNotice(''); setCollapsed(false); setHintUsed(false); setVoiceRetry(false); setVoiceRetried(false);
     setHeard(false); setSoundError(false); setTextShown(false); setTextVisible(false); setTechnical(false);
@@ -812,9 +815,9 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       return;
     }
     // Ailə ağacı = choice; Söz sürüklə / Profil kartı keep their answers in `pairs` (person/row id → word).
-    const graded = task.type === 'choice' ? gradeChoice(task, choice) : task.type === 'write' ? gradeText(task, text)
+    const graded = task.type === 'choice' ? (task.sheet ? gradeSheet(task, sheetPicks(choice)) : gradeChoice(task, choice)) : task.type === 'write' ? gradeText(task, text)
       : task.type === 'drag' ? gradeDrag(task, pairs) : task.type === 'profile' ? gradeProfile(task, pairs) : undefined;
-    if (graded?.status === 'empty' && (task.type === 'drag' || task.type === 'profile')) { setNotice(task.type === 'drag' ? (task.scene ? 'Hər əşyanı səhnədə yerinə qoy.' : 'Hər adamın altına bir söz qoy.') : 'Kartın bütün sətirlərini doldur.'); return; }
+    if (graded?.status === 'empty' && (task.type === 'drag' || task.type === 'profile')) { setNotice(task.type === 'drag' ? (task.scene ? 'Hər əşyanı səhnədə yerinə qoy.' : task.boxes ? 'Hər birini bir qutuya qoy.' : 'Hər adamın altına bir söz qoy.') : 'Kartın bütün sətirlərini doldur.'); return; }
     if (!graded || graded.status === 'empty') return;
     Keyboard.dismiss();
     // Text help or a sound problem: the answer is practice, never a listening result or a language error.
@@ -1064,6 +1067,10 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         mark={single ? markOf(single.status) : undefined} onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'choice' && spotsShown && !task.map && !task.drawn ? <SceneSpots scenes={task.scenes} spots={task.spots!} value={choice} disabled={Boolean(result && result.kind !== 'unverified')}
         mark={single ? markOf(single.status) : undefined} onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
+      {task.type === 'choice' && task.sheet ? <OrderSheet sheet={task.sheet} options={task.options} ticked={sheetPicks(choice)} marks={single?.rows} disabled={Boolean(result && result.kind !== 'unverified')}
+        onToggle={o => { const now = sheetPicks(choice); setChoice((now.includes(o) ? now.filter(x => x !== o) : [...now, o]).join(SHEET_SEP)); if (result?.kind === 'unverified') setResult(null); }} /> : null}
+      {task.type === 'choice' && task.menu ? <MenuBoard options={task.options} value={choice} mark={single ? markOf(single.status) : undefined} disabled={Boolean(result && result.kind !== 'unverified')}
+        onPick={o => { if (sayOption(o)) say(o); setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'match' && task.mode === 'reply' ? (
         <LiveChat task={task} turn={liveTurn} done={liveDone} pick={livePick} wrong={liveWrong} wrongReact={liveWrongReact}
           finished={Boolean(result && result.kind !== 'unverified')} onPick={o => { setLivePick(o); setNotice(''); }} onSay={say} onWord={lookUp} />
@@ -1074,8 +1081,10 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
           setPairs(p => ({ ...p, [target]: az })); setNotice(''); setActiveRow(task.rows.find(r => r.en !== target && !pairs[r.en])?.en ?? ''); }} /> : null}
       {chat ? <ChatThread partner={chat.partner} from={chat.from} lines={chat.lines} onSay={say} onWord={lookUp} placeholder={tiles ? 'Sözlərə toxun…' : 'Sənin cavabın…'}
         mine={text} mark={single ? markOf(single.status) : undefined} help={helpButton} sent={Boolean(result && result.kind !== 'unverified')} posted={chatPosted} reply={chat.reply}
-        chips={tiles ? <PickedChips tiles={tiles} picked={picked} disabled={locked.current} placeholder="Sözlərə toxun…" onRemove={i => pickTiles(picked.filter(x => x !== i))} /> : undefined}>
-        {tiles ? <TileTray tiles={tiles} picked={picked} disabled={locked.current} onSay={say} onPick={i => pickTiles([...picked, i])} /> : null}
+        chips={tiles ? <PickedChips tiles={tiles} picked={picked} disabled={locked.current} placeholder="Sözlərə toxun…" onRemove={i => pickTiles(picked.filter(x => x !== i))}
+          extra={emoji ? { label: emoji, onRemove: () => setEmoji('') } : undefined} /> : undefined}>
+        {tiles ? <TileTray tiles={tiles} picked={picked} disabled={locked.current} onSay={say} onPick={i => pickTiles([...picked, i])}
+          extra={task.type === 'write' && task.emoji ? <EmojiKeys emoji={task.emoji} value={emoji} disabled={locked.current} onPick={setEmoji} /> : undefined} /> : null}
       </ChatThread> : null}
       {/* Tile task without a chat (e.g. “Mesaj yaz”): the picked words and the tray are the whole screen (20 Nov 2026). */}
       {task.type === 'write' && task.photo ? <PhotoCard photo={task.photo} /> : null}
@@ -1085,11 +1094,13 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       </View> : null}
       {task.type === 'drag' && task.scene ? <ScenePlaceBoard task={task} placed={pairs} marks={single?.rows} disabled={Boolean(result && result.kind !== 'unverified')}
         onSay={o => { if (sayOption(o)) say(o); }} onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
-      {task.type === 'drag' && !task.scene ? <DragBoard task={task} placed={pairs} marks={single?.rows} disabled={Boolean(result && result.kind !== 'unverified')}
+      {task.type === 'drag' && task.boxes ? <SortBoard task={task} placed={pairs} marks={single?.rows} disabled={Boolean(result && result.kind !== 'unverified')}
+        onSay={o => { if (sayOption(o)) say(o); }} onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
+      {task.type === 'drag' && !task.scene && !task.boxes ? <DragBoard task={task} placed={pairs} marks={single?.rows} disabled={Boolean(result && result.kind !== 'unverified')}
         onSay={o => { if (sayOption(o)) say(o); }} onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'profile' ? <ProfileCard task={task} values={pairs} marks={single?.rows} notes={single?.notes} disabled={Boolean(result && result.kind !== 'unverified')}
         onSay={o => { if (sayOption(o)) say(o); }} onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
-      {(task.type === 'choice' && !task.gap && !spotsShown) ? <View style={[s.gap, dense && s.gapDense, dense && callTask && { gap: 5 }]}>{task.options.map(o => <ChoiceOption key={o} label={o} selected={choice === o} disabled={Boolean(result && result.kind !== 'unverified')} compact={dense && callTask}
+      {(task.type === 'choice' && !task.gap && !spotsShown && !task.sheet && !task.menu) ? <View style={[s.gap, dense && s.gapDense, dense && callTask && { gap: 5 }]}>{task.options.map(o => <ChoiceOption key={o} label={o} selected={choice === o} disabled={Boolean(result && result.kind !== 'unverified')} compact={dense && callTask}
         renderLabel={freshHere.size && o.split(/\s+/).some(w => freshHere.has(freshKey(freshBare(w)))) ? st => <TapText text={o} style={st} onWord={lookUp} freshOnly /> : undefined}
         state={single ? (choice === o ? (single.status === 'correct' ? 'correct' : single.status === 'wrong' ? 'wrong' : undefined) : single.status === 'wrong' && o === task.answer ? 'correct' : undefined) : undefined}
         onPress={() => { if (sayOption(o)) say(o); setChoice(o); if (result?.kind === 'unverified') setResult(null); }} />)}</View> : null}
@@ -1167,7 +1178,9 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       // Its short line names every misplaced item: “phone stulun altındadır: under the chair.”
       const sceneShort = task.type === 'drag' && task.scene && graded.status === 'wrong'
         ? task.people.filter(p => sceneRows?.[p.id] === 'wrong').map(p => `${p.label ?? p.id} ${ROOM_PLACES[task.answers[p.id]]?.az ?? ''}: ${task.answers[p.id]}.`).join(' ') : undefined;
-      const mineText = task.type === 'write' ? text.trim() : task.type === 'choice' ? choice : undefined;
+      const mineText = task.type === 'write' ? text.trim() : task.type === 'choice' ? (task.sheet ? sheetPicks(choice).join(', ') : choice)
+        // “Qutuya qoy”: the misplaced items, “banan → Sevmir”.
+        : task.type === 'drag' && task.boxes ? task.people.filter(p => sceneRows?.[p.id] === 'wrong').map(p => `${p.label ?? p.id} → ${pairs[p.id]}`).join(', ') || undefined : undefined;
       const listen = task.type === 'drag' && task.scene && task.say ? task.people.map(p => task.say?.[p.id] ?? '').filter(english)
         : liveChatTask && task.type === 'match' ? task.rows.map(r => r.az).filter(english)
         : parts ? parts.map(p => p.mine ?? '').filter(english)

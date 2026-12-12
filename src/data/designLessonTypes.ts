@@ -63,12 +63,20 @@ export interface ChoiceTask extends BaseTask {
   callKind?: 'video' | 'phone' | 'voice';
   /** Partner's short reaction shown after a correct check on a Zəng task (taught words only, checked by check-taught). */
   callReact?: { who: 'G' | 'B' | 'F' | 'other'; text: string };
+  /** “Menyudan seç” (Bölmə 6, 12 Dec 2026, approved mockup): the options are dishes written on a café chalkboard menu. */
+  menu?: boolean;
+  /** “Vərəqdə işarələ” (Bölmə 6, 12 Dec 2026, approved mockup): a printed order sheet; every option is a checkbox and
+   *  `answers` are ALL the options to tick (`answer` = the same, joined with ', ', in option order). Graded per option
+   *  (gradeSheet): variants with `field` = the option explain a wrong tick or a missed one. */
+  sheet?: { title: string; subtitle?: string; answers: string[] };
 }
 /** Coordinates are in the scene's 300×194 viewBox. pin = the numbered circle (beside the place/item, never on top of it);
  *  ring = the ellipse drawn around the place/item when it is picked (cx, cy, rx, ry); item = what stands on the shelf. */
 export interface DrawnSpot { option: string; pin: [number, number]; ring: [number, number, number, number];
   item?: { kind: 'bag' | 'cup'; color: 'black' | 'white' | 'red'; at: [number, number] } }
-export interface DrawnScene { scene: 'room' | 'shelf'; spots: DrawnSpot[] }
+/** table (Bölmə 6, 12 Dec 2026, approved mockup): a breakfast table with tea, bread, milk, cheese, juice and eggs, all drawn
+ *  in code (TableArt); spots carry no item, the option is the food or drink. */
+export interface DrawnScene { scene: 'room' | 'shelf' | 'table'; spots: DrawnSpot[] }
 export interface WriteTask extends BaseTask {
   type: 'write'; audio?: string; placeholder: string; rule: PacketRule;
   /** “Nömrəni yığ” (Bölmə 2): the answer is typed on a phone keypad (digits only). `placeholder` is the screen label. */
@@ -82,6 +90,9 @@ export interface WriteTask extends BaseTask {
   tiles?: string[];
   /** A code-drawn photo the partner sent (26 Nov 2026): shown instead of describing it in the task line. */
   photo?: PhotoSpec;
+  /** Emoji keys beside the word tiles (Bölmə 6, 12 Dec 2026, approved mockup). One may be added to the reply; it is
+   *  never graded. */
+  emoji?: string[];
 }
 /** `from`: who sent it (name slots allowed). `shows`: what the picture shows — for the image to be added later. */
 export interface PhotoSpec { from: string; who?: Who; shows: string }
@@ -132,6 +143,9 @@ export interface DragTask extends BaseTask {
   scene?: 'room';
   /** “Səhnəyə qoy”: the whole sentence per item (item id → sentence), heard again after a correct answer. */
   say?: Record<string, string>;
+  /** “Qutuya qoy” (Bölmə 6, 12 Dec 2026, approved mockup): the people are the ITEMS (food chips, label = Azerbaijani name)
+   *  and the chips are boxes (chip → its mark, e.g. Sevir → 👍). A box holds any number of items. answers = item → box. */
+  boxes?: Record<string, string>;
 }
 /** “Profil kartı” (21 Nov 2026): after the audio line, every row of the card is filled (chips, or digits on the keypad).
  *  Whole card correct only when every row is; variants with `field` = row id explain each row. */

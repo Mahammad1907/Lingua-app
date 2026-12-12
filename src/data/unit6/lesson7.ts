@@ -16,7 +16,7 @@ import { LEAD, SECTION, TAIL, like, v, yesIDo } from './shared';
 
 const FAV = String.raw`favou?rite`;
 /** “My favorite food is cake.”, “My favourite drink is coffee!”; `thing` is a pattern (one food or any word). */
-const myFavorite = (kind: 'food' | 'drink', thing: string) =>
+export const myFavorite = (kind: 'food' | 'drink', thing: string) =>
   String.raw`${LEAD}(?:(?:oh|ok(?:ay)?)[,!.]?\s*)?my\s+${FAV}\s+${kind}\s+is\s+(?:a\s+)?${thing}(?:[,!.]?\s*(?:and\s+you\s*\?|(?:what's|what\s+is)\s+your\s+${FAV}\s+(?:food|drink)\s*\?))?${TAIL.replace('[.!]*$', '[.!?]*$')}`;
 /** “What's your favorite drink?”, “And you? What's your favourite drink?” */
 const whatsYour = (kind: 'food' | 'drink') =>
@@ -24,7 +24,7 @@ const whatsYour = (kind: 'food' | 'drink') =>
 const ANY = String.raw`\p{L}+(?:\s+\p{L}+){0,2}`;
 
 /** My favorite + food / drink + is + name. */
-const favMistakes = (kind: 'food' | 'drink', model: string, example: string): Variant[] => [
+export const favMistakes = (kind: 'food' | 'drink', model: string, example: string): Variant[] => [
   v(String.raw`\bmy\s+${FAV}\s+${kind}\s+(?!is\b)(?:are|am)\b`, `Bir yemək, bir içki — is: My favorite ${kind} is…`, model, 'Söz bir şeydirsə, is gəlir.', `My favorite ${kind} is tea. — düzdür; My favorite ${kind} are tea. — olmur.`, example, 'be'),
   v(String.raw`\bmy\s+${FAV}\s+${kind}\s+(?!is\b|are\b|am\b)\p{L}`, `is lazımdır: My favorite ${kind} is…`, model, 'Azərbaycanca “-dır” şəkilçisidir; ingiliscə is ayrı söz kimi gəlir.', `My favorite ${kind} is tea. — düzdür; My favorite ${kind} tea. — olmur.`, example, 'be'),
   v(String.raw`\b(?:my\s+the|the\s+my)\s+${FAV}\b`, 'my ilə the birlikdə gəlmir: My favorite…', model, 'my özü “mənim” deməkdir; the lazım deyil.', `My favorite ${kind} is tea. — düzdür; My the favorite… — olmur.`, example, 'article'),
