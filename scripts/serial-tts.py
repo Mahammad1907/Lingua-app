@@ -11,8 +11,8 @@ and run: python3 scripts/serial-hisse-NN.py <work dir>
 import base64, hashlib, json, os, re, sys, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# Voices as in src/config/voices.ts (cloudVoice): Bili, İlora, Lamir; K = one-off man (strangerM), S = one-off woman (strangerF).
-V = {'M': 'en-US-Chirp3-HD-Achird', 'G': 'en-US-Chirp3-HD-Laomedeia', 'B': 'en-US-Chirp3-HD-Iapetus', 'K': 'en-US-Chirp3-HD-Alnilam', 'S': 'en-US-Chirp3-HD-Gacrux'}
+# Voices as in src/config/voices.ts (cloudVoice): Bili, İlora, Lamir, Tessa (F); K = one-off man (strangerM), S = one-off woman (strangerF).
+V = {'M': 'en-US-Chirp3-HD-Achird', 'G': 'en-US-Chirp3-HD-Laomedeia', 'B': 'en-US-Chirp3-HD-Iapetus', 'K': 'en-US-Chirp3-HD-Alnilam', 'S': 'en-US-Chirp3-HD-Gacrux', 'F': 'en-US-Chirp3-HD-Kore'}
 EP = int(sys.argv[2]) if len(sys.argv) > 2 else 1
 
 def lines():

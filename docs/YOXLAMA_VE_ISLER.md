@@ -95,6 +95,7 @@ Son yenilənmə: **11 dekabr 2026**.
 ### 🆕 6–7 dekabr
 - [ ] **Şəhərlər dəyişdi (8 Dek):** Bölmə 2–4-də Bakıdan başqa Azərbaycan şəhəri yoxdur — London, İstanbul, Tbilisi, Berlin, Paris; hərf məşqlərində **Riga** (G/J) və **Tokyo** (K/Q) — bəyənirsən? 59 yeni səs (Chirp): telefonda bir neçəsini dinlə, xüsusən “Tbilisi” tək sözü (Whisper tanımadı, cümlə içində tanıdı) və “paris five at mail dot com”. Bölmə 4-də Tessanın valideynləri Londondadır.
 - [ ] **Serialın yeni miksi (8 Dek, hər 3 hissə yenidən yığıldı):** fon və effektlər 6 dB aşağı, danışıqda daha da enir, başda yumşaq giriş; hər hissənin fonu fərqlidir (1 — pəncərə yağışı + saat, 2 — gecə çiskini + küçə, 3 — gündüz leysanı + izdiham). İndi sözlər aydındır? Fon həddindən artıq sakit deyil? 3-cü hissədə “Ganja?” çıxdı — turist indi “Hello, Baku!” deyir.
+- [ ] **Serial 4-cü hissəni dinlə (12 Dek):** `audio/serial/hisse-04.mp3` (1:41) — Tessa (Kore) İlora və Bilidən seçilir? Başdakı süpürgə tanınır (Gemini dalğa/sprey kimi eşitdi)? Qağayılar xoşuna gəlir? Bilinin yeni zəng melodiyası? Sonda nənənin zəngi qarmaq kimi işləyir? 2 dəqiqədən bir az qısadır — belə qalsın? Ssenari: `docs/serial/hisse-04.md`.
 - [ ] **Serial 3-cü hissəni dinlə (8 Dek):** `audio/serial/hisse-03.mp3` (71 san) — turist İloradan seçilir? Çamadan, uğultu, çay, pul, təbaşir tanınır? Sonda İloranın fikri (“Hello, France! Hello, Turkey!”) başa düşülür? Ssenari: `docs/serial/hisse-03.md`.
 - [ ] **Serial 2-ci hissəni dinlə (7 Dek, axşam; 8 Dek düzəldildi):** `audio/serial/hisse-02.mp3` (113 san) — əskinasların sayılması, qaçan addımlar, damcı və təmir, qələm tanınır? Lamirin “L-A-M-I-R”i və sürətli nömrəsi aydındır? Son (“Fifty. … No.”) kədərlidir? Uzunluq yaxşıdır, yoxsa qısaldım? Ssenari: `docs/serial/hisse-02.md`.
 - [ ] **Serial 1-ci hissəni dinlə (7 Dek):** `audio/serial/hisse-01.mp3` — sözlər aydındır, fon səsləri (yağış, qapı zəngi, fincan, qəhvə maşını, telefon, açarlar) tanınır, son kədərli səslənir? Saatın tıqqıltısı mane olmur?
@@ -222,6 +223,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- **12 Dek:** Serial 4-cü hissə “Divardakı şəkil” (Bölmə 4): ssenari (`docs/serial/hisse-04.md`, check-serial, Sonnet agent yoxladı, düzəldildi), səs (`audio/serial/hisse-04.mp3` + `.json`, 101 san, Whisper OK, Gemini 8.5/10), `scripts/serial-hisse-04.py`; `serial-tts.py`-yə Tessa (Kore). Telefonda yoxlanmayıb.
 - 10 Dek: **Bölmə 5 səsləndirildi** (Chirp, 624 sətir, ~15 MB) — `audio-remote/unit5/`, tətbiqə qoşulmayıb (qayda 16). Whisper yoxlaması: 10 şübhəli sətir yenidən yaradıldı. Qulaqla yoxlanmayıb.
 - 10 Dek: istifadəçi **ekran sırasını** (Situasiya cavabı → Boşluq → Mesaj yazısı → Tərcüməçi ol → Missiya → Mesajı düzəlt) və **“hər bölməyə 1 mövzu ekranı”** qaydasını təsdiqlədi — `docs/EKRAN_STRATEGIYASI.md` §11–12.
 - 10 Dek: **Bölmə 5 tam yazıldı** — Dərs 7 “Çətirin məndədir!”, Dərs 8 “Bölmə söhbəti”, Bölmə 5 imtahanı (14 tapşırıq); D7 və D8 pool-ları; “Bacarıram” 5-7, 5-8; `check-unit5` D8 (yeni söz yoxdur) qaydası. Məzmunu Sonnet agenti yoxladı (qayda 13), düzəlişlərdən sonra yenidən yoxladı. Telefonda yoxlanmayıb; səs faylları yoxdur.
