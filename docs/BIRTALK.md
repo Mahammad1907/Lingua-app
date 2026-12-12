@@ -17,7 +17,7 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 ## 0. Layihə və istifadəçi
 
 - **BilTalk**: Azərbaycan dilində danışanlara ingilis dili öyrədən mobil tətbiq. A1, “CEFR A1 təsvirlərinə əsaslanır” — “CEFR sertifikatlı” deyilmir. Auditoriya **böyüklərdir** (kurs, iş, kafe, küçə — “sinifdə uşaq” yox).
-- Kurs planı: A1 10 bölmə, A2 14, B1 18, B2 20. Hazırdır: **Bölmə 1–4** (`src/data/lesson1Design.ts`, `src/data/unit1..unit4/`); Bölmə 5 yazıldı (`src/data/unit5/`, 10 Dek: Dərs 1–8 + imtahan; səsləri yaradılıb, `audio-remote/unit5/`-də gözləyir — tətbiqə yükləmə sistemi ilə gələcək, §3.7). Bölmə 6 “Yemək və içki” yazıldı (`src/data/unit6/`, 11 Dek: Dərs 1–8 + imtahan, səs yoxdur; xəritə `docs/BOLME_6_XERITESI.md`).
+- Kurs planı: A1 10 bölmə, A2 14, B1 18, B2 20. Hazırdır: **Bölmə 1–4** (`src/data/lesson1Design.ts`, `src/data/unit1..unit4/`); Bölmə 5 yazıldı (`src/data/unit5/`, 10 Dek: Dərs 1–8 + imtahan; səsləri yaradılıb, `audio-remote/unit5/`-də gözləyir — tətbiqə yükləmə sistemi ilə gələcək, §3.7). Bölmə 6 “Yemək və içki” yazıldı (`src/data/unit6/`, 11 Dek: Dərs 1–8 + imtahan; səsləri 12 Dek yaradılıb, `audio-remote/unit6/`-də gözləyir; xəritə `docs/BOLME_6_XERITESI.md`).
 - Repo `Mahammad1907/Lingua-app`, iş branch-i **`claude/lesson1-new-screens`** (bütün iş yalnız bura gedir).
 - Stack: Expo, React Native, expo-router, zustand (AsyncStorage), expo-speech, expo-image, react-native-svg, reanimated, Nunito şrifti.
 - İstifadəçi tək işləyir (müəllim, ana dilli yoxlayıcı, test edən adam yoxdur). Windows 10 PowerShell, iPhone (Expo Go), evdə Android telefon.

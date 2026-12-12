@@ -69,6 +69,15 @@
    ]
   },
   {
+   "id": "boy_f4884cf1bc",
+   "role": "boy",
+   "text": "Are you hungry?",
+   "say": "Are you hungry?",
+   "sources": [
+    "a1_en_b6_d4/b6_d4_p3"
+   ]
+  },
+  {
    "id": "boy_2560dd3268",
    "role": "boy",
    "text": "Are you Turkish?",
@@ -84,6 +93,15 @@
    "say": "at",
    "sources": [
     "a1_en_b2_d6_2/u2d6_c07/review"
+   ]
+  },
+  {
+   "id": "boy_fa43ce95d5",
+   "role": "boy",
+   "text": "Bananas or apples?",
+   "say": "Bananas or apples?",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c09/review"
    ]
   },
   {
@@ -105,6 +123,15 @@
    ]
   },
   {
+   "id": "boy_a24e7f705e",
+   "role": "boy",
+   "text": "Cake! 🍰",
+   "say": "Cake.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c08/review"
+   ]
+  },
+  {
    "id": "boy_2f72e7ed7f",
    "role": "boy",
    "text": "Can I have a cup, please?",
@@ -120,6 +147,15 @@
    "say": "Can I have a pen, please?",
    "sources": [
     "a1_en_b5_d8/u5d8_c09/review"
+   ]
+  },
+  {
+   "id": "boy_1ee9c28e89",
+   "role": "boy",
+   "text": "Can I have a salad, please?",
+   "say": "Can I have a salad, please?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c08"
    ]
   },
   {
@@ -139,6 +175,15 @@
    "sources": [
     "a1_en_b2_d4_2/u2d4_c16",
     "a1_en_b2_d4_2/b2_d4_p3/review"
+   ]
+  },
+  {
+   "id": "boy_e718178a59",
+   "role": "boy",
+   "text": "Coffee or juice?",
+   "say": "Coffee or juice?",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p3/review"
    ]
   },
   {
@@ -175,6 +220,79 @@
    "say": "Do you have my umbrella?",
    "sources": [
     "a1_en_b5_d7/b5_d7_p3/review"
+   ]
+  },
+  {
+   "id": "boy_741992b0dd",
+   "role": "boy",
+   "text": "Do you like apples?",
+   "say": "Do you like apples?",
+   "sources": [
+    "a1_en_b6_d3/b6_d3_p3/review"
+   ]
+  },
+  {
+   "id": "boy_e1c491152d",
+   "role": "boy",
+   "text": "Do you like cake?",
+   "say": "Do you like cake?",
+   "sources": [
+    "a1_en_b6_exam/u6x_c16"
+   ]
+  },
+  {
+   "id": "boy_c6fa612af3",
+   "role": "boy",
+   "text": "Do you like chocolate?",
+   "say": "Do you like chocolate?",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c09",
+    "a1_en_b6_d7/b6_d7_p3"
+   ]
+  },
+  {
+   "id": "boy_2e81598a55",
+   "role": "boy",
+   "text": "Do you like milk?",
+   "say": "Do you like milk?",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p3/review"
+   ]
+  },
+  {
+   "id": "boy_7e1e8f9361",
+   "role": "boy",
+   "text": "Do you like oranges?",
+   "say": "Do you like oranges?",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c09/review"
+   ]
+  },
+  {
+   "id": "boy_9734fb77e4",
+   "role": "boy",
+   "text": "Do you like tea, Ilora?",
+   "say": "Do you like tea, Ilora?",
+   "sources": [
+    "a1_en_b6_exam/u6x_c05"
+   ]
+  },
+  {
+   "id": "boy_ef5ab848d1",
+   "role": "boy",
+   "text": "Do you like tea?",
+   "say": "Do you like tea?",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c07/review"
+   ]
+  },
+  {
+   "id": "boy_899063bc9c",
+   "role": "boy",
+   "text": "Do you like the cake?",
+   "say": "Do you like the cake?",
+   "sources": [
+    "a1_en_b6_d6/b6_d6_p3"
    ]
   },
   {
@@ -303,6 +421,18 @@
    "say": "G, P",
    "sources": [
     "a1_en_b2_d3b/u2d3b_c12"
+   ]
+  },
+  {
+   "id": "boy_ad499f4729",
+   "role": "boy",
+   "text": "Great! 😄",
+   "say": "Great.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c02/review",
+    "a1_en_b6_d7/u6d7_c08/review",
+    "a1_en_b6_d8/u6d8_c12/review",
+    "a1_en_b6_d8/u6d8_c13/review"
    ]
   },
   {
@@ -524,12 +654,66 @@
    ]
   },
   {
+   "id": "boy_36c65b299c",
+   "role": "boy",
+   "text": "Hi! I have cake! 🍰 Are you hungry?",
+   "say": "Hi. I have cake. Are you hungry?",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c08"
+   ]
+  },
+  {
+   "id": "boy_2a87ab5692",
+   "role": "boy",
+   "text": "Hi! I have eggs and cheese. Are you hungry? 🍳",
+   "say": "Hi. I have eggs and cheese. Are you hungry?",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c09"
+   ]
+  },
+  {
    "id": "boy_2334c4f64f",
    "role": "boy",
    "text": "Hi! I have your key!",
    "say": "Hi. I have your key.",
    "sources": [
     "a1_en_b5_d7/u5d7_c12/review"
+   ]
+  },
+  {
+   "id": "boy_8e9197bc00",
+   "role": "boy",
+   "text": "Hi! I'm at the cafe. Coffee or juice?",
+   "say": "Hi. I'm at the cafe. Coffee or juice?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c10"
+   ]
+  },
+  {
+   "id": "boy_4b98cbc076",
+   "role": "boy",
+   "text": "Hi! I'm at the cafe. Coffee or tea?",
+   "say": "Hi. I'm at the cafe. Coffee or tea?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c11/review"
+   ]
+  },
+  {
+   "id": "boy_c4b3569d9b",
+   "role": "boy",
+   "text": "Hi! I'm at the cafe. Do you like juice?",
+   "say": "Hi. I'm at the cafe. Do you like juice?",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c10"
+   ]
+  },
+  {
+   "id": "boy_1172aec8b3",
+   "role": "boy",
+   "text": "Hi! I'm at the cafe. Do you like lemons? 🍋",
+   "say": "Hi. I'm at the cafe. Do you like lemons?",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c10"
    ]
   },
   {
@@ -675,6 +859,15 @@
    ]
   },
   {
+   "id": "boy_5ac530399b",
+   "role": "boy",
+   "text": "I have chocolate! Do you like chocolate?",
+   "say": "I have chocolate. Do you like chocolate?",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c13/review"
+   ]
+  },
+  {
    "id": "boy_d111dd0567",
    "role": "boy",
    "text": "I live in Baku.",
@@ -702,12 +895,39 @@
    ]
   },
   {
+   "id": "boy_e00f49a29c",
+   "role": "boy",
+   "text": "I'm at the cafe. Do you like pizza?",
+   "say": "I'm at the cafe. Do you like pizza?",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c08/review"
+   ]
+  },
+  {
+   "id": "boy_dbf8e5f48b",
+   "role": "boy",
+   "text": "I'm at the cafe. I have pizza! Are you hungry?",
+   "say": "I'm at the cafe. I have pizza. Are you hungry?",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c12/review"
+   ]
+  },
+  {
    "id": "boy_2f70ae2593",
    "role": "boy",
    "text": "I'm at work.",
    "say": "I'm at work.",
    "sources": [
     "a1_en_b5_d7/u5d7_c10/review"
+   ]
+  },
+  {
+   "id": "boy_fe57496170",
+   "role": "boy",
+   "text": "I'm at work. I have coffee. Do you like coffee?",
+   "say": "I'm at work. I have coffee. Do you like coffee?",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c02/review"
    ]
   },
   {
@@ -861,6 +1081,16 @@
    ]
   },
   {
+   "id": "boy_edd816b175",
+   "role": "boy",
+   "text": "I'm thirsty.",
+   "say": "I'm thirsty.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c06/review",
+    "a1_en_b6_d4/b6_d4_p3"
+   ]
+  },
+  {
    "id": "boy_1446f91aeb",
    "role": "boy",
    "text": "I'm thirty years old.",
@@ -968,7 +1198,8 @@
    "say": "Is this your phone?",
    "sources": [
     "a1_en_b5_d4_2/b5_d4_p3",
-    "a1_en_b5_exam/u5x_c14"
+    "a1_en_b5_exam/u5x_c14",
+    "a1_en_b6_d1/b6_d1_p3"
    ]
   },
   {
@@ -1071,12 +1302,66 @@
    ]
   },
   {
+   "id": "boy_34c346748d",
+   "role": "boy",
+   "text": "Juice or water?",
+   "say": "Juice or water?",
+   "sources": [
+    "a1_en_b6_d1/b6_d1_p3"
+   ]
+  },
+  {
+   "id": "boy_bbbd981f0c",
+   "role": "boy",
+   "text": "Juice?",
+   "say": "Juice?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c09/review"
+   ]
+  },
+  {
    "id": "boy_9048c12aa5",
    "role": "boy",
    "text": "M, T",
    "say": "M, T",
    "sources": [
     "a1_en_b2_d3a/u2d3a_c13/review"
+   ]
+  },
+  {
+   "id": "boy_efa8377149",
+   "role": "boy",
+   "text": "Me too! 🍵",
+   "say": "Me too.",
+   "sources": [
+    "a1_en_b6_d7/b6_d7_p4/review"
+   ]
+  },
+  {
+   "id": "boy_8cb4e80269",
+   "role": "boy",
+   "text": "Me too! 😄",
+   "say": "Me too.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c10"
+   ]
+  },
+  {
+   "id": "boy_1ccc3382ce",
+   "role": "boy",
+   "text": "More soup?",
+   "say": "More soup?",
+   "sources": [
+    "a1_en_b6_d6/b6_d6_p3"
+   ]
+  },
+  {
+   "id": "boy_78f0c27feb",
+   "role": "boy",
+   "text": "My favorite drink is coffee.",
+   "say": "My favorite drink is coffee.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c06/review"
    ]
   },
   {
@@ -1164,12 +1449,31 @@
    ]
   },
   {
+   "id": "boy_6edb923fba",
+   "role": "boy",
+   "text": "No, thanks. I'm full.",
+   "say": "No, thanks. I'm full.",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c06/review"
+   ]
+  },
+  {
+   "id": "boy_db7955924e",
+   "role": "boy",
+   "text": "Oh, nice! 😄",
+   "say": "Oh, nice.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c11/review"
+   ]
+  },
+  {
    "id": "boy_a16fc1cee9",
    "role": "boy",
    "text": "Oh, OK!",
    "say": "Oh, OK.",
    "sources": [
-    "a1_en_b5_d8/u5d8_c10"
+    "a1_en_b5_d8/u5d8_c10",
+    "a1_en_b6_d3/u6d3_c10"
    ]
   },
   {
@@ -1190,7 +1494,36 @@
     "a1_en_b5_d7/u5d7_c05/review",
     "a1_en_b5_d7/u5d7_c12/review",
     "a1_en_b5_d8/u5d8_c07",
-    "a1_en_b5_exam/u5x_c12"
+    "a1_en_b5_exam/u5x_c12",
+    "a1_en_b6_d5/u6d5_c11/review"
+   ]
+  },
+  {
+   "id": "boy_a3e74dd5d3",
+   "role": "boy",
+   "text": "OK! 👍",
+   "say": "OK.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c10"
+   ]
+  },
+  {
+   "id": "boy_d9cf847e0f",
+   "role": "boy",
+   "text": "OK! 😄",
+   "say": "OK.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c09",
+    "a1_en_b6_d6/u6d6_c08"
+   ]
+  },
+  {
+   "id": "boy_e6fca14562",
+   "role": "boy",
+   "text": "Oranges or lemons?",
+   "say": "Oranges or lemons?",
+   "sources": [
+    "a1_en_b6_d3/b6_d3_p3/review"
    ]
   },
   {
@@ -1295,6 +1628,45 @@
    ]
   },
   {
+   "id": "boy_2f7329dba0",
+   "role": "boy",
+   "text": "Soup! 🍲",
+   "say": "Soup.",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c13/review"
+   ]
+  },
+  {
+   "id": "boy_dceffa4b54",
+   "role": "boy",
+   "text": "Sugar?",
+   "say": "Sugar?",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p3/review",
+    "a1_en_b6_d8/u6d8_c05/review"
+   ]
+  },
+  {
+   "id": "boy_905c39e7fe",
+   "role": "boy",
+   "text": "Sure! 😊",
+   "say": "Sure.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c11/review"
+   ]
+  },
+  {
+   "id": "boy_716f634971",
+   "role": "boy",
+   "text": "Tea?",
+   "say": "Tea?",
+   "sources": [
+    "a1_en_b6_d1/b6_d1_p3",
+    "a1_en_b6_d3/b6_d3_p3/review",
+    "a1_en_b6_d6/b6_d6_p3"
+   ]
+  },
+  {
    "id": "boy_ee5eb1e4a6",
    "role": "boy",
    "text": "Ten, nine, eight",
@@ -1333,6 +1705,15 @@
     "a1_en_b1_v2_d5/d5_c07/review",
     "a1_en_b1_v2_d5/d5_c13/review",
     "a1_en_b5_d6/u5d6_c12"
+   ]
+  },
+  {
+   "id": "boy_6226f1b7b1",
+   "role": "boy",
+   "text": "That's all, thanks.",
+   "say": "That's all, thanks.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c08"
    ]
   },
   {
@@ -1417,6 +1798,15 @@
    ]
   },
   {
+   "id": "boy_5961f2345b",
+   "role": "boy",
+   "text": "Water or juice?",
+   "say": "Water or juice?",
+   "sources": [
+    "a1_en_b6_d4/b6_d4_p3"
+   ]
+  },
+  {
    "id": "boy_10542b1480",
    "role": "boy",
    "text": "What color is it?",
@@ -1461,7 +1851,9 @@
    "say": "What's this?",
    "sources": [
     "a1_en_b5_d1/u5d1_c07/review",
-    "a1_en_b5_d1/u5d1_c10/review"
+    "a1_en_b5_d1/u5d1_c10/review",
+    "a1_en_b6_d3/u6d3_c05/review",
+    "a1_en_b6_d3/u6d3_c09/review"
    ]
   },
   {
@@ -1471,6 +1863,28 @@
    "say": "What's your email?",
    "sources": [
     "a1_en_b2_d8/u2d8_c07/review"
+   ]
+  },
+  {
+   "id": "boy_1443581401",
+   "role": "boy",
+   "text": "What's your favorite drink?",
+   "say": "What's your favorite drink?",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c09",
+    "a1_en_b6_d7/u6d7_c11/review",
+    "a1_en_b6_d7/b6_d7_p3",
+    "a1_en_b6_d7/b6_d7_p4/review"
+   ]
+  },
+  {
+   "id": "boy_1898a5ad49",
+   "role": "boy",
+   "text": "What's your favorite food?",
+   "say": "What's your favorite food?",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c09",
+    "a1_en_b6_d7/b6_d7_p3"
    ]
   },
   {
@@ -1649,12 +2063,50 @@
    ]
   },
   {
+   "id": "friend_bb1f21192c",
+   "role": "friend",
+   "text": "Anything else?",
+   "say": "Anything else?",
+   "sources": [
+    "a1_en_b6_d5/b6_d5_p3/review"
+   ]
+  },
+  {
+   "id": "friend_e8e875ceac",
+   "role": "friend",
+   "text": "Apples or oranges?",
+   "say": "Apples or oranges?",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c09"
+   ]
+  },
+  {
+   "id": "friend_0333b9ce9e",
+   "role": "friend",
+   "text": "Are you thirsty?",
+   "say": "Are you thirsty?",
+   "sources": [
+    "a1_en_b6_d4/b6_d4_p3/review",
+    "a1_en_b6_d5/b6_d5_p3/review",
+    "a1_en_b6_d8/u6d8_c07"
+   ]
+  },
+  {
    "id": "friend_4d76088728",
    "role": "friend",
    "text": "B, M",
    "say": "B, M",
    "sources": [
     "a1_en_b2_d3b/u2d3b_c12"
+   ]
+  },
+  {
+   "id": "friend_54874b05a0",
+   "role": "friend",
+   "text": "Bread?",
+   "say": "Bread?",
+   "sources": [
+    "a1_en_b6_d4/b6_d4_p3/review"
    ]
   },
   {
@@ -1667,12 +2119,39 @@
    ]
   },
   {
+   "id": "friend_a091e3c489",
+   "role": "friend",
+   "text": "Cake?",
+   "say": "Cake?",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c09/review"
+   ]
+  },
+  {
    "id": "friend_039ab5f46e",
    "role": "friend",
    "text": "Can I have a book, please?",
    "say": "Can I have a book, please?",
    "sources": [
     "a1_en_b5_exam/u5x_c11"
+   ]
+  },
+  {
+   "id": "friend_af3082b638",
+   "role": "friend",
+   "text": "Can I have a pen, please?",
+   "say": "Can I have a pen, please?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c08/review"
+   ]
+  },
+  {
+   "id": "friend_9504f08319",
+   "role": "friend",
+   "text": "Can I have a sandwich, please?",
+   "say": "Can I have a sandwich, please?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c08/review"
    ]
   },
   {
@@ -1685,12 +2164,66 @@
    ]
   },
   {
+   "id": "friend_19ce6822c7",
+   "role": "friend",
+   "text": "Coffee or juice?",
+   "say": "Coffee or juice?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c08/review"
+   ]
+  },
+  {
+   "id": "friend_85b801e5df",
+   "role": "friend",
+   "text": "Coffee or tea?",
+   "say": "Coffee or tea?",
+   "sources": [
+    "a1_en_b6_d5/b6_d5_p3/review"
+   ]
+  },
+  {
+   "id": "friend_39a6828a20",
+   "role": "friend",
+   "text": "Coffee! ☕",
+   "say": "Coffee.",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c13"
+   ]
+  },
+  {
    "id": "friend_49a484ddb2",
    "role": "friend",
    "text": "Do you have a son?",
    "say": "Do you have a son?",
    "sources": [
     "a1_en_b4_d5_2/b4_d5_p3/review"
+   ]
+  },
+  {
+   "id": "friend_ad8afee0c9",
+   "role": "friend",
+   "text": "Do you like apples?",
+   "say": "Do you like apples?",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c07"
+   ]
+  },
+  {
+   "id": "friend_8383a2323e",
+   "role": "friend",
+   "text": "Do you like bananas?",
+   "say": "Do you like bananas?",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c09"
+   ]
+  },
+  {
+   "id": "friend_303a94f33a",
+   "role": "friend",
+   "text": "Do you like the cake?",
+   "say": "Do you like the cake?",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c09/review"
    ]
   },
   {
@@ -1760,6 +2293,15 @@
    ]
   },
   {
+   "id": "friend_0dd2c31778",
+   "role": "friend",
+   "text": "Hi! Do you like tea?",
+   "say": "Hi. Do you like tea?",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c10/review"
+   ]
+  },
+  {
    "id": "friend_1b67972ca9",
    "role": "friend",
    "text": "Hi! I have your umbrella!",
@@ -1769,12 +2311,48 @@
    ]
   },
   {
+   "id": "friend_016e6de574",
+   "role": "friend",
+   "text": "Hi! I'm at home. 😊 Do you like the cafe?",
+   "say": "Hi. I'm at home. Do you like the cafe?",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c13"
+   ]
+  },
+  {
+   "id": "friend_8fc34939c7",
+   "role": "friend",
+   "text": "Hi! I'm at home. I have tea. 🍵 Do you like tea?",
+   "say": "Hi. I'm at home. I have tea. Do you like tea?",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c02"
+   ]
+  },
+  {
+   "id": "friend_b9cfcd7e54",
+   "role": "friend",
+   "text": "Hi! I'm at the cafe. Coffee or tea? 😊",
+   "say": "Hi. I'm at the cafe. Coffee or tea?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c11"
+   ]
+  },
+  {
    "id": "friend_344d290a45",
    "role": "friend",
    "text": "Hi! I'm at the cafe. Where are you?",
    "say": "Hi. I'm at the cafe. Where are you?",
    "sources": [
     "a1_en_b5_d7/u5d7_c07"
+   ]
+  },
+  {
+   "id": "friend_88f08b0b6f",
+   "role": "friend",
+   "text": "Hi! Juice or water?",
+   "say": "Hi. Juice or water?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c10/review"
    ]
   },
   {
@@ -1833,12 +2411,39 @@
    ]
   },
   {
+   "id": "friend_77282969ee",
+   "role": "friend",
+   "text": "I'm at the cafe! Sandwich or salad? 😊",
+   "say": "I'm at the cafe. Sandwich or salad?",
+   "sources": [
+    "a1_en_b6_exam/u6x_c11"
+   ]
+  },
+  {
    "id": "friend_d820c09c73",
    "role": "friend",
    "text": "I'm at the cafe.",
    "say": "I'm at the cafe.",
    "sources": [
     "a1_en_b5_d7/u5d7_c12"
+   ]
+  },
+  {
+   "id": "friend_336f6fe72a",
+   "role": "friend",
+   "text": "I'm at the cafe. I have bread and cheese. Are you hungry?",
+   "say": "I'm at the cafe. I have bread and cheese. Are you hungry?",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c09/review"
+   ]
+  },
+  {
+   "id": "friend_596e06e1a1",
+   "role": "friend",
+   "text": "I'm at the cafe. I have soup and bread. Are you hungry?",
+   "say": "I'm at the cafe. I have soup and bread. Are you hungry?",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c08/review"
    ]
   },
   {
@@ -1887,12 +2492,31 @@
    ]
   },
   {
+   "id": "friend_c89aa8f149",
+   "role": "friend",
+   "text": "I'm hungry.",
+   "say": "I'm hungry.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c06",
+    "a1_en_b6_d4/b6_d4_p3/review"
+   ]
+  },
+  {
    "id": "friend_e6f87c5fc5",
    "role": "friend",
    "text": "I'm not great.",
    "say": "I'm not great.",
    "sources": [
     "a1_en_b3_d5a/u3d5a_c05"
+   ]
+  },
+  {
+   "id": "friend_8936387fc0",
+   "role": "friend",
+   "text": "Ilora, do you like coffee?",
+   "say": "Ilora, do you like coffee?",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c07"
    ]
   },
   {
@@ -1911,7 +2535,8 @@
    "say": "Is this your bag?",
    "sources": [
     "a1_en_b5_d4_2/b5_d4_p3/review",
-    "a1_en_b5_d7/u5d7_c11/review"
+    "a1_en_b5_d7/u5d7_c11/review",
+    "a1_en_b6_d3/u6d3_c09"
    ]
   },
   {
@@ -2034,6 +2659,35 @@
    ]
   },
   {
+   "id": "friend_62834c64a6",
+   "role": "friend",
+   "text": "Me too! 🍕",
+   "say": "Me too.",
+   "sources": [
+    "a1_en_b6_d7/b6_d7_p4"
+   ]
+  },
+  {
+   "id": "friend_3eb87196f2",
+   "role": "friend",
+   "text": "Me too! 😄",
+   "say": "Me too.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c10/review",
+    "a1_en_b6_d7/u6d7_c02",
+    "a1_en_b6_d8/u6d8_c13"
+   ]
+  },
+  {
+   "id": "friend_5fc8bbf3f6",
+   "role": "friend",
+   "text": "More tea?",
+   "say": "More tea?",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c09/review"
+   ]
+  },
+  {
    "id": "friend_4dcbf47c21",
    "role": "friend",
    "text": "My bag is brown.",
@@ -2049,6 +2703,15 @@
    "say": "My book is black.",
    "sources": [
     "a1_en_b5_d5_2/b5_d5_p3/review"
+   ]
+  },
+  {
+   "id": "friend_6befc78876",
+   "role": "friend",
+   "text": "My favorite food is pizza! 🍕 What's your favorite food, Ilora?",
+   "say": "My favorite food is pizza. What's your favorite food, Ilora?",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c06"
    ]
   },
   {
@@ -2100,6 +2763,51 @@
    ]
   },
   {
+   "id": "friend_b8b67d6ea7",
+   "role": "friend",
+   "text": "No, thanks.",
+   "say": "No, thanks.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c09"
+   ]
+  },
+  {
+   "id": "friend_085e9ed511",
+   "role": "friend",
+   "text": "No, thanks. I don't like milk.",
+   "say": "No, thanks. I don't like milk.",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c05"
+   ]
+  },
+  {
+   "id": "friend_e0e0d83719",
+   "role": "friend",
+   "text": "No, thanks. I'm full.",
+   "say": "No, thanks. I'm full.",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c06"
+   ]
+  },
+  {
+   "id": "friend_092725db9d",
+   "role": "friend",
+   "text": "Oh, nice!",
+   "say": "Oh, nice.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c07"
+   ]
+  },
+  {
+   "id": "friend_f166823d2c",
+   "role": "friend",
+   "text": "Oh, nice! 😋",
+   "say": "Oh, nice.",
+   "sources": [
+    "a1_en_b6_exam/u6x_c14"
+   ]
+  },
+  {
    "id": "friend_47c54b4a69",
    "role": "friend",
    "text": "Oh, OK!",
@@ -2134,7 +2842,27 @@
    "say": "OK.",
    "sources": [
     "a1_en_b5_d7/u5d7_c12",
-    "a1_en_b5_d8/u5d8_c13"
+    "a1_en_b5_d8/u5d8_c13",
+    "a1_en_b6_d5/u6d5_c11"
+   ]
+  },
+  {
+   "id": "friend_ff4e4fa20c",
+   "role": "friend",
+   "text": "OK! 👍",
+   "say": "OK.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c10/review"
+   ]
+  },
+  {
+   "id": "friend_6ebe356ff9",
+   "role": "friend",
+   "text": "OK! 😄",
+   "say": "OK.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c09/review",
+    "a1_en_b6_d6/u6d6_c08/review"
    ]
   },
   {
@@ -2239,6 +2967,16 @@
    ]
   },
   {
+   "id": "friend_ba8b847dd6",
+   "role": "friend",
+   "text": "Sure! 😊",
+   "say": "Sure.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c11",
+    "a1_en_b6_exam/u6x_c11"
+   ]
+  },
+  {
    "id": "friend_d954396e2d",
    "role": "friend",
    "text": "Sure.",
@@ -2263,6 +3001,15 @@
    "say": "Thanks. You're welcome.",
    "sources": [
     "a1_en_b2_d2_2/u2d2_c10"
+   ]
+  },
+  {
+   "id": "friend_c15ed0a8ec",
+   "role": "friend",
+   "text": "That's all, thanks.",
+   "say": "That's all, thanks.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c08/review"
    ]
   },
   {
@@ -2299,6 +3046,24 @@
    "say": "Two, please. Thank you.",
    "sources": [
     "a1_en_b2_d1a/u2d1a_c08/review"
+   ]
+  },
+  {
+   "id": "friend_e284f12a45",
+   "role": "friend",
+   "text": "Water or juice?",
+   "say": "Water or juice?",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c07"
+   ]
+  },
+  {
+   "id": "friend_93017d9a71",
+   "role": "friend",
+   "text": "Water?",
+   "say": "Water?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c08/review"
    ]
   },
   {
@@ -2358,6 +3123,42 @@
    "say": "What's your email?",
    "sources": [
     "a1_en_b2_d8/b2_d8_p1"
+   ]
+  },
+  {
+   "id": "friend_9713e787cf",
+   "role": "friend",
+   "text": "What's your favorite drink?",
+   "say": "What's your favorite drink?",
+   "sources": [
+    "a1_en_b6_exam/u6x_c16"
+   ]
+  },
+  {
+   "id": "friend_eefe0de2ea",
+   "role": "friend",
+   "text": "What's your favorite drink? 😊",
+   "say": "What's your favorite drink?",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c07"
+   ]
+  },
+  {
+   "id": "friend_b710c1af79",
+   "role": "friend",
+   "text": "What's your favorite food?",
+   "say": "What's your favorite food?",
+   "sources": [
+    "a1_en_b6_d7/b6_d7_p4"
+   ]
+  },
+  {
+   "id": "friend_cdc4ab6a5b",
+   "role": "friend",
+   "text": "What's your favorite food? 😊",
+   "say": "What's your favorite food?",
+   "sources": [
+    "a1_en_b6_exam/u6x_c14"
    ]
   },
   {
@@ -2492,6 +3293,15 @@
    ]
   },
   {
+   "id": "girl_efea734bf1",
+   "role": "girl",
+   "text": "Apples or bananas?",
+   "say": "Apples or bananas?",
+   "sources": [
+    "a1_en_b6_d3/b6_d3_p3"
+   ]
+  },
+  {
    "id": "girl_a005115d1a",
    "role": "girl",
    "text": "Are you Azerbaijani?",
@@ -2521,6 +3331,16 @@
    ]
   },
   {
+   "id": "girl_5da4947688",
+   "role": "girl",
+   "text": "Are you hungry?",
+   "say": "Are you hungry?",
+   "sources": [
+    "a1_en_b6_d6/b6_d6_p3/review",
+    "a1_en_b6_d8/u6d8_c07/review"
+   ]
+  },
+  {
    "id": "girl_ef25fbb723",
    "role": "girl",
    "text": "Are you Turkish?",
@@ -2540,12 +3360,30 @@
    ]
   },
   {
+   "id": "girl_13a7c222bc",
+   "role": "girl",
+   "text": "Cake or bread?",
+   "say": "Cake or bread?",
+   "sources": [
+    "a1_en_b6_d6/b6_d6_p3/review"
+   ]
+  },
+  {
    "id": "girl_b92038bb51",
    "role": "girl",
    "text": "Can I have a charger, please?",
    "say": "Can I have a charger, please?",
    "sources": [
     "a1_en_b5_d8/u5d8_c09"
+   ]
+  },
+  {
+   "id": "girl_96da61a3dc",
+   "role": "girl",
+   "text": "Can I have a cup, please?",
+   "say": "Can I have a cup, please?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c08"
    ]
   },
   {
@@ -2560,12 +3398,84 @@
    ]
   },
   {
+   "id": "girl_6e4143d07d",
+   "role": "girl",
+   "text": "Can I have your pen?",
+   "say": "Can I have your pen?",
+   "sources": [
+    "a1_en_b6_d1/b6_d1_p3/review"
+   ]
+  },
+  {
    "id": "girl_5d18a903b2",
    "role": "girl",
    "text": "D",
    "say": "Dee.",
    "sources": [
     "a1_en_b2_d3b/u2d3b_c12/review"
+   ]
+  },
+  {
+   "id": "girl_bd02738d07",
+   "role": "girl",
+   "text": "Do you like lemons?",
+   "say": "Do you like lemons?",
+   "sources": [
+    "a1_en_b6_d3/b6_d3_p3"
+   ]
+  },
+  {
+   "id": "girl_ade0dbcd5e",
+   "role": "girl",
+   "text": "Do you like milk?",
+   "say": "Do you like milk?",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c09/review"
+   ]
+  },
+  {
+   "id": "girl_05afe942b2",
+   "role": "girl",
+   "text": "Do you like oranges?",
+   "say": "Do you like oranges?",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c07/review"
+   ]
+  },
+  {
+   "id": "girl_a9f5898fe2",
+   "role": "girl",
+   "text": "Do you like pizza?",
+   "say": "Do you like pizza?",
+   "sources": [
+    "a1_en_b6_d7/b6_d7_p3/review"
+   ]
+  },
+  {
+   "id": "girl_c5e99ca3db",
+   "role": "girl",
+   "text": "Do you like soup?",
+   "say": "Do you like soup?",
+   "sources": [
+    "a1_en_b6_d6/b6_d6_p3/review"
+   ]
+  },
+  {
+   "id": "girl_a1f1cbe874",
+   "role": "girl",
+   "text": "Do you like tea?",
+   "say": "Do you like tea?",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p3"
+   ]
+  },
+  {
+   "id": "girl_77ef2279f9",
+   "role": "girl",
+   "text": "Do you like the soup?",
+   "say": "Do you like the soup?",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c09"
    ]
   },
   {
@@ -2684,6 +3594,15 @@
    "sources": [
     "a1_en_b1_v2_d1/d1_c08",
     "a1_en_b1_v2_d1/d1_c11b/review"
+   ]
+  },
+  {
+   "id": "girl_8fcec3ca22",
+   "role": "girl",
+   "text": "Great! 😄",
+   "say": "Great.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c08"
    ]
   },
   {
@@ -2856,6 +3775,24 @@
    ]
   },
   {
+   "id": "girl_8276cb35a8",
+   "role": "girl",
+   "text": "Hi! 😊 What's your favorite food?",
+   "say": "Hi. What's your favorite food?",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c11"
+   ]
+  },
+  {
+   "id": "girl_9fa0c022e8",
+   "role": "girl",
+   "text": "Hi! Do you like bananas? 🍌",
+   "say": "Hi. Do you like bananas?",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c10/review"
+   ]
+  },
+  {
    "id": "girl_41a76e6166",
    "role": "girl",
    "text": "Hi! How are you?",
@@ -2874,6 +3811,15 @@
    "say": "Hi. I am",
    "sources": [
     "a1_en_b1_v2_d2/d2_c04"
+   ]
+  },
+  {
+   "id": "girl_d4f2b1398f",
+   "role": "girl",
+   "text": "Hi! I have soup and bread. Are you hungry? 🍲",
+   "say": "Hi. I have soup and bread. Are you hungry?",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c12"
    ]
   },
   {
@@ -3037,6 +3983,15 @@
    "say": "I have a sister.",
    "sources": [
     "a1_en_b4_d5_2/b4_d5_p3/review"
+   ]
+  },
+  {
+   "id": "girl_258e3dc6c6",
+   "role": "girl",
+   "text": "I have chocolate! 🍫 Do you like chocolate?",
+   "say": "I have chocolate. Do you like chocolate?",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c08"
    ]
   },
   {
@@ -3426,6 +4381,15 @@
    ]
   },
   {
+   "id": "girl_e0c87481c8",
+   "role": "girl",
+   "text": "Is this your cup?",
+   "say": "Is this your cup?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c08"
+   ]
+  },
+  {
    "id": "girl_90229da4cd",
    "role": "girl",
    "text": "Is this your jacket?",
@@ -3504,6 +4468,24 @@
    "say": "It's a pen.",
    "sources": [
     "a1_en_b5_d1/u5d1_c07"
+   ]
+  },
+  {
+   "id": "girl_9535a868c1",
+   "role": "girl",
+   "text": "It's an apple.",
+   "say": "It's an apple.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c05/review"
+   ]
+  },
+  {
+   "id": "girl_e5ee69e78e",
+   "role": "girl",
+   "text": "It's an orange.",
+   "say": "It's an orange.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c05"
    ]
   },
   {
@@ -3649,7 +4631,46 @@
    "text": "Me too!",
    "say": "Me too.",
    "sources": [
-    "a1_en_b3_d4/u3d4_c15/review"
+    "a1_en_b3_d4/u3d4_c15/review",
+    "a1_en_b6_d4/u6d4_c06",
+    "a1_en_b6_d4/u6d4_c06/review"
+   ]
+  },
+  {
+   "id": "girl_c67253278e",
+   "role": "girl",
+   "text": "Milk?",
+   "say": "Milk?",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p3"
+   ]
+  },
+  {
+   "id": "girl_d4e832e46b",
+   "role": "girl",
+   "text": "More bread?",
+   "say": "More bread?",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c06/review"
+   ]
+  },
+  {
+   "id": "girl_f1c9925725",
+   "role": "girl",
+   "text": "More cake?",
+   "say": "More cake?",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c09"
+   ]
+  },
+  {
+   "id": "girl_322bb61cee",
+   "role": "girl",
+   "text": "More soup?",
+   "say": "More soup?",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c06",
+    "a1_en_b6_exam/u6x_c16"
    ]
   },
   {
@@ -3659,6 +4680,24 @@
    "say": "My cup is blue.",
    "sources": [
     "a1_en_b5_d5_2/b5_d5_p3"
+   ]
+  },
+  {
+   "id": "girl_f8ef9fb178",
+   "role": "girl",
+   "text": "My favorite drink is tea. What's your favorite drink, Lamir?",
+   "say": "My favorite drink is tea. What's your favorite drink, Lamir?",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c06/review"
+   ]
+  },
+  {
+   "id": "girl_46c4d78cce",
+   "role": "girl",
+   "text": "My favorite food is cake.",
+   "say": "My favorite food is cake.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c06"
    ]
   },
   {
@@ -3727,6 +4766,15 @@
    ]
   },
   {
+   "id": "girl_62883b2963",
+   "role": "girl",
+   "text": "No, I don't.",
+   "say": "No, I don't.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c07/review"
+   ]
+  },
+  {
    "id": "girl_772ef4d92e",
    "role": "girl",
    "text": "No, it isn't.",
@@ -3745,13 +4793,42 @@
    ]
   },
   {
+   "id": "girl_d5f6206842",
+   "role": "girl",
+   "text": "No, thanks.",
+   "say": "No, thanks.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c09/review"
+   ]
+  },
+  {
+   "id": "girl_50b297aa08",
+   "role": "girl",
+   "text": "No, thanks. I don't like sugar.",
+   "say": "No, thanks. I don't like sugar.",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c05/review"
+   ]
+  },
+  {
+   "id": "girl_677c414197",
+   "role": "girl",
+   "text": "Oh, nice! 😋",
+   "say": "Oh, nice.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c07/review",
+    "a1_en_b6_d7/u6d7_c11"
+   ]
+  },
+  {
    "id": "girl_7db8046b97",
    "role": "girl",
    "text": "Oh, OK!",
    "say": "Oh, OK.",
    "sources": [
     "a1_en_b5_d8/u5d8_c10/review",
-    "a1_en_b5_exam/u5x_c09"
+    "a1_en_b5_exam/u5x_c09",
+    "a1_en_b6_d3/u6d3_c10/review"
    ]
   },
   {
@@ -3782,6 +4859,15 @@
     "a1_en_b5_d7/u5d7_c07/review",
     "a1_en_b5_d8/u5d8_c07/review",
     "a1_en_b5_d8/u5d8_c13/review"
+   ]
+  },
+  {
+   "id": "girl_5793e4cc7a",
+   "role": "girl",
+   "text": "OK! 😄",
+   "say": "OK.",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c12"
    ]
   },
   {
@@ -3895,6 +4981,15 @@
    ]
   },
   {
+   "id": "girl_9911e19f2c",
+   "role": "girl",
+   "text": "Soup?",
+   "say": "Soup?",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c09"
+   ]
+  },
+  {
    "id": "girl_af58229f12",
    "role": "girl",
    "text": "Sure.",
@@ -3919,6 +5014,51 @@
    "say": "Tee.",
    "sources": [
     "a1_en_b2_d3a/u2d3a_c13"
+   ]
+  },
+  {
+   "id": "girl_4e77474751",
+   "role": "girl",
+   "text": "Tea or coffee?",
+   "say": "Tea or coffee?",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p3"
+   ]
+  },
+  {
+   "id": "girl_ce2d3789e9",
+   "role": "girl",
+   "text": "Tea or juice?",
+   "say": "Tea or juice?",
+   "sources": [
+    "a1_en_b6_d1/b6_d1_p3/review"
+   ]
+  },
+  {
+   "id": "girl_c45d49d504",
+   "role": "girl",
+   "text": "Tea! 🍵",
+   "say": "Tea.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c08"
+   ]
+  },
+  {
+   "id": "girl_c778886c67",
+   "role": "girl",
+   "text": "Tea?",
+   "say": "Tea?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c08"
+   ]
+  },
+  {
+   "id": "girl_f8b2ad09fb",
+   "role": "girl",
+   "text": "Tessa, water?",
+   "say": "Tessa, water?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c09"
    ]
   },
   {
@@ -4064,6 +5204,15 @@
    ]
   },
   {
+   "id": "girl_5f959dcdbf",
+   "role": "girl",
+   "text": "Water?",
+   "say": "Water?",
+   "sources": [
+    "a1_en_b6_d1/b6_d1_p3/review"
+   ]
+  },
+  {
    "id": "girl_3187f2785e",
    "role": "girl",
    "text": "What city are you from?",
@@ -4138,6 +5287,15 @@
    ]
   },
   {
+   "id": "girl_7fae56e440",
+   "role": "girl",
+   "text": "What's this?",
+   "say": "What's this?",
+   "sources": [
+    "a1_en_b6_d3/b6_d3_p3"
+   ]
+  },
+  {
    "id": "girl_66e6a304aa",
    "role": "girl",
    "text": "What's your email, please?",
@@ -4154,6 +5312,28 @@
    "sources": [
     "a1_en_b2_d6_2/u2d6_c07",
     "a1_en_b2_exam/u2x_c14"
+   ]
+  },
+  {
+   "id": "girl_8b4606668e",
+   "role": "girl",
+   "text": "What's your favorite drink?",
+   "say": "What's your favorite drink?",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c09/review",
+    "a1_en_b6_d7/b6_d7_p3/review",
+    "a1_en_b6_d8/u6d8_c07/review"
+   ]
+  },
+  {
+   "id": "girl_1d49c0aa37",
+   "role": "girl",
+   "text": "What's your favorite food?",
+   "say": "What's your favorite food?",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c07/review",
+    "a1_en_b6_d7/u6d7_c09/review",
+    "a1_en_b6_d7/b6_d7_p3/review"
    ]
   },
   {
@@ -4325,7 +5505,9 @@
    "text": "Yes, I do.",
    "say": "Yes, I do.",
    "sources": [
-    "a1_en_b3_d7_2/b3_d7_p3/review"
+    "a1_en_b3_d7_2/b3_d7_p3/review",
+    "a1_en_b6_d2/u6d2_c07",
+    "a1_en_b6_exam/u6x_c05"
    ]
   },
   {
@@ -4564,6 +5746,17 @@
    ]
   },
   {
+   "id": "narrator_d5359e2687",
+   "role": "narrator",
+   "text": "am.",
+   "say": "am.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c09",
+    "a1_en_b6_d4/u6d4_c09/review",
+    "a1_en_b6_d8/u6d8_c12/review"
+   ]
+  },
+  {
    "id": "narrator_c59eaa6458",
    "role": "narrator",
    "text": "American",
@@ -4582,7 +5775,8 @@
    "say": "an",
    "sources": [
     "a1_en_b5_d1_2/u5d1_c27",
-    "a1_en_b5_d1_2/u5d1_c27/review"
+    "a1_en_b5_d1_2/u5d1_c27/review",
+    "a1_en_b6_exam/u6x_c11"
    ]
   },
   {
@@ -4643,6 +5837,128 @@
     "a1_en_b1_v2_d4/vocabulary",
     "a1_en_b1_v2_d8/d8_p1",
     "a1_en_b1_v2_d8/d8_p1/review"
+   ]
+  },
+  {
+   "id": "narrator_18384e4a35",
+   "role": "narrator",
+   "text": "And you? — My favorite drink is tea.",
+   "say": "And you? My favorite drink is tea.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c10/review"
+   ]
+  },
+  {
+   "id": "narrator_b96dfbaf2e",
+   "role": "narrator",
+   "text": "Anything else?",
+   "say": "Anything else?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c04",
+    "a1_en_b6_d5/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_cc25239b66",
+   "role": "narrator",
+   "text": "Anything else? — Can I have a salad, please?",
+   "say": "Anything else? Can I have a salad, please?",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c06/review"
+   ]
+  },
+  {
+   "id": "narrator_4e3810b90e",
+   "role": "narrator",
+   "text": "Anything else? — Can I have a sandwich, please?",
+   "say": "Anything else? Can I have a sandwich, please?",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c06"
+   ]
+  },
+  {
+   "id": "narrator_5ef7dbd28b",
+   "role": "narrator",
+   "text": "Anything else? — That's all, thanks.",
+   "say": "Anything else? That's all, thanks.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c06",
+    "a1_en_b6_d5/u6d5_c07",
+    "a1_en_b6_d5/u6d5_c07/review",
+    "a1_en_b6_d5/u6d5_c08",
+    "a1_en_b6_d5/u6d5_c08/review"
+   ]
+  },
+  {
+   "id": "narrator_695f7ac51e",
+   "role": "narrator",
+   "text": "Anything else? — Yes, a salad, please.",
+   "say": "Anything else? Yes, a salad, please.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c10/review",
+    "a1_en_b6_d5/u6d5_c12",
+    "a1_en_b6_d8/u6d8_c06/review"
+   ]
+  },
+  {
+   "id": "narrator_84ae026142",
+   "role": "narrator",
+   "text": "Anything else? — Yes, a sandwich, please.",
+   "say": "Anything else? Yes, a sandwich, please.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c12/review",
+    "a1_en_b6_d8/u6d8_c06"
+   ]
+  },
+  {
+   "id": "narrator_7e1cb46958",
+   "role": "narrator",
+   "text": "Anything else? — Yes, a tea, please.",
+   "say": "Anything else? Yes, a tea, please.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c09/review"
+   ]
+  },
+  {
+   "id": "narrator_47ad608d7f",
+   "role": "narrator",
+   "text": "Anything else? — Yes, water, please.",
+   "say": "Anything else? Yes, water, please.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c04",
+    "a1_en_b6_d5/u6d5_c05",
+    "a1_en_b6_d5/u6d5_c05/review",
+    "a1_en_b6_d5/b6_d5_p2/review",
+    "a1_en_b6_d5/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_7f75a73450",
+   "role": "narrator",
+   "text": "Apples or bananas? — Apples, please.",
+   "say": "Apples or bananas? Apples, please.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c11"
+   ]
+  },
+  {
+   "id": "narrator_b8815c2f4f",
+   "role": "narrator",
+   "text": "Apples or oranges? — Apples, please.",
+   "say": "Apples or oranges? Apples, please.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c09"
+   ]
+  },
+  {
+   "id": "narrator_91dbe73362",
+   "role": "narrator",
+   "text": "Apples, please.",
+   "say": "Apples, please.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c09",
+    "a1_en_b6_d3/u6d3_c11",
+    "a1_en_b6_d3/b6_d3_p3"
    ]
   },
   {
@@ -4822,6 +6138,62 @@
    ]
   },
   {
+   "id": "narrator_8b985634b6",
+   "role": "narrator",
+   "text": "Are you hungry? — No, thanks. I'm full.",
+   "say": "Are you hungry? No, thanks. I'm full.",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c08",
+    "a1_en_b6_d6/u6d6_c08/review",
+    "a1_en_b6_d8/u6d8_c12"
+   ]
+  },
+  {
+   "id": "narrator_c319d39257",
+   "role": "narrator",
+   "text": "Are you hungry? — Yes, I am.",
+   "say": "Are you hungry? Yes, I am.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c09",
+    "a1_en_b6_d4/u6d4_c09/review",
+    "a1_en_b6_d4/b6_d4_p3",
+    "a1_en_b6_d5/u6d5_c02",
+    "a1_en_b6_d5/b6_d5_p3"
+   ]
+  },
+  {
+   "id": "narrator_1f30cc3a86",
+   "role": "narrator",
+   "text": "Are you hungry? — Yes, I am. I'm hungry.",
+   "say": "Are you hungry? Yes, I am. I'm hungry.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c09",
+    "a1_en_b6_d4/u6d4_c09/review",
+    "a1_en_b6_d5/u6d5_c02",
+    "a1_en_b6_d8/u6d8_c12/review",
+    "a1_en_b6_exam/u6x_c07"
+   ]
+  },
+  {
+   "id": "narrator_6cff24061e",
+   "role": "narrator",
+   "text": "Are you thirsty? — Yes, I am.",
+   "say": "Are you thirsty? Yes, I am.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c02/review",
+    "a1_en_b6_d8/u6d8_c07"
+   ]
+  },
+  {
+   "id": "narrator_d8ceefd279",
+   "role": "narrator",
+   "text": "Are you thirsty? — Yes, I am. I'm thirsty.",
+   "say": "Are you thirsty? Yes, I am. I'm thirsty.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c02/review"
+   ]
+  },
+  {
    "id": "narrator_b667680570",
    "role": "narrator",
    "text": "at",
@@ -4946,6 +6318,25 @@
    ]
   },
   {
+   "id": "narrator_0fbe9e0b73",
+   "role": "narrator",
+   "text": "bananas",
+   "say": "bananas",
+   "sources": [
+    "a1_en_b6_d3/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_42ae19e4c6",
+   "role": "narrator",
+   "text": "Bananas, please.",
+   "say": "Bananas, please.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c09/review",
+    "a1_en_b6_d3/u6d3_c11/review"
+   ]
+  },
+  {
    "id": "narrator_aa3d3cfe60",
    "role": "narrator",
    "text": "bed",
@@ -5059,6 +6450,35 @@
    "say": "box",
    "sources": [
     "a1_en_b5_d3_2/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_f2756e230b",
+   "role": "narrator",
+   "text": "bread",
+   "say": "bread",
+   "sources": [
+    "a1_en_b6_d4/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_0ef195d1f8",
+   "role": "narrator",
+   "text": "Bread or cheese? — Cheese, please.",
+   "say": "Bread or cheese? Cheese, please.",
+   "sources": [
+    "a1_en_b6_d4/b6_d4_p2/review"
+   ]
+  },
+  {
+   "id": "narrator_1fc58d88ce",
+   "role": "narrator",
+   "text": "Bread? — Yes, please. I'm hungry.",
+   "say": "Bread? Yes, please. I'm hungry.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c07",
+    "a1_en_b6_d4/u6d4_c07/review",
+    "a1_en_b6_d4/vocabulary"
    ]
   },
   {
@@ -5176,13 +6596,59 @@
    ]
   },
   {
+   "id": "narrator_6dca6b555d",
+   "role": "narrator",
+   "text": "cake",
+   "say": "cake",
+   "sources": [
+    "a1_en_b6_d6/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_a35ed827e2",
+   "role": "narrator",
+   "text": "Cake or bread? — Cake, please.",
+   "say": "Cake or bread? Cake, please.",
+   "sources": [
+    "a1_en_b6_d6/b6_d6_p3/review"
+   ]
+  },
+  {
+   "id": "narrator_6480e7b830",
+   "role": "narrator",
+   "text": "Cake, please.",
+   "say": "Cake, please.",
+   "sources": [
+    "a1_en_b6_d6/b6_d6_p3/review"
+   ]
+  },
+  {
+   "id": "narrator_95bcb3b042",
+   "role": "narrator",
+   "text": "Cake? — No, thanks. I'm full.",
+   "say": "Cake? No, thanks. I'm full.",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c09"
+   ]
+  },
+  {
    "id": "narrator_2e9ef3008d",
    "role": "narrator",
    "text": "Can",
    "say": "Can",
    "sources": [
     "a1_en_b5_d6/u5d6_c13",
-    "a1_en_b5_d6/u5d6_c13/review"
+    "a1_en_b5_d6/u5d6_c13/review",
+    "a1_en_b6_exam/u6x_c11"
+   ]
+  },
+  {
+   "id": "narrator_49650c426d",
+   "role": "narrator",
+   "text": "Can I a coffee, please?",
+   "say": "Can I a coffee, please?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c03/review"
    ]
   },
   {
@@ -5210,6 +6676,15 @@
    "say": "Can I a pen, please?",
    "sources": [
     "a1_en_b5_d8/b5_d8_p1"
+   ]
+  },
+  {
+   "id": "narrator_8645843c11",
+   "role": "narrator",
+   "text": "Can I a sandwich, please?",
+   "say": "Can I a sandwich, please?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c03"
    ]
   },
   {
@@ -5251,6 +6726,15 @@
    ]
   },
   {
+   "id": "narrator_53876c4781",
+   "role": "narrator",
+   "text": "Can I have a coffee, please?",
+   "say": "Can I have a coffee, please?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c03/review"
+   ]
+  },
+  {
    "id": "narrator_5d9cb9613b",
    "role": "narrator",
    "text": "Can I have a cup, please?",
@@ -5275,7 +6759,8 @@
    "text": "Can I have a cup, please? — Sure. Here you go.",
    "say": "Can I have a cup, please? Sure. Here you go.",
    "sources": [
-    "a1_en_b5_d6/u5d6_c10/review"
+    "a1_en_b5_d6/u5d6_c10/review",
+    "a1_en_b6_d1/u6d1_c08"
    ]
   },
   {
@@ -5368,6 +6853,49 @@
     "a1_en_b5_d8/u5d8_c06/review",
     "a1_en_b5_d8/u5d8_c08",
     "a1_en_b5_d8/u5d8_c09/review"
+   ]
+  },
+  {
+   "id": "narrator_054c7704bb",
+   "role": "narrator",
+   "text": "Can I have a salad, please?",
+   "say": "Can I have a salad, please?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c11/review",
+    "a1_en_b6_d5/vocabulary",
+    "a1_en_b6_d8/u6d8_c06/review",
+    "a1_en_b6_exam/u6x_c11"
+   ]
+  },
+  {
+   "id": "narrator_13707ad2ba",
+   "role": "narrator",
+   "text": "Can I have a salad, please? Tea, please. That's all, thanks.",
+   "say": "Can I have a salad, please? Tea, please. That's all, thanks.",
+   "sources": [
+    "a1_en_b6_d5/b6_d5_p4/review"
+   ]
+  },
+  {
+   "id": "narrator_d2908cf6ab",
+   "role": "narrator",
+   "text": "Can I have a sandwich, please?",
+   "say": "Can I have a sandwich, please?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c03",
+    "a1_en_b6_d5/u6d5_c11",
+    "a1_en_b6_d5/vocabulary",
+    "a1_en_b6_d8/u6d8_c02",
+    "a1_en_b6_d8/u6d8_c06"
+   ]
+  },
+  {
+   "id": "narrator_84c32341ce",
+   "role": "narrator",
+   "text": "Can I have a sandwich, please? Water, please. That's all, thanks.",
+   "say": "Can I have a sandwich, please? Water, please. That's all, thanks.",
+   "sources": [
+    "a1_en_b6_d5/b6_d5_p4"
    ]
   },
   {
@@ -5479,6 +7007,43 @@
    ]
   },
   {
+   "id": "narrator_4e96ca0885",
+   "role": "narrator",
+   "text": "cheese",
+   "say": "cheese",
+   "sources": [
+    "a1_en_b6_d4/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_4a537c0dad",
+   "role": "narrator",
+   "text": "Cheese, please.",
+   "say": "Cheese, please.",
+   "sources": [
+    "a1_en_b6_d4/b6_d4_p2/review"
+   ]
+  },
+  {
+   "id": "narrator_6ee9dc58bf",
+   "role": "narrator",
+   "text": "Cheese? — Yes, please. I'm hungry.",
+   "say": "Cheese? Yes, please. I'm hungry.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c08",
+    "a1_en_b6_d4/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_7ac0b875d5",
+   "role": "narrator",
+   "text": "chocolate",
+   "say": "chocolate",
+   "sources": [
+    "a1_en_b6_d7/vocabulary"
+   ]
+  },
+  {
    "id": "narrator_3b743263d6",
    "role": "narrator",
    "text": "city",
@@ -5486,6 +7051,97 @@
    "sources": [
     "a1_en_b3_d6_2/u3d6_c06",
     "a1_en_b3_d6_2/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_bfcb415289",
+   "role": "narrator",
+   "text": "coffee",
+   "say": "coffee",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c07"
+   ]
+  },
+  {
+   "id": "narrator_48644f4be7",
+   "role": "narrator",
+   "text": "Coffee or juice? — Juice, please.",
+   "say": "Coffee or juice? Juice, please.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c10",
+    "a1_en_b6_d1/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_8cb631c92f",
+   "role": "narrator",
+   "text": "Coffee or tea?",
+   "say": "Coffee or tea?",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c02"
+   ]
+  },
+  {
+   "id": "narrator_9fb0b365d3",
+   "role": "narrator",
+   "text": "Coffee or tea? — Coffee, please.",
+   "say": "Coffee or tea? Coffee, please.",
+   "sources": [
+    "a1_en_b6_exam/u6x_c02"
+   ]
+  },
+  {
+   "id": "narrator_16b790bd33",
+   "role": "narrator",
+   "text": "Coffee or tea? — Tea, please.",
+   "say": "Coffee or tea? Tea, please.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c11",
+    "a1_en_b6_d5/u6d5_c11/review",
+    "a1_en_b6_d5/b6_d5_p3/review",
+    "a1_en_b6_d8/u6d8_c04"
+   ]
+  },
+  {
+   "id": "narrator_395e21b6b3",
+   "role": "narrator",
+   "text": "Coffee,",
+   "say": "Coffee.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c10"
+   ]
+  },
+  {
+   "id": "narrator_533c5a3407",
+   "role": "narrator",
+   "text": "Coffee, please.",
+   "say": "Coffee, please.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c05",
+    "a1_en_b6_d1/u6d1_c06",
+    "a1_en_b6_d1/u6d1_c07t",
+    "a1_en_b6_d1/b6_d1_p1",
+    "a1_en_b6_d1/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_f325ab284c",
+   "role": "narrator",
+   "text": "Coffee, please. I like coffee.",
+   "say": "Coffee, please. I like coffee.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c02",
+    "a1_en_b6_d2/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_5ecfa42919",
+   "role": "narrator",
+   "text": "Coffee? — No, thanks.",
+   "say": "Coffee? No, thanks.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c11/review",
+    "a1_en_b6_d1/b6_d1_p2/review"
    ]
   },
   {
@@ -5746,6 +7402,15 @@
    ]
   },
   {
+   "id": "narrator_7c15cbcdb5",
+   "role": "narrator",
+   "text": "Do you have my charger? — Yes, I do. Here you go.",
+   "say": "Do you have my charger? Yes, I do. Here you go.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c02/review"
+   ]
+  },
+  {
    "id": "narrator_41d27111d1",
    "role": "narrator",
    "text": "Do you have my key? — Yes, I have your key!",
@@ -5755,12 +7420,272 @@
    ]
   },
   {
+   "id": "narrator_926903813a",
+   "role": "narrator",
+   "text": "Do you have my pen? — Yes, I do. Here you go.",
+   "say": "Do you have my pen? Yes, I do. Here you go.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c02"
+   ]
+  },
+  {
    "id": "narrator_a34530c663",
    "role": "narrator",
    "text": "Do you have my umbrella? — Yes, I have your umbrella!",
    "say": "Do you have my umbrella? Yes, I have your umbrella.",
    "sources": [
     "a1_en_b5_d7/b5_d7_p2/review"
+   ]
+  },
+  {
+   "id": "narrator_82555981fd",
+   "role": "narrator",
+   "text": "Do you like apples? — Yes, I do.",
+   "say": "Do you like apples? Yes, I do.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c06"
+   ]
+  },
+  {
+   "id": "narrator_288d45e608",
+   "role": "narrator",
+   "text": "Do you like apples? — Yes, I do. I like apples.",
+   "say": "Do you like apples? Yes, I do. I like apples.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c02",
+    "a1_en_b6_d3/u6d3_c06",
+    "a1_en_b6_d3/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_23539eb75f",
+   "role": "narrator",
+   "text": "Do you like bananas? — No, I don't like bananas.",
+   "say": "Do you like bananas? No, I don't like bananas.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c10/review"
+   ]
+  },
+  {
+   "id": "narrator_d0d7a60b4f",
+   "role": "narrator",
+   "text": "Do you like bananas? — No, I don't.",
+   "say": "Do you like bananas? No, I don't.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c10/review"
+   ]
+  },
+  {
+   "id": "narrator_7677b397a2",
+   "role": "narrator",
+   "text": "Do you like bananas? — Yes, I do. I like bananas.",
+   "say": "Do you like bananas? Yes, I do. I like bananas.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c07"
+   ]
+  },
+  {
+   "id": "narrator_50a4c1bb7a",
+   "role": "narrator",
+   "text": "Do you like chocolate? — Yes, I do.",
+   "say": "Do you like chocolate? Yes, I do.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c08",
+    "a1_en_b6_d7/b6_d7_p3",
+    "a1_en_b6_d8/u6d8_c13/review"
+   ]
+  },
+  {
+   "id": "narrator_08b9767fc5",
+   "role": "narrator",
+   "text": "Do you like coffee? — Yes, I do.",
+   "say": "Do you like coffee? Yes, I do.",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p1",
+    "a1_en_b6_d7/u6d7_c02/review"
+   ]
+  },
+  {
+   "id": "narrator_7afc4fed54",
+   "role": "narrator",
+   "text": "Do you like coffee? — Yes, I do. I like coffee.",
+   "say": "Do you like coffee? Yes, I do. I like coffee.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c02/review"
+   ]
+  },
+  {
+   "id": "narrator_a3ab983097",
+   "role": "narrator",
+   "text": "Do you like juice? — Yes, I do.",
+   "say": "Do you like juice? Yes, I do.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c10"
+   ]
+  },
+  {
+   "id": "narrator_da1afa5898",
+   "role": "narrator",
+   "text": "Do you like juice? — Yes, I do. I like juice.",
+   "say": "Do you like juice? Yes, I do. I like juice.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c10"
+   ]
+  },
+  {
+   "id": "narrator_c8e1e30b19",
+   "role": "narrator",
+   "text": "Do you like lemons? — No, I don't like lemons.",
+   "say": "Do you like lemons? No, I don't like lemons.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c10"
+   ]
+  },
+  {
+   "id": "narrator_bded09f126",
+   "role": "narrator",
+   "text": "Do you like lemons? — No, I don't.",
+   "say": "Do you like lemons? No, I don't.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c10",
+    "a1_en_b6_d3/b6_d3_p3",
+    "a1_en_b6_d3/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_4b00fbbd6a",
+   "role": "narrator",
+   "text": "Do you like lemons? — Yes, I do. I like lemons.",
+   "say": "Do you like lemons? Yes, I do. I like lemons.",
+   "sources": [
+    "a1_en_b6_d3/b6_d3_p1/review"
+   ]
+  },
+  {
+   "id": "narrator_ade7295010",
+   "role": "narrator",
+   "text": "Do you like milk? — No, I don't.",
+   "say": "Do you like milk? No, I don't.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c06t",
+    "a1_en_b6_d2/b6_d2_p3/review"
+   ]
+  },
+  {
+   "id": "narrator_be124566f0",
+   "role": "narrator",
+   "text": "Do you like oranges? — Yes, I do!",
+   "say": "Do you like oranges? Yes, I do.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c08/review"
+   ]
+  },
+  {
+   "id": "narrator_d517a4171b",
+   "role": "narrator",
+   "text": "Do you like oranges? — Yes, I do.",
+   "say": "Do you like oranges? Yes, I do.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c06/review"
+   ]
+  },
+  {
+   "id": "narrator_6004d7c211",
+   "role": "narrator",
+   "text": "Do you like oranges? — Yes, I do. I like oranges.",
+   "say": "Do you like oranges? Yes, I do. I like oranges.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c06/review",
+    "a1_en_b6_d3/u6d3_c07/review",
+    "a1_en_b6_d3/b6_d3_p1"
+   ]
+  },
+  {
+   "id": "narrator_fa455af433",
+   "role": "narrator",
+   "text": "Do you like pizza? — Yes, I do.",
+   "say": "Do you like pizza? Yes, I do.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c08/review"
+   ]
+  },
+  {
+   "id": "narrator_a4db260353",
+   "role": "narrator",
+   "text": "Do you like tea?",
+   "say": "Do you like tea?",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c06",
+    "a1_en_b6_d2/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_1e7a554474",
+   "role": "narrator",
+   "text": "Do you like tea? — No, I don't.",
+   "say": "Do you like tea? No, I don't.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c07/review"
+   ]
+  },
+  {
+   "id": "narrator_41b40ec58a",
+   "role": "narrator",
+   "text": "Do you like tea? — Yes, I do.",
+   "say": "Do you like tea? Yes, I do.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c06",
+    "a1_en_b6_d2/u6d2_c06t",
+    "a1_en_b6_d2/u6d2_c10/review",
+    "a1_en_b6_d2/b6_d2_p3",
+    "a1_en_b6_d2/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_f9d6c58031",
+   "role": "narrator",
+   "text": "Do you like tea? — Yes, I do. I like tea.",
+   "say": "Do you like tea? Yes, I do. I like tea.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c10/review",
+    "a1_en_b6_d2/b6_d2_p2/review",
+    "a1_en_b6_d7/u6d7_c02"
+   ]
+  },
+  {
+   "id": "narrator_84834d1fa2",
+   "role": "narrator",
+   "text": "Do you like the cafe? — Yes, I do.",
+   "say": "Do you like the cafe? Yes, I do.",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c13"
+   ]
+  },
+  {
+   "id": "narrator_eeebb33dc1",
+   "role": "narrator",
+   "text": "Do you like the cake? — Yes! It's delicious!",
+   "say": "Do you like the cake? Yes. It's delicious.",
+   "sources": [
+    "a1_en_b6_d6/b6_d6_p3"
+   ]
+  },
+  {
+   "id": "narrator_cc412178be",
+   "role": "narrator",
+   "text": "Do you like the sandwich? — Yes, I do. It's delicious!",
+   "say": "Do you like the sandwich? Yes, I do. It's delicious.",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c08"
+   ]
+  },
+  {
+   "id": "narrator_96b2a3c4de",
+   "role": "narrator",
+   "text": "Do you like the soup? — Yes, I do. It's delicious!",
+   "say": "Do you like the soup? Yes, I do. It's delicious.",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c08/review"
    ]
   },
   {
@@ -5892,6 +7817,19 @@
    ]
   },
   {
+   "id": "narrator_eccfbca3b1",
+   "role": "narrator",
+   "text": "do.",
+   "say": "do.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c10",
+    "a1_en_b6_d2/u6d2_c10/review",
+    "a1_en_b6_d4/u6d4_c09",
+    "a1_en_b6_d4/u6d4_c09/review",
+    "a1_en_b6_d8/u6d8_c12/review"
+   ]
+  },
+  {
    "id": "narrator_c4ce8810fd",
    "role": "narrator",
    "text": "doctor",
@@ -5950,6 +7888,18 @@
    ]
   },
   {
+   "id": "narrator_b0c0e60104",
+   "role": "narrator",
+   "text": "drink",
+   "say": "drink",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c07",
+    "a1_en_b6_d7/u6d7_c07/review",
+    "a1_en_b6_d7/b6_d7_p4",
+    "a1_en_b6_d7/b6_d7_p4/review"
+   ]
+  },
+  {
    "id": "narrator_94c792e083",
    "role": "narrator",
    "text": "E",
@@ -5990,6 +7940,15 @@
     "a1_en_b2_d3a/u2d3a_c12/review",
     "a1_en_b2_d3a/u2d3a_c15",
     "a1_en_b2_d3a/u2d3a_c15/review"
+   ]
+  },
+  {
+   "id": "narrator_2627194a06",
+   "role": "narrator",
+   "text": "eggs",
+   "say": "eggs",
+   "sources": [
+    "a1_en_b6_d4/vocabulary"
    ]
   },
   {
@@ -6488,6 +8447,37 @@
    ]
   },
   {
+   "id": "narrator_0ec28cae17",
+   "role": "narrator",
+   "text": "favorite",
+   "say": "favorite",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c05t",
+    "a1_en_b6_d7/u6d7_c07",
+    "a1_en_b6_d7/u6d7_c07/review",
+    "a1_en_b6_d7/b6_d7_p4",
+    "a1_en_b6_d7/b6_d7_p4/review"
+   ]
+  },
+  {
+   "id": "narrator_41e7b284d4",
+   "role": "narrator",
+   "text": "Favorite drink is juice.",
+   "say": "Favorite drink is juice.",
+   "sources": [
+    "a1_en_b6_d7/b6_d7_p1/review"
+   ]
+  },
+  {
+   "id": "narrator_b3474b79b5",
+   "role": "narrator",
+   "text": "favourite",
+   "say": "favourite",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c05t"
+   ]
+  },
+  {
    "id": "narrator_de3b45d982",
    "role": "narrator",
    "text": "fifteen",
@@ -6646,6 +8636,18 @@
    ]
   },
   {
+   "id": "narrator_44063f5c00",
+   "role": "narrator",
+   "text": "food",
+   "say": "food",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c07",
+    "a1_en_b6_d7/u6d7_c07/review",
+    "a1_en_b6_d7/b6_d7_p4",
+    "a1_en_b6_d7/b6_d7_p4/review"
+   ]
+  },
+  {
    "id": "narrator_1523aa2b76",
    "role": "narrator",
    "text": "forty",
@@ -6782,6 +8784,18 @@
     "a1_en_b3_d1_2/u3d1_c08",
     "a1_en_b3_d1_2/u3d1_c08/review",
     "a1_en_b3_d1_2/u3d1_c13"
+   ]
+  },
+  {
+   "id": "narrator_17329d2e0f",
+   "role": "narrator",
+   "text": "full",
+   "say": "full",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c08",
+    "a1_en_b6_d6/u6d6_c08/review",
+    "a1_en_b6_d8/u6d8_c12",
+    "a1_en_b6_d8/u6d8_c12/review"
    ]
   },
   {
@@ -8184,6 +10198,15 @@
    ]
   },
   {
+   "id": "narrator_cd31a34797",
+   "role": "narrator",
+   "text": "Hi! I have cake! Are you hungry?",
+   "say": "Hi. I have cake. Are you hungry?",
+   "sources": [
+    "a1_en_b6_d6/vocabulary"
+   ]
+  },
+  {
    "id": "narrator_c232049e06",
    "role": "narrator",
    "text": "Hi! I have your umbrella!",
@@ -8913,6 +10936,19 @@
    ]
   },
   {
+   "id": "narrator_03256d2d25",
+   "role": "narrator",
+   "text": "hungry",
+   "say": "hungry",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c09",
+    "a1_en_b6_d4/u6d4_c09/review",
+    "a1_en_b6_d6/u6d6_c08",
+    "a1_en_b6_d6/u6d6_c08/review",
+    "a1_en_b6_d8/u6d8_c12"
+   ]
+  },
+  {
    "id": "narrator_20eff4c9e1",
    "role": "narrator",
    "text": "husband",
@@ -8951,6 +10987,43 @@
    "say": "I am",
    "sources": [
     "a1_en_b1_v2_d2/d2_c02s"
+   ]
+  },
+  {
+   "id": "narrator_34d7bea20c",
+   "role": "narrator",
+   "text": "I am like bananas.",
+   "say": "I am like bananas.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c07"
+   ]
+  },
+  {
+   "id": "narrator_e965b3aa17",
+   "role": "narrator",
+   "text": "I am like lemons.",
+   "say": "I am like lemons.",
+   "sources": [
+    "a1_en_b6_d3/b6_d3_p1/review"
+   ]
+  },
+  {
+   "id": "narrator_4943884300",
+   "role": "narrator",
+   "text": "I am like oranges.",
+   "say": "I am like oranges.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c07/review",
+    "a1_en_b6_d3/b6_d3_p1"
+   ]
+  },
+  {
+   "id": "narrator_fc055b92b0",
+   "role": "narrator",
+   "text": "I am like tea.",
+   "say": "I am like tea.",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p2/review"
    ]
   },
   {
@@ -9001,6 +11074,45 @@
    "say": "I don't have a son, but I don't have a daughter.",
    "sources": [
     "a1_en_b4_d5_2/b4_d5_p2/review"
+   ]
+  },
+  {
+   "id": "narrator_74dac7d1d5",
+   "role": "narrator",
+   "text": "I don't like juice. Tea, please.",
+   "say": "I don't like juice. Tea, please.",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p4/review"
+   ]
+  },
+  {
+   "id": "narrator_493539f978",
+   "role": "narrator",
+   "text": "I don't like milk.",
+   "say": "I don't like milk.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c04",
+    "a1_en_b6_d2/u6d2_c06t",
+    "a1_en_b6_d2/vocabulary",
+    "a1_en_b6_d8/u6d8_c02"
+   ]
+  },
+  {
+   "id": "narrator_4176be6a74",
+   "role": "narrator",
+   "text": "I don't like milk. Juice, please.",
+   "say": "I don't like milk. Juice, please.",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p4"
+   ]
+  },
+  {
+   "id": "narrator_bbe6dc1aa9",
+   "role": "narrator",
+   "text": "I don't like sugar.",
+   "say": "I don't like sugar.",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p2"
    ]
   },
   {
@@ -9061,6 +11173,15 @@
    ]
   },
   {
+   "id": "narrator_8afae0c394",
+   "role": "narrator",
+   "text": "I full.",
+   "say": "I full.",
+   "sources": [
+    "a1_en_b6_d6/b6_d6_p1"
+   ]
+  },
+  {
    "id": "narrator_364bed553a",
    "role": "narrator",
    "text": "I have",
@@ -9093,6 +11214,15 @@
    ]
   },
   {
+   "id": "narrator_66cc0579cd",
+   "role": "narrator",
+   "text": "I have a coffee, please.",
+   "say": "I have a coffee, please.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c03/review"
+   ]
+  },
+  {
    "id": "narrator_906784421d",
    "role": "narrator",
    "text": "I have a daughter.",
@@ -9100,6 +11230,15 @@
    "sources": [
     "a1_en_b4_d5/u4d5_c03",
     "a1_en_b4_d5/u4d5_c03/review"
+   ]
+  },
+  {
+   "id": "narrator_a966cd32e6",
+   "role": "narrator",
+   "text": "I have a sandwich, please.",
+   "say": "I have a sandwich, please.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c03"
    ]
   },
   {
@@ -9178,6 +11317,51 @@
    ]
   },
   {
+   "id": "narrator_7d553ee442",
+   "role": "narrator",
+   "text": "I have chocolate! Do you like chocolate?",
+   "say": "I have chocolate. Do you like chocolate?",
+   "sources": [
+    "a1_en_b6_d7/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_72d2182e61",
+   "role": "narrator",
+   "text": "I have eggs and cheese.",
+   "say": "I have eggs and cheese.",
+   "sources": [
+    "a1_en_b6_d4/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_e6e122ae7f",
+   "role": "narrator",
+   "text": "I have full.",
+   "say": "I have full.",
+   "sources": [
+    "a1_en_b6_d6/b6_d6_p1"
+   ]
+  },
+  {
+   "id": "narrator_9fbb8e0108",
+   "role": "narrator",
+   "text": "I have hungry.",
+   "say": "I have hungry.",
+   "sources": [
+    "a1_en_b6_d4/b6_d4_p1"
+   ]
+  },
+  {
+   "id": "narrator_55180514f5",
+   "role": "narrator",
+   "text": "I have thirsty.",
+   "say": "I have thirsty.",
+   "sources": [
+    "a1_en_b6_d4/b6_d4_p1/review"
+   ]
+  },
+  {
    "id": "narrator_b35d92196d",
    "role": "narrator",
    "text": "I have your key!",
@@ -9228,6 +11412,163 @@
    ]
   },
   {
+   "id": "narrator_b8fd9c5872",
+   "role": "narrator",
+   "text": "I hungry.",
+   "say": "I hungry.",
+   "sources": [
+    "a1_en_b6_d4/b6_d4_p1"
+   ]
+  },
+  {
+   "id": "narrator_22bf92992b",
+   "role": "narrator",
+   "text": "I like apples.",
+   "say": "I like apples.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c02",
+    "a1_en_b6_d3/u6d3_c03/review",
+    "a1_en_b6_d3/u6d3_c04t",
+    "a1_en_b6_d3/vocabulary",
+    "a1_en_b6_exam/u6x_c08"
+   ]
+  },
+  {
+   "id": "narrator_72afb30587",
+   "role": "narrator",
+   "text": "I like apples. I like bananas. I don't like lemons.",
+   "say": "I like apples. I like bananas. I don't like lemons.",
+   "sources": [
+    "a1_en_b6_d3/b6_d3_p4"
+   ]
+  },
+  {
+   "id": "narrator_665dcf20b5",
+   "role": "narrator",
+   "text": "I like bananas.",
+   "say": "I like bananas.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c07",
+    "a1_en_b6_d3/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_80a9cadbc0",
+   "role": "narrator",
+   "text": "I like coffee.",
+   "say": "I like coffee.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c02",
+    "a1_en_b6_d2/u6d2_c06t",
+    "a1_en_b6_d2/vocabulary",
+    "a1_en_b6_d3/u6d3_c04t"
+   ]
+  },
+  {
+   "id": "narrator_72fe5cb643",
+   "role": "narrator",
+   "text": "I like juice.",
+   "say": "I like juice.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c03/review"
+   ]
+  },
+  {
+   "id": "narrator_ede20d6791",
+   "role": "narrator",
+   "text": "I like lemons.",
+   "say": "I like lemons.",
+   "sources": [
+    "a1_en_b6_d3/b6_d3_p1/review"
+   ]
+  },
+  {
+   "id": "narrator_e61e0cae7a",
+   "role": "narrator",
+   "text": "I like orange.",
+   "say": "I like orange.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c07/review",
+    "a1_en_b6_d3/b6_d3_p1"
+   ]
+  },
+  {
+   "id": "narrator_e99cbcde95",
+   "role": "narrator",
+   "text": "I like oranges.",
+   "say": "I like oranges.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c04t",
+    "a1_en_b6_d3/u6d3_c07/review",
+    "a1_en_b6_d3/b6_d3_p1",
+    "a1_en_b6_exam/u6x_c06"
+   ]
+  },
+  {
+   "id": "narrator_9f6b5b34e3",
+   "role": "narrator",
+   "text": "I like oranges. — Me too!",
+   "say": "I like oranges. Me too.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c08"
+   ]
+  },
+  {
+   "id": "narrator_fef49cc048",
+   "role": "narrator",
+   "text": "I like oranges. I don't like bananas. I like lemons.",
+   "say": "I like oranges. I don't like bananas. I like lemons.",
+   "sources": [
+    "a1_en_b6_d3/b6_d3_p4/review"
+   ]
+  },
+  {
+   "id": "narrator_71adff1b59",
+   "role": "narrator",
+   "text": "I like pizza. — Me too!",
+   "say": "I like pizza. Me too.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c10"
+   ]
+  },
+  {
+   "id": "narrator_2b1d1b9606",
+   "role": "narrator",
+   "text": "I like tea.",
+   "say": "I like tea.",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p2/review"
+   ]
+  },
+  {
+   "id": "narrator_21431c9b2f",
+   "role": "narrator",
+   "text": "I like tea. I don't like milk.",
+   "say": "I like tea. I don't like milk.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c04",
+    "a1_en_b6_d2/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_1166b1886f",
+   "role": "narrator",
+   "text": "I like the bananas.",
+   "say": "I like the bananas.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c07"
+   ]
+  },
+  {
+   "id": "narrator_c3aa2640c5",
+   "role": "narrator",
+   "text": "I like the lemons.",
+   "say": "I like the lemons.",
+   "sources": [
+    "a1_en_b6_d3/b6_d3_p1/review"
+   ]
+  },
+  {
    "id": "narrator_8b5c44d60f",
    "role": "narrator",
    "text": "I live Baku.",
@@ -9275,6 +11616,15 @@
    "sources": [
     "a1_en_b1_v2_d2/d2_c03",
     "a1_en_b1_v2_d2/d2_c03/review"
+   ]
+  },
+  {
+   "id": "narrator_5bfcf2c31c",
+   "role": "narrator",
+   "text": "I no like sugar.",
+   "say": "I no like sugar.",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p2"
    ]
   },
   {
@@ -9334,6 +11684,26 @@
    "say": "I speak Azerbaijani and a little Turkish.",
    "sources": [
     "a1_en_b3_d7_2/u3d7_c09/review"
+   ]
+  },
+  {
+   "id": "narrator_0968ff3377",
+   "role": "narrator",
+   "text": "I thirsty.",
+   "say": "I thirsty.",
+   "sources": [
+    "a1_en_b6_d4/b6_d4_p1/review"
+   ]
+  },
+  {
+   "id": "narrator_6878cb1003",
+   "role": "narrator",
+   "text": "I too!",
+   "say": "I too.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c06",
+    "a1_en_b6_d4/u6d4_c06/review",
+    "a1_en_b6_d4/b6_d4_p2"
    ]
   },
   {
@@ -10184,6 +12554,17 @@
    ]
   },
   {
+   "id": "narrator_1d7f25d900",
+   "role": "narrator",
+   "text": "I'm full.",
+   "say": "I'm full.",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c05",
+    "a1_en_b6_d6/b6_d6_p1",
+    "a1_en_b6_d6/vocabulary"
+   ]
+  },
+  {
    "id": "narrator_aac8b0d070",
    "role": "narrator",
    "text": "I'm Georgian.",
@@ -10222,6 +12603,68 @@
    "say": "I'm Germany.",
    "sources": [
     "a1_en_b3_d2b/u3d2b_c16"
+   ]
+  },
+  {
+   "id": "narrator_0bf2a81bde",
+   "role": "narrator",
+   "text": "I'm hungry.",
+   "say": "I'm hungry.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c02",
+    "a1_en_b6_d4/u6d4_c03",
+    "a1_en_b6_d4/u6d4_c03/review",
+    "a1_en_b6_d4/u6d4_c04t",
+    "a1_en_b6_d4/u6d4_c05/review"
+   ]
+  },
+  {
+   "id": "narrator_5c306c5324",
+   "role": "narrator",
+   "text": "I'm hungry. — Me too!",
+   "say": "I'm hungry. Me too.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c02",
+    "a1_en_b6_d4/u6d4_c03",
+    "a1_en_b6_d4/u6d4_c03/review",
+    "a1_en_b6_d4/u6d4_c04t",
+    "a1_en_b6_d4/u6d4_c06"
+   ]
+  },
+  {
+   "id": "narrator_42112278f6",
+   "role": "narrator",
+   "text": "I'm hungry. Are you hungry?",
+   "say": "I'm hungry. Are you hungry?",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c03"
+   ]
+  },
+  {
+   "id": "narrator_c358ffe0c6",
+   "role": "narrator",
+   "text": "I'm hungry. Can I have the cheese, please?",
+   "say": "I'm hungry. Can I have the cheese, please?",
+   "sources": [
+    "a1_en_b6_d4/b6_d4_p4"
+   ]
+  },
+  {
+   "id": "narrator_b721c49808",
+   "role": "narrator",
+   "text": "I'm hungry. Can I have the eggs, please?",
+   "say": "I'm hungry. Can I have the eggs, please?",
+   "sources": [
+    "a1_en_b6_d4/b6_d4_p4/review"
+   ]
+  },
+  {
+   "id": "narrator_4717cfb21c",
+   "role": "narrator",
+   "text": "I'm hungry. I don't like salad. — A sandwich, please.",
+   "say": "I'm hungry. I don't like salad. A sandwich, please.",
+   "sources": [
+    "a1_en_b6_d5/b6_d5_p5"
    ]
   },
   {
@@ -10278,6 +12721,15 @@
     "a1_en_b1_v2_d4/d4_c04c",
     "a1_en_b1_v2_d4/vocabulary",
     "a1_en_b1_exam/u1x_c04"
+   ]
+  },
+  {
+   "id": "narrator_57150fa35b",
+   "role": "narrator",
+   "text": "I'm not like sugar.",
+   "say": "I'm not like sugar.",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p2"
    ]
   },
   {
@@ -10408,6 +12860,58 @@
    ]
   },
   {
+   "id": "narrator_53b446404c",
+   "role": "narrator",
+   "text": "I'm thirsty.",
+   "say": "I'm thirsty.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c04",
+    "a1_en_b6_d4/u6d4_c04t",
+    "a1_en_b6_d4/u6d4_c05",
+    "a1_en_b6_d4/b6_d4_p1/review",
+    "a1_en_b6_d4/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_adb5760131",
+   "role": "narrator",
+   "text": "I'm thirsty. — Me too!",
+   "say": "I'm thirsty. Me too.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c06/review"
+   ]
+  },
+  {
+   "id": "narrator_90d8b75c97",
+   "role": "narrator",
+   "text": "I'm thirsty. Are you thirsty?",
+   "say": "I'm thirsty. Are you thirsty?",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c03/review"
+   ]
+  },
+  {
+   "id": "narrator_60c6c252ea",
+   "role": "narrator",
+   "text": "I'm thirsty. I don't like coffee. — Juice, please.",
+   "say": "I'm thirsty. I don't like coffee. Juice, please.",
+   "sources": [
+    "a1_en_b6_d5/b6_d5_p5/review"
+   ]
+  },
+  {
+   "id": "narrator_231eef7cb8",
+   "role": "narrator",
+   "text": "I'm thirsty. Water, please.",
+   "say": "I'm thirsty. Water, please.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c04",
+    "a1_en_b6_d4/b6_d4_p1/review",
+    "a1_en_b6_d4/vocabulary",
+    "a1_en_b6_exam/u6x_c10"
+   ]
+  },
+  {
    "id": "narrator_b0f867b055",
    "role": "narrator",
    "text": "I'm thirteen.",
@@ -10466,6 +12970,16 @@
     "a1_en_b4_d1_2/b4_d1_p1/review",
     "a1_en_b5_d1/u5d1_c10/review",
     "a1_en_b5_d2/u5d2_c11/review"
+   ]
+  },
+  {
+   "id": "narrator_e2a9107b31",
+   "role": "narrator",
+   "text": "I'm too!",
+   "say": "I'm too.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c06",
+    "a1_en_b6_d4/u6d4_c06/review"
    ]
   },
   {
@@ -10584,6 +13098,15 @@
    "sources": [
     "a1_en_b5_d2/u5d2_c10/review",
     "a1_en_b5_d3_2/u5d3_c27"
+   ]
+  },
+  {
+   "id": "narrator_9c8e67c91d",
+   "role": "narrator",
+   "text": "Ilora, do you like coffee? — Yes, I do.",
+   "say": "Ilora, do you like coffee? Yes, I do.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c07"
    ]
   },
   {
@@ -11351,6 +13874,15 @@
    ]
   },
   {
+   "id": "narrator_05a3acf7f3",
+   "role": "narrator",
+   "text": "It delicious!",
+   "say": "It delicious.",
+   "sources": [
+    "a1_en_b6_d6/b6_d6_p1/review"
+   ]
+  },
+  {
    "id": "narrator_19040ddf4e",
    "role": "narrator",
    "text": "It is",
@@ -11382,6 +13914,16 @@
     "a1_en_b5_d1_2/u5d1_c27/review",
     "a1_en_b5_d3_2/u5d3_c27",
     "a1_en_b5_d3_2/u5d3_c27/review"
+   ]
+  },
+  {
+   "id": "narrator_6831bbe59d",
+   "role": "narrator",
+   "text": "It's a apple.",
+   "say": "It's a apple.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c05/review",
+    "a1_en_b6_d3/b6_d3_p2"
    ]
   },
   {
@@ -11475,6 +14017,15 @@
    ]
   },
   {
+   "id": "narrator_fa83ec6344",
+   "role": "narrator",
+   "text": "It's a delicious!",
+   "say": "It's a delicious.",
+   "sources": [
+    "a1_en_b6_d6/b6_d6_p1/review"
+   ]
+  },
+  {
    "id": "narrator_5f32ae1dc3",
    "role": "narrator",
    "text": "It's a green.",
@@ -11511,6 +14062,16 @@
     "a1_en_b5_d2/u5d2_c05",
     "a1_en_b5_d2/u5d2_c05/review",
     "a1_en_b5_d2/u5d2_c11/review"
+   ]
+  },
+  {
+   "id": "narrator_44e70ebf50",
+   "role": "narrator",
+   "text": "It's a orange.",
+   "say": "It's a orange.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c05",
+    "a1_en_b6_d3/b6_d3_p2/review"
    ]
   },
   {
@@ -11639,6 +14200,29 @@
    ]
   },
   {
+   "id": "narrator_92ec4a79fa",
+   "role": "narrator",
+   "text": "It's all, thanks.",
+   "say": "It's all, thanks.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c08",
+    "a1_en_b6_d5/u6d5_c08/review",
+    "a1_en_b6_d5/b6_d5_p2"
+   ]
+  },
+  {
+   "id": "narrator_35fa8c3952",
+   "role": "narrator",
+   "text": "It's an apple.",
+   "say": "It's an apple.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c04t",
+    "a1_en_b6_d3/u6d3_c05/review",
+    "a1_en_b6_d3/u6d3_c09/review",
+    "a1_en_b6_d3/b6_d3_p2"
+   ]
+  },
+  {
    "id": "narrator_30b8cd0986",
    "role": "narrator",
    "text": "It's an bag.",
@@ -11668,6 +14252,19 @@
    ]
   },
   {
+   "id": "narrator_3423587c6d",
+   "role": "narrator",
+   "text": "It's an orange.",
+   "say": "It's an orange.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c04",
+    "a1_en_b6_d3/u6d3_c04t",
+    "a1_en_b6_d3/u6d3_c05",
+    "a1_en_b6_d3/b6_d3_p2/review",
+    "a1_en_b6_d3/b6_d3_p3"
+   ]
+  },
+  {
    "id": "narrator_b56c936bb9",
    "role": "narrator",
    "text": "It's an umbrella.",
@@ -11678,6 +14275,16 @@
     "a1_en_b5_d1_2/u5d1_c23",
     "a1_en_b5_d1_2/u5d1_c23/review",
     "a1_en_b5_d1_2/u5d1_c25"
+   ]
+  },
+  {
+   "id": "narrator_528e6dd7d4",
+   "role": "narrator",
+   "text": "It's apple.",
+   "say": "It's apple.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c05/review",
+    "a1_en_b6_d3/b6_d3_p2"
    ]
   },
   {
@@ -11761,6 +14368,19 @@
    "say": "It's cup.",
    "sources": [
     "a1_en_b5_d1_2/b5_d1_p1/review"
+   ]
+  },
+  {
+   "id": "narrator_ba025274a3",
+   "role": "narrator",
+   "text": "It's delicious!",
+   "say": "It's delicious.",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c03",
+    "a1_en_b6_d6/u6d6_c04",
+    "a1_en_b6_d6/u6d6_c04/review",
+    "a1_en_b6_d6/b6_d6_p1/review",
+    "a1_en_b6_d6/vocabulary"
    ]
   },
   {
@@ -12172,6 +14792,17 @@
    ]
   },
   {
+   "id": "narrator_0f965db3cb",
+   "role": "narrator",
+   "text": "It's orange.",
+   "say": "It's orange.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c04t",
+    "a1_en_b6_d3/u6d3_c05",
+    "a1_en_b6_d3/b6_d3_p2/review"
+   ]
+  },
+  {
    "id": "narrator_a1d1636481",
    "role": "narrator",
    "text": "It's P-A-R-I-S five at mail dot com.",
@@ -12526,6 +15157,66 @@
    ]
   },
   {
+   "id": "narrator_fac061e7a2",
+   "role": "narrator",
+   "text": "juice",
+   "say": "juice",
+   "sources": [
+    "a1_en_b6_d1/vocabulary",
+    "a1_en_b6_d2/u6d2_c10"
+   ]
+  },
+  {
+   "id": "narrator_dc9051c5f3",
+   "role": "narrator",
+   "text": "Juice or water? — Juice, please.",
+   "say": "Juice or water? Juice, please.",
+   "sources": [
+    "a1_en_b6_d1/b6_d1_p3"
+   ]
+  },
+  {
+   "id": "narrator_b4f94422d6",
+   "role": "narrator",
+   "text": "Juice or water? — Water, please.",
+   "say": "Juice or water? Water, please.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c10/review"
+   ]
+  },
+  {
+   "id": "narrator_83356fb992",
+   "role": "narrator",
+   "text": "Juice,",
+   "say": "Juice.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c10",
+    "a1_en_b6_d1/u6d1_c10/review"
+   ]
+  },
+  {
+   "id": "narrator_82d95daf65",
+   "role": "narrator",
+   "text": "Juice, please.",
+   "say": "Juice, please.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c08/review",
+    "a1_en_b6_d1/b6_d1_p3",
+    "a1_en_b6_d8/u6d8_c04/review",
+    "a1_en_b6_d8/u6d8_c07"
+   ]
+  },
+  {
+   "id": "narrator_6738e53a99",
+   "role": "narrator",
+   "text": "Juice? — No, thanks.",
+   "say": "Juice? No, thanks.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c09/review",
+    "a1_en_b6_d1/u6d1_c11"
+   ]
+  },
+  {
    "id": "narrator_b3c4a6e2d6",
    "role": "narrator",
    "text": "key",
@@ -12677,6 +15368,25 @@
    ]
   },
   {
+   "id": "narrator_913500a051",
+   "role": "narrator",
+   "text": "lemons",
+   "say": "lemons",
+   "sources": [
+    "a1_en_b6_d3/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_4f74def2c9",
+   "role": "narrator",
+   "text": "like",
+   "say": "like",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c10",
+    "a1_en_b6_d2/u6d2_c10/review"
+   ]
+  },
+  {
    "id": "narrator_c78a2040e8",
    "role": "narrator",
    "text": "live",
@@ -12758,6 +15468,15 @@
    ]
   },
   {
+   "id": "narrator_24e86339bc",
+   "role": "narrator",
+   "text": "Me like tea.",
+   "say": "Me like tea.",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p2/review"
+   ]
+  },
+  {
    "id": "narrator_174b0cf246",
    "role": "narrator",
    "text": "Me too!",
@@ -12805,6 +15524,41 @@
    ]
   },
   {
+   "id": "narrator_056b6b0137",
+   "role": "narrator",
+   "text": "Milk? — No, thanks. I don't like milk.",
+   "say": "Milk? No, thanks. I don't like milk.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c05",
+    "a1_en_b6_d2/u6d2_c05/review",
+    "a1_en_b6_d2/u6d2_c08",
+    "a1_en_b6_d2/u6d2_c08/review",
+    "a1_en_b6_d2/b6_d2_p1/review"
+   ]
+  },
+  {
+   "id": "narrator_58659d94c8",
+   "role": "narrator",
+   "text": "More bread? — No, thanks. I'm full.",
+   "say": "More bread? No, thanks. I'm full.",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c06/review"
+   ]
+  },
+  {
+   "id": "narrator_99dfe38e6e",
+   "role": "narrator",
+   "text": "More cake? — No, thanks. I'm full.",
+   "say": "More cake? No, thanks. I'm full.",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c09",
+    "a1_en_b6_d6/u6d6_c10",
+    "a1_en_b6_d6/u6d6_c11",
+    "a1_en_b6_d6/b6_d6_p2",
+    "a1_en_b6_exam/u6x_c13"
+   ]
+  },
+  {
    "id": "narrator_1a85767ee7",
    "role": "narrator",
    "text": "More slowly, please",
@@ -12824,6 +15578,28 @@
     "a1_en_b1_v2_d7/d7_c08/review",
     "a1_en_b1_v2_d7/d7_c10",
     "a1_en_b1_v2_d7/d7_c10/review"
+   ]
+  },
+  {
+   "id": "narrator_b56aec55e9",
+   "role": "narrator",
+   "text": "More soup? — No, thanks. I'm full.",
+   "say": "More soup? No, thanks. I'm full.",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c05",
+    "a1_en_b6_d6/u6d6_c06",
+    "a1_en_b6_d6/u6d6_c10/review",
+    "a1_en_b6_d6/u6d6_c11/review",
+    "a1_en_b6_d6/b6_d6_p1"
+   ]
+  },
+  {
+   "id": "narrator_a985071c4e",
+   "role": "narrator",
+   "text": "More tea? — No, thanks. I'm full.",
+   "say": "More tea? No, thanks. I'm full.",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c09/review"
    ]
   },
   {
@@ -12943,7 +15719,9 @@
    "sources": [
     "a1_en_b1_v2_d4/d4_p2/review",
     "a1_en_b4_d2a_2/u4d2b_c07",
-    "a1_en_b4_d2a_2/u4d2b_c07/review"
+    "a1_en_b4_d2a_2/u4d2b_c07/review",
+    "a1_en_b6_d7/u6d7_c07",
+    "a1_en_b6_d7/u6d7_c07/review"
    ]
   },
   {
@@ -12999,6 +15777,111 @@
    "say": "My cup is white.",
    "sources": [
     "a1_en_b5_d8/u5d8_c05/review"
+   ]
+  },
+  {
+   "id": "narrator_881c4fd1d5",
+   "role": "narrator",
+   "text": "My favorite drink are juice.",
+   "say": "My favorite drink are juice.",
+   "sources": [
+    "a1_en_b6_d7/b6_d7_p1/review"
+   ]
+  },
+  {
+   "id": "narrator_1032b87129",
+   "role": "narrator",
+   "text": "My favorite drink is coffee.",
+   "say": "My favorite drink is coffee.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c06/review",
+    "a1_en_b6_d7/u6d7_c09",
+    "a1_en_b6_d7/u6d7_c09/review",
+    "a1_en_b6_d7/b6_d7_p3",
+    "a1_en_b6_d8/u6d8_c11/review"
+   ]
+  },
+  {
+   "id": "narrator_e85d0bb30f",
+   "role": "narrator",
+   "text": "My favorite drink is juice.",
+   "say": "My favorite drink is juice.",
+   "sources": [
+    "a1_en_b6_d7/b6_d7_p1/review"
+   ]
+  },
+  {
+   "id": "narrator_337086d576",
+   "role": "narrator",
+   "text": "My favorite drink is tea.",
+   "say": "My favorite drink is tea.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c04/review",
+    "a1_en_b6_d7/u6d7_c05",
+    "a1_en_b6_d7/u6d7_c05t",
+    "a1_en_b6_d7/b6_d7_p2",
+    "a1_en_b6_d7/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_1df1267e6d",
+   "role": "narrator",
+   "text": "My favorite drink is tea. And you?",
+   "say": "My favorite drink is tea. And you?",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c05",
+    "a1_en_b6_d7/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_dbe52accbd",
+   "role": "narrator",
+   "text": "My favorite drink is water.",
+   "say": "My favorite drink is water.",
+   "sources": [
+    "a1_en_b6_d7/b6_d7_p3/review"
+   ]
+  },
+  {
+   "id": "narrator_004be21a93",
+   "role": "narrator",
+   "text": "My favorite food is cake.",
+   "say": "My favorite food is cake.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c05t",
+    "a1_en_b6_d7/u6d7_c06",
+    "a1_en_b6_d7/b6_d7_p2/review",
+    "a1_en_b6_d7/b6_d7_p3/review"
+   ]
+  },
+  {
+   "id": "narrator_cf75e8349e",
+   "role": "narrator",
+   "text": "My favorite food is pizza!",
+   "say": "My favorite food is pizza.",
+   "sources": [
+    "a1_en_b6_d7/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_5b2550e9d5",
+   "role": "narrator",
+   "text": "My favorite food is pizza.",
+   "say": "My favorite food is pizza.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c09",
+    "a1_en_b6_d7/u6d7_c09/review",
+    "a1_en_b6_d7/b6_d7_p1",
+    "a1_en_b6_d7/b6_d7_p3"
+   ]
+  },
+  {
+   "id": "narrator_3a639b5a73",
+   "role": "narrator",
+   "text": "My favorite food pizza.",
+   "say": "My favorite food pizza.",
+   "sources": [
+    "a1_en_b6_d7/b6_d7_p1"
    ]
   },
   {
@@ -13263,6 +16146,15 @@
    "say": "My pen is green.",
    "sources": [
     "a1_en_b5_d5_2/b5_d5_p3/review"
+   ]
+  },
+  {
+   "id": "narrator_3253bebf0b",
+   "role": "narrator",
+   "text": "My the favorite food is pizza.",
+   "say": "My the favorite food is pizza.",
+   "sources": [
+    "a1_en_b6_d7/b6_d7_p1"
    ]
   },
   {
@@ -13538,7 +16430,8 @@
     "a1_en_b5_d2/u5d2_c10",
     "a1_en_b5_d2/u5d2_c10/review",
     "a1_en_b5_d5_2/u5d5_c26",
-    "a1_en_b5_d5_2/u5d5_c26/review"
+    "a1_en_b5_d5_2/u5d5_c26/review",
+    "a1_en_b6_d6/u6d6_c08"
    ]
   },
   {
@@ -13580,6 +16473,15 @@
     "a1_en_b3_d7/u3d7_c07/review",
     "a1_en_b3_d7/vocabulary",
     "a1_en_b3_d7_2/b3_d7_p1"
+   ]
+  },
+  {
+   "id": "narrator_7c1bfbc00c",
+   "role": "narrator",
+   "text": "No, I not.",
+   "say": "No, I not.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c07/review"
    ]
   },
   {
@@ -13827,12 +16729,150 @@
    ]
   },
   {
+   "id": "narrator_0eaa27a6be",
+   "role": "narrator",
+   "text": "No, thanks.",
+   "say": "No, thanks.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c07",
+    "a1_en_b6_d1/u6d1_c07t",
+    "a1_en_b6_d1/u6d1_c08",
+    "a1_en_b6_d1/u6d1_c08/review",
+    "a1_en_b6_d1/u6d1_c09"
+   ]
+  },
+  {
+   "id": "narrator_7b3c5570e8",
+   "role": "narrator",
+   "text": "No, thanks. I don't like milk.",
+   "say": "No, thanks. I don't like milk.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c05",
+    "a1_en_b6_d2/u6d2_c05/review",
+    "a1_en_b6_d2/b6_d2_p1/review",
+    "a1_en_b6_d8/u6d8_c05",
+    "a1_en_b6_exam/u6x_c04"
+   ]
+  },
+  {
+   "id": "narrator_3bdcf7fc03",
+   "role": "narrator",
+   "text": "No, thanks. I don't like sugar.",
+   "say": "No, thanks. I don't like sugar.",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c05/review"
+   ]
+  },
+  {
+   "id": "narrator_97ccac91d3",
+   "role": "narrator",
+   "text": "No, thanks. I full.",
+   "say": "No, thanks. I full.",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c09",
+    "a1_en_b6_d8/u6d8_c09/review"
+   ]
+  },
+  {
+   "id": "narrator_f82f4e006f",
+   "role": "narrator",
+   "text": "No, thanks. I have full.",
+   "say": "No, thanks. I have full.",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c06",
+    "a1_en_b6_d6/u6d6_c06/review"
+   ]
+  },
+  {
+   "id": "narrator_563c3a1a57",
+   "role": "narrator",
+   "text": "No, thanks. I not like milk.",
+   "say": "No, thanks. I not like milk.",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p1/review",
+    "a1_en_b6_d8/u6d8_c05"
+   ]
+  },
+  {
+   "id": "narrator_db66d61a55",
+   "role": "narrator",
+   "text": "No, thanks. I not like sugar.",
+   "say": "No, thanks. I not like sugar.",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c05/review"
+   ]
+  },
+  {
+   "id": "narrator_866dca36ee",
+   "role": "narrator",
+   "text": "No, thanks. I'm full.",
+   "say": "No, thanks. I'm full.",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c06",
+    "a1_en_b6_d6/u6d6_c06/review",
+    "a1_en_b6_d6/u6d6_c07/review",
+    "a1_en_b6_d6/u6d6_c09",
+    "a1_en_b6_d6/u6d6_c09/review"
+   ]
+  },
+  {
+   "id": "narrator_2a99a0365f",
+   "role": "narrator",
+   "text": "No, thanks. I'm hungry.",
+   "say": "No, thanks. I'm hungry.",
+   "sources": [
+    "a1_en_b6_d6/b6_d6_p2/review"
+   ]
+  },
+  {
+   "id": "narrator_5de8e224b3",
+   "role": "narrator",
+   "text": "No, thanks. I'm not like milk.",
+   "say": "No, thanks. I'm not like milk.",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p1/review",
+    "a1_en_b6_d8/u6d8_c05"
+   ]
+  },
+  {
+   "id": "narrator_e473a04518",
+   "role": "narrator",
+   "text": "No, thanks. I'm not like sugar.",
+   "say": "No, thanks. I'm not like sugar.",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c05/review"
+   ]
+  },
+  {
    "id": "narrator_372e8ec825",
    "role": "narrator",
    "text": "No, thirty. Three, zero.",
    "say": "No, thirty. Three, zero.",
    "sources": [
     "a1_en_b2_d7b/u2d7b_c14"
+   ]
+  },
+  {
+   "id": "narrator_0b92f18ec8",
+   "role": "narrator",
+   "text": "No.",
+   "say": "No.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c07t",
+    "a1_en_b6_d1/b6_d1_p2",
+    "a1_en_b6_d1/b6_d1_p2/review",
+    "a1_en_b6_d5/u6d5_c08",
+    "a1_en_b6_d5/u6d5_c08/review"
+   ]
+  },
+  {
+   "id": "narrator_94cb5863ed",
+   "role": "narrator",
+   "text": "No. I'm full.",
+   "say": "No. I'm full.",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c06",
+    "a1_en_b6_d6/u6d6_c06/review"
    ]
   },
   {
@@ -13928,6 +16968,37 @@
    "say": "Oh five five, two eight one Is that right?",
    "sources": [
     "a1_en_b2_d2_2/u2d2_c09"
+   ]
+  },
+  {
+   "id": "narrator_93b7f8437b",
+   "role": "narrator",
+   "text": "Oh, I like tea.",
+   "say": "Oh, I like tea.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c03"
+   ]
+  },
+  {
+   "id": "narrator_2fff257642",
+   "role": "narrator",
+   "text": "Oh, it's delicious!",
+   "say": "Oh, it's delicious.",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c03",
+    "a1_en_b6_d6/u6d6_c04",
+    "a1_en_b6_d6/u6d6_c04/review",
+    "a1_en_b6_d6/u6d6_c07",
+    "a1_en_b6_d6/b6_d6_p1/review"
+   ]
+  },
+  {
+   "id": "narrator_90cc49490a",
+   "role": "narrator",
+   "text": "Oh! I like apples.",
+   "say": "Oh. I like apples.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c03"
    ]
   },
   {
@@ -14032,6 +17103,33 @@
    ]
   },
   {
+   "id": "narrator_d33d87ee66",
+   "role": "narrator",
+   "text": "Oranges or bananas? — Bananas, please.",
+   "say": "Oranges or bananas? Bananas, please.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c11/review"
+   ]
+  },
+  {
+   "id": "narrator_20460c09c2",
+   "role": "narrator",
+   "text": "Oranges or lemons? — Oranges, please.",
+   "say": "Oranges or lemons? Oranges, please.",
+   "sources": [
+    "a1_en_b6_d3/b6_d3_p3/review"
+   ]
+  },
+  {
+   "id": "narrator_fa336683a2",
+   "role": "narrator",
+   "text": "Oranges, please.",
+   "say": "Oranges, please.",
+   "sources": [
+    "a1_en_b6_d3/b6_d3_p3/review"
+   ]
+  },
+  {
    "id": "narrator_83b01840ef",
    "role": "narrator",
    "text": "P",
@@ -14129,6 +17227,17 @@
    ]
   },
   {
+   "id": "narrator_3e31c728f8",
+   "role": "narrator",
+   "text": "pizza",
+   "say": "pizza",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c07/review",
+    "a1_en_b6_d7/b6_d7_p4",
+    "a1_en_b6_d7/vocabulary"
+   ]
+  },
+  {
    "id": "narrator_ed0b355413",
    "role": "narrator",
    "text": "please",
@@ -14139,6 +17248,33 @@
     "a1_en_b1_v2_d5/d5_c08/review",
     "a1_en_b1_v2_d5/d5_c09",
     "a1_en_b1_v2_d5/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_e66fc14950",
+   "role": "narrator",
+   "text": "Please, cheese.",
+   "say": "Please, cheese.",
+   "sources": [
+    "a1_en_b6_d4/b6_d4_p2/review"
+   ]
+  },
+  {
+   "id": "narrator_40342c7dbb",
+   "role": "narrator",
+   "text": "Please, coffee.",
+   "say": "Please, coffee.",
+   "sources": [
+    "a1_en_b6_d1/b6_d1_p1"
+   ]
+  },
+  {
+   "id": "narrator_84706083d6",
+   "role": "narrator",
+   "text": "Please, water.",
+   "say": "Please, water.",
+   "sources": [
+    "a1_en_b6_d1/b6_d1_p1/review"
    ]
   },
   {
@@ -14307,6 +17443,33 @@
     "a1_en_b2_d3a/u2d3a_c13/review",
     "a1_en_b2_d3b/u2d3b_c12",
     "a1_en_b2_d3b/u2d3b_c12/review"
+   ]
+  },
+  {
+   "id": "narrator_76559fc987",
+   "role": "narrator",
+   "text": "salad",
+   "say": "salad",
+   "sources": [
+    "a1_en_b6_d5/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_502c6295fb",
+   "role": "narrator",
+   "text": "salad,",
+   "say": "salad.",
+   "sources": [
+    "a1_en_b6_exam/u6x_c11"
+   ]
+  },
+  {
+   "id": "narrator_682f138cc3",
+   "role": "narrator",
+   "text": "sandwich",
+   "say": "sandwich",
+   "sources": [
+    "a1_en_b6_d5/vocabulary"
    ]
   },
   {
@@ -15107,6 +18270,27 @@
    ]
   },
   {
+   "id": "narrator_d6d4fbd3b9",
+   "role": "narrator",
+   "text": "soup",
+   "say": "soup",
+   "sources": [
+    "a1_en_b6_d6/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_9326273ad5",
+   "role": "narrator",
+   "text": "Soup? — Yes, please. I'm hungry.",
+   "say": "Soup? Yes, please. I'm hungry.",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c02",
+    "a1_en_b6_d6/u6d6_c02/review",
+    "a1_en_b6_d6/b6_d6_p2/review",
+    "a1_en_b6_d6/vocabulary"
+   ]
+  },
+  {
    "id": "narrator_d7616b837b",
    "role": "narrator",
    "text": "speak",
@@ -15139,6 +18323,36 @@
     "a1_en_b4_d7/u4d7_c07",
     "a1_en_b4_d7/u4d7_c07/review",
     "a1_en_b4_d7/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_82f7afb784",
+   "role": "narrator",
+   "text": "sugar",
+   "say": "sugar",
+   "sources": [
+    "a1_en_b6_d2/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_23e9585356",
+   "role": "narrator",
+   "text": "Sugar? — No, thanks. I don't like sugar.",
+   "say": "Sugar? No, thanks. I don't like sugar.",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p2",
+    "a1_en_b6_d8/u6d8_c05/review"
+   ]
+  },
+  {
+   "id": "narrator_27dbe12df4",
+   "role": "narrator",
+   "text": "Sugar? — Yes, please. I like sugar.",
+   "say": "Sugar? Yes, please. I like sugar.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c09",
+    "a1_en_b6_d2/u6d2_c09/review",
+    "a1_en_b6_d2/vocabulary"
    ]
   },
   {
@@ -15250,7 +18464,49 @@
    "text": "tea",
    "say": "tea",
    "sources": [
-    "a1_en_b2_d1a/u2d1a_c09/review"
+    "a1_en_b2_d1a/u2d1a_c09/review",
+    "a1_en_b6_d2/u6d2_c10/review",
+    "a1_en_b6_d7/b6_d7_p4/review"
+   ]
+  },
+  {
+   "id": "narrator_1faef66c55",
+   "role": "narrator",
+   "text": "Tea or coffee?",
+   "say": "Tea or coffee?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c03",
+    "a1_en_b6_d1/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_255ae6a606",
+   "role": "narrator",
+   "text": "Tea or coffee? — Coffee, please.",
+   "say": "Tea or coffee? Coffee, please.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c05",
+    "a1_en_b6_d1/u6d1_c06",
+    "a1_en_b6_d1/b6_d1_p1",
+    "a1_en_b6_d1/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_ea077a078c",
+   "role": "narrator",
+   "text": "Tea or coffee? — Tea, please.",
+   "say": "Tea or coffee? Tea, please.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c06/review"
+   ]
+  },
+  {
+   "id": "narrator_3f815b7d3a",
+   "role": "narrator",
+   "text": "Tea or water? — Water, please. I'm thirsty.",
+   "say": "Tea or water? Water, please. I'm thirsty.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c10/review"
    ]
   },
   {
@@ -15262,7 +18518,8 @@
     "a1_en_b1_v2_d5/d5_c05b",
     "a1_en_b1_v2_d5/d5_c05bt",
     "a1_en_b1_v2_d5/d5_c08",
-    "a1_en_b1_v2_d5/vocabulary"
+    "a1_en_b1_v2_d5/vocabulary",
+    "a1_en_b6_d1/u6d1_c06/review"
    ]
   },
   {
@@ -15272,6 +18529,16 @@
    "say": "Tea, please. Thanks.",
    "sources": [
     "a1_en_b1_v2_d5/d5_c08"
+   ]
+  },
+  {
+   "id": "narrator_c607686fc2",
+   "role": "narrator",
+   "text": "Tea? — No, thanks.",
+   "say": "Tea? No, thanks.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c07",
+    "a1_en_b6_d1/vocabulary"
    ]
   },
   {
@@ -15371,6 +18638,27 @@
    "say": "Tessa",
    "sources": [
     "a1_en_b5_d3_2/u5d3_c27/review"
+   ]
+  },
+  {
+   "id": "narrator_5d33a14bf1",
+   "role": "narrator",
+   "text": "Tessa, tea or coffee?",
+   "say": "Tessa, tea or coffee?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c03",
+    "a1_en_b6_d1/u6d1_c04",
+    "a1_en_b6_d1/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_e20e8bff65",
+   "role": "narrator",
+   "text": "Tessa, water? — No, thanks.",
+   "say": "Tessa, water? No, thanks.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c09",
+    "a1_en_b6_d1/vocabulary"
    ]
   },
   {
@@ -15556,7 +18844,10 @@
    "say": "thanks.",
    "sources": [
     "a1_en_b1_v2_d5/d5_c09",
-    "a1_en_b1_v2_d5/d5_c09/review"
+    "a1_en_b1_v2_d5/d5_c09/review",
+    "a1_en_b6_d6/u6d6_c08",
+    "a1_en_b6_d6/u6d6_c08/review",
+    "a1_en_b6_d8/u6d8_c12"
    ]
   },
   {
@@ -15575,6 +18866,19 @@
    "say": "that's",
    "sources": [
     "a1_en_b2_d2_2/u2d2_c11"
+   ]
+  },
+  {
+   "id": "narrator_746797ead3",
+   "role": "narrator",
+   "text": "That's all, thanks.",
+   "say": "That's all, thanks.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c06",
+    "a1_en_b6_d5/u6d5_c07",
+    "a1_en_b6_d5/u6d5_c07/review",
+    "a1_en_b6_d5/u6d5_c08",
+    "a1_en_b6_d5/u6d5_c08/review"
    ]
   },
   {
@@ -16654,6 +19958,102 @@
    ]
   },
   {
+   "id": "narrator_7045ac0d18",
+   "role": "narrator",
+   "text": "water",
+   "say": "water",
+   "sources": [
+    "a1_en_b6_d1/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_b3e2f621bf",
+   "role": "narrator",
+   "text": "Water or juice?",
+   "say": "Water or juice?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c04/review"
+   ]
+  },
+  {
+   "id": "narrator_9ae00d6ee6",
+   "role": "narrator",
+   "text": "Water or juice? — Juice, please.",
+   "say": "Water or juice? Juice, please.",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c04/review"
+   ]
+  },
+  {
+   "id": "narrator_ffa226417e",
+   "role": "narrator",
+   "text": "Water or juice? — Water, please.",
+   "say": "Water or juice? Water, please.",
+   "sources": [
+    "a1_en_b6_d1/b6_d1_p1/review"
+   ]
+  },
+  {
+   "id": "narrator_78d89b5f7e",
+   "role": "narrator",
+   "text": "Water or juice? — Water, please. I'm thirsty.",
+   "say": "Water or juice? Water, please. I'm thirsty.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c10"
+   ]
+  },
+  {
+   "id": "narrator_0622fcd15f",
+   "role": "narrator",
+   "text": "Water,",
+   "say": "Water.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c10/review"
+   ]
+  },
+  {
+   "id": "narrator_53cc4c8b96",
+   "role": "narrator",
+   "text": "Water, please.",
+   "say": "Water, please.",
+   "sources": [
+    "a1_en_b6_d1/b6_d1_p1/review",
+    "a1_en_b6_d4/b6_d4_p3",
+    "a1_en_b6_d5/u6d5_c10/review"
+   ]
+  },
+  {
+   "id": "narrator_d1d12a1d72",
+   "role": "narrator",
+   "text": "Water, please. I'm thirsty.",
+   "say": "Water, please. I'm thirsty.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c10",
+    "a1_en_b6_d4/u6d4_c10/review"
+   ]
+  },
+  {
+   "id": "narrator_7d6d6504ca",
+   "role": "narrator",
+   "text": "Water? — No, thanks.",
+   "say": "Water? No, thanks.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c08/review",
+    "a1_en_b6_d1/b6_d1_p2",
+    "a1_en_b6_d1/b6_d1_p3/review",
+    "a1_en_b6_exam/u6x_c03"
+   ]
+  },
+  {
+   "id": "narrator_539c1d96a9",
+   "role": "narrator",
+   "text": "Water? — Yes, please. I'm thirsty.",
+   "say": "Water? Yes, please. I'm thirsty.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c08/review"
+   ]
+  },
+  {
    "id": "narrator_3fb1494ea9",
    "role": "narrator",
    "text": "welcome",
@@ -16950,6 +20350,15 @@
    ]
   },
   {
+   "id": "narrator_c7a738e245",
+   "role": "narrator",
+   "text": "What your favorite food?",
+   "say": "What your favorite food?",
+   "sources": [
+    "a1_en_b6_d7/b6_d7_p2/review"
+   ]
+  },
+  {
    "id": "narrator_bc4884ad82",
    "role": "narrator",
    "text": "what's",
@@ -17198,6 +20607,29 @@
    ]
   },
   {
+   "id": "narrator_6ba43753f9",
+   "role": "narrator",
+   "text": "What's this? — It's an apple.",
+   "say": "What's this? It's an apple.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c05/review",
+    "a1_en_b6_d3/u6d3_c09/review",
+    "a1_en_b6_d3/b6_d3_p2"
+   ]
+  },
+  {
+   "id": "narrator_845605f0c2",
+   "role": "narrator",
+   "text": "What's this? — It's an orange.",
+   "say": "What's this? It's an orange.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c04",
+    "a1_en_b6_d3/u6d3_c05",
+    "a1_en_b6_d3/b6_d3_p2/review",
+    "a1_en_b6_d3/vocabulary"
+   ]
+  },
+  {
    "id": "narrator_f618e7cd48",
    "role": "narrator",
    "text": "What's this? — It's an umbrella.",
@@ -17249,6 +20681,15 @@
    ]
   },
   {
+   "id": "narrator_e246f25e90",
+   "role": "narrator",
+   "text": "What's you favorite drink?",
+   "say": "What's you favorite drink?",
+   "sources": [
+    "a1_en_b6_d7/b6_d7_p2"
+   ]
+  },
+  {
    "id": "narrator_48550acec3",
    "role": "narrator",
    "text": "What's your email?",
@@ -17268,6 +20709,122 @@
    "say": "What's your email? It's K, B at mail dot com.",
    "sources": [
     "a1_en_b2_d8/u2d8_c07/review"
+   ]
+  },
+  {
+   "id": "narrator_769d85340c",
+   "role": "narrator",
+   "text": "What's your favorite drink?",
+   "say": "What's your favorite drink?",
+   "sources": [
+    "a1_en_b6_d7/b6_d7_p2"
+   ]
+  },
+  {
+   "id": "narrator_337b3870a8",
+   "role": "narrator",
+   "text": "What's your favorite drink? — Coffee!",
+   "say": "What's your favorite drink? Coffee.",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c13"
+   ]
+  },
+  {
+   "id": "narrator_d129bd8af2",
+   "role": "narrator",
+   "text": "What's your favorite drink? — My favorite drink is coffee.",
+   "say": "What's your favorite drink? My favorite drink is coffee.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c07",
+    "a1_en_b6_d7/u6d7_c09",
+    "a1_en_b6_d8/u6d8_c11/review"
+   ]
+  },
+  {
+   "id": "narrator_f35dfb2fc6",
+   "role": "narrator",
+   "text": "What's your favorite drink? — My favorite drink is juice.",
+   "say": "What's your favorite drink? My favorite drink is juice.",
+   "sources": [
+    "a1_en_b6_d7/b6_d7_p1/review"
+   ]
+  },
+  {
+   "id": "narrator_055375d8ce",
+   "role": "narrator",
+   "text": "What's your favorite drink? — My favorite drink is tea.",
+   "say": "What's your favorite drink? My favorite drink is tea.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c11/review",
+    "a1_en_b6_d7/b6_d7_p4/review",
+    "a1_en_b6_d8/u6d8_c07/review",
+    "a1_en_b6_d8/u6d8_c11"
+   ]
+  },
+  {
+   "id": "narrator_b3fd5790a4",
+   "role": "narrator",
+   "text": "What's your favorite drink? — My favorite drink is water.",
+   "say": "What's your favorite drink? My favorite drink is water.",
+   "sources": [
+    "a1_en_b6_d7/b6_d7_p3/review"
+   ]
+  },
+  {
+   "id": "narrator_4de255833d",
+   "role": "narrator",
+   "text": "What's your favorite drink? — Tea!",
+   "say": "What's your favorite drink? Tea.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c08",
+    "a1_en_b6_d7/b6_d7_p2"
+   ]
+  },
+  {
+   "id": "narrator_d4b5e62bf7",
+   "role": "narrator",
+   "text": "What's your favorite food?",
+   "say": "What's your favorite food?",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c03",
+    "a1_en_b6_d7/u6d7_c05t",
+    "a1_en_b6_d7/b6_d7_p2/review",
+    "a1_en_b6_d7/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_0e51ba469c",
+   "role": "narrator",
+   "text": "What's your favorite food? — Cake!",
+   "say": "What's your favorite food? Cake.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c03",
+    "a1_en_b6_d7/u6d7_c04",
+    "a1_en_b6_d7/u6d7_c08/review",
+    "a1_en_b6_d7/b6_d7_p2/review",
+    "a1_en_b6_d7/vocabulary"
+   ]
+  },
+  {
+   "id": "narrator_471528b23d",
+   "role": "narrator",
+   "text": "What's your favorite food? — My favorite food is pizza.",
+   "say": "What's your favorite food? My favorite food is pizza.",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c07/review",
+    "a1_en_b6_d7/u6d7_c09/review",
+    "a1_en_b6_d7/u6d7_c11",
+    "a1_en_b6_d7/b6_d7_p1",
+    "a1_en_b6_d7/b6_d7_p4"
+   ]
+  },
+  {
+   "id": "narrator_d6c5c4a553",
+   "role": "narrator",
+   "text": "What's your favorite food? — Soup!",
+   "say": "What's your favorite food? Soup.",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c13/review"
    ]
   },
   {
@@ -18728,7 +22285,10 @@
    "say": "Yes.",
    "sources": [
     "a1_en_b5_d5_2/u5d5_c26",
-    "a1_en_b5_d5_2/u5d5_c26/review"
+    "a1_en_b5_d5_2/u5d5_c26/review",
+    "a1_en_b6_d1/u6d1_c10",
+    "a1_en_b6_d1/u6d1_c10/review",
+    "a1_en_b6_d2/u6d2_c10"
    ]
   },
   {
@@ -18738,6 +22298,26 @@
    "say": "Yes, a little.",
    "sources": [
     "a1_en_b3_d8/u3d8_c11"
+   ]
+  },
+  {
+   "id": "narrator_56746a835c",
+   "role": "narrator",
+   "text": "Yes, a salad, please.",
+   "say": "Yes, a salad, please.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c10/review",
+    "a1_en_b6_d5/u6d5_c12"
+   ]
+  },
+  {
+   "id": "narrator_466d29fec2",
+   "role": "narrator",
+   "text": "Yes, a sandwich, please.",
+   "say": "Yes, a sandwich, please.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c12/review",
+    "a1_en_b6_d5/b6_d5_p3/review"
    ]
   },
   {
@@ -18767,6 +22347,25 @@
    ]
   },
   {
+   "id": "narrator_fb121c2b09",
+   "role": "narrator",
+   "text": "Yes, I am. I'm hungry.",
+   "say": "Yes, I am. I'm hungry.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c02",
+    "a1_en_b6_exam/u6x_c07"
+   ]
+  },
+  {
+   "id": "narrator_a73fb18ef4",
+   "role": "narrator",
+   "text": "Yes, I am. I'm thirsty.",
+   "say": "Yes, I am. I'm thirsty.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c02/review"
+   ]
+  },
+  {
    "id": "narrator_ca0ace2c2c",
    "role": "narrator",
    "text": "Yes, I do.",
@@ -18789,6 +22388,34 @@
    ]
   },
   {
+   "id": "narrator_609a706864",
+   "role": "narrator",
+   "text": "Yes, I do. Here you go.",
+   "say": "Yes, I do. Here you go.",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c02",
+    "a1_en_b6_d1/u6d1_c02/review"
+   ]
+  },
+  {
+   "id": "narrator_31cd35d54f",
+   "role": "narrator",
+   "text": "Yes, I do. I like apples.",
+   "say": "Yes, I do. I like apples.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c06"
+   ]
+  },
+  {
+   "id": "narrator_9db03d684f",
+   "role": "narrator",
+   "text": "Yes, I do. I like oranges.",
+   "say": "Yes, I do. I like oranges.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c06/review"
+   ]
+  },
+  {
    "id": "narrator_cc4a0292db",
    "role": "narrator",
    "text": "Yes, I do. I speak Azerbaijani and a little English.",
@@ -18805,6 +22432,18 @@
    "say": "Yes, I do. I speak Azerbaijani and a little Turkish.",
    "sources": [
     "a1_en_b3_d7_2/u3d7_c09/review"
+   ]
+  },
+  {
+   "id": "narrator_48e1fc0bb1",
+   "role": "narrator",
+   "text": "Yes, I do. It's delicious!",
+   "say": "Yes, I do. It's delicious.",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c09",
+    "a1_en_b6_d6/u6d6_c09/review",
+    "a1_en_b6_d8/u6d8_c08",
+    "a1_en_b6_d8/u6d8_c08/review"
    ]
   },
   {
@@ -18852,6 +22491,25 @@
    "sources": [
     "a1_en_b5_d7/b5_d7_p2/review",
     "a1_en_b5_d7/b5_d7_p3/review"
+   ]
+  },
+  {
+   "id": "narrator_cecbe403e4",
+   "role": "narrator",
+   "text": "Yes, I like.",
+   "say": "Yes, I like.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c07",
+    "a1_en_b6_d2/b6_d2_p1"
+   ]
+  },
+  {
+   "id": "narrator_f7a89a5fb7",
+   "role": "narrator",
+   "text": "Yes, I'm full.",
+   "say": "Yes, I'm full.",
+   "sources": [
+    "a1_en_b6_d6/b6_d6_p2"
    ]
   },
   {
@@ -18950,6 +22608,98 @@
    ]
   },
   {
+   "id": "narrator_8337542be1",
+   "role": "narrator",
+   "text": "Yes, please.",
+   "say": "Yes, please.",
+   "sources": [
+    "a1_en_b6_d1/b6_d1_p1",
+    "a1_en_b6_d1/b6_d1_p1/review",
+    "a1_en_b6_d2/b6_d2_p3/review",
+    "a1_en_b6_d4/b6_d4_p2/review",
+    "a1_en_b6_d4/b6_d4_p3/review"
+   ]
+  },
+  {
+   "id": "narrator_5bdcfe5374",
+   "role": "narrator",
+   "text": "Yes, please. I have hungry.",
+   "say": "Yes, please. I have hungry.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c08"
+   ]
+  },
+  {
+   "id": "narrator_8667e66991",
+   "role": "narrator",
+   "text": "Yes, please. I have thirsty.",
+   "say": "Yes, please. I have thirsty.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c08/review"
+   ]
+  },
+  {
+   "id": "narrator_8003921e9c",
+   "role": "narrator",
+   "text": "Yes, please. I hungry.",
+   "say": "Yes, please. I hungry.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c08"
+   ]
+  },
+  {
+   "id": "narrator_cb42bedb37",
+   "role": "narrator",
+   "text": "Yes, please. I like sugar.",
+   "say": "Yes, please. I like sugar.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c09",
+    "a1_en_b6_d2/u6d2_c09/review"
+   ]
+  },
+  {
+   "id": "narrator_846d4df0c0",
+   "role": "narrator",
+   "text": "Yes, please. I thirsty.",
+   "say": "Yes, please. I thirsty.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c08/review"
+   ]
+  },
+  {
+   "id": "narrator_d1d154f5cd",
+   "role": "narrator",
+   "text": "Yes, please. I'm full.",
+   "say": "Yes, please. I'm full.",
+   "sources": [
+    "a1_en_b6_d6/b6_d6_p2/review",
+    "a1_en_b6_d8/u6d8_c09",
+    "a1_en_b6_d8/u6d8_c09/review"
+   ]
+  },
+  {
+   "id": "narrator_fe9f8a9029",
+   "role": "narrator",
+   "text": "Yes, please. I'm hungry.",
+   "say": "Yes, please. I'm hungry.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c07",
+    "a1_en_b6_d4/u6d4_c07/review",
+    "a1_en_b6_d4/u6d4_c08",
+    "a1_en_b6_d6/u6d6_c02",
+    "a1_en_b6_d6/u6d6_c02/review"
+   ]
+  },
+  {
+   "id": "narrator_3f05ac6d26",
+   "role": "narrator",
+   "text": "Yes, please. I'm thirsty.",
+   "say": "Yes, please. I'm thirsty.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c08/review"
+   ]
+  },
+  {
    "id": "narrator_e4790cd3f3",
    "role": "narrator",
    "text": "Yes, she is.",
@@ -18976,6 +22726,15 @@
    ]
   },
   {
+   "id": "narrator_2fac01b112",
+   "role": "narrator",
+   "text": "Yes, water, please.",
+   "say": "Yes, water, please.",
+   "sources": [
+    "a1_en_b6_d5/b6_d5_p2/review"
+   ]
+  },
+  {
    "id": "narrator_6b522fdd6c",
    "role": "narrator",
    "text": "Yes, you are.",
@@ -18985,6 +22744,24 @@
     "a1_en_b3_d4/u3d4_c05/review",
     "a1_en_b3_d4_2/b3_d4_p1",
     "a1_en_b3_d4_2/b3_d4_p1/review"
+   ]
+  },
+  {
+   "id": "narrator_fa0e089450",
+   "role": "narrator",
+   "text": "Yes! It's delicious!",
+   "say": "Yes. It's delicious.",
+   "sources": [
+    "a1_en_b6_d6/b6_d6_p3"
+   ]
+  },
+  {
+   "id": "narrator_f2f559c03f",
+   "role": "narrator",
+   "text": "Yes.",
+   "say": "Yes.",
+   "sources": [
+    "a1_en_b6_d5/b6_d5_p2/review"
    ]
   },
   {
@@ -19225,6 +23002,28 @@
    ]
   },
   {
+   "id": "strangerF_2f7654a176",
+   "role": "strangerF",
+   "text": "Anything else?",
+   "say": "Anything else?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c10",
+    "a1_en_b6_d5/u6d5_c10/review",
+    "a1_en_b6_d5/u6d5_c12",
+    "a1_en_b6_d5/u6d5_c12/review",
+    "a1_en_b6_d5/b6_d5_p3"
+   ]
+  },
+  {
+   "id": "strangerF_3bb0fc0f15",
+   "role": "strangerF",
+   "text": "Apples or bananas?",
+   "say": "Apples or bananas?",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c11"
+   ]
+  },
+  {
    "id": "strangerF_0df1ac47f8",
    "role": "strangerF",
    "text": "Are you Azerbaijani?",
@@ -19296,6 +23095,26 @@
    ]
   },
   {
+   "id": "strangerF_504f605118",
+   "role": "strangerF",
+   "text": "Are you hungry?",
+   "say": "Are you hungry?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c10",
+    "a1_en_b6_d5/b6_d5_p3",
+    "a1_en_b6_exam/u6x_c07"
+   ]
+  },
+  {
+   "id": "strangerF_032527c2fe",
+   "role": "strangerF",
+   "text": "Are you thirsty?",
+   "say": "Are you thirsty?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c02/review"
+   ]
+  },
+  {
    "id": "strangerF_9235c665ad",
    "role": "strangerF",
    "text": "B, B, C.",
@@ -19332,6 +23151,25 @@
    ]
   },
   {
+   "id": "strangerF_94a4e0ff01",
+   "role": "strangerF",
+   "text": "Bread or cheese?",
+   "say": "Bread or cheese?",
+   "sources": [
+    "a1_en_b6_d4/b6_d4_p2/review"
+   ]
+  },
+  {
+   "id": "strangerF_dee911c471",
+   "role": "strangerF",
+   "text": "Bread?",
+   "say": "Bread?",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c07",
+    "a1_en_b6_d4/u6d4_c07/review"
+   ]
+  },
+  {
    "id": "strangerF_680f02e82a",
    "role": "strangerF",
    "text": "Bye!",
@@ -19349,6 +23187,15 @@
    "say": "C, N, N.",
    "sources": [
     "a1_en_b2_d3b/u2d3b_c15"
+   ]
+  },
+  {
+   "id": "strangerF_4af692f6ea",
+   "role": "strangerF",
+   "text": "Cake?",
+   "say": "Cake?",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c09"
    ]
   },
   {
@@ -19389,12 +23236,68 @@
    ]
   },
   {
+   "id": "strangerF_d4810df270",
+   "role": "strangerF",
+   "text": "Can I have a salad, please? Tea, please. That's all, thanks.",
+   "say": "Can I have a salad, please? Tea, please. That's all, thanks.",
+   "sources": [
+    "a1_en_b6_d5/b6_d5_p4/review"
+   ]
+  },
+  {
+   "id": "strangerF_0cd4e5ed90",
+   "role": "strangerF",
+   "text": "Can I have a sandwich, please? Water, please. That's all, thanks.",
+   "say": "Can I have a sandwich, please? Water, please. That's all, thanks.",
+   "sources": [
+    "a1_en_b6_d5/b6_d5_p4"
+   ]
+  },
+  {
    "id": "strangerF_dd6d626a2c",
    "role": "strangerF",
    "text": "Can you spell it, please?",
    "say": "Can you spell it, please?",
    "sources": [
     "a1_en_b2_d4_2/u2d4_c09/review"
+   ]
+  },
+  {
+   "id": "strangerF_af9f83e26d",
+   "role": "strangerF",
+   "text": "Cheese?",
+   "say": "Cheese?",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c08"
+   ]
+  },
+  {
+   "id": "strangerF_c4371a3aac",
+   "role": "strangerF",
+   "text": "Coffee or tea?",
+   "say": "Coffee or tea?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c10",
+    "a1_en_b6_exam/u6x_c02"
+   ]
+  },
+  {
+   "id": "strangerF_f323c8c940",
+   "role": "strangerF",
+   "text": "Coffee?",
+   "say": "Coffee?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c11/review",
+    "a1_en_b6_d1/b6_d1_p2/review"
+   ]
+  },
+  {
+   "id": "strangerF_d6fdce0c84",
+   "role": "strangerF",
+   "text": "Coffee. OK! Anything else?",
+   "say": "Coffee. OK. Anything else?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c05/review"
    ]
   },
   {
@@ -19481,6 +23384,51 @@
    "sources": [
     "a1_en_b4_d8/u4d8_c09",
     "a1_en_b4_exam/u4x_c08"
+   ]
+  },
+  {
+   "id": "strangerF_239086fb95",
+   "role": "strangerF",
+   "text": "Do you like apples?",
+   "say": "Do you like apples?",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c06"
+   ]
+  },
+  {
+   "id": "strangerF_e56d438dfa",
+   "role": "strangerF",
+   "text": "Do you like coffee?",
+   "say": "Do you like coffee?",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p1"
+   ]
+  },
+  {
+   "id": "strangerF_fa28b8ac10",
+   "role": "strangerF",
+   "text": "Do you like oranges?",
+   "say": "Do you like oranges?",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c06/review"
+   ]
+  },
+  {
+   "id": "strangerF_dfb6187c82",
+   "role": "strangerF",
+   "text": "Do you like the sandwich?",
+   "say": "Do you like the sandwich?",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c08"
+   ]
+  },
+  {
+   "id": "strangerF_c0da8b3e04",
+   "role": "strangerF",
+   "text": "Do you like the soup?",
+   "say": "Do you like the soup?",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c08/review"
    ]
   },
   {
@@ -19866,6 +23814,26 @@
    ]
   },
   {
+   "id": "strangerF_b6737f2080",
+   "role": "strangerF",
+   "text": "Great!",
+   "say": "Great.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c02",
+    "a1_en_b6_exam/u6x_c07"
+   ]
+  },
+  {
+   "id": "strangerF_0965c0e03a",
+   "role": "strangerF",
+   "text": "Great! 😄",
+   "say": "Great.",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c08",
+    "a1_en_b6_d8/u6d8_c08/review"
+   ]
+  },
+  {
    "id": "strangerF_0cd613faff",
    "role": "strangerF",
    "text": "H, K, G.",
@@ -19949,6 +23917,24 @@
     "a1_en_b3_d4_2/u3d4_c11/review",
     "a1_en_b4_d1/u4d1_c07/review",
     "a1_en_b5_d8/u5d8_c08/review"
+   ]
+  },
+  {
+   "id": "strangerF_8bae29ec19",
+   "role": "strangerF",
+   "text": "Hello! Are you hungry?",
+   "say": "Hello. Are you hungry?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c02"
+   ]
+  },
+  {
+   "id": "strangerF_67d9a2df40",
+   "role": "strangerF",
+   "text": "Hello! Coffee or tea?",
+   "say": "Hello. Coffee or tea?",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c04"
    ]
   },
   {
@@ -20143,7 +24129,21 @@
    "say": "Here you go.",
    "sources": [
     "a1_en_b5_d8/u5d8_c04",
-    "a1_en_b5_d8/u5d8_c04/review"
+    "a1_en_b5_d8/u5d8_c04/review",
+    "a1_en_b6_d2/u6d2_c09",
+    "a1_en_b6_d2/u6d2_c09/review",
+    "a1_en_b6_d4/u6d4_c07"
+   ]
+  },
+  {
+   "id": "strangerF_a542a8f0a3",
+   "role": "strangerF",
+   "text": "Here you go! Anything else?",
+   "say": "Here you go. Anything else?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c07",
+    "a1_en_b6_d8/u6d8_c06",
+    "a1_en_b6_exam/u6x_c09"
    ]
   },
   {
@@ -20194,6 +24194,15 @@
    "sources": [
     "a1_en_b5_d6/u5d6_c13",
     "a1_en_b5_d6/u5d6_c13/review"
+   ]
+  },
+  {
+   "id": "strangerF_f0534fa60d",
+   "role": "strangerF",
+   "text": "Hi! Do you have my charger?",
+   "say": "Hi. Do you have my charger?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c02/review"
    ]
   },
   {
@@ -20377,6 +24386,15 @@
    "say": "Hi. I'm from Turkey.",
    "sources": [
     "a1_en_b3_d2a/u3d2a_c16/review"
+   ]
+  },
+  {
+   "id": "strangerF_418b88aad3",
+   "role": "strangerF",
+   "text": "Hi! I'm hungry. Are you hungry?",
+   "say": "Hi. I'm hungry. Are you hungry?",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c03"
    ]
   },
   {
@@ -20618,6 +24636,24 @@
    ]
   },
   {
+   "id": "strangerF_939d376c7e",
+   "role": "strangerF",
+   "text": "I don't like juice. Tea, please.",
+   "say": "I don't like juice. Tea, please.",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p4/review"
+   ]
+  },
+  {
+   "id": "strangerF_98ef891497",
+   "role": "strangerF",
+   "text": "I don't like milk. Juice, please.",
+   "say": "I don't like milk. Juice, please.",
+   "sources": [
+    "a1_en_b6_d2/b6_d2_p4"
+   ]
+  },
+  {
    "id": "strangerF_1feae4bc7f",
    "role": "strangerF",
    "text": "I have a brother and a sister.",
@@ -20678,6 +24714,42 @@
    "say": "I have a son. And you?",
    "sources": [
     "a1_en_b4_d5/u4d5_c16"
+   ]
+  },
+  {
+   "id": "strangerF_f98587783c",
+   "role": "strangerF",
+   "text": "I like apples.",
+   "say": "I like apples.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c03/review"
+   ]
+  },
+  {
+   "id": "strangerF_6076cddfe6",
+   "role": "strangerF",
+   "text": "I like apples. I like bananas. I don't like lemons.",
+   "say": "I like apples. I like bananas. I don't like lemons.",
+   "sources": [
+    "a1_en_b6_d3/b6_d3_p4"
+   ]
+  },
+  {
+   "id": "strangerF_931686269c",
+   "role": "strangerF",
+   "text": "I like juice.",
+   "say": "I like juice.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c03/review"
+   ]
+  },
+  {
+   "id": "strangerF_1cd46448c5",
+   "role": "strangerF",
+   "text": "I like oranges. I don't like bananas. I like lemons.",
+   "say": "I like oranges. I don't like bananas. I like lemons.",
+   "sources": [
+    "a1_en_b6_d3/b6_d3_p4/review"
    ]
   },
   {
@@ -21123,6 +25195,43 @@
    ]
   },
   {
+   "id": "strangerF_ccab9c0075",
+   "role": "strangerF",
+   "text": "I'm hungry.",
+   "say": "I'm hungry.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c05/review",
+    "a1_en_b6_d4/b6_d4_p2"
+   ]
+  },
+  {
+   "id": "strangerF_fd074128b4",
+   "role": "strangerF",
+   "text": "I'm hungry. Can I have the cheese, please?",
+   "say": "I'm hungry. Can I have the cheese, please?",
+   "sources": [
+    "a1_en_b6_d4/b6_d4_p4"
+   ]
+  },
+  {
+   "id": "strangerF_155d88bbbe",
+   "role": "strangerF",
+   "text": "I'm hungry. Can I have the eggs, please?",
+   "say": "I'm hungry. Can I have the eggs, please?",
+   "sources": [
+    "a1_en_b6_d4/b6_d4_p4/review"
+   ]
+  },
+  {
+   "id": "strangerF_68f5ae42a3",
+   "role": "strangerF",
+   "text": "I'm hungry. I don't like salad.",
+   "say": "I'm hungry. I don't like salad.",
+   "sources": [
+    "a1_en_b6_d5/b6_d5_p5"
+   ]
+  },
+  {
    "id": "strangerF_444e224d63",
    "role": "strangerF",
    "text": "I'm Murad. Nice to meet you!",
@@ -21185,6 +25294,42 @@
    "sources": [
     "a1_en_b3_d3a_2/u3d3a_c10/review",
     "a1_en_b3_d3a_2/u3d3a_c09/review"
+   ]
+  },
+  {
+   "id": "strangerF_6489f2cbcb",
+   "role": "strangerF",
+   "text": "I'm thirsty.",
+   "say": "I'm thirsty.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c05"
+   ]
+  },
+  {
+   "id": "strangerF_3a8c44d6ba",
+   "role": "strangerF",
+   "text": "I'm thirsty. Are you thirsty?",
+   "say": "I'm thirsty. Are you thirsty?",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c03/review"
+   ]
+  },
+  {
+   "id": "strangerF_cdd2ce3d92",
+   "role": "strangerF",
+   "text": "I'm thirsty. I don't like coffee.",
+   "say": "I'm thirsty. I don't like coffee.",
+   "sources": [
+    "a1_en_b6_d5/b6_d5_p5/review"
+   ]
+  },
+  {
+   "id": "strangerF_17c267ed00",
+   "role": "strangerF",
+   "text": "I'm thirsty. Water, please.",
+   "say": "I'm thirsty. Water, please.",
+   "sources": [
+    "a1_en_b6_exam/u6x_c10"
    ]
   },
   {
@@ -22056,6 +26201,24 @@
    ]
   },
   {
+   "id": "strangerF_998553c397",
+   "role": "strangerF",
+   "text": "Juice or water?",
+   "say": "Juice or water?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c10/review"
+   ]
+  },
+  {
+   "id": "strangerF_e5bc783114",
+   "role": "strangerF",
+   "text": "Juice?",
+   "say": "Juice?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c11"
+   ]
+  },
+  {
    "id": "strangerF_7ccbd6f69f",
    "role": "strangerF",
    "text": "L, I, S.",
@@ -22107,7 +26270,42 @@
    "say": "Me too.",
    "sources": [
     "a1_en_b3_d1_2/u3d1_c13",
-    "a1_en_b3_d4/u3d4_c15"
+    "a1_en_b3_d4/u3d4_c15",
+    "a1_en_b6_d3/u6d3_c06",
+    "a1_en_b6_d3/u6d3_c06/review"
+   ]
+  },
+  {
+   "id": "strangerF_b7c1555980",
+   "role": "strangerF",
+   "text": "Me too! 😄",
+   "say": "Me too.",
+   "sources": [
+    "a1_en_b6_d8/u6d8_c11/review"
+   ]
+  },
+  {
+   "id": "strangerF_79babc597a",
+   "role": "strangerF",
+   "text": "Milk?",
+   "say": "Milk?",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c05",
+    "a1_en_b6_d2/u6d2_c05/review",
+    "a1_en_b6_d2/b6_d2_p1/review",
+    "a1_en_b6_d5/u6d5_c10/review",
+    "a1_en_b6_d8/u6d8_c05"
+   ]
+  },
+  {
+   "id": "strangerF_f36684c524",
+   "role": "strangerF",
+   "text": "More cake?",
+   "say": "More cake?",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c11",
+    "a1_en_b6_d6/b6_d6_p2",
+    "a1_en_b6_exam/u6x_c13"
    ]
   },
   {
@@ -22117,6 +26315,16 @@
    "say": "More slowly, please.",
    "sources": [
     "a1_en_b1_v2_d7/d7_c05/review"
+   ]
+  },
+  {
+   "id": "strangerF_f770a02b88",
+   "role": "strangerF",
+   "text": "More soup?",
+   "say": "More soup?",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c11/review",
+    "a1_en_b6_d8/u6d8_c09/review"
    ]
   },
   {
@@ -22374,6 +26582,24 @@
    ]
   },
   {
+   "id": "strangerF_851136a8c4",
+   "role": "strangerF",
+   "text": "Oh, I like tea.",
+   "say": "Oh, I like tea.",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c03"
+   ]
+  },
+  {
+   "id": "strangerF_4ea7ec9cb0",
+   "role": "strangerF",
+   "text": "Oh, it's delicious!",
+   "say": "Oh, it's delicious.",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c07"
+   ]
+  },
+  {
    "id": "strangerF_ec1d251fad",
    "role": "strangerF",
    "text": "Oh, nice!",
@@ -22462,6 +26688,24 @@
    ]
   },
   {
+   "id": "strangerF_94114b40b8",
+   "role": "strangerF",
+   "text": "Oh! I like apples.",
+   "say": "Oh. I like apples.",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c03"
+   ]
+  },
+  {
+   "id": "strangerF_46eabcd33c",
+   "role": "strangerF",
+   "text": "Oh! I like oranges.",
+   "say": "Oh. I like oranges.",
+   "sources": [
+    "a1_en_b6_exam/u6x_c06"
+   ]
+  },
+  {
    "id": "strangerF_39556a46ec",
    "role": "strangerF",
    "text": "Oh! It's Tessa's phone!",
@@ -22511,7 +26755,20 @@
    "sources": [
     "a1_en_b3_d7/u3d7_c14",
     "a1_en_b5_d6/u5d6_c04",
-    "a1_en_b5_d6/u5d6_c04/review"
+    "a1_en_b5_d6/u5d6_c04/review",
+    "a1_en_b6_d1/u6d1_c06",
+    "a1_en_b6_d1/u6d1_c06/review"
+   ]
+  },
+  {
+   "id": "strangerF_dbd15daa71",
+   "role": "strangerF",
+   "text": "OK! 😊",
+   "say": "OK.",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c11",
+    "a1_en_b6_d6/u6d6_c11/review",
+    "a1_en_b6_exam/u6x_c13"
    ]
   },
   {
@@ -22537,6 +26794,15 @@
    ]
   },
   {
+   "id": "strangerF_66e1d4dd6e",
+   "role": "strangerF",
+   "text": "OK. Anything else?",
+   "say": "OK. Anything else?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c05"
+   ]
+  },
+  {
    "id": "strangerF_9b8e70efda",
    "role": "strangerF",
    "text": "On the table!",
@@ -22545,6 +26811,15 @@
     "a1_en_b5_d4/u5d4_c04",
     "a1_en_b5_d4/u5d4_c08",
     "a1_en_b5_d4/u5d4_c10/review"
+   ]
+  },
+  {
+   "id": "strangerF_e8af36f517",
+   "role": "strangerF",
+   "text": "Oranges or bananas?",
+   "say": "Oranges or bananas?",
+   "sources": [
+    "a1_en_b6_d3/u6d3_c11/review"
    ]
   },
   {
@@ -22744,6 +27019,38 @@
    ]
   },
   {
+   "id": "strangerF_4856ac118d",
+   "role": "strangerF",
+   "text": "Soup?",
+   "say": "Soup?",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c02"
+   ]
+  },
+  {
+   "id": "strangerF_3d78b38a17",
+   "role": "strangerF",
+   "text": "Sugar?",
+   "say": "Sugar?",
+   "sources": [
+    "a1_en_b6_d2/u6d2_c09",
+    "a1_en_b6_d2/u6d2_c09/review"
+   ]
+  },
+  {
+   "id": "strangerF_4d32525db7",
+   "role": "strangerF",
+   "text": "Sure!",
+   "say": "Sure.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c12",
+    "a1_en_b6_d5/u6d5_c12/review",
+    "a1_en_b6_d8/u6d8_c04",
+    "a1_en_b6_d8/u6d8_c06",
+    "a1_en_b6_d8/u6d8_c06/review"
+   ]
+  },
+  {
    "id": "strangerF_49929d37f4",
    "role": "strangerF",
    "text": "Sure! 👍",
@@ -22751,6 +27058,16 @@
    "sources": [
     "a1_en_b5_d6/u5d6_c13",
     "a1_en_b5_d6/u5d6_c13/review"
+   ]
+  },
+  {
+   "id": "strangerF_a02b499c0b",
+   "role": "strangerF",
+   "text": "Sure. Anything else?",
+   "say": "Sure. Anything else?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c08",
+    "a1_en_b6_d5/u6d5_c08/review"
    ]
   },
   {
@@ -22770,6 +27087,27 @@
    "say": "T, E, D.",
    "sources": [
     "a1_en_b2_d3a/u2d3a_c14"
+   ]
+  },
+  {
+   "id": "strangerF_0be5483753",
+   "role": "strangerF",
+   "text": "Tea or coffee?",
+   "say": "Tea or coffee?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c06",
+    "a1_en_b6_d1/u6d1_c06/review",
+    "a1_en_b6_d1/b6_d1_p1",
+    "a1_en_b6_d5/b6_d5_p3"
+   ]
+  },
+  {
+   "id": "strangerF_7abf23ab1b",
+   "role": "strangerF",
+   "text": "Tea or water?",
+   "say": "Tea or water?",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c10/review"
    ]
   },
   {
@@ -22797,6 +27135,15 @@
    "say": "ten at mail dot com",
    "sources": [
     "a1_en_b2_d6_2/b2_d6_p1/review"
+   ]
+  },
+  {
+   "id": "strangerF_3e01b0d34e",
+   "role": "strangerF",
+   "text": "Tessa, tea or coffee?",
+   "say": "Tessa, tea or coffee?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c04"
    ]
   },
   {
@@ -23129,6 +27476,29 @@
    ]
   },
   {
+   "id": "strangerF_b8e6fd1fc7",
+   "role": "strangerF",
+   "text": "Water or juice?",
+   "say": "Water or juice?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c04/review",
+    "a1_en_b6_d1/b6_d1_p1/review",
+    "a1_en_b6_d4/u6d4_c10",
+    "a1_en_b6_d8/u6d8_c04/review"
+   ]
+  },
+  {
+   "id": "strangerF_d3bdda456d",
+   "role": "strangerF",
+   "text": "Water?",
+   "say": "Water?",
+   "sources": [
+    "a1_en_b6_d1/b6_d1_p2",
+    "a1_en_b6_d4/u6d4_c08/review",
+    "a1_en_b6_exam/u6x_c03"
+   ]
+  },
+  {
    "id": "strangerF_a95d492fc5",
    "role": "strangerF",
    "text": "What city are you from?",
@@ -23257,6 +27627,28 @@
    "say": "What's your email?",
    "sources": [
     "a1_en_b2_d6_2/u2d6_c10"
+   ]
+  },
+  {
+   "id": "strangerF_b015182add",
+   "role": "strangerF",
+   "text": "What's your favorite drink?",
+   "say": "What's your favorite drink?",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c04/review",
+    "a1_en_b6_d7/b6_d7_p1/review",
+    "a1_en_b6_d8/u6d8_c11",
+    "a1_en_b6_d8/u6d8_c11/review"
+   ]
+  },
+  {
+   "id": "strangerF_a8bd4ce7bf",
+   "role": "strangerF",
+   "text": "What's your favorite food?",
+   "say": "What's your favorite food?",
+   "sources": [
+    "a1_en_b6_d7/u6d7_c04",
+    "a1_en_b6_d7/b6_d7_p1"
    ]
   },
   {
@@ -23630,6 +28022,16 @@
    ]
   },
   {
+   "id": "strangerF_f8b09c79c6",
+   "role": "strangerF",
+   "text": "Your coffee! Anything else?",
+   "say": "Your coffee. Anything else?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c07/review",
+    "a1_en_b6_d8/u6d8_c06/review"
+   ]
+  },
+  {
    "id": "strangerF_af4e435177",
    "role": "strangerF",
    "text": "Your name, please?",
@@ -23781,6 +28183,15 @@
    "say": "Hi.",
    "sources": [
     "a1_en_b5_d8/u5d8_c08"
+   ]
+  },
+  {
+   "id": "strangerM_0b0d7fa8ee",
+   "role": "strangerM",
+   "text": "Hi! Do you have my pen?",
+   "say": "Hi. Do you have my pen?",
+   "sources": [
+    "a1_en_b6_d1/u6d1_c02"
    ]
   },
   {
@@ -24060,6 +28471,15 @@
    ]
   },
   {
+   "id": "strangerM_9ca63e6b2a",
+   "role": "strangerM",
+   "text": "No, thanks. I'm full.",
+   "say": "No, thanks. I'm full.",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c07/review"
+   ]
+  },
+  {
    "id": "strangerM_fdce525128",
    "role": "strangerM",
    "text": "Oh, nice!",
@@ -24153,6 +28573,25 @@
    ]
   },
   {
+   "id": "strangerM_55add7d82f",
+   "role": "strangerM",
+   "text": "Soup?",
+   "say": "Soup?",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c02/review",
+    "a1_en_b6_d6/b6_d6_p2/review"
+   ]
+  },
+  {
+   "id": "strangerM_083eeec95d",
+   "role": "strangerM",
+   "text": "Sure!",
+   "say": "Sure.",
+   "sources": [
+    "a1_en_b6_d6/u6d6_c02/review"
+   ]
+  },
+  {
    "id": "strangerM_5e9d311cf2",
    "role": "strangerM",
    "text": "Sure. Here you go.",
@@ -24216,7 +28655,8 @@
    "sources": [
     "a1_en_b2_d2/u2d2_c06",
     "a1_en_b2_d8/u2d8_c05/review",
-    "a1_en_b5_d3_2/u5d3_c21"
+    "a1_en_b5_d3_2/u5d3_c21",
+    "a1_en_b6_d1/u6d1_c02"
    ]
   },
   {

@@ -2,11 +2,14 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **11 dekabr 2026**.
+Son yenilənmə: **12 dekabr 2026**.
 
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 🆕 12 dekabr — Bölmə 6-nın səsləri (tətbiqdə hələ yoxdur)
+- [ ] 452 səs yaradıldı → `audio-remote/unit6/` (tətbiqin içində deyil, yükləmə sistemi gözlənilir). Qulaqla bir neçə faylı dinlə: adlar, “tea”, “cheese”, “soup”, “cake”, “lemons”; tək sözlük “am.” (Whisper tanımadı). Tətbiqdə Bölmə 6 hələ telefonun öz səsi ilə oxuyur.
 
 ### 🆕 11 dekabr — Bölmə 6 “Yemək və içki”: 8 dərs və imtahan (səs yoxdur)
 - [ ] **Xəritə:** Bölmə 5 imtahanından sonra Bölmə 6 açılır (test girişi `[1, 2, 3, 4, 5, 6]`): Dərs 1 “Çay, yoxsa qəhvə?”, 2 “Qəhvə sevirəm”, 3 “Bazarda”, 4 “Acmışam”, 5 “Kafedə”, 6 “Çox dadlıdır!”, 7 “Ən sevdiyin yemək”, 8 “Bölmə söhbəti”, sonra **Bölmə 6 imtahanı**. Hamısı bir hissəlidir (giriş ekranından başqa 10–12 ekran). Səs faylı yoxdur — ▶ telefonun öz səsi ilə. Ana səhifədə Bölmə 6-nın şəkli hələ köhnə yer tutucudur (saat) — gözlənilən.
@@ -223,6 +226,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 5. Bitənlər (son)
 
+- 12 Dek: **Bölmə 6 səsləndirildi** (Chirp, 452 sətir, ~12 MB) — `audio-remote/unit6/`, tətbiqə qoşulmayıb (qayda 16). Whisper yoxlaması: 10 şübhəli sətir yenidən yaradıldı. Qulaqla yoxlanmayıb.
 - **12 Dek:** Serial 4-cü hissə “Divardakı şəkil” (Bölmə 4): ssenari (`docs/serial/hisse-04.md`, check-serial, Sonnet agent yoxladı, düzəldildi), səs (`audio/serial/hisse-04.mp3` + `.json`, 101 san, Whisper OK, Gemini 8.5/10), `scripts/serial-hisse-04.py`; `serial-tts.py`-yə Tessa (Kore). Telefonda yoxlanmayıb.
 - 10 Dek: **Bölmə 5 səsləndirildi** (Chirp, 624 sətir, ~15 MB) — `audio-remote/unit5/`, tətbiqə qoşulmayıb (qayda 16). Whisper yoxlaması: 10 şübhəli sətir yenidən yaradıldı. Qulaqla yoxlanmayıb.
 - 10 Dek: istifadəçi **ekran sırasını** (Situasiya cavabı → Boşluq → Mesaj yazısı → Tərcüməçi ol → Missiya → Mesajı düzəlt) və **“hər bölməyə 1 mövzu ekranı”** qaydasını təsdiqlədi — `docs/EKRAN_STRATEGIYASI.md` §11–12.
