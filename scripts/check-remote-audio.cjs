@@ -18,7 +18,7 @@ const config = fs.readFileSync(path.join(ROOT, 'src', 'config', 'remoteAudio.ts'
 const lang = /REMOTE_AUDIO_LANG = '([a-z]+)'/.exec(config)?.[1];
 assert.ok(lang, 'src/config/remoteAudio.ts: REMOTE_AUDIO_LANG (məs. \'en\') yoxdur');
 const remoteDir = path.join(ROOT, 'audio-remote', lang);
-const stray = fs.readdirSync(path.join(ROOT, 'audio-remote')).filter(d => /^unit\d+$/.test(d));
+const stray = (fs.existsSync(path.join(ROOT, 'audio-remote')) ? fs.readdirSync(path.join(ROOT, 'audio-remote')) : []).filter(d => /^unit\d+$/.test(d));
 assert.equal(stray.length, 0, `audio-remote/${stray[0]}: səslər dil qovluğunda olmalıdır (audio-remote/${lang}/…)`);
 const voicedUnits = fs.existsSync(remoteDir) ? fs.readdirSync(remoteDir).filter(d => /^unit\d+$/.test(d)).map(d => +d.slice(4)) : [];
 const remote = id => voicedUnits.some(u => fs.existsSync(path.join(remoteDir, `unit${u}`, `${id}.m4a`)));

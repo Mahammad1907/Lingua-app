@@ -20,7 +20,8 @@ const INDEX = path.join(__dirname, '..', 'src', 'data', 'audioFiles.ts');
 const AUDIO_DIR = path.join(__dirname, '..', 'assets', 'audio');
 // Bölmə 5+ (AGENTS rule 16): recordings kept outside the app (audio-remote/<lang>/unitN/<id>.m4a, lang from src/config/remoteAudio.ts), downloaded when a lesson of the
 // unit opens (src/utils/remoteAudio.ts). Their list has no require(), so it adds nothing to the app's size.
-const REMOTE_LANG = /REMOTE_AUDIO_LANG = '([a-z]+)'/.exec(fs.readFileSync(path.join(__dirname, '..', 'src', 'config', 'remoteAudio.ts'), 'utf8'))[1];
+const REMOTE_LANG = /REMOTE_AUDIO_LANG = '([a-z]+)'/.exec(fs.readFileSync(path.join(__dirname, '..', 'src', 'config', 'remoteAudio.ts'), 'utf8'))?.[1];
+if (!REMOTE_LANG) throw new Error("src/config/remoteAudio.ts: REMOTE_AUDIO_LANG = '<dil>' tapılmadı (məs. 'en')");
 const REMOTE_DIR = path.join(__dirname, '..', 'audio-remote', REMOTE_LANG);
 const REMOTE_INDEX = path.join(__dirname, '..', 'src', 'data', 'remoteAudioFiles.ts');
 const AZ = /[əğıöüçşƏĞİÖÜÇŞ]|\b(dolab|verir|salam|oturan|adam|Masada)\b|\d+-(ci|cı|cu|cü)\b/;
