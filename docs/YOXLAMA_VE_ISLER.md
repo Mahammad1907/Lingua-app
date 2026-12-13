@@ -201,7 +201,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 3. Sənin qərarını gözləyənlər
 
-- [ ] **13 Dek · Dərslərin keyfiyyəti — ChatGPT yoxlaması (Bölmə 1–6):** `docs/yoxlama/CHATGPT_DERS_YOXLAMA.md` mətnini yapışdır, `bolmeN.txt` faylını əlavə et (hər bölməyə ayrıca söhbət, hər cavabda 2 dərs). Cədvəlləri Claude-a gətir → Claude hər bəndi kodla yoxlayır → sən təsdiqləyirsən → düzəliş. Fayllar köhnələrsə: `node scripts/export-lessons-text.cjs 1 2 3 4 5 6`.
+- [ ] **13 Dek · Dərslərin keyfiyyəti — Codex yoxlaması (Bölmə 1–6):** Codex-ə de: “`docs/yoxlama/CODEX_DERS_YOXLAMA.md` faylını oxu və et” (budaq `claude/gifted-thompson-fr83ar`). Hesabat `codex/ders-yoxlama` budağında `docs/yoxlama/HESABAT_bolmeN.md` → Claude hər bəndi yoxlayır → sən təsdiqləyirsən → düzəliş.
 
 - [ ] **13 Dek · Situasiya cavabı maketi — ChatGPT ilə müzakirə:** Claude maketi `docs/previews/ekranlar/claude-situasiya-maket.html` (+ `.png`). ChatGPT-yə `CHATGPT_SITUASIYA_MUZAKIRE.md` mətnini yapışdır, PNG-ni əlavə et, cavabını Claude-a gətir → birləşmiş maket → təsdiq → kodu Codex yazır.
 
