@@ -10,6 +10,17 @@ Bu siyahı bu günə qədər tapılan **bütün səhv növlərindən** yığıl�
 4. **Rəng rolları:** bənövşəyi = seçim, narıncı = irəli, yaşıl/qırmızı yalnız yoxlamadan sonra; səhnədəki əşyalar bu rənglərlə qarışmır; rəng heç vaxt tək işarə deyil; mətn kontrastı ≥4.5:1.
 5. **Seçilən əşyanın rəngi dəyişmir** (üstünə örtük yoxdur — xüsusən cavab rəngin özü olanda).
 
+### Hər vizualı təqdim etməzdən əvvəl (13 dekabr 2026)
+
+Son şəkli həm tam ölçüdə, həm də telefon ekranındakı ölçüdə nəzərdən keçir. Eyni pozanı başqa səhnəyə köçürməzdən əvvəl bu yoxlamanı apar.
+
+- [ ] Baş, boyun, çiyinlər və gövdə birlikdə təbii görünür? Geri baxanda çiyinlər və gövdə də dönür? Təkcə başı çevirmək boynu qeyri-təbii bura bilər.
+- [ ] Bədən proporsiyaları, qollar, əllər, barmaqlar, ayaqlar və addım təbiidir? Ağırlıq dayaq ayağına düşür?
+- [ ] Baxış, mimika və jest düzgün adama və ya əşyaya yönəlib? Hərəkət tapşırığın mənasını yazısız da çatdırır?
+- [ ] Çanta kürəkdə, qayışlar çiyinlərdə düzgün oturur? Əşyaların yeri, perspektiv, işıq və kölgələr uyğundur?
+- [ ] Üz, saç, geyim, rənglər və nisbətlər təsdiqlənmiş personaj kartına və əlaqəli kadrlara uyğundur?
+- [ ] Səhv varsa, eyni pozanın işləndiyi bütün kadrları yoxla. Düzəlişdən sonra hər şəkli bütövlükdə yenidən yoxla. Qüsurlu vizualı hazır kimi təqdim etmə.
+
 ## B. Tapşırığın məntiqi
 6. **3 variant**; yanlışlar real öyrənən qarışıqlığından; iki düz cavab yoxdur.
 7. **Cavab təxmin olunmur:** dinləmədən/oxumadan, məntiqlə (“hər ikisi ilə ortaq olan” variant), başlıqdan/vəziyyət sətrindən, dərsin “əsas cavabı” olduğuna görə tapılmır. Təkrar versiyada başqa hədəf.

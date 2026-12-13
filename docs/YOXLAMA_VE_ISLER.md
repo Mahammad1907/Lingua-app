@@ -2,7 +2,7 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **12 dekabr 2026**.
+Son yenilənmə: **13 dekabr 2026**.
 
 ---
 
@@ -197,6 +197,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] Auditin qalan ~100 orta/təklif bəndi (Dalğa 1–3 bitdi).
 
 
+- [ ] **13 dekabr · Lamirin sağollaşma pozası.** İlk 2D nümunələrdə (`d1/cafe-door-scene.webp`, `d1/boy-leaving.webp`, `d1/boy-party-leaving.webp`) Lamirin boynu qeyri-təbii dönüb. Üçündə də baş, çiyin və gövdənin dönüşünü birlikdə düzəlt. [Vizual yoxlama siyahısını](YOXLAMA_SIYAHISI.md) hər kadr üçün yenidən keçmədən bu variantları tətbiqə daxil etmə.
+
 ## 3. Sənin qərarını gözləyənlər
 
 - [ ] **Ödənişli offline qovluğu ehtiyat nüsxədən çıxarılsın (düymədən əvvəl):** `expo-file-system` bunu edə bilmir; kiçik native modul (iOS `isExcludedFromBackup`) və Android backup qaydaları (config plugin) lazımdır — yeni development build tələb edir. Nə vaxt edək? (12 Dek)
@@ -237,6 +239,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ---
 
 ## 5. Bitənlər (son)
+
+- [x] **13 dekabr.** [Dərs səhnələrinin fon qaydası](IKI_D_KECID.md) yazıldı. Videozəng və ad günü səhnələri istinad kimi seçildi. Mövcud fonlar saxlanır, yalnız personajlar 2D görünüşə keçir.
 
 - **12 Dek (axşam):** Serial 6-cı hissənin ssenarisi “Nənənin mətbəxi” (`docs/serial/hisse-06.md`, check-serial, Sonnet agent iki tur); nənə üçün 3 səs nümunəsi; mətbəx fonu üçün CC0/PD mənbələr tapıldı (endirmə 429). Səsləndirmə gözləyir.
 - **12 Dek (günorta):** Serial 5-ci hissə “Təmir günü” (Bölmə 5): ssenari (`docs/serial/hisse-05.md`, check-serial, Sonnet agent iki tur), səs (`audio/serial/hisse-05.mp3` + `.json`, 104 san, Whisper OK, Gemini 8.5/10), `scripts/serial-hisse-05.py`. Telefonda yoxlanmayıb.

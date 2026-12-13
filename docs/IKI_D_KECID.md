@@ -11,6 +11,24 @@
 5. **Format:** WebP, şəffaflıq lazım olanda PNG; köhnə fayldan ağır olmamalıdır.
 6. Köhnə tülkü (`assets/mascot/fox_*`, `assets/home/fox.webp`) köhnə maskot “BirFox”-dur — 2D **Bili** ilə əvəzlənir.
 
+## Vizualı təqdim etməzdən əvvəl
+
+Hər şəkli [vizual yoxlama siyahısı](YOXLAMA_SIYAHISI.md) üzrə yoxla. Lamir sağollaşanda ayaqları çıxışa yönəlir, gövdəsi və çiyinləri dostlarına tərəf qismən dönür, başı həmin dönüşü təbii şəkildə tamamlayır. Təkcə başı güzgü kimi çevirmə.
+
+## Dərs səhnələrinin arxa fonu (13 dekabr 2026)
+
+**Mövcud səhnələrdə fonu saxlayırıq.** Yalnız 3D personajları `docs/2d/` qovluğundakı təsdiqlənmiş 2D görünüşləri ilə əvəz edirik. Ekranda görünən personajlara da bu qayda aiddir.
+
+- Kadrın ilkin ölçüsünü, en-boy nisbətini, baxış bucağını, əşyaların və toxunulan sahələrin yerini qoru.
+- Yeni səhnələrdə də əllə çəkilmiş təsiri bağışlayan detallı 2D məkanlar, incə konturlar, isti pastel rənglər və yumşaq kölgələr istifadə et. İşığı günün vaxtına uyğun seç.
+- Personajların üzərinə düşən işığı və ayaqlarının altındakı kölgələri məkanın işıq istiqamətinə uyğunlaşdır. Geyim rənglərini və üz cizgilərini qoru.
+- Ağ fon personajların istinad şəkilləri üçündür. Məkanlı dərs səhnələrində fonu ağ, tək rəngli və ya şəffaf etmə. Əvvəldən şəffaf hazırlanmış ayrıca illüstrasiyalar öz formatında qalır.
+
+### Fon üçün iki istinad səhnəsi
+
+- **Videozəng.** İlora taxta masa arxasındadır, Lamir noutbukun ekranında görünür. Pəncərədən günbatımında Bakı və Alov qüllələri görünür. Kitab şkafını, bitkiləri və döşəməyə düşən axşam işığını saxla.
+- **Ad günündən sonra sağollaşma.** Lamir açıq qapıdan çıxarkən geriyə baxıb əl edir. Otaqdakı işıq zənciri, şarlar, tort, armudu çay stəkanları, xalça və qapıdan görünən axşam mənzərəsi fonun bir hissəsidir.
+
 ## Personajlar (koddan: `src/config/characters.ts`, indiki şəkillər)
 
 **Bilinin 2D görünüşü necə seçildi (7 Dek):** 1) köhnə görünüş (qəhvəyi üz, parlayan sarı gözlər) Ulduz Döyüşlərindəki “Jawa”-lara bənzəyirdi → gözlər ağ-yuvarlaq, sinəyə ulduz nişanı; 2) tünd qəhvəyi üz + iri ağ gözlər + qırmızı dodaq irqçi karikaturaya (“blackface”) bənzəyə bilərdi → üz tünd indiqo “sehrli kölgə”, ağız sadə açıq-bənövşəyi; 3) üzdəki 3D parıltı silindi; 4) 5-ci pozada əllərin konturu proqramla silindi (Gemini hər düzəlişdə başqa yeri pozurdu). Bu qaydalar Bilinin bütün şəkillərinə aiddir.
