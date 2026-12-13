@@ -78,7 +78,7 @@ Mənbə `claude/gifted-thompson-fr83ar` · `4a25274`. Qiymət məzmun üzrə eks
 | Tapşırıq id | Ciddilik | Nə səhvdir | Təklif (dəqiq yeni mətn) |
 |---|---|---|---|
 | u5d6_c04, u5d6_c04R | 🟠 | İpucu xahişin bütün sözlərini düzgün sıra ilə sadalayır. | “İcazə istəyən sual qur. Nə istədiyini de və sonda nəzakət sözü işlət.” |
-| u5d6_c13, u5d6_c13R | 🟠 | İpucundakı üç hissəni birləşdirmək cavabı hazır verir. | “Əşyanı qarşı tərəfdən istəyirsən. Əşyanın ona aid olduğunu bildirən sözü xatırla və nəzakətlə xahiş et.” |
+| u5d6_c13, u5d6_c13R | 🟠 | İpucundakı üç hissəni birləşdirmək cavabı hazır verir. | “Əşyanı nəzakətlə istə. Kimə aid olduğunu da bildirə bilərsən.” |
 
 **Qiymət 7/10** · Düzəliş tələb edən məqamlar cədvəldə göstərilib.
 
