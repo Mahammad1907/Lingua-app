@@ -201,6 +201,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 3. Sənin qərarını gözləyənlər
 
+- [ ] **13 Dek · Situasiya cavabı maketi — ChatGPT ilə müzakirə:** Claude maketi `docs/previews/ekranlar/claude-situasiya-maket.html` (+ `.png`). ChatGPT-yə `CHATGPT_SITUASIYA_MUZAKIRE.md` mətnini yapışdır, PNG-ni əlavə et, cavabını Claude-a gətir → birləşmiş maket → təsdiq → kodu Codex yazır.
+
 - [ ] **Ödənişli offline qovluğu ehtiyat nüsxədən çıxarılsın (düymədən əvvəl):** `expo-file-system` bunu edə bilmir; kiçik native modul (iOS `isExcludedFromBackup`) və Android backup qaydaları (config plugin) lazımdır — yeni development build tələb edir. Nə vaxt edək? (12 Dek)
 
 - [x] **Canlı söhbət + Zəng maketi təsdiqləndi (9 Dek):** `docs/previews/ekranlar/antigravity-maket.html` — kodu Antigravity yazır (`ANTIGRAVITY_KOD_PROMPT.md`), Claude Opus agentlə yoxlayacaq (`EKRAN_STRATEGIYASI.md` §10).

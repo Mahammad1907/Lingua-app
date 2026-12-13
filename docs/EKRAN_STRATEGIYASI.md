@@ -150,3 +150,8 @@ Claude və Antigravity təklifləri birləşdirildi. Sıra (mötərizədə — i
 
 ## 12. Qayda — hər bölməyə öz mövzu ekranı (istifadəçi təsdiqlədi, 10 Dek 2026)
 Hər bölmədə **1 mövzu ekranı** olur — bölmənin mövzusuna uyğun, kodla çəkilmiş səhnə (Bölmə 5-in itmiş əşyalar rəfi və otağı kimi; şəkil faylı yox — tətbiqin ölçüsü böyümür, AGENTS qayda 16). Yeni ekran növü deyil: mövcud tapşırıq növünün (məs. “Səhnədə tap”) bölməyə xas səhnəsidir. Hər yeni səhnə əvvəl maketlə təsdiqlənir. Bölmə 1–4-ə sonradan əlavə olunur.
+
+## 13. Komanda (istifadəçi, 13 Dek 2026)
+- **Antigravity ləğv olundu.** Kodu **Codex** yazır (öz `codex/...` budağında, tapşırıq faylı `docs/previews/ekranlar/CODEX_<ad>.md`), sonda Claude bir Opus agentlə yoxlayır. Köhnə `ANTIGRAVITY_*.md` faylları tarixçə kimi qalır.
+- **Maketlər ChatGPT ilə müzakirə olunur:** Claude maket + müzakirə mətni hazırlayır (`CHATGPT_*.md`), istifadəçi ChatGPT-nin cavabını gətirir, Claude birləşdirir, istifadəçi təsdiqləyir.
+- Situasiya cavabı: Claude maketi `docs/previews/ekranlar/claude-situasiya-maket.html`, müzakirə `CHATGPT_SITUASIYA_MUZAKIRE.md`.
