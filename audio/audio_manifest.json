@@ -18538,7 +18538,8 @@
    "say": "Tea? No, thanks.",
    "sources": [
     "a1_en_b6_d1/u6d1_c07",
-    "a1_en_b6_d1/vocabulary"
+    "a1_en_b6_d1/vocabulary",
+    "a1_en_b6_exam/u6x_c03"
    ]
   },
   {
@@ -20040,8 +20041,7 @@
    "sources": [
     "a1_en_b6_d1/u6d1_c08/review",
     "a1_en_b6_d1/b6_d1_p2",
-    "a1_en_b6_d1/b6_d1_p3/review",
-    "a1_en_b6_exam/u6x_c03"
+    "a1_en_b6_d1/b6_d1_p3/review"
    ]
   },
   {
@@ -27125,7 +27125,8 @@
    "text": "Tea?",
    "say": "Tea?",
    "sources": [
-    "a1_en_b3_d4_2/u3d4_c11"
+    "a1_en_b3_d4_2/u3d4_c11",
+    "a1_en_b6_exam/u6x_c03"
    ]
   },
   {
@@ -27494,8 +27495,7 @@
    "say": "Water?",
    "sources": [
     "a1_en_b6_d1/b6_d1_p2",
-    "a1_en_b6_d4/u6d4_c08/review",
-    "a1_en_b6_exam/u6x_c03"
+    "a1_en_b6_d4/u6d4_c08/review"
    ]
   },
   {

@@ -43,11 +43,11 @@ export const exam: DesignLesson = {
     },
     {
       type: 'choice', id: 'u6x_c03', number: 3, title: 'Cavabı seç', why: 'Nəzakətlə imtina etdin: No, thanks.',
-      prompt: 'Qatarda işçi sənə su təklif edir: “Water?”\nSən su istəmirsən. Nə deyirsən?',
+      prompt: 'İş yerində həmkarın sənə çay təklif edir: “Tea?”\nSən çay istəmirsən. Nəzakətlə necə imtina edirsən?',
       options: ["No, I don't.", 'No.', 'No, thanks.'], answer: 'No, thanks.',
       variants: [
-        pick('No.', 'Yalnız “No.” quru səslənir: No, thanks.', ex('No, thanks.', 'Təklifə nəzakətlə imtina — No, thanks.', 'Water? — No, thanks.', 'Water? — No, thanks.'), 'polite'),
-        pick("No, I don't.", 'No, I don’t. — Do you…? sualının cavabıdır.', ex('No, thanks.', 'Təklif sual deyil — cavab No, thanks.', "Water? — No, thanks.; Do you like water? — No, I don't.", 'Water? — No, thanks.'), 'reply'),
+        pick('No.', 'Yalnız “No.” quru səslənir: No, thanks.', ex('No, thanks.', 'Təklifə nəzakətlə imtina — No, thanks.', 'Tea? — No, thanks.', 'Tea? — No, thanks.'), 'polite'),
+        pick("No, I don't.", 'No, I don’t. — Do you…? sualının cavabıdır.', ex('No, thanks.', 'Təklif sual deyil — cavab No, thanks.', "Tea? — No, thanks.; Do you like tea? — No, I don't.", 'Tea? — No, thanks.'), 'reply'),
       ],
     },
     {

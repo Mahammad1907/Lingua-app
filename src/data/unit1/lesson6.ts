@@ -60,7 +60,7 @@ export const lesson6: DesignLesson = {
       prompt: 'Küçədə birindən sual soruşmaq istəyirsən.\nNə ilə başlayarsan?', options: ['Sorry!', 'Excuse me.', 'Thank you!'], answer: 'Excuse me.',
       hint: 'Səhv etmisən, yoxsa sadəcə danışmaq istəyirsən?', hintAssists: true,
       variants: [
-        pick('Sorry!', 'Səhv etməmisən — sadəcə diqqət çəkirsən.', ex('Excuse me.', 'İkisi də “bağışlayın”dır, amma “Sorry” səhvə görə üzrdür.', 'Diqqət → Excuse me; səhv → Sorry.', "Excuse me, what's your name?")),
+        pick('Sorry!', 'Heç bir səhv olmayıb, üzr istəməyə ehtiyac yoxdur — burada Excuse me uyğundur.', ex('Excuse me.', 'İkisi də “bağışlayın”dır. Söhbətə başlayıb diqqət çəkəndə Excuse me deyilir, “Sorry” isə çox vaxt səhvə görə üzrdür.', 'Diqqət → Excuse me; səhv → Sorry.', "Excuse me, what's your name?")),
         pick('Thank you!', '“Thank you” təşəkkürdür.', ex('Excuse me.', 'Hələ heç nə almamısan, söhbətə başlayırsan və diqqəti çəkirsən.', 'Diqqət → Excuse me; təşəkkür → Thank you.', 'Excuse me!')),
       ],
       review: {

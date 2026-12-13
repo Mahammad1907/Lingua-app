@@ -79,7 +79,7 @@ function assessNormalizedAnswer(value: string, rule: PacketRule, voice = false):
   if (/(başa düşm|anlamayıb|anlamadığı|anlamadı|eşitməyib|eşitmədiyi)/u.test(input)) found.add('reason');
   let rest = input;
   // Remove complete courtesy/context phrases before extracting the chosen name.
-  for (const goal of ['askFrom','askLive','askSpeak','askPhone','askSpell','askLastName','askEmail','askAge','confirm','confirmYes','dontUnderstand','politeName','slow','repeat','askName','askFeeling','unwell','fine','feeling','meet','thanks','welcome','noProblem','sorry','attention','greet','farewell'] as PacketGoal[]) {
+  for (const goal of ['askFrom','askLive','askSpeak','askPhone','askSpell','askLastName','askEmail','askAge','confirm','confirmYes','dontUnderstand','politeName','slow','repeat','askName','askFeeling','noProblem','unwell','fine','feeling','meet','thanks','welcome','sorry','attention','greet','farewell'] as PacketGoal[]) {
     const pattern = patterns[goal]; if (pattern) rest = rest.replace(pattern, ' ');
   }
   rest = rest.replace(/\byour name\b/g, ' ').replace(/\bplease\b/g, ' ').trim();

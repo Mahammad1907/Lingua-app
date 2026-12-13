@@ -56,7 +56,7 @@ export const lesson5: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u6d5_c02', number: 2, title: 'Səslə cavab', why: 'Acdığını dedin.', hint: 'Sual Are ilə başlayır: Yes, I am. Sonra “acmışam” da de.',
+      type: 'voice', id: 'u6d5_c02', number: 2, title: 'Səslə cavab', why: 'Acdığını dedin.', hint: 'Sual Are ilə başlayır — qısa cavabda da am gəlir. Sonra “acmışam” da de.',
       prompt: 'Dil kafesində masaya oturursan. Kafe işçisi soruşur. Sən çox acsan.\nCavab ver.', audio: 'Hello! Are you hungry?', reply: 'Great!',
       rule: said(yesIAm('hungry'), "Yes, I am. I'm hungry.", 'Yes, I am.'),
       variants: [
@@ -65,7 +65,7 @@ export const lesson5: DesignLesson = {
         v(String.raw`\bthirsty\b`, 'Sən acsan: hungry.', "Yes, I am. I'm hungry.", 'hungry — ac; thirsty — susuz.', "I'm hungry. — acmışam; I'm thirsty. — susamışam.", "Are you hungry? — Yes, I am. I'm hungry.", 'meaning'),
         other("Yes, I am. I'm hungry.", ex("Yes, I am. I'm hungry.", 'Are you…? sualına Yes, I am. ilə cavab verirsən.', "Yes, I am. I'm hungry. — hə, acmışam.", 'Are you hungry? — Yes, I am.'))],
       review: {
-        title: 'Səslə cavab', why: 'Susadığını dedin.', hint: 'Sual Are ilə başlayır: Yes, I am. Sonra “susamışam” da de.',
+        title: 'Səslə cavab', why: 'Susadığını dedin.', hint: 'Sual Are ilə başlayır — qısa cavabda da am gəlir. Sonra “susamışam” da de.',
         prompt: 'Ofisdə iclasdan sonra {B} soruşur. Sən çox susamısan.\nCavab ver.', audio: 'Are you thirsty?', reply: 'Here you go!',
         rule: said(yesIAm('thirsty'), "Yes, I am. I'm thirsty.", 'Yes, I am.'),
         variants: [

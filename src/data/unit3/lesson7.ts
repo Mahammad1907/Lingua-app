@@ -8,7 +8,7 @@ import { notices, own, resultTexts, said, SPEAK, SPEAK_MISTAKES } from './shared
 const areYouSpeak = { match: { pattern: String.raw`^are\s+you\s+speak` }, short: 'Bu sualda “are” yox, “do” gəlir.',
   explain: ex('Do you speak Russian?', 'Danışmaq haqqında sualı “Do” başladır.', 'Do you speak Russian? — dil; Are you Russian? — millət.', 'Excuse me, do you speak English?') };
 /** Own short answer to “Do you speak …?”: “Yes, I do.” or “No, I don't.” */
-const DO_SHORT = String.raw`^(?:yes\s*,?\s*i\s+do|no\s*,?\s*i\s+(?:don'?t|don’t|do\s+not))\s*[.!]?$`;
+const DO_SHORT = String.raw`^(?:(?:yes\s*,?\s*)?i\s+do|(?:no\s*,?\s*)?i\s+(?:don'?t|don’t|do\s+not))\s*[.!]?$`;
 const DO_MISTAKES = (example: string) => [
   { match: { pattern: String.raw`^(?:yes\s*,?\s*i(?:'m|’m|\s+am)|no\s*,?\s*i(?:'m|’m|\s+am)\s+not)\b` }, short: 'Sual Do ilə başlayıb — cavabda da do gəlir.',
     explain: ex('Yes, I do.', 'Sual Do ilə başlayırsa, qısa cavabda da do gəlir.', "Yes, I do. — danışıram; Yes, I am. — eləyəm.", example) },
@@ -97,12 +97,12 @@ export const lesson7: DesignLesson = {
     },
     {
       type: 'voice', id: 'u3d7_c14', number: 8, title: 'Səslə cavab', why: 'Do sualına do ilə qısa cavab verdin.', hint: 'Sual hansı kiçik sözlə başlayıb? Cavabda da o gəlir.',
-      prompt: 'Dil mübadiləsi masasında yeni tanış soruşur.\nRusca bilirsən? Düzünü qısa cavabla de.', audio: 'Do you speak Russian?', reply: 'OK!',
+      prompt: 'Dil mübadiləsi masasında yeni tanış soruşur.\nSualı dinlə və düzünü qısa cavabla de.', audio: 'Do you speak Russian?', reply: 'OK!',
       rule: said(DO_SHORT, 'Yes, I do.', "No, I don't."),
       variants: [...DO_MISTAKES('Do you speak Russian? — Yes, I do.'), other('Yes, I do. / No, I don’t.', ex('Yes, I do.', 'Sual bəli/xeyr sualıdır və Do ilə başlayır — qısa cavab da do ilə.', "Yes, I do. — bəli; No, I don't. — xeyr.", 'Do you speak Russian? — Yes, I do.'))],
       review: {
         title: 'Səslə cavab', why: 'Do sualına do ilə qısa cavab verdin.', hint: 'Sual hansı kiçik sözlə başlayıb? Cavabda da o gəlir.',
-        prompt: 'Hostelin mətbəxində yanındakı gənc soruşur.\nFransızca bilirsən? Düzünü qısa cavabla de.', audio: 'Excuse me, do you speak French?', reply: 'OK, thanks!',
+        prompt: 'Hostelin mətbəxində yanındakı gənc soruşur.\nSualı dinlə və düzünü qısa cavabla de.', audio: 'Excuse me, do you speak French?', reply: 'OK, thanks!',
         rule: said(DO_SHORT, 'Yes, I do.', "No, I don't."),
         variants: [...DO_MISTAKES("Do you speak French? — No, I don't."), other('Yes, I do. / No, I don’t.', ex("No, I don't.", 'Sual bəli/xeyr sualıdır və Do ilə başlayır — qısa cavab da do ilə.', "Yes, I do. — bəli; No, I don't. — xeyr.", "Do you speak French? — No, I don't."))],
       },

@@ -22,6 +22,9 @@ export const myFavorite = (kind: 'food' | 'drink', thing: string) =>
 const whatsYour = (kind: 'food' | 'drink') =>
   String.raw`${LEAD}(?:(?:and\s+you\s*\?|ok(?:ay)?[,!.]?)\s*)?(?:what's|what\s+is)\s+your\s+${FAV}\s+${kind}(?:[,\s]+\p{L}+)?\s*\?*$`;
 const ANY = String.raw`\p{L}+(?:\s+\p{L}+){0,2}`;
+/** Taught things that are not food or drink (Codex review, 13 Dec 2026: “My favorite food is phone.” was accepted). */
+const NOT_FOOD = String.raw`(?:phone|chair|table|bag|keys?|pen|book|notebook|laptop|box|bed|umbrella|jacket|shoes|charger|wallet|cup|door|window|car)s?`;
+const FOOD_NAME = String.raw`(?!(?:(?:a|an|the|my|your)\s+)?${NOT_FOOD}\b)${ANY}`;
 
 /** My favorite + food / drink + is + name. */
 export const favMistakes = (kind: 'food' | 'drink', model: string, example: string): Variant[] => [
@@ -51,7 +54,7 @@ export const lesson7: DesignLesson = {
       ],
     },
     {
-      type: 'write', id: 'u6d7_c02', number: 2, title: 'Mesaj yaz', why: 'Yazdın ki, çayı sevirsən.', hint: 'Sual Do ilə başlayır: Yes, I do. Sonra “çayı sevirəm” də yaz.',
+      type: 'write', id: 'u6d7_c02', number: 2, title: 'Mesaj yaz', why: 'Yazdın ki, çayı sevirsən.', hint: 'Sual Do ilə başlayır — qısa cavabda da do gəlir. Sonra “çayı sevirəm” də yaz.',
       prompt: 'Axşam {F} evdədir və sənə yazır. Sən çayı çox sevirsən.\nCavab yaz.', placeholder: 'Mesajını yaz',
       chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "Hi! I'm at home. I have tea. 🍵 Do you like tea?" }], reply: 'Me too! 😄' },
       rule: said(`(?:${yesIDo('tea')})|(?:${like('tea')})`, 'Yes, I do. I like tea.', 'Yes, I do.'),
@@ -61,7 +64,7 @@ export const lesson7: DesignLesson = {
         v(String.raw`^(?:\p{L}+[,!.]?\s+)?no\b`, 'Sən çayı sevirsən — Yes.', 'Yes, I do. I like tea.', 'Sevirsənsə: Yes, I do.', "Yes, I do. — sevirəm; No, I don't. — sevmirəm.", 'Do you like tea? — Yes, I do.', 'situation'),
         other('Yes, I do. I like tea.', ex('Yes, I do. I like tea.', 'Do you like…? sualına Yes, I do. ilə cavab verirsən.', 'Yes, I do. — hə, sevirəm.', 'Do you like tea? — Yes, I do.'))],
       review: {
-        title: 'Mesaj yaz', why: 'Yazdın ki, qəhvəni sevirsən.', hint: 'Sual Do ilə başlayır: Yes, I do. Sonra “qəhvəni sevirəm” də yaz.',
+        title: 'Mesaj yaz', why: 'Yazdın ki, qəhvəni sevirsən.', hint: 'Sual Do ilə başlayır — qısa cavabda da do gəlir. Sonra “qəhvəni sevirəm” də yaz.',
         prompt: 'Səhər {B} ofisdədir və sənə yazır. Sən qəhvəni çox sevirsən.\nCavab yaz.', placeholder: 'Mesajını yaz',
         chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: "I'm at work. I have coffee. Do you like coffee?" }], reply: 'Great! 😄' },
         rule: said(`(?:${yesIDo('coffee')})|(?:${like('coffee')})`, 'Yes, I do. I like coffee.', 'Yes, I do.'),
@@ -201,19 +204,21 @@ export const lesson7: DesignLesson = {
       },
     },
     {
-      type: 'write', id: 'u6d7_c11', number: 11, title: 'Mesaj yaz', why: 'Ən sevdiyin yeməyi yazdın.', hint: 'My favorite + food + is + yeməyin adı. Hər yemək olar: pizza, cake, chocolate…',
+      type: 'write', id: 'u6d7_c11', number: 11, title: 'Mesaj yaz', why: 'Ən sevdiyin yeməyi yazdın.', hint: 'My favorite + food + is + yeməyin adı. Hər yemək olar: pizza, cake və ya chocolate.',
       prompt: 'Gec saatda {G} yenə sənə yazır. Ən sevdiyin yemək hansıdır?\nÖz cavabını tam cümlə ilə yaz.', placeholder: 'Mesajını yaz',
       chat: { partner: '{G}', from: 'G', lines: [{ from: 'G', text: "Hi! 😊 What's your favorite food?" }], reply: 'Oh, nice! 😋' },
-      rule: said(myFavorite('food', ANY), 'My favorite food is pizza.', 'My favorite food is cake.'),
-      variants: [...favMistakes('food', 'My favorite food is pizza.', "What's your favorite food? — My favorite food is pizza."),
+      rule: said(myFavorite('food', FOOD_NAME), 'My favorite food is pizza.', 'My favorite food is cake.'),
+      variants: [v(String.raw`\bis\s+(?:(?:a|an|the|my|your)\s+)?${NOT_FOOD}\b`, 'Bu, yemək deyil — yeməyin adını yaz.', 'My favorite food is pizza.', 'My favorite food is + yeməyin adı.', 'My favorite food is pizza.', "What's your favorite food? — My favorite food is pizza.", 'meaning'),
+        ...favMistakes('food', 'My favorite food is pizza.', "What's your favorite food? — My favorite food is pizza."),
         v(String.raw`\bmy\s+${FAV}\s+drink\b`, 'Sual yemək haqqındadır: food.', 'My favorite food is pizza.', 'food — yemək; drink — içki.', 'My favorite food is pizza.', "What's your favorite food? — My favorite food is pizza.", 'meaning'),
         other('My favorite food is pizza.', ex('My favorite food is pizza.', 'My favorite + food + is + ad.', 'My favorite food is pizza. — ən sevdiyim yemək pizzadır.', "What's your favorite food? — My favorite food is pizza."))],
       review: {
-        title: 'Mesaj yaz', why: 'Ən sevdiyin içkini yazdın.', hint: 'My favorite + drink + is + içkinin adı. Hər içki olar: tea, coffee, juice…',
+        title: 'Mesaj yaz', why: 'Ən sevdiyin içkini yazdın.', hint: 'My favorite + drink + is + içkinin adı. Hər içki olar: tea, coffee və ya juice.',
         prompt: 'Axşam {B} soruşur. Ən sevdiyin içki hansıdır?\nÖz cavabını tam cümlə ilə yaz.', placeholder: 'Mesajını yaz',
         chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: "What's your favorite drink?" }], reply: 'Oh, nice! 😄' },
-        rule: said(myFavorite('drink', ANY), 'My favorite drink is tea.', 'My favorite drink is coffee.'),
-        variants: [...favMistakes('drink', 'My favorite drink is tea.', "What's your favorite drink? — My favorite drink is tea."),
+        rule: said(myFavorite('drink', FOOD_NAME), 'My favorite drink is tea.', 'My favorite drink is coffee.'),
+        variants: [v(String.raw`\bis\s+(?:(?:a|an|the|my|your)\s+)?${NOT_FOOD}\b`, 'Bu, içki deyil — içkinin adını yaz.', 'My favorite drink is tea.', 'My favorite drink is + içkinin adı.', 'My favorite drink is tea.', "What's your favorite drink? — My favorite drink is tea.", 'meaning'),
+          ...favMistakes('drink', 'My favorite drink is tea.', "What's your favorite drink? — My favorite drink is tea."),
           other('My favorite drink is tea.', ex('My favorite drink is tea.', 'My favorite + drink + is + ad.', 'My favorite drink is tea. — ən sevdiyim içki çaydır.', "What's your favorite drink? — My favorite drink is tea."))],
       },
     },

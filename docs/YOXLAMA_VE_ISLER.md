@@ -8,6 +8,13 @@ Son yenilənmə: **13 dekabr 2026**.
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 13 dekabr — Codex yoxlamasından sonra düzəlişlər
+- [ ] Bölmə 1 Dərs 6, “Üzrü qəbul et” (səslə): “That's OK.” de → düz sayılır.
+- [ ] Bölmə 3 Dərs 7, “Səslə cavab”: ekranda sual artıq tərcümə olunmur; “I do.” / “I don't.” düz sayılır.
+- [ ] Bölmə 4 Dərs 1, “Dialoqu tamamla”: “It's Lamir.” düz sayılır.
+- [ ] Bölmə 5 Dərs 5, “Səslə cavab”: “It's white.” düz sayılır.
+- [ ] Bölmə 6 Dərs 7, “Mesaj yaz”: “My favorite food is phone.” → səhv (“Bu, yemək deyil”); “… is plov.” → düz.
+
 ### 🆕 12 dekabr — Bölmə 5–6 səsləri internetdən yüklənir
 - [ ] İnternet açıq: Bölmə 5-in (və ya 6-nın) bir dərsini aç, ~1 dəqiqə qal (fon rejimində ~26 MB yüklənir). ▶ basanda personajın yazılmış səsi gəlir? İlk dəqiqədə hələ telefonun səsi ola bilər — normaldır.
 - [ ] Dərsdən çıx, yenidən gir: hamısı yazılmış səs ilə?
@@ -201,7 +208,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 3. Sənin qərarını gözləyənlər
 
-- [ ] **13 Dek · Dərslərin keyfiyyəti — Codex yoxlaması (Bölmə 1–6):** Codex-ə de: “`docs/yoxlama/CODEX_DERS_YOXLAMA.md` faylını oxu və et” (budaq `claude/gifted-thompson-fr83ar`). Hesabat `codex/ders-yoxlama` budağında `docs/yoxlama/HESABAT_bolmeN.md` → Claude hər bəndi yoxlayır → sən təsdiqləyirsən → düzəliş.
+- [x] **13 Dek · Dərslərin keyfiyyəti — Codex yoxlaması (Bölmə 1–6):** hesabat `codex/ders-yoxlama`; Claude yoxladı, təsdiqlənən bəndlər düzəldildi (aşağıda telefonda yoxla).
+- [ ] **b2_d2_p1 telefon nömrəsi 6 rəqəmdir** (“zero five zero, one two three”) — tam nömrə üçün 2 sətir yenidən səsləndirilməlidir (Bölmə 2 səsləri tətbiqin içindədir). Səsləndirmə ilə birlikdə edilir.
 
 - [ ] **13 Dek · Situasiya cavabı maketi — ChatGPT ilə müzakirə:** Claude maketi `docs/previews/ekranlar/claude-situasiya-maket.html` (+ `.png`). ChatGPT-yə `CHATGPT_SITUASIYA_MUZAKIRE.md` mətnini yapışdır, PNG-ni əlavə et, cavabını Claude-a gətir → birləşmiş maket → təsdiq → kodu Codex yazır.
 

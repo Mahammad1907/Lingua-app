@@ -9,7 +9,7 @@ import { notices, own, resultTexts, said } from '../unit3/shared';
 /** A name: one to three words of letters, never “friend”, “my” or a verb form. */
 const NAME = String.raw`(?!(?:friend|my|me|are|is|am|he|she|i)\b)(?!.*\bfriend\b)\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2}`;
 /** “This is Tom.” / “This is my friend.” / “This is my friend Tom.” (also “He's my friend.”). “This is friend.”, “This is me.” and “This are …” are not accepted. */
-const THIS_IS = String.raw`^(?:this\s+is\s+(?:my\s+friend(?:\s+${NAME})?|${NAME})|(?:he|she)(?:'s|\s+is)\s+my\s+friend)\s*[.!]?$`;
+const THIS_IS = String.raw`^(?:(?:this\s+is|it(?:'s|\s+is))\s+(?:my\s+friend(?:\s+${NAME})?|${NAME})|(?:he|she)(?:'s|\s+is)\s+my\s+friend)\s*[.!]?$`;
 /** Asking about a person: “Who's this?” or “Who is this?”. “Who this?” is not accepted. */
 const WHOS_THIS = String.raw`^who(?:'s|\s+is)\s+this\s*\??$`;
 /** Welcoming a guest: “Welcome!” (also “Hello! Welcome!”). “You're welcome.” answers thanks and is not accepted. */

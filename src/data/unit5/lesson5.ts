@@ -353,7 +353,7 @@ export const lesson5_2: DesignLesson = {
     {
       type: 'voice', id: 'u5d5_c28', number: 9, title: 'Səslə cavab', why: 'Düz cavab verdin: No, it’s white.', hint: 'Rəfdəki telefon qara deyil — əvvəl “yox”, sonra əsl rəngi.',
       prompt: '{G} uzaqdan rəfdəki telefonu görür və səndən soruşur. Sən yaxındasan: telefon ağdır.\nCavab ver.', audio: 'Is it black?', reply: "Oh! It's {NE:F}'s phone!",
-      rule: said(String.raw`^(?:(?:oh|${NAMES})[,!.]?\s*){0,2}no[,.!]?\s*(?:(?:(?:it\s+isn't|it's\s+not|it\s+is\s+not)(?:\s+black)?[,.!]?\s*)?(?:it's|it\s+is)\s+)?white(?:[,\s]+${NAMES})?\s*[.!]?$`, "No, it's white."),
+      rule: said(String.raw`^(?:(?:oh|${NAMES})[,!.]?\s*){0,2}(?:no[,.!]?\s*)?(?:(?:(?:it\s+isn't|it's\s+not|it\s+is\s+not)(?:\s+black)?[,.!]?\s*)?(?:it's|it\s+is)\s+)?white(?:[,\s]+${NAMES})?\s*[.!]?$`, "No, it's white."),
       variants: [
         { match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+){0,2}yes\b` }, short: 'Telefon qara deyil — No lazımdır.', explain: ex("No, it's white.", 'Sual “qaradır?” idi; telefon ağdır, ona görə No.', "Is it black? — No, it's white.", "Is it black? — No, it's white."), kind: 'situation' as const },
         ...colorMistakes("No, it's white.", "Is it black? — No, it's white."),
@@ -361,7 +361,7 @@ export const lesson5_2: DesignLesson = {
       review: {
         title: 'Səslə cavab', why: 'Düz cavab verdin: No, it’s brown.', hint: 'Masadakı çanta qara deyil — əvvəl “yox”, sonra əsl rəngi.',
         prompt: 'Ofisdə {B} uzaqdan masadakı çantanı görür və səndən soruşur. Sən yaxındasan: çanta qəhvəyidir.\nCavab ver.', audio: 'Is it black?', reply: 'Oh! Thanks!',
-        rule: said(String.raw`^(?:(?:oh|${NAMES})[,!.]?\s*){0,2}no[,.!]?\s*(?:(?:(?:it\s+isn't|it's\s+not|it\s+is\s+not)(?:\s+black)?[,.!]?\s*)?(?:it's|it\s+is)\s+)?brown(?:[,\s]+${NAMES})?\s*[.!]?$`, "No, it's brown."),
+        rule: said(String.raw`^(?:(?:oh|${NAMES})[,!.]?\s*){0,2}(?:no[,.!]?\s*)?(?:(?:(?:it\s+isn't|it's\s+not|it\s+is\s+not)(?:\s+black)?[,.!]?\s*)?(?:it's|it\s+is)\s+)?brown(?:[,\s]+${NAMES})?\s*[.!]?$`, "No, it's brown."),
         variants: [
           { match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+){0,2}yes\b` }, short: 'Çanta qara deyil — No lazımdır.', explain: ex("No, it's brown.", 'Sual “qaradır?” idi; çanta qəhvəyidir, ona görə No.', "Is it black? — No, it's brown.", "Is it black? — No, it's brown."), kind: 'situation' as const },
           ...colorMistakes("No, it's brown.", "Is it black? — No, it's brown."),
