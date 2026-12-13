@@ -201,6 +201,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 3. Sənin qərarını gözləyənlər
 
+- [ ] **13 Dek · Dərslərin keyfiyyəti — ChatGPT yoxlaması (Bölmə 1–6):** `docs/yoxlama/CHATGPT_DERS_YOXLAMA.md` mətnini yapışdır, `bolmeN.txt` faylını əlavə et (hər bölməyə ayrıca söhbət, hər cavabda 2 dərs). Cədvəlləri Claude-a gətir → Claude hər bəndi kodla yoxlayır → sən təsdiqləyirsən → düzəliş. Fayllar köhnələrsə: `node scripts/export-lessons-text.cjs 1 2 3 4 5 6`.
+
 - [ ] **13 Dek · Situasiya cavabı maketi — ChatGPT ilə müzakirə:** Claude maketi `docs/previews/ekranlar/claude-situasiya-maket.html` (+ `.png`). ChatGPT-yə `CHATGPT_SITUASIYA_MUZAKIRE.md` mətnini yapışdır, PNG-ni əlavə et, cavabını Claude-a gətir → birləşmiş maket → təsdiq → kodu Codex yazır.
 
 - [ ] **Ödənişli offline qovluğu ehtiyat nüsxədən çıxarılsın (düymədən əvvəl):** `expo-file-system` bunu edə bilmir; kiçik native modul (iOS `isExcludedFromBackup`) və Android backup qaydaları (config plugin) lazımdır — yeni development build tələb edir. Nə vaxt edək? (12 Dek)
