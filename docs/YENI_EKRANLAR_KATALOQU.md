@@ -65,7 +65,7 @@
    - Hər yeni ingilis sətri səslənir.
    - Səslər: narrator, girl ({G}, İlora), boy ({B}, Lamir), friend ({F}, Tessa, Bölmə 4-dən), strangerF, strangerM, mascot.
 8. **Personajlar.**
-   - Birdəfəlik əcnəbi "Yeni tanış"dır.
+   - Birdəfəlik tanış "Yeni tanış"dır (yerli və ya əcnəbi; məsələn, Aysel).
    - Azərbaycanca mətndə yad ad olmur. Səsin içində ad ola bilər.
    - Dost sənin adını bilir. Adını yalnız Yeni tanış soruşur.
 9. Bakıdan başqa Azərbaycan şəhəri yoxdur.
@@ -188,7 +188,8 @@
   - Situasiya: "Kafedəsən. Ofisiant gəlir." Şəkildə menyu lövhəsində çay var. `lead:'me'`.
   - Düz cavab: "Tea, please."
   - Yalnız "Tea." desə → "Bir hissə qaldı!" (nəzakət hissəsi).
-  - Nümunə: strangerF "Tea, please." (var). Reaksiya: çay gəlir (animasiya), səs yoxdur.
+  - Nümunə: strangerF "Tea, please." (var). Reaksiya: çay gəlir, səs yoxdur.
+  - **Yeni iş (şəkil):** menyu lövhəsi və "çay gəlir" animasiyası hazır deyil. Lövhə kodla `afternoon-3d.webp` üstündə çəkilir, animasiya kodla edilir. Bu, yuxarıdakı "yalnız mövcud şəkillər" qaydasına istisnadır.
 
 **Bölmə 3–6 fakt mənbəyi.**
 - u3d5a_c08: videozəngdə bayraq görünür.
@@ -345,14 +346,14 @@
 - **Son qərar (G3):**
   - Danışan özünü düzəldir, sən sonuncunu tutursan.
   - Bölmə 2-də yalnız "Sorry, …" ilə: "Four, five… Sorry! Four, zero."
-  - "No, …" yalnız Bölmə 3 D2-dən.
+  - "No, …" Bölmə 2 D7b-dən olar ("No, thirty. Three, zero." u2d7b-də var).
 - **Qeyd et (diktə):**
   - Eşitdiyini real əşyaya yazırsan: kontakt, qapı kodu, taksi nömrəsi.
   - Nəticə görünür: qapı açılır, kontakt yadda qalır.
-  - Həmişə bir əlavə qərar olur: özünü düzəltmə və ya "iki əşyadan hansı sənindir".
+  - Əlavə qərar (özünü düzəltmə və ya "iki əşyadan hansı sənindir") təkrar versiyasında həmişə olur. Əsas versiyada yeni səs tələb edirsə, olmaya bilər (sual 7).
 - **Hərəkət kartı:**
   - Eşitdiyinə cavab olaraq hərəkət seçirsən. ≥3 kart, söz yoxdur.
-  - Ən zəif rejimdir. Yalnız Bölmə 1-in əvvəlində və "Dinlə və təkrarla" çevirmələrində olur.
+  - Ən zəif rejimdir ("düz şəkli seç"ə yaxındır). **Yalnız d1_c03-də** adı ilə istisnadır. Başqa yerdə işlənmir.
 - **"Zəng" görünüşü** istənilən rejimlə birləşə bilər.
 
 **Addımlar.**
@@ -404,7 +405,7 @@
     - {G}: "I'm fine, thanks!" (girl, var).
     - Yeni tanış: "I'm not great." (strangerF, var).
   - Düz: yalnız Yeni tanış. Təxmin 1/8.
-  - Yalnız c05-dən əvvəl öyrədilən cümlələr işlənir. "I'm OK" c05-dən sonra öyrədilir, ona görə yoxdur.
+  - Yalnız c05-dən əvvəl öyrədilən cümlələr işlənir. "I'm OK" d4_c04b-də öyrədilib; burada işlənmir, çünki 3 cümlə kifayətdir.
 - **d8_c06 (alt çoxluq):**
   - Situasiya: "Ziyafətin qapısındasan. Gedənə paltosunu ver."
   - Səslər:
@@ -414,7 +415,7 @@
   - Düz: {B} və {G}. Təxmin 1/8.
   - Köhnə d1_c03 variantı buraya köçür, çünki D1-in 3-cü kartında "Bye" hələ öyrədilməyib.
 - **d1_c03 (hərəkət kartı, ən zəif yer):**
-  - Situasiya: "Kafedəsən. {G} içəri girir və sənə nəsə deyir."
+  - Situasiya: "Kafedəsən. {G} sənə nəsə deyir." (Hadisə cavabı vermir: gəlir, ya gedir, deyilmir.)
   - {G}: "Hi!" (girl, var).
   - Kartlar: əl yellə / paltosunu ver / hesabı ver. Düz: əl yellə. Təxmin 1/3.
   - Yalnız Hello və Hi öyrədilib. Ona görə distraktorlar dil deyil, hərəkətdir.
@@ -425,7 +426,7 @@
 
 **Risklər.**
 - Mətn gizlidir, səssiz telefonda çətindir.
-- "Qeyd et" yenə də "eşitdiyini yaz"a yaxındır. Əlavə qərar və nəticə məcburidir.
+- "Qeyd et" yenə də "eşitdiyini yaz"a yaxındır. Nəticə məcburidir; əlavə qərar təkrar versiyasında məcburidir (sual 7).
 - Bölmə 2 əlifba hissələrində L1 çoxdur (sual 7).
 
 ### R1 — Oxu və et
@@ -653,7 +654,7 @@
 | 17 | Hərfləri tut (14), Nömrəni yığ (7), Yaşı yığ (4), Kodu yığ (3) → "Qeyd et" | 28 | Di→Di | L1 | L1 |
 | 18 | Səhnədə tap (11), Xəritədə tap (2), Cütü ayır (u2d3a_c12, u2d7b_c07) | 15 | Ox 7, Di 8 →Di | L1 | R1 (Ox olanlar) |
 | 19 | Profil kartı (3), Söz sürüklə (2), Kimə nə verir? (u5d6_c08) | 6 | Di→Di | L1 | L1 |
-| 20 | Dinlə və təkrarla (Bölmə 1: 6, 2: 2, 3: 6, 4: 5, 5: 4, 6: 2) → alt çoxluq və ya hərəkət kartı | 25 | Da→Di | L1 | S1 |
+| 20 | Dinlə və təkrarla (Bölmə 1: 6, 2: 2, 3: 6, 4: 5, 5: 4, 6: 2) → yalnız alt çoxluq | 25 | Da→Di | L1 | S1 |
 | 21 | Söhbəti tamamla (Bölmə 3: 2, 5: 5, 6: 2; G3 pilotu u6d5_c08 daxil) | 9 | Ox→Di | L1 | R1 |
 | 22 | Hərfi oxunuşuna qoş (u2d3a_c04, u2d3b_c03), Qısaltmanı tamamla (u2d3a_c13) → "Qeyd et" və ya lövhədə kod | 3 | Ox→Di | L1 | R1 |
 | 23 | Söhbəti sırala (u1x_c14) | 1 | Ox→Di | L1 | R1 |
@@ -818,7 +819,10 @@
 (D1–D8 ID-ləri `dN_`, imtahan ID-ləri `u1x_` ilə başlayır.)
 
 **Qeydlər.**
-- **Ardıcıllıq:** dərs sırası saxlananda eyni ekran ardıcıl yalnız bir yerdə gəlir: d1_c11a–c11b. Bu, bir görüşün başı və sonudur, qayda 8-ə görə icazəlidir.
+- **Ardıcıllıq:** dərs sırası saxlananda eyni ekran 11 yerdə ardıcıl gəlir:
+  - d1_c11a–c11b S1 (bir görüşün başı və sonu, qayda 8-ə görə icazəlidir);
+  - d2_c04–c05 R1, d2_c08–c09 S1, d3_c07–c08 L1, d5_c09–c10 W1, d6_c06–c07 L1, d6_c11–c12 S1, d7_c05–c07 L1, d7_c11–c13 S1, d8_c04–c05 R1, d8_c10–c11 S1.
+  - D4 və imtahanda yoxdur. Qalan 10 cüt hər dərsin override-ı yazılanda rejimlə və ya başqa ekranla ayrılır (sual 7).
 - **Bölmə 2–6:** hələ ≈43 ardıcıl cüt var. Hər bölmənin override-ı yazılanda rejimlə və ya əkiz ekranla həll olunur.
 - **Növ sayı:** D2 və D5-də 4 növ var (köhnə D2-də də 4 idi). Qalan dərslərdə 5–6 növ var.
 - **Pay:** D1-də S1 40%, D7-də L1 38% təşkil edir. Qalan dərslərdə bir ekranın payı ≤30%-dir.
@@ -867,6 +871,8 @@
    - D1-də 5 yeni ekran istisna olsun?
    - D2 və D5-də 4 növ qəbul olunur?
    - Bölmə 2 əlifba hissələri əsasən L1-dir. Orada pay ≤40% olsun?
+   - Bölmə 1-də 10 ardıcıl cüt var (6.4). Onları dərs-dərs ayıraq, yoxsa eyni ekranın fərqli rejimi (məsələn, L1 alt çoxluq → L1 Son qərar) ardıcıl gələ bilər?
+   - "Qeyd et" əsas versiyasında da əlavə qərar olsun? Onda bəzi tapşırıqlara yeni səs lazımdır.
 8. **Pool cavabları.**
    - 85 pool tapşırığı W1 olur (mesaja çevrilir), ona görə pool ilə yazı payı 32%-dir.
    - Alternativ — R1 "Cavabsız qalan". S1 olmaz, çünki pool səs tapşırıqları yoxlamaya düşmür.
@@ -900,18 +906,17 @@
   - Kanal dəyişikliyi xəritədə açıq yazılıb.
 - **"Klaviatura diktəsi Duolingo tipli qalır" — qismən rədd.**
   - Diktə tam çıxmır, çünki rəqəm, hərf və hərf-hərf ad Bölmə 2-nin A1 hədəfidir. Başqa ekran bunu yoxlamır.
-  - Əvəzində "Qeyd et" rejimi gəlir: real əşya, görünən nəticə və məcburi əlavə qərar.
+  - Əvəzində "Qeyd et" rejimi gəlir: real əşya, görünən nəticə; əlavə qərar təkrar versiyasında məcburidir (sual 7).
 - **Pool və review sayı.**
   - Tənqiddə 145 pool və 569 review deyilir. Mənim sayım: pool 159 (regroup ilə köçən 14 daxil), kartlarda 555 review.
   - Fərq sayma üsulundandır. Hesabat (kod işi 4) dəqiq sayacaq.
 - **Qəbul etdiklərim:**
   - d1_c03-də "Bye" yoxdur.
-  - d4_c05-də öyrədilməmiş "I'm OK" yoxdur. Bunu tənqid görməmişdi, mən tapdım.
   - D3 və D4-də cavab artıq əvvəlcədən bilinmir.
   - R1 və L1-də hər elementə ayrı ikon çıxdı.
   - Qayda 14 (təzə söz), qayda 21 (fakt mənbəyi) və qayda 6 (kanal) tətbiq olundu.
   - W2-də "I have" səhvi Bölmə 4 D5-ə keçdi.
-  - "Son qərar"da "No" Bölmə 3 D2-dən işlənir.
+  - "Son qərar"da "No" Bölmə 2 D7b-dən işlənir (u2d7b-də artıq var).
   - Portret faktı düzəldi.
   - d1_c11b şəkli mövcud video-end oldu.
   - d8_c08-də "You too!" hissə oldu.
