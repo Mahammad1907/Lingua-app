@@ -53,7 +53,8 @@ Nəticə: "hər hissədə ≥5 növ" kimi sərt müxtəliflik qaydası kiçik hi
   - README: "not production";
   - F0 tarifində 1 eyni vaxtlı sorğu;
   - repoda `EXPO_PUBLIC_SPEECH_PROXY_URL` yoxdur.
-- Nəticə: proxy işə salınmayıbsa, Expo Go-da hər danışıq cavabı **"Yoxlanmadı"** olur. Danışıq ağırlıqlı kataloq üçün bu ən böyük texniki riskdir.
+- Daha vacibi (hakim tapdı, kodda yoxlandı): bulud tanıması `recognizeRecording` yalnız köhnə `PacketLesson.tsx:285`-də çağırılır. İndiki dərs ekranı `DesignLesson.tsx` onu **heç çağırmır**. `onRecording` səsi yazıb dərhal "Səsin yazıldı, amma bu cihazda yoxlanmadı" deyir.
+- Nəticə: proxy qurulsa belə, Expo Go-da 6 bölmənin hər danışıq cavabı **"Yoxlanmadı"** olur. Bunun yeganə istisnası yazılı yoldur. Danışıq ağırlıqlı kataloq üçün bu ən böyük texniki riskdir.
 - İstifadəçidən soruşulmalıdır: telefonda danışıq tapşırıqları səsi tanıyırmı?
 - Tələffüz: Azure-un qısa səs REST API-sinin "Pronunciation Assessment" imkanı var. Mövcud proxy-yə əlavə oluna bilər. İndi tətbiq yalnız mətn və etibar dərəcəsi alır, tələffüz ölçülmür.
 
