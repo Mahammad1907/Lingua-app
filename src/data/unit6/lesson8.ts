@@ -85,7 +85,7 @@ export const lesson8: DesignLesson = {
       variants: [
         v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|sure|ok(?:ay)?)\b`, 'Bu, hə/yox sualı deyil — seçim sualıdır.', 'Tea, please.', 'or — “yoxsa”: cavabda seçdiyin şeyin adı gəlir.', 'Tea, please. — düzdür; Yes, please. — burada olmur.', 'Coffee or tea? — Tea, please.', 'reply'),
         v(String.raw`\bcoffee\b`, 'Sən çay istəyirsən: Tea, please.', 'Tea, please.', 'Tapşırıqda nə istədiyin yazılıb — onu seç.', 'Tea, please. — çay, zəhmət olmasa.', 'Coffee or tea? — Tea, please.', 'situation'),
-        v(String.raw`^(?:\p{L}+[,!.]?\s+)?please[,\s]+tea\b`, 'please adətən sonda gəlir: Tea, please.', 'Tea, please.', 'Seçdiyin şey əvvəl, please sonda.', 'Tea, please. — düzdür; Please, tea. — olmur.', 'Coffee or tea? — Tea, please.', 'order'),
+        v(String.raw`^(?:\p{L}+[,!.]?\s+)?please[,\s]+tea\b`, 'Başa düşüləndir, amma ingiliscə belə daha təbiidir: Tea, please.', 'Tea, please.', 'Qısa seçim cavabında əvvəl istədiyin şey, sonra please gəlir — belə daha təbii səslənir.', 'Tea, please. — təbii; Please, tea. — anlaşılır, amma az işlənir.', 'Coffee or tea? — Tea, please.', 'order'),
         other('Tea, please.', ex('Tea, please.', 'Seçim sualına seçdiyin şeylə cavab verirsən.', 'Tea, please. — çay, zəhmət olmasa.', 'Coffee or tea? — Tea, please.'))],
       review: {
         title: 'Səslə cavab', why: 'Seçdiyin içkini dedin: Juice, please.', hint: 'Sualda or var — seçdiyin şeyi de, sonda please.',

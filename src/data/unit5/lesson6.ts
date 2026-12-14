@@ -256,7 +256,7 @@ export const explains: { after: string; card: ExplainCard }[] = [
       { title: 'Cavab', text: 'Varsa — verirsən; yoxdursa — üzr istəyirsən.', pairs: [{ en: 'Sure. Here you go.', az: 'Əlbəttə. Buyur.' }, { en: "Sorry, I don't have a pen.", az: 'Bağışla, qələmim yoxdur.' }] },
       { title: 'can burada', text: 'Burada can “olar?” mənasındadır. “Bacarmaq” mənasını sonra öyrənəcəksən.' },
     ],
-    attention: '“Ver mənə” kimi əmr kobud səslənir; “götürə bilərəm?” sözbəsöz çevrilmir — xahiş Can I have…? ilə olur.',
+    attention: '“Ver mənə” kimi əmr kobud səslənir. Kimdənsə bir şey istəyəndə Can I have…? deyilir.',
   } },
 ];
 

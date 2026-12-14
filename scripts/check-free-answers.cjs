@@ -47,17 +47,23 @@ for (const id of ['u6d1_c06', 'u6d1_c06R']) {
   expect(id, 'Please, coffee.', 'order'); expect(id, 'Please, tea.', 'order');
   // Another drink, clearly heard: a task-fit issue (situation), not “Yoxlanmadı” and not a language error.
   expect(id, 'Water, please.', 'situation'); expect(id, 'Juice, please.', 'situation');
+  // An offered drink with milk is a choice made: not the “pick one of the two” message.
+  for (const a of ['Coffee with milk, please.', 'Tea with milk, please.']) for (const sp of [true, false]) { assert.notEqual(grade(id, a, sp).kind, 'situation', `${id}: “${a}” named an offered drink`); n++; }
 }
 
 // 2. Milk? — take it or not, and say why.
 for (const id of ['u6d2_c05', 'u6d2_c05R']) {
   // Both parts (answer to the offer + taste). “No, thanks. I like milk.” is accepted (16 Dec semantic review).
-  for (const a of ["No, thanks. I don't like milk.", 'Yes, please. I like milk.', 'Sure. I like milk.', "No, thank you. I don't like milk.", "Sorry, I don't like milk.", "No, I don't like milk.", 'No, thanks. I like milk.', 'Yes, thanks. I really like milk.']) expect(id, a, 'correct');
+  for (const a of ["No, thanks. I don't like milk.", 'Yes, please. I like milk.', 'Sure. I like milk.', "No, thank you. I don't like milk.", "Sorry, I don't like milk.", "No, I don't like milk.", 'No, thanks. I like milk.', 'Yes, thanks. I really like milk.',
+    'Thanks, I like milk.', 'Thank you. I like milk.', 'Yes, I do. I like milk.', 'Sorry, I like milk.', "No, thanks, I really don't like milk.",
+    "No, I don't. I don't like milk."]) expect(id, a, 'correct');
   // Taking what you dislike does not fit the situation: not accepted, kind reply.
   expect(id, "Yes, please. I don't like milk.", 'reply');
   // One part alone is incomplete — the prompt asks for both.
   expect(id, 'No, thanks.', 'missing'); expect(id, 'Yes, please.', 'missing'); expect(id, 'I like milk.', 'missing'); expect(id, "I don't like milk.", 'missing');
-  expect(id, "No, I don't.", 'reply'); expect(id, "No, I don't. I don't like milk.", 'reply');
+  expect(id, "No, I don't.", 'reply');
+  // Written without the apostrophe: still the specific kinds, not a generic wrong.
+  expect(id, 'I dont like milk.', 'missing', typed); expect(id, 'Yes, please. I dont like milk.', 'reply', typed);
   expect(id, 'I no like milk.', 'do'); expect(id, 'I am like milk.', 'be'); expect(id, 'I likes milk.', 'verb-s');
   // Not called a contradiction (may like milk and not want it now; ChatGPT: “I'm full” is not one either).
   { const a = "Yes, please. I'm full."; expect(id, a, '!correct'); assert.notEqual(grade(id, a, false).kind, 'reply', `${id}: “${a}” is not a contradiction`); n++; }

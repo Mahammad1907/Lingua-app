@@ -44,8 +44,8 @@ const chooseMistakes = (want: string, not: string, model: string, example: strin
   ...(not ? [pleaseFirst(want, model, example)]
     : ['tea', 'coffee'].flatMap(d => onlyWhen(String.raw`\b${d}\b`, [pleaseFirst(d, `${d[0].toUpperCase()}${d.slice(1)}, please.`, example)]))),
   // Free choice: another drink is fine in real life, but the question offers two (task fit, not a language error).
-  ...(not ? [] : [{ match: { pattern: String.raw`\b(?:water|juice|milk)\b` }, short: 'Real həyatda başqa içki də istəmək olar. Burada isə soruşduğu iki içkidən birini seç.',
-    explain: ex('Tea, please. / Coffee, please.', 'Sual iki içki təklif edir — cavabda onlardan birinin adını deyirsən.', 'Tea, please. / Coffee, please. — seçim cavabı.', example), kind: 'situation' as const }]),
+  ...(not ? [] : onlyWhen(String.raw`\b(?:tea|coffee)\b`, [{ match: { pattern: String.raw`\b(?:water|juice|milk)\b` }, short: 'Real həyatda başqa içki də istəmək olar. Burada isə soruşduğu iki içkidən birini seç.',
+    explain: ex('Tea, please. / Coffee, please.', 'Sual iki içki təklif edir — cavabda onlardan birinin adını deyirsən.', 'Tea, please. / Coffee, please. — seçim cavabı.', example), kind: 'situation' as const }], true)),
 ];
 /** “No, thanks.”: not a dry No, not “No, thank”, not a Yes and not an answer to another question. */
 const noMistakes = (example: string): Variant[] => [

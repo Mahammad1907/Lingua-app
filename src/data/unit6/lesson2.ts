@@ -17,23 +17,26 @@ const onlyNo = (model: string, example: string) =>
 /** Sərbəst cavab (16 Dec 2026): “Milk?” — the task asks two things: answer the offer (yes / no) AND say whether you
  *  like it. Both orders of taste are accepted with a no: “No, thanks. I like milk.” (one may like milk and not want it
  *  now — ChatGPT, 16 Dec). One part alone is incomplete (missing). “Yes, please. I don't like milk.” stays not accepted:
- *  taking what you say you dislike does not fit the situation (reply, not a language error). */
-const OFFER_YES = String.raw`(?:yes|sure|ok(?:ay)?)[,!.]?\s*(?:(?:please|thanks|thank\s+you)[,!.]?\s*)?`;
-const OFFER_NO = String.raw`(?:no[,!.]?\s*(?:(?:thanks|thank\s+you)[,!.]?\s*)?(?:sorry[,!.]?\s*)?|sorry[,!.]?\s*)`;
-const MILK = String.raw`${LEAD}(?:${OFFER_YES}i\s+(?:really\s+)?like\s+milk|${OFFER_NO}i\s+(?:don't|do\s+not)\s+like\s+milk`
-  + String.raw`|no[,!.]?\s*(?:thanks|thank\s+you)[,!.]?\s*i\s+(?:really\s+)?like\s+milk)${TAIL}`;
-const MILK_BOTH = v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|sure|ok(?:ay)?)\b[^?]*?\bi\s+(?:don't|do\s+not)\s+like\s+milk\b`, 'Süd istəyirsən, amma sevmirsən? Bu vəziyyətə uyğun gəlmir. Birini seç.', "No, thanks. I don't like milk.",
+ *  taking what you say you dislike does not fit the situation (reply, not a language error).
+ *  “No, I don't. I don't like milk.” stays accepted as before (dontLike allowed it); a bare “No, I don't.” is reply. */
+const OFFER_YES = String.raw`(?:yes|sure|ok(?:ay)?|thanks|thank\s+you)[,!.]?\s*(?:(?:please|thanks|thank\s+you|i\s+do)[,!.]?\s*)?`;
+const OFFER_NO = String.raw`(?:no[,!.]?\s*i\s+don't[,!.]?\s*|no[,!.]?\s*(?:(?:thanks|thank\s+you)[,!.]?\s*)?(?:sorry[,!.]?\s*)?|sorry[,!.]?\s*)`;
+/** A polite refusal that may go with liking milk: “No, thanks. I like milk.”, “Sorry, I like milk.” (not a bare “No, I like milk.”). */
+const REFUSE = String.raw`(?:no[,!.]?\s*(?:thanks|thank\s+you)[,!.]?\s*(?:sorry[,!.]?\s*)?|(?:no[,!.]?\s*)?sorry[,!.]?\s*)`;
+const MILK = String.raw`${LEAD}(?:${OFFER_YES}i\s+(?:really\s+)?like\s+milk|${OFFER_NO}i\s+(?:really\s+)?(?:don't|do\s+not)\s+like\s+milk`
+  + String.raw`|${REFUSE}i\s+(?:really\s+)?like\s+milk)${TAIL}`;
+const MILK_BOTH = v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|sure|ok(?:ay)?)\b[^?]*?\bi\s+(?:really\s+)?(?:don'?t|do\s+not)\s+like\s+milk\b`, 'Süd istəyirsən, amma sevmirsən? Bu vəziyyətə uyğun gəlmir. Birini seç.', "No, thanks. I don't like milk.",
   'Sevmədiyin şeyi qəbul etmək qəribə səslənir. Razılaşırsansa — I like milk. İmtina edirsənsə — I don’t like milk.', "Yes, please. I like milk. / No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk.", 'reply');
 const ONLY_YES = v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|sure|ok(?:ay)?)[,!.]?\s*(?:please|thanks|thank\s+you)?\s*[.!]*$`, 'Razılaşdın. Səbəbini də de: I like milk.', 'Yes, please. I like milk.',
   'Tapşırıq iki şey istəyir: qısa cavab və sevib-sevmədiyini demək.', 'Yes, please. I like milk. — tam cavab.', "Milk? — No, thanks. I don't like milk.", 'missing');
 /** Only the taste, no answer to the offer. */
 const ONLY_LIKE = v(String.raw`${LEAD}i\s+(?:really\s+)?like\s+milk${TAIL}`, 'Sevdiyini dedin. Əvvəl təklifə cavab ver: Yes, please.', 'Yes, please. I like milk.',
   'Tapşırıq iki şey istəyir: təklifə qısa cavab (Yes, please. / No, thanks.) və sevib-sevmədiyini demək.', 'Yes, please. I like milk. — tam cavab.', "Milk? — No, thanks. I don't like milk.", 'missing');
-const ONLY_DISLIKE = v(String.raw`${LEAD}i\s+(?:don't|do\s+not)\s+like\s+milk${TAIL}`, 'Sevmədiyini dedin. Əvvəl nəzakətlə imtina et: No, thanks.', "No, thanks. I don't like milk.",
+const ONLY_DISLIKE = v(String.raw`${LEAD}i\s+(?:really\s+)?(?:don'?t|do\s+not)\s+like\s+milk${TAIL}`, 'Sevmədiyini dedin. Əvvəl nəzakətlə imtina et: No, thanks.', "No, thanks. I don't like milk.",
   'Tapşırıq iki şey istəyir: təklifə qısa cavab (Yes, please. / No, thanks.) və sevib-sevmədiyini demək.', "No, thanks. I don't like milk. — tam cavab.", "Milk? — No, thanks. I don't like milk.", 'missing');
 /** “No, I don't.” answers “Do you…?”, not an offer. */
 const NO_I_DONT = v(String.raw`\bno[,!.]?\s*i\s+(?:don't|do\s+not)\s*(?:[.!,]|$)`, 'No, I don’t. — Do you sualının cavabıdır. Təklifə: No, thanks.', "No, thanks. I don't like milk.",
-  'Təklifə Yes, please. və ya No, thanks. ilə cavab verirsən.', "Milk? — No, thanks. — düzdür.", "Milk? — No, thanks. I don't like milk.", 'reply');
+  'Təklifə Yes, please. və ya No, thanks. ilə cavab verirsən.', "Milk? — No, thanks. I don't like milk. — tam cavab.", "Milk? — No, thanks. I don't like milk.", 'reply');
 const SUGAR = like('sugar');
 
 export const lesson2: DesignLesson = {

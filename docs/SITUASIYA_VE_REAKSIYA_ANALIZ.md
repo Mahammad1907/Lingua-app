@@ -9,13 +9,15 @@ Prinsip: **dil səhvi** (be, do, article, …), **natamam cavab** (`missing`), *
 
 | Cavab | Əvvəl | İndi | Əsas |
 |---|---|---|---|
-| “No, thanks. I like milk.” (u6d2_c05) | qəbul olunmurdu | **düzdür** | Situasiya iki şey istəyir: təklifə cavab və zövq. İkisi də var; südü sevib indi istəməmək mümkündür. Yalnız “thanks” ilə (nəzakətli imtina) qəbul olunur. |
+| “No, thanks. I like milk.” (u6d2_c05) | qəbul olunmurdu | **düzdür** | Situasiya iki şey istəyir: təklifə cavab və zövq. İkisi də var; südü sevib indi istəməmək mümkündür. Nəzakətli imtina ilə qəbul olunur: “No, thanks.” və ya “Sorry,”. Tək “No, I like milk.” Yoxlanmadı qalır. |
 | “Yes, please. I don't like milk.” | `reply` (“zidd oldu”) | yenə qəbul olunmur, `reply`, yumşaq izah | Araşdırma: sevmədiyin şeyi qəbul edib bunu demək bu situasiyada uyğun gəlmir (təklifə cavab ilə səbəb bir-birinə qarşıdır). Dil səhvi kimi yox, “vəziyyətə uyğun gəlmir, birini seç” kimi izah olunur. |
 | “I like milk.” / “I don't like milk.” (tək) | düzdür | **natamam** (`missing`) | Situasiya “Razılaş və ya imtina et. Sonra de ki, bunu sevirsən, ya yox.” deyir — iki hissə. İzah çatmayan hissəni deyir və öyrənənin seçiminə uyğun nümunə göstərir. |
-| “No, I don't.” / “No, I don't. I don't like milk.” | `!correct` | `reply` | “No, I don't.” Do you…? sualının cavabıdır; təklifə No, thanks. |
-| “Please, coffee.” (u6d1_c06) | `order`, “belə deyilmir” | `order`, “Başa düşüləndir, amma ingiliscə belə daha təbiidir: Coffee, please.” | Qrammatik səhv deyil; qısa seçim cavabında “şey + please” daha təbiidir. Nümunə öyrənənin içkisinə uyğundur (Please, tea. → Tea, please.). Dəyişiklik Dərs 1-in bütün seçim tapşırıqlarına aiddir (ortaq köməkçi). |
-| “Water, please.” (“Tea or coffee?”) | nitqdə Yoxlanmadı, yazıda ümumi səhv | `situation`: “Real həyatda başqa içki də istəmək olar. Burada isə soruşduğu iki içkidən birini seç.” | Səs aydın tanınıbsa, bu dil səhvi deyil, tapşırığa uyğunsuzluqdur. Situasiyaya “Təklif etdiyi iki içkidən birini seç” əlavə olundu — içkilərin adı yazılmır (səsin mənası açılmır). |
-| “Can I take a notebook?” (u5d6_c04 və Dərs 6, 8-in bütün xahiş tapşırıqları) | `literal`, “sözbəsöz çevrilmir” | `situation`, “Bu da düzgün ingiliscədir — “götürə bilərəm?” deməkdir. Kimdənsə istəyəndə: Can I have…” | take düzgün ingiliscədir (öz götürmək üçün icazə). Bu dərs xahişi öyrədir. Situasiyaya “Can I have ilə bir şey istə” əlavə olundu. |
+| “No, I don't.” (tək) | `!correct` | `reply` | Do you…? sualının cavabıdır; təklifə No, thanks. |
+| “No, I don't. I don't like milk.” | düzdür | **düz qalır** | Əvvəl də qəbul olunurdu (`dontLike`); səbəb var, sərtləşdirmək üçün əsas yoxdur. |
+| “Thanks, I like milk.”, “Yes, I do. I like milk.” | düzdür | **düz qalır** | Yoxlayıcı tapdı ki, yeni qayda bunları itirmişdi — bərpa olundu. |
+| “Please, coffee.” (u6d1_c06) | `order`, “belə deyilmir” | `order`, “Başa düşüləndir, amma ingiliscə belə daha təbiidir: Coffee, please.” | Qrammatik səhv deyil; qısa seçim cavabında “şey + please” daha təbiidir. Nümunə öyrənənin içkisinə uyğundur (Please, tea. → Tea, please.). Dəyişiklik Dərs 1-in bütün seçim tapşırıqlarına aiddir (ortaq köməkçi). Eyni yumşaq izah Dərs 5, Dərs 8 və “Cavabı seç” hovuzunda (b6_d1_p1 və s.) da verildi. Orada “Tea, please.” hələ də tələb olunur, yalnız izah dəyişdi. |
+| “Water, please.” (“Tea or coffee?”) | nitqdə Yoxlanmadı, yazıda ümumi səhv | `situation`: “Real həyatda başqa içki də istəmək olar. Burada isə soruşduğu iki içkidən birini seç.” Bu yalnız tea/coffee deyilməyəndə işləyir. “Coffee with milk, please.” bu izahı almır. | Səs aydın tanınıbsa, bu dil səhvi deyil, tapşırığa uyğunsuzluqdur. Situasiyaya “Təklif etdiyi iki içkidən birini seç” əlavə olundu — içkilərin adı yazılmır (səsin mənası açılmır). |
+| “Can I take a notebook?” (u5d6_c04 və Dərs 6, 8-in bütün xahiş tapşırıqları) | `literal`, “sözbəsöz çevrilmir” | `situation`, “Bu da düzgün ingiliscədir — “götürə bilərəm?” deməkdir. Kimdənsə istəyəndə: Can I have…” | take düzgün ingiliscədir (öz götürmək üçün icazə). Bu dərs xahişi öyrədir. Situasiyaya “Can I have ilə bir şey istə” əlavə olundu. Dərs 6-nın xülasəsindəki “sözbəsöz çevrilmir” sözü də çıxarıldı. |
 
 Qəbul olunmayan qalanlar (dəyişmədi): “Yes, please. I'm full.” (zidd sayılmır, sadəcə qəbul olunmur), “Tea and coffee, please.” (`reply`), “Give me a book.” (`polite`).
 
@@ -58,6 +60,7 @@ Qəbul olunmayan qalanlar (dəyişmədi): “Yes, please. I'm full.” (zidd say
 
 - Fayl: `docs/previews/ekranlar/claude-situasiya-maket-v2.html` + `.png`. Nümunə: u6d4_c08 (“Cheese?”, köhnə 3 variantlı seçim).
 - Kadrlar: A başlanğıc · B danışır · C Kömək: məna ipucu · D ilk söz (bu tapşırıqda göstərilmir — Yes/No öyrənənin seçimidir) · E Kömək: cavab variantları (Köməklə) · F düz, nümunədən fərqli (“No, thanks. I don't like cheese.”) · G partial (yazılı alternativdə apostrof) · H1 natamam · H2 dil səhvi · I səs tanınmadı + “Yazaraq cavab ver”.
+- Məqsəd “Təklifə cavab ver və səbəbini de” oldu: acsan (Yes… I'm hungry) və ya sevmirsən (No… I don't like cheese) — ikisi də iki hissəli cavabdır, F və H1 bir-birinə zidd deyil. Mikrofon mətnləri tətbiqdən götürülüb (“Basılı saxla və danış”); dinləyərkən yalnız dairə görünür.
 - Mövcud danışıq ekranından fərq maketin altında cədvəldədir: situasiya məzmunu demir; partnyor balonunda mətn; qapalı siyahıda bir neçə fərqli düz seçim; köhnə variantlar yalnız Kömək-in son addımı; səs tanınmasa yazılı alternativ (danışıq sayılmır).
 - 360×640: 10 kadrın hamısı Playwright ilə brauzerdə ölçüldü — məzmun 626–640 px, sürüşmə yoxdur. Telefonda və böyük sistem şriftində yoxlanmayıb.
 - Açıq suallar (təsdiq üçün): yazılı alternativ nəticədə necə sayılsın (danışıq yox, yazı kimi?); H1 natamam üçün “Yenidən cəhd et” kifayətdirmi; reaksiyalar (bölmə 2) bu ekranla birlikdəmi gəlsin.
@@ -79,7 +82,7 @@ Qəbul olunmayan qalanlar (dəyişmədi): “Yes, please. I'm full.” (zidd say
 
 ## 5. Yoxlama
 
-- `scripts/check-free-answers.cjs`: 271 yoxlama (əvvəl 254; heç biri silinmədi — dəyişən qərarlar üçün gözlənilən nəticə dəyişdi, yeni hallar əlavə olundu).
+- `scripts/check-free-answers.cjs`: 289 yoxlama (əvvəl 254; heç biri silinmədi — dəyişən qərarlar üçün gözlənilən nəticə dəyişdi, yeni hallar əlavə olundu).
 - check-all: 50 keçdi, 0 səhv. İşləməyən 3 yoxlama — konteynerdə `node_modules` yoxdur (react, zustand):
   - `check-progression` — paketlər ayrıca qovluğa qurulub işlədildi (`NODE_PATH`): **keçdi**;
   - `check-vocabulary-persistence` — eyni yolla: **keçdi**;
