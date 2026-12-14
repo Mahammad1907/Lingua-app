@@ -7,6 +7,8 @@ import type { DesignTask, Variant } from '../data/designLessonTypes';
 export const ERROR_KINDS = [
   'article', 'be', 'question', 'plural', 'pronoun', 'possessive', 'preposition', 'order', 'do', 'verb-s',
   'literal', 'missing', 'meaning', 'spelling', 'hearing', 'situation', 'reply', 'polite',
+  // A missing apostrophe in a written short form (partial, 15 Dec 2026): kept apart from grammar and from word spelling.
+  'apostrophe',
 ] as const;
 export type ErrorKind = typeof ERROR_KINDS[number];
 
@@ -30,6 +32,7 @@ export const ERROR_KIND_LABEL: Record<ErrorKind, string> = {
   situation: 'Vəziyyətə diqqət',
   reply: 'Uyğun cavab',
   polite: 'Nəzakət',
+  apostrophe: 'Apostrof: it’s, don’t',
 };
 
 export const isErrorKind = (v: unknown): v is ErrorKind => typeof v === 'string' && (ERROR_KINDS as readonly string[]).includes(v);

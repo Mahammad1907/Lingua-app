@@ -2,11 +2,24 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **14 dekabr 2026**.
+Son yenilənmə: **15 dekabr 2026**.
 
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 🆕 15 dekabr — Mərhələli Kömək (Qiymətləndirmə mərhələ 2)
+- [ ] Bölmə 6 Dərs 4, “Su istə və susadığını de” (danışıq): “Kömək” → ipucu dərhal görünür, sağ yuxarıda 3 zolaq (ipucu, ilk söz, nümunə), birincisi bənövşəyi. Xal yazısı yoxdur.
+- [ ] “İlk sözü göstər” → “İLK SÖZ: Water”, ikinci zolaq bənövşəyi. Pəncərəni bağla, yenidən aç → “Water” hələ görünür.
+- [ ] “Nümunəni dinlə və təkrarla” → “NÜMUNƏ ▶ Water, please. I'm thirsty.”, “Dinlə, sonra özün təkrar et.”, narıncı “Danışmağa qayıt”. ▶ basanda səs çalır. Ekranda da “Nümunə:” düyməsi çıxır.
+- [ ] İlk sözdən sonra yalnız “Water” de → qırmızı, “Yalnız “Water” dedin. Çatışan hissə: please. I'm thirsty.” (və ya sərbəst cavabda “Cümləni sona qədər de.”).
+- [ ] Seçim tapşırığı (3+ variant, məs. Bölmə 1 Dərs 1 “Oxu və seç”): Kömək → “Variantları azalt” → ekranda 2 variant qalır (biri düzgün). Nəticə “Köməklə”.
+- [ ] Dinləmə tapşırığı: Kömək-də ipucu + “Mətnlə davam et” + “▶ Səsi yenidən dinləmək pulsuzdur.” — mətnlə davam əvvəlki kimi işləyir.
+- [ ] Bölmə 6 Dərs 7 “Mesaj yaz” (yazı): Kömək → “İLK SÖZ: My”. Bölmə 1 Dərs 4, salam ver və halını soruş (danışıq, Hi / Hello ikisi də düzdür): “BELƏ BAŞLAYA BİLƏRSƏN: Hi” — tək düzgün cavab kimi göstərilmir.
+- [ ] 360×640 (kiçik telefon): Kömək pəncərəsi bütün pillələr açıq olanda sürüşmədən sığır? (ölçülmədi, telefonda bax)
+- [ ] İmtahan və Bacarıq yoxlaması: Kömək düyməsi yoxdur (əvvəlki kimi).
+- [ ] Dərs nəticəsində partial tapşırıq artıq “Kiçik düzəliş” (narıncı) yazılır, kömək alınıbsa “Köməklə”.
+- [ ] Söz mənasına baxmaq və söz kartları əvvəlki kimi işləyir.
 
 ### 🆕 14 dekabr — Partial nəticə “Fikrin aydındır!” (Qiymətləndirmə mərhələ 1)
 - [ ] Bölmə 5 Dərs 8, yazı tapşırığı: “No, it isnt. My bag is black.” yaz → narıncı ❗ “Fikrin aydındır!”, “isnt → ▶ isn't”, “Qayda: Qısa formada apostrof yazılır”, “Sabah bunu yenidən məşq edəcəyik.”, narıncı “Davam et”. Dərsin sonunda təkrara gəlmir.
@@ -14,7 +27,7 @@ Son yenilənmə: **14 dekabr 2026**.
 - [ ] Bölmə 5 Dərs 2, “Is it your wallet?” tipli: “No, it Lamir's.” → partial, “it Lamir's → it's Lamir's”, qayda “it ilə is işlənir.”
 - [ ] Am/is/are dərsin öyrətdiyi yerdə səhv qalır: Bölmə 3 Dərs 1 “Me too! I from Baku.” → qırmızı; Bölmə 6 Dərs 4 “Water, please. I thirsty.” → qırmızı.
 - [ ] Çat tapşırığında partial olanda qarşı tərəf yenə cavab yazır.
-- [ ] Dərs nəticəsində partial tapşırıq “Köməklə” görünür; mükəmməl dərs bonusu verilmir.
+- [ ] Dərs nəticəsində partial tapşırıq “Kiçik düzəliş” görünür (15 Dek dəyişdi); mükəmməl dərs bonusu verilmir.
 - [ ] İmtahanda “Its …” əvvəlki kimidir (partial yoxdur).
 
 ### 🆕 13 dekabr — Codex yoxlamasından sonra düzəlişlər
@@ -214,6 +227,13 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 
 - [ ] **13 dekabr · Lamirin sağollaşma pozası.** İlk 2D nümunələrdə (`d1/cafe-door-scene.webp`, `d1/boy-leaving.webp`, `d1/boy-party-leaving.webp`) Lamirin boynu qeyri-təbii dönüb. Üçündə də baş, çiyin və gövdənin dönüşünü birlikdə düzəlt. [Vizual yoxlama siyahısını](YOXLAMA_SIYAHISI.md) hər kadr üçün yenidən keçmədən bu variantları tətbiqə daxil etmə.
+
+### Qiymətləndirmə mərhələ 3 planına yazılanlar (15 Dek, user + ChatGPT)
+- Səsli tapşırıqları gündəlik təkrara daxil etmək (indi `registerLesson` voice tapşırıqlarını buraxır).
+- Apostrof səhvlərinin (`apostrophe` növü, qrammatikadan ayrıdır) təkrara və mükəmməl dərs bonusuna təsiri — ayrıca müzakirə.
+- Kömək səviyyəsi (`TaskRecord.help`, `TaskEvidence.help`: 0 yox, 1 ipucu, 2 ilk söz, 3 variant azaltma, 4 nümunə) indi yalnız saxlanılır — xal və təkrar müddətləri 3-cü mərhələdə.
+- Bacarıq halqasında partial hələ “köməklə” kimi yarım sayılır (`skillAnswers`) — 3-cü mərhələdə ayrıca qərar.
+- Cavabı açan ipucu (məzmun dəyişmədi): `u5d3_c24` — “here it is bir nəfəsdə…”, cavab “Here it is!” (`node scripts/check-help.cjs --report`).
 
 ## 3. Sənin qərarını gözləyənlər
 

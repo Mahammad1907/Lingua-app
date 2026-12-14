@@ -25,7 +25,7 @@ import { ART_MID, ART_MIN, ArtFit, ArtReport } from './fit';
 import { useReviewStore } from '../../store/reviewStore';
 import { useVocabularyStore } from '../../store/vocabularyStore';
 import {
-  gradeChoice, gradeDrag, gradeMatch, gradeProfile, gradeSheet, gradeText, sheetPicks, SHEET_SEP, gradeTwo, isTask, joinTiles, lessonFlow, pickStones, smartOrder, taughtWords, type StonesCard, lessonTaskIds, lessonTeachesBe, resolveLesson, reviewTask, statusLabels, taskStatus,
+  gradeChoice, gradeDrag, gradeMatch, gradeProfile, gradeSheet, gradeText, sheetPicks, SHEET_SEP, gradeTwo, isTask, joinTiles, lessonFlow, pickStones, smartOrder, taughtWords, type StonesCard, lessonTaskIds, lessonTeachesBe, helpSteps, firstWordOf, fewerOptions, HELP_LEVEL, type HelpLevel, type HelpStep, resolveLesson, reviewTask, statusLabels, taskStatus,
   type FlowCard, type Graded, type TaskRecord, type TwoGraded,
 } from '../../utils/designLesson';
 import type { TaskEvidence } from '../../utils/lessonEvidence';
@@ -72,6 +72,7 @@ import ExtraOffer, { type ExtraPick } from './ExtraOffer';
 import { TASK_WORDS } from '../../data/taskWords';
 import { wordsOfMistake } from '../../utils/wordMemory';
 import { kindRecord, type ErrorKind } from '../../utils/errorKinds';
+import { normalizePacketAnswer } from '../../utils/packetAnswer';
 
 
 // iOS refuses to present a sheet while the previous one is still animating closed.
@@ -237,6 +238,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const [notice, setNotice] = useState('');
   const [collapsed, setCollapsed] = useState(false);
   const [hintUsed, setHintUsed] = useState(false); const [sampleShown, setSampleShown] = useState(false);
+  // Mərhələli kömək (15 Dec 2026): the steps opened for this task stay open when Kömək is closed and opened again.
+  const [firstShown, setFirstShown] = useState(false); const [narrowed, setNarrowed] = useState(false);
   // A word whose meaning is open; looking a word up during a task counts as help.
   const [gloss, setGloss] = useState('');
   const lastGloss = useRef('');
@@ -572,7 +575,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     setLiveTurn(0); setLivePick(''); setLiveDone([]); setLiveWrong(null); setLiveHadWrong(false);
     setResult(null); setNotice(''); setCollapsed(false); setHintUsed(false); setVoiceRetry(false); setVoiceRetried(false);
     setHeard(false); setSoundError(false); setTextShown(false); setTextVisible(false); setTechnical(false);
-    setHelpOpen(false); setHintOpen(false); setExplainOpen(false); setSampleShown(false); setGloss(''); setPeeked(false);
+    setHelpOpen(false); setHintOpen(false); setExplainOpen(false); setSampleShown(false); setFirstShown(false); setNarrowed(false); setGloss(''); setPeeked(false);
   };
 
   const finishLesson = useCallback(async () => {
@@ -665,10 +668,13 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const comesBack = (id: string) => !reviewing && !lesson.exam && !lesson.skillCheck && !reviewMode && !carriedOf.has(id);
   const enqueue = (id: string) => { if (comesBack(id)) setQueue(q => q.includes(id) ? q : [...q, id]); };
   const meaningHint = Boolean(hintUsed && task?.hintAssists);
+  /** The highest Kömək step opened before the answer (stored on the task record and the attempt; nothing reads it yet). */
+  const helpLevel: HelpLevel = sampleShown ? 4 : narrowed ? 3 : firstShown ? 2 : hintUsed ? 1 : 0;
 
   const evidence = (spoken: boolean): TaskEvidence => ({
     input: spoken ? 'spoken' : 'written',
-    assisted: Boolean(reviewing || meaningHint || sampleShown || peeked || (task?.type === 'voice' && task.sample && early)),
+    assisted: Boolean(reviewing || meaningHint || sampleShown || firstShown || narrowed || peeked || (task?.type === 'voice' && task.sample && early)),
+    help: helpLevel,
     listening: Boolean(listeningTask && heard && !textShown && !technical),
     technicalText: Boolean(listeningTask && technical), transcriptShown: Boolean(listeningTask && textShown && !technical),
   });
@@ -718,7 +724,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     if (reviewMode) {
       const key = lesson.reviewOf?.[id];
       if (key) verdicts.current[key] = (verdicts.current[key] ?? true) && learnOk;
-      update(id, { first: correct ? 'correct' : 'wrong', assisted: evidence(spoken).assisted, ...(partial ? { partial } : {}) });
+      update(id, { first: correct ? 'correct' : 'wrong', assisted: evidence(spoken).assisted, help: helpLevel, ...(partial ? { partial } : {}) });
       return;
     }
     const s = useUserStore.getState();
@@ -729,7 +735,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       return;
     }
     s.recordTask(attempt, id, correct, `${id}:${++tokens.current}`, { ...evidence(spoken), ...(partial ? { partial } : {}) });
-    update(id, { first: correct ? 'correct' : 'wrong', assisted: evidence(spoken).assisted, ...(partial ? { partial } : {}) });
+    update(id, { first: correct ? 'correct' : 'wrong', assisted: evidence(spoken).assisted, help: helpLevel, ...(partial ? { partial } : {}) });
     if (!correct) enqueue(task!.id);
   };
 
@@ -741,10 +747,22 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   };
 
   const textHelpActive = listeningTask && (textShown || technical);
+  /** After “İlk söz” the learner may give only that word: never right, and the result says what is missing — the rest of
+   *  a fixed answer, or (free answers) just that the sentence must go on, so no one example is shown as the only one. */
+  const onlyFirst = (g: Graded, value: string, voice: boolean): Graded => {
+    if (!firstShown || !task || (task.type !== 'write' && task.type !== 'voice') || (g.status !== 'wrong' && g.status !== 'unknown')) return g;
+    const f = firstWordOf(task);
+    if (!f || normalizePacketAnswer(value) !== normalizePacketAnswer(f.word)) return g;
+    const did = voice ? 'dedin' : 'yazdın';
+    return { ...g, status: 'wrong', kind: 'missing', short: f.free ? `Yalnız “${f.word}” ${did}. Cümləni sona qədər ${voice ? 'de' : 'yaz'}.`
+      : `Yalnız “${f.word}” ${did}. Çatışan hissə: ${task.rule.answers[0].split(/\s+/).slice(1).join(' ')}` };
+  };
   // Partial (“Fikrin aydındır!”, 14 Dec 2026): lesson and daily-review answers typed or spoken freely — never an exam,
   // Bacarıq yoxlaması, a tile / letter / keypad answer, or a text-helped listening answer.
   // am/is/are counts as the lesson's target by the lesson the task comes from (a carried, mixed or daily-review task
   // keeps its own lesson's answer).
+  // Kömək steps of this task (helpSteps): a screen with no step and no “Mətnlə davam et” shows no Kömək button.
+  const steps: HelpStep[] = task ? helpSteps(task, { listening: listeningTask, sampleOnScreen: Boolean(early && task.type === 'voice' && task.sample) }) : [];
   const partialOpts = (t: DesignTask) => ({
     partial: !lesson.exam && !lesson.skillCheck && !textHelpActive && !(t.type === 'write' && (t.tiles || t.letters || t.keypad)),
     beTarget: beTargetOf(t.id, lesson.reviewOf?.[t.id]),
@@ -832,7 +850,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       return;
     }
     // Ailə ağacı = choice; Söz sürüklə / Profil kartı keep their answers in `pairs` (person/row id → word).
-    const graded = task.type === 'choice' ? (task.sheet ? gradeSheet(task, sheetPicks(choice)) : gradeChoice(task, choice)) : task.type === 'write' ? gradeText(task, text, false, partialOpts(task))
+    const graded = task.type === 'choice' ? (task.sheet ? gradeSheet(task, sheetPicks(choice)) : gradeChoice(task, choice)) : task.type === 'write' ? onlyFirst(gradeText(task, text, false, partialOpts(task)), text, false)
       : task.type === 'drag' ? gradeDrag(task, pairs) : task.type === 'profile' ? gradeProfile(task, pairs) : undefined;
     if (graded?.status === 'empty' && (task.type === 'drag' || task.type === 'profile')) { setNotice(task.type === 'drag' ? (task.scene ? 'Hər əşyanı səhnədə yerinə qoy.' : task.boxes ? 'Hər birini bir qutuya qoy.' : 'Hər adamın altına bir söz qoy.') : 'Kartın bütün sətirlərini doldur.'); return; }
     if (!graded || graded.status === 'empty') return;
@@ -882,7 +900,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
 
   const onSpoken = (answer: SpokenAnswer): string | null => {
     if (!task || task.type !== 'voice' || locked.current || (result && result.kind !== 'unverified' && !voiceRetry)) return null;
-    const graded = gradeText(task, answer.text, true, partialOpts(task));
+    const graded = onlyFirst(gradeText(task, answer.text, true, partialOpts(task)), answer.text, true);
     if (graded.status === 'unknown' || graded.status === 'empty') {
       // A retry that is not recognised keeps the first verdict on screen.
       if (voiceRetry) { setNotice(lesson.notices.voiceUnknown); return null; }
@@ -992,7 +1010,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     // No Kömək on match screens (Kim nə dedi?, Söhbəti sırala, Canlı söhbət) — user, 13 Nov & 9 Dec 2026.
     // Section exams measure without help: no Kömək at all.
     // No Kömək on “Səhnəyə qoy” either (user, 9 Dec 2026): a hint would translate the sentence and give the places away.
-    const helpButton = !lesson.exam && !lesson.skillCheck && !repeat && !result && !liveWrong && task.type !== 'match' && !(task.type === 'drag' && task.scene) ? <Capsule tone="soft" small align="flex-end" icon="bulb" label="Kömək" onPress={() => setHelpOpen(true)} /> : null;
+    const helpButton = !lesson.exam && !lesson.skillCheck && !repeat && !result && !liveWrong && task.type !== 'match' && !(task.type === 'drag' && task.scene) && (steps.length > 0 || listeningTask) ? <Capsule tone="soft" small align="flex-end" icon="bulb" label="Kömək" onPress={() => setHelpOpen(true)} /> : null;
     const helpUnderAudio = Boolean(audio && !voiceBubble && !repeat);
     // Speaking screens (25 Nov 2026): a utility row under the audio card — sample pill (Dərs 1–2) left, Kömək right.
     const voiceRow = task.type === 'voice' && !repeat;
@@ -1117,7 +1135,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         onSay={o => { if (sayOption(o)) say(o); }} onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'profile' ? <ProfileCard task={task} values={pairs} marks={single?.rows} notes={single?.notes} disabled={Boolean(result && result.kind !== 'unverified')}
         onSay={o => { if (sayOption(o)) say(o); }} onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
-      {(task.type === 'choice' && !task.gap && !spotsShown && !task.sheet && !task.menu) ? <View style={[s.gap, dense && s.gapDense, dense && callTask && { gap: 5 }]}>{task.options.map(o => <ChoiceOption key={o} label={o} selected={choice === o} disabled={Boolean(result && result.kind !== 'unverified')} compact={dense && callTask}
+      {(task.type === 'choice' && !task.gap && !spotsShown && !task.sheet && !task.menu) ? <View style={[s.gap, dense && s.gapDense, dense && callTask && { gap: 5 }]}>{((narrowed && fewerOptions(task)) || task.options).map(o => <ChoiceOption key={o} label={o} selected={choice === o} disabled={Boolean(result && result.kind !== 'unverified')} compact={dense && callTask}
         renderLabel={freshHere.size && o.split(/\s+/).some(w => freshHere.has(freshKey(freshBare(w)))) ? st => <TapText text={o} style={st} onWord={lookUp} freshOnly /> : undefined}
         state={single ? (choice === o ? (single.status === 'correct' ? 'correct' : single.status === 'wrong' ? 'wrong' : undefined) : single.status === 'wrong' && o === task.answer ? 'correct' : undefined) : undefined}
         onPress={() => { if (sayOption(o)) say(o); setChoice(o); if (result?.kind === 'unverified') setResult(null); }} />)}</View> : null}
@@ -1204,7 +1222,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         : task.type === 'voice' ? [task.rule.answers[0]].filter(english)
         // Listening: hear the recording again (not the Azerbaijani option you picked).
         : listeningTask && audio ? [audio].filter(english) : [mineText ?? ''].filter(english);
-      const assistedNow = !reviewing && Boolean(meaningHint || sampleShown || peeked || (task.type === 'voice' && task.sample && early));
+      const assistedNow = !reviewing && Boolean(meaningHint || sampleShown || firstShown || narrowed || peeked || (task.type === 'voice' && task.sample && early));
       const liveAfterWrong = liveChatTask && liveHadWrong;
       if (graded.status === 'correct') return <ResultPanel tone="correct" title={liveAfterWrong || assistedNow ? 'Düzgündür' : 'Əla!'} short={liveAfterWrong ? (comesBack(task.id) ? 'Bir səhvin var idi — bu tapşırıq təkrarda yenə gələcək.' : 'Bir səhvin var idi.') : task.why} listen={listen} onSay={t => speak(t.replace(/…/g, ''), 0.85)} corrections={result.kind === 'single' ? result.graded.spellingCorrections : undefined}
         assisted={assistedNow} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)} onContinue={next} />;
@@ -1233,14 +1251,42 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     </View>;
   })();
 
-  // Kömək: step 1 is the hint (shown at once); step 2 shows a model (voice) or the audio text (listening). Step 2 counts as help.
+  // Mərhələli kömək (15 Dec 2026, approved mockup docs/previews/ekranlar/claude-komek-maket, frames B–D; no points shown):
+  // opening Kömək shows step 1, the meaning hint, at once (as before); every next step is its own button. Steps the task
+  // cannot have are skipped and not drawn in the strip; the opened steps stay open when Kömək is closed and opened again.
+  // “Mətnlə davam et” (listening) stays a separate choice; ▶ replay stays free.
+  const opened = (st: HelpStep) => st === 'hint' ? hintUsed : st === 'first' ? firstShown : st === 'options' ? narrowed : sampleShown;
+  const nextStep = steps.find(st => st !== 'hint' && !opened(st));
+  const openStep = (st: HelpStep) => {
+    if (st === 'first') setFirstShown(true); else if (st === 'options') setNarrowed(true); else if (st === 'sample') setSampleShown(true);
+    (attempt && useUserStore.getState().useHelp(attempt));
+  };
+  const firstWord = task && (task.type === 'write' || task.type === 'voice') && firstShown ? firstWordOf(task) : undefined;
   const helpSample = task?.type === 'voice' && !task.repeat ? task.sample ?? task.rule.answers[0] : undefined;
-  const help = task ? <Sheet visible={helpOpen} onClose={() => setHelpOpen(false)} title="Kömək" icon="bulb">
-    {task.hint ? <Text style={ds.strong}>{task.hint}</Text> : null}
-    {helpSample && !(early && task.type === 'voice' && task.sample) && !sampleShown ? <SheetOption icon="doc" highlight label="Nümunəni göstər" note="Nümunəyə baxıb desən, nəticə “Köməklə” olacaq."
-      onPress={() => { setHelpOpen(false); setSampleShown(true); (attempt && useUserStore.getState().useHelp(attempt)); }} /> : null}
+  const STEP_LABEL: Record<HelpStep, string> = { hint: '', first: 'İlk sözü göstər', options: 'Variantları azalt', sample: 'Nümunəni dinlə və təkrarla' };
+  const strip = steps.length > 1 ? <View style={s.helpStrip} accessibilityLabel={`Kömək: ${steps.filter(opened).length} / ${steps.length}`}>
+    {steps.map(st => <View key={st} style={[s.helpDash, opened(st) && s.helpDashOn]} />)}</View> : undefined;
+  const help = task ? <Sheet visible={helpOpen} onClose={() => setHelpOpen(false)} title="Kömək" icon="bulb" right={strip}>
+    {task.hint ? <Text style={firstShown || narrowed || sampleShown ? ds.body : ds.strong}>{task.hint}</Text> : null}
+    {firstWord ? <View style={{ gap: 6 }}>
+      <Text style={s.helpLabel}>{firstWord.free ? 'BELƏ BAŞLAYA BİLƏRSƏN' : 'İLK SÖZ'}</Text>
+      <View style={s.helpWord}><Text style={s.helpWordText}>{firstWord.word}</Text></View>
+    </View> : null}
+    {narrowed ? <Text style={ds.body}>İki variant qaldı.</Text> : null}
+    {sampleShown && helpSample ? <View style={{ gap: 6 }}>
+      <Text style={s.helpLabel}>NÜMUNƏ</Text>
+      <Pressable accessibilityRole="button" accessibilityLabel={`Nümunə: ${nameSlot(helpSample)}. Dinlə`} onPress={() => speak(helpSample.replace(/…/g, ''), 0.85)} style={({ pressed }) => [s.samplePill, { alignSelf: 'flex-start' }, pressed && { opacity: .8 }]}>
+        <SoundIcon size={16} color={d.purple} /><Text style={s.sampleText} numberOfLines={2}>{nameSlot(helpSample)}</Text>
+      </Pressable>
+      <Text style={ds.body}>Dinlə, sonra özün təkrar et.</Text>
+    </View> : null}
+    {nextStep ? <Pressable accessibilityRole="button" accessibilityLabel={STEP_LABEL[nextStep]} onPress={() => openStep(nextStep)} style={({ pressed }) => [s.helpNext, pressed && { opacity: .8 }]}>
+      <Text style={s.helpNextText}>{STEP_LABEL[nextStep]}</Text>
+    </Pressable> : null}
     {listeningTask ? <SheetOption icon="doc" label="Mətnlə davam et" note="Dinləmə yoxlanmamış qalacaq."
       onPress={() => { setHelpOpen(false); stopAudio(); setTextShown(true); setTextVisible(true); (attempt && useUserStore.getState().useHelp(attempt)); }} /> : null}
+    {audio && !textShown ? <Text style={ds.small}>▶ Səsi yenidən dinləmək pulsuzdur.</Text> : null}
+    {sampleShown && helpSample ? <MainButton label="Danışmağa qayıt" onPress={() => setHelpOpen(false)} /> : null}
   </Sheet> : null;
 
   if (gloss) lastGloss.current = gloss; // the word stays while the panel slides down
@@ -1358,7 +1404,7 @@ function WordSheet({ word, lesson, onClose, onPlay }: { word: string | null; les
 
 function ResultView({ lesson, records, finish, signalFrom = 0, extra }: { lesson: Lesson; records: Record<string, TaskRecord>; finish: { completed: boolean } | null; signalFrom?: number; extra?: ReactNode }) {
   const groups = [...new Set(lesson.result.goals.map(g => g.group))];
-  const color = { independent: d.greenText, assisted: d.orangeText, needsPractice: d.redText, unverified: d.lavenderText } as const;
+  const color = { independent: d.greenText, minorFix: d.action, assisted: d.orangeText, needsPractice: d.redText, unverified: d.lavenderText } as const;
   return <View style={s.gap}>
     <Mascot mood={!finish ? 'idle' : finish.completed ? 'happy' : 'sad'} width={120} height={130} style={{ alignSelf: 'center' }} />
     {!finish ? <Text style={ds.subtitle}>Nəticə saxlanılır…</Text> : finish.completed
@@ -1604,6 +1650,15 @@ const s = StyleSheet.create({
   callReactWho: { color: d.inkSoft, fontSize: 12, lineHeight: 15, ...font.bold },
   callReactText: { color: d.ink, fontSize: 15.5, lineHeight: 20, ...font.extrabold },
   utilRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+  // Kömək steps (15 Dec 2026 mockup): strip dashes, “İLK SÖZ” label and dashed word box, the next-step button.
+  helpStrip: { flexDirection: 'row', gap: 6, alignItems: 'center' },
+  helpDash: { width: 22, height: 6, borderRadius: 3, backgroundColor: '#E5E7EB' },
+  helpDashOn: { backgroundColor: d.purple },
+  helpLabel: { color: d.inkSoft, fontSize: 13, letterSpacing: .8, ...font.extrabold },
+  helpWord: { borderWidth: 1.5, borderStyle: 'dashed', borderColor: d.purple, backgroundColor: '#F7F5FF', borderRadius: 16, paddingHorizontal: 16, paddingVertical: 10 },
+  helpWordText: { color: d.title, fontSize: 20, ...font.extrabold },
+  helpNext: { borderWidth: 2, borderColor: d.purple, backgroundColor: '#F7F5FF', borderRadius: 16, minHeight: 52, justifyContent: 'center', paddingHorizontal: 18 },
+  helpNextText: { color: d.title, fontSize: 17, ...font.bold },
   samplePill: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, paddingHorizontal: 16, borderRadius: 999, backgroundColor: '#fff', borderWidth: 1, borderColor: '#DDD6FE', flexShrink: 1 },
   micArea: { alignItems: 'center', justifyContent: 'center', paddingTop: 4 },
   examScore: { alignItems: 'center', gap: 6, padding: 18, borderRadius: 24, borderWidth: 2, backgroundColor: '#fff' },

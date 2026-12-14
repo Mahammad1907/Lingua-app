@@ -58,7 +58,7 @@ for (const [id, answer, withP, without, right] of CASES) {
   assert.equal(g.status, withP, `${id} “${answer}” with partial`);
   assert.equal(g0.status, without, `${id} “${answer}” without partial`);
   if (right) assert.equal(g.fix?.right, right, `${id} “${answer}” fix`);
-  if (g.status === 'partial') assert.ok(g.fix?.mine && g.fix.rule && ['be', 'spelling'].includes(g.kind), `${id} partial has fix and kind`);
+  if (g.status === 'partial') assert.ok(g.fix?.mine && g.fix.rule && ['be', 'apostrophe'].includes(g.kind), `${id} partial has fix and kind`);
 }
 
 // 1. Without the flag nothing is ever partial, across every write/voice task and a few broken forms of its answers.
@@ -84,7 +84,9 @@ assert.match(dl, /all\[id\]\?\.partial\),/, 'a partial task is due tomorrow');
 assert.match(dl, /tone="partial" title="Fikrin aydındır!" short="Kiçik bir düzəliş edək\."/);
 assert.match(dl, /'Sabah bunu yenidən məşq edəcəyik\.'/);
 assert.ok(!/if \(graded\.status === 'partial'\)[^\n]*enqueue/.test(dl), 'no end-of-lesson retry for partial');
-assert.equal(L.taskStatus({ first: 'correct', partial: true }), 'assisted', 'partial shows as Köməklə');
+assert.equal(L.taskStatus({ first: 'correct', partial: true }), 'minorFix', 'partial without help: Kiçik düzəliş');
+assert.equal(L.statusLabels.minorFix, 'Kiçik düzəliş');
+assert.equal(L.taskStatus({ first: 'correct', partial: true, assisted: true }), 'assisted', 'help used wins');
 const us = fs.readFileSync('src/store/userStore.ts', 'utf8');
 assert.match(us, /t\.evidence\?\.partial\)/, 'no perfect bonus with a partial answer');
 

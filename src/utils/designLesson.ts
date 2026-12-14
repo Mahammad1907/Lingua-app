@@ -1,6 +1,6 @@
 // Pure lesson logic for the redesigned lesson screens (no React, so it can be tested in Node).
 import type { DesignLesson, DesignTask, DragTask, ExplainCard, Explanation, IntroCard, MatchTask, ProfileTask, ReviewOf, TeachCard, TwoTask, Variant, WordCard } from '../data/designLessonTypes';
-import { resolveNames } from '../config/characters';
+import { CHARACTERS, resolveNames } from '../config/characters';
 import { assessPacketAnswer, normalizePacketAnswer, type PacketVerdict } from './packetAnswer';
 import type { ErrorKind } from './errorKinds';
 
@@ -228,7 +228,7 @@ function partialOf(task: Extract<DesignTask, { type: 'write' | 'voice' }>, value
       fix ??= { mine: w, right: out, rule: `Qısa formada apostrof yazılır: ${out}.` };
       return out;
     });
-    if (fix && fixed !== value && accepts(fixed)) return { status: 'partial', fix, kind: 'spelling' };
+    if (fix && fixed !== value && accepts(fixed)) return { status: 'partial', fix, kind: 'apostrophe' };
   }
   if (beIsTarget(task, lessonTeachesBe)) return undefined;
   const m = /\b(I|he|she|it|you|we|they)\s+([A-Za-z']+)/i.exec(value);
@@ -247,7 +247,7 @@ export function gradeText(task: Extract<DesignTask, { type: 'write' | 'voice' }>
   if (verdict.status === 'correct') {
     // A missing apostrophe the grader already forgave (isnt → isn't) is the written partial slip.
     const apostrophe = !voice && opts.partial && verdict.spellingCorrections?.find(c => c.before.toLowerCase().replace(/['’]/g, '') === c.after.toLowerCase().replace(/['’]/g, '') && c.before !== c.after);
-    if (apostrophe) return { status: 'partial', fix: { mine: apostrophe.before, right: apostrophe.after, rule: `Qısa formada apostrof yazılır: ${apostrophe.after}.` }, kind: 'spelling' };
+    if (apostrophe) return { status: 'partial', fix: { mine: apostrophe.before, right: apostrophe.after, rule: `Qısa formada apostrof yazılır: ${apostrophe.after}.` }, kind: 'apostrophe' };
     return { status: 'correct', spellingCorrections: verdict.spellingCorrections };
   }
   if (opts.partial && verdict.status !== 'unknown') { const p = partialOf(task, value, voice, !!opts.beTarget); if (p) return p; }
@@ -356,8 +356,10 @@ export function gradeTwo(task: TwoTask, values: Record<string, string>, keep: Re
   return { fields, status, short: wrong ? fields[wrong.id].short : undefined, explain: wrong ? fields[wrong.id].explain : undefined };
 }
 
-export type TaskStatus = 'independent' | 'assisted' | 'needsPractice' | 'unverified';
-export const statusLabels: Record<TaskStatus, string> = { independent: 'Müstəqil', assisted: 'Köməklə', needsPractice: 'Yenidən məşq lazımdır', unverified: 'Yoxlanmadı' };
+/** `minorFix` (15 Dec 2026, user + ChatGPT): right without help but with one small slip (partial) — its own status, not
+ *  “Köməklə”. Help used wins: a partial answer after Kömək is “Köməklə”. */
+export type TaskStatus = 'independent' | 'minorFix' | 'assisted' | 'needsPractice' | 'unverified';
+export const statusLabels: Record<TaskStatus, string> = { independent: 'Müstəqil', minorFix: 'Kiçik düzəliş', assisted: 'Köməklə', needsPractice: 'Yenidən məşq lazımdır', unverified: 'Yoxlanmadı' };
 
 export interface TaskRecord {
   first?: 'correct' | 'wrong';
@@ -369,13 +371,56 @@ export interface TaskRecord {
   /** Listening was not verified (text help, technical problem or skip). */
   listeningUnverified?: boolean;
   technical?: boolean;
-  /** `first` is correct, but with one small slip shown as “Fikrin aydındır!” — counts as Köməklə, review tomorrow. */
+  /** `first` is correct, but with one small slip shown as “Fikrin aydındır!” — “Kiçik düzəliş”, review tomorrow. */
   partial?: boolean;
+  /** The highest Kömək step opened before the answer (HelpLevel: 0 none … 4 sample). Stored only; nothing reads it yet. */
+  help?: HelpLevel;
+}
+
+// ── Mərhələli kömək (15 Dec 2026, Qiymətləndirmə mərhələ 2, approved mockup docs/previews/ekranlar/claude-komek-maket) ──
+// One Kömək button opens the steps one by one: 1 meaning hint → 2 first word → 3 fewer options → 4 hear the model and
+// repeat. A step a task cannot have is skipped and never drawn in the step strip. Built from existing data only.
+export type HelpStep = 'hint' | 'first' | 'options' | 'sample';
+export const HELP_LEVEL: Record<HelpStep, 1 | 2 | 3 | 4> = { hint: 1, first: 2, options: 3, sample: 4 };
+export type HelpLevel = 0 | 1 | 2 | 3 | 4;
+const NOT_FIRST = new Set(['yes', 'no', 'yeah', 'nope', 'ok', 'okay']);
+const nameWords = () => new Set(Object.values(CHARACTERS).flatMap(c => [c.az, c.en, (c as { temp?: string }).temp ?? '']).filter(Boolean).map(n => n.toLowerCase()));
+const bareWord = (w: string) => w.replace(/^[^A-Za-z']+|[^A-Za-z']+$/g, '');
+/** The “İlk söz” step: the first word of the first accepted answer, or nothing when it would give the answer away —
+ *  an answer under three words (“Thanks!”, “Excuse me.”), a yes / no that is the decision itself, or a name, number or
+ *  e-mail that is the checked information. `free`: other first words are right too (own data, intent rules, answers
+ *  that start differently) — the screen then offers it as one way to begin, never as the only right answer. */
+export function firstWordOf(task: Extract<DesignTask, { type: 'write' | 'voice' }>): { word: string; free: boolean } | undefined {
+  const answer = task.rule.answers[0];
+  if (!answer || /[{}]/.test(answer)) return undefined;
+  const words = answer.split(/\s+/).map(bareWord).filter(Boolean);
+  if (words.length < 3) return undefined;
+  const first = words[0];
+  if (NOT_FIRST.has(first.toLowerCase()) || /\d|@/.test(answer.split(/\s+/)[0]) || nameWords().has(first.toLowerCase())) return undefined;
+  const firsts = new Set(task.rule.answers.map(a => bareWord(a.split(/\s+/)[0] ?? '').toLowerCase()));
+  return { word: first, free: !task.rule.exact || Boolean(task.rule.goals?.length) || firsts.size > 1 };
+}
+/** “Variantları azalt”: a plain list of 3+ options keeps the right one and one other (the first wrong one in data order). */
+export function fewerOptions(task: Extract<DesignTask, { type: 'choice' }>): string[] | undefined {
+  if (task.gap || task.sheet || task.menu || task.map || task.drawn || task.spots || task.options.length < 3) return undefined;
+  const other = task.options.find(o => o !== task.answer);
+  return other ? task.options.filter(o => o === task.answer || o === other) : undefined;
+}
+/** The steps this task can show, in order. `listening`: the answer is what was heard (no first word, no model).
+ *  `sampleOnScreen`: Dərs 1–2 already show the model on the screen. */
+export function helpSteps(task: DesignTask, o: { listening: boolean; sampleOnScreen: boolean }): HelpStep[] {
+  const out: HelpStep[] = [];
+  if (task.hint) out.push('hint');
+  const free = (task.type === 'write' && !task.tiles && !task.letters && !task.keypad) || (task.type === 'voice' && !task.repeat);
+  if (free && !o.listening && firstWordOf(task as Extract<DesignTask, { type: 'write' | 'voice' }>)) out.push('first');
+  if (task.type === 'choice' && fewerOptions(task)) out.push('options');
+  if (task.type === 'voice' && !task.repeat && !o.sampleOnScreen && (task.sample ?? task.rule.answers[0])) out.push('sample');
+  return out;
 }
 
 export function taskStatus(r: TaskRecord | undefined): TaskStatus {
   if (!r || r.unverified && !r.first) return 'unverified';
-  if (r.first === 'correct') return r.assisted || r.partial ? 'assisted' : 'independent';
+  if (r.first === 'correct') return r.assisted ? 'assisted' : r.partial ? 'minorFix' : 'independent';
   if (r.first === 'wrong') return r.review === 'correct' ? 'assisted' : 'needsPractice';
   return 'unverified';
 }

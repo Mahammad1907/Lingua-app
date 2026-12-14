@@ -4,6 +4,8 @@ export interface TaskEvidence {
   listening: boolean;
   technicalText: boolean;
   transcriptShown?: boolean;
+  /** The highest Kömək step opened (0 none, 1 hint, 2 first word, 3 fewer options, 4 model). Stored only for now. */
+  help?: number;
   /** Accepted with one small slip (“Fikrin aydındır!”): done, but not a perfect answer. */
   partial?: boolean;
 }
