@@ -32,6 +32,8 @@ yoxlamalar + bir yoxlayıcı agent → telefonda yoxlama.
 Seçim: 6 ideyanın 10 meyarlı müqayisəsi (ChatGPT: G1–G3, Claude: C1–C3), 18 Dek 2026. G2 (Mənim sifarişim) sonra — yemək
 şəkilləri sistemi hazır olanda.
 
+**Yekun ekran kataloqu (18 Dek 2026):** `docs/YENI_EKRANLAR_KATALOQU.md` — 7 ekran (S1, S2, S3, L1, R1, W1, W2), 640 tapşırığın tam xəritəsi, bacarıq balansı, Bölmə 1 override cədvəli, açıq suallar. Təsdiq gözləyir (istifadəçi + ChatGPT). Aşağıdakı cədvəl ilkin variantdır.
+
 **2. Hər köhnə növə əvəz**
 
 | Köhnə | Yeni |

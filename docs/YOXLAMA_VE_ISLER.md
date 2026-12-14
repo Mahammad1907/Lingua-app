@@ -12,6 +12,7 @@ Son yenilənmə: **17 dekabr 2026**.
 - Plan: `docs/EKRAN_YENILEME_PLANI.md` — sonda Duolingo-ya oxşar ekran qalmır, yalnız yeni söz ekranı qalır. Ölçü: `node scripts/report-old-screens.cjs` (bu gün 639/640 köhnə).
 - Maket: `docs/previews/ekranlar/claude-sohbeti-sen-baslat-maket.html` (+ `.png`) — “Söhbəti sən başlat”, pilot u6d2_c07. Təsdiq gözləyir (istifadəçi + ChatGPT); 2 açıq sual maketin sonundadır.
 - Telefonda yoxlanacaq heç nə yoxdur (yalnız sənəd).
+- Yekun ekran kataloqu: `docs/YENI_EKRANLAR_KATALOQU.md` — 6 müstəqil dizayn, 3 hakim, yekun + yoxlama. 7 ekran, 640 tapşırığın xəritəsi. Gözləyir: istifadəçi və ChatGPT təsdiqi, §7-dəki 15 açıq sual.
 
 ### 🆕 17 dekabr — Situasiya cavabı pilotu (Bölmə 6 · Dərs 4 · №9)
 - [ ] Ekran sığır? Tapşırıqda “Situasiya cavabı”, “Kafe işçisi”, “Cheese? YENİ”, solda “Sənin cavabın”, sağda Kömək. Sürüşmə olmamalıdır. (Ekran yoxlaması ⚙ menyusundan da edilə bilər.)
