@@ -8,6 +8,11 @@ Son yenilənmə: **16 dekabr 2026**.
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 18 dekabr — Ekran yeniləmə planı + G1 maketi (kod dəyişməyib)
+- Plan: `docs/EKRAN_YENILEME_PLANI.md` — sonda Duolingo-ya oxşar ekran qalmır, yalnız yeni söz ekranı qalır. Ölçü: `node scripts/report-old-screens.cjs` (bu gün 639/640 köhnə).
+- Maket: `docs/previews/ekranlar/claude-sohbeti-sen-baslat-maket.html` (+ `.png`) — “Söhbəti sən başlat”, pilot u6d2_c07. Təsdiq gözləyir (istifadəçi + ChatGPT); 2 açıq sual maketin sonundadır.
+- Telefonda yoxlanacaq heç nə yoxdur (yalnız sənəd).
+
 ### 🆕 17 dekabr — Situasiya cavabı pilotu (Bölmə 6 · Dərs 4 · №9)
 - [ ] Ekran sığır? Tapşırıqda “Situasiya cavabı”, “Kafe işçisi”, “Cheese? YENİ”, solda “Sənin cavabın”, sağda Kömək. Sürüşmə olmamalıdır. (Ekran yoxlaması ⚙ menyusundan da edilə bilər.)
 - [ ] “Yes, please. I'm hungry.” de → yaşıl, işçi “Here you go!” deyir. “No, thanks. I don't like cheese.” → yaşıl, “Oh, OK!”.
