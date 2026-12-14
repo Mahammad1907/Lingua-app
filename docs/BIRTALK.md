@@ -67,6 +67,19 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 > 2. **Zəncirvari:** hər dərs əvvəlki dərsin üstünə qurulur və onu tamamlayır — əvvəlki dərsin cümlələri yeni vəziyyətdə yenidən işlənir, yeni dərs bir addım əlavə edir (yeni söz/quruluş), bölmənin sonunda dərslər birlikdə bir bütöv bacarıq verir. Heç bir dərs “ayrıca ada” kimi yazılmır; bölmə planında hər dərs üçün “əvvəlkindən nə götürür → nə əlavə edir” yazılır.
 > 3. CEFR (A1): konkret ehtiyaclar üçün tanış gündəlik ifadələr; mövzular CEFR-in A1 sahələrindən kənara çıxmır.
 
+> **⚠ QIRMIZI QAYDA — SƏRBƏST CAVAB VƏ PEDAQOJİ KEYFİYYƏT (yeni yazılan bütün dərslər)** (15 Dek 2026, istifadəçi: “növbəti dərslər yazılanda belə səhvlər olmasın”; mənbə: Bölmə 1–6 analizi, `docs/SERBEST_CAVAB_NAMIZEDLER.md`, `docs/QIYMETLENDIRME_KOMEK.md`).
+> 1. **Situasiya cavabın məzmununu verməsin.** “Sən qəhvə istəyirsən. Cavab ver.” — öyrənən Azərbaycan cümləsini tərcümə edir, fikir demir. Hər dərsdə **ən azı 2 sərbəst tapşırıq**: situasiya soruşur (“özün seç: çay, yoxsa qəhvə?”, “süd sevirsən? düzünü de”), məzmunu öyrənən seçir. Düz cavab siyahısını uzatmaq tapşırığı sərbəst etmir.
+> 2. **Sərbəst = fərqli fikirlər düzdür** (içki, sevir/sevmir, ac/tox, harada), eyni fikrin variantları yox. Seçim **qapalı siyahıdan**, yalnız keçilmiş sözlərlə (`ANY` yox) — keçilməmiş söz “Yoxlanmadı” olur, “Səhv” yox.
+> 3. **Ziddiyyət variantları yaz:** “Yes, please. I'm full.”, “No, thanks. I like milk.”, “Yes, I don't.” — öyrənən bəli/xeyr ilə fikri uyğunlaşdırmalıdır. Yoxlayıcı məzmuna yox, forma + nəzakət + ziddiyyətə baxır.
+> 4. **Sərbəst olmamalı:** səhnədəki fakt (əşyanın yeri, sahibi), “Bu nədir?” şəkil oyunu, dinləyib anlamaq, qrammatika boşluğu / düzgün cümləni seç, hədəfi am/is/are olan danışıq, imtahan, diktant.
+> 5. **am/is/are hədəf olan dərsdə `kind: 'be'` variantı mütləq yazılır** — partial qaydası (“Fikrin aydındır!”) buna baxır: dərsdə `be` variantı yoxdursa, “I hungry” kimi səhv partial sayılır. Hədəf deyilsə, yazma.
+> 6. **İpucu cavabı açmır** — nə tam, nə ingilis cümləsinin özü (`node scripts/check-help.cjs --report` siyahı verir; 15 Dek-də 1 tapşırıq: `u5d3_c24`). İpucu = məna yolu; “İlk söz” Kömək pilləsi cavabın ilk sözünü özü göstərir.
+> 7. **Kömək pillələri datadan qurulur:** “İlk söz” yalnız 3+ sözlük cavabda və ilk söz yes/no, ad, rəqəm, e-poçt deyilsə; sərbəst cavabda ilk söz “BELƏ BAŞLAYA BİLƏRSƏN” kimi çıxır — `rule.answers[0]` təbii, tipik başlanğıcla yazılsın.
+> 8. **Seçim variantları:** yanlışlar real səhv olsun, düz cavabla söz paylaşsın (zəif variant olmasın); dinləmədə situasiya mətni audionu və ya düz cavabı açmasın. `node scripts/measure-production.cjs` hər ikisini namizəd kimi siyahıya çıxarır.
+> 9. **Apostrof:** cavab siyahısında qısa forma apostrofla yazılır (it's, don't); yazıda apostrofsuz cavab partial olur (`apostrophe` növü) — ayrıca variant yazma.
+> 10. **Danışıqda eşidilməyən fərqlər** (cəm -s, a/an) səsli tapşırığın yeganə hədəfi olmasın; belə hədəf yazı və ya seçimlə yoxlanır (qərar gözləyir — `SERBEST_CAVAB_NAMIZEDLER.md` §6 sual 5).
+> 11. **Bölmə yazılandan sonra:** `node scripts/measure-production.cjs --write` — köməksiz istehsal (Yaddaşdan + Sərbəst + Spontan) payı Bölmə 5–6-dan (~28–29%) aşağı düşməsin, Sərbəst payı artsın.
+
 > **⚠ HƏMİŞƏ YADDA SAXLA — TƏKRAR HOVUZU (`pool`)** (28 Nov 2026, istifadəçi): dərs təkrar keçiləndə eyni suallar gəlməməlidir.
 > - **Bölmə 5-dən başlayaraq hər yeni dərsə `pool` yazılır** — 3–4 əlavə tapşırıq (eyni bacarıq, başqa vəziyyət), dərsin özü ilə birlikdə.
 > - **Sonra Bölmə 1–4-ə də `pool` yazılacaq** (geriyə dönüb, ayrıca iş kimi — §9).
