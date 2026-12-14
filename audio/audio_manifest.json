@@ -16735,6 +16735,15 @@
    ]
   },
   {
+   "id": "narrator_31b2431968",
+   "role": "narrator",
+   "text": "No, thanks. I don't like cheese.",
+   "say": "No, thanks. I don't like cheese.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c08"
+   ]
+  },
+  {
    "id": "narrator_7b3c5570e8",
    "role": "narrator",
    "text": "No, thanks. I don't like milk.",
@@ -16743,8 +16752,8 @@
     "a1_en_b6_d2/u6d2_c05",
     "a1_en_b6_d2/u6d2_c05/review",
     "a1_en_b6_d2/b6_d2_p1/review",
-    "a1_en_b6_d8/u6d8_c05",
-    "a1_en_b6_exam/u6x_c04"
+    "a1_en_b6_d4/u6d4_c08/review",
+    "a1_en_b6_d8/u6d8_c05"
    ]
   },
   {
@@ -20038,15 +20047,6 @@
    ]
   },
   {
-   "id": "narrator_539c1d96a9",
-   "role": "narrator",
-   "text": "Water? — Yes, please. I'm thirsty.",
-   "say": "Water? Yes, please. I'm thirsty.",
-   "sources": [
-    "a1_en_b6_d4/u6d4_c08/review"
-   ]
-  },
-  {
    "id": "narrator_3fb1494ea9",
    "role": "narrator",
    "text": "welcome",
@@ -22614,33 +22614,6 @@
    ]
   },
   {
-   "id": "narrator_5bdcfe5374",
-   "role": "narrator",
-   "text": "Yes, please. I have hungry.",
-   "say": "Yes, please. I have hungry.",
-   "sources": [
-    "a1_en_b6_d4/u6d4_c08"
-   ]
-  },
-  {
-   "id": "narrator_8667e66991",
-   "role": "narrator",
-   "text": "Yes, please. I have thirsty.",
-   "say": "Yes, please. I have thirsty.",
-   "sources": [
-    "a1_en_b6_d4/u6d4_c08/review"
-   ]
-  },
-  {
-   "id": "narrator_8003921e9c",
-   "role": "narrator",
-   "text": "Yes, please. I hungry.",
-   "say": "Yes, please. I hungry.",
-   "sources": [
-    "a1_en_b6_d4/u6d4_c08"
-   ]
-  },
-  {
    "id": "narrator_cb42bedb37",
    "role": "narrator",
    "text": "Yes, please. I like sugar.",
@@ -22648,15 +22621,6 @@
    "sources": [
     "a1_en_b6_d2/u6d2_c09",
     "a1_en_b6_d2/u6d2_c09/review"
-   ]
-  },
-  {
-   "id": "narrator_846d4df0c0",
-   "role": "narrator",
-   "text": "Yes, please. I thirsty.",
-   "say": "Yes, please. I thirsty.",
-   "sources": [
-    "a1_en_b6_d4/u6d4_c08/review"
    ]
   },
   {
@@ -26284,8 +26248,8 @@
     "a1_en_b6_d2/u6d2_c05",
     "a1_en_b6_d2/u6d2_c05/review",
     "a1_en_b6_d2/b6_d2_p1/review",
-    "a1_en_b6_d5/u6d5_c10/review",
-    "a1_en_b6_d8/u6d8_c05"
+    "a1_en_b6_d4/u6d4_c08/review",
+    "a1_en_b6_d5/u6d5_c10/review"
    ]
   },
   {
@@ -27485,8 +27449,7 @@
    "text": "Water?",
    "say": "Water?",
    "sources": [
-    "a1_en_b6_d1/b6_d1_p2",
-    "a1_en_b6_d4/u6d4_c08/review"
+    "a1_en_b6_d1/b6_d1_p2"
    ]
   },
   {

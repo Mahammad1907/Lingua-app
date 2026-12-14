@@ -88,3 +88,28 @@ Qəbul olunmayan qalanlar (dəyişmədi): “Yes, please. I'm full.” (zidd say
   - `check-vocabulary-persistence` — eyni yolla: **keçdi**;
   - `check-onboarding-flow` — işlədildi, **səhv**: test köhnəlib (onboarding ekranları `ScrollView` və `TouchableOpacity` işlədir, testin saxta `react-native` modulunda bunlar yoxdur). Bu mərhələnin dəyişikliyi ilə əlaqəsi yoxdur; ayrıca düzəliş lazımdır.
 - Maket 360×640 — brauzer ölçməsi (yuxarıda). Telefonda heç nə yoxlanmayıb.
+
+## 6. Pilot: Situasiya cavabı — u6d4_c08 (17 Dek 2026, tətbiq olundu)
+
+ChatGPT-nin qərarı + istifadəçinin “Başla” (3 dəyişiklik təsdiqləndi: imtina nümunəsi “No, thanks. I don't like cheese.”, səhv cavaba reaksiya yoxdur, situasiyada pendir adı yoxdur). Son maket: `docs/previews/ekranlar/claude-situasiya-maket-v3.html` (+ `.png`), kadrlar A–J. Yalnız u6d4_c08 əsas və review — başqa dərsə yayılmayıb (`scripts/check-situation-pilot.cjs` bunu yoxlayır).
+
+**Məzmun.** Əsas: “Kafedəsən. İşçi sənə bir şey təklif edir. / Təklifə cavab ver və səbəbini de.” — “Cheese?” (kafe işçisi). Review: “Ofisdəsən. Həmkarın sənə bir şey təklif edir.” — “Milk?”. Köhnə 3 variant (“I hungry / I have hungry”) çıxdı; o səhvlər indi danışıqda dil səhvi kimi tutulur.
+- “Cheese” bu tapşırıqda öyrədilən YENİ sözdür, ona görə “Cheese?” mətni görünür (gizlənsə öyrənən heç görmədiyi sözü eşidərdi). Danışıq tapşırığı dinləmə kimi sayılmır (`evidence.listening` yalnız dinləmə tapşırıqlarında) — ChatGPT-nin şərti (“dinləmə yoxlanırsa”) burada yoxdur. Situasiya mətni yeməyin adını demir.
+
+**Qəbul / imtina.** Düz: razılaşma + səbəb (I'm hungry / thirsty, I like…), imtina + səbəb (I don't like…, I'm not hungry, I'm full), nəzakətli imtina + “I like cheese” (Dərs 2-dəki “No, thanks. I like milk.” qaydası ilə eyni), “Cheese, please. I'm hungry.”. Natamam (`missing`): bir hissə tək (“Thank you.” də). Uyğunsuz (`reply`): “Yes, please. I don't like cheese.”, “Yes, please. I'm full / I'm not hungry.”, “No, thanks. I'm hungry.”, “No, I don't.”. Dil səhvi: be, literal, do, verb-s (mövcud növlər). Partial dəyişmədi (yalnız yazılı apostrof). Yeni səhv növü yoxdur.
+
+**Natamam cavab — “Bir hissə qaldı!”.** Narıncı panel: ✓ Təklifə cavab verdin. / ○ İndi səbəbini də de. Əsas düymə “Yenidən danış” (yazıda “Yenidən yaz”), ikinci “Davam et”. Natamam cavab qeyd olunmur, saxlanır; növbəti cavab saxlanan hissə ilə birlikdə yoxlanır, hər iki sırada (“Yes, please.” + “I'm hungry.” → düz) — `joinSituation`. Mexanizm sadə çıxdı, ilk versiyaya daxil edildi. “Davam et” → səhv (`missing`), tapşırıq dərsin sonunda təkrar gəlir. Hissə saxlananda və məşq cəhdində altdakı “İndi danışa bilmirəm” əvəzinə “Davam et” görünür (ilk nəticə dəyişməsin); bu vaxt səs cihazda yoxlanmasa, yalnız bildiriş çıxır. Partial və “Yoxlanmadı” ilə qarışmır.
+
+**Dil səhvi (H2).** Qırmızı “Bir daha baxaq”; əsas düymə “Yenidən cəhd et” (bir dəfə, məşq — ilk nəticə qeyddə qalır, mövcud danışıq qaydası), ikinci “Davam et”. Reaksiya yoxdur.
+
+**Partnyor reaksiyası.** Yalnız düz və ya partial cavabdan sonra: razılaşma → “Here you go!”, imtina → “Oh, OK!” (`situation.replies`, yoxdursa `reply`). Reaksiya 350 ms sonra səslənir; nəticə panelinin səsləri yalnız toxunanda çalınır — üst-üstə düşmür. Panel açılanda situasiya kartı gizlənir (Canlı söhbət / Zəng kimi), reaksiya görünsün deyə.
+
+**Kömək.** 2 pillə: məna ipucu (“Köməklə”) → iki düz nümunə (bəli və xeyr), “Bunlar nümunədir. Birini de və ya öz cavabını ver.” “İlk söz” yoxdur (Yes/No seçimin özüdür). Nümunə pilləsi Köməklə qeyd olunur (HELP_LEVEL 4).
+
+**Yazılı alternativ.** “Yoxlanmadı” panelində (səs tanınmadı və ya bu cihazda yoxlanmadı) “Yazaraq cavab ver”. Eyni qiymətləndirmə və Kömək; yazıya keçmək Kömək deyil (`useHelp` çağırılmır), əvvəl açılmış Kömək saxlanır. Nəticə `input: 'written'` (dərs xülasəsində yazılı sayı) və `TaskRecord.written` → Bacarıq halqasında Yazı, Danışıq yox (`skillAnswers`). “Yoxlanmadı” heç vaxt səhv sayılmır. Xal, XP, bonus, halqa əmsalları, təkrar müddətləri dəyişmədi.
+
+**Səslər.** Hazır: “Cheese?”, “Milk?”, “Here you go!”, “Oh, OK!” (strangerF); nümunələr “Yes, please. I'm hungry.”, “Yes, please. I'm thirsty.”, “No, thanks. I don't like milk.” (narrator). **Yeni 1 sətir:** “No, thanks. I don't like cheese.” (narrator, `narrator_31b2431968`). “Sorry?” lazım deyil.
+
+**Ölçü.** Maket: 12 kadr 360×640, sürüşmə yoxdur (brauzer). Tətbiq: web versiyasında tətbiqin öz “Ekran yoxlaması” — Situasiya ekranı (əsas və review) adi danışıq ekranı ilə eyni (web-də hər ikisi 39 pt artıq; web ölçüsü telefondan böyükdür, Dərs 1-in ekranları da web-də “sığmır” görünür). Telefonda yoxlanmayıb.
+
+**Kod.** `designLessonTypes.ts` (`VoiceTask.situation`), `utils/designLesson.ts` (`situationParts`, `situationReply`, `situationModel`, `joinSituation`, `isMissingPart`, `TaskRecord.written`), `DesignLesson.tsx` (`answerSituation`, `leaveMissingPart`, panellər, Kömək nümunələri, yazılı rejim), `TaskScreens.tsx` (`SituationTalk`, `WaitBubble`), `LessonSheets.tsx` (`checklist`), `voiceRole.ts` (reaksiyaların səsi), `build-audio-manifest.cjs`, `check-taught.cjs` (ekran növü `situation`), test `scripts/check-situation-pilot.cjs`.

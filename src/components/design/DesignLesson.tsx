@@ -25,7 +25,7 @@ import { ART_MID, ART_MIN, ArtFit, ArtReport } from './fit';
 import { useReviewStore } from '../../store/reviewStore';
 import { useVocabularyStore } from '../../store/vocabularyStore';
 import {
-  gradeChoice, gradeDrag, gradeMatch, gradeProfile, gradeSheet, gradeText, sheetPicks, SHEET_SEP, gradeTwo, isTask, joinTiles, lessonFlow, pickStones, smartOrder, taughtWords, type StonesCard, lessonTaskIds, lessonTeachesBe, helpSteps, firstWordOf, sampleNote, fewerOptions, HELP_LEVEL, type HelpLevel, type HelpStep, resolveLesson, reviewTask, statusLabels, taskStatus,
+  gradeChoice, gradeDrag, gradeMatch, gradeProfile, gradeSheet, gradeText, sheetPicks, SHEET_SEP, gradeTwo, isTask, joinTiles, lessonFlow, pickStones, smartOrder, taughtWords, type StonesCard, lessonTaskIds, lessonTeachesBe, helpSteps, firstWordOf, sampleNote, fewerOptions, isMissingPart, joinSituation, situationModel, situationParts, situationReply, HELP_LEVEL, type HelpLevel, type HelpStep, resolveLesson, reviewTask, statusLabels, taskStatus,
   type FlowCard, type Graded, type TaskRecord, type TwoGraded,
 } from '../../utils/designLesson';
 import type { TaskEvidence } from '../../utils/lessonEvidence';
@@ -44,7 +44,7 @@ import { gapVersion } from '../../utils/orderGaps';
 import { ChatTimeline } from './ChatTimeline';
 import { LiveChat, type LiveChatTurnDone } from './LiveChat';
 import { freshGlossOf, freshKey, freshWordsOf, type FreshWord } from '../../data/freshWords';
-import { Avatar, ChatThread, DrawnScene, TapText, WordMarks, freshBare, SoundButton, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, PictureBand, PIC_H, PIC_W, SayBubble, SceneSpots, TeacherView, TileTray, EmojiKeys, WordView, LearnView, PlayButton } from './TaskScreens';
+import { Avatar, ChatThread, DrawnScene, TapText, WordMarks, freshBare, SoundButton, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, PictureBand, PIC_H, PIC_W, SayBubble, SceneSpots, SituationTalk, WaitBubble, TeacherView, TileTray, EmojiKeys, WordView, LearnView, PlayButton } from './TaskScreens';
 import Icon, { type IconName } from './Icons';
 import { DragBoard, MenuBoard, OrderSheet, ProfileCard, ScenePlaceBoard, SortBoard } from './NewTaskScreens';
 import { ROOM_PLACES } from '../../data/scenePlaces';
@@ -246,6 +246,11 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const [glossRate, setGlossRate] = useState(1); // meaning panel's own speed, starts at 1x
   const [peeked, setPeeked] = useState(false);
   const [voiceRetry, setVoiceRetry] = useState(false); const [voiceRetried, setVoiceRetried] = useState(false);
+  // Situasiya cavabı (pilot): typed instead of spoken (“Yazaraq cavab ver”), the held parts of an incomplete answer
+  // (“Bir hissə qaldı!”), the answer shown in the learner's bubble and the partner's reaction.
+  const [typing, setTyping] = useState(false); const [held, setHeld] = useState<string[]>([]);
+  const [said, setSaid] = useState(''); const [reaction, setReaction] = useState('');
+  const reactTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [voiceBusy, setVoiceBusy] = useState(false);
   // Audio state.
   const [playing, setPlaying] = useState(false); const [heard, setHeard] = useState(false);
@@ -573,7 +578,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     stopAudio(); Keyboard.dismiss(); locked.current = false; liveRecorded.current = false;
     setChoice(''); setText(''); setTwo({}); setTwoSent({}); setTwoEdit(0); setChatPosted(false); setPicked([]); setEmoji(''); setPairs({}); setActiveRow('');
     setLiveTurn(0); setLivePick(''); setLiveDone([]); setLiveWrong(null); setLiveHadWrong(false);
-    setResult(null); setNotice(''); setCollapsed(false); setHintUsed(false); setVoiceRetry(false); setVoiceRetried(false);
+    setResult(null); setNotice(''); setCollapsed(false); setHintUsed(false); setVoiceRetry(false); setVoiceRetried(false); setTyping(false); setHeld([]); setSaid(''); setReaction(''); if (reactTimer.current) clearTimeout(reactTimer.current);
     setHeard(false); setSoundError(false); setTextShown(false); setTextVisible(false); setTechnical(false);
     setHelpOpen(false); setHintOpen(false); setExplainOpen(false); setSampleShown(false); setFirstShown(false); setNarrowed(false); setGloss(''); setPeeked(false);
   };
@@ -788,6 +793,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   }, [result, liveChatTask, liveHadWrong]);
 
   const check = () => {
+    if (task?.type === 'voice') { if (!locked.current && !result && typing && text.trim()) answerSituation(text, false); return; }
     if (!task || locked.current || result) return;
     if (task.type === 'two') {
       const graded = gradeTwo(task, two, reviewing ? keepFields[task.id]?.fields : undefined);
@@ -902,6 +908,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
 
   const onSpoken = (answer: SpokenAnswer): string | null => {
     if (!task || task.type !== 'voice' || locked.current || (result && result.kind !== 'unverified' && !voiceRetry)) return null;
+    if (task.situation) { answerSituation(answer.text, true); return null; }
     const graded = onlyFirst(gradeText(task, answer.text, true, partialOpts(task)), answer.text, true);
     if (graded.status === 'unknown' || graded.status === 'empty') {
       // A retry that is not recognised keeps the first verdict on screen.
@@ -916,8 +923,56 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     if ((graded.status === 'correct' || graded.status === 'partial') && task.reply) setTimeout(() => speak(task.reply!), 350);
     return null;
   };
+  /** Situasiya cavabı (pilot u6d4_c08): one answer, spoken or typed (“Yazaraq cavab ver”, stored as writing). Typing is
+   *  not Kömək: the help already used still counts. An answer with only some parts of the goal is held, not stored
+   *  (“Bir hissə qaldı!” — not a mistake, not partial, not unverified); the next answer is graded with the held parts.
+   *  The partner reacts only to a right or partial answer. */
+  const answerSituation = (value: string, spoken: boolean) => {
+    if (!task || task.type !== 'voice' || !task.situation) return;
+    let text0 = value.trim();
+    let graded = onlyFirst(gradeText(task, text0, spoken, partialOpts(task)), text0, spoken);
+    if (held.length && graded.status !== 'correct' && graded.status !== 'partial') {
+      const joined = joinSituation(task, held, text0, spoken, partialOpts(task));
+      if (joined) { text0 = joined.text; graded = joined.graded; }
+    }
+    if (graded.status === 'unknown' || graded.status === 'empty') {
+      // Not recognised: never a mistake. While a part is held (or in a practice retry) only the notice shows.
+      if (held.length || voiceRetry) { setNotice(spoken ? lesson.notices.voiceUnknown : lesson.notices.unknown); return; }
+      setResult({ kind: 'unverified', message: spoken ? lesson.notices.voiceUnknown : lesson.notices.unknown }); return;
+    }
+    setNotice('');
+    if (!spoken) Keyboard.dismiss();
+    if (!voiceRetry && isMissingPart(task, graded)) {
+      // The same part said again is not added twice (“Yes, please. Yes, please.”).
+      const before = situationParts(task, held.join(' ')), now = situationParts(task, value);
+      const adds = !held.length || now.some((p, i) => p.done && !before[i]?.done);
+      const parts = adds ? [...held, value.trim()] : held;
+      setHeld(parts); setSaid(parts.join(' ')); setResult({ kind: 'single', graded }); setCollapsed(false); return;
+    }
+    locked.current = true; setSaid(text0); setHeld([]);
+    const ok = graded.status === 'correct' || graded.status === 'partial';
+    if (voiceRetry) { setResult({ kind: 'single', graded }); setVoiceRetry(false); setCollapsed(false); }
+    else {
+      store(task.id, ok, spoken, graded.kind, graded.status === 'partial');
+      if (!spoken && !reviewing) update(task.id, { written: true });
+      setResult({ kind: 'single', graded });
+    }
+    const react = ok ? situationReply(task, text0) : undefined;
+    setReaction(react ?? '');
+    if (react) reactTimer.current = setTimeout(() => speak(react), 350); // cancelled when the card changes (resetCard)
+  };
+  /** “Bir hissə qaldı!” → Davam et: the incomplete answer is the verdict (wrong, kind missing; it comes back in the retry). */
+  const leaveMissingPart = () => {
+    if (!task) return;
+    locked.current = true; setHeld([]);
+    store(task.id, false, !typing, 'missing');
+    if (typing && !reviewing) update(task.id, { written: true });
+    next();
+  };
   const onRecording = (_recording: UnverifiedRecording) => {
     if (!task || locked.current || (result && result.kind !== 'unverified')) return;
+    // Situasiya: in a practice retry or while a part is held nothing may be settled as unverified — only a notice.
+    if (task.type === 'voice' && task.situation && (voiceRetry || held.length)) { setNotice('Səsin bu cihazda yoxlanmadı. Yenidən danış və ya “Davam et” seç.'); return; }
     setResult({ kind: 'unverified', recording: true, message: 'Səsin yazıldı, amma bu cihazda yoxlanmadı. Yenidən danışa və ya yoxlanmadan davam edə bilərsən.' });
   };
 
@@ -1012,7 +1067,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     // No Kömək on match screens (Kim nə dedi?, Söhbəti sırala, Canlı söhbət) — user, 13 Nov & 9 Dec 2026.
     // Section exams measure without help: no Kömək at all.
     // No Kömək on “Səhnəyə qoy” either (user, 9 Dec 2026): a hint would translate the sentence and give the places away.
-    const helpButton = !lesson.exam && !lesson.skillCheck && !repeat && !result && !liveWrong && task.type !== 'match' && !(task.type === 'drag' && task.scene) && (steps.length > 0 || listeningTask) ? <Capsule tone="soft" small align="flex-end" icon="bulb" label="Kömək" onPress={() => setHelpOpen(true)} /> : null;
+    const helpButton = !lesson.exam && !lesson.skillCheck && !repeat && !result && !liveWrong && !(task.type === 'voice' && task.situation && voiceRetry) && task.type !== 'match' && !(task.type === 'drag' && task.scene) && (steps.length > 0 || listeningTask) ? <Capsule tone="soft" small align="flex-end" icon="bulb" label="Kömək" onPress={() => setHelpOpen(true)} /> : null;
     const helpUnderAudio = Boolean(audio && !voiceBubble && !repeat);
     // Speaking screens (25 Nov 2026): a utility row under the audio card — sample pill (Dərs 1–2) left, Kömək right.
     const voiceRow = task.type === 'voice' && !repeat;
@@ -1041,7 +1096,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {/* Compact “Söhbəti sırala” (3 Dec 2026, screen check 17–98 pt): its fixed instruction line goes, like plain matching. */}
       {/* Canlı söhbət / Zəng: hide SituationCard once ResultPanel is up so the chat/call fits 360×640. Dense LiveChat keeps the
           situation (context line only) on turn 1, so the learner always reads it; from turn 2 on the chat itself carries it. */}
-      {(liveChatTask && ((dense && liveTurn > 0) || Boolean(liveWrong) || Boolean(result))) || (callTask && Boolean(result)) || (task.type === 'match' && ((task.mode !== 'order' && task.mode !== 'reply') || (tight && task.mode === 'order' && !task.gaps)) && !mascotTalks) ? null : mascotTalks ? <SayBubble who={partner!} text={instruction} /> : <SituationCard lines={task.type === 'match'
+      {(liveChatTask && ((dense && liveTurn > 0) || Boolean(liveWrong) || Boolean(result))) || (callTask && Boolean(result)) || (task.type === 'voice' && Boolean(task.situation) && result?.kind === 'single') || (task.type === 'match' && ((task.mode !== 'order' && task.mode !== 'reply') || (tight && task.mode === 'order' && !task.gaps)) && !mascotTalks) ? null : mascotTalks ? <SayBubble who={partner!} text={instruction} /> : <SituationCard lines={task.type === 'match'
         ? [task.mode === 'order' ? (task.gaps ? 'Boşluğa toxun, sonra sözü seç.' : 'Balonlara toxun, söhbəti sıraya düz.')
           : task.mode === 'reply' ? (context || 'Hər suala uyğun cavabı seç.') : 'İfadəyə toxun, sonra mənasını seç.']
           .concat(task.type === 'match' && task.mode === 'reply' && context && !dense ? ['Hər suala uyğun cavabı seç.'] : []) : clean} dense={dense}
@@ -1052,7 +1107,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {noArt ? null : scene && !spotsShown ? <View style={{ marginVertical: (band.current = true, Math.floor(pad * 2 / 3)) }}><ScenePicture source={scene} wide={fitNow.wide && !keyboardOpen} /></View> : !spotsShown ? <ImageSlot scenes={task.scenes} /> : null}
       {voiceBubble ? <AudioPanel playing={playing} onPlay={() => speak(audio!, 0.85)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio!, 0.85); }}
         avatar={<Avatar who={bubbleWho} size={48} />} title={<TapText text={audio!} style={s.audioLine} onWord={lookUp} />}
-        sub={bubbleWho === 'other' ? 'Danışan' : `{${bubbleWho}}`} seconds={Math.round(audio!.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.6)} />
+        sub={task.type === 'voice' && task.situation ? task.situation.who : bubbleWho === 'other' ? 'Danışan' : `{${bubbleWho}}`} seconds={Math.round(audio!.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.6)} />
         : quoteChat && task.type !== 'write' ? <ChatThread partner={quoteChat.partner} from={quoteChat.from} lines={quoteChat.lines} mine="" placeholder="" onWord={lookUp} />
         : bubbleText && !quoteChat ? <SayBubble who={bubbleWho} text={bubbleText} onWord={listeningTask ? undefined : lookUp} playing={playing} onPlay={() => speak(bubbleText, 0.85)} /> : null}
       {audio && !voiceBubble && !repeat && callTask && task.type === 'choice' && task.callKind ? (() => {
@@ -1087,7 +1142,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {voiceRow && (sampleVisible || helpButton) ? <View style={s.utilRow}>
         {sampleVisible && sampleText ? <Pressable accessibilityRole="button" accessibilityLabel={`Nümunə: ${nameSlot(sampleText)}. Dinlə`} onPress={() => say(sampleText)} style={({ pressed }) => [s.samplePill, pressed && { opacity: .8 }]}>
           <Text style={s.sampleLabel}>Nümunə:</Text><Text style={s.sampleText} numberOfLines={1}>{nameSlot(sampleText)}</Text><SoundIcon size={16} color={d.purple} />
-        </Pressable> : <View />}
+        </Pressable> : task.type === 'voice' && task.situation && !result && !held.length ? <WaitBubble /> : <View />}
         {helpButton}
       </View> : null}
       {repeat && audio ? <><AudioPanel playing={playing} onPlay={() => speak(audio, 0.85)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85); }} /><PhraseCard text={audio} stress={repeat.stress} note={repeat.note} reading={repeat.reading} /></> : null}
@@ -1172,7 +1227,15 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         graded={result?.kind === 'two' ? result.graded : undefined} keep={reviewing ? keepFields[task.id]?.fields : undefined} /> : null}
       {/* Help sits under the answers, on the right: read the task, try, then ask for help. */}
       {notice ? <Text accessibilityLiveRegion="polite" style={s.notice}>{notice}</Text> : null}
-      {task.type === 'voice' && (!result || voiceRetry) ? <View style={s.micArea}>
+      {task.type === 'voice' && task.situation ? <SituationTalk who={bubbleWho} onSay={say} reaction={reaction || undefined}
+        mine={held.length ? said : result?.kind === 'single' && !voiceRetry ? said || undefined : undefined}
+        tone={held.length ? 'partial' : single ? (single.status === 'correct' ? 'correct' : single.status === 'partial' ? 'partial' : 'wrong') : undefined} /> : null}
+      {task.type === 'voice' && typing && !result ? <View style={{ gap: 6 }}>
+        <Field value={text} placeholder="Cavabını ingiliscə yaz" label="Yazılı cavab" editable={!locked.current} onSubmit={check}
+          onChange={v => { setText(v); setNotice(''); }} />
+        <Text style={[ds.small, { textAlign: 'center' }]}>Yazılı cavab danışıq kimi sayılmır.</Text>
+      </View> : null}
+      {task.type === 'voice' && !typing && (!result || voiceRetry) ? <View style={s.micArea}>
         <HoldToTalk onFinal={onSpoken} onRecording={onRecording} onBusyChange={setVoiceBusy} suspended={helpOpen || explainOpen || reportOpen || menuOpen || Boolean(ruleOpen)} />
       </View> : null}
       </View>
@@ -1197,8 +1260,17 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       onReport={() => setReportOpen(true)} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)}
       onContinue={() => { setLiveWrong(null); setLivePick(''); setCollapsed(false); }} continueLabel="Yenidən seç" />;
     if (result?.kind === 'unverified') return <ResultPanel tone="neutral" title="Yoxlanmadı" short={result.message} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)}
-      actions={<>{task.type === 'voice' && !result.recording ? <Capsule small label="Keç" onPress={skipVoice} /> : null}<Capsule small icon="retry" label="Yenidən cəhd et" onPress={() => { setResult(null); setCollapsed(false); }} /></>}
+      actions={<>{task.type === 'voice' && !result.recording ? <Capsule small label="Keç" onPress={skipVoice} /> : null}<Capsule small icon="retry" label={typing ? 'Yenidən yaz' : 'Yenidən cəhd et'} onPress={() => { setResult(null); setCollapsed(false); }} />
+        {/* Situasiya cavabı: not recognised (or not checkable on this device) → answer in writing; counted as writing. */}
+        {task.type === 'voice' && task.situation && !typing ? <Capsule small icon="edit" label="Yazaraq cavab ver" onPress={() => { setTyping(true); setText(''); setResult(null); setCollapsed(false); }} /> : null}</>}
       onContinue={task.type === 'voice' && !result.recording ? undefined : continueUnverified} continueLabel="Yoxlanmadı ilə davam et" />;
+    // “Bir hissə qaldı!” (Situasiya cavabı, approved 17 Dec 2026): orange, ✓ the part said, ○ the part to add; the main
+    // action is to try again (only the missing part is needed), “Davam et” takes the incomplete answer as the verdict.
+    if (result?.kind === 'single' && task.type === 'voice' && task.situation && held.length && isMissingPart(task, result.graded))
+      return <ResultPanel tone="partial" title="Bir hissə qaldı!" checklist={situationParts(task, held.join(' '))}
+        collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)}
+        onContinue={() => { setResult(null); setCollapsed(false); setText(''); }} continueLabel={typing ? 'Yenidən yaz' : 'Yenidən danış'}
+        actions={<Capsule small label="Davam et" onPress={leaveMissingPart} />} />;
     if (result) {
       const graded = result.graded;
       const textHelp = textHelpActive && result.kind === 'single';
@@ -1221,7 +1293,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       const listen = task.type === 'drag' && task.scene && task.say ? task.people.map(p => task.say?.[p.id] ?? '').filter(english)
         : liveChatTask && task.type === 'match' ? task.rows.map(r => r.az).filter(english)
         : parts ? parts.map(p => p.mine ?? '').filter(english)
-        : task.type === 'voice' ? [task.rule.answers[0]].filter(english)
+        : task.type === 'voice' ? [(task.situation && situationModel(task, said)) || task.rule.answers[0]].filter(english)
         // Listening: hear the recording again (not the Azerbaijani option you picked).
         : listeningTask && audio ? [audio].filter(english) : [mineText ?? ''].filter(english);
       const assistedNow = !reviewing && Boolean(meaningHint || sampleShown || firstShown || narrowed || peeked || (task.type === 'voice' && task.sample && early));
@@ -1234,11 +1306,15 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       if (graded.status === 'partial') return <ResultPanel tone="partial" title="Fikrin aydındır!" short="Kiçik bir düzəliş edək." fix={graded.fix}
         again={regularPart && !wasDone.current && task.type !== 'voice' && !carriedOf.has(task.id) ? 'Sabah bunu yenidən məşq edəcəyik.' : undefined}
         onSay={t => speak(t.replace(/…/g, ''), 0.85)} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)} onContinue={next} />;
-      return <ResultPanel tone="wrong" title="Bir daha baxaq" short={sceneShort ?? graded.short} answers={graded.explain?.answers} parts={parts} mine={mineText} onSay={t => speak(t.replace(/…/g, ''), 0.85)}
+      const situRetry = task.type === 'voice' && Boolean(task.situation) && !reviewing && !voiceRetried;
+      const retrySituation = () => { locked.current = false; setVoiceRetry(true); setVoiceRetried(true); setResult(null); setCollapsed(false); setReaction(''); setText(''); };
+      return <ResultPanel tone="wrong" title="Bir daha baxaq" short={sceneShort ?? graded.short} answers={graded.explain?.answers} parts={parts} mine={task.type === 'voice' && task.situation ? said || undefined : mineText} onSay={t => speak(t.replace(/…/g, ''), 0.85)}
         onRule={ruleOfTask(task.id) ? () => setRuleOpen(ruleOfTask(task.id)!.id) : undefined}
         meaning={meaningOf(graded.explain?.answers)} repeatFrom={taughtIn(graded.explain?.answers, lesson)} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)}
-        onExplain={graded.explain ? () => setExplainOpen(true) : undefined} onReport={() => setReportOpen(true)} onContinue={next}
-        actions={callTask && audio ? <Capsule small tone="soft" icon="retry" label="Yenidən dinlə" onPress={() => speak(audio, 0.85, false)} />
+        onExplain={graded.explain ? () => setExplainOpen(true) : undefined} onReport={() => setReportOpen(true)}
+        // Situasiya cavabı (17 Dec 2026): trying again is the main action; the first verdict stays recorded (practice).
+        onContinue={situRetry ? retrySituation : next} continueLabel={situRetry ? (typing ? 'Yenidən yaz' : 'Yenidən cəhd et') : undefined}
+        actions={situRetry ? <Capsule small label="Davam et" onPress={next} /> : callTask && audio ? <Capsule small tone="soft" icon="retry" label="Yenidən dinlə" onPress={() => speak(audio, 0.85, false)} />
           : task.type === 'voice' && !reviewing && !voiceRetried ? <Capsule small icon="retry" label="Yenidən cəhd et" onPress={() => { locked.current = false; setVoiceRetry(true); setVoiceRetried(true); setCollapsed(true); }} /> : undefined} />;
     }
     const empty = task.type === 'choice' ? !choice : task.type === 'drag' ? task.people.some(p => !pairs[p.id])
@@ -1248,7 +1324,12 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     return <View style={{ gap: 12 }}>
       {listeningTask ? <Capsule tone="ghost" icon="muted" label="İndi dinləyə bilmirəm" onPress={cannotListen} /> : null}
       {/* Speaking: no main button — a quiet “can't speak now” link sits at the bottom instead (replaces the “Keç” pill). */}
-      {task.type === 'voice' ? <Capsule tone="ghost" icon="micOff" label="İndi danışa bilmirəm" onPress={skipVoice} disabled={voiceBusy} /> : <MainButton label="Yoxla" disabled={empty || needsAudio} onPress={check} />}
+      {task.type === 'voice' && typing ? <MainButton label="Yoxla" disabled={!text.trim()} onPress={check} /> : null}
+      {/* Situasiya: in a practice retry the first verdict is already stored; with a part held, leaving stores it as
+          incomplete. Neither may turn into “skipped” (İndi danışa bilmirəm), so the way out is “Davam et”. */}
+      {task.type === 'voice' && task.situation && (voiceRetry || held.length) ? <Capsule tone="ghost" label="Davam et" onPress={voiceRetry ? next : leaveMissingPart} />
+        : task.type === 'voice' && typing ? null
+        : task.type === 'voice' ? <Capsule tone="ghost" icon="micOff" label="İndi danışa bilmirəm" onPress={skipVoice} disabled={voiceBusy} /> : <MainButton label="Yoxla" disabled={empty || needsAudio} onPress={check} />}
       {needsAudio && !empty ? <Text style={[ds.small, { textAlign: 'center' }]}>Əvvəlcə səsi dinlə.</Text> : null}
     </View>;
   })();
@@ -1266,7 +1347,9 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   };
   const firstWord = task && (task.type === 'write' || task.type === 'voice') && firstShown ? firstWordOf(task) : undefined;
   const helpSample = task?.type === 'voice' && !task.repeat ? task.sample ?? task.rule.answers[0] : undefined;
-  const STEP_LABEL: Record<HelpStep, string> = { hint: '', first: 'İlk sözü göstər', options: 'Variantları azalt', sample: 'Nümunəni dinlə və təkrarla' };
+  // Situasiya cavabı: Kömək ends with one right example per choice (accept / refuse), never a single “the” answer.
+  const helpSamples = task?.type === 'voice' && task.situation ? task.situation.samples : helpSample ? [helpSample] : [];
+  const STEP_LABEL: Record<HelpStep, string> = { hint: '', first: 'İlk sözü göstər', options: 'Variantları azalt', sample: task?.type === 'voice' && task.situation ? 'Cavab nümunələrini göstər' : 'Nümunəni dinlə və təkrarla' };
   const strip = steps.length > 1 ? <View style={s.helpStrip} accessibilityLabel={`Kömək: ${steps.filter(opened).length} / ${steps.length}`}>
     {steps.map(st => <View key={st} style={[s.helpDash, opened(st) && s.helpDashOn]} />)}</View> : undefined;
   const help = task ? <Sheet visible={helpOpen} onClose={() => setHelpOpen(false)} title="Kömək" icon="bulb" right={strip}>
@@ -1276,11 +1359,11 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       <View style={s.helpWord}><Text style={s.helpWordText}>{firstWord.word}</Text></View>
     </View> : null}
     {narrowed ? <Text style={ds.body}>İki variant qaldı.</Text> : null}
-    {sampleShown && helpSample ? <View style={{ gap: 6 }}>
-      <Text style={s.helpLabel}>NÜMUNƏ</Text>
-      <Pressable accessibilityRole="button" accessibilityLabel={`Nümunə: ${nameSlot(helpSample)}. Dinlə`} onPress={() => speak(helpSample.replace(/…/g, ''), 0.85)} style={({ pressed }) => [s.samplePill, { alignSelf: 'flex-start' }, pressed && { opacity: .8 }]}>
-        <SoundIcon size={16} color={d.purple} /><Text style={s.sampleText} numberOfLines={2}>{nameSlot(helpSample)}</Text>
-      </Pressable>
+    {sampleShown && helpSamples.length ? <View style={{ gap: 6 }}>
+      <Text style={s.helpLabel}>{helpSamples.length > 1 ? 'NÜMUNƏLƏR' : 'NÜMUNƏ'}</Text>
+      {helpSamples.map(x => <Pressable key={x} accessibilityRole="button" accessibilityLabel={`Nümunə: ${nameSlot(x)}. Dinlə`} onPress={() => speak(x.replace(/…/g, ''), 0.85)} style={({ pressed }) => [s.samplePill, { alignSelf: 'flex-start' }, pressed && { opacity: .8 }]}>
+        <SoundIcon size={16} color={d.purple} /><Text style={s.sampleText} numberOfLines={2}>{nameSlot(x)}</Text>
+      </Pressable>)}
       <Text style={ds.body}>{task.type === 'voice' ? sampleNote(task) : ''}</Text>
     </View> : null}
     {nextStep ? <Pressable accessibilityRole="button" accessibilityLabel={STEP_LABEL[nextStep]} onPress={() => openStep(nextStep)} style={({ pressed }) => [s.helpNext, pressed && { opacity: .8 }]}>
@@ -1289,7 +1372,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     {listeningTask ? <SheetOption icon="doc" label="Mətnlə davam et" note="Dinləmə yoxlanmamış qalacaq."
       onPress={() => { setHelpOpen(false); stopAudio(); setTextShown(true); setTextVisible(true); (attempt && useUserStore.getState().useHelp(attempt)); }} /> : null}
     {audio && !textShown ? <Text style={ds.small}>▶ Səsi yenidən dinləmək pulsuzdur.</Text> : null}
-    {sampleShown && helpSample ? <MainButton label="Danışmağa qayıt" onPress={() => setHelpOpen(false)} /> : null}
+    {sampleShown && helpSamples.length ? <MainButton label={typing ? 'Yazmağa qayıt' : 'Danışmağa qayıt'} onPress={() => setHelpOpen(false)} /> : null}
   </Sheet> : null;
 
   if (gloss) lastGloss.current = gloss; // the word stays while the panel slides down
@@ -1438,12 +1521,12 @@ export function gapPieces(before: string, answer: string, after: string) {
 
 /** Header line: “Dərs 3” (Bölmə 1), “Dərs 1 · 2-ci hissə” (map lesson with parts), “Bölmə imtahanı”. */
 /** What the learner does on a task, for the shared “DƏRS 1 · NÖV” chip (rule G7, 24 Nov 2026). */
-function kindOf(task: { type: string; chat?: unknown; scene?: unknown; mode?: string; callKind?: unknown }, listening: boolean): { kind: string; icon: IconName } {
+function kindOf(task: { type: string; chat?: unknown; scene?: unknown; mode?: string; callKind?: unknown; situation?: unknown }, listening: boolean): { kind: string; icon: IconName } {
   if (listening && task.callKind) return { kind: 'Zəng', icon: 'phone' };
   if (listening) return { kind: 'Dinləmə', icon: 'play' };
   switch (task.type) {
     case 'write': case 'two': return { kind: 'Yazı', icon: task.chat ? 'chat' : 'doc' };
-    case 'voice': return { kind: 'Danışıq', icon: 'mic' };
+    case 'voice': return task.situation ? { kind: 'Situasiya', icon: 'mic' } : { kind: 'Danışıq', icon: 'mic' };
     case 'match': return task.mode === 'reply' ? { kind: 'Canlı söhbət', icon: 'chat' } : { kind: 'Uyğunlaşdır', icon: 'layers' };
     case 'drag': return { kind: task.scene ? 'Səhnəyə qoy' : 'Yerləşdir', icon: 'layers' };
     case 'profile': return { kind: 'Anket', icon: 'doc' };
@@ -1493,7 +1576,8 @@ function skillAnswers(tasks: FlowCard[], all: Record<string, TaskRecord>): Skill
     const ids = t.type === 'two' ? t.fields.map(f => f.id) : [t.id];
     const recs = ids.map(id => all[id]).filter(Boolean);
     if (!recs.length || recs.some(r => r!.unverified || r!.technical)) continue;
-    out.push({ skill: skillOf(t), correct: recs.every(r => r!.first === 'correct'), assisted: recs.some(r => r!.assisted || r!.partial) });
+    // A speaking task answered in writing (“Yazaraq cavab ver”) is writing evidence, never speaking.
+    out.push({ skill: recs.some(r => r!.written) ? 'writing' : skillOf(t), correct: recs.every(r => r!.first === 'correct'), assisted: recs.some(r => r!.assisted || r!.partial) });
   }
   return out;
 }

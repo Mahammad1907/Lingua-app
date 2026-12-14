@@ -11,6 +11,7 @@ export interface VoicedTask {
   type: string; prompt?: string; speaker?: 'mascot' | 'G' | 'B' | 'F'; audio?: string; reply?: string;
   heard?: { who: Who; name?: string; sub?: string };
   repeat?: unknown; answer?: string;
+  situation?: { replies?: { text: string }[] };
   gap?: { speaker?: Who; before: string; after: string };
   dialog?: Line[];
   chat?: { from: Who; lines: Line[]; reply?: string };
@@ -64,6 +65,7 @@ export function voicedLines(task: VoicedTask): { role: VoiceRole; text: string }
     else add(roleOfWho(task.heard?.who ?? quote?.who ?? 'other', ctx), audio);
   }
   if (task.type === 'voice') add(counterpart, task.reply);
+  if (task.type === 'voice') for (const r of task.situation?.replies || []) add(counterpart, r.text);
   if (task.gap) add(roleOfWho(task.gap.speaker, ctx), `${task.gap.before} ${task.answer ?? ''}${/^[.,!?]/.test(task.gap.after) ? '' : ' '}${task.gap.after}`);
   for (const l of task.dialog || []) add(roleOfWho(l.from, ctx), l.text);
   for (const l of task.chat?.lines || []) add(roleOfWho(l.from, ctx), l.text);

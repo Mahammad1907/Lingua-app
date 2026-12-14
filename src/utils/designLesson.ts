@@ -376,6 +376,8 @@ export interface TaskRecord {
   partial?: boolean;
   /** The highest Kömək step opened before the answer (HelpLevel: 0 none … 4 sample). Stored only; nothing reads it yet. */
   help?: HelpLevel;
+  /** A speaking task answered in writing (“Yazaraq cavab ver”, Situasiya cavabı): counted as writing, never as speaking. */
+  written?: boolean;
 }
 
 // ── Mərhələli kömək (15 Dec 2026, Qiymətləndirmə mərhələ 2, approved mockup docs/previews/ekranlar/claude-komek-maket) ──
@@ -405,6 +407,7 @@ export function firstWordOf(task: Extract<DesignTask, { type: 'write' | 'voice' 
 }
 /** The line under a Kömək model: a free-choice model is one example, not the answer (16 Dec 2026). */
 export function sampleNote(task: Extract<DesignTask, { type: 'write' | 'voice' }>): string {
+  if (task.type === 'voice' && task.situation) return 'Bunlar nümunədir. Birini de və ya öz cavabını ver.';
   if (!task.choices?.length) return 'Dinlə, sonra özün təkrar et.';
   return `Bu, bir nümunədir. Öz seçimini ${task.type === 'write' ? 'yaza' : 'deyə'} bilərsən.`;
 }
@@ -425,6 +428,44 @@ export function helpSteps(task: DesignTask, o: { listening: boolean; sampleOnScr
   if (task.type === 'voice' && !task.repeat && !o.sampleOnScreen && (task.sample ?? task.rule.answers[0])) out.push('sample');
   return out;
 }
+
+// ---------- Situasiya cavabı (pilot u6d4_c08, 17 Dec 2026) ----------
+const situRe = (p: string) => new RegExp(p, 'iu');
+const situText = (v: string) => v.replace(/[’‘]/g, "'");
+type VoiceLike = Extract<DesignTask, { type: 'write' | 'voice' }>;
+/** Which parts of the goal the answer has (“✓ Təklifə cavab verdin.” / “○ İndi səbəbini də de.”). */
+export function situationParts(task: VoiceLike, value: string): { done: boolean; text: string }[] {
+  if (task.type !== 'voice' || !task.situation) return [];
+  return task.situation.parts.map(p => situRe(p.pattern).test(situText(value)) ? { done: true, text: p.done } : { done: false, text: p.todo });
+}
+/** The partner's reaction to a right answer: the first matching `replies`, else `reply` (none at all → no reaction). */
+export function situationReply(task: VoiceLike, value: string): string | undefined {
+  if (task.type !== 'voice') return undefined;
+  return task.situation?.replies?.find(r => situRe(r.when).test(situText(value)))?.text ?? task.reply;
+}
+/** The example to hear again after a right answer: the Kömək example of the same choice (the one with the same reaction). */
+export function situationModel(task: VoiceLike, value: string): string | undefined {
+  if (task.type !== 'voice' || !task.situation) return undefined;
+  const react = situationReply(task, value);
+  return task.situation.samples.find(x => situationReply(task, x) === react) ?? task.situation.samples[0];
+}
+/** “Bir hissə qaldı!”: an answer with only some parts of the goal. The learner then says only the missing part, and the
+ *  earlier parts and the new one are graded together, in either order (“Yes, please.” + “I'm hungry.”). Returns the
+ *  joined answer when it is better than the new answer alone (right, partial or a specific mistake), else undefined. */
+export function joinSituation(task: VoiceLike, before: string[], now: string, voice: boolean, opts: { partial?: boolean; beTarget?: boolean } = {}): { text: string; graded: Graded } | undefined {
+  if (task.type !== 'voice' || !task.situation || !before.length) return undefined;
+  const tries = [[...before, now], [now, ...before]].map(xs => xs.map(x => x.trim().replace(/([^.!?])$/, '$1.')).join(' '));
+  let best: { text: string; graded: Graded } | undefined;
+  for (const text of tries) {
+    const graded = gradeText(task, text, voice, opts);
+    if (graded.status === 'correct' || graded.status === 'partial') return { text, graded };
+    if (!best && graded.status === 'wrong' && graded.kind !== 'missing') best = { text, graded };
+  }
+  return best;
+}
+/** An incomplete answer of a Situasiya task: graded wrong only because a part is missing — shown as “Bir hissə qaldı!”,
+ *  never as a language mistake, a partial slip or “Yoxlanmadı”. */
+export const isMissingPart = (task: VoiceLike, g: Graded) => task.type === 'voice' && Boolean(task.situation) && g.status === 'wrong' && g.kind === 'missing';
 
 export function taskStatus(r: TaskRecord | undefined): TaskStatus {
   if (!r || r.unverified && !r.first) return 'unverified';

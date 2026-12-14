@@ -108,6 +108,7 @@ function task(t, src, quiet) {
   if (t.type === 'voice') {
     if (t.sample) add(n, t.sample, src);
     if (t.rule?.answers?.[0]) add(n, t.rule.answers[0], src);
+    for (const x of t.situation?.samples || []) add(n, x, src); // Kömək's examples (Situasiya cavabı)
   }
   if (t.type === 'choice') {
     const listening = Boolean(t.audio);

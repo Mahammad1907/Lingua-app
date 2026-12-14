@@ -209,6 +209,28 @@ export function ChatThread({ partner, from, lines, mine, placeholder, mark, chip
   </View>;
 }
 
+/** “Situasiya cavabı” (pilot u6d4_c08, 17 Dec 2026, mockup claude-situasiya-maket-v3): face to face, so no chat frame.
+ *  After an answer, under the partner's line: the learner's answer (green right, orange partial or a part missing, red
+ *  wrong) and — only after a right or partial answer — the partner's reaction. Before the answer the soft “Sənin cavabın”
+ *  place (WaitBubble) sits in the Kömək row, so the screen is no taller than an ordinary speaking task. */
+export function SituationTalk({ mine, tone, reaction, who, onSay }: { mine?: string; tone?: 'correct' | 'partial' | 'wrong';
+  reaction?: string; who: Who; onSay?: (t: string) => void }) {
+  const dense = useContext(DenseFit);
+  if (!mine && !reaction) return null;
+  const color = tone === 'correct' ? d.greenText : tone === 'wrong' ? d.redText : tone === 'partial' ? d.action : d.purple;
+  return <View style={{ gap: dense ? 6 : 8 }}>
+    {mine ? <Pops on><View accessibilityLabel={`Sənin cavabın: ${mine}`} style={[s.outBubble, { backgroundColor: color, borderColor: color }, dense && { paddingVertical: 8 }]}>
+      <Text style={[s.bubbleText, { color: '#fff' }]}>{nameSlot(mine)}</Text></View></Pops> : null}
+    {reaction ? <Reanimated.View entering={FadeInDown.springify().damping(14)} style={s.inRow}>
+      <Avatar who={who} /><Pressable accessibilityRole="button" accessibilityHint="Dinləmək üçün toxun" onPress={() => onSay?.(reaction)} style={s.inBubble}>
+        <Text style={s.bubbleText}>{reaction}</Text></Pressable></Reanimated.View> : null}
+  </View>;
+}
+/** The soft lavender place of the learner's answer before it is given (Situasiya cavabı). */
+export function WaitBubble() {
+  return <View accessibilityLabel="Sənin cavabın: hələ yoxdur" style={s.waitBubble}><Text style={s.waitText}>Sənin cavabın</Text></View>;
+}
+
 /** Springs a just-sent bubble into place (scale 0.85 → 1). */
 export function Pops({ on, children }: { on: boolean; children: ReactNode }) {
   const k = useSharedValue(1);
@@ -1126,6 +1148,8 @@ const s = StyleSheet.create({
   threadHead: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 10, backgroundColor: '#fff', borderTopLeftRadius: 24, borderTopRightRadius: 24, borderBottomWidth: 1, borderBottomColor: d.purpleSoft },
   threadName: { color: d.ink, fontSize: 17, ...font.extrabold },
   threadBody: { gap: 10, padding: 14, minHeight: 120, justifyContent: 'flex-end' },
+  waitBubble: { minWidth: 120, paddingHorizontal: 14, paddingVertical: 7, borderRadius: 20, borderBottomRightRadius: 6, backgroundColor: d.purpleTint, borderWidth: 1.5, borderColor: d.purpleSoft, borderStyle: 'dashed' },
+  waitText: { color: d.lavenderText, fontSize: 15, lineHeight: 20, ...font.semibold, textAlign: 'center' },
   outBubble: { alignSelf: 'flex-end', maxWidth: '82%', minWidth: 90, paddingHorizontal: 16, paddingVertical: 11, borderRadius: 20, borderBottomRightRadius: 6, backgroundColor: d.purple, borderWidth: 2, borderColor: d.purple },
   outEmpty: { backgroundColor: 'transparent', borderStyle: 'dashed', borderColor: d.lavender },
   tray: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, padding: 12, backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: d.purpleSoft },

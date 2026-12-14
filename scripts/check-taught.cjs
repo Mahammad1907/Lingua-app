@@ -42,7 +42,8 @@ function asks(t) {
   if (t.type === 'two') t.fields.forEach(f => f.rule.answers.forEach(a => add('qəbul', a)));
   // Chat timeline (25 Nov 2026): the partner's lines and reactions must use taught words only.
   if (t.type === 'two' && t.thread) { t.thread.lines.forEach(l => add('chat', l.text)); (t.thread.replies ?? []).forEach(r => add('reply', r)); }
-  if (t.type === 'voice') { add('sample', t.sample); t.rule.answers.forEach(a => add('qəbul', a)); add('reply', t.reply); }
+  if (t.type === 'voice') { add('sample', t.sample); t.rule.answers.forEach(a => add('qəbul', a)); add('reply', t.reply);
+    (t.situation?.samples || []).forEach(x => add('sample', x)); (t.situation?.replies || []).forEach(r => add('reply', r.text)); }
   // Ailə ağacı / Söz sürüklə / Profil kartı (21 Nov 2026): options, node and person labels, chips, row chips.
   if (t.type === 'drag') { t.chips.forEach(c => add('chip', c)); t.people.forEach(x => add('person', x.label)); }
   if (t.type === 'profile') t.rows.forEach(r => { (r.options || []).forEach(o => add('row', o)); add('row', r.answer); });
@@ -96,7 +97,7 @@ for (const raw of designLessons) {
 
 // Variety (user, 13 Nov 2026): no template. The same screen type never comes twice in a row
 // (except the turns of one conversation, e.g. c11a + c11b), and no two lessons share the same last three screens.
-const kind = c => !L.isTask(c) ? c.type : c.type === 'two' && c.form ? 'form' : c.type === 'write' ? (c.keypad ? 'keypad' : c.letters ? 'letters' : c.tiles ? 'tiles' : c.chat ? 'chat' : 'write') : c.type === 'choice' ? (c.gap ? 'gap' : c.map ? 'map' : c.spots || c.drawn ? 'scene' : 'choice') : c.type === 'voice' ? (c.repeat ? 'repeat' : 'voice') : c.type === 'match' ? (c.mode === 'order' ? 'order' : c.mode === 'reply' ? 'pairs' : 'match') : c.type === 'drag' && c.scene ? 'place' : c.type;
+const kind = c => !L.isTask(c) ? c.type : c.type === 'two' && c.form ? 'form' : c.type === 'write' ? (c.keypad ? 'keypad' : c.letters ? 'letters' : c.tiles ? 'tiles' : c.chat ? 'chat' : 'write') : c.type === 'choice' ? (c.gap ? 'gap' : c.map ? 'map' : c.spots || c.drawn ? 'scene' : 'choice') : c.type === 'voice' ? (c.repeat ? 'repeat' : c.situation ? 'situation' : 'voice') : c.type === 'match' ? (c.mode === 'order' ? 'order' : c.mode === 'reply' ? 'pairs' : 'match') : c.type === 'drag' && c.scene ? 'place' : c.type;
 const endings = new Map();
 for (const raw of designLessons) {
   const cards = raw.cards;

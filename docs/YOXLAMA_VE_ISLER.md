@@ -8,6 +8,14 @@ Son yenilənmə: **16 dekabr 2026**.
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 17 dekabr — Situasiya cavabı pilotu (Bölmə 6 · Dərs 4 · №9)
+- [ ] Ekran sığır? Tapşırıqda “Situasiya cavabı”, “Kafe işçisi”, “Cheese? YENİ”, solda “Sənin cavabın”, sağda Kömək. Sürüşmə olmamalıdır. (Ekran yoxlaması ⚙ menyusundan da edilə bilər.)
+- [ ] “Yes, please. I'm hungry.” de → yaşıl, işçi “Here you go!” deyir. “No, thanks. I don't like cheese.” → yaşıl, “Oh, OK!”.
+- [ ] Yalnız “Yes, please.” de → narıncı “Bir hissə qaldı!” → “Yenidən danış” → yalnız “I'm hungry.” de → düz sayılmalıdır.
+- [ ] “Yes, please. I hungry.” → qırmızı, işçi heç nə demir, əsas düymə “Yenidən cəhd et”.
+- [ ] Səs tanınmayanda “Yazaraq cavab ver” → yaz → yoxla. Kömək: əvvəl ipucu, sonra iki nümunə (Yes… / No…).
+- [ ] Dərsin sonundakı təkrar və 2-ci variant (“Milk?”, “Həmkarın”).
+
 ### 🆕 16 dekabr (axşam) — semantik düzəlişlər
 - [ ] Bölmə 6 Dərs 2, “Milk?”: “No, thanks. I like milk.” → yaşıl. Yalnız “I like milk.” və ya yalnız “I don't like milk.” → qırmızı, “Əvvəl təklifə cavab ver”.
 - [ ] Bölmə 6 Dərs 1, “Tea or coffee?”: situasiyada “Təklif etdiyi iki içkidən birini seç”. “Water, please.” → “Real həyatda başqa içki də istəmək olar…”; “Please, tea.” → “Başa düşüləndir… Tea, please.”
@@ -258,6 +266,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - **16 Dek (axşam):** semantik düzəlişlər edildi; partnyor reaksiyası və qalan 8 namizəd analiz olundu — `docs/SITUASIYA_VE_REAKSIYA_ANALIZ.md`.
 - [ ] **Situasiya cavabı maketi v2** — təsdiq: `docs/previews/ekranlar/claude-situasiya-maket-v2.html` (+ `.png`), 10 kadr. Açıq suallar sənədin §3-dədir.
 - [ ] **Partnyor reaksiyası** (`replies`, cavaba görə) — təsdiq; yeni səs 2 sətir (friend “Oh, OK! I like tea.”, boy “Oh, OK! I like coffee.”).
+- **17 Dek:** Situasiya cavabı pilotu yalnız u6d4_c08-də (əsas + review), son maket v3 — `docs/SITUASIYA_VE_REAKSIYA_ANALIZ.md` §6.
+- [ ] **Yeni səs, 1 sətir:** “No, thanks. I don't like cheese.” (diktor). Bu sessiyada Google TTS açarı yox idi (açar BilTalk mühitindədir). Yazılana qədər `check-remote-audio` qırmızıdır.
 - [ ] Qalan 8 namizəd (tövsiyə: 6 və 2 — Situasiya ekranı ilə), spontan danışıq, Missiya — ayrıca icazə ilə.
 - [ ] `check-onboarding-flow` köhnəlib: onboarding ekranları `ScrollView`, `TouchableOpacity` işlədir, testin saxta modulunda yoxdur — düzəldilsin?
 - [ ] u6d7_c02: seçimə görə fərqli cavab (Tessa: “Me too!” / “Oh, OK!”) üçün mexanizm və səsləndirmə lazımdır — indi cavab yoxdur.

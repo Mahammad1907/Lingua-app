@@ -34,7 +34,8 @@ function SayChip({ text, onSay, tone = 'white' }: { text: string; onSay?: (t: st
  *  then — wrong: an inline-diff card (✓/✕ per part, or “UYĞUN CAVAB”) and the Qaydaya bax / Mənə başa sal pills;
  *  correct: a mint “TƏLƏFFÜZÜ DİNLƏ” card; neutral (not assessed): grey icon. Green / red / orange gradient CTA.
  *  Kept from before: “Köməklə”, small spelling fixes, meaning, “Təkrarla”, retry and collapse (tap the grabber). */
-export function ResultPanel({ tone, title, short, answers, parts, mine, listen, onSay, meaning, repeatFrom, corrections, assisted, fix, again, onExplain, onRule, onReport, onContinue, continueLabel = 'Davam et', actions, collapsed, onCollapse, onExpand }: {
+export function ResultPanel({ tone, title, short, answers, parts, mine, listen, onSay, meaning, repeatFrom, corrections, assisted, fix, again, checklist, onExplain, onRule, onReport, onContinue, continueLabel = 'Davam et', actions, collapsed, onCollapse, onExpand }: {
+  /** “Bir hissə qaldı!” (Situasiya cavabı, 17 Dec 2026): ✓ a part the answer has, ○ the part still to say. */ checklist?: { done: boolean; text: string }[];
   tone: 'correct' | 'partial' | 'wrong' | 'neutral';
   /** Partial (approved mockup, 14 Dec 2026): the slip in soft grey → ▶ the right form, the rule, and when it comes back. */
   fix?: Graded['fix']; again?: string; title: string; short?: string; answers?: string; meaning?: string; repeatFrom?: string; corrections?: Graded['spellingCorrections']; assisted?: boolean;
@@ -84,6 +85,10 @@ export function ResultPanel({ tone, title, short, answers, parts, mine, listen, 
       <Text style={s.fixRule}>Qayda: {fix.rule}</Text>
     </View> : null}
     {tone === 'partial' && again ? <Text style={s.smallNote}>{again}</Text> : null}
+    {checklist?.length ? <View style={s.diff}>{checklist.map((c, i) => <View key={c.text} style={[s.diffRow, i > 0 && s.hair]}>
+      {c.done ? <Icon name="check" size={16} color="#10B981" stroke={2.8} /> : <View style={s.todoDot} />}
+      <Text style={[s.diffLabel, { flex: 1 }, !c.done && { color: d.orangeText }]}>{c.text}</Text>
+    </View>)}</View> : null}
 
     {tone === 'wrong' && parts?.length ? <View style={s.diff}>{parts.map((p, i) => <View key={p.label} style={[s.diffRow, i > 0 && s.hair]}>
       <Icon name={p.ok ? 'check' : 'close'} size={16} color={p.ok ? '#10B981' : '#EF4444'} stroke={2.8} />
@@ -211,6 +216,7 @@ export function MenuPopover({ visible, onClose, items, top }: { visible: boolean
 }
 
 const s = StyleSheet.create({
+  todoDot: { width: 16, height: 16, borderRadius: 8, borderWidth: 2.4, borderColor: d.action },
   askSoon: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 48, borderRadius: 999, borderWidth: 1, borderStyle: 'dashed', borderColor: d.borderStrong, marginTop: 4 },
   askSoonText: { color: d.purpleDisabledText, fontSize: 16, ...font.bold },
   soonTag: { backgroundColor: d.purpleSoft, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },

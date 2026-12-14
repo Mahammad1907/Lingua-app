@@ -9,7 +9,7 @@
 import type { DesignLesson, ExplainCard, Variant } from '../designLessonTypes';
 import { ex, other, pick } from '../unit1/build';
 import { notices, resultTexts, said } from '../unit3/shared';
-import { LEAD, SECTION, TAIL, v } from './shared';
+import { LEAD, SECTION, TAIL, likeMistakes, v } from './shared';
 
 const AM = String.raw`(?:i'm|i\s+am)\s+(?:really\s+)?`;
 /** “I'm hungry.”, “Yes, please. I'm hungry.”, “Oh, I'm hungry, Ilora!” */
@@ -26,6 +26,58 @@ const amMistakes = (word: 'hungry' | 'thirsty', model: string, example: string):
   v(String.raw`\bi\s+have\s+(?:a\s+)?(?:${word}|hunger|thirst)\b`, `Acam — I’m ${word}; have yox.`, model, 'Azərbaycanca “aclığım var” demirik; ingiliscə də I’m + söz.', `I'm ${word}. — düzdür; I have ${word}. — olmur.`, example, 'literal'),
   v(String.raw`\b(?:i'm|i\s+am)\s+(?:hunger|thirst)\b`, `Söz belədir: ${word}.`, model, `I’m-dən sonra ${word} gəlir.`, `I'm ${word}. — düzdür.`, example, 'spelling'),
 ];
+
+/** “Situasiya cavabı” (pilot, 17 Dec 2026, ChatGPT + user; mockup docs/previews/ekranlar/claude-situasiya-maket-v3):
+ *  someone offers `thing`; the learner takes it or not (their choice) and gives a reason. Taught by Dərs 4: yes — I'm
+ *  hungry / thirsty, I like…; no — I don't like…. Also accepted when said: I'm not hungry, I'm full (right English).
+ *  Taking what you dislike (“Yes, please. I don't like cheese.”), taking it while full and refusing because you are hungry
+ *  do not fit (reply). Refusing what you like politely (“No, thanks. I like cheese.”) is accepted, as in Dərs 2 (milk).
+ *  One part alone is incomplete (missing → “Bir hissə qaldı!”, never a language mistake). */
+const situ = (who: string, thing: string, need: 'hungry' | 'thirsty', yesModel: string, noModel: string, example: string) => {
+  const OFFER_YES = String.raw`(?:(?:yes|sure|ok(?:ay)?|thanks|thank\s+you)[,!.]?\s*(?:(?:please|thanks|thank\s+you)[,!.]?\s*)?|${thing}[,!.]?\s*please[,!.]?\s*)`;
+  const OFFER_NO = String.raw`(?:no[,!.]?\s*(?:(?:thanks|thank\s+you)[,!.]?\s*)?(?:sorry[,!.]?\s*)?|sorry[,!.]?\s*)`;
+  const LIKE = String.raw`i\s+(?:really\s+)?like\s+${thing}`;
+  const POLITE_NO = String.raw`(?:no[,!.]?\s*(?:thanks|thank\s+you)[,!.]?\s*(?:sorry[,!.]?\s*)?|(?:no[,!.]?\s*)?sorry[,!.]?\s*)`;
+  const YES_WHY = String.raw`(?:${AM}${need}|${LIKE})`;
+  const NO_WHY = String.raw`(?:i\s+(?:really\s+)?(?:don't|do\s+not)\s+like\s+${thing}|(?:i'm|i\s+am)\s+not\s+${need}|(?:i'm|i\s+am)\s+full)`;
+  const END = String.raw`(?:[,!.]?\s*(?:thanks|thank\s+you))?${TAIL}`;
+  const rule = String.raw`${LEAD}(?:${OFFER_YES}${YES_WHY}(?:[,!.]?\s*(?:and\s+)?${YES_WHY})?|${OFFER_NO}${NO_WHY}|${POLITE_NO}${LIKE})${END}`;
+  const YES = String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|sure|ok(?:ay)?)\b`, NO = String.raw`^(?:\p{L}+[,!.]?\s+)?(?:no|sorry)\b`;
+  const variants: Variant[] = [
+    v(String.raw`${YES}[^?]*?\bi\s+(?:really\s+)?(?:don'?t|do\s+not)\s+like\b`, 'Razılaşırsan, amma sevmirsən? Bu vəziyyətə uyğun gəlmir. Birini seç.', noModel,
+      'Sevmədiyin şeyi qəbul etmək qəribə səslənir. Razılaşırsansa — səbəb uyğun olsun; imtina edirsənsə — I don’t like….', `${yesModel} / ${noModel}`, example, 'reply'),
+    // Taking it while full / not hungry: the reason does not fit the answer. (Refusing what you like is accepted, as
+    // “No, thanks. I like milk.” in Dərs 2 — 16 Dec decision: one may like it and not want it now.)
+    v(String.raw`${YES}[^?]*?\b(?:(?:i'm|i\s+am)\s+(?:not\s+${need}|full))\b`, 'Razılaşırsan, amma səbəb buna uyğun deyil. Birini seç.', yesModel,
+      `Razılaşırsansa — səbəb: I’m ${need}. İmtina edirsənsə — No, thanks.`, `${yesModel} / ${noModel}`, example, 'reply'),
+    v(String.raw`${NO}(?![^?]*\bnot\b)[^?]*?\b(?:i'm|i\s+am)\s+${need}\b`, `İmtina edirsən, amma ${need === 'hungry' ? 'acsan' : 'susamısan'}? Səbəb cavabına uyğun olsun.`, yesModel,
+      `${need === 'hungry' ? 'Acsansa' : 'Susamısansa'} — Yes, please. İmtina edirsənsə — səbəbi başqa olur: I don’t like….`, `${yesModel} / ${noModel}`, example, 'reply'),
+    v(String.raw`^(?:\p{L}+[,!.]?\s+)?no[,!.]?\s*i\s+(?:don't|do\s+not)\s*[.!]*$`, 'No, I don’t. — Do you…? sualının cavabıdır. Təklifə: No, thanks.', noModel,
+      'Təklifə Yes, please. və ya No, thanks. ilə cavab verirsən, sonra səbəbini deyirsən.', `${noModel} — tam cavab.`, example, 'reply'),
+    v(String.raw`(?:${YES}[,!.]?\s*(?:please|thanks|thank\s+you)?|^${thing}[,!.]?\s*please|^(?:thanks|thank\s+you)[,!.]?)\s*[.!]*$`, 'Təklifə cavab verdin. İndi səbəbini də de.', yesModel,
+      'Tapşırıq iki şey istəyir: təklifə cavab və səbəb.', `${yesModel} — tam cavab.`, example, 'missing'),
+    v(String.raw`${NO}[,!.]?\s*(?:thanks|thank\s+you)?[,!.]?\s*(?:sorry)?\s*[.!]*$`, 'Təklifə cavab verdin. İndi səbəbini də de.', noModel,
+      'Tapşırıq iki şey istəyir: təklifə cavab və səbəb.', `${noModel} — tam cavab.`, example, 'missing'),
+    v(String.raw`${LEAD}${YES_WHY}${END}`, 'Səbəbini dedin. Əvvəl təklifə cavab ver: Yes, please.', yesModel,
+      'Tapşırıq iki şey istəyir: təklifə qısa cavab (Yes, please. / No, thanks.) və səbəb.', `${yesModel} — tam cavab.`, example, 'missing'),
+    v(String.raw`${LEAD}${NO_WHY}${END}`, 'Səbəbini dedin. Əvvəl nəzakətlə cavab ver: No, thanks.', noModel,
+      'Tapşırıq iki şey istəyir: təklifə qısa cavab (Yes, please. / No, thanks.) və səbəb.', `${noModel} — tam cavab.`, example, 'missing'),
+    ...amMistakes(need, yesModel, example),
+    ...likeMistakes(noModel, example),
+    other(yesModel, ex(`${yesModel} / ${noModel}`, 'Əvvəl təklifə qısa cavab verirsən, sonra səbəbini deyirsən.', `${yesModel} — razılaşanda; ${noModel} — imtina edəndə.`, example)),
+  ];
+  return {
+    rule: said(rule, yesModel, noModel), variants, choices: ['yes', 'no'], reply: 'Here you go!',
+    situation: {
+      who, samples: [yesModel, noModel],
+      replies: [{ when: NO, text: 'Oh, OK!' }],
+      parts: [
+        { pattern: String.raw`^(?:(?:hi|hello|oh)[,!.]?\s*)?(?:yes|sure|ok(?:ay)?|no|sorry|thanks|thank\s+you|${thing}[,!.]?\s*please)\b`, done: 'Təklifə cavab verdin.', todo: 'Əvvəl təklifə cavab ver: Yes, please. və ya No, thanks.' },
+        { pattern: String.raw`\b(?:hungry|thirsty|full|like\s+${thing})\b`, done: 'Səbəbini dedin.', todo: 'İndi səbəbini də de.' },
+      ],
+    },
+  };
+};
 
 export const lesson4: DesignLesson = {
   id: 'a1_en_b6_d4', order: 93, unit: 6, number: 4, title: 'Acmışam', section: SECTION,
@@ -123,21 +175,18 @@ export const lesson4: DesignLesson = {
       },
     },
     {
-      type: 'choice', id: 'u6d4_c08', number: 9, title: 'Düz cavabı seç', why: '{F} pendir istəyir və acdığını deyir.', hint: 'Acam — I’m + hungry. am lazımdır, have yox.',
-      prompt: '{G} soyuducudan pendir çıxarır və {F:abl} soruşur: “Cheese?”\n{F} pendir istəyir və acıb. O nə deyir?',
-      options: ["Yes, please. I'm hungry.", 'Yes, please. I hungry.', 'Yes, please. I have hungry.'], answer: "Yes, please. I'm hungry.",
-      variants: [
-        pick('Yes, please. I hungry.', 'am lazımdır: I’m hungry.', ex("Yes, please. I'm hungry.", 'hungry “ac” deməkdir; “-am” hissəsini I’m verir.', "I'm hungry. — düzdür; I hungry. — olmur.", "Cheese? — Yes, please. I'm hungry."), 'be'),
-        pick('Yes, please. I have hungry.', 'Acam — I’m hungry; have yox.', ex("Yes, please. I'm hungry.", 'Azərbaycanca “aclığım var” demirik; ingiliscə də I’m + hungry.', "I'm hungry. — düzdür; I have hungry. — olmur.", "Cheese? — Yes, please. I'm hungry."), 'literal'),
-      ],
+      // Situasiya cavabı (pilot): was “Düz cavabı seç” with three options (they are gone: Kömək now ends with two right
+      // examples, one per choice). cheese is still taught here: “Cheese?” is shown with the YENİ highlight (speaking
+      // tasks never count as listening, so the line is not hidden; the situation itself does not name the food).
+      type: 'voice', id: 'u6d4_c08', number: 9, title: 'Situasiya cavabı', why: 'Təklifə cavab verdin və səbəbini dedin.', hintAssists: true,
+      hint: 'Cheese? — “pendir istəyirsən?” Əvvəl təklifə qısa cavab ver, sonra səbəbini de: acsan, ya da sevmirsən.',
+      prompt: 'Kafedəsən. İşçi sənə bir şey təklif edir.\nTəklifə cavab ver və səbəbini de.', audio: 'Cheese?',
+      ...situ('Kafe işçisi', 'cheese', 'hungry', "Yes, please. I'm hungry.", "No, thanks. I don't like cheese.", "Cheese? — Yes, please. I'm hungry."),
       review: {
-        title: 'Düz cavabı seç', why: '{B} su istəyir və susadığını deyir.', hint: 'Susamışam — I’m + thirsty. am lazımdır, have yox.',
-        prompt: 'Ofisdə {G} {B:abl} soruşur: “Water?”\n{B} su istəyir və susayıb. O nə deyir?',
-        options: ['Yes, please. I thirsty.', "Yes, please. I'm thirsty.", 'Yes, please. I have thirsty.'], answer: "Yes, please. I'm thirsty.",
-        variants: [
-          pick('Yes, please. I thirsty.', 'am lazımdır: I’m thirsty.', ex("Yes, please. I'm thirsty.", 'thirsty “susuz” deməkdir; “-am” hissəsini I’m verir.', "I'm thirsty. — düzdür; I thirsty. — olmur.", "Water? — Yes, please. I'm thirsty."), 'be'),
-          pick('Yes, please. I have thirsty.', 'Susamışam — I’m thirsty; have yox.', ex("Yes, please. I'm thirsty.", 'ingiliscə I’m + thirsty.', "I'm thirsty. — düzdür; I have thirsty. — olmur.", "Water? — Yes, please. I'm thirsty."), 'literal'),
-        ],
+        title: 'Situasiya cavabı', why: 'Təklifə cavab verdin və səbəbini dedin.', hintAssists: true,
+        hint: 'Milk? — “süd istəyirsən?” Əvvəl təklifə qısa cavab ver, sonra səbəbini de: susamısan, ya da sevmirsən.',
+        prompt: 'Ofisdəsən. Həmkarın sənə bir şey təklif edir.\nTəklifə cavab ver və səbəbini de.', audio: 'Milk?',
+        ...situ('Həmkarın', 'milk', 'thirsty', "Yes, please. I'm thirsty.", "No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."),
       },
     },
     {

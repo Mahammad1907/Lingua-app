@@ -119,6 +119,21 @@ export interface VoiceTask extends BaseTask {
   reply?: string;
   /** “Dinlə və təkrarla”: the phrase is shown; `audio` is the model to imitate. Pronunciation practice, not listening evidence. */
   repeat?: { stress?: string; note?: string; reading?: string };
+  /** “Situasiya cavabı” (pilot u6d4_c08 only, 17 Dec 2026, mockup docs/previews/ekranlar/claude-situasiya-maket-v3): the
+   *  learner chooses what to say (yes or no) and gives a reason. The task text gives only the situation and the goal. */
+  situation?: SituationSpec;
+}
+export interface SituationSpec {
+  /** Who speaks, shown under the partner's line (no character), e.g. “Kafe işçisi”. */
+  who: string;
+  /** Kömək's last step: right examples, one per choice (each one needs a recording: build-audio-manifest). */
+  samples: string[];
+  /** The partner's reaction after a right (or partial) answer: the first `when` (regex, flags iu) that matches the answer.
+   *  None matches → `reply`. Never after an incomplete, wrong or unrecognised answer. */
+  replies?: { when: string; text: string }[];
+  /** The parts the goal asks for (answer to the offer, the reason). An answer with only some of them is “Bir hissə qaldı!”:
+   *  `done` for a part that is there (pattern, flags iu), `todo` for the one that is missing. */
+  parts: { pattern: string; done: string; todo: string }[];
 }
 /** “Kim nə dedi?”: put the meaning next to each sentence. */
 export interface MatchTask extends BaseTask {
