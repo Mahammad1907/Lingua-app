@@ -105,7 +105,10 @@ has('u5d5_c21', 'My bag red.', "It's red."); has('u5d5_c21', "It's a white.", "I
 has('u5d6_c04', 'Can I have book?', 'Can I have a book, please?'); has('u5d6_c04', 'Give me a notebook.', 'Can I have a notebook, please?');
 has('u6d3_c06', "No, I don't. I don't like apple.", "No, I don't");
 for (const a of ["No, I don't like tea. I like coffee. And you?", "I don't like tea. I like coffee. And you?", "No, I don't. Do you like coffee?", 'Yes, I do. I like tea. Do you like coffee?', 'Yes, I do. And you? I like tea.', 'Yes, I do. And you? 😄']) expect('u6d7_c02', a, 'correct', typed);
-expect('u6d3_c06', "No, I don't. I like oranges.", 'correct'); expect('u6d3_c06R', "No, I don't. I like apples.", 'correct');
+expect('u6d3_c06', "No, I don't. I like oranges.", 'correct');
+has('u6d3_c06', 'I not like apples.', "No, I don't"); expect('u6d7_c02', 'Yes, I do 😄', 'missing', typed);
+expect('u5d5_c21', "It's a blue.", 'article', typed); expect('u5d5_c21', 'My bag green.', 'be'); expect('u5d5_c21', "It's blue color.", 'literal');
+expect('u5d6_c04', 'Give me, please.', 'polite'); expect('u5d6_c04', 'Can I have pens?', 'article', typed); expect('u6d3_c06R', "No, I don't. I like apples.", 'correct');
 
 // 7. Kömək: a model is one example; the first word never makes the choice; a hint names all choices or none;
 //    every task accepts a choice other than its model.

@@ -30,6 +30,9 @@ const ownColor = (example: string): Variant[] => [
   ...['black', 'white', 'red'].flatMap(c => onlyWhen(String.raw`\b${c}\b`, spokenSafe(colorMistakes(`It's ${c}.`, example, false)).filter(x => x.kind !== 'situation'))),
   ...colorMistakes("It's black.", example, false).filter(x => x.kind === 'situation')
     .map(x => ({ ...x, short: 'Düzdür, indi əsl rəngi de: It’s + rəng.', explain: { ...x.explain, answers: "It's black. / It's white. / It's red." } })),
+  // Later colours (accepted, not yet taught here): the same mistakes with a neutral model.
+  ...onlyWhen(String.raw`\b(?:blue|green|brown)\b`, spokenSafe(colorMistakes("It's black.", example, false)).filter(x => x.kind !== 'situation'))
+    .map(x => ({ ...x, short: (x.short ?? '').replace("It's black.", 'It’s + rəng.').replace(/sonra black\.$/, 'sonra rəng.'), explain: { ...x.explain, answers: "It's black. / It's white. / It's red." } })),
 ];
 const colorMistakes = (model: string, example: string, wrongColor = true): Variant[] => {
   const right = (model.match(new RegExp(`\\b(${COLORS})\\b`)) ?? [])[1] ?? 'black';

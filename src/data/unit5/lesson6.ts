@@ -23,7 +23,9 @@ const canIHave = (things: string, arts = 'a|the|your', bare = false) =>
 /** `model` is the right request; `article` adds “a is missing” (off for tea). */
 /** Asking for one of `things` (sərbəst seçim): each mistake shows the learner's own thing. */
 const askOwn = (things: string[], example: string): Variant[] =>
-  things.flatMap(t => onlyWhen(String.raw`\b${t}\b`, spokenSafe(askMistakes(`Can I have a ${t}, please?`, example))));
+  [...things.flatMap(t => onlyWhen(String.raw`\b${t}s?\b`, spokenSafe(askMistakes(`Can I have a ${t}, please?`, example)))),
+    // No item named (“Give me, please.”): the same mistakes with the first thing as the model.
+    ...onlyWhen(String.raw`\b(?:${things.join('|')})s?\b`, spokenSafe(askMistakes(`Can I have a ${things[0]}, please?`, example)), true)];
 const askMistakes = (model: string, example: string, article = true): Variant[] => {
   const lead = String.raw`^(?:\p{L}+[,!.]?\s+){0,2}`;
   return [

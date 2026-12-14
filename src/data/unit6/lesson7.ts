@@ -24,8 +24,8 @@ const opinionAndAsk = (thing: string, alt: string) =>
   String.raw`${LEAD}${opinion(thing, alt)}[,!.]?\s*${ASK_BACK(thing, alt)}(?:\s*i\s+(?:really\s+)?like\s+(?:${thing}|${alt})\s*[.!]*)?${EMOJI}$`;
 /** Only the opinion, no question back. */
 const opinionOnly = (thing: string, alt: string, example: string): Variant[] => [
-  ...onlyWhen(NEG, [v(String.raw`${LEAD}${opinion(thing, alt)}${TAIL}`, 'Fikrini yazdın. İndi onu da soruş: And you?', 'Yes, I do. And you?', 'Tapşırıq iki şey istəyir: öz fikrin və qısa sual.', 'Yes, I do. And you? — tam cavab.', example, 'missing')], true),
-  ...onlyWhen(NEG, [v(String.raw`${LEAD}${opinion(thing, alt)}${TAIL}`, 'Fikrini yazdın. İndi onu da soruş: And you?', "No, I don't. And you?", 'Tapşırıq iki şey istəyir: öz fikrin və qısa sual.', "No, I don't. And you? — tam cavab.", example, 'missing')]),
+  ...onlyWhen(NEG, [v(String.raw`${LEAD}${opinion(thing, alt)}${TAIL.replace(/\$$/, '')}${EMOJI}$`, 'Fikrini yazdın. İndi onu da soruş: And you?', 'Yes, I do. And you?', 'Tapşırıq iki şey istəyir: öz fikrin və qısa sual.', 'Yes, I do. And you? — tam cavab.', example, 'missing')], true),
+  ...onlyWhen(NEG, [v(String.raw`${LEAD}${opinion(thing, alt)}${TAIL.replace(/\$$/, '')}${EMOJI}$`, 'Fikrini yazdın. İndi onu da soruş: And you?', "No, I don't. And you?", 'Tapşırıq iki şey istəyir: öz fikrin və qısa sual.', "No, I don't. And you? — tam cavab.", example, 'missing')]),
 ];
 /** “My favorite food is cake.”, “My favourite drink is coffee!”; `thing` is a pattern (one food or any word). */
 export const myFavorite = (kind: 'food' | 'drink', thing: string) =>

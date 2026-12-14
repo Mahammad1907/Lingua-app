@@ -56,4 +56,4 @@ export const contradiction = (thing: string, model: string, example: string): Va
     'Yes — sevirəm, sonra da I do / I like. No — sevmirəm, sonra da I don’t. İkisini qarışdırma.',
     "Yes, I do. — sevirəm; No, I don't. — sevmirəm.", example, 'reply');
 /** A “no” answer (No / don't / do not): splits free-choice mistakes so the model shown follows the learner's yes or no. */
-export const NEG = String.raw`\bno\b|\bdon't\b|\bdo\s+not\b`;
+export const NEG = String.raw`\bno\b|\bnot\b|\bdon't\b|\bdo\s+not\b`;
