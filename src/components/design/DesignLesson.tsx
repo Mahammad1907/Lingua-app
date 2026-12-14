@@ -14,7 +14,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState, type Rea
 import { Alert, BackHandler, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from '../AppText';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import type { DesignLesson as Lesson, IntroCard, TwoTask, Who } from '../../data/designLessonTypes';
+import type { DesignLesson as Lesson, DesignTask, IntroCard, TwoTask, Who } from '../../data/designLessonTypes';
 import { useUserStore } from '../../store/userStore';
 import { carryKey, useCarryStore } from '../../store/carryStore';
 import { mixedKey, pickMixed } from '../../utils/mixedPractice';
@@ -25,7 +25,7 @@ import { ART_MID, ART_MIN, ArtFit, ArtReport } from './fit';
 import { useReviewStore } from '../../store/reviewStore';
 import { useVocabularyStore } from '../../store/vocabularyStore';
 import {
-  gradeChoice, gradeDrag, gradeMatch, gradeProfile, gradeSheet, gradeText, sheetPicks, SHEET_SEP, gradeTwo, isTask, joinTiles, lessonFlow, pickStones, smartOrder, taughtWords, type StonesCard, lessonTaskIds, resolveLesson, reviewTask, statusLabels, taskStatus,
+  gradeChoice, gradeDrag, gradeMatch, gradeProfile, gradeSheet, gradeText, sheetPicks, SHEET_SEP, gradeTwo, isTask, joinTiles, lessonFlow, pickStones, smartOrder, taughtWords, type StonesCard, lessonTaskIds, lessonTeachesBe, resolveLesson, reviewTask, statusLabels, taskStatus,
   type FlowCard, type Graded, type TaskRecord, type TwoGraded,
 } from '../../utils/designLesson';
 import type { TaskEvidence } from '../../utils/lessonEvidence';
@@ -623,7 +623,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
           const all = recordsRef.current;
           const tasks: { taskId: string; difficult: boolean; fresh?: boolean }[] = lessonFlow(lesson).filter(isTask).filter(t => t.type !== 'voice').map(t => ({
             taskId: t.id,
-            difficult: (t.type === 'two' ? t.fields.map(f => f.id) : [t.id]).some(id => all[id]?.first === 'wrong' || all[id]?.assisted || all[id]?.unverified),
+            difficult: (t.type === 'two' ? t.fields.map(f => f.id) : [t.id]).some(id => all[id]?.first === 'wrong' || all[id]?.assisted || all[id]?.unverified || all[id]?.partial),
           }));
           // Practice kept out of the lesson (lesson.pool) comes in the review from tomorrow (26 Nov 2026).
           for (const t of lesson.pool ?? []) if (t.type !== 'voice') tasks.push({ taskId: t.id, difficult: false, fresh: true });
@@ -676,23 +676,26 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   /** Fərdi plan: every daily review card that ends (answered, Köməklə, unverified or skipped) is time done today. */
   // “Bir az da məşq” (extra:) is practice on top of the day, not the day's review: its time is not counted as done.
   const markReviewed = () => { if (reviewMode && !reviewing && !lesson.id.startsWith('extra:') && task && shownAt.current.id === timerKey) shownAt.current.reviewed = true; };
-  /** Store a confirmed verdict for one task id. `kind`: why a wrong answer is wrong (docs/AGILLI_OYRENIM.md §1). */
-  const store = (id: string, correct: boolean, spoken: boolean, kind?: ErrorKind) => {
-    setStreak(c => correct ? c + 1 : 0);
+  /** Store a confirmed verdict for one task id. `kind`: why a wrong answer is wrong (docs/AGILLI_OYRENIM.md §1).
+   *  `partial` (14 Dec 2026): the task is done (`correct` is true) but had one small slip (`kind`: be / spelling) — it
+   *  moves on like a right answer, while the learning records (rules, mistakes, daily review) count the slip. */
+  const store = (id: string, correct: boolean, spoken: boolean, kind?: ErrorKind, partial = false) => {
+    const learnOk = correct && !partial;
+    setStreak(c => partial ? c : correct ? c + 1 : 0);
     const carriedKey = !reviewing ? carriedOf.get(id) : undefined;
     if (carriedKey) {
-      carriedVerdict.current[carriedKey] = (carriedVerdict.current[carriedKey] ?? true) && correct;
-      update(id, { first: correct ? 'correct' : 'wrong' });
+      carriedVerdict.current[carriedKey] = (carriedVerdict.current[carriedKey] ?? true) && learnOk;
+      update(id, { first: correct ? 'correct' : 'wrong', ...(partial ? { partial } : {}) });
       return;
     }
     // Qaydalar: the rule this task practises gets weaker or stronger (21 Nov 2026).
-    useRulesStore.getState().recordTask(id, correct);
+    useRulesStore.getState().recordTask(id, learnOk);
     markReviewed();
     // Error kinds: only an independent first answer (not the end-of-lesson retry, not Köməklə).
-    const kinds = task && kindRecord({ task, id, correct, kind, reviewing, assisted: evidence(spoken).assisted, carried: Boolean(carriedKey) });
+    const kinds = task && kindRecord({ task, id, correct: learnOk, kind, reviewing, assisted: evidence(spoken).assisted, carried: Boolean(carriedKey) });
     if (kinds) useMistakeStore.getState().record(kinds.practised, kinds.correct, kinds.wrongKind);
     // “Bir az da məşq”: the kinds of this session's independent mistakes (kept in memory only, never stored).
-    if (kinds && !kinds.correct && kinds.wrongKind) wrongSeen.current.push({ id, kind: kinds.wrongKind });
+    if (kinds && !kinds.correct && kinds.wrongKind && !partial) wrongSeen.current.push({ id, kind: kinds.wrongKind });
     // Fərdi plan: the same independent answers count for the day (a two-message task answers twice); the task's time is
     // taken once, when the next card comes (effect above).
     if (kinds) {
@@ -706,15 +709,16 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       const from = key ? key.slice(0, key.indexOf(':')) : lesson.id;
       // The version on screen: the daily review and a swapped task show the review version (its own word list).
       const shown = (reviewMode || (task && swapped.has(task.id)) ? TASK_WORDS[`${from}:${id}@review`] : undefined) ?? TASK_WORDS[`${from}:${id}`];
-      if (!kinds.correct) useWordMemoryStore.getState().lapsed(wordsOfMistake(kinds.wrongKind, shown));
+      // A partial slip (apostrophe, am/is/are) is not a word the learner did not know: word memory stays as it is.
+      if (partial) { /* nothing */ } else if (!kinds.correct) useWordMemoryStore.getState().lapsed(wordsOfMistake(kinds.wrongKind, shown));
       // Ağıllı təkrar (§3): in the daily review a due word comes inside a task — a right answer counts like a right
       // Lüğətim test answer (only due words move up).
       else if (reviewMode && shown?.length) useWordMemoryStore.getState().tested([...shown], []);
     }
     if (reviewMode) {
       const key = lesson.reviewOf?.[id];
-      if (key) verdicts.current[key] = (verdicts.current[key] ?? true) && correct;
-      update(id, { first: correct ? 'correct' : 'wrong', assisted: evidence(spoken).assisted });
+      if (key) verdicts.current[key] = (verdicts.current[key] ?? true) && learnOk;
+      update(id, { first: correct ? 'correct' : 'wrong', assisted: evidence(spoken).assisted, ...(partial ? { partial } : {}) });
       return;
     }
     const s = useUserStore.getState();
@@ -724,8 +728,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       update(id, { review: correct ? 'correct' : 'wrong' });
       return;
     }
-    s.recordTask(attempt, id, correct, `${id}:${++tokens.current}`, evidence(spoken));
-    update(id, { first: correct ? 'correct' : 'wrong', assisted: evidence(spoken).assisted });
+    s.recordTask(attempt, id, correct, `${id}:${++tokens.current}`, { ...evidence(spoken), ...(partial ? { partial } : {}) });
+    update(id, { first: correct ? 'correct' : 'wrong', assisted: evidence(spoken).assisted, ...(partial ? { partial } : {}) });
     if (!correct) enqueue(task!.id);
   };
 
@@ -737,6 +741,14 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   };
 
   const textHelpActive = listeningTask && (textShown || technical);
+  // Partial (“Fikrin aydındır!”, 14 Dec 2026): lesson and daily-review answers typed or spoken freely — never an exam,
+  // Bacarıq yoxlaması, a tile / letter / keypad answer, or a text-helped listening answer.
+  // am/is/are counts as the lesson's target by the lesson the task comes from (a carried, mixed or daily-review task
+  // keeps its own lesson's answer).
+  const partialOpts = (t: DesignTask) => ({
+    partial: !lesson.exam && !lesson.skillCheck && !textHelpActive && !(t.type === 'write' && (t.tiles || t.letters || t.keypad)),
+    beTarget: beTargetOf(t.id, lesson.reviewOf?.[t.id]),
+  });
 
   // A light buzz for confirmed verdicts only (never for unverified or technical states).
   // Opening Kömək shows the hint; a meaning hint makes a correct answer “Köməklə”.
@@ -751,7 +763,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     const status = result.graded.status;
     if (status === 'correct') {
       if (!(liveChatTask && liveHadWrong)) void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-    } else if (status === 'wrong') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
+    } else if (status === 'partial') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+    else if (status === 'wrong') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
   }, [result, liveChatTask, liveHadWrong]);
 
   const check = () => {
@@ -819,7 +832,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       return;
     }
     // Ailə ağacı = choice; Söz sürüklə / Profil kartı keep their answers in `pairs` (person/row id → word).
-    const graded = task.type === 'choice' ? (task.sheet ? gradeSheet(task, sheetPicks(choice)) : gradeChoice(task, choice)) : task.type === 'write' ? gradeText(task, text)
+    const graded = task.type === 'choice' ? (task.sheet ? gradeSheet(task, sheetPicks(choice)) : gradeChoice(task, choice)) : task.type === 'write' ? gradeText(task, text, false, partialOpts(task))
       : task.type === 'drag' ? gradeDrag(task, pairs) : task.type === 'profile' ? gradeProfile(task, pairs) : undefined;
     if (graded?.status === 'empty' && (task.type === 'drag' || task.type === 'profile')) { setNotice(task.type === 'drag' ? (task.scene ? 'Hər əşyanı səhnədə yerinə qoy.' : task.boxes ? 'Hər birini bir qutuya qoy.' : 'Hər adamın altına bir söz qoy.') : 'Kartın bütün sətirlərini doldur.'); return; }
     if (!graded || graded.status === 'empty') return;
@@ -827,11 +840,11 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     // Text help or a sound problem: the answer is practice, never a listening result or a language error.
     if (textHelpActive) {
       locked.current = true; settleUnverified(task.id, { listeningUnverified: true, technical });
-      setResult({ kind: 'single', graded: { ...graded, kind: undefined, status: graded.status === 'correct' ? 'correct' : 'unknown' } });
+      setResult({ kind: 'single', graded: { ...graded, kind: undefined, fix: undefined, status: graded.status === 'correct' || graded.status === 'partial' ? 'correct' : 'unknown' } });
       return;
     }
     if (graded.status === 'unknown') { setResult({ kind: 'unverified', message: lesson.notices.unknown }); return; }
-    locked.current = true; store(task.id, graded.status === 'correct', false, graded.kind);
+    locked.current = true; store(task.id, graded.status === 'correct' || graded.status === 'partial', false, graded.kind, graded.status === 'partial');
     // The learner's own answer and the right one, for the “Bir az da məşq” example (this session only).
     const seen = wrongSeen.current[wrongSeen.current.length - 1];
     if (seen && !reviewing && seen.id === task.id && graded.status === 'wrong' && graded.explain?.yourAnswer && graded.explain.answers) { seen.mine = graded.explain.yourAnswer; seen.right = graded.explain.answers; }
@@ -869,7 +882,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
 
   const onSpoken = (answer: SpokenAnswer): string | null => {
     if (!task || task.type !== 'voice' || locked.current || (result && result.kind !== 'unverified' && !voiceRetry)) return null;
-    const graded = gradeText(task, answer.text, true);
+    const graded = gradeText(task, answer.text, true, partialOpts(task));
     if (graded.status === 'unknown' || graded.status === 'empty') {
       // A retry that is not recognised keeps the first verdict on screen.
       if (voiceRetry) { setNotice(lesson.notices.voiceUnknown); return null; }
@@ -879,8 +892,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     if (voiceRetry) {
       // The first verdict stays recorded; the retry is practice and only updates the panel.
       setResult({ kind: 'single', graded }); setVoiceRetry(false); setCollapsed(false);
-    } else { store(task.id, graded.status === 'correct', true, graded.kind); setResult({ kind: 'single', graded }); }
-    if (graded.status === 'correct' && task.reply) setTimeout(() => speak(task.reply!), 350);
+    } else { store(task.id, graded.status === 'correct' || graded.status === 'partial', true, graded.kind, graded.status === 'partial'); setResult({ kind: 'single', graded }); }
+    if ((graded.status === 'correct' || graded.status === 'partial') && task.reply) setTimeout(() => speak(task.reply!), 350);
     return null;
   };
   const onRecording = (_recording: UnverifiedRecording) => {
@@ -1195,6 +1208,11 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       const liveAfterWrong = liveChatTask && liveHadWrong;
       if (graded.status === 'correct') return <ResultPanel tone="correct" title={liveAfterWrong || assistedNow ? 'Düzgündür' : 'Əla!'} short={liveAfterWrong ? (comesBack(task.id) ? 'Bir səhvin var idi — bu tapşırıq təkrarda yenə gələcək.' : 'Bir səhvin var idi.') : task.why} listen={listen} onSay={t => speak(t.replace(/…/g, ''), 0.85)} corrections={result.kind === 'single' ? result.graded.spellingCorrections : undefined}
         assisted={assistedNow} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)} onContinue={next} />;
+      // Partial (approved mockup, 14 Dec 2026): done, one small slip. “Sabah…” only where it is true: a lesson task (not
+      // voice — speaking tasks are not in the daily review) is registered as difficult, i.e. due tomorrow.
+      if (graded.status === 'partial') return <ResultPanel tone="partial" title="Fikrin aydındır!" short="Kiçik bir düzəliş edək." fix={graded.fix}
+        again={!reviewMode && !lesson.exam && !lesson.skillCheck && task.type !== 'voice' && !carriedOf.has(task.id) ? 'Sabah bunu yenidən məşq edəcəyik.' : undefined}
+        onSay={t => speak(t.replace(/…/g, ''), 0.85)} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)} onContinue={next} />;
       return <ResultPanel tone="wrong" title="Bir daha baxaq" short={sceneShort ?? graded.short} answers={graded.explain?.answers} parts={parts} mine={mineText} onSay={t => speak(t.replace(/…/g, ''), 0.85)}
         onRule={ruleOfTask(task.id) ? () => setRuleOpen(ruleOfTask(task.id)!.id) : undefined}
         meaning={meaningOf(graded.explain?.answers)} repeatFrom={taughtIn(graded.explain?.answers, lesson)} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)}
@@ -1402,6 +1420,21 @@ export function examScore(lesson: Lesson, records: Record<string, TaskRecord>) {
   return { percent, correct, verified: verified.length, total: ids.length, enough, passed: enough && isPass(percent) };
 }
 
+/** Task id → its lesson practises am/is/are (lessonTeachesBe). Built once; unknown ids count as practised (no partial). */
+let beLessons: Map<string, boolean> | undefined;
+function beTargetOf(id: string, reviewKey?: string): boolean {
+  if (!beLessons) {
+    beLessons = new Map();
+    for (const l of designLessons) {
+      const be = lessonTeachesBe(l);
+      beLessons.set(`lesson:${l.id}`, be);
+      for (const c of [...l.cards, ...(l.pool ?? [])]) if ('variants' in c || c.type === 'two') beLessons.set(c.id, be);
+    }
+  }
+  if (reviewKey) { const from = beLessons.get(`lesson:${reviewKey.slice(0, reviewKey.indexOf(':'))}`); if (from !== undefined) return from; }
+  return beLessons.get(id) ?? true;
+}
+
 /** First answers of tasks as skill answers (a `two` task is right when all its fields are; Kömək counts half). */
 function skillAnswers(tasks: FlowCard[], all: Record<string, TaskRecord>): SkillAnswer[] {
   const out: SkillAnswer[] = [];
@@ -1410,7 +1443,7 @@ function skillAnswers(tasks: FlowCard[], all: Record<string, TaskRecord>): Skill
     const ids = t.type === 'two' ? t.fields.map(f => f.id) : [t.id];
     const recs = ids.map(id => all[id]).filter(Boolean);
     if (!recs.length || recs.some(r => r!.unverified || r!.technical)) continue;
-    out.push({ skill: skillOf(t), correct: recs.every(r => r!.first === 'correct'), assisted: recs.some(r => r!.assisted) });
+    out.push({ skill: skillOf(t), correct: recs.every(r => r!.first === 'correct'), assisted: recs.some(r => r!.assisted || r!.partial) });
   }
   return out;
 }

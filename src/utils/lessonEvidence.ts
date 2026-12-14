@@ -4,6 +4,8 @@ export interface TaskEvidence {
   listening: boolean;
   technicalText: boolean;
   transcriptShown?: boolean;
+  /** Accepted with one small slip (“Fikrin aydındır!”): done, but not a perfect answer. */
+  partial?: boolean;
 }
 export interface LessonEvidence {
   written: number;

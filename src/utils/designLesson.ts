@@ -53,7 +53,10 @@ export function pickStones(pool: { key: string; en: string; az: string }[], orde
     return { key: w.key, en: w.en, az: w.az, decoy: decoy?.en ?? '', right: rnd() < .5 };
   }).filter(p => p.decoy);
 }
-export type Verdict = 'correct' | 'wrong' | 'unknown' | 'empty';
+/** `partial` (14 Dec 2026, Qiymətləndirmə mərhələ 1, docs/QIYMETLENDIRME_KOMEK.md): the meaning is clear, one small
+ *  language slip — the task counts as done, the slip is shown and goes to tomorrow's review. Only `gradeText` with
+ *  `{ partial: true }` returns it, and only for a written missing apostrophe or a missing am/is/are (see partialOf). */
+export type Verdict = 'correct' | 'partial' | 'wrong' | 'unknown' | 'empty';
 
 export interface Graded {
   status: Verdict;
@@ -68,6 +71,8 @@ export interface Graded {
   notes?: Record<string, string>;
   /** Why it is wrong (docs/AGILLI_OYRENIM.md §1): the matched variant's kind. Absent = no known kind. */
   kind?: ErrorKind;
+  /** `partial`: the slip (`mine`), the right form (`right`) and the one-line rule. */
+  fix?: { mine: string; right: string; rule: string };
 }
 /** The kind of the variant that explained a mistake, as a spread (no `kind: undefined` key). */
 const kindOf = (v: Variant | undefined) => (v?.kind ? { kind: v.kind } : {});
@@ -183,10 +188,69 @@ function ownAnswer(explain: Graded['explain'], rule: { answers: string[] }, acce
   return { ...explain, answers: rule.answers[0] };
 }
 
-export function gradeText(task: Extract<DesignTask, { type: 'write' | 'voice' }>, value: string, voice = false): Graded {
+// ── Partial (14 Dec 2026) ───────────────────────────────────────────────────────────────────────────────
+// Two slips only (user + ChatGPT review): a written missing apostrophe (its → it's, isnt → isn't) and a missing
+// am / is / are after a pronoun (“I thirsty”). The repaired answer must be accepted by the task's own rule — the
+// grader stays the judge. am/is/are stays wrong wherever it is the thing being practised (beIsTarget): the task's own
+// wrong-answer variants teach it (`kind: 'be'`), the lesson teaches it somewhere (caller's `beTarget`), or the model
+// answer's first sentence is built on it (“I'm fine…”, “It's red.”, “You're welcome.”). Capital letters and commas
+// are already ignored by the grader.
+const APOSTROPHE: Record<string, string> = {
+  its: "it's", im: "I'm", dont: "don't", doesnt: "doesn't", isnt: "isn't", arent: "aren't", cant: "can't",
+  thats: "that's", whats: "what's", wheres: "where's", hes: "he's", shes: "she's", youre: "you're", theyre: "they're",
+  whos: "who's", hows: "how's", ive: "I've", wont: "won't", didnt: "didn't",
+};
+const NOT_AFTER_BE = new Set(['am', 'is', 'are', 'was', 'were', 'do', 'does', "don't", 'did', 'have', 'has', 'can', 'will', 'would',
+  'like', 'live', 'speak', 'want', 'need', 'know', 'think', 'see', 'go', 'love', 'work', 'and', 'too', 'not']);
+const BE_OF: Record<string, [string, string]> = {
+  i: ["'m", 'I ilə am işlənir.'], he: ["'s", 'he ilə is işlənir.'], she: ["'s", 'she ilə is işlənir.'], it: ["'s", 'it ilə is işlənir.'],
+  you: ["'re", 'you ilə are işlənir.'], we: ["'re", 'we ilə are işlənir.'], they: ["'re", 'they ilə are işlənir.'],
+};
+const word = (w: string, like: string) => like[0] === like[0].toUpperCase() && like[0] !== like[0].toLowerCase() ? w[0].toUpperCase() + w.slice(1) : w;
+/** True when some task of the lesson (or its review / pool) has a `kind: 'be'` wrong-answer variant — then the lesson
+ *  practises am/is/are and a missing one is never partial there. */
+export function lessonTeachesBe(lesson: Pick<DesignLesson, 'cards' | 'pool'>): boolean {
+  return [...lesson.cards, ...(lesson.pool ?? [])].some(c => 'variants' in c && ([c, ...('review' in c && c.review ? [c.review] : [])] as { variants?: { kind?: string }[] }[]).some(t => t.variants?.some(v => v.kind === 'be')));
+}
+const BE_HEAD = /^\s*(?:i|he|she|it|you|we|they)(?:'m|'s|'re|\s+(?:am|is|are)\b)/i;
+function beIsTarget(task: Extract<DesignTask, { type: 'write' | 'voice' }>, lessonTeachesBe: boolean): boolean {
+  if (lessonTeachesBe || task.variants.some(v => v.kind === 'be')) return true;
+  return task.rule.answers.some(a => BE_HEAD.test(a.split(/[.!?]\s/)[0]) || BE_HEAD.test(a));
+}
+function partialOf(task: Extract<DesignTask, { type: 'write' | 'voice' }>, value: string, voice: boolean, lessonTeachesBe: boolean): Graded | undefined {
+  const accepts = (x: string) => assessPacketAnswer(x, task.rule, voice).status === 'correct';
+  if (!voice) {
+    let fix: Graded['fix'];
+    const fixed = value.replace(/\b([A-Za-z]+)\b/g, (w) => {
+      const right = APOSTROPHE[w.toLowerCase()];
+      if (!right) return w;
+      const out = w.toLowerCase() === 'im' || w.toLowerCase() === 'ive' ? right : word(right, w);
+      fix ??= { mine: w, right: out, rule: `Qısa formada apostrof yazılır: ${out}.` };
+      return out;
+    });
+    if (fix && fixed !== value && accepts(fixed)) return { status: 'partial', fix, kind: 'spelling' };
+  }
+  if (beIsTarget(task, lessonTeachesBe)) return undefined;
+  const m = /\b(I|he|she|it|you|we|they)\s+([A-Za-z']+)/i.exec(value);
+  if (!m || NOT_AFTER_BE.has(m[2].toLowerCase()) || /^(?:am|is|are|'m|'s|'re)$/i.test(m[2])) return undefined;
+  const [suffix, rule] = BE_OF[m[1].toLowerCase()];
+  const right = `${m[1]}${suffix} ${m[2]}`;
+  const fixed = value.slice(0, m.index) + right + value.slice(m.index + m[0].length);
+  return accepts(fixed) ? { status: 'partial', fix: { mine: m[0], right, rule }, kind: 'be' } : undefined;
+}
+
+/** `partial: true` — this screen can show the 🟠 “Fikrin aydındır!” result (single write/voice tasks of a lesson or
+ *  review, never an exam or a two-field form). Without it the grader behaves exactly as before. */
+export function gradeText(task: Extract<DesignTask, { type: 'write' | 'voice' }>, value: string, voice = false, opts: { partial?: boolean; beTarget?: boolean } = {}): Graded {
   if (!value.trim()) return { status: 'empty' };
   const verdict = assessPacketAnswer(value, task.rule, voice);
-  if (verdict.status === 'correct') return { status: 'correct', spellingCorrections: verdict.spellingCorrections };
+  if (verdict.status === 'correct') {
+    // A missing apostrophe the grader already forgave (isnt → isn't) is the written partial slip.
+    const apostrophe = !voice && opts.partial && verdict.spellingCorrections?.find(c => c.before.toLowerCase().replace(/['’]/g, '') === c.after.toLowerCase().replace(/['’]/g, '') && c.before !== c.after);
+    if (apostrophe) return { status: 'partial', fix: { mine: apostrophe.before, right: apostrophe.after, rule: `Qısa formada apostrof yazılır: ${apostrophe.after}.` }, kind: 'spelling' };
+    return { status: 'correct', spellingCorrections: verdict.spellingCorrections };
+  }
+  if (opts.partial && verdict.status !== 'unknown') { const p = partialOf(task, value, voice, !!opts.beTarget); if (p) return p; }
   const variant = pickVariant(task.variants, value, voice);
   // Speech the grader cannot judge stays “Yoxlanmadı” — unless it is one of the task's known typical mistakes
   // (e.g. “I have 25 years”), which is a real language error with its own explanation (14 Nov 2026).
@@ -305,11 +369,13 @@ export interface TaskRecord {
   /** Listening was not verified (text help, technical problem or skip). */
   listeningUnverified?: boolean;
   technical?: boolean;
+  /** `first` is correct, but with one small slip shown as “Fikrin aydındır!” — counts as Köməklə, review tomorrow. */
+  partial?: boolean;
 }
 
 export function taskStatus(r: TaskRecord | undefined): TaskStatus {
   if (!r || r.unverified && !r.first) return 'unverified';
-  if (r.first === 'correct') return r.assisted ? 'assisted' : 'independent';
+  if (r.first === 'correct') return r.assisted || r.partial ? 'assisted' : 'independent';
   if (r.first === 'wrong') return r.review === 'correct' ? 'assisted' : 'needsPractice';
   return 'unverified';
 }

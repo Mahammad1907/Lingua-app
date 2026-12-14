@@ -34,8 +34,10 @@ function SayChip({ text, onSay, tone = 'white' }: { text: string; onSay?: (t: st
  *  then — wrong: an inline-diff card (✓/✕ per part, or “UYĞUN CAVAB”) and the Qaydaya bax / Mənə başa sal pills;
  *  correct: a mint “TƏLƏFFÜZÜ DİNLƏ” card; neutral (not assessed): grey icon. Green / red / orange gradient CTA.
  *  Kept from before: “Köməklə”, small spelling fixes, meaning, “Təkrarla”, retry and collapse (tap the grabber). */
-export function ResultPanel({ tone, title, short, answers, parts, mine, listen, onSay, meaning, repeatFrom, corrections, assisted, onExplain, onRule, onReport, onContinue, continueLabel = 'Davam et', actions, collapsed, onCollapse, onExpand }: {
-  tone: 'correct' | 'wrong' | 'neutral'; title: string; short?: string; answers?: string; meaning?: string; repeatFrom?: string; corrections?: Graded['spellingCorrections']; assisted?: boolean;
+export function ResultPanel({ tone, title, short, answers, parts, mine, listen, onSay, meaning, repeatFrom, corrections, assisted, fix, again, onExplain, onRule, onReport, onContinue, continueLabel = 'Davam et', actions, collapsed, onCollapse, onExpand }: {
+  tone: 'correct' | 'partial' | 'wrong' | 'neutral';
+  /** Partial (approved mockup, 14 Dec 2026): the slip in soft grey → ▶ the right form, the rule, and when it comes back. */
+  fix?: Graded['fix']; again?: string; title: string; short?: string; answers?: string; meaning?: string; repeatFrom?: string; corrections?: Graded['spellingCorrections']; assisted?: boolean;
   /** Multi-part answers (two-message tasks): one diff row each. */ parts?: ResultPart[];
   /** The learner's single answer, shown struck through on a wrong check when it is English. */ mine?: string;
   /** Correct check: phrases to hear again. */ listen?: string[]; onSay?: (t: string) => void;
@@ -43,6 +45,7 @@ export function ResultPanel({ tone, title, short, answers, parts, mine, listen, 
 }) {
   const insets = useSafeAreaInsets();
   const { height: winH } = useWindowDimensions();
+  // Partial keeps the orange forward button ('purple' renders d.action): the task is done, nothing to fix first.
   const button = onContinue ? <MainButton label={continueLabel} tone={tone === 'correct' ? 'green' : tone === 'wrong' ? 'red' : 'purple'} onPress={onContinue} /> : null;
   // The panel can be pulled down to see the question again, and opened back (28 Nov 2026, user: a wrong answer hid the task).
   const drag = useMemo(() => PanResponder.create({
@@ -60,7 +63,7 @@ export function ResultPanel({ tone, title, short, answers, parts, mine, listen, 
   return <Reanimated.View {...drag.panHandlers} entering={SlideInDown.duration(260)} style={[s.panel, { paddingBottom: Math.max(18, insets.bottom + 8) }]}>
     <Pressable accessibilityRole="button" accessibilityLabel="Paneli kiçilt" onPress={onCollapse} hitSlop={12} style={s.grab}><View style={s.handle} /></Pressable>
     <View accessibilityLiveRegion="polite" style={s.titleRow}>
-      <View style={[s.badge, { backgroundColor: tone === 'correct' ? '#22C55E' : tone === 'wrong' ? '#EF4444' : d.purpleDisabledText }]}>
+      <View style={[s.badge, { backgroundColor: tone === 'correct' ? '#22C55E' : tone === 'wrong' ? '#EF4444' : tone === 'partial' ? d.action : d.purpleDisabledText }]}>
         <Icon name={tone === 'correct' ? 'check' : 'bang'} size={tone === 'correct' ? 20 : 22} color="#fff" stroke={3} />
       </View>
       <Text style={s.title}>{title}</Text>
@@ -72,6 +75,15 @@ export function ResultPanel({ tone, title, short, answers, parts, mine, listen, 
     {short ? <Text style={s.short}>{short}</Text> : null}
     {assisted ? <Text style={s.smallNote}>Köməklə qeyd olundu.</Text> : null}
     {corrections?.length ? <Text style={s.smallNote}>Kiçik yazı düzəlişi: {corrections.map(c => `${c.before} → ${c.after}`).join(', ')}</Text> : null}
+
+    {tone === 'partial' && fix ? <View style={s.fixBox}>
+      <View style={s.oneRow}>
+        <Text style={s.fixMine} numberOfLines={1}>{nameSlot(fix.mine)}</Text><Text style={s.arrow}>→</Text>
+        <SayChip text={fix.right} onSay={onSay} />
+      </View>
+      <Text style={s.fixRule}>Qayda: {fix.rule}</Text>
+    </View> : null}
+    {tone === 'partial' && again ? <Text style={s.smallNote}>{again}</Text> : null}
 
     {tone === 'wrong' && parts?.length ? <View style={s.diff}>{parts.map((p, i) => <View key={p.label} style={[s.diffRow, i > 0 && s.hair]}>
       <Icon name={p.ok ? 'check' : 'close'} size={16} color={p.ok ? '#10B981' : '#EF4444'} stroke={2.8} />
@@ -227,6 +239,9 @@ const s = StyleSheet.create({
   okText: { color: d.title, fontSize: 17, ...font.extrabold, flexShrink: 1 },
   struck: { color: '#E57373', fontSize: 16, ...font.semibold, textDecorationLine: 'line-through', flexShrink: 1 },
   arrow: { color: d.inkSoft, fontSize: 16, ...font.bold },
+  fixBox: { gap: 10, backgroundColor: '#FFF7ED', borderWidth: 1, borderColor: d.orangeSoft, borderRadius: 18, padding: 14 },
+  fixMine: { color: '#9AA0AE', fontSize: 16, ...font.semibold, flexShrink: 1 },
+  fixRule: { color: d.orangeText, fontSize: 14, lineHeight: 20, ...font.bold },
   cardLabel: { color: d.redText, fontSize: 13, letterSpacing: .8, ...font.extrabold },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 40, paddingHorizontal: 14, borderRadius: 999, backgroundColor: '#fff', ...shadow, shadowOpacity: .1 },

@@ -183,7 +183,7 @@ const row = (v, key) => v.rows.find(r => r.key === key);
   assert.match(session, /buildReviewLesson\(list, today, true\)/, '“Məşq et” runs exactly the offered tasks');
   const dl = src('src/components/design/DesignLesson.tsx');
   assert.match(dl, /const leave = \(\) => \{ if \(onExit\) onExit\(\); else router\.replace\('\/\(tabs\)'\); \};/);
-  assert.match(dl, /if \(kinds && !kinds\.correct && kinds\.wrongKind\) wrongSeen\.current\.push\(\{ id, kind: kinds\.wrongKind \}\);/, 'only independent first mistakes');
+  assert.match(dl, /if \(kinds && !kinds\.correct && kinds\.wrongKind(?: && !partial)?\) wrongSeen\.current\.push\(\{ id, kind: kinds\.wrongKind \}\);/, 'only independent first mistakes');
   assert.ok(!/AsyncStorage[^\n]*wrongSeen|wrongSeen[^\n]*setItem/.test(dl), 'the learner’s answers are never stored');
   assert.match(dl, /lesson\.id\.startsWith\('extra:'\)/, 'no offer after the offered practice');
   assert.match(dl, /lessonTaskIds\(lesson\)\.required\.length\);/);
