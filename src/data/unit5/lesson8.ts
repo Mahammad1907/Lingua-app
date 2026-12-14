@@ -49,8 +49,8 @@ const askMistakes = (model: string, example: string): Variant[] => {
   return [
     { match: { pattern: String.raw`${lead}give\s+me\b` }, short: `Bu, əmr kimi kobud səslənir. Nəzakətlə: ${model}`,
       explain: ex(model, 'Azərbaycancada “ver mənə” deyə bilərik; ingiliscə xahiş Can I have…? ilə başlayır.', `${model} — nəzakətli xahiş.`, example), kind: 'polite' as const },
-    { match: { pattern: String.raw`${lead}can\s+i\s+take\b` }, short: `Burada “götürmək” yox, have deyilir: ${model}`,
-      explain: ex(model, '“Götürə bilərəm?” sözbəsöz çevrilmir; xahiş Can I have…? ilə olur.', `${model} — düzdür.`, example), kind: 'literal' as const },
+    { match: { pattern: String.raw`${lead}can\s+i\s+take\b` }, short: `Bu da düzgün ingiliscədir — “götürə bilərəm?” deməkdir. Kimdənsə istəyəndə: ${model}`,
+      explain: ex(model, 'take ilə icazə istəyirsən ki, əşyanı özün götürəsən. Kimdənsə bir şey istəyəndə Can I have deyilir.', `${model} — xahiş.`, example), kind: 'situation' as const },
     { match: { pattern: String.raw`${lead}can\s+i\s+have\s+my\b` }, short: `my — sənin əşyandır; başqasınınkını istəyəndə a və ya your: ${model}`,
       explain: ex(model, 'Öz əşyanı istəmirsən: a pen və ya your pen.', `${model} — düzdür; Can I have my pen? — burada olmur.`, example), kind: 'possessive' as const },
     { match: { pattern: String.raw`${lead}can\s+i\s+(?:a|an|the|your|my)\b` }, short: `have lazımdır: ${model}`,

@@ -8,6 +8,11 @@ Son yenilənmə: **16 dekabr 2026**.
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 16 dekabr (axşam) — semantik düzəlişlər
+- [ ] Bölmə 6 Dərs 2, “Milk?”: “No, thanks. I like milk.” → yaşıl. Yalnız “I like milk.” və ya yalnız “I don't like milk.” → qırmızı, “Əvvəl təklifə cavab ver”.
+- [ ] Bölmə 6 Dərs 1, “Tea or coffee?”: situasiyada “Təklif etdiyi iki içkidən birini seç”. “Water, please.” → “Real həyatda başqa içki də istəmək olar…”; “Please, tea.” → “Başa düşüləndir… Tea, please.”
+- [ ] Bölmə 5 Dərs 6 və 8: “Can I take a pen?” → “Bu da düzgün ingiliscədir…” (əvvəl “sözbəsöz” deyirdi).
+
 ### 🆕 16 dekabr — Sərbəst cavab, ilk sınaq (6 tapşırıq) + məzmun düzəlişləri
 - [ ] Bölmə 6 Dərs 1, “Tea or coffee?” (danışıq): situasiyada içki adı yoxdur. “Tea, please.” də, “Coffee, please.” də yaşıl. “Yes, please.” → qırmızı (seçim sualıdır).
 - [ ] Həmin tapşırıqda Kömək → “Nümunəni dinlə” → altında “Bu, bir nümunədir. Öz seçimini deyə bilərsən.” Nümunə “Coffee, please.” olsa da, “Tea, please.” de → yaşıl.
@@ -250,7 +255,11 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ### 🆕 15 Dek — Sərbəst cavab namizədləri (Qiymətləndirmə mərhələ 4)
 - `docs/SERBEST_CAVAB_NAMIZEDLER.md`: 14 namizəd (8-i Bölmə 6, 4-ü Bölmə 5, 2-si Bölmə 4), sərbəst olmamalı qruplar və 5 sual. Dərs və kod dəyişmədi.
 - **16 Dek — ilk sınaq edildi (6 namizəd, əsas + təkrar):** u6d1_c06, u6d2_c05, u6d3_c06, u6d7_c02, u5d5_c21, u5d6_c04. Tapşırıqda `choices` sahəsi (Məhdud seçimli), Kömək nümunəsinin altında “Bu, bir nümunədir…”, nitqdə artikl/cəm səhvi “Yoxlanmadı” (yalnız yazıda yoxlanır, `Variant.written`). Test: `scripts/check-free-answers.cjs`. Ölçmə: B5 Yaddaşdan 38→36, Sərbəst 0→2; B6 Yaddaşdan 25→21, Sərbəst 5→9; köməksiz pay dəyişmədi (28%, 29%).
-- [ ] Qalan 8 namizəd, Situasiya maketi, spontan danışıq və Missiya — ayrıca icazə ilə.
+- **16 Dek (axşam):** semantik düzəlişlər edildi; partnyor reaksiyası və qalan 8 namizəd analiz olundu — `docs/SITUASIYA_VE_REAKSIYA_ANALIZ.md`.
+- [ ] **Situasiya cavabı maketi v2** — təsdiq: `docs/previews/ekranlar/claude-situasiya-maket-v2.html` (+ `.png`), 10 kadr. Açıq suallar sənədin §3-dədir.
+- [ ] **Partnyor reaksiyası** (`replies`, cavaba görə) — təsdiq; yeni səs 2 sətir (friend “Oh, OK! I like tea.”, boy “Oh, OK! I like coffee.”).
+- [ ] Qalan 8 namizəd (tövsiyə: 6 və 2 — Situasiya ekranı ilə), spontan danışıq, Missiya — ayrıca icazə ilə.
+- [ ] `check-onboarding-flow` köhnəlib: onboarding ekranları `ScrollView`, `TouchableOpacity` işlədir, testin saxta modulunda yoxdur — düzəldilsin?
 - [ ] u6d7_c02: seçimə görə fərqli cavab (Tessa: “Me too!” / “Oh, OK!”) üçün mexanizm və səsləndirmə lazımdır — indi cavab yoxdur.
 - Xal sistemi, XP, bonuslar, Bacarıq halqası, təkrar müddətləri hələ dəyişmir (istifadəçi, 15 Dek). Partial və Kömək olduğu kimi qalır.
 

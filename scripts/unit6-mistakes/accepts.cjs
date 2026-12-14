@@ -2,7 +2,7 @@
 module.exports = [
   ['u6d1_c02', 'Yes, I do. Here you are.'], ['u6d1_c02', 'Here you go, Tessa!'], ['u6d1_c06', 'A coffee, please.'], ['u6d1_c06', 'Coffee, thanks.'],
   ['u6d1_c06', 'Can I have a coffee, please?'], ['u6d1_c11', 'No, thank you.'], ['u6d1_c11', 'Oh, no, thanks.'],
-  ['u6d2_c05', "I don't like milk."], ['u6d2_c05', "No, thank you. I don't like milk."], ['u6d2_c05', "Sorry, I don't like milk."],
+  ['u6d2_c05', "No, I don't like milk."], ['u6d2_c05', "No, thank you. I don't like milk."], ['u6d2_c05', "Sorry, I don't like milk."],
   ['u6d2_c09', 'I like sugar.'], ['u6d2_c09', 'Yes, please. I really like sugar.'], ['u6d2_c10', 'Yes, I do.'], ['u6d2_c10', 'Yes, I like juice.'],
   ['u6d3_c06', 'Yes, I do.'], ['u6d3_c06', 'Yes, I like apples.'], ['u6d3_c06', 'I really like apples.'], ['u6d3_c10', "No, I don't like lemons."], ['u6d3_c10', 'No, I do not.'],
   ['u6d3_c11', 'Apples, please.'], ['u6d3_c11', 'Apples.'], ['u6d3_c11', 'Apples, thanks, Ilora.'],

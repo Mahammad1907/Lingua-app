@@ -31,8 +31,8 @@ const askMistakes = (model: string, example: string, article = true): Variant[] 
   return [
     { match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+){0,2}give\s+me\b` }, short: `Bu, əmr kimi kobud səslənir. Nəzakətlə: ${model}`,
       explain: ex(model, 'Azərbaycancada “ver mənə” deyə bilərik; ingiliscə xahiş Can I have…? ilə başlayır.', `${model} — nəzakətli xahiş.`, example), kind: 'polite' as const },
-    { match: { pattern: String.raw`${lead}can\s+i\s+take\b` }, short: `Burada “götürmək” yox, have deyilir: ${model}`,
-      explain: ex(model, '“Götürə bilərəm?” sözbəsöz çevrilmir; xahiş Can I have…? ilə olur.', `${model} — düzdür.`, example), kind: 'literal' as const },
+    { match: { pattern: String.raw`${lead}can\s+i\s+take\b` }, short: `Bu da düzgün ingiliscədir — “götürə bilərəm?” deməkdir. Kimdənsə istəyəndə: ${model}`,
+      explain: ex(model, 'take ilə icazə istəyirsən ki, əşyanı özün götürəsən. Kimdənsə bir şey istəyəndə Can I have deyilir.', `${model} — xahiş.`, example), kind: 'situation' as const },
     { match: { pattern: String.raw`${lead}can\s+i\s+have\s+my\b` }, short: `my — sənin əşyandır; başqasınınkını istəyəndə a və ya your: ${model}`,
       explain: ex(model, 'Öz əşyanı istəmirsən: a pen və ya your pen.', `${model} — düzdür; Can I have my pen? — burada olmur.`, example), kind: 'possessive' as const },
     { match: { pattern: String.raw`${lead}can\s+i\s+(?:a|an|the|your|my)\b` }, short: `have lazımdır: ${model}`,
@@ -72,12 +72,12 @@ export const lesson6: DesignLesson = {
     },
     {
       type: 'voice', id: 'u5d6_c04', number: 4, title: 'Səslə xahiş et', why: 'Nəzakətlə xahiş etdin.', hint: 'Can I have ilə başla, sonra a və əşyanın adı, sonda please.',
-      prompt: 'Dərs başlayır, çantan evdə qalıb. {F} yanında oturub.\n{F:abl} lazım olan bir şeyi istə: qələm, dəftər və ya kitab.', reply: 'OK!', choices: ['pen', 'notebook', 'book'],
+      prompt: 'Dərs başlayır, çantan evdə qalıb. {F} yanında oturub.\n{F:abl} Can I have ilə bir şey istə: qələm, dəftər və ya kitab.', reply: 'OK!', choices: ['pen', 'notebook', 'book'],
       rule: said(canIHave('pen|notebook|book'), 'Can I have a pen, please?', 'Can I have a notebook, please?', 'Can I have a book, please?'),
       variants: [...askOwn(['pen', 'notebook', 'book'], 'Can I have a pen, please?'), other('Can I have a pen, please?', ex('Can I have a pen, please? / Can I have a book, please?', 'Bir şey istəyəndə Can I have…? deyirsən.', 'Can I have a pen, please? — qələm olar?', 'Can I have a pen, please?'))],
       review: {
         title: 'Səslə xahiş et', why: 'Nəzakətlə xahiş etdin.', hint: 'Can I have ilə başla, sonra a və əşyanın adı, sonda please.',
-        prompt: 'Ofisdə iclas başlayır, çantan masanda qalıb. {B} yanındadır.\n{B:abl} lazım olan bir şeyi istə: qələm, dəftər və ya kitab.', reply: 'OK!', choices: ['pen', 'notebook', 'book'],
+        prompt: 'Ofisdə iclas başlayır, çantan masanda qalıb. {B} yanındadır.\n{B:abl} Can I have ilə bir şey istə: qələm, dəftər və ya kitab.', reply: 'OK!', choices: ['pen', 'notebook', 'book'],
         rule: said(canIHave('pen|notebook|book'), 'Can I have a notebook, please?', 'Can I have a pen, please?', 'Can I have a book, please?'),
         variants: [...askOwn(['pen', 'notebook', 'book'], 'Can I have a notebook, please?'), other('Can I have a notebook, please?', ex('Can I have a notebook, please? / Can I have a pen, please?', 'Bir şey istəyəndə Can I have…? deyirsən.', 'Can I have a notebook, please? — dəftər olar?', 'Can I have a notebook, please?'))],
       },

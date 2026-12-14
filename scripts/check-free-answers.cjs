@@ -43,18 +43,24 @@ const spoken = { write: false }; const typed = { voice: false };
 for (const id of ['u6d1_c06', 'u6d1_c06R']) {
   for (const a of ['Coffee, please.', 'Tea, please.', 'A tea, please.', 'Coffee.', 'Tea, thanks.', 'Can I have a coffee, please?', 'Can I have a tea?']) expect(id, a, 'correct');
   expect(id, 'Yes, please.', 'reply'); expect(id, 'Tea and coffee, please.', 'reply'); expect(id, 'Coffee or tea.', 'reply');
-  expect(id, 'Please, coffee.', 'order');
-  expect(id, 'Water, please.', 'unknown', spoken); expect(id, 'Water, please.', 'wrong', typed); // off-topic: not offered
+  // “Please, coffee.” is understood English: only “less natural” (16 Dec semantic review), and the model follows the drink.
+  expect(id, 'Please, coffee.', 'order'); expect(id, 'Please, tea.', 'order');
+  // Another drink, clearly heard: a task-fit issue (situation), not “Yoxlanmadı” and not a language error.
+  expect(id, 'Water, please.', 'situation'); expect(id, 'Juice, please.', 'situation');
 }
 
 // 2. Milk? — take it or not, and say why.
 for (const id of ['u6d2_c05', 'u6d2_c05R']) {
-  for (const a of ["No, thanks. I don't like milk.", "I don't like milk.", 'Yes, please. I like milk.', 'I like milk.', 'Sure. I like milk.', "No, thank you. I don't like milk."]) expect(id, a, 'correct');
+  // Both parts (answer to the offer + taste). “No, thanks. I like milk.” is accepted (16 Dec semantic review).
+  for (const a of ["No, thanks. I don't like milk.", 'Yes, please. I like milk.', 'Sure. I like milk.', "No, thank you. I don't like milk.", "Sorry, I don't like milk.", "No, I don't like milk.", 'No, thanks. I like milk.', 'Yes, thanks. I really like milk.']) expect(id, a, 'correct');
+  // Taking what you dislike does not fit the situation: not accepted, kind reply.
   expect(id, "Yes, please. I don't like milk.", 'reply');
-  expect(id, 'No, thanks.', 'missing'); expect(id, 'Yes, please.', 'missing');
+  // One part alone is incomplete — the prompt asks for both.
+  expect(id, 'No, thanks.', 'missing'); expect(id, 'Yes, please.', 'missing'); expect(id, 'I like milk.', 'missing'); expect(id, "I don't like milk.", 'missing');
+  expect(id, "No, I don't.", 'reply'); expect(id, "No, I don't. I don't like milk.", 'reply');
   expect(id, 'I no like milk.', 'do'); expect(id, 'I am like milk.', 'be'); expect(id, 'I likes milk.', 'verb-s');
   // Not called a contradiction (may like milk and not want it now; ChatGPT: “I'm full” is not one either).
-  for (const a of ['No, thanks. I like milk.', "Yes, please. I'm full."]) { expect(id, a, '!correct'); assert.notEqual(grade(id, a, false).kind, 'reply', `${id}: “${a}” is not a contradiction`); n++; }
+  { const a = "Yes, please. I'm full."; expect(id, a, '!correct'); assert.notEqual(grade(id, a, false).kind, 'reply', `${id}: “${a}” is not a contradiction`); n++; }
 }
 
 // 3. Do you like apples / oranges? — yes or no.
@@ -90,7 +96,7 @@ for (const [id, thing] of [['u5d5_c21', 'bag'], ['u5d5_c21R', 'phone']]) {
 // 6. Ask for a pen / notebook / book.
 for (const id of ['u5d6_c04', 'u5d6_c04R']) {
   for (const a of ['Can I have a pen, please?', 'Can I have a notebook, please?', 'Can I have a book, please?', 'Can I have your book?', 'Sorry, can I have a notebook?']) expect(id, a, 'correct');
-  expect(id, 'Give me a book.', 'polite'); expect(id, 'Can I take a notebook, please?', 'literal'); expect(id, 'Can I have my pen?', 'possessive'); expect(id, 'Can I a pen, please?', 'missing');
+  expect(id, 'Give me a book.', 'polite'); expect(id, 'Can I take a notebook, please?', 'situation'); expect(id, 'Can I have my pen?', 'possessive'); expect(id, 'Can I a pen, please?', 'missing');
   expect(id, 'Can I have book, please?', 'article', typed); expect(id, 'Can I have book, please?', 'unknown', spoken);
   expect(id, 'Can I have a phone, please?', '!correct');
 }
@@ -106,7 +112,14 @@ has('u5d6_c04', 'Can I have book?', 'Can I have a book, please?'); has('u5d6_c04
 has('u6d3_c06', "No, I don't. I don't like apple.", "No, I don't");
 for (const a of ["No, I don't like tea. I like coffee. And you?", "I don't like tea. I like coffee. And you?", "No, I don't. Do you like coffee?", 'Yes, I do. I like tea. Do you like coffee?', 'Yes, I do. And you? I like tea.', 'Yes, I do. And you? 😄']) expect('u6d7_c02', a, 'correct', typed);
 expect('u6d3_c06', "No, I don't. I like oranges.", 'correct');
-has('u6d3_c06', 'I not like apples.', "No, I don't"); expect('u6d7_c02', 'Yes, I do 😄', 'missing', typed);
+has('u6d3_c06', 'I not like apples.', "No, I don't");
+has('u6d1_c06', 'Please, tea.', 'Tea, please.'); has('u6d1_c06', 'Please, coffee.', 'Coffee, please.');
+has('u6d2_c05', 'I like milk.', 'Yes, please. I like milk.'); has('u6d2_c05', "I don't like milk.", "No, thanks. I don't like milk.");
+// “Can I take…?” is correct English: the explanation must not call it wrong / a word-for-word translation.
+for (const id of ['u5d6_c04', 'u5d6_c04R']) { const g = grade(id, 'Can I take a notebook?', true); n++;
+  assert.ok(/düzgün ingiliscədir/.test(g.short ?? '') && !/olmur|sözbəsöz/.test(`${g.short} ${g.explain?.reason}`), `${id}: take explanation`); }
+const coffee = grade('u6d1_c06', 'Please, coffee.', false); n++;
+assert.ok(!/belə deyilmir|olmur/.test(`${coffee.short} ${coffee.explain?.rule}`), 'Please, coffee is not called wrong English'); expect('u6d7_c02', 'Yes, I do 😄', 'missing', typed);
 expect('u5d5_c21', "It's a blue.", 'article', typed); expect('u5d5_c21', 'My bag green.', 'be'); expect('u5d5_c21', "It's blue color.", 'literal');
 expect('u5d6_c04', 'Give me, please.', 'polite'); expect('u5d6_c04', 'Can I have pens?', 'article', typed); expect('u6d3_c06R', "No, I don't. I like apples.", 'correct');
 
