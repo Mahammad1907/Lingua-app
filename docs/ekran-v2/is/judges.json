@@ -1,0 +1,863 @@
+[
+ {
+  "lens": "Pedaqoji effektivlik (judge 1): A1 azərbaycanlı böyüklərə həqiqətən öyrədirmi. Baxılanlar: sərbəst istehsal, xatırlama, uzunmüddətli yaddaş, tədris məqsədinin qorunması, öyrədilməmiş ingiliscənin olmaması. Kataloq iddiaları tasks_u*.json, audio_manifest.json, BOLME_*_XERITESI.md və src ilə yoxlanıb.",
+  "scores": [
+   {
+    "angle_key": "pedagogy",
+    "real_life_use": 8,
+    "free_production": 9,
+    "long_term_memory": 8,
+    "variety": 8,
+    "a1_az_fit": 9,
+    "teaching_goal_kept": 10,
+    "clarity": 8,
+    "fits_360x640": 7,
+    "code_fit": 7,
+    "reuses_audio_art": 7,
+    "new_resource_cost": 6,
+    "grading_reliability": 8,
+    "future_units": 8,
+    "not_duolingo": 9,
+    "monotony_risk": 7,
+    "cognitive_load": 8,
+    "total": 127,
+    "reasons": "Tədris məqsədini ən yaxşı qoruyan kataloqdur. Hər ekranda real informasiya boşluğu var. 'Növbə sənindir' 27 'Dinlə və təkrarla' tapşırığını sərbəst istehsala çevirir. W2 üçün qoruyucular düzgündür (U1-də yalnız praqmatik, U2-də yalnız təkrar, U3+ dərsdə ən çox 1, imtahanda yox). Köhnə yanlış formalı səsləri silməyi təklif edir. S4-də 'She wants tea' cümləsindəki öyrədilməmiş 3-cü şəxs -s problemini düzgün tutub. Balans dürüstdür (192/144/158/146). Zəif tərəfləri: 150-250 yeni səs sətri lazımdır. 'Sorry' sözünə qarşı ehtiyatı artıqdır, çünki U1 D6-da öyrədilir. Ekran payı üçün 25% təklif edir; brief 30%-ə icazə verir və 15-20%-in araşdırılmasını istəyir. Speaking-in review təklifi istifadəçi qərarı tələb edir."
+   },
+   {
+    "angle_key": "ux",
+    "real_life_use": 8,
+    "free_production": 7,
+    "long_term_memory": 6,
+    "variety": 8,
+    "a1_az_fit": 7,
+    "teaching_goal_kept": 7,
+    "clarity": 9,
+    "fits_360x640": 10,
+    "code_fit": 7,
+    "reuses_audio_art": 8,
+    "new_resource_cost": 8,
+    "grading_reliability": 7,
+    "future_units": 7,
+    "not_duolingo": 7,
+    "monotony_risk": 8,
+    "cognitive_load": 6,
+    "total": 120,
+    "reasons": "360x640 piksel büdcəsi ən dəqiqdir və ekranlar ən aydındır. 'Özünü dinlə' 'Yoxlanmadı' halını dürüst göstərir. Nümunələr üçün cəmi ~5-6 yeni səs sətri lazımdır. Zəif tərəfləri: 10 ekran var (QEYD, SENED və R2 ayrıca), yəni A1 öyrənən üçün çox yeni idarəetmə mexanikası və yüksək koqnitiv yük. S4-dəki nənənin Azərbaycanca baloncuğu cümlə tərcüməsinə çevrilir. Uzunmüddətli yaddaş qatı demək olar ki, yoxdur. NEW-6 (klaviatura mikrofonu) danışığı yazı kimi qeyd edir, amma danışıq vərdişi yaratmır. R2-ni ayrıca ekran etmək tədrisə əlavə dəyər vermir."
+   },
+   {
+    "angle_key": "dialogue",
+    "real_life_use": 9,
+    "free_production": 9,
+    "long_term_memory": 7,
+    "variety": 8,
+    "a1_az_fit": 8,
+    "teaching_goal_kept": 8,
+    "clarity": 8,
+    "fits_360x640": 7,
+    "code_fit": 7,
+    "reuses_audio_art": 8,
+    "new_resource_cost": 8,
+    "grading_reliability": 7,
+    "future_units": 8,
+    "not_duolingo": 9,
+    "monotony_risk": 7,
+    "cognitive_load": 8,
+    "total": 126,
+    "reasons": "Real söhbətə ən yaxın kataloqdur. Bir DialogueRunner və niyyət lüğəti var. Sirr variantları cavabın əzbərlənməsinin qarşısını alır. 'Başa düşmədim' təmiri mövcud qısa səslərlə işləyir. Azərbaycanca köçürmə tələləri var. Kanon yoxlayıcısı real ziddiyyətlər tapıb: Elvin/Mark, 20/34, 55/60, çanta ağ/qəhvəyi. Cəmi 20-40 yeni sətir lazımdır. Zəif tərəfləri: DANIŞ ekranı 6 rejim daşıyır, ona görə ekran payı və monotonluq riski yüksəkdir. S3 ayrıca ekran deyil. u5d3_c11 (1-ci hissə) nümunəsində öyrədilməmiş 'bed' sözü var. NEW-8 təbii 'Thank you! Bye!' cavabını cəzalandırır. R3-ü rejim kimi saxlayır, digər 5 kataloq onu atır."
+   },
+   {
+    "angle_key": "game",
+    "real_life_use": 9,
+    "free_production": 8,
+    "long_term_memory": 7,
+    "variety": 9,
+    "a1_az_fit": 7,
+    "teaching_goal_kept": 7,
+    "clarity": 7,
+    "fits_360x640": 7,
+    "code_fit": 6,
+    "reuses_audio_art": 6,
+    "new_resource_cost": 5,
+    "grading_reliability": 7,
+    "future_units": 8,
+    "not_duolingo": 9,
+    "monotony_risk": 8,
+    "cognitive_load": 6,
+    "total": 116,
+    "reasons": "Motivasiya və real nəticə hissi güclüdür. 'Nəticə anı' dünyanın reaksiyasını göstərir. Vasitəçi S4 düzgün qurulub: Azərbaycanca danışan şəxs cümlə yox, ehtiyac deyir. 6 ekran aydın bölünüb və müxtəliflik yüksəkdir. 'jest yoxdur' iddiası düzgündür. Zəif tərəfləri: səs faktları səhvdir. strangerF 'Thirteen?' yoxdur, yalnız nəqli intonasiyalı 'Thirteen.' var. girl 'Great!' yoxdur, yalnız strangerF-də var. 'Tessa qəhvə sevir' kanonu pedagogy və dialogue ilə ziddir. Missiya, Gün xətti və Telefonum qatları A1 üçün əlavə yükdür. 170-250 yeni sətir lazımdır. SÖH ~45 tapşırıqdır. Fail-forward səhvi gizlətməməli və xal verməməlidir."
+   },
+   {
+    "angle_key": "memory",
+    "real_life_use": 7,
+    "free_production": 8,
+    "long_term_memory": 10,
+    "variety": 8,
+    "a1_az_fit": 8,
+    "teaching_goal_kept": 8,
+    "clarity": 7,
+    "fits_360x640": 7,
+    "code_fit": 6,
+    "reuses_audio_art": 8,
+    "new_resource_cost": 6,
+    "grading_reliability": 8,
+    "future_units": 9,
+    "not_duolingo": 8,
+    "monotony_risk": 6,
+    "cognitive_load": 7,
+    "total": 121,
+    "reasons": "Uzunmüddətli yaddaş üçün ən yaxşı kataloqdur. Versiya pilləkəni (versionFor(stage)) dayağı tədricən azaldır. Fakt hovuzu mövcud səslərdən istifadə edir. Danış-və-ya-yaz təkrarı review pool-u 568-dən 714-ə çıxarır. 'Fərqi eşit' fokus teqləri işlədir. Öz səhvləri 14 gün saxlanır. Retention hesabatı ayrıcadır. 'Ilora' səsinin 'YENİ' kimi işarələnməsi düzgündür. Zəif tərəfləri: W1 ~28%, L1 ~22% paya malikdir, bu monotonluq riskidir. Açıq sual 2 ('Köməklə düz' mərhələni qaldırmasın) dondurulmuş review/progress məntiqinə toxunur. store/review kodunda ən çox dəyişiklik tələb edir. 7 ekran və 40 rejim A1 üçün yükü artırır."
+   },
+   {
+    "angle_key": "arch",
+    "real_life_use": 6,
+    "free_production": 6,
+    "long_term_memory": 6,
+    "variety": 6,
+    "a1_az_fit": 7,
+    "teaching_goal_kept": 6,
+    "clarity": 8,
+    "fits_360x640": 8,
+    "code_fit": 9,
+    "reuses_audio_art": 6,
+    "new_resource_cost": 4,
+    "grading_reliability": 8,
+    "future_units": 8,
+    "not_duolingo": 5,
+    "monotony_risk": 6,
+    "cognitive_load": 8,
+    "total": 107,
+    "reasons": "Kod faktları ən dəqiqdir. 'DesignLesson.tsx recognizeRecording çağırmır, yalnız PacketLesson.tsx:285 çağırır' iddiası yoxlanıb və düzdür. isSpoken() predikatı faydalıdır və qiymətləndirmə etibarlıdır. Pedaqoji cəhətdən ən zəifdir: ~31 köhnə tapşırıq qalır (7 U1 D1 təkrarı, ~8 U1 D1-D3 kafel tapşırığı, ~16 audio seçim). S1 və S2 rejimə endirilib, bu isə sərbəst danışığı azaldır. R1 nümunəsi d3_c02 '+994 50 …' göstərir, bu '…' qadağasını pozur. Kataloq funksional məqsədin zəiflədiyini özü etiraf edir. Ən bahalı təklifdir: 500-900 yeni sətir (11-20 MB)."
+   }
+  ],
+  "best_per_candidate": [
+   {
+    "code": "S1",
+    "best_from": "pedagogy",
+    "recommended_decision": "Ayrıca ekran ('Danış'). Rejimləri: Cavab ver, Sən başla, Şəkildən de, Növbə sənindir, Düzəlt. Səs + yazı yolu olsun. Qiymətləndirmə dialogue-un niyyət lüğəti ilə qayda/regex əsasında getsin.",
+    "why": "Sərbəst istehsalın əsas daşıyıcısıdır. Situasiya cavabı verməməlidir. Arch-ın S1-i rejimə endirməsi danışıq payını azaldır."
+   },
+   {
+    "code": "S2",
+    "best_from": "pedagogy",
+    "recommended_decision": "Ayrıca ekran ('Soruş və et'). Real informasiya boşluğu olsun. Tərəf-müqabilin cavabı dialogue-un sirr variantı kimi seçilsin. Bəli/xeyr sualında 2 kart, digər hallarda ən az 3 kart olsun.",
+    "why": "Öyrənən sualı həqiqətən verməlidir, əks halda cavabı bilə-bilə soruşmuş olur. Sirr variantları təkrarda əzbərləməni qırır."
+   },
+   {
+    "code": "S3",
+    "best_from": "pedagogy",
+    "recommended_decision": "Ayrıca ekran olsun, mühərriki dialogue-un DialogueRunner-i olsun. 2-4 növbə, bir nəticə, ~30-40 tapşırıq. Hər mini dialoqda bir təmir növbəsi ola bilər. B3-də də olsun.",
+    "why": "Brief §16: mini dialoq intensivlikdə sadə cavaba bərabər deyil. Bu ekran ən güclü real-həyat transferini verir. Dialogue onu DANIŞ-ın rejimi edir, amma 11 tapşırıqdan ~35-ə çıxarmaq üçün ayrıca ekran daha aydındır."
+   },
+   {
+    "code": "S4",
+    "best_from": "pedagogy",
+    "recommended_decision": "S1-in 'Ötür' rejimi olsun və U3 D5-dən başlasın. Çərçivə game-in Vasitəçi modelindən götürülsün: Azərbaycanca danışan şəxs cümlə yox, ehtiyac deyir. Öyrənən onu yalnız öyrədilmiş 1-ci/2-ci şəxs bloklarla deyir. AZ→EN cümlə tərcüməsi olmasın.",
+    "why": "'She wants tea' cümləsi öyrədilməmiş 3-cü şəxs -s tələb edir. ux-un nənə baloncuğu tərcümə məşqinə çevrilir və Duolingo-ya bənzəyir."
+   },
+   {
+    "code": "S5",
+    "best_from": "pedagogy",
+    "recommended_decision": "S1-in 'Şəkildən de' rejimi olsun və memory-nin tərs boşluğu əlavə olunsun (öyrənən şəkli görür, tərəf görmür). Ayrıca ekrana yalnız U5 pilotunda layout sığmasa keçilsin.",
+    "why": "Funksiyası S1 ilə eynidir (səs + qayda ilə qiymətləndirmə). Ayrıca ekran yalnız yeni idarəetmə mexanikası əlavə edir."
+   },
+   {
+    "code": "S6",
+    "best_from": "dialogue",
+    "recommended_decision": "S1/S3-ün 'Başa düşmədim / Təmir' rejimi olsun (dialogue NEW-2 + pedagogy NEW-3). Mövcud səslər işlədilsin: 'Sorry?', 'Again, please.', 'Slowly, please.', 'Oh, OK!'. 'Sorry? Thirteen?' kimi yeni sətirlər yalnız lazım olan yerdə yazılsın.",
+    "why": "Real ünsiyyətin ən faydalı bacarığıdır və artıq U1 D7-də öyrədilib. Dialogue onu ən ucuz yolla mövcud səslərdən qurur."
+   },
+   {
+    "code": "L1",
+    "best_from": "pedagogy",
+    "recommended_decision": "Ayrıca ekran, act-engine əsasında. Rejimləri: Tap, Kimə, Qeyd et, Son qərar, Hazırla. memory-nin 'Fərqi eşit' fokus teqləri əlavə olunsun.",
+    "why": "Dinləmə, cavabı səsləndirmədən hərəkətlə yoxlanır, ona görə qiymətləndirmə etibarlıdır. Yanlış seçimlər fokus teqləri ilə məqsədli olur."
+   },
+   {
+    "code": "L2",
+    "best_from": "pedagogy",
+    "recommended_decision": "L1-in 'Hazırla' rejimi olsun (sifarişi dinlə, səbəti/sinini yığ).",
+    "why": "Mexanika L1 ilə eynidir. Ayrıca ekran rejim sayını artırmır, yalnız UI xərci yaradır."
+   },
+   {
+    "code": "L3",
+    "best_from": "pedagogy",
+    "recommended_decision": "L1-in 'Son qərar' rejimi olsun. Danışan fikrini dəyişir ('Tea... Sorry, coffee!'), öyrənən son vəziyyəti seçir.",
+    "why": "Brief sətir 426 da bunu təklif edir. 'Sorry' U1 D6-da öyrədilib, ona görə leksik baxımdan təhlükəsizdir. Özünüdüzəltmə funksiyası üçün bir sətirlik izah kartı kifayətdir."
+   },
+   {
+    "code": "R1",
+    "best_from": "pedagogy",
+    "recommended_decision": "Ayrıca ekran. Rejimləri: Kimə, Hara/hansı, Son vəziyyət, Cavabsız qalan, Detektiv. Mətnlər tam yazılsın, '…' olmasın.",
+    "why": "Oxu hərəkətlə yoxlanır. Arch-ın '+994 50 …' nümunəsindəki kimi kəsilmiş mətn həm qaydanı pozur, həm də funksional məqsədi zəiflədir."
+   },
+   {
+    "code": "R2",
+    "best_from": "memory",
+    "recommended_decision": "R1-in 'Detektiv' rejimi olsun. Ən çox 3 mənbə və ən çox 1 inkar. Sirr variantı dialogue-dan götürülsün.",
+    "why": "A1 üçün koqnitiv yükü məhdudlaşdırır. ux-un R2-ni ayrıca ekran etməsi yeni mexanika əlavə edir, tədrisə isə əlavə dəyəri yoxdur."
+   },
+   {
+    "code": "R3",
+    "best_from": "pedagogy",
+    "recommended_decision": "Atılsın. Gələcək bölmələr üçün slot saxlanılsın.",
+    "why": "6 kataloqdan 5-i atır. Gün/saat planlaması 6 bölmədə öyrədilməmiş leksika və 3+ addımlı məntiq tələb edir. Dialogue-un onu rejim kimi saxlaması əsaslandırılmayıb."
+   },
+   {
+    "code": "W1",
+    "best_from": "pedagogy",
+    "recommended_decision": "Ayrıca ekran ('Yaz/Mesaja cavab'). Kafelsiz olsun, kafellər yalnız Kömək kimi gəlsin. Qayda/regex ilə qiymətləndirilsin. Mesaj kanalı yazıdır.",
+    "why": "Yazılı sərbəst istehsal xatırlama tələb edir. Kafel varsa, iş tanımaya çevrilir (Duolingo modeli)."
+   },
+   {
+    "code": "W2",
+    "best_from": "pedagogy",
+    "recommended_decision": "W1-in rejimi olsun. U1-də yalnız praqmatik, U2-də yalnız təkrarda, U3+ dərsdə ən çox 1, imtahanda heç vaxt. Heç vaxt səsləndirilməsin. memory-nin deny-list-i tətbiq olunsun. Yanlış formalı köhnə səslər silinsin.",
+    "why": "Yanlış formanı A1 öyrənənə göstərmək onu yaddaşa yaza bilər. Qoruyucuları ən yaxşı pedagogy qurub."
+   },
+   {
+    "code": "W3",
+    "best_from": "pedagogy",
+    "recommended_decision": "W1-in 'Xəbər çatdır' rejimi olsun (mesajla ötürülür). Üz-üzə ötürmə S1 'Ötür' rejimində olsun.",
+    "why": "'Üz-üzə danış, mesaj yaz' qaydasına uyğundur. Bütün kataloqlar razıdır."
+   },
+   {
+    "code": "M1",
+    "best_from": "game",
+    "recommended_decision": "Ayrıca mühərrik yox, ssenari qatı olsun: game-in 'Nəticə anı' (fail-forward) + pedagogy-nin kanonik restartı. Səhv cavab xal vermir və düzgün forma göstərilir.",
+    "why": "Motivasiya artır, amma səhv gizlədilmir. Xal/XP sistemi dəyişmir."
+   },
+   {
+    "code": "P1",
+    "best_from": "ux",
+    "recommended_decision": "Könüllü məşq olsun, xal və qiymət olmasın. Özəyi ux-un 'Özünü dinlə' rejimi (öz səsini model səslə müqayisə) olsun.",
+    "why": "Expo Go-da tanıyıcı yoxdur və proxy pilotdur. Saxta qiymət vermək olmaz. Hamı razıdır."
+   },
+   {
+    "code": "NEW memory-1 Versiya pilləkəni",
+    "best_from": "memory",
+    "recommended_decision": "Qəbul edilsin (review qatı olaraq). versionFor(stage) yalnız hansı versiyanın göstəriləcəyini seçir, 1/3/7/14/30 aralıqları dəyişmir.",
+    "why": "Ən güclü uzunmüddətli yaddaş mexanizmidir. Dayaq tədricən azalır və xatırlama tədricən çətinləşir."
+   },
+   {
+    "code": "NEW memory-2 Fakt hovuzu",
+    "best_from": "memory",
+    "recommended_decision": "Kanon düzəldildikdən sonra qəbul edilsin. Faktlar mövcud səslərdən fırladılsın.",
+    "why": "Təkrarda cavabın əzbərlənməsinin qarşısını alır və yeni səs xərci yaratmır."
+   },
+   {
+    "code": "NEW pedagogy-2 / memory-3 / dialogue-3 Danışıq təkrarda (yazı yolu ilə)",
+    "best_from": "memory",
+    "recommended_decision": "İstifadəçi qərarı ilə qəbul edilsin. reviewSession.ts:28 səsi istisna edir. Danışıq tapşırığı review-da yazılı və ya çat versiyası ilə gəlsin və yazı kimi qeyd olunsun. Aralıqlar dəyişməsin.",
+    "why": "Hazırda danışıq məzmunu heç vaxt təkrarlanmır, bu böyük yaddaş boşluğudur. Yazı kimi qeyd edildikdə speaking statistikası saxta şişmir."
+   },
+   {
+    "code": "NEW pedagogy-1 Növbə sənindir",
+    "best_from": "pedagogy",
+    "recommended_decision": "Qəbul edilsin (S1 rejimi). 27 'Dinlə və təkrarla' tapşırığını əvəz etsin.",
+    "why": "Təkrarlamanı (yalnız tələffüz) mənalı növbəyə və istehsala çevirir. ux NEW-4 eyni ideyadır."
+   },
+   {
+    "code": "NEW dialogue-5 / game-5 Kanon və səs-rol yoxlayıcısı",
+    "best_from": "dialogue",
+    "recommended_decision": "Qəbul edilsin və hər məzmun işindən əvvəl məcburi olsun. Tessa çay/qəhvə ziddiyyəti də həll edilsin.",
+    "why": "Sirr variantları və fakt hovuzu ziddiyyətli kanonla işləsə, öyrənənin yaddaşını çaşdırar."
+   },
+   {
+    "code": "NEW dialogue-6 Sirr variantları",
+    "best_from": "dialogue",
+    "recommended_decision": "S2, R2 və review üçün qəbul edilsin. Variantlar yalnız mövcud səslərdən olsun.",
+    "why": "Real informasiya boşluğu yaradır."
+   },
+   {
+    "code": "NEW dialogue-8 Praqmatik tələlər",
+    "best_from": "dialogue",
+    "recommended_decision": "Nümunələr düzəldilməklə qəbul edilsin. Təbii ingiliscə ('Thank you! Bye!' cavabı) qəbul olunmalıdır. Tələ yalnız həqiqətən səhv olan köçürmələrdə qurulsun.",
+    "why": "Azərbaycanca köçürmə səhvlərini hədəfləmək A1 AZ öyrənən üçün yüksək dəyərlidir, amma qiymətləndirmə düz cavabı cəzalandırmamalıdır."
+   },
+   {
+    "code": "NEW ux-3 Özünü dinlə",
+    "best_from": "ux",
+    "recommended_decision": "P1-in özəyi və 'Yoxlanmadı' halının dürüst UI-ı kimi qəbul edilsin.",
+    "why": "Tanıyıcı olmadan da öz-özünə yoxlama imkanı verir."
+   },
+   {
+    "code": "NEW memory-5 Öz səhvini düzəlt",
+    "best_from": "memory",
+    "recommended_decision": "Könüllü məşq kimi qəbul edilsin. Xal olmasın, review intervalına toxunmasın.",
+    "why": "Fərdi səhvə yönəlmiş xatırlama effektivdir. Progress sistemi dəyişməz qalır."
+   },
+   {
+    "code": "NEW arch isSpoken()",
+    "best_from": "arch",
+    "recommended_decision": "Kod tapşırığı kimi qəbul edilsin (reviewSession.ts:28, mixedPractice.ts:35, skills.ts, designLesson.ts). Öyrənən üçün ekran deyil.",
+    "why": "Səs/yazı ayrımını bir yerdə toplayır. Danışığın təkrara yazı yolu ilə gəlməsi üçün zəruridir."
+   }
+  ],
+  "recommended_screen_count": "6 əsas ekran tövsiyə olunur: Danış (S1), Soruş və et (S2), Mini dialoq (S3), Dinlə və et (L1), Oxu və et (R1), Yaz (W1). Onlar 2-3 mühərrik üzərində qurulsun (DialogueRunner + act-engine + ScreenHost), ~30-34 rejimlə. S4/S5/S6 S1/S3 rejimi, L2/L3 L1 rejimi, R2 R1 rejimi, W2/W3 W1 rejimi olsun. M1 ssenari qatı, P1 könüllü olsun. R3 atılsın. S5 yalnız U5 pilotunda layout sığmasa 7-ci ekran olsun. Brief §15-in '12-16 mənalı ekran mexanikası' tələbi 'ekran + mənalı rejim' cütləri ilə ödənir. 8-10 tapşırıqlı dərsdə ən az 4 əsas ekran şərti 6 ekranla rahat ödənir, 5 ekranla (dialogue, arch) dardır. ux-un 10 ekranı A1 üçün çox yeni idarəetmə mexanikası deməkdir.",
+  "problems": "ÖYRƏDİLMƏMİŞ İNGİLİSCƏ / HİSSƏ SIRASI:\n(1) dialogue S2 və NEW-3, nümunə u5d3_c11 (B5 D3, 1-ci hissə): 'It's on the bed.' BOLME_5_XERITESI-yə görə 'bed' D3b-də (2-ci hissə) öyrədilir, yəni 1-ci hissədə öyrədilməyib. 'in the bag' yalnız izah kartına əsaslanır. Əvəzinə 'It's on the table.' (girl/friend/strangerF) və ya 'It's under the chair.' (boy/strangerF) işlədilsin, bunların səsi var.\n(2) ux S4 nənə baloncuğu və AZ→EN ötürmə: 'She wants tea' tipli cümlələr öyrədilməmiş 3-cü şəxs -s tələb edir (pedagogy bunu düzgün tutub). Ötürmə yalnız öyrədilmiş 1-ci/2-ci şəxs bloklarla olsun.\n(3) pedagogy NEW-3 və dialogue təmiri 'More slowly, please.' işlədir. Bu forma U1/U2 tapşırıqlarında var, amma BOLME_1 D7 xəritəsində 'Slowly, please.' və 'Again, please.' yazılıb. Xəritə forması əsas götürülsün.\n(4) L3 'Sorry!' özünüdüzəltmə kimi (ux, game, memory, arch): 'Sorry' U1 D6-da öyrədilib, leksik baxımdan təhlükəsizdir. Pedagogy-nin 'Sorry üzr kimi öyrədilməyib' iddiası səhvdir. Yeni funksiya üçün bir sətirlik izah kartı lazımdır.\n(5) dialogue NEW-7 'I'm from X, but I live in Baku.': 'but' U3-də öyrədilir (BOLME_3 sətir 55), ona görə OK. AMMA BOLME_3_XERITESI.md sətir 56-dakı məqsəd nümunəsi 'I'm from Ganja, but I live in Baku.' Bakıdan başqa Azərbaycan şəhəri adlandırır və qaydanı pozur. X yalnız ölkə olsun.\n\nSƏHV KOD/SƏS FAKTLARI:\n(6) game iddia edir ki, strangerF 'Thirteen?' səsi var. Manifestdə yalnız strangerF 'Thirteen.' və narrator 'Thirteen!' var, ikisi də nəqli intonasiyadadır. Ona görə 'Sorry? Thirteen?' təmir sualı üçün yeni sətir lazımdır (pedagogy və memory bunu düzgün 'yeni' kimi işarələyib).\n(7) game: girl 'Great!' yoxdur, yalnız strangerF-də var.\n(8) game: boy 'It's under the chair!'/'It's on the chair!' nida ilə yoxdur, boy versiyaları nöqtəlidir. Kiçik uyğunsuzluqdur.\n(9) game-in 'repoda jest yoxdur' iddiası düzdür: package.json-da jest və test skripti yoxdur. pedagogy, ux və dialogue-un jest test təklifləri yeni dev-asılılıq tələb edir.\n(10) arch-ın 'DesignLesson.tsx recognizeRecording çağırmır' iddiası düzdür (yalnız PacketLesson.tsx:285). Deməli dizayn ekranlarındakı bütün səsli cavablar hazırda 'Yoxlanmadı' ilə bitir. Kataloqlarda səslə qiymətləndirmə kimi təqdim olunan hər şey hələlik yoxlanmamış sayılmalıdır.\n(11) Yanlış formalı mövcud səslər: u5d4_c09 strangerF 'Where is your keys?', həmçinin pedagogy-nin qeyd etdiyi 'She from Iran.' və 'I full.'. W2 heç vaxt səsləndirilməməlidir və bu səslər silinməli və ya istifadədən çıxarılmalıdır.\n\nKANON:\n(12) game kanonunda Tessa qəhvə sevir, çay yox. dialogue və pedagogy-də Tessa çay sevir. dialogue NEW-5 daha 4 ziddiyyət tapıb: Elvin/Mark, 20/34, 55/60, çanta ağ/qəhvəyi. Sirr variantları və fakt hovuzundan əvvəl kanon tək mənbədə düzəldilməlidir.\n\nQAYDA POZUNTULARI:\n(13) arch R1 nümunəsi d3_c02 '+994 50 …' göstərir, bu öyrənənə '…' göstərməmək qaydasını pozur. Arch özü funksional məqsədin zəiflədiyini etiraf edir.\n(14) arch ~31 köhnə tapşırığı saxlayır (7 U1 D1 təkrarı, ~8 U1 D1-D3 kafel tapşırığı, ~16 audio seçim) və çevrilə bilməyən pool tapşırıqlarında köhnə seçimi qoruyur. Bu, 'Duolingo deyil' məqsədini və W1-in kafelsiz prinsipini pozur.\n(15) dialogue NEW-8: qonağın 'Thank you! Bye!' sözünə (d8_c12 girl) eyni cavabı 'situasiyaya uyğun deyil' sayır. Qarşılıqlı təşəkkür təbii ingiliscədir, ona görə düz cavab cəzalandırılır.\n(16) dialogue R3-ü rejim kimi saxlayır. Gün/saat planlaması 6 bölmədə öyrədilmiş leksikadan kənara çıxır.\n\nXAL/XP/İNTERVAL/PROGRESS:\n(17) memory açıq sual 2 ('Köməklə düz' review mərhələsini qaldırmasın) dondurulmuş review/progress məntiqini dəyişir. Ya atılmalı, ya da ayrıca istifadəçi qərarı kimi qoyulmalıdır.\n(18) pedagogy NEW-2, memory NEW-3 və dialogue NEW-3 danışıq tapşırıqlarını review-a gətirir (reviewSession.ts:28 səsi istisna edir). Bu, intervalları dəyişmir, amma review pool-un tərkibini dəyişir (memory: 568-dən 714-ə). Bu da istifadəçi qərarıdır. Bu tapşırıqlar yazı kimi qeyd olunmalıdır, speaking kimi yox.\n(19) game 'Nəticə anı' və M1 fail-forward: səhv cavaba xal verilməməlidir və hekayə davam etsə də düzgün forma göstərilməlidir.\nKataloqların heç biri xal, XP, bonus, halqa əmsalı və ya 1/3/7/14/30 aralıqlarını birbaşa dəyişmir.\n\nƏLAVƏ DİQQƏT:\n(20) memory W1 ~28%, L1 ~22% paya malikdir. Brief-in 30% həddi daxilindədir, amma §15-də araşdırılması istənən 15-20%-i aşır və monotonluq riski yaradır.\n(21) pedagogy-nin '15-20% riyazi cəhətdən mümkün deyil' iddiası 6 qeyri-bərabər ekran üçün əsaslıdır. Bunun əvəzinə 'eyni ekran ardıcıl gəlməsin' və rejim payı limiti (≤8%) daha faydalıdır.\n(22) Bütün 89 nümunə tapşırıq ID-si tasks_u*.json-da mövcuddur. Mövcud olmayan ID tapılmadı."
+ },
+ {
+  "lens": "UX və istifadə rahatlığı (hakim 2): ilk baxışda aydınlıq, 360x640-da scroll olmadan sığma (568 dp istifadə sahəsi, klaviatura açıq vəziyyəti də daxil), 2–3 sətirlik situasiya, baş barmağın çatması, koqnitiv yük, müxtəliflik ilə tez-tez yeni ekran öyrənmək arasında balans. Ölçü: oyun təcrübəsi olmayan böyük yaşlı A1 öyrənən.",
+  "scores": [
+   {
+    "angle_key": "pedagogy",
+    "real_life_use": 8,
+    "free_production": 8,
+    "long_term_memory": 8,
+    "variety": 7,
+    "a1_az_fit": 8,
+    "teaching_goal_kept": 9,
+    "clarity": 7,
+    "fits_360x640": 5,
+    "code_fit": 7,
+    "reuses_audio_art": 7,
+    "new_resource_cost": 7,
+    "grading_reliability": 7,
+    "future_units": 7,
+    "not_duolingo": 7,
+    "monotony_risk": 6,
+    "cognitive_load": 7,
+    "total": 115,
+    "reasons": "Güclü tərəflər: dərs məqsədi ən yaxşı qorunur. Cəmi 6 ekran var, öyrənən az ekran öyrənir. S4 EN→EN relay kimi S1 rejimidir. Danışıq təkrara yazılı yolla qatılır (NEW-2), bu da kodla uyğundur, çünki reviewSession.ts voice-u çıxarır. Zəif tərəflər: S2 maketi ≈600 dp-dir, 568-i aşır. S1 ≈552 dp-dir və aralıqlar üçün yer qalmır. W1-in klaviatura açıq vəziyyəti demək olar ki, təsvir olunmayıb. Kataloq özü deyir ki, ≤15–20% mümkün deyil: L1 ~158 (~25%), R1 ~146, W1 ~144, yəni bir ekran üçün limit aşılır. Bir neçə yeni səs sətri lazımdır (girl 'Where's my key?', strangerF 'Sorry? Thirteen?', 'Excuse me, three, please. No, four. Four, please.'), amma kataloq bunları düzgün olaraq 'yeni' kimi qeyd edib."
+   },
+   {
+    "angle_key": "ux",
+    "real_life_use": 7,
+    "free_production": 7,
+    "long_term_memory": 7,
+    "variety": 8,
+    "a1_az_fit": 8,
+    "teaching_goal_kept": 8,
+    "clarity": 9,
+    "fits_360x640": 9,
+    "code_fit": 7,
+    "reuses_audio_art": 8,
+    "new_resource_cost": 7,
+    "grading_reliability": 8,
+    "future_units": 7,
+    "not_duolingo": 7,
+    "monotony_risk": 8,
+    "cognitive_load": 6,
+    "total": 121,
+    "reasons": "Ən yaxşı UX işi budur. 5 zonalı ortaq qabıq var (Header 52, çip+Kömək 26, situasiya 44, səhnə 140–260, dok, keçidlər 40). Hər ekranın blok hündürlüyü ölçülüb (≤536), klaviatura açıq vəziyyəti də (W1 536, Sənəd 528). Blur əvəzinə boz skelet var. 'Yoxlanmadı' vəziyyəti üçün 'Özünü dinlə' (NEW-3) var, bu, Expo Go-da danışığın həmişə yoxlanmadan qalmasına dürüst cavabdır. Heç bir ekran 20%-i keçmir (L1 18%, W1 19%). Nümunələr koda uyğundur: u4d3_c09 strangerF 'Who's this?' / 'Hi, Nigar!', u3d5b_c04 strangerM 'He's from Georgia.'. 'I'm Murad' səsinin qadın səsi olduğunu düzgün tutub. Zəif tərəflər: 10 ekran adı və 3 engine var. R2 (Detektiv) və 'Dinlə və qeyd et' ayrıca ekrandır, bu da yeni idarəetmə öyrənmək deməkdir. Real həyat və sərbəst danışıq baxımından dialoq kataloqundan zəifdir."
+   },
+   {
+    "angle_key": "dialogue",
+    "real_life_use": 9,
+    "free_production": 9,
+    "long_term_memory": 7,
+    "variety": 7,
+    "a1_az_fit": 7,
+    "teaching_goal_kept": 8,
+    "clarity": 7,
+    "fits_360x640": 6,
+    "code_fit": 6,
+    "reuses_audio_art": 8,
+    "new_resource_cost": 7,
+    "grading_reliability": 6,
+    "future_units": 8,
+    "not_duolingo": 8,
+    "monotony_risk": 6,
+    "cognitive_load": 7,
+    "total": 116,
+    "reasons": "Real ünsiyyət və sərbəst danışıq ən güclüsüdür: runtime sirr variantları, praqmatik tələlər, Bakı bələdçisi, kanal dəyişən təkrar. Kanon və 'səs = kimlik' yoxlayıcısı faydalıdır. Mövcud səslərdən çox istifadə edir və çoxu yoxlanıb: girl 'More cake?', 'I'm not great. And you?', 'Where are my glasses?', 'My glasses!'. Cəmi 5 ekran var, bu yaxşıdır. Zəif tərəflər: klaviatura açıq vəziyyəti 'maket lazımdır' kimi qalıb. DANIŞ ~145 tapşırıqdır (~23%) və 6 rejim + 4 kanal daşıyır. DialogueRunner və niyyət lüğəti böyük kod və qiymətləndirmə riskidir. Öyrədilməmiş söz var: u5d3_c11-də 'bed' işlədilir (aşağıya bax). 'Can I have a tea, please?' qeyri-təbii nümunədir. d4_c09-u Lamir adlandırır, amma səs strangerF-dir."
+   },
+   {
+    "angle_key": "game",
+    "real_life_use": 8,
+    "free_production": 7,
+    "long_term_memory": 7,
+    "variety": 9,
+    "a1_az_fit": 7,
+    "teaching_goal_kept": 7,
+    "clarity": 6,
+    "fits_360x640": 7,
+    "code_fit": 6,
+    "reuses_audio_art": 7,
+    "new_resource_cost": 6,
+    "grading_reliability": 7,
+    "future_units": 7,
+    "not_duolingo": 9,
+    "monotony_risk": 8,
+    "cognitive_load": 4,
+    "total": 112,
+    "reasons": "Müxtəliflik və 'Duolingo-ya bənzəməmək' ən güclüdür. Fail-forward və reaksiya verən əşyalar böyük yaşlı öyrənəni utandırmır. Maketlər ölçülüb (450–540, klaviatura açıq 540). Səs nümunələri düzgündür (u6d8_c07 friend). Zəif tərəflər: 4 qat üst-üstə düşür (Missiya/Gün xətti + Nəticə anı + Telefonum/Tanışlar + kanon). Oyun təcrübəsi olmayan böyük yaşlı öyrənən üçün bu, ikinci irəliləmə hissi və çox siqnal deməkdir. Gün çipi əlavə 22 dp tutur. Kataloqun öz təxmininə görə Nəticə anı hər dərsə ~10 s əlavə edir və zəif Android-də animasiya riski var. DAN ekranında 7 rejim var. S6-da 'bonus nəticə' ifadəsi 'bir tapşırıq = bir nəticə' qaydası ilə toqquşma riski yaradır."
+   },
+   {
+    "angle_key": "memory",
+    "real_life_use": 7,
+    "free_production": 7,
+    "long_term_memory": 10,
+    "variety": 8,
+    "a1_az_fit": 7,
+    "teaching_goal_kept": 8,
+    "clarity": 6,
+    "fits_360x640": 6,
+    "code_fit": 6,
+    "reuses_audio_art": 9,
+    "new_resource_cost": 8,
+    "grading_reliability": 7,
+    "future_units": 8,
+    "not_duolingo": 7,
+    "monotony_risk": 6,
+    "cognitive_load": 6,
+    "total": 116,
+    "reasons": "Uzunmüddətli yaddaş ən güclüdür: Versiya pilləkəni, Fakt hovuzu (mövcud səsləri fırladır, ucuzdur), danışıq təkrara yazılı yolla keçir, 'Öz səhvini düzəlt' 14 günlük intervala uyğundur. Zəif tərəflər: 40 rejim var, L1, W1 və S1-də 7–8 rejim. W1 ~28%, L1 ~22% olur. Maketlər dar ölçülüb (522–564, S2 ≈564, cəmi 4 dp ehtiyat). Pilləkənin ≥2 mərhələsində hədəf sətri gizlənir. Təkrarda öyrənən eyni tapşırığı başqa görünüşdə görür və ilk baxışda çaşa bilər. Səs-kimlik xətası: u3d5a_c08-də boy (Lamir) naməlum kişi kimi 'I'm from Georgia.' deyir. S6 situasiyası 'Sən 30 yaşındasan' məlumatı mətnlə verir."
+   },
+   {
+    "angle_key": "arch",
+    "real_life_use": 7,
+    "free_production": 7,
+    "long_term_memory": 7,
+    "variety": 6,
+    "a1_az_fit": 7,
+    "teaching_goal_kept": 8,
+    "clarity": 7,
+    "fits_360x640": 4,
+    "code_fit": 9,
+    "reuses_audio_art": 7,
+    "new_resource_cost": 5,
+    "grading_reliability": 8,
+    "future_units": 7,
+    "not_duolingo": 6,
+    "monotony_risk": 5,
+    "cognitive_load": 8,
+    "total": 108,
+    "reasons": "Koda ən yaxşı uyğun gələn kataloqdur. Təklif etdiyi isSpoken() predikatı səpələnmiş type==='voice' yoxlamalarını bir yerə yığır. Tanıma boşluğunu düzgün göstərir: recognizeRecording yalnız PacketLesson.tsx:285-də çağırılır, DesignLesson.onRecording isə həmişə 'unverified' qaytarır (yoxlanıb). Cəmi 5 ekran var, koqnitiv yük azdır. Zəif tərəflər: üç ekran 568 dp-ni aşır (S3 ≈624, L1 ≈590, R1 ≈574). Situasiya kartı 84 dp/3 sətrə qədər uzanır. Klaviatura açıq vəziyyəti yalnız 'situasiya yığılır' kimi yazılıb və ölçülməyib. R1 nümunəsində öyrənənə '…' göstərilir. Ən böyük səs təxmini də buradadır (500–900 yeni sətir). Təxminən 31 köhnə tapşırıq və U1 D1–D3 plitələri köhnə ekranda qalır. 22 rejim 640 tapşırığa paylananda hər ekran ~25% olur, bu da monotonluq riskidir."
+   }
+  ],
+  "best_per_candidate": [
+   {
+    "code": "S1",
+    "best_from": "ux",
+    "recommended_decision": "own_screen (əsas danışıq ekranı). Üz-üzə, telefon və səsli mesaj ayrıca ekran deyil, eyni ekranın görünüşləridir (skin). Səs yoxlanmayanda 'Özünü dinlə' nəticə vəziyyəti göstərilir.",
+    "why": "Ölçülmüş 5 zonalı qabıq (≤536 dp) ən çox işlənən ekran üçün təhlükəsiz bazadır. Arch S1-i DANIŞ rejimi edir, bu da adı itirmir, amma 568-i aşan maketlərlə gəlir. Dialoq məzmunu (praqmatik variantlar) bu qabığa qoyula bilər."
+   },
+   {
+    "code": "S2",
+    "best_from": "ux",
+    "recommended_decision": "own_screen. Təbii 2 kart kifayətdir, ≥3 kart tələb olunmasın. Cavabdan sonra kartlar səhnə zonasında açılır. Pilot üçün u6d2_c07 deyil, real voice tapşırığı seçilsin, ya da konversiya açıq yazılsın.",
+    "why": "Sual verib nəticəyə görə hərəkət etmək S1-dən fərqli qarşılıqlıdır və ayrıca adı var. UX versiyası sığır, pedaqogiya versiyası ≈600 dp ilə sığmır. u6d2_c07 bu gün choice/reading tapşırığıdır və konversiya onun bacarığını dəyişir."
+   },
+   {
+    "code": "S3",
+    "best_from": "dialogue",
+    "recommended_decision": "own_screen, amma UX qabığında. 2–3 növbə, əvvəlki növbə 1 sətirlik iz kimi göstərilir. 'Təmir / Başa düşmədim' ayrıca rejimdir. Ən çox 1 dəfə hissədə, cəmi 24–32 tapşırıq.",
+    "why": "Dialoq kataloqu ən təbii növbələri verir. Ekranı isə UX ölçüsü ilə yığmaq lazımdır, çünki arch S3 ≈624 dp ilə scroll tələb edir. Dialoqun S3-ü DANIŞ rejimi kimi saxlaması S1-i həddən artıq yükləyir."
+   },
+   {
+    "code": "S4",
+    "best_from": "pedagogy",
+    "recommended_decision": "mode_of_screen (S1). EN→EN relay ('Ondan soruş...' situasiyası AZ, ötürülən cümlə EN). Bölmə 3-dən başlayır. AZ→EN tərcümə bölmədə ən çox 1 dəfə.",
+    "why": "Yeni idarəetmə yoxdur, sadəcə ikinci personaj nöqtəsi (PersonDot) var. Sözbəsöz tərcüməyə çevrilmir. Memory-nin ssenari qatı variantı mexanikanı görünməz edir."
+   },
+   {
+    "code": "S5",
+    "best_from": "pedagogy",
+    "recommended_decision": "mode_of_screen (S1 + ScenePlaceBoard səhnəsi). Bir neçə mənaca düzgün cavab qəbul olunur. Yalnız S1 payı 20%-i keçərsə, UX/memory kimi ayrıca ekrana ayrılsın.",
+    "why": "Öyrənən üçün S1 ilə eyni idarəetmədir: şəkil + mikrofon. Ayrıca ad yalnız ekran sayını artırır. Pedaqogiya və dialoq bunu düzgün görür."
+   },
+   {
+    "code": "S6",
+    "best_from": "ux",
+    "recommended_decision": "mode_of_screen (S1). Personajın səhvi formada/kartda vizual göstərilir (məs. 13 yazılıb), rəng neytral boz/narıncı olur, qırmızı yox. Öyrənənin faktı situasiya mətnində deyil, şəkil kartında verilir.",
+    "why": "Brief tələb edir ki, qəsdən anlaşılmazlıq real tanıma xətası ilə qarışmasın. UX versiyası bunu vizual fərqlə həll edir. Memory-nin 'Sən 30 yaşındasan' mətni məlumatı hazır verir."
+   },
+   {
+    "code": "L1",
+    "best_from": "ux",
+    "recommended_decision": "own_screen, payı ≤20%. Rəqəm klaviaturası (PhoneKeypad), hərf lövhəsi (LetterBoard) və 'Dinlə və qeyd et' ayrıca ekran deyil, L1 rejimləridir.",
+    "why": "UX ölçüləri ən dəqiqdir (L1 18%). Arch L1 ≈590 dp ilə sığmır. UX-in NEW-1 'Qeyd' ekranı eyni 'dinlə → toxun' idarəetməsidir, ayrıca ad lazım deyil."
+   },
+   {
+    "code": "L2",
+    "best_from": "pedagogy",
+    "recommended_decision": "mode_of_screen (L1, OrderSheet/DragBoard). Yalnız kafe deyil: çanta yığmaq, əşya paylamaq kimi variantlar da olsun.",
+    "why": "Bütün kataloqlar razıdır. Pedaqogiya bölmələrə yayılmış ən geniş versiyanı verir, yeni idarəetmə əlavə etmir."
+   },
+   {
+    "code": "L3",
+    "best_from": "ux",
+    "recommended_decision": "mode_of_screen (L1 'Son qərar'). Dərsdə ən çox 1 dəfə. Dəyişiklik eşidilməlidir, yalnız mətndə görünməsi kifayət deyil. Yeni sətir (boy 'Six? Sorry! Seven, please.') səs büdcəsinə yazılsın.",
+    "why": "Ayrıca ekran olmaq üçün kifayət qədər fərqli deyil. UX versiyası ilk eşidilən sözə mexaniki cavabın qarşısını sadə şəkildə alır."
+   },
+   {
+    "code": "R1",
+    "best_from": "ux",
+    "recommended_decision": "own_screen. Standart cavab siyahısı yoxdur, öyrənən materialdakı yerə toxunur və ya hərəkət edir. Material 2–4 qısa sətirdən ibarətdir, '…' göstərilmir.",
+    "why": "UX maketi sığır. Arch R1 ≈574 dp-dir və nümunədə '+994 50 …' göstərir. Real materiallar (menyu, kontakt, elan) mövcud komponentlərlə qurulur."
+   },
+   {
+    "code": "R2",
+    "best_from": "pedagogy",
+    "recommended_decision": "mode_of_screen (R1). Ən çox 3 mənbə, hər biri 1–2 sətir, scroll yoxdur. Məntiq çətinliyi dili üstələməsin.",
+    "why": "UX R2-ni ayrıca ekran edib, bu, 10 ekranın biridir və yeni ad deməkdir. İdarəetmə R1 ilə eynidir (oxu → toxun/ver), ona görə rejim kifayətdir."
+   },
+   {
+    "code": "R3",
+    "best_from": "ux",
+    "recommended_decision": "drop (U1–U6 üçün). Saat və gün adları öyrədiləndə gələcək bölmələrdə R1 rejimi kimi qayıtsın.",
+    "why": "A1 U1–U6-da vaxt dili yoxdur. Planlaşdırma yükü dili üstələyir. 5 kataloqdan 4-ü drop deyir."
+   },
+   {
+    "code": "W1",
+    "best_from": "ux",
+    "recommended_decision": "own_screen. Klaviatura açıq vəziyyəti ölçülmüş maketlə: gələn mesaj + 1 sətirlik situasiya görünür, səhnə yığılır. UX-in 'Sənədi doldur' (FormSheet) ekranı W1 rejiminə çevrilsin.",
+    "why": "Klaviatura açıq vəziyyətini yalnız UX (536/528) və game (540) ölçüb. Pedaqogiya, dialoq və arch bunu açıq saxlayıb. Form doldurmaq yazı idarəetməsidir, ayrıca ekrana ehtiyac yoxdur."
+   },
+   {
+    "code": "W2",
+    "best_from": "pedagogy",
+    "recommended_decision": "mode_of_screen (W1). U1–U2-də praqmatik səhv, U3-dən qrammatik səhv. Yalnız yazılı olur, səsləndirilmir. Dərsdə ən çox 1 dəfə. Səhv yalnız öyrədilmiş forma üzərində qurulur.",
+    "why": "Ən aydın mərhələləndirmə budur. Səhv nümunəsi heç vaxt səslə öyrədilmir. Game-in qaralamasında emoji səhvin hədəfini bulandırır."
+   },
+   {
+    "code": "W3",
+    "best_from": "pedagogy",
+    "recommended_decision": "mode_of_screen (W1). Əvəzlik dəyişməsi (I'm → She's/He's) U3–U4-dən sonra başlayır. Mənbə mesajı ekranda qalır.",
+    "why": "Yeni idarəetmə yoxdur. Kommunikativ məqsəd aydındır. Pedaqogiya və arch eyni qərara gəlir, pedaqogiya daha dəqiq sıralayır."
+   },
+   {
+    "code": "M1",
+    "best_from": "pedagogy",
+    "recommended_decision": "scenario_layer. Bölmədə 1 səhnə, 4–6 mövcud ID-li tapşırıq. Irəliləmə header-də nazik xətt kimidir. Əlavə XP, ulduz, bonus və ya ikinci nəticə yoxdur.",
+    "why": "Ayrıca engine ikinci nəticə sistemi yaradardı. Game-in Missiya + Gün xətti + Tanışlar versiyası koqnitiv yükü artırır. Pedaqogiya və UX versiyaları sadədir."
+   },
+   {
+    "code": "P1",
+    "best_from": "ux",
+    "recommended_decision": "optional_practice. Səhifə 'Öz səsini dinlə', personaj səsi, yavaş sürət (playAudioFile rate) və yenidən yazmaqdan ibarətdir. Nəticəyə, halqaya və XP-yə təsir etmir. Expo Go-da tələffüz qiymətləndirilmir və bu dürüst deyilir.",
+    "why": "Dərs axınına yeni addım əlavə etmir. Proxy yoxdur, ona görə tələffüz balı vəd etmək olmaz."
+   },
+   {
+    "code": "NEW: Özünü dinlə (ux NEW-3)",
+    "best_from": "ux",
+    "recommended_decision": "adopt. S1/S2/S3/S4/S5/S6 üçün 'Yoxlanmadı' nəticə paneli olsun: öz səsin + nümunə səsi, 1 əsas düymə, texniki xəta kimi göstərilməsin.",
+    "why": "Bu gün DesignLesson-da hər danışıq 'unverified' ilə bitir. Bu, ən çox görünən UX vəziyyətidir və bu təklif yeganə dürüst və sakit həlldir."
+   },
+   {
+    "code": "NEW: Danışıq təkrarda yazılı yolla (pedagogy NEW-2 / memory NEW-3)",
+    "best_from": "memory",
+    "recommended_decision": "adopt. Danışıq tapşırığı review-da yazılı versiya ilə qayıdır (bacarıq yazı sayılır), intervallar 1/3/7/14/30 olaraq qalır.",
+    "why": "reviewSession.ts 'card.type !== voice' ilə danışığı təkrardan çıxarır (yoxlanıb). Yazılı yol kodla uyğundur və Expo Go-da qiymətləndirilir."
+   },
+   {
+    "code": "NEW: Fakt hovuzu (memory NEW-2)",
+    "best_from": "memory",
+    "recommended_decision": "adopt (təkrarda mövcud səs faktlarının fırlanması).",
+    "why": "0 yeni ekran, demək olar ki, 0 yeni səs. Təkrarı əzbərdən qoruyur."
+   },
+   {
+    "code": "NEW: Versiya pilləkəni (memory NEW-1)",
+    "best_from": "memory",
+    "recommended_decision": "adopt, düzəlişlə. Hədəf sətri heç vaxt tam gizlənmir: yalnız ≥14 günlük mərhələdə Kömək-ə köçür, 1 sətirlik situasiya isə həmişə qalır.",
+    "why": "Yaddaş üçün güclüdür. Amma gizli hədəf oyun təcrübəsi olmayan böyük yaşlı öyrənəni çaşdırır."
+   },
+   {
+    "code": "NEW: Kanon və 'səs = kimlik' yoxlayıcısı (dialogue NEW-5 / game NEW-5)",
+    "best_from": "dialogue",
+    "recommended_decision": "adopt, yalnız developer aləti kimi (node check-*.cjs). Rol-səs uyğunsuzluğu, kanon ziddiyyəti və səhv forma deny-list-i yoxlanır.",
+    "why": "Öyrənənə dəyəri 0 xərclədir. Real xətaları artıq tapır: qadın səsində 'I'm Murad', Tessa-nın qardaşı Elvin/Mark, 'Where is your keys?'."
+   },
+   {
+    "code": "NEW: Təmir / Başa düşmədim (pedagogy NEW-3 / dialogue NEW-2)",
+    "best_from": "dialogue",
+    "recommended_decision": "mode_of_screen (S3 və ya S1). 'Sorry?' / 'Again, please.' ilə başlayır, B1 D7-dən sonra.",
+    "why": "Real həyat bacarığıdır, yeni idarəetmə tələb etmir. 'Sorry?' səsi friend, boy, girl və strangerF rollarında var."
+   },
+   {
+    "code": "NEW: Nəticə anı (game NEW-2)",
+    "best_from": "game",
+    "recommended_decision": "yalnız kiçik formada: ≤1 s, buraxıla bilən, zəif cihazda söndürülür. Tanışlar/Telefonum isə sonraya saxlanılsın.",
+    "why": "Kataloqun öz təxmini ~10 s/dərsdir. Zəif Android-də animasiya riski və ikinci irəliləmə hissi yaranır."
+   }
+  ],
+  "recommended_screen_count": "7 ekran: S1 Danış, S2 Soruş və et, S3 Mini dialoq, S5 Şəkli danışdır, L1 Dinlə və et, R1 Oxu və et, W1 Yaz. Əlavə olaraq M1 ssenari qatı və P1 könüllü səhifə. Cəmi ~30 rejim (S4, S6 → S1; L2, L3, klaviatura, hərf, qeyd → L1; R2 → R1; W2, W3, sənəd → W1). S5 yalnız S1 payını 20%-dən aşağı saxlamaq üçün ayrıdır. Hədəf S1 olmadan 6 ekrandır. 10 ekran (UX) öyrənmək üçün çoxdur, 5 ekran (arch, dialogue) isə hər ekranı ~23–25% edir. Bir dərsdə ən çox 2 yeni idarəetmə, U1 D1-də isə 2–3 ekran.",
+  "problems": "1) KOD FAKTI (bütün kataloqlar): DesignLesson.tsx-də onRecording həmişə 'unverified' nəticə verir. recognizeRecording yalnız PacketLesson.tsx:285-də çağırılır. Deməli Expo Go-da bütün S1–S6 danışıq tapşırıqları 'Yoxlanmadı' ilə bitir. Danışıq payını və sərbəst danışığı 'qiymətləndirilmiş' kimi sayan balanslar bu gün real deyil: pedagogy speaking 192, dialogue DANIŞ ~145. Bunu açıq yalnız arch deyir, UX isə NEW-3 ilə həll edir.\n2) reviewSession.ts: 'const reviewable = (card) => isTask(card) && card.type !== 'voice''. Danışıq təkrara yalnız yazılı yolla qayıda bilər (pedagogy NEW-2, memory NEW-3 düzgündür). Danışıq təkrarını səsli kimi təsvir edən hər plan kod dəyişikliyi tələb edir.\n3) S2 pilotu u6d2_c07 bu gün choice 'Söhbəti tamamla' (reading) tapşırığıdır, friend 'Ilora, do you like coffee?'. Danışığa çevrilməsi reading → speaking bacarıq dəyişikliyidir və bacarıq halqası statistikasına yazılmalıdır.\n4) ÖYRƏDİLMƏMİŞ İNGİLİSCƏ: dialogue S2 nümunəsi u5d3_c11-dədir (B5 D3, part 1) və girl 'It's on the bed.' variantını istifadə edir. Amma 'bed' ilk dəfə u5d3_c25-də öyrədilir (B5 D3 part 2, newWords ['bed']). Dialogue S5 'Where are my glasses?' yalnız u5d4_c07-dən sonra keçərlidir ('glasses' orada newWords-dədir), ona görə 'B5 D3–D4' diapazonu D4-dən başlamalıdır. Dialogue L2-də 'Can I have a tea, please?' nümunə cümlə kimi qeyri-təbiidir (boy səsi mövcuddur, amma model cavab kimi verilməsin).\n5) QAYDA POZUNTUSU: arch R1 nümunəsində öyrənənə '+994 50 … : Hi! I'm Ilora.' və '+994 55 … : Hello! I'm Lamir.' göstərilir. Öyrənənə '…' göstərmək qadağandır.\n6) 360x640 SIĞMIR (568 dp istifadə sahəsi): arch S3 ≈624, L1 ≈590, R1 ≈574, situasiya kartı 84 dp/3 sətrə qədər. Pedagogy S2 ≈600. S1 ≈552 dp-dir və aralıqlar üçün yer qalmır. Memory S2 ≈564 (4 dp ehtiyat). Klaviatura açıq vəziyyəti ölçülməyib: pedagogy W1, dialogue ('maket lazımdır'), arch ('situasiya yığılır'). Yalnız UX (W1 536, Sənəd 528) və game (540) ölçüb.\n7) PAY QAYDASI (bir ekran ≤15–20%): pedagogy özü bunu mümkünsüz sayır (L1 ~158 ≈25%, R1 ~146, W1 ~144). Memory W1 ~28%, L1 ~22%. Dialogue DANIŞ ~23%. Arch 5 ekranda orta hesabla ~25%-dir. Bu rəqəmlərin çoxu kataloqların öz hesablarıdır və təkrar hesablanmayıb.\n8) SƏS = KİMLİK: memory u3d5a_c08 nümunəsində boy (Lamir) naməlum kişi kimi 'I'm from Georgia.' deyir. Manifestdə bu sətir boy üçün yoxdur, yalnız strangerM və narrator səsində 'He's from Georgia.' var. Dialogue d4_c09-u Lamir sayır, amma səs strangerF 'Hello! How are you?'-dur. 'I'm Murad. Nice to meet you!' yalnız strangerF səsində var (qadın səsi, kişi adı). UX və dialogue bunu düzgün qeyd edir, strangerM ilə yenidən yazılmalıdır.\n9) MANİFESTDƏ OLMAYAN SƏSLƏR (kataloqlar 'yeni' deyir, amma xərcə yazılmalıdır): girl 'Where's my key?' (pedagogy, arch; yalnız narrator və strangerF var). strangerF 'Sorry? Thirteen?' (pedagogy; heç bir rolda yoxdur). 'Excuse me, three, please. No, four. Four, please.' (pedagogy; yoxdur). boy 'Six? Sorry! Seven, please.' (UX; yoxdur). strangerF 'Thirteen? OK!' (UX; yoxdur). strangerF 'Is that right?' (dialogue; friend, girl, narrator, strangerM-də var, strangerF-də yox). Dialogue deyir ki, 'Sorry? Thirteen?' u2d7b_c14-də öyrədilir, amma bu mətnlə heç bir səs faylı yoxdur. İddia yoxlanmayıb, yəqin ki, səhvdir.\n10) SƏHV FORMA SƏSLƏRİ: u5d4_c09 strangerF 'Where is your keys?' səhv forma kimi yazılıb. Heç vaxt model kimi təkrar istifadə olunmasın, kanon yoxlayıcısının deny-list-inə əlavə edilsin.\n11) GAME: Missiya/Gün xətti + Nəticə anı + Telefonum/Tanışlar ikinci irəliləmə hissi yaradır. Brief M1 üçün əlavə XP, bonus və ikinci nəticə qadağan edir. Ulduz/XP yoxdur, amma vizual 'kolleksiya' riski qalır. Nəticə anı kataloqun təxmininə görə ~10 s/dərsdir və zəif Android-də animasiya riski var. S6-da 'düzgün məlumat bonus nəticədir' ifadəsi 'bir tapşırıq = bir nəticə' qaydası ilə toqquşa bilər. W2 qaralaması 'No, thanks. I full. 🙂'-dəki emoji səhvin hədəfini bulandırır.\n12) MEMORY: Versiya pilləkəni ≥2 mərhələdə hədəf sətrini gizlədir, bu da ilk baxışda çaşqınlıq riskidir. S6 situasiyası 'Sən 30 yaşındasan' faktı mətnlə verir, vizual kartda verilməlidir.\n13) UX: 10 ekran adı və 3 engine var. R2 (Detektiv) və 'Dinlə və qeyd et' ayrıca ekrandır, öyrənən üçün idarəetmə R1 və L1 ilə eynidir. Birləşdirilsə yük azalır.\n14) ARCH: təxminən 31 köhnə tapşırıq və U1 D1–D3 plitələri köhnə ekranda qalır, yəni '0% Duolingo' deyil. Səs təxmini 500–900 yeni sətirdir, ən yüksək xərc budur (tətbiq böyüməməlidir, səslər uzaqdan yüklənməlidir).\n15) Tapşırıq ID-ləri: 6 kataloqdakı bütün nümunə ID-ləri tasks/pools dump-larında var. Yeganə istisna arch-dakı u3d5a_c09t-dir, bu da tapşırıq deyil, teach kartıdır. Komponentlər hamısı mövcuddur. Bal, XP və intervalları (1/3/7/14/30) heç bir kataloq dəyişmir."
+ },
+ {
+  "lens": "Hakim 3: texniki uyğunluq və xərc. Meyarlar: Expo Go reallığı (DesignLesson.tsx:972 səsi heç vaxt tanımır, recognizeRecording yalnız PacketLesson.tsx:285-dədir, EXPO_PUBLIC_SPEECH_PROXY_URL repoda heç yerdə qurulmayıb); LLM-siz qayda ilə qiymətləndirmə (packetAnswer/gradeText/errorKinds); task ID üzrə override; src/components/design-dakı mövcud komponentlər; yeni mühərrik sayı; səs və art xərci. Səs iddiaları audio/audio_manifest.json-da (2914 sətir) rol-rol yoxlanıb. Kataloqlarda verilən bütün task ID-lər audit/tasks_u*.json-da tapıldı.",
+  "scores": [
+   {
+    "angle_key": "pedagogy",
+    "real_life_use": 7,
+    "free_production": 7,
+    "long_term_memory": 7,
+    "variety": 7,
+    "a1_az_fit": 8,
+    "teaching_goal_kept": 8,
+    "clarity": 7,
+    "fits_360x640": 6,
+    "code_fit": 6,
+    "reuses_audio_art": 7,
+    "new_resource_cost": 7,
+    "grading_reliability": 7,
+    "future_units": 7,
+    "not_duolingo": 7,
+    "monotony_risk": 7,
+    "cognitive_load": 7,
+    "total": 112,
+    "reasons": "6 ekran, 29 rejim, 2 mühərrik. Pedaqoji cəhətdən dəqiqdir: S4-də AZ→EN çıxarılıb, çünki 3-cü şəxs -s öyrədilmir. Texniki zəifliklər: (1) ortaq komponent kimi HelpSheet və ActionCards göstərilir, amma src/components/design-da belə komponent yoxdur (ExplainSheet və ResultPanel LessonSheets.tsx-dədir); (2) jest testləri vəd olunur, amma repoda jest yoxdur, yoxlamalar scripts/check-*.cjs ilə gedir; (3) S2 üçün təxminən 30-40 yeni cavab sətri lazımdır, S3 budaqları üçün 60-90 (təxmin), üstəlik səs-küy loop-u; (4) NEW-3 Təmir iki səsi eyni vaxtda çalmalıdır (expo-audio-da iki player) və bu Expo Go-da sınanmayıb; (5) səhv formalı səslərin silinməsi geri qaytarılmır. Balans 192/144/158/146 məqbuldur. 360×640 hündürlük hesabı ux-dakı qədər dəqiq deyil."
+   },
+   {
+    "angle_key": "ux",
+    "real_life_use": 7,
+    "free_production": 6,
+    "long_term_memory": 6,
+    "variety": 8,
+    "a1_az_fit": 7,
+    "teaching_goal_kept": 7,
+    "clarity": 9,
+    "fits_360x640": 9,
+    "code_fit": 5,
+    "reuses_audio_art": 6,
+    "new_resource_cost": 5,
+    "grading_reliability": 7,
+    "future_units": 7,
+    "not_duolingo": 7,
+    "monotony_risk": 7,
+    "cognitive_load": 6,
+    "total": 109,
+    "reasons": "360×640 baxımından ən yaxşısıdır: 5 zonalı V2Screen qabığı və blok hündürlükləri dəqiq verilib. NEW-3 Özünü dinlə Expo Go-nun yoxlanmamış halı üçün ən dürüst həlldir: RecorderHold faylı var, expo-audio onu çalır. Xərc ən yüksəkdir: 10 ekran, 3 mühərrik (Talk/Act/Write). QEYD və SENED ayrıca ekran olub W1/R1-i təkrarlayır, ux özü də 8-ə birləşdirməyi soruşur. Səs iddiasında səhv var: R2 nümunəsində 'narrator ilə hamısı var' deyilir, amma 'My umbrella is red. It's in my bag.' və 'Where's my umbrella? It's red/black.' manifestdə yoxdur. S4 nənə vasitəçiliyi yeni personaj artı tələb edir. Jest iddiası səhvdir. Düzgün tapıntıları: 'I'm Murad. Nice to meet you!' yalnız strangerF səsindədir, yəni gender uyğunsuzluğu var; L1-də 'It's under the chair.' boy səsində var, 0 yeni səs lazımdır."
+   },
+   {
+    "angle_key": "dialogue",
+    "real_life_use": 8,
+    "free_production": 7,
+    "long_term_memory": 7,
+    "variety": 7,
+    "a1_az_fit": 8,
+    "teaching_goal_kept": 8,
+    "clarity": 7,
+    "fits_360x640": 6,
+    "code_fit": 8,
+    "reuses_audio_art": 9,
+    "new_resource_cost": 8,
+    "grading_reliability": 7,
+    "future_units": 8,
+    "not_duolingo": 8,
+    "monotony_risk": 7,
+    "cognitive_load": 7,
+    "total": 120,
+    "reasons": "5 ekran, 28 rejim, bir DialogueRunner (DialogueSpec). Intent leksikonu mövcud packetAnswer.ts PacketGoal-ın genişlənməsidir, kod üçün ən təbii yol budur. Səsdən ən çox bu kataloq yenidən istifadə edir, nümunələrin çoxu 0 yeni səslə yoxlandı: 'Is that right?' strangerF-də yoxdur, iddia düzdür; bitişik 'Hellohowareyou?' boy/strangerF səsində var; girl-də 'It's on the table/in the bag/on the bed' var. Lövhələr mövcuddur: DrawnScene, ScenePlaceBoard, DragBoard. NEW-6 gizli variantlar (yazılmış sətirlər arasında runtime seçim) ucuzdur. NEW-5 canon yoxlayıcısı real ziddiyyətlər tapıb. Mənfi tərəflər: NEW-4-də 'Where's my umbrella?' girl səsində yoxdur, 1 yeni sətir sayılmayıb; NEW-5 düzəlişləri köhnə səsləri yenidən yazdırmağı tələb edir və bu xərc sayılmayıb; geniş intent qəbulu yanlış 'düz' riskini artırır; jest iddiası səhvdir; 360×640 hesabı zəifdir; NEW-7 'but' sözü U3-də yalnız qəbul regex-indədir, öyrədilən mətndə yoxdur."
+   },
+   {
+    "angle_key": "game",
+    "real_life_use": 8,
+    "free_production": 6,
+    "long_term_memory": 6,
+    "variety": 8,
+    "a1_az_fit": 7,
+    "teaching_goal_kept": 7,
+    "clarity": 7,
+    "fits_360x640": 6,
+    "code_fit": 7,
+    "reuses_audio_art": 7,
+    "new_resource_cost": 6,
+    "grading_reliability": 7,
+    "future_units": 7,
+    "not_duolingo": 8,
+    "monotony_risk": 8,
+    "cognitive_load": 6,
+    "total": 111,
+    "reasons": "6 ekran, 31 rejim, 3 ortaq mühərrik (TurnEngine, ActionLayer, PhoneShell) və Stage. Jest olmadığını düz deyir. Səs iddiaları dəqiqdir: friend-də 'Here you go!', 'Who's this?' və 'Is this your sister?' yoxdur; 'Thirty?' yalnız narrator səsindədir. Real voice-role xətaları tapıb: u4d2a_c14, u5d3_c11, u6d6_c11. Hər part üçün rəngarənglik hesabı ən konkret buradadır. Xərc yüksəkdir: hər tapşırığa Nəticə anı animasiyası (Reanimated və art), Telefonum/Tanışlar üçün ikinci daimi store lazımdır, bu da ikinci irəliləmə sistemi riskidir. PhoneShell yeni qabıqdır, amma ChatThread/PhoneKeypad/ProfileCard artıq var. Çat reaksiyalarında emoji var. Ekranda Stage, missiya və nəticə qatları birlikdə ağırdır."
+   },
+   {
+    "angle_key": "memory",
+    "real_life_use": 7,
+    "free_production": 7,
+    "long_term_memory": 9,
+    "variety": 8,
+    "a1_az_fit": 7,
+    "teaching_goal_kept": 7,
+    "clarity": 7,
+    "fits_360x640": 6,
+    "code_fit": 6,
+    "reuses_audio_art": 8,
+    "new_resource_cost": 7,
+    "grading_reliability": 7,
+    "future_units": 8,
+    "not_duolingo": 7,
+    "monotony_risk": 7,
+    "cognitive_load": 6,
+    "total": 114,
+    "reasons": "Uzunmüddətli yaddaş baxımından ən güclüsüdür: versionFor(stage) Versiya pilləkəni, manifest sources-dan Fakt hovuzu, Spiral növbə. Manifest saylarını dəqiq verir (2914 sətir; narrator 1705, strangerF 534, girl 242, boy 215, friend 133, strangerM 85). Testləri düz göstərir: scripts/check-*.cjs. Kodu ağırdır: 7 ekran, 40 rejim, 4 mühərrik. NEW-3 danış-və-ya-yaz review hovuzu 568-dən 714-ə qaldırır, bunun üçün registerFinishedLessons miqrasiyası və reviewSession.ts:28-dəki voice istisnasının dəyişməsi lazımdır. NEW-1-dəki 'Köməklə düz pilləni saxlasın' pillə keçid qaydasına toxunur, bu isə qadağandır. Yeni @birtalk_retention_v1 log-u əlavə edilir. Balans 197/179/140/124: W1 təxminən 28%-dir, reading isə ən aşağı düşür."
+   },
+   {
+    "angle_key": "arch",
+    "real_life_use": 7,
+    "free_production": 6,
+    "long_term_memory": 6,
+    "variety": 6,
+    "a1_az_fit": 8,
+    "teaching_goal_kept": 8,
+    "clarity": 8,
+    "fits_360x640": 7,
+    "code_fit": 9,
+    "reuses_audio_art": 7,
+    "new_resource_cost": 8,
+    "grading_reliability": 9,
+    "future_units": 8,
+    "not_duolingo": 6,
+    "monotony_risk": 6,
+    "cognitive_load": 8,
+    "total": 117,
+    "reasons": "Kodla ən dəqiq uyğun gələn kataloqdur. Bunları düz göstərir: DesignLesson heç vaxt recognizeRecording çağırmır; isSpoken() predikatı reviewSession.ts:28, mixedPractice.ts:35, skills.ts və designLesson.ts-dəki səpələnmiş type==='voice' yoxlamalarını əvəz edə bilər; override regroup-dan sonra designLessons pipeline-da tətbiq olunur. 5 ekran, 2 mühərrik (ConversationEngine, ActEngine) və ScreenHost var, Outcome hesabatı nəzərdə tutulub. Qayda ilə qiymətləndirmə ən dəqiq buradadır: hər rejimdə düz, səhv, qismən və kind tipləri verilib. Səs iddiaları düzdür: 'Where's Lamir?' friend-də var, 'Sorry? Thirteen?' yoxdur. Review xərcini artıq hesablayıb: boy-da 'What's this?' artıq var. Zəif tərəflər: 22 rejimlə ən az rəngarənglik; R1 nümunəsində '+994 50 …' var, yəni öyrənənə üç nöqtə göstərilir və bu qaydanı pozur; 1843 fayl/44 MB bundle iddiası yoxlanmayıb."
+   }
+  ],
+  "best_per_candidate": [
+   {
+    "code": "S1",
+    "best_from": "arch (Danış › Cavab ver) + memory Versiya pilləkəni yalnız review məzmunu üçün",
+    "recommended_decision": "own_screen (Danış ekranının əsas rejimi)",
+    "why": "Bir ConversationEngine S1/S2/S4/S5-i birlikdə daşıyır. Expo Go-da nəticə 'Yoxlanmadı' olur, ona görə yazılı alternativ mütləqdir: VoiceMessageComposer, HoldToTalk və Field var. isSpoken() predikatı sonradan tanıma qoşulanda bütün yerləri birdən açır. 'Here you go!' strangerF səsində var."
+   },
+   {
+    "code": "S2",
+    "best_from": "dialogue (Soruş və tap, gizli məlumat); ekrandakı yeri arch-dan",
+    "recommended_decision": "mode_of_screen (Danış › Soruş və et), ayrıca ekran deyil",
+    "why": "Nümunələr 0 yeni səslə yoxlandı: girl-də 'It's on the table/in the bag/on the bed' və 'OK!' var. Lövhələr mövcuddur: DrawnScene room, ScenePlaceBoard, DragBoard. Pedaqogiya versiyası təxminən 30-40, memory versiyası təxminən 20 yeni sətir istəyir (təxmin). Ayrıca ekran 6-cı qabıq deməkdir."
+   },
+   {
+    "code": "S3",
+    "best_from": "arch (Söhbət ekranı); budaq səsləri ux-dan (0 yeni strangerF sətri)",
+    "recommended_decision": "own_screen (Söhbət), ən çox 3 növbə və 2 budaq",
+    "why": "Çoxnövbəli state ayrıca engine tələb edir (ChatThread və LiveChat var). Expo Go-da hər danışıq növbəsi yoxlanmamış olur, ona görə növbələr yazı və ya seçim ilə gedir. Proxy qoşulsa belə 20 sorğu/saat limiti var: 3 növbəli S3 3 sorğu yeyir. Bir tapşırıq bir nəticə verir, növbələr bir Outcome-a yığılır."
+   },
+   {
+    "code": "S4",
+    "best_from": "arch (Danış › Ötür; mənbə səsdir, transkript gizlidir) + pedaqogiyanın AZ→EN qadağası",
+    "recommended_decision": "mode_of_screen (Danış)",
+    "why": "Yalnız I→he/she keçidi var (B3 D5-dən sonra He's/She's). 'She wants tea' kimi öyrədilməmiş -s yoxdur. Yeni art lazım deyil. ux-un nənə versiyası yeni personaj artı tələb edir və tərcümə testinə çevrilmək riski daşıyır."
+   },
+   {
+    "code": "S5",
+    "best_from": "arch (Danış › Şəkildən danış, spec.source='scene')",
+    "recommended_decision": "mode_of_screen (Danış)",
+    "why": "Mövcud DrawnScene və PhotoCard istifadə olunur, qiymətləndirmə placeMistake/isAt qaydası ilə gedir. Ayrıca ekranın (memory, ux) texniki əsası yoxdur, idarəetmə S1 ilə eynidir."
+   },
+   {
+    "code": "S6",
+    "best_from": "dialogue NEW-2 (Başa düşmədim; mövcud bitişik sətirlər)",
+    "recommended_decision": "mode_of_screen (Söhbət › Düzəlt)",
+    "why": "'Hellohowareyou?' boy/strangerF, 'Hiwhat'syourname?' girl səsində var, 'Sorry? More slowly, please.' boy səsində var, yavaş təkrar üçün playAudioFile rate mövcuddur. Arch və pedaqogiya versiyaları yeni 'Sorry? Thirteen?' sətri istəyir."
+   },
+   {
+    "code": "L1",
+    "best_from": "ux (Dinlə və et; 'It's under the chair.' boy səsində var)",
+    "recommended_decision": "own_screen (Dinlə və et)",
+    "why": "0 yeni səs lazımdır, arch versiyası isə 1 yeni friend sətri istəyir. AudioPanel, SlowButton, ScenePlaceBoard və DragBoard var. Qiymətləndirmə deterministikdir: yer və əşya."
+   },
+   {
+    "code": "L2",
+    "best_from": "game (Hazırla və ver)",
+    "recommended_decision": "mode_of_screen (L1)",
+    "why": "0 yeni səs, sini və yemək ikonları TableArt-dan kodla çəkilir. 'Excuse me, three, please.' boy/narrator/strangerF, 'Anything else?' friend/narrator/strangerF səsində var. ux 1, arch 2, memory təxminən 5 yeni sətir istəyir."
+   },
+   {
+    "code": "L3",
+    "best_from": "pedagogy (ilk deyilən həmişə variantlar arasındadır, part-da ən çox 1, U2-dən) + arch spec.changes bayrağı",
+    "recommended_decision": "mode_of_screen (L1 › Son qərar)",
+    "why": "Yeni idarəetmə yoxdur, bir boolean spec kifayətdir. Fikir dəyişmə sətirləri azdır (dialogue bunu dürüst deyir), ona görə hər part-da 1 tapşırıq limiti real səs ehtiyatına uyğundur."
+   },
+   {
+    "code": "R1",
+    "best_from": "memory (Oxu və et; gələcək Plan rejimi üçün data yeri saxlanır)",
+    "recommended_decision": "own_screen (Oxu və et)",
+    "why": "0 səs, mini xəritə və lövhələr kodla çəkilir. MenuBoard, ProfileCard, FormSheet və ChatThread var. Arch versiyasında '+994 50 …' üç nöqtəsi göstərilir və bu qaydanı pozur."
+   },
+   {
+    "code": "R2",
+    "best_from": "arch (spec.sources[]>1, eliminasiya, qismən nəticə) + game-in məhdudiyyəti (məntiq ≤1 addım, hər mənbə ≤6 söz)",
+    "recommended_decision": "mode_of_screen (R1 › Detektiv)",
+    "why": "Lövhə və hərəkət R1 ilə eynidir. Qismən nəticə mövcud partial sistemi ilə yoxlanır (check-partial). ux-un ayrıca ekranı və onun nümunəsi yazılmamış narrator sətirlərinə əsaslanır."
+   },
+   {
+    "code": "R3",
+    "best_from": "memory/game/arch (drop, gələcək Plan yeri saxlanır)",
+    "recommended_decision": "drop (0 tapşırıq; ActEngine-də rejim yuvası saxlanır)",
+    "why": "U1-U6-da vaxt sözləri yoxdur. Dialogue versiyası Detektiv-in məzmun variantıdır və ayrıca rejim sayılmır, bu da məqbuldur."
+   },
+   {
+    "code": "W1",
+    "best_from": "arch (Yaz: Cavab yaz, İlk mesaj, Səsli mesaja cavab, W2, W3, Forma)",
+    "recommended_decision": "own_screen (Yaz)",
+    "why": "0 yeni səs. Field, ChatThread, FormSheet və VoiceMessageComposer var. Qiymətləndirmə gradeText və errorKinds ilə gedir. Memory-nin 8 rejimi W1-in payını təxminən 28%-ə qaldırır."
+   },
+   {
+    "code": "W2",
+    "best_from": "game (Lamirə kömək: B1-də yalnız praqmatik qaralama) + arch qaydası (qaralama heç vaxt cavab sayılmır)",
+    "recommended_decision": "mode_of_screen (Yaz)",
+    "why": "Səhv ingiliscə ekranda yalnız B3-dən sonra və review-da görünür. Yeni komponent lazım deyil, Field-ə başlanğıc mətn verilir."
+   },
+   {
+    "code": "W3",
+    "best_from": "arch (Yaz › Xəbər çatdır; 'He's at work.', kind pronoun/be/meaning)",
+    "recommended_decision": "mode_of_screen (Yaz)",
+    "why": "Mövcud errorKinds növləri birbaşa istifadə olunur, 0 səs lazımdır. Danışıq qardaşı S4 Ötür ilə eyni qiymətləndiricini paylaşır."
+   },
+   {
+    "code": "M1",
+    "best_from": "arch (D8 körpü sətirləri, ən çox 1 daşınan seçim, nəticədən asılı deyil)",
+    "recommended_decision": "scenario_layer",
+    "why": "Yeni nəticə, XP və state sistemi yoxdur, yalnız sıra və mətn var. Game-in Tanışlar store-u və memory-nin retention log-u əlavə risk yaradır."
+   },
+   {
+    "code": "P1",
+    "best_from": "arch (PronunciationSheet: RecorderHold + playAudioFile 1x/yavaş)",
+    "recommended_decision": "optional_practice (heç nə qeyd etmir)",
+    "why": "Expo Go-da tam işləyir: səs yazılır və lessonAudio.ts setPlaybackRate ilə 0.5-2x arasında çalınır. Bal verilmir, çünki transkript uyğunluğu tələffüz ölçüsü deyil."
+   },
+   {
+    "code": "NEW: isSpoken()+ScreenHost+pipeline override",
+    "best_from": "arch",
+    "recommended_decision": "qəbul et (V2-nin ilk texniki addımı)",
+    "why": "Bir predikat reviewSession.ts:28 (voice istisnası), mixedPractice, skills və designLesson-dakı səpələnmiş voice yoxlamalarını əvəz edir. Override regroup-dan sonra işləyir, eyni ID irəliləməni və review-u saxlayır."
+   },
+   {
+    "code": "NEW: Özünü dinlə (yoxlanmamış nəticədə öz səsi)",
+    "best_from": "ux NEW-3",
+    "recommended_decision": "qəbul et (ResultPanel-in 'unverified' halına əlavə)",
+    "why": "DesignLesson:972 artıq recording:true qaytarır, fayl var. Bir oynatma düyməsi kifayətdir və Expo Go-dakı əsas boşluğu dürüst doldurur."
+   },
+   {
+    "code": "NEW: Fakt hovuzu + Versiya pilləkəni",
+    "best_from": "memory NEW-2 + NEW-1",
+    "recommended_decision": "qəbul et, amma yalnız versiya seçimi kimi; pillə keçidi və intervallar (1/3/7/14/30) dəyişmir",
+    "why": "Manifest sources-dan faktların runtime seçimi yeni səs istəmir və review-da əzbərçiliyi azaldır. 'Köməklə düz pilləni saxlasın' çıxarılmalıdır."
+   },
+   {
+    "code": "NEW: Gizli variantlar",
+    "best_from": "dialogue NEW-6",
+    "recommended_decision": "qəbul et (spec.variants, mövcud səslərdən)",
+    "why": "Bir task ID-də 2-3 yazılmış sətir arasında seçim gedir, qiymətləndirmə deterministik qalır. Review-da nəticəyə hansı variantın düşdüyü yazılmalıdır."
+   },
+   {
+    "code": "NEW: Danışıq review-u yazılı əkiz ilə",
+    "best_from": "dialogue NEW-3 (memory NEW-3-dən ucuz)",
+    "recommended_decision": "pilot (U6), skill hesabı qərarı əvvəlcədən",
+    "why": "Voice tapşırıqları review-dan çıxdığı üçün speaking heç təkrarlanmır. Yazılı əkiz bunu miqrasiyasız həll edir. Memory-nin 568→714 genişlənməsi registerFinishedLessons miqrasiyası tələb edir."
+   },
+   {
+    "code": "NEW: Canon və səs-rol yoxlayıcısı (scripts/check-canon.cjs)",
+    "best_from": "dialogue NEW-5 + game-in tapdığı voice-role xətaları",
+    "recommended_decision": "qəbul et (yalnız skript, tətbiq kodu deyil)",
+    "why": "Mövcud check-*.cjs ailəsinə uyğundur. u4d2a_c14, u5d3_c11, u6d6_c11 kimi real xətaları tutur. Yenidən səs yazdırma ayrıca büdcə tələb edir."
+   },
+   {
+    "code": "NEW: Klaviatura diktəsi ipucu",
+    "best_from": "ux NEW-6",
+    "recommended_decision": "qəbul et (yalnız i18n mətni)",
+    "why": "Telefonun OS diktəsi Expo Go-da işləyir və mətni yazı yolu ilə qayda qraderinə verir. Kod xərci 0-dır. Bu yol writing kimi qeyd olunur, speaking kimi yox."
+   },
+   {
+    "code": "NEW: Nəticə anı / Telefonum",
+    "best_from": "game",
+    "recommended_decision": "təxirə sal (Mərhələ 2)",
+    "why": "Hər tapşırığa animasiya və art lazımdır, Tanışlar isə ikinci daimi irəliləmə store-u yaradır. Pilotun texniki riskini artırır."
+   }
+  ],
+  "recommended_screen_count": "5 öyrənən ekranı: Danış (S1, S2, S4, S5 rejimləri), Söhbət (S3, S6), Dinlə və et (L1-L3), Oxu və et (R1, R2), Yaz (W1-W3). Hamısı 2 mühərrikdə işləyir (ConversationEngine və ActEngine), üstündə bir ScreenHost; M1 ssenari qatıdır, P1 könüllü sheet-dir. 6-cı ekran (Soruş və et ayrıca) yalnız U6 pilotunda Danış rejimləri öyrənən üçün qarışıq olarsa açılmalıdır. 8-10 ekran (ux) xərc baxımından əsassızdır.",
+  "problems": "1) Kodla bağlı səhv iddialar. pedagogy, ux və dialogue jest testləri vəd edir, amma package.json-da jest yoxdur (devDeps yalnız @types/react və typescript). Yoxlamalar scripts/check-*.cjs ilə gedir. Game, memory və arch bunu düz deyir. pedagogy ortaq komponent kimi HelpSheet və ActionCards göstərir, amma src/components/design-da belə komponent yoxdur (LessonSheets.tsx-də ExplainSheet və ResultPanel var).\n2) Səs iddiaları manifestə uyğun gəlmir. ux R2 nümunəsində 'narrator ilə hamısı var' deyilir, amma 'My umbrella is red. It's in my bag.', 'Where's my umbrella? It's red.' və '...It's black.' audio_manifest.json-da yoxdur, yəni yeni səs lazımdır. dialogue NEW-4 0 yeni səs sayır, amma 'Where's my umbrella?' yalnız narrator və strangerF səsindədir, girl-də yoxdur, deməli 1 yeni sətir lazımdır. arch S3 review üçün '3 boy yazısı'nı artıq hesablayır: məsələn 'What's this?' boy-da var.\n3) Qayda pozuntuları (üç nöqtə göstərmək). arch R1 nümunəsi öyrənənə '+994 50 …' göstərir. ux NEW-1 review sətri 'Four, five… Sorry! Four, zero, one.' transkript göstərilərsə '…' çıxarır.\n4) Öyrədilməmiş ingiliscə riski. dialogue NEW-7-dəki 'I'm from X, but I live in Baku.' cümləsində 'but' U3 tapşırıqlarında yalnız qəbul regex-ində var (u3 tasks pattern), öyrədilən mətndə yoxdur. Model kimi göstərilməzdən əvvəl check-taught ilə yoxlanmalıdır. ux S4 nənə vasitəçiliyi yeni art tələb edir və AZ baloncuğu tərcümə testinə çevrilə bilər.\n5) Expo Go reallığı, bütün kataloqlara aiddir. Speaking payı 175-200 planlaşdırılır, amma DesignLesson.tsx:972 hər yazını 'unverified' edir, recognizeRecording yalnız PacketLesson.tsx:285-də çağırılır, EXPO_PUBLIC_SPEECH_PROXY_URL isə qurulmayıb. Yəni planlanan speaking nəticələrinin hamısı 'Yoxlanmadı' olacaq. Proxy pilotdur: F0, 1 eyni vaxtda sorğu, 20 s, 2 MiB, istifadəçi başına 20 sorğu/saat, Supabase girişi tələb olunur. 3 növbəli S3 3 sorğu yeyir. Production deyil və tələffüz qiymətləndirmir.\n6) Review. reviewSession.ts:28 voice tapşırıqlarını review-dan çıxarır. Danışıqlı review təklifləri (pedagogy NEW-2, memory NEW-3, dialogue NEW-3) bu sətri dəyişməlidir: arch-ın isSpoken() predikatı ilə. memory NEW-3 hovuzu 568-dən 714-ə qaldırır və registerFinishedLessons miqrasiyası istəyir.\n7) Interval və keçid qaydalarına toxunma. memory NEW-1-dəki 'Köməklə düz pilləni saxlasın' pillə keçid qaydasını dəyişir, bu qadağandır, çıxarılmalıdır. Xal, XP, bonus və 1/3/7/14/30 intervallarını açıq şəkildə dəyişən kataloq tapılmadı.\n8) Balans və rəngarənglik. memory-də W1 təxminən 28%-dir (writing 179) və reading 124-ə düşür. pedagogy 'ekran ≤25%' qaydasını təklif edir, digər kataloqlar 20-30% işlədir, qayda vahid deyil.\n9) Xərc riskləri. ux 10 ekran və 3 mühərrik təklif edir, ən bahalısıdır. game Nəticə anı hər tapşırığa animasiya, Telefonum/Tanışlar isə ikinci daimi store gətirir. pedagogy-nin səs-küy loop-u iki eyni vaxtlı expo-audio player istəyir və sınanmayıb; səhv formalı səslərin silinməsi geri qaytarılmır. dialogue NEW-5 canon düzəlişləri (Elvin/Mark, 20/34, 55/60) köhnə sətirləri yenidən yazdırmaq deməkdir və bu xərc sayılmayıb. pedagogy S2 təxminən 30-40, memory S2 təxminən 20 yeni sətir istəyir (təxmin).\n10) Task ID-lər. Kataloqlarda verilən bütün ID-lər audit/tasks_u*.json-da tapıldı, arch-ın u3d5a_c09t-si də daxil. Mövcud olmayan ID yoxdur. Pilot u6d2_c07 düzdür: Tessa İloradan soruşur.\n11) Yoxlanmamış iddia: arch-dakı '1843 fayl, 44 MB' bundle rəqəmi yoxlanmayıb."
+ }
+]

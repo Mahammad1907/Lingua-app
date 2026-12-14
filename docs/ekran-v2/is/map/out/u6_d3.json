@@ -1,0 +1,508 @@
+[
+ {
+  "id": "u6d3_c03",
+  "goal": "“I like apples.” cümləsini eşidib danışanın hansı meyvəni sevdiyini anlamaq (like — sevmək).",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Bazarda bir xanım piştaxtaya baxıb nəsə deyir.\nDinlə və satıcıya onun istədiyi qutunu göstər.",
+  "learner_action": "Səsi dinləyir və piştaxtadakı üç meyvə qutusundan (alma, portağal, banan) düzgününə toxunur.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Oh! I like apples.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Oh, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Satıcı almaları xanımın torbasına qoyur, xanım “Oh, thanks!” deyir. Transkript açılır: “Oh! I like apples.” Başqa qutu seçilsə: Səhv (kind hearing), izah: like — sevirəm, sonra gələn söz meyvədir.",
+  "new_audio": [],
+  "visual": "mövcud: meyvə emojiləri (🍎🍊🍌), Dinlə/Yavaş düymələri, ResultPanel | yeni: U6 mövzu səhnəsi — bazar piştaxtası, 3 toxunma yeri (kodla, əvvəl maket)",
+  "komek": [
+   "İpucu: like — “sevirəm”. Ondan sonra gələn söz meyvənin adıdır.",
+   "Hədəfləri azalt: banan qutusu çıxır, alma və portağal qalır.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Ofisin mətbəxində bir xanım meyvə qabına baxır.\nDinlə və ona uyğun meyvəyə toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Oh! I like oranges.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Oh, thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (başqa adsız xanım), yer (ofis mətbəxi), fakt (portağal)"
+  },
+  "reason": "Köhnə tapşırıq məna variantlarından seçim idi (Duolingo tipli). İndi eşitdiyini hərəkətlə göstərir: düz qutuya toxunur, transkript yalnız sonra açılır. Bacarıq dinləmə qalır.",
+  "risk": "Köhnə tapşırıqda danışan Tessa idi, amma səs strangerF-dir; friend-də bu sətir yoxdur. Yeni səs yazmamaq üçün danışan adsız xanım oldu (səs = kimlik qorunur). Yalnız meyvə adını tutmaq da düz cavab verə bilər: köhnə “Can I have / It's” fərqi itir. Banan c07-dən əvvəl yalnız şəkil kimi görünür (ingiliscə yoxdur)."
+ },
+ {
+  "id": "u6d3_c05",
+  "goal": "Bir meyvənin nə olduğunu a/an ilə demək: “It's an orange.” (sait səsdən əvvəl an; It's orange — rəngdir).",
+  "screen": "S1",
+  "mode": "S1.sekil",
+  "skill": "speaking",
+  "situation_az": "İlora kağız torbaya bir meyvə qoydu. Tessa görmədi.\nSən torbaya baxdın. Tessa soruşur.",
+  "learner_action": "Torbadakı meyvənin şəklini yalnız özü görür və Tessaya səslə onun nə olduğunu deyir.",
+  "accepted": [
+   "It's an orange.",
+   "It is an orange.",
+   "An orange."
+  ],
+  "partner_lines": [
+   {
+    "role": "friend",
+    "text": "What's this?",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "Oh, nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Tessa torbanı açır, portağalı görür və “Oh, nice!” deyir. “It's a orange.” → Səhv (kind article): sait səsdən əvvəl an. “It's orange.” → Səhv (kind article): bu, rəngdir, meyvə an orange-dir.",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard (torba və içində portağal, yalnız öyrənənə), meyvə emojisi 🍊, HoldToTalk | yeni: “tərəf-müqabil görmür” kartı (kataloq §3.1)",
+  "komek": [
+   "İpucu: Bir meyvədən danışırsan. Adı sait səslə başlayır: a, yoxsa an?",
+   "İlk söz: It's",
+   "Nümunə və səs: It's an orange. (girl, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Ofisdə masanda bir meyvə var.\nLamir uzaqdadır, yaxşı görmür. O soruşur.",
+   "accepted": [
+    "It's an apple.",
+    "It is an apple.",
+    "An apple."
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "What's this?",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "OK! 😄",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Lamir), yer (ofis), fakt (alma)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Lamirə bir meyvənin çox yaxın şəklini göndərdin.\nO yazır. Cavab ver.",
+   "accepted": [
+    "It's an apple.",
+    "It is an apple.",
+    "An apple."
+   ],
+   "shown_english": [
+    "What's this?"
+   ]
+  },
+  "reason": "Köhnə “Söhbəti tamamla” 3 variantdan seçim idi. Söhbət üz-üzədir → Danış. Şəkildən de rejimində meyvəni yalnız öyrənən görür: real məlumat boşluğu var, cümləni (a/an ilə) özü qurur.",
+  "risk": "Bacarıq oxudan danışığa keçir (U6-da oxu azalmalıdır, §8). Qısa “An orange.” də qəbul olunur (an saxlanılır). Proxy olmadan nəticə Yoxlanmadı ola bilər, yazılı yol var. fərziyyə Q1 (yazılı əkiz)."
+ },
+ {
+  "id": "u6d3_c06",
+  "goal": "“Do you like apples?” sualına özün haqqında do ilə qısa cavab vermək: Yes, I do. / No, I don't.",
+  "screen": "S1",
+  "mode": "S1.ozun",
+  "skill": "speaking",
+  "situation_az": "Bazarda Tessa meyvə alır və səndən soruşur.\nÖz fikrini de.",
+  "learner_action": "Tessanın sualını dinləyir və öz həqiqi və ya uydurma cavabını səslə deyir: qısa cavab, istəsə tam cümlə ilə.",
+  "accepted": [
+   "Yes, I do.",
+   "Yes, I do. I like apples.",
+   "I like apples.",
+   "No, I don't.",
+   "No, I don't. I don't like apples.",
+   "I don't like apples."
+  ],
+  "partner_lines": [
+   {
+    "role": "friend",
+    "text": "Do you like apples?",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Tessa “OK!” deyir və cavaba görə səbətinə sənin üçün alma qoyur və ya qoymur. “Yes, I like.” → Səhv (kind do); “I am like apples.” → Səhv (kind be); hə və yox bir yerdə → Səhv (kind reply).",
+  "new_audio": [],
+  "visual": "mövcud: tərəf-müqabil kartı (Tessa), meyvə emojisi 🍎, HoldToTalk | yeni: yoxdur (U6 bazar səhnəsi fon kimi)",
+  "komek": [
+   "İpucu: Sual Do ilə başlayır. Qısa cavabda da do işlənir.",
+   "İlk söz: Yes, və ya No,",
+   "Nümunə və səs: Yes, I do. I like apples. (narrator, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Mağazada Lamir meyvə alır və səndən soruşur.\nÖz fikrini de.",
+   "accepted": [
+    "Yes, I do.",
+    "Yes, I do. I like oranges.",
+    "I like oranges.",
+    "No, I don't.",
+    "No, I don't. I don't like oranges.",
+    "I don't like oranges."
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Do you like oranges?",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Lamir), yer (mağaza), fakt (portağal)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Axşam İlora sənə yazır.\nÖz fikrini yaz.",
+   "accepted": [
+    "Yes, I do.",
+    "Yes, I do. I like lemons.",
+    "I like lemons.",
+    "No, I don't.",
+    "No, I don't. I don't like lemons.",
+    "I don't like lemons."
+   ],
+   "shown_english": [
+    "Do you like lemons?"
+   ]
+  },
+  "reason": "Köhnə tapşırıq artıq üz-üzə danışıq idi. Özün haqqında rejimi: istənilən həqiqi və ya uydurma cavab qəbul olunur, situasiya cavabı vermir. Tessanın sətri onun öz səsi (friend) ilə gəlir.",
+  "risk": "Köhnə səs strangerF idi (Tessa); friend-də “Do you like apples?” və “OK!” var — pulsuz düzəliş. Proxy olmadan Yoxlanmadı ola bilər, yazılı yol var. fərziyyə Q1 (yazılı əkiz)."
+ },
+ {
+  "id": "u6d3_c07",
+  "goal": "Ümumiyyətlə sevəndə düz cümlə: “I like bananas.” — like ilə am yox, the yox, meyvə cəmdə.",
+  "screen": "W1",
+  "mode": "W1.qaralama",
+  "skill": "writing",
+  "situation_az": "İlora bazardan Lamirə şəkil və mesaj göndərir.\nMesajda bir səhv var. Düzəlt və göndər.",
+  "learner_action": "İloranın qaralamasını oxuyur, səhvi tapır və düzgün mesajı sahəyə yazıb göndərir.",
+  "accepted": [
+   "I like bananas."
+  ],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "Oh, nice! 😄",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "I am like bananas."
+  ],
+  "action_result": "Mesaj banan şəkli ilə göndərilir, Lamir “Oh, nice! 😄” yazır. Qaralama dəyişməsə → Səhv (kind be); “I like the bananas.” → Səhv (kind article); “I like banana.” → Səhv (kind plural).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, meyvə emojisi 🍌 (şəkil kartı) | yeni: qaralama (draft) sahəsi və onun yoxlayıcısı",
+  "komek": [
+   "İpucu: like özü “sevirəm” deməkdir. Ondan əvvəl başqa söz lazımdırmı?",
+   "İlk söz: I",
+   "Nümunə və səs: I like bananas. (narrator, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Lamir Tessaya şəkil və mesaj göndərir.\nMesajda bir səhv var. Düzəlt və göndər.",
+   "accepted": [
+    "I like oranges."
+   ],
+   "partner_lines": [
+    {
+     "role": "friend",
+     "text": "Oh, nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "I am like oranges."
+   ],
+   "change": "adam (Lamir yazır, Tessa alır), fakt (portağal)"
+  },
+  "reason": "Köhnə “Düz cümləni seç” 3 variantlı seçim idi. Qaralamanı düzəlt rejimində öyrənən səhvi özü tapır və düz cümləni özü yazır; tərcümə yoxdur, məna qaralamadadır.",
+  "risk": "Bacarıq oxudan yazıya keçir. fərziyyə Q9: U3+ dərsdə W1.qaralama ≤1 — bu dərs günündə yeganədir. Qaralama səslənmir, emoji yoxdur. Kanon: İlora banan sevir (köhnə c07 ilə eyni), Lamir portağal sevir (pool b6_d3_p4 ilə uyğun). Yeni draft yoxlayıcısı lazımdır."
+ },
+ {
+  "id": "u6d3_c08",
+  "goal": "Qısa söhbətin axınını anlamaq: sual → “No, I don't.” → yeni təklif → seçim; son nəticəni tapmaq.",
+  "screen": "L1",
+  "mode": "L1.hazirla",
+  "skill": "listening",
+  "situation_az": "İlora qonşusu üçün meyvə alır, ona zəng edir.\nDinlə və qonşunun torbasına düz meyvəni qoy.",
+  "learner_action": "Telefon söhbətini dinləyir və alma, portağal, banan arasından qonşunun seçdiyini torbaya sürüşdürür, sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Do you like oranges?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "No, I don't.",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Apples or bananas?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "I like apples.",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Torba bağlanır, İlora “Thanks!” deyir, transkript açılır. Portağal qoyulsa: Səhv — qonşu birinci təklifə “No, I don't.” dedi. Banan qoyulsa: Səhv — o, almanı seçdi.",
+  "new_audio": [],
+  "visual": "mövcud: CallPanel (telefon görünüşü), SortBoard / tray, meyvə emojiləri (🍎🍊🍌) | yeni: torba hədəfi (kodla)",
+  "komek": [
+   "İpucu: Söhbətdə iki sual var. Son cavaba diqqət et.",
+   "Hədəfləri azalt: banan çıxır, alma və portağal qalır.",
+   "Mətni göstər: söhbətin transkripti açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Ofisdə Lamir iş yoldaşına meyvə təklif edir.\nDinlə və onun boşqabına düz meyvəni qoy.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Do you like apples?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "No, I don't.",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Oranges or lemons?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Oh! I like oranges.",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "OK! 😄",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Lamir və adsız iş yoldaşı), yer (ofis), fakt (portağal seçilir)"
+  },
+  "reason": "Köhnə “Söhbəti sırala” balon sıralaması idi (Duolingo tipli). İndi söhbəti dinləyib nəticəyə görə hərəkət edir: nəyin rədd edildiyini və nəyin seçildiyini anlamalıdır. U6-da dinləmə payı artır (§8).",
+  "risk": "Bacarıq oxudan dinləməyə keçir. Köhnə söhbət İlora–Tessa idi və yazılmamış sətirlər (“Oranges?”, “Yes! I like oranges.”) lazım olardı; yeni səs yazmamaq üçün mövcud sətirlər işlənir, cavab verən adsız qonşudur (strangerF). Tessanın banan faktı burada işlənmir: köhnə c08 (sevmir) ilə pool b6_d3_p4 (sevir) ziddir — kanon gözləyir."
+ },
+ {
+  "id": "u6d3_c09",
+  "goal": "Suala uyğun qısa cavab növünü tanımaq: Do you like — No, I don't; Is this your bag — Yes, it is; seçim sualı — seçilən şey.",
+  "screen": "R1",
+  "mode": "R1.cavabsiz",
+  "skill": "reading",
+  "situation_az": "Tessa Lamirə üç sual yazıb. Lamir ikisinə cavab verib.\nCavabsız qalan suala toxun.",
+  "learner_action": "Çatı oxuyur, Lamirin hər cavabını uyğun suala bağlayır və cavabsız qalan sualın balonuna toxunur.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Do you like bananas?",
+   "Is this your bag?",
+   "Apples or oranges?",
+   "No, I don't.",
+   "Apples, please."
+  ],
+  "action_result": "“Is this your bag?” balonu işıqlanır, Lamir yeni mesaj yazır: “Yes, it is.” “Do you like bananas?” seçilsə: Səhv (kind reply) — “No, I don't.” Do sualının cavabıdır.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline (çat balonları), çanta şəkli (PhotoCard), ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Hər cavabın əvvəlinə bax. Do sualına da cavabda do gəlir.",
+   "Hədəfləri azalt: “Apples or oranges?” çıxır, iki sual qalır.",
+   "Açar sözün mənası: I don't — “Do you like” sualına “yox” cavabı."
+  ],
+  "review_variant": {
+   "situation_az": "Lamir İloraya üç sual yazıb. İlora ikisinə cavab verib.\nCavabsız qalan suala toxun.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Bananas or apples?",
+    "Do you like oranges?",
+    "What's this?",
+    "Bananas, please.",
+    "It's an apple."
+   ],
+   "change": "adam (Lamir soruşur, İlora cavab verir), fakt (suallar və cavablar başqadır; tələ: “It's an apple.” almadan danışır, amma “What's this?” sualının cavabıdır)"
+  },
+  "reason": "Köhnə “Söhbət” cavab cütləşdirmə idi (match). Cavabsız qalan rejimində öyrənən hər cavabı suala özü bağlamalıdır; “No, I don't.” tələsi do/is fərqini yoxlayır. Dərsdə oxu tapşırığı qalır (dərsdə 4 bacarıq, §8).",
+  "risk": "Kataloq cədvəlinə görə üz-üzə cavab Danış olardı; bu dərsdə danışıq artıq 3-dür və oxu 4-dən 1-ə enir, ona görə kanal mesaja çevrildi (Oxu və et). Cavabdan əvvəl səs yoxdur. Kanon: Lamir banan sevmir (pool b6_d3_p4 ilə uyğun), İlora banan seçir (c07 ilə uyğun)."
+ },
+ {
+  "id": "u6d3_c10",
+  "goal": "Mesajda “Do you like lemons?” sualına mənfi qısa cavab yazmaq: No, I don't.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Lamir kafedədir, sənə də çay alacaq. O yazır.\nZövqün kartda görünür. Cavab yaz.",
+  "learner_action": "Lamirin mesajını oxuyur, öz zövq kartına baxır (🍋 👎) və cavabı yazıb göndərir.",
+  "accepted": [
+   "No, I don't.",
+   "No, I don't like lemons.",
+   "No, I don't. I don't like lemons.",
+   "I don't like lemons."
+  ],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "Hi! I'm at the cafe. Do you like lemons? 🍋",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Oh, OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Hi! I'm at the cafe. Do you like lemons? 🍋"
+  ],
+  "action_result": "Lamir “Oh, OK!” yazır, sifariş kartında limon üstündən xətt çəkilir. “Yes” ilə başlasa: Situasiyaya uyğun deyil (kartda 👎). “No, I not.” → Səhv (kind do); “I am not like lemons.” → Səhv (kind be).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, emoji 🍋 | yeni: kiçik zövq kartı (meyvə + 👍/👎 ikonları, kodla)",
+  "komek": [
+   "İpucu: Sual Do ilə başlayır. “Yox” cavabında da do işlənir.",
+   "İlk söz: No,",
+   "Nümunə və səs: No, I don't. (girl, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Axşam İlora sənə meyvə gətirmək istəyir. O yazır.\nZövqün kartda görünür. Cavab yaz.",
+   "accepted": [
+    "No, I don't.",
+    "No, I don't like bananas.",
+    "No, I don't. I don't like bananas.",
+    "I don't like bananas."
+   ],
+   "partner_lines": [
+    {
+     "role": "girl",
+     "text": "Hi! Do you like bananas? 🍌",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "Oh, OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "Hi! Do you like bananas? 🍌"
+   ],
+   "change": "adam (İlora), fakt (banan), vaxt (axşam)"
+  },
+  "reason": "Köhnə tapşırıq artıq mesaj idi (write). Mesaj → yaz, kafel yoxdur. Zövq faktı ikonla verilir, situasiyada cavab cümləsi və onun tərcüməsi yoxdur.",
+  "risk": "Köhnə situasiya “Sən limon sevmirsən” deyirdi (cavabın tərcüməsinə yaxın); indi fakt ikonla verilir — kiçik yeni art (zövq kartı). Qısa quru “No.” qəbul siyahısında yoxdur (BOLME_6 səhv siyahısı)."
+ },
+ {
+  "id": "u6d3_c11",
+  "goal": "“yoxsa” sualına (Apples or bananas?) hə/yox ilə yox, seçdiyin şeyi please ilə demək.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Bazarda İlora meyvə alır və səndən soruşur.\nSeç və cavab ver.",
+  "learner_action": "İloranın sualını dinləyir, iki meyvədən birini özü seçir və səslə nəzakətlə deyir.",
+  "accepted": [
+   "Apples, please.",
+   "Bananas, please."
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Apples or bananas?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İlora “OK!” deyir və seçilən meyvəni torbaya qoyur. “Yes.” və ya “Yes, please.” → Səhv (kind reply): bu, seçim sualıdır. “Apple, please.” → Səhv (kind plural).",
+  "new_audio": [],
+  "visual": "mövcud: tərəf-müqabil kartı (İlora), meyvə emojiləri (🍎🍌), HoldToTalk | yeni: yoxdur (U6 bazar səhnəsi fon kimi)",
+  "komek": [
+   "İpucu: Bu, hə/yox sualı deyil. Birini seç, sonda nəzakət sözü de.",
+   "İlk söz: Apples, və ya Bananas,",
+   "Nümunə və səs: Apples, please. (narrator, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Mağazada Tessa meyvə alır və səndən soruşur.\nSeç və cavab ver.",
+   "accepted": [
+    "Apples, please.",
+    "Oranges, please."
+   ],
+   "partner_lines": [
+    {
+     "role": "friend",
+     "text": "Apples or oranges?",
+     "existing": true
+    },
+    {
+     "role": "friend",
+     "text": "OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Tessa), yer (mağaza), fakt (portağal seçimi)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Lamir mağazadan sənə yazır.\nSeç və cavab yaz.",
+   "accepted": [
+    "Oranges, please.",
+    "Lemons, please."
+   ],
+   "shown_english": [
+    "Oranges or lemons?"
+   ]
+  },
+  "reason": "Köhnə tapşırıq artıq üz-üzə danışıq idi. İloranın sətri onun öz səsi (girl) ilə gəlir. Seçim öyrənəninkidir: situasiya meyvəni təyin etmir, cavabı vermir.",
+  "risk": "Köhnə səs strangerF idi (İlora); girl-də “Apples or bananas?” və “OK!” var — pulsuz düzəliş. Köhnə situasiya almanı təyin edirdi; indi iki seçim də düzdür (S1.cavab, hər seçim düz). Proxy olmadan Yoxlanmadı ola bilər, yazılı yol var. fərziyyə Q1 (yazılı əkiz)."
+ }
+]

@@ -1,0 +1,727 @@
+[
+ {
+  "id": "u4d6_c03",
+  "goal": "old (yaşlı) sözünü yaş soruşan How old və yaş deyən I'm twenty-five ilə qarışdırmadan oxuyub anlamaq.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Ad günü şəklində dörd nəfər var.\nHər balonu oxu və onu deyən adama ver.",
+  "learner_action": "Üç danışıq balonunu oxuyur və hər birini şəkildəki düz adama sürükləyir: qonaq qadın, onun yaşlı babası, İlora, 25 şamlı tortun yanında Lamir.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "My grandfather is old.",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "How old are you?",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "I'm twenty-five.",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "My grandfather is old.",
+   "How old are you?",
+   "I'm twenty-five."
+  ],
+  "action_result": "Balonlar adamların üstünə yapışır. Düz olanda hər sətir öz səsi ilə səslənir (yalnız cavabdan sonra). Baba balonu babanın özünə və ya 25 balonu babaya verilsə: kind meaning, izah “old — yaşlı, yaşı rəqəm deyir”.",
+  "new_audio": [],
+  "visual": "mövcud: PersonDot (NewTaskScreens.tsx:22), ResultPanel | yeni: U4 ad günü səhnəsi (qonaq qadın, yaşlı baba, İlora, 25 şamlı tortla Lamir), balon kartları üçün give lövhəsi",
+  "komek": [
+   "İpucu: Babası haqqında danışan adam babanın özü deyil.",
+   "Hədəfləri azalt: 4 adamdan 2-si qalır.",
+   "Açar sözün mənası: old — yaşlı."
+  ],
+  "review_variant": {
+   "situation_az": "Kursda ad günüdür, yoldaşın nənəsinin şəklini göstərir.\nHər balonu oxu və onu deyən adama ver.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "My grandmother is old.",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Is this your grandmother?",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Hello! I'm thirty.",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "My grandmother is old.",
+    "Is this your grandmother?",
+    "Hello! I'm thirty."
+   ],
+   "change": "adam (baba → nənə; 25 yaşlı Lamir → 30 şamlı tortla adsız qonaq kişi), yer (kurs). Hədəflər: yoldaş qadın, nənəsinin şəkli, Lamir, qonaq kişi."
+  },
+  "reason": "Köhnə “Kim nə dedi?” tərcümə cütləşdirməsi idi (kataloq §4: Kim nə dedi → Oxu və et). İndi tərcümə yoxdur: mətni oxuyub balonu adama verir, old ilə yaş rəqəmini səhnədə ayırır.",
+  "risk": "Baba yayındırıcıdır, təsadüfi düz 1/24. Lamirin 25 yaşı köhnə tapşırığın faktıdır (kanon gözləyir, fərziyyə Q5). Tessa əvəzinə adsız qonaq qadın: köhnə sətir strangerF səsindədir, səs = kimlik qorunur, yeni səs 0. How old is he? hələ öyrədilməyib (c04), ona görə yalnız How old are you? işlənir. Review-da İloranın yaşı (köhnə “I'm thirty.” girl) işlədilmir, kanon ziddiyyəti yaratmasın deyə."
+ },
+ {
+  "id": "u4d6_c05",
+  "goal": "How old is he? sualını eşidib onun yaşı soruşduğunu (adı və ya ölkəni yox) və kim haqqında olduğunu anlamaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Ad günündə bir qonaq Tessanın şəkillərinə baxır.\nDinlə: o kimi və nəyi soruşur?\nŞəklə, sonra kartda o sahəyə toxun.",
+  "learner_action": "Səsi dinləyir, Tessanın üç şəklindən (oğlu, qızı, əri) birinə, sonra profil kartında Ad / Yaş / Ölkə sahələrindən birinə toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "Is this your son? How old is he?",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz olanda oğlunun şəkli böyüyür, kartda Yaş sahəsi narıncı yanır (rəqəm göstərilmir), transkript açılır. Ad sahəsi seçilsə: kind hearing, “Səsdə name yoxdur, old var”. Qızının şəkli seçilsə: kind hearing.",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard, ProfileCard (NewTaskScreens.tsx:366), SoundButton, SlowButton | yeni: U4 ailə albomu səhifəsi (Tessanın oğlu, qızı, əri)",
+  "komek": [
+   "İpucu: Sualın ikinci hissəsindəki ikinci sözə qulaq as.",
+   "Hədəfləri azalt: 2 şəkil və 2 sahə qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Kurs yoldaşın sənin telefonundakı şəklə baxır.\nDinlə: o hansı məlumatları soruşur?\nKartda o iki sahəyə toxun.",
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Who's he? How old is he?",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (qonaq kişi → kurs yoldaşı qadın), fakt (sual: kim + yaş; kartda 4 sahədən 2-si: Kim, Ad, Yaş, Ölkə)"
+  },
+  "reason": "Köhnə “Dinlə və anla” Azərbaycanca məna variantlarından seçim idi. İndi eşitdiyinə görə albomda hərəkət edir: kimi və hansı məlumatı soruşduğunu kartda göstərir. Dinləmə bacarığı qalır.",
+  "risk": "İki addımlı toxunuş, təsadüfi düz 1/9. Köhnədə İlora soruşurdu, amma sətir strangerM səsindədir: soruşan adsız qonaq kişi oldu (səs = kimlik), yeni səs 0. Tessanın uşaqlarının yaşı verilmir (fərziyyə Q5)."
+ },
+ {
+  "id": "u4d6_c14",
+  "goal": "Kişi haqqında yaş sualını (How old is he?) mesajda düz söz sırası ilə yazmaq.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Kurs yoldaşın çatda kiçik oğlunun şəklini göndərir.\nOnun yaşını bilmək istəyirsən. Cavab yaz.",
+  "learner_action": "Klaviatura ilə yoldaşına uşağın yaşını soruşan mesaj yazıb göndərir.",
+  "accepted": [
+   "How old is he?",
+   "How old is your son?",
+   "Oh, nice! How old is he?"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "This is my son."
+  ],
+  "action_result": "Mesaj göndərilir, yoldaş mətnlə cavab yazır: “Ten! 😊” (səs yoxdur). “How old he is?” → kind question; “How old are you?” → kind pronoun.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, PhotoCard (from/shows), Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Bu dərsin yaş sualını xatırla: kişi haqqında soruşursan.",
+   "İlk söz: How",
+   "Nümunə və səs: How old is he? (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Qonşun çatda babasının şəklini göndərir.\nOnun yaşını bilmək istəyirsən. Cavab yaz.",
+   "accepted": [
+    "How old is he?",
+    "How old is your grandfather?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "This is my grandfather."
+   ],
+   "change": "adam (yoldaşın oğlu → qonşunun babası)"
+  },
+  "reason": "Köhnə kafelli “Sualı qur” idi. Mesaj kanalıdır → Yaz, Cavab yaz; kafel yoxdur, sualı özü yazır.",
+  "risk": "Tessa əvəzinə adsız kurs yoldaşı: Tessanın oğlunun yaşı kanonda yoxdur, cavab balonu yeni fakt yaratmasın deyə (fərziyyə Q5). U4-də söz bankı yoxdur (fərziyyə Q20 yalnız U1–U2)."
+ },
+ {
+  "id": "u4d6_c17",
+  "goal": "Üz-üzə başqasının qardaşının yaşını How old is he? ilə soruşmaq (How old are you? və How old he is? yox).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Ad günündə bir qadın telefonda şəkil göstərir.\nŞəkildəki kişinin yaşını bilmək istəyirsən.",
+  "learner_action": "Qadının sözünü dinləyir və mikrofonla ona yaş sualı verir (və ya “Yazaraq cavab ver” ilə yazır).",
+  "accepted": [
+   "How old is he?",
+   "How old is your brother?",
+   "Oh, nice! How old is he?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "This is my brother.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "He's thirty.",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "This is my brother."
+  ],
+  "action_result": "Qadın cavab verir: “He's thirty.” Şəkildə qardaşın yanında 30 nişanı çıxır. “How old are you?” → kind pronoun; “How old he is?” → kind question.",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard / CallPanel (parts.tsx), PhotoCard, HoldToTalk | yeni: U4 ad günü səhnəsində qonaq qadın",
+  "komek": [
+   "İpucu: Sən haqqında yox, şəkildəki kişi haqqında soruşursan.",
+   "İlk söz: How",
+   "Nümunə və səs: How old is he? (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Kursda yoldaşın babasının şəklini göstərir.\nOnun yaşını bilmək istəyirsən.",
+   "accepted": [
+    "How old is he?",
+    "How old is your grandfather?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "My grandfather is old.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Sixty!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "My grandfather is old."
+   ],
+   "change": "adam (qardaş → baba), yer (ad günü → kurs), fakt (30 → 60)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kurs yoldaşın çatda qardaşının şəklini göndərir.\nOnun yaşını bilmək istəyirsən. Cavab yaz.",
+   "accepted": [
+    "How old is he?",
+    "How old is your brother?"
+   ],
+   "shown_english": [
+    "This is my brother."
+   ]
+  },
+  "reason": "Köhnə “Düz sualı seç” hazır suallardan seçim idi. Üz-üzə situasiyadır → Danış, Cavab ver: sualı özü qurur və deyir. Oxu azalır, danışıq artır (U4 hədəfi 32/27/26/25).",
+  "risk": "Tessa əvəzinə adsız qonaq qadın: Tessanın qardaşının yaşı kanonda ziddiyyətlidir (20 / 34), yeni fakt yaratmırıq (fərziyyə Q5). Yazılı əkiz fərziyyə Q1. Proxy olmadan danışıq Yoxlanmadı olur (Q2)."
+ },
+ {
+  "id": "u4d6_c16",
+  "goal": "Yaşda -teen / -ty vurğusunu eşidib 13-ü 30-dan ayırmaq.",
+  "screen": "L1",
+  "mode": "L1.ferq",
+  "skill": "listening",
+  "situation_az": "Ad günündə bir oğlan sənə yaşını deyir.\nDinlə və onun tortuna toxun.",
+  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuzdur) və masadakı 4 tortdan (13, 30, 14, 40) oğlanın tortuna toxunur.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "Hi! I'm thirteen.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz tortun şamları yanır, transkript açılır. 30 seçilsə: kind hearing (fokus teen/ty), izah “thir-TEEN — vurğu sonda”.",
+  "new_audio": [],
+  "visual": "mövcud: DrawnScene table (TaskScreens.tsx:582), SoundButton, SlowButton | yeni: rəqəmli ad günü tortu ikonu (4 ədəd)",
+  "komek": [
+   "İpucu: Vurğuya qulaq as: sonda güclüdürsə teen, əvvəldə güclüdürsə ty.",
+   "Hədəfləri azalt: 13 və 30 qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Kursda yeni tanış kişi sənə yaşını deyir.\nDinlə və onun tortuna toxun.",
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Hello! I'm thirty.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (oğlan → kişi), yer (kurs), fakt (13 → 30)"
+  },
+  "reason": "Köhnə “Yaşı yığ” klaviatura ilə idi. Məqsəd -teen/-ty fərqidir → Dinlə və et, Fərqi eşit: eşitdiyinə görə tort seçir. Klaviatura ardıcıllığı da azalır.",
+  "risk": "Fərqi eşit əsasən pool üçündür, burada dərsdə 1 dəfə. Minimal cüt 50% təxmin şansı verməsin deyə 14 və 40 da var (təsadüfi düz 1/4)."
+ },
+ {
+  "id": "u4d6_c15",
+  "goal": "Səslə How old is he? soruşub alınan yaşı kartda qeyd etmək.",
+  "screen": "S2",
+  "mode": "S2.qeyd",
+  "skill": "speaking",
+  "situation_az": "Ad günündə qonşu qadın oğlunun şəklini göstərir.\nOnun yaşını öyrən və ad günü kartına yaz.",
+  "learner_action": "Qadına səslə yaş sualı verir, cavabı dinləyir və kartdakı yaş sahəsinə rəqəmi yığır (rəqəm klaviaturası).",
+  "accepted": [
+   "How old is he?",
+   "How old is your son?",
+   "And how old is he?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Thirteen.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Fifteen.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Sixteen.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qadın sirr variantlarından biri ilə cavab verir (mətn gizli). Öyrənən kartda yaşı yığır, Yoxla: transkript açılır, kartda yaş görünür. Hərəkət səhvi yazılmır (boz “Bir də dinlə”). “How old he is?” → kind question.",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard, PhoneKeypad, ProfileCard | yeni: gizli kart skeleti (ActEngine), ad günü kartı",
+  "komek": [
+   "İpucu: Kişi haqqında yaş sualı qur.",
+   "İlk söz: How",
+   "Nümunə və səs: How old is he? (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Kursda yoldaşın qardaşının şəklini göstərir.\nOnun yaşını öyrən və kartına yaz.",
+   "accepted": [
+    "How old is he?",
+    "How old is your brother?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Twenty!",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "He's thirty.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (qonşunun oğlu → yoldaşın qardaşı), fakt (sirr siyahısı 13/15/16 → 20/30)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kurs yoldaşın çatda atasının şəklini göndərir.\nOnun yaşını bilmək istəyirsən. Cavab yaz.",
+   "accepted": [
+    "How old is he?",
+    "How old is your father?"
+   ],
+   "shown_english": [
+    "This is my father."
+   ]
+  },
+  "reason": "Köhnə “Səslə soruş” sual və hazır cavab idi. Soruş və qeyd et: sualın real məqsədi var, cavab gizlidir, kartda iş görülür.",
+  "risk": "Tessa əvəzinə adsız qonşu qadın: köhnə “Twenty!” strangerF səsində idi (Tessa = friend) və Tessanın qardaşının yaşı ziddiyyətlidir (20 / 34, kanon gözləyir). Adsız tanışda sirr dəyişir, yeni səs 0 (fərziyyə Q5, Q8, Q14). Yazılı əkiz Q1. S2.qeyd klaviatura sayılır."
+ },
+ {
+  "id": "u4d6_c07",
+  "goal": "Yaşda fourteen (14) sözünü eşidib forty (40) ilə qarışdırmadan qeyd etmək.",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Ad günündə bir kişi bacısının tortunu göstərir.\nDinlə və şamın rəqəmini yığ.",
+  "learner_action": "Səsi dinləyir və rəqəm klaviaturası ilə tortun üstündəki şam sahəsinə yaşı yığır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "My sister? She's fourteen.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Tortun üstündə 14 şamı yanır, transkript açılır. 40 yığılsa: kind hearing, “four-TEEN — 14, FOR-ty — 40”.",
+  "new_audio": [],
+  "visual": "mövcud: PhoneKeypad (TaskScreens.tsx:1270), SoundButton, SlowButton | yeni: şam sahəsi olan ad günü tortu",
+  "komek": [
+   "İpucu: Vurğuya qulaq as: sonda güclüdürsə teen, əvvəldə güclüdürsə ty.",
+   "Hədəfləri azalt: klaviaturada 1, 4, 0 düymələri qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Ad günündə bir kişi atasının tortunu göstərir.\nDinlə və şamın rəqəmini yığ.",
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "My father? He's forty.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (bacı → ata), fakt (14 → 40)"
+  },
+  "reason": "Köhnə “Yaşı yığ” rəqəm klaviaturası idi (BÖLMƏ 4 xəritəsi: yaş üçün keypad). Eşitdiyini qeyd etmək → Dinlə və et, Qeyd et.",
+  "risk": "How old is she? hələ öyrədilməyib (c08), ona görə sual səslənmir, yalnız köhnə strangerM cavabı. Qeyd et-də qismən yoxdur."
+ },
+ {
+  "id": "u4d6_c09",
+  "goal": "Qadın haqqında yaş sualını How old is she? ilə soruşmaq (he və ya How old she is? yox).",
+  "screen": "S2",
+  "mode": "S2.sec",
+  "skill": "speaking",
+  "situation_az": "Ad günündə bir qadın telefonda qızının şəklini göstərir.\nOnun yaşını öyrən və düz tortu ona ver.",
+  "learner_action": "Qadına səslə yaş sualı verir, cavabı dinləyir və 5 tortdan (15, 16, 20, 50, 60) düzünü şəkildəki qıza sürükləyir.",
+  "accepted": [
+   "How old is she?",
+   "How old is your daughter?",
+   "And how old is she?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "She's twenty.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Sixteen.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Fifteen.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qadın sirr variantlarından biri ilə cavab verir (mətn gizli). Tort qızın şəklinin yanına düşür, Yoxla: transkript açılır. “How old is he?” → kind pronoun; “How old she is?” → kind question.",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard, SceneSpots, HoldToTalk | yeni: gizli kart skeleti (ActEngine), rəqəmli tort kartları (actionCards)",
+  "komek": [
+   "İpucu: Şəkildə qadın var; is sualda harada durur?",
+   "İlk söz: How",
+   "Nümunə və səs: How old is she? (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Kursda yoldaşın bir kişinin şəklini göstərir.\nOnun yaşını öyrən və düz tortu ona ver.",
+   "accepted": [
+    "How old is he?",
+    "And how old is he?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "My father? He's forty.",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "He's sixty.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (qadının qızı → kişi yoldaşın atası; she → he), fakt (sirr 40 / 60; tortlar 14, 16, 40, 60)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kurs yoldaşın çatda qızının şəklini göndərir.\nOnun yaşını bilmək istəyirsən. Cavab yaz.",
+   "accepted": [
+    "How old is she?",
+    "How old is your daughter?"
+   ],
+   "shown_english": [
+    "This is my daughter."
+   ]
+  },
+  "reason": "Köhnə “Düz sualı seç” hazır suallardan seçim idi. Üz-üzədir → Soruş və seç: sualı özü deyir, cavab gizlidir, tortu verməklə cavabı işlədir. Oxu → danışıq (U4 hədəfi).",
+  "risk": "Tessa əvəzinə adsız qonaq qadın: Tessanın nənəsinin yaşı kanonda yoxdur, yeni fakt yaratmırıq; adsız tanışda sirr dəyişir (fərziyyə Q5, Q8). Yazılı əkiz Q1."
+ },
+ {
+  "id": "u4d6_c10",
+  "goal": "Şəkildəki bacısının yaşını She's + yaş ilə demək (has, years və he səhvləri olmadan).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Qonaq qadın sənin telefonundakı şəklə baxır.\nŞəkildə bacındır, tortunda 16 yazılıb.",
+  "learner_action": "Qadının sualını dinləyir və mikrofonla bacısının yaşını deyir (və ya yazaraq cavab verir).",
+  "accepted": [
+   "She's sixteen.",
+   "She is sixteen.",
+   "Yes, she's sixteen.",
+   "Yes, it is. She's sixteen."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Is this your sister? How old is she?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Oh, nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Is this your sister? How old is she?"
+  ],
+  "action_result": "Qadın “Oh, nice!” deyir, şəkildə 16 nişanı yanır. “She has sixteen” → kind literal; “She sixteen” → kind be; “He's sixteen” → kind pronoun; “sixty” → kind hearing.",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard / CallPanel, PhotoCard, HoldToTalk | yeni: telefonda bacının ad günü şəkli (16 rəqəmli tort)",
+  "komek": [
+   "İpucu: Bacın haqqında de; “yaşındadır” üçün ayrıca söz lazım deyil.",
+   "İlk söz: She's",
+   "Nümunə və səs: She's sixteen. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Kurs yoldaşın sənin telefonundakı şəklə baxır.\nŞəkildə babandır, tortunda 62 yazılıb.",
+   "accepted": [
+    "He's sixty-two.",
+    "He is sixty-two.",
+    "Yes, he's sixty-two."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Is this your grandfather? How old is he?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Really? Nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "Is this your grandfather? How old is he?"
+   ],
+   "change": "adam (bacı → baba; she → he), yer (kurs), fakt (16 → 62)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kurs yoldaşın çatda sənin şəklinə baxıb yazır.\nŞəkildə bacındır, tortunda 16 yazılıb.",
+   "accepted": [
+    "She's sixteen.",
+    "Yes, she's sixteen.",
+    "Yes, it is. She's sixteen."
+   ],
+   "shown_english": [
+    "Is this your sister? How old is she?"
+   ]
+  },
+  "reason": "Köhnə “Yaşını de” danışıq idi, üz-üzə cavabdır → Danış, Cavab ver. Köhnə situasiya cavabı tərcümə edirdi (“De: o, 16 yaşındadır”); indi yaş yalnız şəkildə rəqəmlə görünür.",
+  "risk": "Tessa əvəzinə adsız qonaq qadın: sətirlər strangerF səsindədir, Tessanın (friend) səsində yoxdur; adam dəyişdi, yeni səs 0 (fərziyyə Q14 lazım olmadı). Yazılı əkiz Q1."
+ },
+ {
+  "id": "u4d6_profile",
+  "goal": "İki cümlədən kim olduğunu (father) və yaşını (fifty-five) eşidib ayırmaq.",
+  "screen": "L1",
+  "mode": "L1.kime",
+  "skill": "listening",
+  "situation_az": "Ad günündə bir qadın ailə şəklini göstərir.\nDinlə və düz tortu düz adama ver.",
+  "learner_action": "Səsi dinləyir və 3 tortdan (15, 50, 55) birini şəkildəki 3 kişidən (qardaş, ata, baba) birinə sürükləyir.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "This is my father. He's fifty-five.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Tort atanın yanına düşür, şamlar yanır, transkript açılır. Babaya verilsə: kind hearing, “Səsdə grand hissəsi yoxdur”; 50 seçilsə: “fifty-five — 50 + 5”.",
+  "new_audio": [],
+  "visual": "mövcud: PersonDot, ProfileCard, SoundButton, SlowButton | yeni: give lövhəsi, ailə şəkli (3 kişi), rəqəmli tort ikonları",
+  "komek": [
+   "İpucu: İki cümləni ayrıca tut: birincisi kimdir, ikincisi yaşı.",
+   "Hədəfləri azalt: 2 adam və 2 tort qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Kursda yoldaşın ailə şəklini göstərir.\nDinlə və düz tortu düz adama ver.",
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "This is my daughter. She's fifteen.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (ata → qızı; adamlar bacı, ana, qız), fakt (55 → 15; tortlar 15, 16, 50)"
+  },
+  "reason": "Köhnə “Profil kartı” idi (kataloq §4: profile → Dinlə və et). Hissədə klaviatura az olsun deyə Qeyd et yox, Kimə?: eşitdiyinə görə tortu adama verir.",
+  "risk": "Tessa əvəzinə adsız qadın: Tessanın atasının yaşı kanonda ziddiyyətlidir (55 / 60, u4x_c12), sətir də strangerF səsindədir (fərziyyə Q5, Q14). 3×3 seçim, təsadüfi düz 1/9."
+ },
+ {
+  "id": "u4d6_c11",
+  "goal": "Yaş sualını adla qurmaq: How old is your grandmother? (iki qadın olanda she kifayət etmir).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Ad günündə bir qadın iki şəkil göstərir.\nNənəsinin yaşını bilmək istəyirsən.",
+  "learner_action": "Qadının sözlərini dinləyir və mikrofonla nənənin yaşını soruşur (və ya yazaraq soruşur).",
+  "accepted": [
+   "How old is your grandmother?",
+   "And how old is your grandmother?",
+   "Oh, nice! How old is your grandmother?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "This is my grandmother. This is my daughter.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Sixty!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "This is my grandmother. This is my daughter."
+  ],
+  "action_result": "Qadın “Sixty!” deyir, nənənin şəklində 60 nişanı çıxır. “How old is she?” → Situasiyaya uyğun deyil (izah: “İki qadın var, kimi soruşursan?”); “How old are your grandmother?” → kind be; “How old your grandmother is?” → kind question.",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, PhotoCard, HoldToTalk | yeni: iki şəkil (nənə və qız) yan-yana",
+  "komek": [
+   "İpucu: Şəkildə iki qadın var: kimi soruşduğunu sözlə göstər.",
+   "İlk söz: How",
+   "Nümunə və səs: How old is your grandmother? (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Kursda yoldaşın iki şəkil göstərir.\nOğlunun yaşını bilmək istəyirsən.",
+   "accepted": [
+    "How old is your son?",
+    "And how old is your son?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "This is my grandfather. This is my son.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thirteen.",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "This is my grandfather. This is my son."
+   ],
+   "change": "adam (nənə → oğul), yer (kurs), fakt (60 → 13)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kurs yoldaşın çatda iki şəkil göndərir.\nNənəsinin yaşını bilmək istəyirsən. Cavab yaz.",
+   "accepted": [
+    "How old is your grandmother?"
+   ],
+   "shown_english": [
+    "This is my grandmother. This is my daughter."
+   ]
+  },
+  "reason": "Köhnə kafelli “Sualı qur” idi. c11–c13 üç yazı tapşırığı ardıcıl idi (klaviatura qaydası), ona görə üz-üzə Danış oldu: iki qadının şəkli your grandmother demək üçün real səbəb verir.",
+  "risk": "Kanal mesajdan üz-üzəyə keçdi. “How old is she?” iki qadına görə qeyri-müəyyəndir → Situasiyaya uyğun deyil (qayda seçimidir, istifadəçi dəyişə bilər). Tessanın nənəsinin yaşı kanonda yoxdur, adsız qadın (fərziyyə Q5). Yazılı əkiz Q1."
+ },
+ {
+  "id": "u4d6_c12",
+  "goal": "Formada ananın və atanın yaşını yazmaq (rəqəmlə və ya She's / He's + yaş).",
+  "screen": "W1",
+  "mode": "W1.forma",
+  "skill": "writing",
+  "situation_az": "Ad günü üçün qonaq siyahısını doldurursan.\nAnanın və atanın yaşını yaz (uydura bilərsən).",
+  "learner_action": "Formada Mother və Father sətirlərinə yaşı yazır (rəqəm və ya qısa cümlə).",
+  "accepted": [
+   "50",
+   "55",
+   "She's fifty.",
+   "He's fifty-five."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Mother",
+   "Father"
+  ],
+  "action_result": "Siyahıda iki sətir dolur, qonaq kartları yanır. “She has fifty” → kind literal; “He fifty-five” → kind be; boş sətir: “Atanın yaşını da yaz.”",
+  "new_audio": [],
+  "visual": "mövcud: FormSheet (TaskScreens.tsx:1320), Field | yeni: yoxdur",
+  "komek": [
+   "İpucu: Hər sətrin başlığını oxu; yaşı rəqəmlə də yaza bilərsən.",
+   "İlk söz: She's / He's",
+   "Nümunə və səs: She's fifty. He's fifty-five."
+  ],
+  "review_variant": {
+   "situation_az": "Nənənin ad günü üçün qonaq siyahısı.\nBabanın və nənənin yaşını yaz (uydura bilərsən).",
+   "accepted": [
+    "65",
+    "60",
+    "He's sixty-five.",
+    "She's sixty."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Grandfather",
+    "Grandmother"
+   ],
+   "change": "adam (ana, ata → baba, nənə), sətir sırası dəyişir"
+  },
+  "reason": "Köhnə “Vərəqi doldur” formadır → Yaz, Forma (kataloq §4: two → Formanı doldur).",
+  "risk": "Öz məlumatdır: istənilən yaş qəbuldur (pattern). Yazı məzmunu qısadır, əsas iş rəqəm və she/he seçimidir."
+ },
+ {
+  "id": "u4d6_c13",
+  "goal": "Mesajda kim olduğunu və yaşını iki cümlə ilə yazmaq: She's my sister. She's + yaş.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Tessa sənin ailə şəklinə baxıb yazır.\nŞəkildəki qız bacındır, yaşını özün seç.\nOnun iki sualına cavab yaz.",
+  "learner_action": "Tessanın iki sualına bir mesajda iki cümlə ilə cavab yazır (yaş istənilən ola bilər).",
+  "accepted": [
+   "She's my sister. She's twenty.",
+   "This is my sister. She's twenty.",
+   "My sister. She's twenty.",
+   "She's my sister. Her name is Lala. She's twenty."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Who's she? How old is she?"
+  ],
+  "action_result": "Mesaj göndərilir, Tessa mətnlə cavab yazır: “Oh, nice!” Yalnız bir hissə yazılsa: Bir hissə qaldı (yaşını da yaz). “She has twenty” → kind literal; “He's my sister” → kind pronoun.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: İki cümlə yaz: əvvəl kim olduğunu, sonra yaşını.",
+   "İlk söz: She's",
+   "Nümunə və səs: She's my sister. She's twenty."
+  ],
+  "review_variant": {
+   "situation_az": "Kurs yoldaşın sənin ailə şəklinə baxıb yazır.\nŞəkildəki oğlan qardaşındır, yaşını özün seç.\nOnun iki sualına cavab yaz.",
+   "accepted": [
+    "He's my brother. He's thirty.",
+    "This is my brother. He's thirty.",
+    "My brother. He's thirty."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Who's he? How old is he?"
+   ],
+   "change": "adam (Tessa → kurs yoldaşı; bacı → qardaş; she → he)"
+  },
+  "reason": "Köhnə “Mesaj yaz” mesaj kanalıdır → Yaz, Cavab yaz (iki hissəli cavab).",
+  "risk": "Bir hissə qaldı W1-də isMissingPart genişlənməsi istəyir (mexanika §3.6). Tessa mətnlə yazır, səs lazım deyil. Öz məlumat: istənilən yaş qəbuldur."
+ }
+]

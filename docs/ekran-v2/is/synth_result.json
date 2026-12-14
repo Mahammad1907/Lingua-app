@@ -1,0 +1,490 @@
+{
+ "judges": [],
+ "catalog": {
+  "file_written": "/tmp/claude-0/s/003599019786/scratchpad/v2/out/YENI_EKRANLAR_KATALOQU_V2.md",
+  "screens": [
+   {
+    "id": "S1",
+    "name_az": "Danış",
+    "skill": "speaking",
+    "modes": [
+     {
+      "id": "S1.cavab",
+      "name_az": "Cavab ver",
+      "skill": "speaking",
+      "use_for": "Eşidilən sətrə üz-üzə, telefonda və ya videoda cavab"
+     },
+     {
+      "id": "S1.basla",
+      "name_az": "Sən başla",
+      "skill": "speaking",
+      "use_for": "Salam, xahiş, təşəkkür; söhbəti öyrənən açır"
+     },
+     {
+      "id": "S1.ozun",
+      "name_az": "Özün haqqında",
+      "skill": "speaking",
+      "use_for": "Ad, ölkə, yaş; həqiqi və ya uydurma dəyər qəbul olunur"
+     },
+     {
+      "id": "S1.sekil",
+      "name_az": "Şəkildən de",
+      "skill": "speaking",
+      "use_for": "Tərs boşluq (S5): şəkil səndədir, tərəf-müqabil görmür"
+     },
+     {
+      "id": "S1.otur",
+      "name_az": "Ötür",
+      "skill": "speaking",
+      "use_for": "Eşitdiyini başqasına ingiliscə çatdırmaq (S4), U3 D5-dən"
+     },
+     {
+      "id": "S1.duzelt",
+      "name_az": "Düzəlt",
+      "skill": "speaking",
+      "use_for": "Kartda görünən səhv faktı düzəltmək (S6), dərsdə ≤1"
+     },
+     {
+      "id": "S1.novbe",
+      "name_az": "Növbə sənindir",
+      "skill": "speaking",
+      "use_for": "27 'Dinlə və təkrarla' əvəzinə: başqa cümləni eşit, öz cümləni de"
+     }
+    ]
+   },
+   {
+    "id": "S2",
+    "name_az": "Soruş və et",
+    "skill": "speaking",
+    "modes": [
+     {
+      "id": "S2.sec",
+      "name_az": "Soruş və seç",
+      "skill": "speaking",
+      "use_for": "Soruşub adamı, yeri və ya kartı tapmaq; hərəkət yazılmır"
+     },
+     {
+      "id": "S2.qeyd",
+      "name_az": "Soruş və qeyd et",
+      "skill": "speaking",
+      "use_for": "Soruşub nömrəni, hərfləri və ya formanı doldurmaq"
+     },
+     {
+      "id": "S2.hazirla",
+      "name_az": "Soruş və hazırla",
+      "skill": "speaking",
+      "use_for": "Soruşub sinini və ya çantanı istənən kimi yığmaq"
+     }
+    ]
+   },
+   {
+    "id": "S3",
+    "name_az": "Mini dialoq",
+    "skill": "speaking",
+    "modes": [
+     {
+      "id": "S3.budaq",
+      "name_az": "Budaqlanan söhbət",
+      "skill": "speaking",
+      "use_for": "2–3 növbə, növbədə ≤2 şaxə, bir nəticə"
+     },
+     {
+      "id": "S3.baslat",
+      "name_az": "Sən başlat",
+      "skill": "speaking",
+      "use_for": "Söhbəti öyrənən açır"
+     },
+     {
+      "id": "S3.temir",
+      "name_az": "Başa düşmədim",
+      "skill": "speaking",
+      "use_for": "Sorry? / Again, please. / Slowly, please. ilə təmir, U1 D7-dən"
+     },
+     {
+      "id": "S3.duzelis",
+      "name_az": "Düzəliş növbəsi",
+      "skill": "speaking",
+      "use_for": "Bir növbədə tərəf-müqabilin səhv faktını düzəltmək"
+     }
+    ]
+   },
+   {
+    "id": "L1",
+    "name_az": "Dinlə və et",
+    "skill": "listening",
+    "modes": [
+     {
+      "id": "L1.tap",
+      "name_az": "Tap / yerləşdir",
+      "skill": "listening",
+      "use_for": "Səhnə, xəritə, lift, dolab"
+     },
+     {
+      "id": "L1.kime",
+      "name_az": "Kimə?",
+      "skill": "listening",
+      "use_for": "Eşidilən adama əşyanı vermək"
+     },
+     {
+      "id": "L1.qeyd",
+      "name_az": "Qeyd et",
+      "skill": "listening",
+      "use_for": "Rəqəm klaviaturası, hərf lövhəsi, forma sahəsi"
+     },
+     {
+      "id": "L1.hazirla",
+      "name_az": "Hazırla",
+      "skill": "listening",
+      "use_for": "Sini, çanta, otel, paylama (L2)"
+     },
+     {
+      "id": "L1.qerar",
+      "name_az": "Son qərar",
+      "skill": "listening",
+      "use_for": "Danışan fikrini dəyişir (L3), hissədə ≤1, U2-dən"
+     },
+     {
+      "id": "L1.ferq",
+      "name_az": "Fərqi eşit",
+      "skill": "listening",
+      "use_for": "-teen/-ty, he/she, on/under; pool və 'Bir az da məşq'"
+     }
+    ]
+   },
+   {
+    "id": "R1",
+    "name_az": "Oxu və et",
+    "skill": "reading",
+    "modes": [
+     {
+      "id": "R1.kime",
+      "name_az": "Kimə?",
+      "skill": "reading",
+      "use_for": "Yazılı kartları adamlara paylamaq"
+     },
+     {
+      "id": "R1.hara",
+      "name_az": "Hara / hansı",
+      "skill": "reading",
+      "use_for": "Mətndəki yeri və ya əşyanı tapmaq"
+     },
+     {
+      "id": "R1.son",
+      "name_az": "Son vəziyyət",
+      "skill": "reading",
+      "use_for": "Mesajlarda dəyişən planın sonunu tapmaq"
+     },
+     {
+      "id": "R1.cavabsiz",
+      "name_az": "Cavabsız qalan",
+      "skill": "reading",
+      "use_for": "Cavab verilməmiş mesajı tapmaq"
+     },
+     {
+      "id": "R1.detektiv",
+      "name_az": "Detektiv",
+      "skill": "reading",
+      "use_for": "2–3 qısa mənbədən nəticə (R2), əsasən D8, bölmədə ≤2"
+     }
+    ]
+   },
+   {
+    "id": "W1",
+    "name_az": "Yaz",
+    "skill": "writing",
+    "modes": [
+     {
+      "id": "W1.cavab",
+      "name_az": "Cavab yaz",
+      "skill": "writing",
+      "use_for": "Mesaja cavab"
+     },
+     {
+      "id": "W1.ilk",
+      "name_az": "İlk mesaj",
+      "skill": "writing",
+      "use_for": "Söhbəti öyrənən açır"
+     },
+     {
+      "id": "W1.sesli",
+      "name_az": "Səsli mesaja yaz",
+      "skill": "writing",
+      "use_for": "Səsli mesajı dinləyib yazılı cavab vermək"
+     },
+     {
+      "id": "W1.iki",
+      "name_az": "İki mesaj",
+      "skill": "writing",
+      "use_for": "Cavab və geri sual"
+     },
+     {
+      "id": "W1.forma",
+      "name_az": "Forma",
+      "skill": "writing",
+      "use_for": "Otel və klub anketi: ad, soyad, millət"
+     },
+     {
+      "id": "W1.sekil",
+      "name_az": "Şəkil altı",
+      "skill": "writing",
+      "use_for": "Göndəriləcək şəklə qısa yazı"
+     },
+     {
+      "id": "W1.xeber",
+      "name_az": "Xəbər çatdır",
+      "skill": "writing",
+      "use_for": "Başqasına yazılı xəbər (W3), mənbə ekranda qalır, U3 D5-dən"
+     },
+     {
+      "id": "W1.qaralama",
+      "name_az": "Qaralamanı düzəlt",
+      "skill": "writing",
+      "use_for": "W2: U1-də praqmatik, U2 qrammatikası yalnız review/pool, U3+ dərsdə ≤1, imtahanda yox"
+     }
+    ]
+   }
+  ],
+  "decisions": [
+   {
+    "code": "S1",
+    "decision": "ayrıca ekran",
+    "where": "Danış",
+    "reason": "Üz-üzə danışığın əsas ekranı; kanallar rejim deyil, görünüşdür"
+   },
+   {
+    "code": "S2",
+    "decision": "ayrıca ekran",
+    "where": "Soruş və et",
+    "reason": "Real məlumat boşluğu; sual soruşulan anda qiymətlənir, hərəkət addımı yazılmır"
+   },
+   {
+    "code": "S3",
+    "decision": "ayrıca ekran",
+    "where": "Mini dialoq",
+    "reason": "2–3 növbə, ≤2 şaxə, bir nəticə; B3 daxil hər bölmədə, hissədə ≤1"
+   },
+   {
+    "code": "S4",
+    "decision": "rejim",
+    "where": "Danış → Ötür, Yaz → Xəbər çatdır",
+    "reason": "Ayrıca idarəetmə istəmir; AZ→EN cümlə tərcüməsi yoxdur; U3 D5-dən"
+   },
+   {
+    "code": "S5",
+    "decision": "rejim",
+    "where": "Danış → Şəkildən de",
+    "reason": "Tərs boşluq Danış qabığına sığır; Danış payı 20%-i keçsə ayrılması açıq sualdır"
+   },
+   {
+    "code": "S6",
+    "decision": "rejim",
+    "where": "Danış → Düzəlt, Mini dialoq → Düzəliş növbəsi",
+    "reason": "Səhv vizual kartda, neytral rənglə; real Yoxlanmadı-dan dərhal sonra gəlmir"
+   },
+   {
+    "code": "L1",
+    "decision": "ayrıca ekran",
+    "where": "Dinlə və et",
+    "reason": "Dinləmə hərəkətlə yoxlanır, transkript yalnız sonra açılır"
+   },
+   {
+    "code": "L2",
+    "decision": "rejim",
+    "where": "Dinlə və et → Hazırla",
+    "reason": "Sini, çanta, otel, paylama; ayrıca mühərrik lazım deyil"
+   },
+   {
+    "code": "L3",
+    "decision": "rejim",
+    "where": "Dinlə və et → Son qərar",
+    "reason": "İlk deyilən variant seçimlərdə olur; hissədə ≤1, U2-dən"
+   },
+   {
+    "code": "R1",
+    "decision": "ayrıca ekran",
+    "where": "Oxu və et",
+    "reason": "2–4 qısa tam sətir, '…' yoxdur, cavabdan əvvəl səs yoxdur"
+   },
+   {
+    "code": "R2",
+    "decision": "rejim",
+    "where": "Oxu və et → Detektiv",
+    "reason": "≤3 mənbə, hər biri ≤6 söz, ≤1 inkar, bir addımlı məntiq; əsasən D8"
+   },
+   {
+    "code": "R3",
+    "decision": "çıxarıldı",
+    "where": "Oxu və et-də 'Plan' yeri saxlanır",
+    "reason": "U1–U6-da vaxt sözləri öyrədilmir"
+   },
+   {
+    "code": "W1",
+    "decision": "ayrıca ekran",
+    "where": "Yaz",
+    "reason": "Kafel yoxdur; söz bankı yalnız U1–U2-də Kömək 3 kimi; autoCorrect bağlı"
+   },
+   {
+    "code": "W2",
+    "decision": "rejim",
+    "where": "Yaz → Qaralamanı düzəlt",
+    "reason": "Ayrıca draft sahəsi və deny-list; check-taught zəifləmir; imtahanda və səsdə yoxdur"
+   },
+   {
+    "code": "W3",
+    "decision": "rejim",
+    "where": "Yaz → Xəbər çatdır",
+    "reason": "Mənbə mesaj ekranda qalır; U3 D5-dən"
+   },
+   {
+    "code": "M1",
+    "decision": "ssenari qatı",
+    "where": "Bölmədə bir səhnə, 4–6 mövcud ID (adətən D8)",
+    "reason": "Yeni mühərrik yoxdur; incə xətt, XP/ulduz/ikinci nəticə yoxdur, uğursuzluqla da irəli"
+   },
+   {
+    "code": "P1",
+    "decision": "könüllü məşq",
+    "where": "Özünü dinlə paneli və Planım",
+    "reason": "Balsızdır; Expo Go-da ölçülmür; ölçmə yalnız C-də"
+   },
+   {
+    "code": "NEW-ozunu-dinle",
+    "decision": "qəbul",
+    "where": "Bütün danışıq ekranlarında Yoxlanmadı paneli",
+    "reason": "Səhv yazmadan öz səsini nümunə ilə müqayisə; Davam et / Yazaraq yoxlat"
+   },
+   {
+    "code": "NEW-danis-ve-ya-yaz",
+    "decision": "qəbul (istifadəçi qərarı ilə)",
+    "where": "Danışıq review-u, reviewSession.ts:28 isSpoken()",
+    "reason": "Danışıq təkrardan düşmür; yazılı əkiz yazı bacarığı kimi, intervallar eyni"
+   },
+   {
+    "code": "NEW-versiya-pillekeni",
+    "decision": "qəbul",
+    "where": "Təkrar sessiyası versionFor(stage)",
+    "reason": "Yalnız versiyanı seçir; məqsəd sətri ≥14 gündə Köməyə köçür, tam gizlənmir"
+   },
+   {
+    "code": "NEW-sirr-variantlari",
+    "decision": "qəbul",
+    "where": "Soruş və et, Dinlə və et",
+    "reason": "Mövcud səslərdən; təkrarda başqa variant, əzbər işləmir"
+   },
+   {
+    "code": "NEW-fakt-hovuzu",
+    "decision": "qəbul (kanondan sonra)",
+    "where": "Review və pool",
+    "reason": "Mövcud səslərdən dəyişən faktlar, yalnız adsız tanışlar üçün"
+   },
+   {
+    "code": "NEW-kanon-yoxlayici",
+    "decision": "qəbul",
+    "where": "scripts/check-canon.cjs",
+    "reason": "Ad, yaş, rəng ziddiyyəti və səs=kimlik səhvlərini tutur"
+   },
+   {
+    "code": "NEW-praqmatik-tele",
+    "decision": "qəbul",
+    "where": "Dərsdə ≤1",
+    "reason": "AZ köçürmə səhvini tutur, təbii ingiliscəni cəzalandırmır"
+   },
+   {
+    "code": "NEW-10-ekran",
+    "decision": "rədd",
+    "where": "—",
+    "reason": "QEYD və SƏNƏD rejim oldu; çox idarəetmə"
+   },
+   {
+    "code": "NEW-telefonum-tanislar",
+    "decision": "rədd",
+    "where": "—",
+    "reason": "İkinci store kanonla toqquşur"
+   },
+   {
+    "code": "NEW-soohbete-qosul",
+    "decision": "rədd",
+    "where": "—",
+    "reason": "Balon seçmək Duolingo formatıdır"
+   },
+   {
+    "code": "NEW-r3-rejim",
+    "decision": "rədd",
+    "where": "—",
+    "reason": "Vaxt sözləri öyrədilmir"
+   },
+   {
+    "code": "NEW-jest",
+    "decision": "rədd",
+    "where": "—",
+    "reason": "Repoda jest yoxdur, check-*.cjs işlənir"
+   }
+  ],
+  "innovations": [
+   {
+    "name": "Soruş və et: real məlumat boşluğu",
+    "pitch_az": "Lazım olan məlumat ekranda yoxdur: onu almaq üçün özün ingiliscə soruşursan, sonra eşitdiyinlə iş görürsən.",
+    "vs_duolingo": "Duolingo cavabı əvvəlcədən mətnlə göstərir; burada məlumat soruşana qədər yoxdur və təkrarda dəyişir.",
+    "video_scene": "Ziyafətdə ad kartları qarışıb. Öyrənən 'What's your name?' deyir, qadın 'I'm Nora. Nice to meet you!' cavab verir, öyrənən 'Nora' kartını ona uzadır."
+   },
+   {
+    "name": "Mini dialoq və 'Başa düşmədim'",
+    "pitch_az": "2–3 növbəlik söhbətdə sənin cavabın personajın növbəti sözünü seçir; 'Sorry? Again, please.' demək səhv deyil, oyunun hissəsidir.",
+    "vs_duolingo": "Duolingo-da söhbət hazır balon seçməkdir; burada hər növbəni özün deyirsən.",
+    "video_scene": "Hostel mətbəxi. 'Are you from Turkey?' - 'No, I'm not.' - 'OK! Where are you from?' - 'I'm from Azerbaijan.' - 'Nice to meet you!'"
+   },
+   {
+    "name": "Özünü dinlə: dürüst 'Yoxlanmadı'",
+    "pitch_az": "Səs tanınmayanda tətbiq səhv yazmır: öz səsini nümunə ilə yan-yana dinləyirsən və istəsən yazaraq yoxladırsan.",
+    "vs_duolingo": "Duolingo danışığı 'indi yox' deyə keçirdir və ya yalnız sözü yoxlayır; burada texniki problem heç vaxt səhv sayılmır.",
+    "video_scene": "Mikrofondan sonra boz panel: iki dalğa, 'Sənin səsin' və 'Nümunə'. Öyrənən hər ikisini dinləyir, 'Yazaraq yoxlat' basır, 'No, thanks. I'm full.' yazır."
+   },
+   {
+    "name": "Danış və ya yaz: danışıq unudulmur",
+    "pitch_az": "Dərsdəki danışıq ifadələri gündəlik təkrara yazılı əkizlə girir, ona görə unudulmur.",
+    "vs_duolingo": "Duolingo danışığı aralıqlı təkrarda izləmir; burada danışıq ifadəsi 1/3/7/14/30 gün qaydası ilə qayıdır.",
+    "video_scene": "Təkrar ekranı: İlora 'More cake?' yazır, öyrənən 'No, thanks. I'm full.' yazır, kartda 'Növbəti dəfə 3 gün sonra' çıxır."
+   },
+   {
+    "name": "Versiya pilləkəni və fakt hovuzu",
+    "pitch_az": "Hər təkrar eyni bacarığı yeni situasiyada soruşur: başqa adam, başqa yer, başqa fakt; intervallar, bal və XP eyni qalır.",
+    "vs_duolingo": "Duolingo eyni cümləni eyni formada qaytarır və cavab əzbərlənir; burada cavabı xatırlamaq kömək etmir, dinləmək lazımdır.",
+    "video_scene": "Üç gün ardıcıl çanta axtarılır: Lamir 'It's under the chair.', Tessa 'It's on the table.'; hər dəfə otaqda başqa yer işıqlanır."
+   },
+   {
+    "name": "Dinlə və et: siyahısız dinləmə",
+    "pitch_az": "Səsi eşidib otaqda, liftdə, xəritədə hərəkət edirsən; mətn yalnız cavabdan sonra açılır.",
+    "vs_duolingo": "Duolingo səs və variant siyahısı verir; burada siyahı yoxdur, anladığını hərəkətlə göstərirsən.",
+    "video_scene": "Otel lifti: qadın 'Excuse me, three, please.' deyir, öyrənən 3 düyməsini basır, qadın 'Thank you!' deyir."
+   },
+   {
+    "name": "Bölmə missiyası",
+    "pitch_az": "Bölmənin sonunda 4–6 tapşırıq bir hekayə olur; səhv etsən də hekayə davam edir, amma düz forma göstərilir.",
+    "vs_duolingo": "Duolingo-da tapşırıqlar bir-birindən ayrıdır; burada eyni səhnədə bir məqsədə doğru gedirsən, əlavə XP olmadan.",
+    "video_scene": "Ekranın yuxarısında incə xətt dolur: ziyafətdə salam, ad soruşmaq, təşəkkür, sağollaşma; son kadrda qapı bağlanır."
+   }
+  ],
+  "abc": "A (minimum): V1 qabığı qalır; cavab sızmaları, Özünü dinlə, danışığın yazılı təkrarı, kanon düzəlişləri. Kod az, amma pool oxu olaraq qalır və 0% Duolingo alınmır; icra imkanı yüksək. B (optimal): 6 ekran, 33 rejim, 2 mühərrik (TurnEngine, ActEngine) və ScreenHost, bölmə-bölmə override xəritəsi, versiya pilləkəni, sirr variantları, pool çevrilməsi, M1 qatı, P1; bal, XP və intervallar dəyişmir; ilk mərhələdə ~20–60, bütün kataloqda ~150–250 yeni səs (təxmin); icra imkanı orta-yüksək. C (ən güclü): B üstəgəl Azure tələffüz ölçməsi, dərin dialoqlar, missiya mərkəzi, personaj yaddaşı, ssenarili zəng, audio serial; yüzlərlə yeni səs və server xərci, 'pulsuz, qaydalarla' şərti ilə toqquşur; icra imkanı aşağı. Seçim: B, məlumat formatı C üçün hazır. Şərt: DesignLesson cloudSpeech-ə qoşulsun və proxy qurulsun.",
+  "open_questions": [
+   "Danışıq tapşırıqları yazılı yolla gündəlik təkrara girsinmi? İntervallar dəyişmir, vaxtı çatan say artır.",
+   "Speech proxy nə vaxt qurulacaq və dərs ekranı bulud tanımasına qoşulsunmu? Olmasa yoxlanmış danışıq ≈0 olur.",
+   "Ekran payı qaydası qəbuldurmu: kursda ≤25%, rejim ≤10%, dərsdə ≤30%? 6 ekranla ≤20% mümkün deyil.",
+   "Danış payı 20%-i keçərsə, Şəkli danışdır ayrıca 7-ci ekran olsunmu?",
+   "Kanon: Tessanın qardaşı Elvin, yoxsa Mark? Qardaş 20, yoxsa 34 yaşında? Ata 55, yoxsa 60? Tessanın çantası ağ, yoxsa qəhvəyi? Lamirin çantası qəhvəyi, yoxsa qara? Tessa çay sevir, yoxsa qəhvə?",
+   "Səhv formalı səs faylları yalnız deny-list-ə düşsün, yoxsa silinsin?",
+   "'Növbə sənindir'də başqa cümləni eşitdikdən sonra deyilən cavab müstəqil sayılsınmı?",
+   "Fakt hovuzu təkrarda faktı mövcud səslərdən özü seçsin, yoxsa yalnız əl ilə yazılmış versiyalar qalsın?",
+   "Qaralamanı düzəlt U3-dən dərsdə (≤1) olsunmu, yoxsa yalnız təkrarda?",
+   "Soruş və et-də bəli/xeyr qərarı üçün 2 kart qəbuldurmu?",
+   "İmtahanda danışığın yazılı cavabı imtahan faizinə sayılsınmı?",
+   "U1 D1-də yalnız mikrofon və klaviatura olsunmu, Dinlə və et ilə Oxu və et D2–D3-ə keçsinmi?",
+   "Ayrıca 'Yaddaş' hesabatı (1/7/30 gün, bal və XP-yə toxunmur) Planımda olsunmu?",
+   "Səhv səsdə olan personaj sətirləri üçün yeni səs yazılsınmı (ilk mərhələdə ~20–60 sətir, təxmin)?"
+  ],
+  "summary_for_user_az": "Yeni kataloq hazırdır. Kodda heç nə dəyişməyib, telefonda heç nə yoxlanmayıb.\n6 ekran var: Danış, Soruş və et, Mini dialoq, Dinlə və et, Oxu və et, Yaz.\nBu ekranların 33 rejimi var. Hər rejim yalnız bir bacarıq yazır.\n17 namizədin 6-sı ayrıca ekran, 8-i rejim oldu, 1-i ssenari qatı, 1-i balsız məşq, 1-i çıxarıldı.\nSeçim B variantıdır: bal, XP və təkrar intervalları dəyişmir.\nƏn böyük risk: indi danışıq cavabları yoxlanmır, hamısı \"Yoxlanmadı\" olur.\nBunun üçün \"Özünü dinlə\" paneli var və hər danışıq tapşırığında yazılı yol açıqdır.\nPool-un 80%-i oxudur. Onu yazıya, dinləməyə və danışığa çevirmək təklif olunur.\nTəkrarda situasiya dəyişir ki, cavabı əzbərləmək kömək etməsin.\nBəzi səs və personaj ziddiyyətləri tapılıb, onlar üçün sizin qərarınız lazımdır.\nFayl: /tmp/claude-0/s/003599019786/scratchpad/v2/out/YENI_EKRANLAR_KATALOQU_V2.md"
+ },
+ "mechanics": {
+  "file_written": "/tmp/claude-0/s/003599019786/scratchpad/v2/out/EKRAN_MEXANIKALARI_VE_REJIMLER.md",
+  "notes": "Sənəd yazıldı (Azərbaycanca, §0–§6). /home/user/Lingua-app-də heç bir fayl dəyişmədi, git işlədilmədi. Telefonda heç nə yoxlanmayıb.\n\nSənəd kataloqa (YENI_EKRANLAR_KATALOQU_V2.md) uyğundur: 6 ekran, 33 rejim, 13 idarəetmə, M1 və P1 qatları.\nKod iddiaları fayl:sətir ilə yoxlanıb. Yazandan sonra yanlış sətirlər düzəldildi: verdicts 731, abandonLesson 986, \"Mətnlə davam et\" qeydi 1372, help 378, \"BELƏ BAŞLAYA BİLƏRSƏN\" 1358, ▶ pulsuz 1340, packetAnswer 97–100, requiredVoice userStore 150–151.\n\nKodda tapılan və V2 üçün dəyişməli fərqlər (formul dəyişmir):\na) Dinləmədə \"Mətnlə davam et\" bu gün Yoxlanmadı yazılır (DesignLesson.tsx:866–869, 1372). V2-də Köməklə olmalıdır.\nb) \"Yazaraq cavab ver\" yalnız task.situation olan tapşırıqdadır (:1265).\nc) Bacarıq yoxlamasında yazılı cavab danışıq kimi yazılır (:610, i.skill).\nd) type==='voice' yoxlamaları səpələnib. Bir isSpoken() lazımdır (yerlər: reviewSession.ts:28; DesignLesson.tsx:136, 149, 632, 637, 643; designLesson.ts:111–112; skills.ts:45, 119; mixedPractice.ts:35).\ne) Pilot u6d4_c08-də hintAssists true-dur. V2-də İpucu kömək deyil.\nf) İlk səhvdə düz cavab dərhal göstərilir (:1311).\ng) Bulud tanıması yalnız PacketLesson-dadır (:285).\nh) Danışıq gündəlik təkrara heç düşmür.\n\nDürüst nəticələr:\n- Tələb olunan tapşırıq danışıq ekranına keçəndə optional olur.\n- Expo Go-da \"Mükəmməl\" +5 bonusu az alınacaq.\n- Proxy yoxdursa, imtahanda danışıq ≤ floor(0.4n) olmalıdır (60% yoxlanmış qaydası, :1552).\n- check-taught-un asks() funksiyasına 'screen' budağı mütləq əlavə olunmalıdır, yoxsa yeni ekranlar yoxlanmadan keçər.\n\nAçıq suallar: kataloq Q1, Q2, Q3, Q4, Q7, Q10, Q11 (yazılı danışıq imtahanda sayılmasa examScore dəyişir; bu istifadəçi qərarıdır), Q12, \"Nəticə anı\" üçün zəif cihaz meyarı, və (c) bəndinin istifadəçiyə bildirilməsi."
+ }
+}
