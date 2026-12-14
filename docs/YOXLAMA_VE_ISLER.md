@@ -237,6 +237,10 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 3. Sənin qərarını gözləyənlər
 
+### 🆕 15 Dek — Sərbəst cavab namizədləri (Qiymətləndirmə mərhələ 4)
+- `docs/SERBEST_CAVAB_NAMIZEDLER.md`: 14 namizəd (8-i Bölmə 6, 4-ü Bölmə 5, 2-si Bölmə 4), sərbəst olmamalı qruplar və 5 sual. Dərs və kod dəyişmədi.
+- Xal sistemi, XP, bonuslar, Bacarıq halqası, təkrar müddətləri hələ dəyişmir (istifadəçi, 15 Dek). Partial və Kömək olduğu kimi qalır.
+
 - [ ] **14 Dek · Qiymətləndirmə + mərhələli kömək — təklif:** `docs/QIYMETLENDIRME_KOMEK.md` §4 (A–D qərarları), maket `docs/previews/ekranlar/claude-komek-maket.png`. Təsdiqdən sonra mərhələ 1 (partial). Sual: 🟠 nəticədə narıncı “Davam et” düyməsi (AGENTS 7-yə istisna) olarmı?
 
 - [ ] **14 Dek · Ölçmə nəticəsi** (`docs/OLCME_ISTEHSAL.md`, `node scripts/measure-production.cjs --write`): köməksiz cavab 28%, spontan 0%. Növbəti addım (pedaqoji rəy, prioritet): 2) mərhələli kömək + 3 nəticəli qiymətləndirmə, 3) Missiya prototipi (Bölmə 6 kafe), 4) Situasiya cavabı, 5) Tərcüməçi ol, 6) bölmələrarası təkrar. Tapılan 7 tapşırıq (dinləmə 2, zəif variant 5) — düzəliş təsdiqini gözləyir.
