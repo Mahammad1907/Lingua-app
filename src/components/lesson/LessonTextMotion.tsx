@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Animated, StyleSheet, Text, type TextProps } from 'react-native';
+import { Animated, StyleSheet, type TextProps } from 'react-native';
+import { Text } from '../AppText';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { ink } from './LessonSurface';
 

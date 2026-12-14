@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { lessons } from '../data/lessons';
 import { vocabularyKey } from '../utils/vocabularyIdentity';
+import { useWordMemoryStore } from './wordMemoryStore';
 
 const STORAGE_KEY = '@birtalk_vocabulary';
 const WORDS_PER_PAGE = 30;
@@ -60,6 +61,8 @@ interface VocabularyState {
   wrongWords: WrongWord[];
 
   addLessonWords: (lessonId: string) => Promise<void>;
+  /** Adds only the given words of a lesson the moment they are first taught; never duplicates. */
+  addTaughtWords: (lessonId: string, words: string[]) => Promise<void>;
   getPage: (pageNumber: number) => VocabPage | undefined;
   getTotalPages: () => number;
   saveTestResult: (
@@ -91,6 +94,14 @@ const buildPages = (words: VocabWord[]): VocabPage[] => {
     });
   }
   return pages;
+};
+
+// Söz yaddaşı (docs/AGILLI_OYRENIM.md §2): every word Lüğətim gets is also a review item; test answers move it.
+const remember = (words: VocabWord[]) => useWordMemoryStore.getState().register(words.map(w => ({ word: w.word, lessonId: w.lessonId })));
+/** Lüğətim test answers (word ids) → the word memory. Shared by the page test and the wrong-words review. */
+export const testedWords = (all: VocabWord[], rightIds: string[], wrongIds: string[]) => {
+  const text = (ids: string[]) => ids.map(id => all.find(w => w.id === id)?.word).filter((w): w is string => Boolean(w));
+  useWordMemoryStore.getState().tested(text(rightIds), text(wrongIds));
 };
 
 // ═══════════════════════════════════════
@@ -128,6 +139,26 @@ export const useVocabularyStore = create<VocabularyState>((set, get) => ({
     }), ...newWords];
     set({ allWords, pages: buildPages(allWords),
       completedLessons: [...new Set([...state.completedLessons, lessonId])] });
+    remember(newWords);
+    await get().saveToStorage();
+  },
+  addTaughtWords: async (lessonId, words) => {
+    await get().loadFromStorage();
+    const state = get(), lesson = lessons.find(l => l.id === lessonId);
+    if (!lesson) return;
+    const wanted = new Set(words.map(vocabularyKey));
+    const known = new Set(state.allWords.map(v => `${v.language}:${vocabularyKey(v.word)}`));
+    const newWords: VocabWord[] = [];
+    for (const v of lesson.vocabulary) {
+      const key = `${lesson.language}:${vocabularyKey(v.word)}`;
+      if (!wanted.has(vocabularyKey(v.word)) || known.has(key)) continue;
+      known.add(key);
+      newWords.push({ ...v, id: `${lessonId}_${v.id}`, language: lesson.language, level: lesson.level, lessonId: lesson.id, lessonTitle: lesson.titleAz });
+    }
+    if (!newWords.length) return;
+    const allWords = [...state.allWords, ...newWords];
+    set({ allWords, pages: buildPages(allWords) });
+    remember(newWords);
     await get().saveToStorage();
   },
   reconcileCompletedLessons: async (ids) => {
@@ -220,6 +251,7 @@ export const useVocabularyStore = create<VocabularyState>((set, get) => ({
       testResults: updatedResults,
       wrongWords: updatedWrongWords,
     });
+    testedWords(state.allWords, finalCorrectWordIds, wrongWordIds);
 
     void get().saveToStorage().catch(() => {});
   },
@@ -280,6 +312,7 @@ export const useVocabularyStore = create<VocabularyState>((set, get) => ({
           const allWords: VocabWord[] = Array.isArray(parsed.allWords) ? parsed.allWords : [];
           set({ allWords, pages: buildPages(allWords), completedLessons: parsed.completedLessons || [],
             testResults: parsed.testResults || [], wrongWords: parsed.wrongWords || [] });
+          remember(allWords); // words held from before the word memory existed enter it once
         }
         set({ hydrated: true, storageError: null });
       } catch (error) { hydration = undefined; set({ storageError: 'Lüğət oxunmadı. Yenidən cəhd et.' }); throw error; }

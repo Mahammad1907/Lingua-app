@@ -1,15 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useMemo, useState } from 'react';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from './AppText';
 import { colors } from '../constants/colors';
 import { VocabWord } from '../store/vocabularyStore';
 import { isAnswerCorrect } from '../utils/answerCheck';
@@ -206,11 +198,6 @@ export default function VocabularyTest({
               <Text style={styles.resultStatLabel}>Səhv</Text>
             </View>
 
-            <View style={styles.resultStatCard}>
-              <Text style={styles.resultStatEmoji}>📊</Text>
-              <Text style={styles.resultStatValue}>{finalAccuracy}%</Text>
-              <Text style={styles.resultStatLabel}>Dəqiqlik</Text>
-            </View>
           </View>
 
           {finalWrongCount > 0 && (

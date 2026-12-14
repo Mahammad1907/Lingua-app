@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '../AppText';
 import type { PacketVerdict } from '../../utils/packetAnswer';
 import { ink } from './LessonSurface';
 

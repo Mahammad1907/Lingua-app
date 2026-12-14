@@ -1,0 +1,394 @@
+{
+ "duration": 100.64,
+ "scene": "Bir neçə gün sonra. Yağış dayanıb. İlora dostunu gətirir.",
+ "balance": {
+  "speech_dbfs": -21.3,
+  "bed_gap_db": 25.6,
+  "bed_gap_under_speech_db": 27.9
+ },
+ "events": [
+  {
+   "type": "sfx",
+   "icon": "broom",
+   "az": "Bili süpürür",
+   "start": 2.8,
+   "end": 8.3
+  },
+  {
+   "type": "sfx",
+   "icon": "bell",
+   "az": "Qapının zəngi",
+   "start": 7.0,
+   "end": 9.2
+  },
+  {
+   "type": "sfx",
+   "icon": "steps",
+   "az": "Addımlar",
+   "start": 7.9,
+   "end": 9.4
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Hi, Bili! Bili, this is my friend. This is Tessa.",
+   "az": "Salam, Bili! Bili, bu mənim dostumdur. Bu, Tessadır.",
+   "start": 9.4,
+   "end": 13.53
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Hi! Nice to meet you! Where are you from?",
+   "az": "Salam! Tanış olmağıma şadam! Haradansan?",
+   "start": 13.83,
+   "end": 15.83
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "Sorry? More slowly, please.",
+   "az": "Bağışla? Bir az yavaş, zəhmət olmasa.",
+   "start": 16.13,
+   "end": 17.98
+  },
+  {
+   "type": "emotion",
+   "who": "G",
+   "az": "İlora gülür",
+   "start": 18.13,
+   "end": 19.84
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Bili!",
+   "az": "Bili!",
+   "start": 19.94,
+   "end": 20.72
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Where... are... you... from?",
+   "az": "Haradan… sən… gəlmisən?",
+   "start": 21.07,
+   "end": 22.73
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "I'm from the USA.",
+   "az": "Mən ABŞ-danam.",
+   "start": 23.03,
+   "end": 24.13
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "Hello, France! Hello, Turkey!",
+   "az": "Salam, Fransa! Salam, Türkiyə!",
+   "start": 25.93,
+   "end": 27.94
+  },
+  {
+   "type": "emotion",
+   "who": "F",
+   "az": "Tessa gülür",
+   "start": 28.04,
+   "end": 28.83
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Yes!",
+   "az": "Hə!",
+   "start": 29.03,
+   "end": 29.64
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Tea?",
+   "az": "Çay?",
+   "start": 30.34,
+   "end": 30.93
+  },
+  {
+   "type": "emotion",
+   "who": "F",
+   "az": "Tessa fikirləşir",
+   "start": 31.33,
+   "end": 33.11
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "No, thank you.",
+   "az": "Yox, sağ ol.",
+   "start": 33.26,
+   "end": 34.27
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Tea, please!",
+   "az": "Çay, zəhmət olmasa!",
+   "start": 34.62,
+   "end": 35.94
+  },
+  {
+   "type": "emotion",
+   "who": "G",
+   "az": "İlora gülür",
+   "start": 36.04,
+   "end": 37.76
+  },
+  {
+   "type": "sfx",
+   "icon": "cup",
+   "az": "Bili İloraya çay verir",
+   "start": 36.64,
+   "end": 36.99
+  },
+  {
+   "type": "sfx",
+   "icon": "broom",
+   "az": "Süpürgə küncə qoyulur",
+   "start": 38.76,
+   "end": 38.91
+  },
+  {
+   "type": "sfx",
+   "icon": "camera",
+   "az": "Tessa şəkil çəkir",
+   "start": 39.56,
+   "end": 39.76
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "Oh! Is this your mother?",
+   "az": "Oo! Bu sənin anandır?",
+   "start": 41.26,
+   "end": 43.49
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "No, it isn't. This is my grandmother.",
+   "az": "Xeyr. Bu mənim nənəmdir.",
+   "start": 43.84,
+   "end": 46.65
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Your grandmother?",
+   "az": "Sənin nənən?",
+   "start": 47.0,
+   "end": 47.78
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "How old is she?",
+   "az": "Neçə yaşı var?",
+   "start": 48.13,
+   "end": 49.07
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Here? She's twenty.",
+   "az": "Burada? İyirmi yaşı var.",
+   "start": 49.47,
+   "end": 50.89
+  },
+  {
+   "type": "emotion",
+   "who": "F",
+   "az": "Tessa gülür",
+   "start": 51.04,
+   "end": 51.83
+  },
+  {
+   "type": "sfx",
+   "icon": "phone",
+   "az": "Tessa telefonda şəkillərə baxır",
+   "start": 52.73,
+   "end": 52.91
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "This is my brother. His name is Tom.",
+   "az": "Bu, qardaşımdır. Adı Tomdur.",
+   "start": 54.03,
+   "end": 56.38
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "What's his job?",
+   "az": "İşi nədir?",
+   "start": 56.73,
+   "end": 57.75
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "He's a teacher. He's thirty.",
+   "az": "Müəllimdir. Otuz yaşı var.",
+   "start": 58.1,
+   "end": 59.74
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "And this is my mother. She's a doctor.",
+   "az": "Bu da anamdır. Həkimdir.",
+   "start": 60.84,
+   "end": 63.61
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Is this your father?",
+   "az": "Bu sənin atandır?",
+   "start": 63.96,
+   "end": 65.18
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "Yes, it is. He's an engineer.",
+   "az": "Bəli. Mühəndisdir.",
+   "start": 65.53,
+   "end": 67.4
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "Bili, do you have a brother?",
+   "az": "Bili, qardaşın var?",
+   "start": 68.0,
+   "end": 70.23
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "No, I don't.",
+   "az": "Xeyr, yoxdur.",
+   "start": 70.58,
+   "end": 71.66
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "Ilora?",
+   "az": "İlora?",
+   "start": 72.06,
+   "end": 72.72
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "No. I have a sister.",
+   "az": "Yox. Bacım var.",
+   "start": 73.02,
+   "end": 74.5
+  },
+  {
+   "type": "line",
+   "who": "F",
+   "en": "Bili! Ilora! One, two, three!",
+   "az": "Bili! İlora! Bir, iki, üç!",
+   "start": 75.2,
+   "end": 78.26
+  },
+  {
+   "type": "sfx",
+   "icon": "camera",
+   "az": "Üçü birlikdə şəkil çəkdirir",
+   "start": 78.36,
+   "end": 78.56
+  },
+  {
+   "type": "emotion",
+   "who": "F",
+   "az": "Hamı gülür",
+   "start": 78.91,
+   "end": 79.7
+  },
+  {
+   "type": "sfx",
+   "icon": "phone",
+   "az": "Bilinin telefonu zəng çalır",
+   "start": 81.21,
+   "end": 84.21
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Sorry.",
+   "az": "Bağışlayın.",
+   "start": 83.91,
+   "end": 85.07
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Hello?",
+   "az": "Alo?",
+   "start": 85.47,
+   "end": 85.98
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Grandmother?",
+   "az": "Nənə?",
+   "start": 86.58,
+   "end": 87.38
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "Yes... Yes...",
+   "az": "Hə… Hə…",
+   "start": 88.98,
+   "end": 90.89
+  },
+  {
+   "type": "line",
+   "who": "M",
+   "en": "OK.",
+   "az": "Yaxşı.",
+   "start": 91.49,
+   "end": 92.21
+  },
+  {
+   "type": "sfx",
+   "icon": "phone",
+   "az": "Telefon qoyulur",
+   "start": 93.41,
+   "end": 93.49
+  },
+  {
+   "type": "line",
+   "who": "G",
+   "en": "Bili? Are you OK?",
+   "az": "Bili? Yaxşısan?",
+   "start": 94.81,
+   "end": 96.48
+  },
+  {
+   "type": "emotion",
+   "who": "M",
+   "az": "Bili ah çəkir",
+   "start": 97.08,
+   "end": 97.64
+  }
+ ]
+}

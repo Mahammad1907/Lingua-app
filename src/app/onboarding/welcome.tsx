@@ -2,7 +2,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { Text } from '../../components/AppText';
 import { Frame, Mascot, s, useOnboardingSize } from '../../components/onboarding/OnboardingUI';
 import { usePreferences } from '../../components/onboarding/usePreferences';
 import { getAllModules } from '../../data/modules';
@@ -21,9 +22,10 @@ export default function StartingPlan() {
   const showPractice = !paged || planPage === 1;
   const completed = useUserStore(state => state.completedLessons);
   const placements = useUserStore(state => state.placementResults);
+  const sectionExams = useUserStore(state => state.sectionExams);
   const goal = goals.find(g => g.id === p.preferences.goal)!;
   const availableModule = getAllModules().find(m => m.language === p.language && m.level === p.storedLevel
-    && moduleUnlocked(m.id, completed, placements) && m.lessonIds.some(id => getLessonById(id) && !completed.includes(id)));
+    && moduleUnlocked(m.id, completed, placements, sectionExams) && m.lessonIds.some(id => getLessonById(id) && !completed.includes(id)));
   const lesson = availableModule?.lessonIds.map(getLessonById).find(l => l && !completed.includes(l.id));
   const finish = () => void p.run(async () => {
     await p.save();

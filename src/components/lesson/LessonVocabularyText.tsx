@@ -1,4 +1,4 @@
-import { Text } from 'react-native';
+import { Text } from '../AppText';
 import { b1Packet } from '../../data/b1Course';
 import type { PacketLesson } from '../../data/b1PacketTypes';
 import { newLessonWords, vocabularyParts } from '../../utils/lessonVocabulary';

@@ -1,13 +1,9 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../../components/AppText';
 import { useVocabularyStore } from '../../store/vocabularyStore';
+import { AlphabetBoard } from '../../components/design/AlphabetBoard';
 
 export default function VocabularyTab() {
   const router = useRouter();
@@ -56,6 +52,8 @@ export default function VocabularyTab() {
             <Text style={styles.settingsIcon}>⚙️</Text>
           </TouchableOpacity>
         </View>
+
+        <AlphabetBoard />
 
         {storageError ? <View><Text style={{ color: '#FFB5A7', marginVertical: 8 }}>{storageError}</Text><TouchableOpacity onPress={() => void useVocabularyStore.getState().saveToStorage().catch(() => {})}><Text style={{ color: '#FFAB38', paddingVertical: 12 }}>Yenidən saxla</Text></TouchableOpacity></View> : null}
         {/* Statistika — 3 KLİKLƏNƏN KART */}

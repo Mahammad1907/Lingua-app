@@ -1,7 +1,8 @@
 import { Stack } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { useEffect, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from './AppText';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '../constants/colors';
 import { LessonActivities } from '../data/lessonActivities';
@@ -25,7 +26,7 @@ export default function LessonExplanation({ lesson, content, onContinue, onBack 
   const speak = async (text: string) => {
     try {
       await Speech.stop();
-      Speech.speak(text, { language: 'en-GB', rate: 0.75 });
+      Speech.speak(text, { language: 'en-US', rate: 0.75 });
     } catch {
       Alert.alert('Səs açıla bilmədi', 'Yenidən cəhd et.');
     }

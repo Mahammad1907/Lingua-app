@@ -1,6 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { useEffect, useState } from 'react';
-import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../AppText';
 import type { PacketVerdict } from '../../utils/packetAnswer';
 import { LessonIcon, ink } from './LessonSurface';
 import SpellingNote from './SpellingNote';

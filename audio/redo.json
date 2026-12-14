@@ -1,0 +1,383 @@
+{
+ "note": "5 Dec 2026: lines to make again (Whisper check). colab/ses_tekrar.ipynb makes 5 tries of each; scripts pick the best.",
+ "entries": [
+  {
+   "id": "boy_2492ece6d1",
+   "role": "boy",
+   "say": "It's M, A- double M, A, D, O, V.",
+   "why": "hərf səhv (double)"
+  },
+  {
+   "id": "narrator_21b26f5fd0",
+   "role": "narrator",
+   "say": "It's A, double B, A, S, O, V, A at mail dot com.",
+   "why": "hərf səhv (double)"
+  },
+  {
+   "id": "narrator_d1c558f0a4",
+   "role": "narrator",
+   "say": "It's A, double B, A, S, O, V three at mail dot com.",
+   "why": "hərf səhv (double)"
+  },
+  {
+   "id": "narrator_e8cf5c8f26",
+   "role": "narrator",
+   "say": "Last name: M, A, double M, A, D, O, V, A.",
+   "why": "hərf səhv (double)"
+  },
+  {
+   "id": "strangerF_47fccb95fb",
+   "role": "strangerF",
+   "say": "Last name: M, A, double M, A, D, O, V, A.",
+   "why": "hərf səhv (double)"
+  },
+  {
+   "id": "strangerF_7e826f3375",
+   "role": "strangerF",
+   "say": "It's A, double B, A, S, O, V three at mail dot com.",
+   "why": "hərf səhv (double)"
+  },
+  {
+   "id": "boy_ebe5499a8a",
+   "role": "boy",
+   "say": "Hi.",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "girl_cd4164c009",
+   "role": "girl",
+   "say": "Hi.",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_1cd776df89",
+   "role": "narrator",
+   "say": "Hi.",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_3c57e83fac",
+   "role": "narrator",
+   "say": "thirty. forty. fifty. sixty",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_5cfd85de49",
+   "role": "narrator",
+   "say": "Hello.",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_5d0d93ea02",
+   "role": "narrator",
+   "say": "Bye.",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_5e09b97723",
+   "role": "narrator",
+   "say": "Where's he from? Where's she from?",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_6b833ca5c8",
+   "role": "narrator",
+   "say": "fine.",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_6ec5453254",
+   "role": "narrator",
+   "say": "Goodbye.",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_7707db3a2f",
+   "role": "narrator",
+   "say": "Hi. How are you? I'm fine, thanks. And you? I'm OK. What's your name? I'm. Nice to meet you.",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_79591c7064",
+   "role": "narrator",
+   "say": "Lankaran.",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_8acc2b3f88",
+   "role": "narrator",
+   "say": "Shaki.",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_a94e7f96e7",
+   "role": "narrator",
+   "say": "Hello. What's your name? My name is. Nice to meet you. You too.",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_aae328fccb",
+   "role": "narrator",
+   "say": "Who's he? Who's she?",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_ac0da839bd",
+   "role": "narrator",
+   "say": "me.",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_b8e23b9597",
+   "role": "narrator",
+   "say": "thirteen. nineteen",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_d01de8e74e",
+   "role": "narrator",
+   "say": "Who's he? Who's she?",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_d3ff3a5f0d",
+   "role": "narrator",
+   "say": "Hello. Hi.",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_ddc878574f",
+   "role": "narrator",
+   "say": "a brother. a sister",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_e612e0b150",
+   "role": "narrator",
+   "say": "Hi. What's your name? Sorry? Say that again, please. What's your name? My name is",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_f556f2ec47",
+   "role": "narrator",
+   "say": "Goodbye. Bye.",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_fa5448f42a",
+   "role": "narrator",
+   "say": "Thank you. Thanks.",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_fba481184c",
+   "role": "narrator",
+   "say": "Where's he from? Where's she from?",
+   "why": "mətn düzəldi"
+  },
+  {
+   "id": "narrator_5dfea17d3d",
+   "role": "narrator",
+   "say": "Who's",
+   "why": "sonu kəsik"
+  },
+  {
+   "id": "narrator_6f025c31f4",
+   "role": "narrator",
+   "say": "am",
+   "why": "sonu kəsik"
+  },
+  {
+   "id": "narrator_870b195005",
+   "role": "narrator",
+   "say": "I'm",
+   "why": "sonu kəsik"
+  },
+  {
+   "id": "narrator_bc4884ad82",
+   "role": "narrator",
+   "say": "what's",
+   "why": "sonu kəsik"
+  },
+  {
+   "id": "girl_5d18a903b2",
+   "role": "girl",
+   "say": "D",
+   "why": "səhv səslənir"
+  },
+  {
+   "id": "narrator_01223f316c",
+   "role": "narrator",
+   "say": "the France",
+   "why": "səhv/qəribə səslənir"
+  },
+  {
+   "id": "narrator_0e2d5c4d68",
+   "role": "narrator",
+   "say": "J",
+   "why": "səhv/qəribə səslənir"
+  },
+  {
+   "id": "narrator_130bdddfda",
+   "role": "narrator",
+   "say": "tea",
+   "why": "səhv/qəribə səslənir"
+  },
+  {
+   "id": "narrator_20233f6eaa",
+   "role": "narrator",
+   "say": "Ms. Guliyev",
+   "why": "səhv/qəribə səslənir"
+  },
+  {
+   "id": "narrator_28639afd07",
+   "role": "narrator",
+   "say": "am have",
+   "why": "səhv/qəribə səslənir"
+  },
+  {
+   "id": "narrator_2a0581a955",
+   "role": "narrator",
+   "say": "Ms. Hasanov",
+   "why": "səhv/qəribə səslənir"
+  },
+  {
+   "id": "narrator_46a512a6b9",
+   "role": "narrator",
+   "say": "N",
+   "why": "səhv/qəribə səslənir"
+  },
+  {
+   "id": "narrator_63655002fc",
+   "role": "narrator",
+   "say": "ten",
+   "why": "səhv/qəribə səslənir"
+  },
+  {
+   "id": "narrator_7505cb5e22",
+   "role": "narrator",
+   "say": "E, I.",
+   "why": "səhv/qəribə səslənir"
+  },
+  {
+   "id": "narrator_7c90ee0bd8",
+   "role": "narrator",
+   "say": "E, I",
+   "why": "səhv/qəribə səslənir"
+  },
+  {
+   "id": "narrator_9c216d65e3",
+   "role": "narrator",
+   "say": "O, K",
+   "why": "səhv/qəribə səslənir"
+  },
+  {
+   "id": "narrator_b3e11bb7c2",
+   "role": "narrator",
+   "say": "D, five.",
+   "why": "səhv/qəribə səslənir"
+  },
+  {
+   "id": "narrator_bc787ea0e2",
+   "role": "narrator",
+   "say": "four",
+   "why": "səhv/qəribə səslənir"
+  },
+  {
+   "id": "narrator_c1926291c7",
+   "role": "narrator",
+   "say": "E, five.",
+   "why": "səhv/qəribə səslənir"
+  },
+  {
+   "id": "narrator_deaafbb185",
+   "role": "narrator",
+   "say": "it",
+   "why": "səhv/qəribə səslənir"
+  },
+  {
+   "id": "narrator_ee8e907d0b",
+   "role": "narrator",
+   "say": "J.",
+   "why": "səhv/qəribə səslənir"
+  },
+  {
+   "id": "narrator_f0b18e91e0",
+   "role": "narrator",
+   "say": "M",
+   "why": "səhv/qəribə səslənir"
+  },
+  {
+   "id": "strangerF_8c75eb3076",
+   "role": "strangerF",
+   "say": "Tea?",
+   "why": "səhv/qəribə səslənir"
+  },
+  {
+   "id": "girl_8ac4d55697",
+   "role": "girl",
+   "say": "T",
+   "why": "səssiz"
+  },
+  {
+   "id": "boy_cd6db48684",
+   "role": "boy",
+   "say": "at",
+   "why": "səssiz və ya çox qısa"
+  },
+  {
+   "id": "narrator_0610174a86",
+   "role": "narrator",
+   "say": "D.",
+   "why": "səssiz və ya çox qısa"
+  },
+  {
+   "id": "narrator_547b379f77",
+   "role": "narrator",
+   "say": "your",
+   "why": "səssiz və ya çox qısa"
+  },
+  {
+   "id": "narrator_67ebacfef5",
+   "role": "narrator",
+   "say": "G",
+   "why": "səssiz və ya çox qısa"
+  },
+  {
+   "id": "narrator_88fbc040f3",
+   "role": "narrator",
+   "say": "S.",
+   "why": "səssiz və ya çox qısa"
+  },
+  {
+   "id": "narrator_94c792e083",
+   "role": "narrator",
+   "say": "E",
+   "why": "səssiz və ya çox qısa"
+  },
+  {
+   "id": "narrator_a6272fc8ad",
+   "role": "narrator",
+   "say": "D",
+   "why": "səssiz və ya çox qısa"
+  },
+  {
+   "id": "narrator_eaa28f623c",
+   "role": "narrator",
+   "say": "Ms.",
+   "why": "səssiz və ya çox qısa"
+  },
+  {
+   "id": "narrator_ec9e01606e",
+   "role": "narrator",
+   "say": "He's",
+   "why": "səssiz və ya çox qısa"
+  },
+  {
+   "id": "narrator_f50d926918",
+   "role": "narrator",
+   "say": "a",
+   "why": "səssiz və ya çox qısa"
+  }
+ ]
+}

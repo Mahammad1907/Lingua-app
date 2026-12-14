@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '../AppText';
 import { lessonTheme as t } from '../../constants/lessonTheme';
 import type { DayScene, LessonArtworkKind } from '../../utils/lessonArtwork';
 import LessonImage from './LessonImage';

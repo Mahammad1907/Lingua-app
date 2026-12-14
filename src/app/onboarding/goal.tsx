@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { Text } from 'react-native';
+import { Text } from '../../components/AppText';
 import { Choices, Frame, Mascot, s } from '../../components/onboarding/OnboardingUI';
 import { usePreferences } from '../../components/onboarding/usePreferences';
 import { goals, type GoalId } from '../../utils/onboarding';

@@ -2,7 +2,8 @@ import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-au
 import * as Speech from 'expo-speech';
 import { loadRecordedAudio } from '../utils/recordedAudio';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { AppState, Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from './AppText';
 import { lessonTheme as t } from '../constants/lessonTheme';
 import { getSpeechEngine } from '../utils/speechEngine';
 import { SpokenVerdict } from '../utils/spokenAnswer';

@@ -1,6 +1,7 @@
 import { mascotText } from '../../utils/mascot';
 import { useEffect, useState } from 'react';
-import { Animated, Easing, Image, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Image, StyleSheet, View } from 'react-native';
+import { Text } from '../AppText';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 const frames = require('../../../assets/mascot/fox_review_frames.png');

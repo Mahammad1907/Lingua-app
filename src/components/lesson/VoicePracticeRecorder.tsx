@@ -2,7 +2,8 @@ import { AudioModule, RecordingPresets, setAudioModeAsync, useAudioPlayer, useAu
 import * as Speech from 'expo-speech';
 import { loadRecordedAudio, safelyReadRecorder, safelyStopRecorder } from '../../utils/recordedAudio';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AppState, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../AppText';
 import { RecordingEndpoint } from '../../utils/recordingEndpoint';
 import type { UnverifiedRecording } from '../../utils/speechTurn';
 import { microphoneLevel } from '../../utils/lessonGuide';

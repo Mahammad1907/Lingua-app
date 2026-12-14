@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text, TextInput } from '../AppText';
 import { useLessonSpeech } from '../../hooks/useLessonSpeech';
 import { loadRecordedAudio } from '../../utils/recordedAudio';
 import type { SpokenAnswer, UnverifiedRecording } from '../../utils/speechTurn';

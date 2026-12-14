@@ -4,11 +4,15 @@ const ts = require('typescript');
 require.extensions['.ts'] = (module, filename) => module._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true, resolveJsonModule: true },
 }).outputText, filename);
-const { b1Packet, b1Lessons, packetFlow, packetTaskIds } = require('../src/data/b1Course.ts');
+const course = require('../src/data/b1Course.ts');
+const { b1Lessons, packetFlow, packetTaskIds } = course;
+// Old packet cards only (kept for the section exam). Lessons that exist only on the new screens have none.
+const b1Packet = course.b1Packet.filter(l => l.cards.length);
 const { b1Exams, b1PlacementTest } = require('../src/data/b1Exam.ts');
 const { assessPacketAnswer: assess } = require('../src/utils/packetAnswer.ts');
 assert.deepEqual(b1Packet.map(l => l.cards.length), [13,18,20,20,21,19,15]);
-assert.equal(b1Lessons.length, 7);
+// b1Lessons now holds every section (Bölmə 1–4, 25 Nov 2026); Bölmə 1 still has 8 lessons + exam.
+assert.equal(b1Lessons.filter(l => /^a1_en_b1_v2_d/.test(l.id)).length, 8);
 // Lesson 2 must be reachable from the live curriculum and preserve named roles
 // when a missed question is retried, while accepting the learner's own name.
 const { getLessonById } = require('../src/data/lessons.ts');
@@ -17,15 +21,15 @@ const second = b1Packet.find(l => l.order === 2);
 assert.ok(getModuleById('module_1').lessonIds.includes(second.id));
 assert.equal(getLessonById(second.id).moduleId, 'module_1');
 const secondCard = number => second.cards.find(c => c.number === number);
-assert.equal(secondCard(9).board, 'My name is Leyla.');
-assert.equal(assess('My name is Leyla.', secondCard(11).review.rule).status, 'correct');
+assert.equal(secondCard(9).board, 'My name is Ilora.');
+assert.equal(assess('My name is Ilora.', secondCard(11).review.rule).status, 'correct');
 assert.notEqual(assess('My name is Murad.', secondCard(11).review.rule).status, 'correct');
 const rebuilt = secondCard(13).review;
 assert.ok(rebuilt.words);
-assert.equal(assess('My name is Leyla.', rebuilt.rule).status, 'correct');
-assert.notEqual(assess('Leyla name My is', rebuilt.rule).status, 'correct');
+assert.equal(assess('My name is Ilora.', rebuilt.rule).status, 'correct');
+assert.notEqual(assess('Ilora name My is', rebuilt.rule).status, 'correct');
 const repeatListening = secondCard(14).review;
-assert.equal(repeatListening.audio, 'Hello. My name is Leyla.');
+assert.equal(repeatListening.audio, 'Hello. My name is Ilora.');
 assert.equal(assess('is', repeatListening.rule).status, 'correct');
 assert.equal(assess('am', repeatListening.rule).status, 'wrong');
 for (const name of ['Mahammad', 'Aysel', 'Əli', 'Sara']) {
@@ -33,7 +37,8 @@ for (const name of ['Mahammad', 'Aysel', 'Əli', 'Sara']) {
   assert.equal(assess(`I am ${name}.`, secondCard(12).turns[0].rule).status, 'correct');
 }
 assert.notEqual(assess('Hi!', secondCard(15).rule).status, 'correct', 'independent introduction needs a name as well as a greeting');
-assert.ok(b1Lessons.every(l => l.id.startsWith('a1_en_b1_v2_')), 'new curriculum never inherits old completions');
+// The list now also holds Bölmə 2–4 (a1_en_b2_…); none of them reuses an old Bölmə 1 id (a1_en_b1_d…).
+assert.ok(b1Lessons.every(l => !/^a1_en_b1_d\d/.test(l.id)), 'new curriculum never inherits old completions');
 let checked = 0;
 for (const lesson of b1Packet) {
   const flow = packetFlow(lesson); const ids = flow.map(c => c.id);

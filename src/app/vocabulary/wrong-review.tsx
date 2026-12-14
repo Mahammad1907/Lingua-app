@@ -2,7 +2,7 @@ import { Stack, useRouter } from 'expo-router';
 import VocabularyTest, {
   VocabularyTestResult,
 } from '../../components/VocabularyTest';
-import { useVocabularyStore } from '../../store/vocabularyStore';
+import { testedWords, useVocabularyStore } from '../../store/vocabularyStore';
 
 export default function WrongReviewScreen() {
   const router = useRouter();
@@ -18,6 +18,7 @@ export default function WrongReviewScreen() {
 
   // ═══ Düzgün cavablandırılan sözləri səhv siyahısından sil ═══
   const handleFinish = (result: VocabularyTestResult) => {
+    testedWords(allWords, result.correctWordIds, result.wrongWordIds); // söz yaddaşı (docs/AGILLI_OYRENIM.md §2)
     result.correctWordIds.forEach((wordId) => {
       removeWrongWord(wordId);
     });
