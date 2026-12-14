@@ -53,7 +53,7 @@ Qəbul olunmayan qalanlar (dəyişmədi): “Yes, please. I'm full.” (zidd say
 | u6d2_c05, u6d1_c06, u5d5_c21, u5d6_c04 | hamısı | indiki “OK!” / “Oh, nice!” hər seçimə uyğundur | var |
 
 - Tessa hər dəfə razılaşmır: çay sevməyənə “Oh, OK! I like tea.” — öz zövqünü deyir.
-- **Yeni səs siyahısı: 2 sətir** — friend: “Oh, OK! I like tea.”, boy: “Oh, OK! I like coffee.” Hər ikisi keçilmiş sözlərdir (Oh, OK — B5; I like — B6 D2; tea, coffee — B6 D1).
+- **Yeni səs siyahısı: 2 sətir** — friend: “Oh, OK! I like tea.”, boy: “Oh, OK! I like coffee.” **Hazırdır (17 Dek):** `friend_6aac489f6f`, `boy_2b8f018fc3` → `audio-remote/en/unit6/` (Whisper və Gemini OK; dərsə qoşulanda `REMOTE_AUDIO_BASE` yenilənməlidir). Hər ikisi keçilmiş sözlərdir (Oh, OK — B5; I like — B6 D2; tea, coffee — B6 D1).
 - Situasiya cavabı tətbiq olunsa: kafe işçisi (strangerF) üçün “Sorry?” — +1 səs.
 
 ## 3. Situasiya cavabı — maket v2
