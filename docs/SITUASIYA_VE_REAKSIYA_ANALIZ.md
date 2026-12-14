@@ -53,7 +53,7 @@ Qəbul olunmayan qalanlar (dəyişmədi): “Yes, please. I'm full.” (zidd say
 | u6d2_c05, u6d1_c06, u5d5_c21, u5d6_c04 | hamısı | indiki “OK!” / “Oh, nice!” hər seçimə uyğundur | var |
 
 - Tessa hər dəfə razılaşmır: çay sevməyənə “Oh, OK! I like tea.” — öz zövqünü deyir.
-- **Yeni səs siyahısı: 2 sətir** — friend: “Oh, OK! I like tea.”, boy: “Oh, OK! I like coffee.” Hər ikisi keçilmiş sözlərdir (Oh, OK — B5; I like — B6 D2; tea, coffee — B6 D1).
+- **Yeni səs siyahısı: 2 sətir** — friend: “Oh, OK! I like tea.”, boy: “Oh, OK! I like coffee.” **Hazırdır (17 Dek):** `friend_6aac489f6f`, `boy_2b8f018fc3` → `audio-remote/en/unit6/` (Whisper və Gemini OK; dərsə qoşulanda `REMOTE_AUDIO_BASE` yenilənməlidir). Hər ikisi keçilmiş sözlərdir (Oh, OK — B5; I like — B6 D2; tea, coffee — B6 D1).
 - Situasiya cavabı tətbiq olunsa: kafe işçisi (strangerF) üçün “Sorry?” — +1 səs.
 
 ## 3. Situasiya cavabı — maket v2
@@ -108,7 +108,7 @@ ChatGPT-nin qərarı + istifadəçinin “Başla” (3 dəyişiklik təsdiqlənd
 
 **Yazılı alternativ.** “Yoxlanmadı” panelində (səs tanınmadı və ya bu cihazda yoxlanmadı) “Yazaraq cavab ver”. Eyni qiymətləndirmə və Kömək; yazıya keçmək Kömək deyil (`useHelp` çağırılmır), əvvəl açılmış Kömək saxlanır. Nəticə `input: 'written'` (dərs xülasəsində yazılı sayı) və `TaskRecord.written` → Bacarıq halqasında Yazı, Danışıq yox (`skillAnswers`). “Yoxlanmadı” heç vaxt səhv sayılmır. Xal, XP, bonus, halqa əmsalları, təkrar müddətləri dəyişmədi.
 
-**Səslər.** Hazır: “Cheese?”, “Milk?”, “Here you go!”, “Oh, OK!” (strangerF); nümunələr “Yes, please. I'm hungry.”, “Yes, please. I'm thirsty.”, “No, thanks. I don't like milk.” (narrator). **Yeni 1 sətir:** “No, thanks. I don't like cheese.” (narrator, `narrator_31b2431968`). “Sorry?” lazım deyil.
+**Səslər.** Hazır: “Cheese?”, “Milk?”, “Here you go!”, “Oh, OK!” (strangerF); nümunələr “Yes, please. I'm hungry.”, “Yes, please. I'm thirsty.”, “No, thanks. I don't like milk.” (narrator). **Yeni 1 sətir:** “No, thanks. I don't like cheese.” (narrator, `narrator_31b2431968`) — **hazırdır (17 Dek)**, Chirp Despina, `audio-remote/en/unit6/`; Whisper (base.en, small.en) və Gemini Flash düz eşidir (Gemini: aydın, təbii, fasilə yerində — OK), qulaqla yoxlanmayıb. “Sorry?” lazım deyil.
 
 **Ölçü.** Maket: 12 kadr 360×640, sürüşmə yoxdur (brauzer). Tətbiq: web versiyasında tətbiqin öz “Ekran yoxlaması” — Situasiya ekranı (əsas və review) adi danışıq ekranı ilə eyni (web-də hər ikisi 39 pt artıq; web ölçüsü telefondan böyükdür, Dərs 1-in ekranları da web-də “sığmır” görünür). Telefonda yoxlanmayıb.
 

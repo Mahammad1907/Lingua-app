@@ -2,7 +2,7 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **16 dekabr 2026**.
+Son yenilənmə: **17 dekabr 2026**.
 
 ---
 
@@ -20,6 +20,7 @@ Son yenilənmə: **16 dekabr 2026**.
 - [ ] “Yes, please. I hungry.” → qırmızı, işçi heç nə demir, əsas düymə “Yenidən cəhd et”.
 - [ ] Səs tanınmayanda “Yazaraq cavab ver” → yaz → yoxla. Kömək: əvvəl ipucu, sonra iki nümunə (Yes… / No…).
 - [ ] Dərsin sonundakı təkrar və 2-ci variant (“Milk?”, “Həmkarın”).
+- [ ] “No, thanks. I don't like cheese.” nümunəsi (Kömək → nümunə ▶) yazılmış diktor səsi ilə çalır (telefonun səsi ilə yox). Bölmə 6 açılandan ~1 dəq sonra yoxla (səs yüklənir).
 
 ### 🆕 16 dekabr (axşam) — semantik düzəlişlər
 - [ ] Bölmə 6 Dərs 2, “Milk?”: “No, thanks. I like milk.” → yaşıl. Yalnız “I like milk.” və ya yalnız “I don't like milk.” → qırmızı, “Əvvəl təklifə cavab ver”.
@@ -270,9 +271,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - **16 Dek — ilk sınaq edildi (6 namizəd, əsas + təkrar):** u6d1_c06, u6d2_c05, u6d3_c06, u6d7_c02, u5d5_c21, u5d6_c04. Tapşırıqda `choices` sahəsi (Məhdud seçimli), Kömək nümunəsinin altında “Bu, bir nümunədir…”, nitqdə artikl/cəm səhvi “Yoxlanmadı” (yalnız yazıda yoxlanır, `Variant.written`). Test: `scripts/check-free-answers.cjs`. Ölçmə: B5 Yaddaşdan 38→36, Sərbəst 0→2; B6 Yaddaşdan 25→21, Sərbəst 5→9; köməksiz pay dəyişmədi (28%, 29%).
 - **16 Dek (axşam):** semantik düzəlişlər edildi; partnyor reaksiyası və qalan 8 namizəd analiz olundu — `docs/SITUASIYA_VE_REAKSIYA_ANALIZ.md`.
 - [ ] **Situasiya cavabı maketi v2** — təsdiq: `docs/previews/ekranlar/claude-situasiya-maket-v2.html` (+ `.png`), 10 kadr. Açıq suallar sənədin §3-dədir.
-- [ ] **Partnyor reaksiyası** (`replies`, cavaba görə) — təsdiq; yeni səs 2 sətir (friend “Oh, OK! I like tea.”, boy “Oh, OK! I like coffee.”).
+- [ ] **Partnyor reaksiyası** (`replies`, cavaba görə) — mexanizm təsdiq gözləyir. Səsləri hazırdır (17 Dek): `friend_6aac489f6f` “Oh, OK! I like tea.”, `boy_2b8f018fc3` “Oh, OK! I like coffee.” → `audio-remote/en/unit6/`; hələ heç bir dərsə qoşulmayıb, ona görə `REMOTE_AUDIO_BASE` dəyişmədi — mexanizm qurulanda yenilənməlidir.
 - **17 Dek:** Situasiya cavabı pilotu yalnız u6d4_c08-də (əsas + review), son maket v3 — `docs/SITUASIYA_VE_REAKSIYA_ANALIZ.md` §6.
-- [ ] **Yeni səs, 1 sətir:** “No, thanks. I don't like cheese.” (diktor). Bu sessiyada Google TTS açarı yox idi (açar BilTalk mühitindədir). Yazılana qədər `check-remote-audio` qırmızıdır.
 - [ ] Qalan 8 namizəd (tövsiyə: 6 və 2 — Situasiya ekranı ilə), spontan danışıq, Missiya — ayrıca icazə ilə.
 - [ ] `check-onboarding-flow` köhnəlib: onboarding ekranları `ScrollView`, `TouchableOpacity` işlədir, testin saxta modulunda yoxdur — düzəldilsin?
 - [ ] u6d7_c02: seçimə görə fərqli cavab (Tessa: “Me too!” / “Oh, OK!”) üçün mexanizm və səsləndirmə lazımdır — indi cavab yoxdur.
@@ -325,6 +325,10 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ---
 
 ## 5. Bitənlər (son)
+
+- [x] **17 dekabr.** Partnyor reaksiyası səsləri: Tessa (Kore) “Oh, OK! I like tea.”, Lamir (Iapetus) “Oh, OK! I like coffee.” → `audio-remote/en/unit6/`. ID `build-audio-manifest` qaydası ilə (rol + sha1), mətn u6d7_c02-yə qoşulanda eyni ID çıxır. Whisper (base.en, small.en) və Gemini Flash düz eşidir (Gemini: OK, ton dostcasına). Qulaqla yoxlanmayıb.
+
+- [x] **17 dekabr.** Yeni diktor səsi “No, thanks. I don't like cheese.” (`narrator_31b2431968`, Chirp Despina) → `audio-remote/en/unit6/`, `REMOTE_AUDIO_BASE` → `de8e9d1`. Whisper (base.en, small.en) və Gemini Flash düz eşidir (Gemini: OK); `check-remote-audio` yaşıl. Qulaqla və telefonda yoxlanmayıb (§1).
 
 - [x] **13 dekabr.** [Dərs səhnələrinin fon qaydası](IKI_D_KECID.md) yazıldı. Videozəng və ad günü səhnələri istinad kimi seçildi. Mövcud fonlar saxlanır, yalnız personajlar 2D görünüşə keçir.
 
