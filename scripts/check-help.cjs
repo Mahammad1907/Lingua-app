@@ -88,6 +88,11 @@ assert.match(dl, /help: helpLevel/, 'the highest step is stored');
 assert.match(dl, /assisted: Boolean\(reviewing \|\| meaningHint \|\| sampleShown \|\| firstShown \|\| narrowed \|\| peeked/, 'first word and fewer options count as help');
 assert.match(dl, /\(\(narrowed && fewerOptions\(task\)\) \|\| task\.options\)\.map/, 'fewer options on the screen');
 assert.match(dl, /const onlyFirst = /, 'only the first word is never right');
+assert.match(dl, /\|\| g\.status === 'empty'\) return g;/, 'only the first word is wrong whatever the grader said (own-data rules accept “My”)');
+assert.match(dl, /if \(task\?\.type === 'choice' && choice && !fewerOptions\(task\)\?\.includes\(choice\)\) setChoice\(''\)/, 'a hidden option is never left picked');
+assert.match(dl, /help: Math\.max\(helpLevel, recordsRef\.current\[id\]\?\.help \?\? 0\)/, 'the retry keeps the first try’s help level');
+const E = require('../src/utils/errorKinds.ts');
+assert.deepEqual(E.weakKinds({ apostrophe: { right: 0, wrong: 3, last: 'wrong', at: Date.now() } }, Date.now()), [], 'apostrophe is never a weak area');
 assert.equal(L.HELP_LEVEL.hint, 1); assert.equal(L.HELP_LEVEL.sample, 4);
 
 // 5. Known tasks.

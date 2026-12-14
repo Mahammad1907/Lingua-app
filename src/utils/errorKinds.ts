@@ -91,7 +91,9 @@ export function kindStrength(stat: KindStat | undefined, now: number): KindStren
 
 /** Weak kinds, weakest first (most weighted mistakes, then the most recent). */
 export function weakKinds(stats: Record<string, KindStat>, now: number, limit = 3): ErrorKind[] {
-  return Object.entries(stats).filter(([k, s]) => isErrorKind(k) && kindStrength(s, now) === 'weak')
+  // 'apostrophe' (partial slips) is counted but never offered as a weak area: no task practises it, so a right answer could
+  // never lift it, and the daily review could not bring it (stage 3 decides its effect, 15 Dec 2026).
+  return Object.entries(stats).filter(([k, s]) => isErrorKind(k) && k !== 'apostrophe' && kindStrength(s, now) === 'weak')
     .map(([k, s]) => ({ k: k as ErrorKind, d: decay(s, now), at: s.at }))
     .sort((a, b) => (b.d.wrong - b.d.right) - (a.d.wrong - a.d.right) || b.at - a.at)
     .slice(0, limit).map(x => x.k);

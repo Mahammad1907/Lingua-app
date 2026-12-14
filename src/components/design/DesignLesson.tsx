@@ -729,7 +729,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     }
     const s = useUserStore.getState();
     if (reviewing) {
-      if (correct) s.recordTask(attempt, id, true, `${id}:review:${++tokens.current}`, evidence(spoken));
+      // The retry keeps the highest Kömək step of the first try (its own steps start again from none).
+      if (correct) s.recordTask(attempt, id, true, `${id}:review:${++tokens.current}`, { ...evidence(spoken), help: Math.max(helpLevel, recordsRef.current[id]?.help ?? 0) });
       else s.settlePacketTask(attempt, id, 'needsPractice');
       update(id, { review: correct ? 'correct' : 'wrong' });
       return;
@@ -750,11 +751,12 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   /** After “İlk söz” the learner may give only that word: never right, and the result says what is missing — the rest of
    *  a fixed answer, or (free answers) just that the sentence must go on, so no one example is shown as the only one. */
   const onlyFirst = (g: Graded, value: string, voice: boolean): Graded => {
-    if (!firstShown || !task || (task.type !== 'write' && task.type !== 'voice') || (g.status !== 'wrong' && g.status !== 'unknown')) return g;
+    // Any verdict: an own-data rule can accept “My” alone as a surname (u2d5_c12), yet the first word alone is never right.
+    if (!firstShown || !task || (task.type !== 'write' && task.type !== 'voice') || g.status === 'empty') return g;
     const f = firstWordOf(task);
     if (!f || normalizePacketAnswer(value) !== normalizePacketAnswer(f.word)) return g;
     const did = voice ? 'dedin' : 'yazdın';
-    return { ...g, status: 'wrong', kind: 'missing', short: f.free ? `Yalnız “${f.word}” ${did}. Cümləni sona qədər ${voice ? 'de' : 'yaz'}.`
+    return { ...g, status: 'wrong', kind: 'missing', fix: undefined, spellingCorrections: undefined, short: f.free ? `Yalnız “${f.word}” ${did}. Cümləni sona qədər ${voice ? 'de' : 'yaz'}.`
       : `Yalnız “${f.word}” ${did}. Çatışan hissə: ${task.rule.answers[0].split(/\s+/).slice(1).join(' ')}` };
   };
   // Partial (“Fikrin aydındır!”, 14 Dec 2026): lesson and daily-review answers typed or spoken freely — never an exam,
@@ -1258,7 +1260,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const opened = (st: HelpStep) => st === 'hint' ? hintUsed : st === 'first' ? firstShown : st === 'options' ? narrowed : sampleShown;
   const nextStep = steps.find(st => st !== 'hint' && !opened(st));
   const openStep = (st: HelpStep) => {
-    if (st === 'first') setFirstShown(true); else if (st === 'options') setNarrowed(true); else if (st === 'sample') setSampleShown(true);
+    if (st === 'first') setFirstShown(true); else if (st === 'sample') setSampleShown(true);
+    else if (st === 'options') { setNarrowed(true); if (task?.type === 'choice' && choice && !fewerOptions(task)?.includes(choice)) setChoice(''); } // no hidden pick
     (attempt && useUserStore.getState().useHelp(attempt));
   };
   const firstWord = task && (task.type === 'write' || task.type === 'voice') && firstShown ? firstWordOf(task) : undefined;
