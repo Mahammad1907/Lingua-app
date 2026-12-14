@@ -25,7 +25,7 @@ import { ART_MID, ART_MIN, ArtFit, ArtReport } from './fit';
 import { useReviewStore } from '../../store/reviewStore';
 import { useVocabularyStore } from '../../store/vocabularyStore';
 import {
-  gradeChoice, gradeDrag, gradeMatch, gradeProfile, gradeSheet, gradeText, sheetPicks, SHEET_SEP, gradeTwo, isTask, joinTiles, lessonFlow, pickStones, smartOrder, taughtWords, type StonesCard, lessonTaskIds, lessonTeachesBe, helpSteps, firstWordOf, fewerOptions, HELP_LEVEL, type HelpLevel, type HelpStep, resolveLesson, reviewTask, statusLabels, taskStatus,
+  gradeChoice, gradeDrag, gradeMatch, gradeProfile, gradeSheet, gradeText, sheetPicks, SHEET_SEP, gradeTwo, isTask, joinTiles, lessonFlow, pickStones, smartOrder, taughtWords, type StonesCard, lessonTaskIds, lessonTeachesBe, helpSteps, firstWordOf, sampleNote, fewerOptions, HELP_LEVEL, type HelpLevel, type HelpStep, resolveLesson, reviewTask, statusLabels, taskStatus,
   type FlowCard, type Graded, type TaskRecord, type TwoGraded,
 } from '../../utils/designLesson';
 import type { TaskEvidence } from '../../utils/lessonEvidence';
@@ -1281,7 +1281,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       <Pressable accessibilityRole="button" accessibilityLabel={`Nümunə: ${nameSlot(helpSample)}. Dinlə`} onPress={() => speak(helpSample.replace(/…/g, ''), 0.85)} style={({ pressed }) => [s.samplePill, { alignSelf: 'flex-start' }, pressed && { opacity: .8 }]}>
         <SoundIcon size={16} color={d.purple} /><Text style={s.sampleText} numberOfLines={2}>{nameSlot(helpSample)}</Text>
       </Pressable>
-      <Text style={ds.body}>Dinlə, sonra özün təkrar et.</Text>
+      <Text style={ds.body}>{task.type === 'voice' ? sampleNote(task) : ''}</Text>
     </View> : null}
     {nextStep ? <Pressable accessibilityRole="button" accessibilityLabel={STEP_LABEL[nextStep]} onPress={() => openStep(nextStep)} style={({ pressed }) => [s.helpNext, pressed && { opacity: .8 }]}>
       <Text style={s.helpNextText}>{STEP_LABEL[nextStep]}</Text>

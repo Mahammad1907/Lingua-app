@@ -429,7 +429,6 @@
    "text": "Great! 😄",
    "say": "Great.",
    "sources": [
-    "a1_en_b6_d7/u6d7_c02/review",
     "a1_en_b6_d7/u6d7_c08/review",
     "a1_en_b6_d8/u6d8_c12/review",
     "a1_en_b6_d8/u6d8_c13/review"
@@ -2674,7 +2673,6 @@
    "say": "Me too.",
    "sources": [
     "a1_en_b6_d2/u6d2_c10/review",
-    "a1_en_b6_d7/u6d7_c02",
     "a1_en_b6_d8/u6d8_c13"
    ]
   },
@@ -6787,6 +6785,7 @@
    "text": "Can I have a notebook, please?",
    "say": "Can I have a notebook, please?",
    "sources": [
+    "a1_en_b5_d6/u5d6_c04/review",
     "a1_en_b5_exam/u5x_c10"
    ]
   },
@@ -6905,7 +6904,6 @@
    "say": "Can I have a tea, please?",
    "sources": [
     "a1_en_b5_d6/u5d6_c02",
-    "a1_en_b5_d6/u5d6_c04/review",
     "a1_en_b5_d6/vocabulary"
    ]
   },
@@ -7506,15 +7504,6 @@
    ]
   },
   {
-   "id": "narrator_7afc4fed54",
-   "role": "narrator",
-   "text": "Do you like coffee? — Yes, I do. I like coffee.",
-   "say": "Do you like coffee? Yes, I do. I like coffee.",
-   "sources": [
-    "a1_en_b6_d7/u6d7_c02/review"
-   ]
-  },
-  {
    "id": "narrator_a3ab983097",
    "role": "narrator",
    "text": "Do you like juice? — Yes, I do.",
@@ -7648,8 +7637,7 @@
    "say": "Do you like tea? Yes, I do. I like tea.",
    "sources": [
     "a1_en_b6_d2/u6d2_c10/review",
-    "a1_en_b6_d2/b6_d2_p2/review",
-    "a1_en_b6_d7/u6d7_c02"
+    "a1_en_b6_d2/b6_d2_p2/review"
    ]
   },
   {
@@ -8371,7 +8359,7 @@
     "a1_en_b1_v2_d6/d6_c05/review",
     "a1_en_b1_v2_d6/d6_c07",
     "a1_en_b2_d2_2/b2_d2_p2/review",
-    "a1_en_b3_d1_2/b3_d1_p1/review"
+    "a1_en_b3_d1_2/b3_d1_p2/review"
    ]
   },
   {
@@ -11882,7 +11870,9 @@
    "text": "I'm Azerbaijan.",
    "say": "I'm Azerbaijan.",
    "sources": [
-    "a1_en_b3_d3b/b3_d3_p1"
+    "a1_en_b3_d1_2/b3_d1_p1/review",
+    "a1_en_b3_d3b/b3_d3_p1",
+    "a1_en_b3_d8/b3_d8_p1/review"
    ]
   },
   {
@@ -12108,7 +12098,9 @@
    "text": "I'm from Azerbaijani.",
    "say": "I'm from Azerbaijani.",
    "sources": [
-    "a1_en_b3_d3b/b3_d3_p1"
+    "a1_en_b3_d3b/b3_d3_p1",
+    "a1_en_b3_d8/b3_d8_p1",
+    "a1_en_b3_d8/b3_d8_p1/review"
    ]
   },
   {
@@ -12691,7 +12683,8 @@
    "text": "I'm live in Baku.",
    "say": "I'm live in Baku.",
    "sources": [
-    "a1_en_b3_d6_2/b3_d6_p1"
+    "a1_en_b3_d6_2/b3_d6_p1",
+    "a1_en_b3_d8/b3_d8_p1"
    ]
   },
   {
@@ -26270,9 +26263,7 @@
    "say": "Me too.",
    "sources": [
     "a1_en_b3_d1_2/u3d1_c13",
-    "a1_en_b3_d4/u3d4_c15",
-    "a1_en_b6_d3/u6d3_c06",
-    "a1_en_b6_d3/u6d3_c06/review"
+    "a1_en_b3_d4/u3d4_c15"
    ]
   },
   {

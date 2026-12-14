@@ -2,11 +2,21 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **15 dekabr 2026**.
+Son yenilənmə: **16 dekabr 2026**.
 
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 🆕 16 dekabr — Sərbəst cavab, ilk sınaq (6 tapşırıq) + məzmun düzəlişləri
+- [ ] Bölmə 6 Dərs 1, “Tea or coffee?” (danışıq): situasiyada içki adı yoxdur. “Tea, please.” də, “Coffee, please.” də yaşıl. “Yes, please.” → qırmızı (seçim sualıdır).
+- [ ] Həmin tapşırıqda Kömək → “Nümunəni dinlə” → altında “Bu, bir nümunədir. Öz seçimini deyə bilərsən.” Nümunə “Coffee, please.” olsa da, “Tea, please.” de → yaşıl.
+- [ ] Bölmə 6 Dərs 2, “Milk?”: “Yes, please. I like milk.” və “No, thanks. I don't like milk.” ikisi də yaşıl; yalnız “No, thanks.” → “Səbəbini də de”; “Yes, please. I don't like milk.” → qırmızı (zidd).
+- [ ] Bölmə 6 Dərs 3, “Do you like apples?”: “No, I don't.” yaşıl; “Yes, I don't.” qırmızı. Danışıqda “I like apple” → “Yoxlanmadı” (səhv sayılmır); yazanda “I like apple.” → cəm səhvi.
+- [ ] Bölmə 6 Dərs 7, “Mesaj yaz”: “No, I don't. And you?” yaşıl; yalnız “Yes, I do.” → “İndi onu da soruş: And you?”. Tessa artıq cavab yazmır (hər iki seçimə uyğun səsli cavab yoxdur).
+- [ ] Bölmə 5 Dərs 5, çantanın rəngi: “It's white.” / “It's red.” yaşıl; danışıqda “It's a red” → “Yoxlanmadı”.
+- [ ] Bölmə 5 Dərs 6, qələm/dəftər/kitab istə: “Can I have a book, please?” yaşıl. Təkrar versiyası indi ofisdədir (əvvəl kafedə çay idi — coffee Bölmə 5-də öyrədilməyib).
+- [ ] Məzmun: Bölmə 4 Dərs 5 u4d5_c10 situasiyası sualı açmır; Bölmə 5 Dərs 3 u5d3_c24 yeni ipucu; Bölmə 3 təkrar hovuzu b3_d1_p1 (təkrar) və b3_d8_p1 variantları — rəqəm/ad ilə tapılmır.
 
 ### 🆕 15 dekabr — Mərhələli Kömək (Qiymətləndirmə mərhələ 2)
 - [ ] Bölmə 6 Dərs 4, “Su istə və susadığını de” (danışıq): “Kömək” → ipucu dərhal görünür, sağ yuxarıda 3 zolaq (ipucu, ilk söz, nümunə), birincisi bənövşəyi. Xal yazısı yoxdur.
@@ -239,6 +249,9 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ### 🆕 15 Dek — Sərbəst cavab namizədləri (Qiymətləndirmə mərhələ 4)
 - `docs/SERBEST_CAVAB_NAMIZEDLER.md`: 14 namizəd (8-i Bölmə 6, 4-ü Bölmə 5, 2-si Bölmə 4), sərbəst olmamalı qruplar və 5 sual. Dərs və kod dəyişmədi.
+- **16 Dek — ilk sınaq edildi (6 namizəd, əsas + təkrar):** u6d1_c06, u6d2_c05, u6d3_c06, u6d7_c02, u5d5_c21, u5d6_c04. Tapşırıqda `choices` sahəsi (Məhdud seçimli), Kömək nümunəsinin altında “Bu, bir nümunədir…”, nitqdə artikl/cəm səhvi “Yoxlanmadı” (yalnız yazıda yoxlanır, `Variant.written`). Test: `scripts/check-free-answers.cjs`. Ölçmə: B5 Yaddaşdan 38→36, Sərbəst 0→2; B6 Yaddaşdan 25→21, Sərbəst 5→9; köməksiz pay dəyişmədi (28%, 29%).
+- [ ] Qalan 8 namizəd, Situasiya maketi, spontan danışıq və Missiya — ayrıca icazə ilə.
+- [ ] u6d7_c02: seçimə görə fərqli cavab (Tessa: “Me too!” / “Oh, OK!”) üçün mexanizm və səsləndirmə lazımdır — indi cavab yoxdur.
 - Xal sistemi, XP, bonuslar, Bacarıq halqası, təkrar müddətləri hələ dəyişmir (istifadəçi, 15 Dek). Partial və Kömək olduğu kimi qalır.
 
 - [ ] **14 Dek · Qiymətləndirmə + mərhələli kömək — təklif:** `docs/QIYMETLENDIRME_KOMEK.md` §4 (A–D qərarları), maket `docs/previews/ekranlar/claude-komek-maket.png`. Təsdiqdən sonra mərhələ 1 (partial). Sual: 🟠 nəticədə narıncı “Davam et” düyməsi (AGENTS 7-yə istisna) olarmı?

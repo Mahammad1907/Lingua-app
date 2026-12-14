@@ -194,13 +194,13 @@ export const lesson5_2: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u4d5_c10', number: 10, title: 'Səslə cavab', why: 'Do ilə suala do ilə cavab verdin.', hint: 'Qardaşın haqqında qısa cavab ver — Do you speak English? sualına cavabı xatırla.',
-      prompt: '{F} soruşur.\nDüzünü de: qardaşın var, yoxsa yox?', audio: 'Do you have a brother?', reply: 'OK, thanks!',
+      type: 'voice', id: 'u4d5_c10', number: 10, title: 'Səslə cavab', why: 'Do ilə suala do ilə cavab verdin.', hint: 'Sual Do ilə başlayır — Do you speak English? sualına necə qısa cavab verdiyini xatırla.',
+      prompt: '{F} ailən haqqında soruşur.\nSualı dinlə və düzünü qısa cavabla de.', audio: 'Do you have a brother?', reply: 'OK, thanks!',
       rule: reply('brother'),
       variants: [...ASK_MISTAKES, ...HAVE_MISTAKES("Yes, I do. / No, I don't."), replyOther('Do you have a brother?')],
       review: {
-        title: 'Səslə cavab', why: 'Do ilə suala do ilə cavab verdin.', hint: 'Bacın haqqında qısa cavab ver — Do you speak English? sualına cavabı xatırla.',
-        prompt: 'Kurs yoldaşın bacısından danışıb səndən soruşur.\nDüzünü de: bacın var, yoxsa yox?', audio: 'I have a sister. Do you have a sister?', reply: 'Really? Nice!',
+        title: 'Səslə cavab', why: 'Do ilə suala do ilə cavab verdin.', hint: 'Əvvəl onun dediyinə qulaq as. Sual Do ilə başlayır — qısa cavab da do ilə olur.',
+        prompt: 'Kurs yoldaşın öz ailəsindən danışır və səndən soruşur.\nSualı dinlə və düzünü qısa cavabla de.', audio: 'I have a sister. Do you have a sister?', reply: 'Really? Nice!',
         rule: reply('sister'),
         variants: [...ASK_MISTAKES, ...HAVE_MISTAKES("Yes, I do. / No, I don't."), replyOther('Do you have a sister?')],
       },

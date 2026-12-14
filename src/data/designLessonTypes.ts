@@ -15,7 +15,9 @@ export type VariantMatch =
 
 /** `kind`: why this answer is wrong (docs/AGILLI_OYRENIM.md §1) — required on every specific variant from Bölmə 5 on
  *  (scripts/check-error-kinds.cjs); an `other` variant may leave it out (its mistake has no known kind). */
-export interface Variant { match: VariantMatch; short?: string; explain: Explanation; field?: string; kind?: ErrorKind }
+/** `written`: a mistake judged only in typed answers — speech recognition often adds or drops a, an, the or a final -s,
+ *  so in speech it is not taken as a language error (16 Dec 2026, sərbəst cavab sınağı). */
+export interface Variant { match: VariantMatch; short?: string; explain: Explanation; field?: string; kind?: ErrorKind; written?: true }
 
 interface BaseTask {
   id: string; number: number; title: string; prompt: string;
@@ -36,6 +38,10 @@ interface BaseTask {
   /** Fərdi plan (docs/AGILLI_OYRENIM.md §4.3): the learner goal a POOL task's situation suits. Unlabelled = everyone.
    *  Lessons themselves are the same for everyone; only pool tasks (and Missiyalar) follow the goal. */
   context?: 'daily' | 'career' | 'travel' | 'education';
+  /** Sərbəst cavab — məhdud seçim (16 Dec 2026): the learner picks the content from these taught words (tea / coffee,
+   *  a colour, likes or not). Every pick is right; only the English is graded. Kömək then calls the model one example
+   *  and never shows a first word that is itself a choice. Counted as “Sərbəst · Məhdud seçimli” in the measurement. */
+  choices?: string[];
 }
 /** Who speaks in a chat bubble or sentence: mascot, girl, boy or someone unnamed. */
 /** M mascot · G girl · B boy · F the foreign friend (curly hair) · other: someone without a character. */

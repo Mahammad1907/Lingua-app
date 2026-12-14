@@ -4,7 +4,9 @@
 //   Təkrarlama  — says or writes what was heard (voice with `repeat`, dictation: the answer is the audio)
 //   Dəstəkli    — builds from given pieces (write with tiles, letter board or keypad)
 //   Yaddaşdan   — one expected sentence from memory (write/voice: exact answer list or a fixed pattern)
-//   Sərbəst     — own answer that fits the situation (own data via `own()`, intent goals, or a pattern with an open slot)
+//   Sərbəst     — own answer that fits the situation (own data via `own()`, intent goals, or a pattern with an open slot,
+//                 or a task with `choices`: the learner picks the content from taught words — 16 Dec 2026)
+//                 Report split (not a 7th kind): Məhdud seçimli (`choices`) · Geniş sərbəst (the rest).
 //   Spontan     — answers an unexpected question (no task does this yet: the first will be Missiya)
 // The main figure is the share of the last three. The script also lists CANDIDATES for two meaning checks
 // (a human decides): listening tasks whose Azerbaijani situation may give the audio away, and choice tasks whose
@@ -29,13 +31,14 @@ function kindOf(t) {
   if (t.type === 'write' && (t.tiles || t.letters || t.keypad)) return 'Dəstəkli';
   const rules = t.type === 'two' ? (t.fields || []).map(f => f.rule) : t.type === 'profile' ? (t.rows || []).map(r => r.rule).filter(Boolean) : [t.rule];
   if (t.type === 'profile' && !rules.length) return 'Tanıma';
+  if (t.choices?.length) return 'Sərbəst';
   const free = rules.some(r => r && (r.goals?.length || (r.pattern && !r.exact) || (r.pattern && OPEN_SLOT.test(r.pattern))));
   return free ? 'Sərbəst' : 'Yaddaşdan';
 }
 
 const unitOf = l => Number((/_b(\d+)_/.exec(l.id) || [])[1]);
 const SKIP = new Set(['intro', 'teach', 'explain', 'word']);
-const rows = {}; const listen = []; const weak = [];
+const rows = {}; const listen = []; const weak = []; const split = {};
 const words = s => (s.toLowerCase().match(/[a-z']+/g) || []).filter(w => !['a', 'an', 'the', 'is', "it's", 'i', "i'm", 'you', 'it'].includes(w));
 // Instructions that are not a translation of the audio.
 const GENERIC_Q = /^(?:nə|necə|hansı|o nə|kim|harada|haradadır|neçə)[^.?]*\?$|(?:nə deyir|nə soruşur|nə cavab|hansıdır|hansı cavab|nə deyirsən|nə deyərsən|nə edirsən|hara|kimdir)\S*\??$/i;
@@ -44,7 +47,8 @@ for (const l of designLessons) {
   rows[u] = rows[u] || Object.fromEntries(KINDS.map(k => [k, 0]));
   for (const t of [...(l.cards || []), ...(l.pool || [])]) {
     if (!t || SKIP.has(t.type)) continue;
-    rows[u][kindOf(t)]++;
+    const k = kindOf(t); rows[u][k]++;
+    if (k === 'Sərbəst') { split[u] = split[u] || { limited: 0, open: 0 }; split[u][t.choices?.length ? 'limited' : 'open']++; }
     for (const v of [t, t.review ? { ...t, ...t.review, id: t.id + 'R' } : null]) {
       if (!v) continue;
       // Listening: the audio is heard, but a line of the situation is itself a question/sentence in Azerbaijani.
@@ -76,6 +80,9 @@ const N = KINDS.reduce((s, k) => s + total[k], 0); const F = KINDS.filter(k => F
 lines.push(`| **Cəmi** | ${KINDS.map(k => `${total[k]} (${pct(total[k], N)})`).join(' | ')} | ${N} | **${pct(F, N)}** |`);
 const table = [head, ...lines].join('\n');
 console.log(table);
+const splitTable = `| Bölmə | Sərbəst | Məhdud seçimli | Geniş sərbəst |\n|---|---|---|---|\n` + Object.keys(rows).sort((a, b) => a - b)
+  .map(u => { const x = split[u] || { limited: 0, open: 0 }; return `| ${u} | ${x.limited + x.open} | ${x.limited} | ${x.open} |`; }).join('\n');
+console.log('\n' + splitTable);
 console.log(`\nDinləmə namizədləri: ${listen.length} · Zəif variant namizədləri: ${weak.length}`);
 
 if (process.argv.includes('--write')) {
@@ -91,6 +98,10 @@ Hər tapşırıq (dərs + təkrar hovuzu; təkrar versiyası eyni növdür) 6 ka
 - **Spontan** — gözlənilməz suala cavab verir (hələ yoxdur — ilk dəfə Missiya ilə).
 
 ${table}
+
+**Sərbəst-in bölgüsü** (7-ci kateqoriya deyil): *Məhdud seçimli* — öyrədilmiş sözlərdən seçir (\`choices\`: çay/qəhvə, rəng, sevir/sevmir); *Geniş sərbəst* — öz məlumatı, açıq yer, bir neçə niyyət.
+
+${splitTable}
 
 ## Namizədlər — məna yoxlaması lazımdır (skript yalnız şübhəni tapır)
 

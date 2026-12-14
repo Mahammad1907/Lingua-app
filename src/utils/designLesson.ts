@@ -120,6 +120,7 @@ function pickVariant(variants: Variant[], value: string, voice: boolean, field?:
   const words = normalizePacketAnswer(value);
   return variants.find(v => {
     if (v.field && v.field !== field) return false;
+    if (v.written && voice) return false;
     const m = v.match;
     if ('other' in m) return true;
     if ('words' in m) return m.words.some(w => normalizePacketAnswer(w) === words);
@@ -397,8 +398,15 @@ export function firstWordOf(task: Extract<DesignTask, { type: 'write' | 'voice' 
   if (words.length < 3) return undefined;
   const first = words[0];
   if (NOT_FIRST.has(first.toLowerCase()) || /\d|@/.test(answer.split(/\s+/)[0]) || nameWords().has(first.toLowerCase())) return undefined;
+  // A free choice: a first word that is one of the choices would make the choice for the learner.
+  if (task.choices?.some(c => c.toLowerCase() === first.toLowerCase())) return undefined;
   const firsts = new Set(task.rule.answers.map(a => bareWord(a.split(/\s+/)[0] ?? '').toLowerCase()));
   return { word: first, free: !task.rule.exact || Boolean(task.rule.goals?.length) || firsts.size > 1 };
+}
+/** The line under a Kömək model: a free-choice model is one example, not the answer (16 Dec 2026). */
+export function sampleNote(task: Extract<DesignTask, { type: 'write' | 'voice' }>): string {
+  if (!task.choices?.length) return 'Dinlə, sonra özün təkrar et.';
+  return `Bu, bir nümunədir. Öz seçimini ${task.type === 'write' ? 'yaza' : 'deyə'} bilərsən.`;
 }
 /** “Variantları azalt”: a plain list of 3+ options keeps the right one and one other (the first wrong one in data order). */
 export function fewerOptions(task: Extract<DesignTask, { type: 'choice' }>): string[] | undefined {

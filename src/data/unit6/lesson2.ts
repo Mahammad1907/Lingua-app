@@ -14,6 +14,13 @@ import { SECTION, dontLike, doMistakes, like, likeMistakes, v, yesIDo } from './
 /** “No, thanks.” alone answers the offer but leaves out what the task asks for. */
 const onlyNo = (model: string, example: string) =>
   v(String.raw`^(?:\p{L}+[,!.]?\s+)?no[,!.]?\s*(?:thanks|thank\s+you)?\s*[.!]*$`, 'İmtina etdin. Səbəbini də de: I don’t like…', model, 'Tapşırıq iki şey istəyir: nəzakətli “yox” və sevmədiyini demək.', `${model} — tam cavab.`, example, 'missing');
+/** Sərbəst cavab (16 Dec 2026): “Milk?” — yes or no, then the reason. “No, thanks. I like milk.” is not called a
+ *  contradiction (one may like milk and not want it now): it is simply not accepted. */
+const MILK = String.raw`(?:${dontLike('milk')})|(?:${like('milk')})`;
+const MILK_BOTH = v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|sure|ok(?:ay)?)\b[^?]*?\bi\s+(?:don't|do\s+not)\s+like\s+milk\b`, 'Yes, please. — istəyirəm, sonra “sevmirəm” — zidd oldu.', "No, thanks. I don't like milk.",
+  'Razılaşırsansa — I like milk. İmtina edirsənsə — I don’t like milk.', "Yes, please. I like milk. / No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk.", 'reply');
+const ONLY_YES = v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|sure|ok(?:ay)?)[,!.]?\s*(?:please|thanks|thank\s+you)?\s*[.!]*$`, 'Razılaşdın. Səbəbini də de: I like milk.', 'Yes, please. I like milk.',
+  'Tapşırıq iki şey istəyir: qısa cavab və sevib-sevmədiyini demək.', 'Yes, please. I like milk. — tam cavab.', "Milk? — No, thanks. I don't like milk.", 'missing');
 const SUGAR = like('sugar');
 
 export const lesson2: DesignLesson = {
@@ -61,18 +68,17 @@ export const lesson2: DesignLesson = {
       example: "I like tea. I don't like milk.", exampleAz: 'Çay sevirəm. Süd sevmirəm.',
     },
     {
-      type: 'voice', id: 'u6d2_c05', number: 5, title: 'Səslə cavab', why: 'Nəzakətlə imtina etdin və səbəbini dedin.', hint: 'Əvvəl nəzakətlə “yox, sağ ol” de, sonra “süd sevmirəm”.',
-      prompt: '{G} qəhvənə süd qatmaq istəyir. Sən süd sevmirsən.\nNəzakətlə imtina et və süd sevmədiyini de.', audio: 'Milk?', reply: 'OK!',
-      rule: said(dontLike('milk'), "No, thanks. I don't like milk.", "I don't like milk."),
-      variants: [onlyNo("No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."), ...likeMistakes("No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."),
-        v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|ok(?:ay)?)\b`, 'Sən süd istəmirsən.', "No, thanks. I don't like milk.", 'Süd sevmirsən — təklifi qaytarırsan.', "No, thanks. — istəmirəm; Yes, please. — istəyirəm.", "Milk? — No, thanks. I don't like milk.", 'situation'),
-        other("No, thanks. I don't like milk.", ex("No, thanks. I don't like milk.", 'Əvvəl nəzakətli “yox”, sonra səbəb: I don’t like…', "I don't like milk. — süd sevmirəm.", "Milk? — No, thanks. I don't like milk."))],
+      type: 'voice', id: 'u6d2_c05', number: 5, title: 'Səslə cavab', why: 'Təklifə cavab verdin və səbəbini dedin.', hint: 'Əvvəl qısa cavab: Yes, please. və ya No, thanks. Sonra de ki, bunu sevirsən və ya sevmirsən.',
+      prompt: '{G} sənə qəhvə verir və soruşur.\nRazılaş və ya nəzakətlə imtina et. Sonra de ki, bunu sevirsən, ya yox.', audio: 'Milk?', reply: 'OK!', choices: ['yes', 'no'],
+      rule: said(MILK, "No, thanks. I don't like milk.", "I don't like milk.", 'Yes, please. I like milk.', 'I like milk.'),
+      variants: [MILK_BOTH, onlyNo("No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."), ONLY_YES, ...likeMistakes("No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."),
+        other("No, thanks. I don't like milk.", ex("No, thanks. I don't like milk. / Yes, please. I like milk.", 'Əvvəl nəzakətli cavab, sonra səbəb: I like milk. və ya I don’t like milk.', "I don't like milk. — süd sevmirəm.", "Milk? — No, thanks. I don't like milk."))],
       review: {
-        title: 'Səslə cavab', why: 'Nəzakətlə imtina etdin və səbəbini dedin.', hint: 'Əvvəl nəzakətli “yox”, sonra “süd sevmirəm”.',
-        prompt: 'Ofisdə {B} çay hazırlayır və sənə süd təklif edir. Sən süd sevmirsən.\nNəzakətlə imtina et və süd sevmədiyini de.', audio: 'Milk?', reply: 'OK!',
-        rule: said(dontLike('milk'), "No, thanks. I don't like milk.", "I don't like milk."),
-        variants: [onlyNo("No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."), ...likeMistakes("No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."),
-          other("No, thanks. I don't like milk.", ex("No, thanks. I don't like milk.", 'Əvvəl nəzakətli “yox”, sonra səbəb: I don’t like…', "I don't like milk. — süd sevmirəm.", "Milk? — No, thanks. I don't like milk."))],
+        title: 'Səslə cavab', why: 'Təklifə cavab verdin və səbəbini dedin.', hint: 'Əvvəl qısa cavab: Yes, please. və ya No, thanks. Sonra de ki, bunu sevirsən və ya sevmirsən.',
+        prompt: 'Ofisdə {B} çay hazırlayır və sənə nəsə təklif edir.\nRazılaş və ya nəzakətlə imtina et. Sonra de ki, bunu sevirsən, ya yox.', audio: 'Milk?', reply: 'OK!', choices: ['yes', 'no'],
+        rule: said(MILK, "No, thanks. I don't like milk.", "I don't like milk.", 'Yes, please. I like milk.', 'I like milk.'),
+        variants: [MILK_BOTH, onlyNo("No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."), ONLY_YES, ...likeMistakes("No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."),
+          other("No, thanks. I don't like milk.", ex("No, thanks. I don't like milk. / Yes, please. I like milk.", 'Əvvəl nəzakətli cavab, sonra səbəb: I like milk. və ya I don’t like milk.', "I don't like milk. — süd sevmirəm.", "Milk? — No, thanks. I don't like milk."))],
       },
     },
     {

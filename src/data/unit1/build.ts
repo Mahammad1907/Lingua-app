@@ -8,6 +8,8 @@ import type { ErrorKind } from '../../utils/errorKinds';
 export const ex = (answers: string, reason: string, rule: string, example: string): Explanation => ({ answers, reason, rule, example });
 
 /** Explanation for any other confirmed wrong answer. */
+/** Marks article and plural mistakes as written-only (Variant.written): in speech they are not taken as errors. */
+export const spokenSafe = (vs: Variant[]): Variant[] => vs.map(x => x.kind === 'article' || x.kind === 'plural' ? { ...x, written: true } : x);
 export const other = (short: string, explain: Explanation, kind?: ErrorKind): Variant => ({ match: { other: true }, short, explain, ...(kind ? { kind } : {}) });
 /** Explanation for one chosen option (choice tasks) or one sentence row (match tasks). */
 export const pick = (option: string, short: string, explain: Explanation, kind?: ErrorKind): Variant => ({ match: { option }, short, explain, ...(kind ? { kind } : {}) });

@@ -12,7 +12,7 @@ module.exports = [
   ['u6d5_c12', 'Can I have a salad, please?'], ['u6d5_c12', 'A salad, please.'], ['u6d5_c12', 'Yes, please. Can I have a salad?'],
   ['u6d6_c02', "I'm hungry."], ['u6d6_c02', 'Yes, please, I am hungry.'], ['u6d6_c04', 'It is delicious!'], ['u6d6_c08', "I'm full, thanks."],
   ['u6d6_c11', "No, thank you. I'm full."], ['u6d6_c11', "It's delicious! No, thanks. I'm full."], ['u6d6_c11', "Oh, no, thanks. I'm really full, Ilora."],
-  ['u6d7_c02', 'I like tea.'], ['u6d7_c02', 'Yes, I like tea.'], ['u6d7_c07', 'My favourite drink is coffee.'], ['u6d7_c11', 'My favourite food is cake!'],
+  ['u6d7_c02', 'I like tea. And you?'], ['u6d7_c02', 'Yes, I like tea. Do you like tea?'], ['u6d7_c07', 'My favourite drink is coffee.'], ['u6d7_c11', 'My favourite food is cake!'],
   ['u6d7_c11', 'My favorite food is dolma.'], ['u6d7_c11', 'My favorite food is chocolate cake.'], ['u6d7_c11', 'My favorite food is pizza. And you?'],
   ['u6d8_c04', 'Can I have a tea, please?'], ['u6d8_c04', 'A tea, please.'], ['u6d8_c06', 'Yes, a sandwich, please.'], ['u6d8_c08', "Yes! It's delicious!"],
   ['u6d8_c08', "Yes, I do. I like it. It's delicious!"], ['u6d8_c11', 'My favorite drink is coffee.'], ['u6d8_c11', 'Tea! My favourite drink is tea.'], ['u6d8_c12', "I'm full, thanks."],

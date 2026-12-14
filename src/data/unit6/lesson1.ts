@@ -28,10 +28,14 @@ const GIVE_BACK = String.raw`${LEAD}(?:yes[,!.]?\s*(?:i\s+do[,!.]?\s*)?)?(?:sure
 
 /** “Tea or coffee?” is a choice: no Yes/No, the wanted thing (`want`), not the other one (`not`); please at the end. */
 const chooseMistakes = (want: string, not: string, model: string, example: string): Variant[] => [
+  // Both drinks at once answers no choice (“Tea and coffee, please.”).
+  ...(not ? [] : [{ match: { pattern: String.raw`\b(?:tea|coffee)\b.*\b(?:and|or)\b.*\b(?:tea|coffee)\b` }, short: `Birini seç: ${model}`,
+    explain: ex(model, 'or — “yoxsa”: iki içkidən yalnız birini seçirsən.', `${model} — düzdür.`, example), kind: 'reply' as const }]),
   { match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|sure|ok(?:ay)?)\b` }, short: `Bu, hə/yox sualı deyil — seçim sualıdır: ${model}`,
     explain: ex(model, 'or — “yoxsa”: iki şeydən birini seçirsən. Cavabda Yes yox, seçdiyin şeyin adı gəlir.', `${model} — düzdür; Yes, please. — olmur.`, example), kind: 'reply' as const },
-  { match: { pattern: String.raw`\b${not}\b` }, short: `Sən ${want === 'coffee' ? 'qəhvə' : want === 'tea' ? 'çay' : want === 'juice' ? 'şirə' : 'su'} istəyirsən: ${model}`,
-    explain: ex(model, 'Tapşırıqda nə istədiyin yazılıb — onu seç.', model, example), kind: 'situation' as const },
+  // `not` empty: the learner chooses (sərbəst seçim) — either drink is right.
+  ...(not ? [{ match: { pattern: String.raw`\b${not}\b` }, short: `Sən ${want === 'coffee' ? 'qəhvə' : want === 'tea' ? 'çay' : want === 'juice' ? 'şirə' : 'su'} istəyirsən: ${model}`,
+    explain: ex(model, 'Tapşırıqda nə istədiyin yazılıb — onu seç.', model, example), kind: 'situation' as const }] : []),
   { match: { pattern: String.raw`^please[,!.]?\s+(?:a\s+)?\p{L}+` }, short: `please adətən sonda deyilir: ${model}`,
     explain: ex(model, 'Əvvəl istədiyin şey, sonra please.', `${model} — düzdür; Please, ${want}. — belə deyilmir.`, example), kind: 'order' as const },
 ];
@@ -115,15 +119,15 @@ export const lesson1: DesignLesson = {
       example: 'Tea or coffee? — Coffee, please.', exampleAz: 'Çay, yoxsa qəhvə? — Qəhvə, zəhmət olmasa.',
     },
     {
-      type: 'voice', id: 'u6d1_c06', number: 7, title: 'Səslə cavab', why: 'Seçdin: Coffee, please.', hint: 'Yes demə — seçdiyin içkinin adını de, sonda please.',
-      prompt: 'İndi {G} səndən soruşur. Sən qəhvə istəyirsən.\nCavab ver.', audio: 'Tea or coffee?', reply: 'OK!',
-      rule: said(choose('coffee'), 'Coffee, please.'),
-      variants: [...chooseMistakes('coffee', 'tea', 'Coffee, please.', 'Tea or coffee? — Coffee, please.'), other('Coffee, please.', ex('Coffee, please.', 'Seçim sualına seçdiyin şeyin adı ilə cavab verirsən.', 'Coffee, please. — qəhvə, zəhmət olmasa.', 'Tea or coffee? — Coffee, please.'))],
+      type: 'voice', id: 'u6d1_c06', number: 7, title: 'Səslə cavab', why: 'Seçim sualına içkinin adı ilə cavab verdin.', hint: 'Yes demə — seçdiyin içkinin adını de, sonda please.',
+      prompt: 'İndi {G} səndən soruşur.\nÖzün seç və cavab ver.', audio: 'Tea or coffee?', reply: 'OK!', choices: ['tea', 'coffee'],
+      rule: said(`(?:${choose('coffee')})|(?:${choose('tea')})`, 'Coffee, please.', 'Tea, please.'),
+      variants: [...chooseMistakes('coffee', '', 'Coffee, please.', 'Tea or coffee? — Coffee, please.'), other('Coffee, please.', ex('Coffee, please. / Tea, please.', 'Seçim sualına seçdiyin şeyin adı ilə cavab verirsən.', 'Coffee, please. — qəhvə, zəhmət olmasa.', 'Tea or coffee? — Coffee, please.'))],
       review: {
-        title: 'Səslə cavab', why: 'Seçdin: Tea, please.', hint: 'Yes demə — seçdiyin içkinin adını de, sonda please.',
-        prompt: 'Ofisdə iclasdan əvvəl {B} səndən soruşur. Sən çay istəyirsən.\nCavab ver.', audio: 'Tea or coffee?', reply: 'OK!',
-        rule: said(choose('tea'), 'Tea, please.'),
-        variants: [...chooseMistakes('tea', 'coffee', 'Tea, please.', 'Tea or coffee? — Tea, please.'), other('Tea, please.', ex('Tea, please.', 'Seçim sualına seçdiyin şeyin adı ilə cavab verirsən.', 'Tea, please. — çay, zəhmət olmasa.', 'Tea or coffee? — Tea, please.'))],
+        title: 'Səslə cavab', why: 'Seçim sualına içkinin adı ilə cavab verdin.', hint: 'Yes demə — seçdiyin içkinin adını de, sonda please.',
+        prompt: 'Ofisdə iclasdan əvvəl {B} səndən soruşur.\nÖzün seç və cavab ver.', audio: 'Tea or coffee?', reply: 'OK!', choices: ['tea', 'coffee'],
+        rule: said(`(?:${choose('tea')})|(?:${choose('coffee')})`, 'Tea, please.', 'Coffee, please.'),
+        variants: [...chooseMistakes('tea', '', 'Tea, please.', 'Tea or coffee? — Tea, please.'), other('Tea, please.', ex('Tea, please. / Coffee, please.', 'Seçim sualına seçdiyin şeyin adı ilə cavab verirsən.', 'Tea, please. — çay, zəhmət olmasa.', 'Tea or coffee? — Tea, please.'))],
       },
     },
     {

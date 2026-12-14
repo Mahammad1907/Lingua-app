@@ -79,7 +79,7 @@ for (const lesson of designLessons) {
 // 4. Screen wiring.
 const dl = fs.readFileSync('src/components/design/DesignLesson.tsx', 'utf8');
 assert.match(dl, /const helpButton = !lesson\.exam && !lesson\.skillCheck && /, 'no Kömək in exams and Bacarıq yoxlaması');
-assert.match(dl, /Dinlə, sonra özün təkrar et\./, 'model text');
+assert.match(dl, /sampleNote\(task\)/, 'model text comes from sampleNote');
 assert.match(dl, /label="Mətnlə davam et"/, '“Mətnlə davam et” kept');
 assert.ok(!/xal \d|→ \d<\/|xal \$\{/.test(dl), 'no points on screen');
 assert.match(dl, /setFirstShown\(false\); setNarrowed\(false\);/, 'steps reset only when the task changes');

@@ -12,9 +12,16 @@ import type { DesignLesson, ExplainCard, Variant } from '../designLessonTypes';
 import { forField } from '../unit4/shared78';
 import { ex, other, pick } from '../unit1/build';
 import { notices, resultTexts, said } from '../unit3/shared';
-import { LEAD, SECTION, TAIL, like, v, yesIDo } from './shared';
+import { LEAD, NAMES, SECTION, TAIL, contradiction, like, opinion, v, yesIDo } from './shared';
 
 const FAV = String.raw`favou?rite`;
+/** Sərbəst cavab (16 Dec 2026): an opinion on `thing` (yes or no) and a question back: “Yes, I do. And you?”,
+ *  “No, I don't. I like coffee. Do you like tea?”. */
+const ASK_BACK = (thing: string) => String.raw`(?:and\s+you|do\s+you\s+(?:really\s+)?like\s+${thing})(?:[,\s]+${NAMES})?\s*[?.!]*`;
+const opinionAndAsk = (thing: string, alt: string) => String.raw`${LEAD}${opinion(thing, alt)}[,!.]?\s*${ASK_BACK(thing)}$`;
+/** Only the opinion, no question back. */
+const opinionOnly = (thing: string, alt: string, model: string, example: string) =>
+  v(String.raw`${LEAD}${opinion(thing, alt)}${TAIL}`, 'Fikrini yazdın. İndi onu da soruş: And you?', model, 'Tapşırıq iki şey istəyir: öz fikrin və qısa sual.', `${model} — tam cavab.`, example, 'missing');
 /** “My favorite food is cake.”, “My favourite drink is coffee!”; `thing` is a pattern (one food or any word). */
 export const myFavorite = (kind: 'food' | 'drink', thing: string) =>
   String.raw`${LEAD}(?:(?:oh|ok(?:ay)?)[,!.]?\s*)?my\s+${FAV}\s+${kind}\s+is\s+(?:a\s+)?${thing}(?:[,!.]?\s*(?:and\s+you\s*\?|(?:what's|what\s+is)\s+your\s+${FAV}\s+(?:food|drink)\s*\?))?${TAIL.replace('[.!]*$', '[.!?]*$')}`;
@@ -54,23 +61,27 @@ export const lesson7: DesignLesson = {
       ],
     },
     {
-      type: 'write', id: 'u6d7_c02', number: 2, title: 'Mesaj yaz', why: 'Yazdın ki, çayı sevirsən.', hint: 'Sual Do ilə başlayır — qısa cavabda da do gəlir. Sonra “çayı sevirəm” də yaz.',
-      prompt: 'Axşam {F} evdədir və sənə yazır. Sən çayı çox sevirsən.\nCavab yaz.', placeholder: 'Mesajını yaz',
-      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "Hi! I'm at home. I have tea. 🍵 Do you like tea?" }], reply: 'Me too! 😄' },
-      rule: said(`(?:${yesIDo('tea')})|(?:${like('tea')})`, 'Yes, I do. I like tea.', 'Yes, I do.'),
+      type: 'write', id: 'u6d7_c02', number: 2, title: 'Mesaj yaz', why: 'Fikrini yazdın və onu da soruşdun.', hint: 'Sual Do ilə başlayır — qısa cavabda da do gəlir. Sonra qısa sualla onu da soruş.',
+      prompt: 'Axşam {F} evdədir və sənə yazır.\nÖz fikrini yaz, sonra onu da soruş.', placeholder: 'Mesajını yaz', choices: ['yes', 'no'],
+      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "Hi! I'm at home. I have tea. 🍵 Do you like tea?" }] },
+      rule: said(opinionAndAsk('tea', 'coffee'), 'Yes, I do. And you?', "No, I don't. And you?", 'Yes, I do. I like tea. And you?', "No, I don't. I like coffee. Do you like tea?"),
       variants: [
-        v(String.raw`^(?:\p{L}+[,!.]?\s+)?yes[,!.]?\s*i\s+am\b`, 'Sual Do ilə başlayır — cavabda do: Yes, I do.', 'Yes, I do. I like tea.', 'Do you…? — Yes, I do.; Are you…? — Yes, I am.', 'Do you like tea? — Yes, I do.', 'Do you like tea? — Yes, I do. I like tea.', 'do'),
-        v(String.raw`^(?:\p{L}+[,!.]?\s+)?yes[,!.]?\s*i\s+like\s*[.!]*$`, 'Qısa cavab: Yes, I do. ya da tam: I like tea.', 'Yes, I do. I like tea.', 'like-dan sonra nəyi sevdiyini de, ya da qısa: Yes, I do.', 'Yes, I do. — düzdür; Yes, I like. — olmur.', 'Do you like tea? — Yes, I do.', 'do'),
-        v(String.raw`^(?:\p{L}+[,!.]?\s+)?no\b`, 'Sən çayı sevirsən — Yes.', 'Yes, I do. I like tea.', 'Sevirsənsə: Yes, I do.', "Yes, I do. — sevirəm; No, I don't. — sevmirəm.", 'Do you like tea? — Yes, I do.', 'situation'),
-        other('Yes, I do. I like tea.', ex('Yes, I do. I like tea.', 'Do you like…? sualına Yes, I do. ilə cavab verirsən.', 'Yes, I do. — hə, sevirəm.', 'Do you like tea? — Yes, I do.'))],
+        contradiction('tea', 'Yes, I do. And you?', 'Do you like tea? — Yes, I do.'),
+        v(String.raw`^(?:\p{L}+[,!.]?\s+)?yes[,!.]?\s*i\s+am\b`, 'Sual Do ilə başlayır — cavabda do: Yes, I do.', 'Yes, I do. And you?', 'Do ilə soruşanda cavab da do ilə olur; am — Are you ilə soruşanda.', 'Do you like tea? — Yes, I do.', 'Do you like tea? — Yes, I do.', 'do'),
+        v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|no)[,!.]?\s*i\s+(?:don't\s+)?like\s*[.!,]*\s*(?:(?:and|do)\s+you\b.*)?$`, 'Qısa cavab: Yes, I do. / No, I don’t. ya da tam: I like tea.', 'Yes, I do. And you?', 'like-dan sonra nəyi sevdiyini de, ya da qısa cavab ver.', 'Yes, I do. — düzdür; Yes, I like. — olmur.', 'Do you like tea? — Yes, I do.', 'do'),
+        opinionOnly('tea', 'coffee', 'Yes, I do. And you?', 'Do you like tea? — Yes, I do.'),
+        other('Yes, I do. And you?', ex("Yes, I do. And you? / No, I don't. And you?", 'Do you like tea? sualına do ilə cavab verirsən, sonra And you? ilə soruşursan.', 'Yes, I do. And you? — hə, sevirəm. Bəs sən?', 'Do you like tea? — Yes, I do.'))],
       review: {
-        title: 'Mesaj yaz', why: 'Yazdın ki, qəhvəni sevirsən.', hint: 'Sual Do ilə başlayır — qısa cavabda da do gəlir. Sonra “qəhvəni sevirəm” də yaz.',
-        prompt: 'Səhər {B} ofisdədir və sənə yazır. Sən qəhvəni çox sevirsən.\nCavab yaz.', placeholder: 'Mesajını yaz',
-        chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: "I'm at work. I have coffee. Do you like coffee?" }], reply: 'Great! 😄' },
-        rule: said(`(?:${yesIDo('coffee')})|(?:${like('coffee')})`, 'Yes, I do. I like coffee.', 'Yes, I do.'),
+        title: 'Mesaj yaz', why: 'Fikrini yazdın və onu da soruşdun.', hint: 'Sual Do ilə başlayır — qısa cavabda da do gəlir. Sonra qısa sualla onu da soruş.',
+        prompt: 'Səhər {B} ofisdədir və sənə yazır.\nÖz fikrini yaz, sonra onu da soruş.', placeholder: 'Mesajını yaz', choices: ['yes', 'no'],
+        chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: "I'm at work. I have coffee. Do you like coffee?" }] },
+        rule: said(opinionAndAsk('coffee', 'tea'), 'Yes, I do. And you?', "No, I don't. And you?", 'Yes, I do. I like coffee. And you?', "No, I don't. I like tea. Do you like coffee?"),
         variants: [
-          v(String.raw`^(?:\p{L}+[,!.]?\s+)?yes[,!.]?\s*i\s+am\b`, 'Sual Do ilə başlayır — cavabda do: Yes, I do.', 'Yes, I do. I like coffee.', 'Do you…? — Yes, I do.; Are you…? — Yes, I am.', 'Do you like coffee? — Yes, I do.', 'Do you like coffee? — Yes, I do. I like coffee.', 'do'),
-          other('Yes, I do. I like coffee.', ex('Yes, I do. I like coffee.', 'Do you like…? sualına Yes, I do. ilə cavab verirsən.', 'Yes, I do. — hə, sevirəm.', 'Do you like coffee? — Yes, I do.'))],
+          contradiction('coffee', 'Yes, I do. And you?', 'Do you like coffee? — Yes, I do.'),
+          v(String.raw`^(?:\p{L}+[,!.]?\s+)?yes[,!.]?\s*i\s+am\b`, 'Sual Do ilə başlayır — cavabda do: Yes, I do.', 'Yes, I do. And you?', 'Do ilə soruşanda cavab da do ilə olur; am — Are you ilə soruşanda.', 'Do you like coffee? — Yes, I do.', 'Do you like coffee? — Yes, I do.', 'do'),
+          v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|no)[,!.]?\s*i\s+(?:don't\s+)?like\s*[.!,]*\s*(?:(?:and|do)\s+you\b.*)?$`, 'Qısa cavab: Yes, I do. / No, I don’t. ya da tam: I like coffee.', 'Yes, I do. And you?', 'like-dan sonra nəyi sevdiyini de, ya da qısa cavab ver.', 'Yes, I do. — düzdür; Yes, I like. — olmur.', 'Do you like coffee? — Yes, I do.', 'do'),
+          opinionOnly('coffee', 'tea', 'Yes, I do. And you?', 'Do you like coffee? — Yes, I do.'),
+          other('Yes, I do. And you?', ex("Yes, I do. And you? / No, I don't. And you?", 'Do you like coffee? sualına do ilə cavab verirsən, sonra And you? ilə soruşursan.', 'Yes, I do. And you? — hə, sevirəm. Bəs sən?', 'Do you like coffee? — Yes, I do.'))],
       },
     },
     {

@@ -7,7 +7,7 @@
 // Ekranlar (istifadəçi, 8 Dek 2026: seçim azalsın, Duolingo-ya oxşamasın): hazır “Yerləşdir” (drag) və “İki mesaj” (two) da var.
 // Tipik səhvlər: əmr kimi “ver mənə”, “Can I a pen?”, “Can I have pen?”, “Can I take a pen?” (götürə bilərəm kalkası).
 import type { DesignLesson, ExplainCard, Variant } from '../designLessonTypes';
-import { ex, other, pick } from '../unit1/build';
+import { ex, other, pick, spokenSafe } from '../unit1/build';
 import { notices, resultTexts, said } from '../unit3/shared';
 import { forField } from '../unit4/shared78';
 
@@ -66,15 +66,15 @@ export const lesson6: DesignLesson = {
       example: 'Can I have a tea, please?', exampleAz: 'Bir çay olar?',
     },
     {
-      type: 'voice', id: 'u5d6_c04', number: 4, title: 'Səslə xahiş et', why: 'Nəzakətlə qələm istədin.', hint: 'Can I have ilə başla, sonra a pen, sonda please.',
-      prompt: 'Dərs başlayır, sənin qələmin yoxdur. {F} yanında oturub.\n{F:abl} qələm istə.', reply: 'OK!',
-      rule: said(canIHave('pen'), 'Can I have a pen, please?'),
-      variants: [...askMistakes('Can I have a pen, please?', 'Can I have a pen, please?'), other('Can I have a pen, please?', ex('Can I have a pen, please?', 'Bir şey istəyəndə Can I have…? deyirsən.', 'Can I have a pen, please? — qələm olar?', 'Can I have a pen, please?'))],
+      type: 'voice', id: 'u5d6_c04', number: 4, title: 'Səslə xahiş et', why: 'Nəzakətlə xahiş etdin.', hint: 'Can I have ilə başla, sonra a və əşyanın adı, sonda please.',
+      prompt: 'Dərs başlayır, çantan evdə qalıb. {F} yanında oturub.\n{F:abl} lazım olan bir şeyi istə: qələm, dəftər və ya kitab.', reply: 'OK!', choices: ['pen', 'notebook', 'book'],
+      rule: said(canIHave('pen|notebook|book'), 'Can I have a pen, please?', 'Can I have a notebook, please?', 'Can I have a book, please?'),
+      variants: [...spokenSafe(askMistakes('Can I have a pen, please?', 'Can I have a pen, please?')), other('Can I have a pen, please?', ex('Can I have a pen, please? / Can I have a book, please?', 'Bir şey istəyəndə Can I have…? deyirsən.', 'Can I have a pen, please? — qələm olar?', 'Can I have a pen, please?'))],
       review: {
-        title: 'Səslə xahiş et', why: 'Kafedə nəzakətlə çay istədin.', hint: 'Can I have ilə başla, sonra a tea, sonda please.',
-        prompt: 'Kafedə piştaxtanın qarşısındasan.\nKafe işçisindən çay istə.', reply: 'OK!',
-        rule: said(canIHave('tea', 'a|the', true), 'Can I have a tea, please?', 'Can I have tea, please?'),
-        variants: [...askMistakes('Can I have a tea, please?', 'Can I have a tea, please?', false), other('Can I have a tea, please?', ex('Can I have a tea, please?', 'Bir şey istəyəndə Can I have…? deyirsən.', 'Can I have a tea, please? — bir çay olar?', 'Can I have a tea, please?'))],
+        title: 'Səslə xahiş et', why: 'Nəzakətlə xahiş etdin.', hint: 'Can I have ilə başla, sonra a və əşyanın adı, sonda please.',
+        prompt: 'Ofisdə iclas başlayır, çantan masanda qalıb. {B} yanındadır.\n{B:abl} lazım olan bir şeyi istə: qələm, dəftər və ya kitab.', reply: 'OK!', choices: ['pen', 'notebook', 'book'],
+        rule: said(canIHave('pen|notebook|book'), 'Can I have a notebook, please?', 'Can I have a pen, please?', 'Can I have a book, please?'),
+        variants: [...spokenSafe(askMistakes('Can I have a notebook, please?', 'Can I have a notebook, please?')), other('Can I have a notebook, please?', ex('Can I have a notebook, please? / Can I have a pen, please?', 'Bir şey istəyəndə Can I have…? deyirsən.', 'Can I have a notebook, please? — dəftər olar?', 'Can I have a notebook, please?'))],
       },
     },
     {

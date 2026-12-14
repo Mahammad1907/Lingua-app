@@ -5,7 +5,6 @@ module.exports = (rejects) => {
   rejects('u6d1_c02', "No, I don't.", true);
   rejects('u6d1_c02', 'Here it is!', true);
   rejects('u6d1_c06', 'Yes, please.', true);
-  rejects('u6d1_c06', 'Tea, please.', true);
   rejects('u6d1_c06', 'Please, coffee.', true);
   rejects('u6d1_c06', 'Coffee or tea.', true);
   rejects('u6d1_c10', 'Yes, juice, please.');

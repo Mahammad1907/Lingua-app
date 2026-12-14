@@ -37,3 +37,21 @@ export const doMistakes = (model: string, example: string): Variant[] => [
   v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|no)[,!.]?\s*(?:i\s+am|i'm)\b`, 'Sual do ilə başlayır — cavabda da do.', model, 'Do you…? — Yes, I do.; Are you…? — Yes, I am.', 'Do you like tea? — Yes, I do.', example, 'do'),
   v(String.raw`^(?:\p{L}+[,!.]?\s+)?no[,!.]?\s*i\s+(?:not|no)\b`, 'Qısa “yox”: No, I don’t.', model, '“Yox” cavabında don’t lazımdır.', "Do you like milk? — No, I don't.; No, I not. — olmur.", example, 'do'),
 ];
+
+// Sərbəst cavab — məhdud seçim (16 Dec 2026): “Do you like X?” where both yes and no are right; only the English is graded.
+const NOT = String.raw`(?:don't|do\s+not)`;
+/** An opinion without anchors: “Yes, I do.”, “Yes, I do. I like tea.”, “Yes, I like tea.”, “I like tea.”, “No, I don't.”,
+ *  “No, I don't. I don't like tea.”, “No, I don't like tea.”, “I don't like tea.”, “No, I don't. I like coffee.” (`alt`). */
+export const opinion = (thing: string, alt?: string) => String.raw`(?:yes[,!.]?\s*i\s+do(?:[,!.]?\s*i\s+(?:really\s+)?like\s+${thing})?`
+  + String.raw`|(?:yes[,!.]?\s*)?i\s+(?:really\s+)?like\s+${thing}`
+  + String.raw`|no[,!.]?\s*i\s+${NOT}(?:[,!.]?\s*i\s+${NOT}\s+like\s+${thing}${alt ? String.raw`|[,!.]?\s*i\s+(?:really\s+)?like\s+(?:${alt})` : ''})?`
+  + String.raw`|(?:no[,!.]?\s*)?i\s+${NOT}\s+like\s+${thing})`;
+/** The whole answer: an opinion on `thing` (yes or no). */
+export const likeOrNot = (thing: string, alt?: string) => String.raw`${LEAD}${opinion(thing, alt)}${TAIL}`;
+/** Yes and no at once: “Yes, I don't.”, “No, I do.”, “Yes, I do. I don't like tea.”, “No, I don't. I like tea.” —
+ *  the reply does not fit the question (kind reply). Only `thing` itself counts (“No, I don't. I like coffee.” is fine). */
+export const contradiction = (thing: string, model: string, example: string): Variant =>
+  v(String.raw`\byes[,!.]?\s*i\s+${NOT}\b|\bno[,!.]?\s*i\s+do(?!\s+not)\b|\byes\b[^?]*?[,!.]\s*i\s+${NOT}\s+like\s+${thing}\b|\bno\b[^?]*?[,!.]\s*i\s+(?:really\s+)?like\s+${thing}\b`,
+    'Hə və yox bir-birinə zidd oldu. Birini seç.', model,
+    'Yes — sevirəm, sonra da I do / I like. No — sevmirəm, sonra da I don’t. İkisini qarışdırma.',
+    "Yes, I do. — sevirəm; No, I don't. — sevmirəm.", example, 'reply');

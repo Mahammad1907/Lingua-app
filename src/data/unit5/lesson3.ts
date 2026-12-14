@@ -274,7 +274,7 @@ export const lesson3_2: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u5d3_c24', number: 5, title: 'Dinlə və təkrarla', why: 'Cümləni dedin: Here it is!', hint: 'Əvvəl yavaş dinlə: here it is bir nəfəsdə, sevinclə deyilir.',
+      type: 'voice', id: 'u5d3_c24', number: 5, title: 'Dinlə və təkrarla', why: 'Cümləni dedin: Here it is!', hint: 'Səsi yavaş dinlə. Sonra ifadəni bir nəfəsə, sevinclə de.',
       prompt: '{F} {G:gen} fincanını tapıb ona verir.\nDinlə, sonra eyni cür de.', audio: 'Here it is!', repeat: { stress: 'Here', note: 'it is birləşir: “hi-ri-tiz”; vurğu here-dədir.', reading: 'hi-ri-tiz' },
       rule: said(HERE, 'Here it is!'),
       variants: [...hereMistakes, other('Here it is!', ex('Here it is!', 'Tapdığını verəndə Here it is! deyirsən.', 'Here it is! — budur; It is here. — buradadır.', "Where's my cup? — Here it is!"))],
