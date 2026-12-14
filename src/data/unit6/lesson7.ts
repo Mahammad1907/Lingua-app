@@ -10,18 +10,23 @@
 // yazılış: favorite — favourite da qəbul olunur. Oxunuş: favorite — “feyvərit”, pizza — “pitsa”, chocolate — “çoklıt”.
 import type { DesignLesson, ExplainCard, Variant } from '../designLessonTypes';
 import { forField } from '../unit4/shared78';
-import { ex, other, pick } from '../unit1/build';
+import { ex, onlyWhen, other, pick } from '../unit1/build';
 import { notices, resultTexts, said } from '../unit3/shared';
-import { LEAD, NAMES, SECTION, TAIL, contradiction, like, opinion, v, yesIDo } from './shared';
+import { LEAD, NAMES, NEG, SECTION, TAIL, contradiction, like, opinion, v, yesIDo } from './shared';
 
 const FAV = String.raw`favou?rite`;
 /** Sərbəst cavab (16 Dec 2026): an opinion on `thing` (yes or no) and a question back: “Yes, I do. And you?”,
  *  “No, I don't. I like coffee. Do you like tea?”. */
-const ASK_BACK = (thing: string) => String.raw`(?:and\s+you|do\s+you\s+(?:really\s+)?like\s+${thing})(?:[,\s]+${NAMES})?\s*[?.!]*`;
-const opinionAndAsk = (thing: string, alt: string) => String.raw`${LEAD}${opinion(thing, alt)}[,!.]?\s*${ASK_BACK(thing)}$`;
+const ASK_BACK = (thing: string, alt: string) => String.raw`(?:and\s+you|do\s+you\s+(?:really\s+)?like\s+(?:${thing}|${alt}))(?:[,\s]+${NAMES})?\s*[?.!]*`;
+/** Chat style: emoji may close the message (“Yes, I do. And you? 😄”). */
+const EMOJI = String.raw`(?:\s*\p{Extended_Pictographic}\uFE0F?)*\s*`;
+const opinionAndAsk = (thing: string, alt: string) =>
+  String.raw`${LEAD}${opinion(thing, alt)}[,!.]?\s*${ASK_BACK(thing, alt)}(?:\s*i\s+(?:really\s+)?like\s+(?:${thing}|${alt})\s*[.!]*)?${EMOJI}$`;
 /** Only the opinion, no question back. */
-const opinionOnly = (thing: string, alt: string, model: string, example: string) =>
-  v(String.raw`${LEAD}${opinion(thing, alt)}${TAIL}`, 'Fikrini yazdın. İndi onu da soruş: And you?', model, 'Tapşırıq iki şey istəyir: öz fikrin və qısa sual.', `${model} — tam cavab.`, example, 'missing');
+const opinionOnly = (thing: string, alt: string, example: string): Variant[] => [
+  ...onlyWhen(NEG, [v(String.raw`${LEAD}${opinion(thing, alt)}${TAIL}`, 'Fikrini yazdın. İndi onu da soruş: And you?', 'Yes, I do. And you?', 'Tapşırıq iki şey istəyir: öz fikrin və qısa sual.', 'Yes, I do. And you? — tam cavab.', example, 'missing')], true),
+  ...onlyWhen(NEG, [v(String.raw`${LEAD}${opinion(thing, alt)}${TAIL}`, 'Fikrini yazdın. İndi onu da soruş: And you?', "No, I don't. And you?", 'Tapşırıq iki şey istəyir: öz fikrin və qısa sual.', "No, I don't. And you? — tam cavab.", example, 'missing')]),
+];
 /** “My favorite food is cake.”, “My favourite drink is coffee!”; `thing` is a pattern (one food or any word). */
 export const myFavorite = (kind: 'food' | 'drink', thing: string) =>
   String.raw`${LEAD}(?:(?:oh|ok(?:ay)?)[,!.]?\s*)?my\s+${FAV}\s+${kind}\s+is\s+(?:a\s+)?${thing}(?:[,!.]?\s*(?:and\s+you\s*\?|(?:what's|what\s+is)\s+your\s+${FAV}\s+(?:food|drink)\s*\?))?${TAIL.replace('[.!]*$', '[.!?]*$')}`;
@@ -68,8 +73,9 @@ export const lesson7: DesignLesson = {
       variants: [
         contradiction('tea', 'Yes, I do. And you?', 'Do you like tea? — Yes, I do.'),
         v(String.raw`^(?:\p{L}+[,!.]?\s+)?yes[,!.]?\s*i\s+am\b`, 'Sual Do ilə başlayır — cavabda do: Yes, I do.', 'Yes, I do. And you?', 'Do ilə soruşanda cavab da do ilə olur; am — Are you ilə soruşanda.', 'Do you like tea? — Yes, I do.', 'Do you like tea? — Yes, I do.', 'do'),
-        v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|no)[,!.]?\s*i\s+(?:don't\s+)?like\s*[.!,]*\s*(?:(?:and|do)\s+you\b.*)?$`, 'Qısa cavab: Yes, I do. / No, I don’t. ya da tam: I like tea.', 'Yes, I do. And you?', 'like-dan sonra nəyi sevdiyini de, ya da qısa cavab ver.', 'Yes, I do. — düzdür; Yes, I like. — olmur.', 'Do you like tea? — Yes, I do.', 'do'),
-        opinionOnly('tea', 'coffee', 'Yes, I do. And you?', 'Do you like tea? — Yes, I do.'),
+        ...onlyWhen(NEG, [v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|no)[,!.]?\s*i\s+(?:don't\s+)?like\s*[.!,]*\s*(?:(?:and|do)\s+you\b.*)?$`, 'Qısa cavab: Yes, I do. / No, I don’t. ya da tam: I like tea.', 'Yes, I do. And you?', 'like-dan sonra nəyi sevdiyini de, ya da qısa cavab ver.', 'Yes, I do. — düzdür; Yes, I like. — olmur.', 'Do you like tea? — Yes, I do.', 'do')], true),
+        ...onlyWhen(NEG, [v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|no)[,!.]?\s*i\s+(?:don't\s+)?like\s*[.!,]*\s*(?:(?:and|do)\s+you\b.*)?$`, 'Qısa cavab: Yes, I do. / No, I don’t. ya da tam: I like tea.', "No, I don't. And you?", 'like-dan sonra nəyi sevdiyini de, ya da qısa cavab ver.', 'Yes, I do. — düzdür; Yes, I like. — olmur.', 'Do you like tea? — Yes, I do.', 'do')]),
+        ...opinionOnly('tea', 'coffee', 'Do you like tea? — Yes, I do.'),
         other('Yes, I do. And you?', ex("Yes, I do. And you? / No, I don't. And you?", 'Do you like tea? sualına do ilə cavab verirsən, sonra And you? ilə soruşursan.', 'Yes, I do. And you? — hə, sevirəm. Bəs sən?', 'Do you like tea? — Yes, I do.'))],
       review: {
         title: 'Mesaj yaz', why: 'Fikrini yazdın və onu da soruşdun.', hint: 'Sual Do ilə başlayır — qısa cavabda da do gəlir. Sonra qısa sualla onu da soruş.',
@@ -79,8 +85,9 @@ export const lesson7: DesignLesson = {
         variants: [
           contradiction('coffee', 'Yes, I do. And you?', 'Do you like coffee? — Yes, I do.'),
           v(String.raw`^(?:\p{L}+[,!.]?\s+)?yes[,!.]?\s*i\s+am\b`, 'Sual Do ilə başlayır — cavabda do: Yes, I do.', 'Yes, I do. And you?', 'Do ilə soruşanda cavab da do ilə olur; am — Are you ilə soruşanda.', 'Do you like coffee? — Yes, I do.', 'Do you like coffee? — Yes, I do.', 'do'),
-          v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|no)[,!.]?\s*i\s+(?:don't\s+)?like\s*[.!,]*\s*(?:(?:and|do)\s+you\b.*)?$`, 'Qısa cavab: Yes, I do. / No, I don’t. ya da tam: I like coffee.', 'Yes, I do. And you?', 'like-dan sonra nəyi sevdiyini de, ya da qısa cavab ver.', 'Yes, I do. — düzdür; Yes, I like. — olmur.', 'Do you like coffee? — Yes, I do.', 'do'),
-          opinionOnly('coffee', 'tea', 'Yes, I do. And you?', 'Do you like coffee? — Yes, I do.'),
+          ...onlyWhen(NEG, [v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|no)[,!.]?\s*i\s+(?:don't\s+)?like\s*[.!,]*\s*(?:(?:and|do)\s+you\b.*)?$`, 'Qısa cavab: Yes, I do. / No, I don’t. ya da tam: I like coffee.', 'Yes, I do. And you?', 'like-dan sonra nəyi sevdiyini de, ya da qısa cavab ver.', 'Yes, I do. — düzdür; Yes, I like. — olmur.', 'Do you like coffee? — Yes, I do.', 'do')], true),
+          ...onlyWhen(NEG, [v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|no)[,!.]?\s*i\s+(?:don't\s+)?like\s*[.!,]*\s*(?:(?:and|do)\s+you\b.*)?$`, 'Qısa cavab: Yes, I do. / No, I don’t. ya da tam: I like coffee.', "No, I don't. And you?", 'like-dan sonra nəyi sevdiyini de, ya da qısa cavab ver.', 'Yes, I do. — düzdür; Yes, I like. — olmur.', 'Do you like coffee? — Yes, I do.', 'do')]),
+          ...opinionOnly('coffee', 'tea', 'Do you like coffee? — Yes, I do.'),
           other('Yes, I do. And you?', ex("Yes, I do. And you? / No, I don't. And you?", 'Do you like coffee? sualına do ilə cavab verirsən, sonra And you? ilə soruşursan.', 'Yes, I do. And you? — hə, sevirəm. Bəs sən?', 'Do you like coffee? — Yes, I do.'))],
       },
     },

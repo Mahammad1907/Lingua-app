@@ -7,9 +7,9 @@
 // Ekranlar: dinləmə (c03), Söhbəti tamamla (c05), səslə cavab (c06, c11), cümlə seç (c07), Söhbəti sırala (c08), Canlı söhbət (c09), mesaj (c10).
 // Tipik səhvlər: “I like apple”, “I like the apples”, “It's a orange”, “It's orange.” (meyvə üçün); oxunuş: orange — “orınc”.
 import type { DesignLesson, ExplainCard, Variant } from '../designLessonTypes';
-import { ex, other, pick, spokenSafe } from '../unit1/build';
+import { ex, onlyWhen, other, pick, spokenSafe } from '../unit1/build';
 import { notices, resultTexts, said } from '../unit3/shared';
-import { LEAD, NAMES, SECTION, contradiction, likeOrNot, dontLike, doMistakes, like, likeMistakes, noIDont, v, yesIDo } from './shared';
+import { LEAD, NAMES, NEG, SECTION, contradiction, likeOrNot, dontLike, doMistakes, like, likeMistakes, noIDont, v, yesIDo } from './shared';
 
 /** Choosing: “Apples, please.”, “Apples.”, “Apples, thanks, Ilora.” */
 const choose = (thing: string) => String.raw`${LEAD}${thing}(?:[,\s]+(?:please|thanks|thank\s+you))?(?:[,\s]+${NAMES})?\s*[.!]*$`;
@@ -86,16 +86,18 @@ export const lesson3: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u6d3_c06', number: 7, title: 'Səslə cavab', why: 'Sual Do ilə idi — cavabı da do ilə verdin.', hint: 'Sual Do ilə başlayır: əvvəl qısa cavab (do ilə), sonra istəsən tam cümlə — meyvənin adı cəmdə.',
+      type: 'voice', id: 'u6d3_c06', number: 7, title: 'Səslə cavab', why: 'Suala uyğun cavab verdin.', hint: 'Sual Do ilə başlayır: əvvəl qısa cavab (do ilə), sonra istəsən tam cümlə — meyvənin adı cəmdə.',
       prompt: '{F} bazarda meyvə alır və səndən soruşur.\nSualı dinlə və öz cavabını de.', audio: 'Do you like apples?', reply: 'OK!', choices: ['yes', 'no'],
-      rule: said(likeOrNot('apples'), 'Yes, I do. I like apples.', 'Yes, I do.', "No, I don't.", "No, I don't. I don't like apples.", "I don't like apples."),
-      variants: [contradiction('apples', 'Yes, I do. I like apples.', 'Do you like apples? — Yes, I do.'), ...spokenSafe(pluralMistakes('apple', 'apples', 'Yes, I do. I like apples.', 'Do you like apples? — Yes, I do. I like apples.')), ...doMistakes('Yes, I do.', 'Do you like apples? — Yes, I do.'), ...likeMistakes('Yes, I do. I like apples.', 'Do you like apples? — Yes, I do. I like apples.'),
+      rule: said(likeOrNot('apples', 'oranges'), 'Yes, I do. I like apples.', 'Yes, I do.', "No, I don't.", "No, I don't. I don't like apples.", "I don't like apples."),
+      variants: [contradiction('apples', 'Yes, I do. I like apples.', 'Do you like apples? — Yes, I do.'), ...onlyWhen(NEG, [...spokenSafe(pluralMistakes('apple', 'apples', 'Yes, I do. I like apples.', 'Do you like apples? — Yes, I do. I like apples.')), ...doMistakes('Yes, I do.', 'Do you like apples? — Yes, I do.'), ...likeMistakes('Yes, I do. I like apples.', 'Do you like apples? — Yes, I do. I like apples.')], true),
+        ...onlyWhen(NEG, [...spokenSafe(pluralMistakes('apple', 'apples', "No, I don't. I don't like apples.", 'Do you like apples? — Yes, I do. I like apples.')), ...doMistakes("No, I don't.", 'Do you like apples? — Yes, I do.'), ...likeMistakes("No, I don't. I don't like apples.", 'Do you like apples? — Yes, I do. I like apples.')]),
         other('Yes, I do. I like apples.', ex("Yes, I do. I like apples. / No, I don't.", 'Do you like apples? — Yes, I do. və ya No, I don’t. Ümumiyyətlə sevəndə cəm.', 'Yes, I do. I like apples. — hə, alma sevirəm.', 'Do you like apples? — Yes, I do.'))],
       review: {
-        title: 'Səslə cavab', why: 'Sual Do ilə idi — cavabı da do ilə verdin.', hint: 'Sual Do ilə başlayır: əvvəl qısa cavab (do ilə), sonra istəsən tam cümlə — meyvənin adı cəmdə.',
+        title: 'Səslə cavab', why: 'Suala uyğun cavab verdin.', hint: 'Sual Do ilə başlayır: əvvəl qısa cavab (do ilə), sonra istəsən tam cümlə — meyvənin adı cəmdə.',
         prompt: 'Mağazada {B} meyvə alır və səndən soruşur.\nSualı dinlə və öz cavabını de.', audio: 'Do you like oranges?', reply: 'OK!', choices: ['yes', 'no'],
-        rule: said(likeOrNot('oranges'), 'Yes, I do. I like oranges.', 'Yes, I do.', "No, I don't.", "No, I don't. I don't like oranges.", "I don't like oranges."),
-        variants: [contradiction('oranges', 'Yes, I do. I like oranges.', 'Do you like oranges? — Yes, I do.'), ...spokenSafe(pluralMistakes('orange', 'oranges', 'Yes, I do. I like oranges.', 'Do you like oranges? — Yes, I do. I like oranges.')), ...doMistakes('Yes, I do.', 'Do you like oranges? — Yes, I do.'), ...likeMistakes('Yes, I do. I like oranges.', 'Do you like oranges? — Yes, I do. I like oranges.'),
+        rule: said(likeOrNot('oranges', 'apples'), 'Yes, I do. I like oranges.', 'Yes, I do.', "No, I don't.", "No, I don't. I don't like oranges.", "I don't like oranges."),
+        variants: [contradiction('oranges', 'Yes, I do. I like oranges.', 'Do you like oranges? — Yes, I do.'), ...onlyWhen(NEG, [...spokenSafe(pluralMistakes('orange', 'oranges', 'Yes, I do. I like oranges.', 'Do you like oranges? — Yes, I do. I like oranges.')), ...doMistakes('Yes, I do.', 'Do you like oranges? — Yes, I do.'), ...likeMistakes('Yes, I do. I like oranges.', 'Do you like oranges? — Yes, I do. I like oranges.')], true),
+        ...onlyWhen(NEG, [...spokenSafe(pluralMistakes('orange', 'oranges', "No, I don't. I don't like oranges.", 'Do you like oranges? — Yes, I do. I like oranges.')), ...doMistakes("No, I don't.", 'Do you like oranges? — Yes, I do.'), ...likeMistakes("No, I don't. I don't like oranges.", 'Do you like oranges? — Yes, I do. I like oranges.')]),
           other('Yes, I do. I like oranges.', ex("Yes, I do. I like oranges. / No, I don't.", 'Do you like oranges? — Yes, I do. və ya No, I don’t. Ümumiyyətlə sevəndə cəm.', 'Yes, I do. I like oranges. — hə, portağal sevirəm.', 'Do you like oranges? — Yes, I do.'))],
       },
     },

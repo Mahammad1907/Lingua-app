@@ -95,6 +95,18 @@ for (const id of ['u5d6_c04', 'u5d6_c04R']) {
   expect(id, 'Can I have a phone, please?', '!correct');
 }
 
+// 6b. Feedback follows the learner's own choice (review agent, 16 Dec 2026): the answer shown is not the other choice.
+const shown = (id, value, voice = false) => grade(id, value, voice).explain?.answers ?? '';
+const has = (id, value, part) => { n++; assert.ok(shown(id, value).includes(part), `${id}: “${value}” shows “${part}” (got “${shown(id, value)}”)`); };
+has('u6d7_c02', "No, I don't. I like coffee.", "No, I don't. And you?");
+has('u6d7_c02', 'Yes, I do.', 'Yes, I do. And you?');
+has('u6d7_c02', "No, I don't like. And you?", "No, I don't");
+has('u5d5_c21', 'My bag red.', "It's red."); has('u5d5_c21', "It's a white.", "It's white.");
+has('u5d6_c04', 'Can I have book?', 'Can I have a book, please?'); has('u5d6_c04', 'Give me a notebook.', 'Can I have a notebook, please?');
+has('u6d3_c06', "No, I don't. I don't like apple.", "No, I don't");
+for (const a of ["No, I don't like tea. I like coffee. And you?", "I don't like tea. I like coffee. And you?", "No, I don't. Do you like coffee?", 'Yes, I do. I like tea. Do you like coffee?', 'Yes, I do. And you? I like tea.', 'Yes, I do. And you? 😄']) expect('u6d7_c02', a, 'correct', typed);
+expect('u6d3_c06', "No, I don't. I like oranges.", 'correct'); expect('u6d3_c06R', "No, I don't. I like apples.", 'correct');
+
 // 7. Kömək: a model is one example; the first word never makes the choice; a hint names all choices or none;
 //    every task accepts a choice other than its model.
 for (const [id, t] of Object.entries(tasks)) {

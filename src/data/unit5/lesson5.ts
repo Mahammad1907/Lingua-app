@@ -8,7 +8,7 @@
 // Səhnə: rəfdə (koddakı rəf yalnız çanta/fincan və qara/ağ/qırmızı çəkir — ona görə yalnız 5a-da).
 // Tipik səhvlər: “What color it is?”, “It's black color”, “My bag black”, “It's a black”.
 import type { DesignLesson, ExplainCard, Variant } from '../designLessonTypes';
-import { ex, other, pick, spokenSafe } from '../unit1/build';
+import { ex, onlyWhen, other, pick, spokenSafe } from '../unit1/build';
 import { notices, resultTexts, said } from '../unit3/shared';
 
 const SECTION = 'Əşyalar və rənglər';
@@ -25,6 +25,12 @@ const whatColor = (thing: string) =>
 
 /** `model` is the right answer (its colour is taken from it); `wrongColor` adds “that is another colour” (off where any
  *  colour is right, e.g. the learner's own bag). Every pattern allows a short opening (“No,”, “Oh,”). */
+/** Own colour (sərbəst seçim, 16 Dec 2026): each mistake shows the colour the learner chose (only the taught three). */
+const ownColor = (example: string): Variant[] => [
+  ...['black', 'white', 'red'].flatMap(c => onlyWhen(String.raw`\b${c}\b`, spokenSafe(colorMistakes(`It's ${c}.`, example, false)).filter(x => x.kind !== 'situation'))),
+  ...colorMistakes("It's black.", example, false).filter(x => x.kind === 'situation')
+    .map(x => ({ ...x, short: 'Düzdür, indi əsl rəngi de: It’s + rəng.', explain: { ...x.explain, answers: "It's black. / It's white. / It's red." } })),
+];
 const colorMistakes = (model: string, example: string, wrongColor = true): Variant[] => {
   const right = (model.match(new RegExp(`\\b(${COLORS})\\b`)) ?? [])[1] ?? 'black';
   const others = COLORS.split('|').filter(c => c !== right).join('|');
@@ -235,15 +241,15 @@ export const lesson5_2: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u5d5_c21', number: 2, title: 'Səslə cavab', why: 'Rəngi It’s + rəng ilə dedin.', hint: 'Öz çantanı düşün: əvvəl It’s, sonra rəng. Yanında deyilsə, qara, ağ və ya qırmızı seç.',
+      type: 'voice', id: 'u5d5_c21', number: 2, title: 'Səslə cavab', why: 'Çantanın rəngini dedin.', hint: 'Öz çantanı düşün: əvvəl It’s, sonra rəng. Rəngin adını bilmirsənsə, qara, ağ və ya qırmızı seç.',
       prompt: '{F} çantana baxır və səndən soruşur.\nÖz çantanı düşün və cavab ver.', audio: 'What color is your bag?', reply: 'Oh, nice!', choices: ['black', 'white', 'red'],
       rule: said(colorIs(COLORS, 'bag'), "It's black.", "It's white.", "It's red.", 'My bag is black.'),
-      variants: [...spokenSafe(colorMistakes("It's black.", "What color is your bag? — It's black.", false)), other("It's black.", ex("It's black. / It's white. / It's red.", 'Rəngi It’s + rəng ilə deyirsən.', "It's black. — qaradır; My bag is red. — çantam qırmızıdır.", "What color is your bag? — It's black."))],
+      variants: [...ownColor("What color is your bag? — It's black."), other("It's black.", ex("It's black. / It's white. / It's red.", 'Rəngi It’s + rəng ilə deyirsən.', "It's black. — qaradır; My bag is red. — çantam qırmızıdır.", "What color is your bag? — It's black."))],
       review: {
-        title: 'Səslə cavab', why: 'Rəngi It’s + rəng ilə dedin.', hint: 'Öz telefonunu düşün: əvvəl It’s, sonra rəng. Yanında deyilsə, qara, ağ və ya qırmızı seç.',
+        title: 'Səslə cavab', why: 'Telefonunun rəngini dedin.', hint: 'Öz telefonunu düşün: əvvəl It’s, sonra rəng. Rəngin adını bilmirsənsə, qara, ağ və ya qırmızı seç.',
         prompt: 'Ofisdə {B} telefonuna baxır və səndən soruşur.\nÖz telefonunu düşün və cavab ver.', audio: 'What color is your phone?', reply: 'Oh, OK!', choices: ['black', 'white', 'red'],
         rule: said(colorIs(COLORS, 'phone'), "It's black.", "It's white.", "It's red.", 'My phone is black.'),
-        variants: [...spokenSafe(colorMistakes("It's black.", "What color is your phone? — It's black.", false)), other("It's black.", ex("It's black. / It's white. / It's red.", 'Rəngi It’s + rəng ilə deyirsən.', "It's black. — qaradır; My phone is red. — telefonum qırmızıdır.", "What color is your phone? — It's black."))],
+        variants: [...ownColor("What color is your phone? — It's black."), other("It's black.", ex("It's black. / It's white. / It's red.", 'Rəngi It’s + rəng ilə deyirsən.', "It's black. — qaradır; My phone is red. — telefonum qırmızıdır.", "What color is your phone? — It's black."))],
       },
     },
     {

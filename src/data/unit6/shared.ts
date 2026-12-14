@@ -45,7 +45,7 @@ const NOT = String.raw`(?:don't|do\s+not)`;
 export const opinion = (thing: string, alt?: string) => String.raw`(?:yes[,!.]?\s*i\s+do(?:[,!.]?\s*i\s+(?:really\s+)?like\s+${thing})?`
   + String.raw`|(?:yes[,!.]?\s*)?i\s+(?:really\s+)?like\s+${thing}`
   + String.raw`|no[,!.]?\s*i\s+${NOT}(?:[,!.]?\s*i\s+${NOT}\s+like\s+${thing}${alt ? String.raw`|[,!.]?\s*i\s+(?:really\s+)?like\s+(?:${alt})` : ''})?`
-  + String.raw`|(?:no[,!.]?\s*)?i\s+${NOT}\s+like\s+${thing})`;
+  + String.raw`|(?:no[,!.]?\s*)?i\s+${NOT}\s+like\s+${thing}${alt ? String.raw`(?:[,!.]?\s*i\s+(?:really\s+)?like\s+(?:${alt}))?` : ''})`;
 /** The whole answer: an opinion on `thing` (yes or no). */
 export const likeOrNot = (thing: string, alt?: string) => String.raw`${LEAD}${opinion(thing, alt)}${TAIL}`;
 /** Yes and no at once: “Yes, I don't.”, “No, I do.”, “Yes, I do. I don't like tea.”, “No, I don't. I like tea.” —
@@ -55,3 +55,5 @@ export const contradiction = (thing: string, model: string, example: string): Va
     'Hə və yox bir-birinə zidd oldu. Birini seç.', model,
     'Yes — sevirəm, sonra da I do / I like. No — sevmirəm, sonra da I don’t. İkisini qarışdırma.',
     "Yes, I do. — sevirəm; No, I don't. — sevmirəm.", example, 'reply');
+/** A “no” answer (No / don't / do not): splits free-choice mistakes so the model shown follows the learner's yes or no. */
+export const NEG = String.raw`\bno\b|\bdon't\b|\bdo\s+not\b`;
