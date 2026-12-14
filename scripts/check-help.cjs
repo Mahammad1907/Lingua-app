@@ -93,6 +93,7 @@ assert.match(dl, /if \(task\?\.type === 'choice' && choice && !fewerOptions\(tas
 assert.match(dl, /help: Math\.max\(helpLevel, recordsRef\.current\[id\]\?\.help \?\? 0\)/, 'the retry keeps the first try’s help level');
 const E = require('../src/utils/errorKinds.ts');
 assert.deepEqual(E.weakKinds({ apostrophe: { right: 0, wrong: 3, last: 'wrong', at: Date.now() } }, Date.now()), [], 'apostrophe is never a weak area');
+assert.deepEqual(require('../src/utils/planView.ts').kindList({ apostrophe: { right: 0, wrong: 3, last: 'wrong', at: Date.now() } }, Date.now()), [], 'apostrophe not on İrəliləyiş');
 assert.equal(L.HELP_LEVEL.hint, 1); assert.equal(L.HELP_LEVEL.sample, 4);
 
 // 5. Known tasks.

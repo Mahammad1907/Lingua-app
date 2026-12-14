@@ -140,7 +140,8 @@ export type KindLevel = 'weak' | 'learning' | 'strong';
 /** Practised error kinds, weakest first (weak by weight of mistakes, then learning, then strong). */
 export function kindList(stats: Record<string, KindStat>, now: number): { kind: ErrorKind; label: string; level: KindLevel }[] {
   const rank = { weak: 0, learning: 1, strong: 2 } as const;
-  return Object.entries(stats).filter(([k]) => isErrorKind(k))
+  // 'apostrophe' (partial slips) is not listed: no task practises it, so it could never get stronger (see weakKinds).
+  return Object.entries(stats).filter(([k]) => isErrorKind(k) && k !== 'apostrophe')
     .map(([k, s]) => ({ kind: k as ErrorKind, s, level: kindStrength(s, now) }))
     .filter((x): x is { kind: ErrorKind; s: KindStat; level: KindLevel } => x.level !== 'new')
     .sort((a, b) => rank[a.level] - rank[b.level] || (b.s.wrong - b.s.right) - (a.s.wrong - a.s.right) || b.s.at - a.s.at)
