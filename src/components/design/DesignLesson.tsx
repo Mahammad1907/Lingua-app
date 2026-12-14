@@ -1097,7 +1097,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         onPlace={az => { const target = activeRow && !pairs[activeRow] ? activeRow : task.rows.find(r => !pairs[r.en])?.en; if (!target) return;
           setPairs(p => ({ ...p, [target]: az })); setNotice(''); setActiveRow(task.rows.find(r => r.en !== target && !pairs[r.en])?.en ?? ''); }} /> : null}
       {chat ? <ChatThread partner={chat.partner} from={chat.from} lines={chat.lines} onSay={say} onWord={lookUp} placeholder={tiles ? 'Sözlərə toxun…' : 'Sənin cavabın…'}
-        mine={text} mark={single ? markOf(single.status) : undefined} help={helpButton} sent={Boolean(result && result.kind !== 'unverified')} posted={chatPosted} reply={chat.reply}
+        mine={text} mark={single ? markOf(single.status) : undefined} partial={single?.status === 'partial'} help={helpButton} sent={Boolean(result && result.kind !== 'unverified')} posted={chatPosted} reply={chat.reply}
         chips={tiles ? <PickedChips tiles={tiles} picked={picked} disabled={locked.current} placeholder="Sözlərə toxun…" onRemove={i => pickTiles(picked.filter(x => x !== i))}
           extra={emoji ? { label: emoji, onRemove: () => setEmoji('') } : undefined} /> : undefined}>
         {tiles ? <TileTray tiles={tiles} picked={picked} disabled={locked.current} onSay={say} onPick={i => pickTiles([...picked, i])}
@@ -1209,9 +1209,10 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       if (graded.status === 'correct') return <ResultPanel tone="correct" title={liveAfterWrong || assistedNow ? 'Düzgündür' : 'Əla!'} short={liveAfterWrong ? (comesBack(task.id) ? 'Bir səhvin var idi — bu tapşırıq təkrarda yenə gələcək.' : 'Bir səhvin var idi.') : task.why} listen={listen} onSay={t => speak(t.replace(/…/g, ''), 0.85)} corrections={result.kind === 'single' ? result.graded.spellingCorrections : undefined}
         assisted={assistedNow} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)} onContinue={next} />;
       // Partial (approved mockup, 14 Dec 2026): done, one small slip. “Sabah…” only where it is true: a lesson task (not
-      // voice — speaking tasks are not in the daily review) is registered as difficult, i.e. due tomorrow.
+      // voice — speaking tasks are not in the daily review) of a first run is registered as difficult, i.e. due tomorrow
+      // (a replayed lesson keeps its existing review dates: registerItem never reschedules).
       if (graded.status === 'partial') return <ResultPanel tone="partial" title="Fikrin aydındır!" short="Kiçik bir düzəliş edək." fix={graded.fix}
-        again={!reviewMode && !lesson.exam && !lesson.skillCheck && task.type !== 'voice' && !carriedOf.has(task.id) ? 'Sabah bunu yenidən məşq edəcəyik.' : undefined}
+        again={regularPart && !wasDone.current && task.type !== 'voice' && !carriedOf.has(task.id) ? 'Sabah bunu yenidən məşq edəcəyik.' : undefined}
         onSay={t => speak(t.replace(/…/g, ''), 0.85)} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)} onContinue={next} />;
       return <ResultPanel tone="wrong" title="Bir daha baxaq" short={sceneShort ?? graded.short} answers={graded.explain?.answers} parts={parts} mine={mineText} onSay={t => speak(t.replace(/…/g, ''), 0.85)}
         onRule={ruleOfTask(task.id) ? () => setRuleOpen(ruleOfTask(task.id)!.id) : undefined}

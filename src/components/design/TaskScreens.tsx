@@ -158,7 +158,8 @@ function Bubble({ line, onWord }: { line: ChatLine; onWord?: (w: string) => void
  *  avatar, name, “Onlayn” and Kömək; “Bu gün”; their messages on the left with the time; the learner's bubble on the
  *  right. The learner's bubble appears once something is typed (the answer is typed in the field under the chat, one
  *  place only) and gets the time and ✓ only after Yoxla — before that it is not “sent”. */
-export function ChatThread({ partner, from, lines, mine, placeholder, mark, chips, onSay, onWord, help, sent, posted, reply, children }: {
+export function ChatThread({ partner, from, lines, mine, placeholder, mark, chips, onSay, onWord, help, sent, posted, reply, partial, children }: {
+  /** Accepted with a small slip (“Fikrin aydındır!”): unmarked, but the partner still replies. */ partial?: boolean;
   partner: string; from: Who; lines: ChatLine[]; mine: string; placeholder: string; mark?: Mark; chips?: ReactNode; onSay?: (t: string) => void; onWord?: (w: string) => void;
   /** Kömək button, shown in the chat header. */ help?: ReactNode;
   /** The answer was checked: the learner's message counts as sent. */ sent?: boolean; children?: ReactNode;
@@ -201,7 +202,7 @@ export function ChatThread({ partner, from, lines, mine, placeholder, mark, chip
           <Text style={s.msgTime}>{clock}</Text><Icon name="check" size={16} color={d.purple} /></View> : null}
       </View> : null}
       {posted && !sent ? <TypingDots key={mine} /> : null}
-      {sent && mark === 'correct' && reply ? <Reanimated.View entering={FadeInDown.springify().damping(14)} style={s.inRow}>
+      {sent && (mark === 'correct' || partial) && reply ? <Reanimated.View entering={FadeInDown.springify().damping(14)} style={s.inRow}>
         <Avatar who={from} /><View style={s.inBubble}><Text style={s.bubbleText}>{reply}</Text></View></Reanimated.View> : null}
     </View>
     {children}

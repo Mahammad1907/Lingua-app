@@ -2,11 +2,20 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **13 dekabr 2026**.
+Son yenilənmə: **14 dekabr 2026**.
 
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 🆕 14 dekabr — Partial nəticə “Fikrin aydındır!” (Qiymətləndirmə mərhələ 1)
+- [ ] Bölmə 5 Dərs 8, yazı tapşırığı: “No, it isnt. My bag is black.” yaz → narıncı ❗ “Fikrin aydındır!”, “isnt → ▶ isn't”, “Qayda: Qısa formada apostrof yazılır”, “Sabah bunu yenidən məşq edəcəyik.”, narıncı “Davam et”. Dərsin sonunda təkrara gəlmir.
+- [ ] Bölmə 4 Dərs 1, “Dialoqu tamamla”: “Its Lamir.” → partial (əvvəl səhv idi). “This is Lamir.” → yaşıl “Əla!”.
+- [ ] Bölmə 5 Dərs 2, “Is it your wallet?” tipli: “No, it Lamir's.” → partial, “it Lamir's → it's Lamir's”, qayda “it ilə is işlənir.”
+- [ ] Am/is/are dərsin öyrətdiyi yerdə səhv qalır: Bölmə 3 Dərs 1 “Me too! I from Baku.” → qırmızı; Bölmə 6 Dərs 4 “Water, please. I thirsty.” → qırmızı.
+- [ ] Çat tapşırığında partial olanda qarşı tərəf yenə cavab yazır.
+- [ ] Dərs nəticəsində partial tapşırıq “Köməklə” görünür; mükəmməl dərs bonusu verilmir.
+- [ ] İmtahanda “Its …” əvvəlki kimidir (partial yoxdur).
 
 ### 🆕 13 dekabr — Codex yoxlamasından sonra düzəlişlər
 - [ ] Bölmə 1 Dərs 6, “Üzrü qəbul et” (səslə): “That's OK.” de → düz sayılır.
