@@ -10,8 +10,7 @@ Yarımçıq (limit qənaəti üçün dayandırıldı):
 - Mərhələ 5, maketlər: S1, S2, S3, L1 HTML hazırdır (`is/maketler/`), R1 və W1 yoxdur. Hələ yoxlanmayıb.
 
 Davam etmək üçün:
-1. Qalan hissələr: `chunks.cjs` hissə siyahısını verir; `map/out`-da olmayanları `wf_map.js` ilə işlət.
-2. Sonra `check.cjs all`, bölmə yoxlayıcıları, `assemble.cjs`.
-3. Sənədlər (`wf_docs.js`), maketlər R1, W1 (`is/maketler/wf_mock.js`), yekun hesabat.
-
-Qeyd: skriptlərdə yollar scratchpad-a yazılıb (`/tmp/claude-0/.../v2`); yeni sessiyada həmin qovluğu bu fayllardan bərpa et.
+1. Konteyner yenidirsə: repo kökündə `bash docs/ekran-v2/is/restore.sh` (iş qovluğunu bərpa edir; yoxlanıb: hissə faylları və audit eynidir).
+2. Qalan hissələr (55): `map/chunks.json` minus `map/out`. Hər bölmə üçün `wf_map.js` ilə workflow, args `{unit, chunks}`.
+3. Sənədlər: `wf_docs.js`, args `{docs: [...]}` (7 sənəd). Maketlər: `wf_mock.js`, args `{screens: ["W1", "R1"]}`.
+4. Sonra `check.cjs all`, bölmə yoxlayıcıları (Opus), `assemble.cjs`, sənəd rəyi, yekun hesabat, check-all, commit, push.
