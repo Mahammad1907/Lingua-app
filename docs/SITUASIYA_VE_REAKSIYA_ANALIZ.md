@@ -108,7 +108,7 @@ ChatGPT-nin qərarı + istifadəçinin “Başla” (3 dəyişiklik təsdiqlənd
 
 **Yazılı alternativ.** “Yoxlanmadı” panelində (səs tanınmadı və ya bu cihazda yoxlanmadı) “Yazaraq cavab ver”. Eyni qiymətləndirmə və Kömək; yazıya keçmək Kömək deyil (`useHelp` çağırılmır), əvvəl açılmış Kömək saxlanır. Nəticə `input: 'written'` (dərs xülasəsində yazılı sayı) və `TaskRecord.written` → Bacarıq halqasında Yazı, Danışıq yox (`skillAnswers`). “Yoxlanmadı” heç vaxt səhv sayılmır. Xal, XP, bonus, halqa əmsalları, təkrar müddətləri dəyişmədi.
 
-**Səslər.** Hazır: “Cheese?”, “Milk?”, “Here you go!”, “Oh, OK!” (strangerF); nümunələr “Yes, please. I'm hungry.”, “Yes, please. I'm thirsty.”, “No, thanks. I don't like milk.” (narrator). **Yeni 1 sətir:** “No, thanks. I don't like cheese.” (narrator, `narrator_31b2431968`) — **hazırdır (14 Dek)**, Chirp Despina, `audio-remote/en/unit6/`; Whisper (base.en, small.en) düz eşidir, qulaqla yoxlanmayıb. “Sorry?” lazım deyil.
+**Səslər.** Hazır: “Cheese?”, “Milk?”, “Here you go!”, “Oh, OK!” (strangerF); nümunələr “Yes, please. I'm hungry.”, “Yes, please. I'm thirsty.”, “No, thanks. I don't like milk.” (narrator). **Yeni 1 sətir:** “No, thanks. I don't like cheese.” (narrator, `narrator_31b2431968`) — **hazırdır (14 Dek)**, Chirp Despina, `audio-remote/en/unit6/`; Whisper (base.en, small.en) və Gemini Flash düz eşidir (Gemini: aydın, təbii, fasilə yerində — OK), qulaqla yoxlanmayıb. “Sorry?” lazım deyil.
 
 **Ölçü.** Maket: 12 kadr 360×640, sürüşmə yoxdur (brauzer). Tətbiq: web versiyasında tətbiqin öz “Ekran yoxlaması” — Situasiya ekranı (əsas və review) adi danışıq ekranı ilə eyni (web-də hər ikisi 39 pt artıq; web ölçüsü telefondan böyükdür, Dərs 1-in ekranları da web-də “sığmır” görünür). Telefonda yoxlanmayıb.
 
