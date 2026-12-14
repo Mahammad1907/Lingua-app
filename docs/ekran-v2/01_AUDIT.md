@@ -57,6 +57,12 @@ Nəticə: "hər hissədə ≥5 növ" kimi sərt müxtəliflik qaydası kiçik hi
 - İstifadəçidən soruşulmalıdır: telefonda danışıq tapşırıqları səsi tanıyırmı?
 - Tələffüz: Azure-un qısa səs REST API-sinin "Pronunciation Assessment" imkanı var. Mövcud proxy-yə əlavə oluna bilər. İndi tətbiq yalnız mətn və etibar dərəcəsi alır, tələffüz ölçülmür.
 
+## 6a. Danışıq tapşırıqları təkrara düşmür (dizaynerlər tapdı, kodda yoxlandı)
+
+- `src/data/reviewSession.ts:28`: `reviewable = … && card.type !== 'voice'`. Şərhdə səbəb yazılıb: "mikrofon və tanıyıcı lazımdır, Expo Go-da yoxdur".
+- Nəticə: dərsdəki `voice` tapşırıqları (danışıq) gündəlik aralıqlı təkrara heç düşmür. V2 danışığı artırırsa, bu boşluq da böyüyür.
+- Həll yolu V2-də təklif olunur. Danışıq tapşırığının review versiyası yazılı kanalla göstərilə bilər. Belə tapşırıq writing kimi yazılır, intervallar dəyişmir.
+
 ## 7. İstifadəçinin sabit qərarları (V2 bunlara toxunmur)
 
 Xal, XP, bonus, Bacarıq halqasının əmsalları, təkrar intervalları və mövcud irəliləmə sistemi dəyişmir. Yaddaş göstəriciləri (1/7/30 gün) yalnız ayrıca hesabat kimi təklif olunur.
