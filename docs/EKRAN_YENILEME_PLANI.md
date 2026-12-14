@@ -24,7 +24,7 @@ yoxlamalar + bir yoxlayıcı agent → telefonda yoxlama.
 
 | Pilot | Mexanika | Bacarıq | Dərs | Əvəz etdiyi | Vəziyyət |
 |---|---|---|---|---|---|
-| — | Situasiya cavabı | danışıq | B6 D4 | u6d4_c08 | tətbiq olunub (bf376cc), telefonda yoxlanmayıb, 1 səs çatmır |
+| — | Situasiya cavabı | danışıq | B6 D4 | u6d4_c08 | tətbiq olunub (bf376cc), səslər hazır, telefonda yoxlanmayıb |
 | G1 | Söhbəti sən başlat | danışıq + dinləmə | B6 D2 | u6d2_c07 (Söhbəti tamamla) | maket: `previews/ekranlar/claude-sohbeti-sen-baslat-maket.html` |
 | C2 | Səhvi tap | yazı | B6 D6 | u6d6_c06 (Söhbəti tamamla) | gözləyir |
 | G3 | Son qərarı yadda saxla | dinləmə | B6 D5 | u6d5_c08 (Söhbəti tamamla) | gözləyir |
