@@ -1,0 +1,439 @@
+[
+ {
+  "id": "u6d1_c02",
+  "goal": "“Do you have my pen?” sualına “Yes, I do.” ilə cavab verib əşyanı verəndə “Here you go.” demək.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Şənbə səhəri İloranın qapısında Tessanı görürsən.\nOnun qələmi dünəndən səndədir.\nCavab ver və qələmi ona ver.",
+  "learner_action": "Tessanın sualını dinləyir və mikrofonla cavab verir; cavabla birlikdə qələm Tessaya uzanır.",
+  "accepted": [
+   "Yes, I do. Here you go.",
+   "Here you go.",
+   "Here you are.",
+   "Yes, I do. Here you are.",
+   "Sure, here you go.",
+   "Yes, I do. Here you go, Tessa."
+  ],
+  "partner_lines": [
+   {
+    "role": "friend",
+    "text": "Hi! Do you have my pen?",
+    "existing": false
+   },
+   {
+    "role": "friend",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qələm Tessanın əlinə keçir, Tessa: “Thanks!”. “Yes, I have.” → Səhv (kind literal), izah: Do you have sualına Yes, I do. “Here it is!” → Səhv (kind reply): bu, tapanda deyilir. “No, I don't.” → Situasiyaya uyğun deyil: qələm səndədir.",
+  "new_audio": [
+   {
+    "role": "friend",
+    "text": "Hi! Do you have my pen?"
+   }
+  ],
+  "visual": "mövcud: PhotoCard (qələm — yalnız öyrənənə görünür), SituationCard, HoldToTalk, VoiceOrb, ResultPanel | yeni: qələm ikonu və “ver” hərəkəti (kodla, kiçik)",
+  "komek": [
+   "İpucu: İki hissə: əvvəl suala qısa cavab, sonra əşyanı verəndə deyilən ifadə.",
+   "İlk söz: Yes",
+   "Nümunə və səs: Yes, I do. Here you go. (narrator səsi var: “Do you have my pen? — Yes, I do. Here you go.”)"
+  ],
+  "review_variant": {
+   "situation_az": "Ofisdəsən. Həmkarının şarj cihazı dünəndən səndədir.\nO yanına gəlir. Cavab ver və cihazı ona ver.",
+   "accepted": [
+    "Yes, I do. Here you go.",
+    "Here you go.",
+    "Here you are.",
+    "Yes, I do. Here you are.",
+    "Sure, here you go."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Hi! Do you have my charger?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Tessa → adsız həmkar qadın), yer (İloranın qapısı → ofis), fakt (qələm → şarj cihazı)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Lamir yazır. Onun şarj cihazı dünəndən səndədir.\nCavab yaz.",
+   "accepted": [
+    "Yes, I do.",
+    "Yes, I do. I have your charger."
+   ],
+   "shown_english": [
+    "Hi! Do you have my charger?"
+   ]
+  },
+  "reason": "Köhnə də səslə cavab idi, ekranda hazır cümlə yoxdur. Üz-üzə əşyanı qaytarmaq → Danış, Cavab ver. Bölmə 4–5-in Do you have / Yes, I do və Here you go burada birləşir.",
+  "risk": "Köhnə sətir strangerM (kişi) səsində idi, danışan isə Tessadır: fərziyyə Q14 — friend səsi ilə 1 yeni sətir. Köhnə review-da Lamirin sətri strangerF səsində idi: review adsız həmkar qadın oldu (mövcud səs, 0 yeni). Yazılı əkizdə Here you go düşür (mesajla əşya verilmir), Yes, I do qalır. Proxy olmadan nəticə Yoxlanmadı ola bilər, yazılı yol var. fərziyyə Q1."
+ },
+ {
+  "id": "u6d1_c04",
+  "goal": "Seçim sualını (Tea or coffee? — or “yoxsa”) eşidib iki içkinin təklif olunduğunu anlamaq.",
+  "screen": "L1",
+  "mode": "L1.hazirla",
+  "skill": "listening",
+  "situation_az": "İlora mətbəxdən Tessaya içki təklif edir.\nDinlə və təklif etdiyi içkiləri siniyə qoy.",
+  "learner_action": "Səsi dinləyir, piştaxtadakı 5 içkidən (çay, qəhvə, su, şirə, süd) eşitdiklərini Tessa üçün siniyə qoyur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Tea or coffee?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İlora sinini Tessaya aparır və sənə “Thanks!” deyir. Transkript açılır: “Tea or coffee?”. Yalnız çay və ya yalnız qəhvə qoyulsa: Səhv (kind hearing), izah: sualda iki içki var, or — “yoxsa”, Tessa birini seçəcək. Su, şirə və ya süd qoyulsa: Səhv (kind hearing).",
+  "new_audio": [],
+  "visual": "mövcud: SortBoard (sini), TableArt üslubunda içki ikonları, Dinlə/Yavaş, ResultPanel | yeni: U6 mövzu səhnəsi — səhər süfrəsi və mətbəx piştaxtası (kodla, əvvəl maket)",
+  "komek": [
+   "İpucu: Sualda neçə içkinin adı var? Onların arasındakı kiçik sözə də qulaq as.",
+   "Hədəfləri azalt: piştaxtada 3 içki qalır (çay, qəhvə, su).",
+   "Mətni göstər: eşidilən sual yazı ilə görünür (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Ofisdə Lamir həmkarına içki təklif edir.\nDinlə və təklif etdiyi içkiləri siniyə qoy.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Water or juice?",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (İlora → Lamir), yer (mətbəx → ofis), fakt (çay/qəhvə → su/şirə)"
+  },
+  "reason": "Köhnə “Dinlə və anla” Azərbaycanca məna variantlarından seçim idi (Duolingo tipli). İndi seçim sualını eşidib hərəkətlə göstərir: təklif olunan iki içkini siniyə qoyur, transkript yalnız sonra açılır. Bacarıq dinləmə qalır.",
+  "risk": "Köhnə səs strangerF idi, danışan İloradır (səs = kimlik): mövcud girl “Tea or coffee?” götürüldü, “Tessa,” müraciəti düşür (kimə deyildiyi səhnədə görünür). Hərəkət or sözünü tam yoxlamır: iki içki adını tutmaq kifayətdir, “Bu, çaydır?” tələsi itir. Tessanın seçimi göstərilmir (fərziyyə Q5, kanon gözləyir). Səhnə maket gözləyir. “Mətni göstər” fərziyyə Q15."
+ },
+ {
+  "id": "u6d1_c06",
+  "goal": "Seçim sualına hə/yox ilə yox, seçdiyin içkinin adı və please ilə cavab vermək.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Süfrəyə oturursan. İlora səndən soruşur.\nTəklif etdiyi içkilərdən birini seç və cavab ver.",
+  "learner_action": "İloranın sualını dinləyir, iki içkidən birini özü seçir və mikrofonla cavab verir.",
+  "accepted": [
+   "Tea, please.",
+   "Coffee, please.",
+   "Tea, thanks.",
+   "Coffee, thanks.",
+   "A coffee, please.",
+   "Can I have a coffee, please?",
+   "Coffee, please, Ilora."
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Tea or coffee?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İlora seçdiyin içkini fincana töküb qarşına qoyur: “OK!”. “Yes, please.” → Səhv (kind reply): bu, seçim sualıdır. “Tea and coffee, please.” → Səhv (kind reply): birini seç. “Please, coffee.” → Səhv (kind order), izah: başa düşüləndir, amma təbii sıra Coffee, please. “Water, please.” → Situasiyaya uyğun deyil: təklif olunan iki içkidən birini seç.",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, HoldToTalk, VoiceOrb, ResultPanel | yeni: U6 səhər süfrəsi səhnəsi (çaydan və qəhvədan; kodla, maket)",
+  "komek": [
+   "İpucu: Bu, hə/yox sualı deyil. İçkinin adını de, sonda nəzakət sözü əlavə et.",
+   "İlk söz: seçdiyin içkinin adı (Tea və ya Coffee)",
+   "Nümunə və səs: Coffee, please. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə ofisiant qız sənə yaxınlaşır.\nTəklif etdiyi içkilərdən birini seç və cavab ver.",
+   "accepted": [
+    "Coffee, please.",
+    "Tea, please.",
+    "Coffee, thanks.",
+    "Tea, thanks.",
+    "A coffee, please.",
+    "Can I have a coffee, please?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Hello! Coffee or tea?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (İlora → adsız ofisiant), yer (ev → kafe), sualda sıra (coffee or tea)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Tessa kafedədir, sənə içki alacaq. O yazır.\nİstədiyini seç və cavab yaz.",
+   "accepted": [
+    "Coffee, please.",
+    "Tea, please.",
+    "Coffee, thanks.",
+    "Tea, thanks.",
+    "A coffee, please."
+   ],
+   "shown_english": [
+    "Coffee or tea?"
+   ]
+  },
+  "reason": "Köhnə də səslə cavab idi. Üz-üzə təklif → Danış, Cavab ver. Seçim sərbəstdir (choices: tea, coffee), cümlə ekranda yoxdur, öyrənən onu özü qurur.",
+  "risk": "Köhnə səs strangerF idi, danışan İloradır: mövcud girl sətri götürüldü (pulsuz düzəliş, 0 yeni səs). Eyni girl “Tea or coffee?” c04-də Tessaya deyilir, burada sənə. Yazılı əkizdə Tessa yalnız təklif edir, öz seçimi yoxdur (fərziyyə Q5 pozulmur). Proxy olmadan nəticə Yoxlanmadı ola bilər, yazılı yol var. fərziyyə Q1."
+ },
+ {
+  "id": "u6d1_c08",
+  "goal": "Hər sözə uyğun qısa cavabı tanımaq: Is this your sualına Yes, it is, təklifə No, thanks; xahiş başqa cavab istəyir.",
+  "screen": "R1",
+  "mode": "R1.cavabsiz",
+  "skill": "reading",
+  "situation_az": "Səhər yeməyində İlora telefonda Lamirə yazır.\nLamir bir mesaja hələ cavab verməyib. Ona toxun.",
+  "learner_action": "Çatı oxuyur, Lamirin iki cavabını uyğun mesajlara bağlayır və cavabsız qalan mesajın balonuna toxunur.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Is this your cup?",
+   "Can I have your pen, please?",
+   "Tea?",
+   "No, thanks.",
+   "Yes, it is."
+  ],
+  "action_result": "“Can I have your pen, please?” balonu işıqlanır, Lamir yeni mesaj yazır: “Sure!”. “Tea?” seçilsə: Səhv (kind reply), izah: No, thanks. təklifə cavabdır. “Is this your cup?” seçilsə: Səhv (kind reply), izah: Yes, it is. Is this sualının cavabıdır.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline / ChatThread (çat balonları), PhotoCard (mesajdakı fincan şəkli), ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Hər cavabın hansı mesaja uyğun gəldiyini tap: təklif, “bu səninkidir?” sualı, yoxsa xahiş.",
+   "Hədəfləri azalt: “Is this your cup?” mesajı sönür, iki mesaj qalır.",
+   "Açar sözün mənası: No, thanks. — təklifi nəzakətlə qaytarmaq."
+  ],
+  "review_variant": {
+   "situation_az": "Tessa İloraya üç mesaj yazıb. İlora ikisinə cavab verib.\nCavabsız qalan mesaja toxun.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Is this your notebook?",
+    "Coffee or juice?",
+    "Water?",
+    "No, thanks.",
+    "Juice, please."
+   ],
+   "change": "adam (Tessa yazır, İlora cavab verir), fakt (mesajlar başqadır; cavabsız qalan Is this sualıdır; tələ: No, thanks. Water? təklifinə cavabdır)"
+  },
+  "reason": "Köhnə “Söhbət” cavab cütləşdirmə idi (match, Duolingo tipli). Cavabsız qalan rejimində öyrənən hər cavabı uyğun mesaja özü bağlamalıdır: Is this sualı — Yes, it is, təklif — No, thanks. Dərsdə oxu tapşırığı qalır (dərsdə 4 bacarıq, §8).",
+  "risk": "Kanal dəyişdi: üz-üzə söhbət çata çevrildi (u6d3_c09 ilə eyni yol). Kataloq cədvəlinə görə üz-üzə cavab Mini dialoq olardı, amma dərsdə danışıq artıq 3-dür və oxu qalmalıdır. Köhnə “Sure. Here you go.” cavabı düşür (çatda əşya verilmir), xahiş cavabsız qalan mesajdır. Cavabdan əvvəl səs yoxdur."
+ },
+ {
+  "id": "u6d1_c09",
+  "goal": "Təklifə “No, thanks.” cavabının nəzakətli imtina olduğunu eşidib anlamaq (water — yeni söz).",
+  "screen": "L1",
+  "mode": "L1.kime",
+  "skill": "listening",
+  "situation_az": "Sinidə bir stəkan su var, sini səndədir.\nİlora və Tessa danışır. Dinlə və stəkanı istəyənə ver.",
+  "learner_action": "Dörd qısa sətri dinləyir, su stəkanını istəyən adama (Tessa və ya İlora) verir və ya masada saxlayır; Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Tessa, water?",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "No, thanks.",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "Water?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Oh, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Stəkan İloranın qarşısına keçir, transkript açılır. Tessaya verilsə: Səhv (kind hearing), izah: Tessa “No, thanks.” dedi — nəzakətlə istəmir. Masada saxlanılsa: Səhv (kind hearing), izah: İlora “Oh, thanks!” dedi — istəyir.",
+  "new_audio": [],
+  "visual": "mövcud: PersonDot (adamlar), TableArt (stəkan), Dinlə/Yavaş, ResultPanel | yeni: Kimə? (give) lövhəsi, U6 səhər süfrəsi səhnəsi (maket)",
+  "komek": [
+   "İpucu: Hər təklifdən sonra cavaba qulaq as: kim istəyir, kim istəmir?",
+   "Hədəfləri azalt: masa yeri çıxır, iki adam qalır.",
+   "Mətni göstər: dörd sətir yazı ilə görünür (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Parkda piknikdir. Bir şüşə su səndədir.\nDinlə və suyu istəyənə ver.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "friend",
+     "text": "Water?",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "No, thanks.",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "Water?",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (ev → park), adam (Tessa İloraya, İlora Lamirə təklif edir), fakt (istəyən Lamirdir; hədəflər Tessa, İlora, Lamir)"
+  },
+  "reason": "Köhnə “Söhbəti tamamla” 3 variantdan seçim idi və situasiya cavabı verirdi (“Tessa su istəmir”). İndi öyrənən imtinanı və razılığı eşidib hərəkətlə göstərir: stəkanı istəyənə verir. Oxu → dinləmə (bölmə hədəfi dinləməni artırır, §8).",
+  "risk": "Köhnə yayındırıcılar (Sure. Here you go., No, it isn't.) düşür; cavab növləri c08-də (R1) yoxlanır. Tessanın İloraya su təklif etməsi əlavə sətirdir (mövcud friend səsi, 0 yeni). Təsadüfi düz şansı 1/3. water səsdə və transkriptdə qalır. “Mətni göstər” fərziyyə Q15."
+ },
+ {
+  "id": "u6d1_c10",
+  "goal": "Mesajla gələn seçim sualına istədiyin içkini yazmaq: Juice, please. (juice — yeni söz).",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Lamir kafedədir, sənə içki alacaq. O yazır.\nİstədiyin içki şəkildə görünür. Cavab yaz.",
+  "learner_action": "Lamirin mesajını oxuyur, fikir balonundakı içkini görür, klaviatura ilə cavab yazıb Göndər basır.",
+  "accepted": [
+   "Juice, please.",
+   "A juice, please.",
+   "Juice, thanks.",
+   "Juice, thank you.",
+   "Juice.",
+   "Can I have a juice, please?"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! I'm at the cafe. Coffee or juice?"
+  ],
+  "action_result": "Mesaj gedir, Lamir yazır: “OK! 👍”. “Yes, please.” → Səhv (kind reply): bu, seçim sualıdır. “Coffee, please.” → Situasiyaya uyğun deyil (kind situation): şəkildə şirədir. “Please, juice.” → Səhv (kind order), izah: təbii sıra Juice, please.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: fikir balonunda şirə stəkanı ikonu (kodla)",
+  "komek": [
+   "İpucu: Bu, seçim sualıdır. Hə/yox yazma: istədiyin içkinin adını yaz, sonda nəzakət sözü.",
+   "İlk söz: Juice",
+   "Nümunə və səs: Juice, please. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Tessa mağazadadır, sənə içki alacaq. O yazır.\nİstədiyin içki şəkildə görünür. Cavab yaz.",
+   "accepted": [
+    "Water, please.",
+    "Water, thanks.",
+    "Water, thank you.",
+    "Water."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! Juice or water?"
+   ],
+   "change": "adam (Lamir → Tessa), yer (kafe → mağaza), fakt (şirə → su)"
+  },
+  "reason": "Köhnə tapşırıq kafellərlə cümlə qurdururdu (Duolingo tipli). İndi mesaja özün yazırsan, kafel yoxdur. İstədiyin içki mətnlə yox, şəkillə verilir, ona görə situasiya cavabı vermir.",
+  "risk": "Köhnə situasiya “Sən şirə istəyirsən” deyirdi; indi şəkil verir (AGENTS 21). Bölmə 6-da söz bankı yoxdur (yalnız U1–U2, fərziyyə Q20). Qısa “Juice.” də qəbul olunur (köhnə qayda kimi). Mesajda səs yoxdur."
+ },
+ {
+  "id": "u6d1_c11",
+  "goal": "Təklifi nəzakətlə rədd etmək: No, thanks. (quru “No.” yox).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Tessa qəhvə tökür və sənə də təklif edir.\nSənin fincanın doludur. Nəzakətlə cavab ver.",
+  "learner_action": "Tessanın təklifini dinləyir və mikrofonla nəzakətlə imtina edir.",
+  "accepted": [
+   "No, thanks.",
+   "No, thank you.",
+   "No, thanks, Tessa."
+  ],
+  "partner_lines": [
+   {
+    "role": "friend",
+    "text": "Coffee?",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Tessa qəhvədanı geri qoyur: “OK!”. “No.” → Səhv (kind polite): tək No quru səslənir. “No, thank.” → Səhv (kind missing): thanks-in sonunda s var. “Yes, please.” → Situasiyaya uyğun deyil: fincanın doludur. “No, I don't.” → Səhv (kind reply): bu, başqa sualın cavabıdır.",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, HoldToTalk, VoiceOrb, ResultPanel | yeni: U6 səhər süfrəsi (dolu fincan, qəhvədan; kodla, maket)",
+  "komek": [
+   "İpucu: Tək “yox” quru səslənir. Sonuna təşəkkür əlavə et.",
+   "İlk söz: No",
+   "Nümunə və səs: No, thanks. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Ofisdə həmkarın sənə şirə təklif edir.\nSən şirə istəmirsən. Nəzakətlə cavab ver.",
+   "accepted": [
+    "No, thanks.",
+    "No, thank you."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Juice?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Tessa → adsız həmkar qadın), yer (ev → ofis), fakt (qəhvə → şirə)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "İlora mağazadadır, sənə yazır.\nSənə heç nə lazım deyil. Nəzakətlə cavab yaz.",
+   "accepted": [
+    "No, thanks.",
+    "No, thank you."
+   ],
+   "shown_english": [
+    "Water?"
+   ]
+  },
+  "reason": "Köhnə də səslə cavab idi. Üz-üzə təklif → Danış, Cavab ver. Hazır cümlə ekranda yoxdur, situasiya yalnız ehtiyacı verir (fincan doludur).",
+  "risk": "Köhnə səs strangerF idi (danışan Tessa), friend-də “Juice?” yoxdur. Yeni səs yazmamaq üçün mövcud friend “Coffee?” götürüldü: fakt şirə → qəhvə (bu, Tessanın təklifidir, öz seçimi deyil; fərziyyə Q5 pozulmur; Q14 yeni səssiz həll olundu). Köhnə review-da İloranın sətri strangerF idi: review adsız həmkar oldu. Proxy olmadan Yoxlanmadı ola bilər, yazılı yol var. fərziyyə Q1."
+ }
+]

@@ -1,0 +1,581 @@
+[
+ {
+  "id": "u2d2_c03",
+  "goal": "“What's your phone number?” sualını eşidib telefon nömrəsinin istəndiyini anlamaq (adı və ya telefonun özü yox).",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Kursda fasilədir. Bir oğlan sənə yaxınlaşır.\nDinlə və ona lazım olan şeyə toxun.",
+  "learner_action": "Oğlanın sualını dinləyir (mətn gizlidir, təkrar və Yavaş pulsuzdur), masadakı üç əşyadan — ad nişanı, telefon, nömrəli vizit kartı — birinə toxunub Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "Hi! What's your phone number?",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Vizit kartı oğlana keçir, o “Thanks!” deyir, sonra sualın transkripti açılır. Ad nişanına toxunsa: “Səsdə name yox, phone number var.” Telefona toxunsa: “O, telefonu yox, nömrəni soruşur.” (kind hearing).",
+  "new_audio": [],
+  "visual": "mövcud: u2/word-phone-number fonu (kurs), SceneSpots toxunma nöqtələri, strangerM kartı, SoundButton/SlowButton | yeni: masada 3 əşya ikonu (ad nişanı, telefon, rəqəmli vizit kartı), kodla",
+  "komek": [
+   "İpucu: Sualın sonundakı iki sözə qulaq as.",
+   "Hədəfləri azalt: ad nişanı sönür, telefon və vizit kartı qalır.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Ofisdə yeni iş yoldaşın yanına gəlir.\nDinlə və ona lazım olan şeyə toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Excuse me, what's your phone number?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (oğlan → qadın iş yoldaşı), yer (kurs → ofis), nəzakətli başlanğıc (Excuse me)"
+  },
+  "reason": "Köhnə 'Dinlə və anla' 3 mənalı variantdan seçim idi (Duolingo tipli). Kataloq §4: anlama + səs → Dinlə və et. Məna indi hərəkətlə göstərilir: lazım olan əşya verilir; yayındırıcılar köhnə səhv variantlarıdır (ad, telefonun özü).",
+  "risk": "3 hədəf: təsadüfi tapma 1/3 (kataloq: ≥3, ideal 4). Vizit kartında yalnız rəqəmlər var, ingiliscə yazı yoxdur. fərziyyə Q15 (Mətni göstər)."
+ },
+ {
+  "id": "u2d2_c04",
+  "goal": "Mesajda telefon nömrəsini düz söz sırası ilə soruşmaq (“phone number”, “number phone” yox).",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Kursun yeni üzvü sənə yazdı.\nOna zəng etmək istəyirsən, nömrəsi səndə yoxdur.",
+  "learner_action": "Qızın mesajını oxuyur və klaviatura ilə (kafel yoxdur) cavab mesajı yazıb Göndər basır.",
+  "accepted": [
+   "What's your phone number?",
+   "Hi! What's your phone number?",
+   "Hello! What's your phone number?",
+   "You too! What's your phone number?",
+   "What's your number?"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! Nice to meet you!"
+  ],
+  "action_result": "Mesaj göndərilir, qız nömrəsini yazır: “050 321 45 67 🙂” (yalnız mətn, səs yoxdur).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Azərbaycancada “telefon nömrəsi” necə sıralanır? İngiliscə də elədir.",
+   "İlk söz: What's",
+   "Söz bankı (U2, Kömək 3, fərziyyə Q20): What's / your / phone / number / name / my / ?",
+   "Nümunə və səs: What's your phone number? (boy səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "İdman zalında tanış olduğun qız sənə yazdı.\nOna zəng etmək istəyirsən, nömrəsi səndə yoxdur.",
+   "accepted": [
+    "What's your phone number?",
+    "Hi! What's your phone number?",
+    "Hello! What's your phone number?",
+    "What's your number?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! 👋"
+   ],
+   "change": "adam və yer (kurs → idman zalı), başqa gələn mesaj"
+  },
+  "reason": "Köhnə 'Sualı qur' söz kafelləri ilə idi (brif: kafel yoxdur). Kanal mesajdır → Yaz, Cavab yaz. Söz sırası məqsədi qalır: sərbəst yazıda “number phone” səhvi tutulur; kafellər yalnız Kömək 3-də söz bankıdır.",
+  "risk": "“What's your number phone?” → səhv (kind order); “What's my phone number?” → səhv (kind possessive). “What's your number?” təbii və düzdür (askPhone goal qəbul edir), neytral qeyd: “Dərsin ifadəsi: What's your phone number?”. Köhnə rule exact idi, indi bir az genişdir. fərziyyə Q20 (söz bankı)."
+ },
+ {
+  "id": "u2d2_c06",
+  "goal": "“What's your phone number?” sualına öz nömrəsini It's ilə rəqəm-rəqəm səslə demək.",
+  "screen": "S1",
+  "mode": "S1.ozun",
+  "skill": "speaking",
+  "situation_az": "Kursda yoldaşın səninlə əlaqə saxlamaq istəyir.\nDinlə və cavab ver (istəsən, uydurma nömrə).",
+  "learner_action": "Oğlanın sualını dinləyir və mikrofonla öz (və ya uydurma) nömrəsini rəqəm-rəqəm deyir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "It's zero five zero, three two one, four five, six seven.",
+   "It's zero five five, two eight one, four zero, nine six.",
+   "My phone number is zero seven zero, one two three, four five, six seven.",
+   "Zero five zero, three two one, four five, six seven.",
+   "It's 050 321 45 67."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "What's your phone number?",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Oğlan nömrəni telefonuna yazır (ekranında rəqəmlər bir-bir görünür) və “Thanks!” deyir; sonra onun sualının mətni açılır.",
+  "new_audio": [],
+  "visual": "mövcud: u2/word-its-number fonu, strangerM kartı, HoldToTalk | yeni: oğlanın telefon ekranında rəqəmlərin yazılması (kodla)",
+  "komek": [
+   "İpucu: Əvvəl qısa başlanğıc sözü de, sonra rəqəmləri bir-bir.",
+   "İlk söz: It's",
+   "Nümunə və səs: It's zero five zero, three two one, four five, six seven. (narrator səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Ofisdə yeni iş yoldaşın səninlə əlaqə saxlamaq istəyir.\nDinlə və cavab ver (istəsən, uydurma nömrə).",
+   "accepted": [
+    "It's zero five zero, three two one, four five, six seven.",
+    "It's oh five five, two one nine, oh three, eight eight.",
+    "My phone number is zero seven zero, one two three, four five, six seven.",
+    "Zero five zero, three two one, four five, six seven."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Excuse me, what's your phone number?",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (kurs → ofis), adam (kurs yoldaşı → iş yoldaşı), nəzakətli sual (Excuse me)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kurs yoldaşın sənə mesaj yazdı.\nCavab yaz (istəsən, uydurma nömrə).",
+   "accepted": [
+    "It's 050 321 45 67.",
+    "050 321 45 67",
+    "It's oh five oh, three two one, four five, six seven.",
+    "My phone number is 055 281 40 96."
+   ],
+   "shown_english": [
+    "Hi! What's your phone number?"
+   ]
+  },
+  "reason": "Köhnə tapşırıq artıq səsli cavab idi. Öz məlumatı (istənilən nömrə) olduğu üçün Danış → Özün haqqında; pattern istənilən 7–15 rəqəmi qəbul edir.",
+  "risk": "Proxy olmadan Yoxlanmadı (yazılı yol açıqdır). “My phone is” → səhv (kind literal), “number phone” → səhv (kind order). İki-iki oxunuş (fifty) öyrədilməyib → tanınmasa Yoxlanmadı. “oh” növbəti kartda (c07) öyrədilir: əsas versiyanın nümunələrində yoxdur, pattern isə qəbul edir. fərziyyə Q1 (yazılı əkiz)."
+ },
+ {
+  "id": "u2d2_c08",
+  "goal": "Deyilən telefon nömrəsini (“oh” = 0 daxil) rəqəm-rəqəm eşidib yığmaq.",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Kurs yoldaşın sənə nömrəsini deyir.\nDinlə və onu telefonuna yığ.",
+  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuzdur), rəqəm klaviaturası ilə 10 rəqəmi kontakt sahəsinə yığır və Yoxla basır.",
+  "accepted": [
+   "0552814096"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "It's zero five five, two eight one, four oh, nine six.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Kontakt yadda saxlanır (✓), transkript açılır. Səhv yığılan rəqəmlər cavabdan sonra qırmızı, düz nömrə 0552814096 göstərilir (kind hearing).",
+  "new_audio": [],
+  "visual": "mövcud: PhoneKeypad (TaskScreens.tsx:1270), SoundButton, SlowButton, u2/word-oh fonu | yeni: yoxdur",
+  "komek": [
+   "İpucu: Hər rəqəmi eşidən kimi bas; “ou” səsi də bir rəqəmdir.",
+   "Hədəfləri azalt: ilk 3 rəqəm (055) hazır yazılır.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "İdman zalının qəbulu zəng edib nömrəsini deyir.\nDinlə və onu telefonuna yığ.",
+   "accepted": [
+    "0703391025"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "It's zero seven oh, three three nine, one oh, two five.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (kişi → qadın), yer (kurs → idman zalı, telefon zəngi), fakt (başqa nömrə)"
+  },
+  "reason": "Köhnə 'Nömrəni yığ' artıq hərəkətdir (rəqəm klaviaturası). Dinlə və et → Qeyd et; bacarıq dinləmə qalır.",
+  "risk": "Rəqəm hissəsi: L1 bu hissədə 2/4 (fərziyyə Q3, ≤50%). Qismən yoxdur (partialOpts keypad üçün bağlıdır). fərziyyə Q15."
+ },
+ {
+  "id": "u2d2_c16",
+  "goal": "“Is that right?” yoxlama sualını eşidib onu nömrə deməkdən (It's) və nömrə soruşmaqdan ayırmaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Kursda fasilədə üç yoldaş nömrə mübadiləsi edir.\nKim yazdığı nömrəni yoxlayır? Dinlə və ona toxun.",
+  "learner_action": "Üç nəfərin sözünü dinləyir (hər birinin ▶ düyməsi var, mətn gizlidir), yazdığı nömrəni yoxlayan adama toxunub Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "It's zero five one, four four two, three eight, nine six.",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Zero five one, four four two, three eight, nine six. Is that right?",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "What's your phone number?",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Yoxlayan oğlan (qonaq) işıqlanır, İlora başını tərpədib 👍 göstərir (səssiz); üç sətrin transkripti açılır. İloraya toxunsa: “O, öz nömrəsini deyir.” Lamirə toxunsa: “O, nömrəni soruşur.” (kind hearing).",
+  "new_audio": [],
+  "visual": "mövcud: PersonDot avatarları (NewTaskScreens.tsx:22), SoundButton, SlowButton, u2/word-is-that-right fonu | yeni: əllərində telefon olan üç nəfərlik kurs fasiləsi səhnəsi (U2 mövzu səhnəsi, kodla, əvvəl maket)",
+  "komek": [
+   "İpucu: Nömrədən sonra gələn qısa suala qulaq as.",
+   "Hədəfləri azalt: nömrə soruşan sönür, iki nəfər qalır.",
+   "Mətni göstər: üç sətrin transkripti açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "İdman zalında üç nəfər nömrə mübadiləsi edir.\nKim yazdığı nömrəni yoxlayır? Dinlə və ona toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "It's zero five five, two one nine, zero three, eight eight.",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "055 219 03 88? Is that right?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Excuse me, what's your phone number?",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Yes, that's right.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (üç yeni danışan, yoxlayan indi Lamirdir), yer (kurs → idman zalı), fakt (başqa nömrə); düz cavabdan sonra təsdiq də eşidilir"
+  },
+  "reason": "Köhnə 'Dinlə və anla' 3 mənalı variantdan seçim idi. Dinlə və et → Tap: eyni rəqəmləri iki nəfər deyir, yalnız biri yoxlama sualı verir; öyrənən səsə görə adamı tapır. Köhnə yayındırıcı (nömrəni soruşur) qalır.",
+  "risk": "“Yes, that's right.” bu kartda hələ öyrədilməyib (c11 sonradır), ona görə əsas versiyada reaksiya səssizdir (👍). Növbəti c10 oxuda oxşar funksiyaları işlədir, amma hərəkət başqadır (kart paylamaq). 3 hədəf: təsadüfi 1/3. fərziyyə Q15."
+ },
+ {
+  "id": "u2d2_c10",
+  "goal": "Yazılı mesajlarda “What's your phone number?”, “Is that right?” və “Thanks!” cümlələrinin nə istədiyini anlamaq.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Kursdan sonra üç yoldaşın sənə yazıb.\nOxu: kimə nömrə kartını, kimə ✔️ göndərirsən?",
+  "learner_action": "Üç qısa mesajı oxuyur və iki kartı — öz nömrə kartını (050 321 45 67) və ✔️ — düz adamlara sürükləyir; üçüncü adam heç nə almır. Sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Hi! What's your phone number?",
+   "050 321 45 67? Is that right?",
+   "Thanks! 🙂"
+  ],
+  "action_result": "Lamir kartı alır və yalnız cavabdan sonra səslə “Thanks!” deyir, İlora 👍 göndərir. Kartı İloraya versə: “O, nömrəni artıq yazıb, yoxlayır.” ✔️-ü Tessaya versə: “O, sadəcə təşəkkür edir.” (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (TaskScreens.tsx:161), PersonDot avatarları (Lamir, İlora, Tessa) | yeni: give lövhəsi (2 kart → 3 adam), nömrə kartı və ✔️ ikonları",
+  "komek": [
+   "İpucu: Kim səndən nəsə istəyir, kim sadəcə təşəkkür edir?",
+   "Hədəfləri azalt: heç nə istəməyən adam sönür.",
+   "Açar sözün mənası: right — düz."
+  ],
+  "review_variant": {
+   "situation_az": "Ofisdə üç iş yoldaşın sənə yazıb.\nOxu: kimə nömrə kartını, kimə ✔️ göndərirsən?",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "Excuse me, what's your phone number?",
+    "070 339 10 25? Is that right?",
+    "Yes, that's right. Thanks!"
+   ],
+   "change": "adam və yer (kurs → ofis), fakt (nömrə 070 339 10 25); yayındırıcı indi təsdiq cümləsidir (eyni “right” sözü ilə)"
+  },
+  "reason": "Köhnə 'Kim nə dedi?' tərcümə cütləşdirməsi idi (qadağan). Oxu və et → Kimə?: mesajı oxuyub adama lazım olanı verir. Bir mesaj heç nə istəmir, ona görə söz tanımaq kifayət etmir, funksiyanı anlamaq lazımdır.",
+  "risk": "İloranın mesajındakı nömrə sənin kartınla eynidir: kartı ona vermək təbii səhvdir (səbəbli yayındırıcı). Təsadüfi düz paylama 1/6. “You're welcome” cütü (spiral, Bölmə 1) burada yoxdur. Cavabdan əvvəl səs yoxdur (oxu qalır)."
+ },
+ {
+  "id": "u2d2_c12",
+  "goal": "Nömrəni yoxlayan mesaja “Yes, that's right.” ilə yazılı təsdiq vermək.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Kurs yoldaşın nömrəni yazıb sənə göndərdi.\nKartındakı nömrə ilə tutuşdur və cavab yaz.",
+  "learner_action": "Ekrandakı “Sənin nömrən” kartını (050 321 45 67) qızın mesajı ilə tutuşdurur, klaviatura ilə cavab yazıb göndərir.",
+  "accepted": [
+   "Yes, that's right.",
+   "Yes, that's right!",
+   "That's right.",
+   "Yes, that's right. Thanks!",
+   "Yes, that's right. Thank you!"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "050 321 45 67? Is that right?"
+  ],
+  "action_result": "Mesaj gedir, qız “👍” göndərir və kontaktı yadda saxlayır (ekranda ✓).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: “Sənin nömrən” kartı (yalnız rəqəmlər, kodla)",
+  "komek": [
+   "İpucu: Nömrələr eynidir. Onun sualındakı son sözlə razılıq bildir.",
+   "İlk söz: Yes",
+   "Söz bankı (U2, Kömək 3, fərziyyə Q20): Yes / that's / right / is / name / .",
+   "Nümunə və səs: Yes, that's right. (girl səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "İdman zalının qəbulu nömrəni yazıb sənə göndərdi.\nKartındakı nömrə ilə tutuşdur və cavab yaz.",
+   "accepted": [
+    "Yes, that's right.",
+    "Yes, that's right!",
+    "That's right.",
+    "Yes, that's right. Thank you!"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "055 219 03 88? Is that right?"
+   ],
+   "change": "adam və yer (kurs → idman zalının qəbulu), fakt (nömrə 055 219 03 88)"
+  },
+  "reason": "Köhnə tapşırıq artıq mesaja yazılı cavab idi → Yaz, Cavab yaz. Situasiyadan “Nömrə düzdür” çıxarıldı (cavabın tərcüməsinə yaxın idi, AGENTS 21); fakt indi kartda görünür.",
+  "risk": "Yalnız “Yes.” → səhv (kind reply, köhnə variant: tam cavab ver). Rədd cavabı → kind situation (nömrələr eynidir). confirmYes goal “Yes, it is.” də qəbul edir. Polyarlıq (kartdakı nömrə fərqli → “No. It's + nömrə”) texniki olaraq öyrədilmiş sözlərlə mümkündür, amma review məqsəd cümləsini (təsdiq) saxlayır; dəyişən adam, yer və nömrədir."
+ },
+ {
+  "id": "u2d2_c15",
+  "goal": "Eşitdiyi nömrəni təkrar edib “Is that right?” ilə üz-üzə yoxlamaq.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Kurs yoldaşın nömrəsini dedi, sən qeyd etdin.\nSəhv yazmamısan? Onun özü ilə yoxla.",
+  "learner_action": "Oğlanın nömrəsini dinləyir, öz qeydinə (055 219 03 88) baxır, mikrofonla nömrəni təkrar edib yoxlama sualı verir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "Zero five five, two one nine, zero three, eight eight. Is that right?",
+   "Oh five five, two one nine, oh three, eight eight. Is that right?",
+   "055 219 03 88? Is that right?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "It's zero five five, two one nine, zero three, eight eight.",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Yes, that's right.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Oğlan “Yes, that's right.” deyib başını tərpədir; qeyddə nömrənin yanında ✓ görünür, onun sətrinin mətni açılır.",
+  "new_audio": [],
+  "visual": "mövcud: u2/word-is-that-right fonu, strangerM kartı, HoldToTalk | yeni: öyrənənin telefon qeydi kartı (055 219 03 88, kodla)",
+  "komek": [
+   "İpucu: Əvvəl qeyd etdiyin rəqəmləri de, sonra qısa yoxlama sualını ver.",
+   "İlk söz: Zero",
+   "Nümunə və səs: 055 219 03 88? Is that right? (narrator səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "İdman zalında məşqçi nömrəsini dedi, sən qeyd etdin.\nSəhv yazmamısan? Onun özü ilə yoxla.",
+   "accepted": [
+    "Zero seven oh, three three nine, one oh, two five. Is that right?",
+    "Oh seven oh, three three nine, one oh, two five. Is that right?",
+    "070 339 10 25? Is that right?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "It's zero seven oh, three three nine, one oh, two five.",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Yes, that's right!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam və yer (kurs yoldaşı → idman zalında məşqçi), fakt (başqa nömrə)"
+  },
+  "written_twin": {
+   "mode": "W1.ilk",
+   "situation_az": "Kurs yoldaşın nömrəsini zəngdə dedi, sən qeyd etdin.\nSəhv yazmamısan? Ona mesajla yoxla.",
+   "accepted": [
+    "055 219 03 88? Is that right?",
+    "Hi! 055 219 03 88? Is that right?",
+    "Zero five five, two one nine, zero three, eight eight. Is that right?"
+   ],
+   "shown_english": []
+  },
+  "reason": "Köhnə tapşırıq artıq səsli idi: tərəf-müqabil nömrəsini deyir, öyrənən cavab verir → Danış, Cavab ver. Situasiyadan “düz olduğunu soruş” çıxarıldı (Is that right?-in tərcüməsi idi); indi ehtiyac verilir: səhv yazmısan?",
+  "risk": "Nömrəsiz yalnız “Is that right?” köhnə pattern-də qəbul idi; V2-də parts [nömrə, yoxlama] → “Bir hissə qaldı: nömrəni də de”. Nömrə zero/oh ilə və rəqəmlə qəbul. Proxy olmadan Yoxlanmadı. fərziyyə Q1 (yazılı əkiz W1.ilk: mesaj kanalında söhbəti öyrənən açır)."
+ },
+ {
+  "id": "u2d2_c13",
+  "goal": "Mesajla nömrə soruşmaq və alınan nömrəni “Is that right?” ilə yazılı yoxlamaq (iki mesaj).",
+  "screen": "W1",
+  "mode": "W1.iki",
+  "skill": "writing",
+  "situation_az": "Kursun yeni üzvü sənə 👋 göndərib.\n1-ci mesajda nömrəsini soruş, 2-cidə yazdığını yoxla.",
+  "learner_action": "Birinci sahəyə nömrə sualını yazıb göndərir; oğlan nömrəsini yazanda ikinci sahəyə həmin nömrəni təkrar edib yoxlama sualı yazır.",
+  "accepted": [
+   "What's your phone number?",
+   "Hi! What's your phone number?",
+   "050 321 45 67? Is that right?",
+   "Zero five zero, three two one, four five, six seven. Is that right?"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! 👋",
+   "050 321 45 67"
+  ],
+  "action_result": "Birinci mesajdan sonra oğlan “050 321 45 67” yazır; ikinci mesajdan sonra “👍” göndərir, kontakt yadda saxlanır.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (thread + pills 'Bu gün · 18:40', '18:41'), iki Field (TwoTask) | yeni: yoxdur",
+  "komek": [
+   "İpucu: 1-ci mesaj sualdır; 2-cidə onun nömrəsini təkrar et və qısa yoxlama sualı ver.",
+   "İlk söz: What's (1-ci mesaj), 050 (2-ci mesaj)",
+   "Söz bankı (U2, Kömək 3, fərziyyə Q20): What's / your / phone / number / Is / that / right / name / ?",
+   "Nümunə və səs: What's your phone number? (boy, mövcud) və 050 321 45 67? Is that right? (girl, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "İdman zalının yeni üzvü sənə 👋 göndərib.\n1-ci mesajda nömrəsini soruş, 2-cidə yazdığını yoxla.",
+   "accepted": [
+    "What's your phone number?",
+    "Hi! What's your phone number?",
+    "055 742 18 90? Is that right?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! 👋",
+    "055 742 18 90"
+   ],
+   "change": "adam və yer (kurs → idman zalı), fakt (nömrə 055 742 18 90)"
+  },
+  "reason": "Köhnə 'İki mesaj yaz' artıq yazılı istehsaldır → Yaz, İki mesaj. Mesaj kanalı qalır; iki funksiya (soruş + yoxla) bir tapşırıqdır.",
+  "risk": "İkinci sahədə nömrəsiz yalnız “Is that right?” köhnə pattern-də qəbul idi; burada da qəbul qalır (sahənin məqsədi yalnız yoxlamaqdır). “number phone” → səhv (kind order). Gələn mesajlar səslənmir (check-written-quotes)."
+ },
+ {
+  "id": "u2d2_c14",
+  "goal": "Üz-üzə nömrə mübadiləsində nömrəsini demək və yoxlama sualına “Yes, that's right.” ilə təsdiq vermək.",
+  "screen": "S3",
+  "mode": "S3.budaq",
+  "skill": "speaking",
+  "situation_az": "Kursda Lamir yanına gəlir. Nömrən rol kartındadır.\nOnunla danış.",
+  "learner_action": "İki növbəli söhbət: 1) Lamirin sualına kartdakı nömrəni (051 442 38 96) rəqəm-rəqəm deyir; 2) Lamir nömrəni oxuyub yoxlayanda təsdiq edir. Hər növbə mikrofonla (və ya yazaraq).",
+  "accepted": [
+   "It's zero five one, four four two, three eight, nine six.",
+   "It's oh five one, four four two, three eight, nine six.",
+   "Zero five one, four four two, three eight, nine six.",
+   "Yes, that's right.",
+   "That's right.",
+   "Yes, that's right. Thanks!"
+  ],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "What's your phone number?",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Zero five one, four four two, three eight, nine six. Is that right?",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Lamir hər növbədən sonra davam edir; sonda “Thanks!” deyib nömrəni yadda saxlayır (ekranda ✓). Balonların mətni növbədən sonra açılır.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline / LiveChat lenti, HoldToTalk, Lamir kartı | yeni: rol kartı (📞 051 442 38 96), növbə göstəricisi (S3 ortaq UI)",
+  "komek": [
+   "İpucu: 1-ci növbədə kartdakı rəqəmləri bir-bir de; 2-cidə onun sualına razılıq bildir.",
+   "İlk söz: It's (1-ci növbə), Yes (2-ci növbə)",
+   "Nümunə və səs: It's zero five one, four four two, three eight, nine six. və Yes, that's right. (girl səsi, hər ikisi mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Ofisdə yeni iş yoldaşı yanına gəlir.\nNömrən rol kartındadır. Onunla danış.",
+   "accepted": [
+    "It's zero five five, two one nine, zero three, eight eight.",
+    "It's oh five five, two one nine, oh three, eight eight.",
+    "Zero five five, two one nine, zero three, eight eight.",
+    "Yes, that's right.",
+    "That's right.",
+    "Yes, that's right. Thank you!"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Excuse me, what's your phone number?",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Zero five five, two one nine, oh three, eight eight. Is that right?",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Lamir → iş yoldaşı), yer (kurs → ofis), fakt (nömrə 055 219 03 88)"
+  },
+  "written_twin": {
+   "mode": "W1.iki",
+   "situation_az": "Lamir sənə yazır. Nömrən kartdadır.\nOna cavab ver, sonra onun yoxlamasına da cavab yaz.",
+   "accepted": [
+    "It's 051 442 38 96.",
+    "051 442 38 96",
+    "Yes, that's right.",
+    "That's right."
+   ],
+   "shown_english": [
+    "What's your phone number?",
+    "051 442 38 96? Is that right?"
+   ]
+  },
+  "reason": "Köhnə 'Söhbəti tamamla' boşluğa 3 variantdan söz seçmək idi (qadağan). Söhbət üz-üzədir (kataloq §4: danışıq kanalı, 2–3 növbə → Mini dialoq). Hissənin sonunda bütün mübadilə iki növbədə canlı deyilir; Lamirin üç sətri mövcuddur.",
+  "risk": "Bacarıq oxudan danışığa keçir (U2 hədəfi: danışıq 25→32, oxu 30→27). Lamirin yoxlama sətri sabit nömrədir, ona görə nömrə rol kartında verilir (öz nömrəsi yox); başqa nömrə deyilsə → situasiyaya uyğun deyil (kind situation), söhbət kanonik şaxə ilə davam edir. “Sorry?” → sətir yavaş təkrarlanır. Proxy: 2 sorğu. Hissədə yeganə Mini dialoq. fərziyyə Q1 (yazılı əkiz W1.iki)."
+ }
+]

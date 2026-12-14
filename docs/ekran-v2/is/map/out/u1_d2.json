@@ -1,0 +1,427 @@
+[
+ {
+  "id": "d2_c08",
+  "goal": "Salama cavab verib özünü I'm ilə səslə təqdim etmək (salam + ad).",
+  "screen": "S1",
+  "mode": "S1.ozun",
+  "skill": "speaking",
+  "situation_az": "Kursda Lamir sənə yaxınlaşır.\nO, sənin adını hələ bilmir.\nSalamına cavab ver və özünü tanıt.",
+  "learner_action": "Lamirin salamını dinləyir, mikrofonu basıb salam verir və öz adını (həqiqi və ya uydurma) deyir; və ya 'Yazaraq cavab ver'.",
+  "accepted": [
+   "Hello! I'm [ad]",
+   "Hi! I'm [ad]",
+   "Hello! I am [ad]",
+   "Hi! I am [ad]",
+   "Hello, Lamir! I'm [ad]",
+   "Hi, Lamir! I'm [ad]"
+  ],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "Hello!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Lamir gülümsəyib əl sıxır, onun sətrinin mətni (Hello!) açılır. Yalnız salam və ya yalnız ad deyilsə: Bir hissə qaldı, öyrənən qalan hissəni deyir.",
+  "new_audio": [],
+  "visual": "mövcud: d2/new-friend səhnəsi, SituationCard + Lamir avatarı | yeni: 'Özünü dinlə' paneli (bütün S1 üçün ortaq)",
+  "komek": [
+   "İpucu: Əvvəl salam, sonra adın.",
+   "İlk söz: Hello",
+   "Nümunə və səs: Hello! I'm [ad] (narrator, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "S1",
+   "mode": "S1.ozun",
+   "skill": "speaking",
+   "situation_az": "Ziyafətdə İlora sənə yaxınlaşır.\nO, sənin adını hələ bilmir.\nSalamına cavab ver və özünü tanıt.",
+   "accepted": [
+    "Hi! I'm [ad]",
+    "Hello! I'm [ad]",
+    "Hi! My name is [ad]",
+    "Hello! My name is [ad]",
+    "Hi! I am [ad]",
+    "Hi, Ilora! I'm [ad]",
+    "Hi, Ilora! My name is [ad]"
+   ],
+   "partner_lines": [
+    {
+     "role": "girl",
+     "text": "Hi!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam: Lamir → İlora; yer: kurs → ziyafət (d8/party); fakt: Hello → Hi"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "İlora sənə çatda yazdı.\nO, sənin adını bilmir. Cavab yaz və özünü tanıt.",
+   "accepted": [
+    "Hi! I'm [ad]",
+    "Hello! I'm [ad]",
+    "Hi! My name is [ad]",
+    "Hello! My name is [ad]",
+    "Hi, Ilora! I'm [ad]"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! 👋"
+   ]
+  },
+  "reason": "Köhnə 'Özünü səslə təqdim et' üz-üzə danışıqdır, S1-də qalır. Öz adını demək → Özün haqqında rejimi (istənilən ad qəbul olunur); iki hissəli cavab (salam + ad). Bu kartda hələ yalnız I'm öyrədilib, ona görə My name is qəbul siyahısında yoxdur.",
+  "risk": "Köhnə kartda nümunə ekranda idi (modelOnScreen, early qaydası); V2-də ekranda hazır cümlə yoxdur, nümunə Kömək 3-dədir — ilk istehsal çətin ola bilər. Proxy olmadan nəticə Yoxlanmadı, yazılı yol var. Ad İlk söz vermir. fərziyyə Q1 (yazılı əkiz), Q2."
+ },
+ {
+  "id": "d2_c04",
+  "goal": "I am / I'm / My name is cümləsində yazanın öz adını dediyini anlamaq (I ilə am gəlir).",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Kursun qrup çatına 3 tanımadığın nömrə yazdı.\nMesajları oxu, hər nömrəni öz adı ilə saxla.",
+  "learner_action": "Üç mesajı oxuyur və Ali, Lamir, Ilora ad kartlarını müvafiq nömrələrə sürüşdürür, sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! I am Ali.",
+   "Hello, Ali! My name is Lamir.",
+   "Hi, Lamir! I'm Ilora.",
+   "Ali",
+   "Lamir",
+   "Ilora"
+  ],
+  "action_result": "Nömrələr adla saxlanır, çatda adlar görünür. 2-ci və ya 3-cü nömrəyə salamdakı ad verilsə: Səhv (kind meaning), izah: salamdakı ad başqasınındır, I am / I'm / My name is-dən sonra gələn ad yazanın özünündür.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (TaskScreens.tsx:161), kontakt nişanları | yeni: give lövhəsi (ad kartını nömrəyə sürüşdürmək, ortaq ActEngine)",
+  "komek": [
+   "İpucu: Bir mesajda iki ad ola bilər. Yazanın özü hansıdır?",
+   "Hədəfləri azalt: 1-ci nömrə artıq adla saxlanır, 2 kart və 2 nömrə qalır.",
+   "Açar sözün mənası: I am / I'm — mən; My name is — mənim adım"
+  ],
+  "review_variant": {
+   "screen": "R1",
+   "mode": "R1.kime",
+   "skill": "reading",
+   "situation_az": "İdman klubunun çatına 3 yeni nömrə yazdı.\nMesajları oxu, hər nömrəni öz adı ilə saxla.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Hello! My name is Ilora.",
+    "Hi, Ilora! I am Lamir.",
+    "Hello, Lamir! I'm Ali.",
+    "Ali",
+    "Lamir",
+    "Ilora"
+   ],
+   "change": "yer: kurs çatı → idman klubu çatı; fakt: adların və formaların yeri dəyişdi"
+  },
+  "reason": "'Sözü tamamla' (3 variantdan bir boşluq) qadağandır. Məqsəd — I + am cümləsinin 'mən' haqqında olduğunu tanımaq — real işə çevrilir: tanımadığın nömrələri adla saxlamaq. Salamdakı ad (Hello, Ali!) yayındırıcıdır, ona görə yalnız I am / I'm / My name is-i anlayan düz saxlayır. Oxu qalır (hissədə 4-cü ekran).",
+  "risk": "Köhnə qız səsi (Hi! I am [ad]) işlənmir: Oxu ekranında cavabdan əvvəl səs olmur. Boşluqdakı 'am'-ı seçmək yerinə formanı anlamaq yoxlanır; I is / I my səhvini istehsalda d2_c03 və d2_c10 tutur. Təsadüfi düz paylama 1/6. 'Ali' adı bu dərsdə məlum addır (check-taught)."
+ },
+ {
+  "id": "d2_c03",
+  "goal": "Adını My name is ilə düz yazmaq: is buraxılmır, I yox My işlənir.",
+  "screen": "W1",
+  "mode": "W1.sekil",
+  "skill": "writing",
+  "situation_az": "Profil şəklini kursun qrup çatına göndərirsən.\nŞəklin altına yaz ki, hamı səni tanısın.",
+  "learner_action": "Şəklin altındakı sahəyə özünü tanıdan bir cümlə yazır və Göndər basır.",
+  "accepted": [
+   "My name is [ad]",
+   "Hi! My name is [ad]",
+   "Hello! My name is [ad]",
+   "I'm [ad]",
+   "Hi! I'm [ad]",
+   "Hello! I'm [ad]",
+   "I am [ad]",
+   "Hi! I am [ad]"
+  ],
+  "partner_lines": [],
+  "shown_english": [],
+  "action_result": "Şəkil yazı ilə çata düşür, qrupdan 👋 😊 reaksiyaları gəlir (yalnız emoji, səs yoxdur). 'My name [ad]' → Səhv (kind be, is hədəfdir); 'I name is [ad]' → Səhv (kind possessive). I'm ilə yazsa düz, neytral qeyd: 'Dərsin ifadəsi: My name is'.",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard (W1.sekil), Field, ResultPanel | yeni: profil şəkli üçün sadə avatar silueti (kodla)",
+  "komek": [
+   "İpucu: Azərbaycanca '-dır' şəkilçidir, ingiliscə isə ayrıca söz lazımdır.",
+   "İlk söz: My",
+   "Söz bankı (U1, sual 20): My, I, name, is, am, Hi, [ad]",
+   "Nümunə və səs: Hi! My name is [ad] (narrator, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "W1",
+   "mode": "W1.sekil",
+   "skill": "writing",
+   "situation_az": "Ziyafətin şəkillərini dostlara göndərirsən.\nÖz şəklinin altına yaz ki, hamı səni tanısın.",
+   "accepted": [
+    "My name is [ad]",
+    "Hi! My name is [ad]",
+    "Hello! My name is [ad]",
+    "I'm [ad]",
+    "Hi! I'm [ad]",
+    "I am [ad]"
+   ],
+   "partner_lines": [],
+   "shown_english": [],
+   "change": "yer: kursun qrup çatı → ziyafət şəkilləri; adam: oxucular kurs yoldaşları deyil, dostlardır"
+  },
+  "reason": "Kataloq §4: 'Düzgün cümləni seç (d2_c03)' Yaz-a keçir. Seçim əvəzinə öyrənən cümləni özü yazır; köhnə iki yayındırıcı (My name [ad], I name is [ad]) səhv variantı kimi qalır və kind ilə tutulur. Şəkil altı rejimi d2_c10-un Cavab yaz rejimindən fərqlənsin deyə seçildi.",
+  "risk": "Öyrənən I'm ilə yaza bilər (düz, hədəfdən kənar) — onda is/My səhvi yoxlanmır. İpucu 'ayrıca söz' deyir, sözü vermir. Söz bankı yalnız Kömək 3-də (fərziyyə Q20)."
+ },
+ {
+  "id": "d2_c05",
+  "goal": "Salamı, ad deməyi və sağollaşmanı eşidib bir-birindən ayırmaq.",
+  "screen": "L1",
+  "mode": "L1.kime",
+  "skill": "listening",
+  "situation_az": "Ziyafətin qapısında qonaqları sən qarşılayırsan.\nGedənə paltosunu, adını deyənə ad kartını ver.",
+  "learner_action": "Üç qonağın ▶ düyməsini basıb dinləyir, paltonu və boş ad kartını uyğun qonaqlara sürüşdürür, sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "Hi!",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "I'm [ad]",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "Bye!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Tessa paltosunu geyinib əl yelləyir, İlora ad kartını taxır, Lamir zala keçir. Transkript açılır: Hi! / I'm [ad] / Bye!. Səhv yer → kind hearing.",
+  "new_audio": [],
+  "visual": "mövcud: d8/party-door fonu, PersonDot avatarları (Lamir, İlora, Tessa) | yeni: give lövhəsi, palto və ad kartı ikonları (kodla)",
+  "komek": [
+   "İpucu: Biri yenicə gəlib, biri gedir, biri özünü tanıdır.",
+   "Hədəfləri azalt: Lamir sönür, 2 qonaq qalır.",
+   "Mətni göstər: üç sətrin transkripti açılır."
+  ],
+  "review_variant": {
+   "screen": "L1",
+   "mode": "L1.kime",
+   "skill": "listening",
+   "situation_az": "Kursun qapısında qeydiyyat masasındasan.\nGedənə çətirini, adını deyənə ad kartını ver.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "girl",
+     "text": "Hello!",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "My name is [ad]",
+     "existing": true
+    },
+    {
+     "role": "friend",
+     "text": "Goodbye!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer: ziyafət → kursun qapısı; adam: adını deyən İlora → Lamir; fakt: Hi/I'm/Bye → Hello/My name is/Goodbye"
+  },
+  "reason": "'Kim nə dedi?' məna cütləşdirməsidir (qadağan). Kartın mövcud 3 səsi dinləmə hərəkətinə çevrilir: salam, ad və sağollaşma funksiyaya görə (gələn / özünü tanıdan / gedən) ayrılır. Oxu → dinləmə (U1 hədəfi: dinləmə 8 → 20).",
+  "risk": "Qız səsi 'I'm [ad]' faylında yalnız 'I'm' deyilir, ad yeri səssizdir (köhnə [ad] qaydası); review-dakı 'My name is [ad]' də elədir. Təsadüfi düz paylama 1/6. Səhnədə palto və ya əl yelləmə şəkli cavabı verməməlidir. Tessanın adı hələ deyilmir, yalnız avatar."
+ },
+ {
+  "id": "d2_c06",
+  "goal": "My name is ifadəsini başqasından eşidib öz adınla axıcı demək.",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Kursda tanışlıq dairəsi: hamı adını deyir.\nYanındakı oğlan özünü tanıtdı. İndi növbə sənindir.",
+  "learner_action": "Oğlanın cümləsini dinləyir, sonra mikrofonu basıb eyni quruluşla öz adını deyir; və ya 'Yazaraq cavab ver'.",
+  "accepted": [
+   "My name is [ad]",
+   "Hi! My name is [ad]",
+   "Hello! My name is [ad]",
+   "I'm [ad]",
+   "Hi! I'm [ad]",
+   "Hello! I'm [ad]"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "My name is Ali.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Dairədə növbə sonrakı adama keçir, Alinin sətrinin mətni açılır. I'm ilə desə düz, neytral qeyd: 'Dərsin ifadəsi: My name is'. Tələffüz (vurğu name-də) P1-də, balsız.",
+  "new_audio": [],
+  "visual": "mövcud: d2/new-classmates səhnəsi, SituationCard + strangerM avatarı | yeni: 'Özünü dinlə' paneli (ortaq S1)",
+  "komek": [
+   "İpucu: Oğlanın cümləsinin quruluşunu götür, sonuna öz adını qoy.",
+   "İlk söz: My",
+   "Nümunə və səs: My NAME is [ad] (narrator, mövcud; vurğu name-də)"
+  ],
+  "review_variant": {
+   "screen": "S1",
+   "mode": "S1.novbe",
+   "skill": "speaking",
+   "situation_az": "Ziyafətdə qonaqlar bir-bir özünü tanıdır.\nYanındakı oğlan adını dedi. İndi növbə sənindir.",
+   "accepted": [
+    "My name is [ad]",
+    "Hi! My name is [ad]",
+    "Hello! My name is [ad]",
+    "I'm [ad]",
+    "Hi! I'm [ad]"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "My name is Ali.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer: kursun tanışlıq dairəsi → ziyafət (d8/party-meet)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kursun qrup çatında hamı özünü tanıdır.\nYeni oğlan yazdı. İndi növbə sənindir.",
+   "accepted": [
+    "My name is [ad]",
+    "Hi! My name is [ad]",
+    "Hello! My name is [ad]",
+    "I'm [ad]",
+    "Hi! I'm [ad]"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "My name is Ali. 👋"
+   ]
+  },
+  "reason": "Köhnə 'Dinlə və təkrarla' (təcrid olunmuş təkrar) qadağandır. Kataloq: 27 'Dinlə və təkrarla' → Növbə sənindir. Başqa adamın başqa cümləsi (My name is Ali.) eşidilir, öyrənən öz adı ilə deyir — təkrar yox, transfer. Mövcud strangerM səsi işlənir.",
+  "risk": "Eşidilən cümlə qəbul olunanlarla eyni deyil (ad fərqlidir); öyrənənin adı Ali olsa üst-üstə düşər. 'Müstəqil' sayılması fərziyyə Q7. Köhnə review 'Hello! I'm' qısa formasını məşq edirdi; V2 review eyni My name is quruluşunu başqa yerdə saxlayır (yeni səs yazmamaq üçün eyni sətir). Proxy olmadan Yoxlanmadı. fərziyyə Q1, Q2, Q7."
+ },
+ {
+  "id": "d2_c09",
+  "goal": "Nümunəsiz, söhbəti özün açıb salam verib adını demək.",
+  "screen": "S1",
+  "mode": "S1.basla",
+  "skill": "speaking",
+  "situation_az": "Kursa yeni müəllim gəlib, səni hələ tanımır.\nSöhbəti sən başla: salam ver və özünü tanıt.",
+  "learner_action": "Heç bir səs gözləmədən mikrofonu basıb müəllimə salam verir və adını deyir; və ya 'Yazaraq cavab ver'.",
+  "accepted": [
+   "Hello! I'm [ad]",
+   "Hi! I'm [ad]",
+   "Hello! My name is [ad]",
+   "Hi! My name is [ad]",
+   "Hello! I am [ad]",
+   "Hi! I am [ad]"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hello!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Müəllim gülümsəyib 'Hello!' deyir və jurnala adını yazır. Yalnız salam və ya yalnız ad deyilsə: Bir hissə qaldı.",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard + strangerF (müəllim) avatarı, d2/registration fonu | yeni: 'Özünü dinlə' paneli (ortaq S1)",
+  "komek": [
+   "İpucu: Əvvəl salam, sonra adın.",
+   "İlk söz: Hello",
+   "Nümunə və səs: Hi! My name is [ad] (narrator, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "S1",
+   "mode": "S1.basla",
+   "skill": "speaking",
+   "situation_az": "Onlayn dərsdə yeni qrupla ilk dəfə görüşürsən.\nSöhbəti sən başla: salam ver və özünü tanıt.",
+   "accepted": [
+    "Hello! I'm [ad]",
+    "Hi! I'm [ad]",
+    "Hello! My name is [ad]",
+    "Hi! My name is [ad]",
+    "Hi! I am [ad]"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Hi!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer: kurs otağı → onlayn dərs (d8/online-class); adam: müəllim → qrup (strangerM cavab verir)"
+  },
+  "written_twin": {
+   "mode": "W1.ilk",
+   "situation_az": "Yeni müəllimin nömrəsini aldın, o səni tanımır.\nİlk mesajı sən yaz: salam ver və özünü tanıt.",
+   "accepted": [
+    "Hello! I'm [ad]",
+    "Hi! I'm [ad]",
+    "Hello! My name is [ad]",
+    "Hi! My name is [ad]"
+   ],
+   "partner_lines": [],
+   "shown_english": []
+  },
+  "reason": "Köhnə 'Nümunəsiz de' səsdən əvvəl heç nə eşitmir, söhbəti öyrənən açır → Sən başla. Dərsin sonunda müstəqil danışıq (Səhnəyə qayıt). d2_c06 (S1.novbe) ilə yan-yana gəlir, rejim fərqlidir.",
+  "risk": "Köhnə kartda müəllimin cavabı boy (Lamir) səsində idi — səs = kimlik pozulurdu; V2-də müəllim strangerF-dir (mövcud 'Hello!'), yeni səs lazım deyil. Ardıcıl 2 mikrofon (d2_c06, d2_c09) — limit daxilində. fərziyyə Q1, Q2."
+ },
+ {
+  "id": "d2_c10",
+  "goal": "Yazışmada özünü bir tam cümlə ilə (I'm / My name is + ad) təqdim etmək.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Kursun qeydiyyat çatı yeni tələbələrin adını yığır.\nAdminin mesajına cavab yaz: özünü bir cümlə ilə tanıt.",
+  "learner_action": "Adminin mesajını görür, sahəyə özünü tanıdan bir cümlə yazır və Göndər basır.",
+  "accepted": [
+   "I'm [ad]",
+   "My name is [ad]",
+   "I am [ad]",
+   "Hello! I'm [ad]",
+   "Hi! I'm [ad]",
+   "Hello! My name is [ad]",
+   "Hi! My name is [ad]"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hello! 👋 📝"
+  ],
+  "action_result": "Admin ✅ və 👍 göndərir, adın qeydiyyat siyahısında görünür (yalnız mətn). Tək ad yazılsa → Səhv (kind situation: cümlə lazımdır, köhnə variant).",
+  "new_audio": [],
+  "visual": "mövcud: d2/registration səhnəsi, ChatTimeline, Field | yeni: yoxdur",
+  "komek": [
+   "İpucu: Bu dərsin iki formasından birini işlət, sonuna öz adını yaz.",
+   "İlk söz: I'm",
+   "Söz bankı (U1, sual 20): I'm, My, name, is, Hello, [ad]",
+   "Nümunə və səs: I'm [ad] (narrator, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "W1",
+   "mode": "W1.cavab",
+   "skill": "writing",
+   "situation_az": "Oyunda yeni komanda yoldaşın sənə yazdı.\nO, səni tanımır. Cavab yaz: özünü bir cümlə ilə tanıt.",
+   "accepted": [
+    "I'm [ad]",
+    "My name is [ad]",
+    "I am [ad]",
+    "Hi! I'm [ad]",
+    "Hi! My name is [ad]"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! 🎮"
+   ],
+   "change": "yer: kursun qeydiyyat çatı → oyun çatı (d2/game-profile); adam: admin → komanda yoldaşı"
+  },
+  "reason": "Köhnə 'Adını yaz' artıq mesaj kanalında yazıdır → Yaz, Cavab yaz. Gələn mesaj yalnız öyrədilmiş Hello + emojidir; nə istənildiyini (ad) situasiya deyir, cavabın ingiliscəsini yox.",
+  "risk": "What's your name? D3-də öyrədilir, ona görə adminin mesajında sual yoxdur. d2_c03 (W1.sekil) ilə eyni bacarıq, rejim fərqlidir; yan-yana deyil. Söz bankı yalnız Kömək 3-də (fərziyyə Q20)."
+ }
+]

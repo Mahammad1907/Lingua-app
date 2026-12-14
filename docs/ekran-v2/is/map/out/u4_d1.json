@@ -1,0 +1,531 @@
+[
+ {
+  "id": "u4d1_c03",
+  "goal": "This is + ad cümləsini eşidib onun başqasını (özünü yox) təqdim etdiyini anlamaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Tessanın qapısında qonaq qadın iki nəfərlə durur.\nDinlə: o kimin adını deyir? O adama toxun.",
+  "learner_action": "Səsi dinləyir və səhnədəki üç adamdan birinə toxunur (danışan qadın, əli çiynində olan qız, kənarda telefonla danışan qadın), sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   { "role": "strangerF", "text": "Hi! This is Anna.", "existing": true }
+  ],
+  "shown_english": [],
+  "action_result": "Düz olanda qızın üstündə “Anna” ad nişanı çıxır, qız əl yelləyir, transkript açılır. Danışanın özünə toxunsa: kind hearing, izah “Özünü I'm ilə təqdim edirlər; This is — yanındakı adam”. Kənardakı qadına toxunsa: kind hearing.",
+  "new_audio": [],
+  "visual": "mövcud: DrawnScene / SceneSpots (toxunma), SoundButton, SlowButton, ResultPanel | yeni: U4 mövzu səhnəsində Tessanın qapısı (danışan qonaq qadın, əli çiynində olan qız, kənarda başqa qonaq)",
+  "komek": [
+   "İpucu: İlk iki sözə qulaq as: danışan özündən, yoxsa başqasından danışır?",
+   "Hədəfləri azalt: danışan qadın və yanındakı qız qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə bir qadın iki nəfərlə sənə yaxınlaşır.\nDinlə: o kimin adını deyir? O adama toxun.",
+   "accepted": [],
+   "partner_lines": [
+    { "role": "strangerF", "text": "Hello! This is Emma.", "existing": true }
+   ],
+   "shown_english": [],
+   "change": "yer (Tessanın qapısı → kafe), fakt (Anna → Emma; Emma qadının sol tərəfindədir, qadının əli onun qolundadır)"
+  },
+  "reason": "Köhnə “Dinlə və anla” Azərbaycanca məna variantlarından seçim idi. İndi eşitdiyinə görə səhnədə adamı tapır: This is yanındakını, I'm özünü təqdim edir. Dinləmə bacarığı qalır.",
+  "risk": "Danışan Tessa deyil, adsız qonaq qadındır: köhnə sətir strangerF səsindədir, Tessanın (friend) səsində yoxdur (səs = kimlik), yeni səs 0. Təsadüfi düz 1/3 (3 hədəf). Əl jesti cavabı tam vermir: danışan özünü də təqdim edə bilərdi, fərqi This is / I'm verir. Telefonda yoxlanmayıb."
+ },
+ {
+  "id": "u4d1_c05",
+  "goal": "friend sözünü cümlədə eşidib düz yazmaq (i-dən sonra e: f-r-i-e-n-d).",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Tessanın qonaq siyahısını sən yazırsan.\nQonaq yanındakı qızı sənə təqdim edir.\nSiyahıda qızın xanasına onun kim olduğunu yaz.",
+  "learner_action": "Qonağın cümləsini dinləyir, siyahıda qızın şəklinin yanındakı boş xanaya klaviatura ilə qızın kim olduğunu ingiliscə yazır və Yoxla basır.",
+  "accepted": [
+   "friend",
+   "my friend"
+  ],
+  "partner_lines": [
+   { "role": "strangerF", "text": "This is my friend.", "existing": true }
+  ],
+  "shown_english": [],
+  "action_result": "Xana yaşıl olur, qızın şəkli siyahıda dost ikonunun yanına keçir, transkript açılır. “freind”, “frend” → kind spelling, izah “Yazılış: f-r-i-e-n-d”.",
+  "new_audio": [],
+  "visual": "mövcud: FormSheet (TaskScreens.tsx:1320), Field, SoundButton, SlowButton, ResultPanel | yeni: qonaq siyahısı vərəqi (şəkil + boş xana; etiket ingiliscə yox, ikonla)",
+  "komek": [
+   "İpucu: Cümlənin son sözünü yaz; ortada iki sait yan-yanadır.",
+   "Hədəfləri azalt: xanada ilk və son hərf görünür (f, d).",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə ad günü siyahısını sən yazırsan.\nBir qadın yanındakı oğlanı sənə təqdim edir.\nSiyahıda oğlanın xanasına onun kim olduğunu yaz.",
+   "accepted": [
+    "friend",
+    "my friend"
+   ],
+   "partner_lines": [
+    { "role": "strangerF", "text": "Hi! This is my friend.", "existing": true }
+   ],
+   "shown_english": [],
+   "change": "yer (Tessanın qapısı → kafedə ad günü), adam (qız → oğlan), eşidilən cümlə (Hi! ilə başlayır)"
+  },
+  "reason": "Köhnə “Dinlə və yaz” tək sözün diktəsi idi. Kataloq §4: Dinlə və yaz → Dinlə və et, Qeyd et. İndi real cümləni eşidib qonaq siyahısına qeyd edir; friend yazılışı hədəf olaraq qalır. Bacarıq yazı → dinləmə (U4 hədəfində dinləmə artır).",
+  "risk": "Bacarıq yazıdan dinləməyə keçir: köhnə write (hərf/rəqəm lövhəsi olmadan) yazı sayılırdı, nəticə indi dinləmə halqasına gedir, yazılış məqsədi isə qalır. Köhnə səs tək söz idi (strangerF “friend”); təbii cümlə üçün mövcud strangerF “This is my friend.” işlənir, yeni səs 0. my friend c06-da öyrədilir; xanada friend hədəfdir, “my friend” də qəbuldur. Yoxlayıcıda L1.qeyd klaviatura tapşırığı sayılır."
+ },
+ {
+  "id": "u4d1_c16",
+  "goal": "Dostunu This is ilə təqdim etmək: This-dən sonra is gəlir (This are, This is friend yox).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Parkda dostun Ali ilə gəzirsən, Tessanı görürsünüz.\nTessa Alini tanımır. Onları tanış et.",
+  "learner_action": "Tessanın salamını dinləyir və mikrofonla dostunu ona təqdim edir (və ya “Yazaraq cavab ver” ilə yazır).",
+  "accepted": [
+   "This is my friend.",
+   "This is Ali.",
+   "This is my friend Ali.",
+   "Hello! This is my friend.",
+   "Hi! This is Ali.",
+   "Hi, Tessa! This is my friend Ali.",
+   "Tessa, this is my friend.",
+   "Tessa, this is Ali.",
+   "This is Ali. He's my friend."
+  ],
+  "partner_lines": [
+   { "role": "friend", "text": "Hello!", "existing": true },
+   { "role": "friend", "text": "Nice to meet you!", "existing": true }
+  ],
+  "shown_english": [
+   "Hello!"
+  ],
+  "action_result": "Tessa Aliyə əl verir: “Nice to meet you!” (Tessanın öz səsi). “This are my friend.” → kind be; “This is friend.” / “friend my” → kind possessive; “I'm Ali.” → kind pronoun (izah: özünü yox, dostunu təqdim et).",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard / CallPanel (parts.tsx), HoldToTalk, VoiceOrb, ResultPanel | yeni: park fonu, Tessa və ad nişanlı dost Ali (avatar)",
+  "komek": [
+   "İpucu: Özünü yox, yanındakı dostunu təqdim edirsən; bu dərsin ilk söz kartını xatırla.",
+   "İlk söz: This",
+   "Nümunə və səs: This is my friend. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə dostun Nora ilə oturursan, Lamir gəlir.\nLamir Noranı tanımır. Onları tanış et.",
+   "accepted": [
+    "This is my friend.",
+    "This is Nora.",
+    "This is my friend Nora.",
+    "Hi, Lamir! This is my friend.",
+    "Lamir, this is Nora.",
+    "This is Nora. She's my friend."
+   ],
+   "partner_lines": [
+    { "role": "boy", "text": "Hello!", "existing": true },
+    { "role": "boy", "text": "Hi! Nice to meet you!", "existing": true }
+   ],
+   "shown_english": [
+    "Hello!"
+   ],
+   "change": "adam (Tessa → Lamir; dost Ali → Nora, he → she), yer (park → kafe)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Sən, Ali və Tessa yeni qrup çatındasınız.\nTessa Alini tanımır. Onları tanış et.",
+   "accepted": [
+    "This is my friend.",
+    "This is Ali.",
+    "This is my friend Ali.",
+    "Hi, Tessa! This is my friend Ali.",
+    "This is Ali. He's my friend."
+   ],
+   "shown_english": [
+    "Hello!"
+   ]
+  },
+  "reason": "Köhnə “Sözü tamamla” Tessanın cümləsindəki boşluğa 3 variantdan is seçdirirdi. Üz-üzə situasiyadır → Danış, Cavab ver: öyrənən is-i öz cümləsində özü qurur, This are səhvi kind be ilə tutulur. Oxu → danışıq (U4 hədəfi 32/27/26/25).",
+  "risk": "Rol dəyişdi: köhnədə Tessa təqdim edirdi, indi öyrənən təqdim edir; məqsəd (This + is) eynidir. my friend c06-da (bu tapşırıqdan əvvəl) öyrədilib. Proxy olmadan danışıq Yoxlanmadı olur (Q2). Yazılı əkiz fərziyyə Q1."
+ },
+ {
+  "id": "u4d1_c07",
+  "goal": "Mesajda dostunu This is my friend. ilə təqdim etmək (kafelsiz, cümləni özü yazır).",
+  "screen": "W1",
+  "mode": "W1.ilk",
+  "skill": "writing",
+  "situation_az": "Tessa ilə qrup çatına dostun Ayseli əlavə etdin.\nQrupdakılar onu tanımır. Qrupa ilk mesajı yaz.",
+  "learner_action": "Klaviatura ilə qrupa dostunu təqdim edən mesaj yazıb göndərir.",
+  "accepted": [
+   "This is my friend.",
+   "Hi! This is my friend.",
+   "This is Aysel.",
+   "This is my friend Aysel.",
+   "Hello! This is my friend Aysel.",
+   "This is Aysel. She's my friend."
+  ],
+  "partner_lines": [],
+  "shown_english": [],
+  "action_result": "Mesaj qrupa gedir, Tessa yazır: “Hello! Nice to meet you!” (mətn, səs yoxdur). “This are my friend.” → kind be; “This is friend.” → kind possessive; “I'm Aysel.” → kind pronoun.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: qrup çatında azərbaycanca sistem qeydi (Aysel əlavə olundu) və Ayselin avatarı",
+  "komek": [
+   "İpucu: Qrupa yeni gələni təqdim edirsən; bu dərsin ilk söz kartı kimi başla.",
+   "İlk söz: This",
+   "Nümunə və səs: This is my friend. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "İş çatına dostun Muradı əlavə etdin.\nİş yoldaşların onu tanımır. Çata ilk mesajı yaz.",
+   "accepted": [
+    "This is my friend.",
+    "Hello! This is my friend.",
+    "This is Murad.",
+    "This is my friend Murad.",
+    "Hi! This is Murad. He's my friend."
+   ],
+   "partner_lines": [],
+   "shown_english": [],
+   "change": "yer (Tessa ilə qrup → iş çatı), adam (Aysel → Murad, she → he)"
+  },
+  "reason": "Köhnə “Mesaj yaz” kafellərlə cümlə qururdu. Mesaj kanalıdır → Yaz; kafel yoxdur, söhbəti öyrənən açır (İlk mesaj).",
+  "risk": "Köhnədə Tessanın “Hi!” mesajı vardı; burada çat boşdur, söhbəti öyrənən açır. U4-də söz bankı yoxdur (fərziyyə Q20 yalnız U1–U2). Ad sərbəstdir: “This is + ad” pattern ilə qəbul olunur."
+ },
+ {
+  "id": "u4d1_c15",
+  "goal": "This is my friend. cümləsini özü deyərək dostunu təqdim etmək; I'm (özü) ilə This is (başqası) fərqini danışıqda tətbiq etmək.",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Tessanın qonaqlığında bir qadın özünü təqdim edir.\nYanındakı dostun onu tanımır.\nNövbə sənindir: onları tanış et.",
+  "learner_action": "Qadının cümləsini dinləyir, sonra mikrofonla yanındakı dostunu ona təqdim edir (və ya “Yazaraq cavab ver” ilə yazır).",
+  "accepted": [
+   "This is my friend.",
+   "Hi! This is my friend.",
+   "Hi, Anna! This is my friend.",
+   "Anna, this is my friend.",
+   "Nice to meet you! This is my friend."
+  ],
+  "partner_lines": [
+   { "role": "strangerF", "text": "Hi! I'm Anna.", "existing": true },
+   { "role": "strangerF", "text": "Nice to meet you!", "existing": true }
+  ],
+  "shown_english": [
+   "Hi! I'm Anna."
+  ],
+  "action_result": "Anna dostuna əl verir: “Nice to meet you!” (strangerF). “I'm” ilə başlasa → kind pronoun (izah: Anna özünü təqdim etdi, sən dostunu təqdim edirsən); “This are” → kind be; “This is friend” → kind possessive.",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard (parts.tsx), HoldToTalk, VoiceOrb, ResultPanel; P1 linki (vurğu: friend, th) | yeni: qonaqlıq səhnəsində Anna və öyrənənin dostu (avatar)",
+  "komek": [
+   "İpucu: Anna özünü təqdim etdi; sən özünü yox, yanındakı dostunu təqdim edirsən.",
+   "İlk söz: This",
+   "Nümunə və səs: This is my friend. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Ofisdə iş yoldaşın dostunu sənə təqdim edir.\nSənin də yanında dostun var.\nNövbə sənindir: dostunu ona təqdim et.",
+   "accepted": [
+    "This is my friend.",
+    "Hi! This is my friend.",
+    "Hello! This is my friend.",
+    "Nice to meet you! This is my friend."
+   ],
+   "partner_lines": [
+    { "role": "strangerF", "text": "Hello! This is Emma.", "existing": true },
+    { "role": "strangerF", "text": "Nice to meet you!", "existing": true }
+   ],
+   "shown_english": [
+    "Hello! This is Emma."
+   ],
+   "change": "yer (qonaqlıq → ofis), eşidilən cümlə (I'm Anna. → This is Emma.), adam (qonaq → iş yoldaşı)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Tessanın qonaqlıq çatında Anna yazır.\nDostun da çatdadır, Anna onu tanımır. Onları tanış et.",
+   "accepted": [
+    "This is my friend.",
+    "Hi! This is my friend.",
+    "Hi, Anna! This is my friend.",
+    "Nice to meet you! This is my friend."
+   ],
+   "shown_english": [
+    "Hi! I'm Anna."
+   ]
+  },
+  "reason": "Köhnə “Dinlə və təkrarla” eyni cümləni təkrar etdirirdi. Kataloq: Dinlə və təkrarla → Danış, Növbə sənindir: başqasının fərqli cümləsini (Hi! I'm Anna.) eşidir, sonra öz cümləsini deyir. Tələffüz işi (th, friend) P1-ə keçir.",
+  "risk": "Fərziyyə Q7: eşidilən cümlə cavabdan fərqlidir, müstəqil sayılır. Köhnədə Tessa təqdim edirdi, amma Tessanın (friend) səsində This is my friend. yoxdur; danışan adsız qonaq Anna (strangerF) oldu, yeni səs 0. Köhnə narrator sətri yalnız Kömək 3 nümunəsi kimi qalır. Proxy olmadan Yoxlanmadı (Q2). Yazılı əkiz Q1."
+ },
+ {
+  "id": "u4d1_c09",
+  "goal": "Tanımadığın adamın kim olduğunu Who's this? ilə soruşmaq (Who this? yox) və cavabı işlətmək.",
+  "screen": "S2",
+  "mode": "S2.sec",
+  "skill": "speaking",
+  "situation_az": "Kursda yoldaşın yanında bir qadınla gəlir.\nQadını tanımırsan. Yoldaşından kim olduğunu soruş.\nSonra qadına düz ad kartını ver.",
+  "learner_action": "Yoldaşına səslə sual verir, cavabı dinləyir və 4 ad kartından (Anna, Emma, Nora, Aysel) düzünü qadına verir.",
+  "accepted": [
+   "Who's this?",
+   "Who is this?",
+   "Hi! Who's this?",
+   "Hello! Who's this?"
+  ],
+  "partner_lines": [
+   { "role": "strangerF", "text": "Hi! This is Anna.", "existing": true },
+   { "role": "strangerF", "text": "Hello! This is Emma.", "existing": true }
+  ],
+  "shown_english": [
+   "Anna",
+   "Emma",
+   "Nora",
+   "Aysel"
+  ],
+  "action_result": "Yoldaş sirr variantlarından biri ilə cavab verir (mətn gizli). Öyrənən kartı qadına verir, Yoxla: transkript açılır, qadın gülümsəyir. “Who this?” → kind question (izah: sualda is lazımdır); “This is” ilə başlasa → kind question (izah: bu cavabdır, sual deyil); “What's your name?” yoldaşa → kind situation (yoldaşının adını bilirsən).",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard, SceneSpots, HoldToTalk, ResultPanel | yeni: gizli kart skeleti (ActEngine), ad kartları (actionCards), kurs dəhlizi fonu",
+  "komek": [
+   "İpucu: Yoldaşından qadın haqqında soruşursan; sual sözü cümlənin əvvəlində gəlir.",
+   "İlk söz: Who's",
+   "Nümunə və səs: Who's this? (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə Lamir yanında bir oğlanla gəlir.\nOğlanı tanımırsan. Lamirdən kim olduğunu soruş.\nSonra oğlana düz ad kartını ver.",
+   "accepted": [
+    "Who's this?",
+    "Who is this?",
+    "Hi! Who's this?",
+    "Hi, Lamir! Who's this?"
+   ],
+   "partner_lines": [
+    { "role": "boy", "text": "Hello! This is Tom.", "existing": true }
+   ],
+   "shown_english": [
+    "Tom",
+    "Ali",
+    "Murad"
+   ],
+   "change": "adam (kurs yoldaşı → Lamir; qadın → oğlan), yer (kurs → kafe), fakt (cavab Tom; adlı personajda sabit)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kurs yoldaşın çata qrup şəkli göndərir.\nŞəkildə bir qadını tanımırsan. Kim olduğunu soruş.",
+   "accepted": [
+    "Who's this?",
+    "Who is this?",
+    "Hi! Who's this?"
+   ],
+   "shown_english": [
+    "Hello!"
+   ]
+  },
+  "reason": "Köhnə “Səslə soruş” idi: sual deyilir, cavab sadəcə səslənirdi. Soruş və seç: cavab sual verilənə qədər gizlidir, öyrənən onu ad kartı ilə işlədir. Adsız tanışda sirr dəyişir, əzbər kömək etmir.",
+  "risk": "Tessa əvəzinə adsız kurs yoldaşı: köhnə cavab (This is my friend.) strangerF səsindədir, Tessanın səsində yoxdur (səs = kimlik). Sirrlər mövcud strangerF səsləridir, yeni səs 0; cavab “Hi!/Hello!” ilə başlayır (gələn adam salam verir). Fərziyyə Q8: sirr yalnız adsız tanışda dəyişir; review-da Lamir adlı personajdır, cavab sabitdir (Tom, c14-dəki dostu). Q2 (proxy), Q1 (yazılı əkiz)."
+ },
+ {
+  "id": "u4d1_c10",
+  "goal": "Kim, ad və tanışlıq cümlələrinə hansı cavabın uyğun gəldiyini oxuyub anlamaq (Who's this? → This is, ad sualı → I'm).",
+  "screen": "R1",
+  "mode": "R1.cavabsiz",
+  "skill": "reading",
+  "situation_az": "Tessanın qrup çatına Tom qoşulub, hamı tanış olur.\nOxu: hansı mesaja hələ cavab yazılmayıb? Ona toxun.",
+  "learner_action": "Çatdakı beş mesajı oxuyur (Tessa, İlora, Tom), cavabsız qalan mesaja toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! What's your name?",
+   "Who's this?",
+   "I'm Tom.",
+   "Nice to meet you!",
+   "You too."
+  ],
+  "action_result": "Mesaj sırası: Tessa “Hi! What's your name?”, İlora Lamirin şəklinə (yanında qadın) “Who's this?”, Tom “I'm Tom.”, Tessa “Nice to meet you!”, Tom “You too.”. Düz: İloranın mesajı narıncı çərçivə alır, sonra çata Lamirin cavabı gəlir: “This is my friend.” (mətn). Tessanın ad sualına toxunsa: kind meaning, izah “I'm Tom. ad sualına cavabdır; Who's this? cavabı This is ilə başlayır”.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (TaskScreens.tsx:161), PhotoCard (çatda şəkil), ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Hər sualın cavabını tap; cavabın ilk sözlərinə bax.",
+   "Hədəfləri azalt: 5 mesajdan 2-si seçilə bilir.",
+   "Açar sözün mənası: Who's this? — Bu kimdir?"
+  ],
+  "review_variant": {
+   "situation_az": "İş çatına yeni iş yoldaşı qoşulub, hamı tanış olur.\nOxu: hansı mesaja hələ cavab yazılmayıb? Ona toxun.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Hello! What's your name?",
+    "Who's this?",
+    "This is my friend.",
+    "Hi! Nice to meet you!",
+    "You too."
+   ],
+   "change": "yer (Tessanın qrupu → iş çatı), adam (Ali, Nora, Murad, yeni iş yoldaşı), fakt (cavabsız qalan: Who's this? → Hello! What's your name?; yeni yoldaş adını demir)"
+  },
+  "reason": "Köhnə “Cavab cütü” cümlə ilə cavabı cütləşdirirdi (match). İndi cütləşdirmə yoxdur: çatı oxuyub cavabsız qalan mesajı tapır, bunun üçün hər cavabın hansı suala aid olduğunu anlamalıdır. Cavab Who's this?-dan dərhal sonra gəlsə də ona aid deyil.",
+  "risk": "Köhnə üz-üzə qapı səhnəsi qrup çatına çevrildi (oxu mətndir, mesaj kanalı təbiidir). Welcome! hələ öyrədilməyib (c11), mesajlarda yoxdur. Tom Lamirin dostudur (c14 ilə uyğun). Təsadüfi düz 1/5. Səs yoxdur (R1 qaydası)."
+ },
+ {
+  "id": "u4d1_c17",
+  "goal": "Welcome! sözünü eşidib onun evə gələn qonağı qarşılamaq olduğunu anlamaq (adi salam, təşəkkür, sağollaşma yox).",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Qonşu qadın evinin qapısındadır, yaxında üç nəfər var.\nDinlə: o bu sözləri kimə deyir? O adama toxun.",
+  "learner_action": "Səsi dinləyir və üç adamdan birinə toxunur (tortla qapıya gələn qonaq, yoldan keçən qonşu kişi, paltosunu geyinib çıxan qonaq), sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   { "role": "strangerF", "text": "Hello! Welcome!", "existing": true }
+  ],
+  "shown_english": [],
+  "action_result": "Düz olanda qonaq içəri keçir, transkript açılır. Yoldan keçən qonşuya toxunsa: kind hearing, izah “Yoldan keçənə yalnız Hello! deyilir; Welcome! — evə gələn qonağa”. Çıxan qonağa toxunsa: kind hearing, izah “Səsdə Goodbye yoxdur”.",
+  "new_audio": [],
+  "visual": "mövcud: DrawnScene / SceneSpots, SoundButton, SlowButton, ResultPanel | yeni: ev qapısı səhnəsi (tortla gələn qonaq, yoldan keçən qonşu, paltolu çıxan qonaq)",
+  "komek": [
+   "İpucu: Salamdan sonrakı sözə qulaq as.",
+   "Hədəfləri azalt: gələn qonaq və yoldan keçən qonşu qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Ofisdə iş yoldaşın qapının yanındadır, yaxında üç nəfər var.\nDinlə: o bu sözləri kimə deyir? O adama toxun.",
+   "accepted": [],
+   "partner_lines": [
+    { "role": "strangerF", "text": "Hi! Welcome!", "existing": true }
+   ],
+   "shown_english": [],
+   "change": "yer (ev → ofis), adam (ilk gün qutu ilə gələn yeni yoldaş, dəhlizdən keçən kuryer, çantası ilə evə gedən yoldaş)"
+  },
+  "reason": "Köhnə “Dinlə və anla” məna variantlarından seçim idi. İndi səhnədə sözün kimə deyildiyini tapır: Welcome! evə gələn qonağa, Hello! hər kəsə. Yayındırıcı (yoldan keçən qonşu) yalnız Welcome! anlaşılanda ayrılır. Dinləmə qalır.",
+  "risk": "Köhnədə Tessa qapını açırdı, amma sətir strangerF səsindədir, Tessanın (friend) səsində Hello! Welcome! yoxdur; danışan adsız qonşu qadın oldu (səs = kimlik), yeni səs 0. Təsadüfi düz 1/3. Səhnənin oxunaqlılığı (kim gəlir, kim keçir) telefonda yoxlanmayıb."
+ },
+ {
+  "id": "u4d1_c12",
+  "goal": "Çatda Who's this? sualına This is + ad (və ya my friend) ilə cavab vermək.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Çata dostun Lamirlə şəklini göndərdin.\nTessa Lamiri tanımır və soruşur. Cavab yaz.",
+  "learner_action": "Tessanın mesajını oxuyur və klaviatura ilə şəkildəki dostunu təqdim edən cavab yazıb göndərir.",
+  "accepted": [
+   "This is Lamir.",
+   "This is my friend.",
+   "This is my friend Lamir.",
+   "This is Lamir. He's my friend.",
+   "He's my friend.",
+   "It's Lamir."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Who's this?"
+  ],
+  "action_result": "Mesaj gedir, Tessa yazır: “Oh, nice!” (mətn, səs yoxdur). “This are” → kind be; “This is friend” → kind possessive; “I'm Lamir.” → kind pronoun.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, PhotoCard (çatda şəkil, Lamirin ad nişanı ilə), Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Şəkildəki adamı təqdim edirsən; 1-ci hissənin ilk söz kartı kimi başla.",
+   "İlk söz: This",
+   "Nümunə və səs: Who's this? — This is Lamir. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "İş çatına dostun İlora ilə şəklini göndərdin.\nİş yoldaşın İloranı tanımır və soruşur. Cavab yaz.",
+   "accepted": [
+    "This is Ilora.",
+    "This is my friend.",
+    "This is my friend Ilora.",
+    "This is Ilora. She's my friend.",
+    "She's my friend."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Who's this?"
+   ],
+   "change": "adam (Tessa → iş yoldaşı; Lamir → İlora, he → she), yer (dost çatı → iş çatı)"
+  },
+  "reason": "Köhnə “Dialoqu tamamla” artıq sərbəst yazı idi; mesaj kanalıdır → Yaz, Cavab yaz. Ad situasiya mətnində cümlə kimi verilmir, şəkildə ad nişanı ilə görünür.",
+  "risk": "Tessa Lamiri tanımır (Tessa Bölmə 4 Dərs 1-də ilk dəfə tanış edilir); sonrakı dərslərlə kanon yoxlanmalıdır. Köhnə pattern “It's Lamir.” və “He's my friend.” də qəbul edir, saxlanılır."
+ },
+ {
+  "id": "u4d1_c13",
+  "goal": "Evə gələn qonağı Welcome! ilə qarşılamaq (You're welcome yox).",
+  "screen": "S1",
+  "mode": "S1.basla",
+  "skill": "speaking",
+  "situation_az": "Tessa ilk dəfə sənin evinə gəlir.\nQapını açırsan. Onu qarşıla.",
+  "learner_action": "Qapını açan kimi mikrofonla Tessanı qarşılayır (və ya “Yazaraq cavab ver” ilə yazır).",
+  "accepted": [
+   "Welcome!",
+   "Hello! Welcome!",
+   "Hi! Welcome!",
+   "Hi, Tessa! Welcome!",
+   "Hello, Tessa! Welcome!",
+   "Welcome, Tessa!"
+  ],
+  "partner_lines": [
+   { "role": "friend", "text": "Oh, thanks!", "existing": true }
+  ],
+  "shown_english": [],
+  "action_result": "Tessa gülümsəyib içəri keçir: “Oh, thanks!” (Tessanın öz səsi). “You're welcome.” → kind situation (izah: təşəkkürə cavabdır); “Thank you” / “Goodbye” → kind situation.",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard (parts.tsx), HoldToTalk, VoiceOrb, ResultPanel | yeni: öyrənənin evinin qapısında Tessa",
+  "komek": [
+   "İpucu: Qonaq gələndə deyilən yeni sözü xatırla.",
+   "İlk söz: Hello",
+   "Nümunə və səs: Hello! Welcome! (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Yeni iş yoldaşın ilk dəfə sizin ofisə gəlir.\nQapını açırsan. Onu qarşıla.",
+   "accepted": [
+    "Welcome!",
+    "Hello! Welcome!",
+    "Hi! Welcome!"
+   ],
+   "partner_lines": [
+    { "role": "strangerM", "text": "Thanks!", "existing": true }
+   ],
+   "shown_english": [],
+   "change": "adam (Tessa → adsız yeni iş yoldaşı kişi), yer (ev → ofis)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kurs çatına yeni tələbə qoşulub və yazır.\nOnu qarşıla. Cavab yaz.",
+   "accepted": [
+    "Welcome!",
+    "Hi! Welcome!",
+    "Hello! Welcome!",
+    "Hi, Anna! Welcome!",
+    "Welcome, Anna!"
+   ],
+   "shown_english": [
+    "Hi! I'm Anna."
+   ]
+  },
+  "reason": "Köhnə “Səslə cavab” artıq sərbəst danışıq idi. Üz-üzədir → Danış. Söhbəti öyrənən açır, qonaq sonra danışır → Sən başla. Tessanın reaksiyası öz səsi ilə gəlir.",
+  "risk": "Köhnə reaksiya “Thank you!” strangerF səsində idi (Tessa üçün səhv səs); Tessanın (friend) mövcud “Oh, thanks!” sətri işlənir, yeni səs 0. Yalnız “Hello!” deyilsə: düz, amma hədəfdən kənar (“Dərsin ifadəsi: Welcome!”), kod qərarı. Proxy olmadan Yoxlanmadı (Q2). Yazılı əkiz Q1."
+ },
+ {
+  "id": "u4d1_c14",
+  "goal": "Qapıda tanışlıq söhbətinin addımlarını (qarşılama, təqdim, ad sualı, cavab) oxuyub kimin nə dediyini anlamaq.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "İloranın qapısı. Lamir dostu ilə gəlir.\nHər balonu oxu və onu deyən adama ver.",
+  "learner_action": "Dörd balonu oxuyur və hər birini deyən adama sürükləyir: qapını açan İlora, Lamir, Lamirin dostu.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Hello! Welcome!",
+   "Thank you! This is my friend.",
+   "Hi! What's your name?",
+   "I'm Tom. Nice to meet you!"
+  ],
+  "action_result": "Balonlar adamların üstünə yapışır, söhbət sıra ilə canlanır (səssiz). “Hi! What's your name?” Toma verilsə: kind meaning, izah “Adını bilməyən soruşur: ev sahibi İlora”. “Hello! Welcome!” Lamirə verilsə: kind meaning, izah “Welcome! — qapını açan deyir”.",
+  "new_audio": [],
+  "visual": "mövcud: PersonDot (NewTaskScreens.tsx:22), ResultPanel | yeni: İloranın qapısı səhnəsi (İlora içəridə, Lamir və dostu qapıda), balon kartları üçün give lövhəsi",
+  "komek": [
+   "İpucu: Qapını açan qarşılayır; təzə gələn adını deyir.",
+   "Hədəfləri azalt: 2 balon artıq yerində olur.",
+   "Açar sözün mənası: Welcome! — evə gələni qarşılama sözü."
+  ],
+  "review_variant": {
+   "situation_az": "Ofisin girişi. İlora dostu ilə gəlir.\nHər balonu oxu və onu deyən adama ver.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! Welcome!",
+    "Thanks! This is my friend.",
+    "Hello! What's your name?",
+    "I'm Anna. Nice to meet you!"
+   ],
+   "change": "yer (İloranın qapısı → ofis), adam (qarşılayan Lamir, gələn İlora, dostu Anna)"
+  },
+  "reason": "Köhnə “Söhbəti sırala” balonları sıraya düzürdü. Öyrənən söhbətin iştirakçısı deyil, kənardan anlayır → Oxu və et, Kimə?: hər replikanı deyən adama verir (rol və növbəni mətndən çıxarır).",
+  "risk": "Kataloq §4: Söhbəti sırala danışıq kanalında Mini dialoq ola bilər; burada öyrənən söhbətdə deyil, ona görə Oxu və et seçildi, həm də c13 (danışıq) ilə yan-yana ikinci mikrofon tapşırığı olmasın deyə. İlora iki balon alır. Səs yoxdur (R1: cavabdan əvvəl səs olmur), yeni səs 0. Tom Lamirin dostudur (c09 review və c10 ilə uyğun)."
+ }
+]

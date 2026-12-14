@@ -1,0 +1,702 @@
+[
+ {
+  "id": "u3d1_c03",
+  "goal": "“Where are you from?” sualını eşidib onun ad, telefon və ya e-poçt yox, haradan olduğunu soruşduğunu anlamaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Dil klubunun açılışı. Yeni tanış sənə yaxınlaşır.\nDinlə: o nəyi öyrənmək istəyir?\nOna uyğun kartını göstər.",
+  "learner_action": "Səsi dinləyir, əlindəki 4 kartdan birinə toxunur (ad nişanı, Bakı açıqcası, telefon, e-poçt kartı; hamısı ikonla, ingiliscə yazısız) və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hello! Where are you from?",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz olanda öyrənən Bakı açıqcasını tanışa uzadır, tanış gülümsəyib başını yelləyir, transkript açılır. Ad nişanı seçilsə: kind hearing, “Səsdə name yoxdur, from var”. Telefon və ya e-poçt seçilsə: kind hearing, “Səsdə phone / email yoxdur”.",
+  "new_audio": [],
+  "visual": "mövcud: SoundButton, SlowButton, PhotoCard (açıqca), ResultPanel | yeni: U3 dil klubu açılış səhnəsi (yaxınlaşan adsız tanış qadın), əldə 4 ikonlu kart (ad nişanı, Bakı açıqcası, telefon, e-poçt)",
+  "komek": [
+   "İpucu: Sualın əvvəlindəki və sonundakı sözə qulaq as.",
+   "Hədəfləri azalt: 4 kartdan 2-si qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə qonşu masadakı tanış səninlə danışır.\nDinlə: o nəyi öyrənmək istəyir?\nOna uyğun kartını göstər.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Excuse me, where are you from?",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (klub → kafe); sətir “Excuse me” ilə başlayır və diqqəti yayındırır (köhnə review-dakı “Üzr istəyir” tələsi kimi)"
+  },
+  "reason": "Köhnə “Dinlə və anla” Azərbaycanca məna variantlarından seçim idi. İndi sualı eşidib hərəkətlə cavab verir: haradan olduğunu soruşana şəhər açıqcasını göstərir. Dinləmə bacarığı qalır.",
+  "risk": "Təsadüfi düz 1/4. Kartlar yalnız ikonladır (country hələ öyrədilməyib, D2). Bakı açıqcası rol kartıdır, öyrənən başqa yerdən olsa da hərəkət eynidir. “Mətni göstər”-in Köməklə sayılması Q15-dən asılıdır. Yeni səs 0."
+ },
+ {
+  "id": "u3d1_c05",
+  "goal": "Mesajda “Where are you from?” sualına I'm from + şəhər ilə özü yazaraq cavab vermək.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Klubun çatında yeni tanış sənə yazır.\nRol kartındakı şəhərlə cavab yaz.",
+  "learner_action": "Söhbət lentindəki mesajı oxuyur, rol kartında Bakı şəklini görür, sahəyə cavabı özü yazır (kafel yoxdur) və Göndər basır.",
+  "accepted": [
+   "I'm from Baku.",
+   "I'm from Baku!",
+   "I am from Baku.",
+   "Hi! I'm from Baku.",
+   "Hello! I'm from Baku.",
+   "I'm from Baku. And you?",
+   "Hi! I'm from Baku. And you?"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! Where are you from?",
+   "Baku"
+  ],
+  "action_result": "Cavab balonu göndərilir, tanış mətnlə “Nice to meet you!” yazır (səssiz). “I'm Baku.” → kind preposition; “I from Baku.” → kind be; “Im from Baku.” → Kiçik düzəliş (apostrof).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: rol kartı (Bakı şəkli və Baku yazısı)",
+  "komek": [
+   "İpucu: Bölmə 1-dəki “I'm” ilə başla.",
+   "İlk söz: I'm",
+   "Nümunə və səs: I'm from Baku."
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin çatında yeni qonaq sənə yazır.\nRol kartındakı şəhərlə cavab yaz.",
+   "accepted": [
+    "I'm from Tbilisi.",
+    "I'm from Tbilisi!",
+    "I am from Tbilisi.",
+    "Hi! I'm from Tbilisi.",
+    "I'm from Tbilisi. And you?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Where are you from?",
+    "Tbilisi"
+   ],
+   "change": "adam (hostel qonağı), yer (hostel), fakt (Baku → Tbilisi, rol kartında)"
+  },
+  "reason": "Köhnə tapşırıq söz kafelləri ilə cümlə qururdu. V2-də kafel yoxdur: mesaja özü yazır. Şəhər situasiyada sözlə deyilmir, rol kartında şəkillə görünür, ona görə cavab ələ verilmir.",
+  "risk": "Yeni ifadədən (u3d1_c04) sonra ilk yazılı istehsaldır; U3-də söz bankı yoxdur (yalnız U1–U2, Q20), kömək İpucu → İlk söz → Nümunədir. Tanışın cavab balonu yalnız mətndir. Yeni səs 0."
+ },
+ {
+  "id": "u3d1_c14",
+  "goal": "Üz-üzə “Where are you from?” sualına I'm from + şəhər ilə səslə cavab vermək.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Klubda tanışlıq oyunu: hər kəs kartındakı şəhərdəndir.\nYeni tanış səninlə danışır. Cavab ver.",
+  "learner_action": "Tanışın sualını eşidir, rol kartında Big Ben şəklinə və London yazısına baxır, mikrofonla cavab verir (və ya “Yazaraq cavab ver”).",
+  "accepted": [
+   "I'm from London.",
+   "I am from London.",
+   "I'm from London!",
+   "Hi! I'm from London.",
+   "Hello! I'm from London.",
+   "I'm from London. And you?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hi! Where are you from?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Nice to meet you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "London"
+  ],
+  "action_result": "Düz olanda tanış “Nice to meet you!” deyib əl sıxır. “I'm London.” → kind preposition; “I from London.” → kind be. Proxy yoxdursa “Özünü dinlə” paneli açılır, nəticə yazılmır.",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, VoiceOrb, SituationCard (parts.tsx), ResultPanel | yeni: rol kartı (Big Ben şəkli və London yazısı), U3 dil klubu səhnəsi",
+  "komek": [
+   "İpucu: Şəhərin adından əvvəl “-dan” ayrıca söz kimi gəlir.",
+   "İlk söz: I'm",
+   "Nümunə və səs: I'm from London."
+  ],
+  "review_variant": {
+   "situation_az": "Kursun ilk günü: hər kəs kartındakı şəhərdəndir.\nMüəllim səninlə danışır. Cavab ver.",
+   "accepted": [
+    "I'm from Paris.",
+    "I am from Paris.",
+    "I'm from Paris!",
+    "Hello! I'm from Paris.",
+    "I'm from Paris. And you?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Hello! Where are you from?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "Paris"
+   ],
+   "change": "adam (müəllim), yer (kurs), fakt (London → Paris)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kursun qrup çatında müəllim hər kəsə yazır.\nRol kartındakı şəhərlə cavab yaz.",
+   "accepted": [
+    "I'm from Paris.",
+    "I am from Paris.",
+    "Hello! I'm from Paris.",
+    "I'm from Paris. And you?"
+   ],
+   "shown_english": [
+    "Hello! Where are you from?",
+    "Paris"
+   ]
+  },
+  "reason": "Köhnə səsli cavab Danış → Cavab ver olaraq qalır. Köhnə situasiya şəhəri sözlə verirdi; indi şəhər rol kartında şəkillə görünür.",
+  "risk": "Proxy olmadan danışıq “Yoxlanmadı” olur (Q2). Yazılı əkiz fərziyyə Q1-dən asılıdır. Müəllim strangerF səsidir (köhnə review faylı). “London” rol kartında ad kimi görünür, cümlə deyil. Yeni səs 0."
+ },
+ {
+  "id": "u3d1_c15",
+  "goal": "Qısa yazışmada sualı cavabdan ayırıb kimin haradan olduğunu (I'm from + şəhər) oxuyub anlamaq.",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Klubun çatında iki yeni tanış yazışır.\nHər tanışın şəklini xəritədə öz şəhərinə bərkit.",
+  "learner_action": "Üç qısa mesajı oxuyur, qadın və kişi avatarlarını klubun divar xəritəsində 4 şəhərdən birinə (Baku, London, Paris, Berlin) sürükləyir və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! Where are you from?",
+   "I'm from Baku. And you?",
+   "I'm from London.",
+   "Baku",
+   "London",
+   "Paris",
+   "Berlin"
+  ],
+  "action_result": "Şəkillər xəritəyə yapışır; düz olanda qadın London, kişi Baku nişanında yaşıl yanır. Qadın Bakıya qoyulsa: kind meaning, izah “Where are you from? sualdır, qadının cavabı son mesajdadır”. Kişi Londona qoyulsa: kind meaning.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (TaskScreens.tsx:161), ScenePlaceBoard (NewTaskScreens.tsx:286), ResultPanel | yeni: U3 dil klubunun divar xəritəsi (4 şəhər nişanı, kodla), iki adsız avatar (qadın, kişi)",
+  "komek": [
+   "İpucu: Sual verən özü haqqında ilk mesajda heç nə demir.",
+   "Hədəfləri azalt: 4 şəhərdən 2-si qalır.",
+   "Açar sözün mənası: And you? — Bəs sən?"
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin çatında iki qonaq yazışır.\nHər qonağın şəklini xəritədə öz şəhərinə bərkit.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Excuse me, where are you from?",
+    "I'm from Istanbul. And you?",
+    "I'm from Tbilisi.",
+    "Istanbul",
+    "Tbilisi",
+    "Baku",
+    "London"
+   ],
+   "change": "yer (hostel), adam (bu dəfə kişi soruşur, qadın cavab verir), fakt (Istanbul, Tbilisi)"
+  },
+  "reason": "Köhnə “Kim nə dedi?” tərcümə cütləşdirməsi idi (kataloq §4: Oxu və et). İndi tərcümə yoxdur: yazışmanı oxuyub sualı cavabdan ayırır və hər adamı öz şəhərinə bərkidir. Oxu bacarığı qalır.",
+  "risk": "Təsadüfi düz 1/16. Köhnə yayındırıcı “What's your name?” (Bölmə 1) işlənmir, dərsin məqsədi haradan sualıdır. Avatarlar adsızdır ki, u3d1_c16-dakı Anna və u3d1_c13-dəki adlarla fakt ziddiyyəti olmasın. Cavabdan əvvəl səs yoxdur (oxu qaydası)."
+ },
+ {
+  "id": "u3d1_c16",
+  "goal": "Adını artıq bilən tanışdan haradan olduğunu “Where are you from?” ilə soruşmaq.",
+  "screen": "S2",
+  "mode": "S2.sec",
+  "skill": "speaking",
+  "situation_az": "Klub hər qonağa öz şəhərinin açıqcasını verir.\nYeni tanış adını deyir. Soruş və düz açıqcanı ver.",
+  "learner_action": "Tanışın salamını eşidir, mikrofonla onun haradan olduğunu soruşur (və ya yazaraq). Cavabı eşidəndən sonra 4 açıqcadan birini (Berlin, London, Istanbul, Paris) Annaya verir və Yoxla basır.",
+  "accepted": [
+   "Where are you from?",
+   "Hi! Where are you from?",
+   "Hi, Anna! Where are you from?",
+   "Anna, where are you from?",
+   "Nice to meet you! Where are you from?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hi! I'm Anna.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "I'm from Berlin.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "I'm from London.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "I'm from Istanbul.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Oh, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Berlin",
+   "London",
+   "Istanbul",
+   "Paris"
+  ],
+  "action_result": "Sual qiymətlənən kimi nəticə yazılır, Anna sirr variantından cavab verir (mətn gizli). Düz açıqca verilsə transkript açılır, Anna “Oh, thanks!” deyir. “What's your name?” soruşulsa: Situasiyaya uyğun deyil (adını artıq dedi). Səhv açıqca: boz “Bir də dinlə” paneli, yazılmır.",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, PhotoCard (açıqcalar), ResultPanel | yeni: gizli kart skeleti və S2 hərəkət addımı (ActEngine), 4 şəhər açıqcası (şəkil və ad: Berlin, London, Istanbul, Paris)",
+  "komek": [
+   "İpucu: Adını artıq bilirsən. Bu dərsin ilk sualını xatırla.",
+   "İlk söz: Where",
+   "Nümunə və səs: Where are you from?"
+  ],
+  "review_variant": {
+   "situation_az": "Hostel hər qonağa öz şəhərinin açıqcasını verir.\nQonağın adını bilirsən. Soruş və düz açıqcanı ver.",
+   "accepted": [
+    "Where are you from?",
+    "Hello! Where are you from?",
+    "Nice to meet you! Where are you from?",
+    "You too! Where are you from?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Hello! Nice to meet you.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "I'm from Istanbul.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "I'm from Baku.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "I'm from London.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Oh, thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "Istanbul",
+    "Baku",
+    "London",
+    "Tbilisi"
+   ],
+   "change": "yer (hostel), adam (başqa adsız qonaq), sirr dəsti dəyişir (Berlin çıxır, Baku girir)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Klubun çatında yeni tanış sənə yazır.\nOna öz şəhərinin açıqcasını göndərmək istəyirsən.",
+   "accepted": [
+    "Where are you from?",
+    "Hi! Where are you from?",
+    "Hi, Anna! Where are you from?",
+    "Nice to meet you! Where are you from?"
+   ],
+   "shown_english": [
+    "Hi! I'm Anna."
+   ]
+  },
+  "reason": "Köhnə tapşırıq çatda sualı yazdırırdı. Haradan sualı həm də danışıq hədəfidir: Soruş və et-də real məlumat boşluğu var, cavabı eşidib açıqcanı verir. Çat versiyası yazılı əkizdə qalır.",
+  "risk": "Kanal dəyişir (çat → üz-üzə), yazı forması yazılı əkizdə qorunur (fərziyyə Q1). Anna adsız tanışdır (strangerF), sirr variantları dəyişə bilər (Q8); köhnə fakt Berlin variantlardan biridir. Hərəkət addımı yazılmır. Proxy olmadan sual “Yoxlanmadı” olur, Anna yenə kanonik cavab verir (Q2). Yazıdan danışığa keçəndə məcburilik dəyişir (Q18). Yeni səs 0."
+ },
+ {
+  "id": "u3d1_c07",
+  "goal": "Özün haqqında haradan olduğunu (məs. I'm from Azerbaijan) səslə demək.",
+  "screen": "S1",
+  "mode": "S1.ozun",
+  "skill": "speaking",
+  "situation_az": "Klubun qeydiyyat masasında işçi vərəqə doldurur.\nİşçinin sualına özün haqqında cavab ver.",
+  "learner_action": "İşçinin sualını eşidir və mikrofonla öz həqiqi və ya uydurma ölkəsini, şəhərini deyir (və ya yazaraq).",
+  "accepted": [
+   "I'm from Azerbaijan.",
+   "I am from Azerbaijan.",
+   "I'm from Baku.",
+   "Hello! I'm from Azerbaijan.",
+   "I'm from Azerbaijan. And you?",
+   "I'm from London.",
+   "I'm from Istanbul."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hello! Where are you from?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz olanda işçi vərəqənin ölkə sahəsinə bayraq ikonu qoyur və “Thank you!” deyir. “I'm Azerbaijan.” → kind preposition; “I from Azerbaijan.” → kind be. Yer adı üçün istənilən ölkə və ya şəhər qəbuldur (köhnə myOrigin qaydası).",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, VoiceOrb, FormSheet (TaskScreens.tsx), ResultPanel | yeni: U3 klubun qeydiyyat masası (işçi qadın, bayraq sahəli vərəqə)",
+  "komek": [
+   "İpucu: Azərbaycancadakı “-dan” ingiliscə yerin adından əvvəl ayrıca gəlir.",
+   "İlk söz: I'm",
+   "Nümunə və səs: I'm from Azerbaijan."
+  ],
+  "review_variant": {
+   "situation_az": "Taksidə sürücü səninlə söhbət edir.\nSürücünün sualına özün haqqında cavab ver.",
+   "accepted": [
+    "I'm from Azerbaijan.",
+    "I am from Azerbaijan.",
+    "I'm from Baku.",
+    "I'm from Azerbaijan. And you?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Where are you from?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (taksi sürücüsü), yer (taksi)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kursun qrup çatına yeni üzv qoşulub, sənə yazır.\nÖzün haqqında cavab yaz.",
+   "accepted": [
+    "I'm from Azerbaijan.",
+    "I'm from Baku.",
+    "Hello! I'm from Azerbaijan.",
+    "I'm from Azerbaijan. And you?"
+   ],
+   "shown_english": [
+    "Hello! Where are you from?"
+   ]
+  },
+  "reason": "Köhnə qayda (myOrigin) istənilən yeri qəbul edirdi, yəni bu tapşırıq öz məlumatını deməkdir: Danış → Özün haqqında. Hissə yeni öyrədilən Azerbaijan sözü ilə açılır.",
+  "risk": "Həqiqi və ya uydurma yer qəbuldur; Azərbaycan şəhərlərindən yalnız Baku nümunədədir. Yazılı əkiz Q1-dən asılıdır. Sürücü strangerF səsidir (köhnə review faylı). Proxy yoxdursa “Yoxlanmadı” (Q2). Yeni səs 0."
+ },
+ {
+  "id": "u3d1_c08",
+  "goal": "from sözünün yerin adından əvvəl ayrıca gəldiyini bilmək və “I'm Baku.” səhvini düzəltmək: I'm from Baku.",
+  "screen": "W1",
+  "mode": "W1.qaralama",
+  "skill": "writing",
+  "situation_az": "İlora klubdakı yeni tanışa cavab yazıb.\nGöndərməzdən əvvəl səndən yoxlamağı xahiş edir.\nSəhvi düzəlt və göndər.",
+  "learner_action": "Çatda tanışın sualını və İloranın qaralamasını oxuyur, qaralamanı sahədə düzəldir və Göndər basır.",
+  "accepted": [
+   "I'm from Baku.",
+   "I'm from Baku!",
+   "I am from Baku.",
+   "Hi! I'm from Baku."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! Where are you from?",
+   "I'm Baku."
+  ],
+  "action_result": "Düzələn mesaj İloranın adından gedir, İlora mətnlə “Thanks!” yazır (səssiz). Qaralama dəyişmədən göndərilsə: kind preposition, izah “Haradan olduğunu deyəndə from lazımdır”. “I'm at Baku.” → kind preposition; “I from Baku.” → kind be.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: draft sahəsi (W1.qaralama), İloranın qaralama balonu (neytral rəng)",
+  "komek": [
+   "İpucu: Azərbaycancada “-dan” şəkilçidir, ingiliscə şəhərdən əvvəl ayrıca söz gəlir.",
+   "İlk söz: I'm",
+   "Nümunə və səs: I'm from Baku."
+  ],
+  "review_variant": {
+   "situation_az": "Lamir hostelin çatında yeni qonağa cavab yazıb.\nGöndərməzdən əvvəl səndən yoxlamağı xahiş edir.\nSəhvi düzəlt və göndər.",
+   "accepted": [
+    "Hi! I'm from Baku. And you?",
+    "I'm from Baku. And you?",
+    "Hi! I am from Baku. And you?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Where are you from?",
+    "Hi! I'm Baku. And you?"
+   ],
+   "change": "adam (İlora → Lamir), yer (hostel), qaralama mətni dəyişir; səhv növü eynidir (preposition)"
+  },
+  "reason": "Köhnə “Sözü tamamla” 3 variantdan bir boşluq seçirdi (qadağan format). Məqsəd from-un yeridir; azərbaycanlıların tipik səhvi “I'm Baku.”-dur. Qaralamanı düzəlt bu səhvi tutur və öyrənən cümləni özü yazır.",
+  "risk": "Fərziyyə Q9: U3+ dərsdə Qaralamanı düzəlt ≤1; D1-də yeganədir. Qaralama səslənmir, emoji və teachCard yoxdur, bütün sözləri öyrədilib. Oxudan yazıya keçir. İlora və Lamirin Bakıdan olması köhnə tapşırıqların faktıdır, dəyişmir. Yeni səs 0."
+ },
+ {
+  "id": "u3d1_c10",
+  "goal": "“Me too!” cavabını eşidib danışanın da eyni şəhərdən olduğunu anlamaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "İlora klubda yeni tanışla danışır.\nDinlə: tanış haradandır?\nXəritədə onun şəhərinə toxun.",
+  "learner_action": "Üç sətirlik qısa söhbəti dinləyir (təkrar və Yavaş pulsuzdur), divar xəritəsində 4 şəhərdən birinə (Baku, London, Paris, Istanbul) toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hi! Where are you from?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "I'm from Baku. And you?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Me too!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Baku",
+   "London",
+   "Paris",
+   "Istanbul"
+  ],
+  "action_result": "Düz olanda tanışın avatarı Bakı nişanına keçib İloranın yanında dayanır, transkript açılır. Başqa şəhər seçilsə: kind hearing, izah “Me too — mən də: o da Bakıdandır”.",
+  "new_audio": [],
+  "visual": "mövcud: CountryMap (TaskScreens.tsx:818, dünya görünüşü), SoundButton, SlowButton, ResultPanel | yeni: xəritədə 4 şəhər nişanı (kodla), U3 klub səhnəsi",
+  "komek": [
+   "İpucu: Tanışın son sözünə qulaq as: İloranın dediyinə necə cavab verir?",
+   "Hədəfləri azalt: 4 şəhərdən 2-si qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Qatarda Lamir yanındakı qadınla danışır.\nDinlə: qadın haradandır?\nXəritədə onun şəhərinə toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Excuse me, where are you from?",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "I'm from Baku.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "I'm from Istanbul.",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "Baku",
+    "Istanbul",
+    "London",
+    "Tbilisi"
+   ],
+   "change": "adam (İlora → Lamir), yer (qatar), polyarlıq (eyni şəhər → başqa şəhər: adsız tanışın sirr variantı Istanbul)"
+  },
+  "reason": "Köhnə “Cavab cütü” cümlələri cavablarla cütləşdirirdi (qadağan match). Yeni ifadənin (Me too) mənası indi hərəkətlə yoxlanır: tanışın cavabından onun şəhərini xəritədə tapır. Oxudan dinləməyə keçir (U3 dinləmə hədəfi 20 → 29).",
+  "risk": "Dərs versiyasında eşidilən yeganə şəhər Bakıdır, açar sözlə təxmin mümkündür; review-da adsız tanışın cavabı dəyişir (Q8), “həmişə Bakı” strategiyası işləmir. Köhnə 3-cü cüt (Nice to meet you → You too) U1 spiralıdır, burada yoxdur. Adlı personajın (İlora, Lamir) faktı hədəf deyil. “Mətni göstər”: Q15. Yeni səs 0."
+ },
+ {
+  "id": "u3d1_c11",
+  "goal": "Eyni şəhərdən olanda mesaja “Me too!” ilə qısa cavab yazmaq.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Klubun çatında yeni tanış sənə yazır.\nProfilinə bax və qısa cavab yaz.",
+  "learner_action": "Mesajı oxuyur, öz profil başlığında Bakı nişanını görür, sahəyə qısa cavab yazır və Göndər basır.",
+  "accepted": [
+   "Me too!",
+   "Me too.",
+   "Me too! I'm from Baku.",
+   "Me too. I'm from Baku.",
+   "Hi! Me too!"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! I'm from Baku.",
+   "Baku"
+  ],
+  "action_result": "Tanış mətnlə “Nice to meet you!” yazır (səssiz), iki profil nişanı yan-yana yanır. “You too!” → kind pronoun, izah “You too — sənə də”. “I'm from Baku.” → Düz (hədəfdən kənar), neytral qeyd “Dərsin ifadəsi: Me too!”.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: çat başlığında profil şəhər nişanı (Bakı)",
+  "komek": [
+   "İpucu: Profillərinizdə eyni şəhər var. Bu hissənin yeni qısa ifadəsini xatırla.",
+   "İlk söz: Me",
+   "Nümunə və səs: Me too!"
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin çatında yeni qonaq sənə yazır.\nProfilinə bax və qısa cavab yaz.",
+   "accepted": [
+    "Me too!",
+    "Me too.",
+    "Me too! I'm from London.",
+    "Me too. I'm from London."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "I'm from London.",
+    "London"
+   ],
+   "change": "adam (hostel qonağı), yer (hostel), fakt (Baku → London, rol profilində)"
+  },
+  "reason": "Köhnə “Dialoqu tamamla” artıq sərbəst yazı idi; Yaz → Cavab yaz olaraq qalır. Şəhərin eyniliyi situasiyada sözlə deyilmir, profil nişanı ilə görünür.",
+  "risk": "Situasiya “mən də” demir, eynilik yalnız vizualdır. Profil şəhəri rol faktıdır (öyrənən Bakıdan olmaya bilər). Yeni səs 0."
+ },
+ {
+  "id": "u3d1_c12",
+  "goal": "Söhbəti açıb tanışdan haradan olduğunu soruşmaq və eyni yerdən olanda “Me too!” demək.",
+  "screen": "S3",
+  "mode": "S3.baslat",
+  "skill": "speaking",
+  "situation_az": "Klubda yeni tanışla salamlaşdın, adını bilirsən.\nSöhbəti sən başlat.",
+  "learner_action": "1-ci növbədə tanışdan haradan olduğunu soruşur; cavabı eşidib rol kartındakı şəhərlə (Bakı) müqayisə edir və 2-ci növbədə qısa cavab verir. Hər növbə mikrofonla və ya yazaraq.",
+  "accepted": [
+   "Where are you from?",
+   "Hi! Where are you from?",
+   "Excuse me, where are you from?",
+   "Me too!",
+   "Me too.",
+   "Me too! I'm from Baku."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I'm from Baku.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Nice to meet you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Baku"
+  ],
+  "action_result": "1-ci növbədən sonra tanış “I'm from Baku.” deyir, 2-ci növbədən sonra “Nice to meet you!” ilə söhbət bağlanır, bir nəticə yazılır. 1-ci növbədə “What's your name?” → Situasiyaya uyğun deyil (adını bilirsən). 2-ci növbədə “You too!” → kind pronoun; “I'm from Baku.” düz sayılır, neytral qeyd “Dərsin ifadəsi: Me too!”. “Sorry?” deyilsə sətir yavaş təkrarlanır.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, HoldToTalk, ResultPanel | yeni: DialogueRunner və növbə göstəricisi, rol kartı (Bakı nişanı)",
+  "komek": [
+   "İpucu: 1-ci növbədə dərsin ilk sualını xatırla; 2-ci növbədə rol kartına bax.",
+   "İlk söz: Where (1-ci növbə), Me (2-ci növbə)",
+   "Nümunə və səs: Where are you from? Me too!"
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin mətbəxində yeni qonaq. Adını bilirsən.\nSöhbəti sən başlat.",
+   "accepted": [
+    "Where are you from?",
+    "Hi! Where are you from?",
+    "Me too!",
+    "Me too.",
+    "Me too! I'm from Istanbul."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I'm from Istanbul.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Nice to meet you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "Istanbul"
+   ],
+   "change": "yer (hostel mətbəxi), fakt (rol kartı və tanışın şəhəri: Istanbul)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Klubun çatında yeni tanış sənə yazır.\nAdını bilirsən. Onun şəhərini öyrənmək istəyirsən.",
+   "accepted": [
+    "Where are you from?",
+    "Hi! Where are you from?",
+    "Nice to meet you! Where are you from?",
+    "You too! Where are you from?"
+   ],
+   "shown_english": [
+    "Hello! Nice to meet you."
+   ]
+  },
+  "reason": "Köhnə tapşırıq tək sual idi. Bu hissə “Me too”-nu öyrədir, ona görə Mini dialoq (Sən başlat) sualı və “Me too”-nu bir söhbətdə birləşdirir: öyrənənin sualı tanışın cavabını açır. Hissədə yeganə Mini dialoqdur.",
+  "risk": "Mini dialoq ağırdır (2 qiymətli növbə, 2 proxy sorğusu). Tanışın Bakıdan olması rol oyunudur (adsız tanış). Köhnə cavab “I'm from London.” işlənmir, çünki 2-ci növbə eyni şəhər istəyir. Yazılı əkiz yalnız sual növbəsini saxlayır (Q1). Proxy yoxdursa söhbət kanonik şaxə ilə gedir (Q2). Yeni səs 0."
+ },
+ {
+  "id": "u3d1_c13",
+  "goal": "Yazışmada “Me too!”-nun əvvəlki mesajdakı şəhərə aid olduğunu oxuyub anlamaq.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Klub hər qonağa öz şəhərinin nişanını verir.\nÇatı oxu və Bakı nişanlarını sahiblərinə ver.",
+  "learner_action": "Dörd qısa mesajı oxuyur, Bakı nişanını sürükləyib Bakıdan olan hər adamın avatarına qoyur (Aysel, Nora, Murad, Ali arasından) və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! I'm from Baku.",
+   "Me too!",
+   "I'm from London.",
+   "I'm from Istanbul.",
+   "Aysel",
+   "Nora",
+   "Murad",
+   "Ali",
+   "Baku"
+  ],
+  "action_result": "Düz olanda Aysel və Noranın avatarında Bakı nişanı yanır. Nora buraxılsa: kind meaning, izah “Me too — mən də: Nora da Bakıdandır”. Murad və ya Aliyə nişan verilsə: kind meaning.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (TaskScreens.tsx:161), PersonDot (NewTaskScreens.tsx:22), ResultPanel | yeni: give lövhəsi (nişanı avatara vermək), Bakı nişanı (kodla)",
+  "komek": [
+   "İpucu: Nora şəhərini adla yazmır, kiminsə mesajına cavab verir.",
+   "Hədəfləri azalt: 4 adamdan 3-ü qalır (Ali çıxır).",
+   "Açar sözün mənası: Me too — mən də."
+  ],
+  "review_variant": {
+   "situation_az": "Hostel hər qonağa öz şəhərinin nişanını verir.\nÇatı oxu və London nişanlarını sahiblərinə ver.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "I'm from Tbilisi.",
+    "Hi! I'm from London.",
+    "Me too!",
+    "I'm from Istanbul.",
+    "Nigar",
+    "Murad",
+    "Kamran",
+    "Ali",
+    "London"
+   ],
+   "change": "yer (hostel), adam (Kamran Murada cavab verir), fakt (London nişanları; Murad və Ali dərsdəki şəhərlərində qalır)"
+  },
+  "reason": "Köhnə “Söhbəti tamamla” 3 sözdən birini boşluğa seçirdi (qadağan format). İndi “Me too”-nu oxuyub anlamaq hərəkətlə yoxlanır: şəhərini adla yazmayan Noranın da Bakıdan olduğunu tapıb nişanı ona verir.",
+  "risk": "Bir addımlı nəticədir, Detektiv deyil. Adlar birdəfəlik tanışlardır, kanon faktı deyil; ad mənşəyi ilə təxmin işləmir (Murad London, Nora Bakı). Təsadüfi düz təxminən 1/15. Cavabdan əvvəl səs yoxdur. Oxu bacarığı qalır."
+ }
+]

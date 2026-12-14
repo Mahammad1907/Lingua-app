@@ -1,0 +1,629 @@
+[
+ {
+  "id": "d3_c02",
+  "goal": "I'm / My name is ilə yazanın öz adını deməsini başqasına ad ilə salam verməkdən ayırmaq.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Kursun yeni qrup çatında profillərdə ad yoxdur.\nMesajları oxu, hər adı öz sahibinə ver.",
+  "learner_action": "Üç qısa mesajı oxuyur və Murad, Nora, Ali ad etiketlərini hər mesajı yazan rəngli avatara sürüşdürür, sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! I'm Murad.",
+   "Hello, Murad! I'm Nora.",
+   "Hi, Nora! My name is Ali.",
+   "Murad",
+   "Nora",
+   "Ali"
+  ],
+  "action_result": "Adlar profillərə yazılır, çatda hər mesajın üstündə yazanın adı görünür. Səhv etiket qırmızı olur və izah çıxır: salam verilən ad başqasınındır.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (qrup çatı) | yeni: rəngli dairə avatarlar (adsız, cinssiz) və ad etiketi give lövhəsi (ortaq ActEngine)",
+  "komek": [
+   "İpucu: Hər mesajda yazan özü haqqında nə deyir? Salam verdiyi adla qarışdırma.",
+   "Hədəfləri azalt: bir etiket (Murad) öz yerinə qoyulur.",
+   "Açar sözün mənası: I'm — mən ...-am; My name is — mənim adım ...-dır."
+  ],
+  "review_variant": {
+   "screen": "R1",
+   "mode": "R1.kime",
+   "skill": "reading",
+   "situation_az": "İdman zalının yeni çatında profillərdə ad yoxdur.\nMesajları oxu, hər adı öz sahibinə ver.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Hello! My name is Ali.",
+    "Hi, Ali! I'm Nora.",
+    "Hello, Nora! I'm Murad.",
+    "Ali",
+    "Nora",
+    "Murad"
+   ],
+   "change": "yer: kurs çatı → idman zalının çatı; fakt: adların sırası və yazanları dəyişib"
+  },
+  "reason": "Köhnə 'Oxu və anla' azərbaycanca məna variantlarından seçim idi (Duolingo tipli). Oxu və et → Kimə?: mesajı oxuyub adı sahibinə vermək I'm / My name is-in 'öz adını demək' olduğunu hərəkətlə yoxlayır; 'Hi, Murad!' tipli salam yayındırıcıdır.",
+  "risk": "Kart d3_c03-dən əvvəldir: What's your name? hələ öyrədilməyib, ona görə mətnlərdə sual yoxdur. D3-də öyrədilmiş adlar yalnız Ilora, Lamir, Ali, Nora, Murad-dır; İlora əvəzinə adsız yoldaşlar (avatar adlı personajı tanıtmasın deyə). Təsadüfi düz yerləşdirmə 1/6. fərziyyə Q8."
+ },
+ {
+  "id": "d3_c04",
+  "goal": "Mesajda yeni tanışın adını What's your name? sualı ilə soruşmaq.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Kursda yeni yoldaş sənə yazdı.\nAdını bilmirsən. Cavab yaz və adını öyrən.",
+  "learner_action": "Yeni yoldaşın salam mesajını görür, sahəyə özü sual yazıb göndərir (kafel yoxdur).",
+  "accepted": [
+   "What's your name?",
+   "Hi! What's your name?",
+   "Hello! What's your name?",
+   "What is your name?"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hello!"
+  ],
+  "action_result": "Sual balonu lentə düşür, yoldaş 😊 ilə cavab verir. 'Whats your name?' → Kiçik düzəliş (apostrof); 'What's my name?' → Səhv (kind possessive).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline + Field ('Yeni yoldaş', oğlan avatarı) | yeni: yoxdur",
+  "komek": [
+   "İpucu: Sual 'nə' mənasındakı sözlə başlayır.",
+   "İlk söz: What's",
+   "Söz bankı (U1, sual 20): your, is, What's, name, my, ?",
+   "Nümunə və səs: Hi! What's your name?"
+  ],
+  "review_variant": {
+   "screen": "W1",
+   "mode": "W1.cavab",
+   "skill": "writing",
+   "situation_az": "Kursdakı yeni qız sənə yazdı.\nAdını bilmirsən. Cavab yaz və adını öyrən.",
+   "accepted": [
+    "What's your name?",
+    "Hi! What's your name?",
+    "Hello! What's your name?",
+    "What is your name?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi!"
+   ],
+   "change": "adam: yeni oğlan → yeni qız; fakt: Hello → Hi"
+  },
+  "reason": "Köhnə 'Mesajı qur' söz kafelləri ilə idi (qadağan). Kataloqun W1 nümunəsi: kanal mesajdır, sualı öyrənən özü yazır; kafellər yalnız Kömək 3-də söz bankıdır.",
+  "risk": "Yeni ifadədən (d3_c03) dərhal sonra ilk istehsaldır, çətin ola bilər: Kömək pillələri var. fərziyyə Q20 (söz bankı)."
+ },
+ {
+  "id": "d3_c05",
+  "goal": "Eşidəndə your (sənin) ilə my (mənim) fərqini tutmaq: kim sənin adını soruşur, kim öz adını deyir.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Kursun qrup çatına üç səsli mesaj gəlib.\nBiri sənin adını öyrənmək istəyir.\nDinlə və onun mesajına toxun.",
+  "learner_action": "Üç səsli mesajı dinləyir (təkrar və Yavaş pulsuzdur), sənin adını soruşan mesaja toxunur, sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "My name is Ali.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Hi! What's your name?",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Hello!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Seçilən mesaj işıqlanır, transkript açılır, soruşan qız 😊 göndərir. 'My name is Ali.' seçilsə: Səhv (kind possessive), izah: my — mənim, your — sənin.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline + səsli mesaj balonları (callKind 'voice') | yeni: səsli mesaja toxunma hədəfi (L1.tap, ortaq ActEngine)",
+  "komek": [
+   "İpucu: Kim öz adını deyir, kim sual verir? Sual verən cavab gözləyir.",
+   "Hədəfləri azalt: üç mesajdan biri sönür.",
+   "Mətni göstər: üç səsli mesajın mətni açılır."
+  ],
+  "review_variant": {
+   "screen": "L1",
+   "mode": "L1.tap",
+   "skill": "listening",
+   "situation_az": "İdman zalının çatına üç səsli mesaj gəlib.\nBiri sənin adını öyrənmək istəyir.\nDinlə və onun mesajına toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I'm Nora. Nice to meet you!",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Hi! What's your name?",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Bye!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer: kurs çatı → idman zalının çatı; adam: soruşan indi kişidir; fakt: yayındırıcılar başqadır"
+  },
+  "reason": "Köhnə 'Sözü tamamla' 3 variantdan bir boşluq idi (qadağan). Məqsəd (your = sənin) dinləmə hərəkətinə çevrilir: 'What's your name?' ilə 'My name is Ali.' fərqini tutan düzgün mesajı seçir. Oxu → dinləmə (U1 hədəfi: dinləmə 8 → 20).",
+  "risk": "Bacarıq oxudan dinləməyə keçir. Təsadüfi tapma 1/3. Köhnə kartın oğlan səsi ('What's your name?') Lamirdir; Lamirin öyrənənin adını soruşması kanonla toqquşmasın deyə soruşan adsız qızdır (strangerF, səs var). fərziyyə Q15 (Mətni göstər), Q8."
+ },
+ {
+  "id": "d3_c07",
+  "goal": "Tanış olanda Nice to meet you ifadəsini öz növbəndə axıcı demək.",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Ziyafətdə İlora Lamirlə tanış olur. Dinlə.\nİndi yeni qonaq sənə yaxınlaşır.\nNövbə sənindir: İlora kimi cavab ver.",
+  "learner_action": "Əvvəl İloranın Lamirə dediyini dinləyir, sonra yeni qonağın sözünü eşidib mikrofonu basaraq ona öz cümləsini deyir (və ya 'Yazaraq cavab ver').",
+  "accepted": [
+   "Nice to meet you!",
+   "Nice to meet you, Ali!",
+   "Hi! Nice to meet you!",
+   "Hi, Ali! Nice to meet you!",
+   "Hello, Ali! Nice to meet you!",
+   "Hi! I'm [ad]. Nice to meet you!",
+   "My name is [ad]. Nice to meet you!"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Hello! Nice to meet you.",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "My name is Ali.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Ali gülümsəyib əl uzadır (səssiz reaksiya). İloranın və Alinin sətirlərinin mətni açılır. 'Özünü dinlə' panelində vurğu meet sözündədir (P1 linki).",
+  "new_audio": [],
+  "visual": "mövcud: d8/party-meet fonu, İlora və Lamir avatarları, SituationCard | yeni: Növbə sənindir mənbə balonu və 'Özünü dinlə' paneli (ortaq S1)",
+  "komek": [
+   "İpucu: İlora tanış olanda nə dedi? Sən də yeni qonağa elə cavab ver.",
+   "İlk söz: Nice",
+   "Nümunə və səs: Nice to meet you!"
+  ],
+  "review_variant": {
+   "screen": "S1",
+   "mode": "S1.novbe",
+   "skill": "speaking",
+   "situation_az": "Kursda Lamir yeni qızla tanış olur. Dinlə.\nİndi yeni yoldaş sənə yaxınlaşır.\nNövbə sənindir: Lamir kimi cavab ver.",
+   "accepted": [
+    "Nice to meet you!",
+    "Nice to meet you, Ali!",
+    "Hello! Nice to meet you!",
+    "Hello, Ali! Nice to meet you!",
+    "Hi, Ali! Nice to meet you!",
+    "Hi! I'm [ad]. Nice to meet you!"
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Hi! Nice to meet you!",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "My name is Ali.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam: nümunə verən İlora → Lamir; yer: ziyafət → kurs"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kursun çatında yeni yoldaş özünü təqdim etdi.\nOna cavab yaz.",
+   "accepted": [
+    "Nice to meet you!",
+    "Nice to meet you, Ali!",
+    "Hi, Ali! Nice to meet you!",
+    "Hello, Ali! Nice to meet you!",
+    "Hi! I'm [ad]. Nice to meet you!"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! My name is Ali."
+   ]
+  },
+  "reason": "Köhnə 'Dinlə və təkrarla' təcrid olunmuş təkrardır (qadağan). Kataloqa görə onun əvəzi Növbə sənindir: başqa adamın başqa cümləsini (İlora → Lamir) eşidir, sonra öz cümləsini başqa adama deyir. Tələffüz (vurğu meet) P1-ə keçir.",
+  "risk": "Kart d3_c06b-dən əvvəldir: You too hələ öyrədilməyib, ona görə qonaq 'Nice to meet you' demir, yalnız adını deyir. Mənbə sətri ('Hello! Nice to meet you.') qəbul siyahısında yoxdur, amma meet niyyəti onu da düz sayacaq. 'Hi! I'm [ad].' (ifadəsiz) → Situasiyaya uyğun deyil olmalıdır, niyyət cədvəlində yoxlanmalıdır. fərziyyə Q7 (müstəqil sayılır), Q1 (yazılı əkiz), Q2."
+ },
+ {
+  "id": "d3_c13",
+  "goal": "Tanışlığın üç cümləsini (What's your name? / Nice to meet you. / You too.) oxuyub hansının cavabsız qaldığını anlamaq.",
+  "screen": "R1",
+  "mode": "R1.cavabsiz",
+  "skill": "reading",
+  "situation_az": "Ziyafətdən sonra qonaqlar qrup çatında yazışır.\nBir mesaj cavabsız qalıb. Onu tap və toxun.",
+  "learner_action": "Üç mesajı oxuyur, kimin mesajına hələ cavab verilmədiyini anlayır və həmin mesaja toxunur, sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Ali: Hi! What's your name?",
+   "Nora: Nice to meet you, Murad!",
+   "Murad: You too!"
+  ],
+  "action_result": "Alinin sualı işıqlanır, Nora ona yazır (mətn, səssiz): 'Hi, Ali! I'm Nora.' Noranın mesajı seçilsə: Səhv (kind reply), izah: Murad ona 'You too!' ilə cavab verib.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (TaskScreens.tsx) qrup çatı, adlı avatarlar | yeni: yoxdur",
+  "komek": [
+   "İpucu: Hər sual və xoş söz bir cavab gözləyir. Hansına cavab gəlib?",
+   "Hədəfləri azalt: Muradın mesajı sönür.",
+   "Açar sözün mənası: You too — mən də."
+  ],
+  "review_variant": {
+   "screen": "R1",
+   "mode": "R1.cavabsiz",
+   "skill": "reading",
+   "situation_az": "Kursdan sonra yoldaşlar qrup çatında yazışır.\nBir mesaj cavabsız qalıb. Onu tap və toxun.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Nora: Hello, Ali! Nice to meet you.",
+    "Murad: Hi! What's your name?",
+    "Ali: You too, Nora!"
+   ],
+   "change": "yer: ziyafət → kurs; fakt: cavabsız mesaj indi ortadadır, soruşan Muraddır"
+  },
+  "reason": "Köhnə 'Kim nə dedi?' ingiliscə-azərbaycanca məna cütləşdirməsidir (qadağan). Oxu və et → Cavabsız qalan: üç cümlənin funksiyasını (sual, xoş söz, cavab) bilmədən düz mesajı tapmaq olmur. Mikrofon tapşırıqları (d3_c07, d3_c10) arasında toxunma tapşırığıdır.",
+  "risk": "Təsadüfi tapma 1/3. Cavabsız mesaj əsas versiyada birinci, review-da ortadadır ki, 'sonuncu mesaj' qaydası işləməsin. Köhnə kartdakı 3 səs (boy, girl, friend) işlənmir, silinmir. fərziyyə Q8."
+ },
+ {
+  "id": "d3_c10",
+  "goal": "Yeni tanışın adını səslə What's your name? ilə soruşub cavabdakı adı anlamaq.",
+  "screen": "S2",
+  "mode": "S2.sec",
+  "skill": "speaking",
+  "situation_az": "Ziyafətdə ad kartları masada qarışıb.\nYeni tanışın adını öyrən və kartını ona ver.",
+  "learner_action": "Tanışın salamını eşidir, mikrofonu basıb adını soruşur (və ya 'Yazaraq soruş'). Cavabı dinləyir və masadakı kartlardan onunkunu ona verir.",
+  "accepted": [
+   "What's your name?",
+   "Hi! What's your name?",
+   "Hello! What's your name?",
+   "What is your name?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hi!",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "I'm Nora. Nice to meet you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Nora",
+   "Ilora",
+   "Ali",
+   "Murad"
+  ],
+  "action_result": "Danışıq nəticəsi sual anında yazılır. Tanış adını deyir (transkript gizli), öyrənən Nora kartını ona verir; sonra transkript açılır, kart onun yaxasına keçir. Səhv kart: boz 'Bir də dinlə' paneli, heç nə yazılmır.",
+  "new_audio": [
+   {
+    "role": "strangerM",
+    "text": "I'm Murad. Nice to meet you!"
+   }
+  ],
+  "visual": "mövcud: d8/party-door fonu, ProfileCard/PhotoCard (ad kartı) | yeni: gizli kart skeleti və hərəkət kartları (S2, ActEngine)",
+  "komek": [
+   "İpucu: Bu dərsin əvvəlində öyrəndiyin ad sualını xatırla.",
+   "İlk söz: What's",
+   "Nümunə və səs: Hi! What's your name?"
+  ],
+  "review_variant": {
+   "screen": "S2",
+   "mode": "S2.sec",
+   "skill": "speaking",
+   "situation_az": "Kursda yeni oğlan var, adını bilmirsən.\nAdını öyrən və jurnalda onun adına toxun.",
+   "accepted": [
+    "What's your name?",
+    "Hi! What's your name?",
+    "Hello! What's your name?",
+    "What is your name?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Hi!",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "My name is Ali.",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "I'm Murad. Nice to meet you!",
+     "existing": false
+    }
+   ],
+   "shown_english": [
+    "Ali",
+    "Murad",
+    "Lamir"
+   ],
+   "change": "adam: qadın tanış → kişi tanış (sirr variantları: Ali / Murad); yer: ziyafət → kurs"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Qrup çatında yeni üzv sənə yazdı.\nAdını bilmirsən. Cavab yaz və adını öyrən.",
+   "accepted": [
+    "What's your name?",
+    "Hi! What's your name?",
+    "Hello! What's your name?",
+    "What is your name?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! 👋"
+   ]
+  },
+  "reason": "Kataloqun S2 nümunəsidir: köhnə 'Adını soruş' sualı Soruş və seç-ə keçir, ad suala qədər ekranda olmur, cavab hərəkətlə (kart vermək) işlənir.",
+  "risk": "D3-də öyrədilmiş qadın adı yalnız Nora-dır (Anna, Sara öyrədilməyib, kataloq nümunəsindən fərqli): əsas versiyada sirr 1-dir və hərəkət addımı asandır (yalnız səsin cinsi ilə Nora qalır); hərəkət yazılmır. Review strangerM ilə 2 sirrlidir; köhnə review-dakı qadın səsli 'I'm Murad. Nice to meet you!' işlənmir, strangerM ilə 1 yeni səs (kataloqun 16 sətirlik siyahısındadır). Review-da 'Lamir' kartı adlı personajındır, yayındırıcı zəifdir. fərziyyə Q8, Q14, Q1, Q2."
+ },
+ {
+  "id": "d3_c08",
+  "goal": "Eşidəndə Nice to meet you-ya You too cavabının uyğun gəldiyini anlamaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Ziyafətdə Lamirin yanına üç qonaq gəlir.\nLamir onlardan yalnız birinə cavab verir.\nDinlə: kimə? Ona toxun.",
+  "learner_action": "Üç qonağın sözünü və Lamirin cavabını dinləyir (təkrar və Yavaş pulsuzdur), Lamirin cavab verdiyi qonağa toxunur, sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "Nice to meet you!",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "What's your name?",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "Bye!",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "You too!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Lamir həmin qonaqla əl sıxır, transkript açılır. Sual verən qız seçilsə: Səhv (kind reply), izah: ad sualına ad ilə cavab verilir. Gedən qız seçilsə: izah: Bye-a Bye ilə cavab verilir.",
+  "new_audio": [],
+  "visual": "mövcud: d8/party fonu, PersonDot avatarları, SceneSpots | yeni: yoxdur (L1.tap ortaq ActEngine)",
+  "komek": [
+   "İpucu: Lamirin cavabı hansı xoş sözə uyğundur?",
+   "Hədəfləri azalt: üç qonaqdan biri sönür.",
+   "Mətni göstər: dörd sətrin transkripti açılır."
+  ],
+  "review_variant": {
+   "screen": "L1",
+   "mode": "L1.tap",
+   "skill": "listening",
+   "situation_az": "Ziyafətdə bir qızın yanına üç qonaq gəlir.\nQız onlardan yalnız birinə cavab verir.\nDinlə: kimə? Ona toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Nice to meet you!",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Hi! What's your name?",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "Bye!",
+     "existing": true
+    },
+    {
+     "role": "friend",
+     "text": "You too.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam: cavab verən Lamir → başqa qız (Tessa səsi, adsız); fakt: xoş sözü deyən qonaq qadındır"
+  },
+  "reason": "Köhnə 'Dinlə və seç' cavab variantlarından seçim idi (Duolingo tipli). Danış-a keçsəydi d3_c11 ilə eyni olardı, ona görə dinləmə qalır: üçüncü şəxsin söhbətində You too-nun hansı sözə cavab olduğunu hərəkətlə göstərir.",
+  "risk": "Təsadüfi tapma 1/3. friend səsi kanonda Tessadır; D3-də adı öyrədilmədiyi üçün adsız qonaq kimi görünür. Gedən qonaq qapıda çəkilməməlidir ki, vizual ipucu olmasın. fərziyyə Q15 (Mətni göstər)."
+ },
+ {
+  "id": "d3_c09",
+  "goal": "Mesajda What's your name? sualını anlayıb I'm / My name is ilə adını yazmaq.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "İlora sənə ilk dəfə yazır.\nMesajını oxu və ona cavab yaz.",
+  "learner_action": "İloranın mesajını oxuyur, nə soruşduğunu anlayır və öz adı ilə cavab yazıb göndərir.",
+  "accepted": [
+   "I'm [ad].",
+   "My name is [ad].",
+   "Hi, Ilora! I'm [ad].",
+   "Hi! My name is [ad].",
+   "Hello! I'm [ad]. Nice to meet you!",
+   "Hi, Ilora! I'm [ad]. Nice to meet you!"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! I'm Ilora. What's your name?"
+  ],
+  "action_result": "Cavab balonu lentə düşür, İlora 😊 göndərir. 'What's your name?' yazılsa: Səhv (kind reply), izah: o artıq soruşdu, sən cavab verirsən.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline + Field, İlora avatarı | yeni: yoxdur",
+  "komek": [
+   "İpucu: Dərs 2-də adını necə deyirdin, onu xatırla.",
+   "İlk söz: I'm",
+   "Söz bankı (U1, sual 20): I'm, My, name, is, Hi, Ilora",
+   "Nümunə və səs: My name is [ad]"
+  ],
+  "review_variant": {
+   "screen": "W1",
+   "mode": "W1.cavab",
+   "skill": "writing",
+   "situation_az": "İdman zalından tanış oğlan sənə yazır.\nMesajını oxu və ona cavab yaz.",
+   "accepted": [
+    "I'm [ad].",
+    "My name is [ad].",
+    "Hello! I'm [ad].",
+    "Hi! My name is [ad].",
+    "Hello! My name is [ad]. Nice to meet you!"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hello! What's your name?"
+   ],
+   "change": "adam: İlora → idman zalından oğlan; yer: kurs → idman zalı"
+  },
+  "reason": "Köhnə kart artıq mesaja yazılı cavabdır, W1.cavab qalır. Situasiya artıq 'adını yaz' demir: öyrənən sualı mesajdan özü anlayır, ingiliscə mesaj situasiyadan çatın içinə keçir.",
+  "risk": "Öz ad pattern ilə yoxlanır (≥3 fərqli ad qəbul olunmalıdır). İlora D3-də özünü təqdim edir (köhnə kartın faktı), kanonda öyrənənlə ilk yazışma kimi qalır. fərziyyə Q20."
+ },
+ {
+  "id": "d3_c11",
+  "goal": "Üz-üzə Nice to meet you-ya səslə You too / Nice to meet you too ilə cavab vermək.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Ziyafətdə yeni qonaqla tanış oldun.\nO sənə bir söz deyir. Dinlə və cavab ver.",
+  "learner_action": "Qonağın sözünü dinləyir, mikrofonu basıb ona qısa cavab verir (və ya 'Yazaraq cavab ver').",
+  "accepted": [
+   "You too!",
+   "Nice to meet you too!",
+   "Nice to meet you, too!"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Nice to meet you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qonaq gülümsəyir, onun sətrinin mətni açılır. 'Nice to meet you!' (əks cavabsız təkrar) → Dərsin ifadəsi: You too (neytral qeyd). 'Goodbye!' → Situasiyaya uyğun deyil (kind reply).",
+  "new_audio": [],
+  "visual": "mövcud: d8/party-meet fonu, SituationCard + qonaq avatarı | yeni: 'Özünü dinlə' paneli (ortaq S1)",
+  "komek": [
+   "İpucu: O sənə xoş söz dedi. Qısa cavabla eyni arzunu qaytar.",
+   "İlk söz: You",
+   "Nümunə və səs: You too!"
+  ],
+  "review_variant": {
+   "screen": "S1",
+   "mode": "S1.cavab",
+   "skill": "speaking",
+   "situation_az": "Kursda yeni yoldaşla tanış oldun.\nO sənə bir söz deyir. Dinlə və cavab ver.",
+   "accepted": [
+    "You too!",
+    "Nice to meet you too!",
+    "Nice to meet you, too!"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Nice to meet you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam: qadın qonaq → kişi yoldaş; yer: ziyafət → kurs"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Yeni tanışın sənə çatda yazdı.\nOna cavab yaz.",
+   "accepted": [
+    "You too!",
+    "Nice to meet you too!",
+    "Nice to meet you, too!",
+    "Hi, Nora! Nice to meet you too!"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! I'm Nora. Nice to meet you! 😊"
+   ]
+  },
+  "reason": "Köhnə 'Tanışlığa cavab ver' artıq üz-üzə danışıqdır, S1.cavab qalır. Situasiyadakı ingiliscə sitat çıxarılıb: öyrənən sözü yalnız eşidir.",
+  "risk": "Proxy olmadan nəticə Yoxlanmadı olur, yazılı yol var. Review-un kişi səsi (strangerM 'Nice to meet you!') mövcuddur. fərziyyə Q1 (yazılı əkiz), Q2."
+ },
+ {
+  "id": "d3_c12",
+  "goal": "Tanışlıq mesajlaşmasını yazılı sağollaşma ilə (Bye / Goodbye) bitirmək.",
+  "screen": "W1",
+  "mode": "W1.sesli",
+  "skill": "writing",
+  "situation_az": "İlora sənə səsli mesaj göndərdi.\nSən indi çıxırsan. Ona yazılı cavab ver və sağollaş.",
+  "learner_action": "İloranın səsli mesajını dinləyir (təkrar və Yavaş pulsuzdur), sahəyə cavab və sağollaşma yazıb göndərir.",
+  "accepted": [
+   "Bye!",
+   "Goodbye!",
+   "Bye, Ilora!",
+   "Goodbye, Ilora!",
+   "You too! Bye!",
+   "You too! Goodbye!",
+   "You too! Bye, Ilora!",
+   "Nice to meet you too! Bye!"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Nice to meet you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Cavab balonu lentə düşür, İlora 👋 göndərir, söhbət bağlanır. Səsli mesajın mətni yalnız cavabdan sonra açılır. 'Hello!' → Situasiyaya uyğun deyil (gedirsən). Yalnız 'You too!' → Bir hissə qaldı (sağollaş).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline + səsli mesaj balonu (callKind 'voice'), İlora avatarı | yeni: yoxdur",
+  "komek": [
+   "İpucu: Dərs 1-in sağollaşma sözlərini xatırla.",
+   "İlk söz: verilmir (cavab bir sözdür, firstWordOf yalnız 3+ sözdə işləyir)",
+   "Söz bankı (U1, sual 20): Bye, Goodbye, Hello, You, too",
+   "Nümunə və səs: Goodbye!"
+  ],
+  "review_variant": {
+   "screen": "W1",
+   "mode": "W1.sesli",
+   "skill": "writing",
+   "situation_az": "Lamir sənə səsli mesaj göndərdi.\nYazışma bitir. Ona yazılı cavab ver.",
+   "accepted": [
+    "Bye!",
+    "Goodbye!",
+    "Bye, Lamir!",
+    "Goodbye, Lamir!"
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Bye!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam: İlora → Lamir; fakt: sağollaşmanı əvvəl o başladır"
+  },
+  "reason": "Köhnə 'Söhbəti bitir' artıq mesaja yazılı cavabdır. W1.sesli seçildi ki, d3_c04 və d3_c09 (W1.cavab) ilə rejim fərqlənsin; mesaj eyni qalır (girl 'Nice to meet you!' səsi var).",
+  "risk": "Gələn mesaj mətndən səsli mesaja keçir: dinləmə elementi var, nəticə yenə yazıdır. W1-də 'Bir hissə qaldı' kodda yalnız voice üçündür (isMissingPart genişlənməlidir). W1.sesli səsli mesaj görünüşü yazı tapşırığına hələ qoşulmayıb. fərziyyə Q20."
+ }
+]

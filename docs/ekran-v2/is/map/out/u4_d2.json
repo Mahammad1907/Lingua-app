@@ -1,0 +1,1036 @@
+[
+ {
+  "id": "u4d2a_c03",
+  "goal": "family sözünü eşidib “ailəm” deyən cümləni dost və selfi şəklindən ayırmaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Kursda yeni yoldaşın telefonunda şəkillərini göstərir.\nDinlə və onun göstərdiyi şəklə toxun.",
+  "learner_action": "Səsi dinləyir, telefondakı 4 şəkildən birinə toxunur (ailə şəkli, rəfiqəsi ilə şəkil, tək selfi, kurs qrupu) və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hi! This is my family.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz olanda ailə şəkli böyüyür, transkript açılır, yoldaş gülümsəyir. Rəfiqəsi ilə şəkil seçilsə: kind hearing, “Səsdə friend yox, family var”. Selfi seçilsə: kind hearing, “Səsdə ad yoxdur”.",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard, SoundButton, SlowButton, ResultPanel | yeni: U4 ailə albomu mövzu səhnəsi (telefon ekranında 4 şəkil: ailə, rəfiqə, selfi, kurs qrupu)",
+  "komek": [
+   "İpucu: Cümlənin sonundakı sözə qulaq as.",
+   "Hədəfləri azalt: ailə şəkli və rəfiqə şəkli qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Video zəngdə iş yoldaşın şəkil qovluğunu açır.\nDinlə və onun göstərdiyi şəklə toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Hello! This is my family.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam və kanal (kurs yoldaşı → video zəngdə iş yoldaşı); şəkillər: ailə, iş yoldaşları, rəfiqə, selfi"
+  },
+  "reason": "Köhnə “Dinlə və anla” Azərbaycanca məna variantlarından seçim idi. İndi eşitdiyinə görə real şəklə toxunur, family ilə friend səhnədə ayrılır. Dinləmə qalır.",
+  "risk": "Köhnə promptda Tessa danışırdı, amma səs strangerF-dir: danışan adsız kurs yoldaşı oldu (səs = kimlik), yeni səs 0. 4 hədəf, təsadüfi düz 1/4."
+ },
+ {
+  "id": "u4d2a_c05",
+  "goal": "Çatda “Who's this?” sualına anasını my + ailə sözü ilə yazaraq təqdim etmək.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Tessaya çatda ananın şəklini göndərdin.\nO soruşur. Cavab yaz.",
+  "learner_action": "Tessanın mesajını oxuyur və klaviatura ilə şəkildəki qadının kim olduğunu yazıb göndərir.",
+  "accepted": [
+   "This is my mother.",
+   "She's my mother.",
+   "She is my mother.",
+   "My mother."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Who's this?"
+  ],
+  "action_result": "Mesaj gedir, Tessa yazır: “Oh, nice!” (mətn, səs yoxdur). “This is mother.” → kind possessive, “mother-dən əvvəl my lazımdır”. “My mother.” düzdür, neytral qeyd çıxır: “Dərsin ifadəsi: This is my mother.”",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, PhotoCard (göndərilən şəkil), Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Dərs 1-dəki təqdim cümləsini xatırla, ailə sözü sonda gəlir.",
+   "İlk söz: This",
+   "Nümunə və səs: This is my mother. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Qonşuna çatda atanın şəklini göndərdin.\nO soruşur. Cavab yaz.",
+   "accepted": [
+    "This is my father.",
+    "He's my father.",
+    "He is my father.",
+    "My father."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Who's this?"
+   ],
+   "change": "adam (Tessa → qonşu), fakt (ana → ata)"
+  },
+  "reason": "Köhnə kafelli “Mesaj yaz” idi. Mesaj kanalıdır → Yaz, Cavab yaz: kafel yoxdur, cümləni özü yazır.",
+  "risk": "U4-də söz bankı yoxdur (fərziyyə Q20 yalnız U1–U2). Tessanın mesajı mətndir, səs lazım deyil. Köhnə exact qayda She's my mother. və qısa My mother.-ı da qəbul edəcək qədər genişlənir (c14-ün pattern-i kimi)."
+ },
+ {
+  "id": "u4d2a_c14",
+  "goal": "Üz-üzə “Who's this?” sualına şəkildəki anasını This is my mother. ilə səslə təqdim etmək.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Lamir sənin telefonundakı şəklə baxır.\nŞəkildəki qadın sənin anandır.",
+  "learner_action": "Lamirin sualını eşidir, mikrofonu basıb şəkildəki qadının kim olduğunu deyir.",
+  "accepted": [
+   "This is my mother.",
+   "She's my mother.",
+   "She is my mother.",
+   "My mother."
+  ],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "Who's this?",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Oh, nice! 😄",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Lamir gülümsəyir: “Oh, nice! 😄” və şəkli böyüdür. “This is mother.” → kind possessive. “This is my father.” → Situasiyaya uyğun deyil. Yoxlanmadı olsa “Özünü dinlə” paneli açılır.",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard (telefondakı şəkil), HoldToTalk, VoiceOrb, ResultPanel | yeni: U4 ailə albomu səhnəsindən ana şəkli",
+  "komek": [
+   "İpucu: Dərs 1-dəki təqdim cümləsi ilə göstər, sonda ailə sözünü de.",
+   "İlk söz: This",
+   "Nümunə və səs: This is my mother. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Qonşu qadın evinizdəki ailə şəklinə baxır.\nŞəkildəki qadın sənin anandır.",
+   "accepted": [
+    "This is my mother.",
+    "She's my mother.",
+    "She is my mother.",
+    "My mother."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Who's this?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Oh, nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam və yer (Lamir, telefon → qonşu qadın, evdəki ailə şəkli)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Lamirə çatda ananın şəklini göndərdin.\nO soruşur. Cavab yaz.",
+   "accepted": [
+    "This is my mother.",
+    "She's my mother.",
+    "She is my mother."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Who's this?"
+   ]
+  },
+  "reason": "Üz-üzə suala cavabdır → Danış, Cavab ver. Köhnə səsli cavab saxlanır; situasiya cümləni vermir, yalnız şəkildəki faktı deyir.",
+  "risk": "Köhnə promptda Tessa soruşurdu, səs isə strangerF idi (kataloq §6 bunu səhv səs sayır və friend “Who's this?” yeni səsini təklif edir). Burada soruşan Lamirdir: boy “Who's this?” və “Oh, nice! 😄” var, yeni səs 0, kataloqdakı friend sətri bu tapşırıq üçün lazım olmur (fərziyyə Q14). Expo Go-da danışıq Yoxlanmadı olacaq (fərziyyə Q2). Yazılı əkiz: fərziyyə Q1."
+ },
+ {
+  "id": "u4d2a_c07",
+  "goal": "father sözünü (th səsi ilə) öz cümləsində demək: başqasının təqdimini eşidib öz atasını təqdim etmək.",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "İlora albomda öz ailəsini göstərir.\nİndi sənin növbəndir: şəkildəki kişi sənin atandır.",
+  "learner_action": "İloranın cümləsini eşidir, sonra öz şəklindəki kişini (atasını) səslə təqdim edir.",
+  "accepted": [
+   "This is my father.",
+   "He's my father.",
+   "He is my father."
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "This is my mother.",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Oh, nice! 😋",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İlora: “Oh, nice! 😋”, sənin şəklin albomda onun şəklinin yanına yapışır. “This is my mother.” deyilsə: Situasiyaya uyğun deyil (şəkildə atandır). Yoxlanmadı olsa “Özünü dinlə” paneli və P1 linki açılır (father-də th).",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard, HoldToTalk, VoiceOrb, ResultPanel | yeni: U4 ailə albomu səhnəsi (İloranın ana şəkli və sənin ata şəklin yan-yana)",
+  "komek": [
+   "İpucu: İloranın cümlə quruluşu ilə öz şəklini təqdim et.",
+   "İlk söz: This",
+   "Nümunə və səs: This is my father. (narrator səsi var; th qeydi P1-də)"
+  ],
+  "review_variant": {
+   "situation_az": "Lamir video zəngdə öz ailə şəklini göstərir.\nİndi sənin növbəndir: şəkildəki kişi sənin atandır.",
+   "accepted": [
+    "This is my father.",
+    "He's my father.",
+    "He is my father."
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "This is my brother.",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Oh, nice! 😄",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam və kanal (İlora → video zəngdə Lamir), eşidilən cümlə (mother → brother)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Lamir çatda öz ailə şəklini göndərib.\nSən də atanın şəklini göndərirsən. Cavab yaz.",
+   "accepted": [
+    "This is my father.",
+    "He's my father.",
+    "He is my father."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "This is my brother."
+   ]
+  },
+  "reason": "Köhnə “Dinlə və təkrarla” idi. Kataloq onu Növbə sənindir ilə əvəz edir: başqa adamın başqa cümləsini eşidir, öz cümləsini deyir. Tələffüz işi (th, köhnə repeat.note) P1-ə keçir.",
+  "risk": "Eşidilən cümlə (mother) deyiləcək cümlədən (father) fərqlidir, ona görə müstəqil sayılır (fərziyyə Q7). Köhnə narrator nümunəsi partner sətri kimi işlənmir (narrator personaj deyil). Lamirin qardaşı mövcud boy səsindən gəlir, kanon gözləyir (fərziyyə Q5). Yazılı əkiz: fərziyyə Q1."
+ },
+ {
+  "id": "u4d2a_c16",
+  "goal": "brother sözünü my ilə şəkil altı yazısında düz yazmaq.",
+  "screen": "W1",
+  "mode": "W1.sekil",
+  "skill": "writing",
+  "situation_az": "Qrup çatına qardaşınla şəklini göndərirsən.\nDostların onu tanımır. Şəklin altına yaz.",
+  "learner_action": "Şəklin altındakı sahəyə şəkildəki kişinin kim olduğunu yazır və şəkli göndərir.",
+  "accepted": [
+   "This is my brother.",
+   "My brother.",
+   "He's my brother.",
+   "He is my brother."
+  ],
+  "partner_lines": [],
+  "shown_english": [],
+  "action_result": "Şəkil yazı ilə qrupa gedir, Tessa yazır: “Oh, nice!” (mətn, səs yoxdur). “This is brother.” → kind possessive; “This is my mother.” → Situasiyaya uyğun deyil (şəkildə qardaşındır).",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard (PhotoSpec), ChatTimeline, Field, ResultPanel | yeni: şəkil altı sahəsi (W1.sekil görünüşü)",
+  "komek": [
+   "İpucu: Dərs 1-dəki təqdim cümləsi ilə yaz, ailə sözü sonda gəlir.",
+   "İlk söz: This",
+   "Nümunə və səs: This is my brother. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "İş yoldaşlarının çatına qardaşınla şəklini göndərirsən.\nOnlar onu tanımır. Şəklin altına yaz.",
+   "accepted": [
+    "This is my brother.",
+    "My brother.",
+    "He's my brother.",
+    "He is my brother."
+   ],
+   "partner_lines": [],
+   "shown_english": [],
+   "change": "yer və adamlar (dost qrupu → iş yoldaşlarının çatı)"
+  },
+  "reason": "Köhnə kafelli “Mesaj yaz” idi. Şəkil göndərmək real mesaj kanalıdır → Yaz, Şəkil altı: kafel yoxdur, c05-dən fərqli rejim.",
+  "risk": "U4-də söz bankı yoxdur (fərziyyə Q20). Qısa “My brother.” də qəbuldur (hədəfdən kənar, düz; neytral qeyd)."
+ },
+ {
+  "id": "u4d2a_c09",
+  "goal": "This is my mother / father / brother yazılarını oxuyub ailə sözünə görə düz adamı tapmaq (tərcüməsiz).",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Tessanın albomunda şəkil yazıları düşüb.\nHər yazını oxu və düz şəklin altına qoy.",
+  "learner_action": "Üç yazını oxuyur və hər birini albomdakı 4 şəkildən birinin altına sürükləyir (yaşlı qadın, yaşlı kişi, gənc oğlan, gənc qız).",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "This is my mother.",
+   "This is my father.",
+   "This is my brother."
+  ],
+  "action_result": "Yazılar şəkillərin altına yapışır, albom səhifəsi tamamlanır. brother yazısı gənc qıza qoyulsa: kind meaning, “brother — qardaş”. mother və father yer dəyişsə: kind meaning.",
+  "new_audio": [],
+  "visual": "mövcud: PersonDot (NewTaskScreens.tsx:22), ResultPanel | yeni: U4 ailə albomu səhifəsi (4 şəkil), yazı kartları üçün give lövhəsi",
+  "komek": [
+   "İpucu: Hər cümlənin sonundakı ailə sözünə bax.",
+   "Hədəfləri azalt: gənc qızın şəkli çıxır, 3 şəkil qalır.",
+   "Açar sözün mənası: brother — qardaş."
+  ],
+  "review_variant": {
+   "situation_az": "Qonşu qadının albomunda şəkil yazıları qarışıb.\nHər yazını oxu və düz şəklin altına qoy.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "This is my brother.",
+    "This is my mother.",
+    "This is my father."
+   ],
+   "change": "adam (Tessa → qonşu qadın), yazıların və şəkillərin sırası"
+  },
+  "reason": "Köhnə “Kim nə dedi?” tərcümə cütləşdirməsi idi (kataloq §4 → Oxu və et). İndi tərcümə yoxdur: yazını oxuyub şəklin altına qoyur.",
+  "risk": "Təsadüfi düz 1/24. Gənc qız yayındırıcıdır (sister hələ öyrədilməyib, ona görə yazısı yoxdur). Tessanın ailəsi haqqında yeni fakt (yaş, ad) verilmir (fərziyyə Q5). Köhnə səslər işlənmir: oxu ekranında cavabdan əvvəl səs olmur."
+ },
+ {
+  "id": "u4d2a_c15",
+  "goal": "sister sözünü eşidib düz yazmaq (sonda -er).",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Kurs yoldaşın albomuna yazılar yazır, kömək edirsən.\nDinlə və şəklin altına ailə sözünü yaz.",
+  "learner_action": "Səsi dinləyir, şəklin altındakı sahəyə eşitdiyi ailə sözünü yazır və Yoxla basır.",
+  "accepted": [
+   "sister",
+   "my sister"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hi! This is my sister.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Yazı şəklin altında görünür, transkript açılır. “sistar”, “sistır”, “sistr” → kind spelling, “Yazılış: s-i-s-t-e-r”.",
+  "new_audio": [],
+  "visual": "mövcud: FormSheet / Field, SoundButton, SlowButton, ResultPanel | yeni: U4 albom səhifəsi (gənc qızın şəkli, boş yazı sahəsi)",
+  "komek": [
+   "İpucu: Sözün sonunu “ər” kimi eşidirsən, amma başqa iki hərflə yazılır.",
+   "Hədəfləri azalt: hərf lövhəsi açılır, yalnız sözün hərfləri və 2 artıq hərf qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Video zəngdə iş yoldaşın albomuna yazı yazır.\nDinlə və şəklin altına ailə sözünü yaz.",
+   "accepted": [
+    "sister",
+    "my sister"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Hello! This is my sister.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam və kanal (kurs yoldaşı → video zəngdə iş yoldaşı)"
+  },
+  "reason": "Köhnə “Dinlə və yaz” idi. Kataloq §4 onu Dinlə və et → Qeyd et-ə aparır: tək söz diktəsi əvəzinə real cümlə eşidilir, ailə sözü albom yazısına qeyd olunur. Yazılış məqsədi qalır.",
+  "risk": "Bacarıq yazıdan dinləməyə keçir (kataloq §4: Dinlə və yaz → L1). Köhnə tək söz səsi əvəzinə mövcud cümlə səsi işlənir, yeni səs 0. Hərf lövhəsi yalnız Kömək 2-dədir, əvvəlcədən ekranda yoxdur."
+ },
+ {
+  "id": "u4d2a_c11",
+  "goal": "Ailə üzvündən əvvəl my yazmaq: qaralamadakı me / I səhvini düzəltmək.",
+  "screen": "W1",
+  "mode": "W1.qaralama",
+  "skill": "writing",
+  "situation_az": "Tessaya bacının şəklini göndərirsən.\nQaralamada bir səhv var. Düzəlt və göndər.",
+  "learner_action": "Öz qaralamasını oxuyur, səhv sözü tapır və düzgün mesajı sahəyə yazıb göndərir.",
+  "accepted": [
+   "Hi! This is my sister.",
+   "This is my sister."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! This is me sister."
+  ],
+  "action_result": "Mesaj şəkillə gedir, Tessa yazır: “Oh, nice!” (mətn). Qaralama dəyişmədən göndərilsə: kind possessive, “me — mən; mənim — my”. “This is I sister.” → kind possessive.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, PhotoCard, Field, ResultPanel | yeni: qaralama sahəsi (draft, neytral rəng)",
+  "komek": [
+   "İpucu: “mənim” mənasını verən sözə bax.",
+   "İlk söz: səhv söz qaralamada işarələnir.",
+   "Nümunə və səs: This is my sister. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "İş yoldaşına qardaşının şəklini göndərirsən.\nQaralamada bir səhv var. Düzəlt və göndər.",
+   "accepted": [
+    "Hi! This is my brother.",
+    "This is my brother."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! This is I brother."
+   ],
+   "change": "adam (Tessa → iş yoldaşı), fakt (bacı → qardaş), qaralamanın səhvi (me → I), kind eyni (possessive)"
+  },
+  "reason": "Köhnə “Sözü tamamla” 3 variantdan boşluq seçimi idi (V2-də qadağan). Məqsəd my / me / I fərqidir: öyrənən öz qaralamasındakı səhvi tapıb düzəldir, seçim siyahısı yoxdur.",
+  "risk": "Bacarıq oxudan yazıya keçir. W1.qaralama U3+ dərsdə ≤1 (fərziyyə Q9): bu dərs günündə (d2a + d2b) yeganədir. Qaralamada emoji və səs yoxdur, sözləri öyrədilib (me — Excuse me, B1)."
+ },
+ {
+  "id": "u4d2a_c12",
+  "goal": "“Who's this?” sualına bacısını This is my sister. ilə səslə təqdim etmək.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Kurs yoldaşın sənin telefonunda bir qızı göstərir.\nBu qız sənin bacındır.",
+  "learner_action": "Yoldaşın sualını eşidir və mikrofonla şəkildəki qızın kim olduğunu deyir.",
+  "accepted": [
+   "This is my sister.",
+   "She's my sister.",
+   "She is my sister.",
+   "My sister."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "Who's this?",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Yoldaş: “Nice!”, şəkil böyüyür. “This is sister.” → kind possessive; “This is my brother.” → Situasiyaya uyğun deyil. Yoxlanmadı olsa “Özünü dinlə” paneli açılır.",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard, HoldToTalk, VoiceOrb, ResultPanel | yeni: U4 albom səhnəsindən bacı şəkli",
+  "komek": [
+   "İpucu: Dərs 1-dəki təqdim cümləsi ilə göstər, sonda ailə sözünü de.",
+   "İlk söz: This",
+   "Nümunə və səs: This is my sister. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Video zəngdə iş yoldaşın sənin şəklinə baxır.\nŞəkildəki qız sənin bacındır.",
+   "accepted": [
+    "This is my sister.",
+    "She's my sister.",
+    "She is my sister.",
+    "My sister."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Who's this?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam və kanal (kurs yoldaşı kişi → video zəngdə iş yoldaşı qadın)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kurs yoldaşın çatda sənin şəklinə baxıb yazır.\nŞəkildəki qız sənin bacındır. Cavab yaz.",
+   "accepted": [
+    "This is my sister.",
+    "She's my sister.",
+    "She is my sister."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Who's this?"
+   ]
+  },
+  "reason": "Üz-üzə suala cavabdır → Danış, Cavab ver. Situasiya cümləni vermir, yalnız şəkildəki faktı deyir.",
+  "risk": "Köhnə promptda Tessa soruşurdu, səs strangerF idi. Burada adsız kurs yoldaşı kişidir: strangerM “Who's this?” və “Nice!” var, yeni səs 0. Fərziyyə Q1 (yazılı əkiz), Q2."
+ },
+ {
+  "id": "u4d2a_c13",
+  "goal": "Who's this? / And who's this? yazışmasını oxuyub İloranın cavablarındakı ailə sözlərinə görə şəkilləri tapmaq.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "İlora Tessaya çatda albom şəkillərini göndərir.\nSöhbəti oxu və hər cavabı düz şəklə qoy.",
+  "learner_action": "4 sətirlik yazışmanı oxuyur və İloranın iki cavab balonunu 4 şəkildən düz ikisinin üstünə sürükləyir (yaşlı qadın, gənc qız, yaşlı kişi, gənc oğlan).",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! Who's this?",
+   "This is my mother.",
+   "And who's this?",
+   "This is my sister."
+  ],
+  "action_result": "Balonlar şəkillərə yapışır, şəkillər söhbətin sırası ilə 1 və 2 nömrəsi alır. sister balonu yaşlı qadına qoyulsa: kind meaning, “sister — bacı”. Balonlar yer dəyişsə: kind meaning, “Hər sualın cavabı onun dərhal ardınca gəlir”.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (TaskScreens.tsx:161), PhotoCard, ResultPanel | yeni: 4 şəkilli albom lövhəsi, balonlar üçün give lövhəsi",
+  "komek": [
+   "İpucu: Hər sualın cavabı onun dərhal ardınca gəlir; cavabdakı ailə sözünə bax.",
+   "Hədəfləri azalt: yaşlı kişinin şəkli çıxır, 3 şəkil qalır.",
+   "Açar sözün mənası: sister — bacı."
+  ],
+  "review_variant": {
+   "situation_az": "Lamir iş yoldaşına çatda ailə şəkillərini göndərir.\nSöhbəti oxu və hər cavabı düz şəklə qoy.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Who's this?",
+    "This is my brother.",
+    "And who's this?",
+    "This is my father."
+   ],
+   "change": "adamlar (İlora, Tessa → Lamir, iş yoldaşı), fakt (ana, bacı → qardaş, ata)"
+  },
+  "reason": "Köhnə “Söhbəti sırala” balonları sıraya düzmək idi (match). Öyrənən özü danışmır, İloranın söhbətini anlayır (üçüncü şəxs) → kataloq §4 qaydası ilə Oxu və et. Sıralama əvəzinə cavabları real şəkillərə verir.",
+  "risk": "İloranın bacısı köhnə tapşırığın faktıdır, kanon gözləyir (fərziyyə Q5). Mini dialoq yerinə oxu seçildi: U4 V2 hədəfində oxu 25-dir və hissədə artıq danışıq var. Köhnə rəqəm sətirləri (file:false) işlənmir. Təsadüfi düz 1/12."
+ },
+ {
+  "id": "u4d2b_c03",
+  "goal": "My parents are in + şəhər cümləsini eşidib kimin (ata-anasının) harada olduğunu anlamaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Kurs yoldaşın xəritədə ailə şəkillərini göstərir.\nDinlə və düz şəkli düz şəhərə bərkit.",
+  "learner_action": "Səsi dinləyir, 3 şəkildən birini (yoldaşın özü, ata-anası, qardaşı) seçib xəritədəki 4 şəhərdən birinə bərkidir və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "My parents are in London.",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "London",
+   "Paris",
+   "Berlin",
+   "Baku"
+  ],
+  "action_result": "Düz olanda ata-ananın şəkli London nişanına yapışır, transkript açılır. Yoldaşın öz şəkli seçilsə: kind hearing, “Cümlə My parents ilə başlayır”. Başqa şəhər seçilsə: kind hearing.",
+  "new_audio": [],
+  "visual": "mövcud: CountryMap (TaskScreens.tsx:818), ScenePlaceBoard (NewTaskScreens.tsx:286), SoundButton, SlowButton, ResultPanel | yeni: 4 şəhər nişanlı xəritə, 3 ailə şəkli kartı",
+  "komek": [
+   "İpucu: Cümlənin əvvəlindəki sözə və sonundakı şəhərə qulaq as.",
+   "Hədəfləri azalt: 2 şəkil və 2 şəhər qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Video zəngdə iş yoldaşın xəritədə ailəsini göstərir.\nDinlə və düz şəkli düz şəhərə bərkit.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "My parents are in Baku.",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "London",
+    "Paris",
+    "Berlin",
+    "Baku"
+   ],
+   "change": "adam və kanal (kurs yoldaşı → video zəngdə iş yoldaşı), fakt (London → Baku)"
+  },
+  "reason": "Köhnə “Dinlə və anla” Azərbaycanca məna variantlarından seçim idi. İndi eşitdiyinə görə xəritədə hərəkət edir: kimin (ata-ana) və harada olduğunu göstərir.",
+  "risk": "Köhnə üçüncü variantdakı from / in fərqi xəritədə yoxlanmır, yalnız kim + harada. Təsadüfi düz 1/12. Köhnədə Tessa idi, səs strangerF-dir: adsız kurs yoldaşı oldu, yeni səs 0."
+ },
+ {
+  "id": "u4d2b_c05",
+  "goal": "grandmother sözünü eşidib bir söz kimi (grand + mother) düz yazmaq.",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Qonşu qadın albomuna yazılar yazır, kömək edirsən.\nDinlə və şəklin altına ailə sözünü yaz.",
+  "learner_action": "Səsi dinləyir, yaşlı qadının şəkli altındakı sahəyə eşitdiyi ailə sözünü yazır və Yoxla basır.",
+  "accepted": [
+   "grandmother",
+   "my grandmother"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "This is my grandmother.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Yazı şəklin altında görünür, transkript açılır. “grand mother” → kind spelling, “Bir söz kimi yaz: grandmother”. “granmother” → kind spelling.",
+  "new_audio": [],
+  "visual": "mövcud: FormSheet / Field, SoundButton, SlowButton, ResultPanel | yeni: U4 albom səhifəsi (yaşlı qadının şəkli, boş yazı sahəsi)",
+  "komek": [
+   "İpucu: Sözün iki hissəsi var, biri 1-ci hissədən bildiyin ailə sözüdür; boşluq yoxdur.",
+   "Hədəfləri azalt: hərf lövhəsi açılır, yalnız sözün hərfləri və 2 artıq hərf qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Video zəngdə Lamir albomuna yazı yazır.\nDinlə və şəklin altına ailə sözünü yaz.",
+   "accepted": [
+    "grandmother",
+    "my grandmother"
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "This is my grandmother.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam və kanal (qonşu qadın → video zəngdə Lamir)"
+  },
+  "reason": "Köhnə “Dinlə və yaz” idi. Kataloq §4: Dinlə və yaz → Dinlə və et, Qeyd et. Tək söz əvəzinə real cümlə eşidilir, söz albom yazısına qeyd olunur; bir söz yazılışı məqsədi qalır.",
+  "risk": "Bacarıq yazıdan dinləməyə keçir (kataloq §4). Köhnə tək söz səsi əvəzinə mövcud cümlə səsi, yeni səs 0. c15 ilə eyni rejimdir, amma yan-yana deyil."
+ },
+ {
+  "id": "u4d2b_c07",
+  "goal": "Səsli mesajdakı suala babasının harada olduğunu My grandfather is in + şəhər ilə yazmaq.",
+  "screen": "W1",
+  "mode": "W1.sesli",
+  "skill": "writing",
+  "situation_az": "Kurs yoldaşın sənə səsli mesaj göndərib.\nKartda baban və onun şəhəri var. Cavab yaz.",
+  "learner_action": "Səsli mesajı dinləyir, kartdakı babasının şəklinə və şəhər nişanına baxır, cavabı klaviatura ilə yazıb göndərir.",
+  "accepted": [
+   "My grandfather is in Istanbul.",
+   "He's in Istanbul.",
+   "He is in Istanbul.",
+   "In Istanbul."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "My grandmother is in London. And your grandfather?",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Istanbul"
+  ],
+  "action_result": "Mesaj gedir, yoldaş yazır: “Oh, nice!” (mətn). “My grandfather in Istanbul.” → kind be; “My grandfather are in Istanbul.” → kind be; “My grandfather is from Istanbul.” → kind preposition, “in — harada, from — haradan”. “In Istanbul.” düzdür, neytral qeyd: “Dərsin ifadəsi: My grandfather is in Istanbul.”",
+  "new_audio": [],
+  "visual": "mövcud: səsli mesaj görünüşü (callKind 'voice'), ChatTimeline, PhotoCard, Field, ResultPanel | yeni: fakt kartı (baba şəkli + Istanbul nişanı)",
+  "komek": [
+   "İpucu: Əvvəl kimin olduğunu de, şəhər sonda gəlir; bir nəfər üçün is.",
+   "İlk söz: My",
+   "Nümunə: My grandfather is in Istanbul. (yalnız mətn, yeni səs yazılmır)"
+  ],
+  "review_variant": {
+   "situation_az": "İş yoldaşın sənə səsli mesaj göndərib.\nKartda nənən və onun şəhəri var. Cavab yaz.",
+   "accepted": [
+    "My grandmother is in Berlin.",
+    "She's in Berlin.",
+    "She is in Berlin.",
+    "In Berlin."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "My grandmother is in Baku. And your grandmother?",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "Berlin"
+   ],
+   "change": "adam (kurs yoldaşı → iş yoldaşı), fakt (baba, Istanbul → nənə, Berlin)"
+  },
+  "reason": "Köhnə kafelli “Mesaj yaz” idi. Sual səsli mesajda gəlir → Yaz, Səsli mesaja yaz: dinləyib özü yazır, kafel yoxdur. Fakt kartda görünür, situasiya cümləni tərcümə etmir.",
+  "risk": "Köhnədə Tessa yazırdı, səs strangerF-dir: adsız kurs yoldaşı oldu, yeni səs 0. Nənənin Londonda olması köhnə sətrin faktıdır, adsız adama aiddir. Nəticə yazıdır, dinləmə yazılmır. Nümunə üçün səs yoxdur (bu cümlə heç bir rolda yazılmayıb), Kömək 3 yalnız mətn göstərir."
+ },
+ {
+  "id": "u4d2b_c12",
+  "goal": "Ata-anasının harada olduğunu My parents are in + şəhər ilə səslə demək (həqiqi və ya uydurma şəhər).",
+  "screen": "S1",
+  "mode": "S1.ozun",
+  "skill": "speaking",
+  "situation_az": "Kursda bir qadın ailəsindən danışır.\nSən də ata-ananın harada olduğunu de (uydura bilərsən).",
+  "learner_action": "Qadının cümləsini eşidir, mikrofonu basıb öz ata-anasının hansı şəhərdə olduğunu deyir.",
+  "accepted": [
+   "My parents are in Baku.",
+   "My parents are in London.",
+   "My parents are in Paris.",
+   "My parents are in Istanbul.",
+   "My parents are in Berlin."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "My parents are in London.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Really? Nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qadın: “Really? Nice!” Şəhər istənilən ola bilər (pattern: My parents are in + şəhər, Azərbaycandan yalnız Baku). “My parents is in Baku.” → kind be; “My parents in Baku.” → kind be. Yoxlanmadı olsa “Özünü dinlə” paneli açılır.",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, VoiceOrb, PhotoCard, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Əvvəl kimlər olduğunu de (2-ci hissədəki ata-ana sözü), şəhər sonda gəlir.",
+   "İlk söz: My",
+   "Nümunə və səs: My parents are in Baku. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Video zəngdə iş yoldaşın ailəsindən danışır.\nSən də ata-ananın harada olduğunu de (uydura bilərsən).",
+   "accepted": [
+    "My parents are in Baku.",
+    "My parents are in London.",
+    "My parents are in Paris.",
+    "My parents are in Berlin."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "My parents are in Baku.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Oh, nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam və kanal (kursdakı qadın → video zəngdə iş yoldaşı), onun faktı (London → Baku)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kurs yoldaşın çatda ailəsindən yazır.\nSən də ata-ananın harada olduğunu yaz.",
+   "accepted": [
+    "My parents are in Baku.",
+    "My parents are in Paris.",
+    "My parents are in London.",
+    "My parents are in Berlin."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "My parents are in Paris."
+   ]
+  },
+  "reason": "Köhnə səsli cavab idi, amma situasiya cümləni hazır verirdi (“De: ata-anan Bakıdadır”). İndi Özün haqqında: həqiqi və ya uydurma şəhər qəbul olunur, cümləni özü qurur.",
+  "risk": "Köhnədə Tessa soruşurdu, reaksiya isə strangerM idi (səs = kimlik pozulurdu). İndi danışan adsız qadındır, hər iki sətir strangerF-də var, yeni səs 0. Eşidilən cümlə qalıb kimi işləyə bilər: öyrənən London desə də düzdür (öz dəyəri). Fərziyyə Q1, Q2."
+ },
+ {
+  "id": "u4d2b_c16",
+  "goal": "son sözünü oxuyub brother və father-dən ayırmaq: yazını şəkildəki düz adama vermək.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Tessa çatda ailə şəklini göndərib, iki yazı yazıb.\nHər yazını oxu və şəkildə düz adamın üstünə qoy.",
+  "learner_action": "Tessanın iki mesajını oxuyur və hər birini şəkildəki 4 adamdan birinin üstünə sürükləyir (yaşlı kişi, gənc kişi, kiçik oğlan, yaşlı qadın).",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! This is my son.",
+   "This is my brother."
+  ],
+  "action_result": "Yazılar adamların üstünə yapışır, Tessa 😊 göndərir. son yazısı gənc kişiyə qoyulsa: kind meaning, “son — oğul, brother — qardaş”. Yaşlı kişiyə qoyulsa: kind meaning.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (TaskScreens.tsx:161), PhotoCard, PersonDot, ResultPanel | yeni: Tessanın ailə şəkli (4 adam), give lövhəsi",
+  "komek": [
+   "İpucu: Hər yazının son sözünə bax: bu adam Tessanın ailəsində kimdir?",
+   "Hədəfləri azalt: yaşlı qadın çıxır, 3 adam qalır.",
+   "Açar sözün mənası: son — oğul."
+  ],
+  "review_variant": {
+   "situation_az": "Qonşu çatda ailə şəklini göndərib, iki yazı yazıb.\nHər yazını oxu və şəkildə düz adamın üstünə qoy.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Hello! This is my son.",
+    "This is my father."
+   ],
+   "change": "adam (Tessa → qonşu), fakt (ikinci yazı brother → father)"
+  },
+  "reason": "Köhnə “Sözü tamamla” 3 variantdan boşluq seçimi idi (V2-də qadağan). İndi yazını oxuyub şəkildə düz adama verir; köhnə yayındırıcılar (brother, father) şəkildə real adamlar oldu.",
+  "risk": "Tessanın oğlu və qardaşı köhnə tapşırıqlardan gəlir (qardaş Elvin, fərziyyə Q5); yaş və ad verilmir. Təsadüfi düz 1/12. Oxu ekranında cavabdan əvvəl səs yoxdur."
+ },
+ {
+  "id": "u4d2b_c17",
+  "goal": "“Who's this?” sualına oğlunu This is my son. ilə səslə təqdim etmək.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Qonşu kişi sənin telefonundakı şəklə baxır.\nŞəkildəki oğlan sənin oğlundur.",
+  "learner_action": "Qonşunun sualını eşidir və mikrofonla şəkildəki oğlanın kim olduğunu deyir.",
+  "accepted": [
+   "This is my son.",
+   "He's my son.",
+   "He is my son.",
+   "My son."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "Who's this?",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Oh, nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qonşu: “Oh, nice!”, şəkil böyüyür. “This is son.” → kind possessive; “This is my brother.” → Situasiyaya uyğun deyil. Yoxlanmadı olsa “Özünü dinlə” paneli açılır.",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard, HoldToTalk, VoiceOrb, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Dərs 1-dəki təqdim cümləsi ilə de, sonda ailə sözünü qoy.",
+   "İlk söz: This",
+   "Nümunə və səs: This is my son. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Qonşu qadın evinizdəki şəklə baxır.\nŞəkildəki qız sənin qızındır.",
+   "accepted": [
+    "This is my daughter.",
+    "She's my daughter.",
+    "She is my daughter.",
+    "My daughter."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Who's this?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Oh, nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (qonşu kişi → qonşu qadın), fakt (oğul → qız)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Qonşun çatda sənin göndərdiyin şəklə baxır.\nŞəkildəki oğlan sənin oğlundur. Cavab yaz.",
+   "accepted": [
+    "This is my son.",
+    "He's my son.",
+    "He is my son."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Who's this?"
+   ]
+  },
+  "reason": "Üz-üzə suala cavabdır → Danış, Cavab ver. Situasiya cümləni vermir, yalnız şəkildəki faktı deyir.",
+  "risk": "Köhnə promptda Tessa soruşurdu, səs isə strangerM idi (səs = kimlik pozulurdu). İndi soruşan adsız qonşu kişidir, köhnə sətirlər olduğu kimi qalır, yeni səs 0. Fərziyyə Q1, Q2."
+ },
+ {
+  "id": "u4d2b_drag",
+  "goal": "grandfather və son sözlərini iki cümləlik səsdə tutub düz şəkilləri seçmək.",
+  "screen": "L1",
+  "mode": "L1.hazirla",
+  "skill": "listening",
+  "situation_az": "Qonşu qadın albomuna iki şəkil yapışdırmaq istəyir.\nDinlə və onun dediyi şəkilləri səhifəyə qoy.",
+  "learner_action": "Səsi dinləyir, 5 şəkildən (baba, nənə, kiçik oğlan, kiçik qız, gənc kişi) ikisini albom səhifəsinə qoyur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "This is my grandfather. This is my son.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz olanda iki şəkil səhifəyə yapışır, transkript açılır, qonşu gülümsəyir. Nənə seçilsə: kind hearing, “Birinci cümlədə grandmother yox, grandfather deyilir”. Kiçik qız seçilsə: kind hearing, “İkinci cümlədə qısa söz deyilir: son”.",
+  "new_audio": [],
+  "visual": "mövcud: SortBoard (NewTaskScreens.tsx:148), SoundButton, SlowButton, ResultPanel | yeni: albom səhifəsi (2 boş yer) və 5 şəkil kartı (tray lövhəsi)",
+  "komek": [
+   "İpucu: Səsdə iki cümlə var, hər birinin son sözü bir adamdır.",
+   "Hədəfləri azalt: 5 şəkildən 3-ü qalır (baba, nənə, kiçik oğlan).",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Kurs yoldaşın telefonda albom düzəldir.\nDinlə və onun dediyi şəkilləri səhifəyə qoy.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "This is my grandmother. This is my daughter.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (qonşu → kurs yoldaşı), fakt (baba, oğul → nənə, qız)"
+  },
+  "reason": "Köhnə “Söz sürüklə” ingiliscə söz çiplərini adamlara qoymaq idi (ekranda söz kafeli). İndi ekranda söz yoxdur: eşitdiyinə görə real şəkilləri albom səhifəsinə yığır (Hazırla). Dinləmə qalır.",
+  "risk": "Köhnədə Tessa idi, səs strangerF-dir: adsız qonşu qadın oldu, yeni səs 0. Təsadüfi düz 1/10 (5 şəkildən 2-si). Kiçik qız (daughter) bu kartda hələ öyrədilməyib, amma yalnız şəkil kimi görünür, yazısı yoxdur."
+ },
+ {
+  "id": "u4d2b_c15",
+  "goal": "daughter sözünü (gh yazılır, oxunmur) şəkil altı yazısında düz yazmaq.",
+  "screen": "W1",
+  "mode": "W1.sekil",
+  "skill": "writing",
+  "situation_az": "Nənən və qızın birlikdə şəkil çəkdirib.\nŞəkli Tessaya göndərirsən. Altına onların kim olduğunu yaz.",
+  "learner_action": "Şəklin altındakı sahəyə şəkildəki iki adamın kim olduğunu yazır və şəkli göndərir.",
+  "accepted": [
+   "My grandmother and my daughter.",
+   "My daughter and my grandmother.",
+   "This is my grandmother and my daughter.",
+   "My grandmother and daughter."
+  ],
+  "partner_lines": [],
+  "shown_english": [],
+  "action_result": "Şəkil yazı ilə gedir, Tessa yazır: “Oh, nice!” (mətn). “doter”, “dauter”, “daugter” → kind spelling, “Yazılış: d-a-u-g-h-t-e-r”. Yalnız bir adam yazılsa: Bir hissə qaldı (qalan adamı əlavə et).",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard (PhotoSpec), ChatTimeline, Field, ResultPanel | yeni: şəkil (nənə və kiçik qız), şəkil altı sahəsi",
+  "komek": [
+   "İpucu: İki adamı birləşdirən söz lazımdır; qız sözünün ortasında oxunmayan iki hərf var.",
+   "İlk söz: My",
+   "Nümunə: My grandmother and my daughter. (yalnız mətn, yeni səs yazılmır)"
+  ],
+  "review_variant": {
+   "situation_az": "Qızın və atan birlikdə şəkil çəkdirib.\nŞəkli qonşuna göndərirsən. Altına onların kim olduğunu yaz.",
+   "accepted": [
+    "My daughter and my father.",
+    "My father and my daughter.",
+    "This is my daughter and my father.",
+    "My father and daughter."
+   ],
+   "partner_lines": [],
+   "shown_english": [],
+   "change": "adam (Tessa → qonşu), fakt (nənə → ata)"
+  },
+  "reason": "Köhnə “Dinlə və yaz” diktə idi (yazı bacarığı). Bu hissədə dinləmə artıq iki tapşırıqdır və hissəyə 4-cü ekran lazımdır, ona görə yazı qalır: real şəkil altı yazısında daughter-i özü yazır.",
+  "risk": "Yazılış məqsədi qalır, amma eşidib yazmaq hissəsi itir (söz mənadan yazılır). Bacarıq dəyişmir. Kataloq §4 Dinlə və yaz-ı adətən L1-ə aparır; burada müxtəliflik (≥4 ekran) və U4 balansı üçün istisna. İki hissəli cavabda Bir hissə qaldı W1 üçün yeni kod istəyir (isMissingPart genişlənməsi). Nümunə üçün səs yoxdur."
+ },
+ {
+  "id": "u4d2b_c11",
+  "goal": "daughter sözünü (gh səssiz) öz cümləsində demək: Tessanın təqdimini eşidib öz qızını təqdim etmək.",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Tessa sənə öz ailə şəklini göstərir.\nİndi sənin növbəndir: şəkildəki qız sənin qızındır.",
+  "learner_action": "Tessanın cümləsini eşidir, sonra öz şəklindəki qızı səslə təqdim edir.",
+  "accepted": [
+   "This is my daughter.",
+   "She's my daughter.",
+   "She is my daughter."
+  ],
+  "partner_lines": [
+   {
+    "role": "friend",
+    "text": "This is my son.",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "Oh, nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Tessa: “Oh, nice!”, iki şəkil yan-yana düşür. “This is my son.” deyilsə: Situasiyaya uyğun deyil (şəkildə qızındır). Yoxlanmadı olsa “Özünü dinlə” paneli və P1 linki açılır (daughter-də gh səssizdir).",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard, HoldToTalk, VoiceOrb, ResultPanel | yeni: U4 albom səhnəsi (Tessanın oğlu və sənin qızın yan-yana)",
+  "komek": [
+   "İpucu: Tessanın cümlə quruluşu ilə öz şəklini təqdim et.",
+   "İlk söz: This",
+   "Nümunə və səs: This is my daughter. (narrator səsi var; gh qeydi P1-də)"
+  ],
+  "review_variant": {
+   "situation_az": "Lamir video zəngdə öz ailə şəklini göstərir.\nİndi sənin növbəndir: şəkildəki qız sənin qızındır.",
+   "accepted": [
+    "This is my daughter.",
+    "She's my daughter.",
+    "She is my daughter."
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "This is my grandmother.",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Oh, nice! 😄",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam və kanal (Tessa → video zəngdə Lamir), eşidilən cümlə (son → grandmother)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Tessa çatda oğlunun şəklini göndərib.\nSən də qızının şəklini göndərirsən. Cavab yaz.",
+   "accepted": [
+    "This is my daughter.",
+    "She's my daughter.",
+    "She is my daughter."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "This is my son."
+   ]
+  },
+  "reason": "Köhnə “Dinlə və təkrarla” idi → Növbə sənindir: Tessanın başqa cümləsini eşidir, öz cümləsini deyir. Tələffüz işi (gh) P1-ə keçir.",
+  "risk": "Tessanın sətirləri friend səsindədir (səs = kimlik), yeni səs 0. Eşidilən (son) və deyilən (daughter) fərqlidir (fərziyyə Q7). Tessanın oğlu c16-da da var. Fərziyyə Q1, Q2."
+ },
+ {
+  "id": "u4d2b_c14",
+  "goal": "Who's this? / And who's this? yazışmasını oxuyub cavabların hansı şəkillərə aid olduğunu söhbətin sırası ilə tapmaq.",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Qonşu kişi Tessaya çatda albomunu göstərir.\nSöhbəti oxu və onun göstərdiyi şəkillərə sıra ilə toxun.",
+  "learner_action": "4 sətirlik yazışmanı oxuyur, albomdakı 4 şəkildən (yaşlı kişi, yaşlı qadın, kiçik qız, kiçik oğlan) əvvəl birinci, sonra ikinci cavabdakı adama toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! Who's this?",
+   "This is my grandfather. He's from Baku.",
+   "Really? And who's this?",
+   "This is my daughter."
+  ],
+  "action_result": "Şəkillər 1 və 2 nömrəsi ilə işıqlanır, Tessa 😊 göndərir. Yaşlı qadın seçilsə: kind meaning, “grandfather — baba”. Kiçik oğlan seçilsə: kind meaning, “daughter — qız”. Sıra dəyişsə: kind meaning, “Hər sualın cavabı onun dərhal ardınca gəlir”.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (TaskScreens.tsx:161), SceneSpots, ResultPanel | yeni: 4 şəkilli albom səhifəsi, sıra nömrəsi işarələri",
+  "komek": [
+   "İpucu: Hər sualın cavabı onun dərhal ardınca gəlir.",
+   "Hədəfləri azalt: 4 şəkildən 2-si qalır.",
+   "Açar sözün mənası: grandfather — baba."
+  ],
+  "review_variant": {
+   "situation_az": "Kurs yoldaşın Tessaya çatda albomunu göstərir.\nSöhbəti oxu və onun göstərdiyi şəkillərə sıra ilə toxun.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Who's this?",
+    "This is my grandmother. She's from Baku.",
+    "Really? And who's this?",
+    "This is my son."
+   ],
+   "change": "adam (qonşu kişi → kurs yoldaşı qadın), fakt (baba, qız → nənə, oğul)"
+  },
+  "reason": "Köhnə “Söhbəti sırala” idi (match). Öyrənən danışmır, başqasının yazışmasını anlayır (üçüncü şəxs) → kataloq §4 qaydası ilə Oxu və et. Sıra məqsədi qalır: şəkillərə söhbətin sırası ilə toxunur.",
+  "risk": "Köhnədə cavab verən Lamir idi; Lamirin qızı kanonda yoxdur, ona görə adsız qonşu kişi oldu (fərziyyə Q5). Mini dialoq əvəzinə oxu seçildi: U4 hədəfində oxu payı saxlanır və hissəyə 4-cü ekran lazımdır. Təsadüfi düz 1/12."
+ }
+]
