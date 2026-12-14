@@ -208,6 +208,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 3. Sənin qərarını gözləyənlər
 
+- [ ] **14 Dek · Ölçmə nəticəsi** (`docs/OLCME_ISTEHSAL.md`, `node scripts/measure-production.cjs --write`): köməksiz cavab 28%, spontan 0%. Növbəti addım (pedaqoji rəy, prioritet): 2) mərhələli kömək + 3 nəticəli qiymətləndirmə, 3) Missiya prototipi (Bölmə 6 kafe), 4) Situasiya cavabı, 5) Tərcüməçi ol, 6) bölmələrarası təkrar. Tapılan 7 tapşırıq (dinləmə 2, zəif variant 5) — düzəliş təsdiqini gözləyir.
+
 - [x] **13 Dek · Dərslərin keyfiyyəti — Codex yoxlaması (Bölmə 1–6):** hesabat `codex/ders-yoxlama`; Claude yoxladı, təsdiqlənən bəndlər düzəldildi (aşağıda telefonda yoxla).
 - [ ] **b2_d2_p1 telefon nömrəsi 6 rəqəmdir** (“zero five zero, one two three”) — tam nömrə üçün 2 sətir yenidən səsləndirilməlidir (Bölmə 2 səsləri tətbiqin içindədir). Səsləndirmə ilə birlikdə edilir.
 
