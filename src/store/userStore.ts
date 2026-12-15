@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { getShortSession } from '../data/firstConversation';
-import { getPacketLesson, mapNumber, packetTaskIds } from '../data/b1Course';
+import { getPacketLesson, mapNumber, packetFlow, packetTaskIds } from '../data/b1Course';
 import { getLessonActivities } from '../data/lessonActivities';
 import { lessons } from '../data/lessons';
 import { getAllModules } from '../data/modules';
@@ -145,9 +145,12 @@ export const useUserStore = create<UserState>((set, get) => ({
   recordTask: (id, taskId, correct, token, evidence) => {
     const a = get().attempts[id]; const old = a?.tasks[taskId];
     if (!a || a.finished || ![...a.expected, ...(a.optional ?? [])].includes(taskId) || old?.resolved || old?.token === token) return;
-    // Mandatory voice tasks need an actual, unedited spoken answer.
+    // Mandatory voice tasks need an actual, unedited spoken answer. Only the old packet lesson 7 has them (its voice
+    // cards); the store decides that from the packet itself, never from the screen's evidence. The redesigned lesson 7 of
+    // every section reuses number 7 but its required tasks are written / choice ones (Codex, 15 Dec 2026).
     const packet = getPacketLesson(a.lessonId);
-    const requiredVoice = (packet ? mapNumber(packet) : 0) === 7 && a.expected.includes(taskId);
+    const requiredVoice = Boolean(packet && mapNumber(packet) === 7 && a.expected.includes(taskId)
+      && packetFlow(packet).some(c => c.kind === 'voice' && c.id === taskId));
     if (correct === true && requiredVoice && evidence?.input === 'written') return;
     const task = { firstCorrect: old?.firstCorrect ?? correct === true, resolved: correct === true,
       skipped: correct === null, wrong: (old?.wrong ?? 0) + (correct === false ? 1 : 0), token, evidence };

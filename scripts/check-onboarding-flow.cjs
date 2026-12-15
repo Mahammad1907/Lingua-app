@@ -18,7 +18,7 @@ const AsyncStorage = {
   removeItem: async key => { if (failWrites) throw Error('storage full'); storage.delete(key); },
 };
 let viewport = { width: 390, height: 844, fontScale: 1 };
-const rn = { View: 'View', Text: 'Text', Image: 'Image', Pressable: 'Pressable', ActivityIndicator: 'ActivityIndicator',
+const rn = { View: 'View', Text: 'Text', Image: 'Image', Pressable: 'Pressable', ActivityIndicator: 'ActivityIndicator', ScrollView: 'ScrollView',
   StyleSheet: { create: x => x, absoluteFill: {} }, useWindowDimensions: () => viewport };
 const user = { completedLessons: [], placementResults: [] };
 Module._load = function(name, parent, main) {
