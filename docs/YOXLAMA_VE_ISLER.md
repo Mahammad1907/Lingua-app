@@ -477,7 +477,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ### 🆕 15 Dek — V2 maketlər, 2-ci raund (`docs/ekran-v2/vizual/maketler_v3.html`, kod dəyişməyib)
 - 6 ekran yenidən quruldu (S1 üz-üzə, S2 əşyalı mətbəx, S3 iki tərəfli dialoq, L1 masa ətrafı, R1 mantar lövhə, W1 mesajlaşma). 3 qiymətləndirici: ciddi səhv yoxdur, orta ~7.2 (köhnə ~5.6). Telefonda yoxlanmayıb.
 - Şəkillər: `vizual/v3/teqdimat/*.png`. Hər ekranın planı və sualları: `vizual/v3/<EKRAN>_plan.md`.
-- Qərar lazımdır: "Yoxlanmadı" düymə mətni; klaviatura qaydası; ChatGPT şəkillərinin tətbiqə qoyulması (~1.4 MB + HD); W1-də ilk səhvdən sonra məşq; pilotda orta plan; səhv panelində əsas düymə "Yenidən cəhd et" (bütün ekranlar). HD pozalar: `vizual/SEKIL_PROMPTLARI_2_HD.txt`.
+- ✅ Sahib qərar verdi (1b 2a 3b 4a 5a 6a, peşəkar yanaşma): `vizual/v3/QERARLAR.md`. Maketlərdə "Yoxlanmadı" düyməsi "Davam et" oldu. HD pozalar: `vizual/SEKIL_PROMPTLARI_2_HD.txt`.
 - Növbəti iş (yeni söhbət): `docs/ekran-v2/is/agilli/TAPSIRIQ_2_SAHIB_QERARLARI.md`.
 
 ### 🆕 15 Dek — Ağıllı dərs sistemi (`docs/ekran-v2/AGILLI_DERS_SISTEMI.md`, kod dəyişməyib)
