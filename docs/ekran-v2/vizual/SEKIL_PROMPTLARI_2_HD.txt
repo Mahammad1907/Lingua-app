@@ -1,0 +1,44 @@
+IMPORTANT: Generate ALL 20 images below, one after another, each as a SEPARATE image, in this order (Prompt 1 … Prompt 20). Do not ask me questions, do not stop after the first image — continue until all 20 are done. If you must stop because of a limit, tell me the number of the last finished image so I can write "continue".
+
+Attach the same canon references as last time (Ilora, Lamir, Tessa sheets, the 4 helper characters sheet and the Bili mascot) and, if possible, the earlier state sheets you made for them.
+
+You are drawing HIGH-RESOLUTION assets for BilTalk, an English-learning app for adults. These replace small images that looked blurry on phones, so EVERY character image must be ONE character only, as large as possible, filling a tall portrait canvas (2:3, the biggest size you can make).
+Rules for EVERY image:
+- Exactly the same flat 2D vector style, faces, hair, clothes and colours as the references. Adults, calm and friendly, not babyish.
+- Framing for character images: from the waist up, centered, facing the viewer and looking at the camera, the head in the upper third, a little empty space above the head. Same framing and same scale in every character image, so images can be swapped without the body jumping.
+- Transparent background (characters, props) unless the prompt says "background scene".
+- NO text, letters, numbers, logos, flags or speech bubbles. NO watermark. Hands with five fingers. Light from the upper left.
+
+--- ILORA (silver-lavender bob, purple star hair clip, purple t-shirt with a white star) ---
+Prompt 1. ILORA, neutral friendly face, mouth closed, arms relaxed.
+Prompt 2. ILORA, EXACTLY the same pose, body, arms and framing as Prompt 1 — only the mouth is half open as if saying a word. Nothing else changes.
+Prompt 3. ILORA, listening: head slightly tilted, attentive eyes, mouth closed, same framing.
+Prompt 4. ILORA, warm smile, same framing.
+
+--- LAMIR (brown quiff, orange hoodie with white drawstrings, purple t-shirt under it) ---
+Prompt 5. LAMIR, neutral friendly face, mouth closed, arms relaxed.
+Prompt 6. LAMIR, EXACTLY the same pose and framing as Prompt 5 — only the mouth half open mid-word.
+Prompt 7. LAMIR, listening, head slightly tilted, mouth closed.
+Prompt 8. LAMIR, warm smile.
+
+--- TESSA (big dark curly hair, small orange star clip, purple-and-white varsity jacket, white top) ---
+Prompt 9. TESSA, neutral friendly face, mouth closed, arms relaxed.
+Prompt 10. TESSA, EXACTLY the same pose and framing as Prompt 9 — only the mouth half open mid-word.
+Prompt 11. TESSA, listening, head slightly tilted, mouth closed.
+Prompt 12. TESSA, warm smile.
+
+--- HELPER CHARACTERS (same 4 people as the helper sheet) ---
+Prompt 13. A 4×2 grid, same scale, waist-up, transparent background, no labels. Top row = each of the 4 helpers (cafe worker man with beard and green apron; woman in her 40s with glasses and mustard cardigan; young man with curly red-brown hair and denim jacket; woman in her 50s with a low bun and teal blouse) LISTENING, attentive, mouth closed. Bottom row = each of them with a WARM SMILE.
+
+--- BILI mascot (orange hooded cloak, dark indigo face, white round eyes, purple star badge) ---
+Prompt 14. A 4×1 row, same scale, transparent background, no labels: (1) cheering softly, (2) thinking, (3) gentle "hmm, try again" (kind, not sad), (4) waving.
+
+--- BACKGROUND SCENES (portrait 2:3, no people, no text, calm, soft depth; keep the lower-middle fairly empty for a character) ---
+Prompt 15. Background scene: the front door of a cosy apartment seen from the corridor, a doormat, a small lamp, a coat hook.
+Prompt 16. Background scene: a small hotel reception desk with a bell and a plant, warm light, the desk in the lower third.
+Prompt 17. Background scene: a city bus stop on a sunny day with a bench and a shelter (blank signs, no writing).
+Prompt 18. Background scene: inside a modern train carriage, seats and a window with a soft blurred landscape.
+Prompt 19. Background scene: an airport information desk, bright and clean, blank screens (no writing).
+
+--- PROPS ---
+Prompt 20. Prop sheet, transparent background, 4×2 grid, same scale, slight top-down 3/4 view, no labels: (1) a name badge (blank), (2) a birthday cake, (3) a pen, (4) a closed book, (5) a pink sticky note (blank), (6) a train ticket (blank, no writing), (7) a small paper map (no writing), (8) a passport-style booklet (blank cover, no writing).
