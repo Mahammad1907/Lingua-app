@@ -182,7 +182,7 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 | P1-8 + PUL-2 | T1-ə görə premiumda tələffüz balı var. Necə göstərilsin? | 0–100 rəqəm yox, 3 pillə + çətin olan səs. A1 öyrənəni rəqəm ruhdan salır. **QƏRAR (sahib, 15 dek 2026: "peşəkar tətbiqlərdə olduğu kimi"):** rəqəm yox; 3 pillə ("Əla", "Yaxşı", "Bir də cəhd et") + çətin olan səs göstərilir. |
 | TEX-6 | Öyrənənin adı və seçimləri yalnız telefonda saxlansın, qısa razılıq mətni olsun? | **QƏRAR (sahib, 15 dekabr 2026):** telefonda qeydiyyatsız başlayır; 1–2 dərsdən sonra "İrəliləyişini itirmə — hesab yarat" təklifi. Hesab yaradanda irəliləyiş, xal, təkrar cədvəli, seçimlər və premium hesaba yazılır, başqa telefonda girən davam edir. Giriş: Google, Apple, e-poçt. Hesabı tətbiqdən silmək və məxfilik siyasəti olur. Səs yazıları serverdə saxlanmır. Təfsilat: aşağıdakı TEX-6 sətri |
 | PIL-1 | Pilotda məlumat necə yığılsın (tətbiqdə analitika yoxdur)? | Müşahidə vərəqi + tərtibatçı rejimində kiçik hesabat ekranı, serverə heç nə getmir. **QƏRAR (sahib, 15 dek 2026: "peşəkar tətbiqlərdə olduğu kimi"):** sınaqda (5–10 nəfər) müşahidə vərəqi + tərtibatçı rejimində kiçik hesabat ekranı, serverə heç nə getmir. Geniş buraxılışda analitika razılıqla qoşulur (ayrıca qərar, yeni xidmət/paket sahibin icazəsi ilə). |
-| PIL-5 | Testdə hansı telefonlar olacaq? | Ən az 1 zəif Android + 1 iPhone. Sahibdə hansılar var? **QƏRAR (sahib, 15 dek 2026: "peşəkar tətbiqlərdə olduğu kimi"):** ən az 1 zəif Android (2–3 GB RAM), 1 orta Android və 1 iPhone; sınaq iştirakçılarının öz telefonları da olar. Sahibin telefonları hələ yazılmayıb. |
+| PIL-5 | Testdə hansı telefonlar olacaq? | Ən az 1 zəif Android + 1 iPhone. Sahibdə hansılar var? **QƏRAR (sahib, 15 dek 2026: "peşəkar tətbiqlərdə olduğu kimi"):** ən az 1 zəif Android (2–3 GB RAM), 1 orta Android və 1 iPhone; sınaq iştirakçılarının öz telefonları da olar. Sahibdə 1 iPhone və 1 Android var (modellər hələ yazılmayıb); zəif Android yoxdursa, sınaq iştirakçısından götürülür. |
 
 ### 2.1 Kanon və hekayə
 | # | Sual | Variantlar | Tövsiyə və niyə | Bloklayır | ID / sənəd |
@@ -300,7 +300,7 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 | PIL-2 | U6 tapşırıqlarını Bölmə 6-ya çatmış 2–3 nəfərlə yoxlamaq kifayətdirmi? | Bəli | PILOT 5 |
 | PIL-3 | Yumşaq siqnalların hədləri (§8.2, təxmin) uyğundurmu? | Pilotda yoxlansın | PILOT 9 |
 | PIL-4 | Əvvəl köhnə u6d4_c08 pilotu telefonda yoxlansın ki, müqayisə olsun? | Bəli | PILOT 11 |
-| PIL-5 | Hansı telefonlar: Android, iPhone, 360×640? (sürət 0.75/1.25, mikrofon icazəsi, klaviatura) | Ən az 1 zəif Android + 1 iPhone. **QƏRAR (sahib, 15 dek 2026: "peşəkar tətbiqlərdə olduğu kimi"):** ən az 1 zəif Android (2–3 GB RAM), 1 orta Android və 1 iPhone; sınaq iştirakçılarının öz telefonları da olar. Sahibin telefonları hələ yazılmayıb. | TELEFFUZ, kataloq mərhələsi (`design_dialogue.json`, son qeyd) |
+| PIL-5 | Hansı telefonlar: Android, iPhone, 360×640? (sürət 0.75/1.25, mikrofon icazəsi, klaviatura) | Ən az 1 zəif Android + 1 iPhone. **QƏRAR (sahib, 15 dek 2026: "peşəkar tətbiqlərdə olduğu kimi"):** ən az 1 zəif Android (2–3 GB RAM), 1 orta Android və 1 iPhone; sınaq iştirakçılarının öz telefonları da olar. Sahibdə 1 iPhone və 1 Android var (modellər hələ yazılmayıb); zəif Android yoxdursa, sınaq iştirakçısından götürülür. | TELEFFUZ, kataloq mərhələsi (`design_dialogue.json`, son qeyd) |
 
 ### 2.8 Texniki
 | # | Sual | Tövsiyə | Sənəd |
