@@ -7,17 +7,18 @@ import { AUDIO_FILES } from '../data/audioFiles';
 import { remoteAudioFor } from './remoteAudio';
 import { audioKey } from './voiceRole';
 
-/** The recording of a line: its speaker's voice, else the narrator's, else any voice that recorded the same text.
- *  The speaker's own voice wins wherever it is: inside the app, then downloaded (Bölmə 5+). Only then the narrator
- *  inside the app, then any downloaded voice, then any voice inside the app. (Before 15 Dec 2026 the narrator inside
- *  the app came before the speaker's downloaded file, so e.g. Tessa's “Thanks!” in Bölmə 5 played the narrator.) */
+/** The recording of a line: its speaker's own voice, else the narrator's, else none (expo-speech reads it).
+ *  The speaker's own voice wins wherever it is: inside the app, then downloaded (Bölmə 5+); then the narrator, inside
+ *  the app, then downloaded. Another character's recording is never played (15 Dec 2026, AGENTS 22,
+ *  docs/ekran-v2/SES_KIMLIYI_AUDIT_3.md §4, §6): before, the last step was “any voice that recorded the same text”, so
+ *  e.g. Tessa's “OK!” played a strange woman before the Bölmə 5 files were on the phone. */
 export function audioFor(text: string, role: VoiceRole = 'narrator'): AudioSource | undefined {
   const voices = AUDIO_FILES[audioKey(text)];
   if (voices?.[role] !== undefined) return voices[role];
-  const remoteOwn = remoteAudioFor(text, role, true);
+  const remoteOwn = role === 'narrator' ? undefined : remoteAudioFor(text, role, true);
   if (remoteOwn) return remoteOwn;
   if (voices?.narrator !== undefined) return voices.narrator;
-  return remoteAudioFor(text, role) ?? (voices ? Object.values(voices)[0] : undefined);
+  return remoteAudioFor(text, 'narrator', true);
 }
 
 // One player for the whole app: a new line replaces the old one, so two lines never sound together.

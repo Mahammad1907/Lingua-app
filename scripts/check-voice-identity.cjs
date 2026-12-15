@@ -15,10 +15,12 @@
 //   own     — a line the screen plays in a character's voice (dialog, chat, call, voice task, Söhbəti sırala /
 //             tamamla rows, live chat “Sorry?”, call reaction) has no recording in that character's voice, in a unit
 //             that is already recorded. Record it (docs/SESLENDIRME.md).
-//   offline — the line's own recording is only downloaded (Bölmə 5+) and, before the download, the app's built-in
-//             files hold another character's recording of the same text and no narrator one.
-//   options — an answer option plays in a character's voice (it gives the answer away or sounds like a person):
-//             options are read by the narrator.
+// Code guards (fixed 15 Dec 2026, must stay fixed — they fail at once, there is no list for them):
+//   audioFor — lessonAudio.audioFor plays the line's own voice, else the narrator, else nothing (expo-speech): never
+//              another character's recording (before, Tessa's “OK!” played a strange woman until Bölmə 5 was downloaded).
+//   who reads — answer options, word tiles, samples, answers, rule cards and the learner's own messages are read by the
+//              narrator (sayN / speak(…, 'narrator')); every call that uses the speaker's voice is in SPEAKER_CALLS /
+//              SAY_USES; “Sözü tamamla” options are silent in exams. A character's voice on the right option gave it away.
 const fs = require('node:fs');
 const path = require('node:path');
 const ts = require('typescript');
@@ -30,12 +32,121 @@ require.extensions['.tsx'] = compile;
 for (const ext of ['.m4a', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.ttf', '.otf']) require.extensions[ext] = (m, f) => { m.exports = f; };
 
 const ROOT = path.join(__dirname, '..');
+const assert = require('node:assert');
+// expo-audio and the downloaded files are native: lessonAudio.audioFor runs here with them replaced by stand-ins.
+const Module = require('node:module');
+const realLoad = Module._load;
+let REMOTE_AUDIO_FILES_FOR_GUARD = {};
+let audioKeyForGuard = t => t;
+const remoteCalls = [];
+let downloaded = true; // the stand-in answers as if the unit's files are on the phone (true) or not yet (false)
+Module._load = function load(request, parent, isMain) {
+  if (request === 'expo-audio') return { createAudioPlayer: () => ({}) };
+  if (/remoteAudio$/.test(request) && /lessonAudio\.ts$/.test(parent?.filename || '')) {
+    return { remoteAudioFor: (text, role, exact) => {
+      remoteCalls.push({ text, role, exact });
+      const voices = downloaded ? REMOTE_AUDIO_FILES_FOR_GUARD[audioKeyForGuard(text)] : undefined;
+      if (!voices) return undefined;
+      if (exact) return voices[role] ? { uri: `remote:${role}` } : undefined;
+      const any = voices[role] ? role : voices.narrator ? 'narrator' : Object.keys(voices)[0];
+      return { uri: `remote:${any}` };
+    } };
+  }
+  return realLoad.call(this, request, parent, isMain);
+};
 const { designLessons } = require('../src/data/designLessons.ts');
 const { resolveLesson, isTask, reviewTask } = require('../src/utils/designLesson.ts');
 const { voicedLines, roleForText, roleOfWho, audioKey } = require('../src/utils/voiceRole.ts');
 const { AUDIO_FILES } = require('../src/data/audioFiles.ts');
 const { REMOTE_AUDIO_FILES, REMOTE_AUDIO_UNITS } = require('../src/data/remoteAudioFiles.ts');
 const { liveChatWrongReact, taskOriginOrder } = require('../src/utils/liveChat.ts');
+REMOTE_AUDIO_FILES_FOR_GUARD = REMOTE_AUDIO_FILES;
+audioKeyForGuard = audioKey;
+const { audioFor } = require('../src/utils/lessonAudio.ts');
+Module._load = realLoad;
+
+// Guard: audioFor gives exactly: own voice (built in, then downloaded) → narrator (built in, then downloaded) → none.
+// Never another character's recording, and the speaker's own downloaded file before the built-in narrator.
+const ROLES = ['narrator', 'girl', 'boy', 'friend', 'strangerF', 'strangerM'];
+let guarded = 0;
+const guardKeys = [...new Set([...Object.keys(AUDIO_FILES), ...Object.keys(REMOTE_AUDIO_FILES)])];
+for (const state of [true, false]) for (const key of guardKeys) for (const role of ROLES) {
+  downloaded = state;
+  const voices = AUDIO_FILES[key] || {};
+  const remote = state ? REMOTE_AUDIO_FILES[key] || {} : {};
+  const want = voices[role] !== undefined ? voices[role]
+    : role !== 'narrator' && remote[role] ? { uri: `remote:${role}` }
+    : voices.narrator !== undefined ? voices.narrator
+    : remote.narrator ? { uri: 'remote:narrator' } : undefined;
+  remoteCalls.length = 0;
+  assert.deepStrictEqual(audioFor(key, role), want, `audioFor(“${key}”, ${role})${state ? '' : ', yükləmədən əvvəl,'} öz səs → diktor → heç nə sırasını pozur (başqa personajın faylı?) — AGENTS 22`);
+  assert.ok(remoteCalls.every(c => c.exact), `audioFor(“${key}”, ${role}) yüklənən faylı dəqiq olmayan rolla axtarır — AGENTS 22`);
+  guarded += 1;
+}
+
+// Guard: who reads what on the lesson screen. Every speak() call without the narrator, and every place that uses `say`
+// (the line's speaker in this task), is listed here: these are the lines a character says (or cards with no task, where
+// the speaker is the narrator anyway). Options, tiles, samples, answers, rules and the learner's own words use
+// sayN / speak(…, 'narrator'). A new or changed call fails until it is added here — decide who reads it first.
+const SPEAKER_CALLS = [
+  'speak()', // a comment (“speak() picks the voice …”)
+  'speak(reply)', 'speak(react)', // the partner's answer after a right answer
+  'speak(t, 0.85)', 'speak(t, 0.85)', 'speak(t, r ?? 0.85)', 'speak(t, r ?? 0.85)', // cards with no task: stones, word, explain, teach
+  "speak(current.word.split(/\\s*·\\s*/).join('. '), 0.85)", "speak(current.phrases.map(p => p.en).join('. '), 0.85)",
+  "speak(t.replace(/…/g, ''), 0.85)", // say(): the speaker of the line
+  'speak(audio!, 0.85)', 'speak(audio!, 0.85)', 'speak(audio, 0.85)', 'speak(audio, 0.85)', 'speak(audio, 0.85, false)', 'speak(audio!, 0.85, true)',
+  'speak(audio, 0.85, listeningTask)', 'speak(audio, 0.85, listeningTask)', 'speak(audio, 0.85, listeningTask)', 'speak(audio, 0.85, listeningTask)',
+  'speak(bubbleText, 0.85)',
+  "speak(t.replace(/…/g, ''), 0.85, false, listeningTask && t === audio ? undefined : 'narrator')", // the heard recording again, else the narrator
+].sort();
+const SAY_USES = ['say(task.callReact!.text) in <SoundButton>', 'say(l.text) in <SayBubble>', '<LiveChat onSay={say}>', '<MatchBoard onSay={say}>',
+  '<ChatThread onSay={say}>', '<SituationTalk onSay={say}>'].sort();
+const DL = fs.readFileSync(path.join(ROOT, 'src/components/design/DesignLesson.tsx'), 'utf8');
+function callAt(src, i) {
+  let depth = 0, quote = null;
+  for (let j = i; j < src.length; j++) {
+    const c = src[j];
+    if (quote) { if (c === '\\') j++; else if (c === quote) quote = null; continue; }
+    if (c === "'" || c === '"' || c === '`') quote = c;
+    else if (c === '(') depth++;
+    else if (c === ')' && --depth === 0) return src.slice(i, j + 1).replace(/\s+/g, ' ');
+  }
+  return src.slice(i, i + 80);
+}
+function argsOf(call) {
+  const inner = call.slice(call.indexOf('(') + 1, -1), out = [];
+  let depth = 0, quote = null, cur = '';
+  for (let j = 0; j < inner.length; j++) {
+    const c = inner[j]; cur += c;
+    if (quote) { if (c === '\\') cur += inner[++j]; else if (c === quote) quote = null; continue; }
+    if (c === "'" || c === '"' || c === '`') quote = c;
+    else if ('([{'.includes(c)) depth++;
+    else if (')]}'.includes(c)) depth--;
+    else if (c === ',' && !depth) { out.push(cur.slice(0, -1).trim()); cur = ''; }
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+const speakerCalls = [...DL.matchAll(/(?<![\w.])speak\(/g)].map(m => callAt(DL, m.index)).filter(c => argsOf(c)[3] !== "'narrator'").sort();
+const sayUses = [...DL.matchAll(/(?<![\w.])say\(|=\{say\}/g)].map(m => {
+  const comp = (DL.slice(0, m.index).match(/<([A-Z]\w*)(?![\s\S]*<[A-Z])/) || [])[1];
+  return m[0] === '={say}' ? `<${comp} onSay={say}>` : `${callAt(DL, m.index)} in <${comp}>`;
+}).sort();
+assert.deepStrictEqual(speakerCalls, SPEAKER_CALLS, 'DesignLesson: speak() çağırışları dəyişib — variant, cavab, nümunə, qayda, öyrənənin öz sözü diktorla (sayN / speak(…, \'narrator\')); personaj sətridirsə SPEAKER_CALLS-a əlavə et — AGENTS 22');
+assert.deepStrictEqual(sayUses, SAY_USES, 'DesignLesson: `say` (danışanın səsi) yeni yerdə işlənir — variant/daş/nümunə/öyrənənin sözü sayN ilə; personaj sətridirsə SAY_USES-a əlavə et — AGENTS 22');
+// `say` / `speak` passed as a value (onSay={ say }, cond ? say : …, onPlay={speak}) would slip past the two lists above:
+// apart from calls, `={say}` and the definitions, only these two comment words may use the names.
+const bareUses = ['say', 'speak'].flatMap(id => [...DL.matchAll(new RegExp(`(?<![\\p{L}\\d_$.'"])${id}(?![\\p{L}\\d_$'"])`, 'gu'))]
+  .filter(m => !/^\(/.test(DL.slice(m.index + id.length)) && !/^=\{say\}/.test(DL.slice(m.index - 2)) && !/^\s*=\s*useCallback|^\s*=\s*\(t: string\)/.test(DL.slice(m.index + id.length)))
+  .map(m => DL.slice(m.index, m.index + id.length + 4)));
+assert.deepStrictEqual(bareUses.sort(), ['say it.', 'speak now'], 'DesignLesson: `say`/`speak` başqa yolla ötürülür (məs. onSay={ say }) — sayN işlət və ya siyahıya əlavə et — AGENTS 22');
+assert.ok(/const sayN = \(t: string\) => speak\([^)]*\), 0\.85, false, 'narrator'\);/.test(DL), 'DesignLesson: sayN (diktor) yoxdur');
+assert.ok(/const file = audioFor\(value, voice \?\? roleForText\(taskRef\.current, value\)\);/.test(DL), 'DesignLesson: speak() verilən səsi (voice) audioFor-a ötürmür');
+assert.ok(/<GapSentence[^\n]*onSay=\{lesson\.exam \|\| lesson\.skillCheck \? undefined : sayN\}/.test(DL), 'DesignLesson: “Sözü tamamla” variantları diktorla və imtahanda səssiz olmalıdır');
+assert.ok(/reactTimer\.current = setTimeout\(\(\) => speak\(reply\), 350\)/.test(DL) && /const stopAudio = [^\n]*clearTimeout\(reactTimer\.current\)/.test(DL), 'DesignLesson: cavab səsi (reply) kart dəyişəndə və ekrandan çıxanda dayanmalıdır (reactTimer)');
+const TS = fs.readFileSync(path.join(ROOT, 'src/components/design/TaskScreens.tsx'), 'utf8');
+assert.ok(/onPress=\{\(\) => onSayMine\(mine\)\}/.test(TS) && !/onPress=\{\(\) => onSay\(mine\)\}/.test(TS), 'ChatThread: öyrənənin öz mesajı partnyorun səsi ilə oxunur — onSayMine');
+assert.ok(/<ChatTimeline[\s\S]{0,400}?onSay=\{sayN\}/.test(DL), 'ChatTimeline: öyrənənin öz mesajları diktorla (sayN) oxunmalıdır');
 
 const KNOWN_FILE = path.join(__dirname, 'lib', 'voice-identity-known.json');
 const STRANGER = new Set(['strangerF', 'strangerM']);
@@ -115,13 +226,7 @@ for (const { lesson, unit, src, t } of tasks) {
     if (l.role === 'narrator') continue;
     const own = hasOwn(l.text, l.role, unit);
     if (!own && recordedUnits.has(unit)) add('own', src, `${l.role} (${l.field}): ${audioKey(l.text)}`);
-    if (own === 'remote') {
-      const app = AUDIO_FILES[audioKey(l.text)];
-      if (app && app.narrator === undefined && Object.keys(app).some(r => r !== l.role)) add('offline', src, `${l.role}→${Object.keys(app)[0]}: ${audioKey(l.text)}`);
-    }
   }
-  // options
-  if (t.type === 'choice') for (const o of t.options || []) { const r = roleForText(t, o); if (r !== 'narrator' && spoken(o)) add('options', src, `${r}: ${audioKey(o)}`); }
 }
 
 const current = [...problems.keys()].sort();
@@ -137,4 +242,4 @@ if (fresh.length || gone.length) {
   if (gone.length) console.log(`FAIL: ${gone.length} xəta artıq yoxdur — scripts/lib/voice-identity-known.json-dan sil:\n  ${gone.slice(0, 40).join('\n  ')}${gone.length > 40 ? '\n  …' : ''}`);
   process.exit(1);
 }
-console.log(`PASS: səs kimliyi — yeni xəta yoxdur; düzəlməli qalan ${Object.keys(known.fix || {}).length}, yoxlanıb düz sayılan ${Object.keys(known.ok || {}).length} (${Object.entries(byRule).map(([r, n]) => `${r} ${n}`).join(', ')}).`);
+console.log(`PASS: səs kimliyi — audioFor ${guarded} hal, variantlar diktorla; yeni xəta yoxdur; düzəlməli qalan ${Object.keys(known.fix || {}).length}, yoxlanıb düz sayılan ${Object.keys(known.ok || {}).length} (${Object.entries(byRule).map(([r, n]) => `${r} ${n}`).join(', ')}).`);

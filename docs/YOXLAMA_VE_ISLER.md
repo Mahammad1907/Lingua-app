@@ -6,21 +6,34 @@ Son yenilənmə: **15 dekabr 2026 (səs qaydası, iki söhbət)**.
 
 > **⚠ İKİ SÖHBƏT EYNİ VAXTDA İŞLƏYİR (15 Dek 2026, sahib)**
 > - **Səs söhbəti** (Claude, branch `claude/gifted-thompson-fr83ar`) bu işləri görür. Sahib dedi: “əvvəl kod düzəlişi et, sonra səsləri yaz”.
->   1. Kod düzəlişi (`docs/ekran-v2/SES_KIMLIYI_AUDIT_3.md`, “Düzəliş təklifi A”, 6 bənd).
->   2. Yeni səslər (B, ≈195).
+>   1. Kod düzəlişi — **edildi** (A-nın 1–3-cü bəndləri, `SES_KIMLIYI_AUDIT_3.md` sonu). Tətbiq artıq başqa personajın səs faylını çalmır. Variant, cavab, qayda və öyrənənin öz mesajı diktorla oxunur. Qalan: “Sorry?” diktorla çalır, zəng reaksiyası və “Söhbəti sırala” sətirləri telefonun səsi ilə (B-də yazılacaq).
+>   2. Yeni səslər (B, ≈195) və onlarla birlikdə A-nın 4–6-cı bəndləri — **növbədə**.
 > - **Səs söhbətinin faylları — o biri söhbət bunlara toxunmur:**
 >   - `src/utils/voiceRole.ts`, `src/utils/lessonAudio.ts`, `src/config/remoteAudio.ts`;
->   - `DesignLesson.tsx`-in səs hissəsi (`speak`, cavab taymeri);
+>   - `DesignLesson.tsx`-in səs hissəsi: `speak`, `say` / `sayN`, hər `onSay=` və cavab taymeri. `check-voice-identity` bunları siyahı ilə yoxlayır. `TaskScreens.tsx`-də `ChatThread` `onSayMine`;
 >   - `assets/audio/`, `audio-remote/`, `src/data/audioFiles.ts`, `src/data/remoteAudioFiles.ts`, `audio/`;
 >   - `scripts/*audio*`, `scripts/check-voice-identity.cjs`, `scripts/lib/voice-identity-known.json`;
 >   - auditdə adı keçən tapşırıqların `speaker` / `heard` / `replyBy` / `from` sahələri.
 > - **O biri söhbət** qalan işləri görür. Əvvəl `git pull` edir. Dərs mətni dəyişəndə `check-voice-identity` yeni xəta göstərsə, siyahıya əlavə etmir, səs söhbətinə yazır (AGENTS 22).
-> - **Qərar gözləyir:** tətbiqin içinə düşən ≈95 yeni səs (≈2.2 MB) tətbiqdə qalsın, yoxsa internetdən yüklənsin?
-> - **Yoxlanmayıb:** AGENTS 22, `check-voice-identity` və onun siyahısı agent yoxlamasından keçməyib, çünki agent yarıda dayandırıldı. Kod düzəlişinin son yoxlamasında birlikdə yoxlanacaq.
+> - **Qərar (sahib, 15 Dek):** Bölmə 1–4 üçün ≈95 yeni səs (≈2.2 MB) **tətbiqin içinə qoyulur** (AGENTS 16 icazəsi).
+> - **B-nin hazırlığı:** hər işi ayrı agent görür (sahib: “agentləri çoxaldaq”): “Söhbəti sırala”, adlı personajlar, kişi/qadın qaydası, reaksiyalar. Sonra bir agent “kim nə deyir” siyahısını yoxlayır. Səsləri TTS açarı olan BilTalk mühitindəki köməkçi söhbət yazır.
+> - **Yoxlama:** AGENTS 22, `check-voice-identity` və kod düzəlişini bir Opus agenti yoxladı. Onun tapdıqları düzəldildi (aşağıda).
 
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 🆕 15 dekabr — Başqa personajın səsi artıq çalmır (kod düzəlişi A)
+- [ ] **Variantlar diktorla:** Bölmə 5, “Bir qələm olar?” dərsi, 2-ci tapşırıq “Söhbəti tamamla” (u5d6_c06). Bölmə 5-in səsləri telefona yüklənəndən sonra variantlara toxunun. Hər variantı eyni səs (diktor) oxumalıdır; “Sure.” də personajın səsi ilə oxunmamalıdır.
+- [ ] **İmtahanda səssiz:** Bölmə 5 imtahanı, 5-ci tapşırıq “Söhbəti tamamla” (u5x_c06). Variantlara toxunanda səs çıxmamalıdır.
+- [ ] **Dinləmə təkrarı öz səsi ilə:** Bölmə 2, “Nömrəni yoxla” dərsinin 2-ci hissəsi, 1-ci tapşırıq “Dinlə və anla” (u2d2_c16). Düz cavabdan sonra paneldəki cümləyə toxunun. Yuxarıdakı səs düyməsində eşitdiyiniz adamın səsi gəlməlidir, robot və ya diktor yox.
+- Skriptlə yoxlanıb, telefonda yox:
+  - Yükləmədən əvvəl başqa personajın faylı çalmır, məsələn u5d6_c13-də Tessanın “Hi! 👋” sözü. Telefonda yoxlamaq üçün Bölmə 5 faylları silinməlidir.
+  - Cavab səsi kart dəyişəndə dayanır. Bu, 350 ms ərzində olur, əllə yoxlamaq olmur.
+- Bilinən, yeni səslərlə düzələcək:
+  - “Söhbəti sırala” sətirləri telefonun səsi ilə çalır: səslər yüklənəndən sonra 95 sətir.
+  - u4d5_c05 zəng reaksiyası da telefonun səsi ilə çalır.
+  - Canlı söhbətdə “Sorry?” diktorla çalır.
 
 ### 🆕 15 dekabr — Sakit səslər düzəldi (124 fayl)
 - **Ölçü:** 3100 səs faylının hamısı ölçüldü (ffmpeg ebur128). Median -16.2 LUFS-dur (hədəf -16). 134 fayl -18-dən sakit idi (-18.1…-21.9). 76-sı 6 dekabrın, 50-si 12 dekabrın emalından idi, 8-i başqa günlərin (8 və 15 dek). **Səbəbi tapılmadı:** `process-audio.py` yalnız mənbənin səviyyəsini göstərirdi. İndi hazır faylı da ölçür və -17-dən sakit olanı siyahıda göstərir. Hər səs yazılışından sonra `python3 scripts/relevel-audio.py --dry` işlədilməlidir.
