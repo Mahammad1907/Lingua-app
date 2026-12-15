@@ -53,106 +53,114 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
 .q li::before{counter-increment:q;content:counter(q);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--pu);color:#fff;font-weight:900;display:grid;place-items:center}
 .note{font-size:14px;color:var(--mut)}
 
-/* ===== phone frames (360x640) ===== */
-.phone{width:360px;height:640px;position:relative;overflow:hidden;border-radius:28px;background:#F6F7FB;color:#1C1A2E;box-shadow:0 18px 40px rgba(91,75,154,.22);font-family:Nunito,sans-serif;flex:none;color-scheme:light}
+/* ===== phone frames (360x640) — values from src/components/design (see gen_maket2.py header) ===== */
+.phone{width:360px;height:640px;position:relative;overflow:hidden;border-radius:28px;background:#F6F7FB;color:#1C1A2E;box-shadow:0 18px 40px rgba(91,75,154,.22);font-family:Nunito,sans-serif;flex:none;color-scheme:light;display:flex;flex-direction:column}
 .phone *{color-scheme:light}
-.hd{position:absolute;top:0;left:0;right:0;height:64px;display:flex;align-items:center;gap:10px;padding:0 14px;z-index:5}
-.bk{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 2px 8px rgba(28,26,46,.12);flex:none}
-.bk::before{content:"";width:10px;height:10px;border-left:3px solid #1C1A2E;border-bottom:3px solid #1C1A2E;transform:translateX(2px) rotate(45deg)}
-.pb{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.75);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(91,33,182,.12)}
-.pb i{display:block;height:100%;width:var(--p);border-radius:99px;background:linear-gradient(90deg,#EA580C,#F97316)}
-.hp{flex:none;height:38px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.92);font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px;color:#5B21B6;box-shadow:0 2px 8px rgba(28,26,46,.12)}
-.hp::before{content:"?";width:20px;height:20px;border-radius:50%;background:#5B21B6;color:#fff;font-size:13px;display:grid;place-items:center}
-.mb{position:absolute;left:16px;right:16px;bottom:16px;height:60px;border-radius:99px;background:linear-gradient(90deg,#EA580C,#F97316);color:#fff;font-weight:900;font-size:19px;display:grid;place-items:center;box-shadow:0 6px 0 #B9450A;z-index:6}
-.mb.off{background:#D9D5E6;color:#8A85A0;box-shadow:0 6px 0 #BEB8CF}
-.ins{font-weight:800;font-size:17px;line-height:1.3;margin:0}
-.sub{font-size:14px;line-height:1.35;color:#5E5A73;margin:4px 0 0}
-.play{width:44px;height:44px;border-radius:50%;background:#5B21B6;display:grid;place-items:center;flex:none;box-shadow:0 3px 0 #3E1585}
-.play::before{content:"";border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
-.slow{height:32px;padding:0 10px;border-radius:99px;background:#EDE9FE;color:#5B21B6;font-weight:800;font-size:13px;display:flex;align-items:center}
-.wave{display:flex;align-items:center;gap:3px;height:26px}
-.wave i{display:block;width:4px;border-radius:2px;background:#5B21B6;opacity:.7}
-.ab{position:absolute;display:block}
-
-/* S1 face to face */
-#s1{background:#F6F7FB}
-.bgi{position:absolute;left:0;top:0;width:360px;object-fit:cover}
-#s1 .win{position:absolute;top:70px;width:92px;height:128px;border-radius:46px 46px 8px 8px;background:linear-gradient(#FFF9F2,#FFE2C4);border:6px solid #fff;box-shadow:0 0 0 2px #F3D9C2}
-#s1 .bub{position:absolute;top:86px;right:16px;width:178px;background:#fff;border-radius:22px 22px 22px 6px;padding:12px 12px 10px;box-shadow:0 6px 18px rgba(91,75,154,.16);z-index:3}
-#s1 .bub .en{font-weight:900;font-size:22px;line-height:1.1;margin:0 0 8px}
-#s1 .sheet{position:absolute;left:0;right:0;top:360px;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:18px 20px;box-shadow:0 -6px 20px rgba(91,75,154,.10)}
-#s1 .orb{position:absolute;left:50%;top:438px;width:104px;height:104px;margin-left:-52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8B5CF6,#5B21B6 70%);box-shadow:0 0 0 12px #EDE9FE,0 8px 20px rgba(91,33,182,.35);display:grid;place-items:center}
-#s1 .alt{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-weight:800;color:#5B21B6;font-size:15px}
-
-/* S2 table top */
-#s2{background:#2B1E16}
-#s2 .bg{position:absolute;inset:0 0 auto 0;width:360px;height:540px;object-fit:cover;object-position:center 70%}
-#s2 .card{position:absolute;left:14px;right:14px;top:70px;background:rgba(255,255,255,.95);border-radius:22px;padding:12px 16px;box-shadow:0 6px 16px rgba(0,0,0,.18);z-index:2}
-#s2 .field{position:absolute;left:14px;right:14px;bottom:92px;height:56px;border-radius:16px;background:#fff;display:flex;align-items:center;padding:0 8px 0 16px;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:4}
-#s2 .field span{flex:1;color:#8A85A0;font-weight:700}
-#s2 .mic{width:42px;height:42px;border-radius:50%;background:#EDE9FE;display:grid;place-items:center}
-#s2 .glow{position:absolute;width:120px;height:26px;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(6px)}
-#s2 .shade{position:absolute;left:0;right:0;bottom:0;height:190px;background:linear-gradient(transparent,#2B1E16 55%)}
-
-/* S3 branch chat */
-#s3{background:#F3F0FB}
-#s3 .who{position:absolute;top:64px;left:0;right:0;height:150px;background:linear-gradient(180deg,#DCEFEA,#F3F0FB);overflow:hidden}
-#s3 .who img{position:absolute;left:50%;transform:translateX(-50%);top:6px;height:190px}
-#s3 .steps{position:absolute;top:186px;right:16px;display:flex;gap:6px;background:#fff;border-radius:99px;padding:6px 10px;font-weight:800;font-size:13px;color:#5B21B6;align-items:center}
-#s3 .steps i{width:9px;height:9px;border-radius:50%;background:#D9D5E6;display:block}
-#s3 .steps i.on{background:#EA580C}
-#s3 .msg{position:absolute;left:16px;top:226px;width:250px;background:#fff;border-radius:6px 22px 22px 22px;padding:12px 14px;box-shadow:0 3px 10px rgba(91,75,154,.12);display:flex;gap:10px;align-items:center}
-#s3 .msg b{font-size:17px;line-height:1.25}
-#s3 .tree{position:absolute;left:34px;top:318px;width:3px;height:150px;background:#D9D5E6}
-#s3 .opt{position:absolute;left:58px;right:16px;height:50px;border-radius:16px;background:#fff;border:2px solid #E4E1EE;display:flex;align-items:center;padding:0 14px;font-weight:800;font-size:17px}
-#s3 .opt::before{content:"";position:absolute;left:-24px;top:22px;width:22px;height:3px;background:#D9D5E6}
-#s3 .opt.sel{border-color:#5B21B6;background:#EDE9FE;color:#5B21B6}
-#s3 .opt.sel::before{background:#5B21B6}
-
-/* L1 listen & give */
-#l1{background:#F6F7FB}
-#l1 .row{position:absolute;left:0;right:0;top:150px;height:262px;overflow:hidden}
-#l1 .p{position:absolute;bottom:0;width:140px;text-align:center}
-#l1 .p img{max-width:140px;object-fit:contain;height:226px;display:block;margin:0 auto}
-#l1 .p .play{position:absolute;left:50%;margin-left:-22px;bottom:6px;border:3px solid #fff}
-#l1 .p.d img{filter:saturate(.95)}
-#l1 .tray{position:absolute;left:16px;right:16px;top:440px;height:92px;border-radius:22px;border:2px dashed #C4B5FD;background:#fff;display:flex;align-items:center;gap:12px;padding:0 14px}
-#l1 .tray img{height:70px}
-#l1 .hint{font-weight:800;color:#5B21B6;font-size:15px;line-height:1.25}
-#l1 .card{position:absolute;left:16px;right:16px;top:70px;background:rgba(255,255,255,.9);border-radius:22px;padding:10px 14px}
-
-/* R1 notes to guests */
-#r1{background:#E9C6A2}
-#r1 .lights{position:absolute;top:58px;left:0;right:0;height:40px;background:radial-gradient(circle,#FFD27A 0 4px,transparent 5px) 0 0/36px 30px;opacity:.9}
-#r1 .card{position:absolute;left:14px;right:14px;top:70px;background:rgba(255,255,255,.93);border-radius:22px;padding:10px 14px}
-#r1 .g{position:absolute;top:166px;width:116px;height:218px;text-align:center}
-#r1 .g img{max-width:116px;object-fit:contain}
-#r1 .g img{height:178px;display:block;margin:0 auto}
-#r1 .slot{position:absolute;bottom:0;left:6px;right:6px;height:38px;border-radius:12px;border:2px dashed #5B21B6;background:rgba(255,255,255,.55)}
-#r1 .lab{position:absolute;top:2px;left:50%;transform:translateX(-50%);background:#fff;border-radius:10px;padding:2px 10px;font-weight:900;font-size:14px;white-space:nowrap}
-#r1 .lab.blank{width:52px;height:24px;border:2px dashed #C4B5FD}
-#r1 .say{position:absolute;top:-26px;left:-14px;right:4px;background:#fff;border-radius:14px 14px 14px 4px;font-weight:900;font-size:13px;padding:4px 6px}
-#r1 .notes{position:absolute;left:10px;right:10px;top:402px;height:140px}
-#r1 .nt{position:absolute;width:116px;height:116px;display:grid;place-items:center;text-align:center}
-#r1 .nt img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-#r1 .nt b{position:relative;font-size:16px;line-height:1.15;color:#3A2A12;padding:0 16px;font-weight:900}
-
-/* W1 voice message */
-#w1{background:#EAE5F7}
-#w1 .bar{position:absolute;top:64px;left:0;right:0;height:64px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 16px;box-shadow:0 2px 8px rgba(28,26,46,.06)}
-#w1 .av{width:46px;height:46px;border-radius:50%;overflow:hidden;background:#FDE9D2;border:3px solid #0E9F8E;flex:none}
-#w1 .av img{width:100%;height:auto;margin-top:-2px;transform:scale(1.9);transform-origin:50% 22%}
-#w1 .day{position:absolute;top:144px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.7);font-size:13px;font-weight:800;color:#5E5A73;padding:2px 12px;border-radius:99px}
-#w1 .vm{position:absolute;left:16px;top:178px;width:248px;background:#fff;border-radius:6px 22px 22px 22px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 3px 10px rgba(91,75,154,.12)}
-#w1 .vm small{font-weight:800;color:#5E5A73}
-#w1 .card{position:absolute;left:16px;right:16px;top:262px;background:#fff;border-radius:22px;padding:12px 14px;border:2px solid #EDE9FE}
-#w1 .bank{position:absolute;left:16px;right:16px;top:380px;display:flex;flex-wrap:wrap;gap:8px}
-#w1 .bank span{background:#fff;border-radius:12px;padding:6px 12px;font-weight:800;box-shadow:0 2px 0 #D9D5E6}
-#w1 .inp{position:absolute;left:12px;right:12px;bottom:92px;height:56px;background:#fff;border-radius:28px;display:flex;align-items:center;padding:0 8px 0 18px;font-weight:800;font-size:17px;gap:8px;box-shadow:0 3px 10px rgba(91,75,154,.14)}
-#w1 .inp span{flex:1}
-#w1 .inp .cur{display:inline-block;width:2px;height:20px;background:#5B21B6;vertical-align:middle;margin-left:2px}
-#w1 .snd{width:42px;height:42px;border-radius:50%;background:#EA580C;position:relative}
-#w1 .snd::before{content:"";position:absolute;left:13px;top:12px;border-left:18px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.phone button{font:inherit;border:0;cursor:pointer}
+.hdr{display:flex;align-items:center;gap:12px;padding:6px 18px 10px;flex:none}
+.rd{width:52px;height:52px;border-radius:26px;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(91,75,154,.08);flex:none}
+.trk{flex:1;height:10px;border-radius:5px;background:#E5E7EB;overflow:hidden}
+.trk i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#F97316,#EA580C)}
+.dots{width:28px;min-height:44px;display:grid;place-items:center;flex:none}
+.top{padding:0 20px;flex:none;display:flex;flex-direction:column;gap:4px}
+.chiprow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px}
+.kchip{display:flex;align-items:center;gap:6px;background:#EDE9FE;border-radius:999px;padding:5px 12px;color:#5B21B6;font-size:14px;font-weight:800;letter-spacing:.6px;white-space:nowrap}
+.cap{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #E2E4EC;background:#EDE9FE;color:#5B21B6;font-size:14px;font-weight:600;box-shadow:0 3px 10px rgba(91,75,154,.08);flex:none;white-space:nowrap}
+.cap.neu{background:#F8F7FC;border-color:#E6E3F0;color:#6B6F82;box-shadow:none}
+.capi{width:28px;height:28px;border-radius:14px;background:#EDE9FE;display:grid;place-items:center;margin-left:-8px}
+.cap.neu .capi{background:transparent}
+.ttl{margin:0;color:#0F172A;font-size:32px;line-height:38px;font-weight:800;letter-spacing:-.5px;white-space:nowrap}
+.acc{color:#5B21B6}
+.sit{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:18px;border:1.5px solid #DDD6FE;padding:8px 14px;margin-top:4px}
+.siti{width:34px;height:34px;border-radius:10px;background:#F3F0FB;display:grid;place-items:center;flex:none}
+.sitb{flex:1;display:flex;flex-direction:column;gap:2px;font-size:17px;line-height:23px}
+.st{color:#475569;font-weight:600}.sa{color:#1C1A2E;font-weight:800}
+.scene{position:relative;margin:10px 20px 0;border-radius:22px;overflow:hidden;background:#EFE9E1;flex:1;min-height:150px;display:flex;flex-direction:column}
+.stage{position:relative;flex:1;min-height:0}
+.scap{position:relative;background:rgba(255,255,255,.92);color:#475569;font-size:14px;line-height:18px;font-weight:600;padding:6px 12px;flex:none}
+.band{background:linear-gradient(180deg,#DCEFEA,#EEE9FA)}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fig{position:absolute;bottom:0;height:calc(100% - 6px)}
+.fig img,.sfig img{height:100%;width:auto;display:block}
+.fig,.sfig{transform-origin:50% 100%}
+.mouth{position:absolute;aspect-ratio:1.3;transform:translate(-50%,-50%) scaleY(.1);border-radius:50%;background:radial-gradient(60% 50% at 50% 85%,#F08AA0 0 45%,#5A1E2A 50%);opacity:0;transition:transform .07s,opacity .07s}
+.lip{position:absolute;aspect-ratio:2;transform:translate(-50%,-50%);border-radius:50%;opacity:0}
+.talking .mouth,.talking .lip{opacity:1}
+.row{display:flex;align-items:center;gap:12px}
+.gl{width:100%;height:22px;display:block}
+.row .gl{flex:1;min-width:0;width:auto}
+.gl .wv{transform-origin:50% 50%;transform:scaleY(.15);transition:transform .3s}
+.speaking .gl .wv,.gl.on .wv{animation:wv .5s ease-in-out infinite alternate}
+@keyframes wv{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+.pill{min-height:40px;min-width:58px;padding:0 10px;border-radius:999px;background:#EDE9FE;color:#5B21B6;font-size:18px;font-weight:800;display:grid;place-items:center;flex:none}
+.play{width:52px;height:52px;border-radius:26px;background:#5B21B6;display:grid;place-items:center;padding:0 0 0 3px;box-shadow:0 3px 10px rgba(91,33,182,.25);flex:none}
+.bub{position:absolute;right:10px;top:10px;width:178px;background:#fff;border-radius:22px;border-bottom-left-radius:6px;padding:8px 10px 10px;box-shadow:0 3px 10px rgba(91,75,154,.12);display:flex;flex-direction:column;gap:4px}
+.bub .row{gap:8px}
+.who{font-size:15px;line-height:20px;color:#6B6F82;font-weight:600}
+.vrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px 0;flex:none;position:relative;z-index:1}
+.wait{min-width:120px;padding:7px 14px;border-radius:20px;border-bottom-right-radius:6px;background:#F5F3FF;border:1.5px dashed #EDE9FE;color:#6B45C8;font-size:15px;line-height:20px;font-weight:600;text-align:center}
+.orbbox{display:flex;flex-direction:column;align-items:center;margin-top:14px;flex:none}
+.orbw{width:131px;height:131px;margin:-20px 0;border-radius:50%;background:rgba(196,181,253,.16);display:grid;place-items:center;pointer-events:none}
+.orb{width:87px;height:87px;border-radius:50%;background:linear-gradient(160deg,#7C3AED,#5B21B6);box-shadow:0 0 0 10px rgba(196,181,253,.28);display:grid;place-items:center}
+.htitle{color:#0F172A;font-size:20px;line-height:27px;font-weight:800;margin-top:4px}
+.foot{padding:8px 20px 14px;display:flex;flex-direction:column;gap:12px;flex:none}
+.cap.ghost{background:transparent;border:0;box-shadow:none;color:#6B6F82;font-size:16px;min-height:44px;align-self:center}
+.v2{outline:2px dashed #F97316;outline-offset:2px}
+.mb{min-height:60px;border-radius:999px;background:linear-gradient(135deg,#F97316,#EA580C);color:#fff;font-size:20px;font-weight:700;display:grid;place-items:center;box-shadow:0 6px 14px rgba(234,88,12,.28)}
+.mb.off{background:#E5E4F0;color:#9A94B3;box-shadow:none}
+#s2 .props{position:absolute;left:8px;bottom:8px;display:flex;align-items:flex-end;gap:2px;width:44%}
+#s2 .props img{object-fit:contain;display:block}
+#s2 .cup{width:56%;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}#s2 .jug{width:44%;transition:transform .5s}
+#s2 .jug.lift{transform:translateY(-16px) rotate(-6deg)}#s2 .cup.give{transform:translateX(150px) scale(.9)}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.steps{display:flex;align-items:center;gap:5px;background:#F5F3FF;border-radius:999px;padding:2px 8px;font-size:13px;font-weight:800;color:#5B21B6}
+.steps i{width:9px;height:9px;border-radius:50%;background:#D9D5E6;display:block}
+.steps i.on{background:#EA580C}
+.trio{display:flex;align-items:flex-end;gap:4px;padding:0 4px}
+.stage.trio{height:100%}
+.trio .slot{position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding-bottom:6px}
+.sfig{position:relative;display:block;height:calc(100% - 36px);max-height:200px;min-height:0}
+#r1 .sfig{height:calc(100% - 70px)}
+.plays{display:flex;justify-content:space-around;padding:6px 20px 0;flex:none}
+.tray{display:flex;align-items:center;gap:12px;margin:6px 20px 0;padding:2px 14px;border-radius:22px;border:2px dashed #C4B5FD;background:#fff;flex:none}
+.tray img{height:40px;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.tray b{display:block;color:#5B21B6;font-size:16px;line-height:20px}
+.tray small{color:#6B6F82;font-size:13px}
+.lab{background:#fff;border-radius:12px;padding:3px 10px;font-size:14px;font-weight:800;white-space:nowrap;box-shadow:0 2px 6px rgba(28,26,46,.12);flex:none;position:relative;z-index:2}
+.lab.blank{width:56px;height:26px;border:2px dashed #8E63E8}
+.lab.say{font-size:13px;border-bottom-left-radius:4px}
+.drop{width:92%;height:30px;border-radius:12px;border:2px dashed #5B21B6;background:rgba(255,255,255,.6);flex:none}
+.door{position:absolute;left:8%;right:8%;top:14%;bottom:0;border:6px solid #8A5A3C;border-bottom:0;border-radius:10px 10px 0 0;background:rgba(60,40,30,.25)}
+.notes{display:flex;justify-content:space-between;gap:6px;padding:8px 20px 0;flex:none}
+.nt{position:relative;width:96px;height:86px;display:grid;place-items:center;text-align:center}
+.nt img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.nt b{position:relative;font-size:14px;line-height:17px;color:#3A2A12;padding:8px 10px 0;font-weight:800}
+.chat{margin:10px 20px 0;display:flex;flex-direction:column;justify-content:center;gap:14px;flex:1;min-height:150px}
+.audio{background:#fff;border:1px solid #EEF0F5;border-radius:24px;padding:14px 16px 8px;display:flex;flex-direction:column;gap:6px;box-shadow:0 3px 10px rgba(91,75,154,.08)}
+.audioTop{display:flex;align-items:center;gap:12px}
+.av{width:48px;height:48px;border-radius:24px;background:#F3F0FB no-repeat 50% 9%/170%;flex:none}
+.who2{flex:1;min-width:0;display:flex;flex-direction:column}
+.who2 b{font-size:18px;line-height:23px;font-weight:800}
+.who2 small{font-size:15px;line-height:20px;color:#6B6F82}
+.gl.big{height:22px}
+.wait.me{align-self:flex-end}
+.fieldw{margin:10px 20px 0;flex:none}
+.field{position:relative;min-height:60px;border-radius:18px;border:2px solid #5B21B6;box-shadow:0 0 0 3px rgba(124,58,237,.15);}
+.field.idle{border:1px solid #E2E4EC;box-shadow:none}
+.field{background:#fff;padding:0 64px 0 20px;font-size:20px;font-weight:600;display:flex;align-items:center}
+.ph{color:#9A9FB2}
+.send{position:absolute;right:8px;top:6px;width:44px;height:44px;border-radius:22px;background:#5B21B6;display:grid;place-items:center}
+.send.off{background:#E5E4F0}
+/* light motion: idle breathing, talking bob, hop on success */
+.fig,.sfig{animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scaleY(1.008) translateY(-1px)}}
+.talking{animation:bob .32s ease-in-out infinite alternate}
+@keyframes bob{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg) translateY(-1px)}}
+.hop{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{40%{transform:scale(1.04,.97)}70%{transform:scale(.98,1.03)}}
+.wave{animation:waveA 1.2s ease-in-out 2}
+@keyframes waveA{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.fig,.sfig,.talking,.hop,.wave,.gl .wv{animation:none!important}.mouth,.cup,.jug,.tray img{transition:none!important}}
 </style>
 </head>
 <body>
@@ -199,15 +207,18 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
 
 <!-- ============ S1 ============ -->
 <section id="s1-ekran"><div class="wrap pair">
- <div class="phone" id="s1" data-frame="S1-yeni">
-  <div class="hd"><div class="bk"></div><div class="pb" style="--p:30%"><i></i></div><div class="hp">Kömək</div></div>
-  <img class="bgi" src="cut/bg_course_morning.webp" alt="" style="height:400px;object-position:50% 30%">
-  <img class="ab" src="cut/ilora_talk.webp" alt="" style="left:-6px;top:96px;height:272px">
-  <div class="bub"><p class="en">How are you?</p><div style="display:flex;gap:8px;align-items:center"><div class="play"></div><div class="slow">Yavaş</div></div></div>
-  <div class="sheet"><p class="ins">İloraya cavab ver</p><p class="sub">Səhər kursda İlora yanına gəlib halını soruşur.</p></div>
-  <div class="orb"><svg width="46" height="46" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></div>
-  <div class="alt">Yazaraq cavab ver</div>
+ <div class="phone" id="s1" data-frame="S1-yeni"><div class="hdr"><div class="rd" data-k><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#1C1A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><div class="trk" data-k><i style="width:30%"></i></div><div class="dots" data-k><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.8" fill="#6B6F82"/><circle cx="12" cy="12" r="1.8" fill="#6B6F82"/><circle cx="12" cy="19" r="1.8" fill="#6B6F82"/></svg></div></div>
+<div class="top"><div class="chiprow"><div class="kchip" data-k><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>DƏRS 4 · SİTUASİYA</span></div></div><h4 class="ttl" data-k>İloraya <span class="acc">cavab ver</span></h4><div class="sit v2" data-k><div class="siti"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 3v4h4M10 12h5M10 15.5h5M10 9h2" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><div class="sitb"><span class="sa">Cavab ver və eyni sualı ona qaytar.</span></div></div></div>
+<div class="scene" data-clip>
+ <img class="bg" src="cut/bg_course_morning.webp" alt="" style="object-position:50% 35%">
+ <div class="stage">
+ <span class="fig" id="f-s1" data-k style="left:10px"><img src="cut/ilora_neutral.webp" alt=""><i class="lip" style="left:52.9%;top:36.2%;width:19.5%;background:radial-gradient(closest-side,#fbb983 62%,transparent)"></i><i class="mouth" style="left:52.9%;top:36.2%;width:9.1%"></i></span>
+ <div class="bub" data-k><b class="who">İlora</b><div class="row"><svg class="gl " viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#C4B5FD" stop-opacity=".6"/><stop offset=".34" stop-color="#6D28D9"/><stop offset=".5" stop-color="#A855F7"/><stop offset=".62" stop-color="#F97316"/><stop offset=".8" stop-color="#7C3AED"/><stop offset="1" stop-color="#C4B5FD" stop-opacity=".6"/></linearGradient></defs><path class="wv" d="M0 11 Q7.5 3 15 11 T30 11 T45 11 T60 11 T75 11 T90 11 T105 11 T120 11" stroke="url(#gg)" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div class="pill" data-k>1x</div><button class="play" data-k data-say="f-s1" aria-label="Dinlə"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></button></div></div>
  </div>
+ <div class="scap" data-k>Səhər kursda İlora yanına gəlib səndən soruşur.</div>
+</div>
+<div class="vrow"><div class="cap neu v2" data-k><span class="capi"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" stroke="#6B6F82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>Yazaraq cavab ver</div><div class="cap" data-k><span class="capi"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0012 3z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 0.5v0M3 5l1 1M21 5l-1 1" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>Kömək</div></div><div class="orbbox"><div class="orbw"><div class="orb" data-k><svg width="31" height="31" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div></div><div class="htitle" data-k>Basılı saxla və danış</div></div><div class="foot"><div class="cap ghost" data-k><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 9.5V6a3 3 0 00-5.6-1.5M9 9v2a3 3 0 004.6 2.5M5.5 11a6.5 6.5 0 0010.6 5M18.5 11c0 .8-.1 1.5-.4 2.2M12 17.5V21M8.5 21h7M4 4l16 16" stroke="#6B6F82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>İndi danışa bilmirəm</div></div>
+</div>
  <div>
   <h2>S1 · Üz-üzə</h2>
   <p class="lead">d4_c10. İlora böyükdür və birbaşa sənə baxır. Sual onun ağzından çıxan balondadır, mikrofon aşağıdadır. Situasiya bir cümlədir.</p>
@@ -217,18 +228,18 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
 
 <!-- ============ S2 ============ -->
 <section id="s2-ekran"><div class="wrap pair">
- <div class="phone" id="s2" data-frame="S2-yeni">
-  <img class="bg" src="cut/bg_kitchen_table.webp" alt="">
-  <div class="hd"><div class="bk"></div><div class="pb" style="--p:55%"><i></i></div><div class="hp">Kömək</div></div>
-  <div class="card"><p class="ins">Soruş və hazırla</p><p class="sub">Tessaya qəhvə süzürsən. Süd qabı yanındadır.</p></div>
-  <img class="ab" src="cut/tessa_listen.webp" alt="" style="right:4px;top:180px;height:270px">
-  <div class="glow" style="left:40px;top:418px"></div><div class="glow" style="left:168px;top:422px;width:90px"></div>
-  <img class="ab" src="cut/coffee_black.webp" alt="" style="left:30px;top:350px;width:130px">
-  <img class="ab" src="cut/milk_jug.webp" alt="" style="left:160px;top:352px;width:96px">
-  <div class="shade"></div>
-  <div class="field"><span>İngiliscə soruş…</span><div class="mic"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#5B21B6"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="#5B21B6" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></div></div>
-  <div class="mb off">Soruş</div>
+ <div class="phone" id="s2" data-frame="S2-yeni"><div class="hdr"><div class="rd" data-k><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#1C1A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><div class="trk" data-k><i style="width:55%"></i></div><div class="dots" data-k><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.8" fill="#6B6F82"/><circle cx="12" cy="12" r="1.8" fill="#6B6F82"/><circle cx="12" cy="19" r="1.8" fill="#6B6F82"/></svg></div></div>
+<div class="top"><div class="chiprow"><div class="kchip" data-k><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>DƏRS 2 · SİTUASİYA</span></div></div><h4 class="ttl" data-k>Soruş <span class="acc">və hazırla</span></h4><div class="sit v2" data-k><div class="siti"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 3v4h4M10 12h5M10 15.5h5M10 9h2" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><div class="sitb"><span class="sa">Bilmirsən, o südü sevir, ya yox. Soruş və hazırla.</span></div></div></div>
+<div class="scene" data-clip>
+ <img class="bg" src="cut/bg_kitchen_table.webp" alt="" style="object-position:50% 70%">
+ <div class="stage">
+ <span class="fig" id="f-s2" data-k style="right:8px"><img src="cut/tessa_neutral.webp" alt=""><i class="lip" style="left:54.1%;top:44.2%;width:18.0%;background:radial-gradient(closest-side,#bf6b46 62%,transparent)"></i><i class="mouth" style="left:54.1%;top:44.2%;width:8.4%"></i></span>
+ <div class="props" data-k><img class="cup" id="cup" src="cut/coffee_black.webp" alt=""><img class="jug" id="jug" src="cut/milk_jug.webp" alt=""></div>
  </div>
+ <div class="scap" data-k>Tessaya qəhvə süzürsən. Süd qabı da yanındadır.</div>
+</div>
+<div class="vrow"><div class="cap neu v2" data-k><span class="capi"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" stroke="#6B6F82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>Yazaraq soruş</div><div class="cap" data-k><span class="capi"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0012 3z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 0.5v0M3 5l1 1M21 5l-1 1" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>Kömək</div></div><div class="orbbox"><div class="orbw"><div class="orb" data-k><svg width="31" height="31" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div></div><div class="htitle" data-k>Basılı saxla və danış</div></div><div class="foot"><div class="cap ghost" data-k><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 9.5V6a3 3 0 00-5.6-1.5M9 9v2a3 3 0 004.6 2.5M5.5 11a6.5 6.5 0 0010.6 5M18.5 11c0 .8-.1 1.5-.4 2.2M12 17.5V21M8.5 21h7M4 4l16 16" stroke="#6B6F82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>İndi danışa bilmirəm</div></div>
+</div>
  <div>
   <h2>S2 · Masa üstü</h2>
   <p class="lead">u6d2_c07. Qəhvə və süd masadadır, Tessa gözləyir. Sual düzgün olanda süd fincana tökülür, Tessa "No, I don't" deyib başını yelləyir.</p>
@@ -238,38 +249,36 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
 
 <!-- ============ S3 ============ -->
 <section id="s3-ekran"><div class="wrap pair">
- <div class="phone" id="s3" data-frame="S3-yeni">
-  <div class="hd" style="background:#fff"><div class="bk"></div><div class="pb" style="--p:40%"><i></i></div><div class="hp">Kömək</div></div>
-  <div class="who"><img src="cut/bun_talk.webp" alt=""></div>
-  <div class="steps">Addım <i class="on"></i><i></i></div>
-  <div class="msg"><div class="play"></div><b>Nice to meet you! How are you?</b></div>
-  <div class="tree"></div>
-  <div class="opt sel" style="top:330px">OK, thanks!</div>
-  <div class="opt" style="top:392px">Bye!</div>
-  <div class="opt" style="top:454px">What's your name?</div>
-  <div class="mb">Göndər</div>
+ <div class="phone" id="s3" data-frame="S3-yeni"><div class="hdr"><div class="rd" data-k><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#1C1A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><div class="trk" data-k><i style="width:40%"></i></div><div class="dots" data-k><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.8" fill="#6B6F82"/><circle cx="12" cy="12" r="1.8" fill="#6B6F82"/><circle cx="12" cy="19" r="1.8" fill="#6B6F82"/></svg></div></div>
+<div class="top"><div class="chiprow"><div class="kchip" data-k><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>DƏRS 4 · SİTUASİYA</span></div></div><h4 class="ttl" data-k>Söhbəti <span class="acc">davam et</span></h4><div class="sit v2" data-k><div class="siti"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 3v4h4M10 12h5M10 15.5h5M10 9h2" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><div class="sitb"><span class="sa">Sənin əhvalın: 😊, amma dərsə tələsirsən ⏰.</span></div></div></div>
+<div class="scene band" data-clip>
+ <div class="stage">
+ <span class="fig" id="f-s3" data-k style="left:10px"><img src="cut/bun_neutral.webp" alt=""><i class="lip" style="left:49.6%;top:33.5%;width:21.0%;background:radial-gradient(closest-side,#faaf76 62%,transparent)"></i><i class="mouth" style="left:49.6%;top:33.5%;width:9.8%"></i></span>
+ <div class="bub" data-k><div class="bh"><b class="who">Yeni tanış</b><span class="steps" aria-label="Növbə 1/2"><i class="on"></i><i></i> ⏰</span></div><div class="row"><svg class="gl " viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#C4B5FD" stop-opacity=".6"/><stop offset=".34" stop-color="#6D28D9"/><stop offset=".5" stop-color="#A855F7"/><stop offset=".62" stop-color="#F97316"/><stop offset=".8" stop-color="#7C3AED"/><stop offset="1" stop-color="#C4B5FD" stop-opacity=".6"/></linearGradient></defs><path class="wv" d="M0 11 Q7.5 3 15 11 T30 11 T45 11 T60 11 T75 11 T90 11 T105 11 T120 11" stroke="url(#gg)" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div class="pill" data-k>1x</div><button class="play" data-k data-say="f-s3" aria-label="Dinlə"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></button></div></div>
  </div>
+ <div class="scap" data-k>Kursda yeni tanışınla indicə adlarınızı dediniz.</div>
+</div>
+<div class="vrow"><div class="cap neu v2" data-k><span class="capi"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" stroke="#6B6F82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>Yazaraq de</div><div class="cap" data-k><span class="capi"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0012 3z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 0.5v0M3 5l1 1M21 5l-1 1" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>Kömək</div></div><div class="orbbox"><div class="orbw"><div class="orb" data-k><svg width="31" height="31" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div></div><div class="htitle" data-k>Basılı saxla və danış</div></div><div class="foot"><div class="cap ghost" data-k><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 9.5V6a3 3 0 00-5.6-1.5M9 9v2a3 3 0 004.6 2.5M5.5 11a6.5 6.5 0 0010.6 5M18.5 11c0 .8-.1 1.5-.4 2.2M12 17.5V21M8.5 21h7M4 4l16 16" stroke="#6B6F82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>İndi danışa bilmirəm</div></div>
+</div>
  <div>
-  <h2>S3 · Söhbət ağacı</h2>
-  <p class="lead">d4_c12. Söhbət iki addımdır. Seçimlər budaq kimi bir xəttdən çıxır, seçilən budaq bənövşəyi olur. Addım nöqtələri yolu göstərir.</p>
-  <div class="side"><img class="old" src="kohne/S3.webp" alt="Köhnə S3"><div><b>Köhnə:</b> düymə siyahısı, söhbətin davamı hiss olunmur.<ul class="k"><li>Yeni tanış böyük görünür</li><li>Budaq xətti: seçim söhbəti dəyişir</li><li>Fon lazım deyil, ən yüngül ekrandır</li></ul></div></div>
+  <h2>S3 · İki növbəli söhbət</h2>
+  <p class="lead">d4_c12. Danışıq tapşırığıdır: iki növbə, hər növbədə mikrofon. Yuxarıda yeni tanış və onun sözü, altında 1 → 2 yolu: əvvəl cavab ver, sonra sağollaş.</p>
+  <div class="side"><img class="old" src="kohne/S3.webp" alt="Köhnə S3"><div><b>Köhnə:</b> söhbətin davamı hiss olunmur.<ul class="k"><li>Yeni tanış böyük görünür</li><li>Növbə xətti: söhbətin harada olduğunu göstərir</li><li>Fon lazım deyil, ən yüngül ekrandır</li></ul></div></div>
  </div>
 </div></section>
 
 <!-- ============ L1 ============ -->
 <section id="l1-ekran"><div class="wrap pair">
- <div class="phone" id="l1" data-frame="L1-yeni">
-  <img class="bgi" src="cut/bg_course_morning.webp" alt="" style="height:430px;object-position:50% 75%">
-  <div class="hd"><div class="bk"></div><div class="pb" style="--p:45%"><i></i></div><div class="hp">Kömək</div></div>
-  <div class="card"><p class="ins">Dinlə və çayı ver</p><p class="sub">Fasilədir. İsti çay ən çox birinə lazımdır.</p></div>
-  <div class="row">
-   <div class="p" style="left:0"><img src="cut/curly_neutral.webp" alt=""><div class="play"></div></div>
-   <div class="p" style="left:110px"><img src="cut/bun_neutral.webp" alt=""><div class="play"></div></div>
-   <div class="p" style="left:220px"><img src="cut/glasses_neutral.webp" alt=""><div class="play"></div></div>
-  </div>
-  <div class="tray"><img src="cut/tea_cup.webp" alt=""><div class="hint">Fincanı sürüşdür<br><span style="color:#5E5A73;font-weight:700;font-size:13px">Təkrar və Yavaş pulsuzdur</span></div></div>
-  <div class="mb off">Yoxla</div>
+ <div class="phone" id="l1" data-frame="L1-yeni"><div class="hdr"><div class="rd" data-k><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#1C1A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><div class="trk" data-k><i style="width:45%"></i></div><div class="dots" data-k><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.8" fill="#6B6F82"/><circle cx="12" cy="12" r="1.8" fill="#6B6F82"/><circle cx="12" cy="19" r="1.8" fill="#6B6F82"/></svg></div></div>
+<div class="top"><div class="chiprow"><div class="kchip" data-k><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#5B21B6"/></svg><span>DƏRS 4 · DİNLƏMƏ</span></div><div class="cap" data-k><span class="capi"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0012 3z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 0.5v0M3 5l1 1M21 5l-1 1" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>Kömək</div></div><h4 class="ttl" data-k>Dinlə <span class="acc">və çayı ver</span></h4><div class="sit v2" data-k><div class="siti"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 3v4h4M10 12h5M10 15.5h5M10 9h2" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><div class="sitb"><span class="sa">İsti çay ən çox birinə lazımdır. Dinlə və ona ver.</span></div></div></div>
+<div class="scene" data-clip><img class="bg" src="cut/bg_course_morning.webp" alt="" style="object-position:50% 72%">
+ <div class="stage trio"><div class="slot"><span class="sfig" id="f-l1a" data-k style=""><img src="cut/curly_neutral.webp" alt=""><i class="lip" style="left:48.8%;top:34.3%;width:16.5%;background:radial-gradient(closest-side,#fcaf75 62%,transparent)"></i><i class="mouth" style="left:48.8%;top:34.3%;width:7.7%"></i></span></div><div class="slot"><span class="sfig" id="f-l1b" data-k style=""><img src="cut/bun_neutral.webp" alt=""><i class="lip" style="left:49.6%;top:33.5%;width:21.0%;background:radial-gradient(closest-side,#faaf76 62%,transparent)"></i><i class="mouth" style="left:49.6%;top:33.5%;width:9.8%"></i></span></div><div class="slot"><span class="sfig" id="f-l1c" data-k style=""><img src="cut/ilora_neutral.webp" alt=""><i class="lip" style="left:52.9%;top:36.2%;width:19.5%;background:radial-gradient(closest-side,#fbb983 62%,transparent)"></i><i class="mouth" style="left:52.9%;top:36.2%;width:9.1%"></i></span></div>
  </div>
+ <div class="scap" data-k>Kursda fasilədir. Üç yoldaşından halını soruşdun.</div></div>
+<div class="plays"><button class="play" data-k data-say="f-l1a" aria-label="Dinlə"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></button><button class="play" data-k data-say="f-l1b" aria-label="Dinlə"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></button><button class="play" data-k data-say="f-l1c" aria-label="Dinlə"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></button></div>
+<div class="tray" data-k><img id="tea" src="cut/tea_cup.webp" alt=""><div><b>Fincanı sürüşdür</b><small>Təkrar və sürət pulsuzdur</small></div></div>
+<div class="foot"><div class="cap ghost" data-k><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" stroke="#6B6F82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M16 10l4 4M20 10l-4 4" stroke="#6B6F82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>İndi dinləyə bilmirəm</div><div class="mb off" data-k>Yoxla</div></div>
+</div>
  <div>
   <h2>L1 · Dinlə və ver</h2>
   <p class="lead">d4_c05. Üç adam yan-yanadır, hər birinin altında ▶ var. Çay fincanı aşağıdan adama sürüşdürülür. Ekran qulağı işə salır, gözü yox.</p>
@@ -279,20 +288,19 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
 
 <!-- ============ R1 ============ -->
 <section id="r1-ekran"><div class="wrap pair">
- <div class="phone" id="r1" data-frame="R1-yeni">
-  <div class="hd"><div class="bk"></div><div class="pb" style="--p:20%"><i></i></div><div class="hp">Kömək</div></div>
-  <img class="bgi" src="cut/bg_party_room.webp" alt="" style="height:640px;object-position:50% 0">
-  <div class="card"><p class="ins">Qeydi qonağa ver</p><p class="sub">Musiqi ucadır. İlora qonaqlara qeyd yazdı.</p></div>
-  <div class="g" style="left:4px"><img src="cut/curly_talk.webp" alt=""><div class="lab">Ali</div><div class="slot"></div></div>
-  <div class="g" style="left:122px"><img src="cut/glasses_neutral.webp" alt=""><div class="lab blank"></div><div class="slot"></div></div>
-  <div class="g" style="left:240px"><div class="say">Hi! I'm Nora.</div><img src="cut/bun_talk.webp" alt=""><div class="slot"></div></div>
-  <div class="notes">
-   <div class="nt" style="left:0;top:8px;transform:rotate(-4deg)"><img src="cut/sticky_note.webp" alt=""><b>Hello!</b></div>
-   <div class="nt" style="left:116px;top:0;transform:rotate(2deg)"><img src="cut/note_torn.webp" alt=""><b>What's your name?</b></div>
-   <div class="nt" style="left:218px;top:10px;transform:rotate(-2deg)"><img src="cut/note_folded.webp" alt=""><b>Nice to meet you.</b></div>
-  </div>
-  <div class="mb off">Yoxla</div>
+ <div class="phone" id="r1" data-frame="R1-yeni"><div class="hdr"><div class="rd" data-k><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#1C1A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><div class="trk" data-k><i style="width:20%"></i></div><div class="dots" data-k><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.8" fill="#6B6F82"/><circle cx="12" cy="12" r="1.8" fill="#6B6F82"/><circle cx="12" cy="19" r="1.8" fill="#6B6F82"/></svg></div></div>
+<div class="top"><div class="chiprow"><div class="kchip" data-k><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>DƏRS 4 · YERLƏŞDİR</span></div><div class="cap" data-k><span class="capi"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0012 3z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 0.5v0M3 5l1 1M21 5l-1 1" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>Kömək</div></div><h4 class="ttl" data-k>Qeydi <span class="acc">qonağa ver</span></h4><div class="sit v2" data-k><div class="siti"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 3v4h4M10 12h5M10 15.5h5M10 9h2" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><div class="sitb"><span class="sa">Hər qeydi oxu və onu uyğun qonağa ver.</span></div></div></div>
+<div class="scene" data-clip><img class="bg" src="cut/bg_party_room.webp" alt="" style="object-position:50% 0">
+ <div class="stage trio">
+ <div class="slot"><span class="door"></span><div class="lab" data-k>Ali</div><span class="sfig wave" id="f-r1a" data-k style=""><img src="cut/curly_neutral.webp" alt=""><i class="lip" style="left:48.8%;top:34.3%;width:16.5%;background:radial-gradient(closest-side,#fcaf75 62%,transparent)"></i><i class="mouth" style="left:48.8%;top:34.3%;width:7.7%"></i></span><div class="drop" data-k></div></div>
+ <div class="slot"><div class="lab blank" data-k></div><span class="sfig" id="f-r1b" data-k style=""><img src="cut/glasses_neutral.webp" alt=""><i class="lip" style="left:50.4%;top:33.7%;width:21.0%;background:radial-gradient(closest-side,#fbb178 62%,transparent)"></i><i class="mouth" style="left:50.4%;top:33.7%;width:9.8%"></i></span><div class="drop" data-k></div></div>
+ <div class="slot"><div class="lab say" data-k>Hi! I'm Nora.</div><span class="sfig" id="f-r1c" data-k style=""><img src="cut/bun_neutral.webp" alt=""><i class="lip" style="left:49.6%;top:33.5%;width:21.0%;background:radial-gradient(closest-side,#faaf76 62%,transparent)"></i><i class="mouth" style="left:49.6%;top:33.5%;width:9.8%"></i></span><div class="drop" data-k></div></div>
  </div>
+ <div class="scap" data-k>Ziyafətdə musiqi ucadır, İlora qonaqlara qeyd yazdı.</div>
+</div>
+<div class="notes"><div class="nt" data-k style="transform:rotate(-3deg)"><img src="cut/sticky_note.webp" alt="" style=""><b>Hello!</b></div><div class="nt" data-k style="transform:rotate(2deg)"><img src="cut/note_torn.webp" alt="" style=""><b>What's your name?</b></div><div class="nt" data-k style="transform:rotate(-2deg)"><img src="cut/sticky_note.webp" alt="" style="filter:hue-rotate(290deg) saturate(.8)"><b>Nice to meet you.</b></div></div>
+<div class="foot"><div class="mb off" data-k>Yoxla</div></div>
+</div>
  <div>
   <h2>R1 · Qeydlər</h2>
   <p class="lead">d4_c02. Ziyafət otağında qonaqlar və kağız qeydlər. Qonaqlar öz vəziyyətini göstərir: Ali yeni gəlib, birinin kartı boşdur, Nora adını deyir.</p>
@@ -302,16 +310,15 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
 
 <!-- ============ W1 ============ -->
 <section id="w1-ekran"><div class="wrap pair">
- <div class="phone" id="w1" data-frame="W1-yeni">
-  <div class="hd" style="background:#fff"><div class="bk"></div><div class="pb" style="--p:65%"><i></i></div><div class="hp">Kömək</div></div>
-  <div class="bar"><div class="av"><img src="cut/glasses_talk.webp" alt=""></div><div><b style="font-size:17px">Qonşu</b><div style="font-size:13px;color:#0E9F8E;font-weight:800">səsli mesaj</div></div></div>
-  <div class="day">Bu gün</div>
-  <div class="vm"><div class="play"></div><div class="wave" id="wv"></div><small>0:03</small></div>
-  <div class="card"><p class="ins">Yazılı cavab ver</p><p class="sub">Öz halını de və eyni sualı ona qaytar.</p></div>
-  <div class="bank"><span>I'm</span><span>fine</span><span>OK</span><span>thanks</span><span>And</span><span>you</span><span>How</span><span>are</span></div>
-  <div class="inp"><span>I'm OK. And<i class="cur"></i></span></div>
-  <div class="mb">Göndər</div>
- </div>
+ <div class="phone" id="w1" data-frame="W1-yeni"><div class="hdr"><div class="rd" data-k><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#1C1A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><div class="trk" data-k><i style="width:65%"></i></div><div class="dots" data-k><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.8" fill="#6B6F82"/><circle cx="12" cy="12" r="1.8" fill="#6B6F82"/><circle cx="12" cy="19" r="1.8" fill="#6B6F82"/></svg></div></div>
+<div class="top"><div class="chiprow"><div class="kchip" data-k><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a3 3 0 013-3h10a3 3 0 013 3v7a3 3 0 01-3 3H10l-5 4v-4.3A3 3 0 014 13z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="8.5" cy="9.5" r="1" fill="#5B21B6"/><circle cx="12" cy="9.5" r="1" fill="#5B21B6"/><circle cx="15.5" cy="9.5" r="1" fill="#5B21B6"/></svg><span>DƏRS 4 · YAZI</span></div><div class="cap" data-k><span class="capi"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0012 3z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 0.5v0M3 5l1 1M21 5l-1 1" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>Kömək</div></div><h4 class="ttl" data-k>Cavab <span class="acc">yaz</span></h4><div class="sit" data-k><div class="siti"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 3v4h4M10 12h5M10 15.5h5M10 9h2" stroke="#5B21B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><div class="sitb"><span class="st">Qonşun sənə səsli mesaj göndərdi.</span><span class="sa">Yazılı cavab ver və eyni sualı ona qaytar.</span></div></div></div>
+<div class="chat" data-clip>
+ <div class="audio" data-k><div class="audioTop"><div class="av" style="background-image:url(cut/glasses_neutral.webp)"></div><div class="who2"><b>Qonşu</b><small>0:03</small></div><div class="pill" data-k>1x</div><button class="play" data-k data-say="w1" aria-label="Dinlə"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></button></div><svg class="gl big" viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#C4B5FD" stop-opacity=".6"/><stop offset=".34" stop-color="#6D28D9"/><stop offset=".5" stop-color="#A855F7"/><stop offset=".62" stop-color="#F97316"/><stop offset=".8" stop-color="#7C3AED"/><stop offset="1" stop-color="#C4B5FD" stop-opacity=".6"/></linearGradient></defs><path class="wv" d="M0 11 Q7.5 3 15 11 T30 11 T45 11 T60 11 T75 11 T90 11 T105 11 T120 11" stroke="url(#gg)" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+ <div class="wait me" data-k>Sənin cavabın</div>
+</div>
+<div class="fieldw"><div class="field idle" data-k><span class="ph">İngiliscə yaz…</span><div class="send off" data-k><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="#9A94B3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div></div></div>
+<div class="foot"><div class="mb off" data-k>Yoxla</div></div>
+</div>
  <div>
   <h2>W1 · Səsli mesaj</h2>
   <p class="lead">d4_c09. Ekran messencer kimidir: qonşunun səsli mesajı dalğa ilə gəlir, cavab yazılır. Kömək 3-də söz bankı açılır, burada açıq göstərilib.</p>
@@ -326,9 +333,13 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
   <li><b>1 şəkil çatışmır:</b> Bili halları (prompt 12). Kurs dəhlizi və ziyafət otağı fonları gəldi.</li>
   <li><b>Tessa:</b> ChatGPT onu tünd dərili çəkib. Kanonda yalnız "qıvrım tünd saç" yazılıb. Belə qalsın?</li>
   <li><b>Köməkçi personajlar:</b> kafe işçisi, eynəkli qadın, qıvrımsaç oğlan, topuzlu qadın. Yad adamlar üçün bu 4 nəfər bəs edir?</li>
+  <li><b>Situasiya kartı böyükdür:</b> kodda 2 sətir mətn telefonda 4 sətir olur, səhnəyə cəmi 150 px qalır. Təklif: V2 səhnəli ekranlarda kartda yalnız son sətir (nə etməli) qalsın, birinci sətri səhnənin özü göstərsin.</li>
+  <li><b>"Yazaraq cavab ver" düyməsi:</b> xəritə istəyir, amma mikrofonun altında yer yoxdur. Təklif: "Sənin cavabın" yerinə səs sırasına qoyulsun.</li>
+  <li><b>W1-də vaxt:</b> kodda "Səsli mesaj · 0:03" bir sətrə sığmır və kəsilir. Təklif: yalnız "0:03" yazılsın.</li>
+  <li><b>Dodaq hərəkəti:</b> maketdə kodla çəkilmiş ağızdır. Tətbiq üçün ChatGPT-dən hər personajın "ağzı açıq" şəkli lazımdır.</li>
   <li><b>Ölçü:</b> 6 ekran üçün təxminən 25 şəkil, hər biri 15–30 KB webp: cəmi ~0.6 MB. 3D silinəndə 11 MB azaldı.</li>
  </ol>
- <p class="note">Maketlər nümunədir: mətnlər dərs xəritəsindən götürülüb, telefonda tətbiqin içində hələ yoxlanmayıb.</p>
+ <p class="note">Bütün ölçülər, rənglər, ikonlar və yazılar tətbiqin kodundan götürülüb (src/components/design: parts.tsx, theme.ts, VoiceOrb.tsx, HoldToTalk.tsx). Narıncı qırıq xətlə əhatələnən hissə V2 təklifidir, kodda hələ yoxdur. Kadrlar canlıdır: personajlar danışanda dodaqları tərpənir, dayananda yüngülcə "nəfəs alırlar". Süd tökülür, çay doğru adama gedir, Ali əl yelləyir. Telefonda "hərəkəti azalt" açıqdırsa, animasiya dayanır. Mətnlər dərs xəritəsindən götürülüb. Telefonda tətbiqin içində hələ yoxlanmayıb.</p>
 </div></section>
 
 <script>
@@ -337,6 +348,43 @@ const C=[["Personaj tanınır",3,5,5],["Situasiya gözlə görünür",2,5,5],["E
 document.querySelector('#crit tbody').innerHTML=C.map(r=>{const m=Math.max(r[1],r[2],r[3]);return '<tr><td>'+r[0]+'</td>'+r.slice(1).map(v=>'<td class="n'+(v===m?' hi':'')+'">'+v+'</td>').join('')+'</tr>'}).join('');
 const h=[8,14,20,12,22,16,10,18,24,14,9,17,21,12,7,15,19,11,6,13];
 document.getElementById('wv').innerHTML=h.map(x=>'<i style="height:'+x+'px"></i>').join('');
+}
+</script>
+<script id="anim">
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const timers = new Map();
+// Lip flap: while a line plays, the mouth opens and closes at random heights (~8 times a second).
+function talk(id, ms = 1700, bubble) {
+  const f = document.getElementById(id); if (!f) return Promise.resolve();
+  const m = f.querySelector('.mouth');
+  clearInterval(timers.get(id)); f.classList.add('talking'); bubble && bubble.classList.add('speaking');
+  if (!reduce) timers.set(id, setInterval(() => { m.style.transform = `translate(-50%,-50%) scaleY(${(.25 + Math.random() * .75).toFixed(2)})`; }, 120));
+  return new Promise(r => setTimeout(() => { clearInterval(timers.get(id)); m.style.transform = ''; f.classList.remove('talking'); bubble && bubble.classList.remove('speaking'); r(); }, ms));
+}
+const hop = id => { const f = document.getElementById(id); if (!f || reduce) return; f.classList.remove('hop'); void f.offsetWidth; f.classList.add('hop'); };
+document.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => {
+  const id = b.dataset.say, box = b.closest('.bub,.audio');
+  if (id === 'w1') { const g = document.querySelector('#w1 .gl'); g.classList.add('on'); setTimeout(() => g.classList.remove('on'), 1800); return; }
+  talk(id, 1700, box);
+}));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+// Demo loops per frame (so the owner sees the motion without tapping).
+async function loop(fn, gap) { for (;;) { await fn(); await wait(gap); } }
+if (!reduce) {
+  loop(async () => { await talk('f-s1', 1600, document.querySelector('#s1 .bub')); }, 3500);
+  // S2 (u6d2_c07): the learner asks, Tessa says “No, I don't.”, the jug is lifted and put back, the black coffee goes to Tessa.
+  loop(async () => { const o = document.querySelector('#s2 .orb'); o.style.transform = 'scale(1.08)'; await wait(900); o.style.transform = '';
+    await talk('f-s2', 1100); const j = document.getElementById('jug'), c = document.getElementById('cup');
+    j.classList.add('lift'); await wait(700); j.classList.remove('lift'); await wait(500); c.classList.add('give'); await wait(900); hop('f-s2'); await wait(900); c.classList.remove('give'); }, 2500);
+  loop(async () => { await talk('f-s3', 1900, document.querySelector('#s3 .bub')); }, 3200);
+  loop(async () => {
+    for (const c of 'abc') { await talk('f-l1' + c, 1200); await wait(300); }
+    const t = document.getElementById('tea'); t.style.transform = 'translate(118px,-150px) scale(.8)'; await wait(900); hop('f-l1b'); await talk('f-l1b', 700); t.style.transform = '';
+  }, 2500);
+  loop(async () => { const a = document.getElementById('f-r1a'); a.classList.remove('wave'); void a.offsetWidth; a.classList.add('wave'); await wait(1400); await talk('f-r1c', 1400); }, 3000);
+  loop(async () => { const g = document.querySelector('#w1 .gl'); g.classList.add('on'); await wait(1800); g.classList.remove('on'); }, 3500);
+}
 }
 </script>
 </body>
