@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BilTalk V2 maketlər</title>
+<meta name="claude:search" content="Dil öyrənmə tətbiqi üçün altı dərs ekranının yeni vizual maketləri. Hər ekran köhnə variantla yan-yana göstərilir, üç dizayn istiqaməti 15 meyar üzrə müqayisə olunur. Telefon ölçülü 360×640 kadrlar, 2D personajlar və əşyalar, bənövşəyi-narıncı palitra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F7FB,#15121F);--ink:light-dark(#1C1A2E,#F1EEFA);--mut:light-dark(#5E5A73,#B9B3CC);--card:light-dark(#fff,#211C30);--line:light-dark(#E4E1EE,#342D47);--pu:#5B21B6;--pus:light-dark(#EDE9FE,#2E2250);--or:#EA580C;--gr:#169A3A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0 0 12px;font-weight:900}
+h2{font-size:clamp(24px,5vw,32px);line-height:1.1;margin:0 0 10px;font-weight:900}
+h3{font-size:20px;margin:0 0 6px;font-weight:800}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header.top{background:var(--pu);color:#fff;padding:32px 0 0;overflow:hidden}
+header.top .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end}
+header.top p{color:#E9E3FF;max-width:60ch;margin:0 0 24px}
+.cast{display:flex;align-items:flex-end;justify-content:center;gap:0}
+.cast img{height:220px;margin:0 -14px}
+.cast img:nth-child(2){height:250px;z-index:1}
+@media(max-width:760px){header.top .wrap{grid-template-columns:1fr}.cast img{height:150px}.cast img:nth-child(2){height:170px}}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:800;padding:8px 14px;border-radius:99px;background:var(--pus)}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.lead{color:var(--mut);max-width:70ch;margin:0 0 20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.box{background:var(--card);border-radius:22px;padding:18px 20px;border:1px solid var(--line)}
+.box b{color:var(--or)}
+.dirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:24px}
+.dir{background:var(--card);border-radius:22px;padding:18px 20px;border:2px solid var(--line)}
+.dir.win{border-color:var(--or)}
+.tot{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-weight:900}
+.tot i{display:block;height:12px;border-radius:99px;background:var(--pu)}
+.dir.win .tot i{background:linear-gradient(90deg,#EA580C,#F97316)}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--or);color:#fff;margin-left:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+td.n{text-align:center;font-weight:800;width:44px}
+td.hi{color:var(--or)}
+.pair{display:grid;grid-template-columns:360px minmax(0,1fr);gap:28px;align-items:start}
+.side{display:grid;grid-template-columns:180px minmax(0,1fr);gap:18px;align-items:start}
+.old{width:180px;height:320px;border-radius:16px;border:1px solid var(--line);display:block}
+.cap{font-size:14px;color:var(--mut);margin:4px 0 0}
+ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
+@media(max-width:820px){.pair{grid-template-columns:1fr}.pair .phone{margin:0 auto}}
+@media(max-width:400px){.side{grid-template-columns:120px minmax(0,1fr)}.old{width:120px;height:213px}}
+.q{counter-reset:q;display:grid;gap:12px;padding:0;list-style:none}
+.q li{background:var(--card);border-radius:18px;padding:14px 16px 14px 56px;position:relative;border:1px solid var(--line)}
+.q li::before{counter-increment:q;content:counter(q);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--pu);color:#fff;font-weight:900;display:grid;place-items:center}
+.note{font-size:14px;color:var(--mut)}
+
+/* ===== phone frames (360x640) ===== */
+.phone{width:360px;height:640px;position:relative;overflow:hidden;border-radius:28px;background:#F6F7FB;color:#1C1A2E;box-shadow:0 18px 40px rgba(91,75,154,.22);font-family:Nunito,sans-serif;flex:none;color-scheme:light}
+.phone *{color-scheme:light}
+.hd{position:absolute;top:0;left:0;right:0;height:64px;display:flex;align-items:center;gap:10px;padding:0 14px;z-index:5}
+.bk{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 2px 8px rgba(28,26,46,.12);flex:none}
+.bk::before{content:"";width:10px;height:10px;border-left:3px solid #1C1A2E;border-bottom:3px solid #1C1A2E;transform:translateX(2px) rotate(45deg)}
+.pb{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.75);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(91,33,182,.12)}
+.pb i{display:block;height:100%;width:var(--p);border-radius:99px;background:linear-gradient(90deg,#EA580C,#F97316)}
+.hp{flex:none;height:38px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.92);font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px;color:#5B21B6;box-shadow:0 2px 8px rgba(28,26,46,.12)}
+.hp::before{content:"?";width:20px;height:20px;border-radius:50%;background:#5B21B6;color:#fff;font-size:13px;display:grid;place-items:center}
+.mb{position:absolute;left:16px;right:16px;bottom:16px;height:60px;border-radius:99px;background:linear-gradient(90deg,#EA580C,#F97316);color:#fff;font-weight:900;font-size:19px;display:grid;place-items:center;box-shadow:0 6px 0 #B9450A;z-index:6}
+.mb.off{background:#D9D5E6;color:#8A85A0;box-shadow:0 6px 0 #BEB8CF}
+.ins{font-weight:800;font-size:17px;line-height:1.3;margin:0}
+.sub{font-size:14px;line-height:1.35;color:#5E5A73;margin:4px 0 0}
+.play{width:44px;height:44px;border-radius:50%;background:#5B21B6;display:grid;place-items:center;flex:none;box-shadow:0 3px 0 #3E1585}
+.play::before{content:"";border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.slow{height:32px;padding:0 10px;border-radius:99px;background:#EDE9FE;color:#5B21B6;font-weight:800;font-size:13px;display:flex;align-items:center}
+.wave{display:flex;align-items:center;gap:3px;height:26px}
+.wave i{display:block;width:4px;border-radius:2px;background:#5B21B6;opacity:.7}
+.ab{position:absolute;display:block}
+
+/* S1 face to face */
+#s1{background:linear-gradient(180deg,#FFE7D2 0%,#F5E9FF 58%,#F6F7FB 58%)}
+#s1 .win{position:absolute;top:70px;width:92px;height:128px;border-radius:46px 46px 8px 8px;background:linear-gradient(#FFF9F2,#FFE2C4);border:6px solid #fff;box-shadow:0 0 0 2px #F3D9C2}
+#s1 .bub{position:absolute;top:86px;right:16px;width:178px;background:#fff;border-radius:22px 22px 22px 6px;padding:12px 12px 10px;box-shadow:0 6px 18px rgba(91,75,154,.16);z-index:3}
+#s1 .bub .en{font-weight:900;font-size:22px;line-height:1.1;margin:0 0 8px}
+#s1 .sheet{position:absolute;left:0;right:0;top:360px;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:18px 20px;box-shadow:0 -6px 20px rgba(91,75,154,.10)}
+#s1 .orb{position:absolute;left:50%;top:438px;width:104px;height:104px;margin-left:-52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8B5CF6,#5B21B6 70%);box-shadow:0 0 0 12px #EDE9FE,0 8px 20px rgba(91,33,182,.35);display:grid;place-items:center}
+#s1 .alt{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-weight:800;color:#5B21B6;font-size:15px}
+
+/* S2 table top */
+#s2{background:#2B1E16}
+#s2 .bg{position:absolute;inset:0 0 auto 0;width:360px;height:540px;object-fit:cover;object-position:center 70%}
+#s2 .card{position:absolute;left:14px;right:14px;top:70px;background:rgba(255,255,255,.95);border-radius:22px;padding:12px 16px;box-shadow:0 6px 16px rgba(0,0,0,.18);z-index:2}
+#s2 .field{position:absolute;left:14px;right:14px;bottom:92px;height:56px;border-radius:16px;background:#fff;display:flex;align-items:center;padding:0 8px 0 16px;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:4}
+#s2 .field span{flex:1;color:#8A85A0;font-weight:700}
+#s2 .mic{width:42px;height:42px;border-radius:50%;background:#EDE9FE;display:grid;place-items:center}
+#s2 .glow{position:absolute;width:120px;height:26px;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(6px)}
+#s2 .shade{position:absolute;left:0;right:0;bottom:0;height:190px;background:linear-gradient(transparent,#2B1E16 55%)}
+
+/* S3 branch chat */
+#s3{background:#F3F0FB}
+#s3 .who{position:absolute;top:64px;left:0;right:0;height:150px;background:linear-gradient(180deg,#DCEFEA,#F3F0FB);overflow:hidden}
+#s3 .who img{position:absolute;left:50%;transform:translateX(-50%);top:6px;height:190px}
+#s3 .steps{position:absolute;top:186px;right:16px;display:flex;gap:6px;background:#fff;border-radius:99px;padding:6px 10px;font-weight:800;font-size:13px;color:#5B21B6;align-items:center}
+#s3 .steps i{width:9px;height:9px;border-radius:50%;background:#D9D5E6;display:block}
+#s3 .steps i.on{background:#EA580C}
+#s3 .msg{position:absolute;left:16px;top:226px;width:250px;background:#fff;border-radius:6px 22px 22px 22px;padding:12px 14px;box-shadow:0 3px 10px rgba(91,75,154,.12);display:flex;gap:10px;align-items:center}
+#s3 .msg b{font-size:17px;line-height:1.25}
+#s3 .tree{position:absolute;left:34px;top:318px;width:3px;height:150px;background:#D9D5E6}
+#s3 .opt{position:absolute;left:58px;right:16px;height:50px;border-radius:16px;background:#fff;border:2px solid #E4E1EE;display:flex;align-items:center;padding:0 14px;font-weight:800;font-size:17px}
+#s3 .opt::before{content:"";position:absolute;left:-24px;top:22px;width:22px;height:3px;background:#D9D5E6}
+#s3 .opt.sel{border-color:#5B21B6;background:#EDE9FE;color:#5B21B6}
+#s3 .opt.sel::before{background:#5B21B6}
+
+/* L1 listen & give */
+#l1{background:linear-gradient(180deg,#E7F0FF 0%,#EFE9FF 62%,#F6F7FB 62%)}
+#l1 .row{position:absolute;left:0;right:0;top:150px;height:262px;overflow:hidden}
+#l1 .p{position:absolute;bottom:0;width:140px;text-align:center}
+#l1 .p img{max-width:140px;object-fit:contain;height:226px;display:block;margin:0 auto}
+#l1 .p .play{position:absolute;left:50%;margin-left:-22px;bottom:6px;border:3px solid #fff}
+#l1 .p.d img{filter:saturate(.95)}
+#l1 .tray{position:absolute;left:16px;right:16px;top:440px;height:92px;border-radius:22px;border:2px dashed #C4B5FD;background:#fff;display:flex;align-items:center;gap:12px;padding:0 14px}
+#l1 .tray img{height:70px}
+#l1 .hint{font-weight:800;color:#5B21B6;font-size:15px;line-height:1.25}
+#l1 .card{position:absolute;left:16px;right:16px;top:70px;background:rgba(255,255,255,.9);border-radius:22px;padding:10px 14px}
+
+/* R1 notes to guests */
+#r1{background:radial-gradient(120% 70% at 50% 0%,#5B2BB0,#2E1066 70%)}
+#r1 .lights{position:absolute;top:58px;left:0;right:0;height:40px;background:radial-gradient(circle,#FFD27A 0 4px,transparent 5px) 0 0/36px 30px;opacity:.9}
+#r1 .card{position:absolute;left:14px;right:14px;top:96px;color:#fff}
+#r1 .card .sub{color:#DCD3FF}
+#r1 .g{position:absolute;top:166px;width:116px;height:218px;text-align:center}
+#r1 .g img{max-width:116px;object-fit:contain}
+#r1 .g img{height:178px;display:block;margin:0 auto}
+#r1 .slot{position:absolute;bottom:0;left:6px;right:6px;height:38px;border-radius:12px;border:2px dashed rgba(255,255,255,.55);background:rgba(255,255,255,.08)}
+#r1 .lab{position:absolute;top:2px;left:50%;transform:translateX(-50%);background:#fff;border-radius:10px;padding:2px 10px;font-weight:900;font-size:14px;white-space:nowrap}
+#r1 .lab.blank{width:52px;height:24px;border:2px dashed #C4B5FD}
+#r1 .say{position:absolute;top:-26px;left:-14px;right:4px;background:#fff;border-radius:14px 14px 14px 4px;font-weight:900;font-size:13px;padding:4px 6px}
+#r1 .notes{position:absolute;left:10px;right:10px;top:402px;height:140px}
+#r1 .nt{position:absolute;width:116px;height:116px;display:grid;place-items:center;text-align:center}
+#r1 .nt img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#r1 .nt b{position:relative;font-size:16px;line-height:1.15;color:#3A2A12;padding:0 16px;font-weight:900}
+
+/* W1 voice message */
+#w1{background:#EAE5F7}
+#w1 .bar{position:absolute;top:64px;left:0;right:0;height:64px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 16px;box-shadow:0 2px 8px rgba(28,26,46,.06)}
+#w1 .av{width:46px;height:46px;border-radius:50%;overflow:hidden;background:#FDE9D2;border:3px solid #0E9F8E;flex:none}
+#w1 .av img{width:100%;height:auto;margin-top:-2px;transform:scale(1.9);transform-origin:50% 22%}
+#w1 .day{position:absolute;top:144px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.7);font-size:13px;font-weight:800;color:#5E5A73;padding:2px 12px;border-radius:99px}
+#w1 .vm{position:absolute;left:16px;top:178px;width:248px;background:#fff;border-radius:6px 22px 22px 22px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 3px 10px rgba(91,75,154,.12)}
+#w1 .vm small{font-weight:800;color:#5E5A73}
+#w1 .card{position:absolute;left:16px;right:16px;top:262px;background:#fff;border-radius:22px;padding:12px 14px;border:2px solid #EDE9FE}
+#w1 .bank{position:absolute;left:16px;right:16px;top:380px;display:flex;flex-wrap:wrap;gap:8px}
+#w1 .bank span{background:#fff;border-radius:12px;padding:6px 12px;font-weight:800;box-shadow:0 2px 0 #D9D5E6}
+#w1 .inp{position:absolute;left:12px;right:12px;bottom:92px;height:56px;background:#fff;border-radius:28px;display:flex;align-items:center;padding:0 8px 0 18px;font-weight:800;font-size:17px;gap:8px;box-shadow:0 3px 10px rgba(91,75,154,.14)}
+#w1 .inp span{flex:1}
+#w1 .inp .cur{display:inline-block;width:2px;height:20px;background:#5B21B6;vertical-align:middle;margin-left:2px}
+#w1 .snd{width:42px;height:42px;border-radius:50%;background:#EA580C;position:relative}
+#w1 .snd::before{content:"";position:absolute;left:13px;top:12px;border-left:18px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <div>
+   <h1>Hər ekranın öz səhnəsi var, dil isə birdir</h1>
+   <p>Altı pilot ekranın yeni vizual maketi. Personajlar ChatGPT-də çəkilmiş 2D şəkillərdir, 3D yoxdur. Hər ekran köhnə variantla yan-yana göstərilib. Kod hələ dəyişmir, əvvəlcə maketlər təsdiqlənir.</p>
+  </div>
+  <div class="cast">
+   <img src="cut/lamir_smile.webp" alt="Lamir">
+   <img src="cut/ilora_talk.webp" alt="İlora">
+   <img src="cut/tessa_bye.webp" alt="Tessa">
+  </div>
+ </div>
+</header>
+
+<nav class="scroll">
+ <a href="#audit">Audit</a><a href="#istiqamet">A / B / C</a><a href="#s1-ekran">S1</a><a href="#s2-ekran">S2</a><a href="#s3-ekran">S3</a><a href="#l1-ekran">L1</a><a href="#r1-ekran">R1</a><a href="#w1-ekran">W1</a><a href="#sual">Qərarlar</a>
+</nav>
+
+<section id="audit"><div class="wrap">
+ <h2>Köhnə maketlərdə nə zəifdir</h2>
+ <p class="lead">Altı ekranın hamısı eyni qəlibdədir. Ona görə 640 tapşırıq bir-birinə bənzəyir.</p>
+ <div class="grid2">
+  <div class="box"><h3>Eyni qəlib</h3>Çip, ağ situasiya kartı, mikrofon dairəsi və narıncı düymə. <b>6 ekranın 6-sı</b> belədir.</div>
+  <div class="box"><h3>Personaj kiçikdir</h3>Avatarlar 40–48 px-dir, bəzən yalnız hərfdir. Üz və emosiya oxunmur.</div>
+  <div class="box"><h3>Səhnə yoxdur</h3>Situasiya yalnız mətnlə verilir: "kafedəsən", "ziyafətdəsən". Göz bunu görmür.</div>
+  <div class="box"><h3>Personaj üç cür idi</h3>İlora 2D-də lavanda saçlı, 3D-də gümüşü, başqa 3D-də şatendir. <b>3D silindi</b>, indi bir kanon var.</div>
+ </div>
+</div></section>
+
+<section id="istiqamet"><div class="wrap">
+ <h2>Üç istiqamət: B qalib gəlir</h2>
+ <p class="lead">15 meyar, hər biri 1–5 bal. B personajı və əşyanı ekranın mərkəzinə qoyur. Tam fon şəkli yalnız lazım olanda istifadə olunur.</p>
+ <div class="dirs">
+  <div class="dir"><h3>A. Səliqəli kart</h3>Köhnə qəlib qalır, ikon və rəng artır. Ucuz və yüngüldür, amma ekranlar yenə eyni görünür.<div class="tot"><i style="width:calc(64/75*70%)"></i>64 / 75</div></div>
+  <div class="dir win"><h3>B. Səhnə + personaj <span class="tag">Tövsiyə</span></h3>Hər ekranın öz metaforu var: üz-üzə, masa üstü, söhbət ağacı, dinlə-ver, qeydlər, səsli mesaj. Böyük 2D personaj, real əşyalar.<div class="tot"><i style="width:calc(67/75*70%)"></i>67 / 75</div></div>
+  <div class="dir"><h3>C. Tam illüstrasiya</h3>Hər ekranda böyük rəngli fon. Gözəldir, amma ağırdır, zəif Android-də yavaşlayır, 640 tapşırığa çatdırmaq çətindir.<div class="tot"><i style="width:calc(49/75*70%)"></i>49 / 75</div></div>
+ </div>
+ <div class="scroll"><table id="crit"><thead><tr><th>Meyar</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<!-- ============ S1 ============ -->
+<section id="s1-ekran"><div class="wrap pair">
+ <div class="phone" id="s1" data-frame="S1-yeni">
+  <div class="hd"><div class="bk"></div><div class="pb" style="--p:30%"><i></i></div><div class="hp">Kömək</div></div>
+  <div class="win" style="left:20px"></div><div class="win" style="left:132px;opacity:.6"></div>
+  <img class="ab" src="cut/ilora_talk.webp" alt="" style="left:-6px;top:96px;height:272px">
+  <div class="bub"><p class="en">How are you?</p><div style="display:flex;gap:8px;align-items:center"><div class="play"></div><div class="slow">Yavaş</div></div></div>
+  <div class="sheet"><p class="ins">İloraya cavab ver</p><p class="sub">Səhər kursda İlora yanına gəlib halını soruşur.</p></div>
+  <div class="orb"><svg width="46" height="46" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></div>
+  <div class="alt">Yazaraq cavab ver</div>
+ </div>
+ <div>
+  <h2>S1 · Üz-üzə</h2>
+  <p class="lead">d4_c10. İlora böyükdür və birbaşa sənə baxır. Sual onun ağzından çıxan balondadır, mikrofon aşağıdadır. Situasiya bir cümlədir.</p>
+  <div class="side"><img class="old" src="kohne/S1.webp" alt="Köhnə S1"><div><b>Köhnə:</b> çip, uzun mətn kartı, kiçik avatar.<ul class="k"><li>Personaj 48 px → 272 px</li><li>Söz sayı 2 dəfə azaldı</li><li>Fon: kurs səhəri (şəkil hələ yoxdur, indi kodla çəkilib)</li></ul></div></div>
+ </div>
+</div></section>
+
+<!-- ============ S2 ============ -->
+<section id="s2-ekran"><div class="wrap pair">
+ <div class="phone" id="s2" data-frame="S2-yeni">
+  <img class="bg" src="cut/bg_kitchen_table.webp" alt="">
+  <div class="hd"><div class="bk"></div><div class="pb" style="--p:55%"><i></i></div><div class="hp">Kömək</div></div>
+  <div class="card"><p class="ins">Soruş və hazırla</p><p class="sub">Tessaya qəhvə süzürsən. Süd qabı yanındadır.</p></div>
+  <img class="ab" src="cut/tessa_listen.webp" alt="" style="right:4px;top:180px;height:270px">
+  <div class="glow" style="left:40px;top:418px"></div><div class="glow" style="left:168px;top:422px;width:90px"></div>
+  <img class="ab" src="cut/coffee_black.webp" alt="" style="left:30px;top:350px;width:130px">
+  <img class="ab" src="cut/milk_jug.webp" alt="" style="left:160px;top:352px;width:96px">
+  <div class="shade"></div>
+  <div class="field"><span>İngiliscə soruş…</span><div class="mic"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#5B21B6"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="#5B21B6" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></div></div>
+  <div class="mb off">Soruş</div>
+ </div>
+ <div>
+  <h2>S2 · Masa üstü</h2>
+  <p class="lead">u6d2_c07. Qəhvə və süd masadadır, Tessa gözləyir. Sual düzgün olanda süd fincana tökülür, Tessa "No, I don't" deyib başını yelləyir.</p>
+  <div class="side"><img class="old" src="kohne/S2.webp" alt="Köhnə S2"><div><b>Köhnə:</b> mətn kartı və boş sahə, əşya görünmür.<ul class="k"><li>Əşyalar real şəkildir</li><li>Cavabın nəticəsi səhnədə görünür</li><li>Fon: mətbəx masası (hazırdır)</li></ul></div></div>
+ </div>
+</div></section>
+
+<!-- ============ S3 ============ -->
+<section id="s3-ekran"><div class="wrap pair">
+ <div class="phone" id="s3" data-frame="S3-yeni">
+  <div class="hd" style="background:#fff"><div class="bk"></div><div class="pb" style="--p:40%"><i></i></div><div class="hp">Kömək</div></div>
+  <div class="who"><img src="cut/bun_talk.webp" alt=""></div>
+  <div class="steps">Addım <i class="on"></i><i></i></div>
+  <div class="msg"><div class="play"></div><b>Nice to meet you! How are you?</b></div>
+  <div class="tree"></div>
+  <div class="opt sel" style="top:330px">OK, thanks!</div>
+  <div class="opt" style="top:392px">Bye!</div>
+  <div class="opt" style="top:454px">What's your name?</div>
+  <div class="mb">Göndər</div>
+ </div>
+ <div>
+  <h2>S3 · Söhbət ağacı</h2>
+  <p class="lead">d4_c12. Söhbət iki addımdır. Seçimlər budaq kimi bir xəttdən çıxır, seçilən budaq bənövşəyi olur. Addım nöqtələri yolu göstərir.</p>
+  <div class="side"><img class="old" src="kohne/S3.webp" alt="Köhnə S3"><div><b>Köhnə:</b> düymə siyahısı, söhbətin davamı hiss olunmur.<ul class="k"><li>Yeni tanış böyük görünür</li><li>Budaq xətti: seçim söhbəti dəyişir</li><li>Fon lazım deyil, ən yüngül ekrandır</li></ul></div></div>
+ </div>
+</div></section>
+
+<!-- ============ L1 ============ -->
+<section id="l1-ekran"><div class="wrap pair">
+ <div class="phone" id="l1" data-frame="L1-yeni">
+  <div class="hd"><div class="bk"></div><div class="pb" style="--p:45%"><i></i></div><div class="hp">Kömək</div></div>
+  <div class="card"><p class="ins">Dinlə və çayı ver</p><p class="sub">Fasilədir. İsti çay ən çox birinə lazımdır.</p></div>
+  <div class="row">
+   <div class="p" style="left:0"><img src="cut/curly_neutral.webp" alt=""><div class="play"></div></div>
+   <div class="p" style="left:110px"><img src="cut/bun_neutral.webp" alt=""><div class="play"></div></div>
+   <div class="p" style="left:220px"><img src="cut/glasses_neutral.webp" alt=""><div class="play"></div></div>
+  </div>
+  <div class="tray"><img src="cut/tea_cup.webp" alt=""><div class="hint">Fincanı sürüşdür<br><span style="color:#5E5A73;font-weight:700;font-size:13px">Təkrar və Yavaş pulsuzdur</span></div></div>
+  <div class="mb off">Yoxla</div>
+ </div>
+ <div>
+  <h2>L1 · Dinlə və ver</h2>
+  <p class="lead">d4_c05. Üç adam yan-yanadır, hər birinin altında ▶ var. Çay fincanı aşağıdan adama sürüşdürülür. Ekran qulağı işə salır, gözü yox.</p>
+  <div class="side"><img class="old" src="kohne/L1.webp" alt="Köhnə L1"><div><b>Köhnə:</b> üç sətirlik siyahı, kiçik dairələr.<ul class="k"><li>Hərəkət: əşyanı adama vermək</li><li>Doğru cavabda adam gülümsəyir</li><li>Fon: kurs fasiləsi (kodla gradient)</li></ul></div></div>
+ </div>
+</div></section>
+
+<!-- ============ R1 ============ -->
+<section id="r1-ekran"><div class="wrap pair">
+ <div class="phone" id="r1" data-frame="R1-yeni">
+  <div class="hd"><div class="bk"></div><div class="pb" style="--p:20%"><i></i></div><div class="hp">Kömək</div></div>
+  <div class="lights"></div>
+  <div class="card"><p class="ins">Qeydi qonağa ver</p><p class="sub">Musiqi ucadır. İlora qonaqlara qeyd yazdı.</p></div>
+  <div class="g" style="left:4px"><img src="cut/curly_talk.webp" alt=""><div class="lab">Ali</div><div class="slot"></div></div>
+  <div class="g" style="left:122px"><img src="cut/glasses_neutral.webp" alt=""><div class="lab blank"></div><div class="slot"></div></div>
+  <div class="g" style="left:240px"><div class="say">Hi! I'm Nora.</div><img src="cut/bun_talk.webp" alt=""><div class="slot"></div></div>
+  <div class="notes">
+   <div class="nt" style="left:0;top:8px;transform:rotate(-4deg)"><img src="cut/sticky_note.webp" alt=""><b>Hello!</b></div>
+   <div class="nt" style="left:116px;top:0;transform:rotate(2deg)"><img src="cut/note_torn.webp" alt=""><b>What's your name?</b></div>
+   <div class="nt" style="left:218px;top:10px;transform:rotate(-2deg)"><img src="cut/note_folded.webp" alt=""><b>Nice to meet you.</b></div>
+  </div>
+  <div class="mb off">Yoxla</div>
+ </div>
+ <div>
+  <h2>R1 · Qeydlər</h2>
+  <p class="lead">d4_c02. Ziyafətin tünd fonunda kağız qeydlər parlaq görünür. Qonaqlar öz vəziyyətini göstərir: Ali yeni gəlib, birinin kartı boşdur, Nora adını deyir.</p>
+  <div class="side"><img class="old" src="kohne/R1.webp" alt="Köhnə R1"><div><b>Köhnə:</b> mətn və hərf avatarları, vəziyyət yalnız sözlə.<ul class="k"><li>Boş ad kartı şəkildə görünür</li><li>Oxu tapşırığı kağız kimi oxunur</li><li>Fon: ziyafət otağı (şəkil hələ yoxdur)</li></ul></div></div>
+ </div>
+</div></section>
+
+<!-- ============ W1 ============ -->
+<section id="w1-ekran"><div class="wrap pair">
+ <div class="phone" id="w1" data-frame="W1-yeni">
+  <div class="hd" style="background:#fff"><div class="bk"></div><div class="pb" style="--p:65%"><i></i></div><div class="hp">Kömək</div></div>
+  <div class="bar"><div class="av"><img src="cut/glasses_talk.webp" alt=""></div><div><b style="font-size:17px">Qonşu</b><div style="font-size:13px;color:#0E9F8E;font-weight:800">səsli mesaj</div></div></div>
+  <div class="day">Bu gün</div>
+  <div class="vm"><div class="play"></div><div class="wave" id="wv"></div><small>0:03</small></div>
+  <div class="card"><p class="ins">Yazılı cavab ver</p><p class="sub">Öz halını de və eyni sualı ona qaytar.</p></div>
+  <div class="bank"><span>I'm</span><span>fine</span><span>OK</span><span>thanks</span><span>And</span><span>you</span><span>How</span><span>are</span></div>
+  <div class="inp"><span>I'm OK. And<i class="cur"></i></span></div>
+  <div class="mb">Göndər</div>
+ </div>
+ <div>
+  <h2>W1 · Səsli mesaj</h2>
+  <p class="lead">d4_c09. Ekran messencer kimidir: qonşunun səsli mesajı dalğa ilə gəlir, cavab yazılır. Kömək 3-də söz bankı açılır, burada açıq göstərilib.</p>
+  <div class="side"><img class="old" src="kohne/W1.webp" alt="Köhnə W1"><div><b>Köhnə:</b> adi mətn sahəsi, səsli mesaj hissi yoxdur.<ul class="k"><li>Tanış messencer görünüşü</li><li>Avatar yaşıl halqalıdır (qadın səsi)</li><li>Fon şəkli lazım deyil</li></ul></div></div>
+ </div>
+</div></section>
+
+<section id="sual"><div class="wrap">
+ <h2>Sənin qərarın lazımdır</h2>
+ <ol class="q">
+  <li><b>B istiqaməti təsdiqdir?</b> Hər ekranın öz səhnəsi, böyük 2D personaj, real əşyalar.</li>
+  <li><b>3 şəkil çatışmır:</b> kurs səhəri (prompt 5), ziyafət otağı (prompt 7), Bili halları (prompt 12). ChatGPT-də yenidən yaratmaq lazımdır.</li>
+  <li><b>Tessa:</b> ChatGPT onu tünd dərili çəkib. Kanonda yalnız "qıvrım tünd saç" yazılıb. Belə qalsın?</li>
+  <li><b>Köməkçi personajlar:</b> kafe işçisi, eynəkli qadın, qıvrımsaç oğlan, topuzlu qadın. Yad adamlar üçün bu 4 nəfər bəs edir?</li>
+  <li><b>Ölçü:</b> 6 ekran üçün təxminən 25 şəkil, hər biri 15–30 KB webp: cəmi ~0.6 MB. 3D silinəndə 11 MB azaldı.</li>
+ </ol>
+ <p class="note">Maketlər nümunədir: mətnlər dərs xəritəsindən götürülüb, telefonda tətbiqin içində hələ yoxlanmayıb.</p>
+</div></section>
+
+<script>
+{
+const C=[["Personaj tanınır",3,5,5],["Situasiya gözlə görünür",2,5,5],["Ekranlar bir-birindən fərqlənir",3,5,4],["A1 üçün oxunaqlıq",5,4,3],["Toxunuş ölçüləri",5,5,4],["Kiçik ekrana sığır",5,4,3],["Zəif Android-də sürət",5,4,2],["Tətbiq ölçüsü",5,4,2],["Az animasiya tələb edir",4,4,2],["İstehsal sürəti",5,4,2],["Vahid BilTalk dili",5,5,3],["Emosiya",2,5,5],["Əlçatanlıq",5,4,3],["Şəkildə yazı yoxdur",5,5,4],["640 tapşırığa çatır",5,4,2]];
+document.querySelector('#crit tbody').innerHTML=C.map(r=>{const m=Math.max(r[1],r[2],r[3]);return '<tr><td>'+r[0]+'</td>'+r.slice(1).map(v=>'<td class="n'+(v===m?' hi':'')+'">'+v+'</td>').join('')+'</tr>'}).join('');
+const h=[8,14,20,12,22,16,10,18,24,14,9,17,21,12,7,15,19,11,6,13];
+document.getElementById('wv').innerHTML=h.map(x=>'<i style="height:'+x+'px"></i>').join('');
+}
+</script>
+</body>
+</html>
