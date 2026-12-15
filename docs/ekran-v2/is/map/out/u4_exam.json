@@ -1,0 +1,382 @@
+[
+ {
+  "id": "u4x_c02",
+  "goal": "Tanımadığın adamın kim olduğunu soruşmaq: Who's this?",
+  "screen": "S1",
+  "mode": "S1.basla",
+  "skill": "speaking",
+  "situation_az": "Parkda qonşun yanında tanımadığın bir qadınla gəlir.\nQonşundan bu qadının kim olduğunu soruş.",
+  "learner_action": "Qonşuya üz tutub qadının kim olduğunu səslə soruşur (mikrofon və ya “Yazaraq cavab ver”).",
+  "accepted": [
+   "Who's this?",
+   "Who's she?",
+   "Who is this?",
+   "Who is she?",
+   "Excuse me, who's this?",
+   "Excuse me, who's she?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "This is my friend.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qonşu “This is my friend.” deyir, yanındakı qadın əl yelləyir. “Who this?” → Səhv (kind question); “Who's he?” → Səhv (kind pronoun); “This is my friend.” → Səhv (kind question, təqdimdir, sual deyil).",
+  "new_audio": [],
+  "visual": "mövcud: üz-üzə tərəf-müqabil kartı, HoldToTalk | yeni: park fonu, iki qadın avatarı (qonşu və dostu)",
+  "komek": [],
+  "reason": "Köhnə tapşırıq üz-üzə səslə sual idi; söhbəti öyrənən açır → Danış, Sən başla. Cümlə situasiyada verilmir, yalnız ehtiyac.",
+  "risk": "Köhnə situasiyada danışan Tessa idi, amma “This is my friend.” yalnız strangerF səsindədir; səs = kimlik üçün danışan adsız qonşu oldu (yeni səs 0). İmtahanda Kömək yoxdur. Proxy olmadan Yoxlanmadı (Q2); yazılı cavab sayılır (Q11)."
+ },
+ {
+  "id": "u4x_c04",
+  "goal": "his/her fərqini eşidib anlamaq: her husband — bacının əri.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Tanış qadın albomda bacısının şəklini barmaqla göstərir.\nDinlə və onun dediyi adama toxun.",
+  "learner_action": "Albom səhifəsindəki 4 adamdan (bacı, bacının əri, qardaş, qardaşın arvadı) eşitdiyi adama toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "And this is her husband.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Bacının yanındakı kişi qızılı çərçivəyə alınır, transkript açılır. Qardaşa toxunsa → Səhv (kind possessive: her — bacınındır); qardaşın arvadına → Səhv (kind hearing: husband — kişi).",
+  "new_audio": [],
+  "visual": "mövcud: AudioPanel, Dinlə/Yavaş, toxunma səhnəsi (ScenePlaceBoard) | yeni: U4 ailə albomu səhifəsi (iki cüt: bacı+əri, qardaş+arvadı), göstərən barmaq ikonu",
+  "komek": [],
+  "reason": "Köhnə “Sözü tamamla” 3 variantdan boşluq seçimi idi (qadağan format). his/her mənası indi eşidib düz adama toxunmaqla yoxlanır. Oxudan dinləməyə keçir (imtahanda dinləmə artır, kataloq §8/§9).",
+  "risk": "Bacarıq oxu → dinləmə. Köhnədə danışan Tessa idi, səs strangerF; danışan adsız qadın oldu (səs = kimlik). Bacı əvvəlki sətirlə yox, barmaqla göstərilir: bu vizual vacibdir. Təsadüfi düz şansı 1/4."
+ },
+ {
+  "id": "u4x_c05",
+  "goal": "Yaşı eşidib -teen/-ty ayırmaq: seventeen — 17.",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Kafedə qonşun qızının şəklini göstərir.\nDinlə və qızın yaşını rəqəmlə yığ.",
+  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuz) və rəqəm klaviaturasında yaşı yığıb Yoxla basır.",
+  "accepted": [
+   "17"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "My daughter? She's seventeen.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Şəklin altında “17” yazılır, transkript açılır. “70” → Səhv (kind hearing, seventeen ≠ seventy).",
+  "new_audio": [],
+  "visual": "mövcud: AudioPanel, PhoneKeypad, PhotoCard | yeni: kişi qonşu və qızının şəkli",
+  "komek": [],
+  "reason": "Köhnə “Yaşı yığ” artıq dinləmə + rəqəm idi; Dinlə və et → Qeyd et rejiminə birbaşa uyğundur.",
+  "risk": "Danışan adsız qonşu (strangerM), köhnə səs saxlanır. Yeni səs 0."
+ },
+ {
+  "id": "u4x_c06",
+  "goal": "Şəkildəki adamın onun ailəsindən olduğunu yazılı soruşmaq: Is this your daughter?",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Tessa şəkil göndərdi: yanında kiçik qız var.\nSənə elə gəlir ki, bu onun qızıdır. Yazıb soruş.",
+  "learner_action": "Tessanın göndərdiyi şəklə baxır və sahəyə sualını yazıb göndərir (kafel yoxdur).",
+  "accepted": [
+   "Is this your daughter?",
+   "Is she your daughter?"
+  ],
+  "partner_lines": [],
+  "shown_english": [],
+  "action_result": "Sual balonu gedir, Tessa “Yes, it is. 😊” yazır (mətn, səs yoxdur). “Is this you daughter?” → Səhv (kind possessive); “This is your daughter?” → Səhv (kind question); “Do this is your daughter?” → Səhv (kind do).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, PhotoCard (Tessa şəkli), Field | yeni: Tessa və kiçik qız şəkli",
+  "komek": [],
+  "reason": "Köhnə “Sualı qur” kafellərlə cümlə yığmaq idi (söz kafelləri qadağandır). Mesaj kanalı → Yaz, Cavab yaz: öyrənən sualı özü yazır.",
+  "risk": "Tessanın qızı olması köhnə tapşırığın faktıdır, kanon gözləyir (Q5). Situasiyada “qızıdır” ehtiyacı deyilir, cümlə tərcümə olunmur. Tessanın cavabı yalnız mətndir (yeni səs 0)."
+ },
+ {
+  "id": "u4x_c07",
+  "goal": "Şəkildəki adam haqqında qısa inkar cavabı vermək: No, it isn't.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Video zəngdə həmkarın sənin ailə şəklinə baxır.\nŞəkildəki yaşlı kişi sənin babandır. Cavab ver.",
+  "learner_action": "Həmkarın sualını dinləyir və qısa cavab verir (mikrofon və ya “Yazaraq cavab ver”).",
+  "accepted": [
+   "No, it isn't.",
+   "No, it is not.",
+   "No, he isn't.",
+   "No, it isn't. He's my grandfather.",
+   "No, he isn't. He's my grandfather.",
+   "No. He's my grandfather.",
+   "No, it isn't. This is my grandfather."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "Is this your father?",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Oh, OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Həmkar “Oh, OK!” deyir, şəklin altında baba ikonu görünür. “Yes, it is.” → Situasiyaya uyğun deyil; “No, it not.” → Səhv (kind be); “No, isn't.” → Səhv (kind missing); “No, I'm not.” → Səhv (kind pronoun).",
+  "new_audio": [],
+  "visual": "mövcud: video zəng görünüşü (CallPanel), PhotoCard, HoldToTalk | yeni: ailə şəkli (yaşlı kişi, baba ikonu)",
+  "komek": [],
+  "reason": "Köhnə tapşırıq video zəngdə səslə qısa cavab idi → Danış, Cavab ver qalır.",
+  "risk": "Köhnədə soruşan Tessa idi, səs strangerM; danışan adsız həmkar oldu (səs = kimlik, yeni səs 0). Situasiyada “atan deyil” yazılmır, fakt (baba) verilir. Proxy: Q2, Q11."
+ },
+ {
+  "id": "u4x_c08",
+  "goal": "Sual-cavab cütlərini anlamaq: Do you have…? / Is she…? / How old…? sualına uyğun cavab.",
+  "screen": "R1",
+  "mode": "R1.cavabsiz",
+  "skill": "reading",
+  "situation_az": "Tessa yeni qonşusuna ailə şəkli haqqında yazıb.\nQonşu cavab verib. Hansı suala cavab yoxdur? Toxun.",
+  "learner_action": "Çatdakı 3 sualı və qonşunun cavabını oxuyur, cavabsız qalan suala toxunur, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Is she your wife?",
+   "How old is he?",
+   "Do you have a son?",
+   "Yes, she is. He's ten."
+  ],
+  "action_result": "“Do you have a son?” sualı narıncı işarələnir, Tessa ondan sonra “?” ilə yenidən soruşur (mətn). “Is she your wife?”-ə toxunsa → Səhv (kind meaning: Yes, she is. ona cavabdır); “How old is he?” → Səhv (kind meaning: He's ten.).",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (oxu), toxunma | yeni: yoxdur",
+  "komek": [],
+  "reason": "Köhnə “Cavab cütü” uyğunlaşdırma idi (match cütləri qadağandır). Oxu və et, Cavabsız qalan: sual-cavab uyğunluğunu oxuyub hərəkətlə göstərirsən.",
+  "risk": "Hədəf 3 sual, təsadüfi düz şansı 1/3. Cavab balonu iki cavabı birləşdirir; Do-sualına Yes/No cavabının olmaması əsas ipucudur. Cavabdan əvvəl səs yoxdur (oxu qalır)."
+ },
+ {
+  "id": "u4x_c09",
+  "goal": "Do you have…? sualına do ilə öz ailəsi haqqında cavab yazmaq.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Tessa çatda səndən soruşur.\nÖz ailənə görə cavab yaz (istəsən, uydurma).",
+  "learner_action": "Tessanın mesajını oxuyur və öz (və ya uydurma) cavabını yazıb göndərir.",
+  "accepted": [
+   "Yes, I do.",
+   "No, I don't.",
+   "Yes, I do. I have a sister.",
+   "No, I don't. I don't have a sister.",
+   "I have a sister.",
+   "I don't have a sister.",
+   "No, I don't. I have a brother."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Do you have a sister?"
+  ],
+  "action_result": "Cavab balonu gedir, Tessa “Oh, nice!” yazır (mətn). “I am have a sister.” → Səhv (kind be); “I has” → Səhv (kind verb-s); “I have not a sister.” → Səhv (kind do); “I have sister.” → Səhv (kind article); “Yes, I have.” → Səhv (kind do).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline (Tessa çatı), Field | yeni: yoxdur",
+  "komek": [],
+  "reason": "Köhnə tapşırıq artıq çatda sərbəst yazı idi → Yaz, Cavab yaz olduğu kimi qalır.",
+  "risk": "Özün haqqında cavab: hər həqiqi/uydurma variant qəbuldur (mövcud geniş pattern). Tessanın reaksiyası mətndir, yeni səs 0."
+ },
+ {
+  "id": "u4x_c10",
+  "goal": "Qadının peşəsini düzgün əvəzlik və an ilə demək: She's an engineer.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Video zəngdə yeni tanış ananın şəklinə baxıb soruşur.\nŞəkildə anan iş yerindədir. Cavab ver.",
+  "learner_action": "Sualı dinləyir və ananın peşəsini səslə deyir (mikrofon və ya “Yazaraq cavab ver”).",
+  "accepted": [
+   "She's an engineer.",
+   "She is an engineer.",
+   "My mother is an engineer."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "What’s her job?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Oh, nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Tanış “Oh, nice!” deyir, şəklin yanında mühəndis dəbilqəsi ikonu parlayır. “She's a engineer.” → Səhv (kind article); “He's an engineer.” → Səhv (kind pronoun); “She's a teacher.” → Situasiyaya uyğun deyil.",
+  "new_audio": [],
+  "visual": "mövcud: video zəng görünüşü (CallPanel), PhotoCard, HoldToTalk | yeni: ana şəkli tikinti sahəsində (dəbilqə, çertyoj)",
+  "komek": [],
+  "reason": "Köhnə “Seç” 3 hazır cümlədən seçim idi. Kataloq §4 u4x_c10-u Danış-a verir: video zəngdə cavabı öyrənən özü deyir, peşə şəkillə verilir.",
+  "risk": "Bacarıq oxu → danışıq. Köhnədə soruşan Tessa idi, səs strangerF; danışan adsız tanış oldu (səs = kimlik). “Mühəndis” sözü situasiyada yazılmır, şəkildən çıxır. Proxy: Q2, Q11."
+ },
+ {
+  "id": "u4x_c11",
+  "goal": "Başqasının adını və peşəsini iki mesajla yazmaq: Her name is… / She's a student.",
+  "screen": "W1",
+  "mode": "W1.iki",
+  "skill": "writing",
+  "situation_az": "Tessa bacını soruşur. Kartda bacının adı və peşəsi var.\nİki mesaj yaz: əvvəl adı, sonra peşəsi.",
+  "learner_action": "Kartdakı faktlara (ad Lala, tələbə ikonu) baxıb iki ayrı sahəyə iki mesaj yazır.",
+  "accepted": [
+   "Her name is Lala.",
+   "She's a student.",
+   "She is a student."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "👋",
+   "Lala"
+  ],
+  "action_result": "İki balon gedir, Tessa “😊” və “👍” göndərir. “She's name is Lala.” → Səhv (kind possessive); “His name is Lala.” → Səhv (kind possessive); “Her is name Lala.” → Səhv (kind order); “She's student.” → Səhv (kind article); “She's an student.” → Səhv (kind article).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline (thread), iki Field, ProfileCard | yeni: tələbə ikonu (kitab, çanta)",
+  "komek": [],
+  "reason": "Köhnə “İki mesaj yaz” artıq yazı idi → Yaz, İki mesaj qalır; faktlar Azərbaycanca cümlə yox, kartla verilir.",
+  "risk": "Emoji səsləri yoxdur, yazılmır (mətn). Bacının adı Lala öyrənənin faktıdır (Tessanın qardaşının arvadı da Laladır, u4d3_drag; ziddiyyət deyil, amma kanon yoxlayıcısı xəbər verə bilər)."
+ },
+ {
+  "id": "u4x_c12",
+  "goal": "Kişinin yaşını soruşmaq: How old is he? və -ty cavabını anlamaq.",
+  "screen": "S2",
+  "mode": "S2.sec",
+  "skill": "speaking",
+  "situation_az": "Video zəngdə həmkarın atasının şəklini göstərir.\nAtasının yaşını öyrən və düz kartı seç.",
+  "learner_action": "Həmkardan atasının yaşını səslə soruşur, cavabı dinləyir və 4 yaş kartından birinə toxunur (hərəkət addımı yazılmır).",
+  "accepted": [
+   "How old is he?",
+   "How old is your father?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "He's sixty.",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "My father? He's forty.",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "14",
+   "16",
+   "40",
+   "60"
+  ],
+  "action_result": "Sirr cəhdə görə seçilir: “He's sixty.” → 60, “My father? He's forty.” → 40. Kart şəklin altına yapışır, transkript açılır. “How old he is?” → Səhv (kind question); “How old are he?” → Səhv (kind be); “How old is she?” → Səhv (kind pronoun); “years” → Səhv (kind literal).",
+  "new_audio": [],
+  "visual": "mövcud: video zəng görünüşü, HoldToTalk, actionCards (rəqəm kartları), PhotoCard | yeni: gizli kart skeleti, yaşlı kişi şəkli",
+  "komek": [],
+  "reason": "Köhnə tapşırıq səslə sual idi, cavab yalnız reaksiya idi. Soruş və et, Soruş və seç: sualın nəticəsi real işə yarayır, -teen/-ty kartları cavabı dinləməyə məcbur edir.",
+  "risk": "Köhnədə Tessanın atası idi (səs strangerM, kanon ziddiyyəti 55/60, Q5); danışan adsız həmkar oldu, ona görə sirr variantı icazəlidir (Q8, imtahanda fakt hovuzu). Hər iki sirr strangerM-də var, yeni səs 0. Danışıq nəticəsi sual anında yazılır; kartlar yalnız məşqdir."
+ },
+ {
+  "id": "u4x_profile",
+  "goal": "Təqdimatı dinləyib kim, yaş və peşəni tutmaq: brother, thirty-four, doctor.",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Video zəngdə yeni tanış qadın albomdakı bir kişini göstərir.\nDinlə və kartı doldur: kim, neçə yaş, peşə.",
+  "learner_action": "Səsi dinləyir, kartda ailə ikonlarından birini seçir (ata, oğul, qardaş), yaşı rəqəm klaviaturasında yığır, peşə ikonuna (stetoskop, kitab, dəbilqə) toxunur, Yoxla basır.",
+  "accepted": [
+   "brother",
+   "34",
+   "doctor"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "This is my brother. He's thirty-four. He's a doctor.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Kart dolur, kişinin şəklinə ağ xalat çəkilir, transkript açılır. Ata və ya oğul ikonu → Səhv (kind hearing); 43 və ya 30 → Səhv (kind hearing); kitab/dəbilqə → Səhv (kind hearing).",
+  "new_audio": [],
+  "visual": "mövcud: ProfileCard, PhoneKeypad, AudioPanel | yeni: ailə üzvü ikonları (ata, oğul, qardaş) və peşə ikonları (stetoskop, kitab, dəbilqə) — kartda ingiliscə söz siyahısı olmur",
+  "komek": [],
+  "reason": "Köhnə “Profil kartı” artıq səsli forma idi (kataloq §4: profile → Dinlə və et). Qeyd et rejimində qalır; ingiliscə seçim sözləri ikonla əvəz olunur.",
+  "risk": "Köhnədə danışan Tessa idi (səs strangerF, qardaşın yaşı 34 vs 20 ziddiyyəti, Q5); danışan adsız tanış oldu, kanon toxunulmur. Yeni səs 0. İkonların tanınması maketdə yoxlanmalıdır."
+ },
+ {
+  "id": "u4x_c13",
+  "goal": "Göndərilən şəklin altına ananı təqdim etmək: This is my mother.",
+  "screen": "W1",
+  "mode": "W1.sekil",
+  "skill": "writing",
+  "situation_az": "Ailə şəklini Tessaya göndərirsən. Şəkildə anan var.\nŞəklin altına onu təqdim edən yazı yaz.",
+  "learner_action": "Şəklə baxır və şəkil altı sahəsinə bir cümlə yazıb göndərir.",
+  "accepted": [
+   "This is my mother.",
+   "She's my mother.",
+   "She is my mother."
+  ],
+  "partner_lines": [],
+  "shown_english": [],
+  "action_result": "Şəkil yazı ilə göndərilir, Tessa “😊” yazır. “This are my mother.” → Səhv (kind be); “This is mother.” → Səhv (kind possessive); “This is your mother.” → Səhv (kind possessive).",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard (photo spec), Field, ChatTimeline | yeni: ana şəkli (ailə albomu üslubu)",
+  "komek": [],
+  "reason": "Köhnə tapşırıq artıq şəkil altı yazı idi → Yaz, Şəkil altı. Situasiyadakı “Bu mənim anamdır.” cümlə tərcüməsi çıxarıldı (AGENTS 21), yalnız ehtiyac qaldı.",
+  "risk": "Situasiyadan hədəf cümlənin Azərbaycanca tərcüməsi silindi; tapşırıq bir az çətinləşir (imtahanda Kömək yoxdur)."
+ },
+ {
+  "id": "u4x_c14",
+  "goal": "Ailə cümlələrinin mənasını anlamaq: parents, son, I don't have a brother.",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Albomda dörd ailə şəkli və üç qeyd var.\nHər qeydi oxu və onu uyğun şəklin altına qoy.",
+  "learner_action": "Üç qısa qeydi oxuyur, hər birini 4 şəkildən birinin altına sürüşdürür, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "My parents are in London.",
+   "This is my son.",
+   "I don't have a brother."
+  ],
+  "action_result": "Qeydlər şəkillərin altına yapışır: yaşlı cüt London fonunda, kiçik oğlanla qadın, iki bacı ilə oğlan. Qızla qadın şəkli boş qalır. Səhv yer → Səhv (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: ScenePlaceBoard (yerləşdir) | yeni: U4 ailə albomu: 4 şəkil (London fonunda yaşlı cüt; qadın və kiçik oğlan; oğlan və iki bacısı; qadın və kiçik qız)",
+  "komek": [],
+  "reason": "Köhnə “Kim nə dedi?” ingiliscə cümləni Azərbaycanca tərcüməyə qoşmaq idi (tərcümə cütü qadağandır). Oxu və et, Hara / hansı: mənanı şəkillə göstərirsən.",
+  "risk": "Yayındırıcı (qız şəkli) köhnə əlavə “Bu mənim qızımdır.” variantını əvəz edir: son ↔ daughter. “I don't have a brother.” şəkli (oğlan + iki bacı) maketdə aydın olmalıdır. Təsadüfi düz şansı 1/24."
+ },
+ {
+  "id": "u4x_c15",
+  "goal": "Qapıda qarşılama söhbətinin məntiqini anlamaq: Welcome → Who's this? → This is my son → Nice to meet you.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Tessa evinin qapısını açır, yanında kiçik oğlan var.\nBalonları oxu və hər birini öz kadrına qoy.",
+  "learner_action": "4 kadrlı komiksdə (Tessa, sən, Tessa, sən) dörd balonu oxuyur və hər birini düz kadra sürüşdürür, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Hello! Welcome!",
+   "Thank you! Who's this?",
+   "This is my son. He's ten.",
+   "Hi! Nice to meet you!"
+  ],
+  "action_result": "Komiks canlanır: Tessa qapını açır, sən təşəkkür edib soruşursan, Tessa oğlunu təqdim edir, oğlan əl yelləyir. Balon səhv kadrda → Səhv (kind order).",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread balonları, yerləşdirmə lövhəsi | yeni: 4 kadrlı qapı komiksi (Tessa, öyrənən, kiçik oğlan)",
+  "komek": [],
+  "reason": "Köhnə “Söhbəti sırala” oxu idi; Oxu və et, Kimə?: hər balon danışan adama və ana gedir. Oxu saxlanır (U4 oxu hədəfi, kataloq §8).",
+  "risk": "Sıralamaya yaxındır, amma hər kadrda danışan görünür (adam + an). Tessanın oğlunun yaşı (10) köhnə tapşırığın faktıdır, kanon gözləyir (Q5). Cavabdan əvvəl səs yoxdur."
+ }
+]

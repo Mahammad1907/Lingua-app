@@ -1,0 +1,439 @@
+[
+ {
+  "id": "u1x_c02",
+  "goal": "Gedən adama üz-üzə sağollaşma ilə cavab vermək (Goodbye / Bye).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Kursda dərs bitdi.\nQrup yoldaşın çantasını götürüb qapıya gedir. Ona cavab ver.",
+  "learner_action": "Yoldaşının sözünü dinləyir (mətn görünmür) və mikrofonla qısa cavab deyir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "Goodbye!",
+   "Bye!",
+   "Goodbye! Bye!",
+   "Bye! Goodbye!"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Bye!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qadın əl edib qapıdan çıxır, balonunun mətni açılır.",
+  "new_audio": [],
+  "visual": "mövcud: kurs sinfi səhnəsi, strangerF kartı | yeni: yoxdur",
+  "komek": [],
+  "reason": "Kataloq §4 'Dinlə və cavab seç (u1x_c02)' Danış-a keçir: üz-üzə cavabdır, 3 variantdan seçim Duolingo tiplidir.",
+  "risk": "Bacarıq dinləmədən danışığa keçir (kataloq §4). 'Hello!' → Situasiyaya uyğun deyil, 'Thank you!' → səhv (kind reply). İmtahanda Kömək yoxdur. Proxy olmadan Yoxlanmadı; yazılı yol yazı sayılır (fərziyyə Q11)."
+ },
+ {
+  "id": "u1x_c03",
+  "goal": "Qrup söhbətində ilk mesajı yazmaq: salam vermək və adını demək.",
+  "screen": "W1",
+  "mode": "W1.ilk",
+  "skill": "writing",
+  "situation_az": "Kursun ilk günüdür, qrup çatı yenicə açılıb.\nQrupa ilk mesajını yaz və özünü təqdim et.",
+  "learner_action": "Boş qrup çatında sahəyə özü haqqında ilk mesajı yazıb göndərir.",
+  "accepted": [
+   "Hello! My name is [ad].",
+   "Hi! I'm [ad].",
+   "Hello! I'm [ad].",
+   "Hi! My name is [ad].",
+   "Hi! I'm [ad]. Nice to meet you!"
+  ],
+  "partner_lines": [],
+  "shown_english": [],
+  "action_result": "Mesaj çata düşür, qrup yoldaşlarından 👋 😊 reaksiyaları gəlir (yalnız emoji).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline (qrup çatı görünüşü) | yeni: yoxdur",
+  "komek": [],
+  "reason": "Köhnə tapşırıq onsuz da mesaj kanalında sərbəst yazıdır; İlk mesaj rejimi eyni məqsədi saxlayır.",
+  "risk": "Yalnız ad və ya yalnız salam → səhv (imtahanda 'Bir hissə qaldı' yoxdur). Ad həqiqi və ya uydurma qəbul olunur."
+ },
+ {
+  "id": "u1x_c04",
+  "goal": "I'm not great inkarını eşidib halı yaxşı olmayanı tanımaq (not = deyil).",
+  "screen": "L1",
+  "mode": "L1.kime",
+  "skill": "listening",
+  "situation_az": "İşdə üç həmkarının halını soruşdun.\nDinlə və halı yaxşı olmayana çay ver.",
+  "learner_action": "Üç həmkarın ▶ düyməsini basıb dinləyir, çay fincanını birinə sürüşdürür, sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "I'm not great.",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "I'm fine, thanks!",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "I'm OK. And you?",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Çay Lamirə gedir, o yorğun gülümsəyir. Transkript açılır, 'not' sözü vurğulanır.",
+  "new_audio": [],
+  "visual": "mövcud: ofis səhnəsi, PersonDot avatarları, çay ikonu | yeni: give lövhəsi (L1.kime, ortaq ActEngine)",
+  "komek": [],
+  "reason": "Köhnə 'Sözü tamamla' (3 variantdan bir boşluq) qadağandır. Mövcud 'I'm not great.' səsi dinləmə hərəkətinə çevrilir; 'not' mənası hərəkətlə yoxlanır. Oxu → dinləmə (imtahanda dinləmə artmalıdır, kataloq §9).",
+  "risk": "Səhnədə yorğun üz çəkilməməlidir (cavabı verər); hamı neytral görünür. Təsadüfi tapma 1/3. Köhnə məqsədin forma hissəsi (not, don't yox) istehsalda yox, tanımada yoxlanır."
+ },
+ {
+  "id": "u1x_c05",
+  "goal": "Tanımadığın adamın adını üz-üzə soruşmaq (What's your name?).",
+  "screen": "S2",
+  "mode": "S2.sec",
+  "skill": "speaking",
+  "situation_az": "Kafedə növbədəki qadını kursdan tanıyırsan.\nAdını bilmirsən. Öyrən və onun stəkanını ona ver.",
+  "learner_action": "Qadına səslə sual verir; cavabı dinləyir, adı yazılmış üç stəkandan onunkunu seçib ona verir.",
+  "accepted": [
+   "What's your name?",
+   "Hi! What's your name?",
+   "Hello! What's your name?",
+   "Excuse me, what's your name?",
+   "Sorry, what's your name?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hello!",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "I'm Nora. Nice to meet you!",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "My name is Aysel.",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Nora",
+   "Aysel",
+   "Murad"
+  ],
+  "action_result": "Qadın adını deyir (sirr: Nora və ya Aysel), öyrənən adlı stəkanı ona verir; transkript açılır, qadın gülümsəyir.",
+  "new_audio": [],
+  "visual": "mövcud: kafe növbəsi səhnəsi, strangerF kartı | yeni: adlı stəkan kartları (3)",
+  "komek": [],
+  "reason": "Köhnə 'Danış: adını soruş' cavabı işə bağlanmırdı; Soruş və seç-də sual real fakt gətirir və onunla hərəkət edilir.",
+  "risk": "Öz adını desə → səhv (kind question). Sirr variantı yalnız adsız tanışda (fərziyyə Q8); imtahanın hər cəhdində dəyişə bilər. Proxy olmadan danışıq Yoxlanmadı, hərəkət yenə davam edir. 'Murad' kartı yayındırıcıdır (kişi adı)."
+ },
+ {
+  "id": "u1x_c06",
+  "goal": "Üç 'bağışlayın'ı funksiyaya görə ayırmaq: Excuse me, Sorry!, Sorry?",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Küçədə üç nəfər var, hərəsinin başqa işi var.\nHər yazını onu deyəcək adama ver.",
+  "learner_action": "Dörd yazı kartını oxuyur, üçünü səhnədəki adamlara sürüşdürür (biri artıq qalır), sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Excuse me.",
+   "Sorry!",
+   "Sorry?",
+   "No problem."
+  ],
+  "action_result": "'Excuse me.' yol soruşmaq istəyən qızın, 'Sorry!' başqasının ayağına basan oğlanın, 'Sorry?' səs-küydə eşitməyən qadının üstündə balona çevrilir; adamlar hərəkətini tamamlayır.",
+  "new_audio": [],
+  "visual": "mövcud: küçə səhnəsi | yeni: 3 vəziyyət pozu (xəritə tutan qız, ayağa basan oğlan, qulağına əl tutan qadın)",
+  "komek": [],
+  "reason": "Köhnə 'Kim nə dedi?' məna cütləşdirməsidir (qadağan). Oxu saxlanır, fərq səhnədəki vəziyyətlə yoxlanır; 'No problem.' yayındırıcıdır.",
+  "risk": "Pozlar cavabı açıq verməməli, vəziyyəti göstərməlidir. Təsadüfi düz paylama şansı 1/24."
+ },
+ {
+  "id": "u1x_c07",
+  "goal": "Hal sualına halını demək və sualı geri qaytarmaq (I'm fine, thanks. And you?).",
+  "screen": "W1",
+  "mode": "W1.sesli",
+  "skill": "writing",
+  "situation_az": "Kurs yoldaşın İlora sənə səsli mesaj göndərib.\nCavab yaz: halın 😊, sonra onu da soruş.",
+  "learner_action": "Səsli mesajı dinləyir (transkript gizlidir) və yazılı cavab göndərir.",
+  "accepted": [
+   "I'm fine, thanks. And you?",
+   "I'm OK. And you?",
+   "I'm fine. And you?",
+   "I'm OK, thanks. And you?",
+   "Hi! I'm fine, thanks. And you?",
+   "Hello! I'm OK. And you?"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Hello! How are you?",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Mesaj göndərilir, İlora 😊👍 ilə cavab verir; səsli mesajın mətni açılır.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, səsli mesaj görünüşü, İlora avatarı | yeni: yoxdur",
+  "komek": [],
+  "reason": "Mesaj kanalı qalır (yazı). Köhnə 'Hi! How are you?' girl səsində yoxdur, ona görə mövcud 'Hello! How are you?' səsli mesaj kimi işlənir; rejim hissədə müxtəliflik verir.",
+  "risk": "Geri sual yoxdursa → səhv (imtahanda 'Bir hissə qaldı' yoxdur). 'I fine' → səhv (kind be). Səs açılmasa mətn göstərilir."
+ },
+ {
+  "id": "u1x_c08",
+  "goal": "Sənə nəsə gətirəndə üz-üzə təşəkkür etmək (Thank you / Thanks).",
+  "screen": "S1",
+  "mode": "S1.basla",
+  "skill": "speaking",
+  "situation_az": "İşdə İlora masana bir fincan qəhvə qoydu ☕.\nOna nə deyərsən?",
+  "learner_action": "Mikrofonla İloraya qısa söz deyir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "Thank you!",
+   "Thanks!",
+   "Thank you, Ilora!",
+   "Thanks, Ilora!"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "You're welcome.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İlora 'You're welcome.' deyib öz masasına qayıdır.",
+  "new_audio": [],
+  "visual": "mövcud: ofis səhnəsi, İlora kartı, qəhvə ikonu | yeni: yoxdur",
+  "komek": [],
+  "reason": "Köhnə 'Oxu və seç' 3 variantdan təşəkkür seçdirirdi; üz-üzə vəziyyətdir, ona görə Danış → Sən başla (kataloq §4 ümumi qaydası).",
+  "risk": "Bacarıq oxudan danışığa keçir. 'You're welcome.' → səhv (kind reply), 'Please.' → səhv (kind situation)."
+ },
+ {
+  "id": "u1x_c09",
+  "goal": "Yeni tanışlığa 'Nice to meet you' ilə cavab vermək (to sözü də yerində).",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Yeni həmkarınla bu gün tanış oldun.\nO sənə ilk dəfə yazır. Nəzakətlə cavab yaz.",
+  "learner_action": "Həmkarın mesajını oxuyur və tanışlıq cavabını özü yazıb göndərir (söz kafelləri yoxdur).",
+  "accepted": [
+   "Nice to meet you.",
+   "Nice to meet you!",
+   "Hello! Nice to meet you.",
+   "Hi! Nice to meet you!",
+   "Hello! I'm [ad]. Nice to meet you.",
+   "Hi! My name is [ad]. Nice to meet you!"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hello!"
+  ],
+  "action_result": "Mesaj göndərilir, həmkar 'You too!' yazır (yalnız mətn) və 😊 əlavə edir.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, həmkar avatarı | yeni: yoxdur",
+  "komek": [],
+  "reason": "Köhnə tapşırıq söz kafelləri ilə cümlə qurdururdu (qadağan); mesaj kanalı qalır, cümlə özü yazılır.",
+  "risk": "'Nice meet you' → səhv (to çatmır), köhnə exact qaydası 'to'-nu yoxlayırdı. Yalnız 'Hello!' → situasiyaya uyğun deyil. Cavab balonundakı 'You too!' səslənmir."
+ },
+ {
+  "id": "u1x_c10",
+  "goal": "Başa düşmədiyini demək və təkrar xahiş etmək (Sorry? I don't understand. Say that again, please.).",
+  "screen": "S3",
+  "mode": "S3.temir",
+  "skill": "speaking",
+  "situation_az": "Səs-küylü kafedə İlora sənə nəsə deyir.\nAmma sözləri başa düşmürsən.",
+  "learner_action": "İki növbə: 1) İloranın bitişik sözünə başa düşmədiyini deyib təkrar istəyir; 2) aydın təkrardan sonra sualına cavab verir.",
+  "accepted": [
+   "Sorry? I don't understand. Say that again, please.",
+   "I don't understand. Say that again, please.",
+   "Sorry? I don't understand. Again, please.",
+   "My name is [ad].",
+   "I'm [ad].",
+   "Hi! I'm [ad]."
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Hiwhat'syourname?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "What's your name?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Nice to meet you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "1-ci növbədən sonra İlora sualı yavaş və aydın təkrarlayır; 2-ci növbədən sonra 'Nice to meet you!' deyib əl sıxır. Balon mətnləri açılır, bir nəticə yazılır.",
+  "new_audio": [],
+  "visual": "mövcud: kafe səhnəsi, İlora kartı, ChatTimeline | yeni: növbə göstəricisi (S3 ortaq UI)",
+  "komek": [],
+  "reason": "Kataloq §4 'Təkrar istə' qrupunu Mini dialoq → Başa düşmədim rejiminə verir; imtahanda ≤2 növbə. Təmir real nəticə verir: aydın sual gəlir və cavab verilir.",
+  "risk": "Köhnə tapşırıqda danışan ofisiant idi; ofisiant qadın üçün bitişik sətir səsi yoxdur, ona görə mövcud girl 'Hiwhat'syourname?' işlənir (0 yeni səs). Yalnız 'Sorry?' deyilsə imtahanda tam sayılmır (Bir hissə qaldı yoxdur). İmtahanda ≤2 növbə. Proxy: 2 sorğu."
+ },
+ {
+  "id": "u1x_c11",
+  "goal": "Eşidilən sözə uyğun cavab cütünü tanımaq (Thanks → You're welcome, Goodbye → Bye, How are you? → I'm OK).",
+  "screen": "L1",
+  "mode": "L1.kime",
+  "skill": "listening",
+  "situation_az": "Kursda fasilədir, üç yoldaşın sənə nəsə deyir.\nDinlə və hər cavab balonunu düz adama ver.",
+  "learner_action": "Üç yoldaşı ▶ ilə dinləyir (mətn görünmür), üç cavab balonunu onlara sürüşdürür (biri artıq qalır), sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Thanks!",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "How are you?",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "Goodbye!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "You're welcome.",
+   "I'm OK. And you?",
+   "Bye!",
+   "You too."
+  ],
+  "action_result": "Hər balon adamın qarşısında səslənmədən görünür, İlora gülümsəyir, Lamir başını tərpədir, Tessa əl edib gedir. Transkript açılır.",
+  "new_audio": [],
+  "visual": "mövcud: kurs fasiləsi səhnəsi, PersonDot avatarları (İlora, Lamir, Tessa) | yeni: give lövhəsi (L1.kime, ortaq ActEngine)",
+  "komek": [],
+  "reason": "Köhnə 'Cavab cütü' mətn cütləşdirməsi idi; indi stimul səslə gəlir, cavab balonu danışan adama verilir. Oxu → dinləmə (imtahanda dinləmə artmalıdır).",
+  "risk": "Cavab balonları mətndir, ona görə tapşırıq qismən oxudur; stimul gizli səs olduğu üçün dinləmə sayılır. Kart-adam paylaması cütləşdirməyə yaxındır, 'You too.' yayındırıcısı təsadüfi tapmanı azaldır (1/24)."
+ },
+ {
+  "id": "u1x_c12",
+  "goal": "Sürətli danışana yavaş danışmağı nəzakətlə xahiş etmək (More slowly, please.).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Kafedə kassir çox sürətlə danışır.\nSözlərini tuta bilmirsən. Ona nəzakətlə xahiş et.",
+  "learner_action": "Kassirin bitişik sözünü dinləyir və mikrofonla qısa xahiş deyir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "More slowly, please.",
+   "Sorry? More slowly, please.",
+   "Slowly, please.",
+   "Sorry? Slowly, please.",
+   "Sorry? I don't understand. More slowly, please."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hellohowareyou!",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Hello! How are you?",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Kassir gülümsəyib sözünü yavaş və aydın təkrarlayır: 'Hello! How are you?'. Balonların mətni açılır.",
+  "new_audio": [],
+  "visual": "mövcud: kafe kassası səhnəsi, strangerF kartı | yeni: yoxdur",
+  "komek": [],
+  "reason": "Bir replikalı cavabdır (Danış → Cavab ver). Reaksiya sətri mövcuddur, xahişin nəticəsi eşidilir.",
+  "risk": "'Say that again, please.' → situasiyaya uyğun deyil (problem sürətdədir), köhnə variant kimi. Situasiya 'yavaş' sözünü verməməlidir. Proxy olmadan Yoxlanmadı."
+ },
+ {
+  "id": "u1x_c13",
+  "goal": "Mesajla iki iş görmək: təşəkkür etmək və sağollaşmaq.",
+  "screen": "W1",
+  "mode": "W1.iki",
+  "skill": "writing",
+  "situation_az": "Həmkarın bu gün sənə kömək etdi və evə getdi 👋.\nOna iki mesaj yaz.",
+  "learner_action": "Çatda iki ayrı mesaj yazır: birincidə kömək üçün təşəkkür, ikincidə sağollaşma.",
+  "accepted": [
+   "Thank you!",
+   "Thanks!",
+   "Goodbye!",
+   "Bye!",
+   "Thanks! Bye!",
+   "Thank you! Goodbye!"
+  ],
+  "partner_lines": [],
+  "shown_english": [],
+  "action_result": "İki mesaj göndərilir, həmkar 😊 və 👋 ilə cavab verir.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline (thread, pill-lər 18:05/18:06), həmkar avatarı | yeni: yoxdur",
+  "komek": [],
+  "reason": "Köhnə 'İki mesaj yaz' tapşırığı olduğu kimi W1.iki rejiminə keçir (kanal mesajdır).",
+  "risk": "Sahə etiketləri ('Təşəkkür et', 'Sağollaş') köhnə tapşırıqdakı kimi məqsədi adlandırır; ingilis cümləsini vermir. 'Hello!' → situasiyaya uyğun deyil."
+ },
+ {
+  "id": "u1x_c14",
+  "goal": "Tanışlıq söhbətinin ardıcıllığını anlamaq: sual, təkrar xahişi, təkrar sual, cavab.",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Kafedə iki nəfər tanış olur, səs-küy çoxdur.\nHər balonu düz şəkilə qoy.",
+  "learner_action": "Dörd yazı balonunu oxuyur və dörd şəkilli kadra yerləşdirir (yaxınlaşan qadın, qulağına əl tutan kişi, yenidən soruşan qadın, əl sıxan kişi), sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! What's your name?",
+   "Sorry? Say that again, please.",
+   "What's your name?",
+   "My name is Ali. Nice to meet you."
+  ],
+  "action_result": "Balonlar kadrlarda yerləşir, komiks canlanır: kişi qadının əlini sıxır.",
+  "new_audio": [],
+  "visual": "mövcud: kafe səhnəsi | yeni: 4 kadrlıq komiks zolağı (strangerF və strangerM pozları)",
+  "komek": [],
+  "reason": "Köhnə 'Söhbəti sırala' mətni sıralayırdı; indi balonlar hərəkəti göstərən kadrlara yerləşdirilir (yer tapmaq), oxu saxlanır.",
+  "risk": "Kadrlar sözləri yox, vəziyyəti göstərir; 2-ci və 3-cü balonu ayırmaq üçün oxumaq lazımdır. Cavabdan əvvəl səs yoxdur (əks halda dinləmə sayılar). Təsadüfi düz yerləşdirmə 1/24."
+ },
+ {
+  "id": "u1x_c15",
+  "goal": "Üzr istəyənə 'No problem' ilə cavab vermək.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Küçədə bir kişi səhvən sənə toxundu.\nOnu dinlə və cavab ver.",
+  "learner_action": "Kişinin sözünü dinləyir (mətn görünmür) və mikrofonla qısa cavab deyir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "No problem.",
+   "No problem!",
+   "OK! No problem."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "Sorry!",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Kişi rahatlayıb 'Thanks!' deyir və yoluna davam edir.",
+  "new_audio": [],
+  "visual": "mövcud: küçə səhnəsi, strangerM kartı | yeni: yoxdur",
+  "komek": [],
+  "reason": "Köhnə 'Danış: üzrə cavab' üz-üzə bir replikadır, Danış → Cavab ver olaraq qalır; reaksiya sətri əlavə olunur.",
+  "risk": "'Sorry!' → situasiyaya uyğun deyil (üzr istəyən o idi), 'You're welcome.' → səhv (kind reply). Proxy olmadan Yoxlanmadı."
+ }
+]

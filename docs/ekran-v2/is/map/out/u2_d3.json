@@ -1,0 +1,1088 @@
+[
+ {
+  "id": "u2d3a_c02",
+  "goal": "Adını latın hərfləri ilə ingiliscə yazmaq (ə, ş, ç → a, sh, ch), sual mesajına cavab kimi.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Kursun siyahısı ingiliscə yazılır.\nMüəllim sənə mesaj yazdı. Cavab ver.",
+  "learner_action": "Müəllimin mesajını oxuyur, adını latın hərfləri ilə (kafelsiz) yazıb Göndər basır. İstənilən həqiqi və ya uydurma ad qəbuldur.",
+  "accepted": [
+   "Ali",
+   "Aysel",
+   "My name is Ali.",
+   "I'm Aysel.",
+   "Hello! My name is Ali.",
+   "Hi! I'm Aysel."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hello! What's your name?"
+  ],
+  "action_result": "Mesaj gedir, ad kursun siyahısına yeni sətir kimi düşür; müəllim “Thank you!” mətn balonu ilə cavab verir (səssiz).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: kurs siyahısı vərəqi (kodla, bölmə mövzu səhnəsi — qeydiyyat masası)",
+  "komek": [
+   "İpucu: Adında ə, ş, ç varsa, pasportdakı kimi yaz (Ş → SH, Ə → A).",
+   "İlk söz: My",
+   "Söz bankı (U2, fərziyyə Q20): My / name / is / I'm / Hello",
+   "Nümunə və səs: My name is Ali. (strangerM “My name is Ali.” mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Otel resepsiyası sənə mesaj yazdı.\nAdını latın hərfləri ilə yaz.",
+   "accepted": [
+    "Ali",
+    "Aysel",
+    "My name is Ali.",
+    "I'm Aysel.",
+    "Hi! My name is Ali."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! What's your name, please?"
+   ],
+   "change": "adam və yer (kurs müəllimi → otel resepsiyası), başqa mesaj"
+  },
+  "reason": "Köhnə tapşırıq artıq sərbəst yazı idi və mesaj kanalındadır → Yaz, Cavab yaz. Pattern istənilən adı qəbul edir; qrammatika deyil, latın yazılışı məqsəddir.",
+  "risk": "Ad yoxlanmır, yalnız hərf formatı (köhnə pattern saxlanır). Azərbaycan hərfi (ə, ş) yazılsa neytral qeyd: pasportdakı kimi. Mesaj balonları yazıdır, səslənmir (köhnə girl səsi işlənmir)."
+ },
+ {
+  "id": "u2d3a_c04",
+  "goal": "F, L, N, X hərflərinin ingiliscə adını demək (X — “eks”, Azərbaycan “xe” yox).",
+  "screen": "S1",
+  "mode": "S1.sekil",
+  "skill": "speaking",
+  "situation_az": "Dostun telefonla zəng edir, kodu yığmalıdır.\nKod kartı yalnız səndədir, o görmür.\nKodu ona ingiliscə de.",
+  "learner_action": "Kartdakı kodu (F L X) görür, mikrofonla hərfləri ingiliscə oxunuşla bir-bir deyir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "F, L, X.",
+   "F L X",
+   "It's F, L, X."
+  ],
+  "partner_lines": [
+   {
+    "role": "friend",
+    "text": "Hello!",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "F L X"
+  ],
+  "action_result": "Dostun telefon ekranında hərflər bir-bir yığılır (F → L → X), kod açılır, Tessa “Thanks!” deyir.",
+  "new_audio": [],
+  "visual": "mövcud: CallPanel (telefon görünüşü), Tessa avatarı, HoldToTalk | yeni: kod kartı və dostun ekranında yığılan hərflər (kodla)",
+  "komek": [
+   "İpucu: X-i Azərbaycan əlifbasındakı kimi oxuma — kartdakı ingiliscə oxunuşu xatırla.",
+   "İlk söz: F",
+   "Nümunə və səs: F, L, X. (səs: kartın mövcud narrator sətri “F, L, M, N, S, X.”)"
+  ],
+  "review_variant": {
+   "situation_az": "Qonşun telefonla zəng edir, kodu yığmalıdır.\nKod kartı yalnız səndədir, o görmür.\nKodu ona ingiliscə de.",
+   "accepted": [
+    "N, F, M.",
+    "N F M",
+    "It's N, F, M."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Hi!",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "N F M"
+   ],
+   "change": "adam (Tessa → qonşu kişi), fakt (kod F L X → N F M)"
+  },
+  "written_twin": {
+   "mode": "W1.sesli",
+   "situation_az": "Kursdan bir qız səsli mesajla kodu deyir.\nKodu yazıb ona göndər ki, yoxlasın.",
+   "accepted": [
+    "F, X.",
+    "F X",
+    "F X. Is that right?",
+    "F, X. Is that right?"
+   ],
+   "shown_english": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "F, X.",
+     "existing": true
+    }
+   ]
+  },
+  "reason": "Köhnə “Hərfi oxunuşuna qoş” cütləşdirmə idi (Duolingo tipli). Hərfin adını bilmək indi istehsalla yoxlanır: kod yalnız səndədir, tərəf-müqabil görmür → Danış, Şəkildən de. Oxu payı azalır, danışıq artır (U2 hədəfi).",
+  "risk": "Proxy olmadan Yoxlanmadı (yazılı yol açıqdır; yazılı yolda hərfləri yazmaq asandır, bu, oxunuşu yoxlamır). Kartda ingiliscə hərflər görünür (shown_english). fərziyyə Q1 (yazılı əkiz), Q4 (Şəkildən de Danışın rejimidir)."
+ },
+ {
+  "id": "u2d3a_c06",
+  "goal": "Eşidilən M, T, V hərflərini tanıyıb yığmaq (T “ti”, V “vi” fərqi).",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Otel otağında televizorda kanal axtarırsan.\nResepsiya kanalın adını deyir. Hərfləri yığ.",
+  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuz), hərf lövhəsində (M T V N F S) eşitdiyi hərflərə sıra ilə toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "M, T, V.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Televizor həmin kanala keçir, kanal adı ekranda görünür; transkript açılır.",
+  "new_audio": [],
+  "visual": "mövcud: LetterBoard, SoundButton/SlowButton, ResultPanel | yeni: otel otağında televizor (kodla, U2 mövzu səhnəsi — otel)",
+  "komek": [
+   "İpucu: Hərfləri bir-bir dinlə; “ti” ilə “vi”nin əvvəlinə qulaq as.",
+   "Hədəfləri azalt: lövhədə 6 hərfdən 4-ü qalır.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Otel otağında başqa kanal axtarırsan.\nResepsiya kanalın adını deyir. Hərfləri yığ.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "F, X.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "fakt (MTV → F X), lövhə F X S L T V"
+  },
+  "reason": "Köhnə “Hərfləri tut” artıq hərəkət idi; Dinlə və et → Qeyd et (hərf lövhəsi) onu saxlayır və real məqsəd (kanalı açmaq) əlavə edir.",
+  "risk": "Kanal adları (MTV, F X) brend adıdır, yalnız hərf kimi işlənir. fərziyyə Q15 (Mətni göstər)."
+ },
+ {
+  "id": "u2d3a_c08",
+  "goal": "Eşidilən qısaltmada I (“ay”) və D (“di”) hərflərini tanımaq (IT və D I ilə qarışdırmamaq).",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Hava limanında işçi səndən bir kart istəyir.\nPul kisəndə üç kart var. Dinlə və lazım olana toxun.",
+  "learner_action": "İşçinin sözünü dinləyir və pul kisəsindəki üç kartdan (ID, IT, D I yazılı) birinə toxunub Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "ID, please.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "ID",
+   "IT",
+   "D I"
+  ],
+  "action_result": "Kart işçiyə keçir, o “Thank you!” deyir, transkript açılır. IT seçilsə: “T — “ti”, səsdə “di” var.” D I seçilsə: “Hərflərin sırası tərsdir.” (kind hearing).",
+  "new_audio": [],
+  "visual": "mövcud: u2/word-letters-id fonu, SceneSpots | yeni: pul kisəsində 3 kart (kodla)",
+  "komek": [
+   "İpucu: Birinci hərf “ay” oxunur — kartı xatırla.",
+   "Hədəfləri azalt: D I kartı sönür.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Otel otağında pultda üç düymə var.\nResepsiya hansını basmağı deyir. Dinlə və toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "TV.",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "TV",
+    "D V",
+    "T F"
+   ],
+   "change": "yer (hava limanı → otel), fakt (ID → TV)"
+  },
+  "reason": "Köhnə “Dinlə və seç” 3 variantdan seçim idi. Dinlə və et → Tap: eşitdiyin kartı işçiyə verirsən; yayındırıcılar köhnə səhv variantlardır (IT, D I).",
+  "risk": "3 hədəf: təsadüfi tapma 1/3. Kartlardakı IT/D I real sənəd deyil (yalnız hərf yayındırıcısı). fərziyyə Q15."
+ },
+ {
+  "id": "u2d3a_c13",
+  "goal": "Tanış qısaltmanı (TV) şəkildən tanıyıb hərfləri ingiliscə demək.",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Kursda oyun: hər kəs şəklindəki şeyi hərflə deyir.\nƏvvəl yoldaşını dinlə, sonra öz şəklini de.",
+  "learner_action": "Yoldaşın öz kartını deməsini dinləyir, sonra öz kartındakı şəklin (televizor) qısaltmasını mikrofonla hərf-hərf deyir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "T, V.",
+   "TV",
+   "It's T, V.",
+   "It's TV."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "M, T, V.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Great!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Sənin kartın çevrilir, altında hərflər görünür, yoldaş “Great!” deyir və oyun növbəti adama keçir.",
+  "new_audio": [],
+  "visual": "mövcud: u2/word-letters-tv fonu, strangerF avatarı, HoldToTalk | yeni: oyun kartı — televizor şəkli, yazısız (kodla)",
+  "komek": [
+   "İpucu: Bu şeyin adı iki hərfdir — kartları xatırla.",
+   "İlk söz: T",
+   "Nümunə və səs: T, V. (səs: kartın mövcud sətri, narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Kursda oyun: hər kəs şəklindəki şeyi hərflə deyir.\nƏvvəl yoldaşını dinlə, sonra öz şəklini de.",
+   "accepted": [
+    "I, D.",
+    "ID",
+    "It's I, D.",
+    "It's ID."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "TV.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Great!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "fakt (şəkil: televizor → şəxsiyyət vəsiqəsi), yoldaşın kartı (MTV → TV)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Dostun oyunu mesajla davam etdirir.\nSənin şəklində şəxsiyyət vəsiqəsi var. Cavab yaz.",
+   "accepted": [
+    "I, D.",
+    "ID",
+    "It's ID.",
+    "It's I, D."
+   ],
+   "shown_english": [
+    "M, T, V! 😄 And you?"
+   ]
+  },
+  "reason": "Köhnə “Qısaltmanı tamamla” cüt seçimi idi və 3 sətri səslənmirdi (“…” göstərirdi). Danış → Növbə sənindir: başqa adamın başqa qısaltmasını eşidib öz qısaltmanı deyirsən. “…” aradan qalxır, səslənməyən sətirlər işlənmir.",
+  "risk": "Eşidilən “M, T, V.” cavabla eyni deyil (fərziyyə Q7). Şəkil yazısız olmalıdır, yoxsa cavab ekranda olar. Proxy olmadan Yoxlanmadı. fərziyyə Q1."
+ },
+ {
+  "id": "u2d3a_c12",
+  "goal": "E (“i”) ilə I (“ay”) hərflərini eşidib ayırmaq.",
+  "screen": "L1",
+  "mode": "L1.ferq",
+  "skill": "listening",
+  "situation_az": "Qatardasan. Biletində vaqonun hərfi yoxdur.\nElan sənin vaqonunu deyir. Dinlə və vaqona toxun.",
+  "learner_action": "Elanı dinləyir və qatarın üç vaqonundan (I, E, T) birinə toxunub Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "E.",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "I",
+   "E",
+   "T"
+  ],
+  "action_result": "Seçilən vaqonun qapısı açılır, öyrənənin fiquru içəri keçir; transkript açılır. I seçilsə: “I “ay” oxunur, səsdə “i” var.” (kind hearing, focus E/I).",
+  "new_audio": [],
+  "visual": "mövcud: u2/word-letters-ei fonu | yeni: 3 vaqonlu qatar (kodla)",
+  "komek": [
+   "İpucu: Kartı xatırla: hansı hərf “i”, hansı “ay” oxunur?",
+   "Hədəfləri azalt: T vaqonu sönür.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Konsertdəsən. Qapıdakı işçi sənin sıranı deyir.\nDinlə və sıraya toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I.",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "E",
+    "D",
+    "I"
+   ],
+   "change": "yer (qatar → konsert), fakt (E → I)"
+  },
+  "reason": "Köhnə “Cütü ayır” seçim idi. Məqsəd minimal cütdür (E/I) → Dinlə və et, Fərqi eşit: eşitdiyinə görə vaqona girirsən.",
+  "risk": "Fərqi eşit əsasən pool üçündür, burada dərsdə işlənir (kataloq bunu qadağan etmir). 3 hədəf: təsadüfi 1/3. fərziyyə Q15."
+ },
+ {
+  "id": "u2d3b_c03",
+  "goal": "U (“yu”) və A (“ey”) hərflərinin ingiliscə adını demək (Azərbaycan “a” yox).",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Kursda hərf oyunu: hər kəs kartındakı hərfləri deyir.\nƏvvəl yoldaşını dinlə, sonra öz kartını de.",
+  "learner_action": "Yoldaşın kartını (F, X) dinləyir, sonra öz kartındakı USA hərflərini mikrofonla ingiliscə oxunuşla deyir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "U, S, A.",
+   "USA",
+   "It's U, S, A."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "F, X.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Great!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "USA"
+  ],
+  "action_result": "Sənin kartın masanın ortasına keçir, yoldaş “Great!” deyir.",
+  "new_audio": [],
+  "visual": "mövcud: u2/word-letters-usa fonu, strangerF avatarı, HoldToTalk | yeni: oyun kartı USA (kodla)",
+  "komek": [
+   "İpucu: U və A-nı Azərbaycan əlifbasındakı kimi oxuma — kartı xatırla.",
+   "İlk söz: U",
+   "Nümunə və səs: U, S, A. (strangerF “U, S, A.” mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Kursda hərf oyunu: hər kəs kartındakı hərfləri deyir.\nƏvvəl yoldaşını dinlə, sonra öz kartını de.",
+   "accepted": [
+    "J, P, G.",
+    "J P G",
+    "It's J, P, G."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "TV.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Great!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "J P G"
+   ],
+   "change": "fakt (kart USA → J P G: J “cey”, G “ci”, P “pi”), yoldaşın kartı"
+  },
+  "written_twin": {
+   "mode": "W1.sesli",
+   "situation_az": "Kursdan bir qız səsli mesajla kodu deyir.\nKodu yazıb ona göndər ki, yoxlasın.",
+   "accepted": [
+    "U, S, A.",
+    "USA",
+    "USA. Is that right?",
+    "U, S, A. Is that right?"
+   ],
+   "shown_english": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "U, S, A.",
+     "existing": true
+    }
+   ]
+  },
+  "reason": "Köhnə “Hərfi oxunuşuna qoş” cütləşdirmə idi. Kataloq §7: bu hissədə 6-dan 5-i dinləmədir, ikisi başqa ekrana keçməlidir. Hərfin adını demək məqsədi Danış → Növbə sənindir ilə qalır (eşidilən F, X cavabdan fərqlidir).",
+  "risk": "Kartda hərflər görünür: oxunuşu yoxlayan yalnız səsdir, yazılı yolda bu məqsəd zəifləyir. J P G brend deyil, fayl növüdür. fərziyyə Q1, Q7."
+ },
+ {
+  "id": "u2d3b_c05",
+  "goal": "Eşidilən G (“ci”), P (“pi”), S hərflərini tanıyıb yığmaq.",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Taksidəsən. Sürücü telefonunda bir tətbiq açmağı xahiş edir.\nDinlə və tətbiqin adını yığ.",
+  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuz), hərf lövhəsində (G P S A E V) eşitdiyi hərflərə sıra ilə toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "G, P, S.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Telefonda xəritə açılır, transkript görünür.",
+  "new_audio": [],
+  "visual": "mövcud: LetterBoard, u2/word-letters-gps fonu | yeni: telefon ekranında tətbiq axtarışı (kodla)",
+  "komek": [
+   "İpucu: “ci” ilə “pi” səslərinə diqqət et.",
+   "Hədəfləri azalt: lövhədə 6 hərfdən 4-ü qalır.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Hava limanındasan. Tabloda uçuşunu axtarırsan.\nİşçi şəhərin kodunu deyir. Hərfləri yığ.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "L, I, S.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (taksi → hava limanı), fakt (GPS → LIS)"
+  },
+  "reason": "Köhnə “Hərfləri tut” artıq hərəkət idi; Dinlə və et → Qeyd et saxlanır, kontekst real olur.",
+  "risk": "Danışan qadın səsidir, sürücü adı çəkilmir (səs = kimlik: situasiyada qadın sürücü). fərziyyə Q15."
+ },
+ {
+  "id": "u2d3b_c07",
+  "goal": "Elanda J (“cey”) hərfini eşidib G (“ci”) və A (“ey”) ilə qarışdırmamaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Hava limanında üç qapı var.\nElan sənin qapını deyir. Dinlə və qapıya toxun.",
+  "learner_action": "Elanı dinləyir və şəkildəki üç qapıdan (G4, J4, A4) birinə toxunub Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "J, four.",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "G4",
+   "J4",
+   "A4"
+  ],
+  "action_result": "Öyrənənin fiquru seçilən qapıya gedir, qapı yaşıl yanır; transkript açılır. G4 seçilsə: “G — “ci”, səsdə “cey” var.” (kind hearing).",
+  "new_audio": [],
+  "visual": "mövcud: u2/airport-gates səhnəsi, SceneSpots | yeni: yoxdur",
+  "komek": [
+   "İpucu: “ci” ilə “cey”i ayır: sonunda “ey” var, yoxsa yox?",
+   "Hədəfləri azalt: A4 qapısı sönür.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Başqa terminaldasan. Üç qapı var.\nElan sənin qapını deyir. Dinlə və qapıya toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "G, two.",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "J2",
+    "E2",
+    "G2"
+   ],
+   "change": "yer (u2/airport-gates-2), fakt (J4 → G2)"
+  },
+  "reason": "Köhnə “Səhnədə tap” artıq səhnədə toxunma idi, amma variant siyahısı ilə; Dinlə və et → Tap yalnız səhnəni saxlayır.",
+  "risk": "3 hədəf: təsadüfi 1/3. fərziyyə Q15."
+ },
+ {
+  "id": "u2d3b_c17",
+  "goal": "Səsli mesajda D (“di”) hərfini və rəqəmi eşidib yeri yazılı təkrarlamaq və yoxlatmaq.",
+  "screen": "W1",
+  "mode": "W1.sesli",
+  "skill": "writing",
+  "situation_az": "Avtobus şirkəti səsli mesajla sənin yerini deyir.\nYerini yazıb cavab ver ki, yoxlasınlar.",
+  "learner_action": "Səsli mesajı dinləyir (mətn görünmür), yeri (hərf + rəqəm) yazıb geri göndərir; istəsə yoxlama sualı da yazır.",
+  "accepted": [
+   "D7. Is that right?",
+   "D, seven. Is that right?",
+   "D7?",
+   "D7",
+   "D seven. Thank you!",
+   "D7, thanks!",
+   "It's D7. Is that right?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "D, seven.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Cavab gedir, şirkətdən mətn balonu gəlir: “Yes, that's right.” Avtobus sxemində D7 yeri yaşıl yanır.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, səsli mesaj balonu (callKind 'voice'), Field | yeni: kiçik avtobus yer sxemi (kodla)",
+  "komek": [
+   "İpucu: Hərfdən sonra rəqəm gəlir — hərfin ilk səsinə qulaq as.",
+   "İlk söz: D",
+   "Söz bankı (U2, fərziyyə Q20): D7 / C7 / G7 / Is / that / right / ?",
+   "Nümunə və səs: D, seven. Is that right?"
+  ],
+  "review_variant": {
+   "situation_az": "Qatar şirkəti səsli mesajla sənin vaqonunu deyir.\nVaqonu yazıb cavab ver ki, yoxlasınlar.",
+   "accepted": [
+    "B3. Is that right?",
+    "B, three. Is that right?",
+    "B3?",
+    "B3",
+    "B three. Thank you!"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "B, three.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (avtobus → qatar), fakt (D7 → B3)"
+  },
+  "reason": "Kataloq §7: bu hissədə 5 dinləmə var, ikisi Yaz və ya Oxu və et-ə keçməlidir. Yaz → Səsli mesaja yaz: D-ni eşitmək məqsədi qalır (C7/G7 yazılsa səhv), üstəlik D2-nin “Is that right?” yoxlama ifadəsi təkrar olunur.",
+  "risk": "C7 və ya G7 yazılsa: Səhv (kind hearing). “Is that right?” məcburi deyil, yalnız yer yazmaq da düzdür. Səsli mesaj açılmasa mətn görünür (dinləmə yazılmır). Bacarıq dinləmədən yazıya keçir."
+ },
+ {
+  "id": "u2d3b_c11",
+  "goal": "W hərfinin adını (“dabəlyu”) və B, M-i ingiliscə demək (W-ni “ve/vi” deməmək).",
+  "screen": "S1",
+  "mode": "S1.sekil",
+  "skill": "speaking",
+  "situation_az": "Ofisin parkinqində mühafizəçi maşınları qeyd edir.\nMaşınının sənədi səndədir, o görmür.\nMarkanı ona hərf-hərf de.",
+  "learner_action": "Sənəd kartındakı markanı (BMW) görür və mikrofonla hərfləri ingiliscə deyir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "B, M, W.",
+   "BMW",
+   "It's B, M, W.",
+   "It's BMW."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "Hi!",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "BMW"
+  ],
+  "action_result": "Mühafizəçinin dəftərində hərflər bir-bir yazılır, şlaqbaum qalxır, o “Thank you!” deyir.",
+  "new_audio": [],
+  "visual": "mövcud: u2/word-letters-bmw fonu, strangerM avatarı, HoldToTalk | yeni: sənəd kartı və şlaqbaum (kodla, loqosuz)",
+  "komek": [
+   "İpucu: Son hərf üç hecadır — kartı xatırla.",
+   "İlk söz: B",
+   "Nümunə və səs: B, M, W. (strangerF “B, M, W.” mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Taksidəsən. Sürücü tətbiqin adını soruşur.\nTelefon səndədir, o görmür.\nTətbiqin adını ona hərf-hərf de.",
+   "accepted": [
+    "G, P, S.",
+    "GPS",
+    "It's G, P, S.",
+    "It's GPS."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Hi!",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Oh, OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "GPS"
+   ],
+   "change": "yer və adam (parkinq → taksi sürücüsü), fakt (BMW → GPS)"
+  },
+  "written_twin": {
+   "mode": "W1.sesli",
+   "situation_az": "Mühafizəçi səsli mesajla maşının markasını deyir.\nMarkanı yazıb göndər ki, yoxlasın.",
+   "accepted": [
+    "B, M, W.",
+    "BMW",
+    "BMW. Is that right?",
+    "B, M, W. Is that right?"
+   ],
+   "shown_english": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "B, M, W.",
+     "existing": true
+    }
+   ]
+  },
+  "reason": "Kataloq §7: hissədə 5 dinləmə var, ikisi başqa ekrana keçməlidir. W-nin adı məqsəddir: Danış → Şəkildən de ilə W-ni özün deyirsən (köhnə səhv BMV burada “ve” deməkdir). Danışıq artır (U2 hədəfi).",
+  "risk": "Brend adı yalnız hərf kimi, loqosuz. Yazılı yolda “BMW” yazmaq oxunuşu yoxlamır. Yazılı əkizdə səsli mesaj strangerF-dir (mühafizəçi qadın kimi göstərilməlidir, səs = kimlik). fərziyyə Q1, Q4."
+ },
+ {
+  "id": "u2d3b_c15",
+  "goal": "Eşidilən C (“si”) və N hərflərini tanıyıb yığmaq (C-ni “ce” və ya G ilə qarışdırmamaq).",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Otel lobbisində televizorda xəbər kanalı axtarırsan.\nİşçi kanalın adını deyir. Hərfləri yığ.",
+  "learner_action": "Səsi dinləyir, hərf lövhəsində (C N N S G E) eşitdiyi hərflərə sıra ilə toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "C, N, N.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Televizor xəbər kanalına keçir, transkript açılır.",
+  "new_audio": [],
+  "visual": "mövcud: LetterBoard, u2/word-letters-cd fonu | yeni: lobbidə televizor (kodla, c06 ilə eyni otel səhnəsi)",
+  "komek": [
+   "İpucu: “si” ilə “ci” fərqinə qulaq as.",
+   "Hədəfləri azalt: lövhədə 6 hərfdən 4-ü qalır.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Evdə televizorda xəbər kanalı axtarırsan.\nDostun kanalın adını deyir. Hərfləri yığ.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "B, B, C.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (otel → ev), fakt (CNN → BBC)"
+  },
+  "reason": "Köhnə “Hərfləri tut” hərəkət idi; Dinlə və et → Qeyd et saxlanır.",
+  "risk": "Review-da danışan strangerF-dir: situasiyada “dost” adsız qadın olmalıdır (adlı personaj deyil). fərziyyə Q15."
+ },
+ {
+  "id": "u2d3c_c03",
+  "goal": "Səsli hərfləri A, E, I, O, U ingiliscə adı ilə demək (ey, i, ay, ou, yu).",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Kursda hərf oyunu: hər kəs kartındakı hərfləri deyir.\nƏvvəl yoldaşını dinlə, sonra öz kartını de.",
+  "learner_action": "Yoldaşın kartını (I, T) dinləyir, sonra öz kartındakı beş səsli hərfi mikrofonla ingiliscə deyir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "A, E, I, O, U.",
+   "A E I O U"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I, T.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Great!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "A E I O U"
+  ],
+  "action_result": "Kartdakı hər hərf deyildikcə yanır, yoldaş “Great!” deyir.",
+  "new_audio": [],
+  "visual": "mövcud: u2/word-letters-ok fonu, strangerF avatarı, HoldToTalk | yeni: oyun kartı A E I O U (kodla)",
+  "komek": [
+   "İpucu: Azərbaycan oxunuşuna aldanma: E — “i”, I — “ay”.",
+   "İlk söz: A",
+   "Nümunə və səs: A, E, I, O, U. (narrator “A, E, I, O, U.” mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Kursda hərf oyunu: hər kəs kartındakı hərfləri deyir.\nƏvvəl yoldaşını dinlə, sonra öz kartını de.",
+   "accepted": [
+    "G, J, R.",
+    "G J R"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "D, J.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Great!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "G J R"
+   ],
+   "change": "fakt (kart A E I O U → G J R), yoldaşın kartı (IT → DJ)"
+  },
+  "written_twin": {
+   "mode": "W1.sesli",
+   "situation_az": "Yoldaşın səsli mesajla uçuşun kodunu deyir.\nKodu yazıb ona göndər ki, yoxlasın.",
+   "accepted": [
+    "D, O, H.",
+    "D O H",
+    "D O H. Is that right?",
+    "D, O, H. Is that right?"
+   ],
+   "shown_english": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "D, O, H.",
+     "existing": true
+    }
+   ]
+  },
+  "reason": "Köhnə “Dinlə və təkrarla” izolə təkrar idi (qadağandır). Kataloq: “Növbə sənindir” onu əvəz edir — başqa adamın başqa hərflərini eşidirsən, sonra öz kartını deyirsən.",
+  "risk": "Kartda hərflər görünür, məqsəd oxunuşdur, yalnız səs yoxlayır. Eşidilən “I, T.” cavabdan fərqlidir (fərziyyə Q7). O hərfi bu hissənin c02 kartında öyrədilir. fərziyyə Q1."
+ },
+ {
+  "id": "u2d3c_c05",
+  "goal": "Eşidilən H (“eyç”), K, G hərflərini tanıyıb yığmaq.",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Hava limanında bilet maşınındasan.\nİşçi şəhərin kodunu deyir. Hərfləri yığ.",
+  "learner_action": "Səsi dinləyir, hərf lövhəsində (H K G J A E) eşitdiyi hərflərə sıra ilə toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "H, K, G.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Bilet maşınından bilet çıxır, transkript açılır.",
+  "new_audio": [],
+  "visual": "mövcud: LetterBoard, u2/word-letters-hd fonu | yeni: bilet maşını (kodla, U2 mövzu səhnəsi — hava limanı)",
+  "komek": [
+   "İpucu: İlk hərf “aş” deyil.",
+   "Hədəfləri azalt: lövhədə 6 hərfdən 4-ü qalır.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Başqa hava limanında bilet maşınındasan.\nİşçi şəhərin kodunu deyir. Hərfləri yığ.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "D, O, H.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "fakt (HKG → D O H), lövhə D O H A U E"
+  },
+  "reason": "Köhnə “Hərfləri tut” hərəkət idi; Dinlə və et → Qeyd et saxlanır, real məqsəd (bilet) əlavə olunur.",
+  "risk": "Yazılı əkiz c03-də də D O H işlənir (review günü üst-üstə düşə bilər, fərqli tapşırıqdır). fərziyyə Q15."
+ },
+ {
+  "id": "u2d3c_c07",
+  "goal": "Uçuş kodunu (L H R) hərf-hərf ingiliscə demək (R — “ar”, “er” yox).",
+  "screen": "S1",
+  "mode": "S1.sekil",
+  "skill": "speaking",
+  "situation_az": "Dostun telefonla zəng edir, hansı uçuşa mindiyini bilmir.\nBilet səndədir, o görmür.\nKodu ona hərf-hərf de.",
+  "learner_action": "Biletdəki kodu (L H R, London) görür və mikrofonla hərfləri ingiliscə deyir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "L, H, R.",
+   "L H R",
+   "It's L, H, R.",
+   "It's L H R."
+  ],
+  "partner_lines": [
+   {
+    "role": "friend",
+    "text": "Hello!",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "OK! 👍",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "L H R"
+  ],
+  "action_result": "Tessanın telefonunda uçuş tablosu açılır, L H R sətri işıqlanır, o “OK!” deyir.",
+  "new_audio": [],
+  "visual": "mövcud: CallPanel, Tessa avatarı, HoldToTalk | yeni: bilet kartı (L H R, London; kodla)",
+  "komek": [
+   "İpucu: Hər hərfi ayrıca de; son hərf “er” deyil.",
+   "İlk söz: L",
+   "Nümunə və səs: L, H, R. (yeni səs yoxdur: nümunə yalnız mətn, hərf kartlarının mövcud səsləri)"
+  ],
+  "review_variant": {
+   "situation_az": "Taksi sürücüsü hansı uçuşa getdiyini bilmir.\nBilet səndədir, o görmür.\nKodu ona hərf-hərf de.",
+   "accepted": [
+    "J, F, K.",
+    "J F K",
+    "It's J, F, K.",
+    "It's J F K."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Hi!",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Oh, OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "J F K"
+   ],
+   "change": "adam və yer (Tessa telefonda → taksi sürücüsü), fakt (L H R → J F K)"
+  },
+  "written_twin": {
+   "mode": "W1.sesli",
+   "situation_az": "Dostun səsli mesajla uçuşunun kodunu deyir.\nKodu yazıb ona göndər ki, yoxlasın.",
+   "accepted": [
+    "J, F, K.",
+    "J F K",
+    "J F K. Is that right?",
+    "J, F, K. Is that right?"
+   ],
+   "shown_english": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "J, F, K.",
+     "existing": true
+    }
+   ]
+  },
+  "reason": "Köhnə “Kodu de” artıq danışıq idi. Kod yalnız biletdədir, tərəf-müqabil görmür → Danış, Şəkildən de.",
+  "risk": "Yazılı əkizdə səsli mesaj strangerF-dir, ona görə “dost” adsız qadındır (Tessa deyil). Nümunə üçün səs yoxdur (yeni səs yazılmır). Proxy olmadan Yoxlanmadı. fərziyyə Q1, Q4."
+ },
+ {
+  "id": "u2d3c_c09",
+  "goal": "Tablodakı üç uçuşdan eşidilən kodu (G-Y-D, Bakı) tanımaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Tabloda üç uçuş var.\nElan birini deyir. Dinlə və həmin uçuşa toxun.",
+  "learner_action": "Elanı dinləyir və tablodakı üç sətirdən (J F K, G Y D, I S T) birinə toxunub Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "G, Y, D.",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "J F K",
+   "G Y D",
+   "I S T"
+  ],
+  "action_result": "Seçilən sətir yanıb-sönür, öyrənənin fiquru həmin qapıya yönəlir; transkript açılır.",
+  "new_audio": [],
+  "visual": "mövcud: u2/airport-board səhnəsi, SceneSpots | yeni: yoxdur",
+  "komek": [
+   "İpucu: Üç hərfin hər birinə ayrıca qulaq as.",
+   "Hədəfləri azalt: I S T sətri sönür.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Başqa tabloda üç uçuş var.\nElan birini deyir. Dinlə və həmin uçuşa toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Z, A, G.",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "Z A G",
+    "G V A",
+    "C D G"
+   ],
+   "change": "yer (u2/airport-board-2), fakt (G Y D → Z A G)"
+  },
+  "reason": "Köhnə “Səhnədə tap” səhnə + variant siyahısı idi; Dinlə və et → Tap yalnız tablonu saxlayır.",
+  "risk": "Tablodakı şəhər adları azərbaycanca yazılır (Bakı, Nyu-York) — cavabı vermir, çünki kodu eşitmək lazımdır. 3 hədəf: 1/3. fərziyyə Q15."
+ },
+ {
+  "id": "u2d3c_c11",
+  "goal": "Adını deyib, başa düşülmədikdə onu ingiliscə hərf-hərf demək.",
+  "screen": "S3",
+  "mode": "S3.budaq",
+  "skill": "speaking",
+  "situation_az": "Kursda müəllim adını siyahıya yazır.\nAdın ona yad gəlir.",
+  "learner_action": "Müəllimin sualına adını deyir; o başa düşməyəndə adını hərf-hərf deyir. Hərflərlə dərhal cavab versə, söhbət bir növbədə bitir.",
+  "accepted": [
+   "My name is Ali.",
+   "I'm Ali.",
+   "It's Ali.",
+   "Ali.",
+   "A, L, I.",
+   "It's A-L-I.",
+   "My name is Ali. A, L, I."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "What's your name?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Sorry? Say that again, please.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "OK, thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "1-ci növbə: ad deyilir → müəllim “Sorry? Say that again, please.” 2-ci növbə: hərflər deyilir → siyahıda ad hərf-hərf yazılır, “OK, thank you!”. Hərflər 1-ci növbədə deyilsə, birbaşa bağlanış.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline/LiveChat, strangerF avatarı, HoldToTalk | yeni: növbə göstəricisi, siyahı vərəqi (kodla)",
+  "komek": [
+   "İpucu: Adının hər hərfini ingiliscə oxunuşla, ayrı-ayrı de (Ş → SH, Ə → A).",
+   "İlk söz: My (1-ci növbə) / adının ilk hərfi (2-ci növbə)",
+   "Nümunə və səs: It's A-L-I. (yeni səs yoxdur, nümunə mətn)"
+  ],
+  "review_variant": {
+   "situation_az": "Qeydiyyat masasında işçi adını yazır.\nAdın ona yad gəlir.",
+   "accepted": [
+    "My name is Ali.",
+    "I'm Ali.",
+    "Ali.",
+    "A, L, I.",
+    "It's A-L-I."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Hi! What's your name?",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Sorry? Say that again, please.",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam və yer (kurs müəllimi qadın → qeydiyyat işçisi kişi)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kurs müəllimi adını mesajla soruşur.\nAdın səhv yazılmasın deyə onu hərf-hərf yaz.",
+   "accepted": [
+    "A-L-I",
+    "It's A-L-I.",
+    "My name is Ali. A-L-I.",
+    "A, L, I."
+   ],
+   "shown_english": [
+    "Hello! What's your name?"
+   ]
+  },
+  "reason": "Köhnə “Adını hərf-hərf de” bir replika idi. Hissədə S1 artıq 2 dəfədir; real anda hərf-hərf demək anlaşılmazlıqdan sonra gəlir → Mini dialoq, Budaqlanan söhbət (2 növbə, mövcud səslər).",
+  "risk": "Öz adı: istənilən ad qəbul olunur (köhnə pattern). “Say that again, please.” U1 D7-də öyrədilib. Proxy limiti: 2 sorğu. Mini dialoq hissədə 1-dir. fərziyyə Q1."
+ },
+ {
+  "id": "u2d3c_c12",
+  "goal": "Q (“kyu”) və Z (“zi”) hərflərini eşidib K və S ilə qarışdırmamaq.",
+  "screen": "L1",
+  "mode": "L1.kime",
+  "skill": "listening",
+  "situation_az": "Kassada üç nəfər növbədədir, hər birinin biletində kod var.\nKassir kodu deyir. Çeki həmin adama ver.",
+  "learner_action": "Elanı dinləyir və çeki üç adamdan (Q Z, K Z, Q S biletli) birinə sürüşdürüb Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Q, Z.",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Q Z",
+   "K Z",
+   "Q S"
+  ],
+  "action_result": "Çek adama keçir, o başını tərpədir; transkript açılır. K Z seçilsə: “K “key” oxunur, səsdə “kyu” var.” (kind hearing).",
+  "new_audio": [],
+  "visual": "mövcud: PersonDot, SoundButton/SlowButton | yeni: kassa növbəsi və bilet nişanları (kodla), give lövhəsi",
+  "komek": [
+   "İpucu: Birinci hərf “kyu”, ikinci “zi” kimi səslənir.",
+   "Hədəfləri azalt: Q S adamı sönür.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Hava limanında üç nəfər pasportunu gözləyir.\nİşçi qapının hərfini deyir. Pasportu həmin adama ver.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "J.",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "G",
+    "J",
+    "Z"
+   ],
+   "change": "yer (kassa → hava limanı), fakt (Q Z → J)"
+  },
+  "reason": "Köhnə “Dinlə və seç” seçim idi. Dinlə və et → Kimə?: eşitdiyin koda görə çeki adama verirsən; hissədə Tap və Qeyd et artıq var.",
+  "risk": "3 hədəf: təsadüfi 1/3. give lövhəsi yeni koddur. fərziyyə Q15."
+ }
+]

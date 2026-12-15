@@ -1,0 +1,556 @@
+[
+ {
+  "id": "u3d6_c03",
+  "goal": "Where do you live? sualını eşidib onun haradan olmağı yox, harada yaşamağı soruşduğunu anlamaq (yeni söz live).",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Kafedə yeni tanışla oturmusan. O sənə sual verir.\nCavab üçün hansı kartın lazımdır? Ona toxun.",
+  "learner_action": "Sualı dinləyir (təkrar və Yavaş pulsuz), masadakı 4 ikon kartından birinə toxunur: ad nişanı, bayraqlı pasport, şəhər və ev ikonu, yaş tortu. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Where do you live?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "OK, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: şəhər-ev kartı tanışa sürüşür, transkript açılır, tanış deyir: “OK, thanks!”. Pasport seçilsə → kind hearing (“Haradan olduğunu soruşsaydı, from deyərdi”); ad nişanı → kind hearing (“Ad üçün name deyilir”).",
+  "new_audio": [],
+  "visual": "mövcud: AudioPanel, SoundButton, SlowButton, ResultPanel, PersonDot | yeni: U3 kafe səhnəsində 4 ikon kartı (ad nişanı, pasport, şəhər-ev, tort), kodla",
+  "komek": [
+   "İpucu: Sualın sonundakı yeni sözə qulaq as.",
+   "Hədəfləri azalt: 4 kartdan 2-si qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Şəhər turu avtobusunda bələdçi səninlə tanış olur.\nCavab üçün hansı kartın lazımdır? Ona toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Nice to meet you! Where do you live?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "OK, thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (kafe → tur avtobusu), adam (yeni tanış → bələdçi), sual uzanır (Nice to meet you! əlavə)"
+  },
+  "reason": "Köhnə tapşırıq 3 azərbaycanca məna variantından seçim idi (Duolingo tipi). İndi sual eşidilir və öyrənən cavab üçün lazım olan kartı göstərir: live sözünü from və name-dən ayırır. Dinləmə qalır.",
+  "risk": "Ikon kartları məna variantına bənzəməməlidir: üzərində yazı yoxdur, yalnız əşya. Təsadüfi düz 1/4. Yaş tortu yayındırıcıdır (How old are you? U2-də öyrədilib)."
+ },
+ {
+  "id": "u3d6_c05",
+  "goal": "Where do you live? sualına I live in + şəhər ilə səslə cavab vermək (şəhərdən əvvəl in).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Kafedə yeni tanış sənə sual verir.\nOna cavab ver.",
+  "learner_action": "Tanışın sualını dinləyir və mikrofonla öz şəhərini deyir (və ya “Yazaraq cavab ver”).",
+  "accepted": [
+   "I live in Baku.",
+   "I live in Baku. And you?",
+   "I live in London."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Where do you live?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: tanış gülümsəyir: “Nice!”. “I live at Baku.” → kind preposition; “I'm live in Baku.” → kind be; “I'm from Baku.” → Situasiyaya uyğun deyil (haradan yox, harada yaşadığını soruşur).",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, VoiceOrb, SituationCard, ResultPanel | yeni: “Özünü dinlə” paneli, U3 kafe fonu",
+  "komek": [
+   "İpucu: Azərbaycancada “-da” şəkilçidir, ingiliscə şəhərdən əvvəl ayrıca söz gəlir.",
+   "İlk söz: I",
+   "Nümunə və səs: I live in Baku. (strangerF)"
+  ],
+  "review_variant": {
+   "situation_az": "Şəhər turu avtobusunda bələdçi hər kəsdən soruşur.\nOna cavab ver.",
+   "accepted": [
+    "I live in Baku.",
+    "I live in London.",
+    "I live in Baku. And you?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "And you? Where do you live?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "OK, thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (kafe → avtobus), adam (tanış → bələdçi)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kursdakı yeni tanış çatda yazır.\nOna cavab yaz.",
+   "accepted": [
+    "I live in Baku.",
+    "I live in Baku. And you?",
+    "I live in London."
+   ],
+   "shown_english": [
+    "Hello! I live in London. Where do you live?"
+   ]
+  },
+  "reason": "Üz-üzə sual var, ona görə cavab səslə verilir. Köhnə səsli tapşırıq S1 Cavab ver-ə olduğu kimi keçir; istənilən şəhər qəbuldur.",
+  "risk": "Proxy olmadan cavab Yoxlanmadı olur (fərziyyə Q2); yazılı yol var. Yazılı əkiz fərziyyə Q1. Qəbul siyahısı istənilən şəhəri pattern ilə qəbul edir (köhnə rule); here burada hələ öyrədilməyib (d6 2-ci hissə)."
+ },
+ {
+  "id": "u3d6_c15",
+  "goal": "Where do you live? sualını do ilə özü qurmaq (are yox) və cavabdan istifadə etmək.",
+  "screen": "S2",
+  "mode": "S2.sec",
+  "skill": "speaking",
+  "situation_az": "Klub hər qonağın şəklini yaşadığı şəhərə taxır.\nYeni tanış haradan olduğunu deyir.\nSoruş və şəklini xəritəyə tax.",
+  "learner_action": "Tanışın salamını dinləyir, mikrofonla ondan soruşur, cavabı eşidib onun şəklini xəritədə 4 şəhərdən birinə taxır.",
+  "accepted": [
+   "Where do you live?",
+   "And where do you live?",
+   "Nice! Where do you live?",
+   "Nice to meet you! Where do you live?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hi! I'm from Istanbul.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "I live in Baku.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "I live in London.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Baku",
+   "London",
+   "Istanbul",
+   "Berlin"
+  ],
+  "action_result": "Sual yazılır. Tanış sirr variantından cavab verir (“I live in Baku.” və ya “I live in London.”). Şəkil düz şəhərə taxılır, transkript açılır, tanış: “Thanks!”. İstanbula taxmaq → boz panel (“Bir də dinlə”: from ≠ live). “Where are you live?” → kind do; “Where are you from?” → Situasiyaya uyğun deyil (bunu artıq dedi).",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, PhotoCard, ResultPanel | yeni: gizli kart skeleti, U3 dil klubunun xəritəsi (4 şəhər nişanı), kodla",
+  "komek": [
+   "İpucu: Bu dərsin ilk sualını xatırla: are yox, başqa kiçik söz.",
+   "İlk söz: Where",
+   "Nümunə və səs: Where do you live? (strangerF)"
+  ],
+  "review_variant": {
+   "situation_az": "Hosteldə hər qonağın şəkli yaşadığı şəhərə taxılır.\nYeni qonaq haradan olduğunu deyir.\nSoruş və şəklini xəritəyə tax.",
+   "accepted": [
+    "Where do you live?",
+    "And where do you live?",
+    "Nice! Where do you live?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Hi! I'm from Georgia.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "I live in London.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "I live in Baku.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "Baku",
+    "London",
+    "Tbilisi",
+    "Berlin"
+   ],
+   "change": "yer (klub → hostel), adam, fakt (İstanbul → Gürcüstan; sirr fərqli seed)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Yeni tanış çatda haradan olduğunu yazdı.\nBəs indi harada yaşayır? Ondan soruş.",
+   "accepted": [
+    "Where do you live?",
+    "And where do you live?",
+    "Nice! Where do you live?"
+   ],
+   "shown_english": [
+    "Hi! I'm from Istanbul."
+   ]
+  },
+  "reason": "Köhnə tapşırıq kafellərlə sual qururdu (Duolingo tipi). Sual real boşluğa çevrildi: cavabı bilmək üçün soruşmalısan, sonra şəkli taxırsan. Danışıq payı artır (U3 hədəfi 37).",
+  "risk": "Bacarıq yazıdan danışığa keçir; köhnə yazılı məqsəd yazılı əkizdə qalır (fərziyyə Q1). Proxy olmadan sual Yoxlanmadı ola bilər (Q2), hərəkət davam edir. Sirr yalnız adsız tanışdadır (Q8). Tbilisi/Berlin xəritə nişanıdır."
+ },
+ {
+  "id": "u3d6_c14",
+  "goal": "Şəhərdən əvvəl in sözünü işlətmək: I live in Baku. (in-siz və ya at ilə yox).",
+  "screen": "W1",
+  "mode": "W1.qaralama",
+  "skill": "writing",
+  "situation_az": "Lamir yeni tanışa cavab yazıb.\nGöndərməzdən əvvəl səndən yoxlamağı xahiş edir.\nSəhvi düzəlt və göndər.",
+  "learner_action": "Qaralamanı oxuyur, sahədə səhvi düzəldir və Göndər basır.",
+  "accepted": [
+   "I live in Baku.",
+   "Hi! I live in Baku."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hello! Where do you live?",
+   "I live Baku."
+  ],
+  "action_result": "Düz: Lamirin mesajı göndərilir, tanışın cavab balonu gəlir: “Nice!”. Qaralamanı dəyişmədən göndərmək → kind preposition; “I live at Baku.” → kind preposition.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: draft sahəsi (qaralama kartı)",
+  "komek": [
+   "İpucu: Azərbaycancada “-da” şəhərə qoşulur, ingiliscə şəhərdən əvvəl ayrıca söz gəlir.",
+   "İlk söz: I live",
+   "Nümunə və səs: I live in Baku. (strangerF)"
+  ],
+  "review_variant": {
+   "situation_az": "Turist qadın dostuna mesaj yazıb.\nGöndərməzdən əvvəl səndən yoxlamağı xahiş edir.\nSəhvi düzəlt və göndər.",
+   "accepted": [
+    "I live in London.",
+    "Hi! I live in London."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! Where do you live?",
+    "I live London."
+   ],
+   "change": "adam (Lamir → turist), fakt (Baku → London)"
+  },
+  "reason": "Köhnə tapşırıq 3 variantdan bir boşluq seçirdi (qadağandır). Məqsəd (in) Qaralamanı düzəlt-də qalır: öyrənən in-i özü yazır. Oxu payı azalır, yazı artır.",
+  "risk": "Fərziyyə Q9 (U3+ dərsdə ≤1 qaralama; d6-da yeganədir). Bacarıq oxudan yazıya keçir. Qaralama səslənmir (narrator-un “I live Baku.” faylı işlədilmir)."
+ },
+ {
+  "id": "u3d6_c16",
+  "goal": "Mesajla harada yaşadığını yazmaq: I live in + şəhər.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Kursdan yeni tanış çatda yazır.\nOna cavab yaz.",
+  "learner_action": "Mesajı oxuyur, sahəyə öz şəhərini yazır və Göndər basır.",
+  "accepted": [
+   "I live in Baku.",
+   "I live in Baku. And you?",
+   "Hi! I live in Baku.",
+   "I live in London."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! Where do you live?"
+  ],
+  "action_result": "Düz: cavab balonu gəlir: “Nice!”. “I live at Baku.” → kind preposition; “I'm live in Baku.” → kind be; “I'm from Baku.” → Situasiyaya uyğun deyil.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: “-da” ingiliscə şəhərdən əvvəl ayrıca gəlir.",
+   "İlk söz: I",
+   "Nümunə və səs: I live in Baku. (strangerF)"
+  ],
+  "review_variant": {
+   "situation_az": "Şəhər turunun qrup çatında bələdçi hər kəsə yazır.\nOna cavab yaz.",
+   "accepted": [
+    "I live in Baku.",
+    "I live in London.",
+    "Hello! I live in Baku."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hello! Where do you live?"
+   ],
+   "change": "adam (tanış → bələdçi), yer (kurs çatı → tur çatı)"
+  },
+  "reason": "Mesaj kanalıdır, ona görə Yaz qalır. Köhnə tapşırıq artıq sərbəst yazı idi, W1 Cavab yaz-a olduğu kimi keçir.",
+  "risk": "c14 ilə eyni ifadə; burada öz şəhəri pattern ilə qəbul olunur (köhnə rule). Ardıcıl 2 klaviatura (c14, c16), hədd daxilində."
+ },
+ {
+  "id": "u3d6_c07",
+  "goal": "from (haradan) ilə live (harada yaşayır) fərqini oxuyub ayırmaq.",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Dil klubunun kafesində divarda xəritə var.\nHər qeydi oxu və onu yazanın yaşadığı yerə bərkit.",
+  "learner_action": "3 qeydi oxuyur və hər birini xəritədəki 4 bayraqdan birinə sürüşdürür, sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "I'm from Turkey. I live in Baku.",
+   "I live in Georgia.",
+   "I'm from Baku. I live in Russia."
+  ],
+  "action_result": "Düz: qeydlər Azərbaycan (Bakı), Gürcüstan və Rusiyaya bərkiyir. Birinci qeyd Türkiyəyə qoyulsa → kind meaning (“from — haradan, live — harada yaşayır”).",
+  "new_audio": [],
+  "visual": "mövcud: ScenePlaceBoard, ResultPanel | yeni: U3 dil klubunun xəritəsi (mövzu səhnəsi), kodla bayraq nişanları",
+  "komek": [
+   "İpucu: from — haradan, live — harada yaşayır.",
+   "Hədəfləri azalt: yayındırıcı bayraq (Türkiyə) gizlənir.",
+   "Açar sözün mənası: live — yaşamaq."
+  ],
+  "review_variant": {
+   "situation_az": "Şəhər turu avtobusunda bələdçi xəritə göstərir.\nHər qeydi oxu və onu yazanın yaşadığı yerə bərkit.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "I'm from France. I live in Baku.",
+    "I live in Germany.",
+    "I'm from Baku. I live in the UK."
+   ],
+   "change": "yer (kafe → avtobus), fakt (ölkələr: France/Germany/the UK)"
+  },
+  "reason": "Köhnə “Kim nə dedi?” tərcümə cütləşdirmə idi (Duolingo tipi). Kataloq nümunəsi kimi R1 Hara: qeydi oxuyub adamın yaşadığı yerə bərkidirsən, from ilə live-ı ayırmalısan.",
+  "risk": "Təsadüfi düz 1/24. Qeydlərdə but yoxdur (c08-dən sonra öyrədilir). Oxu qalır."
+ },
+ {
+  "id": "u3d6_c09",
+  "goal": "Haradan olduğunu və harada yaşadığını but ilə bir cümlədə birləşdirib yazmaq.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Kafedəki tanış yazır. Rol kartında sənin iki faktın var.\nHər ikisini bir cümlədə yaz.",
+  "learner_action": "Rol kartına baxır (Gürcüstan bayrağı və Tbilisi; Bakıda ev ikonu), mesaja bir cümləlik cavab yazır və Göndər basır.",
+  "accepted": [
+   "I'm from Tbilisi, but I live in Baku.",
+   "I'm from Georgia, but I live in Baku.",
+   "I am from Tbilisi, but I live in Baku.",
+   "I'm from Tbilisi but I live in Baku."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! Where are you from?"
+  ],
+  "action_result": "Düz: tanışın cavab balonu: “Really? Nice!”. “and I live” → kind meaning (burada “amma” lazımdır); “live at” → kind preposition; “I'm live” → kind be; yalnız birinci fakt → Bir hissə qaldı (harada yaşadığını da yaz).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel, PhotoCard | yeni: rol kartı (bayraq + şəhər-ev ikonu), kodla",
+  "komek": [
+   "İpucu: İki fakt bir-birinə ziddir: əvvəl haradan, sonra “amma”, sonra harada yaşadığın.",
+   "İlk söz: I'm from",
+   "Nümunə və səs: I'm from Georgia, but I live in Baku. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Londondakı kursun çatında yeni üzv yazır.\nRol kartında sənin iki faktın var.\nHər ikisini bir cümlədə yaz.",
+   "accepted": [
+    "I'm from Baku, but I live in London.",
+    "I am from Baku, but I live in London.",
+    "I'm from Azerbaijan, but I live in London."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hello! Where are you from?"
+   ],
+   "change": "fakt (Tbilisi/Bakı → Bakı/London), adam, yer"
+  },
+  "reason": "Köhnə tapşırıq kafellərlə cümlə qururdu. Mesaj kanalı saxlanır, kafelsiz Cavab yaz olur; faktlar rol kartında ikonla verilir, cümlə tərcümə olunmur.",
+  "risk": "Rol kartı faktları ikonla verir; Tbilisi adı kartda yazılmır (bayraq). Bir hissə qaldı W1 üçün isMissingPart genişlənməsini istəyir (mexanika §3.6)."
+ },
+ {
+  "id": "u3d6_c11",
+  "goal": "here sözünü anlamaq: “I live here” = danışanın olduğu şəhərdə (Bakıda) yaşayır.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Bakıda şəhər turu avtobusundasan. Yanında qadın var.\nO özü haqqında danışır.\nO harada yaşayır? Xəritədə toxun.",
+  "learner_action": "Qadının sözlərini dinləyir (təkrar və Yavaş pulsuz), xəritədə 4 bayraqdan birinə toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I'm from Turkey, but I live here.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Really? Nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: Azərbaycan (Bakı) nişanı yanır, transkript açılır. Türkiyə seçilsə → kind hearing (“from — haradan; here — burada, yəni Bakıda”).",
+  "new_audio": [],
+  "visual": "mövcud: CountryMap, AudioPanel, SoundButton, SlowButton, ResultPanel | yeni: avtobus pəncərəsi fonu, kodla bayraq nişanları",
+  "komek": [
+   "İpucu: Avtobus hansı şəhərdədir? Qadın indi haradadır?",
+   "Hədəfləri azalt: 4 bayraqdan 2-si qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Tbilisidə kafedəsən.\nYeni tanış kişi özü haqqında danışır.\nO harada yaşayır? Xəritədə toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "I'm from Germany, but I live here.",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Really? Nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (Bakı → Tbilisi), adam (qadın → kişi), fakt (Turkey → Germany)"
+  },
+  "reason": "Köhnə tapşırıq 3 variantdan boşluq seçirdi (qadağandır). Səs artıq var: öyrənən eşidib qadının yaşadığı yeri xəritədə göstərir, here-i kontekstdən anlayır. Oxudan dinləməyə keçir (U3 dinləmə hədəfi 29).",
+  "risk": "Bacarıq oxudan dinləməyə keçir. Reaksiya “Really? Nice!” transkriptdən sonra səslənir; lazım deyilsə çıxarıla bilər. Təsadüfi düz 1/4."
+ },
+ {
+  "id": "u3d6_c12",
+  "goal": "Özün haqqında haradan olduğunu və harada yaşadığını bir cavabda demək (but ilə və ya iki cümlə).",
+  "screen": "S1",
+  "mode": "S1.ozun",
+  "skill": "speaking",
+  "situation_az": "Şəhər turu avtobusunda bələdçi səninlə tanış olur.\nOnun iki sualına bir cavabda cavab ver.",
+  "learner_action": "Bələdçinin sualını dinləyir və mikrofonla öz həqiqi və ya uydurma məlumatını iki hissədə deyir (və ya “Yazaraq cavab ver”).",
+  "accepted": [
+   "I'm from Azerbaijan. I live in Baku.",
+   "I'm from Baku, but I live in London.",
+   "I'm from Georgia, but I live here.",
+   "I'm from Baku. I live here.",
+   "I'm from Turkey, but I live in Baku."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Where are you from? And where do you live?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Nice to meet you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: bələdçi: “Nice to meet you!”. Yalnız bir hissə deyilsə → Bir hissə qaldı (o biri sualı da cavabla). “I from” → kind be; “from Azerbaijani” → kind meaning; “live at” → kind preposition.",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, VoiceOrb, SituationCard, ResultPanel | yeni: “Özünü dinlə” paneli, avtobus fonu",
+  "komek": [
+   "İpucu: İki hissə: əvvəl haradan olduğun, sonra harada yaşadığın.",
+   "İlk söz: I'm from",
+   "Nümunə və səs: I'm from Georgia, but I live in Baku. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə yeni tanış qadın özü haqqında danışır.\nSonra səndən soruşur. Cavab ver.",
+   "accepted": [
+    "I'm from Azerbaijan. I live in Baku.",
+    "I'm from Baku, but I live in London.",
+    "I'm from Baku. I live here."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I'm from England, but I live here. And you?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Really? Nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (avtobus → kafe), adam (bələdçi → tanış), sual “And you?” ilə gəlir"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Tur qrupunun çatında bələdçi yeni üzvə yazır.\nOnun iki sualına bir mesajda cavab ver.",
+   "accepted": [
+    "I'm from Azerbaijan. I live in Baku.",
+    "I'm from Baku, but I live in London.",
+    "I'm from Baku. I live here."
+   ],
+   "shown_english": [
+    "Where are you from? And where do you live?"
+   ]
+  },
+  "reason": "Üz-üzə, öz məlumatı: S1 Özün haqqında. Köhnə səsli tapşırıq olduğu kimi keçir, iki hissəli cavab Bir hissə qaldı ilə idarə olunur.",
+  "risk": "Proxy olmadan Yoxlanmadı (Q2); yazılı əkiz Q1. Həqiqi və ya uydurma dəyər qəbuldur; Azərbaycan şəhəri yalnız Baku. but məcburi deyil (köhnə pattern)."
+ },
+ {
+  "id": "u3d6_c13",
+  "goal": "Çatda iki sual yazmaq: Where are you from? və Where do you live? (are və do fərqi).",
+  "screen": "W1",
+  "mode": "W1.iki",
+  "skill": "writing",
+  "situation_az": "Yeni tanış çatda salam yazdı.\nOnun vətənini və indiki şəhərini bilmək istəyirsən.\nİki mesajla soruş.",
+  "learner_action": "İki sahəyə iki ayrı sual yazır və Göndər basır.",
+  "accepted": [
+   "Where are you from?",
+   "Where do you live?",
+   "Hi! Where are you from?",
+   "And where do you live?",
+   "What country are you from?"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi!"
+  ],
+  "action_result": "Düz: hər iki mesaj göndərilir, tanış emoji ilə cavab verir (😊, 👍). “Where are you live?” → kind do; “Where you from?” → kind be; bir sahə boşdursa: “İkinci mesajı da yaz.”",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, TwoTask fields + thread, EmojiKeys, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Birinci sualda are, ikincidə do işlənir.",
+   "İlk söz: Where",
+   "Nümunə və səs: Where are you from? Where do you live? (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Şəhər turunun qrup çatına yeni üzv qoşuldu.\nOnun indiki şəhərini və vətənini bilmək istəyirsən.\nİki mesajla soruş: əvvəl şəhər.",
+   "accepted": [
+    "Where do you live?",
+    "Where are you from?",
+    "Hi! Where do you live?",
+    "What country are you from?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi!"
+   ],
+   "change": "yer (çat → tur qrupu), sıra (əvvəl live, sonra from)"
+  },
+  "reason": "Mesaj kanalı, iki sual: W1 İki mesaj. Köhnə “İki mesaj yaz” onsuz da sərbəst yazı idi, olduğu kimi qalır.",
+  "risk": "Emoji cavablar səslənmir. “What city are you from?” birinci sahədə də qəbul oluna bilər (from niyyəti)."
+ }
+]

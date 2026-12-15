@@ -1,0 +1,583 @@
+[
+ {
+  "id": "d6_c02",
+  "goal": "Keçən dərslərin ifadələrini (Thank you!, You're welcome., How are you?) eşidib funksiyasına görə ayırmaq (Dərs 4–5 spiralı).",
+  "screen": "L1",
+  "mode": "L1.kime",
+  "skill": "listening",
+  "situation_az": "Kursda bir dost o birinə kitab verdi.\nÜçüncü dost sənə yaxınlaşır.\nDinlə: 📕 kitabı alana, 👋 səndən soruşana ver.",
+  "learner_action": "Üç dostun ▶ düyməsinə basıb hər birini dinləyir (təkrar və Yavaş pulsuzdur), 📕 və 👋 kartlarını adamlara sürüşdürür (biri boş qalır), sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Thank you!",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "You're welcome.",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "How are you?",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "📕 İloranın əlinə, 👋 Tessaya keçir; transkript açılır, Tessa cavab gözləyirmiş kimi gülümsəyir. 📕 Lamirə verilsə: Səhv (kind hearing), izah: You're welcome təşəkkürə cavabdır, kitabı verən odur. 👋 başqasına verilsə: Səhv (kind hearing): How are you? halını soruşan sualdır.",
+  "new_audio": [],
+  "visual": "mövcud: d5/d6 kurs fonu, İlora, Lamir, Tessa avatarları, PersonDot | yeni: give lövhəsi (2 kart, 3 adam; ortaq ActEngine)",
+  "komek": [
+   "İpucu: Kitabı alan təşəkkür edir, verən ona cavab verir.",
+   "Hədəfləri azalt: Lamir sönür, iki adam qalır.",
+   "Mətni göstər: üç sətrin mətni açılır."
+  ],
+  "review_variant": {
+   "screen": "L1",
+   "mode": "L1.kime",
+   "skill": "listening",
+   "situation_az": "Kafedə işləyirsən. Biri fincanı yerə saldı.\nBiri ona kömək edir, biri səni çağırır.\nDinlə: 🧻 fincanı salana, 📋 səni çağırana ver.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Sorry!",
+     "existing": true
+    },
+    {
+     "role": "friend",
+     "text": "No problem.",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "Excuse me",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer: kurs → kafe; fakt: indi bu dərsin ifadələri (Sorry! / No problem. / Excuse me) ayrılır; adamların rolu dəyişir"
+  },
+  "reason": "Köhnə 'Kim nə dedi?' ingiliscə cümləni azərbaycanca mənası ilə cütləşdirirdi (match, qadağan). Dinlə və et → Kimə?: mövcud 3 səs saxlanır, hər ifadənin işi (təşəkkür, cavab, hal sualı) əşyanı düzgün adama verməklə yoxlanır. Oxu → dinləmə (U1 hədəfi: dinləmə 8 → 20).",
+  "risk": "Təsadüfi düz paylama 1/6. Situasiya kimin kitab verdiyini demir ki, cavab sızmasın. Review-da 'Excuse me' (girl) nöqtəsiz yazılıb, mövcud fayldır. fərziyyə Q15 (Mətni göstər)."
+ },
+ {
+  "id": "d6_c05",
+  "goal": "Diqqət çəkmək üçün Excuse me deyildiyini, Sorry-nin isə üzr olduğunu eşidib ayırmaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Küçədə dayanmısan, yanından üç nəfər keçir.\nBiri səndən nəsə soruşmaq istəyir.\nDinlə və ona toxun.",
+  "learner_action": "Üç adamın sözünü dinləyir (təkrar və Yavaş pulsuzdur), səndən sual soruşmaq istəyən adama toxunur, sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Excuse me",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Sorry!",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qadın işıqlanır və xəritəsini sənə uzadır; üç sətrin mətni açılır. Kişi seçilsə: Səhv (kind hearing), izah: Sorry! — o, birinə toxunub üzr istəyir. Lamir seçilsə: Səhv (kind hearing): Thank you! — o, köşkdə təşəkkür edir.",
+  "new_audio": [],
+  "visual": "mövcud: d6/street-ask səhnəsi, Lamir avatarı, adsız kişi və qadın | yeni: səhnədə adama toxunma hədəfi (L1.tap, ortaq ActEngine)",
+  "komek": [
+   "İpucu: Soruşmaq istəyən üzr istəmir, diqqətini çəkir.",
+   "Hədəfləri azalt: Lamir sönür, iki adam qalır.",
+   "Mətni göstər: üç sətrin mətni açılır."
+  ],
+  "review_variant": {
+   "screen": "L1",
+   "mode": "L1.tap",
+   "skill": "listening",
+   "situation_az": "Avtobusda biri təsadüfən sənin ayağına basdı.\nYanında üç nəfər danışır.\nDinlə və ayağına basana toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Sorry!",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Excuse me",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer: küçə → avtobus (köhnə review səhnəsi d6/foot-step); polyarlıq: indi üzr istəyən axtarılır"
+  },
+  "reason": "Köhnə 'Hansı bağışlayın?' 3 ingiliscə variantdan seçim idi (Duolingo tipli). Kataloq §4 bunu Danış-a yazır, amma U1 balansında danışıq artıqdır (bu ana qədər 22/27) və dinləmə azdır; bu dərsdə Excuse me-ni demək d6_c07, d6_c09, d6_c13-də var. Dinlə və et → Tap: diqqət çəkən adamı funksiyasına görə tapmaq Excuse me ilə Sorry fərqini cavabdan əvvəl mətnsiz yoxlayır.",
+  "risk": "Kataloqdan kənara çıxma: d6_c05 Danış əvəzinə Dinlə və et (balans səbəbi); istifadəçi istəsə S1.basla-ya qaytarıla bilər. Köhnə hintAssists:true (sual 16) burada İpucu kimi qalır. Təsadüfi tapma 1/3. Lamir yalnız yayındırıcıdır. fərziyyə Q15."
+ },
+ {
+  "id": "d6_c06",
+  "goal": "Sorry! səhv edənin, Excuse me. diqqət çəkənin, Thank you! kömək alanın sözü olduğunu oxuyub anlamaq.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Kafenin şəklində üç adamın balonu boş qalıb.\nBalonları oxu və hər birini deyən adama apar.",
+  "learner_action": "Dörd qısa balonu oxuyur, üçünü şəkildəki adamlara sürüşdürür (biri artıqdır), sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Sorry!",
+   "Excuse me.",
+   "Thank you!",
+   "Goodbye!"
+  ],
+  "action_result": "Balonlar yerləşir: qəhvəni yerə tökən oğlan — Sorry!, əlini qaldırıb ofisiantı çağıran kişi — Excuse me., qəhvəsini alan kitab oxuyan qız — Thank you! Sorry! kişiyə qoyulsa: Səhv (kind meaning), izah: Sorry üzrdür, o heç bir səhv etməyib. Excuse me. oğlana qoyulsa: Səhv (kind meaning): səhv edən diqqət çəkmir, üzr istəyir.",
+  "new_audio": [],
+  "visual": "mövcud: d6/cafe-spill səhnəsi (3 adam) | yeni: səhnədə kişinin qaldırılmış əli və qızın fincanı (kiçik art düzəlişi), balon sürüşdürmə (R1.kime)",
+  "komek": [
+   "İpucu: Kim səhv etdi, kim kimisə çağırır, kim nəsə aldı? Şəkilə bax.",
+   "Hədəfləri azalt: artıq balon (Goodbye!) sönür.",
+   "Açar sözün mənası: Excuse me — diqqət çəkəndə deyilən 'bağışlayın'."
+  ],
+  "review_variant": {
+   "screen": "R1",
+   "mode": "R1.kime",
+   "skill": "reading",
+   "situation_az": "Dayanacağın şəklində üç adamın balonu boş qalıb.\nBalonları oxu və hər birini deyən adama apar.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Excuse me.",
+    "Sorry!",
+    "No problem.",
+    "Thank you!"
+   ],
+   "change": "yer: kafe → avtobus dayanacağı (köhnə review səhnəsi d6/bus-stop); fakt: yol soruşmaq istəyən qız — Excuse me., oğlanın ayağına basan kişi — Sorry!, oğlan — No problem."
+  },
+  "reason": "Kataloq §4: 'Səhnədə tap (əlamətsiz: d6_c06)' Oxu və et-ə keçir. Azərbaycanca seçim siyahısı əvəzinə ingiliscə balonları oxuyub deyən adama vermək hər üç ifadənin işini tərcüməsiz yoxlayır; hər iki köhnə səhnə (main/review) işlənir.",
+  "risk": "Təsadüfi düz yerləşdirmə 1/24 (4 balon, 3 adam). Köhnə səhnədə kişi pəncərədən baxırdı; Excuse me üçün əlini qaldırması lazımdır (art düzəlişi). Oxu ekranında cavabdan əvvəl səs yoxdur."
+ },
+ {
+  "id": "d6_c11",
+  "goal": "Üzrə No problem ilə cavab vermək (üzrü qəbul etmək).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "İlora təsadüfən sənin qələmini yerə saldı.\nO sənə nəsə deyir. Ona cavab ver.",
+  "learner_action": "İloranın sözünü dinləyir və mikrofonu basıb ona cavab verir (və ya 'Yazaraq cavab ver').",
+  "accepted": [
+   "No problem.",
+   "No problem!",
+   "No problem, Ilora.",
+   "No problem, Ilora!"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Sorry!",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İlora qələmi qaldırıb verir, gülümsəyib 'Thanks!' deyir; sətirlərin mətni açılır. 'Sorry!' deyilsə: Səhv (kind reply), izah: səhv onundur, sən onun üzrünə cavab verirsən. 'You're welcome.' deyilsə: Səhv (kind reply): bu təşəkkürə cavabdır.",
+  "new_audio": [],
+  "visual": "mövcud: İlora avatarı, SituationCard, HoldToTalk | yeni: 'Özünü dinlə' paneli (ortaq S1)",
+  "komek": [
+   "İpucu: Səhv onundur. Onun üzrünü qəbul et.",
+   "İlk söz: No",
+   "Nümunə və səs: No problem. (girl səsi, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "S1",
+   "mode": "S1.cavab",
+   "skill": "speaking",
+   "situation_az": "Növbədə bir kişi təsadüfən sənə toxundu.\nO sənə nəsə deyir. Ona cavab ver.",
+   "accepted": [
+    "No problem.",
+    "No problem!"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Sorry!",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam: İlora → adsız kişi; yer: kurs → növbə; fakt: qələm → toxunma"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Tessa dərsdən sonra səhvən sənin kitabını apardı.\nİndi sənə yazır. Ona cavab yaz.",
+   "accepted": [
+    "No problem.",
+    "No problem!",
+    "No problem. 🙂"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Sorry! 📕"
+   ]
+  },
+  "reason": "Köhnə tapşırıq artıq üz-üzə situasiyalı voice idi və Danış → Cavab ver-ə düz keçir. Fərq: İloranın sözü situasiyada ingiliscə yazılmır, yalnız səslənir; ekranda hazır cümlə yoxdur.",
+  "risk": "Köhnə situasiya İloranın sözünü sitatla yazırdı; indi yalnız səs (səs açılmasa mətn görünür). Köhnə review-dakı İlora 'I'm sorry!' əvəzinə adsız kişi gəlir (adam dəyişir). fərziyyə Q1 (yazılı əkiz), Q2."
+ },
+ {
+  "id": "d6_c07",
+  "goal": "Excuse me ifadəsini (vurğu: ex-CUSE) başqasından eşidib öz vəziyyətində diqqət çəkmək üçün özü demək; tələffüz işi P1-ə keçir.",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Otel resepsiyasında İlora işçini çağırır. Dinlə.\nİndi sən kafedəsən, ofisiant arxası dönük durub.\nNövbə sənindir: onun diqqətini çək.",
+  "learner_action": "İloranın sözünü dinləyir, sonra mikrofonu basıb ofisiantın diqqətini öz cümləsi ilə çəkir (və ya 'Yazaraq cavab ver').",
+  "accepted": [
+   "Excuse me.",
+   "Excuse me!",
+   "Excuse me, please."
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Excuse me, what's your name?",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Ofisiant dönüb gülümsəyir və masaya yaxınlaşır (səssiz). İloranın sətrinin mətni açılır. 'Özünü dinlə' panelində vurğu Excuse sözünün ikinci hecasındadır, P1 linki var (Expo Go-da ölçülmür). 'Sorry!' deyilsə: Situasiyaya uyğun deyil (kind situation), izah: səhv etməmisən, diqqət çəkirsən.",
+  "new_audio": [],
+  "visual": "mövcud: İlora avatarı, kafe fonu (d6/cafe-spill), SituationCard | yeni: Növbə sənindir mənbə balonu və 'Özünü dinlə' paneli (ortaq S1)",
+  "komek": [
+   "İpucu: İlora işçini necə çağırdı? Sənə yalnız birinci hissə lazımdır.",
+   "İlk söz: Excuse",
+   "Nümunə və səs: Excuse me. (narrator səsi, mövcud; vurğu ex-CUSE)"
+  ],
+  "review_variant": {
+   "screen": "S1",
+   "mode": "S1.novbe",
+   "skill": "speaking",
+   "situation_az": "Dayanacaqda bir kişi qadının ayağına basdı. Dinlə.\nİndi sən yol soruşmaq üçün bir qıza yaxınlaşırsan.\nNövbə sənindir: onun diqqətini çək.",
+   "accepted": [
+    "Excuse me.",
+    "Excuse me!"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Sorry!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam: nümunə verən İlora → adsız kişi; yer: kafe → dayanacaq; fakt: eşidilən sətir indi başqa funksiyadır (üzr), öyrənən onu təkrarlamamalıdır"
+  },
+  "written_twin": {
+   "mode": "W1.ilk",
+   "situation_az": "Kursun çatına yeni müəllim qoşulub.\nAdını bilmirsən. Ona nəzakətlə ilk mesaj yaz.",
+   "accepted": [
+    "Excuse me, what's your name?",
+    "Hello! Excuse me, what's your name?",
+    "Hi! Excuse me, what's your name?"
+   ],
+   "partner_lines": [],
+   "shown_english": []
+  },
+  "reason": "Köhnə 'Dinlə və təkrarla' təcrid olunmuş təkrardır (qadağan). Kataloqa görə əvəzi Növbə sənindir: İloranın başqa cümləsini (Excuse me, what's your name?) eşidir, sonra başqa vəziyyətdə öz Excuse me-sini deyir. Vurğu işi P1-ə keçir.",
+  "risk": "Eşidilən sətir qəbul siyahısında yoxdur (Q7 şərti ödənir); öyrənən bütün cümləni təkrarlasa (Excuse me, what's your name?) niyyət diqqət çəkmək kimi düz sayılır, neytral qeyd: 'ofisiantın adı lazım deyil'. Köhnə exact qaydası genişlənir. Review-da eşidilən 'Sorry!' tələdir. Yazılı əkizdə gələn mesaj yoxdur (W1.ilk). fərziyyə Q7, Q1, Q2."
+ },
+ {
+  "id": "d6_c08",
+  "goal": "Excuse me + ad sualını (what's your name?) oxuyub How are you? sualından və təşəkkürdən ayırmaq (Dərs 3 spiralı).",
+  "screen": "R1",
+  "mode": "R1.cavabsiz",
+  "skill": "reading",
+  "situation_az": "Otelin resepsiya çatında üç qonaq yazıb.\nİşçi ikisinə cavab verib. Hansı mesaj cavabsız qalıb?",
+  "learner_action": "Qonaqların üç mesajını və işçinin iki cavabını oxuyur, cavabsız qalan mesaja toxunur, sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "How are you?",
+   "Excuse me, what's your name?",
+   "Thank you!",
+   "You're welcome.",
+   "I'm fine, thanks."
+  ],
+  "action_result": "'Excuse me, what's your name?' işıqlanır; işçi əlavə yazır: 'My name is Aysel. 🙂' (mətn, səs yoxdur). 'How are you?' seçilsə: Səhv (kind meaning), izah: I'm fine, thanks hal sualına cavabdır. 'Thank you!' seçilsə: Səhv (kind meaning): You're welcome təşəkkürə cavabdır.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (çat başlığı: otel resepsiyası) | yeni: mesaja toxunma hədəfi (R1.cavabsiz)",
+  "komek": [
+   "İpucu: Hər cavabı bir mesajla tutuşdur. Cavabı olmayanı tap.",
+   "Hədəfləri azalt: 'Thank you!' mesajı sönür.",
+   "Açar sözün mənası: What's your name? — adın nədir?"
+  ],
+  "review_variant": {
+   "screen": "R1",
+   "mode": "R1.cavabsiz",
+   "skill": "reading",
+   "situation_az": "Kitabxananın çatında üç oxucu yazıb.\nİşçi ikisinə cavab verib. Hansı mesaj cavabsız qalıb?",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Excuse me, what's your name?",
+    "Sorry!",
+    "Hello!",
+    "Hi!",
+    "My name is Ali."
+   ],
+   "change": "yer: otel → kitabxana; fakt: cavabsız qalan indi üzrdür (Sorry!), ad sualı cavablıdır"
+  },
+  "reason": "Köhnə 'Sözü tamamla' 3 variantdan bir boşluq doldurmaq idi (qadağan). Mesaj kanalı, öyrənən anlayır → Oxu və et → Cavabsız qalan: ad sualını hal sualından ayırmadan cavab cütlərini tutuşdurmaq olmur; köhnə yayındırıcı how burada How are you? mesajıdır.",
+  "risk": "Təsadüfi tapma 1/3. Köhnə girl 'Excuse me, what's your name?' səsi işlənmir (oxuda cavabdan əvvəl səs yoxdur). Cavablar mesajlardan sonra, tərs sırada durur ki, sıra ipucu olmasın. Aysel və Ali adsız tanışdır."
+ },
+ {
+  "id": "d6_c12",
+  "goal": "Öz səhvinə görə Sorry! / I'm sorry. ilə üzr istəmək, Excuse me ilə qarışdırmamaq.",
+  "screen": "S1",
+  "mode": "S1.basla",
+  "skill": "speaking",
+  "situation_az": "Növbədə təsadüfən İloranın ayağına basdın.\nİlora ayağını tutub sənə baxır. Ona nə deyirsən?",
+  "learner_action": "Mikrofonu basıb İloraya özü bir cümlə deyir (və ya 'Yazaraq cavab ver').",
+  "accepted": [
+   "Sorry!",
+   "I'm sorry!",
+   "I'm sorry.",
+   "Sorry, Ilora!",
+   "I'm sorry, Ilora!"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "No problem!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İlora gülümsəyib 'No problem!' deyir. 'Excuse me.' deyilsə: Situasiyaya uyğun deyil (kind situation), izah: Excuse me diqqət üçündür, burada səhv etmisən.",
+  "new_audio": [],
+  "visual": "mövcud: İlora avatarı, d6/foot-step səhnəsi | yeni: 'Özünü dinlə' paneli (ortaq S1)",
+  "komek": [
+   "İpucu: Səhv sənindir. Diqqət çəkmirsən, üzr istəyirsən.",
+   "İlk söz: Sorry",
+   "Nümunə və səs: Sorry! (girl səsi, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "S1",
+   "mode": "S1.basla",
+   "skill": "speaking",
+   "situation_az": "Avtobusda təsadüfən bir kişinin telefonunu yerə saldın.\nKişi sənə baxır. Ona nə deyirsən?",
+   "accepted": [
+    "Sorry!",
+    "I'm sorry!",
+    "I'm sorry."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "No problem.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam: İlora → adsız kişi; yer: növbə → avtobus; fakt: ayaq → telefon"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Lamirə səhvən başqa şəkil göndərdin.\nO sənə yazır. Ona cavab yaz.",
+   "accepted": [
+    "Sorry!",
+    "I'm sorry!",
+    "Sorry, Lamir!",
+    "I'm sorry, Lamir!"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hello? 🤔"
+   ]
+  },
+  "reason": "Köhnə tapşırıq üz-üzə situasiyalı voice idi. Danış → Sən başla: söhbəti öyrənən açır, situasiyada 'üzr istə' əmri yoxdur, ehtiyac səhnədən çıxır.",
+  "risk": "Köhnə prompt 'Üzr istə' deyirdi; indi funksiya yalnız İpucu-dadır (cavab sızmasın). Review-da kişi 'No problem.' (strangerM, mövcud). fərziyyə Q1 (yazılı əkiz), Q2."
+ },
+ {
+  "id": "d6_c09",
+  "goal": "Mesajda nəzakətlə diqqət çəkib ad soruşmaq: Excuse me, what's your name?",
+  "screen": "W1",
+  "mode": "W1.ilk",
+  "skill": "writing",
+  "situation_az": "Otel resepsiyasındakı qız sənə çatda kömək etdi.\nOnun adını bilmirsən. Nəzakətlə ilk mesaj yaz.",
+  "learner_action": "Boş çat sahəsinə özü sual yazır və Göndər basır (kafel yoxdur).",
+  "accepted": [
+   "Excuse me, what's your name?",
+   "Hello! Excuse me, what's your name?",
+   "Hi! Excuse me, what's your name?",
+   "Excuse me, what's your name, please?"
+  ],
+  "partner_lines": [],
+  "shown_english": [],
+  "action_result": "Mesaj lentə düşür, qız yazır: 'My name is Aysel. 🙂' (mətn). Yalnız 'What's your name?' yazılsa: Bir hissə qaldı (əvvəl nəzakətlə diqqəti çək). 'Whats your name' → Kiçik düzəliş (apostrof). 'Sorry, what's your name?' → Situasiyaya uyğun deyil (kind situation): səhv etməmisən.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline + Field (çat başlığı: otel resepsiyası) | yeni: yoxdur",
+  "komek": [
+   "İpucu: Əvvəl nəzakətlə diqqəti çək, sonra Dərs 3-ün sualını ver.",
+   "İlk söz: Excuse",
+   "Söz bankı (U1, sual 20): your, Excuse, sorry, what's, me, name, ? (bir söz artıqdır)",
+   "Nümunə və səs: Excuse me, what's your name? (narrator səsi, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "W1",
+   "mode": "W1.ilk",
+   "skill": "writing",
+   "situation_az": "Kursda bir oğlan dərs qeydlərini sənə göndərdi.\nOnun adını bilmirsən. Nəzakətlə ilk mesaj yaz.",
+   "accepted": [
+    "Excuse me, what's your name?",
+    "Hi! Excuse me, what's your name?",
+    "Hello! Excuse me, what's your name?"
+   ],
+   "partner_lines": [],
+   "shown_english": [],
+   "change": "adam: resepsiyadakı qız → kurs yoldaşı oğlan; yer: otel → kurs"
+  },
+  "reason": "Kataloq §5 W1: d6_c09 Yaz → İlk mesaj, kafelsiz. Mesaj kanalıdır, yazı qalır; köhnə kafellər yalnız Kömək 3-də söz bankıdır.",
+  "risk": "U1 dərsində W1.qaralama yoxdur (fərziyyə Q19). Köhnə exact qaydası salamla başlayan variantlara genişlənir. İki hissəli cavab üçün W1-də isMissingPart genişlənməlidir (kataloq §3.6). fərziyyə Q20 (söz bankı)."
+ },
+ {
+  "id": "d6_c10",
+  "goal": "Mesajda gələn üzrə No problem ilə cavab vermək.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Bir oğlan səhvən sənə başqa mesaj göndərdi.\nİndi yenə yazır. Ona cavab yaz.",
+  "learner_action": "Çatdakı iki mesajı görür və sahəyə özü cavab yazıb göndərir (kafel yoxdur).",
+  "accepted": [
+   "No problem.",
+   "No problem!",
+   "No problem. 🙂",
+   "No problem. Bye!"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "🍕🍕🍕",
+   "Sorry!"
+  ],
+  "action_result": "Cavab lentə düşür, oğlan '🙂' göndərir. 'Sorry!' yazılsa: Səhv (kind reply), izah: səhv onundur, sən üzrü qəbul edirsən. 'You're welcome.' yazılsa: Səhv (kind reply): bu təşəkkürə cavabdır.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline + Field (çat başlığı: tanımadığın oğlan) | yeni: yoxdur",
+  "komek": [
+   "İpucu: Səhv onundur. Onun üzrünü qəbul et.",
+   "İlk söz: No",
+   "Söz bankı (U1, sual 20): No, problem, sorry, welcome, . (iki söz artıqdır)",
+   "Nümunə və səs: No problem. (girl səsi, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "W1",
+   "mode": "W1.cavab",
+   "skill": "writing",
+   "situation_az": "Qız sənin mesajına bir gün sonra cavab verdi.\nOna cavab yaz.",
+   "accepted": [
+    "No problem.",
+    "No problem!",
+    "No problem. 🙂"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "I'm sorry!"
+   ],
+   "change": "adam: oğlan → qız; fakt: səhv mesaj → gec cavab"
+  },
+  "reason": "Köhnə tapşırıq artıq mesaja yazılı cavab idi, Yaz → Cavab yaz-a düz keçir (kataloq §4: 'Cavabını yaz (d6_c10)'). Fərq: gələn 'Sorry!' situasiyada sitat deyil, çatda mesajdır.",
+  "risk": "Eyni məqsəd d6_c11-də üz-üzə danışıqla var; burada kanal mesajdır. Səhv göndərilən mesaj yalnız emojidir ki, öyrədilməmiş ingiliscə olmasın."
+ },
+ {
+  "id": "d6_c13",
+  "goal": "Tanımadığın adamın diqqətini nəzakətlə çəkib adını soruşmaq və cavabı anlayıb işlətmək.",
+  "screen": "S2",
+  "mode": "S2.sec",
+  "skill": "speaking",
+  "situation_az": "Kafedə ofisiant sənə kömək etdi, adını bilmirsən.\nNəzakətlə soruş, sonra təşəkkür kartına adını seç.",
+  "learner_action": "Mikrofonu basıb ofisiantdan soruşur (və ya 'Yazaraq cavab ver'), cavabı dinləyir, sonra üç ad kartından birini təşəkkür kartına qoyur.",
+  "accepted": [
+   "Excuse me, what's your name?",
+   "Excuse me, what's your name, please?",
+   "Hello! Excuse me, what's your name?",
+   "Hi! Excuse me, what's your name?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "My name is Ali.",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Ali",
+   "Murad",
+   "Nora"
+  ],
+  "action_result": "Ofisiant adını deyir, öyrənən 'Ali' kartını seçir; təşəkkür kartında ad görünür, transkript açılır. Yalnız 'What's your name?' deyilsə: ofisiant yenə cavab verir, nəticə Bir hissə qaldı kimi (əvvəl diqqəti çək). Səhv kart seçilsə: yazılmır, neytral boz panel 'Bir də dinlə'.",
+  "new_audio": [],
+  "visual": "mövcud: kafe fonu, adsız kişi (ofisiant), ProfileCard / PhotoCard (ad kartı) | yeni: gizli kart skeleti və hərəkət addımı (S2, ActEngine)",
+  "komek": [
+   "İpucu: İki hissə: əvvəl diqqəti çək, sonra adını soruş.",
+   "İlk söz: Excuse",
+   "Nümunə və səs: Excuse me, what's your name? (narrator səsi, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "S2",
+   "mode": "S2.sec",
+   "skill": "speaking",
+   "situation_az": "Kitabxanada işçi qız sənə kömək etdi, adını bilmirsən.\nNəzakətlə soruş, sonra təşəkkür kartına adını seç.",
+   "accepted": [
+    "Excuse me, what's your name?",
+    "Excuse me, what's your name, please?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "My name is Aysel.",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "Aysel",
+    "Nora",
+    "Murad"
+   ],
+   "change": "adam: ofisiant kişi → kitabxana işçisi qız (adsız tanış, sirr dəyişir); yer: kafe → kitabxana"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kursun çatında bir qız sənə dərs qeydlərini göndərdi.\nAdını bilmirsən. Ona nəzakətlə yaz.",
+   "accepted": [
+    "Excuse me, what's your name?",
+    "Thank you! Excuse me, what's your name?",
+    "Thanks! Excuse me, what's your name?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hello! 📄"
+   ]
+  },
+  "reason": "Köhnə tapşırıq diqqət çəkib adı soruşan voice idi, cavab 'My name is Ali.' yalnız reaksiya idi. Soruş və et → Soruş və seç: ad suala qədər ekranda yoxdur, cavabı eşidib kartı seçmək sualın real məlumat boşluğunu doldurduğunu göstərir.",
+  "risk": "S2-də kataloqa görə 'Bir hissə qaldı' yoxdur; Excuse me-siz sual üçün iki hissəli joinSituation-un S2-yə genişlənməsi lazımdır (sual 18 ilə bağlı kod qərarı). Ali və Aysel adsız tanışdır, review-da sirr fərqli ola bilər (Q8). Kart adları yalnız öyrədilmiş adlardandır (Ali, Murad, Nora, Aysel); səs kişi olduğu üçün Nora zəif yayındırıcıdır, təxmin şansı artır. fərziyyə Q1, Q2, Q8."
+ }
+]

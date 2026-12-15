@@ -1,0 +1,686 @@
+[
+ {
+  "id": "u4d5_c03",
+  "goal": "I have + ailə sözünü (sahib olmaq) oxuyub anlamaq: I have a son = mənim oğlum var, “mən oğulam” yox.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Tessa video zəngdə dostlarının şəkillərini göstərir.\nHər balonu oxu və onu yazan adama ver.",
+  "learner_action": "Üç balonu oxuyur və hər birini şəkildəki düz adama sürükləyir: balaca oğlanla kişi, balaca qızla qadın, bacısı ilə İlora, atası ilə gənc oğlan.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "I have a son. His name is Leo.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "I have a daughter. Her name is Mia.",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "I have a sister.",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "I have a son. His name is Leo.",
+   "I have a daughter. Her name is Mia.",
+   "I have a sister."
+  ],
+  "action_result": "Balonlar adamların üstünə yapışır, düz olanda hər sətir öz səsi ilə səslənir (yalnız cavabdan sonra). Oğul balonu atası ilə gənc oğlana verilsə: kind literal, izah “I have a son — mənim oğlum var”.",
+  "new_audio": [],
+  "visual": "mövcud: u3/videocall səhnəsi, PersonDot (NewTaskScreens.tsx:22), ResultPanel | yeni: U4 ailə albomu səhifəsi (4 şəkil: kişi+oğlan, qadın+qız, İlora+bacı, gənc oğlan+atası), give lövhəsi",
+  "komek": [
+   "İpucu: have sahib olmaqdır: kimin yanında uşağı var?",
+   "Hədəfləri azalt: 4 şəkildən 2-si qalır.",
+   "Açar sözün mənası: have — sahib olmaq (“var”)."
+  ],
+  "review_variant": {
+   "situation_az": "Parkda üç qadın telefonlarında şəkil göstərir.\nHər balonu oxu və onu yazan qadına ver.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I have a son.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "I have a brother and a sister.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "I have a daughter. Her name is Mia.",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "I have a son.",
+    "I have a brother and a sister.",
+    "I have a daughter. Her name is Mia."
+   ],
+   "change": "adam və yer (video zəng → park, adsız qadınlar); fakt: dördüncü yayındırıcı yalnız bacısı olan qadındır"
+  },
+  "reason": "Köhnə “Sözü tamamla” 3 variantdan bir boşluq idi (Duolingo tipli). Anlama, yalnız mətn → Oxu və et, Kimə?: I have-in mənasını şəkildə adama verməklə göstərir.",
+  "risk": "Gənc oğlan+atası yayındırıcısı “I am a son” kalkasını tutur. İloranın bacısı köhnə c05-in faktıdır (kanon gözləyir, fərziyyə Q5). Təsadüfi düz 1/24."
+ },
+ {
+  "id": "u4d5_c05",
+  "goal": "Danışıqda I have a sister cümləsini eşidib kimin olduğunu (bacı, qardaş yox) anlamaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "İlora video zəngdə Tessaya ailəsindən danışır.\nDinlə və İloranın albomunda düz çərçivəyə toxun.",
+  "learner_action": "İloranın sözünü dinləyir və albomdakı 4 boş çərçivədən (bacı, qardaş, oğul, qız siluetləri) düzünə toxunur.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "I have a sister.",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "Oh, OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Bacı çərçivəsinə İloranın bacısının şəkli düşür, transkript açılır, Tessa deyir: “Oh, OK!”. Qardaş seçilsə: kind hearing, izah “Səsdə sister var”.",
+  "new_audio": [],
+  "visual": "mövcud: CallPanel (callKind video), SceneSpots, ResultPanel | yeni: U4 ailə albomu səhifəsi, 4 ailə siluet çərçivəsi",
+  "komek": [
+   "İpucu: Ailə sözünə qulaq as: qadın, yoxsa kişi?",
+   "Hədəfləri azalt: 4 çərçivədən 2-si qalır.",
+   "Mətni göstər: I have a sister."
+  ],
+  "review_variant": {
+   "situation_az": "Kursda yeni yoldaş ailəsindən danışır.\nDinlə və onun albomunda düz çərçivələrə toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I have a brother and a sister.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Oh, OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (İlora → adsız kurs yoldaşı), fakt (bacı → qardaş və bacı, iki çərçivə)"
+  },
+  "reason": "Köhnə “Dinlə və anla” Azərbaycanca məna variantlarından seçim idi. Səs var, anlama → Dinlə və et, Tap: eşitdiyini albomda hərəkətlə göstərir, transkript sonra.",
+  "risk": "Köhnə səs strangerF idi, İlora isə qızdır: girl “I have a sister.” mövcud səsi işlənir (səs = kimlik, yeni səs 0). İloranın bacısı köhnə tapşırığın faktıdır (kanon gözləyir, fərziyyə Q5). “This is” ↔ “I have” fərqi toxunuşla yoxlanmır, yalnız ailə sözü."
+ },
+ {
+  "id": "u4d5_c14",
+  "goal": "Mesajda öz ailəni I have a brother ilə yazmaq (I am have, a-sız forma yox).",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Tessa çatda oğlunun şəklini göndərdi.\nSənin ailə kartında: sən və qardaşın. Cavab yaz.",
+  "learner_action": "Ailə kartına baxıb Tessaya qardaşı olduğunu bildirən mesaj yazır və göndərir (kafel yoxdur).",
+  "accepted": [
+   "I have a brother.",
+   "Oh, nice! I have a brother.",
+   "Nice! I have a brother."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "I have a son. And you?"
+  ],
+  "action_result": "Mesaj göndərilir, Tessa 😊 ilə cavab verir. “I am have a brother.” → kind be; “I have brother.” → kind article.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, PhotoCard, Field, ResultPanel | yeni: öyrənənin ailə kartı (sən + qardaş siluetləri)",
+  "komek": [
+   "İpucu: “var” üçün bu dərsin ilk söz kartını xatırla, sonra a və ailə sözü.",
+   "İlk söz: I",
+   "Nümunə və səs: I have a brother. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Kurs yoldaşın çatda yazdı.\nSənin ailə kartında: sən və bacın. Cavab yaz.",
+   "accepted": [
+    "I have a sister.",
+    "Oh, nice! I have a sister.",
+    "Nice! I have a sister."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! I have a daughter. And you?"
+   ],
+   "change": "adam (Tessa → kurs yoldaşı), fakt (qardaş → bacı)"
+  },
+  "reason": "Köhnə “Cümlə qur” söz kafelləri ilə idi. Mesaj kanalıdır → Yaz, Cavab yaz: cümləni özü yazır, fakt kartda şəkillə verilir, tərcümə yoxdur.",
+  "risk": "Tessanın oğlu köhnə c16-nın faktıdır (kanon gözləyir, fərziyyə Q5). U4-də söz bankı yoxdur (Q20 yalnız U1–U2). Bu, dərsin ilk istehsalıdır: Nümunə ekranda olsa nəticə Köməklə olur."
+ },
+ {
+  "id": "u4d5_c15",
+  "goal": "Üz-üzə iki ailə üzvünü and ilə birləşdirib demək: I have a brother and a sister.",
+  "screen": "S1",
+  "mode": "S1.sekil",
+  "skill": "speaking",
+  "situation_az": "Parkda yeni tanış qadın səninlə danışır.\nTelefonunda ailə şəklin var, o görmür.",
+  "learner_action": "Qadının sözünü dinləyir, telefonundakı şəklə (sən, qardaşın, bacın) baxıb ailəsini səslə deyir (və ya “Yazaraq cavab ver”).",
+  "accepted": [
+   "I have a brother and a sister.",
+   "I have a sister and a brother.",
+   "Oh, nice! I have a brother and a sister."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hi! I have a daughter. And you?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Oh, nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Hi! I have a daughter. And you?"
+  ],
+  "action_result": "Qadın deyir: “Oh, nice!”, telefon şəkli ona çevrilir. Yalnız bir ailə üzvü deyilsə: Bir hissə qaldı. “I am have” → kind be; a-sız → kind article.",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, PhotoCard, HoldToTalk | yeni: “tərəf-müqabil görmür” telefon kartı (sən + qardaş + bacı)",
+  "komek": [
+   "İpucu: Şəkildə iki nəfər var: hər birini a ilə de və and ilə birləşdir.",
+   "İlk söz: I",
+   "Nümunə və səs: I have a brother and a sister. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Kursda yeni tanış qadın səninlə danışır.\nTelefonunda uşaqlarının şəkli var, o görmür.",
+   "accepted": [
+    "I have a son and a daughter.",
+    "I have a daughter and a son.",
+    "Oh, nice! I have a son and a daughter."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I have a son. And you?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Really? Nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "I have a son. And you?"
+   ],
+   "change": "yer (park → kurs), fakt (qardaş və bacı → oğul və qız)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kurs yoldaşın çatda yazdı.\nŞəklində sən, qardaşın və bacın varsan. Cavab yaz.",
+   "accepted": [
+    "I have a brother and a sister.",
+    "I have a sister and a brother."
+   ],
+   "shown_english": [
+    "Hi! I have a daughter. And you?"
+   ]
+  },
+  "reason": "Köhnə “Səslə de” situasiyada cümləni Azərbaycanca verirdi. Şəkil öyrənəndədir, qadın görmür → Danış, Şəkildən de: fakt şəkillə verilir, tərcümə yoxdur.",
+  "risk": "Tessa əvəzinə adsız qadın: “And you?” sətri yalnız strangerF-də var, yeni səs 0. Yazılı əkiz fərziyyə Q1. Proxy olmadan Yoxlanmadı (Q2)."
+ },
+ {
+  "id": "u4d5_c16",
+  "goal": "Səsli mesaja öz ailən haqqında I have a + ailə sözü ilə sərbəst cavab yazmaq.",
+  "screen": "W1",
+  "mode": "W1.sesli",
+  "skill": "writing",
+  "situation_az": "Kurs yoldaşın sənə səsli mesaj göndərdi.\nDinlə və öz ailəndən yaz (uydura bilərsən).",
+  "learner_action": "Səsli mesajı dinləyir (təkrar və Yavaş pulsuz) və öz ailəsi haqqında 1 cümlə yazıb göndərir.",
+  "accepted": [
+   "I have a brother.",
+   "I have a sister.",
+   "I have a son.",
+   "I have a daughter.",
+   "I have a brother and a sister.",
+   "Oh, nice! I have a sister."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I have a son. And you?",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Mesaj göndərilir, yoldaş 👍 ilə cavab verir, səsli mesajın mətni açılır. “I am have” → kind be; a-sız → kind article.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, səsli mesaj balonu (callKind voice), Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: I have ilə başla, sonra a və ailə sözü.",
+   "İlk söz: I",
+   "Nümunə və səs: I have a sister. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Kursda yeni tanış qadın səsli mesaj göndərdi.\nDinlə və öz ailəndən yaz (uydura bilərsən).",
+   "accepted": [
+    "I have a brother.",
+    "I have a sister.",
+    "I have a son.",
+    "I have a daughter.",
+    "I have a son and a daughter."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Hi! I have a daughter. And you?",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (kurs yoldaşı → yeni tanış), fakt (oğul → qız)"
+  },
+  "reason": "Köhnə “Mesaj yaz” sərbəst cavab idi, yaxşı tapşırıqdır. c14 ilə eyni rejim olmasın deyə səsli mesaj kanalı: Yaz, Səsli mesaja yaz; bacarıq yazı qalır.",
+  "risk": "Tessa əvəzinə adsız kurs yoldaşı: köhnə səs strangerF idi, səs = kimlik qorunur. Səs açılmasa mətn göstərilir, yazı adi qiymətlənir. Sərbəst cavab pattern ilə yoxlanır (köhnə rule.pattern)."
+ },
+ {
+  "id": "u4d5_c07",
+  "goal": "Mesajda olmayan ailə üzvünü I don't have a sister ilə yazmaq (I haven't, I not have yox).",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Tessa çatda ailəsindən yazdı.\nSənin ailə kartında bacı xanası boşdur (✗). Cavab yaz.",
+  "learner_action": "Ailə kartına baxıb Tessaya bacısı olmadığını bildirən mesaj yazır və göndərir.",
+  "accepted": [
+   "I don't have a sister.",
+   "I do not have a sister.",
+   "Oh, nice! I don't have a sister.",
+   "No. I don't have a sister."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "I have a sister. And you?"
+  ],
+  "action_result": "Mesaj göndərilir, Tessa 😊 ilə cavab verir. “I haven't a sister.” / “I not have” → kind do; “I am not have” → kind be; “There is” → kind literal.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: öyrənənin ailə kartı (bacı xanası ✗, neytral boz)",
+  "komek": [
+   "İpucu: “yoxdur” üçün have-dən əvvəl bir söz lazımdır.",
+   "İlk söz: I",
+   "Nümunə və səs: I don't have a sister. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Kurs yoldaşın çatda ailəsindən yazdı.\nSənin ailə kartında qardaş xanası boşdur (✗). Cavab yaz.",
+   "accepted": [
+    "I don't have a brother.",
+    "I do not have a brother.",
+    "No. I don't have a brother."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! I don't have a brother, but I have a sister. And you?"
+   ],
+   "change": "adam (Tessa → kurs yoldaşı), fakt (bacı → qardaş)"
+  },
+  "reason": "Köhnə “Cümlə qur” kafelli idi. Mesaj kanalıdır → Yaz, Cavab yaz: inkarı özü yazır, fakt kartda ✗ ilə verilir.",
+  "risk": "Tessanın bacısı köhnə c12-nin faktıdır (kanon gözləyir, fərziyyə Q5). ✗ işarəsi neytral boz olmalıdır (qırmızı yalnız cavabdan sonra). Situasiyada cümlə tərcüməsi yoxdur."
+ },
+ {
+  "id": "u4d5_c09",
+  "goal": "Do you have a brother? sualını Do ilə düz qurub soruşmaq (Have you, Are you have yox).",
+  "screen": "S2",
+  "mode": "S2.sec",
+  "skill": "speaking",
+  "situation_az": "Yeni tanış qadının ailə kartını doldurursan.\nQardaş xanası boşdur. Ondan soruş və işarələ.",
+  "learner_action": "Qadına səslə sual verir, cavabını dinləyir və qardaş xanasında ✓ və ya ✗ kartına toxunur.",
+  "accepted": [
+   "Do you have a brother?",
+   "Hi! Do you have a brother?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hi!",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "No, I don't.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "I have a brother and a sister.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qadın sirr variantından cavab verir (“No, I don't.” və ya “I have a brother and a sister.”), öyrənən ✗/✓ seçir, transkript açılır. “Have you a brother?” / “Are you have a brother?” → kind do.",
+  "new_audio": [],
+  "visual": "mövcud: ProfileCard (NewTaskScreens.tsx:366), HoldToTalk, ResultPanel | yeni: gizli kart skeleti, ✓/✗ hərəkət kartları",
+  "komek": [
+   "İpucu: Bölmə 3-dəki “İngiliscə danışırsan?” sualı kimi qur.",
+   "İlk söz: Do",
+   "Nümunə və səs: Do you have a brother? (strangerF səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Kursda yeni yoldaşın ailə kartını doldurursan.\nBacı xanası boşdur. Ondan soruş və işarələ.",
+   "accepted": [
+    "Do you have a sister?",
+    "Hi! Do you have a sister?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Hi!",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "No, I don't.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "I have a sister.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (video zəng → kurs), fakt (qardaş → bacı), sirr dəyişir"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kurs yoldaşın çatda yazdı. Onun ailə kartını doldurursan.\nOğul xanası boşdur. Ondan soruş.",
+   "accepted": [
+    "Do you have a son?",
+    "Oh, nice! Do you have a son?"
+   ],
+   "shown_english": [
+    "Hi! I have a daughter. And you?"
+   ]
+  },
+  "reason": "Köhnə “Düz sualı seç” hazır suallardan seçim idi. Üz-üzə real məlumat boşluğu var → Soruş və et, Soruş və seç: sualı özü qurur, cavabla kartı işarələyir.",
+  "risk": "Tessa əvəzinə adsız qadın: Tessanın qardaşı (Elvin) sabit kanondur və friend-də “Yes, I do.” səsi yoxdur; adsız tanışda sirr dəyişə bilər, yeni səs 0. Bəli/xeyr üçün 2 kart (fərziyyə Q10), təxmin şansı 1/2. Sirr seçimi fərziyyə Q8. Yazılı əkiz Q1."
+ },
+ {
+  "id": "u4d5_c10",
+  "goal": "Do you have a brother? sualına öz həqiqətinlə qısa cavab vermək: Yes, I do. / No, I don't.",
+  "screen": "S1",
+  "mode": "S1.ozun",
+  "skill": "speaking",
+  "situation_az": "Kursda yeni tanış qadın sənin ailənlə maraqlanır.\nDinlə və öz ailənə görə qısa cavab ver.",
+  "learner_action": "Qadının sualını dinləyir və öz (və ya uydurma) ailəsinə görə səslə qısa cavab verir.",
+  "accepted": [
+   "Yes, I do.",
+   "No, I don't.",
+   "Yes, I do. I have a brother.",
+   "No, I don't. I have a sister.",
+   "No, I don't have a brother."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Do you have a brother?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "OK, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Do you have a brother?"
+  ],
+  "action_result": "Qadın deyir: “OK, thanks!” və ailə kartında qardaş xanasını işarələyir. “Yes, I have.” → kind do; “Yes, I am.” → kind do (bu sual Do ilə başlayıb).",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, HoldToTalk, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Sual Do ilə başlayır: qısa cavab da do ilə olur.",
+   "İlk söz: Yes / No",
+   "Nümunə və səs: No, I don't. (strangerF səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Kurs yoldaşın öz ailəsindən danışır və səndən soruşur.\nDinlə və öz ailənə görə qısa cavab ver.",
+   "accepted": [
+    "Yes, I do.",
+    "No, I don't.",
+    "Yes, I do. I have a sister.",
+    "No, I don't. I have a brother."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I have a sister. Do you have a sister?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Really? Nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "I have a sister. Do you have a sister?"
+   ],
+   "change": "fakt (qardaş → bacı), yoldaş əvvəl öz ailəsini deyir"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kurs yoldaşın çatda soruşur.\nÖz ailənə görə qısa cavab yaz.",
+   "accepted": [
+    "Yes, I do.",
+    "No, I don't.",
+    "Yes, I do. I have a sister.",
+    "No, I don't."
+   ],
+   "shown_english": [
+    "Do you have a sister?"
+   ]
+  },
+  "reason": "Köhnə “Səslə cavab” üz-üzə qısa cavab idi və yaxşıdır. Öz həqiqi və ya uydurma ailəsi qəbul olunur → Danış, Özün haqqında.",
+  "risk": "Köhnə prompt Tessa deyirdi, səs isə strangerF idi: səs = kimlik üçün adsız tanış qadın. c09 ilə yan-yana 2 mikrofon (həddə). Yazılı əkiz Q1, proxy Q2."
+ },
+ {
+  "id": "u4d5_c11",
+  "goal": "Üç fərqli suala (Do you have…?, Is this your…?, Who's this?) uyğun cavabı oxuyub seçmək; Yes, I have yox.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Ailə albomuna baxırsınız, üç nəfər sənə sual yazıb.\nSənin cavab kartların var. Hər kartı soruşana ver.",
+  "learner_action": "Üç sual balonunu oxuyur və 4 cavab kartından üçünü düz adama sürükləyir (biri artıqdır).",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Do you have a sister?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Is this your sister?",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Who's this?",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Do you have a sister?",
+   "Is this your sister?",
+   "Who's this?",
+   "Yes, I do.",
+   "Yes, it is.",
+   "This is my sister.",
+   "Yes, I have."
+  ],
+  "action_result": "Kartlar adamlara keçir, düz olanda sual və cavablar səslənir (yalnız cavabdan sonra). “Yes, I have.” verilsə: kind do, izah “Do ilə suala Yes, I do.”",
+  "new_audio": [],
+  "visual": "mövcud: PersonDot (NewTaskScreens.tsx:22), ChatThread balonları, ResultPanel | yeni: U4 ailə albomu səhifəsi, give lövhəsi (kartı adama ver)",
+  "komek": [
+   "İpucu: Sual hansı sözlə başlayır? Cavab da ona uyğun olur.",
+   "Hədəfləri azalt: 4 kartdan 3-ü qalır, artıq kart gedir.",
+   "Açar sözün mənası: Who — kim."
+  ],
+  "review_variant": {
+   "situation_az": "Kursda yoldaşın telefonda ailə şəkillərini göstərir.\nÜç nəfər sual yazıb. Hər kartı soruşana ver.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Do you have a brother?",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "Is this your brother?",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Who's he?",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "Do you have a brother?",
+    "Is this your brother?",
+    "Who's he?",
+    "No, I don't.",
+    "No, it isn't.",
+    "He's my friend.",
+    "No, I'm not."
+   ],
+   "change": "yer (kurs), polyarlıq (bəli → xeyr), fakt (bacı → qardaş)"
+  },
+  "reason": "Köhnə “Cavab cütü” match idi (kataloq §4: Cavab cütü → Oxu və et). Cütləşdirmə əvəzinə öz cavab kartlarını soruşan adama verir, səs yalnız cavabdan sonra.",
+  "risk": "Sual sətri köhnə kimi strangerF səsindədir (adsız qonaq), İlora və Lamir öz səsləri ilə. Təsadüfi düz şans 1/24. Səs cavabdan əvvəl çalınmamalıdır, yoxsa dinləmə sayılır."
+ },
+ {
+  "id": "u4d5_c12",
+  "goal": "İki mesajda özün haqqında I have / I don't have yazmaq və Do you have a son? ilə geri soruşmaq.",
+  "screen": "W1",
+  "mode": "W1.iki",
+  "skill": "writing",
+  "situation_az": "Tessa çatda ailəsindən yazdı. Sən də bacın barədə yaz.\nSonra onun ailə kartındakı boş oğul xanası üçün soruş.",
+  "learner_action": "İki ayrı mesaj yazır: birincidə bacısı olub-olmadığını (uydura bilər), ikincidə Tessanın oğlu barədə sual.",
+  "accepted": [
+   "I have a sister.",
+   "I don't have a sister.",
+   "Do you have a son?"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "I have a brother and a sister."
+  ],
+  "action_result": "Hər iki mesaj göndərilir, Tessa yazır: “I have a son.” və ailə kartında oğul xanası dolur. Sualda “Have you a son?” → kind do.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (thread + fields), Field, ResultPanel | yeni: Tessanın ailə kartı (oğul xanası boz ?)",
+  "komek": [
+   "İpucu: Birinci mesajda var/yoxdur, ikincidə bu dərsin sual quruluşu.",
+   "İlk söz: I / Do",
+   "Nümunə və səs: I don't have a sister. Do you have a son? (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Yeni yoldaş çatda yazdı. Sən də qardaşın barədə yaz.\nSonra onun ailə kartındakı boş qız xanası üçün soruş.",
+   "accepted": [
+    "I have a brother.",
+    "I don't have a brother.",
+    "Do you have a daughter?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "I have a son."
+   ],
+   "change": "adam (Tessa → yeni yoldaş), fakt (bacı → qardaş, oğul → qız)"
+  },
+  "reason": "Köhnə “İki mesaj yaz” artıq istehsal idi və qalır → Yaz, İki mesaj. Sual Azərbaycanca tərcümə ilə yox, boş kart xanası ilə verilir.",
+  "risk": "Tessanın oğlu və bacısı köhnə tapşırıqların faktıdır (kanon gözləyir, fərziyyə Q5). Tessanın cavabı yalnız mətndir (friend “I have a son.” səsi də var), yeni səs 0."
+ },
+ {
+  "id": "u4d5_c13",
+  "goal": "Üz-üzə ailəndə kimin olub-olmadığını hər üzv üçün ayrıca demək (I have / I don't have, but).",
+  "screen": "S1",
+  "mode": "S1.ozun",
+  "skill": "speaking",
+  "situation_az": "Kursda yeni yoldaş ailəsindən danışır.\nDinlə və öz ailəndən de: qardaş və bacı (uydura bilərsən).",
+  "learner_action": "Yoldaşın sözünü dinləyir və qardaşı və bacısı barədə (var/yoxdur) səslə deyir.",
+  "accepted": [
+   "I have a brother, but I don't have a sister.",
+   "I have a brother and a sister.",
+   "I don't have a brother, but I have a sister.",
+   "I have a sister, but I don't have a brother.",
+   "I have a sister."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hi! I don't have a brother, but I have a sister. And you?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Really? Nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Hi! I don't have a brother, but I have a sister. And you?"
+  ],
+  "action_result": "Yoldaş deyir: “Really? Nice!”. Sərbəst cavab köhnə pattern ilə yoxlanır. “I haven't” → kind do; “I am have” → kind be; a-sız → kind article.",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, HoldToTalk, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Hər ailə üzvü üçün ayrıca de: var, yoxsa yoxdur.",
+   "İlk söz: I",
+   "Nümunə və səs: I have a sister, but I don't have a brother. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Parkda yeni tanış qadın ailəsindən danışır.\nDinlə və öz ailəndən de: qardaş və bacı (uydura bilərsən).",
+   "accepted": [
+    "I have a brother, but I don't have a sister.",
+    "I have a brother and a sister.",
+    "I don't have a brother, but I have a sister.",
+    "I have a sister."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I have a brother and a sister. And you?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Oh, nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "I have a brother and a sister. And you?"
+   ],
+   "change": "adam və yer (kurs yoldaşı → parkda tanış), fakt (onun qardaşı yox → var)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Tessa çatda ailən haqqında soruşur.\nQardaş və bacı barədə yaz (uydura bilərsən).",
+   "accepted": [
+    "I have a brother, but I don't have a sister.",
+    "I have a brother and a sister.",
+    "I have a sister."
+   ],
+   "shown_english": [
+    "I have a brother and a sister. And you?"
+   ]
+  },
+  "reason": "Hissədə Yaz artıq 2 dəfədir (c07, c12), üçüncüsü olmaz. Üz-üzə kanala keçir → Danış, Özün haqqında: məqsəd (hər üzv üçün var/yoxdur) eynidir, danışıq artır (U4 hədəfi 32).",
+  "risk": "Kanal mesajdan üz-üzəyə dəyişdi (köhnə tapşırıq yazı idi). Yazılı əkiz köhnə mesaj formasını qaytarır (fərziyyə Q1). Proxy Q2."
+ }
+]

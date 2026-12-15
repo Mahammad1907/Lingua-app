@@ -1,0 +1,883 @@
+[
+ {
+  "id": "u5d4_c03",
+  "goal": "Where are my keys? sualını eşidib çox əşyanın (açarların, -s) soruşulduğunu anlamaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "İlora qapıdadır, çıxmağa tələsir.\nDinlə və onun axtardığına otaqda toxun.",
+  "learner_action": "Səsi dinləyir və otaqdakı 4 əşyadan birinə toxunur: tək açar, açar dəstəsi, telefon, çanta. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Where are my keys?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Oh, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Açar dəstəsi parlayır, transkript açılır, İlora açarları götürür: “Oh, thanks!”. Tək açar seçilsə: kind plural (“Səsdə are və keys var — çox açar”). Telefon və ya çanta: kind hearing.",
+  "new_audio": [],
+  "visual": "mövcud: DrawnScene room (TaskScreens.tsx:582), SceneSpots, SoundButton, SlowButton, ResultPanel | yeni: otaqda 4 əşya ikonu (tək açar, açar dəstəsi, telefon, çanta)",
+  "komek": [
+   "İpucu: Sualın ortasındakı söz və sonundakı -s: bir əşya, yoxsa çox?",
+   "Hədəfləri azalt: 4 əşyadan 2-si qalır (tək açar və açar dəstəsi).",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə Tessa çıxmağa hazırlaşır.\nDinlə və onun axtardığına masada toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "friend",
+     "text": "Where are my books?",
+     "existing": true
+    },
+    {
+     "role": "friend",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (İlora → Tessa), yer (ev → kafe), fakt (açarlar → kitablar; masada tək kitab, kitab yığını, fincan, telefon)"
+  },
+  "reason": "Köhnə “Dinlə və anla” Azərbaycanca mənalardan seçim idi (qadağan). İndi eşitdiyinə görə iş görür: tək açarla açar dəstəsini ayırır, cəm -s və are qulaqla tutulur. Dinləmə qalır.",
+  "risk": "Köhnə səs strangerF idi, girl “Where are my keys?” var — səs = kimlik pulsuz düzəlir, yeni səs 0. Təsadüfi düz 1/4. Köhnə yayındırıcı “Bunlar sənin açarlarındır?” (sual növü) itir; sual növü c09-da işlənir. Mətni göstər: fərziyyə Q15. U5 səsləri uzaqdan yüklənir: səs açılmasa Texniki."
+ },
+ {
+  "id": "u5d4_c04",
+  "goal": "Çox əşyanın yerini soruşmaq: Where are my keys? (are + -s), cavabı eşidib əşyanı tapmaq.",
+  "screen": "S2",
+  "mode": "S2.sec",
+  "skill": "speaking",
+  "situation_az": "Sən də çıxırsan, amma açarların yoxdur.\nQonşu qadın otaqdadır. Ondan soruş və açarları tap.",
+  "learner_action": "Mikrofonla qonşudan açarlarının yerini soruşur, onun cavabını dinləyir və otaqda 4 yerdən birinə toxunur.",
+  "accepted": [
+   "Where are my keys?",
+   "Excuse me, where are my keys?",
+   "Sorry, where are my keys?",
+   "Hi! Where are my keys?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "On the table!",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Under the chair!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Sual qəbul olunur, qonşu sirr variantından cavab verir (“On the table!” və ya “Under the chair!”). Öyrənən yerə toxunur, açarlar görünür, transkript açılır. “Where is my keys?” → kind plural; “Where are my key?” → kind plural; “Where my keys?” → kind question.",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, DrawnScene room, SceneSpots, ResultPanel | yeni: gizli kart skeleti, otaqda 4 yer (masanın üstü/altı, stulun üstü/altı), qonşu qadın avatarı",
+  "komek": [
+   "İpucu: Açar çoxdur: “harada”dan sonra is yox; açar sözünün sonunda -s.",
+   "İlk söz: Where",
+   "Nümunə və səs: Where are my keys? (strangerF səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Kafedəsən, kitabların masada yoxdur.\nOfisiant qadın yanındadır. Soruş və kitabları tap.",
+   "accepted": [
+    "Where are my books?",
+    "Excuse me, where are my books?",
+    "Sorry, where are my books?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Under the chair!",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "On the table!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (qonşu → ofisiant), yer (ev → kafe), fakt (açarlar → kitablar; sirr adsız tanışda dəyişir)"
+  },
+  "written_twin": {
+   "mode": "W1.ilk",
+   "situation_az": "Sən artıq küçədəsən, açarların yanında deyil.\nQonşu qadın sənin evindədir. Ona yaz və soruş.",
+   "accepted": [
+    "Where are my keys?",
+    "Hi! Where are my keys?",
+    "Sorry, where are my keys?"
+   ],
+   "shown_english": []
+  },
+  "reason": "Köhnə “Səslə soruş” danışıq idi; Soruş və et real məlumat boşluğu yaradır: cavabı soruşmadan bilmirsən, sonra açarları tapırsan. Danışıq qalır.",
+  "risk": "Köhnədə Lamir idi, amma boy səsində “On the table!” yoxdur; ona görə adsız qonşu (strangerF) — sirr variantları mövcud səslərdir, yeni səs 0. Qonşu c27-də də var (BOLME_5 D4: qapıda qonşu). Fərziyyə Q1 (yazılı əkiz). Proxy olmadan danışıq Yoxlanmadı olur."
+ },
+ {
+  "id": "u5d4_c05",
+  "goal": "Yazılı sualda tək/çox əşyanı ayırmaq (Where's my key? ↔ Where are my keys?); yeni söz shoes.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Səhər evdə hamı nəsə axtarır, çatda yazırlar.\nOxu və hər əşyanı axtarana ver.",
+  "learner_action": "Çatdakı 3 mesajı oxuyur (İlora, Lamir, Tessa) və 4 əşya kartından 3-nü adamlara verir: ayaqqabılar, tək açar, açar dəstəsi, çanta. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Where are my shoes?",
+   "Where's my key?",
+   "Where are my keys?"
+  ],
+  "action_result": "Ayaqqabılar İloraya, tək açar Lamirə, açar dəstəsi Tessaya gedir; hər biri mətnlə “Thanks!” yazır (səs yoxdur). Tək açarla açar dəstəsi yerini dəyişsə: kind plural (“Where's — bir əşya, Where are — çox”). Çanta verilsə: kind meaning.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (TaskScreens.tsx:161), PersonDot (NewTaskScreens.tsx:22), ResultPanel, yeni söz vurğusu (teachCard u5d4_c05) | yeni: R1 mətn kartları bloku, give lövhəsi, 4 əşya kartı (ayaqqabılar, tək açar, açar dəstəsi, çanta)",
+  "komek": [
+   "İpucu: Where's bir əşya üçündür, Where are çox əşya üçün.",
+   "Hədəfləri azalt: çanta və bir yanlış kart çıxır.",
+   "Açar sözün mənası: shoes — ayaqqabılar."
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə dostların masada nəsə axtarır, çatda yazırlar.\nOxu və hər əşyanı axtarana ver.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Where's my pen?",
+    "Where are my pens?",
+    "Where are my glasses?"
+   ],
+   "change": "yer (ev → kafe), fakt (ayaqqabı, açar → qələm, qələmlər, eynək; kartlar: tək qələm, qələmlər, eynək, fincan)"
+  },
+  "reason": "Köhnə “Sualı seç” 3 yazılı formadan seçim idi (qadağan). İndi mətndəki Where's/Where are və -s-ə görə əşyanı düz adama verir: tək/çox fərqi hərəkətlə yoxlanır. Oxu qalır.",
+  "risk": "Sualı qurmaq c04, c08, c10-da istehsalla işlənir; burada yalnız tanıma. Mesaj sahibləri adlı personajlardır, faktlar sabitdir (kanon yeni fakt deyil). Təsadüfi düz şansı aşağıdır (3 kart 3 adama, 1 yayındırıcı). Cavabdan əvvəl səs yoxdur."
+ },
+ {
+  "id": "u5d4_c06",
+  "goal": "Cəm əşyanın yeri haqqında cavabı eşidib on/under və table/chair ayırmaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Lamir ayaqqabılarını axtarır. Qonşu qadın onları görüb.\nDinlə və ayaqqabıların yerinə toxun.",
+  "learner_action": "Lamirin sualını və qonşunun cavabını dinləyir, otaqda 4 yerdən birinə toxunur: masanın üstü, masanın altı, stulun üstü, stulun altı. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "Where are my shoes?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Under the chair!",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Ayaqqabılar stulun altında görünür, transkript açılır, Lamir: “Thanks!”. Stulun üstü: kind preposition (under — altında); masanın altı: kind meaning (chair — stul); masanın üstü: kind hearing.",
+  "new_audio": [],
+  "visual": "mövcud: DrawnScene room, SceneSpots, SoundButton, SlowButton, ResultPanel | yeni: otaq səhnəsində 4-cü yer (stulun üstü, kataloq u5d3_c08 ilə eyni)",
+  "komek": [
+   "İpucu: Cavabda iki söz vacibdir: harada (üstündə/altında) və nəyin (masa/stul).",
+   "Hədəfləri azalt: 4 yerdən 2-si qalır (stulun altı və stulun üstü).",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə Tessa kitablarını axtarır. Ofisiant qadın görüb.\nDinlə və kitabların yerinə toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "friend",
+     "text": "Where are my books?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "On the table!",
+     "existing": true
+    },
+    {
+     "role": "friend",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Lamir, qonşu → Tessa, ofisiant), yer (ev → kafe), fakt (stulun altı → masanın üstü)"
+  },
+  "reason": "Köhnə “Səhnədə tap” cümləni yazılı göstərirdi (oxu). Kataloqa görə səsli L1-ə keçir: cavab yalnız eşidilir, yer hərəkətlə göstərilir. Dinləmə payı artır (U5 hədəfi 26).",
+  "risk": "Köhnədə İlora soruşurdu, Lamir “Under the table.” deyirdi; bu səslər girl/boy-da yoxdur. Mövcud səslərlə: Lamir soruşur (boy var), qonşu cavab verir (strangerF var), fakt stulun altıdır. Yeni səs 0. Təsadüfi düz 1/4. c03 ilə eyni rejim, amma yan-yana deyil. Mətni göstər: fərziyyə Q15."
+ },
+ {
+  "id": "u5d4_c07",
+  "goal": "glasses çox əşya kimidir: sualda is deyil are (Where are my glasses?); yeni söz glasses.",
+  "screen": "W1",
+  "mode": "W1.qaralama",
+  "skill": "writing",
+  "situation_az": "İlora eynəyini tapa bilmir, Lamirə yazır.\nGöndərməzdən əvvəl mesajı sənə göstərir: bir səhv var.\nDüzəlt və göndər.",
+  "learner_action": "Qaralamadakı səhvi tapır və düzəldilmiş sualı sahəyə yazıb göndərir.",
+  "accepted": [
+   "Where are my glasses?",
+   "Lamir, where are my glasses?",
+   "Hi! Where are my glasses?",
+   "Hi, Lamir! Where are my glasses?"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Where is my glasses?"
+  ],
+  "action_result": "Mesaj Lamirə gedir, Lamir mətnlə cavab yazır: “On the table!” (səs yoxdur). Qaralamanı dəyişmədən göndərmək → kind plural (“glasses çox əşya kimidir: are”); “Where are my glass?” → kind plural.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel, yeni söz vurğusu (teachCard u5d4_c07 — yalnız situasiya şəklində, qaralamada yox) | yeni: draft sahəsi (qaralama balonu), İloranın eynək axtardığı şəkil",
+  "komek": [
+   "İpucu: glasses -s ilə bitir, çox əşya kimidir: “harada”dan sonra hansı söz?",
+   "İlk söz: Where",
+   "Nümunə və səs: Where are my glasses? (girl səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "İdman zalında Lamir ayaqqabılarını tapa bilmir.\nTessaya yazdığı mesajı sənə göstərir: bir səhv var.\nDüzəlt və göndər.",
+   "accepted": [
+    "Where are my shoes?",
+    "Tessa, where are my shoes?",
+    "Hi! Where are my shoes?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Where is my shoes?"
+   ],
+   "change": "adam (İlora → Lamir), yer (ev → idman zalı), fakt (eynək → ayaqqabılar)"
+  },
+  "reason": "Köhnə “Söhbəti tamamla” 3 variantdan boşluq doldurma idi (qadağan). Qaralamanı düzəlt eyni hədəfi (glasses + are) istehsalla yoxlayır; U5 dərsdə ≤1 (fərziyyə Q9), bu gündə yeganədir.",
+  "risk": "Fərziyyə Q9 (U3+ dərsdə Qaralamanı düzəlt). Qaralama səslənmir, deny-list sətri işlənmir, emoji yoxdur. glasses yeni sözdür: vurğu (teachCard) qaralamaya qoyulmur, yalnız şəkildə/kartda — bu, kodda yoxlanmalıdır (check-screens). Qaralamada yeganə səhv token “is”dir (öyrədilmiş sözün səhv işlənməsi). Oxu → yazı."
+ },
+ {
+  "id": "u5d4_c08",
+  "goal": "Mesajda çox əşyanın yerini soruşmaq: Where are my pens?",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Dünən Tessa sənin evində idi. İndi qələmlərin yoxdur.\nTessa sənə yazdı. Cavab yaz və soruş.",
+  "learner_action": "Tessanın “Hi!” mesajını görür, klaviatura ilə qələmlərinin yerini soruşan sualı yazıb göndərir.",
+  "accepted": [
+   "Where are my pens?",
+   "Hi! Where are my pens?",
+   "Hi, Tessa! Where are my pens?",
+   "Tessa, where are my pens?",
+   "Sorry, where are my pens?"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi!"
+  ],
+  "action_result": "Mesaj göndərilir, Tessa mətnlə cavab yazır: “On the table!” (səs yoxdur). “Where is my pens?” → kind plural; “Where are my pen?” → kind plural; “Where my pens?” → kind question.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: —",
+  "komek": [
+   "İpucu: Qələm çoxdur: Where-dən sonra is yox; qələm sözünün sonunda -s.",
+   "İlk söz: Where",
+   "Nümunə və səs: Where are my pens? (girl səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Dünən İlora ilə kafedə idin. İndi kitabların yoxdur.\nİlora sənə yazdı. Cavab yaz və soruş.",
+   "accepted": [
+    "Where are my books?",
+    "Hi! Where are my books?",
+    "Hi, Ilora! Where are my books?",
+    "Ilora, where are my books?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi!"
+   ],
+   "change": "adam (Tessa → İlora), yer (ev → kafe), fakt (qələmlər → kitablar)"
+  },
+  "reason": "Köhnə tapşırıq kafellərlə sual qururdu (qadağan). Mesaj kanalı → Yaz, Cavab yaz: sualı özü yazır, kafel yoxdur (U5-də söz bankı da yoxdur). Yazı qalır.",
+  "risk": "Cavab balonu yalnız mətndir, yeni səs 0 (köhnə strangerF “Hi!”/“On the table!” səsləri burada lazım deyil). Nümunə səsi girl-dədir (İloranın səsi) — Kömək nümunəsi üçün narrator səsi də var. Yazı qalır."
+ },
+ {
+  "id": "u5d4_c09",
+  "goal": "Başqasının çox əşyasını soruşmaq: Where are your keys? (is yox are, your + -s).",
+  "screen": "S1",
+  "mode": "S1.basla",
+  "skill": "speaking",
+  "situation_az": "Qonşu qadın qapının ağzında ciblərini axtarır.\nAçarlarını tapa bilmir. Kömək etmək istəyirsən.\nSöhbəti sən başla.",
+  "learner_action": "Mikrofonu basıb qonşudan açarlarının harada olduğunu soruşur.",
+  "accepted": [
+   "Where are your keys?",
+   "Excuse me, where are your keys?",
+   "Sorry, where are your keys?",
+   "Oh, where are your keys?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "In my bag!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qonşu çantasına baxır və açarları çıxarır: “In my bag!”. “Where is your keys?” → kind plural (köhnə tapşırığın səhvi); “Where are your key?” → kind plural; “Where are my keys?” → kind possessive (açarlar onundur: your).",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, VoiceOrb, SituationCard, ResultPanel | yeni: qonşu qadın avatarı, ciblərini axtaran şəkil",
+  "komek": [
+   "İpucu: Açarlar onundur, səninki deyil; açar çoxdur.",
+   "İlk söz: Where",
+   "Nümunə və səs: Where are your keys? (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə bir qadın masada kitablarını axtarır.\nTapa bilmir. Kömək etmək istəyirsən.\nSöhbəti sən başla.",
+   "accepted": [
+    "Where are your books?",
+    "Excuse me, where are your books?",
+    "Sorry, where are your books?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "On the table!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (qapı → kafe), fakt (açarlar → kitablar, çanta → masa)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Qonşu qadın sənə yazır, çox narahatdır.\nKömək etmək istəyirsən. Cavab yaz və soruş.",
+   "accepted": [
+    "Where are your keys?",
+    "Oh! Where are your keys?",
+    "Sorry, where are your keys?"
+   ],
+   "shown_english": [
+    "Hi! My keys!"
+   ]
+  },
+  "reason": "Köhnə “Düzünü seç” Lamirin səhv sualına 3 düz variantdan seçim idi (qadağan; səsi deny-list-dədir). İndi öyrənən özü düz sualı deyir: your + are + -s. Oxu → danışıq.",
+  "risk": "Köhnə səs “Where is your keys?” (strangerF) deny-list-dədir, çalınmır. Lamirin səhv etməsi xətti bu kartda itir; səhv növü (is/are) c07 qaralamasında qalır. Fərziyyə Q1 (yazılı əkiz). Bacarıq dəyişir (oxu → danışıq): dərsdə danışıq 5-dən 6-ya qalxır; Q18 (məcburilik)."
+ },
+ {
+  "id": "u5d4_c10",
+  "goal": "Söhbəti açıb ayaqqabıların yerini soruşmaq (Where are my shoes?) və İloranın sualına yerlə cavab vermək.",
+  "screen": "S3",
+  "mode": "S3.baslat",
+  "skill": "speaking",
+  "situation_az": "Ayaqqabıların qapının yanında yox idi. İlora mətbəxdədir.\nSöhbəti sən başlat.",
+  "learner_action": "1-ci növbədə ayaqqabılarının yerini soruşur; İloranın cavabından sonra onun sualına (açarlar şəkildə masanın üstündədir) yerlə cavab verir.",
+  "accepted": [
+   "Where are my shoes?",
+   "Ilora, where are my shoes?",
+   "Sorry, where are my shoes?",
+   "On the table!",
+   "On the table."
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Under the chair!",
+    "existing": false
+   },
+   {
+    "role": "girl",
+    "text": "Where are my keys?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Oh, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "1-ci növbə: İlora “Under the chair!” deyir, ayaqqabılar stulun altında görünür. 2-ci növbə: İlora “Where are my keys?” soruşur, öyrənən “On the table!” deyir, bağlanış: “Oh, thanks!”. “Where is my shoes?” → kind plural; 2-ci növbədə “It's on the table.” → kind plural; “Under the chair!” → situasiyaya uyğun deyil (açarlar masadadır). “Sorry?” → sətir 0.75 sürətlə təkrarlanır.",
+  "new_audio": [
+   {
+    "role": "girl",
+    "text": "Under the chair!"
+   }
+  ],
+  "visual": "mövcud: ChatTimeline (lent görünüşü), HoldToTalk, DrawnScene room | yeni: DialogueRunner, növbə göstəricisi, rol kartında masanın üstündə açar dəstəsi ikonu",
+  "komek": [
+   "İpucu: 1-ci növbə: ayaqqabı çoxdur, Where-dən sonra is yox. 2-ci növbə: şəkildə açarlar haradadır?",
+   "İlk söz: Where (1-ci növbə), On (2-ci növbə)",
+   "Nümunə və səs: Where are my shoes? (boy səsi var); On the table! (strangerF səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Kafedəsən, kitabların masada yoxdur. Yanında bir qadın var.\nSöhbəti sən başlat.",
+   "accepted": [
+    "Where are my books?",
+    "Excuse me, where are my books?",
+    "Sorry, where are my books?",
+    "On the table!",
+    "On the table."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Under the chair!",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Where are my keys?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Oh, thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (İlora → adsız qadın), yer (ev → kafe), fakt (ayaqqabılar → kitablar)"
+  },
+  "written_twin": {
+   "mode": "W1.ilk",
+   "situation_az": "Sən işdəsən, İlora evdədir.\nSəhər ayaqqabıların qapının yanında yox idi. Ona yaz.",
+   "accepted": [
+    "Where are my shoes?",
+    "Hi! Where are my shoes?",
+    "Hi, Ilora! Where are my shoes?"
+   ],
+   "shown_english": []
+  },
+  "reason": "Köhnə “Səslə soruş” bir sual idi; Sən başlat Mini dialoqu sualı açılış növbəsinə qoyur və İloranın cavab sualı ilə D3-ün yer cavabını spiral növbə kimi qaytarır. Hissədə yeganə Mini dialoqdur. Danışıq qalır.",
+  "risk": "girl “Under the chair!” yoxdur → 1 yeni səs (İloranın cavabı; strangerF-də var). They're 2-ci hissədə öyrədilir, ona görə 2-ci növbənin hədəfi “On the table!”dir (They're qəbul siyahısında deyil; deyilsə Düz, neytral qeyd ilə). Proxy: 2 növbə = 2 sorğu. Fərziyyə Q1 (yazılı əkiz)."
+ },
+ {
+  "id": "u5d4_c22",
+  "goal": "Çox əşyanın yerini They're ilə demək: They're in your bag. (th /ð/ və They're).",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Lamir Tessaya qələmlərin yerini deyir.\nİndi İlora səndən soruşur. Şəkildə açarlar görünür.\nCavab ver.",
+  "learner_action": "Lamirin cümləsini (başqa yer) eşidir, sonra İloranın sualına şəkildəki yerə görə öz cümləsini deyir.",
+  "accepted": [
+   "They're in your bag.",
+   "They are in your bag.",
+   "In your bag.",
+   "Your keys are in your bag.",
+   "Ilora, they're in your bag.",
+   "Oh, they're in your bag."
+  ],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "They're on the chair.",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Where are my keys?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Oh, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İlora çantasını açır, açarları tapır: “Oh, thanks!”. “It's in your bag.” → kind plural; “They in your bag.” → kind be; “They is in your bag.” → kind be; “They're on the chair.” (eşidilən cümləni təkrar) → situasiyaya uyğun deyil.",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, VoiceOrb, SayBubble, PhotoCard | yeni: İloranın açıq çantasında açar dəstəsi şəkli",
+  "komek": [
+   "İpucu: Açarlar çoxdur: It's yox. th-ni d kimi demə, dilin ucu dişlər arasında.",
+   "İlk söz: They're",
+   "Nümunə və səs: They're in your bag. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Tessa İloraya kitabların yerini deyir.\nİndi Lamir səndən soruşur. Şəkildə ayaqqabılar görünür.\nCavab ver.",
+   "accepted": [
+    "They're under the chair.",
+    "They are under the chair.",
+    "Under the chair.",
+    "Your shoes are under the chair.",
+    "Lamir, they're under the chair."
+   ],
+   "partner_lines": [
+    {
+     "role": "friend",
+     "text": "Oh! They're on the table.",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Where are my shoes?",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Lamir, İlora → Tessa, Lamir), fakt (açarlar çantada → ayaqqabılar stulun altında)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "İlora işdədir, sənə yazır.\nSəhər açarları onun çantasına qoyduğunu görmüşdün.\nCavab yaz.",
+   "accepted": [
+    "They're in your bag.",
+    "They are in your bag.",
+    "Your keys are in your bag.",
+    "In your bag."
+   ],
+   "shown_english": [
+    "Where are my keys?"
+   ]
+  },
+  "reason": "Köhnə “Dinlə və təkrarla” təcrid olunmuş təkrar idi (qadağan). Kataloqa görə Növbə sənindir: başqa adamın başqa cümləsi (They're on the chair.) eşidilir, sonra öyrənən öz vəziyyətinə They're in your bag. deyir. th tələffüzü P1-ə və Köməyə keçir.",
+  "risk": "Fərziyyə Q7 (eşidilən cümlə fərqli olduğu üçün müstəqil). Fərziyyə Q1 (yazılı əkiz). Yazılı əkizin situasiyası çantanı adlandırır (fakt), ingilis cümləsini vermir; əsas versiyada fakt şəkildədir. Köhnə narrator nümunəsi yalnız Kömək 3-də. Yeni səs 0."
+ },
+ {
+  "id": "u5d4_c23",
+  "goal": "It's bir əşya, They're çox əşya üçündür: cavabı oxuyub hansı əşyaya aid olduğunu anlamaq; yeni söz jacket.",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "İlora gödəkcəsini və ayaqqabılarını axtarır.\nLamir çatda cavab verir. Oxu və hər birini yerinə qoy.",
+  "learner_action": "Çatdakı 4 qısa mesajı oxuyur və gödəkcə ilə ayaqqabıları otaqda 4 yerdən ikisinə qoyur. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Where's my jacket?",
+   "Where are my shoes?",
+   "They're under the table.",
+   "It's on the chair."
+  ],
+  "action_result": "Gödəkcə stulun üstündə, ayaqqabılar masanın altında görünür; İlora mətnlə yazır: “Thanks!” (səs yoxdur). Yerləri dəyişsə: kind plural (“It's — bir əşya: gödəkcə; They're — çox: ayaqqabılar”). Üstü/altı səhv: kind preposition.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread, DrawnScene room, ScenePlaceBoard (NewTaskScreens.tsx:286), ResultPanel, yeni söz vurğusu (teachCard u5d4_c23) | yeni: R1 mətn kartları bloku, gödəkcə və ayaqqabı ikonları",
+  "komek": [
+   "İpucu: It's bir əşya üçündür, They're çox əşya üçün.",
+   "Hədəfləri azalt: 4 yerdən 2-si qalır (stulun üstü və masanın altı).",
+   "Açar sözün mənası: jacket — gödəkcə."
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə Tessa telefonunu və kitablarını axtarır.\nİlora çatda cavab verir. Oxu və hər birini yerinə qoy.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Where's my phone?",
+    "Where are my books?",
+    "It's under the chair.",
+    "They're on the table."
+   ],
+   "change": "adam (İlora, Lamir → Tessa, İlora), yer (ev → kafe), fakt (gödəkcə, ayaqqabılar → telefon, kitablar)"
+  },
+  "reason": "Köhnə “Cavabı seç” 3 cümlədən seçim idi (qadağan). İndi cavab mesajlarının It's/They're-inə görə hansının gödəkcəyə, hansının ayaqqabılara aid olduğunu anlayıb yerinə qoyur: tək/çox fərqi hərəkətlə yoxlanır. Oxu qalır.",
+  "risk": "Cavab mesajları sualların tərsi sırasındadır ki, sıra ilə tapılmasın. Köhnə tapşırıq It's on the chair.-ı istehsal etdirirdi (seçimlə); istehsal c26, c28, c29-dadır. Cavabdan əvvəl səs yoxdur. 2 əşya 4 yerə: təsadüfi düz 1/12."
+ },
+ {
+  "id": "u5d4_c24",
+  "goal": "They're on the chair cümləsini eşidib çox əşyanın (qələmlərin) yerini tapmaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "İlora qələmlərini axtarır, Lamir onları tapır.\nDinlə və qələmlərin yerinə toxun.",
+  "learner_action": "İloranın sualını və Lamirin cavabını dinləyir, otaqda 4 yerdən birinə toxunur: masanın üstü, stulun üstü, stulun altı, çantanın içi. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Where are my pens?",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Oh! They're on the chair.",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Oh, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qələmlər stulun üstündə görünür, transkript açılır, İlora: “Oh, thanks!”. Stulun altı: kind preposition (on — üstündə); masanın üstü: kind meaning (chair — stul); çantanın içi: kind hearing.",
+  "new_audio": [],
+  "visual": "mövcud: DrawnScene room, SceneSpots, SoundButton, SlowButton, ResultPanel | yeni: otaqda 4 yer (çantanın içi daxil)",
+  "komek": [
+   "İpucu: Lamirin cavabının sonuna qulaq as: harada və nəyin?",
+   "Hədəfləri azalt: 4 yerdən 2-si qalır (stulun üstü və stulun altı).",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə Lamir açarlarını axtarır, Tessa onları tapır.\nDinlə və açarların yerinə toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Where are my keys?",
+     "existing": true
+    },
+    {
+     "role": "friend",
+     "text": "Oh! They're on the table.",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (İlora, Lamir → Lamir, Tessa), yer (ev → kafe), fakt (qələmlər stulun üstündə → açarlar masanın üstündə)"
+  },
+  "reason": "Köhnə “Söhbəti tamamla” 3 variantdan boşluq doldurma idi (qadağan). Tapşırığın öz səsləri (girl, boy) var: indi They're cümləsini eşidib qələmləri tapır. Oxu → dinləmə (U5 dinləmə hədəfi 26).",
+  "risk": "Boşluq doldurmada They're formasını seçmək idi; formanı istehsal c22, c28, c29 edir, burada anlama. Yeni səs 0. Təsadüfi düz 1/4. Mətni göstər: fərziyyə Q15."
+ },
+ {
+  "id": "u5d4_c26",
+  "goal": "Axtarılan çox əşyanı uzadarkən Here they are! demək (Here it is!-nin cəmi).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "İlora eynəyini axtarır. Eynək sənin əlindədir.\nOna uzadırsan. Cavab ver.",
+  "learner_action": "İloranın sualını eşidir və eynəyi uzadarkən mikrofonla cavab verir.",
+  "accepted": [
+   "Here they are!",
+   "Here they are.",
+   "They're here!",
+   "Oh, here they are!",
+   "Here they are, Ilora!"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Where are my glasses?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Oh, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Eynək İloranın əlinə keçir: “Oh, thanks!”. “Here it is!” → kind plural; “Here are they!” → kind order; “They're on the chair.” → situasiyaya uyğun deyil (eynək artıq əlindədir).",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, VoiceOrb, SayBubble, PhotoCard | yeni: əldə eynək şəkli",
+  "komek": [
+   "İpucu: Eynək artıq əlindədir, yerini demə; glasses çox əşya kimidir.",
+   "İlk söz: Here",
+   "Nümunə və səs: Here they are! (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə Lamir açarlarını axtarır. Açarlar sənin əlindədir.\nOna uzadırsan. Cavab ver.",
+   "accepted": [
+    "Here they are!",
+    "Here they are.",
+    "They're here!",
+    "Here they are, Lamir!"
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Where are my keys?",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (İlora → Lamir), yer (ev → kafe), fakt (eynək → açarlar)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "İlora sənə yazır. Eynəyi sənin çantanda qalıb.\nŞəklini çəkib göndərirsən. Cavab yaz.",
+   "accepted": [
+    "Here they are!",
+    "Here they are.",
+    "They're here!"
+   ],
+   "shown_english": [
+    "Where are my glasses?"
+   ]
+  },
+  "reason": "Köhnə “Səslə cavab” üz-üzə cavab idi; Danış → Cavab ver olduğu kimi qalır, ekranda hazır cümlə yoxdur. Danışıq qalır.",
+  "risk": "Köhnə səslər strangerF idi (İlora adı ilə); girl “Where are my glasses?” və “Oh, thanks!” var — səs = kimlik pulsuz düzəlir, yeni səs 0. Fərziyyə Q1 (yazılı əkiz; şəkil göndərmək kontekstində Here they are! təbiidir). Here you go! hələ öyrədilməyib (D6)."
+ },
+ {
+  "id": "u5d4_c27",
+  "goal": "Sualın növünə uyğun cavabı tanımaq: Where's → It's, Where are → They're, Is this? → Yes, it is.",
+  "screen": "R1",
+  "mode": "R1.cavabsiz",
+  "skill": "reading",
+  "situation_az": "Çıxmazdan əvvəl çatda üç sual var, sən iki cavab yazmısan.\nOxu: hansı suala hələ cavab verməmisən? Ona toxun.",
+  "learner_action": "Çatdakı 3 sualı və öz 2 cavabını oxuyur, cavabsız qalan suala toxunur. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Where's my jacket?",
+   "Where are my keys?",
+   "Is this your bag?",
+   "They're in your bag.",
+   "Yes, it is."
+  ],
+  "action_result": "İloranın “Where's my jacket?” mesajı vurğulanır, altında öyrənənin növbəti cavabı üçün yer açılır. Lamirin sualı seçilsə: kind plural (“They're — çox əşya: keys”); qonşunun sualı seçilsə: kind reply (“Yes, it is — Is this? sualına cavabdır”).",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (TaskScreens.tsx:161), ResultPanel | yeni: R1 mətn kartları bloku, cavabsız mesaja toxunma",
+  "komek": [
+   "İpucu: Hər cavabın əvvəlinə bax: They're hansı suala, Yes, it is hansı suala uyğundur?",
+   "Hədəfləri azalt: qonşunun sualı çıxır, 2 sual qalır.",
+   "Açar sözün mənası: They're — onlar (çox əşya)."
+  ],
+  "review_variant": {
+   "situation_az": "Kafedən çıxırsan. Çatda üç sual var, iki cavab yazmısan.\nOxu: hansı suala hələ cavab verməmisən? Ona toxun.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Where are my books?",
+    "Where's my phone?",
+    "Is this your cup?",
+    "It's in your bag.",
+    "No, it isn't."
+   ],
+   "change": "adam (İlora, Lamir, qonşu → Tessa, İlora, Lamir), yer (qapı → kafe), fakt (cavabsız: gödəkcə → kitablar; polyarlıq Yes → No)"
+  },
+  "reason": "Köhnə “Cavab cütü” sual-cavab cütləşdirmə idi (qadağan). Cavabsız qalan rejimi eyni bilgini istəyir (It's/They're/Yes cavabı hansı suala uyğundur), amma cüt düzəltmir: məntiqlə boş qalan sualı tapır. Oxu qalır.",
+  "risk": "Köhnə səslər (girl, boy, strangerF) R1-də cavabdan əvvəl çalınmır. Köhnə yayındırıcı “I'm fine, thanks.” itir. 3 hədəf (minimum). Çat qapıdakı üz-üzə söhbəti mesaja çevirir (yekun xülasə kimi)."
+ },
+ {
+  "id": "u5d4_c28",
+  "goal": "Mesajda çox əşyanın yerini yazmaq: They're on the table.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Tessa sənə yazır. Onun kitabları səhər səndə qalıb.\nŞəklə bax və cavab yaz.",
+  "learner_action": "Tessanın sualını və kitabların şəklini görür, klaviatura ilə yerini yazıb göndərir.",
+  "accepted": [
+   "They're on the table.",
+   "They are on the table.",
+   "On the table.",
+   "Your books are on the table.",
+   "Hi! They're on the table.",
+   "Hi, Tessa! They're on the table.",
+   "Oh, they're on the table."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! Where are my books?"
+  ],
+  "action_result": "Mesaj göndərilir, Tessa mətnlə cavab yazır: “Oh, OK! Thanks!” (səs yoxdur). “It's on the table.” → kind plural; “They on the table.” → kind be; “They is on the table.” → kind be.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, PhotoCard, Field, ResultPanel | yeni: şəkil — masanın üstündə kitablar",
+  "komek": [
+   "İpucu: Kitablar çoxdur: cavab It's ilə başlamır. Sonra yer.",
+   "İlk söz: They're",
+   "Nümunə və səs: They're on the table. (girl səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Lamir sənə yazır. Onun ayaqqabıları səhər səndə qalıb.\nŞəklə bax və cavab yaz.",
+   "accepted": [
+    "They're under the chair.",
+    "They are under the chair.",
+    "Under the chair.",
+    "Your shoes are under the chair.",
+    "Hi! They're under the chair."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! Where are my shoes?"
+   ],
+   "change": "adam (Tessa → Lamir), fakt (kitablar masanın üstündə → ayaqqabılar stulun altında)"
+  },
+  "reason": "Köhnə tapşırıq kafellərlə cavab qururdu (qadağan). Mesaj kanalı → Yaz, Cavab yaz: kafelsiz özü yazır, yer şəkildə görünür (situasiya cavabı vermir). Yazı qalır.",
+  "risk": "Köhnə strangerF səsləri (Tessa adı ilə) burada lazım deyil: çat yalnız mətndir. Yeni səs 0. Şəkildə yer aydın çəkilməlidir (masanın üstü)."
+ },
+ {
+  "id": "u5d4_c29",
+  "goal": "Üz-üzə suala They're + yer + your ilə cavab vermək: They're in your bag.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Tessa çıxır, qapıda səndən soruşur.\nŞəkildə səhər gördüyün var. Cavab ver.",
+  "learner_action": "Tessanın sualını eşidir, səhər şəklinə (Tessa kitablarını öz çantasına qoyur) baxıb mikrofonla cavab verir.",
+  "accepted": [
+   "They're in your bag.",
+   "They are in your bag.",
+   "In your bag.",
+   "Your books are in your bag.",
+   "Tessa, they're in your bag.",
+   "Oh, they're in your bag."
+  ],
+  "partner_lines": [
+   {
+    "role": "friend",
+    "text": "Where are my books?",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "Oh, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Tessa çantasını açır, kitabları tapır: “Oh, thanks!”. “It's in your bag.” → kind plural; “They're in my bag.” → kind possessive (çanta onundur); “They is in your bag.” → kind be.",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, VoiceOrb, SayBubble, PhotoCard | yeni: kiçik “səhər” şəkli (Tessa kitabları öz çantasına qoyur)",
+  "komek": [
+   "İpucu: Kitablar çoxdur, çanta isə Tessanındır.",
+   "İlk söz: They're",
+   "Nümunə və səs: They're in your bag. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə Lamir çıxır, səndən soruşur.\nŞəkildə gördüyün var. Cavab ver.",
+   "accepted": [
+    "They're on the table.",
+    "They are on the table.",
+    "On the table.",
+    "Your keys are on the table.",
+    "Lamir, they're on the table."
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Where are my keys?",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Tessa → Lamir), yer (qapı → kafe), fakt (kitablar çantada → açarlar masanın üstündə)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Tessa evə çatıb, sənə yazır.\nSəhər onun kitabları hara qoyduğunu görmüşdün.\nCavab yaz.",
+   "accepted": [
+    "They're in your bag.",
+    "They are in your bag.",
+    "Your books are in your bag.",
+    "In your bag."
+   ],
+   "shown_english": [
+    "Where are my books?"
+   ]
+  },
+  "reason": "Köhnə “Səslə cavab” üz-üzə cavab idi; Danış → Cavab ver qalır. Fakt situasiyada sözlə yox, şəkillə verilir (köhnə prompt “öz çantasına” deyirdi). Danışıq qalır.",
+  "risk": "Köhnədə İlora soruşurdu, səs strangerF idi; girl-də “Where are my books?” yoxdur, friend-də var — danışan Tessadır, yeni səs 0. Köhnə “Oh, yes! Thanks! Bye!” (strangerF) yerinə friend “Oh, thanks!”. c22 ilə eyni hədəf cümlə (kartın cümləsi), amma başqa adam və əşya. Fərziyyə Q1 (yazılı əkiz)."
+ }
+]

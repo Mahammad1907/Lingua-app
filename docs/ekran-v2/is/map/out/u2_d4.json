@@ -1,0 +1,690 @@
+[
+ {
+  "id": "u2d4_c07",
+  "goal": "Səsli mesajda eşitdiyin tanımadığın sözün hərf-hərf yazılışını “How do you spell it?” ilə (do ilə, düz söz sırası) soruşmaq.",
+  "screen": "W1",
+  "mode": "W1.sesli",
+  "skill": "writing",
+  "situation_az": "Otelin qonağı çatda səsli mesajla şəhərini dedi.\nŞəhəri formaya yazmalısan, yazılışını bilmirsən.",
+  "learner_action": "Səsli mesajı dinləyir və klaviatura ilə (kafel yoxdur) qonağa cavab mesajı yazıb Göndər basır.",
+  "accepted": [
+   "How do you spell it?",
+   "Tbilisi? How do you spell it?",
+   "Sorry? How do you spell it?",
+   "Hello! How do you spell it?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "It's Tbilisi.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Mesaj göndərilir, qonaq “OK! 👍” yazır (yalnız mətn, səs yoxdur); formada şəhər sahəsi narıncı “gözləyir” işarəsi alır.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, səsli mesaj balonu (callKind 'voice'), Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Azərbaycancada olmayan kiçik bir söz ingiliscə sualda lazımdır.",
+   "İlk söz: How",
+   "Söz bankı (U2, fərziyyə Q20): How / do / you / spell / it / is / your / ?",
+   "Nümunə və səs: How do you spell it? (girl səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Kursdakı yeni tanış səsli mesajla şəhərini dedi.\nOnu xəritədə tapmaq istəyirsən, yazılışı lazımdır.",
+   "accepted": [
+    "How do you spell it?",
+    "Tbilisi? How do you spell it?",
+    "Sorry? How do you spell it?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "It's Tbilisi.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (otel qonağı → kursdakı tanış), yer və məqsəd (forma → xəritə)"
+  },
+  "reason": "Köhnə 'Sualı qur' söz kafelləri ilə idi (brif: kafel yoxdur). Qonaq səsli mesaj göndərir → Yaz, Səsli mesaja yaz. Məqsəd (How-dan sonra do) sərbəst yazıda qalır; kafellər yalnız Kömək söz bankıdır.",
+  "risk": "“How you spell it?” → səhv (kind order/do). “Can you spell it, please?” bu kartda hələ öyrədilməyib (c08, 2-ci hissə): yazılsa düz, neytral qeyd “Dərsin ifadəsi: How do you spell it?”. Köhnə səsli mesaj qeydə alınmamışdı (🎤), indi mövcud strangerF sətri işlənir. Bu kartda öyrədilmiş yeganə hərflənməmiş səs “It's Tbilisi.”-dir (Guliyeva, Hasanova bu kartda öyrədilməyib), ona görə review da eyni sətri başqa adam/məqsədlə işlədir. Cavab balonunda hərflər göstərilmir ki, c12-nin sirri (T-B-I-L-I-S-I) açılmasın. fərziyyə Q20."
+ },
+ {
+  "id": "u2d4_c05",
+  "goal": "Hərf-hərf deyilən şəhər adını (R-I-G-A) eşidib hərfləri tanımaq; G (“ci”) ilə J (“cey”) fərqi.",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Hava limanında qonağı qarşılayırsan.\nO, şəhərini hərf-hərf deyir. Lövhəyə yığ.",
+  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuzdur), hərf lövhəsində (R I G A J E Y K) eşitdiyi hərflərə sıra ilə toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "It's R-I-G-A.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Oh, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qarşılama lövhəsində RIGA görünür, qonaq gülümsəyib “Oh, thanks!” deyir, transkript açılır. J seçilsə: “G — ci, J — cey” (kind hearing).",
+  "new_audio": [],
+  "visual": "mövcud: LetterBoard (TaskScreens.tsx:1292), SoundButton, SlowButton | yeni: qarşılama lövhəsi çərçivəsi (kodla), U2 mövzu səhnəsi",
+  "komek": [
+   "İpucu: “ci” və “cey” fərqinə qulaq as.",
+   "Hədəfləri azalt: lövhədə 5 hərf qalır (R, I, G, A, J).",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Kursda yeni tələbə şəhərini hərf-hərf deyir.\nDinlə və lövhəyə yığ.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "It's L-O-N-D-O-N.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (hava limanı → kurs), fakt (Riga → London; el/en fərqi)"
+  },
+  "reason": "Köhnə 'Hərfləri tut' artıq hərəkətdir (hərf lövhəsi). Kataloq §4: səsli hərf yığmaq → Dinlə və et, Qeyd et. Situasiyaya real məqsəd (qarşılama lövhəsi) əlavə olunur.",
+  "risk": "Hərf hissəsi: L1 bu hissədə 2/4 (fərziyyə Q3, ≤50%). Qismən yoxdur (partialOpts hərflər üçün bağlıdır). fərziyyə Q15."
+ },
+ {
+  "id": "u2d4_c10",
+  "goal": "Yan-yana iki eyni hərfi hərf-hərf deyəndə “double” işlətmək (MM → double M), “two M” yox.",
+  "screen": "S1",
+  "mode": "S1.sekil",
+  "skill": "speaking",
+  "situation_az": "İlora qonaq siyahısını yazır, pasport səndədir.\nO, soyadı görmür. Ona hərf-hərf de.",
+  "learner_action": "Əlindəki pasport kartında MAMMADOV soyadını görür, İloranın sualını dinləyir və mikrofonla soyadı hərf-hərf deyir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "It's M-A-double M-A-D-O-V.",
+   "M-A-double M-A-D-O-V.",
+   "It's M, A, double M, A, D, O, V."
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "How do you spell it?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İloranın siyahısında hərflər bir-bir görünür (MAMMADOV), o “Thanks!” deyir. “two M” deyilsə: səhv (kind literal) — “Hərf-hərf deyəndə double M deyilir.”",
+  "new_audio": [],
+  "visual": "mövcud: u2/word-double fonu, girl kartı, HoldToTalk, PhotoCard | yeni: pasport kartı (yalnız soyad MAMMADOV, kodla), İloranın siyahısında hərflərin yazılması (kodla), “tərəf-müqabil görmür” kartı",
+  "komek": [
+   "İpucu: Eyni hərf yan-yana gəlir — onu necə deyirsən?",
+   "İlk söz: It's",
+   "Nümunə və səs: It's M-A- double M-A-D-O-V. (boy səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Kursda İlora yeni tələbənin adını yazır.\nAd kartı səndədir, İlora onu görmür.",
+   "accepted": [
+    "It's G-U-double L-U.",
+    "G-U-double L-U.",
+    "It's G, U, double L, U."
+   ],
+   "partner_lines": [
+    {
+     "role": "girl",
+     "text": "How do you spell it?",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (otel → kurs), fakt (MAMMADOV → GULLU, double L)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "İlora mesaj yazır, qonağın soyadı lazımdır.\nPasportun şəkli səndədir: ABBASOV.",
+   "accepted": [
+    "It's A-double B-A-S-O-V.",
+    "A-double B-A-S-O-V.",
+    "A-double B-A-S-O-V"
+   ],
+   "shown_english": [
+    "How do you spell it?"
+   ]
+  },
+  "reason": "Köhnə 'Sözü tamamla' 3 variantdan boşluq doldurma idi (Duolingo tipli). Məqsəd “double” sözünü işlətməkdir, ona görə istehsala keçir: Danış → Şəkildən de (soyad yalnız öyrənəndə var). Bacarıq oxudan danışığa keçir (U2 hədəfi: danışıq +7).",
+  "risk": "“M-A-M-M-A-D-O-V” düz ingiliscədir: Düz, neytral qeyd “Dərsin ifadəsi: double M”. Proxy olmadan Yoxlanmadı, yazılı yol açıqdır. Oxu bu gündə 3 → 1 olur (U2 hədəfi oxu −3). fərziyyə Q1 (yazılı əkiz), Q4."
+ },
+ {
+  "id": "u2d4_c14",
+  "goal": "Hərf-hərf deyilən soyadı eşidib qoşa hərfi (double M) və son hərfi (I “ay”) düz tanımaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Resepsiyada dörd açar kartı var.\nQonaq soyadını hərf-hərf deyir. Onun kartına toxun.",
+  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuzdur), dörd açar kartından (Mamadli, Mammadli, Mammadly, Mamadly) birinə toxunub Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "It's M-A-double M-A-D-L-I.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Açar kartı qonağa keçir, o “Thank you!” deyir, transkript açılır. Mamadli: “double M — iki M yan-yana”; Mammadly: “Sonuncu hərf “ay” oxunur — I” (kind hearing).",
+  "new_audio": [],
+  "visual": "mövcud: SceneSpots, SoundButton, SlowButton, strangerF kartı | yeni: resepsiya piştaxtası və 4 açar kartı (soyadlar kodla yazılır)",
+  "komek": [
+   "İpucu: Qoşa hərfə və sonuncu hərfin oxunuşuna qulaq as.",
+   "Hədəfləri azalt: Mamadly və Mammadly sönür.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Kursda müəllimin masasında dörd ad nişanı var.\nMüəllim yeni tələbənin adını hərf-hərf deyir.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "It's G-U-double L-U.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (otel → kurs), fakt (Mammadli → Gullu; nişanlar Gulu, Gullo, Gullu, Gulo)"
+  },
+  "reason": "Köhnə 'Dinlə və seç' 3 yazılış variantından seçim idi. Kataloq §4: anlama + səs → Dinlə və et. Seçim indi səhnədə hərəkətdir: açar kartı qonağa verilir; yayındırıcılar köhnə səhv variantlarıdır, 4-cü kart əlavə olunub.",
+  "risk": "4 hədəf: təsadüfi tapma 1/4. Kartlardakı soyadlar ingiliscə söz deyil. Hərf hissəsi: L1 2/4 (fərziyyə Q3). fərziyyə Q15."
+ },
+ {
+  "id": "u2d4_c16",
+  "goal": "“Can you spell it, please?”, “It's B-A-K-U.” və “double L” sətirlərini oxuyub mənasını anlamaq: kim xahiş edir, kim hərfləri deyir, kim qoşa hərfi göstərir.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Kursun qeydiyyat günüdür, dörd nəfər var.\nHər balonu onu deyən adama ver.",
+  "learner_action": "Üç yazılı balonu oxuyur və hər birini səhnədəki uyğun adama sürüşdürür: boş forması olan qeydiyyatçı, Bakı açıqçası tutan qız, lövhədə HELLO sözünün LL hərflərini göstərən qız, çay içən kişi (yayındırıcı); sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "Can you spell it, please?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "It's B-A-K-U.",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "double L",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Can you spell it, please?",
+   "It's B-A-K-U.",
+   "double L"
+  ],
+  "action_result": "Balonlar adamların üstünə yapışır, sonra hər biri öz səsi ilə səslənir (yalnız cavabdan sonra). Xahiş balonu çay içən kişiyə verilsə: “Bu sual hərfləri istəyir — formanı dolduran adama lazımdır.” (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: PersonDot (NewTaskScreens.tsx:22), u2/word-can-spell fonu | yeni: R1 “Kimə?” lövhəsi, 4 adam (Lamir forma ilə, İlora Bakı açıqçası ilə, Tessa HELLO lövhəsi yanında, çay içən kişi), kodla",
+  "komek": [
+   "İpucu: Əvvəl ən əmin olduğun balonu yerinə qoy.",
+   "Hədəfləri azalt: çay içən kişi sönür.",
+   "Açar sözün mənası: spell — hərf-hərf demək."
+  ],
+  "review_variant": {
+   "situation_az": "Hava limanında qeydiyyat növbəsində üç nəfər danışır.\nHər balonu onu deyən adama ver.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "girl",
+     "text": "How do you spell it?",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Sorry? More slowly, please.",
+     "existing": true
+    },
+    {
+     "role": "friend",
+     "text": "double L",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "How do you spell it?",
+    "Sorry? More slowly, please.",
+    "double L"
+   ],
+   "change": "yer (kurs → hava limanı), sətirlər (boş forma tutan qadın, tez danışan işçini anlamayan kişi, HELLO lövhəsi)"
+  },
+  "reason": "Köhnə 'Kim nə dedi?' ingiliscə cümləni azərbaycanca mənasına qoşurdu (tərcümə cütü). Kataloq §4: mətnli anlama → Oxu və et, Kimə?. Məna indi situasiyadan anlaşılır: hər sözü ona ehtiyacı olan adama verirsən; tərcümə yoxdur.",
+  "risk": "Cavabdan əvvəl səs yoxdur (əks halda dinləmə sayılar). 4 adam, 3 balon: təsadüfi düzgün paylama 1/24. “double L” tam cümlə deyil, amma köhnə tapşırığın sətridir. Səhnədə HELLO yazısı öyrədilmiş sözdür."
+ },
+ {
+  "id": "u2d4_c12",
+  "goal": "Üz-üzə tanımadığın sözü hərf-hərf deməyi nəzakətlə xahiş etmək (Can you spell it, please?) və eşitdiyin hərfləri qeyd etmək.",
+  "screen": "S2",
+  "mode": "S2.qeyd",
+  "skill": "speaking",
+  "situation_az": "Oteldə qonaq şəhərini deyir, sən onu tanımırsan.\nŞəhəri formaya yazmalısan.",
+  "learner_action": "Qonağın sözünü dinləyir, mikrofonla nəzakətli xahiş edir; qonaq hərfləri deyəndən sonra hərf lövhəsində onlara toxunub formadakı şəhər sahəsini doldurur.",
+  "accepted": [
+   "Can you spell it, please?",
+   "How do you spell it?",
+   "Tbilisi? Can you spell it, please?",
+   "Sorry? Can you spell it, please?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "It's Tbilisi.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "It's T-B-I-L-I-S-I.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Sual qəbul olunur (danışıq nəticəsi bu anda yazılır), qonaq hərfləri deyir, öyrənən TBILISI yığır; formada şəhər sahəsi dolur, transkript açılır. Hərf səhvi olsa boz “Bir də dinlə” paneli (yazılmır).",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, LetterBoard, FormSheet (TaskScreens.tsx:1292, 1320), strangerF kartı | yeni: gizli kart skeleti (ActEngine)",
+  "komek": [
+   "İpucu: Bu dərsin nəzakətli xahişini xatırla.",
+   "İlk söz: Can",
+   "Nümunə və səs: Can you spell it, please? (boy səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Kursda yeni yoldaş soyadını deyir.\nOnu siyahıya yazmalısan, yazılışını bilmirsən.",
+   "accepted": [
+    "Can you spell it, please?",
+    "How do you spell it?",
+    "Guliyeva? Can you spell it, please?",
+    "Sorry? Can you spell it, please?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "It's Guliyeva.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "It's G-U-L-I-Y-E-V-A.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (otel → kurs), fakt (şəhər → soyad)"
+  },
+  "written_twin": {
+   "mode": "W1.sesli",
+   "situation_az": "Yeni tanış səsli mesajda soyadını göndərdi.\nOnu siyahıya yazmalısan, yazılışını bilmirsən.",
+   "accepted": [
+    "Can you spell it, please?",
+    "How do you spell it?",
+    "Sorry? Can you spell it, please?"
+   ],
+   "shown_english": []
+  },
+  "reason": "Köhnə tapşırıq səsli xahiş idi, cavab (hərflər) ilə heç nə edilmirdi. Soruş və et → Soruş və qeyd et: xahiş real məlumat boşluğunu açır, hərflər formaya yazılır. Bacarıq danışıq qalır (hərəkət addımı yazılmır).",
+  "risk": "Sirr bir variantdır (mövcud səslərdə şəhər+hərflər cütü az), adsız tanışda təkrarda başqa fakt gəlir (fərziyyə Q8). Proxy olmadan Yoxlanmadı, qonaq yenə cavab verir (kanonik). fərziyyə Q1 (yazılı əkiz). Qeyd: yoxlayıcıya görə S2.qeyd klaviatura sayılır."
+ },
+ {
+  "id": "u2d4_c03",
+  "goal": "Resepsiyaçının “How do you spell it?” sualını anlayıb uyğun cavab vermək: adı təkrarlamaq yox, hərf-hərf demək.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Otel resepsiyasındasan. Şəhərinin adını dedin.\nResepsiyaçıya cavab ver.",
+  "learner_action": "Resepsiyaçının sualını dinləyir (mətn gizlidir) və mikrofonla cavab verir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "It's B-A-K-U.",
+   "B-A-K-U.",
+   "Baku. B-A-K-U.",
+   "It's B, A, K, U."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Baku? How do you spell it?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Resepsiyaçı hərfləri formaya yazır (BAKU görünür) və “Thank you!” deyir; sonra sualın transkripti açılır. Yalnız “Baku.” deyilsə: Situasiyaya uyğun deyil — “Adı artıq dedin, indi hərfləri istəyir.”",
+  "new_audio": [],
+  "visual": "mövcud: u2/word-how-spell fonu, strangerF kartı, HoldToTalk | yeni: resepsiyaçının formasında hərflərin yazılması (kodla)",
+  "komek": [
+   "İpucu: Sualın sonundakı yeni sözə qulaq as: o, adı yox, başqa şey istəyir.",
+   "İlk söz: It's",
+   "Nümunə və səs: It's B-A-K-U. (girl səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "İdman zalında qeydiyyatdasan. Soyadını dedin.\nQeydiyyatçıya cavab ver (istəsən, uydurma soyad).",
+   "accepted": [
+    "It's A-L-I-Y-E-V.",
+    "It's H-A-S-A-N-O-V-A.",
+    "It's M-A-double M-A-D-O-V.",
+    "G-U-L-I-Y-E-V-A."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Sorry? Can you spell it, please?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (otel → idman zalı), fakt (şəhər → öz soyadı), sual (How do you spell it? → Can you spell it, please?)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Otel çatda sənə yazır. Şəhərinin adını artıq yazmısan.\nCavab yaz.",
+   "accepted": [
+    "It's B-A-K-U.",
+    "B-A-K-U.",
+    "B-A-K-U"
+   ],
+   "shown_english": [
+    "Baku? How do you spell it?"
+   ]
+  },
+  "reason": "Köhnə 'Dinlə və anla' 3 azərbaycanca məna variantından seçim idi. Sualı anladığını göstərməyin ən təbii yolu ona düz cavab verməkdir: Danış → Cavab ver. Bacarıq dinləmədən danışığa keçir (U2 hədəfi: dinləmə −3, danışıq +7).",
+  "risk": "Dinləmə anlaması indi danışıq nəticəsi ilə ölçülür; “Baku.” cavabı köhnə yayındırıcının (adı soruşur) qarşılığıdır (kind situation). Review-da öz soyad: pattern istənilən hərf ardıcıllığını qəbul edir (u2d4_c09 regex-i). Proxy olmadan Yoxlanmadı. fərziyyə Q1 (yazılı əkiz)."
+ },
+ {
+  "id": "u2d4_c15",
+  "goal": "Səsli mesajdakı tanımadığın sözün yazılışını mesajla nəzakətlə xahiş etmək (Can you spell it, please?).",
+  "screen": "W1",
+  "mode": "W1.sesli",
+  "skill": "writing",
+  "situation_az": "Qonaq səsli mesajda soyadını göndərdi.\nOnu siyahıya yazmalısan, yazılışını bilmirsən.",
+  "learner_action": "Səsli mesajı dinləyir və klaviatura ilə nəzakətli xahiş mesajı yazıb Göndər basır.",
+  "accepted": [
+   "Can you spell it, please?",
+   "Guliyeva? Can you spell it, please?",
+   "Sorry? Can you spell it, please?",
+   "How do you spell it?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "It's Guliyeva.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Mesaj göndərilir, qonaq “OK! 👍” yazır, siyahıda onun sətri narıncı “gözləyir” işarəsi alır (hərflər göstərilmir).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, səsli mesaj balonu (callKind 'voice'), Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Bu hissənin nəzakətli xahişini xatırla.",
+   "İlk söz: Can",
+   "Söz bankı (U2, fərziyyə Q20): Can / you / spell / it / please / , / ? / do",
+   "Nümunə və səs: Can you spell it, please? (boy səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Yeni tanış səsli mesajla şəhərini dedi.\nOna açıqca göndərəcəksən, yazılışını bilmirsən.",
+   "accepted": [
+    "Can you spell it, please?",
+    "Tbilisi? Can you spell it, please?",
+    "Sorry? Can you spell it, please?",
+    "How do you spell it?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "It's Tbilisi.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (qonaq → yeni tanış), fakt (soyad → şəhər)"
+  },
+  "reason": "Köhnə tapşırıq artıq sərbəst yazı idi, amma səsli mesaj qeydə alınmamışdı (🎤). Yaz → Səsli mesaja yaz: mövcud strangerF sətri mesaj kimi çalınır, kanal mesajdır → yazı.",
+  "risk": "Cavab balonunda hərflər göstərilmir (G-U-L-I-Y-E-V-A c13 review-u ilə eynidir). Köhnə review-dakı soyad (Guliyeva) əsas versiyaya keçdi, review şəhərə (Tbilisi) keçdi. “How do you spell it?” də qəbuldur (köhnə rule). c07 ilə eyni rejimdir, amma başqa hissədədir. fərziyyə Q20."
+ },
+ {
+  "id": "u2d4_c13",
+  "goal": "Hərf-hərf deyilişi söhbətdə idarə etmək: hərfləri soruşmaq, çox tez deyiləndə “Sorry? More slowly, please.” ilə yavaş təkrar istəmək.",
+  "screen": "S3",
+  "mode": "S3.temir",
+  "skill": "speaking",
+  "situation_az": "Kursa yeni tələbə gəldi, adını siyahıya yazırsan.",
+  "learner_action": "2 növbəli söhbət: əvvəl tələbənin adını və yazılışını soruşur; tələbə hərfləri çox tez deyəndə yavaş təkrar istəyir. Hər növbəni mikrofonla deyir (istəsə yazaraq).",
+  "accepted": [
+   "What's your name? How do you spell it?",
+   "What's your name? Can you spell it, please?",
+   "Hi! What's your name? How do you spell it?",
+   "Sorry? More slowly, please.",
+   "More slowly, please.",
+   "Slowly, please.",
+   "Sorry? Say that again, please.",
+   "Again, please."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "It's S-A-double T-A-R.",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "1-ci növbədən sonra tələbə hərfləri tez deyir (1.25 sürət). 2-ci növbədə təmir xahişindən sonra həmin sətir 0.75 sürətlə təkrar çalınır, siyahıda SATTAR yazılır; bağlanış: “Thank you!”. Təmirsiz birbaşa “Thank you!” də kanonik yolu bitirir (təmir heç vaxt səhv deyil).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, LiveChat lenti, HoldToTalk, setPlaybackRate, strangerM kartı | yeni: növbə göstəricisi, tələbə siyahısı kartı (kodla)",
+  "komek": [
+   "İpucu: 1-ci növbədə iki sual lazımdır; çox tez gələndə nə xahiş edirsən?",
+   "İlk söz: What's / Sorry?",
+   "Nümunə və səs: Sorry? More slowly, please. (boy səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Oteldə qonaq soyadını deyir, siyahıya yazırsan.",
+   "accepted": [
+    "How do you spell it?",
+    "Can you spell it, please?",
+    "Guliyeva? Can you spell it, please?",
+    "Sorry? More slowly, please.",
+    "More slowly, please.",
+    "Slowly, please.",
+    "Sorry? Say that again, please."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "It's Guliyeva.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "It's G-U-L-I-Y-E-V-A.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "OK! Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (kişi tələbə → qadın qonaq), yer (kurs → otel), fakt (Sattar → Guliyeva)"
+  },
+  "written_twin": {
+   "mode": "W1.sesli",
+   "situation_az": "Yeni tələbə səsli mesajla adını hərf-hərf göndərdi.\nÇox tez danışır, hərfləri tuta bilmədin.",
+   "accepted": [
+    "Sorry? More slowly, please.",
+    "More slowly, please.",
+    "Slowly, please.",
+    "Sorry? Say that again, please."
+   ],
+   "shown_english": []
+  },
+  "reason": "Köhnə 'Söhbəti sırala' balonları sıralamaq idi (Duolingo tipli, oxu). Söhbət üz-üzədir və sual, hərflər, təmir, yavaş təkrar ardıcıllığından ibarətdir → Mini dialoq, Başa düşmədim. Öyrənən sıranı oxumur, özü aparır.",
+  "risk": "Bacarıq oxudan danışığa keçir. Proxy limiti: 2 sorğu. Tez çalma setPlaybackRate ilə, Expo Go-da telefonda yoxlanmalıdır. 1-ci növbədə yalnız ad sualı → Bir hissə qaldı. Bağlanış sətri “Thank you!” tələbənin sözüdür. fərziyyə Q1 (yazılı əkiz)."
+ },
+ {
+  "id": "u2d4_c11",
+  "goal": "Hərf-hərf deyilən soyadı (H-A-S-A-N-O-V) eşidib düz yazmaq; “ey” (A) və “i” (E) səslərini qarışdırmamaq.",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Qeydiyyat masasında qonaq soyadını hərf-hərf deyir.\nDinlə və formaya yaz.",
+  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuzdur), formadakı soyad sahəsinə klaviatura ilə yazır və Yoxla basır.",
+  "accepted": [
+   "Hasanov"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "It's H-A-S-A-N-O-V.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Formada soyad təsdiqlənir (✓), qonaq “Thank you!” deyir, transkript açılır. Səhv hərflər cavabdan sonra işarələnir (kind hearing).",
+  "new_audio": [],
+  "visual": "mövcud: FormSheet (TaskScreens.tsx:1320), Field, SoundButton, SlowButton | yeni: yoxdur",
+  "komek": [
+   "İpucu: Hər hərfi eşidən kimi yaz; “ey” və “i” səslərini qarışdırma.",
+   "Hədəfləri azalt: ilk hərf (H) hazır yazılır.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "İdman zalında qeydiyyatçı qonağın soyadını eşidir.\nDinlə və formaya yaz.",
+   "accepted": [
+    "Abbasov"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "It's A-double B-A-S-O-V.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (qeydiyyat masası → idman zalı), fakt (Hasanov → Abbasov, qoşa hərf)"
+  },
+  "reason": "Köhnə 'Dinlə və yaz' səsli hərfləri yazmaqdır. Kataloq §4: səsli hərf yığmaq → Dinlə və et, Qeyd et (forma sahəsi). Bacarıq yazıdan dinləməyə keçir; real məqsəd (qeydiyyat forması) əlavə olunur.",
+  "risk": "Bacarıq yazı → dinləmə. Qismən yoxdur; təhlükəsiz yazı səhvi düz sayılır (assessPacketAnswer). Böyük/kiçik hərf fərqi nəzərə alınmır. fərziyyə Q15."
+ },
+ {
+  "id": "u2d4_c09",
+  "goal": "Öz adını It's ilə hərf-hərf demək (Ş → SH, Ə → A).",
+  "screen": "S1",
+  "mode": "S1.ozun",
+  "skill": "speaking",
+  "situation_az": "Resepsiyaçı adını formaya yazır.\nDinlə və cavab ver (istəsən, uydurma ad).",
+  "learner_action": "Resepsiyaçının sualını dinləyir və mikrofonla öz (və ya uydurma) adını hərf-hərf deyir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "It's A-L-I.",
+   "It's A-Y-T-A-N.",
+   "My name is Ali. A-L-I.",
+   "A-N-A-R.",
+   "It's S-H-A-H-I-N."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "What's your name? How do you spell it?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Resepsiyaçı hərfləri formaya yazır (ad sahəsində hərflər bir-bir görünür) və “Thank you!” deyir; sonra sualın mətni açılır.",
+  "new_audio": [],
+  "visual": "mövcud: strangerF kartı, HoldToTalk, FormSheet | yeni: formada hərflərin yazılması (kodla)",
+  "komek": [
+   "İpucu: Adının hər hərfini ingiliscə oxunuşla, ayrı-ayrı de.",
+   "İlk söz: It's",
+   "Nümunə və səs: It's A-double N-A. (strangerF səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Kursda müəllim adını siyahıya yazır.\nDinlə və cavab ver (istəsən, uydurma ad).",
+   "accepted": [
+    "It's A-L-I.",
+    "It's N-A-R-M-I-N.",
+    "My name is Ali. A-L-I.",
+    "L-A-L-A."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Can you spell it, please?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (otel → kurs), adam (resepsiyaçı → müəllim), sual (How do you spell it? → Can you spell it, please?)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kursun qeydiyyatçısı sənə mesaj yazdı.\nCavab yaz (istəsən, uydurma ad).",
+   "accepted": [
+    "It's A-L-I.",
+    "A-L-I",
+    "My name is Ali. A-L-I.",
+    "It's A-Y-T-A-N."
+   ],
+   "shown_english": [
+    "What's your name? How do you spell it?"
+   ]
+  },
+  "reason": "Köhnə tapşırıq artıq səsli cavab idi. Öz məlumatı (istənilən ad) olduğu üçün Danış → Özün haqqında; mövcud pattern istənilən hərf ardıcıllığını qəbul edir.",
+  "risk": "Proxy olmadan Yoxlanmadı (yazılı yol açıqdır). Ad hərflərinin tanınması proxy-də zəif ola bilər. Ş/Ə transliterasiyası yalnız situasiyada qeyd olunur (köhnə prompt). fərziyyə Q1 (yazılı əkiz)."
+ }
+]

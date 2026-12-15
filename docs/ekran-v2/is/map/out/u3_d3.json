@@ -1,0 +1,1143 @@
+[
+ {
+  "id": "u3d3a_c03",
+  "goal": "I'm Azerbaijani (millət) ilə I'm from Azerbaijan (ölkə) fərqini eşidib anlamaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Pasport nəzarətində oğlan özü haqqında deyir.\nDinlə və kartında onun dediyi sahəyə toxun.",
+  "learner_action": "Səsi dinləyir, oğlanın kartındakı 3 sahədən (Ölkə, Millət, Şəhər; ikon və Azərbaycanca ad) birinə toxunur, sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "I'm Azerbaijani.",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: “Millət” sahəsi dolur (Azərbaycan bayrağı nişanı), transkript açılır, oğlan deyir: “Thank you!”. “Ölkə” seçilsə → kind hearing (“Səsdə from yoxdur — bu, millətdir”); “Şəhər” → kind hearing (“Səsdə şəhər adı yoxdur”).",
+  "new_audio": [],
+  "visual": "mövcud: AudioPanel, SoundButton, SlowButton, ProfileCard, ResultPanel | yeni: pasport nəzarəti kartı (3 ikonlu sahə), U3 hava limanı fonu",
+  "komek": [
+   "İpucu: Sözün sonuna qulaq as: ölkə adıdır, yoxsa millət?",
+   "Hədəfləri azalt: 3 sahədən 2-si qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin resepsiyasında qız özü haqqında deyir.\nDinlə və kartında onun dediyi sahəyə toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I'm from Azerbaijan.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (oğlan → qız), yer (pasport nəzarəti → hostel), fakt (millət → ölkə sahəsi)"
+  },
+  "reason": "Köhnə “Dinlə və seç” Azərbaycanca tərcümə variantlarından seçim idi. İndi eşitdiyini kartın düz sahəsinə qoyur: millət ↔ ölkə fərqi hərəkətlə yoxlanır, dinləmə qalır.",
+  "risk": "Təsadüfi düz 1/3 (hədəf ≥3). Sahə adları Azərbaycanca və ikonla; “Nationality” sözü hələ öyrədilməyib (u3d3b_c10)."
+ },
+ {
+  "id": "u3d3a_c05",
+  "goal": "Ölkə (Turkey) ilə millət (Turkish) sözünü ayırmaq: I'm-dən sonra millət gəlir.",
+  "screen": "W1",
+  "mode": "W1.qaralama",
+  "skill": "writing",
+  "situation_az": "Dostun hostelin çatına özü haqqında mesaj yazıb.\nGöndərməzdən əvvəl səndən yoxlamağı xahiş edir.\nMesajda bir səhv var. Düzəlt və göndər.",
+  "learner_action": "Qaralamanı oxuyur, səhv sözü tapır və sahədə düzəldilmiş mesajı yazıb göndərir.",
+  "accepted": [
+   "I'm from Turkey. I'm Turkish."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "I'm from Turkey. I'm Turkey."
+  ],
+  "action_result": "Düzəldilmiş mesaj çata gedir, dost “👍” reaksiyası qoyur. Qaralamanı dəyişmədən göndərmək → kind meaning (“Turkey ölkədir; I'm-dən sonra millət gəlir”). “I'm from Turkey. I'm from Turkey.” → kind meaning.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: draft sahəsi (qaralama kartı, neytral rəng)",
+  "komek": [
+   "İpucu: Birinci cümlə ölkəni deyir, ikinci cümlə başqa şeyi.",
+   "İlk söz: I'm from Turkey. I'm T",
+   "Nümunə və səs: I'm from Turkey. I'm Turkish. (strangerF)"
+  ],
+  "review_variant": {
+   "situation_az": "Qatarda tanış olduğun qonşu sənə mesaj yazmaq istəyir.\nGöndərməzdən əvvəl səndən yoxlamağı xahiş edir.\nMesajda bir səhv var. Düzəlt və göndər.",
+   "accepted": [
+    "I'm from Russia. I'm Russian."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "I'm from Russia. I'm Russia."
+   ],
+   "change": "adam (dost → qatar qonşusu), fakt (Turkey → Russia), eyni kind meaning"
+  },
+  "reason": "Köhnə “Sözü tamamla” 3 variantdan bir boşluq idi (Duolingo). Qaralamanı düzəlt eyni səhvi (ölkə ↔ millət) tutur, amma öyrənən düz formanı özü yazır. Hissədə yazı payı artır, oxu azalır.",
+  "risk": "Fərziyyə Q9 (U3+ dərsdə ≤1 Qaralamanı düzəlt; D3-də yeganədir). Qaralamada yalnız bir səhv var (Turkey), deny-list sətri yoxdur, səslənmir. Nümunə səsi strangerF faylıdır (mövcud)."
+ },
+ {
+  "id": "u3d3a_c13",
+  "goal": "from olan cümləni (ölkə) millət cümləsindən ayırmaq: I'm Turkish / I'm from Turkey.",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Pasport nəzarətində türk qonağın kartında 2 boş sahə var.\nQeydləri oxu və uyğun olanı düz sahəyə qoy.",
+  "learner_action": "3 qısa qeydi oxuyur, ikisini kartdakı “Ölkə” və “Millət” sahələrinə qoyur, uyğun olmayanı kənarda saxlayır, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "I'm Turkish.",
+   "I'm from Turkey.",
+   "I'm Azerbaijani."
+  ],
+  "action_result": "Düz: kart dolur (Türkiyə bayrağı), möhür vurulur. “I'm from Turkey.” Millət sahəsinə qoyulsa → kind meaning (“from — ölkə”); “I'm Azerbaijani.” karta qoyulsa → kind meaning (“O, türkdür”).",
+  "new_audio": [],
+  "visual": "mövcud: ScenePlaceBoard, ResultPanel | yeni: pasport kartı (Ölkə / Millət sahələri, ikonla), mətn kartları bloku, bayraq nişanları",
+  "komek": [
+   "İpucu: from olan cümləni millət cümlələrindən ayır.",
+   "Hədəfləri azalt: uyğun olmayan qeyd çıxır.",
+   "Açar sözün mənası: from — -dan/-dən."
+  ],
+  "review_variant": {
+   "situation_az": "Qatarda rus sərnişinin biletində 2 boş sahə var.\nQeydləri oxu və uyğun olanı düz sahəyə qoy.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "I'm from Russia.",
+    "I'm Russian.",
+    "I'm Turkish."
+   ],
+   "change": "yer (pasport → qatar), fakt (Türkiyə → Rusiya)"
+  },
+  "reason": "Köhnə “Kim nə dedi?” tərcümə cütləşdirməsi idi. İndi mətni oxuyub kartın düz sahəsini doldurur: from ↔ millət fərqi hərəkətlə görünür, oxu qalır.",
+  "risk": "Səs yoxdur (R1 qaydası). Təsadüfi düz şansı aşağıdır (3 qeyd, 2 sahə). Sahə adları Azərbaycanca; Nationality hələ öyrədilməyib."
+ },
+ {
+  "id": "u3d3a_c14",
+  "goal": "Eşidilən millət sözünü (Turkish) düz yazmaq, ölkə adı (Turkey) ilə qarışdırmamaq.",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Hostelin resepsiyasında yeni qonaq özünü təqdim edir.\nDinlə və onun kartında millət sahəsini doldur.",
+  "learner_action": "Səsi dinləyir, kartdakı Millət sahəsinə eşitdiyi sözü yazır və Yoxla basır.",
+  "accepted": [
+   "Turkish",
+   "I'm Turkish."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I'm Turkish.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: kartda “Turkish” görünür, transkript açılır, qonaq deyir: “Thanks!”. “Turkey” yazılsa → kind hearing (“Turkey ölkədir; səsdə millət deyilir”).",
+  "new_audio": [],
+  "visual": "mövcud: FormSheet, Field, AudioPanel, SlowButton, ResultPanel | yeni: hostel qonaq kartı (U3 hostel səhnəsi)",
+  "komek": [
+   "İpucu: Ölkənin adını xatırla: millət sözü ondan düzəlir.",
+   "Hədəfləri azalt: ilk 3 hərf göstərilir.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Pasport nəzarətində sərnişin özünü təqdim edir.\nDinlə və onun kartında millət sahəsini doldur.",
+   "accepted": [
+    "Azerbaijani",
+    "I'm Azerbaijani."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I'm Azerbaijani.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (hostel → pasport nəzarəti), fakt (Turkish → Azerbaijani)"
+  },
+  "reason": "Köhnə “Dinlə və yaz” kontekstsiz idi. İndi qonağın kartını doldurur: eşitdiyini qeyd edir. Bölmə hədəfi dinləməni artırır, ona görə dinləmə kimi qeyd olunur.",
+  "risk": "Bacarıq yazıdan dinləməyə keçir (kataloq §4: “Dinlə və yaz” → Qeyd et). Klaviatura ilə yazılır, checker L1.qeyd-i klaviatura sayır."
+ },
+ {
+  "id": "u3d3a_c15",
+  "goal": "Millətini demək: I'm Azerbaijani (vurğu “ca” hecasında).",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Pasport nəzarətinin növbəsində sərnişinlər tanış olur.\nQonşun özü haqqında dedi. İndi sənin növbəndir.",
+  "learner_action": "Türk qonşunun cümləsini dinləyir, öz kartındakı Azərbaycan bayrağına baxır və mikrofonla millətini deyir (və ya “Yazaraq cavab ver”).",
+  "accepted": [
+   "I'm Azerbaijani.",
+   "I am Azerbaijani.",
+   "Hi! I'm Azerbaijani.",
+   "Hello! I'm Azerbaijani."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I'm Turkish.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Nice to meet you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qonşu gülümsəyir: “Nice to meet you!”. “I'm Azerbaijan.” → kind meaning (“Ölkə yox, millət”); “I'm from Azerbaijani.” → kind meaning; “I'm Turkish.” → kind situation (kartında Azərbaycan bayrağı var).",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, HoldToTalk, VoiceOrb, ResultPanel | yeni: bayraq rol kartı (Azərbaycan), pasport növbəsi fonu",
+  "komek": [
+   "İpucu: Qonşunun cümləsinin quruluşunu saxla, milləti öz kartına görə dəyiş.",
+   "İlk söz: I'm",
+   "Nümunə və səs: I'm Azerbaijani. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin resepsiyasında qonaqlar tanış olur.\nQonaq özü haqqında dedi. İndi sənin növbəndir.",
+   "accepted": [
+    "I'm Turkish.",
+    "I am Turkish.",
+    "Hi! I'm Turkish."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I'm Russian.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Nice to meet you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (pasport → hostel), fakt (sənin kartın Türkiyə, qonaq rus)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Hostelin çatında yeni tanış yazıb.\nOna millətini yaz.",
+   "accepted": [
+    "I'm Azerbaijani.",
+    "I am Azerbaijani.",
+    "Hi! I'm Azerbaijani."
+   ],
+   "shown_english": [
+    "I'm Turkish. And you?"
+   ]
+  },
+  "reason": "Köhnə “Dinlə və təkrarla” idi. Növbə sənindir: başqasının başqa cümləsini eşidir, öz millətini deyir; təkrar yox, köçürmədir. Vurğu Kömək nümunəsində və P1-dədir.",
+  "risk": "Fərziyyə Q7 (eşidilən cümlə fərqlidir), Q1 (yazılı əkiz), Q2 (proxy olmadan Yoxlanmadı). Review-da kart rol oyunudur (Türkiyə), öyrənənin həqiqi milləti deyil."
+ },
+ {
+  "id": "u3d3a_c07",
+  "goal": "Millət sözlərinin (Azerbaijani, Turkish, Russian) mənasını anlamaq.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Hostelin resepsiyasında qonaqlar özləri haqqında qeyd yazıb.\nHər qeydi oxu və onu yazan qonağa ver.",
+  "learner_action": "3 qeydi oxuyur və hər birini bayraq nişanlı 4 qonaqdan birinə sürüşdürür (Azərbaycan, Türkiyə, Rusiya, Gürcüstan), Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "I'm Azerbaijani.",
+   "I'm Turkish.",
+   "I'm Russian."
+  ],
+  "action_result": "Düz: hər qonaq öz qeydini alır, otaq açarı verilir. “I'm Russian.” gürcü qonağa verilsə → kind meaning (“Russian — Rusiyadan olan”). Gürcüstan bayraqlı qonaq yayındırıcıdır.",
+  "new_audio": [],
+  "visual": "mövcud: PersonDot, ResultPanel | yeni: give lövhəsi (ActEngine), bayraq nişanları, mətn kartları bloku",
+  "komek": [
+   "İpucu: Əvvəl ən əmin olduğun qeydi yerinə qoy.",
+   "Hədəfləri azalt: yayındırıcı qonaq çıxır.",
+   "Açar sözün mənası: Russian — rus."
+  ],
+  "review_variant": {
+   "situation_az": "Pasport nəzarətinin növbəsində sərnişinlər qeyd yazıb.\nHər qeydi oxu və onu yazan sərnişinə ver.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "I'm Russian.",
+    "I'm Turkish.",
+    "I'm from Azerbaijan."
+   ],
+   "change": "yer (hostel → pasport nəzarəti), fakt (qeydlər və sərnişinlər)"
+  },
+  "reason": "Köhnə “Kim nə dedi?” tərcümə cütləşdirməsi idi. İndi qeydi oxuyub sahibinə verir: məna bayraqla yoxlanır, oxu qalır.",
+  "risk": "Təsadüfi düz 1/24 (3 qeyd, 4 qonaq). Bayraqlar kodla çəkilir (kataloq §8)."
+ },
+ {
+  "id": "u3d3a_c10",
+  "goal": "Mesajda millətini yazmaq: I'm + millət (I'm Azerbaijani), ölkə adı ilə qarışdırmamaq.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Hostelin çatında yeni tanış özü haqqında yazdı.\nOna cavab yaz: millətini de.",
+  "learner_action": "Mesajı oxuyur və klaviatura ilə cavab yazıb göndərir.",
+  "accepted": [
+   "I'm Azerbaijani.",
+   "I am Azerbaijani.",
+   "Hi! I'm Azerbaijani.",
+   "I'm from Azerbaijan. I'm Azerbaijani."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "I'm Georgian. And you?"
+  ],
+  "action_result": "Cavab balonu gedir, tanış “😊” reaksiyası qoyur. “I'm Azerbaijan.” → kind meaning; “I'm from Azerbaijani.” → kind meaning; “Im Azerbaijani.” → kiçik düzəliş (apostrof).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: —",
+  "komek": [
+   "İpucu: Ölkə adı ilə millət sözünü qarışdırma.",
+   "İlk söz: I'm",
+   "Nümunə və səs: I'm Azerbaijani. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Qatarda tanış olduğun sərnişin sənə yazdı.\nOna cavab yaz: millətini de.",
+   "accepted": [
+    "I'm Azerbaijani.",
+    "I am Azerbaijani.",
+    "Hi! I'm Azerbaijani.",
+    "I'm from Azerbaijan. I'm Azerbaijani."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "I'm Russian. And you?"
+   ],
+   "change": "adam və yer (hostel tanışı → qatar sərnişini), fakt (Georgian → Russian)"
+  },
+  "reason": "Köhnə tapşırıq söz kafelləri ilə qurulurdu. İndi kafelsiz özü yazır (Cavab yaz); mesaj kanalı olduğu üçün yazı qalır.",
+  "risk": "Söz kafelləri yoxdur (U3-də söz bankı Kömək pilləsi deyil). Mesajdakı ingiliscə hədəf cümlə deyil, tanışın öz cümləsidir."
+ },
+ {
+  "id": "u3d3a_c11",
+  "goal": "Eşidilən millət sözünü (Georgian) düz yazmaq.",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Hostelin resepsiyasında gürcü qonaq qeydiyyatdan keçir.\nDinlə və onun kartında millət sahəsini doldur.",
+  "learner_action": "Səsi dinləyir, Millət sahəsinə eşitdiyi sözü yazır, Yoxla basır.",
+  "accepted": [
+   "Georgian",
+   "I'm Georgian."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I'm Georgian.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: kartda “Georgian” görünür, transkript açılır, qonaq deyir: “Thank you!”. “Georgia” yazılsa → kind hearing (ölkə); yazılış səhvi → kind spelling (“Yazılışı yoxla: Georgian”).",
+  "new_audio": [],
+  "visual": "mövcud: FormSheet, Field, AudioPanel, SlowButton, ResultPanel | yeni: hostel qonaq kartı",
+  "komek": [
+   "İpucu: Ölkənin adını xatırla: millət sözü ondan düzəlir.",
+   "Hədəfləri azalt: ilk 3 hərf göstərilir.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Pasport nəzarətində sərnişin özünü təqdim edir.\nDinlə və onun kartında millət sahəsini doldur.",
+   "accepted": [
+    "Russian",
+    "I'm Russian."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I'm Russian.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (hostel → pasport nəzarəti), fakt (Georgian → Russian)"
+  },
+  "reason": "Köhnə “Dinlə və yaz” kontekstsiz idi. İndi qonağın kartını doldurur. Dinləmə payı artır.",
+  "risk": "Situasiyada “gürcü” sözü milləti verir; tapşırığın məqsədi ingiliscə yazılışdır, ona görə Azərbaycanca millət adı cavabı vermir, amma asanlaşdırır. İstəsək “yeni qonaq” yazılar. Bacarıq yazıdan dinləməyə keçir."
+ },
+ {
+  "id": "u3d3a_c12",
+  "goal": "Tanışlıq söhbətini aparmaq: Where are you from? soruşub millətini və ölkəni demək.",
+  "screen": "S3",
+  "mode": "S3.baslat",
+  "skill": "speaking",
+  "situation_az": "Hostelin resepsiyasında növbədə yeni qonaq var.\nSöhbəti sən başlat, haradan olduğunu öyrən.",
+  "learner_action": "Mikrofonla salam verib qonağın haradan olduğunu soruşur, onun cavabından sonra özü haqqında deyir (2 növbə).",
+  "accepted": [
+   "Hi! Where are you from?",
+   "Hello! Where are you from?",
+   "Where are you from?",
+   "I'm from Azerbaijan. I'm Azerbaijani.",
+   "I'm Azerbaijani.",
+   "I'm from Azerbaijan."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I'm Georgian. And you?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Nice to meet you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "1-ci növbə: sual düzdürsə qonaq deyir: “I'm Georgian. And you?”. 2-ci növbə: öyrənən özü haqqında deyir, qonaq bağlayır: “Nice to meet you!”. “Where you from?” → kind question; “I'm Azerbaijan.” → kind meaning. “Sorry?” deyilsə sətir 0.75 sürətlə təkrarlanır.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, LiveChat, HoldToTalk, ResultPanel | yeni: DialogueRunner, növbə göstəricisi, U3 hostel fonu",
+  "komek": [
+   "İpucu: Əvvəl salam ver və onun ölkəsini soruş.",
+   "İlk söz: Hi! Where",
+   "Nümunə və səs: Hi! Where are you from? (girl)"
+  ],
+  "review_variant": {
+   "situation_az": "Qatarda yanında yeni sərnişin oturub.\nSöhbəti sən başlat, haradan olduğunu öyrən.",
+   "accepted": [
+    "Hello! Where are you from?",
+    "Hi! Where are you from?",
+    "Where are you from?",
+    "I'm from Azerbaijan. I'm Azerbaijani.",
+    "I'm Azerbaijani.",
+    "I'm from Azerbaijan."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I'm Russian. And you?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Nice to meet you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (hostel → qatar), fakt (Georgian → Russian)"
+  },
+  "written_twin": {
+   "mode": "W1.ilk",
+   "situation_az": "Hostelin çatına yeni qonaq qoşulub.\nSalam yaz və onun haradan olduğunu soruş.",
+   "accepted": [
+    "Hi! Where are you from?",
+    "Hello! Where are you from?",
+    "Where are you from?"
+   ],
+   "shown_english": []
+  },
+  "reason": "Köhnə “Söhbəti sırala” hazır balonları sıralamaq idi. Söhbət üz-üzədir, ona görə Mini dialoq: öyrənən hər növbəni özü deyir. Danışıq payı artır, oxu azalır.",
+  "risk": "Mini dialoq hissədə 1-dir. Proxy limiti: 2 növbə = 2 sorğu (Q2). Yazılı əkiz Q1. Qonağın cavabı mövcud “I'm Georgian. And you?” faylıdır; köhnə uzun sətir (I'm from Georgia. I'm Georgian. And you?) səslənməyib, yeni səs lazım deyil."
+ },
+ {
+  "id": "u3d3b_c03",
+  "goal": "Millət sözünü böyük hərflə və düz formada yazmaq: English (england/english deyil).",
+  "screen": "W1",
+  "mode": "W1.forma",
+  "skill": "writing",
+  "situation_az": "Hostelin qeydiyyat vərəqində qonaq yalnız ölkəsini yazıb.\nMillət sahəsini sən doldur.",
+  "learner_action": "Vərəqdəki qonaq qeydini oxuyur və Millət sahəsinə sözü yazır, Göndər basır.",
+  "accepted": [
+   "English"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "I'm from England."
+  ],
+  "action_result": "Vərəqdə “English” görünür, resepsiya möhürü vurulur. “english” → kind spelling (“Millət sözü böyük hərflə yazılır”); “England” → kind meaning (“England ölkədir”).",
+  "new_audio": [],
+  "visual": "mövcud: FormSheet, Field, ResultPanel | yeni: hostel qeydiyyat vərəqi (sahə adı Azərbaycanca: Millət)",
+  "komek": [
+   "İpucu: Həm hərfin böyüklüyünə, həm sözün sonuna bax.",
+   "İlk söz: Eng",
+   "Nümunə və səs: I'm English. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Qatarda bilet siyahısında sərnişin yalnız ölkəsini yazıb.\nMillət sahəsini sən doldur.",
+   "accepted": [
+    "Russian"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "I'm from Russia."
+   ],
+   "change": "yer (hostel → qatar), fakt (England → Russia)"
+  },
+  "reason": "Köhnə “Düz yazını seç” 3 yazılışdan seçim idi. Kataloq §4: Forma. İndi sözü özü yazır, böyük hərf və ölkə ↔ millət səhvi yoxlanır.",
+  "risk": "Böyük hərf yoxlaması gradeText-də ayrıca kind spelling istəyir (təhlükəsiz typo sayılmamalıdır). Sahə adı Azərbaycanca, çünki Nationality u3d3b_c10-da öyrədilir."
+ },
+ {
+  "id": "u3d3b_c05",
+  "goal": "Ölkədən millətə keçmək: from England → English, from the USA → American, from Turkey → Turkish.",
+  "screen": "L1",
+  "mode": "L1.kime",
+  "skill": "listening",
+  "situation_az": "Dil klubunda qonaqlar növbə ilə ölkəsini deyir.\nDinlə və hər qonağa öz millət nişanını ver.",
+  "learner_action": "Hər qonaq danışanda avatarı işıqlanır; öyrənən 4 nişandan uyğununu ona sürüşdürür, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I'm from England.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Hello! I'm from the USA.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Hi! I'm from Turkey.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "English",
+   "American",
+   "Turkish",
+   "Russian"
+  ],
+  "action_result": "Düz: qonaqlar nişanlarını taxır, transkript açılır, sonuncu deyir: “Thanks!”. Səhv nişan → kind hearing (“Səsdə England var — English”). “Russian” yayındırıcıdır.",
+  "new_audio": [],
+  "visual": "mövcud: PersonDot, AudioPanel, SlowButton, ResultPanel | yeni: give lövhəsi, ad nişanları, danışanı işıqlandırma",
+  "komek": [
+   "İpucu: Hər cümlədəki ölkədən millətə keç.",
+   "Hədəfləri azalt: yayındırıcı nişan çıxır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin mətbəxində qonaqlar növbə ilə ölkəsini deyir.\nDinlə və hər qonağa öz millət nişanını ver.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I'm from Russia.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Hi! I'm from Georgia.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "I'm from England.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Oh, nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "Russian",
+    "Georgian",
+    "English",
+    "American"
+   ],
+   "change": "yer (klub → hostel mətbəxi), fakt (ölkələr və nişanlar)"
+  },
+  "reason": "Köhnə “Cavab cütü” iki ingiliscə cümləni cütləşdirmək idi (match). İndi qonaqları dinləyib nişan verir: ölkə → millət əlaqəsi hərəkətlə yoxlanır. Bölmədə dinləmə payı artır.",
+  "risk": "Bacarıq oxudan dinləməyə keçir. 3 qonaq eyni strangerF səsindədir (fərqli adsız qadın avatarları, danışan işıqlanır); köhnə tapşırıqdakı girl/boy səsləri işlədilmir, çünki İlora və Lamir azərbaycanlıdır (kanon). Nişanlardakı sözlər yazılıdır, amma hədəf səsdən gəlir."
+ },
+ {
+  "id": "u3d3b_c07",
+  "goal": "Millətini təqdim etmək: I'm German (G “c” kimi oxunur).",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Hostelin resepsiyasında bayraq oyunu: hər kəsin kartı var.\nQonaq öz kartını dedi. İndi sənin növbəndir.",
+  "learner_action": "Qonağın cümləsini dinləyir, öz kartındakı Almaniya bayrağına baxır və mikrofonla millətini deyir.",
+  "accepted": [
+   "I'm German.",
+   "I am German.",
+   "Hi! I'm German.",
+   "Hello! I'm German."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I'm American.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Oh, nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qonaq deyir: “Oh, nice!”, sənin bayrağın lövhəyə keçir. “I'm Germany.” → kind meaning; “I'm American.” → kind situation (kartında Almaniya var).",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, HoldToTalk, VoiceOrb, ResultPanel | yeni: bayraq rol kartı (Almaniya, ABŞ)",
+  "komek": [
+   "İpucu: Qonağın cümləsinin quruluşunu saxla, milləti öz kartına görə dəyiş.",
+   "İlk söz: I'm",
+   "Nümunə və səs: I'm German. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Dil klubunda bayraq oyunu davam edir.\nQonaq öz kartını dedi. İndi sənin növbəndir.",
+   "accepted": [
+    "I'm American.",
+    "I am American.",
+    "Hi! I'm American."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I'm German.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Nice to meet you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (hostel → klub), fakt (sənin kartın ABŞ, qonaq alman)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Dil klubunun çatında bayraq oyunu oynayırsınız.\nQonaq yazıb. Kartındakı bayrağa görə cavab yaz.",
+   "accepted": [
+    "I'm German.",
+    "I am German.",
+    "Hi! I'm German."
+   ],
+   "shown_english": [
+    "I'm English. And you?"
+   ]
+  },
+  "reason": "Köhnə “Dinlə və təkrarla” idi. Növbə sənindir: başqasının başqa cümləsini eşidir, öz kartına görə deyir. Tələffüz (German) Kömək nümunəsində və P1-dədir.",
+  "risk": "Fərziyyə Q7, Q1, Q2. Rol oyunu: kartdakı ölkə öyrənənin həqiqi ölkəsi deyil. Yazılı əkizdə kart Almaniyadır (ekranda bayraq)."
+ },
+ {
+  "id": "u3d3b_c14",
+  "goal": "England (ölkə) ilə English (millət) fərqini oxuyub anlamaq.",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Dil klubunda masalar bayraqla ayrılıb.\nHər qonağın qeydini oxu və onu öz masasına apar.",
+  "learner_action": "3 qeydi oxuyur və hər birini 4 bayraqlı masadan birinə qoyur (İngiltərə, Almaniya, ABŞ, Fransa), Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "I'm English.",
+   "I'm German.",
+   "I'm American."
+  ],
+  "action_result": "Düz: qonaqlar masalarında oturur. “I'm English.” ABŞ masasına qoyulsa → kind meaning (“English — İngiltərədən olan”). Fransa masası yayındırıcıdır.",
+  "new_audio": [],
+  "visual": "mövcud: ScenePlaceBoard, ResultPanel | yeni: U3 dil klubu səhnəsi (masalar), bayraq nişanları",
+  "komek": [
+   "İpucu: Hər millət sözündə ölkənin adını axtar.",
+   "Hədəfləri azalt: yayındırıcı masa çıxır.",
+   "Açar sözün mənası: English — ingilis."
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin mətbəxində masalar bayraqla ayrılıb.\nHər qonağın qeydini oxu və onu öz masasına apar.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "I'm Russian.",
+    "I'm English.",
+    "I'm Georgian."
+   ],
+   "change": "yer (klub → hostel), fakt (qeydlər və masalar: Rusiya, İngiltərə, Gürcüstan, ABŞ)"
+  },
+  "reason": "Köhnə “Sözü tamamla” 3 variantdan boşluq idi. İndi qeydi oxuyub qonağı ölkəsinin masasına aparır: millət sözünün mənası hərəkətlə yoxlanır, oxu qalır.",
+  "risk": "Təsadüfi düz 1/24. Bayraqlar kodla çəkilir. Mətnlərdə hədəf söz görünür, amma seçim bayraqla edilir, tərcümə yoxdur."
+ },
+ {
+  "id": "u3d3a_c09",
+  "goal": "Söhbətdə And you? sualına öz millətini demək: I'm + millət.",
+  "screen": "S1",
+  "mode": "S1.ozun",
+  "skill": "speaking",
+  "situation_az": "Hosteldə yeni tanış özü haqqında deyir və səndən soruşur.\nÖz millətini de.",
+  "learner_action": "Tanışın sətrini dinləyir və mikrofonla öz millətini deyir (həqiqi və ya uydurma).",
+  "accepted": [
+   "I'm Azerbaijani.",
+   "I am Azerbaijani.",
+   "I'm Azerbaijani. And you?",
+   "I'm Russian.",
+   "I'm Georgian.",
+   "I'm German."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I'm Turkish. And you?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Nice to meet you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Tanış deyir: “Nice to meet you!”. Hər öyrədilmiş millət qəbuldur (pattern). “I'm Azerbaijan.” → kind meaning (“Ölkə yox, millət”); “I'm from Azerbaijan.” → kind meaning (“Bu, haradan olduğundur; millətini de”).",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, HoldToTalk, VoiceOrb, ResultPanel | yeni: —",
+  "komek": [
+   "İpucu: Bu dəfə from olmadan, millətinlə cavab ver.",
+   "İlk söz: I'm",
+   "Nümunə və səs: I'm Azerbaijani. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Qatarda qonşu sərnişin özü haqqında deyir və səndən soruşur.\nÖz millətini de.",
+   "accepted": [
+    "I'm Azerbaijani.",
+    "I am Azerbaijani.",
+    "I'm Azerbaijani. And you?",
+    "I'm Turkish.",
+    "I'm English."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I'm Russian. And you?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Nice to meet you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam və yer (hostel tanışı → qatar qonşusu), fakt (Turkish → Russian)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Dil klubunun çatında yeni üzv yazıb.\nOna öz millətini yaz.",
+   "accepted": [
+    "I'm Azerbaijani.",
+    "I am Azerbaijani.",
+    "I'm Azerbaijani. And you?"
+   ],
+   "shown_english": [
+    "I'm German. And you?"
+   ]
+  },
+  "reason": "Köhnə tapşırıq artıq danışıq idi və istənilən milləti qəbul edirdi (pattern), ona görə Özün haqqında rejimi. Üz-üzə söhbətdir, danışıq qalır.",
+  "risk": "Q1, Q2. accepted siyahısı nümunədir; əsl yoxlama köhnə pattern-dir (azeri istisna, öyrədilmiş millətlər). Situasiyada hədəf cümlə yoxdur."
+ },
+ {
+  "id": "u3d3b_c15",
+  "goal": "from olan cümləni (I'm from England) millət cümləsindən (I'm English) ayırmaq.",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Hostelin mətbəxində ingilis qonağın kartında 2 boş sahə var.\nQeydləri oxu və uyğun olanı düz sahəyə qoy.",
+  "learner_action": "3 qeydi oxuyur, ikisini kartdakı “Ölkə” və “Millət” sahələrinə qoyur, uyğun olmayanı kənarda saxlayır, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "I'm from England.",
+   "I'm English.",
+   "I'm American."
+  ],
+  "action_result": "Düz: kart dolur (İngiltərə bayrağı). “I'm English.” Ölkə sahəsinə qoyulsa → kind meaning (“from yoxdur — bu, millətdir”); “I'm American.” karta qoyulsa → kind meaning (“O, İngiltərədəndir”).",
+  "new_audio": [],
+  "visual": "mövcud: ScenePlaceBoard, ResultPanel | yeni: qonaq kartı (Ölkə / Millət sahələri), mətn kartları bloku, bayraq nişanları",
+  "komek": [
+   "İpucu: from olan cümləni millət cümlələrindən ayır.",
+   "Hədəfləri azalt: uyğun olmayan qeyd çıxır.",
+   "Açar sözün mənası: from — -dan/-dən."
+  ],
+  "review_variant": {
+   "situation_az": "Qatarda alman sərnişinin biletində 2 boş sahə var.\nQeydləri oxu və uyğun olanı düz sahəyə qoy.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "I'm German.",
+    "I'm from Germany.",
+    "I'm French."
+   ],
+   "change": "yer (hostel → qatar), fakt (İngiltərə → Almaniya)"
+  },
+  "reason": "Köhnə “Kim nə dedi?” tərcümə cütləşdirməsi idi. İndi kartın Ölkə və Millət sahələrini qeydlərlə doldurur: from ↔ millət fərqi hərəkətlə görünür.",
+  "risk": "u3d3a_c13 ilə eyni lövhədir (başqa hissə, başqa ölkə). Sahə adları Azərbaycanca."
+ },
+ {
+  "id": "u3d3b_c16",
+  "goal": "Eşidilən millət sözünü (American) düz yazmaq, ölkə (the USA) ilə qarışdırmamaq.",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Dil klubunda yeni üzvlər üçün ad nişanı hazırlayırsan.\nDinlə və nişana qonağın millətini yaz.",
+  "learner_action": "Səsi dinləyir, nişandakı Millət sahəsinə eşitdiyi sözü yazır, Yoxla basır.",
+  "accepted": [
+   "American",
+   "I'm American."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I'm American.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: nişan çap olunur, transkript açılır, qonaq deyir: “Thanks!”. “the USA” yazılsa → kind hearing (“the USA ölkədir; səsdə millət deyilir”); “american” → kind spelling.",
+  "new_audio": [],
+  "visual": "mövcud: Field, AudioPanel, SlowButton, ResultPanel | yeni: klub ad nişanı kartı",
+  "komek": [
+   "İpucu: Ölkənin adı ilə millət sözü fərqlidir — millət sözünü yaz.",
+   "Hədəfləri azalt: ilk 3 hərf göstərilir.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin mətbəxində qonaqlar üçün ad nişanı hazırlayırsan.\nDinlə və nişana qonağın millətini yaz.",
+   "accepted": [
+    "German",
+    "I'm German."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I'm German.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (klub → hostel), fakt (American → German)"
+  },
+  "reason": "Köhnə “Dinlə və yaz” kontekstsiz idi. İndi ad nişanını doldurur: eşitdiyini qeyd edir. Dinləmə payı artır.",
+  "risk": "Bacarıq yazıdan dinləməyə keçir. D3-də üç L1.qeyd var (hər hissədə biri, fərqli səhnə)."
+ },
+ {
+  "id": "u3d3b_c09",
+  "goal": "Ölkəni və milləti birlikdə demək: I'm from France. I'm French.",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Hostelin mətbəxində bayraq oyunu: hər kəsin kartı var.\nQonaq öz kartını dedi. İndi sənin növbəndir.",
+  "learner_action": "Qonağın iki cümləsini dinləyir, öz kartındakı Fransa bayrağına baxır və mikrofonla ölkəni və milləti deyir.",
+  "accepted": [
+   "I'm from France. I'm French.",
+   "Hi! I'm from France. I'm French.",
+   "I am from France. I am French.",
+   "I'm French."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I'm from Germany. I'm German.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Oh, nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qonaq deyir: “Oh, nice!”. Yalnız “I'm from France.” deyilsə → Bir hissə qaldı (millətini də de). “I'm France.” → kind meaning; “I'm German.” → kind situation (kartında Fransa var).",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, HoldToTalk, VoiceOrb, ResultPanel | yeni: bayraq rol kartı (Fransa, Almaniya)",
+  "komek": [
+   "İpucu: Qonaq kimi iki cümlə de: əvvəl ölkə, sonra millət.",
+   "İlk söz: I'm from",
+   "Nümunə və səs: I'm from France. I'm French. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Pasport nəzarətinin növbəsində bayraq oyunu oynayırsınız.\nSərnişin öz kartını dedi. İndi sənin növbəndir.",
+   "accepted": [
+    "I'm from Germany. I'm German.",
+    "Hi! I'm from Germany. I'm German.",
+    "I'm German."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I'm from France. I'm French.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Nice to meet you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (hostel → pasport nəzarəti), fakt (sənin kartın Almaniya, qonaq Fransa)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Hostelin çatında bayraq oyunu oynayırsınız.\nQonaq yazıb. Kartındakı bayrağa görə cavab yaz.",
+   "accepted": [
+    "I'm from the USA. I'm American.",
+    "Hi! I'm from the USA. I'm American.",
+    "I'm American."
+   ],
+   "shown_english": [
+    "I'm from England. I'm English."
+   ]
+  },
+  "reason": "Köhnə “Sözü tamamla” mesaj deyil, üz-üzə təqdimatdakı boşluq idi (3 variant). Növbə sənindir: qonağın nümunəsindən öz kartına keçir, France ↔ French fərqini özü deyir. Danışıq payı artır.",
+  "risk": "Bacarıq oxudan danışığa keçir. Fərziyyə Q7, Q1, Q2. İki hissəli cavab: “Bir hissə qaldı” yalnız iki hissəli cavabda (kataloq S1). Yazılı əkizdə kart ABŞ-dır (ekranda bayraq)."
+ },
+ {
+  "id": "u3d3b_c17",
+  "goal": "Eşidilən millət sözünü (French) tanımaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Hostelin resepsiyasında yeni qonaq özünü təqdim edir.\nDinlə və onun kartında düz bayrağa toxun.",
+  "learner_action": "Səsi dinləyir, kartdakı 4 bayraqdan birinə toxunur (Fransa, Almaniya, İngiltərə, ABŞ), Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hello! I'm French.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: kartda Fransa bayrağı qalır, transkript açılır, qonaq deyir: “Thank you!”. Almaniya seçilsə → kind hearing (“Səsdə German yoxdur”).",
+  "new_audio": [],
+  "visual": "mövcud: AudioPanel, SoundButton, SlowButton, ResultPanel | yeni: bayraq nişanları (kodla), qonaq kartı",
+  "komek": [
+   "İpucu: Cümlənin sonundakı millət sözünə qulaq as.",
+   "Hədəfləri azalt: 4 bayraqdan 2-si qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Dil klubunda yeni qonaq özünü təqdim edir.\nDinlə və onun kartında düz bayrağa toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Hi! I'm English.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (hostel → klub), fakt (French → English)"
+  },
+  "reason": "Köhnə “Dinlə və seç” Azərbaycanca millət adlarından seçim idi. İndi bayrağa toxunur: söz siyahısı yoxdur, dinləmə qalır.",
+  "risk": "Təsadüfi düz 1/4. Bayraq millət yox ölkə işarəsidir; French → Fransa əlaqəsi tapşırığın özüdür."
+ },
+ {
+  "id": "u3d3b_c11",
+  "goal": "Formada First name, Last name və Nationality sahələrini doldurmaq; millət sahəsinə ölkə yazmamaq.",
+  "screen": "W1",
+  "mode": "W1.forma",
+  "skill": "writing",
+  "situation_az": "Hostelə yazılırsan.\nQeydiyyat vərəqini doldur (istəsən, uydurma məlumat).",
+  "learner_action": "Üç sahəni klaviatura ilə doldurur: ad, soyad, millət, sonra Göndər basır.",
+  "accepted": [
+   "Aysel",
+   "Mammadova",
+   "Azerbaijani"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "First name",
+   "Last name",
+   "Nationality"
+  ],
+  "action_result": "Vərəq qəbul olunur, resepsiya açarı verir. Millət sahəsinə “Azerbaijan” → kind meaning (“millət sətrinə ölkə adı yazılmır”); “azerbaijani” → kind spelling. Boş sahə → “Millətini də yaz.” (Bir hissə qaldı).",
+  "new_audio": [],
+  "visual": "mövcud: FormSheet, Field, ResultPanel, U3 hostel səhnəsi (u3/hostel) | yeni: —",
+  "komek": [
+   "İpucu: Hər sətrin başlığını oxu; millət sətrinə ölkə adı yazılmır.",
+   "İlk söz: Millət sahəsi üçün: Azer",
+   "Nümunə və səs: Nationality: Azerbaijani. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Hosteldə dostunu qeydiyyata yazırsan.\nPasportuna baxıb formanı doldur.",
+   "accepted": [
+    "Smith",
+    "Anna",
+    "American"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "SMITH ANNA",
+    "the USA",
+    "Last name",
+    "First name",
+    "Nationality"
+   ],
+   "change": "adam (özün → dostun), fakt (pasportdan: Smith, Anna, the USA → American), sahələrin sırası"
+  },
+  "reason": "Köhnə “Formanı doldur” artıq Forma tipli idi; Yaz → Forma rejimində qalır, yazı bacarığı dəyişmir.",
+  "risk": "Öz məlumat pattern ilə yoxlanır (azeri istisna). accepted nümunədir (köhnə nümunə soyad Mammadova; ad nümunəsi Aysel — mövcud strangerF sətrində işlənən ad)."
+ },
+ {
+  "id": "u3d3b_c12",
+  "goal": "Rəsmi “Nationality?” sualına millətini demək (ölkəni yox).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Pasport nəzarətində əməkdaş pasportuna baxıb soruşur.\nCavab ver.",
+  "learner_action": "Əməkdaşın sualını dinləyir və mikrofonla millətini deyir.",
+  "accepted": [
+   "Azerbaijani.",
+   "I'm Azerbaijani.",
+   "I am Azerbaijani."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Nationality?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Əməkdaş pasporta möhür vurur: “Thank you!”. “Azerbaijan.” və ya “I'm from Azerbaijan.” → kind meaning (“Ölkə yox, millət lazımdır”). Başqa öyrədilmiş millət də qəbuldur (pattern).",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, HoldToTalk, VoiceOrb, ResultPanel | yeni: pasport nəzarəti kabinəsi (U3 hava limanı fonu)",
+  "komek": [
+   "İpucu: Sual millətini soruşur — ölkəni yox.",
+   "İlk söz: I'm",
+   "Nümunə və səs: Nationality? — I'm Azerbaijani. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin resepsiyasında işçi vərəqi doldurur və soruşur.\nCavab ver.",
+   "accepted": [
+    "Azerbaijani.",
+    "I'm Azerbaijani.",
+    "I am Azerbaijani."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Nationality, please.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer və adam (pasport əməkdaşı → hostel işçisi)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Hostel qeydiyyatdan əvvəl sənə mesaj yazıb.\nCavab yaz.",
+   "accepted": [
+    "Azerbaijani.",
+    "I'm Azerbaijani.",
+    "I am Azerbaijani."
+   ],
+   "shown_english": [
+    "Nationality, please."
+   ]
+  },
+  "reason": "Köhnə tapşırıq artıq situasiyalı danışıq idi; üz-üzə suala cavab olduğu üçün Danış → Cavab ver.",
+  "risk": "Q1, Q2. Pattern istənilən öyrədilmiş milləti qəbul edir (azeri istisna)."
+ },
+ {
+  "id": "u3d3b_c13",
+  "goal": "Millət və ölkə cümlələrinin (American, from France, German) mənasını anlamaq.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Dil klubunda qonaqlar özləri haqqında qeyd yazıb.\nHər qeydi oxu və onu yazan qonağa ver.",
+  "learner_action": "3 qeydi oxuyur və bayraq nişanlı 4 qonaqdan birinə verir (ABŞ, Fransa, Almaniya, İngiltərə), Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "I'm American.",
+   "I'm from France.",
+   "I'm German."
+  ],
+  "action_result": "Düz: hər qonaq öz qeydini alır. “I'm German.” fransız qonağa verilsə → kind meaning (“German — Almaniyadan olan”). İngiltərə bayraqlı qonaq yayındırıcıdır.",
+  "new_audio": [],
+  "visual": "mövcud: PersonDot, ResultPanel | yeni: give lövhəsi, bayraq nişanları, mətn kartları bloku",
+  "komek": [
+   "İpucu: from olan cümləni millət cümlələrindən ayır.",
+   "Hədəfləri azalt: yayındırıcı qonaq çıxır.",
+   "Açar sözün mənası: German — alman."
+  ],
+  "review_variant": {
+   "situation_az": "Hava limanında sərnişinlər özləri haqqında qeyd yazıb.\nHər qeydi oxu və onu yazan sərnişinə ver.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "I'm French.",
+    "I'm English.",
+    "I'm from the USA."
+   ],
+   "change": "yer (klub → hava limanı), fakt (qeydlər)"
+  },
+  "reason": "Köhnə “Kim nə dedi?” tərcümə cütləşdirməsi idi. İndi qeydi oxuyub sahibinə verir: məna bayraqla yoxlanır, oxu qalır.",
+  "risk": "Təsadüfi düz 1/24. u3d3a_c07 ilə eyni lövhə (başqa hissə)."
+ }
+]
