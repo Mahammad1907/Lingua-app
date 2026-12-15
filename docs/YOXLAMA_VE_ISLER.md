@@ -2,11 +2,43 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **15 dekabr 2026 (Kataloq V2)**.
+Son yenilənmə: **15 dekabr 2026 (sakit səslər)**.
 
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 🆕 15 dekabr — Sakit səslər düzəldi (124 fayl)
+- **Ölçü:** 3100 səs faylının hamısı ölçüldü (ffmpeg ebur128). Median -16.2 LUFS-dur (hədəf -16). 134 fayl -18-dən sakit idi (-18.1…-21.9). 76-sı 6 dekabrın, 50-si 12 dekabrın emalından idi, 8-i başqa günlərin (8 və 15 dek). **Səbəbi tapılmadı:** `process-audio.py` yalnız mənbənin səviyyəsini göstərirdi. İndi hazır faylı da ölçür və -17-dən sakit olanı siyahıda göstərir. Hər səs yazılışından sonra `python3 scripts/relevel-audio.py --dry` işlədilməlidir.
+- **Düzəliş:** yeni `scripts/relevel-audio.py`. Orijinal `.wav` faylları saxlanmayıb, ona görə hazır `.m4a`-nın səsi -16-ya doğru qaldırılır.
+  - Limiter `process-audio.py`-dakıdır, amma daha yumşaqdır: pikdən təxminən 3 dB götürür (orada 6; AAC piki aşanda 4 dB-ə qədər). Səsin ümumi səviyyəsindən də ən çox 1.5 dB götürür. Bu fayllar limiterdən artıq bir dəfə keçib, güclü limit qısa sözləri (“S, M”, “doctor”) sıxırdı.
+  - Fayl yalnız ən azı 1 LU ucalırsa dəyişir. Dəyişən fayla `relevel-audio` işarəsi yazılır, skript onu bir daha emal etmir.
+  - Bölmə 5–6 faylları 160 kbps ilə yazıldı. İkinci kodlaşdırma 96 kbps-də öz küyünü əlavə edir (5 faylda siqnal/küy 18–28 dB), 160-da xeyli az (34–50 dB). Bu rəqəmdir, dinləmə deyil. Tətbiqin içindəki fayllar 96 kbps qaldı, çünki tətbiq böyüməməlidir (AGENTS 16).
+- **Nəticə:** 124 fayl dəyişdi: 74-ü tətbiqin içində, 50-si Bölmə 5–6-da (30 + 20, yüklənir).
+  - İndi -18.3…-15.9 LUFS-dədir, pik ≤ -1.0 dBTP. 12-si -17-dən bir az sakit qaldı: daha uca etmək üçün səsi sıxmaq, ya da AAC-də piki keçmək lazım gəlirdi.
+  - 10 fayl dəyişmədi (-18.1…-19.2), çünki ən azı 1 LU ucalmadı.
+  - **Hələ də -18-dən sakit olan 12 fayl var:** dəyişməyən 10 fayl, bir də strangerF_53addf66e7 (-18.3) və narrator_568987b46f (-18.2).
+  - Bütün 3100 fayl -19.2…-14.5 aralığındadır. 0.4 s-dən qısa 37 fayl 4 dəfə dalbadal çalınaraq ölçüldü.
+  - Uzunluq: nümunə sayı eynidir. Sonda ən çox 22 ms boşluq artdı, limiterdən keçən fayllarda səs ≈2 ms gec başlayır.
+  - Başqa fayla toxunulmayıb. Tətbiqin ölçüsü dəyişmədi (-6 KB), yüklənən fayllar +0.8 MB oldu. Bölmə 5–6 faylları üçün `REMOTE_AUDIO_BASE` yeni commit-ə dəyişdi.
+- **Düzəliş (əvvəlki qeyd):** “14 fayl -18.6…-28.2 LUFS” səhv idi. O rəqəmlər səsin emaldan **əvvəlki** səviyyəsi idi. Hazır faylların 3-ü -18-dən sakit idi, onlar da bu 134-ün içindədir.
+- ⚠ Bölmə 5–6 səslərini artıq yükləmiş telefonda köhnə fayl qalır (fayl varsa yenidən yüklənmir). Tətbiqin yaddaşı (cache) təmizlənəndə yenisi gəlir. Pilotdan əvvəl problem deyil.
+- **Qərar gözləyir (sahib):** tətbiqin içindəki 74 fayl da 160 kbps ilə yazılsınmı? Keyfiyyət bir az yaxşı olur, tətbiq ≈1.1 MB böyüyür (AGENTS 16). Əmr: `RELEVEL_APP_BITRATE=160k`, HEAD-dən əvvəlki orijinal fayllarla yenidən.
+- [ ] **Telefonda dinlə:** səs qonşu sətirlər qədər ucadırmı, xırıltı varmı?
+  - Bölmə 5, “Bölmə söhbəti” dərsi, “Mesaj yaz” tapşırığı (dərs təkrar ediləndə): İlora “Hi! I'm at the cafe. Where are you?” (-21.9 → -16.1).
+  - Bölmə 4, “Bu kimdir?” dərsinin 2-ci hissəsi, “Dinlə və anla” (təkrarda): iş yoldaşı (qadın) “Hi! Welcome!” (-21.2 → -17.5).
+  - Bölmə 2, “Rəqəmlər 6–10” dərsinin 2-ci hissəsi, “Neçə nəfərsiniz?” (təkrarda): kişi “Six. OK!” (-18.7 → -17.2) — yalnız düz cavabdan sonra eşidilir. Limiter ən çox işləyən fayllardan biridir.
+
+### 🆕 15 dekabr — Səs kimliyi yoxlaması 3: başqa adamın səsi harada çalır (kod dəyişməyib)
+- Tam siyahı: `docs/ekran-v2/SES_KIMLIYI_AUDIT_3.md`. 3 agent (Opus) yoxladı, bu sessiya ayrıca ölçdü.
+- **Yaxşı:** personajın adi sətirləri Bölmə 5–6 yüklənəndən sonra 1892-dən 1892-si öz səsi ilə çalır.
+- **Problemlər:**
+  - 21 versiyada tapşırıq Tessanı/İloranı/Lamiri adlandırır, amma yad adamın səsi çalır. 6-sında cins əksdir, məsələn Tessa kişi səsi ilə danışır.
+  - Kişi/qadın qaydası 48 sətirdə səhv cinsi seçir (“qələmi” → “əmi”).
+  - “Söhbəti sırala/tamamla”nın 216 sətri personaj səsi ilə heç yazılmayıb. 15-də başqa personaj çalır.
+  - Bölmə 5–6 faylları telefonda deyilsə, 20 sətir başqa personajla çalır.
+  - Bütöv cümləli “Sözü tamamla”da düz variant personajın səsi ilə çalır və cavabı verir (25 versiya, imtahanlar da daxil).
+- **Qərar gözləyir (sahib):** A — yalnız kod düzəlişi; B — təxminən 195 yeni səs (90-dan çoxu tətbiqin içində, tətbiq böyüyür). Kim edir: Codex, yoxsa Claude?
 
 ### 🆕 15 dekabr — 4 kiçik iş (sahib: "özün düzəlt", Codex-ə verilmədi)
 - **Səs sırası** (`lessonAudio.audioFor`, `remoteAudioFor(…, exact)`): personajın öz faylı harada olursa olsun birinci çalınır, əvvəl tətbiqdəki, sonra yüklənən. Diktor ondan sonra gəlir. Əvvəl tətbiqdəki diktor yüklənən dəqiq səsdən öndə idi. Bütün tətbiqdə 7 hissədə 8 sətrin səsi dəyişdi, hamısı öz səsinə keçdi:
@@ -34,7 +66,7 @@ Son yenilənmə: **15 dekabr 2026 (Kataloq V2)**.
   - u4d1_c12 və u6d5_c05 review-larında sətri adsız adam deyir;
   - u6d1_c02-nin sətrini V2 xəritəsi dəyişir (ACIQ T6);
   - u5d1_c09, u5d3_c10 review və u5d4_c08-də Tessanın “Thank you!” / “Hi!” sətri `audioFor` xətasına görə yenə diktorla çalardı (aşağıda). Onlar indiki kimi qalır.
-- **Tətbiqə qoyuldu (15 dek):** commit a73dccc (155 fayl) və 05f31f9 (data, `REMOTE_AUDIO_BASE` = a73dccc). Bu sessiya yoxladı: 152 hissənin 221 sətrinin hamısı öz personajının faylını çalır (yüklənənlər bölmənin siyahısındadır), check-all yaşıldır. Whisper 15 sətri fərqli yazdı (çoxu OK → okay, bir yerdə “Elora’s”); 3 şübhəli sətir small.en ilə yoxlandı, sözlər yerindədir. 14 fayl bir az sakitdir (-18.6…-28.2 LUFS, ən sakiti girl_1adb34b900). Telefonda yoxlanmayıb. Əvvəlki plan: `ses_kimliyi_2.patch` (29 fayl). Patch 152 hissəyə `speaker` və `heard.who` yazır, `chat.from` və `gap.speaker`-i dəyişir. 14 review-a `undefined` yazılır ki, personajın səsi review-a sızmasın. u4d2a_c17 review-da zəng kartı “İş yoldaşın” göstərir (əvvəl “oğlanın” sözünə görə Lamir görünürdü). Səssiz tətbiq olunsa, check-remote-audio səhv verir.
+- **Tətbiqə qoyuldu (15 dek):** commit a73dccc (155 fayl) və 05f31f9 (data, `REMOTE_AUDIO_BASE` = a73dccc). Bu sessiya yoxladı: 152 hissənin 221 sətrinin hamısı öz personajının faylını çalır (yüklənənlər bölmənin siyahısındadır), check-all yaşıldır. Whisper 15 sətri fərqli yazdı (çoxu OK → okay, bir yerdə “Elora’s”); 3 şübhəli sətir small.en ilə yoxlandı, sözlər yerindədir. ~~14 fayl bir az sakitdir (-18.6…-28.2 LUFS)~~ — səhv ölçü idi, “Sakit səslər düzəldi” bölməsinə bax. Telefonda yoxlanmayıb. Əvvəlki plan: `ses_kimliyi_2.patch` (29 fayl). Patch 152 hissəyə `speaker` və `heard.who` yazır, `chat.from` və `gap.speaker`-i dəyişir. 14 review-a `undefined` yazılır ki, personajın səsi review-a sızmasın. u4d2a_c17 review-da zəng kartı “İş yoldaşın” göstərir (əvvəl “oğlanın” sözünə görə Lamir görünürdü). Səssiz tətbiq olunsa, check-remote-audio səhv verir.
 - Tətbiqin kodu ilə ölçüldü: 1850 hissədən yalnız bu 152-nin səsi dəyişir, mətn heç birində dəyişmir. `audioFor` sırası ilə də yoxlandı: səslər yazılandan sonra hər sətir öz personajının faylını çalacaq. Səs id-ləri: `docs/ekran-v2/is/ses_kimliyi_2_ids.sh`. Cəmi 155 səs, ≈2990 simvol: 38-i tətbiqin içində (Bölmə 4), 75-i Bölmə 5-də, 42-si Bölmə 6-da (son ikisi yüklənir).
 - **İş BilTalk mühitində görülür** (TTS açarı oradadır). Addımlar:
   1. `git apply docs/ekran-v2/is/ses_kimliyi_2.patch && node scripts/build-audio-manifest.cjs && source docs/ekran-v2/is/ses_kimliyi_2_ids.sh`.

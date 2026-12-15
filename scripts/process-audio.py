@@ -92,7 +92,12 @@ def process(src, dst, role=''):
             break
         gain -= out - PEAK + 0.2
         limited = True
-    return loud, gain, limited
+    # The finished file's own loudness (15 Dec 2026: 134 files had come out at -18 … -21.9 LUFS unnoticed; the report
+    # showed only the loudness of the source, before the gain — scripts/relevel-audio.py fixed them).
+    final = measure(dst)[0]
+    if final == float('-inf') or final < -70:
+        final = measure(dst, loops=3)[0]
+    return loud, gain, limited, final
 
 
 def main():
@@ -102,7 +107,7 @@ def main():
         only = set(sys.argv[sys.argv.index('--only') + 1].split(','))
     manifest = json.load(open(os.path.join(src, 'audio_manifest.json'), encoding='utf-8'))
     os.makedirs(OUT, exist_ok=True)
-    done, limited, missing = 0, [], []
+    done, limited, missing, quiet = 0, [], [], []
     for e in manifest['entries']:
         if only and e['id'] not in only:
             continue
@@ -110,9 +115,11 @@ def main():
         if not os.path.exists(wav):
             missing.append(e['id'])
             continue
-        loud, gain, lim = process(wav, os.path.join(OUT, e['id'] + '.m4a'), e['role'])
+        loud, gain, lim, final = process(wav, os.path.join(OUT, e['id'] + '.m4a'), e['role'])
         if lim:
-            limited.append(f"{e['id']} ({loud:.1f} LUFS, {gain:+.1f} dB) {e['text']}")
+            limited.append(f"{e['id']} (mənbə {loud:.1f} → hazır {final:.1f} LUFS, {gain:+.1f} dB) {e['text']}")
+        if final < -17:
+            quiet.append(f"{e['id']} ({final:.1f} LUFS) {e['text']}")
         done += 1
         if done % 200 == 0:
             print(done, flush=True)
@@ -121,6 +128,10 @@ def main():
         print('  ', row)
     for m in missing:
         print('   yoxdur:', m)
+    if quiet:
+        print(f'⚠ hazır faylı -17 LUFS-dən sakit olan: {len(quiet)} (düzəlt: python3 scripts/relevel-audio.py --below -17 --dry, sonra --dry olmadan)')
+        for row in quiet:
+            print('  ', row)
 
 
 if __name__ == '__main__':

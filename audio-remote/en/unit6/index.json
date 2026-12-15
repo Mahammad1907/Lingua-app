@@ -1,5 +1,5 @@
 {
- "note": "Bölmə 6 səsləri — tətbiqin içində DEYİL (AGENTS qayda 16). Yükləmə sistemi qurulanda buluda köçürülür; fayl adı = audio_manifest.json id-si + .m4a. 12 Dek 2026, Chirp 3 HD, process-audio.py (AUDIO_TEMPO=1, -16 LUFS, AAC 96k).",
+ "note": "Bölmə 6 səsləri — tətbiqin içində DEYİL (AGENTS qayda 16). Yükləmə sistemi qurulanda buluda köçürülür; fayl adı = audio_manifest.json id-si + .m4a. 12 Dek 2026, Chirp 3 HD, process-audio.py (AUDIO_TEMPO=1, -16 LUFS, AAC 96k). 15 Dek 2026: 20 sakit fayl scripts/relevel-audio.py ilə -16 LUFS-ə doğru qaldırıldı (AAC 160k).",
  "entries": [
   {
    "id": "boy_f4884cf1bc",
