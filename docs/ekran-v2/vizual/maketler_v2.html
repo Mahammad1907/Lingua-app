@@ -75,7 +75,8 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
 .ab{position:absolute;display:block}
 
 /* S1 face to face */
-#s1{background:linear-gradient(180deg,#FFE7D2 0%,#F5E9FF 58%,#F6F7FB 58%)}
+#s1{background:#F6F7FB}
+.bgi{position:absolute;left:0;top:0;width:360px;object-fit:cover}
 #s1 .win{position:absolute;top:70px;width:92px;height:128px;border-radius:46px 46px 8px 8px;background:linear-gradient(#FFF9F2,#FFE2C4);border:6px solid #fff;box-shadow:0 0 0 2px #F3D9C2}
 #s1 .bub{position:absolute;top:86px;right:16px;width:178px;background:#fff;border-radius:22px 22px 22px 6px;padding:12px 12px 10px;box-shadow:0 6px 18px rgba(91,75,154,.16);z-index:3}
 #s1 .bub .en{font-weight:900;font-size:22px;line-height:1.1;margin:0 0 8px}
@@ -109,7 +110,7 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
 #s3 .opt.sel::before{background:#5B21B6}
 
 /* L1 listen & give */
-#l1{background:linear-gradient(180deg,#E7F0FF 0%,#EFE9FF 62%,#F6F7FB 62%)}
+#l1{background:#F6F7FB}
 #l1 .row{position:absolute;left:0;right:0;top:150px;height:262px;overflow:hidden}
 #l1 .p{position:absolute;bottom:0;width:140px;text-align:center}
 #l1 .p img{max-width:140px;object-fit:contain;height:226px;display:block;margin:0 auto}
@@ -121,14 +122,13 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
 #l1 .card{position:absolute;left:16px;right:16px;top:70px;background:rgba(255,255,255,.9);border-radius:22px;padding:10px 14px}
 
 /* R1 notes to guests */
-#r1{background:radial-gradient(120% 70% at 50% 0%,#5B2BB0,#2E1066 70%)}
+#r1{background:#E9C6A2}
 #r1 .lights{position:absolute;top:58px;left:0;right:0;height:40px;background:radial-gradient(circle,#FFD27A 0 4px,transparent 5px) 0 0/36px 30px;opacity:.9}
-#r1 .card{position:absolute;left:14px;right:14px;top:96px;color:#fff}
-#r1 .card .sub{color:#DCD3FF}
+#r1 .card{position:absolute;left:14px;right:14px;top:70px;background:rgba(255,255,255,.93);border-radius:22px;padding:10px 14px}
 #r1 .g{position:absolute;top:166px;width:116px;height:218px;text-align:center}
 #r1 .g img{max-width:116px;object-fit:contain}
 #r1 .g img{height:178px;display:block;margin:0 auto}
-#r1 .slot{position:absolute;bottom:0;left:6px;right:6px;height:38px;border-radius:12px;border:2px dashed rgba(255,255,255,.55);background:rgba(255,255,255,.08)}
+#r1 .slot{position:absolute;bottom:0;left:6px;right:6px;height:38px;border-radius:12px;border:2px dashed #5B21B6;background:rgba(255,255,255,.55)}
 #r1 .lab{position:absolute;top:2px;left:50%;transform:translateX(-50%);background:#fff;border-radius:10px;padding:2px 10px;font-weight:900;font-size:14px;white-space:nowrap}
 #r1 .lab.blank{width:52px;height:24px;border:2px dashed #C4B5FD}
 #r1 .say{position:absolute;top:-26px;left:-14px;right:4px;background:#fff;border-radius:14px 14px 14px 4px;font-weight:900;font-size:13px;padding:4px 6px}
@@ -201,7 +201,7 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
 <section id="s1-ekran"><div class="wrap pair">
  <div class="phone" id="s1" data-frame="S1-yeni">
   <div class="hd"><div class="bk"></div><div class="pb" style="--p:30%"><i></i></div><div class="hp">Kömək</div></div>
-  <div class="win" style="left:20px"></div><div class="win" style="left:132px;opacity:.6"></div>
+  <img class="bgi" src="cut/bg_course_morning.webp" alt="" style="height:400px;object-position:50% 30%">
   <img class="ab" src="cut/ilora_talk.webp" alt="" style="left:-6px;top:96px;height:272px">
   <div class="bub"><p class="en">How are you?</p><div style="display:flex;gap:8px;align-items:center"><div class="play"></div><div class="slow">Yavaş</div></div></div>
   <div class="sheet"><p class="ins">İloraya cavab ver</p><p class="sub">Səhər kursda İlora yanına gəlib halını soruşur.</p></div>
@@ -211,7 +211,7 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
  <div>
   <h2>S1 · Üz-üzə</h2>
   <p class="lead">d4_c10. İlora böyükdür və birbaşa sənə baxır. Sual onun ağzından çıxan balondadır, mikrofon aşağıdadır. Situasiya bir cümlədir.</p>
-  <div class="side"><img class="old" src="kohne/S1.webp" alt="Köhnə S1"><div><b>Köhnə:</b> çip, uzun mətn kartı, kiçik avatar.<ul class="k"><li>Personaj 48 px → 272 px</li><li>Söz sayı 2 dəfə azaldı</li><li>Fon: kurs səhəri (şəkil hələ yoxdur, indi kodla çəkilib)</li></ul></div></div>
+  <div class="side"><img class="old" src="kohne/S1.webp" alt="Köhnə S1"><div><b>Köhnə:</b> çip, uzun mətn kartı, kiçik avatar.<ul class="k"><li>Personaj 48 px → 272 px</li><li>Söz sayı 2 dəfə azaldı</li><li>Fon: kurs dəhlizi (yeni ChatGPT fonu)</li></ul></div></div>
  </div>
 </div></section>
 
@@ -259,6 +259,7 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
 <!-- ============ L1 ============ -->
 <section id="l1-ekran"><div class="wrap pair">
  <div class="phone" id="l1" data-frame="L1-yeni">
+  <img class="bgi" src="cut/bg_course_morning.webp" alt="" style="height:430px;object-position:50% 75%">
   <div class="hd"><div class="bk"></div><div class="pb" style="--p:45%"><i></i></div><div class="hp">Kömək</div></div>
   <div class="card"><p class="ins">Dinlə və çayı ver</p><p class="sub">Fasilədir. İsti çay ən çox birinə lazımdır.</p></div>
   <div class="row">
@@ -272,7 +273,7 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
  <div>
   <h2>L1 · Dinlə və ver</h2>
   <p class="lead">d4_c05. Üç adam yan-yanadır, hər birinin altında ▶ var. Çay fincanı aşağıdan adama sürüşdürülür. Ekran qulağı işə salır, gözü yox.</p>
-  <div class="side"><img class="old" src="kohne/L1.webp" alt="Köhnə L1"><div><b>Köhnə:</b> üç sətirlik siyahı, kiçik dairələr.<ul class="k"><li>Hərəkət: əşyanı adama vermək</li><li>Doğru cavabda adam gülümsəyir</li><li>Fon: kurs fasiləsi (kodla gradient)</li></ul></div></div>
+  <div class="side"><img class="old" src="kohne/L1.webp" alt="Köhnə L1"><div><b>Köhnə:</b> üç sətirlik siyahı, kiçik dairələr.<ul class="k"><li>Hərəkət: əşyanı adama vermək</li><li>Doğru cavabda adam gülümsəyir</li><li>Fon: kurs dəhlizi, eyni fon təkrar istifadə olunur</li></ul></div></div>
  </div>
 </div></section>
 
@@ -280,7 +281,7 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
 <section id="r1-ekran"><div class="wrap pair">
  <div class="phone" id="r1" data-frame="R1-yeni">
   <div class="hd"><div class="bk"></div><div class="pb" style="--p:20%"><i></i></div><div class="hp">Kömək</div></div>
-  <div class="lights"></div>
+  <img class="bgi" src="cut/bg_party_room.webp" alt="" style="height:640px;object-position:50% 0">
   <div class="card"><p class="ins">Qeydi qonağa ver</p><p class="sub">Musiqi ucadır. İlora qonaqlara qeyd yazdı.</p></div>
   <div class="g" style="left:4px"><img src="cut/curly_talk.webp" alt=""><div class="lab">Ali</div><div class="slot"></div></div>
   <div class="g" style="left:122px"><img src="cut/glasses_neutral.webp" alt=""><div class="lab blank"></div><div class="slot"></div></div>
@@ -294,8 +295,8 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
  </div>
  <div>
   <h2>R1 · Qeydlər</h2>
-  <p class="lead">d4_c02. Ziyafətin tünd fonunda kağız qeydlər parlaq görünür. Qonaqlar öz vəziyyətini göstərir: Ali yeni gəlib, birinin kartı boşdur, Nora adını deyir.</p>
-  <div class="side"><img class="old" src="kohne/R1.webp" alt="Köhnə R1"><div><b>Köhnə:</b> mətn və hərf avatarları, vəziyyət yalnız sözlə.<ul class="k"><li>Boş ad kartı şəkildə görünür</li><li>Oxu tapşırığı kağız kimi oxunur</li><li>Fon: ziyafət otağı (şəkil hələ yoxdur)</li></ul></div></div>
+  <p class="lead">d4_c02. Ziyafət otağında qonaqlar və kağız qeydlər. Qonaqlar öz vəziyyətini göstərir: Ali yeni gəlib, birinin kartı boşdur, Nora adını deyir.</p>
+  <div class="side"><img class="old" src="kohne/R1.webp" alt="Köhnə R1"><div><b>Köhnə:</b> mətn və hərf avatarları, vəziyyət yalnız sözlə.<ul class="k"><li>Boş ad kartı şəkildə görünür</li><li>Oxu tapşırığı kağız kimi oxunur</li><li>Fon: ziyafət otağı (yeni ChatGPT fonu)</li></ul></div></div>
  </div>
 </div></section>
 
@@ -322,7 +323,7 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
  <h2>Sənin qərarın lazımdır</h2>
  <ol class="q">
   <li><b>B istiqaməti təsdiqdir?</b> Hər ekranın öz səhnəsi, böyük 2D personaj, real əşyalar.</li>
-  <li><b>3 şəkil çatışmır:</b> kurs səhəri (prompt 5), ziyafət otağı (prompt 7), Bili halları (prompt 12). ChatGPT-də yenidən yaratmaq lazımdır.</li>
+  <li><b>1 şəkil çatışmır:</b> Bili halları (prompt 12). Kurs dəhlizi və ziyafət otağı fonları gəldi.</li>
   <li><b>Tessa:</b> ChatGPT onu tünd dərili çəkib. Kanonda yalnız "qıvrım tünd saç" yazılıb. Belə qalsın?</li>
   <li><b>Köməkçi personajlar:</b> kafe işçisi, eynəkli qadın, qıvrımsaç oğlan, topuzlu qadın. Yad adamlar üçün bu 4 nəfər bəs edir?</li>
   <li><b>Ölçü:</b> 6 ekran üçün təxminən 25 şəkil, hər biri 15–30 KB webp: cəmi ~0.6 MB. 3D silinəndə 11 MB azaldı.</li>
