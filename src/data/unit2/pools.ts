@@ -114,7 +114,7 @@ export const unit2Pools: Record<string, TaskWithReview[]> = {
     task('b2_d8_p1',
       matchTask('Kim nə dedi?', 'Qeydiyyatda verilən suallar.', [{ en: "What's your last name?", az: 'Soyadın nədir?', from: 'G' }, { en: 'How old are you?', az: 'Neçə yaşın var?', from: 'B' }, { en: "What's your email?", az: 'E-poçtun nədir?', from: 'other' }], ['Telefon nömrən nədir?'],
         'Hər sual başqa məlumatı soruşur.', 'last name — soyad; How old — yaş; email — e-poçt.', "What's your email?"),
-      matchTask('Kim nə dedi?', 'Qeydiyyat sualları yerində.', [{ en: "What's your phone number?", az: 'Telefon nömrən nədir?', from: 'B' }, { en: 'How do you spell it?', az: 'Necə yazılır?', from: 'G' }, { en: "What's your first name?", az: 'Adın nədir?', from: 'F' }], ['Neçə yaşın var?'],
+      matchTask('Kim nə dedi?', 'Qeydiyyat sualları yerində.', [{ en: "What's your phone number?", az: 'Telefon nömrən nədir?', from: 'B' }, { en: 'How do you spell it?', az: 'Necə yazılır?', from: 'G' }, { en: "What's your first name?", az: 'Adın nədir?', from: 'other' }], ['Neçə yaşın var?'],
         'Hər sual başqa məlumatı soruşur.', 'phone number — nömrə; spell — yazılış; first name — ad.', "What's your phone number?")),
     task('b2_d8_p2',
       choiceTask('Hansı sual?', 'Yaşı How old are you? ilə soruşursan.', 'Qeydiyyat formasında yaş xanası boş qalıb.\nTələbədən nə soruşursan?', ['How old are you?', "What's your email?", 'How are you?'], 'How old are you?',

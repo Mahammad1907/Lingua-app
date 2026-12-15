@@ -87,7 +87,7 @@ export const lesson1a: DesignLesson = {
       review: {
         title: 'Kim nə dedi?', why: 'Hər rəqəmi tanıdın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.',
         prompt: 'Kafedə və liftdə.\nHər cümləyə mənasını qoş.',
-        rows: [{ en: 'Four, please.', az: 'Dörd, zəhmət olmasa.', from: 'B' }, { en: 'One tea, please.', az: 'Bir çay, zəhmət olmasa.', from: 'G' }, { en: 'Two, please. Thank you!', az: 'İki, zəhmət olmasa. Təşəkkür edirəm!', from: 'F' }],
+        rows: [{ en: 'Four, please.', az: 'Dörd, zəhmət olmasa.', from: 'B' }, { en: 'One tea, please.', az: 'Bir çay, zəhmət olmasa.', from: 'G' }, { en: 'Two, please. Thank you!', az: 'İki, zəhmət olmasa. Təşəkkür edirəm!', from: 'other' }],
         extra: ['Beş, zəhmət olmasa.'],
         variants: [other('Bir cümlənin mənası yerində deyil.', ex('Four, please. — Dörd, zəhmət olmasa.; One tea, please. — Bir çay, zəhmət olmasa.; Two, please. Thank you! — İki, zəhmət olmasa. Təşəkkür edirəm!', 'Hər cümlədə başqa rəqəm var.', 'Four, please. — dörd; Two, please. — iki.', 'One tea, please.'))],
       },

@@ -46,17 +46,9 @@ Telefonda heç nə yoxlanmayıb. Aşağıdakı rəqəmlər skriptlərdən və ko
 - **10 yeni strangerF səsi yazıldı** (Chirp 3 HD Gacrux). Səs səviyyəsi -16 LUFS-ə gətirildi, 1 sakit fayl düzəldildi:
   "You too.", "Please.", "Zero, please.", "Zero, one", "Seven, six", "Thanks! — You're welcome.", "S, M", "double L", "Fifteen, sixteen", "Seventeen, sixteen".
 - Yazmazdan əvvəl "kim nə deyir" siyahısını bir agent yoxladı (AGENTS 22.3). `check-voice-identity` keçir.
-- **6 sətir hələ Tessa səsindədir.** Sahibin icazəsi 10 səs idi. Bu 6 sətir review və pool-da sonra tapıldı. İcazə gələnə qədər belə qalır:
-
-| Harada | Sətir |
-|---|---|
-| u2d1a_c08 review | "Two, please. Thank you!" |
-| u2d3b_c12 | "B, M…" |
-| b2_d8_p1 review (pool) | "What's your first name?" |
-| b3_d5_p3 (pool) | "He's from Iran." |
-| b3_d6_p2 (pool) | "I'm from Turkey, but I live in Baku." |
-| b3_d7_p3 review (pool) | "Really?" |
-
+- **Daha 6 səs yazıldı** (sahibin icazəsi, 15 Dek). Bu sətirlər review və pool-da sonra tapılmışdı. Yazmazdan əvvəl eyni agent yoxladı. 2 sakit fayl -16 LUFS-ə gətirildi:
+  "Two, please. Thank you!", "B, M", "What's your first name?", "He's from Iran.", "I'm from Turkey, but I live in Baku.", "Really?".
+- U1–U3-də Tessanın səsi ilə danışan sətir qalmadı (`from: 'F'` 0).
 - Tessanın səs faylları silinmədi.
 
 ## 6. İmtahan: əvvəl və sonra (Mərhələ 1, yalnız mətn, yeni səs 0)
@@ -99,12 +91,12 @@ Toxunulmayanlar:
 | | Fayl | Ölçü |
 |---|---|---|
 | Tətbiqə qoşulan səs, əvvəl | 1975 | 46.14 MB |
-| İndi | 1948 | 45.79 MB |
-| Yeni strangerF (10 səs) | +10 | +178 KB |
-| Artıq qoşulmayan | −37 | −522 KB |
-| **Fərq** | **−27** | **−344 KB** |
+| İndi | 1948 | 45.80 MB |
+| Yeni strangerF (16 səs) | +16 | +300 KB |
+| Artıq qoşulmayan | −43 | −634 KB |
+| **Fərq** | **−27** | **−334 KB** |
 
-Artıq qoşulmayan fayllar: 33 Tessa faylı (U1–U3 sətirləri), 1 İlora faylı, 3 diktor faylı (köhnə söz kartı və seçim variantları). Fayllar repoda qalır, silinməyib.
+Artıq qoşulmayan fayllar: 39 Tessa faylı (U1–U3 sətirləri), 1 İlora faylı, 3 diktor faylı (köhnə söz kartı və seçim variantları). Fayllar repoda qalır, silinməyib.
 
 ## 8. Avtomatik yoxlamalar
 

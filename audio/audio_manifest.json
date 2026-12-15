@@ -3018,15 +3018,6 @@
    ]
   },
   {
-   "id": "friend_4d76088728",
-   "role": "friend",
-   "text": "B, M",
-   "say": "B, M",
-   "sources": [
-    "a1_en_b2_d3b/u2d3b_c12"
-   ]
-  },
-  {
    "id": "friend_54874b05a0",
    "role": "friend",
    "text": "Bread?",
@@ -3202,15 +3193,6 @@
    "say": "Great.",
    "sources": [
     "a1_en_b6_d8/u6d8_c08"
-   ]
-  },
-  {
-   "id": "friend_5e33201696",
-   "role": "friend",
-   "text": "He's from Iran.",
-   "say": "He's from Iran.",
-   "sources": [
-    "a1_en_b3_d5b_2/b3_d5_p3"
    ]
   },
   {
@@ -3638,15 +3620,6 @@
    "say": "I'm at the cafe. I have soup and bread. Are you hungry?",
    "sources": [
     "a1_en_b6_d6/u6d6_c08/review"
-   ]
-  },
-  {
-   "id": "friend_2e546c2641",
-   "role": "friend",
-   "text": "I'm from Turkey, but I live in Baku.",
-   "say": "I'm from Turkey, but I live in Baku.",
-   "sources": [
-    "a1_en_b3_d6_2/b3_d6_p2"
    ]
   },
   {
@@ -4375,15 +4348,6 @@
    ]
   },
   {
-   "id": "friend_5783a45716",
-   "role": "friend",
-   "text": "Really?",
-   "say": "Really?",
-   "sources": [
-    "a1_en_b3_d7_2/b3_d7_p3/review"
-   ]
-  },
-  {
    "id": "friend_54deb15496",
    "role": "friend",
    "text": "Really? Nice!",
@@ -4436,11 +4400,11 @@
    "text": "Sorry?",
    "say": "Sorry?",
    "sources": [
-    "a1_en_b2_d3b/u2d3b_c12",
     "a1_en_b4_d4/u4d4_c07",
     "a1_en_b4_d5_2/u4d5_c11",
     "a1_en_b4_d8/u4d8_c11",
-    "a1_en_b4_d8/u4d8_c11/review"
+    "a1_en_b4_d8/u4d8_c11/review",
+    "a1_en_b4_exam/u4x_c08"
    ]
   },
   {
@@ -4677,15 +4641,6 @@
    ]
   },
   {
-   "id": "friend_1c35dc6ada",
-   "role": "friend",
-   "text": "Two, please. Thank you!",
-   "say": "Two, please. Thank you.",
-   "sources": [
-    "a1_en_b2_d1a/u2d1a_c08/review"
-   ]
-  },
-  {
    "id": "friend_e49149360c",
    "role": "friend",
    "text": "Under the chair!",
@@ -4840,15 +4795,6 @@
    "say": "What's your favorite food?",
    "sources": [
     "a1_en_b6_exam/u6x_c14"
-   ]
-  },
-  {
-   "id": "friend_b76760f928",
-   "role": "friend",
-   "text": "What's your first name?",
-   "say": "What's your first name?",
-   "sources": [
-    "a1_en_b2_d8/b2_d8_p1/review"
    ]
   },
   {
@@ -26359,6 +26305,15 @@
    ]
   },
   {
+   "id": "strangerF_c7212f0c5d",
+   "role": "strangerF",
+   "text": "B, M",
+   "say": "B, M",
+   "sources": [
+    "a1_en_b2_d3b/u2d3b_c12"
+   ]
+  },
+  {
    "id": "strangerF_ec40731eee",
    "role": "strangerF",
    "text": "B, M, W.",
@@ -27007,6 +26962,15 @@
    "sources": [
     "a1_en_b4_d7/u4d7_c03/review",
     "a1_en_b4_d7/u4d7_c05/review"
+   ]
+  },
+  {
+   "id": "strangerF_8f7dc5c62e",
+   "role": "strangerF",
+   "text": "He's from Iran.",
+   "say": "He's from Iran.",
+   "sources": [
+    "a1_en_b3_d5b_2/b3_d5_p3"
    ]
   },
   {
@@ -28070,6 +28034,15 @@
    "say": "I'm from Turkey, but I live here.",
    "sources": [
     "a1_en_b3_d6_2/u3d6_c11"
+   ]
+  },
+  {
+   "id": "strangerF_ebc664346d",
+   "role": "strangerF",
+   "text": "I'm from Turkey, but I live in Baku.",
+   "say": "I'm from Turkey, but I live in Baku.",
+   "sources": [
+    "a1_en_b3_d6_2/b3_d6_p2"
    ]
   },
   {
@@ -29252,6 +29225,15 @@
    ]
   },
   {
+   "id": "strangerF_2dfaed250a",
+   "role": "strangerF",
+   "text": "Really?",
+   "say": "Really?",
+   "sources": [
+    "a1_en_b3_d7_2/b3_d7_p3/review"
+   ]
+  },
+  {
    "id": "strangerF_a12e96c94d",
    "role": "strangerF",
    "text": "Really? And who's this?",
@@ -29800,6 +29782,15 @@
    ]
   },
   {
+   "id": "strangerF_bd315890d0",
+   "role": "strangerF",
+   "text": "Two, please. Thank you!",
+   "say": "Two, please. Thank you.",
+   "sources": [
+    "a1_en_b2_d1a/u2d1a_c08/review"
+   ]
+  },
+  {
    "id": "strangerF_bf5f51c6db",
    "role": "strangerF",
    "text": "Two. OK!",
@@ -29950,6 +29941,15 @@
    "sources": [
     "a1_en_b2_d6_2/u2d6_c10",
     "a1_en_b2_d8/b2_d8_p1"
+   ]
+  },
+  {
+   "id": "strangerF_8f87f17ba1",
+   "role": "strangerF",
+   "text": "What's your first name?",
+   "say": "What's your first name?",
+   "sources": [
+    "a1_en_b2_d8/b2_d8_p1/review"
    ]
   },
   {
