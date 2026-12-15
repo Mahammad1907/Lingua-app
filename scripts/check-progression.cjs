@@ -210,7 +210,24 @@ async function run() {
   assert.equal(store.getState().attempts[speaking].tasks[voiceTask], undefined, 'edited text cannot prove required speech');
   store.getState().recordTask(speaking, voiceTask, true, 'spoken', { input: 'spoken', assisted: false, listening: false, technicalText: true });
   assert.equal(store.getState().attempts[speaking].tasks[voiceTask].resolved, true);
+  // Codex, 15 Dec 2026: the “spoken only” rule is for the old packet voice cards. Every section's lesson 7 on the new
+  // screens (DesignLesson: written / choice answers come with input 'written') must still record them and complete.
+  const { getPacketLesson, mapNumber } = require('../src/data/b1Course.ts');
+  const { lessonTaskIds } = require('../src/utils/designLesson.ts');
+  const sevens = require('../src/data/designLessons.ts').designLessons.filter(d => { const p = getPacketLesson(d.id); return p && mapNumber(p) === 7; });
+  assert.deepEqual([...new Set(sevens.map(d => d.unit))].sort(), [1, 2, 3, 4, 5, 6], 'every section has a lesson 7');
+  for (const design of sevens) {
+    disk = null; const st = newStore(); await st.getState().loadFromStorage();
+    st.setState({ placementResults: [{ moduleId: design.moduleId ?? lessons.find(l => l.id === design.id).moduleId, passed: true }] });
+    const ids = lessonTaskIds(design);
+    const run7 = st.getState().beginLesson(design.id, 'session', [], ids);
+    assert.ok(run7, `${design.id} opens`);
+    ids.required.forEach((key, i) => st.getState().recordTask(run7, key, true, `w:${i}`, { input: 'written', assisted: false, listening: false, technicalText: false }));
+    const kept = ids.required.filter(key => st.getState().attempts[run7].tasks[key]?.resolved).length;
+    assert.equal(kept, ids.required.length, `${design.id}: ${kept}/${ids.required.length} written answers recorded`);
+    assert.equal((await st.getState().finishLesson(run7)).completed, true, `${design.id} completes`);
+  }
 
-  console.log(`PASS (${Intl.DateTimeFormat().resolvedOptions().timeZone}): energy, hydration, migration, answer/skip/help eligibility, duplicate and repeat rewards, 3/7-day streaks, local dates, module bonus, unlock isolation, persistence and interrupted-write retry.`);
+  console.log(`PASS (${Intl.DateTimeFormat().resolvedOptions().timeZone}): energy, hydration, migration, answer/skip/help eligibility, duplicate and repeat rewards, 3/7-day streaks, local dates, module bonus, unlock isolation, persistence and interrupted-write retry, lesson 7 of every section completes with written answers.`);
 }
 run().catch(error => { console.error(error); process.exitCode = 1; }).finally(() => { global.Date = NativeDate; Module._load = nativeLoad; });

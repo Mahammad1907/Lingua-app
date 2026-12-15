@@ -673,7 +673,10 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     setShowResult(true); void finishLesson();
   };
 
-  const update = (id: string, patch: Partial<TaskRecord>) => setRecords(all => { const next = { ...all, [id]: { ...all[id], ...patch } }; recordsRef.current = next; return next; });
+  // The ref is updated here, synchronously, not inside a setRecords updater: React runs an updater later when the screen
+  // already has a pending state change (e.g. setHeld in leaveMissingPart), and finishLesson on the last card reads the
+  // ref right away — the last answer was lost (Codex risk 3, 15 Dec 2026; check-design-lesson).
+  const update = (id: string, patch: Partial<TaskRecord>) => { const next = { ...recordsRef.current, [id]: { ...recordsRef.current[id], ...patch } }; recordsRef.current = next; setRecords(next); };
   /** A wrong task returns in this lesson's retry round only here (the same test as enqueue) — the result text must not promise more. */
   const comesBack = (id: string) => !reviewing && !lesson.exam && !lesson.skillCheck && !reviewMode && !carriedOf.has(id);
   const enqueue = (id: string) => { if (comesBack(id)) setQueue(q => q.includes(id) ? q : [...q, id]); };
