@@ -27,7 +27,7 @@ Hər qərar üçün qısa format: **sual → variantlar → tövsiyə (niyə) �
 
 ---
 
-## 1. Ən çox bloklayan 10 qərar
+## 1. Əsas qərarlar (T1–T11)
 
 ### T1. Danışıq yoxlanacaqmı? Proxy, tarif və büdcə  *(danışıq/proxy, pul)*
 - **Sual:** Speech proxy real istifadəyə çıxacaqmı? Kim quraşdırır, harada, hansı tariflə? Dərs ekranı bulud tanımasına qoşulsunmu?
@@ -159,6 +159,13 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 
 - **Bloklayır:** nəticə kodu (`recordTask`), check-partial, TELEFFUZ panel.
 - **QƏRAR (sahib, 15 dekabr 2026):** cədvəldəki bütün tövsiyələr qəbul olundu (Q15, Q16, Q20, 1-ci pillə, Mini dialoq, "Yazaraq yoxlat").
+
+---
+
+### T11. Maket başlıqları: qırmızı səhv və boz məşq  *(ekran qaydaları, UX)*
+- **Sual:** "Düz yer budur" (L1) və "Bir də dinlə" (S2) saxlanılsın, yoxsa "Bir daha baxaq" olsun?
+- **Fakt:** kodda "Bir daha baxaq" qırmızı səhv nəticəsidir (`DesignLesson.tsx:1257`, `tone="wrong"`). Bu iki panel isə boz, cəzasız məşqdir.
+- **QƏRAR (sahib qərarı 15 dekabr 2026, ChatGPT ilə müzakirədən sonra):** ümumi başlıq qaydası (kataloq §5 "Başlıq qaydası"): qiymətləndirilən səhvdə hər yerdə "Bir daha baxaq"; cəzasız məşqdə vəziyyətə uyğun istiqamətləndirici başlıq; boz paneldə qırmızı işarə, səhv səsi və xal itkisi yoxdur; başlıq növbəti addımı göstərir. S2 "Bir də dinlə" qalır. L1: "Doğru yer buradır" + "Bu, məşqdir. Nəticən dəyişmir."
 
 ---
 

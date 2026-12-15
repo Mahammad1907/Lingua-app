@@ -55,6 +55,9 @@ Nömrələr kataloqdakı kimidir. "Brif" sütunu brifin §10 siyahısıdır.
 | 8 | Texniki | 7 | Dinləmə səsi açılmadı | neutral + `lesson.result.technical` | `unverified`, `technical`, `listeningUnverified` | `settlePacketTask('unverified')` |
 | 9 | Keçildi | 8 | "Keç" | — | `unverified` | `recordTask(null)` + `settlePacketTask('skipped')` |
 | 10 | Hərəkətdə məşq səhvi | 9 | Soruş və et: sualdan sonra səhv hərəkət | neutral boz, "Bir də dinlə" | **heç nə** | heç nə |
+| 10a | Məşq təkrarı yenə səhv | 9 | Dinlə və et: ilk cəhd yazılandan sonra təkrar cəhd səhv | neutral boz, "Doğru yer buradır" + "Bu, məşqdir. Nəticən dəyişmir." | **heç nə** | heç nə |
+
+**Başlıq qaydası** (kataloq §5, sahib qərarı 15 dekabr 2026): qiymətləndirilən səhvdə (5, 6) hər ekranda "Bir daha baxaq". Boz məşq panelində (10, 10a) başlıq vəziyyətə uyğundur və növbəti addımı göstərir; qırmızı işarə, səhv səsi (`playWrongSound`) və xal itkisi yoxdur.
 
 "Yoxlanmadı" nə vaxt olur (koddan):
 - tanıyıcı yoxdur (Expo Go): `HoldToTalk.tsx:28–31` səsi yalnız yazır;
@@ -75,7 +78,7 @@ Nömrələr kataloqdakı kimidir. "Brif" sütunu brifin §10 siyahısıdır.
 | 7 | can yox; bonus yoxdur (`firstCorrect` yoxdur) | sayılmır (`:1578`) | danışıq: qeydiyyat yoxdur (`:632`, `:637`). Dinləmədə "Mətni göstər" yoxlanmadı: sabah (`unverified` → çətin, `:634`) | dəyişmir (verdikt yoxdur) | heç nə | sayılmır. İmtahanda "≥60% yoxlanmış" şərtinə təsir edir (`:1552`) |
 | 8 | #7 kimi | sayılmır | sabah | dəyişmir | heç nə | sayılmır |
 | 9 | #7 kimi | sayılmır | qeydiyyat yoxdur ("Keç" yalnız danışıqdadır: `skipVoice`, `:900`, düymə `:1263`; danışıq `:632`-də çıxarılır) | dəyişmir | heç nə | sayılmır |
-| 10 | heç nə | heç nə | heç nə | heç nə | heç nə | — |
+| 10, 10a | heç nə | heç nə | heç nə | heç nə | heç nə | — |
 
 Qeydlər:
 - "Mükəmməl" +5 yalnız bu halda verilir: heç bir kömək, qismən, transkript, texniki hal yoxdur və bütün tələb olunan **və optional** tapşırıqlar ilk cəhddə düzdür (`userStore.ts:185`).

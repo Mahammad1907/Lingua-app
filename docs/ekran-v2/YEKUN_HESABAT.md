@@ -119,7 +119,7 @@ Tam siyahı: `ACIQ_SUALLAR_VE_QERARLAR.md`. Ən bloklayan 10:
 9. **T9** U1 D1-də yalnız mikrofon və klaviatura olsunmu?
 10. **T10** Kömək və nəticə: nə "Köməklə" sayılır?
 
-Maketlərdən 2 sual: "Düz yer budur" (L1) və "Bir də dinlə" (S2) başlıqları kodda yoxdur — saxlanılsın, yoxsa "Bir daha baxaq" olsun? R1-D-də nəticə paneli xəritəni örtür.
+Maketlərdən 2 sual: "Düz yer budur" (L1) və "Bir də dinlə" (S2) başlıqları kodda yoxdur — saxlanılsın, yoxsa "Bir daha baxaq" olsun? **Həll olundu (sahib qərarı 15 dekabr 2026):** ümumi başlıq qaydası kataloq §5-ə yazıldı. S2 "Bir də dinlə" qalır, L1 "Doğru yer buradır" + "Bu, məşqdir. Nəticən dəyişmir." oldu. R1-D-də nəticə paneli xəritəni örtür (açıq qalır).
 
 ## 18. Əvvəlki qərarlardan dəyişməli olanlar
 - Mini dialoq hədəfi 24–32 idi, xəritədə 23 (pool ilə 29) alındı. Hədəf endirilsin və ya bəzi Danış tapşırıqları Mini dialoqa çevrilsin.

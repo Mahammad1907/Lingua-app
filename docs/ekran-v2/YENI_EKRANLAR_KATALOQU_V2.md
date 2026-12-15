@@ -176,11 +176,24 @@ Mövcud TaskRecord sahələri istifadə olunur. Bal, XP, bonus, halqa və interv
 7. **Yoxlanmadı**: səs tanınmadı. Heç bir nəticə yazılmır. "Özünü dinlə" paneli açılır.
 8. **Texniki**: səs yüklənmədi. Kredit və cərimə yoxdur. Dinləmədə transkript açılır.
 9. **Keçildi**: heç nə yazılmır.
-10. **Hərəkət addımında məşq səhvi** (Soruş və et): yazılmır, neytral boz panel çıxır.
+10. **Məşq səhvi (cəzasız)**: Soruş və et-də hərəkət addımı, Dinlə və et-də ilk cəhddən sonrakı təkrar. Yazılmır, neytral boz panel çıxır.
 
 İlk cəhd həmişə yazılır, indiki kod kimi (answerSituation, `DesignLesson.tsx:930ff`; 4 və 7 yuxarıdakı kimi yazılmır). Dil səhvində ilk cəhd Səhv, intentdən kənar cavabda "Situasiyaya uyğun deyil" yazılır. Sonrakı neytral "Bir də de" yalnız məşqdir, nəticəni dəyişmir.
 
 Yazılı alternativ (TaskRecord.written) yazı bacarığı kimi qeyd olunur. Bacarıq yoxlamasında isə indi danışıq kimi yazılır (`DesignLesson.tsx:609-610`). Bax sual 17.
+
+#### Başlıq qaydası (ümumi UX, sahib qərarı 15 dekabr 2026)
+
+1. **Qiymətləndirilən səhvdə** başlıq hər ekranda eynidir: **"Bir daha baxaq"** (qırmızı panel, kodda `tone="wrong"`, `DesignLesson.tsx:1257`).
+2. **Cəzasız məşqdə** (nəticə 10) başlıq vəziyyətə uyğundur və istiqamət verir.
+3. **Boz paneldə** qırmızı səhv işarəsi, mənfi səs effekti və xal itkisi olmur. Səhv səsi (`playWrongSound`, `src/utils/sound.ts:32`) boz paneldə çağırılmır.
+4. Başlıq öyrənənə **növbəti addımı** anlamağa kömək edir.
+
+| Vəziyyət | Panel | Başlıq | Əlavə mətn |
+|---|---|---|---|
+| Qiymətləndirilən səhv (5, 6) | qırmızı | Bir daha baxaq | səhv növünə görə izah |
+| Soruş və et: səhv hərəkət | boz | Bir də dinlə | ▶ → Yavaş → "Mətni göstər" |
+| Dinlə və et: təkrar cəhd yenə səhv | boz | Doğru yer buradır | "Bu, məşqdir. Nəticən dəyişmir." |
 
 ### Ortaq Kömək pillələri
 
