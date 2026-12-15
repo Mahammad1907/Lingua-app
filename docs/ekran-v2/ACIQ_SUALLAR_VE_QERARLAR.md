@@ -173,14 +173,14 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 
 **QƏRAR (sahib, 15 dekabr 2026):** bu bölmədəki bütün tövsiyələr qəbul olundu, aşağıdakı 7 sual istisnadır (sahibin cavabı gözlənilir). Qəbul olunan tövsiyələrin bir hissəsi sonradan iş tələb edir: məzmun düzəlişi (EKR-4c xəritə sətri u5d7_c07, KAN-6, KAN-13, EKR-11, P1-4, P1-5), kod (P1-13 "AI" mətni, TEX-2, TEX-3) və yeni yoxlama skriptləri. Bunlar `docs/YOXLAMA_VE_ISLER.md`-də iş kimi yazılıb.
 
-#### 2.0 Sahibə qalan 7 sual (KAN-12 cavablandı, 6-sı qalır)
+#### 2.0 Sahibə qalan 7 sual (KAN-12 və TEX-6 cavablandı, 5-i qalır)
 | # | Sual | Tövsiyə |
 |---|---|---|
 | SES-1 | U3-də qadın səsi 92.8%-dir. 20 yeni kişi səsi sətri yazılsın? | İndi yox, V2-dən sonra. Tətbiqin ölçüsü artmamalıdır (AGENTS 16) |
 | KAN-12 | Öyrənənin bacısının adı "Lala" olmasın (Elvinin həyat yoldaşı da Laladır). Yeni ad nə olsun? | **QƏRAR (sahib, 15 dekabr 2026): "Lina".** Həm Azərbaycanda, həm xaricdə tanınır; ə/ü/ç kimi hərf yoxdur; datada işlənmir. ("Günel" təklifi ü hərfinə görə götürüldü.) Səs: aşağıdakı KAN-12 sətri |
 | DAN-10 | Bacarıq yoxlamasında danışıq tapşırığına yazılı cavab indi danışıq halqasına yazılır (`DesignLesson.tsx:609–610`). Yazı halqasına yazılsın? Bal dəyişmir | Bəli, yazı (dürüst) |
 | P1-8 + PUL-2 | T1-ə görə premiumda tələffüz balı var. Necə göstərilsin? | 0–100 rəqəm yox, 3 pillə + çətin olan səs. A1 öyrənəni rəqəm ruhdan salır |
-| TEX-6 | Öyrənənin adı və seçimləri yalnız telefonda saxlansın, qısa razılıq mətni olsun? | Bəli |
+| TEX-6 | Öyrənənin adı və seçimləri yalnız telefonda saxlansın, qısa razılıq mətni olsun? | **QƏRAR (sahib, 15 dekabr 2026):** telefonda qeydiyyatsız başlayır; 1–2 dərsdən sonra "İrəliləyişini itirmə — hesab yarat" təklifi. Hesab yaradanda irəliləyiş, xal, təkrar cədvəli, seçimlər və premium hesaba yazılır, başqa telefonda girən davam edir. Giriş: Google, Apple, e-poçt. Hesabı tətbiqdən silmək və məxfilik siyasəti olur. Səs yazıları serverdə saxlanmır. Təfsilat: aşağıdakı TEX-6 sətri |
 | PIL-1 | Pilotda məlumat necə yığılsın (tətbiqdə analitika yoxdur)? | Müşahidə vərəqi + tərtibatçı rejimində kiçik hesabat ekranı, serverə heç nə getmir |
 | PIL-5 | Testdə hansı telefonlar olacaq? | Ən az 1 zəif Android + 1 iPhone. Sahibdə hansılar var? |
 
@@ -310,7 +310,7 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 | TEX-3 | Yeni ekranın V2 review-u yoxdursa, kod köhnəni göstərə bilmir (`designLesson.ts:99–103`) | Hər override öz review-unu gətirsin | TEXNIKI 5 |
 | TEX-4 | Override 1:1 olsun, yoxsa 2–3 ID bir Mini dialoqda birləşsin (məs. d8_c10–c12)? | 1:1 (ID-lər və irəliləmə saxlanır) | kataloq mərhələsi (`design_dialogue.json` sualı 8) |
 | TEX-5 | Override məzmununu və yeni yoxlama skriptlərini kim yazır? | Məzmun: maket/yoxlama tərəfi. Kod: kod tərəfi | TEXNIKI 10 |
-| TEX-6 | Öyrənənin adı və seçimləri yalnız telefonda saxlansın (Supabase yox)? Açıq razılıq ekranı lazımdır? | Yalnız telefonda, qısa razılıq mətni ilə | kataloq mərhələsi (`design_arch.json` sualı 7; `design_dialogue.json` sualı 10); PERSONAJ §4.2 |
+| TEX-6 | Öyrənənin adı və seçimləri yalnız telefonda saxlansın (Supabase yox)? Açıq razılıq ekranı lazımdır? | ~~Yalnız telefonda, qısa razılıq mətni ilə~~ → **QƏRAR (sahib, 15 dekabr 2026):** telefonda qeydiyyatsız başlayır; 1–2 dərsdən sonra "İrəliləyişini itirmə — hesab yarat" təklifi. Hesab yaradanda irəliləyiş, xal, təkrar cədvəli, seçimlər və premium hesaba yazılır, başqa telefonda girən davam edir. Giriş: Google, Apple, e-poçt. Hesabı tətbiqdən silmək və məxfilik siyasəti olur. Səs yazıları serverdə saxlanmır. İndiki vəziyyət: `src/app/login.tsx` və `register.tsx` var (Supabase, e-poçt + şifrə), amma əsas axına bağlı deyil; irəliləyiş yalnız telefonda saxlanır (AsyncStorage). İş (Codex): hesaba sinxronizasiya, Google/Apple girişi, hesab silmə, razılıq və məxfilik mətni. Mağaza qaydaları: iPhone-da Google girişi varsa "Apple ilə giriş" də (Apple 4.8), hesab yaradılırsa tətbiqdən silinə bilməlidir (Apple 5.1.1(v), Google Play); iş başlayanda cari mətnləri yoxlamaq lazımdır. Yeni paket lazım olsa, sahibin icazəsi (AGENTS 3) | kataloq mərhələsi (`design_arch.json` sualı 7; `design_dialogue.json` sualı 10); PERSONAJ §4.2 |
 
 ### 2.9 Pul
 | # | Sual | Tövsiyə |

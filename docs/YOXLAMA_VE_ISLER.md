@@ -41,7 +41,8 @@ Son yenilənmə: **15 dekabr 2026 (Kataloq V2)**.
   - Üz-üzə dinləmələrdə alt yazı "Səsli mesaj"dır (köhnə xəta; video zəngdə "Video zəng" görünür). V2 maketlərindəki kimi "Üz-üzə" yazısı təklif olunur.
 
 ### 🆕 15 dekabr — Kiçik qərarlar (ACIQ bölmə 2) qəbul olundu
-- 98 kiçik sualın tövsiyələri qəbul olundu, 6-sı sahibə qalıb: SES-1, DAN-10, P1-8+PUL-2, TEX-6, PIL-1, PIL-5 (`ACIQ_SUALLAR_VE_QERARLAR.md` §2.0). KAN-12 cavablandı: Lina (aşağıda).
+- 98 kiçik sualın tövsiyələri qəbul olundu, 5-i sahibə qalıb: SES-1, DAN-10, P1-8+PUL-2, PIL-1, PIL-5 (`ACIQ_SUALLAR_VE_QERARLAR.md` §2.0). KAN-12 cavablandı: Lina (aşağıda).
+- **TEX-6 cavablandı (15 dek): hesab sistemi.** Telefonda qeydiyyatsız başlayır, 1–2 dərsdən sonra hesab təklifi; hesabda irəliləyiş, xal, təkrar cədvəli, seçimlər və premium saxlanır, başqa telefonda davam edir. Giriş: Google, Apple, e-poçt; hesabı silmək və məxfilik siyasəti. Səs yazıları serverdə saxlanmır. Kod işi Codex-dədir (indi giriş ekranları var, amma axına bağlı deyil, irəliləyiş yalnız telefondadır).
 - **Bundan çıxan işlər (hələ edilməyib):**
   - Məzmun: EKR-4c (u5d7_c07 W1.sesli → S1.ozun, xəritə sətri yenilənməlidir), KAN-6 (U4D8-də 3–4 situasiyadan Tessa çıxsın), KAN-13 (pool "My cup is blue." rəng kimi), EKR-11 (U3D4-də 3–4 situasiya başqa yerə), P1-4 (U1-də 12 "niyə" mətni), P1-5 (vurğu: u4d7_c13, `lesson7.ts:47`).
   - Kod: P1-13 (`VoiceChatLesson.tsx:121` "AI" mətni), TEX-2 (rejim adı + çevirmə cədvəli), TEX-3 (override öz review-unu gətirsin), `check-canon`, `check-adaptive`.
