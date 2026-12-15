@@ -3,7 +3,7 @@
 //  2. Bölmə 1–4: every line has a file inside the app (assets/audio);
 //  3. every voiced remote unit (audio-remote/<lang>/unitN) has a file for each of its lines; a unit not voiced yet is only listed;
 //  4. nothing under audio-remote is require()d into the app (it would grow the app);
-//  5. REMOTE_AUDIO_BASE points at a commit of this repository that holds every remote file the app lists.
+//  5. REMOTE_AUDIO_BASE points at a commit of this repository, in this branch's history, that holds every remote file the app lists.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -57,6 +57,18 @@ if (tree === null) {
   assert.ok(!process.env.CI, `REMOTE_AUDIO_BASE commit-i ${sha.slice(0, 7)} GitHub-da tapılmadı — telefon faylları yükləyə bilməyəcək`);
   console.log(`check-remote-audio: commit ${sha.slice(0, 7)} bu klonda yoxdur — 5-ci yoxlama buraxıldı (git fetch)`);
 } else {
+  // 16 Dec 2026 (owner: “problem olmasın”): the commit must be in this branch's own history. After a squash merge or a
+  // deleted branch GitHub can drop it and every phone loses the Bölmə 5–6 voices; this check turns red first. Fix: set
+  // REMOTE_AUDIO_BASE to a commit of the current branch that holds audio-remote (e.g. the squash commit on main).
+  const ancestor = () => { try { execFileSync('git', ['merge-base', '--is-ancestor', sha, 'HEAD'], { cwd: ROOT, stdio: 'ignore' }); return true; } catch (e) { return e.status === 1 ? false : null; } };
+  let inHistory = ancestor();
+  if (inHistory !== true && process.env.CI) {
+    for (let i = 0; i < 2 && inHistory !== true; i++) { // one retry: a network slip must not turn CI red
+      try { execFileSync('git', ['fetch', '--quiet', ...(i ? [] : ['--unshallow']), '--filter=blob:none', 'origin'], { cwd: ROOT, stdio: 'ignore', timeout: 300000 }); } catch { /* checked below */ }
+      inHistory = ancestor();
+    }
+  }
+  assert.ok(inHistory !== false, `REMOTE_AUDIO_BASE commit-i ${sha.slice(0, 7)} bu budağın tarixçəsində yoxdur (squash merge?) — src/config/remoteAudio.ts-də ünvanı bu budaqdakı commit-ə dəyiş, yoxsa Bölmə 5–6 səsləri yüklənməyəcək`);
   const have = new Set(tree.split('\n'));
   const absent = [...new Set(listed)].filter(p => !have.has(`audio-remote/${lang}/${p}.m4a`));
   assert.equal(absent.length, 0, `REMOTE_AUDIO_BASE commit-ində ${absent.length} fayl yoxdur (məs. ${absent[0]}) — yeni səsləri commit et, sonra commit-i src/config/remoteAudio.ts-də dəyiş`);
