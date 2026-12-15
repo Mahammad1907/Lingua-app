@@ -1,0 +1,235 @@
+{
+ "_": "Analitik A: təklif olunan açılış (open = gün içindəki tapşırıq birinci yerə; insert = əvvəlki günün pool tapşırığı intro-dan sonra yaddaş yoxlaması kimi, YENİ YERLƏŞMƏ, sahib təsdiqi) və yekun (end = istehsal tapşırığı hissənin sonuna). Baza: ACEF (plan_ace).",
+ "moves": [
+  {
+   "day": "U1D6",
+   "kind": "open",
+   "x": "d6_c07",
+   "y": "d6_c02",
+   "type": "Kiçik real həyat problemi (ofisiant arxası dönük)"
+  },
+  {
+   "day": "U1D7",
+   "kind": "open",
+   "x": "d7_c08",
+   "y": "d7_c02",
+   "type": "Tanış personajla çat: Lamirin anlaşılmaz mesajı (kiçik problem)"
+  },
+  {
+   "day": "U1D8",
+   "kind": "open",
+   "x": "d8_c13",
+   "y": "d8_c03",
+   "type": "Tanış personajla çat: Lamirin ziyafət şəkli"
+  },
+  {
+   "day": "U2D2",
+   "kind": "end",
+   "x": "u2d2_c15"
+  },
+  {
+   "day": "U2D3",
+   "kind": "end",
+   "x": "u2d3c_c11"
+  },
+  {
+   "day": "U2D5",
+   "kind": "end",
+   "x": "u2d5_c12"
+  },
+  {
+   "day": "U2D6",
+   "kind": "insert",
+   "x": "b2_d5_p3",
+   "y": "u2d6_c03",
+   "type": "Yaddaş yoxlaması: soyad (çat)"
+  },
+  {
+   "day": "U2D8",
+   "kind": "open",
+   "x": "u2d8_c11",
+   "y": "u2d8_c03",
+   "type": "Çat: kursun direktoruna nəzakətli salam"
+  },
+  {
+   "day": "U3D1",
+   "kind": "open",
+   "x": "u3d1_c14",
+   "y": "u3d1_c03",
+   "type": "Personaj öyrənənə sual verir: klubda tanışlıq oyunu"
+  },
+  {
+   "day": "U3D1",
+   "kind": "end",
+   "x": "u3d1_c12"
+  },
+  {
+   "day": "U3D2",
+   "kind": "open",
+   "x": "u3d2a_c15",
+   "y": "u3d2a_c05",
+   "type": "Çat: yeni üzv yazır (A/C ziddiyyətini həll edir)"
+  },
+  {
+   "day": "U3D3",
+   "kind": "end",
+   "x": "u3d3b_c12"
+  },
+  {
+   "day": "U3D4",
+   "kind": "insert",
+   "x": "b3_d3_p1",
+   "y": "u3d4_c03",
+   "type": "Əvvəlki dərsdən situasiya: pasport nəzarəti (yaddaş)"
+  },
+  {
+   "day": "U3D4",
+   "kind": "end",
+   "x": "u3d4_c10"
+  },
+  {
+   "day": "U3D6",
+   "kind": "insert",
+   "x": "b3_d5_p2",
+   "y": "u3d6_c03",
+   "type": "Qısa səsli mesaj (yaddaş)"
+  },
+  {
+   "day": "U3D7",
+   "kind": "insert",
+   "x": "b3_d6_p1",
+   "y": "u3d7_c03",
+   "type": "Çat: səyahət qrupu (yaddaş)"
+  },
+  {
+   "day": "U3D7",
+   "kind": "end",
+   "x": "u3d7_c12"
+  },
+  {
+   "day": "U3D8",
+   "kind": "open",
+   "x": "u3d8_c07",
+   "y": "u3d8_c04",
+   "type": "Çat: yeni tanışa rəfiqənin şəklini göndər"
+  },
+  {
+   "day": "U3D8",
+   "kind": "end",
+   "x": "u3d8_c13"
+  },
+  {
+   "day": "U4D1",
+   "kind": "insert",
+   "x": "b3_d8_p2",
+   "y": "u4d1_c03",
+   "type": "Əvvəlki dərsdən situasiya: Aysel ilə şəkil (yaddaş)"
+  },
+  {
+   "day": "U4D2",
+   "kind": "insert",
+   "x": "b4_d1_p1",
+   "y": "u4d2a_c03",
+   "type": "Əvvəlki dərsdən situasiya: Ayseli təqdim et"
+  },
+  {
+   "day": "U4D2",
+   "kind": "end",
+   "x": "u4d2b_c11"
+  },
+  {
+   "day": "U4D3",
+   "kind": "insert",
+   "x": "b4_d2_p3",
+   "y": "u4d3_c03",
+   "type": "Tanış personajla çat: Tessaya şəkil (yaddaş)"
+  },
+  {
+   "day": "U4D3",
+   "kind": "end",
+   "x": "u4d3_c13"
+  },
+  {
+   "day": "U4D4",
+   "kind": "end",
+   "x": "u4d4_c09"
+  },
+  {
+   "day": "U4D5",
+   "kind": "insert",
+   "x": "b4_d4_p2",
+   "y": "u4d5_c03",
+   "type": "Personaj öyrənənə sual verir: şəkildəki qız (yaddaş)"
+  },
+  {
+   "day": "U4D6",
+   "kind": "open",
+   "x": "u4d6_c16",
+   "y": "u4d6_c03",
+   "type": "Kiçik real situasiya: ad günü, yaş (asan giriş)"
+  },
+  {
+   "day": "U4D7",
+   "kind": "open",
+   "x": "u4d7_c15",
+   "y": "u4d7_c03",
+   "type": "Personaj öyrənənə sual verir: albomdakı ana"
+  },
+  {
+   "day": "U4D8",
+   "kind": "open",
+   "x": "u4d8_c06",
+   "y": "u4d8_c03",
+   "type": "Kiçik real həyat problemi: albomda yazılar düşüb"
+  },
+  {
+   "day": "U5D1",
+   "kind": "insert",
+   "x": "b4_d8_p1",
+   "y": "u5d1_c03",
+   "type": "Personaj öyrənənə sual verir: video zəngdə bacın (yaddaş)"
+  },
+  {
+   "day": "U5D2",
+   "kind": "insert",
+   "x": "b5_d1_p3",
+   "y": "u5d2_c03",
+   "type": "Tanış personajla çat: Lamirin otaq şəkli (yaddaş)"
+  },
+  {
+   "day": "U5D4",
+   "kind": "insert",
+   "x": "b5_d3_p1",
+   "y": "u5d4_c03",
+   "type": "Kiçik real problem + tanış personajla çat: Tessa açarını tapmır (yaddaş)"
+  },
+  {
+   "day": "U5D5",
+   "kind": "open",
+   "x": "u5d5_c06",
+   "y": "u5d5_c03",
+   "type": "Kiçik real həyat problemi: Tessa çantasını unudub (çat)"
+  },
+  {
+   "day": "U5D8",
+   "kind": "open",
+   "x": "u5d8_c10",
+   "y": "u5d8_c03",
+   "type": "Tanış personajla çat: Lamir idman zalından çanta şəkli göndərir"
+  },
+  {
+   "day": "U6D3",
+   "kind": "insert",
+   "x": "b6_d2_p1",
+   "y": "u6d3_c03",
+   "type": "Tanış personaj sual verir: Lamir işdən yazır (yaddaş)"
+  },
+  {
+   "day": "U6D5",
+   "kind": "open",
+   "x": "u6d5_c03",
+   "y": "u6d5_c02",
+   "type": "Çat: kafedə sifariş yaz"
+  }
+ ]
+}

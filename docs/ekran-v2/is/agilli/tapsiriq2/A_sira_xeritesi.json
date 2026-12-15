@@ -1,0 +1,2363 @@
+{
+ "_": "Analitik A, Tapşırıq 2 (15 dek 2026). TƏKLİFDİR, heç bir dərs faylına tətbiq olunmayıb. Yaradan: tools/a_edges_stats.py, tools/a_fix_moves.json, tools/a_open_end.json.",
+ "fix8": {
+  "_": "Analitik A, Tapşırıq 2. 8 MƏCBURİ pozuntunun düzəliş planı. Köçürmə: 'X, Y-dən sonra' (e_rules.cjs ilə eyni qayda). plan = yalnız 8 düzəliş (indiki sıranın üstünə); plan_ace = eyni düzəlişlər A+C+§3.0 (ACE) sırasının üstünə (§3.0-ın 5 teqi əvəzinə bu siyahının teqləri işləyir); alt / alt_ace = B teq dəyişikliyini rədd edərsə yalnız sıra ilə ehtiyat yol.",
+  "plan": {
+   "moves": [
+    [
+     "u2d1a_c07",
+     "u2d1a_c10",
+     "R4 U2D1 (A-nın köçürməsi)"
+    ],
+    [
+     "u5d3_c08",
+     "u5d3_c10",
+     "R4 U5D3 (A-nın köçürməsi)"
+    ],
+    [
+     "u5x_c09",
+     "u5x_c06",
+     "R15 U5X (AGILLI §3.0)"
+    ],
+    [
+     "u3d3a_c05",
+     "u3d3a_c15",
+     "R14 U3D3 (1/2): qaralama hostel hissəsinə keçir"
+    ],
+    [
+     "u3d3a_c14",
+     "u3d3a_c05",
+     "R14 U3D3 (2/2): diktə qaralamadan sonra"
+    ]
+   ],
+   "retag": {
+    "d5_c11": "yungul",
+    "u5d3_c24": "yungul",
+    "u5d6_c10": "yungul",
+    "u6d2_c05": "yungul"
+   }
+  },
+  "alt": {
+   "moves": [
+    [
+     "u2d1a_c07",
+     "u2d1a_c10",
+     "R4 U2D1"
+    ],
+    [
+     "u5d3_c08",
+     "u5d3_c10",
+     "R4 U5D3"
+    ],
+    [
+     "u5x_c09",
+     "u5x_c06",
+     "R15 U5X"
+    ],
+    [
+     "d5_c11",
+     "d5_c07",
+     "A-nın köçürməsi (alt üçün lazımdır)"
+    ],
+    [
+     "d5_c09",
+     "d5_c06",
+     "R15 U1D5 teqsiz (please kartı d5_c05b-dən sonra)"
+    ],
+    [
+     "u5d3_c27",
+     "u5d3_c24",
+     "R15 U5D3_2 teqsiz"
+    ],
+    [
+     "u3d3a_c05",
+     "u3d3a_c15",
+     "R14 U3D3 (1/2): qaralama hostel hissəsinə keçir"
+    ],
+    [
+     "u3d3a_c14",
+     "u3d3a_c05",
+     "R14 U3D3 (2/2): diktə qaralamadan sonra"
+    ]
+   ],
+   "retag": {
+    "u5d6_c10": "yungul",
+    "u6d2_c05": "yungul"
+   }
+  },
+  "plan_ace": {
+   "moves": [
+    [
+     "u3d3a_c05",
+     "u3d3a_c15",
+     "R14 U3D3 (1/2): qaralama hostel hissəsinə keçir"
+    ],
+    [
+     "u3d3a_c14",
+     "u3d3a_c05",
+     "R14 U3D3 (2/2): diktə qaralamadan sonra"
+    ]
+   ],
+   "retag": {
+    "d5_c11": "yungul",
+    "u5d3_c24": "yungul",
+    "u5d6_c10": "yungul",
+    "u6d2_c05": "yungul"
+   }
+  },
+  "alt_ace": {
+   "moves": [
+    [
+     "d5_c09",
+     "d5_c06",
+     "R15 U1D5 teqsiz (please kartı d5_c05b-dən sonra)"
+    ],
+    [
+     "u5d3_c27",
+     "u5d3_c24",
+     "R15 U5D3_2 teqsiz"
+    ],
+    [
+     "u3d3a_c05",
+     "u3d3a_c15",
+     "R14 U3D3 (1/2): qaralama hostel hissəsinə keçir"
+    ],
+    [
+     "u3d3a_c14",
+     "u3d3a_c05",
+     "R14 U3D3 (2/2): diktə qaralamadan sonra"
+    ]
+   ],
+   "retag": {
+    "u5d6_c10": "yungul",
+    "u6d2_c05": "yungul"
+   }
+  }
+ },
+ "open_end": [
+  {
+   "day": "U1D6",
+   "kind": "open",
+   "x": "d6_c07",
+   "y": "d6_c02",
+   "type": "Kiçik real həyat problemi (ofisiant arxası dönük)"
+  },
+  {
+   "day": "U1D7",
+   "kind": "open",
+   "x": "d7_c08",
+   "y": "d7_c02",
+   "type": "Tanış personajla çat: Lamirin anlaşılmaz mesajı (kiçik problem)"
+  },
+  {
+   "day": "U1D8",
+   "kind": "open",
+   "x": "d8_c13",
+   "y": "d8_c03",
+   "type": "Tanış personajla çat: Lamirin ziyafət şəkli"
+  },
+  {
+   "day": "U2D2",
+   "kind": "end",
+   "x": "u2d2_c15"
+  },
+  {
+   "day": "U2D3",
+   "kind": "end",
+   "x": "u2d3c_c11"
+  },
+  {
+   "day": "U2D5",
+   "kind": "end",
+   "x": "u2d5_c12"
+  },
+  {
+   "day": "U2D6",
+   "kind": "insert",
+   "x": "b2_d5_p3",
+   "y": "u2d6_c03",
+   "type": "Yaddaş yoxlaması: soyad (çat)"
+  },
+  {
+   "day": "U2D8",
+   "kind": "open",
+   "x": "u2d8_c11",
+   "y": "u2d8_c03",
+   "type": "Çat: kursun direktoruna nəzakətli salam"
+  },
+  {
+   "day": "U3D1",
+   "kind": "open",
+   "x": "u3d1_c14",
+   "y": "u3d1_c03",
+   "type": "Personaj öyrənənə sual verir: klubda tanışlıq oyunu"
+  },
+  {
+   "day": "U3D1",
+   "kind": "end",
+   "x": "u3d1_c12"
+  },
+  {
+   "day": "U3D2",
+   "kind": "open",
+   "x": "u3d2a_c15",
+   "y": "u3d2a_c05",
+   "type": "Çat: yeni üzv yazır (A/C ziddiyyətini həll edir)"
+  },
+  {
+   "day": "U3D3",
+   "kind": "end",
+   "x": "u3d3b_c12"
+  },
+  {
+   "day": "U3D4",
+   "kind": "insert",
+   "x": "b3_d3_p1",
+   "y": "u3d4_c03",
+   "type": "Əvvəlki dərsdən situasiya: pasport nəzarəti (yaddaş)"
+  },
+  {
+   "day": "U3D4",
+   "kind": "end",
+   "x": "u3d4_c10"
+  },
+  {
+   "day": "U3D6",
+   "kind": "insert",
+   "x": "b3_d5_p2",
+   "y": "u3d6_c03",
+   "type": "Qısa səsli mesaj (yaddaş)"
+  },
+  {
+   "day": "U3D7",
+   "kind": "insert",
+   "x": "b3_d6_p1",
+   "y": "u3d7_c03",
+   "type": "Çat: səyahət qrupu (yaddaş)"
+  },
+  {
+   "day": "U3D7",
+   "kind": "end",
+   "x": "u3d7_c12"
+  },
+  {
+   "day": "U3D8",
+   "kind": "open",
+   "x": "u3d8_c07",
+   "y": "u3d8_c04",
+   "type": "Çat: yeni tanışa rəfiqənin şəklini göndər"
+  },
+  {
+   "day": "U3D8",
+   "kind": "end",
+   "x": "u3d8_c13"
+  },
+  {
+   "day": "U4D1",
+   "kind": "insert",
+   "x": "b3_d8_p2",
+   "y": "u4d1_c03",
+   "type": "Əvvəlki dərsdən situasiya: Aysel ilə şəkil (yaddaş)"
+  },
+  {
+   "day": "U4D2",
+   "kind": "insert",
+   "x": "b4_d1_p1",
+   "y": "u4d2a_c03",
+   "type": "Əvvəlki dərsdən situasiya: Ayseli təqdim et"
+  },
+  {
+   "day": "U4D2",
+   "kind": "end",
+   "x": "u4d2b_c11"
+  },
+  {
+   "day": "U4D3",
+   "kind": "insert",
+   "x": "b4_d2_p3",
+   "y": "u4d3_c03",
+   "type": "Tanış personajla çat: Tessaya şəkil (yaddaş)"
+  },
+  {
+   "day": "U4D3",
+   "kind": "end",
+   "x": "u4d3_c13"
+  },
+  {
+   "day": "U4D4",
+   "kind": "end",
+   "x": "u4d4_c09"
+  },
+  {
+   "day": "U4D5",
+   "kind": "insert",
+   "x": "b4_d4_p2",
+   "y": "u4d5_c03",
+   "type": "Personaj öyrənənə sual verir: şəkildəki qız (yaddaş)"
+  },
+  {
+   "day": "U4D6",
+   "kind": "open",
+   "x": "u4d6_c16",
+   "y": "u4d6_c03",
+   "type": "Kiçik real situasiya: ad günü, yaş (asan giriş)"
+  },
+  {
+   "day": "U4D7",
+   "kind": "open",
+   "x": "u4d7_c15",
+   "y": "u4d7_c03",
+   "type": "Personaj öyrənənə sual verir: albomdakı ana"
+  },
+  {
+   "day": "U4D8",
+   "kind": "open",
+   "x": "u4d8_c06",
+   "y": "u4d8_c03",
+   "type": "Kiçik real həyat problemi: albomda yazılar düşüb"
+  },
+  {
+   "day": "U5D1",
+   "kind": "insert",
+   "x": "b4_d8_p1",
+   "y": "u5d1_c03",
+   "type": "Personaj öyrənənə sual verir: video zəngdə bacın (yaddaş)"
+  },
+  {
+   "day": "U5D2",
+   "kind": "insert",
+   "x": "b5_d1_p3",
+   "y": "u5d2_c03",
+   "type": "Tanış personajla çat: Lamirin otaq şəkli (yaddaş)"
+  },
+  {
+   "day": "U5D4",
+   "kind": "insert",
+   "x": "b5_d3_p1",
+   "y": "u5d4_c03",
+   "type": "Kiçik real problem + tanış personajla çat: Tessa açarını tapmır (yaddaş)"
+  },
+  {
+   "day": "U5D5",
+   "kind": "open",
+   "x": "u5d5_c06",
+   "y": "u5d5_c03",
+   "type": "Kiçik real həyat problemi: Tessa çantasını unudub (çat)"
+  },
+  {
+   "day": "U5D8",
+   "kind": "open",
+   "x": "u5d8_c10",
+   "y": "u5d8_c03",
+   "type": "Tanış personajla çat: Lamir idman zalından çanta şəkli göndərir"
+  },
+  {
+   "day": "U6D3",
+   "kind": "insert",
+   "x": "b6_d2_p1",
+   "y": "u6d3_c03",
+   "type": "Tanış personaj sual verir: Lamir işdən yazır (yaddaş)"
+  },
+  {
+   "day": "U6D5",
+   "kind": "open",
+   "x": "u6d5_c03",
+   "y": "u6d5_c02",
+   "type": "Çat: kafedə sifariş yaz"
+  }
+ ],
+ "stats": {
+  "indi": {
+   "open_mode": {
+    "L1.tap": 26,
+    "R1.kime": 5,
+    "R1.hara": 3,
+    "S1.cavab": 3,
+    "W1.sesli": 2,
+    "L1.kime": 2,
+    "W1.cavab": 2,
+    "S1.basla": 2,
+    "S1.ozun": 1,
+    "S1.novbe": 1,
+    "L1.hazirla": 1
+   },
+   "open_type": {
+    "Dinlə və toxun (L1.tap)": 23,
+    "Tanış personajla çat": 5,
+    "Tanış personaj sual verir": 4,
+    "Çat / oxu (yad adam)": 4,
+    "Qısa səsli mesaj": 3,
+    "Kiçik real həyat problemi": 3,
+    "Dinlə və yerləşdir (L1)": 3,
+    "Yad adamla danışıq": 2,
+    "Əvvəlki dərsdən situasiya": 1
+   },
+   "end_screen": {
+    "W1": 18,
+    "S1": 13,
+    "R1": 10,
+    "S3": 4,
+    "L1": 2,
+    "S2": 1
+   },
+   "end_type": {
+    "Müstəqil istehsal (D≥3)": 32,
+    "Passiv anlama (L1/R1)": 12,
+    "Qısa istehsal (D≤2)": 4
+   }
+  },
+  "ACE": {
+   "open_mode": {
+    "L1.tap": 23,
+    "R1.kime": 6,
+    "R1.hara": 3,
+    "S1.cavab": 3,
+    "W1.sesli": 2,
+    "S1.ozun": 2,
+    "L1.kime": 2,
+    "W1.cavab": 2,
+    "S1.basla": 2,
+    "S1.novbe": 1,
+    "S2.qeyd": 1,
+    "L1.hazirla": 1
+   },
+   "open_type": {
+    "Dinlə və toxun (L1.tap)": 20,
+    "Tanış personajla çat": 5,
+    "Çat / oxu (yad adam)": 5,
+    "Tanış personaj sual verir": 4,
+    "Yad adamla danışıq": 4,
+    "Qısa səsli mesaj": 3,
+    "Kiçik real həyat problemi": 3,
+    "Dinlə və yerləşdir (L1)": 3,
+    "Əvvəlki dərsdən situasiya": 1
+   },
+   "end_screen": {
+    "W1": 22,
+    "S1": 13,
+    "R1": 10,
+    "L1": 2,
+    "S3": 1
+   },
+   "end_type": {
+    "Müstəqil istehsal (D≥3)": 32,
+    "Passiv anlama (L1/R1)": 12,
+    "Qısa istehsal (D≤2)": 4
+   }
+  },
+  "sonra": {
+   "open_mode": {
+    "W1.cavab": 9,
+    "S1.cavab": 7,
+    "R1.kime": 5,
+    "L1.tap": 5,
+    "R1.hara": 5,
+    "W1.sesli": 3,
+    "W1.ilk": 3,
+    "W1.sekil": 3,
+    "S1.basla": 3,
+    "S1.novbe": 2,
+    "S1.ozun": 1,
+    "L1.ferq": 1,
+    "L1.hazirla": 1
+   },
+   "open_type": {
+    "Yaddaş yoxlaması (əvvəlki gün)": 12,
+    "Çat / oxu (yad adam)": 9,
+    "Tanış personaj sual verir": 5,
+    "Tanış personajla çat": 5,
+    "Kiçik real həyat problemi": 4,
+    "Dinlə və toxun (L1.tap)": 4,
+    "Qısa səsli mesaj": 3,
+    "Yad adamla danışıq": 3,
+    "Dinlə və yerləşdir (L1)": 2,
+    "Əvvəlki dərsdən situasiya": 1
+   },
+   "end_screen": {
+    "W1": 25,
+    "S1": 18,
+    "S3": 4,
+    "R1": 1
+   },
+   "end_type": {
+    "Müstəqil istehsal (D≥3)": 43,
+    "Qısa istehsal (D≤2)": 4,
+    "Passiv anlama (L1/R1)": 1
+   }
+  }
+ },
+ "days": [
+  {
+   "day": "U1D1",
+   "indi": {
+    "day": "U1D1",
+    "open": "d1_c03",
+    "open_mode": "W1.sesli",
+    "open_tag": "yungul",
+    "open_D": 4,
+    "open_type": "Qısa səsli mesaj",
+    "end": "d1_c11b",
+    "end_mode": "S3.baslat",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U1D1",
+    "open": "d1_c03",
+    "open_mode": "W1.sesli",
+    "open_tag": "yungul",
+    "open_D": 4,
+    "open_type": "Qısa səsli mesaj",
+    "end": "d1_c11b",
+    "end_mode": "S3.baslat",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U1D1",
+    "open": "d1_c03",
+    "open_mode": "W1.sesli",
+    "open_tag": "yungul",
+    "open_D": 4,
+    "open_type": "Qısa səsli mesaj",
+    "end": "d1_c11b",
+    "end_mode": "S3.baslat",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U1D2",
+   "indi": {
+    "day": "U1D2",
+    "open": "d2_c08",
+    "open_mode": "S1.ozun",
+    "open_tag": "yungul",
+    "open_D": 5,
+    "open_type": "Tanış personaj sual verir",
+    "end": "d2_c10",
+    "end_mode": "W1.cavab",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U1D2",
+    "open": "d2_c08",
+    "open_mode": "S1.ozun",
+    "open_tag": "yungul",
+    "open_D": 5,
+    "open_type": "Tanış personaj sual verir",
+    "end": "d2_c10",
+    "end_mode": "W1.cavab",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U1D2",
+    "open": "d2_c08",
+    "open_mode": "S1.ozun",
+    "open_tag": "yungul",
+    "open_D": 5,
+    "open_type": "Tanış personaj sual verir",
+    "end": "d2_c10",
+    "end_mode": "W1.cavab",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U1D3",
+   "indi": {
+    "day": "U1D3",
+    "open": "d3_c02",
+    "open_mode": "R1.kime",
+    "open_tag": "yungul",
+    "open_D": 5,
+    "open_type": "Kiçik real həyat problemi",
+    "end": "d3_c12",
+    "end_mode": "W1.sesli",
+    "end_D": 2,
+    "end_type": "Qısa istehsal (D≤2)"
+   },
+   "ACE": {
+    "day": "U1D3",
+    "open": "d3_c02",
+    "open_mode": "R1.kime",
+    "open_tag": "yungul",
+    "open_D": 5,
+    "open_type": "Kiçik real həyat problemi",
+    "end": "d3_c12",
+    "end_mode": "W1.sesli",
+    "end_D": 2,
+    "end_type": "Qısa istehsal (D≤2)"
+   },
+   "sonra": {
+    "day": "U1D3",
+    "open": "d3_c02",
+    "open_mode": "R1.kime",
+    "open_tag": "yungul",
+    "open_D": 5,
+    "open_type": "Kiçik real həyat problemi",
+    "end": "d3_c12",
+    "end_mode": "W1.sesli",
+    "end_D": 2,
+    "end_type": "Qısa istehsal (D≤2)"
+   }
+  },
+  {
+   "day": "U1D4",
+   "indi": {
+    "day": "U1D4",
+    "open": "d4_c02",
+    "open_mode": "R1.kime",
+    "open_tag": "sahne",
+    "open_D": 4,
+    "open_type": "Tanış personajla çat",
+    "end": "d4_c12",
+    "end_mode": "S3.budaq",
+    "end_D": 7,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U1D4",
+    "open": "d4_c02",
+    "open_mode": "R1.kime",
+    "open_tag": "sahne",
+    "open_D": 4,
+    "open_type": "Tanış personajla çat",
+    "end": "d4_c11",
+    "end_mode": "S1.basla",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U1D4",
+    "open": "d4_c02",
+    "open_mode": "R1.kime",
+    "open_tag": "sahne",
+    "open_D": 4,
+    "open_type": "Tanış personajla çat",
+    "end": "d4_c11",
+    "end_mode": "S1.basla",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U1D5",
+   "indi": {
+    "day": "U1D5",
+    "open": "d5_c02",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "d5_c10",
+    "end_mode": "W1.cavab",
+    "end_D": 2,
+    "end_type": "Qısa istehsal (D≤2)"
+   },
+   "ACE": {
+    "day": "U1D5",
+    "open": "d5_c02",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "d5_c10",
+    "end_mode": "W1.cavab",
+    "end_D": 2,
+    "end_type": "Qısa istehsal (D≤2)"
+   },
+   "sonra": {
+    "day": "U1D5",
+    "open": "d5_c02",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "d5_c10",
+    "end_mode": "W1.cavab",
+    "end_D": 2,
+    "end_type": "Qısa istehsal (D≤2)"
+   }
+  },
+  {
+   "day": "U1D6",
+   "indi": {
+    "day": "U1D6",
+    "open": "d6_c02",
+    "open_mode": "L1.kime",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və yerləşdir (L1)",
+    "end": "d6_c13",
+    "end_mode": "S2.sec",
+    "end_D": 6,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U1D6",
+    "open": "d6_c02",
+    "open_mode": "L1.kime",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və yerləşdir (L1)",
+    "end": "d6_c09",
+    "end_mode": "W1.ilk",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U1D6",
+    "open": "d6_c07",
+    "open_mode": "S1.novbe",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Tanış personaj sual verir",
+    "end": "d6_c09",
+    "end_mode": "W1.ilk",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U1D7",
+   "indi": {
+    "day": "U1D7",
+    "open": "d7_c02",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "d7_c13",
+    "end_mode": "S3.temir",
+    "end_D": 7,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U1D7",
+    "open": "d7_c02",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "d7_c10",
+    "end_mode": "W1.sesli",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U1D7",
+    "open": "d7_c08",
+    "open_mode": "W1.cavab",
+    "open_tag": "yungul",
+    "open_D": 3,
+    "open_type": "Kiçik real həyat problemi",
+    "end": "d7_c10",
+    "end_mode": "W1.sesli",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U1D8",
+   "indi": {
+    "day": "U1D8",
+    "open": "d8_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "d8_c12",
+    "end_mode": "S1.cavab",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U1D8",
+    "open": "d8_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "d8_c12",
+    "end_mode": "S1.cavab",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U1D8",
+    "open": "d8_c13",
+    "open_mode": "R1.hara",
+    "open_tag": "yungul",
+    "open_D": 4,
+    "open_type": "Tanış personajla çat",
+    "end": "d8_c12",
+    "end_mode": "S1.cavab",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U2D1",
+   "indi": {
+    "day": "U2D1",
+    "open": "u2d1a_c03",
+    "open_mode": "S1.novbe",
+    "open_tag": "sahne",
+    "open_D": 4,
+    "open_type": "Yad adamla danışıq",
+    "end": "u2d1b_c12",
+    "end_mode": "W1.cavab",
+    "end_D": 2,
+    "end_type": "Qısa istehsal (D≤2)"
+   },
+   "ACE": {
+    "day": "U2D1",
+    "open": "u2d1a_c03",
+    "open_mode": "S1.novbe",
+    "open_tag": "sahne",
+    "open_D": 4,
+    "open_type": "Yad adamla danışıq",
+    "end": "u2d1b_c12",
+    "end_mode": "W1.cavab",
+    "end_D": 2,
+    "end_type": "Qısa istehsal (D≤2)"
+   },
+   "sonra": {
+    "day": "U2D1",
+    "open": "u2d1a_c03",
+    "open_mode": "S1.novbe",
+    "open_tag": "sahne",
+    "open_D": 4,
+    "open_type": "Yad adamla danışıq",
+    "end": "u2d1b_c12",
+    "end_mode": "W1.cavab",
+    "end_D": 2,
+    "end_type": "Qısa istehsal (D≤2)"
+   }
+  },
+  {
+   "day": "U2D2",
+   "indi": {
+    "day": "U2D2",
+    "open": "u2d2_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u2d2_c14",
+    "end_mode": "R1.son",
+    "end_D": 4,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "ACE": {
+    "day": "U2D2",
+    "open": "u2d2_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u2d2_c14",
+    "end_mode": "R1.son",
+    "end_D": 4,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "sonra": {
+    "day": "U2D2",
+    "open": "u2d2_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u2d2_c15",
+    "end_mode": "S1.cavab",
+    "end_D": 6,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U2D3",
+   "indi": {
+    "day": "U2D3",
+    "open": "u2d3a_c02",
+    "open_mode": "W1.cavab",
+    "open_tag": "yungul",
+    "open_D": 2,
+    "open_type": "Çat / oxu (yad adam)",
+    "end": "u2d3c_c12",
+    "end_mode": "L1.kime",
+    "end_D": 2,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "ACE": {
+    "day": "U2D3",
+    "open": "u2d3a_c02",
+    "open_mode": "W1.cavab",
+    "open_tag": "yungul",
+    "open_D": 2,
+    "open_type": "Çat / oxu (yad adam)",
+    "end": "u2d3c_c12",
+    "end_mode": "L1.kime",
+    "end_D": 2,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "sonra": {
+    "day": "U2D3",
+    "open": "u2d3a_c02",
+    "open_mode": "W1.cavab",
+    "open_tag": "yungul",
+    "open_D": 2,
+    "open_type": "Çat / oxu (yad adam)",
+    "end": "u2d3c_c11",
+    "end_mode": "S3.budaq",
+    "end_D": 6,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U2D4",
+   "indi": {
+    "day": "U2D4",
+    "open": "u2d4_c07",
+    "open_mode": "W1.sesli",
+    "open_tag": "yungul",
+    "open_D": 5,
+    "open_type": "Qısa səsli mesaj",
+    "end": "u2d4_c09",
+    "end_mode": "S1.ozun",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U2D4",
+    "open": "u2d4_c07",
+    "open_mode": "W1.sesli",
+    "open_tag": "yungul",
+    "open_D": 5,
+    "open_type": "Qısa səsli mesaj",
+    "end": "u2d4_c09",
+    "end_mode": "S1.ozun",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U2D4",
+    "open": "u2d4_c07",
+    "open_mode": "W1.sesli",
+    "open_tag": "yungul",
+    "open_D": 5,
+    "open_type": "Qısa səsli mesaj",
+    "end": "u2d4_c09",
+    "end_mode": "S1.ozun",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U2D5",
+   "indi": {
+    "day": "U2D5",
+    "open": "u2d5_c03",
+    "open_mode": "R1.hara",
+    "open_tag": "sekilsiz",
+    "open_D": 1,
+    "open_type": "Çat / oxu (yad adam)",
+    "end": "u2d5_c13",
+    "end_mode": "R1.kime",
+    "end_D": 4,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "ACE": {
+    "day": "U2D5",
+    "open": "u2d5_c03",
+    "open_mode": "R1.hara",
+    "open_tag": "sekilsiz",
+    "open_D": 1,
+    "open_type": "Çat / oxu (yad adam)",
+    "end": "u2d5_c13",
+    "end_mode": "R1.kime",
+    "end_D": 4,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "sonra": {
+    "day": "U2D5",
+    "open": "u2d5_c03",
+    "open_mode": "R1.hara",
+    "open_tag": "sekilsiz",
+    "open_D": 1,
+    "open_type": "Çat / oxu (yad adam)",
+    "end": "u2d5_c12",
+    "end_mode": "S3.budaq",
+    "end_D": 6,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U2D6",
+   "indi": {
+    "day": "U2D6",
+    "open": "u2d6_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "yungul",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u2d6_c12",
+    "end_mode": "W1.forma",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U2D6",
+    "open": "u2d6_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "yungul",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u2d6_c12",
+    "end_mode": "W1.forma",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U2D6",
+    "open": "b2_d5_p3_yad",
+    "open_mode": "W1.cavab",
+    "open_tag": "yungul?",
+    "open_D": 3,
+    "open_type": "Yaddaş yoxlaması (əvvəlki gün)",
+    "end": "u2d6_c12",
+    "end_mode": "W1.forma",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U2D7",
+   "indi": {
+    "day": "U2D7",
+    "open": "u2d7a_c03",
+    "open_mode": "R1.hara",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Çat / oxu (yad adam)",
+    "end": "u2d7b_c11",
+    "end_mode": "W1.forma",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U2D7",
+    "open": "u2d7a_c03",
+    "open_mode": "R1.hara",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Çat / oxu (yad adam)",
+    "end": "u2d7b_c11",
+    "end_mode": "W1.forma",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U2D7",
+    "open": "u2d7a_c03",
+    "open_mode": "R1.hara",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Çat / oxu (yad adam)",
+    "end": "u2d7b_c11",
+    "end_mode": "W1.forma",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U2D8",
+   "indi": {
+    "day": "U2D8",
+    "open": "u2d8_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "yungul",
+    "open_D": 4,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u2d8_c13",
+    "end_mode": "S1.cavab",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U2D8",
+    "open": "u2d8_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "yungul",
+    "open_D": 4,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u2d8_c13",
+    "end_mode": "S1.cavab",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U2D8",
+    "open": "u2d8_c11",
+    "open_mode": "W1.ilk",
+    "open_tag": "yungul",
+    "open_D": 3,
+    "open_type": "Çat / oxu (yad adam)",
+    "end": "u2d8_c13",
+    "end_mode": "S1.cavab",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U3D1",
+   "indi": {
+    "day": "U3D1",
+    "open": "u3d1_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "yungul",
+    "open_D": 4,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u3d1_c13",
+    "end_mode": "R1.kime",
+    "end_D": 4,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "ACE": {
+    "day": "U3D1",
+    "open": "u3d1_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "yungul",
+    "open_D": 4,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u3d1_c13",
+    "end_mode": "R1.kime",
+    "end_D": 4,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "sonra": {
+    "day": "U3D1",
+    "open": "u3d1_c14",
+    "open_mode": "S1.cavab",
+    "open_tag": "yungul",
+    "open_D": 4,
+    "open_type": "Yad adamla danışıq",
+    "end": "u3d1_c12",
+    "end_mode": "S3.baslat",
+    "end_D": 6,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U3D2",
+   "indi": {
+    "day": "U3D2",
+    "open": "u3d2a_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "yungul",
+    "open_D": 5,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u3d2b_c13",
+    "end_mode": "S3.budaq",
+    "end_D": 7,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U3D2",
+    "open": "u3d2a_c05",
+    "open_mode": "S2.qeyd",
+    "open_tag": "yungul",
+    "open_D": 8,
+    "open_type": "Yad adamla danışıq",
+    "end": "u3d2b_c16",
+    "end_mode": "W1.sekil",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U3D2",
+    "open": "u3d2a_c15",
+    "open_mode": "W1.cavab",
+    "open_tag": "yungul",
+    "open_D": 4,
+    "open_type": "Çat / oxu (yad adam)",
+    "end": "u3d2b_c16",
+    "end_mode": "W1.sekil",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U3D3",
+   "indi": {
+    "day": "U3D3",
+    "open": "u3d3a_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "yungul",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u3d3b_c13",
+    "end_mode": "R1.kime",
+    "end_D": 5,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "ACE": {
+    "day": "U3D3",
+    "open": "u3d3a_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "yungul",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u3d3b_c13",
+    "end_mode": "R1.kime",
+    "end_D": 5,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "sonra": {
+    "day": "U3D3",
+    "open": "u3d3a_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "yungul",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u3d3b_c12",
+    "end_mode": "S1.cavab",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U3D4",
+   "indi": {
+    "day": "U3D4",
+    "open": "u3d4_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 2,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u3d4_c13",
+    "end_mode": "R1.kime",
+    "end_D": 5,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "ACE": {
+    "day": "U3D4",
+    "open": "u3d4_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 2,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u3d4_c13",
+    "end_mode": "R1.kime",
+    "end_D": 5,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "sonra": {
+    "day": "U3D4",
+    "open": "b3_d3_p1_yad",
+    "open_mode": "S1.cavab",
+    "open_tag": "yungul?",
+    "open_D": 3,
+    "open_type": "Yaddaş yoxlaması (əvvəlki gün)",
+    "end": "u3d4_c10",
+    "end_mode": "W1.cavab",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U3D5",
+   "indi": {
+    "day": "U3D5",
+    "open": "u3d5a_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 2,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u3d5b_c13",
+    "end_mode": "W1.iki",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U3D5",
+    "open": "u3d5a_c05",
+    "open_mode": "R1.kime",
+    "open_tag": "yungul",
+    "open_D": 6,
+    "open_type": "Çat / oxu (yad adam)",
+    "end": "u3d5b_c13",
+    "end_mode": "W1.iki",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U3D5",
+    "open": "u3d5a_c05",
+    "open_mode": "R1.kime",
+    "open_tag": "yungul",
+    "open_D": 6,
+    "open_type": "Çat / oxu (yad adam)",
+    "end": "u3d5b_c13",
+    "end_mode": "W1.iki",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U3D6",
+   "indi": {
+    "day": "U3D6",
+    "open": "u3d6_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "yungul",
+    "open_D": 5,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u3d6_c13",
+    "end_mode": "W1.iki",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U3D6",
+    "open": "u3d6_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "yungul",
+    "open_D": 5,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u3d6_c13",
+    "end_mode": "W1.iki",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U3D6",
+    "open": "b3_d5_p2_yad",
+    "open_mode": "W1.sesli",
+    "open_tag": "yungul?",
+    "open_D": 3,
+    "open_type": "Yaddaş yoxlaması (əvvəlki gün)",
+    "end": "u3d6_c13",
+    "end_mode": "W1.iki",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U3D7",
+   "indi": {
+    "day": "U3D7",
+    "open": "u3d7_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "yungul",
+    "open_D": 5,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u3d7_c13",
+    "end_mode": "R1.kime",
+    "end_D": 6,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "ACE": {
+    "day": "U3D7",
+    "open": "u3d7_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "yungul",
+    "open_D": 5,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u3d7_c13",
+    "end_mode": "R1.kime",
+    "end_D": 6,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "sonra": {
+    "day": "U3D7",
+    "open": "b3_d6_p1_yad",
+    "open_mode": "W1.cavab",
+    "open_tag": "yungul?",
+    "open_D": 4,
+    "open_type": "Yaddaş yoxlaması (əvvəlki gün)",
+    "end": "u3d7_c12",
+    "end_mode": "W1.cavab",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U3D8",
+   "indi": {
+    "day": "U3D8",
+    "open": "u3d8_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 1,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u3d8_c14",
+    "end_mode": "R1.hara",
+    "end_D": 4,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "ACE": {
+    "day": "U3D8",
+    "open": "u3d8_c04",
+    "open_mode": "S1.ozun",
+    "open_tag": "yungul",
+    "open_D": 6,
+    "open_type": "Yad adamla danışıq",
+    "end": "u3d8_c14",
+    "end_mode": "R1.hara",
+    "end_D": 4,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "sonra": {
+    "day": "U3D8",
+    "open": "u3d8_c07",
+    "open_mode": "W1.sekil",
+    "open_tag": "yungul",
+    "open_D": 4,
+    "open_type": "Çat / oxu (yad adam)",
+    "end": "u3d8_c13",
+    "end_mode": "S1.novbe",
+    "end_D": 7,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U4D1",
+   "indi": {
+    "day": "U4D1",
+    "open": "u4d1_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 2,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u4d1_c14",
+    "end_mode": "R1.kime",
+    "end_D": 6,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "ACE": {
+    "day": "U4D1",
+    "open": "u4d1_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 2,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u4d1_c14",
+    "end_mode": "R1.kime",
+    "end_D": 6,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "sonra": {
+    "day": "U4D1",
+    "open": "b3_d8_p2_yad",
+    "open_mode": "W1.sekil",
+    "open_tag": "yungul?",
+    "open_D": 4,
+    "open_type": "Yaddaş yoxlaması (əvvəlki gün)",
+    "end": "u4d1_c14",
+    "end_mode": "R1.kime",
+    "end_D": 6,
+    "end_type": "Passiv anlama (L1/R1)"
+   }
+  },
+  {
+   "day": "U4D2",
+   "indi": {
+    "day": "U4D2",
+    "open": "u4d2a_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 4,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u4d2b_c14",
+    "end_mode": "R1.hara",
+    "end_D": 4,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "ACE": {
+    "day": "U4D2",
+    "open": "u4d2a_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 4,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u4d2b_c14",
+    "end_mode": "R1.hara",
+    "end_D": 4,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "sonra": {
+    "day": "U4D2",
+    "open": "b4_d1_p1_yad",
+    "open_mode": "S1.basla",
+    "open_tag": "yungul?",
+    "open_D": 4,
+    "open_type": "Yaddaş yoxlaması (əvvəlki gün)",
+    "end": "u4d2b_c11",
+    "end_mode": "S1.novbe",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U4D3",
+   "indi": {
+    "day": "U4D3",
+    "open": "u4d3_c03",
+    "open_mode": "L1.kime",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və yerləşdir (L1)",
+    "end": "u4d3_drag",
+    "end_mode": "L1.kime",
+    "end_D": 5,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "ACE": {
+    "day": "U4D3",
+    "open": "u4d3_c03",
+    "open_mode": "L1.kime",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və yerləşdir (L1)",
+    "end": "u4d3_drag",
+    "end_mode": "L1.kime",
+    "end_D": 5,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "sonra": {
+    "day": "U4D3",
+    "open": "b4_d2_p3_yad",
+    "open_mode": "W1.sekil",
+    "open_tag": "yungul?",
+    "open_D": 2,
+    "open_type": "Yaddaş yoxlaması (əvvəlki gün)",
+    "end": "u4d3_c13",
+    "end_mode": "W1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U4D4",
+   "indi": {
+    "day": "U4D4",
+    "open": "u4d4_c03",
+    "open_mode": "R1.hara",
+    "open_tag": "sahne",
+    "open_D": 5,
+    "open_type": "Çat / oxu (yad adam)",
+    "end": "u4d4_c14",
+    "end_mode": "R1.son",
+    "end_D": 3,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "ACE": {
+    "day": "U4D4",
+    "open": "u4d4_c03",
+    "open_mode": "R1.hara",
+    "open_tag": "sahne",
+    "open_D": 5,
+    "open_type": "Çat / oxu (yad adam)",
+    "end": "u4d4_c14",
+    "end_mode": "R1.son",
+    "end_D": 3,
+    "end_type": "Passiv anlama (L1/R1)"
+   },
+   "sonra": {
+    "day": "U4D4",
+    "open": "u4d4_c03",
+    "open_mode": "R1.hara",
+    "open_tag": "sahne",
+    "open_D": 5,
+    "open_type": "Çat / oxu (yad adam)",
+    "end": "u4d4_c09",
+    "end_mode": "S1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U4D5",
+   "indi": {
+    "day": "U4D5",
+    "open": "u4d5_c03",
+    "open_mode": "R1.kime",
+    "open_tag": "sahne",
+    "open_D": 8,
+    "open_type": "Tanış personajla çat",
+    "end": "u4d5_c13",
+    "end_mode": "S1.ozun",
+    "end_D": 8,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U4D5",
+    "open": "u4d5_c03",
+    "open_mode": "R1.kime",
+    "open_tag": "sahne",
+    "open_D": 8,
+    "open_type": "Tanış personajla çat",
+    "end": "u4d5_c12",
+    "end_mode": "W1.iki",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U4D5",
+    "open": "b4_d4_p2_yad",
+    "open_mode": "S1.cavab",
+    "open_tag": "yungul?",
+    "open_D": 3,
+    "open_type": "Yaddaş yoxlaması (əvvəlki gün)",
+    "end": "u4d5_c12",
+    "end_mode": "W1.iki",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U4D6",
+   "indi": {
+    "day": "U4D6",
+    "open": "u4d6_c03",
+    "open_mode": "R1.kime",
+    "open_tag": "sahne",
+    "open_D": 6,
+    "open_type": "Tanış personajla çat",
+    "end": "u4d6_c13",
+    "end_mode": "W1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U4D6",
+    "open": "u4d6_c03",
+    "open_mode": "R1.kime",
+    "open_tag": "sahne",
+    "open_D": 6,
+    "open_type": "Tanış personajla çat",
+    "end": "u4d6_c13",
+    "end_mode": "W1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U4D6",
+    "open": "u4d6_c16",
+    "open_mode": "L1.ferq",
+    "open_tag": "sahne",
+    "open_D": 2,
+    "open_type": "Dinlə və yerləşdir (L1)",
+    "end": "u4d6_c13",
+    "end_mode": "W1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U4D7",
+   "indi": {
+    "day": "U4D7",
+    "open": "u4d7_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u4d7_c14",
+    "end_mode": "W1.iki",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U4D7",
+    "open": "u4d7_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u4d7_c14",
+    "end_mode": "W1.iki",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U4D7",
+    "open": "u4d7_c15",
+    "open_mode": "S1.cavab",
+    "open_tag": "yungul",
+    "open_D": 3,
+    "open_type": "Yad adamla danışıq",
+    "end": "u4d7_c14",
+    "end_mode": "W1.iki",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U4D8",
+   "indi": {
+    "day": "U4D8",
+    "open": "u4d8_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u4d8_c14",
+    "end_mode": "S1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U4D8",
+    "open": "u4d8_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u4d8_c14",
+    "end_mode": "S1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U4D8",
+    "open": "u4d8_c06",
+    "open_mode": "R1.kime",
+    "open_tag": "sahne",
+    "open_D": 5,
+    "open_type": "Kiçik real həyat problemi",
+    "end": "u4d8_c14",
+    "end_mode": "S1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U5D1",
+   "indi": {
+    "day": "U5D1",
+    "open": "u5d1_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u5d1_c28",
+    "end_mode": "S1.sekil",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U5D1",
+    "open": "u5d1_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u5d1_c28",
+    "end_mode": "S1.sekil",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U5D1",
+    "open": "b4_d8_p1_yad",
+    "open_mode": "S1.cavab",
+    "open_tag": "yungul?",
+    "open_D": 5,
+    "open_type": "Yaddaş yoxlaması (əvvəlki gün)",
+    "end": "u5d1_c28",
+    "end_mode": "S1.sekil",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U5D2",
+   "indi": {
+    "day": "U5D2",
+    "open": "u5d2_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 4,
+    "open_type": "Kiçik real həyat problemi",
+    "end": "u5d2_c12",
+    "end_mode": "W1.sekil",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U5D2",
+    "open": "u5d2_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 4,
+    "open_type": "Kiçik real həyat problemi",
+    "end": "u5d2_c12",
+    "end_mode": "W1.sekil",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U5D2",
+    "open": "b5_d1_p3_yad",
+    "open_mode": "W1.ilk",
+    "open_tag": "yungul?",
+    "open_D": 2,
+    "open_type": "Yaddaş yoxlaması (əvvəlki gün)",
+    "end": "u5d2_c12",
+    "end_mode": "W1.sekil",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U5D3",
+   "indi": {
+    "day": "U5D3",
+    "open": "u5d3_c02",
+    "open_mode": "R1.kime",
+    "open_tag": "yungul",
+    "open_D": 3,
+    "open_type": "Tanış personajla çat",
+    "end": "u5d3_c28",
+    "end_mode": "S1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U5D3",
+    "open": "u5d3_c02",
+    "open_mode": "R1.kime",
+    "open_tag": "yungul",
+    "open_D": 3,
+    "open_type": "Tanış personajla çat",
+    "end": "u5d3_c28",
+    "end_mode": "S1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U5D3",
+    "open": "u5d3_c02",
+    "open_mode": "R1.kime",
+    "open_tag": "yungul",
+    "open_D": 3,
+    "open_type": "Tanış personajla çat",
+    "end": "u5d3_c28",
+    "end_mode": "S1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U5D4",
+   "indi": {
+    "day": "U5D4",
+    "open": "u5d4_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 5,
+    "open_type": "Kiçik real həyat problemi",
+    "end": "u5d4_c29",
+    "end_mode": "S1.cavab",
+    "end_D": 6,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U5D4",
+    "open": "u5d4_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 5,
+    "open_type": "Kiçik real həyat problemi",
+    "end": "u5d4_c29",
+    "end_mode": "S1.cavab",
+    "end_D": 6,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U5D4",
+    "open": "b5_d3_p1_yad",
+    "open_mode": "W1.cavab",
+    "open_tag": "yungul?",
+    "open_D": 3,
+    "open_type": "Yaddaş yoxlaması (əvvəlki gün)",
+    "end": "u5d4_c29",
+    "end_mode": "S1.cavab",
+    "end_D": 6,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U5D5",
+   "indi": {
+    "day": "U5D5",
+    "open": "u5d5_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 4,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u5d5_c28",
+    "end_mode": "S1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U5D5",
+    "open": "u5d5_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 4,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u5d5_c28",
+    "end_mode": "S1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U5D5",
+    "open": "u5d5_c06",
+    "open_mode": "R1.hara",
+    "open_tag": "sahne",
+    "open_D": 4,
+    "open_type": "Kiçik real həyat problemi",
+    "end": "u5d5_c28",
+    "end_mode": "S1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U5D6",
+   "indi": {
+    "day": "U5D6",
+    "open": "u5d6_c04",
+    "open_mode": "S1.basla",
+    "open_tag": "sahne",
+    "open_D": 4,
+    "open_type": "Tanış personaj sual verir",
+    "end": "u5d6_c13",
+    "end_mode": "W1.ilk",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U5D6",
+    "open": "u5d6_c04",
+    "open_mode": "S1.basla",
+    "open_tag": "sahne",
+    "open_D": 4,
+    "open_type": "Tanış personaj sual verir",
+    "end": "u5d6_c13",
+    "end_mode": "W1.ilk",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U5D6",
+    "open": "u5d6_c04",
+    "open_mode": "S1.basla",
+    "open_tag": "sahne",
+    "open_D": 4,
+    "open_type": "Tanış personaj sual verir",
+    "end": "u5d6_c13",
+    "end_mode": "W1.ilk",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U5D7",
+   "indi": {
+    "day": "U5D7",
+    "open": "u5d7_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "yungul",
+    "open_D": 1,
+    "open_type": "Qısa səsli mesaj",
+    "end": "u5d7_c12",
+    "end_mode": "W1.iki",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U5D7",
+    "open": "u5d7_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "yungul",
+    "open_D": 1,
+    "open_type": "Qısa səsli mesaj",
+    "end": "u5d7_c12",
+    "end_mode": "W1.iki",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U5D7",
+    "open": "u5d7_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "yungul",
+    "open_D": 1,
+    "open_type": "Qısa səsli mesaj",
+    "end": "u5d7_c12",
+    "end_mode": "W1.iki",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U5D8",
+   "indi": {
+    "day": "U5D8",
+    "open": "u5d8_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u5d8_c13",
+    "end_mode": "W1.iki",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U5D8",
+    "open": "u5d8_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u5d8_c13",
+    "end_mode": "W1.iki",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U5D8",
+    "open": "u5d8_c10",
+    "open_mode": "W1.cavab",
+    "open_tag": "yungul",
+    "open_D": 5,
+    "open_type": "Tanış personajla çat",
+    "end": "u5d8_c13",
+    "end_mode": "W1.iki",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U6D1",
+   "indi": {
+    "day": "U6D1",
+    "open": "u6d1_c02",
+    "open_mode": "S1.cavab",
+    "open_tag": "sahne",
+    "open_D": 6,
+    "open_type": "Əvvəlki dərsdən situasiya",
+    "end": "u6d1_c11",
+    "end_mode": "S1.cavab",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U6D1",
+    "open": "u6d1_c02",
+    "open_mode": "S1.cavab",
+    "open_tag": "sahne",
+    "open_D": 6,
+    "open_type": "Əvvəlki dərsdən situasiya",
+    "end": "u6d1_c11",
+    "end_mode": "S1.cavab",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U6D1",
+    "open": "u6d1_c02",
+    "open_mode": "S1.cavab",
+    "open_tag": "sahne",
+    "open_D": 6,
+    "open_type": "Əvvəlki dərsdən situasiya",
+    "end": "u6d1_c11",
+    "end_mode": "S1.cavab",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U6D2",
+   "indi": {
+    "day": "U6D2",
+    "open": "u6d2_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u6d2_c10",
+    "end_mode": "W1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U6D2",
+    "open": "u6d2_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u6d2_c10",
+    "end_mode": "W1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U6D2",
+    "open": "u6d2_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u6d2_c10",
+    "end_mode": "W1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U6D3",
+   "indi": {
+    "day": "U6D3",
+    "open": "u6d3_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 2,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u6d3_c11",
+    "end_mode": "S1.cavab",
+    "end_D": 2,
+    "end_type": "Qısa istehsal (D≤2)"
+   },
+   "ACE": {
+    "day": "U6D3",
+    "open": "u6d3_c03",
+    "open_mode": "L1.tap",
+    "open_tag": "sahne",
+    "open_D": 2,
+    "open_type": "Dinlə və toxun (L1.tap)",
+    "end": "u6d3_c11",
+    "end_mode": "S1.cavab",
+    "end_D": 2,
+    "end_type": "Qısa istehsal (D≤2)"
+   },
+   "sonra": {
+    "day": "U6D3",
+    "open": "b6_d2_p1_yad",
+    "open_mode": "W1.cavab",
+    "open_tag": "yungul?",
+    "open_D": 4,
+    "open_type": "Yaddaş yoxlaması (əvvəlki gün)",
+    "end": "u6d3_c11",
+    "end_mode": "S1.cavab",
+    "end_D": 2,
+    "end_type": "Qısa istehsal (D≤2)"
+   }
+  },
+  {
+   "day": "U6D4",
+   "indi": {
+    "day": "U6D4",
+    "open": "u6d4_c03",
+    "open_mode": "S1.basla",
+    "open_tag": "yungul",
+    "open_D": 3,
+    "open_type": "Tanış personaj sual verir",
+    "end": "u6d4_c10",
+    "end_mode": "S1.cavab",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U6D4",
+    "open": "u6d4_c03",
+    "open_mode": "S1.basla",
+    "open_tag": "yungul",
+    "open_D": 3,
+    "open_type": "Tanış personaj sual verir",
+    "end": "u6d4_c10",
+    "end_mode": "S1.cavab",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U6D4",
+    "open": "u6d4_c03",
+    "open_mode": "S1.basla",
+    "open_tag": "yungul",
+    "open_D": 3,
+    "open_type": "Tanış personaj sual verir",
+    "end": "u6d4_c10",
+    "end_mode": "S1.cavab",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U6D5",
+   "indi": {
+    "day": "U6D5",
+    "open": "u6d5_c02",
+    "open_mode": "S1.cavab",
+    "open_tag": "yungul",
+    "open_D": 4,
+    "open_type": "Yad adamla danışıq",
+    "end": "u6d5_c11",
+    "end_mode": "W1.iki",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U6D5",
+    "open": "u6d5_c02",
+    "open_mode": "S1.cavab",
+    "open_tag": "yungul",
+    "open_D": 4,
+    "open_type": "Yad adamla danışıq",
+    "end": "u6d5_c11",
+    "end_mode": "W1.iki",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U6D5",
+    "open": "u6d5_c03",
+    "open_mode": "W1.ilk",
+    "open_tag": "yungul",
+    "open_D": 5,
+    "open_type": "Çat / oxu (yad adam)",
+    "end": "u6d5_c11",
+    "end_mode": "W1.iki",
+    "end_D": 4,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U6D6",
+   "indi": {
+    "day": "U6D6",
+    "open": "u6d6_c02",
+    "open_mode": "S1.cavab",
+    "open_tag": "sahne",
+    "open_D": 4,
+    "open_type": "Tanış personaj sual verir",
+    "end": "u6d6_c11",
+    "end_mode": "S1.cavab",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U6D6",
+    "open": "u6d6_c02",
+    "open_mode": "S1.cavab",
+    "open_tag": "sahne",
+    "open_D": 4,
+    "open_type": "Tanış personaj sual verir",
+    "end": "u6d6_c11",
+    "end_mode": "S1.cavab",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U6D6",
+    "open": "u6d6_c02",
+    "open_mode": "S1.cavab",
+    "open_tag": "sahne",
+    "open_D": 4,
+    "open_type": "Tanış personaj sual verir",
+    "end": "u6d6_c11",
+    "end_mode": "S1.cavab",
+    "end_D": 3,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U6D7",
+   "indi": {
+    "day": "U6D7",
+    "open": "u6d7_c02",
+    "open_mode": "W1.cavab",
+    "open_tag": "yungul",
+    "open_D": 5,
+    "open_type": "Tanış personajla çat",
+    "end": "u6d7_c11",
+    "end_mode": "W1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U6D7",
+    "open": "u6d7_c02",
+    "open_mode": "W1.cavab",
+    "open_tag": "yungul",
+    "open_D": 5,
+    "open_type": "Tanış personajla çat",
+    "end": "u6d7_c11",
+    "end_mode": "W1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U6D7",
+    "open": "u6d7_c02",
+    "open_mode": "W1.cavab",
+    "open_tag": "yungul",
+    "open_D": 5,
+    "open_type": "Tanış personajla çat",
+    "end": "u6d7_c11",
+    "end_mode": "W1.cavab",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  },
+  {
+   "day": "U6D8",
+   "indi": {
+    "day": "U6D8",
+    "open": "u6d8_c03",
+    "open_mode": "L1.hazirla",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və yerləşdir (L1)",
+    "end": "u6d8_c13",
+    "end_mode": "W1.iki",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "ACE": {
+    "day": "U6D8",
+    "open": "u6d8_c03",
+    "open_mode": "L1.hazirla",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və yerləşdir (L1)",
+    "end": "u6d8_c13",
+    "end_mode": "W1.iki",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   },
+   "sonra": {
+    "day": "U6D8",
+    "open": "u6d8_c03",
+    "open_mode": "L1.hazirla",
+    "open_tag": "sahne",
+    "open_D": 3,
+    "open_type": "Dinlə və yerləşdir (L1)",
+    "end": "u6d8_c13",
+    "end_mode": "W1.iki",
+    "end_D": 5,
+    "end_type": "Müstəqil istehsal (D≥3)"
+   }
+  }
+ ]
+}
