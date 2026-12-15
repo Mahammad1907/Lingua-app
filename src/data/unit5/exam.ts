@@ -63,7 +63,7 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u5x_c05', number: 5, title: 'Səslə cavab', why: 'Çantanın yerini dedin: It’s under the chair.',
+      type: 'voice', id: 'u5x_c05', speaker: 'B', number: 5, title: 'Səslə cavab', why: 'Çantanın yerini dedin: It’s under the chair.',
       prompt: '{B} çantasını axtarır və səndən soruşur. Sən çantanı görürsən — stulun altındadır.\nCavab ver.', audio: "Where's my bag?", reply: 'Thank you!',
       rule: said(String.raw`${LEAD_PLACE}(?:it(?:'s|\s+is)\s+)?under\s+the\s+chair${TAIL}`, "It's under the chair."),
       variants: [
@@ -85,7 +85,7 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u5x_c07', number: 7, title: 'Tapanda de', why: 'Çox əşyanı tapanda: Here they are!',
+      type: 'voice', id: 'u5x_c07', speaker: 'F', number: 7, title: 'Tapanda de', why: 'Çox əşyanı tapanda: Here they are!',
       prompt: '{F} ayaqqabılarını axtarır. Sən onları çarpayının altında görürsən və barmağınla göstərirsən.\nNə deyirsən?', audio: 'Where are my shoes?', reply: 'Oh, thanks!',
       rule: said(String.raw`^(?:(?:oh|look|yes|${NAMES})[,!.]?\s*){0,2}(?:here\s+they\s+are|they're\s+here|they\s+are\s+here|(?:they're|they\s+are)\s+under\s+the\s+bed)${TAIL}`, 'Here they are!', "They're under the bed."),
       variants: [
@@ -95,7 +95,7 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'choice', id: 'u5x_c08', number: 8, title: 'Dinlə və anla', why: '“My bag is brown.” — çantam qəhvəyidir.',
+      type: 'choice', id: 'u5x_c08', heard: { who: 'B' }, number: 8, title: 'Dinlə və anla', why: '“My bag is brown.” — çantam qəhvəyidir.',
       prompt: 'Kafedə itmiş əşyalar rəfi var. {B} sənə çantasını təsvir edir.\n{B} nə deyir?', audio: 'My bag is brown.',
       options: ['Çantam qaradır.', 'Çantam qəhvəyidir.', 'Çantam yaşıldır.'], answer: 'Çantam qəhvəyidir.',
       variants: [
@@ -152,7 +152,7 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u5x_c13', number: 13, title: 'Telefonda cavab', why: 'Pul kisəsinin səndə olduğunu dedin: I have your wallet!',
+      type: 'voice', id: 'u5x_c13', speaker: 'B', number: 13, title: 'Telefonda cavab', why: 'Pul kisəsinin səndə olduğunu dedin: I have your wallet!',
       prompt: '{B} sənə zəng edir, pul kisəsini axtarır. Pul kisəsini kafedə sən tapmısan — indi səndədir.\nCavab ver.', audio: "Where's my wallet?", reply: 'Oh, thanks!',
       rule: said(String.raw`${LEAD}i\s+have\s+your\s+wallet${TAIL}`, 'I have your wallet!'),
       variants: [

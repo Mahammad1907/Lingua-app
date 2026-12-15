@@ -39,7 +39,7 @@ export const lesson3: DesignLesson = {
       example: 'Do you like apples? — Yes, I do. I like apples.', exampleAz: 'Alma sevirsən? — Hə. Alma sevirəm.',
     },
     {
-      type: 'choice', id: 'u6d3_c03', number: 3, title: 'Dinlə və anla', why: 'I like apples. — “alma sevirəm”.', hint: 'İki sözə qulaq as: like — “sevirəm”, apples — “almalar”.',
+      type: 'choice', id: 'u6d3_c03', heard: { who: 'F' }, number: 3, title: 'Dinlə və anla', why: 'I like apples. — “alma sevirəm”.', hint: 'İki sözə qulaq as: like — “sevirəm”, apples — “almalar”.',
       prompt: '{F} piştaxtada qırmızı almaları görür. {F} {G:dat} deyir.\n{F} nə deyir?', audio: 'Oh! I like apples.',
       options: ['Bir alma olar?', 'Alma sevirəm.', 'Bu, almadır.'], answer: 'Alma sevirəm.',
       variants: [
@@ -47,7 +47,7 @@ export const lesson3: DesignLesson = {
         pick('Bu, almadır.', 'Səsdə It’s yoxdur — I like var.', ex('Alma sevirəm.', 'I like — “sevirəm”.', "I like apples. — alma sevirəm; It's my cup. — bu, mənim fincanımdır.", 'Oh! I like apples.'), 'hearing'),
       ],
       review: {
-        title: 'Dinlə və anla', why: 'I like apples. — “alma sevirəm”.', hint: 'İki sözə qulaq as: like — “sevirəm”, apples — “almalar”.',
+        heard: { who: 'B' }, title: 'Dinlə və anla', why: 'I like apples. — “alma sevirəm”.', hint: 'İki sözə qulaq as: like — “sevirəm”, apples — “almalar”.',
         prompt: 'Ofisdə nahar fasiləsidir. {B} çantasından alma çıxarıb deyir.\n{B} nə deyir?', audio: 'I like apples.',
         options: ['Alma sevirəm.', 'Alma sevmirəm.', 'Bir alma olar?'], answer: 'Alma sevirəm.',
         variants: [
@@ -174,7 +174,7 @@ export const lesson3: DesignLesson = {
         v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:an?\s+)?apple\b(?!s)`, 'Bir alma yox, almalar: Apples, please.', 'Apples, please.', 'Sualda apples cəmdir — cavabda da apples.', 'Apples, please. — düzdür.', 'Apples or bananas? — Apples, please.', 'plural'),
         other('Apples, please.', ex('Apples, please.', 'Seçim sualına seçdiyin şeyin adı ilə cavab verirsən.', 'Apples, please. — alma, zəhmət olmasa.', 'Apples or bananas? — Apples, please.'))],
       review: {
-        speaker: undefined, title: 'Səslə cavab', why: 'Seçdin: Bananas, please.', hint: 'Yes demə — seçdiyin meyvəni de, sonda please. Meyvələr cəmdir.',
+        speaker: 'F', title: 'Səslə cavab', why: 'Seçdin: Bananas, please.', hint: 'Yes demə — seçdiyin meyvəni de, sonda please. Meyvələr cəmdir.',
         prompt: 'Mağazada {F} meyvə alır və səndən soruşur. Sən banan istəyirsən.\nCavab ver.', audio: 'Oranges or bananas?', reply: 'OK!',
         rule: said(choose('bananas'), 'Bananas, please.'),
         variants: [

@@ -62,7 +62,7 @@ export const lesson1: DesignLesson = {
         pick('Adın nədir?', 'Səsdə name yoxdur.', ex('Bu nədir?', 'Ad soruşanda What’s your name? deyilir; burada What’s-dan sonra this gəlir.', "What's this? — əşya; What's your name? — ad.", "What's this?"), 'hearing'),
       ],
       review: {
-        heard: undefined, title: 'Dinlə və anla', why: 'What’s this? — əşyanın nə olduğunu soruşur.', hint: 'What’s-dan sonrakı sözə qulaq as: ad, yoxsa bu?',
+        heard: { who: 'B' }, title: 'Dinlə və anla', why: 'What’s this? — əşyanın nə olduğunu soruşur.', hint: 'What’s-dan sonrakı sözə qulaq as: ad, yoxsa bu?',
         prompt: 'Kafedə {B} telefonda sənə bir şəkil göstərir.\nO nə soruşur?', audio: "Hi! What's this?",
         options: ['Adın nədir?', 'Bu nədir?', 'Bu kimdir?'], answer: 'Bu nədir?',
         variants: [
@@ -253,7 +253,7 @@ export const lesson1_2: DesignLesson = {
         pick("What's your name?", 'Bu, ad sualıdır.', ex("What's this?", 'Ad soruşana I’m… ilə cavab verirlər; It’s a book. əşyanın nə olduğunu deyir.', "What's this? — It's a book. ; What's your name? — I'm Tom.", "What's this? — It's a book."), 'reply'),
       ],
       review: {
-        speaker: undefined, title: 'Sual nə idi?', why: 'It’s my book. — What’s this? sualının cavabıdır.', hint: 'Cavab adam və ya ad haqqında deyil — nə haqqındadır?',
+        speaker: 'B', title: 'Sual nə idi?', why: 'It’s my book. — What’s this? sualının cavabıdır.', hint: 'Cavab adam və ya ad haqqında deyil — nə haqqındadır?',
         prompt: 'Kafedə {B} masadakı kitabı göstərib deyir: “It\'s my book.”\n{F} bundan əvvəl nə soruşmuşdu?',
         options: ["What's this?", "What's your name?", "Who's this?"], answer: "What's this?",
         variants: [

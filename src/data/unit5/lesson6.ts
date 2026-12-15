@@ -157,7 +157,7 @@ export const lesson6: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u5d6_c10', number: 10, title: 'Səslə cavab', why: 'Dəftəri verdin: Sure. Here you go.', hint: 'Əvvəl “əlbəttə”, sonra verəndə deyilən ifadə.',
+      type: 'voice', id: 'u5d6_c10', speaker: 'G', number: 10, title: 'Səslə cavab', why: 'Dəftəri verdin: Sure. Here you go.', hint: 'Əvvəl “əlbəttə”, sonra verəndə deyilən ifadə.',
       prompt: 'Dərsdə {G} səndən dəftər istəyir. Sənin iki dəftərin var.\nDəftəri ver və cavab ver.', audio: 'Can I have a notebook, please?', reply: 'Thanks!',
       rule: said(HERE_YOU_GO, 'Sure. Here you go.', 'Here you are.'),
       variants: [...giveMistakes('dəftər', 'Can I have a notebook, please? — Sure. Here you go.'), other('Sure. Here you go.', ex('Sure. Here you go.', 'Verəndə Sure. Here you go. deyirsən.', 'Sure. Here you go. — əlbəttə, buyur.', 'Can I have a notebook, please? — Sure. Here you go.'))],
@@ -215,13 +215,13 @@ export const lesson6: DesignLesson = {
     {
       type: 'write', id: 'u5d6_c13', number: 13, title: 'Mesaj yaz', why: 'Mesajla nəzakətlə şarj cihazı istədin.', hint: 'Can I have ilə başla, sonra your charger, sonda please.',
       prompt: 'Axşam evdəsən, şarj cihazın xarab olub. {F} sabah sənə gələcək, onun şarj cihazı var.\nSözlərdən xahiş qur.', placeholder: 'Sözlərə toxun',
-      chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'Hi! 👋' }], reply: 'Sure! 👍' },
+      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Hi! 👋' }], reply: 'Sure! 👍' },
       tiles: ['Can', 'my', 'I', 'have', 'your', 'charger,', 'please', '?', 'a'], rule: said(canIHave('charger'), 'Can I have your charger, please?', 'Can I have a charger, please?'),
       variants: [...askMistakes('Can I have your charger, please?', 'Can I have your charger, please?'), other('Can I have your charger, please?', ex('Can I have your charger, please?', 'Bir şey istəyəndə Can I have…? yazırsan.', 'Can I have your charger, please? — şarj cihazını verərsən?', 'Can I have your charger, please?'))],
       review: {
         title: 'Mesaj yaz', why: 'Mesajla nəzakətlə dəftər istədin.', hint: 'Can I have ilə başla, sonra your notebook, sonda please.',
         prompt: 'Axşam evdəsən, dəftərin ofisdə qalıb. {B} sabah sənə gələcək, onun dəftəri var.\nSözlərdən xahiş qur.', placeholder: 'Sözlərə toxun',
-        chat: { partner: '{B}', from: 'other', lines: [{ from: 'other', text: 'Hi! 👋' }], reply: 'Sure! 👍' },
+        chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: 'Hi! 👋' }], reply: 'Sure! 👍' },
         tiles: ['a', 'notebook,', 'Can', 'please', 'I', 'my', '?', 'your', 'have'], rule: said(canIHave('notebook'), 'Can I have your notebook, please?', 'Can I have a notebook, please?'),
         variants: [...askMistakes('Can I have your notebook, please?', 'Can I have your notebook, please?'), other('Can I have your notebook, please?', ex('Can I have your notebook, please?', 'Bir şey istəyəndə Can I have…? yazırsan.', 'Can I have your notebook, please? — dəftərini verərsən?', 'Can I have your notebook, please?'))],
       },

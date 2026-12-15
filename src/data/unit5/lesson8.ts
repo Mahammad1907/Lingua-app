@@ -117,7 +117,7 @@ export const lesson8: DesignLesson = {
       notes: ['Bu cümlələrin hamısını əvvəlki dərslərdə öyrəndin. İndi özün danışırsan.'],
     },
     {
-      type: 'choice', id: 'u5d8_c03', number: 3, title: 'Dinlə və anla', why: '“I have your umbrella.” — çətirin məndədir; “It\'s red.” — qırmızıdır.', hint: 'İki şeyə qulaq as: çətir haqqında nə deyir və hansı rəng.',
+      type: 'choice', id: 'u5d8_c03', heard: { who: 'F' }, number: 3, title: 'Dinlə və anla', why: '“I have your umbrella.” — çətirin məndədir; “It\'s red.” — qırmızıdır.', hint: 'İki şeyə qulaq as: çətir haqqında nə deyir və hansı rəng.',
       prompt: '{F} kafeyə gəlir. {F} sənə deyir.\n{F} nə deyir?', audio: "Hi! I have your umbrella. It's red!",
       options: ['Çətirin məndədir. Qırmızıdır.', 'Çətirin haradadır? Qırmızıdır.', 'Çətirin məndədir. Qaradır.'], answer: 'Çətirin məndədir. Qırmızıdır.',
       variants: [
@@ -125,7 +125,7 @@ export const lesson8: DesignLesson = {
         pick('Çətirin məndədir. Qaradır.', 'Səsdə black yox, red var.', ex('Çətirin məndədir. Qırmızıdır.', 'red — qırmızı, black — qara.', "It's red. — qırmızıdır; It's black. — qaradır.", "I have your umbrella. It's red!"), 'hearing'),
       ],
       review: {
-        title: 'Dinlə və anla', why: '“Is this your bag?” — çanta sənindir?; “It\'s white.” — ağdır.', hint: 'İki şeyə qulaq as: nəyi soruşur və hansı rəng deyir.',
+        heard: { who: 'G' }, title: 'Dinlə və anla', why: '“Is this your bag?” — çanta sənindir?; “It\'s white.” — ağdır.', hint: 'İki şeyə qulaq as: nəyi soruşur və hansı rəng deyir.',
         prompt: '{G} kafedə stulun üstündə çanta tapıb. {G} sənə deyir.\n{G} nə deyir?', audio: "Is this your bag? It's white.",
         options: ['Bu çanta sənindir? Qaradır.', 'Bu çanta sənindir? Ağdır.', 'Çantan haradadır? Ağdır.'], answer: 'Bu çanta sənindir? Ağdır.',
         variants: [
@@ -135,19 +135,19 @@ export const lesson8: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u5d8_c04', number: 4, title: 'Səslə cavab', why: 'Çətirin sənindir — Yes, it is! Thanks!', hint: 'Sual Is this ilə başlayır — qısa cavabda da it is olur. Sonra təşəkkür et.',
+      type: 'voice', id: 'u5d8_c04', speaker: 'F', number: 4, title: 'Səslə cavab', why: 'Çətirin sənindir — Yes, it is! Thanks!', hint: 'Sual Is this ilə başlayır — qısa cavabda da it is olur. Sonra təşəkkür et.',
       prompt: '{F} çətirin sənin olduğundan əmin olmaq istəyir. Qırmızı çətir sənindir.\n{F:dat} cavab ver və təşəkkür et.', audio: 'Is this your umbrella?', reply: 'Here you go!',
       rule: said(YES_IT_IS, 'Yes, it is! Thanks!', 'Yes, it is. Thank you!'),
       variants: [...yesMistakes('Çətir', "Is this your umbrella? — Yes, it is! Thanks!"), other('Yes, it is! Thanks!', ex('Yes, it is! Thanks!', 'Is this your…? sualına Yes, it is. ilə cavab verirsən.', 'Yes, it is! — bəli, mənimdir.', "Is this your umbrella? — Yes, it is! Thanks!"))],
       review: {
-        title: 'Səslə cavab', why: 'Açarın sənindir — Yes, it is! Thanks!', hint: 'Sual Is this ilə başlayır — qısa cavabda da it is olur. Sonra təşəkkür et.',
+        speaker: 'B', title: 'Səslə cavab', why: 'Açarın sənindir — Yes, it is! Thanks!', hint: 'Sual Is this ilə başlayır — qısa cavabda da it is olur. Sonra təşəkkür et.',
         prompt: '{B} kafedə masanın altında açar tapıb. Bu, sənin açarındır.\n{B:dat} cavab ver və təşəkkür et.', audio: 'Is this your key?', reply: 'Here you go!',
         rule: said(YES_IT_IS, 'Yes, it is! Thanks!', 'Yes, it is. Thank you!'),
         variants: [...yesMistakes('Açar', "Is this your key? — Yes, it is! Thanks!"), other('Yes, it is! Thanks!', ex('Yes, it is! Thanks!', 'Is this your…? sualına Yes, it is. ilə cavab verirsən.', 'Yes, it is! — bəli, mənimdir.', "Is this your key? — Yes, it is! Thanks!"))],
       },
     },
     {
-      type: 'choice', id: 'u5d8_c05', number: 5, title: 'Səhnədə tap', why: 'My cup is red. — qırmızı fincan.', hint: 'Cümlədə iki şey var: əşya (fincan/çanta) və rəng.',
+      type: 'choice', id: 'u5d8_c05', speaker: 'G', number: 5, title: 'Səhnədə tap', why: 'My cup is red. — qırmızı fincan.', hint: 'Cümlədə iki şey var: əşya (fincan/çanta) və rəng.',
       prompt: '{G} kafedəki itmiş əşyalar rəfində fincanını axtarır. {G} deyir: “My cup is red.”\nOnun fincanı hansıdır? Rəfdə toxun.',
       options: ['ağ fincan', 'qırmızı fincan', 'qara çanta'], answer: 'qırmızı fincan',
       drawn: shelf(['ağ fincan', 'qırmızı fincan', 'qara çanta'], ['white', 'red', 'black']),
@@ -156,7 +156,7 @@ export const lesson8: DesignLesson = {
         pick('ağ fincan', 'Cümlədə white yox, red var.', ex('qırmızı fincan', 'red — qırmızı, white — ağ.', 'My cup is red. — qırmızı fincan.', 'My cup is red.'), 'meaning'),
       ],
       review: {
-        title: 'Səhnədə tap', why: 'My cup is white. — ağ fincan.', hint: 'Cümlədə iki şey var: əşya (fincan/çanta) və rəng.',
+        speaker: 'B', title: 'Səhnədə tap', why: 'My cup is white. — ağ fincan.', hint: 'Cümlədə iki şey var: əşya (fincan/çanta) və rəng.',
         prompt: 'İdman zalında itmiş əşyalar rəfi var. {B} deyir: “My cup is white.”\nOnun fincanı hansıdır? Rəfdə toxun.',
         options: ['qara fincan', 'ağ fincan', 'qırmızı çanta'], answer: 'ağ fincan',
         drawn: shelf(['qara fincan', 'ağ fincan', 'qırmızı çanta'], ['black', 'white', 'red']),

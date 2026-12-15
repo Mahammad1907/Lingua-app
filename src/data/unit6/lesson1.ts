@@ -88,7 +88,7 @@ export const lesson1: DesignLesson = {
       rule: said(GIVE_BACK, 'Yes, I do. Here you go.', 'Here you go.', 'Here you are.'),
       variants: [...giveMistakes('Qələm', 'Do you have my pen? — Yes, I do. Here you go.'), other('Yes, I do. Here you go.', ex('Yes, I do. Here you go.', 'Əşya səndədirsə, Yes, I do. deyib verirsən: Here you go.', 'Do you have my pen? — Yes, I do. Here you go.', 'Do you have my pen? — Yes, I do. Here you go.'))],
       review: {
-        title: 'Səslə cavab', why: 'Şarj cihazı səndədir: Yes, I do. Here you go.', hint: 'Əvvəl “hə, məndədir” — Yes, I do. Sonra verəndə deyilən ifadə.',
+        speaker: 'B', title: 'Səslə cavab', why: 'Şarj cihazı səndədir: Yes, I do. Here you go.', hint: 'Əvvəl “hə, məndədir” — Yes, I do. Sonra verəndə deyilən ifadə.',
         prompt: 'Ofisdəsən. {B:gen} şarj cihazı dünəndən səndə qalıb. {B} yanına gəlir.\nCavab ver və şarj cihazını ver.', audio: 'Hi! Do you have my charger?', reply: 'Thanks!',
         rule: said(GIVE_BACK, 'Yes, I do. Here you go.', 'Here you go.', 'Here you are.'),
         variants: [...giveMistakes('Şarj cihazı', 'Do you have my charger? — Yes, I do. Here you go.'), other('Yes, I do. Here you go.', ex('Yes, I do. Here you go.', 'Əşya səndədirsə, Yes, I do. deyib verirsən: Here you go.', 'Do you have my charger? — Yes, I do. Here you go.', 'Do you have my charger? — Yes, I do. Here you go.'))],
@@ -102,7 +102,7 @@ export const lesson1: DesignLesson = {
       example: '{NE:F}, tea or coffee?', exampleAz: 'Tessa, çay, yoxsa qəhvə?',
     },
     {
-      type: 'choice', id: 'u6d1_c04', number: 4, title: 'Dinlə və anla', why: 'Tea or coffee? — “çay, yoxsa qəhvə?”', hint: 'Ortadakı kiçik sözə qulaq as: or — “yoxsa”.',
+      type: 'choice', id: 'u6d1_c04', heard: { who: 'G' }, number: 4, title: 'Dinlə və anla', why: 'Tea or coffee? — “çay, yoxsa qəhvə?”', hint: 'Ortadakı kiçik sözə qulaq as: or — “yoxsa”.',
       prompt: '{G} mətbəxdən {F:dat} bir sual verir.\n{G} nə soruşur?', audio: '{NE:F}, tea or coffee?',
       options: ['Çay istəyirsən?', 'Çay, yoxsa qəhvə?', 'Bu, çaydır?'], answer: 'Çay, yoxsa qəhvə?',
       variants: [
@@ -132,7 +132,7 @@ export const lesson1: DesignLesson = {
       rule: said(`(?:${choose('coffee')})|(?:${choose('tea')})`, 'Coffee, please.', 'Tea, please.'),
       variants: [...chooseMistakes('coffee', '', 'Coffee, please.', 'Tea or coffee? — Coffee, please.'), other('Coffee, please.', ex('Coffee, please. / Tea, please.', 'Seçim sualına seçdiyin şeyin adı ilə cavab verirsən.', 'Coffee, please. — qəhvə, zəhmət olmasa.', 'Tea or coffee? — Coffee, please.'))],
       review: {
-        speaker: undefined, title: 'Səslə cavab', why: 'Seçim sualına içkinin adı ilə cavab verdin.', hint: 'Yes demə — seçdiyin içkinin adını de, sonda please.',
+        speaker: 'B', title: 'Səslə cavab', why: 'Seçim sualına içkinin adı ilə cavab verdin.', hint: 'Yes demə — seçdiyin içkinin adını de, sonda please.',
         prompt: 'Ofisdə iclasdan əvvəl {B} səndən soruşur.\nTəklif etdiyi iki içkidən birini seç və cavab ver.', audio: 'Tea or coffee?', reply: 'OK!', choices: ['tea', 'coffee'],
         rule: said(`(?:${choose('tea')})|(?:${choose('coffee')})`, 'Tea, please.', 'Coffee, please.'),
         variants: [...chooseMistakes('tea', '', 'Tea, please.', 'Tea or coffee? — Tea, please.'), other('Tea, please.', ex('Tea, please. / Coffee, please.', 'Seçim sualına seçdiyin şeyin adı ilə cavab verirsən.', 'Tea, please. — çay, zəhmət olmasa.', 'Tea or coffee? — Tea, please.'))],
@@ -196,12 +196,12 @@ export const lesson1: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u6d1_c11', number: 12, title: 'Səslə cavab', why: 'Nəzakətlə imtina etdin: No, thanks.', hint: 'Tək No demə — sonuna “sağ ol” əlavə et.',
+      type: 'voice', id: 'u6d1_c11', speaker: 'F', number: 12, title: 'Səslə cavab', why: 'Nəzakətlə imtina etdin: No, thanks.', hint: 'Tək No demə — sonuna “sağ ol” əlavə et.',
       prompt: '{F} sənə şirə təklif edir. Sən şirə istəmirsən.\nNəzakətlə cavab ver.', audio: 'Juice?', reply: 'OK!',
       rule: said(NO_THANKS, 'No, thanks.', 'No, thank you.'),
       variants: [...noMistakes('Juice? — No, thanks.'), other('No, thanks.', ex('No, thanks.', 'İstəmədiyin təklifə No, thanks. deyirsən.', 'No, thanks. — yox, sağ ol.', 'Juice? — No, thanks.'))],
       review: {
-        title: 'Səslə cavab', why: 'Nəzakətlə imtina etdin: No, thanks.', hint: 'Tək No demə — sonuna “sağ ol” əlavə et.',
+        speaker: 'G', title: 'Səslə cavab', why: 'Nəzakətlə imtina etdin: No, thanks.', hint: 'Tək No demə — sonuna “sağ ol” əlavə et.',
         prompt: 'Ofisdə {G} sənə qəhvə təklif edir. Sən qəhvə istəmirsən.\nNəzakətlə cavab ver.', audio: 'Coffee?', reply: 'OK!',
         rule: said(NO_THANKS, 'No, thanks.', 'No, thank you.'),
         variants: [...noMistakes('Coffee? — No, thanks.'), other('No, thanks.', ex('No, thanks.', 'İstəmədiyin təklifə No, thanks. deyirsən.', 'No, thanks. — yox, sağ ol.', 'Coffee? — No, thanks.'))],

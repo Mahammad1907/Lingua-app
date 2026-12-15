@@ -108,7 +108,7 @@ export const lesson1: DesignLesson = {
     },
     {
       type: 'choice', id: 'u4d1_c16', number: 7, title: 'Sözü tamamla', why: 'This ilə is gəlir: This is my friend.', hint: 'Bir nəfəri təqdim edir — “-dır” üçün hansı söz lazımdır?',
-      prompt: 'Parkda {f} yanındakı qızı sənə təqdim edir.\nHansı söz çatmır?', gap: { speaker: 'other', before: 'Hi! This', after: 'my friend.' },
+      prompt: 'Parkda {f} yanındakı qızı sənə təqdim edir.\nHansı söz çatmır?', gap: { speaker: 'F', before: 'Hi! This', after: 'my friend.' },
       options: ['is', 'are', 'am'], answer: 'is',
       variants: [
         pick('are', 'This ilə are olmur: is gəlir.', ex('is', 'Bir nəfəri təqdim edəndə This is deyilir.', 'This is my friend. — düzdür; This are my friend. — olmur.', 'This is my friend.')),
@@ -248,7 +248,7 @@ export const lesson1_2: DesignLesson = {
     {
       type: 'write', id: 'u4d1_c12', number: 13, title: 'Dialoqu tamamla', why: 'Kim olduğunu dedin: This is + ad.', hint: 'Cavab 1-ci hissənin ilk söz kartındakı kimi başlayır.',
       prompt: '{F} çatda şəkildəki adamı soruşur. O, dostundur, adı: {N:B}.\nOnu təqdim et.', placeholder: 'Cavabın',
-      chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: "Who's this?" }] },
+      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "Who's this?" }] },
       rule: own(THIS_IS, 'This is {NE:B}.', 'This is my friend.'),
       variants: [...thisMistakes('This is {NE:B}.', "Who's this? — This is {NE:B}."), other('This is + ad.', ex('This is {NE:B}.', 'Başqasını təqdim edəndə This is, sonra ad və ya my friend deyirsən.', 'This is {NE:B}. — ad; This is my friend. — dost.', "Who's this? — This is {NE:B}."))],
       review: {

@@ -118,7 +118,7 @@ export const lesson4: DesignLesson = {
       example: "I'm thirsty. Water, please.", exampleAz: 'Susamışam. Su, zəhmət olmasa.',
     },
     {
-      type: 'choice', id: 'u6d4_c05', number: 6, title: 'Dinlə və anla', why: 'I’m thirsty. — “susamışam”.', hint: 'hungry — ac, thirsty — susuz. Hansını eşidirsən?',
+      type: 'choice', id: 'u6d4_c05', heard: { who: 'F' }, number: 6, title: 'Dinlə və anla', why: 'I’m thirsty. — “susamışam”.', hint: 'hungry — ac, thirsty — susuz. Hansını eşidirsən?',
       prompt: '{G} mətbəxdə su stəkanlarını qoyur. {F} ona deyir.\n{F} nə deyir?', audio: "I'm thirsty.",
       options: ['Acmışam.', 'Susamışam.', 'Mən də!'], answer: 'Susamışam.',
       variants: [
@@ -126,7 +126,7 @@ export const lesson4: DesignLesson = {
         pick('Mən də!', 'Mən də — Me too! Səsdə I’m thirsty var.', ex('Susamışam.', 'I’m thirsty — susamışam.', "I'm thirsty. — susamışam; Me too! — mən də.", "I'm thirsty."), 'hearing'),
       ],
       review: {
-        title: 'Dinlə və anla', why: 'I’m hungry. — “acmışam”.', hint: 'hungry — ac, thirsty — susuz. Hansını eşidirsən?',
+        heard: { who: 'B' }, title: 'Dinlə və anla', why: 'I’m hungry. — “acmışam”.', hint: 'hungry — ac, thirsty — susuz. Hansını eşidirsən?',
         prompt: 'Ofisdə günortadır. {B} sənin masana gəlib deyir.\n{B} nə deyir?', audio: "I'm hungry.",
         options: ['Susamışam.', 'Mən də!', 'Acmışam.'], answer: 'Acmışam.',
         variants: [
@@ -158,7 +158,7 @@ export const lesson4: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u6d4_c07', number: 8, title: 'Səslə cavab', why: 'Razılaşdın və acdığını dedin.', hint: 'Əvvəl “hə, zəhmət olmasa”, sonra “acmışam”.',
+      type: 'voice', id: 'u6d4_c07', speaker: 'G', number: 8, title: 'Səslə cavab', why: 'Razılaşdın və acdığını dedin.', hint: 'Əvvəl “hə, zəhmət olmasa”, sonra “acmışam”.',
       prompt: '{G} çörək kəsir və sənə təklif edir. Sən acsan.\nRazılaş və acdığını de.', audio: 'Bread?', reply: 'Here you go!',
       rule: said(HUNGRY, "Yes, please. I'm hungry.", "I'm hungry."),
       variants: [...amMistakes('hungry', "Yes, please. I'm hungry.", "Bread? — Yes, please. I'm hungry."),
@@ -166,7 +166,7 @@ export const lesson4: DesignLesson = {
         v(String.raw`\bthirsty\b`, 'Sən acsan: hungry.', "Yes, please. I'm hungry.", 'hungry — ac; thirsty — susuz.', "I'm hungry. — acmışam; I'm thirsty. — susamışam.", "Bread? — Yes, please. I'm hungry.", 'meaning'),
         other("Yes, please. I'm hungry.", ex("Yes, please. I'm hungry.", 'Razılaşırsan və acdığını deyirsən.', "I'm hungry. — acmışam.", "Bread? — Yes, please. I'm hungry."))],
       review: {
-        title: 'Səslə cavab', why: 'Razılaşdın və acdığını dedin.', hint: 'Əvvəl “hə, zəhmət olmasa”, sonra “acmışam”.',
+        speaker: 'B', title: 'Səslə cavab', why: 'Razılaşdın və acdığını dedin.', hint: 'Əvvəl “hə, zəhmət olmasa”, sonra “acmışam”.',
         prompt: 'Kafedə {B} sənə öz çörəyindən təklif edir. Sən acsan.\nRazılaş və acdığını de.', audio: 'Bread?', reply: 'Here you go!',
         rule: said(HUNGRY, "Yes, please. I'm hungry.", "I'm hungry."),
         variants: [...amMistakes('hungry', "Yes, please. I'm hungry.", "Bread? — Yes, please. I'm hungry."),
@@ -211,7 +211,7 @@ export const lesson4: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u6d4_c10', number: 11, title: 'Səslə cavab', why: 'Su istədin və susadığını dedin.', hint: 'Yes demə — seçdiyin içkini de, sonra “susamışam”.',
+      type: 'voice', id: 'u6d4_c10', speaker: 'F', number: 11, title: 'Səslə cavab', why: 'Su istədin və susadığını dedin.', hint: 'Yes demə — seçdiyin içkini de, sonra “susamışam”.',
       prompt: 'Yeməkdən sonra {F} içki tökür və səndən soruşur. Sən susamısan, su istəyirsən.\nSu istə və susadığını de.', audio: 'Water or juice?', reply: 'Here you go!',
       rule: said(thirstyFor('water'), "Water, please. I'm thirsty.", "I'm thirsty. Water, please."),
       variants: [...amMistakes('thirsty', "Water, please. I'm thirsty.", "Water or juice? — Water, please. I'm thirsty."),
@@ -221,7 +221,7 @@ export const lesson4: DesignLesson = {
         v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:a\s+)?water(?:[,\s]+please)?\s*[.!]*$`, 'Su istədin. Susadığını da de: I’m thirsty.', "Water, please. I'm thirsty.", 'Tapşırıq iki şey istəyir: seçmək və susadığını demək.', "Water, please. I'm thirsty. — tam cavab.", "Water or juice? — Water, please. I'm thirsty.", 'missing'),
         other("Water, please. I'm thirsty.", ex("Water, please. I'm thirsty.", 'Seçdiyin içki + please, sonra I’m thirsty.', "I'm thirsty. — susamışam.", "Water or juice? — Water, please. I'm thirsty."))],
       review: {
-        title: 'Səslə cavab', why: 'Su istədin və susadığını dedin.', hint: 'Yes demə — seçdiyin içkini de, sonra “susamışam”.',
+        speaker: 'B', title: 'Səslə cavab', why: 'Su istədin və susadığını dedin.', hint: 'Yes demə — seçdiyin içkini de, sonra “susamışam”.',
         prompt: 'Ofisdə iclasdan sonra {B} səndən soruşur. Sən susamısan, su istəyirsən.\nSu istə və susadığını de.', audio: 'Tea or water?', reply: 'Here you go!',
         rule: said(thirstyFor('water'), "Water, please. I'm thirsty.", "I'm thirsty. Water, please."),
         variants: [...amMistakes('thirsty', "Water, please. I'm thirsty.", "Tea or water? — Water, please. I'm thirsty."),

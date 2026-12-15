@@ -32,7 +32,7 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u6x_c02', number: 2, title: 'Səslə cavab', why: 'Seçdiyin içkini dedin: Coffee, please.',
+      type: 'voice', id: 'u6x_c02', speaker: 'F', number: 2, title: 'Səslə cavab', why: 'Seçdiyin içkini dedin: Coffee, please.',
       prompt: 'Səhər ofisdə {F} içki hazırlayır və səndən soruşur. Sən qəhvə istəyirsən.\nCavab ver.', audio: 'Coffee or tea?', reply: 'Here you go!',
       rule: said(choose('coffee'), 'Coffee, please.', 'Can I have a coffee, please?'),
       variants: [
@@ -51,7 +51,7 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u6x_c04', number: 4, title: 'Səslə cavab', why: 'Nəzakətlə imtina etdin və südü sevmədiyini dedin.',
+      type: 'voice', id: 'u6x_c04', speaker: 'B', number: 4, title: 'Səslə cavab', why: 'Nəzakətlə imtina etdin və südü sevmədiyini dedin.',
       prompt: 'Kafedə {B} sənin qəhvənə süd tökmək istəyir. Sən südü sevmirsən.\nİmtina et və südü sevmədiyini de.', audio: 'Milk?', reply: 'Oh, OK!',
       rule: said(dontLike('milk'), "No, thanks. I don't like milk.", "I don't like milk."),
       variants: [
@@ -72,7 +72,7 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'choice', id: 'u6x_c06', number: 6, title: 'Dinlə və anla', why: '“I like oranges.” — portağal sevirəm.',
+      type: 'choice', id: 'u6x_c06', heard: { who: 'F' }, number: 6, title: 'Dinlə və anla', why: '“I like oranges.” — portağal sevirəm.',
       prompt: 'Bazarda {F} meyvələrə baxır və deyir.\n{F} nə deyir?', audio: 'Oh! I like oranges.',
       options: ['Bu, portağaldır.', 'Portağal sevmirəm.', 'Portağal sevirəm.'], answer: 'Portağal sevirəm.',
       variants: [
@@ -81,7 +81,7 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u6x_c07', number: 7, title: 'Səslə cavab', why: 'Acdığını dedin: Yes, I am.',
+      type: 'voice', id: 'u6x_c07', speaker: 'G', number: 7, title: 'Səslə cavab', why: 'Acdığını dedin: Yes, I am.',
       prompt: '{G:gen} evindəsən. {G} süfrə açır və soruşur. Sən çox acsan.\nCavab ver.', audio: 'Are you hungry?', reply: 'Great!',
       rule: said(YES_HUNGRY, "Yes, I am. I'm hungry.", 'Yes, I am.'),
       variants: [
@@ -112,7 +112,7 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'choice', id: 'u6x_c10', number: 10, title: 'Dinlə və anla', why: '“I’m thirsty. Water, please.” — susamışam, su istəyir.',
+      type: 'choice', id: 'u6x_c10', heard: { who: 'B' }, number: 10, title: 'Dinlə və anla', why: '“I’m thirsty. Water, please.” — susamışam, su istəyir.',
       prompt: 'İdmandan sonra {B} kafeyə girir və işçiyə deyir.\n{B} nə deyir?', audio: "I'm thirsty. Water, please.",
       options: ['Acmışam. Çörək, zəhmət olmasa.', 'Susamışam. Su, zəhmət olmasa.', 'Doymuşam. Sağ ol.'], answer: 'Susamışam. Su, zəhmət olmasa.',
       variants: [
@@ -142,7 +142,7 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u6x_c13', number: 13, title: 'Səslə cavab', why: 'Nəzakətlə imtina etdin və doyduğunu dedin.',
+      type: 'voice', id: 'u6x_c13', speaker: 'G', number: 13, title: 'Səslə cavab', why: 'Nəzakətlə imtina etdin və doyduğunu dedin.',
       prompt: 'Axşam {G:gen} nənəsinin evindəsən. {G} sənə yenə tort təklif edir. Sən doymusan.\nNəzakətlə imtina et və doyduğunu de.', audio: 'More cake?', reply: 'OK! 😊',
       rule: said(FULL, "No, thanks. I'm full."),
       variants: [

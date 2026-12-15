@@ -65,7 +65,7 @@ export const lesson5: DesignLesson = {
         v(String.raw`\bthirsty\b`, 'Sən acsan: hungry.', "Yes, I am. I'm hungry.", 'hungry — ac; thirsty — susuz.', "I'm hungry. — acmışam; I'm thirsty. — susamışam.", "Are you hungry? — Yes, I am. I'm hungry.", 'meaning'),
         other("Yes, I am. I'm hungry.", ex("Yes, I am. I'm hungry.", 'Are you…? sualına Yes, I am. ilə cavab verirsən.', "Yes, I am. I'm hungry. — hə, acmışam.", 'Are you hungry? — Yes, I am.'))],
       review: {
-        title: 'Səslə cavab', why: 'Susadığını dedin.', hint: 'Sual Are ilə başlayır — qısa cavabda da am gəlir. Sonra “susamışam” da de.',
+        speaker: 'B', title: 'Səslə cavab', why: 'Susadığını dedin.', hint: 'Sual Are ilə başlayır — qısa cavabda da am gəlir. Sonra “susamışam” da de.',
         prompt: 'Ofisdə iclasdan sonra {B} soruşur. Sən çox susamısan.\nCavab ver.', audio: 'Are you thirsty?', reply: 'Here you go!',
         rule: said(yesIAm('thirsty'), "Yes, I am. I'm thirsty.", 'Yes, I am.'),
         variants: [

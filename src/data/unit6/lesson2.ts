@@ -59,7 +59,7 @@ export const lesson2: DesignLesson = {
       example: 'Coffee, please. I like coffee.', exampleAz: 'Qəhvə, zəhmət olmasa. Qəhvə sevirəm.',
     },
     {
-      type: 'choice', id: 'u6d2_c03', number: 3, title: 'Dinlə və anla', why: 'I like tea. — “çay sevirəm”.', hint: 'Ortadakı söz like-dır: “sevirəm”. Can I have…? — “olar?”.',
+      type: 'choice', id: 'u6d2_c03', heard: { who: 'G' }, number: 3, title: 'Dinlə və anla', why: 'I like tea. — “çay sevirəm”.', hint: 'Ortadakı söz like-dır: “sevirəm”. Can I have…? — “olar?”.',
       prompt: '{G} fincanına çay tökür və {F:dat} deyir.\n{G} nə deyir?', audio: 'Oh, I like tea.',
       options: ['Çay sevirəm.', 'Çay olar?', 'Bu, çaydır.'], answer: 'Çay sevirəm.',
       variants: [
@@ -67,7 +67,7 @@ export const lesson2: DesignLesson = {
         pick('Bu, çaydır.', 'Səsdə It’s yoxdur — I like var.', ex('Çay sevirəm.', 'I like — “sevirəm”.', "I like tea. — çay sevirəm; It's tea. — bu, çaydır.", 'Oh, I like tea.'), 'hearing'),
       ],
       review: {
-        title: 'Dinlə və anla', why: 'I like juice. — “şirə sevirəm”.', hint: 'Ortadakı söz like-dır: “sevirəm”.',
+        heard: { who: 'B' }, title: 'Dinlə və anla', why: 'I like juice. — “şirə sevirəm”.', hint: 'Ortadakı söz like-dır: “sevirəm”.',
         prompt: 'Ofisdə nahar fasiləsidir. {B} şirəsini götürüb deyir.\n{B} nə deyir?', audio: 'I like juice.',
         options: ['Şirə olar?', 'Şirə sevirəm.', 'Şirə sevmirəm.'], answer: 'Şirə sevirəm.',
         variants: [
@@ -90,7 +90,7 @@ export const lesson2: DesignLesson = {
       variants: [MILK_BOTH, NO_I_DONT, onlyNo("No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."), ONLY_YES, ONLY_LIKE, ONLY_DISLIKE, ...likeMistakes("No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."),
         other("No, thanks. I don't like milk.", ex("No, thanks. I don't like milk. / Yes, please. I like milk.", 'Əvvəl nəzakətli cavab, sonra səbəb: I like milk. və ya I don’t like milk.', "I don't like milk. — süd sevmirəm.", "Milk? — No, thanks. I don't like milk."))],
       review: {
-        speaker: undefined, title: 'Səslə cavab', why: 'Təklifə cavab verdin və səbəbini dedin.', hint: 'Əvvəl qısa cavab: Yes, please. və ya No, thanks. Sonra de ki, bunu sevirsən və ya sevmirsən.',
+        speaker: 'B', title: 'Səslə cavab', why: 'Təklifə cavab verdin və səbəbini dedin.', hint: 'Əvvəl qısa cavab: Yes, please. və ya No, thanks. Sonra de ki, bunu sevirsən və ya sevmirsən.',
         prompt: 'Ofisdə {B} çay hazırlayır və sənə nəsə təklif edir.\nRazılaş və ya nəzakətlə imtina et. Sonra de ki, bunu sevirsən, ya yox.', audio: 'Milk?', reply: 'OK!', choices: ['yes', 'no'],
         rule: said(MILK, "No, thanks. I don't like milk.", 'Yes, please. I like milk.', 'No, thanks. I like milk.'),
         variants: [MILK_BOTH, NO_I_DONT, onlyNo("No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."), ONLY_YES, ONLY_LIKE, ONLY_DISLIKE, ...likeMistakes("No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."),
@@ -141,7 +141,7 @@ export const lesson2: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u6d2_c09', number: 11, title: 'Səslə cavab', why: 'Razılaşdın və şəkər sevdiyini dedin.', hint: 'Əvvəl “hə, zəhmət olmasa”, sonra “şəkər sevirəm”.',
+      type: 'voice', id: 'u6d2_c09', speaker: 'F', number: 11, title: 'Səslə cavab', why: 'Razılaşdın və şəkər sevdiyini dedin.', hint: 'Əvvəl “hə, zəhmət olmasa”, sonra “şəkər sevirəm”.',
       prompt: '{F} qəhvəsinə şəkər qoyur və sənə də təklif edir. Sən şəkər sevirsən.\nRazılaş və şəkər sevdiyini de.', audio: 'Sugar?', reply: 'Here you go!',
       rule: said(SUGAR, 'Yes, please. I like sugar.', 'I like sugar.'),
       variants: [...likeMistakes('Yes, please. I like sugar.', 'Sugar? — Yes, please. I like sugar.'),
@@ -149,7 +149,7 @@ export const lesson2: DesignLesson = {
         v(String.raw`\bdon't\s+like\b|^(?:\p{L}+[,!.]?\s+)?no\b`, 'Sən şəkər sevirsən.', 'Yes, please. I like sugar.', 'Şəkər sevirsən — təklifi qəbul edirsən.', "I like sugar. — sevirəm; I don't like sugar. — sevmirəm.", 'Sugar? — Yes, please. I like sugar.', 'situation'),
         other('Yes, please. I like sugar.', ex('Yes, please. I like sugar.', 'Razılaşırsan və sevdiyini deyirsən: I like…', 'I like sugar. — şəkər sevirəm.', 'Sugar? — Yes, please. I like sugar.'))],
       review: {
-        title: 'Səslə cavab', why: 'Razılaşdın və şəkər sevdiyini dedin.', hint: 'Əvvəl “hə, zəhmət olmasa”, sonra “şəkər sevirəm”.',
+        speaker: 'B', title: 'Səslə cavab', why: 'Razılaşdın və şəkər sevdiyini dedin.', hint: 'Əvvəl “hə, zəhmət olmasa”, sonra “şəkər sevirəm”.',
         prompt: 'Kafedə {B} çayına şəkər qoyur və sənə də təklif edir. Sən şəkər sevirsən.\nRazılaş və şəkər sevdiyini de.', audio: 'Sugar?', reply: 'Here you go!',
         rule: said(SUGAR, 'Yes, please. I like sugar.', 'I like sugar.'),
         variants: [...likeMistakes('Yes, please. I like sugar.', 'Sugar? — Yes, please. I like sugar.'),

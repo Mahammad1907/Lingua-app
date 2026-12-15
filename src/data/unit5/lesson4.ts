@@ -76,7 +76,7 @@ export const lesson4: DesignLesson = {
         pick('Bunlar sənin açarlarındır?', 'Səs Where ilə başlayır — yer soruşulur.', ex('Açarlarım haradadır?', 'Səs Where ilə başlayır — harada olduğu soruşulur; “sənindir?” sualı Is ilə başlayır.', 'Where are my keys? — harada?', 'Where are my keys?'), 'hearing'),
       ],
       review: {
-        heard: undefined, title: 'Dinlə və anla', why: 'Where are my books? — çox kitab soruşulur: kitablarım.', hint: 'Sualın ortasındakı sözə (is, yoxsa are?) və sonuna qulaq as.',
+        heard: { who: 'B' }, title: 'Dinlə və anla', why: 'Where are my books? — çox kitab soruşulur: kitablarım.', hint: 'Sualın ortasındakı sözə (is, yoxsa are?) və sonuna qulaq as.',
         prompt: 'Kafedə {B} səndən nəsə soruşur.\nO nə soruşur?', audio: 'Where are my books?',
         options: ['Bunlar sənin kitablarındır?', 'Kitabım haradadır?', 'Kitablarım haradadır?'], answer: 'Kitablarım haradadır?',
         variants: [
@@ -116,7 +116,7 @@ export const lesson4: DesignLesson = {
       },
     },
     {
-      type: 'choice', id: 'u5d4_c06', number: 6, title: 'Səhnədə tap', why: 'under the table — masanın altında.', hint: '{B:gen} cavabında iki söz vacibdir: harada (üstündə/altında) və nəyin (masa/stul).',
+      type: 'choice', id: 'u5d4_c06', speaker: 'G', number: 6, title: 'Səhnədə tap', why: 'under the table — masanın altında.', hint: '{B:gen} cavabında iki söz vacibdir: harada (üstündə/altında) və nəyin (masa/stul).',
       prompt: '{G} soruşur: “Where are my shoes?” {B} deyir: “Under the table.”\nAyaqqabılar haradadır? Səhnədə toxun.',
       options: ['masanın üstü', 'stulun altı', 'masanın altı'], answer: 'masanın altı',
       drawn: { scene: 'room', spots: [
@@ -128,7 +128,7 @@ export const lesson4: DesignLesson = {
         pick('stulun altı', 'table — masa, chair — stul.', ex('masanın altı', 'Cavabda table var — masa; under — altında.', 'under the table — masanın altında; under the chair — stulun altında.', 'Under the table.'), 'meaning'),
       ],
       review: {
-        title: 'Səhnədə tap', why: 'under the chair — stulun altında.', hint: 'Cavabda iki söz vacibdir: harada (üstündə/altında) və nəyin (masa/stul).',
+        speaker: 'F', title: 'Səhnədə tap', why: 'under the chair — stulun altında.', hint: 'Cavabda iki söz vacibdir: harada (üstündə/altında) və nəyin (masa/stul).',
         prompt: 'Kafedə {F} soruşur: “Where are my pens?” {G} deyir: “Under the chair.”\nQələmlər haradadır? Səhnədə toxun.',
         options: ['masanın altı', 'masanın üstü', 'stulun altı'], answer: 'stulun altı',
         drawn: { scene: 'room', spots: [
@@ -172,13 +172,13 @@ export const lesson4: DesignLesson = {
       review: {
         title: 'Mesaj yaz', why: 'Kitablarının harada olduğunu soruşdun: Where are my books?', hint: 'Kitab çoxdur: Where-dən sonra hansı söz? Kitab sözünün sonunda nə olmalıdır?',
         prompt: 'Dünən {G} ilə kafedə idin, indi kitablarını tapa bilmirsən. {G} sənə yazıb.\nSözlərdən sual qur.', placeholder: 'Sözlərə toxun',
-        chat: { partner: '{G}', from: 'other', lines: [{ from: 'other', text: 'Hi!' }], reply: 'In my bag!' },
+        chat: { partner: '{G}', from: 'G', lines: [{ from: 'G', text: 'Hi!' }], reply: 'In my bag!' },
         tiles: ['book', 'my', '?', 'Where', 'is', 'books', 'are'], rule: said(whereAre('books'), 'Where are my books?'),
         variants: [...whereAreMistakes('books', 'book'), other('Where are my books?', ex('Where are my books?', 'Əvvəl Where are, sonra my və sonu -s olan söz.', "Where are my books? — çox; Where's my book? — bir.", 'Where are my books?'))],
       },
     },
     {
-      type: 'choice', id: 'u5d4_c09', number: 9, title: 'Düzünü seç', why: 'Açar çoxdur: Where are your keys?', hint: '{B} çox açar soruşur — ortadakı söz və sonundakı -s buna uyğundurmu?',
+      type: 'choice', id: 'u5d4_c09', speaker: 'B', number: 9, title: 'Düzünü seç', why: 'Açar çoxdur: Where are your keys?', hint: '{B} çox açar soruşur — ortadakı söz və sonundakı -s buna uyğundurmu?',
       prompt: '{B} {G:dat} kömək etmək istəyir, amma sualı səhv deyir: “Where is your keys?”\nDüz sual hansıdır?',
       options: ['Where is your key?', 'Where are your keys?', 'Where are your key?'], answer: 'Where are your keys?',
       variants: [
@@ -186,7 +186,7 @@ export const lesson4: DesignLesson = {
         pick('Where are your key?', 'Sözün sonunda -s lazımdır: keys.', ex('Where are your keys?', 'Where are ilə sonu -s olan söz gəlir.', 'Where are your keys? — düzdür; Where are your key? — olmur.', 'Where are your keys?'), 'plural'),
       ],
       review: {
-        title: 'Düzünü seç', why: 'Kitab çoxdur: Where are your books?', hint: '{B} çox kitab soruşur — ortadakı söz və sonundakı -s buna uyğundurmu?',
+        speaker: 'B', title: 'Düzünü seç', why: 'Kitab çoxdur: Where are your books?', hint: '{B} çox kitab soruşur — ortadakı söz və sonundakı -s buna uyğundurmu?',
         prompt: 'Kafedə {B} {F:dat} kömək etmək istəyir, amma sualı səhv deyir: “Where is your books?”\nDüz sual hansıdır?',
         options: ['Where are your books?', 'Where are your book?', 'Where is your book?'], answer: 'Where are your books?',
         variants: [
@@ -267,7 +267,7 @@ export const lesson4_2: DesignLesson = {
         pick('They is on the chair.', 'they ilə is gəlmir; gödəkcə isə birdir.', ex("It's on the chair.", 'Gödəkcə bir əşyadır: It’s.', "It's on the chair. — düzdür; They is on the chair. — olmur.", "Where's my jacket? — It's on the chair."), 'plural'),
       ],
       review: {
-        speaker: undefined, title: 'Cavabı seç', why: 'Ayaqqabılar çoxdur: They’re under the table.', hint: 'Ayaqqabılar iki dənədir — bir əşya, yoxsa çox? Cavab ona uyğun başlayır.',
+        speaker: 'F', title: 'Cavabı seç', why: 'Ayaqqabılar çoxdur: They’re under the table.', hint: 'Ayaqqabılar iki dənədir — bir əşya, yoxsa çox? Cavab ona uyğun başlayır.',
         prompt: 'İdman zalında {F} soruşur: “Where are my shoes?”\nAyaqqabılar masanın altındadır. Nə deyirsən?',
         options: ["It's under the table.", 'They is under the table.', "They're under the table."], answer: "They're under the table.",
         variants: [
@@ -306,12 +306,12 @@ export const lesson4_2: DesignLesson = {
       example: 'Where are my glasses? — Here they are!', exampleAz: 'Eynəyim haradadır? — Budur!',
     },
     {
-      type: 'voice', id: 'u5d4_c26', number: 7, title: 'Səslə cavab', why: 'Eynəyi verdin: Here they are!', hint: 'Eynək artıq əlindədir — yerini demə; glasses çox əşya kimidir.',
+      type: 'voice', id: 'u5d4_c26', speaker: 'G', number: 7, title: 'Səslə cavab', why: 'Eynəyi verdin: Here they are!', hint: 'Eynək artıq əlindədir — yerini demə; glasses çox əşya kimidir.',
       prompt: '{G} soruşur. Sən onun eynəyini stulun üstündən götürmüsən, əlindədir — ona uzadırsan.\nCavab ver.', audio: 'Where are my glasses?', reply: 'Oh, thank you!',
       rule: said(HERE_THEY, 'Here they are!'),
       variants: [...hereTheyMistakes('glasses -s ilə bitir', 'Where are my glasses? — Here they are!'), other('Here they are!', ex('Here they are!', 'Əşyalar əlindədirsə, yerini demirsən — verib Here they are! deyirsən.', 'Here they are! — budur; They are on the chair. — yerini deyir.', 'Where are my glasses? — Here they are!'))],
       review: {
-        title: 'Səslə cavab', why: 'Açarları verdin: Here they are!', hint: 'Açarlar artıq əlindədir — yerini demə; açar çoxdur.',
+        speaker: 'B', title: 'Səslə cavab', why: 'Açarları verdin: Here they are!', hint: 'Açarlar artıq əlindədir — yerini demə; açar çoxdur.',
         prompt: 'Kafedə {B} soruşur. Sən onun açarlarını tapmısan, əlindədir — ona uzadırsan.\nCavab ver.', audio: 'Where are my keys?', reply: 'Oh, thanks!',
         rule: said(HERE_THEY, 'Here they are!'),
         variants: [...hereTheyMistakes('Açarlar çoxdur', 'Where are my keys? — Here they are!'), other('Here they are!', ex('Here they are!', 'Əşyalar əlindədirsə, yerini demirsən — verib Here they are! deyirsən.', 'Here they are! — budur; They are on the table. — yerini deyir.', 'Where are my keys? — Here they are!'))],
@@ -334,26 +334,26 @@ export const lesson4_2: DesignLesson = {
     {
       type: 'write', id: 'u5d4_c28', number: 9, title: 'Mesaj yaz', why: 'Kitabların yerini yazdın: They’re on the table.', hint: 'Kitablar çoxdur — cavab nə ilə başlayır? Sonra “üstündə” və masa.',
       prompt: '{F} sənə yazır. Onun kitabları səhər burada qalıb — sən onları masanın üstündə görürsən.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
-      chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'Hi! Where are my books?' }], reply: 'Oh, OK! Thanks!' },
+      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Hi! Where are my books?' }], reply: 'Oh, OK! Thanks!' },
       tiles: ["They're", 'on', 'the', 'table', '.', "It's", 'is'], rule: said(theyAt('on', 'the\\s+table', 'books'), "They're on the table."),
       variants: [...theyMistakes('Kitablar çoxdur', "They're on the table.", "Where are my books? — They're on the table."), other("They're on the table.", ex("They're on the table.", 'Əvvəl They’re, sonra on the table.', "They're on the table. — çox; It's on the table. — bir.", "Where are my books? — They're on the table."))],
       review: {
         title: 'Mesaj yaz', why: 'Ayaqqabıların yerini yazdın: They’re under the chair.', hint: 'Ayaqqabılar çoxdur — cavab nə ilə başlayır? Sonra “altında” və stul.',
         prompt: '{B} sənə yazır. Onun ayaqqabıları səhər burada qalıb — sən onları stulun altında görürsən.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
-        chat: { partner: '{B}', from: 'other', lines: [{ from: 'other', text: 'Hi! Where are my shoes?' }], reply: 'Oh, OK! Thank you!' },
+        chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: 'Hi! Where are my shoes?' }], reply: 'Oh, OK! Thank you!' },
         tiles: ['under', "It's", 'chair', 'the', '.', "They're", 'is'], rule: said(theyAt('under', 'the\\s+chair', 'shoes'), "They're under the chair."),
         variants: [...theyMistakes('Ayaqqabılar çoxdur', "They're under the chair.", "Where are my shoes? — They're under the chair."), other("They're under the chair.", ex("They're under the chair.", 'Əvvəl They’re, sonra under the chair.', "They're under the chair. — çox; It's under the chair. — bir.", "Where are my shoes? — They're under the chair."))],
       },
     },
     {
-      type: 'voice', id: 'u5d4_c29', number: 10, title: 'Səslə cavab', why: 'Kitabların yerini dedin: They’re in your bag.', hint: 'Kitablar çoxdur — cavab It’s ilə başlamır; sonra “içində” və kimin çantası.',
+      type: 'voice', id: 'u5d4_c29', speaker: 'G', number: 10, title: 'Səslə cavab', why: 'Kitabların yerini dedin: They’re in your bag.', hint: 'Kitablar çoxdur — cavab It’s ilə başlamır; sonra “içində” və kimin çantası.',
       prompt: '{G} qapıda soruşur. Sən görmüşdün: kitablarını öz çantasına qoymuşdu.\nCavab ver.', audio: 'Where are my books?', reply: 'Oh, yes! Thanks! Bye!',
       rule: said(theyAt('in', 'your\\s+bag', 'books', true), "They're in your bag."),
       variants: [...theyMistakes('Kitablar çoxdur', "They're in your bag.", "Where are my books? — They're in your bag."),
         { match: { pattern: String.raw`\bin\s+my\s+bag\b` }, short: 'Çanta onundur: your bag.', explain: ex("They're in your bag.", 'Çanta {G:gen}dır — ona danışırsan: your bag.', "in your bag — sənin çantanda; in my bag — mənim çantamda.", "Where are my books? — They're in your bag."), kind: 'possessive' as const },
         other("They're in your bag.", ex("They're in your bag.", 'Çox əşyanın yerini They’re ilə deyirsən.', "They're in your bag. — çox; It's in your bag. — bir.", "Where are my books? — They're in your bag."))],
       review: {
-        title: 'Səslə cavab', why: 'Eynəyin yerini dedin: They’re on the table.', hint: 'glasses çox əşya kimidir — cavab It’s ilə başlamır; sonra “üstündə” və masa.',
+        speaker: 'F', title: 'Səslə cavab', why: 'Eynəyin yerini dedin: They’re on the table.', hint: 'glasses çox əşya kimidir — cavab It’s ilə başlamır; sonra “üstündə” və masa.',
         prompt: 'Kafedə {F} soruşur. Sən onun eynəyini masanın üstündə görürsən.\nCavab ver.', audio: 'Where are my glasses?', reply: 'Oh, thank you!',
         rule: said(theyAt('on', 'the\\s+table', 'glasses', true), "They're on the table."),
         variants: [...theyMistakes('glasses -s ilə bitir', "They're on the table.", "Where are my glasses? — They're on the table."), other("They're on the table.", ex("They're on the table.", 'Eynəyin yerini They’re ilə deyirsən.', "They're on the table. — düzdür; It's on the table. — bir əşya üçün.", "Where are my glasses? — They're on the table."))],

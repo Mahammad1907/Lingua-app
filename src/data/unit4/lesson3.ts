@@ -34,7 +34,7 @@ export const lesson3: DesignLesson = {
       example: "He's my brother. This is his friend.", exampleAz: 'O, mənim qardaşımdır. Bu, onun dostudur.',
     },
     {
-      type: 'choice', id: 'u4d3_c03', number: 3, title: 'Dinlə və seç', why: '“his family” — o kişinin ailəsi.', hint: 'family sözündən əvvəlki sözə qulaq as.',
+      type: 'choice', id: 'u4d3_c03', heard: { who: 'F' }, number: 3, title: 'Dinlə və seç', why: '“his family” — o kişinin ailəsi.', hint: 'family sözündən əvvəlki sözə qulaq as.',
       prompt: 'Ailə yeməyinin şəklində {f} masadakı bir kişini göstərir.\nBu, kimin ailəsidir?', audio: 'This is his family.',
       options: ['Sənin ailən', 'O kişinin ailəsi', '{F:gen} öz ailəsi'], answer: 'O kişinin ailəsi',
       variants: [
@@ -42,7 +42,7 @@ export const lesson3: DesignLesson = {
         pick('{F:gen} öz ailəsi', 'Öz ailəsi olsaydı, my deyərdi.', ex('O kişinin ailəsi', 'Səsdə my yox, his var: kişinin.', 'his family — onun (kişinin); my family — mənim.', "He's my brother. This is his friend.")),
       ],
       review: {
-        title: 'Dinlə və seç', why: '“his friend” — qardaşının dostu.', hint: 'friend sözündən əvvəlki sözə qulaq as.',
+        heard: { who: 'B' }, title: 'Dinlə və seç', why: '“his friend” — qardaşının dostu.', hint: 'friend sözündən əvvəlki sözə qulaq as.',
         prompt: 'Video zəngdə {b} ekranda qardaşını və yanındakı gənci göstərir.\nYanındakı gənc kimdir?', audio: "He's my brother. This is his friend.", callKind: 'video',
         options: ['Qardaşının dostu', '{B:gen} öz dostu', 'Sənin dostun'], answer: 'Qardaşının dostu',
         variants: [
@@ -88,7 +88,7 @@ export const lesson3: DesignLesson = {
     },
     {
       type: 'choice', id: 'u4d3_c07', number: 7, title: 'Sözü tamamla', why: 'Bacının ailəsi — her family.', hint: 'Ailə kimindir: kişinin, yoxsa qadının?',
-      prompt: '{F} bacısını göstərir, sonra onun ailəsini.\nHansı söz çatmır?', gap: { speaker: 'other', before: 'This is', after: 'family.' },
+      prompt: '{F} bacısını göstərir, sonra onun ailəsini.\nHansı söz çatmır?', gap: { speaker: 'F', before: 'This is', after: 'family.' },
       options: ['his', 'her', "she's"], answer: 'her',
       variants: [
         pick('his', 'Ailə bacınındır — qadının. Kişinin olsaydı, his olardı.', ex('her', 'Azərbaycancada ikisi də “onun”dur; qadının ailəsi üçün her.', 'her family — qadının; his family — kişinin.', "She's my friend. This is her mother.")),
@@ -172,7 +172,7 @@ export const lesson3_2: DesignLesson = {
       example: 'This is my husband. His name is Rauf.', exampleAz: 'Bu, mənim ərimdir. Onun adı Raufdur.',
     },
     {
-      type: 'choice', id: 'u4d3_c14', number: 11, title: 'Dinlə və seç', why: '“her husband” — bacısının əri.', hint: 'Əvvəl kimi göstərdiyinə, sonra husband-dan əvvəlki sözə qulaq as.',
+      type: 'choice', id: 'u4d3_c14', heard: { who: 'F' }, number: 11, title: 'Dinlə və seç', why: '“her husband” — bacısının əri.', hint: 'Əvvəl kimi göstərdiyinə, sonra husband-dan əvvəlki sözə qulaq as.',
       prompt: 'Ailə yeməyinin şəklində {f} bacısını, sonra yanındakı kişini göstərir.\nBu kişi kimdir?', audio: 'This is my sister. This is her husband.',
       options: ['Bacısının əri', '{F:gen} qardaşı', '{F:gen} atası'], answer: 'Bacısının əri',
       variants: [
@@ -180,7 +180,7 @@ export const lesson3_2: DesignLesson = {
         pick('{F:gen} atası', 'Səsdə father yoxdur, husband var.', ex('Bacısının əri', 'husband — ər; her — bacısının.', 'her husband — qadının əri; my father — atam.', 'This is my sister. This is her husband.')),
       ],
       review: {
-        title: 'Dinlə və seç', why: '“his wife” — qardaşının həyat yoldaşı.', hint: 'Əvvəl kimi göstərdiyinə, sonra wife-dan əvvəlki sözə qulaq as.',
+        heard: { who: 'B' }, title: 'Dinlə və seç', why: '“his wife” — qardaşının həyat yoldaşı.', hint: 'Əvvəl kimi göstərdiyinə, sonra wife-dan əvvəlki sözə qulaq as.',
         prompt: 'Video zəngdə {b} qardaşını, sonra yanındakı qadını göstərir.\nBu qadın kimdir?', audio: 'This is my brother. This is his wife.', callKind: 'video',
         options: ['{B:gen} bacısı', 'Qardaşının həyat yoldaşı', '{B:gen} anası'], answer: 'Qardaşının həyat yoldaşı',
         variants: [

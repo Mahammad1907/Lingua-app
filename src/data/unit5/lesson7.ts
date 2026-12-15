@@ -92,7 +92,7 @@ export const lesson7: DesignLesson = {
         pick('Bu nədir?', 'Səsdə What’s this? yoxdur.', ex('Haradasan?', 'Where are you? — harada olduğunu soruşur.', "Where are you? — haradasan; What's this? — bu nədir.", 'Hi! Where are you?'), 'hearing'),
       ],
       review: {
-        heard: undefined, title: 'Səsli mesaj', why: 'Where are you? — “haradasan?” deməkdir.', hint: 'Sualın birinci sözünə qulaq as: how, yoxsa where?',
+        heard: { who: 'B' }, title: 'Səsli mesaj', why: 'Where are you? — “haradasan?” deməkdir.', hint: 'Sualın birinci sözünə qulaq as: how, yoxsa where?',
         prompt: 'Axşamdır. {B} sənə səsli mesaj göndərib.\n{B} nə soruşur?', audio: 'Sorry! Where are you?', callKind: 'voice',
         options: ['Haradasan?', 'Bu kimdir?', 'Necəsən?'], answer: 'Haradasan?',
         variants: [
@@ -168,12 +168,12 @@ export const lesson7: DesignLesson = {
       example: 'I have your key!', exampleAz: 'Açarın məndədir!',
     },
     {
-      type: 'voice', id: 'u5d7_c09', number: 9, title: 'Telefonda cavab', why: 'Çətirin səndə olduğunu dedin: I have your umbrella!', hint: 'Əvvəl I have, sonra “sənin” — your, sonra çətir.',
+      type: 'voice', id: 'u5d7_c09', speaker: 'G', number: 9, title: 'Telefonda cavab', why: 'Çətirin səndə olduğunu dedin: I have your umbrella!', hint: 'Əvvəl I have, sonra “sənin” — your, sonra çətir.',
       prompt: '{G} sənə zəng edir, çətirini axtarır. Çətiri kafedə sən tapmısan — indi səndədir.\nCavab ver.', audio: "Where's my umbrella?", reply: 'Oh, thanks!',
       rule: said(HAVE_YOUR('umbrella'), 'I have your umbrella!'),
       variants: [...haveMistakes('umbrella', 'I have your umbrella!', "Where's my umbrella? — I have your umbrella!"), other('I have your umbrella!', ex('I have your umbrella!', 'Çətir səndədir: I have your umbrella!', 'I have your umbrella! — çətirin məndədir.', "Where's my umbrella? — I have your umbrella!"))],
       review: {
-        title: 'Telefonda cavab', why: 'Açarın səndə olduğunu dedin: I have your key!', hint: 'Əvvəl I have, sonra “sənin” — your, sonra açar.',
+        speaker: 'B', title: 'Telefonda cavab', why: 'Açarın səndə olduğunu dedin: I have your key!', hint: 'Əvvəl I have, sonra “sənin” — your, sonra açar.',
         prompt: '{B} sənə zəng edir, açarını axtarır. Açarı ofisdə sən tapmısan — indi səndədir.\nCavab ver.', audio: "Where's my key?", reply: 'Oh, thanks!',
         rule: said(HAVE_YOUR('key'), 'I have your key!'),
         variants: [...haveMistakes('key', 'I have your key!', "Where's my key? — I have your key!"), other('I have your key!', ex('I have your key!', 'Açar səndədir: I have your key!', 'I have your key! — açarın məndədir.', "Where's my key? — I have your key!"))],

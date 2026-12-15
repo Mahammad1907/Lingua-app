@@ -31,7 +31,7 @@ export const lesson2a: DesignLesson = {
       example: 'This is my family.', exampleAz: 'Bu mənim ailəmdir.',
     },
     {
-      type: 'choice', id: 'u4d2a_c03', number: 3, title: 'Dinlə və anla', why: 'family — ailə; This is my family. — ailəsini göstərir.', hint: 'Cümlənin sonundakı sözə qulaq as.',
+      type: 'choice', id: 'u4d2a_c03', heard: { who: 'F' }, number: 3, title: 'Dinlə və anla', why: 'family — ailə; This is my family. — ailəsini göstərir.', hint: 'Cümlənin sonundakı sözə qulaq as.',
       prompt: '{F} ailə albomunu açır və bir şəkli göstərir.\nO nə deyir?', audio: 'Hi! This is my family.',
       options: ['Ailəsini göstərir.', 'Dostunu göstərir.', 'Adını deyir.'], answer: 'Ailəsini göstərir.',
       variants: [
@@ -39,7 +39,7 @@ export const lesson2a: DesignLesson = {
         pick('Adını deyir.', 'Səsdə ad yoxdur.', ex('Ailəsini göstərir.', 'Ad deyəndə I’m və ad gəlir; burada This is my family var.', "I'm Emma. — ad; This is my family. — ailə.", 'Hi! This is my family.')),
       ],
       review: {
-        title: 'Dinlə və anla', why: 'family — ailə; This is my family. — ailəsini göstərir.', hint: 'Ekrandakı şəkil haqqında deyilən son sözə qulaq as.',
+        heard: undefined, title: 'Dinlə və anla', why: 'family — ailə; This is my family. — ailəsini göstərir.', hint: 'Ekrandakı şəkil haqqında deyilən son sözə qulaq as.',
         prompt: 'Video zəngdə iş yoldaşın ekrana bir şəkil tutur.\nO nə deyir?', audio: 'Hello! This is my family.', callKind: 'video',
         options: ['Dostunu göstərir.', 'Adını deyir.', 'Ailəsini göstərir.'], answer: 'Ailəsini göstərir.',
         variants: [
@@ -191,7 +191,7 @@ export const lesson2a_2: DesignLesson = {
     },
     {
       type: 'choice', id: 'u4d2a_c11', number: 12, title: 'Sözü tamamla', why: 'Ailə üzvündən əvvəl “mənim” — my gəlir.', hint: '“Mənim” deyən söz Bölmə 1-də “adım” cümləsində var.',
-      prompt: '{F} albomundakı şəkildə öz bacısını göstərir.\nHansı söz çatmır?', gap: { speaker: 'other', before: 'Hello! This is', after: 'sister.' },
+      prompt: '{F} albomundakı şəkildə öz bacısını göstərir.\nHansı söz çatmır?', gap: { speaker: 'F', before: 'Hello! This is', after: 'sister.' },
       options: ['my', 'me', 'I'], answer: 'my',
       variants: [
         pick('me', 'me “mən” mənasındadır, “mənim” deyil.', ex('my', 'Ailə üzvündən əvvəl “mənim” mənasında my gəlir.', 'my sister — mənim bacım; Me too. — mən də.', 'This is my sister.')),
@@ -208,19 +208,19 @@ export const lesson2a_2: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u4d2a_c12', number: 13, title: 'Səslə cavab', why: 'Bacını təqdim etdin: This is my sister.', hint: 'Bacını Dərs 1-dəki təqdim cümləsi ilə göstər, sonda ailə sözünü de.',
+      type: 'voice', id: 'u4d2a_c12', speaker: 'F', number: 13, title: 'Səslə cavab', why: 'Bacını təqdim etdin: This is my sister.', hint: 'Bacını Dərs 1-dəki təqdim cümləsi ilə göstər, sonda ailə sözünü de.',
       prompt: '{F} şəkildəki qızı göstərib soruşur. Bu qız sənin bacındır.\nCavab ver.', audio: "Who's this?", reply: 'Nice!',
       rule: sayMy('sister', 'she'),
       variants: [noMy('sister', 'This is my sister.'), otherMember('sister')],
       review: {
-        title: 'Səslə cavab', why: 'Bacını təqdim etdin: This is my sister.', hint: 'Video zəngdə də bacını Dərs 1-dəki təqdim cümləsi ilə göstər.',
+        speaker: undefined, title: 'Səslə cavab', why: 'Bacını təqdim etdin: This is my sister.', hint: 'Video zəngdə də bacını Dərs 1-dəki təqdim cümləsi ilə göstər.',
         prompt: 'Video zəngdə iş yoldaşın şəkildəki qızı göstərib soruşur. Bu qız sənin bacındır.\nCavab ver.', audio: "Who's this?", reply: 'Nice!',
         rule: sayMy('sister', 'she'),
         variants: [noMy('sister', 'This is my sister.'), otherMember('sister')],
       },
     },
     {
-      type: 'choice', id: 'u4d2a_c17', number: 14, title: 'Dinlə və anla', why: 'sister — bacı; This is my sister. — bacısını göstərir.', hint: 'Cümlənin sonundakı ailə sözünə qulaq as.',
+      type: 'choice', id: 'u4d2a_c17', heard: { who: 'F' }, number: 14, title: 'Dinlə və anla', why: 'sister — bacı; This is my sister. — bacısını göstərir.', hint: 'Cümlənin sonundakı ailə sözünə qulaq as.',
       prompt: '{F} albomda gənc bir qızın şəklini göstərir.\nO nə deyir?', audio: 'Hi! This is my sister.',
       options: ['Bacısını göstərir.', 'Qardaşını göstərir.', 'Anasını göstərir.'], answer: 'Bacısını göstərir.',
       variants: [
@@ -228,7 +228,7 @@ export const lesson2a_2: DesignLesson = {
         pick('Anasını göstərir.', 'Səsdə mother yox, sister var.', ex('Bacısını göstərir.', 'Cümlənin sonunda sister var — bacı.', 'my sister — bacım; my mother — anam.', 'This is my sister.')),
       ],
       review: {
-        title: 'Dinlə və anla', why: 'brother — qardaş; This is my brother. — qardaşını göstərir.', hint: 'Cümlənin sonundakı ailə sözünə qulaq as.',
+        heard: { who: 'other', name: 'İş yoldaşın' }, title: 'Dinlə və anla', why: 'brother — qardaş; This is my brother. — qardaşını göstərir.', hint: 'Cümlənin sonundakı ailə sözünə qulaq as.',
         prompt: 'Video zəngdə iş yoldaşın ekrana bir oğlanın şəklini tutur.\nO nə deyir?', audio: 'Hello! This is my brother.', callKind: 'video',
         options: ['Atasını göstərir.', 'Qardaşını göstərir.', 'Bacısını göstərir.'], answer: 'Qardaşını göstərir.',
         variants: [

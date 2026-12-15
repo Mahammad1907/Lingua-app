@@ -47,7 +47,7 @@ export const lesson2b: DesignLesson = {
       example: 'My parents are in Baku.', exampleAz: 'Ata-anam Bakıdadır.',
     },
     {
-      type: 'choice', id: 'u4d2b_c03', number: 3, title: 'Dinlə və anla', why: 'My parents are in + şəhər — ata-anasının harada olduğunu deyir.', hint: 'Cümlənin əvvəlindəki sözə və sonundakı şəhərə qulaq as.',
+      type: 'choice', id: 'u4d2b_c03', heard: { who: 'F' }, number: 3, title: 'Dinlə və anla', why: 'My parents are in + şəhər — ata-anasının harada olduğunu deyir.', hint: 'Cümlənin əvvəlindəki sözə və sonundakı şəhərə qulaq as.',
       prompt: '{F} albomun ikinci səhifəsində bir şəkil göstərir.\nO nə deyir?', audio: 'My parents are in London.',
       options: ['Ata-anasının Londonda olduğunu deyir.', 'Özünün Londonda olduğunu deyir.', 'Ata-anasının Londondan olduğunu deyir.'], answer: 'Ata-anasının Londonda olduğunu deyir.',
       variants: [
@@ -55,7 +55,7 @@ export const lesson2b: DesignLesson = {
         pick('Ata-anasının Londondan olduğunu deyir.', 'Səsdə from yoxdur, in var — harada olduğunu deyir.', ex('Ata-anasının Londonda olduğunu deyir.', 'Şəhərdən əvvəl in var; from yox. Bu, hazırda harada olduqlarını deyir.', 'are in London — Londondadırlar; are from London — Londondandırlar.', 'My parents are in London.')),
       ],
       review: {
-        title: 'Dinlə və anla', why: 'My parents are in + şəhər — ata-anasının harada olduğunu deyir.', hint: 'İş yoldaşının ilk sözü kimləri göstərir və onlar haradadır — qulaq as.',
+        heard: undefined, title: 'Dinlə və anla', why: 'My parents are in + şəhər — ata-anasının harada olduğunu deyir.', hint: 'İş yoldaşının ilk sözü kimləri göstərir və onlar haradadır — qulaq as.',
         prompt: 'Video zəngdə iş yoldaşın ailə şəkli göstərir.\nO nə deyir?', audio: 'My parents are in Baku.', callKind: 'video',
         options: ['Özünün Bakıda olduğunu deyir.', 'Ata-anasının Bakıdan olduğunu deyir.', 'Ata-anasının Bakıda olduğunu deyir.'], answer: 'Ata-anasının Bakıda olduğunu deyir.',
         variants: [
@@ -161,7 +161,7 @@ export const lesson2b_2: DesignLesson = {
     },
     {
       type: 'choice', id: 'u4d2b_c16', number: 9, title: 'Sözü tamamla', why: 'Kiçik oğlan onun oğludur — son.', hint: 'Şəkildəki uşaq oğlandır — və o, {F:gen} övladıdır.',
-      prompt: 'Video zəngdə {f} kiçik oğlunun şəklini göstərir.\nHansı söz çatmır?', gap: { speaker: 'other', before: 'Hi! This is my', after: '.' },
+      prompt: 'Video zəngdə {f} kiçik oğlunun şəklini göstərir.\nHansı söz çatmır?', gap: { speaker: 'F', before: 'Hi! This is my', after: '.' },
       options: ['son', 'brother', 'father'], answer: 'son',
       variants: [
         pick('brother', 'brother qardaşdır; şəkildə onun oğludur.', ex('son', 'Övlad olan oğlan — son.', 'my son — oğlum; my brother — qardaşım.', 'This is my son.')),

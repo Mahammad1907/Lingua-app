@@ -150,12 +150,12 @@ export const lesson2: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u5d2_c09', number: 9, title: 'Səslə cavab', why: 'Fincanın kimin olduğunu dedin: It’s {NE:B}’s.', hint: 'Əvvəl “xeyr” de, sonra kimin olduğunu — adın sonunda ’s.',
+      type: 'voice', id: 'u5d2_c09', speaker: 'F', number: 9, title: 'Səslə cavab', why: 'Fincanın kimin olduğunu dedin: It’s {NE:B}’s.', hint: 'Əvvəl “xeyr” de, sonra kimin olduğunu — adın sonunda ’s.',
       prompt: '{F} masadakı fincanı götürüb səndən soruşur. Bu, {B:gen} fincanıdır.\nCavab ver.', audio: 'Is this your cup?', reply: 'Oh, OK. Thanks!',
       rule: said(owned('B', 'cup'), "No, it isn't. It's {NE:B}'s."),
       variants: [...ownerMistakes('B', '{NE:B}', 'cup', "No, it isn't. It's {NE:B}'s.", "Is this your cup? — No, it isn't. It's {NE:B}'s."), other("No, it isn't. It's {NE:B}'s.", ex("No, it isn't. It's {NE:B}'s.", 'Fincan sənin deyil: əvvəl No, it isn’t., sonra kimin olduğu — ad + ’s.', "It's {NE:B}'s. — {B:gen}; It's my cup. — mənim.", "Is this your cup? — No, it isn't. It's {NE:B}'s."))],
       review: {
-        title: 'Səslə cavab', why: 'Açarın kimin olduğunu dedin: It’s {NE:F}’s.', hint: 'Əvvəl “xeyr” de, sonra kimin olduğunu — adın sonunda ’s.',
+        speaker: 'G', title: 'Səslə cavab', why: 'Açarın kimin olduğunu dedin: It’s {NE:F}’s.', hint: 'Əvvəl “xeyr” de, sonra kimin olduğunu — adın sonunda ’s.',
         prompt: '{G} kafedə masadakı açarı göstərib səndən soruşur. Bu, {F:gen} açarıdır.\nCavab ver.', audio: 'Is this your key?', reply: 'Oh, OK!',
         rule: said(owned('F', 'key'), "No, it isn't. It's {NE:F}'s."),
         variants: [...ownerMistakes('F', '{NE:F}', 'key', "No, it isn't. It's {NE:F}'s.", "Is this your key? — No, it isn't. It's {NE:F}'s."), other("No, it isn't. It's {NE:F}'s.", ex("No, it isn't. It's {NE:F}'s.", 'Açar sənin deyil: əvvəl No, it isn’t., sonra kimin olduğu — ad + ’s.', "It's {NE:F}'s. — {F:gen}; It's my key. — mənim.", "Is this your key? — No, it isn't. It's {NE:F}'s."))],
@@ -164,7 +164,7 @@ export const lesson2: DesignLesson = {
     {
       type: 'write', id: 'u5d2_c10', number: 10, title: 'Mesaj yaz', why: 'Pul kisəsinin kimin olduğunu yazdın: {NE:B}’s.', hint: 'Əvvəl “xeyr”, sonra kimin olduğu — adın sonunda ’s.',
       prompt: 'Sən kafedən çıxmısan. {G} kafedə qalan pul kisəsinin şəklini göndərib soruşur. Sən bilirsən: bu, {B:gen} pul kisəsidir.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
-      chat: { partner: '{G}', from: 'other', lines: [{ from: 'other', text: 'Is this your wallet?' }] },
+      chat: { partner: '{G}', from: 'G', lines: [{ from: 'G', text: 'Is this your wallet?' }] },
       tiles: ['No,', "it's", "{NE:B}'s", '.', '{NE:B}', 'is'], rule: exact("No, it's {NE:B}'s.", "No, it's {NE:B}'s wallet."),
       variants: [...ownerMistakes('B', '{NE:B}', 'wallet', "No, it's {NE:B}'s.", "Is this your wallet? — No, it's {NE:B}'s."),
         { match: { pattern: String.raw`^no,?\s+is\b` }, short: 'is-dən əvvəl it lazımdır: it’s.',
@@ -198,13 +198,13 @@ export const lesson2: DesignLesson = {
     {
       type: 'write', id: 'u5d2_c12', number: 12, title: 'Mesaj yaz', why: 'Noutbukun onun olub-olmadığını soruşdun: Is this your laptop?', hint: 'Sualda is əvvəldə gəlir; “sənin” — your.',
       prompt: 'Axşamdır. {B} sənə yazır. Kafedə qalan noutbuk indi səndədir — şəklini ona göndərdin.\nSoruş: bu sənin noutbukundur?', placeholder: 'Mesajını yaz',
-      chat: { partner: '{B}', from: 'other', lines: [{ from: 'other', text: "Hi! I don't have my laptop!" }], reply: 'Yes, it is! Thank you!' },
+      chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: "Hi! I don't have my laptop!" }], reply: 'Yes, it is! Thank you!' },
       rule: said(askYour('B', 'laptop'), 'Is this your laptop?', 'Is it your laptop?'),
       variants: [...askYourMistakes('laptop'), other('Is this your laptop?', ex('Is this your laptop?', 'Sənindir? sualı: Is this your + əşya?', 'Is this your laptop? — sual; This is my laptop. — xəbər.', 'Is this your laptop? — Yes, it is.'))],
       review: {
         title: 'Mesaj yaz', why: 'Çətirin onun olub-olmadığını soruşdun: Is this your umbrella?', hint: 'Sualda is əvvəldə gəlir; “sənin” — your.',
         prompt: 'Axşamdır. {F} sənə yazır. Kafedə qalan çətir indi səndədir — şəklini ona göndərdin.\nSoruş: bu sənin çətirindir?', placeholder: 'Mesajını yaz',
-        chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: "Hi! I don't have my umbrella!" }], reply: 'Yes, it is! Thanks!' },
+        chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "Hi! I don't have my umbrella!" }], reply: 'Yes, it is! Thanks!' },
         rule: said(askYour('F', 'umbrella'), 'Is this your umbrella?', 'Is it your umbrella?'),
         variants: [...askYourMistakes('umbrella'), other('Is this your umbrella?', ex('Is this your umbrella?', 'Sənindir? sualı: Is this your + əşya?', 'Is this your umbrella? — sual; This is my umbrella. — xəbər.', 'Is this your umbrella? — Yes, it is.'))],
       },

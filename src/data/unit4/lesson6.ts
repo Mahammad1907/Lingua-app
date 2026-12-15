@@ -62,7 +62,7 @@ export const lesson6: DesignLesson = {
       example: 'Is this your brother? How old is he?', exampleAz: 'Bu, sənin qardaşındır? O neçə yaşındadır?',
     },
     {
-      type: 'choice', id: 'u4d6_c05', number: 5, title: 'Dinlə və anla', why: '“How old is he?” — o neçə yaşındadır?', hint: 'Sualın ikinci hissəsindəki ikinci sözə qulaq as.',
+      type: 'choice', id: 'u4d6_c05', heard: { who: 'G' }, number: 5, title: 'Dinlə və anla', why: '“How old is he?” — o neçə yaşındadır?', hint: 'Sualın ikinci hissəsindəki ikinci sözə qulaq as.',
       prompt: '{F} şəkildəki oğlanı göstərir. {G} soruşur.\n{G} nəyi soruşur?', audio: 'Is this your son? How old is he?',
       options: ['Oğlunun adı nədir?', 'Oğlun neçə yaşındadır?', 'Oğlun haradandır?'], answer: 'Oğlun neçə yaşındadır?',
       variants: [
@@ -70,7 +70,7 @@ export const lesson6: DesignLesson = {
         pick('Oğlun haradandır?', 'Səsdə “from” yoxdur.', ex('Oğlun neçə yaşındadır?', 'Haradan olduğunu “Where is he from?” ilə soruşurlar, burada How old var.', 'How old is he? — yaş; Where are you from? — haradan.', 'Is this your brother? How old is he?')),
       ],
       review: {
-        title: 'Dinlə və anla', why: '“How old is he?” — o neçə yaşındadır?', hint: 'İki suala ayrıca qulaq as: ikincisi nəyi soruşur?',
+        heard: undefined, title: 'Dinlə və anla', why: '“How old is he?” — o neçə yaşındadır?', hint: 'İki suala ayrıca qulaq as: ikincisi nəyi soruşur?',
         prompt: 'Kursda sən yoldaşına telefonda şəkil göstərirsən. O sual verir.\nO nəyi soruşur?', audio: "Who's he? How old is he?",
         options: ['O kimdir və neçə yaşındadır?', 'O kimdir və adı nədir?', 'O kimdir və necədir?'], answer: 'O kimdir və neçə yaşındadır?',
         variants: [
@@ -210,14 +210,14 @@ export const lesson6_2: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u4d6_c10', number: 10, title: 'Yaşını de', why: "She's + yaş: She's sixteen.", hint: 'Bacın haqqında de — “yaşındadır” üçün ayrıca söz lazım deyil.',
+      type: 'voice', id: 'u4d6_c10', speaker: 'F', number: 10, title: 'Yaşını de', why: "She's + yaş: She's sixteen.", hint: 'Bacın haqqında de — “yaşındadır” üçün ayrıca söz lazım deyil.',
       prompt: '{F} sənin ailə şəklinə baxır və bacını soruşur.\nDe: o, 16 yaşındadır.', audio: 'Is this your sister? How old is she?', reply: 'Oh, nice!',
       rule: said(ageOf('she', num('sixteen', '16')), "She's sixteen."),
       variants: [...AGE_OF_MISTAKES("She's sixteen."), heShe('she', "She's sixteen."),
         { match: { pattern: String.raw`\bsixty\b|\b60\b` }, short: 'sixty — 60; 16 sixteen-dir.', explain: ex("She's sixteen.", 'Vurğu sondadır: six-TEEN — 16.', 'six-TEEN — 16; sixty — 60.', "She's sixteen.") },
         ageOther("She's sixteen.")],
       review: {
-        title: 'Yaşını de', why: "He's + yaş: He's sixty-two.", hint: 'Baban haqqında de — “yaşındadır” üçün ayrıca söz lazım deyil.',
+        speaker: undefined, title: 'Yaşını de', why: "He's + yaş: He's sixty-two.", hint: 'Baban haqqında de — “yaşındadır” üçün ayrıca söz lazım deyil.',
         prompt: 'Kursda yoldaşın sənin babanın şəklinə baxır və soruşur.\nDe: o, 62 yaşındadır.', audio: 'Is this your grandfather? How old is he?', reply: 'Really? Nice!',
         rule: said(ageOf('he', num('sixty-two', '62')), "He's sixty-two."),
         variants: [...AGE_OF_MISTAKES("He's sixty-two."), heShe('he', "He's sixty-two."), ageOther("He's sixty-two.")],
@@ -286,7 +286,7 @@ export const lesson6_2: DesignLesson = {
     {
       type: 'write', id: 'u4d6_c13', number: 14, title: 'Mesaj yaz', why: 'Kim olduğunu və yaşını dedin.', hint: 'İki cümlə yaz: əvvəl bacının kim olduğunu, sonra yaşını.',
       prompt: '{F} bacın haqqında yazır.\nYaz: o, bacımdır; yaşını da de (uydura bilərsən).', placeholder: 'Cavabını yaz',
-      chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: "Who's she? How old is she?" }] },
+      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "Who's she? How old is she?" }] },
       rule: own(whoAge('she', 'sister'), "She's my sister. She's twenty."),
       variants: [...AGE_OF_MISTAKES("She's my sister. She's twenty."), heShe('she', "She's my sister. She's twenty."), other("She's my sister. She's [yaş].", ex("She's my sister. She's twenty.", 'Əvvəl kim olduğunu, sonra yaşını de.', "She's my sister. — kim; She's twenty. — yaş.", "He's my brother. He's thirty."))],
       review: { scenes: [],

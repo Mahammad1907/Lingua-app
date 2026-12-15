@@ -49,7 +49,7 @@ export const lesson6: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u6d6_c02', number: 2, title: 'Səslə cavab', why: 'Razılaşdın və acdığını dedin.', hint: 'Əvvəl “hə, zəhmət olmasa”, sonra “acmışam”.',
+      type: 'voice', id: 'u6d6_c02', speaker: 'G', number: 2, title: 'Səslə cavab', why: 'Razılaşdın və acdığını dedin.', hint: 'Əvvəl “hə, zəhmət olmasa”, sonra “acmışam”.',
       prompt: 'Süfrə hazırdır. {G} nənəsinin şorbasını gətirir və sənə təklif edir. Sən acsan.\nRazılaş və acdığını de.', audio: 'Soup?', reply: 'Here you go!',
       rule: said(HUNGRY, "Yes, please. I'm hungry.", "I'm hungry."),
       variants: [
@@ -58,7 +58,7 @@ export const lesson6: DesignLesson = {
         v(String.raw`\b(?:thirsty|full)\b`, 'Sən acsan: hungry.', "Yes, please. I'm hungry.", 'hungry — ac; thirsty — susuz.', "I'm hungry. — acmışam.", "Soup? — Yes, please. I'm hungry.", 'meaning'),
         other("Yes, please. I'm hungry.", ex("Yes, please. I'm hungry.", 'Razılaşırsan və acdığını deyirsən.', "I'm hungry. — acmışam.", "Soup? — Yes, please. I'm hungry."))],
       review: {
-        title: 'Səslə cavab', why: 'Razılaşdın və acdığını dedin.', hint: 'Əvvəl “hə, zəhmət olmasa”, sonra “acmışam”.',
+        speaker: undefined, title: 'Səslə cavab', why: 'Razılaşdın və acdığını dedin.', hint: 'Əvvəl “hə, zəhmət olmasa”, sonra “acmışam”.',
         prompt: 'Restorandasan. Ofisiant sənə günün şorbasını təklif edir. Sən acsan.\nRazılaş və acdığını de.', audio: 'Soup?', reply: 'Sure!',
         rule: said(HUNGRY, "Yes, please. I'm hungry.", "I'm hungry."),
         variants: [
@@ -116,7 +116,7 @@ export const lesson6: DesignLesson = {
       },
     },
     {
-      type: 'choice', id: 'u6d6_c07', number: 7, title: 'Dinlə və anla', why: 'It’s delicious! — “çox dadlıdır!”', hint: 'delicious, full, hungry — hansını eşidirsən?',
+      type: 'choice', id: 'u6d6_c07', heard: { who: 'G' }, number: 7, title: 'Dinlə və anla', why: 'It’s delicious! — “çox dadlıdır!”', hint: 'delicious, full, hungry — hansını eşidirsən?',
       prompt: '{G} nənənin plovunu dadır və {F:dat} deyir.\n{G} nə deyir?', audio: "Oh, it's delicious!",
       options: ['Doymuşam.', 'Çox dadlıdır!', 'Acmışam.'], answer: 'Çox dadlıdır!',
       variants: [
@@ -178,14 +178,14 @@ export const lesson6: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u6d6_c11', number: 11, title: 'Səslə cavab', why: 'Nəzakətlə imtina etdin və doyduğunu dedin.', hint: 'Daha istəmirsən: No, thanks. Sonra “doymuşam”.',
+      type: 'voice', id: 'u6d6_c11', speaker: 'G', number: 11, title: 'Səslə cavab', why: 'Nəzakətlə imtina etdin və doyduğunu dedin.', hint: 'Daha istəmirsən: No, thanks. Sonra “doymuşam”.',
       prompt: 'Axşam bitir. {G} sənə yenə tort təklif edir. Tort çox dadlıdır, amma sən doymusan.\nNəzakətlə imtina et və doyduğunu de.', audio: 'More cake?', reply: 'OK! 😊',
       rule: said(FULL, "No, thanks. I'm full.", "It's delicious! No, thanks. I'm full."),
       variants: [...fullMistakes("No, thanks. I'm full.", "More cake? — No, thanks. I'm full."),
         v(String.raw`^(?:\p{L}+[,!.]?\s+)?no[,!.]?\s*(?:thanks|thank\s+you)\s*[.!]*$`, 'İmtina etdin. Səbəbi də de: I’m full.', "No, thanks. I'm full.", 'Tapşırıq iki şey istəyir: imtina etmək və doyduğunu demək.', "No, thanks. I'm full. — tam cavab.", "More cake? — No, thanks. I'm full.", 'missing'),
         other("No, thanks. I'm full.", ex("No, thanks. I'm full.", 'Nəzakətlə imtina edirsən və doyduğunu deyirsən.', "No, thanks. I'm full. — yox, sağ ol, doymuşam.", "More cake? — No, thanks. I'm full."))],
       review: {
-        title: 'Səslə cavab', why: 'Nəzakətlə imtina etdin və doyduğunu dedin.', hint: 'Daha istəmirsən: No, thanks. Sonra “doymuşam”.',
+        speaker: 'F', title: 'Səslə cavab', why: 'Nəzakətlə imtina etdin və doyduğunu dedin.', hint: 'Daha istəmirsən: No, thanks. Sonra “doymuşam”.',
         prompt: '{F:gen} evində şam yeməyidir. {F} sənə yenə şorba təklif edir. Sən doymusan.\nNəzakətlə imtina et və doyduğunu de.', audio: 'More soup?', reply: 'OK! 😊',
         rule: said(FULL, "No, thanks. I'm full.", "It's delicious! No, thanks. I'm full."),
         variants: [...fullMistakes("No, thanks. I'm full.", "More soup? — No, thanks. I'm full."),

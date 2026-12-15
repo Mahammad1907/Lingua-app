@@ -25,7 +25,7 @@ export const lesson7: DesignLesson = {
       example: "She's a teacher.", exampleAz: 'O müəllimdir.',
     },
     {
-      type: 'choice', id: 'u4d7_c03', number: 3, title: 'Dinlə və anla', why: '“a teacher” — müəllim; iş deyilir.', hint: 'Cümlənin sonundakı sözə qulaq as.',
+      type: 'choice', id: 'u4d7_c03', heard: { who: 'F' }, number: 3, title: 'Dinlə və anla', why: '“a teacher” — müəllim; iş deyilir.', hint: 'Cümlənin sonundakı sözə qulaq as.',
       prompt: '{F} albomda məktəbdəki qadını göstərir.\nO nə deyir?', audio: "She's a teacher.",
       options: ['O müəllimdir.', 'O türkdür.', 'O Bakıdandır.'], answer: 'O müəllimdir.',
       variants: [
@@ -33,7 +33,7 @@ export const lesson7: DesignLesson = {
         pick('O Bakıdandır.', 'Səsdə “from” yoxdur.', ex('O müəllimdir.', 'Bakıdan olmaq “from” ilə deyilir; burada “a teacher” eşidilir.', "She's a teacher. — iş; She's from Baku. — haradan.", "She's Turkish.")),
       ],
       review: {
-        title: 'Dinlə və anla', why: '“a teacher” — müəllim; iş deyilir.', hint: 'Cümlənin sonundakı yeni sözə qulaq as.',
+        heard: undefined, title: 'Dinlə və anla', why: '“a teacher” — müəllim; iş deyilir.', hint: 'Cümlənin sonundakı yeni sözə qulaq as.',
         prompt: 'Kafedə yeni tanış telefondakı şəkildəki kişini göstərir.\nO nə deyir?', audio: "He's a teacher.",
         options: ['O gürcüdür.', 'O Londondandır.', 'O müəllimdir.'], answer: 'O müəllimdir.',
         variants: [

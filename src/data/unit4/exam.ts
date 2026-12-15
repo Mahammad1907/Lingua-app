@@ -40,7 +40,7 @@ export const exam: DesignLesson = {
     },
     {
       type: 'choice', id: 'u4x_c04', number: 4, title: 'Sözü tamamla', why: 'Bacının əri — her husband.',
-      prompt: '{F} bacısını, sonra yanındakı kişini göstərir.\nHansı söz çatmır?', gap: { speaker: 'other', before: 'And this is', after: 'husband.' },
+      prompt: '{F} bacısını, sonra yanındakı kişini göstərir.\nHansı söz çatmır?', gap: { speaker: 'F', before: 'And this is', after: 'husband.' },
       options: ['his', 'her', "she's"], answer: 'her',
       variants: [
         pick('his', 'Ər qadınındır — her.', ex('And this is her husband.', 'Azərbaycancada ikisi də “onun”dur; ər bacınındır, qadının — her.', 'her husband — qadının əri; his wife — kişinin arvadı.', 'This is my sister. And this is her husband.')),
@@ -67,7 +67,7 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u4x_c07', number: 7, title: 'Qısa cavab ver', why: "Qısa “xeyr” cavabı verdin: No, it isn't.",
+      type: 'voice', id: 'u4x_c07', speaker: 'F', number: 7, title: 'Qısa cavab ver', why: "Qısa “xeyr” cavabı verdin: No, it isn't.",
       prompt: 'Video zəngdə {f} sənin şəklinə baxır. Şəkildəki kişi sənin babandır, atan deyil.\nQısa cavab ver.', audio: 'Is this your father?', reply: 'Oh, OK!',
       rule: said(noIt('he', 'grandfather'), "No, it isn't.", "No, it isn't. He's my grandfather."),
       variants: [
@@ -85,7 +85,7 @@ export const exam: DesignLesson = {
     {
       type: 'write', id: 'u4x_c09', number: 9, title: 'Cavab yaz', why: 'Do ilə suala do ilə cavab verdin.',
       prompt: '{F} çatda soruşur.\nDüzünü yaz: bacın var, yoxsa yox? (istəsən, uydurma)', placeholder: 'Cavabını yaz',
-      chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'Do you have a sister?' }] },
+      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Do you have a sister?' }] },
       rule: own(haveReply('sister'), 'Yes, I do.', "No, I don't.", 'Yes, I do. I have a sister.'),
       variants: [
         ...HAVE_MISTAKES("Yes, I do. / No, I don't."), ...ASK_MISTAKES,
@@ -93,7 +93,7 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'choice', id: 'u4x_c10', number: 10, title: 'Seç', why: 'Qadın haqqında she; engineer-dən əvvəl an.',
+      type: 'choice', id: 'u4x_c10', speaker: 'F', number: 10, title: 'Seç', why: 'Qadın haqqında she; engineer-dən əvvəl an.',
       prompt: 'Video zəngdə {f} ananın şəklinə baxıb soruşur: “What’s her job?” Anan mühəndisdir.\nNə deyirsən?',
       options: ["She's a engineer.", "He's an engineer.", "She's an engineer."], answer: "She's an engineer.",
       variants: [

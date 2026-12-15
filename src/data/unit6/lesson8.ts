@@ -61,7 +61,7 @@ export const lesson8: DesignLesson = {
       notes: ['Bu cümlələrin hamısını əvvəlki dərslərdə öyrəndin. İndi özün danışırsan.'],
     },
     {
-      type: 'choice', id: 'u6d8_c03', number: 3, title: 'Dinlə və anla', why: '“I’m hungry. Are you hungry?” — acmışam, sən acmısan?', hint: 'hungry, thirsty, full — hansını eşidirsən?',
+      type: 'choice', id: 'u6d8_c03', heard: { who: 'F' }, number: 3, title: 'Dinlə və anla', why: '“I’m hungry. Are you hungry?” — acmışam, sən acmısan?', hint: 'hungry, thirsty, full — hansını eşidirsən?',
       prompt: '{F} kafeyə gəlir və sənə deyir.\n{F} nə deyir?', audio: "Hi! I'm hungry. Are you hungry?",
       options: ['Susamışam. Sən susamısan?', 'Acmışam. Sən acmısan?', 'Doymuşam. Sən doymusan?'], answer: 'Acmışam. Sən acmısan?',
       variants: [
@@ -69,7 +69,7 @@ export const lesson8: DesignLesson = {
         pick('Doymuşam. Sən doymusan?', 'Doymuşam — I’m full. Səsdə hungry var.', ex('Acmışam. Sən acmısan?', 'hungry — ac; full — tox.', "I'm hungry. — acmışam; I'm full. — doymuşam.", "I'm hungry. Are you hungry?"), 'hearing'),
       ],
       review: {
-        title: 'Dinlə və anla', why: '“I’m thirsty. Are you thirsty?” — susamışam, sən susamısan?', hint: 'hungry, thirsty, full — hansını eşidirsən?',
+        heard: { who: 'B' }, title: 'Dinlə və anla', why: '“I’m thirsty. Are you thirsty?” — susamışam, sən susamısan?', hint: 'hungry, thirsty, full — hansını eşidirsən?',
         prompt: 'Parkda gəzintidən sonra {B} sənə deyir.\n{B} nə deyir?', audio: "I'm thirsty. Are you thirsty?",
         options: ['Acmışam. Sən acmısan?', 'Doymuşam. Sən doymusan?', 'Susamışam. Sən susamısan?'], answer: 'Susamışam. Sən susamısan?',
         variants: [
@@ -154,7 +154,7 @@ export const lesson8: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u6d8_c08', number: 8, title: 'Səslə cavab', why: 'Razılaşdın və yeməyi təriflədin.', hint: 'Do you like…? — Yes, I do. Sonra tərif: “çox dadlıdır”.',
+      type: 'voice', id: 'u6d8_c08', speaker: 'F', number: 8, title: 'Səslə cavab', why: 'Razılaşdın və yeməyi təriflədin.', hint: 'Do you like…? — Yes, I do. Sonra tərif: “çox dadlıdır”.',
       prompt: '{F} sənin sendviçinə baxır və soruşur. Sendviç çox dadlıdır.\nRazılaş və tərif et.', audio: 'Do you like the sandwich?', reply: 'Great! 😄',
       rule: said(YES_DELICIOUS, "Yes, I do. It's delicious!", "It's delicious!"),
       variants: [
@@ -163,7 +163,7 @@ export const lesson8: DesignLesson = {
         v(String.raw`^(?:\p{L}+[,!.]?\s+)?yes[,!.]?\s*(?:i\s+do)?\s*[.!]*$`, 'Razılaşdın. Tərif də et: It’s delicious!', "Yes, I do. It's delicious!", 'Tapşırıq iki şey istəyir: razılaşmaq və tərifləmək.', "Yes, I do. It's delicious! — tam cavab.", "Do you like the sandwich? — Yes, I do. It's delicious!", 'missing'),
         other("Yes, I do. It's delicious!", ex("Yes, I do. It's delicious!", 'Razılaşırsan və yeməyi tərifləyirsən.', "It's delicious! — çox dadlıdır!", "Do you like the sandwich? — Yes, I do. It's delicious!"))],
       review: {
-        title: 'Səslə cavab', why: 'Razılaşdın və yeməyi təriflədin.', hint: 'Do you like…? — Yes, I do. Sonra tərif: “çox dadlıdır”.',
+        speaker: 'B', title: 'Səslə cavab', why: 'Razılaşdın və yeməyi təriflədin.', hint: 'Do you like…? — Yes, I do. Sonra tərif: “çox dadlıdır”.',
         prompt: '{B:gen} evində {B} şorba bişirib və soruşur. Şorba çox dadlıdır.\nRazılaş və tərif et.', audio: 'Do you like the soup?', reply: 'Great! 😄',
         rule: said(YES_DELICIOUS, "Yes, I do. It's delicious!", "It's delicious!"),
         variants: [

@@ -42,7 +42,7 @@ export const lesson5: DesignLesson = {
     },
     {
       type: 'choice', id: 'u4d5_c03', number: 3, title: 'Sözü tamamla', why: '“Mənim oğlum var” — I have a son.', hint: '“Mənim oğlum var” deyir — “var” üçün bu dərsin ilk söz kartını xatırla.', scenes: ['u3/videocall'],
-      prompt: '{F} video zəngdə şəkildəki kiçik oğlanı göstərir.\nHansı söz çatmır?', gap: { speaker: 'other', before: 'I', after: 'a son. His name is Leo.' },
+      prompt: '{F} video zəngdə şəkildəki kiçik oğlanı göstərir.\nHansı söz çatmır?', gap: { speaker: 'F', before: 'I', after: 'a son. His name is Leo.' },
       options: ['have', 'am have', 'am'], answer: 'have',
       variants: [
         pick('am have', 'have-dən əvvəl am lazım deyil.', ex('have', '“var” üçün ayrıca am gəlmir: I have kifayətdir.', 'I have a son. — düzdür; I am have a son. — olmur.', 'I have a daughter.')),
@@ -109,7 +109,7 @@ export const lesson5: DesignLesson = {
     {
       type: 'write', id: 'u4d5_c16', number: 8, title: 'Mesaj yaz', why: 'Ailəndə kimin olduğunu özün dedin: I have…', hint: 'I have ilə başla, sonra a və ailə sözü.',
       prompt: '{F} ailəsi haqqında yazdı.\nCavab yaz: qardaşın, yoxsa bacın var? (uydura bilərsən)', placeholder: 'Cavabını yaz',
-      chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'I have a son. And you?' }] },
+      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'I have a son. And you?' }] },
       rule: own(HAVE_ONLY, 'I have a sister.', 'I have a brother.'),
       variants: [...HAVE_FIRST('I have a sister.'), haveOther('I have a sister.')],
       review: { scenes: [],
@@ -194,12 +194,12 @@ export const lesson5_2: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u4d5_c10', number: 10, title: 'Səslə cavab', why: 'Do ilə suala do ilə cavab verdin.', hint: 'Sual Do ilə başlayır — Do you speak English? sualına necə qısa cavab verdiyini xatırla.',
+      type: 'voice', id: 'u4d5_c10', speaker: 'F', number: 10, title: 'Səslə cavab', why: 'Do ilə suala do ilə cavab verdin.', hint: 'Sual Do ilə başlayır — Do you speak English? sualına necə qısa cavab verdiyini xatırla.',
       prompt: '{F} ailən haqqında soruşur.\nSualı dinlə və düzünü qısa cavabla de.', audio: 'Do you have a brother?', reply: 'OK, thanks!',
       rule: reply('brother'),
       variants: [...ASK_MISTAKES, ...HAVE_MISTAKES("Yes, I do. / No, I don't."), replyOther('Do you have a brother?')],
       review: {
-        title: 'Səslə cavab', why: 'Do ilə suala do ilə cavab verdin.', hint: 'Əvvəl onun dediyinə qulaq as. Sual Do ilə başlayır — qısa cavab da do ilə olur.',
+        speaker: undefined, title: 'Səslə cavab', why: 'Do ilə suala do ilə cavab verdin.', hint: 'Əvvəl onun dediyinə qulaq as. Sual Do ilə başlayır — qısa cavab da do ilə olur.',
         prompt: 'Kurs yoldaşın öz ailəsindən danışır və səndən soruşur.\nSualı dinlə və düzünü qısa cavabla de.', audio: 'I have a sister. Do you have a sister?', reply: 'Really? Nice!',
         rule: reply('sister'),
         variants: [...ASK_MISTAKES, ...HAVE_MISTAKES("Yes, I do. / No, I don't."), replyOther('Do you have a sister?')],
@@ -254,7 +254,7 @@ export const lesson5_2: DesignLesson = {
     {
       type: 'write', id: 'u4d5_c13', number: 13, title: 'Mesaj yaz', why: 'Ailəndə kimin olub-olmadığını özün dedin.', hint: 'Hər ailə üzvü üçün ayrıca de: var, yoxsa yoxdur.',
       prompt: '{F} ailən haqqında soruşur.\nYaz: qardaşın və bacın var, yoxsa yox? (uydura bilərsən)', placeholder: 'Cavabını yaz',
-      chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'I have a brother and a sister. And you?' }] },
+      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'I have a brother and a sister. And you?' }] },
       rule: myFamily,
       variants: [...HAVE_MISTAKES("I have a brother, but I don't have a sister."), familyOther("I have a brother, but I don't have a sister.")],
       review: { scenes: [],
