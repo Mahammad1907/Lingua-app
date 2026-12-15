@@ -268,6 +268,8 @@ Qayda belədir: günün son hissəsindəki istehsal tapşırığı hissənin son
 - U4-də Tessanın ilk tapşırığı (`u4d1_c03`) onu tanış etmir. Təklif: situasiya mətninə bir cümlə əlavə olunsun, yeni səs 0.
 - U4-də Tessa çox sıxdır: 52 tapşırıq, U4 D8-də 12-dən 11-i (KAN-6). Təklif: U4 D1–D2-də 3–5 tapşırıq olsun, sonra artsın.
 
+**Sahibin qərarı (15 dekabr 2026): yol (a).** Tessanın səsində olan 10 sətir adsız qadın səsi ilə yenidən yazılacaq. Tətbiq qayda 22-yə görə aparılır: əvvəl "kim nə deyir" siyahısı yoxlanır, sonra səs yazılır, sonra `check-voice-identity` keçməlidir. Siyahı: B §1.4, cədvəldə "bəli" olan sətirlər.
+
 **C ilə əlaqə.** C-nin "cavabı verən poza" siyahısında 3 tapşırıq var: `d2_c05`, `d3_c08`, `d8_c03`. Orada həm Tessa, həm "bye" pozası var. Tessa düzəlişi ilə poza düzəlişi eyni anda edilsin, şəkil iki dəfə dəyişməsin.
 
 ---
@@ -539,7 +541,7 @@ Bunlar tövsiyə deyil, yalnız siz qərar verə bilərsiniz.
 8. Yekunlar mənalı, amma çətin olsun (D6–D7), yoxsa daha yüngül alternativlər seçilsin? U4 D1 yoxsa U4 D4? (§4.3)
 
 **Personaj**
-9. 10 Tessa sətri üçün hansı yol: (a) 10 yeni adsız qadın səsi, yoxsa (b) Tessanın səsi qalır və kodda istisna olur? Tövsiyəm (a)-dır. (§5.1)
+9. ~~Tessanın səsində olan 10 sətir üçün hansı yol?~~ **QƏRAR (sahib, 15 dekabr 2026): (a)** — 10 sətir adsız qadın səsi (strangerF) ilə yenidən yazılır. Öyrənən U4-ə qədər Tessanın səsini eşitmir. (§5.1)
 10. `d8_c04`-də İlora, `u2d1b_c12`-də Lamir, `d8_c05`-də kişi olsunmu?
 11. U4 D1-də Tessanı İlora tanış etsinmi? U4-də Tessanın sayı azaldılsınmı?
 12. İstifadəsiz qalacaq 40 Tessa səs faylı silinsin, yoxsa saxlansın? (Tətbiqin ölçüsü qaydası)
