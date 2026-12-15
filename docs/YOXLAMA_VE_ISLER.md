@@ -2,7 +2,7 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **15 dekabr 2026 (Codex-in tapdıqları: 7-ci dərs, son kart, check-all, V2 xəritəsi)**.
+Son yenilənmə: **15 dekabr 2026 (ağıllı dərs sistemi + ritm yoxlaması)**.
 
 > **⚠ İKİ SÖHBƏT EYNİ VAXTDA İŞLƏYİR (15 Dek 2026, sahib)**
 > - **Səs söhbəti** (Claude, branch `claude/gifted-thompson-fr83ar`) bu işləri görür. Sahib dedi: “əvvəl kod düzəlişi et, sonra səsləri yaz”.
@@ -473,6 +473,11 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - Cavabı açan ipucu (məzmun dəyişmədi): `u5d3_c24` — “here it is bir nəfəsdə…”, cavab “Here it is!” (`node scripts/check-help.cjs --report`).
 
 ## 3. Sənin qərarını gözləyənlər
+
+### 🆕 15 Dek — Ağıllı dərs sistemi (`docs/ekran-v2/AGILLI_DERS_SISTEMI.md`, kod dəyişməyib)
+- 31 sıra qaydası (ekran ritmi, şəkil, bacarıq, çətinlik) + 5 adaptiv qayda. Yeni CI yoxlaması `scripts/check-lesson-rhythm.cjs`: indiki 8 pozuntu qəbul olunub, **yeni pozuntu CI-ı qırmızı edir**.
+- 640 tapşırığa şəkil teqi: səhnə 224, yüngül 362, şəkilsiz 54 (`is/agilli/B_vizual_teq.csv`).
+- Qərar lazımdır (§5): gün bir oturuşdurmu; səviyyələr; 5 teq + 3 imtahan köçürməsi; U3 açılışları; `u4d5_c12` götürülməsin; Tessa U1–U3-də; imtahanlar dərslərdən asandır; Q3 (SQ3) təkrar cədvəlinə yazsın, ya yalnız məşq olsun.
 
 ### 🆕 15 Dek — 3D silindikdən sonra
 - **22 “Səhnədə tap” tapşırığının şəkli yoxdur.** Variantlar mətn siyahısı kimi göstərilir və cavab vermək olur. Amma tapşırıqların mətnində hələ də “Şəkildə … tap” yazılıb (`unit2/lesson7a.ts:222`, `lesson1b`, `lesson3a/b/c`, `unit1/lesson6/8`, `unit5/*`, `unit6/pools`). Mətni dəyişək, yoxsa 2D şəkilləri gözləyək?

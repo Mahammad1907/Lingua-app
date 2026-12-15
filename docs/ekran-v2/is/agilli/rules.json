@@ -1,0 +1,62 @@
+{
+ "version": 1,
+ "about": "Smart lesson rules (AGILLI_DERS_SISTEMI.md). Evaluated by docs/ekran-v2/is/agilli/tools/e_rules.cjs over the ordered task list. level must = check fails, warn = check reports only. Points, XP, bonuses, skill ring, review intervals and progress are not touched by any rule.",
+ "taskFields": {
+  "id": "task id",
+  "unit": "U1..U6",
+  "lesson": "U1D1..U6D8 for lesson days, U1X..U6X for exams",
+  "part": "lesson part id (Hissə); an exam is one part",
+  "order": "position inside the part (Aktiv sıra)",
+  "screen": "S1 S2 S3 L1 R1 W1",
+  "mode": "e.g. L1.tap",
+  "skill": "danışıq | yazı | dinləmə | oxu",
+  "tag": "sahne | yungul | sekilsiz (B_vizual_teq.csv)",
+  "difficulty": "D score (C_metrics.json tasks[].D)"
+ },
+ "derived": {
+  "group": {"from": "screen", "map": {"S1": "speak", "S2": "speak", "S3": "speak", "W1": "write", "L1": "comp", "R1": "comp"}},
+  "io": {"from": "screen", "map": {"S1": "prod", "S2": "prod", "S3": "prod", "W1": "prod", "L1": "comp", "R1": "comp"}},
+  "pic": {"from": "tag", "map": {"sahne": "scene", "yungul": "noscene", "sekilsiz": "noscene"}}
+ },
+ "scopes": {
+  "part": "one lesson part (results screen between parts)",
+  "exam": "one exam (one part)",
+  "day": "all parts of one lesson day, in order (as if played in one sitting)",
+  "unit": "all lesson days of one unit; rules of kind adjacentEdge / edgeCount compare days",
+  "course": "all lesson tasks of the course"
+ },
+ "groupSuffix": "^(.+_c\\d+)[a-z]$",
+ "rules": [
+  {"id": "R1", "area": "ritm", "level": "must", "kind": "maxRun", "field": "mode", "max": 1, "scopes": ["part", "exam"], "useGroups": true, "same_as": "mexanika A1"},
+  {"id": "R2", "area": "ritm", "level": "must", "kind": "maxRun", "field": "screen", "max": 2, "scopes": ["part", "exam"], "same_as": "mexanika A2"},
+  {"id": "R3", "area": "ritm", "level": "must", "kind": "maxRun", "field": "group", "values": ["speak"], "max": 2, "scopes": ["part", "exam"], "same_as": "mexanika A3 (mic)"},
+  {"id": "R4", "area": "ritm", "level": "must", "kind": "maxRun", "field": "io", "values": ["comp"], "max": 3, "scopes": ["part", "exam"]},
+  {"id": "R5", "area": "ritm", "level": "warn", "kind": "maxRun", "field": "io", "values": ["comp"], "max": 2, "scopes": ["part"]},
+  {"id": "R6", "area": "ritm", "level": "warn", "kind": "maxRun", "field": "screen", "max": 2, "scopes": ["day"]},
+  {"id": "R7", "area": "ritm", "level": "warn", "kind": "maxRun", "field": "group", "values": ["speak", "write"], "max": 2, "scopes": ["day"], "note": "mic and W1 runs across part boundaries; L1.qeyd typing is not visible from these fields"},
+  {"id": "R8", "area": "ritm", "level": "warn", "kind": "adjacentEdge", "position": "first", "field": "mode", "scopes": ["unit"], "note": "two days in a row must not open with the same mode"},
+  {"id": "R9", "area": "ritm", "level": "warn", "kind": "edgeCount", "position": "first", "field": "mode", "max": 4, "scopes": ["unit"]},
+  {"id": "R10", "area": "ritm", "level": "warn", "kind": "distinct", "field": "mode", "min": 6, "scopes": ["day"]},
+  {"id": "R11", "area": "ritm", "level": "warn", "kind": "distinct", "field": "mode", "min": 9, "scopes": ["exam"]},
+  {"id": "R12", "area": "ritm", "level": "warn", "kind": "edge", "position": "last", "field": "io", "allowed": ["prod"], "scopes": ["day"]},
+  {"id": "R13", "area": "vizual", "level": "warn", "kind": "edge", "position": "first", "field": "tag", "forbidden": ["sekilsiz"], "scopes": ["day", "exam"]},
+  {"id": "R14", "area": "vizual", "level": "must", "kind": "maxRun", "field": "tag", "values": ["sekilsiz"], "max": 2, "scopes": ["part", "exam"]},
+  {"id": "R15", "area": "vizual", "level": "must", "kind": "maxRun", "field": "tag", "values": ["sahne"], "max": 4, "scopes": ["part", "exam"]},
+  {"id": "R16", "area": "vizual", "level": "warn", "kind": "maxRun", "field": "tag", "values": ["sahne"], "max": 3, "scopes": ["part", "exam"]},
+  {"id": "R17", "area": "vizual", "level": "warn", "kind": "share", "field": "tag", "values": ["sahne"], "max": 0.7, "minN": 5, "scopes": ["day", "exam"]},
+  {"id": "R18", "area": "vizual", "level": "warn", "kind": "maxRun", "field": "pic", "values": ["noscene"], "max": 7, "scopes": ["day"], "note": "long stretch with no scene; chat-only days are listed as exceptions", "except": ["U2D6", "U2D8", "U6D7"]},
+  {"id": "R19", "area": "vizual", "level": "warn", "kind": "share", "field": "tag", "values": ["sahne"], "min": 0.2, "max": 0.6, "scopes": ["unit"]},
+  {"id": "R20", "area": "vizual", "level": "warn", "kind": "share", "field": "tag", "values": ["sahne"], "min": 0.3, "max": 0.4, "scopes": ["course"]},
+  {"id": "R21", "area": "bacariq", "level": "must", "kind": "covers", "field": "io", "requireAll": ["prod", "comp"], "scopes": ["part"], "same_as": "mexanika C1+C2", "except": ["a1_en_b1_v2_d1"]},
+  {"id": "R22", "area": "bacariq", "level": "warn", "kind": "distinct", "field": "skill", "min": 3, "scopes": ["part"]},
+  {"id": "R23", "area": "bacariq", "level": "warn", "kind": "covers", "field": "skill", "requireAll": ["danışıq", "yazı", "dinləmə", "oxu"], "scopes": ["day"], "except": ["U1D1", "U2D3", "U6D2"]},
+  {"id": "R24", "area": "bacariq", "level": "warn", "kind": "maxShare", "field": "skill", "max": 0.5, "minN": 5, "scopes": ["part"]},
+  {"id": "R25", "area": "bacariq", "level": "warn", "kind": "maxRun", "field": "skill", "max": 2, "scopes": ["part", "exam"], "same_as": "mexanika A6"},
+  {"id": "R26", "area": "cetinlik", "level": "warn", "kind": "curve", "check": "hardStart", "field": "difficulty", "gap": 2, "minN": 4, "scopes": ["part", "exam"]},
+  {"id": "R27", "area": "cetinlik", "level": "warn", "kind": "curve", "check": "hardEnd", "field": "difficulty", "gap": 2, "minN": 4, "scopes": ["part", "exam"]},
+  {"id": "R28", "area": "cetinlik", "level": "warn", "kind": "curve", "check": "earlyPeak", "field": "difficulty", "gap": 2, "minN": 4, "scopes": ["part", "exam"]},
+  {"id": "R29", "area": "cetinlik", "level": "warn", "kind": "curve", "check": "hardPair", "field": "difficulty", "gap": 2, "minN": 4, "scopes": ["part", "exam"]},
+  {"id": "R30", "area": "cetinlik", "level": "warn", "kind": "maxRun", "field": "difficulty", "minValue": 7, "max": 1, "scopes": ["day", "exam"], "note": "two tasks with D >= 7 must not follow each other, also across a part boundary"},
+  {"id": "R31", "area": "cetinlik", "level": "warn", "kind": "examVsLessons", "field": "difficulty", "minDelta": -0.5, "scopes": ["unit"]}
+ ]
+}

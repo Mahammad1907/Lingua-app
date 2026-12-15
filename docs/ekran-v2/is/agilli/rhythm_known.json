@@ -1,0 +1,13 @@
+{
+  "_": "scripts/check-lesson-rhythm.cjs üçün baseline. Bunlar indi qəbul olunmuş MƏCBURİ pozuntulardır (açar: qayda | dərs | pozuntunun ilk tapşırığı). Siyahı yalnız kiçilir: pozuntu düzələndə sətri sil. Zolaq qısalsa da açar eyni qalır. Yeni pozuntu bura əlavə olunmur — sıranı və ya teqi düzəlt. Yaradılıb: node scripts/check-lesson-rhythm.cjs --write-known. Qeyd: məlum zolaq uzansa (məs. ×5 → ×6) açar eyni qalır və CI bunu tutmur; dəyərdəki ×N ilə əl ilə müqayisə et.",
+  "must": {
+    "R14|U3D3|u3d3a_c05": "a1_en_b3_d3a: sekilsiz ×3 (max 2)",
+    "R15|U1D5|d5_c02": "a1_en_b1_v2_d5: sahne ×6 (max 4)",
+    "R15|U5D3|u5d3_c21": "a1_en_b5_d3_2: sahne ×5 (max 4)",
+    "R15|U5D6|u5d6_c04": "a1_en_b5_d6: sahne ×6 (max 4)",
+    "R15|U5X|u5x_c04": "a1_en_b5_exam: sahne ×5 (max 4)",
+    "R15|U6D2|u6d2_c03": "a1_en_b6_d2: sahne ×5 (max 4)",
+    "R4|U2D1|u2d1a_c05": "a1_en_b2_d1a: comp ×4 (max 3)",
+    "R4|U5D3|u5d3_c02": "a1_en_b5_d3: comp ×4 (max 3)"
+  }
+}

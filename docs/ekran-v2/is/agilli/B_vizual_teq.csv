@@ -1,0 +1,641 @@
+id,unit,lesson,order,screen,mode,tag,figures,props,bg,reason
+d1_c03,U1,d1,1,W1,W1.sesli,yungul,ilora_talk,,,Səsli mesaj: messencer və kiçik avatar
+d1_c04,U1,d1,2,W1,W1.ilk,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+d1_c05,U1,d1,3,S1,S1.cavab,yungul,ilora_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+d1_c07a,U1,d1,4,S1,S1.basla,sahne,ilora_bye,,bg_cafe_table,Nə deyəcəyini hərəkət və yer göstərir
+d1_c07b,U1,d1,5,L1,L1.qeyd,yungul,glasses_talk,,,"Diktə, amma şəkil kartı mənanı göstərir: kiçik şəkil"
+d1_c08,U1,d1,6,S1,S1.cavab,yungul,ilora_bye,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+d1_c09,U1,d1,7,W1,W1.ilk,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+d1_c10,U1,d1,8,W1,W1.iki,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+d1_c11a,U1,d1,9,S1,S1.basla,yungul,ilora_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+d1_c11b,U1,d1,10,S3,S3.baslat,yungul,lamir_talk,,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+d2_c08,U1,d2,1,S1,S1.ozun,yungul,lamir_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+d2_c04,U1,d2,2,R1,R1.kime,yungul,,new:name_badge,,Kartı çatdakı avatara vermək: kiçik avatarlar
+d2_c03,U1,d2,3,W1,W1.sekil,yungul,,,,"Şəkil altı, amma kim olduğu mətndədir: kiçik şəkil"
+d2_c05,U1,d2,4,L1,L1.kime,sahne,lamir_talk|tessa_bye|cafeman_talk,new:coat|new:name_badge,bg_party_room,Əşyanı adama vermək: adamlar və əşya görünməlidir
+d2_c06,U1,d2,5,S1,S1.novbe,yungul,curly_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+d2_c09,U1,d2,6,S1,S1.basla,yungul,bun_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+d2_c10,U1,d2,7,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+d3_c02,U1,d3,1,R1,R1.kime,yungul,,,,Kartı çatdakı avatara vermək: kiçik avatarlar
+d3_c04,U1,d3,2,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+d3_c05,U1,d3,3,L1,L1.tap,yungul,lamir_talk|glasses_talk|cafeman_talk,,,Çatdakı səsli mesaja toxunmaq: messencer
+d3_c07,U1,d3,4,S1,S1.novbe,yungul,ilora_smile|cafeman_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+d3_c13,U1,d3,5,R1,R1.cavabsiz,yungul,,,,Çatda cavabsız mesajı tapmaq: messencer
+d3_c10,U1,d3,6,S2,S2.sec,sahne,glasses_talk,new:name_badge,bg_party_room,Masa üstü: əşya seçimi şəkildə görünür
+d3_c08,U1,d3,7,L1,L1.tap,sahne,tessa_bye|lamir_talk|glasses_talk|cafeman_talk,,bg_party_room,Bir neçə adam: kimin danışdığını görmək lazımdır
+d3_c09,U1,d3,8,W1,W1.cavab,yungul,ilora_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+d3_c11,U1,d3,9,S1,S1.cavab,yungul,glasses_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+d3_c12,U1,d3,10,W1,W1.sesli,yungul,ilora_smile,,,Səsli mesaj: messencer və kiçik avatar
+d4_c02,U1,d4,1,R1,R1.kime,sahne,glasses_talk|curly_neutral|cafeman_neutral,note_folded|new:name_badge,bg_party_room,Yazını deyən adama vermək: adamlar səhnədə görünməlidir
+d4_c06,U1,d4,2,W1,W1.cavab,yungul,lamir_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+d4_c05,U1,d4,3,L1,L1.kime,sahne,ilora_talk|bun_talk|cafeman_talk,tea_cup,bg_course_morning,Əşyanı adama vermək: adamlar və əşya görünməlidir
+d4_c10,U1,d4,4,S1,S1.cavab,yungul,ilora_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+d4_c07,U1,d4,5,R1,R1.cavabsiz,yungul,,,,Çatda cavabsız mesajı tapmaq: messencer
+d4_c08,U1,d4,6,S1,S1.novbe,yungul,ilora_talk|lamir_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+d4_c11,U1,d4,7,S1,S1.basla,yungul,ilora_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+d4_c09,U1,d4,8,W1,W1.sesli,yungul,bun_talk,,,Səsli mesaj: messencer və kiçik avatar
+d4_c12,U1,d4,9,S3,S3.budaq,yungul,bun_talk,,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+d5_c02,U1,d5,1,L1,L1.tap,sahne,lamir_bye|glasses_talk|cafeman_talk,,bg_course_morning,Bir neçə adam: kimin danışdığını görmək lazımdır
+d5_c04,U1,d5,2,S1,S1.novbe,sahne,ilora_thanks|lamir_smile|new:pose_hold_item,new:pen|new:book,bg_course_morning,İki-üç adam və hərəkət birlikdə görünməlidir
+d5_c11,U1,d5,3,S1,S1.cavab,sahne,lamir_thanks,new:book,bg_course_morning,Nə deyəcəyini hərəkət və yer göstərir
+d5_c06,U1,d5,4,R1,R1.kime,sahne,cafeman_talk|glasses_neutral|curly_neutral,tea_cup|phone,bg_cafe_table,Balonu deyən adama aparmaq: adamlar şəkildə görünməlidir
+d5_c07,U1,d5,5,L1,L1.kime,sahne,ilora_thanks|lamir_talk|tessa_talk|cafeman_talk,backpack,bg_cafe_table,Əşyanı adama vermək: adamlar və əşya görünməlidir
+d5_c08,U1,d5,6,L1,L1.hazirla,sahne,tessa_talk|lamir_talk|glasses_talk|cafeman_talk,tea_cup,bg_cafe_table,Sini və ya masa: əşyalar real şəkil kimi qoyulur
+d5_c09,U1,d5,7,W1,W1.iki,yungul,glasses_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+d5_c13,U1,d5,8,R1,R1.cavabsiz,yungul,,phone,,Çatda cavabsız mesajı tapmaq: messencer
+d5_c12,U1,d5,9,S3,S3.budaq,yungul,lamir_talk,umbrella,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+d5_c10,U1,d5,10,W1,W1.cavab,yungul,curly_neutral,keys,,Messencer görünüşü: kiçik avatar kifayətdir
+d6_c02,U1,d6,1,L1,L1.kime,sahne,ilora_thanks|lamir_talk|tessa_talk,new:book,bg_course_morning,Əşyanı adama vermək: adamlar və əşya görünməlidir
+d6_c05,U1,d6,2,L1,L1.tap,sahne,lamir_thanks|bun_talk|cafeman_talk,,new:bg_street,Bir neçə adam: kimin danışdığını görmək lazımdır
+d6_c06,U1,d6,3,R1,R1.kime,sahne,cafeman_talk|glasses_neutral|curly_neutral|new:pose_hand_up,tea_cup,bg_cafe_table,Balonu deyən adama aparmaq: adamlar şəkildə görünməlidir
+d6_c11,U1,d6,4,S1,S1.cavab,yungul,ilora_talk,new:pen,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+d6_c07,U1,d6,5,S1,S1.novbe,sahne,ilora_talk|cafeman_neutral|new:pose_back_turned,,new:bg_hotel,Nə deyəcəyini hərəkət və yer göstərir
+d6_c08,U1,d6,6,R1,R1.cavabsiz,yungul,,,,Çatda cavabsız mesajı tapmaq: messencer
+d6_c12,U1,d6,7,S1,S1.basla,sahne,ilora_puzzled|new:pose_foot_hurt,,,Nə deyəcəyini hərəkət və yer göstərir
+d6_c09,U1,d6,8,W1,W1.ilk,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+d6_c10,U1,d6,9,W1,W1.cavab,yungul,curly_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+d6_c13,U1,d6,10,S2,S2.sec,yungul,cafeman_talk,new:name_badge,,Seçim yalnız mətn kartıdır: kiçik avatar
+d7_c02,U1,d7,1,L1,L1.tap,sahne,ilora_talk|glasses_talk|cafeman_talk,,bg_cafe_table,Bir neçə adam: kimin danışdığını görmək lazımdır
+d7_c05,U1,d7,2,L1,L1.kime,sahne,lamir_talk|glasses_talk|cafeman_talk,new:name_badge,bg_party_room,Əşyanı adama vermək: adamlar və əşya görünməlidir
+d7_c11,U1,d7,3,S1,S1.cavab,yungul,lamir_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+d7_c09,U1,d7,4,R1,R1.kime,sahne,lamir_talk|lamir_puzzled,,,Komiks kadrları: balon şəklə aparılır
+d7_c07,U1,d7,5,S1,S1.novbe,yungul,lamir_puzzled,,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+d7_c08,U1,d7,6,W1,W1.cavab,yungul,lamir_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+d7_c10,U1,d7,7,W1,W1.sesli,yungul,lamir_talk,,,Səsli mesaj: messencer və kiçik avatar
+d7_c13,U1,d7,8,S3,S3.temir,yungul,lamir_talk,,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+d8_c03,U1,d8,1,L1,L1.tap,sahne,lamir_thanks|tessa_bye|cafeman_talk,,bg_party_room,Bir neçə adam: kimin danışdığını görmək lazımdır
+d8_c04,U1,d8,2,W1,W1.sesli,yungul,tessa_talk,,,Səsli mesaj: messencer və kiçik avatar
+d8_c10,U1,d8,3,S3,S3.budaq,yungul,ilora_talk,tea_cup,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+d8_c05,U1,d8,4,L1,L1.kime,sahne,lamir_talk|ilora_talk|tessa_talk,tea_cup,bg_party_room,Əşyanı adama vermək: adamlar və əşya görünməlidir
+d8_c06,U1,d8,5,R1,R1.kime,sahne,curly_neutral|cafeman_neutral|glasses_neutral,new:coat,bg_party_room,Yazını deyən adama vermək: adamlar səhnədə görünməlidir
+d8_c11,U1,d8,6,S1,S1.ozun,yungul,bun_talk,new:name_badge,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+d8_c13,U1,d8,7,R1,R1.hara,yungul,lamir_neutral,,,Çat yazışması oxunur: messencer kifayətdir
+d8_c07,U1,d8,8,W1,W1.iki,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+d8_c09,U1,d8,9,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+d8_c08,U1,d8,10,R1,R1.cavabsiz,yungul,ilora_neutral,,,Çatda cavabsız mesajı tapmaq: messencer
+d8_c12,U1,d8,11,S1,S1.cavab,yungul,ilora_thanks,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u1x_c02,U1,exam,1,L1,L1.tap,sahne,lamir_thanks|glasses_talk|cafeman_talk,,bg_course_morning,Bir neçə adam: kimin danışdığını görmək lazımdır
+u1x_c03,U1,exam,2,W1,W1.ilk,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u1x_c04,U1,exam,3,L1,L1.kime,sahne,lamir_talk|ilora_talk|glasses_talk,tea_cup,bg_cafe_table,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u1x_c05,U1,exam,4,S2,S2.sec,sahne,glasses_talk,,bg_cafe_table,Masa üstü: əşya seçimi şəkildə görünür
+u1x_c06,U1,exam,5,R1,R1.kime,sahne,glasses_neutral|curly_neutral|bun_neutral|new:pose_street_3,new:job_items,new:bg_street,Yazını deyən adama vermək: adamlar səhnədə görünməlidir
+u1x_c07,U1,exam,6,W1,W1.sesli,yungul,ilora_talk,,,Səsli mesaj: messencer və kiçik avatar
+u1x_c08,U1,exam,7,R1,R1.kime,sahne,cafeman_neutral|glasses_neutral|curly_neutral|new:pose_hold_item,coffee_black|new:coat,new:bg_office,Balonu deyən adama aparmaq: adamlar şəkildə görünməlidir
+u1x_c09,U1,exam,8,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u1x_c10,U1,exam,9,S3,S3.temir,yungul,ilora_puzzled,,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+u1x_c11,U1,exam,10,L1,L1.kime,sahne,ilora_thanks|lamir_talk|tessa_bye,,bg_course_morning,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u1x_c12,U1,exam,11,S1,S1.cavab,yungul,glasses_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u1x_c13,U1,exam,12,W1,W1.iki,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u1x_c14,U1,exam,13,R1,R1.hara,sahne,glasses_talk|cafeman_talk,,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u1x_c15,U1,exam,14,S1,S1.cavab,yungul,cafeman_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u2d1a_c03,U2,d1,1,S1,S1.novbe,sahne,glasses_talk|cafeman_talk,tea_cup,bg_cafe_table,Cavab görünən əşyadan asılıdır
+u2d1a_c05,U2,d1,2,L1,L1.qerar,sahne,glasses_talk,new:lift_panel,new:bg_hotel,Əşya və ya yer şəkildə seçilir
+u2d1a_c07,U2,d1,3,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2d1a_c08,U2,d1,4,R1,R1.kime,yungul,,new:lift_panel,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u2d1a_c09,U2,d1,5,R1,R1.hara,sahne,ilora_listen,backpack|new:locker_wall,new:bg_gym,Əşya və ya yer şəkildə seçilir
+u2d1a_c10,U2,d1,6,S1,S1.basla,sahne,glasses_talk,,new:bg_hotel,Nə deyəcəyini hərəkət və yer göstərir
+u2d1a_c12,U2,d1,7,S3,S3.temir,yungul,ilora_talk,new:coat,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+u2d1a_c11,U2,d1,8,W1,W1.sesli,yungul,lamir_talk,tea_cup,,Səsli mesaj: messencer və kiçik avatar
+u2d1b_c05,U2,d1,1,L1,L1.tap,sahne,lamir_talk,new:bus,new:bg_bus_stop,Əşya və ya yer şəkildə seçilir
+u2d1b_c03,U2,d1,2,S1,S1.novbe,sahne,lamir_talk,new:bus,new:bg_bus_stop,Əşya və ya yer şəkildə seçilir
+u2d1b_c07,U2,d1,3,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2d1b_c08,U2,d1,4,R1,R1.son,sahne,ilora_listen,new:bus,,Əşya və ya yer şəkildə seçilir
+u2d1b_c09,U2,d1,5,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u2d1b_c10,U2,d1,6,S1,S1.cavab,yungul,glasses_talk,new:ticket,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u2d1b_c11,U2,d1,7,W1,W1.ilk,yungul,tessa_neutral,new:bus,,Messencer görünüşü: kiçik avatar kifayətdir
+u2d1b_c12,U2,d1,8,W1,W1.cavab,yungul,tessa_neutral,new:bus,,Messencer görünüşü: kiçik avatar kifayətdir
+u2d2_c03,U2,d2,1,L1,L1.tap,sahne,curly_talk,phone|business_card|new:name_badge,bg_course_morning,Əşya və ya yer şəkildə seçilir
+u2d2_c04,U2,d2,2,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u2d2_c06,U2,d2,3,S1,S1.ozun,yungul,cafeman_talk,phone,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u2d2_c08,U2,d2,4,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2d2_c16,U2,d2,1,L1,L1.tap,sahne,ilora_talk|lamir_talk|curly_talk,phone,bg_course_morning,Bir neçə adam: kimin danışdığını görmək lazımdır
+u2d2_c10,U2,d2,2,R1,R1.kime,yungul,lamir_thanks,,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u2d2_c12,U2,d2,3,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u2d2_c15,U2,d2,4,S1,S1.cavab,yungul,cafeman_talk,phone,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u2d2_c13,U2,d2,5,W1,W1.iki,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u2d2_c14,U2,d2,6,R1,R1.son,yungul,,phone,,Çat yazışması oxunur: messencer kifayətdir
+u2d3a_c02,U2,d3,1,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u2d3a_c04,U2,d3,2,S1,S1.sekil,yungul,tessa_talk,,,Telefon və ya video zəng: kiçik pəncərə
+u2d3a_c06,U2,d3,3,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2d3a_c08,U2,d3,4,L1,L1.tap,sahne,glasses_talk,new:wallet,new:bg_airport,Əşya və ya yer şəkildə seçilir
+u2d3a_c13,U2,d3,5,S1,S1.novbe,yungul,glasses_talk,,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u2d3a_c12,U2,d3,6,L1,L1.ferq,sahne,glasses_talk,new:train_cars,new:bg_train,Bir neçə adam: kimin danışdığını görmək lazımdır
+u2d3b_c03,U2,d3,1,S1,S1.novbe,yungul,glasses_talk,,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u2d3b_c05,U2,d3,2,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2d3b_c07,U2,d3,3,L1,L1.tap,sahne,glasses_talk,new:door,new:bg_airport,Əşya və ya yer şəkildə seçilir
+u2d3b_c17,U2,d3,4,W1,W1.sesli,yungul,glasses_talk,,,Səsli mesaj: messencer və kiçik avatar
+u2d3b_c11,U2,d3,5,S1,S1.sekil,yungul,cafeman_talk,,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u2d3b_c15,U2,d3,6,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2d3c_c03,U2,d3,1,S1,S1.novbe,yungul,glasses_talk,,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u2d3c_c05,U2,d3,2,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2d3c_c07,U2,d3,3,S1,S1.sekil,yungul,tessa_talk,new:ticket,,Telefon və ya video zəng: kiçik pəncərə
+u2d3c_c09,U2,d3,4,L1,L1.tap,sekilsiz,,,,"Hədəf mətndir (kod, ad): düymə və kartlar kifayətdir"
+u2d3c_c11,U2,d3,5,S3,S3.budaq,yungul,glasses_talk,,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+u2d3c_c12,U2,d3,6,L1,L1.kime,sahne,glasses_talk|cafeman_neutral|bun_neutral,new:ticket,new:bg_cafe_counter,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u2d4_c07,U2,d4,1,W1,W1.sesli,yungul,bun_talk,,,Səsli mesaj: messencer və kiçik avatar
+u2d4_c05,U2,d4,2,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2d4_c10,U2,d4,3,S1,S1.sekil,yungul,ilora_talk,new:passport,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u2d4_c14,U2,d4,4,L1,L1.tap,yungul,bun_talk,keys,,"Hədəf mətndir (ad, soyad): kartlar və kiçik avatar"
+u2d4_c16,U2,d4,1,R1,R1.kime,sahne,lamir_talk|ilora_talk|tessa_talk|bun_neutral,tea_cup,bg_course_morning,Balonu deyən adama aparmaq: adamlar şəkildə görünməlidir
+u2d4_c12,U2,d4,2,S2,S2.qeyd,yungul,bun_talk,,,Bir tərəf-müqabil və qeyd vərəqi: kiçik avatar
+u2d4_c03,U2,d4,3,S1,S1.cavab,yungul,bun_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u2d4_c15,U2,d4,4,W1,W1.sesli,yungul,bun_talk,,,Səsli mesaj: messencer və kiçik avatar
+u2d4_c13,U2,d4,5,R1,R1.hara,yungul,,,,İki nəfərin balonları: kiçik avatar və kartlar
+u2d4_c11,U2,d4,6,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2d4_c09,U2,d4,7,S1,S1.ozun,yungul,bun_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u2d5_c03,U2,d5,1,R1,R1.hara,sekilsiz,,,,Yalnız mətn kartları və sahələr: adam lazım deyil
+u2d5_c05,U2,d5,2,W1,W1.forma,sekilsiz,,,,"Forma doldurmaq: sahələr və klaviatura, şəkil kömək etmir"
+u2d5_c14,U2,d5,3,S1,S1.ozun,yungul,glasses_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u2d5_c07,U2,d5,4,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u2d5_c10,U2,d5,5,S2,S2.sec,yungul,glasses_talk,new:name_badge,,Seçim yalnız mətn kartıdır: kiçik avatar
+u2d5_c11,U2,d5,6,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2d5_c15,U2,d5,1,L1,L1.kime,sahne,bun_talk|cafeman_talk|glasses_neutral,,new:bg_office,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u2d5_c09,U2,d5,2,R1,R1.hara,sahne,,new:door,,Əşya və ya yer şəkildə seçilir
+u2d5_c17,U2,d5,3,S1,S1.basla,yungul,glasses_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u2d5_c16,U2,d5,4,W1,W1.ilk,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u2d5_c12,U2,d5,5,S3,S3.budaq,yungul,glasses_talk,,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+u2d5_c13,U2,d5,6,R1,R1.kime,sahne,glasses_neutral|cafeman_neutral,new:name_badge,,Yazını deyən adama vermək: adamlar səhnədə görünməlidir
+u2d6_c03,U2,d6,1,L1,L1.tap,yungul,bun_talk,envelope,,"Lazım olan kartı seçmək: ikon kartları, kiçik avatar"
+u2d6_c16,U2,d6,2,R1,R1.kime,yungul,,phone|new:name_badge,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u2d6_c05,U2,d6,3,W1,W1.cavab,yungul,,envelope,,Messencer görünüşü: kiçik avatar kifayətdir
+u2d6_c14,U2,d6,4,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2d6_c15,U2,d6,5,S1,S1.cavab,yungul,bun_talk,business_card|envelope,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u2d6_c07,U2,d6,1,R1,R1.son,yungul,tessa_neutral,,,Çat yazışması oxunur: messencer kifayətdir
+u2d6_c09,U2,d6,2,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2d6_c13,U2,d6,3,R1,R1.son,yungul,,envelope,,Çat yazışması oxunur: messencer kifayətdir
+u2d6_c10,U2,d6,4,S1,S1.ozun,yungul,bun_talk,phone|envelope,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u2d6_c17,U2,d6,5,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u2d6_c11,U2,d6,6,R1,R1.hara,sekilsiz,,,,Yalnız mətn kartları və sahələr: adam lazım deyil
+u2d6_c12,U2,d6,7,W1,W1.forma,sekilsiz,,,,"Forma doldurmaq: sahələr və klaviatura, şəkil kömək etmir"
+u2d7a_c03,U2,d7,1,R1,R1.hara,sahne,,keys|new:locker_wall,new:bg_gym,Əşya və ya yer şəkildə seçilir
+u2d7a_c05,U2,d7,2,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2d7a_c07,U2,d7,3,S1,S1.novbe,yungul,cafeman_talk,,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u2d7a_c09,U2,d7,4,W1,W1.cavab,yungul,tessa_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+u2d7a_c14,U2,d7,5,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2d7a_c15,U2,d7,6,S1,S1.sekil,yungul,tessa_talk,water_glass|phone|note_folded|new:locker_wall,,Telefon və ya video zəng: kiçik pəncərə
+u2d7a_c10,U2,d7,1,W1,W1.sesli,yungul,glasses_talk,new:locker_wall,,Səsli mesaj: messencer və kiçik avatar
+u2d7a_c11,U2,d7,2,R1,R1.kime,yungul,,keys|new:locker_wall,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u2d7a_c17,U2,d7,3,R1,R1.hara,sahne,,new:dumbbell_rack,new:bg_gym,Əşya və ya yer şəkildə seçilir
+u2d7a_c12,U2,d7,4,L1,L1.tap,sahne,glasses_talk,new:locker_wall,new:bg_gym,Əşya və ya yer şəkildə seçilir
+u2d7a_c13,U2,d7,5,S1,S1.sekil,yungul,cafeman_talk,keys|new:locker_wall,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u2d7b_c03,U2,d7,6,R1,R1.kime,yungul,,,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u2d7b_c13,U2,d7,7,W1,W1.cavab,yungul,glasses_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+u2d7b_c05,U2,d7,8,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2d7b_c07,U2,d7,9,L1,L1.ferq,sahne,cafeman_talk,new:locker_wall,new:bg_gym,Əşya və ya yer şəkildə seçilir
+u2d7b_c15,U2,d7,1,L1,L1.tap,sahne,cafeman_talk,new:gym_mats,new:bg_gym,Əşya və ya yer şəkildə seçilir
+u2d7b_c14,U2,d7,2,R1,R1.son,yungul,,,,Çat yazışması oxunur: messencer kifayətdir
+u2d7b_c16,U2,d7,3,W1,W1.cavab,yungul,glasses_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+u2d7b_c09,U2,d7,4,S1,S1.ozun,yungul,glasses_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u2d7b_c12,U2,d7,5,R1,R1.kime,sahne,glasses_neutral|cafeman_neutral|bun_neutral,new:cake,new:bg_gym,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u2d7b_c11,U2,d7,6,W1,W1.forma,sekilsiz,,,,"Forma doldurmaq: sahələr və klaviatura, şəkil kömək etmir"
+u2d8_c03,U2,d8,1,L1,L1.tap,yungul,bun_talk,,,"Lazım olan kartı seçmək: ikon kartları, kiçik avatar"
+u2d8_c04,U2,d8,2,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2d8_c05,U2,d8,3,S1,S1.ozun,yungul,cafeman_talk,phone,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u2d8_c06,U2,d8,4,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2d8_c07,U2,d8,5,R1,R1.cavabsiz,yungul,,,,Çatda cavabsız mesajı tapmaq: messencer
+u2d8_c08,U2,d8,6,W1,W1.sesli,yungul,bun_talk,envelope,,Səsli mesaj: messencer və kiçik avatar
+u2d8_c09,U2,d8,7,S3,S3.budaq,yungul,bun_talk,,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+u2d8_c10,U2,d8,8,W1,W1.forma,sekilsiz,,,,"Forma doldurmaq: sahələr və klaviatura, şəkil kömək etmir"
+u2d8_c11,U2,d8,9,W1,W1.ilk,yungul,cafeman_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+u2d8_c14,U2,d8,10,R1,R1.hara,yungul,ilora_neutral,phone,,İki nəfərin balonları: kiçik avatar və kartlar
+u2d8_c12,U2,d8,11,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u2d8_c13,U2,d8,12,S1,S1.cavab,yungul,bun_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u2x_c02,U2,exam,1,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2x_c03,U2,exam,2,S1,S1.ozun,yungul,cafeman_talk,phone,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u2x_c04,U2,exam,3,W1,W1.forma,sekilsiz,,,,"Forma doldurmaq: sahələr və klaviatura, şəkil kömək etmir"
+u2x_c05,U2,exam,4,S1,S1.cavab,yungul,cafeman_talk,phone,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u2x_c06,U2,exam,5,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2x_c07,U2,exam,6,L1,L1.tap,sekilsiz,,,,"Hədəf mətndir (kod, ad): düymə və kartlar kifayətdir"
+u2x_c08,U2,exam,7,S2,S2.qeyd,yungul,glasses_talk,,,Bir tərəf-müqabil və qeyd vərəqi: kiçik avatar
+u2x_c09,U2,exam,8,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u2x_c10,U2,exam,9,R1,R1.hara,sahne,lamir_talk,,,Əşya və ya yer şəkildə seçilir
+u2x_c11,U2,exam,10,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u2x_c12,U2,exam,11,L1,L1.tap,sahne,cafeman_talk,new:locker_wall,new:bg_gym,Əşya və ya yer şəkildə seçilir
+u2x_c13,U2,exam,12,S1,S1.ozun,yungul,glasses_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u2x_c14,U2,exam,13,R1,R1.kime,yungul,,,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u2x_c15,U2,exam,14,W1,W1.sesli,yungul,glasses_talk,envelope,,Səsli mesaj: messencer və kiçik avatar
+u2x_c16,U2,exam,15,R1,R1.son,yungul,,,,Çat yazışması oxunur: messencer kifayətdir
+u3d1_c03,U3,d1,1,L1,L1.tap,yungul,glasses_talk,phone|new:name_badge|new:postcard,,"Lazım olan kartı seçmək: ikon kartları, kiçik avatar"
+u3d1_c05,U3,d1,2,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u3d1_c14,U3,d1,3,S1,S1.cavab,yungul,glasses_talk,new:city_landmarks,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u3d1_c15,U3,d1,4,R1,R1.hara,sahne,,pushpin,new:map_club_wall,Xəritədə yer seçilir: xəritə əsas şəkildir
+u3d1_c16,U3,d1,5,S2,S2.sec,sahne,glasses_talk,new:postcard,new:bg_language_club,Masa üstü: əşya seçimi şəkildə görünür
+u3d1_c07,U3,d1,1,S1,S1.ozun,yungul,glasses_talk,kod:flag_badges,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u3d1_c08,U3,d1,2,W1,W1.qaralama,sekilsiz,,,,Qaralamada səhvi düzəltmək: yazı məşqidir
+u3d1_c10,U3,d1,3,L1,L1.tap,sahne,ilora_talk|glasses_talk,,new:map_club_wall,Xəritədə yer seçilir: xəritə əsas şəkildir
+u3d1_c11,U3,d1,4,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u3d1_c12,U3,d1,5,S3,S3.baslat,yungul,glasses_talk,,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+u3d1_c13,U3,d1,6,R1,R1.kime,yungul,,,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u3d2a_c03,U3,d2,1,L1,L1.tap,yungul,bun_talk,,,"Lazım olan kartı seçmək: ikon kartları, kiçik avatar"
+u3d2a_c05,U3,d2,2,S2,S2.qeyd,yungul,bun_talk,,,Bir tərəf-müqabil və qeyd vərəqi: kiçik avatar
+u3d2a_c07,U3,d2,3,S1,S1.novbe,yungul,bun_talk,kod:flag_badges,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u3d2a_c15,U3,d2,4,W1,W1.cavab,yungul,,pushpin|kod:flag_badges,,Messencer görünüşü: kiçik avatar kifayətdir
+u3d2a_c16,U3,d2,5,R1,R1.cavabsiz,yungul,,,,Çatda cavabsız mesajı tapmaq: messencer
+u3d2a_c09,U3,d2,6,L1,L1.tap,yungul,bun_talk,kod:flag_badges,,"Lazım olan kartı seçmək: ikon kartları, kiçik avatar"
+u3d2a_c17,U3,d2,1,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u3d2a_c14,U3,d2,2,L1,L1.tap,sahne,bun_talk,,kod:CountryMap,Xəritədə yer seçilir: xəritə əsas şəkildir
+u3d2a_c11,U3,d2,3,R1,R1.hara,sahne,,note_folded|pushpin|kod:flag_badges,kod:CountryMap,Xəritədə yer seçilir: xəritə əsas şəkildir
+u3d2a_c12,U3,d2,4,W1,W1.cavab,yungul,lamir_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+u3d2a_c13,U3,d2,5,S1,S1.ozun,yungul,bun_talk,new:passport,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u3d2b_c03,U3,d2,6,W1,W1.ilk,yungul,,kod:flag_badges,,Messencer görünüşü: kiçik avatar kifayətdir
+u3d2b_c05,U3,d2,7,W1,W1.qaralama,sekilsiz,,,,Qaralamada səhvi düzəltmək: yazı məşqidir
+u3d2b_c07,U3,d2,1,L1,L1.qeyd,yungul,bun_talk,kod:flag_badges,,"Diktə, amma şəkil kartı mənanı göstərir: kiçik şəkil"
+u3d2b_c15,U3,d2,2,S1,S1.sekil,yungul,bun_talk,,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u3d2b_c09,U3,d2,3,S1,S1.novbe,yungul,bun_talk,kod:flag_badges,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u3d2b_c16,U3,d2,4,W1,W1.sekil,yungul,,new:city_landmarks,,"Şəkil altı, amma kim olduğu mətndədir: kiçik şəkil"
+u3d2b_c14,U3,d2,5,L1,L1.tap,sahne,bun_talk,,kod:CountryMap,Xəritədə yer seçilir: xəritə əsas şəkildir
+u3d2b_c11,U3,d2,6,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u3d2b_c17,U3,d2,7,R1,R1.kime,sahne,glasses_neutral|bun_neutral|cafeman_neutral,new:suitcase,new:bg_airport,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u3d2b_c13,U3,d2,8,S3,S3.budaq,yungul,bun_talk,,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+u3d3a_c03,U3,d3,1,L1,L1.tap,yungul,curly_talk,new:passport,,"Lazım olan kartı seçmək: ikon kartları, kiçik avatar"
+u3d3a_c05,U3,d3,2,W1,W1.qaralama,sekilsiz,,,,Qaralamada səhvi düzəltmək: yazı məşqidir
+u3d3a_c13,U3,d3,3,R1,R1.hara,sekilsiz,,,,Yalnız mətn kartları və sahələr: adam lazım deyil
+u3d3a_c14,U3,d3,4,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u3d3a_c15,U3,d3,5,S1,S1.novbe,yungul,glasses_talk,new:passport|kod:flag_badges,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u3d3a_c07,U3,d3,6,R1,R1.kime,sahne,glasses_neutral|cafeman_neutral|curly_neutral,note_folded|kod:flag_badges,new:bg_hostel_reception,Yazını deyən adama vermək: adamlar səhnədə görünməlidir
+u3d3a_c10,U3,d3,1,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u3d3a_c11,U3,d3,2,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u3d3a_c12,U3,d3,3,R1,R1.cavabsiz,yungul,,,,Çatda cavabsız mesajı tapmaq: messencer
+u3d3b_c03,U3,d3,4,W1,W1.forma,sekilsiz,,,,"Forma doldurmaq: sahələr və klaviatura, şəkil kömək etmir"
+u3d3b_c05,U3,d3,5,L1,L1.kime,sahne,glasses_talk,new:name_badge,new:bg_language_club,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u3d3b_c07,U3,d3,6,S1,S1.novbe,yungul,glasses_talk,kod:flag_badges,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u3d3b_c14,U3,d3,7,R1,R1.hara,sahne,,kod:flag_badges,new:bg_language_club,Əşya və ya yer şəkildə seçilir
+u3d3a_c09,U3,d3,8,S1,S1.ozun,yungul,glasses_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u3d3b_c15,U3,d3,1,R1,R1.hara,sekilsiz,,,,Yalnız mətn kartları və sahələr: adam lazım deyil
+u3d3b_c16,U3,d3,2,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u3d3b_c09,U3,d3,3,S1,S1.novbe,yungul,glasses_talk,kod:flag_badges,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u3d3b_c17,U3,d3,4,L1,L1.tap,yungul,glasses_talk,kod:flag_badges,,"Lazım olan kartı seçmək: ikon kartları, kiçik avatar"
+u3d3b_c11,U3,d3,5,W1,W1.forma,sekilsiz,,,,"Forma doldurmaq: sahələr və klaviatura, şəkil kömək etmir"
+u3d3b_c12,U3,d3,6,S1,S1.cavab,yungul,glasses_talk,new:passport,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u3d3b_c13,U3,d3,7,R1,R1.kime,sahne,glasses_neutral|bun_neutral|curly_neutral,note_folded|kod:flag_badges,new:bg_language_club,Yazını deyən adama vermək: adamlar səhnədə görünməlidir
+u3d4_c03,U3,d4,1,L1,L1.tap,sahne,bun_talk,kod:flag_badges,kod:CountryMap,Xəritədə yer seçilir: xəritə əsas şəkildir
+u3d4_c05,U3,d4,2,S1,S1.cavab,yungul,bun_talk,new:passport|kod:flag_badges,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u3d4_c14,U3,d4,3,R1,R1.kime,yungul,,tea_cup,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u3d4_c15,U3,d4,4,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u3d4_c16,U3,d4,5,S1,S1.cavab,yungul,bun_talk,new:passport,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u3d4_c07,U3,d4,1,S3,S3.budaq,yungul,bun_talk,kod:flag_badges,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+u3d4_c09,U3,d4,2,L1,L1.tap,sahne,lamir_talk|bun_talk,kod:flag_badges,kod:CountryMap,Xəritədə yer seçilir: xəritə əsas şəkildir
+u3d4_c10,U3,d4,3,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u3d4_c11,U3,d4,4,W1,W1.ilk,yungul,,tea_cup|kod:flag_badges,,Messencer görünüşü: kiçik avatar kifayətdir
+u3d4_c12,U3,d4,5,S2,S2.sec,sahne,bun_talk,backpack|new:metro_card,new:bg_train,Masa üstü: əşya seçimi şəkildə görünür
+u3d4_c13,U3,d4,6,R1,R1.kime,yungul,lamir_neutral,kod:flag_badges,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u3d5a_c03,U3,d5,1,L1,L1.tap,sahne,cafeman_talk|curly_neutral|glasses_neutral,,,Video zəngdə bir neçə adam: adam şəkildə seçilir
+u3d5a_c05,U3,d5,2,R1,R1.kime,yungul,,,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u3d5a_c07,U3,d5,3,R1,R1.hara,sahne,ilora_smile|cafeman_neutral|glasses_neutral,,,Video zəngdə bir neçə adam: adam şəkildə seçilir
+u3d5a_c08,U3,d5,4,S1,S1.sekil,yungul,ilora_smile,,,Telefon və ya video zəng: kiçik pəncərə
+u3d5a_c10,U3,d5,5,W1,W1.xeber,yungul,lamir_neutral,,,Çatda xəbər ötürmək: messencer kifayətdir
+u3d5a_c11,U3,d5,6,S1,S1.otur,sahne,lamir_talk|bun_talk,,new:bg_train,İki-üç adam və hərəkət birlikdə görünməlidir
+u3d5a_c12,U3,d5,7,L1,L1.kime,sahne,glasses_talk,keys|new:passport|kod:flag_badges,new:bg_hostel_reception,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u3d5b_c03,U3,d5,1,L1,L1.kime,sahne,ilora_listen|lamir_listen|cafeman_talk,new:name_badge,bg_kitchen_table,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u3d5b_c04,U3,d5,2,S2,S2.sec,yungul,glasses_talk,kod:flag_badges,,Telefon və ya video zəng: kiçik pəncərə
+u3d5b_c14,U3,d5,3,R1,R1.kime,yungul,,,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u3d5b_c06,U3,d5,4,W1,W1.ilk,yungul,,kod:flag_badges,,Messencer görünüşü: kiçik avatar kifayətdir
+u3d5b_c15,U3,d5,5,R1,R1.cavabsiz,yungul,,,,Çatda cavabsız mesajı tapmaq: messencer
+u3d5b_c08,U3,d5,1,S3,S3.budaq,yungul,glasses_talk,kod:flag_badges,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+u3d5b_c10,U3,d5,2,R1,R1.hara,yungul,ilora_neutral,kod:flag_badges,,"Söz mətndən gəlir, şəkil yalnız kiçik kartdır"
+u3d5b_c11,U3,d5,3,S1,S1.cavab,yungul,glasses_talk,,,Telefon və ya video zəng: kiçik pəncərə
+u3d5b_c12,U3,d5,4,W1,W1.cavab,yungul,,new:passport,,Messencer görünüşü: kiçik avatar kifayətdir
+u3d5b_c13,U3,d5,5,W1,W1.iki,yungul,,new:passport,,Messencer görünüşü: kiçik avatar kifayətdir
+u3d6_c03,U3,d6,1,L1,L1.tap,yungul,bun_talk,new:cake|new:name_badge|new:passport,,"Lazım olan kartı seçmək: ikon kartları, kiçik avatar"
+u3d6_c05,U3,d6,2,S1,S1.cavab,yungul,bun_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u3d6_c15,U3,d6,3,S2,S2.sec,sahne,bun_talk,pushpin,new:map_club_wall,Xəritədə yer seçilir: xəritə əsas şəkildir
+u3d6_c14,U3,d6,4,R1,R1.kime,sahne,glasses_neutral|bun_neutral|cafeman_neutral|curly_neutral,note_folded|new:metro_card,bg_cafe_table,Yazını deyən adama vermək: adamlar səhnədə görünməlidir
+u3d6_c16,U3,d6,5,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u3d6_c07,U3,d6,1,R1,R1.hara,sahne,,note_folded|pushpin|kod:flag_badges,new:map_club_wall,Xəritədə yer seçilir: xəritə əsas şəkildir
+u3d6_c09,U3,d6,2,W1,W1.cavab,yungul,,kod:flag_badges,,Messencer görünüşü: kiçik avatar kifayətdir
+u3d6_c11,U3,d6,3,L1,L1.tap,sahne,bun_talk,kod:flag_badges|new:bus,kod:CountryMap,Xəritədə yer seçilir: xəritə əsas şəkildir
+u3d6_c12,U3,d6,4,S1,S1.ozun,yungul,bun_talk,new:bus,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u3d6_c13,U3,d6,5,W1,W1.iki,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u3d7_c03,U3,d7,1,L1,L1.tap,yungul,glasses_talk,new:passport|kod:flag_badges,,"Lazım olan kartı seçmək: ikon kartları, kiçik avatar"
+u3d7_c05,U3,d7,2,W1,W1.ilk,yungul,,kod:flag_badges,,Messencer görünüşü: kiçik avatar kifayətdir
+u3d7_c07,U3,d7,3,R1,R1.cavabsiz,yungul,,,,Çatda cavabsız mesajı tapmaq: messencer
+u3d7_c14,U3,d7,4,S1,S1.cavab,yungul,glasses_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u3d7_c15,U3,d7,1,S1,S1.novbe,yungul,glasses_talk,kod:flag_badges,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u3d7_c09,U3,d7,2,S1,S1.ozun,yungul,glasses_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u3d7_c16,U3,d7,3,L1,L1.tap,yungul,glasses_talk,new:name_badge,,"Lazım olan kartı seçmək: ikon kartları, kiçik avatar"
+u3d7_c11,U3,d7,4,W1,W1.qaralama,sekilsiz,,,,Qaralamada səhvi düzəltmək: yazı məşqidir
+u3d7_c17,U3,d7,5,L1,L1.kime,sahne,ilora_talk|lamir_talk|glasses_talk,kod:flag_badges,new:bg_language_club,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u3d7_c12,U3,d7,6,W1,W1.cavab,yungul,,kod:flag_badges,,Messencer görünüşü: kiçik avatar kifayətdir
+u3d7_c13,U3,d7,7,R1,R1.kime,yungul,lamir_neutral,kod:flag_badges,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u3d8_c03,U3,d8,1,L1,L1.tap,sahne,bun_talk,new:passport|kod:flag_badges,kod:CountryMap,Xəritədə yer seçilir: xəritə əsas şəkildir
+u3d8_c04,U3,d8,2,S1,S1.ozun,yungul,bun_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u3d8_c05,U3,d8,3,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u3d8_c06,U3,d8,4,R1,R1.kime,yungul,,kod:flag_badges,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u3d8_c07,U3,d8,5,W1,W1.sekil,yungul,,,,"Şəkil altı, amma kim olduğu mətndədir: kiçik şəkil"
+u3d8_c08,U3,d8,6,S2,S2.sec,sahne,glasses_talk|bun_neutral,kod:flag_badges,bg_party_room,İki-üç adam və hərəkət birlikdə görünməlidir
+u3d8_c09,U3,d8,7,S1,S1.cavab,yungul,cafeman_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u3d8_c10,U3,d8,8,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u3d8_c11,U3,d8,9,R1,R1.cavabsiz,yungul,,,,Çatda cavabsız mesajı tapmaq: messencer
+u3d8_c12,U3,d8,10,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u3d8_c13,U3,d8,11,S1,S1.novbe,yungul,bun_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u3d8_c14,U3,d8,12,R1,R1.hara,sekilsiz,,,,Yalnız mətn kartları və sahələr: adam lazım deyil
+u3x_c02,U3,exam,1,S1,S1.ozun,yungul,glasses_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u3x_c03,U3,exam,2,L1,L1.tap,sahne,glasses_talk,kod:flag_badges,kod:CountryMap,Xəritədə yer seçilir: xəritə əsas şəkildir
+u3x_c04,U3,exam,3,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u3x_c05,U3,exam,4,W1,W1.forma,sekilsiz,,,,"Forma doldurmaq: sahələr və klaviatura, şəkil kömək etmir"
+u3x_c06,U3,exam,5,R1,R1.kime,sahne,glasses_neutral|bun_neutral|cafeman_neutral|curly_neutral,new:name_badge|new:passport|kod:flag_badges,new:bg_language_club,Yazını deyən adama vermək: adamlar səhnədə görünməlidir
+u3x_c07,U3,exam,6,S1,S1.cavab,yungul,glasses_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u3x_c08,U3,exam,7,R1,R1.hara,sahne,curly_neutral|cafeman_neutral|glasses_neutral|bun_neutral,kod:flag_badges,,Video zəngdə bir neçə adam: adam şəkildə seçilir
+u3x_c09,U3,exam,8,S2,S2.sec,sahne,glasses_talk|bun_neutral,kod:flag_badges,bg_party_room,İki-üç adam və hərəkət birlikdə görünməlidir
+u3x_c10,U3,exam,9,W1,W1.cavab,yungul,,,,Messencer görünüşü: kiçik avatar kifayətdir
+u3x_c11,U3,exam,10,L1,L1.tap,sahne,glasses_talk,new:city_landmarks,kod:CountryMap,Xəritədə yer seçilir: xəritə əsas şəkildir
+u3x_c12,U3,exam,11,S1,S1.ozun,yungul,glasses_talk,kod:flag_badges,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u3x_c13,U3,exam,12,W1,W1.ilk,yungul,,kod:flag_badges,,Messencer görünüşü: kiçik avatar kifayətdir
+u3x_c14,U3,exam,13,R1,R1.hara,sahne,lamir_listen,kod:flag_badges,new:map_club_wall,Xəritədə yer seçilir: xəritə əsas şəkildir
+u4d1_c03,U4,d1,1,L1,L1.tap,sahne,glasses_talk|cafeman_neutral,,new:bg_home_door,Bir neçə adam: kimin danışdığını görmək lazımdır
+u4d1_c05,U4,d1,2,L1,L1.qeyd,yungul,glasses_talk,,,"Diktə, amma şəkil kartı mənanı göstərir: kiçik şəkil"
+u4d1_c16,U4,d1,3,R1,R1.hara,sahne,,note_folded|new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d1_c07,U4,d1,4,W1,W1.ilk,yungul,tessa_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+u4d1_c15,U4,d1,5,S1,S1.novbe,sahne,glasses_talk|curly_neutral,,,İki-üç adam və hərəkət birlikdə görünməlidir
+u4d1_c09,U4,d1,1,S2,S2.sec,sahne,glasses_talk|bun_neutral,new:name_badge,bg_course_morning,İki-üç adam və hərəkət birlikdə görünməlidir
+u4d1_c10,U4,d1,2,R1,R1.cavabsiz,yungul,,,,Çatda cavabsız mesajı tapmaq: messencer
+u4d1_c17,U4,d1,3,L1,L1.tap,sahne,bun_talk|cafeman_neutral|glasses_neutral,new:coat|new:cake,new:bg_home_door,Bir neçə adam: kimin danışdığını görmək lazımdır
+u4d1_c12,U4,d1,4,W1,W1.cavab,yungul,lamir_neutral|tessa_neutral,new:name_badge|new:family_photos,,Messencer görünüşü: kiçik avatar kifayətdir
+u4d1_c13,U4,d1,5,S1,S1.basla,sahne,tessa_talk,,new:bg_home_door,Nə deyəcəyini hərəkət və yer göstərir
+u4d1_c14,U4,d1,6,R1,R1.kime,sahne,ilora_smile|lamir_talk|curly_neutral,,new:bg_home_door,Balonu deyən adama aparmaq: adamlar şəkildə görünməlidir
+u4d2a_c03,U4,d2,1,L1,L1.tap,sahne,bun_talk,phone|new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d2a_c05,U4,d2,2,W1,W1.cavab,yungul,tessa_neutral,new:family_photos,,Messencer görünüşü: kiçik avatar kifayətdir
+u4d2a_c14,U4,d2,3,S1,S1.cavab,yungul,lamir_talk,phone|new:family_photos,,"Söz mətndən gəlir, şəkil yalnız kiçik kartdır"
+u4d2a_c07,U4,d2,4,S1,S1.novbe,yungul,ilora_talk,new:family_photos,,"Söz mətndən gəlir, şəkil yalnız kiçik kartdır"
+u4d2a_c16,U4,d2,5,W1,W1.sekil,yungul,,new:family_photos,,"Şəkil altı, amma kim olduğu mətndədir: kiçik şəkil"
+u4d2a_c09,U4,d2,6,R1,R1.kime,sahne,,note_folded|new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d2a_c15,U4,d2,1,L1,L1.qeyd,yungul,bun_talk,note_folded|new:family_photos,,"Diktə, amma şəkil kartı mənanı göstərir: kiçik şəkil"
+u4d2a_c11,U4,d2,2,W1,W1.qaralama,sekilsiz,,,,Qaralamada səhvi düzəltmək: yazı məşqidir
+u4d2a_c12,U4,d2,3,S1,S1.cavab,yungul,cafeman_talk,phone,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u4d2a_c13,U4,d2,4,R1,R1.kime,sahne,ilora_listen|tessa_listen,new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d2b_c03,U4,d2,5,L1,L1.tap,sahne,bun_talk,pushpin|new:family_photos,kod:CountryMap,Xəritədə yer seçilir: xəritə əsas şəkildir
+u4d2b_c05,U4,d2,6,L1,L1.qeyd,yungul,bun_talk,note_folded|new:family_photos,,"Diktə, amma şəkil kartı mənanı göstərir: kiçik şəkil"
+u4d2b_c07,U4,d2,7,W1,W1.sesli,yungul,bun_talk,,,Səsli mesaj: messencer və kiçik avatar
+u4d2b_c12,U4,d2,1,S1,S1.ozun,yungul,bun_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u4d2b_c16,U4,d2,2,R1,R1.kime,sahne,tessa_listen,new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d2b_c17,U4,d2,3,S1,S1.cavab,yungul,curly_talk,phone|new:family_photos,,"Söz mətndən gəlir, şəkil yalnız kiçik kartdır"
+u4d2b_drag,U4,d2,4,L1,L1.hazirla,sahne,bun_talk,new:family_photos,,Sini və ya masa: əşyalar real şəkil kimi qoyulur
+u4d2b_c15,U4,d2,5,W1,W1.sekil,yungul,tessa_neutral,new:family_photos,,"Şəkil altı, amma kim olduğu mətndədir: kiçik şəkil"
+u4d2b_c11,U4,d2,6,S1,S1.novbe,yungul,tessa_talk,new:family_photos,,"Söz mətndən gəlir, şəkil yalnız kiçik kartdır"
+u4d2b_c14,U4,d2,7,R1,R1.hara,sahne,tessa_listen,new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d3_c03,U4,d3,1,L1,L1.kime,sahne,glasses_talk,phone|new:family_photos,bg_kitchen_table,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u4d3_c05,U4,d3,2,W1,W1.sekil,yungul,,new:family_photos,,"Şəkil altı, amma kim olduğu mətndədir: kiçik şəkil"
+u4d3_c07,U4,d3,3,R1,R1.hara,sahne,,new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d3_c09,U4,d3,4,S1,S1.cavab,yungul,bun_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u4d3_c14,U4,d3,1,L1,L1.tap,sahne,cafeman_talk,new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d3_c13,U4,d3,2,W1,W1.cavab,yungul,tessa_neutral,new:family_photos,,Messencer görünüşü: kiçik avatar kifayətdir
+u4d3_c15,U4,d3,3,S1,S1.cavab,yungul,bun_talk,phone|new:family_photos,,"Söz mətndən gəlir, şəkil yalnız kiçik kartdır"
+u4d3_c16,U4,d3,4,R1,R1.kime,sahne,,note_folded|new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d3_drag,U4,d3,5,L1,L1.kime,sahne,tessa_talk,new:name_badge|new:family_photos,bg_kitchen_table,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u4d4_c03,U4,d4,1,R1,R1.hara,sahne,,note_folded|new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d4_c16,U4,d4,2,L1,L1.tap,sahne,bun_talk,phone|new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d4_c05,U4,d4,3,W1,W1.cavab,yungul,tessa_neutral,new:family_photos,,Messencer görünüşü: kiçik avatar kifayətdir
+u4d4_c07,U4,d4,4,R1,R1.cavabsiz,yungul,,new:family_photos,,Çatda cavabsız mesajı tapmaq: messencer
+u4d4_c15,U4,d4,5,S1,S1.cavab,yungul,ilora_talk,phone|new:family_photos,,"Söz mətndən gəlir, şəkil yalnız kiçik kartdır"
+u4d4_c09,U4,d4,1,S1,S1.cavab,yungul,glasses_talk,new:family_photos,,Telefon və ya video zəng: kiçik pəncərə
+u4d4_c17,U4,d4,2,W1,W1.cavab,yungul,tessa_neutral,new:family_photos,,Messencer görünüşü: kiçik avatar kifayətdir
+u4d4_c11,U4,d4,3,S2,S2.sec,sahne,ilora_talk,new:family_photos,,Masa üstü: əşya seçimi şəkildə görünür
+u4d4_c12,U4,d4,4,L1,L1.ferq,sahne,bun_talk,new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d4_c13,U4,d4,5,W1,W1.sesli,yungul,lamir_talk,new:family_photos,,Səsli mesaj: messencer və kiçik avatar
+u4d4_c14,U4,d4,6,R1,R1.son,sahne,lamir_listen|tessa_listen,new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d5_c03,U4,d5,1,R1,R1.kime,sahne,ilora_talk|glasses_talk|cafeman_talk,new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d5_c05,U4,d5,2,L1,L1.tap,sahne,ilora_talk|tessa_talk,new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d5_c14,U4,d5,3,W1,W1.cavab,yungul,tessa_neutral,new:family_photos,,Messencer görünüşü: kiçik avatar kifayətdir
+u4d5_c15,U4,d5,4,S1,S1.sekil,yungul,glasses_talk,phone|new:family_photos,,"Söz mətndən gəlir, şəkil yalnız kiçik kartdır"
+u4d5_c16,U4,d5,5,W1,W1.sesli,yungul,glasses_talk,,,Səsli mesaj: messencer və kiçik avatar
+u4d5_c07,U4,d5,1,W1,W1.cavab,yungul,tessa_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+u4d5_c09,U4,d5,2,S2,S2.sec,yungul,glasses_talk,,,Seçim yalnız mətn kartıdır: kiçik avatar
+u4d5_c10,U4,d5,3,S1,S1.ozun,yungul,glasses_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u4d5_c11,U4,d5,4,R1,R1.kime,yungul,ilora_talk|lamir_talk|glasses_talk,new:family_photos,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u4d5_c12,U4,d5,5,W1,W1.iki,yungul,tessa_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+u4d5_c13,U4,d5,6,S1,S1.ozun,yungul,glasses_talk,,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u4d6_c03,U4,d6,1,R1,R1.kime,sahne,ilora_talk|lamir_talk|glasses_talk|new:grandpa,new:cake|new:family_photos,bg_party_room,Balonu deyən adama aparmaq: adamlar şəkildə görünməlidir
+u4d6_c05,U4,d6,2,L1,L1.tap,sahne,cafeman_talk,new:family_photos,bg_party_room,Əşya və ya yer şəkildə seçilir
+u4d6_c14,U4,d6,3,W1,W1.cavab,yungul,,new:family_photos,,Messencer görünüşü: kiçik avatar kifayətdir
+u4d6_c17,U4,d6,4,R1,R1.hara,sahne,,new:cake|new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d6_c16,U4,d6,5,L1,L1.ferq,sahne,curly_talk,new:cake,bg_party_room,Əşya və ya yer şəkildə seçilir
+u4d6_c15,U4,d6,6,S2,S2.qeyd,yungul,bun_talk,new:family_photos,,Bir tərəf-müqabil və qeyd vərəqi: kiçik avatar
+u4d6_c07,U4,d6,1,L1,L1.qeyd,yungul,cafeman_talk,new:cake,,"Diktə, amma şəkil kartı mənanı göstərir: kiçik şəkil"
+u4d6_c09,U4,d6,2,S2,S2.sec,sahne,glasses_talk,new:cake|new:family_photos,bg_party_room,Masa üstü: əşya seçimi şəkildə görünür
+u4d6_c10,U4,d6,3,S1,S1.cavab,yungul,bun_talk,phone|new:cake|new:family_photos,,"Söz mətndən gəlir, şəkil yalnız kiçik kartdır"
+u4d6_profile,U4,d6,4,L1,L1.kime,sahne,bun_talk,new:cake|new:family_photos,bg_party_room,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u4d6_c11,U4,d6,5,S1,S1.cavab,yungul,bun_talk,new:family_photos,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u4d6_c12,U4,d6,6,W1,W1.forma,sekilsiz,,,,"Forma doldurmaq: sahələr və klaviatura, şəkil kömək etmir"
+u4d6_c13,U4,d6,7,W1,W1.cavab,yungul,tessa_neutral,new:family_photos,,Messencer görünüşü: kiçik avatar kifayətdir
+u4d7_c03,U4,d7,1,L1,L1.tap,sahne,bun_talk,new:city_landmarks|new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d7_c15,U4,d7,2,S1,S1.cavab,yungul,bun_talk,new:job_items|new:family_photos,,"Söz mətndən gəlir, şəkil yalnız kiçik kartdır"
+u4d7_c05,U4,d7,3,R1,R1.kime,sahne,tessa_listen,new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d7_c07,U4,d7,4,W1,W1.sekil,sahne,,new:job_items|new:family_photos,,Şəkil altı: iş və ya adam yalnız şəkildə görünür
+u4d7_c09,U4,d7,1,R1,R1.son,yungul,tessa_neutral,backpack|new:job_items|new:family_photos,,Çat yazışması oxunur: messencer kifayətdir
+u4d7_c11,U4,d7,2,S1,S1.cavab,yungul,cafeman_talk,new:job_items|new:family_photos,,"Söz mətndən gəlir, şəkil yalnız kiçik kartdır"
+u4d7_profile,U4,d7,3,L1,L1.qeyd,yungul,glasses_talk,new:job_items|new:family_photos,,"Diktə, amma şəkil kartı mənanı göstərir: kiçik şəkil"
+u4d7_c13,U4,d7,4,S3,S3.budaq,yungul,glasses_talk,new:job_items|new:family_photos,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+u4d7_c14,U4,d7,5,W1,W1.iki,yungul,tessa_neutral,new:job_items|new:family_photos,,Messencer görünüşü: kiçik avatar kifayətdir
+u4d8_c03,U4,d8,1,L1,L1.tap,sahne,bun_talk,backpack|new:cake|new:name_badge|new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d8_c04,U4,d8,2,S1,S1.cavab,yungul,curly_talk,new:family_photos,,Telefon və ya video zəng: kiçik pəncərə
+u4d8_c05,U4,d8,3,L1,L1.qeyd,yungul,bun_talk,new:name_badge|new:family_photos,,"Diktə, amma şəkil kartı mənanı göstərir: kiçik şəkil"
+u4d8_c06,U4,d8,4,R1,R1.kime,sahne,,note_folded|new:book|new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4d8_c07,U4,d8,5,S1,S1.novbe,yungul,lamir_talk|tessa_talk,new:name_badge|new:family_photos,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u4d8_c08,U4,d8,6,S1,S1.cavab,yungul,bun_talk,new:cake|new:family_photos,,"Söz mətndən gəlir, şəkil yalnız kiçik kartdır"
+u4d8_c09,U4,d8,7,W1,W1.cavab,yungul,tessa_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+u4d8_c10,U4,d8,8,L1,L1.qeyd,yungul,bun_talk,new:family_photos,,"Diktə, amma şəkil kartı mənanı göstərir: kiçik şəkil"
+u4d8_c11,U4,d8,9,R1,R1.cavabsiz,yungul,tessa_neutral,,,Çatda cavabsız mesajı tapmaq: messencer
+u4d8_c12,U4,d8,10,S3,S3.budaq,yungul,bun_talk,new:cake|new:family_photos,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+u4d8_c13,U4,d8,11,W1,W1.sekil,sahne,,new:name_badge|new:job_items|new:family_photos,,Şəkil altı: iş və ya adam yalnız şəkildə görünür
+u4d8_c14,U4,d8,12,S1,S1.cavab,yungul,bun_talk,new:job_items|new:family_photos,,"Söz mətndən gəlir, şəkil yalnız kiçik kartdır"
+u4x_c02,U4,exam,1,S1,S1.basla,sahne,glasses_talk|bun_neutral,,new:bg_street,İki-üç adam və hərəkət birlikdə görünməlidir
+u4x_c04,U4,exam,2,L1,L1.tap,sahne,glasses_talk,new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4x_c05,U4,exam,3,L1,L1.qeyd,yungul,cafeman_talk,new:family_photos,,"Diktə, amma şəkil kartı mənanı göstərir: kiçik şəkil"
+u4x_c06,U4,exam,4,W1,W1.cavab,yungul,tessa_neutral,new:family_photos,,Messencer görünüşü: kiçik avatar kifayətdir
+u4x_c07,U4,exam,5,S1,S1.cavab,yungul,cafeman_talk,new:family_photos,,Telefon və ya video zəng: kiçik pəncərə
+u4x_c08,U4,exam,6,R1,R1.cavabsiz,yungul,tessa_neutral,new:family_photos,,Çatda cavabsız mesajı tapmaq: messencer
+u4x_c09,U4,exam,7,W1,W1.cavab,yungul,tessa_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+u4x_c10,U4,exam,8,S1,S1.cavab,yungul,glasses_talk,new:job_items|new:family_photos,,Telefon və ya video zəng: kiçik pəncərə
+u4x_c11,U4,exam,9,W1,W1.iki,yungul,tessa_neutral,backpack|new:book|new:job_items,,Messencer görünüşü: kiçik avatar kifayətdir
+u4x_c12,U4,exam,10,S2,S2.sec,yungul,cafeman_talk,new:family_photos,,Seçim yalnız mətn kartıdır: kiçik avatar
+u4x_profile,U4,exam,11,L1,L1.qeyd,yungul,glasses_talk,new:book|new:job_items|new:family_photos,,"Diktə, amma şəkil kartı mənanı göstərir: kiçik şəkil"
+u4x_c13,U4,exam,12,W1,W1.sekil,yungul,tessa_neutral,new:family_photos,,"Şəkil altı, amma kim olduğu mətndədir: kiçik şəkil"
+u4x_c14,U4,exam,13,R1,R1.hara,sahne,,note_folded|new:family_photos,,Albom səhifəsi: şəkillər toxunuş hədəfidir
+u4x_c15,U4,exam,14,R1,R1.kime,sahne,tessa_listen|new:child,,,Komiks kadrları: balon şəklə aparılır
+u5d1_c03,U5,d1,1,L1,L1.tap,sahne,tessa_talk|ilora_listen|glasses_talk|cafeman_talk,,,Bir neçə adam: kimin danışdığını görmək lazımdır
+u5d1_c05,U5,d1,2,R1,R1.hara,sahne,tessa_listen,keys|phone|backpack|note_folded|new:pen,kod:DrawnScene_table,Əşya və ya yer şəkildə seçilir
+u5d1_c06,U5,d1,3,S1,S1.novbe,sahne,tessa_talk|new:pose_hold_item,backpack|new:pen,,Cavab görünən əşyadan asılıdır
+u5d1_c07,U5,d1,4,W1,W1.cavab,yungul,ilora_neutral|lamir_neutral,keys|new:pen,,Messencer görünüşü: kiçik avatar kifayətdir
+u5d1_c08,U5,d1,5,W1,W1.ilk,yungul,lamir_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+u5d1_c09,U5,d1,6,S1,S1.cavab,sahne,tessa_talk|new:pose_hold_item,phone,,Cavab görünən əşyadan asılıdır
+u5d1_c10,U5,d1,7,R1,R1.cavabsiz,yungul,ilora_neutral,keys|backpack,,Çatda cavabsız mesajı tapmaq: messencer
+u5d1_c21,U5,d1,1,S2,S2.sec,sahne,ilora_talk,keys|backpack|note_folded|new:pen,,Masa üstü: əşya seçimi şəkildə görünür
+u5d1_c23,U5,d1,2,W1,W1.qaralama,sekilsiz,,,,Qaralamada səhvi düzəltmək: yazı məşqidir
+u5d1_c24,U5,d1,3,R1,R1.kime,sahne,ilora_listen|glasses_neutral|cafeman_neutral,,kod:DrawnScene_shelf,Rəfdəki əşyalar rəng və növə görə seçilir
+u5d1_c25,U5,d1,4,S1,S1.novbe,sahne,ilora_talk|tessa_talk,umbrella|new:book,kod:DrawnScene_shelf,Əşyanın yeri otaqda görünməlidir
+u5d1_c26,U5,d1,5,L1,L1.qeyd,sekilsiz,,,,"Diktə: rəqəm və ya hərf lövhəsi, şəkil kömək etmir"
+u5d1_c27,U5,d1,6,W1,W1.cavab,yungul,lamir_neutral,tea_cup,,Messencer görünüşü: kiçik avatar kifayətdir
+u5d1_c29,U5,d1,7,L1,L1.tap,sahne,tessa_talk|ilora_talk,new:pen|new:book,kod:DrawnScene_table,Əşya və ya yer şəkildə seçilir
+u5d1_c28,U5,d1,8,S1,S1.sekil,sahne,tessa_talk,,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
+u5d2_c03,U5,d2,1,L1,L1.tap,sahne,tessa_talk|ilora_talk,tea_cup|umbrella,bg_cafe_table,Əşya və ya yer şəkildə seçilir
+u5d2_c04,U5,d2,2,S2,S2.sec,sahne,ilora_talk,tea_cup|umbrella|new:pen|new:book,bg_cafe_table,Masa üstü: əşya seçimi şəkildə görünür
+u5d2_c05,U5,d2,3,S1,S1.cavab,sahne,ilora_talk,new:laptop,bg_cafe_table,Cavab görünən əşyadan asılıdır
+u5d2_c08,U5,d2,4,L1,L1.kime,sahne,tessa_talk|ilora_talk,backpack|notebook,bg_cafe_table,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u5d2_c09,U5,d2,5,S1,S1.cavab,yungul,tessa_talk,tea_cup,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u5d2_c10,U5,d2,6,W1,W1.cavab,yungul,ilora_neutral,new:wallet,,Messencer görünüşü: kiçik avatar kifayətdir
+u5d2_c11,U5,d2,7,R1,R1.cavabsiz,yungul,,,,Çatda cavabsız mesajı tapmaq: messencer
+u5d2_c12,U5,d2,8,W1,W1.sekil,yungul,lamir_neutral,new:laptop,,"Şəkil altı, amma kim olduğu mətndədir: kiçik şəkil"
+u5d3_c02,U5,d3,1,R1,R1.kime,yungul,ilora_neutral,,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u5d3_c04,U5,d3,2,L1,L1.tap,sahne,ilora_think,tea_cup|keys|phone|new:pen,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
+u5d3_c06,U5,d3,3,R1,R1.hara,sahne,lamir_listen,new:book,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
+u5d3_c08,U5,d3,4,L1,L1.tap,sahne,lamir_talk|ilora_talk,backpack,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
+u5d3_c09,U5,d3,5,S1,S1.sekil,sahne,ilora_think,tea_cup,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
+u5d3_c10,U5,d3,6,W1,W1.cavab,yungul,lamir_neutral,umbrella,,Messencer görünüşü: kiçik avatar kifayətdir
+u5d3_c11,U5,d3,7,S2,S2.sec,sahne,tessa_talk,phone,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
+u5d3_c21,U5,d3,1,S1,S1.cavab,sahne,ilora_think,tea_cup,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
+u5d3_c23,U5,d3,2,L1,L1.ferq,sahne,tessa_talk|ilora_talk,notebook|new:box,,Əşya və ya yer şəkildə seçilir
+u5d3_c24,U5,d3,3,S1,S1.basla,sahne,ilora_thanks,keys,kod:DrawnScene_room,Nə deyəcəyini hərəkət və yer göstərir
+u5d3_c25,U5,d3,4,L1,L1.tap,sahne,ilora_think|tessa_talk,phone|new:box,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
+u5d3_c26,U5,d3,5,R1,R1.son,sahne,lamir_listen,backpack|new:laptop,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
+u5d3_c27,U5,d3,6,W1,W1.cavab,yungul,ilora_neutral|lamir_neutral,backpack|new:wallet,,Messencer görünüşü: kiçik avatar kifayətdir
+u5d3_c28,U5,d3,7,S1,S1.cavab,sahne,ilora_thanks,backpack,kod:DrawnScene_room,Nə deyəcəyini hərəkət və yer göstərir
+u5d4_c03,U5,d4,1,L1,L1.tap,sahne,ilora_think,keys|phone|backpack,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
+u5d4_c04,U5,d4,2,S2,S2.sec,sahne,bun_talk,keys,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
+u5d4_c05,U5,d4,3,R1,R1.kime,yungul,,keys|backpack|new:shoes,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u5d4_c06,U5,d4,4,L1,L1.tap,sahne,lamir_think|bun_talk,new:shoes,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
+u5d4_c07,U5,d4,5,W1,W1.qaralama,sekilsiz,,,,Qaralamada səhvi düzəltmək: yazı məşqidir
+u5d4_c08,U5,d4,6,W1,W1.cavab,yungul,tessa_neutral,new:pen,,Messencer görünüşü: kiçik avatar kifayətdir
+u5d4_c09,U5,d4,7,S1,S1.basla,sahne,bun_talk|new:pose_search_pockets,backpack,new:bg_home_door,Nə deyəcəyini hərəkət və yer göstərir
+u5d4_c10,U5,d4,8,S3,S3.baslat,yungul,ilora_talk,keys,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+u5d4_c22,U5,d4,1,S1,S1.novbe,yungul,lamir_talk|ilora_think,keys|backpack|new:pen,,"Söz mətndən gəlir, şəkil yalnız kiçik kartdır"
+u5d4_c23,U5,d4,2,R1,R1.hara,sahne,ilora_listen|lamir_listen,new:shoes|new:coat,,Əşya və ya yer şəkildə seçilir
+u5d4_c24,U5,d4,3,L1,L1.tap,sahne,ilora_think|lamir_talk,backpack|new:pen,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
+u5d4_c26,U5,d4,4,S1,S1.cavab,sahne,ilora_thanks,new:glasses_item,kod:DrawnScene_room,Nə deyəcəyini hərəkət və yer göstərir
+u5d4_c27,U5,d4,5,R1,R1.cavabsiz,yungul,,,,Çatda cavabsız mesajı tapmaq: messencer
+u5d4_c28,U5,d4,6,W1,W1.cavab,yungul,lamir_neutral,new:shoes,,Messencer görünüşü: kiçik avatar kifayətdir
+u5d4_c29,U5,d4,7,S1,S1.cavab,yungul,tessa_think,backpack|new:book,,"Söz mətndən gəlir, şəkil yalnız kiçik kartdır"
+u5d5_c03,U5,d5,1,L1,L1.tap,sahne,glasses_talk,backpack,kod:DrawnScene_shelf,Rəfdəki əşyalar rəng və növə görə seçilir
+u5d5_c05,U5,d5,2,S1,S1.cavab,sahne,ilora_talk,tea_cup,bg_cafe_table,Cavab görünən əşyadan asılıdır
+u5d5_c06,U5,d5,3,R1,R1.hara,sahne,tessa_listen,tea_cup|backpack,kod:DrawnScene_shelf,Rəfdəki əşyalar rəng və növə görə seçilir
+u5d5_c07,U5,d5,4,W1,W1.cavab,yungul,tessa_neutral,umbrella,,Messencer görünüşü: kiçik avatar kifayətdir
+u5d5_c08,U5,d5,5,S2,S2.sec,sahne,glasses_talk,phone,kod:DrawnScene_shelf,Rəfdəki əşyalar rəng və növə görə seçilir
+u5d5_c09,U5,d5,6,L1,L1.tap,sahne,ilora_talk|glasses_talk,umbrella|backpack,kod:DrawnScene_shelf,Rəfdəki əşyalar rəng və növə görə seçilir
+u5d5_c10,U5,d5,7,W1,W1.cavab,yungul,lamir_neutral,tea_cup,,Messencer görünüşü: kiçik avatar kifayətdir
+u5d5_c21,U5,d5,1,S1,S1.ozun,yungul,ilora_talk,backpack,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u5d5_c22,U5,d5,2,R1,R1.hara,sahne,ilora_listen|tessa_listen,umbrella,bg_cafe_table,Əşya və ya yer şəkildə seçilir
+u5d5_c23,U5,d5,3,L1,L1.tap,sahne,tessa_talk|ilora_talk,umbrella,kod:DrawnScene_shelf,Rəfdəki əşyalar rəng və növə görə seçilir
+u5d5_c24,U5,d5,4,W1,W1.sesli,yungul,tessa_talk,tea_cup,,Səsli mesaj: messencer və kiçik avatar
+u5d5_c25,U5,d5,5,R1,R1.kime,sahne,tessa_listen,coffee_black|backpack,kod:DrawnScene_shelf,Rəfdəki əşyalar rəng və növə görə seçilir
+u5d5_c26,U5,d5,6,W1,W1.cavab,yungul,lamir_neutral,umbrella,,Messencer görünüşü: kiçik avatar kifayətdir
+u5d5_c27,U5,d5,7,R1,R1.cavabsiz,yungul,,,,Çatda cavabsız mesajı tapmaq: messencer
+u5d5_c28,U5,d5,8,S1,S1.cavab,sahne,glasses_talk,phone,kod:DrawnScene_shelf,Rəfdəki əşyalar rəng və növə görə seçilir
+u5d6_c04,U5,d6,1,S1,S1.basla,sahne,tessa_talk,backpack|notebook|new:pen|new:book,bg_course_morning,Masa üstü: əşya seçimi şəkildə görünür
+u5d6_c06,U5,d6,2,R1,R1.kime,sahne,ilora_talk|lamir_talk|tessa_listen,new:pen|new:book,bg_course_morning,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u5d6_c08,U5,d6,3,L1,L1.kime,sahne,lamir_thanks|ilora_listen|bun_talk,backpack|notebook|new:pen|new:book,bg_course_morning,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u5d6_c09,U5,d6,4,L1,L1.tap,sahne,ilora_talk|tessa_talk|bun_talk,phone|new:charger,bg_cafe_table,Bir neçə adam: kimin danışdığını görmək lazımdır
+u5d6_c10,U5,d6,5,S1,S1.cavab,sahne,ilora_talk,new:pen,bg_course_morning,Cavab görünən əşyadan asılıdır
+u5d6_c11,U5,d6,6,R1,R1.son,sahne,lamir_puzzled|ilora_talk|tessa_listen,phone|new:charger,bg_course_morning,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u5d6_c12,U5,d6,7,W1,W1.iki,yungul,lamir_neutral,new:book,,Messencer görünüşü: kiçik avatar kifayətdir
+u5d6_c13,U5,d6,8,W1,W1.ilk,yungul,tessa_neutral,new:charger,,Messencer görünüşü: kiçik avatar kifayətdir
+u5d7_c03,U5,d7,1,L1,L1.tap,yungul,tessa_talk,,,"Lazım olan kartı seçmək: ikon kartları, kiçik avatar"
+u5d7_c05,U5,d7,2,W1,W1.cavab,yungul,ilora_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+u5d7_c06,U5,d7,3,R1,R1.hara,sahne,ilora_listen|lamir_listen,,new:map_city,Xəritədə yer seçilir: xəritə əsas şəkildir
+u5d7_c07,U5,d7,4,S1,S1.ozun,yungul,tessa_talk,,,Telefon və ya video zəng: kiçik pəncərə
+u5d7_c09,U5,d7,5,S1,S1.cavab,yungul,ilora_think,umbrella,,Telefon və ya video zəng: kiçik pəncərə
+u5d7_c10,U5,d7,6,L1,L1.tap,sahne,ilora_talk|tessa_listen,,new:map_city,Xəritədə yer seçilir: xəritə əsas şəkildir
+u5d7_c11,U5,d7,7,R1,R1.cavabsiz,yungul,,umbrella,,Çatda cavabsız mesajı tapmaq: messencer
+u5d7_c12,U5,d7,8,W1,W1.iki,yungul,tessa_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+u5d8_c03,U5,d8,1,L1,L1.tap,sahne,glasses_talk,umbrella,bg_cafe_table,Əşya və ya yer şəkildə seçilir
+u5d8_c04,U5,d8,2,S1,S1.cavab,sahne,glasses_talk|new:pose_hold_item,umbrella,,Cavab görünən əşyadan asılıdır
+u5d8_c05,U5,d8,3,R1,R1.hara,sahne,ilora_listen,tea_cup|umbrella|backpack,kod:DrawnScene_shelf,Rəfdəki əşyalar rəng və növə görə seçilir
+u5d8_c06,U5,d8,4,S3,S3.budaq,yungul,tessa_talk,notebook,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+u5d8_c07,U5,d8,5,W1,W1.cavab,yungul,lamir_neutral,tea_cup,,Messencer görünüşü: kiçik avatar kifayətdir
+u5d8_c08,U5,d8,6,S1,S1.basla,sahne,curly_talk,new:pen,bg_course_morning,Cavab görünən əşyadan asılıdır
+u5d8_c09,U5,d8,7,L1,L1.kime,sahne,ilora_talk|tessa_talk|cafeman_talk,phone|new:charger,,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u5d8_c10,U5,d8,8,W1,W1.cavab,yungul,lamir_neutral,backpack,,Messencer görünüşü: kiçik avatar kifayətdir
+u5d8_c11,U5,d8,9,L1,L1.tap,sahne,lamir_think|ilora_talk,keys|backpack,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
+u5d8_c12,U5,d8,10,R1,R1.hara,sahne,lamir_listen|tessa_listen,phone|new:glasses_item,,Əşya və ya yer şəkildə seçilir
+u5d8_c13,U5,d8,11,W1,W1.iki,yungul,tessa_neutral,backpack|new:pen,,Messencer görünüşü: kiçik avatar kifayətdir
+u5x_c02,U5,exam,1,S1,S1.cavab,sahne,tessa_talk|new:pose_pointing,new:book,,Cavab görünən əşyadan asılıdır
+u5x_c03,U5,exam,2,W1,W1.cavab,yungul,tessa_neutral,notebook,,Messencer görünüşü: kiçik avatar kifayətdir
+u5x_c04,U5,exam,3,L1,L1.tap,sahne,ilora_talk|tessa_talk,phone,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
+u5x_c05,U5,exam,4,S1,S1.cavab,sahne,ilora_think,backpack,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
+u5x_c06,U5,exam,5,R1,R1.hara,sahne,ilora_listen|lamir_listen|tessa_listen,keys|phone,,Əşya və ya yer şəkildə seçilir
+u5x_c07,U5,exam,6,S1,S1.cavab,sahne,lamir_think,new:shoes,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
+u5x_c08,U5,exam,7,L1,L1.tap,sahne,glasses_talk,coffee_black|backpack,kod:DrawnScene_shelf,Rəfdəki əşyalar rəng və növə görə seçilir
+u5x_c09,U5,exam,8,W1,W1.sesli,yungul,ilora_talk,phone,,Səsli mesaj: messencer və kiçik avatar
+u5x_c10,U5,exam,9,S3,S3.baslat,yungul,ilora_talk,notebook,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+u5x_c11,U5,exam,10,L1,L1.tap,sahne,tessa_talk|ilora_talk|cafeman_talk,new:book,new:bg_train,Bir neçə adam: kimin danışdığını görmək lazımdır
+u5x_c12,U5,exam,11,W1,W1.cavab,yungul,lamir_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+u5x_c13,U5,exam,12,S1,S1.cavab,yungul,glasses_talk,new:wallet,,Telefon və ya video zəng: kiçik pəncərə
+u5x_c14,U5,exam,13,R1,R1.cavabsiz,yungul,,,,Çatda cavabsız mesajı tapmaq: messencer
+u5x_c15,U5,exam,14,R1,R1.hara,yungul,,new:pen,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u6d1_c02,U6,d1,1,S1,S1.cavab,sahne,tessa_talk,new:pen,new:bg_home_door,Nə deyəcəyini hərəkət və yer göstərir
+u6d1_c04,U6,d1,2,L1,L1.hazirla,sahne,ilora_talk|tessa_listen,coffee_black|tea_cup,bg_kitchen_table,Sini və ya masa: əşyalar real şəkil kimi qoyulur
+u6d1_c06,U6,d1,3,S1,S1.cavab,sahne,ilora_talk,teapot|new:coffee_pot|coffee_black|tea_cup,bg_kitchen_table,Cavab görünən əşyadan asılıdır
+u6d1_c08,U6,d1,4,R1,R1.cavabsiz,yungul,ilora_neutral|lamir_neutral,tea_cup,,Çatda cavabsız mesajı tapmaq: messencer
+u6d1_c09,U6,d1,5,L1,L1.kime,sahne,ilora_talk|tessa_talk,water_glass,bg_kitchen_table,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u6d1_c10,U6,d1,6,W1,W1.cavab,yungul,lamir_neutral,new:juice,,Messencer görünüşü: kiçik avatar kifayətdir
+u6d1_c11,U6,d1,7,S1,S1.cavab,sahne,tessa_talk|new:pose_hold_item,new:coffee_pot|coffee_black,,Cavab görünən əşyadan asılıdır
+u6d2_c03,U6,d2,1,L1,L1.tap,sahne,bun_talk,teapot|new:coffee_pot|water_glass|coffee_black|tea_cup|new:juice,bg_kitchen_table,Əşya və ya yer şəkildə seçilir
+u6d2_c05,U6,d2,2,S1,S1.cavab,sahne,ilora_talk|new:pose_hold_item,milk_jug|coffee_black|coffee_milk,,Cavab görünən əşyadan asılıdır
+u6d2_c07,U6,d2,3,S2,S2.hazirla,sahne,tessa_talk,milk_jug|coffee_black|coffee_milk,bg_kitchen_table,Masa üstü: əşya seçimi şəkildə görünür
+u6d2_c08,U6,d2,4,L1,L1.kime,sahne,tessa_talk|ilora_talk,new:coffee_pot|coffee_black,bg_kitchen_table,Əşyanı adama vermək: adamlar və əşya görünməlidir
+u6d2_c09,U6,d2,5,S1,S1.cavab,sahne,bun_talk|new:pose_hold_item,sugar_bowl|tea_cup,,Cavab görünən əşyadan asılıdır
+u6d2_c10,U6,d2,6,W1,W1.cavab,yungul,lamir_neutral,new:fruit_set,,Messencer görünüşü: kiçik avatar kifayətdir
+u6d3_c03,U6,d3,1,L1,L1.tap,sahne,bun_talk,new:box|new:fruit_set,new:bg_market,Əşya və ya yer şəkildə seçilir
+u6d3_c05,U6,d3,2,R1,R1.hara,sahne,tessa_talk|ilora_listen,tea_cup|note_folded|new:fruit_set,new:bg_market,Əşya və ya yer şəkildə seçilir
+u6d3_c06,U6,d3,3,S1,S1.ozun,yungul,tessa_talk,new:fruit_set,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u6d3_c07,U6,d3,4,W1,W1.qaralama,sekilsiz,,,,Qaralamada səhvi düzəltmək: yazı məşqidir
+u6d3_c08,U6,d3,5,L1,L1.hazirla,sahne,ilora_talk|glasses_talk,new:fruit_set|new:shopping_bag,,Sini və ya masa: əşyalar real şəkil kimi qoyulur
+u6d3_c09,U6,d3,6,R1,R1.cavabsiz,yungul,lamir_neutral|tessa_neutral,backpack,,Çatda cavabsız mesajı tapmaq: messencer
+u6d3_c10,U6,d3,7,W1,W1.cavab,yungul,lamir_talk,tea_cup|new:fruit_set,,Messencer görünüşü: kiçik avatar kifayətdir
+u6d3_c11,U6,d3,8,S1,S1.cavab,yungul,ilora_talk,new:fruit_set,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u6d4_c03,U6,d4,1,S1,S1.basla,yungul,ilora_smile,new:plate,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u6d4_c05,U6,d4,2,L1,L1.hazirla,sahne,bun_talk,water_glass,new:bg_train,Sini və ya masa: əşyalar real şəkil kimi qoyulur
+u6d4_c06,U6,d4,3,R1,R1.son,sahne,tessa_listen,cheese|water_glass|new:bread|new:juice,bg_kitchen_table,Sini və ya masa: əşyalar real şəkil kimi qoyulur
+u6d4_c07,U6,d4,4,S3,S3.budaq,yungul,tessa_talk,water_glass|new:bread|new:plate,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+u6d4_c08,U6,d4,5,S1,S1.cavab,sahne,bun_talk|new:pose_hold_item,cheese|new:plate,bg_cafe_table,Cavab görünən əşyadan asılıdır
+u6d4_c09,U6,d4,6,W1,W1.cavab,yungul,lamir_talk,,,Messencer görünüşü: kiçik avatar kifayətdir
+u6d4_c10,U6,d4,7,S1,S1.cavab,sahne,tessa_talk|new:pose_hold_item,water_glass|new:juice,,Cavab görünən əşyadan asılıdır
+u6d5_c02,U6,d5,1,S1,S1.cavab,yungul,glasses_talk,new:plate,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u6d5_c03,U6,d5,2,W1,W1.ilk,yungul,,new:sandwich,,Messencer görünüşü: kiçik avatar kifayətdir
+u6d5_c05,U6,d5,3,L1,L1.tap,sahne,glasses_talk,notebook|new:sandwich|new:plate,bg_cafe_table,Bir neçə adam: kimin danışdığını görmək lazımdır
+u6d5_c07,U6,d5,4,S1,S1.cavab,sahne,glasses_talk|new:pose_hold_item,new:sandwich,bg_cafe_table,Cavab görünən əşyadan asılıdır
+u6d5_c08,U6,d5,5,L1,L1.hazirla,sahne,lamir_talk|glasses_talk,new:salad,new:bg_cafe_counter,Sini və ya masa: əşyalar real şəkil kimi qoyulur
+u6d5_c09,U6,d5,6,R1,R1.hara,sahne,bun_talk|cafeman_neutral,,new:bg_cafe_counter,Əşya və ya yer şəkildə seçilir
+u6d5_c10,U6,d5,7,R1,R1.cavabsiz,yungul,ilora_neutral|lamir_neutral,,,Çatda cavabsız mesajı tapmaq: messencer
+u6d5_c12,U6,d5,8,S3,S3.budaq,yungul,glasses_talk,coffee_black|tea_cup|new:salad,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+u6d5_c11,U6,d5,9,W1,W1.iki,yungul,tessa_neutral,new:sandwich,,Messencer görünüşü: kiçik avatar kifayətdir
+u6d6_c02,U6,d6,1,S1,S1.cavab,sahne,ilora_talk|new:grandma|new:pose_hold_item,new:soup_bowl|new:plate,bg_kitchen_table,Cavab görünən əşyadan asılıdır
+u6d6_c04,U6,d6,2,S1,S1.basla,sahne,ilora_thanks|new:grandma,new:soup_bowl,,İki-üç adam və hərəkət birlikdə görünməlidir
+u6d6_c06,U6,d6,3,W1,W1.qaralama,sekilsiz,,,,Qaralamada səhvi düzəltmək: yazı məşqidir
+u6d6_c07,U6,d6,4,L1,L1.tap,sahne,bun_talk|new:grandma,new:soup_bowl,,Əşya və ya yer şəkildə seçilir
+u6d6_c08,U6,d6,5,W1,W1.cavab,yungul,lamir_talk,new:cake,,Messencer görünüşü: kiçik avatar kifayətdir
+u6d6_c09,U6,d6,6,R1,R1.kime,sahne,ilora_smile|tessa_thanks|bun_neutral|new:grandma,new:soup_bowl,bg_kitchen_table,Yazını deyən adama vermək: adamlar səhnədə görünməlidir
+u6d6_c10,U6,d6,7,R1,R1.son,sahne,ilora_smile|tessa_thanks|new:grandma,new:cake|new:plate,,İki-üç adam və hərəkət birlikdə görünməlidir
+u6d6_c11,U6,d6,8,S1,S1.cavab,yungul,ilora_talk,new:cake|new:plate,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u6d7_c02,U6,d7,1,W1,W1.cavab,yungul,tessa_neutral,tea_cup,,Messencer görünüşü: kiçik avatar kifayətdir
+u6d7_c04,U6,d7,2,L1,L1.kime,yungul,tessa_talk|lamir_talk|ilora_talk,tea_cup,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u6d7_c06,U6,d7,3,R1,R1.hara,yungul,ilora_smile,,,"Lazım olan kartı seçmək: ikon kartları, kiçik avatar"
+u6d7_c07,U6,d7,4,S1,S1.cavab,yungul,lamir_talk,coffee_black,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u6d7_c08,U6,d7,5,W1,W1.iki,yungul,ilora_talk,tea_cup,,Messencer görünüşü: kiçik avatar kifayətdir
+u6d7_c09,U6,d7,6,R1,R1.cavabsiz,yungul,lamir_neutral,,,Çatda cavabsız mesajı tapmaq: messencer
+u6d7_c10,U6,d7,7,R1,R1.kime,yungul,lamir_smile,,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u6d7_c11,U6,d7,8,W1,W1.cavab,yungul,ilora_talk,,,Messencer görünüşü: kiçik avatar kifayətdir
+u6d8_c03,U6,d8,1,L1,L1.hazirla,sahne,tessa_talk,water_glass|coffee_black|new:juice|new:salad,new:bg_cafe_counter,Sini və ya masa: əşyalar real şəkil kimi qoyulur
+u6d8_c04,U6,d8,2,S1,S1.cavab,yungul,bun_talk,coffee_black|tea_cup,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u6d8_c05,U6,d8,3,L1,L1.tap,sahne,tessa_talk|bun_talk,milk_jug|coffee_black|tea_cup|coffee_milk,new:bg_cafe_counter,Əşya və ya yer şəkildə seçilir
+u6d8_c06,U6,d8,4,S1,S1.cavab,yungul,bun_talk,tea_cup|new:sandwich,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u6d8_c07,U6,d8,5,S3,S3.budaq,yungul,tessa_talk,water_glass|new:fruit_set,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+u6d8_c08,U6,d8,6,W1,W1.cavab,yungul,lamir_neutral,new:sandwich,,Messencer görünüşü: kiçik avatar kifayətdir
+u6d8_c09,U6,d8,7,R1,R1.kime,yungul,tessa_neutral,new:cake,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u6d8_c10,U6,d8,8,R1,R1.son,sahne,tessa_listen,coffee_black|tea_cup|new:sandwich|new:cake,new:bg_cafe_counter,Sini və ya masa: əşyalar real şəkil kimi qoyulur
+u6d8_c11,U6,d8,9,S1,S1.ozun,yungul,tessa_talk,coffee_black,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u6d8_c12,U6,d8,10,W1,W1.cavab,yungul,ilora_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+u6d8_c13,U6,d8,11,W1,W1.iki,yungul,tessa_neutral,,,Messencer görünüşü: kiçik avatar kifayətdir
+u6x_c02,U6,exam,1,S1,S1.cavab,yungul,glasses_talk,coffee_black|tea_cup,,Cavab rol kartında və ya ikondadır: avatar kifayətdir
+u6x_c03,U6,exam,2,W1,W1.cavab,yungul,lamir_talk,tea_cup,,Messencer görünüşü: kiçik avatar kifayətdir
+u6x_c04,U6,exam,3,S1,S1.cavab,yungul,ilora_talk,milk_jug|coffee_black|coffee_milk,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u6x_c05,U6,exam,4,R1,R1.kime,yungul,lamir_neutral,coffee_black|tea_cup,,Kartı çatdakı avatara vermək: kiçik avatarlar
+u6x_c06,U6,exam,5,L1,L1.hazirla,sahne,glasses_talk,new:fruit_set|new:shopping_bag,new:bg_market,Sini və ya masa: əşyalar real şəkil kimi qoyulur
+u6x_c07,U6,exam,6,S1,S1.cavab,yungul,ilora_talk,new:plate,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u6x_c08,U6,exam,7,W1,W1.cavab,yungul,ilora_talk,new:fruit_set,,Messencer görünüşü: kiçik avatar kifayətdir
+u6x_c09,U6,exam,8,S3,S3.budaq,yungul,glasses_talk,coffee_black|tea_cup,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
+u6x_c10,U6,exam,9,L1,L1.tap,sahne,glasses_talk,water_glass|coffee_black|new:bread|new:cake,new:bg_cafe_counter,Əşya və ya yer şəkildə seçilir
+u6x_c11,U6,exam,10,W1,W1.cavab,yungul,tessa_talk,new:salad,,Messencer görünüşü: kiçik avatar kifayətdir
+u6x_c12,U6,exam,11,R1,R1.hara,sahne,ilora_listen|new:grandma,tea_cup|new:bread|new:soup_bowl|new:cake,,İki-üç adam və hərəkət birlikdə görünməlidir
+u6x_c13,U6,exam,12,S1,S1.cavab,yungul,ilora_talk,new:cake|new:plate,,Bir tərəf-müqabil: kiçik avatar kifayətdir
+u6x_c14,U6,exam,13,W1,W1.cavab,yungul,tessa_talk,,,Messencer görünüşü: kiçik avatar kifayətdir
+u6x_c15,U6,exam,14,L1,L1.hazirla,sahne,glasses_talk,coffee_black|tea_cup|new:salad|new:sandwich|new:cake,new:bg_cafe_counter,Sini və ya masa: əşyalar real şəkil kimi qoyulur
+u6x_c16,U6,exam,15,R1,R1.cavabsiz,yungul,,,,Çatda cavabsız mesajı tapmaq: messencer
