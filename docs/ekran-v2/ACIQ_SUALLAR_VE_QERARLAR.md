@@ -171,18 +171,18 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 
 ## 2. Qalan qərarlar mövzulara görə
 
-**QƏRAR (sahib, 15 dekabr 2026):** bu bölmədəki bütün tövsiyələr qəbul olundu, aşağıdakı 7 sual istisnadır (sahibin cavabı gözlənilir). Qəbul olunan tövsiyələrin bir hissəsi sonradan iş tələb edir: məzmun düzəlişi (EKR-4c xəritə sətri u5d7_c07, KAN-6, KAN-13, EKR-11, P1-4, P1-5), kod (P1-13 "AI" mətni, TEX-2, TEX-3) və yeni yoxlama skriptləri. Bunlar `docs/YOXLAMA_VE_ISLER.md`-də iş kimi yazılıb.
+**QƏRAR (sahib, 15 dekabr 2026):** bu bölmədəki bütün tövsiyələr qəbul olundu, aşağıdakı 7 sual ayrıca cavablandı (hamısı 15 dekabrda, §2.0). Qəbul olunan tövsiyələrin bir hissəsi sonradan iş tələb edir: məzmun düzəlişi (EKR-4c xəritə sətri u5d7_c07, KAN-6, KAN-13, EKR-11, P1-4, P1-5), kod (P1-13 "AI" mətni, TEX-2, TEX-3) və yeni yoxlama skriptləri. Bunlar `docs/YOXLAMA_VE_ISLER.md`-də iş kimi yazılıb.
 
-#### 2.0 Sahibə qalan 7 sual (KAN-12 və TEX-6 cavablandı, 5-i qalır)
+#### 2.0 Sahibə qalan 7 sual (hamısı cavablandı, 15 dek 2026)
 | # | Sual | Tövsiyə |
 |---|---|---|
-| SES-1 | U3-də qadın səsi 92.8%-dir. 20 yeni kişi səsi sətri yazılsın? | İndi yox, V2-dən sonra. Tətbiqin ölçüsü artmamalıdır (AGENTS 16) |
+| SES-1 | U3-də qadın səsi 92.8%-dir. 20 yeni kişi səsi sətri yazılsın? | İndi yox, V2-dən sonra. Tətbiqin ölçüsü artmamalıdır (AGENTS 16). **QƏRAR (sahib, 15 dek 2026: "peşəkar tətbiqlərdə olduğu kimi"):** qəbul — 20 kişi səsi sətri yazılır, amma V2-dən sonra (tətbiqin ölçüsü, AGENTS 16). |
 | KAN-12 | Öyrənənin bacısının adı "Lala" olmasın (Elvinin həyat yoldaşı da Laladır). Yeni ad nə olsun? | **QƏRAR (sahib, 15 dekabr 2026): "Lina".** Həm Azərbaycanda, həm xaricdə tanınır; ə/ü/ç kimi hərf yoxdur; datada işlənmir. ("Günel" təklifi ü hərfinə görə götürüldü.) Səs: aşağıdakı KAN-12 sətri |
-| DAN-10 | Bacarıq yoxlamasında danışıq tapşırığına yazılı cavab indi danışıq halqasına yazılır (`DesignLesson.tsx:609–610`). Yazı halqasına yazılsın? Bal dəyişmir | Bəli, yazı (dürüst) |
-| P1-8 + PUL-2 | T1-ə görə premiumda tələffüz balı var. Necə göstərilsin? | 0–100 rəqəm yox, 3 pillə + çətin olan səs. A1 öyrənəni rəqəm ruhdan salır |
+| DAN-10 | Bacarıq yoxlamasında danışıq tapşırığına yazılı cavab indi danışıq halqasına yazılır (`DesignLesson.tsx:609–610`). Yazı halqasına yazılsın? Bal dəyişmir | Bəli, yazı (dürüst). **QƏRAR (sahib, 15 dek 2026: "peşəkar tətbiqlərdə olduğu kimi"):** yazı — danışıq tapşırığına yazılı cavab yazı halqasına sayılır, bal dəyişmir. |
+| P1-8 + PUL-2 | T1-ə görə premiumda tələffüz balı var. Necə göstərilsin? | 0–100 rəqəm yox, 3 pillə + çətin olan səs. A1 öyrənəni rəqəm ruhdan salır. **QƏRAR (sahib, 15 dek 2026: "peşəkar tətbiqlərdə olduğu kimi"):** rəqəm yox; 3 pillə ("Əla", "Yaxşı", "Bir də cəhd et") + çətin olan səs göstərilir. |
 | TEX-6 | Öyrənənin adı və seçimləri yalnız telefonda saxlansın, qısa razılıq mətni olsun? | **QƏRAR (sahib, 15 dekabr 2026):** telefonda qeydiyyatsız başlayır; 1–2 dərsdən sonra "İrəliləyişini itirmə — hesab yarat" təklifi. Hesab yaradanda irəliləyiş, xal, təkrar cədvəli, seçimlər və premium hesaba yazılır, başqa telefonda girən davam edir. Giriş: Google, Apple, e-poçt. Hesabı tətbiqdən silmək və məxfilik siyasəti olur. Səs yazıları serverdə saxlanmır. Təfsilat: aşağıdakı TEX-6 sətri |
-| PIL-1 | Pilotda məlumat necə yığılsın (tətbiqdə analitika yoxdur)? | Müşahidə vərəqi + tərtibatçı rejimində kiçik hesabat ekranı, serverə heç nə getmir |
-| PIL-5 | Testdə hansı telefonlar olacaq? | Ən az 1 zəif Android + 1 iPhone. Sahibdə hansılar var? |
+| PIL-1 | Pilotda məlumat necə yığılsın (tətbiqdə analitika yoxdur)? | Müşahidə vərəqi + tərtibatçı rejimində kiçik hesabat ekranı, serverə heç nə getmir. **QƏRAR (sahib, 15 dek 2026: "peşəkar tətbiqlərdə olduğu kimi"):** sınaqda (5–10 nəfər) müşahidə vərəqi + tərtibatçı rejimində kiçik hesabat ekranı, serverə heç nə getmir. Geniş buraxılışda analitika razılıqla qoşulur (ayrıca qərar, yeni xidmət/paket sahibin icazəsi ilə). |
+| PIL-5 | Testdə hansı telefonlar olacaq? | Ən az 1 zəif Android + 1 iPhone. Sahibdə hansılar var? **QƏRAR (sahib, 15 dek 2026: "peşəkar tətbiqlərdə olduğu kimi"):** ən az 1 zəif Android (2–3 GB RAM), 1 orta Android və 1 iPhone; sınaq iştirakçılarının öz telefonları da olar. Sahibin telefonları hələ yazılmayıb. |
 
 ### 2.1 Kanon və hekayə
 | # | Sual | Variantlar | Tövsiyə və niyə | Bloklayır | ID / sənəd |
@@ -206,7 +206,7 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 ### 2.2 Səs
 | # | Sual | Variantlar | Tövsiyə və niyə | Bloklayır | ID / sənəd |
 |---|---|---|---|---|---|
-| SES-1 | U3-də qadın səsinin payı 92.8%-dir (strangerF 64/69, köhnədə 83.3%). 20 yeni strangerM sətri yazılsınmı? | 20 sətir / qəbul | Qəbul olunsun, düzəliş V2-dən sonra. 20 sətir T6-dakı 7 sətrin təxminən 3 qatıdır | U3 səs işi | monotonluq_voice70.json, 16 ID |
+| SES-1 | U3-də qadın səsinin payı 92.8%-dir (strangerF 64/69, köhnədə 83.3%). 20 yeni strangerM sətri yazılsınmı? | 20 sətir / qəbul | Qəbul olunsun, düzəliş V2-dən sonra. 20 sətir T6-dakı 7 sətrin təxminən 3 qatıdır. **QƏRAR (sahib, 15 dek 2026: "peşəkar tətbiqlərdə olduğu kimi"):** qəbul — 20 kişi səsi sətri yazılır, amma V2-dən sonra (tətbiqin ölçüsü, AGENTS 16). | U3 səs işi | monotonluq_voice70.json, 16 ID |
 | SES-2 | Səhv formalı köhnə səs faylları ("I full.", "She from Iran.") silinsinmi? (Q6) | silinsin / deny-list | Deny-list. Silmək geri dönməzdir | check-quality | Q6 (5 sətir) |
 | SES-3 | U1-də yeni ad deyən adam üçün 1 sətir yazılsınmı? Indi d2_c05 və d2_c06 eyni "My name is Ali." sətrini yan-yana işlədir | 1 sətir / qəbul | Qəbul (yeni səs 0) | — | verify/u1 |
 | SES-4 | Nümunə tələffüz Amerika ingiliscəsi qalsınmı? | US / UK | US. Britaniya tələffüzü səhv sayılmır | — | TELEFFUZ |
@@ -246,7 +246,7 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 | DAN-7 | "And you?"-ya yan reaksiya (dialoqda ≤1) + slotlu intent formatı | bəli / xeyr | Bəli | format | DIALOQ |
 | DAN-8 | Qısa forma udulur ("I full." eşidilir) | Səhv / Yoxlanmadı | Yoxlanmadı (səs tanıma etibarlı deyil) | spokenSafe siyahısı | TELEFFUZ |
 | DAN-9 | İmtahanda danışığa yazılı cavab faizə sayılsın? (Q11) | bəli (indiki kod) / xeyr | Bəli, çünki `examScore` indi belədir | — | Q11 (14 sətir) |
-| DAN-10 | Bacarıq yoxlamasında danışığa yazılı cavab yazı kimi qeyd olunsun? (Q17) | danışıq (indi) / yazı | Yazı (dürüst) | `DesignLesson.tsx:609–610` | Q17 |
+| DAN-10 | Bacarıq yoxlamasında danışığa yazılı cavab yazı kimi qeyd olunsun? (Q17) | danışıq (indi) / yazı | Yazı (dürüst). **QƏRAR (sahib, 15 dek 2026: "peşəkar tətbiqlərdə olduğu kimi"):** yazı — danışıq tapşırığına yazılı cavab yazı halqasına sayılır, bal dəyişmir. | `DesignLesson.tsx:609–610` | Q17 |
 | DAN-11 | Mini dialoqda bir növbə yazılıbsa, tapşırıq yazı kimi qeyd olunsun? | bəli / xeyr | Bəli | — | kataloq mərhələsi (8 ekranlı dizayn agentinin sualı 2) |
 | DAN-12 | Soruş və et-də hərəkət səhvi yalnız məşq olsun ("Yenidən dinlə"), bal/XP-yə toxunmayan yerli qeyddə saxlansın? | bəli / xeyr | Bəli | — | PILOT, G1 |
 | DAN-13 | "Nəticə anı" üçün "zəif cihaz" meyarı | RAM / FPS / ayar | Ayarlarda keçid + avtomatik söndürmə | — | mexanika §4.1 |
@@ -261,7 +261,7 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 | P1-5 | Vurğu: 22 element rənglənmir, vurğu heca ilə göstərilsin. u4d7_c13 və `lesson7.ts:47` də düzəlsin? | Bəli |
 | P1-6 | Qaydalar ekranında "Tələffüz" qrupu: ad "Oxunuş" olsun, yoxsa güc nişanı gizlənsin? | Güc nişanı gizlənsin |
 | P1-7 | B variantında P1 səsi proxy-yə getsin? | Xeyr, P1 oflayn qalsın |
-| P1-8 | C variantında 0–100 bal göstərilsin? | Xeyr. Premium (T1) üçün forma 2.0-da sualdır |
+| P1-8 | C variantında 0–100 bal göstərilsin? | Xeyr. Premium (T1) üçün forma 2.0-da sualdır. **QƏRAR (sahib, 15 dek 2026: "peşəkar tətbiqlərdə olduğu kimi"):** rəqəm yox; 3 pillə ("Əla", "Yaxşı", "Bir də cəhd et") + çətin olan səs göstərilir. |
 | P1-9 | İmtahanda P1 linki və nümunə gizlənsin? | Bəli |
 | P1-10 | Cüt məşqi yalnız öyrədilmiş sözlərlə (U1–6-da praktik olaraq -teen/-ty) | Qəbul |
 | P1-11 | U5–6 səsi yüklənməyibsə, P1 ifadəni göstərsin? | Göstərməsin |
@@ -296,11 +296,11 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 ### 2.7 Pilot
 | # | Sual | Tövsiyə | Sənəd |
 |---|---|---|---|
-| PIL-1 | Test telefonlarından məlumat: tərtibatçı rejimində "pilot hesabatı" ekranı, yoxsa müşahidə vərəqi? (Tətbiqdə analitika yoxdur) | Vərəq + kiçik hesabat ekranı | PILOT 4 |
+| PIL-1 | Test telefonlarından məlumat: tərtibatçı rejimində "pilot hesabatı" ekranı, yoxsa müşahidə vərəqi? (Tətbiqdə analitika yoxdur) | Vərəq + kiçik hesabat ekranı. **QƏRAR (sahib, 15 dek 2026: "peşəkar tətbiqlərdə olduğu kimi"):** sınaqda (5–10 nəfər) müşahidə vərəqi + tərtibatçı rejimində kiçik hesabat ekranı, serverə heç nə getmir. Geniş buraxılışda analitika razılıqla qoşulur (ayrıca qərar, yeni xidmət/paket sahibin icazəsi ilə). | PILOT 4 |
 | PIL-2 | U6 tapşırıqlarını Bölmə 6-ya çatmış 2–3 nəfərlə yoxlamaq kifayətdirmi? | Bəli | PILOT 5 |
 | PIL-3 | Yumşaq siqnalların hədləri (§8.2, təxmin) uyğundurmu? | Pilotda yoxlansın | PILOT 9 |
 | PIL-4 | Əvvəl köhnə u6d4_c08 pilotu telefonda yoxlansın ki, müqayisə olsun? | Bəli | PILOT 11 |
-| PIL-5 | Hansı telefonlar: Android, iPhone, 360×640? (sürət 0.75/1.25, mikrofon icazəsi, klaviatura) | Ən az 1 zəif Android + 1 iPhone | TELEFFUZ, kataloq mərhələsi (`design_dialogue.json`, son qeyd) |
+| PIL-5 | Hansı telefonlar: Android, iPhone, 360×640? (sürət 0.75/1.25, mikrofon icazəsi, klaviatura) | Ən az 1 zəif Android + 1 iPhone. **QƏRAR (sahib, 15 dek 2026: "peşəkar tətbiqlərdə olduğu kimi"):** ən az 1 zəif Android (2–3 GB RAM), 1 orta Android və 1 iPhone; sınaq iştirakçılarının öz telefonları da olar. Sahibin telefonları hələ yazılmayıb. | TELEFFUZ, kataloq mərhələsi (`design_dialogue.json`, son qeyd) |
 
 ### 2.8 Texniki
 | # | Sual | Tövsiyə | Sənəd |
@@ -316,7 +316,7 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 | # | Sual | Tövsiyə |
 |---|---|---|
 | PUL-1 | Proxy tarifi və hostinq (T1-in C variantı): kim ödəyir, hansı region? | Pullu server qəbul olunub (T1 QƏRAR): pulsuzda yalnız 3-cü cəhd + gündəlik limit, premiumda geniş. Tarif və region sonda seçilir |
-| PUL-2 | Tələffüz C variantı (ödənişli Azure Pronunciation). Ayrıca razılıq və ayrıca sorğu limiti olsun? | İndi xeyr. T1 QƏRAR: sonda yalnız premiumda; göstərilmə forması 2.0-da sualdır |
+| PUL-2 | Tələffüz C variantı (ödənişli Azure Pronunciation). Ayrıca razılıq və ayrıca sorğu limiti olsun? | İndi xeyr. T1 QƏRAR: sonda yalnız premiumda; göstərilmə forması: **QƏRAR (sahib, 15 dek 2026: "peşəkar tətbiqlərdə olduğu kimi"):** rəqəm yox; 3 pillə ("Əla", "Yaxşı", "Bir də cəhd et") + çətin olan səs göstərilir. |
 
 ---
 
