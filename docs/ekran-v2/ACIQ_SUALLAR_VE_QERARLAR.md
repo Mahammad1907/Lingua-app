@@ -54,6 +54,7 @@ Hər qərar üçün qısa format: **sual → variantlar → tövsiyə (niyə) �
 - **Bloklayır:** `reviewable()` və `lessonSkills`-də bir sətirlik dəyişiklik, UZUNMUDDETLI §4, A2–A5 və A11 sualları.
 - **Xəritədə indi:** Q1 = bəli, W1 (206 sətir).
 - **Sənədlər:** kataloq Q1, UZUNMUDDETLI A1, TEXNIKI sual 4, DIALOQ sualı ("əkizin adı").
+- **QƏRAR (sahib, 15 dekabr 2026):** tövsiyə qəbul olundu (A: yazılı əkiz Yaz ekranında). **Sonra yenidən bax:** səs tanıma qoşulanda təkrar əvvəl danışıqla olsun (YAD-3).
 
 ### T3. Kanon: personaj faktları (Q5)  *(kanon)*
 - **Sual:** Ziddiyyətli faktlarda hansı versiya doğrudur?
@@ -74,6 +75,7 @@ Hər qərar üçün qısa format: **sual → variantlar → tövsiyə (niyə) �
 - **Ümumi tövsiyə:** Qayda belə olsun: "**kanon = mövcud səsdə deyilən fakt**". Onda yeni səs minimum olur. Kanon ayrıca `src/data/canon.ts` faylında saxlansın. Serial (onun səsləri artıq yaradılıb) yalnız ziddiyyət olan yerdə dəyişsin.
 - **Bloklayır:** 32 sətrin review və əkiz mətni, serialın səsləri, `check-canon` yoxlaması.
 - **Sənədlər:** PERSONAJ §3 (K1–K18), verify/u2–u6.md "kanon gözləyir".
+- **QƏRAR (sahib, 15 dekabr 2026):** tövsiyə qəbul olundu: səsdə artıq deyilən fakt doğrudur; faktlar bir faylda (`canon.ts`) + yoxlama skripti.
 
 ### T4. Tapşırıq danışıq ekranına keçəndə məcburiliyi dəyişsinmi? (Q18)  *(texniki, irəliləmə)*
 - **Fakt:** Kod `voice` tipini optional sayır (`designLesson.ts:111–112`). Xəritə ilə dərsdə 31, imtahanda 3 tapşırıq optional olur (bölmələr üzrə dərsdə: U1 1, U2 9, U3 8, U4 6, U5 4, U6 3). 2 tapşırıq isə əksinə məcburi olur: u5d5_c24, u6d8_c08. 79 dərs hissəsinin 27-sində məcburi dəst dəyişir. Bu, dərsin tamamlanmasına (`userStore.ts:128`), "Mükəmməl" bonusuna (`userStore.ts:185`) və gündəlik plandakı saya (`todayPlan.ts:49`) təsir edir.
@@ -81,6 +83,7 @@ Hər qərar üçün qısa format: **sual → variantlar → tövsiyə (niyə) �
 - **Tövsiyə:** **B.** **Niyə:** irəliləmə və bonus qaydası dəyişməməlidir. B bunu tam saxlayır.
 - **Bloklayır:** `lessonTaskIds`-in yeni ekranlara qoşulması, İP pilot kodu.
 - **Xəritədə indi:** Q18-in adı 7 sətirdə çəkilir. BACARIQ §12-də A fərz olunub.
+- **QƏRAR (sahib, 15 dekabr 2026):** tövsiyə qəbul olundu (B): məcburilik və irəliləmə qaydası dəyişmir.
 
 ### T5. Bacarıq balansı: faktiki rəqəmlər qəbuldurmu?  *(ekran qaydaları)*
 - **Fakt (dərs + imtahan, danışıq/yazı/dinləmə/oxu):**
@@ -105,6 +108,7 @@ Hər qərar üçün qısa format: **sual → variantlar → tövsiyə (niyə) �
   - u6d2_c07 oxu→danışıq (S2.hazirla), u6d5_c08 oxu→dinləmə (L1.hazirla), u6d6_c06 oxu→yazı (W1.qaralama). Tövsiyə: qəbul.
   - U6-da 4 tapşırıqda forma (a/an, Me too!, It's delicious!) artıq seçdirilmir, pool-da istehsal olunur. U2-də "No, thirty." / "Yes, that's right." yalnız yazıda və pool-da qalır. Tövsiyə: qəbul.
 - **Bloklayır:** BACARIQ_BALANSI_V2-nin yekun variantı, ±3 yoxlaması.
+- **QƏRAR (sahib, 15 dekabr 2026):** tövsiyə qəbul olundu (A): danışıq 201 qalır; Mini dialoq hədəfi 23. **Sonra yenidən bax:** pilot məlumatından sonra (öyrənən danışıqdan yorulursa, azalt).
 
 ### T6. Yeni səslər: harada saxlanılsın və yazılsınmı? (Q14, AGENTS 16)  *(səs)*
 - **Fakt:** Xəritə cəmi **7 unikal yeni sətir** istəyir: U1 2, U3 1, U4 1, U5 2, U6 1, U2 0. Köhnə təxminlər ("50–80 sətir", "~20–60 sətir") artıq köhnəlib: əksər sətirlər mövcud səslərə köçürülüb. Bölmə 1–4 səsləri tətbiqin içindədir, qayda 16-ya görə tətbiq böyüməməlidir.
@@ -114,6 +118,7 @@ Hər qərar üçün qısa format: **sual → variantlar → tövsiyə (niyə) �
 - **Bloklayır:** u4d3_drag, u5d7_c09, u6d1_c02 və U1/U3 sətirləri, İP səs addımı.
 - **Xəritədə indi:** Q14 = bəli (26 sətir).
 - **Sənədlər:** SES_VE_VIZUAL_EHTIYACLAR.csv, TEXNIKI sual 2.
+- **QƏRAR (sahib, 15 dekabr 2026):** tövsiyə qəbul olundu: 7 sətir yazılır (Q14 = bəli); U1–4 tətbiqə qoyulur (A), U5–6 indiki kimi (B). Qayda 16 üzrə sahib razılığı verildi.
 
 ### T7. Pilot: sıra və proxy-siz başlamaq  *(pilot)*
 - **Sual:** Pilot hansı sıra ilə getsin?
@@ -121,6 +126,7 @@ Hər qərar üçün qısa format: **sual → variantlar → tövsiyə (niyə) �
 - **Tövsiyə:** **A**, proxy-siz (T1). **Niyə:** U1 D4 ən çox öyrənənə çatır. Hissə vaxtı (8.17 dəq, təxmin) telefonda ölçülməlidir. U6 tapşırıqları isə yeni ekranların ən çətin hallarını yoxlayır.
 - **Qeyd:** Expo Go-da tanıyıcı yoxdur. Telefon testi yalnız yazılı yolu yoxlayır, danışıq dev build istəyir.
 - **Bloklayır:** bütün İP sırası, maket → ChatGPT → "başla" dövrü.
+- **QƏRAR (sahib, 15 dekabr 2026):** tövsiyə qəbul olundu (A): əvvəl U1 D4, sonra U6-nın 4 tapşırığı; proxy-siz.
 
 ### T8. Ekran payı qaydaları (Q3)  *(ekran qaydaları)*
 - **Fakt:** Kursda ekranlar: W1 24.2%, S1 23.9%, L1 23.9%, R1 20.5%, S2 3.9%, S3 3.6%. Hamısı ≤25%-dir. Rejimlərdən 3-ü 10%-i keçir: S1.cavab 11.9%, W1.cavab 11.7%, L1.tap 11.7%. Dərs günündə "ekran ≤30%" qaydası sərt hesabda 17 gündə pozulur. DERS_YUKU (§6, F4) eyni rəqəmlərdən 16 sayır, çünki orada U2 D1–D7 hərf istisnası (50%) tətbiq olunur və U2 imtahanı da sayılır: 15 dərs + U2 imtahanı. Rəqəmlər eynidir, tərif fərqlidir. §7-dəki kimi yuxarı yuvarlaqlaşdırılsa (⌈30%⌉), 2 gün qalır: U1 D1 (W1 4/10) və U2 D3 (L1 9/18).
@@ -129,6 +135,7 @@ Hər qərar üçün qısa format: **sual → variantlar → tövsiyə (niyə) �
 - **Alt sual (Q4):** Danış 20%-i keçdiyi üçün "Şəkildən de" ayrıca 7-ci ekran olsunmu? Tövsiyə: xeyr, çünki S1.sekil cəmi 11 tapşırıqdır.
 - **Bloklayır:** `check-variety.cjs` hədləri.
 - **Sənədlər:** kataloq §7, DERS_YUKU §6, MONOTONLUQ §9.
+- **QƏRAR (sahib, 15 dekabr 2026):** tövsiyə qəbul olundu: ekran ≤25%, rejim ≤12%, gün qaydası ⌈30%⌉; U1 D1 və U2 D3 adlı istisna. Q4: 7-ci ekran yoxdur.
 
 ### T9. U1 D1-də yalnız mikrofon və klaviatura olsunmu? (Q12)  *(ekran qaydaları, pilot)*
 - **Fakt:** U1 D1-də 10 tapşırıq var: danışıq 5, yazı 4, dinləmə 1 (d1_c07b, L1.qeyd, klaviatura ilə), oxu 0. Vaxt 8.25 dəq-dir (təxmin, köhnədə gün 6.5 dəq idi). d1_c07b W1.sesli-yə keçsə, U1-də dinləmə 17-dən 16-ya düşür (hədəf 20) və U1 D1-də dinləmə tam itir.
@@ -136,6 +143,7 @@ Hər qərar üçün qısa format: **sual → variantlar → tövsiyə (niyə) �
 - **Tövsiyə:** **A.** **Niyə:** ilk gün yalnız 2 idarəetmə öyrədilir və dinləmə də qalır.
 - **Bloklayır:** U1 D1 maketi və check-variety-dəki istisna.
 - **Xəritədə indi:** Q12 = bəli (5 sətir).
+- **QƏRAR (sahib, 15 dekabr 2026):** tövsiyə qəbul olundu (A): U1 D1-də yalnız mikrofon və klaviatura.
 
 ### T10. Kömək və nəticə: nə "Köməklə" sayılır?  *(danışıq, bal/halqa girişi)*
 Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma hansı halın hansı nəticə sayılacağını sahib seçməlidir.
@@ -150,6 +158,7 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 | "Özünü dinlə"-dən sonra "Yazaraq yoxlat" | — | Köməklə. Mexanika §2.2 və §3.1 bir-birinə uyğunlaşdırılsın | — |
 
 - **Bloklayır:** nəticə kodu (`recordTask`), check-partial, TELEFFUZ panel.
+- **QƏRAR (sahib, 15 dekabr 2026):** cədvəldəki bütün tövsiyələr qəbul olundu (Q15, Q16, Q20, 1-ci pillə, Mini dialoq, "Yazaraq yoxlat").
 
 ---
 
