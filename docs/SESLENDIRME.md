@@ -52,6 +52,16 @@ ffmpeg -i dialog.wav -stream_loop -1 -i cafe.wav -filter_complex \
 5. **Format:** mono, 48–64 kbps `.m4a` (AAC) — `.wav`-dan ~10–15 dəfə kiçik.
 6. **Toplu:** dərslərdəki bütün ingiliscə mətnlər danışanı ilə bir `audio_manifest.json`-a çıxarılır → Colab hamısını bir dəfəyə yaradır → zip → burada 3–5-ci addımlar → `assets/`.
 
+## Düz səs — hər səsləndirmədə (15 Dek 2026, AGENTS 22)
+
+İstifadəçi: “bu səhv qəti olmasın”. Hər sətir öz danışanının səsi ilə çalınmalıdır, səs cavabı verməməlidir.
+
+1. **Kim danışır — yazılı olsun.** İlora, Lamir, Tessa və ya konkret adam danışırsa, məlumatda yazılır: `speaker` / `replyBy`, `heard.who`, `gap.speaker`, sətrin `from`-u (Söhbəti sırala sətirləri daxil). Adlı personaj kişi/qadın sözlərinə görə təxmin edilmir.
+2. **Variantlar və izahlar** — diktor (narrator).
+3. **Yazmadan əvvəl:** yeni sətirlərin “kim nə deyir” siyahısını (`node scripts/build-audio-manifest.cjs`) agent tapşırıq mətnləri ilə tutuşdurur.
+4. **Emaldan sonra:** `process-audio.py` ⚠ sakit fayl göstərməməlidir; göstərsə: `python3 scripts/relevel-audio.py --below -17 --dry`, sonra `--dry` olmadan.
+5. **Yoxlama:** `node scripts/check-voice-identity.cjs` keçməlidir (check-all-un içindədir). Yeni xəta düzəldilir, `scripts/lib/voice-identity-known.json`-a əlavə edilmir; orada `fix` siyahısı yalnız kiçilir. Bütün xətalar: `--list`. Açıq xətalar və plan: `docs/ekran-v2/SES_KIMLIYI_AUDIT_3.md`.
+
 ## Qalan işlər
 
 - [x] Manifest skripti: `node scripts/build-audio-manifest.cjs` → `audio/audio_manifest.json` (4 Dek: 1847 sətir — narrator 1055, strangerF 377, girl 138, boy 134, strangerM 78, friend 65). Hər sətir: `id`, `role`, `text` (ekrandakı), `say` (modelə gedən: `!`→`.`, dırnaq yox, telefon nömrəsi rəqəm-rəqəm, `@`→at), `sources`. `--check` köhnəlibsə xəta verir.

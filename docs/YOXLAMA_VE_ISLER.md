@@ -2,7 +2,21 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **15 dekabr 2026 (sakit səslər)**.
+Son yenilənmə: **15 dekabr 2026 (səs qaydası, iki söhbət)**.
+
+> **⚠ İKİ SÖHBƏT EYNİ VAXTDA İŞLƏYİR (15 Dek 2026, sahib)**
+> - **Səs söhbəti** (Claude, branch `claude/gifted-thompson-fr83ar`) bu işləri görür. Sahib dedi: “əvvəl kod düzəlişi et, sonra səsləri yaz”.
+>   1. Kod düzəlişi (`docs/ekran-v2/SES_KIMLIYI_AUDIT_3.md`, “Düzəliş təklifi A”, 6 bənd).
+>   2. Yeni səslər (B, ≈195).
+> - **Səs söhbətinin faylları — o biri söhbət bunlara toxunmur:**
+>   - `src/utils/voiceRole.ts`, `src/utils/lessonAudio.ts`, `src/config/remoteAudio.ts`;
+>   - `DesignLesson.tsx`-in səs hissəsi (`speak`, cavab taymeri);
+>   - `assets/audio/`, `audio-remote/`, `src/data/audioFiles.ts`, `src/data/remoteAudioFiles.ts`, `audio/`;
+>   - `scripts/*audio*`, `scripts/check-voice-identity.cjs`, `scripts/lib/voice-identity-known.json`;
+>   - auditdə adı keçən tapşırıqların `speaker` / `heard` / `replyBy` / `from` sahələri.
+> - **O biri söhbət** qalan işləri görür. Əvvəl `git pull` edir. Dərs mətni dəyişəndə `check-voice-identity` yeni xəta göstərsə, siyahıya əlavə etmir, səs söhbətinə yazır (AGENTS 22).
+> - **Qərar gözləyir:** tətbiqin içinə düşən ≈95 yeni səs (≈2.2 MB) tətbiqdə qalsın, yoxsa internetdən yüklənsin?
+> - **Yoxlanmayıb:** AGENTS 22, `check-voice-identity` və onun siyahısı agent yoxlamasından keçməyib, çünki agent yarıda dayandırıldı. Kod düzəlişinin son yoxlamasında birlikdə yoxlanacaq.
 
 ---
 
@@ -39,6 +53,11 @@ Son yenilənmə: **15 dekabr 2026 (sakit səslər)**.
   - Bölmə 5–6 faylları telefonda deyilsə, 20 sətir başqa personajla çalır.
   - Bütöv cümləli “Sözü tamamla”da düz variant personajın səsi ilə çalır və cavabı verir (25 versiya, imtahanlar da daxil).
 - **Qərar gözləyir (sahib):** A — yalnız kod düzəlişi; B — təxminən 195 yeni səs (90-dan çoxu tətbiqin içində, tətbiq böyüyür). Kim edir: Codex, yoxsa Claude?
+- **Bu səhv bir daha olmasın (sahib: “bu qaydaları əlavə et”):**
+  - Yeni qayda: AGENTS 22 və `docs/SESLENDIRME.md` “Düz səs”. Kim danışırsa, məlumatda yazılır. Variantları diktor oxuyur. Səsləndirmədən əvvəl agent siyahını yoxlayır. Emaldan sonra sakit fayl qalmır.
+  - Yeni avtomatik yoxlama: `scripts/check-voice-identity.cjs` (check-all-un içində). Hər yeni səhv commit-i dayandırır.
+  - Bugünkü 448 problem `scripts/lib/voice-identity-known.json`-dadır: 436-sı “düzəlməli”. 12-si əl ilə yoxlanıb və düzdür, çünki orada danışan qonşu, işçi və ya yeni tanışdır.
+  - Problem düzələndə onun sətri siyahıdan silinir. Siyahı yalnız kiçilir.
 
 ### 🆕 15 dekabr — 4 kiçik iş (sahib: "özün düzəlt", Codex-ə verilmədi)
 - **Səs sırası** (`lessonAudio.audioFor`, `remoteAudioFor(…, exact)`): personajın öz faylı harada olursa olsun birinci çalınır, əvvəl tətbiqdəki, sonra yüklənən. Diktor ondan sonra gəlir. Əvvəl tətbiqdəki diktor yüklənən dəqiq səsdən öndə idi. Bütün tətbiqdə 7 hissədə 8 sətrin səsi dəyişdi, hamısı öz səsinə keçdi:
