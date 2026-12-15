@@ -130,13 +130,16 @@
     "accepted": [
       "I'm at work.",
       "I am at work.",
+      "Hi! I'm at work.",
+      "Sorry, I'm at work.",
       "I'm at home.",
       "I am at home.",
+      "Hi! I'm at home.",
+      "Sorry, I'm at home.",
       "I'm at the cafe.",
       "I am at the cafe.",
-      "Hi! I'm at work.",
-      "Hi! I'm at home.",
-      "Sorry, I'm at work."
+      "Hi! I'm at the cafe.",
+      "Sorry, I'm at the cafe."
     ],
     "partner_lines": [
       {
@@ -164,12 +167,16 @@
       "accepted": [
         "I'm at work.",
         "I am at work.",
+        "Hi! I'm at work.",
+        "Sorry, I'm at work.",
         "I'm at home.",
         "I am at home.",
+        "Hi! I'm at home.",
+        "Sorry, I'm at home.",
         "I'm at the cafe.",
         "I am at the cafe.",
-        "Hi! I'm at work.",
-        "Hi! I'm at the cafe."
+        "Hi! I'm at the cafe.",
+        "Sorry, I'm at the cafe."
       ],
       "partner_lines": [
         {
@@ -194,12 +201,16 @@
       "accepted": [
         "I'm at work.",
         "I am at work.",
+        "Hi! I'm at work.",
+        "Sorry, I'm at work.",
         "I'm at home.",
         "I am at home.",
+        "Hi! I'm at home.",
+        "Sorry, I'm at home.",
         "I'm at the cafe.",
         "I am at the cafe.",
-        "Hi! I'm at work.",
-        "Sorry, I'm at work."
+        "Hi! I'm at the cafe.",
+        "Sorry, I'm at the cafe."
       ]
     }
   },

@@ -45,13 +45,13 @@ Bal, XP, bonus və irəliləmə qaydaları dəyişmir. Ssenari 29 bunu yoxlayır
 | 30 | Pilot söndürülür | köhnə ekranlar və irəliləmə problemsiz qayıdır | hamısı | açıq |
 
 Qeydlər (15 Dek, Claude-un yoxlaması):
-- **25:** `next()` `queue.length`-i sinxron oxuyur, `enqueue` isə `setQueue` ilə yazır (`DesignLesson.tsx`, `next` və `enqueue`). Son kartda səhvdən dərhal sonra keçid olsa, retry növbəsi boş görünə bilər. Bu, Codex risk 3-ün ikinci hissəsidir. **Düzəldilməyib**, sınaqla da yoxlanmayıb. V2 host-unda növbənin sinxron surəti saxlanmalıdır.
+- **25:** `next()` `queue.length`-i sinxron oxuyur, `enqueue` isə `setQueue` ilə yazır (`DesignLesson.tsx`, `next` və `enqueue`). Son kartda səhvdən dərhal sonra keçid olsa, retry növbəsi boş görünə bilər. Bu, Codex risk 3-ün ikinci hissəsidir. **Düzəldilməyib**, sınaqla da yoxlanmayıb. Opus yoxlaması (15 Dek): kodda realdır, bu gün əlçatan deyil. `leaveMissingPart` son əsas kartda olsa, retry atlanar və dərs “tamamlanmadı” ilə bitərdi. Amma `cannotListen`/`skipVoice` növbəyə yazmır, yeganə situasiya kartı (u6d4_c08) da son deyil. V2 host-unda növbənin sinxron surəti saxlanmalıdır.
 - **26:** son kartın cavabının `recordsRef`-də olması üçün düzəliş edilib (`update()` ref-i sinxron yazır, `check-design-lesson` yoxlayır, commit cbebb95). Halqaya düşmə (`skillAnswers`) ayrıca sınanmayıb.
 - **27:** xəta köhnə kodda da var idi və düzəldilib (commit c73a31e). Köhnə qayda (köhnə paketin danışıq kartı yalnız səslə) də yoxlanır.
 
 ## 2. V2-yə aid əlavə risklər (Codex 1, 4–9, 11–19)
 
-Risk 2, 3 və 10 düzəldilib (yuxarıdakı qeydlərə və `CODEX_MUZAKIRE_6_EKRAN.md`-yə bax). Risk 17 və 20 sənəd işi idi, edilib (15 Dek: xəritə və `is/map/check.cjs`). Qalanlar V2 kodu yazılarkən nəzərə alınmalıdır:
+Risk 2 və 10 düzəldilib. Risk 3-ün birinci hissəsi (`update()` → `recordsRef`) düzəldilib, ikinci hissəsi (`enqueue` → `next`, ssenari 25) açıqdır. Bu, bu gün əlçatan deyil (yuxarıdakı qeyd), amma V2-də S1 “Bir hissə qaldı” və S3 dərsi bitirə bildikdə əlçatan olur. Risk 17 və 20 sənəd işi idi, edilib (15 Dek: xəritə və `is/map/check.cjs`). Qalanlar V2 kodu yazılarkən nəzərə alınmalıdır:
 
 1. **two kartı (W1.two, W1.form):** `lessonTaskIds` kartın deyil, `fields[].id`-lərin nəticəsini tələb edir. UI-da bir nəticə olsa belə, host onu köhnə sahə ID-lərinə bir əməliyyatda yaymalıdır. Retry-da əvvəl düz olan sahə yenidən yazılmamalıdır. Ssenari 12.
 4. **Yoxlanmadı iki mərhələdir:** müvəqqəti panel göstərmək hələ yekun nəticə deyil. Panel görünəndə `settleUnverified` çağırılmır, çünki öyrənən yenə danışa və ya yaza bilər. S3-də yoxlanmamış bir növbə bütün dialoqu bağlamır.

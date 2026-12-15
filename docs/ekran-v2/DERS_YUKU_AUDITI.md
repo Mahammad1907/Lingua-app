@@ -218,7 +218,7 @@ Dərsə görə sorğu sayı Əlavədəki "Dərslər" cədvəlindədir.
 
 Risklər (sayı hesablanmayıb, çünki istifadəçi davranışından asılıdır):
 - Hər "Məni səhv eşitdi · Yenidən danış" +1 sorğudur.
-- Danışıq təkrarı yazılı əkizlə deyilsə (sual 1 "xeyr"), hər danışıq təkrarı +1 sorğudur. Kursda bu 176 tapşırıqdır, S3-ün ikinci qiymətli növbəsi ilə (EKR-3, 23 dialoq) 199 sorğu edir (15 Dek yenidən hesablandı).
+- Danışıq təkrarı yazılı əkizlə deyilsə (sual 1 "xeyr"), hər danışıq təkrarı +1 sorğudur. Kursda bu 176 tapşırıqdır, dərsdəki 20 S3-ün ikinci qiymətli növbəsi ilə (EKR-3; 3 S3 imtahandadır, təkrara düşmür) 196 sorğu edir (15 Dek yenidən hesablandı).
 - Bir saatda 3 ağır hissə (3 × 6 = 18) və bir neçə təkrar limiti keçir.
 - Limit prosesə görədir və yenidən başlatmada sıfırlanır. Eyni anda 1 sorğu işlənir (README). Bu, çox istifadəçi üçün yetərli deyil.
 

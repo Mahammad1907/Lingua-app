@@ -185,6 +185,11 @@
      "role": "girl",
      "text": "Oh, thanks!",
      "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "Sorry?",
+     "existing": true
     }
    ],
    "shown_english": [],

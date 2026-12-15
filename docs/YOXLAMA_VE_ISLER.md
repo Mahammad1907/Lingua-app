@@ -2,7 +2,7 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **15 dekabr 2026 (səs düzəlişi B: 189 yeni səs qoşuldu)**.
+Son yenilənmə: **15 dekabr 2026 (Codex-in tapdıqları: 7-ci dərs, son kart, check-all, V2 xəritəsi)**.
 
 > **⚠ İKİ SÖHBƏT EYNİ VAXTDA İŞLƏYİR (15 Dek 2026, sahib)**
 > - **Səs söhbəti** (Claude, branch `claude/gifted-thompson-fr83ar`) bu işləri görür. Sahib dedi: “əvvəl kod düzəlişi et, sonra səsləri yaz”.
@@ -22,6 +22,38 @@ Son yenilənmə: **15 dekabr 2026 (səs düzəlişi B: 189 yeni səs qoşuldu)**
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 🆕 15 dekabr — Codex-in tapdıqları düzəldi (o biri söhbət, səs fayllarına toxunulmayıb)
+- [ ] **7-ci dərs bitir (ən vacib):** hər bölmənin 7-ci dərsində, məsələn Bölmə 5 “Çətirin məndədir!” və ya Bölmə 6-nın 7-ci dərsində, bütün tapşırıqlara yazaraq və seçərək cavab verin. Dərs bitməli, XP verilməli, növbəti dərs açılmalıdır.
+  - Əvvəl bu dərslərin heç biri bitmirdi: yazılı və seçim cavabları qeyd olunmurdu.
+  - Səbəb: köhnə paketin 7-ci dərsi üçün yazılmış “yalnız səslə” qaydası (e75f40c) hər bölmənin 7-ci dərsinə də tətbiq olunurdu.
+  - Düzəliş `userStore.recordTask`-dadır: qayda indi yalnız köhnə paketin danışıq kartlarına aiddir. Bal, XP və bonus dəyişməyib.
+  - Skriptlə yoxlanıb (`check-progression`, 6 bölmənin 7-ci dərsi), telefonda yox.
+- [ ] **Son kartın cavabı itmir:** dərsin son kartında cavab verib dərhal keçin, məsələn “Bir hissə qaldı” → “Belə saxla”. Nəticə ekranı və bacarıq halqası son cavabı da göstərməlidir.
+  - `update()` artıq cavabı dərhal yazır. React 19 ilə sınaqla xəta təsdiqləndi və düzəldi (`check-design-lesson`). Telefonda yoxlanmayıb.
+- **Açıq qalan (bu gün əlçatan deyil):** son kartda səhvdən dərhal sonra keçid olsa, təkrar (retry) növbəsi boş görünə bilər (`next` `queue`-nu köhnə halda oxuyur). V2-də düzəlməlidir: `docs/ekran-v2/V2_QEBUL_SSENARILERI.md`, ssenari 25.
+- **check-all:**
+  - GitHub-da bu branch-ın hər push-u qırmızı idi. Səbəb: `check-onboarding-flow`-un saxta react-native modulunda `ScrollView` yox idi. Bu kompüterdə isə yoxlama “paket yoxdur” kimi görünürdü və diqqətdən qaçırdı.
+  - Düzəldi. GitHub yenə yaşıldır.
+  - AGENTS 10-a qeyd: yaşıl = “0 səhv” **və** “0 paket yoxdur”.
+  - ⚠ Bu kompüterdə repo-da `node_modules` yoxdur. 3 yoxlama (`check-progression`, `check-vocabulary-persistence`, `check-onboarding-flow`) burada yalnız paketlər repo-dan kənar qovluğa qurulub `NODE_PATH` ilə veriləndə işləyir. Bu sessiyada belə işlədildi: 55 keçdi, 0 səhv, 0 paket yoxdur.
+- **V2 sənədləri:**
+  - TEXNIKI §12 və PILOT: kodu Claude yazır, Codex `CODEX_MUZAKIRE_<ad>.md` ilə müzakirə edir.
+  - Xəritəyə EKR-3 tətbiq olundu (S3 = 2 qiymətli növbə: u5d8_c06, u6d8_c07, u3d2b_c13).
+  - EKR-4c: u5d7_c07 → S1.ozun (sərbəst yer, yazılı əkiz qalır).
+  - u6d2_c07: “Milk?” qəbul olunmur, Tessa “Sorry?” deyir (sahib, 15 Dek).
+  - Saylar yenidən hesablandı: danışıq 202, yazı 154, U5 35/25/25/23.
+  - Yeni sənəd `docs/ekran-v2/V2_QEBUL_SSENARILERI.md`: 30 ssenari və risklər. Codex cavabı `CODEX_MUZAKIRE_6_EKRAN.md`-in sonundadır.
+- **Səs söhbətinə (xəritə yoxlaması):** `docs/ekran-v2/is/map/check.cjs` indi repo-dan işləyir: `node docs/ekran-v2/is/map/check.cjs all`. Nəticə 307 xətadır, səs düzəlişi B-dən əvvəl 159 idi.
+  - 306-sı xəritədəki “mövcud səs” işarələridir: strangerF/M (304) və girl (2) sətirlərinin faylı artıq başqa səsdədir.
+  - Biri u4d6_c13-də öyrədilməmiş “Lina” sözüdür.
+  - Xəritə V2-də istifadə olunmazdan əvvəl bu işarələr yeni manifestə görə yenilənməlidir. Bu iş səs söhbətinindir.
+- **Yoxlama:** bütün dəyişiklikləri bir Opus agenti yoxladı. Onun tapdıqları da düzəldildi:
+  - u6d8_c07-də bağlanış “OK! 😊” oldu;
+  - u6d2_c07 review-da “Sorry?” əlavə olundu;
+  - u5d7_c07-nin qəbul siyahıları bərabərləşdi;
+  - təkrardakı proxy sorğusu 199 → 196 oldu;
+  - `check-design-lesson` daha güclü oldu.
 
 ### 🆕 15 dekabr — Səs düzəlişi B: hər sətir öz personajının səsi ilə (189 yeni səs)
 - **Nə edildi:** 186 yeni səs (144-ü tətbiqin içində, Bölmə 1–4, ≈4.3 MB; 20-si Bölmə 5, 22-si Bölmə 6 — yüklənir) + 3 V2 səsi (`audio/v2-staging/`, tətbiqə qoşulmayıb). Fayllar: 306fad0; 5 pis səs təkrar yazıldı: 9d48e39. `REMOTE_AUDIO_BASE` = 306fad0.
@@ -158,7 +190,7 @@ Son yenilənmə: **15 dekabr 2026 (səs düzəlişi B: 189 yeni səs qoşuldu)**
 - 98 kiçik sualın tövsiyələri qəbul olundu; sahibə qalan 7 sualın hamısı da cavablandı (`ACIQ_SUALLAR_VE_QERARLAR.md` §2.0). KAN-12: Lina (aşağıda). Qalan 5-i "peşəkar tətbiqlərdə olduğu kimi": SES-1 — 20 kişi səsi V2-dən sonra; DAN-10 — yazılı cavab yazı halqasına; P1-8+PUL-2 — rəqəm yox, 3 pillə + çətin səs; PIL-1 — müşahidə vərəqi + kiçik hesabat ekranı (geniş buraxılışda analitika razılıqla, ayrıca qərar); PIL-5 — 1 zəif Android, 1 orta Android, 1 iPhone (sahibdə iPhone 13 Pro və çox güclü olmayan 1 Android var — zəif Android odur; orta Android sınaq iştirakçısından).
 - **TEX-6 cavablandı (15 dek): hesab sistemi.** Telefonda qeydiyyatsız başlayır, 1–2 dərsdən sonra hesab təklifi; hesabda irəliləyiş, xal, təkrar cədvəli, seçimlər və premium saxlanır, başqa telefonda davam edir. Giriş: Google, Apple, e-poçt; hesabı silmək və məxfilik siyasəti. Səs yazıları serverdə saxlanmır. Kod işi Codex-dədir (indi giriş ekranları var, amma axına bağlı deyil, irəliləyiş yalnız telefondadır).
 - **Bundan çıxan işlər (hələ edilməyib):**
-  - Məzmun: EKR-4c (u5d7_c07 W1.sesli → S1.ozun, xəritə sətri yenilənməlidir), KAN-6 (U4D8-də 3–4 situasiyadan Tessa çıxsın), KAN-13 (pool "My cup is blue." rəng kimi), EKR-11 (U3D4-də 3–4 situasiya başqa yerə), P1-4 (U1-də 12 "niyə" mətni), P1-5 (vurğu: u4d7_c13, `lesson7.ts:47`).
+  - Məzmun: ~~EKR-4c~~ ✅ (15 Dek, xəritədə edildi), KAN-6 (U4D8-də 3–4 situasiyadan Tessa çıxsın), KAN-13 (pool "My cup is blue." rəng kimi), EKR-11 (U3D4-də 3–4 situasiya başqa yerə), P1-4 (U1-də 12 "niyə" mətni), P1-5 (vurğu: u4d7_c13, `lesson7.ts:47`).
   - Kod: P1-13 (`VoiceChatLesson.tsx:121` "AI" mətni), TEX-2 (rejim adı + çevirmə cədvəli), TEX-3 (override öz review-unu gətirsin), `check-canon`, `check-adaptive`.
   - `canon.ts` (T3), 7 səs sətri (T6).
 
@@ -442,7 +474,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] **Partnyor reaksiyası** (`replies`, cavaba görə) — mexanizm təsdiq gözləyir. Səsləri hazırdır (17 Dek): `friend_6aac489f6f` “Oh, OK! I like tea.”, `boy_2b8f018fc3` “Oh, OK! I like coffee.” → `audio-remote/en/unit6/`; hələ heç bir dərsə qoşulmayıb, ona görə `REMOTE_AUDIO_BASE` dəyişmədi — mexanizm qurulanda yenilənməlidir.
 - **17 Dek:** Situasiya cavabı pilotu yalnız u6d4_c08-də (əsas + review), son maket v3 — `docs/SITUASIYA_VE_REAKSIYA_ANALIZ.md` §6.
 - [ ] Qalan 8 namizəd (tövsiyə: 6 və 2 — Situasiya ekranı ilə), spontan danışıq, Missiya — ayrıca icazə ilə.
-- [ ] `check-onboarding-flow` köhnəlib: onboarding ekranları `ScrollView`, `TouchableOpacity` işlədir, testin saxta modulunda yoxdur — düzəldilsin?
+- [x] `check-onboarding-flow` köhnəlmişdi: saxta modulda `ScrollView` yox idi. 15 Dek-də əlavə olundu, yoxlama keçir. `TouchableOpacity` lazım olmadı.
 - [ ] u6d7_c02: seçimə görə fərqli cavab (Tessa: “Me too!” / “Oh, OK!”) üçün mexanizm və səsləndirmə lazımdır — indi cavab yoxdur.
 - Xal sistemi, XP, bonuslar, Bacarıq halqası, təkrar müddətləri hələ dəyişmir (istifadəçi, 15 Dek). Partial və Kömək olduğu kimi qalır.
 
