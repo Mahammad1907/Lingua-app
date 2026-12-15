@@ -1,0 +1,34 @@
+{
+ "note": "Səs düzəlişi B: V2 xəritəsinin (SES_VE_VIZUAL_EHTIYACLAR.csv, T6) hələ datada olmayan 3 sətri. id = build-audio-manifest.cjs qaydası (rol + mətn sha1). Yalnız tts-generate üçün; tətbiq bunu oxumur.",
+ "entries": [
+  {
+   "id": "strangerM_f42794c193",
+   "role": "strangerM",
+   "text": "I'm Murad. Nice to meet you!",
+   "say": "I'm Murad. Nice to meet you.",
+   "sources": [
+    "V2/d3_c10",
+    "V2/d3_p1"
+   ]
+  },
+  {
+   "id": "strangerF_0284473c12",
+   "role": "strangerF",
+   "text": "No, I'm not.",
+   "say": "No, I'm not.",
+   "sources": [
+    "V2/u3d4_c09",
+    "V2/u3d4_c12"
+   ]
+  },
+  {
+   "id": "strangerM_7aac6ccf76",
+   "role": "strangerM",
+   "text": "Hi! I'm Ali.",
+   "say": "Hi. I'm Ali.",
+   "sources": [
+    "V2/d2_p3"
+   ]
+  }
+ ]
+}
