@@ -15,7 +15,7 @@ Son yenilənmə: **15 dekabr 2026 (səs qaydası, iki söhbət)**.
 >   - `scripts/*audio*`, `scripts/check-voice-identity.cjs`, `scripts/lib/voice-identity-known.json`;
 >   - auditdə adı keçən tapşırıqların `speaker` / `heard` / `replyBy` / `from` sahələri.
 > - **O biri söhbət** qalan işləri görür. Əvvəl `git pull` edir. Dərs mətni dəyişəndə `check-voice-identity` yeni xəta göstərsə, siyahıya əlavə etmir, səs söhbətinə yazır (AGENTS 22).
-> - **Qərar (sahib, 15 Dek):** Bölmə 1–4 üçün ≈95 yeni səs (≈2.2 MB) **tətbiqin içinə qoyulur** (AGENTS 16 icazəsi).
+> - **Qərar (sahib, 15 Dek):** Bölmə 1–4 üçün yeni səslər **tətbiqin içinə qoyulur** (AGENTS 16 icazəsi). Əvvəl ≈95 səs (≈2.2 MB) təxmin edilmişdi. Hazırlıqdan sonra sahib ≈144 səsə (≈3.3 MB) icazə verdi. Fərqin əsas səbəbi kişi/qadın qaydasının düzəlişidir: adı çəkilməyən 28 adam qadın səsinə keçir.
 > - **B-nin hazırlığı:** hər işi ayrı agent görür (sahib: “agentləri çoxaldaq”): “Söhbəti sırala”, adlı personajlar, kişi/qadın qaydası, reaksiyalar. Sonra bir agent “kim nə deyir” siyahısını yoxlayır. Səsləri TTS açarı olan BilTalk mühitindəki köməkçi söhbət yazır.
 > - **Yoxlama:** AGENTS 22, `check-voice-identity` və kod düzəlişini bir Opus agenti yoxladı. Onun tapdıqları düzəldildi (aşağıda).
 
