@@ -148,4 +148,17 @@ assert.equal(L.taskStatus(undefined), 'unverified');
   assert.equal(g.explain.answers, "What's your name?", 'slip shows the task’s own answer');
 }
 
+// Codex risk 3 (15 Dec 2026): finishLesson on the last card reads recordsRef synchronously. React runs a setRecords
+// updater later when the screen already has a pending change (tested with React 19: the last answer was missing), so the
+// ref must be written outside any updater, before setRecords.
+{
+  const src = fs.readFileSync(require.resolve('../src/components/design/DesignLesson.tsx'), 'utf8');
+  const writes = src.split('\n').filter(l => /recordsRef\.current\s*=(?!=)/.test(l));
+  assert.ok(writes.length >= 1, 'update() writes recordsRef');
+  for (const l of writes) {
+    assert.doesNotMatch(l, /setRecords\(\s*\(?\w*\)?\s*=>/, `recordsRef is written inside a setRecords updater: ${l.trim().slice(0, 120)}`);
+    assert.ok(!/setRecords\(/.test(l) || l.indexOf('recordsRef.current =') < l.indexOf('setRecords('), 'recordsRef is written before setRecords');
+  }
+}
+
 console.log(`PASS: Lesson 1 redesign — ${flow.length} cards, ${ids.required.length} required + ${ids.optional.length} voice tasks, names, grading, explanations and statuses.`);
