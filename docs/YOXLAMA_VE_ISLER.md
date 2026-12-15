@@ -13,6 +13,11 @@ Son yenilənmə: **15 dekabr 2026 (Kataloq V2)**.
 - V2 xəritəsi yeniləndi (CSV və `is/map/out` JSON): u4d6_c13, u4d8_c07 (və yazılı əkizi), u4x_c11, b4_d8_p1. Elvinin həyat yoldaşı və İloranın bacısı Lala qalır.
 - **Bugünkü tətbiqdə hələ "Lala"dır.** Dəyişmək üçün Bölmə 4-də 4 yeni səs lazımdır (tətbiqin içində): girl və narrator “This is my sister. Her name is Lina.”, narrator “This is my sister. His name is Lina.” və “This is my friend. Her name is Lina.” Səssiz dəyişsək, check-remote-audio səhv verir. Data səslər yazılanda və ya u4d8 V2-də qurulanda dəyişir (6 fayl: lesson8, exam, pools, errorKindTags, unit4-mistakes/exam.cjs, check-pools FEMALE siyahısı).
 - Düzəliş: əvvəlki "yeni səs lazım deyil" iddiası tam doğru deyildi (Kömək nümunəsi diktor səsidir).
+- **Sahib 4 səsin yazılmasına icazə verdi (15 dek).** Bu sessiya "Default" mühitindədir, TTS açarı isə "BilTalk"dadır. Ona görə iş **BilTalk mühitində yeni sessiyada** görülür ("Lina səslərini yaz"):
+  1. `git apply docs/ekran-v2/is/lina_ad_deyisikliyi.patch` (6 faylda Lala → Lina; tətbiq olunmasa, yuxarıdakı 6 faylda yalnız öyrənənin bacısı dəyişir).
+  2. `node scripts/build-audio-manifest.cjs`, sonra `python3 scripts/tts-generate.py <iş> --only girl_3cb7a4741a,narrator_59b5a9c72b,narrator_12e186f0fb,narrator_959c7cd578 --verify` (144 simvol).
+  3. `AUDIO_TEMPO=1 python3 scripts/process-audio.py <iş> --only <eyni id-lər>` → `assets/audio/`, yenə `node scripts/build-audio-manifest.cjs` və `node scripts/check-all.cjs`.
+  4. `docs/dersler/Bolme4_Ders_8.md` və `Bolme4_Imtahan.md`-də bacının adı Lina olsun. Bu sətir və ACIQ KAN-12 yenilənsin, patch faylı silinsin. Commitdən əvvəl agent yoxlaması (AGENTS 13).
 
 ### 🆕 15 dekabr — Səs kimliyi: 38 tapşırıqda 50 hissə düzəldi (yeni səs yazılmadı)
 - Problem: adı çəkilən personajın (İlora, Lamir, Tessa) sətri adsız səslə (strangerF/M) oxunurdu, çünki tapşırıqda danışan yazılmamışdı (`voiceRole.ts`). Bütün dərs, pool və review tapşırıqları sistemli yoxlandı.
