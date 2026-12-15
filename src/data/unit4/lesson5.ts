@@ -95,12 +95,12 @@ export const lesson5: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u4d5_c15', number: 7, title: 'Səslə de', why: '“Qardaşım və bacım var” — I have a brother and a sister.', hint: 'Əvvəl “var” üçün I have, sonra iki ailə sözünü and ilə birləşdir.',
+      type: 'voice', id: 'u4d5_c15', replyBy: 'F', number: 7, title: 'Səslə de', why: '“Qardaşım və bacım var” — I have a brother and a sister.', hint: 'Əvvəl “var” üçün I have, sonra iki ailə sözünü and ilə birləşdir.',
       prompt: 'Video zəngdə {f} sənin ailən haqqında maraqlanır. Qardaşın və bacın var.\nBunu de.', reply: 'Oh, nice!',
       rule: said(String.raw`^(?:hi\s*[,!.]?\s*)?i\s+have\s+a\s+(?:brother\s+and\s+a\s+sister|sister\s+and\s+a\s+brother)\s*[.!]?$`, 'I have a brother and a sister.'),
       variants: [...HAVE_FIRST('I have a brother and a sister.'), haveOther('I have a brother and a sister.')],
       review: {
-        title: 'Səslə de', why: '“Oğlum və qızım var” — I have a son and a daughter.', hint: 'Əvvəl “var” üçün I have, sonra iki ailə sözünü and ilə birləşdir.',
+        replyBy: undefined, title: 'Səslə de', why: '“Oğlum və qızım var” — I have a son and a daughter.', hint: 'Əvvəl “var” üçün I have, sonra iki ailə sözünü and ilə birləşdir.',
         prompt: 'Parkda yeni tanış qadınla danışırsan. Sənin oğlun və qızın var.\nBunu de.', reply: 'Really? Nice!',
         rule: said(String.raw`^(?:hi\s*[,!.]?\s*)?i\s+have\s+a\s+(?:son\s+and\s+a\s+daughter|daughter\s+and\s+a\s+son)\s*[.!]?$`, 'I have a son and a daughter.'),
         variants: [...HAVE_FIRST('I have a son and a daughter.'), haveOther('I have a son and a daughter.')],

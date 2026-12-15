@@ -111,12 +111,12 @@ export const lesson2b: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u4d2b_c12', number: 13, title: 'Səslə cavab', why: 'Ata-ananın harada olduğunu dedin: My parents are in + şəhər.', hint: '2-ci hissədəki “ata-ana” söz kartını xatırla, şəhərin adını sona qoy.',
+      type: 'voice', id: 'u4d2b_c12', replyBy: 'F', number: 13, title: 'Səslə cavab', why: 'Ata-ananın harada olduğunu dedin: My parents are in + şəhər.', hint: '2-ci hissədəki “ata-ana” söz kartını xatırla, şəhərin adını sona qoy.',
       prompt: '{F} sənin ailən haqqında maraqlanır.\nDe: ata-anan Bakıdadır.', reply: 'Nice!',
       rule: own(PARENTS_IN, 'My parents are in Baku.'),
       variants: [...parentsMistakes, other('My parents are in + şəhər.', ex('My parents are in Baku.', 'Ata-ananı My parents ilə, harada olduqlarını are in və şəhərlə deyirsən.', 'My parents are in Baku. — Bakıdadırlar.', 'My mother is in Baku.'))],
       review: {
-        title: 'Səslə cavab', why: 'Ata-ananın harada olduğunu dedin: My parents are in + şəhər.', hint: 'Qonşuya da ata-ananı 2-ci hissədəki “ata-ana” söz kartı ilə de, şəhəri sona qoy.',
+        replyBy: undefined, title: 'Səslə cavab', why: 'Ata-ananın harada olduğunu dedin: My parents are in + şəhər.', hint: 'Qonşuya da ata-ananı 2-ci hissədəki “ata-ana” söz kartı ilə de, şəhəri sona qoy.',
         prompt: 'Qonşu sənin ailən haqqında soruşur.\nDe: ata-anan Parisdədir.', reply: 'Nice!',
         rule: own(PARENTS_IN, 'My parents are in Paris.'),
         variants: [...parentsMistakes, other('My parents are in + şəhər.', ex('My parents are in Paris.', 'Ata-ananı My parents ilə, harada olduqlarını are in və şəhərlə deyirsən.', 'My parents are in Paris. — Parisdədirlər.', 'My mother is in Baku.'))],

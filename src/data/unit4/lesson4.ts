@@ -213,12 +213,12 @@ export const lesson4_2: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u4d4_c11', number: 11, title: 'Səslə soruş', why: 'Bəli/xeyr sualı verdin: Is this your mother?', hint: 'Bəli/xeyr sualı qur — söz sırasına diqqət et.',
+      type: 'voice', id: 'u4d4_c11', replyBy: 'F', number: 11, title: 'Səslə soruş', why: 'Bəli/xeyr sualı verdin: Is this your mother?', hint: 'Bəli/xeyr sualı qur — söz sırasına diqqət et.',
       prompt: 'Video zəngdə {f} öz şəklini göstərir: yanında yaşlı bir qadın var.\nSoruş: bu sənin anandır?', reply: 'Yes, it is!',
       rule: said(isThisYour('mother'), 'Is this your mother?'),
       variants: [...QUESTION_MISTAKES('Is this your mother?'), other('Is this your mother?', ex('Is this your mother?', 'Sual Is ilə başlayır, sonra this, your və ailə sözü.', 'Is this your mother? — sual; This is my mother. — cümlə.', 'Is this your father?'))],
       review: {
-        title: 'Səslə soruş', why: 'Bəli/xeyr sualı verdin: Is this your brother?', hint: 'Yanındakı gənc haqqında bəli/xeyr sualı qur — söz sırasına diqqət et.',
+        replyBy: 'B', title: 'Səslə soruş', why: 'Bəli/xeyr sualı verdin: Is this your brother?', hint: 'Yanındakı gənc haqqında bəli/xeyr sualı qur — söz sırasına diqqət et.',
         prompt: 'Ailə yeməyində {b} yanındakı gənci göstərir.\n{B:abl} soruş: bu sənin qardaşındır?', reply: "No, it isn't. He's my friend.",
         rule: said(isThisYour('brother'), 'Is this your brother?'),
         variants: [...QUESTION_MISTAKES('Is this your brother?'), other('Is this your brother?', ex('Is this your brother?', 'Sual Is ilə başlayır, sonra this, your və ailə sözü.', 'Is this your brother? — sual; This is my brother. — cümlə.', 'Is this your father?'))],

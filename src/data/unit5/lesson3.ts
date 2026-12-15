@@ -186,18 +186,18 @@ export const lesson3: DesignLesson = {
       review: {
         title: 'Mesaj yaz', why: 'Açarının harada olduğunu soruşdun: Where’s my key?', hint: 'Sual “harada” sözü ilə başlayır, sonra “mənim”.',
         prompt: 'Açarını tapa bilmirsən. Dünən {F} ilə kafedə idin. {F} sənə yazıb.\nSözlərdən sual qur.', placeholder: 'Sözlərə toxun',
-        chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'Hi!' }], reply: "It's on the table!" },
+        chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Hi!' }], reply: "It's on the table!" },
         tiles: ['is', 'key', 'my', "Where's", 'What', '?'], rule: said(whereIs('key'), "Where's my key?", 'Where is my key?'),
         variants: [...whereMistakes('key'), other("Where's my key?", ex("Where's my key?", 'Əvvəl Where’s, sonra my və əşya.', "Where's my key? — harada; What's this? — nə.", "Where's my key?"))],
       },
     },
     {
-      type: 'voice', id: 'u5d3_c11', number: 11, title: 'Səslə soruş', why: 'Telefonunun harada olduğunu soruşdun: Where’s my phone?', hint: 'Sualı “harada” sözü ilə başla, sonra “mənim telefonum”.',
+      type: 'voice', id: 'u5d3_c11', replyBy: 'G', number: 11, title: 'Səslə soruş', why: 'Telefonunun harada olduğunu soruşdun: Where’s my phone?', hint: 'Sualı “harada” sözü ilə başla, sonra “mənim telefonum”.',
       prompt: 'İndi sən öz telefonunu tapa bilmirsən. {G} yanındadır.\n{G:abl} telefonunun harada olduğunu soruş.', reply: "It's under the chair!",
       rule: said(whereIs('phone'), "Where's my phone?"),
       variants: [...whereMistakes('phone'), other("Where's my phone?", ex("Where's my phone?", 'Yeri Where’s my + əşya? ilə soruşursan.', "Where's my phone? — harada; Is this your phone? — sənindir?", "Where's my phone?"))],
       review: {
-        title: 'Səslə soruş', why: 'Çantanın harada olduğunu soruşdun: Where’s my bag?', hint: 'Sualı “harada” sözü ilə başla, sonra “mənim çantam”.',
+        replyBy: 'F', title: 'Səslə soruş', why: 'Çantanın harada olduğunu soruşdun: Where’s my bag?', hint: 'Sualı “harada” sözü ilə başla, sonra “mənim çantam”.',
         prompt: 'Kafedə öz çantanı tapa bilmirsən. {F} yanındadır.\n{F:abl} çantanın harada olduğunu soruş.', reply: "It's on the chair!",
         rule: said(whereIs('bag'), "Where's my bag?"),
         variants: [...whereMistakes('bag'), other("Where's my bag?", ex("Where's my bag?", 'Yeri Where’s my + əşya? ilə soruşursan.', "Where's my bag? — harada; Is this your bag? — sənindir?", "Where's my bag?"))],

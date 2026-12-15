@@ -172,12 +172,12 @@ export const lesson5: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u5d5_c08', number: 8, title: 'Səslə soruş', why: 'Rəngi soruşdun: What color is it?', hint: 'Sual “hansı rəng” ilə başlayır, sonra is və it.',
+      type: 'voice', id: 'u5d5_c08', replyBy: 'F', number: 8, title: 'Səslə soruş', why: 'Rəngi soruşdun: What color is it?', hint: 'Sual “hansı rəng” ilə başlayır, sonra is və it.',
       prompt: '{F} deyir ki, dünən telefonunu da burada unudub. Sən rəfdə axtarmaq istəyirsən.\n{F:abl} telefonun rəngini soruş.', reply: "It's white!",
       rule: said(whatColor('phone'), 'What color is it?', 'What color is your phone?'),
       variants: [...whatColorMistakes('phone'), other('What color is it?', ex('What color is it?', 'Rəngi What color is it? ilə soruşursan.', 'What color is it? — rəng; Where is it? — yer.', 'What color is your phone?'))],
       review: {
-        title: 'Səslə soruş', why: 'Rəngi soruşdun: What color is it?', hint: 'Sual “hansı rəng” ilə başlayır, sonra is və it.',
+        replyBy: 'B', title: 'Səslə soruş', why: 'Rəngi soruşdun: What color is it?', hint: 'Sual “hansı rəng” ilə başlayır, sonra is və it.',
         prompt: 'Ofisdə {B} çantasını tapa bilmir. Sən axtarmağa kömək etmək istəyirsən.\n{B:abl} çantanın rəngini soruş.', reply: "It's black!",
         rule: said(whatColor('bag'), 'What color is it?', 'What color is your bag?'),
         variants: [...whatColorMistakes('bag'), other('What color is it?', ex('What color is it?', 'Rəngi What color is it? ilə soruşursan.', 'What color is it? — rəng; Where is it? — yer.', 'What color is your bag?'))],

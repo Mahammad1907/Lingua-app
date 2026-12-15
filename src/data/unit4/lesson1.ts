@@ -201,7 +201,7 @@ export const lesson1_2: DesignLesson = {
       rule: said(WHOS_THIS, "Who's this?"),
       variants: [...askMistakes, other("Who's this?", ex("Who's this?", 'Kim olduğunu soruşanda Who’s this? deyilir.', "Who's this? — sual; This is my friend. — cavab.", "Who's this? — This is my friend."))],
       review: {
-        title: 'Səslə soruş', why: 'Kim olduğunu soruşdun: Who’s this?', hint: 'Şəkildəki qadını göstərib soruş — sual sözü cümlənin əvvəlində gəlir.',
+        replyBy: 'F', title: 'Səslə soruş', why: 'Kim olduğunu soruşdun: Who’s this?', hint: 'Şəkildəki qadını göstərib soruş — sual sözü cümlənin əvvəlində gəlir.',
         prompt: 'Video zəngdə {f} qrup şəkli göstərir. Şəkildəki qadını tanımırsan.\nKim olduğunu soruş.', reply: 'This is my friend.',
         rule: said(WHOS_THIS, "Who's this?"),
         variants: [...askMistakes, other("Who's this?", ex("Who's this?", 'Kim olduğunu soruşanda Who’s this? deyilir.', "Who's this? — sual; This is my friend. — cavab.", "Who's this? — This is my friend."))],
@@ -260,12 +260,12 @@ export const lesson1_2: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u4d1_c13', number: 12, title: 'Səslə cavab', why: 'Qonağı qarşıladın: Welcome!', hint: 'Qonaq gələndə deyilən yeni sözü xatırla.',
+      type: 'voice', id: 'u4d1_c13', replyBy: 'F', number: 12, title: 'Səslə cavab', why: 'Qonağı qarşıladın: Welcome!', hint: 'Qonaq gələndə deyilən yeni sözü xatırla.',
       prompt: '{F} ilk dəfə sənin evinə gəlir. Qapını açırsan.\nOnu qarşıla.', reply: 'Thank you!',
       rule: said(WELCOME, 'Hello! Welcome!'),
       variants: [...welcomeMistakes, other('Welcome!', ex('Welcome!', 'Qonağı qarşılayanda Welcome! deyilir.', 'Welcome! — qonaq gəlir; Goodbye! — qonaq gedir.', 'Hello! Welcome!'))],
       review: {
-        title: 'Səslə cavab', why: 'Qonağı qarşıladın: Welcome!', hint: 'Ofisə ilk dəfə gələn adamı qarşılayanda deyilən yeni sözü xatırla.',
+        replyBy: undefined, title: 'Səslə cavab', why: 'Qonağı qarşıladın: Welcome!', hint: 'Ofisə ilk dəfə gələn adamı qarşılayanda deyilən yeni sözü xatırla.',
         prompt: 'Yeni iş yoldaşın ilk dəfə sizin ofisə gəlir.\nOnu qarşıla.', reply: 'Hi!',
         rule: said(WELCOME, 'Hello! Welcome!'),
         variants: [...welcomeMistakes, other('Welcome!', ex('Welcome!', 'Qonağı qarşılayanda Welcome! deyilir.', 'Welcome! — qonaq gəlir; Goodbye! — qonaq gedir.', 'Hello! Welcome!'))],

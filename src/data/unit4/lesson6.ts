@@ -124,12 +124,12 @@ export const lesson6: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u4d6_c15', number: 9, title: 'Səslə soruş', why: 'Yaşını soruşdun: How old is he?', hint: 'Kişi haqqında yaş sualı qur — is harada durur?',
+      type: 'voice', id: 'u4d6_c15', replyBy: 'F', number: 9, title: 'Səslə soruş', why: 'Yaşını soruşdun: How old is he?', hint: 'Kişi haqqında yaş sualı qur — is harada durur?',
       prompt: 'Video zəngdə {f} qardaşının şəklini göstərir.\nSoruş: o neçə yaşındadır?', reply: 'Twenty!',
       rule: said(String.raw`^(?:and\s*,?\s*)?how\s+old\s+is\s+(?:he|your\s+brother)\s*\??$`, 'How old is he?'),
       variants: [...ASK_HE('How old is he?'), askHeOther('How old is he?')],
       review: {
-        title: 'Səslə soruş', why: 'Yaşını soruşdun: How old is he?', hint: 'Babası haqqında yaş sualı qur — is harada durur?',
+        replyBy: undefined, title: 'Səslə soruş', why: 'Yaşını soruşdun: How old is he?', hint: 'Babası haqqında yaş sualı qur — is harada durur?',
         prompt: 'Kursda yoldaşın babasının şəklini göstərir.\nSoruş: o neçə yaşındadır?', reply: 'Sixty!',
         rule: said(String.raw`^(?:and\s*,?\s*)?how\s+old\s+is\s+(?:he|your\s+grandfather)\s*\??$`, 'How old is he?'),
         variants: [...ASK_HE('How old is he?'), askHeOther('How old is he?')],

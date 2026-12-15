@@ -145,7 +145,7 @@ export const lesson1: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u5d1_c09', number: 9, title: 'Səslə cavab', why: 'Əşyanın nə olduğunu dedin: It’s a phone.', hint: 'Cavabı It’s ilə başla; telefonun ingiliscə adını xatırla.',
+      type: 'voice', id: 'u5d1_c09', speaker: 'F', number: 9, title: 'Səslə cavab', why: 'Əşyanın nə olduğunu dedin: It’s a phone.', hint: 'Cavabı It’s ilə başla; telefonun ingiliscə adını xatırla.',
       prompt: 'Oyun davam edir: {F} stolun üstündəki telefonu götürüb soruşur.\nCavab ver.', audio: "What's this?", reply: 'Thank you!',
       rule: said(answered('a', 'phone'), "It's a phone."),
       variants: [...thingMistakes('a', 'phone', 'f', "It's a phone.", "What's this? — It's a phone."), other("It's a phone.", ex("It's a phone.", 'Əşyanın nə olduğunu It’s a + əşya ilə deyirsən.', "It's a phone. — telefon; It's a bag. — çanta.", "What's this? — It's a phone."))],
@@ -204,12 +204,12 @@ export const lesson1_2: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u5d1_c21', number: 2, title: 'Səslə soruş', why: 'Əşyanın nə olduğunu soruşdun: What’s this?', hint: 'Əlindəki bükülmüş şeyi göstərib soruş — sual sözü cümlənin əvvəlində gəlir.',
+      type: 'voice', id: 'u5d1_c21', replyBy: 'G', number: 2, title: 'Səslə soruş', why: 'Əşyanın nə olduğunu soruşdun: What’s this?', hint: 'Əlindəki bükülmüş şeyi göstərib soruş — sual sözü cümlənin əvvəlində gəlir.',
       prompt: '{G} sənə kağıza bükülmüş kiçik bir şey verir.\n{G:abl} bunun nə olduğunu soruş.', reply: "It's a pen.",
       rule: said(WHATS_THIS, "What's this?"),
       variants: [...askMistakes, other("What's this?", ex("What's this?", 'Əşyanın nə olduğunu What’s this? ilə soruşursan.', "What's this? — əşya; Who's this? — adam.", "What's this? — It's a pen."))],
       review: {
-        title: 'Səslə soruş', why: 'Əşyanın nə olduğunu soruşdun: What’s this?', hint: 'Əlindəki şeyi göstərib soruş — sual sözü cümlənin əvvəlində gəlir.',
+        replyBy: 'B', title: 'Səslə soruş', why: 'Əşyanın nə olduğunu soruşdun: What’s this?', hint: 'Əlindəki şeyi göstərib soruş — sual sözü cümlənin əvvəlində gəlir.',
         prompt: 'Kafedə {B} çantasından bir şey çıxarır, amma onu əlində gizlədir.\n{B:abl} bunun nə olduğunu soruş.', reply: "It's my key.",
         rule: said(WHATS_THIS, "What's this?"),
         variants: [...askMistakes, other("What's this?", ex("What's this?", 'Əşyanın nə olduğunu What’s this? ilə soruşursan.', "What's this? — əşya; Who's this? — adam.", "What's this? — It's my key."))],

@@ -25,7 +25,7 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u4x_c02', number: 2, title: 'Kim olduğunu soruş', why: 'Kim olduğunu soruşdun: Who’s this?',
+      type: 'voice', id: 'u4x_c02', replyBy: 'F', number: 2, title: 'Kim olduğunu soruş', why: 'Kim olduğunu soruşdun: Who’s this?',
       prompt: 'Parkda {f} ilə görüşürsən. Onun yanında tanımadığın bir qadın var.\n{F:abl} qadının kim olduğunu soruş.', reply: 'This is my friend.',
       rule: said(WHO, "Who's this?", "Who's she?"),
       variants: [
@@ -123,7 +123,7 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u4x_c12', number: 12, title: 'Yaşını soruş', why: 'Kişinin yaşını soruşdun: How old is he?',
+      type: 'voice', id: 'u4x_c12', replyBy: 'F', number: 12, title: 'Yaşını soruş', why: 'Kişinin yaşını soruşdun: How old is he?',
       prompt: 'Video zəngdə {f} atasının şəklini göstərir.\nAtasının neçə yaşında olduğunu soruş.', reply: "He's sixty.",
       rule: said(String.raw`^how\s+old\s+is\s+(?:he|your\s+father)\s*\??$`, 'How old is he?', 'How old is your father?'),
       variants: [

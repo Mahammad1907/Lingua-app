@@ -71,12 +71,12 @@ export const lesson6: DesignLesson = {
       example: 'Can I have a tea, please?', exampleAz: 'Bir çay olar?',
     },
     {
-      type: 'voice', id: 'u5d6_c04', number: 4, title: 'Səslə xahiş et', why: 'Nəzakətlə xahiş etdin.', hint: 'Can I have ilə başla, sonra a və əşyanın adı, sonda please.',
+      type: 'voice', id: 'u5d6_c04', replyBy: 'F', number: 4, title: 'Səslə xahiş et', why: 'Nəzakətlə xahiş etdin.', hint: 'Can I have ilə başla, sonra a və əşyanın adı, sonda please.',
       prompt: 'Dərs başlayır, çantan evdə qalıb. {F} yanında oturub.\n{F:abl} Can I have ilə bir şey istə: qələm, dəftər və ya kitab.', reply: 'OK!', choices: ['pen', 'notebook', 'book'],
       rule: said(canIHave('pen|notebook|book'), 'Can I have a pen, please?', 'Can I have a notebook, please?', 'Can I have a book, please?'),
       variants: [...askOwn(['pen', 'notebook', 'book'], 'Can I have a pen, please?'), other('Can I have a pen, please?', ex('Can I have a pen, please? / Can I have a book, please?', 'Bir şey istəyəndə Can I have…? deyirsən.', 'Can I have a pen, please? — qələm olar?', 'Can I have a pen, please?'))],
       review: {
-        title: 'Səslə xahiş et', why: 'Nəzakətlə xahiş etdin.', hint: 'Can I have ilə başla, sonra a və əşyanın adı, sonda please.',
+        replyBy: 'B', title: 'Səslə xahiş et', why: 'Nəzakətlə xahiş etdin.', hint: 'Can I have ilə başla, sonra a və əşyanın adı, sonda please.',
         prompt: 'Ofisdə iclas başlayır, çantan masanda qalıb. {B} yanındadır.\n{B:abl} Can I have ilə bir şey istə: qələm, dəftər və ya kitab.', reply: 'OK!', choices: ['pen', 'notebook', 'book'],
         rule: said(canIHave('pen|notebook|book'), 'Can I have a notebook, please?', 'Can I have a pen, please?', 'Can I have a book, please?'),
         variants: [...askOwn(['pen', 'notebook', 'book'], 'Can I have a notebook, please?'), other('Can I have a notebook, please?', ex('Can I have a notebook, please? / Can I have a pen, please?', 'Bir şey istəyəndə Can I have…? deyirsən.', 'Can I have a notebook, please? — dəftər olar?', 'Can I have a notebook, please?'))],

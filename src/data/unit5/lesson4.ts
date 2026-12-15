@@ -86,12 +86,12 @@ export const lesson4: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u5d4_c04', number: 4, title: 'Səslə soruş', why: 'Açarlarının harada olduğunu soruşdun: Where are my keys?', hint: 'Açar çoxdur: “harada” sözündən sonra is yox, başqa söz gəlir; açar sözünün sonunda -s.',
+      type: 'voice', id: 'u5d4_c04', replyBy: 'B', number: 4, title: 'Səslə soruş', why: 'Açarlarının harada olduğunu soruşdun: Where are my keys?', hint: 'Açar çoxdur: “harada” sözündən sonra is yox, başqa söz gəlir; açar sözünün sonunda -s.',
       prompt: 'Sən də çıxırsan, amma açarlarını tapa bilmirsən. {B} yanındadır.\n{B:abl} açarlarının harada olduğunu soruş.', reply: 'On the table!',
       rule: said(whereAre('keys'), 'Where are my keys?'),
       variants: [...whereAreMistakes('keys', 'key'), other('Where are my keys?', ex('Where are my keys?', 'Çox əşyanı Where are my + əşyalar? ilə soruşursan.', "Where are my keys? — çox; Where's my key? — bir.", 'Where are my keys?'))],
       review: {
-        title: 'Səslə soruş', why: 'Kitablarının harada olduğunu soruşdun: Where are my books?', hint: 'Kitab çoxdur: “harada” sözündən sonra is yox, başqa söz gəlir; kitab sözünün sonunda -s.',
+        replyBy: 'F', title: 'Səslə soruş', why: 'Kitablarının harada olduğunu soruşdun: Where are my books?', hint: 'Kitab çoxdur: “harada” sözündən sonra is yox, başqa söz gəlir; kitab sözünün sonunda -s.',
         prompt: 'Kafedə kitablarını tapa bilmirsən. {F} yanındadır.\n{F:abl} kitablarının harada olduğunu soruş.', reply: 'Under the chair!',
         rule: said(whereAre('books'), 'Where are my books?'),
         variants: [...whereAreMistakes('books', 'book'), other('Where are my books?', ex('Where are my books?', 'Çox əşyanı Where are my + əşyalar? ilə soruşursan.', "Where are my books? — çox; Where's my book? — bir.", 'Where are my books?'))],
@@ -166,7 +166,7 @@ export const lesson4: DesignLesson = {
     {
       type: 'write', id: 'u5d4_c08', number: 8, title: 'Mesaj yaz', why: 'Qələmlərinin harada olduğunu soruşdun: Where are my pens?', hint: 'Qələm çoxdur: Where-dən sonra hansı söz? Qələm sözünün sonunda nə olmalıdır?',
       prompt: 'Dünən {F} sənin evində idi, indi qələmlərini tapa bilmirsən. {F} sənə yazıb.\nSözlərdən sual qur.', placeholder: 'Sözlərə toxun',
-      chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'Hi!' }], reply: 'On the table!' },
+      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Hi!' }], reply: 'On the table!' },
       tiles: ['Where', 'are', 'my', 'pens', '?', 'is', 'pen'], rule: said(whereAre('pens'), 'Where are my pens?'),
       variants: [...whereAreMistakes('pens', 'pen'), other('Where are my pens?', ex('Where are my pens?', 'Əvvəl Where are, sonra my və sonu -s olan söz.', "Where are my pens? — çox; Where's my pen? — bir.", 'Where are my pens?'))],
       review: {
@@ -196,12 +196,12 @@ export const lesson4: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u5d4_c10', number: 10, title: 'Səslə soruş', why: 'Ayaqqabılarının harada olduğunu soruşdun: Where are my shoes?', hint: 'Ayaqqabı çoxdur — Where-dən sonra is yox; sözün sonunda -s.',
+      type: 'voice', id: 'u5d4_c10', replyBy: 'G', number: 10, title: 'Səslə soruş', why: 'Ayaqqabılarının harada olduğunu soruşdun: Where are my shoes?', hint: 'Ayaqqabı çoxdur — Where-dən sonra is yox; sözün sonunda -s.',
       prompt: 'Sən ayaqqabılarını qapının yanına qoymuşdun, indi orada yoxdur. {G} yanındadır.\n{G:abl} ayaqqabılarının harada olduğunu soruş.', reply: 'Under the chair!',
       rule: said(whereAre('shoes'), 'Where are my shoes?'),
       variants: [...whereAreMistakes('shoes'), other('Where are my shoes?', ex('Where are my shoes?', 'Çox əşyanı Where are my + əşyalar? ilə soruşursan.', "Where are my shoes? — çox; Where's my bag? — bir.", 'Where are my shoes?'))],
       review: {
-        title: 'Səslə soruş', why: 'Eynəyinin harada olduğunu soruşdun: Where are my glasses?', hint: 'glasses -s ilə bitir — Where-dən sonra is yox.',
+        replyBy: 'B', title: 'Səslə soruş', why: 'Eynəyinin harada olduğunu soruşdun: Where are my glasses?', hint: 'glasses -s ilə bitir — Where-dən sonra is yox.',
         prompt: 'Kafedə eynəyini tapa bilmirsən. {B} yanındadır.\n{B:abl} eynəyinin harada olduğunu soruş.', reply: 'On the table!',
         rule: said(whereAre('glasses'), 'Where are my glasses?'),
         variants: [...whereAreMistakes('glasses'), other('Where are my glasses?', ex('Where are my glasses?', 'Eynəyi Where are my glasses? ilə soruşursan.', "Where are my glasses? — eynək; Where's my bag? — bir əşya.", 'Where are my glasses?'))],

@@ -91,12 +91,12 @@ export const lesson2: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u5d2_c04', number: 4, title: 'Səslə soruş', why: 'Uzaqdakı əşyanı soruşdun: What’s that?', hint: 'Əşya yaxında deyil — “bu” yox, “o” lazımdır.',
+      type: 'voice', id: 'u5d2_c04', replyBy: 'F', number: 4, title: 'Səslə soruş', why: 'Uzaqdakı əşyanı soruşdun: What’s that?', hint: 'Əşya yaxında deyil — “bu” yox, “o” lazımdır.',
       prompt: 'Uzaqdakı masanın üstündə bir əşya qalıb, onu yaxşı görmürsən. {F} o masanın yanındadır.\n{F:abl} onun nə olduğunu soruş.', reply: "It's a book!",
       rule: said(WHATS_THAT, "What's that?"),
       variants: [...thatMistakes, other("What's that?", ex("What's that?", 'Uzaqdakı əşyanı What’s that? ilə soruşursan.', "What's this? — yaxında; What's that? — uzaqda.", "What's that? — It's a book."))],
       review: {
-        title: 'Səslə soruş', why: 'Uzaqdakı əşyanı soruşdun: What’s that?', hint: 'Əşya səndən uzaqdadır — sualın sonunda hansı söz gəlir?',
+        replyBy: 'G', title: 'Səslə soruş', why: 'Uzaqdakı əşyanı soruşdun: What’s that?', hint: 'Əşya səndən uzaqdadır — sualın sonunda hansı söz gəlir?',
         prompt: 'Kafedə pəncərənin yanındakı masada bir əşya var, səndən uzaqdadır. {G} o masanın yanındadır.\n{G:abl} onun nə olduğunu soruş.', reply: "It's an umbrella!",
         rule: said(WHATS_THAT, "What's that?"),
         variants: [...thatMistakes, other("What's that?", ex("What's that?", 'Uzaqdakı əşyanı What’s that? ilə soruşursan.', "What's this? — yaxında; What's that? — uzaqda.", "What's that? — It's an umbrella."))],
