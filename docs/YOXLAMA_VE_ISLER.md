@@ -8,6 +8,13 @@ Son yenilənmə: **15 dekabr 2026 (Kataloq V2)**.
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 15 dekabr — Kiçik qərarlar (ACIQ bölmə 2) qəbul olundu
+- 98 kiçik sualın tövsiyələri qəbul olundu, 7-si sahibə qalıb: SES-1, KAN-12, DAN-10, P1-8+PUL-2, TEX-6, PIL-1, PIL-5 (`ACIQ_SUALLAR_VE_QERARLAR.md` §2.0).
+- **Bundan çıxan işlər (hələ edilməyib):**
+  - Məzmun: EKR-4c (u5d7_c07 W1.sesli → S1.ozun, xəritə sətri yenilənməlidir), KAN-6 (U4D8-də 3–4 situasiyadan Tessa çıxsın), KAN-13 (pool "My cup is blue." rəng kimi), EKR-11 (U3D4-də 3–4 situasiya başqa yerə), P1-4 (U1-də 12 "niyə" mətni), P1-5 (vurğu: u4d7_c13, `lesson7.ts:47`).
+  - Kod: P1-13 (`VoiceChatLesson.tsx:121` "AI" mətni), TEX-2 (rejim adı + çevirmə cədvəli), TEX-3 (override öz review-unu gətirsin), `check-canon`, `check-adaptive`.
+  - `canon.ts` (T3), 7 səs sətri (T6).
+
 ### 🆕 15 dekabr — Qərar: danışığın yoxlanması (T1)
 - Səs tanıma ən sonda qoşulur. Pulsuz: 1–2-ci cəhd telefonun öz tanıması, 3-cü cəhd pullu server (gündəlik limitlə). A1 üçün yumşaq yoxlama, əsas sözlər düz olmalıdır. Premium: geniş limit + tələffüz balı.
 - Ətraflı: `docs/ekran-v2/ACIQ_SUALLAR_VE_QERARLAR.md` → T1 "QƏRAR". Kod dəyişməyib.

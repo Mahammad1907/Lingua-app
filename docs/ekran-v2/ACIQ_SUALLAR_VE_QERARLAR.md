@@ -171,6 +171,19 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 
 ## 2. Qalan qərarlar mövzulara görə
 
+**QƏRAR (sahib, 15 dekabr 2026):** bu bölmədəki bütün tövsiyələr qəbul olundu, aşağıdakı 7 sual istisnadır (sahibin cavabı gözlənilir). Qəbul olunan tövsiyələrin bir hissəsi sonradan iş tələb edir: məzmun düzəlişi (EKR-4c xəritə sətri u5d7_c07, KAN-6, KAN-13, EKR-11, P1-4, P1-5), kod (P1-13 "AI" mətni, TEX-2, TEX-3) və yeni yoxlama skriptləri. Bunlar `docs/YOXLAMA_VE_ISLER.md`-də iş kimi yazılıb.
+
+#### 2.0 Sahibə qalan 7 sual
+| # | Sual | Tövsiyə |
+|---|---|---|
+| SES-1 | U3-də qadın səsi 92.8%-dir. 20 yeni kişi səsi sətri yazılsın? | İndi yox, V2-dən sonra. Tətbiqin ölçüsü artmamalıdır (AGENTS 16) |
+| KAN-12 | Öyrənənin bacısının adı "Lala" olmasın (Elvinin həyat yoldaşı da Laladır). Yeni ad nə olsun? | "Günel" (datada yoxdur, yeni səs lazım deyil) |
+| DAN-10 | Bacarıq yoxlamasında danışıq tapşırığına yazılı cavab indi danışıq halqasına yazılır (`DesignLesson.tsx:609–610`). Yazı halqasına yazılsın? Bal dəyişmir | Bəli, yazı (dürüst) |
+| P1-8 + PUL-2 | T1-ə görə premiumda tələffüz balı var. Necə göstərilsin? | 0–100 rəqəm yox, 3 pillə + çətin olan səs. A1 öyrənəni rəqəm ruhdan salır |
+| TEX-6 | Öyrənənin adı və seçimləri yalnız telefonda saxlansın, qısa razılıq mətni olsun? | Bəli |
+| PIL-1 | Pilotda məlumat necə yığılsın (tətbiqdə analitika yoxdur)? | Müşahidə vərəqi + tərtibatçı rejimində kiçik hesabat ekranı, serverə heç nə getmir |
+| PIL-5 | Testdə hansı telefonlar olacaq? | Ən az 1 zəif Android + 1 iPhone. Sahibdə hansılar var? |
+
 ### 2.1 Kanon və hekayə
 | # | Sual | Variantlar | Tövsiyə və niyə | Bloklayır | ID / sənəd |
 |---|---|---|---|---|---|
@@ -248,7 +261,7 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 | P1-5 | Vurğu: 22 element rənglənmir, vurğu heca ilə göstərilsin. u4d7_c13 və `lesson7.ts:47` də düzəlsin? | Bəli |
 | P1-6 | Qaydalar ekranında "Tələffüz" qrupu: ad "Oxunuş" olsun, yoxsa güc nişanı gizlənsin? | Güc nişanı gizlənsin |
 | P1-7 | B variantında P1 səsi proxy-yə getsin? | Xeyr, P1 oflayn qalsın |
-| P1-8 | C variantında 0–100 bal göstərilsin? | Xeyr |
+| P1-8 | C variantında 0–100 bal göstərilsin? | Xeyr. Premium (T1) üçün forma 2.0-da sualdır |
 | P1-9 | İmtahanda P1 linki və nümunə gizlənsin? | Bəli |
 | P1-10 | Cüt məşqi yalnız öyrədilmiş sözlərlə (U1–6-da praktik olaraq -teen/-ty) | Qəbul |
 | P1-11 | U5–6 səsi yüklənməyibsə, P1 ifadəni göstərsin? | Göstərməsin |
@@ -303,7 +316,7 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 | # | Sual | Tövsiyə |
 |---|---|---|
 | PUL-1 | Proxy tarifi və hostinq (T1-in C variantı): kim ödəyir, hansı region? | Pullu server qəbul olunub (T1 QƏRAR): pulsuzda yalnız 3-cü cəhd + gündəlik limit, premiumda geniş. Tarif və region sonda seçilir |
-| PUL-2 | Tələffüz C variantı (ödənişli Azure Pronunciation). Ayrıca razılıq və ayrıca sorğu limiti olsun? | İndi xeyr ("əlavə pul yoxdur") |
+| PUL-2 | Tələffüz C variantı (ödənişli Azure Pronunciation). Ayrıca razılıq və ayrıca sorğu limiti olsun? | İndi xeyr. T1 QƏRAR: sonda yalnız premiumda; göstərilmə forması 2.0-da sualdır |
 
 ---
 
