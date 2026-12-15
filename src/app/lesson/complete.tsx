@@ -80,9 +80,9 @@ export default function CompleteScreen() {
 
 
   const getMascot = () => {
-    if (accuracy >= 80) return require('../../../assets/mascot/fox_happy.png');
-    if (accuracy >= 60) return require('../../../assets/mascot/fox_normal.png');
-    return require('../../../assets/mascot/fox_sad.png');
+    if (accuracy >= 80) return require('../../../assets/mascot/bili_happy.webp');
+    if (accuracy >= 60) return require('../../../assets/mascot/bili_normal.webp');
+    return require('../../../assets/mascot/bili_sad.webp');
   };
 
   const getTitle = () => completed ? 'Dərs tamamlandı' : 'Məşq bitdi';
@@ -272,15 +272,16 @@ const styles = StyleSheet.create({
   },
   mascotWrapper: {
     alignItems: 'center',
-    marginBottom: -60,
+    marginBottom: 4,
   },
+  // 2D Bili is portrait (~0.8 wide), no transparent margin to hide any more.
   mascot: {
-    width: 380,
-    height: 380,
+    width: 200,
+    height: 240,
   },
   messageWrapper: {
     alignItems: 'center',
-    marginTop: -30,
+    marginTop: 8,
   },
   title: {
     fontSize: 32,

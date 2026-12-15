@@ -13,9 +13,9 @@ interface MascotBubbleProps {
 
 function getMascotImage(variant: BubbleVariant) {
   if (variant === 'success') {
-    return require('../../assets/mascot/fox_happy.png');
+    return require('../../assets/mascot/bili_happy.webp');
   }
-  return require('../../assets/mascot/fox_normal.png');
+  return require('../../assets/mascot/bili_normal.webp');
 }
 
 function getVariantColors(variant: BubbleVariant) {

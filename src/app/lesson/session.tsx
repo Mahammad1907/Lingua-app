@@ -3,11 +3,10 @@ import EarnedXP from '../../components/EarnedXP';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { useEffect, useRef, useState } from 'react';
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Image, Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AudioSceneActivity from '../../components/AudioSceneActivity';
 import LessonArtwork3D from '../../components/lesson/LessonArtwork3D';
-import { HomeArtwork } from '../../components/home/HomeArtwork';
 import { lessonArtworkKind, lessonBoardText } from '../../utils/lessonArtwork';
 import { lessonTheme as t } from '../../constants/lessonTheme';
 import VoiceChatLesson, { VoiceStats } from '../../components/VoiceChatLesson';
@@ -26,6 +25,7 @@ import { buildSkillCheckLesson, CHECK_PREFIX } from '../../data/skillCheckSessio
 import { localDay } from '../../utils/rewards';
 import { useReviewStore } from '../../store/reviewStore';
 import type { DesignLesson as DesignLessonData } from '../../data/designLessonTypes';
+const BILI_HAPPY = require('../../../assets/mascot/bili_happy.webp'); // 2D Bili (no 3D art since Dec 2026)
 
 export default function LessonSessionScreen() {
   const params = useLocalSearchParams<{ id: string; from?: string; keys?: string }>();
@@ -154,7 +154,7 @@ function ShortLesson({ lesson, content }: { lesson: Lesson; content: ShortSessio
 
   if (finished) return <View style={[styles.screen, styles.result, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
     <Stack.Screen options={{ headerShown: false }} />
-    <HomeArtwork name="fox" style={{ width: 150, height: 145 }} />
+    <Image source={BILI_HAPPY} style={{ width: 120, height: 145 }} resizeMode="contain" accessible={false} />
     <Text style={styles.title}>{sessionCompleted ? 'Bu dərs bitdi!' : 'Məşq bitdi · cavabsız tapşırıqlar qalıb'}</Text>
     <EarnedXP receiptId={receiptId} />
     <Text style={styles.body}>{lesson.titleAz}</Text>

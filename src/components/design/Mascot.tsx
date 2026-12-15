@@ -13,8 +13,11 @@ import { useEffect, useState } from 'react';
 import { AccessibilityInfo, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { Easing, cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 
-const FULL = require('../../../assets/mascot/hood_full.png');
-const HEAD = require('../../../assets/mascot/hood_head.png');
+// 2D Bili (15 Dec 2026: no 3D art in the app). Full body per mood; head for the small variant.
+const FULL = require('../../../assets/mascot/bili_normal.webp');
+const HAPPY = require('../../../assets/mascot/bili_happy.webp');
+const SAD = require('../../../assets/mascot/bili_sad.webp');
+const HEAD = require('../../../assets/mascot/bili_head.webp');
 /** Mouth pictures, in order closed · half · open — empty until they are drawn (then the mouth moves while talking). */
 const MOUTHS: number[] = [];
 
@@ -84,7 +87,7 @@ export function Mascot({ mood = 'idle', variant = 'full', width, height, talking
 
   return <View style={[{ width, height }, style]} accessible accessibilityRole="image" accessibilityLabel={label}>
     <Animated.View style={[{ width, height }, anim]}>
-      <Image source={variant === 'head' ? HEAD : FULL} style={{ width, height }} contentFit="contain" />
+      <Image source={variant === 'head' ? HEAD : mood === 'happy' ? HAPPY : mood === 'sad' ? SAD : FULL} style={{ width, height }} contentFit="contain" />
       {MOUTHS.length && speaking ? <Image source={MOUTHS[mouth]} style={{ position: 'absolute', left: 0, top: 0, width, height }} contentFit="contain" /> : null}
     </Animated.View>
   </View>;

@@ -23,6 +23,14 @@ Son yenilənmə: **15 dekabr 2026 (Codex-in tapdıqları: 7-ci dərs, son kart, 
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 15 dekabr — Tətbiqdə 3D şəkil qalmadı (sahibin qərarı)
+- [ ] **Bili maskotu:** Ana ekranın başlığında, dərs sonunda (complete), məşqdə (practice), qısa sessiyada və səsli söhbətin başlığında 2D Bili görünməlidir. Tülkü və ya 3D baş olmamalıdır.
+- [ ] **Onboarding:** salam, məqsəd və plan səhifələrində Bili var, boş çərçivə yoxdur.
+- [ ] **Ana ekran kartları:** modul kartlarında şəkil yoxdur, mətn narıncı xəttə dəymir. Kiçik ekranda da yoxlayın.
+- [ ] **Dərs lövhəsi və səhnələr:** lövhə kodla çəkilir. Şəkilsiz səhnələrdə boş kvadrat görünməməlidir.
+- Silinənlər: 110 şəkil (11.3 MB) və 2 komponent. Yeni olanlar: `assets/mascot/bili_{normal,happy,sad,head}.webp` (~65 KB).
+- Skriptlə yoxlanıb: check-all, tsc (6 köhnə xəta), onboarding testi. Telefonda yoxlanmayıb.
+
 ### 🆕 15 dekabr — Codex-in tapdıqları düzəldi (o biri söhbət, səs fayllarına toxunulmayıb)
 - [ ] **7-ci dərs bitir (ən vacib):** hər bölmənin 7-ci dərsində, məsələn Bölmə 5 “Çətirin məndədir!” və ya Bölmə 6-nın 7-ci dərsində, bütün tapşırıqlara yazaraq və seçərək cavab verin. Dərs bitməli, XP verilməli, növbəti dərs açılmalıdır.
   - Əvvəl bu dərslərin heç biri bitmirdi: yazılı və seçim cavabları qeyd olunmurdu.
@@ -465,6 +473,14 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - Cavabı açan ipucu (məzmun dəyişmədi): `u5d3_c24` — “here it is bir nəfəsdə…”, cavab “Here it is!” (`node scripts/check-help.cjs --report`).
 
 ## 3. Sənin qərarını gözləyənlər
+
+### 🆕 15 Dek — 3D silindikdən sonra
+- **22 “Səhnədə tap” tapşırığının şəkli yoxdur.** Variantlar mətn siyahısı kimi göstərilir və cavab vermək olur. Amma tapşırıqların mətnində hələ də “Şəkildə … tap” yazılıb (`unit2/lesson7a.ts:222`, `lesson1b`, `lesson3a/b/c`, `unit1/lesson6/8`, `unit5/*`, `unit6/pools`). Mətni dəyişək, yoxsa 2D şəkilləri gözləyək?
+- **V2 maketləri:** `docs/ekran-v2/vizual/maketler_v2.html`. Qərar lazımdır:
+  - B istiqaməti (səhnə + personaj) qəbul olunurmu?
+  - Çatışmayan 3 şəkil: kurs səhəri, ziyafət otağı və Bili halları.
+  - Tessanın dəri tonu.
+  - 4 köməkçi personaj.
 
 ### 🆕 15 Dek — Sərbəst cavab namizədləri (Qiymətləndirmə mərhələ 4)
 - `docs/SERBEST_CAVAB_NAMIZEDLER.md`: 14 namizəd (8-i Bölmə 6, 4-ü Bölmə 5, 2-si Bölmə 4), sərbəst olmamalı qruplar və 5 sual. Dərs və kod dəyişmədi.

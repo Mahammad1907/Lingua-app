@@ -36,7 +36,7 @@ Module._load = function(name, parent, main) {
 for (const extension of ['.ts', '.tsx']) require.extensions[extension] = (module, filename) => module._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
   compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
 }).outputText, filename);
-require.extensions['.png'] = (module, filename) => { module.exports = filename; };
+for (const image of ['.png', '.webp']) require.extensions[image] = (module, filename) => { module.exports = filename; }; // Bili mascot is .webp (15 Dec 2026)
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const { act, create } = require(process.env.ONBOARDING_RENDERER_MODULE || 'react-test-renderer');
 const { ONBOARDING_KEY } = require('../src/utils/onboarding.ts');

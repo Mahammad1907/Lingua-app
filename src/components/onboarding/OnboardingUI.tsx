@@ -60,10 +60,11 @@ export function Frame({ step, back, title, subtitle, children, action, onAction,
     </View>
   </LinearGradient>;
 }
+// 2D Bili (no 3D art in the app): waving on welcome, cheering on goal / plan.
 const mascots = {
-  welcome: require('../../../assets/onboarding/welcome.png'),
-  goal: require('../../../assets/onboarding/goal.png'),
-  plan: require('../../../assets/onboarding/plan.png'),
+  welcome: require('../../../assets/mascot/bili_normal.webp'),
+  goal: require('../../../assets/mascot/bili_happy.webp'),
+  plan: require('../../../assets/mascot/bili_happy.webp'),
 };
 export function Mascot({ name, large = false }: { name: keyof typeof mascots; large?: boolean }) {
   return <View testID="onboarding-mascot" style={[s.hero, !large && s.smallHero]} pointerEvents="none">

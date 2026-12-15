@@ -57,10 +57,20 @@ assert.equal(heroHeight(700, true, false, 1.5), 0, 'large accessibility text kee
 assert.ok(welcomeSceneHeight(700, 150, 210) <= 700 - 150 - 210 - 60, 'welcome reserves space for headings, objectives, caption and gaps');
 assert.ok(welcomeSceneHeight(580, 150, 210) < welcomeSceneHeight(700, 150, 210), 'artwork shrinks with the remaining viewport');
 assert.ok(Number.isFinite(welcomeSceneHeight(0, 150, 210)), 'first layout has a finite fallback');
-const catalog = JSON.parse(fs.readFileSync(require.resolve('../assets/lessons/scene-library.json')));
-assert.equal(new Set(catalog.map(a => a.id)).size, catalog.length);
-for (const asset of catalog) assert.ok(fs.existsSync(require.resolve('../' + asset.file)), asset.file);
-console.log(`PASS: all 8 presentation modes across 7 lessons; ${listening} listening/review cards; authored translations, keyboard/accessibility layout and reusable assets.`);
+// 15 Dec 2026 (owner): no 3D art in the app (the 3D scene catalog was deleted with the pictures).
+// Rule now: every scene picture that is mapped in code exists on disk, and none of them is a 3D picture.
+const path = require('node:path');
+assert.ok(!fs.existsSync(path.join(__dirname, '../assets/lessons')), 'no 3D lesson art folder');
+for (const [file, map] of [['src/config/sceneImages.ts', 'SCENE_IMAGES'], ['src/utils/lessonAssets.ts', 'lessonSceneSources']]) {
+  const source = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+  const body = source.match(new RegExp(`${map}[^=]*=\\s*\\{([\\s\\S]*?)\\};`));
+  assert.ok(body, `${file}: ${map} map found`);
+  for (const [, rel] of body[1].matchAll(/require\('([^']+)'\)/g)) {
+    assert.ok(!/-3d\.|assets\/lessons\//.test(rel), `${file}: ${rel} is 3D art`);
+    assert.ok(fs.existsSync(path.resolve(path.dirname(path.join(__dirname, '..', file)), rel)), `${file}: ${rel} missing on disk`);
+  }
+}
+console.log(`PASS: all 8 presentation modes across 7 lessons; ${listening} listening/review cards; authored translations, keyboard/accessibility layout; no 3D art, every mapped scene picture exists.`);
 
 const { packetScene } = require('../src/utils/packetScene.ts');
 const newScenes = new Set(['farewell', 'name-card', 'feelings']);

@@ -1,10 +1,12 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import EnergyMeter from '../EnergyMeter';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import type { HomeCourse, HomeModuleItem } from '../../utils/homeCourse';
-import { HomeArtwork } from './HomeArtwork';
 import { HomeIcon, type HomeIconName } from './HomeIcon';
+
+// 15 Dec 2026 (owner): no 3D art. The module cards carry no picture; the hero shows the 2D Bili mascot.
+const BILI = require('../../../assets/mascot/bili_normal.webp');
 
 export const HOME_LANGUAGES = [
   { code: 'en', flag: '🇬🇧', name: 'İngilis dili' },
@@ -37,7 +39,6 @@ function ModuleCard({ item, compact, onOpen }: { item: HomeModuleItem; compact: 
       <LinearGradient colors={current ? ['#1a1a2e', '#1d2035', '#27202b'] : ['#171b34', '#14172d']}
         start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[s.cardBody, current && s.currentBody, compact && s.compactBody]}>
         {current && <View style={s.activeRail} />}
-        <HomeArtwork name={item.artwork} style={[s.cardArt, current && s.currentArt, compact && s.compactArt]} />
         <View style={[s.cardText, compact && s.compactText]}>
           <Text style={[s.moduleLabel, current && s.orange]}>BÖLMƏ {item.order}</Text>
           <Text style={[s.cardTitle, compact && s.compactTitle]}>{item.title}</Text>
@@ -87,7 +88,7 @@ export function HomeDashboard({ course, language, level, xp, compact = false, to
         </View>
         <View style={s.hero}>
           <View style={s.heroCopy}><Text style={s.heading}>Bölmələr</Text><Text style={s.subtitle}>{meta.name} · {level}</Text><Text style={s.xpBadge}>{xp} XP</Text></View>
-          <HomeArtwork name="fox" style={s.heroFox} />
+          <Image source={BILI} style={s.heroFox} resizeMode="contain" accessible={false} />
           <View style={s.helloMarks}><View style={[s.helloDash, { transform: [{ rotate: '33deg' }] }]} /><View style={s.helloDash} /><View style={[s.helloDash, { transform: [{ rotate: '-33deg' }] }]} /></View>
         </View>
         <View style={s.courseLine}>
@@ -99,7 +100,7 @@ export function HomeDashboard({ course, language, level, xp, compact = false, to
           <View style={s.dots} pointerEvents="none">{Array.from({ length: Math.min(95, course.items.length * 12) }, (_, i) => <View key={i} style={s.dot} />)}</View>
           {course.items.map((item) => <ModuleCard key={item.id} item={item} compact={compact} onOpen={onOpen} />)}
         </View> : <View style={s.empty}>
-          <HomeArtwork name="headphones" style={s.emptyArt} /><Text style={s.emptyTitle}>Bölmələr hazırlanır</Text>
+          <Text style={s.emptyTitle}>Bölmələr hazırlanır</Text>
           <Text style={s.emptyText}>{meta.name} · {level} dərsləri əlavə ediləndə burada görünəcək.</Text>
           <Pressable onPress={onSelect} accessibilityRole="button" style={s.emptyButton}><Text style={s.emptyButtonText}>Dil və səviyyə seç</Text></Pressable>
         </View>}
@@ -140,8 +141,8 @@ const s = StyleSheet.create({
   heading: { color: '#fcf9ff', fontSize: 34, fontWeight: '800', letterSpacing: -.8, lineHeight: 41 },
   subtitle: { color: PURPLE, fontSize: 16, fontWeight: '700', marginTop: 1 },
   xpBadge: { color: '#c1afd9', fontSize: 10, fontWeight: '700', marginTop: 6 },
-  heroFox: { position: 'absolute', right: 5, top: -10, width: 133, height: 111 },
-  helloMarks: { position: 'absolute', right: 129, top: 43, gap: 6 }, helloDash: { height: 2, width: 10, borderRadius: 2, backgroundColor: ORANGE },
+  heroFox: { position: 'absolute', right: 18, top: -10, width: 92, height: 111 },
+  helloMarks: { position: 'absolute', right: 116, top: 43, gap: 6 }, helloDash: { height: 2, width: 10, borderRadius: 2, backgroundColor: ORANGE },
   courseLine: { flexDirection: 'row', gap: 9, alignItems: 'center', marginTop: 3, marginBottom: 12, paddingHorizontal: 4 },
   coursePercent: { color: PURPLE, fontSize: 12, fontWeight: '700' }, courseTrack: { flex: 1 },
   courseCaption: { fontSize: 8.2, color: PURPLE, fontWeight: '500' },
@@ -155,8 +156,7 @@ const s = StyleSheet.create({
   cardBody: { flexDirection: 'row', alignItems: 'center', minHeight: 86, borderRadius: 12, paddingVertical: 11, paddingRight: 23, position: 'relative', overflow: 'hidden' },
   currentBody: { minHeight: 164, alignItems: 'flex-start', paddingTop: 13, paddingBottom: 10, paddingRight: 12 },
   activeRail: { position: 'absolute', top: 0, bottom: 0, left: 0, width: 4, borderTopLeftRadius: 13, borderBottomLeftRadius: 13, backgroundColor: '#ffa039' },
-  cardArt: { width: 101, height: 78, position: 'absolute', left: 2, top: 4 }, currentArt: { width: 111, height: 107, top: 16, left: 1 },
-  cardText: { flex: 1, marginLeft: 117 }, moduleLabel: { color: PURPLE, fontSize: 9.8, fontWeight: '800', marginBottom: 3 },
+  cardText: { flex: 1, marginLeft: 18 }, moduleLabel: { color: PURPLE, fontSize: 9.8, fontWeight: '800', marginBottom: 3 },
   cardTitle: { color: '#f9f6ff', fontSize: 16, fontWeight: '800', lineHeight: 20, letterSpacing: -.2 },
   cardArrow: { position: 'absolute', right: 9, top: 31 },
   completionLine: { flexDirection: 'row', alignItems: 'center', marginTop: 7, gap: 7 }, check: { width: 22, height: 22, borderRadius: 11, backgroundColor: '#32e3bc', alignItems: 'center', justifyContent: 'center' },
@@ -172,7 +172,7 @@ const s = StyleSheet.create({
   navItem: { flex: 1, alignItems: 'center', minHeight: 53, paddingBottom: 6, gap: 4, position: 'relative' }, navLabel: { color: PURPLE, fontSize: 11.5, fontWeight: '600' },
   navUnderline: { position: 'absolute', left: 14, right: 14, bottom: 0, height: 3, borderRadius: 2, backgroundColor: ORANGE },
   compactPill: { gap: 3, paddingHorizontal: 5 }, compactFlag: { fontSize: 16 }, compactLanguage: { fontSize: 9 }, compactLogo: { fontSize: 22 }, compactBattery: { width: 62 }, compactEnergyLabel: { fontSize: 9 },
-  compactBody: { paddingRight: 22 }, compactArt: { width: 87, height: 75 }, compactText: { marginLeft: 96 }, compactTitle: { fontSize: 14, lineHeight: 18 },
-  pressed: { opacity: .78 }, empty: { alignItems: 'center', paddingVertical: 45, paddingHorizontal: 20 }, emptyArt: { width: 120, height: 105 }, emptyTitle: { color: '#f9f4ff', fontSize: 20, fontWeight: '700', marginTop: 15 },
+  compactBody: { paddingRight: 22 }, compactText: { marginLeft: 14 }, compactTitle: { fontSize: 14, lineHeight: 18 },
+  pressed: { opacity: .78 }, empty: { alignItems: 'center', paddingVertical: 45, paddingHorizontal: 20 }, emptyTitle: { color: '#f9f4ff', fontSize: 20, fontWeight: '700', marginTop: 15 },
   emptyText: { color: '#b4a8cc', textAlign: 'center', lineHeight: 22, marginTop: 9 }, emptyButton: { borderRadius: 10, padding: 13, backgroundColor: '#26203b', marginTop: 20 }, emptyButtonText: { color: PURPLE, fontWeight: '700' },
 });

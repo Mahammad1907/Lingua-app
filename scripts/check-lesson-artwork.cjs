@@ -33,7 +33,8 @@ for (const lesson of firstConversationLessons) {
 }
 assert.equal(firstConversationLessons.length, 6);
 assert.equal(kinds.size, 5, 'use different visual situations, not a fox on every task');
-const names = ['teacher-board', 'morning', 'afternoon', 'evening', 'conversation'];
-const bytes = names.reduce((total, name) => total + fs.statSync(require.resolve(`../assets/lessons/${name}-3d.webp`)).size, 0);
-assert.ok(bytes < 450_000, 'keep the five local illustrations below 450KB');
-console.log(`Lesson artwork checks passed: ${tasks} tasks, 6 lessons, 5 visual kinds, ${bytes} bytes.`);
+// 15 Dec 2026 (owner): no 3D art in the app. The board and cards are drawn in code: no picture file at all.
+const artwork = fs.readFileSync(require.resolve('../src/components/lesson/LessonArtwork3D.tsx'), 'utf8');
+assert.ok(!/require\(/.test(artwork), 'lesson artwork loads no picture (no 3D art)');
+assert.ok(!fs.existsSync(require('node:path').join(__dirname, '../assets/lessons')), 'the 3D lesson pictures are gone');
+console.log(`Lesson artwork checks passed: ${tasks} tasks, 6 lessons, 5 visual kinds, no 3D picture files.`);

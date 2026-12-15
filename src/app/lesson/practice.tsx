@@ -90,9 +90,9 @@ function lookupTranslation(
 
 function getMascotForRetry(wrongCount: number) {
   if (wrongCount >= 4) {
-    return require('../../../assets/mascot/fox_sad.png');
+    return require('../../../assets/mascot/bili_sad.webp');
   }
-  return require('../../../assets/mascot/fox_normal.png');
+  return require('../../../assets/mascot/bili_normal.webp');
 }
 
 function getRetryTitle(wrongCount: number): string {
@@ -917,7 +917,7 @@ const speak = useCallback(async (text: string, lang: Language | undefined) => {
                           outputRange: ['-12deg', '0deg', '12deg'],
                         }),
                       },
-                      { translateY: -70 },
+                      { translateY: -40 },
                     ],
                   },
                 ]}
@@ -1417,15 +1417,16 @@ const styles = StyleSheet.create({
     elevation: 12,
   },
   modalMascotWrapper: {
-    marginBottom: 8,
+    marginBottom: -16,
     marginTop: -20,
     marginHorizontal: -20,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  // 2D Bili is portrait (~0.8 wide).
   modalMascot: {
-    width: 280,
-    height: 280,
+    width: 150,
+    height: 180,
   },
   modalTitle: {
     fontSize: 24,

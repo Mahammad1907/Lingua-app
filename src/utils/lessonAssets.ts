@@ -1,17 +1,11 @@
 import { Image as NativeImage } from 'react-native';
 import { Image } from 'expo-image';
-export const classroomSource = require('../../assets/lessons/written-classroom.webp');
-export const lessonSceneSources = {
-  conversation: require('../../assets/lessons/conversation-3d.webp'),
-  gratitude: require('../../assets/lessons/scenes/gratitude-3d.webp'),
-  apology: require('../../assets/lessons/scenes/apology-3d.webp'),
-  clarify: require('../../assets/lessons/scenes/clarify-3d.webp'),
-  farewell: require('../../assets/lessons/scenes/farewell-3d.webp'),
-  'name-card': require('../../assets/lessons/scenes/name-card-3d.webp'),
-  feelings: require('../../assets/lessons/scenes/feelings-3d.webp'),
-};
+import type { ReusableSceneId } from './packetScene';
+// 15 Dec 2026 (owner): no 3D art in the app. The 3D classroom and scene pictures were deleted; the board is drawn
+// in code (LessonSurface ClassroomScene). New 2D scene pictures are mapped here by their stable id when they exist.
+export const lessonSceneSources: Partial<Record<ReusableSceneId, number>> = {};
 const warmed = new Set<string>();
-export async function warmLessonArtwork(sources: readonly number[] = [classroomSource, lessonSceneSources.conversation]) {
+export async function warmLessonArtwork(sources: readonly number[] = Object.values(lessonSceneSources)) {
   await Promise.all([...new Set(sources)].map(async source => {
     let uri: string | undefined;
     try {

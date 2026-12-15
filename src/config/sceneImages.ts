@@ -2,96 +2,17 @@
  * Lesson scene pictures, keyed by the scene ids used in lesson data (`scenes: [...]`).
  * The full list of planned pictures is in docs/SEKIL_SIYAHISI.md.
  * When a picture is ready: put the file at the path given in that list and add one line here, e.g.
- *   'd1/meet-street': require('../../assets/lessons/d1/meet-street.webp'),
+ *   'd1/meet-street': require('../../assets/scenes/meet-street.webp'),
  */
-export const SCENE_IMAGES: Record<string, number> = {
-  'd1/cafe-door-scene': require('../../assets/lessons/d1/cafe-door-scene.webp'),
-  'd1/boy-leaving': require('../../assets/lessons/d1/boy-leaving.webp'),
-  'd1/boy-party-leaving': require('../../assets/lessons/d1/boy-party-leaving.webp'),
-  'd1/video-start': require('../../assets/lessons/d1/video-start.webp'),
-  'd1/video-end': require('../../assets/lessons/d1/video-end.webp'),
-  'd2/new-friend': require('../../assets/lessons/d2/new-friend.webp'),
-  'd2/new-classmates': require('../../assets/lessons/d2/new-classmates.webp'),
-  'd2/registration': require('../../assets/lessons/d2/registration.webp'),
-  'd2/game-profile': require('../../assets/lessons/d2/game-profile.webp'),
-  'd6/street-ask': require('../../assets/lessons/d6/street-ask.webp'),
-  'd6/foot-step': require('../../assets/lessons/d6/foot-step.webp'),
-  'd6/bus-stop': require('../../assets/lessons/d6/bus-stop.webp'),
-  'd6/cafe-spill': require('../../assets/lessons/d6/cafe-spill.webp'),
-  'd8/party': require('../../assets/lessons/d8/party.webp'),
-  'd8/party-door': require('../../assets/lessons/d8/party-door.webp'),
-  'd8/party-meet': require('../../assets/lessons/d8/party-meet.webp'),
-  'd8/party-talk': require('../../assets/lessons/d8/party-talk.webp'),
-  'd8/online-class': require('../../assets/lessons/d8/online-class.webp'),
-  'u2/bus-stop': require('../../assets/lessons/u2/bus-stop.webp'),
-  'u2/bus-stop-2': require('../../assets/lessons/u2/bus-stop-2.webp'),
-  'u2/parking-zones': require('../../assets/lessons/u2/parking-zones.webp'),
-  'u2/parking-zones-2': require('../../assets/lessons/u2/parking-zones-2.webp'),
-  'u2/airport-gates': require('../../assets/lessons/u2/airport-gates.webp'),
-  'u2/airport-gates-2': require('../../assets/lessons/u2/airport-gates-2.webp'),
-  'u2/airport-board': require('../../assets/lessons/u2/airport-board.webp'),
-  'u2/airport-board-2': require('../../assets/lessons/u2/airport-board-2.webp'),
-  'u2/gym-lockers': require('../../assets/lessons/u2/gym-lockers.webp'),
-  'u2/gym-lockers-2': require('../../assets/lessons/u2/gym-lockers-2.webp'),
-  'u2/registration-desk': require('../../assets/lessons/u2/registration-desk.webp'),
-  'u2/form-course': require('../../assets/lessons/u2/form-course.webp'),
-  'u2/form-gym': require('../../assets/lessons/u2/form-gym.webp'),
-  'u2/form-office': require('../../assets/lessons/u2/form-office.webp'),
-  'u2/form-library': require('../../assets/lessons/u2/form-library.webp'),
-  'u2/form-pool': require('../../assets/lessons/u2/form-pool.webp'),
-  'u2/word-letters-tv': require('../../assets/lessons/u2/word-letters-tv.webp'),
-  'u2/word-letters-id': require('../../assets/lessons/u2/word-letters-id.webp'),
-  'u2/word-letters-gps': require('../../assets/lessons/u2/word-letters-gps.webp'),
-  'u2/word-letters-bmw': require('../../assets/lessons/u2/word-letters-bmw.webp'),
-  'u2/word-letters-cd': require('../../assets/lessons/u2/word-letters-cd.webp'),
-  'u2/word-letters-dj': require('../../assets/lessons/u2/word-letters-dj.webp'),
-  'u2/word-letters-ok': require('../../assets/lessons/u2/word-letters-ok.webp'),
-  'u2/word-letters-qr': require('../../assets/lessons/u2/word-letters-qr.webp'),
-  'u2/word-letters-usa': require('../../assets/lessons/u2/word-letters-usa.webp'),
-  'u2/word-email': require('../../assets/lessons/u2/word-email.webp'),
-  'u2/word-whats-email': require('../../assets/lessons/u2/word-email.webp'),
-  'u2/word-phone-number': require('../../assets/lessons/u2/word-phone-number.webp'),
-  'u2/word-how-old': require('../../assets/lessons/u2/word-birthday.webp'),
-  'u2/word-years-old': require('../../assets/lessons/u2/word-birthday.webp'),
-  'u2/word-im-25': require('../../assets/lessons/u2/word-birthday.webp'),
-  'u2/word-first-name': require('../../assets/lessons/u2/word-first-name.webp'),
-  'u2/word-last-name': require('../../assets/lessons/u2/word-last-name.webp'),
-  'u2/word-whats-last-name': require('../../assets/lessons/u2/word-last-name.webp'),
-  'u2/word-mr-ms': require('../../assets/lessons/u2/word-mr-ms.webp'),
-  'u2/word-letters-hd': require('../../assets/lessons/u2/word-letters-hd.webp'),
-  'u2/word-at': require('../../assets/lessons/u2/word-at.webp'),
-  'u2/word-double': require('../../assets/lessons/u2/word-double.webp'),
-  'u3/airport': require('../../assets/lessons/u3/airport.webp'),
-  'u3/train': require('../../assets/lessons/u3/train.webp'),
-  'u3/hostel': require('../../assets/lessons/u3/hostel.webp'),
-  'u3/hostel-kitchen': require('../../assets/lessons/u3/hostel-kitchen.webp'),
-  'u3/videocall': require('../../assets/lessons/u3/videocall.webp'),
-  'u3/cafe': require('../../assets/lessons/u3/cafe.webp'),
-  'u3/party': require('../../assets/lessons/u3/party.webp'),
-  'u3/word-azerbaijan': require('../../assets/lessons/u3/word-azerbaijan.webp'),
-  'u3/word-turkey': require('../../assets/lessons/u3/word-turkey.webp'),
-  'u3/word-georgia': require('../../assets/lessons/u3/word-georgia.webp'),
-  'u3/word-russia': require('../../assets/lessons/u3/word-russia.webp'),
-  'u3/word-iran': require('../../assets/lessons/u3/word-iran.webp'),
-  'u3/word-uk': require('../../assets/lessons/u3/word-uk.webp'),
-  'u3/word-england': require('../../assets/lessons/u3/word-england.webp'),
-  'u3/word-usa': require('../../assets/lessons/u3/word-usa.webp'),
-  'u3/word-germany': require('../../assets/lessons/u3/word-germany.webp'),
-  'u3/word-france': require('../../assets/lessons/u3/word-france.webp'),
-  'u3/word-he': require('../../assets/lessons/u3/word-he.webp'),
-  'u3/word-she': require('../../assets/lessons/u3/word-she.webp'),
-  'u3/word-country': require('../../assets/lessons/u3/word-country.webp'),
-  'u3/word-city': require('../../assets/lessons/u3/word-city.webp'),
-  'u3/word-language': require('../../assets/lessons/u3/word-language.webp'),
-  'u3/word-nationality': require('../../assets/lessons/u3/word-nationality.webp'),
-  'u3/word-here': require('../../assets/lessons/u3/word-here.webp'),
-};
+// 15 Dec 2026 (owner): the app holds no 3D art. Every 3D scene picture was deleted; new 2D art comes later.
+// The scene ids stay in the lesson data — map each new 2D picture back here (the file must exist on disk).
+export const SCENE_IMAGES: Record<string, number> = {};
 
 /**
  * Temporary markers: while true, every place that waits for a picture shows a dashed frame with the
- * picture's number from docs/SEKIL_SIYAHISI.md. Set to false before release.
+ * picture's number from docs/SEKIL_SIYAHISI.md. Off (15 Dec 2026): screens without art show no frame at all.
  */
-export const SHOW_IMAGE_SLOTS = true;
+export const SHOW_IMAGE_SLOTS = false;
 
 /** Number and short description of each planned picture (docs/SEKIL_SIYAHISI.md). */
 export const SCENE_NOTES: Record<string, string> = {

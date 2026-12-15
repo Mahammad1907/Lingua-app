@@ -1,7 +1,7 @@
 import FixedLessonViewport from './FixedLessonViewport';
 import LessonExplanationCard from './LessonExplanationCard';
 import { mascotText } from '../../utils/mascot';
-import { classroomSource, lessonSceneSources, warmLessonArtwork } from '../../utils/lessonAssets';
+import { lessonSceneSources, warmLessonArtwork } from '../../utils/lessonAssets';
 import { Stack, useFocusEffect, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -99,7 +99,7 @@ export default function PacketLesson({ packet }: { packet: Content }) {
   const turn = card?.turns?.[0]; const rule: PacketRule | undefined = turn?.rule || card?.rule;
   const audio = turn?.audio || card?.audio;
   useEffect(() => {
-    const next = [classroomSource, ...flow.slice(index, index + 4).flatMap(c => { const id = packetScene(mapNumber(packet), c); return id ? [lessonSceneSources[id]] : []; })];
+    const next = flow.slice(index, index + 4).flatMap(c => { const id = packetScene(mapNumber(packet), c); const source = id ? lessonSceneSources[id] : undefined; return source ? [source] : []; });
     void warmLessonArtwork(next);
   }, [flow, index, packet.order]);
   const textPrompt = technicalText || transcriptShown;
@@ -320,7 +320,7 @@ export default function PacketLesson({ packet }: { packet: Content }) {
         <LessonExplanationCard visible={detailsOpen} title="Tapşırıqların nəticələri" onClose={() => setDetailsOpen(false)}>{flow.filter(c => c.kind === 'task' || c.kind === 'voice').map(c => <View key={c.id} style={s.resultRow}><Text style={s.body}>{c.turns?.[0]?.prompt || c.title}</Text><LessonTextMotion state={outcomes[c.id]?.evidence?.technicalText || outcomes[c.id]?.evidence?.transcriptShown ? 'idle' : outcomeMotion(outcomes[c.id]?.status)} style={s.note}>{`${outcomes[c.id]?.evidence?.technicalText || outcomes[c.id]?.evidence?.transcriptShown ? 'Dinləmə yoxlanmadı · ' : ''}${labels[outcomes[c.id]?.status || 'unverified']} · ${outcomes[c.id]?.spoken ? 'Səsli cavab' : 'Yazılı cavab'}`}</LessonTextMotion></View>)}</LessonExplanationCard>
         {completionError ? <Text accessibilityLiveRegion="polite" style={s.error}>{completionError}</Text> : null}
       </> : <>
-        {card.kind !== 'voice' && !voiceLayout && sceneHeight > 0 ? audio ? <ListeningScene playing={playing} height={sceneHeight} /> : scene ? <ReusableLessonScene name={scene} height={sceneHeight} /> : <ClassroomScene height={sceneHeight} text={boardText.slice(0, 90)} freshWords={card.kind === 'teach' ? newLessonWords(packet, b1Packet) : undefined} /> : null}
+        {card.kind !== 'voice' && !voiceLayout && sceneHeight > 0 ? audio ? <ListeningScene playing={playing} height={sceneHeight} /> : scene && lessonSceneSources[scene] ? <ReusableLessonScene name={scene} height={sceneHeight} /> : <ClassroomScene height={sceneHeight} text={boardText.slice(0, 90)} freshWords={card.kind === 'teach' ? newLessonWords(packet, b1Packet) : undefined} /> : null}
         <View style={[s.taskBody, voiceLayout && s.voiceBody]}>
         {reviewing ? <LessonReviewNotice key={card.id} /> : card.id.startsWith('recheck:') ? <Text style={s.note}>Əvvəl məşq etdiyin bu bacarığı yenidən yoxlayaq.</Text> : null}
         {audio && card.kind !== 'voice' ? <Text style={s.cardTitle}>{turn?.prompt || card.body}</Text> : <Surface accent={card.kind === 'intro' ? 'orange' : 'violet'}>

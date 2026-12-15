@@ -1,8 +1,5 @@
-import ArtworkFade from './ArtworkFade';
-import LessonImage from './LessonImage';
-import { classroomSource } from '../../utils/lessonAssets';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useState, type PropsWithChildren } from 'react';
+import { type PropsWithChildren } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import { useUserStore } from '../../store/userStore';
@@ -34,15 +31,9 @@ export function LessonEnergy() {
 export function LessonButton({ label, onPress, disabled = false }: { label: string; onPress: () => void; disabled?: boolean }) {
   return <Pressable accessibilityRole="button" accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={({ pressed }) => [ui.buttonGlow, disabled && { opacity: .48 }, pressed && { transform: [{ scale: .98 }] }]}><LinearGradient colors={['#FFC04F', '#FF8A2B']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={ui.button}><Text style={ui.buttonText}>{label}</Text><LessonIcon name="arrow" color="#251624" /></LinearGradient></Pressable>;
 }
-export function ClassroomScene({ text, height, welcome = false, fit = 'cover', freshWords }: { text: string; height: number; welcome?: boolean; fit?: 'cover' | 'contain'; freshWords?: ReadonlySet<string> }) {
-  const [width, setWidth] = useState(350);
-  const scale = (fit === 'contain' ? Math.min : Math.max)(width / 1200, height / 800);
-  const imageWidth = 1200 * scale, imageHeight = 800 * scale;
-  const board = { left: (width - imageWidth) / 2 + imageWidth * .44, top: (height - imageHeight) / 2 + imageHeight * .24, width: imageWidth * .45, height: imageHeight * .43 };
-  return <View onLayout={e => setWidth(e.nativeEvent.layout.width)} style={{ width: '100%', height, overflow: 'hidden', borderRadius: welcome ? 0 : 20 }}><LessonImage source={classroomSource} fit={fit} style={StyleSheet.absoluteFill} />
-    <View style={[ui.board, board]}>{!welcome ? <Text numberOfLines={1} style={ui.boardLabel}>BİRFOX İLƏ MƏŞQ</Text> : null}<Text adjustsFontSizeToFit minimumFontScale={.7} numberOfLines={4} style={[ui.boardText, welcome && { fontSize: 35, lineHeight: 43, fontStyle: 'italic', fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif' }]}>{freshWords ? vocabularyParts(text, freshWords).map((part, i) => part.fresh ? <Text key={i} style={{ color: ink.orange }}>{part.text}</Text> : part.text) : text}</Text><View style={ui.chalk} /></View>
-    <ArtworkFade />
-  </View>;
+// 15 Dec 2026 (owner): no 3D classroom picture any more — the chalkboard is drawn in code, no image asset.
+export function ClassroomScene({ text, height, welcome = false, freshWords }: { text: string; height: number; welcome?: boolean; freshWords?: ReadonlySet<string> }) {
+  return <View style={[ui.board, { height }]}>{!welcome ? <Text numberOfLines={1} style={ui.boardLabel}>BİRFOX İLƏ MƏŞQ</Text> : null}<Text adjustsFontSizeToFit minimumFontScale={.7} numberOfLines={4} style={[ui.boardText, welcome && { fontSize: 35, lineHeight: 43, fontStyle: 'italic', fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif' }]}>{freshWords ? vocabularyParts(text, freshWords).map((part, i) => part.fresh ? <Text key={i} style={{ color: ink.orange }}>{part.text}</Text> : part.text) : text}</Text><View style={ui.chalk} /></View>;
 }
 // An honest level history: every column is a measured microphone sample, never a timer loop.
 export function InputLevelWave({ levels, active }: { levels: number[]; active: boolean }) {
@@ -60,6 +51,6 @@ export const ui = StyleSheet.create({
   surface: { borderWidth: 1, borderRadius: 22, padding: 16, gap: 9, shadowColor: '#8861EE', shadowOffset: { width: 0, height: 0 }, shadowOpacity: .12, shadowRadius: 13 },
   buttonGlow: { borderRadius: 24, shadowColor: '#FF922B', shadowOffset: { width: 0, height: 3 }, shadowOpacity: .2, shadowRadius: 14 },
   button: { minHeight: 54, borderRadius: 24, paddingHorizontal: 24, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }, buttonText: { fontSize: 17, fontWeight: '800', color: '#241728' },
-  board: { position: 'absolute', left: '44%', top: '24%', width: '45%', height: '43%', alignItems: 'center', justifyContent: 'center', padding: 7, gap: 8 }, boardLabel: { color: '#BEB3EC', fontSize: 7, fontWeight: '700', letterSpacing: 1 }, boardText: { fontSize: 21, lineHeight: 27, fontWeight: '800', color: '#F6F5E9', textAlign: 'center' }, chalk: { width: 43, height: 2, backgroundColor: ink.orange, transform: [{ rotate: '-4deg' }] },
+  board: { width: '100%', borderRadius: 20, borderWidth: 5, borderColor: '#4A3424', backgroundColor: '#1D3B33', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, paddingVertical: 8, gap: 8, overflow: 'hidden' }, boardLabel: { color: '#BEB3EC', fontSize: 7, fontWeight: '700', letterSpacing: 1 }, boardText: { fontSize: 21, lineHeight: 27, fontWeight: '800', color: '#F6F5E9', textAlign: 'center' }, chalk: { width: 43, height: 2, backgroundColor: ink.orange, transform: [{ rotate: '-4deg' }] },
   wave: { height: 58, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 }, selection: { width: 24, height: 24, borderRadius: 12, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
 });

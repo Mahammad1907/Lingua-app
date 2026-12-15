@@ -3,7 +3,7 @@ import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { Stack } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text, TextInput } from './AppText';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { VoiceTurn } from '../data/firstConversation';
@@ -11,11 +11,11 @@ import { RecordedVoice } from './VoiceMessageComposer';
 import RecognizedVoiceComposer, { RecognizedVoice } from './RecognizedVoiceComposer';
 import { checkSpokenAnswer } from '../utils/spokenAnswer';
 import VoiceWave from './VoiceWave';
-import { HomeArtwork } from './home/HomeArtwork';
 import { TeacherBoard3D } from './lesson/LessonArtwork3D';
 import { lessonTheme as t } from '../constants/lessonTheme';
 import { useUserStore } from '../store/userStore';
 import EnergyMeter from './EnergyMeter';
+const BILI_HEAD = require('../../assets/mascot/bili_head.webp'); // 2D Bili head (no 3D art since Dec 2026)
 
 function OwnVoice({ voice, active, onPlay, disabled = false }: { voice: RecordedVoice; active: boolean; onPlay: () => void; disabled?: boolean }) {
   const player = useAudioPlayer({ uri: voice.uri });
@@ -85,7 +85,7 @@ export default function VoiceChatLesson({ turns, onFinish, onBack, initialName =
     <Stack.Screen options={{ headerShown: false }} />
     <View style={styles.header}>
       <TouchableOpacity onPress={onBack} style={styles.back}><Text style={styles.backText}>←</Text></TouchableOpacity>
-      <HomeArtwork name="headphones" style={{ width: 36, height: 40 }} />
+      <Image source={BILI_HEAD} style={{ width: 44, height: 34 }} resizeMode="contain" accessible={false} />
       <View style={{ flex: 1 }}><Text style={styles.name}>{mascotText("BirFox")}</Text><Text style={styles.subtitle}>Səsli söhbət məşqi</Text></View>
       <EnergyMeter compact />
     </View>
