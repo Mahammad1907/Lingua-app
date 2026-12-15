@@ -298,12 +298,12 @@
    },
    {
     "role": "friend",
-    "text": "Sure! 😊",
+    "text": "OK! 😊",
     "existing": true
    }
   ],
   "shown_english": [],
-  "action_result": "1-ci növbə: “Yes, I do.” → Tessa “Me too! 😄”, “No, I don't.” → “Oh, OK!”. 2-ci növbə “Yes, I am.” → Tessa “Sure! 😊” deyib sənə içki gətirməyə gedir (bağlanış). “Yes, I like.” → Səhv (kind do); “Yes, I do.” 2-ci növbədə → Səhv (kind be).",
+  "action_result": "1-ci növbə: “Yes, I do.” → Tessa “Me too! 😄”, “No, I don't.” → “Oh, OK!”. 2-ci növbə “Yes, I am.” → Tessa “OK! 😊” deyib sənə içki gətirməyə gedir (bağlanış). “Yes, I like.” → Səhv (kind do); “Yes, I do.” 2-ci növbədə → Səhv (kind be).",
   "new_audio": [],
   "visual": "mövcud: ChatTimeline / LiveChat lenti, HoldToTalk | yeni: rol kartı ikonları (alma, susuzluq — boş stəkan), növbə göstəricisi",
   "komek": [
@@ -351,7 +351,7 @@
    ]
   },
   "reason": "Köhnə “Söhbət” uyğun cavabı cütləşdirmək idi (match). Üz-üzə 2 qiymətli növbə (EKR-3, sahib 15 Dek) → Mini dialoq (kataloq §6 c07-ni Mini dialoq kimi göstərir). Hissədə yeganə S3-dür.",
-  "risk": "Kataloq §6 bağlanış üçün yeni friend “Here you go!” təklif edirdi; burada mövcud friend “Sure! 😊” işlədilir, yeni səs 0. 2 qiymətli növbə (EKR-3, 15 Dek): proxy ilə 2 sorğu. Köhnə 3-cü növbə (“Water or juice?” → “Juice, please.”) çıxdı; seçim sualı yazılı əkizdə qalır. Oxu → danışıq: tapşırıq optional olur (fərziyyə Q18). Yazılı əkiz: Q1."
+  "risk": "Kataloq §6 bağlanış üçün yeni friend “Here you go!” təklif edirdi; burada mövcud friend “OK! 😊” işlədilir (“Sure!” xahişə cavabdır, “Yes, I am.”-ə uyğun deyil), yeni səs 0. 2 qiymətli növbə (EKR-3, 15 Dek): proxy ilə 2 sorğu. Köhnə 3-cü növbə (“Water or juice?” → “Juice, please.”) çıxdı; seçim sualı yazılı əkizdə qalır. Oxu → danışıq: tapşırıq optional olur (fərziyyə Q18). Yazılı əkiz: Q1."
  },
  {
   "id": "u6d8_c08",

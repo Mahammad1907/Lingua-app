@@ -48,7 +48,7 @@ Hər qərar üçün qısa format: **sual → variantlar → tövsiyə (niyə) �
 
 ### T2. Danışıq təkrarı yazılı əkizlə olsunmu? (Q1)  *(yaddaş, danışıq)*
 - **Sual:** Danışıq tapşırığı gündəlik təkrara yazılı versiya (mesaj) kimi girsinmi?
-- **Fakt:** Əkiz 207 sətirdə var: 176-sı dərsdə, 31-i pool-da (15 Dek, EKR-4c-dən sonra; əvvəl 206 / 175). Əkiz olsa, gündəlik təkrara 555 dərs tapşırığı düşə bilər, olmasa 379. "Xeyr" + proxy olarsa, təkrarlar 199 əlavə proxy sorğusu deməkdir. Bu da saatda 20 limitinə yaxınlaşır. İntervallar dəyişmir.
+- **Fakt:** Əkiz 207 sətirdə var: 176-sı dərsdə, 31-i pool-da (15 Dek, EKR-4c-dən sonra; əvvəl 206 / 175). Əkiz olsa, gündəlik təkrara 555 dərs tapşırığı düşə bilər, olmasa 379. "Xeyr" + proxy olarsa, təkrarlar 196 (15 Dek yenidən hesablandı: 176 + dərsdəki 20 S3-ün 2-ci növbəsi; əvvəl 199 yazılmışdı) əlavə proxy sorğusu deməkdir. Bu da saatda 20 limitinə yaxınlaşır. İntervallar dəyişmir.
 - **Variantlar:** A) Bəli, əkiz **Yaz ekranında** (W1.cavab/W1.ilk). Xəritə belə qurulub. B) Bəli, amma eyni Danış ekranında, kanal mesaja çevrilir (mexanika §3.0.7). C) Xeyr, danışıq təkrara girmir.
 - **Tövsiyə:** A. **Niyə:** nəticə dürüst şəkildə yazı kimi qeyd olunur (halqada danışıq review-dan gəlmir), proxy limiti yeyilmir və xəritə artıq belədir. Kodda bir ad seçilməlidir (mexanika id-si).
 - **Bloklayır:** `reviewable()` və `lessonSkills`-də bir sətirlik dəyişiklik, UZUNMUDDETLI §4, A2–A5 və A11 sualları.

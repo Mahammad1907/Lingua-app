@@ -153,12 +153,11 @@ assert.equal(L.taskStatus(undefined), 'unverified');
 // ref must be written outside any updater, before setRecords.
 {
   const src = fs.readFileSync(require.resolve('../src/components/design/DesignLesson.tsx'), 'utf8');
-  const writes = src.split('\n').filter(l => /recordsRef\.current\s*=(?!=)/.test(l));
-  assert.ok(writes.length >= 1, 'update() writes recordsRef');
-  for (const l of writes) {
-    assert.doesNotMatch(l, /setRecords\(\s*\(?\w*\)?\s*=>/, `recordsRef is written inside a setRecords updater: ${l.trim().slice(0, 120)}`);
-    assert.ok(!/setRecords\(/.test(l) || l.indexOf('recordsRef.current =') < l.indexOf('setRecords('), 'recordsRef is written before setRecords');
-  }
+  // Whole source, not line by line: an updater spread over several lines is caught too.
+  assert.doesNotMatch(src, /setRecords\(\s*\(?\s*\w*\s*\)?\s*=>[\s\S]{0,400}?recordsRef\.current\s*=(?!=)/, 'recordsRef is written inside a setRecords updater');
+  const upd = src.match(/const update = \([^)]*\) => \{([^\n]*)\n/);
+  assert.ok(upd, 'update() found');
+  assert.match(upd[1], /recordsRef\.current\s*=\s*next;\s*setRecords\(next\)/, 'update() writes the ref, then setRecords(next)');
 }
 
 console.log(`PASS: Lesson 1 redesign — ${flow.length} cards, ${ids.required.length} required + ${ids.optional.length} voice tasks, names, grading, explanations and statuses.`);
