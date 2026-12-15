@@ -92,7 +92,7 @@ Toxunulmayanlar:
 - `src/utils/*` dəyişməyib.
 - Hər tapşırığın öz qəbul nümunəsi var. Natamam cavab səbəbi ilə səhv sayılır ("Nömrəni də yaz.", "missing" növü).
 - Ziddiyyətli və köhnə tipik səhvlər yenə rədd olunur.
-- Yoxlama: `scripts/check-exam-stage1.cjs` (113 cavab). O, hər səslənən sətrin öz səsində faylı olduğunu da yoxlayır.
+- Yoxlama: `scripts/check-exam-stage1.cjs` (118 cavab). O, hər səslənən sətrin öz səsində faylı olduğunu da yoxlayır.
 
 ## 7. Tətbiqin ölçüsü
 

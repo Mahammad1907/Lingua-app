@@ -106,6 +106,7 @@ export const exam: DesignLesson = {
       rule: own(SISTER_MORE, "Yes, I do. Her name is Lina. She's a student.", "No, I don't. I have a brother."),
       variants: [
         ...HAVE_MISTAKES("Yes, I do. / No, I don't."), ...ASK_MISTAKES,
+        { match: { pattern: String.raw`^\W*no\b[\s\S]*\bi\s+have\s+a\s+(?:\p{L}+\s+and\s+a\s+)?sister\b|^\W*yes\b[\s\S]*\bi\s+(?:don['’]?t|do\s+not)\s+have\s+a\s+sister\b` }, short: 'Cavabın bir-birinə zidd olmasın.', explain: ex("No, I don't. I have a brother.", 'Əvvəl Yes / No dedin, sonra əksini yazdın.', "Yes, I do. — bacım var; No, I don't. — bacım yoxdur.", "Do you have a sister? — No, I don't."), kind: 'meaning' },
         { match: { pattern: haveReply('sister') }, short: 'Bir cümlə də əlavə et.', explain: ex("Yes, I do. Her name is Lina. She's a student.", 'Qısa cavab düzdür; indi bacın (və ya ailən) haqqında bir cümlə də yaz: adı, yaşı və ya işi.', "Her name is Lina. — onun adı; She's a student. — işi.", "This is my brother. His name is Elvin."), kind: 'missing' },
         other("Yes, I do. Her name is Lina.", ex("Yes, I do. Her name is Lina. She's a student.", 'Sual Do ilə başlayıb — cavabda da do gəlir; sonra bacın və ya ailən haqqında bir cümlə.', "Yes, I do. — var; No, I don't. — yoxdur.", "Do you have a sister? — Yes, I do.")),
       ],

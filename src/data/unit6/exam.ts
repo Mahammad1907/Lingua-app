@@ -17,10 +17,11 @@ const THATS_ALL = String.raw`(?:${LEAD}(?:no[,!.]?\s*(?:thanks|thank\s+you)?[,!.
 const FULL = String.raw`${LEAD}(?:(?:(?:it's|it\s+is)\s+(?:really\s+)?delicious)[,!.]?\s*)?(?:(?:no|sorry)[,!.]?\s*)?(?:(?:thanks|thank\s+you)[,!.]?\s*)?${AM}full(?:[,!.]?\s*(?:thanks|thank\s+you))?(?:[,!.]?\s*(?:(?:it's|it\s+is)\s+(?:really\s+)?delicious))?${TAIL}`;
 // Exam stage 1 (owner, 15 Dec 2026): fruit reply, order + reason, food + drink.
 const FRUIT = '(?:apples|oranges|bananas|lemons)';
-const FRUIT_REPLY = String.raw`${LEAD}(?:yes[,!.]?\s*(?:i\s+do[,!.]?\s*)?i\s+(?:really\s+)?like\s+${FRUIT}(?:\s+and\s+${FRUIT})?(?:\s+too)?|no[,!.]?\s*i\s+(?:don't|do\s+not)(?:\s+like\s+oranges)?[,!.]?\s*(?:i\s+(?:don't|do\s+not)\s+like\s+oranges[,!.]?\s*)?(?:but\s+)?i\s+(?:really\s+)?like\s+(?!oranges)${FRUIT}(?:\s+and\s+(?!oranges)${FRUIT})?)(?:[,!.]?\s*(?:and\s+you|do\s+you\s+like\s+${FRUIT})\s*\?*)?${END}`;
+const FRUIT_REPLY = String.raw`${LEAD}(?:yes[,!.]?\s*(?:i\s+do[,!.]?\s*)?i\s+(?:really\s+)?like\s+${FRUIT}(?:\s+and\s+${FRUIT})?(?:\s*,?\s*too)?|no[,!.]?\s*i\s+(?:don't|do\s+not)(?:\s+like\s+oranges)?[,!.]?\s*(?:i\s+(?:don't|do\s+not)\s+like\s+oranges[,!.]?\s*)?(?:but\s+)?i\s+(?:really\s+)?like\s+(?!oranges)${FRUIT}(?:\s+and\s+(?!oranges)${FRUIT})?(?:\s*,?\s*too)?)(?:[,!.]?\s*(?:and\s+you|do\s+you\s+like\s+${FRUIT})\s*\?*)?${END}`;
 const ORDER = (x: string) => String.raw`(?:(?:can|could)\s+i\s+have\s+(?:a\s+)?${x}(?:[,\s]+please)?|(?:a\s+)?${x}(?:[,\s]+please)?)`;
 const REASON = (x: string, y: string) => String.raw`(?:(?:i'm|i\s+am)\s+(?:(?:really|very)\s+)?hungry|i\s+(?:really\s+)?like\s+${x}(?:e?s)?|i\s+(?:don't|do\s+not)\s+like\s+${y}(?:e?s)?)`;
-const ORDER_REASON1 = (x: string, y: string) => String.raw`(?:${ORDER(x)}\s*[?!.,]*\s*${REASON(x, y)}|${REASON(x, y)}[,!.]?\s*${ORDER(x)})`;
+const THANKS = String.raw`(?:(?:thanks|thank\s+you)[,!.]?\s*)?`;
+const ORDER_REASON1 = (x: string, y: string) => String.raw`${THANKS}(?:${ORDER(x)}\s*[?!.,]*\s*${THANKS}${REASON(x, y)}|${REASON(x, y)}[,!.]?\s*${THANKS}${ORDER(x)})`;
 const ORDER_REASON = String.raw`${LEAD}(?:yes[,!.]?\s*)?(?:${ORDER_REASON1('salad', 'sandwich')}|${ORDER_REASON1('sandwich', 'salad')})(?:[,!.]?\s*(?:thanks|thank\s+you))?${END}`;
 const MY_FAV = (what: string) => String.raw`my\s+${FAV}\s+${what}\s+is\s+(?:a\s+)?\p{L}+(?:\s+\p{L}+){0,2}`;
 const FOOD_DRINK = String.raw`${LEAD}(?:\p{L}+[!.]\s*)?(?:${MY_FAV('food')}\s*[,!.]?\s*(?:and\s+)?${MY_FAV('drink')}|${MY_FAV('drink')}\s*[,!.]?\s*(?:and\s+)?${MY_FAV('food')})(?:[,!.]?\s*(?:and\s+you|(?:what's|what\s+is)\s+your\s+${FAV}\s+(?:food|drink))\s*\?*)?${END}`;
