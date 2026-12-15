@@ -198,6 +198,8 @@ node scripts/export-unit1-docs.cjs  # Bölmə 1 dəyişəndə docs/dersler/
 ```
 `check-all` bu mühitdə: 24 keçir, 4-ü paket olmadığı üçün işləmir (`react-test-renderer`, `zustand` — istifadəçinin kompüterində işləyir), 2 köhnə ekran yoxlaması (`check-chapter-journey`, `check-lesson-voice`) işlədilmir. Tam `tsc` burada işləmir (node_modules yoxdur).
 
+**Yaşıl = hesabat, exit kodu yox (Codex, 15 Dek 2026):** paket olmayanda da check-all exit 0 verir. Birinci sətirdə həm “0 səhv”, həm “0 paket yoxdur” olmalıdır. “Paket yoxdur” siyahısındakı yoxlama işləməyib: bunu de və onu paket olan yerdə işlət (GitHub, ya da repo-dan kənar qovluğa `zustand`, `react`, `react-test-renderer` qurub `NODE_PATH` ilə). Push-dan sonra GitHub nəticəsinə bax. Nümunə: `check-onboarding-flow` 15 Dek-ə qədər GitHub-da hər push-da qırmızı idi (köhnəlmiş `ScrollView` maketi), burada isə “paket yoxdur” kimi görünürdü.
+
 ## 7. Qərarlar tarixçəsi (qısa)
 
 | Tarix | Qərar |
