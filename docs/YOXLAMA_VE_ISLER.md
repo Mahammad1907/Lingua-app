@@ -36,7 +36,8 @@ Son yenilənmə: **15 dekabr 2026 (səs düzəlişi B: 189 yeni səs qoşuldu)**
   - [ ] Bölmə 5–6 dərsini internetlə aç: yeni sətirlər yüklənir və çalır.
 - Bölmə 1 imtahanı “Söhbəti sırala” (u1x_c14): sətirlərin şəkli Tessa/adsız adamdan İlora/Lamirə dəyişdi (tapşırıq “iki nəfər” deyir). Bax, düzdürsə saxla.
 - u3d5a_c03 (eşidilən İlora) və u3d5b_c04 (cavabı İlora verir) düzəldi: şəkil artıq İlora idi, səs kişi idi. Onların təkrar variantları hələ adsız kişi səsidir (oğlan səsi yazılmayıb) — sonra.
-- **Sahibə sual:** “Söhbəti sırala”nın 86 çipinin diktor səsi yoxdur, robot səsi (expo-speech) ilə oxunur (əvvəl personajın faylı çalırdı, amma bu, kimin danışdığını göstərirdi). 86 diktor səsi yazılsın? (≈2 MB tətbiqə, AGENTS 16.)
+- **86 çip diktorla (sahib, 16 dek: “başla”):** 78 yeni diktor səsi yazıldı (964aaf0: 43 tətbiqdə ≈1.5 MB, 12 Bölmə 5, 23 Bölmə 6), qalan 8-nin səsi var idi. `REMOTE_AUDIO_BASE` = 964aaf0. Whisper: hərf-hərf sətirlər düzdür; “Really? Do you speak Azerbaijani?” (narrator_cbc089f89b) small.en düz, base.en “Azerbaijan” — qulaqla dinlə.
+  - [ ] Bölmə 2 “E-poçt ünvanı”, “Söhbəti sırala”: çipə toxun → diktor oxuyur (robot yox). Bölmə 1 Dərs 7 (d7_c09) “Hellohowareyou!” çipi mötərizədəki qeydi oxumur.
 - Qeyd: yüklənən səslərin ünvanı commit 306fad0-a bağlıdır. Branch squash-merge edilib silinərsə, ünvanı main-dəki commit-ə dəyiş.
 
 ### 🆕 15 dekabr — Başqa personajın səsi artıq çalmır (kod düzəlişi A)
