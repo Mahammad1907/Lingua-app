@@ -8,12 +8,36 @@ Son yenilənmə: **15 dekabr 2026 (Kataloq V2)**.
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
-### 🆕 15 dekabr — Səs kimliyi 2: 152 hissəyə personaj səsi (155 yeni səs yazılır)
+### 🆕 15 dekabr — 4 kiçik iş (sahib: "özün düzəlt", Codex-ə verilmədi)
+- **Səs sırası** (`lessonAudio.audioFor`, `remoteAudioFor(…, exact)`): personajın öz faylı harada olursa olsun birinci çalınır, əvvəl tətbiqdəki, sonra yüklənən. Diktor ondan sonra gəlir. Əvvəl tətbiqdəki diktor yüklənən dəqiq səsdən öndə idi. Bütün tətbiqdə 7 hissədə 8 sətrin səsi dəyişdi, hamısı öz səsinə keçdi:
+  - u5d1_c28: Tessa “What's this?” və “Thanks!” (`speaker: 'F'` yazıldı);
+  - u5d6_c12 review;
+  - u5d2_c08 və onun review-u;
+  - u5d1_c23 review;
+  - u6d2_c07 review;
+  - u5d8_c08.
+  Yüklənən fayl telefonda hələ yoxdursa, tətbiqdəki diktor çalır. Bu, əvvəlki kimidir, bir istisna ilə: u5d1_c28 “Thanks!” əvvəl tətbiqdəki adsız qadın səsi idi, Bölmə 5 yüklənənə qədər indi diktordur.
+- **"Səslə cavab"da personajın cavabı:** yeni sahə `replyBy` (yalnız səs; `speaker` kimi təlimatı personajın balonu etmir). 23 hissəyə yazılır: Bölmə 4 və 5, siyahı `SES_KIMLIYI_YENI_SES_LAZIM.md` §2. 4 review-da danışan adsız adamdır, onlara `replyBy: undefined` yazılır.
+- **Dinləmə kartında kanal yazısı** (`liveChat.listenChannel`): "Səsli mesaj" əvəzinə tapşırıq mətnindən götürülür: Üz-üzə (276 kart), Elan (11: hava limanı və vağzal), Səsli mesaj (4), Video zəng (3), Telefon (1). `heard.sub` olan 2 kart dəyişmir. Elan kartlarında ad sətri hələ “Dostun”dur (köhnə hal). Qeyd: "Dinlə və təkrarla" kartında nümunə ifadənin altında hələ "Səsli mesaj" yazılır, ayrıca baxmaq lazımdır.
+- **DAN-10:** bacarıq yoxlamasında danışıq tapşırığına yazılı cavab ("Yazaraq cavab ver") halqada yazıya sayılır. Bal və keçid qaydası dəyişmir. Nəticə ekranındakı bacarıq siyahısı tapşırığın öz bacarığını göstərməkdə davam edir.
+- **19 yeni səs lazımdır** ("Səslə cavab" 23 hissə + əvvəl saxlanan 3 hissə: u5d1_c09, u5d3_c10 review, u5d4_c08). Data `docs/ekran-v2/is/ses_kimliyi_3.patch`-dədir, id-lər `ses_kimliyi_3_ids.sh`-dədir. 6 səs tətbiqin içində olacaq (Bölmə 4), 13-ü yüklənəcək (Bölmə 5); cəmi 267 simvol. Patch bu commit-dən (`replyBy` kodu) sonra tətbiq olunur. Addımlar BilTalk sessiyasında:
+  1. `git apply docs/ekran-v2/is/ses_kimliyi_3.patch && node scripts/build-audio-manifest.cjs && source docs/ekran-v2/is/ses_kimliyi_3_ids.sh`.
+  2. `python3 scripts/tts-generate.py <iş> --only $ALL --verify`.
+  3. `AUDIO_TEMPO=1 python3 scripts/process-audio.py <iş> --only $BUNDLED`, sonra `AUDIO_OUT=audio-remote/en/unit5` ilə `--only $UNIT5`. Bölmə 6 addımı yoxdur (UNIT6 boşdur).
+  4. Commit A: data stash edilir, manifest yenidən qurulur (yalnız audioFiles.ts və remoteAudioFiles.ts dəyişməlidir), check-all yaşıl olur. Sonra fayllar commit edilir.
+  5. Commit B: `git checkout` ilə 2 yaradılan fayl geri qaytarılır və stash açılır. `REMOTE_AUDIO_BASE` commit A-ya dəyişir, manifest qurulur, check-all yaşıl olur. Patch və id faylı silinir, push.
+- **Telefonda yoxla:**
+  - u5d1_c28 — Tessa “Thanks!”;
+  - Bölmə 1, d1_c03 — kartda "Üz-üzə" yazılır;
+  - u6d7_c04 — "Səsli mesaj" qalır;
+  - u4d7_profile — "Video zəng".
+
+### 🆕 15 dekabr — Səs kimliyi 2: 152 hissəyə personaj səsi (155 yeni səs yazıldı)
 - Sahib yeni səslərin yazılmasına icazə verdi (15 dek). Hər sətrin danışanı gözlə yoxlandı. 6 hissə çıxdı:
   - u4d1_c12 və u6d5_c05 review-larında sətri adsız adam deyir;
   - u6d1_c02-nin sətrini V2 xəritəsi dəyişir (ACIQ T6);
   - u5d1_c09, u5d3_c10 review və u5d4_c08-də Tessanın “Thank you!” / “Hi!” sətri `audioFor` xətasına görə yenə diktorla çalardı (aşağıda). Onlar indiki kimi qalır.
-- Data dəyişikliyi hazırdır, amma tətbiqə hələ qoyulmayıb: `docs/ekran-v2/is/ses_kimliyi_2.patch` (29 fayl). Patch 152 hissəyə `speaker` və `heard.who` yazır, `chat.from` və `gap.speaker`-i dəyişir. 14 review-a `undefined` yazılır ki, personajın səsi review-a sızmasın. u4d2a_c17 review-da zəng kartı “İş yoldaşın” göstərir (əvvəl “oğlanın” sözünə görə Lamir görünürdü). Səssiz tətbiq olunsa, check-remote-audio səhv verir.
+- **Tətbiqə qoyuldu (15 dek):** commit a73dccc (155 fayl) və 05f31f9 (data, `REMOTE_AUDIO_BASE` = a73dccc). Bu sessiya yoxladı: 152 hissənin 221 sətrinin hamısı öz personajının faylını çalır (yüklənənlər bölmənin siyahısındadır), check-all yaşıldır. Whisper 15 sətri fərqli yazdı (çoxu OK → okay, bir yerdə “Elora’s”); 3 şübhəli sətir small.en ilə yoxlandı, sözlər yerindədir. 14 fayl bir az sakitdir (-18.6…-28.2 LUFS, ən sakiti girl_1adb34b900). Telefonda yoxlanmayıb. Əvvəlki plan: `ses_kimliyi_2.patch` (29 fayl). Patch 152 hissəyə `speaker` və `heard.who` yazır, `chat.from` və `gap.speaker`-i dəyişir. 14 review-a `undefined` yazılır ki, personajın səsi review-a sızmasın. u4d2a_c17 review-da zəng kartı “İş yoldaşın” göstərir (əvvəl “oğlanın” sözünə görə Lamir görünürdü). Səssiz tətbiq olunsa, check-remote-audio səhv verir.
 - Tətbiqin kodu ilə ölçüldü: 1850 hissədən yalnız bu 152-nin səsi dəyişir, mətn heç birində dəyişmir. `audioFor` sırası ilə də yoxlandı: səslər yazılandan sonra hər sətir öz personajının faylını çalacaq. Səs id-ləri: `docs/ekran-v2/is/ses_kimliyi_2_ids.sh`. Cəmi 155 səs, ≈2990 simvol: 38-i tətbiqin içində (Bölmə 4), 75-i Bölmə 5-də, 42-si Bölmə 6-da (son ikisi yüklənir).
 - **İş BilTalk mühitində görülür** (TTS açarı oradadır). Addımlar:
   1. `git apply docs/ekran-v2/is/ses_kimliyi_2.patch && node scripts/build-audio-manifest.cjs && source docs/ekran-v2/is/ses_kimliyi_2_ids.sh`.
@@ -48,9 +72,9 @@ Son yenilənmə: **15 dekabr 2026 (Kataloq V2)**.
   - Review variantı əsas tapşırıqda səhv cavabdan sonra gəlir, ya da tamamlanmış dərs təkrar açılanda (tapşırıqların təxminən yarısında; `DesignLesson.tsx` swapped/retry).
 - **Qalan işlər** (siyahı: `docs/ekran-v2/SES_KIMLIYI_YENI_SES_LAZIM.md`):
   - Yeni səs tələb edən hissələr: yuxarıdakı "Səs kimliyi 2" bölməsinə bax (152 hissə, 155 səs, icazə verildi).
-  - 23 "Səslə cavab" hissəsində personaj cavabı adsız səslə deyir. `speaker` yazılsa, ekran təlimatı personajın balonu kimi göstərir, ona görə burada kod dəyişikliyi lazımdır (Codex).
-  - `audioFor` tətbiqdəki diktoru yüklənən dəqiq səsdən üstün tutur (Tessa "Thanks!": u5d1_c28, u6d1_c02; "Thank you!" / "Hi!": u5d1_c09, u5d3_c10 review, u5d4_c08 — bu üçünə kod düzələndən sonra 4 friend səsi də yazılır). Sıranın dəyişməsi Codex üçün təklifdir. u5d1_c28-ə yeni səs lazım deyil: kod düzələndən sonra yalnız `speaker` yazılır.
-  - Üz-üzə dinləmələrdə alt yazı "Səsli mesaj"dır (köhnə xəta; video zəngdə "Video zəng" görünür). V2 maketlərindəki kimi "Üz-üzə" yazısı təklif olunur.
+  - 23 "Səslə cavab" hissəsi: `replyBy` ilə həll olundu, 19 səs yazılanda tətbiq olunur (yuxarıda).
+  - ~~`audioFor` sırası~~ — düzəldi (15 dek, yuxarıda "4 kiçik iş").
+  - ~~Üz-üzə dinləmələrdə alt yazı "Səsli mesaj"dır~~ — düzəldi (15 dek, `listenChannel`, yuxarıda).
 
 ### 🆕 15 dekabr — Kiçik qərarlar (ACIQ bölmə 2) qəbul olundu
 - 98 kiçik sualın tövsiyələri qəbul olundu; sahibə qalan 7 sualın hamısı da cavablandı (`ACIQ_SUALLAR_VE_QERARLAR.md` §2.0). KAN-12: Lina (aşağıda). Qalan 5-i "peşəkar tətbiqlərdə olduğu kimi": SES-1 — 20 kişi səsi V2-dən sonra; DAN-10 — yazılı cavab yazı halqasına; P1-8+PUL-2 — rəqəm yox, 3 pillə + çətin səs; PIL-1 — müşahidə vərəqi + kiçik hesabat ekranı (geniş buraxılışda analitika razılıqla, ayrıca qərar); PIL-5 — 1 zəif Android, 1 orta Android, 1 iPhone (sahibdə iPhone 13 Pro və çox güclü olmayan 1 Android var — zəif Android odur; orta Android sınaq iştirakçısından).

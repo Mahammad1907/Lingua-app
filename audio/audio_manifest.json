@@ -4017,6 +4017,7 @@
    "text": "Thanks!",
    "say": "Thanks.",
    "sources": [
+    "a1_en_b5_d1_2/u5d1_c28",
     "a1_en_b5_d6/u5d6_c12/review"
    ]
   },
@@ -27948,7 +27949,6 @@
    "say": "What's this?",
    "sources": [
     "a1_en_b5_d1/u5d1_c09",
-    "a1_en_b5_d1_2/u5d1_c28",
     "a1_en_b5_d1_2/b5_d1_p1",
     "a1_en_b5_d1_2/b5_d1_p1/review"
    ]

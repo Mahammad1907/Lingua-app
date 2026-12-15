@@ -8,11 +8,15 @@ import { remoteAudioFor } from './remoteAudio';
 import { audioKey } from './voiceRole';
 
 /** The recording of a line: its speaker's voice, else the narrator's, else any voice that recorded the same text.
- *  First the file inside the app, then a downloaded one (Bölmə 5+). */
+ *  The speaker's own voice wins wherever it is: inside the app, then downloaded (Bölmə 5+). Only then the narrator
+ *  inside the app, then any downloaded voice, then any voice inside the app. (Before 15 Dec 2026 the narrator inside
+ *  the app came before the speaker's downloaded file, so e.g. Tessa's “Thanks!” in Bölmə 5 played the narrator.) */
 export function audioFor(text: string, role: VoiceRole = 'narrator'): AudioSource | undefined {
   const voices = AUDIO_FILES[audioKey(text)];
-  const own = voices?.[role] ?? voices?.narrator;
-  if (own !== undefined) return own;
+  if (voices?.[role] !== undefined) return voices[role];
+  const remoteOwn = remoteAudioFor(text, role, true);
+  if (remoteOwn) return remoteOwn;
+  if (voices?.narrator !== undefined) return voices.narrator;
   return remoteAudioFor(text, role) ?? (voices ? Object.values(voices)[0] : undefined);
 }
 

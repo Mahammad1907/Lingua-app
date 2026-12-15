@@ -7,17 +7,20 @@
 | Vəziyyət | Hissə (əsas + review) | Nə lazımdır |
 |---|---|---|
 | Düzəldi (bu commit) | 50 (27 + 23), 38 tapşırıqda | — (64 sətir, fayllar artıq var idi) |
-| Yeni səs yazılır (sahib icazə verdi, 15 dek) | 152 | 155 yeni səs (friend 72, boy 50, girl 33): 38-i tətbiqin içində (Bölmə 4), 117-si yüklənir (Bölmə 5: 75, Bölmə 6: 42). Data dəyişikliyi: `docs/ekran-v2/is/ses_kimliyi_2.patch` |
+| Yeni səs yazıldı (sahib icazə verdi, 15 dek; commit a73dccc + 05f31f9) | 152 | 155 yeni səs (friend 72, boy 50, girl 33): 38-i tətbiqin içində (Bölmə 4), 117-si yüklənir (Bölmə 5: 75, Bölmə 6: 42). Data dəyişikliyi: `docs/ekran-v2/is/ses_kimliyi_2.patch` |
 | Yazılmır (gözlə yoxlananda çıxdı) | 3 | u4d1_c12 (review) və u6d5_c05 (review): sətri adsız adam deyir (iş yoldaşı, işçi), indiki səs düzgündür. u6d1_c02 (əsas): V2 xəritəsi bu sətri dəyişir (ACIQ T6), qərardan sonra yazılır |
-| Kod dəyişikliyi lazımdır | 23 (14 + 9) | danışanın səsi olmayan “Səslə cavab” tapşırıqları (aşağıda) |
-| `audioFor` düzəlişindən sonra | 4 | u5d1_c28: fayl var, yalnız kod xətası. u5d1_c09, u5d3_c10 (review), u5d4_c08: Tessanın “Thank you!” / “Hi!” sətri üçün tətbiqdə diktor faylı var, yüklənən friend faylı onu keçə bilmir. Kod düzələndən sonra sahə yazılır və 4 friend səsi yazılır (“Thank you!”, “Hi!”, “It's on the table!”, “On the table!”) (aşağıda) |
+| `replyBy` ilə (kod hazırdır, 15 dek) | 23 (14 + 9) | “Səslə cavab”da personajın cavabı (aşağıda). Data `is/ses_kimliyi_3.patch`-dədir, səslər yazılanda tətbiq olunur |
+| `audioFor` düzəldi (15 dek) | 4 | u5d1_c28: `speaker: 'F'` yazıldı (fayllar var idi). u5d1_c09, u5d3_c10 (review), u5d4_c08: `is/ses_kimliyi_3.patch`-dədir, səsləri 19 səsin içindədir (aşağıda) |
 | Düzgündür, dəyişmir | 3 | danışan “İşçi”dir — adsız səs düzgündür |
 
 Bölmə 1–3-də belə tapşırıq qalmayıb. Əvvəlki təxmin (158 hissə, 160 səs; Bölmə 4: 37, Bölmə 5–6: 123) yuxarıdakı 6 hissə çıxandan (“Yazılmır” sətrindəki 3 və `audioFor` sətrinə keçən 3) və mövcud fayllar sayılandan sonra dəqiqləşdi.
 Səs yazıldıqdan sonra tapşırığa cədvəldəki sahə əlavə olunur (bu commitdəki 50 düzəliş kimi). Review-da danışan başqa adamdırsa, review-da ayrıca sahə yazılır və ya `undefined` ilə təmizlənir.
 Danışan əvvəl avtomatik təyin olundu, sonra hər sətir gözlə yoxlandı (15 dek). Review-a sızma: 15 review-da danışan adsız adamdır. 14-nə `speaker: undefined` / `heard: undefined` yazıldı, u4d2a_c17 review-a isə `heard: { who: 'other', name: 'İş yoldaşın' }`. Tətbiqin öz kodu ilə ölçüldü: 1850 hissədən yalnız bu 152-nin səsi dəyişir, mətn heç birində dəyişmir. `audioFor` sırası ilə yoxlandı: səslər yazılandan sonra 152 hissənin hər sətri öz personajının faylını çalır. Ayrıca u4d2a_c17 review-da zəng kartı Lamiri göstərirdi (“oğlanın” sözünə görə), indi “İş yoldaşın” yazılır, səs dəyişmir.
 
-## Kod xətası (Codex üçün təklif)
+## Kod xətası — düzəldi (15 dek 2026)
+
+**Düzəldi:** `audioFor` indi personajın öz faylını (əvvəl tətbiqdəki, sonra yüklənən) diktordan əvvəl çalır. u5d1_c28-ə `speaker: 'F'` yazıldı. Aşağıdakı 6 köhnə hissə öz səsinə keçdi. u5d1_c09, u5d3_c10 review və u5d4_c08 `ses_kimliyi_3.patch`-dədir: onlara 3 friend səsi lazımdır (“Thank you!” artıq Bölmə 4-ün yeni səsləri arasındadır), yazılanda tətbiq olunur. Əvvəlki təsvir:
+
 
 `audioFor` (src/utils/lessonAudio.ts) tətbiqdəki diktor faylını yüklənən dəqiq səsdən üstün tutur. Ona görə Tessanın “Thanks!” sətri (fayl var: friend, yüklənir) diktorla çalınır: u5d1_c28, u6d1_c02. Eyni səbəbdən u5d1_c09 (“Thank you!”), u5d3_c10 review və u5d4_c08 (“Hi!”) bu dəyişiklikdən çıxarıldı: yeni friend faylı yüklənsə də, tətbiqdəki diktor faylı çalardı. Onlar indiki kimi adsız qadın səsi ilə qalır. Köhnə hal (bu dəyişiklikdən deyil): 6 hissə bu gün də öz yüklənən faylı olsa da diktorla çalınır: u5d6_c12 review (friend “Thanks!”), u5d2_c08 (girl “No, it isn't.”), u5d2_c08 review (friend “No, it isn't.”), u5d1_c23 review (girl “Yes, it is.”), u6d2_c07 review (girl “No, I don't.”), u5d8_c08 (strangerM “Hi!”). Sıra düzələndə bunlar da öz səsi ilə çalınacaq. u5d1_c28-də başqa çatışmayan səs yoxdur (friend “What's this?” də var): kod düzələndən sonra ona `speaker: 'F'` yazmaq kifayətdir, ona görə 1-ci cədvəldə deyil. Təklif olunan sıra: tətbiqdə dəqiq səs → yüklənən dəqiq səs → tətbiqdə diktor → yüklənən digər.
 
@@ -184,7 +187,10 @@ Danışan əvvəl avtomatik təyin olundu, sonra hər sətir gözlə yoxlandı (
 | 6 | u6x_c10 | Lamir (boy) | `heard.who` | boy:I'm thirsty. Water, please. |
 | 6 | u6x_c13 | İlora (girl) | `speaker` | girl:OK! 😊 |
 
-## 2. Kod dəyişikliyi lazımdır (tapşırıqda `audio` yoxdur)
+## 2. “Səslə cavab”: personajın cavabı (`replyBy`, 15 dek 2026)
+
+**Həll:** yeni sahə `replyBy` (`designLessonTypes.ts`, `voiceRole.ts`). O yalnız səsi verir; `speaker` kimi təlimatı personajın balonu etmir. 23 hissəyə yazılır. 4 review-da danışan adsız adamdır (u4d1_c13, u4d2b_c12, u4d5_c15, u4d6_c15 review-ları), onlara `replyBy: undefined` yazılır. Yeni səslər: bu 23 hissə + yuxarıdakı 3 hissə birlikdə 19 səs (id-lər `is/ses_kimliyi_3_ids.sh`-də). Əvvəlki təsvir:
+
 
 Öyrənən əvvəl özü danışır, personaj sonra cavab verir; tapşırıqda `audio` yoxdur. Belə tapşırığa `speaker` yazılsa, ekran təlimatı personajın balonu kimi göstərir (`mascotTalks`, DesignLesson.tsx) — məs. “İlora deyir: İloradan … soruş”. Ona görə burada sahə əlavə olunmadı. Kodda cavab sətrinin səsi `speaker`-dən ayrı təyin olunmalıdır (Codex). Bəzi cavab səsləri var (məs. u5d6_c04: friend və boy “OK!”), çoxu isə yazılmalıdır.
 

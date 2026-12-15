@@ -31,8 +31,8 @@ interface BaseTask {
    *  is chosen by the scene: İlora G, Lamir B, Tessa F from Bölmə 4). Legacy 'mascot' = Tessa (28 Nov 2026 rule). */
   speaker?: 'mascot' | 'G' | 'B' | 'F';
   /** Who is heard on a listening card when it is not a voice message (face to face): avatar, name and the line under it
-   *  (28 Nov 2026, the bus stop showed “Dostun · Səsli mesaj”). With no sub the panel still says “Səsli mesaj” (AudioPanel);
-   *  heard only to fix the voice and the name (15 Dec 2026) may leave it out. */
+   *  (28 Nov 2026, the bus stop showed “Dostun · Səsli mesaj”). With no sub the lesson screen reads the channel from the
+   *  task text (`listenChannel`: Üz-üzə, Səsli mesaj, Video zəng, Telefon; 15 Dec 2026), so heard may leave it out. */
   heard?: { who: 'G' | 'B' | 'F' | 'other'; name?: string; sub?: string };
   /** Planned scene image(s) — see docs/SEKIL_SIYAHISI.md. Registered in src/config/sceneImages.ts; nothing is shown until the file exists. */
   scenes?: string[];
@@ -118,6 +118,9 @@ export interface VoiceTask extends BaseTask {
   rule: PacketRule;
   /** The counterpart's reply after a correct answer. Not listening evidence. */
   reply?: string;
+  /** Who says `reply` when the learner speaks first (no `audio`) and the task has no `speaker`. Voice only: unlike
+   *  `speaker`, it does not show the instruction as that character's bubble (15 Dec 2026). */
+  replyBy?: 'G' | 'B' | 'F';
   /** “Dinlə və təkrarla”: the phrase is shown; `audio` is the model to imitate. Pronunciation practice, not listening evidence. */
   repeat?: { stress?: string; note?: string; reading?: string };
   /** “Situasiya cavabı” (pilot u6d4_c08 only, 17 Dec 2026, mockup docs/previews/ekranlar/claude-situasiya-maket-v3): the

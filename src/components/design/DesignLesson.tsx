@@ -50,7 +50,7 @@ import { DragBoard, MenuBoard, OrderSheet, ProfileCard, ScenePlaceBoard, SortBoa
 import { ROOM_PLACES } from '../../data/scenePlaces';
 import { PhotoCard } from './PhotoCard';
 import { ordinal } from '../../utils/ordinal';
-import { CALL_KIND_LABEL, callSpeaker, liveChatWrongReact, speakerLabel, taskOriginOrder } from '../../utils/liveChat';
+import { CALL_KIND_LABEL, callSpeaker, listenChannel, liveChatWrongReact, speakerLabel, taskOriginOrder } from '../../utils/liveChat';
 import { isEnglish, ExplainSheet, MenuPopover, ReportSheet, ResultPanel } from './LessonSheets';
 import { AudioPanel, CallPanel, Capsule, GlossBody, NewWordMark, DenseFit, TalkFit, accentTitle, Card, Chip, ChoiceOption, Field, Header, KindChip, LessonCaption, MainButton, Sheet, SheetOption, SituationCard, ds, nameSlot } from './parts';
 import { d, shadow, font } from './theme';
@@ -606,8 +606,10 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       }
       const items = sc.items.filter(i => checked.has(i.taskId));
       const res = scoreSkillCheck(items, answers);
+      // A speaking task answered in writing (“Yazaraq cavab ver”) goes to the writing ring (DAN-10, owner 15 Dec 2026);
+      // the score and the pass above stay as they were.
       useSkillStore.getState().saveCheck(sc.mapKey, sc.items, res.passed, res.percent,
-        items.map(i => ({ skill: i.skill, correct: Boolean(answers[i.taskId]), assisted: false })));
+        items.map(i => ({ skill: all[i.taskId]?.written ? 'writing' : i.skill, correct: Boolean(answers[i.taskId]), assisted: false })));
       // Passed without the parts: the parts count as done (user, 2 Dec 2026).
       if (res.passed) {
         useUserStore.getState().completeBySkillCheck(sc.partIds, res.percent);
@@ -1120,7 +1122,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
           transcript={callChecked && !textVisible ? <TapText text={audio} style={s.callTranscriptText} onWord={lookUp} /> : undefined} />;
       })() : null}
       {audio && !voiceBubble && !repeat && !callTask ? <AudioPanel playing={playing} onPlay={() => speak(audio, 0.85, listeningTask)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, listeningTask); }}
-        avatar={<Avatar who={task.heard?.who ?? quoteWho} size={48} />} sub={task.heard?.sub}
+        avatar={<Avatar who={task.heard?.who ?? quoteWho} size={48} />} sub={task.heard?.sub ?? listenChannel(task.prompt)}
         name={task.heard ? task.heard.name ?? (task.heard.who === 'other' ? 'Dostun' : `{${task.heard.who}}`) : quoteWho === 'other' ? 'Dostun' : `{${quoteWho}}`}
         seconds={Math.round(audio.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.8)} /> : null}
       {callTask && task.type === 'choice' && task.callReact && single?.status === 'correct' ? (

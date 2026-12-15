@@ -44,11 +44,12 @@ function onPhone(store: Store, path: string): boolean {
   }
 }
 
-/** The downloaded recording of a line, or undefined (not recorded remotely, or not on the phone yet). Offline copy first. */
-export function remoteAudioFor(text: string, role: VoiceRole): { uri: string } | undefined {
+/** The downloaded recording of a line, or undefined (not recorded remotely, or not on the phone yet). Offline copy first.
+ *  `exact`: only the speaker's own voice (no narrator, no other voice). */
+export function remoteAudioFor(text: string, role: VoiceRole, exact = false): { uri: string } | undefined {
   const voices = REMOTE_AUDIO_FILES[audioKey(text)];
   if (!voices) return undefined;
-  const path = voices[role] ?? voices.narrator ?? Object.values(voices)[0];
+  const path = exact ? voices[role] : voices[role] ?? voices.narrator ?? Object.values(voices)[0];
   if (!path) return undefined;
   for (const store of ['offline', 'cache'] as const) {
     if (onPhone(store, path)) {

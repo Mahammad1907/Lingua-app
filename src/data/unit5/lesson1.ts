@@ -323,7 +323,7 @@ export const lesson1_2: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u5d1_c28', number: 9, title: 'Səslə cavab', why: 'Əşyanın nə olduğunu dedin: It’s a bag.', hint: 'Cavabı It’s ilə başla; çantanın adının ilk səsinə görə a və ya an seç.',
+      type: 'voice', id: 'u5d1_c28', speaker: 'F', number: 9, title: 'Səslə cavab', why: 'Əşyanın nə olduğunu dedin: It’s a bag.', hint: 'Cavabı It’s ilə başla; çantanın adının ilk səsinə görə a və ya an seç.',
       prompt: 'Oyun davam edir: {F} qapının yanındakı çantanı göstərib soruşur.\nCavab ver.', audio: "What's this?", reply: 'Thanks!',
       rule: said(answered('a', 'bag'), "It's a bag."),
       variants: [...thingMistakes('a', 'bag', 'b', "It's a bag.", "What's this? — It's a bag."), other("It's a bag.", ex("It's a bag.", 'Əşyanın nə olduğunu It’s a + əşya ilə deyirsən.', "It's a bag. — çanta; It's an umbrella. — çətir.", "What's this? — It's a bag."))],

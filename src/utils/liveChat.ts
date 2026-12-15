@@ -13,6 +13,18 @@ export const CALL_KIND_LABEL: Record<NonNullable<ChoiceTask['callKind']>, string
   voice: 'Səsli mesaj',
 };
 
+/** The channel line under the speaker's name in a listening card (AudioPanel), from the task text (15 Dec 2026):
+ *  “səs mesajı” → Səsli mesaj, “video zəng” → Video zəng, a phone call → Telefon, an announcement → Elan, anything
+ *  else is said face to face.
+ *  Before, every card said “Səsli mesaj”, also when the speaker stood next to the learner. */
+export function listenChannel(prompt: string): string {
+  if (/səs(li)? mesaj|mesajla cavab/i.test(prompt)) return CALL_KIND_LABEL.voice; // “Dinlə, mesajla cavab ver”: a voice message
+  if (/video ?zəng/i.test(prompt)) return CALL_KIND_LABEL.video;
+  if (/telefonla|telefonda danış|zəng (edir|vurur|edib|eləyir)/i.test(prompt)) return CALL_KIND_LABEL.phone;
+  if (/\belan/i.test(prompt)) return 'Elan'; // an airport or station loudspeaker
+  return 'Üz-üzə';
+}
+
 function stableHash(value: string): number {
   let h = 2166136261;
   for (let i = 0; i < value.length; i++) {
