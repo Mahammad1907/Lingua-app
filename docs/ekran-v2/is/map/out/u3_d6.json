@@ -225,44 +225,40 @@
  },
  {
   "id": "u3d6_c14",
-  "goal": "Şəhərdən əvvəl in sözünü işlətmək: I live in Baku. (in-siz və ya at ilə yox).",
-  "screen": "W1",
-  "mode": "W1.qaralama",
-  "skill": "writing",
-  "situation_az": "Lamir yeni tanışa cavab yazıb.\nGöndərməzdən əvvəl səndən yoxlamağı xahiş edir.\nSəhvi düzəlt və göndər.",
-  "learner_action": "Qaralamanı oxuyur, sahədə səhvi düzəldir və Göndər basır.",
-  "accepted": [
-   "I live in Baku.",
-   "Hi! I live in Baku."
-  ],
+  "goal": "live in + şəhər cümləsini oxuyub anlamaq: kim harada yaşayır (from ilə qarışdırmadan).",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Kafedə yeni tanışlar özləri haqqında qeyd yazıb.\nBakı metro kartını Bakıda yaşayan hər kəsə ver.",
+  "learner_action": "3 qeydi oxuyur, 2 metro kartını qeydləri yazan 3 adamdan uyğun olanlara sürüşdürür və Yoxla basır.",
+  "accepted": [],
   "partner_lines": [],
   "shown_english": [
-   "Hello! Where do you live?",
-   "I live Baku."
+   "I live in Baku.",
+   "I'm from Baku. I live in London.",
+   "I'm from Turkey. I live in Baku."
   ],
-  "action_result": "Düz: Lamirin mesajı göndərilir, tanışın cavab balonu gəlir: “Nice!”. Qaralamanı dəyişmədən göndərmək → kind preposition; “I live at Baku.” → kind preposition.",
+  "action_result": "Düz: 1-ci və 3-cü qeydin sahibi metro kartını alır, kafe lövhəsində ✓ yanır. 2-ci qeydin sahibinə verilsə → kind meaning (“from — haradan; o, Londonda yaşayır”); 3-cü buraxılsa → kind meaning (“live in Baku — Bakıda yaşayır”).",
   "new_audio": [],
-  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: draft sahəsi (qaralama kartı)",
+  "visual": "mövcud: PersonDot (NewTaskScreens.tsx:22), ResultPanel | yeni: give lövhəsi (ActEngine), metro kartı ikonu (kodla)",
   "komek": [
-   "İpucu: Azərbaycancada “-da” şəhərə qoşulur, ingiliscə şəhərdən əvvəl ayrıca söz gəlir.",
-   "İlk söz: I live",
-   "Nümunə və səs: I live in Baku. (strangerF)"
+   "İpucu: live sözündən sonrakı şəhərə bax.",
+   "Hədəfləri azalt: bir kart öz yerinə qoyulur.",
+   "Açar sözün mənası: live in — …-da yaşamaq."
   ],
   "review_variant": {
-   "situation_az": "Turist qadın dostuna mesaj yazıb.\nGöndərməzdən əvvəl səndən yoxlamağı xahiş edir.\nSəhvi düzəlt və göndər.",
-   "accepted": [
-    "I live in London.",
-    "Hi! I live in London."
-   ],
+   "situation_az": "Hostelin çatında qonaqlar özləri haqqında yazıb.\nLondon metro kartını Londonda yaşayan hər kəsə ver.",
+   "accepted": [],
    "partner_lines": [],
    "shown_english": [
-    "Hi! Where do you live?",
-    "I live London."
+    "I'm from London. I live in Paris.",
+    "I live in London.",
+    "I'm from Georgia. I live in London."
    ],
-   "change": "adam (Lamir → turist), fakt (Baku → London)"
+   "change": "yer (kafe → hostel), fakt (Bakı → London), yayındırıcının yeri dəyişir"
   },
-  "reason": "Köhnə tapşırıq 3 variantdan bir boşluq seçirdi (qadağandır). Məqsəd (in) Qaralamanı düzəlt-də qalır: öyrənən in-i özü yazır. Oxu payı azalır, yazı artır.",
-  "risk": "Fərziyyə Q9 (U3+ dərsdə ≤1 qaralama; d6-da yeganədir). Bacarıq oxudan yazıya keçir. Qaralama səslənmir (narrator-un “I live Baku.” faylı işlədilmir)."
+  "reason": "Köhnə “Sözü tamamla” boşluğa in / at / from seçirdi (qadağan format). Mapper Qaralamanı düzəlt etmişdi. D6-da Yaz 4/10 idi (gündə bir ekran ≤30%, fərziyyə Q3) və U3-də oxu azdır, ona görə Oxu və et: live in cümləsini oxuyub kimin harada yaşadığını tapır. in sözünü yazmaq c16 (Yaz), demək c05 (Danış)-da qalır.",
+  "risk": "D6-da Qaralamanı düzəlt qalmadı (Q9 yalnız ≤1 deyir, məcburi deyil). from/live fərqi c07 (2-ci hissə, Hara / hansı) ilə oxşardır, hərəkət fərqlidir. but hələ öyrədilməyib, ona görə iki ayrı cümlə. Lamir çıxdı, qeydləri adsız tanışlar yazır. Yeni art: metro kartı (kodla). Cavabdan əvvəl səs yoxdur."
  },
  {
   "id": "u3d6_c16",

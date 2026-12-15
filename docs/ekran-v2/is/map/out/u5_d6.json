@@ -1,437 +1,437 @@
 [
- {
-  "id": "u5d6_c04",
-  "goal": "Nəzakətlə xahiş etmək: Can I have a + əşya, please? (dərsin ilk istehsalı).",
-  "screen": "S1",
-  "mode": "S1.basla",
-  "skill": "speaking",
-  "situation_az": "Dərs başlayır, çantan evdə qalıb.\nTessanın masasında qələm, dəftər və kitab var.\nOndan birini nəzakətlə istə.",
-  "learner_action": "Masadakı əşyalardan birini seçir və mikrofonu basıb Tessadan nəzakətlə istəyir (və ya “Yazaraq cavab ver”).",
-  "accepted": [
-   "Can I have a pen, please?",
-   "Can I have a notebook, please?",
-   "Can I have a book, please?",
-   "Can I have your pen, please?",
-   "Can I have your notebook, please?",
-   "Can I have your book, please?",
-   "Tessa, can I have a pen, please?",
-   "Excuse me, can I have a pen, please?"
-  ],
-  "partner_lines": [
-   {
-    "role": "friend",
-    "text": "OK!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Tessa “OK!” deyir və istədiyin əşyanı sənə uzadır (əşya masadan sənin tərəfinə keçir). “Give me a pen.” → kind polite; “Can I take a pen?” → kind situation; “Can I a pen?” → kind missing; “Can I have pen?” → kind article.",
-  "new_audio": [],
-  "visual": "mövcud: SituationTalk, HoldToTalk, ResultPanel, DrawnScene table | yeni: masada qələm, dəftər, kitab ikonları (kodla), dil kafesi fonu (U5 mövzu səhnəsi)",
-  "komek": [
-   "İpucu: Bu, nəzakətli xahişdir. Sonda please de.",
-   "İlk söz: Can",
-   "Nümunə və səs: Can I have a pen, please? (friend səsi var)"
-  ],
-  "review_variant": {
-   "situation_az": "Ofisdə iclas başlayır, çantan masanda qalıb.\nLamirin yanında qələm, dəftər və fincan var.\nOndan birini nəzakətlə istə.",
-   "accepted": [
-    "Can I have a pen, please?",
-    "Can I have a notebook, please?",
-    "Can I have a cup, please?",
-    "Can I have your pen, please?",
-    "Can I have your notebook, please?",
-    "Can I have your cup, please?",
-    "Lamir, can I have a pen, please?"
-   ],
-   "partner_lines": [
-    {
-     "role": "boy",
-     "text": "OK!",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (Tessa → Lamir), yer (dil kafesi → ofis), fakt (kitab → fincan)"
-  },
-  "written_twin": {
-   "mode": "W1.ilk",
-   "situation_az": "Sabah dərs var, dəftərin evdə qalıb.\nLamirə mesaj yaz, ondan dəftər istə.",
-   "accepted": [
-    "Can I have a notebook, please?",
-    "Can I have your notebook, please?",
-    "Hi! Can I have a notebook, please?",
-    "Hi Lamir! Can I have your notebook, please?"
-   ],
-   "shown_english": []
-  },
-  "reason": "Köhnə tapşırıq da səslə xahiş idi. Söhbəti öyrənən açır, ona görə Danış → Sən başla. Köhnə prompt “Can I have ilə” deyirdi (cavabı verirdi); indi yalnız ehtiyac və masadakı əşyalar görünür.",
-  "risk": "Köhnə reaksiya strangerF “OK!” idi (Tessa üçün səhv səs); friend “OK!” artıq var, pulsuz düzəliş. Sure. bu kartda hələ öyrədilməyib (c05), ona görə reaksiya OK!-dır. Fərziyyə Q1 (yazılı əkiz), Q14."
- },
- {
-  "id": "u5d6_c06",
-  "goal": "Xahişə “Sure.” cavabını “Yes, it is.” (sahiblik sualı) cavabından ayırmaq: Sure. = olar, verirəm.",
-  "screen": "R1",
-  "mode": "R1.kime",
-  "skill": "reading",
-  "situation_az": "Dərsdə İlora və Lamir Tessaya müraciət edir.\nBalonları oxu. Hər əşya kimdə qalır?\nƏşyanı həmin adamın yanına qoy.",
-  "learner_action": "İki qısa söhbəti oxuyur, qələm və kitab kartlarını İlora, Lamir və Tessanın yanına sürükləyir, Yoxla basır.",
-  "accepted": [],
-  "partner_lines": [],
-  "shown_english": [
-   "Ilora: Can I have a pen, please?",
-   "Tessa: Sure.",
-   "Lamir: Is this your book?",
-   "Tessa: Yes, it is."
-  ],
-  "action_result": "Düz: qələm İloraya keçir, kitab Tessada qalır. Kitab Lamirə verilsə → kind reply, izah: “Is this your…? sahibliyi soruşur, xahiş deyil.” Qələm Tessada qalsa → kind meaning, izah: “Sure. — olar, verirəm.”",
-  "new_audio": [],
-  "visual": "mövcud: ChatThread balon görünüşü, PersonDot, ResultPanel | yeni: 3 adamlı give lövhəsi (İlora, Lamir, Tessa) və qələm, kitab kartları (kodla)",
-  "komek": [
-   "İpucu: Biri xahiş edir, o biri əşyanın kimin olduğunu soruşur.",
-   "Hədəfləri azalt: yalnız İlora və Tessa qalır.",
-   "Açar sözün mənası: Sure. — əlbəttə, olar."
-  ],
-  "review_variant": {
-   "situation_az": "Ofisdə Lamir və Tessa İloraya müraciət edir.\nBalonları oxu. Hər əşya kimdə qalır?\nƏşyanı həmin adamın yanına qoy.",
-   "accepted": [],
-   "partner_lines": [],
-   "shown_english": [
-    "Lamir: Can I have a cup, please?",
-    "Ilora: Sure.",
-    "Tessa: Is this your key?",
-    "Ilora: Yes, it is."
-   ],
-   "change": "adam (Tessa → İlora verən; İlora, Lamir → Lamir, Tessa istəyən), yer (kafe → ofis), fakt (qələm, kitab → fincan, açar)"
-  },
-  "reason": "Köhnə “Söhbəti tamamla” 3 variantdan boşluq doldurmaq idi (qadağan). Məqsəd Sure.-u “Yes, it is.”-dən ayırmaq idi (köhnə hint); Oxu və et → Kimə? bunu hərəkətlə yoxlayır. Oxu qalır, bölmədə danışıq artıq hədəfdən çoxdur.",
-  "risk": "Cavabdan əvvəl səs yoxdur (oxu qalsın). Is this your book? / Yes, it is. B5 D5-dən spiral təkrardır. Təsadüfi düz şans 1/9 (2 kart × 3 yer)."
- },
- {
-  "id": "u5d6_c08",
-  "goal": "Here you go. ilə verilən əşyanı eşidib kimə nə verildiyini anlamaq (sıra: birinci, ikinci).",
-  "screen": "L1",
-  "mode": "L1.kime",
-  "skill": "listening",
-  "situation_az": "Dərsdə müəllimin çantasında qələm, dəftər və kitab var.\nO, əvvəl Lamirə, sonra İloraya bir şey verir.\nDinlə və əşyanı adama ver.",
-  "learner_action": "Müəllimi dinləyir, əşya kartlarını Lamirə və İloraya sürükləyir (bir kart artıq qalır), Yoxla basır.",
-  "accepted": [],
-  "partner_lines": [
-   {
-    "role": "strangerF",
-    "text": "Here you go. It's a pen. Here you go. It's a book.",
-    "existing": true
-   },
-   {
-    "role": "boy",
-    "text": "Thanks!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Düz: qələm Lamirdə, kitab İlorada, dəftər çantada qalır. Transkript açılır, Lamir “Thanks!” deyir. Yerlər dəyişdirilsə → kind hearing, izah: “Birinci cümlə Lamirə aiddir.”",
-  "new_audio": [],
-  "visual": "mövcud: PersonDot, AudioPanel, Dinlə/Yavaş, ResultPanel | yeni: give lövhəsi, müəllim (qadın) avatarı, qələm/dəftər/kitab kartları (kodla)",
-  "komek": [
-   "İpucu: İki cümlə eşidəcəksən: birinci Lamirə, ikinci İloraya.",
-   "Hədəfləri azalt: dəftər kartı çıxır.",
-   "Mətni göstər: Here you go. It's a pen. Here you go. It's a book."
-  ],
-  "review_variant": {
-   "situation_az": "Ofisdə həmkar qadının qutusunda fincan, açar və kitab var.\nO, əvvəl Tessaya, sonra Lamirə bir şey verir.\nDinlə və əşyanı adama ver.",
-   "accepted": [],
-   "partner_lines": [
-    {
-     "role": "strangerF",
-     "text": "Here you go. It's a cup. Here you go. It's a key.",
-     "existing": true
+  {
+    "id": "u5d6_c04",
+    "goal": "Nəzakətlə xahiş etmək: Can I have a + əşya, please? (dərsin ilk istehsalı).",
+    "screen": "S1",
+    "mode": "S1.basla",
+    "skill": "speaking",
+    "situation_az": "Dərs başlayır, çantan evdə qalıb.\nTessanın masasında qələm, dəftər və kitab var.\nOndan birini nəzakətlə istə.",
+    "learner_action": "Masadakı əşyalardan birini seçir və mikrofonu basıb Tessadan nəzakətlə istəyir (və ya “Yazaraq cavab ver”).",
+    "accepted": [
+      "Can I have a pen, please?",
+      "Can I have a notebook, please?",
+      "Can I have a book, please?",
+      "Can I have your pen, please?",
+      "Can I have your notebook, please?",
+      "Can I have your book, please?",
+      "Tessa, can I have a pen, please?",
+      "Excuse me, can I have a pen, please?"
+    ],
+    "partner_lines": [
+      {
+        "role": "friend",
+        "text": "OK!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "action_result": "Tessa “OK!” deyir və istədiyin əşyanı sənə uzadır (əşya masadan sənin tərəfinə keçir). “Give me a pen.” → kind polite; “Can I take a pen?” → kind situation; “Can I a pen?” → kind missing; “Can I have pen?” → kind article.",
+    "new_audio": [],
+    "visual": "mövcud: SituationTalk, HoldToTalk, ResultPanel, DrawnScene table | yeni: masada qələm, dəftər, kitab ikonları (kodla), dil kafesi fonu (U5 mövzu səhnəsi)",
+    "komek": [
+      "İpucu: Bu, nəzakətli xahişdir. Sonda please de.",
+      "İlk söz: Can",
+      "Nümunə və səs: Can I have a pen, please? (friend səsi var)"
+    ],
+    "review_variant": {
+      "situation_az": "Ofisdə iclas başlayır, çantan masanda qalıb.\nLamirin yanında qələm, dəftər və fincan var.\nOndan birini nəzakətlə istə.",
+      "accepted": [
+        "Can I have a pen, please?",
+        "Can I have a notebook, please?",
+        "Can I have a cup, please?",
+        "Can I have your pen, please?",
+        "Can I have your notebook, please?",
+        "Can I have your cup, please?",
+        "Lamir, can I have a pen, please?"
+      ],
+      "partner_lines": [
+        {
+          "role": "boy",
+          "text": "OK!",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "adam (Tessa → Lamir), yer (dil kafesi → ofis), fakt (kitab → fincan)"
     },
-    {
-     "role": "friend",
-     "text": "Thanks!",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (Lamir, İlora → Tessa, Lamir), yer (dərs → ofis), fakt (qələm, kitab → fincan, açar)"
-  },
-  "reason": "Köhnə drag artıq səsli “Kimə nə verir?” idi; Dinlə və et → Kimə? eyni məqsədi söz kartı yox, əşya kartı ilə yoxlayır.",
-  "risk": "Köhnə tapşırıqda verən Tessa idi, amma səs strangerF-dir. Verəni adsız müəllim (strangerF) etdik — yeni səs lazım deyil (səs = kimlik). Review-da da verən adsız həmkardır (köhnədə İlora, səs strangerF). U5 səsi uzaqdan yüklənir: texniki vəziyyət mümkündür."
- },
- {
-  "id": "u5d6_c09",
-  "goal": "Xahişə rədd cavabını anlamaq: Sorry, I don't have a charger. (charger sözü bu kartda).",
-  "screen": "L1",
-  "mode": "L1.tap",
-  "skill": "listening",
-  "situation_az": "İloranın telefonunun şarjı bitir.\nO, kafedə şarj cihazı axtarır. Dinlə.\nŞarj cihazı kimdədir? Ona toxun.",
-  "learner_action": "İki qısa söhbəti dinləyir və səhnədə şarj cihazı olan adama (Tessa, ofisiant qadın, Lamir) toxunur, Yoxla basır.",
-  "accepted": [],
-  "partner_lines": [
-   {
-    "role": "girl",
-    "text": "Can I have a charger, please?",
-    "existing": true
-   },
-   {
-    "role": "friend",
-    "text": "Sorry, I don't have a charger.",
-    "existing": true
-   },
-   {
-    "role": "strangerF",
-    "text": "Sure. Here you go.",
-    "existing": true
-   },
-   {
-    "role": "girl",
-    "text": "Thanks!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Düz: ofisiant qadın. Şarj cihazı onun əlindən İloraya keçir, transkript açılır, İlora “Thanks!” deyir. Tessaya toxunsa → kind meaning, izah: “Sorry, I don't have — məndə yoxdur.”",
-  "new_audio": [],
-  "visual": "mövcud: DrawnScene (kafe), SceneSpots, AudioPanel, ResultPanel | yeni: 3 adam (Tessa, ofisiant qadın, Lamir) səhnədə, şarj cihazı ikonu (kodla)",
-  "komek": [
-   "İpucu: Biri “yoxdur” deyir, biri verir.",
-   "Hədəfləri azalt: Lamir çıxır.",
-   "Mətni göstər: Can I have a charger, please? — Sorry, I don't have a charger. / Can I have a charger, please? — Sure. Here you go."
-  ],
-  "review_variant": {
-   "situation_az": "Ofisdə Lamir kitab axtarır.\nO, iki nəfərdən soruşur. Dinlə.\nKitab kimdədir? Ona toxun.",
-   "accepted": [],
-   "partner_lines": [
-    {
-     "role": "boy",
-     "text": "Hi! Can I have your book, please?",
-     "existing": true
+    "written_twin": {
+      "mode": "W1.ilk",
+      "situation_az": "Sabah dərs var, dəftərin evdə qalıb.\nLamirə mesaj yaz, ondan dəftər istə.",
+      "accepted": [
+        "Can I have a notebook, please?",
+        "Can I have your notebook, please?",
+        "Hi! Can I have a notebook, please?",
+        "Hi Lamir! Can I have your notebook, please?"
+      ],
+      "shown_english": []
     },
-    {
-     "role": "girl",
-     "text": "Sorry, I don't have a book.",
-     "existing": true
+    "reason": "Köhnə tapşırıq da səslə xahiş idi. Söhbəti öyrənən açır, ona görə Danış → Sən başla. Köhnə prompt “Can I have ilə” deyirdi (cavabı verirdi); indi yalnız ehtiyac və masadakı əşyalar görünür.",
+    "risk": "Köhnə reaksiya strangerF “OK!” idi (Tessa üçün səhv səs); friend “OK!” artıq var, pulsuz düzəliş. Sure. bu kartda hələ öyrədilməyib (c05), ona görə reaksiya OK!-dır. Fərziyyə Q1 (yazılı əkiz), Q14."
+  },
+  {
+    "id": "u5d6_c06",
+    "goal": "Xahişə “Sure.” cavabını “Yes, it is.” (sahiblik sualı) cavabından ayırmaq: Sure. = olar, verirəm.",
+    "screen": "R1",
+    "mode": "R1.kime",
+    "skill": "reading",
+    "situation_az": "Dərsdə İlora və Lamir Tessaya müraciət edir.\nBalonları oxu. Hər əşya kimdə qalır?\nƏşyanı həmin adamın yanına qoy.",
+    "learner_action": "İki qısa söhbəti oxuyur, qələm və kitab kartlarını İlora, Lamir və Tessanın yanına sürükləyir, Yoxla basır.",
+    "accepted": [],
+    "partner_lines": [],
+    "shown_english": [
+      "Ilora: Can I have a pen, please?",
+      "Tessa: Sure.",
+      "Lamir: Is this your book?",
+      "Tessa: Yes, it is."
+    ],
+    "action_result": "Düz: qələm İloraya keçir, kitab Tessada qalır. Kitab Lamirə verilsə → kind reply, izah: “Is this your…? sahibliyi soruşur, xahiş deyil.” Qələm Tessada qalsa → kind meaning, izah: “Sure. — olar, verirəm.”",
+    "new_audio": [],
+    "visual": "mövcud: ChatThread balon görünüşü, PersonDot, ResultPanel | yeni: 3 adamlı give lövhəsi (İlora, Lamir, Tessa) və qələm, kitab kartları (kodla)",
+    "komek": [
+      "İpucu: Biri xahiş edir, o biri əşyanın kimin olduğunu soruşur.",
+      "Hədəfləri azalt: yalnız İlora və Tessa qalır.",
+      "Açar sözün mənası: Sure. — əlbəttə, olar."
+    ],
+    "review_variant": {
+      "situation_az": "Kafedə Lamir və Tessa İloraya müraciət edir.\nBalonları oxu. Hər əşya kimdə qalır?\nƏşyanı həmin adamın yanına qoy.",
+      "accepted": [],
+      "partner_lines": [],
+      "shown_english": [
+        "Lamir: Can I have a cup, please?",
+        "Ilora: Sure.",
+        "Tessa: Is this your key?",
+        "Ilora: Yes, it is."
+      ],
+      "change": "adam (Tessa → İlora verən; İlora, Lamir → Lamir, Tessa istəyən), yer (kafe → ofis), fakt (qələm, kitab → fincan, açar)"
     },
-    {
-     "role": "strangerM",
-     "text": "Sure. Here you go.",
-     "existing": true
+    "reason": "Köhnə “Söhbəti tamamla” 3 variantdan boşluq doldurmaq idi (qadağan). Məqsəd Sure.-u “Yes, it is.”-dən ayırmaq idi (köhnə hint); Oxu və et → Kimə? bunu hərəkətlə yoxlayır. Oxu qalır, bölmədə danışıq artıq hədəfdən çoxdur.",
+    "risk": "Cavabdan əvvəl səs yoxdur (oxu qalsın). Is this your book? / Yes, it is. B5 D5-dən spiral təkrardır. Təsadüfi düz şans 1/9 (2 kart × 3 yer)."
+  },
+  {
+    "id": "u5d6_c08",
+    "goal": "Here you go. ilə verilən əşyanı eşidib kimə nə verildiyini anlamaq (sıra: birinci, ikinci).",
+    "screen": "L1",
+    "mode": "L1.kime",
+    "skill": "listening",
+    "situation_az": "Dərsdə müəllimin çantasında qələm, dəftər və kitab var.\nO, əvvəl Lamirə, sonra İloraya bir şey verir.\nDinlə və əşyanı adama ver.",
+    "learner_action": "Müəllimi dinləyir, əşya kartlarını Lamirə və İloraya sürükləyir (bir kart artıq qalır), Yoxla basır.",
+    "accepted": [],
+    "partner_lines": [
+      {
+        "role": "strangerF",
+        "text": "Here you go. It's a pen. Here you go. It's a book.",
+        "existing": true
+      },
+      {
+        "role": "boy",
+        "text": "Thanks!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "action_result": "Düz: qələm Lamirdə, kitab İlorada, dəftər çantada qalır. Transkript açılır, Lamir “Thanks!” deyir. Yerlər dəyişdirilsə → kind hearing, izah: “Birinci cümlə Lamirə aiddir.”",
+    "new_audio": [],
+    "visual": "mövcud: PersonDot, AudioPanel, Dinlə/Yavaş, ResultPanel | yeni: give lövhəsi, müəllim (qadın) avatarı, qələm/dəftər/kitab kartları (kodla)",
+    "komek": [
+      "İpucu: İki cümlə eşidəcəksən: birinci Lamirə, ikinci İloraya.",
+      "Hədəfləri azalt: dəftər kartı çıxır.",
+      "Mətni göstər: Here you go. It's a pen. Here you go. It's a book."
+    ],
+    "review_variant": {
+      "situation_az": "Ofisdə həmkar qadının qutusunda fincan, açar və kitab var.\nO, əvvəl Tessaya, sonra Lamirə bir şey verir.\nDinlə və əşyanı adama ver.",
+      "accepted": [],
+      "partner_lines": [
+        {
+          "role": "strangerF",
+          "text": "Here you go. It's a cup. Here you go. It's a key.",
+          "existing": true
+        },
+        {
+          "role": "friend",
+          "text": "Thanks!",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "adam (Lamir, İlora → Tessa, Lamir), yer (dərs → ofis), fakt (qələm, kitab → fincan, açar)"
     },
-    {
-     "role": "boy",
-     "text": "Thanks!",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (İlora → Lamir; Tessa → İlora; ofisiant qadın → həmkar kişi), yer (kafe → ofis), fakt (şarj cihazı → kitab)"
+    "reason": "Köhnə drag artıq səsli “Kimə nə verir?” idi; Dinlə və et → Kimə? eyni məqsədi söz kartı yox, əşya kartı ilə yoxlayır.",
+    "risk": "Köhnə tapşırıqda verən Tessa idi, amma səs strangerF-dir. Verəni adsız müəllim (strangerF) etdik — yeni səs lazım deyil (səs = kimlik). Review-da da verən adsız həmkardır (köhnədə İlora, səs strangerF). U5 səsi uzaqdan yüklənir: texniki vəziyyət mümkündür."
   },
-  "reason": "Köhnə “Cavabı seç” 3 variantdan seçim idi (qadağan). Məqsəd “yoxdur” cavabını anlamaqdır; dinləmə bölmədə zəifdir (9 → hədəf 26), ona görə Dinlə və et → Tap: kimin verdiyini və kimin rədd etdiyini eşidib tapırsan.",
-  "risk": "Köhnədə Lamir İlorandan istəyirdi; boy səsində “Can I have a charger, please?” yoxdur, ona görə istəyən İloradır (girl səsi var). Lamir səhnədə danışmır — təsadüfi şans faktiki 1/2-yə yaxındır, Hədəfləri azalt onu çıxarır. İstehsal yox, anlama: “Sorry, I don't have” istehsalı c11/review və pool-da qalır."
- },
- {
-  "id": "u5d6_c10",
-  "goal": "Xahişə razılaşıb əşyanı vermək: Sure. Here you go.",
-  "screen": "S1",
-  "mode": "S1.cavab",
-  "skill": "speaking",
-  "situation_az": "Dərsdə İlora səndən nəsə istəyir.\nSənin iki qələmin var (şəkildə).\nQələmi ver və cavab ver.",
-  "learner_action": "İloranı dinləyir, qələmi ona uzadır və mikrofonu basıb razılaşaraq verir (və ya “Yazaraq cavab ver”).",
-  "accepted": [
-   "Sure. Here you go.",
-   "Sure! Here you go.",
-   "Here you go.",
-   "Here you are.",
-   "Sure. Here you are.",
-   "Sure, Ilora. Here you go."
-  ],
-  "partner_lines": [
-   {
-    "role": "girl",
-    "text": "Can I have a pen, please?",
-    "existing": true
-   },
-   {
-    "role": "girl",
-    "text": "Thanks!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Qələm İloraya keçir, İlora “Thanks!” deyir. “Here is go.” → kind literal; “Here it is!” → kind reply; “Sorry, I don't have a pen.” → kind situation (səndə qələm var); “Yes, it is.” → kind reply.",
-  "new_audio": [],
-  "visual": "mövcud: SituationTalk, PhotoCard, HoldToTalk, ResultPanel | yeni: masada iki qələm ikonu (kodla)",
-  "komek": [
-   "İpucu: Əvvəl “əlbəttə”, sonra verəndə deyilən ifadə.",
-   "İlk söz: Sure",
-   "Nümunə və səs: Sure. Here you go. (girl səsi var)"
-  ],
-  "review_variant": {
-   "situation_az": "Ofisdə Lamir səndən nəsə istəyir.\nMasada iki fincan var (şəkildə).\nFincanı ver və cavab ver.",
-   "accepted": [
-    "Sure. Here you go.",
-    "Sure! Here you go.",
-    "Here you go.",
-    "Here you are.",
-    "Sure. Here you are."
-   ],
-   "partner_lines": [
-    {
-     "role": "boy",
-     "text": "Can I have a cup, please?",
-     "existing": true
+  {
+    "id": "u5d6_c09",
+    "goal": "Xahişə rədd cavabını anlamaq: Sorry, I don't have a charger. (charger sözü bu kartda).",
+    "screen": "L1",
+    "mode": "L1.tap",
+    "skill": "listening",
+    "situation_az": "İloranın telefonunun şarjı bitir.\nO, kafedə şarj cihazı axtarır. Dinlə.\nŞarj cihazı kimdədir? Ona toxun.",
+    "learner_action": "İki qısa söhbəti dinləyir və səhnədə şarj cihazı olan adama (Tessa, ofisiant qadın, Lamir) toxunur, Yoxla basır.",
+    "accepted": [],
+    "partner_lines": [
+      {
+        "role": "girl",
+        "text": "Can I have a charger, please?",
+        "existing": true
+      },
+      {
+        "role": "friend",
+        "text": "Sorry, I don't have a charger.",
+        "existing": true
+      },
+      {
+        "role": "strangerF",
+        "text": "Sure. Here you go.",
+        "existing": true
+      },
+      {
+        "role": "girl",
+        "text": "Thanks!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "action_result": "Düz: ofisiant qadın. Şarj cihazı onun əlindən İloraya keçir, transkript açılır, İlora “Thanks!” deyir. Tessaya toxunsa → kind meaning, izah: “Sorry, I don't have — məndə yoxdur.”",
+    "new_audio": [],
+    "visual": "mövcud: DrawnScene (kafe), SceneSpots, AudioPanel, ResultPanel | yeni: 3 adam (Tessa, ofisiant qadın, Lamir) səhnədə, şarj cihazı ikonu (kodla)",
+    "komek": [
+      "İpucu: Biri “yoxdur” deyir, biri verir.",
+      "Hədəfləri azalt: Lamir çıxır.",
+      "Mətni göstər: Can I have a charger, please? — Sorry, I don't have a charger. / Can I have a charger, please? — Sure. Here you go."
+    ],
+    "review_variant": {
+      "situation_az": "Kafedə Lamir kitab axtarır.\nO, iki nəfərdən soruşur. Dinlə.\nKitab kimdədir? Ona toxun.",
+      "accepted": [],
+      "partner_lines": [
+        {
+          "role": "boy",
+          "text": "Hi! Can I have your book, please?",
+          "existing": true
+        },
+        {
+          "role": "girl",
+          "text": "Sorry, I don't have a book.",
+          "existing": true
+        },
+        {
+          "role": "strangerM",
+          "text": "Sure. Here you go.",
+          "existing": true
+        },
+        {
+          "role": "boy",
+          "text": "Thanks!",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "adam (İlora → Lamir; Tessa → İlora; ofisiant qadın → həmkar kişi), yer (kafe → ofis), fakt (şarj cihazı → kitab)"
     },
-    {
-     "role": "boy",
-     "text": "Thanks!",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (İlora → Lamir), yer (dərs → ofis), fakt (qələm → fincan)"
+    "reason": "Köhnə “Cavabı seç” 3 variantdan seçim idi (qadağan). Məqsəd “yoxdur” cavabını anlamaqdır; dinləmə bölmədə zəifdir (9 → hədəf 26), ona görə Dinlə və et → Tap: kimin verdiyini və kimin rədd etdiyini eşidib tapırsan.",
+    "risk": "Köhnədə Lamir İlorandan istəyirdi; boy səsində “Can I have a charger, please?” yoxdur, ona görə istəyən İloradır (girl səsi var). Lamir səhnədə danışmır — təsadüfi şans faktiki 1/2-yə yaxındır, Hədəfləri azalt onu çıxarır. İstehsal yox, anlama: “Sorry, I don't have” istehsalı c11/review və pool-da qalır."
   },
-  "written_twin": {
-   "mode": "W1.cavab",
-   "situation_az": "Dərsdə Tessa uzaqda oturub, sənə yazır.\nSənin iki qələmin var. Qələmi ona ötür və cavab yaz.",
-   "accepted": [
-    "Sure. Here you go.",
-    "Sure! Here you go.",
-    "Here you go.",
-    "Here you are.",
-    "Sure."
-   ],
-   "shown_english": [
-    "Hi! Can I have your pen, please?"
-   ]
+  {
+    "id": "u5d6_c10",
+    "goal": "Xahişə razılaşıb əşyanı vermək: Sure. Here you go.",
+    "screen": "S1",
+    "mode": "S1.cavab",
+    "skill": "speaking",
+    "situation_az": "Dərsdə İlora səndən nəsə istəyir.\nSənin iki qələmin var (şəkildə).\nQələmi ver və cavab ver.",
+    "learner_action": "İloranı dinləyir, qələmi ona uzadır və mikrofonu basıb razılaşaraq verir (və ya “Yazaraq cavab ver”).",
+    "accepted": [
+      "Sure. Here you go.",
+      "Sure! Here you go.",
+      "Here you go.",
+      "Here you are.",
+      "Sure. Here you are.",
+      "Sure, Ilora. Here you go."
+    ],
+    "partner_lines": [
+      {
+        "role": "girl",
+        "text": "Can I have a pen, please?",
+        "existing": true
+      },
+      {
+        "role": "girl",
+        "text": "Thanks!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "action_result": "Qələm İloraya keçir, İlora “Thanks!” deyir. “Here is go.” → kind literal; “Here it is!” → kind reply; “Sorry, I don't have a pen.” → kind situation (səndə qələm var); “Yes, it is.” → kind reply.",
+    "new_audio": [],
+    "visual": "mövcud: SituationTalk, PhotoCard, HoldToTalk, ResultPanel | yeni: masada iki qələm ikonu (kodla)",
+    "komek": [
+      "İpucu: İlora xahiş edir, sənin qələmin var: razılaş və qələmi verəndə nə deyildiyini xatırla.",
+      "İlk söz: Sure",
+      "Nümunə və səs: Sure. Here you go. (girl səsi var)"
+    ],
+    "review_variant": {
+      "situation_az": "Ofisdə Lamir səndən nəsə istəyir.\nMasada iki fincan var (şəkildə).\nFincanı ver və cavab ver.",
+      "accepted": [
+        "Sure. Here you go.",
+        "Sure! Here you go.",
+        "Here you go.",
+        "Here you are.",
+        "Sure. Here you are."
+      ],
+      "partner_lines": [
+        {
+          "role": "boy",
+          "text": "Can I have a cup, please?",
+          "existing": true
+        },
+        {
+          "role": "boy",
+          "text": "Thanks!",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "adam (İlora → Lamir), yer (dərs → ofis), fakt (qələm → fincan)"
+    },
+    "written_twin": {
+      "mode": "W1.cavab",
+      "situation_az": "Dərsdə Tessa uzaqda oturub, sənə yazır.\nSənin iki qələmin var. Qələmi ona ötür və cavab yaz.",
+      "accepted": [
+        "Sure. Here you go.",
+        "Sure! Here you go.",
+        "Here you go.",
+        "Here you are.",
+        "Sure."
+      ],
+      "shown_english": [
+        "Hi! Can I have your pen, please?"
+      ]
+    },
+    "reason": "Köhnə tapşırıq da üz-üzə səslə cavab idi; Danış → Cavab ver olaraq qalır, situasiyada cavab sözləri yoxdur.",
+    "risk": "Köhnədə İlora strangerF səsi ilə danışırdı və dəftər istəyirdi; girl səsində “Can I have a notebook, please?” yoxdur, ona görə qələm (girl səsi var) — yeni səs 0. Fərziyyə Q1 (yazılı əkiz)."
   },
-  "reason": "Köhnə tapşırıq da üz-üzə səslə cavab idi; Danış → Cavab ver olaraq qalır, situasiyada cavab sözləri yoxdur.",
-  "risk": "Köhnədə İlora strangerF səsi ilə danışırdı və dəftər istəyirdi; girl səsində “Can I have a notebook, please?” yoxdur, ona görə qələm (girl səsi var) — yeni səs 0. Fərziyyə Q1 (yazılı əkiz)."
- },
- {
-  "id": "u5d6_c11",
-  "goal": "Xahiş, rədd və vermə söhbətini oxuyub sonda əşyanın kimdə olduğunu anlamaq.",
-  "screen": "R1",
-  "mode": "R1.son",
-  "skill": "reading",
-  "situation_az": "Dərsdə Lamirin telefonunun şarjı bitib.\nOnların balonlarını oxu.\nSonda şarj cihazı kimdədir? Onu həmin adamın yanına qoy.",
-  "learner_action": "4 qısa balonu oxuyur və şarj cihazı kartını Lamir, İlora və ya Tessanın yanına qoyur, Yoxla basır.",
-  "accepted": [],
-  "partner_lines": [],
-  "shown_english": [
-   "Lamir: Can I have a charger, please?",
-   "Ilora: Sorry, I don't have a charger.",
-   "Tessa: I have a charger. Here you go.",
-   "Lamir: Thanks!"
-  ],
-  "action_result": "Düz: Lamir. Şarj cihazı Tessanın çantasından Lamirin telefonuna keçir. Tessa seçilsə → kind meaning, izah: “Here you go. — verdi, indi Lamirdədir.” İlora seçilsə → kind meaning, izah: “I don't have — onda yoxdur.”",
-  "new_audio": [],
-  "visual": "mövcud: ChatThread balon görünüşü, PersonDot, ResultPanel | yeni: 3 adamlı yerləşdirmə lövhəsi, şarj cihazı kartı (kodla)",
-  "komek": [
-   "İpucu: Kim “yoxdur” deyir, kim verir? Son balona bax.",
-   "Hədəfləri azalt: İlora çıxır.",
-   "Açar sözün mənası: Here you go. — buyur (verəndə deyilir)."
-  ],
-  "review_variant": {
-   "situation_az": "Tessa və İlora kafedə itmiş əşyalar rəfinin yanındadır.\nBalonları oxu.\nSonda ağ çanta haradadır? Onu oraya qoy.",
-   "accepted": [],
-   "partner_lines": [],
-   "shown_english": [
-    "Tessa: Is this your bag?",
-    "Ilora: Yes, it is! My bag is white.",
-    "Tessa: Here you go.",
-    "Ilora: Thanks!"
-   ],
-   "change": "adam (Lamir → İlora), yer (dərs → itmiş əşyalar rəfi), fakt (şarj cihazı → ağ çanta; hədəflər İlora, Tessa, rəf)"
+  {
+    "id": "u5d6_c11",
+    "goal": "Xahiş, rədd və vermə söhbətini oxuyub sonda əşyanın kimdə olduğunu anlamaq.",
+    "screen": "R1",
+    "mode": "R1.son",
+    "skill": "reading",
+    "situation_az": "Dərsdə Lamirin telefonunun şarjı bitib.\nOnların balonlarını oxu.\nSonda şarj cihazı kimdədir? Onu həmin adamın yanına qoy.",
+    "learner_action": "4 qısa balonu oxuyur və şarj cihazı kartını Lamir, İlora və ya Tessanın yanına qoyur, Yoxla basır.",
+    "accepted": [],
+    "partner_lines": [],
+    "shown_english": [
+      "Lamir: Can I have a charger, please?",
+      "Ilora: Sorry, I don't have a charger.",
+      "Tessa: I have a charger. Here you go.",
+      "Lamir: Thanks!"
+    ],
+    "action_result": "Düz: Lamir. Şarj cihazı Tessanın çantasından Lamirin telefonuna keçir. Tessa seçilsə → kind meaning, izah: “Here you go. — verdi, indi Lamirdədir.” İlora seçilsə → kind meaning, izah: “I don't have — onda yoxdur.”",
+    "new_audio": [],
+    "visual": "mövcud: ChatThread balon görünüşü, PersonDot, ResultPanel | yeni: 3 adamlı yerləşdirmə lövhəsi, şarj cihazı kartı (kodla)",
+    "komek": [
+      "İpucu: Kim “yoxdur” deyir, kim verir? Son balona bax.",
+      "Hədəfləri azalt: İlora çıxır.",
+      "Açar sözün mənası: Here you go. — buyur (verəndə deyilir)."
+    ],
+    "review_variant": {
+      "situation_az": "Tessa və İlora kafedə itmiş əşyalar rəfinin yanındadır.\nBalonları oxu.\nSonda ağ çanta haradadır? Onu oraya qoy.",
+      "accepted": [],
+      "partner_lines": [],
+      "shown_english": [
+        "Tessa: Is this your bag?",
+        "Ilora: Yes, it is! My bag is white.",
+        "Tessa: Here you go.",
+        "Ilora: Thanks!"
+      ],
+      "change": "adam (Lamir → İlora), yer (dərs → itmiş əşyalar rəfi), fakt (şarj cihazı → ağ çanta; hədəflər İlora, Tessa, rəf)"
+    },
+    "reason": "Köhnə “Söhbəti sırala” match idi (qadağan). Eyni 4 sətir tam göstərilir, öyrənən söhbətin nəticəsini (əşyanın son yerini) tapır — Oxu və et → Son vəziyyət.",
+    "risk": "Review-da İloranın çantası ağdır — köhnə review faktı saxlanır, kanon gözləyir (fərziyyə Q5). Cavabdan əvvəl səs yoxdur."
   },
-  "reason": "Köhnə “Söhbəti sırala” match idi (qadağan). Eyni 4 sətir tam göstərilir, öyrənən söhbətin nəticəsini (əşyanın son yerini) tapır — Oxu və et → Son vəziyyət.",
-  "risk": "Review-da İloranın çantası ağdır — köhnə review faktı saxlanır, kanon gözləyir (fərziyyə Q5). Cavabdan əvvəl səs yoxdur."
- },
- {
-  "id": "u5d6_c12",
-  "goal": "Mesajla xahişə razılaşmaq (Sure.) və əşyanın yerini demək (It's on the table.).",
-  "screen": "W1",
-  "mode": "W1.iki",
-  "skill": "writing",
-  "situation_az": "Dərs bitib, sən evdəsən. Lamir kafedə qalıb.\nKitabın kafedədir (şəkildə). Lamir yazır.\nRazılaş və kitabın yerini yaz.",
-  "learner_action": "Lamirin mesajına iki qısa mesaj yazır: əvvəl razılaşır, sonra şəkildəki yeri deyir.",
-  "accepted": [
-   "Sure.",
-   "Sure!",
-   "OK.",
-   "It's on the table.",
-   "It is on the table.",
-   "My book is on the table.",
-   "The book is on the table."
-  ],
-  "partner_lines": [],
-  "shown_english": [
-   "Hi! Can I have your book, please?"
-  ],
-  "action_result": "Lamir 👍 göndərir, sonra “Thanks!” yazır. “It's on table.” → kind article; “It's under the table.” → kind preposition.",
-  "new_audio": [],
-  "visual": "mövcud: ChatTimeline, Field (iki sahə), thread, ResultPanel | yeni: masanın üstündə kitab şəkli (DrawnScene table, kodla)",
-  "komek": [
-   "İpucu: Birinci mesaj bir sözdür. İkincidə yeri de.",
-   "İlk söz: Sure / It's",
-   "Nümunə və səs: Sure. — It's on the table."
-  ],
-  "review_variant": {
-   "situation_az": "Sən ofisdən çıxmısan. Tessa ofisdədir.\nQələmin masadakı qutudadır (şəkildə). Tessa yazır.\nRazılaş və qələmin yerini yaz.",
-   "accepted": [
-    "Sure.",
-    "Sure!",
-    "It's in the box.",
-    "It is in the box.",
-    "My pen is in the box.",
-    "The pen is in the box."
-   ],
-   "partner_lines": [],
-   "shown_english": [
-    "Hi! Can I have your pen, please?"
-   ],
-   "change": "adam (Lamir → Tessa), yer (kafe → ofis), fakt (kitab masanın üstündə → qələm qutunun içində)"
+  {
+    "id": "u5d6_c12",
+    "goal": "Mesajla xahişə razılaşmaq (Sure.) və əşyanın yerini demək (It's on the table.).",
+    "screen": "W1",
+    "mode": "W1.iki",
+    "skill": "writing",
+    "situation_az": "Dərs bitib, sən evdəsən. Lamir kafedə qalıb.\nKitabın kafedədir (şəkildə). Lamir yazır.\nRazılaş və kitabın yerini yaz.",
+    "learner_action": "Lamirin mesajına iki qısa mesaj yazır: əvvəl razılaşır, sonra şəkildəki yeri deyir.",
+    "accepted": [
+      "Sure.",
+      "Sure!",
+      "OK.",
+      "It's on the table.",
+      "It is on the table.",
+      "My book is on the table.",
+      "The book is on the table."
+    ],
+    "partner_lines": [],
+    "shown_english": [
+      "Hi! Can I have your book, please?"
+    ],
+    "action_result": "Lamir 👍 göndərir, sonra “Thanks!” yazır. “It's on table.” → kind article; “It's under the table.” → kind preposition.",
+    "new_audio": [],
+    "visual": "mövcud: ChatTimeline, Field (iki sahə), thread, ResultPanel | yeni: masanın üstündə kitab şəkli (DrawnScene table, kodla)",
+    "komek": [
+      "İpucu: Birinci mesaj bir sözdür. İkincidə yeri de.",
+      "İlk söz: Sure / It's",
+      "Nümunə və səs: Sure. — It's on the table."
+    ],
+    "review_variant": {
+      "situation_az": "Sən ofisdən çıxmısan. Tessa ofisdədir.\nQələmin masadakı qutudadır (şəkildə). Tessa yazır.\nRazılaş və qələmin yerini yaz.",
+      "accepted": [
+        "Sure.",
+        "Sure!",
+        "It's in the box.",
+        "It is in the box.",
+        "My pen is in the box.",
+        "The pen is in the box."
+      ],
+      "partner_lines": [],
+      "shown_english": [
+        "Hi! Can I have your pen, please?"
+      ],
+      "change": "adam (Lamir → Tessa), yer (kafe → ofis), fakt (kitab masanın üstündə → qələm qutunun içində)"
+    },
+    "reason": "Köhnə “İki mesaj yaz” artıq kafelsiz yazı idi; Yaz → İki mesaj olaraq qalır. Situasiyada “üstündə” sözü çıxarıldı: yer şəkildə görünür, cavabı vermir.",
+    "risk": "B5 D3-ün yer ifadəsi spiral təkrardır. “OK.” da düz razılıqdır: Düz sayılır, neytral qeyd çıxır “Dərsin ifadəsi: Sure.” (kataloq §6, sərbəst danışıq qaydası)."
   },
-  "reason": "Köhnə “İki mesaj yaz” artıq kafelsiz yazı idi; Yaz → İki mesaj olaraq qalır. Situasiyada “üstündə” sözü çıxarıldı: yer şəkildə görünür, cavabı vermir.",
-  "risk": "B5 D3-ün yer ifadəsi spiral təkrardır. “OK.” da düz razılıqdır: Düz sayılır, neytral qeyd çıxır “Dərsin ifadəsi: Sure.” (kataloq §6, sərbəst danışıq qaydası)."
- },
- {
-  "id": "u5d6_c13",
-  "goal": "Mesajla nəzakətlə xahiş etmək: Can I have your charger, please?",
-  "screen": "W1",
-  "mode": "W1.ilk",
-  "skill": "writing",
-  "situation_az": "Axşam evdəsən, şarj cihazın xarab olub.\nTessa sabah sənə gələcək, onda şarj cihazı var.\nOna mesaj yaz.",
-  "learner_action": "Boş çatda Tessaya ilk mesajı özü yazır: nəzakətlə şarj cihazını istəyir.",
-  "accepted": [
-   "Can I have your charger, please?",
-   "Can I have a charger, please?",
-   "Hi! Can I have your charger, please?",
-   "Hi Tessa! Can I have your charger, please?",
-   "Hi! Can I have a charger, please?"
-  ],
-  "partner_lines": [],
-  "shown_english": [],
-  "action_result": "Tessa “Sure! 👍” yazır. “Give me your charger.” → kind polite; “Can I have my charger?” → kind possessive; “Can I have charger?” → kind article.",
-  "new_audio": [],
-  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: yoxdur (xarab şarj cihazı ikonu situasiyada, kodla)",
-  "komek": [
-   "İpucu: Nəzakətli xahiş: sonda please.",
-   "İlk söz: Can",
-   "Nümunə və səs: Can I have your charger, please?"
-  ],
-  "review_variant": {
-   "situation_az": "Axşam evdəsən, dəftərin ofisdə qalıb.\nLamir sabah sənə gələcək, onda dəftər var.\nOna mesaj yaz.",
-   "accepted": [
-    "Can I have your notebook, please?",
-    "Can I have a notebook, please?",
-    "Hi! Can I have your notebook, please?",
-    "Hi Lamir! Can I have your notebook, please?"
-   ],
-   "partner_lines": [],
-   "shown_english": [],
-   "change": "adam (Tessa → Lamir), fakt (şarj cihazı → dəftər)"
-  },
-  "reason": "Köhnə “Mesaj yaz” söz kafelləri ilə qurulurdu (qadağan). Mesaj kanalı → Yaz; söhbəti öyrənən açır, ona görə İlk mesaj. Kafel yoxdur (U5-də söz bankı yoxdur).",
-  "risk": "Köhnə çatda Tessa əvvəl “Hi! 👋” yazırdı; indi çat boşdur (İlk mesaj). Reaksiya yalnız mətndir, yeni səs 0."
- }
+  {
+    "id": "u5d6_c13",
+    "goal": "Mesajla nəzakətlə xahiş etmək: Can I have your charger, please?",
+    "screen": "W1",
+    "mode": "W1.ilk",
+    "skill": "writing",
+    "situation_az": "Axşam evdəsən, şarj cihazın xarab olub.\nTessa sabah sənə gələcək, onda şarj cihazı var.\nOna mesaj yaz.",
+    "learner_action": "Boş çatda Tessaya ilk mesajı özü yazır: nəzakətlə şarj cihazını istəyir.",
+    "accepted": [
+      "Can I have your charger, please?",
+      "Can I have a charger, please?",
+      "Hi! Can I have your charger, please?",
+      "Hi Tessa! Can I have your charger, please?",
+      "Hi! Can I have a charger, please?"
+    ],
+    "partner_lines": [],
+    "shown_english": [],
+    "action_result": "Tessa “Sure! 👍” yazır. “Give me your charger.” → kind polite; “Can I have my charger?” → kind possessive; “Can I have charger?” → kind article.",
+    "new_audio": [],
+    "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: yoxdur (xarab şarj cihazı ikonu situasiyada, kodla)",
+    "komek": [
+      "İpucu: Nəzakətli xahiş: sonda please.",
+      "İlk söz: Can",
+      "Nümunə və səs: Can I have your charger, please?"
+    ],
+    "review_variant": {
+      "situation_az": "Axşam evdəsən, dəftərin ofisdə qalıb.\nLamir sabah sənə gələcək, onda dəftər var.\nOna mesaj yaz.",
+      "accepted": [
+        "Can I have your notebook, please?",
+        "Can I have a notebook, please?",
+        "Hi! Can I have your notebook, please?",
+        "Hi Lamir! Can I have your notebook, please?"
+      ],
+      "partner_lines": [],
+      "shown_english": [],
+      "change": "adam (Tessa → Lamir), fakt (şarj cihazı → dəftər)"
+    },
+    "reason": "Köhnə “Mesaj yaz” söz kafelləri ilə qurulurdu (qadağan). Mesaj kanalı → Yaz; söhbəti öyrənən açır, ona görə İlk mesaj. Kafel yoxdur (U5-də söz bankı yoxdur).",
+    "risk": "Köhnə çatda Tessa əvvəl “Hi! 👋” yazırdı; indi çat boşdur (İlk mesaj). Reaksiya yalnız mətndir, yeni səs 0."
+  }
 ]

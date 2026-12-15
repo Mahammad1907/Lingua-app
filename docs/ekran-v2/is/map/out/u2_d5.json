@@ -85,8 +85,8 @@
   "screen": "S1",
   "mode": "S1.ozun",
   "skill": "speaking",
-  "situation_az": "Kursda yanında oturan qız səninlə tanış olur.\nOna cavab ver.",
-  "learner_action": "Qızın sualını dinləyir, mikrofonu basıb öz soyadını deyir (yazılı yol da var).",
+  "situation_az": "Kursda yanında oturan qadın səninlə tanış olur.\nOna cavab ver.",
+  "learner_action": "Qadının sualını dinləyir, mikrofonu basıb öz soyadını deyir (yazılı yol da var).",
   "accepted": [
    "It's [soyad].",
    "My last name is [soyad].",
@@ -94,24 +94,24 @@
   ],
   "partner_lines": [
    {
-    "role": "girl",
-    "text": "Hi! What's your last name?",
+    "role": "strangerF",
+    "text": "What's your last name?",
     "existing": true
    },
    {
-    "role": "girl",
+    "role": "strangerF",
     "text": "Nice to meet you!",
     "existing": true
    }
   ],
   "shown_english": [],
-  "action_result": "Qız gülümsəyib “Nice to meet you!” deyir, dəftərinə yazır. Ad deyilsə (first name): “Soyad soruşulur” (kind situation).",
+  "action_result": "Qadın gülümsəyib “Nice to meet you!” deyir, dəftərinə yazır. Ad deyilsə (first name): “Soyad soruşulur” (kind situation).",
   "new_audio": [],
-  "visual": "mövcud: SituationTalk, HoldToTalk, VoiceOrb, girl personaj kartı | yeni: kurs sinfi səhnəsi (U2 mövzu səhnəsi)",
+  "visual": "mövcud: SituationTalk, HoldToTalk, VoiceOrb, strangerF kartı | yeni: kurs sinfi səhnəsi (U2 mövzu səhnəsi)",
   "komek": [
    "İpucu: ad yox, soyad soruşulur.",
    "İlk söz: My",
-   "Nümunə və səs: My last name is Mammadova. (mətn, girl səsi yoxdur)"
+   "Nümunə və səs: My last name is Mammadova. (yalnız mətn)"
   ],
   "review_variant": {
    "situation_az": "İdman zalının qəbulundasan.\nQadın səni formaya yazır, ona cavab ver.",
@@ -137,7 +137,7 @@
   },
   "written_twin": {
    "mode": "W1.cavab",
-   "situation_az": "Kurs yoldaşın qız sənə çatda yazır.\nOna cavab yaz.",
+   "situation_az": "Kurs yoldaşın sənə çatda yazır.\nOna cavab yaz.",
    "accepted": [
     "It's [soyad].",
     "My last name is [soyad].",
@@ -148,7 +148,7 @@
    ]
   },
   "reason": "Köhnə mesaj tapşırığı idi; c07 bu hissədə Yaz qalır, ona görə c14 üz-üzə kanala keçir (danışıq payı artır, Bölmə 2 hədəfi). Məqsəd eynidir: soyadını vermək.",
-  "risk": "Kanal mesajdan üz-üzəyə dəyişir. Öz məlumat: istənilən soyad qəbul olunur (yalnız ingiliscə çərçivə yoxlanır). Proxy olmadan Yoxlanmadı; yazılı yol var. Köhnə tapşırıqda partner “Kurs müəllimi” girl səsində idi — səs = kimlik üçün qız kurs yoldaşı edildi. Nümunə səsi girl-də yoxdur, yalnız mətn. fərziyyə Q1 (yazılı əkiz)."
+  "risk": "Kanal mesajdan üz-üzəyə dəyişir. Öz məlumat: istənilən soyad qəbul olunur (yalnız ingiliscə çərçivə yoxlanır). Proxy olmadan Yoxlanmadı; yazılı yol var. Köhnə tapşırıqda partner “Kurs müəllimi” girl səsində idi — girl səsi İloradır; adsız qonşu üçün strangerF-in mövcud sətirləri götürüldü (səs = kimlik, yeni səs yoxdur). fərziyyə Q1 (yazılı əkiz)."
  },
  {
   "id": "u2d5_c07",

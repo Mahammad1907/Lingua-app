@@ -9,9 +9,21 @@
   "learner_action": "Üç adamın cavabını dinləyir (təkrar və Yavaş pulsuzdur), səndən də halını soruşan adama toxunur və Yoxla basır.",
   "accepted": [],
   "partner_lines": [
-   {"role": "strangerF", "text": "I'm fine, thanks. And you?", "existing": true},
-   {"role": "strangerM", "text": "I'm fine, thanks.", "existing": true},
-   {"role": "girl", "text": "I'm OK. Bye!", "existing": true}
+   {
+    "role": "strangerF",
+    "text": "I'm fine, thanks. And you?",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "I'm fine, thanks.",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "I'm OK. Bye!",
+    "existing": true
+   }
   ],
   "shown_english": [],
   "action_result": "Qadın işıqlanır, gülümsəyib cavab gözləyir (səssiz), üç sətrin mətni açılır. Kişi seçilsə: Səhv (kind hearing), izah: o yalnız halını dedi, səni soruşmadı. İlora seçilsə: Səhv (kind hearing): o sağollaşır.",
@@ -29,9 +41,21 @@
    "situation_az": "Kursun dəhlizində üç nəfərin halını soruşdun.\nBiri səndən də soruşur. Dinlə və ona toxun.",
    "accepted": [],
    "partner_lines": [
-    {"role": "girl", "text": "I'm fine, thanks. And you?", "existing": true},
-    {"role": "boy", "text": "I'm fine, thanks.", "existing": true},
-    {"role": "friend", "text": "Bye!", "existing": true}
+    {
+     "role": "girl",
+     "text": "I'm fine, thanks. And you?",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "I'm fine, thanks.",
+     "existing": true
+    },
+    {
+     "role": "friend",
+     "text": "Bye!",
+     "existing": true
+    }
    ],
    "shown_english": [],
    "change": "adam: geri soruşan indi İloradır, yayındırıcılar Lamir və Tessa; yer: kafe → kurs dəhlizi"
@@ -45,17 +69,33 @@
   "screen": "L1",
   "mode": "L1.kime",
   "skill": "listening",
-  "situation_az": "Ziyafətdə üç nəfərə adını dedin.\nBiri adını eşitmədi. Dinlə və ad kartını ona ver.",
+  "situation_az": "Ziyafətdə səs-küy var. Üç nəfər sənə nəsə deyir.\nBiri adını eşitmədi. Dinlə və ad kartını ona ver.",
   "learner_action": "Üç sətri dinləyir, öz ad kartını səni eşitməyən adamın üstünə sürükləyir və Yoxla basır.",
   "accepted": [],
   "partner_lines": [
-   {"role": "strangerM", "text": "Sorry? Say that again, please.", "existing": true},
-   {"role": "strangerF", "text": "Nice to meet you!", "existing": true},
-   {"role": "boy", "text": "Hi! Nice to meet you!", "existing": true},
-   {"role": "strangerM", "text": "Thank you!", "existing": true}
+   {
+    "role": "strangerM",
+    "text": "Sorry? Say that again, please.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Nice to meet you!",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Hi!",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Thank you!",
+    "existing": true
+   }
   ],
   "shown_english": [],
-  "action_result": "Kişi kartı alır, oxuyub gülümsəyir: \"Thank you!\" (strangerM, mövcud). Sətirlərin mətni açılır. Qadına və ya Lamirə verilsə: Səhv (kind hearing), izah: Nice to meet you — tanışlığa sevinir, adını eşidib.",
+  "action_result": "Kişi kartı alır, oxuyub gülümsəyir: \"Thank you!\" (strangerM, mövcud). Sətirlərin mətni açılır. Qadına verilsə: Səhv (kind hearing), izah: Nice to meet you — adını eşidib, tanışlığa sevinir. Lamirə verilsə: Səhv (kind hearing), izah: Hi — sadəcə salamdır, Lamir səni tanıyır.",
   "new_audio": [],
   "visual": "mövcud: ziyafət fonu, Lamir avatarı, adsız kişi və qadın, PersonDot | yeni: ad kartı və give lövhəsi (L1.kime, ortaq ActEngine)",
   "komek": [
@@ -67,19 +107,35 @@
    "screen": "L1",
    "mode": "L1.kime",
    "skill": "listening",
-   "situation_az": "Kursda üç nəfərə adını tez-tez dedin.\nBiri yavaş deməyini istəyir. Ad kartını ona ver.",
+   "situation_az": "Kursda üç nəfər sənə nəsə deyir.\nBiri yavaş deməyini istəyir. Ad kartını ona ver.",
    "accepted": [],
    "partner_lines": [
-    {"role": "strangerF", "text": "More slowly, please.", "existing": true},
-    {"role": "strangerM", "text": "Nice to meet you!", "existing": true},
-    {"role": "friend", "text": "Nice to meet you!", "existing": true},
-    {"role": "strangerF", "text": "Thanks!", "existing": true}
+    {
+     "role": "strangerF",
+     "text": "More slowly, please.",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Nice to meet you!",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Hello!",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thanks!",
+     "existing": true
+    }
    ],
    "shown_english": [],
-   "change": "adam: xahiş edən adsız qadındır; yer: ziyafət → kurs; fakt: təkrar xahişi → yavaş danışmaq xahişi"
+   "change": "adam: xahiş edən adsız qadındır, Lamir yalnız salam verir; yer: ziyafət → kurs; fakt: təkrar xahişi → yavaş danışmaq xahişi"
   },
   "reason": "Köhnə tapşırıq məna variantlarından seçim idi. Kimə? rejimində eşidilən xahişə hərəkətlə cavab verilir: səni eşitməyənə ad kartını verirsən. Dinləmə payı U1 hədəfinə (20) doğru qalır.",
-  "risk": "L1 iki dəfə ardıcıl gəlir, rejimlər fərqlidir (tap → kime), qayda icazə verir. Situasiya ehtiyacı deyir (eşitmədi), hansı adamın dediyini yox. Köhnə hintAssists:true (d7_c05) — İpucu nəticəni dəyişirmi, sual 16. Təsadüfi tapma 1/3. fərziyyə Q15, Q16, Q8."
+  "risk": "L1 iki dəfə ardıcıl gəlir, rejimlər fərqlidir (tap → kime), qayda icazə verir. Situasiya ehtiyacı deyir (eşitmədi), hansı adamın dediyini yox. Köhnə hintAssists:true (d7_c05) — İpucu nəticəni dəyişirmi, sual 16. Təsadüfi tapma 1/3. fərziyyə Q15, Q16, Q8. Verifier: Lamir (boy) və Tessa (friend) öyrənəni əvvəldən tanıyır, ona görə onların \"Nice to meet you\" sətirləri çıxarıldı; Lamir indi \"Hi!\" / \"Hello!\" deyir (mövcud səslər)."
  },
  {
   "id": "d7_c11",
@@ -97,14 +153,18 @@
    "Sorry? Again, please."
   ],
   "partner_lines": [
-   {"role": "boy", "text": "Hello! How are you?", "existing": true}
+   {
+    "role": "boy",
+    "text": "Hello! How are you?",
+    "existing": true
+   }
   ],
   "action_result": "Lamir başını yelləyir, musiqi səngiyir və sözünü Yavaş sürətlə təkrarlayır (eyni fayl, 0.75). Sətrin mətni açılır. 'I'm fine, thanks.' deyilsə: Situasiyaya uyğun deyil, izah: sən onu eşitmədin, əvvəl təkrar istə.",
   "shown_english": [],
   "new_audio": [],
   "visual": "mövcud: d7/word-again səhnəsi, Lamir avatarı, SituationCard | yeni: səs-küy dalğası effekti və 'Özünü dinlə' paneli (ortaq S1)",
   "komek": [
-   "İpucu: Eşitmədin: ondan sözünü təkrar etməsini nəzakətlə istə.",
+   "İpucu: Eşitmədin. Ondan nə istəyirsən? Bu dərsin xahiş cümləsini xatırla.",
    "İlk söz: Sorry",
    "Nümunə və səs: Sorry? Say that again, please. (strangerM səsi, mövcud)"
   ],
@@ -121,7 +181,11 @@
     "Sorry? Again, please."
    ],
    "partner_lines": [
-    {"role": "strangerF", "text": "Hi! What's your name?", "existing": true}
+    {
+     "role": "strangerF",
+     "text": "Hi! What's your name?",
+     "existing": true
+    }
    ],
    "shown_english": [],
    "change": "adam: Lamir → adsız qadın; yer: kafe → metro; fakt: hal sualı → ad sualı"
@@ -137,7 +201,11 @@
     "Sorry? Again, please."
    ],
    "partner_lines": [
-    {"role": "boy", "text": "Hello! How are you?", "existing": true}
+    {
+     "role": "boy",
+     "text": "Hello! How are you?",
+     "existing": true
+    }
    ],
    "shown_english": []
   },
@@ -199,7 +267,11 @@
    "I do not understand."
   ],
   "partner_lines": [
-   {"role": "boy", "text": "Sorry? More slowly, please.", "existing": true}
+   {
+    "role": "boy",
+    "text": "Sorry? More slowly, please.",
+    "existing": true
+   }
   ],
   "shown_english": [],
   "action_result": "Turist çiyinlərini çəkib gülümsəyir və telefonu cibinə qoyur (səssiz). 'Özünü dinlə' panelində vurğu STAND-dadır, P1 linki var (Expo Go-da ölçülmür). 'More slowly, please.' deyilsə: Situasiyaya uyğun deyil, izah: bu dili bilmirsən, yavaş oxusa da anlamazsan. 'I not understand.' → Səhv (kind do).",
@@ -222,7 +294,11 @@
     "I do not understand."
    ],
    "partner_lines": [
-    {"role": "girl", "text": "Say that again, please.", "existing": true}
+    {
+     "role": "girl",
+     "text": "Say that again, please.",
+     "existing": true
+    }
    ],
    "shown_english": [],
    "change": "adam: mənbə Lamir → İlora, turist → satıcı; yer: küçə → bazar; fakt: telefon yazısı → menyu"
@@ -306,7 +382,11 @@
    "Sorry, more slowly, please."
   ],
   "partner_lines": [
-   {"role": "boy", "text": "Hello! How are you?", "existing": true}
+   {
+    "role": "boy",
+    "text": "Hello! How are you?",
+    "existing": true
+   }
   ],
   "shown_english": [],
   "action_result": "Lamir yeni səsli mesaj göndərir, bu dəfə yavaş (eyni fayl, 0.75), mətni də açılır. 'Say that again, please.' yazılsa: Situasiyaya uyğun deyil, izah: eşitdin, amma çox sürətli idi; problem sürətdədir.",
@@ -330,7 +410,11 @@
     "Sorry, more slowly, please."
    ],
    "partner_lines": [
-    {"role": "girl", "text": "Hi! How are you?", "existing": true}
+    {
+     "role": "girl",
+     "text": "Hi! How are you?",
+     "existing": true
+    }
    ],
    "shown_english": [],
    "change": "adam: Lamir → İlora; fakt: başqa salam sətri"
@@ -358,16 +442,28 @@
    "I'm OK, thanks. And you?"
   ],
   "partner_lines": [
-   {"role": "boy", "text": "Hello! How are you?", "existing": true},
-   {"role": "boy", "text": "How are you?", "existing": true},
-   {"role": "boy", "text": "I'm fine, thanks.", "existing": true}
+   {
+    "role": "boy",
+    "text": "Hello! How are you?",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "How are you?",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "I'm fine, thanks.",
+    "existing": true
+   }
   ],
   "shown_english": [],
   "action_result": "Növbə 1: Lamir sürətli (1.3x) 'Hello! How are you?'; öyrənən təmir edir → Lamir yavaş (0.75) 'How are you?'. Növbə 2: öyrənən halını deyib təşəkkür edir → Lamir 'I'm fine, thanks.' deyib gülümsəyir (bağlanış). Yalnız 'I'm fine.' deyilsə: Bir hissə qaldı (təşəkkür).",
   "new_audio": [],
   "visual": "mövcud: kurs fonu, Lamir avatarı, ChatTimeline lenti | yeni: DialogueRunner, növbə göstəricisi (ortaq S3)",
   "komek": [
-   "İpucu: Anlamasan, yavaş deməsini istə. Sonra halını de və təşəkkür et.",
+   "İpucu: 1-ci növbə: sözləri tutmadın, ondan nə istəyirsən? 2-ci növbə: onun sualına cavab ver.",
    "İlk söz: I'm",
    "Nümunə və səs: I'm fine, thanks. (boy səsi, mövcud)"
   ],
@@ -388,16 +484,28 @@
     "I'm OK, thanks. And you?"
    ],
    "partner_lines": [
-    {"role": "girl", "text": "Hi! How are you?", "existing": true},
-    {"role": "girl", "text": "How are you?", "existing": true},
-    {"role": "girl", "text": "I'm OK, thanks!", "existing": true}
+    {
+     "role": "girl",
+     "text": "Hi! How are you?",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "How are you?",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "I'm OK, thanks!",
+     "existing": true
+    }
    ],
    "shown_english": [],
    "change": "adam: Lamir → İlora; yer: kurs → park"
   },
   "written_twin": {
    "mode": "W1.cavab",
-   "situation_az": "Axşam Lamir sənə yazır.\nOna cavab ver, təşəkkürü də unutma.",
+   "situation_az": "Axşam Lamir sənə yazır.\nOna cavab yaz.",
    "accepted": [
     "I'm fine, thanks!",
     "I'm OK, thank you!",

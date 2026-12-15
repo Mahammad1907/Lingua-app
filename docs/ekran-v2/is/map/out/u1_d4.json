@@ -49,7 +49,7 @@
   "screen": "W1",
   "mode": "W1.cavab",
   "skill": "writing",
-  "situation_az": "Lamir çatda sənə yazdı.\nSəndə hər şey qaydasındadır 😊. Ona cavab yaz.",
+  "situation_az": "Lamir çatda sənə yazdı.\nSənin əhvalın: 😊. Ona cavab yaz.",
   "learner_action": "Lamirin mesajını oxuyur, sahəyə öz halını yazıb göndərir (kafel yoxdur).",
   "accepted": [
    "I'm fine, thanks.",
@@ -71,7 +71,7 @@
   "new_audio": [],
   "visual": "mövcud: ChatTimeline, Field, Lamir avatarı | yeni: 😊 rol nişanı (situasiya ikonu)",
   "komek": [
-   "İpucu: Öz halını de və təşəkkür et.",
+   "İpucu: O sənin halını soruşur. Öz halını de, nəzakətli ol.",
    "İlk söz: I'm",
    "Söz bankı (U1, sual 20): I, am, is, fine, thanks, you",
    "Nümunə və səs: I'm fine, thanks. (narrator, mövcud)"
@@ -313,7 +313,7 @@
   "screen": "S1",
   "mode": "S1.novbe",
   "skill": "speaking",
-  "situation_az": "İlora əvvəl Lamirdən soruşur, sonra səndən. Dinlə.\nSəndə hər şey qaydasındadır 😊. Növbə sənindir.",
+  "situation_az": "İlora əvvəl Lamirdən soruşur, sonra səndən. Dinlə.\nSənin əhvalın: 😊. Növbə sənindir.",
   "learner_action": "İloranın Lamirə sualını və Lamirin cavabını dinləyir, İlora ona dönəndə mikrofonu basıb öz halını deyir; və ya 'Yazaraq cavab ver'.",
   "accepted": [
    "I'm fine, thanks.",
@@ -346,7 +346,7 @@
   "new_audio": [],
   "visual": "mövcud: SituationCard + İlora və Lamir avatarları, d4/word-im-fine səhnəsi | yeni: 'Özünü dinlə' paneli, P1 linki",
   "komek": [
-   "İpucu: Lamir öz halını dedi. Sən də öz halını de və təşəkkür et.",
+   "İpucu: Lamir öz halını dedi. İndi sən öz halını de.",
    "İlk söz: I'm",
    "Nümunə və səs: I'm fine, thanks. (narrator, mövcud; vurğu fine-da, th dişlər arasında)"
   ],
@@ -354,7 +354,7 @@
    "screen": "S1",
    "mode": "S1.novbe",
    "skill": "speaking",
-   "situation_az": "Lamir əvvəl yeni yoldaşdan soruşur, sonra səndən. Dinlə.\nSəndə hər şey qaydasındadır 😊. Növbə sənindir.",
+   "situation_az": "Lamir əvvəl yeni yoldaşdan soruşur, sonra səndən. Dinlə.\nSənin əhvalın: 😊. Növbə sənindir.",
    "accepted": [
     "I'm fine, thanks.",
     "I'm fine, thanks. And you?",
@@ -386,7 +386,7 @@
   },
   "written_twin": {
    "mode": "W1.cavab",
-   "situation_az": "İlora qrup çatında hamıdan soruşdu, Lamir cavab verdi.\nSəndə hər şey qaydasındadır 😊. Sən də yaz.",
+   "situation_az": "İlora qrup çatında hamıdan soruşdu, Lamir cavab verdi.\nSənin əhvalın: 😊. Sən də yaz.",
    "accepted": [
     "I'm fine, thanks.",
     "I'm fine, thanks. And you?",
@@ -542,7 +542,7 @@
   "screen": "S3",
   "mode": "S3.budaq",
   "skill": "speaking",
-  "situation_az": "Kursda yeni tanışınla indicə adlarınızı dediniz.\nSəndə hər şey qaydasındadır 😊, amma dərsə tələsirsən ⏰.",
+  "situation_az": "Kursda yeni tanışınla indicə adlarınızı dediniz.\nSənin əhvalın: 😊, amma dərsə tələsirsən ⏰.",
   "learner_action": "İki növbəli söhbət: 1) tanışın xoş sözünə və sualına bir dəfədə cavab verir (istəsə sualı geri qaytarır); 2) tələsdiyi üçün özü sağollaşır. Hər növbədə mikrofon; və ya 'Yazaraq de'.",
   "accepted": [
    "You too! I'm fine, thanks.",
@@ -623,7 +623,7 @@
   },
   "written_twin": {
    "mode": "W1.cavab",
-   "situation_az": "Kursdakı yeni tanışın sənə yazdı.\nSəndə hər şey qaydasındadır 😊. Hər iki sözünə cavab yaz.",
+   "situation_az": "Kursdakı yeni tanışın sənə yazdı.\nSənin əhvalın: 😊. Hər iki sözünə cavab yaz.",
    "accepted": [
     "You too! I'm fine, thanks.",
     "Nice to meet you too! I'm fine, thanks.",

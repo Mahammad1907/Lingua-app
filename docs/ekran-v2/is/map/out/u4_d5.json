@@ -5,7 +5,7 @@
   "screen": "R1",
   "mode": "R1.kime",
   "skill": "reading",
-  "situation_az": "Tessa video zəngdə dostlarının şəkillərini göstərir.\nHər balonu oxu və onu yazan adama ver.",
+  "situation_az": "Tessanın qrup çatında İlora və iki dostu ailə şəkli atıb.\nHər yazını oxu və onu yazanın şəklinə ver.",
   "learner_action": "Üç balonu oxuyur və hər birini şəkildəki düz adama sürükləyir: balaca oğlanla kişi, balaca qızla qadın, bacısı ilə İlora, atası ilə gənc oğlan.",
   "accepted": [],
   "partner_lines": [
@@ -30,16 +30,16 @@
    "I have a daughter. Her name is Mia.",
    "I have a sister."
   ],
-  "action_result": "Balonlar adamların üstünə yapışır, düz olanda hər sətir öz səsi ilə səslənir (yalnız cavabdan sonra). Oğul balonu atası ilə gənc oğlana verilsə: kind literal, izah “I have a son — mənim oğlum var”.",
+  "action_result": "Yazılar şəkillərin üstünə yapışır, düz olanda hər sətir öz səsi ilə səslənir (yalnız cavabdan sonra). Oğul balonu atası ilə gənc oğlana verilsə: kind literal, izah “I have a son — mənim oğlum var”.",
   "new_audio": [],
-  "visual": "mövcud: u3/videocall səhnəsi, PersonDot (NewTaskScreens.tsx:22), ResultPanel | yeni: U4 ailə albomu səhifəsi (4 şəkil: kişi+oğlan, qadın+qız, İlora+bacı, gənc oğlan+atası), give lövhəsi",
+  "visual": "mövcud: ChatThread (qrup çatı), PersonDot (NewTaskScreens.tsx:22), ResultPanel | yeni: U4 ailə albomu səhifəsi (4 şəkil: kişi+oğlan, qadın+qız, İlora+bacı, gənc oğlan+atası), give lövhəsi",
   "komek": [
    "İpucu: have sahib olmaqdır: kimin yanında uşağı var?",
    "Hədəfləri azalt: 4 şəkildən 2-si qalır.",
    "Açar sözün mənası: have — sahib olmaq (“var”)."
   ],
   "review_variant": {
-   "situation_az": "Parkda üç qadın telefonlarında şəkil göstərir.\nHər balonu oxu və onu yazan qadına ver.",
+   "situation_az": "Parkda üç qadın telefonlarında şəkil göstərir.\nHər balonu oxu və onu deyən qadına ver.",
    "accepted": [],
    "partner_lines": [
     {
@@ -493,7 +493,7 @@
   "screen": "R1",
   "mode": "R1.kime",
   "skill": "reading",
-  "situation_az": "Ailə albomuna baxırsınız, üç nəfər sənə sual yazıb.\nSənin cavab kartların var. Hər kartı soruşana ver.",
+  "situation_az": "Albomunu çatda paylaşdın. İlora, Lamir və qonşu sual yazıb.\nSənin cavab kartların var. Hər kartı soruşana ver.",
   "learner_action": "Üç sual balonunu oxuyur və 4 cavab kartından üçünü düz adama sürükləyir (biri artıqdır).",
   "accepted": [],
   "partner_lines": [
@@ -531,7 +531,7 @@
    "Açar sözün mənası: Who — kim."
   ],
   "review_variant": {
-   "situation_az": "Kursda yoldaşın telefonda ailə şəkillərini göstərir.\nÜç nəfər sual yazıb. Hər kartı soruşana ver.",
+   "situation_az": "Kurs çatına ailə şəkillərini göndərdin.\nİlora, Lamir və bir qadın sual yazıb. Hər kartı soruşana ver.",
    "accepted": [],
    "partner_lines": [
     {

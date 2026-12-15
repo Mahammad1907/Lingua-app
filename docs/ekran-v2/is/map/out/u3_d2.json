@@ -1007,75 +1007,40 @@
  },
  {
   "id": "u3d2b_c17",
-  "goal": "Paris şəklinə görə ölkəni the-siz demək: I'm from France.",
-  "screen": "S1",
-  "mode": "S1.cavab",
-  "skill": "speaking",
-  "situation_az": "Hava limanında Lamirlə rol oyunu məşq edirsən.\nKartındakı şəkil sənin şəhərindir. Lamir soruşur.",
-  "learner_action": "Rol kartında Paris şəklini (Eyfel qülləsi) görür, Lamirin sualını dinləyir və mikrofonla ölkəsini deyir.",
-  "accepted": [
+  "goal": "Ölkə adlarını qeyddə oxuyub şəhərlə bağlamaq: France, Germany, the USA (the yalnız the USA-da).",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Hava limanında üç çamadan qarışıb, üstündə qeyd var.\nQeydləri oxu və hər çamadanı sahibinə ver.",
+  "learner_action": "3 qeydi oxuyur, hər çamadanı əlində şəhər şəkli olan 4 sərnişindən birinə sürüşdürür (Paris, Berlin, Nyu-York, London şəkilləri; London yayındırıcıdır) və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
    "I'm from France.",
-   "I'm from France. And you?",
-   "Hi! I'm from France.",
-   "I am from France."
+   "I'm from the USA.",
+   "I'm from Germany."
   ],
-  "partner_lines": [
-   {
-    "role": "boy",
-    "text": "What country are you from?",
-    "existing": true
-   },
-   {
-    "role": "boy",
-    "text": "Nice to meet you!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Lamir gülümsəyir: “Nice to meet you!”. “I'm from the France.” → kind article; “I'm from Germany.” → kind situation (“Paris Almaniyada deyil”); “I'm from Paris.” → kind situation (“Sual ölkəni soruşur”).",
+  "action_result": "Düz: çamadanlar sahiblərinə keçir, sərnişinlər 👍 göstərir (səs yoxdur). “I'm from Germany.” Paris şəkilli sərnişinə verilsə → kind meaning (“Paris Fransadadır”). London şəkilli sərnişinə çamadan verilsə → kind meaning (“Qeydlərdə İngiltərə yoxdur”).",
   "new_audio": [],
-  "visual": "mövcud: PhotoCard, SituationCard (parts.tsx), HoldToTalk, VoiceOrb | yeni: Paris şəkilli rol kartı (Eyfel qülləsi)",
+  "visual": "mövcud: PersonDot (NewTaskScreens.tsx:22), PhotoCard, ResultPanel | yeni: give lövhəsi (ActEngine), çamadan və qeyd ikonları, şəhər şəkilli sərnişin kartları (kodla)",
   "komek": [
-   "İpucu: Bu şəhər hansı ölkədədir? Adından əvvəl kiçik söz lazımdırmı?",
-   "İlk söz: I'm",
-   "Nümunə və səs: I'm from France. And you? (narrator)"
+   "İpucu: Hər şəkildəki şəhər hansı ölkədədir? Qeydin son sözünə bax.",
+   "Hədəfləri azalt: London şəkilli sərnişin çıxır.",
+   "Açar sözün mənası: the USA — ABŞ."
   ],
   "review_variant": {
-   "situation_az": "Kafedə Lamirlə rol oyunu məşq edirsən.\nKartındakı şəkil sənin şəhərindir. Lamir soruşur.",
-   "accepted": [
-    "I'm from Germany.",
-    "I'm from Germany. And you?",
-    "I am from Germany."
-   ],
-   "partner_lines": [
-    {
-     "role": "boy",
-     "text": "What country are you from?",
-     "existing": true
-    },
-    {
-     "role": "boy",
-     "text": "Nice to meet you!",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "yer (hava limanı → kafe), fakt (Paris → Berlin şəkli; France → Germany)"
-  },
-  "written_twin": {
-   "mode": "W1.cavab",
-   "situation_az": "Lamir çatda rol oyununa davam edir.\nKartında London şəkli var. Cavab yaz.",
-   "accepted": [
-    "I'm from England.",
-    "I'm from the UK.",
-    "I'm from England. And you?"
-   ],
+   "situation_az": "Qatarda üç çanta qarışıb, üstündə qeyd var.\nQeydləri oxu və hər çantanı sahibinə ver.",
+   "accepted": [],
+   "partner_lines": [],
    "shown_english": [
-    "What country are you from?"
-   ]
+    "I'm from the UK.",
+    "I'm from Turkey.",
+    "I'm from Russia."
+   ],
+   "change": "yer (hava limanı → qatar), fakt (France/USA/Germany → UK/Turkey/Russia; şəkillər London, İstanbul, Moskva)"
   },
-  "reason": "Köhnə “Söhbəti tamamla” 3 variantdan boşluq seçimi idi. Üz-üzə rol oyunudur → Danış, Cavab ver: ölkəni the-siz özü deyir.",
-  "risk": "Rol oyunu; Lamir (boy) yalnız sual verir, kanon faktı yaranmır. “I'm from Paris.” ingiliscə səhv deyil, izah neytral olmalıdır. Köhnə dialoqda İlora soruşurdu, amma girl səsində “What country are you from?” yoxdur, “Where” isə şəhər cavabına yol açır; ona görə Lamir. Yazılı əkiz Q1, proxy Q2."
+  "reason": "Köhnə “Söhbəti tamamla” 3 variantdan boşluq seçimi idi (qadağan format), öyrənən söhbətin iştirakçısı deyildi. Mapper Danış etmişdi, amma eyni hissədə u3d2b_c15 (Şəkildən de) eyni məqsədi danışıqda işləyir: şəhər şəklinə görə ölkəni deyir. Balans üçün (U3-də danışıq çox, oxu az) Oxu və et-ə qaytarıldı: ölkə adını şəhərlə bağlayıb çamadanı sahibinə verir.",
+  "risk": "the-siz ölkə adı burada yalnız oxunur (the USA ilə yanaşı); istehsalı c15 (Danış) və d2b_c16 (Yaz)-da qalır. Lamirlə rol oyunu getdi, kanon faktı yoxdur. Yeni art: çamadan və şəhər şəkilli sərnişin kartları (kodla). Təsadüfi düz 1/24. Cavabdan əvvəl səs yoxdur."
  },
  {
   "id": "u3d2b_c13",

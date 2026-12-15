@@ -7,8 +7,19 @@
   "skill": "writing",
   "situation_az": "İlora sənə səsli mesaj göndərdi.\nDinlə və ona yazılı cavab ver.",
   "learner_action": "Səsli mesajı dinləyir (təkrar və Yavaş pulsuzdur), İloranın nə etdiyini anlayır və sahəyə uyğun cavabı yazıb göndərir.",
-  "accepted": ["Hi!", "Hello!", "Hi, Ilora!", "Hello, Ilora!"],
-  "partner_lines": [{"role": "girl", "text": "Hi!", "existing": true}],
+  "accepted": [
+   "Hi!",
+   "Hello!",
+   "Hi, Ilora!",
+   "Hello, Ilora!"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Hi!",
+    "existing": true
+   }
+  ],
   "shown_english": [],
   "action_result": "Cavab balonu lentə düşür, İlora 😊 ilə cavab verir. Səsli mesajın mətni (Hi!) yalnız cavabdan sonra açılır.",
   "new_audio": [],
@@ -24,8 +35,19 @@
    "mode": "W1.sesli",
    "skill": "writing",
    "situation_az": "Lamir sənə səsli mesaj göndərdi.\nDinlə və ona yazılı cavab ver.",
-   "accepted": ["Hello!", "Hi!", "Hello, Lamir!", "Hi, Lamir!"],
-   "partner_lines": [{"role": "boy", "text": "Hello!", "existing": true}],
+   "accepted": [
+    "Hello!",
+    "Hi!",
+    "Hello, Lamir!",
+    "Hi, Lamir!"
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Hello!",
+     "existing": true
+    }
+   ],
    "shown_english": [],
    "change": "adam: İlora → Lamir; fakt: Hi → Hello"
   },
@@ -40,7 +62,10 @@
   "skill": "writing",
   "situation_az": "Yeni tanışının nömrəsini aldın.\nİlk mesajı sən yaz: salam ver.",
   "learner_action": "Boş çatda ilk mesajı özü yazır və göndərir.",
-  "accepted": ["Hello!", "Hi!"],
+  "accepted": [
+   "Hello!",
+   "Hi!"
+  ],
   "partner_lines": [],
   "shown_english": [],
   "action_result": "Mesaj göndərilir, yeni tanış 😊 👋 ilə cavab verir (yalnız mətn, səs yoxdur).",
@@ -57,7 +82,10 @@
    "mode": "W1.ilk",
    "skill": "writing",
    "situation_az": "Kursun yeni qrup çatına qoşuldun.\nİlk mesajı sən yaz: salam ver.",
-   "accepted": ["Hello!", "Hi!"],
+   "accepted": [
+    "Hello!",
+    "Hi!"
+   ],
    "partner_lines": [],
    "shown_english": [],
    "change": "yer: yeni tanışın çatı → kursun qrup çatı"
@@ -73,8 +101,19 @@
   "skill": "speaking",
   "situation_az": "Kursun qapısında İlora ilə rastlaşırsan.\nOnu dinlə və cavab ver.",
   "learner_action": "İloranın sözünü dinləyir, mikrofonu basıb ona səslə cavab verir (və ya 'Yazaraq cavab ver').",
-  "accepted": ["Hello!", "Hi!", "Hello, Ilora!", "Hi, Ilora!"],
-  "partner_lines": [{"role": "girl", "text": "Hello!", "existing": true}],
+  "accepted": [
+   "Hello!",
+   "Hi!",
+   "Hello, Ilora!",
+   "Hi, Ilora!"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Hello!",
+    "existing": true
+   }
+  ],
   "shown_english": [],
   "action_result": "İlora gülümsəyib əl yelləyir, onun sətrinin mətni (Hello!) açılır.",
   "new_audio": [],
@@ -89,17 +128,35 @@
    "mode": "S1.cavab",
    "skill": "speaking",
    "situation_az": "Səhər həyətdə Lamirlə rastlaşırsan.\nOnu dinlə və cavab ver.",
-   "accepted": ["Hi!", "Hello!", "Hi, Lamir!", "Hello, Lamir!"],
-   "partner_lines": [{"role": "boy", "text": "Hi!", "existing": true}],
+   "accepted": [
+    "Hi!",
+    "Hello!",
+    "Hi, Lamir!",
+    "Hello, Lamir!"
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Hi!",
+     "existing": true
+    }
+   ],
    "shown_english": [],
    "change": "adam: İlora → Lamir; yer: kurs → həyət; fakt: Hello → Hi"
   },
   "written_twin": {
    "mode": "W1.cavab",
    "situation_az": "Lamir sənə çatda yazdı.\nOna cavab yaz.",
-   "accepted": ["Hi!", "Hello!", "Hi, Lamir!", "Hello, Lamir!"],
+   "accepted": [
+    "Hi!",
+    "Hello!",
+    "Hi, Lamir!",
+    "Hello, Lamir!"
+   ],
    "partner_lines": [],
-   "shown_english": ["Hi! 👋"]
+   "shown_english": [
+    "Hi! 👋"
+   ]
   },
   "reason": "Köhnə 'Salama səslə cavab ver' artıq üz-üzə danışıqdır, S1.cavab olaraq qalır. Situasiya 'salam verir' demir: öyrənən İloranın sözünü eşidib özü anlayır.",
   "risk": "Proxy olmadan nəticə Yoxlanmadı olur, yazılı yol var. fərziyyə Q1 (yazılı əkiz), Q2."
@@ -112,8 +169,19 @@
   "skill": "speaking",
   "situation_az": "Kafedə görüş bitdi, sən gedirsən.\nQapıdan çıxarkən İloraya bir söz de.",
   "learner_action": "Səhnəyə baxıb anın nə olduğunu anlayır və İloraya səslə uyğun sözü deyir (və ya 'Yazaraq cavab ver').",
-  "accepted": ["Goodbye!", "Bye!", "Bye, Ilora!", "Goodbye, Ilora!"],
-  "partner_lines": [{"role": "girl", "text": "Bye!", "existing": true}],
+  "accepted": [
+   "Goodbye!",
+   "Bye!",
+   "Bye, Ilora!",
+   "Goodbye, Ilora!"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Bye!",
+    "existing": true
+   }
+  ],
   "shown_english": [],
   "action_result": "İlora masadan əl yelləyib 'Bye!' deyir, sən qapıdan çıxırsan. 'Hello!' / 'Hi!' → Situasiyaya uyğun deyil.",
   "new_audio": [],
@@ -128,17 +196,35 @@
    "mode": "S1.basla",
    "skill": "speaking",
    "situation_az": "Dərs bitdi, sinifdən çıxırsan.\nLamir partada qalır. Çıxarkən ona bir söz de.",
-   "accepted": ["Bye!", "Goodbye!", "Bye, Lamir!", "Goodbye, Lamir!"],
-   "partner_lines": [{"role": "boy", "text": "Bye!", "existing": true}],
+   "accepted": [
+    "Bye!",
+    "Goodbye!",
+    "Bye, Lamir!",
+    "Goodbye, Lamir!"
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Bye!",
+     "existing": true
+    }
+   ],
    "shown_english": [],
    "change": "adam: İlora → Lamir; yer: kafe → sinif"
   },
   "written_twin": {
    "mode": "W1.ilk",
    "situation_az": "İlora ilə yazışırsan, indi getməlisən.\nYazışmanı sən bitir.",
-   "accepted": ["Bye!", "Goodbye!", "Bye, Ilora!", "Goodbye, Ilora!"],
+   "accepted": [
+    "Bye!",
+    "Goodbye!",
+    "Bye, Ilora!",
+    "Goodbye, Ilora!"
+   ],
    "partner_lines": [],
-   "shown_english": ["Hi! 😊"]
+   "shown_english": [
+    "Hi! 😊"
+   ]
   },
   "reason": "Köhnə 'Oxu və seç' 3 ifadədən seçim idi. D1-də anlama ekranı yoxdur (fərziyyə Q12), ona görə məqsəd (görüşün sonunda Goodbye) mövcud kafe səhnəsində S1.basla ilə istehsala çevrilir.",
   "risk": "Oxu → danışıq (U1 oxu hədəfi 30→21 ilə uyğundur, danışıq D1-də +1). Köhnə review mesaj kanalında idi; V2-də review eyni ekranda (üz-üzə) qalır, mesaj forması yazılı əkizə keçir. Köhnə kartda hintAssists:true idi (sual 16). Şəkildə gedən oğlandır, öyrənənin cinsi bilinmir. fərziyyə Q1, Q12."
@@ -151,8 +237,17 @@
   "skill": "listening",
   "situation_az": "Dostunun videosuna altyazı yazırsan.\nQadın nə deyir? Dinlə və olduğu kimi yaz.",
   "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuzdur) və altyazı sahəsinə eşitdiyi sözü olduğu kimi yazır.",
-  "accepted": ["Bye", "Bye!"],
-  "partner_lines": [{"role": "strangerF", "text": "Bye!", "existing": true}],
+  "accepted": [
+   "Bye",
+   "Bye!"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Bye!",
+    "existing": true
+   }
+  ],
   "shown_english": [],
   "action_result": "Altyazı kadrın altında görünür, transkript açılır. 'Goodbye' yazılsa izah: 'Goodbye da sağollaşmadır, amma səsdə Bye deyilir.'",
   "new_audio": [],
@@ -167,8 +262,17 @@
    "mode": "L1.qeyd",
    "skill": "listening",
    "situation_az": "Kursun videosuna altyazı yazırsan.\nMüəllim nə deyir? Dinlə və olduğu kimi yaz.",
-   "accepted": ["Goodbye", "Goodbye!"],
-   "partner_lines": [{"role": "strangerF", "text": "Goodbye!", "existing": true}],
+   "accepted": [
+    "Goodbye",
+    "Goodbye!"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Goodbye!",
+     "existing": true
+    }
+   ],
    "shown_english": [],
    "change": "fakt: Bye → Goodbye; yer: dostun videosu → kursun videosu"
   },
@@ -183,8 +287,19 @@
   "skill": "speaking",
   "situation_az": "Görüş bitir, İlora ayağa qalxır.\nOnu dinlə və cavab ver.",
   "learner_action": "İloranın sözünü dinləyir, mikrofonu basıb səslə cavab verir (və ya 'Yazaraq cavab ver').",
-  "accepted": ["Goodbye!", "Bye!", "Bye, Ilora!", "Goodbye, Ilora!"],
-  "partner_lines": [{"role": "girl", "text": "Goodbye!", "existing": true}],
+  "accepted": [
+   "Goodbye!",
+   "Bye!",
+   "Bye, Ilora!",
+   "Goodbye, Ilora!"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Goodbye!",
+    "existing": true
+   }
+  ],
   "shown_english": [],
   "action_result": "İlora əl yelləyib gedir, onun sətrinin mətni (Goodbye!) açılır. 'Hello!' → Situasiyaya uyğun deyil (mövcud variant).",
   "new_audio": [],
@@ -199,17 +314,33 @@
    "mode": "S1.cavab",
    "skill": "speaking",
    "situation_az": "Mağazadan çıxırsan.\nSatıcı qadını dinlə və cavab ver.",
-   "accepted": ["Bye!", "Goodbye!"],
-   "partner_lines": [{"role": "strangerF", "text": "Bye!", "existing": true}],
+   "accepted": [
+    "Bye!",
+    "Goodbye!"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Bye!",
+     "existing": true
+    }
+   ],
    "shown_english": [],
    "change": "adam: İlora → adsız satıcı qadın; yer: kafe → mağaza; fakt: Goodbye → Bye"
   },
   "written_twin": {
    "mode": "W1.cavab",
    "situation_az": "Axşam İlora ilə yazışırsan.\nOna cavab yaz.",
-   "accepted": ["Bye!", "Goodbye!", "Bye, Ilora!", "Goodbye, Ilora!"],
+   "accepted": [
+    "Bye!",
+    "Goodbye!",
+    "Bye, Ilora!",
+    "Goodbye, Ilora!"
+   ],
    "partner_lines": [],
-   "shown_english": ["Goodbye! 👋"]
+   "shown_english": [
+    "Goodbye! 👋"
+   ]
   },
   "reason": "Köhnə 'Sağollaşmaya səslə cavab ver' artıq üz-üzə danışıqdır, S1.cavab olaraq qalır. Situasiya 'sağollaşır' demir: öyrənən sağollaşmanı eşidib tanıyır.",
   "risk": "Proxy olmadan Yoxlanmadı. Yazılı əkizdə gələn mesaj ekranda görünür, öyrənən onu təkrar edə bilər (təbii cavabdır). fərziyyə Q1, Q2."
@@ -222,9 +353,14 @@
   "skill": "writing",
   "situation_az": "Dostlarla kafedə görüş bitdi.\nEvə gedirsən. Qrup çatına yaz.",
   "learner_action": "Çatda günortakı salamı görür, amma indiki ana uyğun mesajı özü yazıb göndərir.",
-  "accepted": ["Bye!", "Goodbye!"],
+  "accepted": [
+   "Bye!",
+   "Goodbye!"
+  ],
   "partner_lines": [],
-  "shown_english": ["Hi! 👋"],
+  "shown_english": [
+   "Hi! 👋"
+  ],
   "action_result": "Mesaj qrup çatına düşür, İlora və Lamir 👋 ilə cavab verir. 'Hello!' / 'Hi!' → Situasiyaya uyğun deyil (mövcud variant).",
   "new_audio": [],
   "visual": "mövcud: ChatTimeline + vaxt nişanları ('14:00', '☕ Görüş bitdi · 16:30', d1_c10-un pills formatı) | yeni: yoxdur",
@@ -239,9 +375,16 @@
    "mode": "W1.ilk",
    "skill": "writing",
    "situation_az": "Qonaqlıqdan erkən çıxırsan.\nEv sahibi Lamirə mesaj yaz.",
-   "accepted": ["Bye!", "Goodbye!", "Bye, Lamir!", "Goodbye, Lamir!"],
+   "accepted": [
+    "Bye!",
+    "Goodbye!",
+    "Bye, Lamir!",
+    "Goodbye, Lamir!"
+   ],
    "partner_lines": [],
-   "shown_english": ["Hi! 🎉"],
+   "shown_english": [
+    "Hi! 🎉"
+   ],
    "change": "adam: qrup → Lamir; yer: kafe → qonaqlıq"
   },
   "reason": "Kataloq §5 (W1, V1-in B1 W2 cədvəli): 'Lamirə kömək et' U1 dərsində Qaralamanı düzəlt ola bilməz (fərziyyə Q19 = xeyr). Məqsəd (salam ≠ sağollaşma) W1.ilk-də qalır, çatdakı əvvəlki 'Hi!' praqmatik tələdir (dərsdə 1).",
@@ -255,7 +398,12 @@
   "skill": "writing",
   "situation_az": "Bu gün tanışınla görüşəcəksən.\nGörüşdən əvvəl və sonra ona bir mesaj yaz.",
   "learner_action": "İki sahəyə yazır: '14:00 · Görüşdən əvvəl' nişanında birinci mesajı, '☕ Görüş bitdi · 16:30' nişanında ikinci mesajı.",
-  "accepted": ["Hello!", "Hi!", "Goodbye!", "Bye!"],
+  "accepted": [
+   "Hello!",
+   "Hi!",
+   "Goodbye!",
+   "Bye!"
+  ],
   "partner_lines": [],
   "shown_english": [],
   "action_result": "Hər mesaj öz vaxtında lentə düşür, tanış 😊 və 👋 ilə cavab verir. Sıra səhvdirsə (əvvəl sağollaşma) 'order' izahı.",
@@ -272,7 +420,14 @@
    "mode": "W1.iki",
    "skill": "writing",
    "situation_az": "Axşam Lamirlə video zəngin var.\nZəngdən əvvəl və sonra ona bir mesaj yaz.",
-   "accepted": ["Hello!", "Hi!", "Goodbye!", "Bye!", "Hi, Lamir!", "Bye, Lamir!"],
+   "accepted": [
+    "Hello!",
+    "Hi!",
+    "Goodbye!",
+    "Bye!",
+    "Hi, Lamir!",
+    "Bye, Lamir!"
+   ],
    "partner_lines": [],
    "shown_english": [],
    "change": "yer: kafe görüşü → video zəng ('19:00 · Zəngdən əvvəl', '📹 Zəng bitdi · 19:20'); adam: tanış → Lamir"
@@ -288,8 +443,19 @@
   "skill": "speaking",
   "situation_az": "Kursun dəhlizində İloranı görürsən.\nSalamı sən başlat.",
   "learner_action": "Tərəf-müqabil susur; öyrənən mikrofonu basıb söhbəti özü açır (və ya 'Yazaraq cavab ver').",
-  "accepted": ["Hello!", "Hi!", "Hello, Ilora!", "Hi, Ilora!"],
-  "partner_lines": [{"role": "girl", "text": "Hi!", "existing": true}],
+  "accepted": [
+   "Hello!",
+   "Hi!",
+   "Hello, Ilora!",
+   "Hi, Ilora!"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Hi!",
+    "existing": true
+   }
+  ],
   "shown_english": [],
   "action_result": "İlora dönüb 'Hi!' deyir və gülümsəyir.",
   "new_audio": [],
@@ -304,15 +470,29 @@
    "mode": "S1.basla",
    "skill": "speaking",
    "situation_az": "Səhər həyətdə qonşu qadını görürsən.\nSalamı sən başlat.",
-   "accepted": ["Hello!", "Hi!"],
-   "partner_lines": [{"role": "strangerF", "text": "Hello!", "existing": true}],
+   "accepted": [
+    "Hello!",
+    "Hi!"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Hello!",
+     "existing": true
+    }
+   ],
    "shown_english": [],
    "change": "adam: İlora → adsız qonşu qadın; yer: kurs → həyət"
   },
   "written_twin": {
    "mode": "W1.ilk",
    "situation_az": "Səhər İloraya ilk mesajı sən yazırsan.\nSalam ver.",
-   "accepted": ["Hello!", "Hi!", "Hello, Ilora!", "Hi, Ilora!"],
+   "accepted": [
+    "Hello!",
+    "Hi!",
+    "Hello, Ilora!",
+    "Hi, Ilora!"
+   ],
    "partner_lines": [],
    "shown_english": []
   },
@@ -327,11 +507,32 @@
   "skill": "speaking",
   "situation_az": "Kafedə Lamirlə görüş: söhbəti sən aç, sonda sən bağla.",
   "learner_action": "1-ci növbədə Lamiri özü salamlayır; '☕ bir saat sonra' nişanından sonra 2-ci növbədə görüşü özü sağollaşma ilə bitirir.",
-  "accepted": ["Hello!", "Hi!", "Hello, Lamir!", "Hi, Lamir!", "Bye!", "Goodbye!", "Bye, Lamir!", "Goodbye, Lamir!"],
+  "accepted": [
+   "Hello!",
+   "Hi!",
+   "Hello, Lamir!",
+   "Hi, Lamir!",
+   "Bye!",
+   "Goodbye!",
+   "Bye, Lamir!",
+   "Goodbye, Lamir!"
+  ],
   "partner_lines": [
-   {"role": "boy", "text": "Hi!", "existing": true},
-   {"role": "boy", "text": "Hello!", "existing": true},
-   {"role": "boy", "text": "Bye!", "existing": true}
+   {
+    "role": "boy",
+    "text": "Hi!",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Hello!",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Bye!",
+    "existing": true
+   }
   ],
   "shown_english": [],
   "action_result": "1-ci növbədən sonra Lamir salamı qaytarır (Hello → 'Hi!', Hi → 'Hello!'), vaxt nişanı keçir; 2-ci növbədən sonra Lamir 'Bye!' deyib əl yelləyir, söhbət bağlanır. 2-ci növbədə 'Hello!' → Situasiyaya uyğun deyil.",
@@ -347,10 +548,27 @@
    "mode": "S3.baslat",
    "skill": "speaking",
    "situation_az": "İlora ilə video zəng: zəngi sən aç, sonda sən bağla.",
-   "accepted": ["Hello!", "Hi!", "Hello, Ilora!", "Hi, Ilora!", "Bye!", "Goodbye!", "Bye, Ilora!", "Goodbye, Ilora!"],
+   "accepted": [
+    "Hello!",
+    "Hi!",
+    "Hello, Ilora!",
+    "Hi, Ilora!",
+    "Bye!",
+    "Goodbye!",
+    "Bye, Ilora!",
+    "Goodbye, Ilora!"
+   ],
    "partner_lines": [
-    {"role": "girl", "text": "Hello!", "existing": true},
-    {"role": "girl", "text": "Goodbye!", "existing": true}
+    {
+     "role": "girl",
+     "text": "Hello!",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "Goodbye!",
+     "existing": true
+    }
    ],
    "shown_english": [],
    "change": "adam: Lamir → İlora; yer: kafe → video zəng (d1/video-start, d1/video-end)"
@@ -358,7 +576,14 @@
   "written_twin": {
    "mode": "W1.iki",
    "situation_az": "Lamirlə kafedə görüşəcəksən.\nGörüşdən əvvəl və sonra ona bir mesaj yaz.",
-   "accepted": ["Hello!", "Hi!", "Bye!", "Goodbye!", "Hi, Lamir!", "Bye, Lamir!"],
+   "accepted": [
+    "Hello!",
+    "Hi!",
+    "Bye!",
+    "Goodbye!",
+    "Hi, Lamir!",
+    "Bye, Lamir!"
+   ],
    "partner_lines": [],
    "shown_english": []
   },

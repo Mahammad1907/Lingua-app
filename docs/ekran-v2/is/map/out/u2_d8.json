@@ -549,7 +549,7 @@
    "Açar sözün mənası: oh — sıfır."
   ],
   "review_variant": {
-   "situation_az": "Kursda Tessa Lamirin nömrəsini soruşur. Söhbəti oxu.\nTessa hansı nömrəni yazmalıdır? Ona toxun.",
+   "situation_az": "Kursda Tessa yeni tələbənin nömrəsini soruşur. Söhbəti oxu.\nTessa hansı nömrəni yazmalıdır? Ona toxun.",
    "accepted": [],
    "partner_lines": [],
    "shown_english": [
@@ -561,10 +561,10 @@
     "770 339 10 25",
     "070 339 1 25"
    ],
-   "change": "adam (İlora → Tessa), yer (ziyafət → kurs), fakt (başqa nömrə)"
+   "change": "adam (İlora/Lamir → Tessa və yeni tələbə), yer (ziyafət → kurs), fakt (başqa nömrə)"
   },
   "reason": "Köhnə 'Söhbəti sırala' balonları sıraya düzmək idi (match, qadağan) və sətirdə “…” vardı. Məqsəd (sual, nömrə, çaşqınlıq, izah) söhbətin özündə qalır; öyrənən onu oxuyub nəticəni tətbiq edir. Oxu saxlanır.",
-  "risk": "“…” olan son sətir “Oh — zero.” ilə əvəz olundu. Lamirin nömrəsi yeni fakt sayıla bilər (kanon): yalnız bu səhnədə işlənir. Reaksiya girl “Oh, thanks!” mövcuddur, amma oxu ekranında yalnız cavabdan sonra çalınır."
+  "risk": "“…” olan son sətir “Oh — zero.” ilə əvəz olundu. Lamirin nömrəsi yeni fakt sayıla bilər (kanon): yalnız bu səhnədə işlənir. Reaksiya girl “Oh, thanks!” mövcuddur, amma oxu ekranında yalnız cavabdan sonra çalınır. Review-da nömrə Lamirə yox, yeni tələbəyə verildi (Lamirin iki nömrəsi olmasın)."
  },
  {
   "id": "u2d8_c12",

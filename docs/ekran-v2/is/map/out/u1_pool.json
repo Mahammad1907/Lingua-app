@@ -414,13 +414,13 @@
    ],
    "partner_lines": [
     {
-     "role": "boy",
+     "role": "strangerM",
      "text": "Nice to meet you!",
      "existing": true
     }
    ],
    "shown_english": [],
-   "change": "adam: qız → oğlan"
+   "change": "adam: qız → oğlan (verifier: yeni oğlan adsızdır — Lamir səsi yox, strangerM)"
   },
   "reason": "Köhnə tapşırıqda ingiliscə replika situasiyada yazılmışdı və cavab 3 variantdan seçilirdi. İndi səsli mesaja özü yazır: replikanı eşitmək və cavabı qurmaq birlikdə.",
   "risk": "W1.sesli görünüşü yazı tapşırığına hələ qoşulmayıb. 'What's your name?' cavabı → Situasiyaya uyğun deyil."
@@ -474,17 +474,17 @@
     },
     {
      "role": "strangerF",
-     "text": "Goodbye!",
+     "text": "Nice to meet you.",
      "existing": true
     },
     {
      "role": "friend",
-     "text": "Nice to meet you.",
+     "text": "Bye!",
      "existing": true
     }
    ],
    "shown_english": [],
-   "change": "adam: soruşan qadın → kişi; yer: ziyafət → kurs"
+   "change": "adam: soruşan qadın → kişi; yer: ziyafət → kurs (verifier: Tessa öyrənənin dostudur, ona \"Nice to meet you\" demir; bu sətir adsız qadına keçdi)"
   },
   "reason": "Köhnə tapşırıq 'O nə edir?' sualına azərbaycanca mənalardan seçim idi. İndi bir neçə səsdən sualı tanıyıb kartı düz adama verir.",
   "risk": "3 səs bir ekranda: dinləmə yükü artır (təxmin). friend (Tessa) avatarı adsız göstərilə bilər."
@@ -495,7 +495,7 @@
   "screen": "W1",
   "mode": "W1.cavab",
   "skill": "writing",
-  "situation_az": "Lamir axşam sənə yazdı.\nSənin halın yaxşıdır. Cavab yaz.",
+  "situation_az": "Lamir axşam sənə yazdı.\nSənin əhvalın: 😊. Cavab yaz.",
   "learner_action": "Mesajı oxuyur və halını bildirən cavabı yazıb göndərir.",
   "accepted": [
    "I'm fine, thanks.",
@@ -514,7 +514,7 @@
   "new_audio": [],
   "visual": "mövcud: ChatTimeline, Field, Lamir avatarı | yeni: yoxdur",
   "komek": [
-   "İpucu: O sənin halını soruşur. Halın yaxşıdır, nəzakətlə de.",
+   "İpucu: O sənin halını soruşur. Öz halını de, nəzakətli ol.",
    "İlk söz: I'm",
    "Söz bankı (U1, sual 20): I'm, fine, thanks",
    "Nümunə və səs: I'm fine, thanks."
@@ -523,7 +523,7 @@
    "screen": "W1",
    "mode": "W1.cavab",
    "skill": "writing",
-   "situation_az": "İlora səhər sənə yazdı.\nSənin halın normaldır. Cavab yaz.",
+   "situation_az": "İlora səhər sənə yazdı.\nSənin əhvalın: 🙂. Cavab yaz.",
    "accepted": [
     "I'm OK, thanks.",
     "I'm OK.",
@@ -1016,7 +1016,7 @@
   "new_audio": [],
   "visual": "mövcud: ChatTimeline/LiveChat, HoldToTalk, setPlaybackRate | yeni: səs-küy qatı (fon səsi, kodla), növbə göstəricisi",
   "komek": [
-   "İpucu: Sözləri eşitmədin. Ondan bir də deməsini istə.",
+   "İpucu: Sözləri eşitmədin. Ondan nə istəyirsən?",
    "İlk söz: Say",
    "Nümunə və səs: Say that again, please."
   ],

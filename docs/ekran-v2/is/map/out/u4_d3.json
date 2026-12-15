@@ -85,83 +85,42 @@
  },
  {
   "id": "u4d3_c07",
-  "goal": "Qadının ailəsini her ilə demək (his və she's yox).",
-  "screen": "S1",
-  "mode": "S1.novbe",
-  "skill": "speaking",
-  "situation_az": "Qonaq qadın telefonda öz ailəsinin şəklini göstərir.\nNövbə sənindir: telefonundakı iki şəkli ona göstər.",
-  "learner_action": "Qadının sözünü dinləyir, öz telefonunda iki şəklə baxır (1-ci: “rəfiqən” nişanlı qadın, 2-ci: həmin qadın bir kişi və iki uşaqla) və mikrofonla şəkilləri qadına təqdim edir (və ya “Yazaraq cavab ver” ilə yazır).",
-  "accepted": [
-   "This is my friend. This is her family.",
-   "She's my friend. This is her family.",
-   "She is my friend. This is her family.",
-   "This is my friend and her family.",
+  "goal": "his və her fərqini oxuyaraq tutmaq: ailə kişinindirsə his, qadınındırsa her.",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Qonaq qadın çatda qardaşı və rəfiqəsi ilə şəkil göndərib.\nSonra iki ailə şəkli gəlib. Yazıları oxu.\nHər ailəni düz adamın yanına qoy.",
+  "learner_action": "Yuxarıdakı şəkildə iki adamın yazısını, aşağıda iki ailə şəklinin yazısını oxuyur və hər ailə şəklini kişinin və ya qadının yanına sürüşdürür.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "This is my brother.",
+   "This is my friend.",
+   "This is his family.",
    "This is her family."
   ],
-  "partner_lines": [
-   {
-    "role": "strangerF",
-    "text": "Hi! This is my family.",
-    "existing": true
-   },
-   {
-    "role": "strangerF",
-    "text": "Oh, nice!",
-    "existing": true
-   }
-  ],
-  "shown_english": [
-   "Hi! This is my family."
-  ],
-  "action_result": "Qadın şəkillərə baxıb deyir: “Oh, nice!” (strangerF). “This is his family.” → kind possessive (izah: ailə rəfiqənindir, qadının); “This is she's family.” → kind possessive (she's — “odur”, “onun” yox); “This is my family.” → Situasiyaya uyğun deyil (bu sənin öz ailən deyil).",
+  "action_result": "Ailə şəkilləri adamların yanına yapışır (səssiz). “This is his family.” qadının yanına qoyulsa: kind possessive, izah “his — kişinin, her — qadının”.",
   "new_audio": [],
-  "visual": "mövcud: SituationCard (parts.tsx), PhotoCard, HoldToTalk, VoiceOrb, ResultPanel | yeni: öyrənənin telefonunda iki şəkil (rəfiqən; rəfiqən bir kişi və iki uşaqla), U4 ailə yeməyi fonu",
+  "visual": "mövcud: ChatThread (çatda şəkil), ScenePlaceBoard (NewTaskScreens.tsx:286), ResultPanel | yeni: çatda şəkil (qonaq qadının qardaşı və rəfiqəsi, yazılı), iki ailə şəkli kartı",
   "komek": [
-   "İpucu: Əvvəl şəkildəki qadının kim olduğunu de, sonra ailənin kimin olduğunu: ailə qadınındır.",
-   "İlk söz: This",
-   "Nümunə və səs: She's my friend. This is her mother. (narrator səsi var)"
+   "İpucu: Ailə kimindir: kişinin, yoxsa qadının? Yazıda “onun” sözünə bax.",
+   "Hədəfləri azalt: bir ailə şəkli yerində olur.",
+   "Açar sözün mənası: her — onun (qadının)."
   ],
   "review_variant": {
-   "situation_az": "Kursda bir qadın telefonda ailəsinin şəklini göstərir.\nNövbə sənindir: telefonundakı iki şəkli ona göstər.",
-   "accepted": [
-    "This is my brother. This is his family.",
-    "He's my brother. This is his family.",
-    "He is my brother. This is his family.",
-    "This is my brother and his family.",
+   "situation_az": "Kurs yoldaşın çatda bacısı və dostu ilə şəkil göndərib.\nSonra iki ailə şəkli gəlib. Yazıları oxu.\nHər ailəni düz adamın yanına qoy.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "This is my sister.",
+    "This is my friend.",
+    "This is her family.",
     "This is his family."
    ],
-   "partner_lines": [
-    {
-     "role": "strangerF",
-     "text": "Hello! This is my family.",
-     "existing": true
-    },
-    {
-     "role": "strangerF",
-     "text": "Really? Nice!",
-     "existing": true
-    }
-   ],
-   "shown_english": [
-    "Hello! This is my family."
-   ],
-   "change": "yer (ailə yeməyi → kurs), adam və polyarlıq (rəfiqə, her → qardaş, his; şəkillər: qardaşın; qardaşın ailəsi ilə)"
+   "change": "yer (ailə yeməyi → kurs), adam (qardaş → bacı, rəfiqə → kişi dost), his/her yer dəyişib"
   },
-  "written_twin": {
-   "mode": "W1.cavab",
-   "situation_az": "Kurs yoldaşın çatda ailəsinin şəklini göndərib.\nSən də rəfiqənin iki şəklini göndərirsən. Cavab yaz.",
-   "accepted": [
-    "This is my friend. This is her family.",
-    "She's my friend. This is her family.",
-    "This is my friend and her family.",
-    "This is her family."
-   ],
-   "shown_english": [
-    "Hi! This is my family."
-   ]
-  },
-  "reason": "Köhnə “Sözü tamamla” 3 sözdən boşluq seçimi idi (Duolingo tipli). Üz-üzə şəkil göstərmək → Danış, Növbə sənindir: qadın öz ailəsini my ilə göstərir, öyrənən rəfiqəsinin ailəsini her ilə özü deyir. Oxu → danışıq (U4 hədəfində danışıq artır, oxu azalır).",
-  "risk": "Fərziyyə Q7: eşidilən cümlə (my family) deyiləcəkdən fərqlidir, müstəqil sayılır. Köhnədə danışan Tessa idi, sətir strangerF səsindədir: adsız qonaq qadın oldu (səs = kimlik), yeni səs 0. Rəfiqənin əri şəkildə yalnız görünür, husband hələ öyrədilməyib. Proxy olmadan Yoxlanmadı (Q2), yazılı əkiz Q1."
+  "reason": "Köhnə “Sözü tamamla” Tessanın cümləsində boşluq seçimi idi (danışan başqası, öyrənən anlayır). Kataloq §4: anlama, yalnız mətn → Oxu və et. U4 balansı: danışıq yuxarı, oxu aşağı. his/her istehsalı c05 (yazı), c09 və c15 (danışıq) tapşırıqlarında qalır.",
+  "risk": "Köhnədə Tessa danışırdı; indi adsız qonaq qadın yazır, kanon faktı yoxdur. Yazıların sırası ipucu verməsin deyə ailə yazıları qarışıq düzülür. Təsadüfi düz 1/2 (iki kart) — çətinlik aşağıdır; istəsə üçüncü (yayındırıcı) ailə şəkli əlavə olunar. Səs yoxdur, yeni səs 0."
  },
  {
   "id": "u4d3_c09",

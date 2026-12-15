@@ -162,7 +162,7 @@
   "screen": "S1",
   "mode": "S1.novbe",
   "skill": "speaking",
-  "situation_az": "Ziyafətdə İlora Lamirlə tanış olur. Dinlə.\nİndi yeni qonaq sənə yaxınlaşır.\nNövbə sənindir: İlora kimi cavab ver.",
+  "situation_az": "Ziyafətdə İlora yeni qonaqla tanış olur. Dinlə.\nİndi başqa qonaq sənə yaxınlaşır.\nNövbə sənindir.",
   "learner_action": "Əvvəl İloranın Lamirə dediyini dinləyir, sonra yeni qonağın sözünü eşidib mikrofonu basaraq ona öz cümləsini deyir (və ya 'Yazaraq cavab ver').",
   "accepted": [
    "Nice to meet you!",
@@ -190,7 +190,7 @@
   "new_audio": [],
   "visual": "mövcud: d8/party-meet fonu, İlora və Lamir avatarları, SituationCard | yeni: Növbə sənindir mənbə balonu və 'Özünü dinlə' paneli (ortaq S1)",
   "komek": [
-   "İpucu: İlora tanış olanda nə dedi? Sən də yeni qonağa elə cavab ver.",
+   "İpucu: İlora tanış olanda xoş bir söz dedi. Sən də yeni qonağa xoş söz de.",
    "İlk söz: Nice",
    "Nümunə və səs: Nice to meet you!"
   ],
@@ -198,7 +198,7 @@
    "screen": "S1",
    "mode": "S1.novbe",
    "skill": "speaking",
-   "situation_az": "Kursda Lamir yeni qızla tanış olur. Dinlə.\nİndi yeni yoldaş sənə yaxınlaşır.\nNövbə sənindir: Lamir kimi cavab ver.",
+   "situation_az": "Kursda Lamir yeni qızla tanış olur. Dinlə.\nİndi yeni yoldaş sənə yaxınlaşır.\nNövbə sənindir.",
    "accepted": [
     "Nice to meet you!",
     "Nice to meet you, Ali!",
@@ -238,7 +238,7 @@
    ]
   },
   "reason": "Köhnə 'Dinlə və təkrarla' təcrid olunmuş təkrardır (qadağan). Kataloqa görə onun əvəzi Növbə sənindir: başqa adamın başqa cümləsini (İlora → Lamir) eşidir, sonra öz cümləsini başqa adama deyir. Tələffüz (vurğu meet) P1-ə keçir.",
-  "risk": "Kart d3_c06b-dən əvvəldir: You too hələ öyrədilməyib, ona görə qonaq 'Nice to meet you' demir, yalnız adını deyir. Mənbə sətri ('Hello! Nice to meet you.') qəbul siyahısında yoxdur, amma meet niyyəti onu da düz sayacaq. 'Hi! I'm [ad].' (ifadəsiz) → Situasiyaya uyğun deyil olmalıdır, niyyət cədvəlində yoxlanmalıdır. fərziyyə Q7 (müstəqil sayılır), Q1 (yazılı əkiz), Q2."
+  "risk": "Kart d3_c06b-dən əvvəldir: You too hələ öyrədilməyib, ona görə qonaq 'Nice to meet you' demir, yalnız adını deyir. Mənbə sətri ('Hello! Nice to meet you.') qəbul siyahısında yoxdur, amma meet niyyəti onu da düz sayacaq. 'Hi! I'm [ad].' (ifadəsiz) → Situasiyaya uyğun deyil olmalıdır, niyyət cədvəlində yoxlanmalıdır. fərziyyə Q7 (müstəqil sayılır), Q1 (yazılı əkiz), Q2. Verifier: İlora artıq Lamirlə tanış olmur (ikisi kurs yoldaşıdır), yeni qonaqla tanış olur; \"İlora kimi cavab ver\" çıxarıldı ki, situasiya cavabı göstərməsin."
  },
  {
   "id": "d3_c13",
@@ -411,7 +411,7 @@
   "shown_english": [],
   "action_result": "Lamir həmin qonaqla əl sıxır, transkript açılır. Sual verən qız seçilsə: Səhv (kind reply), izah: ad sualına ad ilə cavab verilir. Gedən qız seçilsə: izah: Bye-a Bye ilə cavab verilir.",
   "new_audio": [],
-  "visual": "mövcud: d8/party fonu, PersonDot avatarları, SceneSpots | yeni: yoxdur (L1.tap ortaq ActEngine)",
+  "visual": "mövcud: d8/party fonu, PersonDot avatarları (adsız kişi, adsız qadın, gedən qonaq = Tessa avatarı), SceneSpots | yeni: yoxdur (L1.tap ortaq ActEngine)",
   "komek": [
    "İpucu: Lamirin cavabı hansı xoş sözə uyğundur?",
    "Hədəfləri azalt: üç qonaqdan biri sönür.",
@@ -421,7 +421,7 @@
    "screen": "L1",
    "mode": "L1.tap",
    "skill": "listening",
-   "situation_az": "Ziyafətdə bir qızın yanına üç qonaq gəlir.\nQız onlardan yalnız birinə cavab verir.\nDinlə: kimə? Ona toxun.",
+   "situation_az": "Ziyafətdə dostunun yanına üç qonaq gəlir.\nDostun onlardan yalnız birinə cavab verir.\nDinlə: kimə? Ona toxun.",
    "accepted": [],
    "partner_lines": [
     {
@@ -446,10 +446,10 @@
     }
    ],
    "shown_english": [],
-   "change": "adam: cavab verən Lamir → başqa qız (Tessa səsi, adsız); fakt: xoş sözü deyən qonaq qadındır"
+   "change": "adam: cavab verən Lamir → dostun Tessa (friend səsi = Tessa); fakt: xoş sözü deyən qonaq qadındır"
   },
   "reason": "Köhnə 'Dinlə və seç' cavab variantlarından seçim idi (Duolingo tipli). Danış-a keçsəydi d3_c11 ilə eyni olardı, ona görə dinləmə qalır: üçüncü şəxsin söhbətində You too-nun hansı sözə cavab olduğunu hərəkətlə göstərir.",
-  "risk": "Təsadüfi tapma 1/3. friend səsi kanonda Tessadır; D3-də adı öyrədilmədiyi üçün adsız qonaq kimi görünür. Gedən qonaq qapıda çəkilməməlidir ki, vizual ipucu olmasın. fərziyyə Q15 (Mətni göstər)."
+  "risk": "Təsadüfi tapma 1/3. friend səsi kanonda Tessadır: main-də gedən qonaq, review-da cavab verən dost Tessa avatarı ilə göstərilir (adsız qız kimi yox). Gedən qonaq qapıda çəkilməməlidir ki, vizual ipucu olmasın. fərziyyə Q15 (Mətni göstər)."
  },
  {
   "id": "d3_c09",

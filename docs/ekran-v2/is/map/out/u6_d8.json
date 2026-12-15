@@ -419,76 +419,42 @@
  },
  {
   "id": "u6d8_c09",
-  "goal": "Doyanda təklifi nəzakətlə rədd etmək və səbəbini demək: No, thanks. I'm full.",
-  "screen": "S1",
-  "mode": "S1.cavab",
-  "skill": "speaking",
-  "situation_az": "Tessa tort alıb və sənə də təklif edir.\nŞəkilə bax: boşqabın boşdur, daha yeyə bilmirsən.\nNəzakətlə imtina et və səbəbini de.",
-  "learner_action": "Tessanın təklifini dinləyir və səslə nəzakətli imtina + səbəb deyir.",
-  "accepted": [
+  "goal": "Təklifə verilən cavabları oxuyub anlamaq: No, thanks. I'm full. — imtina; Me too! özündən əvvəlki cavaba qoşulur.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Tessa kafedə tort alıb, qrup çatında dostlara yazır.\nSən piştaxtadasan. Yazışmanı oxu.\nTortu yalnız istəyənə ver.",
+  "learner_action": "Dörd mesajı oxuyur (səs yoxdur) və bir dilim tortu üç adamdan birinə sürüşdürür: Lamir, İlora, Tessanın həmkarı (adsız qadın). Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Cake? 🍰",
    "No, thanks. I'm full.",
-   "No, thank you. I'm full.",
-   "I'm full, thanks.",
-   "Sorry, I'm full."
+   "Me too! 😄",
+   "Yes, please! I'm hungry."
   ],
-  "partner_lines": [
-   {
-    "role": "friend",
-    "text": "Cake?",
-    "existing": true
-   },
-   {
-    "role": "friend",
-    "text": "OK! 😄",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Tessa “OK! 😄” deyir və tortu özünə çəkir. Yalnız “No, thanks.” → Bir hissə qaldı (səbəbini de). “I full.” → Səhv (kind be). “Yes, please.” → Situasiyaya uyğun deyil.",
+  "action_result": "Tort həmkar qadının boşqabına düşür (səssiz). Lamirə verilsə: Səhv (kind meaning), izah “No, thanks. I'm full. — yox, sağ ol, doymuşam”. İloraya verilsə: Səhv (kind meaning), izah “Me too! — mən də: o da Lamir kimi doyub”.",
   "new_audio": [],
-  "visual": "mövcud: SituationCard, HoldToTalk | yeni: boş boşqab və qarına qoyulmuş əl ikonu (kataloq u6d6_c11 ilə eyni ikon), Tessanın əlində tort",
+  "visual": "mövcud: ChatTimeline (qrup çatı, avatarlar), give lövhəsi (R1.kime), tort dilimi 🍰, ResultPanel | yeni: —",
   "komek": [
-   "İpucu: Əvvəl nəzakətlə imtina et, sonra öz halını de.",
-   "İlk söz: No",
-   "Nümunə və səs: “No, thanks. I'm full.” (narrator səsi var)"
+   "İpucu: Me too! yeni şey demir, özündən əvvəlki mesaja qoşulur.",
+   "Hədəfləri azalt: Lamir çıxır, 2 adam qalır.",
+   "Açar sözün mənası: full — tox, doymuş."
   ],
   "review_variant": {
-   "situation_az": "İloranın nənəsinin evində İlora sənə yenə şorba təklif edir.\nŞəkilə bax: daha yeyə bilmirsən.\nNəzakətlə imtina et və səbəbini de.",
-   "accepted": [
-    "No, thanks. I'm full.",
-    "No, thank you. I'm full.",
-    "I'm full, thanks.",
-    "Sorry, I'm full."
-   ],
-   "partner_lines": [
-    {
-     "role": "girl",
-     "text": "More soup?",
-     "existing": true
-    },
-    {
-     "role": "girl",
-     "text": "OK! 😄",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (Tessa → İlora), yer (kafe → nənənin evi), fakt (tort → şorba)"
-  },
-  "written_twin": {
-   "mode": "W1.cavab",
-   "situation_az": "Tessa kafedən yazır, sənə tort almaq istəyir.\nSən evdə çox yemisən. Nəzakətlə cavab yaz.",
-   "accepted": [
-    "No, thanks. I'm full.",
-    "No, thank you. I'm full.",
-    "Sorry, I'm full."
-   ],
+   "situation_az": "İlora evdə çörək bişirib, qrup çatında yazır.\nYazışmanı oxu.\nİki dilim çörəyi istəyənlərə ver.",
+   "accepted": [],
+   "partner_lines": [],
    "shown_english": [
-    "I'm at the cafe. Cake? 🍰"
-   ]
+    "Bread? 🍞",
+    "Yes, please! I'm hungry.",
+    "Me too! 😄",
+    "No, thanks. I'm full."
+   ],
+   "change": "adam (İlora təklif edir; Tessa, Lamir və adsız qonşu cavab verir), fakt (tort → çörək), polyarlıq (Me too! indi razılığa qoşulur, iki adam istəyir)"
   },
-  "reason": "Köhnə “Cavabı seç” üz-üzə öz cavabını 3 variantdan seçmək idi. Kataloq qaydası: üz-üzə cavab → Danış. Köhnə yanlış variantlar (Yes, please. / I full.) indi qiymət variantlarıdır.",
-  "risk": "Köhnə səs strangerF “Cake?” idi, Tessa təklif edir: mövcud friend “Cake?” götürüldü (pulsuz düzəliş). Oxu → danışıq: tapşırıq optional olur (fərziyyə Q18). Eyni cümlə c12-də yazıda təkrarlanır. Yazılı əkiz: Q1."
+  "reason": "Köhnə “Cavabı seç” öyrənənin imtinasını 3 hazır cümlədən seçdirirdi (anlama, yalnız mətn). Danış versiyası d6_c11-in (More cake? → No, thanks. I'm full.) təkrarı idi; eyni imtina bu dərsdə c12-də (yazı), d6-da c06, c08, c11-də və imtahanda x_c13-də istehsal olunur. Kataloq §4: anlama → Oxu və et. U6 balansı: danışıq yuxarı, oxu aşağı.",
+  "risk": "İmtinanı öyrənən bu tapşırıqda özü demir (c12 yazı və d6_c11 danışıq bunu edir). d6_c09 da Kimə? rejimidir (razılıq/imtina), fərq Me too!-dadır (d7_c10 kimi). Lamir və İloranın doyması anlıq haldır, kanon faktı deyil. Təsadüfi düz 1/3. Səs yoxdur, yeni səs 0."
  },
  {
   "id": "u6d8_c10",
@@ -561,7 +527,7 @@
   "new_audio": [],
   "visual": "mövcud: SituationCard, HoldToTalk | yeni: yoxdur (kafe fonu)",
   "komek": [
-   "İpucu: Tam cümlə qur: “mənim” + ən sevdiyim içki + “-dır” + içkinin adı.",
+   "İpucu: Tam cümlə qur: sualdakı sözləri işlət, is-i unutma.",
    "İlk söz: My",
    "Nümunə və səs: “My favorite drink is tea.” (narrator səsi var)"
   ],

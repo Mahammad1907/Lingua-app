@@ -26,7 +26,7 @@
   "new_audio": [],
   "visual": "mövcud: SituationCard, İloranın avatarı (girl), boş boşqab emojisi 🍽️, HoldToTalk, ResultPanel | yeni: “Özünü dinlə” paneli (ortaq), U6 mövzu səhnəsi — mətbəx süfrəsi (kataloq §6, əvvəl maket)",
   "komek": [
-   "İpucu: Ac olduğunu de. Bu cümlədə am lazımdır, have yox.",
+   "İpucu: Halını de. Bu cümlədə am lazımdır, have yox.",
    "İlk söz: I'm",
    "Nümunə və səs: I'm hungry. (narrator, mövcud səs)"
   ],
@@ -115,61 +115,42 @@
  },
  {
   "id": "u6d4_c06",
-  "goal": "Kimsə acdığını deyəndə “mən də” cavabını düz formada yazmaq: “Me too!” (I too yox).",
-  "screen": "W1",
-  "mode": "W1.cavab",
-  "skill": "writing",
-  "situation_az": "Qrup çatı. Tessa yazır.\nSəhərdən heç nə yeməmisən. Qısa cavab yaz.",
-  "learner_action": "Tessanın mesajını oxuyur və sahəyə qısa cavab yazıb göndərir (kafel yoxdur).",
-  "accepted": [
-   "Me too!",
-   "Me too.",
-   "Me too! I'm hungry.",
-   "Me too. I'm hungry.",
-   "I'm hungry, too.",
-   "I'm hungry."
-  ],
-  "partner_lines": [
-   {
-    "role": "girl",
-    "text": "Me too!",
-    "existing": true
-   }
-  ],
+  "goal": "Me too! cavabını oxuyub anlamaq: o, özündən əvvəlki mesaja qoşulur və planı dəyişir (I'm hungry. → Me too! = o da acdır).",
+  "screen": "R1",
+  "mode": "R1.son",
+  "skill": "reading",
+  "situation_az": "Tessa mətbəxdə süfrə açır, qrup çatında yazır.\nYazışmanı oxu.\nİloranın sinisinə ona lazım olanları qoy.",
+  "learner_action": "Dörd mesajı oxuyur (səs yoxdur) və piştaxtadakı dörd şeydən (çörək, su, şirə, pendir) İloranın sinisinə lazım olanları qoyur, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
   "shown_english": [
-   "I'm hungry."
+   "Bread or water?",
+   "Water, please. I'm thirsty.",
+   "I'm hungry.",
+   "Oh! Me too! 😄"
   ],
-  "action_result": "Mesaj göndərilir, sonra İlora da çata yazır: “Me too!” “I too!” → Səhv (kind pronoun): “mən də” — Me too!. “I'm too!” → Səhv (kind pronoun). “I'm hungry.” → Düz, neytral qeyd: “Dərsin ifadəsi: Me too!”.",
+  "action_result": "Sini İloranın yerinə gedir (səssiz). Düz: su və çörək. Yalnız su qoyulsa: Səhv (kind meaning), izah “Son mesaja bax: Me too! — mən də. İlora da acdır”. Şirə və ya pendir qoyulsa: Səhv (kind meaning).",
   "new_audio": [],
-  "visual": "mövcud: ChatTimeline (qrup çatı, Tessa və İlora avatarları), Field, ResultPanel, boş boşqab emojisi 🍽️ | yeni: —",
+  "visual": "mövcud: ChatTimeline (qrup çatı, Tessa, İlora, Lamir avatarları), SortBoard (sini), ResultPanel | yeni: çörək, su, şirə, pendir ikonları (kodla)",
   "komek": [
-   "İpucu: Sən də eyni vəziyyətdəsən. Bölmə 3-dən iki sözlük qısa cavabı xatırla.",
-   "İlk söz: Me",
-   "Nümunə və səs: Me too! (girl, mövcud səs)"
+   "İpucu: İlora iki mesaj yazıb. İkincisi kimə qoşulur?",
+   "Hədəfləri azalt: şirə və pendir çıxır.",
+   "Açar sözün mənası: Me too! — mən də."
   ],
   "review_variant": {
-   "situation_az": "Lamir kafedədir, qrup çatına yazır.\nUzun yol gəlmisən, boğazın quruyub. Qısa cavab yaz.",
-   "accepted": [
-    "Me too!",
-    "Me too.",
-    "Me too! I'm thirsty.",
-    "I'm thirsty, too.",
-    "I'm thirsty."
-   ],
-   "partner_lines": [
-    {
-     "role": "boy",
-     "text": "Juice or water?",
-     "existing": true
-    }
-   ],
+   "situation_az": "Lamir evdə nahar hazırlayır, qrup çatında yazır.\nYazışmanı oxu.\nTessanın sinisinə ona lazım olanları qoy.",
+   "accepted": [],
+   "partner_lines": [],
    "shown_english": [
-    "I'm thirsty."
+    "Bread or juice?",
+    "Bread, please. I'm hungry.",
+    "I'm thirsty.",
+    "Oh! Me too! 😄"
    ],
-   "change": "adam (Lamir), yer (kafe), fakt (susamaq)"
+   "change": "adam (Lamir təklif edir, Tessa iki mesaj yazır), fakt (çörək və şirə), polyarlıq (Me too! indi susuzluğa qoşulur)"
   },
-  "reason": "Köhnə “Söhbəti tamamla” üç formadan seçim idi (I too / Me too / I'm too). Seçim olmadan öyrənən formanı özü yazır; kanal mesajdır, ona görə Yaz. Bacarıq oxudan yazıya keçir (U6 hədəfi: oxu azalır, yazı artır).",
-  "risk": "“I'm hungry.” də düz və situasiyaya uyğundur, Düz sayılır (neytral qeyd ilə), ona görə öyrənən “Me too!”-dan yayına bilər; Kömək 1 iki sözlük cavaba yönəldir. Köhnə üz-üzə səhnə (Tessa İloraya deyir) çata çevrildi."
+  "reason": "Köhnə “Söhbəti tamamla” üç formadan seçim idi (I too / Me too / I'm too): öyrənən İloranın cavabını anlayırdı, özü danışmırdı. Kataloq §4: anlama, yalnız mətn → Oxu və et. U6 balansı: yazı və danışıq hədəfdən yuxarı, oxu aşağı. Son vəziyyət rejimi Me too!-nun mənasını yoxlayır: plan son mesajla dəyişir.",
+  "risk": "Me too! forması burada yazılmır; onun istehsalı pool b6_d4_p2-də (W1.cavab) qalır, səs kimi c03 və c07-də eşidilir. Pool b6_d4_p3 (L1.kime) də Me too! ilə hungry/thirsty işlədir, amma dinləmədir və bir şey paylayır; burada iki şeylik son vəziyyət var. c05 (L1.hazirla) da “lazım olanı qoy”dur, ekran fərqlidir. Səs yoxdur, yeni səs 0."
  },
  {
   "id": "u6d4_c07",

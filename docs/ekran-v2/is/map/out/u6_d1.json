@@ -328,7 +328,7 @@
   "screen": "W1",
   "mode": "W1.cavab",
   "skill": "writing",
-  "situation_az": "Lamir kafedədir, sənə içki alacaq. O yazır.\nİstədiyin içki şəkildə görünür. Cavab yaz.",
+  "situation_az": "Lamir səhər yolda sizə gəlir, sənə içki alacaq.\nO yazır. İstədiyin içki şəkildə görünür. Cavab yaz.",
   "learner_action": "Lamirin mesajını oxuyur, fikir balonundakı içkini görür, klaviatura ilə cavab yazıb Göndər basır.",
   "accepted": [
    "Juice, please.",
@@ -340,7 +340,7 @@
   ],
   "partner_lines": [],
   "shown_english": [
-   "Hi! I'm at the cafe. Coffee or juice?"
+   "Hi! Coffee or juice?"
   ],
   "action_result": "Mesaj gedir, Lamir yazır: “OK! 👍”. “Yes, please.” → Səhv (kind reply): bu, seçim sualıdır. “Coffee, please.” → Situasiyaya uyğun deyil (kind situation): şəkildə şirədir. “Please, juice.” → Səhv (kind order), izah: təbii sıra Juice, please.",
   "new_audio": [],
@@ -397,7 +397,7 @@
   "new_audio": [],
   "visual": "mövcud: SituationCard, HoldToTalk, VoiceOrb, ResultPanel | yeni: U6 səhər süfrəsi (dolu fincan, qəhvədan; kodla, maket)",
   "komek": [
-   "İpucu: Tək “yox” quru səslənir. Sonuna təşəkkür əlavə et.",
+   "İpucu: Tək bir söz quru səslənir. Nəzakətli imtina iki sözdür.",
    "İlk söz: No",
    "Nümunə və səs: No, thanks. (narrator səsi var)"
   ],

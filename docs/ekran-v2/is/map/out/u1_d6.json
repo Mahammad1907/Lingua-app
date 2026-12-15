@@ -133,7 +133,7 @@
   "screen": "R1",
   "mode": "R1.kime",
   "skill": "reading",
-  "situation_az": "Kafenin şəklində üç adamın balonu boş qalıb.\nBalonları oxu və hər birini deyən adama apar.",
+  "situation_az": "Kafedə üç kiçik hadisə oldu, balonlar boşdur.\nHər balonu oxu və onu deyən adama apar.",
   "learner_action": "Dörd qısa balonu oxuyur, üçünü şəkildəki adamlara sürüşdürür (biri artıqdır), sonra Yoxla.",
   "accepted": [],
   "partner_lines": [],
@@ -167,7 +167,7 @@
    "change": "yer: kafe → avtobus dayanacağı (köhnə review səhnəsi d6/bus-stop); fakt: yol soruşmaq istəyən qız — Excuse me., oğlanın ayağına basan kişi — Sorry!, oğlan — No problem."
   },
   "reason": "Kataloq §4: 'Səhnədə tap (əlamətsiz: d6_c06)' Oxu və et-ə keçir. Azərbaycanca seçim siyahısı əvəzinə ingiliscə balonları oxuyub deyən adama vermək hər üç ifadənin işini tərcüməsiz yoxlayır; hər iki köhnə səhnə (main/review) işlənir.",
-  "risk": "Təsadüfi düz yerləşdirmə 1/24 (4 balon, 3 adam). Köhnə səhnədə kişi pəncərədən baxırdı; Excuse me üçün əlini qaldırması lazımdır (art düzəlişi). Oxu ekranında cavabdan əvvəl səs yoxdur."
+  "risk": "Təsadüfi düz yerləşdirmə 1/24 (4 balon, 3 adam). Köhnə səhnədə kişi pəncərədən baxırdı; Excuse me üçün əlini qaldırması lazımdır (art düzəlişi). Oxu ekranında cavabdan əvvəl səs yoxdur. Verifier: situasiya mətni d5_c06 ilə eyni idi (qonşu gün), dəyişdirildi."
  },
  {
   "id": "d6_c11",
@@ -377,7 +377,7 @@
   "new_audio": [],
   "visual": "mövcud: İlora avatarı, d6/foot-step səhnəsi | yeni: 'Özünü dinlə' paneli (ortaq S1)",
   "komek": [
-   "İpucu: Səhv sənindir. Diqqət çəkmirsən, üzr istəyirsən.",
+   "İpucu: Səhv sənindir. Burada diqqət çəkmək yox, başqa söz lazımdır.",
    "İlk söz: Sorry",
    "Nümunə və səs: Sorry! (girl səsi, mövcud)"
   ],

@@ -162,8 +162,8 @@
   "screen": "S1",
   "mode": "S1.cavab",
   "skill": "speaking",
-  "situation_az": "Kafedə Tessa ilə menyuya baxırsınız.\nŞəkildəki içkini hamısından çox sevirsən.\nTessaya tam cümlə ilə cavab ver.",
-  "learner_action": "Tessanın sualını eşidir (mətn görünmür), şəkildəki ürəkli qəhvə fincanına baxır və mikrofona cavab verir; istəsə yazılı yolla yazır.",
+  "situation_az": "Kafedə Lamir ilə menyuya baxırsınız.\nŞəkildəki içkini hamısından çox sevirsən.\nLamirə tam cümlə ilə cavab ver.",
+  "learner_action": "Lamirin sualını eşidir (mətn görünmür), şəkildəki ürəkli qəhvə fincanına baxır və mikrofona cavab verir; istəsə yazılı yolla yazır.",
   "accepted": [
    "My favorite drink is coffee.",
    "My favourite drink is coffee.",
@@ -173,22 +173,22 @@
   ],
   "partner_lines": [
    {
-    "role": "friend",
-    "text": "What's your favorite drink? 😊",
+    "role": "boy",
+    "text": "What's your favorite drink?",
     "existing": true
    },
    {
-    "role": "friend",
-    "text": "Oh, nice!",
+    "role": "boy",
+    "text": "Oh, nice! 😄",
     "existing": true
    }
   ],
   "shown_english": [],
-  "action_result": "Tessa “Oh, nice!” deyir və ofisianta qəhvə işarəsi edir, masaya qəhvə fincanı gəlir. Yalnız “Coffee!” → istiqamət “Tam cümlə ilə de” (kind missing). “My favorite drink coffee.” / “My favorite drink are coffee.” → Səhv (kind be). “My favorite food is coffee.” → Səhv (kind meaning).",
+  "action_result": "Lamir “Oh, nice! 😄” deyir və ofisianta qəhvə işarəsi edir, masaya qəhvə fincanı gəlir. Yalnız “Coffee!” → istiqamət “Tam cümlə ilə de” (kind missing). “My favorite drink coffee.” / “My favorite drink are coffee.” → Səhv (kind be). “My favorite food is coffee.” → Səhv (kind meaning).",
   "new_audio": [],
-  "visual": "mövcud: SituationCard, Tessanın avatarı (friend), qəhvə ☕ və ürək ❤️ emojisi, HoldToTalk, ResultPanel | yeni: “Özünü dinlə” paneli (ortaq), U6 kafe piştaxtası səhnəsi (kataloq §6, əvvəl maket)",
+  "visual": "mövcud: SituationCard, Lamirin avatarı (boy), qəhvə ☕ və ürək ❤️ emojisi, HoldToTalk, ResultPanel | yeni: “Özünü dinlə” paneli (ortaq), U6 kafe piştaxtası səhnəsi (kataloq §6, əvvəl maket)",
   "komek": [
-   "İpucu: My favorite + drink + is + içkinin adı.",
+   "İpucu: Tam cümlə qur: sualdakı sözləri işlət, is-i unutma.",
    "İlk söz: My",
    "Nümunə və səs: My favorite drink is coffee. (narrator, mövcud səs)"
   ],
@@ -217,7 +217,7 @@
   },
   "written_twin": {
    "mode": "W1.cavab",
-   "situation_az": "Lamir kafedən sənə yazır.\nŞəkildəki içkini hamısından çox sevirsən.\nTam cümlə ilə cavab yaz.",
+   "situation_az": "Tessa evdən sənə yazır.\nŞəkildəki içkini hamısından çox sevirsən.\nTam cümlə ilə cavab yaz.",
    "accepted": [
     "My favorite drink is tea.",
     "My favourite drink is tea.",
@@ -229,7 +229,7 @@
    ]
   },
   "reason": "Köhnə tapşırıq cümləni kafellərdən qurdururdu (qayda 2). Dərsdə Yaz artıq 3 dəfədir (c02, c08, c11), ona görə bu istehsal üz-üzə söhbətə keçir: Danış → Cavab ver. Fakt (qəhvə) ikonla verilir, cümlə tərcümə olunmur.",
-  "risk": "Bacarıq yazıdan danışığa keçir (sual 18: required/optional sürüşməsi). Proxy olmadan nəticə Yoxlanmadı ola bilər, yazılı yol var (fərziyyə Q2). Yazılı əkiz W1.cavab (fərziyyə Q1). Qəhvə öyrənənin fərz olunan sevimlisidir (köhnə tapşırıqdakı kimi), Tessa haqqında fakt yaranmır (fərziyyə Q5)."
+  "risk": "Bacarıq yazıdan danışığa keçir (sual 18: required/optional sürüşməsi). Proxy olmadan nəticə Yoxlanmadı ola bilər, yazılı yol var (fərziyyə Q2). Yazılı əkiz W1.cavab (fərziyyə Q1). Qəhvə öyrənənin fərz olunan sevimlisidir (köhnə tapşırıqdakı kimi), Tessa haqqında fakt yaranmır (fərziyyə Q5). Yoxlayıcı: soruşan Tessadan Lamirə keçdi, çünki d8_c11 eyni Tessa sətirləri ilə eyni cavabı istəyir (qonşu günlərdə təkrar). Lamir yalnız soruşur, onun öz fakti (coffee) işlənmir."
  },
  {
   "id": "u6d7_c08",
@@ -419,7 +419,7 @@
   "new_audio": [],
   "visual": "mövcud: ChatTimeline (İloranın avatarı), Field, ResultPanel | yeni: —",
   "komek": [
-   "İpucu: My favorite + food + is + yeməyin adı. Hər yemək olar.",
+   "İpucu: Tam cümlə qur: sualdakı sözləri işlət, is-i unutma. Hər yemək olar.",
    "İlk söz: My",
    "Nümunə və səs: My favorite food is pizza. (narrator, mövcud səs)"
   ],

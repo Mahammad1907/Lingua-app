@@ -1,32 +1,37 @@
 [
  {
   "id": "u1x_c02",
-  "goal": "Gedən adama üz-üzə sağollaşma ilə cavab vermək (Goodbye / Bye).",
-  "screen": "S1",
-  "mode": "S1.cavab",
-  "skill": "speaking",
-  "situation_az": "Kursda dərs bitdi.\nQrup yoldaşın çantasını götürüb qapıya gedir. Ona cavab ver.",
-  "learner_action": "Yoldaşının sözünü dinləyir (mətn görünmür) və mikrofonla qısa cavab deyir; istəsə yazaraq cavab verir.",
-  "accepted": [
-   "Goodbye!",
-   "Bye!",
-   "Goodbye! Bye!",
-   "Bye! Goodbye!"
-  ],
+  "goal": "Gedən adamın sağollaşmasını (Bye) eşidib tanımaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Kursda dərs bitdi, üç yoldaşın sənə nəsə deyir.\nBiri evə gedir. Dinlə və ona toxun.",
+  "learner_action": "Üç nəfərin sözünü dinləyir (mətn görünmür), evə gedən adama toxunur, sonra Yoxla.",
+  "accepted": [],
   "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "Hi!",
+    "existing": true
+   },
    {
     "role": "strangerF",
     "text": "Bye!",
     "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Thank you!",
+    "existing": true
    }
   ],
   "shown_english": [],
-  "action_result": "Qadın əl edib qapıdan çıxır, balonunun mətni açılır.",
+  "action_result": "Qadın əl edib qapıdan çıxır, sətirlərin mətni açılır. Kişiyə toxunsa: Səhv (kind meaning), izah: Hi — salamdır. Lamirə toxunsa: Səhv (kind meaning): Thank you — təşəkkürdür.",
   "new_audio": [],
-  "visual": "mövcud: kurs sinfi səhnəsi, strangerF kartı | yeni: yoxdur",
+  "visual": "mövcud: kurs sinfi səhnəsi, PersonDot (adsız kişi, adsız qadın, Lamir) | yeni: yoxdur (L1.tap ortaq ActEngine)",
   "komek": [],
-  "reason": "Kataloq §4 'Dinlə və cavab seç (u1x_c02)' Danış-a keçir: üz-üzə cavabdır, 3 variantdan seçim Duolingo tiplidir.",
-  "risk": "Bacarıq dinləmədən danışığa keçir (kataloq §4). 'Hello!' → Situasiyaya uyğun deyil, 'Thank you!' → səhv (kind reply). İmtahanda Kömək yoxdur. Proxy olmadan Yoxlanmadı; yazılı yol yazı sayılır (fərziyyə Q11)."
+  "reason": "Köhnə 'Dinlə və cavab seç' dinləmə idi. Kataloq §4 onu Danış-a vermişdi, amma U1-də danışıq hədəfdən çoxdur (35/27), dinləmə azdır. İmtahanda 4 danışıq qalır (c05, c10, c12, c15). Ona görə dinləməyə qaytarıldı (verifier).",
+  "risk": "Köhnə məqsədin cavab hissəsi (Goodbye demək) burada istehsal olunmur; sağollaşma istehsalı dərslərdədir (d1_c08, d8_c12). Təsadüfi tapma 1/3. İmtahanda Kömək yoxdur. Kataloq §4-dən kənara çıxış."
  },
  {
   "id": "u1x_c03",
@@ -58,8 +63,8 @@
   "screen": "L1",
   "mode": "L1.kime",
   "skill": "listening",
-  "situation_az": "İşdə üç həmkarının halını soruşdun.\nDinlə və halı yaxşı olmayana çay ver.",
-  "learner_action": "Üç həmkarın ▶ düyməsini basıb dinləyir, çay fincanını birinə sürüşdürür, sonra Yoxla.",
+  "situation_az": "Kafedə Lamir, İlora və bir qızla oturursan.\nHalını soruşdun. Dinlə və halı yaxşı olmayana çay ver.",
+  "learner_action": "Üç nəfərin ▶ düyməsini basıb dinləyir, çay fincanını birinə sürüşdürür, sonra Yoxla.",
   "accepted": [],
   "partner_lines": [
    {
@@ -81,10 +86,10 @@
   "shown_english": [],
   "action_result": "Çay Lamirə gedir, o yorğun gülümsəyir. Transkript açılır, 'not' sözü vurğulanır.",
   "new_audio": [],
-  "visual": "mövcud: ofis səhnəsi, PersonDot avatarları, çay ikonu | yeni: give lövhəsi (L1.kime, ortaq ActEngine)",
+  "visual": "mövcud: kafe səhnəsi, PersonDot avatarları (Lamir, İlora, adsız qız), çay ikonu | yeni: give lövhəsi (L1.kime, ortaq ActEngine)",
   "komek": [],
   "reason": "Köhnə 'Sözü tamamla' (3 variantdan bir boşluq) qadağandır. Mövcud 'I'm not great.' səsi dinləmə hərəkətinə çevrilir; 'not' mənası hərəkətlə yoxlanır. Oxu → dinləmə (imtahanda dinləmə artmalıdır, kataloq §9).",
-  "risk": "Səhnədə yorğun üz çəkilməməlidir (cavabı verər); hamı neytral görünür. Təsadüfi tapma 1/3. Köhnə məqsədin forma hissəsi (not, don't yox) istehsalda yox, tanımada yoxlanır."
+  "risk": "Səhnədə yorğun üz çəkilməməlidir (cavabı verər); hamı neytral görünür. Təsadüfi tapma 1/3. Köhnə məqsədin forma hissəsi (not, don't yox) istehsalda yox, tanımada yoxlanır. Verifier: köhnə \"işdə həmkar\" çərçivəsi çıxarıldı — boy/girl səsləri Lamir və İloradır, onlar kurs yoldaşıdır, iş yoldaşı yox (kanon)."
  },
  {
   "id": "u1x_c05",
@@ -186,32 +191,26 @@
  },
  {
   "id": "u1x_c08",
-  "goal": "Sənə nəsə gətirəndə üz-üzə təşəkkür etmək (Thank you / Thanks).",
-  "screen": "S1",
-  "mode": "S1.basla",
-  "skill": "speaking",
-  "situation_az": "İşdə İlora masana bir fincan qəhvə qoydu ☕.\nOna nə deyərsən?",
-  "learner_action": "Mikrofonla İloraya qısa söz deyir; istəsə yazaraq cavab verir.",
-  "accepted": [
+  "goal": "Nəsə alanda deyilən təşəkkürü və ona cavabı oxuyub tanımaq (Thank you / You're welcome).",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "İş otağının şəklində üç nəfərin balonu boşdur.\nHər balonu oxu və onu deyən adama apar.",
+  "learner_action": "Dörd balonu oxuyur, üçünü şəkildəki adamlara sürüşdürür (biri artıqdır), sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
    "Thank you!",
-   "Thanks!",
-   "Thank you, Ilora!",
-   "Thanks, Ilora!"
+   "You're welcome.",
+   "Bye!",
+   "Please."
   ],
-  "partner_lines": [
-   {
-    "role": "girl",
-    "text": "You're welcome.",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "İlora 'You're welcome.' deyib öz masasına qayıdır.",
+  "action_result": "Balonlar yerləşir: masasında qəhvə tapan qadın — Thank you!, qəhvəni gətirən kişi — You're welcome., paltosunu geyinən oğlan — Bye!. Thank you ilə You're welcome yer dəyişsə: Səhv (kind meaning).",
   "new_audio": [],
-  "visual": "mövcud: ofis səhnəsi, İlora kartı, qəhvə ikonu | yeni: yoxdur",
+  "visual": "mövcud: ofis səhnəsi, qəhvə ikonu | yeni: 3 poz (qəhvə gətirən kişi, qəhvəni alan qadın, paltolu oğlan)",
   "komek": [],
-  "reason": "Köhnə 'Oxu və seç' 3 variantdan təşəkkür seçdirirdi; üz-üzə vəziyyətdir, ona görə Danış → Sən başla (kataloq §4 ümumi qaydası).",
-  "risk": "Bacarıq oxudan danışığa keçir. 'You're welcome.' → səhv (kind reply), 'Please.' → səhv (kind situation)."
+  "reason": "Köhnə 'Oxu və seç' oxu idi. U1-də danışıq hədəfdən çox, oxu azdır; təşəkkür istehsalı dərslərdə var (d5_c04, d5_c10, d5_c12). Ona görə oxuya qaytarıldı (verifier). İlora işdə göstərilmir: o kurs yoldaşıdır (kanon).",
+  "risk": "Təsadüfi düz yerləşdirmə 1/24. Cavabdan əvvəl səs yoxdur. İmtahanda R1.kime iki dəfədir (c06, c08), yan-yana deyil. Pozlar cavabı açıq verməməli."
  },
  {
   "id": "u1x_c09",
@@ -246,7 +245,7 @@
   "screen": "S3",
   "mode": "S3.temir",
   "skill": "speaking",
-  "situation_az": "Səs-küylü kafedə İlora sənə nəsə deyir.\nAmma sözləri başa düşmürsən.",
+  "situation_az": "Səs-küylü kafedə İlora sənə nəsə deyir.\nSözlər bir-birinə qarışır, heç nə tutmursan.",
   "learner_action": "İki növbə: 1) İloranın bitişik sözünə başa düşmədiyini deyib təkrar istəyir; 2) aydın təkrardan sonra sualına cavab verir.",
   "accepted": [
    "Sorry? I don't understand. Say that again, please.",

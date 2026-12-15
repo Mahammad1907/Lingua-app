@@ -392,78 +392,40 @@
  },
  {
   "id": "u3d3a_c12",
-  "goal": "Tanışlıq söhbətini aparmaq: Where are you from? soruşub millətini və ölkəni demək.",
-  "screen": "S3",
-  "mode": "S3.baslat",
-  "skill": "speaking",
-  "situation_az": "Hostelin resepsiyasında növbədə yeni qonaq var.\nSöhbəti sən başlat, haradan olduğunu öyrən.",
-  "learner_action": "Mikrofonla salam verib qonağın haradan olduğunu soruşur, onun cavabından sonra özü haqqında deyir (2 növbə).",
-  "accepted": [
+  "goal": "Tanışlıq yazışmasında geri sualı (And you?) tanımaq: sual → cavab + geri sual axınında hansı suala cavab verilməyib.",
+  "screen": "R1",
+  "mode": "R1.cavabsiz",
+  "skill": "reading",
+  "situation_az": "Hostelin çatında iki yeni qonaq tanış olur.\nHansı suala hələ cavab verilməyib? Ona toxun.",
+  "learner_action": "Üç mesajı oxuyur, cavabsız qalan suala toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
    "Hi! Where are you from?",
-   "Hello! Where are you from?",
-   "Where are you from?",
-   "I'm from Azerbaijan. I'm Azerbaijani.",
-   "I'm Azerbaijani.",
-   "I'm from Azerbaijan."
+   "I'm from Georgia. I'm Georgian. And you?",
+   "Nice to meet you!"
   ],
-  "partner_lines": [
-   {
-    "role": "strangerF",
-    "text": "I'm Georgian. And you?",
-    "existing": true
-   },
-   {
-    "role": "strangerF",
-    "text": "Nice to meet you!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "1-ci növbə: sual düzdürsə qonaq deyir: “I'm Georgian. And you?”. 2-ci növbə: öyrənən özü haqqında deyir, qonaq bağlayır: “Nice to meet you!”. “Where you from?” → kind question; “I'm Azerbaijan.” → kind meaning. “Sorry?” deyilsə sətir 0.75 sürətlə təkrarlanır.",
+  "action_result": "Düz: 2-ci mesaj yanır, altında boş cavab yeri görünür. 1-ci mesaj seçilsə → kind meaning (“Bu suala cavab var: I'm from Georgia.”); 3-cü seçilsə → kind meaning (“Bu, sual deyil”).",
   "new_audio": [],
-  "visual": "mövcud: ChatTimeline, LiveChat, HoldToTalk, ResultPanel | yeni: DialogueRunner, növbə göstəricisi, U3 hostel fonu",
+  "visual": "mövcud: ChatThread (TaskScreens.tsx:161), PersonDot (NewTaskScreens.tsx:22), ResultPanel | yeni: cavabsız mesaj vurğusu (d2a_c16 ilə eyni)",
   "komek": [
-   "İpucu: Əvvəl salam ver və onun ölkəsini soruş.",
-   "İlk söz: Hi! Where",
-   "Nümunə və səs: Hi! Where are you from? (girl)"
+   "İpucu: And you? də sualdır. Ona kim cavab verib?",
+   "Hədəfləri azalt: 3-cü mesaj seçimdən çıxır.",
+   "Açar sözün mənası: And you? — Bəs sən?"
   ],
   "review_variant": {
-   "situation_az": "Qatarda yanında yeni sərnişin oturub.\nSöhbəti sən başlat, haradan olduğunu öyrən.",
-   "accepted": [
+   "situation_az": "Qatarın çatında iki sərnişin tanış olur.\nHansı suala hələ cavab verilməyib? Ona toxun.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
     "Hello! Where are you from?",
-    "Hi! Where are you from?",
-    "Where are you from?",
-    "I'm from Azerbaijan. I'm Azerbaijani.",
-    "I'm Azerbaijani.",
-    "I'm from Azerbaijan."
+    "I'm Russian. And you?",
+    "Oh, nice!"
    ],
-   "partner_lines": [
-    {
-     "role": "strangerF",
-     "text": "I'm Russian. And you?",
-     "existing": true
-    },
-    {
-     "role": "strangerF",
-     "text": "Nice to meet you!",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "yer (hostel → qatar), fakt (Georgian → Russian)"
+   "change": "yer (hostel → qatar), adam, fakt (Georgian → Russian)"
   },
-  "written_twin": {
-   "mode": "W1.ilk",
-   "situation_az": "Hostelin çatına yeni qonaq qoşulub.\nSalam yaz və onun haradan olduğunu soruş.",
-   "accepted": [
-    "Hi! Where are you from?",
-    "Hello! Where are you from?",
-    "Where are you from?"
-   ],
-   "shown_english": []
-  },
-  "reason": "Köhnə “Söhbəti sırala” hazır balonları sıralamaq idi. Söhbət üz-üzədir, ona görə Mini dialoq: öyrənən hər növbəni özü deyir. Danışıq payı artır, oxu azalır.",
-  "risk": "Mini dialoq hissədə 1-dir. Proxy limiti: 2 növbə = 2 sorğu (Q2). Yazılı əkiz Q1. Qonağın cavabı mövcud “I'm Georgian. And you?” faylıdır; köhnə uzun sətir (I'm from Georgia. I'm Georgian. And you?) səslənməyib, yeni səs lazım deyil."
+  "reason": "Köhnə “Söhbəti sırala” iki başqa adamın (G və tanış) söhbətini sıralamaq idi: öyrənən iştirakçı deyil, anlayır (kataloq §4: anlama → Oxu və et). Mapper Mini dialoq etmişdi; U3-də danışıq çox, oxu az olduğu üçün Oxu və et-ə qaytarıldı. Sıralamanın məğzi (sual → cavab + geri sual) cavabsız qalan geri sualı tapmaqla yoxlanır.",
+  "risk": "Haradan sualını soruşmaq danışıqda d1_c12 (Mini dialoq), d8_c04 və x_c02-də, millətini demək d3a_c09 və d3a_c15-də qalır. Cavabsız qalan rejimi qonşu gündə d2a_c16-da da var, məzmun fərqlidir. Təsadüfi düz 1/3. Cavabdan əvvəl səs yoxdur."
  },
  {
   "id": "u3d3b_c03",
@@ -589,8 +551,8 @@
   "screen": "S1",
   "mode": "S1.novbe",
   "skill": "speaking",
-  "situation_az": "Hostelin resepsiyasında bayraq oyunu: hər kəsin kartı var.\nQonaq öz kartını dedi. İndi sənin növbəndir.",
-  "learner_action": "Qonağın cümləsini dinləyir, öz kartındakı Almaniya bayrağına baxır və mikrofonla millətini deyir.",
+  "situation_az": "Tur qrupunda hər kəsin yaxasında bayraq nişanı var.\nBir qadın öz nişanını dedi. İndi sənin növbəndir.",
+  "learner_action": "Qadının cümləsini dinləyir, öz nişanındakı Almaniya bayrağına baxır və mikrofonla millətini deyir.",
   "accepted": [
    "I'm German.",
    "I am German.",
@@ -610,7 +572,7 @@
    }
   ],
   "shown_english": [],
-  "action_result": "Qonaq deyir: “Oh, nice!”, sənin bayrağın lövhəyə keçir. “I'm Germany.” → kind meaning; “I'm American.” → kind situation (kartında Almaniya var).",
+  "action_result": "Qadın deyir: “Oh, nice!”, sənin nişanın qrup siyahısına düşür. “I'm Germany.” → kind meaning; “I'm American.” → kind situation (nişanında Almaniya var).",
   "new_audio": [],
   "visual": "mövcud: SituationCard, HoldToTalk, VoiceOrb, ResultPanel | yeni: bayraq rol kartı (Almaniya, ABŞ)",
   "komek": [
@@ -619,7 +581,7 @@
    "Nümunə və səs: I'm German. (narrator)"
   ],
   "review_variant": {
-   "situation_az": "Dil klubunda bayraq oyunu davam edir.\nQonaq öz kartını dedi. İndi sənin növbəndir.",
+   "situation_az": "Hostelin həyətində bayraq oyunu oynayırsınız.\nQonaq öz kartını dedi. İndi sənin növbəndir.",
    "accepted": [
     "I'm American.",
     "I am American.",
@@ -638,7 +600,7 @@
     }
    ],
    "shown_english": [],
-   "change": "yer (hostel → klub), fakt (sənin kartın ABŞ, qonaq alman)"
+   "change": "yer (tur qrupu → hostel həyəti), fakt (sənin kartın ABŞ, qonaq alman)"
   },
   "written_twin": {
    "mode": "W1.cavab",
@@ -653,7 +615,7 @@
    ]
   },
   "reason": "Köhnə “Dinlə və təkrarla” idi. Növbə sənindir: başqasının başqa cümləsini eşidir, öz kartına görə deyir. Tələffüz (German) Kömək nümunəsində və P1-dədir.",
-  "risk": "Fərziyyə Q7, Q1, Q2. Rol oyunu: kartdakı ölkə öyrənənin həqiqi ölkəsi deyil. Yazılı əkizdə kart Almaniyadır (ekranda bayraq)."
+  "risk": "Fərziyyə Q7, Q1, Q2. Rol oyunu: kartdakı ölkə öyrənənin həqiqi ölkəsi deyil. Yazılı əkizdə kart Almaniyadır (ekranda bayraq). Yoxlayıcı: situasiya d2b_c09 ilə demək olar eyni idi (hosteldə bayraq oyunu), tur qrupuna keçdi."
  },
  {
   "id": "u3d3b_c14",
@@ -868,8 +830,8 @@
   "screen": "S1",
   "mode": "S1.novbe",
   "skill": "speaking",
-  "situation_az": "Hostelin mətbəxində bayraq oyunu: hər kəsin kartı var.\nQonaq öz kartını dedi. İndi sənin növbəndir.",
-  "learner_action": "Qonağın iki cümləsini dinləyir, öz kartındakı Fransa bayrağına baxır və mikrofonla ölkəni və milləti deyir.",
+  "situation_az": "Kursun ilk dərsində hər kəs kartındakı bayrağı təqdim edir.\nQonşu tələbə öz kartını dedi. İndi sənin növbəndir.",
+  "learner_action": "Qonşu tələbənin iki cümləsini dinləyir, öz kartındakı Fransa bayrağına baxır və mikrofonla ölkəni və milləti deyir.",
   "accepted": [
    "I'm from France. I'm French.",
    "Hi! I'm from France. I'm French.",
@@ -889,7 +851,7 @@
    }
   ],
   "shown_english": [],
-  "action_result": "Qonaq deyir: “Oh, nice!”. Yalnız “I'm from France.” deyilsə → Bir hissə qaldı (millətini də de). “I'm France.” → kind meaning; “I'm German.” → kind situation (kartında Fransa var).",
+  "action_result": "Tələbə deyir: “Oh, nice!”. Yalnız “I'm from France.” deyilsə → Bir hissə qaldı (millətini də de). “I'm France.” → kind meaning; “I'm German.” → kind situation (kartında Fransa var).",
   "new_audio": [],
   "visual": "mövcud: SituationCard, HoldToTalk, VoiceOrb, ResultPanel | yeni: bayraq rol kartı (Fransa, Almaniya)",
   "komek": [
@@ -932,7 +894,7 @@
    ]
   },
   "reason": "Köhnə “Sözü tamamla” mesaj deyil, üz-üzə təqdimatdakı boşluq idi (3 variant). Növbə sənindir: qonağın nümunəsindən öz kartına keçir, France ↔ French fərqini özü deyir. Danışıq payı artır.",
-  "risk": "Bacarıq oxudan danışığa keçir. Fərziyyə Q7, Q1, Q2. İki hissəli cavab: “Bir hissə qaldı” yalnız iki hissəli cavabda (kataloq S1). Yazılı əkizdə kart ABŞ-dır (ekranda bayraq)."
+  "risk": "Bacarıq oxudan danışığa keçir. Fərziyyə Q7, Q1, Q2. İki hissəli cavab: “Bir hissə qaldı” yalnız iki hissəli cavabda (kataloq S1). Yazılı əkizdə kart ABŞ-dır (ekranda bayraq). Yoxlayıcı: situasiya d2b_c09 ilə eyni idi (hostel mətbəxində bayraq oyunu), kursun ilk dərsinə keçdi."
  },
  {
   "id": "u3d3b_c17",

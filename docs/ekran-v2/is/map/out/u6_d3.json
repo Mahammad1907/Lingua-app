@@ -52,74 +52,52 @@
  },
  {
   "id": "u6d3_c05",
-  "goal": "Bir meyvənin nə olduğunu a/an ilə demək: “It's an orange.” (sait səsdən əvvəl an; It's orange — rəngdir).",
-  "screen": "S1",
-  "mode": "S1.sekil",
-  "skill": "speaking",
-  "situation_az": "İlora kağız torbaya bir meyvə qoydu. Tessa görmədi.\nSən torbaya baxdın. Tessa soruşur.",
-  "learner_action": "Torbadakı meyvənin şəklini yalnız özü görür və Tessaya səslə onun nə olduğunu deyir.",
-  "accepted": [
-   "It's an orange.",
-   "It is an orange.",
-   "An orange."
-  ],
+  "goal": "an orange (meyvə) ilə orange (rəng) fərqini oxuyaraq tutmaq: It's an orange. — bir meyvə; It's orange. — rəngdir.",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Tessa və İlora bazarda oyun oynayır.\nİlora kağız yazılar hazırlayıb, yazılar qarışıb.\nHər yazını oxu və düz şeyə yapışdır.",
+  "learner_action": "Üç yazını oxuyur və hər birini piştaxtadakı dörd şeydən birinə yapışdırır: portağal, alma, narıncı fincan, banan (banan boş qalır). Sonra Yoxla basır.",
+  "accepted": [],
   "partner_lines": [
-   {
-    "role": "friend",
-    "text": "What's this?",
-    "existing": true
-   },
    {
     "role": "friend",
     "text": "Oh, nice!",
     "existing": true
    }
   ],
-  "shown_english": [],
-  "action_result": "Tessa torbanı açır, portağalı görür və “Oh, nice!” deyir. “It's a orange.” → Səhv (kind article): sait səsdən əvvəl an. “It's orange.” → Səhv (kind article): bu, rəngdir, meyvə an orange-dir.",
+  "shown_english": [
+   "It's an orange.",
+   "It's orange.",
+   "It's an apple."
+  ],
+  "action_result": "Yazılar şeylərə yapışır, sonra Tessa “Oh, nice!” deyir (cavabdan sonra). “It's orange.” portağala qoyulsa: Səhv (kind article), izah “It's orange — narıncıdır (rəng). Meyvə: an orange”. “It's an orange.” fincana qoyulsa: eyni izah.",
   "new_audio": [],
-  "visual": "mövcud: PhotoCard (torba və içində portağal, yalnız öyrənənə), meyvə emojisi 🍊, HoldToTalk | yeni: “tərəf-müqabil görmür” kartı (kataloq §3.1)",
+  "visual": "mövcud: ScenePlaceBoard (NewTaskScreens.tsx:286), ResultPanel, meyvə emojiləri 🍊 🍎 🍌 | yeni: narıncı fincan ikonu, kağız yazı kartları (kodla)",
   "komek": [
-   "İpucu: Bir meyvədən danışırsan. Adı sait səslə başlayır: a, yoxsa an?",
-   "İlk söz: It's",
-   "Nümunə və səs: It's an orange. (girl, mövcud səs)"
+   "İpucu: Yazılardan biri meyvə haqqında deyil, rəng haqqındadır.",
+   "Hədəfləri azalt: banan çıxır.",
+   "Açar sözün mənası: orange — portağal; həm də narıncı rəng."
   ],
   "review_variant": {
-   "situation_az": "Ofisdə masanda bir meyvə var.\nLamir uzaqdadır, yaxşı görmür. O soruşur.",
-   "accepted": [
-    "It's an apple.",
-    "It is an apple.",
-    "An apple."
-   ],
+   "situation_az": "Ofisdə Lamir masaya kağız yazılar qoyub, yazılar qarışıb.\nHər yazını oxu və düz şeyə yapışdır.",
+   "accepted": [],
    "partner_lines": [
-    {
-     "role": "boy",
-     "text": "What's this?",
-     "existing": true
-    },
     {
      "role": "boy",
      "text": "OK! 😄",
      "existing": true
     }
    ],
-   "shown_english": [],
-   "change": "adam (Lamir), yer (ofis), fakt (alma)"
-  },
-  "written_twin": {
-   "mode": "W1.cavab",
-   "situation_az": "Lamirə bir meyvənin çox yaxın şəklini göndərdin.\nO yazır. Cavab ver.",
-   "accepted": [
-    "It's an apple.",
-    "It is an apple.",
-    "An apple."
-   ],
    "shown_english": [
-    "What's this?"
-   ]
+    "It's orange.",
+    "It's an apple.",
+    "It's an orange."
+   ],
+   "change": "adam və yer (Lamir, ofis), fakt (narıncı şey qovluqdur, yayındırıcı limondur), yazıların sırası dəyişib"
   },
-  "reason": "Köhnə “Söhbəti tamamla” 3 variantdan seçim idi. Söhbət üz-üzədir → Danış. Şəkildən de rejimində meyvəni yalnız öyrənən görür: real məlumat boşluğu var, cümləni (a/an ilə) özü qurur.",
-  "risk": "Bacarıq oxudan danışığa keçir (U6-da oxu azalmalıdır, §8). Qısa “An orange.” də qəbul olunur (an saxlanılır). Proxy olmadan nəticə Yoxlanmadı ola bilər, yazılı yol var. fərziyyə Q1 (yazılı əkiz)."
+  "reason": "Köhnə “Söhbəti tamamla” İloranın cavabında boşluq seçimi idi (danışan İlora, öyrənən anlayırdı). Kataloq §4: anlama, yalnız mətn → Oxu və et. U6 balansı: danışıq hədəfdən yuxarı, oxu aşağı idi. Köhnə tələ (It's orange — rəng) indi yayındırıcı şeydir: öyrənən an-ın mənasını oxuyaraq ayırır.",
+  "risk": "a/an forması burada istehsal olunmur, yalnız oxunur; istehsal pool b6_d3_p2 (S1.sekil, an apple) və b6_d3_p3 (W1.iki) tapşırıqlarında qalır. Eyni gündə c09 da Oxu və et-dir, rejim fərqlidir (Cavabsız qalan). Təsadüfi düz 1/24. Cavabdan əvvəl səs yoxdur, yeni səs 0."
  },
  {
   "id": "u6d3_c06",

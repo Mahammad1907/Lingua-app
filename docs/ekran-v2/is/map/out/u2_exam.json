@@ -304,13 +304,7 @@
    "My email is ali.aliyev@mail.com.",
    "It's nigar@mail.com."
   ],
-  "partner_lines": [
-   {
-    "role": "girl",
-    "text": "Hi! What's your email?",
-    "existing": true
-   }
-  ],
+  "partner_lines": [],
   "shown_english": [
    "Hi! What's your email?"
   ],
@@ -319,7 +313,7 @@
   "visual": "mövcud: ChatTimeline, Field | yeni: yoxdur",
   "komek": [],
   "reason": "Köhnə 'Mesaj yaz' artıq mesaj kanalında sərbəst yazıdır; Yaz → Cavab yaz eyni məqsədi saxlayır.",
-  "risk": "Pattern istənilən düzgün ünvanı qəbul edir (həqiqi və ya uydurma). Mesaj kanalında İlora səsi işlənmir (check-written-quotes); sətir yalnız mətndir."
+  "risk": "Pattern istənilən düzgün ünvanı qəbul edir (həqiqi və ya uydurma). Mesaj kanalıdır: sətir yalnız mətndir, səsləndirilmir (köhnə girl səsi adsız iş yoldaşı üçün işlənmir, səs = kimlik)."
  },
  {
   "id": "u2x_c12",
@@ -451,7 +445,7 @@
   "screen": "R1",
   "mode": "R1.son",
   "skill": "reading",
-  "situation_az": "Lamir kursun qeydiyyatçısına nömrəsini yazır.\nÇatı oxu. Siyahıda Lamirin son nömrəsinə toxun.",
+  "situation_az": "Yeni tələbə kursun qeydiyyatçısına nömrəsini yazır.\nÇatı oxu. Siyahıda onun son nömrəsinə toxun.",
   "learner_action": "Dörd mesajı oxuyur, kontakt siyahısındakı 3 nömrədən birinə toxunur, Yoxla basır.",
   "accepted": [],
   "partner_lines": [],
@@ -464,11 +458,11 @@
    "050 221 48 63",
    "050 212 48 63"
   ],
-  "action_result": "Seçilən nömrə Lamirin kontaktına yazılır, yaşıl işarə çıxır. 050 221 48 36 seçilsə: “Lamir nömrəni düzəltdi — son nömrəyə bax” (kind meaning).",
+  "action_result": "Seçilən nömrə tələbənin kontaktına yazılır, yaşıl işarə çıxır. 050 221 48 36 seçilsə: “Tələbə nömrəni düzəltdi — son nömrəyə bax” (kind meaning).",
   "new_audio": [],
   "visual": "mövcud: ChatThread | yeni: kontakt siyahısı kartı (kodla)",
   "komek": [],
   "reason": "Köhnə 'Söhbəti sırala' (səssiz 4 balon) sıralama tapşırığı idi. Söhbətin axınını (düzəliş, yoxlama, təsdiq) oxuyub son nəticəni tapmaq eyni məqsədi hərəkətlə yoxlayır; söhbət mesaj kanalına keçir.",
-  "risk": "R1-də cavabdan əvvəl səs yoxdur; Lamir sətri yalnız mətndir, səsləndirilmir (yeni səs lazım deyil). İlk nömrə hədəflərdədir (Son vəziyyət qaydası)."
+  "risk": "R1-də cavabdan əvvəl səs yoxdur; sətirlər yalnız mətndir. Lamir yox, adsız tələbə: d8_c14-də Lamirin nömrəsi başqadır (kanon). İlk nömrə hədəflərdədir (Son vəziyyət qaydası)."
  }
 ]

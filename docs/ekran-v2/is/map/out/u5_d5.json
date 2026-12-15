@@ -1,899 +1,836 @@
 [
- {
-  "id": "u5d5_c03",
-  "goal": "Əşyanın adını və rəngini birlikdə eşidib tanımaq: It's a bag. It's black.",
-  "screen": "L1",
-  "mode": "L1.tap",
-  "skill": "listening",
-  "situation_az": "Kafenin itmiş əşyalar rəfi.\nİşçi qadın bir əşya götürüb deyir.\nDinlə və rəfdə həmin əşyaya toxun.",
-  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuzdur), rəfdəki 4 əşyadan birinə toxunur və Yoxla basır.",
-  "accepted": [],
-  "partner_lines": [
-   {
-    "role": "strangerF",
-    "text": "It's a bag. It's black.",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Seçilən əşya işıqlanır, transkript açılır. Qara fincan → kind hearing (səsdə cup yox, bag var). Ağ çanta → kind hearing (rəng black). Ağ fincan → kind hearing.",
-  "new_audio": [],
-  "visual": "mövcud: DrawnScene shelf (cup/bag, black/white rəngləri koddadır, u5d5_c06), ResultPanel | yeni: rəfdə 4-cü yer — qara çanta (kodla)",
-  "komek": [
-   "İpucu: İki şeyə qulaq as: əşyanın adı və rəngi.",
-   "Hədəfləri azalt: 4 əşyadan 2-si qalır.",
-   "Mətni göstər: transkript açılır."
-  ],
-  "review_variant": {
-   "situation_az": "Ofisdə iş yoldaşın masadan bir əşya götürür.\nDinlə və masada həmin əşyaya toxun.",
-   "accepted": [],
-   "partner_lines": [
-    {
-     "role": "strangerF",
-     "text": "It's a cup. It's black.",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "yer (kafe → ofis), fakt (çanta → fincan)"
-  },
-  "reason": "Köhnə tapşırıq 3 azərbaycanca variantdan seçim idi (Duolingo tipli). Dinləmə qalır, amma variant siyahısı yerinə rəfdə əşyaya toxunur: həm əşya, həm rəng ayrılmalıdır.",
-  "risk": "Köhnə tapşırıqda Tessanın sətri strangerF səsində idi; səs = kimlik üçün danışan adsız kafe işçisidir (mövcud strangerF səsi). Ağ rəng yalnız şəkildədir, ingiliscə deyilmir. 4 hədəf, təsadüfi tapma 1/4."
- },
- {
-  "id": "u5d5_c05",
-  "goal": "What color is it? sualına rəngi tək işlətməklə cavab vermək: It's black. (a və color olmadan).",
-  "screen": "S1",
-  "mode": "S1.cavab",
-  "skill": "speaking",
-  "situation_az": "Kafedəsən, fincanın əlindədir (şəkildə).\nİlora fincana baxıb səndən soruşur.\nCavab ver.",
-  "learner_action": "İloranın sualını dinləyir, mikrofonu basıb fincanının rəngini deyir (və ya “Yazaraq cavab ver”).",
-  "accepted": [
-   "It's black.",
-   "It is black.",
-   "Black.",
-   "My cup is black.",
-   "It's black, Ilora."
-  ],
-  "partner_lines": [
-   {
-    "role": "girl",
-    "text": "What color is it?",
-    "existing": true
-   },
-   {
-    "role": "girl",
-    "text": "Oh, nice!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "İlora gülümsəyir: “Oh, nice!”. “It's a black.” → kind article; “It's black color.” → kind literal; “It black.” → kind be.",
-  "new_audio": [],
-  "visual": "mövcud: SituationTalk, PhotoCard, HoldToTalk, ResultPanel | yeni: əldə qara fincan şəkli (DrawnScene cup item, kodla)",
-  "komek": [
-   "İpucu: Rəngin adı tək işlənir: a və color lazım deyil.",
-   "İlk söz: It's",
-   "Nümunə və səs: It's black. (friend səsi var)"
-  ],
-  "review_variant": {
-   "situation_az": "Ofisdə çantan masadadır (şəkildə).\nLamir çantaya baxıb soruşur. Cavab ver.",
-   "accepted": [
-    "It's red.",
-    "It is red.",
-    "Red.",
-    "My bag is red."
-   ],
-   "partner_lines": [
-    {
-     "role": "boy",
-     "text": "What color is it?",
-     "existing": true
+  {
+    "id": "u5d5_c03",
+    "goal": "Əşyanın adını və rəngini birlikdə eşidib tanımaq: It's a bag. It's black.",
+    "screen": "L1",
+    "mode": "L1.tap",
+    "skill": "listening",
+    "situation_az": "Kafenin itmiş əşyalar rəfi.\nİşçi qadın bir əşya götürüb deyir.\nDinlə və rəfdə həmin əşyaya toxun.",
+    "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuzdur), rəfdəki 4 əşyadan birinə toxunur və Yoxla basır.",
+    "accepted": [],
+    "partner_lines": [
+      {
+        "role": "strangerF",
+        "text": "It's a bag. It's black.",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "action_result": "Seçilən əşya işıqlanır, transkript açılır. Qara fincan → kind hearing (səsdə cup yox, bag var). Ağ çanta → kind hearing (rəng black). Ağ fincan → kind hearing.",
+    "new_audio": [],
+    "visual": "mövcud: DrawnScene shelf (cup/bag, black/white rəngləri koddadır, u5d5_c06), ResultPanel | yeni: rəfdə 4-cü yer — qara çanta (kodla)",
+    "komek": [
+      "İpucu: İki şeyə qulaq as: əşyanın adı və rəngi.",
+      "Hədəfləri azalt: 4 əşyadan 2-si qalır.",
+      "Mətni göstər: transkript açılır."
+    ],
+    "review_variant": {
+      "situation_az": "Ofisdə iş yoldaşın masadan bir əşya götürür.\nDinlə və masada həmin əşyaya toxun.",
+      "accepted": [],
+      "partner_lines": [
+        {
+          "role": "strangerF",
+          "text": "It's a cup. It's black.",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "yer (kafe → ofis), fakt (çanta → fincan)"
     },
-    {
-     "role": "boy",
-     "text": "Oh, OK!",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (İlora → Lamir), yer (kafe → ofis), fakt (qara fincan → qırmızı çanta)"
+    "reason": "Köhnə tapşırıq 3 azərbaycanca variantdan seçim idi (Duolingo tipli). Dinləmə qalır, amma variant siyahısı yerinə rəfdə əşyaya toxunur: həm əşya, həm rəng ayrılmalıdır.",
+    "risk": "Köhnə tapşırıqda Tessanın sətri strangerF səsində idi; səs = kimlik üçün danışan adsız kafe işçisidir (mövcud strangerF səsi). Ağ rəng yalnız şəkildədir, ingiliscə deyilmir. 4 hədəf, təsadüfi tapma 1/4."
   },
-  "written_twin": {
-   "mode": "W1.cavab",
-   "situation_az": "Fincanını kafedə unutmusan (şəkildə).\nİlora onu tapıb sənə yazır. Cavab yaz.",
-   "accepted": [
-    "It's black.",
-    "It is black.",
-    "Black.",
-    "My cup is black."
-   ],
-   "shown_english": [
-    "Hi! I have your cup! What color is it?"
-   ]
-  },
-  "reason": "Köhnə “Söhbəti tamamla” 3 variantdan boşluq doldurmaq idi (qadağan). Üz-üzə sual → Danış, Cavab ver: öyrənən It's black. cümləsini özü qurur, a/color səhvi variantlarla tutulur.",
-  "risk": "Oxu → danışıq. Köhnə söhbətdə İlora Tessadan soruşurdu; burada öyrənəndən soruşur (girl səsi var). Fincanın rəngi yalnız şəkildədir. Fərziyyə Q1 (yazılı əkiz)."
- },
- {
-  "id": "u5d5_c06",
-  "goal": "My bag is white. cümləsini oxuyub əşyanı və rəngi tanımaq (yeni söz white).",
-  "screen": "R1",
-  "mode": "R1.hara",
-  "skill": "reading",
-  "situation_az": "Tessa çantasını kafedə unudub, sənə yazır.\nMesajı oxu və rəfdə onun çantasına toxun.",
-  "learner_action": "Tessanın 2 qısa mesajını oxuyur, rəfdəki 4 əşyadan birinə toxunur və Yoxla basır.",
-  "accepted": [],
-  "partner_lines": [],
-  "shown_english": [
-   "Where's my bag?",
-   "My bag is white."
-  ],
-  "action_result": "Ağ çanta işıqlanır, Tessa mətnlə “Thanks!” yazır (səs yoxdur). Ağ fincan → kind meaning (cup yox, bag); qara çanta → kind meaning (rəng white).",
-  "new_audio": [],
-  "visual": "mövcud: DrawnScene shelf (qara fincan, ağ fincan, ağ çanta — u5d5_c06), ChatThread, ResultPanel | yeni: rəfdə qara çanta (kodla, c03 ilə ortaq)",
-  "komek": [
-   "İpucu: Mesajda iki şey var: əşya və rəng.",
-   "Hədəfləri azalt: 4 əşyadan 2-si qalır.",
-   "Açar sözün mənası: white — ağ."
-  ],
-  "review_variant": {
-   "situation_az": "Ofis çatında iş yoldaşın yazır.\nMesajı oxu və masada onun əşyasına toxun.",
-   "accepted": [],
-   "partner_lines": [],
-   "shown_english": [
-    "Where's my cup?",
-    "My cup is red."
-   ],
-   "change": "adam (Tessa → iş yoldaşı), yer (kafe → ofis), fakt (ağ çanta → qırmızı fincan)"
-  },
-  "reason": "Köhnə “Səhnədə tap”da cümlə situasiyada sitat idi və səsi vardı. Mesaj kanalı → Oxu və et, Hara/hansı: cavabdan əvvəl səs yoxdur, oxu bacarığı qalır, variant siyahısı yox, rəfdə toxunma var.",
-  "risk": "Tessanın çantası: ağ (u5d5_c06) və ya qəhvəyi (b5_d5_p3) — kanon gözləyir (fərziyyə Q5): bu tapşırığın faktı (ağ) dəyişmir. Köhnə strangerF səsi işlənmir (oxu ekranında cavabdan əvvəl səs olmur)."
- },
- {
-  "id": "u5d5_c07",
-  "goal": "Is this your umbrella? sualına inkarla cavab verib öz əşyanın rəngini demək: No, it isn't. My umbrella is (rəng).",
-  "screen": "W1",
-  "mode": "W1.cavab",
-  "skill": "writing",
-  "situation_az": "Tessa rəfdəki çətirin şəklini göndərib soruşur.\nSənin çətirin yanda, kiçik şəkildədir.\nCavab yaz.",
-  "learner_action": "Tessanın şəkilli mesajını oxuyur, iki çətiri müqayisə edir və klaviatura ilə iki hissəli cavab yazıb göndərir.",
-  "accepted": [
-   "No, it isn't. My umbrella is white.",
-   "No, it is not. My umbrella is white.",
-   "No. My umbrella is white.",
-   "No, my umbrella is white.",
-   "No, it isn't. My umbrella is white!"
-  ],
-  "partner_lines": [],
-  "shown_english": [
-   "Is this your umbrella?"
-  ],
-  "action_result": "Mesaj gedir, Tessa mətnlə “Oh, OK!” yazır. “Yes, it is.” → kind situation (şəkildəki qaradır); “My umbrella is black.” → kind situation; yalnız “No, it isn't.” → Bir hissə qaldı (rəngini yaz); “My umbrella white.” → kind be.",
-  "new_audio": [],
-  "visual": "mövcud: ChatTimeline, PhotoCard, Field, ResultPanel | yeni: şəkil — rəfdə qara çətir; kiçik kart — öyrənənin ağ çətiri (kodla)",
-  "komek": [
-   "İpucu: Şəkildəki çətir səninki deyil: əvvəl “yox”, sonra öz çətirinin rəngi.",
-   "İlk söz: No",
-   "Nümunə: No, it isn't. My umbrella is white. (yalnız mətn)"
-  ],
-  "review_variant": {
-   "situation_az": "Lamir ofisdəki fincanın şəklini göndərib soruşur.\nSənin fincanın yanda, kiçik şəkildədir.\nCavab yaz.",
-   "accepted": [
-    "No, it isn't. My cup is red.",
-    "No, it is not. My cup is red.",
-    "No. My cup is red.",
-    "No, my cup is red."
-   ],
-   "partner_lines": [],
-   "shown_english": [
-    "Is this your cup?"
-   ],
-   "change": "adam (Tessa → Lamir), yer (kafe → ofis), fakt (qara çətir/ağ → ağ fincan/qırmızı)"
-  },
-  "reason": "Köhnə “Cavabı seç” 3 ingiliscə cümlədən seçim idi (qadağan). Şəkilli mesaj → Yaz, Cavab yaz: polyarlıq (No) və öz rəngini yazmaq qalır, iki hissəli cavab.",
-  "risk": "Oxu → yazı. Köhnə tapşırıqda İloranın çətiri (qırmızı) idi; öyrənən İlora ola bilmədiyi üçün öz çətiri (ağ) götürülüb — İloranın qırmızı çətiri c09 review, c23 və c26-da qalır, yeni kanon faktı yaranmır. W1 üçün Bir hissə qaldı genişlənməlidir (isMissingPart)."
- },
- {
-  "id": "u5d5_c08",
-  "goal": "Rəngi soruşmaq: What color is it? / What color is your phone?",
-  "screen": "S2",
-  "mode": "S2.sec",
-  "skill": "speaking",
-  "situation_az": "Kafedə bir qadın telefonunu axtarır.\nRəfdə 3 telefon var, yalnız rəngləri fərqlidir.\nSoruş və telefonunu ona ver.",
-  "learner_action": "Qadının sözünü dinləyir, səslə sual verir, cavabı dinləyib həmin telefonu qadına verir.",
-  "accepted": [
-   "What color is it?",
-   "What color is your phone?",
-   "Excuse me, what color is it?",
-   "Excuse me, what color is your phone?"
-  ],
-  "partner_lines": [
-   {
-    "role": "strangerF",
-    "text": "Where's my phone?",
-    "existing": true
-   },
-   {
-    "role": "strangerF",
-    "text": "It's white!",
-    "existing": true
-   },
-   {
-    "role": "strangerF",
-    "text": "It's black!",
-    "existing": true
-   },
-   {
-    "role": "strangerF",
-    "text": "Oh, thanks!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Danışıq nəticəsi sual anında yazılır. Qadın sirr variantından rəngi deyir (mətn gizli), öyrənən həmin telefonu ona verir; transkript açılır, “Oh, thanks!”. “What color it is?” → kind question; “What's this?” → kind question (başqa məlumat).",
-  "new_audio": [],
-  "visual": "mövcud: HoldToTalk, DrawnScene shelf, PersonDot, ResultPanel | yeni: rəfdə 3 telefon (qara, ağ, qırmızı) kodla; gizli kart skeleti (ActEngine)",
-  "komek": [
-   "İpucu: Sual “hansı rəng” ilə başlayır, sonra is və it.",
-   "İlk söz: What",
-   "Nümunə və səs: What color is it? (strangerF səsi var)"
-  ],
-  "review_variant": {
-   "situation_az": "Ofisdə bir qadın çantasını axtarır.\nMasada 3 çanta var, yalnız rəngləri fərqlidir.\nSoruş və çantasını ona ver.",
-   "accepted": [
-    "What color is it?",
-    "What color is your bag?",
-    "Excuse me, what color is it?",
-    "Excuse me, what color is your bag?"
-   ],
-   "partner_lines": [
-    {
-     "role": "strangerF",
-     "text": "Where's my bag?",
-     "existing": true
+  {
+    "id": "u5d5_c05",
+    "goal": "What color is it? sualına rəngi tək işlətməklə cavab vermək: It's black. (a və color olmadan).",
+    "screen": "S1",
+    "mode": "S1.cavab",
+    "skill": "speaking",
+    "situation_az": "Kafedəsən, fincanın əlindədir (şəkildə).\nİlora fincana baxıb səndən soruşur.\nCavab ver.",
+    "learner_action": "İloranın sualını dinləyir, mikrofonu basıb fincanının rəngini deyir (və ya “Yazaraq cavab ver”).",
+    "accepted": [
+      "It's black.",
+      "It is black.",
+      "Black.",
+      "My cup is black.",
+      "It's black, Ilora."
+    ],
+    "partner_lines": [
+      {
+        "role": "girl",
+        "text": "What color is it?",
+        "existing": true
+      },
+      {
+        "role": "girl",
+        "text": "Oh, nice!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "action_result": "İlora gülümsəyir: “Oh, nice!”. “It's a black.” → kind article; “It's black color.” → kind literal; “It black.” → kind be.",
+    "new_audio": [],
+    "visual": "mövcud: SituationTalk, PhotoCard, HoldToTalk, ResultPanel | yeni: əldə qara fincan şəkli (DrawnScene cup item, kodla)",
+    "komek": [
+      "İpucu: Rəngin adı tək işlənir: a və color lazım deyil.",
+      "İlk söz: It's",
+      "Nümunə və səs: It's black. (friend səsi var)"
+    ],
+    "review_variant": {
+      "situation_az": "Ofisdə çantan masadadır (şəkildə).\nLamir çantaya baxıb soruşur. Cavab ver.",
+      "accepted": [
+        "It's red.",
+        "It is red.",
+        "Red.",
+        "My bag is red."
+      ],
+      "partner_lines": [
+        {
+          "role": "boy",
+          "text": "What color is it?",
+          "existing": true
+        },
+        {
+          "role": "boy",
+          "text": "Oh, OK!",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "adam (İlora → Lamir), yer (kafe → ofis), fakt (qara fincan → qırmızı çanta)"
     },
-    {
-     "role": "strangerF",
-     "text": "My bag is black.",
-     "existing": true
+    "written_twin": {
+      "mode": "W1.cavab",
+      "situation_az": "Fincanını kafedə unutmusan (şəkildə).\nİlora onu tapıb sənə yazır. Cavab yaz.",
+      "accepted": [
+        "It's black.",
+        "It is black.",
+        "Black.",
+        "My cup is black."
+      ],
+      "shown_english": [
+        "Hi! I have your cup! What color is it?"
+      ]
     },
-    {
-     "role": "strangerF",
-     "text": "My bag is white.",
-     "existing": true
+    "reason": "Köhnə “Söhbəti tamamla” 3 variantdan boşluq doldurmaq idi (qadağan). Üz-üzə sual → Danış, Cavab ver: öyrənən It's black. cümləsini özü qurur, a/color səhvi variantlarla tutulur.",
+    "risk": "Oxu → danışıq. Köhnə söhbətdə İlora Tessadan soruşurdu; burada öyrənəndən soruşur (girl səsi var). Fincanın rəngi yalnız şəkildədir. Fərziyyə Q1 (yazılı əkiz)."
+  },
+  {
+    "id": "u5d5_c06",
+    "goal": "My bag is white. cümləsini oxuyub əşyanı və rəngi tanımaq (yeni söz white).",
+    "screen": "R1",
+    "mode": "R1.hara",
+    "skill": "reading",
+    "situation_az": "Tessa çantasını kafedə unudub, sənə yazır.\nMesajı oxu və rəfdə onun çantasına toxun.",
+    "learner_action": "Tessanın 2 qısa mesajını oxuyur, rəfdəki 4 əşyadan birinə toxunur və Yoxla basır.",
+    "accepted": [],
+    "partner_lines": [],
+    "shown_english": [
+      "Where's my bag?",
+      "My bag is white."
+    ],
+    "action_result": "Ağ çanta işıqlanır, Tessa mətnlə “Thanks!” yazır (səs yoxdur). Ağ fincan → kind meaning (cup yox, bag); qara çanta → kind meaning (rəng white).",
+    "new_audio": [],
+    "visual": "mövcud: DrawnScene shelf (qara fincan, ağ fincan, ağ çanta — u5d5_c06), ChatThread, ResultPanel | yeni: rəfdə qara çanta (kodla, c03 ilə ortaq)",
+    "komek": [
+      "İpucu: Mesajda iki şey var: əşya və rəng.",
+      "Hədəfləri azalt: 4 əşyadan 2-si qalır.",
+      "Açar sözün mənası: white — ağ."
+    ],
+    "review_variant": {
+      "situation_az": "Ofis çatında iş yoldaşın yazır.\nMesajı oxu və masada onun əşyasına toxun.",
+      "accepted": [],
+      "partner_lines": [],
+      "shown_english": [
+        "Where's my cup?",
+        "My cup is red."
+      ],
+      "change": "adam (Tessa → iş yoldaşı), yer (kafe → ofis), fakt (ağ çanta → qırmızı fincan)"
     },
-    {
-     "role": "strangerF",
-     "text": "Oh, thanks!",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "yer (kafe → ofis), fakt (telefon → çanta), başqa sirr siyahısı"
+    "reason": "Köhnə “Səhnədə tap”da cümlə situasiyada sitat idi və səsi vardı. Mesaj kanalı → Oxu və et, Hara/hansı: cavabdan əvvəl səs yoxdur, oxu bacarığı qalır, variant siyahısı yox, rəfdə toxunma var.",
+    "risk": "Tessanın çantası: ağ (u5d5_c06) və ya qəhvəyi (b5_d5_p3) — kanon gözləyir (fərziyyə Q5): bu tapşırığın faktı (ağ) dəyişmir. Köhnə strangerF səsi işlənmir (oxu ekranında cavabdan əvvəl səs olmur)."
   },
-  "written_twin": {
-   "mode": "W1.cavab",
-   "situation_az": "İlora çantasını kafedə unudub, sən kafedəsən.\nRəfdə rəngləri fərqli çantalar var.\nİlora yazır. Cavab yaz.",
-   "accepted": [
-    "What color is it?",
-    "What color is your bag?"
-   ],
-   "shown_english": [
-    "Where's my bag?"
-   ]
-  },
-  "reason": "Köhnə “Səslə soruş”da sualdan sonra iş yox idi. Soruş və et, Soruş və seç: rəng sualdan əvvəl ekranda yoxdur, cavabla düz telefonu seçir — real məlumat boşluğu.",
-  "risk": "Köhnə tapşırıqda soruşulan Tessa idi, amma cavab strangerF səsində idi; friend səsində “It's white!” yoxdur. Ona görə adsız qadın (strangerF) götürülüb, sirr variantları (white/black) dəyişə bilir (fərziyyə Q8), yeni səs 0. Fərziyyə Q1 (yazılı əkiz)."
- },
- {
-  "id": "u5d5_c09",
-  "goal": "Qısa söhbətin sırasını anlamaq: Is this your bag? — No, it isn't. — What color is it? — It's red.",
-  "screen": "L1",
-  "mode": "L1.tap",
-  "skill": "listening",
-  "situation_az": "Kafe işçisi rəfdən bir çanta götürüb İloraya göstərir.\nSöhbəti dinlə və İloranın çantasına toxun.",
-  "learner_action": "4 sətirlik söhbəti dinləyir (təkrar və Yavaş pulsuzdur), rəfdəki 4 əşyadan birinə toxunur və Yoxla basır.",
-  "accepted": [],
-  "partner_lines": [
-   {
-    "role": "strangerF",
-    "text": "Is this your bag?",
-    "existing": true
-   },
-   {
-    "role": "girl",
-    "text": "No, it isn't.",
-    "existing": true
-   },
-   {
-    "role": "strangerF",
-    "text": "What color is it?",
-    "existing": true
-   },
-   {
-    "role": "girl",
-    "text": "It's red.",
-    "existing": true
-   },
-   {
-    "role": "girl",
-    "text": "Oh, thanks!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Qırmızı çanta İloraya keçir, transkript açılır, İlora: “Oh, thanks!”. İşçinin əlindəki qara çanta → kind hearing (No, it isn't); qırmızı fincan → kind hearing (bag).",
-  "new_audio": [],
-  "visual": "mövcud: DrawnScene shelf, PersonDot, AudioPanel, ResultPanel | yeni: rəfdə qırmızı çanta və qırmızı fincan, işçinin əlində qara çanta (kodla)",
-  "komek": [
-   "İpucu: Əvvəl “sənindir?” sualı, sonra rəng sualı gəlir. Son cavaba qulaq as.",
-   "Hədəfləri azalt: 4 əşyadan 2-si qalır.",
-   "Mətni göstər: transkript açılır."
-  ],
-  "review_variant": {
-   "situation_az": "Kafe işçisi rəfdən bir çətir götürüb İloraya göstərir.\nDinlə və İloranın çətirinə toxun.",
-   "accepted": [],
-   "partner_lines": [
-    {
-     "role": "strangerF",
-     "text": "Is this your umbrella?",
-     "existing": true
+  {
+    "id": "u5d5_c07",
+    "goal": "Is this your umbrella? sualına inkarla cavab verib öz əşyanın rəngini demək: No, it isn't. My umbrella is (rəng).",
+    "screen": "W1",
+    "mode": "W1.cavab",
+    "skill": "writing",
+    "situation_az": "Tessa rəfdəki çətirin şəklini göndərib soruşur.\nSənin çətirin yanda, kiçik şəkildədir.\nCavab yaz.",
+    "learner_action": "Tessanın şəkilli mesajını oxuyur, iki çətiri müqayisə edir və klaviatura ilə iki hissəli cavab yazıb göndərir.",
+    "accepted": [
+      "No, it isn't. My umbrella is white.",
+      "No, it is not. My umbrella is white.",
+      "No. My umbrella is white.",
+      "No, my umbrella is white.",
+      "No, it isn't. My umbrella is white!"
+    ],
+    "partner_lines": [],
+    "shown_english": [
+      "Is this your umbrella?"
+    ],
+    "action_result": "Mesaj gedir, Tessa mətnlə “Oh, OK!” yazır. “Yes, it is.” → kind situation (şəkildəki qaradır); “My umbrella is black.” → kind situation; yalnız “No, it isn't.” → Bir hissə qaldı (rəngini yaz); “My umbrella white.” → kind be.",
+    "new_audio": [],
+    "visual": "mövcud: ChatTimeline, PhotoCard, Field, ResultPanel | yeni: şəkil — rəfdə qara çətir; kiçik kart — öyrənənin ağ çətiri (kodla)",
+    "komek": [
+      "İpucu: İki şəkli müqayisə et: bu çətir səninkidirmi? Əvvəl suala cavab ver, sonra öz çətirinin rəngini yaz.",
+      "İlk söz: No",
+      "Nümunə: No, it isn't. My umbrella is white. (yalnız mətn)"
+    ],
+    "review_variant": {
+      "situation_az": "Lamir ofisdəki fincanın şəklini göndərib soruşur.\nSənin fincanın yanda, kiçik şəkildədir.\nCavab yaz.",
+      "accepted": [
+        "No, it isn't. My cup is red.",
+        "No, it is not. My cup is red.",
+        "No. My cup is red.",
+        "No, my cup is red."
+      ],
+      "partner_lines": [],
+      "shown_english": [
+        "Is this your cup?"
+      ],
+      "change": "adam (Tessa → Lamir), yer (kafe → ofis), fakt (qara çətir/ağ → ağ fincan/qırmızı)"
     },
-    {
-     "role": "girl",
-     "text": "No, it isn't. My umbrella is red.",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "fakt (çanta → çətir)"
+    "reason": "Köhnə “Cavabı seç” 3 ingiliscə cümlədən seçim idi (qadağan). Şəkilli mesaj → Yaz, Cavab yaz: polyarlıq (No) və öz rəngini yazmaq qalır, iki hissəli cavab.",
+    "risk": "Oxu → yazı. Köhnə tapşırıqda İloranın çətiri (qırmızı) idi; öyrənən İlora ola bilmədiyi üçün öz çətiri (ağ) götürülüb — İloranın qırmızı çətiri c09 review, c23 və c26-da qalır, yeni kanon faktı yaranmır. W1 üçün Bir hissə qaldı genişlənməlidir (isMissingPart)."
   },
-  "reason": "Köhnə “Söhbəti sırala” balonları sıraya düzmək idi (Duolingo tipli). Dinlə və et: söhbətin ardıcıllığını (sənindir? → yox → hansı rəng? → rəng) eşidib nəticəsinə görə hərəkət edir.",
-  "risk": "Oxu → dinləmə. İloranın çantası qırmızıdır (u5d5_c05 review ilə uyğun); İloranın fincanı mavidir (c24), ona görə fincan yox, çanta seçilib. Bütün sətirlər mövcuddur."
- },
- {
-  "id": "u5d5_c10",
-  "goal": "Mesajda əşyanın rəngini yazmaq: It's white. (a və color olmadan).",
-  "screen": "W1",
-  "mode": "W1.cavab",
-  "skill": "writing",
-  "situation_az": "Dünən fincanını kafedə unutmusan (şəkildə).\nLamir sənə yazır. Cavab yaz.",
-  "learner_action": "Lamirin mesajını oxuyur və klaviatura ilə fincanının rəngini yazıb göndərir (kafel yoxdur).",
-  "accepted": [
-   "It's white.",
-   "It is white.",
-   "It's white!",
-   "White.",
-   "My cup is white.",
-   "It's white, Lamir."
-  ],
-  "partner_lines": [],
-  "shown_english": [
-   "Hi! I have your cup! What color is it?"
-  ],
-  "action_result": "Mesaj gedir, Lamir mətnlə “OK! Thanks!” yazır. “It's a white.” → kind article; “It's white color.” → kind literal; “It white.” → kind be; başqa rəng → kind situation.",
-  "new_audio": [],
-  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: kiçik şəkil — ağ fincan (kodla)",
-  "komek": [
-   "İpucu: Rəngin adı tək: əvvəl It's, sonra rəng.",
-   "İlk söz: It's",
-   "Nümunə və səs: It's white. (strangerF səsi var)"
-  ],
-  "review_variant": {
-   "situation_az": "Çantanı ofisdə unutmusan (şəkildə).\nTessa sənə yazır. Cavab yaz.",
-   "accepted": [
-    "It's red.",
-    "It is red.",
-    "It's red!",
-    "Red.",
-    "My bag is red."
-   ],
-   "partner_lines": [],
-   "shown_english": [
-    "Hi! I have your bag! What color is it?"
-   ],
-   "change": "adam (Lamir → Tessa), yer (kafe → ofis), fakt (ağ fincan → qırmızı çanta)"
-  },
-  "reason": "Köhnə tapşırıq söz kafelləri ilə qurulurdu. Mesaj kanalı qalır → Yaz, Cavab yaz, kafelsiz.",
-  "risk": "Köhnə tiles ([It's, white, a, color, is]) ekranda olmur; U5-də söz bankı Köməkdə də yoxdur (yalnız U1–U2, fərziyyə Q20). Cavab balonu yalnız mətndir, yeni səs 0."
- },
- {
-  "id": "u5d5_c21",
-  "goal": "Öz çantasının rəngini demək: It's black. / My bag is black.",
-  "screen": "S1",
-  "mode": "S1.ozun",
-  "skill": "speaking",
-  "situation_az": "Kafedə İlora çantana baxıb soruşur.\nÖz çantanı düşün və cavab ver.",
-  "learner_action": "İloranın sualını dinləyir və öz çantasının rəngini səslə deyir (həqiqi və ya seçdiyi rəng).",
-  "accepted": [
-   "It's black.",
-   "It's white.",
-   "It's red.",
-   "It is black.",
-   "It is white.",
-   "It is red.",
-   "My bag is black.",
-   "My bag is white.",
-   "My bag is red.",
-   "Black.",
-   "White.",
-   "Red."
-  ],
-  "partner_lines": [
-   {
-    "role": "girl",
-    "text": "What color is your bag?",
-    "existing": true
-   },
-   {
-    "role": "girl",
-    "text": "Oh, nice!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "İlora: “Oh, nice!”. Öyrədilmiş hər rəng qəbuldur. “It's a black.” → kind article; “It's black color.” → kind literal; “My bag black.” → kind be.",
-  "new_audio": [],
-  "visual": "mövcud: SituationTalk, HoldToTalk, choices (black/white/red ikonları), ResultPanel | yeni: yoxdur",
-  "komek": [
-   "İpucu: Əvvəl It's, sonra rəng. a və color lazım deyil.",
-   "İlk söz: It's",
-   "Nümunə və səs: It's black. (friend səsi var)"
-  ],
-  "review_variant": {
-   "situation_az": "Ofisdə Lamir telefonuna baxıb soruşur.\nÖz telefonunu düşün və cavab ver.",
-   "accepted": [
-    "It's black.",
-    "It's white.",
-    "It's red.",
-    "It's blue.",
-    "It's green.",
-    "It's brown.",
-    "My phone is black.",
-    "My phone is white.",
-    "My phone is blue."
-   ],
-   "partner_lines": [
-    {
-     "role": "boy",
-     "text": "What color is your phone?",
-     "existing": true
+  {
+    "id": "u5d5_c08",
+    "goal": "Rəngi soruşmaq: What color is it? / What color is your phone?",
+    "screen": "S2",
+    "mode": "S2.sec",
+    "skill": "speaking",
+    "situation_az": "Kafedə bir qadın telefonunu axtarır.\nRəfdə 3 telefon var, yalnız rəngləri fərqlidir.\nSoruş və telefonunu ona ver.",
+    "learner_action": "Qadının sözünü dinləyir, səslə sual verir, cavabı dinləyib həmin telefonu qadına verir.",
+    "accepted": [
+      "What color is it?",
+      "What color is your phone?",
+      "Excuse me, what color is it?",
+      "Excuse me, what color is your phone?"
+    ],
+    "partner_lines": [
+      {
+        "role": "strangerF",
+        "text": "Where's my phone?",
+        "existing": true
+      },
+      {
+        "role": "strangerF",
+        "text": "It's white!",
+        "existing": true
+      },
+      {
+        "role": "strangerF",
+        "text": "It's black!",
+        "existing": true
+      },
+      {
+        "role": "strangerF",
+        "text": "Oh, thanks!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "action_result": "Danışıq nəticəsi sual anında yazılır. Qadın sirr variantından rəngi deyir (mətn gizli), öyrənən həmin telefonu ona verir; transkript açılır, “Oh, thanks!”. “What color it is?” → kind question; “What's this?” → kind question (başqa məlumat).",
+    "new_audio": [],
+    "visual": "mövcud: HoldToTalk, DrawnScene shelf, PersonDot, ResultPanel | yeni: rəfdə 3 telefon (qara, ağ, qırmızı) kodla; gizli kart skeleti (ActEngine)",
+    "komek": [
+      "İpucu: Sual “hansı rəng” ilə başlayır, sonra is və it.",
+      "İlk söz: What",
+      "Nümunə və səs: What color is it? (strangerF səsi var)"
+    ],
+    "review_variant": {
+      "situation_az": "Ofisdə bir qadın çantasını axtarır.\nMasada 3 çanta var, yalnız rəngləri fərqlidir.\nSoruş və çantasını ona ver.",
+      "accepted": [
+        "What color is it?",
+        "What color is your bag?",
+        "Excuse me, what color is it?",
+        "Excuse me, what color is your bag?"
+      ],
+      "partner_lines": [
+        {
+          "role": "strangerF",
+          "text": "Where's my bag?",
+          "existing": true
+        },
+        {
+          "role": "strangerF",
+          "text": "My bag is black.",
+          "existing": true
+        },
+        {
+          "role": "strangerF",
+          "text": "My bag is white.",
+          "existing": true
+        },
+        {
+          "role": "strangerF",
+          "text": "Oh, thanks!",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "yer (kafe → ofis), fakt (telefon → çanta), başqa sirr siyahısı"
     },
-    {
-     "role": "boy",
-     "text": "Oh, OK!",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (İlora → Lamir), yer (kafe → ofis), fakt (çanta → telefon)"
-  },
-  "written_twin": {
-   "mode": "W1.cavab",
-   "situation_az": "Tessa sənin çantanı tanımaq istəyir, sənə yazır.\nÖz çantanı düşün və cavab yaz.",
-   "accepted": [
-    "It's black.",
-    "It's white.",
-    "It's red.",
-    "It's blue.",
-    "It's green.",
-    "It's brown.",
-    "My bag is black.",
-    "My bag is red."
-   ],
-   "shown_english": [
-    "What color is your bag?"
-   ]
-  },
-  "reason": "Köhnə “Səslə cavab” öz çantası haqqında idi: Danış, Özün haqqında — istənilən öyrədilmiş rəng qəbul olunur.",
-  "risk": "Köhnə sual strangerF səsində Tessa idi; girl “What color is your bag?” mövcuddur, ona görə soruşan İloradır. Bu kartda blue/green/brown hələ öyrədilməyib, ona görə qəbul siyahısında yalnız black/white/red var; digər düz rəng Düz sayılır (sərbəst danışıq qaydası). Fərziyyə Q1."
- },
- {
-  "id": "u5d5_c22",
-  "goal": "“Is it red? — No, it's blue.” inkar cavabını oxuyub düz rəngi tapmaq (yeni söz blue, a olmadan).",
-  "screen": "R1",
-  "mode": "R1.hara",
-  "skill": "reading",
-  "situation_az": "Tessa kafedə bir çətir tapıb. İlora ona yazır.\nMesajları oxu, Tessanın tapdığı çətirə toxun.",
-  "learner_action": "İki qısa mesajı oxuyur, 4 çətirdən birinə toxunur və Yoxla basır.",
-  "accepted": [],
-  "partner_lines": [],
-  "shown_english": [
-   "Is it red?",
-   "No, it's blue."
-  ],
-  "action_result": "Mavi çətir işıqlanır. Qırmızı → kind meaning (cavab No-dur, qırmızı deyil); yaşıl və ya qara → kind meaning (blue).",
-  "new_audio": [],
-  "visual": "mövcud: ChatThread, ResultPanel | yeni: 4 çətir şəkli (qırmızı, mavi, yaşıl, qara) kodla — koddakı rəf mavi/yaşıl çəkmir",
-  "komek": [
-   "İpucu: Cavab “yox” ilə başlayır: soruşulan rəng deyil.",
-   "Hədəfləri azalt: 4 çətirdən 2-si qalır.",
-   "Açar sözün mənası: blue — mavi."
-  ],
-  "review_variant": {
-   "situation_az": "Ofisdə İlora bir çanta tapıb. Lamir ona yazır.\nMesajları oxu, İloranın tapdığı çantaya toxun.",
-   "accepted": [],
-   "partner_lines": [],
-   "shown_english": [
-    "Is it white?",
-    "No, it's black."
-   ],
-   "change": "adam (Tessa/İlora → İlora/Lamir), yer (kafe → ofis), fakt (çətir mavi → çanta qara)"
-  },
-  "reason": "Köhnə “Cavabı seç” 3 ingiliscə cümlədən seçim idi (qadağan). Oxu və et, Hara/hansı: inkar cavabını oxuyub əsl rəngi tapır, a-sız forma göstərilir.",
-  "risk": "Söhbət mesaja çevrilib (köhnədə uzaqdan danışıq idi), çünki friend səsində “No, it's blue.” yoxdur; oxu bacarığı qalır, yeni səs 0. 2 sətir mətn."
- },
- {
-  "id": "u5d5_c23",
-  "goal": "Söhbətdə inkarı və sahibin öz rəngini eşitmək: Is this your umbrella? It's green. — No, it isn't. My umbrella is red. (yeni söz green).",
-  "screen": "L1",
-  "mode": "L1.tap",
-  "skill": "listening",
-  "situation_az": "Tessa rəfdən bir çətir götürüb İloraya göstərir.\nDinlə və İloranın öz çətirinə toxun.",
-  "learner_action": "İki sətirlik söhbəti dinləyir, rəfdəki 4 çətirdən birinə toxunur və Yoxla basır.",
-  "accepted": [],
-  "partner_lines": [
-   {
-    "role": "friend",
-    "text": "Is this your umbrella? It's green.",
-    "existing": true
-   },
-   {
-    "role": "girl",
-    "text": "No, it isn't. My umbrella is red.",
-    "existing": true
-   },
-   {
-    "role": "girl",
-    "text": "Oh, thanks!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Qırmızı çətir İloraya keçir, transkript açılır, İlora: “Oh, thanks!”. Yaşıl → kind hearing (No, it isn't — onunku deyil); mavi və ya qara → kind hearing.",
-  "new_audio": [],
-  "visual": "mövcud: DrawnScene shelf, AudioPanel, ResultPanel | yeni: 4 çətir (yaşıl Tessanın əlində, qırmızı, mavi, qara) kodla",
-  "komek": [
-   "İpucu: Tessanın göstərdiyi çətir İloranınkı deyil. İlora öz çətirinin rəngini deyir.",
-   "Hədəfləri azalt: 4 çətirdən 2-si qalır.",
-   "Mətni göstər: transkript açılır."
-  ],
-  "review_variant": {
-   "situation_az": "Ofisdə İlora masadan bir çanta götürüb Lamirə göstərir.\nDinlə və Lamirin öz çantasına toxun.",
-   "accepted": [],
-   "partner_lines": [
-    {
-     "role": "girl",
-     "text": "Is this your bag? It's green.",
-     "existing": true
+    "written_twin": {
+      "mode": "W1.cavab",
+      "situation_az": "İlora çantasını kafedə unudub, sən kafedəsən.\nRəfdə rəngləri fərqli çantalar var.\nİlora yazır. Cavab yaz.",
+      "accepted": [
+        "What color is it?",
+        "What color is your bag?"
+      ],
+      "shown_english": [
+        "Where's my bag?"
+      ]
     },
-    {
-     "role": "boy",
-     "text": "No, it isn't. My bag is black.",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (Tessa/İlora → İlora/Lamir), yer (kafe → ofis), fakt (çətir → çanta)"
+    "reason": "Köhnə “Səslə soruş”da sualdan sonra iş yox idi. Soruş və et, Soruş və seç: rəng sualdan əvvəl ekranda yoxdur, cavabla düz telefonu seçir — real məlumat boşluğu.",
+    "risk": "Köhnə tapşırıqda soruşulan Tessa idi, amma cavab strangerF səsində idi; friend səsində “It's white!” yoxdur. Ona görə adsız qadın (strangerF) götürülüb, sirr variantları (white/black) dəyişə bilir (fərziyyə Q8), yeni səs 0. Fərziyyə Q1 (yazılı əkiz)."
   },
-  "reason": "Köhnə “Söhbəti tamamla” boşluğu 3 variantdan doldurmaq idi (qadağan). Hər iki sətir öz səsində var: Dinlə və et, Tap — inkardan sonra əsl sahibin rəngini eşidib hərəkət edir.",
-  "risk": "Oxu → dinləmə. İloranın çətiri qırmızıdır (kanon, Dərs 7-yə körpü); c09 review də eyni faktı işlədir, əzbər riski var. Review-da Lamirin çantası qaradır (köhnə review faktı) — Lamirin çantası qəhvəyi (u5x_c08) və ya qara (u5d5_c23 review): kanon gözləyir (fərziyyə Q5)."
- },
- {
-  "id": "u5d5_c24",
-  "goal": "What color is it? sualına yeni rənglə cavab yazmaq: It's blue.",
-  "screen": "W1",
-  "mode": "W1.sesli",
-  "skill": "writing",
-  "situation_az": "İloranın fincanı səndədir (şəkildə).\nTessa səsli mesaj göndərir. Yazılı cavab ver.",
-  "learner_action": "Tessanın səsli mesajını dinləyir və klaviatura ilə fincanın rəngini yazıb göndərir.",
-  "accepted": [
-   "It's blue.",
-   "It is blue.",
-   "It's blue!",
-   "Blue.",
-   "It's blue, Tessa."
-  ],
-  "partner_lines": [
-   {
-    "role": "friend",
-    "text": "What color is it?",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Mesaj gedir, Tessa mətnlə “Oh, OK!” yazır. “It's a blue.” → kind article; “It's blue color.” → kind literal; başqa rəng → kind situation.",
-  "new_audio": [],
-  "visual": "mövcud: ChatTimeline, səsli mesaj görünüşü (callKind voice), Field, ResultPanel | yeni: kiçik şəkil — mavi fincan (kodla)",
-  "komek": [
-   "İpucu: Əvvəl It's, sonra rəngin adı.",
-   "İlk söz: It's",
-   "Nümunə və səs: It's blue. (narrator səsi var)"
-  ],
-  "review_variant": {
-   "situation_az": "Ofisdə Lamir bir çətir axtarır, çətir səndədir.\nÇətir şəkildədir. Lamir səsli mesaj göndərir.\nYazılı cavab ver.",
-   "accepted": [
-    "It's green.",
-    "It is green.",
-    "It's green!",
-    "Green."
-   ],
-   "partner_lines": [
-    {
-     "role": "boy",
-     "text": "What color is it?",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (Tessa → Lamir), yer (kafe → ofis), fakt (mavi fincan → yaşıl çətir)"
-  },
-  "reason": "Köhnə “Səslə cavab”. Hissədə danışıq çox olduğuna görə (c21, c25, c28) səsli mesaja yazılı cavaba keçir: məqsəd (It's blue.) qalır, kanal mesajdır, ona görə yazı.",
-  "risk": "Danışıq → yazı (balans üçün). Köhnə sual strangerF səsində idi; friend “What color is it?” mövcuddur. İloranın fincanı mavidir (girl “My cup is blue.” ilə uyğun). W1.sesli səsli mesaj görünüşü yazı tapşırığına hələ qoşulmayıb."
- },
- {
-  "id": "u5d5_c25",
-  "goal": "Cavaba uyğun rəng sualını özü qurmaq: What color is it? (yeni söz brown).",
-  "screen": "S2",
-  "mode": "S2.sec",
-  "skill": "speaking",
-  "situation_az": "Kafedə bir qadın çantasını axtarır.\nRəfdə 4 çanta var, yalnız rəngləri fərqlidir.\nSoruş və çantasını ona ver.",
-  "learner_action": "Qadının sözünü dinləyir, səslə rəngi soruşur, cavabı dinləyib həmin çantanı ona verir.",
-  "accepted": [
-   "What color is it?",
-   "What color is your bag?",
-   "Excuse me, what color is it?",
-   "Excuse me, what color is your bag?"
-  ],
-  "partner_lines": [
-   {
-    "role": "strangerF",
-    "text": "Where's my bag?",
-    "existing": true
-   },
-   {
-    "role": "strangerF",
-    "text": "It's brown.",
-    "existing": true
-   },
-   {
-    "role": "strangerF",
-    "text": "My bag is black.",
-    "existing": true
-   },
-   {
-    "role": "strangerF",
-    "text": "My bag is white.",
-    "existing": true
-   },
-   {
-    "role": "strangerF",
-    "text": "Oh, thanks!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Danışıq nəticəsi sual anında yazılır. Qadın sirr variantından rəngi deyir, öyrənən çantanı verir; transkript açılır, “Oh, thanks!”. “Where is it?” → kind question (yer yox, rəng lazımdır); “What's this?” → kind question.",
-  "new_audio": [],
-  "visual": "mövcud: HoldToTalk, DrawnScene shelf, PersonDot, ResultPanel | yeni: rəfdə 4 çanta (qəhvəyi, qara, ağ, mavi) kodla; gizli kart skeleti",
-  "komek": [
-   "İpucu: Çantalar yalnız rənglə fərqlənir: rəngi soruşan sual qur.",
-   "İlk söz: What",
-   "Nümunə və səs: What color is it? (strangerF səsi var)"
-  ],
-  "review_variant": {
-   "situation_az": "Kafedə bir qadın telefonunu axtarır.\nRəfdə 4 telefon var, yalnız rəngləri fərqlidir.\nSoruş və telefonunu ona ver.",
-   "accepted": [
-    "What color is it?",
-    "What color is your phone?",
-    "Excuse me, what color is it?",
-    "Excuse me, what color is your phone?"
-   ],
-   "partner_lines": [
-    {
-     "role": "strangerF",
-     "text": "Where's my phone?",
-     "existing": true
+  {
+    "id": "u5d5_c09",
+    "goal": "Qısa söhbəti anlamaq: Is this your umbrella? — No, it isn't. — What color is it? — It's red.",
+    "screen": "L1",
+    "mode": "L1.tap",
+    "skill": "listening",
+    "situation_az": "Kafe işçisi rəfdən bir çətir götürüb İloraya göstərir.\nSöhbəti dinlə və İloranın çətirinə toxun.",
+    "learner_action": "4 sətirlik söhbəti dinləyir (təkrar və Yavaş pulsuzdur), rəfdəki 4 əşyadan birinə toxunur və Yoxla basır.",
+    "accepted": [],
+    "partner_lines": [
+      {
+        "role": "strangerF",
+        "text": "Is this your umbrella?",
+        "existing": true
+      },
+      {
+        "role": "girl",
+        "text": "No, it isn't.",
+        "existing": true
+      },
+      {
+        "role": "strangerF",
+        "text": "What color is it?",
+        "existing": true
+      },
+      {
+        "role": "girl",
+        "text": "It's red.",
+        "existing": true
+      },
+      {
+        "role": "girl",
+        "text": "Oh, thanks!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "action_result": "Qırmızı çətir İloraya keçir, transkript açılır, İlora: “Oh, thanks!”. İşçinin əlindəki qara çətir → kind hearing (No, it isn't); qırmızı çanta → kind hearing (umbrella).",
+    "new_audio": [],
+    "visual": "mövcud: DrawnScene shelf, PersonDot, AudioPanel, ResultPanel | yeni: rəfdə qırmızı çətir və qırmızı çanta, işçinin əlində qara çətir (kodla)",
+    "komek": [
+      "İpucu: Əvvəl “sənindir?” sualı, sonra rəng sualı gəlir. Son cavaba qulaq as.",
+      "Hədəfləri azalt: 4 əşyadan 2-si qalır.",
+      "Mətni göstər: transkript açılır."
+    ],
+    "review_variant": {
+      "situation_az": "Kafe işçisi rəfdən bir çətir götürüb İloraya göstərir.\nDinlə və İloranın çətirinə toxun.",
+      "accepted": [],
+      "partner_lines": [
+        {
+          "role": "strangerF",
+          "text": "Is this your umbrella?",
+          "existing": true
+        },
+        {
+          "role": "girl",
+          "text": "No, it isn't. My umbrella is red.",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "söhbət forması (rəng sualı yoxdur, İlora rəngi özü deyir); eyni kanon faktı (İloranın çətiri qırmızıdır)"
     },
-    {
-     "role": "strangerF",
-     "text": "It's white!",
-     "existing": true
+    "reason": "Köhnə “Söhbəti sırala” balonları sıraya düzmək idi (Duolingo tipli). Dinlə və et: söhbətin ardıcıllığını (sənindir? → yox → hansı rəng? → rəng) eşidib nəticəsinə görə hərəkət edir.",
+    "risk": "Oxu → dinləmə. Köhnə tapşırıq çətir haqqında idi; əvvəlki xəritədə çanta idi və İloranın çantası qırmızı olurdu (köhnə Dərs 5a-da ağdır — yeni fakt) — köhnə çətirə qaytarıldı. İloranın qırmızı çətiri kanondur; c23 və review eyni faktı işlədir, əzbər riski var. Bütün sətirlər mövcuddur."
+  },
+  {
+    "id": "u5d5_c10",
+    "goal": "Mesajda əşyanın rəngini yazmaq: It's white. (a və color olmadan).",
+    "screen": "W1",
+    "mode": "W1.cavab",
+    "skill": "writing",
+    "situation_az": "Dünən fincanını kafedə unutmusan (şəkildə).\nLamir sənə yazır. Cavab yaz.",
+    "learner_action": "Lamirin mesajını oxuyur və klaviatura ilə fincanının rəngini yazıb göndərir (kafel yoxdur).",
+    "accepted": [
+      "It's white.",
+      "It is white.",
+      "It's white!",
+      "White.",
+      "My cup is white.",
+      "It's white, Lamir."
+    ],
+    "partner_lines": [],
+    "shown_english": [
+      "Hi! I have your cup! What color is it?"
+    ],
+    "action_result": "Mesaj gedir, Lamir mətnlə “OK! Thanks!” yazır. “It's a white.” → kind article; “It's white color.” → kind literal; “It white.” → kind be; başqa rəng → kind situation.",
+    "new_audio": [],
+    "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: kiçik şəkil — ağ fincan (kodla)",
+    "komek": [
+      "İpucu: Şəklə bax: fincan hansı rəngdədir? Rəngdən əvvəl a, sonra color lazım deyil.",
+      "İlk söz: It's",
+      "Nümunə və səs: It's white. (strangerF səsi var)"
+    ],
+    "review_variant": {
+      "situation_az": "Çantanı ofisdə unutmusan (şəkildə).\nTessa sənə yazır. Cavab yaz.",
+      "accepted": [
+        "It's red.",
+        "It is red.",
+        "It's red!",
+        "Red.",
+        "My bag is red."
+      ],
+      "partner_lines": [],
+      "shown_english": [
+        "Hi! I have your bag! What color is it?"
+      ],
+      "change": "adam (Lamir → Tessa), yer (kafe → ofis), fakt (ağ fincan → qırmızı çanta)"
     },
-    {
-     "role": "strangerF",
-     "text": "It's black!",
-     "existing": true
+    "reason": "Köhnə tapşırıq söz kafelləri ilə qurulurdu. Mesaj kanalı qalır → Yaz, Cavab yaz, kafelsiz.",
+    "risk": "Köhnə tiles ([It's, white, a, color, is]) ekranda olmur; U5-də söz bankı Köməkdə də yoxdur (yalnız U1–U2, fərziyyə Q20). Cavab balonu yalnız mətndir, yeni səs 0."
+  },
+  {
+    "id": "u5d5_c21",
+    "goal": "Öz çantasının rəngini demək: It's black. / My bag is black.",
+    "screen": "S1",
+    "mode": "S1.ozun",
+    "skill": "speaking",
+    "situation_az": "Kafedə İlora çantana baxıb soruşur.\nÖz çantanı düşün və cavab ver.",
+    "learner_action": "İloranın sualını dinləyir və öz çantasının rəngini səslə deyir (həqiqi və ya seçdiyi rəng).",
+    "accepted": [
+      "It's black.",
+      "It's white.",
+      "It's red.",
+      "It is black.",
+      "It is white.",
+      "It is red.",
+      "My bag is black.",
+      "My bag is white.",
+      "My bag is red.",
+      "Black.",
+      "White.",
+      "Red."
+    ],
+    "partner_lines": [
+      {
+        "role": "girl",
+        "text": "What color is your bag?",
+        "existing": true
+      },
+      {
+        "role": "girl",
+        "text": "Oh, nice!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "action_result": "İlora: “Oh, nice!”. Öyrədilmiş hər rəng qəbuldur. “It's a black.” → kind article; “It's black color.” → kind literal; “My bag black.” → kind be.",
+    "new_audio": [],
+    "visual": "mövcud: SituationTalk, HoldToTalk, choices (black/white/red ikonları), ResultPanel | yeni: yoxdur",
+    "komek": [
+      "İpucu: Öz çantanın rəngini düşün. Rəngdən əvvəl a, sonra color lazım deyil.",
+      "İlk söz: It's",
+      "Nümunə və səs: It's black. (friend səsi var)"
+    ],
+    "review_variant": {
+      "situation_az": "Ofisdə Lamir telefonuna baxıb soruşur.\nÖz telefonunu düşün və cavab ver.",
+      "accepted": [
+        "It's black.",
+        "It's white.",
+        "It's red.",
+        "It's blue.",
+        "It's green.",
+        "It's brown.",
+        "My phone is black.",
+        "My phone is white.",
+        "My phone is blue."
+      ],
+      "partner_lines": [
+        {
+          "role": "boy",
+          "text": "What color is your phone?",
+          "existing": true
+        },
+        {
+          "role": "boy",
+          "text": "Oh, OK!",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "adam (İlora → Lamir), yer (kafe → ofis), fakt (çanta → telefon)"
     },
-    {
-     "role": "strangerF",
-     "text": "It's brown.",
-     "existing": true
+    "written_twin": {
+      "mode": "W1.cavab",
+      "situation_az": "Tessa sənin çantanı tanımaq istəyir, sənə yazır.\nÖz çantanı düşün və cavab yaz.",
+      "accepted": [
+        "It's black.",
+        "It's white.",
+        "It's red.",
+        "It's blue.",
+        "It's green.",
+        "It's brown.",
+        "My bag is black.",
+        "My bag is red."
+      ],
+      "shown_english": [
+        "What color is your bag?"
+      ]
     },
-    {
-     "role": "strangerF",
-     "text": "Oh, thanks!",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "fakt (çanta → telefon), başqa sirr siyahısı"
+    "reason": "Köhnə “Səslə cavab” öz çantası haqqında idi: Danış, Özün haqqında — istənilən öyrədilmiş rəng qəbul olunur.",
+    "risk": "Köhnə sual strangerF səsində Tessa idi; girl “What color is your bag?” mövcuddur, ona görə soruşan İloradır. Bu kartda blue/green/brown hələ öyrədilməyib, ona görə qəbul siyahısında yalnız black/white/red var; digər düz rəng Düz sayılır (sərbəst danışıq qaydası). Fərziyyə Q1."
   },
-  "written_twin": {
-   "mode": "W1.cavab",
-   "situation_az": "Lamir çantasını kafedə unudub, sən kafedəsən.\nRəfdə rəngləri fərqli çantalar var.\nLamir yazır. Cavab yaz.",
-   "accepted": [
-    "What color is it?",
-    "What color is your bag?"
-   ],
-   "shown_english": [
-    "Where's my bag?"
-   ]
-  },
-  "reason": "Köhnə “Sual nə idi?” 3 sualdan seçim idi (qadağan). Soruş və et: rəng sualını özü qurur, cavabla düz çantanı tapır; Where/What's this səhvi variantla tutulur.",
-  "risk": "Oxu → danışıq. Adsız qadın (strangerF), sirr variantları dəyişir (fərziyyə Q8); c08 ilə eyni rejim, amma başqa hissədədir. Fərziyyə Q1 (yazılı əkiz)."
- },
- {
-  "id": "u5d5_c26",
-  "goal": "Rəng sualına inkarla cavab yazmaq: No, it's red. (a olmadan).",
-  "screen": "W1",
-  "mode": "W1.cavab",
-  "skill": "writing",
-  "situation_az": "Lamir İloranın çətirini axtarır, sənə yazır.\nİloranın çətiri şəkildədir. Cavab yaz.",
-  "learner_action": "Lamirin mesajını oxuyur, şəklə baxır və klaviatura ilə cavabı yazıb göndərir (kafel yoxdur).",
-  "accepted": [
-   "No, it's red.",
-   "No, it is red.",
-   "No, it isn't. It's red.",
-   "No. It's red.",
-   "No, it's red!",
-   "No, it isn't green. It's red."
-  ],
-  "partner_lines": [],
-  "shown_english": [
-   "Hi! Is Ilora's umbrella green?"
-  ],
-  "action_result": "Mesaj gedir, Lamir mətnlə “OK! Thanks!” yazır. “Yes” ilə başlasa → kind situation; “No, it's a red.” → kind article; “No, it red.” → kind be.",
-  "new_audio": [],
-  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: kiçik şəkil — İloranın qırmızı çətiri (kodla)",
-  "komek": [
-   "İpucu: Çətir yaşıl deyil: əvvəl “yox”, sonra əsl rəngi.",
-   "İlk söz: No",
-   "Nümunə və səs: No, it's red. (narrator səsi var)"
-  ],
-  "review_variant": {
-   "situation_az": "Tessa sənin çantanı soruşur, sənə yazır.\nSənin çantan şəkildədir. Cavab yaz.",
-   "accepted": [
-    "No, it's blue.",
-    "No, it is blue.",
-    "No, it isn't. It's blue.",
-    "No. It's blue.",
-    "No, my bag is blue."
-   ],
-   "partner_lines": [],
-   "shown_english": [
-    "Hi! Is your bag brown?"
-   ],
-   "change": "adam (Lamir → Tessa), fakt (İloranın qırmızı çətiri → sənin mavi çantan)"
-  },
-  "reason": "Köhnə tapşırıq söz kafelləri ilə qurulurdu. Mesaj kanalı qalır → Yaz, Cavab yaz, kafelsiz.",
-  "risk": "İloranın çətiri qırmızıdır (kanon). Kafel yoxdur, U5-də söz bankı Köməkdə də yoxdur (fərziyyə Q20). Cavab balonu yalnız mətndir."
- },
- {
-  "id": "u5d5_c27",
-  "goal": "Sual növünə uyğun cavabı tanımaq: What color is it? / Is this your umbrella? / Where's my phone?",
-  "screen": "R1",
-  "mode": "R1.cavabsiz",
-  "skill": "reading",
-  "situation_az": "Dostlar çatında 3 sual var, sən 2-sinə cavab yazmısan.\nHansı suala hələ cavab yoxdur? Ona toxun.",
-  "learner_action": "Çatdakı 3 sualı və 2 cavabı oxuyur, cavabsız qalan sualın balonuna toxunur və Yoxla basır.",
-  "accepted": [],
-  "partner_lines": [],
-  "shown_english": [
-   "What color is it?",
-   "Is this your umbrella?",
-   "Where's my phone?",
-   "It's in your bag.",
-   "It's brown."
-  ],
-  "action_result": "Cavabsız sual (Is this your umbrella?) işıqlanır, altında boş cavab yeri görünür. What color is it? seçilsə → kind meaning (It's brown. rəng cavabıdır); Where's my phone? → kind meaning (It's in your bag. yer cavabıdır).",
-  "new_audio": [],
-  "visual": "mövcud: ChatThread (TaskScreens.tsx), avatarlar (Tessa, İlora, Lamir), ResultPanel | yeni: yoxdur",
-  "komek": [
-   "İpucu: Sualın əvvəlinə bax: What color, Is this, yoxsa Where?",
-   "Hədəfləri azalt: 3 sualdan 2-si qalır.",
-   "Açar sözün mənası: Where — harada."
-  ],
-  "review_variant": {
-   "situation_az": "Ofis çatında 3 sual var, sən 2-sinə cavab yazmısan.\nHansı suala hələ cavab yoxdur? Ona toxun.",
-   "accepted": [],
-   "partner_lines": [],
-   "shown_english": [
-    "Where are my keys?",
-    "What color is your bag?",
-    "Is this your cup?",
-    "They're on the table.",
-    "Yes, it is."
-   ],
-   "change": "yer (dostlar → ofis), fakt (cavabsız qalan sual başqadır)"
-  },
-  "reason": "Köhnə “Cavab cütü” suallara cavab qoşmaq idi (match, qadağan). Oxu və et, Cavabsız qalan: sual-cavab uyğunluğunu oxuyub hansının cavabsız qaldığını tapır.",
-  "risk": "Mətn 5 qısa balondur (R1 hədd 2–4 sətir) — maketdə yoxlanmalıdır. Köhnə extra “I'm fine, thanks.” çıxarılıb. Təsadüfi tapma 1/3."
- },
- {
-  "id": "u5d5_c28",
-  "goal": "Bəli/xeyr rəng sualına inkarla cavab verib əsl rəngi demək: No, it's white.",
-  "screen": "S1",
-  "mode": "S1.cavab",
-  "skill": "speaking",
-  "situation_az": "Kafe işçisi uzaqdan rəfdəki telefonu görür.\nSən yaxındasan, telefon şəkildədir.\nCavab ver.",
-  "learner_action": "İşçinin sualını dinləyir, şəkildəki telefona baxır və səslə cavab verir.",
-  "accepted": [
-   "No, it's white.",
-   "No, it is white.",
-   "No, it isn't. It's white.",
-   "No. It's white.",
-   "No, it isn't black. It's white."
-  ],
-  "partner_lines": [
-   {
-    "role": "strangerF",
-    "text": "Is it black?",
-    "existing": true
-   },
-   {
-    "role": "strangerF",
-    "text": "Oh! It's Tessa's phone!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "İşçi telefonu tanıyır: “Oh! It's Tessa's phone!”. “Yes” → kind situation; “No, it's a white.” → kind article; yalnız “No.” → Bir hissə qaldı (əsl rəngi de).",
-  "new_audio": [],
-  "visual": "mövcud: SituationTalk, PhotoCard, HoldToTalk, ResultPanel | yeni: rəfdə ağ telefon şəkli (kodla)",
-  "komek": [
-   "İpucu: Telefon qara deyil: əvvəl “yox”, sonra əsl rəngi.",
-   "İlk söz: No",
-   "Nümunə və səs: No, it's white. (narrator səsi var)"
-  ],
-  "review_variant": {
-   "situation_az": "Ofisdə iş yoldaşın uzaqdan masadakı çantanı görür.\nSən yaxındasan, çanta şəkildədir.\nCavab ver.",
-   "accepted": [
-    "No, it's brown.",
-    "No, it is brown.",
-    "No, it isn't. It's brown.",
-    "No. It's brown."
-   ],
-   "partner_lines": [
-    {
-     "role": "strangerF",
-     "text": "Is it black?",
-     "existing": true
+  {
+    "id": "u5d5_c22",
+    "goal": "“Is it red? — No, it's blue.” inkar cavabını oxuyub düz rəngi tapmaq (yeni söz blue, a olmadan).",
+    "screen": "R1",
+    "mode": "R1.hara",
+    "skill": "reading",
+    "situation_az": "Tessa kafedə bir çətir tapıb. İlora ona yazır.\nMesajları oxu, Tessanın tapdığı çətirə toxun.",
+    "learner_action": "İki qısa mesajı oxuyur, 4 çətirdən birinə toxunur və Yoxla basır.",
+    "accepted": [],
+    "partner_lines": [],
+    "shown_english": [
+      "Is it red?",
+      "No, it's blue."
+    ],
+    "action_result": "Mavi çətir işıqlanır. Qırmızı → kind meaning (cavab No-dur, qırmızı deyil); yaşıl və ya qara → kind meaning (blue).",
+    "new_audio": [],
+    "visual": "mövcud: ChatThread, ResultPanel | yeni: 4 çətir şəkli (qırmızı, mavi, yaşıl, qara) kodla — koddakı rəf mavi/yaşıl çəkmir",
+    "komek": [
+      "İpucu: Cavab “yox” ilə başlayır: soruşulan rəng deyil.",
+      "Hədəfləri azalt: 4 çətirdən 2-si qalır.",
+      "Açar sözün mənası: blue — mavi."
+    ],
+    "review_variant": {
+      "situation_az": "Kafedə İlora bir çanta tapıb. Lamir ona yazır.\nMesajları oxu, İloranın tapdığı çantaya toxun.",
+      "accepted": [],
+      "partner_lines": [],
+      "shown_english": [
+        "Is it white?",
+        "No, it's black."
+      ],
+      "change": "adam (Tessa/İlora → İlora/Lamir), yer (kafe → ofis), fakt (çətir mavi → çanta qara)"
     },
-    {
-     "role": "strangerF",
-     "text": "Oh! Thanks!",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "yer (kafe → ofis), fakt (ağ telefon → qəhvəyi çanta)"
+    "reason": "Köhnə “Cavabı seç” 3 ingiliscə cümlədən seçim idi (qadağan). Oxu və et, Hara/hansı: inkar cavabını oxuyub əsl rəngi tapır, a-sız forma göstərilir.",
+    "risk": "Söhbət mesaja çevrilib (köhnədə uzaqdan danışıq idi), çünki friend səsində “No, it's blue.” yoxdur; oxu bacarığı qalır, yeni səs 0. 2 sətir mətn."
   },
-  "written_twin": {
-   "mode": "W1.cavab",
-   "situation_az": "Tessa sənə yazır, sənin çantanı soruşur.\nSənin çantan şəkildədir. Cavab yaz.",
-   "accepted": [
-    "No, it's white.",
-    "No, it is white.",
-    "No, it isn't. It's white.",
-    "No. It's white."
-   ],
-   "shown_english": [
-    "Hi! Is your bag brown?"
-   ]
+  {
+    "id": "u5d5_c23",
+    "goal": "Söhbətdə inkarı və sahibin öz rəngini eşitmək: Is this your umbrella? It's green. — No, it isn't. My umbrella is red. (yeni söz green).",
+    "screen": "L1",
+    "mode": "L1.tap",
+    "skill": "listening",
+    "situation_az": "Tessa rəfdən bir çətir götürüb İloraya göstərir.\nDinlə və İloranın öz çətirinə toxun.",
+    "learner_action": "İki sətirlik söhbəti dinləyir, rəfdəki 4 çətirdən birinə toxunur və Yoxla basır.",
+    "accepted": [],
+    "partner_lines": [
+      {
+        "role": "friend",
+        "text": "Is this your umbrella? It's green.",
+        "existing": true
+      },
+      {
+        "role": "girl",
+        "text": "No, it isn't. My umbrella is red.",
+        "existing": true
+      },
+      {
+        "role": "girl",
+        "text": "Oh, thanks!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "action_result": "Qırmızı çətir İloraya keçir, transkript açılır, İlora: “Oh, thanks!”. Yaşıl → kind hearing (No, it isn't — onunku deyil); mavi və ya qara → kind hearing.",
+    "new_audio": [],
+    "visual": "mövcud: DrawnScene shelf, AudioPanel, ResultPanel | yeni: 4 çətir (yaşıl Tessanın əlində, qırmızı, mavi, qara) kodla",
+    "komek": [
+      "İpucu: Tessanın göstərdiyi çətir İloranınkı deyil. İlora öz çətirinin rəngini deyir.",
+      "Hədəfləri azalt: 4 çətirdən 2-si qalır.",
+      "Mətni göstər: transkript açılır."
+    ],
+    "review_variant": {
+      "situation_az": "Kafedə İlora masadan bir çanta götürüb Lamirə göstərir.\nDinlə və Lamirin öz çantasına toxun.",
+      "accepted": [],
+      "partner_lines": [
+        {
+          "role": "girl",
+          "text": "Is this your bag? It's green.",
+          "existing": true
+        },
+        {
+          "role": "boy",
+          "text": "No, it isn't. My bag is black.",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "adam (Tessa/İlora → İlora/Lamir), yer (kafe → ofis), fakt (çətir → çanta)"
+    },
+    "reason": "Köhnə “Söhbəti tamamla” boşluğu 3 variantdan doldurmaq idi (qadağan). Hər iki sətir öz səsində var: Dinlə və et, Tap — inkardan sonra əsl sahibin rəngini eşidib hərəkət edir.",
+    "risk": "Oxu → dinləmə. İloranın çətiri qırmızıdır (kanon, Dərs 7-yə körpü); c09 review də eyni faktı işlədir, əzbər riski var. Review-da Lamirin çantası qaradır (köhnə review faktı) — Lamirin çantası qəhvəyi (u5x_c08) və ya qara (u5d5_c23 review): kanon gözləyir (fərziyyə Q5)."
   },
-  "reason": "Köhnə “Səslə cavab” üz-üzə idi: Danış, Cavab ver qalır. İnkar + əsl rəng iki hissəli cavabdır.",
-  "risk": "Köhnədə soruşan İlora idi, amma səs strangerF idi; girl səsində “Is it black?” yoxdur, ona görə soruşan adsız kafe işçisidir (yeni səs 0). Tessanın telefonu ağdır (köhnə reaksiya ilə uyğun). Fərziyyə Q1."
- }
+  {
+    "id": "u5d5_c24",
+    "goal": "What color is it? sualına yeni rənglə cavab yazmaq: It's blue.",
+    "screen": "W1",
+    "mode": "W1.sesli",
+    "skill": "writing",
+    "situation_az": "İloranın fincanı səndədir (şəkildə).\nTessa səsli mesaj göndərir. Yazılı cavab ver.",
+    "learner_action": "Tessanın səsli mesajını dinləyir və klaviatura ilə fincanın rəngini yazıb göndərir.",
+    "accepted": [
+      "It's blue.",
+      "It is blue.",
+      "It's blue!",
+      "Blue.",
+      "It's blue, Tessa."
+    ],
+    "partner_lines": [
+      {
+        "role": "friend",
+        "text": "What color is it?",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "action_result": "Mesaj gedir, Tessa mətnlə “Oh, OK!” yazır. “It's a blue.” → kind article; “It's blue color.” → kind literal; başqa rəng → kind situation.",
+    "new_audio": [],
+    "visual": "mövcud: ChatTimeline, səsli mesaj görünüşü (callKind voice), Field, ResultPanel | yeni: kiçik şəkil — mavi fincan (kodla)",
+    "komek": [
+      "İpucu: Şəklə bax: fincan hansı rəngdədir? Rəngdən əvvəl a lazım deyil.",
+      "İlk söz: It's",
+      "Nümunə və səs: It's blue. (narrator səsi var)"
+    ],
+    "review_variant": {
+      "situation_az": "Ofisdə Lamir bir çətir axtarır, çətir səndədir.\nÇətir şəkildədir. Lamir səsli mesaj göndərir.\nYazılı cavab ver.",
+      "accepted": [
+        "It's green.",
+        "It is green.",
+        "It's green!",
+        "Green."
+      ],
+      "partner_lines": [
+        {
+          "role": "boy",
+          "text": "What color is it?",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "adam (Tessa → Lamir), yer (kafe → ofis), fakt (mavi fincan → yaşıl çətir)"
+    },
+    "reason": "Köhnə “Səslə cavab”. Hissədə danışıq çox olduğuna görə (c21, c25, c28) səsli mesaja yazılı cavaba keçir: məqsəd (It's blue.) qalır, kanal mesajdır, ona görə yazı.",
+    "risk": "Danışıq → yazı (balans üçün). Köhnə sual strangerF səsində idi; friend “What color is it?” mövcuddur. İloranın fincanı mavidir (girl “My cup is blue.” ilə uyğun). W1.sesli səsli mesaj görünüşü yazı tapşırığına hələ qoşulmayıb."
+  },
+  {
+    "id": "u5d5_c25",
+    "goal": "It's brown. cavabının rəng sualına (What color is it?) aid olduğunu oxuyub tapmaq; yeni söz brown.",
+    "screen": "R1",
+    "mode": "R1.kime",
+    "skill": "reading",
+    "situation_az": "Kafedə itmiş əşyalar rəfi. Üç nəfər Tessaya sual verdi.\nTessa rəfdəki çantanı göstərib cavab verdi.\nCavabı oxu və onu soruşan adama ver.",
+    "learner_action": "Üç sual balonunu (İlora, Lamir, adsız qadın) və Tessanın cavab kartını oxuyur, kartı düz adama sürüşdürür və Yoxla basır.",
+    "accepted": [],
+    "partner_lines": [],
+    "shown_english": [
+      "What's this?",
+      "Where is it?",
+      "What color is it?",
+      "It's brown."
+    ],
+    "action_result": "Kart İloraya keçir (rəng sualı onundur), İlora başını tərpədir. Lamirə verilsə (What's this?): kind reply, izah “Bu suala It's a bag. ilə cavab verilir”. Qadına verilsə (Where is it?): kind question, izah “Bu suala yer ilə cavab verilir”.",
+    "new_audio": [],
+    "visual": "mövcud: DrawnScene shelf, PersonDot, ResultPanel | yeni: give lövhəsi (kart → adam), rəfdə qəhvəyi çanta (kodla)",
+    "komek": [
+      "İpucu: Cavab nəyi deyir — əşyanın adını, yerini, yoxsa başqa şeyi? Kimin sualı buna uyğundur?",
+      "Hədəfləri azalt: 3 adamdan 2-si qalır.",
+      "Açar sözün mənası: brown — qəhvəyi."
+    ],
+    "review_variant": {
+      "situation_az": "Kafedə üç nəfər Lamirə sual verdi.\nLamir rəfdəki əşyanı göstərib cavab verdi.\nCavabı oxu və onu soruşan adama ver.",
+      "accepted": [],
+      "partner_lines": [],
+      "shown_english": [
+        "What color is it?",
+        "What's this?",
+        "Where is it?",
+        "It's a cup."
+      ],
+      "change": "adam (cavab verən Lamir), fakt (indi düz sual What's this? — rəng sualı yayındırıcıdır), sıra dəyişir"
+    },
+    "reason": "Köhnə “Sual nə idi?” 3 sualdan seçim idi — anlama (oxu). Eyni hissədə c08 (S2.sec, qadın itmiş əşyanı axtarır, sən rəngi soruşursan) demək olar eyni səhnə idi. Bölmədə danışıq hədəfdən çox, oxu az idi (kataloq §8). Rəng sualını özü qurmaq c08, c21 və pool-da qalır.",
+    "risk": "Danışıqdan oxuya keçdi (balans). Köhnə strangerF “It's brown.” səsi R1-də cavabdan əvvəl çalınmır. d1_c24 və d3_c02 ilə eyni mexanika, məzmun fərqlidir. Təsadüfi düz 1/3."
+  },
+  {
+    "id": "u5d5_c26",
+    "goal": "Rəng sualına inkarla cavab yazmaq: No, it's red. (a olmadan).",
+    "screen": "W1",
+    "mode": "W1.cavab",
+    "skill": "writing",
+    "situation_az": "Lamir İloranın çətirini axtarır, sənə yazır.\nİloranın çətiri şəkildədir. Cavab yaz.",
+    "learner_action": "Lamirin mesajını oxuyur, şəklə baxır və klaviatura ilə cavabı yazıb göndərir (kafel yoxdur).",
+    "accepted": [
+      "No, it's red.",
+      "No, it is red.",
+      "No, it isn't. It's red.",
+      "No. It's red.",
+      "No, it's red!",
+      "No, it isn't green. It's red."
+    ],
+    "partner_lines": [],
+    "shown_english": [
+      "Hi! Is Ilora's umbrella green?"
+    ],
+    "action_result": "Mesaj gedir, Lamir mətnlə “OK! Thanks!” yazır. “Yes” ilə başlasa → kind situation; “No, it's a red.” → kind article; “No, it red.” → kind be.",
+    "new_audio": [],
+    "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: kiçik şəkil — İloranın qırmızı çətiri (kodla)",
+    "komek": [
+      "İpucu: Şəklə bax: çətir yaşıldırmı? Əvvəl suala cavab ver, sonra əsl rəngini yaz.",
+      "İlk söz: No",
+      "Nümunə və səs: No, it's red. (narrator səsi var)"
+    ],
+    "review_variant": {
+      "situation_az": "Tessa sənin çantanı soruşur, sənə yazır.\nSənin çantan şəkildədir. Cavab yaz.",
+      "accepted": [
+        "No, it's blue.",
+        "No, it is blue.",
+        "No, it isn't. It's blue.",
+        "No. It's blue.",
+        "No, my bag is blue."
+      ],
+      "partner_lines": [],
+      "shown_english": [
+        "Hi! Is your bag brown?"
+      ],
+      "change": "adam (Lamir → Tessa), fakt (İloranın qırmızı çətiri → sənin mavi çantan)"
+    },
+    "reason": "Köhnə tapşırıq söz kafelləri ilə qurulurdu. Mesaj kanalı qalır → Yaz, Cavab yaz, kafelsiz.",
+    "risk": "İloranın çətiri qırmızıdır (kanon). Kafel yoxdur, U5-də söz bankı Köməkdə də yoxdur (fərziyyə Q20). Cavab balonu yalnız mətndir."
+  },
+  {
+    "id": "u5d5_c27",
+    "goal": "Sual növünə uyğun cavabı tanımaq: What color is it? / Is this your umbrella? / Where's my phone?",
+    "screen": "R1",
+    "mode": "R1.cavabsiz",
+    "skill": "reading",
+    "situation_az": "Dostlar çatında 3 sual var, sən 2-sinə cavab yazmısan.\nHansı suala hələ cavab yoxdur? Ona toxun.",
+    "learner_action": "Çatdakı 3 sualı və 2 cavabı oxuyur, cavabsız qalan sualın balonuna toxunur və Yoxla basır.",
+    "accepted": [],
+    "partner_lines": [],
+    "shown_english": [
+      "What color is it?",
+      "Is this your umbrella?",
+      "Where's my phone?",
+      "It's in your bag.",
+      "It's brown."
+    ],
+    "action_result": "Cavabsız sual (Is this your umbrella?) işıqlanır, altında boş cavab yeri görünür. What color is it? seçilsə → kind meaning (It's brown. rəng cavabıdır); Where's my phone? → kind meaning (It's in your bag. yer cavabıdır).",
+    "new_audio": [],
+    "visual": "mövcud: ChatThread (TaskScreens.tsx), avatarlar (Tessa, İlora, Lamir), ResultPanel | yeni: yoxdur",
+    "komek": [
+      "İpucu: Sualın əvvəlinə bax: What color, Is this, yoxsa Where?",
+      "Hədəfləri azalt: 3 sualdan 2-si qalır.",
+      "Açar sözün mənası: Where — harada."
+    ],
+    "review_variant": {
+      "situation_az": "Ofis çatında 3 sual var, sən 2-sinə cavab yazmısan.\nHansı suala hələ cavab yoxdur? Ona toxun.",
+      "accepted": [],
+      "partner_lines": [],
+      "shown_english": [
+        "Where are my keys?",
+        "What color is your bag?",
+        "Is this your cup?",
+        "They're on the table.",
+        "Yes, it is."
+      ],
+      "change": "yer (dostlar → ofis), fakt (cavabsız qalan sual başqadır)"
+    },
+    "reason": "Köhnə “Cavab cütü” suallara cavab qoşmaq idi (match, qadağan). Oxu və et, Cavabsız qalan: sual-cavab uyğunluğunu oxuyub hansının cavabsız qaldığını tapır.",
+    "risk": "Mətn 5 qısa balondur (R1 hədd 2–4 sətir) — maketdə yoxlanmalıdır. Köhnə extra “I'm fine, thanks.” çıxarılıb. Təsadüfi tapma 1/3."
+  },
+  {
+    "id": "u5d5_c28",
+    "goal": "Bəli/xeyr rəng sualına inkarla cavab verib əsl rəngi demək: No, it's white.",
+    "screen": "S1",
+    "mode": "S1.cavab",
+    "skill": "speaking",
+    "situation_az": "Kafe işçisi uzaqdan rəfdəki telefonu görür.\nSən yaxındasan, telefon şəkildədir.\nCavab ver.",
+    "learner_action": "İşçinin sualını dinləyir, şəkildəki telefona baxır və səslə cavab verir.",
+    "accepted": [
+      "No, it's white.",
+      "No, it is white.",
+      "No, it isn't. It's white.",
+      "No. It's white.",
+      "No, it isn't black. It's white."
+    ],
+    "partner_lines": [
+      {
+        "role": "strangerF",
+        "text": "Is it black?",
+        "existing": true
+      },
+      {
+        "role": "strangerF",
+        "text": "Oh! It's Tessa's phone!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "action_result": "İşçi telefonu tanıyır: “Oh! It's Tessa's phone!”. “Yes” → kind situation; “No, it's a white.” → kind article; yalnız “No.” → Bir hissə qaldı (əsl rəngi de).",
+    "new_audio": [],
+    "visual": "mövcud: SituationTalk, PhotoCard, HoldToTalk, ResultPanel | yeni: rəfdə ağ telefon şəkli (kodla)",
+    "komek": [
+      "İpucu: Şəklə bax: telefon qaradırmı? Əvvəl suala cavab ver, sonra əsl rəngini de.",
+      "İlk söz: No",
+      "Nümunə və səs: No, it's white. (narrator səsi var)"
+    ],
+    "review_variant": {
+      "situation_az": "Ofisdə iş yoldaşın uzaqdan masadakı çantanı görür.\nSən yaxındasan, çanta şəkildədir.\nCavab ver.",
+      "accepted": [
+        "No, it's brown.",
+        "No, it is brown.",
+        "No, it isn't. It's brown.",
+        "No. It's brown."
+      ],
+      "partner_lines": [
+        {
+          "role": "strangerF",
+          "text": "Is it black?",
+          "existing": true
+        },
+        {
+          "role": "strangerF",
+          "text": "Oh! Thanks!",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "yer (kafe → ofis), fakt (ağ telefon → qəhvəyi çanta)"
+    },
+    "written_twin": {
+      "mode": "W1.cavab",
+      "situation_az": "Tessa sənə yazır, sənin çantanı soruşur.\nSənin çantan şəkildədir. Cavab yaz.",
+      "accepted": [
+        "No, it's white.",
+        "No, it is white.",
+        "No, it isn't. It's white.",
+        "No. It's white."
+      ],
+      "shown_english": [
+        "Hi! Is your bag brown?"
+      ]
+    },
+    "reason": "Köhnə “Səslə cavab” üz-üzə idi: Danış, Cavab ver qalır. İnkar + əsl rəng iki hissəli cavabdır.",
+    "risk": "Köhnədə soruşan İlora idi, amma səs strangerF idi; girl səsində “Is it black?” yoxdur, ona görə soruşan adsız kafe işçisidir (yeni səs 0). Tessanın telefonu ağdır (köhnə reaksiya ilə uyğun). Fərziyyə Q1."
+  }
 ]

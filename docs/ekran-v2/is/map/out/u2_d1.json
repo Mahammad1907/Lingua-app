@@ -329,12 +329,12 @@
  },
  {
   "id": "u2d1a_c12",
-  "goal": "Eşitmədikdə təkrar istəmək və təşəkkürə cavab vermək (liftdə canlı söhbət).",
+  "goal": "Eşitmədikdə təkrar istəmək və təşəkkürə cavab vermək (qarderobda canlı söhbət).",
   "screen": "S3",
   "mode": "S3.temir",
   "skill": "speaking",
-  "situation_az": "Kurs binasının liftində səs-küy var, düymələr səndədir.\nİlora arxadan nəsə deyir. Anlamasan, soruş.",
-  "learner_action": "1-ci növbə: tez və alçaq gələn sözü anlamır, təkrar istəyir; İlora yavaş təkrarlayır, öyrənən 4-ə basır. 2-ci növbə: İloranın təşəkkürünə cavab verir.",
+  "situation_az": "Kursun qarderobunda səs-küy var, paltolar səndədir.\nİlora arxadan nəsə deyir. Anlamasan, soruş.",
+  "learner_action": "1-ci növbə: tez və alçaq gələn sözü anlamır, təkrar istəyir; İlora yavaş təkrarlayır, öyrənən 4 nömrəli paltoya toxunur. 2-ci növbə: İloranın təşəkkürünə cavab verir.",
   "accepted": [
    "Sorry? Say that again, please.",
    "Say that again, please.",
@@ -366,16 +366,16 @@
    }
   ],
   "shown_english": [],
-  "action_result": "Təmirdən sonra İlora eyni sətri 0.75 sürətlə deyir, 4 yanır; İlora 'Thank you!' deyir. Cavabdan sonra lift 4-də dayanır, İlora 'OK, bye!' deyib çıxır. Balon mətnləri açılır, bir nəticə yazılır.",
+  "action_result": "Təmirdən sonra İlora eyni sətri 0.75 sürətlə deyir, 4 nömrəli asılqan yanır; İlora 'Thank you!' deyir. Cavabdan sonra paltosunu alıb 'OK, bye!' deyir. Balon mətnləri açılır, bir nəticə yazılır.",
   "new_audio": [],
-  "visual": "mövcud: ChatTimeline, LiveChat, setPlaybackRate, İlora personaj kartı | yeni: növbə göstəricisi (S3 ortaq UI), lift səhnəsi (U2 mövzu)",
+  "visual": "mövcud: ChatTimeline, LiveChat, setPlaybackRate, İlora personaj kartı | yeni: növbə göstəricisi (S3 ortaq UI), nömrəli asılqanlı qarderob səhnəsi (kodla)",
   "komek": [
    "İpucu: Bölmə 1, Dərs 7: anlamayanda nə deyirdin?",
    "İlk söz: Sorry",
    "Nümunə və səs: Sorry? Say that again, please. (strangerF səsi, mövcud)"
   ],
   "review_variant": {
-   "situation_az": "Otel liftində səs-küy var, düymələr səndədir.\nLamir arxadan nəsə deyir. Anlamasan, soruş.",
+   "situation_az": "Kitabxanada nömrəli rəflər var, səs-küy var.\nLamir arxadan nəsə deyir. Anlamasan, soruş.",
    "accepted": [
     "Sorry? Say that again, please.",
     "Say that again, please.",
@@ -405,7 +405,7 @@
     }
    ],
    "shown_english": [],
-   "change": "adam (İlora → Lamir), yer (kurs binası → otel), fakt (4 → 5)"
+   "change": "adam (İlora → Lamir), yer (qarderob → kitabxana), fakt (4 → 5)"
   },
   "written_twin": {
    "mode": "W1.sesli",
@@ -427,7 +427,7 @@
    "shown_english": []
   },
   "reason": "Köhnə 'Söhbəti sırala' danışıq kanalındadır (liftdə üz-üzə) → kataloq §4: Mini dialoq. Balonları sıralamaq əvəzinə təmir ifadəsini və təşəkkürə cavabı özü deyir (Başa düşmədim).",
-  "risk": "1-ci səsləndirmə tez/alçaq olmalıdır (setPlaybackRate ~1.3 və ya səs həcmi) — telefonda yoxlanmayıb; rəqəmli bitişik sətir yoxdur. Öyrənən dərhal anlayıb 'Four?' desə, kanonik şaxə davam edir (təmir məcburi deyil). Təmir növbəsi heç vaxt səhv deyil. Qəbul siyahısı iki növbənindir. S3 hissədə 1; proxy 2 sorğu. fərziyyə Q1 (yazılı əkiz)."
+  "risk": "1-ci səsləndirmə tez/alçaq olmalıdır (setPlaybackRate ~1.3 və ya səs həcmi) — telefonda yoxlanmayıb; rəqəmli bitişik sətir yoxdur. Öyrənən dərhal anlayıb 'Four?' desə, kanonik şaxə davam edir (təmir məcburi deyil). Təmir növbəsi heç vaxt səhv deyil. Qəbul siyahısı iki növbənindir. S3 hissədə 1; proxy 2 sorğu. fərziyyə Q1 (yazılı əkiz). Yer liftdən qarderoba keçdi: eyni hissədə c05 və c10 artıq lift səhnəsidir."
  },
  {
   "id": "u2d1a_c11",

@@ -480,87 +480,48 @@
  },
  {
   "id": "u2d4_c13",
-  "goal": "Hərf-hərf deyilişi söhbətdə idarə etmək: hərfləri soruşmaq, çox tez deyiləndə “Sorry? More slowly, please.” ilə yavaş təkrar istəmək.",
-  "screen": "S3",
-  "mode": "S3.temir",
-  "skill": "speaking",
-  "situation_az": "Kursa yeni tələbə gəldi, adını siyahıya yazırsan.",
-  "learner_action": "2 növbəli söhbət: əvvəl tələbənin adını və yazılışını soruşur; tələbə hərfləri çox tez deyəndə yavaş təkrar istəyir. Hər növbəni mikrofonla deyir (istəsə yazaraq).",
-  "accepted": [
-   "What's your name? How do you spell it?",
-   "What's your name? Can you spell it, please?",
-   "Hi! What's your name? How do you spell it?",
+  "goal": "Hərf-hərf deyiliş söhbətini oxuyub anlamaq: sual, hərflər, “Sorry? More slowly, please.” xahişi və yavaş təkrar.",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Otel resepsiyasında işçi qonağın şəhərini soruşur.\nSöhbəti oxu: işçi siyahıya hansı yazılışı yazacaq?",
+  "learner_action": "Dörd balonu oxuyur, siyahıdakı 3 yazılış kartından düzünə toxunub Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Istanbul? How do you spell it?",
+   "It's I-S-T-A-N-B-U-L.",
    "Sorry? More slowly, please.",
-   "More slowly, please.",
-   "Slowly, please.",
-   "Sorry? Say that again, please.",
-   "Again, please."
+   "I, S, T, A, N, B, U, L.",
+   "I-S-T-A-N-B-U-L",
+   "E-S-T-A-N-B-U-L",
+   "I-S-T-A-M-B-U-L"
   ],
-  "partner_lines": [
-   {
-    "role": "strangerM",
-    "text": "It's S-A-double T-A-R.",
-    "existing": true
-   },
-   {
-    "role": "strangerM",
-    "text": "Thank you!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "1-ci növbədən sonra tələbə hərfləri tez deyir (1.25 sürət). 2-ci növbədə təmir xahişindən sonra həmin sətir 0.75 sürətlə təkrar çalınır, siyahıda SATTAR yazılır; bağlanış: “Thank you!”. Təmirsiz birbaşa “Thank you!” də kanonik yolu bitirir (təmir heç vaxt səhv deyil).",
+  "action_result": "Seçilən yazılış qonaq siyahısına düşür, yaşıl işarə çıxır. E ilə başlayan kart seçilsə: “Birinci hərf I-dir, E yox” (kind meaning).",
   "new_audio": [],
-  "visual": "mövcud: ChatTimeline, LiveChat lenti, HoldToTalk, setPlaybackRate, strangerM kartı | yeni: növbə göstəricisi, tələbə siyahısı kartı (kodla)",
+  "visual": "mövcud: komiks balonları, PersonDot | yeni: qonaq siyahısı və 3 yazılış kartı (kodla)",
   "komek": [
-   "İpucu: 1-ci növbədə iki sual lazımdır; çox tez gələndə nə xahiş edirsən?",
-   "İlk söz: What's / Sorry?",
-   "Nümunə və səs: Sorry? More slowly, please. (boy səsi, mövcud)"
+   "İpucu: Qonağın hərf-hərf dediyi sətrə bax.",
+   "Hədəfləri azalt: 2 kart qalır.",
+   "Açar sözün mənası: More slowly — daha yavaş."
   ],
   "review_variant": {
-   "situation_az": "Oteldə qonaq soyadını deyir, siyahıya yazırsan.",
-   "accepted": [
-    "How do you spell it?",
-    "Can you spell it, please?",
-    "Guliyeva? Can you spell it, please?",
+   "situation_az": "Hava limanında işçi qadının soyadını soruşur.\nSöhbəti oxu: işçi hansı yazılışı yazacaq?",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Guliyeva? How do you spell it?",
+    "It's G-U-L-I-Y-E-V-A.",
     "Sorry? More slowly, please.",
-    "More slowly, please.",
-    "Slowly, please.",
-    "Sorry? Say that again, please."
+    "G, U, L, I, Y, E, V, A.",
+    "G-U-L-I-Y-E-V-A",
+    "G-U-L-I-E-V-A",
+    "K-U-L-I-Y-E-V-A"
    ],
-   "partner_lines": [
-    {
-     "role": "strangerF",
-     "text": "It's Guliyeva.",
-     "existing": true
-    },
-    {
-     "role": "strangerF",
-     "text": "It's G-U-L-I-Y-E-V-A.",
-     "existing": true
-    },
-    {
-     "role": "strangerF",
-     "text": "OK! Thanks!",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (kişi tələbə → qadın qonaq), yer (kurs → otel), fakt (Sattar → Guliyeva)"
+   "change": "yer (otel → hava limanı), fakt (Istanbul → Guliyeva)"
   },
-  "written_twin": {
-   "mode": "W1.sesli",
-   "situation_az": "Yeni tələbə səsli mesajla adını hərf-hərf göndərdi.\nÇox tez danışır, hərfləri tuta bilmədin.",
-   "accepted": [
-    "Sorry? More slowly, please.",
-    "More slowly, please.",
-    "Slowly, please.",
-    "Sorry? Say that again, please."
-   ],
-   "shown_english": []
-  },
-  "reason": "Köhnə 'Söhbəti sırala' balonları sıralamaq idi (Duolingo tipli, oxu). Söhbət üz-üzədir və sual, hərflər, təmir, yavaş təkrar ardıcıllığından ibarətdir → Mini dialoq, Başa düşmədim. Öyrənən sıranı oxumur, özü aparır.",
-  "risk": "Bacarıq oxudan danışığa keçir. Proxy limiti: 2 sorğu. Tez çalma setPlaybackRate ilə, Expo Go-da telefonda yoxlanmalıdır. 1-ci növbədə yalnız ad sualı → Bir hissə qaldı. Bağlanış sətri “Thank you!” tələbənin sözüdür. fərziyyə Q1 (yazılı əkiz)."
+  "reason": "Köhnə “Söhbəti sırala” iki başqa adamın (B, G) söhbətini sıralamaq idi: öyrənən iştirakçı deyil, anlayır (kataloq §4 qeydi: anlamadırsa Oxu və et). Mapper əvvəl Mini dialoq etmişdi; U2-də danışıq hədəfdən çox, oxu az olduğu üçün Oxu və et-ə qaytarıldı (yoxlayıcı). Hissədə danışıq c12, c03, c09 ilə qalır.",
+  "risk": "“…” olan sətir vergüllə yazıldı. Hərf-hərf soruşma və yavaş təkrar xahişini danışıqda c12 (S2) və d3c_c11 (S3) məşq edir. Cavabdan əvvəl səs yoxdur."
  },
  {
   "id": "u2d4_c11",

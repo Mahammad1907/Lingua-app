@@ -58,7 +58,7 @@
   "shown_english": [
    "Tea?"
   ],
-  "action_result": "Cavab balonu gedir, Lamir “OK!” yazır. “No.” → Səhv (kind polite, quru səslənir); “No, I don't.” → Səhv (kind reply, Do you…? sualının cavabıdır).",
+  "action_result": "Cavab balonu gedir, Lamir “OK!” yazır. “No.” → Səhv (kind polite, quru səslənir); “No, I don't.” → Səhv (kind reply, Do you like sualının cavabıdır).",
   "new_audio": [],
   "visual": "mövcud: ChatTimeline (Lamir çatı), Field | yeni: yoxdur",
   "komek": [],
@@ -324,31 +324,26 @@
  },
  {
   "id": "u6x_c12",
-  "goal": "Yeməyi tərifləmək: It's delicious! (It delicious / I'm delicious yox).",
-  "screen": "W1",
-  "mode": "W1.sekil",
-  "skill": "writing",
-  "situation_az": "Axşam İloranın nənəsinin evindəsən. Şorba çox xoşuna gəlib.\nŞorbanın şəklini Tessaya göndərirsən.\nŞəklin altına tərif yaz.",
-  "learner_action": "Şorba şəklinin altına qısa tərif yazır və göndərir.",
-  "accepted": [
-   "It's delicious!",
-   "It's delicious.",
-   "Soup! It's delicious!"
+  "goal": "Yemək tərifini oxuyub anlamaq: It's delicious! hansı yemək haqqındadır, No, I don't. hansı.",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Şam yeməyindən sonra qonşu xanım evə gedib.\nİlora ona yazır. Nənə ingiliscə bilmir.\nNənəyə qonşunun bəyəndiyi yeməyi göstər.",
+  "learner_action": "Dörd mesajı oxuyur (səs yoxdur) və süfrədəki dörd yeməkdən (şorba, tort, çörək, çay) birinə toxunur.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Do you like the soup?",
+   "Yes! It's delicious! 😋",
+   "Do you like the cake?",
+   "No, I don't. 😕"
   ],
-  "partner_lines": [
-   {
-    "role": "friend",
-    "text": "Oh, nice! 😋",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Şəkil yazı ilə çata düşür, Tessa “Oh, nice! 😋” yazır. “It delicious!” → Səhv (kind be); “I'm delicious!” → Səhv (kind pronoun).",
+  "action_result": "Nənə şorba qazanını göstərib gülümsəyir (səssiz). Torta toxunsa: Səhv (kind meaning), izah “No, I don't. — tortu sevmir; It's delicious! şorba haqqındadır”.",
   "new_audio": [],
-  "visual": "mövcud: ChatTimeline, PhotoCard (şəkil önizləməsi), Field | yeni: nənənin şorba kasası şəkli (kodla və ya mövcud yemək ikonu)",
+  "visual": "mövcud: ChatTimeline (İlora və qonşu xanım), ResultPanel | yeni: süfrə ikonları (şorba, tort, çörək, çay), nənə fiquru (d6 səhnəsi)",
   "komek": [],
-  "reason": "Köhnə “Düz cümləni seç” üçüncü şəxs (Tessa) üçün seçim idi. İndi tərifi öyrənən özü yazır: Yaz, Şəkil altı (imtahanda yeni rejim, müxtəliflik üçün).",
-  "risk": "Bacarıq oxudan yazıya keçir. Danışan Tessadan öyrənənə keçdi (məqsəd eyni: tərif cümləsi). Tessanın “Oh, nice! 😋” sətri mövcuddur, mətn balonudur."
+  "reason": "Köhnə “Düz cümləni seç” Tessanın tərifini 3 hazır cümlədən seçdirirdi (anlama). Kataloq §4: anlama, yalnız mətn → Oxu və et. U6 balansı: yazı yuxarı, oxu aşağı idi. İmtahanda yazı c08, c11, c14-də qalır.",
+  "risk": "It's delicious! forması burada yazılmır, yalnız oxunur (istehsal d6_c04 danışıq və d8_c08 yazı). Danışan adsız qonşu xanımdır, kanon faktı yoxdur. d6_c10 da tərif/imtina yazışmasıdır, amma orada fərq doymaqdadır, burada sevmək/sevməmək. Təsadüfi düz 1/4. Səs yoxdur, yeni səs 0."
  },
  {
   "id": "u6x_c13",
@@ -464,7 +459,7 @@
    "Yes, I do.",
    "No, thanks. I'm full."
   ],
-  "action_result": "Tessanın mesajı narıncı işarələnir, altında boş cavab yeri açılır. Lamirin və ya İloranın mesajı seçilsə: Səhv (kind meaning), izah: “Yes, I do.” Do you like…? sualına, “No, thanks. I'm full.” More…? təklifinə cavabdır.",
+  "action_result": "Tessanın mesajı narıncı işarələnir, altında boş cavab yeri açılır. Lamirin və ya İloranın mesajı seçilsə: Səhv (kind meaning), izah: “Yes, I do.” Do you like sualına, “No, thanks. I'm full.” More təklifinə cavabdır.",
   "new_audio": [],
   "visual": "mövcud: ChatTimeline (qrup çatı, avatarlar) | yeni: yoxdur",
   "komek": [],

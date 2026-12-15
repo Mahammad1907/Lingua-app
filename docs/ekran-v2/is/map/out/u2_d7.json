@@ -707,8 +707,8 @@
   "screen": "L1",
   "mode": "L1.tap",
   "skill": "listening",
-  "situation_az": "İdman zalında yeni dolab alırsan.\nQəbul sənin dolabını deyir. Dolabına toxun.",
-  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuz), dolablardan (23, 32, 30, 22) birinə toxunur və Yoxla basır.",
+  "situation_az": "Zalda qrup məşqi var, matlar nömrələnib.\nMəşqçi sənin yerini deyir. Matına toxun.",
+  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuz), matlardan (23, 32, 30, 22) birinə toxunur və Yoxla basır.",
   "accepted": [],
   "partner_lines": [
    {
@@ -718,9 +718,9 @@
    }
   ],
   "shown_english": [],
-  "action_result": "Dolab açılır, üstünə öyrənənin adı yazılmış kart yapışır; transkript açılır.",
+  "action_result": "Mat işıqlanır, üstünə öyrənənin dəsmalı qoyulur; transkript açılır.",
   "new_audio": [],
-  "visual": "mövcud: u2/gym-lockers səhnəsi, ResultPanel | yeni: dolab nömrə nişanları (23, 32, 30, 22)",
+  "visual": "mövcud: u2/gym fonu, ResultPanel | yeni: nömrəli matlar (23, 32, 30, 22; kodla)",
   "komek": [
    "İpucu: Əvvəl onluğa, sonra tək rəqəmə qulaq as.",
    "Hədəfləri azalt: 4 dolabdan 2-si qalır.",
@@ -740,104 +740,46 @@
    "change": "yer (zal → hovuz), fakt (32 → 41; dolablar 14, 41, 40, 11)"
   },
   "reason": "Köhnə “Dinlə və seç” variant siyahısı idi; Tap / yerləşdir ilə dolab səhnəsində hərəkət olur.",
-  "risk": "fərziyyə Q15."
+  "risk": "fərziyyə Q15. Dolab yox, mat: d7a_c12 (dünənki hissə) eyni dolab səhnəsidir."
  },
  {
   "id": "u2d7b_c14",
-  "goal": "Yaş söhbətində səhv eşidilən yaşı (thirteen) düzəltmək: thirty.",
-  "screen": "S3",
-  "mode": "S3.duzelis",
-  "skill": "speaking",
-  "situation_az": "Zalda qeydiyyat. Rol kartında yaşın: 30.",
-  "learner_action": "Qadının sualına yaşını deyir; o səhv eşidəndə yaşını düzəldib bir də deyir (2 növbə, mikrofonla; istəsə yazaraq).",
-  "accepted": [
-   "I'm thirty.",
-   "Thirty.",
+  "goal": "Yaş söhbətində səhv eşidilən yaşın (thirteen) düzəldildiyini oxuyub anlamaq: thirty.",
+  "screen": "R1",
+  "mode": "R1.son",
+  "skill": "reading",
+  "situation_az": "İdman zalında qeydiyyat: işçi qadının yaşını yazır.\nSöhbəti oxu: formada hansı yaş qalır?",
+  "learner_action": "Dörd balonu oxuyur, formadakı yaş xanası üçün 3 kartdan (13, 30, 3) birinə toxunub Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "How old are you?",
    "I'm thirty. And you?",
-   "No, thirty.",
-   "No, I'm thirty.",
+   "Sorry? Thirteen?",
    "No, thirty. Three, zero."
   ],
-  "partner_lines": [
-   {
-    "role": "strangerF",
-    "text": "How old are you?",
-    "existing": true
-   },
-   {
-    "role": "strangerF",
-    "text": "Sorry? Thirteen?",
-    "existing": false
-   },
-   {
-    "role": "strangerF",
-    "text": "OK, thank you!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Qadın formada 13-ü pozub 30 yazır və “OK, thank you!” deyir; söhbət bağlanır.",
-  "new_audio": [
-   {
-    "role": "strangerF",
-    "text": "Sorry? Thirteen?"
-   },
-   {
-    "role": "strangerF",
-    "text": "Sorry? Fourteen?"
-   }
-  ],
-  "visual": "mövcud: ChatTimeline/LiveChat, HoldToTalk, strangerF avatarı | yeni: rol kartı (30, kodla), növbə göstəricisi, formada pozulan rəqəm",
+  "action_result": "Formada 13 pozulur, 30 yazılır, yaşıl işarə çıxır. 13 seçilsə: “Qadın düzəltdi — son balona bax” (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: komiks balonları, PersonDot | yeni: qeydiyyat forması, yaş kartları 13/30/3 (kodla)",
   "komek": [
-   "İpucu: 1-ci növbə: yaşını de. 2-ci növbə: o səhv eşitdi, “yox” deyib yaşını təkrarla.",
-   "İlk söz: I'm / No,",
-   "Nümunə və səs: I'm thirty. (girl səsi mövcud)"
+   "İpucu: Söhbətin sonuna bax: kimsə səhv eşidib.",
+   "Hədəfləri azalt: 2 kart qalır (13, 30).",
+   "Açar sözün mənası: No — yox."
   ],
   "review_variant": {
-   "situation_az": "Kursda tanışlıq. Rol kartında yaşın: 40.",
-   "accepted": [
+   "situation_az": "Kursda qeydiyyat: müəllim kişinin yaşını yazır.\nSöhbəti oxu: formada hansı yaş qalır?",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "How old are you?",
     "I'm forty.",
-    "Forty.",
-    "I'm forty. And you?",
-    "No, forty.",
-    "No, I'm forty.",
+    "Sorry? Fourteen?",
     "No, forty. Four, zero."
    ],
-   "partner_lines": [
-    {
-     "role": "strangerF",
-     "text": "Hi! How old are you?",
-     "existing": true
-    },
-    {
-     "role": "strangerF",
-     "text": "Sorry? Fourteen?",
-     "existing": false
-    },
-    {
-     "role": "strangerF",
-     "text": "OK!",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
    "change": "yer (zal → kurs), fakt (30/13 → 40/14)"
   },
-  "written_twin": {
-   "mode": "W1.cavab",
-   "situation_az": "Zalın qəbulu mesajda yaşını səhv başa düşüb.\nSən 30 yaşındasan. Düzəlt.",
-   "accepted": [
-    "No, thirty.",
-    "No, I'm thirty.",
-    "No, thirty. Three, zero.",
-    "No, I'm thirty. Three, zero."
-   ],
-   "shown_english": [
-    "Sorry? Thirteen?"
-   ]
-  },
-  "reason": "Köhnə “Söhbəti sırala” hazır balonları sıralatdırırdı. Söhbət üz-üzədir və yanlış eşitmə + düzəliş üzərində qurulub → Mini dialoq, Düzəliş növbəsi: öyrənən həm cavab verir, həm düzəldir.",
-  "risk": "Bacarıq oxudan danışığa keçir. 2 yeni səs (strangerF “Sorry? Thirteen?” kataloqda artıq planlanıb; “Sorry? Fourteen?” review üçün). Proxy olmadan Yoxlanmadı, şaxə yalnız yazılı yolda real olur. 1-ci növbədə 13 deyilsə: Situasiyaya uyğun deyil. fərziyyə Q1, Q14."
+  "reason": "Köhnə “Söhbəti sırala” iki başqa adamın (B, G) söhbətini sıralamaq idi: öyrənən anlayır → Oxu və et, Son vəziyyət (səhv eşidilən yaş düzəlir, son fakt seçilir). Mapper Mini dialoq etmişdi (2 yeni səs); U2 balansı üçün qaytarıldı, 2 yeni səs silindi.",
+  "risk": "Yaşı danışıqda c09 (S1) və d8_c13 məşq edir; “No, thirty” düzəlişini indi heç bir dərs tapşırığı danışıqda istəmir (itki kiçikdir, pool/review-da yazılı yolla qalır). Cavabdan əvvəl səs yoxdur."
  },
  {
   "id": "u2d7b_c16",

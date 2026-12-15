@@ -417,7 +417,7 @@
   "screen": "W1",
   "mode": "W1.iki",
   "skill": "writing",
-  "situation_az": "Qonşu qız sənə yazır. Halın yaxşıdır (😊).\nCavab ver və onun da halını soruş.",
+  "situation_az": "Qonşu qız sənə yazır. Sənin əhvalın: 😊.\nCavab ver və onun da halını soruş.",
   "learner_action": "İki sahəyə özü yazır: əvvəl halını və təşəkkürü, sonra geri sualı; Göndər (kafel yoxdur).",
   "accepted": [
    "I'm fine, thanks. And you?",
@@ -435,7 +435,7 @@
   "new_audio": [],
   "visual": "mövcud: ChatTimeline + Field (iki sahə, TwoTask fields/thread), 'Qonşu qız' avatarı | yeni: yoxdur",
   "komek": [
-   "İpucu: Əvvəl öz halını de və təşəkkür et, sonra eyni sualı ona qaytar.",
+   "İpucu: İki hissə: əvvəl öz halın, sonra eyni sual ona.",
    "İlk söz: I'm",
    "Söz bankı (U1, sual 20): I'm, fine, thanks, And, you, please, ?",
    "Nümunə və səs: I'm fine, thanks. And you? (girl səsi, mövcud)"
@@ -444,7 +444,7 @@
    "screen": "W1",
    "mode": "W1.iki",
    "skill": "writing",
-   "situation_az": "Kursdakı yoldaşın sənə yazır. Halın normaldır (🙂).\nCavab ver və onun da halını soruş.",
+   "situation_az": "Kursdakı yoldaşın sənə yazır. Sənin əhvalın: 🙂.\nCavab ver və onun da halını soruş.",
    "accepted": [
     "I'm OK, thanks. And you?",
     "I'm fine, thanks. And you?",
@@ -466,7 +466,7 @@
   "screen": "R1",
   "mode": "R1.cavabsiz",
   "skill": "reading",
-  "situation_az": "Qrup çatında üç yeni mesaj var, ikisinə cavab yazmısan.\nHansı mesaj cavabsız qalıb? Ona toxun.",
+  "situation_az": "Axşam telefonunda üç yeni mesaj var.\nİkisinə cavab yazmısan. Hansı cavabsız qalıb? Toxun.",
   "learner_action": "Qrup çatında üç mesajı və öz iki cavabını oxuyur, cavabsız qalan mesaja toxunur, sonra Yoxla.",
   "accepted": [],
   "partner_lines": [],
@@ -508,7 +508,7 @@
    "change": "yer: kurs çatı → idman zalının çatı; adam: başqa yazanlar; fakt: cavabsız qalan indi təşəkkürdür (Nora)"
   },
   "reason": "Köhnə 'Cavab cütü' cümlələri cavablarla cütləşdirirdi (match, qadağan). Kanal mesajdır və öyrənən anlayır → Oxu və et → Cavabsız qalan: cavab cütlərini bilmədən cavabsız mesajı tapmaq olmur.",
-  "risk": "Təsadüfi tapma 1/3. Köhnə G/B/F səsləri işlənmir (oxuda cavabdan əvvəl səs yoxdur). Cavablar mesajlardan sonra, tərs sırada və sitatsız durur ki, sıra ipucu olmasın. Lamir adlı personajdır, sabit fakt vermir."
+  "risk": "Təsadüfi tapma 1/3. Köhnə G/B/F səsləri işlənmir (oxuda cavabdan əvvəl səs yoxdur). Cavablar mesajlardan sonra, tərs sırada və sitatsız durur ki, sıra ipucu olmasın. Lamir adlı personajdır, sabit fakt vermir. Verifier: d4_c07 (qonşu gün) də \"kursun qrup çatı + cavabsız sual\" idi; yer şəxsi mesajlara dəyişdirildi. U1 dərslərində R1.cavabsiz 5 dəfədir (d3, d4, d5, d6, d8) — rejim payı hədd daxilində, amma təkrar hissi var."
  },
  {
   "id": "d5_c12",

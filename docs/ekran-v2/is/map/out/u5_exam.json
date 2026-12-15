@@ -1,432 +1,429 @@
 [
- {
-  "accepted": [
-   "It's a book.",
-   "It is a book.",
-   "It's my book.",
-   "It is my book.",
-   "This is a book.",
-   "This is my book.",
-   "Oh, it's a book."
-  ],
-  "partner_lines": [
-   {
-    "role": "friend",
-    "text": "What's this?",
-    "existing": true
-   },
-   {
-    "role": "friend",
-    "text": "Oh, OK!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "new_audio": [],
-  "komek": [],
-  "id": "u5x_c02",
-  "goal": "Əşyanın nə olduğunu demək: It's a book (a ilə).",
-  "screen": "S1",
-  "mode": "S1.cavab",
-  "skill": "speaking",
-  "situation_az": "Tessa sənin masandakı bir əşyanı göstərib soruşur.\nCavab ver.",
-  "learner_action": "Tessanın sualını dinləyir, şəkildəki əşyaya baxıb səslə (və ya “Yazaraq cavab ver”) cavab verir.",
-  "action_result": "Tessa “Oh, OK!” deyir və kitabı masaya qaytarır. “It's book.” → Səhv (kind article); “It's an book.” → Səhv (kind article).",
-  "visual": "mövcud: üz-üzə tərəf-müqabil kartı, HoldToTalk, DrawnScene otaq | yeni: masada kitab, Tessanın göstərən əli (kodla)",
-  "reason": "Köhnə tapşırıq artıq üz-üzə səsli cavab idi → Danış, Cavab ver. Situasiyada əşyanın adı verilmir (əvvəl “kitab” yazılırdı = cavabın tərcüməsi); kitab yalnız şəkildə görünür.",
-  "risk": "Köhnə tapşırıqda Tessanın sualı strangerF səsində idi; friend səsində “What's this?” və “Oh, OK!” var (səs = kimlik, yeni səs 0). İmtahanda Kömək yoxdur. Proxy olmadan Yoxlanmadı (Q2); yazılı cavab sayılır (Q11)."
- },
- {
-  "accepted": [
-   "No, it isn't. It's Ilora's.",
-   "No, it is not. It is Ilora's.",
-   "No, it's not. It's Ilora's.",
-   "No, it's Ilora's.",
-   "No, it isn't. It's Ilora's notebook.",
-   "No. It's Ilora's."
-  ],
-  "partner_lines": [],
-  "shown_english": [
-   "Is this your notebook?",
-   "Ilora"
-  ],
-  "new_audio": [],
-  "komek": [],
-  "id": "u5x_c03",
-  "goal": "Əşyanın kimə aid olduğunu yazmaq: No, it isn't. It's Ilora's.",
-  "screen": "W1",
-  "mode": "W1.cavab",
-  "skill": "writing",
-  "situation_az": "Tessa ofisdən bir dəftərin şəklini göndərir.\nDəftərin üstündəki ada bax və cavab yaz.",
-  "learner_action": "Çatda Tessanın sualını və dəftərin şəklini (üz qabığında “Ilora” adı) görür, cavabı klaviatura ilə yazıb göndərir.",
-  "action_result": "Cavab balonu gedir, Tessa yazır: “Oh, OK!” (yalnız mətn). “No, it's Ilora.” → Səhv (kind possessive); “Yes, it is.” → Situasiyaya uyğun deyil.",
-  "visual": "mövcud: ChatTimeline, Field, PhotoCard | yeni: üz qabığında “Ilora” yazılı dəftər şəkli",
-  "reason": "Köhnə tapşırıq artıq mesaja yazılı cavab idi → Yaz, Cavab yaz. “Bu, İloranın dəftəridir” cümləsi (cavabın tərcüməsi) situasiyadan çıxarıldı; sahib dəftərdəki ad etiketi ilə görünür.",
-  "risk": "Mesaj mətndir, səslənmir (check-written-quotes); köhnə friend səsi lazım deyil. Ad etiketi ingiliscə “Ilora” yazılır (ad, söz deyil). Yeni səs 0."
- },
- {
-  "accepted": [],
-  "partner_lines": [
-   {
-    "role": "girl",
-    "text": "It's on the table.",
-    "existing": true
-   },
-   {
-    "role": "friend",
-    "text": "Oh, thanks!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "new_audio": [],
-  "komek": [],
-  "id": "u5x_c04",
-  "goal": "Yer ifadəsini eşidib anlamaq: on the table — masanın üstündə.",
-  "screen": "L1",
-  "mode": "L1.tap",
-  "skill": "listening",
-  "situation_az": "Tessa evdə telefonunu axtarır. İlora onu görüb.\nDinlə və telefonun yerinə toxun.",
-  "learner_action": "İloranın sözünü dinləyir (təkrar və Yavaş pulsuz), otaq səhnəsində 4 yerdən birinə toxunub Yoxla basır.",
-  "action_result": "Masanın üstündə telefon görünür, transkript açılır, Tessa “Oh, thanks!” deyir. Masanın altı → Səhv (kind preposition: on — üstündə); stulun üstü/altı → Səhv (kind hearing: table — masa).",
-  "visual": "mövcud: DrawnScene room (masanın üstü/altı, stulun altı), AudioPanel | yeni: 4-cü yer — stulun üstü (kataloq L1 nümunəsi)",
-  "reason": "Köhnə tapşırıqda ingiliscə cümlə situasiyada yazılırdı (oxu, 3 variant). İndi cümlə gizlidir, eşidib səhnədə toxunursan → Dinlə və et, Tap. İmtahanda dinləmə payı artır (kataloq §9).",
-  "risk": "Bacarıq oxu → dinləmə. girl “It's on the table.” və friend “Oh, thanks!” var, yeni səs 0. Təsadüfi düz şansı 1/4. İmtahanda “Mətni göstər” yoxdur, təkrar dinləmək olar."
- },
- {
-  "accepted": [
-   "It's under the chair.",
-   "It is under the chair.",
-   "Under the chair.",
-   "Ilora, it's under the chair.",
-   "Oh, it's under the chair."
-  ],
-  "partner_lines": [
-   {
-    "role": "girl",
-    "text": "Where's my bag?",
-    "existing": true
-   },
-   {
-    "role": "girl",
-    "text": "Thank you!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "new_audio": [],
-  "komek": [],
-  "id": "u5x_c05",
-  "goal": "Əşyanın yerini demək: It's under the chair.",
-  "screen": "S1",
-  "mode": "S1.cavab",
-  "skill": "speaking",
-  "situation_az": "İlora çantasını axtarır və səndən soruşur.\nOtağa bax və cavab ver.",
-  "learner_action": "İloranın sualını dinləyir, otaq şəklində çantanı tapıb yerini səslə deyir.",
-  "action_result": "İlora stulun altından çantasını götürür, “Thank you!” deyir. “It's under chair.” → Səhv (kind article); “It's on the chair.” → Səhv (kind preposition); “They're under the chair.” → Səhv (kind pronoun).",
-  "visual": "mövcud: DrawnScene room, tərəf-müqabil kartı, HoldToTalk | yeni: stulun altında çanta (otaq səhnəsində əşya yerləşdirmə)",
-  "reason": "Köhnə tapşırıq üz-üzə səsli cavab idi → Danış, Cavab ver. “stulun altındadır” (cavabın tərcüməsi) situasiyadan çıxarıldı; yer şəkildə görünür.",
-  "risk": "Soruşan Lamirdən İloraya dəyişdi: boy səsində “Where's my bag?” yoxdur, girl səsində var (köhnədə strangerF idi; səs = kimlik). Yeni səs 0. Proxy olmadan Yoxlanmadı (Q2); yazılı cavab sayılır (Q11)."
- },
- {
-  "accepted": [
-   "They're on the chair.",
-   "They are on the chair.",
-   "Your keys are on the chair.",
-   "On the chair.",
-   "Ilora, they're on the chair."
-  ],
-  "partner_lines": [],
-  "shown_english": [
-   "Where are my keys?"
-  ],
-  "new_audio": [],
-  "komek": [],
-  "id": "u5x_c06",
-  "goal": "Çox əşyanın yerini They're ilə demək: They're on the chair.",
-  "screen": "W1",
-  "mode": "W1.cavab",
-  "skill": "writing",
-  "situation_az": "İlora işdədir, açarlarını axtarır və sənə yazır.\nSən onun evindəsən. Otağa bax və cavab yaz.",
-  "learner_action": "İloranın mesajını oxuyur, otaq şəklində açarları tapıb cavabı yazır.",
-  "action_result": "Cavab balonu gedir, İlora yazır: “Oh, thanks!” (yalnız mətn). “It's on the chair.” → Səhv (kind pronoun: açarlar çoxdur); “They on the chair.” → Səhv (kind be); “They're under the chair.” → Səhv (kind preposition).",
-  "visual": "mövcud: ChatTimeline, Field, DrawnScene room | yeni: stulun üstündə açarlar (otaq şəklinin çat foto kartı)",
-  "reason": "Köhnə “Söhbəti tamamla” 3 cavabdan seçim idi (qadağan format). They're/It's fərqi indi özün yazmaqla yoxlanır; İlora uzaqdadır → mesaj → Yaz. İmtahanda oxu azalır, yazı artır.",
-  "risk": "Bacarıq oxu → yazı. Köhnə səslər (girl sual, boy cavab) işlənmir; mesaj səslənmir. Yeni səs 0. “On the chair.” qısa cavab kimi qəbul olunur (They're yoxlanmır) — istəsəniz çıxarıla bilər."
- },
- {
-  "accepted": [
-   "Here they are!",
-   "Here they are.",
-   "Lamir, here they are!",
-   "Oh, here they are!",
-   "They're under the bed.",
-   "They are under the bed.",
-   "Here they are! They're under the bed."
-  ],
-  "partner_lines": [
-   {
-    "role": "boy",
-    "text": "Where are my shoes?",
-    "existing": true
-   },
-   {
-    "role": "boy",
-    "text": "Thank you!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "new_audio": [],
-  "komek": [],
-  "id": "u5x_c07",
-  "goal": "Çox əşyanı tapanda demək: Here they are!",
-  "screen": "S1",
-  "mode": "S1.cavab",
-  "skill": "speaking",
-  "situation_az": "Lamir ayaqqabılarını axtarır.\nSən onları görürsən və barmağınla göstərirsən.",
-  "learner_action": "Lamirin sualını dinləyir, çarpayının altındakı ayaqqabıları göstərərək səslə cavab verir.",
-  "action_result": "Lamir ayaqqabıları götürür, “Thank you!” deyir. “Here it is!” → Səhv (kind pronoun); “Here you go.” → Situasiyaya uyğun deyil (vermək deyil, tapmaq).",
-  "visual": "mövcud: DrawnScene room, HoldToTalk | yeni: çarpayının altında ayaqqabılar, göstərən əl ikonu",
-  "reason": "Köhnə “Tapanda de” üz-üzə səsli cavab idi → Danış, Cavab ver. Situasiya yalnız anı verir (tapıb göstərirsən), cümləni vermir.",
-  "risk": "Köhnədə soruşan Tessa idi, səs strangerF; friend səsində “Where are my shoes?” yoxdur, boy səsində var → soruşan Lamir oldu. “Oh, thanks!” boy-da yoxdur, boy “Thank you!” işlənir. Yeni səs 0. Proxy olmadan Yoxlanmadı (Q2)."
- },
- {
-  "accepted": [],
-  "partner_lines": [
-   {
-    "role": "strangerF",
-    "text": "My bag is brown.",
-    "existing": true
-   },
-   {
-    "role": "strangerF",
-    "text": "Oh, thanks!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "new_audio": [],
-  "komek": [],
-  "id": "u5x_c08",
-  "goal": "Rəngi eşidib anlamaq: My bag is brown.",
-  "screen": "L1",
-  "mode": "L1.tap",
-  "skill": "listening",
-  "situation_az": "Kafedə itmiş əşyalar rəfi var.\nBir qadın çantasını təsvir edir.\nDinlə və onun çantasına toxun.",
-  "learner_action": "Qadının sözünü dinləyir, rəfdəki 4 çantadan (qara, yaşıl, qəhvəyi, ağ) birinə toxunub Yoxla basır.",
-  "action_result": "Qəhvəyi çanta qadına verilir, transkript açılır, “Oh, thanks!” gəlir. Qara/yaşıl/ağ çanta → Səhv (kind hearing: brown — qəhvəyi).",
-  "visual": "mövcud: AudioPanel, SceneSpots | yeni: U5 itmiş əşyalar rəfi (qara, yaşıl, qəhvəyi, ağ çanta; koddakı rəf qəhvəyi/yaşıl çəkmir)",
-  "reason": "Köhnə tapşırıq 3 Azərbaycanca mənadan seçim idi (qadağan format). İndi eşidib düz çantaya toxunursan → Dinlə və et, Tap.",
-  "risk": "Köhnədə danışan Lamir idi, amma səs strangerF-dir (kataloq §6, səhv səs) və Lamirin çantasının rəngi kanonda ziddiyyətlidir (Q5, kanon gözləyir). Danışan adsız qadın oldu, ona görə kanon faktı yaranmır. Yeni səs 0. Təsadüfi düz şansı 1/4."
- },
- {
-  "accepted": [
-   "It's blue.",
-   "It is blue.",
-   "My phone is blue.",
-   "Blue.",
-   "My phone is blue, Ilora."
-  ],
-  "partner_lines": [
-   {
-    "role": "girl",
-    "text": "What color is your phone?",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "new_audio": [],
-  "komek": [],
-  "id": "u5x_c09",
-  "goal": "Əşyanın rəngini yazmaq: It's blue.",
-  "screen": "W1",
-  "mode": "W1.sesli",
-  "skill": "writing",
-  "situation_az": "İlora kafedə bir telefon tapıb, sənə səsli mesaj göndərir.\nSənin telefonun şəkildədir. Cavab yaz.",
-  "learner_action": "İloranın səsli mesajını dinləyir, öz telefonunun şəklinə (göy telefon) baxıb cavabı yazır.",
-  "action_result": "Cavab balonu gedir, İlora yazır: “Oh, OK!” (yalnız mətn). “It's a blue.” → Səhv (kind article); “My phone blue.” → Səhv (kind be); başqa rəng → Situasiyaya uyğun deyil.",
-  "visual": "mövcud: ChatTimeline, səsli mesaj balonu (callKind 'voice'), Field | yeni: öyrənənin göy telefonu kartı",
-  "reason": "Köhnə “Mesaj yaz” idi; rəng (“göydür”) situasiyada yazılırdı = cavabın tərcüməsi. İndi rəng şəkildə görünür. Səsli mesaj rejimi imtahanda Yaz rejimlərini müxtəlifləşdirir (bacarıq yazı qalır).",
-  "risk": "girl “What color is your phone?” var, yeni səs 0. Səs açılmasa mətn göstərilir, yazı adi qaydada qiymətlənir. Rəng şəkildə aydın göy olmalıdır (göy/yaşıl qarışmasın)."
- },
- {
-  "accepted": [
-   "Can I have a notebook, please?",
-   "Can I have your notebook, please?",
-   "Ilora, can I have a notebook, please?",
-   "Excuse me, can I have a notebook, please?",
-   "Thank you!",
-   "Thanks!",
-   "Thank you, Ilora!"
-  ],
-  "partner_lines": [
-   {
-    "role": "girl",
-    "text": "Sure. Here you go.",
-    "existing": true
-   },
-   {
-    "role": "girl",
-    "text": "OK!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "new_audio": [],
-  "komek": [],
-  "id": "u5x_c10",
-  "goal": "Nəzakətlə əşya istəmək və təşəkkür etmək: Can I have a notebook, please? — Thank you!",
-  "screen": "S3",
-  "mode": "S3.baslat",
-  "skill": "speaking",
-  "situation_az": "Dil kafesində dərs başlayır, sənin dəftərin yoxdur.\nİloranın iki dəftəri var. Söhbəti sən başlat.",
-  "learner_action": "2 növbəlik söhbət: əvvəl İloradan nəzakətlə dəftər istəyir, İlora verəndə təşəkkür edir.",
-  "action_result": "1-ci növbə: İlora “Sure. Here you go.” deyib dəftəri verir. 2-ci növbə: öyrənən təşəkkür edir, İlora “OK!” ilə bağlayır. “Give me a notebook.” → Səhv (kind polite); “Can I have my notebook?” → Səhv (kind possessive); “Can I a notebook?” → Səhv (kind missing).",
-  "visual": "mövcud: ChatTimeline lenti, HoldToTalk | yeni: növbə göstəricisi, İloranın əlində iki dəftər (rol kartı)",
-  "reason": "Köhnə “Nəzakətlə istə” tək replika idi; imtahanda 5 ekran lazım olduğu üçün Mini dialoq oldu (≤2 növbə). İkinci növbə köhnə u5x_c15-in məqsədini (xahiş → vermək → təşəkkür) danışıqda saxlayır.",
-  "risk": "Köhnədə verən Tessa idi, amma friend səsində “Sure. Here you go.” yoxdur, girl-də var → verən İlora oldu. Yeni səs 0. Exam: Mini dialoq ≤2 növbə; Kömək yoxdur. Proxy olmadan hər növbə Yoxlanmadı ola bilər (Q2), yazılı yol açıqdır (Q11)."
- },
- {
-  "accepted": [],
-  "partner_lines": [
-   {
-    "role": "friend",
-    "text": "Can I have a book, please?",
-    "existing": true
-   },
-   {
-    "role": "girl",
-    "text": "Sorry, I don't have a book.",
-    "existing": true
-   },
-   {
-    "role": "strangerM",
-    "text": "Sure. Here you go.",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "new_audio": [],
-  "komek": [],
-  "id": "u5x_c11",
-  "goal": "Xahişə imtina cavabını eşidib anlamaq: Sorry, I don't have a book.",
-  "screen": "L1",
-  "mode": "L1.tap",
-  "skill": "listening",
-  "situation_az": "Qatarda Tessa kitab istəyir. Yanında üç nəfər var.\nDinlə: Tessaya kim kitab verir? Ona toxun.",
-  "learner_action": "Tessanın xahişini və iki cavabı dinləyir, vaqondakı üç adamdan (İlora, kişi, qadın) birinə toxunub Yoxla basır.",
-  "action_result": "Kişi kitabı Tessaya verir, transkript açılır. İloraya toxunsa → Səhv (kind hearing: Sorry, I don't have — onda yoxdur); danışmayan qadına toxunsa → Səhv (kind hearing).",
-  "visual": "mövcud: AudioPanel, PersonDot | yeni: qatar vaqonu səhnəsi (İlora, kişi, kitab oxuyan qadın), kitab ikonu",
-  "reason": "Köhnə “Söhbəti tamamla” 3 cavabdan seçim idi (qadağan format). İmtina ilə razılığın fərqi indi eşidib düz adama toxunmaqla yoxlanır → Dinlə və et. İmtahanda dinləmə artır.",
-  "risk": "Bacarıq oxu → dinləmə. Üç sətir mövcud səslərdir (friend, girl, strangerM), yeni səs 0. Üçüncü hədəf (qadın) danışmır, zəif yayındırıcıdır; təsadüfi şans 1/3. İstəsəniz strangerF “Sorry, I don't have a book.” yazıla bilər (1 yeni səs)."
- },
- {
-  "accepted": [
-   "I'm at home.",
-   "I am at home.",
-   "I'm home.",
-   "At home.",
-   "Hi! I'm at home.",
-   "Hi Lamir! I'm at home."
-  ],
-  "partner_lines": [],
-  "shown_english": [
-   "Hi! I'm at work. Where are you?"
-  ],
-  "new_audio": [],
-  "komek": [],
-  "id": "u5x_c12",
-  "goal": "Harada olduğunu yazmaq: I'm at home.",
-  "screen": "W1",
-  "mode": "W1.cavab",
-  "skill": "writing",
-  "situation_az": "Axşamdır. Lamir işdən sənə yazır.\nŞəkilə bax: sən haradasan? Cavab yaz.",
-  "learner_action": "Lamirin mesajını oxuyur, öz şəklinə (evdə divanda) baxıb harada olduğunu yazır.",
-  "action_result": "Cavab balonu gedir, Lamir yazır: “OK!” (yalnız mətn). “I'm at work.” / “I'm at the cafe.” → Situasiyaya uyğun deyil; “I'm in home.” → Səhv (kind preposition); “I'm at the home.” → Səhv (kind article).",
-  "visual": "mövcud: ChatTimeline, Field | yeni: ev ikonu ilə öyrənənin şəkli (divan, lampa)",
-  "reason": "Köhnə “Mesaj yaz” idi → Yaz, Cavab yaz. “evdəsən” (cavabın tərcüməsi) situasiyadan çıxarıldı; yer şəkildə görünür.",
-  "risk": "Mesaj səslənmir. Yeni səs 0."
- },
- {
-  "accepted": [
-   "I have your wallet!",
-   "I have your wallet.",
-   "Hi! I have your wallet!",
-   "Oh, I have your wallet!"
-  ],
-  "partner_lines": [
-   {
-    "role": "strangerF",
-    "text": "Where's my wallet?",
-    "existing": true
-   },
-   {
-    "role": "strangerF",
-    "text": "Oh, thanks!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "new_audio": [],
-  "komek": [],
-  "id": "u5x_c13",
-  "goal": "Telefonda əşyanın səndə olduğunu demək: I have your wallet!",
-  "screen": "S1",
-  "mode": "S1.cavab",
-  "skill": "speaking",
-  "situation_az": "Kafedəki tanışın sənə zəng edir, pul kisəsini axtarır.\nŞəkilə bax və cavab ver.",
-  "learner_action": "Telefon zəngində qadının sualını dinləyir; şəkildə onun pul kisəsi sənin əlindədir; səslə cavab verir.",
-  "action_result": "Qadın “Oh, thanks!” deyir, zəng bitir. “I have you wallet.” → Səhv (kind possessive); “I have my wallet.” → Səhv (kind possessive); “Here it is!” → Situasiyaya uyğun deyil (telefonda göstərə bilmirsən).",
-  "visual": "mövcud: CallPanel (telefon kanal görünüşü), HoldToTalk | yeni: öyrənənin əlində qadının pul kisəsi",
-  "reason": "Köhnə “Telefonda cavab” səsli cavab idi → Danış, Cavab ver (telefon kanalı). “indi səndədir” (cavabın tərcüməsi) situasiyadan çıxarıldı; şəkil göstərir.",
-  "risk": "Köhnədə zəng edən Lamir idi, amma səs strangerF-dir (boy səsində “Where's my wallet?” yoxdur) → zəng edən adsız qadın tanış oldu, yeni səs 0. Proxy olmadan Yoxlanmadı (Q2); yazılı cavab sayılır (Q11)."
- },
- {
-  "accepted": [],
-  "partner_lines": [],
-  "shown_english": [
-   "Where are you?",
-   "Is this your phone?",
-   "What color is your bag?",
-   "I'm at the cafe.",
-   "It's black."
-  ],
-  "new_audio": [],
-  "komek": [],
-  "id": "u5x_c14",
-  "goal": "Mesajları oxuyub sual-cavab uyğunluğunu anlamaq (Where are you? / Is this your phone? / What color is your bag?).",
-  "screen": "R1",
-  "mode": "R1.cavabsiz",
-  "skill": "reading",
-  "situation_az": "Axşam kafedəsən. Üç dost yazıb, sən iki cavab göndərmisən.\nHansı mesaj cavabsız qalıb? Ona toxun.",
-  "learner_action": "Çatda Tessa, Lamir və İloranın mesajlarını və öz iki cavabını oxuyur, cavabsız qalan mesaja toxunub Yoxla basır.",
-  "action_result": "Lamirin “Is this your phone?” mesajı vurğulanır, altında cavab sahəsi yanır. Tessanın və ya İloranın mesajına toxunsa → Səhv (kind reply: I'm at the cafe. — Where are you?-in, It's black. — What color is your bag?-in cavabıdır).",
-  "visual": "mövcud: ChatThread (TaskScreens.tsx:161) | yeni: yoxdur (3 avatar mövcud)",
-  "reason": "Köhnə “Mesajlara cavab” cütləşdirmə idi (qadağan format). Eyni bilik — hansı cavab hansı suala uyğundur — indi Oxu və et, Cavabsız qalan ilə yoxlanır.",
-  "risk": "Cavablar sitatsız, aşağıda ayrıca durur, yoxsa tapşırıq gözlə həll olunur. Səs yoxdur (R1 qaydası). Təsadüfi şans 1/3."
- },
- {
-  "accepted": [],
-  "partner_lines": [],
-  "shown_english": [
-   "Can I have a pen, please?",
-   "Sorry, I don't have a pen.",
-   "I have a pen!",
-   "Sorry, I don't have a pen."
-  ],
-  "new_audio": [],
-  "komek": [],
-  "id": "u5x_c15",
-  "goal": "Xahişə gələn cavabları oxuyub anlamaq: I have a pen / Sorry, I don't have a pen.",
-  "screen": "R1",
-  "mode": "R1.hara",
-  "skill": "reading",
-  "situation_az": "Dərsdə sənin qələmin yoxdur. Qrup çatına yazmısan.\nKimdə qələm var? Onun şəklinə toxun.",
-  "learner_action": "Qrup çatında öz xahişini və üç dostun cavabını oxuyur, qələmi olan dostun avatarına toxunub Yoxla basır.",
-  "action_result": "İloranın avatarına qələm ikonu düşür. Lamirə və ya Tessaya toxunsa → Səhv (kind meaning: Sorry, I don't have — onda yoxdur).",
-  "visual": "mövcud: ChatThread, avatarlar | yeni: qələm ikonu",
-  "reason": "Köhnə “Söhbəti sırala” balon sıralaması idi (Duolingo tipli). Xahiş → vermək → təşəkkür ardıcıllığı danışıqda u5x_c10-un 2 növbəsinə keçdi; burada xahişə gələn cavabların mənası oxu ilə yoxlanır (imtahanda oxu ≥2 qalır).",
-  "risk": "Məqsəd dəyişir: sıra yox, cavabın mənası; sıra məqsədi u5x_c10-da saxlanır. u5x_c11 (dinləmə) ilə oxşar məntiq, amma fərqli bacarıq. Cavab verənlər: Lamir “Sorry, I don't have a pen.”, İlora “I have a pen!”, Tessa “Sorry, I don't have a pen.” — kanon faktı deyil (bu günə aid). Səs yoxdur."
- }
+  {
+    "accepted": [
+      "It's a book.",
+      "It is a book.",
+      "It's my book.",
+      "It is my book.",
+      "This is a book.",
+      "This is my book.",
+      "Oh, it's a book."
+    ],
+    "partner_lines": [
+      {
+        "role": "friend",
+        "text": "What's this?",
+        "existing": true
+      },
+      {
+        "role": "friend",
+        "text": "Oh, OK!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "new_audio": [],
+    "komek": [],
+    "id": "u5x_c02",
+    "goal": "Əşyanın nə olduğunu demək: It's a book (a ilə).",
+    "screen": "S1",
+    "mode": "S1.cavab",
+    "skill": "speaking",
+    "situation_az": "Tessa sənin masandakı bir əşyanı göstərib soruşur.\nCavab ver.",
+    "learner_action": "Tessanın sualını dinləyir, şəkildəki əşyaya baxıb səslə (və ya “Yazaraq cavab ver”) cavab verir.",
+    "action_result": "Tessa “Oh, OK!” deyir və kitabı masaya qaytarır. “It's book.” → Səhv (kind article); “It's an book.” → Səhv (kind article).",
+    "visual": "mövcud: üz-üzə tərəf-müqabil kartı, HoldToTalk, DrawnScene otaq | yeni: masada kitab, Tessanın göstərən əli (kodla)",
+    "reason": "Köhnə tapşırıq artıq üz-üzə səsli cavab idi → Danış, Cavab ver. Situasiyada əşyanın adı verilmir (əvvəl “kitab” yazılırdı = cavabın tərcüməsi); kitab yalnız şəkildə görünür.",
+    "risk": "Köhnə tapşırıqda Tessanın sualı strangerF səsində idi; friend səsində “What's this?” və “Oh, OK!” var (səs = kimlik, yeni səs 0). İmtahanda Kömək yoxdur. Proxy olmadan Yoxlanmadı (Q2); yazılı cavab sayılır (Q11)."
+  },
+  {
+    "accepted": [
+      "No, it isn't. It's Ilora's.",
+      "No, it is not. It is Ilora's.",
+      "No, it's not. It's Ilora's.",
+      "No, it's Ilora's.",
+      "No, it isn't. It's Ilora's notebook.",
+      "No. It's Ilora's."
+    ],
+    "partner_lines": [],
+    "shown_english": [
+      "Is this your notebook?",
+      "Ilora"
+    ],
+    "new_audio": [],
+    "komek": [],
+    "id": "u5x_c03",
+    "goal": "Əşyanın kimə aid olduğunu yazmaq: No, it isn't. It's Ilora's.",
+    "screen": "W1",
+    "mode": "W1.cavab",
+    "skill": "writing",
+    "situation_az": "Tessa ofisdən bir dəftərin şəklini göndərir.\nDəftərin üstündəki ada bax və cavab yaz.",
+    "learner_action": "Çatda Tessanın sualını və dəftərin şəklini (üz qabığında “Ilora” adı) görür, cavabı klaviatura ilə yazıb göndərir.",
+    "action_result": "Cavab balonu gedir, Tessa yazır: “Oh, OK!” (yalnız mətn). “No, it's Ilora.” → Səhv (kind possessive); “Yes, it is.” → Situasiyaya uyğun deyil.",
+    "visual": "mövcud: ChatTimeline, Field, PhotoCard | yeni: üz qabığında “Ilora” yazılı dəftər şəkli",
+    "reason": "Köhnə tapşırıq artıq mesaja yazılı cavab idi → Yaz, Cavab yaz. “Bu, İloranın dəftəridir” cümləsi (cavabın tərcüməsi) situasiyadan çıxarıldı; sahib dəftərdəki ad etiketi ilə görünür.",
+    "risk": "Mesaj mətndir, səslənmir (check-written-quotes); köhnə friend səsi lazım deyil. Ad etiketi ingiliscə “Ilora” yazılır (ad, söz deyil). Yeni səs 0."
+  },
+  {
+    "accepted": [],
+    "partner_lines": [
+      {
+        "role": "girl",
+        "text": "It's on the table.",
+        "existing": true
+      },
+      {
+        "role": "friend",
+        "text": "Oh, thanks!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "new_audio": [],
+    "komek": [],
+    "id": "u5x_c04",
+    "goal": "Yer ifadəsini eşidib anlamaq: on the table — masanın üstündə.",
+    "screen": "L1",
+    "mode": "L1.tap",
+    "skill": "listening",
+    "situation_az": "Tessa evdə telefonunu axtarır. İlora onu görüb.\nDinlə və telefonun yerinə toxun.",
+    "learner_action": "İloranın sözünü dinləyir (təkrar və Yavaş pulsuz), otaq səhnəsində 4 yerdən birinə toxunub Yoxla basır.",
+    "action_result": "Masanın üstündə telefon görünür, transkript açılır, Tessa “Oh, thanks!” deyir. Masanın altı → Səhv (kind preposition: on — üstündə); stulun üstü/altı → Səhv (kind hearing: table — masa).",
+    "visual": "mövcud: DrawnScene room (masanın üstü/altı, stulun altı), AudioPanel | yeni: 4-cü yer — stulun üstü (kataloq L1 nümunəsi)",
+    "reason": "Köhnə tapşırıqda ingiliscə cümlə situasiyada yazılırdı (oxu, 3 variant). İndi cümlə gizlidir, eşidib səhnədə toxunursan → Dinlə və et, Tap. İmtahanda dinləmə payı artır (kataloq §9).",
+    "risk": "Bacarıq oxu → dinləmə. girl “It's on the table.” və friend “Oh, thanks!” var, yeni səs 0. Təsadüfi düz şansı 1/4. İmtahanda “Mətni göstər” yoxdur, təkrar dinləmək olar."
+  },
+  {
+    "accepted": [
+      "It's under the chair.",
+      "It is under the chair.",
+      "Under the chair.",
+      "Ilora, it's under the chair.",
+      "Oh, it's under the chair."
+    ],
+    "partner_lines": [
+      {
+        "role": "girl",
+        "text": "Where's my bag?",
+        "existing": true
+      },
+      {
+        "role": "girl",
+        "text": "Thank you!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "new_audio": [],
+    "komek": [],
+    "id": "u5x_c05",
+    "goal": "Əşyanın yerini demək: It's under the chair.",
+    "screen": "S1",
+    "mode": "S1.cavab",
+    "skill": "speaking",
+    "situation_az": "İlora çantasını axtarır və səndən soruşur.\nOtağa bax və cavab ver.",
+    "learner_action": "İloranın sualını dinləyir, otaq şəklində çantanı tapıb yerini səslə deyir.",
+    "action_result": "İlora stulun altından çantasını götürür, “Thank you!” deyir. “It's under chair.” → Səhv (kind article); “It's on the chair.” → Səhv (kind preposition); “They're under the chair.” → Səhv (kind pronoun).",
+    "visual": "mövcud: DrawnScene room, tərəf-müqabil kartı, HoldToTalk | yeni: stulun altında çanta (otaq səhnəsində əşya yerləşdirmə)",
+    "reason": "Köhnə tapşırıq üz-üzə səsli cavab idi → Danış, Cavab ver. “stulun altındadır” (cavabın tərcüməsi) situasiyadan çıxarıldı; yer şəkildə görünür.",
+    "risk": "Soruşan Lamirdən İloraya dəyişdi: boy səsində “Where's my bag?” yoxdur, girl səsində var (köhnədə strangerF idi; səs = kimlik). Yeni səs 0. Proxy olmadan Yoxlanmadı (Q2); yazılı cavab sayılır (Q11)."
+  },
+  {
+    "accepted": [],
+    "partner_lines": [],
+    "shown_english": [
+      "Ilora: Where are my keys?",
+      "Lamir: Where's my phone?",
+      "Tessa: It's on the table.",
+      "Tessa: They're on the chair."
+    ],
+    "new_audio": [],
+    "komek": [],
+    "id": "u5x_c06",
+    "goal": "It's / They're fərqini oxuyub anlamaq: çox əşya üçün They're on the chair.",
+    "screen": "R1",
+    "mode": "R1.hara",
+    "skill": "reading",
+    "situation_az": "İlora açarlarını, Lamir telefonunu axtarır.\nTessa çatda ikisinə də cavab yazdı.\nOxu və hər əşyanı yerinə qoy.",
+    "learner_action": "Dörd balonu oxuyur, açarları və telefonu otaq şəklində düz yerə sürüşdürür, Yoxla basır.",
+    "action_result": "Açarlar stulun üstünə, telefon masanın üstünə gedir. Yerlər dəyişik qoyulsa: Səhv (kind plural) — “They're çox əşya üçündür: açarlar.”",
+    "visual": "mövcud: ChatTimeline, DrawnScene room, ScenePlaceBoard, ResultPanel | yeni: açar və telefon kartları (kodla)",
+    "reason": "Köhnə “Söhbəti tamamla” 3 cavabdan seçim idi — It's/They're fərqini tanımaq (oxu). Oxu və et → Hara: Tessanın cavabları sualların əks sırasındadır, sıra ilə yox, yalnız It's/They're ilə həll olunur. Bölmədə oxu hədəfdən az idi (kataloq §8).",
+    "risk": "Yazıdan oxuya keçdi (balans). İmtahanda They're istehsalı yoxdur (dərsdə d4_c22, d4_c28, d4_c29-da var). Təsadüfi düz 1/2. d4_c23 ilə eyni quruluş (imtahan dərsi yoxlayır)."
+  },
+  {
+    "accepted": [
+      "Here they are!",
+      "Here they are.",
+      "Lamir, here they are!",
+      "Oh, here they are!",
+      "They're under the bed.",
+      "They are under the bed.",
+      "Here they are! They're under the bed."
+    ],
+    "partner_lines": [
+      {
+        "role": "boy",
+        "text": "Where are my shoes?",
+        "existing": true
+      },
+      {
+        "role": "boy",
+        "text": "Thank you!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "new_audio": [],
+    "komek": [],
+    "id": "u5x_c07",
+    "goal": "Çox əşyanı tapanda demək: Here they are!",
+    "screen": "S1",
+    "mode": "S1.cavab",
+    "skill": "speaking",
+    "situation_az": "Lamir ayaqqabılarını axtarır.\nSən onları görürsən və barmağınla göstərirsən.",
+    "learner_action": "Lamirin sualını dinləyir, çarpayının altındakı ayaqqabıları göstərərək səslə cavab verir.",
+    "action_result": "Lamir ayaqqabıları götürür, “Thank you!” deyir. “Here it is!” → Səhv (kind pronoun); “Here you go.” → Situasiyaya uyğun deyil (vermək deyil, tapmaq).",
+    "visual": "mövcud: DrawnScene room, HoldToTalk | yeni: çarpayının altında ayaqqabılar, göstərən əl ikonu",
+    "reason": "Köhnə “Tapanda de” üz-üzə səsli cavab idi → Danış, Cavab ver. Situasiya yalnız anı verir (tapıb göstərirsən), cümləni vermir.",
+    "risk": "Köhnədə soruşan Tessa idi, səs strangerF; friend səsində “Where are my shoes?” yoxdur, boy səsində var → soruşan Lamir oldu. “Oh, thanks!” boy-da yoxdur, boy “Thank you!” işlənir. Yeni səs 0. Proxy olmadan Yoxlanmadı (Q2)."
+  },
+  {
+    "accepted": [],
+    "partner_lines": [
+      {
+        "role": "strangerF",
+        "text": "My bag is brown.",
+        "existing": true
+      },
+      {
+        "role": "strangerF",
+        "text": "Oh, thanks!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "new_audio": [],
+    "komek": [],
+    "id": "u5x_c08",
+    "goal": "Rəngi eşidib anlamaq: My bag is brown.",
+    "screen": "L1",
+    "mode": "L1.tap",
+    "skill": "listening",
+    "situation_az": "Kafedə itmiş əşyalar rəfi var.\nBir qadın çantasını təsvir edir.\nDinlə və onun çantasına toxun.",
+    "learner_action": "Qadının sözünü dinləyir, rəfdəki 4 çantadan (qara, yaşıl, qəhvəyi, ağ) birinə toxunub Yoxla basır.",
+    "action_result": "Qəhvəyi çanta qadına verilir, transkript açılır, “Oh, thanks!” gəlir. Qara/yaşıl/ağ çanta → Səhv (kind hearing: brown — qəhvəyi).",
+    "visual": "mövcud: AudioPanel, SceneSpots | yeni: U5 itmiş əşyalar rəfi (qara, yaşıl, qəhvəyi, ağ çanta; koddakı rəf qəhvəyi/yaşıl çəkmir)",
+    "reason": "Köhnə tapşırıq 3 Azərbaycanca mənadan seçim idi (qadağan format). İndi eşidib düz çantaya toxunursan → Dinlə və et, Tap.",
+    "risk": "Köhnədə danışan Lamir idi, amma səs strangerF-dir (kataloq §6, səhv səs) və Lamirin çantasının rəngi kanonda ziddiyyətlidir (Q5, kanon gözləyir). Danışan adsız qadın oldu, ona görə kanon faktı yaranmır. Yeni səs 0. Təsadüfi düz şansı 1/4."
+  },
+  {
+    "accepted": [
+      "It's blue.",
+      "It is blue.",
+      "My phone is blue.",
+      "Blue.",
+      "My phone is blue, Ilora."
+    ],
+    "partner_lines": [
+      {
+        "role": "girl",
+        "text": "What color is your phone?",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "new_audio": [],
+    "komek": [],
+    "id": "u5x_c09",
+    "goal": "Əşyanın rəngini yazmaq: It's blue.",
+    "screen": "W1",
+    "mode": "W1.sesli",
+    "skill": "writing",
+    "situation_az": "İlora kafedə bir telefon tapıb, sənə səsli mesaj göndərir.\nSənin telefonun şəkildədir. Cavab yaz.",
+    "learner_action": "İloranın səsli mesajını dinləyir, öz telefonunun şəklinə (göy telefon) baxıb cavabı yazır.",
+    "action_result": "Cavab balonu gedir, İlora yazır: “Oh, OK!” (yalnız mətn). “It's a blue.” → Səhv (kind article); “My phone blue.” → Səhv (kind be); başqa rəng → Situasiyaya uyğun deyil.",
+    "visual": "mövcud: ChatTimeline, səsli mesaj balonu (callKind 'voice'), Field | yeni: öyrənənin göy telefonu kartı",
+    "reason": "Köhnə “Mesaj yaz” idi; rəng (“göydür”) situasiyada yazılırdı = cavabın tərcüməsi. İndi rəng şəkildə görünür. Səsli mesaj rejimi imtahanda Yaz rejimlərini müxtəlifləşdirir (bacarıq yazı qalır).",
+    "risk": "girl “What color is your phone?” var, yeni səs 0. Səs açılmasa mətn göstərilir, yazı adi qaydada qiymətlənir. Rəng şəkildə aydın göy olmalıdır (göy/yaşıl qarışmasın)."
+  },
+  {
+    "accepted": [
+      "Can I have a notebook, please?",
+      "Can I have your notebook, please?",
+      "Ilora, can I have a notebook, please?",
+      "Excuse me, can I have a notebook, please?",
+      "Thank you!",
+      "Thanks!",
+      "Thank you, Ilora!"
+    ],
+    "partner_lines": [
+      {
+        "role": "girl",
+        "text": "Sure. Here you go.",
+        "existing": true
+      },
+      {
+        "role": "girl",
+        "text": "OK!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "new_audio": [],
+    "komek": [],
+    "id": "u5x_c10",
+    "goal": "Nəzakətlə əşya istəmək və təşəkkür etmək: Can I have a notebook, please? — Thank you!",
+    "screen": "S3",
+    "mode": "S3.baslat",
+    "skill": "speaking",
+    "situation_az": "Dil kafesində dərs başlayır, sənin dəftərin yoxdur.\nİloranın iki dəftəri var. Söhbəti sən başlat.",
+    "learner_action": "2 növbəlik söhbət: əvvəl İloradan nəzakətlə dəftər istəyir, İlora verəndə təşəkkür edir.",
+    "action_result": "1-ci növbə: İlora “Sure. Here you go.” deyib dəftəri verir. 2-ci növbə: öyrənən təşəkkür edir, İlora “OK!” ilə bağlayır. “Give me a notebook.” → Səhv (kind polite); “Can I have my notebook?” → Səhv (kind possessive); “Can I a notebook?” → Səhv (kind missing).",
+    "visual": "mövcud: ChatTimeline lenti, HoldToTalk | yeni: növbə göstəricisi, İloranın əlində iki dəftər (rol kartı)",
+    "reason": "Köhnə “Nəzakətlə istə” tək replika idi; imtahanda 5 ekran lazım olduğu üçün Mini dialoq oldu (≤2 növbə). İkinci növbə köhnə u5x_c15-in məqsədini (xahiş → vermək → təşəkkür) danışıqda saxlayır.",
+    "risk": "Köhnədə verən Tessa idi, amma friend səsində “Sure. Here you go.” yoxdur, girl-də var → verən İlora oldu. Yeni səs 0. Exam: Mini dialoq ≤2 növbə; Kömək yoxdur. Proxy olmadan hər növbə Yoxlanmadı ola bilər (Q2), yazılı yol açıqdır (Q11)."
+  },
+  {
+    "accepted": [],
+    "partner_lines": [
+      {
+        "role": "friend",
+        "text": "Can I have a book, please?",
+        "existing": true
+      },
+      {
+        "role": "girl",
+        "text": "Sorry, I don't have a book.",
+        "existing": true
+      },
+      {
+        "role": "strangerM",
+        "text": "Sure. Here you go.",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "new_audio": [],
+    "komek": [],
+    "id": "u5x_c11",
+    "goal": "Xahişə imtina cavabını eşidib anlamaq: Sorry, I don't have a book.",
+    "screen": "L1",
+    "mode": "L1.tap",
+    "skill": "listening",
+    "situation_az": "Qatarda Tessa kitab istəyir. Yanında İlora və iki yolçu var.\nDinlə: Tessaya kim kitab verir? Ona toxun.",
+    "learner_action": "Tessanın xahişini və iki cavabı dinləyir, vaqondakı üç adamdan (İlora, kişi, qadın) birinə toxunub Yoxla basır.",
+    "action_result": "Kişi kitabı Tessaya verir, transkript açılır. İloraya toxunsa → Səhv (kind hearing: Sorry, I don't have — onda yoxdur); danışmayan qadına toxunsa → Səhv (kind hearing).",
+    "visual": "mövcud: AudioPanel, PersonDot | yeni: qatar vaqonu səhnəsi (İlora, kişi, kitab oxuyan qadın), kitab ikonu",
+    "reason": "Köhnə “Söhbəti tamamla” 3 cavabdan seçim idi (qadağan format). İmtina ilə razılığın fərqi indi eşidib düz adama toxunmaqla yoxlanır → Dinlə və et. İmtahanda dinləmə artır.",
+    "risk": "Bacarıq oxu → dinləmə. Üç sətir mövcud səslərdir (friend, girl, strangerM), yeni səs 0. Üçüncü hədəf (qadın) danışmır, zəif yayındırıcıdır; təsadüfi şans 1/3. İstəsəniz strangerF “Sorry, I don't have a book.” yazıla bilər (1 yeni səs)."
+  },
+  {
+    "accepted": [
+      "I'm at home.",
+      "I am at home.",
+      "I'm home.",
+      "At home.",
+      "Hi! I'm at home.",
+      "Hi Lamir! I'm at home."
+    ],
+    "partner_lines": [],
+    "shown_english": [
+      "Hi! I'm at work. Where are you?"
+    ],
+    "new_audio": [],
+    "komek": [],
+    "id": "u5x_c12",
+    "goal": "Harada olduğunu yazmaq: I'm at home.",
+    "screen": "W1",
+    "mode": "W1.cavab",
+    "skill": "writing",
+    "situation_az": "Axşamdır. Lamir işdən sənə yazır.\nŞəkilə bax: sən haradasan? Cavab yaz.",
+    "learner_action": "Lamirin mesajını oxuyur, öz şəklinə (evdə divanda) baxıb harada olduğunu yazır.",
+    "action_result": "Cavab balonu gedir, Lamir yazır: “OK!” (yalnız mətn). “I'm at work.” / “I'm at the cafe.” → Situasiyaya uyğun deyil; “I'm in home.” → Səhv (kind preposition); “I'm at the home.” → Səhv (kind article).",
+    "visual": "mövcud: ChatTimeline, Field | yeni: ev ikonu ilə öyrənənin şəkli (divan, lampa)",
+    "reason": "Köhnə “Mesaj yaz” idi → Yaz, Cavab yaz. “evdəsən” (cavabın tərcüməsi) situasiyadan çıxarıldı; yer şəkildə görünür.",
+    "risk": "Mesaj səslənmir. Yeni səs 0."
+  },
+  {
+    "accepted": [
+      "I have your wallet!",
+      "I have your wallet.",
+      "Hi! I have your wallet!",
+      "Oh, I have your wallet!"
+    ],
+    "partner_lines": [
+      {
+        "role": "strangerF",
+        "text": "Where's my wallet?",
+        "existing": true
+      },
+      {
+        "role": "strangerF",
+        "text": "Oh, thanks!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "new_audio": [],
+    "komek": [],
+    "id": "u5x_c13",
+    "goal": "Telefonda əşyanın səndə olduğunu demək: I have your wallet!",
+    "screen": "S1",
+    "mode": "S1.cavab",
+    "skill": "speaking",
+    "situation_az": "Kafedəki tanışın sənə zəng edir, pul kisəsini axtarır.\nŞəkilə bax və cavab ver.",
+    "learner_action": "Telefon zəngində qadının sualını dinləyir; şəkildə onun pul kisəsi sənin əlindədir; səslə cavab verir.",
+    "action_result": "Qadın “Oh, thanks!” deyir, zəng bitir. “I have you wallet.” → Səhv (kind possessive); “I have my wallet.” → Səhv (kind possessive); “Here it is!” → Situasiyaya uyğun deyil (telefonda göstərə bilmirsən).",
+    "visual": "mövcud: CallPanel (telefon kanal görünüşü), HoldToTalk | yeni: öyrənənin əlində qadının pul kisəsi",
+    "reason": "Köhnə “Telefonda cavab” səsli cavab idi → Danış, Cavab ver (telefon kanalı). “indi səndədir” (cavabın tərcüməsi) situasiyadan çıxarıldı; şəkil göstərir.",
+    "risk": "Köhnədə zəng edən Lamir idi, amma səs strangerF-dir (boy səsində “Where's my wallet?” yoxdur) → zəng edən adsız qadın tanış oldu, yeni səs 0. Proxy olmadan Yoxlanmadı (Q2); yazılı cavab sayılır (Q11)."
+  },
+  {
+    "accepted": [],
+    "partner_lines": [],
+    "shown_english": [
+      "Where are you?",
+      "Is this your phone?",
+      "What color is your bag?",
+      "I'm at the cafe.",
+      "It's black."
+    ],
+    "new_audio": [],
+    "komek": [],
+    "id": "u5x_c14",
+    "goal": "Mesajları oxuyub sual-cavab uyğunluğunu anlamaq (Where are you? / Is this your phone? / What color is your bag?).",
+    "screen": "R1",
+    "mode": "R1.cavabsiz",
+    "skill": "reading",
+    "situation_az": "Axşam kafedəsən. Üç dost yazıb, sən iki cavab göndərmisən.\nHansı mesaj cavabsız qalıb? Ona toxun.",
+    "learner_action": "Çatda Tessa, Lamir və İloranın mesajlarını və öz iki cavabını oxuyur, cavabsız qalan mesaja toxunub Yoxla basır.",
+    "action_result": "Lamirin “Is this your phone?” mesajı vurğulanır, altında cavab sahəsi yanır. Tessanın və ya İloranın mesajına toxunsa → Səhv (kind reply: I'm at the cafe. — Where are you?-in, It's black. — What color is your bag?-in cavabıdır).",
+    "visual": "mövcud: ChatThread (TaskScreens.tsx:161) | yeni: yoxdur (3 avatar mövcud)",
+    "reason": "Köhnə “Mesajlara cavab” cütləşdirmə idi (qadağan format). Eyni bilik — hansı cavab hansı suala uyğundur — indi Oxu və et, Cavabsız qalan ilə yoxlanır.",
+    "risk": "Cavablar sitatsız, aşağıda ayrıca durur, yoxsa tapşırıq gözlə həll olunur. Səs yoxdur (R1 qaydası). Təsadüfi şans 1/3."
+  },
+  {
+    "accepted": [],
+    "partner_lines": [],
+    "shown_english": [
+      "Can I have a pen, please?",
+      "Sorry, I don't have a pen.",
+      "I have a pen!",
+      "Sorry, I don't have a pen."
+    ],
+    "new_audio": [],
+    "komek": [],
+    "id": "u5x_c15",
+    "goal": "Xahişə gələn cavabları oxuyub anlamaq: I have a pen / Sorry, I don't have a pen.",
+    "screen": "R1",
+    "mode": "R1.hara",
+    "skill": "reading",
+    "situation_az": "Dərsdə sənin qələmin yoxdur. Qrup çatına yazmısan.\nKimdə qələm var? Onun şəklinə toxun.",
+    "learner_action": "Qrup çatında öz xahişini və üç dostun cavabını oxuyur, qələmi olan dostun avatarına toxunub Yoxla basır.",
+    "action_result": "İloranın avatarına qələm ikonu düşür. Lamirə və ya Tessaya toxunsa → Səhv (kind meaning: Sorry, I don't have — onda yoxdur).",
+    "visual": "mövcud: ChatThread, avatarlar | yeni: qələm ikonu",
+    "reason": "Köhnə “Söhbəti sırala” balon sıralaması idi (Duolingo tipli). Xahiş → vermək → təşəkkür ardıcıllığı danışıqda u5x_c10-un 2 növbəsinə keçdi; burada xahişə gələn cavabların mənası oxu ilə yoxlanır (imtahanda oxu ≥2 qalır).",
+    "risk": "Məqsəd dəyişir: sıra yox, cavabın mənası; sıra məqsədi u5x_c10-da saxlanır. u5x_c11 (dinləmə) ilə oxşar məntiq, amma fərqli bacarıq. Cavab verənlər: Lamir “Sorry, I don't have a pen.”, İlora “I have a pen!”, Tessa “Sorry, I don't have a pen.” — kanon faktı deyil (bu günə aid). Səs yoxdur."
+  }
 ]

@@ -184,8 +184,8 @@
     "existing": true
    },
    {
-    "role": "girl",
-    "text": "I'm [ad]",
+    "role": "strangerM",
+    "text": "My name is Ali.",
     "existing": true
    },
    {
@@ -195,9 +195,9 @@
    }
   ],
   "shown_english": [],
-  "action_result": "Tessa paltosunu geyinib əl yelləyir, İlora ad kartını taxır, Lamir zala keçir. Transkript açılır: Hi! / I'm [ad] / Bye!. Səhv yer → kind hearing.",
+  "action_result": "Tessa paltosunu geyinib əl yelləyir, Ali ad kartını taxır, Lamir zala keçir. Transkript açılır: Hi! / My name is Ali. / Bye!. Səhv yer → kind hearing.",
   "new_audio": [],
-  "visual": "mövcud: d8/party-door fonu, PersonDot avatarları (Lamir, İlora, Tessa) | yeni: give lövhəsi, palto və ad kartı ikonları (kodla)",
+  "visual": "mövcud: d8/party-door fonu, PersonDot avatarları (Lamir, adsız qonaq oğlan, Tessa) | yeni: give lövhəsi, palto və ad kartı ikonları (kodla)",
   "komek": [
    "İpucu: Biri yenicə gəlib, biri gedir, biri özünü tanıdır.",
    "Hədəfləri azalt: Lamir sönür, 2 qonaq qalır.",
@@ -212,25 +212,25 @@
    "partner_lines": [
     {
      "role": "girl",
-     "text": "Hello!",
+     "text": "Goodbye!",
      "existing": true
     },
     {
      "role": "boy",
-     "text": "My name is [ad]",
+     "text": "Hello!",
      "existing": true
     },
     {
-     "role": "friend",
-     "text": "Goodbye!",
+     "role": "strangerM",
+     "text": "My name is Ali.",
      "existing": true
     }
    ],
    "shown_english": [],
-   "change": "yer: ziyafət → kursun qapısı; adam: adını deyən İlora → Lamir; fakt: Hi/I'm/Bye → Hello/My name is/Goodbye"
+   "change": "yer: ziyafət → kursun qapısı; sıra və adamlar: gedən İlora, gələn Lamir, adını deyən adsız oğlan; fakt: Hi/Bye → Hello/Goodbye"
   },
   "reason": "'Kim nə dedi?' məna cütləşdirməsidir (qadağan). Kartın mövcud 3 səsi dinləmə hərəkətinə çevrilir: salam, ad və sağollaşma funksiyaya görə (gələn / özünü tanıdan / gedən) ayrılır. Oxu → dinləmə (U1 hədəfi: dinləmə 8 → 20).",
-  "risk": "Qız səsi 'I'm [ad]' faylında yalnız 'I'm' deyilir, ad yeri səssizdir (köhnə [ad] qaydası); review-dakı 'My name is [ad]' də elədir. Təsadüfi düz paylama 1/6. Səhnədə palto və ya əl yelləmə şəkli cavabı verməməlidir. Tessanın adı hələ deyilmir, yalnız avatar."
+  "risk": "Köhnə girl 'I'm [ad]' və boy 'My name is [ad]' fayllarında ad yeri boşdur (yalnız 'I'm' / 'My name is' səslənir), ona görə dinləmədə işlənmir; əvəzinə mövcud strangerM 'My name is Ali.' götürüldü (Anna hələ öyrədilməyib, yeni səs yoxdur). İlora özünü öyrənənə yenidən tanıtmır (D1-dən tanışdırlar). Təsadüfi düz paylama 1/6. Səhnədə palto və ya əl yelləmə şəkli cavabı verməməlidir. Tessanın adı hələ deyilmir, yalnız avatar. Eyni sətri (strangerM My name is Ali.) növbəti d2_c06 də işlədir: eyni adsız oğlan kimi göstərilə bilər, amma təkrar hissi var."
  },
  {
   "id": "d2_c06",

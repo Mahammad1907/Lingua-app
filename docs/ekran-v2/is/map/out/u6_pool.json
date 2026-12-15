@@ -309,7 +309,7 @@
   "new_audio": [],
   "visual": "mövcud: ChatThread (TaskScreens.tsx), ResultPanel | yeni: yoxdur",
   "komek": [
-   "İpucu: Hər cavab hansı suala uyğundur? Seçim sualına seçimlə, Do you like…? sualına do ilə cavab verilir.",
+   "İpucu: Hər cavab hansı suala uyğundur? Seçim sualına seçimlə, Do you like sualına do ilə cavab verilir.",
    "Hədəfləri azalt: 3 mesajdan 2-si qalır",
    "Açar sözün mənası: Milk — süd"
   ],
@@ -453,7 +453,7 @@
   "new_audio": [],
   "visual": "mövcud: CallPanel (video görünüşü), PhotoCard, HoldToTalk | yeni: bulanıq → aydın alma kartı (kodla)",
   "komek": [
-   "İpucu: apple sait səslə başlayır — qarşısında a yox, başqa söz.",
+   "İpucu: Meyvənin adı sait səslə başlayır: a, yoxsa an?",
    "İlk söz: It's",
    "Nümunə və səs: It's an apple. (narrator və girl səsləri var)"
   ],
@@ -612,7 +612,7 @@
   "new_audio": [],
   "visual": "mövcud: ChatTimeline (boş çat), Field, ResultPanel | yeni: idman zalı çıxışı ikonu + boş qarın ikonu (kodla)",
   "komek": [
-   "İpucu: “Mən … -am” — am-ı unutma, have yox.",
+   "İpucu: Halını yazanda am-ı unutma, have yox.",
    "İlk söz: I'm",
    "Nümunə və səs: I'm hungry. (narrator səsi var)"
   ],
@@ -653,7 +653,7 @@
   "new_audio": [],
   "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: boş qarın ikonu (d4_p1 ilə eyni)",
   "komek": [
-   "İpucu: Azərbaycanca “mən də” — ingiliscədə I ilə yox.",
+   "İpucu: Sən də eyni vəziyyətdəsən. Bölmə 3-dən iki sözlük qısa cavabı xatırla.",
    "İlk söz: Me",
    "Nümunə və səs: Me too! (narrator “I'm hungry. — Me too!” var)"
   ],

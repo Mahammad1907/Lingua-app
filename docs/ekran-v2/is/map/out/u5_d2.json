@@ -1,468 +1,468 @@
 [
- {
-  "id": "u5d2_c03",
-  "goal": "What's that? sualını eşidib onun uzaqdakı əşya haqqında olduğunu anlamaq (yaxındakı əşya və ya adam deyil).",
-  "screen": "L1",
-  "mode": "L1.tap",
-  "skill": "listening",
-  "situation_az": "Kafedə dərs bitib. Tessa ətrafa baxıb nəsə soruşur.\nDinlə: Tessa kimi və ya nəyi soruşur? Ona toxun.",
-  "learner_action": "Səsi dinləyir və səhnədəki 4 hədəfdən birinə toxunur: Tessanın əlindəki fincan, uzaq masadakı əşya, Tessanın yanındakı kişi, qapının yanındakı qadın. Sonra Yoxla basır.",
-  "accepted": [],
-  "partner_lines": [
-   {
-    "role": "friend",
-    "text": "What's that?",
-    "existing": true
-   },
-   {
-    "role": "girl",
-    "text": "It's an umbrella!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Düz olanda uzaq masadakı əşya (çətir) böyüyür, transkript açılır, İlora Tessaya cavab verir: “It's an umbrella!”. Tessanın əlindəki fincan seçilsə: kind hearing, izah “Səsdə this yoxdur, that uzaqdakı əşyadır”. Adamlardan biri seçilsə: kind hearing, izah “Səsdə Who's yoxdur, What's əşya üçündür”.",
-  "new_audio": [],
-  "visual": "mövcud: DrawnScene / SceneSpots (TaskScreens.tsx), SoundButton, SlowButton, ResultPanel | yeni: U5 dil kafesi səhnəsi — yaxın və uzaq masa, Tessa əlində fincanla, yanında kişi, qapıda qadın (4 hədəf)",
-  "komek": [
-   "İpucu: Sualın əvvəlinə və sonuna qulaq as: əşya, yoxsa adam? Yaxında, yoxsa uzaqda?",
-   "Hədəfləri azalt: 4 hədəfdən 2-si qalır (Tessanın əlindəki fincan və uzaq masadakı əşya).",
-   "Mətni göstər: transkript açılır."
-  ],
-  "review_variant": {
-   "situation_az": "Kafedə İlora rəflərə baxıb nəsə soruşur.\nDinlə: İlora kimi və ya nəyi soruşur? Ona toxun.",
-   "accepted": [],
-   "partner_lines": [
-    {
-     "role": "girl",
-     "text": "What's that?",
-     "existing": true
+  {
+    "id": "u5d2_c03",
+    "goal": "What's that? sualını eşidib onun uzaqdakı əşya haqqında olduğunu anlamaq (yaxındakı əşya və ya adam deyil).",
+    "screen": "L1",
+    "mode": "L1.tap",
+    "skill": "listening",
+    "situation_az": "Kafedə dərs bitib. Tessa ətrafa baxıb nəsə soruşur.\nDinlə: Tessa kimi və ya nəyi soruşur? Ona toxun.",
+    "learner_action": "Səsi dinləyir və səhnədəki 4 hədəfdən birinə toxunur: Tessanın əlindəki fincan, uzaq masadakı əşya, Tessanın yanındakı kişi, qapının yanındakı qadın. Sonra Yoxla basır.",
+    "accepted": [],
+    "partner_lines": [
+      {
+        "role": "friend",
+        "text": "What's that?",
+        "existing": true
+      },
+      {
+        "role": "girl",
+        "text": "It's an umbrella!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "action_result": "Düz olanda uzaq masadakı əşya (çətir) böyüyür, transkript açılır, İlora Tessaya cavab verir: “It's an umbrella!”. Tessanın əlindəki fincan seçilsə: kind hearing, izah “Səsdə this yoxdur, that uzaqdakı əşyadır”. Adamlardan biri seçilsə: kind hearing, izah “Səsdə Who's yoxdur, What's əşya üçündür”.",
+    "new_audio": [],
+    "visual": "mövcud: DrawnScene / SceneSpots (TaskScreens.tsx), SoundButton, SlowButton, ResultPanel | yeni: U5 dil kafesi səhnəsi — yaxın və uzaq masa, Tessa əlində fincanla, yanında kişi, qapıda qadın (4 hədəf)",
+    "komek": [
+      "İpucu: Sualın əvvəlinə və sonuna qulaq as: əşya, yoxsa adam? Yaxında, yoxsa uzaqda?",
+      "Hədəfləri azalt: 4 hədəfdən 2-si qalır (Tessanın əlindəki fincan və uzaq masadakı əşya).",
+      "Mətni göstər: transkript açılır."
+    ],
+    "review_variant": {
+      "situation_az": "Kafedə İlora rəflərə baxıb nəsə soruşur.\nDinlə: İlora kimi və ya nəyi soruşur? Ona toxun.",
+      "accepted": [],
+      "partner_lines": [
+        {
+          "role": "girl",
+          "text": "What's that?",
+          "existing": true
+        },
+        {
+          "role": "strangerF",
+          "text": "It's a book!",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "adam (Tessa → İlora; cavab verən ofisiant qadın), yer (uzaq masa → rəfin ən yuxarısı), fakt (çətir → kitab). Hədəflər: İloranın əlindəki çanta, rəfin yuxarısındakı əşya, yanındakı ofisiant qadın, uzaqda oturan kişi."
     },
-    {
-     "role": "strangerF",
-     "text": "It's a book!",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (Tessa → İlora; cavab verən ofisiant qadın), yer (uzaq masa → rəfin ən yuxarısı), fakt (çətir → kitab). Hədəflər: İloranın əlindəki çanta, rəfin yuxarısındakı əşya, yanındakı ofisiant qadın, uzaqda oturan kişi."
+    "reason": "Köhnə “Dinlə və anla” Azərbaycanca məna variantlarından seçim idi. İndi eşitdiyinə görə kafe səhnəsində hərəkət edir: what/who və this/that fərqini 4 hədəfdə göstərir. Dinləmə bacarığı qalır.",
+    "risk": "Təsadüfi düz 1/4. Köhnədə Tessanın sualı strangerF səsində idi; friend “What's that?” var, səs = kimlik düzəlir, yeni səs 0. Situasiyada “kimi və ya nəyi” birlikdə yazılır ki, cavab (əşya) verilməsin. Mətni göstər: fərziyyə Q15 (indi Yoxlanmadı yazılır). U5 səsləri uzaqdan yüklənir: səs açılmasa Texniki vəziyyət (transkript açılır, kredit və cərimə yoxdur)."
   },
-  "reason": "Köhnə “Dinlə və anla” Azərbaycanca məna variantlarından seçim idi. İndi eşitdiyinə görə kafe səhnəsində hərəkət edir: what/who və this/that fərqini 4 hədəfdə göstərir. Dinləmə bacarığı qalır.",
-  "risk": "Təsadüfi düz 1/4. Köhnədə Tessanın sualı strangerF səsində idi; friend “What's that?” var, səs = kimlik düzəlir, yeni səs 0. Situasiyada “kimi və ya nəyi” birlikdə yazılır ki, cavab (əşya) verilməsin. Mətni göstər: fərziyyə Q15 (indi Yoxlanmadı yazılır). U5 səsləri uzaqdan yüklənir: səs açılmasa Texniki vəziyyət (transkript açılır, kredit və cərimə yoxdur)."
- },
- {
-  "id": "u5d2_c04",
-  "goal": "Uzaqdakı əşyanın nə olduğunu What's that? ilə soruşmaq (What's this? və ya Who's that? yox).",
-  "screen": "S2",
-  "mode": "S2.sec",
-  "skill": "speaking",
-  "situation_az": "Uzaq masada bir əşya qalıb, yaxşı görünmür.\nİlora o masanın yanındadır. Soruş və kartını seç.",
-  "learner_action": "Mikrofonla İloradan uzaqdakı əşyanın nə olduğunu soruşur (və ya “Yazaraq soruş”). İlora cavab verir, öyrənən 4 əşya kartından (kitab, fincan, çətir, qələm) düzünü “itmiş əşyalar” qutusuna qoyur.",
-  "accepted": [
-   "What's that?",
-   "What is that?",
-   "Ilora, what's that?",
-   "Excuse me, what's that?",
-   "What is it?"
-  ],
-  "partner_lines": [
-   {
-    "role": "girl",
-    "text": "It's a book!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Sual qəbul olunanda nəticə yazılır, İlora cavab verir: “It's a book!” (mətn gizli). Öyrənən kitab kartını qutuya qoyur, uzaq masadakı əşya aydınlaşır, transkript açılır. “What's this?” → kind pronoun (əşya uzaqdadır); “What that?” → kind question; “Who's that?” → kind question. Hərəkət addımı yazılmır.",
-  "new_audio": [],
-  "visual": "mövcud: HoldToTalk, SceneSpots / DrawnScene, ResultPanel, Field (yazılı yol) | yeni: gizli kart skeleti (bulanıq əşya), 4 əşya kartı ikonu (kitab, fincan, çətir, qələm), U5 kafe səhnəsində uzaq masa",
-  "komek": [
-   "İpucu: Əşya səndən uzaqdadır: “bu” yox, “o” lazımdır.",
-   "İlk söz: What's",
-   "Nümunə və səs: What's that? (girl səsi var)"
-  ],
-  "review_variant": {
-   "situation_az": "Qapının yanındakı masada bir əşya var, uzaqdadır.\nOfisiant qadın oradadır. Soruş və kartını seç.",
-   "accepted": [
-    "What's that?",
-    "What is that?",
-    "Excuse me, what's that?",
-    "What is it?"
-   ],
-   "partner_lines": [
-    {
-     "role": "strangerF",
-     "text": "It's an umbrella!",
-     "existing": true
+  {
+    "id": "u5d2_c04",
+    "goal": "Uzaqdakı əşyanın nə olduğunu What's that? ilə soruşmaq (What's this? və ya Who's that? yox).",
+    "screen": "S2",
+    "mode": "S2.sec",
+    "skill": "speaking",
+    "situation_az": "Uzaq masada bir əşya qalıb, yaxşı görünmür.\nİlora o masanın yanındadır. Soruş və kartını seç.",
+    "learner_action": "Mikrofonla İloradan uzaqdakı əşyanın nə olduğunu soruşur (və ya “Yazaraq soruş”). İlora cavab verir, öyrənən 4 əşya kartından (kitab, fincan, çətir, qələm) düzünü “itmiş əşyalar” qutusuna qoyur.",
+    "accepted": [
+      "What's that?",
+      "What is that?",
+      "Ilora, what's that?",
+      "Excuse me, what's that?",
+      "What is it?"
+    ],
+    "partner_lines": [
+      {
+        "role": "girl",
+        "text": "It's a book!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "action_result": "Sual qəbul olunanda nəticə yazılır, İlora cavab verir: “It's a book!” (mətn gizli). Öyrənən kitab kartını qutuya qoyur, uzaq masadakı əşya aydınlaşır, transkript açılır. “What's this?” → kind pronoun (əşya uzaqdadır); “What that?” → kind question; “Who's that?” → kind question. Hərəkət addımı yazılmır.",
+    "new_audio": [],
+    "visual": "mövcud: HoldToTalk, SceneSpots / DrawnScene, ResultPanel, Field (yazılı yol) | yeni: gizli kart skeleti (bulanıq əşya), 4 əşya kartı ikonu (kitab, fincan, çətir, qələm), U5 kafe səhnəsində uzaq masa",
+    "komek": [
+      "İpucu: Əşya səndən uzaqdadır: “bu” yox, “o” lazımdır.",
+      "İlk söz: What's",
+      "Nümunə və səs: What's that? (girl səsi var)"
+    ],
+    "review_variant": {
+      "situation_az": "Qapının yanındakı masada bir əşya var, uzaqdadır.\nOfisiant qadın oradadır. Soruş və kartını seç.",
+      "accepted": [
+        "What's that?",
+        "What is that?",
+        "Excuse me, what's that?",
+        "What is it?"
+      ],
+      "partner_lines": [
+        {
+          "role": "strangerF",
+          "text": "It's an umbrella!",
+          "existing": true
+        },
+        {
+          "role": "strangerF",
+          "text": "It's a pen.",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "adam (İlora → adsız ofisiant qadın), yer (qapının yanı), fakt (sirr variantları: umbrella və ya pen, toxumla seçilir; kartlar çətir, qələm, kitab, fincan)"
     },
-    {
-     "role": "strangerF",
-     "text": "It's a pen.",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (İlora → adsız ofisiant qadın), yer (qapının yanı), fakt (sirr variantları: umbrella və ya pen, toxumla seçilir; kartlar çətir, qələm, kitab, fincan)"
-  },
-  "written_twin": {
-   "mode": "W1.cavab",
-   "situation_az": "İlora kafedən şəkil göndərib. Arxada, pəncərədə nəsə var.\nNə olduğunu bilmək istəyirsən. Cavab yaz.",
-   "accepted": [
-    "What's that?",
-    "What is that?",
-    "What is it?"
-   ],
-   "shown_english": [
-    "It's my cup."
-   ]
-  },
-  "reason": "Köhnə “Səslə soruş” idi, cavab yalnız reaksiya idi. Üz-üzə sual → Soruş və et: əşya suala qədər bulanıqdır, cavabı eşidib kartı seçir — real məlumat boşluğu.",
-  "risk": "Köhnədə soruşulan Tessa idi, cavab strangerF səsində; friend-də “It's a book!” yoxdur, ona görə tərəf-müqabil İlora oldu (girl səsi var, köhnə review da İlora idi), yeni səs 0. Adlı personajda sirr sabitdir (fərziyyə Q8); review-da adsız ofisiant, sirr dəyişir. “What is it?” köhnə qaydada da qəbul idi: düz sayılır, neytral qeyd çıxır “Dərsin ifadəsi: What's that?”. Yazılı əkiz fərziyyə Q1. Proxy olmadan danışıq Yoxlanmadı olur (Q2)."
- },
- {
-  "id": "u5d2_c05",
-  "goal": "What's that? sualına a ilə cavab vermək: It's a laptop (laptop samitlə başlayır, an yox; yeni söz laptop).",
-  "screen": "S1",
-  "mode": "S1.cavab",
-  "skill": "speaking",
-  "situation_az": "Masanın bu başında, sənin yanında bir əşya qalıb.\nİlora o başdadır, onu yaxşı görmür. Cavab ver.",
-  "learner_action": "İloranın sualını dinləyir və mikrofonla əşyanın nə olduğunu deyir (və ya “Yazaraq cavab ver”).",
-  "accepted": [
-   "It's a laptop.",
-   "A laptop.",
-   "This is a laptop.",
-   "It's a laptop!"
-  ],
-  "partner_lines": [
-   {
-    "role": "girl",
-    "text": "What's that?",
-    "existing": true
-   },
-   {
-    "role": "girl",
-    "text": "Oh, OK!",
-    "existing": true
-   }
-  ],
-  "shown_english": [
-   "laptop"
-  ],
-  "action_result": "İlora başını yelləyir: “Oh, OK!”. “It's an laptop.” → kind article (laptop l səsi ilə başlayır); “It's laptop.” → kind article (a lazımdır).",
-  "new_audio": [],
-  "visual": "mövcud: SituationCard (parts.tsx), HoldToTalk, ResultPanel, yeni söz vurğusu (teachCard) | yeni: U5 kafe masası — sənin yanında noutbuk, o başda İlora; noutbukun üstündə vurğulu söz etiketi (artiklsiz)",
-  "komek": [
-   "İpucu: Əşyanın adı hansı səslə başlayır? Ondan əvvəl a, yoxsa an?",
-   "İlk söz: It's",
-   "Nümunə və səs: It's a laptop. (narrator səsi var)"
-  ],
-  "review_variant": {
-   "situation_az": "Qonşu masada, sənin yanında bir əşya var.\nTessa uzaqdan göstərib soruşur. Cavab ver.",
-   "accepted": [
-    "It's an umbrella.",
-    "An umbrella.",
-    "This is an umbrella."
-   ],
-   "partner_lines": [
-    {
-     "role": "friend",
-     "text": "What's that?",
-     "existing": true
+    "written_twin": {
+      "mode": "W1.cavab",
+      "situation_az": "İlora kafedən şəkil göndərib. Arxada, pəncərədə nəsə var.\nNə olduğunu bilmək istəyirsən. Cavab yaz.",
+      "accepted": [
+        "What's that?",
+        "What is that?",
+        "What is it?"
+      ],
+      "shown_english": [
+        "It's my cup."
+      ]
     },
-    {
-     "role": "friend",
-     "text": "Oh, OK!",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (İlora → Tessa), fakt (noutbuk → çətir: a → an)"
+    "reason": "Köhnə “Səslə soruş” idi, cavab yalnız reaksiya idi. Üz-üzə sual → Soruş və et: əşya suala qədər bulanıqdır, cavabı eşidib kartı seçir — real məlumat boşluğu.",
+    "risk": "Köhnədə soruşulan Tessa idi, cavab strangerF səsində; friend-də “It's a book!” yoxdur, ona görə tərəf-müqabil İlora oldu (girl səsi var, köhnə review da İlora idi), yeni səs 0. Adlı personajda sirr sabitdir (fərziyyə Q8); review-da adsız ofisiant, sirr dəyişir. “What is it?” köhnə qaydada da qəbul idi: düz sayılır, neytral qeyd çıxır “Dərsin ifadəsi: What's that?”. Yazılı əkiz fərziyyə Q1. Proxy olmadan danışıq Yoxlanmadı olur (Q2)."
   },
-  "written_twin": {
-   "mode": "W1.cavab",
-   "situation_az": "Tessaya masanın şəklini göndərdin.\nO, şəklin küncündəki əşyanı soruşur. Cavab yaz.",
-   "accepted": [
-    "It's a laptop.",
-    "A laptop.",
-    "It's a laptop!"
-   ],
-   "shown_english": [
-    "What's that?"
-   ]
-  },
-  "reason": "Köhnə “Cavabı seç” üz-üzə cavab üçün 3 hazır cümlədən seçim idi (kataloq §4: üz-üzə → Danış). İndi cümləni özü deyir, a/an seçimini özü edir.",
-  "risk": "Söz etiketi yeni söz vurğusudur (teachCard = u5d2_c05), artikl göstərilmir, ona görə cavabı vermir. Oxu → danışıq: bacarıq dəyişir (U5 hədəfi 32/25/26/25), tapşırıq optional olur (fərziyyə Q18). Yazılı əkiz Q1, proxy Q2."
- },
- {
-  "id": "u5d2_c08",
-  "goal": "It's Lamir's notebook cümləsində ’s-in əşyanın kimin olduğunu bildirdiyini dinləyib anlamaq (yeni söz notebook).",
-  "screen": "L1",
-  "mode": "L1.kime",
-  "skill": "listening",
-  "situation_az": "Tessa masada bir dəftər tapıb İlora ilə danışır.\nDinlə və dəftəri sahibinin yerinə qoy.",
-  "learner_action": "İki adamın sözlərini dinləyir və dəftəri 4 hədəfdən birinə sürükləyir: İlora, Tessa, Lamirin boş yeri (avatar nişanlı stul), sənin çantan. Sonra Yoxla basır.",
-  "accepted": [],
-  "partner_lines": [
-   {
-    "role": "friend",
-    "text": "Is this your notebook?",
-    "existing": true
-   },
-   {
-    "role": "girl",
-    "text": "No, it isn't.",
-    "existing": true
-   },
-   {
-    "role": "girl",
-    "text": "It's Lamir's notebook.",
-    "existing": true
-   },
-   {
-    "role": "friend",
-    "text": "Oh, OK!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Dəftər Lamirin yerinə gedir, transkript açılır (notebook vurğulu, oxunuşu ilə), Tessa deyir: “Oh, OK!”. İloraya verilsə: kind hearing (“No, it isn't — İloranın deyil”). Tessaya və ya sənə verilsə: kind possessive (“Lamir's — Lamirin”).",
-  "new_audio": [],
-  "visual": "mövcud: PersonDot (NewTaskScreens.tsx:22), SoundButton, SlowButton, ResultPanel, yeni söz vurğusu (transkriptdə) | yeni: give lövhəsi, U5 kafe səhnəsi (İlora, Tessa, Lamirin avatar nişanlı boş stulu, sənin çantan)",
-  "komek": [
-   "İpucu: İlora əvvəl nə deyir — bəli, yoxsa xeyr? Sonra hansı ad gəlir?",
-   "Hədəfləri azalt: 4 hədəfdən 2-si qalır (İlora və Lamirin yeri).",
-   "Mətni göstər: transkript açılır."
-  ],
-  "review_variant": {
-   "situation_az": "İlora kafedə qalan noutbuku Tessaya göstərir.\nDinlə və noutbuku sahibinin yerinə qoy.",
-   "accepted": [],
-   "partner_lines": [
-    {
-     "role": "girl",
-     "text": "Is this your laptop?",
-     "existing": true
+  {
+    "id": "u5d2_c05",
+    "goal": "What's that? sualına a ilə cavab vermək: It's a laptop (laptop samitlə başlayır, an yox; yeni söz laptop).",
+    "screen": "S1",
+    "mode": "S1.cavab",
+    "skill": "speaking",
+    "situation_az": "Masanın bu başında, sənin yanında bir əşya qalıb.\nİlora o başdadır, onu yaxşı görmür. Cavab ver.",
+    "learner_action": "İloranın sualını dinləyir və mikrofonla əşyanın nə olduğunu deyir (və ya “Yazaraq cavab ver”).",
+    "accepted": [
+      "It's a laptop.",
+      "A laptop.",
+      "This is a laptop.",
+      "It's a laptop!"
+    ],
+    "partner_lines": [
+      {
+        "role": "girl",
+        "text": "What's that?",
+        "existing": true
+      },
+      {
+        "role": "girl",
+        "text": "Oh, OK!",
+        "existing": true
+      }
+    ],
+    "shown_english": [
+      "laptop"
+    ],
+    "action_result": "İlora başını yelləyir: “Oh, OK!”. “It's an laptop.” → kind article (laptop l səsi ilə başlayır); “It's laptop.” → kind article (a lazımdır).",
+    "new_audio": [],
+    "visual": "mövcud: SituationCard (parts.tsx), HoldToTalk, ResultPanel, yeni söz vurğusu (teachCard) | yeni: U5 kafe masası — sənin yanında noutbuk, o başda İlora; noutbukun üstündə vurğulu söz etiketi (artiklsiz)",
+    "komek": [
+      "İpucu: Əşyanın adı hansı səslə başlayır? Ondan əvvəl a, yoxsa an?",
+      "İlk söz: It's",
+      "Nümunə və səs: It's a laptop. (narrator səsi var)"
+    ],
+    "review_variant": {
+      "situation_az": "Qonşu masada, sənin yanında bir əşya var.\nTessa uzaqdan göstərib soruşur. Cavab ver.",
+      "accepted": [
+        "It's an umbrella.",
+        "An umbrella.",
+        "This is an umbrella."
+      ],
+      "partner_lines": [
+        {
+          "role": "friend",
+          "text": "What's that?",
+          "existing": true
+        },
+        {
+          "role": "friend",
+          "text": "Oh, OK!",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "adam (İlora → Tessa), fakt (noutbuk → çətir: a → an)"
     },
-    {
-     "role": "friend",
-     "text": "No, it isn't.",
-     "existing": true
+    "written_twin": {
+      "mode": "W1.cavab",
+      "situation_az": "Tessaya masanın şəklini göndərdin.\nO, şəklin küncündəki əşyanı soruşur. Cavab yaz.",
+      "accepted": [
+        "It's a laptop.",
+        "A laptop.",
+        "It's a laptop!"
+      ],
+      "shown_english": [
+        "What's that?"
+      ]
     },
-    {
-     "role": "friend",
-     "text": "It's Lamir's laptop.",
-     "existing": true
+    "reason": "Köhnə “Cavabı seç” üz-üzə cavab üçün 3 hazır cümlədən seçim idi (kataloq §4: üz-üzə → Danış). İndi cümləni özü deyir, a/an seçimini özü edir.",
+    "risk": "Söz etiketi yeni söz vurğusudur (teachCard = u5d2_c05), artikl göstərilmir, ona görə cavabı vermir. Oxu → danışıq: bacarıq dəyişir (U5 hədəfi 32/25/26/25), tapşırıq optional olur (fərziyyə Q18). Yazılı əkiz Q1, proxy Q2."
+  },
+  {
+    "id": "u5d2_c08",
+    "goal": "It's Lamir's notebook cümləsində ’s-in əşyanın kimin olduğunu bildirdiyini dinləyib anlamaq (yeni söz notebook).",
+    "screen": "L1",
+    "mode": "L1.kime",
+    "skill": "listening",
+    "situation_az": "Tessa masada bir dəftər tapıb İlora ilə danışır.\nDinlə və dəftəri sahibinin yerinə qoy.",
+    "learner_action": "İki adamın sözlərini dinləyir və dəftəri 4 hədəfdən birinə sürükləyir: İlora, Tessa, Lamirin boş yeri (avatar nişanlı stul), sənin çantan. Sonra Yoxla basır.",
+    "accepted": [],
+    "partner_lines": [
+      {
+        "role": "friend",
+        "text": "Is this your notebook?",
+        "existing": true
+      },
+      {
+        "role": "girl",
+        "text": "No, it isn't.",
+        "existing": true
+      },
+      {
+        "role": "girl",
+        "text": "It's Lamir's notebook.",
+        "existing": true
+      },
+      {
+        "role": "friend",
+        "text": "Oh, OK!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "action_result": "Dəftər Lamirin yerinə gedir, transkript açılır (notebook vurğulu, oxunuşu ilə), Tessa deyir: “Oh, OK!”. İloraya verilsə: kind hearing (“No, it isn't — İloranın deyil”). Tessaya və ya sənə verilsə: kind possessive (“Lamir's — Lamirin”).",
+    "new_audio": [],
+    "visual": "mövcud: PersonDot (NewTaskScreens.tsx:22), SoundButton, SlowButton, ResultPanel, yeni söz vurğusu (transkriptdə) | yeni: give lövhəsi, U5 kafe səhnəsi (İlora, Tessa, Lamirin avatar nişanlı boş stulu, sənin çantan)",
+    "komek": [
+      "İpucu: İlora əvvəl nə deyir — bəli, yoxsa xeyr? Sonra hansı ad gəlir?",
+      "Hədəfləri azalt: 4 hədəfdən 2-si qalır (İlora və Lamirin yeri).",
+      "Mətni göstər: transkript açılır."
+    ],
+    "review_variant": {
+      "situation_az": "İlora kafedə qalan noutbuku Tessaya göstərir.\nDinlə və noutbuku sahibinin yerinə qoy.",
+      "accepted": [],
+      "partner_lines": [
+        {
+          "role": "girl",
+          "text": "Is this your laptop?",
+          "existing": true
+        },
+        {
+          "role": "friend",
+          "text": "No, it isn't.",
+          "existing": true
+        },
+        {
+          "role": "friend",
+          "text": "It's Lamir's laptop.",
+          "existing": true
+        },
+        {
+          "role": "girl",
+          "text": "Oh, OK!",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "adam (soruşan İlora, cavab verən Tessa), fakt (dəftər → noutbuk)"
     },
-    {
-     "role": "girl",
-     "text": "Oh, OK!",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (soruşan İlora, cavab verən Tessa), fakt (dəftər → noutbuk)"
+    "reason": "Köhnə “Söhbəti tamamla” 3 variantdan bir boşluq doldurma idi (qadağan). İndi dialoqu eşidir və əşyanı sahibinə verir: ’s-in mənasını hərəkətlə göstərir. Oxu → dinləmə (U5 dinləmə 9 → hədəf 26).",
+    "risk": "Yazılış (Lamirs / Lamir's apostrofu) burada yoxlanmır, c10-da yazıda yoxlanır. Lamir dərsdən gedib, hədəf onun boş yeridir. Təsadüfi düz 1/4. Mətni göstər: fərziyyə Q15. U5 səsləri uzaqdan yüklənir: səs açılmasa Texniki vəziyyət (transkript açılır, kredit və cərimə yoxdur)."
   },
-  "reason": "Köhnə “Söhbəti tamamla” 3 variantdan bir boşluq doldurma idi (qadağan). İndi dialoqu eşidir və əşyanı sahibinə verir: ’s-in mənasını hərəkətlə göstərir. Oxu → dinləmə (U5 dinləmə 9 → hədəf 26).",
-  "risk": "Yazılış (Lamirs / Lamir's apostrofu) burada yoxlanmır, c10-da yazıda yoxlanır. Lamir dərsdən gedib, hədəf onun boş yeridir. Təsadüfi düz 1/4. Mətni göstər: fərziyyə Q15. U5 səsləri uzaqdan yüklənir: səs açılmasa Texniki vəziyyət (transkript açılır, kredit və cərimə yoxdur)."
- },
- {
-  "id": "u5d2_c09",
-  "goal": "Is this your cup? sualına “xeyr” deyib əşyanın kimin olduğunu ’s ilə demək: No, it isn't. It's Lamir's.",
-  "screen": "S1",
-  "mode": "S1.cavab",
-  "skill": "speaking",
-  "situation_az": "Tessa masadakı fincanı götürüb səndən soruşur.\nYaddaş şəklinə bax: fincan kimindir? Cavab ver.",
-  "learner_action": "Tessanın sualını dinləyir, yaddaş şəklində fincanın sahibini görür və mikrofonla cavab verir (və ya “Yazaraq cavab ver”).",
-  "accepted": [
-   "No, it isn't. It's Lamir's.",
-   "No, it's Lamir's.",
-   "No, it's Lamir's cup.",
-   "No, it isn't. It's Lamir's cup.",
-   "No, it's not. It's Lamir's."
-  ],
-  "partner_lines": [
-   {
-    "role": "friend",
-    "text": "Is this your cup?",
-    "existing": true
-   },
-   {
-    "role": "friend",
-    "text": "Oh, OK!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Tessa fincanı Lamirin yerinə qoyur: “Oh, OK!”. “It's Lamir cup.” → kind possessive; “He's Lamir's.” → kind pronoun; “the cup of Lamir” → kind possessive; “Yes, it is.” → situasiyaya uyğun deyil (kind reply).",
-  "new_audio": [],
-  "visual": "mövcud: SituationCard (parts.tsx), HoldToTalk, ResultPanel | yeni: yaddaş balonu (Lamir bu fincandan içir, kodla çəkilir), U5 kafe masası",
-  "komek": [
-   "İpucu: Əvvəl “xeyr” de, sonra kimin olduğunu — adın sonunda ’s.",
-   "İlk söz: No",
-   "Nümunə və səs: No, it isn't. It's Lamir's. (narrator səsi var)"
-  ],
-  "review_variant": {
-   "situation_az": "İlora masadakı qələmi göstərib səndən soruşur.\nYaddaş şəklinə bax: qələm kimindir? Cavab ver.",
-   "accepted": [
-    "No, it isn't. It's Tessa's.",
-    "No, it's Tessa's.",
-    "No, it's Tessa's pen.",
-    "No, it isn't. It's Tessa's pen."
-   ],
-   "partner_lines": [
-    {
-     "role": "girl",
-     "text": "Is this your pen?",
-     "existing": true
+  {
+    "id": "u5d2_c09",
+    "goal": "Is this your cup? sualına “xeyr” deyib əşyanın kimin olduğunu ’s ilə demək: No, it isn't. It's Lamir's.",
+    "screen": "S1",
+    "mode": "S1.cavab",
+    "skill": "speaking",
+    "situation_az": "Tessa masadakı fincanı götürüb səndən soruşur.\nYaddaş şəklinə bax: fincan kimindir? Cavab ver.",
+    "learner_action": "Tessanın sualını dinləyir, yaddaş şəklində fincanın sahibini görür və mikrofonla cavab verir (və ya “Yazaraq cavab ver”).",
+    "accepted": [
+      "No, it isn't. It's Lamir's.",
+      "No, it's Lamir's.",
+      "No, it's Lamir's cup.",
+      "No, it isn't. It's Lamir's cup.",
+      "No, it's not. It's Lamir's."
+    ],
+    "partner_lines": [
+      {
+        "role": "friend",
+        "text": "Is this your cup?",
+        "existing": true
+      },
+      {
+        "role": "friend",
+        "text": "Oh, OK!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "action_result": "Tessa fincanı Lamirin yerinə qoyur: “Oh, OK!”. “It's Lamir cup.” → kind possessive; “He's Lamir's.” → kind pronoun; “the cup of Lamir” → kind possessive; “Yes, it is.” → situasiyaya uyğun deyil (kind reply).",
+    "new_audio": [],
+    "visual": "mövcud: SituationCard (parts.tsx), HoldToTalk, ResultPanel | yeni: yaddaş balonu (Lamir bu fincandan içir, kodla çəkilir), U5 kafe masası",
+    "komek": [
+      "İpucu: Yaddaş şəklinə bax: fincan sənindir, yoxsa başqasının? Sahibin adının sonunda ’s gəlir.",
+      "İlk söz: No",
+      "Nümunə və səs: No, it isn't. It's Lamir's. (narrator səsi var)"
+    ],
+    "review_variant": {
+      "situation_az": "İlora masadakı qələmi göstərib səndən soruşur.\nYaddaş şəklinə bax: qələm kimindir? Cavab ver.",
+      "accepted": [
+        "No, it isn't. It's Tessa's.",
+        "No, it's Tessa's.",
+        "No, it's Tessa's pen.",
+        "No, it isn't. It's Tessa's pen."
+      ],
+      "partner_lines": [
+        {
+          "role": "girl",
+          "text": "Is this your pen?",
+          "existing": true
+        },
+        {
+          "role": "girl",
+          "text": "Oh, OK!",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "adam (Tessa → İlora), fakt (fincan → qələm; sahib Lamir → Tessa)"
     },
-    {
-     "role": "girl",
-     "text": "Oh, OK!",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (Tessa → İlora), fakt (fincan → qələm; sahib Lamir → Tessa)"
+    "written_twin": {
+      "mode": "W1.cavab",
+      "situation_az": "Tessa çatda masadakı fincanın şəklini göndərir.\nYaddaş şəklinə bax: fincan kimindir? Cavab yaz.",
+      "accepted": [
+        "No, it's Lamir's.",
+        "No, it isn't. It's Lamir's.",
+        "No, it's Lamir's cup."
+      ],
+      "shown_english": [
+        "Is this your cup?"
+      ]
+    },
+    "reason": "Köhnə də danışıq idi (Səslə cavab). Üz-üzə → Danış, Cavab ver. Sahib situasiyada yazılmır, yaddaş şəklində görünür (AGENTS 21).",
+    "risk": "Köhnə sual və reaksiya strangerF səsində idi, Tessa isə friend-dir: friend “Is this your cup?” və “Oh, OK!” var, səs = kimlik düzəlir, yeni səs 0. Köhnə review-da İlora strangerF səsi ilə açar soruşurdu; girl-də “Is this your key?” yoxdur, ona görə review qələmlə oldu (girl “Is this your pen?” var). Yazılı əkiz Q1, proxy Q2."
   },
-  "written_twin": {
-   "mode": "W1.cavab",
-   "situation_az": "Tessa çatda masadakı fincanın şəklini göndərir.\nYaddaş şəklinə bax: fincan kimindir? Cavab yaz.",
-   "accepted": [
-    "No, it's Lamir's.",
-    "No, it isn't. It's Lamir's.",
-    "No, it's Lamir's cup."
-   ],
-   "shown_english": [
-    "Is this your cup?"
-   ]
+  {
+    "id": "u5d2_c10",
+    "goal": "Mesajda əşyanın sənin olmadığını və kimin olduğunu ’s ilə, apostrofla düz yazmaq: No, it's Lamir's (yeni söz wallet).",
+    "screen": "W1",
+    "mode": "W1.cavab",
+    "skill": "writing",
+    "situation_az": "Sən kafedən çıxmısan. İlora pul kisəsinin şəklini atır.\nYaddaş şəklinə bax: kimindir? Cavab yaz.",
+    "learner_action": "İloranın mesajını oxuyur, yaddaş şəklində sahibini görür və klaviatura ilə cavab yazıb göndərir.",
+    "accepted": [
+      "No, it's Lamir's.",
+      "No, it's Lamir's wallet.",
+      "No, it isn't. It's Lamir's.",
+      "No, it isn't. It's Lamir's wallet."
+    ],
+    "partner_lines": [],
+    "shown_english": [
+      "Is this your wallet?"
+    ],
+    "action_result": "Mesaj göndərilir, İlora mətnlə cavab yazır: “Oh, OK! 👍” (səs yoxdur). “No, it's Lamirs.” → kiçik düzəliş (apostrof); “No, it's Lamir.” → kind possessive; “No, he's Lamir's.” → kind pronoun; “No, is Lamir's.” → kind missing.",
+    "new_audio": [],
+    "visual": "mövcud: ChatTimeline, PhotoCard, Field, ResultPanel, yeni söz vurğusu (mesajda wallet) | yeni: yaddaş balonu (Lamir bu pul kisəsi ilə, kodla çəkilir)",
+    "komek": [
+      "İpucu: Yaddaş şəklinə bax: pul kisəsi sənindir, yoxsa başqasının? Sahibin adının sonunda ’s gəlir.",
+      "İlk söz: No",
+      "Nümunə və səs: No, it's Lamir's. (narrator səsi var)"
+    ],
+    "review_variant": {
+      "situation_az": "Tessa kafedə qalan dəftərin şəklini göndərir.\nYaddaş şəklinə bax: kimindir? Cavab yaz.",
+      "accepted": [
+        "No, it's Ilora's.",
+        "No, it's Ilora's notebook.",
+        "No, it isn't. It's Ilora's.",
+        "No, it isn't. It's Ilora's notebook."
+      ],
+      "partner_lines": [],
+      "shown_english": [
+        "Is this your notebook?"
+      ],
+      "change": "adam (İlora → Tessa), fakt (pul kisəsi → dəftər; sahib Lamir → İlora)"
+    },
+    "reason": "Köhnə kafelli “Mesaj yaz” idi (U5-də söz bankı yoxdur, fərziyyə Q20 yalnız U1–U2). Mesaj kanalı → Yaz, Cavab yaz: cavabı özü yazır, apostrofu özü qoyur.",
+    "risk": "Sahib situasiyada yazılmır, yaddaş şəklində görünür (AGENTS 21). Lamirin pul kisəsi köhnə tapşırığın faktıdır. Apostrofsuz “Lamirs” qismən sayılır (mövcud apostrof qaydası)."
   },
-  "reason": "Köhnə də danışıq idi (Səslə cavab). Üz-üzə → Danış, Cavab ver. Sahib situasiyada yazılmır, yaddaş şəklində görünür (AGENTS 21).",
-  "risk": "Köhnə sual və reaksiya strangerF səsində idi, Tessa isə friend-dir: friend “Is this your cup?” və “Oh, OK!” var, səs = kimlik düzəlir, yeni səs 0. Köhnə review-da İlora strangerF səsi ilə açar soruşurdu; girl-də “Is this your key?” yoxdur, ona görə review qələmlə oldu (girl “Is this your pen?” var). Yazılı əkiz Q1, proxy Q2."
- },
- {
-  "id": "u5d2_c10",
-  "goal": "Mesajda əşyanın sənin olmadığını və kimin olduğunu ’s ilə, apostrofla düz yazmaq: No, it's Lamir's (yeni söz wallet).",
-  "screen": "W1",
-  "mode": "W1.cavab",
-  "skill": "writing",
-  "situation_az": "Sən kafedən çıxmısan. İlora pul kisəsinin şəklini atır.\nYaddaş şəklinə bax: kimindir? Cavab yaz.",
-  "learner_action": "İloranın mesajını oxuyur, yaddaş şəklində sahibini görür və klaviatura ilə cavab yazıb göndərir.",
-  "accepted": [
-   "No, it's Lamir's.",
-   "No, it's Lamir's wallet.",
-   "No, it isn't. It's Lamir's.",
-   "No, it isn't. It's Lamir's wallet."
-  ],
-  "partner_lines": [],
-  "shown_english": [
-   "Is this your wallet?"
-  ],
-  "action_result": "Mesaj göndərilir, İlora mətnlə cavab yazır: “Oh, OK! 👍” (səs yoxdur). “No, it's Lamirs.” → kiçik düzəliş (apostrof); “No, it's Lamir.” → kind possessive; “No, he's Lamir's.” → kind pronoun; “No, is Lamir's.” → kind missing.",
-  "new_audio": [],
-  "visual": "mövcud: ChatTimeline, PhotoCard, Field, ResultPanel, yeni söz vurğusu (mesajda wallet) | yeni: yaddaş balonu (Lamir bu pul kisəsi ilə, kodla çəkilir)",
-  "komek": [
-   "İpucu: Əvvəl “xeyr”, sonra kimin olduğu — adın sonunda ’s.",
-   "İlk söz: No",
-   "Nümunə və səs: No, it's Lamir's. (narrator səsi var)"
-  ],
-  "review_variant": {
-   "situation_az": "Tessa kafedə qalan dəftərin şəklini göndərir.\nYaddaş şəklinə bax: kimindir? Cavab yaz.",
-   "accepted": [
-    "No, it's Ilora's.",
-    "No, it's Ilora's notebook.",
-    "No, it isn't. It's Ilora's.",
-    "No, it isn't. It's Ilora's notebook."
-   ],
-   "partner_lines": [],
-   "shown_english": [
-    "Is this your notebook?"
-   ],
-   "change": "adam (İlora → Tessa), fakt (pul kisəsi → dəftər; sahib Lamir → İlora)"
+  {
+    "id": "u5d2_c11",
+    "goal": "Sual növlərini (What's that? / Is this your notebook? / Who's this?) oxuyub hansına cavab gəldiyini anlamaq.",
+    "screen": "R1",
+    "mode": "R1.cavabsiz",
+    "skill": "reading",
+    "situation_az": "Dostların qrup çatı. Sən bir suala cavab yazmısan.\nHələ cavabsız qalan sualları tap.",
+    "learner_action": "4 qısa mesajı oxuyur (Tessa, İlora və kurs yoldaşının şəkilli sualları, sənin cavabın) və cavabsız qalan iki suala toxunur, sonra Yoxla basır.",
+    "accepted": [],
+    "partner_lines": [],
+    "shown_english": [
+      "What's that?",
+      "Is this your notebook?",
+      "Who's this?",
+      "No, it's Lamir's."
+    ],
+    "action_result": "Cavabsız iki sual (What's that?, Who's this?) narıncı “cavab gözləyir” nişanı alır, cavablanan sual öz cavabı ilə xətlə birləşir. “Is this your notebook?” seçilsə: kind meaning (“No, it's Lamir's — sahiblik sualının cavabıdır”). “Who's this?” seçilməsə: kind meaning (“Lamir's adam demir, əşyanın sahibini deyir”).",
+    "new_audio": [],
+    "visual": "mövcud: ChatThread (TaskScreens.tsx:161), PhotoCard, ResultPanel | yeni: çatda mesaj seçmə (tap), “cavab gözləyir” nişanı",
+    "komek": [
+      "İpucu: “No” ilə başlayan cavab hansı sual növünə gəlir?",
+      "Hədəfləri azalt: cavabsız suallardan biri artıq işarələnir, biri qalır.",
+      "Açar sözün mənası: Who's — kimdir (adam üçün)."
+    ],
+    "review_variant": {
+      "situation_az": "Axşam dostlar qrup çatında şəkillər göndərir.\nSən bir suala cavab yazmısan. Cavabsız qalanları tap.",
+      "accepted": [],
+      "partner_lines": [],
+      "shown_english": [
+        "Is this your cup?",
+        "What's that?",
+        "Who's this?",
+        "It's a laptop."
+      ],
+      "change": "adam (göndərənlər: Lamir, İlora, Tessa), fakt (cavablanan sual What's that? — It's a laptop.; cavabsız qalanlar Is this your cup? və Who's this?)"
+    },
+    "reason": "Köhnə “Cavab cütü” sual-cavab cütləşdirməsi idi (qadağan). Oxu və et → Cavabsız qalan: real çatda hansı sualların cavabsız qaldığını tapır, sual növlərini mənaya görə ayırır.",
+    "risk": "2 hədəf 3 sualdan, təsadüfi düz 1/3. R1-də cavabdan əvvəl səs yoxdur (köhnə səslər işlənmir). Dərsdə 4 bacarığın hamısı qalsın deyə oxu saxlanır."
   },
-  "reason": "Köhnə kafelli “Mesaj yaz” idi (U5-də söz bankı yoxdur, fərziyyə Q20 yalnız U1–U2). Mesaj kanalı → Yaz, Cavab yaz: cavabı özü yazır, apostrofu özü qoyur.",
-  "risk": "Sahib situasiyada yazılmır, yaddaş şəklində görünür (AGENTS 21). Lamirin pul kisəsi köhnə tapşırığın faktıdır. Apostrofsuz “Lamirs” qismən sayılır (mövcud apostrof qaydası)."
- },
- {
-  "id": "u5d2_c11",
-  "goal": "Sual növlərini (What's that? / Is this your notebook? / Who's this?) oxuyub hansına cavab gəldiyini anlamaq.",
-  "screen": "R1",
-  "mode": "R1.cavabsiz",
-  "skill": "reading",
-  "situation_az": "Dostların qrup çatı. Sən bir suala cavab yazmısan.\nHələ cavabsız qalan sualları tap.",
-  "learner_action": "4 qısa mesajı oxuyur (Tessa, İlora və kurs yoldaşının şəkilli sualları, sənin cavabın) və cavabsız qalan iki suala toxunur, sonra Yoxla basır.",
-  "accepted": [],
-  "partner_lines": [],
-  "shown_english": [
-   "What's that?",
-   "Is this your notebook?",
-   "Who's this?",
-   "No, it's Lamir's."
-  ],
-  "action_result": "Cavabsız iki sual (What's that?, Who's this?) narıncı “cavab gözləyir” nişanı alır, cavablanan sual öz cavabı ilə xətlə birləşir. “Is this your notebook?” seçilsə: kind meaning (“No, it's Lamir's — sahiblik sualının cavabıdır”). “Who's this?” seçilməsə: kind meaning (“Lamir's adam demir, əşyanın sahibini deyir”).",
-  "new_audio": [],
-  "visual": "mövcud: ChatThread (TaskScreens.tsx:161), PhotoCard, ResultPanel | yeni: çatda mesaj seçmə (tap), “cavab gözləyir” nişanı",
-  "komek": [
-   "İpucu: “No” ilə başlayan cavab hansı sual növünə gəlir?",
-   "Hədəfləri azalt: cavabsız suallardan biri artıq işarələnir, biri qalır.",
-   "Açar sözün mənası: Who's — kimdir (adam üçün)."
-  ],
-  "review_variant": {
-   "situation_az": "Axşam dostlar qrup çatında şəkillər göndərir.\nSən bir suala cavab yazmısan. Cavabsız qalanları tap.",
-   "accepted": [],
-   "partner_lines": [],
-   "shown_english": [
-    "Is this your cup?",
-    "What's that?",
-    "Who's this?",
-    "It's a laptop."
-   ],
-   "change": "adam (göndərənlər: Lamir, İlora, Tessa), fakt (cavablanan sual What's that? — It's a laptop.; cavabsız qalanlar Is this your cup? və Who's this?)"
-  },
-  "reason": "Köhnə “Cavab cütü” sual-cavab cütləşdirməsi idi (qadağan). Oxu və et → Cavabsız qalan: real çatda hansı sualların cavabsız qaldığını tapır, sual növlərini mənaya görə ayırır.",
-  "risk": "2 hədəf 3 sualdan, təsadüfi düz 1/3. R1-də cavabdan əvvəl səs yoxdur (köhnə səslər işlənmir). Dərsdə 4 bacarığın hamısı qalsın deyə oxu saxlanır."
- },
- {
-  "id": "u5d2_c12",
-  "goal": "Mesajda əşyanın başqasının olub-olmadığını Is this your laptop? ilə soruşmaq (is əvvəldə, your).",
-  "screen": "W1",
-  "mode": "W1.sekil",
-  "skill": "writing",
-  "situation_az": "Axşamdır. Lamir yazır. Kafedə qalan noutbuk səndədir.\nŞəklini göndər. Onun olub-olmadığını yoxla.",
-  "learner_action": "Lamirin mesajını oxuyur, noutbukun şəklini seçir və şəklin altına sual yazıb göndərir.",
-  "accepted": [
-   "Is this your laptop?",
-   "Is it your laptop?",
-   "Is that your laptop?",
-   "Hi! Is this your laptop?",
-   "Lamir, is this your laptop?"
-  ],
-  "partner_lines": [],
-  "shown_english": [
-   "Hi! I don't have my laptop!"
-  ],
-  "action_result": "Şəkil yazı ilə göndərilir, Lamir mətnlə cavab yazır: “Yes, it is! Thank you!” (səs yoxdur). “Is this you laptop?” → kind possessive; “This is your laptop?” → kind question.",
-  "new_audio": [],
-  "visual": "mövcud: ChatTimeline, PhotoCard (PhotoSpec), Field, ResultPanel | yeni: şəkil altı yazı sahəsi (W1.sekil)",
-  "komek": [
-   "İpucu: Sualda is əvvələ keçir; “sənin” sözünü unutma.",
-   "İlk söz: Is",
-   "Nümunə və səs: Is this your laptop? (narrator səsi var)"
-  ],
-  "review_variant": {
-   "situation_az": "Axşamdır. İlora yazır. Kafedə qalan çətir səndədir.\nŞəklini göndər. Onun olub-olmadığını yoxla.",
-   "accepted": [
-    "Is this your umbrella?",
-    "Is it your umbrella?",
-    "Is that your umbrella?",
-    "Hi! Is this your umbrella?",
-    "Ilora, is this your umbrella?"
-   ],
-   "partner_lines": [],
-   "shown_english": [
-    "Hi! I don't have my umbrella!"
-   ],
-   "change": "adam (Lamir → İlora), fakt (noutbuk → çətir)"
-  },
-  "reason": "Köhnə “Mesaj yaz” idi. Mesaj kanalı → Yaz; öyrənən şəkli göndərir, ona görə Şəkil altı rejimi (hissədə Cavab yaz təkrarlanmasın). Sualı özü qurur.",
-  "risk": "Köhnə review-da çətiri Tessa itirirdi; review-da İlora oldu, çünki Bölmə 5 hekayəsində çətiri unudan İloradır (yeni fakt yaranmır, fərziyyə Q5). Cavab balonu yalnız mətndir, yeni səs 0."
- }
+  {
+    "id": "u5d2_c12",
+    "goal": "Mesajda əşyanın başqasının olub-olmadığını Is this your laptop? ilə soruşmaq (is əvvəldə, your).",
+    "screen": "W1",
+    "mode": "W1.sekil",
+    "skill": "writing",
+    "situation_az": "Axşamdır. Lamir yazır. Kafedə qalan noutbuk səndədir.\nŞəklini göndər. Onun olub-olmadığını yoxla.",
+    "learner_action": "Lamirin mesajını oxuyur, noutbukun şəklini seçir və şəklin altına sual yazıb göndərir.",
+    "accepted": [
+      "Is this your laptop?",
+      "Is it your laptop?",
+      "Is that your laptop?",
+      "Hi! Is this your laptop?",
+      "Lamir, is this your laptop?"
+    ],
+    "partner_lines": [],
+    "shown_english": [
+      "Hi! I don't have my laptop!"
+    ],
+    "action_result": "Şəkil yazı ilə göndərilir, Lamir mətnlə cavab yazır: “Yes, it is! Thank you!” (səs yoxdur). “Is this you laptop?” → kind possessive; “This is your laptop?” → kind question.",
+    "new_audio": [],
+    "visual": "mövcud: ChatTimeline, PhotoCard (PhotoSpec), Field, ResultPanel | yeni: şəkil altı yazı sahəsi (W1.sekil)",
+    "komek": [
+      "İpucu: Sualda is əvvələ keçir; “sənin” sözünü unutma.",
+      "İlk söz: Is",
+      "Nümunə və səs: Is this your laptop? (narrator səsi var)"
+    ],
+    "review_variant": {
+      "situation_az": "Axşamdır. İlora yazır. Kafedə qalan çətir səndədir.\nŞəklini göndər. Onun olub-olmadığını yoxla.",
+      "accepted": [
+        "Is this your umbrella?",
+        "Is it your umbrella?",
+        "Is that your umbrella?",
+        "Hi! Is this your umbrella?",
+        "Ilora, is this your umbrella?"
+      ],
+      "partner_lines": [],
+      "shown_english": [
+        "Hi! I don't have my umbrella!"
+      ],
+      "change": "adam (Lamir → İlora), fakt (noutbuk → çətir)"
+    },
+    "reason": "Köhnə “Mesaj yaz” idi. Mesaj kanalı → Yaz; öyrənən şəkli göndərir, ona görə Şəkil altı rejimi (hissədə Cavab yaz təkrarlanmasın). Sualı özü qurur.",
+    "risk": "Köhnə review-da çətiri Tessa itirirdi; review-da İlora oldu, çünki Bölmə 5 hekayəsində çətiri unudan İloradır (yeni fakt yaranmır, fərziyyə Q5). Cavab balonu yalnız mətndir, yeni səs 0."
+  }
 ]

@@ -371,7 +371,7 @@
   "screen": "W1",
   "mode": "W1.cavab",
   "skill": "writing",
-  "situation_az": "Lamir kafedədir, sənə içki almaq istəyir.\nO yazır. Öz zövqünə görə cavab yaz.",
+  "situation_az": "Lamir mağazadadır, sənə içki almaq istəyir.\nO yazır. Öz zövqünə görə cavab yaz.",
   "learner_action": "Lamirin mesajını oxuyur və klaviatura ilə qısa cavab yazır (hə və ya yox), istəsə zövqünü də əlavə edir; Göndər basır.",
   "accepted": [
    "Yes, I do. I like juice.",
@@ -383,7 +383,7 @@
   ],
   "partner_lines": [],
   "shown_english": [
-   "Hi! I'm at the cafe. Do you like juice?"
+   "Hi! Do you like juice?"
   ],
   "action_result": "Mesaj gedir. Hə cavabında Lamir yazır: “Me too! 😄”, yox cavabında: “OK! 👍”. “Yes, I like.” → Səhv (kind do): qısa cavabda like təkrarlanmır. “Yes, I am.” → Səhv (kind do). “No, I not.” → Səhv (kind do). “I am like juice” → Səhv (kind be). “Yes, I do. I don't like juice.” → Situasiyaya uyğun deyil (kind reply).",
   "new_audio": [],

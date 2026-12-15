@@ -1,380 +1,380 @@
 [
- {
-  "id": "u5d7_c03",
-  "goal": "Where are you? sualını səsdən tanımaq: soruşan sənin harada olduğunu bilmək istəyir.",
-  "screen": "L1",
-  "mode": "L1.tap",
-  "skill": "listening",
-  "situation_az": "Axşamdır. Tessa sənə səsli mesaj göndərib.\nDinlə və ona lazım olanı göndər.",
-  "learner_action": "Səsli mesajı dinləyir (təkrar və Yavaş pulsuzdur), telefonda 3 ikon düyməsindən birinə toxunur: məkan nişanı, əhval emojisi, əşyanın şəkli. Sonra Yoxla basır.",
-  "accepted": [],
-  "partner_lines": [
-   {
-    "role": "friend",
-    "text": "Hi! Where are you?",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Məkan nişanı Tessaya gedir, transkript açılır. Əhval emojisi → kind hearing (səsdə how yox, where var); əşyanın şəkli → kind hearing (What's this? yoxdur).",
-  "new_audio": [],
-  "visual": "mövcud: səsli mesaj görünüşü (callKind voice), ChatTimeline, ResultPanel | yeni: 3 ikon düyməsi (məkan nişanı, gülən üz, kamera), yazısız, kodla",
-  "komek": [
-   "İpucu: Sualın birinci sözünə qulaq as: how, yoxsa where?",
-   "Hədəfləri azalt: 3 düymədən 2-si qalır.",
-   "Mətni göstər: transkript açılır."
-  ],
-  "review_variant": {
-   "situation_az": "Lamir sənə səsli mesaj göndərib.\nDinlə və ona lazım olanı göndər.",
-   "accepted": [],
-   "partner_lines": [
-    {
-     "role": "boy",
-     "text": "Hello! Where are you?",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (Tessa → Lamir), salam sözü (Hi → Hello)"
-  },
-  "reason": "Köhnə tapşırıq 3 azərbaycanca tərcümədən seçim idi (Duolingo tipli). Dinləmə qalır, amma tərcümə yerinə öyrənən sualın məqsədinə uyğun hərəkət edir: yerini göndərir.",
-  "risk": "Köhnə sətir strangerF səsində idi; Tessa üçün mövcud friend səsi işlənir (səs = kimlik, fərziyyə Q14, yeni səs 0). 3 hədəf, təsadüfi tapma 1/3. İkonlar yazısızdır, ingiliscə göstərilmir."
- },
- {
-  "id": "u5d7_c05",
-  "goal": "Mesajla harada olduğunu yazmaq: I'm at home. (at, the olmadan).",
-  "screen": "W1",
-  "mode": "W1.cavab",
-  "skill": "writing",
-  "situation_az": "Axşamdır. İlora sənə yazır.\nSən haradasan, şəkildə görünür. Cavab yaz.",
-  "learner_action": "İloranın mesajını oxuyur, şəkildə öz yerini görür və cavabı özü yazıb göndərir.",
-  "accepted": [
-   "I'm at home.",
-   "I am at home.",
-   "I'm home.",
-   "Hi! I'm at home.",
-   "I'm at home, Ilora."
-  ],
-  "partner_lines": [],
-  "shown_english": [
-   "Hi! Where are you?"
-  ],
-  "action_result": "Mesaj gedir, İlora mətnlə “OK!” yazır. “I'm in home.” → kind preposition; “I'm at the home.” → kind article; “I at home.” → kind be.",
-  "new_audio": [],
-  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: kiçik şəkil — evdə divan və lampa, axşam pəncərəsi (kodla)",
-  "komek": [
-   "İpucu: Əvvəl I'm, sonra yer. home-dan əvvəl the yoxdur.",
-   "İlk söz: I'm",
-   "Nümunə və səs: I'm at home. (boy səsi var)"
-  ],
-  "review_variant": {
-   "situation_az": "Bazar günüdür. Lamir sənə yazır.\nSən haradasan, şəkildə görünür. Cavab yaz.",
-   "accepted": [
-    "I'm at home.",
-    "I am at home.",
-    "I'm home.",
-    "Hello! I'm at home."
-   ],
-   "partner_lines": [],
-   "shown_english": [
-    "Hello! Where are you?"
-   ],
-   "change": "adam (İlora → Lamir), gün"
-  },
-  "reason": "Mesaj kanalı → Yaz. Köhnə tapşırıq onsuz da sərbəst yazı idi; situasiyadakı “Cavab ver: evdəsən” cavabı verirdi, indi yer şəkildə göstərilir.",
-  "risk": "Situasiyada yer sözlə deyilmir, yalnız şəkildədir (AGENTS 21). Şəkil aydın “ev” olmalıdır, yoxsa kind situation səhvi çox olar."
- },
- {
-  "id": "u5d7_c06",
-  "goal": "Mesajda at work ifadəsini oxuyub anlamaq: Lamir işdədir.",
-  "screen": "R1",
-  "mode": "R1.hara",
-  "skill": "reading",
-  "situation_az": "İlora Lamirlə görüşmək istəyir.\nLamirin mesajını oxu.\nXəritədə Lamirin yerinə toxun.",
-  "learner_action": "Lamirin mesajını oxuyur, şəhər xəritəsində 4 yerdən birinə (ev, ofis, kafe, park) toxunur və Yoxla basır.",
-  "accepted": [],
-  "partner_lines": [],
-  "shown_english": [
-   "Hi! Where are you?",
-   "Sorry, I'm at work."
-  ],
-  "action_result": "Ofis işıqlanır, Lamirin avatarı ora keçir. Ev → kind meaning (mesajda home yoxdur); kafe → kind meaning (work var, cafe yox); park → kind meaning.",
-  "new_audio": [],
-  "visual": "mövcud: ChatThread, ResultPanel | yeni: kiçik şəhər xəritəsi — 4 yazısız yer ikonu (ev, ofis binası, kafe, park), kodla; c10 ilə ortaq",
-  "komek": [
-   "İpucu: Mesajın son sözünə bax.",
-   "Hədəfləri azalt: 4 yerdən 2-si qalır.",
-   "Açar sözün mənası: work — iş."
-  ],
-  "review_variant": {
-   "situation_az": "Tessa İlora ilə görüşmək istəyir.\nİloranın mesajını oxu.\nXəritədə İloranın yerinə toxun.",
-   "accepted": [],
-   "partner_lines": [],
-   "shown_english": [
-    "Hi! Where are you?",
-    "Hi! I'm at work."
-   ],
-   "change": "adam (Lamir → İlora)"
-  },
-  "reason": "Köhnə tapşırıq azərbaycanca 3 cavabdan seçim idi. Oxu qalır, amma yer xəritədə hərəkətlə göstərilir (R1 Hara / hansı).",
-  "risk": "Oxu ekranında cavabdan əvvəl səs yoxdur. Park yalnız ikondur, ingiliscə yazılmır. Təsadüfi tapma 1/4."
- },
- {
-  "id": "u5d7_c07",
-  "goal": "Səsli mesaja yazılı cavabla işdə olduğunu bildirmək: I'm at work. (at the cafe ilə fərq).",
-  "screen": "W1",
-  "mode": "W1.sesli",
-  "skill": "writing",
-  "situation_az": "Sən işdəsən (şəkildə ofis).\nTessa sənə səsli mesaj göndərib. Yazılı cavab ver.",
-  "learner_action": "Tessanın səsli mesajını dinləyir və harada olduğunu yazıb göndərir.",
-  "accepted": [
-   "I'm at work.",
-   "I am at work.",
-   "Oh, I'm at work.",
-   "Hi! I'm at work.",
-   "Sorry, I'm at work."
-  ],
-  "partner_lines": [
-   {
-    "role": "friend",
-    "text": "Hi! I'm at the cafe. Where are you?",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Mesaj gedir, Tessa mətnlə “Oh, OK!” yazır. “I'm at the cafe.” → kind situation (sən işdəsən); “I'm in work.” → kind preposition; “I'm at the work.” → kind article; “I at work.” → kind be.",
-  "new_audio": [],
-  "visual": "mövcud: ChatTimeline, səsli mesaj görünüşü (callKind voice), Field, ResultPanel | yeni: kiçik şəkil — ofis masası və kompüter (kodla)",
-  "komek": [
-   "İpucu: “İşdə” — at ilə, the olmadan.",
-   "İlk söz: I'm",
-   "Nümunə və səs: I'm at work. (boy səsi var)"
-  ],
-  "review_variant": {
-   "situation_az": "Səhərdir, sən işdəsən (şəkildə ofis).\nİlora sənə səsli mesaj göndərib. Yazılı cavab ver.",
-   "accepted": [
-    "I'm at work.",
-    "I am at work.",
-    "Hi! I'm at work."
-   ],
-   "partner_lines": [
-    {
-     "role": "girl",
-     "text": "Hi! I'm at home. Where are you?",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (Tessa → İlora), onun yeri (kafe → ev)"
-  },
-  "reason": "Mesaj kanalı → Yaz. Tessanın sətri artıq friend səsində yazılıb, ona görə Səsli mesaja yaz rejimi c05-dən fərqli rejim verir və dinləmə + yazını birləşdirir.",
-  "risk": "Səs açılmasa mətn göstərilir, yazı adi qaydada qiymətlənir. Tessanın kafedə olması tələdir: cavabı köçürmək kind situation verir."
- },
- {
-  "id": "u5d7_c09",
-  "goal": "Telefonda əşyanın səndə olduğunu demək: I have your umbrella! (your, my deyil).",
-  "screen": "S1",
-  "mode": "S1.cavab",
-  "skill": "speaking",
-  "situation_az": "İlora sənə zəng edir.\nKafedə tapdığın çətir şəkildədir.\nCavab ver.",
-  "learner_action": "İloranın sualını dinləyir, mikrofonu basıb cavab verir (və ya “Yazaraq cavab ver”).",
-  "accepted": [
-   "I have your umbrella!",
-   "I have your umbrella, Ilora!",
-   "Yes, I have your umbrella!",
-   "Oh, I have your umbrella!"
-  ],
-  "partner_lines": [
-   {
-    "role": "girl",
-    "text": "Where's my umbrella?",
-    "existing": false
-   },
-   {
-    "role": "girl",
-    "text": "Oh, thanks!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "İlora sevinir: “Oh, thanks!”. “I have you umbrella.” → kind possessive; “I have my umbrella.” → kind possessive; “Here you go!” → kind situation (telefonda əşyanı verə bilmirsən).",
-  "new_audio": [
-   {
-    "role": "girl",
-    "text": "Where's my umbrella?"
-   }
-  ],
-  "visual": "mövcud: telefon zəngi görünüşü (callKind), HoldToTalk, PhotoCard, ResultPanel | yeni: əldə qırmızı çətir şəkli (kodla)",
-  "komek": [
-   "İpucu: Əvvəl I have, sonra “sənin” sözü, sonra əşya.",
-   "İlk söz: I have",
-   "Nümunə və səs: I have your umbrella! (narrator səsi var)"
-  ],
-  "review_variant": {
-   "situation_az": "İş yoldaşın sənə zəng edir.\nOfisdə tapdığın açar şəkildədir.\nCavab ver.",
-   "accepted": [
-    "I have your key!",
-    "Yes, I have your key!",
-    "Oh, I have your key!"
-   ],
-   "partner_lines": [
-    {
-     "role": "strangerF",
-     "text": "Where's my key?",
-     "existing": true
+  {
+    "id": "u5d7_c03",
+    "goal": "Where are you? sualını səsdən tanımaq: soruşan sənin harada olduğunu bilmək istəyir.",
+    "screen": "L1",
+    "mode": "L1.tap",
+    "skill": "listening",
+    "situation_az": "Axşamdır. Tessa sənə səsli mesaj göndərib.\nDinlə və ona lazım olanı göndər.",
+    "learner_action": "Səsli mesajı dinləyir (təkrar və Yavaş pulsuzdur), telefonda 3 ikon düyməsindən birinə toxunur: məkan nişanı, əhval emojisi, əşyanın şəkli. Sonra Yoxla basır.",
+    "accepted": [],
+    "partner_lines": [
+      {
+        "role": "friend",
+        "text": "Hi! Where are you?",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "action_result": "Məkan nişanı Tessaya gedir, transkript açılır. Əhval emojisi → kind hearing (səsdə how yox, where var); əşyanın şəkli → kind hearing (What's this? yoxdur).",
+    "new_audio": [],
+    "visual": "mövcud: səsli mesaj görünüşü (callKind voice), ChatTimeline, ResultPanel | yeni: 3 ikon düyməsi (məkan nişanı, gülən üz, kamera), yazısız, kodla",
+    "komek": [
+      "İpucu: Sualın birinci sözünə qulaq as: how, yoxsa where?",
+      "Hədəfləri azalt: 3 düymədən 2-si qalır.",
+      "Mətni göstər: transkript açılır."
+    ],
+    "review_variant": {
+      "situation_az": "Lamir sənə səsli mesaj göndərib.\nDinlə və ona lazım olanı göndər.",
+      "accepted": [],
+      "partner_lines": [
+        {
+          "role": "boy",
+          "text": "Hello! Where are you?",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "adam (Tessa → Lamir), salam sözü (Hi → Hello)"
     },
-    {
-     "role": "strangerF",
-     "text": "Oh, thanks!",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (İlora → adsız iş yoldaşı), yer (kafe → ofis), əşya (çətir → açar)"
+    "reason": "Köhnə tapşırıq 3 azərbaycanca tərcümədən seçim idi (Duolingo tipli). Dinləmə qalır, amma tərcümə yerinə öyrənən sualın məqsədinə uyğun hərəkət edir: yerini göndərir.",
+    "risk": "Köhnə sətir strangerF səsində idi; Tessa üçün mövcud friend səsi işlənir (səs = kimlik, fərziyyə Q14, yeni səs 0). 3 hədəf, təsadüfi tapma 1/3. İkonlar yazısızdır, ingiliscə göstərilmir."
   },
-  "written_twin": {
-   "mode": "W1.cavab",
-   "situation_az": "İlora sənə yazır.\nKafedə tapdığın çətir şəkildədir. Cavab yaz.",
-   "accepted": [
-    "I have your umbrella!",
-    "Hi! I have your umbrella!",
-    "Yes, I have your umbrella!"
-   ],
-   "shown_english": [
-    "Where's my umbrella?"
-   ]
+  {
+    "id": "u5d7_c05",
+    "goal": "Mesajla harada olduğunu yazmaq: I'm at home. (at, the olmadan).",
+    "screen": "W1",
+    "mode": "W1.cavab",
+    "skill": "writing",
+    "situation_az": "Axşamdır. İlora sənə yazır.\nSən haradasan, şəkildə görünür. Cavab yaz.",
+    "learner_action": "İloranın mesajını oxuyur, şəkildə öz yerini görür və cavabı özü yazıb göndərir.",
+    "accepted": [
+      "I'm at home.",
+      "I am at home.",
+      "I'm home.",
+      "Hi! I'm at home.",
+      "I'm at home, Ilora."
+    ],
+    "partner_lines": [],
+    "shown_english": [
+      "Hi! Where are you?"
+    ],
+    "action_result": "Mesaj gedir, İlora mətnlə “OK!” yazır. “I'm in home.” → kind preposition; “I'm at the home.” → kind article; “I at home.” → kind be.",
+    "new_audio": [],
+    "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: kiçik şəkil — evdə divan və lampa, axşam pəncərəsi (kodla)",
+    "komek": [
+      "İpucu: Əvvəl I'm, sonra yer. home-dan əvvəl the yoxdur.",
+      "İlk söz: I'm",
+      "Nümunə və səs: I'm at home. (boy səsi var)"
+    ],
+    "review_variant": {
+      "situation_az": "Bazar günüdür. Lamir sənə yazır.\nSən haradasan, şəkildə görünür. Cavab yaz.",
+      "accepted": [
+        "I'm at home.",
+        "I am at home.",
+        "I'm home.",
+        "Hello! I'm at home."
+      ],
+      "partner_lines": [],
+      "shown_english": [
+        "Hello! Where are you?"
+      ],
+      "change": "adam (İlora → Lamir), gün"
+    },
+    "reason": "Mesaj kanalı → Yaz. Köhnə tapşırıq onsuz da sərbəst yazı idi; situasiyadakı “Cavab ver: evdəsən” cavabı verirdi, indi yer şəkildə göstərilir.",
+    "risk": "Situasiyada yer sözlə deyilmir, yalnız şəkildədir (AGENTS 21). Şəkil aydın “ev” olmalıdır, yoxsa kind situation səhvi çox olar."
   },
-  "reason": "Telefon zəngi üz-üzə kanal sayılır → Danış, Cavab ver. Köhnə tapşırıq da danışıq idi; situasiyadakı “indi səndədir” cümləsi cavabı verirdi, indi fakt şəkillə göstərilir.",
-  "risk": "İloranın sətri indi strangerF səsindədir; kataloq §6 girl səsi ilə 1 yeni səs istəyir (fərziyyə Q14). Review-da adsız iş yoldaşı mövcud strangerF səsi ilə gəlir (0 yeni səs). Yazılı əkiz: fərziyyə Q1."
- },
- {
-  "id": "u5d7_c10",
-  "goal": "Səsdən at the cafe ifadəsini tanımaq: İlora kafedədir (at the cafe ↔ at home / at work).",
-  "screen": "L1",
-  "mode": "L1.tap",
-  "skill": "listening",
-  "situation_az": "Tessa İloraya yazıb, İlora səsli cavab göndərir.\nDinlə və xəritədə İloranın yerinə toxun.",
-  "learner_action": "İloranın səsli cavabını dinləyir (təkrar və Yavaş pulsuzdur), xəritədə 4 yerdən birinə toxunur və Yoxla basır.",
-  "accepted": [],
-  "partner_lines": [
-   {
-    "role": "girl",
-    "text": "I'm at the cafe.",
-    "existing": true
-   }
-  ],
-  "shown_english": [
-   "Hi! Where are you?"
-  ],
-  "action_result": "Kafe işıqlanır, İloranın avatarı ora keçir, transkript açılır. Ev → kind hearing (səsdə home yoxdur); ofis → kind hearing (work yoxdur); park → kind hearing.",
-  "new_audio": [],
-  "visual": "mövcud: ChatTimeline, səsli mesaj görünüşü (callKind voice), ResultPanel | yeni: c06-nın şəhər xəritəsi (ev, ofis, kafe, park ikonları, kodla)",
-  "komek": [
-   "İpucu: Son sözə qulaq as: hansı yer?",
-   "Hədəfləri azalt: 4 yerdən 2-si qalır.",
-   "Mətni göstər: transkript açılır."
-  ],
-  "review_variant": {
-   "situation_az": "İlora Lamirə yazıb, Lamir səsli cavab göndərir.\nDinlə və xəritədə Lamirin yerinə toxun.",
-   "accepted": [],
-   "partner_lines": [
-    {
-     "role": "boy",
-     "text": "I'm at work.",
-     "existing": true
-    }
-   ],
-   "shown_english": [
-    "Hi! Where are you?"
-   ],
-   "change": "adam (İlora → Lamir), fakt (kafe → iş)"
+  {
+    "id": "u5d7_c06",
+    "goal": "Mesajda at work ifadəsini oxuyub anlamaq: Lamir işdədir.",
+    "screen": "R1",
+    "mode": "R1.hara",
+    "skill": "reading",
+    "situation_az": "İlora Lamirlə görüşmək istəyir.\nLamirin mesajını oxu.\nXəritədə Lamirin yerinə toxun.",
+    "learner_action": "Lamirin mesajını oxuyur, şəhər xəritəsində 4 yerdən birinə (ev, ofis, kafe, park) toxunur və Yoxla basır.",
+    "accepted": [],
+    "partner_lines": [],
+    "shown_english": [
+      "Hi! Where are you?",
+      "Sorry, I'm at work."
+    ],
+    "action_result": "Ofis işıqlanır, Lamirin avatarı ora keçir. Ev → kind meaning (mesajda home yoxdur); kafe → kind meaning (work var, cafe yox); park → kind meaning.",
+    "new_audio": [],
+    "visual": "mövcud: ChatThread, ResultPanel | yeni: kiçik şəhər xəritəsi — 4 yazısız yer ikonu (ev, ofis binası, kafe, park), kodla; c10 ilə ortaq",
+    "komek": [
+      "İpucu: Mesajın son sözünə bax.",
+      "Hədəfləri azalt: 4 yerdən 2-si qalır.",
+      "Açar sözün mənası: work — iş."
+    ],
+    "review_variant": {
+      "situation_az": "Tessa İlora ilə görüşmək istəyir.\nİloranın mesajını oxu.\nXəritədə İloranın yerinə toxun.",
+      "accepted": [],
+      "partner_lines": [],
+      "shown_english": [
+        "Hi! Where are you?",
+        "Hi! I'm at work."
+      ],
+      "change": "adam (Lamir → İlora)"
+    },
+    "reason": "Köhnə tapşırıq azərbaycanca 3 cavabdan seçim idi. Oxu qalır, amma yer xəritədə hərəkətlə göstərilir (R1 Hara / hansı).",
+    "risk": "Oxu ekranında cavabdan əvvəl səs yoxdur. Park yalnız ikondur, ingiliscə yazılmır. Təsadüfi tapma 1/4."
   },
-  "reason": "Köhnə “Söhbəti tamamla” 3 variantdan boşluq doldurmaq idi (qadağan). Bölmə 5-də dinləmə çox azdır (9), ona görə mövcud girl səsi ilə Dinlə və et: yer xəritədə hərəkətlə göstərilir.",
-  "risk": "Köhnə tapşırığın the səhvi (at cafe) burada yoxlanmır; the qaydası c07 və c12-də yazıda yoxlanır. Oxu → dinləmə. Səsdəki ön/son boşluqlar faylda var. Təsadüfi tapma 1/4."
- },
- {
-  "id": "u5d7_c11",
-  "goal": "Bir neçə mesajı oxuyub hansı cavabın hansı suala aid olduğunu anlamaq (Where are you?, What color, Is this your).",
-  "screen": "R1",
-  "mode": "R1.cavabsiz",
-  "skill": "reading",
-  "situation_az": "Axşam dost qrupunda üç sual var.\nSən iki cavab yazmısan.\nHansı sual cavabsız qalıb? Ona toxun.",
-  "learner_action": "Qrup çatında üç sualı və öz iki cavabını oxuyur, cavabsız qalan suala toxunur və Yoxla basır.",
-  "accepted": [],
-  "partner_lines": [],
-  "shown_english": [
-   "Where are you?",
-   "What color is your umbrella?",
-   "Is this your umbrella?",
-   "It's red.",
-   "Yes, it is! Thanks!"
-  ],
-  "action_result": "Tessanın sualı (Where are you?) işıqlanır, altında boş cavab yeri görünür. Lamirin sualı seçilsə → kind meaning (It's red. rəng cavabıdır); İloranın sualı → kind meaning (Yes, it is! bəli/xeyr cavabıdır).",
-  "new_audio": [],
-  "visual": "mövcud: ChatThread (TaskScreens.tsx), avatarlar (Tessa, Lamir, İlora), ResultPanel | yeni: İloranın mesajında qırmızı çətir şəkli (kodla)",
-  "komek": [
-   "İpucu: Hər cavabın hansı suala uyğun olduğunu tap.",
-   "Hədəfləri azalt: 3 sualdan 2-si qalır.",
-   "Açar sözün mənası: Where — harada."
-  ],
-  "review_variant": {
-   "situation_az": "Səhər dost qrupunda üç sual var.\nSən iki cavab yazmısan.\nHansı sual cavabsız qalıb? Ona toxun.",
-   "accepted": [],
-   "partner_lines": [],
-   "shown_english": [
-    "Where are you?",
-    "Is this your bag?",
-    "What color is your phone?",
-    "No, it isn't.",
-    "It's black."
-   ],
-   "change": "adamlar və suallar (İlora Where, Tessa bag, Lamir phone), cavablar"
+  {
+    "id": "u5d7_c07",
+    "goal": "Səsli mesaja yazılı cavabla işdə olduğunu bildirmək: I'm at work. (at the cafe ilə fərq).",
+    "screen": "W1",
+    "mode": "W1.sesli",
+    "skill": "writing",
+    "situation_az": "Sən işdəsən (şəkildə ofis).\nTessa sənə səsli mesaj göndərib. Yazılı cavab ver.",
+    "learner_action": "Tessanın səsli mesajını dinləyir və harada olduğunu yazıb göndərir.",
+    "accepted": [
+      "I'm at work.",
+      "I am at work.",
+      "Oh, I'm at work.",
+      "Hi! I'm at work.",
+      "Sorry, I'm at work."
+    ],
+    "partner_lines": [
+      {
+        "role": "friend",
+        "text": "Hi! I'm at the cafe. Where are you?",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "action_result": "Mesaj gedir, Tessa mətnlə “Oh, OK!” yazır. “I'm at the cafe.” → kind situation (sən işdəsən); “I'm in work.” → kind preposition; “I'm at the work.” → kind article; “I at work.” → kind be.",
+    "new_audio": [],
+    "visual": "mövcud: ChatTimeline, səsli mesaj görünüşü (callKind voice), Field, ResultPanel | yeni: kiçik şəkil — ofis masası və kompüter (kodla)",
+    "komek": [
+      "İpucu: “İşdə” — at ilə, the olmadan.",
+      "İlk söz: I'm",
+      "Nümunə və səs: I'm at work. (boy səsi var)"
+    ],
+    "review_variant": {
+      "situation_az": "Səhərdir, sən işdəsən (şəkildə ofis).\nİlora sənə səsli mesaj göndərib. Yazılı cavab ver.",
+      "accepted": [
+        "I'm at work.",
+        "I am at work.",
+        "Hi! I'm at work."
+      ],
+      "partner_lines": [
+        {
+          "role": "girl",
+          "text": "Hi! I'm at home. Where are you?",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "adam (Tessa → İlora), onun yeri (kafe → ev)"
+    },
+    "reason": "Mesaj kanalı → Yaz. Tessanın sətri artıq friend səsində yazılıb, ona görə Səsli mesaja yaz rejimi c05-dən fərqli rejim verir və dinləmə + yazını birləşdirir.",
+    "risk": "Səs açılmasa mətn göstərilir, yazı adi qaydada qiymətlənir. Tessanın kafedə olması tələdir: cavabı köçürmək kind situation verir."
   },
-  "reason": "Köhnə tapşırıq mesaj–cavab cütləşdirməsi idi (match, qadağan). Oxu qalır, amma öyrənən cütləri birləşdirmir: cavabları suallara ağılda aid edib cavabsız qalanı tapır (R1 Cavabsız qalan).",
-  "risk": "Köhnədə üçüncü mesaj qonşudan idi; qrup çatı üçün İlora olur (onun çətiri qırmızıdır — kanondur, Dərs 5). Cavab cümləsi (I'm at home.) indi yoxdur, bu c05-də yazılır. Təsadüfi tapma 1/3."
- },
- {
-  "id": "u5d7_c12",
-  "goal": "İki mesaj yazmaq: harada olduğunu demək (I'm at home.) və onun yerini soruşmaq (Where are you?).",
-  "screen": "W1",
-  "mode": "W1.iki",
-  "skill": "writing",
-  "situation_az": "Axşamdır, evdəsən (şəkildə). Çətirini Tessa tapıb.\nYerini yaz, sonra onun yerini öyrən.",
-  "learner_action": "Tessanın mesajına iki mesaj yazır: əvvəl öz yerini, sonra onun harada olduğunu soruşan sual.",
-  "accepted": [
-   "I'm at home.",
-   "I am at home.",
-   "I'm home.",
-   "Where are you?",
-   "Oh! Where are you?",
-   "Thanks! Where are you?"
-  ],
-  "partner_lines": [],
-  "shown_english": [
-   "Hi! I have your umbrella!"
-  ],
-  "action_result": "Hər mesajdan sonra Tessa mətnlə cavab yazır: “OK!”, sonra “I'm at the cafe.”. “I'm at the home.” → kind article; “Where you are?” → kind order; “How are you?” → kind question; “I'm at work.” → kind situation.",
-  "new_audio": [],
-  "visual": "mövcud: ChatTimeline, TwoTask fields + thread, ResultPanel | yeni: kiçik şəkil — evdə divan (c05 ilə ortaq, kodla)",
-  "komek": [
-   "İpucu: Birinci mesajda yerini at ilə de. İkincidə sualı Where ilə başla.",
-   "İlk söz: I'm / Where",
-   "Nümunə və səs: I'm at home. Where are you? (boy və friend səsləri var)"
-  ],
-  "review_variant": {
-   "situation_az": "Səhərdir, işdəsən (şəkildə ofis). Açarını Lamir tapıb.\nYerini yaz, sonra onun yerini öyrən.",
-   "accepted": [
-    "I'm at work.",
-    "I am at work.",
-    "Where are you?"
-   ],
-   "partner_lines": [],
-   "shown_english": [
-    "Hi! I have your key!"
-   ],
-   "change": "adam (Tessa → Lamir), yer (ev → iş), əşya (çətir → açar)"
+  {
+    "id": "u5d7_c09",
+    "goal": "Telefonda əşyanın səndə olduğunu demək: I have your umbrella! (your, my deyil).",
+    "screen": "S1",
+    "mode": "S1.cavab",
+    "skill": "speaking",
+    "situation_az": "İlora sənə zəng edir.\nKafedə tapdığın çətir şəkildədir.\nCavab ver.",
+    "learner_action": "İloranın sualını dinləyir, mikrofonu basıb cavab verir (və ya “Yazaraq cavab ver”).",
+    "accepted": [
+      "I have your umbrella!",
+      "I have your umbrella, Ilora!",
+      "Yes, I have your umbrella!",
+      "Oh, I have your umbrella!"
+    ],
+    "partner_lines": [
+      {
+        "role": "girl",
+        "text": "Where's my umbrella?",
+        "existing": false
+      },
+      {
+        "role": "girl",
+        "text": "Oh, thanks!",
+        "existing": true
+      }
+    ],
+    "shown_english": [],
+    "action_result": "İlora sevinir: “Oh, thanks!”. “I have you umbrella.” → kind possessive; “I have my umbrella.” → kind possessive; “Here you go!” → kind situation (telefonda əşyanı verə bilmirsən).",
+    "new_audio": [
+      {
+        "role": "girl",
+        "text": "Where's my umbrella?"
+      }
+    ],
+    "visual": "mövcud: telefon zəngi görünüşü (callKind), HoldToTalk, PhotoCard, ResultPanel | yeni: əldə qırmızı çətir şəkli (kodla)",
+    "komek": [
+      "İpucu: Şəklə bax: çətir indi kimdədir və kimindir? Bunu İloraya de.",
+      "İlk söz: I have",
+      "Nümunə və səs: I have your umbrella! (narrator səsi var)"
+    ],
+    "review_variant": {
+      "situation_az": "İş yoldaşın sənə zəng edir.\nOfisdə tapdığın açar şəkildədir.\nCavab ver.",
+      "accepted": [
+        "I have your key!",
+        "Yes, I have your key!",
+        "Oh, I have your key!"
+      ],
+      "partner_lines": [
+        {
+          "role": "strangerF",
+          "text": "Where's my key?",
+          "existing": true
+        },
+        {
+          "role": "strangerF",
+          "text": "Oh, thanks!",
+          "existing": true
+        }
+      ],
+      "shown_english": [],
+      "change": "adam (İlora → adsız iş yoldaşı), yer (kafe → ofis), əşya (çətir → açar)"
+    },
+    "written_twin": {
+      "mode": "W1.cavab",
+      "situation_az": "İlora sənə yazır.\nKafedə tapdığın çətir şəkildədir. Cavab yaz.",
+      "accepted": [
+        "I have your umbrella!",
+        "Hi! I have your umbrella!",
+        "Yes, I have your umbrella!"
+      ],
+      "shown_english": [
+        "Where's my umbrella?"
+      ]
+    },
+    "reason": "Telefon zəngi üz-üzə kanal sayılır → Danış, Cavab ver. Köhnə tapşırıq da danışıq idi; situasiyadakı “indi səndədir” cümləsi cavabı verirdi, indi fakt şəkillə göstərilir.",
+    "risk": "İloranın sətri indi strangerF səsindədir; kataloq §6 girl səsi ilə 1 yeni səs istəyir (fərziyyə Q14). Review-da adsız iş yoldaşı mövcud strangerF səsi ilə gəlir (0 yeni səs). Yazılı əkiz: fərziyyə Q1."
   },
-  "reason": "Mesaj kanalı → Yaz, İki mesaj rejimi (mövcud TwoTask). Köhnə tapşırıq olduğu kimi qalır; yalnız situasiyadakı “evdəsən” sözü şəkillə əvəz olunur.",
-  "risk": "Situasiyanın 2-ci sətri “yerini öyrən” deyir, cavabı tərcümə etmir. Mesajlar yalnız mətndir, yeni səs 0."
- }
+  {
+    "id": "u5d7_c10",
+    "goal": "Səsdən at the cafe ifadəsini tanımaq: İlora kafedədir (at the cafe ↔ at home / at work).",
+    "screen": "L1",
+    "mode": "L1.tap",
+    "skill": "listening",
+    "situation_az": "Tessa İloraya yazıb, İlora səsli cavab göndərir.\nDinlə və xəritədə İloranın yerinə toxun.",
+    "learner_action": "İloranın səsli cavabını dinləyir (təkrar və Yavaş pulsuzdur), xəritədə 4 yerdən birinə toxunur və Yoxla basır.",
+    "accepted": [],
+    "partner_lines": [
+      {
+        "role": "girl",
+        "text": "I'm at the cafe.",
+        "existing": true
+      }
+    ],
+    "shown_english": [
+      "Hi! Where are you?"
+    ],
+    "action_result": "Kafe işıqlanır, İloranın avatarı ora keçir, transkript açılır. Ev → kind hearing (səsdə home yoxdur); ofis → kind hearing (work yoxdur); park → kind hearing.",
+    "new_audio": [],
+    "visual": "mövcud: ChatTimeline, səsli mesaj görünüşü (callKind voice), ResultPanel | yeni: c06-nın şəhər xəritəsi (ev, ofis, kafe, park ikonları, kodla)",
+    "komek": [
+      "İpucu: Son sözə qulaq as: hansı yer?",
+      "Hədəfləri azalt: 4 yerdən 2-si qalır.",
+      "Mətni göstər: transkript açılır."
+    ],
+    "review_variant": {
+      "situation_az": "İlora Lamirə yazıb, Lamir səsli cavab göndərir.\nDinlə və xəritədə Lamirin yerinə toxun.",
+      "accepted": [],
+      "partner_lines": [
+        {
+          "role": "boy",
+          "text": "I'm at work.",
+          "existing": true
+        }
+      ],
+      "shown_english": [
+        "Hi! Where are you?"
+      ],
+      "change": "adam (İlora → Lamir), fakt (kafe → iş)"
+    },
+    "reason": "Köhnə “Söhbəti tamamla” 3 variantdan boşluq doldurmaq idi (qadağan). Bölmə 5-də dinləmə çox azdır (9), ona görə mövcud girl səsi ilə Dinlə və et: yer xəritədə hərəkətlə göstərilir.",
+    "risk": "Köhnə tapşırığın the səhvi (at cafe) burada yoxlanmır; the qaydası c07 və c12-də yazıda yoxlanır. Oxu → dinləmə. Səsdəki ön/son boşluqlar faylda var. Təsadüfi tapma 1/4."
+  },
+  {
+    "id": "u5d7_c11",
+    "goal": "Bir neçə mesajı oxuyub hansı cavabın hansı suala aid olduğunu anlamaq (Where are you?, What color, Is this your).",
+    "screen": "R1",
+    "mode": "R1.cavabsiz",
+    "skill": "reading",
+    "situation_az": "Axşam dost qrupunda üç sual var.\nSən iki cavab yazmısan.\nHansı sual cavabsız qalıb? Ona toxun.",
+    "learner_action": "Qrup çatında üç sualı və öz iki cavabını oxuyur, cavabsız qalan suala toxunur və Yoxla basır.",
+    "accepted": [],
+    "partner_lines": [],
+    "shown_english": [
+      "Where are you?",
+      "What color is your umbrella?",
+      "Is this your umbrella?",
+      "It's red.",
+      "Yes, it is! Thanks!"
+    ],
+    "action_result": "Tessanın sualı (Where are you?) işıqlanır, altında boş cavab yeri görünür. Lamirin sualı seçilsə → kind meaning (It's red. rəng cavabıdır); İloranın sualı → kind meaning (Yes, it is! bəli/xeyr cavabıdır).",
+    "new_audio": [],
+    "visual": "mövcud: ChatThread (TaskScreens.tsx), avatarlar (Tessa, Lamir, İlora), ResultPanel | yeni: İloranın mesajında qırmızı çətir şəkli (kodla)",
+    "komek": [
+      "İpucu: Hər cavabın hansı suala uyğun olduğunu tap.",
+      "Hədəfləri azalt: 3 sualdan 2-si qalır.",
+      "Açar sözün mənası: Where — harada."
+    ],
+    "review_variant": {
+      "situation_az": "Səhər dost qrupunda üç sual var.\nSən iki cavab yazmısan.\nHansı sual cavabsız qalıb? Ona toxun.",
+      "accepted": [],
+      "partner_lines": [],
+      "shown_english": [
+        "Where are you?",
+        "Is this your bag?",
+        "What color is your phone?",
+        "No, it isn't.",
+        "It's black."
+      ],
+      "change": "adamlar və suallar (İlora Where, Tessa bag, Lamir phone), cavablar"
+    },
+    "reason": "Köhnə tapşırıq mesaj–cavab cütləşdirməsi idi (match, qadağan). Oxu qalır, amma öyrənən cütləri birləşdirmir: cavabları suallara ağılda aid edib cavabsız qalanı tapır (R1 Cavabsız qalan).",
+    "risk": "Köhnədə üçüncü mesaj qonşudan idi; qrup çatı üçün İlora olur (onun çətiri qırmızıdır — kanondur, Dərs 5). Cavab cümləsi (I'm at home.) indi yoxdur, bu c05-də yazılır. Təsadüfi tapma 1/3."
+  },
+  {
+    "id": "u5d7_c12",
+    "goal": "İki mesaj yazmaq: harada olduğunu demək (I'm at home.) və onun yerini soruşmaq (Where are you?).",
+    "screen": "W1",
+    "mode": "W1.iki",
+    "skill": "writing",
+    "situation_az": "Axşamdır, evdəsən (şəkildə). Çətirini Tessa tapıb.\nYerini yaz, sonra onun yerini öyrən.",
+    "learner_action": "Tessanın mesajına iki mesaj yazır: əvvəl öz yerini, sonra onun harada olduğunu soruşan sual.",
+    "accepted": [
+      "I'm at home.",
+      "I am at home.",
+      "I'm home.",
+      "Where are you?",
+      "Oh! Where are you?",
+      "Thanks! Where are you?"
+    ],
+    "partner_lines": [],
+    "shown_english": [
+      "Hi! I have your umbrella!"
+    ],
+    "action_result": "Hər mesajdan sonra Tessa mətnlə cavab yazır: “OK!”, sonra “I'm at the cafe.”. “I'm at the home.” → kind article; “Where you are?” → kind order; “How are you?” → kind question; “I'm at work.” → kind situation.",
+    "new_audio": [],
+    "visual": "mövcud: ChatTimeline, TwoTask fields + thread, ResultPanel | yeni: kiçik şəkil — evdə divan (c05 ilə ortaq, kodla)",
+    "komek": [
+      "İpucu: Birinci mesajda yerini at ilə de. İkincidə sualı Where ilə başla.",
+      "İlk söz: I'm / Where",
+      "Nümunə və səs: I'm at home. Where are you? (boy və friend səsləri var)"
+    ],
+    "review_variant": {
+      "situation_az": "Səhərdir, işdəsən (şəkildə ofis). Açarını Lamir tapıb.\nYerini yaz, sonra onun yerini öyrən.",
+      "accepted": [
+        "I'm at work.",
+        "I am at work.",
+        "Where are you?"
+      ],
+      "partner_lines": [],
+      "shown_english": [
+        "Hi! I have your key!"
+      ],
+      "change": "adam (Tessa → Lamir), yer (ev → iş), əşya (çətir → açar)"
+    },
+    "reason": "Mesaj kanalı → Yaz, İki mesaj rejimi (mövcud TwoTask). Köhnə tapşırıq olduğu kimi qalır; yalnız situasiyadakı “evdəsən” sözü şəkillə əvəz olunur.",
+    "risk": "Situasiyanın 2-ci sətri “yerini öyrən” deyir, cavabı tərcümə etmir. Mesajlar yalnız mətndir, yeni səs 0."
+  }
 ]

@@ -130,29 +130,13 @@
   "situation_az": "Tessa albomdakı şəkillərin altına yazı qoyacaq.\nHər yazını oxu və düz şəklə ver.",
   "learner_action": "Üç yazı kartını oxuyur və hər birini dörd şəkildən birinə sürükləyir: sinifdə qadın, kitablı gənc kişi, Alov qüllələri fonunda kişi, Big Ben fonunda kişi. Sonra Yoxla basır.",
   "accepted": [],
-  "partner_lines": [
-   {
-    "role": "strangerF",
-    "text": "She's a teacher.",
-    "existing": true
-   },
-   {
-    "role": "girl",
-    "text": "He's a student.",
-    "existing": true
-   },
-   {
-    "role": "boy",
-    "text": "He's from Baku.",
-    "existing": true
-   }
-  ],
+  "partner_lines": [],
   "shown_english": [
    "She's a teacher.",
    "He's a student.",
    "He's from Baku."
   ],
-  "action_result": "Kartlar şəkillərin altına yapışır. Səslər yalnız Yoxla-dan sonra çalınır. He's from Baku. London şəklinə qoyulsa: kind meaning. He's a student. Bakı kişisinə qoyulsa: kind meaning, açar söz student.",
+  "action_result": "Kartlar şəkillərin altına yapışır. Səs yoxdur (yazıları Tessa yazıb, başqa səslə oxunmur). He's from Baku. London şəklinə qoyulsa: kind meaning. He's a student. Bakı kişisinə qoyulsa: kind meaning, açar söz student.",
   "new_audio": [],
   "visual": "mövcud: PersonDot, ScenePlaceBoard, ResultPanel | yeni: albom səhifəsi (4 şəkil), yazı kartları üçün give lövhəsi",
   "komek": [
@@ -163,23 +147,7 @@
   "review_variant": {
    "situation_az": "Hostelin divarında şəkillər var, yazılar yerə düşüb.\nHər yazını oxu və düz şəklin altına qoy.",
    "accepted": [],
-   "partner_lines": [
-    {
-     "role": "strangerF",
-     "text": "He's a teacher.",
-     "existing": true
-    },
-    {
-     "role": "girl",
-     "text": "She's a student.",
-     "existing": true
-    },
-    {
-     "role": "boy",
-     "text": "She's Turkish.",
-     "existing": true
-    }
-   ],
+   "partner_lines": [],
    "shown_english": [
     "He's a teacher.",
     "She's a student.",
@@ -188,7 +156,7 @@
    "change": "yer (albom → hostel divarı), adam (he/she yer dəyişib), fakt (from Baku → Turkish); yayındırıcı: Alov qüllələri fonunda qadın"
   },
   "reason": "Köhnə “Kim nə dedi?” tərcümə cütləşdirməsi idi (kataloq §4 → Oxu və et). İndi mətni oxuyub yazını şəklə verir, tərcümə yoxdur. Oxu qalır.",
-  "risk": "Təsadüfi düz 1/24. Səs yalnız cavabdan sonra (R1 qaydası). Albom Tessanındır, amma şəkillərdəki adamlar adsızdır, yeni kanon faktı yoxdur."
+  "risk": "Təsadüfi düz 1/24. Səs yoxdur: yazıları Tessa yazır, strangerF/girl/boy səsi səs = kimlik qaydasını pozardı. Albom Tessanındır, amma şəkillərdəki adamlar adsızdır, yeni kanon faktı yoxdur."
  },
  {
   "id": "u4d7_c07",
@@ -227,71 +195,40 @@
  },
  {
   "id": "u4d7_c09",
-  "goal": "engineer e səsi ilə başladığı üçün an demək: She's an engineer (a doctor ilə müqayisədə).",
-  "screen": "S1",
-  "mode": "S1.novbe",
-  "skill": "speaking",
-  "situation_az": "Kafedə yeni tanış albomundakı qadını təqdim edir.\nİndi sən öz şəklindəki qadını təqdim et.",
-  "learner_action": "Tanışın cümləsini dinləyir (onun şəklində xəstəxanada qadın), sonra öz şəklinə (ofisdə dəbilqəli, cizgili qadın) baxıb onun işini səslə deyir.",
-  "accepted": [
-   "She's an engineer.",
-   "She is an engineer."
+  "goal": "Yazışmada an engineer peşəsini tanımaq: ilk təxmin səhvdir, son cavab peşəni deyir.",
+  "screen": "R1",
+  "mode": "R1.son",
+  "skill": "reading",
+  "situation_az": "Kurs yoldaşın Tessaya çatda bacısının şəklini göndərib.\nYazışmanı oxu və qadına onun iş əşyasını ver.",
+  "learner_action": "Üç mesajı oxuyur və dörd iş əşyasından (stetoskop, təbaşir, dəbilqə, məktəb çantası) birini şəkildəki qadına verir.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Is she a teacher?",
+   "No, she isn't. She's an engineer.",
+   "Really? Nice!"
   ],
-  "partner_lines": [
-   {
-    "role": "strangerF",
-    "text": "She's a doctor.",
-    "existing": true
-   },
-   {
-    "role": "strangerF",
-    "text": "Really? Nice!",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Tanış “Really? Nice!” deyir, iki şəkil yan-yana qalır. “She's a engineer.” → Səhv, kind article (“engineer e səsi ilə başlayır”). “She's an doctor.” kimi cavab → Situasiyaya uyğun deyil.",
+  "action_result": "Dəbilqə qadının başına keçir (səssiz). Təbaşir verilsə: kind meaning, izah “Birinci təxmin düz çıxmayıb; son cavaba bax”. Stetoskop verilsə: kind meaning, açar söz engineer.",
   "new_audio": [],
-  "visual": "mövcud: PhotoCard, HoldToTalk, ResultPanel | yeni: iki albom şəkli (xəstəxanada qadın; ofisdə dəbilqə və cizgilərlə qadın mühəndis)",
+  "visual": "mövcud: ChatThread (çatda şəkil), PersonDot (NewTaskScreens.tsx:22), ResultPanel | yeni: çatda albom şəkli (qadın), 4 iş əşyası ikonu (stetoskop, təbaşir, dəbilqə, çanta)",
   "komek": [
-   "İpucu: Bu iş sözü e səsi ilə başlayır.",
-   "İlk söz: She's",
-   "Nümunə və səs: She's an engineer."
+   "İpucu: Birinci təxmin düz çıxmır; son cavaba bax.",
+   "Hədəfləri azalt: 4 əşyadan 2-si qalır.",
+   "Açar sözün mənası: engineer — mühəndis."
   ],
   "review_variant": {
-   "situation_az": "Hosteldə bir kişi telefonundakı şəkli göstərir.\nİndi sən öz şəklindəki kişini təqdim et.",
-   "accepted": [
-    "He's an engineer.",
-    "He is an engineer."
-   ],
-   "partner_lines": [
-    {
-     "role": "strangerM",
-     "text": "He's a student.",
-     "existing": true
-    },
-    {
-     "role": "strangerM",
-     "text": "Really? Nice!",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (qadın → kişi, she → he), yer (kafe → hostel), fakt (eşidilən: a doctor → a student)"
-  },
-  "written_twin": {
-   "mode": "W1.cavab",
-   "situation_az": "Kurs yoldaşın çatda öz şəklini göndərib yazır.\nSən də öz şəklindəki qadının işini yaz.",
-   "accepted": [
-    "She's an engineer.",
-    "She is an engineer."
-   ],
+   "situation_az": "Hostel çatında bir kişi qardaşının şəklini göndərib.\nYazışmanı oxu və kişiyə onun iş əşyasını ver.",
+   "accepted": [],
+   "partner_lines": [],
    "shown_english": [
-    "She's a doctor."
-   ]
+    "Is he a student?",
+    "No, he isn't. He's an engineer.",
+    "Really? Nice!"
+   ],
+   "change": "adam (bacı → qardaş, she → he), yer (kurs → hostel), ilk təxmin (teacher → student)"
   },
-  "reason": "Köhnə “Sözü tamamla” 3 variantdan boşluq seçimi idi (Duolingo tipi). İndi a doctor eşidir və özü an engineer deyir: a/an fərqi istehsalda yoxlanır. Oxudan danışığa keçir (U4 hədəfi: danışıq artır, oxu azalır).",
-  "risk": "Növbə sənindir müstəqil sayılır, çünki eşidilən cümlə fərqlidir (fərziyyə Q7). Bacarıq oxu → danışıq. Proxy olmadan Yoxlanmadı (fərziyyə Q2); yazılı əkiz fərziyyə Q1. Adsız tanış, kanon faktı yoxdur."
+  "reason": "Köhnə “Sözü tamamla” başqasının cümləsində (She's __ engineer) boşluq seçimi idi: öyrənən anlayırdı. Eyni hissədə c13 (Mini dialoq) eyni cümləni (She's an engineer.) danışıqla istəyir, ona görə S1 variantı təkrar idi. Anlama → Oxu və et. U4 balansı: danışıq yuxarı, oxu aşağı.",
+  "risk": "a/an forması burada yoxlanmır, yalnız oxunur; istehsal c13 (danışıq), c14 (yazı) və pool b4_d7_p2-dədir. Tessa yalnız soruşur, bacı kurs yoldaşınındır, kanon faktı yoxdur. Təsadüfi düz 1/4. Səs yoxdur, yeni səs 0."
  },
  {
   "id": "u4d7_c11",
@@ -439,7 +376,7 @@
   "new_audio": [],
   "visual": "mövcud: ChatTimeline, HoldToTalk, PhotoCard | yeni: albom şəkli (ofisdə dəbilqəli qadın), növbə göstəricisi",
   "komek": [
-   "İpucu: Əvvəl bəli de, sonra işini e səsinə uyğun an ilə de.",
+   "İpucu: Əvvəl suala qısa cavab ver, sonra işini de: iş sözünün ilk səsinə diqqət et.",
    "İlk söz: Yes / She's",
    "Nümunə və səs: Yes, she is. — She's an engineer."
   ],

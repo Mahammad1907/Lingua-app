@@ -224,7 +224,7 @@
    "Nümunə və səs: What's your email? (girl səsi, mövcud)"
   ],
   "review_variant": {
-   "situation_az": "Kursda yeni yoldaşla tanış olursan.\nOna dərs faylını e-poçtla atmaq istəyirsən.",
+   "situation_az": "Kursda yeni tələbə qadınla tanış olursan.\nOna dərs faylını e-poçtla atmaq istəyirsən.",
    "accepted": [
     "What's your email?",
     "Nice to meet you! What's your email?",
@@ -233,18 +233,18 @@
    ],
    "partner_lines": [
     {
-     "role": "girl",
-     "text": "Hi! Nice to meet you!",
+     "role": "strangerF",
+     "text": "Nice to meet you!",
      "existing": true
     },
     {
-     "role": "girl",
-     "text": "OK! 😄",
+     "role": "strangerF",
+     "text": "OK! Thanks!",
      "existing": true
     }
    ],
    "shown_english": [],
-   "change": "adam (iş yoldaşı → İlora), yer (ofis → kurs)"
+   "change": "adam (iş yoldaşı → yeni tələbə), yer (ofis → kurs), salam sətri"
   },
   "written_twin": {
    "mode": "W1.cavab",
@@ -348,89 +348,48 @@
  },
  {
   "id": "u2d6_c13",
-  "goal": "E-poçt mübadiləsi söhbətini aparmaq: ünvanı soruşmaq, tanış olmayan sözü eşidəndə hərf-hərf deməyi xahiş etmək.",
-  "screen": "S3",
-  "mode": "S3.baslat",
-  "skill": "speaking",
-  "situation_az": "Ofisdə yeni iş yoldaşının ünvanını öyrən.\nNəsə aydın olmasa, düzgün yazmaq üçün xahiş et.",
-  "learner_action": "Söhbəti özü açır: mikrofonla ünvanı soruşur, qızın cavabındakı tanımadığı sözün hərf-hərf deyilməsini xahiş edir; istəsə yazaraq danışır.",
-  "accepted": [
+  "goal": "E-poçt mübadiləsi söhbətini oxuyub anlamaq: tanış olmayan söz hərf-hərf deyiləndən sonra son ünvanı tapmaq.",
+  "screen": "R1",
+  "mode": "R1.son",
+  "skill": "reading",
+  "situation_az": "Ofisdə iki iş yoldaşı e-poçt mübadiləsi edir.\nSöhbəti oxu: oğlan formaya hansı ünvanı yazacaq?",
+  "learner_action": "Dörd balonu oxuyur, formadakı 3 ünvan kartından birinə toxunub Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
    "What's your email?",
-   "Hi! What's your email?",
-   "Excuse me, what's your email?",
+   "It's paris two at mail dot com.",
    "Paris? How do you spell it?",
-   "How do you spell it?",
-   "Can you spell it, please?",
-   "Paris? Can you spell it, please?",
-   "Sorry? How do you spell it?"
+   "P-A-R-I-S two at mail dot com.",
+   "paris2@mail.com",
+   "paris@mail2.com",
+   "paris.two@mail.com"
   ],
-  "partner_lines": [
-   {
-    "role": "girl",
-    "text": "It's paris five at mail dot com.",
-    "existing": false
-   },
-   {
-    "role": "girl",
-    "text": "It's P-A-R-I-S five at mail dot com.",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Qız ünvanı hərf-hərf deyir, onun ünvan kartında paris5@mail.com hərf-hərf yazılır. 2-ci növbədə “Thanks!” deyilsə (xahiş yoxdur): Situasiyaya uyğun deyil — ünvan hələ aydın deyil.",
-  "new_audio": [
-   {
-    "role": "girl",
-    "text": "It's paris five at mail dot com."
-   }
-  ],
-  "visual": "mövcud: ChatTimeline / LiveChat lenti, HoldToTalk, girl kartı | yeni: növbə göstəricisi, ünvan kartında hərflərin yazılması (kodla)",
+  "action_result": "Seçilən ünvan formaya yazılır, yaşıl işarə çıxır. paris@mail2.com seçilsə: “two ünvanın birinci hissəsindədir” (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: komiks balonları, PersonDot | yeni: forma sətri və 3 ünvan kartı (kodla)",
   "komek": [
-   "İpucu: 1-ci növbə: ünvanı soruş. 2-ci növbə: tanımadığın sözün yazılışını xahiş et.",
-   "İlk söz: What's / How",
-   "Nümunə və səs: What's your email? (girl səsi, mövcud); How do you spell it? (boy səsi, mövcud)"
+   "İpucu: Son balonda ünvan hərf-hərf yazılıb.",
+   "Hədəfləri azalt: 2 kart qalır.",
+   "Açar sözün mənası: at — @, dot — nöqtə."
   ],
   "review_variant": {
-   "situation_az": "Kursda Lamirin e-poçtu lazımdır.\nO tez danışsa, aydın deməsini xahiş et.",
-   "accepted": [
+   "situation_az": "Kursda iki tələbə e-poçt mübadiləsi edir.\nSöhbəti oxu: qız hansı ünvanı yazacaq?",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
     "What's your email?",
-    "Excuse me, what's your email?",
-    "Lamir, what's your email?",
-    "Sorry? Slowly, please.",
-    "Sorry? Again, please.",
-    "Slowly, please.",
-    "Can you spell it, please?",
-    "Sorry? How do you spell it?"
+    "It's baku seven at mail dot com.",
+    "Sorry? How do you spell it?",
+    "B-A-K-U seven at mail dot com.",
+    "baku7@mail.com",
+    "baku@mail7.com",
+    "baku.seven@mail.com"
    ],
-   "partner_lines": [
-    {
-     "role": "boy",
-     "text": "It's K-B at mail dot com.",
-     "existing": true
-    },
-    {
-     "role": "boy",
-     "text": "OK! 😄",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam (qız → Lamir), fakt (paris5 → kb), təmir növü (hərf-hərf → yavaş təkrar 0.75)"
+   "change": "yer (ofis → kurs), fakt (paris2 → baku7)"
   },
-  "written_twin": {
-   "mode": "W1.sesli",
-   "situation_az": "Yeni iş yoldaşı səsli mesajla ünvanını göndərib.\nBir sözü tanımırsan, onu yazmalısan.",
-   "accepted": [
-    "How do you spell it?",
-    "Paris? How do you spell it?",
-    "Can you spell it, please?",
-    "Paris? Can you spell it, please?",
-    "Sorry? How do you spell it?"
-   ],
-   "shown_english": []
-  },
-  "reason": "Köhnə 'Söhbəti sırala' danışıq kanalındakı söhbətin balonlarını düzmək idi. Kataloq §4: danışıq kanalında sıralama → Mini dialoq. Öyrənən sualı və hərf-hərf xahişini özü deyir.",
-  "risk": "1 yeni səs: girl “It's paris five at mail dot com.” (hərfsiz forma qeydə alınmayıb; köhnə kartda səs yox idi). Review-da Lamirin sətri 0.75 sürətlə təkrarlanır (yeni səs yox). Mini dialoq hissədə 1. fərziyyə Q1, Q2."
+  "reason": "Köhnə “Söhbəti sırala” iki başqa adamın (B, G) söhbətini sıralamaq idi: öyrənən anlayır, iştirak etmir → Oxu və et (kataloq §4 qeydi). Mapper Mini dialoq etmişdi (1 yeni səs + girl səsi adsız iş yoldaşı üçün); balans və səs = kimlik üçün Oxu və et-ə qaytarıldı. Danışıqda e-poçt sualı c15 və c10-da qalır.",
+  "risk": "Ünvan paris5 yox, paris2 seçildi: paris5@mail.com d6_c11 review-da İloranın ünvanıdır, adsız iş yoldaşına verilməsin. Yeni səs yoxdur (əvvəlki 1 yeni səs silindi)."
  },
  {
   "id": "u2d6_c10",
