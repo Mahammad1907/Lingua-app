@@ -73,7 +73,7 @@ export const lesson2: DesignLesson = {
       example: "What's that? — It's an umbrella.", exampleAz: 'O nədir? — O, çətirdir.',
     },
     {
-      type: 'choice', id: 'u5d2_c03', number: 3, title: 'Dinlə və anla', why: 'What’s that? — uzaqdakı əşyanın nə olduğunu soruşur.', hint: 'Sualın sonundakı sözə qulaq as: this, yoxsa başqa söz?',
+      type: 'choice', id: 'u5d2_c03', heard: { who: 'F' }, number: 3, title: 'Dinlə və anla', why: 'What’s that? — uzaqdakı əşyanın nə olduğunu soruşur.', hint: 'Sualın sonundakı sözə qulaq as: this, yoxsa başqa söz?',
       prompt: '{F} kafedə masaları yığışdırır və bir əşyanı göstərib soruşur.\nO nə soruşur?', audio: "What's that?",
       options: ['O nədir?', 'Bu nədir?', 'Bu kimdir?'], answer: 'O nədir?',
       variants: [
@@ -81,7 +81,7 @@ export const lesson2: DesignLesson = {
         pick('Bu kimdir?', 'Səsdə Who’s və this yoxdur.', ex('O nədir?', 'Bu kimdir? — Who’s this?; səsdə What’s that? var — uzaqdakı əşya haqqındadır.', "What's that? — əşya; Who's this? — adam.", "What's that?"), 'hearing'),
       ],
       review: {
-        title: 'Dinlə və anla', why: 'What’s that? — uzaqdakı əşyanın nə olduğunu soruşur.', hint: 'Sualın əvvəlinə və sonuna qulaq as: nə, yoxsa kim? bu, yoxsa o?',
+        heard: { who: 'G' }, title: 'Dinlə və anla', why: 'What’s that? — uzaqdakı əşyanın nə olduğunu soruşur.', hint: 'Sualın əvvəlinə və sonuna qulaq as: nə, yoxsa kim? bu, yoxsa o?',
         prompt: 'Kafedə {G} rəfin ən yuxarısındakı bir şeyi göstərib soruşur.\nO nə soruşur?', audio: "What's that?",
         options: ['Bu kimdir?', 'O nədir?', 'Bu nədir?'], answer: 'O nədir?',
         variants: [
@@ -103,7 +103,7 @@ export const lesson2: DesignLesson = {
       },
     },
     {
-      type: 'choice', id: 'u5d2_c05', number: 5, title: 'Cavabı seç', why: 'laptop l səsi ilə başlayır: It’s a laptop.', hint: 'Əşyanın adı hansı səslə başlayır? Ondan əvvəl nə gəlməlidir?',
+      type: 'choice', id: 'u5d2_c05', speaker: 'G', number: 5, title: 'Cavabı seç', why: 'laptop l səsi ilə başlayır: It’s a laptop.', hint: 'Əşyanın adı hansı səslə başlayır? Ondan əvvəl nə gəlməlidir?',
       prompt: 'Masanın bu başında, sənin yanında noutbuk qalıb. {G} masanın o başındadır, onu yaxşı görmür və soruşur: “What\'s that?”\nNə cavab verirsən?',
       options: ["It's a laptop.", "It's laptop.", "It's an laptop."], answer: "It's a laptop.",
       variants: [
@@ -111,7 +111,7 @@ export const lesson2: DesignLesson = {
         pick("It's an laptop.", 'laptop l səsi ilə başlayır: a gəlir.', ex("It's a laptop.", 'laptop l səsi ilə başlayır; an yalnız söz a, e, i, o, u kimi səslə başlayanda gəlir.', "It's a laptop. — düzdür; It's an laptop. — olmur.", "What's that? — It's a laptop."), 'article'),
       ],
       review: {
-        title: 'Cavabı seç', why: 'laptop l səsi ilə başlayır: It’s a laptop.', hint: 'Əşyanın adının ilk səsinə bax, sonra a və an-dan birini seç.',
+        speaker: 'F', title: 'Cavabı seç', why: 'laptop l səsi ilə başlayır: It’s a laptop.', hint: 'Əşyanın adının ilk səsinə bax, sonra a və an-dan birini seç.',
         prompt: 'Kafedə qonşu masada noutbuk var. {F} onu uzaqdan göstərib soruşur: “What\'s that?”\nNə cavab verirsən?',
         options: ["It's an laptop.", "It's a laptop.", "It's laptop."], answer: "It's a laptop.",
         variants: [
@@ -173,7 +173,7 @@ export const lesson2: DesignLesson = {
       review: {
         title: 'Mesaj yaz', why: 'Dəftərin kimin olduğunu yazdın: {NE:G}’s.', hint: 'Əvvəl “xeyr”, sonra kimin olduğu — adın sonunda ’s.',
         prompt: '{F} kafedə qalan dəftərin şəklini göndərib soruşur. Sən bilirsən: bu, {G:gen} dəftəridir.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
-        chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'Is this your notebook?' }] },
+        chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Is this your notebook?' }] },
         tiles: ['{NE:G}', 'is', "it's", 'No,', '.', "{NE:G}'s"], rule: exact("No, it's {NE:G}'s.", "No, it's {NE:G}'s notebook."),
         variants: [...ownerMistakes('G', '{NE:G}', 'notebook', "No, it's {NE:G}'s.", "Is this your notebook? — No, it's {NE:G}'s."),
           { match: { pattern: String.raw`^no,?\s+is\b` }, short: 'is-dən əvvəl it lazımdır: it’s.',

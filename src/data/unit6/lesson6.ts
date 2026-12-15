@@ -124,7 +124,7 @@ export const lesson6: DesignLesson = {
         pick('Acmışam.', 'Acmışam — I’m hungry. Səsdə It’s delicious! var.', ex('Çox dadlıdır!', 'delicious — çox dadlı; hungry — ac.', "It's delicious! — çox dadlıdır!; I'm hungry. — acmışam.", "Oh, it's delicious!"), 'hearing'),
       ],
       review: {
-        title: 'Dinlə və anla', why: 'I’m full. — “doymuşam”.', hint: 'delicious, full, hungry — hansını eşidirsən?',
+        heard: { who: 'B' }, title: 'Dinlə və anla', why: 'I’m full. — “doymuşam”.', hint: 'delicious, full, hungry — hansını eşidirsən?',
         prompt: 'Restoranda ofisiant {B:dat} yenə çörək təklif edir.\n{B} nə deyir?', audio: "No, thanks. I'm full.",
         options: ['Çox dadlıdır!', 'Yox, sağ ol. Acmışam.', 'Yox, sağ ol. Doymuşam.'], answer: 'Yox, sağ ol. Doymuşam.',
         variants: [

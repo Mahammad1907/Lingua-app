@@ -84,13 +84,13 @@ export const lesson2: DesignLesson = {
       example: "I like tea. I don't like milk.", exampleAz: 'Çay sevirəm. Süd sevmirəm.',
     },
     {
-      type: 'voice', id: 'u6d2_c05', number: 5, title: 'Səslə cavab', why: 'Təklifə cavab verdin və səbəbini dedin.', hint: 'Əvvəl qısa cavab: Yes, please. və ya No, thanks. Sonra de ki, bunu sevirsən və ya sevmirsən.',
+      type: 'voice', id: 'u6d2_c05', speaker: 'G', number: 5, title: 'Səslə cavab', why: 'Təklifə cavab verdin və səbəbini dedin.', hint: 'Əvvəl qısa cavab: Yes, please. və ya No, thanks. Sonra de ki, bunu sevirsən və ya sevmirsən.',
       prompt: '{G} sənə qəhvə verir və soruşur.\nRazılaş və ya nəzakətlə imtina et. Sonra de ki, bunu sevirsən, ya yox.', audio: 'Milk?', reply: 'OK!', choices: ['yes', 'no'],
       rule: said(MILK, "No, thanks. I don't like milk.", 'Yes, please. I like milk.', 'No, thanks. I like milk.'),
       variants: [MILK_BOTH, NO_I_DONT, onlyNo("No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."), ONLY_YES, ONLY_LIKE, ONLY_DISLIKE, ...likeMistakes("No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."),
         other("No, thanks. I don't like milk.", ex("No, thanks. I don't like milk. / Yes, please. I like milk.", 'Əvvəl nəzakətli cavab, sonra səbəb: I like milk. və ya I don’t like milk.', "I don't like milk. — süd sevmirəm.", "Milk? — No, thanks. I don't like milk."))],
       review: {
-        title: 'Səslə cavab', why: 'Təklifə cavab verdin və səbəbini dedin.', hint: 'Əvvəl qısa cavab: Yes, please. və ya No, thanks. Sonra de ki, bunu sevirsən və ya sevmirsən.',
+        speaker: undefined, title: 'Səslə cavab', why: 'Təklifə cavab verdin və səbəbini dedin.', hint: 'Əvvəl qısa cavab: Yes, please. və ya No, thanks. Sonra de ki, bunu sevirsən və ya sevmirsən.',
         prompt: 'Ofisdə {B} çay hazırlayır və sənə nəsə təklif edir.\nRazılaş və ya nəzakətlə imtina et. Sonra de ki, bunu sevirsən, ya yox.', audio: 'Milk?', reply: 'OK!', choices: ['yes', 'no'],
         rule: said(MILK, "No, thanks. I don't like milk.", 'Yes, please. I like milk.', 'No, thanks. I like milk.'),
         variants: [MILK_BOTH, NO_I_DONT, onlyNo("No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."), ONLY_YES, ONLY_LIKE, ONLY_DISLIKE, ...likeMistakes("No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."),

@@ -137,7 +137,8 @@
    "text": "Can I have a cup, please?",
    "say": "Can I have a cup, please?",
    "sources": [
-    "a1_en_b5_d6/u5d6_c06/review"
+    "a1_en_b5_d6/u5d6_c06/review",
+    "a1_en_b5_d6/u5d6_c10/review"
    ]
   },
   {
@@ -265,6 +266,7 @@
    "text": "Do you like oranges?",
    "say": "Do you like oranges?",
    "sources": [
+    "a1_en_b6_d3/u6d3_c06/review",
     "a1_en_b6_d3/u6d3_c09/review"
    ]
   },
@@ -1342,7 +1344,8 @@
    "text": "Me too! 😄",
    "say": "Me too.",
    "sources": [
-    "a1_en_b6_d2/u6d2_c10"
+    "a1_en_b6_d2/u6d2_c10",
+    "a1_en_b6_d8/u6d8_c11/review"
    ]
   },
   {
@@ -1453,7 +1456,8 @@
    "text": "No, thanks. I'm full.",
    "say": "No, thanks. I'm full.",
    "sources": [
-    "a1_en_b6_d6/u6d6_c06/review"
+    "a1_en_b6_d6/u6d6_c06/review",
+    "a1_en_b6_d6/u6d6_c07/review"
    ]
   },
   {
@@ -1471,6 +1475,7 @@
    "text": "Oh, OK!",
    "say": "Oh, OK.",
    "sources": [
+    "a1_en_b5_d5_2/u5d5_c21/review",
     "a1_en_b5_d8/u5d8_c10",
     "a1_en_b6_d3/u6d3_c10"
    ]
@@ -1494,7 +1499,7 @@
     "a1_en_b5_d7/u5d7_c12/review",
     "a1_en_b5_d8/u5d8_c07",
     "a1_en_b5_exam/u5x_c12",
-    "a1_en_b6_d5/u6d5_c11/review"
+    "a1_en_b6_d3/u6d3_c06/review"
    ]
   },
   {
@@ -1690,7 +1695,8 @@
    "say": "Thank you.",
    "sources": [
     "a1_en_b1_v2_d5/d5_c11",
-    "a1_en_b4_d1_2/u4d1_c10/review"
+    "a1_en_b4_d1_2/u4d1_c10/review",
+    "a1_en_b5_d1_2/u5d1_c28/review"
    ]
   },
   {
@@ -1703,7 +1709,7 @@
     "a1_en_b1_v2_d5/d5_c06/review",
     "a1_en_b1_v2_d5/d5_c07/review",
     "a1_en_b1_v2_d5/d5_c13/review",
-    "a1_en_b5_d6/u5d6_c12"
+    "a1_en_b5_d1/u5d1_c09/review"
    ]
   },
   {
@@ -1802,6 +1808,7 @@
    "text": "Water or juice?",
    "say": "Water or juice?",
    "sources": [
+    "a1_en_b6_d1/u6d1_c04/review",
     "a1_en_b6_d4/b6_d4_p3"
    ]
   },
@@ -1811,7 +1818,8 @@
    "text": "What color is it?",
    "say": "What color is it?",
    "sources": [
-    "a1_en_b5_d5/u5d5_c05/review"
+    "a1_en_b5_d5/u5d5_c05/review",
+    "a1_en_b5_d5_2/u5d5_c24/review"
    ]
   },
   {
@@ -1820,6 +1828,7 @@
    "text": "What color is your phone?",
    "say": "What color is your phone?",
    "sources": [
+    "a1_en_b5_d5_2/u5d5_c21/review",
     "a1_en_b5_d7/u5d7_c11/review"
    ]
   },
@@ -1849,10 +1858,11 @@
    "text": "What's this?",
    "say": "What's this?",
    "sources": [
+    "a1_en_b5_d1/u5d1_c05/review",
     "a1_en_b5_d1/u5d1_c07/review",
+    "a1_en_b5_d1/u5d1_c09/review",
     "a1_en_b5_d1/u5d1_c10/review",
-    "a1_en_b6_d3/u6d3_c05/review",
-    "a1_en_b6_d3/u6d3_c09/review"
+    "a1_en_b5_d1_2/u5d1_c27"
    ]
   },
   {
@@ -1873,7 +1883,8 @@
     "a1_en_b6_d7/u6d7_c09",
     "a1_en_b6_d7/u6d7_c11/review",
     "a1_en_b6_d7/b6_d7_p3",
-    "a1_en_b6_d7/b6_d7_p4/review"
+    "a1_en_b6_d7/b6_d7_p4/review",
+    "a1_en_b6_d8/u6d8_c11/review"
    ]
   },
   {
@@ -1883,6 +1894,7 @@
    "say": "What's your favorite food?",
    "sources": [
     "a1_en_b6_d7/u6d7_c09",
+    "a1_en_b6_d7/b6_d7_p1",
     "a1_en_b6_d7/b6_d7_p3"
    ]
   },
@@ -1979,6 +1991,7 @@
    "text": "Where's my phone?",
    "say": "Where's my phone?",
    "sources": [
+    "a1_en_b5_d3_2/u5d3_c23/review",
     "a1_en_b5_d6/b5_d6_p3"
    ]
   },
@@ -2123,7 +2136,8 @@
    "text": "Cake?",
    "say": "Cake?",
    "sources": [
-    "a1_en_b6_d6/u6d6_c09/review"
+    "a1_en_b6_d6/u6d6_c09/review",
+    "a1_en_b6_d8/u6d8_c09"
    ]
   },
   {
@@ -2141,6 +2155,7 @@
    "text": "Can I have a pen, please?",
    "say": "Can I have a pen, please?",
    "sources": [
+    "a1_en_b5_d6/u5d6_c09/review",
     "a1_en_b6_d1/u6d1_c08/review"
    ]
   },
@@ -2195,7 +2210,8 @@
    "text": "Do you have a son?",
    "say": "Do you have a son?",
    "sources": [
-    "a1_en_b4_d5_2/b4_d5_p3/review"
+    "a1_en_b4_d5_2/b4_d5_p3/review",
+    "a1_en_b4_d8/u4d8_c09"
    ]
   },
   {
@@ -2204,6 +2220,7 @@
    "text": "Do you like apples?",
    "say": "Do you like apples?",
    "sources": [
+    "a1_en_b6_d3/u6d3_c06",
     "a1_en_b6_d8/u6d8_c07"
    ]
   },
@@ -2360,6 +2377,7 @@
    "text": "Hi! Where are you?",
    "say": "Hi. Where are you?",
    "sources": [
+    "a1_en_b5_d7/u5d7_c03",
     "a1_en_b5_d7/u5d7_c10",
     "a1_en_b5_d8/u5d8_c13"
    ]
@@ -2563,6 +2581,8 @@
    "say": "Is this your notebook?",
    "sources": [
     "a1_en_b5_d2/u5d2_c08",
+    "a1_en_b5_d2/u5d2_c10/review",
+    "a1_en_b5_d2/b5_d2_p1/review",
     "a1_en_b5_d8/u5d8_c06",
     "a1_en_b5_exam/u5x_c03"
    ]
@@ -2573,6 +2593,7 @@
    "text": "Is this your umbrella?",
    "say": "Is this your umbrella?",
    "sources": [
+    "a1_en_b5_d5/u5d5_c07",
     "a1_en_b5_d5_2/u5d5_c27"
    ]
   },
@@ -2654,6 +2675,7 @@
    "text": "It's under the bed.",
    "say": "It's under the bed.",
    "sources": [
+    "a1_en_b5_d3_2/u5d3_c25",
     "a1_en_b5_d3_2/b5_d3_p3/review"
    ]
   },
@@ -2793,7 +2815,8 @@
    "text": "Oh, nice!",
    "say": "Oh, nice.",
    "sources": [
-    "a1_en_b6_d7/u6d7_c07"
+    "a1_en_b6_d7/u6d7_c07",
+    "a1_en_b6_d8/u6d8_c11"
    ]
   },
   {
@@ -2811,7 +2834,9 @@
    "text": "Oh, OK!",
    "say": "Oh, OK.",
    "sources": [
+    "a1_en_b5_d5_2/u5d5_c24",
     "a1_en_b5_d7/u5d7_c07",
+    "a1_en_b5_exam/u5x_c02",
     "a1_en_b5_exam/u5x_c03"
    ]
   },
@@ -2841,6 +2866,7 @@
    "sources": [
     "a1_en_b5_d7/u5d7_c12",
     "a1_en_b5_d8/u5d8_c13",
+    "a1_en_b6_d3/u6d3_c06",
     "a1_en_b6_d5/u6d5_c11"
    ]
   },
@@ -3070,6 +3096,7 @@
    "text": "What color is it?",
    "say": "What color is it?",
    "sources": [
+    "a1_en_b5_d5_2/u5d5_c24",
     "a1_en_b5_d6/b5_d6_p3"
    ]
   },
@@ -3098,6 +3125,8 @@
    "text": "What's that?",
    "say": "What's that?",
    "sources": [
+    "a1_en_b5_d2/u5d2_c03",
+    "a1_en_b5_d2/u5d2_c05/review",
     "a1_en_b5_d2/u5d2_c11"
    ]
   },
@@ -3107,11 +3136,11 @@
    "text": "What's this?",
    "say": "What's this?",
    "sources": [
+    "a1_en_b5_d1/u5d1_c03",
+    "a1_en_b5_d1/u5d1_c05",
     "a1_en_b5_d1/u5d1_c07",
     "a1_en_b5_d1/u5d1_c10",
-    "a1_en_b5_d1_2/u5d1_c23",
-    "a1_en_b5_d1_2/b5_d1_p2",
-    "a1_en_b5_d8/u5d8_c06"
+    "a1_en_b5_d1_2/u5d1_c23"
    ]
   },
   {
@@ -3129,6 +3158,7 @@
    "text": "What's your favorite drink?",
    "say": "What's your favorite drink?",
    "sources": [
+    "a1_en_b6_d8/u6d8_c11",
     "a1_en_b6_exam/u6x_c16"
    ]
   },
@@ -3147,6 +3177,7 @@
    "text": "What's your favorite food?",
    "say": "What's your favorite food?",
    "sources": [
+    "a1_en_b6_d7/u6d7_c04",
     "a1_en_b6_d7/b6_d7_p4"
    ]
   },
@@ -3296,6 +3327,7 @@
    "text": "Apples or bananas?",
    "say": "Apples or bananas?",
    "sources": [
+    "a1_en_b6_d3/u6d3_c11",
     "a1_en_b6_d3/b6_d3_p3"
    ]
   },
@@ -3757,6 +3789,7 @@
    "text": "Hi!",
    "say": "Hi.",
    "sources": [
+    "a1_en_b1_v2_d1/d1_c03",
     "a1_en_b1_v2_d1/d1_c05/review",
     "a1_en_b1_v2_d1/d1_c11a",
     "a1_en_b1_v2_d3/d3_c04/review",
@@ -3980,6 +4013,7 @@
    "text": "I have a sister.",
    "say": "I have a sister.",
    "sources": [
+    "a1_en_b4_d5/u4d5_c05",
     "a1_en_b4_d5_2/b4_d5_p3/review"
    ]
   },
@@ -4384,6 +4418,7 @@
    "text": "Is this your cup?",
    "say": "Is this your cup?",
    "sources": [
+    "a1_en_b5_d5/u5d5_c07/review",
     "a1_en_b6_d1/u6d1_c08"
    ]
   },
@@ -4447,6 +4482,7 @@
    "text": "It's a book.",
    "say": "It's a book.",
    "sources": [
+    "a1_en_b5_d1_2/u5d1_c24",
     "a1_en_b5_d1_2/b5_d1_p2"
    ]
   },
@@ -4566,7 +4602,9 @@
    "text": "It's on the table.",
    "say": "It's on the table.",
    "sources": [
-    "a1_en_b5_d3/u5d3_c06/review"
+    "a1_en_b5_d3/u5d3_c06/review",
+    "a1_en_b5_d3/u5d3_c08/review",
+    "a1_en_b5_exam/u5x_c04"
    ]
   },
   {
@@ -4640,6 +4678,7 @@
    "text": "Milk?",
    "say": "Milk?",
    "sources": [
+    "a1_en_b6_d2/u6d2_c05",
     "a1_en_b6_d2/b6_d2_p3"
    ]
   },
@@ -4668,6 +4707,7 @@
    "say": "More soup?",
    "sources": [
     "a1_en_b6_d6/u6d6_c06",
+    "a1_en_b6_d8/u6d8_c09/review",
     "a1_en_b6_exam/u6x_c16"
    ]
   },
@@ -4856,7 +4896,8 @@
     "a1_en_b5_d7/u5d7_c05",
     "a1_en_b5_d7/u5d7_c07/review",
     "a1_en_b5_d8/u5d8_c07/review",
-    "a1_en_b5_d8/u5d8_c13/review"
+    "a1_en_b5_d8/u5d8_c13/review",
+    "a1_en_b6_d1/u6d1_c06"
    ]
   },
   {
@@ -5020,6 +5061,7 @@
    "text": "Tea or coffee?",
    "say": "Tea or coffee?",
    "sources": [
+    "a1_en_b6_d1/u6d1_c06",
     "a1_en_b6_d2/b6_d2_p3"
    ]
   },
@@ -5281,6 +5323,8 @@
    "text": "What's that?",
    "say": "What's that?",
    "sources": [
+    "a1_en_b5_d2/u5d2_c03/review",
+    "a1_en_b5_d2/u5d2_c05",
     "a1_en_b5_d2/u5d2_c11/review"
    ]
   },
@@ -5318,7 +5362,9 @@
    "text": "What's your favorite drink?",
    "say": "What's your favorite drink?",
    "sources": [
+    "a1_en_b6_d7/u6d7_c04/review",
     "a1_en_b6_d7/u6d7_c09/review",
+    "a1_en_b6_d7/b6_d7_p1/review",
     "a1_en_b6_d7/b6_d7_p3/review",
     "a1_en_b6_d8/u6d8_c07/review"
    ]
@@ -5379,6 +5425,7 @@
    "text": "Where are my keys?",
    "say": "Where are my keys?",
    "sources": [
+    "a1_en_b5_d4/u5d4_c03",
     "a1_en_b5_d8/u5d8_c06/review",
     "a1_en_b5_d8/b5_d8_p2",
     "a1_en_b5_exam/u5x_c06"
@@ -5446,6 +5493,7 @@
    "text": "Where's my jacket?",
    "say": "Where's my jacket?",
    "sources": [
+    "a1_en_b5_d4_2/u5d4_c23",
     "a1_en_b5_d4_2/u5d4_c27",
     "a1_en_b5_d4_2/b5_d4_p3"
    ]
@@ -5465,6 +5513,7 @@
    "text": "Where's my phone?",
    "say": "Where's my phone?",
    "sources": [
+    "a1_en_b5_d3/u5d3_c04",
     "a1_en_b5_d3/u5d3_c06",
     "a1_en_b5_d4_2/u5d4_c27/review",
     "a1_en_b5_d4_2/b5_d4_p3/review"
@@ -22972,15 +23021,6 @@
    ]
   },
   {
-   "id": "strangerF_3bb0fc0f15",
-   "role": "strangerF",
-   "text": "Apples or bananas?",
-   "say": "Apples or bananas?",
-   "sources": [
-    "a1_en_b6_d3/u6d3_c11"
-   ]
-  },
-  {
    "id": "strangerF_0df1ac47f8",
    "role": "strangerF",
    "text": "Are you Azerbaijani?",
@@ -23147,15 +23187,6 @@
    ]
   },
   {
-   "id": "strangerF_4af692f6ea",
-   "role": "strangerF",
-   "text": "Cake?",
-   "say": "Cake?",
-   "sources": [
-    "a1_en_b6_d8/u6d8_c09"
-   ]
-  },
-  {
    "id": "strangerF_69c6652462",
    "role": "strangerF",
    "text": "Can I have a charger, please?",
@@ -23163,15 +23194,6 @@
    "sources": [
     "a1_en_b5_d6/u5d6_c09",
     "a1_en_b5_d6/b5_d6_p2"
-   ]
-  },
-  {
-   "id": "strangerF_c764803bed",
-   "role": "strangerF",
-   "text": "Can I have a cup, please?",
-   "say": "Can I have a cup, please?",
-   "sources": [
-    "a1_en_b5_d6/u5d6_c10/review"
    ]
   },
   {
@@ -23339,17 +23361,7 @@
    "text": "Do you have a son?",
    "say": "Do you have a son?",
    "sources": [
-    "a1_en_b4_d8/u4d8_c09",
     "a1_en_b4_exam/u4x_c08"
-   ]
-  },
-  {
-   "id": "strangerF_239086fb95",
-   "role": "strangerF",
-   "text": "Do you like apples?",
-   "say": "Do you like apples?",
-   "sources": [
-    "a1_en_b6_d3/u6d3_c06"
    ]
   },
   {
@@ -23359,15 +23371,6 @@
    "say": "Do you like coffee?",
    "sources": [
     "a1_en_b6_d2/b6_d2_p1"
-   ]
-  },
-  {
-   "id": "strangerF_fa28b8ac10",
-   "role": "strangerF",
-   "text": "Do you like oranges?",
-   "say": "Do you like oranges?",
-   "sources": [
-    "a1_en_b6_d3/u6d3_c06/review"
    ]
   },
   {
@@ -24136,11 +24139,11 @@
    "text": "Hi!",
    "say": "Hi.",
    "sources": [
-    "a1_en_b1_v2_d1/d1_c03",
     "a1_en_b1_v2_d3/d3_c10",
     "a1_en_b3_d6_2/u3d6_c13",
     "a1_en_b3_d6_2/u3d6_c13/review",
-    "a1_en_b4_d1/u4d1_c07"
+    "a1_en_b4_d1/u4d1_c07",
+    "a1_en_b4_d1_2/u4d1_c13/review"
    ]
   },
   {
@@ -24503,15 +24506,6 @@
    ]
   },
   {
-   "id": "strangerF_5939bb8bad",
-   "role": "strangerF",
-   "text": "Hi! Where are you?",
-   "say": "Hi. Where are you?",
-   "sources": [
-    "a1_en_b5_d7/u5d7_c03"
-   ]
-  },
-  {
    "id": "strangerF_194de00c4b",
    "role": "strangerF",
    "text": "Hi! Where do you live?",
@@ -24635,15 +24629,6 @@
    "say": "I have a daughter. Her name is Mia.",
    "sources": [
     "a1_en_b4_d5/u4d5_c03/review"
-   ]
-  },
-  {
-   "id": "strangerF_6ae4ced417",
-   "role": "strangerF",
-   "text": "I have a sister.",
-   "say": "I have a sister.",
-   "sources": [
-    "a1_en_b4_d5/u4d5_c05"
    ]
   },
   {
@@ -25490,8 +25475,7 @@
    "text": "Is this your cup?",
    "say": "Is this your cup?",
    "sources": [
-    "a1_en_b5_d2/u5d2_c09",
-    "a1_en_b5_d5/u5d5_c07/review"
+    "a1_en_b5_d2/u5d2_c09"
    ]
   },
   {
@@ -25552,16 +25536,6 @@
    ]
   },
   {
-   "id": "strangerF_4cccb0b73f",
-   "role": "strangerF",
-   "text": "Is this your notebook?",
-   "say": "Is this your notebook?",
-   "sources": [
-    "a1_en_b5_d2/u5d2_c10/review",
-    "a1_en_b5_d2/b5_d2_p1/review"
-   ]
-  },
-  {
    "id": "strangerF_6b808a6b6f",
    "role": "strangerF",
    "text": "Is this your sister?",
@@ -25587,7 +25561,6 @@
    "text": "Is this your umbrella?",
    "say": "Is this your umbrella?",
    "sources": [
-    "a1_en_b5_d5/u5d5_c07",
     "a1_en_b5_d7/u5d7_c11",
     "a1_en_b5_d8/u5d8_c04"
    ]
@@ -25618,15 +25591,6 @@
    "say": "It's a book.",
    "sources": [
     "a1_en_b5_d2/u5d2_c04"
-   ]
-  },
-  {
-   "id": "strangerF_e75d566e9a",
-   "role": "strangerF",
-   "text": "It's a book.",
-   "say": "It's a book.",
-   "sources": [
-    "a1_en_b5_d1_2/u5d1_c24"
    ]
   },
   {
@@ -25992,16 +25956,6 @@
    ]
   },
   {
-   "id": "strangerF_b4b50d322a",
-   "role": "strangerF",
-   "text": "It's on the table.",
-   "say": "It's on the table.",
-   "sources": [
-    "a1_en_b5_d3/u5d3_c08/review",
-    "a1_en_b5_exam/u5x_c04"
-   ]
-  },
-  {
    "id": "strangerF_1bebfaf48a",
    "role": "strangerF",
    "text": "It's R-I-G-A.",
@@ -26065,15 +26019,6 @@
    "sources": [
     "a1_en_b2_d4_2/u2d4_c12",
     "a1_en_b2_exam/u2x_c08"
-   ]
-  },
-  {
-   "id": "strangerF_d079fc74a1",
-   "role": "strangerF",
-   "text": "It's under the bed.",
-   "say": "It's under the bed.",
-   "sources": [
-    "a1_en_b5_d3_2/u5d3_c25"
    ]
   },
   {
@@ -26231,25 +26176,16 @@
    ]
   },
   {
-   "id": "strangerF_b7c1555980",
-   "role": "strangerF",
-   "text": "Me too! 😄",
-   "say": "Me too.",
-   "sources": [
-    "a1_en_b6_d8/u6d8_c11/review"
-   ]
-  },
-  {
    "id": "strangerF_79babc597a",
    "role": "strangerF",
    "text": "Milk?",
    "say": "Milk?",
    "sources": [
-    "a1_en_b6_d2/u6d2_c05",
     "a1_en_b6_d2/u6d2_c05/review",
     "a1_en_b6_d2/b6_d2_p1/review",
     "a1_en_b6_d4/u6d4_c08/review",
-    "a1_en_b6_d5/u6d5_c10/review"
+    "a1_en_b6_d5/u6d5_c10/review",
+    "a1_en_b6_d8/u6d8_c05"
    ]
   },
   {
@@ -26278,8 +26214,7 @@
    "text": "More soup?",
    "say": "More soup?",
    "sources": [
-    "a1_en_b6_d6/u6d6_c11/review",
-    "a1_en_b6_d8/u6d8_c09/review"
+    "a1_en_b6_d6/u6d6_c11/review"
    ]
   },
   {
@@ -26576,8 +26511,8 @@
     "a1_en_b3_d5b_2/u3d5b_c11",
     "a1_en_b4_d4_2/u4d4_c09",
     "a1_en_b5_d2/u5d2_c09/review",
-    "a1_en_b5_d5_2/u5d5_c21/review",
-    "a1_en_b5_d5_2/u5d5_c24"
+    "a1_en_b6_d4/u6d4_c08",
+    "a1_en_b6_d4/u6d4_c08/review"
    ]
   },
   {
@@ -26711,8 +26646,8 @@
     "a1_en_b3_d7/u3d7_c14",
     "a1_en_b5_d6/u5d6_c04",
     "a1_en_b5_d6/u5d6_c04/review",
-    "a1_en_b6_d1/u6d1_c06",
-    "a1_en_b6_d1/u6d1_c06/review"
+    "a1_en_b6_d1/u6d1_c06/review",
+    "a1_en_b6_d1/u6d1_c11"
    ]
   },
   {
@@ -27050,7 +26985,6 @@
    "text": "Tea or coffee?",
    "say": "Tea or coffee?",
    "sources": [
-    "a1_en_b6_d1/u6d1_c06",
     "a1_en_b6_d1/u6d1_c06/review",
     "a1_en_b6_d1/b6_d1_p1",
     "a1_en_b6_d5/b6_d5_p3"
@@ -27437,7 +27371,6 @@
    "text": "Water or juice?",
    "say": "Water or juice?",
    "sources": [
-    "a1_en_b6_d1/u6d1_c04/review",
     "a1_en_b6_d1/b6_d1_p1/review",
     "a1_en_b6_d4/u6d4_c10",
     "a1_en_b6_d8/u6d8_c04/review"
@@ -27462,16 +27395,6 @@
    ]
   },
   {
-   "id": "strangerF_61f709adba",
-   "role": "strangerF",
-   "text": "What color is it?",
-   "say": "What color is it?",
-   "sources": [
-    "a1_en_b5_d5_2/u5d5_c24",
-    "a1_en_b5_d5_2/u5d5_c24/review"
-   ]
-  },
-  {
    "id": "strangerF_bb3f405368",
    "role": "strangerF",
    "text": "What color is your bag?",
@@ -27488,15 +27411,6 @@
    "say": "What color is your jacket?",
    "sources": [
     "a1_en_b5_d5_2/b5_d5_p1/review"
-   ]
-  },
-  {
-   "id": "strangerF_946cdeadc7",
-   "role": "strangerF",
-   "text": "What color is your phone?",
-   "say": "What color is your phone?",
-   "sources": [
-    "a1_en_b5_d5_2/u5d5_c21/review"
    ]
   },
   {
@@ -27550,28 +27464,15 @@
    ]
   },
   {
-   "id": "strangerF_18fcf2b08b",
-   "role": "strangerF",
-   "text": "What's that?",
-   "say": "What's that?",
-   "sources": [
-    "a1_en_b5_d2/u5d2_c03",
-    "a1_en_b5_d2/u5d2_c03/review",
-    "a1_en_b5_d2/u5d2_c05",
-    "a1_en_b5_d2/u5d2_c05/review"
-   ]
-  },
-  {
    "id": "strangerF_f62816fbe8",
    "role": "strangerF",
    "text": "What's this?",
    "say": "What's this?",
    "sources": [
-    "a1_en_b5_d1/u5d1_c03",
-    "a1_en_b5_d1/u5d1_c05",
-    "a1_en_b5_d1/u5d1_c05/review",
     "a1_en_b5_d1/u5d1_c09",
-    "a1_en_b5_d1/u5d1_c09/review"
+    "a1_en_b5_d1_2/u5d1_c28",
+    "a1_en_b5_d1_2/b5_d1_p1",
+    "a1_en_b5_d1_2/b5_d1_p1/review"
    ]
   },
   {
@@ -27581,28 +27482,6 @@
    "say": "What's your email?",
    "sources": [
     "a1_en_b2_d6_2/u2d6_c10"
-   ]
-  },
-  {
-   "id": "strangerF_b015182add",
-   "role": "strangerF",
-   "text": "What's your favorite drink?",
-   "say": "What's your favorite drink?",
-   "sources": [
-    "a1_en_b6_d7/u6d7_c04/review",
-    "a1_en_b6_d7/b6_d7_p1/review",
-    "a1_en_b6_d8/u6d8_c11",
-    "a1_en_b6_d8/u6d8_c11/review"
-   ]
-  },
-  {
-   "id": "strangerF_a8bd4ce7bf",
-   "role": "strangerF",
-   "text": "What's your favorite food?",
-   "say": "What's your favorite food?",
-   "sources": [
-    "a1_en_b6_d7/u6d7_c04",
-    "a1_en_b6_d7/b6_d7_p1"
    ]
   },
   {
@@ -27689,7 +27568,6 @@
    "text": "Where are my keys?",
    "say": "Where are my keys?",
    "sources": [
-    "a1_en_b5_d4/u5d4_c03",
     "a1_en_b5_d4_2/u5d4_c26/review"
    ]
   },
@@ -27798,15 +27676,6 @@
    ]
   },
   {
-   "id": "strangerF_3ef537383f",
-   "role": "strangerF",
-   "text": "Where's my jacket?",
-   "say": "Where's my jacket?",
-   "sources": [
-    "a1_en_b5_d4_2/u5d4_c23"
-   ]
-  },
-  {
    "id": "strangerF_959b7904f5",
    "role": "strangerF",
    "text": "Where's my key?",
@@ -27831,8 +27700,6 @@
    "text": "Where's my phone?",
    "say": "Where's my phone?",
    "sources": [
-    "a1_en_b5_d3/u5d3_c04",
-    "a1_en_b5_d3_2/u5d3_c23/review",
     "a1_en_b5_d3_2/u5d3_c28/review",
     "a1_en_b5_d5_2/u5d5_c27"
    ]
@@ -28001,15 +27868,6 @@
    "say": "Z, A, G.",
    "sources": [
     "a1_en_b2_d3c/u2d3c_c09/review"
-   ]
-  },
-  {
-   "id": "strangerM_75f0774714",
-   "role": "strangerM",
-   "text": "Can I have a pen, please?",
-   "say": "Can I have a pen, please?",
-   "sources": [
-    "a1_en_b5_d6/u5d6_c09/review"
    ]
   },
   {
@@ -28422,15 +28280,6 @@
    "say": "No problem.",
    "sources": [
     "a1_en_b1_v2_d8/d8_p2/review"
-   ]
-  },
-  {
-   "id": "strangerM_9ca63e6b2a",
-   "role": "strangerM",
-   "text": "No, thanks. I'm full.",
-   "say": "No, thanks. I'm full.",
-   "sources": [
-    "a1_en_b6_d6/u6d6_c07/review"
    ]
   },
   {

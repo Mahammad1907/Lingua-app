@@ -43,7 +43,7 @@ export const lesson1Design: DesignLesson = {
       example: 'Hello{en,G}!', exampleAz: 'Salam{,G}!',
     },
     {
-      type: 'choice', id: 'd1_c03', why: 'Hi salamdır — {g} salam verir.', speaker: 'G', number: 3, title: 'Dinlə və anla', prompt: 'Səsi dinlə. {G} nə edir?',
+      type: 'choice', id: 'd1_c03', heard: { who: 'G' }, why: 'Hi salamdır — {g} salam verir.', speaker: 'G', number: 3, title: 'Dinlə və anla', prompt: 'Səsi dinlə. {G} nə edir?',
       audio: 'Hi!', options: ['Salam verir.', 'Sağollaşır.', 'Təşəkkür edir.'], answer: 'Salam verir.',
       hint: 'Bu söz görüş başlayanda deyilir, yoxsa bitəndə?', hintAssists: true,
       variants: [{ match: { option: 'Təşəkkür edir.' }, short: 'Hi təşəkkür deyil, salamdır. Bu səsdə {g} salam verir.', explain: {
@@ -52,7 +52,7 @@ export const lesson1Design: DesignLesson = {
       { match: { other: true }, short: 'Hi salamlaşmaq üçündür. Bu səsdə {g} salam verir.', explain: {
         answers: 'Salam verir.', reason: 'Səsdə “Hi!” deyilir — bu, sağollaşma yox, salamdır.',
         rule: 'Hello və Hi salam vermək üçün işlənir.', example: 'Bir tanışın səninlə qarşılaşır və “Hello!” deyir. O, salam verir.' } }],
-      review: { why: 'Hello salamdır — danışan salam verir.',
+      review: { heard: undefined, speaker: undefined, why: 'Hello salamdır — danışan salam verir.',
         title: 'Dinlə və anla', prompt: 'Dinlə. Danışan nə edir?', audio: 'Hello!', options: ['Sağollaşır.', 'Təşəkkür edir.', 'Salam verir.'], answer: 'Salam verir.',
         hint: 'Bu söz görüş başlayanda deyilir, yoxsa bitəndə?', hintAssists: true,
         variants: [{ match: { option: 'Təşəkkür edir.' }, short: 'Hello təşəkkür deyil, salamdır. Bu səsdə danışan salam verir.', explain: {

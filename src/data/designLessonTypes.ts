@@ -31,8 +31,9 @@ interface BaseTask {
    *  is chosen by the scene: İlora G, Lamir B, Tessa F from Bölmə 4). Legacy 'mascot' = Tessa (28 Nov 2026 rule). */
   speaker?: 'mascot' | 'G' | 'B' | 'F';
   /** Who is heard on a listening card when it is not a voice message (face to face): avatar, name and the line under it
-   *  (28 Nov 2026, the bus stop showed “Dostun · Səsli mesaj”). */
-  heard?: { who: 'G' | 'B' | 'F' | 'other'; name?: string; sub: string };
+   *  (28 Nov 2026, the bus stop showed “Dostun · Səsli mesaj”). With no sub the panel still says “Səsli mesaj” (AudioPanel);
+   *  heard only to fix the voice and the name (15 Dec 2026) may leave it out. */
+  heard?: { who: 'G' | 'B' | 'F' | 'other'; name?: string; sub?: string };
   /** Planned scene image(s) — see docs/SEKIL_SIYAHISI.md. Registered in src/config/sceneImages.ts; nothing is shown until the file exists. */
   scenes?: string[];
   /** Fərdi plan (docs/AGILLI_OYRENIM.md §4.3): the learner goal a POOL task's situation suits. Unlabelled = everyone.

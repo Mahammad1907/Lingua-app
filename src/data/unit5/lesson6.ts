@@ -147,7 +147,7 @@ export const lesson6: DesignLesson = {
         pick("No, it isn't.", 'No, it isn’t. — Is this…? sualının cavabıdır.', ex("Sorry, I don't have a charger.", 'Xahişə “yoxdur” cavabı: Sorry, I don’t have a + əşya.', "Is this your charger? — No, it isn't.; Can I have a charger? — Sorry, I don't have a charger.", "Can I have a charger, please? — Sorry, I don't have a charger."), 'reply'),
       ],
       review: {
-        title: 'Cavabı seç', why: '{B:gen} qələmi yoxdur: Sorry, I don’t have a pen.', hint: '{B:gen} qələmi varmı? Bu, “sənindir?” sualıdır, yoxsa xahiş?',
+        speaker: 'F', title: 'Cavabı seç', why: '{B:gen} qələmi yoxdur: Sorry, I don’t have a pen.', hint: '{B:gen} qələmi varmı? Bu, “sənindir?” sualıdır, yoxsa xahiş?',
         prompt: 'Ofisdə {F} {B:dat} deyir: “Can I have a pen, please?”\n{B:gen} qələmi yoxdur. {B} nə deyir?',
         options: ['Sure. Here you go.', "Sorry, I don't have a pen.", "No, it isn't."], answer: "Sorry, I don't have a pen.",
         variants: [
@@ -162,7 +162,7 @@ export const lesson6: DesignLesson = {
       rule: said(HERE_YOU_GO, 'Sure. Here you go.', 'Here you are.'),
       variants: [...giveMistakes('dəftər', 'Can I have a notebook, please? — Sure. Here you go.'), other('Sure. Here you go.', ex('Sure. Here you go.', 'Verəndə Sure. Here you go. deyirsən.', 'Sure. Here you go. — əlbəttə, buyur.', 'Can I have a notebook, please? — Sure. Here you go.'))],
       review: {
-        title: 'Səslə cavab', why: 'Fincanı verdin: Sure. Here you go.', hint: 'Əvvəl “əlbəttə”, sonra verəndə deyilən ifadə.',
+        speaker: 'B', title: 'Səslə cavab', why: 'Fincanı verdin: Sure. Here you go.', hint: 'Əvvəl “əlbəttə”, sonra verəndə deyilən ifadə.',
         prompt: 'Ofisdə {B} səndən fincan istəyir. Masada iki fincan var.\nFincanı ver və cavab ver.', audio: 'Can I have a cup, please?', reply: 'Thanks!',
         rule: said(HERE_YOU_GO, 'Sure. Here you go.', 'Here you are.'),
         variants: [...giveMistakes('fincan', 'Can I have a cup, please? — Sure. Here you go.'), other('Sure. Here you go.', ex('Sure. Here you go.', 'Verəndə Sure. Here you go. deyirsən.', 'Sure. Here you go. — əlbəttə, buyur.', 'Can I have a cup, please? — Sure. Here you go.'))],

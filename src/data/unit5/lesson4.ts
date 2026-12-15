@@ -68,7 +68,7 @@ export const lesson4: DesignLesson = {
       example: 'Where are my keys? — On the table.', exampleAz: 'Açarlarım haradadır? — Masanın üstündə.',
     },
     {
-      type: 'choice', id: 'u5d4_c03', number: 3, title: 'Dinlə və anla', why: 'Where are my keys? — çox açar soruşulur: açarlarım.', hint: 'Sualın ortasındakı sözə (is, yoxsa are?) və sonuna qulaq as.',
+      type: 'choice', id: 'u5d4_c03', heard: { who: 'G' }, number: 3, title: 'Dinlə və anla', why: 'Where are my keys? — çox açar soruşulur: açarlarım.', hint: 'Sualın ortasındakı sözə (is, yoxsa are?) və sonuna qulaq as.',
       prompt: '{G} qapının yanında səndən nəsə soruşur.\nO nə soruşur?', audio: 'Where are my keys?',
       options: ['Açarım haradadır?', 'Açarlarım haradadır?', 'Bunlar sənin açarlarındır?'], answer: 'Açarlarım haradadır?',
       variants: [
@@ -76,7 +76,7 @@ export const lesson4: DesignLesson = {
         pick('Bunlar sənin açarlarındır?', 'Səs Where ilə başlayır — yer soruşulur.', ex('Açarlarım haradadır?', 'Səs Where ilə başlayır — harada olduğu soruşulur; “sənindir?” sualı Is ilə başlayır.', 'Where are my keys? — harada?', 'Where are my keys?'), 'hearing'),
       ],
       review: {
-        title: 'Dinlə və anla', why: 'Where are my books? — çox kitab soruşulur: kitablarım.', hint: 'Sualın ortasındakı sözə (is, yoxsa are?) və sonuna qulaq as.',
+        heard: undefined, title: 'Dinlə və anla', why: 'Where are my books? — çox kitab soruşulur: kitablarım.', hint: 'Sualın ortasındakı sözə (is, yoxsa are?) və sonuna qulaq as.',
         prompt: 'Kafedə {B} səndən nəsə soruşur.\nO nə soruşur?', audio: 'Where are my books?',
         options: ['Bunlar sənin kitablarındır?', 'Kitabım haradadır?', 'Kitablarım haradadır?'], answer: 'Kitablarım haradadır?',
         variants: [
@@ -259,7 +259,7 @@ export const lesson4_2: DesignLesson = {
       },
     },
     {
-      type: 'choice', id: 'u5d4_c23', number: 4, title: 'Cavabı seç', why: 'Gödəkcə birdir: It’s on the chair.', hint: 'Gödəkcə bir əşyadır, yoxsa çox? Cavab ona uyğun başlayır.',
+      type: 'choice', id: 'u5d4_c23', speaker: 'G', number: 4, title: 'Cavabı seç', why: 'Gödəkcə birdir: It’s on the chair.', hint: 'Gödəkcə bir əşyadır, yoxsa çox? Cavab ona uyğun başlayır.',
       prompt: '{G} soruşur: “Where\'s my jacket?”\nGödəkcə stulun üstündədir. Nə deyirsən?',
       options: ["They're on the chair.", "It's on the chair.", "They is on the chair."], answer: "It's on the chair.",
       variants: [
@@ -267,7 +267,7 @@ export const lesson4_2: DesignLesson = {
         pick('They is on the chair.', 'they ilə is gəlmir; gödəkcə isə birdir.', ex("It's on the chair.", 'Gödəkcə bir əşyadır: It’s.', "It's on the chair. — düzdür; They is on the chair. — olmur.", "Where's my jacket? — It's on the chair."), 'plural'),
       ],
       review: {
-        title: 'Cavabı seç', why: 'Ayaqqabılar çoxdur: They’re under the table.', hint: 'Ayaqqabılar iki dənədir — bir əşya, yoxsa çox? Cavab ona uyğun başlayır.',
+        speaker: undefined, title: 'Cavabı seç', why: 'Ayaqqabılar çoxdur: They’re under the table.', hint: 'Ayaqqabılar iki dənədir — bir əşya, yoxsa çox? Cavab ona uyğun başlayır.',
         prompt: 'İdman zalında {F} soruşur: “Where are my shoes?”\nAyaqqabılar masanın altındadır. Nə deyirsən?',
         options: ["It's under the table.", 'They is under the table.', "They're under the table."], answer: "They're under the table.",
         variants: [

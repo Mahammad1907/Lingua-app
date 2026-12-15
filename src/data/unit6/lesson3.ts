@@ -86,14 +86,14 @@ export const lesson3: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u6d3_c06', number: 7, title: 'Səslə cavab', why: 'Suala uyğun cavab verdin.', hint: 'Sual Do ilə başlayır: əvvəl qısa cavab (do ilə), sonra istəsən tam cümlə — meyvənin adı cəmdə.',
+      type: 'voice', id: 'u6d3_c06', speaker: 'F', number: 7, title: 'Səslə cavab', why: 'Suala uyğun cavab verdin.', hint: 'Sual Do ilə başlayır: əvvəl qısa cavab (do ilə), sonra istəsən tam cümlə — meyvənin adı cəmdə.',
       prompt: '{F} bazarda meyvə alır və səndən soruşur.\nSualı dinlə və öz cavabını de.', audio: 'Do you like apples?', reply: 'OK!', choices: ['yes', 'no'],
       rule: said(likeOrNot('apples', 'oranges'), 'Yes, I do. I like apples.', 'Yes, I do.', "No, I don't.", "No, I don't. I don't like apples.", "I don't like apples."),
       variants: [contradiction('apples', 'Yes, I do. I like apples.', 'Do you like apples? — Yes, I do.'), ...onlyWhen(NEG, [...spokenSafe(pluralMistakes('apple', 'apples', 'Yes, I do. I like apples.', 'Do you like apples? — Yes, I do. I like apples.')), ...doMistakes('Yes, I do.', 'Do you like apples? — Yes, I do.'), ...likeMistakes('Yes, I do. I like apples.', 'Do you like apples? — Yes, I do. I like apples.')], true),
         ...onlyWhen(NEG, [...spokenSafe(pluralMistakes('apple', 'apples', "No, I don't. I don't like apples.", 'Do you like apples? — Yes, I do. I like apples.')), ...doMistakes("No, I don't.", 'Do you like apples? — Yes, I do.'), ...likeMistakes("No, I don't. I don't like apples.", 'Do you like apples? — Yes, I do. I like apples.')]),
         other('Yes, I do. I like apples.', ex("Yes, I do. I like apples. / No, I don't.", 'Do you like apples? — Yes, I do. və ya No, I don’t. Ümumiyyətlə sevəndə cəm.', 'Yes, I do. I like apples. — hə, alma sevirəm.', 'Do you like apples? — Yes, I do.'))],
       review: {
-        title: 'Səslə cavab', why: 'Suala uyğun cavab verdin.', hint: 'Sual Do ilə başlayır: əvvəl qısa cavab (do ilə), sonra istəsən tam cümlə — meyvənin adı cəmdə.',
+        speaker: 'B', title: 'Səslə cavab', why: 'Suala uyğun cavab verdin.', hint: 'Sual Do ilə başlayır: əvvəl qısa cavab (do ilə), sonra istəsən tam cümlə — meyvənin adı cəmdə.',
         prompt: 'Mağazada {B} meyvə alır və səndən soruşur.\nSualı dinlə və öz cavabını de.', audio: 'Do you like oranges?', reply: 'OK!', choices: ['yes', 'no'],
         rule: said(likeOrNot('oranges', 'apples'), 'Yes, I do. I like oranges.', 'Yes, I do.', "No, I don't.", "No, I don't. I don't like oranges.", "I don't like oranges."),
         variants: [contradiction('oranges', 'Yes, I do. I like oranges.', 'Do you like oranges? — Yes, I do.'), ...onlyWhen(NEG, [...spokenSafe(pluralMistakes('orange', 'oranges', 'Yes, I do. I like oranges.', 'Do you like oranges? — Yes, I do. I like oranges.')), ...doMistakes('Yes, I do.', 'Do you like oranges? — Yes, I do.'), ...likeMistakes('Yes, I do. I like oranges.', 'Do you like oranges? — Yes, I do. I like oranges.')], true),
@@ -165,7 +165,7 @@ export const lesson3: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u6d3_c11', number: 12, title: 'Səslə cavab', why: 'Seçdin: Apples, please.', hint: 'Yes demə — seçdiyin meyvəni de, sonda please. Meyvələr cəmdir.',
+      type: 'voice', id: 'u6d3_c11', speaker: 'G', number: 12, title: 'Səslə cavab', why: 'Seçdin: Apples, please.', hint: 'Yes demə — seçdiyin meyvəni de, sonda please. Meyvələr cəmdir.',
       prompt: '{G} meyvə almaq istəyir və səndən soruşur. Sən alma istəyirsən.\nCavab ver.', audio: 'Apples or bananas?', reply: 'OK!',
       rule: said(choose('apples'), 'Apples, please.'),
       variants: [
@@ -174,7 +174,7 @@ export const lesson3: DesignLesson = {
         v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:an?\s+)?apple\b(?!s)`, 'Bir alma yox, almalar: Apples, please.', 'Apples, please.', 'Sualda apples cəmdir — cavabda da apples.', 'Apples, please. — düzdür.', 'Apples or bananas? — Apples, please.', 'plural'),
         other('Apples, please.', ex('Apples, please.', 'Seçim sualına seçdiyin şeyin adı ilə cavab verirsən.', 'Apples, please. — alma, zəhmət olmasa.', 'Apples or bananas? — Apples, please.'))],
       review: {
-        title: 'Səslə cavab', why: 'Seçdin: Bananas, please.', hint: 'Yes demə — seçdiyin meyvəni de, sonda please. Meyvələr cəmdir.',
+        speaker: undefined, title: 'Səslə cavab', why: 'Seçdin: Bananas, please.', hint: 'Yes demə — seçdiyin meyvəni de, sonda please. Meyvələr cəmdir.',
         prompt: 'Mağazada {F} meyvə alır və səndən soruşur. Sən banan istəyirsən.\nCavab ver.', audio: 'Oranges or bananas?', reply: 'OK!',
         rule: said(choose('bananas'), 'Bananas, please.'),
         variants: [

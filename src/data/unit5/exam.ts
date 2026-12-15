@@ -28,7 +28,7 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u5x_c02', number: 2, title: 'Səslə cavab', why: 'Əşyanın adını dedin: It’s a book.',
+      type: 'voice', id: 'u5x_c02', speaker: 'F', number: 2, title: 'Səslə cavab', why: 'Əşyanın adını dedin: It’s a book.',
       prompt: '{F} sənin masandakı kitabı göstərib soruşur.\nCavab ver.', audio: "What's this?", reply: 'Oh, OK!',
       rule: said(String.raw`^(?:(?:oh|${NAMES})[,!.]?\s*)?(?:it(?:'s|\s+is)\s+|this\s+is\s+)?(?:a|my)\s+book${TAIL}`, "It's a book.", "It's my book."),
       variants: [
@@ -50,7 +50,7 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'choice', id: 'u5x_c04', number: 4, title: 'Səhnədə tap', why: 'on the table — masanın üstündə.',
+      type: 'choice', id: 'u5x_c04', speaker: 'G', number: 4, title: 'Səhnədə tap', why: 'on the table — masanın üstündə.',
       prompt: '{F} evdə telefonunu axtarır. {G} deyir: “It\'s on the table.”\nTelefon haradadır? Səhnədə toxun.',
       options: ['stulun altı', 'masanın altı', 'masanın üstü'], answer: 'masanın üstü',
       drawn: { scene: 'room', spots: [

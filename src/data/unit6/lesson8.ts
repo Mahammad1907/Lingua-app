@@ -173,7 +173,7 @@ export const lesson8: DesignLesson = {
       },
     },
     {
-      type: 'choice', id: 'u6d8_c09', number: 9, title: 'Cavabı seç', why: 'Nəzakətlə imtina etdin: No, thanks. I’m full.', hint: 'Daha istəmirsən. Nəzakətlə imtina və səbəb.',
+      type: 'choice', id: 'u6d8_c09', speaker: 'F', number: 9, title: 'Cavabı seç', why: 'Nəzakətlə imtina etdin: No, thanks. I’m full.', hint: 'Daha istəmirsən. Nəzakətlə imtina və səbəb.',
       prompt: '{F} tort sifariş edib və sənə də təklif edir: “Cake?”\nSən artıq doymusan. Nə deyirsən?',
       options: ["Yes, please. I'm full.", "No, thanks. I'm full.", 'No, thanks. I full.'], answer: "No, thanks. I'm full.",
       variants: [
@@ -181,7 +181,7 @@ export const lesson8: DesignLesson = {
         pick('No, thanks. I full.', 'am lazımdır: I’m full.', ex("No, thanks. I'm full.", 'full “tox” deməkdir; “-am” hissəsini I’m verir.', "I'm full. — düzdür; I full. — olmur.", "Cake? — No, thanks. I'm full."), 'be'),
       ],
       review: {
-        title: 'Cavabı seç', why: 'Nəzakətlə imtina etdin: No, thanks. I’m full.', hint: 'Daha istəmirsən. Nəzakətlə imtina və səbəb.',
+        speaker: 'G', title: 'Cavabı seç', why: 'Nəzakətlə imtina etdin: No, thanks. I’m full.', hint: 'Daha istəmirsən. Nəzakətlə imtina və səbəb.',
         prompt: '{G:gen} nənəsi sənə yenə şorba qoymaq istəyir. {G} soruşur: “More soup?”\nSən artıq doymusan. Nə deyirsən?',
         options: ['No, thanks. I full.', "Yes, please. I'm full.", "No, thanks. I'm full."], answer: "No, thanks. I'm full.",
         variants: [
@@ -205,7 +205,7 @@ export const lesson8: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u6d8_c11', number: 11, title: 'Səslə cavab', why: 'Ən sevdiyin içkini dedin.', hint: 'My favorite + drink + is + içkinin adı. Hər içki olar.',
+      type: 'voice', id: 'u6d8_c11', speaker: 'F', number: 11, title: 'Səslə cavab', why: 'Ən sevdiyin içkini dedin.', hint: 'My favorite + drink + is + içkinin adı. Hər içki olar.',
       prompt: '{F} qəhvəsini içir və soruşur. Ən sevdiyin içki hansıdır?\nÖz cavabını tam cümlə ilə de.', audio: "What's your favorite drink?", reply: 'Oh, nice!',
       rule: said(MY_DRINK, 'My favorite drink is tea.', 'My favorite drink is coffee.'),
       variants: [
@@ -214,7 +214,7 @@ export const lesson8: DesignLesson = {
         v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:i\s+)?${FAV}\s+drink\b`, 'my lazımdır: My favorite…', 'My favorite drink is tea.', '“Ən sevdiyim” — mənim: my.', 'My favorite drink is tea. — düzdür.', "What's your favorite drink? — My favorite drink is tea.", 'possessive'),
         other('My favorite drink is tea.', ex('My favorite drink is tea.', 'My favorite + drink + is + ad.', 'My favorite drink is tea. — ən sevdiyim içki çaydır.', "What's your favorite drink? — My favorite drink is tea."))],
       review: {
-        title: 'Səslə cavab', why: 'Ən sevdiyin içkini dedin.', hint: 'My favorite + drink + is + içkinin adı. Hər içki olar.',
+        speaker: 'B', title: 'Səslə cavab', why: 'Ən sevdiyin içkini dedin.', hint: 'My favorite + drink + is + içkinin adı. Hər içki olar.',
         prompt: 'Ofisdə {B} soruşur. Ən sevdiyin içki hansıdır?\nÖz cavabını tam cümlə ilə de.', audio: "What's your favorite drink?", reply: 'Me too! 😄',
         rule: said(MY_DRINK, 'My favorite drink is coffee.', 'My favorite drink is tea.'),
         variants: [

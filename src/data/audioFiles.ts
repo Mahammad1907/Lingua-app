@@ -423,7 +423,7 @@ export const AUDIO_FILES: Record<string, Partial<Record<VoiceRole, number>>> = {
   "I have a daughter. Her name is Mia.": { strangerF: require('../../assets/audio/strangerF_ff5864a6b1.m4a') },
   "I have a sister, but I don't have a brother.": { narrator: require('../../assets/audio/narrator_6a2fd491e9.m4a') },
   "I have a sister, but I have a brother.": { narrator: require('../../assets/audio/narrator_57da496606.m4a') },
-  "I have a sister.": { girl: require('../../assets/audio/girl_1fd09859ce.m4a'), narrator: require('../../assets/audio/narrator_bfc635d88f.m4a'), strangerF: require('../../assets/audio/strangerF_6ae4ced417.m4a') },
+  "I have a sister.": { girl: require('../../assets/audio/girl_1fd09859ce.m4a'), narrator: require('../../assets/audio/narrator_bfc635d88f.m4a') },
   "I have a sister. Do you have a sister?": { strangerF: require('../../assets/audio/strangerF_17612373c9.m4a') },
   "I have a son and a daughter.": { narrator: require('../../assets/audio/narrator_fcefd8b526.m4a') },
   "I have a son, but I don't have a daughter.": { narrator: require('../../assets/audio/narrator_49a55663d4.m4a') },

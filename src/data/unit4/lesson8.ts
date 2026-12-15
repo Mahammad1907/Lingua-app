@@ -142,7 +142,7 @@ export const lesson8: DesignLesson = {
     {
       type: 'write', id: 'u4d8_c09', number: 9, title: 'Cavab yaz', why: 'Oğlunun olub-olmadığını yazdın.', hint: 'Oğlun haqqında qısa cavab ver — Dərs 5-dəki qısa cavabları xatırla.',
       prompt: 'Zəngin çatında {f} sənin ailən haqqında soruşur.\nÖz cavabını yaz (bəli də olar, xeyr də).', placeholder: 'Cavabını yaz',
-      chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'Do you have a son?' }] },
+      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Do you have a son?' }] },
       rule: own(haveReply('son'), 'Yes, I do.', "No, I don't."),
       variants: [...HAVE_MISTAKES("Yes, I do. / No, I don't."), ...ASK_MISTAKES, haveOther('Do you have a son?')],
       review: {

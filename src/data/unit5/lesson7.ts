@@ -84,7 +84,7 @@ export const lesson7: DesignLesson = {
       example: 'Hi! Where are you?', exampleAz: 'Salam! Haradasan?',
     },
     {
-      type: 'choice', id: 'u5d7_c03', number: 3, title: 'Səsli mesaj', why: 'Where are you? — “haradasan?” deməkdir.', hint: 'Sualın birinci sözünə qulaq as: how, yoxsa where?',
+      type: 'choice', id: 'u5d7_c03', heard: { who: 'F' }, number: 3, title: 'Səsli mesaj', why: 'Where are you? — “haradasan?” deməkdir.', hint: 'Sualın birinci sözünə qulaq as: how, yoxsa where?',
       prompt: 'Axşamdır. {F} sənə səsli mesaj göndərib.\n{F} nə soruşur?', audio: 'Hi! Where are you?', callKind: 'voice',
       options: ['Necəsən?', 'Haradasan?', 'Bu nədir?'], answer: 'Haradasan?',
       variants: [
@@ -92,7 +92,7 @@ export const lesson7: DesignLesson = {
         pick('Bu nədir?', 'Səsdə What’s this? yoxdur.', ex('Haradasan?', 'Where are you? — harada olduğunu soruşur.', "Where are you? — haradasan; What's this? — bu nədir.", 'Hi! Where are you?'), 'hearing'),
       ],
       review: {
-        title: 'Səsli mesaj', why: 'Where are you? — “haradasan?” deməkdir.', hint: 'Sualın birinci sözünə qulaq as: how, yoxsa where?',
+        heard: undefined, title: 'Səsli mesaj', why: 'Where are you? — “haradasan?” deməkdir.', hint: 'Sualın birinci sözünə qulaq as: how, yoxsa where?',
         prompt: 'Axşamdır. {B} sənə səsli mesaj göndərib.\n{B} nə soruşur?', audio: 'Sorry! Where are you?', callKind: 'voice',
         options: ['Haradasan?', 'Bu kimdir?', 'Necəsən?'], answer: 'Haradasan?',
         variants: [

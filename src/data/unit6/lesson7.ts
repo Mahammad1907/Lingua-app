@@ -99,7 +99,7 @@ export const lesson7: DesignLesson = {
       example: "What's your favorite food? — Cake!", exampleAz: 'Ən sevdiyin yemək nədir? — Tort!',
     },
     {
-      type: 'choice', id: 'u6d7_c04', number: 4, title: 'Səs mesajını dinlə', why: 'What’s your favorite food? — “ən sevdiyin yemək nədir?”', hint: 'favorite — ən çox sevdiyin. Sual nə haqqındadır?',
+      type: 'choice', id: 'u6d7_c04', heard: { who: 'F' }, number: 4, title: 'Səs mesajını dinlə', why: 'What’s your favorite food? — “ən sevdiyin yemək nədir?”', hint: 'favorite — ən çox sevdiyin. Sual nə haqqındadır?',
       prompt: '{F} sənə səs mesajı göndərir.\n{F} nə soruşur?', audio: "What's your favorite food?",
       options: ['Acmısan?', 'Ən sevdiyin yemək nədir?', 'Yeməyi sevirsən?'], answer: 'Ən sevdiyin yemək nədir?',
       variants: [
@@ -107,7 +107,7 @@ export const lesson7: DesignLesson = {
         pick('Yeməyi sevirsən?', 'Bu, Do you like…? olardı. Səsdə What’s your favorite… var.', ex('Ən sevdiyin yemək nədir?', 'What’s — “nədir”: sual hansı yemək olduğunu soruşur.', "What's your favorite food? — ən sevdiyin yemək nədir?", "What's your favorite food? — Cake!"), 'hearing'),
       ],
       review: {
-        title: 'Səs mesajını dinlə', why: 'What’s your favorite drink? — “ən sevdiyin içki nədir?”', hint: 'food — yemək, drink — içki. Hansını eşidirsən?',
+        heard: { who: 'G' }, title: 'Səs mesajını dinlə', why: 'What’s your favorite drink? — “ən sevdiyin içki nədir?”', hint: 'food — yemək, drink — içki. Hansını eşidirsən?',
         prompt: '{G} sənə səs mesajı göndərir.\n{G} nə soruşur?', audio: "What's your favorite drink?",
         options: ['Ən sevdiyin içki nədir?', 'Ən sevdiyin yemək nədir?', 'Susamısan?'], answer: 'Ən sevdiyin içki nədir?',
         variants: [

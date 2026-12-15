@@ -86,7 +86,7 @@ export const lesson3: DesignLesson = {
       example: "Where's my phone? — It's here.", exampleAz: 'Telefonum haradadır? — Buradadır.',
     },
     {
-      type: 'choice', id: 'u5d3_c04', number: 4, title: 'Dinlə və anla', why: 'Where’s my phone? — telefonun harada olduğunu soruşur.', hint: 'Sualın ilk sözünə qulaq as: əşyanın nə olduğu, kimin olduğu, yoxsa yeri soruşulur?',
+      type: 'choice', id: 'u5d3_c04', heard: { who: 'G' }, number: 4, title: 'Dinlə və anla', why: 'Where’s my phone? — telefonun harada olduğunu soruşur.', hint: 'Sualın ilk sözünə qulaq as: əşyanın nə olduğu, kimin olduğu, yoxsa yeri soruşulur?',
       prompt: '{G} səndən nəsə soruşur.\nO nə soruşur?', audio: "Where's my phone?",
       options: ['Telefonum haradadır?', 'Bu sənin telefonundur?', 'Bu nədir?'], answer: 'Telefonum haradadır?',
       variants: [
@@ -94,7 +94,7 @@ export const lesson3: DesignLesson = {
         pick('Bu nədir?', 'Səsdə What’s yoxdur.', ex('Telefonum haradadır?', 'Səs Where’s ilə başlayır — harada olduğu soruşulur, nə olduğu yox.', "Where's my phone? — harada; What's this? — nə.", "Where's my phone?"), 'hearing'),
       ],
       review: {
-        title: 'Dinlə və anla', why: 'Where’s my bag? — çantanın harada olduğunu soruşur.', hint: 'Sualın ilk sözünə qulaq as: əşyanın nə olduğu, kimin olduğu, yoxsa yeri soruşulur?',
+        heard: undefined, title: 'Dinlə və anla', why: 'Where’s my bag? — çantanın harada olduğunu soruşur.', hint: 'Sualın ilk sözünə qulaq as: əşyanın nə olduğu, kimin olduğu, yoxsa yeri soruşulur?',
         prompt: 'Kafedə {B} səndən nəsə soruşur.\nO nə soruşur?', audio: "Where's my bag?",
         options: ['Bu sənin çantandır?', 'Çantam haradadır?', 'Bu nədir?'], answer: 'Çantam haradadır?',
         variants: [
@@ -152,7 +152,7 @@ export const lesson3: DesignLesson = {
         pick('masanın altı', 'chair — stul, table — masa.', ex('stulun altı', 'Cümlədə chair var — stul; under — altında.', 'under the chair — stulun altında; under the table — masanın altında.', "It's under the chair."), 'meaning'),
       ],
       review: {
-        title: 'Səhnədə tap', why: 'on the table — masanın üstündə.', hint: 'Cümlədə iki söz vacibdir: harada (üstündə/altında) və nəyin (masa/stul).',
+        speaker: 'G', title: 'Səhnədə tap', why: 'on the table — masanın üstündə.', hint: 'Cümlədə iki söz vacibdir: harada (üstündə/altında) və nəyin (masa/stul).',
         prompt: 'Kafedə {B} açarını axtarır. {G} deyir: “It\'s on the table.”\nAçar haradadır? Səhnədə toxun.',
         options: ['stulun altı', 'masanın altı', 'masanın üstü'], answer: 'masanın üstü',
         drawn: { scene: 'room', spots: [
@@ -264,7 +264,7 @@ export const lesson3_2: DesignLesson = {
         pick("It's under the box.", 'under — altında; içində — in.', ex("It's in the box.", 'Dəftər qutunun altında deyil, içindədir; içində — in.', "It's in the box. — içində; It's under the box. — altında.", "Where's my notebook? — It's in the box."), 'preposition'),
       ],
       review: {
-        title: 'Cavabı seç', why: 'Telefon qutunun üstündədir: on the box.', hint: 'Telefon qutunun üstündədir — “üstündə” hansı sözdür?',
+        speaker: 'B', title: 'Cavabı seç', why: 'Telefon qutunun üstündədir: on the box.', hint: 'Telefon qutunun üstündədir — “üstündə” hansı sözdür?',
         prompt: 'Kafedə {B} soruşur: “Where\'s my phone?”\nSən telefonu qutunun üstündə görürsən. Nə deyirsən?',
         options: ["It's under the box.", "It's in the box.", "It's on the box."], answer: "It's on the box.",
         variants: [
@@ -286,7 +286,7 @@ export const lesson3_2: DesignLesson = {
       },
     },
     {
-      type: 'choice', id: 'u5d3_c25', number: 6, title: 'Sual nə idi?', why: 'It’s under the bed. — Where’s my book? sualının cavabıdır.', hint: 'Cavab yer deyir — hansı sual yer soruşur?',
+      type: 'choice', id: 'u5d3_c25', speaker: 'F', number: 6, title: 'Sual nə idi?', why: 'It’s under the bed. — Where’s my book? sualının cavabıdır.', hint: 'Cavab yer deyir — hansı sual yer soruşur?',
       prompt: '{F} çarpayının altına baxıb deyir: “It\'s under the bed.”\n{G} bundan əvvəl nə soruşmuşdu?',
       options: ["Where's my book?", "What's that?", 'Is this your book?'], answer: "Where's my book?",
       variants: [
@@ -294,7 +294,7 @@ export const lesson3_2: DesignLesson = {
         pick('Is this your book?', 'Bu suala Yes, it is. və ya No, it isn’t. ilə cavab verilir.', ex("Where's my book?", 'Cavab yer deyir — under the bed; “sənindir?” sualına yer demirlər.', "Where's my book? — It's under the bed. ; Is this your book? — Yes, it is.", "Where's my book? — It's under the bed."), 'reply'),
       ],
       review: {
-        title: 'Sual nə idi?', why: 'It’s on the bed. — Where’s my phone? sualının cavabıdır.', hint: 'Cavab yer deyir — hansı sual yer soruşur?',
+        speaker: undefined, title: 'Sual nə idi?', why: 'It’s on the bed. — Where’s my phone? sualının cavabıdır.', hint: 'Cavab yer deyir — hansı sual yer soruşur?',
         prompt: 'Oteldə {B} çarpayıya baxıb deyir: “It\'s on the bed.”\n{F} bundan əvvəl nə soruşmuşdu?',
         options: ['Is this your phone?', "Where's my phone?", "What's that?"], answer: "Where's my phone?",
         variants: [

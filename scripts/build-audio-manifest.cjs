@@ -62,6 +62,8 @@ const SPOKEN = {
 // Who says a line: src/utils/voiceRole.ts (the lesson screen picks the recording with the same rule).
 
 const entries = new Map();
+/** Every unit a line is used in (entries keep only 5 sources, so a unit's download list is built from this, not from them). */
+const unitsOf = new Map();
 function add(role, text, source) {
   const t = shown(text);
   if (!t || !english(t)) return;
@@ -76,6 +78,8 @@ function add(role, text, source) {
     entries.set(key, e);
   }
   if (e.sources.length < 5 && !e.sources.includes(source)) e.sources.push(source);
+  const unit = +(/^a1_en_b(\d+)_/.exec(source)?.[1] ?? 0);
+  if (unit) { if (!unitsOf.has(key)) unitsOf.set(key, new Set()); unitsOf.get(key).add(unit); }
 }
 
 function learnCard(c, src) {
@@ -168,7 +172,7 @@ const remoteUnits = {};
 for (const e of list) {
   if (fs.existsSync(path.join(AUDIO_DIR, `${e.id}.m4a`)) || !remotePath[e.id]) continue;
   (remoteByText[e.text] ??= []).push(e);
-  for (const s of e.sources) { const u = +(/^a1_en_b(\d+)_/.exec(s)?.[1] ?? 0); if (u) (remoteUnits[u] ??= new Set()).add(remotePath[e.id]); }
+  for (const u of unitsOf.get(`${e.role}\n${e.text}`) ?? []) (remoteUnits[u] ??= new Set()).add(remotePath[e.id]);
 }
 const remoteIndex = [
   '// Made by scripts/build-audio-manifest.cjs from audio/audio_manifest.json and audio-remote/ — do not edit by hand.',

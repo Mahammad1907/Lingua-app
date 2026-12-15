@@ -8,6 +8,27 @@ Son yenilənmə: **15 dekabr 2026 (Kataloq V2)**.
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 15 dekabr — Səs kimliyi: 38 tapşırıqda 50 hissə düzəldi (yeni səs yazılmadı)
+- Problem: adı çəkilən personajın (İlora, Lamir, Tessa) sətri adsız səslə (strangerF/M) oxunurdu, çünki tapşırıqda danışan yazılmamışdı (`voiceRole.ts`). Bütün dərs, pool və review tapşırıqları sistemli yoxlandı.
+- Düzəldi: 38 tapşırıqda 50 hissə (27 əsas + 23 review; 5-i 3 pool tapşırığındadır), 64 sətir. `speaker`, `heard.who` əlavə olundu, `chat.from` isə 'other'-dən personaja dəyişdi. Hər sətrin düzgün səsli faylı artıq var idi və telefon onu çalmalıdır (`audioFor` qaydası ilə hesablanıb, telefonda yoxlanmayıb; yüklənən fayl bölmə yükləndikdən sonra çalınır).
+- Review-da danışan başqa adamdırsa, review-da öz personajı yazıldı. Əsas tapşırıqdan səhv səs keçməsin deyə 12 review-da sahə `undefined` ilə təmizləndi. Başqa heç bir tapşırığın səsi dəyişmədi (1850 hissə əvvəl/sonra müqayisə olundu).
+- `heard.sub` məcburi olmaqdan çıxdı (`designLessonTypes.ts`): yazılmayanda panel əvvəlki kimi "Səsli mesaj" göstərir.
+- Manifest yeniləndi: yeni səs sətri 0. İşlənməyən strangerF/M faylları siyahıdan çıxdı, fayllar silinmədi.
+- `build-audio-manifest.cjs` düzəldi. Bölmənin yükləmə siyahısı (`REMOTE_AUDIO_UNITS`) əvvəl hər sətrin ilk 5 mənbəyindən qurulurdu, ona görə bəzi fayllar başqa bölmədə istifadə olunanda siyahıya düşmürdü. İndi bütün mənbələr sayılır. Skript düzəlişi və data dəyişikliyi birlikdə Bölmə 5-ə 2, Bölmə 6-ya 3 fayl əlavə etdi; skript düzəlişi olmasaydı, Bölmə 6-dan Lamirin "OK!" faylı düşəcəkdi. Yoxlama: hər bölmənin çaldığı yüklənən faylların hamısı öz siyahısındadır.
+- Ekranda: "Dostun/Danışan" əvəzinə personajın şəkli görünür; səs panelində həm də adı (sitat balonunda yalnız şəkil). Zəng tapşırıqları, d1_c03 əsas və iki çat əvvəl də düzgün adamı göstərirdi.
+- **Telefonda yoxla (gözlənən səs):**
+  - d1_c03 — İlora (qız) "Hi!";
+  - u6d1_c06 — İlora "Tea or coffee?", sonra "OK!";
+  - u5d7_c03 — Tessa (friend) səsli mesajı "Hi! Where are you?";
+  - u5d1_c05 review — Lamir (oğlan) "What's this?";
+  - u6d6_c07 review — Lamir "No, thanks. I'm full." (əvvəl kişi yad səsi idi).
+  - Review variantı əsas tapşırıqda səhv cavabdan sonra gəlir, ya da tamamlanmış dərs təkrar açılanda (tapşırıqların təxminən yarısında; `DesignLesson.tsx` swapped/retry).
+- **Qalan işlər** (siyahı: `docs/ekran-v2/SES_KIMLIYI_YENI_SES_LAZIM.md`):
+  - 158 hissə (96 əsas + 62 review) yeni səs tələb edir: 160 unikal yazı (Bölmə 4-də 37, tətbiqin içində; Bölmə 5–6-da 123, yüklənir). Sahibin icazəsi gözlənilir (AGENTS 16).
+  - 23 "Səslə cavab" hissəsində personaj cavabı adsız səslə deyir. `speaker` yazılsa, ekran təlimatı personajın balonu kimi göstərir, ona görə burada kod dəyişikliyi lazımdır (Codex).
+  - `audioFor` tətbiqdəki diktoru yüklənən dəqiq səsdən üstün tutur (Tessa "Thanks!": u5d1_c28, u6d1_c02). Sıranın dəyişməsi Codex üçün təklifdir. u5d1_c28-ə yeni səs lazım deyil: kod düzələndən sonra yalnız `speaker` yazılır.
+  - Üz-üzə dinləmələrdə alt yazı "Səsli mesaj"dır (köhnə xəta; video zəngdə "Video zəng" görünür). V2 maketlərindəki kimi "Üz-üzə" yazısı təklif olunur.
+
 ### 🆕 15 dekabr — Kiçik qərarlar (ACIQ bölmə 2) qəbul olundu
 - 98 kiçik sualın tövsiyələri qəbul olundu, 7-si sahibə qalıb: SES-1, KAN-12, DAN-10, P1-8+PUL-2, TEX-6, PIL-1, PIL-5 (`ACIQ_SUALLAR_VE_QERARLAR.md` §2.0).
 - **Bundan çıxan işlər (hələ edilməyib):**
