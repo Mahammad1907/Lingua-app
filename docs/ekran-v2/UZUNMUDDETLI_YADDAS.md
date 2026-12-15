@@ -162,19 +162,19 @@ Nəticə: "N gün sonra xatırladı" ölçmək üçün bu gün məlumat yoxdur. 
 
 ### 3.4 Nümunə: U2 lift (`u2d1a_c05`)
 
-Bu gün bu tapşırıq seçimdir ("Dinlə və seç", 3 variant: 3 / 2 / 1). V2-də Dinlə və et olur: öyrənən lift düyməsini basır.
+Bu gün bu tapşırıq seçimdir ("Dinlə və seç", 3 variant: 3 / 2 / 1). V2-də Dinlə və et, Son qərar (`L1.qerar`) olur: öyrənən lift düyməsini basır (`map/out/u2_d1.json`).
 
 | Gün | Pillə | Öyrənən nə görür | Səs |
 |---|---|---|---|
-| Dərs (D) | — | Otel lifti. Qadın: "Excuse me, three, please." → 3-ü basır | strangerF, fayl var |
-| D+3 | 1 | Review: ofis lifti, "Excuse me, two, please." Fakt hovuzu açıqdırsa, günə görə 2 və ya 3 | strangerF, fayl var |
+| Dərs (D) | — | Otel lifti. Qadın: "Excuse me, two, please." / "Sorry!" / "Excuse me, three, please." → 3-ü basır | strangerF, fayl var |
+| D+3 | 1 | Review: ofis lifti, kişi: "Three, please." / "Sorry!" / "Five." → 5-i basır. Fakt hovuzu açıqdırsa, mərtəbə günə görə dəyişə bilər | strangerM, fayl var (`u2d1a_c11`-dən) |
 | D+10 | 2 | Lift üz-üzədir, kanal versiyası yazılmayıb → review | — |
-| D+24 | 3 | Yeni üz: kişi "Three, please." Məqsəd sətri ("Hansı düyməni basırsan?") İpucuya köçür | strangerM, fayl var (`u2d1a_c11`-dən) |
+| D+24 | 3 | Yeni üz versiyası yazılmayıb → review (kişi, ofis). Məqsəd sətri İpucuya köçür | strangerM, fayl var |
 | D+54 | 4 | Əsas versiya, dayaqsız | strangerF, fayl var |
 
 - D+24-də səhv olarsa: pillə 3 → 1. D+27-də yaxın versiya qayıdır, məqsəd sətri yenə ekrandadır. Bu "çətin gələndə sadələşdirmə"dir. Qayda eynidir, yeni məntiq yoxdur.
 - İngiliscə sətirlər U2 D1a-da öyrədilir.
-- Nümunə hovuzun kiçikliyini də göstərir: adsız tanışın lift sətirləri yalnız 2 mərtəbədir (§5.2).
+- Nümunə hovuzun kiçikliyini də göstərir: adsız tanışın lift sətirləri yalnız 3 mərtəbədir: 2, 3, 5 (§5.2).
 
 ### 3.5 Brifin planı ilə müqayisə
 
@@ -218,7 +218,7 @@ Bu gün bu tapşırıq seçimdir ("Dinlə və seç", 3 variant: 3 / 2 / 1). V2-d
 ### 4.1 Problem
 
 - 146 dərs danışıq tapşırığı heç vaxt təkrara düşmür (§1.5).
-- V2 danışığı artırır. Kataloqun danışıq hədəfi ~185-dir (təxmin, kataloq §8). Boşluq böyüyür.
+- V2 danışığı artırır. Kataloqun danışıq hədəfi 185-dir (kataloq §8). V2 xəritəsində dərs və imtahanda danışıq 201 tapşırıqdır (sayılıb). Boşluq böyüyür.
 - Səbəb: Expo Go-da tanıyıcı yoxdur (`reviewSession.ts:27`). Dərs ekranı bulud tanımasını heç çağırmır (`01_AUDIT.md` §6).
 - Əlavə risk: mexanika `type === 'voice'` yoxlamasını `isSpoken()` ilə əvəz edir (mexanika §3.0.5, `reviewSession.ts:28` daxil). Əkiz olmasa, danışıq ekranına keçən köhnə oxu və yazı tapşırıqları da təkrardan çıxar.
 - Danışıq kartını təkrarda olduğu kimi göstərmək olmur. Expo Go-da cavab "Yoxlanmadı" olur, verdikt yazılmır və maddə hər gün yenidən gəlir (§1.1).
@@ -236,23 +236,24 @@ Bu gün bu tapşırıq seçimdir ("Dinlə və seç", 3 variant: 3 / 2 / 1). V2-d
 
 | | Dərsdə (danışıq) | Təkrarda (yazılı əkiz) |
 |---|---|---|
-| Situasiya | "Lamirə kömək etdin. O deyir: “Thank you!” / Cavab ver." | "Lamirə dərs qeydlərini göndərdin. O sənə yazdı. / Ona cavab yaz." |
-| Tərəf-müqabil | Lamir səslə: "Thank you!" (boy, fayl var) | Mesaj: "Thanks! 😊" |
+| Situasiya | "Lamirin kitabları yerə düşdü, sən yığıb ona verdin. / Lamir sənə nəsə deyir. Ona cavab ver." | "Dünən kursda Noraya kömək etmisən. / O sənə yazır. Ona cavab yaz." |
+| Tərəf-müqabil | Lamir yalnız səslə danışır (boy, fayl var); ekranda ingiliscə mətn yoxdur | Mesaj: "Thank you! 🙂" |
 | Öyrənən | deyir: "You're welcome." | yazır: "You're welcome." |
 | Bacarıq | danışıq | yazı |
 
 - Tipik səhv: təşəkkürü qaytarmaq. Növ `reply`. Bu variant tapşırıqda artıq var (audit məlumatı, `d5_c11`).
 - "Thank you!", "Thanks!" və "You're welcome." U1 D5-də öyrədilir (`docs/BOLME_1_XERITESI.md:31`).
 
-### 4.4 Qismən xəritədə nə var (sayılıb)
+### 4.4 Xəritədə nə var (sayılıb)
 
-Mərhələ 3 xəritəsi hələ 5 dərs gününü əhatə edir (`map/out/`: U1 D1, U1 D8, U4 D6, U6 D3, U6 D8; 53 tapşırıq).
+V2 xəritəsi bütün tapşırıqları əhatə edir (`map/out/`: 799 sətir; dərs 555, imtahan 85, pool 159).
 
 | Nə | Say |
 |---|---|
-| Danışıq tapşırığı (V2) | 22 |
-| Onlardan yazılı əkizi olan | 22 |
-| Əkizin rejimi | `W1.cavab` 19, `W1.ilk` 2, `W1.iki` 1 |
+| Danışıq tapşırığı (V2) | 232: dərs 175, imtahan 26, pool 31 |
+| Onlardan yazılı əkizi olan | 206: dərs 175, pool 31 (imtahanda əkiz yoxdur) |
+| Əkizin rejimi, dərs | `W1.cavab` 142, `W1.ilk` 15, `W1.sesli` 10, `W1.sekil` 4, `W1.iki` 3, `W1.xeber` 1 |
+| Əkizin rejimi, pool | `W1.cavab` 21, `W1.ilk` 5, `W1.sesli` 3, `W1.iki` 2 |
 
 - Xəritədə əkiz `written_twin` sahəsidir: ekran Yaz, bacarıq yazı.
 - Mexanika isə deyir: "eyni ekran və rejim, kanal mesaj" (mexanika §3.0.7). Bu fərq açıq sualdır (A1).
@@ -314,10 +315,10 @@ Mərhələ 3 xəritəsi hələ 5 dərs gününü əhatə edir (`map/out/`: U1 D1
 | "I'm from X" (sadə) | 12 | 0 | "I'm from Germany." |
 | "I'm from X" ("Hi!" ilə və "too" daxil) | 20 | 0 | "Hi! I'm from Turkey." |
 | "He's / She's from X" | 3 | 2 | "He's from Georgia." (strangerM) |
-| Lift: "Excuse me, N, please." | 2 (iki və üç) | 1 ("Three, please.") | "Excuse me, two, please." |
+| Lift: "Excuse me, N, please." / "N, please." / "N." | 2 (iki və üç) | 2 ("Three, please.", "Five.") | "Excuse me, two, please." |
 
 Nəticə:
-- Hovuz kiçikdir. Lift üçün adsız tanışda yalnız 2 mərtəbə var. Yer üçün kişi səsi yoxdur.
+- Hovuz kiçikdir. Lift üçün adsız tanışda yalnız 3 mərtəbə var (2, 3, 5). Yer üçün kişi səsi yoxdur.
 - İlkin yaddaş təklifində say böyük idi (yer 19, "I'm from X" 30). O saya İlora, Lamir və Tessanın səsləri də daxil idi. Kataloq qaydası ilə onlar işlənmir.
 - "I'm from X" siyahısında ölkə və şəhər qarışıqdır (Berlin, London, İstanbul). Fırlanma eyni növ daxilində olmalıdır.
 - Hər sətir öz yerində yoxlanmalıdır. Məsələn, "bed" U5 D3-ün 2-ci hissəsində öyrədilir. "It's under the bed." 1-ci hissədə işlənə bilməz (kataloq §6).
@@ -404,8 +405,8 @@ Nəticə:
 - Bu gün pool-da dinləmə tapşırığı: U1 6, U2 11, U3 5, U4 4, U5 0, U6 2 (cəmi 28).
 - Fərqi eşit-ə yaxın olanlar: `b2_d7_p1` (strangerM "I'm fifteen.", variantlar 15 / 50 / 5), `b4_d6_p3` (strangerF "He's thirty.").
 - he / she üçün mövcud səs: strangerF "He's from Russia.", "She's from France.", "She's from Germany."; strangerM "He's from Georgia.", "She's from Iran." (sayılıb). Yeni səs lazım deyil.
-- U5-də dinləmə pool-u 0-dır. on / under üçün dinləmə pool tapşırığı yoxdur. Oxu pool-u `b5_d3_p3` səsli yer sətirləri ilə çevrilə bilər, ya da yeni tapşırıq yazılır. Səs var: strangerF "It's on the table.", "It's under the chair."
-- Kataloq pool-da Dinlə və et üçün ~40 tapşırıq planlayır (təxmin, kataloq §9).
+- V2-də U5 dinləmə pool-u 6 tapşırıqdır (məs. `b5_d4_p3` `L1.ferq`, tək / cəm). on / in / under `b5_d3_p3`-də (`L1.tap`) eşidilir, amma o, Fərqi eşit rejimi deyil.
+- V2 pool-da Dinlə və et 42 tapşırıqdır (sayılıb; kataloq planı ~40, §9).
 
 ### 7.5 Risklər
 
@@ -527,7 +528,7 @@ Nəticə:
 | Xarici insanı mətnsiz başa düşə bilirmi? | bəli: Dinlə və et-də müstəqil faiz ("Mətni göstər"siz) |
 | Özü söhbət başlada bilirmi? | qismən: yalnız yazıda (`W1.first`, "sən başlat" əkizi) |
 | Real dialoqu davam etdirə bilirmi? | Expo Go-da yox: Mini dialoq səslə yoxlanmır |
-| Yanlış anlaşılmanı düzəldə bilirmi? | qismən: "Düzəlt" rejimi, yalnız yazılı cavabda |
+| Yanlış anlaşılmanı düzəldə bilirmi? | zəif: "Düzəlt" (`S1.duzelt`) və `S3.duzelis` V2 xəritəsində işlənmir; yalnız "Qaralamanı düzəlt" (`W1.qaralama`) yazıda var |
 | Eşitdiyi və oxuduğu məlumatdan istifadə edə bilirmi? | bəli: Dinlə və et, Oxu və et hərəkət nəticəsi |
 | Sözləri başqa situasiyada işlədə bilirmi? | ilkin: transfer göstəricisi |
 | Bir həftə və bir ay sonra xatırlayırmı? | bəli: 7 və 30 günlük yaddaş (qrup fərqi qeydi ilə) |
@@ -641,7 +642,7 @@ A11. 30 gündə hər dəfə əsas versiya gəlsin, yoxsa əsas və review növb�
 
 A12. 6 `hintAssists` tapşırığında məqsəd sətri sual 16 həll olunana qədər ekranda qalsınmı?
 
-A13. Fərqi eşit: U5 on / under üçün dinləmə pool tapşırığı yazılsınmı (U5-də dinləmə pool-u 0-dır)? Başqa cütlər (his / her, this / that, E / I, G / J) əlavə olunsunmu?
+A13. Fərqi eşit: U5 on / under üçün ayrıca Fərqi eşit pool tapşırığı yazılsınmı (indi `b5_d3_p3` `L1.tap`-dır; U5-də dinləmə pool-u 6)? Başqa cütlər (his / her, this / that, E / I, G / J) əlavə olunsunmu?
 
 A14. "Öz səhvini düzəlt" üçün yazılı səhv mətni telefonda 14 gün saxlansınmı?
 

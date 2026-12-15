@@ -2,11 +2,19 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **17 dekabr 2026**.
+Son yenilənmə: **15 dekabr 2026 (Kataloq V2)**.
 
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 🆕 15 dekabr — Kataloq V2 tamamlandı (kod dəyişməyib)
+- Yekun hesabat: `docs/ekran-v2/YEKUN_HESABAT.md` (brif §25-in 20 bəndi + A/B/C, seçim B).
+- 640 tapşırıq + 159 pool xəritəsi: `docs/ekran-v2/BUTUN_640_TAPSIRIQ_XERITESI.csv`, `POOL_VE_REVIEW_XERITESI.csv`, `SES_VE_VIZUAL_EHTIYACLAR.csv` (yeni səs: 7 sətir).
+- 11 analiz sənədi `docs/ekran-v2/`-də; rəyçi 2 dövrə, sonda hamısı təmiz.
+- Maketlər: `docs/ekran-v2/is/maketler/` (6 ekran, 80 kadr, 360×640, kodla tutuşdurulub).
+- Telefonda yoxlanacaq heç nə yoxdur (yalnız sənəd və maket).
+- Gözləyir: sizin qərarlarınız — `docs/ekran-v2/ACIQ_SUALLAR_VE_QERARLAR.md` (ən vacib 10: T1–T10).
 
 ### 🆕 18 dekabr — Ekran yeniləmə planı + G1 maketi (kod dəyişməyib)
 - Plan: `docs/EKRAN_YENILEME_PLANI.md` — sonda Duolingo-ya oxşar ekran qalmır, yalnız yeni söz ekranı qalır. Ölçü: `node scripts/report-old-screens.cjs` (bu gün 639/640 köhnə).

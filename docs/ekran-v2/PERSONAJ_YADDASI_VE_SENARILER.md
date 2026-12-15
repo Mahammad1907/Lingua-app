@@ -14,7 +14,7 @@ Bu sənəd plandır. Kod dəyişməyib. Heç nə telefonda yoxlanmayıb.
   1. **Kanon** — dəyişməyən fakt (Tessanın oğlunun adı Leo-dur).
   2. **Səhnə faktı** — yalnız bir tapşırığa aiddir (bu gün telefon masanın üstündədir). Saxlanmır.
   3. **Öyrənənin faktı** — öyrənən özü haqqında nə deyib. İlk mərhələdə saxlanmır. Sonra yalnız razılıqla, yalnız telefonda.
-- Dərslərdə və yeni xəritə qaralamasında **19 ziddiyyət və uyğunsuzluq** tapdım (K1–K19, §3). Hər biri üçün bir dəyər təklif edirəm. Bunlar **sualdır, qərar deyil**.
+- Dərslərdə və yeni xəritədə **19 ziddiyyət və uyğunsuzluq** tapdım (K1–K19, §3). Hər biri üçün bir dəyər təklif edirəm. Bunlar **sualdır, qərar deyil**.
 - Ən ucuz düzəliş yolu: səsə toxunmamaq, yalnız Azərbaycanca situasiya mətnini dəyişmək. Faktı deyən adam adsız tanışa çevrilir. Ziddiyyətlərin çoxu belə yeni səssiz həll olunur (§3, "Ən ucuz yol" sütunu).
 - Hər bölmədə bir **Bölmə missiyası (M1)**: mövcud 5–6 tapşırıq ID-si bir hekayəyə bağlanır (§5). Yeni tapşırıq, XP, ulduz yoxdur.
 - Yeni yoxlayıcı `scripts/check-canon.cjs` təklif olunur (§7). İndi repoda belə fayl yoxdur (`scripts/` qovluğuna baxdım).
@@ -102,8 +102,8 @@ Səs varlığını `audio/audio_manifest.json`-da yoxladım (2914 qeyd).
 | # | Fakt | Variantlar (ID, fayl:sətir) | Təklif (sual) | Ən ucuz yol |
 |---|---|---|---|---|
 | K1 | Tessanın qardaşının adı | **Elvin** — `u4d3_drag` (`unit4/lesson3.ts:255-256`, səs strangerF). **Mark** — `u4d8_c05` (`unit4/lesson8.ts:76`), "This is my brother. His name is M-A-R-K." Danışan yazılmayıb, səs strangerF. **Tom** — serial `docs/serial/hisse-04.md:40` | Tessanın qardaşı **Elvin** olsunmu? (fərziyyə Q5 ilə eyni) | `u4d8_c05` situasiyasına "Yeni tanış qardaşını göstərir" yazılır (Mark tanışın qardaşı olur). Serialda Tom → Elvin (serial səsi yenidən yaradılmalıdır). |
-| K2 | "Elvin" iki adamdır | `u4d3_c05` (`lesson3.ts:62-63`): **sənin** qardaşın Elvin. Eyni dərsin 2-ci hissəsində (`u4d3_drag`) Tessanın qardaşı Elvin | Öyrənənin qardaşının adı başqa olsunmu? | `u4d3_c05` yazı tapşırığıdır, səsi yoxdur. Ad və kafel mətndə dəyişir. Yeni ad sənin seçimindir. |
-| K3 | "Lala" iki adamdır | `u4d3_drag`: Elvinin həyat yoldaşı Lala. `u4d8_c07` (`lesson8.ts:102`): **sənin** bacın Lala (girl səsi) | Öyrənənin bacısının adı başqa olsunmu? | `u4d8_c07`-nin səsi var (girl "This is my sister. Her name is Lala."). Ucuz yol yoxdur. Ya yeni səs, ya da Lala ikiqat qalır. |
+| K2 | "Elvin" iki adamdır — **həll olunub** | Köhnə: `u4d3_c05` (`lesson3.ts:62-63`): **sənin** qardaşın Elvin. Eyni dərsin 2-ci hissəsində (`u4d3_drag`) Tessanın qardaşı Elvin | Xəritədə `u4d3_c05`-də öyrənənin qardaşı **Murad**-dır (`map/out/u4_d3.json`). Elvin yalnız Tessanın qardaşıdır | Yazı tapşırığıdır, yeni səs 0. |
+| K3 | "Lala" iki adamdır | `u4d3_drag`: Elvinin həyat yoldaşı Lala. `u4d8_c07`: **sənin** bacın Lala | Öyrənənin bacısının adı başqa olsunmu? | Xəritədə `u4d8_c07` S1.novbe-dir: Lamir "This is my brother. His name is Kamal." deyir (boy səsi), sonra öyrənən **özü** deyir: "This is my sister. Her name is Lala." Ad yalnız ad kartında və qəbul olunan cavablardadır, ona görə mətndə dəyişir. Yeni səs 0. |
 | K4 | Tessanın qardaşının yaşı | **20** — `u4d6_c15` (`unit4/lesson6.ts:127`), cavab "Twenty!" (strangerF). **34, həkim** — `u4x_profile` (`unit4/exam.ts:137`). **30, müəllim** — serial `hisse-04.md:41-42` | **34, həkim** olsunmu? (Elvin evlidir, bu yaşa daha uyğundur — fikirdir) | `u4d6_c15` situasiyası "Kursda yoldaşın qardaşının şəklini göstərir" olur. Səs dəyişmir ("Twenty!" strangerF var). Serial yenidən. |
 | K5 | Tessanın atasının yaşı | **55** — `u4d6_profile` (`lesson6.ts:227`). **60** — `u4x_c12` (`exam.ts:126`), "He's sixty." **strangerM** səsində | **55** olsunmu? | `u4x_c12` situasiyası adsız kişiyə keçir ("Yeni tanış atasının şəklini göstərir"). Səs artıq kişi səsidir — səs problemi də həll olunur. |
 | K6 | Tessanın anasının peşəsi | **müəllim** — `u4d7_profile`. **həkim** — serial `hisse-04.md:44` | **müəllim** (dərs qalır) olsunmu? | Serial mətni dəyişir. |
@@ -130,7 +130,7 @@ Səs varlığını `audio/audio_manifest.json`-da yoxladım (2914 qeyd).
 
 | # | Nə | Variantlar | Təklif (sual) |
 |---|---|---|---|
-| K15 | Kafedə qalan çətir kimindir? | `u5d7_c09` (`unit5/lesson7.ts:171`): **İloranın** çətirini **sən** tapmısan. `u5d7_c12` (`lesson7.ts:219`, eyni dərs, 3 kart sonra): **sənin** çətirini **Tessa** tapıb. `u5d8_c03/c04` (`lesson8.ts:120/138`): Tessa sənə qırmızı çətirini qaytarır. `BOLME_5_XERITESI.md:20`: "Tessa İloranın çətirini tapır" | Təklif: xətt **sənin** çətirin olsun (D7 sonu və D8 belədir). `u5d7_c09`-un səsi "Where's my umbrella?" deyir, ona görə mətnlə düzəlmir. İki yol: yeni səs, ya da `u5d7_c09` situasiyası başqa günə keçir ("Bir həftə əvvəl..."). Hansı? |
+| K15 | Kafedə qalan çətir kimindir? | Köhnə: `u5d7_c09` (`unit5/lesson7.ts:171`): **İloranın** çətirini **sən** tapmısan. `u5d7_c12` (`lesson7.ts:219`): **sənin** çətirini **Tessa** tapıb. `u5d8_c03/c04` (`lesson8.ts:120/138`): Tessa sənə çətirini qaytarır. `BOLME_5_XERITESI.md:20`: "Tessa İloranın çətirini tapır" | Təklif (xəritə belədir, ACIQ KAN-1 ilə eyni): `u5d7_c09`-da İloranın çətirini sən tapmısan, girl səsi ilə 1 yeni sətir ("Where's my umbrella?", 7 yeni sətrin biri). D8-də (`u5d8_c03/c04`) sənin qırmızı çətirini **ofisiant qız** qaytarır (mövcud strangerF səsi), Tessa yoxdur. Öyrənənin çətiri səhnə faktıdır, kanona yazılmır. Təsdiq olunsunmu? |
 
 ### 3.5 Səs = kimlik pozuntuları (kataloqda olmayanlar)
 
@@ -142,7 +142,7 @@ Kataloq §6 bir siyahı verib. Mən audit dökümündə (`scratchpad/audit/tasks
 | `u4d3_c14` | Tessa: "This is my sister. This is her husband." | strangerM | `unit4/lesson3.ts:175` |
 | `u4x_c12` | Tessa: "He's sixty." | strangerM | `unit4/exam.ts:126` (K5 həll edir) |
 | `u4d6_c05` | İlora: "Is this your son? How old is he?" | strangerM | `unit4/lesson6.ts` |
-| `u4d2b_c12`, `u4d2b_c17`, `u4d4_c13`, `u4d8_c04`, `u4x_c07` | Tessanın reaksiyaları / sualları | strangerM | `unit4/*` |
+| `u4d2b_c12`, `u4d2b_c17`, `u4d4_c13`, `u4x_c07` | Tessanın reaksiyaları / sualları | strangerM | `unit4/*` (`u4d8_c04` xəritədə Tessanın kişi tanışıdır, pozuntu deyil) |
 
 Daha geniş məsələ (sayılıb, əl ilə ayrılmayıb): Bölmə 4-də situasiyasında "Tessa" olan tapşırıqların səs sətirlərindən **59-u strangerF**, **12-si strangerM** rolundadır. Hamısı Tessanın sətri deyil (bəziləri sənin və ya başqasının sətridir). Bölmə 4-də Tessanın öz səsi (`friend`) az işlənir. Hər biri `check-canon` ilə ayrılmalıdır (§7).
 
@@ -159,7 +159,7 @@ Kişi personaj qadın səsində: `u5x_c08` (Lamir, K9 həll edir), `u5d5_c06` re
 Bu sətirlərdə ad yoxdur. Amma "səs = kimlik" qaydası ciddi oxunsa, İlora həm Gürcüstandan, həm Fransadan olur. Tessa (friend) isə Almaniyadan.
 **Sual (K16):** "səs = kimlik" yalnız adı çəkilən sətirlərə aiddirmi? Təklif: bəli. Adsız sətirdə girl/boy/friend səsi "tanış" sayılır, kanon yoxlamasından çıxır. Amma friend səsi Bölmə 4-dən əvvəl adsız sətirdə işlənməsin (`characters.ts:34`: Tessa Bölmə 4-dən).
 
-### 3.7 Yeni xəritədə tapılanlar (Mərhələ 3 qaralaması)
+### 3.7 Yeni xəritədə tapılanlar
 
 | # | Nə | Harada |
 |---|---|---|
@@ -239,41 +239,40 @@ Səbəb: Bölmə 2-nin tapşırıqları bunları soruşur və "istəsən, uydurm
 - Review, pool, Bacarıq yoxlaması və imtahan missiyanı göstərmir.
 - Brif §7-dəki 9 addımlıq kafe nümunəsi M1 həddinə (≤6) sığmır. Ona görə 6 addım seçdim (§5.7).
 
-Ekran adları (S1 Danış, S3 Mini dialoq, L1 Dinlə və et, R1 Oxu və et, W1 Yaz) Mərhələ 3 xəritəsindən götürülüb. U1 və U6 D8 üçün xəritə qaralaması var. U2–U5 D8 üçün hələ yoxdur — orada köhnə kanal yazılıb, ekran sonra təyin olunur.
+Ekran və rejim adları (S1 Danış, S3 Mini dialoq, L1 Dinlə və et, R1 Oxu və et, W1 Yaz) xəritədən götürülüb: `map/out/u1_d8.json` … `u6_d8.json`. Altı D8-in hamısı xəritədədir.
 
 Nümunələrdə ingiliscə yalnız həmin bölmədə və ondan əvvəl öyrədilənlərdir (`docs/BOLME_*_XERITESI.md`). "✓ səs var" — sətri həmin rolda `audio_manifest.json`-da tapdım.
 
 ### 5.2 Bölmə 1 — "Ziyafət" (`a1_en_b1_v2_d8`)
 
-| Addım | ID | Ekran (qaralama) | Məqsəd (Az) |
+| Addım | ID | Ekran (xəritə) | Məqsəd (Az) |
 |---|---|---|---|
-| 1 | `d8_c03` | S1 Danış | Yeni oğlanla tanış ol |
-| 2 | `d8_c10` | S3 Mini dialoq | İlora ilə hal-əhval |
-| 3 | `d8_c11` | S1 Danış | Yeni qonağa adını de |
-| 4 | `d8_c07` | W1 Yaz | Sonra ona yaz |
-| 5 | `d8_c12` | S1 Danış | İlora ilə sağollaş |
+| 1 | `d8_c03` | L1.tap | Üç nəfərdən səninlə tanış olana toxun |
+| 2 | `d8_c10` | S3.budaq | İlora ilə hal-əhval |
+| 3 | `d8_c11` | S1.ozun | Yeni qonağa adını de |
+| 4 | `d8_c07` | W1.iki | Tanış olduğun adama yaz |
+| 5 | `d8_c12` | S1.cavab | İlora ilə sağollaş |
 
 Nümunə səhnə:
-> strangerM: Nice to meet you!
-> Sən: You too!
+> strangerM: Nice to meet you! ✓ səs var (sən ona toxunursan)
 > İlora: Hi! How are you? ✓ səs var (girl)
 > Sən: I'm fine, thanks. And you?
 > strangerF: Hi! What's your name? ✓ səs var
 > Sən: I'm [adın]. Nice to meet you!
 > İlora: Thank you! Bye!
-> Sən: Bye!
+> Sən: You're welcome. Bye!
 
 Səhv olsa: məs. addım 3-də öyrənən yalnız adını deyir → "Bir hissə qaldı". Qonaq yenə "Nice to meet you!" deyir, addım 4 açılır.
 
 ### 5.3 Bölmə 2 — "Kursa qeydiyyat" (`a1_en_b2_d8`)
 
-| Addım | ID | Kanal | Məqsəd |
+| Addım | ID | Ekran (xəritə) | Məqsəd |
 |---|---|---|---|
-| 1 | `u2d8_c03` | dinlə | Tanış soyadını soruşur |
-| 2 | `u2d8_c05` | danış | Nömrəni de |
-| 3 | `u2d8_c09` | danış | Soyadını hərf-hərf de |
-| 4 | `u2d8_c10` | yaz | Vərəqi doldur |
-| 5 | `u2d8_c13` | danış | Yaşını de və soruş |
+| 1 | `u2d8_c03` | L1.tap | Qeydiyyatçı soyadını soruşur |
+| 2 | `u2d8_c05` | S1.ozun | Nömrəni de |
+| 3 | `u2d8_c09` | S3.budaq | Soyadını de və hərf-hərf de |
+| 4 | `u2d8_c10` | W1.forma | Vərəqi doldur |
+| 5 | `u2d8_c13` | S1.cavab | Yaşını de və soruş |
 
 Nümunə səhnə:
 > Qeydiyyatçı: What's your last name? How do you spell it? ✓ səs var (strangerF)
@@ -288,13 +287,13 @@ Qeyd: nömrə, soyad, yaş uydurma ola bilər və **heç vaxt saxlanmır** (§4.
 
 ### 5.4 Bölmə 3 — "Dil klubunun ziyafəti" (`a1_en_b3_d8`)
 
-| Addım | ID | Kanal | Məqsəd |
+| Addım | ID | Ekran (xəritə) | Məqsəd |
 |---|---|---|---|
-| 1 | `u3d8_c03` | dinlə | Tanış haqqında anla |
-| 2 | `u3d8_c04` | danış | Haradan olduğunu de, geri soruş |
-| 3 | `u3d8_c07` | yaz | Qıza iki mesaj |
-| 4 | `u3d8_c09` | danış | Oğlan haqqında de |
-| 5 | `u3d8_c12` | yaz | Harada yaşadığını yaz |
+| 1 | `u3d8_c03` | L1.tap | Tanış haqqında anla |
+| 2 | `u3d8_c04` | S1.ozun | Haradan olduğunu de, geri soruş |
+| 3 | `u3d8_c07` | W1.sekil | Rəfiqənin şəklinin altına iki cümlə |
+| 4 | `u3d8_c09` | S1.cavab | Dostun haqqında de |
+| 5 | `u3d8_c12` | W1.cavab | Harada yaşadığını yaz |
 
 Nümunə səhnə:
 > Tanış: Hi! I'm from Georgia, but I live in Baku. ✓
@@ -310,54 +309,56 @@ Qeyd: Tessa burada yoxdur (Bölmə 4-dən).
 
 ### 5.5 Bölmə 4 — "Tessa ilə video zəng" (`a1_en_b4_d8`)
 
-| Addım | ID | Kanal | Məqsəd |
+| Addım | ID | Ekran (xəritə) | Məqsəd |
 |---|---|---|---|
-| 1 | `u4d8_c03` | dinlə | Tessa atan haqqında soruşur |
-| 2 | `u4d8_c04` | danış | Qardaşını təqdim et |
-| 3 | `u4d8_c08` | danış | Ananın yaşını de |
-| 4 | `u4d8_c09` | yaz | Çatda cavab ver |
-| 5 | `u4d8_c14` | danış | Bacını təqdim et |
+| 1 | `u4d8_c03` | L1.tap | Tessanın rəfiqəsi atan haqqında soruşur: şəklə və ikona toxun |
+| 2 | `u4d8_c04` | S1.cavab | Tessanın kişi tanışına qardaşını təqdim et |
+| 3 | `u4d8_c08` | S1.cavab | Tessanın rəfiqəsinə ananın yaşını de |
+| 4 | `u4d8_c09` | W1.cavab | Tessaya çatda cavab ver |
+| 5 | `u4d8_c14` | S1.cavab | Tessanın rəfiqəsinə bacını təqdim et |
 
-`u4d8_c05` (Mark) K1 həll olunmayınca missiyaya daxil edilmir.
+`u4d8_c05`-də Mark Tessanın rəfiqəsinin qardaşıdır (xəritə), K1 ilə toqquşmur.
 
 Nümunə səhnə:
-> Tessa: Is this your father? What's his job?
-> Sən: Yes, it is. He's a doctor.
-> Tessa: Who's this?
-> Sən: This is my brother. His name is [ad].
-> Tessa: How old is she?
+> Tessanın rəfiqəsi: Is this your father? What's his job? ✓ (strangerF; sən şəklə və ikona toxunursan)
+> Tessanın kişi tanışı: Who's this? ✓ (strangerM)
+> Sən: This is my brother.
+> Tessanın rəfiqəsi: How old is she? ✓ (strangerF)
 > Sən: She's fifty.
-> Tessa (çatda): Do you have a son? ✓ səs var (friend)
+> Tessa (çat mesajı, mətn): Do you have a son?
 > Sən: No, I don't.
+> Tessanın rəfiqəsi: Who's this? ✓ (strangerF)
+> Sən: This is my sister. She's a doctor.
 
-Səs məsələsi: Tessanın bu sətirlərindən yalnız "Do you have a son?" friend səsində var. Qalanları indi strangerF-dədir. Kataloq §6 friend "Who's this?" sətrini artıq yeni səs siyahısına salıb. Hamısını friend-ə keçirmək yeni səs deməkdir (say: Mərhələ 3 xəritəsində).
+Səs: xəritədə bu sətirləri Tessa yox, onun adsız rəfiqəsi (strangerF) və kişi tanışı (strangerM) deyir. Səs = kimlik pozuntusu qalmır, yeni səs 0. Tessa yalnız çatda yazır.
 
 ### 5.6 Bölmə 5 — "Kafedə itmiş çətir" (`a1_en_b5_d8`)
 
-| Addım | ID | Kanal | Məqsəd |
+| Addım | ID | Ekran (xəritə) | Məqsəd |
 |---|---|---|---|
-| 1 | `u5d8_c03` | dinlə | Tessa çətiri gətirib |
-| 2 | `u5d8_c04` | danış | Çətirin sənindir, təşəkkür et |
-| 3 | `u5d8_c07` | yaz | Lamirə harada olduğunu yaz |
-| 4 | `u5d8_c08` | danış | Tessadan qələm istə |
-| 5 | `u5d8_c13` | yaz | Axşam: qələm səndədir |
+| 1 | `u5d8_c03` | L1.tap | Ofisiant qız çətirini tapıb: əşyaya toxun |
+| 2 | `u5d8_c04` | S1.cavab | Çətir sənindir, ofisianta təşəkkür et |
+| 3 | `u5d8_c07` | W1.cavab | Lamirə harada olduğunu yaz |
+| 4 | `u5d8_c08` | S1.basla | Yanındakı oğlandan qələm istə |
+| 5 | `u5d8_c13` | W1.iki | Axşam Tessaya: evdəsən, qələm səndədir |
 
 Nümunə səhnə:
-> Tessa: Hi! I have your umbrella! ✓ səs var (friend)
-> Tessa: Is this your umbrella? ✓ (friend)
-> Sən: Yes, it is. Thank you!
-> Lamir (mesaj): Hi! I'm at work. Where are you? ✓ (boy)
+> Ofisiant qız: Hi! I have your umbrella. It's red! ✓ (strangerF)
+> Ofisiant qız: Is this your umbrella? ✓ (strangerF)
+> Sən: Yes, it is! Thanks!
+> Lamir (mesaj, mətn): Hi! I'm at work. Where are you?
 > Sən: I'm at the cafe.
+> Yanındakı oğlan: Hi! ✓ (strangerM)
 > Sən: Can I have a pen, please?
-> Tessa: Sure. Here you go.
-> Tessa (axşam mesajı): Hi! Where are you?
+> Yanındakı oğlan: Sure. Here you go. ✓ (strangerM)
+> Tessa (axşam mesajı, mətn): Hi! Where are you?
 > Sən: I'm at home. I have your pen!
 
-Diqqət: bu missiya K15-dən (kimin çətiri) asılıdır. K15 həll olunmayınca addım 1–2 D7 ilə toqquşur.
+Qeyd: xəritədə D8-də çətiri Tessa yox, ofisiant qaytarır. D7 ilə toqquşma qalmır (K15).
 
 ### 5.7 Bölmə 6 — "Kafedə bir səhər" (`a1_en_b6_d8`, brif §7-nin qısa forması)
 
-| Addım | ID | Ekran (qaralama) | Məqsəd |
+| Addım | ID | Ekran (xəritə) | Məqsəd |
 |---|---|---|---|
 | 1 | `u6d8_c03` | L1 Dinlə və et | Tessa acıb — siniyə qoy |
 | 2 | `u6d8_c04` | S1 Danış | Özünə çay sifariş et |
@@ -455,10 +456,11 @@ Tərtibatçı yoxlayıcısıdır. `check-all`-a daxil olur (texniki plan İP-14)
 | İş | Yeni səs | Qeyd |
 |---|---|---|
 | Ucuz yolla K1, K4, K5, K8, K9, K13 | 0 | Yalnız situasiya mətni (təxmin: 6–8 tapşırıq) |
-| K2 | 0 | Yazı tapşırığı |
-| K3, K10, K15 | 1–3 sətir (təxmin) | Və ya qəbul olunan ziddiyyət |
+| K2 | 0 | Həll olunub: öyrənənin qardaşı Murad (`u4d3_c05`, yazı tapşırığı) |
+| K3, K10 | 0 | Yalnız mətn (K3: `u4d8_c07`-də adı öyrənən deyir) |
+| K15 | 1 | `u5d7_c09` girl "Where's my umbrella?" (xəritədəki 7 yeni sətrin biri) |
 | Serial (K1, K4, K6, K14) | serial hissəsi yenidən | Serial planı hələ təsdiq gözləyir (`docs/SERIAL_HEKAYE.md:36`) |
-| §3.5 səs pozuntuları | hər Tessa sətri üçün 1 (say Mərhələ 3-də) | Fərziyyə Q14: yeni səs yazılır |
+| §3.5 səs pozuntuları | xəritədə bütün kurs üçün 7 unikal yeni sətir (9 tapşırıq), `SES_VE_VIZUAL_EHTIYACLAR.csv` | Fərziyyə Q14. Qalan sətirlər adsız adama və ya mövcud səsə keçib |
 | `check-canon.cjs` + `canon.ts` | 0 | Kod işi, İP-14 daxilində |
 
 ---
@@ -466,15 +468,15 @@ Tərtibatçı yoxlayıcısıdır. `check-all`-a daxil olur (texniki plan İP-14)
 ## Açıq suallar
 
 1. **K1:** Tessanın qardaşı Elvin olsunmu? Onda `u4d8_c05`-dəki Mark adsız tanışın qardaşı olur, serialdakı Tom isə Elvin.
-2. **K2, K3:** Öyrənənin qardaşı (`u4d3_c05`) və bacısı (`u4d8_c07`) üçün başqa adlar seçilsinmi? Hansı adlar? (`u4d8_c07` yeni səs istəyir.)
+2. **K3:** Öyrənənin bacısının (`u4d8_c07`) adı Lala-dan başqa ad olsunmu? Hansı ad? Adı öyrənən özü deyir, ona görə yalnız mətn dəyişir, yeni səs lazım deyil. (K2 həll olunub: öyrənənin qardaşı Murad.)
 3. **K4:** Tessanın qardaşının yaşı 34 (həkim) olsunmu? `u4d6_c15`-dəki "Twenty!" adsız adama keçsinmi?
 4. **K5:** Atasının yaşı 55 olsunmu? `u4x_c12` (60, kişi səsi) adsız kişiyə keçsinmi?
 5. **K6, K7:** Anası müəllim (dərs) qalsın, serial dəyişsinmi? Valideynlərin Londonda olması qalsınmı?
 6. **K8–K11:** Tessanın çantası ağ, Lamirin çantası qara, İloranın fincanı qırmızı olsunmu? Lamirin fincanı qırmızı, yoxsa ağ?
 7. **K13, K14:** İlora çay da, qəhvə də sevir (ən çox çay); Tessa ən çox qəhvə sevir, "çay sevmir" demir — belə olsunmu? Serial sətri dəyişsinmi?
-8. **K15:** Bölmə 5-də kafedə qalan çətir kimindir? Yeni səs olmadan tam həll yoxdur. Yeni səs, yoxsa situasiyanı başqa günə keçirmək?
+8. **K15:** Xəritədəki həll təsdiq olunsunmu: D7-də İloranın çətiri (1 yeni girl sətri), D8-də sənin çətirini ofisiant qaytarır?
 9. **K16:** "Səs = kimlik" yalnız adı çəkilən sətirlərə aiddirmi? (girl 29, boy 21, friend 3 adsız sətir ölkə/millət/yaş deyir.)
-10. **K17, K18:** Mərhələ 3 xəritəsində Tessa Bölmə 1-də (`d8_c04`) və kanon faktı dinləmə hədəfi kimi (`u6d8_c05`) var. Kataloq qaydasına görə düzəldilsinmi?
+10. **K17, K18:** Xəritədə Tessa Bölmə 1-də (`d8_c04`) və kanon faktı dinləmə hədəfi kimi (`u6d8_c05`) var. Kataloq qaydasına görə düzəldilsinmi?
 11. Öyrənənin fakt kartı (Mərhələ B) ümumiyyətlə olsunmu? Olsa, yalnız 3 kateqoriya (içki, yemək, meyvə) kifayətdirmi?
 12. Kanon faylı harada olsun: yeni `src/data/canon.ts`, yoxsa `src/config/characters.ts`-in içində?
 13. Serial kanona tabe olsunmu, yoxsa serialda fərqli fakt qəbul olunur? (Serialın səsi artıq yaradılıb, dəyişmək yenidən yaratmaq deməkdir.)

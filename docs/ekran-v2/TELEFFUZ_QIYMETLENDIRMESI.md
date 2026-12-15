@@ -141,7 +141,7 @@ S1 maketinin H ekranında nümunə mətni ("No, thanks. I'm full.") "Yazaraq yox
 
 Kataloq və mexanika bunu qərara alıb (kataloq §2, mexanika §3.7). Səbəblər:
 - Brif "Dinlə və təkrarla"nı köhnə mexanika kimi çıxarır (brif sətir 31). Amma "Tələffüzü dinləmə imkanı saxlanılsın" deyir (sətir 35). P1 bu imkanın yeridir.
-- 27 köhnə tapşırıq ID-si "Növbə sənindir" (`S1.yourTurn`) olur. Öyrənən başqa adamın başqa cümləsini eşidir, sonra öz cümləsini deyir. Tələffüz işi P1-ə keçir (mexanika §3.1).
+- 27 köhnə "dinlə və təkrarla" tapşırıq ID-si yeni rejimlərə keçir: 22-si "Növbə sənindir" (`S1.novbe`), 3-ü `S1.basla`, 1-i `S1.cavab`, 1-i `S3.budaq`. Öyrənən başqa adamın başqa cümləsini eşidir, sonra öz cümləsini deyir. Tələffüz işi P1-ə keçir (mexanika §3.1).
 - BilTalk tələffüzü ölçə bilmir. Ölçülməyən şeyə bal vermək olmaz.
 - "Bir tapşırıq = bir nəticə = bir bacarıq". P1 ikinci nəticə yaratmamalıdır.
 - Brif özü icazə verir: P1 məcburi dərs ekranı olmaya bilər (sətir 666).
@@ -286,7 +286,7 @@ Mənbə: `docs/AZ_OYRENEN_SEHVLERI.md:32–42` (yalnız Bölmə 1, "ilkin" siyah
 | 9 | Son samitin karlaşması | Kataloq bunu çətin cütlərə daxil edib | "bag", "bed" (B5) | Kataloq §5 P1. Repoda başqa mənbə tapmadım: ümumi müşahidədir, yoxlanmalıdır. |
 
 **Prioritet (təklif).** Anlaşıqlılığı ən çox pozan çətinliklər əvvəl gəlir:
-1. **-teen / -ty** — rəqəm dəyişir. Kataloqda "Düzəlt 13/30" və "Fərqi eşit" də buna görədir.
+1. **-teen / -ty** — rəqəm dəyişir. Kataloqda "Fərqi eşit" də buna görədir ("Düzəlt" rejimi xəritədə işlənmir).
 2. **Söz vurğusu** — çoxhecalı sözdə səhv vurğu sözü tanınmaz edə bilər.
 3. **th** və **w** — çox vaxt anlaşıqlılığı pozmur. Beynəlxalq ingilis dili tədqiqatlarında belə müşahidə var. BilTalk-da yoxlanmayıb.
 

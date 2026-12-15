@@ -54,7 +54,7 @@ Köhnə tip və bacarıq audit məlumatındandır. Yeni ekran və rejim `map/out
 | 9 | `d4_c12` | Tanışlıq və hal (danışıq) | Mini dialoq → Budaqlanan söhbət | danışıq | mikrofon, 2 növbə |
 
 Köhnə: oxu 3, dinləmə 1, danışıq 4, yazı 1. Yeni: oxu 2, dinləmə 1, danışıq 4, yazı 2.
-Pool (`d4_p1`, `d4_p2`, `d4_p3`) Mərhələ 3 xəritəsində hələ yoxdur. İş paketi İP-11 onu da istəyir (`TEXNIKI_TETBIQ_PLANI.md`, §11).
+Pool (`d4_p1`, `d4_p2`, `d4_p3`) Mərhələ 3 xəritəsində var (`map/out/u1_d4.json`, `POOL_VE_REVIEW_XERITESI.csv`). İş paketi İP-11 onu da istəyir (`TEXNIKI_TETBIQ_PLANI.md`, §11).
 
 ### 1.2 Bölmə 6 tapşırıqları — nəyi bilirik
 
@@ -62,7 +62,7 @@ Pool (`d4_p1`, `d4_p2`, `d4_p3`) Mərhələ 3 xəritəsində hələ yoxdur. İş
 |---|---|---|---|
 | `u6d2_c07` | Tessa: "Ilora, do you like coffee?" → 3 variantdan "Yes, I do." | Soruş və et → Soruş və hazırla (mexanika §3.2). Brifdəki ssenari: öyrənən "Do you like milk?" soruşur, Tessa "No, I don't." deyir, öyrənən südsüz qəhvə verir, Tessa "Oh, thanks!" | friend səsində "No, I don't." və "Oh, thanks!" var. Review-dakı "Do you like sugar?" heç bir rolda yoxdur (Kömək nümunəsi üçün lazım olsa, yeni səsdir). |
 | `u6d4_c08` | Mövcud situasiya pilotu: "Cheese?" → "Yes, please. I'm hungry." və ya "No, thanks. I don't like cheese." | Danış → Cavab ver | strangerF "Cheese?", "Here you go!", "Oh, OK!" var. |
-| `u6d5_c08` | Lamir salat istəyir, işçi "Sure. Anything else?" → 3 variantdan "That's all, thanks." | Dinlə və et. **Rejim hələ seçilməyib**: Bölmə 6-nın Mərhələ 3 xəritəsi yoxdur. | boy "Can I have a salad, please?", strangerF "Sure. Anything else?", boy "That's all, thanks." var. |
+| `u6d5_c08` | Lamir salat istəyir, işçi "Sure. Anything else?" → 3 variantdan "That's all, thanks." | Dinlə və et, rejim **Hazırla** (`L1.hazirla`, `map/out/u6_d5.json`). | boy "Can I have a salad, please?", strangerF "Sure. Anything else?", boy "That's all, thanks." var. |
 | `u6d6_c06` | İlora: "More soup?" → Tessa "No, thanks. I'm full." | Yaz → Qaralamanı düzəlt. Qaralama səslənmir (kataloq §2, W2). | girl "More soup?" var. Səhv formalı "I full." səs faylı heç vaxt çalınmır (deny-list, kataloq §6). |
 
 İngiliscə sözlər Bölmə 6 xəritəsindədir: milk və "Do you like…?" Dərs 2, cheese və hungry Dərs 4, "Anything else?" və "That's all, thanks." Dərs 5, "I'm full." Dərs 6 (`docs/BOLME_6_XERITESI.md:34–76`).
@@ -143,7 +143,7 @@ Hər bəndin yanında ✓ və ya ✗ və qısa qeyd yazılır. ✗ olan bənd h�
 | O4 | Səs çalır | ▶ bas. Səs gəlir, düz personajın səsidir (qız səsi kişi adına verilməyib). |
 | O5 | Yavaş işləyir | Yavaş düyməsi səsi yavaşladır (`src/utils/lessonAudio.ts:47`). Expo Go-da işlədiyi telefonda yoxlanmalıdır (kataloq §6, P1). |
 | O6 | Səs açılmayanda | İnterneti söndür, yüklənən səsli tapşırığı aç. "Texniki" paneli çıxır, cərimə yoxdur. |
-| O7 | Kömək pillələri | Kömək düyməsini 3 dəfə bas. Pillələr ardıcıl açılır: istehsalda İpucu → İlk söz → Nümunə və səs; anlamada İpucu → Hədəfləri azalt → Mətni göstər / söz mənası (kataloq §5). İpucu cavabı vermir. |
+| O7 | Kömək pillələri | Kömək düyməsini 3 dəfə bas. Pillələr ardıcıl açılır: istehsalda İpucu → İlk söz → Nümunə və səs; anlamada İpucu → Hədəfləri azalt → Mətni göstər / söz mənası (kataloq §5). İpucu cavabı vermir. Söz bankı yalnız Bölmə 1–2-nin Yaz ekranında, 3-cü pillə kimi ola bilər; Kömək basılmadan ekranda yoxdur. Digər bölmələrdə söz bankı yoxdur (`map/assumptions.md` Q20). |
 | O8 | Nəticə rəngləri | Cavabdan əvvəl yaşıl və qırmızı yoxdur. İrəli düyməsi narıncıdır. Düz → yaşıl, səhv → qırmızı, Kiçik düzəliş və "Bir hissə qaldı" → narıncı, "Yoxlanmadı" → neytral (AGENTS qayda 7; mexanika §1.2). |
 | O9 | İlk səhvdə düz cavab dərhal göstərilmir | Bilərəkdən səhv cavab ver. Əvvəl istiqamət gəlir, nümunə yalnız ikinci səhvdən sonra (kataloq §5). |
 | O10 | "…" yoxdur | Öyrənənə görünən heç bir yerdə (AGENTS qayda 5). |
@@ -323,7 +323,7 @@ Bunlar "dayan" demir, "düzəlt, sonra yenidən bax" deyir.
 | U3 | Mini dialoq bölmədə var. Qaralamanı düzəlt dərsdə ≤1 (sual 9). |
 | U4 | Kanon ziddiyyətləri həll olunub və ya "kanon gözləyir" kimi qeyd olunub (sual 5). |
 | U5 | Səhv səsli personaj sətirləri yeni səslə yazılıb (sual 14). Səs yükləmə qaydası (AGENTS qayda 16). |
-| U6 (tam) | Tessa sətirləri friend səsində. "Oh, sorry! Coffee, please." yeni səsi yazılıb (kataloq §6). |
+| U6 (tam) | Tessa sətirləri friend səsində. U6-nın yeganə yeni səsi yazılıb: friend "Hi! Do you have my pen?" (`u6d1_c02`, `SES_VE_VIZUAL_EHTIYACLAR.csv`). `u6d8_c10` (Oxu və et → Son vəziyyət) yeni səs istəmir. |
 | İmtahanlar | Ən sonda. İmtahan ≥60% yoxlanmış cavab istəyir (`DesignLesson.tsx:1552`, mexanika §1.6). Proxy olmadan danışıq ağır imtahan keçilməz ola bilər (sual 11). |
 
 **Danışıq ağırlıqlı geniş yayılma** üçün əlavə şərt: proxy və dərs ekranının bulud tanımasına qoşulması (kataloq §10, "Şərt"). Bu olmadan pilot keçə bilər, amma "danışıq öyrədir" deyə bilmərik.
@@ -376,7 +376,7 @@ Diqqət: `package.json`-da `expo-updates` yoxdur. Bayraq dəyişikliyi telefona 
 
 1. **Pilot sırası.** Əvvəl U1 Dərs 4, sonra Bölmə 6-nın 4 tapşırığı — razısınız? (`TEXNIKI_TETBIQ_PLANI.md`, Açıq sual 11.)
 2. **Proxy.** Pilot proxysiz başlasın (hər danışıq "Yoxlanmadı"), yoxsa əvvəl proxy qurulsun? Mənim fikrim: proxysiz başlamaq olar, çünki ekranların özünü yoxlayır. Amma danışıq haqqında nəticə çıxarmaq olmaz.
-3. **`u6d5_c08`-in rejimi.** Bölmə 6-nın Mərhələ 3 xəritəsi yoxdur. Dinlə və et-in hansı rejimi olsun (məs. Hazırla)? Maketdən əvvəl qərar lazımdır.
+3. **`u6d5_c08`-in rejimi.** Bağlanıb: xəritədə Dinlə və et → Hazırla (`L1.hazirla`).
 4. **Məlumatı necə toplayırıq?** Tətbiqdə analitika yoxdur. Test telefonlarından qeydləri götürmək üçün kiçik "pilot hesabatı" ekranı (yalnız tərtibatçı rejimində) yazılsın, yoxsa yalnız müşahidə vərəqi kifayətdir?
 5. **Bölmə 6 testi.** Bölmə 6-ya çatmış öyrənən tapmaq çətindir. Bu tapşırıqları yalnız 2–3 nəfərlə yoxlamaq kifayətdirmi?
 6. **Bacarıq dəyişikliyi.** `u6d2_c07` (oxu → danışıq), `u6d5_c08` (oxu → dinləmə), `u6d6_c06` (oxu → yazı) — qəbul edirsiniz? `u6d2_c07` həm də məcburidən könüllüyə keçir (kataloq sual 18).

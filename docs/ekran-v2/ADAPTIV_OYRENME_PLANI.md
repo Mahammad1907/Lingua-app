@@ -303,7 +303,7 @@ Bu skriptlər yalnız kodu yoxlayır. Telefonda davranış ayrıca yoxlanmalıd�
 
 ## 12. Risklər
 
-- **Pool hazır deyil.** Bu gün pool-un 128/159-u oxudur (`01_AUDIT.md` §2). Zəif növ üçün uyğun pool tapşırığı tapılmaya bilər. Kataloq §9 pool-u çevirir.
+- **Pool hazır deyil.** Köhnə pool-da 128/159 tapşırıq oxu idi (`01_AUDIT.md` §2). V2 pool-da isə oxu 19/159-dur (yazı 67, dinləmə 42, danışıq 31; `POOL_VE_REVIEW_XERITESI.csv`). Zəif növ üçün uyğun pool tapşırığı tapılmaya bilər. Kataloq §9 pool-u çevirir.
 - **Danışıq ölçülmür.** Danışıqla bağlı adaptivlik proxy-dən asılıdır.
 - **`hearing` geniş növdür.** İki fərqli dinləmə səhvi "Bir az da məşq"i açır. `focus` yalnız sessiya daxilində daraldır.
 - **Səbəb çipi yeni elementdir.** AGENTS qaydası: əvvəl maket.

@@ -16,7 +16,7 @@ Kod sətirləri repo HEAD `9d4aa13` (14 Dec 2026) üzrə oxunub.
 4. **`isSpoken()`** bu gün 8 faylda 77 sətirdə olan `'voice'` yoxlamalarının mənaca vacib olanlarını bir yerə yığır.
 5. **Bulud səs tanıması** dərs ekranına qoşulur. Nümunə köhnə paket ekranından götürülür. Amma işləməsi üçün sahibin quraşdırma işləri lazımdır (§6).
 6. **Yoxlamalar zəiflədilmir.** `check-taught` və `check-parts` yeni ekranı da yoxlamalıdır. Yoxsa yeni ekran yoxlanmadan keçər (AGENTS 10).
-7. **Səs:** yeni sətirlər əsasən yüklənən səsə gedir. Tətbiq böyüməməlidir (AGENTS 16).
+7. **Səs:** xəritədə cəmi 7 yeni sətir var (~0.15 MB, təxmin). U1–4-ün 4 sətri tətbiqə, U5–6-nın 3 sətri yüklənən səsə (ACIQ T6). Tətbiqə qoymaq üçün sahibin razılığı lazımdır (AGENTS 16).
 8. **Kod işi:** təxminən 27–45 iş günü (təxmin). Məzmun işi bölmə başına ayrıca (§11).
 
 ---
@@ -57,8 +57,8 @@ Mexanika §1.6-da 4 qərar sahibdədir (Mətni göstər, yazılı cavab bacarıq
 | Tətbiq içində səs: 1843 fayl, 42.0 MB (`du`: 44M), orta 22.3 KiB | `assets/audio` ölçülüb |
 | Yüklənən səs: U5 624 fayl 13.4 MB, U6 455 fayl 11.3 MB | `audio-remote/en/unit5`, `unit6` ölçülüb |
 | Kodda **olmayan** adlar: HelpSheet, ActionCards, TapBoard, PlaceBoard, TrayBoard, KeypadBoard, TagBoard, ConversationEngine, TurnEngine, ActEngine, ScreenHost, isSpoken, screenLines, withScreens, SCREENS_ON | `src/` üzrə grep |
-| Mərhələ 3 xəritəsi hələ yazılır: iş qovluğunda 11 dərs-günü, 105 sətir, 1 yeni səs sətri; repo nüsxəsində 5 dərs-günü | `map/out/*.json`, `docs/ekran-v2/is/map/out/` |
-| Xəritədəki bütün 105 ID kursda var və təkrarlanmır | node ilə yoxlanıb |
+| Mərhələ 3 xəritəsi tamdır: iş qovluğunda 640 dərs tapşırığı + 159 pool sətri, 7 unikal yeni səs sətri (9 tapşırıq); repo nüsxəsi köhnədir (5 dərs-günü) | `map/out/*.json`, `SES_VE_VIZUAL_EHTIYACLAR.csv`, `docs/ekran-v2/is/map/out/` |
+| Xəritədəki bütün ID-lər (640 + 159) kursda var və təkrarlanmır | `node map/check.cjs all`: 640/640, 159/159, 0 xəta |
 
 ---
 
@@ -471,7 +471,7 @@ Diqqət: `check-variety` qarışıq pilot dövründə (bir hissə köhnə, bir h
 
 - Bölmə 1–4 səsi tətbiqin içindədir (~44 MB). Bölmə 5+ yüklənir.
 - Sahib: "tətbiq böyüməməlidir". Sahibin razılığı olmadan tətbiqə yeni səs qoyulmur.
-- Nəticə: yeni sətirlər, U1–4 üçün də, yüklənən səsə gedir. Ya da sahib razılıq verir. Açıq sual 2.
+- Nəticə (ACIQ T6 ilə eyni): xəritədə cəmi 7 yeni sətir var, U1–4-də 4-ü (≈0.09 MB, təxmin). Tövsiyə: U1–4 sətirləri tətbiqə qoyulsun, U5–6 sətirləri yüklənən səsə getsin. Tətbiqə qoymaq qayda 16-dan istisnadır, sahibin razılığı lazımdır. Açıq sual 2.
 
 ### 9.2 Bu gün necə işləyir
 
@@ -513,10 +513,10 @@ Düzəliş: tətbiqdəki rol → **yüklənən rol** → tətbiqdəki diktor →
 
 | Nə | Sətir | Ölçü |
 |---|---|---|
-| Birinci mərhələ (pilot) | ~20–60 | ~0.45–1.3 MB (təxmin) |
-| Bütün kataloq | ~150–250 | ~3.4–5.7 MB (təxmin) |
+| Bütün xəritə | 7 | ~0.15 MB (təxmin) |
+| Onlardan U1–4 | 4 | ~0.09 MB (təxmin) |
 
-Hesab: sətir sayı × orta 22.3 KiB (`assets/audio` ölçüsündən). Sətir sayı kataloqun təxminidir. Xəritədə bu gün yalnız 1 yeni sətir var, çünki xəritə hələ yazılır.
+Hesab: sətir sayı × orta 22.3 KiB (`assets/audio` ölçüsündən). Sətir sayı tam xəritədən götürülüb (`SES_VE_VIZUAL_EHTIYACLAR.csv`: 7 unikal sətir, 9 tapşırıq). Ölçü real fayllarla ölçülməyib.
 
 Risklər:
 - Tətbiq bir pleyer işlədir (`lessonAudio.ts:19–21`). İkinci pleyer yaradılmır.
@@ -561,7 +561,7 @@ Sıra vacibdir. Hər paketdən sonra `check-all` tam yaşıl olmalıdır. "Gün"
 
 Kod cəmi (İP-1…İP-10, İP-14, İP-15, İP-18): təxminən **27–45 iş günü** (təxmin). Məzmun ayrıca.
 
-Qeyd: pilot dərsin (U1 D4) xəritə faylı bu sənəd yazılanda hələ yox idi. İP-11-dən əvvəl lazımdır.
+Qeyd: pilot dərsin (U1 D4) xəritə faylı var: `map/out/u1_d4.json` (9 tapşırıq, pool `d4_p1`–`d4_p3`).
 
 ---
 
@@ -594,7 +594,7 @@ Tövsiyə olunan ilk tapşırıqlar: `CODEX_ekran-tipleri.md` (İP-1 + İP-2), `
 | 2 mühərrik + host fikri (orada ConversationEngine adı = TurnEngine) | 5 ekran / 22 rejim sayı: kataloq 6 ekran / 33 rejim qərar verib |
 | Təmiz reducer-lər (`src/utils/screens/…`) | `storyStore`-un yadda saxlanması: rədd edilib, yalnız sessiya vəziyyəti |
 | `screenLines(spec)` çıxarıcısı | `check-situation-pilot`-u silmək: mexanika onu saxlayır (köhnə yığım) və V2 əkizini əlavə edir |
-| Kod həcmi təxminləri (§4.4) | 500–900 yeni səs sətri (~11–20 MB): kataloq ~150–250 sətir deyir |
+| Kod həcmi təxminləri (§4.4) | 500–900 yeni səs sətri (~11–20 MB): tam xəritə cəmi 7 sətir istəyir |
 | Klaviatura təklifi (icazə yox, limit, ardıcıl 2 "Yoxlanmadı") | |
 | `report-old-screens` planlanan və yazılmış danışığı göstərsin | |
 | Açıq suallar: proxy səviyyəsi, danışıq təkrarı, optional→tələb olunan, U1–4 səsin yeri, pilot sırası | |
@@ -614,7 +614,7 @@ Tövsiyə olunan ilk tapşırıqlar: `CODEX_ekran-tipleri.md` (İP-1 + İP-2), `
 | 7 | Mərhələ dəyişmə qaydalarına toxunma | §1: donmuş |
 | 8 | Balans | `check-variety` (§8.3) |
 | 9 | Xərc riskləri (iki pleyer, səs silmək, ikinci anbar) | §9.5: bir pleyer, köhnə səs silinmir, ayrı anbar yox |
-| 10 | Bütün ID-lər var | Yoxlanıb: xəritədəki 105 ID kursda var (§2); `check-screen-map` hər dəfə yoxlayır |
+| 10 | Bütün ID-lər var | Yoxlanıb: xəritədəki 640 + 159 ID kursda var (§2); `check-screen-map` hər dəfə yoxlayır |
 | 11 | "1843 fayl / 44 MB" yoxlanmayıb | Ölçülüb: 1843 fayl, 42.0 MB (`du` 44M) |
 
 ---
@@ -628,7 +628,7 @@ Tövsiyə olunan ilk tapşırıqlar: `CODEX_ekran-tipleri.md` (İP-1 + İP-2), `
 | İmtahanda danışıq payı 40%-dən çoxdursa və yazılı cavab sayılmırsa, imtahan keçilə bilməz (`DesignLesson.tsx:1552`) | İmtahanlar sonda; mexanika §5 qaydası E2 |
 | Açar dəyişikliyi `TASK_WORDS`-u köhnəldir | `check-word-memory` tutur (§7) |
 | U1–4 üçün faylsız yeni sətir `check-all`-u qırmızı edir | İki commit ardıcıllığı (§9.3) |
-| Xəritə hələ yazılır; rejim adları kodla fərqlidir | Çevirmə cədvəli (§3.7), `check-screen-map` |
+| Xəritə tamdır, amma repo nüsxəsi köhnədir; rejim adları kodla fərqlidir | Çevirmə cədvəli (§3.7), `check-screen-map` |
 | `KIND_TAGS` köhnə variantlara bağlıdır | Yalnız köhnə yığımda yoxlanır (§3.6) |
 | Telefonda heç nə yoxlanmayıb | Hər paketdən sonra sahibin telefon siyahısı (§12) |
 
@@ -637,7 +637,7 @@ Tövsiyə olunan ilk tapşırıqlar: `CODEX_ekran-tipleri.md` (İP-1 + İP-2), `
 ## Açıq suallar
 
 1. **Proxy və hosting.** Azure resursunu və HTTPS serveri kim, harada quraşdırır? README "pilot, istehsal deyil" deyir (`server/speech-proxy/README.md:1, :28`). İstehsal üçün nə lazımdır?
-2. **U1–4 yeni səsin yeri.** Yeni sətirlər yüklənən səsə gedirmi (tətbiq böyümür), yoxsa tətbiqə qoyulsun (sizin razılığınız lazımdır, AGENTS 16)?
+2. **U1–4 yeni səsin yeri.** U1–4-ün 4 yeni sətri (~0.09 MB, təxmin) tətbiqə qoyulsunmu (tövsiyə, ACIQ T6; sizin razılığınız lazımdır, AGENTS 16), yoxsa yüklənən səsə getsin?
 3. **Köhnə danışıq kartları.** Bulud tanıması dərs ekranına qoşulanda köhnə 169 danışıq tapşırığı da işlətsin? Saatda 20 sorğu limitini onlar da yeyir.
 4. **Yazılı əkiz.** Danışıq təkrarı üçün yazılı əkiz: `map/assumptions.md` Q1 "Yaz ekranı (W1)" deyir; mexanika §3.0.7 "eyni ekran və rejim, kanal mesaja çevrilir" deyir. Hansı?
 5. **V2 review yoxdursa.** Mexanika "köhnə review göstərilir" deyir. Amma kod (`designLesson.ts:99–103`) yeni kartın tipini saxlayır, köhnə review-u qoşa bilmir. Qayda: hər override öz review-unu gətirsin (tövsiyə), yoxsa xüsusi kod yazılsın?

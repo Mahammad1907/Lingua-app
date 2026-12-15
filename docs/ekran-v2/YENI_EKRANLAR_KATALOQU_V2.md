@@ -868,7 +868,7 @@ Qaydalar:
 |---|---|---|---|
 | Nə | V1 qabığı qalır. Cavab sızmaları düzəlir. "Özünü dinlə", danışığın yazılı təkrarı və kanon düzəlişləri əlavə olunur. | 6 ekran və 33 rejim. 2 mühərrik: TurnEngine (Danış, Soruş və et, Mini dialoq, Yaz) və ActEngine (Dinlə və et, Oxu və et). ScreenHost qabığı. Bölmə-bölmə override xəritəsi. Versiya pilləkəni, sirr variantları, pool çevrilməsi, M1 qatı, P1. | B və əlavə olaraq: Azure tələffüz ölçməsi, dərin dialoq ağacları, missiya mərkəzi, personajın öyrənəni xatırlaması, ssenarili zəng ağacı, audio serial ilə bağ. |
 | Üstünlük | Kod azdır, risk aşağıdır. | Duolingo tipli seçim formatı demək olar yox olur. Bal, XP və intervallar dəyişmir. Əsasən mövcud səslər işlənir. | Ən fərqləndirici variantdır, real tələffüz sübutu verir. |
-| Çatışmazlıq | "0% Duolingo" alınmır. Pool oxu olaraq qalır. | Orta həcmli kod işidir. Proxy olmadan danışıq yenə yoxlanmır. İlk mərhələdə ~20–60 yeni səs, bütün kataloqda ~150–250 (təxmin). | Yüzlərlə yeni səs, server xərci (F0 kifayət etmir), "pulsuz, qaydalarla" şərti ilə toqquşma. |
+| Çatışmazlıq | "0% Duolingo" alınmır. Pool oxu olaraq qalır. | Orta həcmli kod işidir. Proxy olmadan danışıq yenə yoxlanmır. Yeni səs: bütün kurs üçün 7 sətir (9 tapşırıq, 640 xəritəsindən; əvvəlki təxmin ~150–250 idi). | Yüzlərlə yeni səs, server xərci (F0 kifayət etmir), "pulsuz, qaydalarla" şərti ilə toqquşma. |
 | İcra imkanı | Yüksək | Orta-yüksək. Pilot bölmə-bölmə gedir, köhnə kart bayraqla qayıdır. | Aşağı |
 
 **Seçim: B.** Məlumat formatı C üçün hazır olacaq.
@@ -932,7 +932,7 @@ Hər istiqamətdən götürülənlər:
 11. İmtahanda danışığın yazılı cavabı imtahan faizinə sayılsınmı?
 12. U1 D1-də yalnız mikrofon və klaviatura olsunmu, Dinlə və et ilə Oxu və et D2–D3-ə keçsinmi? (Bax §7, U1 D1 istisnası.) "Xeyr" olarsa: U1 D1-də 3 idarəetməyə (mikrofon, klaviatura, toxunma) icazə verilsin, yoxsa d1_c09 Yaz-dan başqa ekrana keçsin?
 13. Ayrıca "Yaddaş" hesabatı (1/7/30 gün, bal və XP-yə toxunmur) Planımda olsunmu?
-14. Personajın səhv səsdə olan sətirləri üçün yeni səs yazılsınmı (ilk mərhələdə ~20–60 sətir, təxmin)?
+14. Personajın səhv səsdə olan sətirləri üçün yeni səs yazılsınmı (xəritədən sonra: bütün kursda 7 sətir; ACIQ T6)?
 15. Dinləmədə "Mətni göstər" indi Yoxlanmadı yazılır (DesignLesson.tsx:866-869). V2-də Köməklə olsunmu? Onda halqa +0.5 alır və təkrar verdikti yaranır.
 16. 6 mövcud tapşırıqda İpucu nəticəni "Köməklə" edir (hintAssists:true: lesson1Design.ts:48/57/122/131, unit1/lesson4.ts:66/73, unit1/lesson6.ts:61/69, unit1/lesson7.ts:60/64, unit6/lesson4.ts:181/186). V2-də İpucu müstəqil saysınmı?
 17. Bacarıq yoxlamasında danışıq tapşırığına yazılı cavab indi danışıq kimi yazılır (DesignLesson.tsx:609-610). Yazı kimi yazılsınmı?

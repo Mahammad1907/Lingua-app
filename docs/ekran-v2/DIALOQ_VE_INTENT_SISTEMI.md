@@ -397,23 +397,23 @@ Başqa hallar:
 - 3-cü addımda tək "Yes, please." kifayətdir. Bu, bugünkü U6 D2 tapşırığından fərqlidir: orada "Milk?"-ə səbəb də lazımdır, tək razılıq çatmayan hissə sayılır (kind `missing`, `unit6/lesson2.ts:30`). Dialoqda səbəb isə könüllüdür, çünki söhbət davam edir.
 - 2-ci addımda yalnız "Yes." → qısa cavab tam deyil. Növbədə `parts` varsa "Bir hissə qaldı". Bu, çılpaq "yes" haqqında mövcud istifadəçi qaydasına uyğundur (`packetAnswer.ts:51`).
 
-Səs: 6 sətrin hamısı strangerF-də var ("Do you like coffee?", "Milk?", "Tea?", "Me too!", "No, I don't.", "OK!", "Oh, OK!"). **0 yeni səs.**
+Səs: 7 sətrin hamısı strangerF-də var ("Do you like coffee?", "Milk?", "Tea?", "Me too!", "No, I don't.", "OK!", "Oh, OK!"). **0 yeni səs.**
 Öyrədilib: "Do you like …?" U6 D2 (`unit6/lesson2.ts:102`); "Yes, I do. / No, I don't." U3 D7; "No, thanks." U6 D1 (`unit6/lesson1.ts:143`); "Yes, please." U6 D1-in izahında (`lesson1.ts:57`) və U6 D2 nümunə cavabında (`lesson2.ts:30`); milk U6 D2; "OK!", "Oh, OK!" Bölmə 3-dən işlənir.
 
 ### 4.6 Nümunə B — Bölmə 2, Dərs 2 (personaj dəqiqləşdirir)
 
-Situasiya: "Kursda Lamir nömrəni yazır." Rol kartında öyrənənin öz nömrəsi var: 055 219 03 88.
+Situasiya: "Kursda Lamir nömrəni yazır. Öz nömrəni de (istəsən, uydur)." Rol kartında nömrə yoxdur.
 
 | Addım | Kim | Nə deyilir |
 |---|---|---|
 | 1 | boy | "What's your phone number?" (var, u2d2_c10) |
-| 2 (qiymətli) | öyrənən | "It's 055 219 03 88." (kartdakı nömrə; rəqəm və ya söz) |
-| 3 | boy | "055 219 03 88? Is that right?" (var, u2d2_c12 review) |
+| 2 (qiymətli) | öyrənən | "It's" + öz nömrəsi (rəqəm və ya söz) |
+| 3 | boy | öyrənənin dediyi nömrə + "Is that right?" (var, u2d2_c12 review) |
 | 4 (qiymətli) | öyrənən | "Yes, that's right." (`confirmYes`, `packetAnswer.ts:52`) |
 | 5 (son) | boy | "Thanks!" (var) |
 
 - Burada şaxə yoxdur. Bu, "personaj dəqiqləşdirir" davranışının nümunəsidir.
-- Kartdan başqa nömrə deyilsə → "Situasiyaya uyğun deyil" ("Kartdakı nömrəni de"). Söhbət kanonik yolla davam edir.
+- Nömrə deyilməsə (məs. yalnız ad) → "Situasiyaya uyğun deyil" ("Nömrəni de"). Söhbət kanonik yolla davam edir.
 - Yalnız "Yes." → kifayət deyil (`packetAnswer.ts:51`).
 - Risk: rəqəmlərin səslə tanınması. Rəqəm ↔ söz normallaşdırması lazımdır.
 - **0 yeni səs.**
@@ -696,8 +696,14 @@ Olmur (dürüst):
 ## 9. Səs büdcəsi və yoxlamalar
 
 - Bu sənədin 4 nümunəsi (A, B, C, D): **0 yeni səs.**
-- Kataloqun təxmini: bütün kataloqda yeni şaxə sətirləri ~60 (təxmin, kataloq S3). Birinci mərhələdə ~20–60, bütün kataloqda ~150–250 yeni səs (təxmin, kataloq §10).
-- Bilinən lazımi sətirlər kataloq §6 cədvəlindədir. Dialoqa aid olanlar: strangerF "Sorry? Thirteen?" (u2d7b_c14, Düzəlt), friend "Here you go!" (u6d8_c07, Mini dialoq).
+- Xəritəyə görə bütün kataloqda cəmi 7 yeni səs sətri lazımdır, 9 tapşırıq işlədir (`SES_VE_VIZUAL_EHTIYACLAR.csv`):
+  - strangerM "I'm Murad. Nice to meet you!" (d3_c10, d3_p1)
+  - strangerF "No, I'm not." (u3d4_c09, u3d4_c12)
+  - strangerM "Hi! I'm Ali." (d2_p3)
+  - friend "This is my brother. His name is Elvin. This is his wife. Her name is Lala." (u4d3_drag)
+  - girl "Under the chair!" (u5d4_c10)
+  - girl "Where's my umbrella?" (u5d7_c09)
+  - friend "Hi! Do you have my pen?" (u6d1_c02)
 - Bölmə 5–6 üçün yeni sətir yüklənən paketə düşür, tətbiqə qoşulmur. Tətbiqin ölçüsü böyüməməlidir (layihə qaydası 16, səs ölçüsü).
 
 Yoxlamalar:
@@ -721,7 +727,7 @@ Yoxlamalar:
 | Xarici insanı mətnsiz başa düşür? | tərəf-müqabilin mətni növbədən sonra açılır; sirr yalnız səsdədir |
 | Özü söhbət başladır? | Sən başla, Sən başlat rejimləri |
 | Dialoqu davam etdirir? | şaxələr, əks sual |
-| Yanlış anlaşılmanı düzəldir? | Düzəlt, Düzəliş növbəsi, təmir |
+| Yanlış anlaşılmanı düzəldir? | təmir; Düzəlt və Düzəliş növbəsi kataloqda var, xəritədə işlənmir (0 tapşırıq) |
 | Eşitdiyindən istifadə edir? | Soruş və et-in hərəkəti |
 | Sözləri başqa situasiyada işlədir? | review adamı, yeri, faktı dəyişir; adsız tanışda sirr dəyişir |
 | Həftə və ay sonra xatırlayır? | təkrar intervalları olduğu kimi qalır (1/3/7/14/30) |

@@ -91,7 +91,7 @@ Brifin hədləri (8–10 tapşırıq: ≥4 ekran, ≥5 rejim; 5–7: ≥3, ≥4)
 **Pozuntular / zəif yerlər**
 - **U6 rejim azlığı.** U6-da 16 rejim var, S1.cavab bölmənin 24.1%-ni tutur. U6D1-də 7 tapşırıqdan 3-ü S1.cavabdır (`u6d1_c02`, `c06`, `c11`), gün cəmi 5 rejimdir. U6D2 də 5 rejimdir (`u6d2_c05`, `c09` S1.cavab).
   - Düzəliş: `u6d1_c11` → S1.ozun və ya S3.budaq (nəzakətli imtina üçün kiçik söhbət). `u6d2_c09` → S2.sec (zövqü soruş və seç). U6 D8-ə R1.detektiv əlavə etmək olar.
-- **İşlənməyən rejimlər.** `R1.detektiv` üçün namizəd D8-lərin R1.kime / R1.hara tapşırıqlarıdır. Ən az biri, məsələn U4 və ya U5-in D8-ində. `S1.duzelt` və `S3.duzelis` ya 1–2 tapşırığa verilməli, ya da kataloqdan çıxarılmalıdır (sual 1).
+- **İşlənməyən rejimlər.** `R1.detektiv` üçün namizəd D8-lərin R1.kime / R1.hara tapşırıqlarıdır. Ən az biri, məsələn U4 və ya U5-in D8-ində. `S1.duzelt` və `S3.duzelis` ya 1–2 tapşırığa verilməli, ya da kataloqdan çıxarılmalıdır (`ACIQ_SUALLAR_VE_QERARLAR.md` EKR-1).
 - **10%-dən çox rejimlər.** S1.cavab, W1.cavab, L1.tap. Hər birindən ~10–15 tapşırığı (təxmin) qonşu rejimə köçürmək olar: S1.cavab→S1.ozun/S1.sekil, W1.cavab→W1.sesli/W1.sekil, L1.tap→L1.hazirla/L1.qerar. Köçürmədə bacarıq dəyişmir.
 - **U2D3.** `a1_en_b2_d3b` üçün kataloqda artıq düzəliş yazılıb (2 dinləmə → Yaz və ya Oxu). Onu tətbiq etmək günü 9/18-dən aşağı salar.
 
@@ -302,7 +302,7 @@ Eyni dərsin pool-unda eyni rejim ≥3 dəfə: 0.
 | 4 | Eyni süjet + səs + rejim | u4d2b_c17, u4d3_c15 | S1.novbe / S1.sekil. |
 | 5 | Hissə sərhədində eyni rejim | u3d5b_c03, u4d4_c09 | u3d5b_c03 → L1.tap. u4d4_c09 → S1.novbe və ya S2.sec. |
 | 6 | U6 rejim azlığı | u6d1_c11, u6d2_c09 | S1.ozun / S3.budaq; S2.sec. |
-| 7 | İşlənməyən rejimlər | S1.duzelt, S3.duzelis, R1.detektiv | D8-lərə 1–2 tapşırıq ver və ya kataloqdan çıxar (sual 1). |
+| 7 | İşlənməyən rejimlər | S1.duzelt, S3.duzelis, R1.detektiv | D8-lərə 1–2 tapşırıq ver və ya kataloqdan çıxar (`ACIQ_SUALLAR_VE_QERARLAR.md` EKR-1). |
 | 8 | Rejim >10% | S1.cavab, W1.cavab, L1.tap | Hər birindən ~10–15 tapşırıq (təxmin) eyni ekranın başqa rejiminə keçsin. |
 | 9 | Gün > 40% bir ekran (hərf istisnası) | U2D3 (L1 9/18) | Kataloqun b2_d3b düzəlişi: 2 dinləmə → Yaz / Oxu. |
 | 10 | Yer zolağı | U3D2–D5 hostel (ən çox U3D4) | U3D4-də 3–4 situasiya başqa yerə keçsin. |

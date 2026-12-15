@@ -31,7 +31,7 @@ Hər qərar üçün qısa format: **sual → variantlar → tövsiyə (niyə) �
 
 ### T1. Danışıq yoxlanacaqmı? Proxy, tarif və büdcə  *(danışıq/proxy, pul)*
 - **Sual:** Speech proxy real istifadəyə çıxacaqmı? Kim quraşdırır, harada, hansı tariflə? Dərs ekranı bulud tanımasına qoşulsunmu?
-- **Fakt:** Proxy F0-dır: 1 paralel sorğu, saatda 20 sorğu (`server/speech-proxy/README.md:28`). Supabase girişi istəyir, yoxsa nəticə "Yoxlanmadı" olur (`cloudSpeech.ts:23`). Proxy olmasa, yoxlanmış danışıq ≈0 olur (kataloq §8). Sorğu sayı: dərsdə 199 (175 danışıq tapşırığı), imtahanda 29, pool-da 38. Bir hissədə ən çox 6 sorğu olur. Saatda 20-ni keçən dərs günü yoxdur.
+- **Fakt:** İki ayrı hədd var. (1) Proxy-nin öz limiti: 1 aktiv sorğu və hər istifadəçiyə saatda 20 sorğu (`server/speech-proxy/README.md:28`, `server.mjs:29–30`); limit bir prosesdədir, yenidən başlayanda sıfırlanır. (2) Azure tarifi F0-dır (pulsuz); README-yə görə F0-ın paralellik həddi çox istifadəçi üçün uyğun deyil (`README.md:28`). Supabase girişi istəyir, yoxsa nəticə "Yoxlanmadı" olur (`cloudSpeech.ts:23`). Proxy olmasa, yoxlanmış danışıq ≈0 olur (kataloq §8). Sorğu sayı: dərsdə 199 (175 danışıq tapşırığı), imtahanda 29, pool-da 38. Bir hissədə ən çox 6 sorğu olur. Saatda 20-ni keçən dərs günü yoxdur.
 - **Variantlar:** A) proxy yoxdur, danışıq yazılı yolla və ya "Yoxlanmadı" qalır. B) F0 yalnız pilot üçün. C) Ödənişli tarif istehsal üçün.
 - **Tövsiyə:** Pilot A ilə başlasın (Expo Go-da tanıyıcı yoxdur). B ayrıca dev build-də 2–3 nəfərlə yoxlansın. C haqqında qərar pilotdan sonra verilsin. **Niyə:** "əlavə pul yoxdur" şərti var (`AGILLI_OYRENIM.md:4`). Real sorğu yükünü isə yalnız pilot göstərəcək.
 - **Alt sual:** Köhnə 169 danışıq tapşırığı da bulud tanımasını işlətsinmi? Onlar da eyni saatlıq limiti yeyir. Tövsiyə: bəli, amma yalnız C seçiləndən sonra.
@@ -102,7 +102,7 @@ Hər qərar üçün qısa format: **sual → variantlar → tövsiyə (niyə) �
 ### T6. Yeni səslər: harada saxlanılsın və yazılsınmı? (Q14, AGENTS 16)  *(səs)*
 - **Fakt:** Xəritə cəmi **7 unikal yeni sətir** istəyir: U1 2, U3 1, U4 1, U5 2, U6 1, U2 0. Köhnə təxminlər ("50–80 sətir", "~20–60 sətir") artıq köhnəlib: əksər sətirlər mövcud səslərə köçürülüb. Bölmə 1–4 səsləri tətbiqin içindədir, qayda 16-ya görə tətbiq böyüməməlidir.
 - **Variantlar:** A) U1–4 üçün 4 sətir tətbiqə qoyulsun (sahibin razılığı ilə). B) Yüklənən səsə getsin (oflaynda TTS oxuyur). C) Yeni səs yazılmasın, sətir adsız adama keçsin.
-- **Tövsiyə:** Q14 = bəli (səs = kimlik). U1–4 üçün A, U5–6 üçün B (indiki kimi). **Niyə:** sətir azdır. U1-də başlanğıc öyrənən TTS səsi eşitməməlidir. Ölçü artımı ölçülməyib.
+- **Tövsiyə:** Q14 = bəli (səs = kimlik). U1–4 üçün A, U5–6 üçün B (indiki kimi). **Niyə:** sətir azdır. U1-də başlanğıc öyrənən TTS səsi eşitməməlidir. Ölçü (təxmin, orta fayl 22.3 KiB-ə görə, TEXNIKI §2): 7 sətrin hamısı ≈0.15 MB, U1–4-ün 4 sətri ≈0.09 MB; tətbiqdəki 42.0 MB-a nisbətən çox kiçikdir. Tətbiqə qoymaq qayda 16-dan istisnadır, ona görə sahibin razılığı lazımdır. Ölçü real fayllarla ölçülməyib.
 - **Alt sual:** `check-remote-audio.cjs`-in şərhi yenilənsin? B seçilsə, bəli.
 - **Bloklayır:** u4d3_drag, u5d7_c09, u6d1_c02 və U1/U3 sətirləri, İP səs addımı.
 - **Xəritədə indi:** Q14 = bəli (26 sətir).
@@ -116,7 +116,7 @@ Hər qərar üçün qısa format: **sual → variantlar → tövsiyə (niyə) �
 - **Bloklayır:** bütün İP sırası, maket → ChatGPT → "başla" dövrü.
 
 ### T8. Ekran payı qaydaları (Q3)  *(ekran qaydaları)*
-- **Fakt:** Kursda ekranlar: W1 24.2%, S1 23.9%, L1 23.9%, R1 20.5%, S2 3.9%, S3 3.6%. Hamısı ≤25%-dir. Rejimlərdən 3-ü 10%-i keçir: S1.cavab 11.9%, W1.cavab 11.7%, L1.tap 11.7%. Dərs günündə "ekran ≤30%" qaydası sərt hesabda 17 gündə pozulur. §7-dəki kimi yuxarı yuvarlaqlaşdırılsa (⌈30%⌉), 2 gün qalır: U1 D1 (W1 4/10) və U2 D3 (L1 9/18).
+- **Fakt:** Kursda ekranlar: W1 24.2%, S1 23.9%, L1 23.9%, R1 20.5%, S2 3.9%, S3 3.6%. Hamısı ≤25%-dir. Rejimlərdən 3-ü 10%-i keçir: S1.cavab 11.9%, W1.cavab 11.7%, L1.tap 11.7%. Dərs günündə "ekran ≤30%" qaydası sərt hesabda 17 gündə pozulur. DERS_YUKU (§6, F4) eyni rəqəmlərdən 16 sayır, çünki orada U2 D1–D7 hərf istisnası (50%) tətbiq olunur və U2 imtahanı da sayılır: 15 dərs + U2 imtahanı. Rəqəmlər eynidir, tərif fərqlidir. §7-dəki kimi yuxarı yuvarlaqlaşdırılsa (⌈30%⌉), 2 gün qalır: U1 D1 (W1 4/10) və U2 D3 (L1 9/18).
 - **Variantlar:** rejim həddi ≤8% / ≤10% / ≤12%. Gün qaydası sərt / ⌈30%⌉.
 - **Tövsiyə:** ekran ≤25%. Rejim ≤12% olsun (bu 3 rejim "əsas rejim"dir). Gün qaydası ⌈30%⌉ ilə. U1 D1 (T9) və U2 D3 (hərf və rəqəm istisnası) adlı istisna olsun. **Niyə:** 6 ekranla ≤20% riyazi olaraq mümkün deyil (kataloq §7). Bu 3 rejimi bölmək üçün 640 tapşırığın bir hissəsini yenidən paylamaq lazım gələrdi.
 - **Alt sual (Q4):** Danış 20%-i keçdiyi üçün "Şəkildən de" ayrıca 7-ci ekran olsunmu? Tövsiyə: xeyr, çünki S1.sekil cəmi 11 tapşırıqdır.
@@ -151,7 +151,7 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 ### 2.1 Kanon və hekayə
 | # | Sual | Variantlar | Tövsiyə və niyə | Bloklayır | ID / sənəd |
 |---|---|---|---|---|---|
-| KAN-1 | Kafedə qalan çətir kimindir? | İlora (1 yeni səs) / situasiya başqa günə keçsin | İlora + 1 səs. Səhnə kanonla uyğundur | 1 sətir | u5d7_c09, PERSONAJ K15 |
+| KAN-1 | Kafedə qalan çətir kimindir? | İlora (1 yeni səs) / situasiya başqa günə keçsin | Xəritədəki kimi: D7-də (u5d7_c09) kafedə **İloranın** çətirini sən tapmısan, girl səsi ilə 1 yeni sətir ("Where's my umbrella?", T6-dakı 7 sətrin biri). D8-də (u5d8_c03/c04) **ofisiant qız** sənin qırmızı çətirini qaytarır (mövcud strangerF səsi, Tessa yoxdur). Sənin çətirin hər tapşırıqda səhnə faktıdır, kanona yazılmır. PERSONAJ K15 ilə eynidir | 1 sətir | u5d7_c09, u5d8_c03, u5d8_c04, PERSONAJ K15 |
 | KAN-2 | U1-də Tessa görünsünmü (kanona görə Bölmə 4-dən gəlir)? | qalsın / adsız dosta keçsin | Adsız dosta keçsin | U1 maketi | d8_c04 (friend), K17 |
 | KAN-3 | Kanon faktı dinləmə hədəfi ola bilərmi? | bəli / xeyr | Bəli, əgər fakt T3-də təsdiqlənibsə | — | u6d8_c05, K18 |
 | KAN-4 | İlora harada işləyir və ya oxuyur? | təyin olunsun / kafe qalsın | Kafe qalsın (indi belədir) | u5 review-ları | verify/u5 |
@@ -160,8 +160,12 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 | KAN-7 | "Səs = kimlik" yalnız adı çəkilən sətirlərə aiddirmi? | bəli / hamısı | Bəli | Q14 sayı | K16 |
 | KAN-8 | Öyrənənin fakt kartı (içki, yemək, meyvə) olsunmu? | bəli / sonra | Sonra (Mərhələ B) | — | PERSONAJ |
 | KAN-9 | Kafe ssenarisi: brifin 9 addımı, yoxsa 6 addımlı M1? | 9 / 6 | 6 | M1 | PERSONAJ |
-| KAN-10 | Hekayə: öyrənən kafenin yeni dostudur, Bili tapşırıqlarda danışmır, adlar səsdə səslənsin? | təsdiq / dəyiş | Təsdiq | ssenari | unit None (7) |
-| KAN-11 | Dərsdə bir seçim hekayədə daşınsınmı (məs. fincan masada qalır)? | v1 / sonra | Sonra | — | unit None (10), (5) |
+| KAN-10 | Hekayə: öyrənən kafenin yeni dostudur, Bili tapşırıqlarda danışmır, adlar səsdə səslənsin? | təsdiq / dəyiş | Təsdiq | ssenari | kataloq mərhələsi (agent sualı 7) |
+| KAN-11 | Dərsdə bir seçim hekayədə daşınsınmı (məs. fincan masada qalır)? | v1 / sonra | Sonra | — | kataloq mərhələsi (agent sualı 10; `design_arch.json` sualı 5) |
+| KAN-12 | "Lala" iki adamdır: Elvinin həyat yoldaşı (u4d3_drag) və öyrənənin bacısı (u4d8_c07). PERSONAJ K3 | Lala ikiqat qalsın / öyrənənin bacısının adı dəyişsin | Dəyişsin. u4d8_c07-də adı öyrənən özü deyir (S1.novbe), ad yalnız ad kartında və qəbul olunan cavablardadır: yeni səs lazım deyil. Eşidilən sətirdə Lamirin qardaşı Kamal-dır (mövcud boy səsi) | u4d8_c07 mətni | u4d3_drag, u4d8_c07, PERSONAJ K3 |
+| KAN-13 | İloranın fincanı qırmızı, yoxsa mavi? PERSONAJ K10 | qırmızı / mavi | Qırmızı (u5d8_c05). Pool sətri (girl "My cup is blue.") sahiblik yox, rəng kimi yazılsın | pool mətni | u5d8_c05, b5_d5_p3, PERSONAJ K10 |
+| KAN-14 | Lamirin fincanı qırmızı, yoxsa ağ? PERSONAJ K11 | qırmızı / ağ | Ağ. Xəritədə qırmızı fincan u5d5_c07 review-da artıq öyrənənindir, Lamirin fincanı yalnız u5d8_c05 review-da var ("My cup is white."). Qalır yalnız təsdiq | — | u5d5_c07 review, u5d8_c05 review, PERSONAJ K11 |
+| KAN-15 | İlora çay, yoxsa qəhvə sevir? PERSONAJ K13 | çay / qəhvə / ikisi də | Çay da, qəhvə də sevir, ən çox çay (u6d7_c08: "Tea! 🍵"). Xəritədə u6d2_c07 review-u şəkər haqqındadır, u6d2_c03-də çay sevən İloranın qonşusudur: "sevmir" sətri qalmayıb. Qalan sətirlər check-canon ilə yoxlansın | — | u6d2_c03, u6d2_c07 review, u6d7_c08, PERSONAJ K13 |
 
 ### 2.2 Səs
 | # | Sual | Variantlar | Tövsiyə və niyə | Bloklayır | ID / sənəd |
@@ -178,7 +182,8 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 | EKR-1 | 3 rejim heç işlənmir: S1.duzelt, S3.duzelis, R1.detektiv | kataloqda qalsın / çıxsın (30 rejim) | Kataloqda "ehtiyat" kimi qalsın, sayda 30 göstərilsin. 30 brifin 30–40 aralığına düşür | kataloq §4, check-variety | ders_yuku_proxy.json |
 | EKR-2 | Mini dialoq 23-dür (U1 6, U2 4, U3 4, U4 2, U5 3, U6 4), brif 24–32 istəyir | qəbul / S1 → S3 | Qəbul. Daha çox S3 hissə yükünü və proxy sorğularını artırır | — | BACARIQ §10 |
 | EKR-3 | Mini dialoqda neçə qiymətli növbə? | 2 / 3 | 2 (proxy limiti, vaxt) | S3 maketi | DIALOQ sual 1; u5d8_c06 indi 3-dür |
-| EKR-4 | Dərs günü qaydası pozulur: U5 D7 və U6 D7-də müstəqil danışıq 1-dir. U1 D1, U2 D3 və U6 D2-də oxu yoxdur | istisna / düzəliş | Aşağıdakı iki sətrə bax. U1 D1 = T9, U2 D3 = hərf istisnası | check-variety | ders_yuku.json f1 |
+| EKR-4 | Dərs günü qaydası pozulur: U5 D7 və U6 D7-də müstəqil danışıq 1-dir. U1 D1, U2 D3 və U6 D2-də oxu yoxdur | istisna / düzəliş | Aşağıdakı üç sətrə bax. U1 D1 = T9, U2 D3 = hərf istisnası | check-variety | ders_yuku.json f1 |
+| EKR-4c | U5 D7: u5d7_c07 W1.sesli → S1.ozun? | keçir / saxla | Keçir (DERS_YUKU §9, düzəliş 1). Tessa zəng edir, öyrənən öz yerini sərbəst deyir. Şəkil yeri göstərmir, öyrədilmiş istənilən yer qəbul olunur. İndiki situasiya ("şəkildə ofis") cavabı əvvəlcədən verir (AGENTS 21). Danışıq 1 → 2; U5 danışıq 34 → 35 (hədəf 32), yazı 26 → 25. Yazılı əkiz qalır | — | u5d7_c07 |
 | EKR-4a | U6 D7: u6d7_c11 → S1.ozun? | qaldır / saxla | Saxla. Köhnədə bu gündə danışıq 0 idi. Qaldırılsa, U6 danışıq 29 olur (hədəf 25) | — | u6d7_c11 |
 | EKR-4b | U6 D2: u6d2_c08 → R1? | keçir / saxla | Saxla. Keçsə, 4 bacarıq tamamlanır, amma U6 dinləmə 16-dan 15-ə düşür (hədəf 18) | — | u6d2_c08 |
 | EKR-5 | Dərs hissəsi üçün 8 dəq sərt həddirmi? U1 D1 8.25, U1 D4 8.17, U1 D5 8.25, U2 D8 8.42 dəq (təxmin) | sərt / yumşaq | Yumşaq. U1 D4 pilotunda telefonda ölçülsün | pilot | DERS_YUKU |
@@ -197,7 +202,7 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 | # | Sual | Variantlar | Tövsiyə və niyə | Bloklayır | ID / sənəd |
 |---|---|---|---|---|---|
 | DAN-1 | "Növbə sənindir": fərqli cümlə eşidib cavab vermək müstəqil sayılsınmı? (Q7) | müstəqil / Köməklə | Müstəqil (xəritə belədir) | S1.novbe | Q7 (27 sətir) |
-| DAN-2 | Düzgün, amma hədəfdən kənar cavab ("Milk?", "On the chair.") | düz + ipucu / Səhv | Düz + "Başqa yol" kartı (brif §9) | intent | DIALOQ, unit None (2) |
+| DAN-2 | Düzgün, amma hədəfdən kənar cavab ("Milk?", "On the chair.") | düz + ipucu / Səhv | Düz + "Başqa yol" kartı (brif §9) | intent | DIALOQ, kataloq mərhələsi (`design_dialogue.json` sualı 2) |
 | DAN-3 | Siyahıda olmayan söz düzgün quruluşla yazılıb (məs. başqa şəhər) | Səhv / neytral "Bu sözü hələ tanımıram" | Neytral | intent | DIALOQ |
 | DAN-4 | Təmir ("Sorry? Again, please.") Mini dialoqdan kənarda da pulsuz olsunmu? again = normal sürət, slowly = 0.75? | bəli / xeyr | Bəli | intent | DIALOQ |
 | DAN-5 | Səs tanınıb, amma qaydaya uyğun deyil. Əvvəl tərəf-müqabil "Sorry?" desin, sonra "Yoxlanmadı" açılsın? (U1 D7-dən sonra) | bəli / xeyr | Bəli | — | DIALOQ |
@@ -206,7 +211,7 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 | DAN-8 | Qısa forma udulur ("I full." eşidilir) | Səhv / Yoxlanmadı | Yoxlanmadı (səs tanıma etibarlı deyil) | spokenSafe siyahısı | TELEFFUZ |
 | DAN-9 | İmtahanda danışığa yazılı cavab faizə sayılsın? (Q11) | bəli (indiki kod) / xeyr | Bəli, çünki `examScore` indi belədir | — | Q11 (14 sətir) |
 | DAN-10 | Bacarıq yoxlamasında danışığa yazılı cavab yazı kimi qeyd olunsun? (Q17) | danışıq (indi) / yazı | Yazı (dürüst) | `DesignLesson.tsx:609–610` | Q17 |
-| DAN-11 | Mini dialoqda bir növbə yazılıbsa, tapşırıq yazı kimi qeyd olunsun? | bəli / xeyr | Bəli | — | unit None |
+| DAN-11 | Mini dialoqda bir növbə yazılıbsa, tapşırıq yazı kimi qeyd olunsun? | bəli / xeyr | Bəli | — | kataloq mərhələsi (8 ekranlı dizayn agentinin sualı 2) |
 | DAN-12 | Soruş və et-də hərəkət səhvi yalnız məşq olsun ("Yenidən dinlə"), bal/XP-yə toxunmayan yerli qeyddə saxlansın? | bəli / xeyr | Bəli | — | PILOT, G1 |
 | DAN-13 | "Nəticə anı" üçün "zəif cihaz" meyarı | RAM / FPS / ayar | Ayarlarda keçid + avtomatik söndürmə | — | mexanika §4.1 |
 
@@ -250,7 +255,7 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 | YAD-17 | Zəif bacarıq düz faizinə görə də seçilsin (son 30, ən az 10, təxmin)? | Bəli, danışıqsız | ADAPTIV 3 |
 | YAD-18 | Təkrar kartında səbəb çipi ("Səhvlərinə görə seçilib" və s.) | Bəli | ADAPTIV 5 |
 | YAD-19 | `check-adaptive.cjs` ayrıca olsun, yoxsa `check-smart-review.cjs`-ə əlavə olunsun? | Ayrıca | ADAPTIV 6 |
-| YAD-20 | Təkrar versiyalarında kanal növbələşsin (danış ↔ yaz)? | T2 = A ilə bəli | unit None (11) |
+| YAD-20 | Təkrar versiyalarında kanal növbələşsin (danış ↔ yaz)? | T2 = A ilə bəli | kataloq mərhələsi (`design_pedagogy.json` sualı 11) |
 
 ### 2.7 Pilot
 | # | Sual | Tövsiyə | Sənəd |
@@ -259,7 +264,7 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 | PIL-2 | U6 tapşırıqlarını Bölmə 6-ya çatmış 2–3 nəfərlə yoxlamaq kifayətdirmi? | Bəli | PILOT 5 |
 | PIL-3 | Yumşaq siqnalların hədləri (§8.2, təxmin) uyğundurmu? | Pilotda yoxlansın | PILOT 9 |
 | PIL-4 | Əvvəl köhnə u6d4_c08 pilotu telefonda yoxlansın ki, müqayisə olsun? | Bəli | PILOT 11 |
-| PIL-5 | Hansı telefonlar: Android, iPhone, 360×640? (sürət 0.75/1.25, mikrofon icazəsi, klaviatura) | Ən az 1 zəif Android + 1 iPhone | TELEFFUZ, unit None |
+| PIL-5 | Hansı telefonlar: Android, iPhone, 360×640? (sürət 0.75/1.25, mikrofon icazəsi, klaviatura) | Ən az 1 zəif Android + 1 iPhone | TELEFFUZ, kataloq mərhələsi (`design_dialogue.json`, son qeyd) |
 
 ### 2.8 Texniki
 | # | Sual | Tövsiyə | Sənəd |
@@ -267,9 +272,9 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 | TEX-1 | `expo-updates` yoxdur, açar "OTA ilə" gələ bilməz. Paket əlavə olunsun (AGENTS 3)? | Pilot üçün lazım deyil, istehsaldan əvvəl qərar | TEXNIKI 8 |
 | TEX-2 | Kodda rejim adı: ingiliscə mexanika id-si (S1.reply), yoxsa xəritədəki slug (S1.cavab)? | Bir ad: mexanika id-si + xəritə üçün çevirmə cədvəli | TEXNIKI 12 |
 | TEX-3 | Yeni ekranın V2 review-u yoxdursa, kod köhnəni göstərə bilmir (`designLesson.ts:99–103`) | Hər override öz review-unu gətirsin | TEXNIKI 5 |
-| TEX-4 | Override 1:1 olsun, yoxsa 2–3 ID bir Mini dialoqda birləşsin (məs. d8_c10–c12)? | 1:1 (ID-lər və irəliləmə saxlanır) | unit None (8) |
+| TEX-4 | Override 1:1 olsun, yoxsa 2–3 ID bir Mini dialoqda birləşsin (məs. d8_c10–c12)? | 1:1 (ID-lər və irəliləmə saxlanır) | kataloq mərhələsi (`design_dialogue.json` sualı 8) |
 | TEX-5 | Override məzmununu və yeni yoxlama skriptlərini kim yazır? | Məzmun: maket/yoxlama tərəfi. Kod: kod tərəfi | TEXNIKI 10 |
-| TEX-6 | Öyrənənin adı və seçimləri yalnız telefonda saxlansın (Supabase yox)? Açıq razılıq ekranı lazımdır? | Yalnız telefonda, qısa razılıq mətni ilə | unit None (7, 10) |
+| TEX-6 | Öyrənənin adı və seçimləri yalnız telefonda saxlansın (Supabase yox)? Açıq razılıq ekranı lazımdır? | Yalnız telefonda, qısa razılıq mətni ilə | kataloq mərhələsi (`design_arch.json` sualı 7; `design_dialogue.json` sualı 10); PERSONAJ §4.2 |
 
 ### 2.9 Pul
 | # | Sual | Tövsiyə |
@@ -288,11 +293,12 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 | Ad: "Bir hissə qaldı" / "Fikrin aydındır" | Mexanika §1.2: partial = "Fikrin aydındır"; DIALOQ: missing = "Bir hissə qaldı" |
 | S4 Azərbaycanca → ingiliscə tərcümə çıxsın? | Kataloq §2: tərcümə yoxdur, S4 Ötür / Xəbər çatdır rejiminə çevrilib |
 | R3 vaxt sözləri təxirə salınsın? | Kataloq §2, §4: vaxt hissəsi təxirə salınıb |
-| u6d5_c08 hansı rejim? U6 xəritəsi yoxdur | Xəritə: L1.hazirla, `check.cjs u6` 0 xəta (verify/u6.md) |
+| u6d5_c08 hansı rejim? U6 xəritəsi yoxdur (PILOT sualı) | Həll olunub. Xəritə: L1.hazirla, `check.cjs u6` 0 xəta (verify/u6.md) |
 | u6d2_c07 review-undakı "Do you like sugar?" səsi | Xəritədə review yalnız mövcud səslərlə yazılıb, yeni səs 0 |
 | İloranın qırmızı çantası (u5d5_c09) | verify/u5.md: çətirə qaytarılıb |
 | Lamirin "I'm Russian." review sətri | verify/u3.md: adsız qadına keçib |
 | Lamirin ikinci nömrəsi (u2x_c16, u2d8_c14) | verify/u2.md: adsız tələbə ilə əvəzlənib |
+| "Elvin" iki adamdır: öyrənənin qardaşı (PERSONAJ K2) | Xəritə: u4d3_c05-də öyrənənin qardaşı **Murad**-dır (yazı tapşırığı, yeni səs 0) |
 | u2d6_c13 üçün yeni səs | verify/u2.md: R1-ə keçib, səs 0 |
 | "U1 üçün 50–80 yeni sətir" və "~20–60 sətir" təxminləri | Xəritə: cəmi 7 unikal sətir (T6) |
 | Danışıq payı 45%, yoxsa ≤40%? | Ən yüksək pay U1-də 36.0%-dir (T5) |

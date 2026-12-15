@@ -181,12 +181,12 @@ Hər hissənin sayı Əlavədəki "Hissələr" cədvəlindədir.
 |---|---|---|
 | F1: dərsdə ≥2 müstəqil danışıq (`S1.novbe` sayılmır) | **U5 D7** (1), **U6 D7** (1) | U6 D7-də danışıq 0 idi |
 | Dərsdə 4 bacarığın hamısı (kataloq §8) | **U1 D1** (3), **U2 D3** (3, oxu yoxdur), **U6 D2** (3, oxu yoxdur) | U1 D2, U1 D6, U3 D4, U6 D7 (hər biri 3) |
-| F4: ekran dərsdə ≤30% (sərt hesab) | 16 dərs | — |
+| F4: ekran dərsdə ≤30% (sərt hesab) | **17 dərs** (hamısına 30%): U1 D1, D2, D4; U2 D3, D6, D8; U3 D2; U4 D3, D5, D6, D8; U5 D7; U6 D1, D2, D4, D6, D7. Üstəlik U2 imtahanı (L1 5/15). U2 D1–D7 hərf istisnası (50%) ilə: 15 dərs + U2 imtahanı = **16** (skriptin sayı; U2 D3 və U2 D6 düşür) | — |
 | F4: §7 yuvarlaqlaşdırması ilə (⌈30%⌉; U2 D1–D7-də L1 üçün 50/40%) | **U1 D1** (W1 4, S1 4 / 10; U1 D1 istisnası, sual 12), **U2 D3** (L1 9/18; hər hissə ayrıca 3/6-dır) | — |
 | F2: Qaralama ≤1, Düzəlt ≤1 | 0 | — |
 | G1–G5 (Detektiv, Ötür U3 D5-dən, Başa düşmədim U1 D7-dən, Son qərar U2-dən, U1–U2-də qaralama yoxdur), imtahan qadağaları | 0 | — |
 
-Sərt 30% hesabında 16 pozuntu çıxır. Bunun səbəbi var: §7 cədvəli 7–9 tapşırıqlı hissədə bir ekrana 3 icazə verir, bu da 33–43% edir. F4-ün özü də xəbərdarlıqdır (Ş). Ona görə F4-ü §7 cədvəli ilə eyni yuvarlaqlaşdırmaq lazımdır (sual 3).
+Sərt 30% hesabında 17 dərs pozur (hərf istisnası ilə 16: 15 dərs + U2 imtahanı). Bunun səbəbi var: §7 cədvəli 7–9 tapşırıqlı hissədə bir ekrana 3 icazə verir, bu da 33–43% edir. F4-ün özü də xəbərdarlıqdır (Ş). Ona görə F4-ü §7 cədvəli ilə eyni yuvarlaqlaşdırmaq lazımdır (sual 3).
 
 ### Yeni mexanika yükü
 
@@ -239,13 +239,17 @@ Risklər (sayı hesablanmayıb, çünki istifadəçi davranışından asılıdı
 
 | Dərs | Yeni vizuallı tapşırıq | Şəkil/səhnə (təxmin) | Kod | Bunun pool-dan gələni |
 |---|---|---|---|---|
-| U5 D3 | 17 | 11 | İmtahanlarda 9–10 yeni şəkil var (U4–U6) | Dərsdəki eyni səhnəni götürün: `u6x_c15` kafe piştaxtası → `u6d5_c08`-in səhnəsi, `u6x_c06` bazar → `u6d3_c03`-ün səhnəsi. `u5x_c11` qatar səhnəsi `b6_d1_p2` ilə birdir, bir dəfə çəkilsin. Yeni art yalnız dərsdə yaransın. | İmtahan art-ı azalır (say: təxmin, birləşdirmədən sonra) | — |
-| 12 | 4 |
+| U5 D3 | 17 | 11 | 6 | 4 |
+| U3 D3 | 20 | 10 | 10 | 2 |
+| U5 D4 | 18 | 10 | 8 | 4 |
+| U5 imtahan | 13 | 10 | 3 | 0 |
+| U4 D2 | 21 | 9 | 12 | 4 |
 | U4 imtahan | 12 | 9 | 3 | 0 |
 | U6 imtahan | 12 | 9 | 3 | 0 |
 | U4 D8 | 12 | 8 | 4 | 2 |
 | U3 D2 | 22 | 7 | 15 | 4 |
 | U4 D3 | 10 | 7 | 3 | 2 |
+| U4 D6 | 13 | 7 | 6 | 3 |
 
 İmtahanlar 9–10 yeni şəkil istəyir. Halbuki imtahan yeni heç nə öyrətmir, ona görə dərsin səhnələrini təkrar işlədə bilər.
 
@@ -257,7 +261,7 @@ Risklər (sayı hesablanmayıb, çünki istifadəçi davranışından asılıdı
 
 | # | Problem | ID və düzəliş | Sonra | Qiymət (balansa təsiri) |
 |---|---|---|---|---|
-| 1 | U5 D7-də müstəqil danışıq 1-dir | `u5d7_c07` W1.sesli → **S1.ozun**: Tessa zəng edir, işdə olduğunu deyirsən. Yazılı əkiz qalır. | Danışıq 2, vaxt 6,9 → 6,5 dəq, proxy 1 → 2 | U5 yazı 26 → 25 (hədəf 25), danışıq 34 → 35 (hədəf 32) |
+| 1 | U5 D7-də müstəqil danışıq 1-dir | `u5d7_c07` W1.sesli → **S1.ozun**, sərbəst cavabla: Tessa zəng edir (“Hi! I'm at the cafe. Where are you?”), sən öz yerini deyirsən. Şəkil yeri göstərmir (ofis şəkli çıxır). Öyrədilmiş istənilən yer qəbul olunur: I'm at work. / I'm at home. / I'm at the cafe. Səbəb: indiki situasiya “Sən işdəsən (şəkildə ofis)” cavabı əvvəlcədən verir (AGENTS 21), danışıqda bu olmamalıdır. Yazılı əkiz qalır. | Danışıq 2, vaxt 6,9 → 6,5 dəq, proxy 1 → 2 | U5 yazı 26 → 25 (hədəf 25), danışıq 34 → 35 (hədəf 32) |
 | 2 | U6 D7-də müstəqil danışıq 1-dir | `u6d7_c11` W1.cavab → **S1.ozun**: İlora gec saatda zəng edir. | Danışıq 2, vaxt 6,4 → 6,0, proxy 1 → 2 | U6 yazı 19 → 18 (hədəf 17), danışıq 28 → 29 (hədəf 25, artıq yuxarıdır). Alternativ: 1-i saxlamaq (köhnədə 0 idi). Qərar sizindir. |
 | 3 | U2 D3-də oxu yoxdur | `u2d3b_c03` S1.novbe → **R1.kime** (köhnə tapşırıq oxu idi, `match`) | Dərsdə 4 bacarıq, `b2_d3b`-də L1 3/6 (hərf istisnası) | U2 oxu +1, danışıq −1 (ikisi də hədəfə yaxınlaşır: 27 və 32) |
 | 4 | U6 D2-də oxu yoxdur | `u6d2_c08` L1.kime → **R1.kime** (köhnə tapşırıq oxu idi) | 4 bacarıq, L1 2/6 → 1/6 | U6 oxu 16 → 17 (hədəf 19), dinləmə 16 → 15 (hədəf 18). Dinləmə azalır. Qərar sizindir. |
@@ -265,7 +269,7 @@ Risklər (sayı hesablanmayıb, çünki istifadəçi davranışından asılıdı
 | 6 | U1 D1, D4, D5 8,2–8,3 dəq | Dəyişiklik yoxdur. U1 D4 pilotunda vaxtı ölçün. 8 dəqiqədən çox çıxarsa, əvvəlcə ən uzun tapşırığa baxın: S3 `d4_c12`, `d5_c12`, `d1_c11b` (75 san, təxmin). | — | — |
 | 7 | U1 D1: 7 yeni rejim, 4 ekran, oxu yoxdur | Yalnız sual 12 "bəli" olarsa: `d1_c07b` L1.qeyd → **W1.sesli** (köhnə tapşırıq `write` idi). | 3 ekran, 6 yeni rejim. Amma vaxt 8,3 → 8,6 olur və bacarıq 3 → 2 düşür (dinləmə gedir). | U1 dinləmə 17 → 16 (hədəf 20). Ona görə tövsiyə etmirəm, sual 12-dən sonra baxın. |
 | 8 | U2 D3-də L1 9/18 (dərs üzrə) | Hər hissə hərf istisnası daxilindədir. Dərs həddini §7 hissə həddinə bağlayın (sual 3). Dəyişiklik lazım deyil. | — | — |
-| 9 | F4 sərt hesabda 16 pozuntu verir | `check-variety` F4-ü ⌈30%⌉ ilə hesablasın (§7 cədvəli kimi). | 2 qalır: U1 D1 (istisna) və U2 D3 (#8) | — |
+| 9 | F4 sərt hesabda 17 dərs pozur (hərf istisnası ilə 16) | `check-variety` F4-ü ⌈30%⌉ ilə hesablasın (§7 cədvəli kimi). | 2 qalır: U1 D1 (istisna) və U2 D3 (#8) | — |
 | 10 | İmtahanlar 8,3–9,3 dəq | İmtahan həddi ≤10 dəq (təxmin) olsun. | 6 imtahanın hamısı həddə düşür | — |
 | 11 | İmtahanlarda 9–10 yeni şəkil var (U4–U6) | Məs. `u5x_c11` qatar səhnəsi, `u6x_c10`/`u6x_c15` kafe vitrini/piştaxta: bunlar dərsdəki eyni səhnələrdən götürülsün. Yeni art yalnız dərsdə yaransın. | İmtahan art-ı ≈0-a yaxın (təxmin) | — |
 | 12 | 609 vizual təsvir birləşdirilməyib | Eyni panel və səhnələri bir ada salın (məs. "Özünü dinlə paneli", "give lövhəsi", "növbə göstəricisi"). | Real art siyahısı çıxır | — |
