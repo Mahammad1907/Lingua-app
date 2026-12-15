@@ -63,6 +63,12 @@ const SPOKEN_ID = {
   strangerF_1a6822cfae: 'Hello. Do you speak, Azerbaijani?',
   strangerF_a4976be93a: "A little! I'm Turkish.",
   boy_de785c4ffe: 'B, A, K, U, nine, at mail dot com.',
+  // The narrator's takes of the same chips (16 Dec 2026, Söhbəti sırala tray).
+  narrator_e8517e7fd9: 'B, A, K, U, nine, at mail dot com.',
+  narrator_85e8b0cb99: 'I, S, T, A, N, B, U, L.',
+  narrator_ad20c12c2d: "What's her job.",
+  narrator_0c64a09f45: 'Hello. Do you speak, Azerbaijani?',
+  narrator_7fb8470190: "A little! I'm Turkish.",
 };
 const SPOKEN = {
   E: 'Ee.', 'S.': 'Ess.', T: 'Tee.', N: 'En.', M: 'Em.', D: 'Dee.', 'E, I': 'Ee, eye.', 'E, I.': 'Ee, eye.',
@@ -142,6 +148,9 @@ function task(t, src, quiet, order) {
   if (t.type === 'write') for (const w of t.tiles || []) if (!/^[.,!?]+$/.test(w)) add(n, w, src);
   if (t.type === 'match' && t.mode === 'reply') for (const r of t.rows || []) add(n, r.az, src);
   if (t.type === 'match') for (const r of t.rows || []) if (!r.from || r.from === 'me') add(n, r.en, src);
+  // “Söhbəti sırala” tray chips: the narrator reads them (OrderBoard onSayN, silent in exams; an Azerbaijani “(…)” note
+  // is not read). 16 Dec 2026, owner: record them instead of the robot voice.
+  if (t.type === 'match' && t.mode === 'order' && !quiet) for (const x of [...(t.rows || []).map(r => r.az), ...(t.extra || [])]) if (x) add(n, x.replace(/\s*\([^)]*\)/g, ''), src);
   for (const v of t.variants || []) add(n, v.explain?.example, src);
 }
 
