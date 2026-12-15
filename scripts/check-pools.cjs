@@ -23,7 +23,7 @@ const norm = t => (t || '').replace(/[’‘]/g, "'").toLowerCase().replace(/[^a
 const has = (big, small) => norm(big).includes(norm(small));
 
 const MALE = ['Ali', 'Elvin', 'Rauf', 'Tom', 'Tomas', 'Sattar', 'Guliyev', 'Hasanov'];
-const FEMALE = ['Aysel', 'Leyla', 'Lala', 'Nino', 'Anna', 'Hasanova', 'Aliyeva'];
+const FEMALE = ['Aysel', 'Leyla', 'Lala', 'Lina', 'Nino', 'Anna', 'Hasanova', 'Aliyeva'];
 // Country / nationality words and their Azerbaijani forms (a rule may name a distractor shown in Azerbaijani).
 const PLACES = { Turkey: 'Türkiyə', Georgia: 'Gürcüstan', Russia: 'Rusiya', Iran: 'İran', UK: 'Britaniya', England: 'İngiltərə', USA: 'ABŞ',
   Germany: 'Almaniya', France: 'Fransa', Azerbaijan: 'Azərbaycan', Turkish: 'türk', Russian: 'rus', Georgian: 'gürcü', English: 'ingilis',

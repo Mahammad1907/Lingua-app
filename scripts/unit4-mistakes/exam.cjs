@@ -19,9 +19,9 @@ module.exports = (rejects, find, rejectsField) => {
   rejects('u4x_c13', 'This is mother.');
   rejects('u4x_c13', 'This are my mother.');
   rejects('u4x_c13', 'This is your mother.');
-  rejectsField('u4x_c11', 'u4x_c11a', "She's name is Lala.");
-  rejectsField('u4x_c11', 'u4x_c11a', 'His name is Lala.');
-  rejectsField('u4x_c11', 'u4x_c11a', 'Her name Lala.');
+  rejectsField('u4x_c11', 'u4x_c11a', "She's name is Lina.");
+  rejectsField('u4x_c11', 'u4x_c11a', 'His name is Lina.');
+  rejectsField('u4x_c11', 'u4x_c11a', 'Her name Lina.');
   rejectsField('u4x_c11', 'u4x_c11b', "She's student.");
   rejectsField('u4x_c11', 'u4x_c11b', "She's an student.");
   rejectsField('u4x_c11', 'u4x_c11b', "He's a student.");

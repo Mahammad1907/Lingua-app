@@ -5208,10 +5208,10 @@
    ]
   },
   {
-   "id": "girl_269bf002c6",
+   "id": "girl_3cb7a4741a",
    "role": "girl",
-   "text": "This is my sister. Her name is Lala.",
-   "say": "This is my sister. Her name is Lala.",
+   "text": "This is my sister. Her name is Lina.",
+   "say": "This is my sister. Her name is Lina.",
    "sources": [
     "a1_en_b4_d8/u4d8_c07"
    ]
@@ -19443,10 +19443,10 @@
    ]
   },
   {
-   "id": "narrator_7c941ad3bb",
+   "id": "narrator_59b5a9c72b",
    "role": "narrator",
-   "text": "This is my friend. Her name is Lala.",
-   "say": "This is my friend. Her name is Lala.",
+   "text": "This is my friend. Her name is Lina.",
+   "say": "This is my friend. Her name is Lina.",
    "sources": [
     "a1_en_b4_d8/b4_d8_p1"
    ]
@@ -19551,10 +19551,10 @@
    ]
   },
   {
-   "id": "narrator_7f6ba6c2e0",
+   "id": "narrator_12e186f0fb",
    "role": "narrator",
-   "text": "This is my sister. Her name is Lala.",
-   "say": "This is my sister. Her name is Lala.",
+   "text": "This is my sister. Her name is Lina.",
+   "say": "This is my sister. Her name is Lina.",
    "sources": [
     "a1_en_b4_d8/u4d8_c02",
     "a1_en_b4_d8/b4_d8_p1",
@@ -19571,10 +19571,10 @@
    ]
   },
   {
-   "id": "narrator_647b147981",
+   "id": "narrator_959c7cd578",
    "role": "narrator",
-   "text": "This is my sister. His name is Lala.",
-   "say": "This is my sister. His name is Lala.",
+   "text": "This is my sister. His name is Lina.",
+   "say": "This is my sister. His name is Lina.",
    "sources": [
     "a1_en_b4_d8/b4_d8_p1"
    ]

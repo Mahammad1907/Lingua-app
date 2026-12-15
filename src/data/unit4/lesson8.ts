@@ -36,7 +36,7 @@ export const lesson8: DesignLesson = {
       phrases: [
         { en: 'Hi! How are you?', az: 'Salam! Necəsən?' },
         { en: "Who's this?", az: 'Bu kimdir?' },
-        { en: 'This is my sister. Her name is Lala.', az: 'Bu mənim bacımdır. Adı Laladır.' },
+        { en: 'This is my sister. Her name is Lina.', az: 'Bu mənim bacımdır. Adı Linadır.' },
         { en: 'How old is she?', az: 'O neçə yaşındadır?' },
         { en: "She's a doctor.", az: 'O həkimdir.' },
       ],
@@ -100,11 +100,11 @@ export const lesson8: DesignLesson = {
     },
     {
       type: 'choice', id: 'u4d8_c07', number: 7, title: 'Sözü tamamla', why: 'Qız haqqında “onun adı” — Her name.', hint: 'Şəkildə qız var: adı kimin adıdır?',
-      prompt: 'Sən {f:dat} bacının şəklini göstərirsən və adını deyirsən.\nHansı söz çatmır?', gap: { speaker: 'G', before: 'This is my sister.', after: 'name is Lala.' },
+      prompt: 'Sən {f:dat} bacının şəklini göstərirsən və adını deyirsən.\nHansı söz çatmır?', gap: { speaker: 'G', before: 'This is my sister.', after: 'name is Lina.' },
       options: ['Her', 'His', 'She'], answer: 'Her',
       variants: [
-        pick('His', 'His oğlan üçündür, şəkildə qız var.', ex('Her', 'Azərbaycancada “onun” birdir; qız üçün Her, oğlan üçün His deyilir.', 'Her name is Lala. — qız; His name is Kamal. — oğlan.', 'This is my sister.')),
-        pick('She', 'She “o” deməkdir; adı demək üçün “onun” lazımdır.', ex('Her', 'Adı demək üçün “onun” sözü lazımdır: Her name.', 'Her name is Lala. — düzdür; She name is Lala. — olmur.', 'This is my sister.')),
+        pick('His', 'His oğlan üçündür, şəkildə qız var.', ex('Her', 'Azərbaycancada “onun” birdir; qız üçün Her, oğlan üçün His deyilir.', 'Her name is Lina. — qız; His name is Kamal. — oğlan.', 'This is my sister.')),
+        pick('She', 'She “o” deməkdir; adı demək üçün “onun” lazımdır.', ex('Her', 'Adı demək üçün “onun” sözü lazımdır: Her name.', 'Her name is Lina. — düzdür; She name is Lina. — olmur.', 'This is my sister.')),
       ],
       review: {
         title: 'Sözü tamamla', why: 'Oğlan haqqında “onun adı” — His name.', hint: 'Şəkildə oğlan var: adı kimin adıdır?',
@@ -112,7 +112,7 @@ export const lesson8: DesignLesson = {
         options: ['His', 'He', 'Her'], answer: 'His',
         variants: [
           pick('He', 'He “o” deməkdir; adı demək üçün “onun” lazımdır.', ex('His', 'Adı demək üçün “onun” sözü lazımdır: His name.', 'His name is Kamal. — düzdür; He name is Kamal. — olmur.', 'This is my brother.')),
-          pick('Her', 'Her qız üçündür, şəkildə oğlan var.', ex('His', 'Azərbaycancada “onun” birdir; oğlan üçün His, qız üçün Her deyilir.', 'His name is Kamal. — oğlan; Her name is Lala. — qız.', 'This is my brother.')),
+          pick('Her', 'Her qız üçündür, şəkildə oğlan var.', ex('His', 'Azərbaycancada “onun” birdir; oğlan üçün His, qız üçün Her deyilir.', 'His name is Kamal. — oğlan; Her name is Lina. — qız.', 'This is my brother.')),
         ],
       },
     },
