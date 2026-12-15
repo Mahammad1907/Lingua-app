@@ -382,7 +382,7 @@ frames.append(fig('L1-E2', 'L1 · E — Məşq səhvi (neytral)',
     'Təkrar cəhd yenə səhv: boz panel, heç nə yazılmır. İndi mətn açılır, düz yer qırıq xətlə göstərilir.',
     header(48) + chiprow(CHIP, help=False) + situation(SIT) + audio('B', 'Lamir', 'Üz-üzə · 0:02', playing=False, transcript=TR, uid='gE2')
     + scene(228, ring('ot', '#9AA0AE', w=3) + bag(PLACES['ot'][2], op=.45) + ring('uc', PURPLE, dash=True, w=3) + bag(PLACES['uc'][2])),
-    panel('neutral', 'Doğru yer buradır', short='çanta stulun altındadır: <b>under the chair</b>.', note='Bu, məşqdir. Nəticən dəyişmir.', main='Davam et'), nav_white=True))
+    panel('neutral', 'Doğru yer buradır', short='Çanta stulun altındadır: <b>under the chair</b>.', note='Bu, məşqdir. Nəticən dəyişmir.', main='Davam et'), nav_white=True))
 
 # H — technical: the recording did not load. Transcript opens, no credit and no penalty.
 frames.append(fig('L1-H', 'L1 · H — Texniki: səs açılmadı',

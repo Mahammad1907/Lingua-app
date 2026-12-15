@@ -11,7 +11,7 @@ Son yenilənmə: **15 dekabr 2026 (Kataloq V2)**.
 ### 🆕 15 dekabr — Qərar: danışığın yoxlanması (T1)
 - Səs tanıma ən sonda qoşulur. Pulsuz: 1–2-ci cəhd telefonun öz tanıması, 3-cü cəhd pullu server (gündəlik limitlə). A1 üçün yumşaq yoxlama, əsas sözlər düz olmalıdır. Premium: geniş limit + tələffüz balı.
 - Ətraflı: `docs/ekran-v2/ACIQ_SUALLAR_VE_QERARLAR.md` → T1 "QƏRAR". Kod dəyişməyib.
-- T2–T10 da qəbul olundu (tövsiyələr). T2 və T5-ə sonra yenidən baxılacaq (səs tanıma / pilot). Maket başlıqları (T11) həll olundu: kataloq §5-ə ümumi "Başlıq qaydası" yazıldı (səhvdə "Bir daha baxaq", boz məşqdə istiqamətləndirici başlıq, qırmızı işarə/səhv səsi/xal itkisi yox). L1 maketi: "Doğru yer buradır" + "Bu, məşqdir. Nəticən dəyişmir."; S2 "Bir də dinlə" qalır.
+- T2–T10 da qəbul olundu (tövsiyələr). T2 və T5-ə sonra yenidən baxılacaq (səs tanıma / pilot). Maket başlıqları (T11) həll olundu: kataloq §5-ə ümumi "Başlıq qaydası" yazıldı (səhvdə "Bir daha baxaq", boz məşqdə istiqamətləndirici başlıq, qırmızı işarə/səhv səsi/xal itkisi yox). L1 maketi: "Doğru yer buradır" + "Bu, məşqdir. Nəticən dəyişmir."; S2 "Bir də dinlə" qalır. L1-E2-də "çanta" → "Çanta" (böyük hərf); 6 maketdə başqa belə səhv yoxdur.
 
 ### 🆕 15 dekabr — Kataloq V2 tamamlandı (kod dəyişməyib)
 - Yekun hesabat: `docs/ekran-v2/YEKUN_HESABAT.md` (brif §25-in 20 bəndi + A/B/C, seçim B).
