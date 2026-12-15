@@ -15,9 +15,9 @@ Hər qərar üçün qısa format: **sual → variantlar → tövsiyə (niyə) �
 
 | Göstərici | Köhnə | V2 xəritəsi | Hədəf (kataloq §8, təxmin) |
 |---|---|---|---|
-| Danışıq / yazı / dinləmə / oxu (640) | 169 / 147 / 110 / 214 | **201 / 155 / 153 / 131** | 185 / 150 / 157 / 148 |
-| Danışığın kursda payı | 26.4% | 31.4% | — |
-| Mikrofon tapşırığı | 169 | 201 | — |
+| Danışıq / yazı / dinləmə / oxu (640) | 169 / 147 / 110 / 214 | **202 / 154 / 153 / 131** (15 Dek, EKR-4c-dən sonra; əvvəl 201 / 155) | 185 / 150 / 157 / 148 |
+| Danışığın kursda payı | 26.4% | 31.6% | — |
+| Mikrofon tapşırığı | 169 | 202 | — |
 | Kursun ümumi vaxtı (təxmin) | 446 dəq | 506.3 dəq | — |
 | Review cavabı əsas cavabla eyni (istehsal) | 40.7% | 12% | — |
 | İşlənən rejim | — | 30 / 33 | 30–40 (brif) |
@@ -48,7 +48,7 @@ Hər qərar üçün qısa format: **sual → variantlar → tövsiyə (niyə) �
 
 ### T2. Danışıq təkrarı yazılı əkizlə olsunmu? (Q1)  *(yaddaş, danışıq)*
 - **Sual:** Danışıq tapşırığı gündəlik təkrara yazılı versiya (mesaj) kimi girsinmi?
-- **Fakt:** Əkiz 206 sətirdə var: 175-i dərsdə, 31-i pool-da. Əkiz olsa, gündəlik təkrara 555 dərs tapşırığı düşə bilər, olmasa 380. "Xeyr" + proxy olarsa, təkrarlar 199 əlavə proxy sorğusu deməkdir. Bu da saatda 20 limitinə yaxınlaşır. İntervallar dəyişmir.
+- **Fakt:** Əkiz 207 sətirdə var: 176-sı dərsdə, 31-i pool-da (15 Dek, EKR-4c-dən sonra; əvvəl 206 / 175). Əkiz olsa, gündəlik təkrara 555 dərs tapşırığı düşə bilər, olmasa 379. "Xeyr" + proxy olarsa, təkrarlar 199 əlavə proxy sorğusu deməkdir. Bu da saatda 20 limitinə yaxınlaşır. İntervallar dəyişmir.
 - **Variantlar:** A) Bəli, əkiz **Yaz ekranında** (W1.cavab/W1.ilk). Xəritə belə qurulub. B) Bəli, amma eyni Danış ekranında, kanal mesaja çevrilir (mexanika §3.0.7). C) Xeyr, danışıq təkrara girmir.
 - **Tövsiyə:** A. **Niyə:** nəticə dürüst şəkildə yazı kimi qeyd olunur (halqada danışıq review-dan gəlmir), proxy limiti yeyilmir və xəritə artıq belədir. Kodda bir ad seçilməlidir (mexanika id-si).
 - **Bloklayır:** `reviewable()` və `lessonSkills`-də bir sətirlik dəyişiklik, UZUNMUDDETLI §4, A2–A5 və A11 sualları.
@@ -94,9 +94,9 @@ Hər qərar üçün qısa format: **sual → variantlar → tövsiyə (niyə) �
 | U2 | 25/31/41/30 | 35/29/38/25 | 32/30/38/27 | 27.6% |
 | U3 | 29/29/20/49 | 38/30/31/28 | 37/30/29/31 | 29.9% |
 | U4 | 27/31/22/30 | 34/27/26/23 | 32/27/26/25 | 30.9% |
-| U5 | 31/22/9/46 | 34/26/25/23 | 32/25/26/25 | 31.5% |
+| U5 | 31/22/9/46 | 35/25/25/23 | 32/25/26/25 | 32.4% |
 | U6 | 26/14/10/29 | 28/19/16/16 | 25/17/18/19 | 35.4% |
-| Cəmi | 169/147/110/214 | 201/155/153/131 | 185/150/157/148 | 31.4% |
+| Cəmi | 169/147/110/214 | 202/154/153/131 | 185/150/157/148 | 31.6% |
 
 - **Sual:** Danışıq hədəfdən 16 çoxdur (201 / 185). Bu qəbuldurmu? Yoxsa daha çox tapşırıq oxuya keçsin?
 - **Variantlar:** A) Qəbul olunsun, §8 hədəfi faktiki rəqəmlə yenilənsin. B) Namizədlər oxuya keçsin (u4d8_c07, u4d8_c12, u5d8_c06, u3 d5b_c08/d8_c08/d4_c05).

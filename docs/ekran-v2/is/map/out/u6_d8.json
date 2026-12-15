@@ -262,20 +262,18 @@
  },
  {
   "id": "u6d8_c07",
-  "goal": "Masada üç sualın növünə uyğun qısa cavab vermək: Do…? → Yes, I do. · Are…? → Yes, I am. · or → seçdiyin şey + please.",
+  "goal": "Masada iki sualın növünə uyğun qısa cavab vermək: Do…? → Yes, I do. / No, I don't. · Are…? → Yes, I am.",
   "screen": "S3",
   "mode": "S3.budaq",
   "skill": "speaking",
   "situation_az": "Masada Tessa sənə suallar verir.\nCavablarını rol kartındakı ikonlara görə de.",
-  "learner_action": "Üç növbədə Tessanın hər sualına səslə qısa cavab verir: almanı sevib-sevmədiyini (öz cavabı), susadığını, şirə istədiyini.",
+  "learner_action": "İki növbədə Tessanın hər sualına səslə qısa cavab verir: almanı sevib-sevmədiyini (öz cavabı) və susadığını.",
   "accepted": [
    "Yes, I do.",
    "No, I don't.",
    "Yes, I am.",
    "Yes, I'm thirsty.",
-   "Yes, I am. I'm thirsty.",
-   "Juice, please.",
-   "Juice, thanks."
+   "Yes, I am. I'm thirsty."
   ],
   "partner_lines": [
    {
@@ -300,31 +298,23 @@
    },
    {
     "role": "friend",
-    "text": "Water or juice?",
-    "existing": true
-   },
-   {
-    "role": "friend",
     "text": "Sure! 😊",
     "existing": true
    }
   ],
   "shown_english": [],
-  "action_result": "1-ci növbə: “Yes, I do.” → Tessa “Me too! 😄”, “No, I don't.” → “Oh, OK!”. 2-ci növbə “Yes, I am.” → Tessa soruşur “Water or juice?”. 3-cü növbə “Juice, please.” → “Sure! 😊”, Tessa şirə almağa gedir. “Yes, I like.” → Səhv (kind do); “Yes, I do.” 2-ci növbədə → Səhv (kind be); 3-cü növbədə “Yes.” → Səhv (kind reply).",
+  "action_result": "1-ci növbə: “Yes, I do.” → Tessa “Me too! 😄”, “No, I don't.” → “Oh, OK!”. 2-ci növbə “Yes, I am.” → Tessa “Sure! 😊” deyib sənə içki gətirməyə gedir (bağlanış). “Yes, I like.” → Səhv (kind do); “Yes, I do.” 2-ci növbədə → Səhv (kind be).",
   "new_audio": [],
-  "visual": "mövcud: ChatTimeline / LiveChat lenti, HoldToTalk | yeni: rol kartı ikonları (alma, susuzluq — boş stəkan, şirə qutusu), növbə göstəricisi",
+  "visual": "mövcud: ChatTimeline / LiveChat lenti, HoldToTalk | yeni: rol kartı ikonları (alma, susuzluq — boş stəkan), növbə göstəricisi",
   "komek": [
-   "İpucu: Qısa cavab sualın ilk sözünə uyğun gəlir; seçim sualında seçdiyin şeyi de.",
-   "İlk söz: Yes (1-ci və 2-ci növbə), Juice (3-cü növbə)",
-   "Nümunə və səs: “Yes, I do.”, “Yes, I am.”, “Juice, please.” (narrator səsləri var)"
+   "İpucu: Qısa cavab sualın ilk sözünə uyğun gəlir: Do → do, Are → am.",
+   "İlk söz: Yes / No",
+   "Nümunə və səs: “Yes, I do.”, “Yes, I am.” (narrator səsləri var)"
   ],
   "review_variant": {
    "situation_az": "İloranın evində İlora sənə suallar verir.\nCavablarını rol kartındakı ikonlara görə de.",
    "accepted": [
     "No, thanks. I'm full.",
-    "My favorite drink is tea.",
-    "My favorite drink is coffee.",
-    "My favorite drink is juice.",
     "No, I don't.",
     "Yes, I do."
    ],
@@ -332,16 +322,6 @@
     {
      "role": "girl",
      "text": "Are you hungry?",
-     "existing": true
-    },
-    {
-     "role": "girl",
-     "text": "What's your favorite drink?",
-     "existing": true
-    },
-    {
-     "role": "girl",
-     "text": "Oh, nice! 😋",
      "existing": true
     },
     {
@@ -356,7 +336,7 @@
     }
    ],
    "shown_english": [],
-   "change": "adam (Tessa → İlora), yer (kafe → İloranın evi), fakt (toxsan; ən sevdiyin içki — öz cavabın; portağal sevmirsən — polyarlıq)"
+   "change": "adam (Tessa → İlora), yer (kafe → İloranın evi), fakt (toxsan; portağal sevmirsən — polyarlıq)"
   },
   "written_twin": {
    "mode": "W1.cavab",
@@ -370,8 +350,8 @@
     "I'm at the cafe. 😊 Are you thirsty? Water or juice?"
    ]
   },
-  "reason": "Köhnə “Söhbət” uyğun cavabı cütləşdirmək idi (match). Üz-üzə 3 növbə → Mini dialoq (kataloq §6 c07-ni Mini dialoq kimi göstərir). Hissədə yeganə S3-dür.",
-  "risk": "Kataloq §6 bağlanış üçün yeni friend “Here you go!” təklif edirdi; burada mövcud friend “Sure! 😊” işlədilir, yeni səs 0. Hər növbə ayrıca proxy sorğusudur (3 sorğu). Oxu → danışıq: tapşırıq optional olur (fərziyyə Q18). Yazılı əkiz: Q1."
+  "reason": "Köhnə “Söhbət” uyğun cavabı cütləşdirmək idi (match). Üz-üzə 2 qiymətli növbə (EKR-3, sahib 15 Dek) → Mini dialoq (kataloq §6 c07-ni Mini dialoq kimi göstərir). Hissədə yeganə S3-dür.",
+  "risk": "Kataloq §6 bağlanış üçün yeni friend “Here you go!” təklif edirdi; burada mövcud friend “Sure! 😊” işlədilir, yeni səs 0. 2 qiymətli növbə (EKR-3, 15 Dek): proxy ilə 2 sorğu. Köhnə 3-cü növbə (“Water or juice?” → “Juice, please.”) çıxdı; seçim sualı yazılı əkizdə qalır. Oxu → danışıq: tapşırıq optional olur (fərziyyə Q18). Yazılı əkiz: Q1."
  },
  {
   "id": "u6d8_c08",

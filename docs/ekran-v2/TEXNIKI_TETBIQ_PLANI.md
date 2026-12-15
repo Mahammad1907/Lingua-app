@@ -570,20 +570,20 @@ Qeyd: pilot dərsin (U1 D4) xəritə faylı var: `map/out/u1_d4.json` (9 tapşı
 | Rol | Nə edir |
 |---|---|
 | **Sahib** | Qərarlar (İP-0). Azure, hosting, Supabase (§6.3). Telefonda yoxlama. Tətbiqə səs qoymağa razılıq. Hər push-dan sonra yeniləmə |
-| **Kod tərəfi (AGENTS qayda 4)** | Ekran kodu: ScreenHost, mühərriklər, `DesignLesson` dəyişikliyi. Hər iş öz `codex/<ad>` branch-ında, `docs/previews/ekranlar/CODEX_<ad>.md` tapşırığından |
-| **Maket və yoxlama tərəfi** | Maketlər (AGENTS 8). `CODEX_<ad>.md` tapşırıqlarını yazır. Kod diff-ini yoxlayır (AGENTS 12, 13, 19, 20). Maket müzakirəsi ayrıca sənədlərdə (AGENTS 4) |
+| **Claude — kod və maket (AGENTS qayda 4, sahib 15 Dek 2026)** | Ekran kodunu özü yazır: ScreenHost, mühərriklər, `DesignLesson` dəyişikliyi. Bu layihənin branch-ında işləyir, ayrıca `codex/<ad>` branch-ı yoxdur. Maketlər (AGENTS 8). Hər ekrandan əvvəl `docs/previews/ekranlar/CODEX_MUZAKIRE_<ad>.md` yazır. Codex-in cavabının hər bəndini kodla yoxlayır (AGENTS 12) |
+| **Codex — müzakirə və yoxlama** | Kod yazmır, branch açmır. `CODEX_MUZAKIRE_<ad>.md`-ni oxuyur, rəy verir, kod diff-ini yoxlayır. Sahib cavabı Claude-a gətirir |
 | **Məzmun** | Override məzmunu, səs sətirləri. Kim yazır — Açıq sual 10 |
 
-Hər `CODEX_<ad>.md` tapşırığında olmalıdır:
+Hər `CODEX_MUZAKIRE_<ad>.md` faylında olmalıdır:
 1. Məqsəd və maketin faylı.
-2. İcazə verilən fayllar. Toxunulmaz fayllar (§1 cədvəli, `package.json`).
-3. Qəbul şərti: `check-all` yaşıl; override boş ikən `taskWords.ts` və manifest eyni (§5.4).
-4. Telefonda sahibin yoxlayacağı siyahı. Kod tərəfi telefonda yoxlandı demir (AGENTS 2).
+2. Dəyişəcək fayllar. Toxunulmaz fayllar (§1 cədvəli, `package.json`, səs söhbətinin faylları — `YOXLAMA_VE_ISLER.md` yuxarısı).
+3. Qəbul şərti: `check-all` yaşıl (“0 səhv” və “0 paket yoxdur”, AGENTS 10); override boş ikən `taskWords.ts` və manifest eyni (§5.4); `V2_QEBUL_SSENARILERI.md`-dən aid ssenarilər.
+4. Telefonda sahibin yoxlayacağı siyahı. Telefonda yoxlanmayan “yoxlanıb” yazılmır (AGENTS 2).
 5. Bu sənədin bölməsi.
 
-`docs/previews/ekranlar/`-da hələ heç bir `CODEX_*.md` yoxdur.
+İlk müzakirə faylı: `docs/previews/ekranlar/CODEX_MUZAKIRE_6_EKRAN.md` (6 ekran, Codex cavabı 15 Dek).
 
-Tövsiyə olunan ilk tapşırıqlar: `CODEX_ekran-tipleri.md` (İP-1 + İP-2), `CODEX_ekran-host.md` (İP-6), `CODEX_act-engine.md` (İP-7), `CODEX_turn-engine.md` (İP-8), `CODEX_bulud-ses.md` (İP-10). Yoxlama skriptləri (İP-3, İP-4, İP-14) ekran kodu deyil. Onları kimin yazacağı Açıq sual 10-dadır.
+İş sırası (Codex cavabı, 15 Dek): ekran tipləri (İP-1 + İP-2), ScreenHost (İP-6), act-engine (İP-7), turn-engine (İP-8), bulud səsi (İP-10). Hər biri üçün əvvəl `CODEX_MUZAKIRE_<ad>.md`, sonra Claude-un kodu. Yoxlama skriptləri (İP-3, İP-4, İP-14) ekran kodu deyil. Onları kimin yazacağı Açıq sual 10-dadır.
 
 ---
 

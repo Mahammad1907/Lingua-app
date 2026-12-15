@@ -140,18 +140,12 @@
   "accepted": [
    "Do you like milk?",
    "Tessa, do you like milk?",
-   "Do you like milk, Tessa?",
-   "Milk?"
+   "Do you like milk, Tessa?"
   ],
   "partner_lines": [
    {
     "role": "friend",
     "text": "No, I don't.",
-    "existing": true
-   },
-   {
-    "role": "friend",
-    "text": "No, thanks.",
     "existing": true
    },
    {
@@ -166,7 +160,7 @@
    }
   ],
   "shown_english": [],
-  "action_result": "Sual yazılır, Tessa “No, I don't.” deyir (mətn gizli). Öyrənən südsüz qəhvəni Tessaya verir → transkript açılır, Tessa: “Oh, thanks!”. Südlü verilsə: boz panel “Bir də dinlə” (yazılmır). “You like milk?” → Səhv (kind do): sual Do ilə başlayır. “Are you like milk?” → Səhv (kind be). “Do you like coffee?” → Situasiyaya uyğun deyil, Tessa: “Sorry?”. “Milk?” → Düz + neytral qeyd “Dərsin ifadəsi: Do you like milk?”, Tessa: “No, thanks.”",
+  "action_result": "Sual yazılır, Tessa “No, I don't.” deyir (mətn gizli). Öyrənən südsüz qəhvəni Tessaya verir → transkript açılır, Tessa: “Oh, thanks!”. Südlü verilsə: boz panel “Bir də dinlə” (yazılmır). “You like milk?” → Səhv (kind do): sual Do ilə başlayır. “Are you like milk?” → Səhv (kind be). “Do you like coffee?” → Situasiyaya uyğun deyil, Tessa: “Sorry?”. “Milk?” → tam sual deyil (mexanika §3.2; sahib 15 Dek): ürək getmir, Tessa “Sorry?” deyir, ipucu “Tam sual qur: Do you like …?”. Tam sualdan sonra düz sayılır.",
   "new_audio": [],
   "visual": "mövcud: HoldToTalk, TableArt, ResultPanel, Tessa avatarı | yeni: gizli cavab skeleti, sini lövhəsi (fincan + süd qabı: süd əlavə et / etmə), U6 səhər süfrəsi fonu",
   "komek": [
@@ -179,18 +173,12 @@
    "accepted": [
     "Do you like sugar?",
     "Ilora, do you like sugar?",
-    "Do you like sugar, Ilora?",
-    "Sugar?"
+    "Do you like sugar, Ilora?"
    ],
    "partner_lines": [
     {
      "role": "girl",
      "text": "No, I don't.",
-     "existing": true
-    },
-    {
-     "role": "girl",
-     "text": "No, thanks.",
      "existing": true
     },
     {

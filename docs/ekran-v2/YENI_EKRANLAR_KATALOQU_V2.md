@@ -42,7 +42,7 @@ Hakimlərin rəqəmsiz tapıntıları:
 |---|---|---|---|---|
 | S1 | Danış | ayrıca ekran | Danış | Üz-üzə danışığın əsas ekranı. Kanallar (üz-üzə, telefon, video, səsli mesaj) rejim deyil, görünüşdür. |
 | S2 | Soruş və et | ayrıca ekran | Soruş və et | Real məlumat boşluğu var. Sual soruşulan anda qiymətlənir, hərəkət addımı yazılmır. |
-| S3 | Mini dialoq | ayrıca ekran | Mini dialoq | 2–3 növbə, ən çox 2 şaxə, bir nəticə. B3 daxil hər bölmədə var. Hissədə ən çox 1. |
+| S3 | Mini dialoq | ayrıca ekran | Mini dialoq | 2 qiymətli növbə (EKR-3, sahib 15 Dek), ən çox 2 şaxə, bir nəticə. B3 daxil hər bölmədə var. Hissədə ən çox 1. |
 | S4 | Vasitəçi / ötür | rejim | Danış → Ötür, Yaz → Xəbər çatdır | Ayrıca idarəetmə istəmir. Azərbaycanca cümlə tərcüməsi yoxdur, yalnız ehtiyac verilir. U3 D5-dən başlayır, çünki he/she və "Where's he from?" U3 D5-də öyrədilir. |
 | S5 | Şəkli danışdır | rejim | Danış → Şəkildən de | Tərs boşluq Danış qabığına sığır. Danış payı 20%-i keçsə ayrıca ekran olar (açıq sual). |
 | S6 | Düzəlt | rejim | Danış → Düzəlt, Mini dialoq → Düzəliş növbəsi | Səhv vizual kartda, neytral rənglə görünür. Real "Yoxlanmadı"dan dərhal sonra gəlmir. |
@@ -125,10 +125,10 @@ Qeyd: "Söhbəti sırala" (34) və "Sözü tamamla" (42) qruplarının hər ID-s
 |---|---|---|
 | voice | bir replika (üz-üzə, telefon, video) | Danış |
 | voice | sual verir, cavabla iş görür | Soruş və et |
-| voice | 2–3 növbə | Mini dialoq |
+| voice | 2 növbə | Mini dialoq |
 | write, two | mesaj, forma, şəkil altı | Yaz |
 | write | səsli hərf, rəqəm, kod yığır | Dinlə və et → Qeyd et |
-| choice, match | üz-üzə (telefon, video) cavab verir | Danış; söhbət 2–3 növbədirsə Mini dialoq |
+| choice, match | üz-üzə (telefon, video) cavab verir | Danış; söhbət 2 növbədirsə Mini dialoq |
 | choice, match | mesajla cavab verir | Yaz |
 | choice, match | anlayır, səs var | Dinlə və et |
 | choice, match | anlayır, yalnız mətn (üçüncü şəxs) | Oxu və et |
@@ -351,7 +351,7 @@ Yazılı alternativ (TaskRecord.written) yazı bacarığı kimi qeyd olunur. Bac
 
 ### S3 — Mini dialoq
 
-**Məqsəd:** 2–3 növbəlik söhbət aparmaq. Əvvəlki cavab növbəti sətri seçir. Təmir icazəlidir.
+**Məqsəd:** 2 qiymətli növbəlik söhbət aparmaq (EKR-3, sahib 15 Dek: proxy limiti və vaxt). Şaxədə öyrənənin əlavə replikası ayrıca qiymət deyil. Əvvəlki cavab növbəti sətri seçir. Təmir icazəlidir.
 
 **Addımlar:**
 1. 1 sətirlik situasiya və rol kartı görünür (faktlar ikonla, məsələn bayraq).
@@ -410,7 +410,7 @@ Yazılı alternativ (TaskRecord.written) yazı bacarığı kimi qeyd olunur. Bac
 **Duolingo-dan fərq:** Duolingo-da söhbət balon seçməkdir. Burada hər növbəni özün deyirsən, cavabın personajın sözünü dəyişir. "Sorry? Say that again, please." oyunun bir hissəsidir.
 
 **Risklər:**
-- Proxy limiti: 3 növbə 3 sorğudur (saatda 20 sorğu). Ona görə hissədə ≤1.
+- Proxy limiti: 2 növbə 2 sorğudur, şaxədə +1 (saatda 20 sorğu). Ona görə hissədə ≤1.
 - Tanıma olmadan şaxə yalnız yazılı yolda real olur.
 - Hər şaxə yeni səs istəyə bilər.
 

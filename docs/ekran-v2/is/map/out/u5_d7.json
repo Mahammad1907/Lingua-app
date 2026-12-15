@@ -121,17 +121,21 @@
   },
   {
     "id": "u5d7_c07",
-    "goal": "Səsli mesaja yazılı cavabla işdə olduğunu bildirmək: I'm at work. (at the cafe ilə fərq).",
-    "screen": "W1",
-    "mode": "W1.sesli",
-    "skill": "writing",
-    "situation_az": "Sən işdəsən (şəkildə ofis).\nTessa sənə səsli mesaj göndərib. Yazılı cavab ver.",
-    "learner_action": "Tessanın səsli mesajını dinləyir və harada olduğunu yazıb göndərir.",
+    "goal": "Telefonda harada olduğunu sərbəst demək: I'm at work. / I'm at home. / I'm at the cafe. (at home, at work — the olmadan; at the cafe — the ilə).",
+    "screen": "S1",
+    "mode": "S1.ozun",
+    "skill": "speaking",
+    "situation_az": "Tessa sənə zəng edir.\nHarada olduğunu de.",
+    "learner_action": "Tessanın sualını dinləyir və harada olduğunu səslə deyir (öz seçdiyi yer: evdə, işdə, kafedə).",
     "accepted": [
       "I'm at work.",
       "I am at work.",
-      "Oh, I'm at work.",
+      "I'm at home.",
+      "I am at home.",
+      "I'm at the cafe.",
+      "I am at the cafe.",
       "Hi! I'm at work.",
+      "Hi! I'm at home.",
       "Sorry, I'm at work."
     ],
     "partner_lines": [
@@ -139,36 +143,65 @@
         "role": "friend",
         "text": "Hi! I'm at the cafe. Where are you?",
         "existing": true
+      },
+      {
+        "role": "friend",
+        "text": "Oh, OK!",
+        "existing": true
       }
     ],
     "shown_english": [],
-    "action_result": "Mesaj gedir, Tessa mətnlə “Oh, OK!” yazır. “I'm at the cafe.” → kind situation (sən işdəsən); “I'm in work.” → kind preposition; “I'm at the work.” → kind article; “I at work.” → kind be.",
+    "action_result": "Tessa: “Oh, OK!”. Öyrədilmiş hər yer qəbuldur (öz cavab; situasiya yeri vermir, AGENTS 21). “I'm in work.” → kind preposition; “I'm at the work.” / “I'm at the home.” / “I'm at cafe.” → kind article; “I at work.” → kind be.",
     "new_audio": [],
-    "visual": "mövcud: ChatTimeline, səsli mesaj görünüşü (callKind voice), Field, ResultPanel | yeni: kiçik şəkil — ofis masası və kompüter (kodla)",
+    "visual": "mövcud: SituationTalk, HoldToTalk, zəng görünüşü, ResultPanel | yeni: yoxdur",
     "komek": [
-      "İpucu: “İşdə” — at ilə, the olmadan.",
+      "İpucu: Harada olduğunu at ilə de: at home, at work — the olmadan; at the cafe — the ilə.",
       "İlk söz: I'm",
-      "Nümunə və səs: I'm at work. (boy səsi var)"
+      "Nümunə və səs: I'm at work. (narrator səsi var)"
     ],
     "review_variant": {
-      "situation_az": "Səhərdir, sən işdəsən (şəkildə ofis).\nİlora sənə səsli mesaj göndərib. Yazılı cavab ver.",
+      "situation_az": "Səhərdir. İlora sənə zəng edir.\nHarada olduğunu de.",
       "accepted": [
         "I'm at work.",
         "I am at work.",
-        "Hi! I'm at work."
+        "I'm at home.",
+        "I am at home.",
+        "I'm at the cafe.",
+        "I am at the cafe.",
+        "Hi! I'm at work.",
+        "Hi! I'm at the cafe."
       ],
       "partner_lines": [
         {
           "role": "girl",
           "text": "Hi! I'm at home. Where are you?",
           "existing": true
+        },
+        {
+          "role": "girl",
+          "text": "OK!",
+          "existing": true
         }
       ],
       "shown_english": [],
-      "change": "adam (Tessa → İlora), onun yeri (kafe → ev)"
+      "change": "adam (Tessa → İlora), onun yeri (kafe → ev), vaxt (səhər)"
     },
-    "reason": "Mesaj kanalı → Yaz. Tessanın sətri artıq friend səsində yazılıb, ona görə Səsli mesaja yaz rejimi c05-dən fərqli rejim verir və dinləmə + yazını birləşdirir.",
-    "risk": "Səs açılmasa mətn göstərilir, yazı adi qaydada qiymətlənir. Tessanın kafedə olması tələdir: cavabı köçürmək kind situation verir."
+    "reason": "EKR-4c (sahib, 15 Dek; DERS_YUKU §9, düzəliş 1): W1.sesli → S1.ozun. Tessa zəng edir, öyrənən öz yerini sərbəst deyir. Köhnə situasiya (“şəkildə ofis”) cavabı əvvəlcədən verirdi (AGENTS 21). Səsli mesaja yazmaq yazılı əkizdə qalır. Bu dərs günündə danışıq 1 → 2.",
+    "risk": "Bacarıq yazıdan danışığa keçir: U5 danışıq 34 → 35, yazı 26 → 25. Öyrədilmiş yerlər: home, work, the cafe (cafe bu tapşırıqda vurğulanır — kodda teachCard u5d7_c07). Tessanın özü kafedədir: “I'm at the cafe.” də qəbuldur (öz cavab). Şəkil yeri göstərmir.",
+    "written_twin": {
+      "mode": "W1.sesli",
+      "situation_az": "Tessa sənə səsli mesaj göndərib.\nHarada olduğunu yaz.",
+      "accepted": [
+        "I'm at work.",
+        "I am at work.",
+        "I'm at home.",
+        "I am at home.",
+        "I'm at the cafe.",
+        "I am at the cafe.",
+        "Hi! I'm at work.",
+        "Sorry, I'm at work."
+      ]
+    }
   },
   {
     "id": "u5d7_c09",

@@ -153,14 +153,13 @@
   },
   {
     "id": "u5d8_c06",
-    "goal": "Söhbətdə üç fərqli suala uyğun cavab vermək: What's this? / Is this your…? / Where's…?",
+    "goal": "Söhbətdə iki fərqli suala uyğun cavab vermək: Is this your…? / Where's…?",
     "screen": "S3",
     "mode": "S3.budaq",
     "skill": "speaking",
-    "situation_az": "Masada əşyalar var, Tessa soruşur. Faktlar şəkildədir.",
-    "learner_action": "Tessanın 3 sualını bir-bir dinləyir və hər birinə səslə cavab verir; faktlar şəkildə ikonla görünür.",
+    "situation_az": "Masada bir dəftər var, Tessa soruşur. Faktlar şəkildədir.",
+    "learner_action": "Tessanın 2 sualını bir-bir dinləyir və hər birinə səslə cavab verir; faktlar şəkildə ikonla görünür.",
     "accepted": [
-      "It's a charger.",
       "No, it isn't. It's Lamir's.",
       "No, it isn't.",
       "He's at work.",
@@ -168,11 +167,6 @@
       "Lamir is at work."
     ],
     "partner_lines": [
-      {
-        "role": "friend",
-        "text": "What's this?",
-        "existing": true
-      },
       {
         "role": "friend",
         "text": "Is this your notebook?",
@@ -190,21 +184,19 @@
       }
     ],
     "shown_english": [],
-    "action_result": "Hər düz cavabdan sonra Tessa əşyaya toxunur və növbəti suala keçir, sonda “OK!” deyir. Bir nəticə yazılır. “It's charger.” → kind article; “Yes, it is.” (dəftər) → kind situation; “She's at work.” → kind pronoun; “He's at the work.” → kind article.",
+    "action_result": "Birinci düz cavabdan sonra Tessa dəftəri kənara qoyur və ikinci suala keçir, sonda “OK!” deyir. Bir nəticə yazılır (2 qiymətli növbə, EKR-3). “Yes, it is.” (dəftər) → kind situation; “She's at work.” → kind pronoun; “He's at the work.” → kind article.",
     "new_audio": [],
-    "visual": "mövcud: ChatTimeline (lent), HoldToTalk | yeni: masa şəkli — şarj cihazı, üstündə Lamirin avatarı olan dəftər; rol kartında Lamirin ofisdə ikonu (kodla)",
+    "visual": "mövcud: ChatTimeline (lent), HoldToTalk | yeni: masa şəkli — üstündə Lamirin avatarı olan dəftər; rol kartında Lamirin ofisdə ikonu (kodla)",
     "komek": [
-      "İpucu: Hər sualın ilk sözünə qulaq as: What, Is, Where.",
-      "İlk söz: It's / No / He's",
-      "Nümunə və səs: It's a charger. No, it isn't. It's Lamir's. He's at work."
+      "İpucu: Hər sualın ilk sözünə qulaq as: Is, Where.",
+      "İlk söz: No / He's",
+      "Nümunə və səs: No, it isn't. It's Lamir's. He's at work."
     ],
     "review_variant": {
       "situation_az": "İlora tələsir, əşyalarını axtarır. Faktlar şəkildədir.",
       "accepted": [
         "They're in your bag.",
         "They are in your bag.",
-        "It's red.",
-        "It is red.",
         "Sure. Here you go.",
         "Here you go."
       ],
@@ -212,11 +204,6 @@
         {
           "role": "girl",
           "text": "Where are my keys?",
-          "existing": true
-        },
-        {
-          "role": "girl",
-          "text": "What color is my cup?",
           "existing": true
         },
         {
@@ -245,8 +232,8 @@
         "Where's Lamir?"
       ]
     },
-    "reason": "Köhnə “Söhbət” uyğunlaşdırma cütləri idi (Duolingo tipli). Üz-üzə 3 növbəli söhbət → Mini dialoq: hər suala özün cavab verirsən, Tessanın sətirləri artıq friend səsindədir.",
-    "risk": "3 qiymətli növbə: proxy ilə 3 sorğu (hissədə ≤1 Mini dialoq). Faktlar yalnız şəkildə: “Lamir's” üçün dəftərdə Lamirin avatarı aydın olmalıdır. Yazılı əkiz yalnız bir növbəni (Where's Lamir?) saxlayır (fərziyyə Q1). Review dialoqu 3 növbədir, şaxə yoxdur."
+    "reason": "Köhnə “Söhbət” uyğunlaşdırma cütləri idi (Duolingo tipli). Üz-üzə söhbət → Mini dialoq: 2 qiymətli növbə (EKR-3, sahib 15 Dek), hər suala özün cavab verirsən, Tessanın sətirləri artıq friend səsindədir.",
+    "risk": "2 qiymətli növbə (EKR-3, 15 Dek): proxy ilə 2 sorğu (hissədə ≤1 Mini dialoq). Köhnə 1-ci növbə “What's this? → It's a charger.” çıxdı. Faktlar yalnız şəkildə: “Lamir's” üçün dəftərdə Lamirin avatarı aydın olmalıdır. Yazılı əkiz yalnız bir növbəni (Where's Lamir?) saxlayır (fərziyyə Q1). Review dialoqu 2 növbədir, şaxə yoxdur."
   },
   {
     "id": "u5d8_c07",

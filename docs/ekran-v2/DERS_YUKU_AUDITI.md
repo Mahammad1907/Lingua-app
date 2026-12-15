@@ -11,7 +11,7 @@ Heç nə telefonda yoxlanmayıb. Dəqiqələr **təxmin**dir. Bal, XP, bonus, ha
 
 - Tapşırıq sayı dəyişmir: 640 tapşırıq, 85 hissə (79 dərs hissəsi + 6 imtahan), 54 dərs.
 - §7 hissə qaydaları pozulmur. Yoxlayıcı 0 xəta verir. Skript də hissələri ayrıca yoxladı, xəta tapmadı.
-- Mikrofon tapşırığı 169-dan 201-ə, klaviatura tapşırığı 175-dən 199-a qalxır. Ardıcıl 3 klaviatura köhnədə 2 hissədə var idi, yenidə yoxdur.
+- Mikrofon tapşırığı 169-dan 202-yə, klaviatura tapşırığı 175-dən 198-ə qalxır (15 Dek: düzəliş 1 = EKR-4c tətbiq olundu, əvvəl 201 / 199). Ardıcıl 3 klaviatura köhnədə 2 hissədə var idi, yenidə yoxdur.
 - Vaxt artır (təxmin): bütün hissələr birlikdə 446 → 506 dəq (+60 dəq). 8 dəqiqədən uzun dərs hissəsi 0 idi, indi 4-dür. 6 imtahanın 5-i 8 dəqiqədən uzundur.
 - Dərs səviyyəsində 5 problem var (hissədə yox):
   - 2 dərsdə müstəqil danışıq 1-dir: U5 D7, U6 D7.
@@ -65,8 +65,8 @@ Kataloqda rejim üzrə ayrıca vaxt yoxdur. Ona görə hər rejim öz ekranını
 | Bütün hissələr, dəq (təxmin) | 446,0 | 506,3 |
 | Yalnız tapşırıqlar, dəq (təxmin) | 320,0 | 380,3 |
 | Çəkili yük | 652 | 687 |
-| Mikrofon tapşırığı | 169 | 201 |
-| Klaviatura tapşırığı | 175 | 199 |
+| Mikrofon tapşırığı | 169 | 202 |
+| Klaviatura tapşırığı | 175 | 198 |
 | Ən uzun mikrofon ardıcıllığı (hissələrdə) | 2: 10 hissədə, 1: 71, 0: 4 | 2: 22 hissədə, 1: 63 |
 | Ən uzun klaviatura ardıcıllığı | 3: **2 hissədə**, 2: 20, 1: 63 | 2: 25 hissədə, 1: 60 |
 | Eyni bacarıq ardıcıl 3+ (A6) | 13 hissədə | 0 |
@@ -163,7 +163,7 @@ Hər hissənin sayı Əlavədəki "Hissələr" cədvəlindədir.
 
 - Ardıcıl 3 mikrofon və ya 3 klaviatura heç bir hissədə yoxdur (§7, A3/A4).
 - Ardıcıl 2 mikrofon 22 hissədə var, ardıcıl 2 klaviatura isə 25 hissədə. Bu, limit daxilindədir.
-- Mikrofon payı artır (169 → 201). Proxy yoxdursa, bu tapşırıqların hamısı "Yoxlanmadı" olur (kataloq §1). Yazılı yol açıqdırsa, bu payın bir hissəsi faktiki olaraq klaviaturaya keçir. Bunu telefonda ölçmək lazımdır.
+- Mikrofon payı artır (169 → 202). Proxy yoxdursa, bu tapşırıqların hamısı "Yoxlanmadı" olur (kataloq §1). Yazılı yol açıqdırsa, bu payın bir hissəsi faktiki olaraq klaviaturaya keçir. Bunu telefonda ölçmək lazımdır.
 - Klaviatura vaxtı ən ağır yükdür (W1 = 50 san, təxmin). Ən çox W1 olan hissələr: U1 D1, U1 exam, U2 D8, U4 exam, U6 exam (hər birində 4).
 
 ---
@@ -218,7 +218,7 @@ Dərsə görə sorğu sayı Əlavədəki "Dərslər" cədvəlindədir.
 
 Risklər (sayı hesablanmayıb, çünki istifadəçi davranışından asılıdır):
 - Hər "Məni səhv eşitdi · Yenidən danış" +1 sorğudur.
-- Danışıq təkrarı yazılı əkizlə deyilsə (sual 1 "xeyr"), hər danışıq təkrarı +1 sorğudur. Kursda bu 175 tapşırıqdır, S3 növbələri ilə 199 sorğu edir.
+- Danışıq təkrarı yazılı əkizlə deyilsə (sual 1 "xeyr"), hər danışıq təkrarı +1 sorğudur. Kursda bu 176 tapşırıqdır, S3-ün ikinci qiymətli növbəsi ilə (EKR-3, 23 dialoq) 199 sorğu edir (15 Dek yenidən hesablandı).
 - Bir saatda 3 ağır hissə (3 × 6 = 18) və bir neçə təkrar limiti keçir.
 - Limit prosesə görədir və yenidən başlatmada sıfırlanır. Eyni anda 1 sorğu işlənir (README). Bu, çox istifadəçi üçün yetərli deyil.
 
@@ -261,7 +261,7 @@ Risklər (sayı hesablanmayıb, çünki istifadəçi davranışından asılıdı
 
 | # | Problem | ID və düzəliş | Sonra | Qiymət (balansa təsiri) |
 |---|---|---|---|---|
-| 1 | U5 D7-də müstəqil danışıq 1-dir | `u5d7_c07` W1.sesli → **S1.ozun**, sərbəst cavabla: Tessa zəng edir (“Hi! I'm at the cafe. Where are you?”), sən öz yerini deyirsən. Şəkil yeri göstərmir (ofis şəkli çıxır). Öyrədilmiş istənilən yer qəbul olunur: I'm at work. / I'm at home. / I'm at the cafe. Səbəb: indiki situasiya “Sən işdəsən (şəkildə ofis)” cavabı əvvəlcədən verir (AGENTS 21), danışıqda bu olmamalıdır. Yazılı əkiz qalır. | Danışıq 2, vaxt 6,9 → 6,5 dəq, proxy 1 → 2 | U5 yazı 26 → 25 (hədəf 25), danışıq 34 → 35 (hədəf 32) |
+| 1 | U5 D7-də müstəqil danışıq 1-dir | **Tətbiq olundu (EKR-4c, 15 Dek, xəritədə).** `u5d7_c07` W1.sesli → **S1.ozun**, sərbəst cavabla: Tessa zəng edir (“Hi! I'm at the cafe. Where are you?”), sən öz yerini deyirsən. Şəkil yeri göstərmir (ofis şəkli çıxır). Öyrədilmiş istənilən yer qəbul olunur: I'm at work. / I'm at home. / I'm at the cafe. Səbəb: indiki situasiya “Sən işdəsən (şəkildə ofis)” cavabı əvvəlcədən verir (AGENTS 21), danışıqda bu olmamalıdır. Yazılı əkiz qalır. | Danışıq 2, vaxt 6,9 → 6,5 dəq, proxy 1 → 2 | U5 yazı 26 → 25 (hədəf 25), danışıq 34 → 35 (hədəf 32) |
 | 2 | U6 D7-də müstəqil danışıq 1-dir | `u6d7_c11` W1.cavab → **S1.ozun**: İlora gec saatda zəng edir. | Danışıq 2, vaxt 6,4 → 6,0, proxy 1 → 2 | U6 yazı 19 → 18 (hədəf 17), danışıq 28 → 29 (hədəf 25, artıq yuxarıdır). Alternativ: 1-i saxlamaq (köhnədə 0 idi). Qərar sizindir. |
 | 3 | U2 D3-də oxu yoxdur | `u2d3b_c03` S1.novbe → **R1.kime** (köhnə tapşırıq oxu idi, `match`) | Dərsdə 4 bacarıq, `b2_d3b`-də L1 3/6 (hərf istisnası) | U2 oxu +1, danışıq −1 (ikisi də hədəfə yaxınlaşır: 27 və 32) |
 | 4 | U6 D2-də oxu yoxdur | `u6d2_c08` L1.kime → **R1.kime** (köhnə tapşırıq oxu idi) | 4 bacarıq, L1 2/6 → 1/6 | U6 oxu 16 → 17 (hədəf 19), dinləmə 16 → 15 (hədəf 18). Dinləmə azalır. Qərar sizindir. |
