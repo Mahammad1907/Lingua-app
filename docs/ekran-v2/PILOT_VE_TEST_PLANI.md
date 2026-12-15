@@ -101,7 +101,7 @@ Maketdə ikon, rəng, ölçü və mətn koddan götürülür (AGENTS qayda 12). 
 Sıra:
 1. Maket hazırlanır və telefonda açılan link kimi göndərilir.
 2. Sahib təsdiq edir.
-3. Yalnız sonra kod tapşırığı yazılır (`docs/previews/ekranlar/CODEX_<ad>.md`). Belə fayl hələ yoxdur.
+3. Yalnız sonra Claude müzakirə faylını yazır (`docs/previews/ekranlar/CODEX_MUZAKIRE_<ad>.md`), Codex rəy verir, kodu Claude yazır (AGENTS 4). Qəbul: `V2_QEBUL_SSENARILERI.md`.
 
 Təsdiqlənməmiş maketin ekranı pilota girmir.
 

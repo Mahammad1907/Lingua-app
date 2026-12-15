@@ -1049,7 +1049,7 @@
   "mode": "S3.budaq",
   "skill": "speaking",
   "situation_az": "Hostelin mətbəxində yeni tanışla söhbət edirsən.",
-  "learner_action": "2–3 növbəlik söhbətdə əvvəl adını deyir, sonra haradan olduğunu deyib ondan da soruşur. Geri sualı unutsa, tanış “Oh, nice!” deyib gözləyir və öyrənən soruşur.",
+  "learner_action": "2 qiymətli növbədə əvvəl adını deyir, sonra haradan olduğunu deyib ondan da soruşur. Geri sualı unutsa, tanış “Oh, nice!” deyib gözləyir və öyrənən soruşur. Bu, 2-ci növbənin şaxəsidir, ayrıca qiymət deyil (EKR-3).",
   "accepted": [
    "I'm Aysel.",
    "My name is Aysel.",
@@ -1135,6 +1135,6 @@
    ]
   },
   "reason": "Köhnə “Cavab ver və soruş” bir replika idi. Mini dialoq: 2 qiymətli növbə (ad, ölkə + geri sual); geri sual unudulanda söhbət özü onu tələb edir (şaxə).",
-  "risk": "Hissədə Mini dialoq 1-dir. Proxy: 2–3 sorğu (Q2). Bütün sətirlər strangerF-də var, yeni səs 0. Ad növbəsi istənilən adı qəbul edir (öz məlumat). Yazılı əkiz Q1 (İki mesaj)."
+  "risk": "Hissədə Mini dialoq 1-dir. 2 qiymətli növbə (EKR-3, 15 Dek). Proxy: 2 sorğu, şaxədə +1 (Q2). Bütün sətirlər strangerF-də var, yeni səs 0. Ad növbəsi istənilən adı qəbul edir (öz məlumat). Yazılı əkiz Q1 (İki mesaj)."
  }
 ]

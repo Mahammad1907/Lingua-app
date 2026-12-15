@@ -81,7 +81,7 @@ Brifin hədləri (8–10 tapşırıq: ≥4 ekran, ≥5 rejim; 5–7: ≥3, ≥4)
 - 33 rejimdən 30-u işlənir. **Heç işlənməyənlər** (dərsdə də, pool-da da 0): `S1.duzelt`, `S3.duzelis`, `R1.detektiv`. Kataloqda "Detektiv əsasən D8-də" yazılıb, amma heç bir D8-də yoxdur.
 - Nadir rejimlər: S1.otur ×1, S2.hazirla ×1, L1.qerar ×1, W1.xeber ×1, S3.temir ×3.
 - Kataloqun "bir rejim ≤8–10%" hədəfini 3 rejim keçir: S1.cavab 76 (11.9%), W1.cavab 75 (11.7%), L1.tap 75 (11.7%).
-- Ekran payı: heç bir ekran 25%-i keçmir (W1 155, S1 153, L1 153, R1 131, S2 25, S3 23).
+- Ekran payı: heç bir ekran 25%-i keçmir (W1 154, S1 154, L1 153, R1 131, S2 25, S3 23; 15 Dek, EKR-4c-dən sonra).
 - Köhnədə ən çox: voice/speaking 169 (26.4%), write/writing 123 (19.2%), choice/reading 113 (17.7%), match/reading 101 (15.8%).
 
 **Gün səviyyəsində bir ekran > ceil(30%)**

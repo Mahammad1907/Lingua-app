@@ -1,14 +1,23 @@
 // Stage 3 checker: validates the per-ID mapping (map/out/<chunk>.json) against the catalog V2 rules.
-// Usage: node check.cjs [u1|u2|...|all] [--json]   (reads /home/user/Lingua-app read-only)
+// Usage: node docs/ekran-v2/is/map/check.cjs [u1|u2|...|all] [--json] [--only <chunk>]   (reads the repo read-only)
+// Portable since 15 Dec 2026 (Codex risk 20): the repo is found from this file, the task and pool lists are built from
+// src/data/designLessons.ts (no /tmp dump), the mapping rows are read from map/out/ next to this file.
 const fs = require('node:fs'); const path = require('node:path'); const ts = require('typescript');
-const R = '/home/user/Lingua-app';
+const R = path.resolve(__dirname, '../../../..');
 require.extensions['.ts'] = (m, f) => m._compile(ts.transpileModule(fs.readFileSync(f, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true, resolveJsonModule: true } }).outputText, f);
 const L = require(R + '/src/utils/designLesson.ts');
 const { designLessons } = require(R + '/src/data/designLessons.ts');
 const { untaughtWords, buildTaughtIndex } = require(R + '/scripts/lib/taught-words.cjs');
 const { atCard, atLessonEnd } = buildTaughtIndex(designLessons, L);
-const tasks = require('/tmp/claude-0/s/003599019786/scratchpad/audit/tasks.json');
-const pools = require('/tmp/claude-0/s/003599019786/scratchpad/audit/pools.json');
+// Same lists the 15 Dec audit dump had: every task of every lesson part and exam (skill checks and review sessions are
+// not lessons), in flow order, with its current (old-screen) skill; and every pool task with its lesson.
+const { skillOf } = require(R + '/src/utils/skills.ts');
+const tasks = []; const pools = [];
+for (const l of designLessons) {
+  if (l.skillCheck || l.reviewOf) continue;
+  L.lessonFlow(l).filter(L.isTask).forEach((t, pos) => tasks.push({ id: t.id, unit: l.unit, lesson: l.id, exam: Boolean(l.exam), pos, skill: skillOf(t) }));
+  for (const p of l.pool ?? []) pools.push({ id: p.id, unit: l.unit, lesson: l.id });
+}
 const manifest = require(R + '/audio/audio_manifest.json').entries;
 const norm = s => String(s || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const audioKeys = new Set(manifest.map(e => e.role + '|' + norm(e.text)));
@@ -26,7 +35,7 @@ const CITIES = /\b(G[əa]nc[əa]|Ganja|Sumqay[ıi]t|Sumgait|Şəki|Sheki|Quba|Gu
 const ROLES = new Set(['narrator', 'girl', 'boy', 'friend', 'strangerF', 'strangerM', 'mascot']);
 
 const arg = process.argv[2] || 'all'; const asJson = process.argv.includes('--json');
-const OUT = '/tmp/claude-0/s/003599019786/scratchpad/v2/map/out';
+const OUT = path.join(__dirname, 'out');
 const files = fs.existsSync(OUT) ? fs.readdirSync(OUT).filter(f => f.endsWith('.json')) : [];
 const ONLY_CHUNK = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
 const want = f => ONLY_CHUNK ? f === ONLY_CHUNK + '.json' : (arg === 'all' || f.startsWith(arg + '_'));
@@ -40,7 +49,7 @@ for (const f of files.filter(want)) {
 }
 const units = arg === 'all' ? [1, 2, 3, 4, 5, 6] : [Number(arg.slice(1))];
 const isPoolFile = f => /_pool\.json$/.test(f);
-const onlyI = process.argv.indexOf('--only'); const ONLY = onlyI > 0 ? new Set(require(`/tmp/claude-0/s/003599019786/scratchpad/v2/map/in/${process.argv[onlyI + 1]}.json`).map(x => x.id)) : null;
+const ONLY = ONLY_CHUNK ? new Set([...rows.values()].map(r => r.id)) : null; // --only <chunk>: the ids of that out/ file
 const lessonTasks = tasks.filter(t => units.includes(t.unit) && (!ONLY || ONLY.has(t.id)));
 const unitPools = pools.filter(p => units.includes(p.unit) && (!ONLY || ONLY.has(p.id)));
 

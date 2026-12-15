@@ -6,6 +6,8 @@ Mənbələr:
 - `map/out/*.json`: V2 xəritəsi (ekran, rejim, bacarıq).
 - Skript yekun CSV-lərlə (`BUTUN_640_TAPSIRIQ_XERITESI.csv`, `POOL_VE_REVIEW_XERITESI.csv`) rəqəmləri tutuşdurur, fərq tapsa dayanır. `check.cjs all`: 640/640 tapşırıq, 159/159 pool, 0 xəta.
 
+**Yenilənmə (15 Dek 2026):** EKR-3 (S3 = 2 qiymətli növbə: u5d8_c06, u6d8_c07, u3d2b_c13), EKR-4c (u5d7_c07 W1.sesli → S1.ozun) və u6d2_c07 (“Milk?” qəbul olunmur) xəritəyə tətbiq olundu. Saylar `map/out/*.json`-dan yenidən hesablandı (§1, §2, §7, §9, §11, §12). Yuxarıdakı `/tmp` skripti artıq yoxdur. Xəritə yoxlaması indi repo-dan işləyir: `node docs/ekran-v2/is/map/check.cjs all`. 15 Dek-də nəticə: 640/640, 159/159, **307 xəta**. Bunun 304-ü “mövcud səs” işarəsidir: səs düzəlişi B-dən sonra strangerF/M sətirlərinin faylı başqa səsdədir (səs işi B-dən əvvəl 159 idi). §10-dakı vaxt təxmini yenidən hesablanmayıb (fərq bir tapşırıqdır).
+
 Format hər yerdə belədir: **danışıq / yazı / dinləmə / oxu**.
 "Hədəf" kataloq §8-dəki təxmini hədəfdir. "Təxmin" yazılan hər şey ölçülməyib. Telefonda heç nə yoxlanmayıb.
 Bu sənəd bal, XP, bonus, halqa, review intervalı və irəliləməni dəyişmir, yalnız təsvir edir.
@@ -18,20 +20,20 @@ Bu sənəd bal, XP, bonus, halqa, review intervalı və irəliləməni dəyişmi
 |---|---|---|---|---|
 | Köhnə | 169 (26%) | 147 (23%) | 110 (17%) | 214 (33%) |
 | Hədəf §8 (təxmin) | 185 (29%) | 150 (23%) | 157 (25%) | 148 (23%) |
-| **V2 xəritə** | **201 (31%)** | **155 (24%)** | **153 (24%)** | **131 (20%)** |
-| V2 − hədəf | +16 | +5 | −4 | −17 |
-| V2 − köhnə | +32 | +8 | +43 | −83 |
+| **V2 xəritə** | **202 (32%)** | **154 (24%)** | **153 (24%)** | **131 (20%)** |
+| V2 − hədəf | +17 | +4 | −4 | −17 |
+| V2 − köhnə | +33 | +7 | +43 | −83 |
 
 Bacarıqlar haradan hara keçdi (dərs + imtahan):
 
 | köhnə ↓ / yeni → | danışıq | yazı | dinləmə | oxu | cəmi |
 |---|---|---|---|---|---|
 | danışıq | 167 | 2 | 0 | 0 | 169 |
-| yazı | 6 | 125 | 16 | 0 | 147 |
+| yazı | 7 | 124 | 16 | 0 | 147 |
 | dinləmə | 5 | 2 | 100 | 3 | 110 |
 | oxu | 23 | 26 | 37 | 128 | 214 |
 
-- 520 tapşırıqda bacarıq dəyişmir, 120 tapşırıqda dəyişir.
+- 519 tapşırıqda bacarıq dəyişmir, 121 tapşırıqda dəyişir.
 - Əsas axın oxudan gedir: 37-si dinləməyə, 26-sı yazıya, 23-ü danışığa keçir.
 - Köhnə danışığın 167/169-u danışıqda qalır.
 
@@ -41,7 +43,7 @@ Köhnə tip → yeni ekran (dərs + imtahan):
 |---|---|---|---|---|---|---|---|
 | voice | 131 | 18 | 18 | 0 | 0 | 2 | 169 |
 | choice | 13 | 4 | 0 | 91 | 56 | 25 | 189 |
-| write | 5 | 3 | 0 | 42 | 0 | 101 | 151 |
+| write | 6 | 3 | 0 | 42 | 0 | 100 | 151 |
 | match | 4 | 0 | 5 | 14 | 75 | 3 | 101 |
 | two | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
 | drag | 0 | 0 | 0 | 3 | 0 | 0 | 3 |
@@ -55,7 +57,7 @@ Köhnə tip → yeni ekran (dərs + imtahan):
 | U2 (127) | 25 / 31 / 41 / 30 | 32 / 30 / 38 / 27 | **35 / 29 / 38 / 25** | +3 / −1 / 0 / −2 |
 | U3 (127) | 29 / 29 / 20 / 49 | 37 / 30 / 29 / 31 | **38 / 30 / 31 / 28** | +1 / 0 / +2 / −3 |
 | U4 (110) | 27 / 31 / 22 / 30 | 32 / 27 / 26 / 25 | **34 / 27 / 26 / 23** | +2 / 0 / 0 / −2 |
-| U5 (108) | 31 / 22 / 9 / 46 | 32 / 25 / 26 / 25 | **34 / 26 / 25 / 23** | +2 / +1 / −1 / −2 |
+| U5 (108) | 31 / 22 / 9 / 46 | 32 / 25 / 26 / 25 | **35 / 25 / 25 / 23** | +3 / 0 / −1 / −2 |
 | U6 (79) | 26 / 14 / 10 / 29 | 25 / 17 / 18 / 19 | **28 / 19 / 16 / 16** | +3 / +2 / −2 / −3 |
 
 - U2–U6 hədəfdən ən çox ±3 fərqlənir.
@@ -173,11 +175,11 @@ Kurs + pool birlikdə (799 tapşırıq):
 |---|---|---|---|---|---|
 | Köhnə review, bacarığa görə | 146 | 126 | 97 | 186 | 555 |
 | **Bu gün** gündəlik təkrara düşənlər (`reviewSession.ts:28` voice-u çıxarır) | 0 | 126 | 97 | 186 | 409 |
-| V2 review variantı (ekran əsas tapşırıqla eynidir) | 175 | 134 | 133 | 113 | 555 |
+| V2 review variantı (ekran əsas tapşırıqla eynidir) | 176 | 133 | 133 | 113 | 555 |
 | V2 gündəlik təkrar, Q1 "bəli" (danışıq → yazılı əkiz) | 0 | 309 | 133 | 113 | 555 |
-| V2 gündəlik təkrar, Q1 "xeyr" (bu günkü kimi) | 0 | 134 | 133 | 113 | 380 |
+| V2 gündəlik təkrar, Q1 "xeyr" (bu günkü kimi) | 0 | 133 | 133 | 113 | 379 |
 
-- 555 tapşırığın hamısında review_variant var. 175 danışıq tapşırığının hamısında yazılı əkiz var.
+- 555 tapşırığın hamısında review_variant var. 176 danışıq tapşırığının hamısında yazılı əkiz var.
 - Gündəlik təkrarda danışıq hər iki halda 0 olur. Bu, kodun bu günkü qaydasıdır, dəyişmir.
 
 ## 8. Niyə hədəfdən fərqlidir (verifier jurnalları `map/verify/u1..u6.md`)
@@ -196,12 +198,12 @@ Ekranlar (dərs + imtahan):
 
 | Ekran | Hədəf (təxmin) | **V2** | Kursda pay | V2 − hədəf | Pool |
 |---|---|---|---|---|---|
-| S1 Danış | ~121 | **153** | 24% | +32 | 21 |
+| S1 Danış | ~121 | **154** | 24% | +33 | 21 |
 | S2 Soruş və et | ~32 | **25** | 4% | −7 | 4 |
 | S3 Mini dialoq | ~32 | **23** | 4% | −9 | 6 |
 | L1 Dinlə və et | ~157 | **153** | 24% | −4 | 42 |
 | R1 Oxu və et | ~148 | **131** | 20% | −17 | 19 |
-| W1 Yaz | ~150 | **155** | 24% | +5 | 67 |
+| W1 Yaz | ~150 | **154** | 24% | +4 | 67 |
 
 Heç bir ekran kursun 25%-ni keçmir (Q3, ≤~25%).
 
@@ -211,7 +213,7 @@ Rejimlər (dərs / imtahan / cəmi 640 / pay / pool / hansı bölmələrdə):
 |---|---|---|---|---|---|---|
 | S1.cavab | 62 | 14 | **76** | 12% | 10 | 1–6 |
 | S1.basla | 14 | 1 | 15 | 2% | 5 | 1,2,4,5,6 |
-| S1.ozun | 20 | 4 | 24 | 4% | 3 | 1–6 |
+| S1.ozun | 21 | 4 | 25 | 4% | 3 | 1–6 |
 | S1.sekil | 11 | 0 | 11 | 2% | 3 | 2,3,4,5 |
 | S1.otur | 1 | 0 | 1 | 0% | 0 | 3 |
 | S1.duzelt | 0 | 0 | **0** | 0% | 0 | — |
@@ -236,7 +238,7 @@ Rejimlər (dərs / imtahan / cəmi 640 / pay / pool / hansı bölmələrdə):
 | R1.detektiv | 0 | 0 | **0** | 0% | 0 | — |
 | W1.cavab | 64 | 11 | **75** | 12% | 28 | 1–6 |
 | W1.ilk | 14 | 2 | 16 | 2% | 9 | 1–6 |
-| W1.sesli | 16 | 3 | 19 | 3% | 11 | 1,2,4,5 |
+| W1.sesli | 15 | 3 | 18 | 3% | 11 | 1,2,4,5 |
 | W1.iki | 14 | 2 | 16 | 2% | 3 | 1–6 |
 | W1.forma | 7 | 2 | 9 | 1% | 2 | 2,3,4 |
 | W1.sekil | 9 | 1 | 10 | 2% | 5 | 1,3,4,5 |
@@ -270,12 +272,12 @@ Rejimlər (dərs / imtahan / cəmi 640 / pay / pool / hansı bölmələrdə):
 
 | | Say | Qeyd |
 |---|---|---|
-| 1. Planlaşdırılan | **201** (dərs 175 + imtahan 26); pool-da əlavə 31 | xəritədən hesablanıb |
-| 2. Proxy ilə yoxlana bilən | 201-ə qədər | Proxy hələ qoşulmayıb (Q2). Telefonda ölçülməyib. |
-| 3. Bu gün Expo Go-da | 201-in hamısı **Yoxlanmadı** | Expo Go-da nitq tanıyıcı yoxdur (`DesignLesson.tsx:1545` şərhi; nəticə "Yoxlanmadı" kimi göstərilir, `DesignLesson.tsx:1262`). |
+| 1. Planlaşdırılan | **202** (dərs 176 + imtahan 26); pool-da əlavə 31 | xəritədən hesablanıb |
+| 2. Proxy ilə yoxlana bilən | 202-yə qədər | Proxy hələ qoşulmayıb (Q2). Telefonda ölçülməyib. |
+| 3. Bu gün Expo Go-da | 202-nin hamısı **Yoxlanmadı** | Expo Go-da nitq tanıyıcı yoxdur (`DesignLesson.tsx:1545` şərhi; nəticə "Yoxlanmadı" kimi göstərilir, `DesignLesson.tsx:1262`). |
 
-- Danışılan replika: **224–247 (təxmin)**. S1 və S2 1 replika sayılır (178), S3 isə 2–3 replika (23 dialoq). Hər dialoqun növbə sayı xəritədə ayrıca sahə deyil, ona görə bu rəqəm aralıqdır. Kataloq ~220–250 gözləyirdi.
-- Yazılı alternativdən sonra faktiki danışıq: 201 ilə 0 arasında olacaq. "Yazaraq cavab ver" yazı sayılır. Real rəqəm yalnız telefonda ölçülə bilər.
+- Qiymətli danışıq replikası: **225**. S1 və S2 1 replika sayılır (179), S3 2 qiymətli növbədir (EKR-3, 23 dialoq × 2 = 46). Şaxədə öyrənənin əlavə replikası (məs. u3d2b_c13-də “And you?”) ayrıca qiymət deyil, sayılmır. Kataloq ~220–250 gözləyirdi.
+- Yazılı alternativdən sonra faktiki danışıq: 202 ilə 0 arasında olacaq. "Yazaraq cavab ver" yazı sayılır. Real rəqəm yalnız telefonda ölçülə bilər.
 
 ## 12. Məcburi / məcburi deyil sürüşməsi (Q18)
 
@@ -288,16 +290,16 @@ Hesablamada fərz olunur ki, V2-də danışıq ekranı (S1, S2, S3) indiki voice
 
 | | Dərs (555) | İmtahan (85) |
 |---|---|---|
-| Optional (köhnə → V2) | 146 → 175 | 23 → 26 |
-| Required → optional (danışığa keçən) | **31** | **3** |
+| Optional (köhnə → V2) | 146 → 176 | 23 → 26 |
+| Required → optional (danışığa keçən) | **32** | **3** |
 | Optional → required (danışıqdan Yaz-a keçən) | **2** | 0 |
 | `two` tapşırıqları (sahə sayı) | 20 (45 sahə), hamısı W1-də qalır | 4 (8 sahə) |
 
-- Required → optional olanlar bölmələrə görə (dərs): U1 1, U2 9, U3 8, U4 6, U5 4, U6 3.
+- Required → optional olanlar bölmələrə görə (dərs): U1 1, U2 9, U3 8, U4 6, U5 5, U6 3.
 - Optional → required olanlar: U5 1, U6 1.
-- 79 hissənin 27-sində məcburi tapşırıq dəsti dəyişir.
+- 79 hissənin 28-ində məcburi tapşırıq dəsti dəyişir (15 Dek: +a1_en_b5_d7, EKR-4c).
 - Təsir:
-  - 31 + 3 tapşırıq artıq tamamlanma üçün lazım olmur.
+  - 32 + 3 tapşırıq artıq tamamlanma üçün lazım olmur.
   - Bu tapşırıqlar Expo Go-da yoxlanmadığı üçün həmin dərslərdə "Mükəmməl" bonusu bu gün də alınmır (`userStore.ts:185`).
 - Bu sənəd bu qaydanı dəyişmir, qərar sahibindədir.
 

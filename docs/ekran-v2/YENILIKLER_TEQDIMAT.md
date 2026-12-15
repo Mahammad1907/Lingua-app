@@ -50,7 +50,7 @@ Bu bölmə hər mərhələdən sonra yenilənəcək.
 - **Videoda:** "Tessaya qəhvə verirsən. Südlü, yoxsa südsüz? Soruş." → öyrənən "Do you like milk?" deyir → Tessa cavab verir → öyrənən uyğun fincanı verir.
 - **Vəziyyət:** maket (S2, 12 kadr, 360×640). Kodda deyil.
 
-### 6. Mini dialoq: 2–3 növbəli canlı söhbət (S3)
+### 6. Mini dialoq: 2 növbəli canlı söhbət (S3)
 - **Bir cümlə:** "Bir cümlə yox, kiçik bir söhbət: o deyir, sən cavab verirsən, o sənə görə davam edir."
 - **Duolingodan fərqi:** tərəf-müqabil öyrənənin cavabına görə başqa sətir deyir (ən çox 2 şaxə). Başa düşmədinsə, "Sorry? Say that again, please." deyib təkrar istəyə bilərsən, bu səhv sayılmır.
 - **Videoda:** kafedə 2 növbə: "Coffee or tea?" → "Tea, please." → "Anything else?" → "That's all, thanks."
