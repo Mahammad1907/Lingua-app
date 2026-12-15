@@ -1,0 +1,869 @@
+[
+ {
+  "id": "u2d1a_c03",
+  "goal": "one sözünü kafe sifarişində düzgün tələffüzlə işlətmək (bir çay istəmək).",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Kafedə növbədəsən, qabaqdakı qadını dinlə.\nİndi növbə sənindir: sənə ☕ 1 lazımdır.",
+  "learner_action": "Qabaqdakı qadının sifarişini dinləyir (mətn görünmür), sonra mikrofonla öz sifarişini deyir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "One tea, please.",
+   "One tea, please. Thank you!",
+   "Hello! One tea, please.",
+   "Hi! One tea, please.",
+   "Excuse me, one tea, please."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Tea, please.",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Kassir (kişi) 'Thank you!' deyir və sininə bir fincan çay qoyur. Sonra qadının sətri və nümunə cümlə ekranda açılır.",
+  "new_audio": [],
+  "visual": "mövcud: u3/cafe (kafe piştaxtası), HoldToTalk, VoiceOrb, ResultPanel | yeni: növbə düzülüşü (qadın + kassir) və sifariş kartı ☕ 1",
+  "komek": [
+   "İpucu: Əvvəl neçə, sonra nə istədiyini de, sonda nəzakət sözü.",
+   "İlk söz: One",
+   "Nümunə və səs: One tea, please. (narrator səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Liftdəsən, düymələr qadının tərəfindədir.\nƏvvəl kişini dinlə, sonra sən: sənə 5-ci mərtəbə lazımdır.",
+   "accepted": [
+    "Five, please.",
+    "Excuse me, five, please.",
+    "Five, please. Thank you!",
+    "Excuse me, five, please. Thank you!"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Three, please.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Five. OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (kafe → lift), adam (qadın → kişi), fakt (☕ 1 → 5-ci mərtəbə)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "İlora kafedədir, sənə yazır.\nCavab yaz: sənə ☕ 1 lazımdır.",
+   "accepted": [
+    "One tea, please.",
+    "One, please.",
+    "One tea, please. Thank you!",
+    "One, please. Thanks!",
+    "Hi! One tea, please."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Tea? ☕"
+   ]
+  },
+  "reason": "Kataloq §4: 'Dinlə və təkrarla' Danış → Növbə sənindir olur. Eyni cümləni təkrarlamaq əvəzinə başqa adamın fərqli sifarişini (Tea, please.) eşidib öz sifarişini one ilə deyir; tələffüz (one — 'uan') Kömək nümunəsinə və P1-ə keçir.",
+  "risk": "'Tea, please.' (rəqəmsiz) → Bir hissə qaldı (say.parts: rəqəm + tea please). Eşidilən sətir heç bir qəbul olunan cavaba bərabər deyil (fərziyyə Q7). Qadın strangerF, kassir strangerM — səs = kimlik qorunur. Proxy olmadan Yoxlanmadı. fərziyyə Q1 (yazılı əkiz)."
+ },
+ {
+  "id": "u2d1a_c05",
+  "goal": "Eşidilən rəqəmi (three) two-dan ayırıb danışanın son qərarına görə lift düyməsini basmaq.",
+  "screen": "L1",
+  "mode": "L1.qerar",
+  "skill": "listening",
+  "situation_az": "Otel liftindəsən, düymələr sənin tərəfindədir.\nYanındakı qadını dinlə və onun düyməsini bas.",
+  "learner_action": "Qadının sözlərini dinləyir (transkript gizli) və lift panelində (0, 1, 2, 3) onun son dediyi mərtəbənin düyməsini basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Excuse me, two, please.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Sorry!",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Excuse me, three, please.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "3 düyməsi yanır, lift qalxır, qadın 'Thank you!' deyir. Transkript açılır, 'Sorry!'-dən sonrakı rəqəm vurğulanır. 2 basılsa: Səhv (hearing), izah 'Son qərara diqqət'.",
+  "new_audio": [],
+  "visual": "mövcud: AudioPanel, SoundButton, SlowButton, ResultPanel | yeni: U2 mövzu səhnəsi — otel lifti paneli (0–3), Son qərar izah kartı (1 sətir)",
+  "komek": [
+   "İpucu: Qadın iki rəqəm deyir; vacib olan sonuncudur.",
+   "Hədəfləri azalt: 4 düymədən 2 qalır (2 və 3).",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Ofis binasının liftindəsən, düymələr səndədir.\nYanındakı kişini dinlə və onun düyməsini bas.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Three, please.",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Sorry!",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Five.",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (qadın → kişi), yer (otel → ofis), fakt (2 → 3 əvəzinə 3 → 5; panel 2–5)"
+  },
+  "reason": "Köhnə 3 variantlı 'Dinlə və seç' qadağandır. Kataloqun yeni-səs cədvəli bu ID-ni Son qərar (lift) kimi verir: two və three (c04 kartı) birlikdə eşidilir, three tanınmalıdır.",
+  "risk": "Kataloqdakı yeni sətir (strangerF 'Excuse me, two, please. No, three. Three, please.') əvəzinə 3 mövcud fayl ardıcıl çalınır — 0 yeni səs; birləşmə qulaqla yoxlanmalıdır, təbii səslənməsə kataloqdakı 1 sətir yazılır. Rejimin kursda ilk görünüşüdür: 1 sətirlik izah kartı lazımdır ('Sorry' U1 D6). Təsadüfi düz 1/4. Hissədə Son qərar 1."
+ },
+ {
+  "id": "u2d1a_c07",
+  "goal": "Ard-arda deyilən rəqəmləri (0–5) eşidib daxili nömrəni yığmaq.",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Otel resepsiyası telefonda daxili nömrə deyir.\nOtaq telefonunda həmin nömrəni yığ.",
+  "learner_action": "Qadının dediyi üç rəqəmi dinləyir, telefon klaviaturasında yığır və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Four, zero, one.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Ekranda 401 yaşıl olur, telefon zəng çalmağa başlayır; transkript açılır.",
+  "new_audio": [],
+  "visual": "mövcud: PhoneKeypad, AudioPanel, ResultPanel | yeni: otaq telefonu çərçivəsi (kodla çəkilir)",
+  "komek": [
+   "İpucu: Üç rəqəm eşidəcəksən, sıranı saxla.",
+   "Hədəfləri azalt: klaviaturada yalnız 4 düymə aktiv qalır (0, 1, 4, 5).",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Ofisdə iş yoldaşı telefonda daxili nömrə deyir.\nMasandakı telefonda həmin nömrəni yığ.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Two, five, three.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (otel → ofis), fakt (401 → 253)"
+  },
+  "reason": "Kataloq §4: 'Nömrəni yığ' Dinlə və et → Qeyd et olur. Köhnə tapşırıq artıq hərəkətdir; real situasiya (otel telefonu) əlavə olunur, səs və mexanika qalır.",
+  "risk": "Qismən yoxdur (keypad). L1.qeyd checker-də klaviatura sayılır; qonşu c08 toxunmadır, ardıcıllıq pozulmur. Resepsiya səsi strangerF (köhnə səs)."
+ },
+ {
+  "id": "u2d1a_c08",
+  "goal": "Qısa yazılı xahişlərdə rəqəm sözlərini (zero, three, five) tanımaq.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Otelə gəldiniz, sən liftdə dostları gözləyirsən.\nÇatda hər kəs mərtəbəsini yazıb. Kartları sahiblərinə ver.",
+  "learner_action": "İlora, Lamir və Tessanın üç mesajını oxuyur və mərtəbə kartlarını (0, 3, 4, 5) onların avatarlarına sürüşdürür; bir kart artıqdır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Three, please.",
+   "Five, please. Thank you!",
+   "Zero, please."
+  ],
+  "action_result": "Kartlar yerinə oturur, lift panelində 0, 3 və 5 yanır; dostlar çatda 👍 göndərir.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread, PersonDot (avatarlar), ResultPanel | yeni: mərtəbə kartları və lift paneli (U2 mövzu səhnəsi, c05 ilə ortaq)",
+  "komek": [
+   "İpucu: Hər mesajda yalnız rəqəm sözünə bax.",
+   "Hədəfləri azalt: artıq kart (4) çıxır.",
+   "Açar sözün mənası: rəqəm sözünə toxun, mənası görünür."
+  ],
+  "review_variant": {
+   "situation_az": "Kurs binasının liftindəsən, dostlar gəlir.\nÇatda hər kəs mərtəbəsini yazıb. Kartları sahiblərinə ver.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Four, please.",
+    "One, please. Thank you!",
+    "Two, please."
+   ],
+   "change": "yer (otel → kurs binası), fakt (0/3/5 → 1/2/4; artıq kart 5), göndərənlərin sırası"
+  },
+  "reason": "Köhnə 'Kim nə dedi?' tərcümə cütləşdirməsi qadağandır. Mətn ekranda tam qalır, öyrənən rəqəm sözünü oxuyub kartı adama verir (Oxu və et → Kimə?). Bu hissədə L1 c05 və c07-dədir; üçüncü ardıcıl L1 qaydanı pozardı.",
+  "risk": "Mesajlarda cavabdan əvvəl səs yoxdur (R1 qaydası). 4 kartdan 3-ü yerləşir, təsadüfi düz 1/24. Göndərənlər (İlora, Lamir, Tessa) mesaj başlığında görünür; mərtəbələr kanon faktı deyil."
+ },
+ {
+  "id": "u2d1a_c09",
+  "goal": "Yazılı four sözünü oxşar sözlərdən (five, fine) ayırmaq.",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "İdman zalındasan, İlora çantasını dolabda unudub.\nOnun mesajını oxu və düz dolabı aç.",
+  "learner_action": "Çatdakı cavabı oxuyur və 1–5 nömrəli dolablardan birinə toxunur.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! How are you? 🔑",
+   "I'm fine, thanks! Four, please. 🙏"
+  ],
+  "action_result": "4 nömrəli dolab açılır, içində İloranın çantası görünür; İlora 😊 göndərir. 5 seçilsə: Səhv (meaning), izah 'four — dörd'.",
+  "new_audio": [],
+  "visual": "mövcud: u2/gym-lockers (dolablar), ChatThread, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Mesajda bir rəqəm sözü var; hər sözə diqqətlə bax.",
+   "Hədəfləri azalt: 5 dolabdan 2 qalır (4 və 5).",
+   "Açar sözün mənası: rəqəm sözünə toxun, mənası görünür."
+  ],
+  "review_variant": {
+   "situation_az": "Kurs binasında Lamir dəftərini dolabda unudub.\nOnun mesajını oxu və düz dolabı aç.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! How are you? 📓",
+    "I'm OK, thanks! Five, please. 🙏"
+   ],
+   "change": "adam (İlora → Lamir), yer (idman zalı → kurs binası), fakt (4 → 5)"
+  },
+  "reason": "Köhnə 'Sözü tamamla' (3 variantdan bir boşluq) qadağandır. Oxu və et → Hara / hansı: mesajdakı rəqəm sözünü oxuyub dolabı açır. four/five qarışığı dolablarda, fine isə mesajın özündə qalır.",
+  "risk": "Dolab nömrəsi kanon faktı deyil. Birinci balon öyrənənin öz mesajıdır. Cavabdan əvvəl səs yoxdur. Təsadüfi düz 1/5."
+ },
+ {
+  "id": "u2d1a_c10",
+  "goal": "Liftdə diqqəti cəlb edib mərtəbəni nəzakətlə istəmək.",
+  "screen": "S1",
+  "mode": "S1.basla",
+  "skill": "speaking",
+  "situation_az": "Liftdəsən, düymələr qadının tərəfindədir.\nSənə 2-ci mərtəbə lazımdır. Ondan nəzakətlə xahiş et.",
+  "learner_action": "Mikrofonla qadından mərtəbəsini xahiş edir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "Excuse me, two, please.",
+   "Two, please.",
+   "Excuse me, two, please. Thank you!",
+   "Two, please. Thank you!",
+   "Hello! Two, please.",
+   "Hi! Two, please."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Two. OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qadın 'Two. OK!' deyib 2 düyməsini basır, düymə yanır, lift qalxır.",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, VoiceOrb, ResultPanel | yeni: U2 mövzu səhnəsi — otel lifti (c05 ilə ortaq)",
+  "komek": [
+   "İpucu: Əvvəl diqqəti çək, sonra rəqəmi de, sonda nəzakət sözü.",
+   "İlk söz: Excuse",
+   "Nümunə və səs: Excuse me, two, please. (strangerF səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Ofis liftindəsən, düymələr qadının tərəfindədir.\nSənə 5-ci mərtəbə lazımdır. Ondan nəzakətlə xahiş et.",
+   "accepted": [
+    "Excuse me, five, please.",
+    "Five, please.",
+    "Excuse me, five, please. Thank you!",
+    "Five, please. Thank you!"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Five. OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (otel → ofis), fakt (2 → 5)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Tessa liftdədir, sən də ora tələsirsən. O yazır.\nCavab yaz: sənə 2-ci mərtəbə lazımdır.",
+   "accepted": [
+    "Two, please.",
+    "Two, please. Thank you!",
+    "Hi! Two, please.",
+    "Two, please. Thanks!"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! 🛗?"
+   ]
+  },
+  "reason": "Üz-üzə xahiş → Danış → Sən başla. Köhnə tapşırıq artıq sərbəst danışıq idi; reaksiya mövcud səslə qalır.",
+  "risk": "'Two.' (please-siz) → Bir hissə qaldı (nəzakət). Proxy olmadan Yoxlanmadı. fərziyyə Q1 (yazılı əkiz)."
+ },
+ {
+  "id": "u2d1a_c12",
+  "goal": "Eşitmədikdə təkrar istəmək və təşəkkürə cavab vermək (liftdə canlı söhbət).",
+  "screen": "S3",
+  "mode": "S3.temir",
+  "skill": "speaking",
+  "situation_az": "Kurs binasının liftində səs-küy var, düymələr səndədir.\nİlora arxadan nəsə deyir. Anlamasan, soruş.",
+  "learner_action": "1-ci növbə: tez və alçaq gələn sözü anlamır, təkrar istəyir; İlora yavaş təkrarlayır, öyrənən 4-ə basır. 2-ci növbə: İloranın təşəkkürünə cavab verir.",
+  "accepted": [
+   "Sorry? Say that again, please.",
+   "Say that again, please.",
+   "Sorry?",
+   "Sorry? Again, please.",
+   "Again, please.",
+   "Slowly, please.",
+   "More slowly, please.",
+   "Sorry? I don't understand.",
+   "You're welcome.",
+   "You're welcome!",
+   "No problem."
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Excuse me, four, please.",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Thank you!",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "OK, bye!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Təmirdən sonra İlora eyni sətri 0.75 sürətlə deyir, 4 yanır; İlora 'Thank you!' deyir. Cavabdan sonra lift 4-də dayanır, İlora 'OK, bye!' deyib çıxır. Balon mətnləri açılır, bir nəticə yazılır.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, LiveChat, setPlaybackRate, İlora personaj kartı | yeni: növbə göstəricisi (S3 ortaq UI), lift səhnəsi (U2 mövzu)",
+  "komek": [
+   "İpucu: Bölmə 1, Dərs 7: anlamayanda nə deyirdin?",
+   "İlk söz: Sorry",
+   "Nümunə və səs: Sorry? Say that again, please. (strangerF səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Otel liftində səs-küy var, düymələr səndədir.\nLamir arxadan nəsə deyir. Anlamasan, soruş.",
+   "accepted": [
+    "Sorry? Say that again, please.",
+    "Say that again, please.",
+    "Sorry?",
+    "Again, please.",
+    "More slowly, please.",
+    "Sorry? I don't understand.",
+    "You're welcome.",
+    "You're welcome!",
+    "No problem."
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Excuse me, five, please.",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Thank you!",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (İlora → Lamir), yer (kurs binası → otel), fakt (4 → 5)"
+  },
+  "written_twin": {
+   "mode": "W1.sesli",
+   "situation_az": "Lamir sənə səsli mesaj göndərib, çox tez danışır.\nAnlamadın. Ona yaz.",
+   "accepted": [
+    "Sorry? Say that again, please.",
+    "Sorry? I don't understand.",
+    "Say that again, please.",
+    "Sorry? More slowly, please.",
+    "Slowly, please."
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Hellohowareyou?",
+     "existing": true
+    }
+   ],
+   "shown_english": []
+  },
+  "reason": "Köhnə 'Söhbəti sırala' danışıq kanalındadır (liftdə üz-üzə) → kataloq §4: Mini dialoq. Balonları sıralamaq əvəzinə təmir ifadəsini və təşəkkürə cavabı özü deyir (Başa düşmədim).",
+  "risk": "1-ci səsləndirmə tez/alçaq olmalıdır (setPlaybackRate ~1.3 və ya səs həcmi) — telefonda yoxlanmayıb; rəqəmli bitişik sətir yoxdur. Öyrənən dərhal anlayıb 'Four?' desə, kanonik şaxə davam edir (təmir məcburi deyil). Təmir növbəsi heç vaxt səhv deyil. Qəbul siyahısı iki növbənindir. S3 hissədə 1; proxy 2 sorğu. fərziyyə Q1 (yazılı əkiz)."
+ },
+ {
+  "id": "u2d1a_c11",
+  "goal": "three sözünü düz yazmaq (th) — mesajda lazım olan sayı bildirmək.",
+  "screen": "W1",
+  "mode": "W1.sesli",
+  "skill": "writing",
+  "situation_az": "Lamir kafedə piştaxtadadır, sənə səsli mesaj göndərib.\nMasada 3 nəfərsiniz. Ona cavab yaz.",
+  "learner_action": "Səsli mesajı dinləyir və çatda yazılı cavab göndərir: neçə çay lazımdır.",
+  "accepted": [
+   "Three, please.",
+   "Three, please. Thank you!",
+   "Three, please. Thanks!",
+   "Hi! Three, please.",
+   "OK! Three, please."
+  ],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "Tea?",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Mesaj gedir, Lamir 👍 göndərir, səsli mesajın mətni açılır; sonra masaya üç fincan gəlir. 'tree' → Səhv (yazılış), izah 'three — th ilə yazılır'.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, səsli mesaj görünüşü (callKind 'voice'), Lamir avatarı | yeni: masada 3 nəfər ikonu",
+  "komek": [
+   "İpucu: Neçə nəfərsiniz? Rəqəmi sözlə yaz, sonra nəzakət sözü.",
+   "İlk söz: Three",
+   "Söz bankı (U2, Kömək 3): three / two / please / thanks",
+   "Nümunə və səs: Three, please. (strangerM səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "İlora kafedə piştaxtadadır, sənə səsli mesaj göndərib.\nMasada 5 nəfərsiniz. Ona cavab yaz.",
+   "accepted": [
+    "Five, please.",
+    "Five, please. Thank you!",
+    "Five, please. Thanks!",
+    "Hi! Five, please."
+   ],
+   "partner_lines": [
+    {
+     "role": "girl",
+     "text": "Tea?",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Lamir → İlora), fakt (3 → 5)"
+  },
+  "reason": "Köhnə 'Dinlə və yaz' (tək söz diktəsi) real kanalda yoxdur. Yaz → Səsli mesaja yaz: say sözünü (three) mesajda özü yazır; köhnə yazı bacarığı və th yazılışı qalır.",
+  "risk": "Təhlükəsiz typo qaydası 'thre'-ni düz saya bilər (assessPacketAnswer) — yazılış məqsədi zəifləyir, yoxlanmalıdır. Səs açılmasa mesaj mətni ('Tea?') görünür. Köhnə səs (strangerM 'Three, please.') yalnız Kömək nümunəsində qalır. 'Three tea, please.' öyrədilməmiş cəm istəyir, siyahıda yoxdur."
+ },
+ {
+  "id": "u2d1b_c05",
+  "goal": "Eşidilən rəqəmi (six) seven və five-dan ayırıb avtobusu tapmaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Dayanacağa üç avtobus gəlir. Lamir sürücüdən soruşur.\nLamir hansı avtobusa minir? Ona toxun.",
+  "learner_action": "Lamirin sualını dinləyir (mətn gizli) və səhnədəki 5, 6, 7 nömrəli avtobuslardan birinə toxunur.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "Excuse me, six?",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Lamir 6 nömrəli avtobusa minir və pəncərədən əl edir 👋; transkript açılır.",
+  "new_audio": [],
+  "visual": "mövcud: u2/bus-stop (avtobuslar 7, 6, 5), ScenePlaceBoard, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: six qısa sözdür, seven iki hecalıdır.",
+   "Hədəfləri azalt: 3 avtobusdan 2 qalır (6 və 7).",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Başqa dayanacaqda İlora sürücüdən soruşur.\nİlora hansı avtobusa minir? Ona toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "girl",
+     "text": "Excuse me, nine?",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Lamir → İlora), yer (u2/bus-stop-2), fakt (6 → 9)"
+  },
+  "reason": "Köhnə 'Səhnədə tap' artıq səhnədə hərəkətdir → Dinlə və et → Tap / yerləşdir. Variant siyahısı yoxdur, avtobusa toxunur.",
+  "risk": "Təsadüfi düz 1/3 (3 hədəf, səhnə hazırdır). Kataloq bu ID üçün Son qərar təklif edirdi (boy 'Six? Sorry! Seven, please.'); eyni gün c05a-da Son qərar olduğu üçün burada sadə tap qalır — 1 yeni səs qənaət. six/seven fərqi c08-də (oxu) yenə işlənir."
+ },
+ {
+  "id": "u2d1b_c03",
+  "goal": "eight və nine sözlərini sayma zamanı düz tələffüzlə demək.",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Dayanacaqda Lamirlə avtobusları sayırsınız.\nLamir başlayır, sonra növbə sənindir: qalanları say.",
+  "learner_action": "Səhnədə 9 avtobus var, 1–5 artıq sayılıb. Lamirin saydığını dinləyir və qalan iki avtobusu mikrofonla sayır; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "Eight, nine!",
+   "Eight, nine."
+  ],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "Six, seven",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Great! 😄",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Hər deyilən rəqəmdə bir avtobusun üstündə ✓ yanır; Lamir 'Great! 😄' deyir.",
+  "new_audio": [],
+  "visual": "mövcud: u2/bus-stop fonu, HoldToTalk, VoiceOrb | yeni: 9 avtobusluq sayma cərgəsi (✓ nişanları kodla)",
+  "komek": [
+   "İpucu: Lamirin son rəqəmindən sonra gələn iki rəqəmi de.",
+   "İlk söz: Eight",
+   "Nümunə və səs: Seven, eight, nine. (narrator səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Avtobusda Tessa qalan dayanacaqları geriyə sayır.\nSonra növbə sənindir: son iki dayanacağı say.",
+   "accepted": [
+    "Five, four!",
+    "Five, four."
+   ],
+   "partner_lines": [
+    {
+     "role": "friend",
+     "text": "Seven, six",
+     "existing": true
+    },
+    {
+     "role": "friend",
+     "text": "OK! 😄",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Lamir → Tessa), yer (dayanacaq → avtobus), polyarlıq (irəli → geriyə)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Lamir çatda avtobusları sayır.\nNövbə sənindir: qalan iki avtobusu yaz.",
+   "accepted": [
+    "Eight, nine!",
+    "Eight, nine."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Six, seven 🚌"
+   ]
+  },
+  "reason": "Kataloq §4: 'Dinlə və təkrarla' Danış → Növbə sənindir. 'Seven, eight, nine' təkrarı əvəzinə Lamirin fərqli sətrini eşidib davamını özü deyir; eight ('eyt') və nine tələffüzü qalır, seven vurğusu nümunədədir.",
+  "risk": "Eşidilən 'Six, seven' qəbul olunan cavabdan fərqlidir (fərziyyə Q7). 'Eight, nine, ten' (ten hələ öyrədilməyib) → neytral qeyd, səhv deyil. Proxy olmadan Yoxlanmadı. fərziyyə Q1 (yazılı əkiz)."
+ },
+ {
+  "id": "u2d1b_c07",
+  "goal": "Dörd rəqəmli kodu (6–9) eşidib yığmaq.",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Dayanacaqdakı bilet aparatı kod istəyir.\nKassir qadın kodu deyir. Aparatda kodu yığ.",
+  "learner_action": "Qadının dediyi dörd rəqəmi dinləyir, aparatın klaviaturasında yığır və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Nine, eight, seven, six.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Aparat səs verir, bilet çıxır; ekranda 9876 yaşıl olur, transkript açılır.",
+  "new_audio": [],
+  "visual": "mövcud: PhoneKeypad (aparat klaviaturası kimi), u2/bus-stop fonu | yeni: bilet aparatı çərçivəsi (kodla)",
+  "komek": [
+   "İpucu: Dörd rəqəm eşidəcəksən, sıranı saxla.",
+   "Hədəfləri azalt: klaviaturada yalnız 5 düymə aktiv qalır (5–9).",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Kurs binasının qapısında kod paneli var.\nQapıdakı qadın kodu deyir. Kodu yığ.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Eight, zero, six, nine.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (dayanacaq → kurs qapısı), fakt (9876 → 8069)"
+  },
+  "reason": "Kataloq §4: 'Nömrəni yığ' Dinlə və et → Qeyd et. Köhnə səs və mexanika qalır, real ehtiyac (bilet aparatı) əlavə olunur.",
+  "risk": "Qismən yoxdur (keypad). Qonşu c08 toxunmadır, klaviatura ardıcıllığı pozulmur. Kassir strangerF (köhnə səs)."
+ },
+ {
+  "id": "u2d1b_c08",
+  "goal": "Yazılı seven sözünü six-dən ayırmaq və mesajdakı son planı tapmaq.",
+  "screen": "R1",
+  "mode": "R1.son",
+  "skill": "reading",
+  "situation_az": "İlora şəhərdə səni gözləyir, sənə yazır.\nMesajları oxu və düz avtobusa toxun.",
+  "learner_action": "İloranın iki mesajını oxuyur və dayanacaqdakı 5, 6, 7 nömrəli avtobuslardan birinə toxunur.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! Six! 🚌",
+   "Sorry! Seven! 🚌"
+  ],
+  "action_result": "7 nömrəli avtobus işıqlanır, sən minirsən; İlora 😊 göndərir. 6 seçilsə: Səhv, izah 'Son mesaja diqqət'.",
+  "new_audio": [],
+  "visual": "mövcud: u2/bus-stop (avtobuslar 7, 6, 5), ChatThread, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: İlora fikrini dəyişib — sonuncu mesaja bax.",
+   "Hədəfləri azalt: 3 avtobusdan 2 qalır (6 və 7).",
+   "Açar sözün mənası: rəqəm sözünə toxun, mənası görünür."
+  ],
+  "review_variant": {
+   "situation_az": "Lamir kafedə səni gözləyir, sənə yazır.\nMesajları oxu və düz avtobusa toxun.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! Eight! 🚌",
+    "Sorry! Nine! 🚌"
+   ],
+   "change": "adam (İlora → Lamir), yer (u2/bus-stop-2: 9, 5, 8), fakt (6 → 7 əvəzinə 8 → 9)"
+  },
+  "reason": "Köhnə 'Sözü tamamla' (3 variantdan bir boşluq) qadağandır. Oxu və et → Son vəziyyət: plan mesajda dəyişir, yazılı seven-i six-dən ayırmaq lazımdır.",
+  "risk": "İlk planın hədəfi (6) seçimlərdədir. Cavabdan əvvəl səs yoxdur. Təsadüfi düz 1/3. Son qərarın oxu variantıdır; dinləmə Son qərarı bu gün yalnız c05a-dadır."
+ },
+ {
+  "id": "u2d1b_c09",
+  "goal": "Rəqəm sırasını bilmək və davamını (six, seven, eight) sözlə yazmaq.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Avtobus gecikir, qrup çatında oyun oynayırsınız.\nHər kəs sıra ilə üç rəqəm yazır. Növbə sənindir.",
+  "learner_action": "İlora və Lamirin mesajlarını görür və sıranın davamını (üç rəqəm) sözlə yazıb göndərir.",
+  "accepted": [
+   "Six, seven, eight!",
+   "Six, seven, eight."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Zero, one, two!",
+   "Three, four, five!"
+  ],
+  "action_result": "Mesaj gedir, Tessa 'Nine, ten! 🎉' yazır və avtobus gəlir. Yanlış yazılış (sevn, eigth) → Səhv (yazılış).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel, İlora/Lamir/Tessa avatarları | yeni: yoxdur",
+  "komek": [
+   "İpucu: Lamirin son rəqəmindən sonra gələn üç rəqəmi yaz.",
+   "İlk söz: Six",
+   "Söz bankı (U2, Kömək 3): six / seven / eight / nine / five",
+   "Nümunə və səs: Six, seven, eight! (səssiz nümunə)"
+  ],
+  "review_variant": {
+   "situation_az": "Dərsdən sonra qrup çatında oyun: geriyə sayırsınız.\nHər kəs üç rəqəm yazır. Növbə sənindir.",
+   "accepted": [
+    "Seven, six, five!",
+    "Seven, six, five."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Ten, nine, eight!"
+   ],
+   "change": "polyarlıq (irəli → geriyə), fakt (rəqəmlər), yer"
+  },
+  "reason": "Köhnə 'Cavab cütü' (cüt uyğunlaşdırma) qadağandır. Kanal çatdır → Yaz → Cavab yaz: sıranın davamını özü yazır; bu hissənin yeni sözləri (six, seven, eight) istehsalda yoxlanır.",
+  "risk": "Artıq rəqəm (nine) yazılsa neytral qeyd, səhv sayılmır (yoxlayıcıda pattern). Köhnə nümayiş sətirləri ('…' ilə) işlənmir. Hissədə W1 3 (limit 3)."
+ },
+ {
+  "id": "u2d1b_c10",
+  "goal": "Kassada lazım olan sayı (eight) deyib biletləri nəzakətlə istəmək.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Avtobus kassasındasan, kursdan 8 nəfərsiniz.\nKassir səni salamlayır. Cavab ver və biletləri istə.",
+  "learner_action": "Kassirin salamını eşidir və mikrofonla salamı qaytarıb bilet sayını nəzakətlə deyir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "Hello! Eight, please.",
+   "Hi! Eight, please.",
+   "Eight, please.",
+   "Hello! Eight, please. Thank you!",
+   "Eight, please. Thank you!"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hello!",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Eight. OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Kassir 'Eight. OK!' deyir və pəncərədən 8 bilet verir (biletlər bir-bir sayılır).",
+  "new_audio": [],
+  "visual": "mövcud: u2/bus-stop fonu, HoldToTalk, VoiceOrb, ResultPanel | yeni: kassa pəncərəsi və kassir kartı",
+  "komek": [
+   "İpucu: Salamı qaytar, sonra neçə bilet lazım olduğunu de, sonda nəzakət sözü.",
+   "İlk söz: Hello",
+   "Nümunə və səs: Eight, please. (narrator səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Kafeyə 6 nəfər gəldiniz. Ofisiant sizi salamlayır.\nCavab ver və masa istə.",
+   "accepted": [
+    "Hi! Six, please.",
+    "Hello! Six, please.",
+    "Six, please.",
+    "Six, please. Thank you!"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Hi!",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Six. OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (kassa → kafe), adam (qadın → kişi), fakt (8 → 6)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Lamir kassadadır, sənə yazır.\nKursdan 8 nəfərsiniz. Cavab yaz.",
+   "accepted": [
+    "Eight, please.",
+    "Hi! Eight, please.",
+    "Eight, please. Thank you!",
+    "Eight, please. Thanks!"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! 🎫?"
+   ]
+  },
+  "reason": "Üz-üzə alış → Danış. Kassirin mövcud salamı əlavə olunur ki, rejim Cavab ver olsun (hissədəki Növbə sənindir-dən fərqli); sayı nəzakətlə istəmək məqsədi qalır.",
+  "risk": "Yalnız 'Hello!' → Bir hissə qaldı (say). 'Eight.' please-siz → Bir hissə qaldı (nəzakət). Proxy olmadan Yoxlanmadı. fərziyyə Q1 (yazılı əkiz)."
+ },
+ {
+  "id": "u2d1b_c11",
+  "goal": "eight sözünü düz yazmaq (gh oxunmur) — mesajla avtobus nömrəsini bildirmək.",
+  "screen": "W1",
+  "mode": "W1.ilk",
+  "skill": "writing",
+  "situation_az": "Dayanacaqdasan, lövhədə 8 yazılıb. Tessa yolu bilmir.\nOna yaz: hansı avtobusa minsin.",
+  "learner_action": "Boş çatda Tessaya ilk mesajı yazır: avtobusun nömrəsini sözlə.",
+  "accepted": [
+   "Eight!",
+   "Eight.",
+   "Hi! Eight!",
+   "Hello! Eight!"
+  ],
+  "partner_lines": [],
+  "shown_english": [],
+  "action_result": "Mesaj gedir, Tessa 👍 göndərir. 'eigth', 'eit' → Səhv (yazılış), izah 'eight — gh yazılır, oxunmur'.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, u2/bus-stop fonu | yeni: dayanacaq lövhəsi '8' (kodla)",
+  "komek": [
+   "İpucu: Rəqəmi sözlə yaz; bu sözdə oxunmayan hərflər var.",
+   "İlk söz: Eight",
+   "Nümunə və səs: Eight! (narrator 'eight', mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Biletində 9 yazılıb, Lamir avtobusu bilmir.\nOna yaz: hansı avtobusa minsin.",
+   "accepted": [
+    "Nine!",
+    "Nine.",
+    "Hi! Nine!",
+    "Hello! Nine!"
+   ],
+   "partner_lines": [],
+   "shown_english": [],
+   "change": "adam (Tessa → Lamir), fakt (8 → 9)"
+  },
+  "reason": "Köhnə tapşırıq 'ingiliscə necədir?' meta-sualı idi. Yaz → İlk mesaj: real ehtiyac (dost avtobusu bilmir), söhbəti öyrənən açır və eight yazır.",
+  "risk": "Tək sözlü cavabda İlk söz cavabın özüdür (Köməklə). Təhlükəsiz typo qaydası 'eigth'-i düz saymamalıdır (gh məqsəddir) — check-quality ilə yoxlanmalıdır."
+ },
+ {
+  "id": "u2d1b_c12",
+  "goal": "Mesajdakı təşəkkürə uyğun cavab vermək.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Tessaya avtobusun nömrəsini yazdın. O cavab yazır.\nOna cavab ver.",
+  "learner_action": "Tessanın mesajını oxuyur və çatda cavab yazıb göndərir.",
+  "accepted": [
+   "You're welcome.",
+   "You're welcome!",
+   "No problem."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Eight? Thank you!"
+  ],
+  "action_result": "Mesaj gedir, Tessa 😊 göndərir, 8 nömrəli avtobus dayanacağa gəlir.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel, Tessa avatarı | yeni: yoxdur",
+  "komek": [
+   "İpucu: Bölmə 1, Dərs 5: təşəkkürə necə cavab verilirdi?",
+   "İlk söz: You're",
+   "Söz bankı (U2, Kömək 3): You're / welcome / please / thanks",
+   "Nümunə və səs: You're welcome. (friend səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "İloraya kafenin daxili nömrəsini yazdın: 401.\nO cavab yazır. Ona cavab ver.",
+   "accepted": [
+    "You're welcome.",
+    "You're welcome!",
+    "No problem."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Four, zero, one? Thanks!"
+   ],
+   "change": "adam (Tessa → İlora), fakt (avtobus 8 → daxili nömrə 401)"
+  },
+  "reason": "Köhnə tapşırıq artıq mesaja yazılı cavabdır → Yaz → Cavab yaz. Mesajın nömrəsi c11 ilə uyğunlaşdırılıb (8), situasiya faktı özü verir.",
+  "risk": "'Thanks!' / 'Thank you!' → Situasiyaya uyğun deyil (kind reply). 'Please.' → Səhv (reply). Köhnə mesaj 'Seven? Thank you!' (Lamir) idi; hekayə xətti üçün Tessa və 8 — yazı mesajıdır, səs lazım deyil."
+ }
+]

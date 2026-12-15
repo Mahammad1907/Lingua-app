@@ -1,0 +1,553 @@
+[
+ {
+  "id": "u6d5_c02",
+  "goal": "Kafedə “Are you hungry?” sualına am ilə qısa cavab verib acdığını demək (Bölmə 6 D4-dən spiral).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Dil kafesində masaya oturursan. İşçi yaxınlaşır.\nŞəkilə bax: boşqabın boşdur, qarnın quruldayır.\nCavab ver.",
+  "learner_action": "İşçinin sualını dinləyir və mikrofonla qısa cavab verir, istəsə halını tam cümlə ilə də deyir.",
+  "accepted": [
+   "Yes, I am. I'm hungry.",
+   "Yes, I am.",
+   "Yes, I'm hungry.",
+   "I'm hungry.",
+   "Yes, I am hungry.",
+   "Yes, I am. I am hungry."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hello! Are you hungry?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Great!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İşçi “Great!” deyib menyunu masaya qoyur. “Yes, I do.” → Səhv (kind be): sual Are ilə başlayır. “I hungry.” / “I have hungry.” → Səhv (kind be). “I'm thirsty.” → Səhv (kind meaning): şəkildə boş boşqab var.",
+  "new_audio": [],
+  "visual": "mövcud: tərəf-müqabil kartı (kafe işçisi), HoldToTalk, ResultPanel | yeni: boş boşqab + qarın ikonu (kodla), U6 kafe səhnəsi fon kimi (əvvəl maket)",
+  "komek": [
+   "İpucu: Sual Are ilə başlayır, qısa cavabda da am olur. Sonra halını da de.",
+   "İlk söz: Yes,",
+   "Nümunə və səs: Yes, I am. I'm hungry. (narrator, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Bakıda idman zalında məşq bitdi. Zalın işçisi soruşur.\nŞəkilə bax: su şüşən boşdur. Cavab ver.",
+   "accepted": [
+    "Yes, I am. I'm thirsty.",
+    "Yes, I am.",
+    "Yes, I'm thirsty.",
+    "I'm thirsty.",
+    "Yes, I am thirsty."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Are you thirsty?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Here you go!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (idman zalı), fakt (hungry → thirsty); adam: adsız işçi qalır"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Lamir kafedədir və sənə yazır.\nŞəkildə: boşqabın boşdur, qarnın quruldayır. Cavab yaz.",
+   "accepted": [
+    "Yes, I am. I'm hungry.",
+    "Yes, I am.",
+    "Yes, I'm hungry.",
+    "I'm hungry."
+   ],
+   "shown_english": [
+    "Hi! I'm at the cafe. Are you hungry?"
+   ]
+  },
+  "reason": "Köhnə tapşırıq artıq üz-üzə səslə cavab idi → Danış, Cavab ver. Situasiyada “acsan” deyilmir, hal şəkillə göstərilir (cavab verilmir).",
+  "risk": "Proxy olmadan nəticə Yoxlanmadı ola bilər, yazılı yol var. Köhnə review-da danışan Lamir idi, amma səs strangerF idi (səs = kimlik); review adsız işçiyə keçdi, yeni səs 0. fərziyyə Q1 (yazılı əkiz)."
+ },
+ {
+  "id": "u6d5_c03",
+  "goal": "Kafedə yemək istəyini Can I have…, please? quruluşu ilə nəzakətlə yazmaq; yeni söz sandwich.",
+  "screen": "W1",
+  "mode": "W1.ilk",
+  "skill": "writing",
+  "situation_az": "Dil kafesində sifariş kafenin çatında yazılır.\nİstədiyin yemək menyuda işıqlanır.\nNəzakətlə istə.",
+  "learner_action": "Menyuda işıqlanan sendviçi görür, kafenin boş çatına klaviatura ilə nəzakətli istək yazır və Göndər basır.",
+  "accepted": [
+   "Can I have a sandwich, please?",
+   "Hello! Can I have a sandwich, please?",
+   "Hi! Can I have a sandwich, please?",
+   "A sandwich, please."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "sandwich",
+   "tea",
+   "coffee",
+   "water"
+  ],
+  "action_result": "Kafe yazır: “Sure! 😊”, bir az sonra sendviç masaya gəlir. “A sandwich, please.” düzdür, neytral qeyd: “Dərsin ifadəsi: Can I have a sandwich, please?”. “Can I a sandwich, please?” → Səhv (kind missing): have lazımdır. “I have a sandwich, please.” → Səhv (kind question). please yoxdursa → Kiçik qeyd (kind polite).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: kafe menyusu kartı (şəkil + ad, sandwich yeni söz kimi işıqlanır), kafe çatının başlığı",
+  "komek": [
+   "İpucu: Kafedə istək sualla başlayır, sonda please.",
+   "İlk söz: Can",
+   "Nümunə və səs: Can I have a sandwich, please? (narrator, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Hava limanında kafenin çatından sifariş verirsən.\nİstədiyin yemək menyuda işıqlanır.\nNəzakətlə istə.",
+   "accepted": [
+    "Can I have a salad, please?",
+    "Hello! Can I have a salad, please?",
+    "Hi! Can I have a salad, please?",
+    "A salad, please."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "salad",
+    "sandwich",
+    "juice",
+    "water"
+   ],
+   "change": "yer (hava limanının kafesi), fakt (sendviç → salat)"
+  },
+  "reason": "Köhnə “Düz cümləni seç” 3 cümlədən seçim idi (Duolingo tipli). Kataloq §4 bu qrupu Yaz-a verir. Üz-üzə olsaydı Danış olardı; bu hissədə danışıq artıq 3-dür, ona görə kanal kafenin çatıdır (mesaj → yaz). Öyrənən istəyi özü qurur.",
+  "risk": "Kafenin çatından sifariş real həyatda var, amma dərs hekayəsində yenidir. “A sandwich, please.” də düz sayılır, ona görə Can I have hədəfi keçilə bilər (neytral qeyd çıxır). Bacarıq oxudan yazıya keçir. Menyu kartı yeni vizualdır (maket)."
+ },
+ {
+  "id": "u6d5_c05",
+  "goal": "İşçinin “Anything else?” sualını eşidib anlamaq: sifariş hələ bitməyib, başqa nəsə istəyirsənmi.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Kafedə işçi masaların arasında gəzir.\nDinlə: o bu sözləri hansı müştəriyə deyir? Ona toxun.",
+  "learner_action": "Səsi dinləyir (mətn gizlidir, təkrar və Yavaş pulsuzdur), üç masadan birinə toxunur: yeni oturan kişi, dəftərdə sendviçi yazılmış xanım, yeməyi gəlmiş oğlan; Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "OK. Anything else?",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İşçi xanımın masasında dayanıb dəftərə yazmağa davam edir, transkript açılır: “OK. Anything else?”. Yeni oturan kişi seçilsə: Səhv (kind hearing), izah: OK deyir, deməli nəsə artıq yazılıb; else — başqa. Yeməyi gəlmiş masa seçilsə: Səhv (kind hearing).",
+  "new_audio": [],
+  "visual": "mövcud: Dinlə/Yavaş düymələri, PersonDot, ResultPanel | yeni: U6 kafe səhnəsi — 3 masa üç mərhələdə (bağlı menyu; işçinin dəftərində sendviç ikonu; boşqabda yemək), əvvəl maket",
+  "komek": [
+   "İpucu: İşçi əvvəl OK deyir: deməli, nəyisə artıq yazıb. else — başqa.",
+   "Hədəfləri azalt: yeməyi gəlmiş masa çıxır.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Ofisin kafesində kassada üç nəfər var.\nDinlə: işçi bu sözləri kimə deyir? Ona toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Coffee. OK! Anything else?",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (ofisin kafesi), adam (Lamir sifariş verir; fincanla gedən xanım və menyuya baxan kişi yayındırıcıdır), fakt (qəhvə)"
+  },
+  "reason": "Köhnə “Dinlə və anla” Azərbaycanca məna variantlarından seçim idi (Duolingo tipli). İndi eşitdiyini səhnədə hərəkətlə göstərir: sifarişi hələ yazılan müştəriyə toxunur (u4d1_c17 kimi “kimə deyir?” düzülüşü). Bacarıq dinləmə qalır.",
+  "risk": "Səhnə mərhələləri (dəftər, yemək) aydın çəkilməlidir, yoxsa cavab təxminə qalır; təsadüfi düz şansı 1/3. Review-da “Coffee.” sözü iki adama uyğundur, yalnız Anything else? ayırır. Kafe səhnəsi maket gözləyir. “Mətni göstər” nəticəsi fərziyyə Q15-ə bağlıdır."
+ },
+ {
+  "id": "u6d5_c07",
+  "goal": "“Anything else?” sualına nəzakətlə “bu qədər” demək: That's all, thanks. (və ya No, thanks.)",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "İşçi sendviçini gətirir və soruşur.\nŞəkilə bax: istədiyin hər şey artıq masadadır.\nCavab ver.",
+  "learner_action": "İşçinin sualını dinləyir və mikrofonla nəzakətli qısa cavab verir.",
+  "accepted": [
+   "That's all, thanks.",
+   "That's all, thank you.",
+   "No, thanks.",
+   "No, thank you.",
+   "No, thanks. That's all.",
+   "That's all. Thanks!"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Here you go! Anything else?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İşçi “OK!” deyib gedir, sən yeməyə başlayırsan. Yalnız “No.” → Səhv (kind polite): sərt səslənir, thanks əlavə et. “It's all, thanks.” → Səhv (kind literal): bu qədər — That's all. “Yes.” → Situasiyaya uyğun deyil.",
+  "new_audio": [],
+  "visual": "mövcud: tərəf-müqabil kartı (kafe işçisi), HoldToTalk, ResultPanel | yeni: masada sendviç və içki, yanında ✓ nişanı (kodla)",
+  "komek": [
+   "İpucu: Başqa heç nə istəmirsən: nəzakətlə “bu qədər” de, sonda təşəkkür et.",
+   "İlk söz: That's",
+   "Nümunə və səs: That's all, thanks. (narrator, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Hava limanının kafesində işçi qəhvəni verir.\nŞəkilə bax: istədiyin hər şey əlindədir.\nCavab ver.",
+   "accepted": [
+    "That's all, thanks.",
+    "That's all, thank you.",
+    "No, thanks.",
+    "No, thank you.",
+    "No, thanks. That's all."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Your coffee! Anything else?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (hava limanının kafesi), fakt (sendviç → qəhvə)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Lamir kafedədir, sənin sendviçini alıb. O yazır.\nŞəkildə: içkin artıq masandadır. Cavab yaz.",
+   "accepted": [
+    "That's all, thanks.",
+    "That's all, thank you.",
+    "No, thanks.",
+    "No, thank you.",
+    "No, thanks. That's all."
+   ],
+   "shown_english": [
+    "I have your sandwich. Anything else?"
+   ]
+  },
+  "reason": "Köhnə tapşırıq üz-üzə səslə cavab idi → Danış, Cavab ver. Situasiyada “bu qədər” deyilmir; ehtiyac şəkillə göstərilir (hər şey masadadır).",
+  "risk": "c02 ilə eyni rejimdir, amma yan-yana deyil. Proxy olmadan nəticə Yoxlanmadı ola bilər, yazılı yol var. fərziyyə Q1 (yazılı əkiz)."
+ },
+ {
+  "id": "u6d5_c08",
+  "goal": "Kafe sifarişində “That's all, thanks.” cavabını eşidib anlamaq (başqa heç nə lazım deyil); yeni söz salad.",
+  "screen": "L1",
+  "mode": "L1.hazirla",
+  "skill": "listening",
+  "situation_az": "Lamir kassada sifariş verir, sinini sən aparacaqsan.\nDinlə və siniyə yalnız onun istədiyini qoy.",
+  "learner_action": "Lamirlə işçinin söhbətini dinləyir (mətn gizlidir), menyu lövhəsinə baxır və piştaxtadakı 4 şeydən (salat, sendviç, çay, su) lazım olanı siniyə qoyur; Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "Can I have a salad, please?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Sure. Anything else?",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "That's all, thanks.",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "salad",
+   "sandwich",
+   "tea",
+   "water"
+  ],
+  "action_result": "Sinidə yalnız salat olanda onu masaya aparırsan, Lamir “Thanks!” deyir, transkript açılır. Artıq şey qoyulsa: Səhv (kind hearing), izah: That's all — bu qədər, Lamir başqa heç nə istəmir. Salat yoxdursa: Səhv (kind hearing).",
+  "new_audio": [],
+  "visual": "mövcud: SortBoard (sini), Dinlə/Yavaş, ResultPanel | yeni: U6 kafe piştaxtası və menyu lövhəsi (şəkil + ad, salad yeni söz kimi işıqlanır), əvvəl maket",
+  "komek": [
+   "İpucu: Lamir əvvəl bir şey istəyir. İşçinin sualından sonra onun cavabına diqqət et.",
+   "Hədəfləri azalt: piştaxtada 2 şey qalır (salat və çay).",
+   "Mətni göstər: söhbət yazı ilə görünür (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Qatarın kafesində Tessa sifariş verir, sinini sən aparırsan.\nDinlə və siniyə yalnız onun istədiyini qoy.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "friend",
+     "text": "Can I have a sandwich, please?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Sure. Anything else?",
+     "existing": true
+    },
+    {
+     "role": "friend",
+     "text": "That's all, thanks.",
+     "existing": true
+    },
+    {
+     "role": "friend",
+     "text": "Oh, thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "salad",
+    "sandwich",
+    "juice",
+    "water"
+   ],
+   "change": "adam (Lamir → Tessa), yer (qatarın kafesi), fakt (salat → sendviç)"
+  },
+  "reason": "Kataloq pilotu: u6d5_c08 → Dinlə və et. Köhnə “Söhbəti tamamla” 3 cavabdan seçim idi. İndi söhbəti dinləyib sinini hazırlayırsan: “That's all” anlaşılmasa artıq şey qoyulur. Hazırla rejimi mövcud səslərlə işləyir.",
+  "risk": "V1 bu pilotu Son qərar kimi düşünürdü; Lamirin fikir dəyişən sətri yoxdur (yeni səs lazım olardı), ona görə Hazırla seçildi, yeni səs 0. Menyuda adlar yazılıdır, ona görə salad sözü həm eşidilir, həm görünür. Bacarıq oxudan dinləməyə keçir. Kafe piştaxtası maket gözləyir."
+ },
+ {
+  "id": "u6d5_c09",
+  "goal": "Kafe sifarişinin axınını oxuyub anlamaq: istək → Anything else? → cavab → Here you go!",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Kassada bir xanım sifariş verir. Söhbət balonlardadır.\nOxu və onun sinisini tap.",
+  "learner_action": "Dörd balonu oxuyur və piştaxtadakı 4 sinidən xanımın sifarişinə uyğun olana toxunur (sendviç və su; yalnız sendviç; salat və su; sendviç, su və çay); Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Can I have a sandwich, please?",
+   "Sure. Anything else?",
+   "Water, please. That's all, thanks.",
+   "Here you go!"
+  ],
+  "action_result": "İşçi sinini xanıma verir, xanım gülümsəyir. Yalnız sendviç seçilsə: Səhv (kind meaning), izah: Anything else? sualına su da istədi. Çaylı sini: Səhv (kind meaning), izah: That's all — başqa heç nə. Salatlı sini: Səhv (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: TapText balonları, ResultPanel | yeni: kafe piştaxtasında 4 sini (ikonlarla), U6 kafe səhnəsi",
+  "komek": [
+   "İpucu: Sifariş iki addımdadır: birinci istək və işçinin sualından sonrakı cavab.",
+   "Hədəfləri azalt: 2 sini qalır.",
+   "Açar sözün mənası: Anything else? — başqa nəsə?; That's all — bu qədər."
+  ],
+  "review_variant": {
+   "situation_az": "Vağzalın kafesində Lamir sifariş verir.\nSöhbəti oxu və onun sinisini tap.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Can I have a salad, please?",
+    "Sure. Anything else?",
+    "Juice, please. That's all, thanks.",
+    "Here you go!"
+   ],
+   "change": "adam (Lamir), yer (vağzalın kafesi), fakt (salat və şirə)"
+  },
+  "reason": "Köhnə “Söhbəti sırala” balonları sıralamaq idi (Duolingo tipli). İndi söhbətin axınını oxuyub nəticəyə görə hərəkət edirsən: düz sinini tapırsan. Bacarıq oxu qalır.",
+  "risk": "c08 də sifariş/sini mövzusudur, amma o dinləmə və tək şeydir, bu oxu və iki addımlı sifarişdir. “Water, please. That's all, thanks.” birləşmiş replikadır (mövcud strangerF səsində də belədir). R1-də cavabdan əvvəl səs yoxdur."
+ },
+ {
+  "id": "u6d5_c10",
+  "goal": "Kafe suallarına uyğun cavabı tanımaq: Are you…? → Yes, I am · yoxsa sualı → seçilən şey · Anything else? → That's all, thanks.",
+  "screen": "R1",
+  "mode": "R1.cavabsiz",
+  "skill": "reading",
+  "situation_az": "Lamir kafedən İloraya yazır, ona da yemək alır.\nİlora bir suala cavab verməyib. O suala toxun.",
+  "learner_action": "Çatı oxuyur, İloranın iki cavabını uyğun suallara bağlayır və cavabsız qalan sualın balonuna toxunur; Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! I'm at the cafe. Coffee or tea?",
+   "Are you hungry?",
+   "Tea, please.",
+   "OK! Anything else?",
+   "That's all, thanks."
+  ],
+  "action_result": "Lamir yenidən yazır: “Are you hungry? 😊”. “Coffee or tea?” seçilsə: Səhv (kind meaning), izah: Tea, please — yoxsa sualının cavabıdır. “Anything else?” seçilsə: Səhv (kind meaning), izah: That's all, thanks — onun cavabıdır.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (mesaj lenti), ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Hər cavab hansı suala uyğundur? Are ilə başlayan suala Yes, I am və ya No ilə cavab verilir.",
+   "Hədəfləri azalt: 2 sual qalır.",
+   "Açar sözün mənası: That's all — bu qədər."
+  ],
+  "review_variant": {
+   "situation_az": "Tessa kafedən Lamirə yazır, ona da içki alır.\nLamir bir suala cavab verməyib. O suala toxun.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! I'm at the cafe. Are you thirsty?",
+    "Sandwich or salad?",
+    "Yes, I am. Water, please.",
+    "Sure! Anything else?",
+    "That's all, thanks."
+   ],
+   "change": "adam (Tessa və Lamir), fakt (cavabsız qalan yoxsa sualıdır: sendviç və ya salat)"
+  },
+  "reason": "Köhnə “Söhbət” sual-cavab cütləşdirmə idi (match). Kataloqda u6d5_c10 u6d1_c08 və u6d3_c09 ilə bir qrupdadır; onlar Cavabsız qalan-a keçib. Oxu bacarığı saxlanır (U6 oxu hədəfi), cavab növünün suala uyğunluğu yoxlanır.",
+  "risk": "V1 bu tapşırığı Mini dialoq kimi düşünürdü (üz-üzə); bu hissədə Mini dialoq c12-dədir və oxu azdır, ona görə kanal çata çevrildi. “That's all” bəzən gizli cavab kimi oxuna bilər; düz seçim yalnız açıq cavabsız sualdır (izah buna görədir). Sıra tələsi: “Tea, please.” “Are you hungry?” balonunun altındadır."
+ },
+ {
+  "id": "u6d5_c12",
+  "goal": "“Anything else?” sualına yeni şey istəmək (Yes, a salad, please. / Can I have a salad, please?) və içki sualına öz seçimini demək.",
+  "screen": "S3",
+  "mode": "S3.budaq",
+  "skill": "speaking",
+  "situation_az": "Bir az sonra işçi yenə masana gəlir.\nRol kartı: salat istəyirsən, içkini özün seç.",
+  "learner_action": "İki növbədə səslə cavab verir: əvvəl işçinin sualına salat istəyir, sonra içki sualına öz seçimini deyir və ya nəzakətlə imtina edir.",
+  "accepted": [
+   "Yes, a salad, please.",
+   "Can I have a salad, please?",
+   "Yes, can I have a salad, please?",
+   "A salad, please.",
+   "Tea, please.",
+   "Coffee, please.",
+   "No, thanks."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Anything else?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Sure!",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Coffee or tea?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "1-ci növbə: salat istəyəndə işçi “Sure!” deyir və “Coffee or tea?” soruşur. “That's all, thanks.” → Situasiyaya uyğun deyil (rol kartında salat var). Yalnız “Yes.” → Səhv (kind missing): nə istədiyini də de. “Can I a salad” → Səhv (kind missing). 2-ci növbə: seçim + please və ya “No, thanks.” → işçi “OK!” deyir, salat masaya gəlir. “Yes.” → Səhv (kind reply): bu, yoxsa sualıdır.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline lenti, HoldToTalk | yeni: rol kartı ikonları (salat; çay və qəhvə sual işarəsi ilə), növbə göstəricisi",
+  "komek": [
+   "İpucu: 1-ci növbədə əvvəl hə de, sonra istədiyin yemək və please. 2-ci növbədə seçdiyin içkini de.",
+   "İlk söz: Yes, (1-ci növbə)",
+   "Nümunə və səs: Yes, a salad, please. (narrator, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Ofisin kafesində işçi masana gəlir.\nRol kartı: sendviç istəyirsən, içkini özün seç.",
+   "accepted": [
+    "Yes, a sandwich, please.",
+    "Can I have a sandwich, please?",
+    "A sandwich, please.",
+    "Juice, please.",
+    "Water, please.",
+    "No, thanks."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Anything else?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Sure!",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Juice or water?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (ofisin kafesi), fakt (salat → sendviç; içki sualı: şirə və ya su)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Lamir kafedədir, sənə çay alıb. O yazır.\nRol kartında: salat da istəyirsən. Cavab yaz.",
+   "accepted": [
+    "Yes, a salad, please.",
+    "Can I have a salad, please?",
+    "Yes, can I have a salad, please?",
+    "A salad, please."
+   ],
+   "shown_english": [
+    "I have your tea. Anything else?"
+   ]
+  },
+  "reason": "Köhnə tapşırıq üz-üzə tək cavab idi. Mini dialoqa çevrildi: əsas növbə köhnə məqsəddir (salat istəmək), ikinci növbə D1-in “Coffee or tea?” sualını spiral kimi qaytarır və sərbəst seçimdir. Hissədə yeganə Mini dialoqdur.",
+  "risk": "2 növbə 2 proxy sorğusudur. Proxy olmadan şaxə yalnız yazılı yolda real olur. Yük çəkisi 2.5 (ağır tapşırıq) hissənin sonundadır. fərziyyə Q1 (yazılı əkiz)."
+ },
+ {
+  "id": "u6d5_c11",
+  "goal": "Mesajla iki xahiş yazmaq: yoxsa sualına seçdiyin içki + please, sonra yeməyi Can I have…, please? ilə istəmək.",
+  "screen": "W1",
+  "mode": "W1.iki",
+  "skill": "writing",
+  "situation_az": "Ertəsi gün səhər evdəsən. Tessa kafedən yazır.\nBirinci mesajda içkini seç.\nİkincidə şəkildəki yeməyi də istə.",
+  "learner_action": "Tessanın mesajını oxuyur, iki sahəyə iki ayrı mesaj yazır: əvvəl seçdiyi içki, sonra şəkildəki sendviçi nəzakətlə istəyir; Göndər basır.",
+  "accepted": [
+   "Tea, please.",
+   "Coffee, please.",
+   "Tea, thanks.",
+   "Can I have a sandwich, please?",
+   "And a sandwich, please.",
+   "A sandwich, please."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! I'm at the cafe. Coffee or tea? 😊"
+  ],
+  "action_result": "Tessa yazır: “OK!” və “Sure! 😊”, sonra şəkil: sinidə içki və sendviç. Birinci mesajda “Yes.” → Səhv (kind reply): seçdiyin şeyi yaz. “I have a sandwich, please.” → Səhv (kind question). “Can I a sandwich” → Səhv (kind missing). please yoxdursa → kind polite.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (thread + pills), iki Field (TwoTask) | yeni: sendviç şəkli (kodla və ya emoji 🥪)",
+  "komek": [
+   "İpucu: Birinci mesajda seçdiyin içkini yaz, sonda please; ikincidə yeməyi nəzakətlə istə.",
+   "İlk söz: Tea və ya Coffee (1-ci mesaj), Can (2-ci mesaj)",
+   "Nümunə və səs: Tea, please. · Can I have a sandwich, please? (narrator səsləri var)"
+  ],
+  "review_variant": {
+   "situation_az": "Günortadır, ofisdəsən. Lamir kafedən yazır.\nBirinci mesajda içkini seç.\nİkincidə şəkildəki yeməyi də istə.",
+   "accepted": [
+    "Tea, please.",
+    "Coffee, please.",
+    "Can I have a salad, please?",
+    "And a salad, please.",
+    "A salad, please."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! I'm at the cafe. Coffee or tea?"
+   ],
+   "change": "adam (Tessa → Lamir), yer (ofis), fakt (sendviç → salat)"
+  },
+  "reason": "Köhnə “İki mesaj yaz” mesaj kanalıdır → Yaz, İki mesaj. Situasiyada “çay istə” əvəzinə içki sərbəst seçilir, yemək şəkillə göstərilir (cavab verilmir).",
+  "risk": "İçki indi sərbəstdir (köhnə: yalnız çay); bu sənin seçimindir, Tessanın çay/qəhvə kanonuna toxunmur (fərziyyə Q5). İki mesaj ağır tapşırıqdır (yük 1.5), hissənin sonundadır."
+ }
+]

@@ -1,0 +1,487 @@
+[
+ {
+  "id": "u6d6_c02",
+  "goal": "Yemək təklifinə razılaşıb səbəbini demək: “Yes, please. I'm hungry.” (am ilə, have yox).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Süfrə hazırdır. İlora nənəsinin şorbasını təklif edir.\nSəhərdən heç nə yeməmisən. Razılaş və səbəbini de.",
+  "learner_action": "İloranın təklifini eşidir (mətn görünmür) və mikrofona razılığını və səbəbini deyir; istəsə yazılı yolla yazır.",
+  "accepted": [
+   "Yes, please. I'm hungry.",
+   "Yes, please. I am hungry.",
+   "Yes, I'm hungry.",
+   "Sure! I'm hungry.",
+   "Yes, thanks. I'm hungry.",
+   "I'm hungry."
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Soup?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Sure. Here you go.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İlora kasaya şorba süzür, “Sure. Here you go.” deyib kasanı sənin qabağına qoyur. Yalnız “Yes, please.” → Bir hissə qaldı (səbəbini de). “I hungry.” / “I have hungry.” → Səhv (kind be). “I'm thirsty.” → Səhv (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, İloranın avatarı (girl), şorba kasası emojisi 🍲, boş boşqab 🍽️, HoldToTalk, ResultPanel | yeni: “Özünü dinlə” paneli (ortaq), U6 mövzu səhnəsi — süfrə (kataloq §6, axşam tonu, əvvəl maket)",
+  "komek": [
+   "İpucu: İki şey de: əvvəl nəzakətlə razılaş, sonra niyə istədiyini de (am lazımdır, have yox).",
+   "İlk söz: Yes,",
+   "Nümunə və səs: Yes, please. I'm hungry. (narrator, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Restorandasan. Ofisiant günün şorbasını təklif edir.\nSəhərdən heç nə yeməmisən. Razılaş və səbəbini de.",
+   "accepted": [
+    "Yes, please. I'm hungry.",
+    "Yes, please. I am hungry.",
+    "Yes, I'm hungry.",
+    "Sure! I'm hungry.",
+    "I'm hungry."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Soup?",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Sure!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (adsız ofisiant, strangerM), yer (restoran)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Tessa evdən sənə yazır. Sən də yaxındasan.\nSəhərdən heç nə yeməmisən. Cavab yaz və səbəbini de.",
+   "accepted": [
+    "Yes, please. I'm hungry.",
+    "Yes, I'm hungry.",
+    "Yes, please! I'm hungry.",
+    "Yes, I am. I'm hungry.",
+    "I'm hungry."
+   ],
+   "shown_english": [
+    "I'm at home. I have soup! 🍲 Are you hungry?"
+   ]
+  },
+  "reason": "Üz-üzə təklifə cavabdır, köhnə tapşırıq da səslə cavab idi. Danış → Cavab ver olduğu kimi qalır; situasiyadan “acdığını de” (hədəfin tərcüməsi) çıxdı, yerinə ehtiyac (səhərdən yeməmisən) və boş boşqab ikonu gəldi.",
+  "risk": "Proxy olmadan nəticə Yoxlanmadı ola bilər, yazılı yol var (fərziyyə Q2). Yazılı əkiz W1.cavab (fərziyyə Q1). Köhnə səs strangerF idi, situasiyada İlora danışır: girl “Soup?” və “Sure. Here you go.” mövcuddur (səs = kimlik, yeni səs yoxdur). “Yes, please.” iki hissəli cavabın birinci hissəsidir (joinSituation)."
+ },
+ {
+  "id": "u6d6_c04",
+  "goal": "Yeməyi özün tərifləmək: “It's delicious!” (It's ilə tam cümlə).",
+  "screen": "S1",
+  "mode": "S1.basla",
+  "skill": "speaking",
+  "situation_az": "Nənə sənə şorba süzür. Dadırsan. 😋\nİlora sənə baxır, nənə də gözləyir.\nŞorbanı təriflə.",
+  "learner_action": "Heç kim sual vermir. Öyrənən söhbəti özü açır və mikrofona yeməyi tərifləyən cümləni deyir (və ya yazılı yolla yazır).",
+  "accepted": [
+   "It's delicious!",
+   "It is delicious!",
+   "Oh, it's delicious!",
+   "It's delicious! Thank you!",
+   "Oh, it's delicious! Thanks!"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İlora nənəyə tərcümə edir, nənə gülümsəyir; İlora “Thank you!” deyir. “It delicious!” → Səhv (kind be): ’s lazımdır. Təkcə “Delicious!” → Səhv (kind missing): tam cümlə de. “I like the soup.” → Düz, neytral qeyd: “Dərsin ifadəsi: It's delicious!”.",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, İloranın avatarı (girl), şorba kasası 🍲 və 😋 ikonu, HoldToTalk, ResultPanel | yeni: “Özünü dinlə” paneli (ortaq), U6 süfrə səhnəsində nənə fiquru (kodla, əvvəl maket)",
+  "komek": [
+   "İpucu: Yeməyin dadını tərifləyən cümlə de. “o” ilə başla: It's.",
+   "İlk söz: It's",
+   "Nümunə və səs: It's delicious! (narrator, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə Lamirlə oturmusan. Sendviçini dadırsan. 😋\nLamir sənə baxır. Sendviçi təriflə.",
+   "accepted": [
+    "It's delicious!",
+    "It is delicious!",
+    "Oh, it's delicious!"
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Great! 😄",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Lamir), yer (kafe), fakt (sendviç)"
+  },
+  "written_twin": {
+   "mode": "W1.sekil",
+   "situation_az": "Nənənin şorbasının şəklini Lamirə göndərirsən. 😋\nŞəklin altına şorba haqqında qısa fikir yaz.",
+   "accepted": [
+    "It's delicious!",
+    "It is delicious!",
+    "Oh, it's delicious!",
+    "The soup is delicious!"
+   ],
+   "shown_english": []
+  },
+  "reason": "Köhnə “Dinlə və təkrarla” izolə təkrar idi (qayda 2). Növbə sənindir uyğun gəlmir: tərəf-müqabilin tərifi (“Oh, nice!”) özü də qəbul olunan cavab olardı, yəni təkrar qalardı. Sən başla rejimində öyrənən tərifi situasiyadan özü çıxarır; danışıq bacarığı qalır. c02 (Cavab ver) ilə yan-yana fərqli rejimdir.",
+  "risk": "Tələffüz qeydi (di-Lİ-şəs, c = ş) P1-ə keçir. “I like the soup.” də düz və uyğundur, Düz sayılır (neytral qeyd ilə). Proxy olmadan Yoxlanmadı ola bilər (fərziyyə Q2); yazılı əkiz W1.sekil (fərziyyə Q1). Nənə danışmır, yalnız fiqurdur: “nənə ingiliscə danışmır” çərçivəsi c07, c09, c10-da da işlənir, kanona qeyd olunmalıdır."
+ },
+ {
+  "id": "u6d6_c06",
+  "goal": "Doyduğunu nəzakətlə deyən cümlədə köçürmə səhvini tapıb düzəltmək: “I'm full.” (have yox).",
+  "screen": "W1",
+  "mode": "W1.qaralama",
+  "skill": "writing",
+  "situation_az": "İlora qrup çatına yazır. Lamir evdə artıq şam edib.\nLamir cavabını əvvəl sənə şəxsi mesajla göstərir.\nQaralamada bir səhv var. Düzəlt və göndər.",
+  "learner_action": "İloranın mesajını və Lamirin qaralamasını oxuyur, sahədəki cümləni düzəldib Göndər basır.",
+  "accepted": [
+   "No, thanks. I'm full.",
+   "No, thanks. I am full.",
+   "No, thank you. I'm full.",
+   "No thanks, I'm full."
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "OK! 😄",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Hi! I have soup and bread. Are you hungry? 🍲",
+   "No, thanks. I have full."
+  ],
+  "action_result": "Düzəlmiş mesaj Lamirin adından qrup çatına düşür, İlora “OK! 😄” yazır. Qaralamanı dəyişmədən göndərmək → Səhv (kind literal): doymuşam — I'm full, have yox. “No, thanks. I full.” → Səhv (kind be). “No. I'm full.” → Səhv (kind polite).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline (qrup çatı, İlora və Lamir avatarları), Field, ResultPanel | yeni: qaralama sahəsi (draft, W1.qaralama), şəxsi mesaj nişanı",
+  "komek": [
+   "İpucu: hungry kimi düşün: “doymuşam” cümləsində have işlənmir.",
+   "İlk söz: No, (səhv ikinci cümlədədir)",
+   "Nümunə və səs: No, thanks. I'm full. (narrator, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Tessa kafedən Lamirə yazır. Lamir artıq nahar edib.\nLamir cavabını əvvəl sənə göstərir.\nQaralamada bir səhv var. Düzəlt və göndər.",
+   "accepted": [
+    "Sorry! I'm full.",
+    "Sorry, I'm full.",
+    "Sorry! I am full.",
+    "No, thanks. I'm full."
+   ],
+   "partner_lines": [
+    {
+     "role": "friend",
+     "text": "OK! 😄",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "I'm at the cafe. I have bread and cheese. Are you hungry?",
+    "Sorry! I have full."
+   ],
+   "change": "adam (Tessa yazır), yer (kafe), qaralama başqadır (Sorry! I have full.), kind eyni (literal)"
+  },
+  "reason": "Kataloq §10 pilotu: u6d6_c06 Qaralamanı düzəlt-dir. Köhnə “Söhbəti tamamla” 3 cümlədən seçim idi, səhv variant “I have full.” idi. İndi bu səhv Lamirin (bölmədə səhv edən personaj) qaralamasındadır; öyrənən onu özü tapır və düz cümləni yazır. Bacarıq oxudan yazıya keçir; dərs günündə yeganə qaralamadır.",
+  "risk": "Fərziyyə Q9 (U3+ dərsdə W1.qaralama ≤1). Qaralama səslənmir, emoji yoxdur; narrator “No, thanks. I have full.” faylı deny-list-dədir, çalınmır. Yeni draft yoxlayıcısı lazımdır. Kanal dəyişdi: üz-üzə (İlora Tessaya) → qrup çatı (Lamir İloraya). Nəzakət xətası (“No.”) qaralamada deyil, variant kimi qalır. c08-də də eyni hədəf yazılır (W1.cavab): dərsin özəyi təkrarlanır."
+ },
+ {
+  "id": "u6d6_c07",
+  "goal": "“It's delicious!” tərifini eşidib onu “I'm full.” və “I'm hungry.” cümlələrindən ayırmaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Nənə ingiliscə bilmir, sən ona kömək edirsən.\nQonşu xanım şorbanı dadıb nəsə deyir.\nDinlə və lazım olana toxun.",
+  "learner_action": "Səsi dinləyir (mətn gizlidir; təkrar və Yavaş pulsuzdur) və səhnədəki 4 hədəfdən birinə toxunur: nənəyə 👍 göstər, xanımın boşqabını götür, xanıma çörək ver, xanıma su ver. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Oh, it's delicious!",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Oh, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Nənəyə 👍 göstərilir, nənə gülümsəyib xanıma bir az da şorba süzür; xanım “Oh, thanks!” deyir, transkript açılır. Boşqabı götürmək → Səhv (kind hearing): izah “I'm full. — doymuşam; səsdə It's delicious! var”. Çörək və ya su → Səhv (kind hearing).",
+  "new_audio": [],
+  "visual": "mövcud: AudioPanel (Dinlə/Yavaş), SceneSpots, emojilər 👍🍽️🍞💧, ResultPanel | yeni: U6 süfrə səhnəsi (nənə və qonşu xanım fiqurları, kodla, əvvəl maket)",
+  "komek": [
+   "İpucu: Xanım yeməyin dadı haqqında danışır, yoxsa özü haqqında?",
+   "Hədəfləri azalt: su və çörək çıxır, 👍 və boşqab qalır.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Restoranda işləyirsən. Ofisiant xanım müştəriyə nəsə deyir.\nKişi müştəri cavab verir.\nDinlə və lazım olana toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Bread?",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "No, thanks. I'm full.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (adsız ofisiant və müştəri), yer (restoran), fakt (doymaq: düz hədəf — boşqabı götür; çörək səbəti, aşpaza 👍, su yayındırıcıdır)"
+  },
+  "reason": "Köhnə tapşırıq üç Azərbaycanca məna arasından seçim idi (Duolingo tipli). İndi eşitdiyini hərəkətlə göstərir: tərifi eşidib nənəyə 👍 göstərir; doymaq və acmaq yayındırıcıları hərəkət kimi səhnədədir. Transkript yalnız sonra açılır. Bacarıq dinləmə qalır.",
+  "risk": "Köhnə situasiyada danışan İlora idi, amma səs strangerF idi; girl “Oh, it's delicious!” yoxdur. Yeni səs yazmamaq üçün danışan adsız qonşu xanımdır (səs = kimlik). Nənənin ingiliscə bilməməsi çərçivədir, kanona qeyd olunmalıdır. Fərziyyə Q15 (Mətni göstər)."
+ },
+ {
+  "id": "u6d6_c08",
+  "goal": "Mesajla gələn yemək təklifinə nəzakətlə imtina edib doyduğunu yazmaq: “No, thanks. I'm full.”",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Şam yeməyindən sonra Lamir sənə yazır.\nNənənin süfrəsindən sonra daha heç nə yeyə bilmirsən.\nNəzakətlə cavab yaz.",
+  "learner_action": "Lamirin mesajını oxuyur və sahəyə özü cavab yazıb göndərir (kafel yoxdur).",
+  "accepted": [
+   "No, thanks. I'm full.",
+   "No, thanks. I am full.",
+   "No, thank you. I'm full.",
+   "No thanks, I'm full.",
+   "Sorry, I'm full. Thanks!"
+  ],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "OK! 😄",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Hi! I have cake! 🍰 Are you hungry?"
+  ],
+  "action_result": "Mesaj göndərilir, Lamir “OK! 😄” yazır. “No.” → Səhv (kind polite). “I full.” → Səhv (kind be). “I have full.” → Səhv (kind literal). “Yes, please.” → Situasiyaya uyğun deyil (kind situation). “I'm hungry.” → Səhv (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline (Lamirin avatarı), Field, ResultPanel, tort emojisi 🍰 | yeni: —",
+  "komek": [
+   "İpucu: Əvvəl nəzakətlə imtina et, sonra səbəbini yaz.",
+   "İlk söz: No,",
+   "Nümunə və səs: No, thanks. I'm full. (narrator, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Nahardan sonra Tessa kafedən sənə yazır.\nSən artıq nahar etmisən, daha heç nə istəmirsən.\nNəzakətlə cavab yaz.",
+   "accepted": [
+    "No, thanks. I'm full.",
+    "No, thanks. I am full.",
+    "No, thank you. I'm full.",
+    "Sorry, I'm full. Thanks!"
+   ],
+   "partner_lines": [
+    {
+     "role": "friend",
+     "text": "OK! 😄",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "I'm at the cafe. I have soup and bread. Are you hungry?"
+   ],
+   "change": "adam (Tessa), yer (kafe), fakt (şorba və çörək)"
+  },
+  "reason": "Kanal mesajdır, ona görə Yaz → Cavab yaz qalır. Köhnə tapşırıq söz kafelləri ilə qurulurdu; U6-da söz bankı yoxdur (fərziyyə Q20 yalnız U1–U2), öyrənən cümləni özü yazır.",
+  "risk": "Hədəf c06 (qaralama) və c11 (danışıq) ilə eynidir: dərsin özəyi müxtəlif kanallarda təkrarlanır. “Sorry, I'm full.” də nəzakətlidir, qəbul olunur. Situasiya “doymusan” sözünü vermir, ehtiyacı verir."
+ },
+ {
+  "id": "u6d6_c09",
+  "goal": "Süfrədə təklifə verilən cavabları anlamaq: Yes, please. — razılıq; No, thanks. I'm full. — imtina.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Nənə ingiliscə bilmir, sən ona kömək edirsən.\nSüfrədə İlora qonaqlarla danışır. Oxu.\nİki kasa şorbanı lazım olan adamlara ver.",
+  "learner_action": "Dörd balonu oxuyur (səs yoxdur) və iki şorba kasasını süfrədəki adamlara sürüşdürür: İlora, Tessa, qonşu xanım, qonşu kişi. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "friend",
+    "text": "Oh, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "More soup?",
+   "Yes, please. It's delicious!",
+   "No, thanks. I'm full.",
+   "Yes, please."
+  ],
+  "action_result": "Kasalar Tessaya və qonşu kişiyə gedir; Tessa “Oh, thanks!” deyir (cavabdan sonra). Qonşu xanıma kasa → Səhv (kind meaning): “No, thanks. I'm full. — yox, sağ ol, doymuşam”. İloraya kasa → Səhv (kind meaning): təklif edən odur.",
+  "new_audio": [],
+  "visual": "mövcud: PersonDot, SortBoard, şorba kasası 🍲, ResultPanel | yeni: give lövhəsi (R1.kime), U6 süfrə səhnəsi (4 adam, danışan balonları kodla)",
+  "komek": [
+   "İpucu: Hər cavabın əvvəlinə bax: Yes yoxsa No?",
+   "Hədəfləri azalt: İlora çıxır, 3 adam qalır.",
+   "Açar sözün mənası: full — tox, doymuş."
+  ],
+  "review_variant": {
+   "situation_az": "Tessanın evində axşam yeməyidir. Tessa qonaqlarla danışır.\nOxu və iki dilim tortu lazım olan adamlara ver.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "Cake?",
+    "No, thanks. I'm full.",
+    "Yes, please. I'm hungry.",
+    "Yes, please!"
+   ],
+   "change": "adam (Tessa təklif edir; İlora imtina edir, Lamir və Tessanın qonşusu razılaşır), yer (Tessanın evi), fakt (tort)"
+  },
+  "reason": "Köhnə “Söhbət” cütləşdirmə idi (qayda 2: match pairs yoxdur). Oxu və et → Kimə? rejimində öyrənən cavabları oxuyub real iş görür: şorbanı yalnız istəyənə verir. Bacarıq oxu qalır (U6-da oxu payı hədəfdən aşağı düşüb, ona görə oxu saxlanır).",
+  "risk": "Köhnə tapşırıqda öyrənən İloranın 3 sözünə cavab seçirdi (istehsala yaxın); indi cavabları anlayır. “Do you like the soup? — Yes, I do.” cütü burada yoxdur, c10 və c04 tərifi işləyir. Danışan balonları mətndir (üçüncü şəxs, kataloq §4 qaydası: anlayır, yalnız mətn → Oxu və et). Təsadüfi düz paylama 1/6."
+ },
+ {
+  "id": "u6d6_c10",
+  "goal": "Söhbətin ardıcıllığını anlamaq: tərifdən sonra gələn təklifə “No, thanks. I'm full.” — son söz imtinadır.",
+  "screen": "R1",
+  "mode": "R1.son",
+  "skill": "reading",
+  "situation_az": "Nənə tortu kəsir, ingiliscə bilmir.\nİlora ilə Tessanın söhbətini oxu.\nNənəyə göstər: Tessanın boşqabı ilə nə etsin?",
+  "learner_action": "Dörd balonu oxuyur (səs yoxdur) və nənənin yanındakı 3 hərəkət kartından birinə toxunur: Tessaya yenə tort qoy, boşqabı götür, Tessaya şorba qoy. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "friend",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Do you like the cake?",
+   "Yes! It's delicious!",
+   "More cake?",
+   "No, thanks. I'm full."
+  ],
+  "action_result": "Nənə Tessanın boşş boşqabını götürür, Tessa “Thanks!” deyir (cavabdan sonra). “Yenə tort qoy” → Səhv (kind meaning): izah “Tessa tortu bəyənir, amma son sözü: No, thanks. I'm full.” “Şorba qoy” → Səhv (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread tipli balonlar (İlora və Tessa avatarları), SceneSpots, emojilər 🍰🍽️🍲, ResultPanel | yeni: U6 süfrə səhnəsi (nənə və hərəkət kartları, kodla)",
+  "komek": [
+   "İpucu: Tessanın son cavabına bax: o nə istəyir?",
+   "Hədəfləri azalt: şorba kartı çıxır, 2 kart qalır.",
+   "Açar sözün mənası: full — tox, doymuş."
+  ],
+  "review_variant": {
+   "situation_az": "Restoranda ofisiant İlora ilə danışır.\nSöhbəti oxu və ofisianta göstər: İloranın kasası ilə nə etsin?",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "girl",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "Do you like the soup?",
+    "Yes! It's delicious!",
+    "More soup?",
+    "No, thanks. I'm full."
+   ],
+   "change": "adam (adsız ofisiant və İlora), yer (restoran), fakt (şorba; kartlar: yenə şorba süz, kasanı götür, çörək qoy)"
+  },
+  "reason": "Köhnə “Söhbəti sırala” balonları sıraya düzdürürdü (Duolingo tipli). Oxu və et → Son vəziyyət rejimində öyrənən söhbəti oxuyur və son sözə görə iş görür; ilk təəssürat (tərif → yenə tort) yayındırıcı kimi hədəflərdədir. Üçüncü şəxs söhbəti, yalnız mətn → oxu (kataloq §4).",
+  "risk": "Söhbətin sırası artıq düzdür; sıralama bacarığı ayrıca yoxlanmır, onun yerinə tərif və imtinanın fərqi yoxlanır. c09 ilə yan-yana Oxu və et-dir, rejim fərqlidir (Kimə? → Son vəziyyət). 3 hədəf: təsadüfi tapma 1/3."
+ },
+ {
+  "id": "u6d6_c11",
+  "goal": "Yenə təklif olunanda nəzakətlə imtina edib doyduğunu demək: “No, thanks. I'm full.”",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Axşam bitir. İlora sənə yenə tort təklif edir.\nDaha istəmirsən. Nəzakətlə cavab ver və səbəbini de.",
+  "learner_action": "İloranın təklifini eşidir, boş boşqab və qarnına qoyulmuş əl ikonuna baxır və mikrofona imtinanı və səbəbini deyir (və ya yazılı yolla yazır).",
+  "accepted": [
+   "No, thanks. I'm full.",
+   "No, thanks. I am full.",
+   "No, thank you. I'm full.",
+   "It's delicious! No, thanks. I'm full.",
+   "No, thanks. I'm full. It's delicious!"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "More cake?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İlora tortu kənara qoyur və “OK!” deyir. Yalnız “No, thanks.” → Bir hissə qaldı (səbəbini de). “I full.” → Səhv (kind be). “I have full.” → Səhv (kind literal). Yalnız “No.” → Səhv (kind polite). “Yes, please.” → Situasiyaya uyğun deyil.",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, İloranın avatarı (girl), tort 🍰, boş boşqab 🍽️ və qarına qoyulmuş əl ikonu, HoldToTalk, ResultPanel | yeni: “Özünü dinlə” paneli (ortaq)",
+  "komek": [
+   "İpucu: Əvvəl nəzakətlə imtina et, sonra niyə istəmədiyini de (am lazımdır).",
+   "İlk söz: No,",
+   "Nümunə və səs: No, thanks. I'm full. (narrator, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Tessanın evində axşam çayıdır. Tessa sənə yenə çay təklif edir.\nDaha istəmirsən. Nəzakətlə cavab ver və səbəbini de.",
+   "accepted": [
+    "No, thanks. I'm full.",
+    "No, thanks. I am full.",
+    "No, thank you. I'm full."
+   ],
+   "partner_lines": [
+    {
+     "role": "friend",
+     "text": "More tea?",
+     "existing": true
+    },
+    {
+     "role": "friend",
+     "text": "OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Tessa), yer (Tessanın evi), fakt (çay)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Səhər Lamir sənə yazır. Sən indicə səhər yeməyi yemisən.\nDaha heç nə istəmirsən. Nəzakətlə cavab yaz.",
+   "accepted": [
+    "No, thanks. I'm full.",
+    "No, thanks. I am full.",
+    "No, thank you. I'm full.",
+    "Sorry, I'm full. Thanks!"
+   ],
+   "shown_english": [
+    "Hi! I have eggs and cheese. Are you hungry? 🍳"
+   ]
+  },
+  "reason": "Kataloqun S1.cavab nümunəsidir (§5). Üz-üzə təklifə cavab, Danış → Cavab ver. Situasiyadan “doyduğunu de” (hədəfin tərcüməsi) çıxdı; doymaq şəkillə göstərilir. Köhnə strangerF səsi İloranın girl səsi ilə əvəz olunur (pulsuz, səs var).",
+  "risk": "Proxy olmadan Yoxlanmadı ola bilər (fərziyyə Q2); yazılı əkiz W1.cavab (fərziyyə Q1). “I full.” am hədəf olduğu üçün qismən sayılmır (kataloq §5). Köhnə review-da Tessa strangerF səsi ilə “More soup?” deyirdi; friend-də yalnız “More tea?” var, ona görə review çaya keçdi (səs = kimlik, Tessanın çay/qəhvə seçiminə aid yeni fakt yaratmır — fərziyyə Q5). Danış hissədə 3 dəfədir (həddi 3)."
+ }
+]

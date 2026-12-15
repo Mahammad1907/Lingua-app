@@ -1,0 +1,537 @@
+[
+ {
+  "id": "u4d7_c03",
+  "goal": "teacher sözünü cümlənin içində eşidib bunun iş olduğunu (millət və ya şəhər olmadığını) anlamaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Qonşu qadın albomunda dörd qadının şəklini göstərir.\nDinlə: o hansı qadından danışır? Şəklə toxun.",
+  "learner_action": "Səsi dinləyir və albomdakı dörd şəkildən birinə toxunur: sinifdə lövhə qarşısında qadın, Türkiyə bayrağı fonunda qadın, Alov qüllələri fonunda qadın, Big Ben fonunda qadın. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "She's a teacher.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz olanda sinif şəkli böyüyür, transkript açılır. Türkiyə şəkli seçilsə: kind hearing, “Səsdə millət yox, iş deyilir”. Bakı və ya London şəkli seçilsə: kind hearing, “Səsdə from yoxdur”.",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard, SceneSpots, SoundButton, SlowButton, ResultPanel | yeni: U4 ailə albomu səhifəsi (4 qadın şəkli: sinif, Türkiyə bayrağı, Alov qüllələri, Big Ben)",
+  "komek": [
+   "İpucu: Cümlənin sonundakı sözə qulaq as.",
+   "Hədəfləri azalt: 4 şəkildən 2-si qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə yeni tanış telefonunda dörd kişinin şəklini göstərir.\nDinlə: o hansı kişidən danışır? Şəklə toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "He's a teacher.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (qadınlar → kişilər), yer (albom → kafedə telefon); yayındırıcılar: Gürcüstan bayrağı, Big Ben, Alov qüllələri"
+  },
+  "reason": "Köhnə “Dinlə və anla” Azərbaycanca məna variantlarından seçim idi. İndi eşitdiyinə görə albomda düz şəklə toxunur; iş, millət və şəhər fərqi şəkillərdədir. Dinləmə qalır.",
+  "risk": "Təsadüfi düz 1/4. Köhnədə Tessa göstərirdi, amma sətir strangerF səsindədir: danışan adsız qonşu qadın oldu (səs = kimlik), yeni səs 0. Alov qüllələri Bakı üçün vizual işarədir, yazı yoxdur."
+ },
+ {
+  "id": "u4d7_c15",
+  "goal": "Albomdakı qadının peşəsini a ilə demək: She's a teacher (teacher vurğusu birinci hecada).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Qonşu qadın sənin albomundakı şəklə baxır.\nŞəkildə anan sinifdə, lövhənin qarşısındadır.\nCavab ver və onun işini də de.",
+  "learner_action": "Qonşunun sualını dinləyir, mikrofonu basıb bəli deyir və şəkildəki qadının işini deyir (və ya Yazaraq cavab ver).",
+  "accepted": [
+   "Yes. She's a teacher.",
+   "Yes, she is. She's a teacher.",
+   "Yes, she's a teacher.",
+   "Yes, it is. She's a teacher.",
+   "Yes, she is a teacher.",
+   "She's a teacher.",
+   "She is a teacher."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Is this your mother?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Really? Nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qonşu “Really? Nice!” deyir, şəkil albomda yerinə qayıdır. Yalnız “Yes.” deyilsə: Bir hissə qaldı (işini de). “She's teacher.” → Səhv, kind article. Yoxlanmadı olarsa Özünü dinlə paneli və P1 linki (teacher vurğusu).",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard, HoldToTalk, ResultPanel | yeni: albom şəkli (qadın sinifdə lövhə qarşısında)",
+  "komek": [
+   "İpucu: Əvvəl bəli de, sonra işini a ilə de.",
+   "İlk söz: Yes",
+   "Nümunə və səs: Yes. She's a teacher."
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə yeni tanış sənin telefonundakı şəklə baxır.\nŞəkildə atan sinifdə, lövhənin qarşısındadır.\nCavab ver və onun işini də de.",
+   "accepted": [
+    "Yes. He's a teacher.",
+    "Yes, he is. He's a teacher.",
+    "Yes, he's a teacher.",
+    "Yes, it is. He's a teacher.",
+    "Yes, he is a teacher.",
+    "He's a teacher.",
+    "He is a teacher."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Is this your father?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Really? Nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (ana → ata, she → he), yer (qonşu → kafe, telefon)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Tessaya ananın şəklini göndərdin, sinifdə çəkilib.\nO sənə yazır. Cavab yaz və ananın işini də yaz.",
+   "accepted": [
+    "Yes. She's a teacher.",
+    "Yes, she is. She's a teacher.",
+    "Yes, she's a teacher.",
+    "Yes, it is. She's a teacher.",
+    "Yes, she is a teacher."
+   ],
+   "shown_english": [
+    "Is this your mother?"
+   ]
+  },
+  "reason": "Köhnə “Dinlə və təkrarla” eyni cümləni təkrarlatdırırdı. İndi sualı eşidib öz şəklindəki qadının işini özü deyir; teacher və a eyni qalır, tələffüz P1-ə keçir.",
+  "risk": "Öyrənənin öz ailəsidir, adlı personaj faktı yaranmır. Is this your mother? və Yes, she is U4-də əvvəl öyrədilib (checker təsdiqləyir). Proxy olmadan Yoxlanmadı (fərziyyə Q2); yazılı əkiz fərziyyə Q1. Əvvəlki tapşırıqda She's a teacher. eşidilir, bu təkrarlamaya yaxındır; cavab iki hissəli olduğu üçün qəbuldur."
+ },
+ {
+  "id": "u4d7_c05",
+  "goal": "Peşə (teacher, student) və mənşə (from Baku) cümlələrini oxuyub kimə aid olduğunu anlamaq.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Tessa albomdakı şəkillərin altına yazı qoyacaq.\nHər yazını oxu və düz şəklə ver.",
+  "learner_action": "Üç yazı kartını oxuyur və hər birini dörd şəkildən birinə sürükləyir: sinifdə qadın, kitablı gənc kişi, Alov qüllələri fonunda kişi, Big Ben fonunda kişi. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "She's a teacher.",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "He's a student.",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "He's from Baku.",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "She's a teacher.",
+   "He's a student.",
+   "He's from Baku."
+  ],
+  "action_result": "Kartlar şəkillərin altına yapışır. Səslər yalnız Yoxla-dan sonra çalınır. He's from Baku. London şəklinə qoyulsa: kind meaning. He's a student. Bakı kişisinə qoyulsa: kind meaning, açar söz student.",
+  "new_audio": [],
+  "visual": "mövcud: PersonDot, ScenePlaceBoard, ResultPanel | yeni: albom səhifəsi (4 şəkil), yazı kartları üçün give lövhəsi",
+  "komek": [
+   "İpucu: Hər kartda sonuncu sözə bax: iş, yoxsa yer?",
+   "Hədəfləri azalt: 4 şəkildən 3-ü qalır.",
+   "Açar sözün mənası: student — tələbə."
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin divarında şəkillər var, yazılar yerə düşüb.\nHər yazını oxu və düz şəklin altına qoy.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "He's a teacher.",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "She's a student.",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "She's Turkish.",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "He's a teacher.",
+    "She's a student.",
+    "She's Turkish."
+   ],
+   "change": "yer (albom → hostel divarı), adam (he/she yer dəyişib), fakt (from Baku → Turkish); yayındırıcı: Alov qüllələri fonunda qadın"
+  },
+  "reason": "Köhnə “Kim nə dedi?” tərcümə cütləşdirməsi idi (kataloq §4 → Oxu və et). İndi mətni oxuyub yazını şəklə verir, tərcümə yoxdur. Oxu qalır.",
+  "risk": "Təsadüfi düz 1/24. Səs yalnız cavabdan sonra (R1 qaydası). Albom Tessanındır, amma şəkillərdəki adamlar adsızdır, yeni kanon faktı yoxdur."
+ },
+ {
+  "id": "u4d7_c07",
+  "goal": "Peşə sözündən əvvəl a yazmaq: şəkildəki kişi üçün He's a doctor.",
+  "screen": "W1",
+  "mode": "W1.sekil",
+  "skill": "writing",
+  "situation_az": "Tessa albomdakı hər şəklə yazı istəyir.\nBu şəkil sənin albomundandır. Altına kişinin işini yaz.",
+  "learner_action": "Ağ xalatlı, stetoskoplu kişinin şəklinin altındakı sahəyə bir cümlə yazır və Göndər basır.",
+  "accepted": [
+   "He's a doctor.",
+   "He is a doctor."
+  ],
+  "partner_lines": [],
+  "shown_english": [],
+  "action_result": "Şəkil yazı ilə Tessanın çatına gedir. “He's doctor.” → Səhv, kind article. “She's a doctor.” → Səhv, kind pronoun. Apostrofsuz “Hes a doctor.” → Kiçik düzəliş.",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard (photo: ağ xalatlı kişi həkim), Field, ChatTimeline, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Kişidən danış, işinin qabağında a olsun.",
+   "İlk söz: He's",
+   "Nümunə və səs: He's a doctor."
+  ],
+  "review_variant": {
+   "situation_az": "Tessa albomdakı hər şəklə yazı istəyir.\nBu şəkil sənin albomundandır. Altına qadının işini yaz.",
+   "accepted": [
+    "She's a teacher.",
+    "She is a teacher."
+   ],
+   "partner_lines": [],
+   "shown_english": [],
+   "change": "adam (kişi → qadın, he → she), fakt (həkim → müəllim; şəkildə sinif)"
+  },
+  "reason": "Köhnə kafellə cümlə qurma idi. İndi kafelsiz şəkil altı yazır; a artikl məqsədi qalır. Yazı qalır.",
+  "risk": "U4-də söz bankı yoxdur (fərziyyə Q20 yalnız U1–U2). Yeni ifadədən dərhal sonra ilk yazı çətin ola bilər: Kömək pillələri var."
+ },
+ {
+  "id": "u4d7_c09",
+  "goal": "engineer e səsi ilə başladığı üçün an demək: She's an engineer (a doctor ilə müqayisədə).",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Kafedə yeni tanış albomundakı qadını təqdim edir.\nİndi sən öz şəklindəki qadını təqdim et.",
+  "learner_action": "Tanışın cümləsini dinləyir (onun şəklində xəstəxanada qadın), sonra öz şəklinə (ofisdə dəbilqəli, cizgili qadın) baxıb onun işini səslə deyir.",
+  "accepted": [
+   "She's an engineer.",
+   "She is an engineer."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "She's a doctor.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Really? Nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Tanış “Really? Nice!” deyir, iki şəkil yan-yana qalır. “She's a engineer.” → Səhv, kind article (“engineer e səsi ilə başlayır”). “She's an doctor.” kimi cavab → Situasiyaya uyğun deyil.",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard, HoldToTalk, ResultPanel | yeni: iki albom şəkli (xəstəxanada qadın; ofisdə dəbilqə və cizgilərlə qadın mühəndis)",
+  "komek": [
+   "İpucu: Bu iş sözü e səsi ilə başlayır.",
+   "İlk söz: She's",
+   "Nümunə və səs: She's an engineer."
+  ],
+  "review_variant": {
+   "situation_az": "Hosteldə bir kişi telefonundakı şəkli göstərir.\nİndi sən öz şəklindəki kişini təqdim et.",
+   "accepted": [
+    "He's an engineer.",
+    "He is an engineer."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "He's a student.",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Really? Nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (qadın → kişi, she → he), yer (kafe → hostel), fakt (eşidilən: a doctor → a student)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kurs yoldaşın çatda öz şəklini göndərib yazır.\nSən də öz şəklindəki qadının işini yaz.",
+   "accepted": [
+    "She's an engineer.",
+    "She is an engineer."
+   ],
+   "shown_english": [
+    "She's a doctor."
+   ]
+  },
+  "reason": "Köhnə “Sözü tamamla” 3 variantdan boşluq seçimi idi (Duolingo tipi). İndi a doctor eşidir və özü an engineer deyir: a/an fərqi istehsalda yoxlanır. Oxudan danışığa keçir (U4 hədəfi: danışıq artır, oxu azalır).",
+  "risk": "Növbə sənindir müstəqil sayılır, çünki eşidilən cümlə fərqlidir (fərziyyə Q7). Bacarıq oxu → danışıq. Proxy olmadan Yoxlanmadı (fərziyyə Q2); yazılı əkiz fərziyyə Q1. Adsız tanış, kanon faktı yoxdur."
+ },
+ {
+  "id": "u4d7_c11",
+  "goal": "What's his job? sualına kişinin peşəsini demək: He's a doctor.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Kafedə bir kişi sənin albomundakı şəklə baxır.\nŞəkildə ağ xalatlı, stetoskoplu kişi var. Cavab ver.",
+  "learner_action": "Kişinin sualını dinləyir və şəkildəki adamın işini səslə deyir (və ya Yazaraq cavab ver).",
+  "accepted": [
+   "He's a doctor.",
+   "He is a doctor."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "What's his job?",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Really? Nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Kişi “Really? Nice!” deyir. “He's doctor.” → Səhv, kind article. “He's an doctor.” → Səhv, kind article. “She's a doctor.” → Səhv, kind pronoun.",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard (ağ xalatlı kişi həkim), HoldToTalk, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Sual kişi haqqındadır, işini a ilə de.",
+   "İlk söz: He's",
+   "Nümunə və səs: He's a doctor."
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə bir qadın sənin telefonundakı şəklə baxır.\nŞəkildə ofisdə dəbilqəli qadın var. Cavab ver.",
+   "accepted": [
+    "She's an engineer.",
+    "She is an engineer."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "What's her job?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Really? Nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (kişi soruşur → qadın soruşur; his → her), fakt (həkim → mühəndis, a → an)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Tessaya xəstəxanada çəkilmiş bir şəkil göndərdin.\nŞəkildə ağ xalatlı kişi var. Ona cavab yaz.",
+   "accepted": [
+    "He's a doctor.",
+    "He is a doctor."
+   ],
+   "shown_english": [
+    "What's his job?"
+   ]
+  },
+  "reason": "Köhnə tapşırıq artıq situasiyalı səsli cavab idi. Danış → Cavab ver olaraq qalır, Yazaraq cavab ver yolu əlavə olunur.",
+  "risk": "Proxy olmadan Yoxlanmadı (fərziyyə Q2); yazılı əkiz fərziyyə Q1. Situasiyada “ağ xalat” vizual faktdır, Azərbaycanca “həkim” sözü yazılmır."
+ },
+ {
+  "id": "u4d7_profile",
+  "goal": "Üç qısa cümlədən kim (mother), yaş (fifty) və peşə (teacher) məlumatını eşidib tutmaq.",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Video zəngdə Tessanın qonşusu bir qadının şəklini göstərir.\nDinlə və onun kartını doldur.",
+  "learner_action": "Səsi dinləyir; kartda Kim sahəsində ailə ikonlarından birini (bacı, ana, nənə), Yaş sahəsinə rəqəm klaviaturası ilə yaşı, Peşə sahəsində iş ikonlarından birini (stetoskop, dəbilqə, lövhə) seçir. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "This is my mother. She's fifty. She's a teacher.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz olanda kart yaşıl çərçivə alır, transkript açılır. Nənə seçilsə: kind hearing. 15 yazılsa: kind hearing, “FIF-ty — 50”. Dəbilqə seçilsə: kind hearing.",
+  "new_audio": [],
+  "visual": "mövcud: ProfileCard (NewTaskScreens.tsx:366), PhoneKeypad, CallPanel, SoundButton, SlowButton | yeni: ailə və peşə ikonları (bacı, ana, nənə; stetoskop, dəbilqə, lövhə)",
+  "komek": [
+   "İpucu: Üç cümləni ayrıca tut: kim, neçə yaş, nə iş.",
+   "Hədəfləri azalt: hər sahədə 2 ikon qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə yeni tanış telefonunda bir kişinin şəklini göstərir.\nDinlə və onun kartını doldur.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "This is my brother. He's twenty-five. He's a student.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (ana → qardaş), fakt (50 → 25, teacher → student), yer (video zəng → kafe)"
+  },
+  "reason": "Köhnə profil kartında Kim və Peşə ingiliscə söz variantlarından seçilirdi. İndi kart ikonla və rəqəm klaviaturası ilə doldurulur: Dinlə və et → Qeyd et. Dinləmə qalır.",
+  "risk": "Köhnədə Tessa göstərirdi, amma sətir strangerF səsindədir: danışan Tessanın adsız qonşusudur (səs = kimlik), Tessanın anası haqqında kanon faktı yaranmır (fərziyyə Q5). Yeni ikonlar lazımdır."
+ },
+ {
+  "id": "u4d7_c13",
+  "goal": "Söhbətdə qadının peşəsini an ilə demək: She's an engineer (an engineer bir nəfəsdə).",
+  "screen": "S3",
+  "mode": "S3.budaq",
+  "skill": "speaking",
+  "situation_az": "Kafedə bir qadın albomunda bacının şəklinə baxır.\nŞəkildə bacın ofisdədir, başında dəbilqə var.",
+  "learner_action": "İki növbəli söhbət: qadının birinci sualına cavab verir, sonra ikinci sualına bacısının işini deyir. Hər növbədə mikrofonu basır (və ya Yazaraq de).",
+  "accepted": [
+   "Yes, she is.",
+   "Yes, it is.",
+   "Yes.",
+   "She's an engineer.",
+   "She is an engineer."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Is this your sister?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "What's her job?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Really? Nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "1-ci növbə: bəli cavabından sonra qadın işini soruşur. “No.” deyilsə: Situasiyaya uyğun deyil (şəkildə bacındır), kanonik şaxə davam edir. 2-ci növbə: “She's a engineer.” → Səhv, kind article. Bağlanış: “Really? Nice!”.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, HoldToTalk, PhotoCard | yeni: albom şəkli (ofisdə dəbilqəli qadın), növbə göstəricisi",
+  "komek": [
+   "İpucu: Əvvəl bəli de, sonra işini e səsinə uyğun an ilə de.",
+   "İlk söz: Yes / She's",
+   "Nümunə və səs: Yes, she is. — She's an engineer."
+  ],
+  "review_variant": {
+   "situation_az": "Hosteldə bir kişi sənin telefonunda atanın şəklinə baxır.\nŞəkildə atan ofisdədir, başında dəbilqə var.",
+   "accepted": [
+    "Yes, he is.",
+    "Yes, it is.",
+    "Yes.",
+    "He's an engineer.",
+    "He is an engineer."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Is this your father?",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "What's his job?",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Really? Nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (qadın → kişi soruşur; bacı → ata, she → he), yer (kafe → hostel)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Tessaya bacının ofisdə çəkilmiş şəklini göndərdin.\nO sənə yazır. Hər iki suala cavab yaz.",
+   "accepted": [
+    "Yes, she is. She's an engineer.",
+    "Yes. She's an engineer.",
+    "Yes, it is. She's an engineer.",
+    "Yes, she is. She is an engineer."
+   ],
+   "shown_english": [
+    "Is this your sister?",
+    "What's her job?"
+   ]
+  },
+  "reason": "Köhnə “Dinlə və təkrarla” eyni cümləni təkrarlatdırırdı. İndi qısa söhbətdə suala özü cavab verir və an engineer-i deyir; spiral növbə Is this your sister? (U4 D4). Hissədə yeganə Mini dialoqdur.",
+  "risk": "Öyrənənin bacısıdır, adlı personaj faktı yoxdur. Proxy olmadan hər növbə Yoxlanmadı (fərziyyə Q2); yazılı əkiz fərziyyə Q1. Tələffüz (an engineer bitişik) P1-ə keçir."
+ },
+ {
+  "id": "u4d7_c14",
+  "goal": "İki adamın peşəsini mesajla, düz a və an ilə yazmaq: He's a teacher. She's an engineer.",
+  "screen": "W1",
+  "mode": "W1.iki",
+  "skill": "writing",
+  "situation_az": "Tessaya iki şəkil göndərdin.\nŞəkillərdə sinifdə kişi, ofisdə dəbilqəli qadın var.\nTessa iki sual yazır. Hər birinə ayrıca cavab yaz.",
+  "learner_action": "Tessanın iki mesajını oxuyur və iki ayrı sahəyə iki cavab yazır, sonra Göndər basır.",
+  "accepted": [
+   "He's a teacher.",
+   "He is a teacher.",
+   "She's an engineer.",
+   "She is an engineer."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "What's his job?",
+   "What's her job?"
+  ],
+  "action_result": "Hər iki cavab Tessanın çatına gedir, Tessa 👍 göndərir. “He's an teacher.” → Səhv, kind article. “She's a engineer.” → Səhv, kind article. Kişi üçün she → kind pronoun. Biri boşdursa: “İkinci mesajı da yaz.”",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field (iki sahə, TwoTask.fields + thread), PhotoCard, ResultPanel | yeni: iki şəkil balonu (sinifdə kişi, ofisdə dəbilqəli qadın)",
+  "komek": [
+   "İpucu: Birinci kişi, ikinci qadın haqqındadır; iş sözünün ilk səsinə bax.",
+   "İlk söz: He's / She's",
+   "Nümunə və səs: He's a teacher. — She's an engineer."
+  ],
+  "review_variant": {
+   "situation_az": "Tessaya iki şəkil göndərdin.\nŞəkillərdə ofisdə dəbilqəli kişi, xəstəxanada qadın var.\nTessa iki sual yazır. Hər birinə ayrıca cavab yaz.",
+   "accepted": [
+    "He's an engineer.",
+    "He is an engineer.",
+    "She's a doctor.",
+    "She is a doctor."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "What's his job?",
+    "What's her job?"
+   ],
+   "change": "fakt (kişi mühəndis, qadın həkim: a və an yer dəyişib)"
+  },
+  "reason": "Köhnə iki mesaj tapşırığı emoji çatında idi və nə yazılacağını Azərbaycanca deyirdi. İndi Tessanın real sualları var, öyrənən mesajla cavab verir. Yazı qalır.",
+  "risk": "Situasiyada iş Azərbaycanca deyilmir, yalnız şəkil (sinif, dəbilqə, xəstəxana) göstərir. Tessa mesajları yazıdır, səs lazım deyil. Mesajlar What's his/her job? c10-da öyrədilib."
+ }
+]

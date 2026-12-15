@@ -1,0 +1,633 @@
+[
+ {
+  "id": "u3d4_c03",
+  "goal": "Are you from + ölkə? sualını eşidib tanışın hansı ölkəni təxmin etdiyini anlamaq (ölkədən əvvəl from, bəli/xeyr sualı).",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Hostelin mətbəxində yeni tanış sənə sual verir.\nO səni hansı ölkədən sanır? Xəritədə toxun.",
+  "learner_action": "Sualı dinləyir (təkrar və Yavaş pulsuz), dil klubunun xəritəsində 4 bayraqdan birinə toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Are you from Turkey?",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: Türkiyə bayrağı yanır, transkript açılır. Azərbaycan seçilsə → kind hearing (“Səsdə başqa ölkə var”); Gürcüstan və ya İran seçilsə → kind hearing.",
+  "new_audio": [],
+  "visual": "mövcud: CountryMap (TaskScreens.tsx:818), AudioPanel, SoundButton, SlowButton, ResultPanel | yeni: U3 dil klubunun xəritəsi (mövzu səhnəsi), kodla bayraq nişanları",
+  "komek": [
+   "İpucu: from sözündən sonra gələn ölkəyə qulaq as.",
+   "Hədəfləri azalt: 4 bayraqdan 2-si qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Qatarda qonşu sərnişin sənə sual verir.\nO səni hansı ölkədən sanır? Xəritədə toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Are you from Georgia?",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (hostel → qatar), adam (yeni tanış → sərnişin), fakt (Turkey → Georgia)"
+  },
+  "reason": "Köhnə “Sözü tamamla” 3 variantdan bir boşluq seçirdi (Duolingo tipi). İndi sual tam eşidilir və öyrənən onun təxmin etdiyi ölkəni göstərir: Are you from + ölkə sualını anlayır. Hissədə oxu 3 idi, biri dinləməyə keçdi (U3 dinləmə hədəfi 29).",
+  "risk": "from/is/do forma fərqi burada istehsal olunmur; o, c11 (Yaz) və c12 (Soruş və et) kartlarında yazılır. Təsadüfi düz 1/4. Bacarıq oxudan dinləməyə keçir. Əsas səs Azerbaijan-dan Turkey-ə dəyişdi ki, pasport konteksti cavabı verməsin."
+ },
+ {
+  "id": "u3d4_c05",
+  "goal": "Are you from …? sualına qısa “bəli” cavabını düz formada demək: Yes, I am. (Yes, I'm. deyil).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Hostelin mətbəxində yeni tanış sənin pasportunu görür.\nOna qısa cavab ver.",
+  "learner_action": "Tanışın sualını dinləyir, pasportdakı Azərbaycan bayrağına baxır və mikrofonla qısa cavab verir (və ya “Yazaraq cavab ver”).",
+  "accepted": [
+   "Yes, I am.",
+   "Yes, I am. I'm from Azerbaijan.",
+   "Yes, I am. I'm from Baku.",
+   "Yes, I am. And you?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Are you from Azerbaijan?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Me too!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: tanış gülümsəyir və deyir: “Me too!”. “Yes, I'm.” → kind be (“Qısa cavabın sonunda I'm olmur”); “Yes, you are.” → kind pronoun; “No” → kind situation.",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, VoiceOrb, SituationCard, PhotoCard (pasport), ResultPanel | yeni: “Özünü dinlə” paneli, Azərbaycan bayraqlı pasport kartı (kodla)",
+  "komek": [
+   "İpucu: Sual sənin haqqındadır; qısa cavabın sonunda iki söz ayrı deyilir.",
+   "İlk söz: Yes",
+   "Nümunə və səs: Yes, I am. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Hava limanında pasport növbəsində qadın sənə sual verir.\nSən azərbaycanlısan. Qısa cavab ver.",
+   "accepted": [
+    "Yes, I am.",
+    "Yes, I am. I'm from Azerbaijan.",
+    "Yes, I am. I'm from Baku."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Are you Azerbaijani?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (hostel → hava limanı), adam, fakt (ölkə sualı → millət sualı)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Hostelin çatında yeni tanış yazır.\nSən Azərbaycandansan. Qısa cavab yaz.",
+   "accepted": [
+    "Yes, I am.",
+    "Yes, I am. I'm from Azerbaijan.",
+    "Yes, I am. And you?"
+   ],
+   "shown_english": [
+    "Are you from Azerbaijan?"
+   ]
+  },
+  "reason": "Köhnə 3 cavab balonundan seçim idi. Üz-üzə situasiyadır, ona görə cavab səslə verilir: Yes, I am. formasını öyrənən özü qurur. Danışıq payı artır (U3 hədəfi 37).",
+  "risk": "Bacarıq oxudan danışığa keçir. Proxy olmadan cavab Yoxlanmadı olur (fərziyyə Q2); yazılı yol var. Yazılı əkiz fərziyyə Q1. “Yes, I'm.” be hədəf olduğu üçün qismən deyil, Səhvdir (kind be)."
+ },
+ {
+  "id": "u3d4_c14",
+  "goal": "Are you from Turkey? sualını, Yes, I am. cavabını və Where are you from? sualını oxuyub ayırmaq: kim haradandır.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Hostelin qrup çatında üç mesaj var.\nTürk çayını Türkiyədən olan qonağa ver.",
+  "learner_action": "Çatdakı 3 qısa mesajı oxuyur, çay stəkanını 3 avatardan birinin yanına sürüşdürür və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Are you from Turkey?",
+   "Yes, I am.",
+   "Where are you from?"
+  ],
+  "action_result": "Düz: stəkan “Yes, I am.” yazan qonağın qarşısında qalır, o, mətnlə “Thank you!” yazır (səs yoxdur). Sualı verən qadına verilsə → kind meaning (“O soruşur, cavab vermir”); Lamirə verilsə → kind meaning.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (TaskScreens.tsx:161), PersonDot (NewTaskScreens.tsx:22), ResultPanel | yeni: give lövhəsi (ActEngine), çay stəkanı ikonu",
+  "komek": [
+   "İpucu: Sualı verən yox, “bəli” deyən Türkiyədəndir.",
+   "Hədəfləri azalt: 3 adamdan 2-si qalır.",
+   "Açar sözün mənası: Yes, I am. — Bəli, eləyəm."
+  ],
+  "review_variant": {
+   "situation_az": "Qatarda sərnişinlərin çatında üç mesaj var.\nBakı nişanını azərbaycanlı sərnişinə ver.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Are you Azerbaijani?",
+    "Yes, I am.",
+    "I'm from Georgia."
+   ],
+   "change": "yer (hostel → qatar), adamlar, fakt (ölkə sualı → millət sualı, yayındırıcı I'm from Georgia.)"
+  },
+  "reason": "Köhnə “Kim nə dedi?” tərcümə cütləşdirmə idi. İndi mesajları oxuyub real iş görür: sualı cavabdan ayırıb əşyanı düz adama verir.",
+  "risk": "Qonaqlar adsızdır (avatarlar), Lamir yalnız yayındırıcıdır. R1-də cavabdan əvvəl səs yoxdur. Təsadüfi düz 1/3."
+ },
+ {
+  "id": "u3d4_c15",
+  "goal": "Mesajda Are you from …? sualına qısa “bəli” cavabını yazmaq: Yes, I am.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Hostelin çatında yeni tanış yazır.\nSən Bakıdansan. Qısa cavab yaz.",
+  "learner_action": "Tanışın mesajını oxuyur və klaviatura ilə qısa cavab yazıb göndərir.",
+  "accepted": [
+   "Yes, I am.",
+   "Yes, I am. I'm from Baku.",
+   "Yes, I am. I'm from Azerbaijan.",
+   "Yes, I am. And you?"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Are you from Baku?"
+  ],
+  "action_result": "Mesaj gedir, tanış mətnlə yazır: “Me too!” (səs yoxdur). “Yes, I'm.” → kind be; “Yes, you are.” → kind pronoun; “No” ilə başlayan → kind situation.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Bu dərsin qısa “bəli” cavabını xatırla.",
+   "İlk söz: Yes",
+   "Nümunə və səs: Yes, I am. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Dil klubunun çatında yeni üzv yazır.\nSən azərbaycanlısan. Qısa cavab yaz.",
+   "accepted": [
+    "Yes, I am.",
+    "Yes, I am. I'm from Azerbaijan.",
+    "Yes, I am. And you?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Are you Azerbaijani?"
+   ],
+   "change": "yer (hostel → dil klubu), adam, fakt (şəhər sualı → millət sualı)"
+  },
+  "reason": "Köhnə tapşırıq artıq mesaj kanalında yazı idi; V2-də Yaz → Cavab yaz olaraq qalır, kafel və seçim yoxdur.",
+  "risk": "Eyni hissədə Yes, I am. səslə də deyilir (c05, c16); burada kanal mesajdır. Situasiyada fakt (Bakı) verilir, cavab yox."
+ },
+ {
+  "id": "u3d4_c16",
+  "goal": "Millət sualına (Are you Azerbaijani?) üz-üzə qısa “bəli” cavabı vermək: Yes, I am.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Qatarda yanındakı sərnişin pasportuna baxıb soruşur.\nQısa cavab ver.",
+  "learner_action": "Sərnişinin sualını dinləyir, pasportdakı bayrağa baxır və mikrofonla qısa cavab verir (və ya “Yazaraq cavab ver”).",
+  "accepted": [
+   "Yes, I am.",
+   "Yes, I am. I'm from Azerbaijan.",
+   "Yes, I am. I'm from Baku.",
+   "Yes, I am. And you?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Are you Azerbaijani?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Nice to meet you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: sərnişin gülümsəyir: “Nice to meet you!”. “Yes, I'm.” → kind be; “Yes, I'm Azerbaijan.” → kind nationality; “No” → kind situation.",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, VoiceOrb, SituationCard, PhotoCard (pasport), ResultPanel | yeni: “Özünü dinlə” paneli, qatar kanal görünüşü",
+  "komek": [
+   "İpucu: Sual sənin millətin haqqındadır; qısa cavab ver.",
+   "İlk söz: Yes",
+   "Nümunə və səs: Yes, I am. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin resepsiyasında işçi kartına baxıb soruşur.\nSən Bakıdansan. Qısa cavab ver.",
+   "accepted": [
+    "Yes, I am.",
+    "Yes, I am. I'm from Baku.",
+    "Yes, I am. I'm from Azerbaijan."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Are you from Baku?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "OK, thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (qatar → hostel resepsiyası), adam (sərnişin → işçi), fakt (millət → şəhər)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Qatarda tanış olduğun sərnişin mesaj yazır.\nSən azərbaycanlısan. Qısa cavab yaz.",
+   "accepted": [
+    "Yes, I am.",
+    "Yes, I am. I'm from Azerbaijan.",
+    "Yes, I am. And you?"
+   ],
+   "shown_english": [
+    "Are you Azerbaijani?"
+   ]
+  },
+  "reason": "Köhnə də səslə cavab idi; V2-də Danış → Cavab ver qalır. c05-dən fərqli olsun deyə sual millət haqqındadır (D3 spiralı).",
+  "risk": "Proxy olmadan Yoxlanmadı (fərziyyə Q2). Yazılı əkiz fərziyyə Q1. Əsas səs Are you from Azerbaijan?-dan Are you Azerbaijani?-yə dəyişdi (mövcud səs)."
+ },
+ {
+  "id": "u3d4_c07",
+  "goal": "Are you from …? sualına qısa “xeyr” cavabı vermək (No, I'm not.) və sonra haradan olduğunu demək.",
+  "screen": "S3",
+  "mode": "S3.budaq",
+  "skill": "speaking",
+  "situation_az": "Hostelin mətbəxində yeni tanış səninlə danışır.\nRol kartında Azərbaycan bayrağı var.",
+  "learner_action": "İki növbədə danışır: əvvəl tanışın bəli/xeyr sualına qısa cavab verir, sonra haradan olduğunu deyir.",
+  "accepted": [
+   "No, I'm not.",
+   "No, I am not.",
+   "No, I'm not. I'm from Azerbaijan.",
+   "I'm from Azerbaijan.",
+   "I'm from Baku.",
+   "I'm Azerbaijani.",
+   "I'm from Azerbaijan. I'm Azerbaijani."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Are you from Turkey?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "OK! Where are you from?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Nice to meet you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "1-ci növbə düzdürsə tanış deyir: “OK! Where are you from?”; 2-ci növbədən sonra bağlanış: “Nice to meet you!”. 1-ci növbədə “No, I'm not. I'm from Azerbaijan.” deyilsə 2-ci növbə atlanır, bağlanış gəlir. “Yes, I am.” → Situasiyaya uyğun deyil; “No, I not.” → kind be; “Sorry?” → sətir 0.75 sürətlə təkrar.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, LiveChat (lent), HoldToTalk, ResultPanel | yeni: DialogueRunner, növbə göstəricisi, bayraqlı rol kartı",
+  "komek": [
+   "İpucu: Sən o ölkədən deyilsən; bu hissənin “xeyr” cavabını xatırla.",
+   "İlk söz: No",
+   "Nümunə və səs: No, I'm not. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Qatarda qonşu sərnişin səninlə danışır.\nRol kartında Azərbaycan bayrağı var.",
+   "accepted": [
+    "No, I'm not.",
+    "No, I am not.",
+    "No, I'm not. I'm from Azerbaijan.",
+    "I'm from Azerbaijan.",
+    "I'm from Baku.",
+    "I'm Azerbaijani."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Are you from Iran?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "OK! Where are you from?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Nice to meet you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (hostel → qatar), adam, fakt (Turkey → Iran)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Hostelin çatında yeni tanış yazır.\nProfilində Azərbaycan bayrağı var. Ona cavab yaz.",
+   "accepted": [
+    "No, I'm not.",
+    "No, I'm not. I'm from Azerbaijan.",
+    "No, I'm not. I'm from Baku.",
+    "No, I am not. I'm from Azerbaijan."
+   ],
+   "shown_english": [
+    "Are you from Turkey?"
+   ]
+  },
+  "reason": "Kataloqun S3 nümunəsidir (§5 S3, u3d4_c07): köhnə tək səsli cavab 2 növbəlik söhbətə çevrilir, tanışın növbəti sualı köhnə reply sətridir.",
+  "risk": "Hissədə yeganə Mini dialoqdur. Proxy olmadan şaxə yalnız yazılı yolda realdır (fərziyyə Q2). Yazılı əkiz fərziyyə Q1. Situasiya cavabı vermir: fakt bayraqla göstərilir."
+ },
+ {
+  "id": "u3d4_c09",
+  "goal": "Bəli/xeyr sualına verilən cavabı eşidib anlamaq: No, I'm not. + I'm from … — qonaq haradandır.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Hostelin mətbəxində Lamir yeni qonaqla tanış olur.\nDinlə: qonaq haradandır? Xəritədə toxun.",
+  "learner_action": "Lamirin sualını və qonağın cavabını dinləyir, xəritədə 4 bayraqdan birinə toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "Are you from Russia?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "No, I'm not.",
+    "existing": false
+   },
+   {
+    "role": "strangerF",
+    "text": "I'm from France.",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Nice to meet you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: Fransa bayrağı yanır, transkript açılır, Lamir deyir: “Nice to meet you!”. Rusiya seçilsə → kind hearing (“Qonaq xeyr dedi”); başqa ölkə → kind hearing.",
+  "new_audio": [
+   {
+    "role": "strangerF",
+    "text": "No, I'm not."
+   }
+  ],
+  "visual": "mövcud: CountryMap (TaskScreens.tsx:818), AudioPanel, SlowButton, ResultPanel | yeni: U3 dil klubunun xəritəsi, bayraq nişanları",
+  "komek": [
+   "İpucu: Qonaq Lamirin sualına “bəli” demir; sonra öz ölkəsini deyir.",
+   "Hədəfləri azalt: 4 bayraqdan 2-si qalır (Rusiya və Fransa).",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Qatarda İlora yanındakı sərnişinlə tanış olur.\nDinlə: sərnişin haradandır? Xəritədə toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "girl",
+     "text": "Are you from Iran?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "No, I'm not.",
+     "existing": false
+    },
+    {
+     "role": "strangerF",
+     "text": "I'm from Turkey.",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "Nice to meet you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (hostel → qatar), adam (Lamir → İlora), fakt (Russia/France → Iran/Turkey)"
+  },
+  "reason": "Köhnə “Cavab cütü” cümlə-cavab cütləşdirmə idi. İndi sual-cavab cütü real söhbətdə eşidilir və öyrənən xeyr cavabından nəticə çıxarır. Oxu azalır, dinləmə artır (U3 hədəfi).",
+  "risk": "1 yeni səs: strangerF “No, I'm not.” (yalnız narrator-da var; c12 sirrində də işlənir). Yayındırıcı Rusiya səsdə var, bu qəsdəndir. Qonaq adsız strangerF-dir (fərziyyə Q8)."
+ },
+ {
+  "id": "u3d4_c10",
+  "goal": "Gözlənilməz eyni fakta təəccübü bildirmək: Really?",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Hostelin çatında Bakıdan olduğunu yazdın.\nYeni tanışın cavabı səni təəccübləndirir. Ona yaz.",
+  "learner_action": "Çatdakı öz mesajını və tanışın cavabını oxuyur, klaviatura ilə qısa təəccüb mesajı yazıb göndərir.",
+  "accepted": [
+   "Really?",
+   "Really?!"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "I'm from Baku.",
+   "I'm from Baku too!"
+  ],
+  "action_result": "Mesaj gedir, tanış mətnlə yazır: “Yes! 😄” (səs yoxdur). “Me too!” yazılsa → kind situation (“O artıq too dedi; sən təəccübünü bildir”).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Təəccüb edəndə deyilən bu hissənin sözünü yaz.",
+   "İlk söz: Really",
+   "Nümunə və səs: Really? (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Qatarda tanış olduğun adama İstanbuldan olduğunu yazdın.\nOnun cavabı səni təəccübləndirir. Ona yaz.",
+   "accepted": [
+    "Really?",
+    "Really?!"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "I'm from Istanbul.",
+    "I'm from Istanbul too!"
+   ],
+   "change": "yer (hostel → qatar), adam, fakt (Baku → Istanbul)"
+  },
+  "reason": "Köhnə də mesaj kanalında yazı idi; Yaz → Cavab yaz qalır. Öyrənənin öz mesajı lentdə görünür, situasiya cavabı vermir.",
+  "risk": "Cavab tək sözdür, qəbul siyahısı dardır. Cavab balonunun mətni yalnız ekranda (səs yox)."
+ },
+ {
+  "id": "u3d4_c11",
+  "goal": "Təxmini yoxlamaq üçün bəli/xeyr sualını yazmaq: Are you from Turkey? (Do you from / You are from deyil).",
+  "screen": "W1",
+  "mode": "W1.ilk",
+  "skill": "writing",
+  "situation_az": "Yeni tanış çata türk çayının şəklini göndərib.\nOnun haradan olduğunu təxmin edirsən.\nTəxminini sualla yoxla.",
+  "learner_action": "Çatdakı şəkli görür (stəkanın yanında bayraq), kafelsiz özü sual yazıb göndərir.",
+  "accepted": [
+   "Are you from Turkey?",
+   "Hi! Are you from Turkey?",
+   "Hello! Are you from Turkey?",
+   "Are you Turkish?",
+   "Hi! Are you Turkish?"
+  ],
+  "partner_lines": [],
+  "shown_english": [],
+  "action_result": "Mesaj gedir, tanış mətnlə yazır: “Yes, I am!” (səs yoxdur), şəkildəki bayraq parlayır. “Do you from Turkey?” → kind do; “You are from Turkey?” → kind question; “Where are you from?” → Düz deyil, situation (“Təxminini yoxla: bəli/xeyr sualı”).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, PhotoCard, Field, ResultPanel | yeni: türk çayı şəkli (bayraqlı stəkan)",
+  "komek": [
+   "İpucu: Bəli/xeyr sualı bu dərsdə necə başlayır?",
+   "İlk söz: Are",
+   "Nümunə və səs: Are you from Turkey? (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Yeni tanış çata Moskvanın şəklini göndərib.\nOnun haradan olduğunu təxmin edirsən.\nTəxminini sualla yoxla.",
+   "accepted": [
+    "Are you from Russia?",
+    "Hi! Are you from Russia?",
+    "Hello! Are you from Russia?",
+    "Are you Russian?"
+   ],
+   "partner_lines": [],
+   "shown_english": [],
+   "change": "fakt (Turkey → Russia), şəkil"
+  },
+  "reason": "Köhnə kafel düzmə (Duolingo tipi) idi. İndi kafel yoxdur: öyrənən təxminini yoxlamaq üçün sualı özü yazır. Situasiya cümləni tərcümə etmir, yalnız ehtiyacı verir.",
+  "risk": "“Where are you from?” də ünsiyyətcə mümkündür; situasiya “təxminini yoxla” deyir, ona görə situation kind ilə izah olunur, amma bu sərt ola bilər (istəsək neytral qeydlə Düz saymaq olar). U3-də söz bankı yoxdur (fərziyyə Q20 yalnız U1–U2)."
+ },
+ {
+  "id": "u3d4_c12",
+  "goal": "Yad adamdan bəli/xeyr sualı ilə ölkəsini soruşmaq (Are you from Georgia?) və cavaba görə qərar vermək.",
+  "screen": "S2",
+  "mode": "S2.sec",
+  "skill": "speaking",
+  "situation_az": "Qatarda artıq Tbilisi metro kartın var.\nYanındakının çantasında Gürcüstan bayrağı var.\nSoruş, sonra kartı ver və ya saxla.",
+  "learner_action": "Mikrofonla sərnişinə sual verir, cavabı dinləyir və iki kartdan birinə toxunur: “Ver” və ya “Saxla”.",
+  "accepted": [
+   "Are you from Georgia?",
+   "Excuse me, are you from Georgia?",
+   "Hi! Are you from Georgia?",
+   "Are you Georgian?",
+   "Excuse me, are you Georgian?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Yes, I am!",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "No, I'm not.",
+    "existing": false
+   },
+   {
+    "role": "strangerF",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Sual düzdürsə sərnişin sirr variantından cavab verir (mətn gizli). “Yes, I am!” → “Ver” düzdür, sərnişin “Thank you!” deyir; “No, I'm not.” → “Saxla” düzdür. Hərəkət səhvi yazılmır (boz “Bir də dinlə”). “Do you from Georgia?” → kind do; “You are from Georgia?” → kind question.",
+  "new_audio": [
+   {
+    "role": "strangerF",
+    "text": "No, I'm not."
+   }
+  ],
+  "visual": "mövcud: HoldToTalk, PhotoCard, ResultPanel | yeni: gizli kart skeleti (ActEngine), metro kartı ikonu, Ver/Saxla hərəkət kartları",
+  "komek": [
+   "İpucu: Təxminini bəli/xeyr sualı ilə yoxla.",
+   "İlk söz: Are",
+   "Nümunə və səs: Are you from Georgia? (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin mətbəxində yeni tanış alman çörəyi bişirir.\nAlmaniya masasına bir yer qalıb.\nSoruş, sonra onu masaya dəvət et və ya etmə.",
+   "accepted": [
+    "Are you from Germany?",
+    "Excuse me, are you from Germany?",
+    "Hi! Are you from Germany?",
+    "Are you German?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Yes, I am!",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "No, I'm not.",
+     "existing": false
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (qatar → hostel), adam, fakt (Georgia → Germany; sirr variantı yenidən seçilir)"
+  },
+  "written_twin": {
+   "mode": "W1.ilk",
+   "situation_az": "Qatarda tanış olduğun adam çantasının şəklini göndərib.\nÇantada Gürcüstan bayrağı var. Təxminini sualla yoxla.",
+   "accepted": [
+    "Are you from Georgia?",
+    "Hi! Are you from Georgia?",
+    "Are you Georgian?"
+   ],
+   "shown_english": []
+  },
+  "reason": "Köhnə “Səslə soruş” situasiyada sualı demək idi. İndi real boşluq var: cavabı bilmirsən, sualla öyrənib qərar verirsən. Soruş və et hissəyə 5-ci ekran gətirir.",
+  "risk": "2 kartlı bəli/xeyr qərarı (fərziyyə Q10), təxmin şansı yüksəkdir, amma hərəkət yazılmır. Sirr yalnız adsız strangerF-dədir (fərziyyə Q8). 1 yeni səs (strangerF “No, I'm not.”, c09 ilə ortaq). Yazılı əkiz fərziyyə Q1. Proxy olmadan sual Yoxlanmadı, hərəkət davam edir (Q2)."
+ },
+ {
+  "id": "u3d4_c13",
+  "goal": "Qısa söhbəti oxuyub axını anlamaq (sual → xeyr cavabı → Really? Me too! → tanışlıq) və kimin haradan olduğunu çıxarmaq.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Hostelin çatında Lamir yeni qonaqla yazışır.\nOxu və hər ikisinin yanına öz bayrağını qoy.",
+  "learner_action": "4 qısa mesajı oxuyur, 4 bayraqdan ikisini Lamirin və qonağın avatarına sürüşdürür, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! Are you from Turkey?",
+   "No, I'm not. I'm from Azerbaijan.",
+   "Really? Me too!",
+   "Nice to meet you!"
+  ],
+  "action_result": "Düz: hər iki avatarın yanında Azərbaycan bayrağı qalır, söhbət yaşıl işarə ilə bağlanır. Qonağa Türkiyə qoyulsa → kind meaning (“Turkey sualda idi; Me too! deyir ki, o da Azərbaycandandır”); Lamirə Türkiyə qoyulsa → kind meaning (“O, No, I'm not. dedi”).",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (TaskScreens.tsx:161), PersonDot, ResultPanel | yeni: give lövhəsi, kodla bayraq nişanları",
+  "komek": [
+   "İpucu: Me too! qonağın da eyni yerdən olduğunu deyir.",
+   "Hədəfləri azalt: 4 bayraqdan 2-si qalır.",
+   "Açar sözün mənası: Really? Me too! — Doğrudan? Mən də!"
+  ],
+  "review_variant": {
+   "situation_az": "Qatarda İlora yanındakı sərnişinlə yazışır.\nOxu və hər ikisinin yanına öz bayrağını qoy.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Excuse me. Are you from Georgia?",
+    "Yes, I am. And you?",
+    "I'm from Azerbaijan.",
+    "Nice to meet you!"
+   ],
+   "change": "yer (hostel → qatar), adam (Lamir → İlora), polyarlıq (xeyr → bəli), fakt (qonaq Gürcüstandandır)"
+  },
+  "reason": "Köhnə “Söhbəti sırala” balonları sıraya düzmək idi. İndi söhbət oxunur və nəticəsi hərəkətlə göstərilir: xeyr cavabı və Me too! anlaşılmasa düz bayraq qoyulmur. Söhbət yazışmadır, ona görə oxu qalır.",
+  "risk": "Köhnə səs sətirləri (1–4) faylsız idi; R1-də cavabdan əvvəl səs yoxdur, yeni səs lazım deyil. Lamirin Azərbaycandan olması köhnə tapşırığın faktıdır. Təsadüfi düz 1/16."
+ }
+]

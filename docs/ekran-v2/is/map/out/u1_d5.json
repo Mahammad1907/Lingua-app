@@ -1,0 +1,658 @@
+[
+ {
+  "id": "d5_c02",
+  "goal": "Eşidəndə How are you? sualını ad sualından və sağollaşmadan ayırmaq (Dərs 4 spiralı).",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Səhər kursun qapısında üç nəfər sənə nəsə deyir.\nBiri halını bilmək istəyir. Dinlə və ona toxun.",
+  "learner_action": "Üç adamın sözünü dinləyir (təkrar və Yavaş pulsuzdur), halını soruşan adama toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "How are you?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "What's your name?",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Bye!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Kişi işıqlanır, üç sətrin mətni açılır, kişi gülümsəyib cavab gözləyir (səssiz). Qadın seçilsə: Səhv (kind hearing), izah: What's your name? ad sualıdır. Lamir seçilsə: Səhv (kind hearing): Bye! sağollaşmadır.",
+  "new_audio": [],
+  "visual": "mövcud: d2/new-classmates (kurs) fonu, Lamir avatarı, adsız kişi və qadın | yeni: səhnədə adama toxunma hədəfi (L1.tap, ortaq ActEngine)",
+  "komek": [
+   "İpucu: Sualın ilk sözünə qulaq as: ad sualı başqa sözlə başlayır.",
+   "Hədəfləri azalt: Lamir sönür, iki adam qalır.",
+   "Mətni göstər: üç sətrin mətni açılır."
+  ],
+  "review_variant": {
+   "screen": "L1",
+   "mode": "L1.tap",
+   "skill": "listening",
+   "situation_az": "İdman zalının girişində üç nəfər sənə nəsə deyir.\nBiri halını bilmək istəyir. Dinlə və ona toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Hi! How are you?",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Hi! What's your name?",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "Thank you! Bye!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam: soruşan indi adsız qadındır; yer: kurs → idman zalı; fakt: yayındırıcılar başqadır (kişi ad soruşur, İlora sağollaşır)"
+  },
+  "reason": "Köhnə 'Dinlə və anla' azərbaycanca məna variantlarından seçim idi (Duolingo tipli). Dinlə və et → Tap: eşidilən sualı səhnədə adamla bağlamaq How are you?-nu ad sualından və sağollaşmadan ayırır; cavabdan əvvəl mətn yoxdur.",
+  "risk": "Kart d5_c03-dən əvvəldir: thank/welcome/please hələ öyrədilməyib, sətirlərdə yalnız Dərs 1–4 ifadələri var. Təsadüfi tapma 1/3. Lamir adlı personajdır, yalnız yayındırıcıdır (Bye!). Situasiya ehtiyacı deyir (halını bilmək), cavab olan adamı yox. fərziyyə Q15 (Mətni göstər), Q8."
+ },
+ {
+  "id": "d5_c04",
+  "goal": "Thank you ifadəsini (th səsi ilə) başqasından eşidib öz vəziyyətində özü demək; tələffüz işi P1-ə keçir.",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Kursda müəllim İloraya kitab verir. İloranı dinlə.\nİndi Lamir sənə qələm uzadır.\nNövbə sənindir: Lamirə nə deyirsən?",
+  "learner_action": "İloranın sözünü dinləyir, sonra Lamir qələmi uzadanda mikrofonu basıb öz cümləsini deyir (və ya 'Yazaraq cavab ver').",
+  "accepted": [
+   "Thank you!",
+   "Thanks!",
+   "Thank you, Lamir!",
+   "Thanks, Lamir!"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Thank you! Bye!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Lamir gülümsəyib baş barmağını qaldırır (səssiz; You're welcome hələ öyrədilməyib). İloranın sətrinin mətni açılır. 'Özünü dinlə' panelində vurğu Thank sözündədir, th üçün P1 linki var (Expo Go-da ölçülmür).",
+  "new_audio": [],
+  "visual": "mövcud: d5/word-thank-you səhnəsi, İlora və Lamir avatarları, SituationCard | yeni: Növbə sənindir mənbə balonu və 'Özünü dinlə' paneli (ortaq S1)",
+  "komek": [
+   "İpucu: İlora kitabı alanda nə dedi? Sən də qələmi alırsan, amma getmirsən.",
+   "İlk söz: Thank",
+   "Nümunə və səs: Thank you! (girl səsi, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "S1",
+   "mode": "S1.novbe",
+   "skill": "speaking",
+   "situation_az": "Məlumat masasında işçi qadına xəritə verir. Qadını dinlə.\nİndi işçi sənə də xəritə uzadır.\nNövbə sənindir: ona nə deyirsən?",
+   "accepted": [
+    "Thank you!",
+    "Thanks!"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "OK, thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam: nümunə verən İlora → adsız qadın; yer: kurs → məlumat masası; fakt: kitab və qələm → xəritə"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Lamir dünənki dərsin şəklini sənə göndərdi (📷).\nOna cavab yaz.",
+   "accepted": [
+    "Thank you!",
+    "Thanks!",
+    "Thank you, Lamir!",
+    "Thanks, Lamir!",
+    "Hi, Lamir! Thanks!"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! 📷"
+   ]
+  },
+  "reason": "Köhnə 'Dinlə və təkrarla' təcrid olunmuş təkrardır (qadağan). Kataloqa görə əvəzi Növbə sənindir: İloranın başqa cümləsini (Thank you! Bye!) eşidir, sonra başqa vəziyyətdə Lamirə öz təşəkkürünü deyir. th tələffüzü P1-ə keçir.",
+  "risk": "Kart d5_c05-dən əvvəldir: You're welcome hələ öyrədilməyib, ona görə Lamirin reaksiyası səssizdir. Köhnə səs narrator 'Thank you.' idi; narrator personaj sətri demir, mənbə İloranın mövcud 'Thank you! Bye!' sətridir (qəbul siyahısında yoxdur, Q7 şərti ödənir). Köhnə exact qaydası (yalnız Thank you) thanks niyyətinə genişlənir; 'Thank you! Bye!' deyilsə də niyyət düz sayılır. fərziyyə Q7, Q1 (yazılı əkiz), Q2."
+ },
+ {
+  "id": "d5_c11",
+  "goal": "Təşəkkürə You're welcome ilə cavab vermək, təşəkkürü geri qaytarmamaq.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Lamirin kitabları yerə düşdü, sən yığıb ona verdin.\nLamir sənə nəsə deyir. Ona cavab ver.",
+  "learner_action": "Lamirin sözünü dinləyir və mikrofonu basıb ona cavab verir (və ya 'Yazaraq cavab ver').",
+  "accepted": [
+   "You're welcome.",
+   "You're welcome, Lamir.",
+   "You are welcome."
+  ],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "Thank you!",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Bye!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Lamir gülümsəyib 'Bye!' deyir və gedir, sətirlərin mətni açılır. 'Thank you!' və ya 'Thanks!' deyilsə: Səhv (kind reply), izah: təşəkkürü qaytarmırsan, ona cavab verirsən.",
+  "new_audio": [],
+  "visual": "mövcud: d5/word-welcome səhnəsi, Lamir avatarı, SituationCard | yeni: 'Özünü dinlə' paneli (ortaq S1)",
+  "komek": [
+   "İpucu: Kömək edən sənsən: təşəkkürü geri qaytarma, ona cavab ver.",
+   "İlk söz: You're",
+   "Nümunə və səs: You're welcome. (boy səsi, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "S1",
+   "mode": "S1.cavab",
+   "skill": "speaking",
+   "situation_az": "İloranın çantası düşdü, sən qaldırıb ona verdin.\nİlora sənə nəsə deyir. Ona cavab ver.",
+   "accepted": [
+    "You're welcome.",
+    "You're welcome, Ilora.",
+    "You are welcome."
+   ],
+   "partner_lines": [
+    {
+     "role": "girl",
+     "text": "Thanks!",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "OK, bye!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam: Lamir → İlora; fakt: kitablar → çanta, Thank you → Thanks"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Dünən kursda Noraya kömək etmisən.\nO sənə yazır. Ona cavab yaz.",
+   "accepted": [
+    "You're welcome.",
+    "You're welcome, Nora.",
+    "You're welcome! 🙂",
+    "You are welcome."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Thank you! 🙂"
+   ]
+  },
+  "reason": "Köhnə tapşırıq artıq üz-üzə situasiyalı voice idi və Danış → Cavab ver-ə düz keçir. Fərq: Lamirin sözü situasiyada ingiliscə yazılmır, yalnız səslənir; ekranda hazır cümlə yoxdur.",
+  "risk": "You're welcome-un ilk istehsalıdır (d5_c05-dən dərhal sonra), Kömək pillələri var. please hələ öyrədilməyib; 'Please.' cavabı gələrsə kind literal ilə tutulur. Reaksiya 'Bye!' Lamirin mövcud səsidir. fərziyyə Q1 (yazılı əkiz), Q2."
+ },
+ {
+  "id": "d5_c06",
+  "goal": "Thank you, You're welcome və please-in nə vaxt deyildiyini anlamaq: kömək alanda, kömək edəndə, xahiş edəndə.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Kafenin şəklində üç adamın balonu boş qalıb.\nBalonları oxu və hər birini deyən adama apar.",
+  "learner_action": "Dörd qısa balonu oxuyur, üçünü şəkildəki adamlara sürüşdürür (biri artıqdır), sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Thank you!",
+   "You're welcome.",
+   "Please.",
+   "Hello!"
+  ],
+  "action_result": "Balonlar yerləşir: telefonunu geri alan qadın — Thank you!, telefonu qaytaran kişi — You're welcome., boş fincanını uzadan oğlan — Please. Səhv balon qırmızı olur: Please kişiyə qoyulsa Səhv (kind literal), izah: please xahişdir, 'buyurun' deyil; Thank you ilə You're welcome yer dəyişsə Səhv (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: d5/word-please kafe üslubu | yeni: üç adamlı kafe səhnəsi (telefonu qaytarma, boş fincan) və balon give lövhəsi (R1.kime, ortaq ActEngine)",
+  "komek": [
+   "İpucu: Kim kömək alır, kim kömək edir, kim nəsə istəyir? Şəkilə bax.",
+   "Hədəfləri azalt: artıq balon (Hello!) sönür.",
+   "Açar sözün mənası: please — zəhmət olmasa, xahiş edəndə deyilir."
+  ],
+  "review_variant": {
+   "screen": "R1",
+   "mode": "R1.kime",
+   "skill": "reading",
+   "situation_az": "Kursun mətbəxinin şəklində üç adamın balonu boş qalıb.\nBalonları oxu və hər birini deyən adama apar.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Thanks!",
+    "You're welcome.",
+    "Tea, please.",
+    "How are you?"
+   ],
+   "change": "yer: kafe → kurs mətbəxi; fakt: qələm verilir, Thank you → Thanks, Please → Tea, please; artıq balon How are you?"
+  },
+  "reason": "Köhnə 'Kim nə dedi?' ingiliscə cümləni azərbaycanca mənası ilə cütləşdirirdi (match, qadağan). Kataloq §4-ə görə Oxu və et: balonu şəkildəki vəziyyətə görə deyən adama vermək hər ifadənin işini (təşəkkür, cavab, xahiş) tərcüməsiz yoxlayır.",
+  "risk": "Oxuda cavabdan əvvəl səs yoxdur, köhnə G/B/F səsləri burada işlənmir. Təsadüfi düz yerləşdirmə 1/24 (4 balon, 3 adam). Səhnə yeni artdır. please-i 'buyurun' kimi anlamaq tipik səhvdir (AZ_OYRENEN_SEHVLERI), kind literal ilə tutulur."
+ },
+ {
+  "id": "d5_c07",
+  "goal": "Təşəkkürə cavabın You're welcome olduğunu eşidib anlamaq: kömək edən 'Please' yox, 'You're welcome' deyir.",
+  "screen": "L1",
+  "mode": "L1.kime",
+  "skill": "listening",
+  "situation_az": "Kafedə İloranın çantası düşdü, biri ona kömək etdi.\nDinlə və İloranın ⭐ kartını köməkçiyə ver.",
+  "learner_action": "İloranın sözünü və üç adamın sözünü dinləyir (təkrar və Yavaş pulsuzdur), ⭐ kartını köməkçiyə sürüşdürür, sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Thank you!",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "You're welcome.",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "Please.",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "⭐ Lamirin yaxasına keçir, transkript açılır, İlora gülümsəyir. Tessaya verilsə: Səhv (kind hearing), izah: Tessa boş fincanını uzadıb xahiş edir, please 'buyurun' deyil. Kişiyə verilsə: Səhv (kind hearing): Thanks! — o da təşəkkür edir, kömək etmir.",
+  "new_audio": [],
+  "visual": "mövcud: d5/word-please kafe üslubu, İlora, Lamir, Tessa avatarları | yeni: ⭐ kartı və adama vermə lövhəsi (L1.kime, PersonDot əsasında)",
+  "komek": [
+   "İpucu: İlora təşəkkür etdi. Köməkçi ona necə cavab verər?",
+   "Hədəfləri azalt: kişi sönür, iki adam qalır.",
+   "Mətni göstər: bütün sətirlərin mətni açılır."
+  ],
+  "review_variant": {
+   "screen": "L1",
+   "mode": "L1.kime",
+   "skill": "listening",
+   "situation_az": "Kursda Lamirin kitabları düşdü, biri ona kömək etdi.\nDinlə və Lamirin ⭐ kartını köməkçiyə ver.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Thank you!",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "You're welcome.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Tea, please.",
+     "existing": true
+    },
+    {
+     "role": "friend",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam: kömək alan İlora → Lamir, köməkçi Lamir → İlora; yer: kafe → kurs; fakt: yayındırıcılar başqadır"
+  },
+  "reason": "Köhnə 'Cavabı seç' 3 variantdan cavab seçmək idi (Duolingo tipli). Dinlə və et → Kimə?: köməkçini təşəkkürə verilən cavabdan tanımaq You're welcome-un təşəkkürə cavab olduğunu hərəkətlə yoxlayır; köhnə tələlər (Please = hərfi 'buyurun', Thanks = təşəkkürü qaytarmaq) yayındırıcı adamlardadır. Oxu → dinləmə (U1 hədəfi: dinləmə 8 → 20).",
+  "risk": "Bacarıq oxudan dinləməyə keçir; tapşırıq 'nə deyərsən' seçimindən cavabı tanımağa keçir, istehsal d5_c11 və d5_c12-dədir. Tessanın 'Please.' sətri boş fincanı uzadanda deyilir (düz xahiş), səhv ingiliscə deyil. Təsadüfi tapma 1/3. Səs cinsi adamı göstərir, amma sınaq sözün mənasıdır. fərziyyə Q15, Q8."
+ },
+ {
+  "id": "d5_c08",
+  "goal": "Xahiş edəndə please deyildiyini anlamaq: please eşidilən masa nəsə istəyir.",
+  "screen": "L1",
+  "mode": "L1.hazirla",
+  "skill": "listening",
+  "situation_az": "Kafedə dostuna kömək edirsən, sinidə iki çay var.\nDörd masada nəsə deyirlər. Dinlə.\nÇayları istəyənlərin masasına qoy.",
+  "learner_action": "Dörd masanın sözünü dinləyir (təkrar və Yavaş pulsuzdur), sinidəki iki çayı masalara qoyur, sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Tea, please.",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "Please.",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Thank you!",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Hello! How are you?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thank you!",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Çaylar qadının və Tessanın masasına düşür, transkript açılır, qadın 'Thank you!', Tessa 'Thanks!' deyir. Çay 'Thank you!' deyən kişiyə qoyulsa: Səhv (kind hearing), izah: o təşəkkür edir, xahiş etmir. Lamirə qoyulsa: Səhv (kind hearing): o salam verib halını soruşur.",
+  "new_audio": [],
+  "visual": "mövcud: d5/word-please (kafedə qız çay istəyir), TableArt / SortBoard | yeni: dörd masalı kafe sinisi lövhəsi (L1.hazirla)",
+  "komek": [
+   "İpucu: Kim nəsə istəyir? Xahiş edəndə deyilən sözə qulaq as.",
+   "Hədəfləri azalt: Lamirin masası sönür.",
+   "Mətni göstər: dörd masanın sətri açılır."
+  ],
+  "review_variant": {
+   "screen": "L1",
+   "mode": "L1.hazirla",
+   "skill": "listening",
+   "situation_az": "Kursun mətbəxində çay paylayırsan, sinidə bir çay var.\nDörd nəfər nəsə deyir. Dinlə.\nÇayı istəyənin qarşısına qoy.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "friend",
+     "text": "Please.",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "Thank you!",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Thanks!",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Hi! How are you?",
+     "existing": true
+    },
+    {
+     "role": "friend",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer: kafe → kurs mətbəxi; fakt: indi bir çay var və tea sözü deyilmir, yalnız Please.; adam: yayındırıcılar İlora və adsız kişi"
+  },
+  "reason": "Köhnə 'Sözü tamamla' 3 variantdan bir boşluq idi (qadağan). Dinlə və et → Hazırla: sifarişləri dinləyib sinini paylamaq please-in xahiş olduğunu yoxlayır. Tessanın 'Please.' sətrində tea sözü yoxdur, ona görə təkcə tea-ni tutmaq kifayət etmir. Oxu → dinləmə.",
+  "risk": "please istehsalı bu dərsdə yoxdur (köhnə dərsdə də yalnız seçim idi); 'Tea, please.' istehsalı d8_c10 Mini dialoqunda spiral kimi gəlir. Təsadüfi düz yerləşdirmə 1/6 (4 masadan 2). Kişinin 'Thank you!' sətri situasiyada izah olunmur, səhnədə ona menyu verilir. Tessa adlı personajdır, review-da da eyni 'Please.' sətrini deyir (fakt deyil, sifarişdir). fərziyyə Q15, Q8."
+ },
+ {
+  "id": "d5_c09",
+  "goal": "Mesajda halını demək, təşəkkür etmək və sualı geri qaytarmaq (I'm fine, thanks. And you?).",
+  "screen": "W1",
+  "mode": "W1.iki",
+  "skill": "writing",
+  "situation_az": "Qonşu qız sənə yazır. Halın yaxşıdır (😊).\nCavab ver və onun da halını soruş.",
+  "learner_action": "İki sahəyə özü yazır: əvvəl halını və təşəkkürü, sonra geri sualı; Göndər (kafel yoxdur).",
+  "accepted": [
+   "I'm fine, thanks. And you?",
+   "I'm fine, thanks. How are you?",
+   "I'm OK, thanks. And you?",
+   "Fine, thanks. And you?",
+   "I'm fine, thank you. And you?",
+   "Hi! I'm fine, thanks. And you?"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! How are you?"
+  ],
+  "action_result": "İki mesaj lentə düşür, qonşu qız 'I'm fine, thanks! 🙂' yazır. Geri sual yoxdursa: Bir hissə qaldı (sualı qaytar). 'Im fine' → Kiçik düzəliş (apostrof). 'I fine' → Səhv (kind be).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline + Field (iki sahə, TwoTask fields/thread), 'Qonşu qız' avatarı | yeni: yoxdur",
+  "komek": [
+   "İpucu: Əvvəl öz halını de və təşəkkür et, sonra eyni sualı ona qaytar.",
+   "İlk söz: I'm",
+   "Söz bankı (U1, sual 20): I'm, fine, thanks, And, you, please, ?",
+   "Nümunə və səs: I'm fine, thanks. And you? (girl səsi, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "W1",
+   "mode": "W1.iki",
+   "skill": "writing",
+   "situation_az": "Kursdakı yoldaşın sənə yazır. Halın normaldır (🙂).\nCavab ver və onun da halını soruş.",
+   "accepted": [
+    "I'm OK, thanks. And you?",
+    "I'm fine, thanks. And you?",
+    "I'm OK, thanks. How are you?",
+    "OK, thanks. And you?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hello! How are you?"
+   ],
+   "change": "adam: qonşu qız → kurs yoldaşı oğlan; fakt: halın yaxşı (😊) → normal (🙂)"
+  },
+  "reason": "Köhnə 'Mesajı qur' söz kafelləri ilə idi (qadağan). Yaz → İki mesaj: cavab və geri sual ayrıca sahələrdə özü yazılır; kafellər yalnız Kömək 3-də söz bankıdır. Kanal mesajdır, yazı qalır.",
+  "risk": "Dərs 4 spiralıdır, bu dərsin yeni ifadəsi deyil (thanks Dərs 4-dən bilinir). Köhnə exact qaydası OK və How are you? variantlarını da qəbul edən qaydaya genişlənir. Hal cavabı d5_c12 Mini dialoqunda da var. fərziyyə Q20 (söz bankı)."
+ },
+ {
+  "id": "d5_c13",
+  "goal": "Hər deyilənə uyğun cavabı tanımaq: Thank you → You're welcome, How are you? → I'm fine, thanks, Nice to meet you → You too.",
+  "screen": "R1",
+  "mode": "R1.cavabsiz",
+  "skill": "reading",
+  "situation_az": "Qrup çatında üç yeni mesaj var, ikisinə cavab yazmısan.\nHansı mesaj cavabsız qalıb? Ona toxun.",
+  "learner_action": "Qrup çatında üç mesajı və öz iki cavabını oxuyur, cavabsız qalan mesaja toxunur, sonra Yoxla.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Nora",
+   "Lamir",
+   "Ali",
+   "Thank you! 🙂",
+   "How are you?",
+   "Nice to meet you!",
+   "You too!",
+   "You're welcome."
+  ],
+  "action_result": "Lamirin mesajı işıqlanır, altında 'Cavab yaz' düyməsi çıxır (bal yazılmır). Noranın mesajı seçilsə: Səhv (kind meaning), izah: You're welcome təşəkkürə cavabdır. Alinin mesajı seçilsə: Səhv (kind meaning): You too Nice to meet you-ya cavabdır.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (qrup çatı) | yeni: mesaja toxunma hədəfi (R1.cavabsiz)",
+  "komek": [
+   "İpucu: Hər cavab hansı mesaja uyğundur? Cavabı olmayanı tap.",
+   "Hədəfləri azalt: Noranın mesajı sönür.",
+   "Açar sözün mənası: You too — sənə də (tanışlıqda cavab)."
+  ],
+  "review_variant": {
+   "screen": "R1",
+   "mode": "R1.cavabsiz",
+   "skill": "reading",
+   "situation_az": "Zalın çatında üç yeni mesaj var, ikisinə cavab yazmısan.\nHansı mesaj cavabsız qalıb? Ona toxun.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Murad",
+    "Nora",
+    "Ali",
+    "Hello!",
+    "Thanks! 🙂",
+    "How are you?",
+    "I'm fine, thanks. And you?",
+    "Hi, Murad!"
+   ],
+   "change": "yer: kurs çatı → idman zalının çatı; adam: başqa yazanlar; fakt: cavabsız qalan indi təşəkkürdür (Nora)"
+  },
+  "reason": "Köhnə 'Cavab cütü' cümlələri cavablarla cütləşdirirdi (match, qadağan). Kanal mesajdır və öyrənən anlayır → Oxu və et → Cavabsız qalan: cavab cütlərini bilmədən cavabsız mesajı tapmaq olmur.",
+  "risk": "Təsadüfi tapma 1/3. Köhnə G/B/F səsləri işlənmir (oxuda cavabdan əvvəl səs yoxdur). Cavablar mesajlardan sonra, tərs sırada və sitatsız durur ki, sıra ipucu olmasın. Lamir adlı personajdır, sabit fakt vermir."
+ },
+ {
+  "id": "d5_c12",
+  "goal": "Kömək alanda nümunəsiz təşəkkür etmək, qısa söhbətdə Dərs 4-ün hal cavabı ilə birlikdə.",
+  "screen": "S3",
+  "mode": "S3.budaq",
+  "skill": "speaking",
+  "situation_az": "Yağış yağır, çətirin yoxdur. Lamir qapıda səni görür.",
+  "learner_action": "İki növbəli söhbət: 1) Lamirin halını soruşmasına cavab verir (istəsə onu da soruşur); 2) Lamir çətirini uzadanda özü təşəkkür edir.",
+  "accepted": [
+   "I'm fine, thanks. And you?",
+   "I'm fine, thanks.",
+   "I'm OK, thanks. And you?",
+   "Hi, Lamir! I'm fine, thanks. And you?",
+   "Thank you!",
+   "Thanks!",
+   "Thank you, Lamir!",
+   "Thanks, Lamir!"
+  ],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "Hi! How are you?",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "I'm fine, thanks.",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "You're welcome!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "1-ci növbədən sonra (geri sual varsa) Lamir 'I'm fine, thanks.' deyir və çətirini uzadır. 2-ci növbədən sonra 'You're welcome!' deyir, ikisi çətirin altında çıxır; balon mətnləri açılır, bir nəticə yazılır. 2-ci növbədə 'You're welcome.' → Situasiyaya uyğun deyil (kind reply): kömək sənə edildi. 'Please.' → Səhv (kind literal).",
+  "new_audio": [],
+  "visual": "mövcud: d5/word-thank-you üslubu (qapı), Lamir personaj kartı, ChatTimeline lenti | yeni: yağış və çətir uzatma animasiyası, növbə göstəricisi (S3 ortaq UI)",
+  "komek": [
+   "İpucu: 1-ci növbə: halını de, istəsən onu da soruş. 2-ci növbə: çətiri sənə verdi.",
+   "İlk söz: I'm (1-ci növbə), Thank (2-ci növbə)",
+   "Nümunə və səs: I'm fine, thanks. And you? / Thank you! (girl səsi, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "S3",
+   "mode": "S3.budaq",
+   "skill": "speaking",
+   "situation_az": "Dərsdə qələmin yoxdur. İlora yanında oturur.",
+   "accepted": [
+    "I'm fine, thanks. And you?",
+    "I'm OK, thanks. And you?",
+    "I'm fine, thanks.",
+    "Thank you!",
+    "Thanks!",
+    "Thank you, Ilora!",
+    "Thanks, Ilora!"
+   ],
+   "partner_lines": [
+    {
+     "role": "girl",
+     "text": "Hi! How are you?",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "I'm fine, thanks!",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "You're welcome.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam: Lamir → İlora; fakt: çətir → qələm; yer: qapı → sinif"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Yağış yağır. Lamir çətirini sənin üçün qapıda qoyub.\nŞəklini göndərdi. Ona cavab yaz.",
+   "accepted": [
+    "Thank you!",
+    "Thanks!",
+    "Thank you, Lamir!",
+    "Thanks, Lamir!",
+    "Hi, Lamir! Thank you!"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! ☂️"
+   ]
+  },
+  "reason": "Köhnə 'Nümunəsiz təşəkkür et' tək voice idi. Hissənin yeganə Mini dialoqu dərs sonundadır (Səhnəyə qayıt): 1-ci növbə Dərs 4 spiralıdır (How are you?), 2-ci növbə köhnə məqsəddir — çətiri alanda nümunəsiz təşəkkür; Lamirin 'You're welcome!' reaksiyası köhnə tapşırığın öz səsidir.",
+  "risk": "S3 hissədə ≤1 (burada 1). Proxy: 2 sorğu; Mini dialoq ağırdır (çəki 2.5). 1-ci növbədə geri sual məcburi deyil (şaxə: deyilmirsə Lamir dərhal çətiri uzadır). Hal cavabı d5_c09-da da var (spiral). Bacarıq danışıq qalır. fərziyyə Q1 (yazılı əkiz), Q2."
+ },
+ {
+  "id": "d5_c10",
+  "goal": "Mesajla kömək üçün təşəkkür etmək (Thank you / Thanks), təşəkkürə cavabla qarışdırmamaq.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Küçədə açarını itirmisən. Qonşu oğlan onu tapıb.\nO sənə şəkil göndərdi. Ona cavab yaz.",
+  "learner_action": "Qonşunun mesajını və açarın şəklini görür, sahəyə özü cavab yazıb göndərir (kafel yoxdur).",
+  "accepted": [
+   "Thank you!",
+   "Thanks!",
+   "Hi! Thank you!",
+   "Hi! Thanks!",
+   "Hello! Thank you!",
+   "Thanks! Bye!"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! 🔑"
+  ],
+  "action_result": "Cavab balonu lentə düşür, qonşu 'OK! 👍' yazır. 'You're welcome.' yazılsa: Səhv (kind situation), izah: kömək sənə edildi, sən təşəkkür edirsən. 'Please.' → Səhv (kind literal).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline + Field ('Qonşu oğlan' avatarı), PhotoCard (açar şəkli) | yeni: yoxdur",
+  "komek": [
+   "İpucu: Kömək sənə edildi. Belə vaxtda nə deyirsən?",
+   "İlk söz: Thank",
+   "Söz bankı (U1, sual 20): Thank, Thanks, you, welcome, please, !",
+   "Nümunə və səs: Thank you! (boy səsi, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "W1",
+   "mode": "W1.cavab",
+   "skill": "writing",
+   "situation_az": "Kurs yoldaşın dərs qeydlərini sənə göndərdi (📄).\nOna cavab yaz.",
+   "accepted": [
+    "Thank you!",
+    "Thanks!",
+    "Hi! Thanks!",
+    "Thank you! Bye!"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hello! 📄"
+   ],
+   "change": "adam: qonşu oğlan → kurs yoldaşı qız; fakt: açar → dərs qeydləri"
+  },
+  "reason": "Köhnə tapşırıq artıq mesaj kanalında sərbəst yazı idi. Yaz → Cavab yaz: mesaja öz təşəkkürünü yazır, kafel yoxdur. Situasiya 'təşəkkür et' demir, yalnız ehtiyacı verir.",
+  "risk": "Situasiya speech act-i adlandırmır, ona görə tək 'Hi!' və ya 'Bye!' cavabı Situasiyaya uyğun deyil sayılmalıdır (variant lazımdır). Köhnə chat sətri '🔑' idi (səs faylı yox, mesaj = yazı); yeni mesajdakı Hi Dərs 1-dəndir."
+ }
+]

@@ -1,0 +1,417 @@
+[
+ {
+  "id": "d7_c02",
+  "goal": "Halını deyib \"And you?\" ilə geri soruşan cavabı eşidib, sadəcə halını deyən cavabdan ayırmaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Kafedə üç tanışın halını soruşdun.\nBiri səndən də soruşur. Dinlə və ona toxun.",
+  "learner_action": "Üç adamın cavabını dinləyir (təkrar və Yavaş pulsuzdur), səndən də halını soruşan adama toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {"role": "strangerF", "text": "I'm fine, thanks. And you?", "existing": true},
+   {"role": "strangerM", "text": "I'm fine, thanks.", "existing": true},
+   {"role": "girl", "text": "I'm OK. Bye!", "existing": true}
+  ],
+  "shown_english": [],
+  "action_result": "Qadın işıqlanır, gülümsəyib cavab gözləyir (səssiz), üç sətrin mətni açılır. Kişi seçilsə: Səhv (kind hearing), izah: o yalnız halını dedi, səni soruşmadı. İlora seçilsə: Səhv (kind hearing): o sağollaşır.",
+  "new_audio": [],
+  "visual": "mövcud: kafe fonu, İlora avatarı, adsız kişi və qadın | yeni: səhnədə adama toxunma hədəfi (L1.tap, ortaq ActEngine)",
+  "komek": [
+   "İpucu: Cavabın sonuna qulaq as: kim sualla bitirir?",
+   "Hədəfləri azalt: İlora sönür, iki adam qalır.",
+   "Mətni göstər: üç sətrin mətni açılır."
+  ],
+  "review_variant": {
+   "screen": "L1",
+   "mode": "L1.tap",
+   "skill": "listening",
+   "situation_az": "Kursun dəhlizində üç nəfərin halını soruşdun.\nBiri səndən də soruşur. Dinlə və ona toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {"role": "girl", "text": "I'm fine, thanks. And you?", "existing": true},
+    {"role": "boy", "text": "I'm fine, thanks.", "existing": true},
+    {"role": "friend", "text": "Bye!", "existing": true}
+   ],
+   "shown_english": [],
+   "change": "adam: geri soruşan indi İloradır, yayındırıcılar Lamir və Tessa; yer: kafe → kurs dəhlizi"
+  },
+  "reason": "Köhnə 'Dinlə və anla' azərbaycanca məna variantlarından seçim idi (Duolingo tipli). Dinlə və et → Tap: eşidilən cavabı adamla bağlamaq And you? hissəsini eşitməyi tələb edir; cavabdan əvvəl mətn yoxdur.",
+  "risk": "Təsadüfi tapma 1/3. Kişinin sətri hədəfin eynisidir, yalnız And you? yoxdur: məqsəd məhz bu fərqdir. Bütün sətirlər Dərs 1–4 ifadələridir. fərziyyə Q15 (Mətni göstər), Q8."
+ },
+ {
+  "id": "d7_c05",
+  "goal": "Say that again, please xahişini eşidib başa düşmək: qarşı tərəf səni eşitməyib, bir də deməyini istəyir.",
+  "screen": "L1",
+  "mode": "L1.kime",
+  "skill": "listening",
+  "situation_az": "Ziyafətdə üç nəfərə adını dedin.\nBiri adını eşitmədi. Dinlə və ad kartını ona ver.",
+  "learner_action": "Üç sətri dinləyir, öz ad kartını səni eşitməyən adamın üstünə sürükləyir və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {"role": "strangerM", "text": "Sorry? Say that again, please.", "existing": true},
+   {"role": "strangerF", "text": "Nice to meet you!", "existing": true},
+   {"role": "boy", "text": "Hi! Nice to meet you!", "existing": true},
+   {"role": "strangerM", "text": "Thank you!", "existing": true}
+  ],
+  "shown_english": [],
+  "action_result": "Kişi kartı alır, oxuyub gülümsəyir: \"Thank you!\" (strangerM, mövcud). Sətirlərin mətni açılır. Qadına və ya Lamirə verilsə: Səhv (kind hearing), izah: Nice to meet you — tanışlığa sevinir, adını eşidib.",
+  "new_audio": [],
+  "visual": "mövcud: ziyafət fonu, Lamir avatarı, adsız kişi və qadın, PersonDot | yeni: ad kartı və give lövhəsi (L1.kime, ortaq ActEngine)",
+  "komek": [
+   "İpucu: Kim sözünü \"Sorry?\" ilə başlayır?",
+   "Hədəfləri azalt: Lamir sönür, iki adam qalır.",
+   "Mətni göstər: üç sətrin mətni açılır."
+  ],
+  "review_variant": {
+   "screen": "L1",
+   "mode": "L1.kime",
+   "skill": "listening",
+   "situation_az": "Kursda üç nəfərə adını tez-tez dedin.\nBiri yavaş deməyini istəyir. Ad kartını ona ver.",
+   "accepted": [],
+   "partner_lines": [
+    {"role": "strangerF", "text": "More slowly, please.", "existing": true},
+    {"role": "strangerM", "text": "Nice to meet you!", "existing": true},
+    {"role": "friend", "text": "Nice to meet you!", "existing": true},
+    {"role": "strangerF", "text": "Thanks!", "existing": true}
+   ],
+   "shown_english": [],
+   "change": "adam: xahiş edən adsız qadındır; yer: ziyafət → kurs; fakt: təkrar xahişi → yavaş danışmaq xahişi"
+  },
+  "reason": "Köhnə tapşırıq məna variantlarından seçim idi. Kimə? rejimində eşidilən xahişə hərəkətlə cavab verilir: səni eşitməyənə ad kartını verirsən. Dinləmə payı U1 hədəfinə (20) doğru qalır.",
+  "risk": "L1 iki dəfə ardıcıl gəlir, rejimlər fərqlidir (tap → kime), qayda icazə verir. Situasiya ehtiyacı deyir (eşitmədi), hansı adamın dediyini yox. Köhnə hintAssists:true (d7_c05) — İpucu nəticəni dəyişirmi, sual 16. Təsadüfi tapma 1/3. fərziyyə Q15, Q16, Q8."
+ },
+ {
+  "id": "d7_c11",
+  "goal": "Səs-küydə eşitmədikdə nəzakətlə təkrar istəmək (Sorry? Say that again, please.).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Kafedə musiqi çox səslidir. Lamir nəsə dedi.\nSən heç nə eşitmədin. Ona cavab ver.",
+  "learner_action": "Lamirin səs-küy içindəki sözünü dinləyir, mikrofonu basıb ondan nəzakətlə bir də deməsini istəyir (və ya 'Yazaraq cavab ver').",
+  "accepted": [
+   "Sorry? Say that again, please.",
+   "Say that again, please.",
+   "Sorry, say that again, please.",
+   "Again, please.",
+   "Sorry? Again, please."
+  ],
+  "partner_lines": [
+   {"role": "boy", "text": "Hello! How are you?", "existing": true}
+  ],
+  "action_result": "Lamir başını yelləyir, musiqi səngiyir və sözünü Yavaş sürətlə təkrarlayır (eyni fayl, 0.75). Sətrin mətni açılır. 'I'm fine, thanks.' deyilsə: Situasiyaya uyğun deyil, izah: sən onu eşitmədin, əvvəl təkrar istə.",
+  "shown_english": [],
+  "new_audio": [],
+  "visual": "mövcud: d7/word-again səhnəsi, Lamir avatarı, SituationCard | yeni: səs-küy dalğası effekti və 'Özünü dinlə' paneli (ortaq S1)",
+  "komek": [
+   "İpucu: Eşitmədin: ondan sözünü təkrar etməsini nəzakətlə istə.",
+   "İlk söz: Sorry",
+   "Nümunə və səs: Sorry? Say that again, please. (strangerM səsi, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "S1",
+   "mode": "S1.cavab",
+   "skill": "speaking",
+   "situation_az": "Metroda qatar gəlir, hər yer səs-küydür.\nBir qadın nəsə dedi, eşitmədin. Ona cavab ver.",
+   "accepted": [
+    "Sorry? Say that again, please.",
+    "Say that again, please.",
+    "Sorry, say that again, please.",
+    "Again, please.",
+    "Sorry? Again, please."
+   ],
+   "partner_lines": [
+    {"role": "strangerF", "text": "Hi! What's your name?", "existing": true}
+   ],
+   "shown_english": [],
+   "change": "adam: Lamir → adsız qadın; yer: kafe → metro; fakt: hal sualı → ad sualı"
+  },
+  "written_twin": {
+   "mode": "W1.sesli",
+   "situation_az": "Lamir küləkdə səsli mesaj yazdı, heç nə eşidilmir.\nOna yaz.",
+   "accepted": [
+    "Sorry? Say that again, please.",
+    "Say that again, please.",
+    "Sorry, say that again, please.",
+    "Again, please.",
+    "Sorry? Again, please."
+   ],
+   "partner_lines": [
+    {"role": "boy", "text": "Hello! How are you?", "existing": true}
+   ],
+   "shown_english": []
+  },
+  "reason": "Köhnə tapşırıq artıq üz-üzə situasiyalı voice idi; Danış → Cavab ver-ə düz keçir. Lamirin sözü ekranda yazılmır, yalnız səs-küylə səslənir; situasiya ehtiyacı deyir (eşitmədin), cümləni vermir.",
+  "risk": "Proxy olmadan nəticə Yoxlanmadı olur. 'More slowly, please.' bu dərsdə hələ öyrədilməyib (d7_c04b bu kartdan sonradır), qəbul siyahısında yoxdur; gəlsə Situasiyaya uyğun deyil yox, kind situation ilə yumşaq izah (problem səsdədir, sürətdə yox). Yazılı əkizdə səs fayla küy effekti əlavə olunur (kod). fərziyyə Q1 (yazılı əkiz), Q2."
+ },
+ {
+  "id": "d7_c09",
+  "goal": "Başa düşməmə söhbətinin ardıcıllığını oxuyub anlamaq: sürətli söz → yavaş xahişi → təkrar → cavab.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Komiksdə Lamir çox sürətli danışır, sən anlamırsan.\nBalonları oxu və hər birini öz şəklinə apar.",
+  "learner_action": "Üç mətn balonunu oxuyur və komiksin 2–4-cü şəkillərinə (sən, Lamir, sən) yerləşdirir, sonra Yoxla basır. 1-ci şəkildə Lamirin balonunda yalnız sürətli dalğa var.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Sorry? More slowly, please.",
+   "How are you?",
+   "I'm fine, thanks."
+  ],
+  "action_result": "Balonlar yerinə oturur, komiks canlanır: Lamir 3-cü şəkildə yavaş danışır, 4-cü şəkildə gülümsəyir. Səhv sırada: Səhv (kind order), izah: əvvəl başa düşmədiyini deyirsən, sonra o təkrarlayır, sonra cavab verirsən.",
+  "new_audio": [],
+  "visual": "mövcud: Lamir və öyrənən avatarları, ChatThread balon üslubu | yeni: 4 şəkilli komiks lövhəsi (R1.kime, balonu şəklə apar)",
+  "komek": [
+   "İpucu: Lamiri anlamayanda ilk sözü kim deyir?",
+   "Hədəfləri azalt: 4-cü şəkildəki balon yerinə qoyulur, iki balon qalır.",
+   "Açar sözün mənası: slowly — yavaş."
+  ],
+  "review_variant": {
+   "screen": "R1",
+   "mode": "R1.kime",
+   "skill": "reading",
+   "situation_az": "Komiksdə səs-küydə İloranın sualını eşitmirsən.\nBalonları oxu və hər birini öz şəklinə apar.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Sorry? Say that again, please.",
+    "What's your name?",
+    "My name is Aysel."
+   ],
+   "change": "adam: Lamir → İlora; fakt: sürət → səs-küy, yavaş xahişi → təkrar xahişi, hal sualı → ad sualı"
+  },
+  "reason": "Köhnə 'Söhbəti sırala' balonları sıraya düzürdü (azərbaycanca açıqlama ilə). Oxu və et → Kimə?: balonları komiksdəki danışanlara paylamaq həm sıranı, həm kimin nə dediyini oxumağı tələb edir. Söhbət ekranda oxunur, ona görə oxu qalır.",
+  "risk": "Komiksin 1-ci balonu yazısızdır (köhnə 'Hellohowareyou' tokeni öyrədilməyib, göstərilmir). Təsadüfi düzülüş 1/6. Cavabdan əvvəl səs yoxdur (R1 qaydası). Review-da ad 'Aysel' öyrənənin adının yerinə nümunədir. fərziyyə Q8."
+ },
+ {
+  "id": "d7_c07",
+  "goal": "I don't understand cümləsini (vurğu under-STAND) başqa vəziyyətdə özü demək; tələffüz işi P1-ə keçir.",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Lamir sürətli danışan tanışa cavab verir. Dinlə.\nİndi turist sənə telefonda yad dildə yazı göstərir.\nNövbə sənindir: turistə nə deyirsən?",
+  "learner_action": "Lamirin cümləsini dinləyir, sonra yad dildəki yazıya baxıb mikrofonu basaraq turistə öz cümləsini deyir (və ya 'Yazaraq cavab ver').",
+  "accepted": [
+   "I don't understand.",
+   "Sorry? I don't understand.",
+   "Sorry, I don't understand.",
+   "I do not understand."
+  ],
+  "partner_lines": [
+   {"role": "boy", "text": "Sorry? More slowly, please.", "existing": true}
+  ],
+  "shown_english": [],
+  "action_result": "Turist çiyinlərini çəkib gülümsəyir və telefonu cibinə qoyur (səssiz). 'Özünü dinlə' panelində vurğu STAND-dadır, P1 linki var (Expo Go-da ölçülmür). 'More slowly, please.' deyilsə: Situasiyaya uyğun deyil, izah: bu dili bilmirsən, yavaş oxusa da anlamazsan. 'I not understand.' → Səhv (kind do).",
+  "new_audio": [],
+  "visual": "mövcud: d7/word-dont-understand səhnəsi, Lamir avatarı | yeni: turist kartı və telefonda yad əlifba (kodla, ingiliscə deyil), Növbə sənindir mənbə balonu (ortaq S1)",
+  "komek": [
+   "İpucu: Bu dili ümumiyyətlə bilmirsən. Bunu turistə de.",
+   "İlk söz: I",
+   "Nümunə və səs: Sorry? I don't understand. (boy səsi, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "S1",
+   "mode": "S1.novbe",
+   "skill": "speaking",
+   "situation_az": "İlora səs-küydə qadını eşitmir. Dinlə.\nİndi bazarda satıcı sənə yad dildə menyu göstərir.\nNövbə sənindir: satıcıya nə deyirsən?",
+   "accepted": [
+    "I don't understand.",
+    "Sorry? I don't understand.",
+    "Sorry, I don't understand.",
+    "I do not understand."
+   ],
+   "partner_lines": [
+    {"role": "girl", "text": "Say that again, please.", "existing": true}
+   ],
+   "shown_english": [],
+   "change": "adam: mənbə Lamir → İlora, turist → satıcı; yer: küçə → bazar; fakt: telefon yazısı → menyu"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Tanımadığın nömrədən yad dildə uzun mesaj gəldi.\nOna ingiliscə cavab yaz.",
+   "accepted": [
+    "I don't understand.",
+    "Sorry? I don't understand.",
+    "Sorry, I don't understand.",
+    "I do not understand."
+   ],
+   "partner_lines": [],
+   "shown_english": []
+  },
+  "reason": "Köhnə 'Dinlə və təkrarla' təcrid olunmuş təkrardır (qadağan). Kataloqa görə əvəzi Növbə sənindir: Lamirin başqa cümləsini (More slowly) eşidir, sonra fərqli vəziyyətdə (yad dil) öz 'I don't understand' cümləsini deyir. Vurğu işi P1-ə keçir.",
+  "risk": "Mənbə sətri heç bir qəbul olunan cavaba bərabər deyil (Q7 ödənir). Yad dildəki yazı ingiliscə deyil, şəkil kimi kodla çəkilir; yeni səs yoxdur. Yazılı əkizdə gələn mesaj da yad əlifbadır (shown_english boş). Köhnə exact qaydası niyyətə genişlənir. fərziyyə Q7, Q1 (yazılı əkiz), Q2."
+ },
+ {
+  "id": "d7_c08",
+  "goal": "I don't understand cümləsini düzgün formada (don't ilə, 'I not' yox) yazmaq.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Lamir sənə yalnız qəribə emojilərdən mesaj yazdı.\nMənasını tapa bilmirsən. Ona cavab yaz.",
+  "learner_action": "Lamirin emoji mesajını görür və sahəyə ingiliscə cavab yazıb Göndər basır.",
+  "accepted": [
+   "I don't understand.",
+   "Sorry? I don't understand.",
+   "Sorry, I don't understand.",
+   "I do not understand.",
+   "Sorry? I don't understand. Say that again, please."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "🦒🚲🍕❓"
+  ],
+  "action_result": "Cavab balonu gedir, Lamir gülən emoji ilə yazır: 😄 (mətn yox). 'I not understand.' → Səhv (kind do), izah: başa düşmürəm — I don't understand. 'I am not understand.' → Səhv (kind do).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Lamir avatarı, EmojiKeys | yeni: yoxdur",
+  "komek": [
+   "İpucu: Mesajı anlamadın. Bunu ona bildir; 'not' tək işlənmir.",
+   "İlk söz: I",
+   "Söz bankı (U1–U2): I · don't · understand · not · am",
+   "Nümunə və səs: Sorry? I don't understand. (boy səsi, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "W1",
+   "mode": "W1.cavab",
+   "skill": "writing",
+   "situation_az": "Tessa sənə yalnız emojilərdən ibarət mesaj atdı.\nMənasını tapa bilmirsən. Ona cavab yaz.",
+   "accepted": [
+    "I don't understand.",
+    "Sorry? I don't understand.",
+    "Sorry, I don't understand.",
+    "I do not understand.",
+    "Sorry? I don't understand. Say that again, please."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "🐙🎸🌮❓"
+   ],
+   "change": "adam: Lamir → Tessa; fakt: emojilər başqadır"
+  },
+  "reason": "Köhnə 'Sözü tamamla' 3 variantdan bir boşluq doldurmaq idi (qadağan). Mesaj kanalında anlamadığını özün yazırsan; don't forması kind do variantları ilə yoxlanır. Oxudan yazıya keçid U1 balansına uyğundur (oxu 30 → hədəf 21).",
+  "risk": "Bacarıq oxudan yazıya keçir. Emoji mesajı ingiliscə deyil, untaught yoxlamasına düşmür. Bu kart d7_c07-dən dərhal sonra eyni ifadəni istəyir (köhnə dərsdə də belə idi), amma kanal fərqlidir (danış → yaz). Söz bankı yalnız Kömək 3-cü pilləsində. fərziyyə Q20."
+ },
+ {
+  "id": "d7_c10",
+  "goal": "Çox sürətli səsli mesaja yazılı olaraq yavaş danışmağı xahiş etmək (More slowly, please.).",
+  "screen": "W1",
+  "mode": "W1.sesli",
+  "skill": "writing",
+  "situation_az": "Lamirin səsli mesajı çox sürətlidir.\nSözləri ayıra bilmirsən. Ona yaz: necə danışsın?",
+  "learner_action": "Sürətli səsli mesajı dinləyir (təkrar pulsuzdur, Yavaş yoxdur), sonra Lamirə yazılı cavab yazıb Göndər basır.",
+  "accepted": [
+   "More slowly, please.",
+   "Slowly, please.",
+   "Sorry? More slowly, please.",
+   "Sorry, more slowly, please."
+  ],
+  "partner_lines": [
+   {"role": "boy", "text": "Hello! How are you?", "existing": true}
+  ],
+  "shown_english": [],
+  "action_result": "Lamir yeni səsli mesaj göndərir, bu dəfə yavaş (eyni fayl, 0.75), mətni də açılır. 'Say that again, please.' yazılsa: Situasiyaya uyğun deyil, izah: eşitdin, amma çox sürətli idi; problem sürətdədir.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, səsli mesaj görünüşü (callKind voice), Lamir avatarı | yeni: səsli mesajın sürətli (1.3x) oxudulması",
+  "komek": [
+   "İpucu: Problem sürətdədir — ondan nə xahiş edirsən?",
+   "İlk söz: More",
+   "Söz bankı (U1–U2): More · slowly · please · again",
+   "Nümunə və səs: More slowly, please. (strangerF səsi, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "W1",
+   "mode": "W1.sesli",
+   "skill": "writing",
+   "situation_az": "İloranın səsli mesajı çox sürətlidir.\nSözləri ayıra bilmirsən. Ona yaz: necə danışsın?",
+   "accepted": [
+    "More slowly, please.",
+    "Slowly, please.",
+    "Sorry? More slowly, please.",
+    "Sorry, more slowly, please."
+   ],
+   "partner_lines": [
+    {"role": "girl", "text": "Hi! How are you?", "existing": true}
+   ],
+   "shown_english": [],
+   "change": "adam: Lamir → İlora; fakt: başqa salam sətri"
+  },
+  "reason": "Köhnə tapşırıq artıq səsli mesaja yazılı cavab idi, amma səs faylı yox idi. Yaz → Səsli mesaja yaz rejimi bunu real edir: mövcud Lamir sətri sürətli çalınır, öyrənən yavaşlıq xahişini yazır.",
+  "risk": "Sürətli oxutma (setPlaybackRate >1) Expo Go-da telefonda yoxlanmalıdır; işləməsə köhnə sürətli fayl strangerF 'Hellohowareyou!' ola bilər (mətni göstərilmir, öyrədilməyən token). Bu tapşırıqda Yavaş düyməsi bağlıdır, yoxsa məqsəd itir. Situasiya ehtiyacı deyir, cümləni tərcümə etmir."
+ },
+ {
+  "id": "d7_c13",
+  "goal": "Sürətli suala yavaşlıq xahiş edib, yavaş təkrardan sonra halını demək və təşəkkür etmək.",
+  "screen": "S3",
+  "mode": "S3.temir",
+  "skill": "speaking",
+  "situation_az": "Kursun qapısında Lamir çox tez danışır.",
+  "learner_action": "Lamirin sürətli sualını dinləyir; anlamırsa təmir ifadəsi deyir (məcburi deyil), Lamir yavaş təkrarlayanda halını deyib təşəkkür edir.",
+  "accepted": [
+   "Sorry? More slowly, please.",
+   "More slowly, please.",
+   "Sorry? Say that again, please.",
+   "I'm fine, thanks!",
+   "I'm OK, thank you!",
+   "I'm fine, thank you.",
+   "I'm OK, thanks.",
+   "I'm fine, thanks. And you?",
+   "I'm OK, thanks. And you?"
+  ],
+  "partner_lines": [
+   {"role": "boy", "text": "Hello! How are you?", "existing": true},
+   {"role": "boy", "text": "How are you?", "existing": true},
+   {"role": "boy", "text": "I'm fine, thanks.", "existing": true}
+  ],
+  "shown_english": [],
+  "action_result": "Növbə 1: Lamir sürətli (1.3x) 'Hello! How are you?'; öyrənən təmir edir → Lamir yavaş (0.75) 'How are you?'. Növbə 2: öyrənən halını deyib təşəkkür edir → Lamir 'I'm fine, thanks.' deyib gülümsəyir (bağlanış). Yalnız 'I'm fine.' deyilsə: Bir hissə qaldı (təşəkkür).",
+  "new_audio": [],
+  "visual": "mövcud: kurs fonu, Lamir avatarı, ChatTimeline lenti | yeni: DialogueRunner, növbə göstəricisi (ortaq S3)",
+  "komek": [
+   "İpucu: Anlamasan, yavaş deməsini istə. Sonra halını de və təşəkkür et.",
+   "İlk söz: I'm",
+   "Nümunə və səs: I'm fine, thanks. (boy səsi, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "S3",
+   "mode": "S3.temir",
+   "skill": "speaking",
+   "situation_az": "Parkda İlora qaçaraq gəlir və çox tez danışır.",
+   "accepted": [
+    "Sorry? More slowly, please.",
+    "More slowly, please.",
+    "Sorry? Say that again, please.",
+    "I'm fine, thanks!",
+    "I'm OK, thank you!",
+    "I'm fine, thank you.",
+    "I'm OK, thanks.",
+    "I'm fine, thanks. And you?",
+    "I'm OK, thanks. And you?"
+   ],
+   "partner_lines": [
+    {"role": "girl", "text": "Hi! How are you?", "existing": true},
+    {"role": "girl", "text": "How are you?", "existing": true},
+    {"role": "girl", "text": "I'm OK, thanks!", "existing": true}
+   ],
+   "shown_english": [],
+   "change": "adam: Lamir → İlora; yer: kurs → park"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Axşam Lamir sənə yazır.\nOna cavab ver, təşəkkürü də unutma.",
+   "accepted": [
+    "I'm fine, thanks!",
+    "I'm OK, thank you!",
+    "I'm fine, thank you.",
+    "I'm OK, thanks.",
+    "I'm fine, thanks. And you?",
+    "I'm OK, thanks. And you?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! How are you?"
+   ]
+  },
+  "reason": "Köhnə 'İndi başa düşdün' Lamirin yavaş təkrarından sonra cavab idi. Mini dialoq → Başa düşmədim (U1 D7-dən) bunu real söhbətə çevirir: əvvəl sürət, təmir, sonra cavab və təşəkkür. Hissədə yeganə Mini dialoqdur.",
+  "risk": "Təmir növbəsi heç vaxt səhv deyil; birbaşa düz cavab da qəbuldur. Sürətli oxutma (1.3x) Expo Go-da yoxlanmalıdır; alternativ mövcud boy 'Hellohowareyou?' faylıdır (mətni lentdə açılmır, öyrədilməyən token). Proxy limiti: 2 sorğu. fərziyyə Q1 (yazılı əkiz), Q2."
+ }
+]

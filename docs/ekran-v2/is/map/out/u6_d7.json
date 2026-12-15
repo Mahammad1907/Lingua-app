@@ -1,0 +1,449 @@
+[
+ {
+  "id": "u6d7_c02",
+  "goal": "Mesajda “Do you like tea?” sualına do ilə qısa cavab yazıb geri soruşmaq: “Yes, I do. And you?”",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Axşam Tessa evdən sənə yazır.\nÖz fikrini yaz, sonra onun fikrini də soruş.",
+  "learner_action": "Tessanın mesajını oxuyur və sahəyə özü bir mesaj yazır: əvvəl öz fikri, sonra geri sual (kafel yoxdur).",
+  "accepted": [
+   "Yes, I do. And you?",
+   "No, I don't. And you?",
+   "Yes, I do. I like tea. And you?",
+   "No, I don't. I like coffee. Do you like tea?",
+   "Yes, I do. Do you like tea?"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! I'm at home. I have tea. 🍵 Do you like tea?"
+  ],
+  "action_result": "Mesaj göndərilir, Tessa yalnız mətnli emoji balonu ilə cavab verir (🍵😄). Yalnız “Yes, I do.” → Bir hissə qaldı (geri soruş). “Yes, I am.” → Səhv (kind do). “Yes, I don't.” → Səhv (kind reply, ziddiyyət).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline (Tessanın avatarı), Field, ResultPanel, çay emojisi 🍵 | yeni: W1 üçün isMissingPart (ortaq)",
+  "komek": [
+   "İpucu: Sual Do ilə başlayır — qısa cavabda da do olur. Sonra qısa sualla onun fikrini soruş.",
+   "İlk söz: Yes, / No,",
+   "Nümunə və səs: Yes, I do. And you? (narrator “Do you like tea? — Yes, I do.” mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Səhər Lamir ofisdən sənə yazır.\nÖz fikrini yaz, sonra onun fikrini də soruş.",
+   "accepted": [
+    "Yes, I do. And you?",
+    "No, I don't. And you?",
+    "Yes, I do. I like coffee. And you?",
+    "No, I don't. I like tea. Do you like coffee?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "I'm at work. I have coffee. Do you like coffee?"
+   ],
+   "change": "adam (Lamir), yer (ofis), fakt (qəhvə)"
+  },
+  "reason": "Kanal mesajdır, ona görə Yaz → Cavab yaz qalır. Bir mesajda iki hissə (cavab + geri sual) köhnə tapşırığın məqsədidir; söz kafelləri yox idi, olduğu kimi sərbəst yazılır.",
+  "risk": "İki hissəli cavab W1-də isMissingPart genişlənməsini istəyir (kataloq §3.6). Hər iki polyarlıq qəbuldur (öz fikri). Tessanın çaya münasibəti barədə yeni fakt yaradılmır: reaksiya yalnız emojidir (fərziyyə Q5, kanon gözləyir)."
+ },
+ {
+  "id": "u6d7_c04",
+  "goal": "Səsli mesajda “What's your favorite food?” sualını “Are you hungry?” və “Do you like…?” suallarından ayırmaq.",
+  "screen": "L1",
+  "mode": "L1.kime",
+  "skill": "listening",
+  "situation_az": "Üç dost sənə səsli mesaj göndərib.\nHər mesajı dinlə və uyğun şəkli həmin dosta göndər.",
+  "learner_action": "Üç səsli mesajı dinləyir (mətn görünmür) və üç şəkil kartını (ürəkli pizza, bəyənilən çay fincanı, boş boşqab) Tessa, Lamir və İloranın balonlarına sürüşdürür, sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "friend",
+    "text": "What's your favorite food?",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Are you hungry?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Do you like tea?",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "Oh, nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Ürəkli pizza Tessaya, boş boşqab Lamirə, çay fincanı İloraya gedir; transkript açılır, Tessa “Oh, nice!” deyir. Ürəkli pizza Lamirə → Səhv (kind hearing): “Are you hungry? — acmısan?”. İloraya → Səhv (kind hearing): “Do you like tea? — çay sevirsən?”.",
+  "new_audio": [],
+  "visual": "mövcud: AudioPanel (səsli mesaj balonları), PersonDot, emojilər 🍕❤️ 🍵👍 🍽️, ResultPanel | yeni: give lövhəsi (L1.kime, ortaq)",
+  "komek": [
+   "İpucu: Hər mesajın ilk sözünə qulaq as: What, Are, Do.",
+   "Hədəfləri azalt: boş boşqab kartı və Lamir çıxır, 2 kart qalır.",
+   "Mətni göstər: üç mesajın mətni açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Üç nəfər sənə səsli mesaj göndərib.\nHər mesajı dinlə və uyğun şəkli həmin adama göndər.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "girl",
+     "text": "What's your favorite drink?",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Do you like chocolate?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Are you thirsty?",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (İlora, Lamir, qonşu xanım), fakt (sevimli içki, şokolad, susamaq); kartlar: ürəkli çay, bəyənilən şokolad, su stəkanı"
+  },
+  "reason": "Köhnə tapşırıq mənanı 3 Azərbaycanca variantdan seçdirirdi (Duolingo tipli). Dinlə və et → Kimə? rejimində eyni yayındırıcılar (acmısan, sevirsən) ayrı adamların səsli mesajlarıdır, öyrənən cavab şəklini düz adama göndərir.",
+  "risk": "Köhnə səs strangerF idi, situasiya Tessadır: friend “What's your favorite food?” mövcuddur (səs = kimlik, fərziyyə Q14, yeni səs yox). Kartlar ikondur, mətn yoxdur; boş boşqab “ac” mənasını ikonla verir. Təsadüfi düz paylama 1/6. “Mətni göstər” Yoxlanmadı/Köməklə (sual 15)."
+ },
+ {
+  "id": "u6d7_c06",
+  "goal": "Qrup çatında “My favorite food is cake.” cümləsini anlamaq: kimin ən sevdiyi yemək hansıdır.",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Sabah İloranın ad günüdür. Qrup çatını oxu.\nMenyuda İlora üçün düz yeməyə toxun.",
+  "learner_action": "İki mesajı oxuyur (səs yoxdur) və kafe menyusundakı 4 yemək ikonundan birinə toxunur (pizza, tort, şorba, çörək), sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Great! 😄",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "My favorite food is pizza! 🍕 What's your favorite food, Ilora?",
+   "My favorite food is cake."
+  ],
+  "action_result": "Tort sifarişə düşür, İlora (cavabdan sonra) “Great! 😄” deyir. Pizza → Səhv (kind meaning): “Pizza Tessanın sevimlisidir; İlora: My favorite food is cake.” Şorba/çörək → Səhv (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (Tessa və İlora avatarları), MenuBoard, emojilər 🍕🍰🍲🍞, ResultPanel | yeni: —",
+  "komek": [
+   "İpucu: Kim kimə sual verir? İloranın öz mesajına bax.",
+   "Hədəfləri azalt: şorba və çörək çıxır, 2 yemək qalır.",
+   "Açar sözün mənası: favorite — ən çox sevdiyin."
+  ],
+  "review_variant": {
+   "situation_az": "Sabah Lamirin ad günüdür. Qrup çatını oxu.\nKafe menyusunda Lamir üçün düz içkiyə toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Great! 😄",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "My favorite drink is tea. What's your favorite drink, Lamir?",
+    "My favorite drink is coffee."
+   ],
+   "change": "adam (İlora soruşur, Lamir cavab verir), fakt (içki: çay, qəhvə, şirə, su)"
+  },
+  "reason": "Köhnə tapşırıq bir boşluğu 3 variantdan (are/is/am) doldururdu — qayda 2-yə görə qadağandır. Oxu və et → Hara / hansı: öyrənən çatı oxuyub düz yeməyi sifariş edir; Tessanın pizzası səbəbli yayındırıcıdır. Bu dərsdə Yaz artıq 3 dəfədir və U6-da oxu hədəfdən çox aşağıdır, ona görə oxu saxlanır.",
+  "risk": "is formasının özü burada yoxlanmır; o, c07 (danışıq) və c11 (yazı) istehsalında və variantlarında (kind be) qalır. Məqsəd qismən dəyişir: forma seçimindən cümləni anlamağa. Tessanın mesajındakı 🍕 yeni söz pizzanı göstərir, amma hədəf İloradır. Təsadüfi düz 1/4."
+ },
+ {
+  "id": "u6d7_c07",
+  "goal": "“What's your favorite drink?” sualına tam cümlə ilə cavab vermək: “My favorite drink is coffee.” (is ilə, my ilə).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Kafedə Tessa ilə menyuya baxırsınız.\nŞəkildəki içkini hamısından çox sevirsən.\nTessaya tam cümlə ilə cavab ver.",
+  "learner_action": "Tessanın sualını eşidir (mətn görünmür), şəkildəki ürəkli qəhvə fincanına baxır və mikrofona cavab verir; istəsə yazılı yolla yazır.",
+  "accepted": [
+   "My favorite drink is coffee.",
+   "My favourite drink is coffee.",
+   "Coffee! My favorite drink is coffee.",
+   "My favorite drink is coffee. And you?",
+   "My favorite drink is coffee. What's your favorite drink?"
+  ],
+  "partner_lines": [
+   {
+    "role": "friend",
+    "text": "What's your favorite drink? 😊",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "Oh, nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Tessa “Oh, nice!” deyir və ofisianta qəhvə işarəsi edir, masaya qəhvə fincanı gəlir. Yalnız “Coffee!” → istiqamət “Tam cümlə ilə de” (kind missing). “My favorite drink coffee.” / “My favorite drink are coffee.” → Səhv (kind be). “My favorite food is coffee.” → Səhv (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, Tessanın avatarı (friend), qəhvə ☕ və ürək ❤️ emojisi, HoldToTalk, ResultPanel | yeni: “Özünü dinlə” paneli (ortaq), U6 kafe piştaxtası səhnəsi (kataloq §6, əvvəl maket)",
+  "komek": [
+   "İpucu: My favorite + drink + is + içkinin adı.",
+   "İlk söz: My",
+   "Nümunə və səs: My favorite drink is coffee. (narrator, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Axşam İlora ilə mətbəxdəsiniz.\nŞəkildəki yeməyi hamısından çox sevirsən.\nİloraya tam cümlə ilə cavab ver.",
+   "accepted": [
+    "My favorite food is pizza.",
+    "My favourite food is pizza.",
+    "Pizza! My favorite food is pizza.",
+    "My favorite food is pizza. And you?"
+   ],
+   "partner_lines": [
+    {
+     "role": "girl",
+     "text": "What's your favorite food?",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "Oh, nice! 😋",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (İlora), yer (mətbəx), fakt (yemək: pizza)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Lamir kafedən sənə yazır.\nŞəkildəki içkini hamısından çox sevirsən.\nTam cümlə ilə cavab yaz.",
+   "accepted": [
+    "My favorite drink is tea.",
+    "My favourite drink is tea.",
+    "My favorite drink is tea. And you?",
+    "My favorite drink is tea. What's your favorite drink?"
+   ],
+   "shown_english": [
+    "What's your favorite drink?"
+   ]
+  },
+  "reason": "Köhnə tapşırıq cümləni kafellərdən qurdururdu (qayda 2). Dərsdə Yaz artıq 3 dəfədir (c02, c08, c11), ona görə bu istehsal üz-üzə söhbətə keçir: Danış → Cavab ver. Fakt (qəhvə) ikonla verilir, cümlə tərcümə olunmur.",
+  "risk": "Bacarıq yazıdan danışığa keçir (sual 18: required/optional sürüşməsi). Proxy olmadan nəticə Yoxlanmadı ola bilər, yazılı yol var (fərziyyə Q2). Yazılı əkiz W1.cavab (fərziyyə Q1). Qəhvə öyrənənin fərz olunan sevimlisidir (köhnə tapşırıqdakı kimi), Tessa haqqında fakt yaranmır (fərziyyə Q5)."
+ },
+ {
+  "id": "u6d7_c08",
+  "goal": "İki mesaj yazmaq: “Do you like chocolate?” sualına do ilə cavab və geri sual “What's your favorite drink?”",
+  "screen": "W1",
+  "mode": "W1.iki",
+  "skill": "writing",
+  "situation_az": "İlora şokolad alıb və sənə yazır.\nSən şokoladı çox sevirsən. Əvvəl bunu yaz.\nSonra onun ən sevdiyi içkini soruş.",
+  "learner_action": "İloranın mesajını oxuyur və iki ayrı sahəyə iki mesaj yazır: birincidə öz fikrini, ikincidə sualını.",
+  "accepted": [
+   "Yes, I do.",
+   "I like chocolate.",
+   "Yes, I do. I like chocolate.",
+   "What's your favorite drink?",
+   "What is your favorite drink?"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Great! 😄",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Tea! 🍵",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "I have chocolate! 🍫 Do you like chocolate?"
+  ],
+  "action_result": "Birinci mesajdan sonra İlora “Great! 😄”, ikincidən sonra “Tea! 🍵” yazır. “Yes, I am.” → Səhv (kind do). “No, I don't.” → Situasiyaya uyğun deyil. “What your favorite drink?” → Səhv (kind be). “What's you favorite drink?” → Səhv (kind possessive). “My favorite drink is tea.” ikinci sahədə → Situasiyaya uyğun deyil.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline + thread (İloranın avatarı, saat pilləri), iki Field (TwoTask.fields), şokolad emojisi 🍫, ResultPanel | yeni: —",
+  "komek": [
+   "İpucu: Birinci mesaj Do you like sualına cavabdır. İkincidə What's your ilə soruş.",
+   "İlk söz: Yes, / What's",
+   "Nümunə və səs: Yes, I do. · What's your favorite drink? (narrator, mövcud səslər)"
+  ],
+  "review_variant": {
+   "situation_az": "Lamir kafedən pizza sifariş edir və sənə yazır.\nSən pizzanı çox sevirsən. Əvvəl bunu yaz.\nSonra onun ən sevdiyi yeməyi soruş.",
+   "accepted": [
+    "Yes, I do.",
+    "I like pizza.",
+    "What's your favorite food?",
+    "What is your favorite food?"
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Great! 😄",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Cake! 🍰",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "I'm at the cafe. Do you like pizza?"
+   ],
+   "change": "adam (Lamir), yer (kafe), fakt (pizza; yemək soruşulur)"
+  },
+  "reason": "Kanal mesajdır və iki ayrı mesaj tələb olunur: Yaz → İki mesaj köhnə “İki mesaj yaz”ın birbaşa davamıdır.",
+  "risk": "Situasiyanın 3-cü sətri ehtiyacı verir (“ən sevdiyi içkini soruş”), sualın özünü vermir, köhnə prompt kimi. İki sahə bir tapşırıq kimi yazılır, bal dəyişmir."
+ },
+ {
+  "id": "u6d7_c09",
+  "goal": "Mesajlarda sual–cavab uyğunluğunu anlamaq: What's your favorite…? → My favorite… is; Do you like…? → Yes, I do.",
+  "screen": "R1",
+  "mode": "R1.cavabsiz",
+  "skill": "reading",
+  "situation_az": "Lamir sənə üç sual yazıb. Sən tələsik iki cavab yazmısan.\nHansı sual hələ cavabsızdır? Ona toxun.",
+  "learner_action": "Çatdakı Lamirin üç sualını və öz iki cavabını oxuyur (səs yoxdur), cavabsız qalan suala toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "What's your favorite food?",
+   "Do you like chocolate?",
+   "What's your favorite drink?",
+   "Yes, I do.",
+   "My favorite food is pizza."
+  ],
+  "action_result": "“What's your favorite drink?” balonu narıncı işıqlanır və altında “Cavab yaz” düyməsi görünür (yazılmır). “What's your favorite food?” → Səhv (kind meaning): “My favorite food is pizza. — bu ona cavabdır.” “Do you like chocolate?” → Səhv (kind meaning): “Yes, I do. — bu ona cavabdır.”",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (Lamirin avatarı, öz balonların), ResultPanel | yeni: —",
+  "komek": [
+   "İpucu: Hər cavabı götür və hansı suala uyğun gəldiyini tap.",
+   "Hədəfləri azalt: “Do you like chocolate?” sönür, 2 sual qalır.",
+   "Açar sözün mənası: drink — içki, food — yemək."
+  ],
+  "review_variant": {
+   "situation_az": "İlora sənə üç sual yazıb. Sən tələsik iki cavab yazmısan.\nHansı sual hələ cavabsızdır? Ona toxun.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Do you like milk?",
+    "What's your favorite drink?",
+    "What's your favorite food?",
+    "My favorite drink is coffee.",
+    "No, I don't."
+   ],
+   "change": "adam (İlora), fakt (süd, polyarlıq: No, I don't; cavabsız qalan yemək sualıdır)"
+  },
+  "reason": "Köhnə “Söhbət” cütləşdirmə idi (qayda 2: match pairs yoxdur). Oxu və et → Cavabsız qalan rejimində öyrənən eyni sual–cavab uyğunluğunu oxuyub tapır, cütləşdirmə olmadan.",
+  "risk": "3 hədəf: təsadüfi düz 1/3. Köhnə yayındırıcı “Yes, I am.” (kind do) burada yoxdur; do/be fərqi c02 və c08 istehsalında qalır. Cavablar sualların altında yox, ayrıca blokdadır ki, sıra cavabı verməsin."
+ },
+ {
+  "id": "u6d7_c10",
+  "goal": "Söhbətin axınını anlamaq: “And you?” geri sualdır, “Me too!” əvvəlki fikrə qoşulmaqdır.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Axşam dostlara yemək sifariş edirsən. Qrup çatını oxu.\nHər dosta ən sevdiyi yeməyi ver.",
+  "learner_action": "Dörd balonu (İlora, Tessa, İlora, Lamir) oxuyur (səs yoxdur) və pizza və tort kartlarını Tessa, Lamir və İloranın yanına sürüşdürür (hər dosta bir kart), sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "Great! 😄",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "What's your favorite food?",
+   "My favorite food is pizza. And you?",
+   "My favorite food is cake.",
+   "Me too!"
+  ],
+  "action_result": "Balonlar: İlora soruşur, Tessa pizza deyib geri soruşur, İlora tort deyir, Lamir “Me too!” yazır. Pizza Tessaya, tort İlora və Lamirə gedir; Lamir (cavabdan sonra) “Great! 😄” deyir. Lamirə pizza → Səhv (kind meaning): “Me too! — İloranın sözündən sonradır: tort.” Tessaya tort → Səhv (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread tipli balonlar (Tessa, Lamir, İlora avatarları), PersonDot, SortBoard, emojilər 🍕🍰, ResultPanel | yeni: give lövhəsi (R1.kime, ortaq)",
+  "komek": [
+   "İpucu: Me too! həmişə özündən əvvəlki mesaja aiddir.",
+   "Hədəfləri azalt: Tessanın kartı yerinə qoyulur, 2 dost qalır.",
+   "Açar sözün mənası: Me too! — mən də."
+  ],
+  "review_variant": {
+   "situation_az": "Ofisdə içki sifariş edirsən. Qrup çatını oxu.\nHər adama ən sevdiyi içkini ver.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Oh, nice! 😄",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "What's your favorite drink?",
+    "My favorite drink is tea. And you?",
+    "My favorite drink is coffee.",
+    "Me too!"
+   ],
+   "change": "adam (qonşu xanım soruşur və “Me too!” deyir; İlora çay, Lamir qəhvə), yer (ofis), fakt (içki)"
+  },
+  "reason": "Köhnə “Söhbəti sırala” balonları sıraya düzdürürdü (Duolingo tipli). Burada söhbət üçüncü şəxs çatıdır, yalnız mətn → Oxu və et (kataloq §4). Kimə? rejimində “And you?” və “Me too!”-nu anlamaq real paylama qərarı verir.",
+  "risk": "Sıralama bacarığı ayrıca yoxlanmır; onun yerinə And you? / Me too! axını yoxlanır. Faktlar c06 və köhnə review ilə üst-üstə düşür: Tessa pizza (c06), İlora tort (c06), Lamir tort (c08 review “Cake! 🍰”); yeni fakt yaranmır (fərziyyə Q5). İloranın çayı və Lamirin qəhvəsi köhnə review faktlarıdır. Təsadüfi düz 1/8."
+ },
+ {
+  "id": "u6d7_c11",
+  "goal": "Öz ən sevdiyin yeməyi mesajla tam cümlə ilə yazmaq: “My favorite food is …”.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Gec saatda İlora yenə sənə yazır.\nÖz həqiqi cavabını tam cümlə ilə yaz.",
+  "learner_action": "İloranın mesajını oxuyur və öz sevimli yeməyini tam cümlə ilə yazıb göndərir.",
+  "accepted": [
+   "My favorite food is pizza.",
+   "My favorite food is cake.",
+   "My favorite food is chocolate.",
+   "My favorite food is soup.",
+   "My favourite food is pizza.",
+   "My favorite food is cake. And you?"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Oh, nice! 😋",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Hi! 😊 What's your favorite food?"
+  ],
+  "action_result": "Mesaj göndərilir, İlora “Oh, nice! 😋” yazır. “My favorite food pizza.” → Səhv (kind be). “My the favorite food” → Səhv (kind article). “Favorite food is pizza.” → Səhv (kind possessive). “My favorite drink is tea.” → Səhv (kind meaning). “My favorite food is phone.” → Səhv (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline (İloranın avatarı), Field, ResultPanel | yeni: —",
+  "komek": [
+   "İpucu: My favorite + food + is + yeməyin adı. Hər yemək olar.",
+   "İlk söz: My",
+   "Nümunə və səs: My favorite food is pizza. (narrator, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Axşam Lamir sənə yazır.\nÖz həqiqi cavabını tam cümlə ilə yaz.",
+   "accepted": [
+    "My favorite drink is tea.",
+    "My favorite drink is coffee.",
+    "My favorite drink is juice.",
+    "My favorite drink is water."
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Oh, nice! 😄",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "What's your favorite drink?"
+   ],
+   "change": "adam (Lamir), fakt (içki)"
+  },
+  "reason": "Kanal mesajdır və cavab öyrənənin öz həqiqi fikridir: Yaz → Cavab yaz olduğu kimi qalır. Dərsin son istehsalıdır.",
+  "risk": "Sərbəst dəyər: pattern istənilən yemək adını qəbul edir, əşya adları (phone, bag) kind meaning ilə tutulur. c02 də W1.cavab-dır, amma yan-yana deyil."
+ }
+]

@@ -1,0 +1,488 @@
+[
+ {
+  "id": "u6d4_c03",
+  "goal": "Ac olduğunu özün söhbəti açaraq demək: “I'm hungry.” (am ilə, have yox).",
+  "screen": "S1",
+  "mode": "S1.basla",
+  "skill": "speaking",
+  "situation_az": "Bazardan İloranın evinə qayıtdınız. Günortadır.\nSəhərdən heç nə yeməmisən. Nə hiss etdiyini İloraya de.",
+  "learner_action": "İlora mətbəxdədir, heç nə soruşmur. Öyrənən söhbəti özü açır və mikrofona ac olduğunu deyir (və ya yazılı yolla yazır).",
+  "accepted": [
+   "I'm hungry.",
+   "I am hungry.",
+   "Ilora, I'm hungry.",
+   "I'm hungry, Ilora.",
+   "Oh, I'm hungry."
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Me too!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İlora gülümsəyir və “Me too!” deyir, süfrəni açmağa başlayır. “I hungry.” → Səhv (kind be): am lazımdır. “I have hungry.” → Səhv (kind literal): acam — I'm hungry, have yox. “I'm fine.” → Situasiyaya uyğun deyil (boş boşqab ikonu).",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, İloranın avatarı (girl), boş boşqab emojisi 🍽️, HoldToTalk, ResultPanel | yeni: “Özünü dinlə” paneli (ortaq), U6 mövzu səhnəsi — mətbəx süfrəsi (kataloq §6, əvvəl maket)",
+  "komek": [
+   "İpucu: Ac olduğunu de. Bu cümlədə am lazımdır, have yox.",
+   "İlk söz: I'm",
+   "Nümunə və səs: I'm hungry. (narrator, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Ofisdə günortadır. Səhər yeməyi yeməmisən.\nLamir yanındadır. Nə hiss etdiyini ona de.",
+   "accepted": [
+    "I'm hungry.",
+    "I am hungry.",
+    "Lamir, I'm hungry.",
+    "Oh, I'm hungry."
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Me too!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Lamir), yer (ofis)"
+  },
+  "written_twin": {
+   "mode": "W1.ilk",
+   "situation_az": "İş yerindəsən, saat ikidir. Nahar etməmisən.\nLamirə qısa mesaj yaz: nə hiss edirsən?",
+   "accepted": [
+    "I'm hungry.",
+    "I am hungry.",
+    "Hi! I'm hungry.",
+    "Lamir, I'm hungry."
+   ],
+   "shown_english": []
+  },
+  "reason": "Köhnə “Dinlə və təkrarla” izolə təkrar idi. Növbə sənindir rejimi burada uyğun gəlmir: eşidilən cümlə deyiləcək cümlə ilə eyni olardı (thirsty hələ öyrədilməyib). Sən başla rejimində öyrənən cümləni situasiyadan özü çıxarır və söhbəti açır; danışıq bacarığı qalır.",
+  "risk": "Proxy olmadan nəticə Yoxlanmadı ola bilər, yazılı yol var (fərziyyə Q2). Yazılı əkiz W1.ilk (fərziyyə Q1). Tələffüz qeydi (hanqri, vurğu) P1-ə keçir. “Halını de” “I'm fine.” cavabına apara bilər, ona görə situasiyada “nə hiss etdiyini” və boş boşqab ikonu var. İlora “Me too!” deyir: c06-nın hədəfi əvvəlcədən eşidilir (spiral, izah kartı c04t da göstərir)."
+ },
+ {
+  "id": "u6d4_c05",
+  "goal": "“I'm thirsty.” cümləsini eşidib susamağı acmaqdan ayırmaq (thirsty ↔ hungry).",
+  "screen": "L1",
+  "mode": "L1.hazirla",
+  "skill": "listening",
+  "situation_az": "Qatarda yanındakı xanım sənə nəsə deyir.\nDinlə və onun masasına lazım olanı qoy.",
+  "learner_action": "Səsi dinləyir, çantasındakı üç əşyadan (su butulkası, çörək, alma) birini xanımın qatar masasına sürüşdürür və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I'm thirsty.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Oh, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Xanım suyu götürür və “Oh, thanks!” deyir, transkript açılır: “I'm thirsty.” Çörək və ya alma qoyulsa: Səhv (kind hearing), izah: thirsty — içki ilə bağlıdır, hungry — yeməklə.",
+  "new_audio": [],
+  "visual": "mövcud: AudioPanel (Dinlə/Yavaş), SortBoard, emojilər 💧🍞🍎, ResultPanel | yeni: sini/masa (tray) lövhəsi (L1.hazirla, kodla)",
+  "komek": [
+   "İpucu: hungry — yeməklə, thirsty — içki ilə bağlıdır. Xanım hansını dedi?",
+   "Hədəfləri azalt: alma çıxır, su və çörək qalır.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Ofisin mətbəxində iş yoldaşın xanım nəsə deyir.\nDinlə və onun boşqabına lazım olanı qoy.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I'm hungry.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Oh, thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (başqa adsız xanım), yer (ofis mətbəxi), fakt (acmaq; hədəflər: su, çörək, şirə)"
+  },
+  "reason": "Köhnə tapşırıq üç Azərbaycanca məna arasından seçim idi (Duolingo tipli). İndi eşitdiyini hərəkətlə göstərir: lazım olan əşyanı masaya qoyur, transkript yalnız sonra açılır. Bacarıq dinləmə qalır.",
+  "risk": "Köhnə situasiyada danışan Tessa idi, amma səs strangerF-dir; friend-də “I'm thirsty.” yoxdur. Yeni səs yazmamaq üçün danışan adsız xanım oldu (səs = kimlik). 3 hədəf: təsadüfi tapma 1/3. “Me too!” yayındırıcısı çıxdı (o, c06-da istehsalda işlənir). fərziyyə Q15 (Mətni göstər)."
+ },
+ {
+  "id": "u6d4_c06",
+  "goal": "Kimsə acdığını deyəndə “mən də” cavabını düz formada yazmaq: “Me too!” (I too yox).",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Qrup çatı. Tessa yazır.\nSəhərdən heç nə yeməmisən. Qısa cavab yaz.",
+  "learner_action": "Tessanın mesajını oxuyur və sahəyə qısa cavab yazıb göndərir (kafel yoxdur).",
+  "accepted": [
+   "Me too!",
+   "Me too.",
+   "Me too! I'm hungry.",
+   "Me too. I'm hungry.",
+   "I'm hungry, too.",
+   "I'm hungry."
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Me too!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "I'm hungry."
+  ],
+  "action_result": "Mesaj göndərilir, sonra İlora da çata yazır: “Me too!” “I too!” → Səhv (kind pronoun): “mən də” — Me too!. “I'm too!” → Səhv (kind pronoun). “I'm hungry.” → Düz, neytral qeyd: “Dərsin ifadəsi: Me too!”.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline (qrup çatı, Tessa və İlora avatarları), Field, ResultPanel, boş boşqab emojisi 🍽️ | yeni: —",
+  "komek": [
+   "İpucu: Sən də eyni vəziyyətdəsən. Bölmə 3-dən iki sözlük qısa cavabı xatırla.",
+   "İlk söz: Me",
+   "Nümunə və səs: Me too! (girl, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Lamir kafedədir, qrup çatına yazır.\nUzun yol gəlmisən, boğazın quruyub. Qısa cavab yaz.",
+   "accepted": [
+    "Me too!",
+    "Me too.",
+    "Me too! I'm thirsty.",
+    "I'm thirsty, too.",
+    "I'm thirsty."
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Juice or water?",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "I'm thirsty."
+   ],
+   "change": "adam (Lamir), yer (kafe), fakt (susamaq)"
+  },
+  "reason": "Köhnə “Söhbəti tamamla” üç formadan seçim idi (I too / Me too / I'm too). Seçim olmadan öyrənən formanı özü yazır; kanal mesajdır, ona görə Yaz. Bacarıq oxudan yazıya keçir (U6 hədəfi: oxu azalır, yazı artır).",
+  "risk": "“I'm hungry.” də düz və situasiyaya uyğundur, Düz sayılır (neytral qeyd ilə), ona görə öyrənən “Me too!”-dan yayına bilər; Kömək 1 iki sözlük cavaba yönəldir. Köhnə üz-üzə səhnə (Tessa İloraya deyir) çata çevrildi."
+ },
+ {
+  "id": "u6d4_c07",
+  "goal": "Yemək təklifini qəbul edib səbəbini demək (“Yes, please. I'm hungry.”), içki təklifinə nəzakətlə imtina etmək (spiral: No, thanks.).",
+  "screen": "S3",
+  "mode": "S3.budaq",
+  "skill": "speaking",
+  "situation_az": "İloranın mətbəxi. Tessa süfrəni açır.\nRol kartına bax və Tessaya cavab ver.",
+  "learner_action": "2 növbəli söhbət: Tessa çörək təklif edir — öyrənən qəbul edir və səbəbini deyir; Tessa su təklif edir — stəkanı dolu olduğu üçün nəzakətlə imtina edir.",
+  "accepted": [
+   "Yes, please. I'm hungry.",
+   "Yes, please! I'm hungry.",
+   "Yes, I'm hungry.",
+   "I'm hungry. Yes, please.",
+   "Yes, thanks. I'm hungry.",
+   "No, thanks.",
+   "No, thank you."
+  ],
+  "partner_lines": [
+   {
+    "role": "friend",
+    "text": "Bread?",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "Me too!",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "Water?",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "Oh, OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "1-ci növbədən sonra Tessa “Me too!” deyir və iki dilim çörək kəsir; 2-ci növbədən sonra “Oh, OK!” deyib suyu kənara qoyur. Balonların mətni növbədən sonra açılır. Yalnız “Yes, please.” → Bir hissə qaldı (səbəbini de). “I'm thirsty.” → Səhv (kind meaning). Çörəyə “No, thanks.” və ya suya “Yes, please.” → Situasiyaya uyğun deyil (rol kartı), sonra kanonik şaxə.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline lenti, HoldToTalk, Tessanın avatarı (friend), emojilər 🍞🧃 | yeni: DialogueRunner, növbə göstəricisi, rol kartı (boş boşqab + dolu stəkan ikonları)",
+  "komek": [
+   "İpucu: 1-ci növbə — təklifi qəbul et və niyə istədiyini de; 2-ci növbə — stəkanına bax, nəzakətlə cavab ver.",
+   "İlk söz: Yes (1-ci növbə), No (2-ci növbə)",
+   "Nümunə və səs: Yes, please. I'm hungry. (narrator, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Ofisin yeməkxanası. İşçi qadın təklif edir.\nRol kartına bax və ona cavab ver.",
+   "accepted": [
+    "No, thanks.",
+    "No, thank you.",
+    "Yes, please. I'm hungry.",
+    "Yes, please! I'm hungry.",
+    "Yes, I'm hungry."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Water?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Oh, OK!",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Bread?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Here you go!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (adsız işçi qadın), yer (ofis yeməkxanası), növbələrin sırası (əvvəl imtina, sonra qəbul)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "İlora evdədir, səni yeməyə çağırır.\nSaat ikidir, hələ heç nə yeməmisən. Cavab yaz.",
+   "accepted": [
+    "Yes, please. I'm hungry.",
+    "Yes, please! I'm hungry.",
+    "Yes, I'm hungry."
+   ],
+   "shown_english": [
+    "Hi! I'm at home. Bread and cheese? 😊"
+   ]
+  },
+  "reason": "Köhnə “Səslə cavab” bir replika idi və c08 (Danış) ilə yan-yana eyni ekran+rejim olardı. Mini dialoq təklifi qəbul etməyi və imtinanı bir söhbətdə birləşdirir, cavab rol kartından çıxır. Danışıq qalır, hissədə yeganə Mini dialoqdur.",
+  "risk": "Yeni DialogueRunner lazımdır; proxy-də 2 sorğu (fərziyyə Q2). Tessanın “Me too!” faylının manifest mətnində 🍕 var — ekranda emoji göstərilmir. Köhnə tapşırıqda təklif edən İlora idi, səs strangerF; girl-də “Bread?” yoxdur, ona görə təklif edən Tessadır (friend “Bread?” var) — 0 yeni səs. bread vurğusu (teachCard u6d4_c07) növbədən sonra açılan balonda və rol kartında olmalıdır. fərziyyə Q1 (yazılı əkiz)."
+ },
+ {
+  "id": "u6d4_c08",
+  "goal": "Təklifə qısa cavab verib səbəbini demək: “Yes, please. I'm hungry.” və ya “No, thanks. I don't like cheese.”",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Kafedəsən. İşçi qadın sənə bir şey təklif edir.\nCavab ver və səbəbini de.",
+  "learner_action": "İşçinin təklifini eşidir, sinidəki boşqaba baxır və qəbul və ya imtinanı səbəbi ilə birlikdə səslə deyir.",
+  "accepted": [
+   "Yes, please. I'm hungry.",
+   "Yes, please! I'm hungry.",
+   "Yes, please. I like cheese.",
+   "Cheese, please. I'm hungry.",
+   "No, thanks. I don't like cheese.",
+   "No, thank you. I don't like cheese.",
+   "No, thanks. I'm not hungry."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Cheese?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Here you go!",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Oh, OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qəbul edilsə işçi “Here you go!” deyib pendir boşqabını masaya qoyur; imtina edilsə “Oh, OK!” deyib sinini geri aparır. Yalnız “Yes, please.” / “No, thanks.” → Bir hissə qaldı (səbəbini de). “Yes, please. I don't like cheese.” → Situasiyaya uyğun deyil (kind reply). “I not like cheese.” → Səhv (kind do). “No, I don't.” → Səhv (kind reply): təklifə No, thanks.",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, PhotoCard (sinidə pendir boşqabı 🧀), işçi qadın avatarı, HoldToTalk, ResultPanel | yeni: “Özünü dinlə” paneli (ortaq)",
+  "komek": [
+   "İpucu: İki hissə: əvvəl təklifə nəzakətlə hə və ya yox de, sonra niyəsini.",
+   "İlk söz: Yes / No",
+   "Nümunə və səs: Cheese? — Yes, please. I'm hungry. (narrator, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Ofisdəsən. Həmkarın sənə bir şey təklif edir.\nCavab ver və səbəbini de.",
+   "accepted": [
+    "Yes, please. I'm thirsty.",
+    "Yes, please. I like milk.",
+    "No, thanks. I don't like milk.",
+    "No, thank you. I don't like milk.",
+    "No, thanks. I'm not thirsty."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Milk?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Here you go!",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Oh, OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (ofis), fakt (süd; səbəb: susamaq)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Tessa kafedədir, sənə içki almaq istəyir.\nCavab yaz və səbəbini də yaz.",
+   "accepted": [
+    "Yes, please. I'm thirsty.",
+    "Yes, please. I like juice.",
+    "No, thanks. I don't like juice.",
+    "No, thank you. I don't like juice."
+   ],
+   "shown_english": [
+    "I'm at the cafe. Juice? 😊"
+   ]
+  },
+  "reason": "Pilot tapşırıq (kataloq §10: u6d4_c08 → Danış). Üz-üzə təklifə cavabdır; hər iki seçim (qəbul və imtina) düzdür, səbəb cavaba uyğun olmalıdır. Danışıq qalır.",
+  "risk": "hintAssists:true — İpucu indi nəticəni Köməklə edir (fərziyyə Q16, sual 16). Köhnə qaydada “I'm full.” də qəbul idi, amma full D6-da öyrədilir — siyahıdan çıxdı. Proxy olmadan Yoxlanmadı (fərziyyə Q2). fərziyyə Q1 (yazılı əkiz). cheese vurğusu (teachCard u6d4_c08) PhotoCard-ın altında qalır."
+ },
+ {
+  "id": "u6d4_c09",
+  "goal": "Mesajda “Are you hungry?” sualına am ilə qısa cavab yazıb vəziyyəti demək: “Yes, I am. I'm hungry.”",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Lamir evdə yemək bişirir və sənə yazır.\nSaat ikidir, hələ nahar etməmisən. Cavab yaz.",
+  "learner_action": "Lamirin mesajını oxuyur və cavabı sahəyə özü yazıb göndərir (kafel yoxdur).",
+  "accepted": [
+   "Yes, I am. I'm hungry.",
+   "Yes, I am! I'm hungry.",
+   "Yes, I am.",
+   "Yes, I'm hungry.",
+   "Yes! I'm hungry."
+  ],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "OK! 😄",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Hi! I have eggs and cheese. Are you hungry? 🍳"
+  ],
+  "action_result": "Mesaj göndərilir, Lamir “OK! 😄” yazır və yumurta şəklini göndərir. “Yes, I do.” → Səhv (kind be): sual Are ilə başlayır, cavabda am. “Yes, I'm.” → Səhv (kind be). “I have hungry.” → Səhv (kind literal).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel, emoji 🍳 | yeni: — (köhnə kafellər çıxır)",
+  "komek": [
+   "İpucu: Sual Are ilə başlayır: qısa cavabda am gəlir, sonra vəziyyətini de.",
+   "İlk söz: Yes",
+   "Nümunə və səs: Yes, I am. I'm hungry. (narrator, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "İş günüdür, günortadır. Tessa kafedən yazır.\nSəhərdən heç nə yeməmisən. Cavab yaz.",
+   "accepted": [
+    "Yes, I am. I'm hungry.",
+    "Yes, I am.",
+    "Yes, I'm hungry."
+   ],
+   "partner_lines": [
+    {
+     "role": "friend",
+     "text": "OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "I'm at the cafe. I have bread and cheese. Are you hungry?"
+   ],
+   "change": "adam (Tessa), yer (kafe)"
+  },
+  "reason": "Köhnə tapşırıq kafellərdən cümlə qurmaq idi. Kanal mesajdır, ona görə Yaz → Cavab yaz; öyrənən cavabı kafelsiz özü yazır. Bacarıq yazı qalır.",
+  "risk": "eggs vurğusu (teachCard u6d4_c09) mesaj mətnində görünür. U6-da söz bankı yoxdur (fərziyyə Q20 yalnız U1–U2). “Yes, I am.” tək də qəbuldur (köhnə qayda kimi)."
+ },
+ {
+  "id": "u6d4_c10",
+  "goal": "“Yoxsa” sualına seçdiyin içki ilə cavab verib susadığını demək: “Water, please. I'm thirsty.”",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Yeməkdən sonradır. Boğazın quruyub.\nTessa içki təklif edir. Seç və səbəbini de.",
+  "learner_action": "Tessanın sualını eşidir, iki içkidən birini adı ilə istəyir və səbəbini deyir.",
+  "accepted": [
+   "Water, please. I'm thirsty.",
+   "Juice, please. I'm thirsty.",
+   "I'm thirsty. Water, please.",
+   "I'm thirsty. Juice, please.",
+   "Water, please! I'm thirsty."
+  ],
+  "partner_lines": [
+   {
+    "role": "friend",
+    "text": "Water or juice?",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Tessa “OK!” deyir və seçilən içkini stəkana tökür. “Yes, please.” → Səhv (kind reply): bu, hə/yox sualı deyil. Yalnız “Water, please.” → Bir hissə qaldı (səbəbini de). “I'm hungry.” → Səhv (kind meaning). “I thirsty.” → Səhv (kind be).",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, Tessanın avatarı (friend), emojilər 💧🧃, HoldToTalk, ResultPanel | yeni: —",
+  "komek": [
+   "İpucu: Bu, hə/yox sualı deyil. Birini adı ilə seç, sonra niyə istədiyini de.",
+   "İlk söz: Water / Juice",
+   "Nümunə və səs: Water, please. I'm thirsty. (narrator, mövcud səs)"
+  ],
+  "review_variant": {
+   "situation_az": "Vağzalın kafesindəsən. Uzun yoldan gəlmisən.\nİşçi qadın soruşur. Seç və səbəbini de.",
+   "accepted": [
+    "Water, please. I'm thirsty.",
+    "Tea, please. I'm thirsty.",
+    "I'm thirsty. Water, please.",
+    "I'm thirsty. Tea, please."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Tea or water?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Here you go!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (adsız işçi qadın), yer (vağzal kafesi), seçim (çay və ya su)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Lamir kafedədir, sənə içki alacaq. Yazır.\nBoğazın quruyub. Seç və səbəbini yaz.",
+   "accepted": [
+    "Juice, please. I'm thirsty.",
+    "Coffee, please. I'm thirsty.",
+    "I'm thirsty. Juice, please."
+   ],
+   "shown_english": [
+    "Hi! I'm at the cafe. Coffee or juice?"
+   ]
+  },
+  "reason": "Üz-üzə “yoxsa” sualına cavabdır, ona görə Danış → Cavab ver qalır. Situasiya içkini demir: hər iki seçim düzdür, öyrənən özü seçir və səbəbi deyir.",
+  "risk": "Köhnə tapşırıq yalnız suyu qəbul edirdi; indi su və şirə ikisi də düzdür. Köhnə səs strangerF idi, danışan Tessa — friend “Water or juice?” var. friend-də “Here you go!” yoxdur, ona görə reaksiya “OK!” (yeni səs 0). Proxy olmadan Yoxlanmadı (fərziyyə Q2). fərziyyə Q1 (yazılı əkiz)."
+ }
+]

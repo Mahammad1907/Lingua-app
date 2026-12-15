@@ -1,0 +1,148 @@
+*{box-sizing:border-box}
+body{margin:0;background:#E9EAF2;font-family:Nunito,sans-serif;color:#1C1A2E}
+h1{font:800 22px Nunito;margin:24px 24px 4px}
+h2{font:800 18px Nunito;margin:6px 24px 2px;color:#1C1A2E}
+p.n{margin:0 24px 14px;color:#475569;font:600 14px/20px Nunito;max-width:1150px}
+.row{display:flex;gap:24px;padding:8px 24px 28px;flex-wrap:wrap;align-items:flex-start}
+figure{margin:0;width:360px}
+figcaption{margin:0 0 8px;min-height:76px}
+figcaption b{display:block;font:800 15px Nunito;color:#1C1A2E}
+figcaption span{display:block;font:600 13px/18px Nunito;color:#475569}
+.phone{width:360px;height:640px;background:#F6F7FB;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:0 16px 14px;position:relative;box-shadow:0 8px 30px rgba(91,75,154,.18)}
+.sp{flex:1}
+/* Header (parts.tsx) */
+.hdr{display:flex;align-items:center;gap:12px;padding:8px 2px 0;flex:none}
+.round{width:44px;height:44px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(91,75,154,.08)}
+.track{flex:1;height:10px;border-radius:5px;background:#E5E7EB;overflow:hidden}
+.fill{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#F97316,#EA580C)}
+.dots{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+/* KindChip + Kömək capsule */
+.chipRow{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;flex:none}
+.chipRow.solo{min-height:30px}
+.kind{display:flex;gap:6px;align-items:center;background:#EDE9FE;border-radius:999px;padding:5px 12px;color:#5B21B6;font:800 14px Nunito;letter-spacing:.6px;white-space:nowrap}
+.cap{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;border:1px solid #E2E4EC;background:#EDE9FE;color:#5B21B6;font:600 14px Nunito;box-shadow:0 3px 10px rgba(91,75,154,.08);white-space:nowrap}
+.capi{width:28px;height:28px;border-radius:14px;background:#EDE9FE;display:flex;align-items:center;justify-content:center}
+/* SituationCard */
+.sit{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:18px;border:1.5px solid #DDD6FE;padding:10px 14px;flex:none}
+.sit.dense{padding:8px 14px}
+.sit.one{align-items:center}
+.sicon{width:34px;height:34px;border-radius:10px;background:#F3F0FB;display:flex;align-items:center;justify-content:center;flex:none}
+.stx{flex:1}.st1{font:600 17px/23px Nunito;color:#475569}.st2{font:800 17px/23px Nunito;color:#1C1A2E}
+/* avatars */
+.av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden;flex:none}
+.grp{position:relative;display:inline-block;flex:none}
+/* ChatThread (TaskScreens.tsx) */
+.thread{flex:1 1 0;min-height:0;display:flex;flex-direction:column;border-radius:24px;background:#F7F6FC;border:1px solid #EEF0F5;box-shadow:0 3px 10px rgba(91,75,154,.08);overflow:hidden}
+.thead{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border-bottom:1px solid #EDE9FE;flex:none}
+.thead.dense{padding:6px 14px}
+.tmeta{flex:1;min-width:0}
+.tname{font:800 17px/22px Nunito;color:#1C1A2E;white-space:nowrap}
+.tsub{font:600 13px/17px Nunito;color:#6B6F82}
+.tbody{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:12px 14px;overflow:hidden}
+.tbody.tight{gap:8px;padding:10px 14px}
+.today{align-self:center;background:#ECEAF4;border-radius:999px;padding:3px 12px;font:600 13px Nunito;color:#6B6F82;flex:none}
+.msg{display:flex;align-items:flex-end;gap:8px;flex:none}
+.ib{display:flex;flex-direction:column;gap:2px;max-width:74%}
+.gname{font:800 13px Nunito;color:#6B6F82;margin-left:4px}
+.inB{padding:10px 16px;border-radius:20px 20px 20px 6px;background:#fff;box-shadow:0 3px 10px rgba(91,75,154,.06);font:700 17px/23px Nunito;color:#1C1A2E}
+.inB.sm{padding:7px 14px}
+.time{font:400 13px Nunito;color:#6B6F82;white-space:nowrap}
+.outW{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+.outB{max-width:82%;min-width:90px;padding:9px 16px;border-radius:20px 20px 6px 20px;background:#5B21B6;border:2px solid #5B21B6;color:#fff;font:700 17px/23px Nunito;box-shadow:0 3px 10px rgba(91,33,182,.25)}
+.outB.ok{background:#0F6E2A;border-color:#0F6E2A;box-shadow:none}
+.outB.bad{background:#B42318;border-color:#B42318;box-shadow:none}
+.outB.chipsB{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;background:#EDE9FE;border-color:#CBCFDC;padding:8px;box-shadow:none}
+.pc{min-height:40px;padding:0 14px;border-radius:14px;background:#5B21B6;color:#fff;font:800 17px Nunito;display:inline-flex;align-items:center}
+.meta{display:flex;align-items:center;gap:6px}
+.sb{width:28px;height:28px;border-radius:14px;background:#5B21B6;display:inline-flex;align-items:center;justify-content:center;padding-left:2px}
+.wait{align-self:flex-end;min-width:120px;padding:7px 14px;border-radius:20px 20px 6px 20px;background:#F5F3FF;border:1.5px dashed #C4B5FD;font:600 15px/20px Nunito;color:#6B45C8;text-align:center;flex:none}
+/* TileTray */
+.tray{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid #EDE9FE;flex:none}
+.tile{min-height:44px;min-width:44px;padding:0 16px;border-radius:22px;border:1px solid #C5ADF2;background:#F4EEFD;display:inline-flex;align-items:center;justify-content:center;font:700 17px Nunito;color:#1C1A2E}
+.tile.used{background:#F7F3FC;border:1px dashed #DCD0F0;color:#9A94B3}
+/* Field (parts.tsx) */
+.fld{position:relative;min-height:60px;border-radius:18px;border:1px solid #E2E4EC;background:#fff;padding:0 18px;display:flex;align-items:center;font:600 20px Nunito;color:#1C1A2E;flex:none;white-space:nowrap;overflow:hidden}
+.fld.focus{border:2px solid #5B21B6;box-shadow:0 0 10px rgba(124,58,237,.22)}
+.fld.ws{padding-right:64px}
+.fld.dense{min-height:48px;font-size:18px;padding:0 14px}
+.ph{color:#9A9FB2}
+.caret{display:inline-block;width:2px;height:24px;background:#5B21B6;margin-left:1px}
+.send{position:absolute;right:8px;top:6px;width:44px;height:44px;border-radius:22px;background:#5B21B6;display:flex;align-items:center;justify-content:center}
+.send.off{background:#E5E4F0}
+.fnote{font:600 14px/19px Nunito;color:#475569;flex:none;margin-top:-2px}
+.flab{display:flex;align-items:center;gap:6px;font:700 14px Nunito;color:#6B45C8;margin-bottom:-4px;flex:none}
+/* links */
+.links{display:flex;justify-content:space-between;align-items:center;flex:none;margin:-4px 0}
+.links.c{justify-content:center}
+.ghost{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;font:600 16px Nunito;color:#6B6F82}
+/* buttons */
+.main{min-height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;font:700 20px Nunito;background:linear-gradient(135deg,#F97316,#EA580C);box-shadow:0 6px 14px rgba(234,88,12,.28);flex:none}
+.main.green{background:linear-gradient(135deg,#16A34A,#15803D);box-shadow:0 6px 14px rgba(22,154,58,.28)}
+.main.red{background:linear-gradient(135deg,#EF4444,#DC2626);box-shadow:0 6px 14px rgba(220,38,38,.28)}
+.main.off{background:#E5E4F0;color:#9A94B3;box-shadow:none}
+/* ResultPanel (LessonSheets.tsx) — in flow, like the lesson footer */
+.panel{flex:none;margin:0 -16px -14px;background:#fff;border-radius:28px 28px 0 0;padding:0 22px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 -4px 18px rgba(15,23,42,.12)}
+.grab{align-self:center;padding:6px 20px 0}.grab i{display:block;width:40px;height:5px;border-radius:3px;background:#D9DCE5}
+.trow{display:flex;align-items:center;gap:10px}
+.badge{width:38px;height:38px;border-radius:19px;display:flex;align-items:center;justify-content:center;flex:none}
+.ttl{font:800 26px Nunito;color:#0F172A}
+.flag{margin-left:auto;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.short{font:600 17px/24px Nunito;color:#475569}
+.mint{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.mint b{font:800 13px Nunito;letter-spacing:.8px;color:#0F6E2A}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.say{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;box-shadow:0 3px 10px rgba(91,75,154,.1);font:800 17px Nunito;color:#0F172A;white-space:nowrap}
+.say.lav{background:#EDE9FE;box-shadow:none}
+.fix{background:#FFF7ED;border:1px solid #FFE3C7;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.fixMine{font:600 16px Nunito;color:#9AA0AE}
+.arrow{font:700 16px Nunito;color:#6B6F82}
+.fixRule{font:700 14px/20px Nunito;color:#A84A08}
+.snote{font:600 14px/20px Nunito;color:#475569}
+.diff{background:#FFF9F9;border:1px solid #FDE2E4;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.diff b{font:800 13px Nunito;letter-spacing:.8px;color:#B42318}
+.one{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.struck{font:600 16px Nunito;color:#E57373;text-decoration:line-through}
+.dnote{font:600 14px Nunito;color:#475569}
+.acts{display:flex;gap:10px}
+.pill{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:999px;font:600 14px Nunito;color:#5B21B6;white-space:nowrap}
+.pill.neutral{background:#F8F7FC;border:1px solid #E6E3F0}
+.pill.soft{background:#EDE9FE;border:1px solid #E2E4EC}
+/* Kömək sheet */
+.dim{position:absolute;inset:0;background:rgba(15,23,42,.25)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:10px 20px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 3px 10px rgba(91,75,154,.08)}
+.handle{align-self:center;width:40px;height:5px;border-radius:3px;background:#E2E8F0}
+.shTop{display:flex;align-items:center;gap:10px}
+.shIcon{width:44px;height:44px;border-radius:22px;background:#EDE9FE;display:flex;align-items:center;justify-content:center}
+.shTitle{font:800 22px Nunito;color:#0F172A}
+.steps{margin-left:auto;display:flex;gap:6px}.steps i{display:block;width:22px;height:6px;border-radius:3px;background:#E5E7EB}.steps i.on{background:#5B21B6}
+.xbtn{width:44px;height:44px;border-radius:22px;background:#F1F5F9;display:flex;align-items:center;justify-content:center}
+.hbody{font:400 16px/23px Nunito;color:#1C1A2E}
+.hlab{font:800 13px Nunito;letter-spacing:.8px;color:#6B6F82;margin-top:2px}
+.hword{align-self:flex-start;border:1.5px dashed #5B21B6;background:#F7F5FF;border-radius:16px;padding:8px 18px;font:800 20px Nunito;color:#0F172A}
+.hnote{font:600 14px/20px Nunito;color:#475569}
+.hnext{border:2px solid #5B21B6;background:#F7F5FF;border-radius:16px;min-height:52px;display:flex;align-items:center;padding:0 18px;font:700 17px Nunito;color:#0F172A}
+/* keyboard (Android-like, no suggestion strip: autoCorrect off) */
+.kbspace{height:222px;flex:none;margin-bottom:-14px}
+.kb{position:absolute;left:0;right:0;bottom:0;height:226px;background:#E3E6EC;padding:0 4px 10px;display:flex;flex-direction:column;gap:8px}
+.kbar{height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 10px}
+.kbi{width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+.kr{display:flex;gap:4px;justify-content:center}
+.kr.in{padding:0 16px}
+.k{flex:1;height:36px;border-radius:6px;background:#fff;box-shadow:0 1px 0 #B9BEC8;display:flex;align-items:center;justify-content:center;font:600 18px Nunito;color:#1C1A2E}
+.k.wide{flex:1.5;background:#CDD2DA}.k.wide2{flex:1.6;background:#CDD2DA;font-size:14px}.k.space{flex:5}.k.go{background:#5B21B6}
+/* FormSheet (TaskScreens.tsx), compact rows */
+.form{border-radius:22px;background:#fff;overflow:hidden;border:1px solid #E2E4EC;box-shadow:0 3px 10px rgba(91,75,154,.08);flex:none}
+.fhead{display:flex;align-items:center;gap:12px;background:#5B21B6;padding:10px 16px}
+.ftitle{color:#fff;font:800 19px/24px Nunito;letter-spacing:.5px}
+.fsub{color:#E6DAFB;font:700 14px/18px Nunito}
+.fbody{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.frow{display:flex;align-items:center;gap:10px}
+.flabel{width:36%;font:700 14px/19px Nunito;color:#5B21B6}
+.frow .fld{flex:1}
+/* relay source card */
+.src{background:#fff;border:1px solid #DDD6FE;border-radius:18px;padding:8px 12px 10px;display:flex;flex-direction:column;gap:6px;flex:none}
+.srcTop{display:flex;align-items:center;gap:6px}
+.srcLab{font:800 13px Nunito;letter-spacing:.8px;color:#6B6F82;flex:1}
+.src .inB{background:#F7F6FC;box-shadow:none}
+.cap.io{width:44px;padding:0;justify-content:center}
+.fnote.c{text-align:center;margin-top:2px}

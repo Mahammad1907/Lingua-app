@@ -1,0 +1,809 @@
+[
+ {
+  "id": "u5d3_c02",
+  "goal": "What's that? sualına əşyanın adı ilə cavab vermək: It's a table! (sual-cavab cütü, a; yeni söz table).",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Sən İloragilə gedirsən. Tessa artıq oradadır.\nO, küncdəki qəribə əşyanın şəklini atıb soruşur.\nCavab yaz.",
+  "learner_action": "Tessanın şəkilli mesajını oxuyur (şəkildə əşyanın adı vurğulanıb) və klaviatura ilə cavab yazıb göndərir.",
+  "accepted": [
+   "It's a table!",
+   "It's a table.",
+   "It is a table.",
+   "A table!",
+   "A table.",
+   "It's a table, Tessa!",
+   "Tessa, it's a table!"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "What's that?",
+   "table"
+  ],
+  "action_result": "Mesaj göndərilir, Tessa mətnlə cavab yazır: “Oh, OK! 😄” (səs yoxdur). “It's table.” → kind article (a lazımdır); “It's an table.” → kind article (table t səsi ilə başlayır); sualı təkrar yazmaq (“What's that?”) → situasiyaya uyğun deyil (kind reply).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, PhotoCard, Field, ResultPanel, yeni söz vurğusu (teachCard u5d3_c02) | yeni: şəkil — İloranın evində küncdə balaca, qəribə masa; üstündə artiklsiz vurğu etiketi “table”",
+  "komek": [
+   "İpucu: Əşyanın adı t səsi ilə başlayır: ondan əvvəl a, yoxsa an?",
+   "İlk söz: It's",
+   "Nümunə və səs: It's a table! (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Kafedəsən. İlora başqa masadan şəkil atıb soruşur.\nŞəkildə qəribə bir əşya var. Cavab yaz.",
+   "accepted": [
+    "It's a chair!",
+    "It's a chair.",
+    "It is a chair.",
+    "A chair!",
+    "A chair."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "What's that?"
+   ],
+   "change": "adam (Tessa → İlora), yer (ev → kafe), fakt (masa → stul; chair dərsin 1-ci hissəsində öyrədilir)"
+  },
+  "reason": "Köhnə “Sual nə idi?” 3 sualdan seçim idi (qadağan). Mesaj kanalı → Yaz, Cavab yaz: What's that? sualına cavabı özü yazır, sual-cavab cütü və a qalır. Yeni söz table şəkildə vurğulanır.",
+  "risk": "Şəkildəki “table” etiketi yeni söz vurğusudur (teachCard = u5d3_c02), artiklsizdir, It's a quruluşunu vermir. Oxu → yazı; dərsdə oxu c06 və c26-da qalır. Hekayədə sən yoldasan, c04-dən İloragildəsən (BOLME_5 D3: sən də oradasan). Cavab balonu yalnız mətndir, yeni səs 0."
+ },
+ {
+  "id": "u5d3_c04",
+  "goal": "Where's my phone? sualını eşidib əşyanın yerinin soruşulduğunu anlamaq və axtarılan əşyanı tapmaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "İloragilə çatdın. İlora tələsir, səndən soruşur.\nDinlə və onun axtardığına otaqda toxun.",
+  "learner_action": "Səsi dinləyir və otaq səhnəsində 4 əşyadan birinə toxunur: telefon, fincan, açar, qələm. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Where's my phone?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Oh, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz olanda telefon parlayır, transkript açılır, İlora telefonu götürür: “Oh, thanks!”. Başqa əşya seçilsə: kind hearing (“Səsdə phone var”).",
+  "new_audio": [],
+  "visual": "mövcud: DrawnScene room (TaskScreens.tsx:582), SceneSpots, SoundButton, SlowButton, ResultPanel | yeni: otaqda 4 əşya ikonu (telefon, fincan, açar, qələm)",
+  "komek": [
+   "İpucu: Sualın sonundakı əşyanın adına qulaq as.",
+   "Hədəfləri azalt: 4 əşyadan 2-si qalır (telefon və fincan).",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə Lamir tələsir, səndən soruşur.\nDinlə və onun axtardığına masada toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Where's my cup?",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (İlora → Lamir), yer (ev → kafe), fakt (telefon → fincan; masada fincan, telefon, çanta, kitab)"
+  },
+  "reason": "Köhnə “Dinlə və anla” Azərbaycanca mənalardan seçim idi (qadağan). İndi eşitdiyinə görə iş görür: İloranın axtardığı əşyanı otaqda tapır. Dinləmə qalır.",
+  "risk": "Köhnə yayındırıcılar (Is this your phone? / What's this?) sual növünü ayırırdı; burada sual hərəkətlə anlaşılır (axtarılan əşyanı tapırsan), What's that? c02-də, Where's sualının qurulması c10–c11-də işlənir. Köhnə səs strangerF idi, girl “Where's my phone?” var — səs = kimlik pulsuz düzəlir, yeni səs 0. Təsadüfi düz 1/4. Mətni göstər: fərziyyə Q15. U5 səsləri uzaqdan yüklənir: səs açılmasa Texniki vəziyyət."
+ },
+ {
+  "id": "u5d3_c06",
+  "goal": "It's on the table cümləsini oxuyub on-un “üstündə” demək olduğunu anlamaq (masanın üstü ↔ altı).",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Lamir dünən İloragildə kitabını unudub, çatda soruşur.\nOxu və kitabın yerinə otaqda toxun.",
+  "learner_action": "Çatdakı 2 qısa mesajı (Lamirin sualı, İloranın cavabı) oxuyur və otaq səhnəsində 4 yerdən birinə toxunur: masanın üstü, masanın altı, stulun üstü, çantanın içi. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Where's my book?",
+   "It's on the table."
+  ],
+  "action_result": "Kitab masanın üstündə görünür, Lamir mətnlə yazır: “Thanks!” (səs yoxdur). Masanın altı seçilsə: kind preposition (on — üstündə); stulun üstü seçilsə: kind meaning (table — masa); çantanın içi: kind preposition.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (TaskScreens.tsx:161), DrawnScene room, SceneSpots, ResultPanel | yeni: R1 mətn kartları bloku (çat), otaq səhnəsində 4 yer",
+  "komek": [
+   "İpucu: İloranın cavabında iki söz vacibdir: harada və nəyin.",
+   "Hədəfləri azalt: 4 yerdən 2-si qalır (masanın üstü və masanın altı).",
+   "Açar sözün mənası: on — üstündə."
+  ],
+  "review_variant": {
+   "situation_az": "Tessa kafedən çıxıb, çantası orada qalıb.\nİlora kafedədir, yazışırlar. Oxu və çantanın yerinə toxun.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Where's my bag?",
+    "It's under the chair."
+   ],
+   "change": "adam (Lamir, İlora → Tessa, İlora), yer (ev → kafe), fakt (kitab masanın üstündə → çanta stulun altında)"
+  },
+  "reason": "Köhnə “Söhbəti tamamla” 3 variantdan boşluq doldurma idi (qadağan). İndi qısa çatı oxuyub kitabın yerinə toxunur: on-un mənasını hərəkətlə göstərir. Oxu qalır.",
+  "risk": "Köhnədə İloranın telefonu idi; telefon c04-də tapılır, ona görə burada Lamirin kitabı (BOLME_5 D3: Lamir yalnız mesajla). Cavabdan əvvəl səs yoxdur. Təsadüfi düz 1/4. Çantanın içi yalnız şəkildədir, in sözü ekranda yoxdur (in-in bu mənası 2-ci hissədə öyrədilir)."
+ },
+ {
+  "id": "u5d3_c08",
+  "goal": "It's under the chair cümləsini eşidib under (altında) və chair (stul) sözlərini ayırmaq, əşyanın yerini tapmaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "İlora çantasını tapmır. Dünən Lamir burada idi.\nLamir səsli mesaj atıb. Dinlə və çantanın yerinə toxun.",
+  "learner_action": "Lamirin səsli mesajını dinləyir və otaq səhnəsində 4 yerdən birinə toxunur: masanın üstü, masanın altı, stulun üstü, stulun altı. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "It's under the chair.",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Oh, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Çanta stulun altında görünür, transkript açılır, İlora çantanı götürür: “Oh, thanks!”. Masanın üstü seçilsə: kind preposition (under — altında, on — üstündə); masanın altı: kind meaning (chair — stul, table — masa); stulun üstü: kind preposition.",
+  "new_audio": [],
+  "visual": "mövcud: DrawnScene room (TaskScreens.tsx:582), SceneSpots, səsli mesaj görünüşü (callKind 'voice'), SoundButton, SlowButton, ResultPanel | yeni: otaqda 4-cü yer (stulun üstü)",
+  "komek": [
+   "İpucu: Cümlədə iki söz vacibdir: harada (üstündə/altında) və nəyin (masa/stul).",
+   "Hədəfləri azalt: 4 yerdən 2-si qalır (stulun altı və stulun üstü).",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə Lamir açarını axtarır. Ofisiant qadın onu görüb.\nDinlə və açarın yerinə toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "It's on the table.",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Lamir → adsız ofisiant qadın), yer (ev → kafe), fakt (çanta stulun altında → açar masanın üstündə) — kataloq §5 L1 nümunəsi"
+  },
+  "reason": "Köhnə “Səhnədə tap” cümləni mətndə verirdi (oxu). Kataloq qərarı (§4, §5 L1 nümunəsi): dinləməyə keçir. Cümlə yalnız səsdədir, transkript hərəkətdən sonra açılır.",
+  "risk": "Kataloq nümunəsində Lamir otaqdadır; BOLME_5 D3-də Lamir yalnız mesajla olduğu üçün kanal səsli mesajdır, səslər eynidir (boy “It's under the chair.”, girl “Oh, thanks!” var, yeni səs 0). Tessa (friend) səsində bu sətir yoxdur. Təsadüfi düz 1/4. Mətni göstər: fərziyyə Q15. Səs açılmasa Texniki vəziyyət."
+ },
+ {
+  "id": "u5d3_c09",
+  "goal": "Where's my cup? sualına yeri on the table ilə demək (on, the): It's on the table.",
+  "screen": "S1",
+  "mode": "S1.sekil",
+  "skill": "speaking",
+  "situation_az": "İlora mətbəxdədir, fincanını axtarır, səndən soruşur.\nO, otağı görmür, sən görürsən. Cavab ver.",
+  "learner_action": "İloranın sualını dinləyir, otaq şəklində fincanı tapır və mikrofonla yerini deyir (və ya “Yazaraq cavab ver”).",
+  "accepted": [
+   "It's on the table.",
+   "It's on the table!",
+   "It is on the table.",
+   "On the table.",
+   "Your cup is on the table.",
+   "Oh, it's on the table!",
+   "Ilora, it's on the table."
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Where's my cup?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İlora gəlib fincanı götürür: “Thank you!”. “It's on table.” → kind article; “It's in the table.” → kind preposition; “It's under the table.” → kind preposition (şəkildə üstündədir).",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard (parts.tsx), DrawnScene room, HoldToTalk, ResultPanel | yeni: “tərəf-müqabil görmür” kartı (İlora mətbəx qapısında), otaqda fincan masanın üstündə",
+  "komek": [
+   "İpucu: Əvvəl harada (üstündə), sonra the və nəyin.",
+   "İlk söz: It's",
+   "Nümunə və səs: It's on the table. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Kafedəsən. Lamir piştaxtadadır, telefonunu axtarır.\nO, masanızı görmür, sən görürsən. Cavab ver.",
+   "accepted": [
+    "It's on the chair.",
+    "It's on the chair!",
+    "It is on the chair.",
+    "On the chair.",
+    "Your phone is on the chair.",
+    "Oh, it's on the chair!"
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Where's my phone?",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (İlora → Lamir), yer (ev → kafe), fakt (fincan masanın üstündə → telefon stulun üstündə)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "İlora işə gedib, açarını tapmır, sənə yazır.\nSən hələ onun evindəsən. Şəklə bax və cavab yaz.",
+   "accepted": [
+    "It's on the table.",
+    "It's on the table!",
+    "It is on the table.",
+    "On the table.",
+    "Your key is on the table."
+   ],
+   "shown_english": [
+    "Where's my key?"
+   ]
+  },
+  "reason": "Köhnə də danışıq idi (Səslə cavab). Sənin gördüyünü İlora görmür → Danış, Şəkildən de. Köhnə prompt yeri Azərbaycanca deyirdi (“masanın üstündədir”) — indi yer yalnız şəkildə görünür (AGENTS 21).",
+  "risk": "Köhnə açar sualı strangerF səsində idi (İlora, kataloq §6); girl-də “Where's my key?” yoxdur, fincanla girl “Where's my cup?” və “Thank you!” var, yeni səs 0. Açar yazılı əkizdə qalır (mətn, səs lazım deyil). Yazılı əkiz fərziyyə Q1, proxy Q2."
+ },
+ {
+  "id": "u5d3_c10",
+  "goal": "Mesajla itən əşyanın yerini Where's my umbrella? ilə soruşmaq (Where's, my).",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Çətirini tapa bilmirsən. Dünən kafedə Lamir ilə idin.\nLamir sənə yazıb. Cavab yaz və çətirini soruş.",
+  "learner_action": "Lamirin mesajını oxuyur və klaviatura ilə sual yazıb göndərir.",
+  "accepted": [
+   "Where's my umbrella?",
+   "Where is my umbrella?",
+   "Hi! Where's my umbrella?",
+   "Hi Lamir! Where's my umbrella?",
+   "Lamir, where's my umbrella?",
+   "Hi! Where is my umbrella?"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi!"
+  ],
+  "action_result": "Mesaj göndərilir, Lamir mətnlə cavab yazır: “It's here! 🙂” (səs yoxdur). “Where my umbrella?” → kind question; “Where's my umbrella is?” → kind be; “What's my umbrella?” → kind question.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Yeri soruşan sual sözü ilə başla, sonra “mənim”.",
+   "İlk söz: Where's",
+   "Nümunə və səs: Where's my umbrella? (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Açarını tapa bilmirsən. Dünən Tessa ilə kafedə idin.\nTessa sənə yazıb. Cavab yaz və açarını soruş.",
+   "accepted": [
+    "Where's my key?",
+    "Where is my key?",
+    "Hi! Where's my key?",
+    "Hi Tessa! Where's my key?",
+    "Tessa, where's my key?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi!"
+   ],
+   "change": "adam (Lamir → Tessa), fakt (çətir → açar)"
+  },
+  "reason": "Köhnə kafelli “Mesaj yaz” idi (U5-də söz bankı yoxdur, fərziyyə Q20 yalnız U1–U2). Mesaj kanalı → Yaz, Cavab yaz: sualı özü qurur.",
+  "risk": "Köhnə cavab “It's in my bag!” idi; in-in “içində” mənası 2-ci hissənin izah kartında öyrədilir, ona görə Lamirin cavabı “It's here!” oldu (here c03 kartının nümunəsindədir). Cavab balonu yalnız mətndir, yeni səs 0."
+ },
+ {
+  "id": "u5d3_c11",
+  "goal": "Üz-üzə itən əşyanın yerini Where's my phone? ilə soruşmaq və cavaba görə onu tapmaq.",
+  "screen": "S2",
+  "mode": "S2.sec",
+  "skill": "speaking",
+  "situation_az": "İndi sən öz telefonunu tapa bilmirsən.\nTessa otaqdadır. Soruş və telefonun yerinə toxun.",
+  "learner_action": "Mikrofonla Tessadan telefonunun yerini soruşur (və ya “Yazaraq soruş”). Tessa cavab verir, öyrənən otaq səhnəsində 4 yerdən birinə toxunur: masanın üstü, masanın altı, stulun üstü, stulun altı.",
+  "accepted": [
+   "Where's my phone?",
+   "Where is my phone?",
+   "Tessa, where's my phone?",
+   "Sorry, where's my phone?",
+   "Excuse me, where's my phone?"
+  ],
+  "partner_lines": [
+   {
+    "role": "friend",
+    "text": "It's on the table.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Sual qəbul olunanda nəticə yazılır, Tessa cavab verir: “It's on the table.” (mətn gizli). Öyrənən masanın üstünə toxunur, telefon görünür, transkript açılır; hərəkət addımı yazılmır. “Where my phone?” → kind question; “Where's my phone is?” → kind be; “What's my phone?” → kind question.",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, DrawnScene room, SceneSpots, ResultPanel, Field (yazılı yol) | yeni: gizli kart skeleti, iki fazalı ActEngine",
+  "komek": [
+   "İpucu: Yeri soruşan sual sözü ilə başla, sonra “mənim telefonum”.",
+   "İlk söz: Where's",
+   "Nümunə və səs: Where's my phone? (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə öz çantanı tapa bilmirsən.\nOfisiant qadın yanındadır. Soruş və çantanın yerinə toxun.",
+   "accepted": [
+    "Where's my bag?",
+    "Where is my bag?",
+    "Excuse me, where's my bag?",
+    "Sorry, where's my bag?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "It's under the chair.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "It's on the table.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Tessa → adsız ofisiant qadın; sirr toxumla iki səsdən seçilir), yer (ev → kafe), fakt (telefon → çanta)"
+  },
+  "written_twin": {
+   "mode": "W1.ilk",
+   "situation_az": "Evə çatdın, telefonun yoxdur. Tessa İloragildədir.\nNoutbukdan ona yaz və telefonunu soruş.",
+   "accepted": [
+    "Where's my phone?",
+    "Where is my phone?",
+    "Hi! Where's my phone?",
+    "Hi Tessa! Where's my phone?",
+    "Tessa, where's my phone?"
+   ],
+   "shown_english": []
+  },
+  "reason": "Köhnə “Səslə soruş” idi, cavab yalnız reaksiya idi. Üz-üzə sual → Soruş və et: yer suala qədər gizlidir, cavabı eşidib telefonu tapır — real məlumat boşluğu.",
+  "risk": "Köhnədə İlora cavab verirdi, səsi strangerF idi (kataloq §6); girl-də “It's under the chair!” yoxdur, ona görə tərəf-müqabil Tessadır (friend “It's on the table.” var), yeni səs 0. Adlı personajda sirr sabitdir (fərziyyə Q8); review-da adsız ofisiant, sirr dəyişir. Hərəkət addımı yazılmır. Yazılı əkiz fərziyyə Q1, proxy Q2."
+ },
+ {
+  "id": "u5d3_c21",
+  "goal": "Where's my cup? sualına yeri on the chair ilə demək (on + stul): It's on the chair.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "İlora çıxmağa hazırlaşır, fincanını yenə axtarır.\nSən fincanı görürsən. Cavab ver.",
+  "learner_action": "İloranın sualını dinləyir, səhnədə fincanı görür və mikrofonla yerini deyir (və ya “Yazaraq cavab ver”).",
+  "accepted": [
+   "It's on the chair.",
+   "It's on the chair!",
+   "It is on the chair.",
+   "On the chair.",
+   "Your cup is on the chair.",
+   "Oh, it's on the chair!",
+   "Ilora, it's on the chair."
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Where's my cup?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İlora fincanı stulun üstündən götürür: “Thanks!”. “It's on chair.” → kind article; “It's in the chair.” → kind preposition; “It's under the chair.” → kind preposition (şəkildə üstündədir).",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard (parts.tsx), DrawnScene room, HoldToTalk, ResultPanel | yeni: otaqda fincan stulun üstündə",
+  "komek": [
+   "İpucu: Əvvəl harada (üstündə), sonra the və nəyin.",
+   "İlk söz: It's",
+   "Nümunə və səs: It's on the chair. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə bir qadın dəftərini axtarır, səndən soruşur.\nSən dəftəri görürsən. Cavab ver.",
+   "accepted": [
+    "It's on the table.",
+    "It's on the table!",
+    "It is on the table.",
+    "On the table.",
+    "Your notebook is on the table."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Where's my notebook?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Oh, thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (İlora → adsız qadın), yer (ev → kafe), fakt (fincan stulun üstündə → dəftər masanın üstündə)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Tessa evə gedib, qələmini tapmır, sənə yazır.\nSən hələ İloragildəsən. Şəklə bax və cavab yaz.",
+   "accepted": [
+    "It's on the chair.",
+    "It's on the chair!",
+    "It is on the chair.",
+    "On the chair.",
+    "Your pen is on the chair."
+   ],
+   "shown_english": [
+    "Where's my pen?"
+   ]
+  },
+  "reason": "Köhnə də danışıq idi (Səslə cavab). Üz-üzə → Danış, Cavab ver. Köhnə prompt yeri Azərbaycanca deyirdi (“stulun üstündədir”) — indi yer yalnız səhnədə görünür (AGENTS 21).",
+  "risk": "Köhnə sual strangerM səsində idi (İlora qadındır); girl-də “Where's my pen?” yoxdur, fincanla girl “Where's my cup?” və “Thanks!” var, yeni səs 0. Qələm yazılı əkizdə qalır (mətn). on the chair birləşməsi 1-ci hissənin sözlərindəndir (on, chair). Yazılı əkiz fərziyyə Q1, proxy Q2."
+ },
+ {
+  "id": "u5d3_c23",
+  "goal": "Yer sözlərini (in / on / under) eşidib ayırmaq: It's in the box — qutunun içində (yeni söz box).",
+  "screen": "L1",
+  "mode": "L1.ferq",
+  "skill": "listening",
+  "situation_az": "İlora dəftərini axtarır. Tessa onu tapıb.\nDinlə və dəftəri yerinə qoy.",
+  "learner_action": "Tessanın sözünü dinləyir və dəftəri qutuya görə 3 yerdən birinə sürükləyir: qutunun içi, qutunun üstü, qutunun altı. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "friend",
+    "text": "It's in the box.",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Oh, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Dəftər qutunun içinə düşür, transkript açılır (box vurğulu, oxunuşu ilə), İlora: “Oh, thanks!”. Qutunun üstü seçilsə: kind preposition (in — içində, on — üstündə); altı seçilsə: kind preposition (under — altında). Fokus: in / on / under.",
+  "new_audio": [],
+  "visual": "mövcud: ScenePlaceBoard (NewTaskScreens.tsx:286), DrawnScene room, SoundButton, SlowButton, ResultPanel, yeni söz vurğusu (transkriptdə) | yeni: qutu ətrafında 3 minimal-cüt hədəf (içi, üstü, altı)",
+  "komek": [
+   "İpucu: Yer sözünə qulaq as: içində, üstündə, yoxsa altında?",
+   "Hədəfləri azalt: 3 yerdən 2-si qalır (qutunun içi və üstü).",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə Tessa qələmini axtarır. Ofisiant qadın onu görüb.\nDinlə və qələmi yerinə qoy.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "It's on the chair!",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "It's under the chair!",
+     "existing": true
+    },
+    {
+     "role": "friend",
+     "text": "Oh, thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Tessa → adsız ofisiant qadın; fakt toxumla iki səsdən seçilir), yer (ev → kafe), fakt (qutu → stul; hədəflər: stulun üstü, stulun altı, çantanın içi)"
+  },
+  "reason": "Köhnə “Cavabı seç” 3 hazır cümlədən seçim idi (qadağan). İzah kartından (in, on, under) dərhal sonra Fərqi eşit: Tessanın cümləsini eşidib dəftəri qutunun içinə, üstünə və ya altına qoyur. Oxu → dinləmə (U5 dinləmə 9 → hədəf 26).",
+  "risk": "Köhnədə öyrənən cavabı seçirdi; in-i özü yazmaq c27-də qalır. 3 hədəf, təsadüfi düz 1/3. Köhnə sual strangerF səsində idi (İlora) — burada İloranın sualı səslənmir, axtarış situasiyada deyilir; friend “It's in the box.” var, yeni səs 0. Fərqi eşit əsasən pool üçündür; burada izahdan sonrakı ilk tanımadır. Mətni göstər: fərziyyə Q15."
+ },
+ {
+  "id": "u5d3_c24",
+  "goal": "Tapdığın əşyanı verəndə Here it is! demək (sıra: here, it, is).",
+  "screen": "S1",
+  "mode": "S1.basla",
+  "skill": "speaking",
+  "situation_az": "İlora tələsir, açarını axtarır.\nSən açarı tapdın, ona uzadırsan. Nə deyirsən?",
+  "learner_action": "Səhnədə açarı İloraya uzadır və mikrofonla ifadəni deyir (və ya “Yazaraq cavab ver”).",
+  "accepted": [
+   "Here it is!",
+   "Here it is.",
+   "Here it is, Ilora!",
+   "Ilora, here it is!",
+   "Oh, here it is!",
+   "It's here!"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Oh, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İlora açarı alır: “Oh, thanks!”. “Here is it!” → kind order; “It's on the table.” → situasiyaya uyğun deyil (açar artıq əlindədir). “It's here!” düz sayılır, neytral qeyd: “Dərsin ifadəsi: Here it is!”.",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard (parts.tsx), HoldToTalk, ResultPanel | yeni: öyrənənin əlində açar (uzatma jesti), axtaran İlora",
+  "komek": [
+   "İpucu: Açar artıq əlindədir — yerini demə; verərkən deyilən qısa ifadəni de.",
+   "İlk söz: Here",
+   "Nümunə və səs: Here it is! (narrator səsi var; Yavaş, vurğu: hi-ri-tiz)"
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə Lamir fincanını axtarır.\nSən fincanı tapdın, ona uzadırsan. Nə deyirsən?",
+   "accepted": [
+    "Here it is!",
+    "Here it is.",
+    "Here it is, Lamir!",
+    "Lamir, here it is!",
+    "Oh, here it is!",
+    "It's here!"
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (İlora → Lamir), yer (ev → kafe), fakt (açar → fincan)"
+  },
+  "written_twin": {
+   "mode": "W1.sekil",
+   "situation_az": "Tessa açarını axtarır, sənə yazıb. Açar səndədir.\nŞəklini göndər və yaz.",
+   "accepted": [
+    "Here it is!",
+    "Here it is.",
+    "Here it is, Tessa!",
+    "Tessa, here it is!"
+   ],
+   "shown_english": [
+    "Where's my key?"
+   ]
+  },
+  "reason": "Köhnə “Dinlə və təkrarla” idi (təcrid olunmuş təkrar — qadağan). İndi öyrənən vəziyyəti özü görür və söhbəti özü açır: tapdığını verəndə Here it is! deyir. Tələffüz (hi-ri-tiz) Kömək 3-ə və P1-ə keçir.",
+  "risk": "Növbə sənindir (S1.novbe) burada alınmır: başqa adamın eşidilən cümləsi də “Here it is!” olardı — təkrar (kataloq: source ≠ cavab). Ona görə Sən başla. İfadə c28-də sualın cavabı kimi yenə gəlir (başqa rejim). Köhnə səs yalnız narrator-dur, nümunə kimi Kömək 3-də işlənir. “It's here!” köhnə qaydada da qəbul idi. Yazılı əkiz fərziyyə Q1, proxy Q2."
+ },
+ {
+  "id": "u5d3_c25",
+  "goal": "Where's my phone? sualına gələn yer cavabını (It's under the bed.) eşidib yeri tapmaq (yeni söz bed).",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "İlora telefonunu yenə tapmır, Tessadan soruşur.\nDinlə və telefonun yerinə toxun.",
+  "learner_action": "İki sətri (İloranın sualı, Tessanın cavabı) dinləyir və yataq otağı səhnəsində 4 yerdən birinə toxunur: çarpayının altı, çarpayının üstü, stulun altı, qutunun içi. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Where's my phone?",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "It's under the bed.",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Oh, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "bed"
+  ],
+  "action_result": "Telefon çarpayının altında görünür, transkript açılır, İlora: “Oh, thanks!”. Çarpayının üstü seçilsə: kind preposition (under — altında); stulun altı: kind meaning (bed — çarpayı, chair — stul); qutunun içi: kind hearing.",
+  "new_audio": [],
+  "visual": "mövcud: DrawnScene (otaq), SceneSpots, SoundButton, SlowButton, ResultPanel | yeni: yataq otağı səhnəsi (çarpayı, stul, qutu), çarpayının üstündə vurğu etiketi “bed”",
+  "komek": [
+   "İpucu: Tessanın cavabında iki söz vacibdir: harada (üstündə/altında) və nəyin.",
+   "Hədəfləri azalt: 4 yerdən 2-si qalır (çarpayının altı və üstü).",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Lamirin evindəsiniz. Lamir telefonunu axtarır.\nO, İloradan soruşur. Dinlə və telefonun yerinə toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Where's my phone?",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "It's on the bed.",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (İlora, Tessa → Lamir, İlora), yer (İloranın evi → Lamirin evi), fakt (çarpayının altı → üstü)"
+  },
+  "reason": "Köhnə “Sual nə idi?” 3 sualdan seçim idi (oxu). İndi sualı və cavabı eşidir, telefonu tapır: under və bed hərəkətlə ayrılır. Oxu → dinləmə (U5 dinləmə 9 → hədəf 26).",
+  "risk": "Köhnə məqsəddəki sual seçimi burada hərəkətlə əvəz olunur; Where's sualını özü qurmaq c10 (yazı) və c11-də (danışıq) var. Səhnədəki “bed” etiketi yeni söz vurğusudur (teachCard = u5d3_c25), yer sözünü (under) vermir. Bütün səslər var (girl, friend), yeni səs 0. Təsadüfi düz 1/4. Mətni göstər: fərziyyə Q15. Səs açılmasa Texniki vəziyyət."
+ },
+ {
+  "id": "u5d3_c26",
+  "goal": "Axtarış söhbətinin gedişini oxuyub son vəziyyəti tapmaq: təklif (Is it in your bag?) → inkar (No, it isn't.) → tapılır (Here it is!).",
+  "screen": "R1",
+  "mode": "R1.son",
+  "skill": "reading",
+  "situation_az": "Lamir dünən İloragildə idi. İndi çatda yazışırlar.\nOxu: Lamirin noutbuku haradadır? Ona toxun.",
+  "learner_action": "4 qısa mesajı oxuyur və 4 hədəfdən birinə toxunur: Lamirin çantası, masanın altı, masanın üstü, çarpayının altı. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Where's my laptop?",
+   "Is it in your bag?",
+   "No, it isn't.",
+   "Here it is! It's under the table."
+  ],
+  "action_result": "Noutbuk masanın altında görünür, İloranın şəkli açılır. Lamirin çantası seçilsə: kind meaning (No, it isn't — çantada deyil); masanın üstü: kind preposition (under — altında); çarpayının altı: kind meaning (table — masa).",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (TaskScreens.tsx:161), DrawnScene room, SceneSpots, ResultPanel | yeni: R1 mətn kartları bloku, Lamirin çantası hədəfi (avatar nişanlı)",
+  "komek": [
+   "İpucu: İlk təklifə Lamir nə deyir? Noutbuk axırda harada tapılır?",
+   "Hədəfləri azalt: 4 hədəfdən 2-si qalır (Lamirin çantası və masanın altı).",
+   "Açar sözün mənası: No, it isn't — xeyr, deyil."
+  ],
+  "review_variant": {
+   "situation_az": "Tessa kafedən çıxıb, açarını tapmır. Lamirlə yazışır.\nOxu: açar haradadır? Ona toxun.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Where's my key?",
+    "Is it in your bag?",
+    "No, it isn't.",
+    "Here it is! It's on the chair."
+   ],
+   "change": "adam (Lamir, İlora → Tessa, Lamir), yer (İloranın evi → kafe), fakt (noutbuk masanın altında → açar stulun üstündə)"
+  },
+  "reason": "Köhnə “Söhbəti sırala” balonları sıraya düzmək idi (qadağan). İndi eyni axtarış söhbətini real çatda oxuyur və son vəziyyəti tapır: ilk təklif (in your bag) rədd olunur, Here it is! ilə tapılır. Oxu qalır.",
+  "risk": "Köhnədə üz-üzə söhbət idi və noutbuk İloranın idi; çatda sahib Lamirdir (BOLME_5 D3: Lamir yalnız mesajla), sətirlərin sırası eynidir. Son sətrə yer cümləsi əlavə olunub ki, hərəkət mümkün olsun (under the table — sözlər bilinir). Köhnə sətirlər səslənməmişdi, R1-də səs lazım deyil. Təsadüfi düz 1/4."
+ },
+ {
+  "id": "u5d3_c27",
+  "goal": "Mesajla əşyanın yerini in və sahiblik ’s ilə yazmaq: It's in Ilora's bag.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Lamir sənə yazır. Pul kisəsini dünən kafedə unudub.\nİlora onu götürüb. Şəklə bax və cavab yaz.",
+  "learner_action": "Lamirin mesajını oxuyur, İloranın açıq çantasının şəklinə baxır və klaviatura ilə cavab yazıb göndərir.",
+  "accepted": [
+   "It's in Ilora's bag.",
+   "It's in Ilora's bag!",
+   "It is in Ilora's bag.",
+   "In Ilora's bag.",
+   "Your wallet is in Ilora's bag.",
+   "Hi! It's in Ilora's bag."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! Where's my wallet?"
+  ],
+  "action_result": "Mesaj göndərilir, Lamir mətnlə cavab yazır: “Oh, thank you!” (səs yoxdur). “It's on Ilora's bag.” → kind preposition; “It's in Ilora bag.” → kind possessive; “It's in Iloras bag.” → kiçik düzəliş (apostrof).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, PhotoCard, Field, ResultPanel | yeni: şəkil — İloranın açıq çantası, içində pul kisəsi (İloranın avatar nişanı ilə)",
+  "komek": [
+   "İpucu: Şəklə bax: pul kisəsi çantaya görə haradadır? Çanta kimindir — adın sonunda ’s.",
+   "İlk söz: It's",
+   "Nümunə və səs: It's in Ilora's bag. (narrator səsi var: “Where's my wallet? — It's in Ilora's bag.”)"
+  ],
+  "review_variant": {
+   "situation_az": "İlora sənə yazır. Çətirini dünən kafedə unudub.\nTessa onu götürüb. Şəklə bax və cavab yaz.",
+   "accepted": [
+    "It's in Tessa's bag.",
+    "It's in Tessa's bag!",
+    "It is in Tessa's bag.",
+    "In Tessa's bag.",
+    "Your umbrella is in Tessa's bag."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! Where's my umbrella?"
+   ],
+   "change": "adam (Lamir → İlora; sahib İlora → Tessa), fakt (pul kisəsi → çətir)"
+  },
+  "reason": "Köhnə kafelli “Mesaj yaz” idi (U5-də söz bankı yoxdur). Mesaj kanalı → Yaz, Cavab yaz: in və ’s-i özü yazır.",
+  "risk": "Yer situasiyada Azərbaycanca deyilmir, şəkildə görünür (köhnə prompt “çantasının içindədir” deyirdi, AGENTS 21). Review-dakı fakt (İloranın çətiri Tessadadır) D7 hekayəsinə uyğundur. Apostrofsuz “Iloras” qismən sayılır. Cavab balonu yalnız mətndir, yeni səs 0."
+ },
+ {
+  "id": "u5d3_c28",
+  "goal": "Soruşana əşyanı verəndə yerini yox, Here it is! demək (sual Where's ilə olsa da).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "İlora qapıdadır, çıxmaq istəyir. Səndən soruşur.\nOnun çantası səndədir, ona uzadırsan. Cavab ver.",
+  "learner_action": "İloranın sualını dinləyir və çantanı ona uzadaraq mikrofonla cavab verir (və ya “Yazaraq cavab ver”).",
+  "accepted": [
+   "Here it is!",
+   "Here it is.",
+   "Here it is, Ilora!",
+   "Ilora, here it is!",
+   "Oh, here it is!",
+   "It's here!"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Where's my bag?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Thank you! Bye!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İlora çantanı götürüb çıxır: “Thank you! Bye!”. “Here is it!” → kind order; “It's on the chair.” kimi yer cümləsi → situasiyaya uyğun deyil (çanta artıq əlindədir).",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard (parts.tsx), HoldToTalk, ResultPanel | yeni: qapı ağzında İlora, öyrənənin əlində çanta",
+  "komek": [
+   "İpucu: Çanta artıq əlindədir — yerini demə; verərkən nə deyirsən?",
+   "İlk söz: Here",
+   "Nümunə və səs: Here it is! (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə bir qadın nəsə axtarır, səndən soruşur.\nSən onu tapmısan, əlindədir. Cavab ver.",
+   "accepted": [
+    "Here it is!",
+    "Here it is.",
+    "Oh, here it is!",
+    "It's here!"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Where's my wallet?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Oh, thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (İlora → adsız qadın), yer (ev → kafe), fakt (çanta → pul kisəsi)"
+  },
+  "written_twin": {
+   "mode": "W1.sekil",
+   "situation_az": "Lamir çətirini axtarır, sənə yazıb. Çətir səndədir.\nŞəklini göndər və yaz.",
+   "accepted": [
+    "Here it is!",
+    "Here it is.",
+    "Here it is, Lamir!",
+    "Lamir, here it is!"
+   ],
+   "shown_english": [
+    "Hi! Where's my umbrella?"
+   ]
+  },
+  "reason": "Köhnə də danışıq idi (Səslə cavab). Üz-üzə → Danış, Cavab ver: sual yer soruşur, amma əşya artıq əlindədir — yer cümləsi yox, Here it is! seçimini öyrənən özü edir.",
+  "risk": "Köhnə sual strangerF səsində idi (İlora); girl-də “Where's my umbrella?” yoxdur (kataloq §6 onu u5d7_c09 üçün yeni səs kimi yazır), ona görə əşya çantadır: girl “Where's my bag?” və “Thank you! Bye!” var, yeni səs 0. Çətir hekayəsi D5–D7-də davam edir, burada pozulmur. Yazılı əkiz fərziyyə Q1, proxy Q2."
+ }
+]
