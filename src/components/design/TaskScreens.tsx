@@ -345,12 +345,14 @@ export function GapSentence({ before, after, options, value, onPick, onSay, mark
 }
 
 /** “Kim nə dedi?”: sentence bubbles with a meaning slot; meanings below. Tap a slot, then a meaning (or just a meaning: it fills the first empty slot). */
-export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disabled, dense }: {
+export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, onSayN, marks, disabled, dense }: {
   task: MatchTask; pairs: Record<string, string>; active: string; onActive: (en: string) => void; onPlace: (az: string) => void; onSay?: (t: string) => void;
+  /** The narrator (answer options: “Söhbəti sırala” tray chips); left out in exams, where options are silent (AGENTS 22). */
+  onSayN?: (t: string) => void;
   marks?: Record<string, 'correct' | 'wrong'>; disabled?: boolean; dense?: boolean;
 }) {
   if (task.mode === 'order' && task.gaps) return <GapBoard task={task} pairs={pairs} active={active} onActive={onActive} onPlace={onPlace} onSay={onSay} marks={marks} disabled={disabled} dense={dense} />;
-  if (task.mode === 'order') return <OrderBoard task={task} pairs={pairs} active={active} onActive={onActive} onPlace={onPlace} onSay={onSay} marks={marks} disabled={disabled} dense={dense} />;
+  if (task.mode === 'order') return <OrderBoard task={task} pairs={pairs} active={active} onActive={onActive} onPlace={onPlace} onSay={onSay} onSayN={onSayN} marks={marks} disabled={disabled} dense={dense} />;
   // Letter → reading tasks (3 Dec 2026, user): a ▶ on the letter would give the answer away, so the letter is silent
   // and a tapped reading plays its letter's name instead. The extra (wrong) reading has no English sound.
   const letters = task.rows.every(r => /^[A-Z]$/.test(r.en));
@@ -429,8 +431,9 @@ function MeTag({ dense }: { dense?: boolean }) {
   </View>;
 }
 
-function OrderBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disabled, dense }: {
+function OrderBoard({ task, pairs, active, onActive, onPlace, onSay, onSayN, marks, disabled, dense }: {
   task: MatchTask; pairs: Record<string, string>; active: string; onActive: (en: string) => void; onPlace: (az: string) => void; onSay?: (t: string) => void;
+  onSayN?: (t: string) => void;
   marks?: Record<string, 'correct' | 'wrong'>; disabled?: boolean; dense?: boolean;
 }) {
   const used = new Set(Object.values(pairs));
@@ -450,19 +453,22 @@ function OrderBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disa
       return <View key={r.en} style={[s.turn, right && { flexDirection: 'row-reverse' }]}>
         <View style={[s.turnNo, tight && { width: 20, height: 20, borderRadius: 10 }, (light || mid) && { width: 24, height: 24, borderRadius: 12 }]}><Text style={[s.turnNoText, tight && { fontSize: 11 }]}>{r.en}</Text></View>
         {r.from === 'me' ? <MeTag dense={tight} /> : r.from ? <Avatar who={r.from} size={tight ? 24 : light ? 30 : mid ? 32 : 34} /> : null}
-        <Pressable accessibilityRole="button" disabled={disabled || !value} onPress={() => onActive(r.en)}
-          accessibilityLabel={value ? `${r.en}: ${value}. Geri qaytarmaq üçün toxun` : `${r.en}: boş yer`}
+        {/* 15 Dec 2026 (AGENTS 22): before Yoxla a placed line goes back to the tray; after Yoxla it plays in its speaker's voice. */}
+        <Pressable accessibilityRole="button" disabled={!value} onPress={() => (disabled ? onSay?.(value) : onActive(r.en))}
+          accessibilityLabel={value ? `${r.en}: ${value}. ${disabled ? 'Dinləmək' : 'Geri qaytarmaq'} üçün toxun` : `${r.en}: boş yer`}
           style={[s.turnSlot, tight && { minHeight: value ? 34 : 22, paddingVertical: value ? 3 : 0 }, light && { minHeight: value ? 40 : 34, paddingVertical: value ? 5 : 0 }, mid && { minHeight: value ? 44 : 40, paddingVertical: value ? 6 : 0 }, value ? s.turnFilled : s.slotEmpty, active === r.en && !value && s.slotActive, color && { borderColor: color, backgroundColor: mark === 'correct' ? d.greenSoft : d.redSoft }]}>
           {value ? <Text style={[s.turnText, tight && { lineHeight: 20 }, color && { color }]}>{nameSlot(value)}</Text> : null}
         </Pressable>
       </View>;
     })}
     <View style={[s.orderTray, tight && { gap: 4, padding: 6 }, light && { gap: 6, padding: 8 }, mid && { gap: 7, padding: 9 }]}>
-      {tray.filter(t => !used.has(t)).map(t => <Pressable key={t} accessibilityRole="button" accessibilityHint="Dinlə və növbəti boş yerə qoy" disabled={disabled}
-        onPress={() => { onSay?.(t); onPlace(t); }} style={({ pressed }) => [s.orderChip, tight && { minHeight: 30, gap: 8 }, light && { minHeight: 40 }, mid && { minHeight: 43 }, pressed && { transform: [{ scale: .97 }] }]}>
+      {/* Tray chips are answer options: the narrator reads them (a speaker's voice would give the order away, AGENTS 22). */}
+      {tray.filter(t => !used.has(t)).map(t => <Pressable key={t} accessibilityRole="button" accessibilityHint={onSayN ? 'Dinlə və növbəti boş yerə qoy' : 'Növbəti boş yerə qoy'} disabled={disabled}
+        onPress={() => { onSayN?.(t.replace(/\s*\([^)]*\)/g, '')); onPlace(t); }} style={({ pressed }) => [s.orderChip, tight && { minHeight: 30, gap: 8 }, light && { minHeight: 40 }, mid && { minHeight: 43 }, pressed && { transform: [{ scale: .97 }] }]}>
         <Text style={[s.turnText, { flex: 1 }, tight && { lineHeight: 20 }]}>{nameSlot(t)}</Text>
-        {/* Tight step (3 Dec 2026): no ▶ circle — the tap still speaks the line, and the text gets the width (fewer wrapped lines). */}
-        {tight ? null : <View style={s.chipPlay}><SoundIcon size={13} /></View>}
+        {/* Tight step (3 Dec 2026): no ▶ circle — the tap still speaks the line, and the text gets the width (fewer wrapped lines).
+            Exams (15 Dec 2026): the chips are silent, so no ▶ either. */}
+        {tight || !onSayN ? null : <View style={s.chipPlay}><SoundIcon size={13} /></View>}
       </Pressable>)}
       {used.size === tray.length ? <Text style={[ds.small, { textAlign: 'center' }]}>Hamısı yerindədir. Yoxla.</Text> : null}
     </View>
@@ -498,7 +504,8 @@ function GapBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disabl
               style={[s.gapWord, value ? { color, textDecorationLine: 'none' } : on ? s.gapOn : s.gapEmpty]}>{value ? ` ${value} ` : ' ______ '}</Text>
             {nameSlot(after)}</Text>
         </View>
-        {onSay && value ? <SoundButton soft size={tight ? 30 : light ? 34 : mid ? 36 : 38} label="Dinlə" onPress={() => onSay(`${before}${value}${after}`)} /> : null}
+        {/* Only after Yoxla (AGENTS 22): before it, a right word played the speaker and a wrong one the robot. */}
+        {onSay && value && disabled ? <SoundButton soft size={tight ? 30 : light ? 34 : mid ? 36 : 38} label="Dinlə" onPress={() => onSay(`${before}${value}${after}`)} /> : null}
       </View>;
     })}
     {/* Compact (3 Dec 2026, screen check B2 D2: 17 pt): smaller avatars, bubble padding, chips and tray gaps; text stays. */}

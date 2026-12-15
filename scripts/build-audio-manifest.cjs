@@ -12,7 +12,8 @@ const { designLessons } = require('../src/data/designLessons.ts');
 const { resolveLesson } = require('../src/utils/designLesson.ts');
 const { VOICES } = require('../src/config/voices.ts');
 const { glossOf } = require('../src/data/unit1/glossary.ts');
-const { voicedLines, audioKey } = require('../src/utils/voiceRole.ts');
+const { voicedLines, liveReactLines, audioKey } = require('../src/utils/voiceRole.ts');
+const { liveChatWrongReact, taskOriginOrder } = require('../src/utils/liveChat.ts');
 
 const OUT = path.join(__dirname, '..', 'audio', 'audio_manifest.json');
 // The app's list of recordings (text → voice → file). Only lines whose .m4a exists; the rest stay on expo-speech.
@@ -53,6 +54,16 @@ const toSay = t => shown(t).replace(/\s*\((?=[^)]*[əğıöüçşƏĞİÖÜÇŞ]
 const english = t => /[A-Za-z]/.test(t) && !AZ.test(t);
 /** 5 Dec 2026 (Whisper check, 5 tries each): the model cannot say these alone — it gives silence, “hmm” or babble.
  *  They go to the model written as they sound (key: the model text before this step); the screen still shows the text. */
+/** 15 Dec 2026 (voice fix B, Whisper base.en + small.en): one take each, keyed by entry id so other voices of the same
+ *  text keep their recordings. The model made up a name in the [ad] pause, heard “her” as “your”, dropped the “A” of
+ *  “A little” and read BAKU as one word. Azerbaijani: small.en right, base.en “Azerbaijan” (no variant passed both). */
+const SPOKEN_ID = {
+  boy_26d175ba5e: 'My name is... Nice to meet you.',
+  friend_1fdfc2d8dc: "What's her job.",
+  strangerF_1a6822cfae: 'Hello. Do you speak, Azerbaijani?',
+  strangerF_a4976be93a: "A little! I'm Turkish.",
+  boy_de785c4ffe: 'B, A, K, U, nine, at mail dot com.',
+};
 const SPOKEN = {
   E: 'Ee.', 'S.': 'Ess.', T: 'Tee.', N: 'En.', M: 'Em.', D: 'Dee.', 'E, I': 'Ee, eye.', 'E, I.': 'Ee, eye.',
   'E, five.': 'Ee, five.', ten: 'Ten.', a: 'uh.', am: 'Am.', 'Ms.': 'Miz.',
@@ -61,11 +72,18 @@ const SPOKEN = {
 
 // Who says a line: src/utils/voiceRole.ts (the lesson screen picks the recording with the same rule).
 
+/** A line that plays another line's take in the same voice: role → text as the screen shows it → the recorded text.
+ *  The entry lists it in `also`, and audioFiles.ts / remoteAudioFiles.ts map both texts to the one file.
+ *  15 Dec 2026 (SES_KIMLIYI_AUDIT_3 §3): d7_c09's Söhbəti sırala row “Hellohowareyou! (çox sürətlə)” carries an
+ *  Azerbaijani note, so english() keeps it out; Lamir's fast take of “Hellohowareyou?” (d8_c09) is that line. */
+const SAME_TAKE = { boy: { 'Hellohowareyou! (çox sürətlə)': 'Hellohowareyou?' } };
+
 const entries = new Map();
 /** Every unit a line is used in (entries keep only 5 sources, so a unit's download list is built from this, not from them). */
 const unitsOf = new Map();
 function add(role, text, source) {
-  const t = shown(text);
+  const screen = shown(text);
+  const t = SAME_TAKE[role]?.[screen] ?? screen;
   if (!t || !english(t)) return;
   const base = sayNumbers(toSay(t)).replace(/\s+/g, ' ').trim();
   const say = SPOKEN[base] ?? base;
@@ -74,10 +92,11 @@ function add(role, text, source) {
   let e = entries.get(key);
   if (!e) {
     const id = `${role}_${crypto.createHash('sha1').update(key).digest('hex').slice(0, 10)}`;
-    e = { id, role, text: t, say, sources: [] };
+    e = { id, role, text: t, say: SPOKEN_ID[id] ?? say, sources: [] };
     entries.set(key, e);
   }
   if (e.sources.length < 5 && !e.sources.includes(source)) e.sources.push(source);
+  if (t !== screen && !e.also?.includes(screen)) (e.also ??= []).push(screen);
   const unit = +(/^a1_en_b(\d+)_/.exec(source)?.[1] ?? 0);
   if (unit) { if (!unitsOf.has(key)) unitsOf.set(key, new Set()); unitsOf.get(key).add(unit); }
 }
@@ -106,9 +125,11 @@ function learnCard(c, src) {
 // Tapping an option reads it only outside exams and listening tasks, and only when a word of it is in the glossary
 // (sayOption in DesignLesson.tsx).
 const sayable = o => o.split(/[^A-Za-z'’]+/).some(w => w && glossOf(w));
-function task(t, src, quiet) {
+function task(t, src, quiet, order) {
   const n = 'narrator';
   for (const l of voicedLines(t)) add(l.role, l.text, src);
+  // Canlı söhbət: the partner's “Sorry?” after a wrong pick, in the voice of each speaker of the chat (AUDIT_3 §7).
+  for (const l of liveReactLines(t, liveChatWrongReact(t, taskOriginOrder(t.id, designLessons, order)))) add(l.role, l.text, src);
   if (t.type === 'voice') {
     if (t.sample) add(n, t.sample, src);
     if (t.rule?.answers?.[0]) add(n, t.rule.answers[0], src);
@@ -131,8 +152,8 @@ for (const raw of designLessons) {
     const src = `${lesson.id}/${c.id}`;
     if (['intro', 'teach', 'word', 'explain'].includes(c.type)) { learnCard(c, src); continue; }
     const quiet = Boolean(lesson.exam || lesson.skillCheck);
-    task(c, src, quiet);
-    if (c.review) task({ ...c, ...c.review }, `${src}/review`, quiet);
+    task(c, src, quiet, lesson.order);
+    if (c.review) task({ ...c, ...c.review }, `${src}/review`, quiet, lesson.order);
   }
   for (const v of lesson.vocabulary || []) { add('narrator', v.word, `${lesson.id}/vocabulary`); add('narrator', v.example, `${lesson.id}/vocabulary`); }
 }
@@ -148,7 +169,7 @@ if (missing.length) { console.error(`Nümunəsi olmayan rol: ${missing.join(', '
 const byText = {};
 for (const e of list) {
   if (!fs.existsSync(path.join(AUDIO_DIR, `${e.id}.m4a`))) continue;
-  (byText[e.text] ??= []).push(e);
+  for (const t of [e.text, ...(e.also || [])]) (byText[t] ??= []).push(e);
 }
 const index = [
   '// Made by scripts/build-audio-manifest.cjs from audio/audio_manifest.json — do not edit by hand.',
@@ -160,7 +181,7 @@ const index = [
   '};',
   '',
 ].join('\n');
-const recorded = Object.values(byText).reduce((n, l) => n + l.length, 0);
+const recorded = list.filter(e => fs.existsSync(path.join(AUDIO_DIR, `${e.id}.m4a`))).length;
 
 // Remote recordings: where each file lies (unitN/<id>) and which files a unit's lessons need. A line shared by two units
 // is recorded once (in the folder of the unit voiced first), so a unit's list may point into another unit's folder.
@@ -171,7 +192,7 @@ const remoteByText = {};
 const remoteUnits = {};
 for (const e of list) {
   if (fs.existsSync(path.join(AUDIO_DIR, `${e.id}.m4a`)) || !remotePath[e.id]) continue;
-  (remoteByText[e.text] ??= []).push(e);
+  for (const t of [e.text, ...(e.also || [])]) (remoteByText[t] ??= []).push(e);
   for (const u of unitsOf.get(`${e.role}\n${e.text}`) ?? []) (remoteUnits[u] ??= new Set()).add(remotePath[e.id]);
 }
 const remoteIndex = [

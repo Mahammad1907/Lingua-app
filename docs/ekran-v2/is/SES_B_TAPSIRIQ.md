@@ -26,7 +26,7 @@ Patch tətbiq olunandan sonra yoxla: `grep -c friend_22d9c6da25 audio/audio_mani
 5. V2 (3 sətir; `tts-generate` yalnız `audio/audio_manifest.json`-u oxuyur, ona görə müvəqqəti əvəz edilir):
    - `cp docs/ekran-v2/is/ses_b_v2_manifest.json audio/audio_manifest.json`
    - `python3 scripts/tts-generate.py /tmp/ses_b_v2 --only $V2 --verify`
-   - `git checkout -- audio/audio_manifest.json` (**mütləq** geri qaytar)
+   - `git checkout -- audio/audio_manifest.json && git apply --include=audio/audio_manifest.json docs/ekran-v2/is/ses_b.patch` (**mütləq** geri qaytar; yalnız checkout patch-in manifest dəyişikliyini də silir — TTS sessiyası 15 dek tapdı)
    - `mkdir -p audio/v2-staging && AUDIO_TEMPO=1 AUDIO_OUT=audio/v2-staging python3 scripts/process-audio.py /tmp/ses_b_v2 --only $V2`
 6. ⚠ Sakit fayllar: process-audio “-17 LUFS-dən sakit” desə:
    - `python3 scripts/relevel-audio.py --below -17 --dry`, sonra `--dry` olmadan.

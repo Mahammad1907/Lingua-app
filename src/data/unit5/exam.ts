@@ -116,7 +116,7 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u5x_c10', number: 10, title: 'Nəzakətlə istə', why: 'Nəzakətlə istədin: Can I have a notebook, please?',
+      type: 'voice', id: 'u5x_c10', speaker: 'F', number: 10, title: 'Nəzakətlə istə', why: 'Nəzakətlə istədin: Can I have a notebook, please?',
       prompt: 'Dil kafesində dərs başlayır, sənin dəftərin yoxdur. {F:gen} iki dəftəri var.\n{F:abl} nəzakətlə bir dəftər istə.', audio: 'Hi!', reply: 'Sure. Here you go.',
       rule: said(String.raw`^(?:(?:hi|sorry|excuse\s+me|please|${NAMES})[,!.]?\s*){0,2}can\s+i\s+have\s+(?:a|the|your)\s+notebook(?:[,\s]+please)?(?:[,\s]+${NAMES})?\s*[?.!]?$`, 'Can I have a notebook, please?', 'Can I have your notebook, please?'),
       variants: [

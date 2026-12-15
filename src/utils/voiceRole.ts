@@ -11,12 +11,15 @@ export interface VoicedTask {
   type: string; prompt?: string; speaker?: 'mascot' | 'G' | 'B' | 'F'; audio?: string; reply?: string; replyBy?: 'G' | 'B' | 'F';
   heard?: { who: Who; name?: string; sub?: string };
   repeat?: unknown; answer?: string;
-  situation?: { replies?: { text: string }[] };
+  situation?: { who?: string; replies?: { text: string }[] };
   gap?: { speaker?: Who; before: string; after: string };
   dialog?: Line[];
-  chat?: { from: Who; lines: Line[]; reply?: string };
-  thread?: { from: Who; lines: Line[]; replies?: string[] };
-  rows?: { en: string; from?: Who | 'me' }[];
+  chat?: { partner?: string; from: Who; lines: Line[]; reply?: string };
+  thread?: { partner?: string; from: Who; lines: Line[]; replies?: string[] };
+  mode?: string; callReact?: { who: Who; text: string };
+  /** Match rows. “Söhbəti sırala / tamamla” (mode 'order'): en is only the turn number and az is the line; in the word
+   *  version (utils/orderGaps) az is the missing word and `line` is the sentence with “___”. In other modes en is the line. */
+  rows?: { en: string; az?: string; line?: string; from?: Who | 'me' }[];
 }
 
 /** The key a recording is found by: the text as the screen shows it, without “…” and extra spaces. */
@@ -26,13 +29,27 @@ export const audioKey = (text: string) => (text || '').replace(/…/g, '').repla
 export const spokenAudio = (raw?: string) => raw?.replace(/^(?:\{[A-Za-z:]+\}|[^\s:]*[əğıöüşçƏĞİÖÜŞÇ][^\s:]*):\s+/, '');
 
 /** Someone without a character: a man when the task says so, else a woman. */
-// Kept exactly as the recordings were made with (4 Dec 2026): changing it moves lines to another voice.
-const MALE = /\b(kişi|oğlan|ata|atası|qardaş|baba|əmi|dayı|müdir|aşpaz|sürücü|polis|ofisiant|satıcı oğlan|cənab|Mr\.?)\b/i;
+// 15 Dec 2026 (docs/ekran-v2/SES_KIMLIYI_AUDIT_3.md §2): Azerbaijani letters are letters (JS \b saw only a–z, so “qələmi”
+// matched “əmi” and “nömrə” “Mr”), and a man's word may carry its case / possessive ending (oğlanın, kişidir, sürücüsü,
+// müdirin) — but “əmin” (sure), “ofisiantka”, “sürücülük”, “müdiriyyət” and “Mrs” are not a man.
+const MALE = /(?<!\p{L})(?:(?:kişi|oğlan|ata|qardaş|baba|əmi(?!n(?:əm|sən|ik|siniz|dir)?(?!\p{L}))|dayı|müdir(?!iyy)|aşpaz|sürücü|polis|ofisiant|cənab)[ıiuüaəlrmnsdyz]*|mr\.?)(?!\p{L})/iu;
 const ROLE_OF: Record<string, VoiceRole> = { G: 'girl', B: 'boy', F: 'friend' };
 
 /** The partner of a task with a `speaker` (legacy 'mascot' = the friend, 28 Nov 2026). */
 export const partnerOf = (task: { speaker?: 'mascot' | 'G' | 'B' | 'F' }): Who | undefined =>
   task.speaker === 'mascot' ? 'F' : task.speaker;
+
+/** What the man/woman rule reads (one helper for voicedLines, liveReactLines and the lesson screen; any card: a field
+ *  that is not there is simply absent): the speaker the task names (heard.name / heard.sub, situation.who, the chat /
+ *  thread partner), else the task line. A task line often names other people (“Şəkildə qardaşın var”), so the named
+ *  speaker wins (AGENTS 22). */
+export const genderContext = (task: object): string => {
+  const t = task as VoicedTask;
+  return (t.heard?.who === 'other' && (t.heard.name || t.heard.sub) ? `${t.heard.name ?? ''} ${t.heard.sub ?? ''}` : undefined)
+    ?? t.situation?.who
+    ?? (t.chat?.from === 'other' ? t.chat.partner : undefined) ?? (t.thread?.from === 'other' ? t.thread.partner : undefined)
+    ?? `${t.prompt || ''} ${t.heard?.sub || ''}`;
+};
 
 /** M is the friend inside a task: the mascot is the teacher and never a speaker there (28 Nov 2026). */
 export function roleOfWho(who: Who | 'me' | undefined, context: string): VoiceRole {
@@ -52,7 +69,7 @@ export function quoteOf(task: VoicedTask): { who: Who; text: string; heard: bool
 
 /** Every line of the task that a character (not the narrator) says, with its voice. */
 export function voicedLines(task: VoicedTask): { role: VoiceRole; text: string }[] {
-  const ctx = `${task.prompt || ''} ${task.heard?.name || ''} ${task.heard?.sub || ''}`;
+  const ctx = genderContext(task);
   const out: { role: VoiceRole; text: string }[] = [];
   const add = (role: VoiceRole, text?: string) => { if (text) out.push({ role, text }); };
   const quote = quoteOf(task);
@@ -72,8 +89,23 @@ export function voicedLines(task: VoicedTask): { role: VoiceRole; text: string }
   if (task.chat?.reply) add(roleOfWho(task.chat.from, ctx), task.chat.reply);
   for (const l of task.thread?.lines || []) add(roleOfWho(l.from, ctx), l.text);
   for (const r of task.thread?.replies || []) add(roleOfWho(task.thread!.from, ctx), r);
-  for (const r of task.rows || []) if (r.from && r.from !== 'me') add(roleOfWho(r.from, ctx), r.en);
+  // Söhbəti sırala / tamamla (SES_KIMLIYI_AUDIT_3 §3): the sentence, not the turn number. The word version puts its
+  // missing word back, so both versions give the same line and use the same recording.
+  const order = task.type === 'match' && task.mode === 'order';
+  for (const r of task.rows || []) if (r.from && r.from !== 'me') add(roleOfWho(r.from, ctx), order ? (r.line ? r.line.replace('___', () => r.az ?? '') : r.az) : r.en);
+  // Zəng: the caller's reaction after a right answer (“Oh, OK!”, AUDIT_3 §7).
+  if (task.type === 'choice' && task.callReact) add(roleOfWho(task.callReact.who, ctx), task.callReact.text);
   return out;
+}
+
+/** Canlı söhbət (match, mode 'reply'): the reaction to a wrong pick (`react` = liveChatWrongReact(…), “Sorry?”) is said
+ *  by the speaker of that turn, so it is needed in every voice of the chat (AUDIT_3 §7). Not in voicedLines: one text
+ *  said by several people would make roleForText pick the first; the screen passes the turn's voice (LiveChat onSayReact). */
+export function liveReactLines(task: VoicedTask, react: string | undefined): { role: VoiceRole; text: string }[] {
+  if (!react || task.type !== 'match' || task.mode !== 'reply') return [];
+  const ctx = genderContext(task);
+  const roles = new Set((task.rows || []).map(r => roleOfWho(r.from && r.from !== 'me' ? r.from : 'other', ctx)));
+  return [...roles].map(role => ({ role, text: react }));
 }
 
 /** The voice of a line the screen is about to play: its speaker in this task, else the narrator.

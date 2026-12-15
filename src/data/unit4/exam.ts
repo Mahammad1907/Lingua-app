@@ -78,7 +78,7 @@ export const exam: DesignLesson = {
     {
       type: 'match', mode: 'reply', id: 'u4x_c08', number: 8, title: 'Cavab cütü', why: 'Hər suala uyğun qısa cavabı tapdın.',
       prompt: 'Ailə yeməyində {f} sənə suallar verir.\nSuala toxun, sonra onun cavabını seç.',
-      rows: [{ en: 'Do you have a son?', az: "No, I don't.", from: 'other' }, { en: 'Is she your wife?', az: 'Yes, she is.', from: 'G' }, { en: 'How old is he?', az: "He's ten.", from: 'B' }],
+      rows: [{ en: 'Do you have a son?', az: "No, I don't.", from: 'F' }, { en: 'Is she your wife?', az: 'Yes, she is.', from: 'G' }, { en: 'How old is he?', az: "He's ten.", from: 'B' }],
       extra: ['Yes, I am.'],
       variants: [other('Bir sualın cavabı yerində deyil.', ex("Do you have a son? — No, I don't.; Is she your wife? — Yes, she is.; How old is he? — He's ten.", 'Do ilə suala do ilə, Is she ilə suala she is ilə, yaş sualına yaşla cavab verilir.', "Do you have a son? — No, I don't.; How old is he? — He's ten.", 'Is she your wife? — Yes, she is.'))],
     },
@@ -134,7 +134,7 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'profile', id: 'u4x_profile', number: 13, title: 'Profil kartı', why: "brother — qardaş; thirty-four — 34; a doctor — həkim.",
+      type: 'profile', id: 'u4x_profile', heard: { who: 'F' }, number: 13, title: 'Profil kartı', why: "brother — qardaş; thirty-four — 34; a doctor — həkim.",
       prompt: 'Video zəngdə {f} albomdakı bir kişini göstərir.\nDinlə və kartı doldur.', audio: "This is my brother. He's thirty-four. He's a doctor.",
       rows: [{ id: 'who', label: 'Kim', options: ['father', 'son', 'brother'], answer: 'brother' }, { id: 'age', label: 'Yaş', number: true, answer: '34' },
         { id: 'job', label: 'Peşə', options: ['doctor', 'student', 'engineer'], answer: 'doctor' }],
@@ -164,7 +164,7 @@ export const exam: DesignLesson = {
     {
       type: 'match', id: 'u4x_c14', number: 15, title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.',
       prompt: '{F} ailə albomundakı yazıları oxuyur.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: 'My parents are in London.', az: 'Valideynlərim Londondadır.', from: 'other' }, { en: 'This is my son.', az: 'Bu mənim oğlumdur.', from: 'G' }, { en: "I don't have a brother.", az: 'Mənim qardaşım yoxdur.', from: 'B' }],
+      rows: [{ en: 'My parents are in London.', az: 'Valideynlərim Londondadır.', from: 'F' }, { en: 'This is my son.', az: 'Bu mənim oğlumdur.', from: 'G' }, { en: "I don't have a brother.", az: 'Mənim qardaşım yoxdur.', from: 'B' }],
       extra: ['Bu mənim qızımdır.'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex("My parents are in London. — Valideynlərim Londondadır.; This is my son. — Bu mənim oğlumdur.; I don't have a brother. — Mənim qardaşım yoxdur.", 'parents — valideynlər, son — oğul, I don’t have — yoxdur.', "This is my son. — oğul; This is my daughter. — qız.", 'I have a sister.'))],
     },

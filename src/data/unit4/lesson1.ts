@@ -56,7 +56,7 @@ export const lesson1: DesignLesson = {
       example: 'Hello! This is Tom.', exampleAz: 'Salam! Bu Tomdur.',
     },
     {
-      type: 'choice', id: 'u4d1_c03', number: 3, title: 'Dinlə və anla', why: 'This is + ad başqasını təqdim edir.', hint: 'İlk iki sözə qulaq as: danışan özündən, yoxsa başqasından danışır?',
+      type: 'choice', id: 'u4d1_c03', heard: { who: 'F' }, number: 3, title: 'Dinlə və anla', why: 'This is + ad başqasını təqdim edir.', hint: 'İlk iki sözə qulaq as: danışan özündən, yoxsa başqasından danışır?',
       prompt: '{F:gen} qapısındasan. O, yanındakı adamı sənə göstərir.\nO nə edir?', audio: 'Hi! This is Anna.',
       options: ['Yanındakı adamı təqdim edir.', 'Özünü təqdim edir.', 'Adını soruşur.'], answer: 'Yanındakı adamı təqdim edir.',
       variants: [
@@ -64,6 +64,7 @@ export const lesson1: DesignLesson = {
         pick('Adını soruşur.', 'Səsdə ad soruşan sual yoxdur.', ex('Yanındakı adamı təqdim edir.', 'Ad soruşanda “What’s your name?” deyilir; burada This is var.', "What's your name? — ad soruşur; This is Anna. — təqdim edir.", 'Hi! This is Anna.')),
       ],
       review: {
+        heard: undefined,
         title: 'Dinlə və anla', why: 'This is + ad başqasını təqdim edir.', hint: 'Hello-dan sonrakı iki sözə qulaq as: danışan kimdən danışır?',
         prompt: 'Kafedə dostun yanındakı qadını sənə göstərir.\nO nə edir?', audio: 'Hello! This is Emma.',
         options: ['Adını soruşur.', 'Özünü təqdim edir.', 'Yanındakı qadını təqdim edir.'], answer: 'Yanındakı qadını təqdim edir.',
@@ -127,7 +128,7 @@ export const lesson1: DesignLesson = {
     {
       type: 'write', id: 'u4d1_c07', number: 7, title: 'Mesaj yaz', why: 'This is my friend. — dostunu təqdim etdin.', hint: 'Təqdim cümləsi bu dərsin ilk söz kartındakı kimi başlayır.',
       prompt: 'Qrupa öz dostunu əlavə etdin.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
-      chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'Hi!' }] },
+      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Hi!' }] },
       tiles: ['This', 'is', 'my', 'friend', '.', 'are', "I'm"], rule: exact('This is my friend.'),
       variants: [
         ...thisMistakes('This is my friend.', 'This is my friend.'),
@@ -196,7 +197,7 @@ export const lesson1_2: DesignLesson = {
       example: "Who's this? — This is my friend.", exampleAz: 'Bu kimdir? — Bu mənim dostumdur.',
     },
     {
-      type: 'voice', id: 'u4d1_c09', number: 9, title: 'Səslə soruş', why: 'Kim olduğunu soruşdun: Who’s this?', hint: 'Albomdakı adamı göstərib soruş — sual sözü cümlənin əvvəlində gəlir.',
+      type: 'voice', id: 'u4d1_c09', replyBy: 'F', number: 9, title: 'Səslə soruş', why: 'Kim olduğunu soruşdun: Who’s this?', hint: 'Albomdakı adamı göstərib soruş — sual sözü cümlənin əvvəlində gəlir.',
       prompt: '{F:gen} ailə albomunda tanımadığın bir adam var.\n{F:abl} kim olduğunu soruş.', reply: 'This is my friend.',
       rule: said(WHOS_THIS, "Who's this?"),
       variants: [...askMistakes, other("Who's this?", ex("Who's this?", 'Kim olduğunu soruşanda Who’s this? deyilir.', "Who's this? — sual; This is my friend. — cavab.", "Who's this? — This is my friend."))],
@@ -228,7 +229,7 @@ export const lesson1_2: DesignLesson = {
       example: 'Hello! Welcome!', exampleAz: 'Salam! Xoş gəldin!',
     },
     {
-      type: 'choice', id: 'u4d1_c17', number: 12, title: 'Dinlə və anla', why: 'Welcome! — qonağı qarşılayır.', hint: 'Salamdan sonrakı sözə qulaq as.',
+      type: 'choice', id: 'u4d1_c17', heard: { who: 'F' }, number: 12, title: 'Dinlə və anla', why: 'Welcome! — qonağı qarşılayır.', hint: 'Salamdan sonrakı sözə qulaq as.',
       prompt: '{F:gen} evinə ilk dəfə gəlirsən. O, qapını açır.\nO nə deyir?', audio: 'Hello! Welcome!',
       options: ['Səni qarşılayır.', 'Sənə təşəkkür edir.', 'Səninlə sağollaşır.'], answer: 'Səni qarşılayır.',
       variants: [
@@ -236,6 +237,7 @@ export const lesson1_2: DesignLesson = {
         pick('Səninlə sağollaşır.', 'Səsdə Goodbye yoxdur.', ex('Səni qarşılayır.', 'Sağollaşanda Goodbye deyilir; qonaq gələndə Welcome!', 'Welcome! — qonaq gəlir; Goodbye! — qonaq gedir.', 'Hello! Welcome!')),
       ],
       review: {
+        heard: undefined,
         title: 'Dinlə və anla', why: 'Welcome! — qonağı qarşılayır.', hint: 'Salamdan sonrakı sözə qulaq as.',
         prompt: 'Yeni işdə ilk günündür. İş yoldaşın səni ofisin qapısında görür.\nO nə deyir?', audio: 'Hi! Welcome!',
         options: ['Səninlə sağollaşır.', 'Səni qarşılayır.', 'Sənə təşəkkür edir.'], answer: 'Səni qarşılayır.',
@@ -274,10 +276,12 @@ export const lesson1_2: DesignLesson = {
     {
       type: 'match', mode: 'order', id: 'u4d1_c14', number: 14, title: 'Söhbəti sırala', why: 'Qarşılama, təqdim, ad sualı və cavab düz sıradadır.', hint: 'Əvvəl qapıda salamlaşırlar; ad sualından sonra cavab gəlir.',
       prompt: '{G:gen} qapısı. {B} dostu ilə gəlir.\nBalonlara toxun, söhbəti sıraya düz.',
+      heard: { who: 'other', name: 'Tom', sub: 'kişi' },
       rows: [{ en: '1', az: 'Hello! Welcome!', from: 'G' }, { en: '2', az: 'Thank you! This is my friend.', from: 'B' }, { en: '3', az: "Hi! What's your name?", from: 'G' }, { en: '4', az: "I'm Tom. Nice to meet you!", from: 'other' }],
       extra: [],
       variants: [other('Söhbətin sırası düz deyil.', ex("Hello! Welcome! → Thank you! This is my friend. → Hi! What's your name? → I'm Tom. Nice to meet you!", 'Əvvəl qarşılama, sonra təqdim, sonra ad sualı və cavab.', "Hello! Welcome! — qarşılama; What's your name? — ad.", 'Hello! Welcome!'))],
       review: {
+        heard: undefined,
         title: 'Söhbəti sırala', why: 'Qarşılama, təqdim, ad sualı və cavab düz sıradadır.', hint: 'Əvvəl qapıda salamlaşırlar; ad sualından sonra cavab gəlir.',
         prompt: 'Ofisin girişi. {G} dostu ilə gəlir.\nBalonlara toxun, söhbəti sıraya düz.',
         rows: [{ en: '1', az: 'Hi! Welcome!', from: 'B' }, { en: '2', az: 'Thanks! This is my friend.', from: 'G' }, { en: '3', az: "Hello! What's your name?", from: 'B' }, { en: '4', az: "I'm Anna. Nice to meet you!", from: 'other' }],

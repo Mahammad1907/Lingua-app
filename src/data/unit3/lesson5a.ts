@@ -36,7 +36,7 @@ export const lesson5a: DesignLesson = {
       example: 'He is fine, thanks.', exampleAz: 'O yaxşıdır, sağ ol.',
     },
     {
-      type: 'choice', id: 'u3d5a_c03', number: 3, title: 'Dinlə və seç', why: '“he” — kişi haqqında.', hint: 'Cümlənin birinci sözünə qulaq as.',
+      type: 'choice', id: 'u3d5a_c03', heard: { who: 'G' }, number: 3, title: 'Dinlə və seç', why: '“he” — kişi haqqında.', hint: 'Cümlənin birinci sözünə qulaq as.',
       prompt: 'Qız video zəngdədir, ekranda bir kişi və bir qadın görünür.\nQız kim haqqında danışır?', audio: 'He is OK.', callKind: 'video',
       options: ['Kişi haqqında', 'Qadın haqqında', 'Özü haqqında'], answer: 'Kişi haqqında',
       variants: [
@@ -44,6 +44,7 @@ export const lesson5a: DesignLesson = {
         pick('Özü haqqında', 'Özü haqqında “I” deyərdi.', ex('Kişi haqqında', 'Səsdə “I” yox, “he” var.', 'He is OK. — o (kişi); I am OK. — mən.', 'He is fine, thanks.')),
       ],
       review: {
+        heard: undefined,
         title: 'Dinlə və seç', why: '“she” — qadın haqqında.', hint: 'Cümlənin birinci sözünə qulaq as.',
         prompt: 'Qatarda oğlan telefonla danışır, yanında yaşlı bir qadın oturub.\nOğlan kim haqqında danışır?', audio: 'She is not great.', callKind: undefined,
         options: ['Özü haqqında', 'Bir kişi haqqında', 'Bir qadın haqqında'], answer: 'Bir qadın haqqında',

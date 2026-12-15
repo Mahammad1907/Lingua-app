@@ -34,6 +34,8 @@ export interface LiveChatProps {
   finished: boolean;
   onPick: (option: string) => void;
   onSay?: (text: string) => void;
+  /** The reaction to a wrong pick (“Sorry?”), in the voice of the turn's partner `who` (AUDIT_3 §7). */
+  onSayReact?: (text: string, who: Who) => void;
   onWord?: (word: string) => void;
 }
 
@@ -47,6 +49,7 @@ export function LiveChat({
   finished,
   onPick,
   onSay,
+  onSayReact,
   onWord,
 }: LiveChatProps) {
   const dense = useContext(DenseFit);
@@ -172,12 +175,12 @@ export function LiveChat({
                     <View style={s.inCol}>
                       <View style={[s.inBubble, s.inBubbleCompact, s.reactBubble]}>
                         <Text style={[s.bubbleText, s.bubbleTextCompact]}>{wrongReact}</Text>
-                        {onSay ? (
+                        {onSayReact ? (
                           <SoundButton
                             soft
                             size={24}
                             label={`Dinlə: ${wrongReact}`}
-                            onPress={() => onSay(wrongReact)}
+                            onPress={() => onSayReact(wrongReact, who)}
                           />
                         ) : null}
                       </View>

@@ -6,21 +6,25 @@
 //   node scripts/check-voice-identity.cjs            — the check
 //   node scripts/check-voice-identity.cjs --list     — print every current problem (also the listed ones)
 // Rules:
-//   named   — the task names İlora, Lamir or Tessa, but a line of the task is in a stranger's voice: write
-//             `speaker` / `heard.who` / `replyBy` / `from` so the line gets that character's voice.
-//   gender  — the man/woman rule for a stranger (voiceRole.ts MALE) gives another answer than the same rule with
-//             Azerbaijani letters read as letters (“qələmi” is not “əmi”, “sürücü” is a man). Say who speaks
-//             (heard.name) or reword; MALE itself changes only together with new recordings.
+//   named   — the task (its line, heard.name, or the chat / thread partner) names İlora, Lamir or Tessa, but a line of
+//             the task is in a stranger's voice: write `speaker` / `heard.who` / `replyBy` / `from` so the line gets that
+//             character's voice.
+//   gender  — a stranger's man/woman voice is read from the task line (no heard.name / situation.who / partner says who
+//             speaks: voiceRole.ts genderContext), and that line names a relative (ata, qardaş, baba, əmi, dayı + ending).
+//             The relative is someone in a photo, not the speaker, but MALE would read him as the speaker. Say who
+//             speaks: heard: { who: 'other', name: '…' } (15 Dec 2026; MALE now reads Azerbaijani letters and endings).
 //   two     — the same text is said by two different people in one task (the screen plays the first one's voice).
 //   own     — a line the screen plays in a character's voice (dialog, chat, call, voice task, Söhbəti sırala /
-//             tamamla rows, live chat “Sorry?”, call reaction) has no recording in that character's voice, in a unit
-//             that is already recorded. Record it (docs/SESLENDIRME.md).
+//             tamamla rows, live chat “Sorry?” (liveReactLines), call reaction) has no recording in that character's
+//             voice, in a unit that is already recorded. Record it (docs/SESLENDIRME.md).
 // Code guards (fixed 15 Dec 2026, must stay fixed — they fail at once, there is no list for them):
 //   audioFor — lessonAudio.audioFor plays the line's own voice, else the narrator, else nothing (expo-speech): never
 //              another character's recording (before, Tessa's “OK!” played a strange woman until Bölmə 5 was downloaded).
 //   who reads — answer options, word tiles, samples, answers, rule cards and the learner's own messages are read by the
 //              narrator (sayN / speak(…, 'narrator')); every call that uses the speaker's voice is in SPEAKER_CALLS /
-//              SAY_USES; “Sözü tamamla” options are silent in exams. A character's voice on the right option gave it away.
+//              SAY_USES; “Sözü tamamla” options and “Söhbəti sırala” chips are silent in exams. A character's voice on the
+//              right option gave it away. Söhbəti sırala / tamamla: chips by the narrator, the speaker's voice only after
+//              Yoxla; live chat “Sorry?” in the voice of the turn's partner.
 const fs = require('node:fs');
 const path = require('node:path');
 const ts = require('typescript');
@@ -56,7 +60,12 @@ Module._load = function load(request, parent, isMain) {
 };
 const { designLessons } = require('../src/data/designLessons.ts');
 const { resolveLesson, isTask, reviewTask } = require('../src/utils/designLesson.ts');
-const { voicedLines, roleForText, roleOfWho, audioKey } = require('../src/utils/voiceRole.ts');
+const { voicedLines, liveReactLines, genderContext, roleOfWho, audioKey } = require('../src/utils/voiceRole.ts');
+// The man/woman word rule (MALE in voiceRole.ts) on its own — the `own` rule only notices a slip in units already recorded.
+for (const w of ['oğlanın', 'kişidir', 'Albomdakı kişi həkimdir', 'sürücüsü', 'müdirin', 'atası', 'qardaşım', 'Mr. Smith', 'polisdir', 'cənab'])
+  assert.equal(roleOfWho('other', w), 'strangerM', `MALE: “${w}” is a man`);
+for (const w of ['qələmi', 'nömrə', 'əmin', 'əminəm', 'Mrs. Smith', 'ofisiantka', 'sürücülük', 'müdiriyyət', 'qız', 'qadındır', 'Yeni tanış'])
+  assert.equal(roleOfWho('other', w), 'strangerF', `MALE: “${w}” is not a man`);
 const { AUDIO_FILES } = require('../src/data/audioFiles.ts');
 const { REMOTE_AUDIO_FILES, REMOTE_AUDIO_UNITS } = require('../src/data/remoteAudioFiles.ts');
 const { liveChatWrongReact, taskOriginOrder } = require('../src/utils/liveChat.ts');
@@ -98,6 +107,7 @@ const SPEAKER_CALLS = [
   'speak(audio, 0.85, listeningTask)', 'speak(audio, 0.85, listeningTask)', 'speak(audio, 0.85, listeningTask)', 'speak(audio, 0.85, listeningTask)',
   'speak(bubbleText, 0.85)',
   "speak(t.replace(/…/g, ''), 0.85, false, listeningTask && t === audio ? undefined : 'narrator')", // the heard recording again, else the narrator
+  'speak(t, 0.85, false, roleOfWho(who, genderContext(task)))', // sayAs: live chat “Sorry?” in the voice of the turn's partner
 ].sort();
 const SAY_USES = ['say(task.callReact!.text) in <SoundButton>', 'say(l.text) in <SayBubble>', '<LiveChat onSay={say}>', '<MatchBoard onSay={say}>',
   '<ChatThread onSay={say}>', '<SituationTalk onSay={say}>'].sort();
@@ -147,19 +157,26 @@ assert.ok(/reactTimer\.current = setTimeout\(\(\) => speak\(reply\), 350\)/.test
 const TS = fs.readFileSync(path.join(ROOT, 'src/components/design/TaskScreens.tsx'), 'utf8');
 assert.ok(/onPress=\{\(\) => onSayMine\(mine\)\}/.test(TS) && !/onPress=\{\(\) => onSay\(mine\)\}/.test(TS), 'ChatThread: öyrənənin öz mesajı partnyorun səsi ilə oxunur — onSayMine');
 assert.ok(/<ChatTimeline[\s\S]{0,400}?onSay=\{sayN\}/.test(DL), 'ChatTimeline: öyrənənin öz mesajları diktorla (sayN) oxunmalıdır');
+// Söhbəti sırala / tamamla (15 Dec 2026, SES_KIMLIYI_AUDIT_3 §3): the speaker's voice on a chip or a ▶ before Yoxla would
+// give the order (or the right word) away — chips by the narrator (silent in exams), the speaker's voice only after Yoxla.
+assert.ok(/<MatchBoard[^\n]*\n[^\n]*onSayN=\{lesson\.exam \|\| lesson\.skillCheck \? undefined : sayN\}/.test(DL), 'DesignLesson: “Söhbəti sırala” çipləri diktorla (onSayN={… sayN}) və imtahanda səssiz olmalıdır');
+assert.ok(/onPress=\{\(\) => \{ onSayN\?\.\(t\.replace\(\/\\s\*\\\(\[\^\)\]\*\\\)\/g, ''\)\); onPlace\(t\); \}\}/.test(TS) && !/onSay\?\.\(t\); onPlace\(t\)/.test(TS), 'OrderBoard: çip (cavab variantı) diktorla oxunmalıdır — onSayN, mötərizədəki Azərbaycanca qeyd oxunmur (d7_c09)');
+assert.ok(/onPress=\{\(\) => \(disabled \? onSay\?\.\(value\) : onActive\(r\.en\)\)\}/.test(TS), 'OrderBoard: yerləşən sətir danışanın səsi ilə yalnız Yoxla-dan sonra oxunur');
+assert.ok(/\{onSay && value && disabled \? <SoundButton/.test(TS) && !/\{onSay && value \? <SoundButton/.test(TS), 'GapBoard: ▶ yalnız Yoxla-dan sonra (əvvəl düz söz personajın, səhv söz robotun səsi idi)');
+// Live chat “Sorry?” (AUDIT_3 §7): in the voice of the turn's partner, not looked up by text (a chat has several partners).
+const LCS = fs.readFileSync(path.join(ROOT, 'src/components/design/LiveChat.tsx'), 'utf8');
+assert.ok(/<LiveChat\b[\s\S]{0,400}?onSayReact=\{sayAs\}/.test(DL) && /onPress=\{\(\) => onSayReact\(wrongReact, who\)\}/.test(LCS) && !/onSay\(wrongReact\)/.test(LCS),
+  'LiveChat: “Sorry?” növbənin partnyorunun səsi ilə oxunmalıdır (onSayReact={sayAs}, who) — AUDIT_3 §7');
 
 const KNOWN_FILE = path.join(__dirname, 'lib', 'voice-identity-known.json');
 const STRANGER = new Set(['strangerF', 'strangerM']);
 const spoken = text => /[A-Za-z]/.test(text || '');
 // A main character named in the task text: the name with any case ending, or a {G|B|F[:case]} name slot.
 const NAMED = [['G', /(?<!\p{L})(İlora|Ilora)/u, /\{G(?::\w+)?\}/], ['B', /(?<!\p{L})Lamir/u, /\{B(?::\w+)?\}/], ['F', /(?<!\p{L})Tessa/u, /\{F(?::\w+)?\}/]];
-// voiceRole.ts MALE with Azerbaijani letters counted as letters: JS \b sees only a–z, so “qələmi” matched “əmi” and
-// “nömrə” matched “Mr”, while “sürücü”, “dayı”, “qardaş” never matched. Same words, same whole-word rule, only the
-// letter test is fixed, so a difference is this bug and nothing else.
-const MALE_FIXED = /(?<!\p{L})(kişi|oğlan|ata|atası|qardaş|baba|əmi|dayı|müdir|aşpaz|sürücü|polis|ofisiant|satıcı oğlan|cənab|Mr\.?)(?!\p{L})/iu;
-const ctxOf = t => `${t.prompt || ''} ${t.heard?.name || ''} ${t.heard?.sub || ''}`;
-// The roleOfWho() decision for a stranger, with the fixed rule.
-const fixedStranger = ctx => (MALE_FIXED.test(ctx) ? 'strangerM' : 'strangerF');
+// Where the task names its people: the task line, heard.name / heard.sub, and the chat / thread partner.
+const namedText = t => [t.prompt, t.heard?.name, t.heard?.sub, t.chat?.partner, t.thread?.partner].filter(Boolean).join(' ');
+// A relative with any ending (atan, qardaşın, babası, əmisi, dayın): in a task line he is someone in a photo.
+const FAMILY = /(?<!\p{L})(ata|qardaş|baba|əmi|dayı)\p{L}*/iu;
 
 // Which recordings exist: built-in (AUDIO_FILES) and downloaded, per unit (REMOTE_AUDIO_UNITS lists what a unit fetches).
 const remoteIn = unit => new Set(REMOTE_AUDIO_UNITS[unit] || []);
@@ -173,21 +190,18 @@ function hasOwn(text, role, unit) {
   return remoteCache.get(unit).has(p) && fs.existsSync(path.join(ROOT, 'audio-remote', 'en', `${p}.m4a`)) ? 'remote' : '';
 }
 
-/** Lines the screen plays in a character's voice: voicedLines without the fields the screen only shows
- *  (chat.reply, thread lines and replies), without the gap sentence (read by expo-speech after the answer), and with the
- *  sentences of Söhbəti sırala / tamamla (rows[].az; rows[].en there is the turn number). */
+/** Lines the screen plays in a character's voice: voicedLines (call reaction included) without the fields the screen
+ *  only shows (chat.reply, thread lines and replies), without the gap sentence (read by expo-speech after the answer),
+ *  with the sentences of Söhbəti sırala / tamamla labelled 'order row', and the live chat “Sorry?” of each partner.
+ *  The thread stays with its partner and no lines, so the man/woman rule reads the same context as the screen. */
 function playedLines(t, lessonOrder) {
-  const shown = { ...t, gap: undefined, thread: undefined, chat: t.chat && { ...t.chat, reply: undefined } };
+  const shown = { ...t, gap: undefined, thread: t.thread && { ...t.thread, lines: [], replies: [] }, chat: t.chat && { ...t.chat, reply: undefined } };
   const order = t.type === 'match' && t.mode === 'order';
   if (order) shown.rows = undefined;
   const out = voicedLines(shown).map(l => ({ ...l, field: 'line' }));
-  const ctx = ctxOf(t);
-  if (order) for (const r of t.rows || []) if (r.from && r.from !== 'me') out.push({ role: roleOfWho(r.from, ctx), text: r.az, field: 'order row' });
-  if (t.type === 'choice' && t.callReact?.text) out.push({ role: roleOfWho(t.callReact.who, ctx), text: t.callReact.text, field: 'callReact' });
-  if (t.type === 'match' && t.mode === 'reply') {
-    const react = liveChatWrongReact(t, taskOriginOrder(t.id, designLessons, lessonOrder));
-    if (react) for (const who of new Set((t.rows || []).map(r => (r.from && r.from !== 'me' ? r.from : 'other')))) out.push({ role: roleOfWho(who, ctx), text: react, field: 'wrongReact' });
-  }
+  const ctx = genderContext(t);
+  if (order) for (const r of t.rows || []) if (r.from && r.from !== 'me') out.push({ role: roleOfWho(r.from, ctx), text: r.line ? r.line.replace('___', () => r.az ?? '') : r.az, field: 'order row' });
+  for (const l of liveReactLines(t, liveChatWrongReact(t, taskOriginOrder(t.id, designLessons, lessonOrder)))) out.push({ ...l, field: 'wrongReact' });
   return out.filter(l => spoken(l.text));
 }
 
@@ -210,13 +224,14 @@ for (const raw of designLessons) {
 for (const { unit, t, lesson } of tasks) if (!recordedUnits.has(unit) && playedLines(t, lesson.order).some(l => hasOwn(l.text, l.role, unit))) recordedUnits.add(unit);
 
 for (const { lesson, unit, src, t } of tasks) {
-  const ctx = ctxOf(t);
+  const names = namedText(t);
   const all = voicedLines(t);
   // named
-  const named = NAMED.filter(([, name, slot]) => name.test(ctx) || slot.test(ctx)).map(([who]) => who);
+  const named = NAMED.filter(([, name, slot]) => name.test(names) || slot.test(names)).map(([who]) => who);
   if (named.length) for (const l of all) if (STRANGER.has(l.role) && spoken(l.text)) add('named', src, `${l.role}: ${audioKey(l.text)}`);
-  // gender: only lines whose stranger voice came from the man/woman rule
-  for (const l of all) if (STRANGER.has(l.role) && roleOfWho('other', ctx) === l.role && fixedStranger(ctx) !== l.role) add('gender', src, `${l.role}→${fixedStranger(ctx)}: ${audioKey(l.text)}`);
+  // gender: the man/woman rule reads the task line (nothing names the speaker) and the line names a relative
+  const fromLine = genderContext(t) === `${t.prompt || ''} ${t.heard?.sub || ''}`;
+  if (fromLine && FAMILY.test(t.prompt || '')) for (const l of all) if (STRANGER.has(l.role) && spoken(l.text)) add('gender', src, `${l.role}: ${audioKey(l.text)}`);
   // two
   const byKey = new Map();
   for (const l of all) { const k = audioKey(l.text); if (!byKey.has(k)) byKey.set(k, new Set()); byKey.get(k).add(l.role); }

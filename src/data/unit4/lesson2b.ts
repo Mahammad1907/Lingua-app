@@ -99,7 +99,7 @@ export const lesson2b: DesignLesson = {
     {
       type: 'write', id: 'u4d2b_c07', number: 7, title: 'Mesaj yaz', why: 'My grandfather is in Istanbul. — babanın harada olduğunu dedin.', hint: 'Əvvəl kimin babası olduğunu de, şəhər cümlənin sonunda gəlir.',
       prompt: 'Baban İstanbuldadır.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
-      chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'My grandmother is in London. And your grandfather?' }] },
+      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'My grandmother is in London. And your grandfather?' }] },
       tiles: ['My', 'grandfather', 'is', 'in', 'Istanbul', '.', 'are', 'from'], rule: exact('My grandfather is in Istanbul.'),
       variants: [...grandMistakes.map(v => JSON.parse(JSON.stringify(v).replace(/grandmother/g, 'grandfather').replace(/Nənə bir nəfərdir/g, 'Baba bir nəfərdir').replace(/Berlin/g, 'Istanbul'))), other('Sıra: My grandfather is in Istanbul.', ex('My grandfather is in Istanbul.', 'Əvvəl My grandfather, sonra is in və şəhər.', 'My grandfather is in Istanbul. — babam İstanbuldadır.', 'My mother is in Baku.'))],
       review: {
@@ -116,6 +116,7 @@ export const lesson2b: DesignLesson = {
       rule: own(PARENTS_IN, 'My parents are in Baku.'),
       variants: [...parentsMistakes, other('My parents are in + şəhər.', ex('My parents are in Baku.', 'Ata-ananı My parents ilə, harada olduqlarını are in və şəhərlə deyirsən.', 'My parents are in Baku. — Bakıdadırlar.', 'My mother is in Baku.'))],
       review: {
+        heard: { who: 'other', name: 'Qonşu' },
         replyBy: undefined, title: 'Səslə cavab', why: 'Ata-ananın harada olduğunu dedin: My parents are in + şəhər.', hint: 'Qonşuya da ata-ananı 2-ci hissədəki “ata-ana” söz kartı ilə de, şəhəri sona qoy.',
         prompt: 'Qonşu sənin ailən haqqında soruşur.\nDe: ata-anan Parisdədir.', reply: 'Nice!',
         rule: own(PARENTS_IN, 'My parents are in Paris.'),
@@ -178,11 +179,12 @@ export const lesson2b_2: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u4d2b_c17', number: 10, title: 'Səslə cavab', why: 'Oğlunu təqdim etdin: This is my son.', hint: 'Dərs 1-dəki təqdim cümləsi ilə de, sonda ailə sözünü qoy.',
+      type: 'voice', id: 'u4d2b_c17', speaker: 'F', number: 10, title: 'Səslə cavab', why: 'Oğlunu təqdim etdin: This is my son.', hint: 'Dərs 1-dəki təqdim cümləsi ilə de, sonda ailə sözünü qoy.',
       prompt: 'Telefonunda {f:dat} şəkil göstərirsən. Şəkildəki oğlan sənin oğlundur.\nCavab ver.', audio: "Who's this?", reply: 'Oh, nice!',
       rule: sayMy('son', 'he'),
       variants: [noMy('son', 'This is my son.'), other('This is my son.', ex('This is my son.', 'Ailə üzvünü This is my və ailə sözü ilə deyirsən.', 'This is my son. — oğul; This is my brother. — qardaş.', 'This is my son.'))],
       review: {
+        speaker: undefined,
         title: 'Səslə cavab', why: 'Qızını təqdim etdin: This is my daughter.', hint: 'Dərs 1-dəki təqdim cümləsi ilə de, sonda ailə sözünü qoy.',
         prompt: 'Qonşu evinizdəki şəklə baxıb soruşur. Şəkildəki qız sənin qızındır.\nCavab ver.', audio: "Who's this?", reply: 'Oh, nice!',
         rule: sayMy('daughter', 'she'),
@@ -190,7 +192,7 @@ export const lesson2b_2: DesignLesson = {
       },
     },
     {
-      type: 'drag', id: 'u4d2b_drag', number: 9, title: 'Söz sürüklə', why: 'grandfather — baba, son — oğul: hər sözü eşitdiyin adamın altına qoydun.', hint: 'Səsdə iki cümlə var: birinci cümlə birinci adam üçündür.',
+      type: 'drag', id: 'u4d2b_drag', heard: { who: 'F' }, number: 9, title: 'Söz sürüklə', why: 'grandfather — baba, son — oğul: hər sözü eşitdiyin adamın altına qoydun.', hint: 'Səsdə iki cümlə var: birinci cümlə birinci adam üçündür.',
       prompt: '{F} albomun ikinci səhifəsində iki şəkil göstərir.\nDinlə və hər adamın altına sözü qoy.', audio: 'This is my grandfather. This is my son.',
       people: [{ id: 'p1' }, { id: 'p2' }], chips: ['son', 'grandmother', 'grandfather'], answers: { p1: 'grandfather', p2: 'son' },
       variants: [
@@ -199,6 +201,7 @@ export const lesson2b_2: DesignLesson = {
         other('Sözlərin yeri dəyişib.', ex('1 — grandfather; 2 — son', 'Birinci deyilən söz birinci adamın, ikincisi ikinci adamın altına gedir.', 'grandfather — baba; son — oğul.', 'This is my son.')),
       ],
       review: {
+        heard: undefined,
         title: 'Söz sürüklə', why: 'grandmother — nənə, daughter — qız: hər sözü eşitdiyin adamın altına qoydun.', hint: 'Hər cümlənin son sözünü tut və o adamın altına qoy.',
         prompt: 'Qonşu telefonda iki şəkil göstərir.\nDinlə və hər adamın altına sözü qoy.', audio: 'This is my grandmother. This is my daughter.',
         people: [{ id: 'p1' }, { id: 'p2' }], chips: ['daughter', 'son', 'grandmother'], answers: { p1: 'grandmother', p2: 'daughter' },

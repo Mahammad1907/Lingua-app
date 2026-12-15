@@ -52,7 +52,7 @@ export const lesson5b: DesignLesson = {
       example: "Where's she from? — She's from Turkey.", exampleAz: 'O haradandır? — Türkiyədəndir.',
     },
     {
-      type: 'choice', id: 'u3d5b_c03', number: 3, title: 'Dinlə və seç', why: '“she” — qız haqqında soruşur.', hint: 'Where’s-dən sonrakı sözə qulaq as.',
+      type: 'choice', id: 'u3d5b_c03', heard: { who: 'other', name: 'Yeni tanış' }, number: 3, title: 'Dinlə və seç', why: '“she” — qız haqqında soruşur.', hint: 'Where’s-dən sonrakı sözə qulaq as.',
       prompt: 'Hostelin mətbəxində qız və oğlan oturub. Yeni tanış onlardan birini göstərib soruşur.\nNəyi soruşur?', audio: "Where's she from?",
       options: ['Oğlanın haradan olduğunu', 'Qızın haradan olduğunu', 'Sənin haradan olduğunu'], answer: 'Qızın haradan olduğunu',
       variants: [
@@ -60,6 +60,7 @@ export const lesson5b: DesignLesson = {
         pick('Sənin haradan olduğunu', 'Səndən soruşsaydı, “you” deyərdi.', ex('Qızın haradan olduğunu', 'Səsdə “you” yox, “she” var.', "Where's she from? — o (qız); Where are you from? — sən.", "Where's she from? — She's from Turkey.")),
       ],
       review: {
+        heard: undefined,
         title: 'Dinlə və seç', why: '“he” — kişi haqqında soruşur.', hint: 'Where’s-dən sonrakı sözə qulaq as.',
         prompt: 'Yol yoldaşın tanışların haqqında soruşur.\nNəyi soruşur?', audio: "Where's he from?",
         options: ['Sənin haradan olduğunu', 'Qadının haradan olduğunu', 'Kişinin haradan olduğunu'], answer: 'Kişinin haradan olduğunu',
@@ -70,11 +71,12 @@ export const lesson5b: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u3d5b_c04', number: 4, title: 'Soruş', why: 'Kişinin haradan olduğunu soruşdun.', hint: 'Dərs 1-dəki “haradan” sualını xatırla, amma indi kişi haqqındadır.',
+      type: 'voice', id: 'u3d5b_c04', replyBy: 'G', number: 4, title: 'Soruş', why: 'Kişinin haradan olduğunu soruşdun.', hint: 'Dərs 1-dəki “haradan” sualını xatırla, amma indi kişi haqqındadır.',
       prompt: 'Video zəngdə qız ekranda yeni bir kişi dostunu göstərir.\nOnun haradan olduğunu soruş.', reply: "He's from Georgia.",
       rule: askWhere('he'),
       variants: [wrongPerson("Where's he from?", 'he'), noIsInQuestion("Where's he from?"), other("Where's he from?", ex("Where's he from?", 'Kişi haqqında soruşursan: Where’s he from?', "Where's he from? — o (kişi); Where are you from? — sən.", "Where's he from? — He's from Georgia."))],
       review: {
+        replyBy: undefined,
         title: 'Soruş', why: 'Qadının haradan olduğunu soruşdun.', hint: 'Dərs 1-dəki “haradan” sualını xatırla, amma indi qadın haqqındadır.',
         prompt: 'Qatarda oğlanın yanında bir qadın oturub, sən onu tanımırsan.\nOğlandan qadının haradan olduğunu soruş.', reply: "She's from Iran.",
         rule: askWhere('she'),
@@ -90,6 +92,7 @@ export const lesson5b: DesignLesson = {
         pick('you', 'Səndən yox, qadın haqqında soruşur.', ex('she', 'Başqası haqqında soruşanda she və ya he gəlir.', "Where's she from? — o; Where are you from? — sən.", "Where's she from? — She's from Turkey.")),
       ],
       review: {
+        heard: { who: 'other', name: 'Yeni tanış' },
         title: 'Sözü tamamla', why: 'Kişi haqqında soruşanda he gəlir.', hint: 'Söhbət kişidən gedir, yoxsa qadından?',
         prompt: 'Dil klubunda yeni tanış qapıdan girən kişi haqqında soruşur.\nHansı söz çatmır?', gap: { speaker: 'other', before: "Where's", after: 'from?' },
         options: ['you', 'she', 'he'], answer: 'he',
@@ -221,6 +224,7 @@ export const lesson5b_2: DesignLesson = {
       rule: noShort('she', 'France'),
       variants: [wrongPerson("No, she isn't.", 'she'), shortNot("No, she isn't."), aboutSelf("No, she isn't."), other("No, she isn't.", ex("No, she isn't.", 'O, Almaniyadan deyil — qısa “xeyr” cavabı.', "Is she [millət]? — No, she isn't.; Is she [millət]? — Yes, she is.", "Is she from Iran? — No, she isn't."))],
       review: {
+        heard: { who: 'other', name: 'Yeni tanış' },
         title: 'Qısa cavab ver', why: 'Kişi haqqında qısa “xeyr” cavabı verdin.', hint: 'Sual kimin haqqındadır? Cavabda da o söz qayıdır.',
         prompt: 'Hostelin mətbəxində oğlanın otaq yoldaşı gürcüdür. Yeni tanış soruşur.\nQısa cavab ver.', audio: 'Is he Turkish?', reply: 'Oh, sorry!',
         rule: noShort('he', 'Georgia'),
@@ -256,6 +260,7 @@ export const lesson5b_2: DesignLesson = {
       extra: [],
       variants: [other('Söhbətin sırası düz deyil.', ex("Where's he from? → He's from Georgia. → Is he Georgian? → Yes, he is.", 'Sual, cavab, millətlə yoxlama, sonra qısa təsdiq.', "Is he Georgian? — sual; Yes, he is. — cavab.", "Where's he from? — He's from Georgia."))],
       review: {
+        heard: { who: 'other', name: 'Yol yoldaşı' },
         title: 'Söhbəti sırala', why: 'Yoxlama, “xeyr” cavabı, sual və cavab düz sıradadır.', hint: 'Əvvəl bəli/xeyr sualı gəlir; “xeyr”dən sonra nə soruşulur?',
         prompt: 'Qatar. Yol yoldaşı oğlandan onun tanışı olan qadını soruşur.\nBalonlara toxun, söhbəti sıraya düz.',
         rows: [{ en: '1', az: 'Is she from Russia?', from: 'other' }, { en: '2', az: "No, she isn't.", from: 'B' }, { en: '3', az: "Where's she from?", from: 'other' }, { en: '4', az: "She's from Georgia.", from: 'B' }],

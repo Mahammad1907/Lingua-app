@@ -57,7 +57,7 @@ export const lesson2a: DesignLesson = {
     {
       type: 'write', id: 'u4d2a_c05', number: 5, title: 'Mesaj yaz', why: 'This is my mother. — ananı təqdim etdin.', hint: 'Dərs 1-dəki təqdim cümləsi kimi qur, ailə sözü sonda gəlir.',
       prompt: 'Şəkildə anan var.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
-      chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: "Who's this?" }] },
+      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "Who's this?" }] },
       tiles: ['This', 'is', 'my', 'mother', '.', 'are', "I'm"], rule: exact('This is my mother.'),
       variants: [noMy('mother', 'This is my mother.'), other('Sıra: This is my mother.', ex('This is my mother.', 'Əvvəl This is, sonra my mother.', 'This is my mother. — ana; This is my friend. — dost.', 'This is my mother.'))],
       review: {
@@ -69,11 +69,12 @@ export const lesson2a: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u4d2a_c14', number: 6, title: 'Səslə cavab', why: 'Ananı təqdim etdin: This is my mother.', hint: 'Ananı Dərs 1-dəki təqdim cümləsi ilə göstər, sonda ailə sözünü de.',
+      type: 'voice', id: 'u4d2a_c14', speaker: 'F', number: 6, title: 'Səslə cavab', why: 'Ananı təqdim etdin: This is my mother.', hint: 'Ananı Dərs 1-dəki təqdim cümləsi ilə göstər, sonda ailə sözünü de.',
       prompt: 'Telefonunda {f:dat} şəkil göstərirsən. Şəkildəki qadın sənin anandır.\nCavab ver.', audio: "Who's this?", reply: 'Nice!',
       rule: sayMy('mother', 'she'),
       variants: [noMy('mother', 'This is my mother.'), otherMember('mother')],
       review: {
+        speaker: undefined,
         title: 'Səslə cavab', why: 'Ananı təqdim etdin: This is my mother.', hint: 'Qonşuya da ananı Dərs 1-dəki təqdim cümləsi ilə göstər.',
         prompt: 'Qonşu evinizdəki ailə şəklinə baxıb soruşur. Şəkildəki qadın sənin anandır.\nCavab ver.', audio: "Who's this?", reply: 'Oh, nice!',
         rule: sayMy('mother', 'she'),
@@ -138,7 +139,7 @@ export const lesson2a_2: DesignLesson = {
     {
       type: 'write', id: 'u4d2a_c16', number: 9, title: 'Mesaj yaz', why: 'This is my brother. — qardaşını təqdim etdin.', hint: 'Dərs 1-dəki təqdim cümləsi kimi qur, ailə sözü sonda gəlir.',
       prompt: 'Şəkildə qardaşın var.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
-      chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: "Who's this?" }] },
+      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "Who's this?" }] },
       tiles: ['This', 'is', 'my', 'brother', '.', 'mother', "I'm"], rule: exact('This is my brother.'),
       variants: [noMy('brother', 'This is my brother.'), other('Sıra: This is my brother.', ex('This is my brother.', 'Əvvəl This is, sonra my brother.', 'This is my brother. — qardaş; This is my mother. — ana.', 'This is my brother.'))],
       review: {
@@ -158,7 +159,7 @@ export const lesson2a_2: DesignLesson = {
       review: {
         title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'Cümlənin sonundakı ailə sözünə fikir ver.',
         prompt: 'Video zəngdə {f} yeni şəkillər göstərir.\nHər cümləni mənasına uyğun gətir.',
-        rows: [{ en: 'This is my brother.', az: 'Bu mənim qardaşımdır.', from: 'other' }, { en: 'This is my mother.', az: 'Bu mənim anamdır.', from: 'G' }, { en: 'This is my father.', az: 'Bu mənim atamdır.', from: 'B' }],
+        rows: [{ en: 'This is my brother.', az: 'Bu mənim qardaşımdır.', from: 'F' }, { en: 'This is my mother.', az: 'Bu mənim anamdır.', from: 'G' }, { en: 'This is my father.', az: 'Bu mənim atamdır.', from: 'B' }],
         extra: ['Bu mənim ailəmdir.'],
         variants: [other('Bir məna yerində deyil.', ex('This is my brother. — qardaşım; This is my mother. — anam; This is my father. — atam.', 'Cümlənin sonundakı söz kimin olduğunu göstərir: brother, mother, father.', 'This is my mother. — ana; This is my father. — ata.', 'This is my brother.'))],
       },

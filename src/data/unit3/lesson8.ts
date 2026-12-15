@@ -135,6 +135,7 @@ export const lesson8: DesignLesson = {
         pick('you', 'Qızın özündən yox, onun haqqında soruşur.', ex("Where's she from?", '“you” qarşıdakı adamdır; onun haqqında danışanda “she” gəlir.', "Where's she from? — o; Where are you from? — sən.", "Where's she from?")),
       ],
       review: {
+        heard: { who: 'other', name: 'Yeni tanış' },
         title: 'Sözü tamamla', why: 'Oğlan haqqında soruşanda “he” gəlir.', hint: 'Kim haqqında soruşur — qız, yoxsa oğlan?',
         prompt: 'Video zəngdə qız ekrandakı oğlanı göstərir.\nYeni tanış oğlanın haradan olduğunu soruşur. Hansı söz çatmır?', gap: { speaker: 'other', before: "Where's", after: 'from?' },
         options: ['she', 'you', 'he'], answer: 'he',
@@ -145,11 +146,12 @@ export const lesson8: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u3d8_c09', number: 9, title: 'Dostunu təqdim et', why: 'Oğlanı təqdim etdin: haradan olduğunu və millətini dedin.', hint: 'Oğlan haqqında danışırsan; iki qısa cümlə de.',
+      type: 'voice', id: 'u3d8_c09', heard: { who: 'other', name: 'Yeni tanış' }, number: 9, title: 'Dostunu təqdim et', why: 'Oğlanı təqdim etdin: haradan olduğunu və millətini dedin.', hint: 'Oğlan haqqında danışırsan; iki qısa cümlə de.',
       prompt: 'Yeni tanış oğlan haqqında soruşur. Oğlan Bakıdandır, azərbaycanlıdır.\nİki cümlə ilə de: haradandır və milləti nədir.', audio: "Where's he from?", reply: 'Nice!',
       rule: own(heFrom, "He's from Baku. He's Azerbaijani."),
       variants: [wrongHe, other("He's from [ölkə]. He's [millət]", ex("He's from Baku. He's Azerbaijani.", 'Əvvəl haradan olduğunu, sonra millətini de.', "He's from Baku. — haradan; He's Azerbaijani. — millət.", "He's from Baku. He's Azerbaijani."))],
       review: {
+        heard: undefined,
         title: 'Dostunu təqdim et', why: 'Qızı təqdim etdin: haradan olduğunu və millətini dedin.', hint: 'Qız haqqında danışırsan; iki qısa cümlə de.',
         prompt: 'Qatarda sərnişin qız haqqında soruşur. Qız Bakıdandır, azərbaycanlıdır.\nİki cümlə ilə de: haradandır və milləti nədir.', audio: "Where's she from?", reply: 'Really? Nice!',
         rule: own(sheFrom, "She's from Baku. She's Azerbaijani."),

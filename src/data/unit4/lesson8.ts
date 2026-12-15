@@ -87,13 +87,13 @@ export const lesson8: DesignLesson = {
     {
       type: 'match', id: 'u4d8_c06', number: 6, title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.',
       prompt: '{F} sənin şəkillərinin altındakı yazıları oxuyur.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: 'This is my grandmother.', az: 'Bu mənim nənəmdir.', from: 'other' }, { en: 'This is my grandfather.', az: 'Bu mənim babamdır.', from: 'G' }, { en: "He's a student.", az: 'O tələbədir.', from: 'B' }],
+      rows: [{ en: 'This is my grandmother.', az: 'Bu mənim nənəmdir.', from: 'F' }, { en: 'This is my grandfather.', az: 'Bu mənim babamdır.', from: 'G' }, { en: "He's a student.", az: 'O tələbədir.', from: 'B' }],
       extra: ['Bu mənim qızımdır.'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex("This is my grandmother. — Bu mənim nənəmdir.; This is my grandfather. — Bu mənim babamdır.; He's a student. — O tələbədir.", 'grandmother — nənə, grandfather — baba, a student — tələbə.', "This is my grandfather. — kim; He's a student. — iş.", 'This is my friend.'))],
       review: {
         title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.',
         prompt: '{F} növbəti şəkillərin altındakı yazıları oxuyur.\nHər cümləyə mənasını qoş.',
-        rows: [{ en: 'His name is Anar.', az: 'Onun adı Anardır.', from: 'other' }, { en: 'This is my mother.', az: 'Bu mənim anamdır.', from: 'G' }, { en: "She's an engineer.", az: 'O mühəndisdir.', from: 'B' }],
+        rows: [{ en: 'His name is Anar.', az: 'Onun adı Anardır.', from: 'F' }, { en: 'This is my mother.', az: 'Bu mənim anamdır.', from: 'G' }, { en: "She's an engineer.", az: 'O mühəndisdir.', from: 'B' }],
         extra: ['Bu mənim oğlumdur.'],
         variants: [other('Bir cümlənin mənası yerində deyil.', ex("His name is Anar. — Onun adı Anardır.; This is my mother. — Bu mənim anamdır.; She's an engineer. — O mühəndisdir.", 'name — ad, mother — ana, an engineer — mühəndis.', "This is my mother. — kim; She's an engineer. — iş.", 'This is my friend.'))],
       },
@@ -168,13 +168,13 @@ export const lesson8: DesignLesson = {
     {
       type: 'match', mode: 'reply', id: 'u4d8_c11', number: 11, title: 'Cavab cütü', why: 'Hər suala uyğun cavabı tapdın.',
       prompt: '{F} sənin şəkillərinə baxıb suallar verir.\nSuala toxun, sonra onun cavabını seç.',
-      rows: [{ en: "Who's he?", az: "He's my brother.", from: 'other' }, { en: 'Is this your mother?', az: 'Yes, it is.', from: 'G' }, { en: 'Do you have a daughter?', az: "No, I don't.", from: 'B' }],
+      rows: [{ en: "Who's he?", az: "He's my brother.", from: 'F' }, { en: 'Is this your mother?', az: 'Yes, it is.', from: 'G' }, { en: 'Do you have a daughter?', az: "No, I don't.", from: 'B' }],
       extra: ["She's a teacher."],
       variants: [other('Bir sualın cavabı yerində deyil.', ex("Who's he? — He's my brother.; Is this your mother? — Yes, it is.; Do you have a daughter? — No, I don't.", 'Kim sualına kim, Is this sualına it is, Do you sualına do ilə cavab verilir.', "Is this your mother? — Yes, it is.; Do you have a daughter? — No, I don't.", "Who's he? — He's my brother."))],
       review: {
         title: 'Cavab cütü', why: 'Hər suala uyğun cavabı tapdın.',
         prompt: '{F} növbəti şəkillər haqqında suallar verir.\nSuala toxun, sonra onun cavabını seç.',
-        rows: [{ en: 'How old is she?', az: "She's thirty.", from: 'other' }, { en: "What's his job?", az: "He's a doctor.", from: 'G' }, { en: 'Is this your father?', az: "No, it isn't.", from: 'B' }],
+        rows: [{ en: 'How old is she?', az: "She's thirty.", from: 'F' }, { en: "What's his job?", az: "He's a doctor.", from: 'G' }, { en: 'Is this your father?', az: "No, it isn't.", from: 'B' }],
         extra: ['His name is Anar.'],
         variants: [other('Bir sualın cavabı yerində deyil.', ex("How old is she? — She's thirty.; What's his job? — He's a doctor.; Is this your father? — No, it isn't.", 'Yaş sualına rəqəm, iş sualına peşə, Is this sualına it isn\'t ilə cavab verilir.', "What's his job? — He's a doctor.; Is this your father? — No, it isn't.", "How old is she? — She's thirty."))],
       },
@@ -239,6 +239,7 @@ export const lesson8: DesignLesson = {
         other("This is my sister. She's a doctor.", ex("This is my sister. She's a doctor.", 'Əvvəl kim olduğunu, sonra peşəsini de.', "This is my sister. — kim; She's a doctor. — peşə.", "This is my friend.")),
       ],
       review: {
+        heard: { who: 'other', name: 'Danışan' },
         title: 'Qardaşını təqdim et', why: 'Qardaşını təqdim etdin: kimdir və peşəsi.', hint: 'Əvvəl qardaşını təqdim et, sonra peşəsini de — engineer-in ilk səsinə diqqət et.',
         prompt: 'Şəkildəki oğlan qardaşındır, mühəndisdir.\nİki cümlə ilə təqdim et: kimdir və peşəsi.', audio: "Who's this?", reply: 'Oh, nice!',
         rule: own(String.raw`^(?:this\s+is|he(?:'s|\s+is))\s+my\s+brother\s*[.,!]?\s*(?:he'?s|he\s+is)\s+an\s+engineer\s*[.!]?$`, "This is my brother. He's an engineer.", "He's my brother. He's an engineer."),

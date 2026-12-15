@@ -197,11 +197,12 @@ export const lesson8: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u5d8_c08', number: 8, title: 'Nəzakətlə istə', why: 'Nəzakətlə istədin: Can I have a pen, please?', hint: 'Xahiş Can I have ilə başlayır; sonda please.',
+      type: 'voice', id: 'u5d8_c08', speaker: 'F', number: 8, title: 'Nəzakətlə istə', why: 'Nəzakətlə istədin: Can I have a pen, please?', hint: 'Xahiş Can I have ilə başlayır; sonda please.',
       prompt: 'Dərs başlayır, sənin qələmin yoxdur. {F:gen} iki qələmi var.\n{F:abl} nəzakətlə bir qələm istə.', audio: 'Hi!', reply: 'Sure. Here you go.',
       rule: said(canIHave('pen'), 'Can I have a pen, please?'),
       variants: [...askMistakes('Can I have a pen, please?', 'Can I have a pen, please? — Sure. Here you go.'), other('Can I have a pen, please?', ex('Can I have a pen, please?', 'Nəzakətli xahiş Can I have…? ilə olur.', 'Can I have a pen, please? — bir qələm olar?', 'Can I have a pen, please? — Sure. Here you go.'))],
       review: {
+        speaker: 'B',
         title: 'Nəzakətlə istə', why: 'Nəzakətlə istədin: Can I have a charger, please?', hint: 'Xahiş Can I have ilə başlayır; sonda please.',
         prompt: 'Telefonunun enerjisi bitir. {B:gen} şarj cihazı var.\n{B:abl} nəzakətlə şarj cihazı istə.', audio: 'Hello!', reply: 'Sure. Here you go.',
         rule: said(canIHave('charger'), 'Can I have a charger, please?', 'Can I have your charger, please?'),

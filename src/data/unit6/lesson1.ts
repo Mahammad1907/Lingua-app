@@ -83,7 +83,7 @@ export const lesson1: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u6d1_c02', number: 2, title: 'Səslə cavab', why: 'Qələm səndədir: Yes, I do. Here you go.', hint: 'Əvvəl “hə, məndədir” — Yes, I do. Sonra verəndə deyilən ifadə.',
+      type: 'voice', id: 'u6d1_c02', speaker: 'F', number: 2, title: 'Səslə cavab', why: 'Qələm səndədir: Yes, I do. Here you go.', hint: 'Əvvəl “hə, məndədir” — Yes, I do. Sonra verəndə deyilən ifadə.',
       prompt: '{F} {G:gen} qapısında səni görür. Dünən axşam yazmışdın ki, onun qələmi səndədir.\nCavab ver və qələmi ver.', audio: 'Hi! Do you have my pen?', reply: 'Thanks!',
       rule: said(GIVE_BACK, 'Yes, I do. Here you go.', 'Here you go.', 'Here you are.'),
       variants: [...giveMistakes('Qələm', 'Do you have my pen? — Yes, I do. Here you go.'), other('Yes, I do. Here you go.', ex('Yes, I do. Here you go.', 'Əşya səndədirsə, Yes, I do. deyib verirsən: Here you go.', 'Do you have my pen? — Yes, I do. Here you go.', 'Do you have my pen? — Yes, I do. Here you go.'))],

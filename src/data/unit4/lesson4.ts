@@ -54,6 +54,7 @@ export const lesson4: DesignLesson = {
         pick('my', '{F} öz bacısını yox, sənin bacını soruşur.', ex('your', 'my — “mənim”, your — “sənin”.', 'my sister — mənim bacım; your sister — sənin bacın.', 'Is she your sister?')),
       ],
       review: {
+        heard: { who: 'other', name: 'Yeni tanış' },
         title: 'Sözü tamamla', why: '“sənin atan” — your father.', hint: 'Ata kimindir — yeni tanış kimə sual verir?',
         prompt: 'Ailə yeməyində {b:gen} yanında yaşlı bir kişi oturub. Yeni tanış {b:abl} soruşur.\nHansı söz çatmır?', gap: { speaker: 'other', before: 'Is he', after: 'father?' },
         options: ['my', 'you', 'your'], answer: 'your',
@@ -112,7 +113,7 @@ export const lesson4: DesignLesson = {
     {
       type: 'match', mode: 'reply', id: 'u4d4_c07', number: 7, title: 'Cavab cütü', why: 'Hər suala uyğun qısa cavabı tapdın.', hint: 'Sualın ilk iki sözünə bax: cavabda hansı söz qayıdır?',
       prompt: 'Video zəngdə {f} sənə suallar verir.\nSuala toxun, sonra onun cavabını seç.',
-      rows: [{ en: 'Is this your brother?', az: 'Yes, it is.', from: 'other' }, { en: 'Are you from Baku?', az: 'Yes, I am.', from: 'G' }, { en: 'Is she Turkish?', az: 'Yes, she is.', from: 'B' }],
+      rows: [{ en: 'Is this your brother?', az: 'Yes, it is.', from: 'F' }, { en: 'Are you from Baku?', az: 'Yes, I am.', from: 'G' }, { en: 'Is she Turkish?', az: 'Yes, she is.', from: 'B' }],
       extra: ["No, I don't."],
       variants: [other('Bir cavab yerində deyil.', ex('Is this your brother? — Yes, it is.; Are you from Baku? — Yes, I am.; Is she Turkish? — Yes, she is.', 'Sualdakı söz cavabda qayıdır: this → it, you → I, she → she.', 'Is this your brother? — Yes, it is.; Are you from Baku? — Yes, I am.', 'Is this your sister? — Yes, it is.'))],
       review: {
@@ -129,6 +130,7 @@ export const lesson4: DesignLesson = {
       rule: said(String.raw`^yes\s*[.,!]?\s*(?:it|she)\s+is${END}(?:\s*(?:${SHE_IS}|this\s+is)\s+my\s+mother${END})?$`, 'Yes, it is.'),
       variants: [...YES_IT_MISTAKES('Yes, it is.'), other('Yes, it is.', ex('Yes, it is.', 'O, sənin anandır — qısa “bəli” cavabı: Yes, it is.', 'Is this your mother? — Yes, it is.', 'Is this your sister? — Yes, it is.'))],
       review: {
+        heard: { who: 'other', name: 'Yeni tanış' },
         speaker: undefined, title: 'Qısa cavab ver', why: 'Qısa “bəli” cavabı verdin: Yes, it is.', hint: 'Şəkildəki kişi sənin babandır — “bəli” cavabının sonunda is tam deyilir.',
         prompt: 'Ailə yeməyində yeni tanış divardakı şəklə baxıb soruşur. Şəkildəki kişi sənin babandır.\nQısa cavab ver.', audio: 'Is this your grandfather?', reply: 'Oh, nice!',
         rule: said(String.raw`^yes\s*[.,!]?\s*(?:it|he)\s+is${END}(?:\s*(?:${HE_IS}|this\s+is)\s+my\s+grandfather${END})?$`, 'Yes, it is.'),
@@ -179,6 +181,7 @@ export const lesson4_2: DesignLesson = {
       rule: said(noIt('she', 'friend'), "No, it isn't."),
       variants: [...NO_IT_MISTAKES("No, it isn't."), other("No, it isn't.", ex("No, it isn't.", 'O, sənin bacın deyil — qısa “xeyr” cavabı.', "Yes, it is. — bəli; No, it isn't. — xeyr.", "Is this your mother? — No, it isn't."))],
       review: {
+        heard: { who: 'other', name: 'Danışan' },
         speaker: undefined, title: 'Qısa cavab ver', why: "Qısa “xeyr” cavabı verdin: No, it isn't.", hint: 'Masadakı kişi sənin atan deyil — “xeyr” cavabının sonunu xatırla.',
         prompt: 'O kişi atan deyil, babandır.\nQısa cavab ver.', audio: 'Is this your father?', reply: 'Oh, sorry!',
         rule: said(noIt('he', 'grandfather'), "No, it isn't."),
@@ -233,7 +236,7 @@ export const lesson4_2: DesignLesson = {
         pick('Səni', 'Səni soruşsaydı, sualda you olardı.', ex('Ananı', 'Səsdə you yox, she var.', "Who's she? — o (qadın); What's your name? — sən.", "Who's she? — She's my sister.")),
       ],
       review: {
-        heard: undefined, title: 'Dinlə və seç', why: '“he” — kişini soruşur.', hint: 'Yeni tanışın sualındakı son sözə qulaq as: kişi, yoxsa qadın?',
+        heard: { who: 'other', name: 'Yeni tanış' }, title: 'Dinlə və seç', why: '“he” — kişini soruşur.', hint: 'Yeni tanışın sualındakı son sözə qulaq as: kişi, yoxsa qadın?',
         prompt: 'Ailə yeməyində yeni tanış divardakı şəklə baxır. Şəkildə nənən və baban var.\nO kimi soruşur?', audio: "Who's he?", callKind: undefined,
         options: ['Səni', 'Nənəni', 'Babanı'], answer: 'Babanı',
         variants: [

@@ -119,7 +119,7 @@ export const lesson6: DesignLesson = {
       example: 'Sure. Here you go.', exampleAz: 'Əlbəttə. Buyur.',
     },
     {
-      type: 'drag', id: 'u5d6_c08', number: 8, title: 'Kimə nə verir?', why: 'Birinci {B:dat} qələm, sonra {G:dat} kitab verir.', hint: 'İki cümlə eşidəcəksən: birinci cümlə {B:dat}, ikinci {G:dat} aiddir.',
+      type: 'drag', id: 'u5d6_c08', heard: { who: 'F' }, number: 8, title: 'Kimə nə verir?', why: 'Birinci {B:dat} qələm, sonra {G:dat} kitab verir.', hint: 'İki cümlə eşidəcəksən: birinci cümlə {B:dat}, ikinci {G:dat} aiddir.',
       prompt: '{F} çantasından əvvəl {B:dat}, sonra {G:dat} bir şey verir.\nDinlə və hər adamın altına sözü qoy.', audio: "Here you go. It's a pen. Here you go. It's a book.",
       people: [{ id: 'b', label: '{B}' }, { id: 'g', label: '{G}' }], chips: ['notebook', 'book', 'pen'], answers: { b: 'pen', g: 'book' },
       variants: [
@@ -128,6 +128,7 @@ export const lesson6: DesignLesson = {
         other('Sözlərin yeri dəyişib.', ex('{B} — pen; {G} — book', 'Birinci deyilən birinci adama, ikincisi ikinci adama verilir.', 'pen — qələm; book — kitab.', "Here you go. It's a pen.")),
       ],
       review: {
+        heard: { who: 'G' },
         title: 'Kimə nə verir?', why: 'Birinci {F:dat} fincan, sonra {B:dat} açar verir.', hint: 'İki cümlə eşidəcəksən: birinci cümlə {F:dat}, ikinci {B:dat} aiddir.',
         prompt: 'Ofisdə {G} əvvəl {F:dat}, sonra {B:dat} bir şey verir.\nDinlə və hər adamın altına sözü qoy.', audio: "Here you go. It's a cup. Here you go. It's a key.",
         people: [{ id: 'f', label: '{F}' }, { id: 'b', label: '{B}' }], chips: ['key', 'cup', 'book'], answers: { f: 'cup', b: 'key' },
@@ -139,7 +140,7 @@ export const lesson6: DesignLesson = {
       },
     },
     {
-      type: 'choice', id: 'u5d6_c09', number: 9, title: 'Cavabı seç', why: '{G:gen} şarj cihazı yoxdur: Sorry, I don’t have a charger.', hint: '{G:gen} şarj cihazı varmı? Bu, “sənindir?” sualıdır, yoxsa xahiş?',
+      type: 'choice', id: 'u5d6_c09', speaker: 'B', number: 9, title: 'Cavabı seç', why: '{G:gen} şarj cihazı yoxdur: Sorry, I don’t have a charger.', hint: '{G:gen} şarj cihazı varmı? Bu, “sənindir?” sualıdır, yoxsa xahiş?',
       prompt: '{B:gen} telefonunun şarjı bitir. O, {G:dat} deyir: “Can I have a charger, please?”\n{G:gen} şarj cihazı yoxdur. {G} nə deyir?',
       options: ["No, it isn't.", 'Sure. Here you go.', "Sorry, I don't have a charger."], answer: "Sorry, I don't have a charger.",
       variants: [

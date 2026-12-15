@@ -33,7 +33,7 @@ export const lesson7: DesignLesson = {
         pick('O Bakıdandır.', 'Səsdə “from” yoxdur.', ex('O müəllimdir.', 'Bakıdan olmaq “from” ilə deyilir; burada “a teacher” eşidilir.', "She's a teacher. — iş; She's from Baku. — haradan.", "She's Turkish.")),
       ],
       review: {
-        heard: undefined, title: 'Dinlə və anla', why: '“a teacher” — müəllim; iş deyilir.', hint: 'Cümlənin sonundakı yeni sözə qulaq as.',
+        heard: { who: 'other', name: 'Yeni tanış' }, title: 'Dinlə və anla', why: '“a teacher” — müəllim; iş deyilir.', hint: 'Cümlənin sonundakı yeni sözə qulaq as.',
         prompt: 'Kafedə yeni tanış telefondakı şəkildəki kişini göstərir.\nO nə deyir?', audio: "He's a teacher.",
         options: ['O gürcüdür.', 'O Londondandır.', 'O müəllimdir.'], answer: 'O müəllimdir.',
         variants: [
@@ -64,7 +64,7 @@ export const lesson7: DesignLesson = {
     {
       type: 'match', id: 'u4d7_c05', number: 5, title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.',
       prompt: '{F} albomdakı şəkillərin altına yazılar qoyub.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: "She's a teacher.", az: 'O müəllimdir.', from: 'other' }, { en: "He's a student.", az: 'O tələbədir.', from: 'G' }, { en: "He's from Baku.", az: 'O Bakıdandır.', from: 'B' }],
+      rows: [{ en: "She's a teacher.", az: 'O müəllimdir.', from: 'F' }, { en: "He's a student.", az: 'O tələbədir.', from: 'G' }, { en: "He's from Baku.", az: 'O Bakıdandır.', from: 'B' }],
       extra: ['O Londondandır.'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex("She's a teacher. — O müəllimdir.; He's a student. — O tələbədir.; He's from Baku. — O Bakıdandır.", 'a teacher və a student işdir, from olan cümlə yerdir.', "He's a student. — iş; He's from Baku. — haradan.", "She's a teacher."))],
       review: {
@@ -150,6 +150,7 @@ export const lesson7_2: DesignLesson = {
         pick('is', "She's artıq “She is” deməkdir.", ex('an', "She's artıq “She is” deməkdir; is bir daha gəlmir.", "She's an engineer. — düzdür; She's is engineer. — olmur.", "He's a doctor.")),
       ],
       review: {
+        heard: { who: 'other', name: 'Danışan' },
         title: 'Sözü tamamla', why: 'doctor d səsi ilə başlayır: a doctor.', hint: 'doctor sözünün ilk səsinə qulaq as.',
         prompt: 'Hostelin divarındakı şəkildə kişi xəstəxanadadır. O həkimdir.\nHansı söz çatmır?', gap: { speaker: 'other', before: "He's", after: 'doctor.' },
         options: ['an', 'a', 'is'], answer: 'a',
@@ -167,7 +168,7 @@ export const lesson7_2: DesignLesson = {
       example: "What's his job? — He's a doctor.", exampleAz: 'O nə işləyir? — O həkimdir.',
     },
     {
-      type: 'voice', id: 'u4d7_c11', number: 11, title: 'Peşəsini de', why: 'Peşəsini dedin: He\'s a doctor.', hint: 'Sual kişi haqqındadır — peşəni söz kartındakı kimi de.',
+      type: 'voice', id: 'u4d7_c11', heard: { who: 'other', name: 'Danışan' }, number: 11, title: 'Peşəsini de', why: 'Peşəsini dedin: He\'s a doctor.', hint: 'Sual kişi haqqındadır — peşəni söz kartındakı kimi de.',
       prompt: 'Albomdakı kişi həkimdir.\nSualı dinlə və cavab ver.', audio: "What's his job?", reply: 'Really? Nice!',
       rule: exact("He's a doctor.", 'He is a doctor.'),
       variants: [
@@ -189,7 +190,7 @@ export const lesson7_2: DesignLesson = {
       },
     },
     {
-      type: 'profile', id: 'u4d7_profile', number: 12, title: 'Profil kartı', why: "mother — ana; fifty — 50; a teacher — müəllim.", hint: 'Üç cümləni ayrıca tut: kim, neçə yaşında, nə işləyir.',
+      type: 'profile', id: 'u4d7_profile', heard: { who: 'F' }, number: 12, title: 'Profil kartı', why: "mother — ana; fifty — 50; a teacher — müəllim.", hint: 'Üç cümləni ayrıca tut: kim, neçə yaşında, nə işləyir.',
       prompt: 'Video zəngdə {f} albomdakı bir qadını göstərir.\nDinlə və kartı doldur.', audio: "This is my mother. She's fifty. She's a teacher.",
       rows: [{ id: 'who', label: 'Kim', options: ['sister', 'mother', 'grandmother'], answer: 'mother' }, { id: 'age', label: 'Yaş', number: true, answer: '50' },
         { id: 'job', label: 'Peşə', options: ['doctor', 'engineer', 'teacher'], answer: 'teacher' }],
@@ -202,6 +203,7 @@ export const lesson7_2: DesignLesson = {
         other('Kartı səslə yenidən yoxla.', ex('Kim — mother; Yaş — 50; Peşə — teacher', 'Hər cümlə kartın bir sətridir: kim, yaş, peşə.', "She's fifty. — yaş; She's a teacher. — peşə.", "What's her job? — She's a teacher.")),
       ],
       review: {
+        heard: undefined,
         title: 'Profil kartı', why: "brother — qardaş; twenty-five — 25; a student — tələbə.", hint: 'Üç cümləni ayrıca tut: kim, neçə yaşında, nə işləyir.',
         prompt: 'Kafedə yeni tanış telefonda bir şəkil göstərir.\nDinlə və kartı doldur.', audio: "This is my brother. He's twenty-five. He's a student.",
         rows: [{ id: 'who', label: 'Kim', options: ['son', 'father', 'brother'], answer: 'brother' }, { id: 'age', label: 'Yaş', number: true, answer: '25' },

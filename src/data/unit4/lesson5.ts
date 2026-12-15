@@ -208,7 +208,7 @@ export const lesson5_2: DesignLesson = {
     {
       type: 'match', mode: 'reply', id: 'u4d5_c11', number: 11, title: 'Cavab cütü', why: 'Hər suala uyğun cavabı tapdın.',
       prompt: '{F} ailə albomunu vərəqləyir və suallar verir.\nHər suala cavabını qoş.',
-      rows: [{ en: 'Do you have a sister?', az: 'Yes, I do.', from: 'other' }, { en: 'Is this your sister?', az: 'Yes, it is.', from: 'G' }, { en: "Who's this?", az: 'This is my sister.', from: 'B' }],
+      rows: [{ en: 'Do you have a sister?', az: 'Yes, I do.', from: 'F' }, { en: 'Is this your sister?', az: 'Yes, it is.', from: 'G' }, { en: "Who's this?", az: 'This is my sister.', from: 'B' }],
       extra: ['Yes, I have.'],
       variants: [
         pick('Do you have a sister?', 'Do ilə suala Yes, I do. cavab verilir.', ex('Do you have a sister? — Yes, I do.', 'Sual Do ilə başlayıb — cavabda da do gəlir.', 'Do you have a sister? — Yes, I do.; Is this your sister? — Yes, it is.', 'Do you have a brother? — No, I don\'t.')),

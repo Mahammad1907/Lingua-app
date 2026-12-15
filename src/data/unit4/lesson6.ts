@@ -43,7 +43,7 @@ export const lesson6: DesignLesson = {
     {
       type: 'match', id: 'u4d6_c03', number: 3, title: 'Kim nə dedi?', why: 'old — yaşlı; How old — neçə yaş.', scenes: ['u3/videocall'],
       prompt: '{F} video zəngdə ad günü şəkillərini göstərir.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: 'My grandfather is old.', az: 'Babam yaşlıdır.', from: 'other' }, { en: 'How old are you?', az: 'Neçə yaşın var?', from: 'G' }, { en: "I'm twenty-five.", az: '25 yaşındayam.', from: 'B' }],
+      rows: [{ en: 'My grandfather is old.', az: 'Babam yaşlıdır.', from: 'F' }, { en: 'How old are you?', az: 'Neçə yaşın var?', from: 'G' }, { en: "I'm twenty-five.", az: '25 yaşındayam.', from: 'B' }],
       extra: ['Babam 25 yaşındadır.'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex("My grandfather is old. — Babam yaşlıdır.; How old are you? — Neçə yaşın var?; I'm twenty-five. — 25 yaşındayam.", 'old tək gələndə “yaşlı” deməkdir; How old isə yaş sualıdır.', "My grandfather is old. — yaşlıdır; How old are you? — neçə yaş.", "How old are you? — I'm thirty."))],
       review: { scenes: [],
@@ -129,6 +129,7 @@ export const lesson6: DesignLesson = {
       rule: said(String.raw`^(?:and\s*,?\s*)?how\s+old\s+is\s+(?:he|your\s+brother)\s*\??$`, 'How old is he?'),
       variants: [...ASK_HE('How old is he?'), askHeOther('How old is he?')],
       review: {
+        heard: { who: 'other', name: 'Kurs yoldaşın' },
         replyBy: undefined, title: 'Səslə soruş', why: 'Yaşını soruşdun: How old is he?', hint: 'Babası haqqında yaş sualı qur — is harada durur?',
         prompt: 'Kursda yoldaşın babasının şəklini göstərir.\nSoruş: o neçə yaşındadır?', reply: 'Sixty!',
         rule: said(String.raw`^(?:and\s*,?\s*)?how\s+old\s+is\s+(?:he|your\s+grandfather)\s*\??$`, 'How old is he?'),
@@ -217,6 +218,7 @@ export const lesson6_2: DesignLesson = {
         { match: { pattern: String.raw`\bsixty\b|\b60\b` }, short: 'sixty — 60; 16 sixteen-dir.', explain: ex("She's sixteen.", 'Vurğu sondadır: six-TEEN — 16.', 'six-TEEN — 16; sixty — 60.', "She's sixteen.") },
         ageOther("She's sixteen.")],
       review: {
+        heard: { who: 'other', name: 'Kurs yoldaşın' },
         speaker: undefined, title: 'Yaşını de', why: "He's + yaş: He's sixty-two.", hint: 'Baban haqqında de — “yaşındadır” üçün ayrıca söz lazım deyil.',
         prompt: 'Kursda yoldaşın sənin babanın şəklinə baxır və soruşur.\nDe: o, 62 yaşındadır.', audio: 'Is this your grandfather? How old is he?', reply: 'Really? Nice!',
         rule: said(ageOf('he', num('sixty-two', '62')), "He's sixty-two."),
@@ -224,7 +226,7 @@ export const lesson6_2: DesignLesson = {
       },
     },
     {
-      type: 'profile', id: 'u4d6_profile', number: 11, title: 'Profil kartı', why: "This is my father. — ata; He's fifty-five. — 55 yaşındadır.", hint: 'İki cümləni ayrıca tut: birincisi kim olduğunu, ikincisi yaşını deyir.',
+      type: 'profile', id: 'u4d6_profile', heard: { who: 'F' }, number: 11, title: 'Profil kartı', why: "This is my father. — ata; He's fifty-five. — 55 yaşındadır.", hint: 'İki cümləni ayrıca tut: birincisi kim olduğunu, ikincisi yaşını deyir.',
       prompt: '{F} ad günü şəklində bir kişini göstərir.\nDinlə və kartı doldur.', audio: "This is my father. He's fifty-five.",
       rows: [{ id: 'who', label: 'Kim', options: ['brother', 'father', 'grandfather'], answer: 'father' }, { id: 'age', label: 'Yaş', number: true, answer: '55' }],
       variants: [
@@ -234,6 +236,7 @@ export const lesson6_2: DesignLesson = {
         other('Kartı səslə yenidən yoxla.', ex('Kim — father; Yaş — 55', 'Birinci cümlə kim olduğunu, ikinci cümlə yaşını deyir.', "This is my father. — kim; He's fifty-five. — yaş.", "How old is he? — He's forty.")),
       ],
       review: {
+        heard: undefined,
         title: 'Profil kartı', why: "This is my daughter. — qızı; She's fifteen. — 15 yaşındadır.", hint: 'Birinci cümlədə ailə sözünü, ikincisində rəqəmin vurğusunu tut.',
         prompt: 'Kursda yoldaşın telefonda bir şəkil göstərir.\nDinlə və kartı doldur.', audio: "This is my daughter. She's fifteen.",
         rows: [{ id: 'who', label: 'Kim', options: ['sister', 'mother', 'daughter'], answer: 'daughter' }, { id: 'age', label: 'Yaş', number: true, answer: '15' }],

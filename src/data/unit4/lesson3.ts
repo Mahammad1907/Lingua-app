@@ -192,7 +192,7 @@ export const lesson3_2: DesignLesson = {
     {
       type: 'write', id: 'u4d3_c13', number: 13, title: 'Dialoqu tamamla', why: 'Bacının əri — her husband.', hint: 'Əvvəl suala qısa cavab ver, sonra ərin kimin əri olduğunu düşün.',
       prompt: 'Çatda şəklinə baxırlar: bacın və onun əri.\nYaz: bəli, o bacımdır. Bu da onun əridir.', placeholder: 'Cavabın',
-      chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'Is she your sister?' }] },
+      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Is she your sister?' }] },
       rule: yesOwner('she', 'her', 'husband'),
       variants: [
         wrongOwner('her', 'Yes, she is. This is her husband.', 'This is my sister. This is her husband.', 'Ər bacınındır, bacın qadındır — her.'),
@@ -202,7 +202,7 @@ export const lesson3_2: DesignLesson = {
       review: {
         title: 'Dialoqu tamamla', why: 'Qardaşının həyat yoldaşı — his wife.', hint: 'Əvvəl suala qısa cavab ver, sonra həyat yoldaşının kimin həyat yoldaşı olduğunu düşün.',
         prompt: 'Çatda şəklinə baxırlar: qardaşın və həyat yoldaşı.\nYaz: bəli, o qardaşımdır. Bu da onun həyat yoldaşıdır.', placeholder: 'Cavabın',
-        chat: { partner: '{F}', from: 'other', lines: [{ from: 'other', text: 'Is he your brother?' }] },
+        chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Is he your brother?' }] },
         rule: yesOwner('he', 'his', 'wife'),
         variants: [
           wrongOwner('his', 'Yes, he is. This is his wife.', 'This is my brother. His wife is from Istanbul.', 'Həyat yoldaşı qardaşınındır, qardaşın kişidir — his.'),
@@ -218,7 +218,7 @@ export const lesson3_2: DesignLesson = {
       example: 'This is my wife. Her name is Lala.', exampleAz: 'Bu, mənim həyat yoldaşımdır. Onun adı Laladır.',
     },
     {
-      type: 'voice', id: 'u4d3_c15', number: 13, title: 'Səslə cavab', why: 'Qardaşının həyat yoldaşı — his wife.', hint: 'Həyat yoldaşı kimindir: kişinin, yoxsa qadının?',
+      type: 'voice', id: 'u4d3_c15', speaker: 'F', number: 13, title: 'Səslə cavab', why: 'Qardaşının həyat yoldaşı — his wife.', hint: 'Həyat yoldaşı kimindir: kişinin, yoxsa qadının?',
       prompt: 'Telefonunda {f:dat} şəkil göstərirsən: qardaşın və həyat yoldaşı.\nDe: bu, qardaşımdır. Bu da onun həyat yoldaşıdır.', audio: "Who's this?", reply: 'Oh, nice!',
       rule: said(String.raw`^(?:(?:this\s+is|${HE_IS})\s+my\s+brother\s*[.,!]?\s*)?(?:and\s+)?(?:this\s+is|${SHE_IS})\s+his\s+wife${END}$`, 'This is my brother. This is his wife.', 'This is his wife.'),
       variants: [
@@ -227,6 +227,7 @@ export const lesson3_2: DesignLesson = {
         other('This is my brother. This is his wife.', ex('This is my brother. This is his wife.', 'Əvvəl qardaşını təqdim et, sonra onun həyat yoldaşını: his wife.', 'his wife — kişinin həyat yoldaşı; her husband — qadının əri.', 'This is my brother. This is his wife.')),
       ],
       review: {
+        speaker: undefined,
         title: 'Səslə cavab', why: 'Bacının əri — her husband.', hint: 'Ər kimindir: kişinin, yoxsa qadının?',
         prompt: 'Qonşu evinizdəki şəklə baxıb soruşur. Şəkildə bacın və onun əri var.\nDe: bu, bacımdır. Bu da onun əridir.', audio: "Who's this?", reply: 'Oh, nice!',
         rule: said(String.raw`^(?:(?:this\s+is|${SHE_IS})\s+my\s+sister\s*[.,!]?\s*)?(?:and\s+)?(?:this\s+is|${HE_IS})\s+her\s+husband${END}$`, 'This is my sister. This is her husband.', 'This is her husband.'),
@@ -246,13 +247,13 @@ export const lesson3_2: DesignLesson = {
       review: {
         title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'his və her-dən sonrakı sözə fikir ver.',
         prompt: 'Video zəngdə {f} yeni şəkillər göstərir.\nHər cümləni mənasına uyğun gətir.',
-        rows: [{ en: 'This is his wife.', az: 'Bu, onun (kişinin) həyat yoldaşıdır.', from: 'other' }, { en: 'Her name is Lala.', az: 'Onun adı Laladır.', from: 'G' }, { en: 'This is my husband.', az: 'Bu, mənim ərimdir.', from: 'B' }],
+        rows: [{ en: 'This is his wife.', az: 'Bu, onun (kişinin) həyat yoldaşıdır.', from: 'F' }, { en: 'Her name is Lala.', az: 'Onun adı Laladır.', from: 'G' }, { en: 'This is my husband.', az: 'Bu, mənim ərimdir.', from: 'B' }],
         extra: ['Bu, onun (qadının) əridir.'],
         variants: [other('Bir məna yerində deyil.', ex('This is his wife. — kişinin həyat yoldaşı; Her name is Lala. — onun adı; This is my husband. — mənim ərim.', 'my — mənim, his — kişinin, her — qadının.', 'my husband — ərim; her husband — qadının əri.', 'This is my brother. This is his wife.'))],
       },
     },
     {
-      type: 'drag', id: 'u4d3_drag', number: 14, title: 'Söz sürüklə', why: 'His name is Elvin — qardaşı; Her name is Lala — onun həyat yoldaşı.', hint: 'Hər adı eşidəndə ondan əvvəlki cümləyə fikir ver.',
+      type: 'drag', id: 'u4d3_drag', heard: { who: 'F' }, number: 14, title: 'Söz sürüklə', why: 'His name is Elvin — qardaşı; Her name is Lala — onun həyat yoldaşı.', hint: 'Hər adı eşidəndə ondan əvvəlki cümləyə fikir ver.',
       prompt: 'Ailə yeməyinin şəklində {f} iki nəfəri göstərir.\nDinlə və hər adamın altına sözü qoy.', audio: 'This is my brother. His name is Elvin. This is his wife. Her name is Lala.',
       people: [{ id: 'lala', label: 'Lala' }, { id: 'elvin', label: 'Elvin' }], chips: ['husband', 'brother', 'wife'], answers: { lala: 'wife', elvin: 'brother' },
       variants: [
@@ -261,6 +262,7 @@ export const lesson3_2: DesignLesson = {
         other('Lala ilə Elvinin sözləri yer dəyişib.', ex('Elvin — brother; Lala — wife', 'His name is Elvin — qardaş haqqındadır; Her name is Lala — həyat yoldaşı haqqında.', 'His name is Elvin. — kişinin; Her name is Lala. — qadının.', 'This is my wife. Her name is Lala.')),
       ],
       review: {
+        heard: undefined,
         title: 'Söz sürüklə', why: 'Her name is Nigar — bacısı; His name is Rauf — onun əri.', hint: 'Hər adı eşidəndə ondan əvvəlki cümləyə fikir ver.',
         prompt: 'Video zəngdə qonşu iki nəfəri göstərir.\nDinlə və hər adamın altına sözü qoy.', audio: 'This is my sister. Her name is Nigar. This is her husband. His name is Rauf.',
         people: [{ id: 'rauf', label: 'Rauf' }, { id: 'nigar', label: 'Nigar' }], chips: ['wife', 'sister', 'husband'], answers: { rauf: 'husband', nigar: 'sister' },

@@ -2,12 +2,12 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **15 dekabr 2026 (səs qaydası, iki söhbət)**.
+Son yenilənmə: **15 dekabr 2026 (səs düzəlişi B: 189 yeni səs qoşuldu)**.
 
 > **⚠ İKİ SÖHBƏT EYNİ VAXTDA İŞLƏYİR (15 Dek 2026, sahib)**
 > - **Səs söhbəti** (Claude, branch `claude/gifted-thompson-fr83ar`) bu işləri görür. Sahib dedi: “əvvəl kod düzəlişi et, sonra səsləri yaz”.
 >   1. Kod düzəlişi — **edildi** (A-nın 1–3-cü bəndləri, `SES_KIMLIYI_AUDIT_3.md` sonu). Tətbiq artıq başqa personajın səs faylını çalmır. Variant, cavab, qayda və öyrənənin öz mesajı diktorla oxunur. Qalan: “Sorry?” diktorla çalır, zəng reaksiyası və “Söhbəti sırala” sətirləri telefonun səsi ilə (B-də yazılacaq).
->   2. Yeni səslər (B, ≈195) və onlarla birlikdə A-nın 4–6-cı bəndləri — **növbədə**.
+>   2. Yeni səslər (B) — **edildi**: 189 səs yazıldı (306fad0, 5-i təkrar 9d48e39) və qoşuldu. `check-voice-identity`-də düzəlməli xəta qalmadı (fix boşdur).
 > - **Səs söhbətinin faylları — o biri söhbət bunlara toxunmur:**
 >   - `src/utils/voiceRole.ts`, `src/utils/lessonAudio.ts`, `src/config/remoteAudio.ts`;
 >   - `DesignLesson.tsx`-in səs hissəsi: `speak`, `say` / `sayN`, hər `onSay=` və cavab taymeri. `check-voice-identity` bunları siyahı ilə yoxlayır. `TaskScreens.tsx`-də `ChatThread` `onSayMine`;
@@ -22,6 +22,22 @@ Son yenilənmə: **15 dekabr 2026 (səs qaydası, iki söhbət)**.
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 🆕 15 dekabr — Səs düzəlişi B: hər sətir öz personajının səsi ilə (189 yeni səs)
+- **Nə edildi:** 186 yeni səs (144-ü tətbiqin içində, Bölmə 1–4, ≈4.3 MB; 20-si Bölmə 5, 22-si Bölmə 6 — yüklənir) + 3 V2 səsi (`audio/v2-staging/`, tətbiqə qoşulmayıb). Fayllar: 306fad0; 5 pis səs təkrar yazıldı: 9d48e39. `REMOTE_AUDIO_BASE` = 306fad0.
+- “Söhbəti sırala”da sətirlər (çiplər) diktorla oxunur; yerinə qoyulmuş sətir öz personajının səsi ilə yalnız **Yoxla**-dan sonra çalır. İmtahanda və Bacarıq yoxlamasında çiplər səssizdir.
+- Canlı söhbətdə “Sorry?” tərəfin öz səsi ilə çalır. Adı çəkilməyən adamlar default qadın səsi ilə (kişi olduğu yazılıbsa kişi səsi). 3 kartda “Dostun” yerinə “Yeni tanış”; 6 Tessa söhbətində Tessanın şəkli.
+- Whisper ilə yoxlandı (telefonda yox). 5 səs pis idi, təkrar yazıldı (SPOKEN_ID, `build-audio-manifest.cjs`). Biri tam keçmədi: strangerF “Hello! Do you speak Azerbaijani?” (small.en düz, base.en “Azerbaijan”) — **qulaqla dinlə**.
+- **Telefonda yoxla:**
+  - [ ] Bölmə 2 “E-poçt ünvanı”, “Söhbəti sırala” (u2d6_c13), təkrar variantı: Lamirin “B A K U…” sətri hərf-hərf oxunur (Yoxla-dan sonra).
+  - [ ] Bölmə 3 “Dillər”, “Söhbəti sırala” (u3d7_c13): “Do you speak Azerbaijani?” və “A little. I'm Turkish.” qadın səsi, sözlər aydındır.
+  - [ ] Bölmə 1 imtahanı, “Söhbəti sırala” (u1x_c14): çiplərə toxunanda səs **yoxdur**; “My name is ___” sətrində uydurma ad deyilmir.
+  - [ ] Bölmə 4, Dərs 3 “Söz sürüklə” (u4d3_drag): Tessanın səsi “This is my brother…”.
+  - [ ] Bölmə 5–6 dərsini internetlə aç: yeni sətirlər yüklənir və çalır.
+- Bölmə 1 imtahanı “Söhbəti sırala” (u1x_c14): sətirlərin şəkli Tessa/adsız adamdan İlora/Lamirə dəyişdi (tapşırıq “iki nəfər” deyir). Bax, düzdürsə saxla.
+- u3d5a_c03 (eşidilən İlora) və u3d5b_c04 (cavabı İlora verir) düzəldi: şəkil artıq İlora idi, səs kişi idi. Onların təkrar variantları hələ adsız kişi səsidir (oğlan səsi yazılmayıb) — sonra.
+- **Sahibə sual:** “Söhbəti sırala”nın 86 çipinin diktor səsi yoxdur, robot səsi (expo-speech) ilə oxunur (əvvəl personajın faylı çalırdı, amma bu, kimin danışdığını göstərirdi). 86 diktor səsi yazılsın? (≈2 MB tətbiqə, AGENTS 16.)
+- Qeyd: yüklənən səslərin ünvanı commit 306fad0-a bağlıdır. Branch squash-merge edilib silinərsə, ünvanı main-dəki commit-ə dəyiş.
 
 ### 🆕 15 dekabr — Başqa personajın səsi artıq çalmır (kod düzəlişi A)
 - [ ] **Variantlar diktorla:** Bölmə 5, “Bir qələm olar?” dərsi, 2-ci tapşırıq “Söhbəti tamamla” (u5d6_c06). Bölmə 5-in səsləri telefona yüklənəndən sonra variantlara toxunun. Hər variantı eyni səs (diktor) oxumalıdır; “Sure.” də personajın səsi ilə oxunmamalıdır.
