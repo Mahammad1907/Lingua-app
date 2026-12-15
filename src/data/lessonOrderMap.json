@@ -1,0 +1,31 @@
+{
+  "_": "Pilot sıra xəritəsi (sahib, 15 Dek 2026, Tapşırıq 2 qərar 1). Dərs faylları dəyişmir: tətbiq bu köçürmələri designLessons.ts-də (src/data/lessonOrder.ts) tətbiq edir, check-lesson-rhythm də eyni faylı oxuyur. 'enabled': false — yeni sıra söndürülür, dərslər fayllardakı sıra ilə açılır (söndürəndə köhnə 4 ritm pozuntusu — R4 U2D1, R4 U5D3, R14 U3D3, R15 U5X — geri qayıdır: onları docs/ekran-v2/is/agilli/rhythm_known.json-a qaytar, yoxsa check-lesson-rhythm qırmızı olur). Köçürmə: task kartı (və onun a/b hissələri) eyni dərsdə after kartından (və ondan sonrakı izah kartlarından) dərhal sonra gəlir. ID-lər, irəliləmə, XP, təkrar dəyişmir. Pilotdan və telefonda yoxlamadan sonra sıra dərs fayllarına köçürülür və bu siyahı boşalır. Plan: docs/ekran-v2/is/agilli/tapsiriq2/A_sira_plani.md §2. Yoxlama: scripts/check-lesson-order.cjs.",
+  "enabled": true,
+  "moves": [
+    {
+      "task": "u2d1a_c07",
+      "after": "u2d1a_c10",
+      "why": "R4 U2 D1: 4 anlama tapşırığı ardıcıl idi"
+    },
+    {
+      "task": "u5d3_c08",
+      "after": "u5d3_c10",
+      "why": "R4 U5 D3: 4 anlama tapşırığı ardıcıl idi"
+    },
+    {
+      "task": "u3d3a_c05",
+      "after": "u3d3a_c15",
+      "why": "R14 U3 D3 (1/2): 3 şəkilsiz kart ardıcıl idi; pasport qaralaması hostel hissəsinə keçir"
+    },
+    {
+      "task": "u3d3a_c14",
+      "after": "u3d3a_c05",
+      "why": "R14 U3 D3 (2/2): diktə qaralamadan sonra"
+    },
+    {
+      "task": "u5x_c09",
+      "after": "u5x_c06",
+      "why": "R15 U5 imtahanı: 5 səhnə ardıcıl idi (AGILLI §3.0)"
+    }
+  ]
+}

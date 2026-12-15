@@ -1,0 +1,2902 @@
+{
+ "load": {
+  "afterFixesOK": true,
+  "acNewPartRuns": [
+   {
+    "cat": "dinləmə",
+    "part": "a1_en_b1_v2_d8",
+    "ids": [
+     "d8_c03",
+     "d8_c04",
+     "d8_c05"
+    ]
+   },
+   {
+    "cat": "uzun oxu",
+    "part": "a1_en_b2_d4_2",
+    "ids": [
+     "u2d4_c16",
+     "u2d4_c13"
+    ]
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "part": "a1_en_b4_d5_2",
+    "ids": [
+     "u4d5_c11",
+     "u4d5_c13"
+    ]
+   },
+   {
+    "cat": "D≥7 yan-yana",
+    "part": "a1_en_b4_d5_2",
+    "ids": [
+     "u4d5_c11",
+     "u4d5_c13"
+    ]
+   },
+   {
+    "cat": "uzun oxu",
+    "part": "a1_en_b4_exam",
+    "ids": [
+     "u4x_c15",
+     "u4x_c08"
+    ]
+   },
+   {
+    "cat": "uzun oxu",
+    "part": "a1_en_b6_d6",
+    "ids": [
+     "u6d6_c06",
+     "u6d6_c10"
+    ]
+   }
+  ],
+  "acGonePartRuns": [
+   {
+    "cat": "sürükləmə",
+    "part": "a1_en_b1_v2_d5",
+    "ids": [
+     "d5_c06",
+     "d5_c07",
+     "d5_c08"
+    ]
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "part": "a1_en_b2_d4_2",
+    "ids": [
+     "u2d4_c16",
+     "u2d4_c12"
+    ]
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "part": "a1_en_b3_d2a",
+    "ids": [
+     "u3d2a_c05",
+     "u3d2a_c07"
+    ]
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "part": "a1_en_b3_d7_2",
+    "ids": [
+     "u3d7_c15",
+     "u3d7_c09"
+    ]
+   },
+   {
+    "cat": "D≥7 yan-yana",
+    "part": "a1_en_b3_d7_2",
+    "ids": [
+     "u3d7_c15",
+     "u3d7_c09"
+    ]
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "part": "a1_en_b4_exam",
+    "ids": [
+     "u4x_c14",
+     "u4x_c15"
+    ]
+   },
+   {
+    "cat": "böyük səhnə",
+    "part": "a1_en_b5_d3",
+    "ids": [
+     "u5d3_c04",
+     "u5d3_c06",
+     "u5d3_c08",
+     "u5d3_c09"
+    ]
+   }
+  ],
+  "thresholds": {
+   "yazı": 3,
+   "danışıq": 3,
+   "dinləmə": 3,
+   "sürükləmə": 3,
+   "toxunma": 4,
+   "uzun oxu": 2,
+   "böyük səhnə": 4,
+   "çətin (D≥6)": 2,
+   "düşünmə (eyni)": 4,
+   "D≥7 yan-yana": 2
+  },
+  "share": {
+   "action": {
+    "type": 166,
+    "speak": 202,
+    "drag": 113,
+    "tap": 159
+   },
+   "think": {
+    "xatırlama": 150,
+    "tanıma": 166,
+    "cümlə": 197,
+    "anlama": 127
+   },
+   "tag": {
+    "yungul": 362,
+    "sahne": 224,
+    "sekilsiz": 54
+   },
+   "listen": 171,
+   "longread": 66,
+   "scene": 224,
+   "hard": 119
+  },
+  "counts": {
+   "now": {
+    "part": {
+     "düşünmə: xatırlama": {
+      "U1": 1,
+      "cəmi": 3,
+      "U2": 1,
+      "U5": 1
+     },
+     "sürükləmə": {
+      "U1": 1,
+      "cəmi": 1
+     },
+     "böyük səhnə": {
+      "U1": 1,
+      "cəmi": 8,
+      "U5": 4,
+      "imtahan": 1,
+      "U6": 2
+     },
+     "çətin (D≥6)": {
+      "imtahan": 2,
+      "cəmi": 14,
+      "U2": 1,
+      "U3": 6,
+      "U4": 1,
+      "U5": 4
+     },
+     "D≥7 yan-yana": {
+      "imtahan": 1,
+      "cəmi": 3,
+      "U3": 1,
+      "U5": 1
+     },
+     "dinləmə": {
+      "U2": 1,
+      "cəmi": 2,
+      "U4": 1
+     },
+     "düşünmə: cümlə": {
+      "U4": 1,
+      "cəmi": 2,
+      "U6": 1
+     },
+     "uzun oxu": {
+      "imtahan": 1,
+      "cəmi": 4,
+      "U6": 3
+     }
+    },
+    "day": {
+     "düşünmə: xatırlama": {
+      "U1": 1,
+      "cəmi": 3,
+      "U2": 1,
+      "U5": 1
+     },
+     "sürükləmə": {
+      "U1": 1,
+      "cəmi": 1
+     },
+     "böyük səhnə": {
+      "U1": 1,
+      "cəmi": 8,
+      "U5": 4,
+      "imtahan": 1,
+      "U6": 2
+     },
+     "çətin (D≥6)": {
+      "imtahan": 2,
+      "cəmi": 15,
+      "U2": 1,
+      "U3": 6,
+      "U4": 2,
+      "U5": 4
+     },
+     "D≥7 yan-yana": {
+      "imtahan": 1,
+      "cəmi": 3,
+      "U3": 1,
+      "U5": 1
+     },
+     "dinləmə": {
+      "U2": 2,
+      "cəmi": 4,
+      "U3": 1,
+      "U4": 1
+     },
+     "toxunma": {
+      "U2": 1,
+      "cəmi": 2,
+      "U3": 1
+     },
+     "yazı": {
+      "U3": 1,
+      "cəmi": 1
+     },
+     "düşünmə: tanıma": {
+      "U3": 1,
+      "cəmi": 1
+     },
+     "danışıq": {
+      "U3": 1,
+      "cəmi": 2,
+      "U5": 1
+     },
+     "düşünmə: cümlə": {
+      "U4": 2,
+      "cəmi": 4,
+      "U5": 1,
+      "U6": 1
+     },
+     "uzun oxu": {
+      "imtahan": 1,
+      "cəmi": 4,
+      "U6": 3
+     }
+    }
+   },
+   "AC": {
+    "part": {
+     "düşünmə: xatırlama": {
+      "U1": 1,
+      "cəmi": 3,
+      "U2": 1,
+      "U5": 1
+     },
+     "böyük səhnə": {
+      "U1": 1,
+      "cəmi": 7,
+      "U5": 3,
+      "imtahan": 1,
+      "U6": 2
+     },
+     "dinləmə": {
+      "U1": 1,
+      "cəmi": 3,
+      "U2": 1,
+      "U4": 1
+     },
+     "çətin (D≥6)": {
+      "imtahan": 1,
+      "cəmi": 11,
+      "U3": 4,
+      "U4": 2,
+      "U5": 4
+     },
+     "D≥7 yan-yana": {
+      "imtahan": 1,
+      "cəmi": 3,
+      "U4": 1,
+      "U5": 1
+     },
+     "uzun oxu": {
+      "U2": 1,
+      "cəmi": 7,
+      "imtahan": 2,
+      "U6": 4
+     },
+     "düşünmə: cümlə": {
+      "U4": 1,
+      "cəmi": 2,
+      "U6": 1
+     }
+    },
+    "day": {
+     "düşünmə: xatırlama": {
+      "U1": 1,
+      "cəmi": 3,
+      "U2": 1,
+      "U5": 1
+     },
+     "böyük səhnə": {
+      "U1": 1,
+      "cəmi": 7,
+      "U5": 3,
+      "imtahan": 1,
+      "U6": 2
+     },
+     "dinləmə": {
+      "U1": 1,
+      "cəmi": 3,
+      "U2": 1,
+      "U4": 1
+     },
+     "çətin (D≥6)": {
+      "imtahan": 1,
+      "cəmi": 11,
+      "U3": 4,
+      "U4": 2,
+      "U5": 4
+     },
+     "D≥7 yan-yana": {
+      "imtahan": 1,
+      "cəmi": 3,
+      "U4": 1,
+      "U5": 1
+     },
+     "uzun oxu": {
+      "U2": 1,
+      "cəmi": 7,
+      "imtahan": 2,
+      "U6": 4
+     },
+     "düşünmə: cümlə": {
+      "U4": 2,
+      "cəmi": 4,
+      "U5": 1,
+      "U6": 1
+     }
+    }
+   },
+   "ACF": {
+    "part": {
+     "düşünmə: xatırlama": {
+      "U1": 1,
+      "cəmi": 3,
+      "U2": 1,
+      "U5": 1
+     },
+     "böyük səhnə": {
+      "U1": 1,
+      "cəmi": 7,
+      "U5": 3,
+      "imtahan": 1,
+      "U6": 2
+     },
+     "çətin (D≥6)": {
+      "imtahan": 1,
+      "cəmi": 8,
+      "U3": 2,
+      "U4": 2,
+      "U5": 3
+     },
+     "düşünmə: cümlə": {
+      "U4": 1,
+      "cəmi": 2,
+      "U6": 1
+     },
+     "dinləmə": {
+      "U4": 1,
+      "cəmi": 1
+     },
+     "D≥7 yan-yana": {
+      "U4": 1,
+      "cəmi": 2,
+      "U5": 1
+     },
+     "uzun oxu": {
+      "U6": 4,
+      "cəmi": 4
+     }
+    },
+    "day": {
+     "düşünmə: xatırlama": {
+      "U1": 1,
+      "cəmi": 3,
+      "U2": 1,
+      "U5": 1
+     },
+     "böyük səhnə": {
+      "U1": 1,
+      "cəmi": 7,
+      "U5": 3,
+      "imtahan": 1,
+      "U6": 2
+     },
+     "çətin (D≥6)": {
+      "imtahan": 1,
+      "cəmi": 8,
+      "U3": 2,
+      "U4": 2,
+      "U5": 3
+     },
+     "dinləmə": {
+      "U4": 1,
+      "cəmi": 1
+     },
+     "düşünmə: cümlə": {
+      "U4": 2,
+      "cəmi": 4,
+      "U5": 1,
+      "U6": 1
+     },
+     "D≥7 yan-yana": {
+      "U4": 1,
+      "cəmi": 2,
+      "U5": 1
+     },
+     "uzun oxu": {
+      "U6": 4,
+      "cəmi": 4
+     }
+    }
+   }
+  },
+  "worstPlaces": [
+   {
+    "day": "U5D4",
+    "ids": [
+     "u5d4_c08",
+     "u5d4_c09",
+     "u5d4_c10",
+     "u5d4_c22",
+     "u5d4_c23"
+    ],
+    "cats": [
+     "danışıq",
+     "düşünmə: cümlə",
+     "çətin (D≥6)"
+    ],
+    "hard": 3,
+    "score": 7,
+    "remainsAfterAC": true
+   },
+   {
+    "day": "U1D5",
+    "ids": [
+     "d5_c02",
+     "d5_c04",
+     "d5_c11",
+     "d5_c06",
+     "d5_c07",
+     "d5_c08"
+    ],
+    "cats": [
+     "böyük səhnə",
+     "sürükləmə"
+    ],
+    "hard": 2,
+    "score": 6,
+    "remainsAfterAC": true
+   },
+   {
+    "day": "U1X",
+    "ids": [
+     "u1x_c10",
+     "u1x_c11",
+     "u1x_c12"
+    ],
+    "cats": [
+     "D≥7 yan-yana",
+     "çətin (D≥6)"
+    ],
+    "hard": 3,
+    "score": 6,
+    "remainsAfterAC": true
+   },
+   {
+    "day": "U5D2",
+    "ids": [
+     "u5d2_c03",
+     "u5d2_c04",
+     "u5d2_c05",
+     "u5d2_c08",
+     "u5d2_c09"
+    ],
+    "cats": [
+     "böyük səhnə",
+     "çətin (D≥6)"
+    ],
+    "hard": 3,
+    "score": 6,
+    "remainsAfterAC": true
+   },
+   {
+    "day": "U3D7",
+    "ids": [
+     "u3d7_c14",
+     "u3d7_c15",
+     "u3d7_c09"
+    ],
+    "cats": [
+     "D≥7 yan-yana",
+     "danışıq",
+     "çətin (D≥6)"
+    ],
+    "hard": 2,
+    "score": 5,
+    "remainsAfterAC": false
+   },
+   {
+    "day": "U3D2",
+    "ids": [
+     "u3d2a_c16",
+     "u3d2a_c09",
+     "u3d2a_c17",
+     "u3d2a_c14",
+     "u3d2a_c11"
+    ],
+    "cats": [
+     "dinləmə",
+     "düşünmə: tanıma",
+     "toxunma"
+    ],
+    "hard": 1,
+    "score": 4,
+    "remainsAfterAC": false
+   },
+   {
+    "day": "U4D2",
+    "ids": [
+     "u4d2b_c03",
+     "u4d2b_c05",
+     "u4d2b_c07",
+     "u4d2b_c12"
+    ],
+    "cats": [
+     "dinləmə",
+     "çətin (D≥6)"
+    ],
+    "hard": 2,
+    "score": 4,
+    "remainsAfterAC": true
+   },
+   {
+    "day": "U4D5",
+    "ids": [
+     "u4d5_c14",
+     "u4d5_c15",
+     "u4d5_c16",
+     "u4d5_c07",
+     "u4d5_c09"
+    ],
+    "cats": [
+     "düşünmə: cümlə"
+    ],
+    "hard": 2,
+    "score": 4,
+    "remainsAfterAC": true
+   },
+   {
+    "day": "U5D5",
+    "ids": [
+     "u5d5_c08",
+     "u5d5_c09"
+    ],
+    "cats": [
+     "D≥7 yan-yana",
+     "çətin (D≥6)"
+    ],
+    "hard": 2,
+    "score": 4,
+    "remainsAfterAC": true
+   },
+   {
+    "day": "U5D6",
+    "ids": [
+     "u5d6_c04",
+     "u5d6_c06",
+     "u5d6_c08",
+     "u5d6_c09",
+     "u5d6_c10",
+     "u5d6_c11"
+    ],
+    "cats": [
+     "böyük səhnə"
+    ],
+    "hard": 1,
+    "score": 4,
+    "remainsAfterAC": true
+   },
+   {
+    "day": "U2D4",
+    "ids": [
+     "u2d4_c16",
+     "u2d4_c12"
+    ],
+    "cats": [
+     "çətin (D≥6)"
+    ],
+    "hard": 2,
+    "score": 3,
+    "remainsAfterAC": false
+   },
+   {
+    "day": "U2D7",
+    "ids": [
+     "u2d7b_c05",
+     "u2d7b_c07",
+     "u2d7b_c15",
+     "u2d7b_c14"
+    ],
+    "cats": [
+     "dinləmə",
+     "toxunma"
+    ],
+    "hard": 1,
+    "score": 3,
+    "remainsAfterAC": false
+   },
+   {
+    "day": "U3D2",
+    "ids": [
+     "u3d2a_c05",
+     "u3d2a_c07"
+    ],
+    "cats": [
+     "çətin (D≥6)"
+    ],
+    "hard": 2,
+    "score": 3,
+    "remainsAfterAC": false
+   },
+   {
+    "day": "U3D2",
+    "ids": [
+     "u3d2b_c17",
+     "u3d2b_c13"
+    ],
+    "cats": [
+     "çətin (D≥6)"
+    ],
+    "hard": 2,
+    "score": 3,
+    "remainsAfterAC": true
+   },
+   {
+    "day": "U3D4",
+    "ids": [
+     "u3d4_c07",
+     "u3d4_c09"
+    ],
+    "cats": [
+     "çətin (D≥6)"
+    ],
+    "hard": 2,
+    "score": 3,
+    "remainsAfterAC": true
+   }
+  ],
+  "placesTotal": 35,
+  "fixes": [
+   {
+    "cat": "düşünmə: xatırlama",
+    "part": "a1_en_b1_v2_d1",
+    "ids": [
+     "d1_c03",
+     "d1_c04",
+     "d1_c05",
+     "d1_c07a"
+    ],
+    "len": 4,
+    "exam": false,
+    "fix": null,
+    "skip": "T9"
+   },
+   {
+    "cat": "böyük səhnə",
+    "part": "a1_en_b1_v2_d5",
+    "ids": [
+     "d5_c02",
+     "d5_c04",
+     "d5_c06",
+     "d5_c07",
+     "d5_c11",
+     "d5_c08"
+    ],
+    "len": 6,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "dinləmə",
+    "part": "a1_en_b1_v2_d8",
+    "ids": [
+     "d8_c03",
+     "d8_c04",
+     "d8_c05"
+    ],
+    "len": 3,
+    "exam": false,
+    "fix": {
+     "task": "d8_c05",
+     "after": "d8_c06",
+     "from": 3,
+     "to": 4,
+     "partRunsBefore": 1,
+     "partRunsAfter": 0,
+     "story": [],
+     "rescoredPartRuns": 0,
+     "curveFlagsBefore": [],
+     "curveFlagsAfter": [],
+     "rescoredOK": true
+    }
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "part": "a1_en_b1_exam",
+    "ids": [
+     "u1x_c10",
+     "u1x_c11",
+     "u1x_c12"
+    ],
+    "len": 3,
+    "exam": true,
+    "fix": null
+   },
+   {
+    "cat": "D≥7 yan-yana",
+    "part": "a1_en_b1_exam",
+    "ids": [
+     "u1x_c10",
+     "u1x_c11"
+    ],
+    "len": 2,
+    "exam": true,
+    "fix": {
+     "task": "u1x_c11",
+     "after": "u1x_c12",
+     "from": 10,
+     "to": 11,
+     "partRunsBefore": 2,
+     "partRunsAfter": 1,
+     "story": [],
+     "rescoredPartRuns": 1,
+     "curveFlagsBefore": [
+      "IKI_CETIN_YANASI"
+     ],
+     "curveFlagsAfter": [],
+     "rescoredOK": true
+    }
+   },
+   {
+    "cat": "düşünmə: xatırlama",
+    "part": "a1_en_b2_d1b",
+    "ids": [
+     "u2d1b_c09",
+     "u2d1b_c10",
+     "u2d1b_c11",
+     "u2d1b_c12"
+    ],
+    "len": 4,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "dinləmə",
+    "part": "a1_en_b2_d3b",
+    "ids": [
+     "u2d3b_c05",
+     "u2d3b_c07",
+     "u2d3b_c17"
+    ],
+    "len": 3,
+    "exam": false,
+    "fix": {
+     "task": "u2d3b_c17",
+     "after": "u2d3b_c11",
+     "from": 4,
+     "to": 5,
+     "partRunsBefore": 1,
+     "partRunsAfter": 0,
+     "story": [],
+     "rescoredPartRuns": 0,
+     "curveFlagsBefore": [],
+     "curveFlagsAfter": [],
+     "rescoredOK": true
+    }
+   },
+   {
+    "cat": "uzun oxu",
+    "part": "a1_en_b2_d4_2",
+    "ids": [
+     "u2d4_c16",
+     "u2d4_c13"
+    ],
+    "len": 2,
+    "exam": false,
+    "fix": {
+     "task": "u2d4_c13",
+     "after": "u2d4_c12",
+     "from": 4,
+     "to": 5,
+     "partRunsBefore": 1,
+     "partRunsAfter": 0,
+     "story": [],
+     "rescoredPartRuns": 0,
+     "curveFlagsBefore": [],
+     "curveFlagsAfter": [],
+     "rescoredOK": true
+    }
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "part": "a1_en_b3_d2b",
+    "ids": [
+     "u3d2b_c17",
+     "u3d2b_c13"
+    ],
+    "len": 2,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "part": "a1_en_b3_d4_2",
+    "ids": [
+     "u3d4_c07",
+     "u3d4_c09"
+    ],
+    "len": 2,
+    "exam": false,
+    "fix": {
+     "task": "u3d4_c09",
+     "after": "u3d4_c10",
+     "from": 2,
+     "to": 3,
+     "partRunsBefore": 1,
+     "partRunsAfter": 0,
+     "story": [],
+     "rescoredPartRuns": 0,
+     "curveFlagsBefore": [],
+     "curveFlagsAfter": [],
+     "rescoredOK": true
+    }
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "part": "a1_en_b3_d6",
+    "ids": [
+     "u3d6_c05",
+     "u3d6_c15"
+    ],
+    "len": 2,
+    "exam": false,
+    "fix": {
+     "task": "u3d6_c15",
+     "after": "u3d6_c14",
+     "from": 3,
+     "to": 4,
+     "partRunsBefore": 1,
+     "partRunsAfter": 0,
+     "story": [],
+     "rescoredPartRuns": 0,
+     "curveFlagsBefore": [],
+     "curveFlagsAfter": [],
+     "rescoredOK": true
+    }
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "part": "a1_en_b3_d6_2",
+    "ids": [
+     "u3d6_c07",
+     "u3d6_c09"
+    ],
+    "len": 2,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "düşünmə: cümlə",
+    "part": "a1_en_b4_d2a",
+    "ids": [
+     "u4d2a_c05",
+     "u4d2a_c14",
+     "u4d2a_c07",
+     "u4d2a_c16"
+    ],
+    "len": 4,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "dinləmə",
+    "part": "a1_en_b4_d2a_2",
+    "ids": [
+     "u4d2b_c03",
+     "u4d2b_c05",
+     "u4d2b_c07"
+    ],
+    "len": 3,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "part": "a1_en_b4_d3_2",
+    "ids": [
+     "u4d3_c15",
+     "u4d3_c16"
+    ],
+    "len": 2,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "part": "a1_en_b4_d5_2",
+    "ids": [
+     "u4d5_c11",
+     "u4d5_c13"
+    ],
+    "len": 2,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "D≥7 yan-yana",
+    "part": "a1_en_b4_d5_2",
+    "ids": [
+     "u4d5_c11",
+     "u4d5_c13"
+    ],
+    "len": 2,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "uzun oxu",
+    "part": "a1_en_b4_exam",
+    "ids": [
+     "u4x_c15",
+     "u4x_c08"
+    ],
+    "len": 2,
+    "exam": true,
+    "fix": {
+     "task": "u4x_c08",
+     "after": "u4x_c09",
+     "from": 7,
+     "to": 8,
+     "partRunsBefore": 1,
+     "partRunsAfter": 0,
+     "story": [],
+     "rescoredPartRuns": 0,
+     "curveFlagsBefore": [],
+     "curveFlagsAfter": [],
+     "rescoredOK": true
+    }
+   },
+   {
+    "cat": "düşünmə: xatırlama",
+    "part": "a1_en_b5_d1",
+    "ids": [
+     "u5d1_c07",
+     "u5d1_c06",
+     "u5d1_c08",
+     "u5d1_c09"
+    ],
+    "len": 4,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "böyük səhnə",
+    "part": "a1_en_b5_d2",
+    "ids": [
+     "u5d2_c03",
+     "u5d2_c04",
+     "u5d2_c05",
+     "u5d2_c08"
+    ],
+    "len": 4,
+    "exam": false,
+    "fix": {
+     "task": "u5d2_c04",
+     "after": "u5d2_c09",
+     "from": 2,
+     "to": 5,
+     "partRunsBefore": 2,
+     "partRunsAfter": 1,
+     "story": [],
+     "rescoredPartRuns": 1,
+     "curveFlagsBefore": [
+      "IKI_CETIN_YANASI",
+      "ZIRVE_TEZ"
+     ],
+     "curveFlagsAfter": [
+      "IKI_CETIN_YANASI",
+      "ZIRVE_TEZ"
+     ],
+     "rescoredOK": true
+    }
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "part": "a1_en_b5_d2",
+    "ids": [
+     "u5d2_c05",
+     "u5d2_c08",
+     "u5d2_c09"
+    ],
+    "len": 3,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "böyük səhnə",
+    "part": "a1_en_b5_d3_2",
+    "ids": [
+     "u5d3_c21",
+     "u5d3_c23",
+     "u5d3_c24",
+     "u5d3_c25",
+     "u5d3_c26"
+    ],
+    "len": 5,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "part": "a1_en_b5_d4",
+    "ids": [
+     "u5d4_c04",
+     "u5d4_c05"
+    ],
+    "len": 2,
+    "exam": false,
+    "fix": {
+     "task": "u5d4_c04",
+     "after": "u5d4_c06",
+     "from": 2,
+     "to": 4,
+     "partRunsBefore": 1,
+     "partRunsAfter": 0,
+     "story": [],
+     "rescoredPartRuns": 0,
+     "curveFlagsBefore": [],
+     "curveFlagsAfter": [],
+     "rescoredOK": true
+    }
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "part": "a1_en_b5_d4_2",
+    "ids": [
+     "u5d4_c22",
+     "u5d4_c23"
+    ],
+    "len": 2,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "part": "a1_en_b5_d5",
+    "ids": [
+     "u5d5_c08",
+     "u5d5_c09"
+    ],
+    "len": 2,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "D≥7 yan-yana",
+    "part": "a1_en_b5_d5",
+    "ids": [
+     "u5d5_c08",
+     "u5d5_c09"
+    ],
+    "len": 2,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "böyük səhnə",
+    "part": "a1_en_b5_d6",
+    "ids": [
+     "u5d6_c04",
+     "u5d6_c06",
+     "u5d6_c08",
+     "u5d6_c09",
+     "u5d6_c10",
+     "u5d6_c11"
+    ],
+    "len": 6,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "uzun oxu",
+    "part": "a1_en_b5_exam",
+    "ids": [
+     "u5x_c14",
+     "u5x_c15"
+    ],
+    "len": 2,
+    "exam": true,
+    "fix": null
+   },
+   {
+    "cat": "böyük səhnə",
+    "part": "a1_en_b5_exam",
+    "ids": [
+     "u5x_c04",
+     "u5x_c05",
+     "u5x_c06",
+     "u5x_c07",
+     "u5x_c08"
+    ],
+    "len": 5,
+    "exam": true,
+    "fix": {
+     "task": "u5x_c08",
+     "after": "u5x_c14",
+     "from": 7,
+     "to": 13,
+     "partRunsBefore": 2,
+     "partRunsAfter": 1,
+     "story": [],
+     "rescoredPartRuns": 1,
+     "curveFlagsBefore": [],
+     "curveFlagsAfter": [],
+     "rescoredOK": true
+    }
+   },
+   {
+    "cat": "böyük səhnə",
+    "part": "a1_en_b6_d2",
+    "ids": [
+     "u6d2_c03",
+     "u6d2_c05",
+     "u6d2_c07",
+     "u6d2_c08",
+     "u6d2_c09"
+    ],
+    "len": 5,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "uzun oxu",
+    "part": "a1_en_b6_d3",
+    "ids": [
+     "u6d3_c09",
+     "u6d3_c10"
+    ],
+    "len": 2,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "düşünmə: cümlə",
+    "part": "a1_en_b6_d4",
+    "ids": [
+     "u6d4_c07",
+     "u6d4_c08",
+     "u6d4_c09",
+     "u6d4_c10"
+    ],
+    "len": 4,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "uzun oxu",
+    "part": "a1_en_b6_d5",
+    "ids": [
+     "u6d5_c09",
+     "u6d5_c10"
+    ],
+    "len": 2,
+    "exam": false,
+    "fix": {
+     "task": "u6d5_c09",
+     "after": "u6d5_c12",
+     "from": 6,
+     "to": 8,
+     "partRunsBefore": 2,
+     "partRunsAfter": 0,
+     "story": [
+      "u6d5_c12"
+     ],
+     "rescoredPartRuns": 0,
+     "curveFlagsBefore": [],
+     "curveFlagsAfter": [],
+     "rescoredOK": true
+    }
+   },
+   {
+    "cat": "böyük səhnə",
+    "part": "a1_en_b6_d5",
+    "ids": [
+     "u6d5_c05",
+     "u6d5_c07",
+     "u6d5_c08",
+     "u6d5_c09"
+    ],
+    "len": 4,
+    "exam": false,
+    "fix": {
+     "task": "u6d5_c09",
+     "after": "u6d5_c12",
+     "from": 6,
+     "to": 8,
+     "partRunsBefore": 2,
+     "partRunsAfter": 0,
+     "story": [
+      "u6d5_c12"
+     ],
+     "rescoredPartRuns": 0,
+     "curveFlagsBefore": [],
+     "curveFlagsAfter": [],
+     "rescoredOK": true
+    }
+   },
+   {
+    "cat": "uzun oxu",
+    "part": "a1_en_b6_d6",
+    "ids": [
+     "u6d6_c06",
+     "u6d6_c10"
+    ],
+    "len": 2,
+    "exam": false,
+    "fix": null
+   },
+   {
+    "cat": "uzun oxu",
+    "part": "a1_en_b6_d7",
+    "ids": [
+     "u6d7_c09",
+     "u6d7_c10"
+    ],
+    "len": 2,
+    "exam": false,
+    "fix": null
+   }
+  ],
+  "variety": {
+   "U1D1": {
+    "n": 10,
+    "distinct": 2,
+    "acts": {
+     "type": 5,
+     "speak": 5
+    },
+    "distinctScreens": 4,
+    "longest": 2
+   },
+   "U1D2": {
+    "n": 7,
+    "distinct": 3,
+    "acts": {
+     "speak": 3,
+     "drag": 2,
+     "type": 2
+    },
+    "distinctScreens": 4,
+    "longest": 2
+   },
+   "U1D3": {
+    "n": 10,
+    "distinct": 4,
+    "acts": {
+     "drag": 1,
+     "type": 3,
+     "tap": 3,
+     "speak": 3
+    },
+    "distinctScreens": 5,
+    "longest": 1
+   },
+   "U1D4": {
+    "n": 9,
+    "distinct": 4,
+    "acts": {
+     "drag": 2,
+     "type": 2,
+     "speak": 4,
+     "tap": 1
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U1D5": {
+    "n": 10,
+    "distinct": 4,
+    "acts": {
+     "tap": 2,
+     "speak": 3,
+     "drag": 3,
+     "type": 2
+    },
+    "distinctScreens": 5,
+    "longest": 3
+   },
+   "U1D6": {
+    "n": 10,
+    "distinct": 4,
+    "acts": {
+     "drag": 2,
+     "tap": 2,
+     "speak": 4,
+     "type": 2
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U1D7": {
+    "n": 8,
+    "distinct": 4,
+    "acts": {
+     "tap": 1,
+     "drag": 2,
+     "speak": 3,
+     "type": 2
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U1D8": {
+    "n": 11,
+    "distinct": 4,
+    "acts": {
+     "tap": 2,
+     "type": 3,
+     "speak": 3,
+     "drag": 3
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U1X": {
+    "n": 14,
+    "distinct": 4,
+    "acts": {
+     "tap": 1,
+     "type": 4,
+     "drag": 5,
+     "speak": 4
+    },
+    "distinctScreens": 6,
+    "longest": 1
+   },
+   "U2D1": {
+    "n": 16,
+    "distinct": 4,
+    "acts": {
+     "speak": 5,
+     "tap": 6,
+     "drag": 1,
+     "type": 4
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U2D2": {
+    "n": 10,
+    "distinct": 4,
+    "acts": {
+     "tap": 4,
+     "type": 3,
+     "speak": 2,
+     "drag": 1
+    },
+    "distinctScreens": 4,
+    "longest": 2
+   },
+   "U2D3": {
+    "n": 18,
+    "distinct": 4,
+    "acts": {
+     "type": 2,
+     "speak": 7,
+     "tap": 8,
+     "drag": 1
+    },
+    "distinctScreens": 4,
+    "longest": 2
+   },
+   "U2D4": {
+    "n": 11,
+    "distinct": 4,
+    "acts": {
+     "type": 3,
+     "tap": 3,
+     "speak": 4,
+     "drag": 1
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U2D5": {
+    "n": 12,
+    "distinct": 4,
+    "acts": {
+     "drag": 3,
+     "type": 3,
+     "speak": 4,
+     "tap": 2
+    },
+    "distinctScreens": 6,
+    "longest": 1
+   },
+   "U2D6": {
+    "n": 12,
+    "distinct": 4,
+    "acts": {
+     "tap": 4,
+     "drag": 1,
+     "type": 5,
+     "speak": 2
+    },
+    "distinctScreens": 4,
+    "longest": 2
+   },
+   "U2D7": {
+    "n": 21,
+    "distinct": 4,
+    "acts": {
+     "tap": 9,
+     "speak": 4,
+     "type": 5,
+     "drag": 3
+    },
+    "distinctScreens": 4,
+    "longest": 4
+   },
+   "U2D8": {
+    "n": 12,
+    "distinct": 3,
+    "acts": {
+     "tap": 5,
+     "speak": 3,
+     "type": 4
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U2X": {
+    "n": 15,
+    "distinct": 4,
+    "acts": {
+     "tap": 7,
+     "speak": 4,
+     "type": 3,
+     "drag": 1
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U3D1": {
+    "n": 11,
+    "distinct": 4,
+    "acts": {
+     "tap": 2,
+     "type": 3,
+     "speak": 4,
+     "drag": 2
+    },
+    "distinctScreens": 6,
+    "longest": 2
+   },
+   "U3D2": {
+    "n": 21,
+    "distinct": 4,
+    "acts": {
+     "tap": 7,
+     "speak": 6,
+     "type": 6,
+     "drag": 2
+    },
+    "distinctScreens": 6,
+    "longest": 4
+   },
+   "U3D3": {
+    "n": 21,
+    "distinct": 4,
+    "acts": {
+     "tap": 3,
+     "type": 7,
+     "drag": 6,
+     "speak": 5
+    },
+    "distinctScreens": 4,
+    "longest": 2
+   },
+   "U3D4": {
+    "n": 11,
+    "distinct": 4,
+    "acts": {
+     "tap": 2,
+     "speak": 4,
+     "drag": 2,
+     "type": 3
+    },
+    "distinctScreens": 6,
+    "longest": 2
+   },
+   "U3D5": {
+    "n": 17,
+    "distinct": 4,
+    "acts": {
+     "tap": 2,
+     "drag": 6,
+     "speak": 5,
+     "type": 4
+    },
+    "distinctScreens": 6,
+    "longest": 2
+   },
+   "U3D6": {
+    "n": 10,
+    "distinct": 4,
+    "acts": {
+     "tap": 2,
+     "speak": 3,
+     "drag": 2,
+     "type": 3
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U3D7": {
+    "n": 11,
+    "distinct": 4,
+    "acts": {
+     "tap": 3,
+     "type": 3,
+     "speak": 3,
+     "drag": 2
+    },
+    "distinctScreens": 4,
+    "longest": 3
+   },
+   "U3D8": {
+    "n": 12,
+    "distinct": 4,
+    "acts": {
+     "drag": 3,
+     "speak": 4,
+     "tap": 3,
+     "type": 2
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U3X": {
+    "n": 13,
+    "distinct": 4,
+    "acts": {
+     "speak": 4,
+     "tap": 4,
+     "type": 3,
+     "drag": 2
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U4D1": {
+    "n": 11,
+    "distinct": 4,
+    "acts": {
+     "tap": 3,
+     "type": 3,
+     "drag": 2,
+     "speak": 3
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U4D2": {
+    "n": 20,
+    "distinct": 4,
+    "acts": {
+     "tap": 2,
+     "type": 7,
+     "speak": 6,
+     "drag": 5
+    },
+    "distinctScreens": 4,
+    "longest": 2
+   },
+   "U4D3": {
+    "n": 9,
+    "distinct": 4,
+    "acts": {
+     "drag": 4,
+     "type": 2,
+     "speak": 2,
+     "tap": 1
+    },
+    "distinctScreens": 4,
+    "longest": 2
+   },
+   "U4D4": {
+    "n": 11,
+    "distinct": 4,
+    "acts": {
+     "drag": 2,
+     "tap": 3,
+     "type": 3,
+     "speak": 3
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U4D5": {
+    "n": 11,
+    "distinct": 4,
+    "acts": {
+     "drag": 2,
+     "tap": 1,
+     "type": 4,
+     "speak": 4
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U4D6": {
+    "n": 13,
+    "distinct": 4,
+    "acts": {
+     "drag": 3,
+     "tap": 3,
+     "type": 3,
+     "speak": 4
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U4D7": {
+    "n": 9,
+    "distinct": 4,
+    "acts": {
+     "tap": 2,
+     "speak": 3,
+     "drag": 2,
+     "type": 2
+    },
+    "distinctScreens": 5,
+    "longest": 1
+   },
+   "U4D8": {
+    "n": 12,
+    "distinct": 4,
+    "acts": {
+     "tap": 4,
+     "speak": 5,
+     "drag": 1,
+     "type": 2
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U4X": {
+    "n": 14,
+    "distinct": 4,
+    "acts": {
+     "speak": 4,
+     "tap": 4,
+     "type": 4,
+     "drag": 2
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U5D1": {
+    "n": 15,
+    "distinct": 4,
+    "acts": {
+     "tap": 3,
+     "drag": 2,
+     "speak": 5,
+     "type": 5
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U5D2": {
+    "n": 8,
+    "distinct": 4,
+    "acts": {
+     "tap": 2,
+     "speak": 3,
+     "drag": 1,
+     "type": 2
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U5D3": {
+    "n": 14,
+    "distinct": 4,
+    "acts": {
+     "drag": 2,
+     "tap": 5,
+     "speak": 5,
+     "type": 2
+    },
+    "distinctScreens": 5,
+    "longest": 3
+   },
+   "U5D4": {
+    "n": 15,
+    "distinct": 4,
+    "acts": {
+     "tap": 4,
+     "speak": 6,
+     "drag": 2,
+     "type": 3
+    },
+    "distinctScreens": 6,
+    "longest": 3
+   },
+   "U5D5": {
+    "n": 15,
+    "distinct": 4,
+    "acts": {
+     "tap": 6,
+     "speak": 4,
+     "type": 4,
+     "drag": 1
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U5D6": {
+    "n": 8,
+    "distinct": 4,
+    "acts": {
+     "speak": 2,
+     "drag": 3,
+     "tap": 1,
+     "type": 2
+    },
+    "distinctScreens": 4,
+    "longest": 2
+   },
+   "U5D7": {
+    "n": 8,
+    "distinct": 3,
+    "acts": {
+     "tap": 4,
+     "type": 2,
+     "speak": 2
+    },
+    "distinctScreens": 4,
+    "longest": 2
+   },
+   "U5D8": {
+    "n": 11,
+    "distinct": 4,
+    "acts": {
+     "tap": 3,
+     "speak": 3,
+     "type": 3,
+     "drag": 2
+    },
+    "distinctScreens": 5,
+    "longest": 1
+   },
+   "U5X": {
+    "n": 14,
+    "distinct": 4,
+    "acts": {
+     "speak": 5,
+     "type": 3,
+     "tap": 5,
+     "drag": 1
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U6D1": {
+    "n": 7,
+    "distinct": 4,
+    "acts": {
+     "speak": 3,
+     "drag": 2,
+     "tap": 1,
+     "type": 1
+    },
+    "distinctScreens": 4,
+    "longest": 1
+   },
+   "U6D2": {
+    "n": 6,
+    "distinct": 4,
+    "acts": {
+     "tap": 1,
+     "speak": 3,
+     "drag": 1,
+     "type": 1
+    },
+    "distinctScreens": 4,
+    "longest": 2
+   },
+   "U6D3": {
+    "n": 8,
+    "distinct": 4,
+    "acts": {
+     "tap": 2,
+     "drag": 2,
+     "speak": 2,
+     "type": 2
+    },
+    "distinctScreens": 4,
+    "longest": 1
+   },
+   "U6D4": {
+    "n": 7,
+    "distinct": 3,
+    "acts": {
+     "speak": 4,
+     "drag": 2,
+     "type": 1
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U6D5": {
+    "n": 9,
+    "distinct": 4,
+    "acts": {
+     "speak": 3,
+     "type": 2,
+     "tap": 3,
+     "drag": 1
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U6D6": {
+    "n": 8,
+    "distinct": 4,
+    "acts": {
+     "speak": 3,
+     "type": 2,
+     "tap": 2,
+     "drag": 1
+    },
+    "distinctScreens": 4,
+    "longest": 2
+   },
+   "U6D7": {
+    "n": 8,
+    "distinct": 4,
+    "acts": {
+     "type": 3,
+     "drag": 2,
+     "tap": 2,
+     "speak": 1
+    },
+    "distinctScreens": 4,
+    "longest": 1
+   },
+   "U6D8": {
+    "n": 11,
+    "distinct": 4,
+    "acts": {
+     "drag": 3,
+     "speak": 4,
+     "tap": 1,
+     "type": 3
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   },
+   "U6X": {
+    "n": 15,
+    "distinct": 4,
+    "acts": {
+     "speak": 5,
+     "type": 4,
+     "drag": 3,
+     "tap": 3
+    },
+    "distinctScreens": 5,
+    "longest": 2
+   }
+  },
+  "dayRunsNow": [
+   {
+    "cat": "düşünmə: xatırlama",
+    "day": "U1D1",
+    "ids": [
+     "d1_c03",
+     "d1_c04",
+     "d1_c05",
+     "d1_c07a"
+    ],
+    "len": 4,
+    "cross": false
+   },
+   {
+    "cat": "sürükləmə",
+    "day": "U1D5",
+    "ids": [
+     "d5_c06",
+     "d5_c07",
+     "d5_c08"
+    ],
+    "len": 3,
+    "cross": false
+   },
+   {
+    "cat": "böyük səhnə",
+    "day": "U1D5",
+    "ids": [
+     "d5_c02",
+     "d5_c04",
+     "d5_c11",
+     "d5_c06",
+     "d5_c07",
+     "d5_c08"
+    ],
+    "len": 6,
+    "cross": false
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "day": "U1X",
+    "ids": [
+     "u1x_c10",
+     "u1x_c11",
+     "u1x_c12"
+    ],
+    "len": 3,
+    "cross": false
+   },
+   {
+    "cat": "D≥7 yan-yana",
+    "day": "U1X",
+    "ids": [
+     "u1x_c10",
+     "u1x_c11"
+    ],
+    "len": 2,
+    "cross": false
+   },
+   {
+    "cat": "düşünmə: xatırlama",
+    "day": "U2D1",
+    "ids": [
+     "u2d1b_c09",
+     "u2d1b_c10",
+     "u2d1b_c11",
+     "u2d1b_c12"
+    ],
+    "len": 4,
+    "cross": false
+   },
+   {
+    "cat": "dinləmə",
+    "day": "U2D3",
+    "ids": [
+     "u2d3b_c05",
+     "u2d3b_c07",
+     "u2d3b_c17"
+    ],
+    "len": 3,
+    "cross": false
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "day": "U2D4",
+    "ids": [
+     "u2d4_c16",
+     "u2d4_c12"
+    ],
+    "len": 2,
+    "cross": false
+   },
+   {
+    "cat": "dinləmə",
+    "day": "U2D7",
+    "ids": [
+     "u2d7b_c05",
+     "u2d7b_c07",
+     "u2d7b_c15"
+    ],
+    "len": 3,
+    "cross": true
+   },
+   {
+    "cat": "toxunma",
+    "day": "U2D7",
+    "ids": [
+     "u2d7b_c05",
+     "u2d7b_c07",
+     "u2d7b_c15",
+     "u2d7b_c14"
+    ],
+    "len": 4,
+    "cross": true
+   },
+   {
+    "cat": "yazı",
+    "day": "U3D2",
+    "ids": [
+     "u3d2b_c03",
+     "u3d2b_c05",
+     "u3d2b_c07"
+    ],
+    "len": 3,
+    "cross": true
+   },
+   {
+    "cat": "dinləmə",
+    "day": "U3D2",
+    "ids": [
+     "u3d2a_c09",
+     "u3d2a_c17",
+     "u3d2a_c14"
+    ],
+    "len": 3,
+    "cross": true
+   },
+   {
+    "cat": "toxunma",
+    "day": "U3D2",
+    "ids": [
+     "u3d2a_c16",
+     "u3d2a_c09",
+     "u3d2a_c17",
+     "u3d2a_c14"
+    ],
+    "len": 4,
+    "cross": true
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "day": "U3D2",
+    "ids": [
+     "u3d2a_c05",
+     "u3d2a_c07"
+    ],
+    "len": 2,
+    "cross": false
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "day": "U3D2",
+    "ids": [
+     "u3d2b_c17",
+     "u3d2b_c13"
+    ],
+    "len": 2,
+    "cross": false
+   },
+   {
+    "cat": "düşünmə: tanıma",
+    "day": "U3D2",
+    "ids": [
+     "u3d2a_c09",
+     "u3d2a_c17",
+     "u3d2a_c14",
+     "u3d2a_c11"
+    ],
+    "len": 4,
+    "cross": true
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "day": "U3D4",
+    "ids": [
+     "u3d4_c07",
+     "u3d4_c09"
+    ],
+    "len": 2,
+    "cross": false
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "day": "U3D6",
+    "ids": [
+     "u3d6_c05",
+     "u3d6_c15"
+    ],
+    "len": 2,
+    "cross": false
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "day": "U3D6",
+    "ids": [
+     "u3d6_c07",
+     "u3d6_c09"
+    ],
+    "len": 2,
+    "cross": false
+   },
+   {
+    "cat": "danışıq",
+    "day": "U3D7",
+    "ids": [
+     "u3d7_c14",
+     "u3d7_c15",
+     "u3d7_c09"
+    ],
+    "len": 3,
+    "cross": true
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "day": "U3D7",
+    "ids": [
+     "u3d7_c15",
+     "u3d7_c09"
+    ],
+    "len": 2,
+    "cross": false
+   },
+   {
+    "cat": "D≥7 yan-yana",
+    "day": "U3D7",
+    "ids": [
+     "u3d7_c15",
+     "u3d7_c09"
+    ],
+    "len": 2,
+    "cross": false
+   },
+   {
+    "cat": "dinləmə",
+    "day": "U4D2",
+    "ids": [
+     "u4d2b_c03",
+     "u4d2b_c05",
+     "u4d2b_c07"
+    ],
+    "len": 3,
+    "cross": false
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "day": "U4D2",
+    "ids": [
+     "u4d2b_c07",
+     "u4d2b_c12"
+    ],
+    "len": 2,
+    "cross": true
+   },
+   {
+    "cat": "düşünmə: cümlə",
+    "day": "U4D2",
+    "ids": [
+     "u4d2a_c05",
+     "u4d2a_c14",
+     "u4d2a_c07",
+     "u4d2a_c16"
+    ],
+    "len": 4,
+    "cross": false
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "day": "U4D3",
+    "ids": [
+     "u4d3_c15",
+     "u4d3_c16"
+    ],
+    "len": 2,
+    "cross": false
+   },
+   {
+    "cat": "düşünmə: cümlə",
+    "day": "U4D5",
+    "ids": [
+     "u4d5_c14",
+     "u4d5_c15",
+     "u4d5_c16",
+     "u4d5_c07",
+     "u4d5_c09"
+    ],
+    "len": 5,
+    "cross": true
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "day": "U4X",
+    "ids": [
+     "u4x_c14",
+     "u4x_c15"
+    ],
+    "len": 2,
+    "cross": false
+   },
+   {
+    "cat": "düşünmə: xatırlama",
+    "day": "U5D1",
+    "ids": [
+     "u5d1_c06",
+     "u5d1_c07",
+     "u5d1_c08",
+     "u5d1_c09"
+    ],
+    "len": 4,
+    "cross": false
+   },
+   {
+    "cat": "böyük səhnə",
+    "day": "U5D2",
+    "ids": [
+     "u5d2_c03",
+     "u5d2_c04",
+     "u5d2_c05",
+     "u5d2_c08"
+    ],
+    "len": 4,
+    "cross": false
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "day": "U5D2",
+    "ids": [
+     "u5d2_c05",
+     "u5d2_c08",
+     "u5d2_c09"
+    ],
+    "len": 3,
+    "cross": false
+   },
+   {
+    "cat": "böyük səhnə",
+    "day": "U5D3",
+    "ids": [
+     "u5d3_c04",
+     "u5d3_c06",
+     "u5d3_c08",
+     "u5d3_c09"
+    ],
+    "len": 4,
+    "cross": false
+   },
+   {
+    "cat": "böyük səhnə",
+    "day": "U5D3",
+    "ids": [
+     "u5d3_c11",
+     "u5d3_c21",
+     "u5d3_c23",
+     "u5d3_c24",
+     "u5d3_c25",
+     "u5d3_c26"
+    ],
+    "len": 6,
+    "cross": true
+   },
+   {
+    "cat": "danışıq",
+    "day": "U5D4",
+    "ids": [
+     "u5d4_c09",
+     "u5d4_c10",
+     "u5d4_c22"
+    ],
+    "len": 3,
+    "cross": true
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "day": "U5D4",
+    "ids": [
+     "u5d4_c04",
+     "u5d4_c05"
+    ],
+    "len": 2,
+    "cross": false
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "day": "U5D4",
+    "ids": [
+     "u5d4_c10",
+     "u5d4_c22",
+     "u5d4_c23"
+    ],
+    "len": 3,
+    "cross": true
+   },
+   {
+    "cat": "düşünmə: cümlə",
+    "day": "U5D4",
+    "ids": [
+     "u5d4_c08",
+     "u5d4_c09",
+     "u5d4_c10",
+     "u5d4_c22"
+    ],
+    "len": 4,
+    "cross": true
+   },
+   {
+    "cat": "çətin (D≥6)",
+    "day": "U5D5",
+    "ids": [
+     "u5d5_c08",
+     "u5d5_c09"
+    ],
+    "len": 2,
+    "cross": false
+   },
+   {
+    "cat": "D≥7 yan-yana",
+    "day": "U5D5",
+    "ids": [
+     "u5d5_c08",
+     "u5d5_c09"
+    ],
+    "len": 2,
+    "cross": false
+   },
+   {
+    "cat": "böyük səhnə",
+    "day": "U5D6",
+    "ids": [
+     "u5d6_c04",
+     "u5d6_c06",
+     "u5d6_c08",
+     "u5d6_c09",
+     "u5d6_c10",
+     "u5d6_c11"
+    ],
+    "len": 6,
+    "cross": false
+   },
+   {
+    "cat": "uzun oxu",
+    "day": "U5X",
+    "ids": [
+     "u5x_c14",
+     "u5x_c15"
+    ],
+    "len": 2,
+    "cross": false
+   },
+   {
+    "cat": "böyük səhnə",
+    "day": "U5X",
+    "ids": [
+     "u5x_c04",
+     "u5x_c05",
+     "u5x_c06",
+     "u5x_c07",
+     "u5x_c08"
+    ],
+    "len": 5,
+    "cross": false
+   },
+   {
+    "cat": "böyük səhnə",
+    "day": "U6D2",
+    "ids": [
+     "u6d2_c03",
+     "u6d2_c05",
+     "u6d2_c07",
+     "u6d2_c08",
+     "u6d2_c09"
+    ],
+    "len": 5,
+    "cross": false
+   },
+   {
+    "cat": "uzun oxu",
+    "day": "U6D3",
+    "ids": [
+     "u6d3_c09",
+     "u6d3_c10"
+    ],
+    "len": 2,
+    "cross": false
+   },
+   {
+    "cat": "düşünmə: cümlə",
+    "day": "U6D4",
+    "ids": [
+     "u6d4_c07",
+     "u6d4_c08",
+     "u6d4_c09",
+     "u6d4_c10"
+    ],
+    "len": 4,
+    "cross": false
+   },
+   {
+    "cat": "uzun oxu",
+    "day": "U6D5",
+    "ids": [
+     "u6d5_c09",
+     "u6d5_c10"
+    ],
+    "len": 2,
+    "cross": false
+   },
+   {
+    "cat": "böyük səhnə",
+    "day": "U6D5",
+    "ids": [
+     "u6d5_c05",
+     "u6d5_c07",
+     "u6d5_c08",
+     "u6d5_c09"
+    ],
+    "len": 4,
+    "cross": false
+   },
+   {
+    "cat": "uzun oxu",
+    "day": "U6D7",
+    "ids": [
+     "u6d7_c09",
+     "u6d7_c10"
+    ],
+    "len": 2,
+    "cross": false
+   }
+  ]
+ },
+ "meta": {
+  "load": "tools/c2_load.py",
+  "visual": "tools/c2_visual.py",
+  "memory": "tools/c2_memory.py"
+ },
+ "visual": {
+  "functions": {
+   "ACT": "real hərəkət üçün lazımdır",
+   "SIT": "situasiyanı anlamağa kömək edir",
+   "CHAT": "yalnız çat/avatar çərçivəsi",
+   "MEM": "yadda saxlamağa kömək edir",
+   "GIVE": "cavabı əvvəlcədən verir",
+   "DECO": "dekorasiya",
+   "DIST": "diqqəti yayındırır"
+  },
+  "counts": {
+   "sahne": {
+    "SIT": 12,
+    "GIVE": 8,
+    "ACT": 200,
+    "DIST": 4
+   },
+   "yungul": {
+    "CHAT": 144,
+    "SIT": 116,
+    "MEM": 24,
+    "ACT": 60,
+    "DECO": 15,
+    "GIVE": 2,
+    "DIST": 1
+   },
+   "cəmi": {
+    "CHAT": 144,
+    "SIT": 128,
+    "MEM": 24,
+    "ACT": 260,
+    "GIVE": 10,
+    "DECO": 15,
+    "DIST": 5
+   }
+  },
+  "n": 586,
+  "unmapped": [],
+  "candidates": {
+   "GIVE": 21,
+   "DIST": 5,
+   "DECO": 42,
+   "TO_YUNGUL": 8,
+   "MEM2": 31
+  },
+  "candidateIds": {
+   "GIVE": [
+    "d1_c07b",
+    "d2_c05",
+    "d3_c08",
+    "d5_c02",
+    "d5_c07",
+    "d6_c02",
+    "d6_c05",
+    "d8_c03",
+    "u1x_c02",
+    "u1x_c11",
+    "u3d2b_c07",
+    "u4d1_c05",
+    "u4d2a_c15",
+    "u4d2b_c05",
+    "u4d6_c07",
+    "u4d7_profile",
+    "u4d8_c05",
+    "u4d8_c10",
+    "u4x_c05",
+    "u4x_profile",
+    "u5d6_c08"
+   ],
+   "DIST": [
+    "d1_c07a",
+    "u5d3_c24",
+    "u5d3_c28",
+    "u5d4_c26",
+    "u6d6_c04"
+   ],
+   "DECO": [
+    "d5_c13",
+    "u2d1a_c11",
+    "u2d1b_c12",
+    "u2d6_c05",
+    "u2d7a_c10",
+    "u2d8_c08",
+    "u2x_c15",
+    "u3d2a_c15",
+    "u3d2b_c03",
+    "u3d2b_c16",
+    "u3d4_c11",
+    "u3d5b_c12",
+    "u3d7_c05",
+    "u3d7_c12",
+    "u3x_c13",
+    "u4d1_c12",
+    "u4d2a_c05",
+    "u4d2a_c16",
+    "u4d3_c13",
+    "u4d4_c07",
+    "u4d4_c13",
+    "u4d6_c14",
+    "u4d8_c13",
+    "u4x_c08",
+    "u4x_c11",
+    "u4x_c13",
+    "u5d1_c10",
+    "u5d1_c27",
+    "u5d2_c12",
+    "u5d3_c10",
+    "u5d4_c08",
+    "u5d6_c13",
+    "u5d7_c11",
+    "u6d1_c08",
+    "u6d2_c10",
+    "u6d3_c09",
+    "u6d6_c08",
+    "u6d7_c02",
+    "u6d7_c08",
+    "u6d8_c08",
+    "u6x_c03",
+    "u6x_c08"
+   ],
+   "TO_YUNGUL": [
+    "d1_c07a",
+    "d5_c11",
+    "u2d1a_c10",
+    "u4d1_c13",
+    "u5d3_c24",
+    "u5d3_c28",
+    "u5d4_c26",
+    "u6d1_c02"
+   ],
+   "MEM2": [
+    "d2_c04",
+    "d5_c08",
+    "u2d2_c03",
+    "u2d6_c03",
+    "u4d7_c07",
+    "u4d7_c11",
+    "u5d1_c05",
+    "u5d1_c07",
+    "u5d2_c05",
+    "u5d2_c08",
+    "u5d2_c10",
+    "u5d3_c23",
+    "u5d4_c03",
+    "u5d4_c05",
+    "u5d4_c08",
+    "u5d4_c23",
+    "u5d4_c29",
+    "u5d6_c09",
+    "u6d1_c04",
+    "u6d1_c09",
+    "u6d1_c10",
+    "u6d2_c05",
+    "u6d2_c09",
+    "u6d3_c03",
+    "u6d3_c05",
+    "u6d4_c06",
+    "u6d4_c08",
+    "u6d5_c03",
+    "u6d5_c08",
+    "u6d6_c02",
+    "u6d6_c08"
+   ]
+  },
+  "accepted": {
+   "GIVE": 10,
+   "GIVEfull": 5,
+   "DIST": 5,
+   "DECO": 15,
+   "TO_YUNGUL": 4
+  },
+  "giveInExam": [
+   "u1x_c02",
+   "u1x_c11"
+  ],
+  "memSupportProps": 31,
+  "splitNow": {
+   "yungul": 362,
+   "sahne": 224,
+   "sekilsiz": 54
+  },
+  "splitAfter": {
+   "yungul": 366,
+   "sahne": 220,
+   "sekilsiz": 54
+  },
+  "lists": {
+   "GIVE": {
+    "d8_c03": [
+     "tam",
+     "Lamir \"thanks\", Tessa \"bye\" pozasındadır; tanış olan (hədəf) yeganə adi pozalı adamdır — dinləmədən tapılır",
+     "pozaları neytral et (lamir_talk, tessa_talk); jest cavabdan sonra"
+    ],
+    "u1x_c11": [
+     "tam",
+     "imtahan: \"Thanks!\" deyən İlora thanks, \"Goodbye!\" deyən Tessa bye pozasındadır — 3 balondan 2-si şəkildən",
+     "imtahanda pozalar neytral olsun"
+    ],
+    "d2_c05": [
+     "tam",
+     "\"Bye!\" deyən Tessa bye pozasındadır: palto hədəfi dinləmədən tapılır",
+     "Tessa → tessa_talk; jest nəticədə"
+    ],
+    "d6_c02": [
+     "tam",
+     "📕 kitabı alan İlora thanks pozasındadır (\"Thank you!\" deyən) — dinləmədən tapılır",
+     "İlora → ilora_talk"
+    ],
+    "u4d2b_c05": [
+     "tam",
+     "diktə (L1.qeyd): yaşlı qadının şəkli \"grandmother\" sözünü dinləmədən verir",
+     "şəkil cavabdan sonra açılsın və ya şəkilsiz albom xanası"
+    ],
+    "u1x_c02": [
+     "qismən",
+     "imtahan: \"Thank you!\" deyən Lamir thanks pozasındadır — 3-dən 1-i aradan çıxır",
+     "pozaları neytral et"
+    ],
+    "d5_c02": [
+     "qismən",
+     "\"Bye!\" deyən Lamir bye pozasındadır — 3-dən 1-i aradan çıxır",
+     "lamir_bye → lamir_talk"
+    ],
+    "d3_c08": [
+     "qismən",
+     "gedən qonaq (Tessa) bye pozasındadır — 4 sətirdən 1-i aradan çıxır",
+     "tessa_bye → tessa_talk"
+    ],
+    "d6_c05": [
+     "qismən",
+     "\"Thank you!\" deyən Lamir thanks pozasındadır — 3-dən 1-i aradan çıxır",
+     "lamir_thanks → lamir_talk"
+    ],
+    "u4d2a_c15": [
+     "qismən",
+     "diktə: gənc qızın şəkli cavabı \"sister/daughter\"-ə endirir",
+     "şəkil cavabdan sonra açılsın"
+    ]
+   },
+   "DIST": {
+    "u5d3_c24": "İlora \"thanks\" pozasındadır, amma öyrənən hələ açarı verməyib: reaksiya əvvəlcədən görünür",
+    "u5d3_c28": "eyni: sual \"Where's my bag?\" gəlir, şəkil isə artıq təşəkkürü göstərir",
+    "u5d4_c26": "eyni: \"Where are my glasses?\" sualı, şəkildə artıq təşəkkür",
+    "u6d6_c04": "eyni: öyrənən şorbanı hələ tərifləməyib, İlora artıq \"thanks\" pozasındadır",
+    "u6d2_c10": "sual içki haqqındadır, şəkildə isə meyvə dəsti var"
+   },
+   "DECO": {
+    "d5_c13": "R1.cavabsiz: telefon ikonu; iş yalnız mesaj strukturudur",
+    "u2d1a_c11": "W1.sesli: çay fincanı; say səsdən gəlir",
+    "u2d1b_c12": "W1.cavab: avtobus; cavab mətndən gəlir",
+    "u4d4_c07": "R1.cavabsiz: ailə şəkli; iş mesaj strukturudur",
+    "u4x_c08": "R1.cavabsiz (imtahan): ailə şəkli; iş mesaj strukturudur",
+    "u5d3_c10": "W1.cavab: çətir; çətir mətndə deyilir",
+    "u5d4_c08": "W1.cavab: qələm; mətndə deyilir",
+    "u5d6_c13": "W1.ilk: şarj cihazı; mətndə deyilir",
+    "u5d7_c11": "R1.cavabsiz: çətir; iş mesaj strukturudur",
+    "u6d1_c08": "R1.cavabsiz: çay fincanı; iş mesaj strukturudur",
+    "u6d3_c09": "R1.cavabsiz: çanta; iş mesaj strukturudur",
+    "u6d6_c08": "W1.cavab: tort; cavab mətndən gəlir",
+    "u6d7_c02": "W1.cavab: çay fincanı; fikir mətndədir",
+    "u6d7_c08": "W1.iki: çay fincanı, mövzu şokolad və içki sualıdır",
+    "u6x_c03": "W1.cavab (imtahan): çay fincanı; imtina mətndə deyilir"
+   },
+   "TO_YUNGUL": {
+    "u2d1a_c10": "lift: bir qadın; vəziyyət mətndə tamdır — yungul (lift paneli ikonu) kifayət",
+    "u4d1_c13": "qapıda Tessa: bir adam; yungul kifayət",
+    "u6d1_c02": "qapıda Tessa + qələm: yungul + qələm ikonu kifayət",
+    "d5_c11": "Lamir + kitab: bir adam; yungul kifayət"
+   }
+  }
+ },
+ "memory": {
+  "ladder": {
+   "müstəqil düz (pillə 1), hamısı düz": [
+    {
+     "age": 3,
+     "gap": 3,
+     "stageBefore": 1,
+     "correct": true
+    },
+    {
+     "age": 10,
+     "gap": 7,
+     "stageBefore": 2,
+     "correct": true
+    },
+    {
+     "age": 24,
+     "gap": 14,
+     "stageBefore": 3,
+     "correct": true
+    },
+    {
+     "age": 54,
+     "gap": 30,
+     "stageBefore": 4,
+     "correct": true
+    },
+    {
+     "age": 84,
+     "gap": 30,
+     "stageBefore": 4,
+     "correct": true
+    },
+    {
+     "age": 114,
+     "gap": 30,
+     "stageBefore": 4,
+     "correct": true
+    }
+   ],
+   "çətin (pillə 0), hamısı düz": [
+    {
+     "age": 1,
+     "gap": 1,
+     "stageBefore": 0,
+     "correct": true
+    },
+    {
+     "age": 4,
+     "gap": 3,
+     "stageBefore": 1,
+     "correct": true
+    },
+    {
+     "age": 11,
+     "gap": 7,
+     "stageBefore": 2,
+     "correct": true
+    },
+    {
+     "age": 25,
+     "gap": 14,
+     "stageBefore": 3,
+     "correct": true
+    },
+    {
+     "age": 55,
+     "gap": 30,
+     "stageBefore": 4,
+     "correct": true
+    },
+    {
+     "age": 85,
+     "gap": 30,
+     "stageBefore": 4,
+     "correct": true
+    }
+   ],
+   "pillə 1, 3-cü təkrarda səhv": [
+    {
+     "age": 3,
+     "gap": 3,
+     "stageBefore": 1,
+     "correct": true
+    },
+    {
+     "age": 10,
+     "gap": 7,
+     "stageBefore": 2,
+     "correct": true
+    },
+    {
+     "age": 24,
+     "gap": 14,
+     "stageBefore": 3,
+     "correct": false
+    },
+    {
+     "age": 27,
+     "gap": 3,
+     "stageBefore": 1,
+     "correct": true
+    },
+    {
+     "age": 34,
+     "gap": 7,
+     "stageBefore": 2,
+     "correct": true
+    },
+    {
+     "age": 48,
+     "gap": 14,
+     "stageBefore": 3,
+     "correct": true
+    }
+   ]
+  },
+  "lessonTasks": 555,
+  "poolTasks": 159,
+  "lessonVariants": {
+   "all": {
+    "yalnız adam dəyişir": 122,
+    "başqa situasiya (yer/kanal/məqsəd)": 415,
+    "yalnız fakt": 16,
+    "aydın deyil": 2
+   },
+   "reviewToday": {
+    "yalnız adam dəyişir": 101,
+    "başqa situasiya (yer/kanal/məqsəd)": 265,
+    "yalnız fakt": 11,
+    "aydın deyil": 2
+   },
+   "speaking": {
+    "başqa situasiya (yer/kanal/məqsəd)": 150,
+    "yalnız adam dəyişir": 21,
+    "yalnız fakt": 5
+   },
+   "speakingWithWrittenTwin": 176
+  },
+  "poolVariants": {
+   "all": {
+    "başqa situasiya (yer/kanal/məqsəd)": 59,
+    "yalnız fakt": 31,
+    "yalnız adam dəyişir": 69
+   },
+   "reviewToday": {
+    "başqa situasiya (yer/kanal/məqsəd)": 43,
+    "yalnız fakt": 28,
+    "yalnız adam dəyişir": 57
+   },
+   "speaking": {
+    "başqa situasiya (yer/kanal/məqsəd)": 16,
+    "yalnız adam dəyişir": 12,
+    "yalnız fakt": 3
+   },
+   "speakingWithWrittenTwin": 31
+  },
+  "lessonChangeParts": {
+   "adam": 404,
+   "fakt": 409,
+   "yer": 405,
+   "polyarlıq": 46,
+   "kanal": 10,
+   "məqsəd": 2,
+   "rol": 3
+  },
+  "speakingLesson": 176,
+  "examTasks": 85
+ }
+}

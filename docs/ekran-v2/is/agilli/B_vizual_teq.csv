@@ -37,7 +37,7 @@ d4_c09,U1,d4,8,W1,W1.sesli,yungul,bun_talk,,,Səsli mesaj: messencer və kiçik 
 d4_c12,U1,d4,9,S3,S3.budaq,yungul,bun_talk,,,"Söhbət ağacı: bir tərəf-müqabil, fon lazım deyil"
 d5_c02,U1,d5,1,L1,L1.tap,sahne,lamir_bye|glasses_talk|cafeman_talk,,bg_course_morning,Bir neçə adam: kimin danışdığını görmək lazımdır
 d5_c04,U1,d5,2,S1,S1.novbe,sahne,ilora_thanks|lamir_smile|new:pose_hold_item,new:pen|new:book,bg_course_morning,İki-üç adam və hərəkət birlikdə görünməlidir
-d5_c11,U1,d5,3,S1,S1.cavab,sahne,lamir_thanks,new:book,bg_course_morning,Nə deyəcəyini hərəkət və yer göstərir
+d5_c11,U1,d5,3,S1,S1.cavab,yungul,lamir_thanks,new:book,,Lamir kitaba görə təşəkkür edir: kiçik avatar və kitab qalır (təşəkkürün səbəbi görünür); yalnız kurs fonu gedir — R15 (sahib 15 Dek 2026)
 d5_c06,U1,d5,4,R1,R1.kime,sahne,cafeman_talk|glasses_neutral|curly_neutral,tea_cup|phone,bg_cafe_table,Balonu deyən adama aparmaq: adamlar şəkildə görünməlidir
 d5_c07,U1,d5,5,L1,L1.kime,sahne,ilora_thanks|lamir_talk|tessa_talk|cafeman_talk,backpack,bg_cafe_table,Əşyanı adama vermək: adamlar və əşya görünməlidir
 d5_c08,U1,d5,6,L1,L1.hazirla,sahne,tessa_talk|lamir_talk|glasses_talk|cafeman_talk,tea_cup,bg_cafe_table,Sini və ya masa: əşyalar real şəkil kimi qoyulur
@@ -484,7 +484,7 @@ u5d3_c10,U5,d3,6,W1,W1.cavab,yungul,lamir_neutral,umbrella,,Messencer görünü�
 u5d3_c11,U5,d3,7,S2,S2.sec,sahne,tessa_talk,phone,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
 u5d3_c21,U5,d3,1,S1,S1.cavab,sahne,ilora_think,tea_cup,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
 u5d3_c23,U5,d3,2,L1,L1.ferq,sahne,tessa_talk|ilora_talk,notebook|new:box,,Əşya və ya yer şəkildə seçilir
-u5d3_c24,U5,d3,3,S1,S1.basla,sahne,ilora_thanks,keys,kod:DrawnScene_room,Nə deyəcəyini hərəkət və yer göstərir
+u5d3_c24,U5,d3,3,S1,S1.basla,yungul,ilora_talk,keys|new:hand_give,,"""Here it is!"" anı: otaq fonu gedir; İloranın kiçik təsviri qalır, açar görünür və öyrənənin əli onu İloraya uzadır (new:hand_give — hərəkətsiz ikon yox). İlora təşəkkür pozasında deyil: təşəkkür yalnız cavabdan sonra (C §2.4). Sahibin qərarı 15 Dek 2026, R15"
 u5d3_c25,U5,d3,4,L1,L1.tap,sahne,ilora_think|tessa_talk,phone|new:box,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
 u5d3_c26,U5,d3,5,R1,R1.son,sahne,lamir_listen,backpack|new:laptop,kod:DrawnScene_room,Əşyanın yeri otaqda görünməlidir
 u5d3_c27,U5,d3,6,W1,W1.cavab,yungul,ilora_neutral|lamir_neutral,backpack|new:wallet,,Messencer görünüşü: kiçik avatar kifayətdir
@@ -523,7 +523,7 @@ u5d6_c04,U5,d6,1,S1,S1.basla,sahne,tessa_talk,backpack|notebook|new:pen|new:book
 u5d6_c06,U5,d6,2,R1,R1.kime,sahne,ilora_talk|lamir_talk|tessa_listen,new:pen|new:book,bg_course_morning,Əşyanı adama vermək: adamlar və əşya görünməlidir
 u5d6_c08,U5,d6,3,L1,L1.kime,sahne,lamir_thanks|ilora_listen|bun_talk,backpack|notebook|new:pen|new:book,bg_course_morning,Əşyanı adama vermək: adamlar və əşya görünməlidir
 u5d6_c09,U5,d6,4,L1,L1.tap,sahne,ilora_talk|tessa_talk|bun_talk,phone|new:charger,bg_cafe_table,Bir neçə adam: kimin danışdığını görmək lazımdır
-u5d6_c10,U5,d6,5,S1,S1.cavab,sahne,ilora_talk,new:pen,bg_course_morning,Cavab görünən əşyadan asılıdır
+u5d6_c10,U5,d6,5,S1,S1.cavab,yungul,ilora_talk,new:pen,,"Cavab görünən əşyadan asılıdır: kiçik avatar və iki qələm görünür (""iki qələmin var""); yalnız kurs fonu gedir — R15 (sahib 15 Dek 2026)"
 u5d6_c11,U5,d6,6,R1,R1.son,sahne,lamir_puzzled|ilora_talk|tessa_listen,phone|new:charger,bg_course_morning,Əşyanı adama vermək: adamlar və əşya görünməlidir
 u5d6_c12,U5,d6,7,W1,W1.iki,yungul,lamir_neutral,new:book,,Messencer görünüşü: kiçik avatar kifayətdir
 u5d6_c13,U5,d6,8,W1,W1.ilk,yungul,tessa_neutral,new:charger,,Messencer görünüşü: kiçik avatar kifayətdir
@@ -568,7 +568,7 @@ u6d1_c09,U6,d1,5,L1,L1.kime,sahne,ilora_talk|tessa_talk,water_glass,bg_kitchen_t
 u6d1_c10,U6,d1,6,W1,W1.cavab,yungul,lamir_neutral,new:juice,,Messencer görünüşü: kiçik avatar kifayətdir
 u6d1_c11,U6,d1,7,S1,S1.cavab,sahne,tessa_talk|new:pose_hold_item,new:coffee_pot|coffee_black,,Cavab görünən əşyadan asılıdır
 u6d2_c03,U6,d2,1,L1,L1.tap,sahne,bun_talk,teapot|new:coffee_pot|water_glass|coffee_black|tea_cup|new:juice,bg_kitchen_table,Əşya və ya yer şəkildə seçilir
-u6d2_c05,U6,d2,2,S1,S1.cavab,sahne,ilora_talk|new:pose_hold_item,milk_jug|coffee_black|coffee_milk,,Cavab görünən əşyadan asılıdır
+u6d2_c05,U6,d2,2,S1,S1.cavab,yungul,ilora_talk|new:pose_hold_item,milk_jug|coffee_black|coffee_milk,,"Cavab görünən əşyadan asılıdır: İlora süd qabını tutur, iki qəhvə görünür; fon onsuz da yox idi, səhnə yüngülə endi — R15 (sahib 15 Dek 2026)"
 u6d2_c07,U6,d2,3,S2,S2.hazirla,sahne,tessa_talk,milk_jug|coffee_black|coffee_milk,bg_kitchen_table,Masa üstü: əşya seçimi şəkildə görünür
 u6d2_c08,U6,d2,4,L1,L1.kime,sahne,tessa_talk|ilora_talk,new:coffee_pot|coffee_black,bg_kitchen_table,Əşyanı adama vermək: adamlar və əşya görünməlidir
 u6d2_c09,U6,d2,5,S1,S1.cavab,sahne,bun_talk|new:pose_hold_item,sugar_bowl|tea_cup,,Cavab görünən əşyadan asılıdır

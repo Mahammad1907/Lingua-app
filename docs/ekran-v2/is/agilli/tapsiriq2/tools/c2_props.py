@@ -1,0 +1,20 @@
+"""Prop -> Azerbaijani/English keywords (used by c2_visual.py to see whether a prop in B's tag is named by the task)."""
+PROP_KW = {
+    'tea_cup': r'çay|fincan|tea', 'phone': r'telefon|phone|zəng|nömrə|şəkil', 'backpack': r'çanta|bag',
+    'coffee_black': r'qəhvə|coffee|içki', 'keys': r'açar|key', 'umbrella': r'çətir|umbrella',
+    'new:passport': r'pasport|passport|sənəd', 'new:book': r'kitab|book', 'new:pen': r'qələm|pen',
+    'new:cake': r'tort|cake|ad gün', 'new:name_badge': r'\bad\b|ad kart|nişan|adı|name',
+    'kod:flag_badges': r'bayraq|ölkə|haradan|from|millət|dil', 'new:family_photos': r'şəkil|albom|foto|ailə|photo',
+    'note_folded': r'kağız|qeyd|vərəq|yazı|not', 'water_glass': r'\bsuy?|stəkan|water', 'new:fruit_set': r'meyvə|alma|banan|limon|portağal|fruit|apple',
+    'new:plate': r'boşqab|plate|yemək|tox|ac\b', 'new:locker_wall': r'dolab|locker', 'notebook': r'dəftər|notebook',
+    'new:sandwich': r'sendviç|sandwich', 'new:bus': r'avtobus|bus', 'envelope': r'zərf|məktub|envelope|e-poçt|email',
+    'new:coat': r'palto|gödəkcə|coat|jacket', 'pushpin': r'sancaq|xəritə|tax', 'new:shoes': r'ayaqqabı|shoe',
+    'new:juice': r'şirə|juice', 'new:salad': r'salat|salad', 'new:soup_bowl': r'şorba|soup|kasa', 'new:wallet': r'pul kisə|cüzdan|wallet',
+    'new:city_landmarks': r'şəhər|london|paris|berlin|city|bakı|xəritə', 'new:charger': r'şarj|charger', 'new:coffee_pot': r'qəhvə|coffee',
+    'milk_jug': r'süd|milk', 'coffee_milk': r'süd|qəhvə|milk|coffee', 'new:bread': r'çörək|bread', 'new:ticket': r'bilet|ticket',
+    'new:laptop': r'noutbuk|laptop|kompüter', 'new:box': r'qutu|box', 'new:lift_panel': r'lift|mərtəbə', 'business_card': r'vizit|kart|card',
+    'new:door': r'qapı|door', 'new:postcard': r'açıqca|postcard', 'new:metro_card': r'metro', 'new:glasses_item': r'eynək|glasses',
+    'teapot': r'çay|tea', 'new:shopping_bag': r'torba|bag|alış', 'cheese': r'pendir|cheese', 'new:train_cars': r'qatar|vaqon|train',
+    'new:dumbbell_rack': r'hantel|idman|zal|gym', 'new:gym_mats': r'idman|zal|gym|xalça', 'new:suitcase': r'çamadan|suitcase|baqaj',
+    'sugar_bowl': r'şəkər|sugar', 'new:job_items': r'iş|peşə|həkim|müəllim|xalat|doctor|teacher|job',
+}

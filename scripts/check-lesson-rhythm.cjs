@@ -10,6 +10,8 @@
 //   docs/ekran-v2/is/map/out/u*_d*.json, u*_exam.json — task order (array order), screen, mode, skill
 //   docs/ekran-v2/is/agilli/B_vizual_teq.csv       — visual tag per task: sahne | yungul | sekilsiz
 //   docs/ekran-v2/is/agilli/C_metrics.json         — difficulty D per task
+//   src/data/lessonOrderMap.json                   — pilot order map (owner, 15 Dec 2026): while "enabled", its moves are
+//                                                    applied to the map order, as the app does (src/data/lessonOrder.ts)
 // Order: the JSON array order and the CSV row order / Aktiv sıra are checked to be the same; if they differ, the check
 // fails (HARD). Pools (u*_pool.json) are not lessons and are not checked.
 // HARD errors (exit 1): a task without a tag, a tag id that is not a task, an invalid tag value, a task without D,
@@ -160,6 +162,19 @@ if (!fs.existsSync(MAP)) { hard.push(`qovluq yoxdur: ${rel(MAP)}`); die(); }
 for (const f of fs.readdirSync(MAP).filter((f) => /^u\d_(d\d+|exam)\.json$/.test(f))) {
   const m = f.match(/^u(\d)_(?:d(\d+)|exam)/); const lesson = m[2] ? `U${m[1]}D${m[2]}` : `U${m[1]}X`;
   if (!lessonsInCsv.includes(lesson)) hard.push(`${f}: CSV-də bu dərs yoxdur`);
+}
+// ---------- pilot order map (src/data/lessonOrderMap.json): the app plays these moves, so the rules check them too ----------
+const ORDER_FILE = path.join(ROOT, 'src', 'data', 'lessonOrderMap.json');
+const orderMap = fs.existsSync(ORDER_FILE) ? readJson(ORDER_FILE) : null;
+if (orderMap && orderMap.enabled) {
+  for (const m of orderMap.moves || []) {
+    const i = tasks.findIndex((t) => t.id === m.task); const y = tasks.find((t) => t.id === m.after);
+    if (i < 0 || !y) { hard.push(`lessonOrderMap.json: ${m.task} → ${m.after} — tapşırıq xəritədə yoxdur`); continue; }
+    if (tasks[i].part !== y.part) { hard.push(`lessonOrderMap.json: ${m.task} və ${m.after} eyni hissədə deyil`); continue; }
+    const [x] = tasks.splice(i, 1);
+    tasks.splice(tasks.indexOf(y) + 1, 0, x);
+  }
+  if (hard.length) die();
 }
 const byId = new Map(tasks.map((t) => [t.id, t]));
 

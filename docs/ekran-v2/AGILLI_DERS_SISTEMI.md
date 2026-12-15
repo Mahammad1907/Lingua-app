@@ -151,6 +151,8 @@ Bunlar `e_rules.cjs`-də `MOVES_E` və `RETAG_E` kimi yazılıb. Yeni pozuntu ya
 | `u6d2_c05` | sahne | yungul | B-də fon artıq yoxdur (İlora + süd qabı). U6 D2 səhnə payı 83% → 67% |
 | `u3d3a_c14` | sekilsiz | yungul (**B təsdiqləsin**; qonaq avatarı üçün yeni şəkil lazımdır, hələ yoxdur) | Resepsiyada qonaq özünü təqdim edir: kiçik avatar. 3 şəkilsiz ardıcıl zolağı bölür (R14) |
 
+**Yenilənmə (15 Dek 2026, sahibin qərarı).** 5 teq dəyişikliyindən 4-ü tətbiq olundu: `d5_c11`, `u5d3_c24`, `u5d6_c10`, `u6d2_c05` → yungul. **`u3d3a_c14` çıxarıldı.** Səbəb: U3 D3-dəki R14 pozuntusu sıra ilə düzəldi (`u3d3a_c05` → `c15`-dən sonra, `u3d3a_c14` → `c05`-dən sonra; `src/data/lessonOrderMap.json`). Bu yolda yeni qonaq avatarı lazım deyil, situasiyalar da səliqəli qruplaşır: əvvəl pasport, sonra hostel (`is/agilli/tapsiriq2/A_sira_plani.md` §2.4). `u3d3a_c14` şəkilsiz qalır. `u5d3_c24` üçün sahibin şərti: otaq fonu gedir, İloranın kiçik təsviri qalır, açar görünür və onun İloraya uzadılması görünür (hərəkətsiz ikon yox).
+
 **Sıra (yalnız imtahan; imtahan söz öyrətmir, ona görə əvvələ də getmək olar).**
 
 | Köçürmə | Nə düzəlir |

@@ -1,0 +1,134 @@
+{
+ "_": "Analitik A, Tapşırıq 2. 8 MƏCBURİ pozuntunun düzəliş planı. Köçürmə: 'X, Y-dən sonra' (e_rules.cjs ilə eyni qayda). plan = yalnız 8 düzəliş (indiki sıranın üstünə); plan_ace = eyni düzəlişlər A+C+§3.0 (ACE) sırasının üstünə (§3.0-ın 5 teqi əvəzinə bu siyahının teqləri işləyir); alt / alt_ace = B teq dəyişikliyini rədd edərsə yalnız sıra ilə ehtiyat yol.",
+ "plan": {
+  "moves": [
+   [
+    "u2d1a_c07",
+    "u2d1a_c10",
+    "R4 U2D1 (A-nın köçürməsi)"
+   ],
+   [
+    "u5d3_c08",
+    "u5d3_c10",
+    "R4 U5D3 (A-nın köçürməsi)"
+   ],
+   [
+    "u5x_c09",
+    "u5x_c06",
+    "R15 U5X (AGILLI §3.0)"
+   ],
+   [
+    "u3d3a_c05",
+    "u3d3a_c15",
+    "R14 U3D3 (1/2): qaralama hostel hissəsinə keçir"
+   ],
+   [
+    "u3d3a_c14",
+    "u3d3a_c05",
+    "R14 U3D3 (2/2): diktə qaralamadan sonra"
+   ]
+  ],
+  "retag": {
+   "d5_c11": "yungul",
+   "u5d3_c24": "yungul",
+   "u5d6_c10": "yungul",
+   "u6d2_c05": "yungul"
+  }
+ },
+ "alt": {
+  "moves": [
+   [
+    "u2d1a_c07",
+    "u2d1a_c10",
+    "R4 U2D1"
+   ],
+   [
+    "u5d3_c08",
+    "u5d3_c10",
+    "R4 U5D3"
+   ],
+   [
+    "u5x_c09",
+    "u5x_c06",
+    "R15 U5X"
+   ],
+   [
+    "d5_c11",
+    "d5_c07",
+    "A-nın köçürməsi (alt üçün lazımdır)"
+   ],
+   [
+    "d5_c09",
+    "d5_c06",
+    "R15 U1D5 teqsiz (please kartı d5_c05b-dən sonra)"
+   ],
+   [
+    "u5d3_c27",
+    "u5d3_c24",
+    "R15 U5D3_2 teqsiz"
+   ],
+   [
+    "u3d3a_c05",
+    "u3d3a_c15",
+    "R14 U3D3 (1/2): qaralama hostel hissəsinə keçir"
+   ],
+   [
+    "u3d3a_c14",
+    "u3d3a_c05",
+    "R14 U3D3 (2/2): diktə qaralamadan sonra"
+   ]
+  ],
+  "retag": {
+   "u5d6_c10": "yungul",
+   "u6d2_c05": "yungul"
+  }
+ },
+ "plan_ace": {
+  "moves": [
+   [
+    "u3d3a_c05",
+    "u3d3a_c15",
+    "R14 U3D3 (1/2): qaralama hostel hissəsinə keçir"
+   ],
+   [
+    "u3d3a_c14",
+    "u3d3a_c05",
+    "R14 U3D3 (2/2): diktə qaralamadan sonra"
+   ]
+  ],
+  "retag": {
+   "d5_c11": "yungul",
+   "u5d3_c24": "yungul",
+   "u5d6_c10": "yungul",
+   "u6d2_c05": "yungul"
+  }
+ },
+ "alt_ace": {
+  "moves": [
+   [
+    "d5_c09",
+    "d5_c06",
+    "R15 U1D5 teqsiz (please kartı d5_c05b-dən sonra)"
+   ],
+   [
+    "u5d3_c27",
+    "u5d3_c24",
+    "R15 U5D3_2 teqsiz"
+   ],
+   [
+    "u3d3a_c05",
+    "u3d3a_c15",
+    "R14 U3D3 (1/2): qaralama hostel hissəsinə keçir"
+   ],
+   [
+    "u3d3a_c14",
+    "u3d3a_c05",
+    "R14 U3D3 (2/2): diktə qaralamadan sonra"
+   ]
+  ],
+  "retag": {
+   "u5d6_c10": "yungul",
+   "u6d2_c05": "yungul"
+  }
+ }
+}
