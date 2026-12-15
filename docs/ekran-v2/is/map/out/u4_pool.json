@@ -1088,14 +1088,14 @@
   "screen": "S1",
   "mode": "S1.cavab",
   "skill": "speaking",
-  "situation_az": "Kurs yoldaşınla video zəngdəsən.\nArxada bacın Lala əl edir. Yoldaş soruşur.",
+  "situation_az": "Kurs yoldaşınla video zəngdəsən.\nArxada bacın Lina əl edir. Yoldaş soruşur.",
   "learner_action": "Yoldaşın sualını eşidir və mikrofonu basıb bacısını iki qısa cümlə ilə təqdim edir.",
   "accepted": [
-   "This is my sister. Her name is Lala.",
-   "She's my sister. Her name is Lala.",
-   "This is my sister, Lala.",
-   "This is my sister Lala.",
-   "This is Lala. She's my sister."
+   "This is my sister. Her name is Lina.",
+   "She's my sister. Her name is Lina.",
+   "This is my sister, Lina.",
+   "This is my sister Lina.",
+   "This is Lina. She's my sister."
   ],
   "partner_lines": [
    {
@@ -1110,13 +1110,13 @@
    }
   ],
   "shown_english": [],
-  "action_result": "Yoldaş “Oh, nice!” deyir, Lala ekranda əl edir. Yalnız “This is my sister.” → Bir hissə qaldı (adı). “His name is Lala.” → kind pronoun; “This is my friend.” → kind situation.",
+  "action_result": "Yoldaş “Oh, nice!” deyir, Lina ekranda əl edir. Yalnız “This is my sister.” → Bir hissə qaldı (adı). “His name is Lina.” → kind pronoun; “This is my friend.” → kind situation.",
   "new_audio": [],
   "visual": "mövcud: CallPanel (video kanal), HoldToTalk, ResultPanel | yeni: video zəng görünüşü (arxada qız əl edir)",
   "komek": [
    "İpucu: Əvvəl onun sənə kim olduğunu, sonra adını de.",
    "İlk söz: This",
-   "Nümunə və səs: This is my sister. Her name is Lala. (girl səsi var)"
+   "Nümunə və səs: This is my sister. Her name is Lina. (narrator səsi yazılmalıdır)"
   ],
   "review_variant": {
    "situation_az": "Kurs yoldaşınla video zəngdəsən.\nArxada qardaşın Elvin əl edir. Yoldaş soruşur.",
@@ -1139,23 +1139,23 @@
     }
    ],
    "shown_english": [],
-   "change": "adam və polyarlıq (qadın yoldaş, bacı Lala, her → kişi yoldaş, qardaş Elvin, his)"
+   "change": "adam və polyarlıq (qadın yoldaş, bacı Lina, her → kişi yoldaş, qardaş Elvin, his)"
   },
   "written_twin": {
    "mode": "W1.cavab",
-   "situation_az": "Kurs yoldaşına bacın Lala ilə şəklini göndərdin.\nO, sənə yazdı. Cavab ver.",
+   "situation_az": "Kurs yoldaşına bacın Lina ilə şəklini göndərdin.\nO, sənə yazdı. Cavab ver.",
    "accepted": [
-    "This is my sister. Her name is Lala.",
-    "She's my sister. Her name is Lala.",
-    "This is my sister, Lala.",
-    "This is my sister Lala."
+    "This is my sister. Her name is Lina.",
+    "She's my sister. Her name is Lina.",
+    "This is my sister, Lina.",
+    "This is my sister Lina."
    ],
    "shown_english": [
     "Who's this?"
    ]
   },
   "reason": "Köhnə seçim 3 hazır cavabdan idi. D8 video zəng mövzusudur, sual üz-üzə gəlir → Danış, Cavab ver: iki hissəli cavab (kim + ad) öyrənən tərəfindən qurulur.",
-  "risk": "Situasiyada “bacın Lala” fakt kimi verilir (cümlə tərcüməsi deyil). Öyrənənin bacısı Lala adlanır, İloranın bacısı da Laladır (kanon), qarışıq ola bilər. Yazılı əkiz fərziyyə Q1. Yeni səs 0."
+  "risk": "Situasiyada “bacın Lina” fakt kimi verilir (cümlə tərcüməsi deyil). Öyrənənin bacısı Lina adlanır (KAN-12, sahib qərarı 15 dek 2026), İloranın bacısı Laladır. Yazılı əkiz fərziyyə Q1. Personaj səsi 0; Kömək nümunəsi narrator “This is my sister. Her name is Lina.” (u4d8_c07 ilə ortaq)."
  },
  {
   "id": "b4_d8_p2",

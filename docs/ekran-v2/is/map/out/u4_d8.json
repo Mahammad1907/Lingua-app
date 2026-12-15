@@ -199,10 +199,10 @@
   "situation_az": "Lamir Tessaya qardaşının şəklini göstərdi.\nİndi növbə sənindir: bacının şəklini göstər.\nKim olduğunu və adını de (ad kartında).",
   "learner_action": "Lamirin cümləsini eşidir, sonra mikrofonu basıb öz bacısını təqdim edir və ad kartındakı adı deyir (və ya Yazaraq cavab ver).",
   "accepted": [
-   "This is my sister. Her name is Lala.",
-   "She's my sister. Her name is Lala.",
-   "She is my sister. Her name is Lala.",
-   "Her name is Lala."
+   "This is my sister. Her name is Lina.",
+   "She's my sister. Her name is Lina.",
+   "She is my sister. Her name is Lina.",
+   "Her name is Lina."
   ],
   "partner_lines": [
    {
@@ -217,15 +217,15 @@
    }
   ],
   "shown_english": [
-   "Lala"
+   "Lina"
   ],
-  "action_result": "Tessa “Oh, nice!” deyir, bacının şəkli ad kartı ilə albomda yerinə düşür. “His name is Lala.” → Səhv, kind possessive (qız üçün her). “She name is Lala.” → Səhv, kind possessive. Yoxlanmadı olarsa Özünü dinlə paneli.",
+  "action_result": "Tessa “Oh, nice!” deyir, bacının şəkli ad kartı ilə albomda yerinə düşür. “His name is Lina.” → Səhv, kind possessive (qız üçün her). “She name is Lina.” → Səhv, kind possessive. Yoxlanmadı olarsa Özünü dinlə paneli.",
   "new_audio": [],
-  "visual": "mövcud: PhotoCard, HoldToTalk, ResultPanel | yeni: bacının şəkli + ad kartı “Lala”",
+  "visual": "mövcud: PhotoCard, HoldToTalk, ResultPanel | yeni: bacının şəkli + ad kartı “Lina”",
   "komek": [
    "İpucu: Ad kimindirsə, ona görə “onun” sözünü seç: qızındırsa başqa söz.",
    "İlk söz: This",
-   "Nümunə və səs: This is my sister. Her name is Lala."
+   "Nümunə və səs: This is my sister. Her name is Lina."
   ],
   "review_variant": {
    "situation_az": "İlora Tessaya bacısının şəklini göstərdi.\nİndi növbə sənindir: qardaşının şəklini göstər.\nKim olduğunu və adını de (ad kartında).",
@@ -256,17 +256,17 @@
    "mode": "W1.cavab",
    "situation_az": "Tessaya bacının şəklini göndərdin, ad kartı da var.\nO, çatda soruşur. Kim olduğunu və adını yaz.",
    "accepted": [
-    "This is my sister. Her name is Lala.",
-    "She's my sister. Her name is Lala.",
-    "She is my sister. Her name is Lala."
+    "This is my sister. Her name is Lina.",
+    "She's my sister. Her name is Lina.",
+    "She is my sister. Her name is Lina."
    ],
    "shown_english": [
     "Who's this?",
-    "Lala"
+    "Lina"
    ]
   },
   "reason": "Köhnə tapşırıq 3 variantdan bir boşluğu doldurmaq idi (qadağandır). Növbə sənindir rejimində oğlan haqqında His cümləsini eşidir, özü isə qız haqqında Her ilə deyir: eyni his/her seçimi, amma transfer kimi.",
-  "risk": "Eşidilən cümlə deyiləcək cümlədən fərqlidir (fərziyyə Q7). Lamirin qardaşı Kamal və İloranın bacısı Lala yeni kanon faktı ola bilər (kanon gözləyir, fərziyyə Q5); istəsə səhnədə adsız tanış ilə əvəz olunar, amma səslər boy/girl-dədir. Proxy olmadan Yoxlanmadı (Q2); yazılı əkiz Q1."
+  "risk": "Eşidilən cümlə deyiləcək cümlədən fərqlidir (fərziyyə Q7). Lamirin qardaşı Kamal və İloranın bacısı Lala yeni kanon faktı ola bilər (kanon gözləyir, fərziyyə Q5); istəsə səhnədə adsız tanış ilə əvəz olunar, amma səslər boy/girl-dədir. Proxy olmadan Yoxlanmadı (Q2); yazılı əkiz Q1. Öyrənənin bacısı Lina-dır (KAN-12, sahib qərarı 15 dek 2026); İloranın bacısı Lala qalır (review-dakı mövcud girl səsi). Yeni səs: narrator nümunəsi “This is my sister. Her name is Lina.”"
  },
  {
   "id": "u4d8_c08",

@@ -173,11 +173,11 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 
 **QƏRAR (sahib, 15 dekabr 2026):** bu bölmədəki bütün tövsiyələr qəbul olundu, aşağıdakı 7 sual istisnadır (sahibin cavabı gözlənilir). Qəbul olunan tövsiyələrin bir hissəsi sonradan iş tələb edir: məzmun düzəlişi (EKR-4c xəritə sətri u5d7_c07, KAN-6, KAN-13, EKR-11, P1-4, P1-5), kod (P1-13 "AI" mətni, TEX-2, TEX-3) və yeni yoxlama skriptləri. Bunlar `docs/YOXLAMA_VE_ISLER.md`-də iş kimi yazılıb.
 
-#### 2.0 Sahibə qalan 7 sual
+#### 2.0 Sahibə qalan 7 sual (KAN-12 cavablandı, 6-sı qalır)
 | # | Sual | Tövsiyə |
 |---|---|---|
 | SES-1 | U3-də qadın səsi 92.8%-dir. 20 yeni kişi səsi sətri yazılsın? | İndi yox, V2-dən sonra. Tətbiqin ölçüsü artmamalıdır (AGENTS 16) |
-| KAN-12 | Öyrənənin bacısının adı "Lala" olmasın (Elvinin həyat yoldaşı da Laladır). Yeni ad nə olsun? | "Günel" (datada yoxdur, yeni səs lazım deyil) |
+| KAN-12 | Öyrənənin bacısının adı "Lala" olmasın (Elvinin həyat yoldaşı da Laladır). Yeni ad nə olsun? | **QƏRAR (sahib, 15 dekabr 2026): "Lina".** Həm Azərbaycanda, həm xaricdə tanınır; ə/ü/ç kimi hərf yoxdur; datada işlənmir. ("Günel" təklifi ü hərfinə görə götürüldü.) Səs: aşağıdakı KAN-12 sətri |
 | DAN-10 | Bacarıq yoxlamasında danışıq tapşırığına yazılı cavab indi danışıq halqasına yazılır (`DesignLesson.tsx:609–610`). Yazı halqasına yazılsın? Bal dəyişmir | Bəli, yazı (dürüst) |
 | P1-8 + PUL-2 | T1-ə görə premiumda tələffüz balı var. Necə göstərilsin? | 0–100 rəqəm yox, 3 pillə + çətin olan səs. A1 öyrənəni rəqəm ruhdan salır |
 | TEX-6 | Öyrənənin adı və seçimləri yalnız telefonda saxlansın, qısa razılıq mətni olsun? | Bəli |
@@ -198,7 +198,7 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 | KAN-9 | Kafe ssenarisi: brifin 9 addımı, yoxsa 6 addımlı M1? | 9 / 6 | 6 | M1 | PERSONAJ |
 | KAN-10 | Hekayə: öyrənən kafenin yeni dostudur, Bili tapşırıqlarda danışmır, adlar səsdə səslənsin? | təsdiq / dəyiş | Təsdiq | ssenari | kataloq mərhələsi (agent sualı 7) |
 | KAN-11 | Dərsdə bir seçim hekayədə daşınsınmı (məs. fincan masada qalır)? | v1 / sonra | Sonra | — | kataloq mərhələsi (agent sualı 10; `design_arch.json` sualı 5) |
-| KAN-12 | "Lala" iki adamdır: Elvinin həyat yoldaşı (u4d3_drag) və öyrənənin bacısı (u4d8_c07). PERSONAJ K3 | Lala ikiqat qalsın / öyrənənin bacısının adı dəyişsin | Dəyişsin. u4d8_c07-də adı öyrənən özü deyir (S1.novbe), ad yalnız ad kartında və qəbul olunan cavablardadır: yeni səs lazım deyil. Eşidilən sətirdə Lamirin qardaşı Kamal-dır (mövcud boy səsi) | u4d8_c07 mətni | u4d3_drag, u4d8_c07, PERSONAJ K3 |
+| KAN-12 | "Lala" iki adamdır: Elvinin həyat yoldaşı (u4d3_drag) və öyrənənin bacısı (u4d8_c07). PERSONAJ K3 | Lala ikiqat qalsın / öyrənənin bacısının adı dəyişsin | Dəyişsin. u4d8_c07-də adı öyrənən özü deyir (S1.novbe). Eşidilən sətirdə Lamirin qardaşı Kamal-dır (mövcud boy səsi). **QƏRAR (sahib, 15 dek 2026): Lina.** V2 xəritəsi yeniləndi (u4d6_c13, u4d8_c07, u4x_c11, b4_d8_p1; İloranın bacısı Lala qalır). Düzəliş: "yeni səs lazım deyil" tam doğru deyil. Personaj səsi lazım deyil, amma Kömək nümunəsi narrator “This is my sister. Her name is Lina.” lazımdır. Bugünkü datada (u4d8_c02, u4d8_c07, b4_d8_p1, u4x_c11) ad 4 səs faylındadır: girl və narrator “This is my sister. Her name is Lina.”, narrator “This is my sister. His name is Lina.” və “This is my friend. Her name is Lina.” (hamısı Bölmə 4, tətbiqin içində). Data bu 4 səs yazılandan sonra (və ya V2 qurulanda) dəyişir: check-remote-audio Bölmə 4-də səssiz sətri qəbul etmir | u4d8_c07 mətni | u4d3_drag, u4d8_c07, PERSONAJ K3 |
 | KAN-13 | İloranın fincanı qırmızı, yoxsa mavi? PERSONAJ K10 | qırmızı / mavi | Qırmızı (u5d8_c05). Pool sətri (girl "My cup is blue.") sahiblik yox, rəng kimi yazılsın | pool mətni | u5d8_c05, b5_d5_p3, PERSONAJ K10 |
 | KAN-14 | Lamirin fincanı qırmızı, yoxsa ağ? PERSONAJ K11 | qırmızı / ağ | Ağ. Xəritədə qırmızı fincan u5d5_c07 review-da artıq öyrənənindir, Lamirin fincanı yalnız u5d8_c05 review-da var ("My cup is white."). Qalır yalnız təsdiq | — | u5d5_c07 review, u5d8_c05 review, PERSONAJ K11 |
 | KAN-15 | İlora çay, yoxsa qəhvə sevir? PERSONAJ K13 | çay / qəhvə / ikisi də | Çay da, qəhvə də sevir, ən çox çay (u6d7_c08: "Tea! 🍵"). Xəritədə u6d2_c07 review-u şəkər haqqındadır, u6d2_c03-də çay sevən İloranın qonşusudur: "sevmir" sətri qalmayıb. Qalan sətirlər check-canon ilə yoxlansın | — | u6d2_c03, u6d2_c07 review, u6d7_c08, PERSONAJ K13 |

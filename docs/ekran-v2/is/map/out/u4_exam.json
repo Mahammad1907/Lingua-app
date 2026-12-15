@@ -229,23 +229,23 @@
   "mode": "W1.iki",
   "skill": "writing",
   "situation_az": "Tessa bacını soruşur. Kartda bacının adı və peşəsi var.\nİki mesaj yaz: əvvəl adı, sonra peşəsi.",
-  "learner_action": "Kartdakı faktlara (ad Lala, tələbə ikonu) baxıb iki ayrı sahəyə iki mesaj yazır.",
+  "learner_action": "Kartdakı faktlara (ad Lina, tələbə ikonu) baxıb iki ayrı sahəyə iki mesaj yazır.",
   "accepted": [
-   "Her name is Lala.",
+   "Her name is Lina.",
    "She's a student.",
    "She is a student."
   ],
   "partner_lines": [],
   "shown_english": [
    "👋",
-   "Lala"
+   "Lina"
   ],
-  "action_result": "İki balon gedir, Tessa “😊” və “👍” göndərir. “She's name is Lala.” → Səhv (kind possessive); “His name is Lala.” → Səhv (kind possessive); “Her is name Lala.” → Səhv (kind order); “She's student.” → Səhv (kind article); “She's an student.” → Səhv (kind article).",
+  "action_result": "İki balon gedir, Tessa “😊” və “👍” göndərir. “She's name is Lina.” → Səhv (kind possessive); “His name is Lina.” → Səhv (kind possessive); “Her is name Lina.” → Səhv (kind order); “She's student.” → Səhv (kind article); “She's an student.” → Səhv (kind article).",
   "new_audio": [],
   "visual": "mövcud: ChatTimeline (thread), iki Field, ProfileCard | yeni: tələbə ikonu (kitab, çanta)",
   "komek": [],
   "reason": "Köhnə “İki mesaj yaz” artıq yazı idi → Yaz, İki mesaj qalır; faktlar Azərbaycanca cümlə yox, kartla verilir.",
-  "risk": "Emoji səsləri yoxdur, yazılmır (mətn). Bacının adı Lala öyrənənin faktıdır (Tessanın qardaşının arvadı da Laladır, u4d3_drag; ziddiyyət deyil, amma kanon yoxlayıcısı xəbər verə bilər)."
+  "risk": "Emoji səsləri yoxdur, yazılmır (mətn). Bacının adı Lina öyrənənin faktıdır (KAN-12, sahib qərarı 15 dek 2026: Lala Tessanın qardaşının arvadıdır, u4d3_drag)."
  },
  {
   "id": "u4x_c12",

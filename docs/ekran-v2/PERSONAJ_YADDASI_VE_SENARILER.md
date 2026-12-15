@@ -103,7 +103,7 @@ Səs varlığını `audio/audio_manifest.json`-da yoxladım (2914 qeyd).
 |---|---|---|---|---|
 | K1 | Tessanın qardaşının adı | **Elvin** — `u4d3_drag` (`unit4/lesson3.ts:255-256`, səs strangerF). **Mark** — `u4d8_c05` (`unit4/lesson8.ts:76`), "This is my brother. His name is M-A-R-K." Danışan yazılmayıb, səs strangerF. **Tom** — serial `docs/serial/hisse-04.md:40` | Tessanın qardaşı **Elvin** olsunmu? (fərziyyə Q5 ilə eyni) | `u4d8_c05` situasiyasına "Yeni tanış qardaşını göstərir" yazılır (Mark tanışın qardaşı olur). Serialda Tom → Elvin (serial səsi yenidən yaradılmalıdır). |
 | K2 | "Elvin" iki adamdır — **həll olunub** | Köhnə: `u4d3_c05` (`lesson3.ts:62-63`): **sənin** qardaşın Elvin. Eyni dərsin 2-ci hissəsində (`u4d3_drag`) Tessanın qardaşı Elvin | Xəritədə `u4d3_c05`-də öyrənənin qardaşı **Murad**-dır (`map/out/u4_d3.json`). Elvin yalnız Tessanın qardaşıdır | Yazı tapşırığıdır, yeni səs 0. |
-| K3 | "Lala" iki adamdır | `u4d3_drag`: Elvinin həyat yoldaşı Lala. `u4d8_c07`: **sənin** bacın Lala | Öyrənənin bacısının adı başqa olsunmu? | Xəritədə `u4d8_c07` S1.novbe-dir: Lamir "This is my brother. His name is Kamal." deyir (boy səsi), sonra öyrənən **özü** deyir: "This is my sister. Her name is Lala." Ad yalnız ad kartında və qəbul olunan cavablardadır, ona görə mətndə dəyişir. Yeni səs 0. |
+| K3 | "Lala" iki adamdır | `u4d3_drag`: Elvinin həyat yoldaşı Lala. `u4d8_c07`: **sənin** bacın Lala | Öyrənənin bacısının adı başqa olsunmu? | Xəritədə `u4d8_c07` S1.novbe-dir: Lamir "This is my brother. His name is Kamal." deyir (boy səsi), sonra öyrənən **özü** deyir: "This is my sister. Her name is Lala." Ad yalnız ad kartında və qəbul olunan cavablardadır, ona görə mətndə dəyişir. Yeni səs 0. **QƏRAR (sahib, 15 dek 2026): Lina** (ACIQ KAN-12). Düzəliş: Kömək nümunəsi üçün 1 narrator səsi lazımdır; bugünkü datada 4 səs (ACIQ KAN-12). |
 | K4 | Tessanın qardaşının yaşı | **20** — `u4d6_c15` (`unit4/lesson6.ts:127`), cavab "Twenty!" (strangerF). **34, həkim** — `u4x_profile` (`unit4/exam.ts:137`). **30, müəllim** — serial `hisse-04.md:41-42` | **34, həkim** olsunmu? (Elvin evlidir, bu yaşa daha uyğundur — fikirdir) | `u4d6_c15` situasiyası "Kursda yoldaşın qardaşının şəklini göstərir" olur. Səs dəyişmir ("Twenty!" strangerF var). Serial yenidən. |
 | K5 | Tessanın atasının yaşı | **55** — `u4d6_profile` (`lesson6.ts:227`). **60** — `u4x_c12` (`exam.ts:126`), "He's sixty." **strangerM** səsində | **55** olsunmu? | `u4x_c12` situasiyası adsız kişiyə keçir ("Yeni tanış atasının şəklini göstərir"). Səs artıq kişi səsidir — səs problemi də həll olunur. |
 | K6 | Tessanın anasının peşəsi | **müəllim** — `u4d7_profile`. **həkim** — serial `hisse-04.md:44` | **müəllim** (dərs qalır) olsunmu? | Serial mətni dəyişir. |
@@ -457,7 +457,7 @@ Tərtibatçı yoxlayıcısıdır. `check-all`-a daxil olur (texniki plan İP-14)
 |---|---|---|
 | Ucuz yolla K1, K4, K5, K8, K9, K13 | 0 | Yalnız situasiya mətni (təxmin: 6–8 tapşırıq) |
 | K2 | 0 | Həll olunub: öyrənənin qardaşı Murad (`u4d3_c05`, yazı tapşırığı) |
-| K3, K10 | 0 | Yalnız mətn (K3: `u4d8_c07`-də adı öyrənən deyir) |
+| K3, K10 | 0 | Yalnız mətn (K3: `u4d8_c07`-də adı öyrənən deyir; Kömək nümunəsi üçün 1 narrator səsi, ACIQ KAN-12) |
 | K15 | 1 | `u5d7_c09` girl "Where's my umbrella?" (xəritədəki 7 yeni sətrin biri) |
 | Serial (K1, K4, K6, K14) | serial hissəsi yenidən | Serial planı hələ təsdiq gözləyir (`docs/SERIAL_HEKAYE.md:36`) |
 | §3.5 səs pozuntuları | xəritədə bütün kurs üçün 7 unikal yeni sətir (9 tapşırıq), `SES_VE_VIZUAL_EHTIYACLAR.csv` | Fərziyyə Q14. Qalan sətirlər adsız adama və ya mövcud səsə keçib |
@@ -468,7 +468,7 @@ Tərtibatçı yoxlayıcısıdır. `check-all`-a daxil olur (texniki plan İP-14)
 ## Açıq suallar
 
 1. **K1:** Tessanın qardaşı Elvin olsunmu? Onda `u4d8_c05`-dəki Mark adsız tanışın qardaşı olur, serialdakı Tom isə Elvin.
-2. **K3:** Öyrənənin bacısının (`u4d8_c07`) adı Lala-dan başqa ad olsunmu? Hansı ad? Adı öyrənən özü deyir, ona görə yalnız mətn dəyişir, yeni səs lazım deyil. (K2 həll olunub: öyrənənin qardaşı Murad.)
+2. **K3:** Öyrənənin bacısının (`u4d8_c07`) adı Lala-dan başqa ad olsunmu? Hansı ad? **Cavab (sahib, 15 dek 2026): Lina** (ACIQ KAN-12; Kömək nümunəsi üçün 1 narrator səsi lazımdır). (K2 həll olunub: öyrənənin qardaşı Murad.)
 3. **K4:** Tessanın qardaşının yaşı 34 (həkim) olsunmu? `u4d6_c15`-dəki "Twenty!" adsız adama keçsinmi?
 4. **K5:** Atasının yaşı 55 olsunmu? `u4x_c12` (60, kişi səsi) adsız kişiyə keçsinmi?
 5. **K6, K7:** Anası müəllim (dərs) qalsın, serial dəyişsinmi? Valideynlərin Londonda olması qalsınmı?

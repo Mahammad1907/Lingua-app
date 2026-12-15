@@ -8,6 +8,12 @@ Son yenilənmə: **15 dekabr 2026 (Kataloq V2)**.
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 15 dekabr — KAN-12: öyrənənin bacısının adı "Lina" oldu (sahib qərarı)
+- Səbəb: "Lala" bir neçə adamın adı idi (Elvinin həyat yoldaşı, İloranın bacısı, öyrənənin bacısı). Yeni ad beynəlxalqdır, ə/ü/ç yoxdur, datada işlənmirdi.
+- V2 xəritəsi yeniləndi (CSV və `is/map/out` JSON): u4d6_c13, u4d8_c07 (və yazılı əkizi), u4x_c11, b4_d8_p1. Elvinin həyat yoldaşı və İloranın bacısı Lala qalır.
+- **Bugünkü tətbiqdə hələ "Lala"dır.** Dəyişmək üçün Bölmə 4-də 4 yeni səs lazımdır (tətbiqin içində): girl və narrator “This is my sister. Her name is Lina.”, narrator “This is my sister. His name is Lina.” və “This is my friend. Her name is Lina.” Səssiz dəyişsək, check-remote-audio səhv verir. Data səslər yazılanda və ya u4d8 V2-də qurulanda dəyişir (6 fayl: lesson8, exam, pools, errorKindTags, unit4-mistakes/exam.cjs, check-pools FEMALE siyahısı).
+- Düzəliş: əvvəlki "yeni səs lazım deyil" iddiası tam doğru deyildi (Kömək nümunəsi diktor səsidir).
+
 ### 🆕 15 dekabr — Səs kimliyi: 38 tapşırıqda 50 hissə düzəldi (yeni səs yazılmadı)
 - Problem: adı çəkilən personajın (İlora, Lamir, Tessa) sətri adsız səslə (strangerF/M) oxunurdu, çünki tapşırıqda danışan yazılmamışdı (`voiceRole.ts`). Bütün dərs, pool və review tapşırıqları sistemli yoxlandı.
 - Düzəldi: 38 tapşırıqda 50 hissə (27 əsas + 23 review; 5-i 3 pool tapşırığındadır), 64 sətir. `speaker`, `heard.who` əlavə olundu, `chat.from` isə 'other'-dən personaja dəyişdi. Hər sətrin düzgün səsli faylı artıq var idi və telefon onu çalmalıdır (`audioFor` qaydası ilə hesablanıb, telefonda yoxlanmayıb; yüklənən fayl bölmə yükləndikdən sonra çalınır).
@@ -30,7 +36,7 @@ Son yenilənmə: **15 dekabr 2026 (Kataloq V2)**.
   - Üz-üzə dinləmələrdə alt yazı "Səsli mesaj"dır (köhnə xəta; video zəngdə "Video zəng" görünür). V2 maketlərindəki kimi "Üz-üzə" yazısı təklif olunur.
 
 ### 🆕 15 dekabr — Kiçik qərarlar (ACIQ bölmə 2) qəbul olundu
-- 98 kiçik sualın tövsiyələri qəbul olundu, 7-si sahibə qalıb: SES-1, KAN-12, DAN-10, P1-8+PUL-2, TEX-6, PIL-1, PIL-5 (`ACIQ_SUALLAR_VE_QERARLAR.md` §2.0).
+- 98 kiçik sualın tövsiyələri qəbul olundu, 6-sı sahibə qalıb: SES-1, DAN-10, P1-8+PUL-2, TEX-6, PIL-1, PIL-5 (`ACIQ_SUALLAR_VE_QERARLAR.md` §2.0). KAN-12 cavablandı: Lina (aşağıda).
 - **Bundan çıxan işlər (hələ edilməyib):**
   - Məzmun: EKR-4c (u5d7_c07 W1.sesli → S1.ozun, xəritə sətri yenilənməlidir), KAN-6 (U4D8-də 3–4 situasiyadan Tessa çıxsın), KAN-13 (pool "My cup is blue." rəng kimi), EKR-11 (U3D4-də 3–4 situasiya başqa yerə), P1-4 (U1-də 12 "niyə" mətni), P1-5 (vurğu: u4d7_c13, `lesson7.ts:47`).
   - Kod: P1-13 (`VoiceChatLesson.tsx:121` "AI" mətni), TEX-2 (rejim adı + çevirmə cədvəli), TEX-3 (override öz review-unu gətirsin), `check-canon`, `check-adaptive`.
