@@ -81,7 +81,7 @@ export const lesson1a: DesignLesson = {
     {
       type: 'match', id: 'u2d1a_c08', number: 8, title: 'Kim nə dedi?', why: 'Hər rəqəmi tanıdın.', hint: 'Hər cümlədə rəqəmi tap, qalan sözlər eynidir.',
       prompt: 'Liftdə hər kəs öz mərtəbəsini deyir.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: 'Three, please.', az: 'Üç, zəhmət olmasa.', from: 'G' }, { en: 'Excuse me, five, please.', az: 'Bağışlayın, beş, zəhmət olmasa.', from: 'B' }, { en: 'Zero, please.', az: 'Sıfır, zəhmət olmasa.', from: 'F' }],
+      rows: [{ en: 'Three, please.', az: 'Üç, zəhmət olmasa.', from: 'G' }, { en: 'Excuse me, five, please.', az: 'Bağışlayın, beş, zəhmət olmasa.', from: 'B' }, { en: 'Zero, please.', az: 'Sıfır, zəhmət olmasa.', from: 'other' }],
       extra: ['Dörd, zəhmət olmasa.'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex('Three, please. — Üç, zəhmət olmasa.; Excuse me, five, please. — Bağışlayın, beş, zəhmət olmasa.; Zero, please. — Sıfır, zəhmət olmasa.', 'Cümlələr oxşardır, yalnız rəqəm dəyişir.', 'Three, please. — üç; Five, please. — beş.', 'Excuse me, four, please.'))],
       review: {

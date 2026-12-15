@@ -112,7 +112,7 @@ export const exam: DesignLesson = {
     {
       type: 'match', id: 'u2x_c14', number: 14, title: 'Kim nə dedi?', why: 'Hər sualın mənasını tapdın.',
       prompt: 'Qeydiyyat masasında eşitdiklərin.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: "What's your email?", az: 'E-poçtun nədir?', from: 'G' }, { en: 'How do you spell it?', az: 'Hərf-hərf necə yazılır?', from: 'B' }, { en: "What's your last name?", az: 'Soyadın nədir?', from: 'F' }],
+      rows: [{ en: "What's your email?", az: 'E-poçtun nədir?', from: 'G' }, { en: 'How do you spell it?', az: 'Hərf-hərf necə yazılır?', from: 'B' }, { en: "What's your last name?", az: 'Soyadın nədir?', from: 'other' }],
       extra: ['Neçə yaşın var?'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex("What's your email? — E-poçtun nədir?; How do you spell it? — Hərf-hərf necə yazılır?; What's your last name? — Soyadın nədir?", 'E-poçt, hərflər və soyad fərqli suallardır.', "What's your email? — e-poçt; What's your last name? — soyad.", 'How do you spell it?'))],
     },

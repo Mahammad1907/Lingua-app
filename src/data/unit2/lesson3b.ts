@@ -257,7 +257,7 @@ export const lesson3bPart2: DesignLesson = {
         why: "Hər qısaltmanın son hərfini tapdın.",
         hint: "Kartlardakı qısaltmaları xatırla.",
         prompt: "Başqa qısaltmalar.\nSıraya toxun, sonra onun sonunu seç.",
-        rows: [{"en": "C…", "az": "D!", "from": "B"}, {"en": "D…", "az": "J!", "from": "G"}, {"en": "S, M…", "az": "S!", "from": "F"}],
+        rows: [{"en": "C…", "az": "D!", "from": "B"}, {"en": "D…", "az": "J!", "from": "G"}, {"en": "S, M…", "az": "S!", "from": "other"}],
         extra: ["G!"],
         variants: [other("Bir qısaltmanın sonu yerində deyil.", ex("C… — D!; D… — J!; S, M… — S!", "Kartlardakı qısaltmaları xatırla: CD, DJ, SMS.", "DJ — di-cey; CD — si-di.", "DJ"))],
       },

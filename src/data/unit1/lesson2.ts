@@ -80,12 +80,12 @@ export const lesson2: DesignLesson = {
     {
       type: 'match', id: 'd2_c05', number: 5, title: 'Kim nə dedi?', why: 'Salam, sağollaşma və ad — hər biri öz yerində.', hint: 'Əvvəl Dərs 1-dən tanıdığın sözləri yerinə qoy, qalanı asanlaşacaq.',
       prompt: 'Hər cümləyə mənasını qoş.',
-      rows: [{ en: 'Hi!', az: 'Salam!', from: 'B' }, { en: "I'm [ad]", az: 'Mən [ad]-am.', from: 'G' }, { en: 'Bye!', az: 'Hələlik!', from: 'F' }],
+      rows: [{ en: 'Hi!', az: 'Salam!', from: 'B' }, { en: "I'm [ad]", az: 'Mən [ad]-am.', from: 'G' }, { en: 'Bye!', az: 'Hələlik!', from: 'other' }],
       extra: ['Sağ ol!'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex('Hi! — Salam!; I’m [ad] — Mən [ad]-am.; Bye! — Hələlik!', 'Hi görüşü başladır, Bye bitirir, I’m adını deyir.', 'Hi! — görüşün əvvəli; Bye! — görüşün sonu.', 'Hi! I’m [ad]. Bye!'))],
       review: {
         title: 'Kim nə dedi?', why: 'Salam, sağollaşma və ad — hər biri öz yerində.', hint: 'Əvvəl Dərs 1-dən tanıdığın sözləri yerinə qoy, qalanı asanlaşacaq.', prompt: 'Hər cümləyə mənasını qoş.',
-        rows: [{ en: 'Hello!', az: 'Salam!', from: 'G' }, { en: 'My name is [ad]', az: 'Mənim adım [ad]-dır.', from: 'B' }, { en: 'Goodbye!', az: 'Görüşənədək!', from: 'F' }],
+        rows: [{ en: 'Hello!', az: 'Salam!', from: 'G' }, { en: 'My name is [ad]', az: 'Mənim adım [ad]-dır.', from: 'B' }, { en: 'Goodbye!', az: 'Görüşənədək!', from: 'other' }],
         extra: ['Necəsən?'],
         variants: [other('Bir cümlənin mənası yerində deyil.', ex('Hello! — Salam!; My name is [ad] — Mənim adım [ad]-dır.; Goodbye! — Görüşənədək!', 'Hello görüşü başladır, Goodbye bitirir, My name is adını deyir.', 'Hello! — görüşün əvvəli; Goodbye! — görüşün sonu.', 'Hello! My name is [ad]'))],
       },
