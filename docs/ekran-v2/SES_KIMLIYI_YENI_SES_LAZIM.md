@@ -7,25 +7,26 @@
 | Vəziyyət | Hissə (əsas + review) | Nə lazımdır |
 |---|---|---|
 | Düzəldi (bu commit) | 50 (27 + 23), 38 tapşırıqda | — (64 sətir, fayllar artıq var idi) |
-| Yeni səs lazımdır | 158 (96 + 62) | 160 unikal yazı (friend 75, boy 51, girl 34); sahibin icazəsi (AGENTS 16) |
+| Yeni səs yazılır (sahib icazə verdi, 15 dek) | 152 | 155 yeni səs (friend 72, boy 50, girl 33): 38-i tətbiqin içində (Bölmə 4), 117-si yüklənir (Bölmə 5: 75, Bölmə 6: 42). Data dəyişikliyi: `docs/ekran-v2/is/ses_kimliyi_2.patch` |
+| Yazılmır (gözlə yoxlananda çıxdı) | 3 | u4d1_c12 (review) və u6d5_c05 (review): sətri adsız adam deyir (iş yoldaşı, işçi), indiki səs düzgündür. u6d1_c02 (əsas): V2 xəritəsi bu sətri dəyişir (ACIQ T6), qərardan sonra yazılır |
 | Kod dəyişikliyi lazımdır | 23 (14 + 9) | danışanın səsi olmayan “Səslə cavab” tapşırıqları (aşağıda) |
-| Yalnız `audioFor` düzəlişi lazımdır | 1 (u5d1_c28) | səs faylı var, kod xətası (aşağıda) |
+| `audioFor` düzəlişindən sonra | 4 | u5d1_c28: fayl var, yalnız kod xətası. u5d1_c09, u5d3_c10 (review), u5d4_c08: Tessanın “Thank you!” / “Hi!” sətri üçün tətbiqdə diktor faylı var, yüklənən friend faylı onu keçə bilmir. Kod düzələndən sonra sahə yazılır və 4 friend səsi yazılır (“Thank you!”, “Hi!”, “It's on the table!”, “On the table!”) (aşağıda) |
 | Düzgündür, dəyişmir | 3 | danışan “İşçi”dir — adsız səs düzgündür |
 
-Bölmə 4 sətirləri tətbiqin içində saxlanır (37 yazı), Bölmə 5–6 sətirləri yüklənir (123 yazı). Bölmə 1–3-də belə tapşırıq qalmayıb.
+Bölmə 1–3-də belə tapşırıq qalmayıb. Əvvəlki təxmin (158 hissə, 160 səs; Bölmə 4: 37, Bölmə 5–6: 123) yuxarıdakı 6 hissə çıxandan (“Yazılmır” sətrindəki 3 və `audioFor` sətrinə keçən 3) və mövcud fayllar sayılandan sonra dəqiqləşdi.
 Səs yazıldıqdan sonra tapşırığa cədvəldəki sahə əlavə olunur (bu commitdəki 50 düzəliş kimi). Review-da danışan başqa adamdırsa, review-da ayrıca sahə yazılır və ya `undefined` ilə təmizlənir.
-Danışan avtomatik təyin olunub: səs yazılmazdan əvvəl hər sətir bir daha gözlə yoxlanmalıdır.
+Danışan əvvəl avtomatik təyin olundu, sonra hər sətir gözlə yoxlandı (15 dek). Review-a sızma: 15 review-da danışan adsız adamdır. 14-nə `speaker: undefined` / `heard: undefined` yazıldı, u4d2a_c17 review-a isə `heard: { who: 'other', name: 'İş yoldaşın' }`. Tətbiqin öz kodu ilə ölçüldü: 1850 hissədən yalnız bu 152-nin səsi dəyişir, mətn heç birində dəyişmir. `audioFor` sırası ilə yoxlandı: səslər yazılandan sonra 152 hissənin hər sətri öz personajının faylını çalır. Ayrıca u4d2a_c17 review-da zəng kartı Lamiri göstərirdi (“oğlanın” sözünə görə), indi “İş yoldaşın” yazılır, səs dəyişmir.
 
 ## Kod xətası (Codex üçün təklif)
 
-`audioFor` (src/utils/lessonAudio.ts) tətbiqdəki diktor faylını yüklənən dəqiq səsdən üstün tutur. Ona görə Tessanın “Thanks!” sətri (fayl var: friend, yüklənir) diktorla çalınır: u5d1_c28, u6d1_c02. u5d1_c28-də başqa çatışmayan səs yoxdur (friend “What's this?” də var): kod düzələndən sonra ona `speaker: 'F'` yazmaq kifayətdir, ona görə 1-ci cədvəldə deyil. Təklif olunan sıra: tətbiqdə dəqiq səs → yüklənən dəqiq səs → tətbiqdə diktor → yüklənən digər.
+`audioFor` (src/utils/lessonAudio.ts) tətbiqdəki diktor faylını yüklənən dəqiq səsdən üstün tutur. Ona görə Tessanın “Thanks!” sətri (fayl var: friend, yüklənir) diktorla çalınır: u5d1_c28, u6d1_c02. Eyni səbəbdən u5d1_c09 (“Thank you!”), u5d3_c10 review və u5d4_c08 (“Hi!”) bu dəyişiklikdən çıxarıldı: yeni friend faylı yüklənsə də, tətbiqdəki diktor faylı çalardı. Onlar indiki kimi adsız qadın səsi ilə qalır. Köhnə hal (bu dəyişiklikdən deyil): 6 hissə bu gün də öz yüklənən faylı olsa da diktorla çalınır: u5d6_c12 review (friend “Thanks!”), u5d2_c08 (girl “No, it isn't.”), u5d2_c08 review (friend “No, it isn't.”), u5d1_c23 review (girl “Yes, it is.”), u6d2_c07 review (girl “No, I don't.”), u5d8_c08 (strangerM “Hi!”). Sıra düzələndə bunlar da öz səsi ilə çalınacaq. u5d1_c28-də başqa çatışmayan səs yoxdur (friend “What's this?” də var): kod düzələndən sonra ona `speaker: 'F'` yazmaq kifayətdir, ona görə 1-ci cədvəldə deyil. Təklif olunan sıra: tətbiqdə dəqiq səs → yüklənən dəqiq səs → tətbiqdə diktor → yüklənən digər.
 
 ## 1. Yeni səs lazımdır
 
 | Bölmə | Tapşırıq | Personaj | Sahə | Çatışmayan səs |
 |---|---|---|---|---|
 | 4 | u4d1_c12 | Tessa (friend) | `chat.from` | friend:Who's this? |
-| 4 | u4d1_c12 (review) | İlora (girl) | `chat.from` | girl:Who's this? |
+| 4 | ~~u4d1_c12 (review)~~ | — | — | yazılmır: soruşan iş yoldaşıdır |
 | 4 | u4d1_c16 | Tessa (friend) | `gap.speaker` | friend:Hi! This is my friend. |
 | 4 | u4d2a_c03 | Tessa (friend) | `heard.who` | friend:Hi! This is my family. |
 | 4 | u4d2a_c11 | Tessa (friend) | `gap.speaker` | friend:Hello! This is my sister. |
@@ -66,7 +67,7 @@ Danışan avtomatik təyin olunub: səs yazılmazdan əvvəl hər sətir bir dah
 | 4 | u4x_c10 | Tessa (friend) | `speaker` (sitat) | friend:What’s her job? |
 | 5 | b5_d2_p1 | Tessa (friend) | `speaker` (sitat) | friend:Is this your wallet? |
 | 5 | u5d1_c03 (review) | Lamir (boy) | `heard.who` | boy:Hi! What's this? |
-| 5 | u5d1_c09 | Tessa (friend) | `speaker` | friend:Thank you! |
+| 5 | u5d1_c09 | Tessa (friend) | `speaker` | sonra (`audioFor`): friend:Thank you! |
 | 5 | u5d1_c24 (review) | Lamir (boy) | `speaker` (sitat) | boy:It's my book. |
 | 5 | u5d2_c09 | Tessa (friend) | `speaker` | friend:Oh, OK. Thanks! |
 | 5 | u5d2_c09 (review) | İlora (girl) | `speaker` | girl:Is this your key? |
@@ -80,7 +81,7 @@ Danışan avtomatik təyin olunub: səs yazılmazdan əvvəl hər sətir bir dah
 | 5 | u5d3_c09 | İlora (girl) | `speaker` | girl:Where's my key? |
 | 5 | u5d3_c09 (review) | Lamir (boy) | `speaker` | boy:Where's my bag? |
 | 5 | u5d3_c10 | Lamir (boy) | `chat.from` | boy:It's in my bag! |
-| 5 | u5d3_c10 (review) | Tessa (friend) | `chat.from` | friend:Hi! ; friend:It's on the table! |
+| 5 | u5d3_c10 (review) | Tessa (friend) | `chat.from` | sonra (`audioFor`): friend:Hi! ; friend:It's on the table! |
 | 5 | u5d3_c21 | İlora (girl) | `speaker` | girl:Where's my pen? |
 | 5 | u5d3_c21 (review) | Lamir (boy) | `speaker` | boy:Where's my wallet? ; boy:Oh, thanks! |
 | 5 | u5d3_c23 | İlora (girl) | `speaker` (sitat) | girl:Where's my notebook? |
@@ -92,7 +93,7 @@ Danışan avtomatik təyin olunub: səs yazılmazdan əvvəl hər sətir bir dah
 | 5 | u5d4_c03 (review) | Lamir (boy) | `heard.who` | boy:Where are my books? |
 | 5 | u5d4_c06 | İlora (girl) | `speaker` (sitat) | girl:Where are my shoes? |
 | 5 | u5d4_c06 (review) | Tessa (friend) | `speaker` (sitat) | friend:Where are my pens? |
-| 5 | u5d4_c08 | Tessa (friend) | `chat.from` | friend:Hi! ; friend:On the table! |
+| 5 | u5d4_c08 | Tessa (friend) | `chat.from` | sonra (`audioFor`): friend:Hi! ; friend:On the table! |
 | 5 | u5d4_c08 (review) | İlora (girl) | `chat.from` | girl:In my bag! |
 | 5 | u5d4_c09 | Lamir (boy) | `speaker` (sitat) | boy:Where is your keys? |
 | 5 | u5d4_c09 (review) | Lamir (boy) | `speaker` (sitat) | boy:Where is your books? |
@@ -146,7 +147,7 @@ Danışan avtomatik təyin olunub: səs yazılmazdan əvvəl hər sətir bir dah
 | 6 | b6_d5_p5 | Lamir (boy) | `speaker` (sitat) | boy:I'm hungry. I don't like salad. |
 | 6 | b6_d5_p5 (review) | İlora (girl) | `speaker` (sitat) | girl:I'm thirsty. I don't like coffee. |
 | 6 | b6_d6_p2 | Tessa (friend) | `speaker` (sitat) | friend:More cake? |
-| 6 | u6d1_c02 | Tessa (friend) | `speaker` | friend:Hi! Do you have my pen? ; friend:Thanks! (fayl var, kod xətası) |
+| 6 | u6d1_c02 | Tessa (friend) | `speaker` | sonra: V2 xəritəsi bu sətri dəyişir (ACIQ T6). friend:Thanks! faylı var, `audioFor` xətası |
 | 6 | u6d1_c02 (review) | Lamir (boy) | `speaker` | boy:Hi! Do you have my charger? |
 | 6 | u6d1_c04 | İlora (girl) | `heard.who` | girl:Tessa, tea or coffee? |
 | 6 | u6d1_c06 (review) | Lamir (boy) | `speaker` | boy:Tea or coffee? |
@@ -167,7 +168,7 @@ Danışan avtomatik təyin olunub: səs yazılmazdan əvvəl hər sətir bir dah
 | 6 | u6d4_c10 | Tessa (friend) | `speaker` | friend:Here you go! |
 | 6 | u6d4_c10 (review) | Lamir (boy) | `speaker` | boy:Tea or water? ; boy:Here you go! |
 | 6 | u6d5_c02 (review) | Lamir (boy) | `speaker` | boy:Are you thirsty? ; boy:Here you go! |
-| 6 | u6d5_c05 (review) | Lamir (boy) | `heard.who` | boy:Coffee. OK! Anything else? |
+| 6 | ~~u6d5_c05 (review)~~ | — | — | yazılmır: sətri işçi deyir |
 | 6 | u6d6_c02 | İlora (girl) | `speaker` | girl:Here you go! |
 | 6 | u6d6_c07 | İlora (girl) | `heard.who` | girl:Oh, it's delicious! |
 | 6 | u6d6_c11 | İlora (girl) | `speaker` | girl:OK! 😊 |

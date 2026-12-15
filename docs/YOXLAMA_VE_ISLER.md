@@ -8,16 +8,28 @@ Son yenilənmə: **15 dekabr 2026 (Kataloq V2)**.
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 15 dekabr — Səs kimliyi 2: 152 hissəyə personaj səsi (155 yeni səs yazılır)
+- Sahib yeni səslərin yazılmasına icazə verdi (15 dek). Hər sətrin danışanı gözlə yoxlandı. 6 hissə çıxdı:
+  - u4d1_c12 və u6d5_c05 review-larında sətri adsız adam deyir;
+  - u6d1_c02-nin sətrini V2 xəritəsi dəyişir (ACIQ T6);
+  - u5d1_c09, u5d3_c10 review və u5d4_c08-də Tessanın “Thank you!” / “Hi!” sətri `audioFor` xətasına görə yenə diktorla çalardı (aşağıda). Onlar indiki kimi qalır.
+- Data dəyişikliyi hazırdır, amma tətbiqə hələ qoyulmayıb: `docs/ekran-v2/is/ses_kimliyi_2.patch` (29 fayl). Patch 152 hissəyə `speaker` və `heard.who` yazır, `chat.from` və `gap.speaker`-i dəyişir. 14 review-a `undefined` yazılır ki, personajın səsi review-a sızmasın. u4d2a_c17 review-da zəng kartı “İş yoldaşın” göstərir (əvvəl “oğlanın” sözünə görə Lamir görünürdü). Səssiz tətbiq olunsa, check-remote-audio səhv verir.
+- Tətbiqin kodu ilə ölçüldü: 1850 hissədən yalnız bu 152-nin səsi dəyişir, mətn heç birində dəyişmir. `audioFor` sırası ilə də yoxlandı: səslər yazılandan sonra hər sətir öz personajının faylını çalacaq. Səs id-ləri: `docs/ekran-v2/is/ses_kimliyi_2_ids.sh`. Cəmi 155 səs, ≈2990 simvol: 38-i tətbiqin içində (Bölmə 4), 75-i Bölmə 5-də, 42-si Bölmə 6-da (son ikisi yüklənir).
+- **İş BilTalk mühitində görülür** (TTS açarı oradadır). Addımlar:
+  1. `git apply docs/ekran-v2/is/ses_kimliyi_2.patch && node scripts/build-audio-manifest.cjs && source docs/ekran-v2/is/ses_kimliyi_2_ids.sh`.
+  2. `python3 scripts/tts-generate.py <iş> --only $ALL --verify`.
+  3. `AUDIO_TEMPO=1 python3 scripts/process-audio.py <iş> --only $BUNDLED` (→ `assets/audio`). Sonra eyni əmr `AUDIO_OUT=audio-remote/en/unit5` ilə `$UNIT5` üçün, `AUDIO_OUT=audio-remote/en/unit6` ilə `$UNIT6` üçün.
+  4. **Commit A**, yalnız yeni `.m4a` faylları: data dəyişikliyi stash edilir, check-all yaşıl olmalıdır.
+  5. **Commit B**: stash geri qaytarılır. `src/config/remoteAudio.ts`-də `REMOTE_AUDIO_BASE` commit A-ya dəyişir. Sonra `node scripts/build-audio-manifest.cjs` və `node scripts/check-all.cjs` (yaşıl). Patch və id faylı silinir, push.
+  6. Sonra bu sessiya hər dəyişən sətrin telefonda düzgün faylı çalacağını kodla yoxlayır və sənədləri yeniləyir.
+- **Telefonda yoxla (yazılandan sonra):** u4d2a_c03 Tessa "Hi! This is my family."; u5d1_c03 review Lamir; u6d4_c05 Tessa "I'm thirsty."; b6_d5_p4 Lamir sifarişi.
+
 ### 🆕 15 dekabr — KAN-12: öyrənənin bacısının adı "Lina" oldu (sahib qərarı)
 - Səbəb: "Lala" bir neçə adamın adı idi (Elvinin həyat yoldaşı, İloranın bacısı, öyrənənin bacısı). Yeni ad beynəlxalqdır, ə/ü/ç yoxdur, datada işlənmirdi.
 - V2 xəritəsi yeniləndi (CSV və `is/map/out` JSON): u4d6_c13, u4d8_c07 (və yazılı əkizi), u4x_c11, b4_d8_p1. Elvinin həyat yoldaşı və İloranın bacısı Lala qalır.
-- **Bugünkü tətbiqdə hələ "Lala"dır.** Dəyişmək üçün Bölmə 4-də 4 yeni səs lazımdır (tətbiqin içində): girl və narrator “This is my sister. Her name is Lina.”, narrator “This is my sister. His name is Lina.” və “This is my friend. Her name is Lina.” Səssiz dəyişsək, check-remote-audio səhv verir. Data səslər yazılanda və ya u4d8 V2-də qurulanda dəyişir (6 fayl: lesson8, exam, pools, errorKindTags, unit4-mistakes/exam.cjs, check-pools FEMALE siyahısı).
+- **Tətbiqdə dəyişdi (commit aa75b4b, 15 dek).** Bölmə 4-də 4 yeni səs yazıldı (tətbiqin içində): girl və narrator “This is my sister. Her name is Lina.”, narrator “This is my sister. His name is Lina.” və “This is my friend. Her name is Lina.” 6 fayl dəyişdi: lesson8, exam, pools, errorKindTags, unit4-mistakes/exam.cjs, check-pools FEMALE siyahısı. `docs/dersler/Bolme4_Ders_8.md` və `Bolme4_Imtahan.md` də yeniləndi.
 - Düzəliş: əvvəlki "yeni səs lazım deyil" iddiası tam doğru deyildi (Kömək nümunəsi diktor səsidir).
-- **Sahib 4 səsin yazılmasına icazə verdi (15 dek).** Bu sessiya "Default" mühitindədir, TTS açarı isə "BilTalk"dadır. Ona görə iş **BilTalk mühitində yeni sessiyada** görülür ("Lina səslərini yaz"):
-  1. `git apply docs/ekran-v2/is/lina_ad_deyisikliyi.patch` (6 faylda Lala → Lina; tətbiq olunmasa, yuxarıdakı 6 faylda yalnız öyrənənin bacısı dəyişir).
-  2. `node scripts/build-audio-manifest.cjs`, sonra `python3 scripts/tts-generate.py <iş> --only girl_3cb7a4741a,narrator_59b5a9c72b,narrator_12e186f0fb,narrator_959c7cd578 --verify` (144 simvol).
-  3. `AUDIO_TEMPO=1 python3 scripts/process-audio.py <iş> --only <eyni id-lər>` → `assets/audio/`, yenə `node scripts/build-audio-manifest.cjs` və `node scripts/check-all.cjs`.
-  4. `docs/dersler/Bolme4_Ders_8.md` və `Bolme4_Imtahan.md`-də bacının adı Lina olsun. Bu sətir və ACIQ KAN-12 yenilənsin, patch faylı silinsin. Commitdən əvvəl agent yoxlaması (AGENTS 13).
+- **Sahib 4 səsin yazılmasına icazə verdi (15 dek).** Səsləri BilTalk mühitindəki köməkçi sessiya yazdı (Chirp 3 HD, `--verify`), check-all yaşıl idi. **Telefonda yoxlanmayıb.** Whisper 4 sətrin hamısında adı “Lena” kimi yazdı, qalan sözlər eynidir. Adın tələffüzünü telefonda qulaqla yoxla. `narrator_959c7cd578` (“His name is Lina.”) digərlərindən bir az səssizdir (-23.2 LUFS, hədəf -16): telefonda dinlə.
 
 ### 🆕 15 dekabr — Səs kimliyi: 38 tapşırıqda 50 hissə düzəldi (yeni səs yazılmadı)
 - Problem: adı çəkilən personajın (İlora, Lamir, Tessa) sətri adsız səslə (strangerF/M) oxunurdu, çünki tapşırıqda danışan yazılmamışdı (`voiceRole.ts`). Bütün dərs, pool və review tapşırıqları sistemli yoxlandı.
@@ -35,9 +47,9 @@ Son yenilənmə: **15 dekabr 2026 (Kataloq V2)**.
   - u6d6_c07 review — Lamir "No, thanks. I'm full." (əvvəl kişi yad səsi idi).
   - Review variantı əsas tapşırıqda səhv cavabdan sonra gəlir, ya da tamamlanmış dərs təkrar açılanda (tapşırıqların təxminən yarısında; `DesignLesson.tsx` swapped/retry).
 - **Qalan işlər** (siyahı: `docs/ekran-v2/SES_KIMLIYI_YENI_SES_LAZIM.md`):
-  - 158 hissə (96 əsas + 62 review) yeni səs tələb edir: 160 unikal yazı (Bölmə 4-də 37, tətbiqin içində; Bölmə 5–6-da 123, yüklənir). Sahibin icazəsi gözlənilir (AGENTS 16).
+  - Yeni səs tələb edən hissələr: yuxarıdakı "Səs kimliyi 2" bölməsinə bax (152 hissə, 155 səs, icazə verildi).
   - 23 "Səslə cavab" hissəsində personaj cavabı adsız səslə deyir. `speaker` yazılsa, ekran təlimatı personajın balonu kimi göstərir, ona görə burada kod dəyişikliyi lazımdır (Codex).
-  - `audioFor` tətbiqdəki diktoru yüklənən dəqiq səsdən üstün tutur (Tessa "Thanks!": u5d1_c28, u6d1_c02). Sıranın dəyişməsi Codex üçün təklifdir. u5d1_c28-ə yeni səs lazım deyil: kod düzələndən sonra yalnız `speaker` yazılır.
+  - `audioFor` tətbiqdəki diktoru yüklənən dəqiq səsdən üstün tutur (Tessa "Thanks!": u5d1_c28, u6d1_c02; "Thank you!" / "Hi!": u5d1_c09, u5d3_c10 review, u5d4_c08 — bu üçünə kod düzələndən sonra 4 friend səsi də yazılır). Sıranın dəyişməsi Codex üçün təklifdir. u5d1_c28-ə yeni səs lazım deyil: kod düzələndən sonra yalnız `speaker` yazılır.
   - Üz-üzə dinləmələrdə alt yazı "Səsli mesaj"dır (köhnə xəta; video zəngdə "Video zəng" görünür). V2 maketlərindəki kimi "Üz-üzə" yazısı təklif olunur.
 
 ### 🆕 15 dekabr — Kiçik qərarlar (ACIQ bölmə 2) qəbul olundu

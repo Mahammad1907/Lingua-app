@@ -96,15 +96,15 @@ Kömək yoxdur. Keçməsən, səhv bacarıqlar təkrara düşür və imtahanı y
 
 ## Kart 10 — İki mesaj yaz: İki mesaj yaz
 
-**Tapşırıq:** Bacının adı Laladır, tələbədir. İki mesaj yaz: 1. Adı. 2. Peşəsi.  
-**Birinci mesaj:** dəqiq: Her name is Lala.  
+**Tapşırıq:** Bacının adı Linadır, tələbədir. İki mesaj yaz: 1. Adı. 2. Peşəsi.  
+**Birinci mesaj:** dəqiq: Her name is Lina.  
 **İkinci mesaj:** dəqiq: She's a student. / She is a student.  
 **Düzgün olanda:** Bacının adını və peşəsini yazdın.  
-- *İzah (“Birinci mesaj” səhv olanda):* “onun” üçün her lazımdır, she’s yox. — Uyğun: Her name is Lala. Səbəb: She’s “odur” deməkdir. “Onun” üçün her deyilir. Qayda: She's my sister. — odur; Her name is Nigar. — onun. Nümunə: This is my sister. Her name is Lala.  
-- *İzah (“Birinci mesaj” səhv olanda):* Qadının — her. — Uyğun: Her name is Lala. Səbəb: Azərbaycancada ikisi də “onun”dur; qadının adı və ailəsi üçün her. Qayda: her — qadının; his — kişinin. Nümunə: This is my sister. Her name is Lala.  
-- *İzah (“Birinci mesaj” səhv olanda):* Adın əvvəlində is lazımdır. — Uyğun: Her name is Lala. Səbəb: Azərbaycancada “-dır” şəkilçidir, ingiliscə ayrıca söz kimi gəlir: is. Qayda: My name is [ad]. — kimi: name, sonra is, sonra ad. Nümunə: This is my sister. Her name is Lala.  
-- *İzah (“Birinci mesaj” səhv olanda):* Sıra: əvvəl name, sonra is. — Uyğun: Her name is Lala. Səbəb: My name is [ad]. sırası kimidir: kimin, name, is, ad. Qayda: My name is [ad]. — sıra eynidir. Nümunə: This is my sister. Her name is Lala.  
-- *İzah (“Birinci mesaj” səhv olanda):* Her name is Lala. — Uyğun: Her name is Lala. Səbəb: Qadının adını demək üçün Her name is yazırsan. Qayda: Her name is Lala. — qadın; His name is Anar. — kişi. Nümunə: This is my sister.  
+- *İzah (“Birinci mesaj” səhv olanda):* “onun” üçün her lazımdır, she’s yox. — Uyğun: Her name is Lina. Səbəb: She’s “odur” deməkdir. “Onun” üçün her deyilir. Qayda: She's my sister. — odur; Her name is Nigar. — onun. Nümunə: This is my sister. Her name is Lina.  
+- *İzah (“Birinci mesaj” səhv olanda):* Qadının — her. — Uyğun: Her name is Lina. Səbəb: Azərbaycancada ikisi də “onun”dur; qadının adı və ailəsi üçün her. Qayda: her — qadının; his — kişinin. Nümunə: This is my sister. Her name is Lina.  
+- *İzah (“Birinci mesaj” səhv olanda):* Adın əvvəlində is lazımdır. — Uyğun: Her name is Lina. Səbəb: Azərbaycancada “-dır” şəkilçidir, ingiliscə ayrıca söz kimi gəlir: is. Qayda: My name is [ad]. — kimi: name, sonra is, sonra ad. Nümunə: This is my sister. Her name is Lina.  
+- *İzah (“Birinci mesaj” səhv olanda):* Sıra: əvvəl name, sonra is. — Uyğun: Her name is Lina. Səbəb: My name is [ad]. sırası kimidir: kimin, name, is, ad. Qayda: My name is [ad]. — sıra eynidir. Nümunə: This is my sister. Her name is Lina.  
+- *İzah (“Birinci mesaj” səhv olanda):* Her name is Lina. — Uyğun: Her name is Lina. Səbəb: Qadının adını demək üçün Her name is yazırsan. Qayda: Her name is Lina. — qadın; His name is Anar. — kişi. Nümunə: This is my sister.  
 - *İzah (“İkinci mesaj” səhv olanda):* Qadın haqqında “she” deyilir. — Uyğun: She's a student. Səbəb: Azərbaycancada ikisi də “o”dur, ingiliscə qadın və qız üçün “she” gəlir. Qayda: She's a student. — qadın; He's a student. — kişi. Nümunə: He's a doctor.  
 - *İzah (“İkinci mesaj” səhv olanda):* Peşə sözündən əvvəl a və ya an lazımdır. — Uyğun: She's a student. Səbəb: Biz “həkimdir” deyirik, ingiliscə peşə sözündən əvvəl a və ya an gəlir. Qayda: She's a student. — düzdür; She's student. — olmur. Nümunə: He's a doctor.  
 - *İzah (“İkinci mesaj” səhv olanda):* Bu sözdən əvvəl an yox, a gəlir. — Uyğun: She's a student. Səbəb: student s səsi ilə başlayır: an yox, a gəlir. Qayda: She's a student. — düzdür; She's an student. — olmur. Nümunə: She's an engineer.  

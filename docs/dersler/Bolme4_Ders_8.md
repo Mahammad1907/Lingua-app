@@ -15,7 +15,7 @@ Video zəngdə Tessaya ailə şəkillərini göstərirsən. Hər cümləni dinl�
 
 - **Hi! How are you?** — Salam! Necəsən?
 - **Who's this?** — Bu kimdir?
-- **This is my sister. Her name is Lala.** — Bu mənim bacımdır. Adı Laladır.
+- **This is my sister. Her name is Lina.** — Bu mənim bacımdır. Adı Linadır.
 - **How old is she?** — O neçə yaşındadır?
 - **She's a doctor.** — O həkimdir.
 
@@ -98,12 +98,12 @@ Bu cümlələrin hamısını əvvəlki dərslərdə öyrəndin. İndi özün dan
 ## Kart 7 — Sözü tamamla: Sözü tamamla
 
 **Tapşırıq:** Sən Tessaya bacının şəklini göstərirsən və adını deyirsən. Hansı söz çatmır?  
-**Cümlə:** This is my sister. ___ name is Lala.  
+**Cümlə:** This is my sister. ___ name is Lina.  
 **Seçimlər:** Her / His / She — **düzgün:** Her  
 **İpucu:** Şəkildə qız var: adı kimin adıdır?  
 **Düzgün olanda:** Qız haqqında “onun adı” — Her name.  
-- *İzah (“His” seçiləndə):* His oğlan üçündür, şəkildə qız var. — Uyğun: Her. Səbəb: Azərbaycancada “onun” birdir; qız üçün Her, oğlan üçün His deyilir. Qayda: Her name is Lala. — qız; His name is Kamal. — oğlan. Nümunə: This is my sister.  
-- *İzah (“She” seçiləndə):* She “o” deməkdir; adı demək üçün “onun” lazımdır. — Uyğun: Her. Səbəb: Adı demək üçün “onun” sözü lazımdır: Her name. Qayda: Her name is Lala. — düzdür; She name is Lala. — olmur. Nümunə: This is my sister.  
+- *İzah (“His” seçiləndə):* His oğlan üçündür, şəkildə qız var. — Uyğun: Her. Səbəb: Azərbaycancada “onun” birdir; qız üçün Her, oğlan üçün His deyilir. Qayda: Her name is Lina. — qız; His name is Kamal. — oğlan. Nümunə: This is my sister.  
+- *İzah (“She” seçiləndə):* She “o” deməkdir; adı demək üçün “onun” lazımdır. — Uyğun: Her. Səbəb: Adı demək üçün “onun” sözü lazımdır: Her name. Qayda: Her name is Lina. — düzdür; She name is Lina. — olmur. Nümunə: This is my sister.  
 
 **Təkrar (yeni vəziyyət):**
 
@@ -113,7 +113,7 @@ Bu cümlələrin hamısını əvvəlki dərslərdə öyrəndin. İndi özün dan
 **İpucu:** Şəkildə oğlan var: adı kimin adıdır?  
 **Düzgün olanda:** Oğlan haqqında “onun adı” — His name.  
 - *İzah (“He” seçiləndə):* He “o” deməkdir; adı demək üçün “onun” lazımdır. — Uyğun: His. Səbəb: Adı demək üçün “onun” sözü lazımdır: His name. Qayda: His name is Kamal. — düzdür; He name is Kamal. — olmur. Nümunə: This is my brother.  
-- *İzah (“Her” seçiləndə):* Her qız üçündür, şəkildə oğlan var. — Uyğun: His. Səbəb: Azərbaycancada “onun” birdir; oğlan üçün His, qız üçün Her deyilir. Qayda: His name is Kamal. — oğlan; Her name is Lala. — qız. Nümunə: This is my brother.  
+- *İzah (“Her” seçiləndə):* Her qız üçündür, şəkildə oğlan var. — Uyğun: His. Səbəb: Azərbaycancada “onun” birdir; oğlan üçün His, qız üçün Her deyilir. Qayda: His name is Kamal. — oğlan; Her name is Lina. — qız. Nümunə: This is my brother.  
 
 ## Kart 8 — Səslə cavab: Yaşını de
 
