@@ -8,6 +8,10 @@ Son yenilənmə: **15 dekabr 2026 (Kataloq V2)**.
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 15 dekabr — Qərar: danışığın yoxlanması (T1)
+- Səs tanıma ən sonda qoşulur. Pulsuz: 1–2-ci cəhd telefonun öz tanıması, 3-cü cəhd pullu server (gündəlik limitlə). A1 üçün yumşaq yoxlama, əsas sözlər düz olmalıdır. Premium: geniş limit + tələffüz balı.
+- Ətraflı: `docs/ekran-v2/ACIQ_SUALLAR_VE_QERARLAR.md` → T1 "QƏRAR". Kod dəyişməyib.
+
 ### 🆕 15 dekabr — Kataloq V2 tamamlandı (kod dəyişməyib)
 - Yekun hesabat: `docs/ekran-v2/YEKUN_HESABAT.md` (brif §25-in 20 bəndi + A/B/C, seçim B).
 - 640 tapşırıq + 159 pool xəritəsi: `docs/ekran-v2/BUTUN_640_TAPSIRIQ_XERITESI.csv`, `POOL_VE_REVIEW_XERITESI.csv`, `SES_VE_VIZUAL_EHTIYACLAR.csv` (yeni səs: 7 sətir).

@@ -38,6 +38,13 @@ Hər qərar üçün qısa format: **sual → variantlar → tövsiyə (niyə) �
 - **Bloklayır:** İP-10 (bulud tanıması dərs ekranına), T2-nin "Xeyr" variantı, P1-in C variantı, "Səslə cəhd et" çağırışı (ADAPTIV, sual 4).
 - **Xəritədə indi:** Q2 kod işi kimi ayrı saxlanılıb (124 sətir).
 - **Sənədlər:** TEXNIKI Açıq sual 1 və 3; kataloq §12 Q2; PILOT sual 2.
+- **QƏRAR (sahib, 15 dekabr 2026):** səs tanıma **ən sonda** qoşulur, bütün dərslər yazılandan sonra. O vaxta qədər danışıq indiki kimidir ("Yoxlanmadı" + "Özünü dinlə"). Qoşulanda qayda belədir:
+  1. **Pulsuz istifadəçi:** 1-ci və 2-ci cəhdi **telefonun öz səs tanıması** yoxlayır (pulsuz). İki dəfə tanınmasa, **3-cü cəhd pullu serverə** gedir. Server də uyğun saymasa, "Bir daha baxaq" + düzgün nümunə.
+  2. **Yumşaq yoxlama (A1):** oxşar sözlər qəbul olunur ("tee"/"tea"), kiçik sözlər (a, the, is) buraxıla bilər. **Əsas sözlər** düz olmalıdır: rəqəm, ad, inkar (can/can't), əsas isim.
+  3. **Xərc sığortası:** pulsuz istifadəçiyə gündəlik server limiti (təklif: gündə 5). Limit bitəndə 3-cü cəhd "Özünü dinlə" ilə olur.
+  4. **Premium:** server limiti yoxdur və ya yüksəkdir; tələffüz balı yalnız premiumdadır.
+  5. Telefonun səs tanıması Expo Go-da işləmir, dev build lazımdır. Telefon tanıyarkən səs eyni anda yazılmalıdır ki, 3-cü cəhddə serverə getsin.
+  6. Tətbiq "AI" iddia etmir: bu, səsin yazıya çevrilməsidir.
 
 ### T2. Danışıq təkrarı yazılı əkizlə olsunmu? (Q1)  *(yaddaş, danışıq)*
 - **Sual:** Danışıq tapşırığı gündəlik təkrara yazılı versiya (mesaj) kimi girsinmi?
@@ -279,7 +286,7 @@ Bunlar halqa və təkrar verdiktinin girişidir. Bal qaydası dəyişmir, amma h
 ### 2.9 Pul
 | # | Sual | Tövsiyə |
 |---|---|---|
-| PUL-1 | Proxy tarifi və hostinq (T1-in C variantı): kim ödəyir, hansı region? | Pilotdan sonra qərar |
+| PUL-1 | Proxy tarifi və hostinq (T1-in C variantı): kim ödəyir, hansı region? | Pullu server qəbul olunub (T1 QƏRAR): pulsuzda yalnız 3-cü cəhd + gündəlik limit, premiumda geniş. Tarif və region sonda seçilir |
 | PUL-2 | Tələffüz C variantı (ödənişli Azure Pronunciation). Ayrıca razılıq və ayrıca sorğu limiti olsun? | İndi xeyr ("əlavə pul yoxdur") |
 
 ---
