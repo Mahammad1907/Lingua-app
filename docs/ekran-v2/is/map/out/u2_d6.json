@@ -1,0 +1,640 @@
+[
+ {
+  "id": "u2d6_c03",
+  "goal": "Danışıqda “email” sözünü eşidib e-poçt istəndiyini anlamaq (telefon nömrəsi və addan ayırmaq).",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Ofisdə ilk günündür. İş yoldaşı sənə forma verir.\nDinlə və onun istədiyi sətrə toxun.",
+  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuzdur), formadakı 3 sətirdən (First name, Phone number, Email) istənilənə toxunub Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Email, please.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "OK! Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "First name",
+   "Phone number",
+   "Email"
+  ],
+  "action_result": "Email sətri narıncı çərçivə alır və klaviatura işarəsi çıxır, iş yoldaşı “OK! Thanks!” deyir, transkript açılır. Phone number seçilsə: “Səsdə phone number yoxdur” (kind hearing).",
+  "new_audio": [],
+  "visual": "mövcud: FormSheet (TaskScreens.tsx:1320), SoundButton, SlowButton, strangerF kartı | yeni: U2 mövzu səhnəsi (qeydiyyat masası) fonu",
+  "komek": [
+   "İpucu: Səsdəki yeni sözə qulaq as.",
+   "Hədəfləri azalt: 2 sətir qalır (Phone number, Email).",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Otel resepsiyasında qeydiyyatdasan.\nResepsiyaçını dinlə, istədiyi sətirlərə toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Phone number and email, please.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "First name",
+    "Last name",
+    "Phone number",
+    "Email"
+   ],
+   "change": "yer (ofis → otel), fakt (bir sətir → iki sətir: nömrə və e-poçt)"
+  },
+  "reason": "Köhnə 'Dinlə və anla' 3 Azərbaycanca məna variantından seçim idi (Duolingo tipli). Kataloq §4: səsli anlama → Dinlə və et. Formada sətrə toxunmaq real hərəkətdir, məna siyahısı yoxdur.",
+  "risk": "Sətir adları ekranda ingiliscədir: Email sözü səsdəki sözlə eyni olduğundan söz tanıma da kömək edir, amma məqsəd elə budur (email sözünü eşidib tanımaq). Hədəf 3 (review-da 4). fərziyyə Q15."
+ },
+ {
+  "id": "u2d6_c16",
+  "goal": "Yazılı “What's your email?” sualını oxuyub e-poçt istəndiyini anlamaq, ad və telefon nömrəsi sualından ayırmaq.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Ofis çatında üç yeni iş yoldaşı sənə yazıb.\nHər birinə istədiyi kartı göndər.",
+  "learner_action": "Üç qısa mesajı oxuyur, öz e-poçt, telefon və ad kartlarını (ikonla, mətnsiz) mesajı yazan adamın üstünə sürüşdürür və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! What's your email?",
+   "What's your phone number?",
+   "What's your name?"
+  ],
+  "action_result": "Hər kart yerinə düşür, mesajların altında “✓ göndərildi” görünür. E-poçt kartı telefon sualına verilsə: “phone number — telefon nömrəsi” (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (TaskScreens.tsx:161), PersonDot (NewTaskScreens.tsx:22) | yeni: give lövhəsi, 3 kart ikonu (✉ e-poçt, ☎ telefon, ad nişanı), kodla",
+  "komek": [
+   "İpucu: Hər mesajın sonundakı sözə bax.",
+   "Hədəfləri azalt: 2 mesaj və 2 kart qalır.",
+   "Açar sözün mənası: email — e-poçt."
+  ],
+  "review_variant": {
+   "situation_az": "Kursda müəllim və iki yoldaş sənə yazıb.\nHər birinə istədiyi kartı göndər.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "What's your email, please?",
+    "What's your name?",
+    "What's your phone number?"
+   ],
+   "change": "adam (iş yoldaşları → müəllim və kurs yoldaşları), yer (ofis → kurs)"
+  },
+  "reason": "Köhnə 'Sözü tamamla' 3 variantdan bir boşluq doldurmaq idi (qadağan). Məqsəd sualı tanımaqdır, ona görə oxu qalır: mesajı oxuyub düz kartı düz adama vermək. U2-də oxu payı aşağıdır, bu tapşırıq oxuda saxlanır.",
+  "risk": "Köhnə kartın boy səsi (“Hi! What's your email?”) cavabdan əvvəl çalınmır, çünki oxu ekranında səs bacarığı dinləməyə çevirir. Kartlar ikonla göstərilir ki, ünvan yazısında öyrədilməmiş “at” görünməsin."
+ },
+ {
+  "id": "u2d6_c05",
+  "goal": "Mesajda yeni iş yoldaşından “What's your email?” sualını özün yazmaq (telefon yox, e-poçt).",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Yeni iş yoldaşı çatda yazır.\nOna e-poçtla sənəd göndərəcəksən, ünvanını bilmirsən.",
+  "learner_action": "Mesajı oxuyur və klaviatura ilə (kafel yoxdur) cavab sualını yazıb Göndər basır.",
+  "accepted": [
+   "What's your email?",
+   "Hi! What's your email?",
+   "Hello! What's your email?",
+   "Nice to meet you! What's your email?"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! Nice to meet you!"
+  ],
+  "action_result": "Mesaj göndərilir, iş yoldaşı “OK! 👍” yazır (yalnız mətn). “What's your phone number?” yazılsa: Situasiyaya uyğun deyil — “sənə e-poçt lazımdır”.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Telefon yox, e-poçt soruşursan.",
+   "İlk söz: What's",
+   "Söz bankı (U2, fərziyyə Q20): What's / email / your / phone / my / is / ?",
+   "Nümunə və səs: What's your email? (boy səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Kursda yeni yoldaş çatda yazır.\nOna dərs faylını e-poçtla atmaq istəyirsən.",
+   "accepted": [
+    "What's your email?",
+    "Hi! What's your email?",
+    "Hello! What's your email?",
+    "Nice to meet you! What's your email?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hello! Nice to meet you!"
+   ],
+   "change": "adam (iş yoldaşı → kurs yoldaşı), yer (ofis → kurs)"
+  },
+  "reason": "Köhnə 'Sualı qur' söz kafelləri ilə idi (brif: kafel yoxdur). Kanal mesajdır → Yaz, Cavab yaz. Kafellər yalnız Kömək söz bankı kimi qalır.",
+  "risk": "“Whats your email?” → Kiçik düzəliş (apostrof). Köhnə review çatındakı “OK, bye!” sual üçün məntiqsiz idi, yeni review salamla başlayır. fərziyyə Q20."
+ },
+ {
+  "id": "u2d6_c14",
+  "goal": "Danışıqda “dot” sözünü eşidib ünvanda nöqtə işarəsi kimi yazmaq (mail dot com → mail.com).",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "İş yoldaşı e-poçt ünvanının sonunu deyir.\nDinlə və formadakı boş yerə yaz.",
+  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuzdur), formanın Email sahəsində ünvanın sonunu klaviatura ilə yazır və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "It's mail dot com.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Email"
+  ],
+  "action_result": "Sahədə mail.com görünür, iş yoldaşı “Thanks!” deyir, transkript açılır. “mail dot com” sözlə yazılsa: “Söz yox, nöqtə işarəsi yaz” (kind spelling).",
+  "new_audio": [],
+  "visual": "mövcud: FormSheet, Field, SoundButton, SlowButton | yeni: yoxdur",
+  "komek": [
+   "İpucu: Nöqtəni sözlə yox, işarə ilə yaz; ünvanda boşluq olmur.",
+   "Hədəfləri azalt: sahədə ilk hərf göstərilir (m).",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Kurs yoldaşı bir saytın ünvanını deyir.\nDinlə və brauzerin sətrinə yaz.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "It's email dot com.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (ofis forması → brauzer), fakt (mail.com → email.com)"
+  },
+  "reason": "Köhnə 'Dinlə və yaz' səsi eşidib ünvan yazmaqdır. Kataloq §4: səsli kod və ünvan yığmaq → Dinlə və et, Qeyd et. Bacarıq yazıdan dinləməyə keçir (U2 hədəfi dinləmə 38).",
+  "risk": "Qeyd et-də qismən yoxdur; “mail . com” boşluqla yazılsa köhnə pattern kimi düz qəbul olunur. Hərf və rəqəm günü: L1 bu hissədə 2/5. fərziyyə Q3, Q15."
+ },
+ {
+  "id": "u2d6_c15",
+  "goal": "Üz-üzə tanışlıqdan sonra yeni iş yoldaşının e-poçtunu səslə soruşmaq.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Ofisdə yeni iş yoldaşı ilə tanış olursan.\nSonra ona e-poçtla sənəd göndərəcəksən.",
+  "learner_action": "İş yoldaşının salamını dinləyir, mikrofonu basıb ona cavab verir və lazım olanı soruşur; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "What's your email?",
+   "Nice to meet you! What's your email?",
+   "Hello! What's your email?",
+   "Excuse me, what's your email?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hello! Nice to meet you.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İş yoldaşı “OK!” deyir və vizit kartını uzadır (kartda e-poçt ikonu, mətnsiz). “What's your phone number?” deyilsə: Situasiyaya uyğun deyil.",
+  "new_audio": [],
+  "visual": "mövcud: strangerF kartı, HoldToTalk, VoiceOrb | yeni: vizit kartı ikonu (kodla)",
+  "komek": [
+   "İpucu: Telefon yox, e-poçt soruşursan.",
+   "İlk söz: What's",
+   "Nümunə və səs: What's your email? (girl səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Kursda yeni yoldaşla tanış olursan.\nOna dərs faylını e-poçtla atmaq istəyirsən.",
+   "accepted": [
+    "What's your email?",
+    "Nice to meet you! What's your email?",
+    "Hi! What's your email?",
+    "Excuse me, what's your email?"
+   ],
+   "partner_lines": [
+    {
+     "role": "girl",
+     "text": "Hi! Nice to meet you!",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "OK! 😄",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (iş yoldaşı → İlora), yer (ofis → kurs)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kurs qrupunda yeni tanış sənə yazır.\nOna fayl göndərəcəksən, ünvanı lazımdır.",
+   "accepted": [
+    "What's your email?",
+    "Hi! What's your email?",
+    "Nice to meet you! What's your email?"
+   ],
+   "shown_english": [
+    "Hi! Nice to meet you!"
+   ]
+  },
+  "reason": "Köhnə 'E-poçtu soruş' üz-üzə səslə sual idi; Danış-da qalır. Tərəf-müqabil salam deyir, öyrənən ehtiyacdan özü sualı seçir (situasiya sualı vermir).",
+  "risk": "Proxy olmadan Yoxlanmadı, yazılı yol açıqdır. “OK!” reaksiyası qısadır, amma bu kartda “at” öyrədilmədiyi üçün tam ünvanlı cavab səsi işlənmir. fərziyyə Q1, Q2."
+ },
+ {
+  "id": "u2d6_c07",
+  "goal": "Yazılı “Email, please.” xahişini oxuyub anlamaq və telefon nömrəsi sualından ayırmaq; mesajda fikir dəyişəndə son istəyi tapmaq.",
+  "screen": "R1",
+  "mode": "R1.son",
+  "skill": "reading",
+  "situation_az": "Tessa ofis çatında sənə iki mesaj yazıb.\nOxu və ona son istədiyi kartı göndər.",
+  "learner_action": "İki mesajı oxuyur, üç kartdan (✉ e-poçt, ☎ telefon, ad nişanı) Tessanın son istədiyinə toxunub Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! What's your phone number?",
+   "Sorry! Email, please."
+  ],
+  "action_result": "E-poçt kartı Tessanın çatına uçur, altında “✓ göndərildi” görünür. Telefon kartı seçilsə: “Son mesajda Email, please. yazıb” (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (TaskScreens.tsx:161) | yeni: 3 kart ikonu (c16 ilə eyni, kodla)",
+  "komek": [
+   "İpucu: Son mesajı diqqətlə oxu.",
+   "Hədəfləri azalt: 2 kart qalır (✉, ☎).",
+   "Açar sözün mənası: email — e-poçt."
+  ],
+  "review_variant": {
+   "situation_az": "Kurs yoldaşı çatda sənə iki mesaj yazıb.\nOxu və ona son istədiyi kartı göndər.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "What's your phone number?",
+    "Sorry! What's your email?"
+   ],
+   "change": "adam (Tessa → kurs yoldaşı), fakt (Email, please. → What's your email?)"
+  },
+  "reason": "Köhnə 'Kim nə dedi?' ingiliscə-Azərbaycanca məna cütləşdirmə idi (qadağan). Mətn mesajdır və öyrənən anlayır → Oxu və et. Son vəziyyət rejimi ilk istəyi (telefon) hədəflərdə saxlayır, ona görə söz tanımaq yox, mesajı anlamaq lazımdır.",
+  "risk": "“dot” bu tapşırıqda yoxdur; o, c09 və c11-də (eyni hissə) işlənir. “Sorry!” U1-də öyrədilib. Köhnə səslər (boy “dot”, friend “Email, please.”) oxu ekranında çalınmır."
+ },
+ {
+  "id": "u2d6_c09",
+  "goal": "Hərf-hərf deyilən tam e-poçt ünvanını (double B, at, dot) eşidib düz yazmaq: abbasova@mail.com.",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Ofisdə yeni işçi siyahısını doldurursan.\nXanım Abbasova ünvanını deyir. Dinlə və yaz.",
+  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuzdur), siyahının Email sahəsinə ünvanı klaviatura ilə yazır və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "It's A-double B-A-S-O-V-A at mail dot com.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "Email"
+  ],
+  "action_result": "Siyahıda abbasova@mail.com görünür, xanım Abbasova “Thank you!” deyir, transkript açılır. “abasova” yazılsa: “double B — iki B” (kind spelling); “at” sözlə yazılsa: “Sözlər yox, işarələr yaz: @ və nöqtə”.",
+  "new_audio": [],
+  "visual": "mövcud: FormSheet, Field, SoundButton, SlowButton | yeni: yoxdur",
+  "komek": [
+   "İpucu: Qoşa hərfə diqqət et; ünvanda boşluq olmur.",
+   "Hədəfləri azalt: sahədə ünvanın sonu (@mail.com) hazır göstərilir.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Kursda yeni tələbələrin siyahısını yazırsan.\nYeni tələbə ünvanını deyir. Dinlə və yaz.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "It's G-U-L-I-Y-E-V seven at mail dot com.",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "Email"
+   ],
+   "change": "yer (ofis → kurs), fakt (abbasova → guliyev7: rəqəmli ünvan)"
+  },
+  "reason": "Köhnə 'Dinlə və yaz' eşidilən ünvanı yazmaqdır. Kataloq §4: səsli hərf və kod yığmaq → Dinlə və et, Qeyd et. Bacarıq yazıdan dinləməyə keçir (U2 dinləmə hədəfi).",
+  "risk": "Review-da kişi soyadı (Guliyev) qadın səsindədir: köhnə review da belədir; ünvan sahibi tələbə kimi deyil, ünvanı deyən katib kimi təqdim oluna bilər — situasiyada “tələbə” əvəzinə “katib” də olar. Qismən yoxdur. fərziyyə Q3, Q15."
+ },
+ {
+  "id": "u2d6_c13",
+  "goal": "E-poçt mübadiləsi söhbətini aparmaq: ünvanı soruşmaq, tanış olmayan sözü eşidəndə hərf-hərf deməyi xahiş etmək.",
+  "screen": "S3",
+  "mode": "S3.baslat",
+  "skill": "speaking",
+  "situation_az": "Ofisdə yeni iş yoldaşının ünvanını öyrən.\nNəsə aydın olmasa, düzgün yazmaq üçün xahiş et.",
+  "learner_action": "Söhbəti özü açır: mikrofonla ünvanı soruşur, qızın cavabındakı tanımadığı sözün hərf-hərf deyilməsini xahiş edir; istəsə yazaraq danışır.",
+  "accepted": [
+   "What's your email?",
+   "Hi! What's your email?",
+   "Excuse me, what's your email?",
+   "Paris? How do you spell it?",
+   "How do you spell it?",
+   "Can you spell it, please?",
+   "Paris? Can you spell it, please?",
+   "Sorry? How do you spell it?"
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "It's paris five at mail dot com.",
+    "existing": false
+   },
+   {
+    "role": "girl",
+    "text": "It's P-A-R-I-S five at mail dot com.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qız ünvanı hərf-hərf deyir, onun ünvan kartında paris5@mail.com hərf-hərf yazılır. 2-ci növbədə “Thanks!” deyilsə (xahiş yoxdur): Situasiyaya uyğun deyil — ünvan hələ aydın deyil.",
+  "new_audio": [
+   {
+    "role": "girl",
+    "text": "It's paris five at mail dot com."
+   }
+  ],
+  "visual": "mövcud: ChatTimeline / LiveChat lenti, HoldToTalk, girl kartı | yeni: növbə göstəricisi, ünvan kartında hərflərin yazılması (kodla)",
+  "komek": [
+   "İpucu: 1-ci növbə: ünvanı soruş. 2-ci növbə: tanımadığın sözün yazılışını xahiş et.",
+   "İlk söz: What's / How",
+   "Nümunə və səs: What's your email? (girl səsi, mövcud); How do you spell it? (boy səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Kursda Lamirin e-poçtu lazımdır.\nO tez danışsa, aydın deməsini xahiş et.",
+   "accepted": [
+    "What's your email?",
+    "Excuse me, what's your email?",
+    "Lamir, what's your email?",
+    "Sorry? Slowly, please.",
+    "Sorry? Again, please.",
+    "Slowly, please.",
+    "Can you spell it, please?",
+    "Sorry? How do you spell it?"
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "It's K-B at mail dot com.",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "OK! 😄",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (qız → Lamir), fakt (paris5 → kb), təmir növü (hərf-hərf → yavaş təkrar 0.75)"
+  },
+  "written_twin": {
+   "mode": "W1.sesli",
+   "situation_az": "Yeni iş yoldaşı səsli mesajla ünvanını göndərib.\nBir sözü tanımırsan, onu yazmalısan.",
+   "accepted": [
+    "How do you spell it?",
+    "Paris? How do you spell it?",
+    "Can you spell it, please?",
+    "Paris? Can you spell it, please?",
+    "Sorry? How do you spell it?"
+   ],
+   "shown_english": []
+  },
+  "reason": "Köhnə 'Söhbəti sırala' danışıq kanalındakı söhbətin balonlarını düzmək idi. Kataloq §4: danışıq kanalında sıralama → Mini dialoq. Öyrənən sualı və hərf-hərf xahişini özü deyir.",
+  "risk": "1 yeni səs: girl “It's paris five at mail dot com.” (hərfsiz forma qeydə alınmayıb; köhnə kartda səs yox idi). Review-da Lamirin sətri 0.75 sürətlə təkrarlanır (yeni səs yox). Mini dialoq hissədə 1. fərziyyə Q1, Q2."
+ },
+ {
+  "id": "u2d6_c10",
+  "goal": "Öz e-poçt ünvanını səslə demək: @ — at, nöqtə — dot, hərf-hərf.",
+  "screen": "S1",
+  "mode": "S1.ozun",
+  "skill": "speaking",
+  "situation_az": "Yeni iş yoldaşı səndən nəsə soruşur.\nCavab ver (istəsən, uydurma ünvan de).",
+  "learner_action": "Sualı dinləyir və mikrofonla öz (və ya uydurma) e-poçt ünvanını hərf-hərf deyir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "It's K-B at mail dot com.",
+   "K-B at mail dot com.",
+   "My email is K-B at mail dot com.",
+   "It's P-A-R-I-S five at mail dot com."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "What's your email?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İş yoldaşı ünvanı telefonuna yazır (ekranda ünvan işarələrlə görünür), “Thanks!” deyir. “et” və ya “nöqtə” deyilsə: Səhv (kind spelling) — “@ — at, nöqtə — dot”.",
+  "new_audio": [],
+  "visual": "mövcud: strangerF kartı, HoldToTalk, VoiceOrb | yeni: telefon ekranında ünvanın yazılması (kodla)",
+  "komek": [
+   "İpucu: Ünvanı hərf-hərf de; işarələri ingiliscə de.",
+   "İlk söz: It's",
+   "Nümunə və səs: It's K-B at mail dot com. (boy səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "İdman zalının qəbulunda qeydiyyatdasan.\nQəbulçu səndən nəsə istəyir (uydurma ola bilər).",
+   "accepted": [
+    "It's K-B at mail dot com.",
+    "K-B at mail dot com.",
+    "My email is K-B at mail dot com.",
+    "It's P-A-R-I-S five at mail dot com."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Email, please.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (ofis → idman zalı), fakt (sual → xahiş: Email, please.)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Yeni tanış çatda sənə yazır.\nCavab ver (istəsən, uydurma ünvan yaz).",
+   "accepted": [
+    "paris5@mail.com",
+    "It's paris5@mail.com.",
+    "My email is paris5@mail.com.",
+    "mammadova@mail.com"
+   ],
+   "shown_english": [
+    "Hi! Nice to meet you! What's your email?"
+   ]
+  },
+  "reason": "Köhnə 'E-poçtunu de' üz-üzə öz məlumatını demək idi; Danış → Özün haqqında. İstənilən həqiqi və ya uydurma ünvan pattern ilə qəbul olunur.",
+  "risk": "Pattern ≥3 fərqli ünvanı qəbul etməlidir (köhnə regex saxlanır). Öz adı ilə ünvan deyilsə ad check-taught-a düşmür, yalnız pattern yoxlanır. fərziyyə Q1, Q2."
+ },
+ {
+  "id": "u2d6_c17",
+  "goal": "Çatda soruşulan e-poçt ünvanını @ və nöqtə işarələri ilə düz yazmaq.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Kurs yoldaşın çatda sənə yazır.\nCavab ver (istəsən, uydurma ünvan yaz).",
+  "learner_action": "Mesajı oxuyur, klaviatura ilə öz (və ya uydurma) e-poçt ünvanını yazıb Göndər basır.",
+  "accepted": [
+   "paris5@mail.com",
+   "It's paris5@mail.com.",
+   "My email is paris5@mail.com.",
+   "mammadova@mail.com"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! What's your email?"
+  ],
+  "action_result": "Ünvan mesaj kimi gedir, kurs yoldaşı “Thanks!” yazır (yalnız mətn). “kb at mail dot com” yazılsa: “Sözlər yox, işarələr yaz: @ və nöqtə” (kind spelling).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Ünvanı işarələrlə yaz: @ və nöqtə.",
+   "İlk söz: It's",
+   "Söz bankı (U2, fərziyyə Q20): It's / paris5 / @ / mail / . / com",
+   "Nümunə: paris5@mail.com"
+  ],
+  "review_variant": {
+   "situation_az": "Yeni iş yoldaşı çatda sənə yazır.\nCavab ver (istəsən, uydurma ünvan yaz).",
+   "accepted": [
+    "paris5@mail.com",
+    "It's paris5@mail.com.",
+    "My email is paris5@mail.com.",
+    "mammadova@mail.com"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hello! Email, please."
+   ],
+   "change": "adam (kurs yoldaşı → iş yoldaşı), fakt (sual → xahiş)"
+  },
+  "reason": "Köhnə 'Cavab yaz' artıq mesaja sərbəst cavabdır, kafelsiz; Yaz → Cavab yaz olaraq qalır.",
+  "risk": "Pattern istənilən ünvanı qəbul edir (köhnə regex). Söz bankı ünvan üçün təbii deyil, istəyə görə çıxarıla bilər. fərziyyə Q20."
+ },
+ {
+  "id": "u2d6_c11",
+  "goal": "Sözlə deyilən ünvanda “at” = @ və “dot” = nöqtə olduğunu bilib yazılı ünvanı tanımaq (“et” tələsi).",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Resepsiyaçı yeni işçinin ünvanını sözlə yazıb.\nÜnvan kitabçasında həmin ünvana toxun.",
+  "learner_action": "Qeydi oxuyur, ünvan kitabçasındakı 4 ünvandan qeyddəkinə toxunub Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "It's M-A-double M-A-D-O-V-A at mail dot com.",
+   "mammadova@mail.com",
+   "mammadova.mail@com",
+   "mammadova@dot.com",
+   "mammadova.mail.com"
+  ],
+  "action_result": "Ünvan yeni işçinin kartına bərkidilir. mammadova.mail@com seçilsə: “at — @, dot — nöqtə” (kind meaning); mammadova@dot.com seçilsə: “dot — nöqtə işarəsidir”; mammadova.mail.com seçilsə: “at — @ işarəsidir, “et” deyil” (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: ProfileCard (yeni işçinin kartı) | yeni: kağız qeyd kartı və ünvan kitabçası siyahısı (kodla)",
+  "komek": [
+   "İpucu: at və dot hansı işarələrdir?",
+   "Hədəfləri azalt: 2 ünvan qalır (mammadova@mail.com, mammadova.mail@com).",
+   "Açar sözün mənası: at — @ (e-poçtda)."
+  ],
+  "review_variant": {
+   "situation_az": "İlora ünvanını sənə kağızda sözlə yazıb.\nTelefonundakı kontaktlarda onun ünvanına toxun.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "It's P-A-R-I-S five at mail dot com.",
+    "paris5@mail.com",
+    "paris@mail.com",
+    "paris5.mail@com",
+    "paris5@dot.com"
+   ],
+   "change": "adam (yeni işçi → İlora), fakt (mammadova → paris5; rəqəm 5)"
+  },
+  "reason": "Köhnə 'Sözü tamamla' 3 variantdan boşluq doldurmaq idi (qadağan). Məqsəd at/dot ilə işarələrin əlaqəsidir; oxu payı U2-də aşağı olduğu üçün Oxu və et → Hara/hansı: sözlə yazılmış ünvanı işarəli ünvanla tutuşdurmaq.",
+  "risk": "Hədəflər ünvan kartlarıdır, məna siyahısı deyil; yenə də seçimə yaxındır — 4 hədəf saxlanır. Köhnə kartın kb@mail.com nümunəsi işlənmir: “kb” check-taught-da öyrədilməmiş token sayılır, ona görə öyrədilmiş Mammadova soyadı götürülür (strangerF səsi var, yalnız cavabdan sonra çalına bilər). “et” tələsi izahda qalır. İstehsal (at demək) c10-da qalır."
+ },
+ {
+  "id": "u2d6_c12",
+  "goal": "Yeni işçi anketində First name, Last name və Email sahələrini öz məlumatı ilə doldurmaq (e-poçt @ və nöqtə ilə).",
+  "screen": "W1",
+  "mode": "W1.forma",
+  "skill": "writing",
+  "situation_az": "Ofisdə ilk günündür.\nYeni işçi vərəqini doldur (istəsən, uydurma ünvan yaz).",
+  "learner_action": "Formanın üç sahəsini klaviatura ilə doldurur (ad, soyad, e-poçt) və Göndər basır.",
+  "accepted": [
+   "Aysel",
+   "Mammadova",
+   "paris5@mail.com"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "First name",
+   "Last name",
+   "Email"
+  ],
+  "action_result": "Vərəq ofis qovluğuna düşür, üstündə yaşıl möhür görünür. Ad və soyad yeri qarışsa: “First name — ad, Last name — soyad” (kind meaning). E-poçtda @ yoxdursa: “Sözlər yox, işarələr yaz”.",
+  "new_audio": [],
+  "visual": "mövcud: u2/form-office səhnəsi, FormSheet (TaskScreens.tsx:1320) | yeni: yoxdur",
+  "komek": [
+   "İpucu: Hər sətrin başlığını oxu; e-poçtda @ və nöqtə olmalıdır.",
+   "İlk söz: sahənin ilk hərfi göstərilir (yalnız nümunə dəyər üçün).",
+   "Söz bankı (U2, fərziyyə Q20): @ / mail / . / com",
+   "Nümunə: Aysel · Mammadova · paris5@mail.com"
+  ],
+  "review_variant": {
+   "situation_az": "Kitabxanaya yazılırsan.\nVərəqi doldur (istəsən, uydurma ünvan yaz).",
+   "accepted": [
+    "Aysel",
+    "Mammadova",
+    "paris5@mail.com"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Email",
+    "Last name",
+    "First name"
+   ],
+   "change": "yer (ofis → kitabxana), sahələrin sırası dəyişir"
+  },
+  "reason": "Köhnə 'Formanı doldur' artıq sərbəst forma doldurmadır; Yaz → Forma olaraq qalır.",
+  "risk": "Öz məlumat pattern ilə yoxlanır; istənilən ad qəbul olunur. Hissənin son tapşırığıdır, klaviatura ardıcıllığı: c17 (klaviatura), c11 (toxunma), c12 (klaviatura) — qayda pozulmur. fərziyyə Q20."
+ }
+]

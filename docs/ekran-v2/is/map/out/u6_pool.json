@@ -1,0 +1,1382 @@
+[
+ {
+  "id": "b6_d1_p1",
+  "goal": "Seçim sualına (or) hə/yox ilə yox, seçdiyin içkinin adı + please ilə cavab vermək.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Həmkarın ofisin mətbəxindən sənə yazır.\nŞəkildəki içkini istə və cavab yaz.",
+  "learner_action": "Həmkarın mesajını oxuyur, fikir balonundakı içkiyə (qəhvə fincanı) baxır və cavabı özü yazır.",
+  "accepted": [
+   "Coffee, please.",
+   "Coffee, please!",
+   "Coffee, thanks.",
+   "A coffee, please.",
+   "Can I have a coffee, please?"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Tea or coffee?"
+  ],
+  "action_result": "Həmkarın cavabı gəlir: “OK! 👍” və qəhvə fincanı ikonu. “Yes, please.” → Səhv (kind reply): bu, seçim sualıdır. “Please, coffee.” → Səhv (kind order): təbii sıra Coffee, please. “Tea, please.” → Situasiyaya uyğun deyil (şəkildə qəhvədir).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: fikir balonunda içki ikonu (qəhvə, su; kodla)",
+  "komek": [
+   "İpucu: Sualda or var — hə/yox yox, içkinin adını yaz, sonda nəzakət sözü.",
+   "İlk söz: Coffee",
+   "Nümunə və səs: Coffee, please. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "İclas başlayır. Həmkarın çatda yazır.\nŞəkildəki içkini istə və cavab yaz.",
+   "accepted": [
+    "Water, please.",
+    "Water, please!",
+    "Water, thanks.",
+    "Can I have water, please?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Water or juice?"
+   ],
+   "change": "fakt (içki: qəhvə → su), yer (mətbəx → iclas)"
+  },
+  "reason": "Köhnə seçim (3 variantdan biri) Duolingo tiplidir. Pool mövzusu “ofisdə çay-qəhvə” mesajla verilir → Yaz, Cavab yaz; pool-u oxudan yazıya çəkir.",
+  "risk": "İçki situasiyada adla yox, şəkillə verilir ki, cavab tərcümə olunmasın. Mesaj olduğu üçün səs yoxdur (0 yeni səs)."
+ },
+ {
+  "id": "b6_d1_p2",
+  "goal": "Təklifdən nəzakətlə imtina etmək: No, thanks. (quru “No.” yox).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Qatardasan. Vaqonda işçi qadın sənə nəsə təklif edir.\nİstəmirsən. Nəzakətlə cavab ver.",
+  "learner_action": "İşçinin təklifini dinləyir və mikrofonla nəzakətli imtina deyir.",
+  "accepted": [
+   "No, thanks.",
+   "No, thank you.",
+   "No, thanks!",
+   "No, thanks. Thank you."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Water?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İşçi “OK!” deyib arabanı irəli sürür. “No.” → Situasiyaya uyğun deyil (quru imtina, izah: thanks əlavə et). “No, I don't.” → Səhv (kind reply): bu, sual-cavab deyil, təklifdir.",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, HoldToTalk, VoiceOrb, ResultPanel | yeni: qatar vaqonu və içki arabası (kodla, sadə fon)",
+  "komek": [
+   "İpucu: Təklifə “yox” deyirsən, amma nəzakətlə — sonda təşəkkür sözü.",
+   "İlk söz: No",
+   "Nümunə və səs: No, thanks. (narrator “Water? — No, thanks.” var)"
+  ],
+  "review_variant": {
+   "situation_az": "Qatarda işçi qadın arabanı sürür, sənə təklif edir.\nİstəmirsən. Nəzakətlə cavab ver.",
+   "accepted": [
+    "No, thanks.",
+    "No, thank you.",
+    "No, thanks!"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Coffee?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "fakt (təklif: su → qəhvə)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Lamir mağazadadır, sənə də içki alacaq.\nİstəmirsən. Nəzakətlə cavab yaz.",
+   "accepted": [
+    "No, thanks.",
+    "No, thank you.",
+    "No, thanks!"
+   ],
+   "shown_english": [
+    "Juice?"
+   ]
+  },
+  "reason": "Üz-üzə təklif → Danış, Cavab ver. Köhnə seçim siyahısı yox, imtinanı öyrənən özü qurur.",
+  "risk": "Situasiyada təklif olunan şey deyilmir, yalnız səslə gəlir (dinləmə dəstəyi). Proxy olmadan Yoxlanmadı ola bilər, yazılı yol var. fərziyyə Q1."
+ },
+ {
+  "id": "b6_d1_p3",
+  "goal": "Qonaq kimi təkliflərə ardıcıl cavab: seçim sualına seçimlə, istəmədiyinə No, thanks.",
+  "screen": "S3",
+  "mode": "S3.budaq",
+  "skill": "speaking",
+  "situation_az": "Lamirin evində qonaqsan. Lamir içki təklif edir.\nRol kartı: çay istəmirsən.",
+  "learner_action": "Lamirin iki təklifinə növbə ilə səslə cavab verir: əvvəl iki içkidən birini seçir, sonra çaydan nəzakətlə imtina edir.",
+  "accepted": [
+   "Juice, please.",
+   "Water, please.",
+   "Juice, thanks.",
+   "Water, thanks.",
+   "No, thanks.",
+   "No, thank you."
+  ],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "Juice or water?",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Tea?",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "1-ci növbə: seçilən içki stəkana tökülür. 2-ci növbə: Lamir çaydanı geri qoyur, bağlanış “OK!”. “Yes, please.” (1-ci növbə) → Səhv (kind reply). “Yes, please.” (2-ci növbə) → Situasiyaya uyğun deyil (rol kartı). “No.” → Situasiyaya uyğun deyil (quru).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline (lent), HoldToTalk, ResultPanel | yeni: Lamirin qonaq otağı (U6 süfrə səhnəsi; maket), rol kartında üstündən xətt çəkilmiş çay ikonu",
+  "komek": [
+   "İpucu: 1-ci sualda or var — birini seç; 2-cidə istəmirsən, nəzakətlə de.",
+   "İlk söz: Juice / Water; sonra No",
+   "Nümunə və səs: Juice, please. — No, thanks. (narrator səsləri var)"
+  ],
+  "review_variant": {
+   "situation_az": "Ofisdə nahar fasiləsidir. İlora içki təklif edir.\nRol kartı: su istəmirsən.",
+   "accepted": [
+    "Tea, please.",
+    "Juice, please.",
+    "Tea, thanks.",
+    "No, thanks.",
+    "No, thank you."
+   ],
+   "partner_lines": [
+    {
+     "role": "girl",
+     "text": "Tea or juice?",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "Water?",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Lamir → İlora), yer (ev → ofis), fakt (içkilər)"
+  },
+  "written_twin": {
+   "mode": "W1.iki",
+   "situation_az": "Lamir mağazadan yazır, sənə də içki alacaq.\nKartda: çay istəmirsən. İki mesajına cavab yaz.",
+   "accepted": [
+    "Juice, please.",
+    "Water, please.",
+    "No, thanks."
+   ],
+   "shown_english": [
+    "Juice or water?",
+    "Tea?"
+   ]
+  },
+  "reason": "Köhnə “Kim nə dedi” uyğunlaşdırması (3 sətir) üz-üzə qonaqlıqdır → 2 növbəli Mini dialoq. “Is this your phone?” sətri çıxarıldı: yemək mövzusuna aid deyil.",
+  "risk": "Mini dialoq 2 proxy sorğusu tələb edir. Proxy olmadan kanonik şaxə gedir. fərziyyə Q1 (yazılı əkiz)."
+ },
+ {
+  "id": "b6_d2_p1",
+  "goal": "Do you like…? sualına do ilə qısa cavab: Yes, I do. (Yes, I like / Yes, I am yox).",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Lamir işdən sənə yazır.\nŞəkildə: qəhvəni çox sevirsən. Cavab yaz.",
+  "learner_action": "Lamirin mesajını oxuyur və sualına qısa cavabı özü yazır.",
+  "accepted": [
+   "Yes, I do.",
+   "Yes, I do!",
+   "Yes, I do. I like coffee.",
+   "Yes! I like coffee.",
+   "Yes, I like coffee."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "I'm at work. I have coffee. Do you like coffee?"
+  ],
+  "action_result": "Lamirin cavabı gəlir: “Great! 😄” və qəhvə fincanı stikeri. “Yes, I like.” → Səhv (kind do): qısa cavab do ilə. “Yes, I am.” → Səhv (kind be).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: ürəkli qəhvə ikonu (kodla)",
+  "komek": [
+   "İpucu: Sual Do ilə başlayır — qısa cavabda da o söz qayıdır.",
+   "İlk söz: Yes",
+   "Nümunə və səs: Yes, I do. (narrator “Do you like coffee? — Yes, I do.” var)"
+  ],
+  "review_variant": {
+   "situation_az": "Tessa evdən sənə yazır.\nŞəkildə: çayı sevmirsən. Cavab yaz.",
+   "accepted": [
+    "No, I don't.",
+    "No, I don't like tea.",
+    "No, I don't. Sorry!"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! Do you like tea?"
+   ],
+   "change": "adam (Lamir → Tessa), fakt (qəhvə → çay), polyarlıq (bəli → xeyr)"
+  },
+  "reason": "Pool mövzusu “Lamir ilə ofisdə qəhvə” mesaja çevrildi → Yaz, Cavab yaz. Cavab ekranda variant kimi yoxdur.",
+  "risk": "Review-da Tessa yalnız soruşur, öz çay/qəhvə seçimi deyilmir (fərziyyə Q5 pozulmur). Köhnə review “Milk? — No, thanks. I don't like milk.” idi; d2_p2-də oxşar imtina olduğu üçün review do-cavabının inkarına çevrildi."
+ },
+ {
+  "id": "b6_d2_p2",
+  "goal": "Sevmədiyini düz qurmaq: I don't like sugar. (I no like / I'm not like yox).",
+  "screen": "W1",
+  "mode": "W1.qaralama",
+  "skill": "writing",
+  "situation_az": "Tessa çay hazırlayır, sənə yazır.\nCavabını tez yazmısan, içində bir səhv var.\nDüzəlt və göndər.",
+  "learner_action": "Qaralamadakı səhvi tapır, cümləni düzəldib göndərir.",
+  "accepted": [
+   "No, thanks. I don't like sugar.",
+   "No, thank you. I don't like sugar.",
+   "No, thanks! I don't like sugar."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Sugar?",
+   "No, thanks. I no like sugar."
+  ],
+  "action_result": "Tessanın cavabı gəlir: “OK! 👍”. Qaralamanı dəyişmədən göndərmək → Səhv (kind negation). “I not like sugar.” / “I'm not like sugar.” → Səhv (kind negation).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: W1.qaralama sahəsi (draft yoxlayıcısı)",
+  "komek": [
+   "İpucu: “sevmirəm” deyəndə like-dan əvvəl köməkçi söz lazımdır.",
+   "İlk söz: No, thanks. I",
+   "Nümunə və səs: No, thanks. I don't like sugar. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Lamir kafedən yazır.\nCavabını tez yazmısan, içində bir səhv var.\nDüzəlt və göndər.",
+   "accepted": [
+    "Yes, I do. I like tea.",
+    "Yes, I like tea.",
+    "Yes! I like tea."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Do you like tea?",
+    "Yes, I do. I am like tea."
+   ],
+   "change": "adam (Tessa → Lamir), polyarlıq (sevmirəm → sevirəm), səhv növü (no → am artıq)"
+  },
+  "reason": "Köhnə “Hansı cümlə düzdür?” 3 variantdan seçimdir. Pool-da U6 qrammatik qaralaması icazəlidir (fərziyyə Q9): öyrənən səhvi özü tapıb düzəldir.",
+  "risk": "Qaralama səslənmir; “I no like sugar.” narrator faylı deny-list-ə uyğun heç vaxt çalınmır (fərziyyə Q6). draft.wrong tokeni check-taught istisnasıdır. Tessanın çay hazırlaması onun çay/qəhvə seçimi deyil (Q5)."
+ },
+ {
+  "id": "b6_d2_p3",
+  "goal": "Like/seçim/təklif suallarını cavablarla uyğunlaşdırıb hansı mesajın cavabsız qaldığını tapmaq.",
+  "screen": "R1",
+  "mode": "R1.cavabsiz",
+  "skill": "reading",
+  "situation_az": "İlora axşam çaya dəvət edir, üç mesaj yazıb.\nSən iki cavab göndərmisən. Hansına cavab yoxdur?",
+  "learner_action": "Çatı oxuyur, cavabları suallarla tutuşdurur və cavabsız qalan mesaja toxunur.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Do you like tea?",
+   "Milk?",
+   "Tea or coffee?",
+   "Tea, please.",
+   "Yes, I do."
+  ],
+  "action_result": "Düz toxunuşda “Milk?” balonu parlayır, sahədə cavab yazmaq üçün klaviatura açılmır (yalnız oxu). “Tea or coffee?” seçilsə → Səhv (kind meaning): Tea, please. ona cavabdır.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread (TaskScreens.tsx), ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Hər cavab hansı suala uyğundur? Seçim sualına seçimlə, Do you like…? sualına do ilə cavab verilir.",
+   "Hədəfləri azalt: 3 mesajdan 2-si qalır",
+   "Açar sözün mənası: Milk — süd"
+  ],
+  "review_variant": {
+   "situation_az": "Lamir ofisdə qəhvə hazırlayır, üç mesaj yazıb.\nSən iki cavab göndərmisən. Hansına cavab yoxdur?",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Do you like milk?",
+    "Sugar?",
+    "Coffee or juice?",
+    "Coffee, please.",
+    "No, I don't."
+   ],
+   "change": "adam (İlora → Lamir), fakt (içkilər), cavabsız mesaj"
+  },
+  "reason": "Köhnə uyğunlaşdırma (cavab cütü) Duolingo tiplidir. Cavablar suallardan ayrı, qarışıq sırada gəlir: öyrənən hansı cavabın hansı suala uyğun olduğunu anlamalıdır.",
+  "risk": "Cavablar ardıcıl göndərilir ki, mövqe cavabı verməsin. Pool-da oxu payı 3/26."
+ },
+ {
+  "id": "b6_d2_p4",
+  "goal": "I don't like X. Y, please. cümləsini eşidib istənən içkini tanımaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Səhər yeməyində qonaq qadın içki istəyir.\nDinlə və ona lazım olanı süfrədə toxun.",
+  "learner_action": "Qonağın sözlərini dinləyir və süfrədəki 4 içkidən birinə toxunur.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I don't like milk. Juice, please.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Şirə stəkanı qonağın qarşısına sürüşür, “Thanks!”, transkript açılır. Süd seçilsə → Səhv (kind hearing), izah: don't like — sevmir.",
+  "new_audio": [],
+  "visual": "mövcud: DrawnScene table (spots: çay, süd, şirə) | yeni: 4-cü yer — su stəkanı",
+  "komek": [
+   "İpucu: İki cümlə var: biri sevmədiyi, biri istədiyi.",
+   "Hədəfləri azalt: 4 içkidən 2-si qalır",
+   "Mətni göstər: transkript açılır"
+  ],
+  "review_variant": {
+   "situation_az": "Bazar günü səhər yeməyində qonaq qadın içki istəyir.\nDinlə və ona lazım olanı süfrədə toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I don't like juice. Tea, please.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "fakt (şirə → çay)"
+  },
+  "reason": "Köhnə tapşırıq strangerF səsi ilə “Tessa” dedirdi və oxu sayılırdı (cümlə yazılı idi). İndi cümlə yalnız səslənir → Dinlə və et, Tap.",
+  "risk": "Danışan Tessa deyil, adsız qonaq qadındır: səs = kimlik qaydası (köhnə strangerF səsi Tessa üçün yanlış idi). Review-da da adsız qonaq (köhnə Lamir → strangerF səsi uyğun deyildi). 0 yeni səs."
+ },
+ {
+  "id": "b6_d3_p1",
+  "goal": "Ümumiyyətlə sevdiyin meyvəni cəmlə demək: I like apples.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Tessa bazardan sənə yazır.\nŞəkildə hansı meyvəni sevdiyin var. Cavab yaz.",
+  "learner_action": "Tessanın sualını oxuyur, şəkilə baxır (banan ✗, alma ❤) və iki hissəli cavabı özü yazır.",
+  "accepted": [
+   "No, I don't. I like apples.",
+   "No, I don't like bananas. I like apples.",
+   "No. I like apples.",
+   "No, I don't. I like apples!"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Do you like bananas?"
+  ],
+  "action_result": "Tessa alma şəkli göndərir: “OK! 👍”. “I like apple.” → Səhv (kind plural): ümumiyyətlə sevəndə cəm. “I like the apples.” → Səhv (kind article). Yalnız “No, I don't.” → Bir hissə qaldı (nəyi sevdiyini de).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: meyvə ikonları ❤/✗ (kodla)",
+  "komek": [
+   "İpucu: Əvvəl suala qısa cavab, sonra sevdiyin meyvəni de; ümumiyyətlə sevəndə sonda -s.",
+   "İlk söz: No",
+   "Nümunə və səs: No, I don't. I like apples. (narrator “I like apples.” var)"
+  ],
+  "review_variant": {
+   "situation_az": "Lamir kafedən sənə yazır.\nŞəkildə hansı meyvəni sevdiyin var. Cavab yaz.",
+   "accepted": [
+    "Yes, I do. I like lemons.",
+    "Yes, I like lemons.",
+    "Yes! I like lemons."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! I'm at the cafe. Do you like lemons? 🍋"
+   ],
+   "change": "adam (Tessa → Lamir), fakt (meyvə), polyarlıq (xeyr → bəli)"
+  },
+  "reason": "Köhnə “Hansı cümlə düzdür?” seçimidir. Pool mövzusu “mesajla meyvə” → Yaz, Cavab yaz; cəm forması öyrənənin öz cümləsində yoxlanır.",
+  "risk": "Şəkildə alma bir ədəd yox, qab dolu göstərilməlidir ki, cəm təbii olsun."
+ },
+ {
+  "id": "b6_d3_p2",
+  "goal": "Meyvəni an ilə adlandırmaq: It's an apple.",
+  "screen": "S1",
+  "mode": "S1.sekil",
+  "skill": "speaking",
+  "situation_az": "Lamirlə video zəngdəsən. O, əlindəki meyvəni yaxşı görmür.\nOna de.",
+  "learner_action": "Əlindəki meyvənin şəklinə baxır, Lamirin sualını dinləyir və mikrofonla cavab verir.",
+  "accepted": [
+   "It's an apple.",
+   "An apple.",
+   "It's an apple!",
+   "This is an apple."
+  ],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "What's this?",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Oh, OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Kamera fokuslanır, alma aydın görünür, Lamir: “Oh, OK!”. “It's a apple.” → Səhv (kind article): sait səsdən əvvəl an. “It's apple.” → Səhv (kind article).",
+  "new_audio": [],
+  "visual": "mövcud: CallPanel (video görünüşü), PhotoCard, HoldToTalk | yeni: bulanıq → aydın alma kartı (kodla)",
+  "komek": [
+   "İpucu: apple sait səslə başlayır — qarşısında a yox, başqa söz.",
+   "İlk söz: It's",
+   "Nümunə və səs: It's an apple. (narrator və girl səsləri var)"
+  ],
+  "review_variant": {
+   "situation_az": "Tessa ilə video zəngdəsən. O, əlindəki meyvəni yaxşı görmür.\nOna de.",
+   "accepted": [
+    "It's an orange.",
+    "An orange.",
+    "It's an orange!"
+   ],
+   "partner_lines": [
+    {
+     "role": "friend",
+     "text": "What's this?",
+     "existing": true
+    },
+    {
+     "role": "friend",
+     "text": "Oh, OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Lamir → Tessa), fakt (alma → portağal)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "İloraya meyvə şəkli göndərdin. O yazır.\nCavab yaz.",
+   "accepted": [
+    "It's an apple.",
+    "An apple.",
+    "It's an apple!"
+   ],
+   "shown_english": [
+    "What's this?"
+   ]
+  },
+  "reason": "Şəkil səndədir, tərəf-müqabil görmür → Danış, Şəkildən de. Köhnə strangerF səsi Lamir üçün yanlış idi, boy səsi var.",
+  "risk": "Video kanal görünüşü yenidir (CallPanel danışıq tapşırığına qoşulmayıb). fərziyyə Q1. 0 yeni səs."
+ },
+ {
+  "id": "b6_d3_p3",
+  "goal": "Mesajla gələn like sualına və “What's this?” sualına uyğun cavab yazmaq (No, I don't. / It's an orange.).",
+  "screen": "W1",
+  "mode": "W1.iki",
+  "skill": "writing",
+  "situation_az": "İlora mağazadan iki mesaj və şəkil göndərir.\nŞəkildə: limonu sevmirsən. Hər mesaja cavab yaz.",
+  "learner_action": "İki mesajı oxuyur, şəkildəki meyvəyə baxır və iki sahəyə ayrı-ayrı cavab yazır.",
+  "accepted": [
+   "No, I don't.",
+   "No, I don't like lemons.",
+   "It's an orange.",
+   "An orange."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Do you like lemons?",
+   "What's this?"
+  ],
+  "action_result": "İlora cavab verir: “OK! 😄”. “Yes, I like.” → Səhv (kind do). “It's a orange.” → Səhv (kind article). “It's orange.” → Kiçik izah: orange həm də rəngdir, meyvə üçün an lazımdır (kind article).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, TwoTask fields, PhotoCard | yeni: portağal şəkli mesajda (mövcud meyvə art-ı və ya kodla)",
+  "komek": [
+   "İpucu: 1-ci sual Do ilə — qısa cavab; 2-ci üçün şəkilə bax, meyvə sait səslə başlayır.",
+   "İlk söz: No / It's",
+   "Nümunə və səs: No, I don't. — It's an orange. (narrator səsləri var)"
+  ],
+  "review_variant": {
+   "situation_az": "Lamir ofisə meyvə gətirib, iki mesaj yazır.\nŞəkildə: almanı sevirsən, portağal istəyirsən. Cavab yaz.",
+   "accepted": [
+    "Yes, I do.",
+    "Yes, I do. I like apples.",
+    "Oranges, please.",
+    "Oranges, thanks."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Do you like apples?",
+    "Oranges or lemons?"
+   ],
+   "change": "adam (İlora → Lamir), yer, fakt, polyarlıq"
+  },
+  "reason": "Köhnə uyğunlaşdırma İloranın mesajlarına idi → kanal mesajdır, Yaz, İki mesaj. Üçüncü sətir (Apples or bananas?) d3_p2 və d1 pool-da işlənir.",
+  "risk": "İki sahə bir tapşırıq kimi yazılır (TwoTask). Sual 1-də cavab inkardır, şəkil bunu göstərməlidir."
+ },
+ {
+  "id": "b6_d3_p4",
+  "goal": "I like / I don't like fərqini eşidib sevilən meyvələri seçmək.",
+  "screen": "L1",
+  "mode": "L1.hazirla",
+  "skill": "listening",
+  "situation_az": "Bazarda bir qadın meyvə dadır və alır.\nDinlə və onun sevdiyi meyvələri çantasına qoy.",
+  "learner_action": "Qadının sözlərini dinləyir və piştaxtadakı 4 meyvədən uyğun olanları çantaya sürükləyir.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I like apples. I like bananas. I don't like lemons.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Çanta dolur (alma, banan), qadın “Thanks!” deyir, transkript açılır. Limon çantaya qoyulsa → Səhv (kind hearing): don't like — sevmir.",
+  "new_audio": [],
+  "visual": "mövcud: SortBoard (NewTaskScreens.tsx), meyvə ikonları | yeni: tray/çanta lövhəsi, 4-cü meyvə — portağal (yayındırıcı)",
+  "komek": [
+   "İpucu: Üç cümlə var; birində like-dan əvvəl inkar sözü var.",
+   "Hədəfləri azalt: 4 meyvədən 3-ü qalır",
+   "Mətni göstər: transkript açılır"
+  ],
+  "review_variant": {
+   "situation_az": "Bazarda başqa bir qadın meyvə seçir.\nDinlə və onun sevdiyi meyvələri çantasına qoy.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I like oranges. I don't like bananas. I like lemons.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "fakt (sevilən meyvələr dəyişir)"
+  },
+  "reason": "Köhnə drag (Sevir/Sevmir qutuları) indi hərəkətə çevrilir: qadının çantasını yığırsan → Dinlə və et, Hazırla.",
+  "risk": "Danışan Tessa deyil, adsız qadındır (köhnə strangerF səsi Tessa üçün yanlış idi; review Lamir idi, eyni səbəblə adsız qadın). 0 yeni səs."
+ },
+ {
+  "id": "b6_d4_p1",
+  "goal": "Acdığını am ilə demək: I'm hungry. (I hungry / I have hungry yox).",
+  "screen": "W1",
+  "mode": "W1.ilk",
+  "skill": "writing",
+  "situation_az": "İdman zalından çıxdın, qarnın boşdur.\nLamirə ilk mesajı yaz: necəsən, de.",
+  "learner_action": "Söhbəti özü açır və Lamirə vəziyyətini bir cümlə ilə yazır.",
+  "accepted": [
+   "I'm hungry.",
+   "I'm hungry!",
+   "Hi! I'm hungry.",
+   "Lamir, I'm hungry.",
+   "Hi, Lamir! I'm hungry.",
+   "I am hungry."
+  ],
+  "partner_lines": [],
+  "shown_english": [],
+  "action_result": "Lamirin cavabı gəlir: “Me too! 😄” və çörək stikeri. “I hungry.” → Səhv (kind be). “I have hungry.” → Səhv (kind be): acmaq have ilə deyil.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline (boş çat), Field, ResultPanel | yeni: idman zalı çıxışı ikonu + boş qarın ikonu (kodla)",
+  "komek": [
+   "İpucu: “Mən … -am” — am-ı unutma, have yox.",
+   "İlk söz: I'm",
+   "Nümunə və səs: I'm hungry. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "İdmandan sonra boğazın quruyub.\nTessaya ilk mesajı yaz: necəsən, de.",
+   "accepted": [
+    "I'm thirsty.",
+    "I'm thirsty!",
+    "Hi! I'm thirsty.",
+    "Tessa, I'm thirsty."
+   ],
+   "partner_lines": [],
+   "shown_english": [],
+   "change": "adam (Lamir → Tessa), fakt (ac → susuz)"
+  },
+  "reason": "Pool mövzusu “mesaj: I'm hungry.” → Yaz, İlk mesaj. Köhnə “Hansı cümlə düzdür?” seçimi aradan qalxır.",
+  "risk": "Situasiya hissi təsvir edir (qarnın boşdur), ingiliscə cümləni tərcümə etmir."
+ },
+ {
+  "id": "b6_d4_p2",
+  "goal": "Başqasının vəziyyətinə “mən də” demək: Me too! (I too yox).",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Günortadır. Tessa ofisdən sənə yazır.\nSəndə də eyni vəziyyətdir (şəkil). Qısa cavab yaz.",
+  "learner_action": "Tessanın mesajını oxuyur və “mən də” mənasında qısa cavabı özü yazır.",
+  "accepted": [
+   "Me too!",
+   "Me too.",
+   "Me too! I'm hungry.",
+   "I'm hungry too."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "I'm hungry."
+  ],
+  "action_result": "Tessanın cavabı gəlir: “OK! 😄” və iki sendviç stikeri. “I too!” → Səhv (kind word): ingiliscə Me too. “Yes, I do.” → Səhv (kind reply).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: boş qarın ikonu (d4_p1 ilə eyni)",
+  "komek": [
+   "İpucu: Azərbaycanca “mən də” — ingiliscədə I ilə yox.",
+   "İlk söz: Me",
+   "Nümunə və səs: Me too! (narrator “I'm hungry. — Me too!” var)"
+  ],
+  "review_variant": {
+   "situation_az": "Lamir idmandan sonra sənə yazır.\nSəndə də eyni vəziyyətdir (şəkil). Qısa cavab yaz.",
+   "accepted": [
+    "Me too!",
+    "Me too.",
+    "I'm thirsty too."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "I'm thirsty."
+   ],
+   "change": "adam (Tessa → Lamir), fakt (ac → susuz)"
+  },
+  "reason": "Köhnə seçim (Lamir üz-üzə, strangerF səsi). Pool-da danışıq payı yüksək olmasın deyə kanal mesaja çevrildi → Yaz, Cavab yaz.",
+  "risk": "Köhnə review “Bread or cheese? — Cheese, please.” idi; review eyni məqsədi (Me too!) saxlayır, seçim d1 pool-da var."
+ },
+ {
+  "id": "b6_d4_p3",
+  "goal": "I'm thirsty / I'm hungry / Me too! eşidib kimə nə lazım olduğunu anlamaq.",
+  "screen": "L1",
+  "mode": "L1.kime",
+  "skill": "listening",
+  "situation_az": "İdmandan sonra dostların gəlib. Süfrədə su və çörək var.\nDinlə və hər kəsə lazım olanı ver.",
+  "learner_action": "Üç dostun sözlərini dinləyir, su və çörək kartlarını adamlara sürükləyir.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "I'm thirsty.",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "I'm hungry.",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Me too!",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Su Lamirə, çörək Tessaya və İloraya gedir; İlora “Thanks!” deyir, transkript açılır. İloraya su verilsə → Səhv (kind hearing): Me too! Tessanın sözünə cavabdır.",
+  "new_audio": [],
+  "visual": "mövcud: PersonDot (NewTaskScreens.tsx), su və çörək ikonları | yeni: give lövhəsi (3 adam, 2 əşya növü)",
+  "komek": [
+   "İpucu: Üçüncü adam yeni söz demir — əvvəlkinə qoşulur.",
+   "Hədəfləri azalt: 3 adamdan 2-si qalır",
+   "Mətni göstər: transkript açılır"
+  ],
+  "review_variant": {
+   "situation_az": "İdman zalının kafesindəsən. Süfrədə su və çörək var.\nDinlə və hər kəsə lazım olanı ver.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I'm hungry.",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "I'm thirsty.",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "Me too!",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Tessa → adsız qadın), yer, fakt (Me too! indi susuzluğa aiddir)"
+  },
+  "reason": "Köhnə uyğunlaşdırma (Lamirin mesajları) oxu idi. Pool-da oxu payını azaltmaq üçün eyni ifadələr (hungry, thirsty, Me too!) dinləmə + hərəkətə çevrildi → Dinlə və et, Kimə?",
+  "risk": "Məqsəd cavab verməkdən anlamağa sürüşür (ifadələr eynidir). Tessa və İloranın aclığı bir anlıq vəziyyətdir, kanon faktı deyil. 0 yeni səs."
+ },
+ {
+  "id": "b6_d4_p4",
+  "goal": "Can I have the X, please? xahişini eşidib istənən yeməyi tanımaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Ofisin mətbəxində həmkarın idmandan qayıdıb.\nDinlə və istədiyinə süfrədə toxun.",
+  "learner_action": "Həmkarın xahişini dinləyir və süfrədəki 4 yeməkdən birinə toxunur.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I'm hungry. Can I have the cheese, please?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Pendir boşqabı həmkara sürüşür, “Thanks!”, transkript açılır. Çörək seçilsə → Səhv (kind hearing).",
+  "new_audio": [],
+  "visual": "mövcud: DrawnScene table (spots: çörək, pendir, yumurta) | yeni: 4-cü yer — alma",
+  "komek": [
+   "İpucu: Birinci cümlə vəziyyətdir, ikinci cümlədə istədiyi şey var.",
+   "Hədəfləri azalt: 4 yeməkdən 2-si qalır",
+   "Mətni göstər: transkript açılır"
+  ],
+  "review_variant": {
+   "situation_az": "Səhər ofisdə həmkarın tələsir.\nDinlə və istədiyinə süfrədə toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I'm hungry. Can I have the eggs, please?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "fakt (pendir → yumurta), vaxt"
+  },
+  "reason": "Köhnə tapşırıqda cümlə yazılı idi (oxu), səs strangerF idi, amma danışan İlora. İndi adsız həmkar qadın danışır, cümlə yalnız səsdədir → Dinlə və et, Tap.",
+  "risk": "Səs = kimlik: köhnə İlora/Tessa adı adsız həmkara dəyişdi. 0 yeni səs."
+ },
+ {
+  "id": "b6_d5_p2",
+  "goal": "Kafedə sifariş: içki seçmək və “Anything else?” sualına nəzakətlə cavab vermək (That's all, thanks.).",
+  "screen": "S3",
+  "mode": "S3.budaq",
+  "skill": "speaking",
+  "situation_az": "Ofisin kafesində kassadasan. Kassir qız sifarişi götürür.\nİçki seç, sonra sifarişi bitir.",
+  "learner_action": "Kassirin suallarına növbə ilə səslə cavab verir: içki seçir, istəsə sendviç də əlavə edir, sonda sifarişi bitirir.",
+  "accepted": [
+   "Coffee, please.",
+   "Tea, please.",
+   "That's all, thanks.",
+   "That's all, thank you.",
+   "Yes, a sandwich, please.",
+   "Can I have a sandwich, please?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hello! Coffee or tea?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "OK. Anything else?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Sure. Anything else?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Here you go!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Hər növbədən sonra sinidə seçilən şey görünür; sonda kassir sinini verir: “Here you go!”. Sendviç istənsə, “Sure. Anything else?” ilə əlavə növbə gəlir. “It's all, thanks.” → Səhv (kind word). Sonda “No.” → Situasiyaya uyğun deyil (quru). “Yes.” → Bir hissə qaldı (nə istədiyini de).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline (lent), HoldToTalk, ResultPanel | yeni: U6 kafe piştaxtası səhnəsi (maket), sini",
+  "komek": [
+   "İpucu: Əvvəl iki içkidən birini seç; sonra başqa heç nə istəmirsənsə, nəzakətlə bitir.",
+   "İlk söz: Coffee / Tea; sonra That's",
+   "Nümunə və səs: Coffee, please. — That's all, thanks. (narrator səsləri var)"
+  ],
+  "review_variant": {
+   "situation_az": "Vağzalın kafesindəsən, qatarın tezliklə gəlir.\nİçki seç, sonra sifarişi bitir.",
+   "accepted": [
+    "Tea, please.",
+    "Water, please.",
+    "That's all, thanks.",
+    "That's all, thank you.",
+    "Yes, a sandwich, please."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Tea or water?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "OK. Anything else?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Sure. Anything else?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Here you go!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (ofis → vağzal), fakt (içkilər)"
+  },
+  "written_twin": {
+   "mode": "W1.iki",
+   "situation_az": "Lamir kafedədir, sənə də sifariş verir.\nİçki seç və sifarişi bitir. İki mesajına cavab yaz.",
+   "accepted": [
+    "Coffee, please.",
+    "Juice, please.",
+    "That's all, thanks."
+   ],
+   "shown_english": [
+    "Hi! I'm at the cafe. Coffee or juice?",
+    "Anything else?"
+   ]
+  },
+  "reason": "Köhnə seçim (That's all, thanks.) kafe piştaxtasında üz-üzədir → 2–3 növbəli Mini dialoq; bütün sətirlər strangerF-də var.",
+  "risk": "3 növbə 3 proxy sorğusudur. Proxy olmadan kanonik şaxə (That's all, thanks.). fərziyyə Q1. Yazılı əkizdə “Anything else?” Lamirin mesajı kimi göstərilir (səs yoxdur)."
+ },
+ {
+  "id": "b6_d5_p3",
+  "goal": "Sifariş suallarına (seçim sualı, Anything else?) mesajla düz cavab vermək.",
+  "screen": "W1",
+  "mode": "W1.iki",
+  "skill": "writing",
+  "situation_az": "Tessa kafedədir, sənin üçün də sifariş verir.\nKartda: çay istəyirsən, başqa heç nə. İki mesaja cavab yaz.",
+  "learner_action": "Tessanın iki mesajını oxuyur və hər birinə ayrıca cavab yazır.",
+  "accepted": [
+   "Tea, please.",
+   "Tea, thanks.",
+   "That's all, thanks.",
+   "That's all, thank you.",
+   "No, thanks. That's all."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Coffee or tea?",
+   "Anything else?"
+  ],
+  "action_result": "Tessa cavab verir: “OK! 👍” və çay fincanı şəkli. “Yes, please.” (1-ci sahə) → Səhv (kind reply). “It's all.” → Səhv (kind word). “No.” → Situasiyaya uyğun deyil (quru).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, TwoTask fields, ResultPanel | yeni: istək kartı ikonları (kodla)",
+  "komek": [
+   "İpucu: 1-ci mesajda seçim var; 2-cidə başqa şey istəmədiyini nəzakətlə de.",
+   "İlk söz: Tea / That's",
+   "Nümunə və səs: Tea, please. — That's all, thanks. (narrator səsləri var)"
+  ],
+  "review_variant": {
+   "situation_az": "Lamir vağzalın kafesindədir, sənə də alır.\nKartda: qəhvə və sən acsan. İki mesaja cavab yaz.",
+   "accepted": [
+    "Coffee, please.",
+    "Coffee, thanks.",
+    "Yes, I am.",
+    "Yes, I am. I'm hungry.",
+    "Yes! I'm hungry."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! I'm at the cafe. Coffee or tea?",
+    "Are you hungry?"
+   ],
+   "change": "adam (Tessa → Lamir), yer, fakt (ikinci sual: Are you hungry?)"
+  },
+  "reason": "Köhnə uyğunlaşdırmanın review-u artıq mesaj kanalında idi (Tessa sənin üçün sifariş verir) → Yaz, İki mesaj. Pool mövzusu ilə eynidir.",
+  "risk": "Situasiya kartında istək ikonla göstərilir, cümlə yazılmır. Tessanın özü üçün nə aldığı deyilmir (Q5)."
+ },
+ {
+  "id": "b6_d5_p4",
+  "goal": "Kafedə sifarişi eşidib nə istənildiyini qeyd etmək (sandwich, water; That's all).",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Dil kafesində kömək edirsən, sifariş vərəqi səndədir.\nQonaq qadın sifariş verir. Dinlə və vərəqdə işarələ.",
+  "learner_action": "Sifarişi dinləyir və vərəqdəki 4 sətirdən istənənləri işarələyir.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Can I have a sandwich, please? Water, please. That's all, thanks.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Vərəqdə sendviç və su işarələnir, mətbəx pəncərəsində hazır sini görünür, transkript açılır. Salat işarələnsə → Səhv (kind hearing).",
+  "new_audio": [],
+  "visual": "mövcud: OrderSheet (SİFARİŞ vərəqi), ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: İki şey istəyir, sonra sifarişi bitirir.",
+   "Hədəfləri azalt: 4 sətirdən 3-ü qalır",
+   "Mətni göstər: transkript açılır"
+  ],
+  "review_variant": {
+   "situation_az": "Hava limanı kafesində işləyirsən, vərəq səndədir.\nQonaq qadın sifariş verir. Dinlə və işarələ.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Can I have a salad, please? Tea, please. That's all, thanks.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (dil kafesi → hava limanı), fakt (salat, çay)"
+  },
+  "reason": "Köhnə də dinləmə idi (vərəqdə işarələ), forma sahəsi → Dinlə və et, Qeyd et. Danışan Lamir deyil, adsız qadındır (köhnə səs strangerF idi).",
+  "risk": "Səs = kimlik düzəlişi: Lamir/Tessa adı adsız qonağa dəyişdi, 0 yeni səs. Vərəq sətirləri Azərbaycanca ikonla (sendviç, salat, qəhvə, su)."
+ },
+ {
+  "id": "b6_d5_p5",
+  "goal": "I'm hungry. I don't like salad. mesajını oxuyub uyğun yeməyi seçmək.",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Kafedə növbədəsən. Lamir masadan sənə yazır.\nMenyuda ona uyğun olana toxun.",
+  "learner_action": "Lamirin mesajını oxuyur və ingiliscə menyuda bir yeməyə toxunur.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "I'm hungry. I don't like salad.",
+   "Sandwich",
+   "Salad",
+   "Coffee",
+   "Juice"
+  ],
+  "action_result": "Sendviç sinidə görünür, Lamirin cavabı gəlir: “Thanks! 😄”. Salat seçilsə → Səhv (kind meaning): don't like — sevmir. Qəhvə/şirə → Səhv (kind meaning): acdır, yemək lazımdır.",
+  "new_audio": [],
+  "visual": "mövcud: MenuBoard, ChatThread, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: İki cümlə var: biri vəziyyəti, biri sevmədiyini deyir.",
+   "Hədəfləri azalt: 4 sətirdən 2-si qalır",
+   "Açar sözün mənası: hungry — ac"
+  ],
+  "review_variant": {
+   "situation_az": "Ofisin kafesində növbədəsən. İlora sənə yazır.\nMenyuda ona uyğun olana toxun.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "I'm thirsty. I don't like coffee.",
+    "Salad",
+    "Coffee",
+    "Sandwich",
+    "Juice"
+   ],
+   "change": "adam (Lamir → İlora), fakt (ac → susuz, salat → qəhvə)"
+  },
+  "reason": "Köhnə də oxu idi (menyu), amma cümlə strangerF səsi ilə Lamirə aid idi. Mesaj kanalı ilə cavabdan əvvəl səs yoxdur → Oxu və et, Hara / hansı.",
+  "risk": "Lamirin salat sevməməsi və İloranın qəhvə sevməməsi köhnə tapşırıqdakı faktlardır, dəyişmədi; kanon gözləyir (fərziyyə Q5)."
+ },
+ {
+  "id": "b6_d6_p1",
+  "goal": "Doyduğunu deyib təklifdən nəzakətlə imtina etmək: No, thanks. I'm full.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Restoranda yeməyini təzə bitirmisən. İlora sənə yazır.\nCavab yaz: niyə istəmədiyini də de.",
+  "learner_action": "İloranın təklif mesajını oxuyur və imtina + səbəb olan cavabı özü yazır.",
+  "accepted": [
+   "No, thanks. I'm full.",
+   "No, thank you. I'm full.",
+   "No, thanks! I'm full.",
+   "Thanks! I'm full."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! I have soup and bread. Are you hungry? 🍲"
+  ],
+  "action_result": "İlora cavab verir: “OK! 😄”. “I full.” → Səhv (kind be). “I have full.” → Səhv (kind be). Yalnız “No, thanks.” → Bir hissə qaldı (səbəbini de).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: boş boşqab ikonu (kodla)",
+  "komek": [
+   "İpucu: Əvvəl nəzakətlə imtina, sonra doyduğunu de — am lazımdır.",
+   "İlk söz: No",
+   "Nümunə və səs: No, thanks. I'm full. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "Tessanın evində tortu təzə yemisən. Lamir sənə yazır.\nCavab yaz: niyə istəmədiyini də de.",
+   "accepted": [
+    "No, thanks. I'm full.",
+    "No, thank you. I'm full.",
+    "Thanks! I'm full."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! I have cake! 🍰 Are you hungry?"
+   ],
+   "change": "adam (İlora → Lamir), fakt (şorba → tort)"
+  },
+  "reason": "Köhnə “Hansı cümlə düzdür?” (I'm full). Pool mövzusu “doymaq” mesajla verilir → Yaz, Cavab yaz; am səhvi öyrənənin öz cümləsində tutulur.",
+  "risk": "Mesaj mətni mövcud girl səsinə uyğundur, amma mesajda səs çalınmır (0 yeni səs). Köhnə review “It's delicious!” idi; d6_p3 və d6_p2 review-da ac/doymaq var, tərif d6 dərsində qalır."
+ },
+ {
+  "id": "b6_d6_p2",
+  "goal": "“More…?” təklifinə doyduğunu deyib nəzakətlə imtina etmək.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Tessanın evində şam yeməyi bitir. Tessa yenə təklif edir.\nDaha istəmirsən. Nəzakətlə cavab ver və səbəbini de.",
+  "learner_action": "Tessanın təklifini dinləyir və mikrofonla iki hissəli cavab verir.",
+  "accepted": [
+   "No, thanks. I'm full.",
+   "No, thank you. I'm full.",
+   "No, thanks! I'm full.",
+   "It's delicious! No, thanks. I'm full."
+  ],
+  "partner_lines": [
+   {
+    "role": "friend",
+    "text": "More tea?",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Tessa çaydanı geri qoyur: “OK!”. Yalnız “No, thanks.” → Bir hissə qaldı (səbəbini de). “Yes, I'm full.” → Səhv (kind reply). “I full.” → Səhv (kind be).",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, HoldToTalk, VoiceOrb, PhotoCard | yeni: boş boşqab və qarına qoyulmuş əl ikonu (kodla)",
+  "komek": [
+   "İpucu: İki hissə: nəzakətli imtina və doyduğun.",
+   "İlk söz: No",
+   "Nümunə və səs: No, thanks. I'm full. (friend və narrator səsləri var)"
+  ],
+  "review_variant": {
+   "situation_az": "Restorandasan, səhərdən heç nə yeməmisən.\nOfisiant qadın təklif edir. Cavab ver və səbəbini de.",
+   "accepted": [
+    "Yes, please. I'm hungry.",
+    "Yes, please! I'm hungry.",
+    "Yes, thanks. I'm hungry."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Soup?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Sure!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Tessa → adsız ofisiant), yer, polyarlıq (imtina → razılıq)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Tessa kafedən yazır. Sən təzə yemək yemisən.\nCavab yaz: niyə istəmədiyini də de.",
+   "accepted": [
+    "No, thanks. I'm full.",
+    "No, thank you. I'm full.",
+    "Thanks! I'm full."
+   ],
+   "shown_english": [
+    "I'm at the cafe. I have soup and bread. Are you hungry?"
+   ]
+  },
+  "reason": "Köhnə seçimdə Tessa strangerF səsi ilə “More cake?” deyirdi. Üz-üzə → Danış, Cavab ver; Tessanın öz səsində “More tea?” var (0 yeni səs).",
+  "risk": "Tort əvəzinə çay təklif olunur, çünki friend “More cake?” səsi yoxdur. Tessanın çay təklif etməsi onun öz seçimi deyil (Q5). fərziyyə Q1."
+ },
+ {
+  "id": "b6_d6_p3",
+  "goal": "Süfrədə “No, thanks. I'm full.” və “Yes, I am.” cavablarını eşidib kimin ac olduğunu anlamaq.",
+  "screen": "L1",
+  "mode": "L1.kime",
+  "skill": "listening",
+  "situation_az": "Lamirin evində şam yeməyi. Bir boşqab şorba qalıb.\nDinlə və onu ehtiyacı olana ver.",
+  "learner_action": "Lamirin sualını və üç qonağın cavabını dinləyir, şorba boşqabını bir qonağa sürükləyir.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "boy",
+    "text": "Are you hungry?",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "No, thanks. I'm full.",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "No, thanks. I'm full.",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Yes, I am.",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Şorba İloraya gedir, İlora “Thanks!” deyir, transkript açılır. Tessaya və ya kişi qonağa verilsə → Səhv (kind hearing): full — doyub.",
+  "new_audio": [],
+  "visual": "mövcud: PersonDot, şorba ikonu | yeni: give lövhəsi, U6 süfrə səhnəsi (maket)",
+  "komek": [
+   "İpucu: İki nəfər eyni cavabı verir, biri fərqli.",
+   "Hədəfləri azalt: 3 qonaqdan 2-si qalır",
+   "Mətni göstər: transkript açılır"
+  ],
+  "review_variant": {
+   "situation_az": "İloranın evində şam yeməyi. Bir boşqab şorba qalıb.\nDinlə və onu ehtiyacı olana ver.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "girl",
+     "text": "Are you hungry?",
+     "existing": true
+    },
+    {
+     "role": "friend",
+     "text": "No, thanks. I'm full.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Yes, I am!",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "No, thanks. I'm full.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (ev sahibi Lamir → İlora; ac olan adsız qonaq qadın)"
+  },
+  "reason": "Köhnə uyğunlaşdırma (Lamirin suallarına cavab) oxu idi. Pool-da oxu payını azaltmaq üçün eyni cavablar (I'm full / hungry) süfrədə dinləmə + vermə hərəkətinə çevrildi → Dinlə və et, Kimə?",
+  "risk": "Məqsəd cavab verməkdən cavabı anlamağa sürüşür. Təsadüfi düz ehtimalı 1/3. “Do you like the cake? — Yes! It's delicious!” bu tapşırıqdan çıxdı (tərif D6 dərsində işlənir). 0 yeni səs."
+ },
+ {
+  "id": "b6_d7_p1",
+  "goal": "favorite cümləsində is-i yerinə qoymaq: My favorite food is pizza.",
+  "screen": "W1",
+  "mode": "W1.qaralama",
+  "skill": "writing",
+  "situation_az": "Lamir sənə yazır. Cavabı tez yazmısan, göndərməmisən.\nQaralamada bir səhv var. Düzəlt və göndər.",
+  "learner_action": "Qaralamadakı əskik sözü tapır, cümləni düzəldib göndərir.",
+  "accepted": [
+   "My favorite food is pizza.",
+   "My favourite food is pizza.",
+   "My favorite food is pizza!"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "What's your favorite food?",
+   "My favorite food pizza."
+  ],
+  "action_result": "Lamir cavab verir: “OK! 😄”. Qaralamanı dəyişmədən göndərmək → Səhv (kind be). “My the favorite food is pizza.” → Səhv (kind article).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: W1.qaralama sahəsi",
+  "komek": [
+   "İpucu: Cümlədə “-dır” mənasını verən söz əskikdir.",
+   "İlk söz: My favorite food",
+   "Nümunə və səs: My favorite food is pizza. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "İlora sənə yazır. Cavabı tez yazmısan, göndərməmisən.\nQaralamada bir səhv var. Düzəlt və göndər.",
+   "accepted": [
+    "My favorite drink is juice.",
+    "My favourite drink is juice."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "What's your favorite drink?",
+    "My favorite drink are juice."
+   ],
+   "change": "adam (Lamir → İlora), fakt (food → drink), səhv növü (is əskik → are)"
+  },
+  "reason": "Köhnə “Hansı cavab düzdür?” qrammatik seçimidir → Yaz, Qaralamanı düzəlt (pool-da icazəli, fərziyyə Q9).",
+  "risk": "Qaralama səslənmir; “My favorite food pizza.” və “My favorite drink are juice.” narrator faylları heç vaxt çalınmır (fərziyyə Q6). Öyrənənin pizza sevməsi qaralamadan gəlir, öz faktı deyil."
+ },
+ {
+  "id": "b6_d7_p2",
+  "goal": "Mesajda ən sevdiyi içkini soruşmaq: What's your favorite drink?",
+  "screen": "W1",
+  "mode": "W1.ilk",
+  "skill": "writing",
+  "situation_az": "Sabah Lamirə içki alacaqsan, amma zövqünü bilmirsən.\nOna ilk mesajı yaz və soruş.",
+  "learner_action": "Söhbəti özü açır və Lamirə sual yazır.",
+  "accepted": [
+   "What's your favorite drink?",
+   "What is your favorite drink?",
+   "Lamir, what's your favorite drink?",
+   "Hi! What's your favorite drink?",
+   "What's your favourite drink?",
+   "What's your favorite drink, Lamir?"
+  ],
+  "partner_lines": [],
+  "shown_english": [],
+  "action_result": "Lamirin cavabı gəlir: “My favorite drink is coffee.” və qəhvə ikonu. “What's you favorite drink?” → Səhv (kind pronoun). “What your favorite drink?” → Səhv (kind be). “My favorite drink is tea.” → Situasiyaya uyğun deyil (soruşmalısan).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline (boş çat), Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Sual sözü ilə başla; your-u unutma.",
+   "İlk söz: What's",
+   "Nümunə və səs: What's your favorite drink? (boy və narrator səsləri var)"
+  ],
+  "review_variant": {
+   "situation_az": "Sabah İloraya yemək hazırlayırsan, zövqünü bilmirsən.\nOna ilk mesajı yaz və soruş.",
+   "accepted": [
+    "What's your favorite food?",
+    "What is your favorite food?",
+    "Ilora, what's your favorite food?",
+    "Hi! What's your favorite food?",
+    "What's your favourite food?"
+   ],
+   "partner_lines": [],
+   "shown_english": [],
+   "change": "adam (Lamir → İlora), fakt (drink → food)"
+  },
+  "reason": "Köhnə seçim (3 sualdan biri). Mesajla soruşmaq → Yaz, İlk mesaj; sual ekranda yoxdur.",
+  "risk": "Lamirin cavabı (coffee) mövcud boy sətridir (kanon), İloranın review cavabı “My favorite food is cake.” mövcud girl sətridir. Mesajda səs çalınmır."
+ },
+ {
+  "id": "b6_d7_p3",
+  "goal": "Çatda “My favorite … is …” mesajlarını oxuyub kimin nəyi sevdiyini anlamaq.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Sabah dostlarınla görüşürsən. Çatda hər kəs sevdiyini yazıb.\nHər kartı sahibinə ver.",
+  "learner_action": "Üç mesajı oxuyur və yemək/içki kartlarını Lamirə, İloraya və Tessaya sürükləyir (bir kart artıqdır).",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Lamir: My favorite drink is coffee.",
+   "Ilora: My favorite food is cake.",
+   "Tessa: My favorite food is pizza!"
+  ],
+  "action_result": "Qəhvə Lamirə, tort İloraya, pizza Tessaya gedir; artıq kart (şirə) masada qalır. Səhv yerləşdirmə → Səhv (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread, PersonDot, yemək ikonları | yeni: give lövhəsi (3 adam, 4 kart)",
+  "komek": [
+   "İpucu: Hər mesajda food və ya drink sözündən sonra adı çəkilən şeyə bax.",
+   "Hədəfləri azalt: 4 kartdan 3-ü qalır",
+   "Açar sözün mənası: favorite — ən çox sevdiyin"
+  ],
+  "review_variant": {
+   "situation_az": "Dil klubunun çatında yeni üzvlər sevdiklərini yazıb.\nHər kartı sahibinə ver.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Ilora: My favorite drink is tea.",
+    "Anna: My favorite food is soup.",
+    "Nora: My favorite drink is water."
+   ],
+   "change": "adam (Lamir, Tessa → adsız klub üzvləri), fakt"
+  },
+  "reason": "Köhnə uyğunlaşdırma Lamirin mesajlarına cavab seçmək idi. Oxu payı aşağı saxlanaraq bu tapşırıq oxu qaldı, amma hərəkətə çevrildi: mesajı oxuyub kartı sahibinə verirsən → Oxu və et, Kimə?",
+  "risk": "Məqsəd cavab verməkdən favorite cümləsini anlamağa sürüşür. Faktlar mövcud səslərdən: Lamir coffee (boy), İlora cake və tea (girl), Tessa pizza (friend) — kanon (Q5). Review-da adlar Anna/Nora (öyrədilmiş adlar)."
+ },
+ {
+  "id": "b6_d7_p4",
+  "goal": "Ən sevdiyin yemək haqqında mesaja tam cümlə ilə cavab: My favorite food is pizza.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Tessa axşam sənə yazır.\nŞəkildə ən çox sevdiyin yemək var. Cavab yaz.",
+  "learner_action": "Tessanın sualını oxuyur, şəkilə (pizza) baxır və tam cümləni özü yazır.",
+  "accepted": [
+   "My favorite food is pizza.",
+   "My favourite food is pizza.",
+   "My favorite food is pizza! And you?",
+   "Pizza! My favorite food is pizza."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "What's your favorite food?"
+  ],
+  "action_result": "Tessanın cavabı gəlir: “Me too! 🍕”. “My favorite food pizza.” → Səhv (kind be). “My favorite is pizza.” → Səhv (kind word): food əskikdir.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, EmojiKeys, ResultPanel | yeni: pizza ikonu (fikir balonu)",
+  "komek": [
+   "İpucu: Cümlə My favorite ilə başlayır, sonra food və -dır sözü.",
+   "İlk söz: My",
+   "Nümunə və səs: My favorite food is pizza. (narrator səsi var)"
+  ],
+  "review_variant": {
+   "situation_az": "İlora axşam sənə yazır.\nŞəkildə ən çox sevdiyin içki var. Cavab yaz.",
+   "accepted": [
+    "My favorite drink is tea.",
+    "My favourite drink is tea.",
+    "My favorite drink is tea! And you?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "What's your favorite drink?"
+   ],
+   "change": "adam (Lamir → İlora), fakt (food → drink)"
+  },
+  "reason": "Köhnə də yazı idi, amma söz kafelləri ilə. V2-də kafel yoxdur (U6), cümləni öyrənən özü yazır → Yaz, Cavab yaz.",
+  "risk": "Köhnə review Lamir “Me too! 🍵” deyirdi, amma Lamirin sevdiyi içki qəhvədir (d7_p2, boy sətri) — ziddiyyət idi; review İloraya keçdi (girl “My favorite drink is tea.” kanonu ilə uyğun). Tessanın “Me too! 🍕” cavabı mövcud friend sətri ilə uyğundur."
+ }
+]

@@ -1,0 +1,663 @@
+[
+ {
+  "id": "u3d7_c03",
+  "goal": "Do you speak English? sualını eşidib onun dil haqqında olduğunu (speak), millət və ya ölkə sualı olmadığını anlamaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Dil mübadiləsi masasına yeni tanış yaxınlaşır.\nCavab üçün hansı kart lazımdır? Ona toxun.",
+  "learner_action": "Sualı dinləyir (təkrar və Yavaş pulsuz), masadakı 4 ikon kartından birinə toxunur: Britaniya bayraqlı danışıq balonu, Britaniya pasportu, Britaniyaya xəritə sancağı, şəhər-ev ikonu. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hi! Do you speak English?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "OK, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: danışıq balonu kartı tanışa sürüşür, transkript açılır, tanış deyir: “OK, thanks!”. Pasport seçilsə → kind hearing (“Səsdə speak var, millət sualı deyil”); xəritə sancağı → kind hearing (“Səsdə from yoxdur”).",
+  "new_audio": [],
+  "visual": "mövcud: AudioPanel, SoundButton, SlowButton, ResultPanel | yeni: U3 dil masası səhnəsində 4 ikon kartı (bayraqlı danışıq balonu, pasport, xəritə sancağı, şəhər-ev), kodla; bayraq nişanları (kataloq §8)",
+  "komek": [
+   "İpucu: Sualın ortasındakı yeni sözə qulaq as.",
+   "Hədəfləri azalt: 4 kartdan 2-si qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin mətbəxində yanındakı gənc sənə müraciət edir.\nCavab üçün hansı kart lazımdır? Ona toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Excuse me, do you speak Russian?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "OK, thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (dil masası → hostel mətbəxi), adam, fakt (English → Russian: rus bayraqlı kartlar)"
+  },
+  "reason": "Köhnə tapşırıq 3 azərbaycanca məna variantından seçim idi (Duolingo tipi). İndi sual eşidilir və öyrənən cavab üçün lazım olan kartı göstərir: speak (dil) sözünü millət və ölkə sualından ayırır. Dinləmə qalır.",
+  "risk": "İkon kartlarında yazı yoxdur, yalnız bayraq və əşya; danışıq balonu ilə pasport aydın fərqlənməlidir (maket). Təsadüfi düz 1/4. Eyni mexanika u3d6_c03-də var (başqa dərs)."
+ },
+ {
+  "id": "u3d7_c05",
+  "goal": "Do you speak + dil? sualını özün qurmaq: sual do ilə başlayır, are ilə yox.",
+  "screen": "W1",
+  "mode": "W1.ilk",
+  "skill": "writing",
+  "situation_az": "Klubda rus qonağa tərcüməçi lazımdır.\nYeni tanışın bu dili bilib-bilmədiyini öyrənmək istəyirsən.\nOna ilk mesajı yaz.",
+  "learner_action": "Boş çatda yeni tanışa sualı klaviatura ilə yazır və göndərir. Ekranda rus bayraqlı danışıq balonu ikonu var.",
+  "accepted": [
+   "Do you speak Russian?",
+   "Hi! Do you speak Russian?",
+   "Hello! Do you speak Russian?",
+   "Excuse me, do you speak Russian?"
+  ],
+  "partner_lines": [],
+  "shown_english": [],
+  "action_result": "Düz: mesaj göndərilir, tanışın cavab balonu gəlir (mətn): “Yes, I do.”. “Are you speak Russian?” → kind do; “Do you speak Russia?” → kind meaning (dil ölkə adı deyil).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: rus bayraqlı danışıq balonu ikonu (bayraq nişanı, kodla)",
+  "komek": [
+   "İpucu: Bu dərsin sualı kiçik bir sözlə başlayır, are ilə yox.",
+   "İlk söz: Do",
+   "Nümunə və səs: Do you speak Russian? (strangerF)"
+  ],
+  "review_variant": {
+   "situation_az": "Hosteldə fransız qonaq gəlib, ona kömək lazımdır.\nYeni qonağın bu dili bilib-bilmədiyini öyrən.\nHostelin çatında ona ilk mesajı yaz.",
+   "accepted": [
+    "Do you speak French?",
+    "Hi! Do you speak French?",
+    "Hello! Do you speak French?",
+    "Excuse me, do you speak French?"
+   ],
+   "partner_lines": [],
+   "shown_english": [],
+   "change": "yer (klub → hostel), adam, fakt (Russian → French)"
+  },
+  "reason": "Köhnə tapşırıq söz kafelləri ilə sual qururdu. İndi kafel yoxdur: ehtiyac verilir (tərcüməçi lazımdır), öyrənən sualı özü yazır. Mesaj kanalı olduğu üçün Yaz → İlk mesaj; yazı bacarığı qalır.",
+  "risk": "Situasiya sualı tərcümə etmir, yalnız ehtiyacı verir. Cavab balonu yalnız mətndir (yeni səs 0). Köhnə exact qayda; Excuse me və salamlı variantlar əlavə olunub."
+ },
+ {
+  "id": "u3d7_c07",
+  "goal": "Hər suala uyğun qısa cavabı tanımaq: Do you…? → I do/don't, Are you…? → I am/I'm not, Where…? → I'm from.",
+  "screen": "R1",
+  "mode": "R1.cavabsiz",
+  "skill": "reading",
+  "situation_az": "Klubun qrup çatına yeni üzv gəlib. Ona üç sual yazılıb.\nO ikisinə cavab verib. Hansı sual cavabsız qaldı? Toxun.",
+  "learner_action": "Qrup çatındakı 3 sualı və yeni üzvün 2 cavabını oxuyur, cavabsız qalan sual balonuna toxunur, sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Do you speak Turkish?",
+   "Are you Turkish?",
+   "Where are you from?",
+   "No, I'm not.",
+   "I'm from Georgia."
+  ],
+  "action_result": "Düz: “Do you speak Turkish?” balonu işıqlanır, altında yazma göstəricisi çıxır. “Are you Turkish?” seçilsə → kind do (“No, I'm not. Are you sualının cavabıdır”); “Where are you from?” seçilsə → kind meaning (“I'm from Georgia buna cavabdır”).",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread, PersonDot, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Hər cavabın ilk sözlərinə bax: hansı sual am ilə, hansı do ilə cavablanır?",
+   "Hədəfləri azalt: 3 sualdan 2-si qalır.",
+   "Açar sözün mənası: speak — danışmaq."
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin çatında yeni qonağa üç sual yazılıb.\nO ikisinə cavab verib. Hansı sual cavabsız qaldı? Toxun.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Do you speak French?",
+    "Are you from Iran?",
+    "Where do you live?",
+    "Yes, I am.",
+    "I live in Baku."
+   ],
+   "change": "yer (klub → hostel), adam, fakt və polyarlıq (No, I'm not → Yes, I am)"
+  },
+  "reason": "Köhnə “Cavab cütü” sual-cavab cütləşdirmə idi (Duolingo tipi). İndi çatda real vəziyyət var: hansı suala cavab verilmədiyini tapmaq üçün do/am cavab formasını oxumaq lazımdır. Oxu qalır.",
+  "risk": "Səs yoxdur (oxu qaydası). Təsadüfi düz 1/3. Yeni üzvün cavabları ardıcıl gəlir, sual sırası ilə eyni deyil (maketdə yoxlanmalı)."
+ },
+ {
+  "id": "u3d7_c14",
+  "goal": "Do you speak + dil? sualına do ilə qısa cavab vermək: Yes, I do. / No, I don't.",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Dil mübadiləsi masasında yeni tanış sənə sual verir.\nDüzünü de, qısa cavab ver.",
+  "learner_action": "Tanışın sualını dinləyir və mikrofonla qısa cavab verir (və ya “Yazaraq cavab ver”).",
+  "accepted": [
+   "Yes, I do.",
+   "No, I don't.",
+   "No, I don't. Sorry!",
+   "Yes, I do. And you?",
+   "No, I don't. And you?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Do you speak Russian?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: tanış başını tərpədir: “OK!”. “Yes, I am.” / “No, I'm not.” → kind do (“Sual Do ilə başlayıb, cavabda da do gəlir”); “No, I not.” → kind do.",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, VoiceOrb, SituationCard, ResultPanel | yeni: “Özünü dinlə” paneli, U3 dil masası fonu",
+  "komek": [
+   "İpucu: Sual hansı kiçik sözlə başlayıb? Cavabda da o gəlir.",
+   "İlk söz: Yes və ya No",
+   "Nümunə və səs: No, I don't. (girl)"
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin mətbəxində yanındakı gənc sənə sual verir.\nDüzünü de, qısa cavab ver.",
+   "accepted": [
+    "Yes, I do.",
+    "No, I don't.",
+    "No, I don't. Sorry!",
+    "Yes, I do. And you?",
+    "No, I don't. And you?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Excuse me, do you speak French?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "OK, thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (dil masası → hostel), adam, fakt (Russian → French)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Klubun çatında yeni tanış sənə yazır.\nDüzünü yaz, qısa cavab ver.",
+   "accepted": [
+    "Yes, I do.",
+    "No, I don't.",
+    "No, I don't. Sorry!",
+    "Yes, I do. And you?",
+    "No, I don't. And you?"
+   ],
+   "shown_english": [
+    "Hello! Do you speak Russian?"
+   ]
+  },
+  "reason": "Üz-üzə sual var, ona görə cavab səslə verilir. Köhnə səsli tapşırıq S1 Cavab ver-ə keçir; bəli və xeyr hər ikisi düzdür (həqiqi cavab).",
+  "risk": "Proxy olmadan cavab Yoxlanmadı olur (fərziyyə Q2); yazılı yol var. Yazılı əkiz fərziyyə Q1. Nümunə səsi girl “No, I don't.” mövcuddur; deny-list sətri “No, I not.” işlənmir (fərziyyə Q6)."
+ },
+ {
+  "id": "u3d7_c15",
+  "goal": "a little ifadəsini cümlədə işlətmək: I speak a little + dil (a ilə little birlikdə).",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Dil masasında hər kəs bir dili necə bildiyini deyir.\nSənin kartında rus bayrağı və yarım dolu zolaq var.\nİndi növbə sənindir.",
+  "learner_action": "Yeni tanışın cümləsini dinləyir, sonra kartındakı dil və səviyyə haqqında öz cümləsini mikrofonla deyir (və ya “Yazaraq cavab ver”).",
+  "accepted": [
+   "I speak a little Russian.",
+   "I speak Russian a little.",
+   "Yes, I speak a little Russian.",
+   "I speak a little Russian. And you?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I speak a little English.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: tanış gülümsəyir: “Nice!”, sənin kartın masaya qoyulur. “I speak little Russian.” → kind article (“bir az iki sözdür: a little”); “I speak a little English.” → Situasiyaya uyğun deyil (kartda rus bayrağıdır); “I speak a little Russia.” → kind meaning.",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, VoiceOrb, SituationCard, ResultPanel | yeni: dil səviyyə kartı (bayraq + yarım dolu zolaq), kodla; “Özünü dinlə” paneli",
+  "komek": [
+   "İpucu: “Bir az” ingiliscə iki sözdür və dildən əvvəl gəlir.",
+   "İlk söz: I",
+   "Nümunə və səs: I speak a little Russian. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin mətbəxində qonaqlar dil bilgisini deyir.\nSənin kartında türk bayrağı və yarım dolu zolaq var.\nİndi növbə sənindir.",
+   "accepted": [
+    "I speak a little Turkish.",
+    "I speak Turkish a little.",
+    "Yes, I speak a little Turkish.",
+    "I speak a little Turkish. And you?"
+   ],
+   "partner_lines": [
+    {
+     "role": "girl",
+     "text": "I speak a little.",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "Really? Nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (dil masası → hostel), adam (tanış → İlora), fakt (Russian → Turkish)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Klubun çatında hər kəs dil bilgisini yazır.\nSənin kartında rus bayrağı və yarım dolu zolaq var.\nSən də yaz.",
+   "accepted": [
+    "I speak a little Russian.",
+    "I speak Russian a little.",
+    "Yes, I speak a little Russian.",
+    "I speak a little Russian. And you?"
+   ],
+   "shown_english": [
+    "I speak a little English. And you?"
+   ]
+  },
+  "reason": "Köhnə “Dinlə və təkrarla” təcrid olunmuş təkrar idi. İndi Növbə sənindir: başqa adamın başqa cümləsi eşidilir (English), öyrənən kartdakı başqa dil üçün öz cümləsini qurur (transfer). Danışıq qalır; tələffüz qeydi (ə litl) P1-ə keçir.",
+  "risk": "Eşidilən cümlə heç bir qəbul olunan cavaba bərabər deyil. Müstəqil sayılması fərziyyə Q7. Proxy olmadan Yoxlanmadı (fərziyyə Q2). Yazılı əkiz fərziyyə Q1. Köhnə səs narrator idi, indi strangerF-in mövcud sətri işlənir."
+ },
+ {
+  "id": "u3d7_c09",
+  "goal": "Do you speak…? sualına qısa cavab verib hansı dillərdə danışdığını demək: I speak + dil(lər), a little ilə.",
+  "screen": "S1",
+  "mode": "S1.ozun",
+  "skill": "speaking",
+  "situation_az": "Dil mübadiləsi masasında yeni tanış sənə sual verir.\nCavab ver və bildiyin dilləri de.",
+  "learner_action": "Tanışın sualını dinləyir, mikrofonla qısa cavab verir və öz dillərini sadalayır (həqiqi və ya uydurma). Yazılı yol da var.",
+  "accepted": [
+   "Yes, I do. I speak Azerbaijani and a little English.",
+   "I speak Azerbaijani and Russian.",
+   "Yes, I do. I speak Azerbaijani, Russian and a little English.",
+   "Yes, I do. I speak Azerbaijani and Turkish.",
+   "No, I don't. I speak Russian and a little English."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hi! Do you speak Azerbaijani?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Really? Nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: tanış sevinir: “Really? Nice!”. “I speak Azerbaijan.” → kind meaning (dil ölkə adı deyil); “I speak little English.” → kind article; yalnız “Yes, I do.” → Bir hissə qaldı (dillərini de).",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, VoiceOrb, SituationCard, ResultPanel | yeni: “Özünü dinlə” paneli, U3 dil masası fonu",
+  "komek": [
+   "İpucu: Əvvəl qısa cavab ver, sonra dilləri bir-bir sadala.",
+   "İlk söz: Yes",
+   "Nümunə və səs: Yes, I do. I speak Azerbaijani and a little English. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin mətbəxində yanındakı gənc sənə sual verir.\nCavab ver və bildiyin dilləri de.",
+   "accepted": [
+    "Yes, I do. I speak Azerbaijani and a little Turkish.",
+    "I speak Azerbaijani and English.",
+    "No, I don't. I speak Azerbaijani and Russian.",
+    "Yes, I do. I speak Turkish and a little English."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Excuse me, do you speak Turkish?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "OK, thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (dil masası → hostel), adam, fakt (Azerbaijani → Turkish sualı)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Dil klubunun çatında yeni tanış sənə yazır.\nCavab ver və bildiyin dilləri yaz.",
+   "accepted": [
+    "Yes, I do. I speak Azerbaijani and a little English.",
+    "I speak Azerbaijani and Russian.",
+    "Yes, I do. I speak Azerbaijani and Turkish."
+   ],
+   "shown_english": [
+    "Hi! Do you speak Azerbaijani?"
+   ]
+  },
+  "reason": "Öyrənən öz dillərini deyir: istənilən həqiqi və ya uydurma dil qəbuldur, ona görə Danış → Özün haqqında. Üz-üzə sual var, səslə cavab.",
+  "risk": "Köhnə pattern istənilən dil siyahısını qəbul edir; “Azeri” qəbul olunmur (BOLME_3 qərarı 4). Proxy olmadan Yoxlanmadı (fərziyyə Q2). Yazılı əkiz fərziyyə Q1. Bir hissə qaldı kodda voice+situation üçündür."
+ },
+ {
+  "id": "u3d7_c16",
+  "goal": "What language do you speak? sualını eşidib onun dil haqqında (language) olduğunu, from və live sualından fərqləndirmək.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Dil mübadiləsi masasında yeni tanış səninlə danışır.\nCavab üçün hansı kart lazımdır? Ona toxun.",
+  "learner_action": "Sualı dinləyir (təkrar və Yavaş pulsuz), 4 ikon kartından birinə toxunur: bir neçə bayraqlı danışıq balonu, Azərbaycan bayraqlı xəritə sancağı, şəhər-ev ikonu, ad nişanı. Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "What language do you speak?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: dillər balonu kartı tanışa sürüşür, transkript açılır, tanış deyir: “Nice!”. Xəritə sancağı → kind hearing (“Səsdə from yoxdur”); şəhər-ev → kind hearing (“Səsdə live yoxdur”); ad nişanı → kind hearing.",
+  "new_audio": [],
+  "visual": "mövcud: AudioPanel, SoundButton, SlowButton, ResultPanel | yeni: 4 ikon kartı (dillər balonu, xəritə sancağı, şəhər-ev, ad nişanı), kodla",
+  "komek": [
+   "İpucu: Sualın ikinci sözünə qulaq as.",
+   "Hədəfləri azalt: 4 kartdan 2-si qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin resepsiyasında işçi səninlə danışır.\nCavab üçün hansı kart lazımdır? Ona toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Excuse me, what language do you speak?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "OK, thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (dil masası → hostel resepsiyası), adam (tanış → işçi); yayındırıcı ad nişanı əvəzinə pasport (millət)"
+  },
+  "reason": "Köhnə tapşırıq 3 azərbaycanca məna variantından seçim idi. İndi sual eşidilir və öyrənən cavab üçün lazım olan kartı göstərir: language sözünü from/live suallarından ayırır. Dinləmə qalır.",
+  "risk": "1-ci hissədəki u3d7_c03 ilə eyni rejimdir, amma başqa hissədədir və kartlar fərqlidir. Təsadüfi düz 1/4. İkonlarda yazı yoxdur."
+ },
+ {
+  "id": "u3d7_c11",
+  "goal": "Do you speak + dil? sualına xeyr cavabını düz qurmaq: No, I don't (am və tək not yox).",
+  "screen": "W1",
+  "mode": "W1.qaralama",
+  "skill": "writing",
+  "situation_az": "Sən almanca bilmirsən. Çatda tələsik cavab yazmısan.\nGöndərməzdən əvvəl qaralamadakı səhvi düzəlt.",
+  "learner_action": "Gələn mesajı və öz qaralamasını oxuyur, sahədəki qaralamanı düzəldib göndərir.",
+  "accepted": [
+   "No, I don't.",
+   "No, I don't. Sorry!",
+   "No, I don't. And you?"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Do you speak German?",
+   "No, I'm not."
+  ],
+  "action_result": "Düz: mesaj göndərilir, cavab balonu gəlir (mətn): “Oh, OK!”. Qaralama dəyişmədən göndərilsə → kind do (“Do sualına am ilə yox, do ilə cavab verilir”); “No, I not.” → kind do (“I-dan sonra tək not qalmır”).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: qaralama sahəsi (draft), alman bayraqlı danışıq balonu ikonu",
+  "komek": [
+   "İpucu: Sual are ilə yox, başqa kiçik sözlə başlayıb. Cavab da onunla olur.",
+   "İlk söz: No",
+   "Nümunə və səs: No, I don't. (girl)"
+  ],
+  "review_variant": {
+   "situation_az": "Fransızca bilirsən. Hostelin çatında tələsik cavab yazmısan.\nGöndərməzdən əvvəl qaralamadakı səhvi düzəlt.",
+   "accepted": [
+    "Yes, I do.",
+    "Yes, I do. I speak French.",
+    "Yes, I do. And you?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Do you speak French?",
+    "Yes, I am."
+   ],
+   "change": "yer (klub → hostel), fakt (German → French), polyarlıq (xeyr → bəli)"
+  },
+  "reason": "Köhnə “Sözü tamamla” 3 variantdan boşluq doldurma idi (qadağandır). Hədəf səhv (Do sualına am ilə cavab) qaralamada görünür, öyrənən özü düzəldib yazır. Oxu → yazı; U3 hədəfində oxu azalır, yazı saxlanır.",
+  "risk": "W1.qaralama dərs günündə ≤1 (fərziyyə Q9); bu gündə yeganədir. Qaralama səslənmir, emoji yoxdur; “No, I'm not.” düzgün ingiliscədir, yalnız bu suala uyğun deyil (deny-list sətri deyil). Oğlan yerinə öyrənənin öz qaralaması."
+ },
+ {
+  "id": "u3d7_c17",
+  "goal": "I speak a little English., What language do you speak?, Do you speak Russian? cümlələrini eşidib mənasını anlamaq (speak ↔ millət fərqi).",
+  "screen": "L1",
+  "mode": "L1.kime",
+  "skill": "listening",
+  "situation_az": "Dil masasında üç nəfər danışır.\nHər danışana onun dediyini göstərən nişanı ver.",
+  "learner_action": "Üç adamın (yeni tanış, İlora, Lamir) sətirlərini dinləyir, 4 nişandan 3-nü uyğun adama sürüşdürür: Britaniya bayrağı + yarım zolaq, sual işarəli çox bayraqlı balon, sual işarəli rus bayraqlı balon, rus pasportu (yayındırıcı). Sonra Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I speak a little English.",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "What language do you speak?",
+    "existing": true
+   },
+   {
+    "role": "boy",
+    "text": "Do you speak Russian?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "OK!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: nişanlar adamların döşünə yapışır, transkriptlər açılır, tanış deyir: “OK!”. Rus pasportu Lamirə verilsə → kind meaning (“speak — danışmaq; millət deyil”); balonlar qarışsa → kind hearing.",
+  "new_audio": [],
+  "visual": "mövcud: PersonDot, AudioPanel, SoundButton, SlowButton, ResultPanel | yeni: give lövhəsi (nişan sürüşdürmə), 4 ikon nişanı (bayraqlar kodla)",
+  "komek": [
+   "İpucu: Sual verənlərlə məlumat verəni ayır.",
+   "Hədəfləri azalt: rus pasportu nişanı çıxır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin mətbəxində üç nəfər rus dili barədə cavab verir.\nHər danışana onun dediyini göstərən nişanı ver.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "No, I don't.",
+     "existing": true
+    },
+    {
+     "role": "girl",
+     "text": "Yes, a little.",
+     "existing": true
+    },
+    {
+     "role": "boy",
+     "text": "I'm Russian.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Oh, OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (dil masası → hostel), fakt (suallar → cavablar: danışmır / bir az / rusdur); yayındırıcı rus bayraqlı balon"
+  },
+  "reason": "Köhnə “Kim nə dedi?” ingiliscə-azərbaycanca məna cütləşdirmə idi. İndi üç səs eşidilir və hər adama onun dediyini göstərən nişan verilir (Kimə?). Oxu → dinləmə: U3 hədəfində dinləmə artır, oxu azalır; məqsəd (mənanı anlamaq) qalır.",
+  "risk": "İkon nişanları məna variantına çevrilməməlidir: yazı yoxdur. Təsadüfi düz 1/24. Bütün 3 sətir həmin rollarda qeydə alınıb. Review-da “I'm Russian.” cavabı rus sualına bir az qəribədir, amma yayındırıcı məqsədlidir."
+ },
+ {
+  "id": "u3d7_c12",
+  "goal": "Do you speak English? mesajına a little ilə dürüst qısa cavab yazmaq (bir az = a little).",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Yeni tanış çatda yazır.\nİngiliscən hələ zəifdir. Dürüst və qısa cavab yaz.",
+  "learner_action": "Gələn mesajı oxuyur, ekranda öz dil kartını görür (Britaniya bayrağı + yarım dolu zolaq) və qısa cavab yazıb göndərir.",
+  "accepted": [
+   "Yes, a little.",
+   "Yes, I do. A little.",
+   "Yes, I do, a little.",
+   "A little.",
+   "Yes, I speak a little English.",
+   "Yes, I speak English a little.",
+   "Yes, a little English."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! Do you speak English?"
+  ],
+  "action_result": "Düz: cavab balonu gəlir (mətn): “OK!”. “Yes, little.” → kind article (“bir az iki sözdür: a little”); “Yes, I do.” → Situasiyaya uyğun deyil (kartda zolaq yarımdır).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: dil səviyyə kartı (bayraq + yarım dolu zolaq), c15 ilə eyni",
+  "komek": [
+   "İpucu: Bəli de və nə qədər bildiyini iki sözlə əlavə et.",
+   "İlk söz: Yes",
+   "Nümunə və səs: Yes, a little. (girl)"
+  ],
+  "review_variant": {
+   "situation_az": "Qrup çatında səndən soruşurlar.\nRuscan hələ zəifdir. Dürüst və qısa cavab yaz.",
+   "accepted": [
+    "Yes, a little.",
+    "Yes, I do. A little.",
+    "Yes, I do, a little.",
+    "A little.",
+    "Yes, I speak a little Russian.",
+    "Yes, I speak Russian a little.",
+    "Yes, a little Russian."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hello! Do you speak Russian?"
+   ],
+   "change": "adam (yeni tanış → qrup), fakt (English → Russian)"
+  },
+  "reason": "Mesaj kanalı var, ona görə Yaz → Cavab yaz. Köhnə situasiya cavabı tərcümə edirdi (“bəli, bir az”); indi yalnız ehtiyac verilir, səviyyə kartda vizual görünür.",
+  "risk": "“Yes, I do.” situasiyaya uyğun deyil sayılması kartın aydın olmasından asılıdır (maket). Yeni səs 0."
+ },
+ {
+  "id": "u3d7_c13",
+  "goal": "Dil haqqında qısa söhbəti düz sırada aparmaq: sual → Yes, I do. And you? → cavab → Really? Nice to meet you!",
+  "screen": "S3",
+  "mode": "S3.budaq",
+  "skill": "speaking",
+  "situation_az": "Dil mübadiləsi masasında yeni tanış səninlə danışır.\nCavab ver, sonra ondan da soruş.",
+  "learner_action": "İki növbəli söhbət: tanışın sualına cavab verib eyni sualı geri qaytarır, sonra onun cavabına reaksiya verir. Hər növbədə mikrofon (və ya yazılı yol).",
+  "accepted": [
+   "Yes, I do. And you?",
+   "Yes, I do. Do you speak Azerbaijani?",
+   "Yes, a little. And you?",
+   "Really? Nice to meet you!",
+   "Really? Nice!",
+   "Nice to meet you!"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hi! Do you speak Azerbaijani?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "A little. I'm Turkish.",
+    "existing": false
+   },
+   {
+    "role": "strangerF",
+    "text": "Nice to meet you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "1-ci növbə: düz cavab + geri sual → tanış: “A little. I'm Turkish.”; yalnız “Yes, I do.” → Bir hissə qaldı (ondan da soruş). “Yes, I am.” → kind do. 2-ci növbə: reaksiya → bağlanış: “Nice to meet you!”. “Sorry?” deyilsə sətir 0.75 sürətlə təkrarlanır.",
+  "new_audio": [
+   {
+    "role": "strangerF",
+    "text": "A little. I'm Turkish."
+   }
+  ],
+  "visual": "mövcud: ChatTimeline, HoldToTalk, VoiceOrb, ResultPanel | yeni: növbə göstəricisi, rol kartı (Azərbaycan bayrağı + dil balonu)",
+  "komek": [
+   "İpucu: Əvvəl qısa cavab ver, sonra sualı ona qaytar.",
+   "İlk söz: Yes",
+   "Nümunə və səs: Yes, I do. And you? (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin mətbəxində yanındakı gənc səninlə danışır.\nCavab ver, sonra ondan başqa bir dili soruş.",
+   "accepted": [
+    "No, I don't. Do you speak English?",
+    "No, I don't. Sorry! Do you speak English?",
+    "Really? Me too!",
+    "Me too!",
+    "Nice to meet you!"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Excuse me, do you speak Russian?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "I speak a little English.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Really? Nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (dil masası → hostel), polyarlıq (Yes, I do → No, I don't), fakt (geri sual başqa dil haqqında)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Dil klubunun çatında yeni tanış sənə yazır.\nCavab ver, sonra ondan da soruş.",
+   "accepted": [
+    "Yes, I do. And you?",
+    "Yes, I do. Do you speak Azerbaijani?",
+    "Yes, a little. And you?"
+   ],
+   "shown_english": [
+    "Hi! Do you speak Azerbaijani?"
+   ]
+  },
+  "reason": "Köhnə “Söhbəti sırala” üz-üzə söhbət balonlarını sıralamaq idi. Kanal danışıqdır və söhbət 2 növbəlidir, ona görə Mini dialoq: öyrənən sırayı özü yaşayır (cavab, geri sual, reaksiya). Oxu → danışıq: U3 hədəfində danışıq artır.",
+  "risk": "1 yeni səs (strangerF “A little. I'm Turkish.”). Hissədə yeganə Mini dialoq. Proxy limiti: 2 növbə = 2 sorğu (fərziyyə Q2). Yazılı əkiz fərziyyə Q1. Review-da strangerF “Really? Nice!” bağlanışdır."
+ }
+]

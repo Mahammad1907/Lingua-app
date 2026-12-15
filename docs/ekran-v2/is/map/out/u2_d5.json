@@ -1,0 +1,642 @@
+[
+ {
+  "id": "u2d5_c03",
+  "goal": "Formada “First name” sətrinin ad üçün olduğunu oxuyub anlamaq.",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Kursa yazılırsan, qeydiyyat vərəqi masadadır.\nAd kartını və nömrə kartını öz sətrinə qoy.",
+  "learner_action": "Vərəqdəki iki sətri oxuyur, ad kartını və telefon nömrəsi kartını sürüşdürüb uyğun sətrə qoyur, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "First name",
+   "Phone number"
+  ],
+  "action_result": "Kartlar sətrə yapışır, vərəqdə ad və nömrə yazılmış görünür, möhür narıncıdan yaşıla keçir. Ad kartı nömrə sətrinə qoyulsa: “First name — ad” (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: FormSheet (TaskScreens.tsx:1320), ScenePlaceBoard, ResultPanel | yeni: U2 mövzu səhnəsi (qeydiyyat masası), sürüşən kartlar",
+  "komek": [
+   "İpucu: sətir başlıqlarını oxu, rəqəmlər hansı sətrə gedir?",
+   "Hədəfləri azalt: yalnız ad kartı qalır, nömrə öz yerinə keçir.",
+   "Açar sözün mənası: name — ad."
+  ],
+  "review_variant": {
+   "situation_az": "Dostunu idman zalına yazırsan.\nOnun ad, soyad və nömrə kartlarını formaya qoy.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "First name",
+    "Last name",
+    "Phone number",
+    "Kamran",
+    "Aliyev"
+   ],
+   "change": "adam (sən → dost), yer (kurs → idman zalı), fakt (3 sətir, soyad əlavə olunur)"
+  },
+  "reason": "Köhnə tapşırıq məna seçimi idi (Adını / Soyadını / Nömrəni). V2-də formanı oxuyub kartı düz sətrə qoymaq real işdir; məqsəd (First name = ad) qalır.",
+  "risk": "Bu kartda yalnız “first name” öyrədilib, “last name” c04-dədir; ona görə əsas versiyada 2 sətir var və təsadüfi düz şans 1/2-dir. Review-da 3 sətir (1/6). Ad kartında öyrənənin profil adı göstərilir."
+ },
+ {
+  "id": "u2d5_c05",
+  "goal": "Qeydiyyat formasında adını və soyadını düz sətirlərə yazmaq (first/last name fərqi).",
+  "screen": "W1",
+  "mode": "W1.forma",
+  "skill": "writing",
+  "situation_az": "Kursa yazılırsan.\nQeydiyyat formasını doldur.",
+  "learner_action": "Formanın iki sahəsinə klaviatura ilə öz adını və soyadını yazır, Göndər basır.",
+  "accepted": [
+   "[ad]",
+   "[soyad]"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "First name",
+   "Last name"
+  ],
+  "action_result": "Forma möhürlənir, kurs kartında ad və soyad görünür. Ad və soyad yerini dəyişsə: “First name — ad, Last name — soyad” (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: FormSheet, scenes u2/form-course, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: hər sahənin başlığını oxu: biri ad, biri soyaddır.",
+   "İlk söz: sahələrin yanında narıncı ox: ad / soyad.",
+   "Nümunə və səs: First name: Aysel · Last name: Mammadova (mətn)."
+  ],
+  "review_variant": {
+   "situation_az": "Dostunu idman zalına yazırsan.\nPasportunda belədir: ALIYEV KAMRAN. Formanı doldur.",
+   "accepted": [
+    "Aliyev",
+    "Kamran"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Last name",
+    "First name",
+    "ALIYEV KAMRAN"
+   ],
+   "change": "adam (sən → dost), yer (kurs → idman zalı), fakt (pasportda soyad əvvəldir, formada sətir sırası dəyişib)"
+  },
+  "reason": "Köhnə 'Formanı doldur' artıq istehsaldır, kafel yoxdur. Kataloq §4: two/Formanı doldur → Yaz, Forma.",
+  "risk": "Öz məlumat: istənilən ad/soyad qəbul olunur (pattern). Köhnə əsas versiyada soyad cavabı “Mammadova” yazılmışdı, pattern isə hər soyadı qəbul edir; V2 yalnız pattern-ə baxır."
+ },
+ {
+  "id": "u2d5_c14",
+  "goal": "“What's your last name?” sualına öz soyadınla cavab vermək.",
+  "screen": "S1",
+  "mode": "S1.ozun",
+  "skill": "speaking",
+  "situation_az": "Kursda yanında oturan qız səninlə tanış olur.\nOna cavab ver.",
+  "learner_action": "Qızın sualını dinləyir, mikrofonu basıb öz soyadını deyir (yazılı yol da var).",
+  "accepted": [
+   "It's [soyad].",
+   "My last name is [soyad].",
+   "[soyad]."
+  ],
+  "partner_lines": [
+   {
+    "role": "girl",
+    "text": "Hi! What's your last name?",
+    "existing": true
+   },
+   {
+    "role": "girl",
+    "text": "Nice to meet you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qız gülümsəyib “Nice to meet you!” deyir, dəftərinə yazır. Ad deyilsə (first name): “Soyad soruşulur” (kind situation).",
+  "new_audio": [],
+  "visual": "mövcud: SituationTalk, HoldToTalk, VoiceOrb, girl personaj kartı | yeni: kurs sinfi səhnəsi (U2 mövzu səhnəsi)",
+  "komek": [
+   "İpucu: ad yox, soyad soruşulur.",
+   "İlk söz: My",
+   "Nümunə və səs: My last name is Mammadova. (mətn, girl səsi yoxdur)"
+  ],
+  "review_variant": {
+   "situation_az": "İdman zalının qəbulundasan.\nQadın səni formaya yazır, ona cavab ver.",
+   "accepted": [
+    "It's [soyad].",
+    "My last name is [soyad].",
+    "[soyad]."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Last name, please?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (kurs yoldaşı → qəbul işçisi), yer (kurs → idman zalı), sual forması (Last name, please?)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Kurs yoldaşın qız sənə çatda yazır.\nOna cavab yaz.",
+   "accepted": [
+    "It's [soyad].",
+    "My last name is [soyad].",
+    "[soyad]."
+   ],
+   "shown_english": [
+    "Hi! What's your last name?"
+   ]
+  },
+  "reason": "Köhnə mesaj tapşırığı idi; c07 bu hissədə Yaz qalır, ona görə c14 üz-üzə kanala keçir (danışıq payı artır, Bölmə 2 hədəfi). Məqsəd eynidir: soyadını vermək.",
+  "risk": "Kanal mesajdan üz-üzəyə dəyişir. Öz məlumat: istənilən soyad qəbul olunur (yalnız ingiliscə çərçivə yoxlanır). Proxy olmadan Yoxlanmadı; yazılı yol var. Köhnə tapşırıqda partner “Kurs müəllimi” girl səsində idi — səs = kimlik üçün qız kurs yoldaşı edildi. Nümunə səsi girl-də yoxdur, yalnız mətn. fərziyyə Q1 (yazılı əkiz)."
+ },
+ {
+  "id": "u2d5_c07",
+  "goal": "Mesajda “What's your last name?” sualını özün qurub soyad soruşmaq.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Yeni tələbə qeydiyyat çatında sənə yazdı.\nFormaya onun soyadı lazımdır. Cavab yaz.",
+  "learner_action": "Mesajı oxuyur, klaviatura ilə (kafel yoxdur) cavab sualını yazır, Göndər basır.",
+  "accepted": [
+   "What's your last name?",
+   "Hi! What's your last name?",
+   "Hello! What's your last name?",
+   "Nice to meet you! What's your last name?"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hello! Nice to meet you!"
+  ],
+  "action_result": "Tələbə “It's Hasanova.” yazır (mətn balonu), formada Last name sahəsi dolur. “What's your first name?” yazılsa: “Soyad lazımdır” (kind situation). “What's your name last?” → kind order.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: ad yox, soyad soruşursan.",
+   "İlk söz: What's",
+   "Söz bankı (U2, fərziyyə Q20): What's / your / last / first / name / is / ?",
+   "Nümunə və səs: What's your last name? (strangerF səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "İdman zalına yeni üzv yazıldı, sənə yazır.\nFormaya onun soyadı lazımdır. Cavab yaz.",
+   "accepted": [
+    "What's your last name?",
+    "Hi! What's your last name?",
+    "Hello! What's your last name?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi!"
+   ],
+   "change": "adam (tələbə → idman zalı üzvü), yer (kurs → idman zalı)"
+  },
+  "reason": "Köhnə 'Sualı qur' söz kafelləri ilə idi (brif: kafel yoxdur). Mesaj kanalı → Yaz, Cavab yaz. Kafellər yalnız Kömək söz bankıdır.",
+  "risk": "Cavab balonu yalnız mətndir (yeni səs yoxdur). fərziyyə Q20."
+ },
+ {
+  "id": "u2d5_c10",
+  "goal": "Üz-üzə “What's your last name?” deyib soyadı soruşmaq və cavabla iş görmək.",
+  "screen": "S2",
+  "mode": "S2.sec",
+  "skill": "speaking",
+  "situation_az": "Qeydiyyat masasında yeni tələbə yalnız adını dedi.\nOnun ad kartını hazırlamaq üçün soyadı lazımdır.",
+  "learner_action": "Mikrofonu basıb soruşur, tələbənin cavabını dinləyir və masadakı üç soyad kartından düzünü ona verir.",
+  "accepted": [
+   "What's your last name?",
+   "Sorry, what's your last name?",
+   "Excuse me, what's your last name?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "It's Hasanova.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "It's Guliyeva.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [
+   "HASANOVA",
+   "GULIYEVA",
+   "MAMMADOVA"
+  ],
+  "action_result": "Soyad kartı tələbəyə verilir, o “Thank you!” deyir, transkript açılır. Səhv kart → boz “Bir də dinlə” paneli (yazılmır).",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, PhotoCard / ProfileCard (ad kartı), ResultPanel | yeni: gizli kart skeleti, kartı ver lövhəsi",
+  "komek": [
+   "İpucu: ad yox, soyad soruşulur.",
+   "İlk söz: What's",
+   "Nümunə və səs: What's your last name? (strangerF səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "İdman zalında yeni üzv adını dedi.\nOnun üzv kartına soyadı lazımdır.",
+   "accepted": [
+    "What's your last name?",
+    "Sorry, what's your last name?",
+    "Excuse me, what's your last name?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "It's M-A-double M-A-D-L-I.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "It's Hasanova.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "OK, thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [
+    "MAMMADLI",
+    "MAMADLI",
+    "HASANOVA"
+   ],
+   "change": "yer (kurs → idman zalı), fakt (sirr siyahısı başqadır: Mammadli hərf-hərf / Hasanova)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Yeni tələbə qeydiyyat çatında salam yazdı.\nOnun ad kartı üçün soyadı lazımdır.",
+   "accepted": [
+    "What's your last name?",
+    "Hi! What's your last name?",
+    "Hello! What's your last name?"
+   ],
+   "shown_english": [
+    "Hi!"
+   ]
+  },
+  "reason": "Köhnə 'Soyadı soruş' cavabla heç nə etmirdi. Soruş və seç-də fakt soruşana qədər gizlidir, cavab real iş üçün lazımdır (ad kartı). Kataloq §4: Soyadı soruş → Soruş və et.",
+  "risk": "Köhnə cavab “It's Mammadov. M-A-double M-A-D-O-V.” qadın səsində kişi soyadıdır (-ov), Mr./Ms. dərsi ilə toqquşur; ona görə qadın soyadlı mövcud strangerF sətirləri işlənir, köhnə sətir istifadə olunmur. Adsız tanış: sirr seed ilə seçilir (fərziyyə Q8). Proxy olmadan Yoxlanmadı. fərziyyə Q1."
+ },
+ {
+  "id": "u2d5_c11",
+  "goal": "Hərf-hərf deyilən soyadı (G-U-L-I-Y-E-V) eşidib düz yığmaq; “ay” (I) və “i” (E) səslərini ayırmaq.",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Kurs katibi telefonda yeni tələbənin soyadını deyir.\nOnun ad kartına yığ.",
+  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuzdur), hərf lövhəsində eşitdiyi hərflərə sıra ilə toxunur, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Last name: G-U-L-I-Y-E-V.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "OK, thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Ad kartında GULIYEV yazılır, katib “OK, thanks!” deyir, transkript açılır. I yerinə E → “I — ay, E — i” (kind hearing).",
+  "new_audio": [],
+  "visual": "mövcud: LetterBoard (TaskScreens.tsx:1292), SoundButton, SlowButton, CallPanel | yeni: ad kartı çərçivəsi (kodla)",
+  "komek": [
+   "İpucu: “ay” və “i” səslərini qarışdırma.",
+   "Hədəfləri azalt: lövhədə yalnız G U L I Y E V və 1 artıq hərf qalır.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Kurs katibi telefonda başqa tələbənin soyadını deyir.\nOnun ad kartına yığ.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Last name: M-A-double M-A-D-O-V-A.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "fakt (Guliyev → Mammadova, double hərfi)"
+  },
+  "reason": "Köhnə 'Dinlə və yaz' səsli hərf diktəsidir. Kataloq §4: səsli hərf yığmaq → Dinlə və et, Qeyd et. Situasiya real iş verir (ad kartı).",
+  "risk": "Bacarıq yazıdan dinləməyə keçir (kataloq §4 qaydası). Qismən yoxdur (hərf lövhəsi üçün partialOpts bağlıdır). fərziyyə Q3, Q15."
+ },
+ {
+  "id": "u2d5_c15",
+  "goal": "“Mr.” sözünü eşidib müraciətin kişiyə olduğunu anlamaq.",
+  "screen": "L1",
+  "mode": "L1.kime",
+  "skill": "listening",
+  "situation_az": "Ofisdə katibin köməkçisisən, üç qonaq gəlib.\nKatib birinə salam verir. Qonaq kartını ona ver.",
+  "learner_action": "Katibin salamını dinləyir, qonaq kartını kişi, qadın və yaşlı qadından birinə sürüşdürür, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hello, Mr. Guliyev!",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Kişi kartı alıb “Thank you!” deyir, transkript açılır. Qadına verilsə: “Qadına Ms. deyilir” (kind hearing).",
+  "new_audio": [],
+  "visual": "mövcud: PersonDot (NewTaskScreens.tsx:22), SoundButton, SlowButton | yeni: kartı ver lövhəsi, ofis qəbulu səhnəsi (U2)",
+  "komek": [
+   "İpucu: soyaddan əvvəlki sözə qulaq as.",
+   "Hədəfləri azalt: yalnız kişi və qadın qalır.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Kursda tələbələrə kömək edirsən, üç nəfər gəlib.\nBir tələbə müəllimə salam verir. Kitabı ona ver.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Hello, Ms. Aliyeva!",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (kişi → qadın), yer (ofis → kurs), polyarlıq (Mr. → Ms.)"
+  },
+  "reason": "Köhnə tapşırıq 3 məna variantından seçim idi. Kimə? rejimində eşitdiyinə görə kartı adama verirsən; məqsəd (Mr. = kişi) qalır.",
+  "risk": "Yaşlı qadın və qadın eyni cinsdir; hədəf ≥3 qaydası üçün saxlanıb, təsadüfi şans 1/3. fərziyyə Q15."
+ },
+ {
+  "id": "u2d5_c09",
+  "goal": "Qapı lövhələrində Mr./Ms. oxuyub qadın müəllimin otağını tapmaq (-ova → Ms.).",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Kursa yeni müəllim gəlib, o qadındır.\nOnun otağını tap və qapını döy.",
+  "learner_action": "Dəhlizdəki üç qapı lövhəsini oxuyur, düz qapıya toxunur, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Mr. Guliyev",
+   "Ms. Hasanova",
+   "Mr. Aliyev"
+  ],
+  "action_result": "Qapı açılır, müəllim əl yelləyir (səssiz animasiya). Mr. qapısı seçilsə: “Mr. kişiyə deyilir” (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: SceneSpots, ResultPanel | yeni: kurs dəhlizi və qapı lövhələri (U2 mövzu səhnəsi, kodla)",
+  "komek": [
+   "İpucu: soyaddan əvvəlki sözə və soyadın sonuna bax.",
+   "Hədəfləri azalt: 2 qapı qalır.",
+   "Açar sözün mənası: Mr. — cənab."
+  ],
+  "review_variant": {
+   "situation_az": "Ofisə yeni müdir gəlib, o kişidir.\nOnun otağını tap.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Ms. Aliyeva",
+    "Mr. Guliyev",
+    "Ms. Hasanova"
+   ],
+   "change": "adam (qadın müəllim → kişi müdir), yer (kurs → ofis), polyarlıq (Ms. → Mr.)"
+  },
+  "reason": "Köhnə 'Sözü tamamla' 3 seçimdən bir boşluq idi (qadağandır). Oxu və et, Hara: lövhəni oxuyub düz qapını tapırsan; Mr./Ms. və -ova məqsədi qalır.",
+  "risk": "Köhnə tapşırıq istehsala yaxın idi (Ms. seçmək); Ms. istehsalı c17 və c16-da qalır. Bacarıq oxu kimi qalır."
+ },
+ {
+  "id": "u2d5_c17",
+  "goal": "Qadın müəllimə “Ms. + soyad” ilə nəzakətlə salam vermək.",
+  "screen": "S1",
+  "mode": "S1.basla",
+  "skill": "speaking",
+  "situation_az": "Dərsdən əvvəl yeni müəllimin sinfə gəlir.\nO qadındır, soyadı Abbasova. Nəzakətlə salam ver.",
+  "learner_action": "Mikrofonu basıb müəllimə ilk sən salam verirsən (yazılı yol da var).",
+  "accepted": [
+   "Hello, Ms. Abbasova!",
+   "Hi, Ms. Abbasova!",
+   "Hello, Ms. Abbasova! Nice to meet you!"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hello! Nice to meet you.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Müəllim gülümsəyib “Hello! Nice to meet you.” deyir. “Mr. Abbasova” → kind pronoun; “Hello, Abbasova!” → “Nəzakətli müraciət yoxdur” (kind polite).",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, HoldToTalk, VoiceOrb | yeni: sinif səhnəsi (U2 mövzu səhnəsi)",
+  "komek": [
+   "İpucu: müəllim qadındır, soyaddan əvvəl nəzakət sözü lazımdır.",
+   "İlk söz: Hello",
+   "Nümunə və səs: Hello, Ms. Hasanova! (boy səsi, mövcud — başqa soyadla)"
+  ],
+  "review_variant": {
+   "situation_az": "Ofisdə yeni müdirin yanına gedirsən.\nO kişidir, soyadı Aliyev. Nəzakətlə salam ver.",
+   "accepted": [
+    "Hello, Mr. Aliyev!",
+    "Hi, Mr. Aliyev!",
+    "Hello, Mr. Aliyev! Nice to meet you!"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Nice to meet you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (qadın müəllim → kişi müdir), yer (sinif → ofis), polyarlıq (Ms. → Mr.)"
+  },
+  "written_twin": {
+   "mode": "W1.ilk",
+   "situation_az": "Yeni müəllimin Abbasovaya ilk dəfə yazırsan.\nO qadındır. Nəzakətlə salam yaz.",
+   "accepted": [
+    "Hello, Ms. Abbasova!",
+    "Hi, Ms. Abbasova!"
+   ],
+   "shown_english": []
+  },
+  "reason": "Köhnə 'Salam ver' artıq danışıqdır; söhbəti öyrənən açır → Danış, Sən başla. Situasiya cinsi və soyadı verir, amma Ms. sözünü vermir.",
+  "risk": "Köhnə review reaksiyası (“Hi! How are you?”) kişi müdir üçün qadın səsində idi; review-da strangerM “Nice to meet you!” işlənir. Proxy olmadan Yoxlanmadı. fərziyyə Q1."
+ },
+ {
+  "id": "u2d5_c16",
+  "goal": "Müəllimə ilk mesajda “Ms. + soyad” ilə nəzakətlə salam yazmaq.",
+  "screen": "W1",
+  "mode": "W1.ilk",
+  "skill": "writing",
+  "situation_az": "Kursun müəllimi Hasanovaya ilk dəfə yazırsan.\nOna nəzakətlə salam yaz.",
+  "learner_action": "Boş çatda klaviatura ilə salam mesajı yazır, Göndər basır.",
+  "accepted": [
+   "Hello, Ms. Hasanova!",
+   "Hi, Ms. Hasanova!",
+   "Hello, Ms. Hasanova! Nice to meet you!"
+  ],
+  "partner_lines": [],
+  "shown_english": [],
+  "action_result": "Mesaj göndərilir, müəllim “Hello! 😊” yazır (mətn balonu, səs yoxdur). “Mr. Hasanova” → kind pronoun.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline (partner başlığı “Hasanova”), Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: soyad -ova ilə bitir, kimə yazırsan?",
+   "İlk söz: Hello",
+   "Söz bankı (U2, fərziyyə Q20): Hello / , / Ms. / Mr. / Hasanova / !",
+   "Nümunə və səs: Hello, Ms. Hasanova! (boy səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Yeni müdirin Guliyevə ilk dəfə yazırsan.\nOna nəzakətlə salam yaz.",
+   "accepted": [
+    "Hello, Mr. Guliyev!",
+    "Hi, Mr. Guliyev!",
+    "Hello, Mr. Guliyev! Nice to meet you!"
+   ],
+   "partner_lines": [],
+   "shown_english": [],
+   "change": "adam (qadın müəllim → kişi müdir), polyarlıq (Ms. → Mr.)"
+  },
+  "reason": "Köhnə 'Mesajda salam yaz' artıq sərbəst yazıdır; söhbəti öyrənən açır → Yaz, İlk mesaj. Köhnə 👋 balonu (səssiz) çıxarılır ki, çat boş başlasın.",
+  "risk": "Köhnə 👋 sətrinin səs faylı yox idi; indi lazım deyil. fərziyyə Q20."
+ },
+ {
+  "id": "u2d5_c12",
+  "goal": "Soyadını soruşana deyib, sonra hərf-hərf demək (qeydiyyat söhbəti).",
+  "screen": "S3",
+  "mode": "S3.budaq",
+  "skill": "speaking",
+  "situation_az": "Kurs qeydiyyat masasındasan.\nKatib səni formaya yazır. Ona cavab ver.",
+  "learner_action": "İki növbədə danışır: əvvəl soyadını deyir, sonra katib istəyəndə onu hərf-hərf deyir. “Sorry?” ilə təkrar istəmək olar.",
+  "accepted": [
+   "1: It's [soyad].",
+   "1: My last name is [soyad].",
+   "1: [soyad].",
+   "2: [S-O-Y-A-D]",
+   "2: It's [S-O-Y-A-D]."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Last name, please?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Can you spell it, please?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Katib hər növbədən sonra formaya yazır (soyad sahəsi hərf-hərf dolur), sonda “Thank you!” deyir. 1-ci növbədə ad deyilsə: Situasiyaya uyğun deyil.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline (lent), HoldToTalk, FormSheet | yeni: növbə göstəricisi, qeydiyyat masası (U2 mövzu səhnəsi)",
+  "komek": [
+   "İpucu: 1) soyad soruşulur; 2) hər hərfi ayrıca de.",
+   "İlk söz: It's",
+   "Nümunə və səs: It's Mammadov. M-A-double M-A-D-O-V. (strangerF səsi, mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Otel resepsiyasındasan.\nQadın səni qeydiyyata yazır. Ona cavab ver.",
+   "accepted": [
+    "1: It's [soyad].",
+    "1: My last name is [soyad].",
+    "2: [S-O-Y-A-D]"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "What's your last name?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Sorry? Can you spell it, please?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "OK, thanks!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (kurs → otel), sətirlər (What's your last name? / Sorry? Can you spell it, please?)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Otel resepsiyası qeydiyyat üçün sənə yazır.\nOna cavab yaz.",
+   "accepted": [
+    "It's [soyad]. [S-O-Y-A-D]",
+    "My last name is [soyad]. [S-O-Y-A-D]"
+   ],
+   "shown_english": [
+    "What's your last name? How do you spell it?"
+   ]
+  },
+  "reason": "Köhnə 'Soyadını de' c14 ilə eyni idi. Mini dialoq D4-ün hərf-hərf deməsini spiral növbə kimi qaytarır və real qeydiyyat söhbəti olur; məqsəd (soyadı demək) 1-ci növbədə qalır.",
+  "risk": "2-ci növbə (hərf-hərf) əlavədir, D4-də öyrədilib (spiral). Hərflərin səslə tanınması çətindir; proxy olmadan Yoxlanmadı, yazılı yol var. Öz soyadı: yalnız çərçivə və hərf formatı yoxlanır. Mini dialoq hissədə 1. fərziyyə Q1."
+ },
+ {
+  "id": "u2d5_c13",
+  "goal": "Formada First name / Last name fərqini oxuyub Mr./Ms. + soyad ilə ad nişanını düz adama vermək.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Qeydiyyat masasında iki forma var.\nFormaları oxu və ad nişanlarını sahiblərinə ver.",
+  "learner_action": "İki formanı oxuyur, üç nişandan ikisini kişiyə və qadına sürüşdürür (biri artıqdır), Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "First name: Kamran",
+   "Last name: Aliyev",
+   "First name: Aysel",
+   "Last name: Hasanova",
+   "Mr. Aliyev",
+   "Ms. Hasanova",
+   "Mr. Kamran"
+  ],
+  "action_result": "Nişanlar sinəyə taxılır, adamlar gülümsəyir (səssiz). “Mr. Kamran” verilsə: “Mr./Ms. soyadla gəlir, adla yox” (kind meaning).",
+  "new_audio": [],
+  "visual": "mövcud: FormSheet, PersonDot, ResultPanel | yeni: kartı ver lövhəsi, nişan kartları (kodla)",
+  "komek": [
+   "İpucu: Mr. və Ms. adla yox, soyadla gəlir.",
+   "Hədəfləri azalt: artıq nişan (Mr. Kamran) çıxır.",
+   "Açar sözün mənası: last name — soyad."
+  ],
+  "review_variant": {
+   "situation_az": "İdman zalının qəbulunda iki forma var.\nFormaları oxu və nişanları sahiblərinə ver.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "First name: Nora",
+    "Last name: Guliyeva",
+    "First name: Murad",
+    "Last name: Abbasov",
+    "Ms. Guliyeva",
+    "Mr. Abbasov",
+    "Ms. Nora"
+   ],
+   "change": "adam (başqa adlar), yer (kurs → idman zalı)"
+  },
+  "reason": "Köhnə 'Kim nə dedi?' tərcümə cütləşdirmə idi (qadağandır). Oxu və et, Kimə: formanı oxuyub nişanı düz adama verirsən; First/Last name və Mr./Ms. birlikdə yoxlanır.",
+  "risk": "Köhnə tapşırıqdakı “How do you spell it?” bu ekrandan çıxır; hərf-hərf c12 mini dialoqunda qalır. 2 adam + 1 artıq nişan: təsadüfi şans 1/6."
+ }
+]

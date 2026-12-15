@@ -1,0 +1,1053 @@
+[
+ {
+  "id": "u2d7a_c03",
+  "goal": "“eleven” sözünü tanımaq və 11 rəqəmi ilə bağlamaq (seven, one ilə qarışdırmamaq).",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "İdman zalının qəbulu sənə açar verdi.\nAçarda dolabın nömrəsi yazılıb. Dolabını tap.",
+  "learner_action": "Açar etiketindəki sözü oxuyur və dolab sırasında (1, 7, 11, 12) uyğun dolaba toxunur, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "eleven"
+  ],
+  "action_result": "Açar 11-ci dolabın kilidinə girir, qapı açılır; səhv dolabda açar dönmür (neytral silkələnmə).",
+  "new_audio": [],
+  "visual": "mövcud: u2/gym-lockers səhnəsi, ResultPanel | yeni: açar etiketi kartı və səhnədə 4 dolab nömrəsi (kodla)",
+  "komek": [
+   "İpucu: Sözün uzunluğuna bax: bu, tək rəqəm deyil.",
+   "Hədəfləri azalt: 4 dolabdan 2-si qalır.",
+   "Açar sözün mənası: kartdakı söz söz kartında öyrədilib (u2d7a_c02)."
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə ofisiant sənə çek verdi.\nÇekdə masanın nömrəsi yazılıb. Masanı tap.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "twelve"
+   ],
+   "change": "yer (zal → kafe), fakt (eleven → twelve; masalar 2, 12, 20, 11)"
+  },
+  "reason": "Köhnə “Dinlə və seç” 3 rəqəmdən seçim idi. Hissədə Dinlə və et 2-dən çox ola bilməz (d7 hərf/rəqəm istisnasına daxil deyil), U2-də oxu payı da azdır, ona görə tanıma oxu ilə edilir: etiketi oxuyub real dolabı açırsan.",
+  "risk": "Bacarıq dinləmədən oxuya keçir: “eleven” səsdə yox, yazıda tanınır. Tək sözlük mətn qısadır, amma bölmə rəqəm sözləri öyrədir."
+ },
+ {
+  "id": "u2d7a_c05",
+  "goal": "İki rəqəmi (twelve, eleven) eşidib kod kimi yığmaq.",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Dolabının kodlu kilidi var.\nQəbuldakı qadın kodu deyir. Kodu yığ.",
+  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuz), kilidin rəqəm klaviaturasında 4 rəqəm yığır və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Twelve, eleven.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Kilid “klik” edib açılır, transkript açılır: Twelve, eleven = 12 11.",
+  "new_audio": [],
+  "visual": "mövcud: rəqəm klaviaturası (keypad), SoundButton/SlowButton, ResultPanel | yeni: dolab kilidi ekranı (kodla, U2 mövzu səhnəsi — idman zalının dolabları)",
+  "komek": [
+   "İpucu: Hər söz iki rəqəmdir.",
+   "Hədəfləri azalt: ilk iki rəqəm hazır yazılır.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Hovuzun soyunma otağında kodlu dolab var.\nQəbuldakı qadın kodu deyir. Kodu yığ.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Fifteen, nineteen.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (zal → hovuz), fakt (1211 → 1519)"
+  },
+  "reason": "Köhnə “Kodu yığ” artıq hərəkət idi; Dinlə və et → Qeyd et onu saxlayır, nəticə kilidin açılmasıdır.",
+  "risk": "fərziyyə Q15 (Mətni göstər). Hədəfləri azaltmaq rəqəm klaviaturasında ilk hissəni doldurmaq kimi təfsir olunur."
+ },
+ {
+  "id": "u2d7a_c07",
+  "goal": "thirteen, fourteen, fifteen sözlərini “teen” vurğusu ilə demək.",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Məşqçi ilə təkrarları növbə ilə sayırsınız.\nO saydı, indi sənin növbəndir: növbəti üçünü say.",
+  "learner_action": "Məşqçinin dediyi rəqəmi eşidir və saymağı səslə davam etdirir: növbəti üç rəqəmi deyir (vurğu sonda).",
+  "accepted": [
+   "Thirteen, fourteen, fifteen.",
+   "Thirteen, fourteen, fifteen!",
+   "Thirteen fourteen fifteen",
+   "13, 14, 15"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "Twelve.",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Hər deyilən rəqəmlə məşq sayğacı artır (13 → 14 → 15), məşqçi “Nice!” deyir.",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, VoiceOrb, SituationCard | yeni: məşq sayğacı (kodla, U2 mövzu səhnəsi — idman zalı)",
+  "komek": [
+   "İpucu: Hər sözün sonunu güclü de: “teen”.",
+   "İlk söz: Thirteen",
+   "Nümunə və səs: Thirteen, fourteen, fifteen. (narrator səsi mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Yoqa dərsində müəllimlə nəfəsləri növbə ilə sayırsınız.\nO saydı, indi sənin növbəndir: növbəti üçünü say.",
+   "accepted": [
+    "Sixteen, seventeen, eighteen.",
+    "Sixteen seventeen eighteen",
+    "16, 17, 18"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Fifteen.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Great!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam və yer (məşqçi kişi → yoqa müəllimi qadın), fakt (12-dən sonra → 15-dən sonra)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Zal qrupunun çatında hamı növbə ilə sayır.\nSıra səndədir: növbəti rəqəmi yaz.",
+   "accepted": [
+    "Eighteen!",
+    "Eighteen.",
+    "Eighteen"
+   ],
+   "shown_english": [
+    "Sixteen, seventeen"
+   ]
+  },
+  "reason": "Köhnə “Dinlə və təkrarla” eyni cümləni təkrarlatdırırdı. Növbə sənindir: başqa adam başqa rəqəmi deyir, sən saymağı davam etdirirsən — təkrar yox, transfer.",
+  "risk": "fərziyyə Q7 (eşidilən “Twelve.” deyiləcək cümlədən fərqlidir), Q1 (yazılı əkiz). Proxy olmadan Yoxlanmadı. Vurğu yalnız Özünü dinlə panelində müqayisə olunur (P1)."
+ },
+ {
+  "id": "u2d7a_c09",
+  "goal": "Saymağı davam etdirib növbəti rəqəmi sözlə düz yazmaq (twenty).",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Zal qrupunun çatında təkrarları birlikdə sayırsınız.\nTessa yazdı. Sıra səndədir: saymağı davam etdir.",
+  "learner_action": "Tessanın mesajını oxuyur və növbəti rəqəmi sözlə yazıb Göndər basır.",
+  "accepted": [
+   "Twenty!",
+   "Twenty.",
+   "Twenty"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Eighteen, nineteen"
+  ],
+  "action_result": "Mesaj gedir, çatda sayğac 20-yə çatır, Tessa “👍” reaksiyası qoyur (səssiz).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: 19-dan sonra gələn rəqəmi yaz, rəqəmlə yox, sözlə.",
+   "İlk söz: Tw",
+   "Söz bankı (U2, fərziyyə Q20): twenty / twelve / ten",
+   "Nümunə və səs: Twenty! (narrator “Twenty!” mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "İndi qrupda geriyə sayırsınız.\nİlora yazdı. Sıra səndədir: saymağı davam etdir.",
+   "accepted": [
+    "Eleven!",
+    "Eleven.",
+    "Eleven"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Thirteen, twelve"
+   ],
+   "change": "adam (Tessa → İlora), fakt (irəli 18-19 → geri 13-12)"
+  },
+  "reason": "Köhnə “Cavab cütü” hazır cavab cütləşdirməsi idi (Duolingo tipli). Mesaj kanalıdır → Yaz, Cavab yaz: öyrənən rəqəm sözünü özü yazır.",
+  "risk": "Bacarıq oxudan yazıya keçir. “İlk söz” pilləsi bir söz olduğu üçün ilk hərflər verilir. Rəqəm “20” yazılsa: Səhv deyil, neytral qeyd — sözlə yaz (yoxlayıcıda variant lazımdır)."
+ },
+ {
+  "id": "u2d7a_c14",
+  "goal": "G, Y, M hərflərini eşidib tanımaq (G “ci” — J “cey”, Y “uay” — I “ay”).",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Zalın Wi-Fi şəbəkəsini axtarırsan.\nQəbuldakı qadın şəbəkənin adını deyir. Hərfləri yığ.",
+  "learner_action": "Səsi dinləyir, hərf lövhəsində (G Y M J I N) eşitdiyi hərflərə sıra ilə toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "G, Y, M.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Telefonda şəbəkə qoşulur, Wi-Fi ikonu dolur; transkript açılır.",
+  "new_audio": [],
+  "visual": "mövcud: hərf lövhəsi (letters), SoundButton/SlowButton, ResultPanel | yeni: telefonun Wi-Fi siyahısı (kodla)",
+  "komek": [
+   "İpucu: “ci” və “cey”, “uay” və “ay” fərqinə qulaq as.",
+   "Hədəfləri azalt: lövhədə 6 hərfdən 4-ü qalır.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Hovuzun Wi-Fi şəbəkəsini axtarırsan.\nQəbuldakı qadın şəbəkənin adını deyir. Hərfləri yığ.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "P, double O, L.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (zal → hovuz), fakt (GYM → POOL, qoşa hərf)"
+  },
+  "reason": "Köhnə “Hərfləri tut” artıq hərəkət idi; Qeyd et (hərf lövhəsi) saxlanır, nəticə şəbəkəyə qoşulmaqdır. Bölmə 2 hərflərinin spiral təkrarıdır.",
+  "risk": "fərziyyə Q15. Şəbəkə adları yalnız hərf kimi işlənir, “Wi-Fi” sözü ekranda ikonla göstərilir."
+ },
+ {
+  "id": "u2d7a_c15",
+  "goal": "İki rəqəmi (fourteen, twenty) səslə demək: kodu başqasına çatdırmaq.",
+  "screen": "S1",
+  "mode": "S1.sekil",
+  "skill": "speaking",
+  "situation_az": "Tessa sənin dolabından suyunu götürmək istəyir.\nKod kağızı səndədir, o görmür. Kodu ona de.",
+  "learner_action": "Kod kartında 14 20 rəqəmlərini görür, mikrofonla kodu ingiliscə deyir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "Fourteen, twenty.",
+   "It's fourteen, twenty.",
+   "Fourteen twenty",
+   "14, 20"
+  ],
+  "partner_lines": [
+   {
+    "role": "friend",
+    "text": "Hello!",
+    "existing": true
+   },
+   {
+    "role": "friend",
+    "text": "Thanks!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Tessanın ekranında kod yığılır (14 → 20), dolab açılır, Tessa “Thanks!” deyir.",
+  "new_audio": [],
+  "visual": "mövcud: CallPanel (telefon görünüşü), Tessa avatarı, HoldToTalk | yeni: kod kartı və dolab kilidi (kodla)",
+  "komek": [
+   "İpucu: Hər iki rəqəm bir sözdür; birincinin sonunu güclü de.",
+   "İlk söz: Fourteen",
+   "Nümunə və səs: Fourteen, twenty. (strangerF səsi mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Zal yoldaşın sənin dolabından açar istəyir.\nKod kağızı səndədir, o görmür. Kodu ona de.",
+   "accepted": [
+    "Eighteen, sixteen.",
+    "It's eighteen, sixteen.",
+    "Eighteen sixteen",
+    "18, 16"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Hi!",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (Tessa → zal yoldaşı kişi), fakt (14 20 → 18 16)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Tessa dolabını açmaq üçün mesaj yazır.\nKod kağızı səndədir: 17 12. Kodu sözlə yaz.",
+   "accepted": [
+    "Seventeen, twelve.",
+    "It's seventeen, twelve.",
+    "Seventeen twelve"
+   ],
+   "shown_english": [
+    "Hello!"
+   ]
+  },
+  "reason": "Köhnə “Kodu yığ” dinləmə idi; hissədə Dinlə və et 2-dən çox ola bilməz. Kod yalnız səndədir, tərəf-müqabil görmür → Danış, Şəkildən de: dərsin hədəfi (11–20) istehsalla yoxlanır.",
+  "risk": "Bacarıq dinləmədən danışığa keçir. Proxy olmadan Yoxlanmadı. fərziyyə Q1 (yazılı əkiz), Q4 (Şəkildən de Danışın rejimidir). Tanıyıcı rəqəmi “14 20” kimi qaytara bilər — qəbul olunur."
+ },
+ {
+  "id": "u2d7a_c10",
+  "goal": "fifteen sözünü eşidib düz yazmaq (five yox, fif-).",
+  "screen": "W1",
+  "mode": "W1.sesli",
+  "skill": "writing",
+  "situation_az": "Zalın qəbulu səsli mesajla dolabının nömrəsini dedi.\nCavab yaz: nömrəni sözlə yaz ki, yoxlasın.",
+  "learner_action": "Səsli mesajı dinləyir, nömrəni rəqəmlə yox, ingiliscə sözlə yazır (istəsə yoxlama sualı ilə) və Göndər basır.",
+  "accepted": [
+   "Fifteen.",
+   "Fifteen?",
+   "Fifteen. Is that right?",
+   "It's fifteen.",
+   "Fifteen, thank you!"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Fifteen.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Mesaj gedir, qəbul “✓” mətn balonu ilə təsdiqləyir (səssiz), açarda 15 görünür.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, səsli mesaj balonu (VoiceMessage), Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Söz kartındakı yazılışı xatırla: əvvəli “five” kimi yazılmır.",
+   "İlk söz: Fif",
+   "Söz bankı (U2, fərziyyə Q20): fifteen / fiveteen / fifty",
+   "Nümunə və səs: Fifteen. (strangerF səsi mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Məşqçi səsli mesajla neçə təkrar edəcəyini dedi.\nCavab yaz: rəqəmi sözlə yaz ki, yoxlasın.",
+   "accepted": [
+    "Thirteen.",
+    "Thirteen?",
+    "Thirteen. Is that right?",
+    "Thirteen, thank you!"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Thirteen.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (qəbul → məşqçi), fakt (fifteen → thirteen, thir-)"
+  },
+  "reason": "Köhnə “Dinlə və yaz” diktə idi. Səsli mesaja yazılı cavab → Yaz, Səsli mesaja yaz: yazılış eyni qalır, amma real məqsəd var (nömrəni yoxlatmaq).",
+  "risk": "“15” rəqəmlə yazılsa: neytral qeyd — sözlə yaz (yoxlayıcıda variant lazımdır). “fiveteen” → Səhv (kind spelling)."
+ },
+ {
+  "id": "u2d7a_c11",
+  "goal": "12 = twelve: twelve sözünü twenty və two-dan ayırıb oxumaq.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Üç dost dolab nömrəsini mesajla yazıb.\nHər açarı sahibinə ver.",
+  "learner_action": "İlora, Lamir və Tessanın mesajlarını oxuyur, açarları (2, 12, 20, 11) uyğun adamın üzərinə sürüşdürür və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "It's twelve.",
+   "It's twenty.",
+   "It's two."
+  ],
+  "action_result": "Hər dost öz açarını alıb dolabına gedir; səhv açarda dost başını bulayır (neytral).",
+  "new_audio": [],
+  "visual": "mövcud: İlora, Lamir, Tessa avatarları, give lövhəsi (ScenePlaceBoard), ResultPanel | yeni: açar kartları (kodla)",
+  "komek": [
+   "İpucu: On iki üçün ayrıca söz var, “teen” ilə bitmir.",
+   "Hədəfləri azalt: artıq açar (11) götürülür.",
+   "Açar sözün mənası: twelve — 12."
+  ],
+  "review_variant": {
+   "situation_az": "Üç tanış dolab nömrəsini mesajla yazıb.\nHər açarı sahibinə ver.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "It's eleven.",
+    "It's seventeen.",
+    "It's seven."
+   ],
+   "change": "adam (dostlar → adsız tanışlar), fakt (12/20/2 → 11/17/7)"
+  },
+  "reason": "Köhnə “Sözü tamamla” 3 variantdan boşluq doldurma idi (qadağandır). Mesajları oxuyub açar paylamaq real hərəkətdir → Oxu və et, Kimə?",
+  "risk": "Dolab nömrələri kanon faktı deyil (yalnız bu səhnə). “twoteen” kimi yanlış söz artıq göstərilmir; səhv növü açarda yoxlanır."
+ },
+ {
+  "id": "u2d7a_c17",
+  "goal": "fourteen sözünü four və twelve-dən ayırıb tanımaq (-teen sonluğu).",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Məşqçi lövhəyə bugünkü planı yazıb.\nLazım olan çəkini götür.",
+  "learner_action": "Lövhədəki sözü oxuyur və rəfdəki hantellərdən (4, 12, 14, 40 kq) uyğun olana toxunur, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Fourteen"
+  ],
+  "action_result": "Hantel rəfdən qalxıb öyrənənin əlinə keçir, lövhədəki plan işarələnir.",
+  "new_audio": [],
+  "visual": "mövcud: ResultPanel, tap lövhəsi | yeni: zal lövhəsi və hantel rəfi (kodla, U2 mövzu səhnəsi — idman zalı)",
+  "komek": [
+   "İpucu: Sözün sonuna bax: “teen” var.",
+   "Hədəfləri azalt: 4 hanteldən 2-si qalır.",
+   "Açar sözün mənası: fourteen — 14."
+  ],
+  "review_variant": {
+   "situation_az": "Yoqa müəllimi lövhəyə nəfəs sayını yazıb.\nSaya uyğun xalçanı götür.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Sixteen"
+   ],
+   "change": "adam və yer (məşqçi → yoqa müəllimi), fakt (14 → 16; xalçalar 6, 16, 17, 60)"
+  },
+  "reason": "Köhnə “Dinlə və seç” 3 rəqəmdən seçim idi. Hissədə Dinlə və et ən çox 3 ola bilər və U2-də oxu azdır, ona görə -teen tanıması yazılı lövhədən edilir.",
+  "risk": "Bacarıq dinləmədən oxuya keçir: -teen səsdə yox, yazıda tanınır. Lövhədə tək söz var."
+ },
+ {
+  "id": "u2d7a_c12",
+  "goal": "seventeen sözünü eşidib seven və sixteen-dən ayırmaq.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Zalda dolablar sıra ilə düzülüb.\nQəbul sənin dolabını deyir. Dolabına toxun.",
+  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuz), səhnədəki dolablardan (7, 16, 17, 18) birinə toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Seventeen.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Dolabın qapısı açılır, içində öyrənənin çantası görünür; transkript açılır.",
+  "new_audio": [],
+  "visual": "mövcud: u2/gym-lockers səhnəsi, ResultPanel | yeni: səhnədə 4-cü dolab (18)",
+  "komek": [
+   "İpucu: Sözün sonuna qulaq as: “teen” var, yoxsa yox?",
+   "Hədəfləri azalt: 4 dolabdan 2-si qalır.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Hovuzun soyunma otağındasan.\nQəbul sənin dolabını deyir. Dolabına toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Nineteen.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (zal → hovuz, u2/gym-lockers-2), fakt (17 → 19; dolablar 9, 18, 19, 10)"
+  },
+  "reason": "Köhnə “Səhnədə tap” artıq səhnədə toxunuş idi; Dinlə və et → Tap / yerləşdir, 4-cü hədəflə saxlanır.",
+  "risk": "fərziyyə Q15. Səhnəyə 4-cü dolab nişanı əlavə olunur."
+ },
+ {
+  "id": "u2d7a_c13",
+  "goal": "Dolabının nömrəsini (eighteen) qısa cavabla demək.",
+  "screen": "S1",
+  "mode": "S1.sekil",
+  "skill": "speaking",
+  "situation_az": "Qəbuldakı işçi dolabının nömrəsini bilmək istəyir.\nAçar səndədir, o görmür. Nömrəni de.",
+  "learner_action": "Açar etiketində 18 rəqəmini görür, mikrofonla nömrəni ingiliscə deyir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "It's eighteen.",
+   "Eighteen.",
+   "It is eighteen.",
+   "18"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "Hi!",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Eighteen. Thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "İşçi siyahıda 18-i işarələyir və “Eighteen. Thank you!” deyir, dolabın açarı verilir.",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, HoldToTalk, strangerM avatarı | yeni: açar etiketi kartı (18, kodla)",
+  "komek": [
+   "İpucu: Dərs 2-dəki kimi qısa sözlə başla, sonra nömrəni de.",
+   "İlk söz: It's",
+   "Nümunə və səs: It's eighteen. (səs: strangerM “Eighteen. Thank you!” mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Hovuzda işçi dolabının nömrəsini bilmək istəyir.\nAçar səndədir, o görmür. Nömrəni de.",
+   "accepted": [
+    "It's thirteen.",
+    "Thirteen.",
+    "It is thirteen.",
+    "13"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Hi!",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Thirteen. Thank you!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (zal → hovuz), fakt (18 → 13)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Zalın qəbulu mesaj yazıb, dolabını soruşur.\nAçarında 16 yazılıb. Cavab yaz.",
+   "accepted": [
+    "It's sixteen.",
+    "Sixteen.",
+    "It is sixteen."
+   ],
+   "shown_english": [
+    "Hi! What's your number?"
+   ]
+  },
+  "reason": "Köhnə “Dolabını de” üz-üzə danışıq idi. Fakt (18) yalnız səndə, işçi görmür → Danış, Şəkildən de. Situasiya cavabı vermir, rəqəm şəkildədir.",
+  "risk": "Proxy olmadan Yoxlanmadı. fərziyyə Q1 (yazılı əkiz), Q4. Yazılı əkizdə “number” telefon nömrəsi kimi də başa düşülə bilər; situasiya dolabı deyir."
+ },
+ {
+  "id": "u2d7b_c03",
+  "goal": "“How old are you?” sualını başqa suallardan (ad, telefon) ayırıb anlamaq.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "İdman zalında üç yeni tanış sənə mesaj yazıb.\nHər mesaja uyğun kartını göndər.",
+  "learner_action": "Üç mesajı oxuyur, öz kartlarını (yaş 🎂, ad 👤, telefon 📞, e-poçt ✉) uyğun mesajın üstünə sürüşdürür və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "How old are you?",
+   "What's your name?",
+   "What's your phone number?"
+  ],
+  "action_result": "Hər kart mesaja cavab kimi gedir, tanışlar “👍” qoyur; e-poçt kartı artıq qalır.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, give lövhəsi, ResultPanel | yeni: şəxsi məlumat kartları (ikonlu, kodla)",
+  "komek": [
+   "İpucu: “old” sözü olan sual yaş haqqındadır.",
+   "Hədəfləri azalt: artıq kart (e-poçt) götürülür.",
+   "Açar sözün mənası: old — yaşlı (yaş sualında)."
+  ],
+  "review_variant": {
+   "situation_az": "Kursda üç yoldaş sənə mesaj yazıb.\nHər mesaja uyğun kartını göndər.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "What's your last name?",
+    "How old are you?",
+    "What's your email?"
+   ],
+   "change": "yer (zal → kurs), fakt (ad/telefon → soyad/e-poçt; artıq kart telefon)"
+  },
+  "reason": "Köhnə “Dinlə və anla” Azərbaycanca məna variantlarından seçim idi (qadağandır). Sualı anlamaq indi kartı düz adama göndərməklə yoxlanır. Hissədə Dinlə və et 3-dən çox ola bilməz, U2-də oxu azdır → Oxu və et, Kimə?",
+  "risk": "Bacarıq dinləmədən oxuya keçir. Sualın səsli forması b_c09 (Danış) və təkrarda saxlanır."
+ },
+ {
+  "id": "u2d7b_c13",
+  "goal": "Yaş sualını (How old are you?) mesajda özü qurub yazmaq.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Yeni tanış qızla mesajlaşırsan.\nOnun yaşını bilmirsən. Öyrən.",
+  "learner_action": "Qızın mesajını oxuyur, kafelsiz yaş sualını yazıb Göndər basır.",
+  "accepted": [
+   "How old are you?",
+   "Hi! How old are you?",
+   "Hello! How old are you?",
+   "Nice to meet you! How old are you?",
+   "Nice to meet you. How old are you?"
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hello! Nice to meet you."
+  ],
+  "action_result": "Mesaj gedir, qız cavab yazır: “I'm twenty-five.” (mətn balonu, səssiz).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Söz kartındakı sualı xatırla — yaş haqqında.",
+   "İlk söz: How",
+   "Söz bankı (U2, fərziyyə Q20): How / old / are / you / is / your / ?",
+   "Nümunə və səs: How old are you? (girl səsi mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Kurs yoldaşınla mesajlaşırsan.\nOnun yaşını bilmirsən. Öyrən.",
+   "accepted": [
+    "How old are you?",
+    "Hi! How old are you?",
+    "Hello! How old are you?"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hello!"
+   ],
+   "change": "adam (yeni tanış qız → kurs yoldaşı oğlan)"
+  },
+  "reason": "Köhnə “Sualı qur” kafellə idi. Mesaj kanalıdır → Yaz, Cavab yaz, kafelsiz; bank yalnız Kömək 3-də.",
+  "risk": "“How many years are you?” / “How old you are?” → Səhv (kind literal / order) — variantlar yoxlayıcıda lazımdır. fərziyyə Q20."
+ },
+ {
+  "id": "u2d7b_c05",
+  "goal": "thirty və thirteen-i vurğuya görə eşidib ayırmaq (kod 3013).",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Dolabının kodunu unutmusan.\nQəbuldakı qadın kodu deyir. Kodu yığ.",
+  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuz), kilidin rəqəm klaviaturasında 4 rəqəm yığır və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Thirty, thirteen.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Kilid açılır; transkript vurğu işarəsi ilə açılır: THIR-ty, thir-TEEN.",
+  "new_audio": [],
+  "visual": "mövcud: rəqəm klaviaturası (keypad), SoundButton/SlowButton, ResultPanel | yeni: dolab kilidi ekranı (u2d7a_c05 ilə eyni)",
+  "komek": [
+   "İpucu: Vurğuya qulaq as: hansı söz əvvəldən, hansı sondan güclüdür?",
+   "Hədəfləri azalt: ilk iki rəqəm hazır yazılır.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Hovuzda dolabının kodunu unutmusan.\nQəbuldakı qadın kodu deyir. Kodu yığ.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Fifty, fifteen.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (zal → hovuz), fakt (3013 → 5015)"
+  },
+  "reason": "Köhnə “Kodu yığ” hərəkət idi; Dinlə və et → Qeyd et saxlanır.",
+  "risk": "fərziyyə Q15."
+ },
+ {
+  "id": "u2d7b_c07",
+  "goal": "-teen və -ty sonluqlarını vurğuya görə eşidib ayırmaq (13, 40, 50, 60).",
+  "screen": "L1",
+  "mode": "L1.ferq",
+  "skill": "listening",
+  "situation_az": "Məşqçi açmalı olduğun dörd dolabı deyir.\nHər cütdən eşitdiyin dolaba toxun.",
+  "learner_action": "Səsi dinləyir, dörd cütdən (13/30, 14/40, 15/50, 16/60) hər birində eşitdiyi dolaba toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "Thirteen, forty, fifty, sixty.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Seçilən dolablar açılır; transkript vurğu işarələri ilə açılır: thir-TEEN, FOR-ty, FIF-ty, SIX-ty.",
+  "new_audio": [],
+  "visual": "mövcud: u2/gym-lockers səhnəsi, ResultPanel | yeni: 4 cüt dolab düzülüşü (kodla)",
+  "komek": [
+   "İpucu: Sonda güclüdürsə “teen”, əvvəldə güclüdürsə “ty”.",
+   "Hədəfləri azalt: 2 cüt həll olunmuş göstərilir.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Hovuzda qəbul açmalı olduğun üç dolabı deyir.\nHər cütdən eşitdiyin dolaba toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Thirty, fourteen, fifteen.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (zal → hovuz), fakt (13/40/50/60 → 30/14/15, 3 cüt)"
+  },
+  "reason": "Köhnə “Cütü ayır” rəqəm sıralarından seçim idi. Fərqi eşit: hər cütdə eşitdiyin dolabı açırsan — seçim siyahısı yox, hərəkət.",
+  "risk": "Fərqi eşit əsasən pool üçündür, burada dərsin əsas hədəfi (13 ↔ 30) olduğu üçün dərsdə qalır. fərziyyə Q15."
+ },
+ {
+  "id": "u2d7b_c15",
+  "goal": "thirty-two kimi qoşma rəqəmi eşidib tanımaq (əvvəl onluq, sonra tək).",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "İdman zalında yeni dolab alırsan.\nQəbul sənin dolabını deyir. Dolabına toxun.",
+  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuz), dolablardan (23, 32, 30, 22) birinə toxunur və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "Thirty-two.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Dolab açılır, üstünə öyrənənin adı yazılmış kart yapışır; transkript açılır.",
+  "new_audio": [],
+  "visual": "mövcud: u2/gym-lockers səhnəsi, ResultPanel | yeni: dolab nömrə nişanları (23, 32, 30, 22)",
+  "komek": [
+   "İpucu: Əvvəl onluğa, sonra tək rəqəmə qulaq as.",
+   "Hədəfləri azalt: 4 dolabdan 2-si qalır.",
+   "Mətni göstər: transkript açılır (fərziyyə Q15)."
+  ],
+  "review_variant": {
+   "situation_az": "Hovuzda yeni dolab alırsan.\nQəbul sənin dolabını deyir. Dolabına toxun.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "Forty-one.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (zal → hovuz), fakt (32 → 41; dolablar 14, 41, 40, 11)"
+  },
+  "reason": "Köhnə “Dinlə və seç” variant siyahısı idi; Tap / yerləşdir ilə dolab səhnəsində hərəkət olur.",
+  "risk": "fərziyyə Q15."
+ },
+ {
+  "id": "u2d7b_c14",
+  "goal": "Yaş söhbətində səhv eşidilən yaşı (thirteen) düzəltmək: thirty.",
+  "screen": "S3",
+  "mode": "S3.duzelis",
+  "skill": "speaking",
+  "situation_az": "Zalda qeydiyyat. Rol kartında yaşın: 30.",
+  "learner_action": "Qadının sualına yaşını deyir; o səhv eşidəndə yaşını düzəldib bir də deyir (2 növbə, mikrofonla; istəsə yazaraq).",
+  "accepted": [
+   "I'm thirty.",
+   "Thirty.",
+   "I'm thirty. And you?",
+   "No, thirty.",
+   "No, I'm thirty.",
+   "No, thirty. Three, zero."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "How old are you?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Sorry? Thirteen?",
+    "existing": false
+   },
+   {
+    "role": "strangerF",
+    "text": "OK, thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Qadın formada 13-ü pozub 30 yazır və “OK, thank you!” deyir; söhbət bağlanır.",
+  "new_audio": [
+   {
+    "role": "strangerF",
+    "text": "Sorry? Thirteen?"
+   },
+   {
+    "role": "strangerF",
+    "text": "Sorry? Fourteen?"
+   }
+  ],
+  "visual": "mövcud: ChatTimeline/LiveChat, HoldToTalk, strangerF avatarı | yeni: rol kartı (30, kodla), növbə göstəricisi, formada pozulan rəqəm",
+  "komek": [
+   "İpucu: 1-ci növbə: yaşını de. 2-ci növbə: o səhv eşitdi, “yox” deyib yaşını təkrarla.",
+   "İlk söz: I'm / No,",
+   "Nümunə və səs: I'm thirty. (girl səsi mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Kursda tanışlıq. Rol kartında yaşın: 40.",
+   "accepted": [
+    "I'm forty.",
+    "Forty.",
+    "I'm forty. And you?",
+    "No, forty.",
+    "No, I'm forty.",
+    "No, forty. Four, zero."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Hi! How old are you?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Sorry? Fourteen?",
+     "existing": false
+    },
+    {
+     "role": "strangerF",
+     "text": "OK!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (zal → kurs), fakt (30/13 → 40/14)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Zalın qəbulu mesajda yaşını səhv başa düşüb.\nSən 30 yaşındasan. Düzəlt.",
+   "accepted": [
+    "No, thirty.",
+    "No, I'm thirty.",
+    "No, thirty. Three, zero.",
+    "No, I'm thirty. Three, zero."
+   ],
+   "shown_english": [
+    "Sorry? Thirteen?"
+   ]
+  },
+  "reason": "Köhnə “Söhbəti sırala” hazır balonları sıralatdırırdı. Söhbət üz-üzədir və yanlış eşitmə + düzəliş üzərində qurulub → Mini dialoq, Düzəliş növbəsi: öyrənən həm cavab verir, həm düzəldir.",
+  "risk": "Bacarıq oxudan danışığa keçir. 2 yeni səs (strangerF “Sorry? Thirteen?” kataloqda artıq planlanıb; “Sorry? Fourteen?” review üçün). Proxy olmadan Yoxlanmadı, şaxə yalnız yazılı yolda real olur. 1-ci növbədə 13 deyilsə: Situasiyaya uyğun deyil. fərziyyə Q1, Q14."
+ },
+ {
+  "id": "u2d7b_c16",
+  "goal": "Mesajdakı yaş sualına öz yaşını I'm + rəqəm ilə yazmaq.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Yeni tanış qız mesaj yazıb.\nCavab ver (istəsən, uydurma yaş).",
+  "learner_action": "Mesajı oxuyur, yaşını yazıb Göndər basır. İstənilən yaş qəbuldur.",
+  "accepted": [
+   "I'm twenty-five.",
+   "I'm 25.",
+   "I'm thirty.",
+   "I'm forty-two.",
+   "I'm twenty-five. And you?",
+   "I'm thirty years old."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "I'm twenty-five. How old are you?"
+  ],
+  "action_result": "Mesaj gedir, qız “😊” ilə cavab verir (mətn, səssiz).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Kartdakı kimi: “mən” + yaş, “var” sözü lazım deyil.",
+   "İlk söz: I'm",
+   "Söz bankı (U2, fərziyyə Q20): I'm / have / years / twenty / five",
+   "Nümunə və səs: I'm twenty-five. (boy səsi mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Kurs yoldaşın mesaj yazıb.\nCavab ver (istəsən, uydurma yaş).",
+   "accepted": [
+    "I'm twenty-five.",
+    "I'm 25.",
+    "I'm thirty.",
+    "I'm forty."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hi! How old are you?"
+   ],
+   "change": "adam (yeni tanış qız → kurs yoldaşı oğlan), mesaj"
+  },
+  "reason": "Köhnə tapşırıq artıq sərbəst yazı idi və mesaj kanalındadır → Yaz, Cavab yaz.",
+  "risk": "“I have 25 years” → Səhv (kind literal), köhnə variantlar saxlanır. Yaş həssas ola bilər: istənilən yaş qəbuldur (pattern)."
+ },
+ {
+  "id": "u2d7b_c09",
+  "goal": "Üz-üzə yaş sualına öz yaşını demək (I'm + yaş).",
+  "screen": "S1",
+  "mode": "S1.ozun",
+  "skill": "speaking",
+  "situation_az": "İdman zalında qeydiyyatdasan, məşqçi sual verir.\nCavab ver (istəsən, uydurma yaş).",
+  "learner_action": "Məşqçinin sualını eşidir, mikrofonla yaşını deyir; istəsə yazaraq cavab verir.",
+  "accepted": [
+   "I'm twenty-five.",
+   "I'm 25.",
+   "I'm thirty.",
+   "I'm forty-two.",
+   "I'm twenty-five. And you?",
+   "I'm thirty years old."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "How old are you?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "OK, thank you!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Məşqçi yaşı qeydiyyat vərəqinə yazır və “OK, thank you!” deyir.",
+  "new_audio": [],
+  "visual": "mövcud: SituationCard, HoldToTalk, VoiceOrb, strangerF avatarı | yeni: yoxdur",
+  "komek": [
+   "İpucu: “mən” + yaş, başqa söz lazım deyil.",
+   "İlk söz: I'm",
+   "Nümunə və səs: I'm twenty-five. (boy səsi mövcud)"
+  ],
+  "review_variant": {
+   "situation_az": "Kursda yeni yoldaş yaşını deyib, səndən soruşur.\nCavab ver (istəsən, uydurma yaş).",
+   "accepted": [
+    "I'm twenty-five.",
+    "I'm 25.",
+    "I'm thirty.",
+    "I'm forty-two.",
+    "I'm thirty. And you?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I'm forty. And you?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam və yer (məşqçi, zal → kurs yoldaşı), sual forması (And you?)"
+  },
+  "written_twin": {
+   "mode": "W1.sesli",
+   "situation_az": "Kurs yoldaşın səsli mesaj göndərib.\nCavab yaz (istəsən, uydurma yaş).",
+   "accepted": [
+    "I'm twenty-five.",
+    "I'm 25.",
+    "I'm thirty.",
+    "I'm forty."
+   ],
+   "shown_english": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I'm thirty. How old are you?",
+     "existing": true
+    }
+   ]
+  },
+  "reason": "Köhnə “Yaşını de” üz-üzə sərbəst cavab idi; istənilən yaş qəbul olunur → Danış, Özün haqqında.",
+  "risk": "Proxy olmadan Yoxlanmadı. fərziyyə Q1 (yazılı əkiz). Yaş həssasdır: uydurma yaş da düzdür."
+ },
+ {
+  "id": "u2d7b_c12",
+  "goal": "“years old” ifadəli tam yaş cümləsini oxuyub anlamaq (thirty ↔ thirteen).",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Zalda ad günü var: üç üzv yaşını vərəqə yazıb.\nHər birinə öz şam rəqəmini ver.",
+  "learner_action": "Üç qeydi oxuyur, şam rəqəmlərini (30, 13, 40, 14) uyğun adamın tortuna sürüşdürür və Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "I'm thirty years old.",
+   "I'm thirteen.",
+   "I'm forty years old."
+  ],
+  "action_result": "Şamlar tortların üstünə düşür və yanır; artıq şam (14) masada qalır.",
+  "new_audio": [],
+  "visual": "mövcud: give lövhəsi, ResultPanel, adsız tanış avatarları | yeni: tort və rəqəm şamları (kodla)",
+  "komek": [
+   "İpucu: “years old” yalnız yaşı bildirir, rəqəmi dəyişmir.",
+   "Hədəfləri azalt: artıq şam (14) götürülür.",
+   "Açar sözün mənası: years old — yaşında."
+  ],
+  "review_variant": {
+   "situation_az": "Kursda ad günü var: üç yoldaş yaşını yazıb.\nHər birinə öz şam rəqəmini ver.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "I'm forty-two years old.",
+    "I'm twenty-four.",
+    "I'm fourteen years old."
+   ],
+   "change": "yer (zal → kurs), fakt (30/13/40 → 42/24/14; artıq şam 41)"
+  },
+  "reason": "Köhnə “Sözü tamamla” 3 variantdan boşluq doldurma idi (qadağandır). “years old” bu dərsdə tanıma üçündür, ona görə oxu ilə yoxlanır: qeydi oxuyub şamı düz adama verirsən.",
+  "risk": "Söz sırası (years old ↔ old years) artıq birbaşa yoxlanmır, yalnız tanıma. Yaşlar adsız tanışlara aiddir (kanon toxunulmur)."
+ },
+ {
+  "id": "u2d7b_c11",
+  "goal": "Qeydiyyat formasında ad, telefon nömrəsi və yaşı yazmaq.",
+  "screen": "W1",
+  "mode": "W1.forma",
+  "skill": "writing",
+  "situation_az": "İdman zalında qeydiyyat.\nVərəqi doldur (istəsən, uydurma məlumat).",
+  "learner_action": "Forma sahələrinin başlıqlarını oxuyur, adını, nömrəsini və yaşını yazıb Göndər basır.",
+  "accepted": [
+   "Ali",
+   "050 321 45 67",
+   "25",
+   "I'm 25."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "First name",
+   "Phone number",
+   "How old are you?"
+  ],
+  "action_result": "Vərəq zalın qeydiyyat qovluğuna düşür, üzvlük kartı çıxır (ad və yaş üstündə).",
+  "new_audio": [],
+  "visual": "mövcud: u2/form-gym səhnəsi, TwoTask formu, ResultPanel | yeni: üzvlük kartı (kodla)",
+  "komek": [
+   "İpucu: Hər sətrin başlığını oxu; yaşı rəqəmlə yaza bilərsən.",
+   "İlk söz: (sahəyə görə) ad / 0 / rəqəm",
+   "Nümunə və səs: Ali · 050 321 45 67 · 25"
+  ],
+  "review_variant": {
+   "situation_az": "Hovuza yazılırsan.\nVərəqi doldur (istəsən, uydurma məlumat).",
+   "accepted": [
+    "Aysel",
+    "050 321 45 67",
+    "25"
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "How old are you?",
+    "First name",
+    "Phone number"
+   ],
+   "change": "yer (zal → hovuz), sahələrin sırası"
+  },
+  "reason": "Köhnə “Formanı doldur” artıq yazı forması idi → Yaz, Forma.",
+  "risk": "Sahələr pattern ilə yoxlanır (köhnə qaydalar). Nümunə və səs pilləsində səs yoxdur (forma)."
+ }
+]

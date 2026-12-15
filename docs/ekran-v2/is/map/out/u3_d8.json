@@ -1,0 +1,616 @@
+[
+ {
+  "id": "u3d8_c03",
+  "goal": "from + ölkə ilə live in + şəhəri eşidib ayırmaq: haradandır və harada yaşayır.",
+  "screen": "L1",
+  "mode": "L1.tap",
+  "skill": "listening",
+  "situation_az": "Ziyafətdə yeni tanış özü haqqında danışır.\nXəritədə onun pasportunu və evini yerinə qoy.",
+  "learner_action": "Səsi dinləyir (təkrar və Yavaş pulsuz), pasport nişanını və ev nişanını bayraqlı xəritədə iki yerə qoyur, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hi! I'm from Georgia, but I live in Baku.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: pasport Gürcüstana, ev Bakıya oturur, transkript açılır. Yerlər tərs qoyulsa → kind hearing (“from — haradan, live in — harada yaşayır”).",
+  "new_audio": [],
+  "visual": "mövcud: CountryMap, ScenePlaceBoard, AudioPanel, SlowButton, ResultPanel | yeni: U3 dil klubu xəritəsi (Bakı, Gürcüstan, Türkiyə, Rusiya bayraq nişanları), pasport və ev nişanı, kodla",
+  "komek": [
+   "İpucu: Pasport “from”dan sonrakı yerə, ev “live in”dən sonrakı yerə gedir.",
+   "Hədəfləri azalt: xəritədə 4 yerdən 2-si qalır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Kafedə yeni tanış özü haqqında danışır.\nXəritədə onun pasportunu və evini yerinə qoy.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "I'm from Germany, but I live here, in Baku.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (ziyafət → kafe), fakt (Gürcüstan → Almaniya)"
+  },
+  "reason": "Köhnə tapşırıq 3 azərbaycanca məna variantından seçim idi. İndi eşidilən iki fakt xəritədə hərəkətlə göstərilir; from ilə live in fərqi qalır, dinləmə qalır.",
+  "risk": "Təsadüfi düz şans 1/12 (2 nişan, 4 yer). Xəritə bayraqları kodla çəkilməlidir (kataloq §8)."
+ },
+ {
+  "id": "u3d8_c04",
+  "goal": "Haradan olduğunu I'm from + ölkə/şəhər ilə demək və sualı And you? ilə qaytarmaq.",
+  "screen": "S1",
+  "mode": "S1.ozun",
+  "skill": "speaking",
+  "situation_az": "Ziyafətdə yeni tanış səninlə tanış olur.\nCavab ver, sonra sualı ona qaytar.",
+  "learner_action": "Tanışın sualını dinləyir, mikrofonla öz ölkəsini və ya şəhərini deyib qısa qarşı sual verir (və ya “Yazaraq cavab ver”).",
+  "accepted": [
+   "I'm from Azerbaijan. And you?",
+   "I'm from Baku. And you?",
+   "I'm from Azerbaijan. Where are you from?",
+   "I'm from Baku. Where are you from?",
+   "I'm from Turkey. And you?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hi! Where are you from?",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "I'm from France.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: tanış cavab verir “I'm from France.”, onun yanında Fransa bayrağı görünür. Yalnız birinci hissə deyilsə → Bir hissə qaldı (sualı qaytar). “I'm Azerbaijan.” → kind preposition; “I from Baku.” → kind be; “I'm from Azerbaijani.” → kind meaning.",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, VoiceOrb, SituationCard, ResultPanel | yeni: “Özünü dinlə” paneli, U3 ziyafət fonu",
+  "komek": [
+   "İpucu: Əvvəl öz yerini de, sonra iki sözlə soruş.",
+   "İlk söz: I'm",
+   "Nümunə və səs: I'm from Azerbaijan. And you? (nümunə ekranda)"
+  ],
+  "review_variant": {
+   "situation_az": "Qatarda yanındakı sərnişin səninlə tanış olur.\nCavab ver, sonra sualı ona qaytar.",
+   "accepted": [
+    "I'm from Azerbaijan. And you?",
+    "I'm from Baku. And you?",
+    "I'm from Azerbaijan. Where are you from?",
+    "I'm from Baku. Where are you from?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Nice to meet you! Where are you from?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "I'm from the UK.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (ziyafət → qatar), adam (tanış → sərnişin), fakt (France → the UK)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Klubun çatında yeni üzv sənə yazır.\nCavab ver və ondan da soruş.",
+   "accepted": [
+    "I'm from Azerbaijan. And you?",
+    "I'm from Baku. And you?",
+    "I'm from Azerbaijan. Where are you from?",
+    "I'm from Baku. Where are you from?"
+   ],
+   "shown_english": [
+    "Hello! Where are you from?"
+   ]
+  },
+  "reason": "Üz-üzə sual var, cavab səslə verilir. Köhnə pattern istənilən ölkəni qəbul edirdi, ona görə Özün haqqında rejimi; iki hissəli cavab saxlanır.",
+  "risk": "Proxy olmadan Yoxlanmadı (fərziyyə Q2); yazılı yol var. Yazılı əkiz fərziyyə Q1. Pattern istənilən ölkəni qəbul edir, millət sözü səhv sayılır."
+ },
+ {
+  "id": "u3d8_c05",
+  "goal": "Şəhər adını hərf-hərf eşidib yazmaq (ay / i hərflərini ayırmaq).",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Gürcüstanlı tanış şəhərini hərf-hərf deyir.\nOnun klub kartına şəhəri yaz.",
+  "learner_action": "Səsi dinləyir, hərf lövhəsində hərflərə ardıcıl toxunur, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "It's T-B-I-L-I-S-I.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: klub kartında şəhər sahəsi dolur, transkript açılır. Səhv hərf → kind hearing, səhv yer işarələnir.",
+  "new_audio": [],
+  "visual": "mövcud: LetterBoard, ProfileCard, AudioPanel, SlowButton, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: “ay” səsi I hərfidir, “i” səsi E hərfidir.",
+   "Hədəfləri azalt: lövhədə artıq hərflər (E, Y) gizlənir.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Türkiyəli tanış şəhərini hərf-hərf deyir.\nOnun klub kartına şəhəri yaz.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "It's I-Z-M-I-R.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam və fakt (Tbilisi → Izmir)"
+  },
+  "reason": "Köhnə “Hərfləri tut” artıq hərəkət idi; Qeyd et rejiminə keçir, real məqsəd (klub kartı) əlavə olunur. Dinləmə qalır.",
+  "risk": "Hərf lövhəsi klaviatura sayılır; qonşu tapşırıqlar klaviatura deyil. Situasiyada ölkə adı (Gürcüstan) cavabı vermir, şəhər adı yazılmır."
+ },
+ {
+  "id": "u3d8_c06",
+  "goal": "Yazılı qısa cümlələrdə she / he / I və millət sözü (German = Almaniya) ilə ölkəni ayırmaq.",
+  "screen": "R1",
+  "mode": "R1.kime",
+  "skill": "reading",
+  "situation_az": "Klub qonaqlar üçün bayraq nişanları hazırlayır.\nÇatdakı mesajları oxu və nişanları sahiblərinə ver.",
+  "learner_action": "Üç qısa mesajı oxuyur (göndərənlər avatarla: İlora, yeni tanış, Lamir), 4 bayraq nişanından üçünü şəkildəki qadın qonağa, kişi qonağa və Lamirə sürüşdürür, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "She's from Iran.",
+   "He's German.",
+   "I live in Baku."
+  ],
+  "action_result": "Düz: nişanlar adamların döşünə taxılır. Almaniya nişanı qadına verilsə → kind pronoun (“he — kişi”); Lamirə başqa bayraq → kind meaning (“I — mesajı yazan”). Gürcüstan nişanı artıq qalır.",
+  "new_audio": [],
+  "visual": "mövcud: PersonDot, ScenePlaceBoard, ResultPanel, ChatThread | yeni: 4 bayraq nişanı (İran, Almaniya, Azərbaycan, Gürcüstan), qadın və kişi qonaq avatarı, kodla",
+  "komek": [
+   "İpucu: Hər mesajda kim haqqında yazıldığına bax: she, he, yoxsa I.",
+   "Hədəfləri azalt: artıq nişan gizlənir.",
+   "Açar sözün mənası: German — alman (millət)."
+  ],
+  "review_variant": {
+   "situation_az": "Video zəngdən sonra dostlar çatda yazır.\nMesajları oxu və bayraq nişanlarını sahiblərinə ver.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "He's from the USA.",
+    "She's French.",
+    "I'm Georgian."
+   ],
+   "change": "yer (ziyafət → video zəng), faktlar və polyarlıq he ↔ she"
+  },
+  "reason": "Köhnə tapşırıq cümlə ilə azərbaycanca mənanı cütləşdirirdi (Duolingo tipi). İndi mesajları oxuyub nişanı düz adama verirsən: he/she, I və millət ↔ ölkə fərqi hərəkətlə yoxlanır. Oxu qalır.",
+  "risk": "Mətndə səs yoxdur (oxu bacarığı). Təsadüfi düz şans 1/24. Review-da “French” D3-də öyrədilib, yoxlayıcıya güvənilir."
+ },
+ {
+  "id": "u3d8_c07",
+  "goal": "Qız haqqında yazılı iki cümlə: She's from + şəhər və She's + millət (she + is).",
+  "screen": "W1",
+  "mode": "W1.sekil",
+  "skill": "writing",
+  "situation_az": "Yeni tanışa rəfiqənin şəklini göndərirsən.\nŞəklin altına onun haqqında iki cümlə yaz: yeri və milləti.",
+  "learner_action": "Şəkildəki bayraq və Bakı nişanına baxır, şəklin altına iki qısa cümlə yazıb Göndər basır.",
+  "accepted": [
+   "She's from Baku. She's Azerbaijani.",
+   "She is from Baku. She is Azerbaijani.",
+   "She's from Baku. She is Azerbaijani.",
+   "She's Azerbaijani. She's from Baku."
+  ],
+  "partner_lines": [],
+  "shown_english": [],
+  "action_result": "Düz: şəkil yazı ilə çatda görünür, tanış 👍 göndərir. “He's from Baku.” → kind pronoun; “She from Baku.” → kind be; yalnız bir cümlə → Bir hissə qaldı (milləti də yaz).",
+  "new_audio": [],
+  "visual": "mövcud: PhotoCard, ChatTimeline, Field, ResultPanel | yeni: rəfiqə şəkli, üstündə Azərbaycan bayrağı və Bakı nişanı (kodla)",
+  "komek": [
+   "İpucu: Qız haqqında yazırsan, iki cümləni də eyni sözlə başla.",
+   "İlk söz: She's",
+   "Nümunə və səs: She's from Baku. She's Azerbaijani."
+  ],
+  "review_variant": {
+   "situation_az": "Yeni tanışa dostunun şəklini göndərirsən.\nŞəklin altına onun haqqında iki cümlə yaz: yeri və milləti.",
+   "accepted": [
+    "He's from Baku. He's Azerbaijani.",
+    "He is from Baku. He is Azerbaijani.",
+    "He's Azerbaijani. He's from Baku."
+   ],
+   "partner_lines": [],
+   "shown_english": [],
+   "change": "adam (qız → oğlan), əvəzlik she → he"
+  },
+  "reason": "Köhnə iki sahəli mesaj tapşırığı yazı idi; Şəkil altı rejimi eyni iki faktı real səbəblə (şəkil göndərmək) istəyir. Faktlar şəkildə ikonla verilir.",
+  "risk": "Situasiya məzmunun mövzusunu deyir (yeri, milləti), cümləni tərcümə etmir. “She's from Azerbaijan.” köhnə qəbulda yox idi; şəkildə Bakı nişanı var, ona görə Bakı gözlənir."
+ },
+ {
+  "id": "u3d8_c08",
+  "goal": "Qız haqqında Where's she from? sualını vermək (she ↔ he ↔ you).",
+  "screen": "S2",
+  "mode": "S2.sec",
+  "skill": "speaking",
+  "situation_az": "Yeni tanış ziyafətə rəfiqəsi ilə gəlib. Qız telefonda danışır.\nQızın bayraq nişanı lazımdır. Tanışdan soruş, sonra nişanı ver.",
+  "learner_action": "Mikrofonla tanışdan qız haqqında soruşur, cavabı dinləyir və 4 bayraq kartından birini qıza verir.",
+  "accepted": [
+   "Where's she from?",
+   "Where is she from?",
+   "Excuse me, where's she from?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "She's from France.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "She's from Germany.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Great!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Sual yazılır, tanış sirr variantından cavab verir (mətn gizli). Düz bayraq qıza taxılır, transkript açılır, tanış: “Great!”. “Where's he from?” → kind pronoun; “Where are you from?” → kind pronoun (qızın özündən yox, onun haqqında).",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, PersonDot, ResultPanel | yeni: gizli kart skeleti, 4 bayraq kartı (Fransa, Almaniya, İran, Türkiyə), telefonda danışan qız avatarı",
+  "komek": [
+   "İpucu: Qız haqqında soruşursan, qızın özündən yox.",
+   "İlk söz: Where's",
+   "Nümunə və səs: Where's she from? (strangerF)"
+  ],
+  "review_variant": {
+   "situation_az": "Video zəngdə tanış ekranda dostunu göstərir. Oğlan danışmır.\nOğlanın bayraq nişanı lazımdır. Tanışdan soruş, sonra nişanı ver.",
+   "accepted": [
+    "Where's he from?",
+    "Where is he from?"
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "He's from Russia.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "He's German.",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Great!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (qız → oğlan), kanal (üz-üzə → video), sirr variantları"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Yeni tanış çatda rəfiqəsi ilə şəklini göndərib.\nQızın haradan olduğunu bilmirsən. Ona yaz.",
+   "accepted": [
+    "Where's she from?",
+    "Where is she from?"
+   ],
+   "shown_english": [
+    "Hi! 😊"
+   ]
+  },
+  "reason": "Köhnə “Sözü tamamla” (3 seçimdən bir boşluq) Duolingo tipidir. Situasiya üz-üzədir və məqsəd sual qurmaqdır, ona görə Soruş və seç: sualı özün verirsən, cavabla bayrağı qıza verirsən.",
+  "risk": "Oxudan danışığa keçir (bölmədə oxu payı azalır). Sirr yalnız adsız tanışda dəyişir (fərziyyə Q8). Yazılı əkiz fərziyyə Q1. Review-da “He's German.” millətdir; Almaniya bayrağı düz sayılır."
+ },
+ {
+  "id": "u3d8_c09",
+  "goal": "Dostu təqdim etmək: He's from + şəhər. He's + millət (he + is, iki cümlə).",
+  "screen": "S1",
+  "mode": "S1.cavab",
+  "skill": "speaking",
+  "situation_az": "Yeni tanış yanındakı dostun haqqında soruşur.\nDostunu iki cümlə ilə təqdim et.",
+  "learner_action": "Dostun kartına (Azərbaycan bayrağı, Bakı nişanı) baxır, tanışın sualını dinləyib mikrofonla iki qısa cümlə deyir.",
+  "accepted": [
+   "He's from Baku. He's Azerbaijani.",
+   "He is from Baku. He is Azerbaijani.",
+   "He's Azerbaijani. He's from Baku."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerM",
+    "text": "Where's he from?",
+    "existing": true
+   },
+   {
+    "role": "strangerM",
+    "text": "Nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: tanış dostuna əl uzadır: “Nice!”. Yalnız bir cümlə → Bir hissə qaldı. “She's from Baku.” → kind pronoun; “He from Baku.” → kind be.",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, VoiceOrb, PhotoCard, ResultPanel | yeni: dost kartı (Azərbaycan bayrağı, Bakı nişanı), “Özünü dinlə” paneli",
+  "komek": [
+   "İpucu: Oğlan haqqında danışırsan; iki qısa cümlə de.",
+   "İlk söz: He's",
+   "Nümunə və səs: He's from Baku. He's Azerbaijani. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Qatarda sərnişin yanındakı rəfiqən haqqında soruşur.\nRəfiqəni iki cümlə ilə təqdim et.",
+   "accepted": [
+    "She's from Baku. She's Azerbaijani.",
+    "She is from Baku. She is Azerbaijani.",
+    "She's Azerbaijani. She's from Baku."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "Where's she from?",
+     "existing": true
+    },
+    {
+     "role": "strangerF",
+     "text": "Really? Nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (oğlan → qız, he → she), yer (ziyafət → qatar)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Yeni tanış çatda sənin şəklinə baxıb dostun haqqında soruşur.\nDostunu iki cümlə ilə təqdim et.",
+   "accepted": [
+    "He's from Baku. He's Azerbaijani.",
+    "He is from Baku. He is Azerbaijani."
+   ],
+   "shown_english": [
+    "Where's he from?"
+   ]
+  },
+  "reason": "Üz-üzə sual, səsli cavab. Köhnə səsli tapşırıq Cavab ver rejiminə olduğu kimi keçir; iki hissəli cavab (Bir hissə qaldı) saxlanır.",
+  "risk": "Proxy olmadan Yoxlanmadı (fərziyyə Q2). Yazılı əkiz fərziyyə Q1. Dost adsızdır, kanon faktı yaratmır."
+ },
+ {
+  "id": "u3d8_c10",
+  "goal": "Telefon nömrəsini rəqəm-rəqəm eşidib yığmaq (oh = sıfır).",
+  "screen": "L1",
+  "mode": "L1.qeyd",
+  "skill": "listening",
+  "situation_az": "Ziyafətin sonunda yeni tanış nömrəsini deyir.\nNömrəni telefonuna yaz.",
+  "learner_action": "Səsi dinləyir, rəqəm klaviaturasında nömrəni yığır, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "It's oh five five, four one eight, two two, seven three.",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: nömrə kontaktlara düşür, transkript açılır. Səhv rəqəm işarələnir → kind hearing.",
+  "new_audio": [],
+  "visual": "mövcud: PhoneKeypad, AudioPanel, SlowButton, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: “oh” sıfır deməkdir.",
+   "Hədəfləri azalt: ilk 3 rəqəm hazır yazılır.",
+   "Mətni göstər: transkript açılır."
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin mətbəxində yeni tanış nömrəsini deyir.\nNömrəni telefonuna yaz.",
+   "accepted": [],
+   "partner_lines": [
+    {
+     "role": "strangerF",
+     "text": "It's zero one two, five six oh, nine nine, one four.",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "yer (ziyafət → hostel), fakt (nömrə)"
+  },
+  "reason": "Köhnə “Nömrəni yığ” artıq hərəkət idi; Qeyd et rejimində real məqsədlə qalır. Dinləmə qalır (U2 spiralı).",
+  "risk": "Rəqəm klaviaturası klaviatura sayılır; qonşular (S1, R1) klaviatura deyil. Hədəfləri azalt burada hazır rəqəm kimi işləyir."
+ },
+ {
+  "id": "u3d8_c11",
+  "goal": "Bəli/xeyr suallarına qısa cavabları (Yes, a little / No, I'm not / Yes, he is) anlamaq, from ilə live fərqini görmək.",
+  "screen": "R1",
+  "mode": "R1.cavabsiz",
+  "skill": "reading",
+  "situation_az": "Klubun tətbiqində üç çat var.\nBirində sualın cavabı hələ yoxdur. O çata toxun.",
+  "learner_action": "Üç çatın son sualını və cavabını oxuyur, sualına cavab verilməyən çata toxunur, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Do you speak Russian? / Yes, a little.",
+   "Are you from Iran? / I live in Paris.",
+   "Is he Turkish? / Yes, he is."
+  ],
+  "action_result": "Düz: ikinci çat narıncı “cavab gözləyir” nişanı alır. Başqa çat seçilsə → kind meaning (“Yes, a little — dil sualına cavabdır”, “Yes, he is — Is he sualına cavabdır”); izah: “live — harada yaşayır, from yox”.",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread, ResultPanel | yeni: 3 çat önizləməsi (avatar, sual, cavab) bir ekranda",
+  "komek": [
+   "İpucu: Hər cavab sualın sözü ilə gəlir: do — do, are — am, is — is.",
+   "Hədəfləri azalt: 3 çatdan biri gizlənir.",
+   "Açar sözün mənası: a little — bir az."
+  ],
+  "review_variant": {
+   "situation_az": "Hostelin çatında üç söhbət var.\nBirində sualın cavabı hələ yoxdur. O söhbətə toxun.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Where do you live? / I'm from Georgia.",
+    "Do you speak German? / No, I don't.",
+    "Is she from France? / No, she isn't."
+   ],
+   "change": "yer (klub → hostel), faktlar, cavabsız sual birinci olur"
+  },
+  "reason": "Köhnə “Cavab cütü” sual-cavab cütləşdirməsi idi. İndi oxuyub uyğun olmayan cavabı tapırsan: köhnə yayındırıcı “I live in Paris.” cavabsız qalan çatın cavabı olur. Oxu qalır.",
+  "risk": "Hər çat 2 qısa sətirdir (cəmi 6 balon); 360×640-da sığmalıdır, maket lazımdır. Təsadüfi düz 1/3."
+ },
+ {
+  "id": "u3d8_c12",
+  "goal": "Where do you live? mesajına I live in + şəhər ilə yazılı cavab vermək.",
+  "screen": "W1",
+  "mode": "W1.cavab",
+  "skill": "writing",
+  "situation_az": "Ziyafətdən sonra yeni tanış sənə yazır.\nOna cavab yaz.",
+  "learner_action": "Mesajı oxuyur və harada yaşadığını yazıb Göndər basır (istənilən şəhər).",
+  "accepted": [
+   "I live in Baku.",
+   "I live in Baku. And you?",
+   "I live in London.",
+   "I live here."
+  ],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! Nice to meet you! Where do you live?"
+  ],
+  "action_result": "Düz: tanış 😊 göndərir. “I live at Baku.” → kind preposition; “I'm live in Baku.” → kind be; “I'm from Baku.” → Situasiyaya uyğun deyil.",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, Field, ResultPanel | yeni: yoxdur",
+  "komek": [
+   "İpucu: Şəhərdən əvvəl kiçik bir söz lazımdır.",
+   "İlk söz: I",
+   "Nümunə və səs: I live in Baku."
+  ],
+  "review_variant": {
+   "situation_az": "Klubun çatında yeni üzv hamıdan soruşur.\nOna cavab yaz.",
+   "accepted": [
+    "I live in Baku.",
+    "I live in Baku. And you?",
+    "I live in London."
+   ],
+   "partner_lines": [],
+   "shown_english": [
+    "Hello! I live in London. Where do you live?"
+   ],
+   "change": "adam (tanış → yeni üzv), mesaj"
+  },
+  "reason": "Mesaj kanalı → yazı. Köhnə “Mesaj yaz” Cavab yaz rejiminə olduğu kimi keçir, istənilən şəhər qəbuldur.",
+  "risk": "Pattern istənilən şəhəri qəbul edir; Azərbaycan şəhəri yalnız Baku nümunədə."
+ },
+ {
+  "id": "u3d8_c13",
+  "goal": "I'm from X, but I live in Y cümləsini öz haqqında demək (but ilə iki fakt, live tələffüzü).",
+  "screen": "S1",
+  "mode": "S1.novbe",
+  "skill": "speaking",
+  "situation_az": "Ziyafətdə qonaqlar növbə ilə özləri haqqında deyir.\nQızı dinlə. İndi növbə sənindir.",
+  "learner_action": "Qızın cümləsini dinləyir, sonra mikrofonla öz haradan olduğunu və harada yaşadığını bir cümlədə deyir (həqiqi və ya uydurma).",
+  "accepted": [
+   "I'm from Baku, but I live in London.",
+   "I'm from Azerbaijan, but I live in Baku.",
+   "I'm from Baku, but I live here.",
+   "I'm from Baku. I live in Baku.",
+   "I'm from Azerbaijan. I live in Baku."
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "I'm from Istanbul, but I live in Baku.",
+    "existing": true
+   },
+   {
+    "role": "strangerF",
+    "text": "Really? Nice!",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Düz: qız gülümsəyir: “Really? Nice!”. Qızın cümləsini olduğu kimi təkrarlamaq (Istanbul) → Situasiyaya uyğun deyil (“öz yerini de”). “I live at Baku.” → kind preposition; “I from Baku.” → kind be.",
+  "new_audio": [],
+  "visual": "mövcud: HoldToTalk, VoiceOrb, SituationCard, ResultPanel | yeni: növbə göstəricisi (qonaq → sən), “Özünü dinlə” paneli",
+  "komek": [
+   "İpucu: İki fakt de: haradansan və harada yaşayırsan.",
+   "İlk söz: I'm",
+   "Nümunə və səs: I'm from Baku, but I live in London. (narrator)"
+  ],
+  "review_variant": {
+   "situation_az": "Dil klubunda kişi qonaq özü haqqında deyir.\nOnu dinlə. İndi növbə sənindir.",
+   "accepted": [
+    "I'm from Azerbaijan, but I live in Baku.",
+    "I'm from Baku, but I live in London.",
+    "I'm from Baku, but I live here.",
+    "I'm from Azerbaijan. I live in Baku."
+   ],
+   "partner_lines": [
+    {
+     "role": "strangerM",
+     "text": "I'm from Germany, but I live here.",
+     "existing": true
+    },
+    {
+     "role": "strangerM",
+     "text": "Oh, nice!",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam (qız → kişi qonaq), fakt (Istanbul → Germany)"
+  },
+  "written_twin": {
+   "mode": "W1.cavab",
+   "situation_az": "Klubun çatında yeni üzv özü haqqında yazır.\nSən də özün haqqında yaz.",
+   "accepted": [
+    "I'm from Azerbaijan, but I live in Baku.",
+    "I'm from Baku, but I live in London.",
+    "I'm from Baku. I live in Baku."
+   ],
+   "shown_english": [
+    "I'm from England, but I live here. And you?"
+   ]
+  },
+  "reason": "Köhnə “Dinlə və təkrarla” izolə təkrardır. Növbə sənindir: başqa adamın cümləsini eşidib öz faktlarınla eyni quruluşu deyirsən (transfer). Tələffüz işi P1-ə keçir.",
+  "risk": "Fərziyyə Q7 (eşidilən cümlə deyilən cümlədən fərqlidir, müstəqil sayılır). Fərziyyə Q1 (yazılı əkiz), Q2 (proxy). Pattern istənilən yeri qəbul etməlidir; Bakıdan başqa Azərbaycan şəhəri nümunədə yoxdur."
+ },
+ {
+  "id": "u3d8_c14",
+  "goal": "Tanışlıq söhbətini (ölkə sualı, cavab, dil sualı, qısa cavab) oxuyub anlamaq: kim haradandır, hansı dildə nə qədər danışır.",
+  "screen": "R1",
+  "mode": "R1.hara",
+  "skill": "reading",
+  "situation_az": "Dil klubunun ziyafəti. İlora yeni qonaqla danışıb.\nSöhbəti oxu və qonağın klub nişanını hazırla.",
+  "learner_action": "Dörd sətirlik söhbəti oxuyur (balonlarda avatar: İlora və qonaq), qonağın nişanına bayraq (4 bayraqdan) və dil stikeri (azərbaycanca: tam / bir az / yox) qoyur, Yoxla basır.",
+  "accepted": [],
+  "partner_lines": [],
+  "shown_english": [
+   "Hi! I'm from Baku. Where are you from?",
+   "I'm from France.",
+   "Really? Do you speak Azerbaijani?",
+   "Yes, a little."
+  ],
+  "action_result": "Düz: nişan qonağın döşünə taxılır (Fransa bayrağı, “azərbaycanca — bir az”). Azərbaycan bayrağı qoyulsa → kind meaning (“Bakı İloranın yeridir”); “tam” stikeri → kind meaning (“a little — bir az”).",
+  "new_audio": [],
+  "visual": "mövcud: ChatThread, ScenePlaceBoard, ResultPanel | yeni: klub nişanı (bayraq yeri + dil stikeri yeri), 3 dil stikeri, 4 bayraq (Fransa, Azərbaycan, Almaniya, Türkiyə), kodla",
+  "komek": [
+   "İpucu: Qonağın öz sətirlərinə bax, İloranın yox.",
+   "Hədəfləri azalt: 4 bayraqdan 2-si qalır.",
+   "Açar sözün mənası: a little — bir az."
+  ],
+  "review_variant": {
+   "situation_az": "Ziyafətdə Lamir ilə İlora başqa bir qonaq haqqında danışır.\nSöhbəti oxu və o qonağın klub nişanını hazırla.",
+   "accepted": [],
+   "partner_lines": [],
+   "shown_english": [
+    "Where's she from?",
+    "She's from Turkey.",
+    "Is she Turkish?",
+    "Yes, she is."
+   ],
+   "change": "adam (qonaq haqqında üçüncü şəxs), fakt (France → Turkey), dil stikeri yerinə millət stikeri"
+  },
+  "reason": "Köhnə “Söhbəti sırala” balon sıralamasıdır (Duolingo tipi). İndi tam söhbəti oxuyub ondan iş görürsən: qonağın nişanını düz faktlarla hazırlayırsan. Oxu qalır, söhbətin məntiqi (kim nə cavab verdi) yoxlanır.",
+  "risk": "Sıra bilgisi artıq yoxlanmır, yerinə söhbətdən fakt çıxarmaq yoxlanır. Mətn 4 sətirdir (limit daxilində). Təsadüfi düz şans 1/12."
+ }
+]
