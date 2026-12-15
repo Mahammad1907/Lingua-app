@@ -1,0 +1,210 @@
+# S3 · Mini dialoq — V3 maket planı (pilot `d4_c12`) · düzəliş raundu
+
+Fayllar: `S3.html` (22 kadr, 1-i interaktiv; cilalama raundu: iki tərəfli səhnə + növbə paneli + çip), PNG-lər: `png/S3/*.png`. Yoxlama: `node check-maket.cjs v3/S3.html v3/png/S3` — 22 kadrın hamısı OK, animasiya keçidi də OK. İnteraktiv kadr Playwright ilə sınanıb: səsli yol, yazılı yol və T10 yolları işləyir, JS xətası yoxdur.
+Tətbiqin koduna toxunulmayıb. **Telefonda yoxlanmayıb**, yalnız brauzerdə 360×640 ölçüsündə baxılıb.
+
+---
+
+## (a) Nə dəyişdi və niyə
+
+**Birinci V3 (rədd edildi):** S3 messencer kimi görünürdü: kontakt başlığı, səs mesajı balonları (dalğa ilə), bənövşəyi çat lenti. Başlıqlar gizlədiləndə W1-dən ayrılmırdı. Üstəlik danışıq tapşırığına “mesaj” kanalının görünüşünü verirdi (AGENTS 6).
+
+**İndiki həll — “üz-üzə söhbət, səhnə əsasdır”:**
+
+| Hissə | İndi | Niyə |
+|---|---|---|
+| Səhnə | Hər vəziyyətdə ekranda qalır. Normal vəziyyətdə hündürlüyü ~310 px, nəticədə 150 px, klaviatura açıq olanda 206 px. Tanış beldən yuxarı görünür. Üz normalda ~90 px, kiçik səhnədə ~60 px. | Kiminlə danışdığın həmişə görünür (brif §4) |
+| Sətirlər | Komiks nitq balonları: tanışın balonunun ucu ağzına, sənin balonunun ucu aşağıya, sənə doğru baxır. Dalğa forması yoxdur. Tanışın balonunda ▶, səs işarələri “)))” və 🐢 var. Mətn bağlıdır (🔒 “mətn sonda açılır”). | Səs mesajı yox, deyilən söz. W1-in səs mesajı forması burada işlənmir. |
+| Növbələr | Aşağıda **növbə zolağı** var: o → sən ǀ ⏰ → sən → o. Hər düyündə nişan: ✓ = düz, boz = yoxlanmadı, sarı halqa = indi. Əvvəlki növbələr yalnız zolaqda qalır. | Çat sıraları yoxdur. “Növbə 1/2, 2/2” zolaqda təbii görünür. |
+| Status | Tanışın ad nişanında görünür: danışır, səni dinləyir, səni gözləyir, yavaş deyir, sağollaşır, söhbət bitdi. Danışanda səhnədə yumşaq sarı işıq yanır. | Danışma, dinləmə və gözləmə ayrılır |
+| Ad | “Kursdan tanış” | Adlar artıq deyilib, “Yeni tanış” situasiyaya zidd idi. Öyrədilmiş ad datada yoxdur (strangerF), uydurmadım. |
+| Mikrofon | **Növbə paneli** (S3-ün özünə məxsus): üstdə növbə zolağı, altda bir sətir — kiçik “Yaz” ikonu (44) · “Sənin növbən / Basılı saxla və danış” + “Növbə 1/2” · kiçik mikrofon (60). Növbə səndə olanda panel bənövşəyi çərçivə ilə “yanır”. Kömək yuxarıda, çipin sağında. | S1-dən fərqlənmək üçün (cilalama raundu): S1-in böyük mərkəzi orbu və Yaz · orb · Kömək sırası S3-də yoxdur |
+| Çip | Ortaq çip “DANIŞ · DİALOQ” solda, Kömək sağda (ortaq yerləşmə). Yekun panel açılanda çip sətri gizlənir ki, tanış səhnədə qalsın (kodda oxşar: `DesignLesson.tsx:1109` panel açılanda SituationCard gizlənir). | Ortaq dil |
+| İki tərəf | Səhnə “iki çəkiliş”dir: solda tanış (adı və statusu başının üstündə), sağda yarımşəffaf “söhbət tərəfi” — rol kartı, nitq balonları və aşağıda “🎙 Sən” nişanı; sənin balonların oradan çıxır. | Söhbətin iki tərəfi bir baxışda görünür |
+| Nəticə | Dialoqun ortasında heç bir tam panel yoxdur. Yekun panel yalnız sonda, bir dəfə açılır, tanış da üstdə qalır. | Bir tapşırıq = bir nəticə |
+
+Başlıq gizlədilmiş test: S1 = bütün ekran bir üz + mərkəzi böyük orb + Yaz/Kömək dairələri. S3 = iki tərəfli səhnə (tanış · balonlar və “Sən”) + aşağıda növbə paneli (düyünlər + kiçik mikrofon). W1 = mesaj lenti və klaviatura.
+
+---
+
+## (b) Pilot tapşırığın situasiyası (`d4_c12`)
+
+Mənbələr: `BUTUN_640_TAPSIRIQ_XERITESI.csv` sətir 37 və `src/data/unit1/lesson4.ts:152`.
+
+- Ekranda 1 sətir var: “Kursda yeni tanışla indicə adlarınızı dediniz.” Bu sətir yalnız başlanğıcda görünür (kadr 1).
+- Rol kartı bütün söhbət boyu qalır: “Əhvalın: 😊” və “Dərsə tələsirsən ⏰”. 2-ci növbədə ⏰ sətri narıncı yanır.
+- Brif nümunəsini (“Yeni biri ilə tanış olursan. Söhbət et və sağollaş.”) götürmədim. Səbəb: adlar artıq deyilib, “sağollaş” isə 2-ci növbənin cavabını əvvəlcədən verir.
+- Qəbul olunan cavablar dəyişmir: “You too! / Nice to meet you too! + I'm fine (thanks) / I'm OK (+ And you?)” və “Bye! / Goodbye! / OK, bye!”. Situasiyada ingiliscə söz yoxdur.
+
+---
+
+## (c) Vəziyyətlər addım-addım
+
+**Əsas yol — Expo Go, səs tanıma yoxdur (ortaq qərar 5)**
+1. Başlanğıc: mikrofon bozdur, altda “Əvvəl dinlə” yazılıb.
+2. Tanış danışır: ağız hərəkət edir, balonda ❚❚ var.
+3. Sən danışırsan: orb böyüyür, nəbz vurur, səhnədə “Danışırsan…” balonu çıxır.
+4. Səs yoxlanmır. Panel açılmır: balonun altında kiçik “yoxlanmadı · davam edir” nişanı çıxır. Söhbət **kanonik yolla** gedir: ⏰ yanır, 2-ci növbə başlayır. Zolaqda 1-ci növbə boz qalır.
+5. “Başa düşmədim”: Expo Go səsli “Sorry?” sözünü tanıya bilmir. Ona görə balonda 🐢 düyməsi var (pulsuz yardım, mexanika §2.2). Tanış sətri 0.75 sürətlə təkrarlayır, heç nə yazılmır.
+6. İkinci növbə: səhnədə kəsik xətli “Sənin növbən” balonu.
+7. Bağlanış: tanış “Bye!” deyib əl yelləyir (bun_talk). Tanışın sətirləri açılır, sənin səsin səs olaraq qalır.
+8. Yekun “Yoxlanmadı”, sonda bir dəfə. Mətn və düymə koddan götürülüb (ortaq qərar 1):
+   - mətn: “Səsin yazıldı, amma bu cihazda yoxlanmadı. Yenidən danışa və ya yoxlanmadan davam edə bilərsən.” (`DesignLesson.tsx:984`)
+   - düymə: “Yoxlanmadı ilə davam et” (`:1279`)
+   - Özünü dinlə: hər növbədə “▶ Sən” və “▶ Nümunə”.
+
+**Yazaraq cavab və nəticələr:** kadr 9 klaviatura, 10 “halını da de” (✓/○ nişanı, panel yox), 11 “Bir də de · bu, məşqdir” (boz nişan, panel yox), 12 Əla, 13 Düzgündür + Köməklə, 14 Bir daha baxaq.
+
+**Yalnız səs tanıma olanda (dev build / proxy, Expo Go-da yoxdur):** kadr 15 “Belə eşitdim” təsdiqi, 16 “And you?” budağı → “OK, thanks!”, 17 səsli “Sorry?”.
+
+**Yekun nəticə (T10-a tabe):**
+1. Bir növbədə ilk cəhd səhvdirsə, ekranda yalnız boz “Bir də de · məşq” nişanı çıxır.
+2. Təkrar cəhd düzdürsə, bütün dialoq **Köməklə** sayılır (“Düzgündür”).
+3. Qırmızı “Bir daha baxaq” yalnız təkrar da səhv olanda çıxır.
+4. Kömək ≥2 (İlk söz, Nümunə) də dialoqu Köməklə edir. İpucu Köməklə saymır.
+5. Hər hansı növbə yoxlanmayıbsa və səhv yoxdursa, nəticə “Yoxlanmadı” olur.
+
+Kadr 14-də nümunə (“Bye!”) göstərilir. Bu, T10-a görə qırmızı paneldən əvvəl həmişə bir məşq cəhdi olduğu üçün mümkündür: ilk səhvdə düz cavab göstərilmir (§3.6).
+
+**Məzmun və kod işi:** mexanika §3.3-ün nəticə birləşdirmə sırası T10-a uyğunlaşdırılmalıdır. İndi §3.3 belə yazır: “ilk yoxlanmış səhv → səhv; Bir də de yalnız məşqdir”. T10 ilə bu ziddiyyət təşkil edir. Ekran T10-a tabedir. Sənəd düzəlişi ayrıca iş kimi `docs/YOXLAMA_VE_ISLER.md`-ə yazılmalıdır.
+
+---
+
+## (d) 23 S3 tapşırığı üçün şablonlar
+
+Saylar `B_vizual_teq.csv`-dən götürülüb:
+- **23 tapşırıq:** `S3.budaq` 16, `S3.baslat` 4, `S3.temir` 3.
+- **Fiqurlar:** glasses 7, bun 5, ilora 5, lamir 3, tessa 3.
+- **Əlavə:** 20 review və 6 pool. Qayda D1: hissədə ≤1 S3.
+
+| Şablon | Nə fərqlidir | Tapşırıqlar | Say |
+|---|---|---|---|
+| A · Görüş (kadr 1–14) | fon + rol kartı (😊, ⏰, bayraq) | d4_c12, d8_c10, u3d2b_c13, u3d4_c07, u3d5b_c08 | 5 |
+| B · Sən başlat (18) | ilk düyün sənindir, fiqur dinləyir; vaxt nişanı yalnız rol kartında, 2-ci növbə ayırıcısı sonra çıxır | d1_c11b, u3d1_c12, u5d4_c10, u5x_c10 | 4 |
+| C · Tez / səs-küy (19) | “çox tez danışır”, səs-küy xətləri, sürətli yellənmə | d7_c13, u1x_c10, u2d1a_c12 | 3 |
+| D · Masa / əşya (20) | real əşya + fakt kartı ikonla | d5_c12, u4d7_c13, u4d8_c12, u5d8_c06, u6d4_c07, u6d5_c12, u6d8_c07, u6x_c09 | 8 |
+| E · Qeydiyyat masası (21) | masada forma vərəqi, sətir dolur (yalnız görünüş) | u2d3c_c11, u2d5_c12, u2d8_c09 | 3 |
+
+- **Video zəng şablonu S3-dən çıxarıldı.** S1_16 ilə eyni idi. Video zəng S1-ə qalır, S3 review-da kanal pilləsi (`ladder.channel`) S1-in zəng şablonunu işlədir.
+- **Yorğunluğu azaltmaq:**
+  - U1-də şablonlar növbələşir: B → A → D → C → A → C.
+  - U6-dakı 4 D-ni fon ayırır: süfrə və kafe.
+  - glasses-li 7 tapşırıqda review adamı dəyişir.
+
+---
+
+## (e) Resurslar, kod, qərarlarla toqquşmalar
+
+### Art (ortaq qərar 3)
+
+`cut/*.webp` tətbiqdə **yoxdur**. Tətbiqdə yalnız `assets/characters/{girl,boy,friend}.webp` var (256×256, `TaskScreens.tsx:26`).
+
+**Pilotun lazım olan faylları:**
+
+| Fayl | Ölçü |
+|---|---|
+| `bun_neutral.webp` | 17 KB |
+| `bun_talk.webp` | 18 KB |
+| `bg_course_morning.webp` | 53 KB |
+| **Cəmi** | **88 KB** |
+
+**Rejim kadrları üçün əlavə fayllar:**
+- lamir_listen 21, lamir_talk 28, lamir_neutral 23
+- tessa_talk 24, tessa_neutral 21
+- glasses_neutral 22
+- bg_cafe_table 49, bg_kitchen_table 41
+- notebook 17
+
+Bunların cəmi ~246 KB-dır. Bütün cut dəsti (56 fayl) ~1.4 MB edir. Hamısı `assets/`-ə əlavə olunmalıdır, bunun üçün sahibin razılığı lazımdır (AGENTS 16).
+
+**HD pozalar.** Fiqurlar səhnədə 330–372 CSS px hündürlükdədir. Mənbə şəkillər isə 395–420 px-dir, ona görə 3x telefonda yumşaq görünəcək. Bu kadrlar başlıqda “HD poz lazımdır” ilə işarələnib.
+- **Pilot üçün:** bun_neutral HD, bun_talk HD (~1100 px hündürlük). 2 fayl, ~150 KB.
+- **Bütün S3 rejimləri üçün:** lamir_listen, lamir_talk, tessa_talk, glasses_neutral HD. Əlavə 4 fayl, ~300 KB.
+- **Cəmi:** 6 HD fayl, ~450 KB.
+- Nəticə kadrlarında (150 px səhnə) mənbə kifayətdir.
+
+**İstəyə bağlı pozalar:**
+- bun_listen, bun_smile, bun_bye: 3 fayl, ~55 KB, HD-də ~200 KB. bun-un dinləmə pozası yoxdur, indi bu vəziyyət yüngül əyilmə ilə göstərilir.
+- glasses_listen, glasses_smile, glasses_bye: eyni ölçüdə.
+
+**Ağız:** bun, ilora, tessa və glasses üçün neutral şəkil üzərində çəkilmiş ağız işlənir (gen-maket MOUTH). Lamir üçün ağız ölçüsü yoxdur, ona görə neutral↔talk pozası dəyişir.
+
+### Yeni kod (Mərhələ 2)
+
+- **Yeni komponentlər:**
+  - `DialogueRunner`: mexanika §3.3, T10 sırası ilə
+  - `DialogueScene`: fiqur, nitq balonları, ad nişanı, rol kartı
+  - `TurnTrack`: növbə zolağı
+  - kiçik nişanlar: `TurnMark`
+- **Yeni paket yoxdur.**
+
+### Klaviatura (ortaq qərar 2)
+
+Bir ortaq qayda təklif edirəm:
+- Səhnə kiçilir və ya kəsilir, mətn isə kiçilmir.
+- Sahə düz klaviaturanın üstündədir.
+- Tanışın son sətri görünür qalır.
+- Böyük düymə əvəzinə sahənin içində ↑ göndər düyməsi olur.
+
+Bu gün kod belə işləyir: `KeyboardAvoidingView` + scroll (`DesignLesson.tsx:~1405`, Android-də `behavior=undefined`, adjustResize-a güvənir). Bu qayda bir dəfə, ortaq yazılmalıdır: Keyboard dinləyiciləri və ya Reanimated `useAnimatedKeyboard` ilə, yeni paket olmadan. **Telefonda yoxlanmalıdır.**
+
+### HoldToTalk variantları (sahib seçir)
+
+| Ekran | Görünüş | Təklif |
+|---|---|---|
+| S1 | Yaz · böyük orb · Kömək, başlıq “Basılı saxla və danış” | **ortaq standart** |
+| S3 | növbə paneli: zolaq + “Sənin növbən” sətri + 60 px mikrofon, Yaz kiçik ikon, Kömək yuxarıda | yalnız S3 (HoldToTalk məntiqi eynidir: basılı saxla, burax, yoxlanmadı yolu) |
+| S2 | nitq balonunun içində 56 px orb | yalnız S2 |
+
+### Toqquşmalar
+
+- **Mexanika §3.3 ↔ T10:** ekran T10-a uyğunlaşdırılıb. Sənəd düzəldilməlidir.
+- **“Yazaraq yoxlat” (Yoxlanmadı panelində):** S3-ün yekun panelindən çıxarıldım. Səbəblər:
+  - panel 360×640-a sığmırdı;
+  - bitmiş dialoqu sonda yazmaq mənasızdır.
+  
+  Dialoq zamanı hər növbədə “Yaz” düyməsi var.
+- **Bağlı ortaq düzəliş — Yoxlanmadı paneli:** mexanika sənədi (§3.1-6) “Davam et” yazır, kod isə “Yoxlanmadı ilə davam et” yazır. Kodun mətnini götürdüm, ortaq qərar 1 belədir. Bu fərq sahibə sual kimi qalır.
+
+### Performans və oflayn
+
+**Zəif Android (DAN-13):**
+- Ekranda 1 fon və 1 fiqur var.
+- Hərəkət yalnız `transform/opacity` ilə gedir.
+- Ağız yalnız səs çalınanda hərəkət edir.
+- Səs işarələri və halqalar yalnız aktiv elementdə işləyir.
+- “Hərəkəti azalt” ayarı açıqdırsa, hamısı dayanır.
+
+**Oflayn:**
+- U1–U4 səsləri tətbiqin içindədir.
+- Art isə əvvəlcə `assets/`-ə əlavə olunmalıdır (yuxarıya bax). Yalnız ondan sonra səhnə internetsiz işləyir.
+- Səs tanıma yoxdursa, əsas yol kadr 4 və 8-dir. Bu yol internetsiz də işləyir.
+
+---
+
+## (f) Özünü qiymətləndirmə və suallar
+
+**Güclü tərəflər:**
+- S3 artıq W1-ə və S1-ə bənzəmir: səhnə, nitq balonları və növbə zolağı onu ayırır.
+- Əsas yol səs tanımasız işləyir.
+- Dialoqun ortasında panel yoxdur.
+- T10 məntiqi interaktiv kadrda da işləyir.
+
+**Zəif tərəflər:**
+- Sağ sütunda yer azdır (~154 px). Uzun ingiliscə sətirlər (məs. “Nice to meet you! How are you?”) 3 sətirə bölünür.
+- 3 növbəli dialoqda (u5d8_c06) zolaqda 7 düyün olacaq. Sığır, amma sıxdır.
+- Böyük fiqurlar HD poza olmadan yumşaq görünəcək.
+- bun-un dinləmə və sağollaşma pozaları yoxdur.
+- Telefonda yoxlanmayıb.
+
+**Data qeydləri:** səs ilə fiqur bəzi tapşırıqlarda uyğun gəlmir. AGENTS 22 ilə yoxlanmalıdır:
+- `u5x_c10`: fiqur İlora, səs strangerF.
+- `u4d8_c12`: fiqur bun, səs `friend`.
+- `u3d5b_c08`: 3 səs, 1 fiqur.
+
+**Sahibə suallar:**
+1. Mexanika §3.3-ün T10-a uyğun yenidən yazılması təsdiqlənirmi? “Sorry?” T10-dakı “təkrar”a daxil deyil (pulsuz yardımdır, nəticə dəyişmir). Belə qəbul edirsinizmi?
+2. Yoxlanmadı panelinin düyməsi “Yoxlanmadı ilə davam et” (kod) olsun, yoxsa “Davam et” (mexanika)? Eyni seçim 6 ekranın hamısına tətbiq olunacaq.
+3. Pilot üçün art `assets/`-ə əlavə olunsunmu? Minimum 88 KB, HD ilə ~240 KB. Bütün S3 rejimləri üçün ~0.7 MB.
+4. Tanışın mətni söhbət bitəndə açılsın (indiki maket), yoxsa hər növbədən sonra?
+5. Qeydiyyat şablonunda forma vərəqi yalnız görünüş olaraq dolsun? Öyrənənin özünün doldurması ikinci bacarıq olardı, ona görə bunu tövsiyə etmirəm.

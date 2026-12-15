@@ -474,6 +474,12 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 3. Sənin qərarını gözləyənlər
 
+### 🆕 15 Dek — V2 maketlər, 2-ci raund (`docs/ekran-v2/vizual/maketler_v3.html`, kod dəyişməyib)
+- 6 ekran yenidən quruldu (S1 üz-üzə, S2 əşyalı mətbəx, S3 iki tərəfli dialoq, L1 masa ətrafı, R1 mantar lövhə, W1 mesajlaşma). 3 qiymətləndirici: ciddi səhv yoxdur, orta ~7.2 (köhnə ~5.6). Telefonda yoxlanmayıb.
+- Şəkillər: `vizual/v3/teqdimat/*.png`. Hər ekranın planı və sualları: `vizual/v3/<EKRAN>_plan.md`.
+- Qərar lazımdır: "Yoxlanmadı" düymə mətni; klaviatura qaydası; ChatGPT şəkillərinin tətbiqə qoyulması (~1.4 MB + HD); W1-də ilk səhvdən sonra məşq; pilotda orta plan; səhv panelində əsas düymə "Yenidən cəhd et" (bütün ekranlar). HD pozalar: `vizual/SEKIL_PROMPTLARI_2_HD.txt`.
+- Növbəti iş (yeni söhbət): `docs/ekran-v2/is/agilli/TAPSIRIQ_2_SAHIB_QERARLARI.md`.
+
 ### 🆕 15 Dek — Ağıllı dərs sistemi (`docs/ekran-v2/AGILLI_DERS_SISTEMI.md`, kod dəyişməyib)
 - 31 sıra qaydası (ekran ritmi, şəkil, bacarıq, çətinlik) + 5 adaptiv qayda. Yeni CI yoxlaması `scripts/check-lesson-rhythm.cjs`: indiki 8 pozuntu qəbul olunub, **yeni pozuntu CI-ı qırmızı edir**.
 - 640 tapşırığa şəkil teqi: səhnə 224, yüngül 362, şəkilsiz 54 (`is/agilli/B_vizual_teq.csv`).
