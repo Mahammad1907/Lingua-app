@@ -1,8 +1,8 @@
 // Bölmə 1 imtahanı on the new screens (exam: true — no Kömək, no hints, no retry round, pass mark 70 %).
 // Rules: docs/BOLME_2_XERITESI.md §0. 14 tasks, new adult situations (course, work, café, street), only Bölmə 1 English.
 // Every lesson is checked at least once:
-//   Dərs 1 salam/sağollaşma — c02, c13b · Dərs 2 adını demək — c03 · Dərs 3 ad sualı, Nice to meet you — c05, c09
-//   Dərs 4 hal — c04, c07 · Dərs 5 təşəkkür, please — c08, c13a · Dərs 6 Excuse me, Sorry — c06, c15
+//   Dərs 1 salam/sağollaşma — c02, c13 · Dərs 2 adını demək — c03 · Dərs 3 ad sualı, Nice to meet you — c05, c09
+//   Dərs 4 hal — c04, c07 · Dərs 5 təşəkkür, please — c08, c13 · Dərs 6 Excuse me, Sorry — c06, c15
 //   Dərs 7 başa düşmürəm, təkrar, yavaş — c10, c12 · Dərs 8 bütöv söhbət — c11, c14
 import type { DesignLesson } from '../designLessonTypes';
 import { ex, exact, goal, insteadOf, other, pick } from './build';
@@ -88,11 +88,11 @@ export const unit1Exam: DesignLesson[] = [{
       ],
     },
     {
-      type: 'write', id: 'u1x_c09', number: 9, title: 'Cümləni qur', why: 'Nice to meet you — “to” da yerindədir.',
-      prompt: 'Yeni həmkar sənə yazır.\nSözlərdən “Tanış olduğuma şadam” qur.', placeholder: 'Sözlərə toxun',
-      chat: { partner: 'Yeni həmkar', from: 'B', lines: [{ from: 'B', text: 'Hello!' }] },
-      tiles: ['meet', 'you', 'Nice', 'your', 'to', 'too', '.'], rule: exact('Nice to meet you.'),
-      variants: [other('Söz sırası və ya bir söz düz deyil.', ex('Nice to meet you.', 'Dörd söz bu sırada gəlir: Nice, to, meet, you.', 'Nice to meet you. — xoş söz; You too. — ona cavab.', 'Nice to meet you! — You too!'))],
+      type: 'write', id: 'u1x_c09', number: 9, title: 'Mesaj yaz', why: 'Özünü təqdim etdin və tanışlığa cavab verdin.',
+      prompt: 'Yeni həmkar sənə yazır.\nOna cavab yaz və özünü təqdim et.', placeholder: 'Mesajını yaz',
+      chat: { partner: 'Yeni həmkar', from: 'other', lines: [{ from: 'other', text: 'Hello! Nice to meet you.' }] },
+      rule: goal(['introduce', 'meet'], ["Hi! I'm [ad]. Nice to meet you too!", 'Hello! My name is [ad]. You too!']),
+      variants: [other('Adını yaz və tanışlığa cavab ver.', ex("Hi! I'm [ad]. Nice to meet you too!", 'İki şey lazımdır: özünü təqdim etmək və “Nice to meet you” sözünə cavab vermək.', "I'm [ad]. — özünü təqdim etmək; You too! — “Nice to meet you” sözünə cavab.", 'Nice to meet you! — You too!'))],
     },
     {
       type: 'voice', id: 'u1x_c10', number: 10, title: 'Danış: kömək istə', why: 'Başa düşmədiyini dedin və təkrar istədin.',
@@ -117,17 +117,10 @@ export const unit1Exam: DesignLesson[] = [{
       ],
     },
     {
-      type: 'two', id: 'u1x_c13', number: 13, title: 'İki mesaj yaz', why: 'Təşəkkür etdin və sağollaşdın.',
-      prompt: 'İşdə həmkarın sənə kömək etdi və evə getdi.\nOna iki mesaj yaz:\n1. Təşəkkür et.\n2. Sağollaş.',
-      thread: { partner: 'Həmkarın', from: 'other', lines: [{ from: 'other', text: '👋' }], pills: ['Bu gün · 18:05', '18:06'], replies: ['😊', '👋'] },
-      fields: [
-        { id: 'u1x_c13a', label: 'Birinci mesaj', placeholder: 'Təşəkkür et', rule: goal(['thanks'], ['Thank you!', 'Thanks!']), purpose: 'təşəkkür etmək', empty: 'Birinci mesajı da yaz.' },
-        { id: 'u1x_c13b', label: 'İkinci mesaj', placeholder: 'Sağollaş', rule: goal(['farewell'], ['Goodbye!', 'Bye!']), purpose: 'sağollaşmaq', empty: 'İkinci mesajı da yaz.' },
-      ],
-      variants: [
-        { field: 'u1x_c13a', match: { other: true }, explain: ex('Thank you!', 'Təşəkkür üçün Thank you! və ya Thanks! yazılır — yazılışı yoxla.', 'Thank you! — təşəkkür; You’re welcome. — ona cavab.', "Thank you! — You're welcome.") },
-        { field: 'u1x_c13b', match: { other: true }, explain: ex('Bye!', 'Həmkarın gedir — sağollaşma üçün Goodbye! və ya Bye! yazılır; yazılışı yoxla.', 'Hello! — gələndə; Goodbye! — gedəndə.', 'Goodbye!') },
-      ],
+      type: 'write', id: 'u1x_c13', number: 13, title: 'Mesaj yaz', why: 'Bir mesajda təşəkkür etdin və sağollaşdın.',
+      prompt: 'İşdə həmkarın sənə kömək etdi və evə getdi.\nOna bir mesaj yaz: həm təşəkkür et, həm sağollaş.', placeholder: 'Mesajını yaz',
+      rule: goal(['thanks', 'farewell'], ['Thank you! Goodbye!', 'Thanks! Bye!']),
+      variants: [other('Mesajda həm təşəkkür, həm sağollaşma olsun.', ex('Thank you! Goodbye!', 'Kömək edən adam gedir: əvvəl təşəkkür edirsən, sonra sağollaşırsan.', 'Thank you! / Thanks! — təşəkkür; Goodbye! / Bye! — sağollaşma.', 'Thanks! Bye!'))],
     },
     {
       type: 'match', mode: 'order', id: 'u1x_c14', number: 14, title: 'Söhbəti sırala', why: 'Salam, təkrar xahişi, sual və cavab düz sıradadır.',
@@ -155,11 +148,11 @@ export const unit1Exam: DesignLesson[] = [{
     done: ['Bölmə 1 imtahanı bitdi', 'Aşağıda hər bacarığın nəticəsi ayrıca göstərilir.'],
     incomplete: 'İmtahan tam bitmədi. Yoxlanmayan tapşırıqlar nəticəyə düşmədi.',
     goals: [
-      { group: 'Salam və sağollaşma', text: 'Salam verib sağollaşa bilirəm.', tasks: ['u1x_c02', 'u1x_c03', 'u1x_c11', 'u1x_c13b'] },
+      { group: 'Salam və sağollaşma', text: 'Salam verib sağollaşa bilirəm.', tasks: ['u1x_c02', 'u1x_c03', 'u1x_c11', 'u1x_c13'] },
       { group: 'Adını demək', text: 'Adımı deyə bilirəm.', tasks: ['u1x_c03', 'u1x_c14'] },
       { group: 'Ad soruşmaq', text: 'Yeni tanışın adını soruşub ona xoş söz deyə bilirəm.', tasks: ['u1x_c05', 'u1x_c09', 'u1x_c14'] },
       { group: 'Hal', text: 'Halımı deyib qarşı tərəfi soruşa bilirəm.', tasks: ['u1x_c04', 'u1x_c07', 'u1x_c11'] },
-      { group: 'Təşəkkür və xahiş', text: 'Təşəkkür edə, təşəkkürə cavab verə və “please” ilə xahiş edə bilirəm.', tasks: ['u1x_c08', 'u1x_c13a', 'u1x_c11', 'u1x_c10'] },
+      { group: 'Təşəkkür və xahiş', text: 'Təşəkkür edə, təşəkkürə cavab verə və “please” ilə xahiş edə bilirəm.', tasks: ['u1x_c08', 'u1x_c13', 'u1x_c11', 'u1x_c10'] },
       { group: 'Excuse me və Sorry', text: 'Diqqət çəkməyi üzrdən ayırıram və üzrə cavab verə bilirəm.', tasks: ['u1x_c06', 'u1x_c15'] },
       { group: 'Kömək istəmək', text: 'Başa düşməyəndə bunu deyib təkrar və yavaş danışmağı istəyə bilirəm.', tasks: ['u1x_c10', 'u1x_c12', 'u1x_c06', 'u1x_c14'] },
     ],

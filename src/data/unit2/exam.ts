@@ -3,7 +3,13 @@
 import type { DesignLesson } from '../designLessonTypes';
 import type { Variant } from '../designLessonTypes';
 import { ex, exact, goal, other, pick } from '../unit1/build';
-import { AGE_MISTAKES, AGE, EMAIL, notices, own, PHONE, PHONE_MISTAKES, resultTexts } from './shared';
+import { AGE_MISTAKES, AGE, AGE_RETURN, EMAIL, NAME, notices, own, PHONE, PHONE_MISTAKES, resultTexts } from './shared';
+
+/** Phone number and e-mail in one message, in either order (exam stage 1, owner 15 Dec 2026). */
+const inner = (p: string) => p.slice(1, -1);
+/** Own age plus a return question; also without “I'm” (“Twenty-five. And you?”), as AGE accepts it. */
+const AGE_ASK_BACK = String.raw`${AGE_RETURN}|(?=[\s\S]*\b(?:and\s+you|how\s+old\s+are\s+you)\s*\??\s*$)${AGE.replace(/\$$/, '')}(?:\s*how\s+old\s+are\s+you\s*\??)?$`;
+const PHONE_EMAIL = String.raw`^(?:(?:hi|hello|ok)[,!.]?\s*)?(?:(?:${inner(PHONE)})[\s,;]*(?:and\s+)?(?:${inner(EMAIL)})|(?:${inner(EMAIL)})[\s,;]*(?:and\s+)?(?:${inner(PHONE)}))$`;
 
 const asWords = (address: string, words: string): Variant => ({
   match: { words: [words] }, short: 'Sözlər yox, işarələr yaz: @ və nöqtə.',
@@ -35,15 +41,19 @@ export const exam: DesignLesson = {
       variants: [...PHONE_MISTAKES, other("It's + nömrə.", ex("It's zero five zero, three two one, four five, six seven.", 'Nömrəni “It’s” ilə başla və rəqəmləri bir-bir de.', "What's your phone number? — It's 050…", "What's your phone number? — It's oh five five…"))],
     },
     {
-      type: 'two', id: 'u2x_c04', number: 4, title: 'Formanı doldur', why: 'Ad və soyad öz yerindədir.', scenes: ['u2/form-course'],
-      prompt: 'Dostunu kursa yazırsan. Pasportunda latın hərfləri ilə belə yazılıb: “HASANOVA NIGAR”.\nFormanı doldur.', form: { title: 'Kurs qeydiyyatı', subtitle: 'Yeni tələbə' },
+      type: 'two', id: 'u2x_c04', number: 4, title: 'Formanı doldur', why: 'Formanı öz məlumatınla doldurdun.', scenes: ['u2/form-library'],
+      prompt: 'Kitabxananın qeydiyyat masasındasan.\nVərəqi öz məlumatınla doldur (istəsən, uydurma).', form: { title: 'Kitabxana', subtitle: 'Yeni oxucu' },
       fields: [
-        { id: 'u2x_c04a', label: 'First name', placeholder: 'Adını yaz', rule: exact('Nigar'), purpose: 'adı yazmaq', empty: 'Adı da yaz.' },
-        { id: 'u2x_c04b', label: 'Last name', placeholder: 'Soyadını yaz', rule: exact('Hasanova'), purpose: 'soyadı yazmaq', empty: 'Soyadı da yaz.' },
+        { id: 'u2x_c04b', label: 'Last name', placeholder: 'Soyadını yaz', rule: own(NAME, 'Hasanova'), purpose: 'soyadını yazmaq', empty: 'Soyadını da yaz.' },
+        { id: 'u2x_c04a', label: 'First name', placeholder: 'Adını yaz', rule: own(NAME, '[ad]'), purpose: 'adını yazmaq', empty: 'Adını da yaz.' },
+        { id: 'u2x_c04c', label: 'Phone number', placeholder: 'Nömrəni yaz', rule: own(PHONE, '050 321 45 67'), purpose: 'nömrəni yazmaq', empty: 'Nömrəni də yaz.' },
+        { id: 'u2x_c04d', label: 'Email', placeholder: 'E-poçtunu yaz', rule: own(EMAIL, 'paris5@mail.com'), purpose: 'e-poçtunu yazmaq', empty: 'E-poçtunu da yaz.' },
       ],
       variants: [
-        { field: 'u2x_c04a', match: { other: true }, explain: ex('Nigar', 'First name — addır: pasportdakı ikinci söz.', 'First name — Nigar; Last name — Hasanova.', 'My first name is Nigar.') },
-        { field: 'u2x_c04b', match: { other: true }, explain: ex('Hasanova', 'Last name — soyaddır: pasportdakı birinci söz.', 'Last name — Hasanova; First name — Nigar.', 'My last name is Hasanova.') },
+        { field: 'u2x_c04b', match: { other: true }, explain: ex('Hasanova', 'Bu sətirdə yalnız soyadın lazımdır.', 'Last name — soyadın; First name — adın.', 'My last name is Hasanova.') },
+        { field: 'u2x_c04a', match: { other: true }, explain: ex('[ad]', 'Bu sətirdə yalnız adın lazımdır.', 'First name — adın; Last name — soyadın.', 'My first name is [ad]') },
+        { field: 'u2x_c04c', match: { other: true }, explain: ex('050 321 45 67', 'Bu sətirdə nömrənin rəqəmləri lazımdır.', 'Phone number — nömrən; Email — e-poçtun.', "It's zero five zero, three two one, four five, six seven.") },
+        { field: 'u2x_c04d', match: { other: true }, explain: ex('paris5@mail.com', 'Ünvanda @ və nöqtə olur, söz yox.', 'at — @; dot — nöqtə.', "It's P-A-R-I-S five at mail dot com.") },
       ],
     },
     {
@@ -89,10 +99,15 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'write', id: 'u2x_c11', number: 11, title: 'Mesaj yaz', why: 'E-poçtunu yazdın.',
-      prompt: 'Yeni iş yoldaşı yazır.\nÖz e-poçtunu yaz (istəsən, uydurma).', placeholder: 'Cavabını yaz',
-      chat: { partner: 'Yeni iş yoldaşı', from: 'G', lines: [{ from: 'G', text: "Hi! What's your email?" }] }, rule: own(EMAIL, "It's paris5@mail.com."),
-      variants: [other('ad@mail.com', ex("It's paris5@mail.com.", 'Yazanda “at” yox, @; “dot” yox, nöqtə yazılır.', 'at — @; dot — nöqtə.', "It's P-A-R-I-S five at mail dot com."))],
+      type: 'write', id: 'u2x_c11', number: 11, title: 'Mesaj yaz', why: 'Nömrəni və e-poçtunu yazdın.',
+      prompt: 'Yeni iş yoldaşı yazır.\nOna cavab yaz (istəsən, uydurma).', placeholder: 'Mesajını yaz',
+      chat: { partner: 'Yeni iş yoldaşı', from: 'other', lines: [{ from: 'other', text: 'Phone number and email, please.' }] },
+      rule: own(PHONE_EMAIL, "It's 050 321 45 67. It's paris5@mail.com."),
+      variants: [
+        { match: { pattern: EMAIL }, short: 'Nömrəni də yaz.', explain: ex("It's 050 321 45 67. It's paris5@mail.com.", 'Səndən iki şey istəyir: nömrə (phone number) və e-poçt (email).', 'Phone number — nömrə; Email — e-poçt.', 'Phone number and email, please.'), kind: 'missing' },
+        { match: { pattern: PHONE }, short: 'E-poçtunu da yaz.', explain: ex("It's 050 321 45 67. It's paris5@mail.com.", 'Səndən iki şey istəyir: nömrə (phone number) və e-poçt (email).', 'Phone number — nömrə; Email — e-poçt.', 'Phone number and email, please.'), kind: 'missing' },
+        other('050 321 45 67 və ad@mail.com', ex("It's 050 321 45 67. It's paris5@mail.com.", 'Nömrəni rəqəmlə yaz; e-poçtda “at” yox, @; “dot” yox, nöqtə yazılır.', 'at — @; dot — nöqtə.', "It's P-A-R-I-S five at mail dot com.")),
+      ],
     },
     {
       type: 'choice', id: 'u2x_c12', number: 12, title: 'Dinlə və seç', why: '“fourteen” — 14, vurğu sonda.',
@@ -104,10 +119,12 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u2x_c13', number: 13, title: 'Yaşını de', why: 'Yaşını dedin.',
-      prompt: 'İdman zalında məşqçi soruşur: “How old are you?”\nYaşını de (istəsən, istənilən yaş).', audio: 'How old are you?', reply: 'OK, thank you!',
-      rule: own(AGE, "I'm twenty-five.", "I'm 25."),
-      variants: [...AGE_MISTAKES, other("I'm + yaş.", ex("I'm twenty-five.", 'Yaş “I’m” ilə deyilir; “years old” istəsən əlavə olunur.', "I'm twenty-five. — düzdür; I'm twenty-five years old. — düzdür.", "How old are you? — I'm thirty."))],
+      type: 'voice', id: 'u2x_c13', number: 13, title: 'Yaşını de, geri soruş', why: 'Yaşını dedin və onun yaşını soruşdun.',
+      prompt: 'İdman zalında məşqçi yaşını soruşur.\nYaşını de (istəsən, istənilən yaş) və onun da yaşını soruş.', audio: 'How old are you?',
+      rule: own(AGE_ASK_BACK, "I'm twenty-five. And you?", "I'm 25. How old are you?"),
+      variants: [...AGE_MISTAKES,
+        { match: { pattern: AGE }, short: 'Onun da yaşını soruş.', explain: ex("I'm twenty-five. And you?", 'Yaşını dedin; indi sualı ona qaytar.', "And you? — bəs sən?; How old are you? — neçə yaşın var?", "I'm thirty. And you?"), kind: 'missing' },
+        other("I'm + yaş. And you?", ex("I'm twenty-five. And you?", 'Yaş “I’m” ilə deyilir, sonra sual qaytarılır: And you?', "I'm twenty-five. — yaşım; And you? — bəs sən?", "I'm twenty-five. And you?"))],
     },
     {
       type: 'match', id: 'u2x_c14', number: 14, title: 'Kim nə dedi?', why: 'Hər sualın mənasını tapdın.',
@@ -138,7 +155,7 @@ export const exam: DesignLesson = {
       { group: 'Telefon', text: 'Öz nömrəni demək və nömrənin yoxlanmasını anlamaq', tasks: ['u2x_c03', 'u2x_c05', 'u2x_c16'] },
       { group: 'Hərflər', text: 'Eşitdiyin şəhər kodunu tanımaq', tasks: ['u2x_c06'] },
       { group: 'Hərf-hərf', text: 'Hərf-hərf deyiləni yazmaq və hərf-hərf soruşmaq', tasks: ['u2x_c07', 'u2x_c08'] },
-      { group: 'Forma', text: 'Formada ad və soyadı yerinə yazmaq, Mr. və Ms.-i işlətmək', tasks: ['u2x_c04', 'u2x_c10', 'u2x_c14'] },
+      { group: 'Forma', text: 'Formanı doldurmaq, ad və soyadı ayırmaq, Mr. və Ms.-i işlətmək', tasks: ['u2x_c04', 'u2x_c10', 'u2x_c14'] },
       { group: 'E-poçt', text: 'E-poçtunu yazmaq və eşitdiyin ünvanı yazmaq', tasks: ['u2x_c11', 'u2x_c15'] },
       { group: 'Yaş', text: 'Yaşını demək', tasks: ['u2x_c13'] },
     ],

@@ -4,13 +4,30 @@ import type { DesignLesson } from '../designLessonTypes';
 import { ex, exact, other, pick } from '../unit1/build';
 import { notices, own, resultTexts, said } from '../unit3/shared';
 import { nameNoIs, nameOrder, noIt, NO_IT_MISTAKES, ownerNotIs, QUESTION_MISTAKES, wrongOwner } from './shared34';
-import { ASK_AGE_MISTAKES, ASK_MISTAKES, HAVE_MISTAKES, haveReply } from './shared56';
+import { AGE_NUMBER, ASK_AGE_MISTAKES, ASK_MISTAKES, HAVE_MISTAKES, haveReply } from './shared56';
 import { anForConsonant, aForVowel, forField, heForShe, noArticle } from './shared78';
 
 /** “Who's this?” / “Who's she?” about a woman. “Who this?” is not accepted. */
 const WHO = String.raw`^(?:excuse me[,.]?\s*)?who(?:'s|’s|\s+is)\s+(?:this|she)\s*\??$`;
 /** Photo caption: “This is my mother.” (also “She's my mother.”). */
 const MY_MOTHER = String.raw`^(?:this\s+is|she(?:'s|’s|\s+is))\s+my\s+mother\s*[.!]?$`;
+
+// Exam stage 1 (owner, 15 Dec 2026): a few sentences about a person, only Bölmə 4 words (name, age, job, family).
+const SEP = String.raw`\s*[.,!]?\s*(?:and\s+|but\s+)?`;
+const FIRST = String.raw`\p{L}[\p{L}'’-]*`;
+const JOB = String.raw`(?:a\s+(?:teacher|student|doctor)|an\s+engineer)`;
+const AGE_OR_JOB = String.raw`(?:${JOB}|${AGE_NUMBER}(?:\s+years\s+old)?)`;
+const KIN1 = '(?:brother|son|daughter|friend|hus(?:band)|wi(?:fe))';
+const KIN = String.raw`${KIN1}(?:\s+and\s+a\s+${KIN1})?`;
+const DONT = String.raw`(?:don['’]?t|do\s+not)`;
+/** One fact about a woman: “Her name is Lina.”, “She's a student.”, “She's twenty.” */
+const SHE_FACT = String.raw`(?:her\s+name\s+is\s+${FIRST}|she(?:'s|’s|\s+is)\s+${AGE_OR_JOB})`;
+/** One more fact about the family. */
+const FAMILY_FACT = String.raw`(?:${SHE_FACT}|his\s+name\s+is\s+${FIRST}|he(?:'s|’s|\s+is)\s+${AGE_OR_JOB}|i\s+have\s+a\s+${KIN}|i\s+${DONT}\s+have\s+a\s+${KIN})`;
+/** “Do you have a sister?” → “Yes, I do. Her name is Lina.” / “No, I don't. I have a brother.” + up to 3 more facts. */
+const SISTER_MORE = String.raw`^(?:yes\s*[,.!]?\s*(?:i\s+do${SEP})?(?:i\s+have\s+a\s+sister${SEP})?${SHE_FACT}|no\s*[,.!]?\s*(?:i\s+${DONT}${SEP})?(?:i\s+${DONT}\s+have\s+a\s+sister${SEP})?(?:i\s+have\s+a\s+${KIN}|i\s+${DONT}\s+have\s+a\s+${KIN}))(?:${SEP}${FAMILY_FACT}){0,3}\s*[.!]?(?:\s*and\s+you\s*\??)?$`;
+/** Photo caption with at least two facts: “This is my mother. Her name is Lala. She's a teacher.” */
+const MOTHER_MORE = String.raw`^(?:this\s+is|she(?:'s|’s|\s+is))\s+my\s+mother(?:\s*,\s*${FIRST})?${SEP}${SHE_FACT}(?:${SEP}${SHE_FACT}){1,2}\s*[.!]?$`;
 
 export const exam: DesignLesson = {
   id: 'a1_en_b4_exam', order: 76, unit: 4, exam: true, title: 'Bölmə 4 imtahanı', section: 'Ailə və insanlar',
@@ -83,13 +100,14 @@ export const exam: DesignLesson = {
       variants: [other('Bir sualın cavabı yerində deyil.', ex("Do you have a son? — No, I don't.; Is she your wife? — Yes, she is.; How old is he? — He's ten.", 'Do ilə suala do ilə, Is she ilə suala she is ilə, yaş sualına yaşla cavab verilir.', "Do you have a son? — No, I don't.; How old is he? — He's ten.", 'Is she your wife? — Yes, she is.'))],
     },
     {
-      type: 'write', id: 'u4x_c09', number: 9, title: 'Cavab yaz', why: 'Do ilə suala do ilə cavab verdin.',
-      prompt: '{F} çatda soruşur.\nDüzünü yaz: bacın var, yoxsa yox? (istəsən, uydurma)', placeholder: 'Cavabını yaz',
+      type: 'write', id: 'u4x_c09', number: 9, title: 'Cavab yaz', why: 'Do ilə suala do ilə cavab verdin və ailən haqqında yazdın.',
+      prompt: '{F} çatda soruşur.\nDüzünü yaz (istəsən, uydurma) və bir cümlə də əlavə et: bacın varsa — onun haqqında, yoxdursa — ailən haqqında.', placeholder: 'Cavabını yaz',
       chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Do you have a sister?' }] },
-      rule: own(haveReply('sister'), 'Yes, I do.', "No, I don't.", 'Yes, I do. I have a sister.'),
+      rule: own(SISTER_MORE, "Yes, I do. Her name is Lina. She's a student.", "No, I don't. I have a brother."),
       variants: [
         ...HAVE_MISTAKES("Yes, I do. / No, I don't."), ...ASK_MISTAKES,
-        other("Yes, I do. / No, I don't.", ex("Yes, I do. / No, I don't.", 'Sual Do ilə başlayıb — cavabda da do gəlir.', "Yes, I do. — var; No, I don't. — yoxdur.", 'Do you have a sister? — Yes, I do.')),
+        { match: { pattern: haveReply('sister') }, short: 'Bir cümlə də əlavə et.', explain: ex("Yes, I do. Her name is Lina. She's a student.", 'Qısa cavab düzdür; indi bacın (və ya ailən) haqqında bir cümlə də yaz: adı, yaşı və ya işi.', "Her name is Lina. — onun adı; She's a student. — işi.", "This is my brother. His name is Elvin."), kind: 'missing' },
+        other("Yes, I do. Her name is Lina.", ex("Yes, I do. Her name is Lina. She's a student.", 'Sual Do ilə başlayıb — cavabda da do gəlir; sonra bacın və ya ailən haqqında bir cümlə.', "Yes, I do. — var; No, I don't. — yoxdur.", "Do you have a sister? — Yes, I do.")),
       ],
     },
     {
@@ -148,9 +166,9 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'write', id: 'u4x_c13', number: 14, title: 'Şəklin altına yaz', why: 'Ananı təqdim etdin: This is my mother.',
-      prompt: 'Ailə şəkillərini {f:dat} göndərirsən. Şəkildə sənin anan var.\nŞəklin altına yaz: “Bu mənim anamdır.”', placeholder: 'Yazını yaz',
-      rule: own(MY_MOTHER, 'This is my mother.'),
+      type: 'write', id: 'u4x_c13', number: 14, title: 'Şəklin altına yaz', why: 'Ananı təqdim etdin və onun haqqında yazdın.',
+      prompt: 'Ailə şəkillərini {f:dat} göndərirsən. Şəkildə sənin anan var.\nŞəklin altına ən azı üç cümlə yaz: o kimdir, sonra adı, yaşı və ya işi (istəsən, uydurma).', placeholder: 'Yazını yaz',
+      rule: own(MOTHER_MORE, "This is my mother. Her name is Lala. She's a teacher.", "This is my mother. She's fifty. She's a doctor."),
       variants: [
         { match: { pattern: String.raw`^this\s+are\b` }, short: 'This ilə are olmur: is gəlir.',
           explain: ex('This is my mother.', 'Azərbaycancada “-dır” sonda gəlir; ingiliscə o, This-dən sonra ayrıca gəlir: is.', 'This is my mother. — düzdür; This are my mother. — olmur.', 'This is my family.') },
@@ -158,7 +176,11 @@ export const exam: DesignLesson = {
           explain: ex('This is my mother.', 'Azərbaycancada “anam” bir sözdür; ingiliscə “mənim” ayrıca gəlir: my.', 'This is my mother. — düzdür; This is mother. — olmur.', 'This is my family.') },
         { match: { pattern: String.raw`\byour\s+mother\b` }, short: 'Öz ananı göstərirsən — my.',
           explain: ex('This is my mother.', 'my — “mənim”, your — “sənin”.', 'This is my mother. — mənim; Is this your mother? — sənin.', 'This is my family.') },
-        other('This is my mother.', ex('This is my mother.', 'Ailə üzvünü This is my və ailə sözü ilə yazırsan.', 'This is my mother. — ana; This is my father. — ata.', 'This is my family.')),
+        { match: { pattern: String.raw`\bhis\s+name\b|^(?:[\s\S]*[.!,]\s*)?he(?:'s|’s|\s+is)\b` }, short: 'Anan qadındır: her / she.',
+          explain: ex("This is my mother. Her name is Lala.", 'Qadın haqqında her (onun) və she (o) deyirik.', 'Her name is Lala. — qadın; His name is Elvin. — kişi.', "She's a teacher."), kind: 'pronoun' },
+        { match: { pattern: String.raw`^(?:this\s+is|she(?:'s|’s|\s+is))\s+my\s+mother\b` }, short: 'Onun haqqında daha çox yaz.',
+          explain: ex("This is my mother. Her name is Lala. She's a teacher.", 'Şəkildəki adamı təqdim etdin; indi ən azı iki cümlə də yaz: adı, yaşı və ya işi.', "Her name is Lala. — adı; She's fifty. — yaşı; She's a teacher. — işi.", "She's fifty."), kind: 'missing' },
+        other("This is my mother. Her name is Lala.", ex("This is my mother. Her name is Lala. She's a teacher.", 'Ailə üzvünü This is my ilə təqdim edirsən, sonra onun haqqında yazırsan.', 'This is my mother. — ana; This is my father. — ata.', 'This is my family.')),
       ],
     },
     {

@@ -68,7 +68,7 @@ module.exports = (rejects, find) => {
   rejects('u2d7b_c13', 'How are you?');
   rejects('u2d7b_c13', 'How old is you?');
   // Dərs 8 və imtahan
-  rejectsField('u2x_c04', 'u2x_c04a', 'Hasanova');
+  rejectsField('u2x_c04', 'u2x_c04d', 'nigar at mail dot com'); rejectsField('u2x_c04', 'u2x_c04a', '050 321 45 67');
   rejects('u2d8_c12', 'paris5 at mail dot com');
   rejects('u2d8_c13', 'I have 25 years. And you?', true);
   rejects('u2d8_c13', "I'm 25.", true);

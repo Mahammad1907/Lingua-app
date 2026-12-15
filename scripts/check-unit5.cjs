@@ -205,4 +205,4 @@ for (const [id, v] of [['u5d1_c09', "It's my phone."], ['u5d1_c09', 'A phone.'],
   ['u5d8_c04', 'Yes, it is.'], ['u5d8_c04', 'Oh, yes, it is! Thank you, Tessa!'], ['u5d8_c07', "I'm in the cafe."], ['u5d8_c07', 'At the cafe.'], ['u5d8_c07', "Hi! I'm at the cafe, Lamir."],
   ['u5d8_c08', 'Tessa, can I have a pen, please?'], ['u5d8_c08', 'Can I have your pen?'], ['u5d8_c10', "No, it isn't. It's black."], ['u5d8_c10', "No, it's not. My bag is black."], ['u5d8_c10', 'No, it is not, my bag is black.'], ['u5d8_c10', 'No, my bag is black.'], ['u5d8_c08', 'Hi! Can I have a pen?'],
   ['u5x_c02', "It's my book."], ['u5x_c02', 'A book.'], ['u5x_c03', "No, it's Ilora's."], ['u5x_c03', "No, it isn't. It's Ilora's notebook."], ['u5x_c05', 'Under the chair.'],
-  ['u5x_c07', "Oh, here they are!"], ['u5x_c09', 'My phone is blue.'], ['u5x_c09', 'Blue.'], ['u5x_c12', "I'm home."], ['u5x_c13', 'Oh, I have your wallet, Lamir!']]) accepts(id, v);
+  ['u5x_c07', "Oh, here they are!"], ['u5x_c09', 'My phone is blue.'], ['u5x_c09', 'Blue.'], ['u5x_c12', "I'm home. It's on the table."], ['u5x_c13', 'Oh, I have your wallet, Lamir!']]) accepts(id, v);

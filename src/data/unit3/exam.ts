@@ -3,7 +3,18 @@
 import type { DesignLesson } from '../designLessonTypes';
 import { ex, exact, other, pick } from '../unit1/build';
 import { NAME } from '../unit2/shared';
-import { FROM, FROM_MISTAKES, LIVE, LIVE_MISTAKES, NATIONALITY_FIELD, notices, own, resultTexts, said, SPEAK, SPEAK_MISTAKES } from './shared';
+import { FROM, FROM_LIVE, FROM_MISTAKES, FROM_RETURN, LIVE, LIVE_MISTAKES, NATIONALITY_FIELD, notices, own, resultTexts, said, SPEAK, SPEAK_MISTAKES } from './shared';
+
+// Exam stage 1 (owner, 15 Dec 2026): two answers in one message, also joined with “and”.
+const inner = (p: string) => p.replace(/^\^/, '').replace(/\$$/, '');
+const FROM_THEN_LIVE = inner(FROM_LIVE.replace(String.raw`(?:but\s+)?`, String.raw`(?:but\s+|and\s+)?`));
+const LIVE_THEN_FROM = String.raw`${inner(LIVE)}\s*[.,]?\s*(?:and\s+|but\s+)?${inner(FROM)}`;
+/** Where from + where you live, in either order, with an optional greeting and “And you?”. */
+const FROM_AND_LIVE = String.raw`^(?:(?:hi|hello)[,!.]?\s*)?(?:${FROM_THEN_LIVE}|${LIVE_THEN_FROM})(?:\s*and\s+you\s*\??)?$`;
+/** Own origin plus a return question; also “I'm from Baku, Azerbaijan. And you?” (FROM with its second place). */
+const FROM_ASK_BACK = String.raw`${FROM_RETURN}|(?=[\s\S]*\band\s+you\s*\??\s*$)${FROM}`;
+/** “Do you speak Turkish?”, with an optional greeting and an optional sentence about own languages before or after. */
+const ASK_TURKISH = String.raw`^(?:(?:hi|hello|excuse\s+me)[,!.]?\s*){0,2}(?:i\s+speak\s+\p{L}+(?:\s+and\s+\p{L}+)?\s*[.!,]?\s*)?do\s+you\s+speak\s+turkish\s*\?*(?:\s*i\s+(?:speak|don['’]?t\s+speak)\s+(?:a\s+little\s+)?\p{L}+\s*[.!]?)?$`;
 
 export const exam: DesignLesson = {
   id: 'a1_en_b3_exam', order: 58, unit: 3, exam: true, title: 'Bölmə 3 imtahanı', section: 'Haradansan',
@@ -18,10 +29,12 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u3x_c02', number: 2, title: 'Haradan olduğunu de', why: 'Haradan olduğunu “I’m from” ilə dedin.',
-      prompt: 'Hava limanında yanındakı sərnişin soruşur: “Where are you from?”\nHaradan olduğunu de.', audio: 'Hi! Where are you from?', reply: 'Nice!',
-      rule: own(FROM, "I'm from Azerbaijan.", "I'm from Baku."),
-      variants: [...FROM_MISTAKES, other("I'm from + ölkə.", ex("I'm from Azerbaijan.", 'Haradan olduğunu “I’m from” ilə deyirsən.', "I'm from Azerbaijan. — haradan; I'm Azerbaijani. — millət.", "Where are you from? — I'm from Baku."))],
+      type: 'voice', id: 'u3x_c02', number: 2, title: 'Haradan olduğunu de', why: 'Haradan olduğunu dedin və onun haradan olduğunu soruşdun.',
+      prompt: 'Hava limanında yanındakı sərnişin səninlə danışır.\nHaradan olduğunu de və onun da haradan olduğunu soruş.', audio: 'Hi! Where are you from?', reply: "I'm from Georgia.",
+      rule: own(FROM_ASK_BACK, "I'm from Azerbaijan. And you?", "I'm from Baku. Where are you from?"),
+      variants: [...FROM_MISTAKES,
+        { match: { pattern: FROM }, short: 'Onun da haradan olduğunu soruş.', explain: ex("I'm from Azerbaijan. And you?", 'Haradan olduğunu dedin; indi sualı ona qaytar.', 'And you? — bəs sən?; Where are you from? — haradansan?', "I'm from Baku. And you?"), kind: 'missing' },
+        other("I'm from + ölkə. And you?", ex("I'm from Azerbaijan. And you?", 'Haradan olduğunu “I’m from” ilə deyirsən, sonra sualı qaytarırsan.', "I'm from Azerbaijan. — haradan; I'm Azerbaijani. — millət.", "Where are you from? — I'm from Azerbaijan. And you?"))],
     },
     {
       type: 'choice', id: 'u3x_c03', number: 3, title: 'Dinlə və seç', why: '“the USA” — ABŞ.',
@@ -85,11 +98,14 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'write', id: 'u3x_c10', number: 10, title: 'Mesaj yaz', why: 'Harada yaşadığını “I live in” ilə yazdın.',
-      prompt: 'Dil klubunun çatında yeni üzv soruşur.\nHarada yaşadığını yaz (istəsən, istənilən şəhər).', placeholder: 'Cavabını yaz',
-      chat: { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: 'Hi! Where do you live?' }] },
-      rule: own(LIVE, 'I live in Baku.'),
-      variants: [...LIVE_MISTAKES, other('I live in + şəhər.', ex('I live in Baku.', 'Harada yaşadığını “I live in” ilə yazırsan.', "I live in Baku. — harada yaşayıram; I'm from Baku. — haradanam.", 'Where do you live? — I live in London.'))],
+      type: 'write', id: 'u3x_c10', number: 10, title: 'Mesaj yaz', why: 'Haradan olduğunu və harada yaşadığını yazdın.',
+      prompt: 'Dil klubunun çatında yeni üzv soruşur.\nOna cavab yaz (istəsən, istənilən ölkə və şəhər).', placeholder: 'Mesajını yaz',
+      chat: { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: 'Where are you from? And where do you live?' }] },
+      rule: own(FROM_AND_LIVE, "I'm from Azerbaijan. I live in Baku.", "I'm from Turkey, but I live in Baku."),
+      variants: [...LIVE_MISTAKES, ...FROM_MISTAKES,
+        { match: { pattern: LIVE }, short: 'Haradan olduğunu da yaz.', explain: ex("I'm from Azerbaijan. I live in Baku.", 'İki sual var: haradansan və harada yaşayırsan.', "I'm from Turkey. — haradanam; I live in Baku. — harada yaşayıram.", "I'm from Turkey, but I live in Baku."), kind: 'missing' },
+        { match: { pattern: FROM }, short: 'Harada yaşadığını da yaz.', explain: ex("I'm from Azerbaijan. I live in Baku.", 'İki sual var: haradansan və harada yaşayırsan.', "I'm from Turkey. — haradanam; I live in Baku. — harada yaşayıram.", "I'm from Turkey, but I live in Baku."), kind: 'missing' },
+        other("I'm from Azerbaijan. I live in Baku.", ex("I'm from Azerbaijan. I live in Baku.", 'Haradan olduğunu “I’m from”, harada yaşadığını “I live in” ilə yazırsan.', "I live in Baku. — harada yaşayıram; I'm from Baku. — haradanam.", 'Where do you live? — I live in London.'))],
     },
     {
       type: 'write', id: 'u3x_c11', number: 11, title: 'Dinlə və yaz', why: 'Yaşadığı şəhər “live in”dən sonra gəlir: Baku.',
@@ -107,12 +123,14 @@ export const exam: DesignLesson = {
       variants: [...SPEAK_MISTAKES, other('I speak + dil.', ex('I speak Azerbaijani and a little English.', 'Danışdığın dilləri “I speak” ilə de; bir neçəsini “and” birləşdirir.', 'I speak Azerbaijani. — bir dil; I speak Azerbaijani and English. — iki dil.', 'Yes, I do. I speak Azerbaijani and a little English.'))],
     },
     {
-      type: 'write', id: 'u3x_c13', number: 13, title: 'Sualı qur', why: 'Danışmaq haqqında sual “Do” ilə başlayır.',
-      prompt: 'Hostelin çatında tanışa yaz: türkcə bilirmi?\nSözlərdən sual qur.', placeholder: 'Sözlərə toxun',
-      tiles: ['Turkish', 'speak', 'Are', 'you', 'Do', 'Turkey', '?'], rule: exact('Do you speak Turkish?'),
+      type: 'write', id: 'u3x_c13', number: 13, title: 'Sual yaz', why: 'Danışmaq haqqında sualı “Do you speak” ilə yazdın.',
+      prompt: 'Hostelin çatında tanışa yaz: türkcə bilirmi?\nSualı özün yaz.', placeholder: 'Sualını yaz',
+      rule: own(ASK_TURKISH, 'Do you speak Turkish?', 'Hi! I speak English. Do you speak Turkish?'),
       variants: [
         { match: { pattern: String.raw`^are\s+you\s+speak` }, short: 'Bu sualda “are” yox, “do” gəlir.', explain: ex('Do you speak Turkish?', 'Danışmaq haqqında sualı “Do” başladır.', 'Do you speak Turkish? — dil; Are you Turkish? — millət.', 'Excuse me, do you speak Turkish?') },
-        other('Sıra: Do you speak Turkish?', ex('Do you speak Turkish?', 'Do, sonra you speak, sonda dilin adı.', 'Do you speak Turkish? — dil; Are you from Turkey? — ölkə.', 'Excuse me, do you speak Turkish?')),
+        { match: { pattern: String.raw`\bspeak\s+turkey\b` }, short: 'Dilin adı: Turkish.', explain: ex('Do you speak Turkish?', 'Turkey — ölkədir; dil — Turkish.', 'Do you speak Turkish? — dil; Are you from Turkey? — ölkə.', 'Do you speak Turkish? — Yes, I do.'), kind: 'meaning' },
+        { match: { pattern: String.raw`^(?:(?:hi|hello)[,!.]?\s*)?you\s+speak\s+turkish` }, short: 'Sual Do ilə başlayır.', explain: ex('Do you speak Turkish?', 'Danışmaq haqqında sualın əvvəlində Do gəlir.', 'Do you speak Turkish? — sual; I speak Turkish. — xəbər.', 'Do you speak Turkish? — Yes, I do.'), kind: 'do' },
+        other('Do you speak Turkish?', ex('Do you speak Turkish?', 'Do, sonra you speak, sonda dilin adı.', 'Do you speak Turkish? — dil; Are you from Turkey? — ölkə.', 'Excuse me, do you speak Turkish?')),
       ],
     },
     {

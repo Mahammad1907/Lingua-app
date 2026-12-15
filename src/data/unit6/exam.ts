@@ -15,6 +15,15 @@ const YES_HUNGRY = String.raw`${LEAD}(?:yes[,!.]?\s*i\s+am(?:[,!.]?\s*${AM}hungr
 const ALL = String.raw`(?:that's|that\s+is)\s+(?:all|it)`;
 const THATS_ALL = String.raw`(?:${LEAD}(?:no[,!.]?\s*(?:thanks|thank\s+you)?[,!.]?\s*)?(?:${ALL}(?:[,!.]?\s*(?:thanks|thank\s+you))?|(?:thanks|thank\s+you)[,!.]?\s*${ALL})${TAIL})|(?:${LEAD}no[,!.]?\s*(?:thanks|thank\s+you)${TAIL})`;
 const FULL = String.raw`${LEAD}(?:(?:(?:it's|it\s+is)\s+(?:really\s+)?delicious)[,!.]?\s*)?(?:(?:no|sorry)[,!.]?\s*)?(?:(?:thanks|thank\s+you)[,!.]?\s*)?${AM}full(?:[,!.]?\s*(?:thanks|thank\s+you))?(?:[,!.]?\s*(?:(?:it's|it\s+is)\s+(?:really\s+)?delicious))?${TAIL}`;
+// Exam stage 1 (owner, 15 Dec 2026): fruit reply, order + reason, food + drink.
+const FRUIT = '(?:apples|oranges|bananas|lemons)';
+const FRUIT_REPLY = String.raw`${LEAD}(?:yes[,!.]?\s*(?:i\s+do[,!.]?\s*)?i\s+(?:really\s+)?like\s+${FRUIT}(?:\s+and\s+${FRUIT})?(?:\s+too)?|no[,!.]?\s*i\s+(?:don't|do\s+not)(?:\s+like\s+oranges)?[,!.]?\s*(?:i\s+(?:don't|do\s+not)\s+like\s+oranges[,!.]?\s*)?(?:but\s+)?i\s+(?:really\s+)?like\s+(?!oranges)${FRUIT}(?:\s+and\s+(?!oranges)${FRUIT})?)(?:[,!.]?\s*(?:and\s+you|do\s+you\s+like\s+${FRUIT})\s*\?*)?${END}`;
+const ORDER = (x: string) => String.raw`(?:(?:can|could)\s+i\s+have\s+(?:a\s+)?${x}(?:[,\s]+please)?|(?:a\s+)?${x}(?:[,\s]+please)?)`;
+const REASON = (x: string, y: string) => String.raw`(?:(?:i'm|i\s+am)\s+(?:(?:really|very)\s+)?hungry|i\s+(?:really\s+)?like\s+${x}(?:e?s)?|i\s+(?:don't|do\s+not)\s+like\s+${y}(?:e?s)?)`;
+const ORDER_REASON1 = (x: string, y: string) => String.raw`(?:${ORDER(x)}\s*[?!.,]*\s*${REASON(x, y)}|${REASON(x, y)}[,!.]?\s*${ORDER(x)})`;
+const ORDER_REASON = String.raw`${LEAD}(?:yes[,!.]?\s*)?(?:${ORDER_REASON1('salad', 'sandwich')}|${ORDER_REASON1('sandwich', 'salad')})(?:[,!.]?\s*(?:thanks|thank\s+you))?${END}`;
+const MY_FAV = (what: string) => String.raw`my\s+${FAV}\s+${what}\s+is\s+(?:a\s+)?\p{L}+(?:\s+\p{L}+){0,2}`;
+const FOOD_DRINK = String.raw`${LEAD}(?:\p{L}+[!.]\s*)?(?:${MY_FAV('food')}\s*[,!.]?\s*(?:and\s+)?${MY_FAV('drink')}|${MY_FAV('drink')}\s*[,!.]?\s*(?:and\s+)?${MY_FAV('food')})(?:[,!.]?\s*(?:and\s+you|(?:what's|what\s+is)\s+your\s+${FAV}\s+(?:food|drink))\s*\?*)?${END}`;
 const MY_FOOD = String.raw`${LEAD}(?:\p{L}+[!.]\s*)?my\s+${FAV}\s+food\s+is\s+(?:a\s+)?\p{L}+(?:\s+\p{L}+){0,2}(?:[,!.]?\s*(?:and\s+you|(?:what's|what\s+is)\s+your\s+${FAV}\s+(?:food|drink))\s*\?*)?${END}`;
 
 const be = (pattern: string, short: string, model: string, reason: string, rule: string, example: string): Variant => v(pattern, short, model, reason, rule, example, 'be');
@@ -92,12 +101,16 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'choice', id: 'u6x_c08', number: 8, title: 'Düz cümləni seç', why: 'Ümumiyyətlə sevəndə cəm: I like apples.',
-      prompt: '{G} soruşur ki, hansı meyvəni sevirsən. Sən almanı sevirsən.\nHansı cümlə düzdür?',
-      options: ['I am like apples.', 'I like apples.', 'I like apple.'], answer: 'I like apples.',
+      type: 'write', id: 'u6x_c08', number: 8, title: 'Mesaj yaz', why: 'Qısa cavab verdin və sevdiyin meyvəni yazdın.',
+      prompt: '{G} çatda soruşur.\nDüzünü yaz və sevdiyin bir meyvəni də yaz.', placeholder: 'Mesajını yaz',
+      chat: { partner: '{G}', from: 'G', lines: [{ from: 'G', text: 'Do you like oranges?' }] },
+      rule: said(FRUIT_REPLY, "No, I don't. I like apples.", "Yes, I do. I like oranges and bananas."),
       variants: [
-        pick('I like apple.', 'Ümumiyyətlə sevəndə cəm: I like apples.', ex('I like apples.', 'Ümumiyyətlə sevdiyin meyvəni cəmdə deyirsən.', 'I like apples. — düzdür; I like apple. — olmur.', 'I like apples.'), 'plural'),
-        pick('I am like apples.', 'like ilə am işlənmir: I like…', ex('I like apples.', 'like özü “sevirəm” deməkdir — qarşısında am olmur.', 'I like apples. — düzdür; I am like apples. — olmur.', 'I like apples.'), 'be'),
+        v(String.raw`\b(?:i'm|i\s+am)\s+(?:not\s+)?like\b`, 'like ilə am işlənmir: I like…', 'I like apples.', 'like özü “sevirəm” deməkdir — qarşısında am olmur.', 'I like apples. — düzdür; I am like apples. — olmur.', 'I like apples.', 'be'),
+        v(String.raw`\blike\s+(?:an?\s+)?(?:apple|orange|banana|lemon)\b(?!s)`, 'Ümumiyyətlə sevəndə cəm: I like apples.', 'I like apples.', 'Ümumiyyətlə sevdiyin meyvəni cəmdə deyirsən.', 'I like apples. — düzdür; I like apple. — olmur.', 'I like apples.', 'plural'),
+        v(String.raw`^\W*no\b[\s\S]*\bi\s+(?:really\s+)?like\s+oranges\b|^\W*yes\b[\s\S]*\bi\s+(?:don't|do\s+not)\s+like\s+oranges\b`, 'Cavabın bir-birinə zidd olmasın.', "No, I don't. I like apples.", 'Əvvəl “Yes” / “No” dedin, sonra əksini yazdın.', "Yes, I do. — sevirəm; No, I don't. — sevmirəm.", "Do you like oranges? — Yes, I do. I like oranges.", 'meaning'),
+        v(String.raw`^\W*(?:yes[,!.]?\s*i\s+do|no[,!.]?\s*i\s+(?:don't|do\s+not))\s*[.!]*$`, 'Sevdiyin bir meyvəni də yaz.', "No, I don't. I like apples.", 'Qısa cavab düzdür; indi sevdiyin meyvəni də yaz: I like apples.', 'I like apples. — almanı sevirəm.', "Yes, I do. I like apples.", 'missing'),
+        other("No, I don't. I like apples.", ex("No, I don't. I like apples.", 'Do ilə suala do ilə cavab verirsən, sonra I like + meyvə (cəm).', "Yes, I do. — sevirəm; No, I don't. — sevmirəm.", "I like apples. I like bananas. I don't like lemons.")),
       ],
     },
     {
@@ -121,15 +134,17 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'write', id: 'u6x_c11', number: 11, title: 'Mesaj yaz', why: 'Nəzakətlə istədin: Can I have a salad, please?',
-      prompt: '{F} kafedədir, sənə də yemək alacaq. O sənə yazır. Sən bir salat istəyirsən.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
+      type: 'write', id: 'u6x_c11', number: 11, title: 'Mesaj yaz', why: 'Nəzakətlə istədin və səbəbini dedin.',
+      prompt: '{F} kafedədir, sənə də yemək alacaq. O sənə yazır.\nNə istədiyini nəzakətlə yaz və səbəbini də yaz.', placeholder: 'Mesajını yaz',
       chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "I'm at the cafe! Sandwich or salad? 😊" }], reply: 'Sure! 😊' },
-      tiles: ['Can', 'I', 'have', 'a', 'salad,', 'please', '?', 'an', 'am'], rule: said(String.raw`${LEAD}(?:yes[,!.]?\s*)?(?:(?:can|could)\s+i\s+have\s+(?:a\s+)?salad(?:[,\s]+please)?|(?:a\s+)?salad(?:[,\s]+please)?)${END}`, 'Can I have a salad, please?'),
+      rule: said(ORDER_REASON, "Can I have a salad, please? I'm hungry.", "A sandwich, please! I don't like salad."),
       variants: [
         v(String.raw`\bcan\s+i\s+(?:a|an)\s+`, 'have lazımdır: Can I have…?', 'Can I have a salad, please?', 'İstəyəndə Can I have…? deyirsən — have buraxılmır.', 'Can I have a salad, please? — düzdür; Can I a salad? — olmur.', 'Can I have a salad, please?', 'missing'),
-        v(String.raw`\ban\s+salad\b`, 's samit səsdir: a salad.', 'Can I have a salad, please?', 'an sait səsdən əvvəl gəlir: an apple, an orange.', 'a salad — düzdür; an salad — olmur.', 'Can I have a salad, please?', 'article'),
+        v(String.raw`\ban\s+(?:salad|sandwich)\b`, 's samit səsdir: a salad.', 'Can I have a salad, please?', 'an sait səsdən əvvəl gəlir: an apple, an orange.', 'a salad — düzdür; an salad — olmur.', 'Can I have a salad, please?', 'article'),
         v(String.raw`\b(?:can\s+i\s+am|i\s+am\s+have)\b`, 'am lazım deyil: Can I have…?', 'Can I have a salad, please?', 'İstəyəndə: Can I have…, please?', 'Can I have a salad, please? — düzdür.', 'Can I have a salad, please?', 'be'),
-        other('Can I have a salad, please?', ex('Can I have a salad, please?', 'İstəyəndə Can I have…, please? yazırsan.', 'Can I have a salad, please? — salat ala bilərəm?', 'Can I have a salad, please?')),
+        v(String.raw`\b(salad|sandwich)\b[\s\S]*\bi\s+(?:don't|do\s+not)\s+like\s+\1`, 'İstədiyini sevmədiyini yazdın.', "A sandwich, please! I don't like salad.", 'Səbəb istədiyinə uyğun olmalıdır.', "A sandwich, please. I don't like salad. — uyğundur.", 'Can I have a salad, please?', 'meaning'),
+        v(String.raw`${LEAD}(?:yes[,!.]?\s*)?(?:${ORDER('salad')}|${ORDER('sandwich')})\s*[?!.]*${END}`, 'Səbəbini də yaz.', "Can I have a salad, please? I'm hungry.", 'İstədiyini yazdın; indi niyə istədiyini də yaz.', "I'm hungry. — acam; I don't like salad. — salatı sevmirəm.", "I'm hungry.", 'missing'),
+        other("Can I have a salad, please? I'm hungry.", ex("Can I have a salad, please? I'm hungry.", 'İstəyəndə Can I have…, please? yazırsan, sonra səbəbini.', 'Can I have a salad, please? — salat ala bilərəm?', 'Can I have a sandwich, please?')),
       ],
     },
     {
@@ -154,16 +169,17 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'write', id: 'u6x_c14', number: 14, title: 'Mesaj yaz', why: 'Ən sevdiyin yeməyi yazdın.',
-      prompt: 'Gecə {F} sənə yazır. Ən sevdiyin yemək hansıdır?\nÖz cavabını tam cümlə ilə yaz.', placeholder: 'Mesajını yaz',
-      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "What's your favorite food? 😊" }], reply: 'Oh, nice! 😋' },
-      rule: said(MY_FOOD, 'My favorite food is pizza.', 'My favorite food is cake.'),
+      type: 'write', id: 'u6x_c14', number: 14, title: 'Mesaj yaz', why: 'Ən sevdiyin yeməyi və içkini yazdın.',
+      prompt: 'Gecə {F} sənə yazır.\nHər iki sualına öz cavabını tam cümlə ilə yaz.', placeholder: 'Mesajını yaz',
+      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "What's your favorite food? 😊" }, { from: 'F', text: "What's your favorite drink? 😊" }], reply: 'Oh, nice! 😋' },
+      rule: said(FOOD_DRINK, 'My favorite food is pizza. My favorite drink is tea.', 'My favorite drink is juice. My favorite food is cake.'),
       variants: [
-        be(String.raw`\bmy\s+${FAV}\s+food\s+(?!is\b)\p{L}`, 'is lazımdır: My favorite food is…', 'My favorite food is pizza.', 'Azərbaycanca “-dır” şəkilçisidir; ingiliscə is ayrı söz kimi gəlir.', 'My favorite food is pizza. — düzdür; My favorite food pizza. — olmur.', "What's your favorite food? — My favorite food is pizza."),
+        be(String.raw`\bmy\s+${FAV}\s+(?:food|drink)\s+(?!is\b)\p{L}`, 'is lazımdır: My favorite food is…', 'My favorite food is pizza.', 'Azərbaycanca “-dır” şəkilçisidir; ingiliscə is ayrı söz kimi gəlir.', 'My favorite food is pizza. — düzdür; My favorite food pizza. — olmur.', "What's your favorite food? — My favorite food is pizza."),
         v(String.raw`\b(?:my\s+the|the\s+my)\s+${FAV}\b`, 'my ilə the birlikdə gəlmir: My favorite…', 'My favorite food is pizza.', 'my özü “mənim” deməkdir; the lazım deyil.', 'My favorite food is pizza. — düzdür; My the favorite… — olmur.', "What's your favorite food? — My favorite food is pizza.", 'article'),
-        v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:i\s+)?${FAV}\s+food\b`, 'my lazımdır: My favorite…', 'My favorite food is pizza.', '“Ən sevdiyim” — mənim: my.', 'My favorite food is pizza. — düzdür.', "What's your favorite food? — My favorite food is pizza.", 'possessive'),
-        v(String.raw`\bmy\s+${FAV}\s+drink\b`, 'Sual yemək haqqındadır: food.', 'My favorite food is pizza.', 'food — yemək; drink — içki.', 'My favorite food is pizza.', "What's your favorite food? — My favorite food is pizza.", 'meaning'),
-        other('My favorite food is pizza.', ex('My favorite food is pizza.', 'My favorite + food + is + ad.', 'My favorite food is pizza. — ən sevdiyim yemək pizzadır.', "What's your favorite food? — My favorite food is pizza.")),
+        v(String.raw`^(?:(?!my\b)\p{L}+[,!.]?\s+)?(?:i\s+)?${FAV}\s+(?:food|drink)\b`, 'my lazımdır: My favorite…', 'My favorite food is pizza.', '“Ən sevdiyim” — mənim: my.', 'My favorite food is pizza. — düzdür.', "What's your favorite food? — My favorite food is pizza.", 'possessive'),
+        v(MY_FOOD, 'İçkini də yaz.', 'My favorite food is pizza. My favorite drink is tea.', 'İki sual var: yemək (food) və içki (drink).', 'food — yemək; drink — içki.', "What's your favorite drink? — My favorite drink is tea.", 'missing'),
+        v(String.raw`${LEAD}(?:\p{L}+[!.]\s*)?${MY_FAV('drink')}${END}`, 'Yeməyi də yaz.', 'My favorite food is pizza. My favorite drink is tea.', 'İki sual var: yemək (food) və içki (drink).', 'food — yemək; drink — içki.', "What's your favorite food? — My favorite food is pizza.", 'missing'),
+        other('My favorite food is pizza. My favorite drink is tea.', ex('My favorite food is pizza. My favorite drink is tea.', 'My favorite + food / drink + is + ad.', 'My favorite food is pizza. — ən sevdiyim yemək pizzadır.', "What's your favorite food? — My favorite food is pizza.")),
       ],
     },
     {

@@ -10,6 +10,9 @@ const LEAD = String.raw`^(?:(?:hi|hello|oh|sorry|ok(?:ay)?|look|yes|${NAMES})[,!
 const TAIL = String.raw`(?:[,\s]+${NAMES})?\s*[.!]*$`;
 /** Without yes: for answers about a place (“Yes, I'm at home.” is not an answer to “Where are you?”). */
 const LEAD_PLACE = String.raw`^(?:(?:hi|hello|oh|sorry|ok(?:ay)?|look|${NAMES})[,!.]?\s*){0,2}`;
+// Exam stage 1 (owner, 15 Dec 2026): where you are + where his phone is, in one message, in either order.
+const AT_HOME = String.raw`(?:(?:i'm|i\s+am)\s+(?:at\s+)?home|at\s+home)`;
+const PHONE_AT = String.raw`(?:(?:it's|it\s+is|your\s+phone\s+is)\s+(?:(?:on|in|under)\s+(?:the|my|your)\s+\p{L}+|here|at\s+home)|i\s+have\s+your\s+phone|here\s+it\s+is)`;
 
 /** Small shared mistakes: “What this”, “It's book”, “They is”… — each with its own explanation. */
 const v = (pattern: string, short: string, model: string, reason: string, rule: string, example: string, kind: Variant['kind']): Variant =>
@@ -139,21 +142,24 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'write', id: 'u5x_c12', number: 12, title: 'Mesaj yaz', why: 'Evdə olduğunu yazdın: I’m at home.',
-      prompt: 'Axşamdır, sən evdəsən. {B} işdən sənə yazır.\nCavab ver: evdəsən.', placeholder: 'Mesajını yaz',
-      chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: "Hi! I'm at work. Where are you?" }], reply: 'OK!' },
-      rule: said(String.raw`${LEAD_PLACE}(?:(?:i'm|i\s+am)\s+(?:at\s+)?home|at\s+home)${TAIL}`, "I'm at home.", "I'm home."),
+      type: 'write', id: 'u5x_c12', number: 12, title: 'Mesaj yaz', why: 'Harada olduğunu və telefonun yerini yazdın.',
+      prompt: 'Axşamdır, sən evdəsən. {B} telefonunu sizdə unudub.\nİki sualına da cavab yaz (telefonun yerini özün seç).', placeholder: 'Mesajını yaz',
+      chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: "Hi! I'm at work. Where are you?" }, { from: 'B', text: "Where's my phone?" }], reply: 'OK!' },
+      rule: said(String.raw`${LEAD_PLACE}(?:${AT_HOME}[,!.]?\s*(?:and\s+)?${PHONE_AT}|${PHONE_AT}[,!.]?\s*(?:and\s+)?${AT_HOME})${TAIL}`, "I'm at home. It's on the table.", "I'm at home. Your phone is here."),
       variants: [
         v(String.raw`\b(?:at|in)\s+(?:the\s+)?(?:work|caf[eé])\b`, 'Sən evdəsən: at home.', "I'm at home.", 'Sən işdə və ya kafedə deyilsən — evdəsən.', "I'm at home. — evdə; I'm at work. — işdə.", "Where are you? — I'm at home.", 'situation'),
         v(String.raw`\bin\s+(?:the\s+)?home\b`, 'Evdə — at: at home.', "I'm at home.", 'Azərbaycancada “-də” şəkilçisi var; ingiliscə at gəlir.', "I'm at home. — düzdür; I'm in home. — olmur.", "Where are you? — I'm at home.", 'preposition'),
         v(String.raw`\bat\s+the\s+home\b`, 'home-dan əvvəl the yoxdur: at home.', "I'm at home.", 'at home, at work — the olmadan.', "I'm at home. — düzdür; I'm at the home. — olmur.", "Where are you? — I'm at home.", 'article'),
         v(String.raw`^(?:\p{L}+[,!.]?\s+){0,2}i\s+at\b`, 'am lazımdır: I’m at home.', "I'm at home.", 'I-dən sonra am gəlir: I’m.', "I'm at home. — düzdür; I at home. — olmur.", "Where are you? — I'm at home.", 'be'),
-        other("I'm at home.", ex("I'm at home.", 'Evdə olduğunu I’m at home. ilə yazırsan.', "I'm at home. — evdəyəm.", "Where are you? — I'm at home.")),
+        v(String.raw`\b(?:on|in|under)\s+(?!the\b|my\b|your\b)\p{L}+`, 'Yerdən əvvəl the: on the table.', "I'm at home. It's on the table.", 'on, in, under-dən sonra the gəlir.', "It's on the table. — düzdür; It's on table. — olmur.", "Where's my phone? — It's on the table.", 'article'),
+        v(String.raw`${LEAD_PLACE}(?:yes[,!.]?\s*)?${AT_HOME}${TAIL}`, 'Telefonun yerini də yaz.', "I'm at home. It's on the table.", 'İki sual var: harada olduğun və telefonun harada olduğu.', "I'm at home. — mən; It's on the table. — telefon.", "Where's my phone? — It's on the table.", 'missing'),
+        v(String.raw`${LEAD_PLACE}${PHONE_AT}${TAIL}`, 'Harada olduğunu da yaz.', "I'm at home. It's on the table.", 'İki sual var: harada olduğun və telefonun harada olduğu.', "I'm at home. — mən; It's on the table. — telefon.", "Where are you? — I'm at home.", 'missing'),
+        other("I'm at home. It's on the table.", ex("I'm at home. It's on the table.", 'Evdə olduğunu I’m at home., telefonun yerini It’s on the table. kimi yazırsan (on, in, under).', "I'm at home. — evdəyəm; It's on the table. — stolun üstündədir.", "Where are you? — I'm at home.")),
       ],
     },
     {
       type: 'voice', id: 'u5x_c13', speaker: 'B', number: 13, title: 'Telefonda cavab', why: 'Pul kisəsinin səndə olduğunu dedin: I have your wallet!',
-      prompt: '{B} sənə zəng edir, pul kisəsini axtarır. Pul kisəsini kafedə sən tapmısan — indi səndədir.\nCavab ver.', audio: "Where's my wallet?", reply: 'Oh, thanks!',
+      prompt: 'Ertəsi gün {B} sənə zəng edir, pul kisəsini axtarır. Pul kisəsini kafedə sən tapmısan — indi səndədir.\nCavab ver.', audio: "Where's my wallet?", reply: 'Oh, thanks!',
       rule: said(String.raw`${LEAD}i\s+have\s+your\s+wallet${TAIL}`, 'I have your wallet!'),
       variants: [
         v(String.raw`\bhave\s+you\s+wallet\b`, '“Sənin” — your: I have your wallet!', 'I have your wallet!', 'you — “sən”, your — “sənin”.', 'I have your wallet! — düzdür; I have you wallet. — olmur.', "Where's my wallet? — I have your wallet!", 'possessive'),

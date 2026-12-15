@@ -2,7 +2,7 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **15 dekabr 2026 (ağıllı dərs sistemi + ritm yoxlaması)**.
+Son yenilənmə: **15 dekabr 2026 (Tapşırıq 2 icrası: sıra xəritəsi, Tessa U1–U3, imtahan mərhələ 1)**.
 
 > **⚠ İKİ SÖHBƏT EYNİ VAXTDA İŞLƏYİR (15 Dek 2026, sahib)**
 > - **Səs söhbəti** (Claude, branch `claude/gifted-thompson-fr83ar`) bu işləri görür. Sahib dedi: “əvvəl kod düzəlişi et, sonra səsləri yaz”.
@@ -22,6 +22,17 @@ Son yenilənmə: **15 dekabr 2026 (ağıllı dərs sistemi + ritm yoxlaması)**.
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 🆕 15 dekabr — Tapşırıq 2 icrası (hesabat: `docs/ekran-v2/is/agilli/tapsiriq2/ICRA_HESABATI.md`)
+- [ ] **Sıra xəritəsi:** 4 dərsi açın: U2 D1, U3 D3a, U5 D3, U5 imtahanı. Tapşırıq nömrələri 1, 2, 3… ardıcıl getməlidir. Köçürülən tapşırıq düz yerdə olmalıdır (`src/data/lessonOrderMap.json`).
+- [ ] **Yarımçıq dərs:** dərsi yarıda bağlayın, yenidən açın. Dərs normal açılmalıdır, irəliləmə və XP itməməlidir.
+- [ ] **Tessa yoxdur (U1–U3):** "Kim nə dedi?" ekranlarında 3-cü adam neytral avatarla görünür (Tessanın şəkli yox). Səs adsız qadının səsidir.
+  - Baxın: d3_c13 "You too.", d5_c06 "Please.", u2d1a_c08 "Zero, please.", u2d4_c16 "double L".
+  - 10 yeni səsə qulaq asın. Biri əvvəl sakit idi: "Thanks! — You're welcome." (u2d2_c10).
+- [ ] **İmtahan mərhələ 1:** U1–U6 imtahanlarında dəyişən 14 tapşırıq.
+  - Ekrana sığırmı: 4 sahəli forma u2x_c04, iki sətirli çat u5x_c12 və u6x_c14.
+  - Uzun cavabla klaviatura ekranı örtürmü?
+  - Natamam cavab yazın, məs. u2x_c11-də yalnız e-poçt. "Nömrəni də yaz." görünməlidir.
 
 ### 🆕 15 dekabr — Tətbiqdə 3D şəkil qalmadı (sahibin qərarı)
 - [ ] **Bili maskotu:** Ana ekranın başlığında, dərs sonunda (complete), məşqdə (practice), qısa sessiyada və səsli söhbətin başlığında 2D Bili görünməlidir. Tülkü və ya 3D baş olmamalıdır.
@@ -474,6 +485,17 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 
 ## 3. Sənin qərarını gözləyənlər
 
+### 🆕 15 Dek — 6 Tessa sətri üçün 6 yeni səs (icazə lazımdır)
+- 10 səs yazıldı. Review və pool-da daha 6 sətir tapıldı, onlar hələ Tessanın səsindədir:
+  - u2d1a_c08 review: "Two, please. Thank you!"
+  - u2d3b_c12: "B, M…"
+  - b2_d8_p1 review: "What's your first name?"
+  - b3_d5_p3: "He's from Iran."
+  - b3_d6_p2: "I'm from Turkey, but I live in Baku."
+  - b3_d7_p3 review: "Really?"
+- Hər biri ≈15–25 KB-dır, 6-sı birlikdə ≈120 KB.
+- İcazə versəniz: `from: 'F'` → `'other'`, səslər yazılır və bu iş bitir.
+
 ### 🆕 15 Dek — V2 maketlər, 2-ci raund (`docs/ekran-v2/vizual/maketler_v3.html`, kod dəyişməyib)
 - 6 ekran yenidən quruldu (S1 üz-üzə, S2 əşyalı mətbəx, S3 iki tərəfli dialoq, L1 masa ətrafı, R1 mantar lövhə, W1 mesajlaşma). 3 qiymətləndirici: ciddi səhv yoxdur, orta ~7.2 (köhnə ~5.6). Telefonda yoxlanmayıb.
 - Şəkillər: `vizual/v3/teqdimat/*.png`. Hər ekranın planı və sualları: `vizual/v3/<EKRAN>_plan.md`.
@@ -552,6 +574,14 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ---
 
 ## 5. Bitənlər (son)
+
+- [x] **15 dekabr.** Tapşırıq 2 icrası. Hesabat: `docs/ekran-v2/is/agilli/tapsiriq2/ICRA_HESABATI.md`.
+  - Sıra xəritəsi işə salındı: must pozuntusu 8 → 0, xəbərdarlıq 136 → 128.
+  - 4 vizual teq dəyişdi.
+  - U1–U3-də Tessa adsız qadınla əvəzləndi, 10 yeni strangerF səsi yazıldı.
+  - İmtahan mərhələ 1: 14 tapşırıq, yalnız mətn. Yeni yoxlama: `check-exam-stage1`.
+  - Tətbiqə qoşulan səs 344 KB azaldı.
+  - Yoxlayan: Opus agenti. Tapdığı 5 səhv düzəldildi, sonra eyni agent yenidən yoxladı.
 
 - [x] **17 dekabr.** Partnyor reaksiyası səsləri: Tessa (Kore) “Oh, OK! I like tea.”, Lamir (Iapetus) “Oh, OK! I like coffee.” → `audio-remote/en/unit6/`. ID `build-audio-manifest` qaydası ilə (rol + sha1), mətn u6d7_c02-yə qoşulanda eyni ID çıxır. Whisper (base.en, small.en) və Gemini Flash düz eşidir (Gemini: OK, ton dostcasına). Qulaqla yoxlanmayıb.
 
