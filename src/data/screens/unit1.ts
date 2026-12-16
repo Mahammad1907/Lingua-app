@@ -10,11 +10,11 @@ export const unit1Screens: Record<string, ScreenOverride> = {
   // R1 “Kimə?” — Qeydləri qonaqlara ver (mockup v3/R1.html, frames R1_01–R1_14).
   d4_c02: {
     type: 'drag', screen: 'R1.kime', title: 'Qeydləri qonaqlara ver',
-    why: 'Gələnə salam, adı bilinməyənə ad sualı, tanış olana xoş söz.',
-    hint: 'Qonağa bax: yenicə gəlib, adı bilinmir, yoxsa artıq tanışdır?',
-    prompt: 'İlora qonaqlara qeyd yazıb.\nHər qeydi uyğun qonağa ver.',
+    why: 'Gələnə salam, adı bilinməyənə ad sualı, adını deyənə xoş söz.',
+    hint: 'Qonağa bax: yenicə gəlib, adı bilinmir, yoxsa adını artıq deyib?',
+    prompt: '{G} qonaqlara qeyd yazıb.\nHər qeydi uyğun qonağa ver.',
     people: [{ id: 'ali', label: 'Ali' }, { id: 'badge', label: 'Ad kartı boş olan qonaq' }, { id: 'nora', label: 'Nora' }],
-    guests: { ali: { art: 'curly', door: 'in' }, badge: { art: 'glasses', blankBadge: true }, nora: { art: 'bun', says: "Hi! I'm Nora." } },
+    guests: { ali: { art: 'curly', door: 'in' }, badge: { art: 'glasses', blankBadge: true }, nora: { art: 'bun', says: "I'm Nora." } },
     chips: ['Nice to meet you.', "What's your name?", 'Hello!'],
     answers: { ali: 'Hello!', badge: "What's your name?", nora: 'Nice to meet you.' },
     variants: [
@@ -29,7 +29,7 @@ export const unit1Screens: Record<string, ScreenOverride> = {
       title: 'Qeydləri qonaqlara ver', screen: 'R1.kime',
       why: 'Gedənə sağollaşma, xoş sözə cavab, hal sualına cavab.',
       hint: 'Qonağa bax: gedir, sənə xoş söz deyib, yoxsa halını soruşur?',
-      prompt: 'Ziyafət bitir. İlora qonaqlara yenə qeyd yazıb.\nHər qeydi uyğun qonağa ver.',
+      prompt: 'Ziyafət bitir. {G} qonaqlara yenə qeyd yazıb.\nHər qeydi uyğun qonağa ver.',
       people: [{ id: 'ali', label: 'Ali' }, { id: 'meet', label: 'Xoş söz deyən qonaq' }, { id: 'nora', label: 'Nora' }],
       guests: { ali: { art: 'curly', door: 'out' }, meet: { art: 'glasses', says: 'Nice to meet you!' }, nora: { art: 'bun', says: 'How are you?' } },
       chips: ["I'm fine, thanks.", 'Goodbye!', 'You too!'],
@@ -37,7 +37,7 @@ export const unit1Screens: Record<string, ScreenOverride> = {
       variants: [
         fieldOf('ali', 'Ali çantası ilə qapıdan çıxır. Gedənə sağollaşırlar.',
           ex('Ali — Goodbye!', 'Gedən adama sağollaşma sözü deyilir.', 'Goodbye! — görüşənədək.', 'Goodbye!'), 'reply'),
-        fieldOf('meet', 'Bu qonaq xoş söz deyib. Ona eyni xoş sözlə cavab verilir.',
+        fieldOf('meet', 'Bu qonaq xoş söz deyib. Xoş sözə qısa cavab verilir.',
           ex('Xoş söz deyən qonaq — You too!', '“Nice to meet you!” sözünə “You too!” ilə cavab verilir.', 'You too! — mən də.', 'You too!'), 'reply'),
         fieldOf('nora', 'Nora halını soruşur. Ona halını deyirsən.',
           ex("Nora — I'm fine, thanks.", '“How are you?” sualına öz halını deyirsən.', "I'm fine, thanks. — yaxşıyam, sağ ol.", "I'm fine, thanks."), 'reply'),
@@ -47,7 +47,7 @@ export const unit1Screens: Record<string, ScreenOverride> = {
   // R1 “Cavabsız qalan” — Kurs çatında cavabsız sual (mockup v3/R1.html, frame R1_20).
   d4_c07: {
     type: 'choice', screen: 'R1.cavabsiz', title: 'Cavabsız qalan sual',
-    why: 'İlora “And you?” soruşdu, amma ona hələ heç kim cavab verməyib.',
+    why: '{G} “And you?” soruşdu, amma ona hələ heç kim cavab verməyib.',
     hint: 'Kim kimə sual verib? Hər suala kim cavab verib, yoxla.',
     prompt: 'Kurs çatında bir sual cavabsız qalıb.\nOnu tap və toxun.',
     chatPick: { group: 'Kurs', members: 3, lines: [

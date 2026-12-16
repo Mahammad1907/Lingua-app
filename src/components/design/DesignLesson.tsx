@@ -1343,7 +1343,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       const retrySituation = () => { locked.current = false; setVoiceRetry(true); setVoiceRetried(true); setResult(null); setCollapsed(false); setReaction(''); setText(''); };
       return <ResultPanel tone="wrong" title="Bir daha baxaq" short={sceneShort ?? graded.short} answers={task.screen?.startsWith('R1.') ? undefined : graded.explain?.answers} parts={parts} mine={task.type === 'voice' && task.situation ? said || undefined : mineText} onSay={t => speak(t.replace(/…/g, ''), 0.85, false, 'narrator')}
         onRule={ruleOfTask(task.id) ? () => setRuleOpen(ruleOfTask(task.id)!.id) : undefined}
-        meaning={meaningOf(graded.explain?.answers)} repeatFrom={taughtIn(graded.explain?.answers, lesson)} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)}
+        meaning={task.screen?.startsWith('R1.') ? undefined : meaningOf(graded.explain?.answers)} repeatFrom={taughtIn(graded.explain?.answers, lesson)} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)}
         onExplain={graded.explain ? () => setExplainOpen(true) : undefined} onReport={() => setReportOpen(true)}
         // Situasiya cavabı (17 Dec 2026): trying again is the main action; the first verdict stays recorded (practice).
         onContinue={situRetry ? retrySituation : next} continueLabel={situRetry ? (typing ? 'Yenidən yaz' : 'Yenidən cəhd et') : undefined}

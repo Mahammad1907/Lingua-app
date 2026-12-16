@@ -27,6 +27,8 @@ const FIG_RATIO: Record<Guest['art'], number> = { curly: 258 / 427, glasses: 234
 /** Full height of the scene at art 1 (guests strip + cork board); it shrinks with the picture factor like every picture. */
 const SCENE_H = 330;
 const STRIP = 98;
+/** Smallest scene: guests strip + a board that still holds the notes with readable text (review, 16 Dec 2026). */
+const MIN_H = 260;
 
 function Paper({ kind, width, children }: { kind: typeof PAPER[number]; width: number; children: React.ReactNode }) {
   if (kind === 'pink') return <View style={[n.pink, { width, height: width * 0.92 }]}><View style={n.pinkFold} />{children}</View>;
@@ -68,7 +70,8 @@ export function NotesBoard({ task, placed, onChange, marks, disabled }: {
   const art = useArtFit(); const onArt = useArtLayout(); const dense = useContext(DenseFit);
   const [selected, setSelected] = useState('');
   const [width, setWidth] = useState(0);
-  const height = Math.round(SCENE_H * Math.max(art, ART_MIN));
+  // Pictures shrink first (rule 9), but never below the size where three notes still fit on the board under the guests.
+  const height = Math.max(MIN_H, Math.round(SCENE_H * Math.max(art, ART_MIN)));
   const board = height - STRIP - 12;
   const noteW = Math.min(98, Math.round(board * 0.5));
   const heldOf = (note: string) => Object.entries(placed).find(([, v]) => v === note)?.[0];
@@ -107,7 +110,7 @@ export function NotesBoard({ task, placed, onChange, marks, disabled }: {
               onPress={() => setSelected(v => v === c ? '' : c)}
               style={[n.note, { transform: [{ rotate: selected === c ? '0deg' : TILT[i] ?? '0deg' }, { scale: selected === c ? 1.06 : 1 }] }, selected === c && n.lift]}>
               <View style={n.pin} />
-              <Paper kind={PAPER[i] ?? 'sticky'} width={noteW}><NoteText text={c} size={width && width < 330 ? 16 : 18} /></Paper>
+              <Paper kind={PAPER[i] ?? 'sticky'} width={noteW}><NoteText text={c} size={noteW < 84 || (width && width < 330) ? 15 : 18} /></Paper>
             </Pressable>}
         </View>;
       })}

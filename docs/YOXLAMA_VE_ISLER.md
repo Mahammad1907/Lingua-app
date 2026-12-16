@@ -25,7 +25,7 @@ Son yenilənmə: **16 dekabr 2026 (V2: ilk ekran R1 kodlaşdırıldı, pilot Də
 
 ### 🆕 16 dekabr — Yeni V2 ekranı R1 “Oxu və et” (pilot: Dərs 4, tapşırıq 2 və 7)
 Açar: `src/config/screensPilot.ts` (`SCREENS_ON[1]`). Orijinal dərs faylı dəyişmədi. Codex üçün: `docs/previews/ekranlar/CODEX_MUZAKIRE_R1.md`.
-- [ ] **Tapşırıq 2 “Qeydləri qonaqlara ver”:** böyük başlıq yoxdur, çipdə “DƏRS 4 · OXU”, altında 2 sətir. Yuxarıda 3 qonaq (Ali qapıda, boş ad kartlı qonaq, “Hi! I'm Nora.”), aşağıda mantar lövhədə 3 qeyd. Qeydə toxun → qonağa toxun → qeyd qonağın altına asılır; asılmış qeydə toxunanda lövhəyə qayıdır. Hər qonağa qeyd verilənə qədər “Yoxla” bağlıdır.
+- [ ] **Tapşırıq 2 “Qeydləri qonaqlara ver”:** böyük başlıq yoxdur, çipdə “DƏRS 4 · OXU”, altında 2 sətir. Yuxarıda 3 qonaq (Ali qapıda, boş ad kartlı qonaq, “I'm Nora.”), aşağıda mantar lövhədə 3 qeyd. Qeydə toxun → qonağa toxun → qeyd qonağın altına asılır; asılmış qeydə toxunanda lövhəyə qayıdır. Hər qonağa qeyd verilənə qədər “Yoxla” bağlıdır.
 - [ ] **Səhv:** “Bir daha baxaq” — yalnız istiqamət (“Ali qapıdan indicə girir…”), düz cavab göstərilmir. **Düz:** “Əla!”, 3 qeydi diktorla dinləmək olur.
 - [ ] **Tapşırıq 7 “Cavabsız qalan sual”:** masadakı telefonda “Kurs” çatı, 3 mesaj. İloranın mesajı düzdür. Kömək → “Variantları azalt” bir mesajı söndürür, cavab “Köməklə” yazılır. Heç bir mesaj səsli oxunmur.
 - [ ] **Ölçü:** kiçik telefonda (iPhone SE) ekran sürüşmür (brauzerdə 360×640, 375×667, 430×932-də sürüşmədi). Şəkillər bulanıq görünürmü (fiqurlar ~420 px mənbədir; HD poz gələndə dəyişir)?

@@ -1,5 +1,5 @@
 // V2 screens pilot (16 Dec 2026, src/data/screens + src/config/screensPilot.ts). Codex review (CODEX_MUZAKIRE_6_EKRAN.md):
-// 1. An override keeps the old card's id (its number then comes from the lesson order, lessonOrder.ts) and hintAssists, replaces only a card that exists, and never changes
+// 1. An override keeps the old card's id, number (the lesson order may move it afterwards, lessonOrder.ts) and hintAssists, replaces only a card that exists, and never changes
 //    which tasks a lesson requires / leaves optional (T4 B) — compared with the same lessons built with the switch off.
 // 2. R1 (Oxu və et) is reading: no sound before the answer (no audio, heard or speaker), every guest has a note slot,
 //    every answer is one of the notes, every chat option is one of the chat's messages, and wrong variants name real
@@ -29,6 +29,8 @@ function r1Problems(id, t) {
       }
       if (new Set(Object.values(t.answers)).size !== t.people.length) out.push(`${where}: hər qonağa ayrı qeyd`);
       for (const v of t.variants) if (v.field && !t.people.some(p => p.id === v.field)) out.push(`${where}: variant “${v.field}” qonağı yoxdur`);
+      // Every guest has its own direction for a wrong note (R1: the direction, never the answer).
+      for (const p of t.people) if (!t.variants.some(v => v.field === p.id)) out.push(`${where}: ${p.id} qonağı üçün səhv izahı yoxdur`);
     }
   } else if (t.screen === 'R1.cavabsiz') {
     const lines = t.chatPick?.lines.map(l => l.text) ?? [];
@@ -36,6 +38,7 @@ function r1Problems(id, t) {
     if (JSON.stringify([...t.options].sort()) !== JSON.stringify([...lines].sort())) out.push(`${where}: variantlar = çatın mesajları`);
     if (!lines.includes(t.answer)) out.push(`${where}: cavab çatın mesajı deyil`);
     for (const v of t.variants) if ('option' in v.match && !t.options.includes(v.match.option)) out.push(`${where}: variant “${v.match.option}” mesajı yoxdur`);
+    for (const o of t.options) if (o !== t.answer && !t.variants.some(v => v.match.option === o)) out.push(`${where}: “${o}” mesajı üçün səhv izahı yoxdur`);
   } else out.push(`${where}: naməlum ekran “${t.screen}”`);
   return out;
 }
@@ -56,7 +59,10 @@ for (const [unit, list] of Object.entries(SCREEN_OVERRIDES)) {
   }
 }
 for (const lesson of designLessons) {
-  const raw = { ...lesson, cards: lesson.cards.map(c => REPLACED_CARDS.get(`${lesson.id}|${c.id}`) ?? c) };
+  const old = c => REPLACED_CARDS.get(`${lesson.id}|${c.id}`) ?? c;
+  const raw = { ...lesson, cards: lesson.cards.map(old), ...(lesson.pool ? { pool: lesson.pool.map(old) } : {}) };
+  if (JSON.stringify(L.lessonTaskIds({ ...lesson, cards: lesson.pool ?? [] })) !== JSON.stringify(L.lessonTaskIds({ ...raw, cards: raw.pool ?? [] })))
+    errors.push(`${lesson.id}: pool-un məcburi/könüllü tapşırıqları dəyişib (T4 B)`);
   const a = L.lessonTaskIds(lesson); const b = L.lessonTaskIds(raw);
   if (JSON.stringify(a) !== JSON.stringify(b)) errors.push(`${lesson.id}: məcburi/könüllü tapşırıqlar dəyişib (T4 B)`);
   for (const c of [...lesson.cards, ...(lesson.pool ?? [])]) {
@@ -76,13 +82,22 @@ if (kime) {
   assert.ok(r1Problems('test', { ...kime, answers: { ...kime.answers, [kime.people[0].id]: 'Hi!' } }).length, 'qeyd olmayan cavab tutulmalıdır');
 }
 if (chat) assert.ok(r1Problems('test', { ...chat, answer: 'Bye!' }).length, 'çatda olmayan cavab tutulmalıdır');
-// Switch off → the lesson is exactly the old one.
-const sample = designLessons.find(l => l.unit === 1 && l.cards.some(c => c.screen));
-if (sample) {
-  const before = { ...sample, cards: sample.cards.map(c => REPLACED_CARDS.get(`${sample.id}|${c.id}`) ?? c) };
-  const again = withScreens(before);
-  assert.deepEqual(again.cards.map(c => c.id), sample.cards.map(c => c.id), 'override sırasını dəyişmir');
+// Switch on → only the listed cards change, keeping id, number and hintAssists; switch off → the lesson file as it is.
+const { unit1Lessons } = require('../src/data/unit1/index.ts');
+for (const raw of unit1Lessons) {
+  const on = withScreens(raw);
+  raw.cards.forEach((c, i) => {
+    const o = on.cards[i];
+    if (SCREEN_OVERRIDES[1][c.id] && SCREENS_ON[1]) {
+      if (o.id !== c.id || o.number !== c.number || Boolean(o.hintAssists) !== Boolean(c.hintAssists)) errors.push(`${c.id}: id / nömrə / hintAssists köhnə kartdan gəlmir`);
+    } else assert.equal(o, c, `${c.id}: override olmayan kart toxunulmaz qalır`);
+  });
+  const was = SCREENS_ON[1]; SCREENS_ON[1] = false;
+  assert.deepEqual(withScreens(raw), raw, `${raw.id}: açar söndürüləndə dərs faylı olduğu kimi qalır`);
+  SCREENS_ON[1] = was;
 }
+if (chat) assert.ok(r1Problems('test', { ...chat, options: [...chat.options.slice(1), 'Bye!'] }).length, 'çatda olmayan variant tutulmalıdır');
+if (kime) assert.ok(r1Problems('test', { ...kime, variants: kime.variants.slice(1) }).length, 'izahı olmayan qonaq tutulmalıdır');
 
 if (errors.length) { console.error(`check-screens: ${errors.length} FAIL\n  ${errors.join('\n  ')}`); process.exit(1); }
 console.log(`check-screens: ok — ${r1} V2 tapşırığı (R1), irəliləmə köhnə ID ilə eynidir`);
