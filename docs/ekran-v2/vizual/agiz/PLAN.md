@@ -54,7 +54,8 @@ Reanimated + adi şəkil ilə qurulur.
   3 kadr (100 ms) bağlı göz; qırpmalar arası ən az 1,5 s, təbəssüm vaxtı ikiqat qırpma. Təbəssüm də ağız qatıdır:
   `kes_qatlar.py` gülən şəkildən yalnız ağzı (burna görə hizalayıb) kəsir — baş heç vaxt dəyişmir; keçid
   1 kadr azca açıq ağız → təbəssüm, qayıdış 2 kadr azca açıq → sakit ağız; qaşlar 1 → 2 → 3 px yerini dəyişir.
-  Tessanın gülən şəkli burna görə üst-üstə düşmür (fərq 10), ona təbəssüm qatı hələ kəsilmir.
+  Tessanın köhnə gülən şəkli burna görə üst-üstə düşmürdü (fərq 10); ChatGPT onu sakit şəklin üstündə yalnız ağzı
+  dəyişərək yenidən çəkdi (commit 43f15a77): dəyişən 0,44 %, hamısı ağız sahəsində, burun fərqi 0 — qat kəsildi.
   Yoxlama: 300 kadrın hamısına baxıldı; göz üçün avtomatik ölçü (bəbək qaranlığı) — yarımbağlı kadr yoxdur.
 - Bilinən həddi: “fine” kimi sözlərdə “a” səsi bəzən dairəvi (O) forma alır — səsdən formant ölçmək 100 % dəqiq deyil.
   Göz üçün danışıq təbii görünür; Google TTS söz vaxtları gələndə dəqiqləşə bilər.

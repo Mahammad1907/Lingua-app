@@ -60,3 +60,9 @@ Kəsilmiş qatlar: `../agiz/qatlar/` (`../agiz/kes_qatlar.py`).
 ```
 Redo mouth Prompt 6 (ILORA "f/v"). Copy her neutral image exactly — same head, hair, eyes, skin, framing, scale. Change ONLY the mouth, in the SAME thin-line style as her other mouth images (thin dark lip line, small soft pink lower lip — no thick or glossy lips): upper front teeth resting lightly on the lower lip, only 3–4 upper teeth visible as one small white strip, mouth width the same as the closed mouth, corners relaxed. Transparent background, same canvas size.
 ```
+
+## 3-cü yükləmə (16 Dek, commit 43f15a77): Tessanın gülən şəkli (hd2/12) yenidən
+
+✅ Sakit şəklin (hd2/09) eynisidir, yalnız ağız dəyişib (şəklin 0,44 %-i, sahə x 473–616, y 599–671); ağızdan kənarda
+0 piksel fərq, burun tam üst-üstə düşür. Köhnə variantda baş başqa yerdə çəkildiyi üçün təbəssüm qatı kəsilmirdi; indi
+`../agiz/qatlar/Tessa/smile.png` var. Köhnə şəkil başqa heç yerdə işlənmirdi.
