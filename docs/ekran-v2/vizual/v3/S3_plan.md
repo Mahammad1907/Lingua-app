@@ -5,6 +5,21 @@ Tətbiqin koduna toxunulmayıb. **Telefonda yoxlanmayıb**, yalnız brauzerdə 3
 
 ---
 
+## Sahib, 16 Dek 2026 — sıxlıq azaldıldı
+
+Sahib: “Eyni anda rol kartı, emojilər, növbə göstəricisi, səs balonu, status və mikrofon görünür. Təkrarlanan məlumatları azaltmaq lazımdır.” İndi hər fakt bir dəfə görünür:
+
+- **Bir kart (3 kart birləşdi):** ad nişanı (“Kursdan tanış”), rol kartı (“Əhvalın: 😊”, “Dərsə tələsirsən ⏰”) və “MİNİ DİALOQ” kartı indi səhnənin sağında bir kartdır: ad · situasiya cümləsi (yalnız ilk sətirdən əvvəl, kadr 1) · incə xətt · halın və səbəbin. 2-ci növbədə ⏰ sətri narıncı yanır. Sonda (kadr 7) və nəticədə kartda yalnız ad qalır. Rejimlərdə də eyni kart: Lamir + tapşırıq sətirləri (18, 19), Tessa + fakt ikonları (20), Katib (forma vərəqi altında, 21).
+- **Silindi:** “MİNİ DİALOQ” başlığı (çip “DANIŞ · DİALOQ” deyir); bütün status nişanları (“indi danışacaq”, “danışır”, “səni dinləyir”, “səni gözləyir”, “yavaş deyir”, “tez danışır”, “sağollaşır”, “söhbət bitdi”) — bunu balon, zolaq, panel və ya nəticə artıq deyir, tanış danışanda yumşaq işıq qalır; “🎙 Sən” nişanı; zolaqdakı ⏰ düyünü (zolaq indi yalnız kimin növbəsidir: o → sən | sən → o); paneldə təkrar ⏰ (“Dərsə tələsirsən ⏰ — sənin növbən” → “Basılı saxla və danış”, “Rol kartına bax ⏰” → “Rol kartına bax”); “Növbə 2/2 · bitdi” → “Növbə 2/2”. “Növbə x/2” yalnız paneldə, bir dəfə.
+- **Balon yalnız danışan olanda:** tanış danışır → onun balonu; sən danışırsan → yalnız sənin “Danışırsan…” balonun. Boş “Sənin növbən” balonları (kadr 6, 18) və sənin keçmiş sətirlərin (“▶ Sən 0:03”, “You too!”, “Hello!”, “Sorry?”, budaqdakı cavab) səhnədə qalmır; nişanlar (“yoxlanmadı · davam edir”, ✓/○, “Bir də de”) qalır. **İstisna (sahib baxsın):** 1-ci növbədə danışan yoxdursa tanışın sətri ▶/🐢 balonunda qalır (kadr 9, 10, 21, interaktiv): mətn bağlıdır, sətri yenidən və yavaş dinləməyin yeri budur. Sonda açılan mətn (kadr 7) dəyişmədi.
+- **Səhnə kiçilmədi:** ad nişanı başın üstündən getdi, tanış 62 px yuxarı qalxdı. Klaviatura kadrında (9) çip sətri gizlənir (Kömək sahənin yanındakı lampadır, S1_04 kimi), səhnə 164 → 212 px.
+- **Səs yazılanda:** S3-ün öz görünüşü (orb böyüyür, kölgə, öz halqaları) silindi, ortaq `.micrec` (base.css): mikrofon bənövşəyi qalır, ikonu görünür, ətrafında dalğa halqaları (kadr 3, interaktiv).
+- **Səhv paneli (qərar 6):** kadr 14 və interaktiv — əsas “Yenidən cəhd et”, kiçik “Davam et”. Kadr 14-də “Qaydaya bax” çıxarıldı: lesson4-də explain kartı yoxdur, d4_c12-nin qaydası yoxdur (`rules.ts` `ruleOfTask`), kod onu göstərməz. “Davam et” “Mənə başa sal”-ın yanındadır: ayrıca sətir 360×640-a sığmır (səhnə ≥150 px).
+
+Bu bölmə aşağıda (a) cədvəlinin “Status”, “İki tərəf”, “Növbələr” sətirlərini, (b)-dəki rol kartı və situasiya sətrini, (c)-nin 3-cü (“orb böyüyür”) və 6-cı (“Sənin növbən” balonu) addımlarını əvəz edir. Yoxlama: 22 kadr OK, animasiya keçidi OK; interaktiv kadr Playwright ilə sınandı (səsli “yoxlanmadı” yolu, yazılı yol, səhv paneli), JS xətası yoxdur. Telefonda yoxlanmayıb.
+
+---
+
 ## (a) Nə dəyişdi və niyə
 
 **Birinci V3 (rədd edildi):** S3 messencer kimi görünürdü: kontakt başlığı, səs mesajı balonları (dalğa ilə), bənövşəyi çat lenti. Başlıqlar gizlədiləndə W1-dən ayrılmırdı. Üstəlik danışıq tapşırığına “mesaj” kanalının görünüşünü verirdi (AGENTS 6).

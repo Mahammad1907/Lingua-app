@@ -29,16 +29,18 @@ main{padding:16px 16px 20px;display:inline-block}h1{font-size:26px;margin:0 0 14
     }
     await p.close();
   }
-  const compose = async (file, title, cols, cells) => {
-    const p = await b.newPage({ viewport: { width: 400, height: 400 }, deviceScaleFactor: 1.3 });
+  const compose = async (file, title, cols, cells, scale = 1.2) => {
+    const p = await b.newPage({ viewport: { width: 400, height: 400 }, deviceScaleFactor: scale });
     const html = path.join(tmp, 'c.html'); fs.writeFileSync(html, page(title, cols, cells));
     await p.goto('file://' + html, { waitUntil: 'load' }); await p.waitForTimeout(300);
     await (await p.$('main')).screenshot({ path: path.join(OUT, file) }); await p.close();
+    // 256-colour palette like the earlier presentation PNGs (keeps the repo small: ~0.5–1 MB each)
+    require('child_process').execFileSync('python3', ['-c', 'import sys;from PIL import Image;f=sys.argv[1];Image.open(f).convert("RGB").quantize(256,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.FLOYDSTEINBERG).save(f,optimize=True)', path.join(OUT, file)]);
     console.log('wrote', file, `(${cells.length} frames)`);
   };
-  await compose('00_alti_ekran.png', 'BilTalk V2 — 6 yeni ekran (pilot, 2-ci raund)', 3, SCREENS.map(([s, t]) => [t, shots[s][0][1]]));
+  await compose('00_alti_ekran.png', 'BilTalk V2 — 6 yeni ekran (pilot, 2-ci raund)', 3, SCREENS.map(([s, t]) => [t, shots[s][0][1]]), 2);
   await compose('01_kohne_vs_yeni.png', 'Köhnə maket (1-ci raund) və yeni (2-ci raund)', 4,
-    SCREENS.flatMap(([s]) => [[`${s} — köhnə maket`, path.join(V3, 'png_kohne', s + '-yeni.png')], [`${s} — yeni`, shots[s][0][1]]]));
+    SCREENS.flatMap(([s]) => [[`${s} — köhnə maket`, path.join(V3, 'png_kohne', s + '-yeni.png')], [`${s} — yeni`, shots[s][0][1]]]), 1.4);
   for (const [i, [s, t]] of SCREENS.entries())
     await compose(`0${i + 2}_${s}_butun_kadrlar.png`, `${t} — bütün kadrlar (${shots[s].length})`, 4, shots[s]);
   await b.close(); fs.rmSync(tmp, { recursive: true, force: true });

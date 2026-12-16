@@ -316,3 +316,13 @@ Etmədiyim: qonaqları bir-bir qapıdan gətirmək. Səbəb: üç vəziyyət (g�
 | `filter: saturate` (Kömək 2-də sönük kart) | Kartın üstünə yarımşəffaf ağ `View` (opacity .45) |
 
 **Yoxlama:** `check-maket` 21 çərçivənin hamısında OK verir, animasiya keçidi də OK-dir. İnteraktiv çərçivə Playwright ilə yoxlandı: sürüşdürmə, toxunma və “Əla!” işləyir, R1 JS-ində xəta yoxdur.
+
+---
+
+## Sahib, 16 Dek: qeyd personajın aşağı hissəsinə düşür, üz örtülmür; nəticədə üz kəsilmir
+
+- **Tapşırıq vaxtı.** Verilən qeyd kartın aşağı kənarından asılır: yaxadan aşağı (`.held` `top:82px`), çənədən aşağıda. Seçilən qeyd artıq yuxarı qalxmır: bənövşəyi halqa və böyük kölgə alır (`.held.sel`). “Oturma” animasiyası da yuxarıdan düşmür. Bu, R1_03, R1_04, R1_05, R1_12, R1_13 və interaktiv çərçivəyə aiddir (JS eyni CSS siniflərini işlədir).
+- **Lövhə.** Kartların altındakı zolaq asılan qeydlər üçün boş qalır: yuxarı sıradakı qeydlər 32 px aşağı düşdü. Lövhənin yan boşluğu götürüldü, qeydlər kartların altına düzləndi. Sütunlar indi şaquli üst-üstə düşür, ona görə qeydin eni 100 → 98 px oldu, yırtıq kağız 108 → 100 px. Mətn ölçüsü (18–19 px) dəyişmədi. Kömək mətni açıq olan çərçivələrdə ölçü əvvəlki kimidir (83–90 px).
+- **Nəticə.** Fiqur 270 px-dən 172 px-ə endi (orta plan, qərar 5a). Başın hamısı 95 px enində kartın içinə sığır, üz mərkəzdədir. Fiqur kartın aşağısında dayanır, qeyd onun aşağı hissəsindədir. Bu bənd yuxarıdakı “270 px” və “kartın aşağı yarısından asılır” sətirlərini əvəz edir.
+- **Səhv paneli** (qərar 6): əsas düymə “Yenidən cəhd et”, “Davam et” kapsuldur. Statik R1_08-də və interaktiv çərçivədə yoxlandı.
+- **Yoxlama:** `check-maket` — 21 çərçivənin hamısı OK, animasiya keçidi OK. İnteraktiv çərçivə Playwright ilə klikləndi (sürüşdürmə, toxunma, seçimi dəyişmək, səhv → məşq → boz panel, Kömək 1–3, köməklə düz), JS xətası yoxdur. Telefonda baxılmayıb.
