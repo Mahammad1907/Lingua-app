@@ -213,3 +213,22 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
 .phone button.cap.ghost,.phone button.cps.ghost{border:0;font-size:16px;padding:0 18px;min-height:44px}
 .phone .cap .capi,.phone .cps .capi,.phone .rpsmall .capi{margin-left:0}
 .phone .kchip{line-height:19px}
+
+/* Qərar 8 (owner, 16 Dec 2026): compact "TƏLƏFFÜZÜ DİNLƏ" on every screen. The mint box is gone (no background, border or
+   14 px padding): the green label and the SayChips sit straight in the result panel, 8 px apart. Code to change with it:
+   LessonSheets.tsx `mint` → { gap: 8 } (no backgroundColor / borderWidth / borderColor / borderRadius / padding).
+   Label = LessonSheets.tsx cardLabel + greenText (13 px extrabold, letter-spacing .8, #0F6E2A; line height approximate 17).
+   SayChip (LessonSheets.tsx:24-31, styles chips/chip/chipText): min-height 40, padding 0 14, white, soft shadow, 17 px extrabold
+   #0F172A, 14 px purple ▶, gap 8; the row wraps with gap 8 and every chip is as wide as its text.
+   `.mint.grey` = W1's grey "NÜMUNƏ" box (another element, keeps its own box). */
+.phone .mint{display:flex;flex-direction:column;gap:8px;background:none;border:0;border-radius:0;padding:0}
+.phone .mint:not(.grey)>.lbl,.phone .mint:not(.grey)>b{font-size:13px;line-height:17px;letter-spacing:.8px;font-weight:800;color:#0F6E2A}
+.phone .mint>.chips{display:flex;flex-wrap:wrap;gap:8px}
+.phone .mint:not(.grey) .sc:not(.lav),.phone .mint:not(.grey) .say{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#fff;box-shadow:0 3px 10px rgba(91,75,154,.1);color:#0F172A;font:inherit;font-size:17px;font-weight:800;white-space:nowrap;flex:none}
+
+/* Qərar 9 (owner, 16 Dec 2026): the task text is plain on every lesson screen — KindChip (+ Kömək) row, then 2–3 lines:
+   the situation first (parts.tsx situationText: 17/23 semibold #475569), the LAST line what to do (situationAsk: 17/23
+   extrabold d.ink #1C1A2E). No 32 px title, no white SituationCard. One rule for every screen:
+   S1 .sit3 .s1/.s2 · S2 .sitl .l1/.l2 · L1/R1 .q1/.q2 · W1 .wsit .s1/.s2 (S3 .tsit .s1). */
+.phone .q1,.phone .sit3 .s1,.phone .sitl .l1,.phone .wsit .s1,.phone .tsit .s1{font-size:17px;line-height:23px;font-weight:600;color:#475569}
+.phone .q2,.phone .sit3 .s2,.phone .sitl .l2,.phone .wsit .s2,.phone .tsit .s2{font-size:17px;line-height:23px;font-weight:800;color:#1C1A2E}

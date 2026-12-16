@@ -1,5 +1,7 @@
 # S2 — Soruş və et · v3 maket planı (15 dekabr 2026)
 
+**Qərar 9, 16 Dek:** S2-nin tapşırıq mətni artıq qərara uyğundur (KindChip + Kömək, “Tessaya qəhvə hazırlayırsan.” adi, son sətir qalın); tipoqrafiya ortaq `base.css`-ə köçdü, görünüş dəyişmədi. Narıncı addım nişanı “1” S2-nin öz addım göstəricisidir, saxlanıb. S2-də “TƏLƏFFÜZÜ DİNLƏ” kartı yoxdur (qərar 8 toxunmur).
+
 Fayllar: `v3/S2.html` (18 kadr: 17 statik + 1 interaktiv, 4 qrupda), PNG-lər `v3/png/S2/*.png`, 3× nümunələr `v3/png/S2_hd3x/`.
 Yoxlama: `node check-maket.cjs v3/S2.html v3/png/S2` → 18 kadrın hamısı OK, animasiya keçidi OK.
 

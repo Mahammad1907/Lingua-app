@@ -1,5 +1,7 @@
 # S1 · Danış — V3 dizayn planı (pilot: d4_c10)
 
+**Qərar 8/9, 16 Dek:** (8) “TƏLƏFFÜZÜ DİNLƏ” qutusuz — yaşıl başlıq və SayChip birbaşa paneldədir (ortaq qayda `base.css .phone .mint`); S1_06, S1_08 və interaktivin düz/köməklə panelləri 32 px aşağı başlayır, səhnə o qədər böyüyür, fiqur və cavab balonu 32 px aşağı enir (təxmini yerləşmə). (9) Tapşırıq mətni artıq bu qaydadadır: KindChip, 1-ci sətir vəziyyət (17/23, #475569), son sətir nə etməli (17/23 qalın, ink #1C1A2E) — tipoqrafiya indi ortaq `base.css`-dədir.
+
 Fayllar: `S1.html` (18 kadr, 360×640), PNG-lər: `png/S1/*.png` (`check-maket.cjs` hər kadr üçün OK verdi, animasiyalı yoxlama da OK). Telefondakı real görünüş (deviceScaleFactor 3): `png/S1/3x/` (kadr 02, 02b, 16).
 Tətbiqin koduna toxunulmayıb. Bütün rənglər, şrift ölçüləri, düymələr və nəticə paneli koddan götürülüb: `theme.ts`, `parts.tsx` (Capsule 343–350, MainButton 351–352, Field 398–408), `LessonSheets.tsx` (ResultPanel 33–135, stillər 219–262), `HoldToTalk.tsx` (başlıq 20 px, “İndi danışa bilmirəm”), `VoiceOrb.tsx` (halqalar), `DesignLesson.tsx` (Yoxlanmadı paneli 1275–1279, klaviatura 274–290, 1343–1345).
 

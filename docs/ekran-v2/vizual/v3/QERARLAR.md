@@ -50,8 +50,8 @@ stili → fon/çərçivə/padding yox, `gap: 8`.
 SituationCard yeni ekranlarda yoxdur. Mətnlər dərsin öz mətnindəndir; tapşırıq cavabın məzmununu vermir (AGENTS 21 — ChatGPT nümunəsindəki
 “sən də onun halını soruş” işlənmir). **Kodda:** `DesignLesson.tsx` başlıq (`ds.title`) + `SituationCard` → yeni sadə mətn bloku (V2 pilot).
 
-**Qərar 10 (3A) — W1-də üz düymə deyil.** Səsli mesaj tətbiqin AudioPanel/AudioBar quruluşundadır: avatar (yalnız şəkil), ad, müddət,
-səs xətti (GlowLine), “1x”, ▶ (52 pt) — kodun sırası ilə (dalğa · 1x · ▶). ▶ qaydası (AGENTS 7) hər yerdə eyni qalır.
+**Qərar 10 (3A) — W1-də üz düymə deyil.** Səsli mesaj tətbiqin AudioPanel quruluşundadır (`DesignLesson.tsx:1134`, `parts.tsx` AudioPanel): sırada avatar (yalnız şəkil) ·
+ad və müddət · “1x” · ▶ (52 pt), səs xətti (GlowLine) sıranın altında — kod necə çəkirsə elə (dalğa · 1x · ▶ sırası yalnız zəngin AudioBar-ındadır). ▶ qaydası (AGENTS 7) hər yerdə eyni qalır.
 
 **Əlavə prinsip (ChatGPT):** ortaq idarəetmə (mikrofon, dinləmə, Kömək, nəticə paneli, naviqasiya) hər ekranda eynidir; tapşırıq mühiti
 (personaj, səhnə, dialoq, əşya, lövhə, mesajlaşma) ekrana görə dəyişir; minimum mətn; minimum vizual maneə.

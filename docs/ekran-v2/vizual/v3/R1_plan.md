@@ -1,5 +1,7 @@
 # R1 — Oxu və et · v3 maket planı (pilot `d4_c02`)
 
+**Qərar 8/9, 16 Dek:** (8) “TƏLƏFFÜZÜ DİNLƏ” qutusuzdur (ortaq `base.css .phone .mint`); R1-in təxmini sıxlaşdırmaları (`.rp.lst` — kart 10/8 px, aralıqlar 6, panel 10/8) silindi — onlar səhvən yalnız “reduced motion” blokunda işləyirdi. Kodun aralıqları qayıtdı: panel 12, “Köməklə qeyd olundu.” qonşularından 12 px. Üç cümlə kartı 193 → **113 px** (360 və 390 px-də 2 sətir); səhnə R1_06/R1_07 192 px, R1_14 160 px (≥ 150). Aşağıdakı “193 px / səhnə 150” sətirləri köhnəlib. (9) Tapşırıq sətirlərinin üslubu dəyişdi, sözlər yox: “İlora qonaqlara qeyd yazıb.” adi, “Hər qeydi uyğun qonağa ver.” qalın.
+
 Fayllar: `R1.html` (21 çərçivə, hər biri 360×640), PNG-lər: `png/R1/*.png`.
 Yoxlama: `node check-maket.cjs v3/R1.html v3/png/R1` — 21 çərçivənin hamısı OK, animasiya keçidi də OK.
 İnteraktiv çərçivə Playwright ilə klikləndi: toxunma, sürüşdürmə, seçimi dəyişmək, Kömək 1–3, səhv → məşq → boz panel, köməklə düz. R1-in öz JS-ində xəta yoxdur. Konsoldakı 4 xəta `base.js`-in köhnə demo döngələrindən gəlir (`#s2 .orb` və s. bu səhifədə yoxdur). `base.js` ortaq faylıdır, ona toxunmadım.

@@ -1,5 +1,7 @@
 # L1 — Dinlə və et · v3 maket planı (pilot `d4_c05`)
 
+**Qərar 8/9, 16 Dek:** (8) “TƏLƏFFÜZÜ DİNLƏ” qutusuzdur (L1_07, L1_13, interaktiv; ortaq `base.css .phone .mint`). (9) Tapşırıq sətirlərinin üslubu dəyişdi, sözlər yox: 1-ci sətir “Kim özünü yaxşı hiss etmir?” adi (17/23, #475569), son sətir “Dinlə və çayı ona ver.” qalın (17/23, ink) — əvvəl qalın sətir birinci idi. KindChip “DİNLƏ VƏ ET” olduğu kimi qaldı: “DƏRS 4 · DİNLƏ VƏ ET” Kömək ilə bir sıraya sığmır (331/320 px).
+
 Fayllar: `L1.html` (23 çərçivə, 360×640), PNG-lər: `png/L1/*.png`. Yoxlama: `node check-maket.cjs v3/L1.html v3/png/L1`: hər çərçivə OK, animasiya keçidi də OK.
 Bu mərhələdə tətbiq kodu dəyişməyib. Yalnız maket var.
 
@@ -50,7 +52,7 @@ Niyə belə: “not great” = “çox yaxşı deyil”, “pis” deyil. “Pis
 | 4 | `L1_04_fincan_goturuldu` | Fincan barmaqla sürüşdürülür. 3 adamın sahəsi qırıq xətlə görünür, barmağın altındakı sahə dolu çərçivə alır. |
 | 5 | `L1_05_yerlesdi` | Fincan oturdu, adam başını tərpətdi, Yoxla aktivdir. |
 | 6 | `L1_06_secimi_deyis` | Fincana yenidən toxunuldu, o qalxdı. İndi başqa adama və ya “geri qoy”a aparmaq olar. |
-| 7 | `L1_07_duz` | **Düz** (ilk cəhd, köməksiz): “Əla!”, `why`, koddakı nanə rəngli “TƏLƏFFÜZÜ DİNLƏ” kartı, içində ağ ▶ “I'm not great.” (`LessonSheets.tsx:111-114`). Qadın “Thanks!” deyir. Üç balonda mətn açılır. |
+| 7 | `L1_07_duz` | **Düz** (ilk cəhd, köməksiz): “Əla!”, `why`, yaşıl “TƏLƏFFÜZÜ DİNLƏ” başlığı və ağ ▶ “I'm not great.” birbaşa paneldə (qərar 8, 16 Dek: nanə qutusu çıxdı) (`LessonSheets.tsx:111-114`). Qadın “Thanks!” deyir. Üç balonda mətn açılır. |
 | 8 | `L1_08_bir_daha_baxaq` | **İlk səhv qiymətləndirilir**: “Bir daha baxaq” (kind `hearing`). İzah yalnız seçilən adam haqqındadır. Düz adam deyilmir, mətn açılmır. |
 | 9 | `L1_09_mesq_cehdi` | “Yenidən cəhd et” → məşq. Nəticə yazılıb, boz “Məşq cəhdi” nişanı var. |
 | 10 | `L1_10_dogru_yer_buradir` | Məşqdə yenə səhv: **boz panel** “Doğru yer buradır” + “Bu, məşqdir. Nəticən dəyişmir.” Qırmızı və səhv səsi yoxdur. Fincan düz adama uçur, mətnlər açılır. |

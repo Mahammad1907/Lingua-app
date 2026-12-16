@@ -4,6 +4,7 @@ Maket: `W1.html` (21 kadr, 360×640). PNG-lər: `png/W1/*.png`. Yoxlama: `node c
 Pilot: **d4_c09** “Dinlə və yaz” (U1 D4, rejim `W1.sesli`). Mənbə: `src/data/unit1/lesson4.ts:117-131`, `BUTUN_640_TAPSIRIQ_XERITESI.csv` sətir 36, `is/agilli/B_vizual_teq.csv` (d4_c09 → `bun_talk`, yungul).
 Kod dəyişməyib. Commit edilməyib. Telefonda heç nə yoxlanmayıb — bunlar yalnız brauzer maketidir.
 **16 dekabr 2026 — kodla tutuşdurma:** maket koddakı ortaq elementlərə uyğunlaşdırıldı (aşağıda “Kodla tutuşdurma” bölməsi). Bu faylda audit-in səhv çıxardığı sətirlər düzəldilib.
+**Qərar 9/10, 16 Dek:** (9) tapşırıq lentin içində sadə mətndir — lavanda kart çıxdı: KindChip “DƏRS 4 · YAZI” sırası, altında dərsin öz sətri qalın: “Dinlə, mesajla cavab ver və sualı geri qaytar.” (`lesson4.ts:119`; əvvəlki “Cavab yaz və eyni sualı ona qaytar.” maketin öz qısaltması idi; situasiya sətri yoxdur — kod dinləmə tapşırığında yalnız təlimatı göstərir); Kömək söhbət başlığında qalır; klaviatura açıq olanda KindChip yuxarı sürüşür, sətir eyni ölçüdə qalır. Variant A (yuxarıda, lentdən kənarda) sığmadı: klaviatura kadrlarında lent 150 px-dən aşağı düşürdü. Rejim kadrlarında (13–19) mətn sözləri dəyişmədən 1-ci (vəziyyət) və son (nə etməli) sətrə bölündü. (10) Səsli mesaj tətbiqin AudioPanel kartıdır: avatar (yalnız şəkil, düymə deyil) · ad + uzunluq · “1x” · ▶ 52 px (çalınanda ⏸), altında GlowLine — L1-dəki səs kartı ilə eyni. Aşağıdakı “üz = ▶” sətirləri bununla əvəz olunub. **Təxmini:** uzunluq sətrində yalnız “0:03” + saat (kodda “Səsli mesaj · 0:03”, 360 px-də “…” ilə kəsilir — kodda `sub` lazımdır), üzün lavanda halqası, balonun 6 px küncü, narıncı “dinlənməyib” nöqtəsi.
 
 ---
 
@@ -19,8 +20,8 @@ Yeni W1 — **BilTalk-ın öz mesajlaşma pəncərəsi**:
 | Qarşı tərəf | Audio kartında kiçik avatar | Söhbət başlığı: avatar 40, ad, canlı status (“onlayn”, “yazır” nöqtələri, “səsli mesaj” bərabərləşdirici) | Real mesajlaşma: kim, indi nə edir |
 | Fon | Boz | Açıq lavanda divar kağızı, üstündə BilTalk-ın 4 guşəli ulduzları (personajların paltarındakı ulduz) | Öz üslub, WhatsApp/Telegram surəti deyil |
 | Böyük başlıq “Cavab yaz” | var (38 px) | yoxdur; ekranın növü kompozisiyadan bilinir | Yer qazanır, iyerarxiya sadələşir |
-| Situasiya | Ağ kart, 2 sətir | Lentin içində lavanda “tapşırıq sətri”: kiçik `DƏRS 4 · YAZI` etiketi + 1 sətir | Ayrıca ağ kart yoxdur; KindChip məlumatı itmir |
-| Səsli mesaj | Audio kartı, “Səsli mesaj · 0:03” bir sətirdə (kəsilir) | Səsli mesaj balonu: **qonşunun üzü = ▶ düyməsi** (sahibin qərarını gözləyir), yanında tətbiqin öz sürət düyməsi (AudioBar: 40 px, ən azı 58 px en, 18 px yazı), sonra tətbiqin dalğa xətti (GlowLine: sakitdə nazik xətt, çalınanda ortası qabarır — sütun yoxdur, soldan sağa dolmur, irəliləmə halqası yoxdur), altında uzunluq və vaxt; dinlənməyibsə narıncı nöqtə | Uzunluq öz sətrindədir → kəsilmə problemi aradan qalxır. Üz danışır (poza dəyişir) — “canlı insan” hissi |
+| Situasiya | Ağ kart, 2 sətir | Lentin içində sadə mətn (qərar 9, 16 Dek): KindChip `DƏRS 4 · YAZI` + dərsin öz qalın sətri | Ayrıca kart yoxdur; KindChip məlumatı itmir |
+| Səsli mesaj | Audio kartı, “Səsli mesaj · 0:03” bir sətirdə (kəsilir) | Səsli mesaj = tətbiqin AudioPanel kartı (qərar 10, 16 Dek): avatar (yalnız şəkil) · ad + uzunluq və vaxt · sürət düyməsi (AudioBar: 40 px, ən azı 58 px en, 18 px yazı) · ▶ 52 px; altında GlowLine (sakitdə nazik xətt, çalınanda ortası qabarır — sütun yoxdur, soldan sağa dolmur); dinlənməyibsə narıncı nöqtə (təxmini) | Üz düymə deyil; ▶ hər ekranda eyni ▶-dir (AGENTS 7) |
 | Yazı sahəsi | Tək sətir | Aşağıda yapışıq composer — tətbiqin ortaq yazı sahəsi (`Field` + `onSend`: 60 px, künc 18, ağ, 1 px #E2E4EC, 44 px ↑ sahənin İÇİNDƏ, fokusda 2 px bənövşəyi); 4 sətrə qədər böyüyür, sonra içində sürüşür; ↑ boz → bənövşəyi | Brifin tələbi; ortaq element (AGENTS 8) |
 | Yoxla düyməsi | Ayrıca boz Yoxla | Yoxdur: **↑ Göndər = cavab** (kodda chat tapşırıqlarında artıq belədir: `DesignLesson.tsx:1217` onSend → check) | Real mesajlaşmada “yoxla” yoxdur |
 | Göndərilən mesaj | “Sənin cavabın” gözləmə balonu | Balon lentə düşür, qonşu “yazır”, yoxlamadan sonra balon yaşıl/qırmızı olur (ChatTimeline-dakı kimi) | Nəticə söhbətin içində görünür |
@@ -50,7 +51,7 @@ Yazı sahəsinin placeholder-i: maketdə **“Sözü bura yaz...”** — kod bu
 | Kadr | Vəziyyət | Öyrənən | Sistem |
 |---|---|---|---|
 | 01 | Səsli mesaj gəlib | Lentə baxır | Başlıq: Qonşu · onlayn. Dünənki “Hi! 👋 / Hello! 😊” (keçmiş, öyrədilmiş sözlər). Situasiya sətri. Səsli mesaj, narıncı “dinlənməyib” nöqtəsi. ↑ boz |
-| 02 | Səs çalınır | Üzə (▶) toxunur; sürət düyməsi: 1x → 0.75x → 0.5x → 1.25x (AudioBar sırası), hər toxunuşda səs yeni sürətlə yenidən başlayır (`DesignLesson.tsx:1134`) | Dalğa xəttinin ortası qabarır (GlowLine; dolma və halqa yoxdur), ▶ ⏸ olur, üz neutral↔talk pozasını dəyişir, başlıqda “səsli mesaj”. Yalnız uzunluq göstərilir: “0:04” (0.75x-də 4 s — kodda `round(seconds/rate)`; keçən vaxt kodda göstərilmir) |
+| 02 | Səs çalınır | ▶-ə toxunur (üz düymə deyil, qərar 10); sürət düyməsi: 1x → 0.75x → 0.5x → 1.25x (AudioBar sırası), hər toxunuşda səs yeni sürətlə yenidən başlayır (`DesignLesson.tsx:1134`) | Dalğa xəttinin ortası qabarır (GlowLine; dolma və halqa yoxdur), ▶ ⏸ olur (Icons.tsx:15), başlıqda “səsli mesaj”. Yalnız uzunluq göstərilir: “0:04” (0.75x-də 4 s — kodda `round(seconds/rate)`; keçən vaxt kodda göstərilmir) |
 | 03 | Klaviatura açılır | Sahəyə toxunur | Lent kiçilir, başlıq 47 px, keçmiş yuxarı çıxır. Görünən: situasiya sətri (qısa), səsli mesaj (yenə dinləmək olar), sahə |
 | 04 | Yazır | “I'm fine, thanks. How are you?” | Sahə 2 sətrə böyüyür (maks. 4), lent yuxarı itələnir, son mesaj görünür qalır, ↑ bənövşəyi |
 | 05 | Göndərdi | ↑ və ya klaviaturada “Göndər” | Klaviatura bağlanır, balon lentə sürüşür (0.3 s), status “yazır”, yoxlama telefonda (internet lazım deyil) |
@@ -64,7 +65,7 @@ Yazı sahəsinin placeholder-i: maketdə **“Sözü bura yaz...”** — kod bu
 
 **W1-də olmayanlar (qəsdən):** “Yoxlanmadı” və “Özünü dinlə” — yazı həmişə telefonda yoxlanır, səs tanıma lazım deyil; ona görə ümumi “Yoxlanmadı ilə davam et” mətni (DesignLesson.tsx ~1279) W1-də görünmür. Neytral boz panel yalnız məşq cəhdindədir (08b). **Kod dəyişikliyi:** bugün yazı tapşırığında səhv paneli cavabı dərhal verir (`DesignLesson.tsx:1324` `answers`) və məşq cəhdi (`situRetry`) yalnız danışıq situasiyasındadır; əsas düymənin mətni qərar 6-ya görə “Yenidən cəhd et”dir. W1 üçün məşq cəhdi yeni davranışdır — sahibin təsdiqi lazımdır (mexanika §3 b.6 artıq V2 üçün bunu tələb edir).
 
-**İnteraktiv kadr (20):** üzə toxun → animasiya (**simulyasiya: səs faylı çalınmır**), sürət dəyişir və səs yeni sürətlə yenidən başlayır, dinləməmiş ↑ boz qalır və “Əvvəlcə səsi dinlə.” yazılır (`DesignLesson.tsx:1336, 1346`), “İndi dinləyə bilmirəm” mətni açır, Kömək 4 pilləni göstərir (söz bankı və ilk söz sahəyə yazır), sahə böyüyür, Enter/↑ göndərir, sadə yoxlayıcı (**simulyasiya: answerBack-in kiçik oxşarı**) Əla / Bir hissə qaldı → ikinci mesaj / Bir daha baxaq (cavabsız) → Yenidən cəhd et = məşq → boz panel + nümunə verir. Sahəyə fokusda boz klaviatura bloku görünür (**simulyasiya**).
+**İnteraktiv kadr (20):** ▶-ə toxun (qərar 10) → animasiya (**simulyasiya: səs faylı çalınmır**), sürət dəyişir və səs yeni sürətlə yenidən başlayır, dinləməmiş ↑ boz qalır və “Əvvəlcə səsi dinlə.” yazılır (`DesignLesson.tsx:1336, 1346`), “İndi dinləyə bilmirəm” mətni açır, Kömək 4 pilləni göstərir (söz bankı və ilk söz sahəyə yazır), sahə böyüyür, Enter/↑ göndərir, sadə yoxlayıcı (**simulyasiya: answerBack-in kiçik oxşarı**) Əla / Bir hissə qaldı → ikinci mesaj / Bir daha baxaq (cavabsız) → Yenidən cəhd et = məşq → boz panel + nümunə verir. Sahəyə fokusda boz klaviatura bloku görünür (**simulyasiya**).
 
 ---
 
@@ -75,7 +76,7 @@ Yazı sahəsinin placeholder-i: maketdə **“Sözü bura yaz...”** — kod bu
 | Rejim | Say | Bölmələr | Vizual şablon (maket kadrı) |
 |---|---:|---|---|
 | W1.cavab Cavab yaz | 75 | U1 9, U2 13, U3 13, U4 12, U5 15, U6 13 | **A. Söhbət** — mətn balonu; şəkil varsa **C. Media balonu** (kadr 13) |
-| W1.sesli Səsli mesaja yaz | 18 | U1 6, U2 7, U4 3, U5 2 | **B. Səsli mesaj** — danışan üz = ▶ (kadr 01–12) |
+| W1.sesli Səsli mesaja yaz | 18 | U1 6, U2 7, U4 3, U5 2 | **B. Səsli mesaj** — AudioPanel kartı lentdə (qərar 10; kadr 01–12) |
 | W1.ilk İlk mesaj | 16 | U1–U6 | **D. Boş söhbət / yeni kontakt** (kadr 15) |
 | W1.iki İki mesaj | 16 | U1–U6 | **E. Zaman zolağı** — hər mesajın öz vaxtı, 1/2 · 2/2 (kadr 14) |
 | W1.sekil Şəkil altı | 10 | U1 1, U3 2, U4 6, U5 1 | **F. Şəkil göndərmə** — böyük şəkil önizləməsi, sahə şəklin altında (kadr 16) |
@@ -182,7 +183,7 @@ Tətbiq ölçüsünə W1-in xalis təsiri (ortaq əşyalarsız): **~60 KB** (ava
 
 | Meyar (10 üzərindən) | Köhnə W1 | Yeni W1 | Qeyd |
 |---|---:|---:|---|
-| Vizual keyfiyyət | 5 | 8 | Divar kağızı, üz-düymə, balonlar; avatar kəsikləri real tətbiqdə yenidən ölçülməlidir |
+| Vizual keyfiyyət | 5 | 8 | Divar kağızı, səsli mesaj kartı, balonlar; avatar kəsikləri real tətbiqdə yenidən ölçülməlidir |
 | Orijinallıq | 4 | 7 | Üz = ▶ və ulduz naxışı BilTalk-ındır; ümumi quruluş (balon + composer) bütün messencerlərə oxşayır — bu qəsdəndir |
 | İstifadə rahatlığı | 6 | 8 | Göndər = cavab, bir əllə: sahə və ↑ aşağıdadır. Kömək yuxarıdadır (bir əllə çatmaq çətin) |
 | Digər ekranlardan fərq | 3 | 8 | Mikrofon yox, söhbət başlığı və composer var; S3 ilə balon dili ortaqdır — S3-də tərəf-müqabil zolağı və mikrofon dok-u var, W1-də yox |
@@ -224,7 +225,7 @@ Audit maketi tətbiqin kodu ilə tutuşdurdu. Düzəldilənlər (statik kadrlar 
 
 | # | Nə | İndi maketdə | Koddakı mənbə |
 |---|---|---|---|
-| 100 | Sürət düyməsi | 40 px, ən azı 58 px en, 18 px qalın yazı, #EDE9FE üstündə #5B21B6; ▶-nin (üzün) yanında, eyni sətirdə | `parts.tsx:187-189, 389-392` |
+| 100 | Sürət düyməsi | 40 px, ən azı 58 px en, 18 px qalın yazı, #EDE9FE üstündə #5B21B6; ▶-nin yanında, eyni sətirdə (qərar 10: üz artıq ▶ deyil) | `parts.tsx:187-189, 389-392` |
 | 101 | Dalğa | GlowLine: nazik xətt, çalınanda ortası qabarır; sütun, soldan sağa dolma, irəliləmə halqası yoxdur | `GlowLine.tsx:1-3` |
 | 105 | Yazı sahəsi | Ortaq `Field`: 60 px, künc 18, ağ, 1 px #E2E4EC, 44 px ↑ sahənin içində, fokusda 2 px #5B21B6 | `parts.tsx:294-306, 398, 407-408` |
 | 106 | Placeholder (d4_c09) | “Sözü bura yaz...” | `DesignLesson.tsx:1217` |
@@ -237,10 +238,10 @@ Audit maketi tətbiqin kodu ilə tutuşdurdu. Düzəldilənlər (statik kadrlar 
 | 118 | NÜMUNƏ çipi | Yazı #5B21B6, ▶ 14 px | `LessonSheets.tsx:24-30, 251` |
 | 119 | “Yazır” nöqtələri | 7 px, #6B6F82 | `TaskScreens.tsx:244-259, 1152` |
 
-**Sahibin qərarını gözləyənlər (maketdə dəyişdirilməyib):** üzün ▶ düyməsi olması (102), “DƏRS 4 · YAZI” yoxsa “DİNLƏMƏ” (103), bir sətirə yığılmış yuxarı hissə — KindChip, başlıq, situasiya kartı (104), “İndi dinləyə bilmirəm”in görünüşü və davranışı (107), Kömək kartının görünüşü və pillələri (108), düz paneldə mint “TƏLƏFFÜZÜ DİNLƏ” kartı (112), avatarlar (114).
+**Sahibin qərarını gözləyənlər (maketdə dəyişdirilməyib):** ~~üzün ▶ düyməsi olması (102)~~ — qərar 10 ilə bağlandı (üz düymə deyil), “DƏRS 4 · YAZI” yoxsa “DİNLƏMƏ” (103), ~~bir sətirə yığılmış yuxarı hissə (104)~~ — qərar 9 ilə bağlandı (sadə mətn), “İndi dinləyə bilmirəm”in görünüşü və davranışı (107), Kömək kartının görünüşü və pillələri (108), düz paneldə mint “TƏLƏFFÜZÜ DİNLƏ” kartı (112), avatarlar (114).
 
 **Koddan götürülə bilməyən (təxmini):**
-- Sürət düyməsinin yeri: kodda sıra “dalğa · sürət · ▶”-dir (`AudioBar`); üz-düymə solda qaldığı üçün (qərar 102) maketdə sıra “▶ (üz) · sürət · dalğa”dır. Üz adi ▶ düyməsi ilə əvəz olunsa, sıra koddakı kimi olacaq.
+- Sürət düyməsinin yeri (qərar 10, 16 Dek): üz-düymə çıxdı, kart tətbiqin AudioPanel-i kimidir — sətirdə avatar · ad/uzunluq · sürət · ▶, GlowLine sətrin altında (AudioPanel `GlowLine`-ı belə çəkir; AudioBar-ın “dalğa · sürət · ▶” sırası `waveHeight` verilən CallPanel-dədir).
 - Üzün ətrafındakı açıq lavanda halqa hərəkətsiz bəzəkdir (irəliləmə deyil), kodda yoxdur — qərar 102 ilə birlikdə həll olunur.
 - “Bir hissə qaldı!” kadrında (07) göndərilmiş birinci balonun altında ✎ çəkilib (hələ tam yoxlanmayıb); kodda yazı tapşırığı üçün bu hal yoxdur (yeni kod, §e b.5).
 - Göndərilən balonun daxili boşluğu maketdə 8/16 px-dir (gələn balonlarla bir), kodda 10/18 (`ChatTimeline.tsx:75`).
