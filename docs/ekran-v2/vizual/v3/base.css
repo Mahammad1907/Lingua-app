@@ -183,3 +183,7 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
    Restore the app sizes (parts.tsx MainButton 20 px bold; Capsule small 14 px semibold) for buttons that use the shared classes. */
 .phone button.mb{font-size:20px;font-weight:700}
 .phone button.cap,.phone button.cps{font-size:14px;font-weight:600}
+/* Main buttons drawn with .mbtn (S1, S3, W1) also lost their size to `.phone button{font:inherit}`. */
+.phone button.mbtn{font-size:20px;font-weight:700}
+/* "Qaydaya bax / Mənə başa sal" row of a result panel (LessonSheets.tsx pillRow: each pill in a flex:1 box, so a lone pill fills the row). */
+.phone .rppills{display:flex;gap:10px}.phone .rppills>*{flex:1;justify-content:center}

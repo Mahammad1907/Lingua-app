@@ -65,7 +65,7 @@ Mənbələr: `BUTUN_640_TAPSIRIQ_XERITESI.csv` sətir 37 və `src/data/unit1/les
 7. Bağlanış: tanış “Bye!” deyib əl yelləyir (bun_talk). Tanışın sətirləri açılır, sənin səsin səs olaraq qalır.
 8. Yekun “Yoxlanmadı”, sonda bir dəfə. Mətn və düymə koddan götürülüb (ortaq qərar 1):
    - mətn: “Səsin yazıldı, amma bu cihazda yoxlanmadı. Yenidən danışa və ya yoxlanmadan davam edə bilərsən.” (`DesignLesson.tsx:984`)
-   - düymə: “Yoxlanmadı ilə davam et” (`:1279`)
+   - düymə: “Davam et” (sahibin qərarı 1, `QERARLAR.md`; kodda hələ “Yoxlanmadı ilə davam et”)
    - Özünü dinlə: hər növbədə “▶ Sən” və “▶ Nümunə”.
 
 **Yazaraq cavab və nəticələr:** kadr 9 klaviatura, 10 “halını da de” (✓/○ nişanı aşağıdakı paneldə, bir sətirdə; tam panel yox), 11 “Bir də de · bu, məşqdir” (boz nişan, panel yox), 12 Əla, 13 Düzgündür + Köməklə, 14 Bir daha baxaq.
