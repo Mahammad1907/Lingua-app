@@ -143,7 +143,8 @@ function task(t, src, quiet, order) {
   }
   if (t.type === 'choice') {
     const listening = Boolean(t.audio);
-    if (!quiet && !listening) for (const o of t.options || []) if (sayable(o)) add(n, o, src);
+    // R1 “Cavabsız qalan” (V2 chatPick): a reading task — tapping a message selects it, nothing is read aloud.
+    if (!quiet && !listening && !t.chatPick) for (const o of t.options || []) if (sayable(o)) add(n, o, src);
   }
   if (t.type === 'write') for (const w of t.tiles || []) if (!/^[.,!?]+$/.test(w)) add(n, w, src);
   if (t.type === 'match' && t.mode === 'reply') for (const r of t.rows || []) add(n, r.az, src);

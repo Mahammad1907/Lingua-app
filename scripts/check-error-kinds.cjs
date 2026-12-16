@@ -44,6 +44,13 @@ for (const lesson of designLessons) for (const card of [...lesson.cards, ...(les
   for (const v of card.variants) keys.add(kindTagKey(lesson.id, card.id, 'main', v));
   for (const v of card.review?.variants ?? []) keys.add(kindTagKey(lesson.id, card.id, 'review', v));
 }
+// A card replaced by a V2 screen override (src/data/screens) keeps its lines: they must still name the OLD card's variants.
+const { REPLACED_CARDS } = require('../src/data/screens/index.ts');
+for (const [at, card] of REPLACED_CARDS) {
+  const lessonId = at.split('|')[0];
+  for (const v of card.variants) keys.add(kindTagKey(lessonId, card.id, 'main', v));
+  for (const v of card.review?.variants ?? []) keys.add(kindTagKey(lessonId, card.id, 'review', v));
+}
 for (const k of Object.keys(KIND_TAGS)) if (!keys.has(k)) errors.push(`errorKindTags.ts: “${k}” heç bir variantı göstərmir (köhnə sətir)`);
 assert.ok(Object.keys(KIND_TAGS).length >= 1300, 'Bölmə 1–4 table present');
 if (errors.length) { console.error(`check-error-kinds: ${errors.length} FAIL\n  ${errors.slice(0, 40).join('\n  ')}`); process.exit(1); }

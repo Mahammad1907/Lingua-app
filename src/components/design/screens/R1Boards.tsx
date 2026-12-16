@@ -1,0 +1,196 @@
+// V2 R1 “Oxu və et” boards (pilot, 16 Dec 2026). Mockup: docs/ekran-v2/vizual/v3/R1.html (frames R1_01–R1_14, R1_20),
+// plan v3/R1_plan.md. Reading only: nothing here is read aloud before the answer (R1 rule), so no onSay.
+// Tap a note, then a guest (Codex Q9: tap-tap is the main way for the pilot; dragging is not built yet).
+import { Image } from 'expo-image';
+import { useContext, useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import type { ChoiceTask, DragTask, Guest, Who } from '../../../data/designLessonTypes';
+import { ART_MIN, useArtFit, useArtLayout } from '../fit';
+import { DenseFit } from '../parts';
+import { Avatar } from '../TaskScreens';
+import { d } from '../theme';
+
+const ART = {
+  room: require('../../../../assets/screens/r1/bg_party_room.webp'),
+  curly: require('../../../../assets/screens/r1/curly_neutral.webp'),
+  glasses: require('../../../../assets/screens/r1/glasses_neutral.webp'),
+  bun: require('../../../../assets/screens/r1/bun_talk.webp'),
+  bag: require('../../../../assets/screens/r1/backpack.webp'),
+  sticky: require('../../../../assets/screens/r1/sticky_note.webp'),
+  torn: require('../../../../assets/screens/r1/note_torn.webp'),
+};
+// Paper of each note, in chip order (mockup: yellow sticky, torn white page, pink sticky).
+const PAPER = ['sticky', 'torn', 'pink'] as const;
+const TILT = ['-4deg', '3deg', '-2deg'];
+const FIG_RATIO: Record<Guest['art'], number> = { curly: 258 / 427, glasses: 234 / 418, bun: 256 / 413 };
+
+/** Full height of the scene at art 1 (guests strip + cork board); it shrinks with the picture factor like every picture. */
+const SCENE_H = 330;
+const STRIP = 98;
+
+function Paper({ kind, width, children }: { kind: typeof PAPER[number]; width: number; children: React.ReactNode }) {
+  if (kind === 'pink') return <View style={[n.pink, { width, height: width * 0.92 }]}><View style={n.pinkFold} />{children}</View>;
+  const h = kind === 'torn' ? width * 271 / 320 : width * 306 / 320;
+  return <View style={{ width, height: h }}>
+    <Image source={kind === 'torn' ? ART.torn : ART.sticky} style={StyleSheet.absoluteFill} contentFit="contain" />
+    {children}
+  </View>;
+}
+
+function NoteText({ text, size }: { text: string; size: number }) {
+  return <View style={[StyleSheet.absoluteFill, n.noteTextBox]}><Text style={[n.noteText, { fontSize: size, lineHeight: size + 4 }]}>{text}</Text></View>;
+}
+
+function GuestCard({ guest, label, height, children, zone, mark, onPress }: {
+  guest: Guest; label: string; height: number; children?: React.ReactNode; zone: boolean; mark?: 'correct' | 'wrong'; onPress?: () => void;
+}) {
+  const figH = height * 1.85;
+  return <Pressable accessibilityRole="button" accessibilityLabel={label} disabled={!onPress} onPress={onPress}
+    style={[n.guest, { height }, zone && n.zone, mark === 'correct' && n.right, mark === 'wrong' && n.wrong]}>
+    <View style={n.guestClip}>
+      {guest.door ? <View style={[n.door, guest.door === 'out' && n.doorOut]}><View style={n.snow} /></View> : null}
+      <View style={[n.figure, { height: figH, width: figH * FIG_RATIO[guest.art] }]}>
+        <Image source={ART[guest.art]} style={StyleSheet.absoluteFill} contentFit="contain" />
+        {guest.blankBadge ? <View style={n.badge}><View style={n.badgeBand} /></View> : null}
+      </View>
+      {guest.door ? <Image source={ART.bag} style={n.bag} contentFit="contain" /> : null}
+    </View>
+    {label && !guest.blankBadge && !guest.says ? <Text style={n.name}>{label}</Text> : null}
+    {guest.says ? <View style={n.says}><Text style={n.saysText}>{guest.says}</Text></View> : null}
+    {children}
+  </Pressable>;
+}
+
+/** R1 “Kimə?”: notes on a cork board, guests above. placed = guest id → note. */
+export function NotesBoard({ task, placed, onChange, marks, disabled }: {
+  task: DragTask; placed: Record<string, string>; onChange: (next: Record<string, string>) => void; marks?: Record<string, 'correct' | 'wrong'>; disabled?: boolean;
+}) {
+  const art = useArtFit(); const onArt = useArtLayout(); const dense = useContext(DenseFit);
+  const [selected, setSelected] = useState('');
+  const [width, setWidth] = useState(0);
+  const height = Math.round(SCENE_H * Math.max(art, ART_MIN));
+  const board = height - STRIP - 12;
+  const noteW = Math.min(98, Math.round(board * 0.5));
+  const heldOf = (note: string) => Object.entries(placed).find(([, v]) => v === note)?.[0];
+  const give = (guest: string) => {
+    if (!selected) {
+      // Tap a handed note: it goes back to the board.
+      if (placed[guest]) { const { [guest]: _gone, ...rest } = placed; onChange(rest); }
+      return;
+    }
+    const rest = Object.fromEntries(Object.entries(placed).filter(([k, v]) => v !== selected && k !== guest));
+    onChange({ ...rest, [guest]: selected }); setSelected('');
+  };
+  const guests = task.people.map(p => ({ ...p, guest: task.guests?.[p.id] })).filter(p => p.guest);
+  return <View onLayout={e => { onArt?.(e); setWidth(e.nativeEvent.layout.width); }} style={[n.scene, { height }]}>
+    <Image source={ART.room} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="top" />
+    <View style={[n.board, { top: STRIP + 12 }]} />
+    <View style={[n.strip, { height: STRIP, gap: dense ? 6 : 8 }]}>
+      {guests.map(p => {
+        const note = placed[p.id]; const i = task.chips.indexOf(note);
+        return <View key={p.id} style={n.col}>
+          <GuestCard guest={p.guest!} label={p.label ?? ''} height={STRIP} zone={Boolean(selected) && !disabled} mark={marks?.[p.id]}
+            onPress={disabled ? undefined : () => give(p.id)} />
+          {note ? <View pointerEvents="none" style={[n.held, { transform: [{ rotate: TILT[i] ?? '0deg' }] }]}>
+            <Paper kind={PAPER[i] ?? 'sticky'} width={80}><NoteText text={note} size={14} /></Paper>
+          </View> : null}
+        </View>;
+      })}
+    </View>
+    <View style={[n.notes, { top: STRIP + 12 + 22 + 6, bottom: 6 }]}>
+      {task.chips.map((c, i) => {
+        const given = Boolean(heldOf(c));
+        const odd = i % 2 === 0;
+        return <View key={c} style={[n.noteCol, { justifyContent: odd ? 'flex-start' : 'flex-end', paddingTop: odd ? 20 : 0 }]}>
+          {given ? <View style={[n.spot, { width: noteW, height: noteW * 0.9 }]} />
+            : <Pressable accessibilityRole="button" accessibilityLabel={`Qeyd: ${c}`} accessibilityState={{ selected: selected === c, disabled }} disabled={disabled}
+              onPress={() => setSelected(v => v === c ? '' : c)}
+              style={[n.note, { transform: [{ rotate: selected === c ? '0deg' : TILT[i] ?? '0deg' }, { scale: selected === c ? 1.06 : 1 }] }, selected === c && n.lift]}>
+              <View style={n.pin} />
+              <Paper kind={PAPER[i] ?? 'sticky'} width={noteW}><NoteText text={c} size={width && width < 330 ? 16 : 18} /></Paper>
+            </Pressable>}
+        </View>;
+      })}
+    </View>
+  </View>;
+}
+
+const nameColor = (who: Who) => who === 'G' ? d.purple : who === 'B' ? d.orangeText : d.slate;
+
+/** R1 “Cavabsız qalan”: a group chat on a phone lying on the desk; tap the message. `shown` = the options still on (Kömək). */
+export function ChatPickBoard({ task, choice, onPick, shown, mark, disabled }: {
+  task: ChoiceTask; choice: string; onPick: (v: string) => void; shown: string[]; mark?: 'correct' | 'wrong'; disabled?: boolean;
+}) {
+  const dense = useContext(DenseFit);
+  const chat = task.chatPick!;
+  return <View style={[n.desk, dense && { padding: 6 }]}>
+    <View style={[n.device, dense && { padding: 6 }]}>
+      <View style={n.screen}>
+        <View style={[n.bar, dense && { paddingVertical: 6, marginBottom: 4 }]}><Text style={n.barTitle}>{chat.group}</Text><Text style={n.barSub}>{chat.members} nəfər</Text></View>
+        <View style={{ gap: dense ? 4 : 6, paddingHorizontal: 8, paddingBottom: 8 }}>
+          {chat.lines.map(l => {
+            const on = shown.includes(l.text); const sel = choice === l.text;
+            return <Pressable key={l.text} accessibilityRole="button" accessibilityLabel={`${l.name}: ${l.text}`} accessibilityState={{ selected: sel, disabled: disabled || !on }}
+              disabled={disabled || !on} onPress={() => onPick(sel ? '' : l.text)}
+              style={[n.msg, sel && n.msgSel, sel && mark === 'correct' && n.msgRight, sel && mark === 'wrong' && n.msgWrong, !on && { opacity: .35 }]}>
+              <Avatar who={l.from} size={32} />
+              <View style={[n.bubble, dense && { paddingVertical: 6 }]}>
+                <Text style={[n.from, { color: nameColor(l.from) }]}>{l.name}</Text>
+                <Text style={n.msgText}>{l.text}</Text>
+              </View>
+              {sel ? <View style={[n.tick, mark === 'wrong' && { backgroundColor: d.red }]}><Text style={n.tickText}>{mark === 'wrong' ? '✕' : '✓'}</Text></View> : null}
+            </Pressable>;
+          })}
+        </View>
+      </View>
+    </View>
+  </View>;
+}
+
+const n = StyleSheet.create({
+  scene: { borderRadius: 24, overflow: 'hidden', backgroundColor: '#F1E3D3' },
+  strip: { position: 'absolute', left: 8, right: 8, top: 6, flexDirection: 'row', zIndex: 4 },
+  col: { flex: 1, minWidth: 0 },
+  guest: { borderRadius: 16, borderWidth: 3, borderColor: '#fff', backgroundColor: 'rgba(255,248,238,.55)', shadowColor: '#3C1E0A', shadowOpacity: .22, shadowRadius: 5, shadowOffset: { width: 0, height: 4 }, elevation: 3 },
+  guestClip: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderRadius: 13, overflow: 'hidden', alignItems: 'center' },
+  figure: { position: 'absolute', top: 4 },
+  zone: { borderColor: d.violetLight, borderStyle: 'dashed' },
+  right: { borderColor: d.green },
+  wrong: { borderColor: d.red },
+  door: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderWidth: 5, borderBottomWidth: 0, borderColor: '#8A5A3C', borderTopLeftRadius: 12, borderTopRightRadius: 12, backgroundColor: '#2E3D72' },
+  doorOut: { backgroundColor: '#3C4F86' },
+  snow: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, opacity: .25, backgroundColor: '#fff' },
+  bag: { position: 'absolute', left: 2, bottom: 2, width: 30, height: 35 },
+  badge: { position: 'absolute', left: '55%', top: '44%', width: 24, height: 17, borderRadius: 3, backgroundColor: '#fff', overflow: 'hidden', transform: [{ rotate: '-4deg' }], shadowColor: '#000', shadowOpacity: .35, shadowRadius: 1, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
+  badgeBand: { height: 5, backgroundColor: '#DC2626' },
+  name: { position: 'absolute', left: 4, top: 4, backgroundColor: '#fff', borderRadius: 12, paddingHorizontal: 10, fontSize: 15, lineHeight: 20, fontWeight: '800', color: d.ink, overflow: 'hidden' },
+  says: { position: 'absolute', right: 3, top: 2, backgroundColor: '#fff', borderTopLeftRadius: 12, borderTopRightRadius: 12, borderBottomRightRadius: 12, borderBottomLeftRadius: 4, paddingHorizontal: 8, maxWidth: '96%', shadowColor: '#1C1A2E', shadowOpacity: .16, shadowRadius: 4, shadowOffset: { width: 0, height: 3 }, elevation: 2 },
+  saysText: { fontSize: 15, lineHeight: 19, fontWeight: '800', color: d.ink },
+  held: { position: 'absolute', top: 72, alignSelf: 'center', zIndex: 6, shadowColor: '#281405', shadowOpacity: .35, shadowRadius: 3, shadowOffset: { width: 0, height: 3 }, elevation: 4 },
+  board: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: '#C99A66', borderTopWidth: 6, borderTopColor: '#9C6B45', borderTopLeftRadius: 22, borderTopRightRadius: 22 },
+  notes: { position: 'absolute', left: 8, right: 8, flexDirection: 'row', zIndex: 5 },
+  noteCol: { flex: 1, alignItems: 'center' },
+  note: { shadowColor: '#3C1E0A', shadowOpacity: .28, shadowRadius: 2, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
+  lift: { shadowOpacity: .35, shadowRadius: 10, shadowOffset: { width: 0, height: 16 }, elevation: 8 },
+  pin: { position: 'absolute', left: '50%', top: -4, width: 14, height: 14, marginLeft: -7, borderRadius: 7, backgroundColor: '#DC2626', zIndex: 2 },
+  spot: { borderWidth: 2, borderStyle: 'dashed', borderColor: 'rgba(255,255,255,.75)', borderRadius: 12 },
+  pink: { backgroundColor: '#F9C9D4', borderRadius: 3 },
+  pinkFold: { position: 'absolute', right: 0, bottom: 0, width: 16, height: 16, backgroundColor: '#EFA9BA', borderTopLeftRadius: 4 },
+  noteTextBox: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8, paddingTop: 6 },
+  noteText: { textAlign: 'center', color: '#23306B', fontWeight: '800' },
+  desk: { borderRadius: 24, overflow: 'hidden', backgroundColor: '#B98251', padding: 11, alignItems: 'center' },
+  device: { width: '100%', maxWidth: 320, borderRadius: 30, backgroundColor: '#1E1B2E', padding: 9 },
+  screen: { borderRadius: 22, backgroundColor: '#F6F4FB', overflow: 'hidden' },
+  bar: { flexDirection: 'row', alignItems: 'baseline', gap: 8, paddingVertical: 9, paddingHorizontal: 16, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#E4E1EE', marginBottom: 6 },
+  barTitle: { fontSize: 16, fontWeight: '800', color: d.ink },
+  barSub: { fontSize: 13, fontWeight: '700', color: d.inkSoft },
+  msg: { flexDirection: 'row', alignItems: 'flex-end', gap: 8, borderRadius: 18, padding: 3, borderWidth: 3, borderColor: 'transparent' },
+  msgSel: { borderColor: d.purple, backgroundColor: d.purpleSoft },
+  msgRight: { borderColor: d.green, backgroundColor: d.greenSoft },
+  msgWrong: { borderColor: d.red, backgroundColor: d.redSoft },
+  bubble: { flexShrink: 1, backgroundColor: '#fff', borderTopLeftRadius: 20, borderTopRightRadius: 20, borderBottomRightRadius: 20, borderBottomLeftRadius: 6, paddingVertical: 11, paddingHorizontal: 16, shadowColor: d.shadow, shadowOpacity: .06, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 1 },
+  from: { fontSize: 13, lineHeight: 17, fontWeight: '800' },
+  msgText: { fontSize: 17, lineHeight: 23, fontWeight: '700', color: d.ink },
+  tick: { position: 'absolute', right: -4, top: -6, width: 22, height: 22, borderRadius: 11, backgroundColor: d.purple, borderWidth: 2, borderColor: '#fff', alignItems: 'center', justifyContent: 'center' },
+  tickText: { color: '#fff', fontSize: 12, fontWeight: '900', lineHeight: 14 },
+});

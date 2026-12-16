@@ -2,7 +2,7 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **15 dekabr 2026 (Tapşırıq 2 icrası: sıra xəritəsi, Tessa U1–U3, imtahan mərhələ 1)**.
+Son yenilənmə: **16 dekabr 2026 (V2: ilk ekran R1 kodlaşdırıldı, pilot Dərs 4)**.
 
 > **⚠ İKİ SÖHBƏT EYNİ VAXTDA İŞLƏYİR (15 Dek 2026, sahib)**
 > - **Səs söhbəti** (Claude, branch `claude/gifted-thompson-fr83ar`) bu işləri görür. Sahib dedi: “əvvəl kod düzəlişi et, sonra səsləri yaz”.
@@ -22,6 +22,14 @@ Son yenilənmə: **15 dekabr 2026 (Tapşırıq 2 icrası: sıra xəritəsi, Tess
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 🆕 16 dekabr — Yeni V2 ekranı R1 “Oxu və et” (pilot: Dərs 4, tapşırıq 2 və 7)
+Açar: `src/config/screensPilot.ts` (`SCREENS_ON[1]`). Orijinal dərs faylı dəyişmədi. Codex üçün: `docs/previews/ekranlar/CODEX_MUZAKIRE_R1.md`.
+- [ ] **Tapşırıq 2 “Qeydləri qonaqlara ver”:** böyük başlıq yoxdur, çipdə “DƏRS 4 · OXU”, altında 2 sətir. Yuxarıda 3 qonaq (Ali qapıda, boş ad kartlı qonaq, “Hi! I'm Nora.”), aşağıda mantar lövhədə 3 qeyd. Qeydə toxun → qonağa toxun → qeyd qonağın altına asılır; asılmış qeydə toxunanda lövhəyə qayıdır. Hər qonağa qeyd verilənə qədər “Yoxla” bağlıdır.
+- [ ] **Səhv:** “Bir daha baxaq” — yalnız istiqamət (“Ali qapıdan indicə girir…”), düz cavab göstərilmir. **Düz:** “Əla!”, 3 qeydi diktorla dinləmək olur.
+- [ ] **Tapşırıq 7 “Cavabsız qalan sual”:** masadakı telefonda “Kurs” çatı, 3 mesaj. İloranın mesajı düzdür. Kömək → “Variantları azalt” bir mesajı söndürür, cavab “Köməklə” yazılır. Heç bir mesaj səsli oxunmur.
+- [ ] **Ölçü:** kiçik telefonda (iPhone SE) ekran sürüşmür (brauzerdə 360×640, 375×667, 430×932-də sürüşmədi). Şəkillər bulanıq görünürmü (fiqurlar ~420 px mənbədir; HD poz gələndə dəyişir)?
+- [ ] **Təkrar versiyalar** (səhv edəndə dərsin sonunda): “Ziyafət bitir…” (Goodbye! / You too! / I'm fine, thanks.) və “İdman klubu” çatı.
 
 ### 🆕 16 dekabr — Danışan üz (pilot: Dərs 4, tapşırıq 10 “Səslə cavab ver”)
 - [ ] **Ağız səslə gedirmi:** ▶ bas — İloranın ağzı “How are you?” ilə açılıb-bağlanır, səs bitəndə bağlanır. Gecikmə hiss olunurmu (ağız səsdən qabaq/geri)? 0.5x və 1.25x-də də yoxla.

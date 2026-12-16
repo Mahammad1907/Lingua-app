@@ -1,0 +1,80 @@
+// V2 screens, Bölmə 1 (pilot, 16 Dec 2026): Dərs 4 tasks drawn with the new mechanics (docs/ekran-v2/vizual/v3,
+// map docs/ekran-v2/is/map/out/u1_d4.json). The lesson file stays as it is (owner, 15 Dec 2026: “Orijinal dərs faylları
+// pilot müddətində dəyişməsin”); src/data/screens/index.ts swaps these in by id while the unit's switch is on.
+import { ex, other, pick } from '../unit1/build';
+import type { ScreenOverride } from './index';
+
+const fieldOf = (field: string, short: string, explain: ReturnType<typeof ex>, kind?: 'reply') => ({ field, ...other(short, explain, kind) });
+
+export const unit1Screens: Record<string, ScreenOverride> = {
+  // R1 “Kimə?” — Qeydləri qonaqlara ver (mockup v3/R1.html, frames R1_01–R1_14).
+  d4_c02: {
+    type: 'drag', screen: 'R1.kime', title: 'Qeydləri qonaqlara ver',
+    why: 'Gələnə salam, adı bilinməyənə ad sualı, tanış olana xoş söz.',
+    hint: 'Qonağa bax: yenicə gəlib, adı bilinmir, yoxsa artıq tanışdır?',
+    prompt: 'İlora qonaqlara qeyd yazıb.\nHər qeydi uyğun qonağa ver.',
+    people: [{ id: 'ali', label: 'Ali' }, { id: 'badge', label: 'Ad kartı boş olan qonaq' }, { id: 'nora', label: 'Nora' }],
+    guests: { ali: { art: 'curly', door: 'in' }, badge: { art: 'glasses', blankBadge: true }, nora: { art: 'bun', says: "Hi! I'm Nora." } },
+    chips: ['Nice to meet you.', "What's your name?", 'Hello!'],
+    answers: { ali: 'Hello!', badge: "What's your name?", nora: 'Nice to meet you.' },
+    variants: [
+      fieldOf('ali', 'Ali qapıdan indicə girir. Ona ilk deyilən söz lazımdır.',
+        ex('Ali — Hello!', 'Gələn adamı əvvəl salamlayırlar.', 'Hello! — gələnə ilk söz.', 'Hello!'), 'reply'),
+      fieldOf('badge', 'Bu qonağın adı bilinmir: kartı boşdur.',
+        ex("Ad kartı boş olan qonaq — What's your name?", 'Adı bilinməyəndən adını soruşurlar.', "What's your name? — ad sualı.", "Hi! What's your name?"), 'reply'),
+      fieldOf('nora', 'Nora adını artıq deyib. İndi xoş söz deyilir.',
+        ex('Nora — Nice to meet you.', 'Ad deyiləndən sonra tanışlığa xoş söz deyilir.', 'Nice to meet you. — tanış olduğuma şadam.', 'Nice to meet you.'), 'reply'),
+    ],
+    review: {
+      title: 'Qeydləri qonaqlara ver', screen: 'R1.kime',
+      why: 'Gedənə sağollaşma, xoş sözə cavab, hal sualına cavab.',
+      hint: 'Qonağa bax: gedir, sənə xoş söz deyib, yoxsa halını soruşur?',
+      prompt: 'Ziyafət bitir. İlora qonaqlara yenə qeyd yazıb.\nHər qeydi uyğun qonağa ver.',
+      people: [{ id: 'ali', label: 'Ali' }, { id: 'meet', label: 'Xoş söz deyən qonaq' }, { id: 'nora', label: 'Nora' }],
+      guests: { ali: { art: 'curly', door: 'out' }, meet: { art: 'glasses', says: 'Nice to meet you!' }, nora: { art: 'bun', says: 'How are you?' } },
+      chips: ["I'm fine, thanks.", 'Goodbye!', 'You too!'],
+      answers: { ali: 'Goodbye!', meet: 'You too!', nora: "I'm fine, thanks." },
+      variants: [
+        fieldOf('ali', 'Ali çantası ilə qapıdan çıxır. Gedənə sağollaşırlar.',
+          ex('Ali — Goodbye!', 'Gedən adama sağollaşma sözü deyilir.', 'Goodbye! — görüşənədək.', 'Goodbye!'), 'reply'),
+        fieldOf('meet', 'Bu qonaq xoş söz deyib. Ona eyni xoş sözlə cavab verilir.',
+          ex('Xoş söz deyən qonaq — You too!', '“Nice to meet you!” sözünə “You too!” ilə cavab verilir.', 'You too! — mən də.', 'You too!'), 'reply'),
+        fieldOf('nora', 'Nora halını soruşur. Ona halını deyirsən.',
+          ex("Nora — I'm fine, thanks.", '“How are you?” sualına öz halını deyirsən.', "I'm fine, thanks. — yaxşıyam, sağ ol.", "I'm fine, thanks."), 'reply'),
+      ],
+    },
+  },
+  // R1 “Cavabsız qalan” — Kurs çatında cavabsız sual (mockup v3/R1.html, frame R1_20).
+  d4_c07: {
+    type: 'choice', screen: 'R1.cavabsiz', title: 'Cavabsız qalan sual',
+    why: 'İlora “And you?” soruşdu, amma ona hələ heç kim cavab verməyib.',
+    hint: 'Kim kimə sual verib? Hər suala kim cavab verib, yoxla.',
+    prompt: 'Kurs çatında bir sual cavabsız qalıb.\nOnu tap və toxun.',
+    chatPick: { group: 'Kurs', members: 3, lines: [
+      { from: 'B', name: '{B}', text: 'Hi! How are you?' },
+      { from: 'G', name: '{G}', text: "I'm OK, thanks. And you?" },
+      { from: 'other', name: 'Nora', text: "Hi, {NE:B}! I'm fine, thanks." },
+    ] },
+    options: ['Hi! How are you?', "I'm OK, thanks. And you?", "Hi, {NE:B}! I'm fine, thanks."], answer: "I'm OK, thanks. And you?",
+    variants: [
+      pick('Hi! How are you?', '{B:gen} sualına artıq cavab verilib.', ex("{G} — I'm OK, thanks. And you?", '{B:gen} sualına {G} və Nora cavab verib. {G:gen} “And you?” sualı isə cavabsız qalıb.', 'And you? — bəs sən? Cavab gözləyir.', "I'm OK, thanks. And you?"), 'reply'),
+      pick("Hi, {NE:B}! I'm fine, thanks.", 'Nora sual vermir, {B:dat} halını deyir.', ex("{G} — I'm OK, thanks. And you?", 'Noranın mesajı cavabdır, sual deyil. Cavabsız qalan {G:gen} “And you?” sualıdır.', 'And you? — bəs sən? Cavab gözləyir.', "I'm OK, thanks. And you?"), 'reply'),
+    ],
+    review: {
+      title: 'Cavabsız qalan sual', screen: 'R1.cavabsiz',
+      why: 'Murad “And you?” soruşdu, amma ona hələ heç kim cavab verməyib.',
+      hint: 'Kim kimə sual verib? Hər suala kim cavab verib, yoxla.',
+      prompt: 'İdman klubunun çatında bir sual cavabsız qalıb.\nOnu tap və toxun.',
+      chatPick: { group: 'İdman klubu', members: 3, lines: [
+        { from: 'other', name: 'Ali', text: 'Hello! How are you?' },
+        { from: 'other', name: 'Murad', text: "I'm not great. And you?" },
+        { from: 'other', name: 'Nora', text: "Hi, Ali! I'm OK, thanks." },
+      ] },
+      options: ['Hello! How are you?', "I'm not great. And you?", "Hi, Ali! I'm OK, thanks."], answer: "I'm not great. And you?",
+      variants: [
+        pick('Hello! How are you?', 'Alinin sualına artıq cavab verilib.', ex("Murad — I'm not great. And you?", 'Alinin sualına Murad və Nora cavab verib. Muradın “And you?” sualı isə cavabsız qalıb.', 'And you? — bəs sən? Cavab gözləyir.', 'And you?'), 'reply'),
+        pick("Hi, Ali! I'm OK, thanks.", 'Nora sual vermir, Aliyə halını deyir.', ex("Murad — I'm not great. And you?", 'Noranın mesajı cavabdır, sual deyil. Cavabsız qalan Muradın “And you?” sualıdır.', 'And you? — bəs sən? Cavab gözləyir.', 'And you?'), 'reply'),
+      ],
+    },
+  },
+};

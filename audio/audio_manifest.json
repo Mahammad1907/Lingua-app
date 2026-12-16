@@ -614,7 +614,6 @@
    "text": "Hello! How are you?",
    "say": "Hello. How are you?",
    "sources": [
-    "a1_en_b1_v2_d4/d4_c07/review",
     "a1_en_b1_v2_d5/d5_c09/review",
     "a1_en_b1_v2_d7/d7_c11",
     "a1_en_b2_d2/u2d2_c04/review"
@@ -1171,24 +1170,6 @@
    "say": "I'm English.",
    "sources": [
     "a1_en_b3_d3b/u3d3b_c15/review"
-   ]
-  },
-  {
-   "id": "boy_e215d2d123",
-   "role": "boy",
-   "text": "I'm fine, thanks.",
-   "say": "I'm fine, thanks.",
-   "sources": [
-    "a1_en_b1_v2_d4/d4_c07/review"
-   ]
-  },
-  {
-   "id": "boy_a66f36db41",
-   "role": "boy",
-   "text": "I'm fine, thanks. And you?",
-   "say": "I'm fine, thanks. And you?",
-   "sources": [
-    "a1_en_b1_v2_d4/d4_c07"
    ]
   },
   {
@@ -2694,7 +2675,6 @@
    "sources": [
     "a1_en_b1_v2_d3/d3_c05",
     "a1_en_b1_v2_d3/d3_c13",
-    "a1_en_b1_v2_d4/d4_c02",
     "a1_en_b3_d1/u3d1_c15"
    ]
   },
@@ -2918,15 +2898,6 @@
    "say": "Yes. It's delicious.",
    "sources": [
     "a1_en_b6_d8/u6d8_c10/review"
-   ]
-  },
-  {
-   "id": "boy_f1fa6fdca3",
-   "role": "boy",
-   "text": "You too!",
-   "say": "You too.",
-   "sources": [
-    "a1_en_b1_v2_d4/d4_c02/review"
    ]
   },
   {
@@ -5515,8 +5486,8 @@
     "a1_en_b1_v2_d1/d1_c05",
     "a1_en_b1_v2_d1/d1_c11a/review",
     "a1_en_b1_v2_d2/d2_c05/review",
-    "a1_en_b1_v2_d4/d4_c02",
-    "a1_en_b1_v2_d8/d8_c05/review"
+    "a1_en_b1_v2_d8/d8_c05/review",
+    "a1_en_b4_d1_2/u4d1_c10/review"
    ]
   },
   {
@@ -5665,7 +5636,6 @@
    "text": "Hi! How are you?",
    "say": "Hi. How are you?",
    "sources": [
-    "a1_en_b1_v2_d4/d4_c07",
     "a1_en_b1_v2_d5/d5_c09",
     "a1_en_b1_v2_d8/d8_c10",
     "a1_en_b1_v2_d8/d8_c08",
@@ -5937,8 +5907,7 @@
    "text": "I'm [ad]",
    "say": "I'm",
    "sources": [
-    "a1_en_b1_v2_d2/d2_c05",
-    "a1_en_b1_v2_d4/d4_c02/review"
+    "a1_en_b1_v2_d2/d2_c05"
    ]
   },
   {
@@ -6127,30 +6096,12 @@
    ]
   },
   {
-   "id": "girl_df6293b205",
-   "role": "girl",
-   "text": "I'm not great. And you?",
-   "say": "I'm not great. And you?",
-   "sources": [
-    "a1_en_b1_v2_d4/d4_c07/review"
-   ]
-  },
-  {
    "id": "girl_69628ee31b",
    "role": "girl",
    "text": "I'm OK, thanks!",
    "say": "I'm OK, thanks.",
    "sources": [
     "a1_en_b1_v2_d4/d4_c11/review"
-   ]
-  },
-  {
-   "id": "girl_6603f23e72",
-   "role": "girl",
-   "text": "I'm OK. Bye!",
-   "say": "I'm OK. Bye.",
-   "sources": [
-    "a1_en_b1_v2_d4/d4_c07"
    ]
   },
   {
@@ -8366,6 +8317,7 @@
    "text": "And you?",
    "say": "And you?",
    "sources": [
+    "a1_en_b1_v2_d4/d4_c07/review",
     "a1_en_b1_v2_d4/vocabulary",
     "a1_en_b1_v2_d8/d8_p1",
     "a1_en_b1_v2_d8/d8_p1/review"
@@ -11128,7 +11080,6 @@
    "text": "fine",
    "say": "fine",
    "sources": [
-    "a1_en_b1_v2_d4/d4_c07/review",
     "a1_en_b2_d1a/u2d1a_c09",
     "a1_en_b2_d2_2/u2d2_c14"
    ]
@@ -13100,15 +13051,6 @@
    ]
   },
   {
-   "id": "narrator_d3a2184f8d",
-   "role": "narrator",
-   "text": "Hi! What’s your name? I’m [ad]. Nice to meet you!",
-   "say": "Hi. What’s your name? I’m. Nice to meet you.",
-   "sources": [
-    "a1_en_b1_v2_d4/d4_c02"
-   ]
-  },
-  {
    "id": "narrator_dbc9d59a9a",
    "role": "narrator",
    "text": "Hi! What's your phone number?",
@@ -14693,8 +14635,8 @@
    "text": "I'm fine, thanks.",
    "say": "I'm fine, thanks.",
    "sources": [
+    "a1_en_b1_v2_d4/d4_c02/review",
     "a1_en_b1_v2_d4/d4_c06",
-    "a1_en_b1_v2_d4/d4_c07/review",
     "a1_en_b1_v2_d4/d4_c08",
     "a1_en_b1_v2_d4/d4_p1",
     "a1_en_b1_v2_d4/vocabulary"
@@ -15495,6 +15437,7 @@
    "text": "I'm OK, thanks. And you?",
    "say": "I'm OK, thanks. And you?",
    "sources": [
+    "a1_en_b1_v2_d4/d4_c07",
     "a1_en_b1_v2_d4/d4_p1/review"
    ]
   },
@@ -15519,15 +15462,6 @@
     "a1_en_b1_v2_d4/d4_c09",
     "a1_en_b1_v2_d4/d4_p2/review",
     "a1_en_b1_v2_d4/d4_p3/review"
-   ]
-  },
-  {
-   "id": "narrator_a3a0bf5b68",
-   "role": "narrator",
-   "text": "I'm OK. Bye!",
-   "say": "I'm OK. Bye.",
-   "sources": [
-    "a1_en_b1_v2_d4/d4_c07"
    ]
   },
   {
@@ -19071,7 +19005,7 @@
     "a1_en_b1_v2_d2/d2_p1/review",
     "a1_en_b1_v2_d3/d3_c04",
     "a1_en_b1_v2_d3/d3_c04/review",
-    "a1_en_b1_v2_d4/d4_c07"
+    "a1_en_b1_v2_d5/d5_p3/review"
    ]
   },
   {
@@ -19184,7 +19118,7 @@
     "a1_en_b1_v2_d3/d3_c08",
     "a1_en_b1_v2_d3/d3_c08/review",
     "a1_en_b1_v2_d3/d3_p2/review",
-    "a1_en_b1_v2_d4/d4_c02/review"
+    "a1_en_b1_v2_d8/d8_c03"
    ]
   },
   {
@@ -19959,7 +19893,6 @@
    "text": "OK",
    "say": "OK",
    "sources": [
-    "a1_en_b1_v2_d4/d4_c07",
     "a1_en_b2_d3c/u2d3c_c02",
     "a1_en_b2_d3c/vocabulary"
    ]
@@ -25944,10 +25877,10 @@
    "say": "you",
    "sources": [
     "a1_en_b1_v2_d3/d3_c05/review",
-    "a1_en_b1_v2_d4/d4_c07",
-    "a1_en_b1_v2_d4/d4_c07/review",
     "a1_en_b1_v2_d4/d4_p2",
-    "a1_en_b1_v2_d5/d5_c09"
+    "a1_en_b1_v2_d5/d5_c09",
+    "a1_en_b1_v2_d5/d5_c09/review",
+    "a1_en_b1_v2_d5/d5_p3"
    ]
   },
   {
@@ -25978,7 +25911,7 @@
     "a1_en_b1_v2_d3/d3_c11/review",
     "a1_en_b1_v2_d3/d3_p2/review",
     "a1_en_b1_v2_d3/vocabulary",
-    "a1_en_b1_v2_d8/d8_c13"
+    "a1_en_b1_v2_d4/d4_c02/review"
    ]
   },
   {
@@ -26886,7 +26819,6 @@
    "sources": [
     "a1_en_b1_v2_d1/d1_c07b/review",
     "a1_en_b1_v2_d2/d2_c05/review",
-    "a1_en_b1_v2_d4/d4_c02/review",
     "a1_en_b1_v2_d8/d8_c05/review",
     "a1_en_b1_exam/u1x_c11"
    ]
@@ -29020,7 +28952,6 @@
     "a1_en_b1_v2_d3/d3_c13/review",
     "a1_en_b1_v2_d3/d3_p2",
     "a1_en_b1_v2_d3/d3_p3/review",
-    "a1_en_b1_v2_d4/d4_c02",
     "a1_en_b1_v2_d5/d5_c13"
    ]
   },

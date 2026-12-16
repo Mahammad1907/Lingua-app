@@ -43,7 +43,14 @@ interface BaseTask {
    *  a colour, likes or not). Every pick is right; only the English is graded. Kömək then calls the model one example
    *  and never shows a first word that is itself a choice. Counted as “Sərbəst · Məhdud seçimli” in the measurement. */
   choices?: string[];
+  /** V2 screen (pilot, 16 Dec 2026, docs/ekran-v2): the mechanic this task is drawn with, e.g. 'R1.kime'. Set only by the
+   *  override files in src/data/screens/ (never in the lesson files); the old card keeps its id, number and progress. */
+  screen?: ScreenMode;
 }
+/** V2 mechanics coded so far (docs/ekran-v2/EKRAN_MEXANIKALARI_VE_REJIMLER.md). R1 = Oxu və et. */
+export type ScreenMode = 'R1.kime' | 'R1.cavabsiz';
+/** R1 “Kimə?” guest card: the picture (cut-out figure), what tells their situation (door, empty name badge, a line). */
+export interface Guest { art: 'curly' | 'glasses' | 'bun'; door?: 'in' | 'out'; blankBadge?: true; says?: string }
 /** Who speaks in a chat bubble or sentence: mascot, girl, boy or someone unnamed. */
 /** M mascot · G girl · B boy · F the foreign friend (curly hair) · other: someone without a character. */
 export type Who = 'M' | 'G' | 'B' | 'F' | 'other';
@@ -72,6 +79,8 @@ export interface ChoiceTask extends BaseTask {
   callReact?: { who: 'G' | 'B' | 'F' | 'other'; text: string };
   /** “Menyudan seç” (Bölmə 6, 12 Dec 2026, approved mockup): the options are dishes written on a café chalkboard menu. */
   menu?: boolean;
+  /** R1 “Cavabsız qalan” (V2): a group chat; the options are the message texts (tap a message). */
+  chatPick?: { group: string; members: number; lines: { from: Who; name: string; text: string }[] };
   /** “Vərəqdə işarələ” (Bölmə 6, 12 Dec 2026, approved mockup): a printed order sheet; every option is a checkbox and
    *  `answers` are ALL the options to tick (`answer` = the same, joined with ', ', in option order). Graded per option
    *  (gradeSheet): variants with `field` = the option explain a wrong tick or a missed one. */
@@ -171,6 +180,8 @@ export interface DragTask extends BaseTask {
   /** “Qutuya qoy” (Bölmə 6, 12 Dec 2026, approved mockup): the people are the ITEMS (food chips, label = Azerbaijani name)
    *  and the chips are boxes (chip → its mark, e.g. Sevir → 👍). A box holds any number of items. answers = item → box. */
   boxes?: Record<string, string>;
+  /** R1 “Kimə?” (V2): the people are guests at a scene (person id → guest), the chips are notes handed to them. */
+  guests?: Record<string, Guest>;
 }
 /** “Profil kartı” (21 Nov 2026): after the audio line, every row of the card is filled (chips, or digits on the keypad).
  *  Whole card correct only when every row is; variants with `field` = row id explain each row. */
