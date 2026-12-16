@@ -145,7 +145,7 @@ header.pg h1 small{font-size:18px;color:var(--mut);font-weight:700;margin-left:8
 
 /* keyboard open: the scene keeps its size and anchors to the top (Tessa's face stays), field above the keyboard */
 /* keyboard open (final review 16 Dec 2026): the chip row with the labelled Kömək stays (S3_09, L1_21; DesignLesson.tsx ~1101) and both task
-   lines stay (decision 2), so only the scene shrinks: 106 px — below the 150 px mockup minimum, as in the code at 360×640 with a 260 px keyboard */
+   lines stay (decision 2), so only the scene shrinks: 106 px — below the 150 px mockup minimum; approximate: the code does not shrink the scene, it scrolls the page to the field (DesignLesson.tsx:278-285) */
 .kbopen .sc.scrolled{flex:none;height:106px;min-height:0;margin-top:3px;container-type:normal}
 .kbopen .sc.scrolled .tes{top:-50px}.kbopen .sc.scrolled .bg{top:-40px}
 .sc.scrolled .tes{bottom:auto;top:4px;height:193px}
