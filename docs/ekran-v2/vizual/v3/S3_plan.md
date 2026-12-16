@@ -68,7 +68,7 @@ Başlıq gizlədilmiş test: S1 = bütün ekran bir üz + mərkəzi böyük orb 
 
 Mənbələr: `BUTUN_640_TAPSIRIQ_XERITESI.csv` sətir 37 və `src/data/unit1/lesson4.ts:152`.
 
-- Ekranda 1 sətir var: “Kursda yeni tanışla indicə adlarınızı dediniz.” Bu sətir yalnız başlanğıcda görünür (kadr 1).
+- Ekranda 2 sətir var (qərar 9, 16 Dek): “Kursda yeni tanışla indicə adlarınızı dediniz.” və qalın “Hər dediyinə cavab ver.” (sahib seçdi, 16 Dek; dərsdəki “İkisinə də cavab ver.” yalnız 1-ci replikaya aid idi; cavabın məzmununu vermir — AGENTS 21). Bu sətir yalnız başlanğıcda görünür (kadr 1).
 - Rol kartı bütün söhbət boyu qalır: “Əhvalın: 😊” və “Dərsə tələsirsən ⏰”. 2-ci növbədə ⏰ sətri narıncı yanır.
 - Brif nümunəsini (“Yeni biri ilə tanış olursan. Söhbət et və sağollaş.”) götürmədim. Səbəb: adlar artıq deyilib, “sağollaş” isə 2-ci növbənin cavabını əvvəlcədən verir.
 - Qəbul olunan cavablar dəyişmir: “You too! / Nice to meet you too! + I'm fine (thanks) / I'm OK (+ And you?)” və “Bye! / Goodbye! / OK, bye!”. Situasiyada ingiliscə söz yoxdur.
