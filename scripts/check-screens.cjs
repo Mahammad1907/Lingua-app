@@ -155,6 +155,10 @@ sharedFails('screen-siz override tutulmalıdır', { [id0]: { ...kime, screen: un
   catches('override olmayan kartı dəyişən withScreens', (l, on) => { const a = withScreens(l, on); return { ...a, cards: a.cards.map(c => list1[c.id] ? c : { ...c }) }; }, 'override olmayan kart dəyişib');
   catches('nömrəni itirən withScreens', (l, on) => { const a = withScreens(l, on); return { ...a, cards: a.cards.map(c => list1[c.id] ? { ...c, number: 99 } : c) }; }, 'id / nömrə / hintAssists');
   catches('irəliləməni dəyişən withScreens', (l, on) => { const a = withScreens(l, on); return { ...a, cards: a.cards.map(c => list1[c.id] ? { ...c, progress: 'optional' } : c) }; }, 'T4 B');
+  catches('iki dəfə çevirəndə dəyişən withScreens', (l, on) => withScreens({ ...l, title: `${l.title}!` }, on), 'iki dəfə çevirmək');
+  catches('sönük açarda dərsi dəyişən withScreens', (l, on) => on[unit1] ? withScreens(l, on) : { ...l, title: 'x' }, 'açar sönük olanda');
+  catches('ON → OFF → ON-da fərqli withScreens', (() => { let off = 0; return (l, on) => { if (!on[unit1]) off++; const a = withScreens(l, on); return off > 1 ? { ...a, title: `${a.title}#` } : a; }; })(), 'ON → OFF → ON');
+  catches('V2 ekranını qoymayan withScreens', (l, on) => { const a = withScreens(l, on); return { ...a, cards: a.cards.map(c => list1[c.id] ? { ...c, screen: undefined } : c) }; }, 'V2 ekranı qoyulmayıb');
   catches('təsadüfi nəticə verən withScreens', (() => { let n = 0; return (l, on) => { const a = withScreens(l, on); n++; return { ...a, title: `${a.title}${n}` }; }; })(), 'fərqli nəticə');
 }
 const { review: _r, ...noReview } = kime;
