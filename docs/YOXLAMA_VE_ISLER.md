@@ -2,7 +2,7 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **16 dekabr 2026 (W1 2-ci raund: Codex düzəlişləri, “Bir hissə qaldı”, bun üzü)**.
+Son yenilənmə: **16 dekabr 2026 (W1 2-ci raund: Codex düzəlişləri, “Bir hissə qaldı”, bun üzü; BilTalk loqosu tətbiq ikonu oldu)**.
 
 > **⚠ İKİ SÖHBƏT EYNİ VAXTDA İŞLƏYİR (15 Dek 2026, sahib)**
 > - **Səs söhbəti** (Claude, branch `claude/gifted-thompson-fr83ar`) bu işləri görür. Sahib dedi: “əvvəl kod düzəlişi et, sonra səsləri yaz”.
@@ -23,6 +23,12 @@ Son yenilənmə: **16 dekabr 2026 (W1 2-ci raund: Codex düzəlişləri, “Bir 
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 16 dekabr — BilTalk loqosu tətbiq ikonu oldu (sahibin seçimi, variant 4)
+Mənbə SVG-lər: `docs/brand/loqo/BilTalk-01..06.svg`. İkonların SVG-ləri və önizləmə: `docs/brand/tetbiq_ikonu/`. Profil şəkilləri: `docs/brand/profil/`.
+- `assets/images/icon.png` (1024, şəffaflıqsız): tünd #2A1B4A fon, rəngli B. Android adaptiv ikon: foreground (B, təhlükəsiz dairənin içində), background (#2A1B4A), monochrome (ağ B). `favicon.png` (48): tünd yumru kvadrat.
+- `app.json`: ad “BirTalk” → **“BilTalk”**, adaptiv `backgroundColor` #2A1B4A, iki icazə mətnində “BirTalk” → “BilTalk”. Splash (`splash-icon.png`, #208AEF) **dəyişməyib** — sahib istəsə ayrıca edilir.
+- [ ] **Expo Go ikonu göstərmir.** İkon və ad yalnız ayrıca build-də (EAS / APK) telefonda görünür — o vaxt yoxlanmalı: ana ekranda ikon, Android-də dairə/squircle kəsilməsi, “Themed icons” (monochrome).
+
 ### 🆕 16 dekabr — Yeni V2 ekranı W1 “Səsli mesaja yaz” (pilot: Dərs 4, tapşırıq 9), 2-ci raund
 Açar R1 ilə eynidir (`SCREENS_ON[1]`). Orijinal dərs faylı dəyişmədi. Codex üçün: `docs/previews/ekranlar/CODEX_MUZAKIRE_W1.md` və `CODEX_MUZAKIRE_W1_2.md`.
 - [ ] **Görünüş:** başlıq yoxdur, çip “DƏRS 4 · YAZI”, altında qalın sətir. Çat başlığında qonşunun (bun) üzü dairədə, “Qonşu · Onlayn”, Kömək başlıqda. Səsli mesaj kartında avatar yoxdur, ▶ ayrıca bənövşəyidir. “Yoxla” yoxdur. Üzün kəsimi yaxşı görünürmü (təxmini seçilib)?
@@ -40,6 +46,7 @@ Açar R1 ilə eynidir (`SCREENS_ON[1]`). Orijinal dərs faylı dəyişmədi. Cod
 - [ ] **Təkrar versiyası** (dərsin sonunda): eyni davranış, eyni qısa izahlar.
 - [ ] **Statistika:** tapşırıqdan sonra **yazı** bacarığı dəyişir, dinləmə yox.
 - [ ] **Köhnə çatlar** (məs. Dərs 3): göndərəndən sonra sahə boşalır; göndərmə vaxtı (~0,6 san) Kömək gizlənir, Yoxla bağlıdır; sahə artıq qırmızı/yaşıl olmur; yaşıl kart yazı səhvi düzəldilmiş cümləni oxuyur; yoxlanmayan cavabda mətn sahəyə qayıdır.
+- [ ] **Klaviatura:** sahəyə toxunanda klaviatura səsli mesajı, ilk mesajı və sahəni örtürmü? (Brauzerdə yoxlana bilmir.)
 - [ ] **Kiçik ekran:** cavabdan əvvəl sürüşmür (brauzerdə 360×640…430×932). 360 px-də nəticə paneli öz balonunu və ▶-i örtür (köhnə ekranlardakı kimi).
 
 ### 🆕 16 dekabr — Yeni V2 ekranı R1 “Oxu və et” (pilot: Dərs 4, tapşırıq 2 və 7)
