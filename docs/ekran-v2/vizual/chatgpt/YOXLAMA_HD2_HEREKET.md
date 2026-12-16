@@ -45,7 +45,8 @@ Hər şəkil öz “sakit” şəkli ilə (hd2/01, 05, 09) piksel-piksel müqayi
 | Şəkil | Nəticə | Qeyd |
 |---|---|---|
 | agiz 01, 07, 13 (bağlı) | ✅ | “Sakit” şəklin eynisidir (0 % fərq). |
-| agiz 02–06 İlora | ✅ | Dəyişən yalnız ağız sahəsidir (şəklin 0,2–0,8 %-i), baş, saç, gözlər yerindədir. |
+| agiz 02–05 İlora | ✅ | Dəyişən yalnız ağız sahəsidir (şəklin 0,2–0,8 %-i), baş, saç, gözlər yerindədir. |
+| agiz 06 İlora f/v | ❌ yenidən | Yalnız ağız dəyişib, amma üslub fərqlidir: qalın çəhrayı dodaqlar və diş sırası (o biri ağızlar nazik xətdir). Videoda “diş qıcamış” kimi görünürdü (sahib, 16 Dek). |
 | agiz 08–12 Lamir | ✅ | Eyni: yalnız ağız (0,2–0,8 %). |
 | agiz 14–18 Tessa | ✅ | Eyni: yalnız ağız (0,1–0,5 %). |
 | agiz 19–21 göz qırpma | ✅ (kəsmə ilə) | Dəyişən yalnız göz sahəsidir. Göz ətrafında ChatGPT dərini zəif rəngləyib (Lamirdə ən çox — kvadrat kimi görünə bilərdi); kəsmə skripti yalnız gözün özünü götürür, bu rəng ləkəsi alınmır. |
@@ -53,3 +54,9 @@ Hər şəkil öz “sakit” şəkli ilə (hd2/01, 05, 09) piksel-piksel müqayi
 | hereket 15 kafe işçisi üzr istəyir | ✅ | Əli ürəyinin üstündə, o biri ovucu açıq, utancaq təbəssüm — artıq “salam” kimi oxunmur. |
 
 Kəsilmiş qatlar: `../agiz/qatlar/` (`../agiz/kes_qatlar.py`).
+
+### İlora 06 üçün yenidən çəkmə promptu
+
+```
+Redo mouth Prompt 6 (ILORA "f/v"). Copy her neutral image exactly — same head, hair, eyes, skin, framing, scale. Change ONLY the mouth, in the SAME thin-line style as her other mouth images (thin dark lip line, small soft pink lower lip — no thick or glossy lips): upper front teeth resting lightly on the lower lip, only 3–4 upper teeth visible as one small white strip, mouth width the same as the closed mouth, corners relaxed. Transparent background, same canvas size.
+```

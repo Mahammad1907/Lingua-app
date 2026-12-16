@@ -79,12 +79,21 @@ def label_frames(sig, female, has_fv):
     freqs = np.fft.rfftfreq(WIN, 1 / SR)
     hf = spec[:, freqs >= 3500].sum(axis=1) / (spec.sum(axis=1) + 1e-12)
     k = 1.15 if female else 1.0                       # female formants are ~15 % higher
+    # F only near an f/v of the text: a letter's share of the text ≈ its share of the spoken span
+    # (without this every s / th / t hiss of a line with one f got the f/v mouth)
+    loud = np.where(db >= max(top - 20, -50))[0]
+    a, b = (loud[0], loud[-1]) if len(loud) > 1 else (0, max(1, n - 1))
+
+    def near_fv(i):
+        pos = (i - a) / max(1, b - a)
+        return any(abs(pos - p) < 0.07 for p in has_fv)
+
     out = []
     for i in range(n):
         if db[i] < max(top - 20, -50):        # silence, breath, room tone
             out.append('X'); continue
         if hf[i] > 0.45:                              # hiss: s, f, sh, t release
-            out.append('F' if has_fv and db[i] < top - 6 else 'B'); continue
+            out.append('F' if near_fv(i) and db[i] < top - 6 else 'B'); continue
         if db[i] < top - 14:                 # quiet voiced: nasals m/n, weak syllables
             out.append('B'); continue
         f1, f2 = formants(frames[i])
@@ -147,7 +156,9 @@ def smooth(labels):
 
 def timeline(path, text=''):
     role = os.path.basename(path).split('_')[0]
-    has_fv = any(ch in text.lower() for ch in 'fv') or 'ph' in text.lower()
+    letters = ''.join(ch for ch in text.lower() if ch.isalpha())
+    has_fv = [i / max(1, len(letters) - 1) for i, ch in enumerate(letters)
+              if ch in 'fv' or (ch == 'p' and letters[i + 1:i + 2] == 'h')]   # where f / v / ph sit (0..1)
     runs = smooth(label_frames(decode(path), role in FEMALE, has_fv))
     return ''.join(f'{s}{c}' for s, c in runs)
 

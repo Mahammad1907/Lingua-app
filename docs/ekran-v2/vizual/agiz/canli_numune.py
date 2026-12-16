@@ -2,13 +2,16 @@
 
 v2 uses the real ChatGPT mouth and blink images (layers cut by kes_qatlar.py) and Gemini's review points:
   - mouth: timeline from scripts/lipsync.py; each shape is a real drawn layer (agiz/qatlar/Ilora/B, A, E, O, F);
-    a shape change cross-fades over one frame (~33–40 ms) instead of jumping;
+    shapes switch on a frame with no cross-fade (a cross-fade of two different mouths showed a "double mouth");
+    İlora's f/v image (06) is drawn in another lip style — until it is redrawn, B stands in for F;
   - blink: the real closed-eyes layer, at random 2.5–5 s gaps (fixed seed, so every render is the same),
     about one in four is a double blink; closing 50 ms, closed 40 ms, opening 70 ms;
   - breathing: body scaleY 1.000 → 1.010, anchored at the bottom, 3.6 s cycle;
   - idle sway: whole figure rotates ±0.6° around the waist, 7 s cycle;
   - head while speaking: the head layer (cut above the neck, soft edge) tilts up to ±1° and nods up to 3 px with the voice;
-  - neutral → smile: 180 ms cross-fade with a small anticipation; the brows rise 3 px with it.
+  - neutral → smile: 180 ms cross-fade with a small anticipation; the brows rise 3 px with it;
+    at the end the smile settles back to the calm closed smile (250 ms), and a blink always falls inside the smile.
+The background is a separate still layer: only the figure breathes and sways (measured: background pixels do not move).
 Head tilt stays at ±1° (not Gemini's ±2°): the head layer is cut from one flat image, more turns would show the seam.
 Usage: python3 docs/ekran-v2/vizual/agiz/kes_qatlar.py && python3 docs/ekran-v2/vizual/agiz/canli_numune.py
        → docs/ekran-v2/vizual/agiz/ilora_canli_numune.mp4
@@ -27,6 +30,7 @@ LAY = os.path.join(HERE, 'qatlar')
 FPS, DUR, W, H = 30, 10.0, 720, 1080
 LINES = [(1.4, 'girl_66a9dd8c11', 'Hello! How are you?'), (4.1, 'girl_589f935fbe', "I'm fine, thanks. And you?")]
 SMILE_AT = 6.9
+SMILE_END = 9.2                                 # back to the calm closed smile
 SMILE_SHIFT = (1, -3)                           # where the eyes/brows sit in 04-smile relative to 01-neutral (measured)
 BROWS = (360, 280, 710, 345)                    # brow area in 01-neutral
 
@@ -37,6 +41,7 @@ IW, IH = neutral.size
 NECK_Y = 640
 meta = json.load(open(f'{LAY}/qatlar.json'))['Ilora']
 MOUTHS = {s: Image.open(f'{LAY}/Ilora/{s}.png') for s in 'BAEOF'}
+MOUTHS['F'] = MOUTHS['B']                       # 06-Ilora-fv waits for a redraw (other lip style)
 BLINK = Image.open(f'{LAY}/Ilora/blink.png')
 MXY = (meta['mouth']['x'], meta['mouth']['y'])
 BXY = (meta['blink']['x'], meta['blink']['y'])
@@ -89,6 +94,9 @@ while t < DUR:
     blinks.append(t)
     if rnd.random() < .25: blinks.append(t + .28)
     t += rnd.uniform(2.5, 5.0)
+if not any(SMILE_AT + .5 < b < SMILE_END - .3 for b in blinks):   # a held smile without a blink looks frozen
+    blinks.append(round((SMILE_AT + SMILE_END) / 2 + .4, 2))
+blinks.sort()
 
 
 def lid(t):
@@ -144,10 +152,9 @@ S = 0.66
 FW, FH = int(IW * S), int(IH * S)
 for f in range(N):
     t = f / FPS
-    k = min(1, max(0, (t - SMILE_AT) / .18))
+    k = min(1, max(0, (t - SMILE_AT) / .18), max(0, 1 - (t - SMILE_END) / .25))
     if k == 0:
-        prev = shape_at[f - 1] if f else 'X'
-        face = with_mouth(neutral, prev, shape_at[f], .5 if prev != shape_at[f] else 1)
+        face = with_mouth(neutral, 'X', shape_at[f], 1)
     else:
         face = Image.blend(neutral, smile, k) if k < 1 else smile.copy()
         face = lift_brows(face, k)
