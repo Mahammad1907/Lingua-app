@@ -55,3 +55,5 @@ ad və müddət · “1x” · ▶ (52 pt), səs xətti (GlowLine) sıranın alt
 
 **Əlavə prinsip (ChatGPT):** ortaq idarəetmə (mikrofon, dinləmə, Kömək, nəticə paneli, naviqasiya) hər ekranda eynidir; tapşırıq mühiti
 (personaj, səhnə, dialoq, əşya, lövhə, mesajlaşma) ekrana görə dəyişir; minimum mətn; minimum vizual maneə.
+
+**Açıq qalan (16 Dek, yoxlayıcı):** L1 və R1-in ekran etiketi “DİNLƏ VƏ ET” / “OXU VƏ ET” kodun növ adı deyil və “DƏRS 4 ·” önü yoxdur (S1, S2, W1-də var): Kömək ilə bir sətrə sığmır (331/320 px). V2 növ adları (dinlə və et, oxu və et) koddakı `kindOf`-a əlavə olunmalıdır, ya da etiket qısaldılmalıdır — pilot kodlaşdırılanda həll olunur.
