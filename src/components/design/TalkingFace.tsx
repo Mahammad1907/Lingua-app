@@ -45,6 +45,8 @@ export function TalkingFace({ who, text, playing, smile }: { who: Who; text: str
   // reports height 0, so the fitting never keeps counting it (otherwise it shrank “nothing” for ~1 s).
   const hidden = dense && art < ART_MID - 0.001;
   useEffect(() => { if (hidden) report?.(key, 0); }, [hidden, report, key]);
+  // Unmounted (keyboard open) → its height leaves the fitting too; on return it reports again under a new id.
+  useEffect(() => () => report?.(key, 0), [report, key]);
   const onLayout = (e: LayoutChangeEvent) => report?.(key, e.nativeEvent.layout.height / Math.max(art, 0.01));
   const h = Math.round(FACE_H * art);
   // Head-and-neck framing: the picture is 1.4× the panel height, top-aligned, so the head fills the panel
