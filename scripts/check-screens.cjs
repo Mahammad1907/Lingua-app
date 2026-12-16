@@ -71,6 +71,10 @@ function sameContentProblems(id, o, old) {
   const out = [];
   for (const k of CONTENT_KEYS) if (JSON.stringify(o[k]) !== JSON.stringify(old[k])) out.push(`${id}: “${k}” köhnə kartdakından fərqlidir`);
   for (const k of CONTENT_KEYS) if (JSON.stringify(o.review?.[k]) !== JSON.stringify(old.review?.[k])) out.push(`${id} (təkrar): “${k}” köhnə kartdakından fərqlidir`);
+  // Nothing else may come in: only the screen and the chat are new (review 16 Dec 2026: sample / tiles / choices slipped by).
+  const keys = x => Object.keys(x ?? {}).filter(k => !['id', 'number', 'hintAssists', 'review', 'screen', 'chat'].includes(k)).sort().join(',');
+  if (keys(o) !== keys(old)) out.push(`${id}: köhnə kartda olmayan sahə var (${keys(o)} ≠ ${keys(old)})`);
+  if (keys(o.review) !== keys(old.review)) out.push(`${id} (təkrar): köhnə kartda olmayan sahə var`);
   return out;
 }
 const screenProblems = (where, t) => (SCREEN_RULES[t.screen] ? SCREEN_RULES[t.screen](t) : [`naməlum ekran “${t.screen}”`]).map(e => `${where}: ${e}`);
@@ -171,6 +175,8 @@ const sharedFails = (what, broken, needle) => assert.ok(overrideProblems({ [unit
 const [id0] = Object.keys(list1);
 const w1Id = Object.keys(list1).find(k => list1[k] === w1);
 sharedFails('mətni dəyişən W1 tutulmalıdır', { [w1Id]: { ...w1, prompt: `${w1.prompt}!` } }, '“prompt” köhnə kartdakından fərqlidir');
+sharedFails('yeni sahə əlavə edən W1 tutulmalıdır', { [w1Id]: { ...w1, sample: 'Hi!' } }, 'köhnə kartda olmayan sahə var');
+sharedFails('təkrarına yeni sahə əlavə edən W1 tutulmalıdır', { [w1Id]: { ...w1, review: { ...w1.review, choices: ['a'] } } }, '(təkrar): köhnə kartda olmayan sahə var');
 sharedFails('təkrar mətnini dəyişən W1 tutulmalıdır', { [w1Id]: { ...w1, review: { ...w1.review, audio: 'Bye!' } } }, '(təkrar): “audio” köhnə kartdakından fərqlidir');
 sharedFails('təkrar ekranı fərqli override tutulmalıdır', { [id0]: { ...kime, review: { ...kime.review, screen: 'R1.cavabsiz' } } }, 'təkrar versiyasının ekranı fərqlidir');
 sharedFails('progress yazan override tutulmalıdır', { [id0]: { ...kime, progress: 'optional' } }, 'köhnə kartdan gəlir');

@@ -1331,10 +1331,11 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       onReport={() => setReportOpen(true)} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)}
       onContinue={() => { setLiveWrong(null); setLivePick(''); setCollapsed(false); }} continueLabel="Yenidən seç" />;
     if (result?.kind === 'unverified') return <ResultPanel tone="neutral" title="Yoxlanmadı" short={result.message} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)}
-      actions={<>{task.type === 'voice' && !result.recording ? <Capsule small label="Keç" onPress={skipVoice} /> : null}<Capsule small icon="retry" label={typing ? 'Yenidən yaz' : 'Yenidən cəhd et'} onPress={() => { setResult(null); setCollapsed(false); }} />
+      actions={<>{task.type === 'voice' && !result.recording ? <Capsule small label="Keç" onPress={skipVoice} /> : null}<Capsule small icon="retry" label={typing ? 'Yenidən yaz' : 'Yenidən cəhd et'} onPress={() => { setResult(null); setCollapsed(false); setChatPosted(false); }} />
         {/* Situasiya cavabı: not recognised (or not checkable on this device) → answer in writing; counted as writing. */}
         {task.type === 'voice' && task.situation && !typing ? <Capsule small icon="edit" label="Yazaraq cavab ver" onPress={() => { setTyping(true); setText(''); setResult(null); setCollapsed(false); }} /> : null}</>}
-      onContinue={task.type === 'voice' && !result.recording ? undefined : continueUnverified} continueLabel="Yoxlanmadı ilə davam et" />;
+      // In practice the first try is already stored: leaving stores nothing more (review 16 Dec 2026).
+      onContinue={task.type === 'voice' && !result.recording ? undefined : practice.stage ? next : continueUnverified} continueLabel={practice.stage ? 'Davam et' : 'Yoxlanmadı ilə davam et'} />;
     // “Bir hissə qaldı!” (Situasiya cavabı, approved 17 Dec 2026): orange, ✓ the part said, ○ the part to add; the main
     // action is to try again (only the missing part is needed), “Davam et” takes the incomplete answer as the verdict.
     if (result?.kind === 'single' && task.type === 'voice' && task.situation && held.length && isMissingPart(task, result.graded))
@@ -1409,7 +1410,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       : liveChatTask ? !livePick : task.type === 'match' ? task.rows.some(r => !pairs[r.en]) : true;
     const needsAudio = listeningTask && !heard && !textShown && !technical;
     return <View style={{ gap: 12 }}>
-      {listeningTask ? <Capsule tone="ghost" icon="muted" label="İndi dinləyə bilmirəm" onPress={cannotListen} /> : null}
+      {/* Not in practice: it would store an extra “unverified” record for a task already recorded (review 16 Dec 2026). */}
+      {listeningTask && !practice.stage ? <Capsule tone="ghost" icon="muted" label="İndi dinləyə bilmirəm" onPress={cannotListen} /> : null}
       {/* Speaking: no main button — a quiet “can't speak now” link sits at the bottom instead (replaces the “Keç” pill). */}
       {task.type === 'voice' && typing ? <MainButton label="Yoxla" disabled={!text.trim()} onPress={check} /> : null}
       {/* Situasiya: in a practice retry the first verdict is already stored; with a part held, leaving stores it as
