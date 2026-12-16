@@ -29,6 +29,7 @@ Açar R1 ilə eynidir (`SCREENS_ON[1]`). Mətn köhnə kartla eynidir, yalnız g
 - [ ] **Dinləmədən göndərmək olmur:** yaz, ▶ basmadan ↑ boz qalır, klaviaturanın “Göndər”i də işləmir, altda “Əvvəlcə səsi dinlə.” görünür. ▶-dən sonra ↑ bənövşəyi olur.
 - [ ] **Göndər:** balon söhbətə düşür, sahə boşalır, qonşu “yazır”. **Düz:** balon yaşıl, 😊, səsli mesajın mətni (“Hello! How are you?”) açılır, “Əla!”.
 - [ ] **İlk səhv** (məs. “Bye!”): balon qırmızı, panel “Bir daha baxaq” + “Halını de və “And you?” soruş.” Düz cavab görünmür. “Yenidən cəhd et” → sahə və balon təmizlənir, “MƏŞQ” çıxır, Kömək yoxdur. Məşqdə səhv → boz “Belə yaza bilərsən” + NÜMUNƏ ▶ (diktor). Məşqdə düz → “Düzgündür” + “Bu, məşqdir…”. Tapşırıq dərsin sonunda yenə gəlməlidir.
+- [ ] **Məşqdə yoxlanmayan mətn** (məs. “asdf”): “Yoxlanmadı” çıxır, düymə “Davam et”, nəticə dəyişmir. Məşqdə “İndi dinləyə bilmirəm” görünmür.
 - [ ] **Kömək:** ipucu → “İlk sözü göstər” (I'm) → “Nümunəni göstər” (▶ “I'm fine, thanks. And you?”, diktorun səsi) → “Yazmağa qayıt”. Sonra düz cavab “Düzgündür” + “Köməklə”.
 - [ ] **Klaviatura:** sahəyə toxunanda klaviatura səsli mesajı və sahəni örtürmü? (Brauzerdə yoxlana bilmir. Ortaq klaviatura qaydası hələ yazılmayıb.)
 - [ ] **Kiçik ekran:** cavabdan əvvəl sürüşmür (brauzerdə 360×640…430×932). Nəticə paneli açılanda 360 px-də öz balonun panelin altında qalır (köhnə ekranlardakı kimi, paneli kiçiltmək olur).
