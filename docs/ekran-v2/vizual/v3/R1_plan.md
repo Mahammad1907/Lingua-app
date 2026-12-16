@@ -1,5 +1,7 @@
 # R1 — Oxu və et · v3 maket planı (pilot `d4_c02`)
 
+**Kodda dəyişən (16 Dek, R1 kodlaşdırması, yoxlayıcı):** Noranın balonu “Hi! I'm Nora.” yox, **“I'm Nora.”** — “Hi!” olanda “Hello!” qeydi də ona uyğun gəlirdi. Maket kadrları (R1.html, PNG-lər) köhnə yazını göstərir; kod `src/data/screens/unit1.ts`-dir.
+
 **Qərar 8/9, 16 Dek:** (8) “TƏLƏFFÜZÜ DİNLƏ” qutusuzdur (ortaq `base.css .phone .mint`); R1-in təxmini sıxlaşdırmaları (`.rp.lst` — kart 10/8 px, aralıqlar 6, panel 10/8) silindi — onlar səhvən yalnız “reduced motion” blokunda işləyirdi. Kodun aralıqları qayıtdı: panel 12, “Köməklə qeyd olundu.” qonşularından 12 px. Üç cümlə kartı 193 → **113 px** (360 və 390 px-də 2 sətir); səhnə R1_06/R1_07 192 px, R1_14 160 px (≥ 150). Aşağıdakı “193 px / səhnə 150” sətirləri köhnəlib. (9) Tapşırıq sətirlərinin üslubu dəyişdi, sözlər yox: “İlora qonaqlara qeyd yazıb.” adi, “Hər qeydi uyğun qonağa ver.” qalın.
 
 Fayllar: `R1.html` (21 çərçivə, hər biri 360×640), PNG-lər: `png/R1/*.png`.
