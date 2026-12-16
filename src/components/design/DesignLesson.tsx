@@ -1283,6 +1283,9 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         // A practice miss is not marked red: the grey panel shows an example instead.
         // “Bir hissə qaldı”: the held message stays in the chat (sent, unmarked) and gets the verdict with the second one.
         face={'face' in chat ? chat.face : undefined} earlier={wHeld.length ? wHeld : undefined}
+        // W1: the bubble ▶ reads the sentence as it should be (accepted spelling slips fixed) — it replaces the mint card.
+        // A partial slip (“Im” → “I'm”) is read fixed too; the panel keeps its fix card.
+        sayAs={w1 ? m => fixSpelling(m, [...(single?.spellingCorrections ?? []), ...(single?.status === 'partial' && single.fix ? [{ before: single.fix.mine, after: single.fix.right }] : [])]) : undefined}
         mine={text} mark={single && !practiceShown && !(result?.kind === 'single' && result.missing) ? markOf(single.status) : undefined} partial={single?.status === 'partial'} help={helpButton}
         sent={Boolean(result && result.kind !== 'unverified' && !(result.kind === 'single' && result.missing))} posted={chatPosted && result?.kind !== 'unverified'} reply={chat.reply}
         chips={tiles ? <PickedChips tiles={tiles} picked={picked} disabled={locked.current} placeholder="Sözlərə toxun…" onRemove={i => pickTiles(picked.filter(x => x !== i))}
@@ -1432,6 +1435,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         // Listening: hear the recording again (not the Azerbaijani option you picked).
         : listeningTask && audio ? [audio].filter(english)
         // A written answer is read as it should be: the learner's own right sentence with the spelling fixed (owner a, 16 Dec 2026).
+        // W1 (owner, 16 Dec 2026): no mint card — every sent bubble has its own ▶ reading the fixed sentence (ChatThread sayAs).
+        : w1 ? []
         : [fixSpelling(mineText ?? '', result.kind === 'single' ? result.graded.spellingCorrections : undefined)].filter(english);
       const assistedNow = !reviewing && Boolean(meaningHint || sampleShown || firstShown || narrowed || placeShown || meaningShown || peeked || (task.type === 'voice' && task.sample && early));
       const liveAfterWrong = liveChatTask && liveHadWrong;

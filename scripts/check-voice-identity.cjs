@@ -156,7 +156,10 @@ assert.ok(/const file = audioFor\(value, voice \?\? roleForText\(taskRef\.curren
 assert.ok(/<GapSentence[^\n]*onSay=\{lesson\.exam \|\| lesson\.skillCheck \? undefined : sayN\}/.test(DL), 'DesignLesson: “Sözü tamamla” variantları diktorla və imtahanda səssiz olmalıdır');
 assert.ok(/reactTimer\.current = setTimeout\(\(\) => speak\(reply\), 350\)/.test(DL) && /const stopAudio = [^\n]*clearTimeout\(reactTimer\.current\)/.test(DL), 'DesignLesson: cavab səsi (reply) kart dəyişəndə və ekrandan çıxanda dayanmalıdır (reactTimer)');
 const TS = fs.readFileSync(path.join(ROOT, 'src/components/design/TaskScreens.tsx'), 'utf8');
-assert.ok(/onPress=\{\(\) => onSayMine\(mine\)\}/.test(TS) && !/onPress=\{\(\) => onSay\(mine\)\}/.test(TS), 'ChatThread: öyrənənin öz mesajı partnyorun səsi ilə oxunur — onSayMine');
+// W1 (16 Dec 2026): the ▶ reads the sentence as it should be (sayAs: spelling fixed) — still by onSayMine (narrator);
+// “Bir hissə qaldı”: the earlier message(s) get their own ▶, also onSayMine, never the partner's onSay.
+assert.ok(/onPress=\{\(\) => onSayMine\(sayAs \? sayAs\(mine\) : mine\)\}/.test(TS) && /onPress=\{\(\) => onSayMine\(sayAs \? sayAs\(m\) : m\)\}/.test(TS)
+  && !/onSay\((?:sayAs\()?(?:mine|m)\b/.test(TS), 'ChatThread: öyrənənin öz mesajları (əvvəlkilər də) partnyorun səsi ilə oxunur — onSayMine');
 assert.ok(/<ChatTimeline[\s\S]{0,400}?onSay=\{sayN\}/.test(DL), 'ChatTimeline: öyrənənin öz mesajları diktorla (sayN) oxunmalıdır');
 // Söhbəti sırala / tamamla (15 Dec 2026, SES_KIMLIYI_AUDIT_3 §3): the speaker's voice on a chip or a ▶ before Yoxla would
 // give the order (or the right word) away — chips by the narrator (silent in exams), the speaker's voice only after Yoxla.

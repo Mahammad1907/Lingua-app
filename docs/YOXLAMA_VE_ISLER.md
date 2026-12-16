@@ -31,6 +31,14 @@ Son yenilənmə: **16 dekabr 2026 (W1 2-ci raund: Codex düzəlişləri, “Bir 
 - [ ] **Panel açılarkən** kiçik telefonda böyük → kiçik “atılma” görünməməlidir (ilk ölçü görünmədən alınır).
 - [ ] **Klaviatura:** cavab göndərib klaviatura bağlananda söhbət yenə panelin üstünə qalxırmı (yuxarı “atılmır”)?
 
+### 🆕 16 dekabr — W1: yaşıl “TƏLƏFFÜZÜ DİNLƏ” kartı çıxdı (sahibin qərarı; yalnız W1)
+Kartın işini çatdakı balonların ▶ düyməsi görür (diktor). R1, canlı söhbət, köhnə çatlar və başqa ekranlarda kart qalır.
+- [ ] **Düz cavab:** balonun altındakı ▶ sənin cümləni **diktorla** oxuyur (qonşunun səsi yox). Kiçik telefonda (360–375) qonşunun səsli mesajı artıq tam görünür.
+- [ ] **Qəbul edilən yazı səhvi** (məs. “thamks”): ▶ düzəldilmiş cümləni oxuyur (“thanks”). **Partial** (“im fine…”): ▶ “I'm fine…” oxuyur, paneldə düzəliş kartı qalır.
+- [ ] **Bir hissə qaldı → Qalanını yaz:** yoxlamadan sonra **hər iki mesajın öz ▶** düyməsi var, hər biri yalnız öz mesajını oxuyur; mesajlar göndərildiyi sırada qalır. Yoxlamadan əvvəl ilk mesajda ▶ yoxdur.
+- [ ] **Məşqdə səhv:** boz NÜMUNƏ qutusu və onun ▶ düyməsi yerindədir.
+- [ ] **Səhv cavab** (“Bye!”): balonun ▶ düyməsi sənin yazdığını diktorla oxuyur (bu, əvvəldən belədir — sahibin baxması üçün qeyd).
+
 ### 🆕 16 dekabr — BilTalk loqosu tətbiq ikonu oldu (sahibin seçimi, variant 4)
 Mənbə SVG-lər: `docs/brand/loqo/BilTalk-01..06.svg`. İkonların SVG-ləri və önizləmə: `docs/brand/tetbiq_ikonu/`. Profil şəkilləri: `docs/brand/profil/`.
 - `assets/images/icon.png` (1024, şəffaflıqsız): tünd #2A1B4A fon, rəngli B. Android adaptiv ikon: foreground (B, təhlükəsiz dairənin içində), background (#2A1B4A), monochrome (ağ B). `favicon.png` (48): tünd yumru kvadrat.
@@ -515,7 +523,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burada durur, təhvildə deyilir; həll olunanda siyahıdan çıxır.
 - [ ] **Səsli mesajın müddəti** (“Səsli mesaj · 0:03”, W1/L1): sözlərin sayından hesablanır, səs faylının əsl müddətindən yox (Codex W1 risk 7). Bütün ekranlar üçün birlikdə həll olunacaq.
 - [x] ~~Nəticə paneli kiçik telefonda balonu örtürdü~~ → C variantı (sahib, 16 Dek): yığcam panel (yalnız yer çatmayanda) + söhbət yuxarı qalxır + boş sahə gizlənir.
-- [ ] **Kiçik telefonda (360–375) qonşunun səsli mesajı** düz/Köməklə/partial/məşq nəticəsində yarım və ya görünmür (öz cavabın, ▶ və reaksiya həmişə görünür). Yaşıl “TƏLƏFFÜZÜ DİNLƏ” kartı balondakı ▶ ilə eyni cümləni təkrarlayır; onu çıxarmaq 94 pt qazandırır və 360-da səsli mesajı tam göstərir — **sahibin qərarı gözlənilir**.
+- [ ] **Kiçik telefonda (360–375) qonşunun səsli mesajı** — yaşıl kart W1-dən çıxandan sonra (sahibin qərarı, 16 Dek) brauzerdə ölçüldü, görünən hündürlük / kartın hündürlüyü (52 pt): düz, Köməklə, yazı səhvi, səhv — 360 və 375-də tam (52/52); məşqdə səhv — 360-da 23/52, 375-də tam; partial — 360-da 0/52, 375-də 14/52 (düzəliş kartı və “Sabah…” sətri qalır, panel 306 pt). Öz cavabın, ▶ və reaksiya hər halda tam görünür. Açıq: partial və məşqdə kiçik ekranda səsli mesaj yuxarıda qalır (söhbəti sürüşdürmək olur).
+- [ ] **Balonda qısa mesaj (“And you?”) iki sətrə bölünür** (brauzerdə görüldü; `outBubble` `maxWidth: '82%'` + `minWidth: 90` ölçüyə görə qısalan qabın içində). Köhnə üslubdur, bu dəyişiklikdən deyil. Telefonda da belədirmi — baxmaq lazımdır.
 - [ ] **`LessonSheets.tsx`-də tokensiz rənglər** (köhnədən): ✓ #10B981, nişan #22C55E / #EF4444, səhv qutusu #FFF9F9 / #FDE2E4, düzəliş qutusu #FFF7ED, mint kart #ECFDF5 / #A7F3D0 və s. `theme.ts`-ə ortaq token kimi köçürülməlidir (görünüş dəyişmədən).
 - [ ] **R1 fiqurları** ~420 px mənbədir (telefonda bulanıq ola bilər); HD pozalar gələndə dəyişir (`docs/ekran-v2/vizual/v3/R1_plan.md`).
 - [x] ~~Bun avatarı gözlə kəsilmişdi~~ → ölçü + standart (`measure-faces.py`, `avatarStandard.ts`, `check-avatars`), ağzı bağlı `bun_neutral.webp`.

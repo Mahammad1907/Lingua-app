@@ -221,17 +221,21 @@ function beIsTarget(task: Extract<DesignTask, { type: 'write' | 'voice' }>, less
   return task.rule.answers.some(a => BE_HEAD.test(a.split(/[.!?]\s/)[0]) || BE_HEAD.test(a));
 }
 function partialOf(task: Extract<DesignTask, { type: 'write' | 'voice' }>, value: string, voice: boolean, lessonTeachesBe: boolean): Graded | undefined {
-  const accepts = (x: string) => assessPacketAnswer(x, task.rule, voice).status === 'correct';
+  // spellingCorrections on a partial: every fix the sentence needs (all apostrophes and forgiven typos), so the W1 bubble ▶
+  // reads it fully right; the panel still shows the first slip only (`fix`).
+  const accepts = (x: string) => { const v = assessPacketAnswer(x, task.rule, voice); return v.status === 'correct' ? v.spellingCorrections ?? [] : undefined; };
   if (!voice) {
-    let fix: Graded['fix'];
+    let fix: Graded['fix']; const all: { before: string; after: string }[] = [];
     const fixed = value.replace(/\b([A-Za-z]+)\b/g, (w) => {
       const right = APOSTROPHE[w.toLowerCase()];
       if (!right) return w;
       const out = w.toLowerCase() === 'im' || w.toLowerCase() === 'ive' ? right : word(right, w);
       fix ??= { mine: w, right: out, rule: `Qısa formada apostrof yazılır: ${out}.` };
+      all.push({ before: w, after: out });
       return out;
     });
-    if (fix && fixed !== value && accepts(fixed)) return { status: 'partial', fix, kind: 'apostrophe' };
+    const typos = fix && fixed !== value ? accepts(fixed) : undefined;
+    if (fix && typos) return { status: 'partial', fix, kind: 'apostrophe', spellingCorrections: [...all, ...typos] };
   }
   if (beIsTarget(task, lessonTeachesBe)) return undefined;
   const m = /\b(I|he|she|it|you|we|they)\s+([A-Za-z']+)/i.exec(value);
@@ -239,7 +243,8 @@ function partialOf(task: Extract<DesignTask, { type: 'write' | 'voice' }>, value
   const [suffix, rule] = BE_OF[m[1].toLowerCase()];
   const right = `${m[1]}${suffix} ${m[2]}`;
   const fixed = value.slice(0, m.index) + right + value.slice(m.index + m[0].length);
-  return accepts(fixed) ? { status: 'partial', fix: { mine: m[0], right, rule }, kind: 'be' } : undefined;
+  const typos = accepts(fixed);
+  return typos ? { status: 'partial', fix: { mine: m[0], right, rule }, kind: 'be', spellingCorrections: [{ before: m[0], after: right }, ...typos] } : undefined;
 }
 
 /** `partial: true` — this screen can show the 🟠 “Fikrin aydındır!” result (single write/voice tasks of a lesson or
@@ -250,7 +255,7 @@ export function gradeText(task: Extract<DesignTask, { type: 'write' | 'voice' }>
   if (verdict.status === 'correct') {
     // A missing apostrophe the grader already forgave (isnt → isn't) is the written partial slip.
     const apostrophe = !voice && opts.partial && verdict.spellingCorrections?.find(c => c.before.toLowerCase().replace(/['’]/g, '') === c.after.toLowerCase().replace(/['’]/g, '') && c.before !== c.after);
-    if (apostrophe) return { status: 'partial', fix: { mine: apostrophe.before, right: apostrophe.after, rule: `Qısa formada apostrof yazılır: ${apostrophe.after}.` }, kind: 'apostrophe' };
+    if (apostrophe) return { status: 'partial', fix: { mine: apostrophe.before, right: apostrophe.after, rule: `Qısa formada apostrof yazılır: ${apostrophe.after}.` }, kind: 'apostrophe', spellingCorrections: verdict.spellingCorrections };
     return { status: 'correct', spellingCorrections: verdict.spellingCorrections };
   }
   if (opts.partial && verdict.status !== 'unknown') { const p = partialOf(task, value, voice, !!opts.beTarget); if (p) return p; }

@@ -171,10 +171,11 @@ function Bubble({ line, onWord }: { line: ChatLine; onWord?: (w: string) => void
  *  avatar, name, “Onlayn” and Kömək; “Bu gün”; their messages on the left with the time; the learner's bubble on the
  *  right. The learner's bubble appears once something is typed (the answer is typed in the field under the chat, one
  *  place only) and gets the time and ✓ only after Yoxla — before that it is not “sent”. */
-export function ChatThread({ partner, from, lines, mine, placeholder, mark, chips, onSay, onSayMine, onWord, help, sent, posted, reply, partial, note, face, earlier, children }: {
+export function ChatThread({ partner, from, lines, mine, placeholder, mark, chips, onSay, onSayMine, sayAs, onWord, help, sent, posted, reply, partial, note, face, earlier, children }: {
   /** Accepted with a small slip (“Fikrin aydındır!”): unmarked, but the partner still replies. */ partial?: boolean;
   partner: string; from: Who; lines: ChatLine[]; mine: string; placeholder: string; mark?: Mark; chips?: ReactNode; onSay?: (t: string) => void; onWord?: (w: string) => void;
   /** The learner's own message: read by the narrator, never in the partner's voice (AGENTS 22). */ onSayMine?: (t: string) => void;
+  /** What a sent message's ▶ reads (W1, owner 16 Dec 2026): the message as it should be — an accepted spelling slip fixed. */ sayAs?: (t: string) => string;
   /** Kömək button, shown in the chat header. */ help?: ReactNode;
   /** The answer was checked: the learner's message counts as sent. */ sent?: boolean; children?: ReactNode;
   /** ↑ was tapped (before Yoxla): the bubble pops into place and the partner “types…” for a moment. */ posted?: boolean;
@@ -210,9 +211,13 @@ export function ChatThread({ partner, from, lines, mine, placeholder, mark, chip
           <Text style={s.msgTime}>{clock}</Text>
         </View>;
       })}
-      {earlier?.map((m, i) => <View key={`${i}-${m}`} accessibilityLabel={`Sənin mesajın: ${m}`}
-        style={[s.outBubble, { alignSelf: 'flex-end' }, mark && { backgroundColor: markColor(mark, d.purple), borderColor: markColor(mark, d.purple) }]}>
-        <Text style={[s.bubbleText, { color: '#fff' }]}>{nameSlot(m)}</Text></View>)}
+      {/* “Bir hissə qaldı”: each sent message has its own ▶ after the check (owner, 16 Dec 2026) — read in the order sent. */}
+      {earlier?.map((m, i) => <View key={`${i}-${m}`} style={{ alignItems: 'flex-end', gap: 4 }}>
+        <View accessibilityLabel={`Sənin mesajın: ${m}`}
+          style={[s.outBubble, mark && { backgroundColor: markColor(mark, d.purple), borderColor: markColor(mark, d.purple) }]}>
+          <Text style={[s.bubbleText, { color: '#fff' }]}>{nameSlot(m)}</Text></View>
+        {sent && onSayMine && /[A-Za-z]/.test(m) ? <SoundButton size={28} label={`Dinlə: ${m}`} onPress={() => onSayMine(sayAs ? sayAs(m) : m)} /> : null}
+      </View>)}
       {showMine ? <View style={{ alignItems: 'flex-end', gap: 4 }}>
         <Pops on={Boolean(posted || sent)}><View accessibilityLabel={mine ? `Sənin cavabın: ${mine}` : placeholder}
           style={[s.outBubble, mark && { backgroundColor: markColor(mark, d.purple), borderColor: markColor(mark, d.purple) }, chips ? s.outChips : null]}>
@@ -220,7 +225,7 @@ export function ChatThread({ partner, from, lines, mine, placeholder, mark, chip
         </View></Pops>
         {sent ? <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
           {/* After the check: hear what you wrote. */}
-          {onSayMine && /[A-Za-z]/.test(mine) ? <SoundButton size={28} label={`Dinlə: ${mine}`} onPress={() => onSayMine(mine)} /> : null}
+          {onSayMine && /[A-Za-z]/.test(mine) ? <SoundButton size={28} label={`Dinlə: ${mine}`} onPress={() => onSayMine(sayAs ? sayAs(mine) : mine)} /> : null}
           <Text style={s.msgTime}>{clock}</Text><Icon name="check" size={16} color={d.purple} /></View> : null}
       </View> : null}
       {posted && !sent ? <TypingDots key={mine} /> : null}
