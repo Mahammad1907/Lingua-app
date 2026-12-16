@@ -38,6 +38,10 @@ export const d = {
   shadow: '#5B4B9A',
 };
 
+/** The neutral practice state (owner, 16 Dec 2026): one colour set for every V2 practice panel (R1, W1 and later screens).
+ *  Very light lavender, a thin neutral border, dark readable text, the purple ▶ — never the red of a wrong answer. */
+export const practice = { bg: d.purpleTint, border: d.border, soft: d.slate, label: d.inkSoft } as const;
+
 export const shadow = { shadowColor: d.shadow, shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 2 } as const;
 export const radius = { card: 22, field: 16, pill: 999 };
 

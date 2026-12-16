@@ -31,12 +31,12 @@ Mənbə SVG-lər: `docs/brand/loqo/BilTalk-01..06.svg`. İkonların SVG-ləri v�
 
 ### 🆕 16 dekabr — Yeni V2 ekranı W1 “Səsli mesaja yaz” (pilot: Dərs 4, tapşırıq 9), 2-ci raund
 Açar R1 ilə eynidir (`SCREENS_ON[1]`). Orijinal dərs faylı dəyişmədi. Codex üçün: `docs/previews/ekranlar/CODEX_MUZAKIRE_W1.md` və `CODEX_MUZAKIRE_W1_2.md`.
-- [ ] **Görünüş:** başlıq yoxdur, çip “DƏRS 4 · YAZI”, altında qalın sətir. Çat başlığında qonşunun (bun) üzü dairədə, “Qonşu · Onlayn”, Kömək başlıqda. Səsli mesaj kartında avatar yoxdur, ▶ ayrıca bənövşəyidir. “Yoxla” yoxdur. Üzün kəsimi yaxşı görünürmü (təxmini seçilib)?
+- [ ] **Görünüş:** başlıq yoxdur, çip “DƏRS 4 · YAZI”, altında qalın sətir. Çat başlığında qonşunun (bun) üzü dairədə — ağzı bağlı, təbəssümlü (`bun_neutral.webp`), baş ölçülərək mərkəzlənib (saç və çənə tam görünür), “Qonşu · Onlayn”, Kömək başlıqda. Səsli mesaj kartında avatar yoxdur, ▶ ayrıca bənövşəyidir. “Yoxla” yoxdur. Telefonda üz bulanıq görünürmü?
 - [ ] **Dinləmədən göndərmək olmur** (↑ boz, klaviaturanın “Göndər”i işləmir, “Əvvəlcə səsi dinlə.”). Səsin yarısında da göndərilmir. ▶ bitəndən sonra ↑ bənövşəyi.
 - [ ] **Göndər:** balon söhbətə düşür, sahə dərhal boşalır və göndərmə bitənə qədər yazmaq olmur; ↑-ə iki dəfə tez bas → bir nəticə. Göndərən kimi dərsdən çıx → çökmə və ya ikinci nəticə olmamalıdır.
 - [ ] **Düz:** balon yaşıl, 😊, qonşunun mesajının mətni açılır, “Əla!”. Aşağıdakı yaşıl kartda **sənin yazdığın cümlə** var, diktor oxuyur (qonşunun səsi yox). Yazı səhvin varsa, kartda düzəldilmiş forması.
 - [ ] **Bir hissə qaldı:** yalnız “I'm fine, thanks.” yaz → narıncı “Bir hissə qaldı!”, ✓ Halını dedin. ○ Onun da halını soruş. “Qalanını yaz” → ilk mesaj söhbətdə qalır, sahə boş (“Qalanını yaz”), “And you?” yaz → “Əla!”, hər iki balon yaşıl. XP bir dəfə artır.
-- [ ] **Tərs sıra:** əvvəl “And you?” → ✓ Onun halını soruşdun ○ Əvvəlcə öz halını de; sonra “I'm fine, thanks.” → “Əla!”, kart “I'm fine, thanks. And you?” oxuyur.
+- [ ] **Tərs sıra:** əvvəl “And you?” → ✓ Onun halını soruşdun ○ Öz halını de.; sonra “I'm fine, thanks.” → “Əla!”, kart “I'm fine, thanks. And you?” oxuyur.
 - [ ] **Bir hissə qaldı → Davam et:** növbəti tapşırığa keçir, tapşırıq səhv kimi dərsin sonunda yenə gəlir. Klaviatura açıq ikən ilk mesaj, sahə və panel bir-birini örtürmü?
 - [ ] **Qrammatika səhvi** (“I fine. And you?”) “Bir hissə qaldı” vermir — adi səhv panelidir.
 - [ ] **İlk səhv** (məs. “Bye!”): qırmızı balon, “Bir daha baxaq” + “Öz halını de, sonra onun da halını soruş.” “And you?” heç yerdə görünmür. “Yenidən cəhd et” → “MƏŞQ”. Məşqdə səhv → boz “Belə yaza bilərsən” + NÜMUNƏ ▶. Məşqdə kiçik səhv (məs. “im fine thanks and you”) → boz “Fikrin aydındır!” + “Bu, məşqdir…” + düzəliş, “Sabah” sözü yoxdur, vibrasiya yoxdur. Məşqdə düz → “Düzgündür”. XP, səhv yaddaşı, təkrar növbəsi məşqdən dəyişmir; tapşırıq dərsin sonunda yenə gəlir.
@@ -502,6 +502,16 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ---
 
 ## 2. Açıq işlər (Claude edəcək)
+
+### Müvəqqəti həllər (sahib, 16 Dek 2026: “heç nə təxmini olmasın” — bunlar yekun dizayn deyil)
+Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burada durur, təhvildə deyilir; həll olunanda siyahıdan çıxır.
+- [ ] **Səsli mesajın müddəti** (“Səsli mesaj · 0:03”, W1/L1): sözlərin sayından hesablanır, səs faylının əsl müddətindən yox (Codex W1 risk 7). Bütün ekranlar üçün birlikdə həll olunacaq.
+- [ ] **Nəticə paneli kiçik telefonda** öz balonunu, ▶-i və qonşunun reaksiyasını örtür (360×640-da panel ekranın ~49%-i). Ölçmə və 2–3 yerləşmə variantı hazırlanır; sahib maketi görmədən ortaq panel dəyişmir.
+- [ ] **`LessonSheets.tsx`-də tokensiz rənglər** (köhnədən): ✓ #10B981, nişan #22C55E / #EF4444, səhv qutusu #FFF9F9 / #FDE2E4, düzəliş qutusu #FFF7ED, mint kart #ECFDF5 / #A7F3D0 və s. `theme.ts`-ə ortaq token kimi köçürülməlidir (görünüş dəyişmədən).
+- [ ] **R1 fiqurları** ~420 px mənbədir (telefonda bulanıq ola bilər); HD pozalar gələndə dəyişir (`docs/ekran-v2/vizual/v3/R1_plan.md`).
+- [x] ~~Bun avatarı gözlə kəsilmişdi~~ → ölçü + standart (`measure-faces.py`, `avatarStandard.ts`, `check-avatars`), ağzı bağlı `bun_neutral.webp`.
+- [x] ~~NÜMUNƏ qutusunun gözlə seçilmiş bozu~~ → ortaq `practice` tokeni (`theme.ts`).
+
 
 - [ ] **Ağıllı öyrənim sistemi** (`docs/AGILLI_OYRENIM.md` §6): ~~səhv növləri~~ ✅ → ~~söz yaddaşı~~ ✅ → ~~ağıllı təkrar~~ ✅ → ~~fərdi plan~~ ✅ → ~~ekran~~ ✅ (9 Dek kodda; telefonda yoxlanmalı — §1).
 - [ ] **Bulud yaddaşı (istifadəçi, 9 Dek: “sonda edərik”):** irəliləyiş Supabase-də hesaba yazılır, çıxışda telefon təmizlənir, girişdə geri gəlir. Plan: `docs/BULUD_YADDAS.md` (yazılacaq), `user_state` cədvəli + RLS (SQL-i istifadəçi işlədir), `cloudSync.ts`, `check-cloud-sync`. Lazım: Supabase layihəsi və `.env` (URL, açar). Bu işə qədər çıxışda yaddaş silinmir (köhnə vəziyyət).

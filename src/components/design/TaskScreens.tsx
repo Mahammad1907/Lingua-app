@@ -17,6 +17,7 @@ import Icon, { type IconName } from './Icons';
 import { DenseFit, ds, KindChip, nameSlot, Pop, tapHaptic, TalkFit } from './parts';
 import { ArtReport, useArtFit, useArtLayout } from './fit';
 import { d, font, radius, shadow } from './theme';
+import { FACE_BOXES, faceCrop } from './avatarStandard';
 
 
 type Mark = 'correct' | 'wrong' | undefined;
@@ -26,17 +27,17 @@ const markColor = (m: Mark, fallback: string) => m === 'correct' ? d.greenText :
 const portraits = { G: require('../../../assets/characters/girl.webp'), B: require('../../../assets/characters/boy.webp'), F: require('../../../assets/characters/friend.webp') } as const;
 const portraitRole = { G: 'girl', B: 'boy', F: 'friend' } as const;
 const portraitRing = { G: d.purple, B: d.orange, F: '#14B8A6' } as const;
-/** V2 chat faces: the R1 guest figures (assets/screens/r1, no new file), cropped to the head. `box`: the head square in
- *  the picture's own pixels (x, y, side) and the picture's size. Approximate crop, measured by eye on the 256×413 file. */
+/** V2 chat faces: the R1 guests' still poses (assets/screens/r1; mouth closed). The crop is never written by hand: the head box
+ *  is measured from the picture (scripts/measure-faces.py → faceBoxes.json) and placed by the avatar standard (avatarStandard.ts). */
 const FACES = {
-  bun: { src: require('../../../assets/screens/r1/bun_talk.webp'), w: 256, h: 413, x: 28, y: 0, side: 200, label: 'Qonşu' },
+  bun: { src: require('../../../assets/screens/r1/bun_neutral.webp'), box: FACE_BOXES.bun, label: 'Qonşu' },
 } as const;
 export type FaceArt = keyof typeof FACES;
 export function Avatar({ who, size = 34, talking = false, face }: { who: Who; size?: number; talking?: boolean; face?: FaceArt }) {
   if (face) {
-    const f = FACES[face], k = size / f.side;
+    const f = FACES[face], c = faceCrop(f.box, size);
     return <View accessibilityLabel={f.label} style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: d.purpleSoft, overflow: 'hidden' }}>
-      <Image source={f.src} style={{ position: 'absolute', left: -f.x * k, top: -f.y * k, width: f.w * k, height: f.h * k }} contentFit="fill" />
+      <Image source={f.src} style={{ position: 'absolute', ...c }} contentFit="fill" />
     </View>;
   }
   // The head picture sits inside the circle with a margin, so the hood is never cut by the circle's edge.

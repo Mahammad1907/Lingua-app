@@ -28,12 +28,12 @@ Telefonda yoxlanmayıb. Brauzerdə (Expo web, 360–430 px) yoxlanıb. Hər nöq
 
 **a) Düz cavabdan sonra tələffüz kartı.** Yaşıl kart qalır. İçində qonşunun səsi yox, **öyrənənin yazdığı düz cümlə** var, diktor oxuyur (TTS, yazı yoxdur). Yazı səhvi düzəldilmiş şəkildə göstərilir (`fixSpelling`), partial-da düzəlişli variant. Başqa düz cavablar da qəbul olunur. Dinləmək nəticəyə təsir etmir.
 
-**b) Bun üzü.** Çat başlığında və qonşunun cavab balonunda R1-in mövcud `assets/screens/r1/bun_talk.webp` faylından kəsilmiş dairə. **Yeni şəkil faylı əlavə olunmadı** (0 KB). Dinləmə ayrıca bənövşəyi ▶-dir. Üz yalnız `chat.face: 'bun'` yazılan çatda görünür — bütün `from:'other'` avtomatik bun olmur.
+**b) Bun üzü.** Çat başlığında və qonşunun cavab balonunda. Sahibin 3-cü qərarı ilə (16 Dek): ağzı bağlı, təbəssümlü `assets/screens/r1/bun_neutral.webp` (17,6 KB, mövcud ChatGPT kəsimindən, `docs/ekran-v2/vizual/cut`; sahibin 35 KB icazəsi daxilində). Kəsim gözlə yazılmır: baş şəklin piksellərindən ölçülür (`scripts/measure-faces.py` → `src/data/faceBoxes.json`), vahid avatar standartı ilə yerləşdirilir (`avatarStandard.ts`: baş dairənin 70%-i, yuxarıda 10%), `check-avatars` yoxlayır. Dinləmə ayrıca bənövşəyi ▶-dir. Üz yalnız `chat.face: 'bun'` yazılan çatda görünür — bütün `from:'other'` avtomatik bun olmur.
 
 **c) Qısa izah.** Əsas və təkrar versiyada:
 - heç biri yoxdursa (səhv cavab) → “Öz halını de, sonra onun da halını soruş.”
 - yalnız hal → “Bir hissə qaldı” paneli, ○ “Onun da halını soruş.”
-- yalnız sual → yenə “Bir hissə qaldı” paneli, ○ “Əvvəlcə öz halını de.” (səhv kimi sayılmır)
+- yalnız sual → yenə “Bir hissə qaldı” paneli, ○ “Öz halını de.” (səhv kimi sayılmır)
 
 `sameContent` ümumi zəiflədilmədi: `check-screens` yalnız bu 2 təsdiqli mətn fərqini qəbul edir (`APPROVED_SHORTS`), başqa hər fərq qırmızıdır; köhnəlmiş icazə də qırmızıdır.
 
@@ -55,12 +55,12 @@ Ayrıca HTML maketi çəkilmədi — real ekranın brauzer şəkilləri istifad�
 - Brauzer: missing, tərs sıra, “Davam et”, “dinləyə bilmirəm”, ikiqat ↑ (1 nəticə), məşqdə partial, köhnə çat d3_c12 (sahə göndərmə vaxtı bağlı, sonra boş). 360/375/390/430 px-də panel açılmazdan əvvəl sürüşmə yoxdur.
 - Brauzerdə yoxlanmadı: məşqdə “Yoxlanmadı” yolu (yalnız kodla); klaviaturanın real davranışı.
 
-## Təxmini olanlar
+## Həll olunanlar və müvəqqəti qalanlar (sahib, 16 Dek: “heç nə təxmini olmasın”)
 
-- Bun üzünün kəsimi (`FACES.bun` x/y/side) gözlə seçilib; şəkil danışan pozdur.
-- 360 px-də nəticədən sonra “Səsli mesaj · 0:03” sətri kəsilə bilər; nəticə paneli balondakı ▶-i örtür (köhnə ekranlardakı kimi).
-- NÜMUNƏ qutusunun boz rəngləri (#F7F6FC / #EEF0F5) mövcud palitradan deyil, yaxın seçilib.
-- Çek-siyahı sətirləri “Halını dedin.”, “Onun halını soruşdun.” mənim yazımdır (sahibin təsdiqlədiyi “Onun da halını soruş.”, “Əvvəlcə öz halını de.”-dən başqa).
+- Bun avatarı → ölçü + standart (yuxarıda b).
+- NÜMUNƏ və məşq düzəlişi qutusu → ortaq `practice` tokeni (`theme.ts`: çox açıq lavanda fon, nazik neytral çərçivə, tünd mətn, bənövşəyi ▶; qırmızı/narıncı yoxdur). R1 və W1 eyni rəngi işlədir.
+- “Bir hissə qaldı” yazıları sahib tərəfindən təsdiqləndi: ✓ “Halını dedin.”, ✓ “Onun halını soruşdun.”, ○ “Öz halını de.”, ○ “Onun da halını soruş.”
+- **Müvəqqəti (siyahı `YOXLAMA_VE_ISLER.md` “Müvəqqəti həllər”):** 360 px-də nəticə paneli balonu və ▶-i örtür — 3 yerləşmə variantı ölçülüb, sahib seçəndən sonra ortaq panel dəyişəcək; səsli mesajın müddəti sözlərin sayından hesablanır.
 
 ## Sonraya
 

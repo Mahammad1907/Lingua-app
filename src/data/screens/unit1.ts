@@ -18,7 +18,7 @@ function sameContent(id: string, screen: WriteTask['screen'], extra: Partial<Wri
 
 // d4_c09: the goal's two parts (“Bir hissə qaldı!”). A part written wrongly (“I fine”) is not done, so it stays a mistake.
 const feelingBack: WriteTask['parts'] = [
-  { pattern: String.raw`\bI(?:'?m|\s+am)\s+(?:fine|ok(?:ay)?|good|great|not\s+(?:great|bad|ok(?:ay)?))\b`, done: 'Halını dedin.', todo: 'Əvvəlcə öz halını de.',
+  { pattern: String.raw`\bI(?:'?m|\s+am)\s+(?:fine|ok(?:ay)?|good|great|not\s+(?:great|bad|ok(?:ay)?))\b`, done: 'Halını dedin.', todo: 'Öz halını de.',
     tried: String.raw`\b(?:fine|ok(?:ay)?|good|great|bad)\b` },
   { pattern: String.raw`\b(?:and\s+you|how\s+are\s+you|what\s+about\s+you)\b`, done: 'Onun halını soruşdun.', todo: 'Onun da halını soruş.',
     tried: String.raw`\b(?:and|how|what)\b|\?` },

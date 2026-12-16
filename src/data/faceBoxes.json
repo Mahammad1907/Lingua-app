@@ -1,0 +1,13 @@
+{
+  "bun": {
+    "file": "assets/screens/r1/bun_neutral.webp",
+    "w": 232,
+    "h": 416,
+    "top": 0,
+    "chin": 169,
+    "axis": 114,
+    "left": 24,
+    "right": 196,
+    "sha1": "ed56ef535553bf5dfdf0de85d6114241446924f8"
+  }
+}

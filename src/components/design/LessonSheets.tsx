@@ -9,7 +9,7 @@ import { Capsule, MainButton, Sheet, ds, nameSlot, tapHaptic } from './parts';
 import Reanimated, { SlideInDown } from 'react-native-reanimated';
 import { SoundIcon } from './TaskScreens';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { d, radius, shadow, font } from './theme';
+import { d, practice, radius, shadow, font } from './theme';
 
 /** English phrase we can play (Latin letters, no Azerbaijani letters). */
 // English = Latin letters, no Azerbaijani letters AND at least one glossary word (“Salam verir.” is not English).
@@ -78,12 +78,12 @@ export function ResultPanel({ tone, title, short, answers, answersLabel, parts, 
     {assisted ? <Text style={s.smallNote}>Köməklə qeyd olundu.</Text> : null}
     {corrections?.length ? <Text style={s.smallNote}>Kiçik yazı düzəlişi: {corrections.map(c => `${c.before} → ${c.after}`).join(', ')}</Text> : null}
 
-    {(tone === 'partial' || tone === 'neutral') && fix ? <View style={s.fixBox}>
+    {(tone === 'partial' || tone === 'neutral') && fix ? <View style={[s.fixBox, tone === 'neutral' && s.fixNeutral]}>
       <View style={s.oneRow}>
         <Text style={s.fixMine} numberOfLines={1}>{nameSlot(fix.mine)}</Text><Text style={s.arrow}>→</Text>
         <SayChip text={fix.right} onSay={onSay} />
       </View>
-      <Text style={s.fixRule}>Qayda: {fix.rule}</Text>
+      <Text style={[s.fixRule, tone === 'neutral' && { color: practice.soft }]}>Qayda: {fix.rule}</Text>
     </View> : null}
     {tone === 'partial' && again ? <Text style={s.smallNote}>{again}</Text> : null}
     {checklist?.length ? <View style={s.diff}>{checklist.map((c, i) => <View key={c.text} style={[s.diffRow, i > 0 && s.hair]}>
@@ -101,7 +101,7 @@ export function ResultPanel({ tone, title, short, answers, answersLabel, parts, 
       </View>
     </View>)}</View>
     : (tone === 'wrong' || (tone === 'neutral' && answersLabel)) && answers ? <View style={[s.diff, tone === 'neutral' && s.diffNeutral]}>
-      <Text style={[s.cardLabel, tone === 'neutral' && { color: d.inkSoft }]}>{answersLabel ?? 'UYĞUN CAVAB'}</Text>
+      <Text style={[s.cardLabel, tone === 'neutral' && { color: practice.label }]}>{answersLabel ?? 'UYĞUN CAVAB'}</Text>
       {/* One line (25 Nov 2026): ✕ your answer (struck) → ▶ the right answer(s). */}
       <View style={s.oneRow}>
         {mine ? <><Icon name="close" size={16} color="#EF4444" stroke={2.8} /><Text style={s.struck} numberOfLines={1}>{nameSlot(mine)}</Text><Text style={s.arrow}>→</Text></> : null}
@@ -239,8 +239,9 @@ const s = StyleSheet.create({
   smallNote: { color: d.slate, fontSize: 14, lineHeight: 20, ...font.semibold },
   oneRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
   diff: { gap: 10, backgroundColor: '#FFF9F9', borderWidth: 1, borderColor: '#FDE2E4', borderRadius: 18, padding: 14 },
-  // The grey practice panel's example (V2 W1): the chat's own lavender-grey, not the red of a wrong answer.
-  diffNeutral: { backgroundColor: '#F7F6FC', borderColor: '#EEF0F5' },
+  // The neutral practice panel (V2 R1, W1): the shared practice colours (theme.ts `practice`), never red or orange.
+  diffNeutral: { backgroundColor: practice.bg, borderColor: practice.border },
+  fixNeutral: { backgroundColor: practice.bg, borderColor: practice.border },
   diffRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
   hair: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#F5C9CE', paddingTop: 10 },
   diffLabel: { color: d.inkSoft, fontSize: 15, ...font.semibold },
