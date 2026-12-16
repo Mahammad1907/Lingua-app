@@ -47,6 +47,12 @@ export function ResultPanel({ tone, title, short, answers, answersLabel, parts, 
 }) {
   const insets = useSafeAreaInsets();
   const { height: winH } = useWindowDimensions();
+  // Tight panel (owner, 16 Dec 2026, option C): only when the panel really takes too much of the screen — measured on its
+  // own first layout against the window's real height, never by phone model. Big phones keep the roomy spacing.
+  const [tightFor, setTightFor] = useState(''); const [seenFor, setSeenFor] = useState('');
+  const tight = tightFor === `${tone}|${title}`;
+  // The first layout is measured unseen, so a small phone never sees the roomy panel jump to the tight one.
+  const seen = seenFor === `${tone}|${title}`;
   // Partial keeps the orange forward button ('purple' renders d.action): the task is done, nothing to fix first.
   const button = onContinue ? <MainButton label={continueLabel} tone={tone === 'correct' ? 'green' : tone === 'wrong' ? 'red' : 'purple'} onPress={onContinue} /> : null;
   // The panel can be pulled down to see the question again, and opened back (28 Nov 2026, user: a wrong answer hid the task).
@@ -62,23 +68,25 @@ export function ResultPanel({ tone, title, short, answers, answersLabel, parts, 
   </View>;
   const say = listen?.filter(isEnglish) ?? [];
   const pills = [onRule ? <Capsule key="r" small align="stretch" tone="neutral" icon="layers" label="Qaydaya bax" onPress={onRule} /> : null, onExplain ? <Capsule key="e" small align="stretch" tone="soft" icon="sparkle" label="Mənə başa sal" onPress={onExplain} /> : null].filter(Boolean);
-  return <Reanimated.View {...drag.panHandlers} entering={SlideInDown.duration(260)} style={[s.panel, { paddingBottom: Math.max(18, insets.bottom + 8) }]}>
-    <Pressable accessibilityRole="button" accessibilityLabel="Paneli kiçilt" onPress={onCollapse} hitSlop={12} style={s.grab}><View style={s.handle} /></Pressable>
+  // key: a new verdict mounts a fresh panel, so onLayout always fires and the unseen first layout is always measured.
+  return <Reanimated.View key={`${tone}|${title}`} {...drag.panHandlers} entering={SlideInDown.duration(260)} style={[s.panel, { paddingBottom: Math.max(18, insets.bottom + 8) }, tight && s.panelTight, !seen && { opacity: 0 }]}
+    onLayout={e => { const key = `${tone}|${title}`; if (!tight && winH - e.nativeEvent.layout.height < TIGHT_ROOM) setTightFor(key); if (!seen) setSeenFor(key); }}>
+    <Pressable accessibilityRole="button" accessibilityLabel="Paneli kiçilt" onPress={onCollapse} hitSlop={12} style={[s.grab, tight && s.grabTight]}><View style={s.handle} /></Pressable>
     <View accessibilityLiveRegion="polite" style={s.titleRow}>
       <View style={[s.badge, { backgroundColor: tone === 'correct' ? '#22C55E' : tone === 'wrong' ? '#EF4444' : tone === 'partial' ? d.action : d.purpleDisabledText }]}>
         <Icon name={tone === 'correct' ? 'check' : 'bang'} size={tone === 'correct' ? 20 : 22} color="#fff" stroke={3} />
       </View>
-      <Text style={s.title}>{title}</Text>
+      <Text style={[s.title, tight && s.titleTight]}>{title}</Text>
       <Pressable accessibilityRole="button" accessibilityLabel="Xəta bildir" onPress={onReport} hitSlop={10} style={s.flag}><Icon name="flag" size={20} color="#A3A8B8" /></Pressable>
     </View>
     {/* Small phones (360×640) or a large system font (3 Dec 2026, user): the middle part gets a height limit and scrolls
         inside, so the title and the button always stay on screen. Normally it fits and nothing scrolls. */}
-    <ScrollView style={{ flexGrow: 0, maxHeight: Math.round(winH * .45) }} contentContainerStyle={s.panelBody} bounces={false} showsVerticalScrollIndicator={false}>
+    <ScrollView style={{ flexGrow: 0, maxHeight: Math.round(winH * .45) }} contentContainerStyle={[s.panelBody, tight && s.bodyTight]} bounces={false} showsVerticalScrollIndicator={false}>
     {short ? <Text style={s.short}>{short}</Text> : null}
     {assisted ? <Text style={s.smallNote}>Köməklə qeyd olundu.</Text> : null}
     {corrections?.length ? <Text style={s.smallNote}>Kiçik yazı düzəlişi: {corrections.map(c => `${c.before} → ${c.after}`).join(', ')}</Text> : null}
 
-    {(tone === 'partial' || tone === 'neutral') && fix ? <View style={[s.fixBox, tone === 'neutral' && s.fixNeutral]}>
+    {(tone === 'partial' || tone === 'neutral') && fix ? <View style={[s.fixBox, tone === 'neutral' && s.fixNeutral, tight && s.boxTight]}>
       <View style={s.oneRow}>
         <Text style={s.fixMine} numberOfLines={1}>{nameSlot(fix.mine)}</Text><Text style={s.arrow}>→</Text>
         <SayChip text={fix.right} onSay={onSay} />
@@ -86,7 +94,7 @@ export function ResultPanel({ tone, title, short, answers, answersLabel, parts, 
       <Text style={[s.fixRule, tone === 'neutral' && { color: practice.soft }]}>Qayda: {fix.rule}</Text>
     </View> : null}
     {tone === 'partial' && again ? <Text style={s.smallNote}>{again}</Text> : null}
-    {checklist?.length ? <View style={s.diff}>{checklist.map((c, i) => <View key={c.text} style={[s.diffRow, i > 0 && s.hair]}>
+    {checklist?.length ? <View style={[s.diff, tight && s.boxTight]}>{checklist.map((c, i) => <View key={c.text} style={[s.diffRow, i > 0 && s.hair]}>
       {c.done ? <Icon name="check" size={16} color="#10B981" stroke={2.8} /> : <View style={s.todoDot} />}
       <Text style={[s.diffLabel, { flex: 1 }, !c.done && { color: d.orangeText }]}>{c.text}</Text>
     </View>)}</View> : null}
@@ -100,7 +108,7 @@ export function ResultPanel({ tone, title, short, answers, answersLabel, parts, 
           : splitAnswers(p.answer).slice(0, 2).map(x => <SayChip key={x} text={x} onSay={onSay} tone="lavender" />)}
       </View>
     </View>)}</View>
-    : (tone === 'wrong' || (tone === 'neutral' && answersLabel)) && answers ? <View style={[s.diff, tone === 'neutral' && s.diffNeutral]}>
+    : (tone === 'wrong' || (tone === 'neutral' && answersLabel)) && answers ? <View style={[s.diff, tone === 'neutral' && s.diffNeutral, tight && s.boxTight]}>
       <Text style={[s.cardLabel, tone === 'neutral' && { color: practice.label }]}>{answersLabel ?? 'UYĞUN CAVAB'}</Text>
       {/* One line (25 Nov 2026): ✕ your answer (struck) → ▶ the right answer(s). */}
       <View style={s.oneRow}>
@@ -110,7 +118,7 @@ export function ResultPanel({ tone, title, short, answers, answersLabel, parts, 
       {meaning ? <Text style={s.smallNote}>Mənası: {nameSlot(meaning)}</Text> : null}
     </View> : null}
 
-    {tone === 'correct' && say.length ? <View style={s.mint}>
+    {tone === 'correct' && say.length ? <View style={[s.mint, tight && s.boxTight]}>
       <Text style={[s.cardLabel, { color: d.greenText }]}>TƏLƏFFÜZÜ DİNLƏ</Text>
       <View style={s.chips}>{say.slice(0, 4).map(x => <SayChip key={x} text={x} onSay={onSay} />)}</View>
     </View> : null}
@@ -122,6 +130,11 @@ export function ResultPanel({ tone, title, short, answers, answersLabel, parts, 
     {button}
   </Reanimated.View>;
 }
+
+/** The panel turns tight when, at its natural height, less than this much of the window is left above it (owner, 16 Dec
+ *  2026: option C — only when room is short, by the real height, never by phone model). Measured on W1 at 360–430 pt:
+ *  with ≥ 453 pt left everything the learner needs stayed visible; with ≤ 416 pt it did not. */
+const TIGHT_ROOM = 440;
 
 /** Is this text an English sentence we can explain word by word? */
 function englishSentence(text: string) {
@@ -232,6 +245,12 @@ const s = StyleSheet.create({
   panel: { backgroundColor: '#FFFFFF', borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 22, paddingTop: 6, gap: 12,
     shadowColor: '#0F172A', shadowOpacity: .12, shadowRadius: 18, shadowOffset: { width: 0, height: -4 }, elevation: 12 },
   panelBody: { gap: 12 },
+  // Tight panel (option C): less air only — text, icons and the 60 pt button keep their size; the grabber sits in the top padding.
+  panelTight: { paddingTop: 20, gap: 10 },
+  grabTight: { position: 'absolute', top: 0, alignSelf: 'center', zIndex: 2 },
+  titleTight: { fontSize: 22 },
+  bodyTight: { gap: 8 },
+  boxTight: { paddingVertical: 10, paddingHorizontal: 12, gap: 6 },
   grab: { alignSelf: 'center', paddingVertical: 6, paddingHorizontal: 20 },
   reopen: { alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 8, paddingHorizontal: 16, borderRadius: 999, backgroundColor: d.purpleSoft },
   reopenText: { ...font.bold, fontSize: 15, color: d.purple },

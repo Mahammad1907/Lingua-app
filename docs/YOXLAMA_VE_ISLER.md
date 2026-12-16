@@ -23,6 +23,14 @@ Son yenilənmə: **16 dekabr 2026 (W1 2-ci raund: Codex düzəlişləri, “Bir 
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 16 dekabr — Nəticə paneli: C variantı (bütün ekranlar; söhbət hissəsi yalnız çatlarda)
+- [ ] **Kiçik telefon (iPhone SE kimi):** cavabdan sonra panel daha yığcamdır (başlıq bir az kiçik, boşluqlar az; mətn, ikon və “Davam et” eyni ölçüdə). Söhbət özü yuxarı qalxır: öz cavabın, onun ▶ düyməsi və qonşunun 😊 reaksiyası panelin üstündə tam görünür. Boş “Cavabını yaz” sahəsi gizlənir.
+- [ ] **Böyük telefon:** panel əvvəlki rahat boşluqlarla qalır, heç nə dəyişməməlidir.
+- [ ] **Bir hissə qaldı → Qalanını yaz:** sahə yenidən açılır, ilk mesaj söhbətdə qalır. **Məşq (Yenidən cəhd et):** sahə qayıdır. **Yoxlanmadı:** sahə yazınla qayıdır.
+- [ ] **Köhnə ekranlar kiçik telefonda (360×640) da dəyişib:** panel ortaq olduğu üçün altında 440 pt-dən az yer qalan hər panel yığcamlaşır — imtahan, canlı söhbətdə “Bir daha baxaq”, zəng, “Yoxlanmadı”, köhnə dərslər. Hər birində mətn oxunaqlıdırmı, heç bir düymə yarımçıq deyilmi, panel içində sürüşmə yoxdurmu? Brauzerdə yalnız W1, R1 və Dərs 3-ün köhnə çatı (d3_c12) yoxlandı.
+- [ ] **Panel açılarkən** kiçik telefonda böyük → kiçik “atılma” görünməməlidir (ilk ölçü görünmədən alınır).
+- [ ] **Klaviatura:** cavab göndərib klaviatura bağlananda söhbət yenə panelin üstünə qalxırmı (yuxarı “atılmır”)?
+
 ### 🆕 16 dekabr — BilTalk loqosu tətbiq ikonu oldu (sahibin seçimi, variant 4)
 Mənbə SVG-lər: `docs/brand/loqo/BilTalk-01..06.svg`. İkonların SVG-ləri və önizləmə: `docs/brand/tetbiq_ikonu/`. Profil şəkilləri: `docs/brand/profil/`.
 - `assets/images/icon.png` (1024, şəffaflıqsız): tünd #2A1B4A fon, rəngli B. Android adaptiv ikon: foreground (B, təhlükəsiz dairənin içində), background (#2A1B4A), monochrome (ağ B). `favicon.png` (48): tünd yumru kvadrat.
@@ -506,7 +514,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ### Müvəqqəti həllər (sahib, 16 Dek 2026: “heç nə təxmini olmasın” — bunlar yekun dizayn deyil)
 Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burada durur, təhvildə deyilir; həll olunanda siyahıdan çıxır.
 - [ ] **Səsli mesajın müddəti** (“Səsli mesaj · 0:03”, W1/L1): sözlərin sayından hesablanır, səs faylının əsl müddətindən yox (Codex W1 risk 7). Bütün ekranlar üçün birlikdə həll olunacaq.
-- [ ] **Nəticə paneli kiçik telefonda** öz balonunu, ▶-i və qonşunun reaksiyasını örtür (360×640-da panel ekranın ~49%-i). Ölçmə və 2–3 yerləşmə variantı hazırlanır; sahib maketi görmədən ortaq panel dəyişmir.
+- [x] ~~Nəticə paneli kiçik telefonda balonu örtürdü~~ → C variantı (sahib, 16 Dek): yığcam panel (yalnız yer çatmayanda) + söhbət yuxarı qalxır + boş sahə gizlənir.
+- [ ] **Kiçik telefonda (360–375) qonşunun səsli mesajı** düz/Köməklə/partial/məşq nəticəsində yarım və ya görünmür (öz cavabın, ▶ və reaksiya həmişə görünür). Yaşıl “TƏLƏFFÜZÜ DİNLƏ” kartı balondakı ▶ ilə eyni cümləni təkrarlayır; onu çıxarmaq 94 pt qazandırır və 360-da səsli mesajı tam göstərir — **sahibin qərarı gözlənilir**.
 - [ ] **`LessonSheets.tsx`-də tokensiz rənglər** (köhnədən): ✓ #10B981, nişan #22C55E / #EF4444, səhv qutusu #FFF9F9 / #FDE2E4, düzəliş qutusu #FFF7ED, mint kart #ECFDF5 / #A7F3D0 və s. `theme.ts`-ə ortaq token kimi köçürülməlidir (görünüş dəyişmədən).
 - [ ] **R1 fiqurları** ~420 px mənbədir (telefonda bulanıq ola bilər); HD pozalar gələndə dəyişir (`docs/ekran-v2/vizual/v3/R1_plan.md`).
 - [x] ~~Bun avatarı gözlə kəsilmişdi~~ → ölçü + standart (`measure-faces.py`, `avatarStandard.ts`, `check-avatars`), ağzı bağlı `bun_neutral.webp`.

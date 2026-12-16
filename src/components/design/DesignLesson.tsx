@@ -289,11 +289,6 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   // right above the main button and stays there while the message grows.
   const scrollRef = useRef<ScrollView>(null);
   useEffect(() => {
-    if (!keyboardOpen) { scrollRef.current?.scrollTo({ y: 0, animated: true }); return; }
-    const id = setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 260);
-    return () => clearTimeout(id);
-  }, [keyboardOpen, contentHeight, viewport.h]);
-  useEffect(() => {
     const show = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow', () => setKeyboardOpen(true));
     const hide = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide', () => setKeyboardOpen(false));
     return () => { show.remove(); hide.remove(); };
@@ -501,6 +496,22 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   useEffect(() => { if (settled) shown.value = withTiming(1, { duration: 160 }); }, [settled]); // eslint-disable-line react-hooks/exhaustive-deps
   const fadeStyle = useAnimatedStyle(() => ({ opacity: shown.value }));
   const canScroll = keyboardOpen || fitNow.scroll;
+  // Option C (owner, 16 Dec 2026): after the check of a chat answer the chat rises so the learner's own message, its ▶ and
+  // the partner's reaction stand right above the result panel (scrolled to the end = the least needed, so the partner's
+  // voice message above stays on screen whenever there is room). Only screens with a chat card (task.chat); the panel itself is shared.
+  const chatUp = Boolean(result && result.kind !== 'unverified' && !collapsed && task?.type === 'write' && task.chat);
+  useEffect(() => {
+    if (!chatUp) return;
+    const id = setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 320);
+    return () => clearTimeout(id);
+  }, [chatUp, viewport.h, contentHeight]);
+  // Keyboard open (25 Nov 2026): the page scrolls so the answer field sits right above the main button.
+  useEffect(() => {
+    // With the result panel up over a chat, the chat stays risen (option C) — no jump back to the top.
+    if (!keyboardOpen) { if (!chatUp) scrollRef.current?.scrollTo({ y: 0, animated: true }); return; }
+    const id = setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 260);
+    return () => clearTimeout(id);
+  }, [keyboardOpen, contentHeight, viewport.h, chatUp]);
   // Screen check: once the card is fitted (or after 3 s at most), note the result and open the next card.
   const auditNow = useRef({ box, fitNow, viewH: viewport.h }); auditNow.current = { box, fitNow, viewH: viewport.h };
   useEffect(() => {
@@ -1307,7 +1318,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         onChange={v => { setText(v.replace(/\D/g, '')); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'write' && letters ? <LetterBoard letters={letters} picked={picked} length={task.rule.answers[0]?.length ?? 4} disabled={locked.current}
         mark={single ? markOf(single.status) : undefined} onPick={i => pickLetters([...picked, i])} onRemove={i => pickLetters(picked.filter(x => x !== i))} /> : null}
-      {task.type === 'write' && !task.tiles && !task.keypad && !letters ? <Field onSubmit={() => { if (text.trim() && !(hearFirst && !heard && !textShown && !technical)) check(); }} value={chat && chatPosted && result?.kind !== 'unverified' ? '' : text} onChange={v => { setText(v); setChatPosted(false); if (result?.kind === 'unverified') setResult(null); }}
+      {/* Option C: once a chat answer is checked the empty box and ↑ go; “Qalanını yaz”, a retry or “Yoxlanmadı” bring it back. */}
+      {task.type === 'write' && !task.tiles && !task.keypad && !letters && !(chat && result && result.kind !== 'unverified') ? <Field onSubmit={() => { if (text.trim() && !(hearFirst && !heard && !textShown && !technical)) check(); }} value={chat && chatPosted && result?.kind !== 'unverified' ? '' : text} onChange={v => { setText(v); setChatPosted(false); if (result?.kind === 'unverified') setResult(null); }}
         // ↑ stays grey until the recording was heard, as Yoxla does (keyboard “Göndər” included).
         // One send at a time: ↑ and the keyboard's “Göndər” lock at once; the box cannot change until the check (Codex W1-2).
         onSend={chat ? () => { if (!text.trim() || locked.current || sendTimer.current || (hearFirst && !heard && !textShown && !technical)) return; setChatPosted(true); setSending(true); Keyboard.dismiss();
