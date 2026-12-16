@@ -6,7 +6,7 @@
 // 3. The switch: withScreens is pure and idempotent; off = the lesson files exactly; on → off → on gives the same
 //    lessons; only the listed cards change and they keep id, number, hintAssists; required / optional progress is the
 //    same as with the switch off (T4 B) — also for a voice card replaced by another type (tested on a made-up override).
-// Every rule is tested on a broken copy (the check must catch it).
+// The rules are tested on broken copies: each copy must fail on the message of the rule it breaks.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const ts = require('typescript');
@@ -79,13 +79,13 @@ const errors = overrideProblems(SCREEN_OVERRIDES, rawDesignLessons);
 
 // ── 3. The switch ──
 const json = x => JSON.stringify(x);
-function switchProblems(raw, on) {
+function switchProblems(raw, on, ws = withScreens) {
   const out = [];
-  const a = withScreens(raw, on);
-  if (json(withScreens(raw, on)) !== json(a)) out.push(`${raw.id}: withScreens eyni girişə fərqli nəticə verir`);
-  if (json(withScreens(a, on)) !== json(a)) out.push(`${raw.id}: iki dəfə çevirmək nəticəni dəyişir`);
-  if (withScreens(raw, allOff) !== raw && json(withScreens(raw, allOff)) !== json(raw)) out.push(`${raw.id}: açar sönük olanda dərs faylı dəyişir`);
-  if (json(withScreens(withScreens(raw, allOff), on)) !== json(a)) out.push(`${raw.id}: ON → OFF → ON eyni deyil`);
+  const a = ws(raw, on);
+  if (json(ws(raw, on)) !== json(a)) out.push(`${raw.id}: withScreens eyni girişə fərqli nəticə verir`);
+  if (json(ws(a, on)) !== json(a)) out.push(`${raw.id}: iki dəfə çevirmək nəticəni dəyişir`);
+  if (ws(raw, allOff) !== raw && json(ws(raw, allOff)) !== json(raw)) out.push(`${raw.id}: açar sönük olanda dərs faylı dəyişir`);
+  if (json(ws(ws(raw, allOff), on)) !== json(a)) out.push(`${raw.id}: ON → OFF → ON eyni deyil`);
   const list = on[raw.unit ?? 1] ? SCREEN_OVERRIDES[raw.unit ?? 1] ?? {} : {};
   for (const key of ['cards', 'pool']) (raw[key] ?? []).forEach((c, i) => {
     const o = a[key][i];
@@ -119,15 +119,44 @@ const [unit1] = Object.keys(SCREEN_OVERRIDES);
 const list1 = SCREEN_OVERRIDES[unit1];
 const kime = Object.values(list1).find(o => o.screen === 'R1.kime');
 const chat = Object.values(list1).find(o => o.screen === 'R1.cavabsiz');
-const fails = (what, t) => assert.ok(screenProblems('test', t).length, what);
-fails('R1-də səs tutulmalıdır', { ...kime, audio: 'Hello!' });
-fails('qeyd olmayan cavab tutulmalıdır', { ...kime, answers: { ...kime.answers, [kime.people[0].id]: 'Hi!' } });
-fails('izahı olmayan qonaq tutulmalıdır', { ...kime, variants: kime.variants.slice(1) });
-fails('olmayan Kömək qonağı tutulmalıdır', { ...kime, helpPlace: 'nobody' });
-fails('çatda olmayan cavab tutulmalıdır', { ...chat, answer: 'Bye!' });
-fails('çatda olmayan variant tutulmalıdır', { ...chat, options: [...chat.options.slice(1), 'Bye!'] });
-fails('cavabı söndürən Kömək tutulmalıdır', { ...chat, fewerDrop: [chat.answer] });
-fails('naməlum ekran tutulmalıdır', { ...kime, screen: 'X9.test' });
+// Each broken copy must fail on ITS rule (the message is searched), not just on some other rule (review 16 Dec 2026).
+const fails = (what, t, needle) => assert.ok(screenProblems('test', t).some(e => e.includes(needle)), `${what} (“${needle}” gözlənilirdi)`);
+const [g0, g1] = kime.people.map(p => p.id);
+fails('R1-də səs tutulmalıdır', { ...kime, audio: 'Hello!' }, 'səs vermir');
+fails('qeyd olmayan cavab tutulmalıdır', { ...kime, answers: { ...kime.answers, [g0]: 'Hi!' } }, `${g0} cavabı qeydlərdən deyil`);
+fails('şəkli olmayan qonaq tutulmalıdır', { ...kime, guests: { ...kime.guests, [g0]: undefined } }, `${g0} qonağının şəkli yoxdur`);
+fails('eyni qeyd iki qonağa tutulmalıdır', { ...kime, answers: { ...kime.answers, [g1]: kime.answers[g0] } }, 'hər qonağa ayrı qeyd');
+fails('izahı olmayan qonaq tutulmalıdır', { ...kime, variants: kime.variants.filter(v => v.field !== g0) }, `${g0} qonağı üçün səhv izahı yoxdur`);
+fails('olmayan qonağın izahı tutulmalıdır', { ...kime, variants: [...kime.variants, { ...kime.variants[0], field: 'nobody' }] }, 'variant “nobody” qonağı yoxdur');
+fails('olmayan Kömək qonağı tutulmalıdır', { ...kime, helpPlace: 'nobody' }, 'Kömək qonağı “nobody” yoxdur');
+fails('Kömək qonağı olmayan R1.kime tutulmalıdır', { ...kime, helpPlace: undefined }, 'helpPlace yoxdur');
+fails('drag olmayan R1.kime tutulmalıdır', { ...kime, guests: undefined }, 'R1.kime = drag + guests');
+const wrong0 = chat.options.find(o => o !== chat.answer);
+fails('çatda olmayan cavab tutulmalıdır', { ...chat, answer: 'Bye!' }, 'cavab çatın mesajı deyil');
+fails('çatda olmayan variant tutulmalıdır', { ...chat, options: [...chat.options.slice(1), 'Bye!'] }, 'variantlar = çatın mesajları');
+fails('olmayan mesajın izahı tutulmalıdır', { ...chat, variants: [...chat.variants, { ...chat.variants[0], match: { option: 'Bye!' } }] }, 'variant “Bye!” mesajı yoxdur');
+fails('izahı olmayan mesaj tutulmalıdır', { ...chat, variants: chat.variants.filter(v => v.match.option !== wrong0) }, 'mesajı üçün səhv izahı yoxdur');
+fails('cavabı söndürən Kömək tutulmalıdır', { ...chat, fewerDrop: [chat.answer] }, 'çatın səhv mesajı deyil');
+fails('fewerDrop-suz çat tutulmalıdır', { ...chat, fewerDrop: undefined }, 'fewerDrop yoxdur');
+fails('bir mesaj qoyan Kömək tutulmalıdır', { ...chat, fewerDrop: chat.options.filter(o => o !== chat.answer).concat(chat.answer) }, 'ən azı iki mesaj qalır');
+fails('çatsız R1.cavabsiz tutulmalıdır', { ...chat, chatPick: undefined }, 'R1.cavabsiz = choice + chatPick');
+fails('naməlum ekran tutulmalıdır', { ...kime, screen: 'X9.test' }, 'naməlum ekran');
+// Shared override rules.
+const sharedFails = (what, broken, needle) => assert.ok(overrideProblems({ [unit1]: { ...list1, ...broken } }, rawDesignLessons).some(e => e.includes(needle)), `${what} (“${needle}”)`);
+const [id0] = Object.keys(list1);
+sharedFails('təkrar ekranı fərqli override tutulmalıdır', { [id0]: { ...kime, review: { ...kime.review, screen: 'R1.cavabsiz' } } }, 'təkrar versiyasının ekranı fərqlidir');
+sharedFails('progress yazan override tutulmalıdır', { [id0]: { ...kime, progress: 'optional' } }, 'köhnə kartdan gəlir');
+sharedFails('screen-siz override tutulmalıdır', { [id0]: { ...kime, screen: undefined } }, 'screen yoxdur');
+// Switch rules: a broken withScreens must be caught (it changes a card without override / loses the progress).
+{
+  const raw = rawDesignLessons.find(l => (l.unit ?? 1) === Number(unit1) && l.cards.some(c => list1[c.id]));
+  const catches = (what, ws, needle) => assert.ok(switchProblems(raw, allOn, ws).some(e => e.includes(needle)), `${what} (“${needle}”)`);
+  assert.equal(switchProblems(raw, allOn).length, 0, 'düzgün withScreens keçməlidir');
+  catches('override olmayan kartı dəyişən withScreens', (l, on) => { const a = withScreens(l, on); return { ...a, cards: a.cards.map(c => list1[c.id] ? c : { ...c }) }; }, 'override olmayan kart dəyişib');
+  catches('nömrəni itirən withScreens', (l, on) => { const a = withScreens(l, on); return { ...a, cards: a.cards.map(c => list1[c.id] ? { ...c, number: 99 } : c) }; }, 'id / nömrə / hintAssists');
+  catches('irəliləməni dəyişən withScreens', (l, on) => { const a = withScreens(l, on); return { ...a, cards: a.cards.map(c => list1[c.id] ? { ...c, progress: 'optional' } : c) }; }, 'T4 B');
+  catches('təsadüfi nəticə verən withScreens', (() => { let n = 0; return (l, on) => { const a = withScreens(l, on); n++; return { ...a, title: `${a.title}${n}` }; }; })(), 'fərqli nəticə');
+}
 const { review: _r, ...noReview } = kime;
 assert.ok(overrideProblems({ [unit1]: { ...list1, [Object.keys(list1)[0]]: noReview } }, rawDesignLessons).length, 'təkrarsız override tutulmalıdır');
 assert.ok(overrideProblems({ [unit1]: { ...list1, nope_c99: kime } }, rawDesignLessons).length, 'köhnə kartı olmayan override tutulmalıdır');

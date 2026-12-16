@@ -105,6 +105,24 @@ Məşq yalnız dərsin öz ilk cəhdində təklif olunur. Dərs sonu təkrarınd
     - açar: saf, ON→OFF→ON, iki dəfə çevirmə.
     Hər qayda qəsdən sındırılmış nüsxədə sınanır.
 
+## Opus yoxlaması (rəy və düzəliş)
+
+Bir Opus yoxlayıcı riskli hissələrə baxdı. Hər bəndi kodla yoxladım:
+- **Səhv düzəldi:** qeyd seçilmiş halda Kömək “Bir qeydi ver” həmin qeydi Aliyə verirdi. Sonra başqa qonağa toxunanda qeyd kilidli Alidən götürülürdü və kart bitmirdi. İndi kilid gələndə seçim silinir, kilidli qeyd heç bir yolla götürülmür. Brauzerdə təkrarladım və düzəldiyini gördüm.
+- **Düzəldi:** məşq köçürülmüş və qarışıq tapşırıqlarda (əvvəlki dərsdən gələn) təklif olunmur, çünki onların təkrar raundu yoxdur. `offersPractice` → `carried`.
+- **Düzəldi:** `check-screens` öz-sınaqları indi pozulan qaydanın **öz mesajını** axtarır. Əlavə edilənlər:
+  - şəkil, təkrar qeyd, `helpPlace`, `fewerDrop`, “ən azı 2 mesaj”, `review.screen`, `progress` və `screen` sınaqları;
+  - pozulmuş `withScreens` sınaqları: kartı dəyişən, nömrəni itirən, irəliləməni dəyişən, təsadüfi nəticə verən.
+- **Düzəldi:** `check-help` `helpLevel`-in yeni pillələri saydığını da yoxlayır.
+- **Gələcək üçün qeyd:** bir neçə yer hələ də `type === 'voice'` ilə qərar verir:
+  - köçürmə və qarışıq filtrləri;
+  - `mixedPractice.ts:35`;
+  - `finishLesson`-da təkrar qeydiyyatı;
+  - `skills.ts:119`.
+  
+  Bu gün fərq yoxdur, çünki override-lar drag/choice kartlarını əvəz edir. İlk voice override-dan (S1) əvvəl bunlar `progress`-ə və ya köhnə kartın tipinə keçirilməlidir.
+- **Bilərəkdən belə:** məna yalnız lövhədəki qeydlərin altında görünür, verilmiş qeydin altında görünmür.
+
 ## Qalanlar (bu raundda edilmədi)
 
 - Sürükləmə, dekorativ animasiyalar və qeydlərin lövhəyə “uçması”: qeydlər animasiyasız yerinə keçir.

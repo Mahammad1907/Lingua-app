@@ -79,14 +79,19 @@ export function NotesBoard({ task, placed, onChange, marks, disabled, fixed, mea
   const board = height - STRIP - 12;
   const noteW = Math.min(98, Math.round(board * 0.5));
   const heldOf = (note: string) => Object.entries(placed).find(([, v]) => v === note)?.[0];
+  // Kömək may hand over the very note that is lifted: drop the lift, so it cannot be taken off the locked guest (review).
+  // (React's “state from a changed prop” pattern, not an effect: no extra render pass.)
+  const [lockedFor, setLockedFor] = useState(fixed);
+  if (lockedFor !== fixed) { setLockedFor(fixed); setSelected(''); }
   const give = (guest: string) => {
     if (guest === fixed) return;
+    if (selected && fixed && selected === placed[fixed]) { setSelected(''); return; } // the locked guest's note stays
     if (!selected) {
       // Tap a handed note: it goes back to the board.
       if (placed[guest]) { const { [guest]: _gone, ...rest } = placed; onChange(rest); }
       return;
     }
-    const rest = Object.fromEntries(Object.entries(placed).filter(([k, v]) => v !== selected && k !== guest));
+    const rest = Object.fromEntries(Object.entries(placed).filter(([k, v]) => k === fixed || (v !== selected && k !== guest)));
     onChange({ ...rest, [guest]: selected }); setSelected('');
   };
   const guests = task.people.map(p => ({ ...p, guest: task.guests?.[p.id] })).filter(p => p.guest);

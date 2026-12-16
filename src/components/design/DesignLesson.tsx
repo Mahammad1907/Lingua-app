@@ -690,7 +690,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const update = (id: string, patch: Partial<TaskRecord>) => { const next = { ...recordsRef.current, [id]: { ...recordsRef.current[id], ...patch } }; recordsRef.current = next; setRecords(next); };
   /** A wrong task returns in this lesson's retry round only here (the same test as enqueue) — the result text must not promise more. */
   const comesBack = (id: string) => !reviewing && !lesson.exam && !lesson.skillCheck && !reviewMode && !carriedOf.has(id);
-  const practiceCtx = { reviewing, reviewMode, exam: Boolean(lesson.exam), skillCheck: Boolean(lesson.skillCheck) };
+  const practiceCtx = { reviewing, reviewMode, exam: Boolean(lesson.exam), skillCheck: Boolean(lesson.skillCheck), carried: Boolean(task && carriedOf.has(task.id)) };
   /** “Yenidən cəhd et” after a V2 first wrong: the board empties, the notes come back in a new order, Kömək stays shut. */
   const startPractice = () => {
     locked.current = false; setResult(null); setCollapsed(false); setPairs({}); setChoice(''); setNotice('');

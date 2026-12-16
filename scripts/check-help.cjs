@@ -86,6 +86,7 @@ assert.match(dl, /setFirstShown\(false\); setNarrowed\(false\);/, 'steps reset o
 assert.ok(!/setHelpOpen\(false\)[^\n]{0,80}setFirstShown\(false\)/.test(dl.replace(/setHelpOpen\(false\); setHintOpen\(false\); setExplainOpen\(false\); setSampleShown\(false\); setFirstShown\(false\)/, '')), 'closing Kömək keeps the steps');
 assert.match(dl, /help: helpLevel/, 'the highest step is stored');
 assert.match(dl, /assisted: Boolean\(reviewing \|\| meaningHint \|\| sampleShown \|\| firstShown \|\| narrowed \|\| placeShown \|\| meaningShown \|\| peeked/, 'first word, fewer options and the V2 R1 steps (a note handed over, the notes\' meanings) count as help');
+assert.match(dl, /narrowed \|\| placeShown \|\| meaningShown \? 3/, 'the V2 R1 steps raise the stored help level like fewer options');
 assert.match(dl, /const assistedNow = !reviewing && Boolean\(meaningHint \|\| sampleShown \|\| firstShown \|\| narrowed \|\| placeShown \|\| meaningShown \|\| peeked/, 'the result panel says Köməklə for the same steps');
 assert.match(dl, /\(\(narrowed && fewerOptions\(task\)\) \|\| task\.options\)\.map/, 'fewer options on the screen');
 assert.match(dl, /const onlyFirst = /, 'only the first word is never right');

@@ -21,10 +21,11 @@ export function usePractice() {
 export const PRACTICE_NOTE = 'Bu, məşqdir. Nəticən dəyişmir.';
 
 /** A V2 screen's first wrong answer leads to practice only where a second chance means something: a lesson's own first
- *  try (not the end-of-lesson retry, not the daily review, an exam or Bacarıq yoxlaması). Elsewhere the wrong panel
- *  shows the answer as usual. */
-export const offersPractice = (task: DesignTask, o: { reviewing: boolean; reviewMode: boolean; exam: boolean; skillCheck: boolean }) =>
-  Boolean(task.screen) && !o.reviewing && !o.reviewMode && !o.exam && !o.skillCheck;
+ *  try — not the end-of-lesson retry, the daily review, an exam, Bacarıq yoxlaması, nor a carried / mixed task from an
+ *  earlier lesson (those have no retry round, so “Davam et” would leave the learner without the answer; review
+ *  16 Dec 2026). Elsewhere the wrong panel shows the answer as usual. */
+export const offersPractice = (task: DesignTask, o: { reviewing: boolean; reviewMode: boolean; exam: boolean; skillCheck: boolean; carried: boolean }) =>
+  Boolean(task.screen) && !o.reviewing && !o.reviewMode && !o.exam && !o.skillCheck && !o.carried;
 
 /** The right answer put on the board (“Doğru yer buradır”). */
 export function revealed(task: DesignTask): { pairs?: Record<string, string>; choice?: string } {
