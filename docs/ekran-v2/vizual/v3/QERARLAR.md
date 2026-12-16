@@ -33,3 +33,25 @@ Səbəb: bu panel səhv deyil (narıncı, “Bir hissə qaldı!”), ona görə 
 hissəni demək kifayətdir (`DesignLesson.tsx` ~1281), “Yenidən danış” isə hamısını təkrar demək kimi oxunurdu; düymə paneldəki “○ …” sətri ilə
 eyni fellə danışır. Maketlərdə: S1_09 və S1 interaktiv, W1_07 və W1 interaktiv. **Kodda:** `DesignLesson.tsx:1285`
 `continueLabel={typing ? 'Yenidən yaz' : 'Yenidən danış'}` → `typing ? 'Qalanını yaz' : 'Qalanını de'`.
+
+## Qərar 8–10 — açıq 3 dizayn sualı (sahib ChatGPT ilə məsləhətləşdi, 16 dekabr 2026: “1A — 2A — 3A”, “Başla profüssional et”)
+Sual mətni: `CHATGPT_3_SUAL.md`.
+
+**Qərar 8 (1A) — “TƏLƏFFÜZÜ DİNLƏ” kartı yığcam olur, bütün ekranlarda.** Cümlə düymələri (SayChip) mətnin uzunluğu qədərdir, yan-yana
+düzülür, sığmayanda alt sətrə keçir — kodda bu artıq belədir (`LessonSheets.tsx` `chips: flexWrap`). Şrift 17 pt qalır.
+Ölçmə (16 Dek): 360 px telefonda “Hello!” + “What's your name?” bir sətrə sığmır (312 px lazımdır, 286 px var), ona görə 3 cümlə 360-da
+3 sətir, 390 px+ telefonda 2 sətir olur. Yer üçün ideal həll (Claude, sahib “ən ideali necədir” dedi): **yaşıl qutu çıxır** — yaşıl başlıq
+“TƏLƏFFÜZÜ DİNLƏ” və düymələr birbaşa panelin içindədir (qutunun 14 px iç boşluğu, çərçivəsi və fonu yoxdur, ~30 px qənaət). Toxunma sahəsi:
+düymə 40 pt görünür, `hitSlop` 4 ilə 48 pt toxunulur (≥ 44 pt, ChatGPT-nin şərti) — düymə böyüdülmür. **Kodda:** `LessonSheets.tsx` `mint`
+stili → fon/çərçivə/padding yox, `gap: 8`.
+
+**Qərar 9 (2A) — başlıq və situasiya sadə mətndir, bütün dərs ekranlarında.** Quruluş: KindChip (“DƏRS 4 · DANIŞIQ”) + Kömək sırası, altında
+2–3 sətir mətn: 1-ci sətir vəziyyət (17/23, adi, #475569), son sətir nə etməli (17/23, qalın, mürəkkəb rəng). Böyük başlıq (32 pt) və ağ
+SituationCard yeni ekranlarda yoxdur. Mətnlər dərsin öz mətnindəndir; tapşırıq cavabın məzmununu vermir (AGENTS 21 — ChatGPT nümunəsindəki
+“sən də onun halını soruş” işlənmir). **Kodda:** `DesignLesson.tsx` başlıq (`ds.title`) + `SituationCard` → yeni sadə mətn bloku (V2 pilot).
+
+**Qərar 10 (3A) — W1-də üz düymə deyil.** Səsli mesaj tətbiqin AudioPanel/AudioBar quruluşundadır: avatar (yalnız şəkil), ad, müddət,
+səs xətti (GlowLine), “1x”, ▶ (52 pt) — kodun sırası ilə (dalğa · 1x · ▶). ▶ qaydası (AGENTS 7) hər yerdə eyni qalır.
+
+**Əlavə prinsip (ChatGPT):** ortaq idarəetmə (mikrofon, dinləmə, Kömək, nəticə paneli, naviqasiya) hər ekranda eynidir; tapşırıq mühiti
+(personaj, səhnə, dialoq, əşya, lövhə, mesajlaşma) ekrana görə dəyişir; minimum mətn; minimum vizual maneə.
