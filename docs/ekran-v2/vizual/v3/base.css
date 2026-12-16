@@ -179,3 +179,7 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
 .phone .rpmain.red{background:linear-gradient(135deg,#EF4444,#DC2626);box-shadow:0 6px 14px rgba(220,38,38,.28)}
 .phone .rpacts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .phone .rpsmall{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #E2E4EC;background:#EDE9FE;color:#5B21B6;font:inherit;font-size:14px;font-weight:600;box-shadow:0 3px 10px rgba(91,75,154,.08);flex:none;white-space:nowrap}
+/* `.phone button{font:inherit}` (above) beat the shared button classes, so <button> main buttons and capsules drew at 16 px regular.
+   Restore the app sizes (parts.tsx MainButton 20 px bold; Capsule small 14 px semibold) for buttons that use the shared classes. */
+.phone button.mb{font-size:20px;font-weight:700}
+.phone button.cap,.phone button.cps{font-size:14px;font-weight:600}
