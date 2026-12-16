@@ -2,7 +2,7 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **16 dekabr 2026 (W1 2-ci raund: Codex düzəlişləri, “Bir hissə qaldı”, bun üzü; BilTalk loqosu tətbiq ikonu oldu)**.
+Son yenilənmə: **16 dekabr 2026 (L1 “Kimə?” pilotu; W1 yaşıl kart çıxdı; səhv cavabda ▶ yoxdur)**.
 
 > **⚠ İKİ SÖHBƏT EYNİ VAXTDA İŞLƏYİR (15 Dek 2026, sahib)**
 > - **Səs söhbəti** (Claude, branch `claude/gifted-thompson-fr83ar`) bu işləri görür. Sahib dedi: “əvvəl kod düzəlişi et, sonra səsləri yaz”.
@@ -22,6 +22,18 @@ Son yenilənmə: **16 dekabr 2026 (W1 2-ci raund: Codex düzəlişləri, “Bir 
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 🆕 16 dekabr — Yeni V2 ekranı L1 “Dinlə və et — Kimə?” (pilot: Dərs 4, tapşırıq 5 “Çayı ona ver”)
+Masa ətrafında üç nəfər. Hər balonun ▶ düyməsi o adamın sətrini **öz səsi ilə** çalır. Çayı özünü yaxşı hiss etməyənə ver. Yalnız brauzerdə yoxlanıb (360/375/390/430).
+- [ ] **Dinləmə:** üç balonun hər birinə toxun. Danışanın balonu bənövşəyi olur, sətir bitəndə balonda ✓ çıxır. Səslər: kişi səsi, qadın səsi, İloranın səsi. Üçü də dinlənməyincə Yoxla sönük qalır.
+- [ ] **Vermək:** adama toxun, çay onun qabağına keçir. Yenidən toxunanda (və ya boşqaba toxunanda) geri qayıdır. Başqa adama toxunanda çay ona keçir.
+- [ ] **Sürət (1x → 0.75x → …):** sonuncu dinlənən sətir yeni sürətlə yenidən çalır.
+- [ ] **Düz cavab:** “Əla!”, üç balonda mətn açılır. Qadın öz səsi ilə “Thanks!” deyir. Paneldəki ▶ “I'm not great.” cümləsini diktorla oxuyur. Səhnə panelin üstünə qalxır, çay görünür.
+- [ ] **İlk səhv:** “Bir daha baxaq” yalnız seçdiyin adam haqqında danışır. Düz adam deyilmir, mətnlər açılmır. → **Yenidən cəhd et** (MƏŞQ). Məşqdə yenə səhv olanda boz “Doğru yer buradır” çıxır, çay Qadına keçir, onun ətrafında qırıq narıncı xətt olur.
+- [ ] **Kömək:** 1) ipucu; 2) “Variantları azalt” → İlora sönür, “Bir nəfər söndü. Səsdə “not” sözü varmı? Diqqətlə dinlə.” İki nəfəri dinləmək bəs edir. Düz cavab “Düzgündür · Köməklə” olur. 3) “Mətnlə davam et” → balonlarda mətn görünür, nəticə “Yoxlanmadı”.
+- [ ] **Telefonun səsi bağlı / səs açılmır:** “Yenidən dinlə” sonuncu adamın sətrini təkrar çalır.
+- [ ] **Kiçik telefon (SE):** səhnə kiçilir, səhifə sürüşmür, balonlar başları örtmür.
+- [ ] **Dərsin sonundakı təkrar** (səhv etmisənsə): kafe, su, hədəf Lamirdir (“I'm not great.” oğlan səsi ilə).
 
 ### 🆕 16 dekabr — Nəticə paneli: C variantı (bütün ekranlar; söhbət hissəsi yalnız çatlarda)
 - [ ] **Kiçik telefon (iPhone SE kimi):** cavabdan sonra panel daha yığcamdır (başlıq bir az kiçik, boşluqlar az; mətn, ikon və “Davam et” eyni ölçüdə). Söhbət özü yuxarı qalxır: öz cavabın, onun ▶ düyməsi və qonşunun 😊 reaksiyası panelin üstündə tam görünür. Boş “Cavabını yaz” sahəsi gizlənir.
@@ -526,6 +538,7 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 - [ ] **Kiçik telefonda (360–375) qonşunun səsli mesajı** — yaşıl kart W1-dən çıxandan sonra (sahibin qərarı, 16 Dek) brauzerdə ölçüldü, görünən hündürlük / kartın hündürlüyü (52 pt): düz, Köməklə, yazı səhvi, səhv — 360 və 375-də tam (52/52); məşqdə səhv — 360-da 23/52, 375-də tam; partial — 360-da 0/52, 375-də 14/52 (düzəliş kartı və “Sabah…” sətri qalır, panel 306 pt). Öz cavabın, ▶ və reaksiya hər halda tam görünür. Açıq: partial və məşqdə kiçik ekranda səsli mesaj yuxarıda qalır (söhbəti sürüşdürmək olur).
 - [ ] **Balonda qısa mesaj (“And you?”) iki sətrə bölünür** (brauzerdə görüldü; `outBubble` `maxWidth: '82%'` + `minWidth: 90` ölçüyə görə qısalan qabın içində). Köhnə üslubdur, bu dəyişiklikdən deyil. Telefonda da belədirmi — baxmaq lazımdır.
 - [ ] **`LessonSheets.tsx`-də tokensiz rənglər** (köhnədən): ✓ #10B981, nişan #22C55E / #EF4444, səhv qutusu #FFF9F9 / #FDE2E4, düzəliş qutusu #FFF7ED, mint kart #ECFDF5 / #A7F3D0 və s. `theme.ts`-ə ortaq token kimi köçürülməlidir (görünüş dəyişmədən).
+- [ ] **L1 (16 Dek):** avtomatik dinləmə yoxdur (kodda da yoxdur, sahibin sualı). “Hamısı” düyməsi yoxdur (yeni element, təsdiq gözləyir). Ağız hərəkəti, nəfəs və çayın “oturma” sıçrayışı yoxdur. Sürükləmə yoxdur, yalnız toxun. Böyük telefonda (390+) səhnə 314 pt-də qalır və altında boş yer olur (maketdə səhnə böyüyür). Fiqurlar ~420 px mənbədir (HD pozalar gələndə dəyişir). Köhnə kartın diktor səsi `narrator_cfbe2121fb.m4a` artıq işlənmir: fayl qalır, açar söndürüləndə yenidən qoşulur.
 - [ ] **R1 fiqurları** ~420 px mənbədir (telefonda bulanıq ola bilər); HD pozalar gələndə dəyişir (`docs/ekran-v2/vizual/v3/R1_plan.md`).
 - [x] ~~Bun avatarı gözlə kəsilmişdi~~ → ölçü + standart (`measure-faces.py`, `avatarStandard.ts`, `check-avatars`), ağzı bağlı `bun_neutral.webp`.
 - [x] ~~NÜMUNƏ qutusunun gözlə seçilmiş bozu~~ → ortaq `practice` tokeni (`theme.ts`).
@@ -560,6 +573,15 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 - Bacarıq halqasında partial hələ “köməklə” kimi yarım sayılır (`skillAnswers`) — 3-cü mərhələdə ayrıca qərar.
 
 ## 3. Sənin qərarını gözləyənlər
+
+### 🆕 16 Dek — L1 pilotunun sualları (`docs/previews/ekranlar/CODEX_MUZAKIRE_L1.md`)
+1. **Avtomatik dinləmə:** maket “səs bir dəfə özü çalınır, kodda olduğu kimi” deyir, amma tətbiqdə heç bir dinləmə tapşırığı özü çalmır. İndi öyrənən hər balona özü toxunur. Avtomatik çalınma əlavə olunsunmu? Olunsa, bütün dinləmə ekranlarında olmalıdır (AGENTS 8).
+2. **Təkrar versiyası:** xəritədə idman klubu və top var, şəkli yoxdur. Kafe, su və Lamir hədəfdir. Qəbulmu, yoxsa idman klubunun şəkli çəkilsin?
+3. **“Hamısı” düyməsi** (üçünü ardıcıl çal) — yeni element. Əlavə olunsunmu?
+4. **Ağız hərəkəti** L1-də: S1-dəki `TalkingFace` yolu ilə (İlora/Lamir üçün var, kişi və qadın üçün üz yoxdur).
+5. **L1_plan sualları 1–5** (panel açılanda sual sətirləri gizlənsin, HD / gülən pozalar, kodla çəkilən mühitlər) hələ cavabsızdır.
+6. **Böyük telefonda səhnə** böyüsün (maket kimi), yoxsa ümumi qayda ilə 314 pt-də qalsın?
+7. **“Sözü tamamla”** (köhnə sual): Yoxla-dan sonra seçilən söz səhv olsa da cümlə o sözlə oxunur. ▶ orada da gizlədilsinmi?
 
 ### 🆕 15 Dek — V2 maketlər, 2-ci raund (`docs/ekran-v2/vizual/maketler_v3.html`, kod dəyişməyib)
 - 6 ekran yenidən quruldu (S1 üz-üzə, S2 əşyalı mətbəx, S3 iki tərəfli dialoq, L1 masa ətrafı, R1 mantar lövhə, W1 mesajlaşma). 3 qiymətləndirici: ciddi səhv yoxdur, orta ~7.2 (köhnə ~5.6). Telefonda yoxlanmayıb.

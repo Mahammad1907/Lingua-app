@@ -2,7 +2,7 @@
 // and CODEX_MUZAKIRE_R1.md (Q2, Q4, risks 6, 7, 11). Three parts:
 // 1. Shared rules, for EVERY override whether its unit's switch is on or off: it replaces a real card of the original
 //    lessons, has a retry version with the same screen, and its screen has rules below (an unknown screen fails).
-// 2. Rules per screen (R1.kime, R1.cavabsiz, W1.sesli). A new screen adds its own function to SCREEN_RULES.
+// 2. Rules per screen (R1.kime, R1.cavabsiz, W1.sesli, L1.kime). A new screen adds its own function to SCREEN_RULES.
 // 3. The switch: withScreens is pure and idempotent; off = the lesson files exactly; on → off → on gives the same
 //    lessons; only the listed cards change and they keep id, number, hintAssists; required / optional progress is the
 //    same as with the switch off (T4 B) — also for a voice card replaced by another type (tested on a made-up override).
@@ -18,6 +18,7 @@ const L = require('../src/utils/designLesson.ts');
 const { designLessons, rawDesignLessons } = require('../src/data/designLessons.ts');
 const { SCREEN_OVERRIDES, replacedCards, withScreens } = require('../src/data/screens/index.ts');
 const { SCREENS_ON } = require('../src/config/screensPilot.ts');
+const { GIVE_ART_VOICE, GIVE_TALK_ART } = require('../src/data/screens/giveArt.ts');
 
 // ── 2. Rules per screen ──
 /** R1 = reading: nothing is heard before the answer. */
@@ -52,6 +53,36 @@ const SCREEN_RULES = {
     if (!t.fewerDrop?.length) out.push('Kömək üçün fewerDrop yoxdur');
     for (const o of t.fewerDrop ?? []) if (!t.options.includes(o) || o === t.answer) out.push(`fewerDrop “${o}” çatın səhv mesajı deyil`);
     if (t.options.length - (t.fewerDrop?.length ?? 0) < 2) out.push('Kömək-dən sonra ən azı iki mesaj qalır');
+    return out;
+  },
+  // L1 “Kimə?” (listening): three people speak, the learner gives the item to the one the task asks for (L1_plan).
+  'L1.kime'(t) {
+    const g = t.give;
+    if (t.type !== 'choice' || !g) return ['L1.kime = choice + give'];
+    const out = [];
+    // Nothing else is heard or read before the answer: the lines are in `give`, each in its speaker's voice.
+    if (t.audio || t.heard || t.chatPick) out.push('L1.kime-də audio / heard / chatPick olmaz — sətirlər give.people-dadır');
+    if (g.people.length !== 3) out.push('L1.kime: üç nəfər (lövhə üç sütundur)');
+    const labels = g.people.map(p => p.label);
+    if (JSON.stringify([...t.options].sort()) !== JSON.stringify([...labels].sort())) out.push('variantlar = adamlar (give.people label)');
+    const target = g.people.find(p => p.label === t.answer);
+    if (!target) out.push('cavab lövhədəki adam deyil');
+    // Only a target with a talk pose can say “Thanks!” on the board (L1Boards TALK).
+    else if (!GIVE_TALK_ART.includes(target.art)) out.push(`hədəfin (${target.art}) danışan pozası yoxdur`);
+    for (const p of g.people) {
+      if (!p.line?.trim()) out.push(`${p.label}: sətir boşdur`);
+      // A picture speaks only with its own voice (AGENTS 22): İlora never in a stranger's voice.
+      if (GIVE_ART_VOICE[p.art] !== p.voice) out.push(`${p.label}: şəkil “${p.art}” ${GIVE_ART_VOICE[p.art] ?? '?'} səsi ilə danışır, datada ${p.voice}`);
+      if (target && p !== target && p.line.replace(/[.!?]+$/, '') === target.line.replace(/[.!?]+$/, '')) out.push(`${p.label} hədəflə eyni sözü deyir — eşidərək ayırmaq olmur`);
+    }
+    if (new Set(labels).size !== labels.length) out.push('hər adamın ayrı adı');
+    for (const v of t.variants) if ('option' in v.match && !labels.includes(v.match.option)) out.push(`variant “${v.match.option}” adamı yoxdur`);
+    for (const l of labels) if (l !== t.answer && !t.variants.some(v => v.match.option === l)) out.push(`“${l}” üçün səhv izahı yoxdur`);
+    // Kömək 2 turns off one named person (never the target); two stay (L1_12).
+    if (!t.fewerDrop?.length) out.push('Kömək üçün fewerDrop yoxdur');
+    for (const o of t.fewerDrop ?? []) if (!labels.includes(o) || o === t.answer) out.push(`fewerDrop “${o}” səhv adam deyil`);
+    if (labels.length - (t.fewerDrop?.length ?? 0) < 2) out.push('Kömək-dən sonra ən azı iki adam qalır');
+    if (!g.thanks?.trim() || !g.narrowNote?.trim()) out.push('give: thanks və narrowNote lazımdır');
     return out;
   },
   // W1 “Səsli mesaja yaz”: a voice message in a chat, answered by a typed message sent with ↑ (W1_plan).
@@ -188,6 +219,28 @@ fails('çatsız W1.sesli tutulmalıdır', { ...w1, chat: undefined }, 'söhbət 
 fails('kafelli W1.sesli tutulmalıdır', { ...w1, tiles: ['I'] }, 'kafel / klaviş');
 fails('nümunəsiz W1.sesli tutulmalıdır', { ...w1, rule: { ...w1.rule, answers: [] } }, 'nümunə cavab');
 fails('write olmayan W1.sesli tutulmalıdır', { ...w1, type: 'voice' }, 'W1.sesli = write');
+const l1 = Object.values(list1).find(o => o.screen === 'L1.kime');
+const l1Wrong = l1.options.find(o => o !== l1.answer);
+const l1People = l1.give.people;
+fails('give-siz L1.kime tutulmalıdır', { ...l1, give: undefined }, 'L1.kime = choice + give');
+fails('səsli L1.kime tutulmalıdır', { ...l1, audio: 'Hello!' }, 'audio / heard / chatPick olmaz');
+fails('iki nəfərlik L1.kime tutulmalıdır', { ...l1, give: { ...l1.give, people: l1People.slice(0, 2) } }, 'üç nəfər');
+fails('adamla düz gəlməyən variant tutulmalıdır', { ...l1, options: [...l1.options.slice(1), 'Uşaq'] }, 'variantlar = adamlar');
+fails('lövhədə olmayan cavab tutulmalıdır', { ...l1, answer: 'Uşaq' }, 'cavab lövhədəki adam deyil');
+fails('danışan pozası olmayan hədəf tutulmalıdır', { ...l1, give: { ...l1.give, people: l1People.map(p => p.label === l1.answer ? { ...p, art: 'cafeman' } : p) } }, 'danışan pozası yoxdur');
+fails('hədəflə eyni sətir tutulmalıdır', { ...l1, give: { ...l1.give, people: l1People.map(p => p.label === l1Wrong ? { ...p, line: l1People.find(x => x.label === l1.answer).line } : p) } }, 'hədəflə eyni sözü deyir');
+fails('izahı olmayan adam tutulmalıdır', { ...l1, variants: l1.variants.filter(v => v.match.option !== l1Wrong) }, `“${l1Wrong}” üçün səhv izahı yoxdur`);
+fails('hədəfi söndürən Kömək tutulmalıdır', { ...l1, fewerDrop: [l1.answer] }, 'səhv adam deyil');
+fails('fewerDrop-suz L1 tutulmalıdır', { ...l1, fewerDrop: undefined }, 'Kömək üçün fewerDrop yoxdur');
+fails('bir adam qoyan Kömək tutulmalıdır', { ...l1, fewerDrop: l1.options.filter(o => o !== l1.answer).concat(l1.answer) }, 'ən azı iki adam qalır');
+fails('thanks-sız L1 tutulmalıdır', { ...l1, give: { ...l1.give, thanks: '' } }, 'thanks və narrowNote');
+fails('narrowNote-suz L1 tutulmalıdır', { ...l1, give: { ...l1.give, narrowNote: ' ' } }, 'thanks və narrowNote');
+fails('heard-li L1 tutulmalıdır', { ...l1, heard: { who: 'other' } }, 'audio / heard / chatPick olmaz');
+fails('chatPick-li L1 tutulmalıdır', { ...l1, chatPick: { lines: [] } }, 'audio / heard / chatPick olmaz');
+fails('boş sətir tutulmalıdır', { ...l1, give: { ...l1.give, people: l1People.map(p => p.label === l1Wrong ? { ...p, line: ' ' } : p) } }, `${l1Wrong}: sətir boşdur`);
+fails('başqa səslə danışan şəkil tutulmalıdır', { ...l1, give: { ...l1.give, people: l1People.map(p => p.art === 'ilora' ? { ...p, voice: 'strangerF' } : p) } }, 'şəkil “ilora”');
+fails('olmayan adamın izahı tutulmalıdır', { ...l1, variants: [...l1.variants, { ...l1.variants[0], match: { option: 'Uşaq' } }] }, 'variant “Uşaq” adamı yoxdur');
+fails('eyni adlı iki adam tutulmalıdır', { ...l1, options: [...l1.options.slice(0, 2), l1.options[0]], give: { ...l1.give, people: l1People.map((p, i) => i === 2 ? { ...p, label: l1People[0].label } : p) } }, 'hər adamın ayrı adı');
 fails('naməlum ekran tutulmalıdır', { ...kime, screen: 'X9.test' }, 'naməlum ekran');
 // Shared override rules.
 const sharedFails = (what, broken, needle) => assert.ok(overrideProblems({ [unit1]: { ...list1, ...broken } }, rawDesignLessons).some(e => e.includes(needle)), `${what} (“${needle}”)`);

@@ -41,6 +41,16 @@ export const d = {
 /** The neutral practice state (owner, 16 Dec 2026): one colour set for every V2 practice panel (R1, W1 and later screens).
  *  Very light lavender, a thin neutral border, dark readable text, the purple ▶ — never the red of a wrong answer. */
 export const practice = { bg: d.purpleTint, border: d.border, soft: d.slate, label: d.inkSoft } as const;
+/** Drawn scene pieces of the V2 L1 “Kimə?” table (approved mockup v3/L1.html: .lsc, .rtable, .plate, .glow): the warm
+ *  wall behind the picture, the round wooden table, the learner's plate and the soft light behind the one who speaks. */
+export const scene = {
+  wall: '#F3E9DC',
+  tableLight: '#E9B979', tableMid: '#D9A262', tableDark: '#C68C4E', tableRim: '#F3CD95',
+  plateLight: '#FDF8F1', plateMid: '#E8D6BE', plateDark: '#C9A982',
+  light: '#FFF4CD',
+  /** L1 mockup (.per.right, .held .ring, .ltray.empty .plate): the right person's fill, the given item's ring, the empty plate. */
+  rightFill: 'rgba(255,237,213,0.45)', ring: 'rgba(255,255,255,0.95)', plateEmpty: 'rgba(255,255,255,0.45)', plateEmptyLine: 'rgba(91,33,182,0.5)',
+} as const;
 
 export const shadow = { shadowColor: d.shadow, shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 2 } as const;
 export const radius = { card: 22, field: 16, pill: 999 };

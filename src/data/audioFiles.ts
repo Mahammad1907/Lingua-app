@@ -705,7 +705,6 @@ export const AUDIO_FILES: Record<string, Partial<Record<VoiceRole, number>>> = {
   "It's zero one two, five six oh, nine nine, one four.": { narrator: require('../../assets/audio/narrator_209af12c6d.m4a'), strangerF: require('../../assets/audio/strangerF_72e4b9470d.m4a') },
   "It's zero one two, four nine eight, oh six, three three.": { narrator: require('../../assets/audio/narrator_87149ea1eb.m4a'), strangerF: require('../../assets/audio/strangerF_b53f224d46.m4a') },
   "It's zero seven oh, three three nine, one oh, two five.": { narrator: require('../../assets/audio/narrator_8e2c115fe7.m4a'), strangerF: require('../../assets/audio/strangerF_151bc0f7c9.m4a') },
-  "I’m fine, thanks.": { narrator: require('../../assets/audio/narrator_cfbe2121fb.m4a') },
   "I’m from Azerbaijan.": { strangerF: require('../../assets/audio/strangerF_423c57ff05.m4a'), strangerM: require('../../assets/audio/strangerM_228bfefc94.m4a') },
   "I’m from France.": { strangerF: require('../../assets/audio/strangerF_c39298b0d9.m4a') },
   "I’m from Iran.": { strangerF: require('../../assets/audio/strangerF_fe210b40d6.m4a') },

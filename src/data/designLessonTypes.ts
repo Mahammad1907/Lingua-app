@@ -1,3 +1,4 @@
+import type { GiveArt, GIVE_ART_VOICE } from './screens/giveArt';
 import type { PacketGoal, PacketRule } from './b1PacketTypes';
 import type { ErrorKind } from '../utils/errorKinds';
 
@@ -52,7 +53,10 @@ interface BaseTask {
 }
 /** V2 mechanics coded so far (docs/ekran-v2/EKRAN_MEXANIKALARI_VE_REJIMLER.md). R1 = Oxu və et, W1 = Yaz (W1.sesli: a
  *  voice message in a chat, answered by a typed message). */
-export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli';
+export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli' | 'L1.kime';
+/** L1 “Kimə?” (V2, Dinlə və et): someone at the table, with the line they say in their own voice (AGENTS 22: the data
+ *  names the voice, never a guess). `label` is the option the learner picks (an Azerbaijani name or “Kişi” / “Qadın”). */
+export interface GivePerson { label: string; art: GiveArt; voice: (typeof GIVE_ART_VOICE)[GiveArt]; line: string }
 /** R1 “Kimə?” guest card: the picture (cut-out figure), what tells their situation (door, empty name badge, a line). */
 export interface Guest { art: 'curly' | 'glasses' | 'bun'; door?: 'in' | 'out'; blankBadge?: true; says?: string }
 /** Who speaks in a chat bubble or sentence: mascot, girl, boy or someone unnamed. */
@@ -86,6 +90,12 @@ export interface ChoiceTask extends BaseTask {
   /** Kömək “Variantları azalt” turns off exactly these options (V2 R1 chat, Codex R1 risk 4): which message goes dark
    *  is decided in the data, not by the shuffle. Unset: the first wrong option in order stays (fewerOptions). */
   fewerDrop?: string[];
+  /** L1 “Kimə?” (V2, mockup v3/L1.html, L1_plan.md): three people at a table, each with a sound bubble over the head;
+   *  the learner hears them and gives the item to the one the task asks for. `options` are the people's labels in the
+   *  order they sit (left, middle, right), `answer` the target's label. Nothing is shown in English before the answer:
+   *  the lines open in the bubbles after the check (or with Kömək's “Mətni göstər”). `thanks`: the target's reaction,
+   *  said in their voice after a right answer. `narrowNote`: Kömək step 2's line under “one person went dark”. */
+  give?: { place: 'course' | 'cafe'; item: 'tea' | 'water'; people: GivePerson[]; thanks: string; narrowNote: string };
   /** R1 “Cavabsız qalan” (V2): a group chat; the options are the message texts (tap a message). */
   chatPick?: { group: string; members: number; lines: { from: Who; name: string; text: string }[] };
   /** “Vərəqdə işarələ” (Bölmə 6, 12 Dec 2026, approved mockup): a printed order sheet; every option is a checkbox and

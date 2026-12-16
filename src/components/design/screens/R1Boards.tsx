@@ -3,7 +3,8 @@
 // Tap a note, then a guest (Codex Q9: tap-tap is the main way for the pilot; dragging is not built yet).
 import { Image } from 'expo-image';
 import { useContext, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../../AppText'; // system font size capped (MAX_FONT_SCALE), as on every lesson screen
 import type { ChoiceTask, DragTask, Guest, Who } from '../../../data/designLessonTypes';
 import { ART_MIN, useArtFit, useArtLayout } from '../fit';
 import { DenseFit } from '../parts';

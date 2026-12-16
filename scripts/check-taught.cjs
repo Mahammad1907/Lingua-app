@@ -49,6 +49,8 @@ function asks(t) {
   // V2 R1 (Codex R1 risk 8): a guest's speech bubble and the chat's messages are task text too.
   if (t.type === 'drag') Object.values(t.guests || {}).forEach(g => add('guest', g.says));
   if (t.type === 'choice') (t.chatPick?.lines || []).forEach(l => add('chat', l.text));
+  // V2 L1 “Kimə?”: every person's line and the target's “Thanks!” are heard English (Opus L1 review, 16 Dec 2026).
+  if (t.type === 'choice' && t.give) { t.give.people.forEach(p => add('give', p.line)); add('give', t.give.thanks); }
   if (t.type === 'profile') t.rows.forEach(r => { (r.options || []).forEach(o => add('row', o)); add('row', r.answer); });
   if (t.type === 'match') {
     if (t.mode !== 'order') t.rows.forEach(r => add('row', r.en));
@@ -169,6 +171,16 @@ for (const raw of designLessons) {
       for (const x of [e.rule, e.reason, e.example]) if (x && IPA.test(x)) problems.push(`Dərs ${lesson.order} ${id}: izahda IPA: “${x}”`);
     }
     for (const x of [t.hint, t.repeat?.note]) if (x && IPA.test(x)) problems.push(`Dərs ${lesson.order} ${id}: ipucu/qeyddə IPA: “${x}”`);
+  }
+}
+
+// The L1 lines are read: every give line of every L1 task (and its review version) is among the checked texts.
+for (const raw of designLessons) {
+  const lesson = L.resolveLesson(raw);
+  for (const c of lesson.cards.filter(L.isTask)) for (const t of [c, L.reviewTask(lesson, c.id)]) {
+    if (t.type !== 'choice' || !t.give) continue;
+    const seen = asks(t).filter(([w]) => w === 'give').map(([, x]) => x);
+    for (const x of [...t.give.people.map(p => p.line), t.give.thanks]) if (!seen.includes(x)) problems.push(`${c.id}: L1 sətri “${x}” check-taught-da oxunmur`);
   }
 }
 

@@ -103,6 +103,50 @@ export const unit1Screens: Record<string, ScreenOverride> = {
       ],
     },
   },
+  // L1 “Kimə?” — Çayı ona ver (mockup v3/L1.html, frames L1_01–L1_15; L1_plan.md; map u1_d4.json d4_c05). The three
+  // lines are recordings the app already has, each in its speaker's voice (no new audio). Nothing English shows before
+  // the answer. Kömək: 1 a weak hint (does not count as help, T10), 2 one person goes dark + the old card's “not” hint,
+  // 3 “Mətni göstər” (Yoxlanmadı). The review: another place, item and target seat — the same skill (owner to confirm:
+  // the map's sports-club version needs art the app does not have).
+  d4_c05: {
+    type: 'choice', screen: 'L1.kime', title: 'Çayı ona ver',
+    why: 'I’m not great — Çox yaxşı deyiləm.',
+    hint: 'Hər cavabı sonuna qədər dinlə.',
+    prompt: 'Kim özünü yaxşı hiss etmir?\nDinlə və çayı ona ver.',
+    give: { place: 'course', item: 'tea', thanks: 'Thanks!', narrowNote: 'Səsdə “not” sözü varmı? Diqqətlə dinlə.', people: [
+      { label: 'Kişi', art: 'cafeman', voice: 'strangerM', line: "I'm fine, thanks." },
+      { label: 'Qadın', art: 'bun', voice: 'strangerF', line: "I'm not great." },
+      { label: '{G}', art: 'ilora', voice: 'girl', line: "I'm fine, thanks!" },
+    ] },
+    options: ['Kişi', 'Qadın', '{G}'], answer: 'Qadın',
+    // Kömək step 2: İlora goes dark (mockup L1_12), the man and the woman stay.
+    fewerDrop: ['{G}'],
+    variants: [
+      pick('Kişi', 'Kişi “yaxşıyam” deyir. Çay özünü yaxşı hiss etməyənə lazımdır.',
+        ex("Qadın — I'm not great.", 'Kişi “I’m fine, thanks” deyir: o yaxşıdır. Qadın “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
+      pick('{G}', '{G} “yaxşıyam” deyir. Çay özünü yaxşı hiss etməyənə lazımdır.',
+        ex("Qadın — I'm not great.", '{G} “I’m fine, thanks!” deyir: o yaxşıdır. Qadın “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
+    ],
+    review: {
+      title: 'Suyu ona ver', screen: 'L1.kime',
+      why: 'I’m not great — Çox yaxşı deyiləm.',
+      hint: 'Hər cavabı sonuna qədər dinlə.',
+      prompt: 'Kim özünü yaxşı hiss etmir?\nDinlə və suyu ona ver.',
+      give: { place: 'cafe', item: 'water', thanks: 'Thanks!', narrowNote: 'Səsdə “not” sözü varmı? Diqqətlə dinlə.', people: [
+        { label: '{B}', art: 'lamir', voice: 'boy', line: "I'm not great." },
+        { label: 'Kişi', art: 'cafeman', voice: 'strangerM', line: "I'm fine, thanks." },
+        { label: '{G}', art: 'ilora', voice: 'girl', line: "I'm fine, thanks!" },
+      ] },
+      options: ['{B}', 'Kişi', '{G}'], answer: '{B}',
+      fewerDrop: ['Kişi'],
+      variants: [
+        pick('Kişi', 'Kişi “yaxşıyam” deyir. Su özünü yaxşı hiss etməyənə lazımdır.',
+          ex("{B} — I'm not great.", 'Kişi “I’m fine, thanks” deyir: o yaxşıdır. {B} “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
+        pick('{G}', '{G} “yaxşıyam” deyir. Su özünü yaxşı hiss etməyənə lazımdır.',
+          ex("{B} — I'm not great.", '{G} “I’m fine, thanks!” deyir: o yaxşıdır. {B} “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
+      ],
+    },
+  },
   // W1 “Səsli mesaja yaz” — the neighbour's voice message in a chat; the answer is a typed message sent with ↑ (mockup
   // v3/W1.html, frames W1_01–W1_12; W1_plan.md). Text, rule, hint and explanations are the old card's, word for word.
   // Owner, 16 Dec 2026: the bun face in the header (R1's file, no new art); the wrong-answer lines no longer hand over

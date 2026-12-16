@@ -178,15 +178,21 @@ export function SheetOption({ label, icon, note, onPress, highlight }: { label: 
   </View>;
 }
 
+/** The app's one speed pill (1x → 0.75x → 0.5x → 1.25x; each tap starts the sound again): AudioPanel, CallPanel and the
+ *  V2 L1 table (corner of the scene) use this same element. */
+export function SpeedPill({ rate, onRate }: { rate: number; onRate: () => void }) {
+  return <Pressable accessibilityRole="button" accessibilityLabel={`Sürət ${rate}x. Dəyişmək üçün toxun`} onPress={() => { tapHaptic(); onRate(); }} hitSlop={6} style={({ pressed }) => [s.slowPill, s.slowPillSmall, pressed && { opacity: .8 }]}>
+    <Text style={s.slowPillText}>{rate}x</Text>
+  </Pressable>;
+}
+
 /** Shared audio controls (speed pill + purple ▶/⏸, with optional inline GlowLine) used by AudioPanel and CallPanel. */
 function AudioBar({ playing, onPlay, rate, onRate, waveHeight }: {
   playing: boolean; onPlay: () => void; rate: number; onRate: () => void; waveHeight?: number;
 }) {
   return <>
     {waveHeight ? <View style={{ flex: 1, minWidth: 0 }}><GlowLine active={playing} rate={rate} height={waveHeight} /></View> : null}
-    <Pressable accessibilityRole="button" accessibilityLabel={`Sürət ${rate}x. Dəyişmək üçün toxun`} onPress={() => { tapHaptic(); onRate(); }} hitSlop={6} style={({ pressed }) => [s.slowPill, s.slowPillSmall, pressed && { opacity: .8 }]}>
-      <Text style={s.slowPillText}>{rate}x</Text>
-    </Pressable>
+    <SpeedPill rate={rate} onRate={onRate} />
     <Pop accessibilityRole="button" accessibilityLabel={playing ? 'Dinləmə gedir' : 'Səsi dinlə'} onPress={() => { tapHaptic(); onPlay(); }} style={[s.play, s.playSmall, !playing && { paddingLeft: 3 }]}>
       <Icon name={playing ? 'pause' : 'play'} size={24} color="#fff" />
     </Pop>

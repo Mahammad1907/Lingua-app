@@ -1310,6 +1310,7 @@
    "text": "I'm not great.",
    "say": "I'm not great.",
    "sources": [
+    "a1_en_b1_v2_d4/d4_c05/review",
     "a1_en_b1_exam/u1x_c04"
    ]
   },
@@ -2443,11 +2444,11 @@
    "text": "Thanks!",
    "say": "Thanks.",
    "sources": [
+    "a1_en_b1_v2_d4/d4_c05/review",
     "a1_en_b1_v2_d5/d5_c11/review",
     "a1_en_b1_v2_d5/d5_c06/review",
     "a1_en_b1_v2_d5/d5_c07/review",
-    "a1_en_b1_v2_d5/d5_c13/review",
-    "a1_en_b5_d1/u5d1_c09/review"
+    "a1_en_b1_v2_d5/d5_c13/review"
    ]
   },
   {
@@ -5953,6 +5954,8 @@
    "text": "I'm fine, thanks!",
    "say": "I'm fine, thanks.",
    "sources": [
+    "a1_en_b1_v2_d4/d4_c05",
+    "a1_en_b1_v2_d4/d4_c05/review",
     "a1_en_b1_v2_d4/d4_c11"
    ]
   },
@@ -14643,16 +14646,6 @@
    ]
   },
   {
-   "id": "narrator_cfbe2121fb",
-   "role": "narrator",
-   "text": "I’m fine, thanks.",
-   "say": "I’m fine, thanks.",
-   "sources": [
-    "a1_en_b1_v2_d4/d4_c05",
-    "a1_en_b1_v2_d4/d4_c05/review"
-   ]
-  },
-  {
    "id": "narrator_35c46c8eee",
    "role": "narrator",
    "text": "I'm fine, thanks. And you?",
@@ -15390,6 +15383,8 @@
    "say": "I'm not great.",
    "sources": [
     "a1_en_b1_v2_d4/d4_c04c",
+    "a1_en_b1_v2_d4/d4_c05",
+    "a1_en_b1_v2_d4/d4_c05/review",
     "a1_en_b1_v2_d4/vocabulary",
     "a1_en_b1_exam/u1x_c04"
    ]
@@ -29498,11 +29493,11 @@
    "text": "Thanks!",
    "say": "Thanks.",
    "sources": [
+    "a1_en_b1_v2_d4/d4_c05",
     "a1_en_b1_v2_d5/d5_p2/review",
     "a1_en_b2_d2/u2d2_c06",
     "a1_en_b2_d4_2/u2d4_c09/review",
-    "a1_en_b2_d5_2/u2d5_c12/review",
-    "a1_en_b2_d6_2/u2d6_c10"
+    "a1_en_b2_d5_2/u2d5_c12/review"
    ]
   },
   {
@@ -30304,6 +30299,7 @@
    "text": "I'm fine, thanks.",
    "say": "I'm fine, thanks.",
    "sources": [
+    "a1_en_b1_v2_d4/d4_c05",
     "a1_en_b1_v2_d4/d4_c05/review"
    ]
   },

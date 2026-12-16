@@ -39,7 +39,8 @@ const shown = t => [t.audio, ...quotes(t.prompt), t.type === 'voice' ? t.sample 
 /** The expected answer texts of a task, per field id (one-field tasks: their own id). */
 function targets(t) {
   if (t.type === 'two') return Object.fromEntries(t.fields.map(f => [f.id, [f.rule.answers[0]]]));
-  const one = t.type === 'choice' ? [t.answer]
+  // V2 L1 “Kimə?”: the answer is a person; what the task tests is that person's line (“I'm not great.”).
+  const one = t.type === 'choice' ? (t.give ? t.give.people.filter(p => p.label === t.answer).map(p => p.line) : [t.answer])
     : t.type === 'write' || t.type === 'voice' ? [t.rule.answers[0]]
     : t.type === 'drag' ? Object.values(t.answers || {})
     : t.type === 'profile' ? t.rows.map(r => r.answer)

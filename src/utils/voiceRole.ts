@@ -17,6 +17,8 @@ export interface VoicedTask {
   chat?: { partner?: string; from: Who; lines: Line[]; reply?: string };
   thread?: { partner?: string; from: Who; lines: Line[]; replies?: string[] };
   mode?: string; callReact?: { who: Who; text: string };
+  /** L1 “Kimə?”: each person's line in the voice the data names (designLessonTypes GivePerson). */
+  give?: { people: { label: string; voice: VoiceRole; line: string }[]; thanks: string };
   /** Match rows. “Söhbəti sırala / tamamla” (mode 'order'): en is only the turn number and az is the line; in the word
    *  version (utils/orderGaps) az is the missing word and `line` is the sentence with “___”. In other modes en is the line. */
   rows?: { en: string; az?: string; line?: string; from?: Who | 'me' }[];
@@ -93,6 +95,12 @@ export function voicedLines(task: VoicedTask): { role: VoiceRole; text: string }
   // missing word back, so both versions give the same line and use the same recording.
   const order = task.type === 'match' && task.mode === 'order';
   for (const r of task.rows || []) if (r.from && r.from !== 'me') add(roleOfWho(r.from, ctx), order ? (r.line ? r.line.replace('___', () => r.az ?? '') : r.az) : r.en);
+  // L1 “Kimə?” (V2): each person's line in the voice the data names, and the target's “Thanks!” in theirs.
+  if (task.type === 'choice' && task.give) {
+    for (const p of task.give.people) add(p.voice, p.line);
+    const target = task.give.people.find(p => p.label === task.answer);
+    if (target) add(target.voice, task.give.thanks);
+  }
   // Zəng: the caller's reaction after a right answer (“Oh, OK!”, AUDIT_3 §7).
   if (task.type === 'choice' && task.callReact) add(roleOfWho(task.callReact.who, ctx), task.callReact.text);
   return out;

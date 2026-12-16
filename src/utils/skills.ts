@@ -29,7 +29,8 @@ export function skillOf(task: DesignTask): Skill {
       if (task.audio && (task.letters || task.keypad)) return 'listening';
       return 'writing';
     case 'choice': case 'drag': case 'profile':
-      return task.audio ? 'listening' : 'reading';
+      // L1 “Kimə?” (V2): the lines are heard from the people at the table (give), not from one recording.
+      return task.audio || (task.type === 'choice' && task.give) ? 'listening' : 'reading';
     case 'match': return 'reading';
     default: return 'reading';
   }
