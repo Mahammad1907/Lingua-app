@@ -1285,6 +1285,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         face={'face' in chat ? chat.face : undefined} earlier={wHeld.length ? wHeld : undefined}
         // W1: the bubble ▶ reads the sentence as it should be (accepted spelling slips fixed) — it replaces the mint card.
         // A partial slip (“Im” → “I'm”) is read fixed too; the panel keeps its fix card.
+        // Text help turns a wrong answer into “unknown” (never a listening error): it is still not read aloud.
+        missed={single?.status === 'wrong' || (textHelpActive && single?.status === 'unknown')}
         sayAs={w1 ? m => fixSpelling(m, [...(single?.spellingCorrections ?? []), ...(single?.status === 'partial' && single.fix ? [{ before: single.fix.mine, after: single.fix.right }] : [])]) : undefined}
         mine={text} mark={single && !practiceShown && !(result?.kind === 'single' && result.missing) ? markOf(single.status) : undefined} partial={single?.status === 'partial'} help={helpButton}
         sent={Boolean(result && result.kind !== 'unverified' && !(result.kind === 'single' && result.missing))} posted={chatPosted && result?.kind !== 'unverified'} reply={chat.reply}

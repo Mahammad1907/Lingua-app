@@ -48,7 +48,8 @@ export function ChatTimeline({ partner, from, lines, steps, editing, checked, he
             </Pressable>
           </Pops>
           <View style={s.meta}>
-            {checked && onSay ? <SoundButton size={28} label={`Dinlə: ${st.mine}`} onPress={() => onSay(st.mine)} /> : null}
+            {/* No ▶ under a wrong message: the narrator never reads a wrong sentence (owner, 16 Dec 2026: every chat). */}
+            {checked && onSay && st.mark !== 'wrong' ? <SoundButton size={28} label={`Dinlə: ${st.mine}`} onPress={() => onSay(st.mine)} /> : null}
             <Text style={s.time}>{st.pill.match(/\d{1,2}:\d{2}/)?.[0] ?? ''}</Text>
             {checked ? <Icon name="check" size={15} color={d.purple} /> : <Icon name="edit" size={15} color={d.purple} />}
           </View>

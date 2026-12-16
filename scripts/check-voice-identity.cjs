@@ -160,6 +160,10 @@ const TS = fs.readFileSync(path.join(ROOT, 'src/components/design/TaskScreens.ts
 // “Bir hissə qaldı”: the earlier message(s) get their own ▶, also onSayMine, never the partner's onSay.
 assert.ok(/onPress=\{\(\) => onSayMine\(sayAs \? sayAs\(mine\) : mine\)\}/.test(TS) && /onPress=\{\(\) => onSayMine\(sayAs \? sayAs\(m\) : m\)\}/.test(TS)
   && !/onSay\((?:sayAs\()?(?:mine|m)\b/.test(TS), 'ChatThread: öyrənənin öz mesajları (əvvəlkilər də) partnyorun səsi ilə oxunur — onSayMine');
+// A wrong answer is never read in the narrator's (model) voice (owner, 16 Dec 2026, every chat): no ▶ under a wrong message.
+const CT = fs.readFileSync(path.join(ROOT, 'src/components/design/ChatTimeline.tsx'), 'utf8');
+assert.ok((TS.match(/!missed && onSayMine/g) || []).length === 2 && /missed=\{single\?\.status === 'wrong' \|\| \(textHelpActive && single\?\.status === 'unknown'\)\}/.test(DL)
+  && /checked && onSay && st\.mark !== 'wrong' \? <SoundButton/.test(CT), 'Çat: səhv cavabda öyrənənin balonunda ▶ olmamalıdır (diktor səhv cümləni oxumur) — missed / st.mark');
 assert.ok(/<ChatTimeline[\s\S]{0,400}?onSay=\{sayN\}/.test(DL), 'ChatTimeline: öyrənənin öz mesajları diktorla (sayN) oxunmalıdır');
 // Söhbəti sırala / tamamla (15 Dec 2026, SES_KIMLIYI_AUDIT_3 §3): the speaker's voice on a chip or a ▶ before Yoxla would
 // give the order (or the right word) away — chips by the narrator (silent in exams), the speaker's voice only after Yoxla.

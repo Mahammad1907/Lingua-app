@@ -37,7 +37,7 @@ Kartın işini çatdakı balonların ▶ düyməsi görür (diktor). R1, canlı 
 - [ ] **Qəbul edilən yazı səhvi** (məs. “thamks”): ▶ düzəldilmiş cümləni oxuyur (“thanks”). **Partial** (“im fine…”): ▶ “I'm fine…” oxuyur, paneldə düzəliş kartı qalır.
 - [ ] **Bir hissə qaldı → Qalanını yaz:** yoxlamadan sonra **hər iki mesajın öz ▶** düyməsi var, hər biri yalnız öz mesajını oxuyur; mesajlar göndərildiyi sırada qalır. Yoxlamadan əvvəl ilk mesajda ▶ yoxdur.
 - [ ] **Məşqdə səhv:** boz NÜMUNƏ qutusu və onun ▶ düyməsi yerindədir.
-- [ ] **Səhv cavab** (“Bye!”): balonun ▶ düyməsi sənin yazdığını diktorla oxuyur (bu, əvvəldən belədir — sahibin baxması üçün qeyd).
+- [ ] **Səhv cavab — bütün çatlarda** (sahibin qərarı, 16 Dek): səhv cavabın (məşqdəki səhv də) balonunun altında ▶ **yoxdur** — diktor səhv cümləni oxumur; vaxt və ✓ qalır. Düzgün forma paneldə öz ▶ ilə var. Düz və partial cavabda ▶ qalır. Bax: W1, köhnə çat (Dərs 3), “İki mesaj yaz” (Dərs 8 — yalnız səhv mesajın ▶ düyməsi yox olur).
 
 ### 🆕 16 dekabr — BilTalk loqosu tətbiq ikonu oldu (sahibin seçimi, variant 4)
 Mənbə SVG-lər: `docs/brand/loqo/BilTalk-01..06.svg`. İkonların SVG-ləri və önizləmə: `docs/brand/tetbiq_ikonu/`. Profil şəkilləri: `docs/brand/profil/`.
