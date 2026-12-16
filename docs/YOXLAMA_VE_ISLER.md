@@ -23,6 +23,12 @@ Son yenilənmə: **15 dekabr 2026 (Tapşırıq 2 icrası: sıra xəritəsi, Tess
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 16 dekabr — Danışan üz (pilot: Dərs 4, tapşırıq 10 “Səslə cavab ver”)
+- [ ] **Ağız səslə gedirmi:** ▶ bas — İloranın ağzı “How are you?” ilə açılıb-bağlanır, səs bitəndə bağlanır. Gecikmə hiss olunurmu (ağız səsdən qabaq/geri)? 0.5x və 1.25x-də də yoxla.
+- [ ] **Göz qırpma və nəfəs:** 2,5–5 saniyədən bir qırpır, bəzən iki dəfə; nəfəs çox az hiss olunur. “Hərəkəti azalt” açıqdırsa üz tam sakit qalmalıdır.
+- [ ] **Ölçü:** böyük telefonda üz görünür; kiçik ekranda (iPhone SE kimi) üz göstərilmir, ekran sürüşmür (brauzerdə 360×640 və 375×667-də belə idi).
+- [ ] **Düz cavabdan sonra** İlora gülümsəyir (brauzerdə yoxlanmadı — səs tanıma orada yoxdur).
+
 ### 🆕 16 dekabr — Açıq qalan 4 səhv bağlandı
 - [ ] **Şəkilsiz “Səhnədə tap” (14 tapşırıq, U1 D6/D8, U2 D1b/D3a/D3b/D3c/D7a):** başlıq “Düzünü seç” görünür (şəkil gələndə özü “Səhnədə tap”a qayıdır). U2-nin 8 mətnində “Şəkildə … tap” yerinə “Həmin … seç” yazılıb. Variantlar siyahı kimi düz görünürmü?
 - [ ] **U2 Dərs 2 təkrarı (b2_d2_p1):** nömrələr artıq tamdır — “zero five zero, three two one, four five, six seven” və “zero five five, two one nine, zero three, eight eight”. Diktorun mövcud səsi çalır (yeni səs yazılmadı, 2 köhnə qısa səs tətbiqdən çıxdı).
@@ -496,7 +502,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - ✅ **16 Dek — sahibin 6 detalı düzəldildi** (`vizual/v3/QERARLAR.md`, “Sahibin 6 detalı”): mikrofon yazarkən ikonla + dalğa halqaları (S1, S2, S3 eyni, `base.css` `.micrec`); S2 mətni “Tessaya qəhvə hazırlayırsan. ① Süd qatmazdan əvvəl onun zövqünü soruş.” (sahibin “Soruş, süd sevir?” variantı tərcümə olduğu üçün yox — istəsən dəyişərəm); S3 sıxlığı azaldı; R1-də qeyd üzü örtmür; səhv panelində əsas düymə hər ekranda “Yenidən cəhd et”, kiçik “Davam et” hər ekranda eyni. Bir Opus yoxlayıcı iki dəfə yoxladı. Telefonda yoxlanmayıb (maketdir). **Növbəti: pilotun kodlaşdırılması** — kodda dəyişəcəklər `QERARLAR.md` 1 və 6-da.
 - ✅ **Qərar 7 (16 Dek):** “Bir hissə qaldı!” panelinin əsas düyməsi “Qalanını de” / “Qalanını yaz” (maketlərdə edildi; kodda `DesignLesson.tsx:1285` pilotla dəyişəcək).
 - ✅ **16 Dek — maketlər kodla tutuşduruldu** (`vizual/v3/KOD_TUTUSDURMA.md`, 119 fərq): təsdiqlənənlər düzəldi (tısbağa → “1x”, ⏸ oxunarkən, kodun səs xətti, ortaq Kapsul/Field/KindChip, R1 yaşıl dinləmə kartı, dərs 4-də “Qaydaya bax” geri). Sahibin qərarını gözləyən ~21 bənd maketdə dəyişməyib — sual siyahısı verilməlidir. S2_09 klaviatura kadrında səhnə 106 px (bilərəkdən: kod səhifəni sürüşdürür).
-- 🔄 **16 Dek — ağız hərəkəti (səsə uyğun dodaq), öz vasitələrimizlə:** plan `vizual/agiz/PLAN.md`; təhlil `scripts/lipsync.py`; ChatGPT-nin ağız + göz paketi (21 şəkil) yoxlanıb, hamısı qəbul; qatlar `vizual/agiz/qatlar/` (`kes_qatlar.py`); yeni 10 s video `vizual/agiz/ilora_canli_numune.mp4` (real ağız/göz, Gemini düzəlişləri). Gözləyir: sahib videoya baxsın → bütün səslər üçün cədvəllər → `TalkingMouth` komponenti (S1 pilotunda) → telefonda sinxron yoxlaması.
+- 🔄 **16 Dek — ağız hərəkəti (səsə uyğun dodaq), öz vasitələrimizlə:** plan `vizual/agiz/PLAN.md`. Hazır: ağız cədvəlləri bütün İlora/Lamir/Tessa səsləri üçün (`src/data/lipSync.ts`, 847 səs, `scripts/build-lipsync.py`, yoxlama `check-lipsync`), üz şəkilləri (`assets/characters/talk`, 168 KB, `scripts/build-talking-faces.py`), komponent `TalkingFace.tsx`, pilot yalnız `d4_c10` (`src/config/talkingPilot.ts`). Gözləyir: telefonda yoxlama → sonra başqa tapşırıqlar / V2 S1 ekranı.
 
 ### 🆕 15 Dek — Ağıllı dərs sistemi (`docs/ekran-v2/AGILLI_DERS_SISTEMI.md`, kod dəyişməyib)
 - 31 sıra qaydası (ekran ritmi, şəkil, bacarıq, çətinlik) + 5 adaptiv qayda. Yeni CI yoxlaması `scripts/check-lesson-rhythm.cjs`: indiki 8 pozuntu qəbul olunub, **yeni pozuntu CI-ı qırmızı edir**.

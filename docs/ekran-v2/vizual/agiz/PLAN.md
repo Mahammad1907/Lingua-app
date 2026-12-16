@@ -64,7 +64,16 @@ Reanimated + adi şəkil ilə qurulur.
 
 1. ✅ Ağız + göz paketi və kəsmə skripti (yuxarıda).
 2. Sahib videoya baxır: hərəkət “bilinmir”mi?
-3. Bütün personaj səsləri üçün cədvəllər (`src/data/lipSync.ts`, avtomatik yaradılır) + yoxlama (`check-all`-a).
-4. `TalkingMouth` komponenti, əvvəl S1 pilotunda; telefonda sinxron yoxlaması.
+3. ✅ Bütün personaj səsləri üçün cədvəllər: `src/data/lipSync.ts` (847 səs, 46 KB; `python3 scripts/build-lipsync.py`,
+   hər səsləndirmədən sonra yenidən işlədilir) + `scripts/check-lipsync.cjs` (cədvəli olmayan səs → qırmızı).
+4. ✅ Komponent `src/components/design/TalkingFace.tsx` (adı planda `TalkingMouth` idi), pilot yalnız `d4_c10`
+   (`src/config/talkingPilot.ts`; boş qoyulsa pilot sönür). Şəkillər `assets/characters/talk/` — 3 personaj × (baza 600 px
+   + 7 qat) = 168 KB webp (`scripts/build-talking-faces.py`). Tətbiq cəmi ~215 KB böyüyür (şəkil + cədvəl).
+   - Ağız oynayan səsin öz vaxtına baxır (`lessonAudio.audioTimeOf`), sürət düyməsi də düz işləyir; başqa sətir
+     (nümunə, diktor) oynayanda ağız bağlı qalır. Qırpma 100 ms, keçidsiz; nəfəs 1 %; düz cavabda təbəssüm qatı.
+   - “Hərəkəti azalt” açıqdırsa üz sakitdir. Ekran sürüşmür: kiçik ekranda (yığcam sətirlər + şəkillər 60 %-dən
+     kiçik lazım olanda) üz göstərilmir — brauzerdə 360×640 və 375×667-də üz yox, 390×844 və 430×932-də var.
+   - Brauzerdə yoxlanıb (Expo web, Playwright): ▶ basılanda ağız formaları dəyişir, səs bitəndə bağlanır.
+     Telefonda yoxlanmayıb; təbəssüm (düz cavab) brauzerdə yoxlanmadı.
 5. Sonra: köməkçilər (4 nəfər) üçün də ağız paketi; Google TTS ilə yeni səslərdə söz vaxtları (daha dəqiq F və
    sözlərarası bağlanma).

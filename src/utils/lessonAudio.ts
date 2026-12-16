@@ -24,7 +24,7 @@ export function audioFor(text: string, role: VoiceRole = 'narrator'): AudioSourc
 // One player for the whole app: a new line replaces the old one, so two lines never sound together.
 let player: AudioPlayer | null = null;
 let turn = 0;
-let now: { turn: number; rate: number; rateSet: boolean; onDone: () => void } | null = null;
+let now: { turn: number; rate: number; rateSet: boolean; onDone: () => void; source: AudioSource } | null = null;
 
 function onStatus(status: AudioStatus) {
   const p = now;
@@ -34,13 +34,24 @@ function onStatus(status: AudioStatus) {
   if (status.didJustFinish && p.turn === turn) { now = null; p.onDone(); }
 }
 
+const sourceId = (a: AudioSource | undefined) => (a && typeof a === 'object' ? a.uri : a);
+
+/** Talking face (16 Dec 2026): how far (seconds of the file) the recording `source` has played, or null when another
+ *  recording, or none, is playing. Read on every animation step while the line plays; the speed pill needs no maths,
+ *  the time is the file's own time. */
+export function audioTimeOf(source: AudioSource | undefined): number | null {
+  const p = now;
+  if (!p || !player || source === undefined || sourceId(p.source) !== sourceId(source)) return null;
+  try { return player.currentTime; } catch { return null; }
+}
+
 /** Plays a recording. `rate` is the speech rate of speak() (0.85 = normal), so the speed pill and “Yavaş” keep working.
  *  Returns false if the file could not be started (the caller then uses expo-speech). */
 export function playAudioFile(source: AudioSource, rate: number, onDone: () => void): boolean {
   try {
     const speed = Math.min(2, Math.max(0.5, rate / 0.85));
     turn += 1;
-    now = { turn, rate: speed, rateSet: false, onDone };
+    now = { turn, rate: speed, rateSet: false, onDone, source };
     if (!player) {
       player = createAudioPlayer(source);
       player.addListener('playbackStatusUpdate', onStatus);

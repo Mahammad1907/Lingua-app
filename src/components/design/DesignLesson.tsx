@@ -48,6 +48,8 @@ import { freshGlossOf, freshKey, freshWordsOf, type FreshWord } from '../../data
 import { Avatar, ChatThread, DrawnScene, TapText, WordMarks, freshBare, SoundButton, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, PictureBand, PIC_H, PIC_W, SayBubble, SceneSpots, SituationTalk, WaitBubble, TeacherView, TileTray, EmojiKeys, WordView, LearnView, PlayButton } from './TaskScreens';
 import Icon, { type IconName } from './Icons';
 import { DragBoard, MenuBoard, OrderSheet, ProfileCard, ScenePlaceBoard, SortBoard } from './NewTaskScreens';
+import { TalkingFace } from './TalkingFace';
+import { TALKING_PILOT } from '../../config/talkingPilot';
 import { ROOM_PLACES } from '../../data/scenePlaces';
 import { PhotoCard } from './PhotoCard';
 import { ordinal } from '../../utils/ordinal';
@@ -1067,6 +1069,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     const instruction = clean.length > 1 ? clean.slice(1).join('\n') : clean[0];
     // Voice tasks: the counterpart's line is shown in a bubble (it is not listening evidence).
     const voiceBubble = task.type === 'voice' && audio && !repeat;
+    // Talking face pilot (16 Dec 2026, src/config/talkingPilot.ts): the speaker's face, mouth moving with the recording.
+    const talker = voiceBubble && TALKING_PILOT.has(task.id) && (task.speaker === 'G' || task.speaker === 'B' || task.speaker === 'F') ? task.speaker : undefined;
     const bubbleText = voiceBubble ? audio! : quote;
     const bubbleWho: Who = voiceBubble ? partner ?? 'other' : quoteWho;
     const mascotTalks = Boolean(partner) && !audio && !quote;
@@ -1117,6 +1121,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {/* Work area at its natural height; the free space (pad) goes above it, so it sits in the middle (29 Nov 2026). */}
       <View style={[s.work, dense && s.workDense, pad > 0 && !(scene && !spotsShown && !noArt) && { marginTop: pad }]}>
       {noArt ? null : scene && !spotsShown ? <View style={{ marginVertical: (band.current = true, Math.floor(pad * 2 / 3)) }}><ScenePicture source={scene} wide={fitNow.wide && !keyboardOpen} /></View> : !spotsShown ? <ImageSlot scenes={task.scenes} /> : null}
+      {talker && !keyboardOpen ? <View style={{ marginVertical: (band.current = true, Math.floor(pad * 2 / 3)) }}><TalkingFace who={talker} text={audio!} playing={playing} smile={single?.status === 'correct'} /></View> : null}
       {voiceBubble ? <AudioPanel playing={playing} onPlay={() => speak(audio!, 0.85)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio!, 0.85); }}
         avatar={<Avatar who={bubbleWho} size={48} />} title={<TapText text={audio!} style={s.audioLine} onWord={lookUp} />}
         sub={task.type === 'voice' && task.situation ? task.situation.who : bubbleWho === 'other' ? 'Danışan' : `{${bubbleWho}}`} seconds={Math.round(audio!.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.6)} />
