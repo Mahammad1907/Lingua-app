@@ -108,8 +108,10 @@ export const partCards = (lesson: DesignLesson) => lessonFlow(lesson).filter(c =
 
 export function lessonTaskIds(lesson: DesignLesson) {
   const flow = lessonFlow(lesson).filter(isTask);
-  const required = flow.flatMap(t => t.type === 'two' ? t.fields.map(f => f.id) : t.type === 'voice' ? [] : [t.id]);
-  const optional = flow.filter(t => t.type === 'voice').map(t => t.id);
+  // A V2 override carries the old card's place (`progress`, T4 B); otherwise voice is optional, the rest required.
+  const isOptional = (t: DesignTask) => (t.progress ?? (t.type === 'voice' ? 'optional' : 'required')) === 'optional';
+  const required = flow.flatMap(t => isOptional(t) ? [] : t.type === 'two' ? t.fields.map(f => f.id) : [t.id]);
+  const optional = flow.filter(isOptional).map(t => t.id);
   return { required, optional };
 }
 
@@ -383,8 +385,10 @@ export interface TaskRecord {
 // ── Mərhələli kömək (15 Dec 2026, Qiymətləndirmə mərhələ 2, approved mockup docs/previews/ekranlar/claude-komek-maket) ──
 // One Kömək button opens the steps one by one: 1 meaning hint → 2 first word → 3 fewer options → 4 hear the model and
 // repeat. A step a task cannot have is skipped and never drawn in the step strip. Built from existing data only.
-export type HelpStep = 'hint' | 'first' | 'options' | 'sample';
-export const HELP_LEVEL: Record<HelpStep, 1 | 2 | 3 | 4> = { hint: 1, first: 2, options: 3, sample: 4 };
+/** `place` / `meaning`: V2 R1 “Kimə?” steps 2–3 (R1_plan frames R1_12–R1_13): one note is handed over, then the notes'
+ *  meanings show on the board. Both are on the level of narrowing the options. */
+export type HelpStep = 'hint' | 'first' | 'options' | 'sample' | 'place' | 'meaning';
+export const HELP_LEVEL: Record<HelpStep, 1 | 2 | 3 | 4> = { hint: 1, first: 2, options: 3, sample: 4, place: 3, meaning: 3 };
 export type HelpLevel = 0 | 1 | 2 | 3 | 4;
 const NOT_FIRST = new Set(['yes', 'no', 'yeah', 'nope', 'ok', 'okay']);
 const nameWords = () => new Set(Object.values(CHARACTERS).flatMap(c => [c.az, c.en, (c as { temp?: string }).temp ?? '']).filter(Boolean).map(n => n.toLowerCase()));
@@ -414,6 +418,8 @@ export function sampleNote(task: Extract<DesignTask, { type: 'write' | 'voice' }
 /** “Variantları azalt”: a plain list of 3+ options keeps the right one and one other (the first wrong one in data order). */
 export function fewerOptions(task: Extract<DesignTask, { type: 'choice' }>): string[] | undefined {
   if (task.gap || task.sheet || task.menu || task.map || task.drawn || task.spots || task.options.length < 3) return undefined;
+  // The data may name the options to turn off (V2 R1 chat): the same message goes dark every time, whatever the shuffle.
+  if (task.fewerDrop?.length) return task.options.filter(o => !task.fewerDrop!.includes(o));
   const other = task.options.find(o => o !== task.answer);
   return other ? task.options.filter(o => o === task.answer || o === other) : undefined;
 }
@@ -425,6 +431,7 @@ export function helpSteps(task: DesignTask, o: { listening: boolean; sampleOnScr
   const free = (task.type === 'write' && !task.tiles && !task.letters && !task.keypad) || (task.type === 'voice' && !task.repeat);
   if (free && !o.listening && firstWordOf(task as Extract<DesignTask, { type: 'write' | 'voice' }>)) out.push('first');
   if (task.type === 'choice' && fewerOptions(task)) out.push('options');
+  if (task.type === 'drag' && task.guests) { if (task.helpPlace) out.push('place'); out.push('meaning'); }
   if (task.type === 'voice' && !task.repeat && !o.sampleOnScreen && (task.sample ?? task.rule.answers[0])) out.push('sample');
   return out;
 }

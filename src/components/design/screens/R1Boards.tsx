@@ -9,6 +9,7 @@ import { ART_MIN, useArtFit, useArtLayout } from '../fit';
 import { DenseFit } from '../parts';
 import { Avatar } from '../TaskScreens';
 import { d } from '../theme';
+import { practiceOrder } from './practice';
 
 const ART = {
   room: require('../../../../assets/screens/r1/bg_party_room.webp'),
@@ -43,12 +44,12 @@ function NoteText({ text, size }: { text: string; size: number }) {
   return <View style={[StyleSheet.absoluteFill, n.noteTextBox]}><Text style={[n.noteText, { fontSize: size, lineHeight: size + 4 }]}>{text}</Text></View>;
 }
 
-function GuestCard({ guest, label, height, children, zone, mark, onPress }: {
-  guest: Guest; label: string; height: number; children?: React.ReactNode; zone: boolean; mark?: 'correct' | 'wrong'; onPress?: () => void;
+function GuestCard({ guest, label, height, children, zone, mark, faded, onPress }: {
+  guest: Guest; label: string; height: number; children?: React.ReactNode; zone: boolean; mark?: 'correct' | 'wrong'; faded?: boolean; onPress?: () => void;
 }) {
   const figH = height * 1.85;
   return <Pressable accessibilityRole="button" accessibilityLabel={label} disabled={!onPress} onPress={onPress}
-    style={[n.guest, { height }, zone && n.zone, mark === 'correct' && n.right, mark === 'wrong' && n.wrong]}>
+    style={[n.guest, { height }, zone && n.zone, mark === 'correct' && n.right, mark === 'wrong' && n.wrong, faded && { opacity: .55 }]}>
     <View style={n.guestClip}>
       {guest.door ? <View style={[n.door, guest.door === 'out' && n.doorOut]}><View style={n.snow} /></View> : null}
       <View style={[n.figure, { height: figH, width: figH * FIG_RATIO[guest.art] }]}>
@@ -63,9 +64,12 @@ function GuestCard({ guest, label, height, children, zone, mark, onPress }: {
   </Pressable>;
 }
 
-/** R1 “Kimə?”: notes on a cork board, guests above. placed = guest id → note. */
-export function NotesBoard({ task, placed, onChange, marks, disabled }: {
+/** R1 “Kimə?”: notes on a cork board, guests above. placed = guest id → note. `fixed`: Kömək handed this guest its
+ *  note (locked, ✓, the guest fades). `meanings`: Kömək step 3, each note's meaning under it on the board (no sound —
+ *  R1 reads nothing aloud before the answer). `mixed`: the practice try puts the notes back in a new order. */
+export function NotesBoard({ task, placed, onChange, marks, disabled, fixed, meanings, mixed }: {
   task: DragTask; placed: Record<string, string>; onChange: (next: Record<string, string>) => void; marks?: Record<string, 'correct' | 'wrong'>; disabled?: boolean;
+  fixed?: string; meanings?: Record<string, string>; mixed?: boolean;
 }) {
   const art = useArtFit(); const onArt = useArtLayout(); const dense = useContext(DenseFit);
   const [selected, setSelected] = useState('');
@@ -76,6 +80,7 @@ export function NotesBoard({ task, placed, onChange, marks, disabled }: {
   const noteW = Math.min(98, Math.round(board * 0.5));
   const heldOf = (note: string) => Object.entries(placed).find(([, v]) => v === note)?.[0];
   const give = (guest: string) => {
+    if (guest === fixed) return;
     if (!selected) {
       // Tap a handed note: it goes back to the board.
       if (placed[guest]) { const { [guest]: _gone, ...rest } = placed; onChange(rest); }
@@ -92,25 +97,32 @@ export function NotesBoard({ task, placed, onChange, marks, disabled }: {
       {guests.map(p => {
         const note = placed[p.id]; const i = task.chips.indexOf(note);
         return <View key={p.id} style={n.col}>
-          <GuestCard guest={p.guest!} label={p.label ?? ''} height={STRIP} zone={Boolean(selected) && !disabled} mark={marks?.[p.id]}
-            onPress={disabled ? undefined : () => give(p.id)} />
-          {note ? <View pointerEvents="none" style={[n.held, { transform: [{ rotate: TILT[i] ?? '0deg' }] }]}>
+          <GuestCard guest={p.guest!} label={p.label ?? ''} height={STRIP} zone={Boolean(selected) && !disabled && p.id !== fixed} mark={marks?.[p.id]} faded={p.id === fixed}
+            onPress={disabled || p.id === fixed ? undefined : () => give(p.id)} />
+          {/* The handed note is a target too (Codex R1 risk 3): its whole visible part takes it back, or takes the lifted note. */}
+          {note ? <Pressable accessibilityRole="button" accessibilityLabel={`${p.label ?? ''}: ${note}`} accessibilityHint={p.id === fixed ? undefined : 'Qeydi geri götür'}
+            disabled={disabled || p.id === fixed} onPress={() => give(p.id)} style={[n.held, { transform: [{ rotate: TILT[i] ?? '0deg' }] }]}>
             <Paper kind={PAPER[i] ?? 'sticky'} width={80}><NoteText text={note} size={14} /></Paper>
-          </View> : null}
+            {p.id === fixed ? <View style={[n.tick, { right: -6, top: -6 }]}><Text style={n.tickText}>✓</Text></View> : null}
+          </Pressable> : null}
         </View>;
       })}
     </View>
-    <View style={[n.notes, { top: STRIP + 12 + 22 + 6, bottom: 6 }]}>
-      {task.chips.map((c, i) => {
+    {/* box-none: the empty parts of the board row must not swallow a tap on a handed note above it (its lower part
+        reaches into this row — Codex R1 risk 3, seen in the browser 16 Dec 2026). */}
+    <View pointerEvents="box-none" style={[n.notes, { top: STRIP + 12 + 22 + 6, bottom: 6 }]}>
+      {(mixed ? practiceOrder(task.chips) : task.chips).map((c, at) => {
+        const i = task.chips.indexOf(c); // the paper stays with its note; only the place on the board changes
         const given = Boolean(heldOf(c));
-        const odd = i % 2 === 0;
-        return <View key={c} style={[n.noteCol, { justifyContent: odd ? 'flex-start' : 'flex-end', paddingTop: odd ? 20 : 0 }]}>
+        const odd = at % 2 === 0;
+        return <View key={c} pointerEvents="box-none" style={[n.noteCol, { justifyContent: odd ? 'flex-start' : 'flex-end', paddingTop: odd ? 20 : 0 }]}>
           {given ? <View style={[n.spot, { width: noteW, height: noteW * 0.9 }]} />
             : <Pressable accessibilityRole="button" accessibilityLabel={`Qeyd: ${c}`} accessibilityState={{ selected: selected === c, disabled }} disabled={disabled}
               onPress={() => setSelected(v => v === c ? '' : c)}
               style={[n.note, { transform: [{ rotate: selected === c ? '0deg' : TILT[i] ?? '0deg' }, { scale: selected === c ? 1.06 : 1 }] }, selected === c && n.lift]}>
               <View style={n.pin} />
               <Paper kind={PAPER[i] ?? 'sticky'} width={noteW}><NoteText text={c} size={noteW < 84 || (width && width < 330) ? 15 : 18} /></Paper>
+              {meanings?.[c] ? <View style={n.meaning}><Text style={n.meaningText} numberOfLines={2}>{meanings[c]}</Text></View> : null}
             </Pressable>}
         </View>;
       })}
@@ -176,6 +188,8 @@ const n = StyleSheet.create({
   note: { shadowColor: '#3C1E0A', shadowOpacity: .28, shadowRadius: 2, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
   lift: { shadowOpacity: .35, shadowRadius: 10, shadowOffset: { width: 0, height: 16 }, elevation: 8 },
   pin: { position: 'absolute', left: '50%', top: -4, width: 14, height: 14, marginLeft: -7, borderRadius: 7, backgroundColor: '#DC2626', zIndex: 2 },
+  meaning: { position: 'absolute', left: -6, right: -6, bottom: -10, backgroundColor: d.purple, borderRadius: 10, paddingHorizontal: 6, paddingVertical: 2 },
+  meaningText: { color: '#fff', fontSize: 12, lineHeight: 15, fontWeight: '800', textAlign: 'center' },
   spot: { borderWidth: 2, borderStyle: 'dashed', borderColor: 'rgba(255,255,255,.75)', borderRadius: 12 },
   pink: { backgroundColor: '#F9C9D4', borderRadius: 3 },
   pinkFold: { position: 'absolute', right: 0, bottom: 0, width: 16, height: 16, backgroundColor: '#EFA9BA', borderTopLeftRadius: 4 },

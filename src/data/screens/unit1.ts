@@ -17,6 +17,8 @@ export const unit1Screens: Record<string, ScreenOverride> = {
     guests: { ali: { art: 'curly', door: 'in' }, badge: { art: 'glasses', blankBadge: true }, nora: { art: 'bun', says: "I'm Nora." } },
     chips: ['Nice to meet you.', "What's your name?", 'Hello!'],
     answers: { ali: 'Hello!', badge: "What's your name?", nora: 'Nice to meet you.' },
+    // Kömək step 2: Ali's note is handed over (the one who just came in — the easiest to see).
+    helpPlace: 'ali',
     variants: [
       fieldOf('ali', 'Ali qapıdan indicə girir. Ona ilk deyilən söz lazımdır.',
         ex('Ali — Hello!', 'Gələn adamı əvvəl salamlayırlar.', 'Hello! — gələnə ilk söz.', 'Hello!'), 'reply'),
@@ -34,6 +36,7 @@ export const unit1Screens: Record<string, ScreenOverride> = {
       guests: { ali: { art: 'curly', door: 'out' }, meet: { art: 'glasses', says: 'Nice to meet you!' }, nora: { art: 'bun', says: 'How are you?' } },
       chips: ["I'm fine, thanks.", 'Goodbye!', 'You too!'],
       answers: { ali: 'Goodbye!', meet: 'You too!', nora: "I'm fine, thanks." },
+      helpPlace: 'ali',
       variants: [
         fieldOf('ali', 'Ali çantası ilə qapıdan çıxır. Gedənə sağollaşırlar.',
           ex('Ali — Goodbye!', 'Gedən adama sağollaşma sözü deyilir.', 'Goodbye! — görüşənədək.', 'Goodbye!'), 'reply'),
@@ -56,6 +59,8 @@ export const unit1Screens: Record<string, ScreenOverride> = {
       { from: 'other', name: 'Nora', text: "Hi, {NE:B}! I'm fine, thanks." },
     ] },
     options: ['Hi! How are you?', "I'm OK, thanks. And you?", "Hi, {NE:B}! I'm fine, thanks."], answer: "I'm OK, thanks. And you?",
+    // Kömək: Nora's message goes dark (it asks nothing) — the two questions stay to think about (Codex R1 risk 4).
+    fewerDrop: ["Hi, {NE:B}! I'm fine, thanks."],
     variants: [
       pick('Hi! How are you?', '{B:gen} sualına artıq cavab verilib.', ex("{G} — I'm OK, thanks. And you?", '{B:gen} sualına {G} və Nora cavab verib. {G:gen} “And you?” sualı isə cavabsız qalıb.', 'And you? — bəs sən? Cavab gözləyir.', "I'm OK, thanks. And you?"), 'reply'),
       pick("Hi, {NE:B}! I'm fine, thanks.", 'Nora sual vermir, {B:dat} halını deyir.', ex("{G} — I'm OK, thanks. And you?", 'Noranın mesajı cavabdır, sual deyil. Cavabsız qalan {G:gen} “And you?” sualıdır.', 'And you? — bəs sən? Cavab gözləyir.', "I'm OK, thanks. And you?"), 'reply'),
@@ -71,6 +76,7 @@ export const unit1Screens: Record<string, ScreenOverride> = {
         { from: 'other', name: 'Nora', text: "Hi, Ali! I'm OK, thanks." },
       ] },
       options: ['Hello! How are you?', "I'm not great. And you?", "Hi, Ali! I'm OK, thanks."], answer: "I'm not great. And you?",
+      fewerDrop: ["Hi, Ali! I'm OK, thanks."],
       variants: [
         pick('Hello! How are you?', 'Alinin sualına artıq cavab verilib.', ex("Murad — I'm not great. And you?", 'Alinin sualına Murad və Nora cavab verib. Muradın “And you?” sualı isə cavabsız qalıb.', 'And you? — bəs sən? Cavab gözləyir.', 'And you?'), 'reply'),
         pick("Hi, Ali! I'm OK, thanks.", 'Nora sual vermir, Aliyə halını deyir.', ex("Murad — I'm not great. And you?", 'Noranın mesajı cavabdır, sual deyil. Cavabsız qalan Muradın “And you?” sualıdır.', 'And you? — bəs sən? Cavab gözləyir.', 'And you?'), 'reply'),

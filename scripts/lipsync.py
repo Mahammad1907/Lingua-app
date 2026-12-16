@@ -112,18 +112,20 @@ def label_frames(sig, female, has_fv):
 
 
 def smooth(labels):
-    """Mode filter, then drop shapes shorter than 80 ms (a closing X of 40 ms stays: it is m / b / p)."""
+    """Mode filter, then drop shapes shorter than 80 ms (a closing X of 40 ms stays: it is m / b / p).
+    A tie goes to the shape heard first (dict.fromkeys keeps the order): with set() the winner followed Python's random
+    string hash, so every build wrote a slightly different table (found 16 Dec 2026, Codex R1 Q4)."""
     if not labels:
         return []
     n = len(labels)
     lab = []
     for i in range(n):
         w = labels[max(0, i - 2):i + 3]
-        lab.append(max(set(w), key=w.count) if labels[i] != 'X' else 'X')
+        lab.append(max(dict.fromkeys(w), key=w.count) if labels[i] != 'X' else 'X')
     steps = []                                        # 40 ms steps: the most common label in each step
     for i in range(0, n, STEP):
         w = lab[i:i + STEP]
-        steps.append('X' if w.count('X') * 2 > len(w) else max(set(x for x in w if x != 'X'), key=w.count))
+        steps.append('X' if w.count('X') * 2 > len(w) else max(dict.fromkeys(x for x in w if x != 'X'), key=w.count))
     runs = []
     for s in steps:
         if runs and runs[-1][0] == s:

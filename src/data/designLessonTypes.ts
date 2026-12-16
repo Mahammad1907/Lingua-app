@@ -46,6 +46,9 @@ interface BaseTask {
   /** V2 screen (pilot, 16 Dec 2026, docs/ekran-v2): the mechanic this task is drawn with, e.g. 'R1.kime'. Set only by the
    *  override files in src/data/screens/ (never in the lesson files); the old card keeps its id, number and progress. */
   screen?: ScreenMode;
+  /** V2 override only: required / optional in the lesson's progress, taken from the old card by withScreens (T4 B —
+   *  a card's place in progress never changes with its screen). Unset: voice is optional, everything else required. */
+  progress?: 'required' | 'optional';
 }
 /** V2 mechanics coded so far (docs/ekran-v2/EKRAN_MEXANIKALARI_VE_REJIMLER.md). R1 = Oxu və et. */
 export type ScreenMode = 'R1.kime' | 'R1.cavabsiz';
@@ -79,6 +82,9 @@ export interface ChoiceTask extends BaseTask {
   callReact?: { who: 'G' | 'B' | 'F' | 'other'; text: string };
   /** “Menyudan seç” (Bölmə 6, 12 Dec 2026, approved mockup): the options are dishes written on a café chalkboard menu. */
   menu?: boolean;
+  /** Kömək “Variantları azalt” turns off exactly these options (V2 R1 chat, Codex R1 risk 4): which message goes dark
+   *  is decided in the data, not by the shuffle. Unset: the first wrong option in order stays (fewerOptions). */
+  fewerDrop?: string[];
   /** R1 “Cavabsız qalan” (V2): a group chat; the options are the message texts (tap a message). */
   chatPick?: { group: string; members: number; lines: { from: Who; name: string; text: string }[] };
   /** “Vərəqdə işarələ” (Bölmə 6, 12 Dec 2026, approved mockup): a printed order sheet; every option is a checkbox and
@@ -182,6 +188,9 @@ export interface DragTask extends BaseTask {
   boxes?: Record<string, string>;
   /** R1 “Kimə?” (V2): the people are guests at a scene (person id → guest), the chips are notes handed to them. */
   guests?: Record<string, Guest>;
+  /** R1 “Kimə?” Kömək step 2 (R1_plan frame R1_12): this guest's note is handed over and locked (guest id; the note is
+   *  taken from this version's `answers`, so the review gets its own). */
+  helpPlace?: string;
 }
 /** “Profil kartı” (21 Nov 2026): after the audio line, every row of the card is filled (chips, or digits on the keypad).
  *  Whole card correct only when every row is; variants with `field` = row id explain each row. */

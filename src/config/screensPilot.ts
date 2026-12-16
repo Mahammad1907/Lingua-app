@@ -3,4 +3,6 @@
 // Turning a unit off: set it to false, then rebuild what follows the lessons — `node scripts/build-task-words.cjs`,
 // `node scripts/build-audio-manifest.cjs` (audioFiles.ts: the old cards' voices come back; their files stay in assets/audio),
 // `python3 scripts/build-lipsync.py` — and run `node scripts/check-all.cjs`.
+// Before changing the switch (or before a release): `node scripts/screens-switch-test.cjs` tries OFF and ON again in a
+// temporary copy (rebuilds everything, check-all must be green both ways, ON → OFF → ON gives the same generated files).
 export const SCREENS_ON: Record<number, boolean> = { 1: true };

@@ -46,8 +46,32 @@ for (const [key, voices] of lips) {
 }
 if (timelines !== recordings) errors.push(`lipSync.ts has ${timelines} timelines for ${recordings} recordings — rebuild it`);
 
+// The table must be what the recordings give (Codex R1 Q4, 16 Dec 2026): the build is deterministic (a tie between
+// shapes goes to the first heard, never to set() order, which followed Python's random string hash), and a sample of
+// recordings is analysed again and compared letter for letter — a recording replaced under the same text shows up.
+// The sample needs python3 + numpy + ffmpeg; without them this part says so and is skipped (the rest still runs).
+const { execFileSync } = require('node:child_process');
+if (/max\(set\(/.test(fs.readFileSync(path.join(root, 'scripts/lipsync.py'), 'utf8'))) errors.push('scripts/lipsync.py: max(set(…)) picks a tie by the random hash — use dict.fromkeys (deterministic)');
+const files = new Map();
+for (const [file, pattern, base] of [['audioFiles.ts', /(\w+): require\('\.\.\/\.\.\/([^']+)'\)/g, ''], ['remoteAudioFiles.ts', /(\w+): '([^']+)'/g, 'audio-remote/en/']])
+  for (const [key, voices] of table(file, pattern)) for (const role of ROLES) if (voices[role]) files.set(`${key}\u0000${role}`, path.join(root, base + voices[role] + (voices[role].endsWith('.m4a') ? '' : '.m4a')));
+const keys = [...files.keys()].sort();
+const sample = keys.length ? [0, 1, 2, 3, 4, 5].map(i => keys[Math.floor(i * (keys.length - 1) / 5)]) : [];
+let sampled = 0; let skipped = '';
+try {
+  const py = `import sys, json; sys.path.insert(0, ${JSON.stringify(path.join(root, 'scripts'))}); import lipsync as L
+items = json.loads(sys.stdin.read()); print(json.dumps([L.timeline(p, t) for p, t in items]))`;
+  const items = sample.filter(k => fs.existsSync(files.get(k))).map(k => [files.get(k), k.split('\u0000')[0]]);
+  const got = JSON.parse(execFileSync('python3', ['-c', py], { input: JSON.stringify(items), encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } }));
+  items.forEach(([, text], i) => {
+    const role = sample.filter(k => fs.existsSync(files.get(k)))[i].split('\u0000')[1];
+    sampled += 1;
+    if (lips.get(text)?.[role] !== got[i]) errors.push(`lipSync.ts: "${text}" (${role}) is not what its recording gives now — rebuild it`);
+  });
+} catch (e) { skipped = String(e.stderr || e.message).split('\n').find(Boolean) ?? 'python3 / numpy / ffmpeg'; }
+
 if (errors.length) {
   console.error(`FAIL check-lipsync: ${errors.length}\n  ${errors.slice(0, 20).join('\n  ')}\nRun: python3 scripts/build-lipsync.py`);
   process.exit(1);
 }
-console.log(`check-lipsync: ${recordings} recordings of İlora, Lamir and Tessa — every one has a mouth timeline`);
+console.log(`check-lipsync: ${recordings} recordings of İlora, Lamir and Tessa — every one has a mouth timeline; ${sampled ? `${sampled} analysed again, the same` : `the re-analysis sample was skipped (${skipped})`}`);

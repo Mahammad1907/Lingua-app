@@ -46,6 +46,9 @@ function asks(t) {
     (t.situation?.samples || []).forEach(x => add('sample', x)); (t.situation?.replies || []).forEach(r => add('reply', r.text)); }
   // Ailə ağacı / Söz sürüklə / Profil kartı (21 Nov 2026): options, node and person labels, chips, row chips.
   if (t.type === 'drag') { t.chips.forEach(c => add('chip', c)); t.people.forEach(x => add('person', x.label)); }
+  // V2 R1 (Codex R1 risk 8): a guest's speech bubble and the chat's messages are task text too.
+  if (t.type === 'drag') Object.values(t.guests || {}).forEach(g => add('guest', g.says));
+  if (t.type === 'choice') (t.chatPick?.lines || []).forEach(l => add('chat', l.text));
   if (t.type === 'profile') t.rows.forEach(r => { (r.options || []).forEach(o => add('row', o)); add('row', r.answer); });
   if (t.type === 'match') {
     if (t.mode !== 'order') t.rows.forEach(r => add('row', r.en));

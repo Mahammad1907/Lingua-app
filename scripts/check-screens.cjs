@@ -1,9 +1,12 @@
-// V2 screens pilot (16 Dec 2026, src/data/screens + src/config/screensPilot.ts). Codex review (CODEX_MUZAKIRE_6_EKRAN.md):
-// 1. An override keeps the old card's id, number (the lesson order may move it afterwards, lessonOrder.ts) and hintAssists, replaces only a card that exists, and never changes
-//    which tasks a lesson requires / leaves optional (T4 B) — compared with the same lessons built with the switch off.
-// 2. R1 (Oxu və et) is reading: no sound before the answer (no audio, heard or speaker), every guest has a note slot,
-//    every answer is one of the notes, every chat option is one of the chat's messages, and wrong variants name real
-//    options / guests. A deliberately broken copy must fail (the check is tested on itself).
+// V2 screens pilot (16 Dec 2026, src/data/screens + src/config/screensPilot.ts). Codex reviews: CODEX_MUZAKIRE_6_EKRAN.md
+// and CODEX_MUZAKIRE_R1.md (Q2, Q4, risks 6, 7, 11). Three parts:
+// 1. Shared rules, for EVERY override whether its unit's switch is on or off: it replaces a real card of the original
+//    lessons, has a retry version with the same screen, and its screen has rules below (an unknown screen fails).
+// 2. Rules per screen (R1.kime, R1.cavabsiz). A new screen adds its own function to SCREEN_RULES.
+// 3. The switch: withScreens is pure and idempotent; off = the lesson files exactly; on → off → on gives the same
+//    lessons; only the listed cards change and they keep id, number, hintAssists; required / optional progress is the
+//    same as with the switch off (T4 B) — also for a voice card replaced by another type (tested on a made-up override).
+// Every rule is tested on a broken copy (the check must catch it).
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const ts = require('typescript');
@@ -12,92 +15,134 @@ require.extensions['.ts'] = (module, filename) => module._compile(ts.transpileMo
 }).outputText, filename);
 
 const L = require('../src/utils/designLesson.ts');
-const { designLessons } = require('../src/data/designLessons.ts');
-const { SCREEN_OVERRIDES, REPLACED_CARDS, withScreens } = require('../src/data/screens/index.ts');
+const { designLessons, rawDesignLessons } = require('../src/data/designLessons.ts');
+const { SCREEN_OVERRIDES, replacedCards, withScreens } = require('../src/data/screens/index.ts');
 const { SCREENS_ON } = require('../src/config/screensPilot.ts');
 
-function r1Problems(id, t) {
-  const out = [];
-  const where = id;
-  if (t.audio || t.heard || t.speaker) out.push(`${where}: R1 cavabdan əvvəl səs vermir (audio / heard / speaker olmaz)`);
-  if (t.screen === 'R1.kime') {
-    if (t.type !== 'drag' || !t.guests) out.push(`${where}: R1.kime = drag + guests`);
-    else {
-      for (const p of t.people) {
-        if (!t.guests[p.id]) out.push(`${where}: ${p.id} qonağının şəkli yoxdur`);
-        if (!t.chips.includes(t.answers[p.id])) out.push(`${where}: ${p.id} cavabı qeydlərdən deyil`);
-      }
-      if (new Set(Object.values(t.answers)).size !== t.people.length) out.push(`${where}: hər qonağa ayrı qeyd`);
-      for (const v of t.variants) if (v.field && !t.people.some(p => p.id === v.field)) out.push(`${where}: variant “${v.field}” qonağı yoxdur`);
+// ── 2. Rules per screen ──
+/** R1 = reading: nothing is heard before the answer. */
+function r1Common(t) {
+  return t.audio || t.heard || t.speaker ? ['R1 cavabdan əvvəl səs vermir (audio / heard / speaker olmaz)'] : [];
+}
+const SCREEN_RULES = {
+  'R1.kime'(t) {
+    const out = r1Common(t);
+    if (t.type !== 'drag' || !t.guests) return [...out, 'R1.kime = drag + guests'];
+    for (const p of t.people) {
+      if (!t.guests[p.id]) out.push(`${p.id} qonağının şəkli yoxdur`);
+      if (!t.chips.includes(t.answers[p.id])) out.push(`${p.id} cavabı qeydlərdən deyil`);
       // Every guest has its own direction for a wrong note (R1: the direction, never the answer).
-      for (const p of t.people) if (!t.variants.some(v => v.field === p.id)) out.push(`${where}: ${p.id} qonağı üçün səhv izahı yoxdur`);
+      if (!t.variants.some(v => v.field === p.id)) out.push(`${p.id} qonağı üçün səhv izahı yoxdur`);
     }
-  } else if (t.screen === 'R1.cavabsiz') {
+    if (new Set(Object.values(t.answers)).size !== t.people.length) out.push('hər qonağa ayrı qeyd');
+    for (const v of t.variants) if (v.field && !t.people.some(p => p.id === v.field)) out.push(`variant “${v.field}” qonağı yoxdur`);
+    if (t.helpPlace && !t.people.some(p => p.id === t.helpPlace)) out.push(`Kömək qonağı “${t.helpPlace}” yoxdur`);
+    if (!t.helpPlace) out.push('Kömək 2-ci pillə üçün helpPlace yoxdur (R1_12)');
+    return out;
+  },
+  'R1.cavabsiz'(t) {
+    const out = r1Common(t);
     const lines = t.chatPick?.lines.map(l => l.text) ?? [];
-    if (t.type !== 'choice' || !lines.length) out.push(`${where}: R1.cavabsiz = choice + chatPick`);
-    if (JSON.stringify([...t.options].sort()) !== JSON.stringify([...lines].sort())) out.push(`${where}: variantlar = çatın mesajları`);
-    if (!lines.includes(t.answer)) out.push(`${where}: cavab çatın mesajı deyil`);
-    for (const v of t.variants) if ('option' in v.match && !t.options.includes(v.match.option)) out.push(`${where}: variant “${v.match.option}” mesajı yoxdur`);
-    for (const o of t.options) if (o !== t.answer && !t.variants.some(v => v.match.option === o)) out.push(`${where}: “${o}” mesajı üçün səhv izahı yoxdur`);
-  } else out.push(`${where}: naməlum ekran “${t.screen}”`);
+    if (t.type !== 'choice' || !lines.length) return [...out, 'R1.cavabsiz = choice + chatPick'];
+    if (JSON.stringify([...t.options].sort()) !== JSON.stringify([...lines].sort())) out.push('variantlar = çatın mesajları');
+    if (!lines.includes(t.answer)) out.push('cavab çatın mesajı deyil');
+    for (const v of t.variants) if ('option' in v.match && !t.options.includes(v.match.option)) out.push(`variant “${v.match.option}” mesajı yoxdur`);
+    for (const o of t.options) if (o !== t.answer && !t.variants.some(v => v.match.option === o)) out.push(`“${o}” mesajı üçün səhv izahı yoxdur`);
+    // Kömək turns off a message named in the data (never the answer), and at least two stay (Codex R1 risk 4).
+    if (!t.fewerDrop?.length) out.push('Kömək üçün fewerDrop yoxdur');
+    for (const o of t.fewerDrop ?? []) if (!t.options.includes(o) || o === t.answer) out.push(`fewerDrop “${o}” çatın səhv mesajı deyil`);
+    if (t.options.length - (t.fewerDrop?.length ?? 0) < 2) out.push('Kömək-dən sonra ən azı iki mesaj qalır');
+    return out;
+  },
+};
+const screenProblems = (where, t) => (SCREEN_RULES[t.screen] ? SCREEN_RULES[t.screen](t) : [`naməlum ekran “${t.screen}”`]).map(e => `${where}: ${e}`);
+
+// ── 1. Shared rules, switch on or off ──
+const allOn = Object.fromEntries(Object.keys(SCREEN_OVERRIDES).map(u => [u, true]));
+const allOff = Object.fromEntries(Object.keys(SCREEN_OVERRIDES).map(u => [u, false]));
+function overrideProblems(overrides, raw) {
+  const out = [];
+  const replaced = replacedCards(raw, Object.fromEntries(Object.keys(overrides).map(u => [u, true])));
+  for (const [unit, list] of Object.entries(overrides)) for (const [id, o] of Object.entries(list)) {
+    const at = [...replaced.keys()].filter(k => k.endsWith(`|${id}`));
+    if (at.length !== 1) out.push(`${id}: Bölmə ${unit}-də ${at.length} köhnə kart tapıldı (1 olmalıdır)`);
+    if (!o.screen) out.push(`${id}: screen yoxdur`);
+    if (!o.review) out.push(`${id}: təkrar versiyası yoxdur (TEX-3)`);
+    else if (o.review.screen !== o.screen) out.push(`${id}: təkrar versiyasının ekranı fərqlidir`);
+    if ('id' in o || 'number' in o || 'hintAssists' in o || 'progress' in o) out.push(`${id}: id / number / hintAssists / progress köhnə kartdan gəlir, override yazmır`);
+    out.push(...screenProblems(id, o));
+    if (o.review) out.push(...screenProblems(`${id} (təkrar)`, { ...o, ...o.review }));
+  }
   return out;
 }
+const errors = overrideProblems(SCREEN_OVERRIDES, rawDesignLessons);
 
-const errors = [];
-let r1 = 0;
-// 1. Overrides: every one replaced a real card, kept its id / number, and progress is the same as with the switch off.
-for (const [unit, list] of Object.entries(SCREEN_OVERRIDES)) {
-  if (!SCREENS_ON[unit]) continue;
-  for (const id of Object.keys(list)) {
-    const at = [...REPLACED_CARDS.keys()].find(k => k.endsWith(`|${id}`));
-    if (!at) { errors.push(`screens: ${id} köhnə kartı tapılmadı (Bölmə ${unit})`); continue; }
-    const lesson = designLessons.find(l => l.id === at.split('|')[0]);
-    const card = lesson.cards.find(c => c.id === id) ?? lesson.pool?.find(c => c.id === id);
-    const old = REPLACED_CARDS.get(at);
-    if (!card?.screen) errors.push(`${id}: tətbiqdə V2 ekranı görünmür`);
-    if (card && card.id !== old.id) errors.push(`${id}: id dəyişib`);
-  }
-}
-for (const lesson of designLessons) {
-  const old = c => REPLACED_CARDS.get(`${lesson.id}|${c.id}`) ?? c;
-  const raw = { ...lesson, cards: lesson.cards.map(old), ...(lesson.pool ? { pool: lesson.pool.map(old) } : {}) };
-  if (JSON.stringify(L.lessonTaskIds({ ...lesson, cards: lesson.pool ?? [] })) !== JSON.stringify(L.lessonTaskIds({ ...raw, cards: raw.pool ?? [] })))
-    errors.push(`${lesson.id}: pool-un məcburi/könüllü tapşırıqları dəyişib (T4 B)`);
-  const a = L.lessonTaskIds(lesson); const b = L.lessonTaskIds(raw);
-  if (JSON.stringify(a) !== JSON.stringify(b)) errors.push(`${lesson.id}: məcburi/könüllü tapşırıqlar dəyişib (T4 B)`);
-  for (const c of [...lesson.cards, ...(lesson.pool ?? [])]) {
-    if (!L.isTask(c) || !c.screen) continue;
-    r1++;
-    errors.push(...r1Problems(`${lesson.id} ${c.id}`, c));
-    if (c.review) errors.push(...r1Problems(`${lesson.id} ${c.id} (təkrar)`, L.reviewTask(lesson, c.id)));
-  }
-}
-if (Object.values(SCREENS_ON).some(Boolean)) assert.ok(r1 >= 2, `V2 ekranları tapılmadı (${r1})`);
-
-// The check catches what it should (a broken copy of the first R1 tasks must fail).
-const kime = designLessons.flatMap(l => l.cards).find(c => c.screen === 'R1.kime');
-const chat = designLessons.flatMap(l => l.cards).find(c => c.screen === 'R1.cavabsiz');
-if (kime) {
-  assert.ok(r1Problems('test', { ...kime, audio: 'Hello!' }).length, 'R1-də səs tutulmalıdır');
-  assert.ok(r1Problems('test', { ...kime, answers: { ...kime.answers, [kime.people[0].id]: 'Hi!' } }).length, 'qeyd olmayan cavab tutulmalıdır');
-}
-if (chat) assert.ok(r1Problems('test', { ...chat, answer: 'Bye!' }).length, 'çatda olmayan cavab tutulmalıdır');
-// Switch on → only the listed cards change, keeping id, number and hintAssists; switch off → the lesson file as it is.
-const { unit1Lessons } = require('../src/data/unit1/index.ts');
-for (const raw of unit1Lessons) {
-  const on = withScreens(raw);
-  raw.cards.forEach((c, i) => {
-    const o = on.cards[i];
-    if (SCREEN_OVERRIDES[1][c.id] && SCREENS_ON[1]) {
-      if (o.id !== c.id || o.number !== c.number || Boolean(o.hintAssists) !== Boolean(c.hintAssists)) errors.push(`${c.id}: id / nömrə / hintAssists köhnə kartdan gəlmir`);
-    } else assert.equal(o, c, `${c.id}: override olmayan kart toxunulmaz qalır`);
+// ── 3. The switch ──
+const json = x => JSON.stringify(x);
+function switchProblems(raw, on) {
+  const out = [];
+  const a = withScreens(raw, on);
+  if (json(withScreens(raw, on)) !== json(a)) out.push(`${raw.id}: withScreens eyni girişə fərqli nəticə verir`);
+  if (json(withScreens(a, on)) !== json(a)) out.push(`${raw.id}: iki dəfə çevirmək nəticəni dəyişir`);
+  if (withScreens(raw, allOff) !== raw && json(withScreens(raw, allOff)) !== json(raw)) out.push(`${raw.id}: açar sönük olanda dərs faylı dəyişir`);
+  if (json(withScreens(withScreens(raw, allOff), on)) !== json(a)) out.push(`${raw.id}: ON → OFF → ON eyni deyil`);
+  const list = on[raw.unit ?? 1] ? SCREEN_OVERRIDES[raw.unit ?? 1] ?? {} : {};
+  for (const key of ['cards', 'pool']) (raw[key] ?? []).forEach((c, i) => {
+    const o = a[key][i];
+    if (!list[c.id]) { if (o !== c) out.push(`${c.id}: override olmayan kart dəyişib`); return; }
+    if (o.id !== c.id || o.number !== c.number || Boolean(o.hintAssists) !== Boolean(c.hintAssists)) out.push(`${c.id}: id / nömrə / hintAssists köhnə kartdan gəlmir`);
+    if (!o.screen) out.push(`${c.id}: V2 ekranı qoyulmayıb`);
   });
-  const was = SCREENS_ON[1]; SCREENS_ON[1] = false;
-  assert.deepEqual(withScreens(raw), raw, `${raw.id}: açar söndürüləndə dərs faylı olduğu kimi qalır`);
-  SCREENS_ON[1] = was;
+  // T4 B: the lesson's and the pool's required / optional tasks are the same as with the switch off.
+  if (json(L.lessonTaskIds(a)) !== json(L.lessonTaskIds(raw))) out.push(`${raw.id}: məcburi/könüllü tapşırıqlar dəyişib (T4 B)`);
+  if (json(L.lessonTaskIds({ ...a, cards: a.pool ?? [] })) !== json(L.lessonTaskIds({ ...raw, cards: raw.pool ?? [] }))) out.push(`${raw.id}: pool-un məcburi/könüllü tapşırıqları dəyişib (T4 B)`);
+  return out;
 }
-if (chat) assert.ok(r1Problems('test', { ...chat, options: [...chat.options.slice(1), 'Bye!'] }).length, 'çatda olmayan variant tutulmalıdır');
-if (kime) assert.ok(r1Problems('test', { ...kime, variants: kime.variants.slice(1) }).length, 'izahı olmayan qonaq tutulmalıdır');
+for (const raw of rawDesignLessons) errors.push(...switchProblems(raw, allOn), ...switchProblems(raw, SCREENS_ON));
+if (json([...replacedCards(rawDesignLessons)]) !== json([...replacedCards(rawDesignLessons)])) errors.push('replacedCards eyni girişə fərqli nəticə verir');
+assert.equal(replacedCards(rawDesignLessons, allOff).size, 0, 'açar sönük: əvəz olunan kart yoxdur');
+
+// The app's lessons: the cards of switched-on units show their V2 screen (and only those carry `screen`).
+let shown = 0;
+for (const lesson of designLessons) for (const c of [...lesson.cards, ...(lesson.pool ?? [])]) {
+  if (!L.isTask(c) || !c.screen) continue;
+  shown++;
+  if (!SCREENS_ON[lesson.unit ?? 1] || !SCREEN_OVERRIDES[lesson.unit ?? 1]?.[c.id]) errors.push(`${lesson.id} ${c.id}: açarı sönük bölmədə V2 ekranı`);
+  errors.push(...screenProblems(`${lesson.id} ${c.id}`, c));
+  if (c.review) errors.push(...screenProblems(`${lesson.id} ${c.id} (təkrar)`, L.reviewTask(lesson, c.id)));
+}
+const expected = Object.entries(SCREEN_OVERRIDES).filter(([u]) => SCREENS_ON[u]).reduce((n, [, list]) => n + Object.keys(list).length, 0);
+if (shown !== expected) errors.push(`tətbiqdə ${shown} V2 tapşırığı görünür, ${expected} olmalıdır`);
+
+// ── The check catches what it should ──
+const [unit1] = Object.keys(SCREEN_OVERRIDES);
+const list1 = SCREEN_OVERRIDES[unit1];
+const kime = Object.values(list1).find(o => o.screen === 'R1.kime');
+const chat = Object.values(list1).find(o => o.screen === 'R1.cavabsiz');
+const fails = (what, t) => assert.ok(screenProblems('test', t).length, what);
+fails('R1-də səs tutulmalıdır', { ...kime, audio: 'Hello!' });
+fails('qeyd olmayan cavab tutulmalıdır', { ...kime, answers: { ...kime.answers, [kime.people[0].id]: 'Hi!' } });
+fails('izahı olmayan qonaq tutulmalıdır', { ...kime, variants: kime.variants.slice(1) });
+fails('olmayan Kömək qonağı tutulmalıdır', { ...kime, helpPlace: 'nobody' });
+fails('çatda olmayan cavab tutulmalıdır', { ...chat, answer: 'Bye!' });
+fails('çatda olmayan variant tutulmalıdır', { ...chat, options: [...chat.options.slice(1), 'Bye!'] });
+fails('cavabı söndürən Kömək tutulmalıdır', { ...chat, fewerDrop: [chat.answer] });
+fails('naməlum ekran tutulmalıdır', { ...kime, screen: 'X9.test' });
+const { review: _r, ...noReview } = kime;
+assert.ok(overrideProblems({ [unit1]: { ...list1, [Object.keys(list1)[0]]: noReview } }, rawDesignLessons).length, 'təkrarsız override tutulmalıdır');
+assert.ok(overrideProblems({ [unit1]: { ...list1, nope_c99: kime } }, rawDesignLessons).length, 'köhnə kartı olmayan override tutulmalıdır');
+assert.ok(overrideProblems({ [unit1]: { ...list1, [Object.keys(list1)[0]]: { ...kime, number: 1 } } }, rawDesignLessons).length, 'nömrə yazan override tutulmalıdır');
+// T4 B on a made-up override: a VOICE card replaced by an R1 drag stays optional (the old card decides).
+const voiceLesson = rawDesignLessons.find(l => (l.unit ?? 1) === Number(unit1) && l.cards.some(c => c.type === 'voice'));
+const voice = voiceLesson.cards.find(c => c.type === 'voice');
+const saved = SCREEN_OVERRIDES[unit1];
+SCREEN_OVERRIDES[unit1] = { [voice.id]: kime };
+try {
+  const fake = withScreens(voiceLesson, { [unit1]: true });
+  assert.equal(fake.cards.find(c => c.id === voice.id).type, 'drag', 'sınaq override-ı tətbiq olunmalıdır');
+  assert.ok(L.lessonTaskIds(fake).optional.includes(voice.id), 'səs kartının yerinə gələn kart könüllü qalmalıdır (T4 B)');
+  assert.deepEqual(L.lessonTaskIds(fake), L.lessonTaskIds(voiceLesson), 'irəliləmə köhnə kartla eyni qalmalıdır');
+} finally { SCREEN_OVERRIDES[unit1] = saved; }
 
 if (errors.length) { console.error(`check-screens: ${errors.length} FAIL\n  ${errors.join('\n  ')}`); process.exit(1); }
-console.log(`check-screens: ok — ${r1} V2 tapşırığı (R1), irəliləmə köhnə ID ilə eynidir`);
+console.log(`check-screens: ok — ${Object.values(SCREEN_OVERRIDES).reduce((n, l) => n + Object.keys(l).length, 0)} override (açar ON/OFF yoxlandı), tətbiqdə ${shown} V2 tapşırığı, irəliləmə köhnə kartla eynidir`);

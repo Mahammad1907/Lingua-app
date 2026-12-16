@@ -1,30 +1,46 @@
 // V2 screen overrides (pilot, 16 Dec 2026): a task keeps its id, number and place; only how it is drawn and graded
-// changes. Codex review (CODEX_MUZAKIRE_6_EKRAN.md Q2, Q16, TEX-4): one override per old card, and the card's id,
-// number, hintAssists and required/optional status always come from the old card.
+// changes. Codex review (CODEX_MUZAKIRE_6_EKRAN.md Q2, Q16, TEX-4; CODEX_MUZAKIRE_R1.md Q2): one override per old card,
+// the card's id, number, hintAssists and required/optional status always come from the old card, and withScreens is a
+// pure function — the replaced cards are computed separately from the original lessons (replacedCards).
 import { SCREENS_ON } from '../../config/screensPilot';
-import type { DesignLesson, DesignTask } from '../designLessonTypes';
+import type { DesignLesson, DesignTask, ReviewOf } from '../designLessonTypes';
 import { unit1Screens } from './unit1';
 
-type Without<T> = T extends DesignTask ? Omit<T, 'id' | 'number' | 'hintAssists'> & { review?: unknown } : never;
-export type ScreenOverride = Without<DesignTask>;
+/** An override: the new task without what the old card decides, and its retry version — always present (TEX-3: the
+ *  end-of-lesson retry of a V2 card is a V2 card too, never the old card's review). */
+type Override<T> = T extends DesignTask ? Omit<T, 'id' | 'number' | 'hintAssists' | 'progress'> & { review: ReviewOf<T> } : never;
+export type ScreenOverride = Override<DesignTask>;
+type Switch = Record<number, boolean>;
 
 export const SCREEN_OVERRIDES: Record<number, Record<string, ScreenOverride>> = { 1: unit1Screens };
 
-/** The old cards a switched-on override replaced (key `lessonId|cardId`). Checks that keep tables for the old cards
- *  (errorKindTags) still verify those lines against the old card, so turning the switch off stays safe. */
-export const REPLACED_CARDS = new Map<string, DesignTask>();
+const overridesOf = (lesson: DesignLesson, on: Switch) => on[lesson.unit ?? 1] ? SCREEN_OVERRIDES[lesson.unit ?? 1] : undefined;
+type Card = DesignLesson['cards'][number];
 
-/** The lesson with its V2 overrides, when its unit's switch is on. */
-export function withScreens(lesson: DesignLesson): DesignLesson {
-  const list = SCREENS_ON[lesson.unit ?? 1] ? SCREEN_OVERRIDES[lesson.unit ?? 1] : undefined;
+/** The lesson with its V2 overrides, when its unit's switch is on. Pure: the same lesson and switch give the same
+ *  result, and a lesson that already has its overrides comes back unchanged (a card with `screen` is never swapped). */
+export function withScreens(lesson: DesignLesson, on: Switch = SCREENS_ON): DesignLesson {
+  const list = overridesOf(lesson, on);
   if (!list) return lesson;
-  const swap = <C extends { id: string; type: string }>(c: C): C => {
+  const swap = <T extends Card>(c: T): T => {
+    if (!('variants' in c) || c.screen) return c;
     const o = list[c.id];
     if (!o) return c;
-    const old = c as unknown as DesignTask;
-    REPLACED_CARDS.set(`${lesson.id}|${old.id}`, old);
-    // Progress follows the old card (T4 B): a voice card that was optional stays optional, a required one required.
-    return { ...o, id: old.id, number: old.number, ...(old.hintAssists ? { hintAssists: true } : {}) } as unknown as C;
+    // Progress follows the old card (T4 B): a voice card that was optional stays optional, any other stays required.
+    const task: DesignTask = { ...o, id: c.id, number: c.number, ...(c.hintAssists ? { hintAssists: true } : {}), progress: c.type === 'voice' ? 'optional' : 'required' };
+    return task as T;
   };
-  return { ...lesson, cards: lesson.cards.map(swap), ...(lesson.pool ? { pool: lesson.pool.map(swap) } : {}) };
+  return { ...lesson, cards: lesson.cards.map(c => swap(c)), ...(lesson.pool ? { pool: lesson.pool.map(c => swap(c)) } : {}) };
+}
+
+/** The old cards the switched-on overrides replace (key `lessonId|cardId`), computed from the ORIGINAL lessons. Checks
+ *  that keep tables for the old cards (errorKindTags) still verify those lines, so turning the switch off stays safe. */
+export function replacedCards(raw: DesignLesson[], on: Switch = SCREENS_ON): Map<string, DesignTask> {
+  const out = new Map<string, DesignTask>();
+  for (const lesson of raw) {
+    const list = overridesOf(lesson, on);
+    if (!list) continue;
+    for (const c of [...lesson.cards, ...(lesson.pool ?? [])]) if ('variants' in c && list[c.id] && !c.screen) out.set(`${lesson.id}|${c.id}`, c);
+  }
+  return out;
 }

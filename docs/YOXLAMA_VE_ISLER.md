@@ -2,7 +2,7 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **16 dekabr 2026 (V2: ilk ekran R1 kodlaşdırıldı, pilot Dərs 4)**.
+Son yenilənmə: **16 dekabr 2026 (R1: Codex-in qeydləri düzəldi — ilk səhvdə cavab bağlı, dərhal məşq, Kömək 3 pillə)**.
 
 > **⚠ İKİ SÖHBƏT EYNİ VAXTDA İŞLƏYİR (15 Dek 2026, sahib)**
 > - **Səs söhbəti** (Claude, branch `claude/gifted-thompson-fr83ar`) bu işləri görür. Sahib dedi: “əvvəl kod düzəlişi et, sonra səsləri yaz”.
@@ -26,10 +26,15 @@ Son yenilənmə: **16 dekabr 2026 (V2: ilk ekran R1 kodlaşdırıldı, pilot Də
 ### 🆕 16 dekabr — Yeni V2 ekranı R1 “Oxu və et” (pilot: Dərs 4, tapşırıq 2 və 7)
 Açar: `src/config/screensPilot.ts` (`SCREENS_ON[1]`). Orijinal dərs faylı dəyişmədi. Codex üçün: `docs/previews/ekranlar/CODEX_MUZAKIRE_R1.md`.
 - [ ] **Tapşırıq 2 “Qeydləri qonaqlara ver”:** böyük başlıq yoxdur, çipdə “DƏRS 4 · OXU”, altında 2 sətir. Yuxarıda 3 qonaq (Ali qapıda, boş ad kartlı qonaq, “I'm Nora.”), aşağıda mantar lövhədə 3 qeyd. Qeydə toxun → qonağa toxun → qeyd qonağın altına asılır; asılmış qeydə toxunanda lövhəyə qayıdır. Hər qonağa qeyd verilənə qədər “Yoxla” bağlıdır.
-- [ ] **Səhv:** “Bir daha baxaq” — yalnız istiqamət (“Ali qapıdan indicə girir…”), düz cavab göstərilmir. **Düz:** “Əla!”, 3 qeydi diktorla dinləmək olur.
-- [ ] **Tapşırıq 7 “Cavabsız qalan sual”:** masadakı telefonda “Kurs” çatı, 3 mesaj. İloranın mesajı düzdür. Kömək → “Variantları azalt” bir mesajı söndürür, cavab “Köməklə” yazılır. Heç bir mesaj səsli oxunmur.
+- [ ] **İlk səhv:** “Bir daha baxaq” — yalnız istiqamət (“Ali qapıdan indicə girir…”). Düz cavab heç yerdə görünmür: qonaqlarda yaşıl/qırmızı çərçivə yoxdur, “Mənə başa sal” yoxdur. Əsas düymə “Yenidən cəhd et”, kiçik düymə “Davam et”. **Düz:** “Əla!”, 3 qeydi diktorla dinləmək olur.
+- [ ] **Dərhal məşq (“Yenidən cəhd et”):** qeydlər lövhəyə başqa sırada qayıdır, çipin yanında boz “MƏŞQ” görünür, Kömək düyməsi yoxdur. Məşqdə düz → “Düzgündür” + “Bu, məşqdir. Nəticən dəyişmir.” Məşqdə yenə səhv → boz “Doğru yer buradır”, qeydlər düz qonaqlara keçir, indi “Mənə başa sal” açılır; səhv titrəməsi olmur. Hər iki halda tapşırıq dərsin sonunda yenə gəlməlidir (ilk səhv qeyddə qalır), XP məşqə görə artmamalıdır.
+- [ ] **Asılmış qeydi geri götür:** qeydin aşağı hissəsinə toxun — lövhəyə qayıtmalıdır (brauzerdə bu hissə əvvəl işləmirdi, düzəldi). Lövhədən qeyd seçib asılmış qeydə toxunsan, yeni qeyd həmin qonağa keçir.
+- [ ] **Kömək 3 pillə (tapşırıq 2):** 1) ipucu; 2) “Bir qeydi ver” — Hello! özü Aliyə keçir, Ali solğun olur, ✓ çıxır, ona başqa qeyd vermək olmur; 3) “Qeydlərin mənasını göstər” — lövhədəki qeydlərin altında bənövşəyi mənası çıxır, səs çalmır. 2-ci və ya 3-cü pillədən sonra düz cavab “Düzgündür” + “Köməklə” olur.
+- [ ] **Tapşırıq 7 “Cavabsız qalan sual”:** masadakı telefonda “Kurs” çatı, 3 mesaj. İloranın mesajı düzdür. Kömək → “Variantları azalt” **həmişə Noranın mesajını** söndürür (bir neçə dəfə açıb yoxla), cavab “Köməklə” yazılır. İlk səhvdə də cavab görünmür, məşq tapşırıq 2-dəki kimidir. Heç bir mesaj səsli oxunmur.
 - [ ] **Ölçü:** kiçik telefonda (iPhone SE) ekran sürüşmür (brauzerdə 360×640, 375×667, 430×932-də sürüşmədi). Şəkillər bulanıq görünürmü (fiqurlar ~420 px mənbədir; HD poz gələndə dəyişir)?
-- [ ] **Təkrar versiyalar** (səhv edəndə dərsin sonunda): “Ziyafət bitir…” (Goodbye! / You too! / I'm fine, thanks.) və “İdman klubu” çatı.
+- [ ] **Təkrar versiyalar** (səhv edəndə dərsin sonunda): “Ziyafət bitir…” (Goodbye! / You too! / I'm fine, thanks.) və “İdman klubu” çatı. Burada məşq yoxdur: səhvdə düz cavab dərhal göstərilir. Kömək 2-ci pillədə Goodbye! Aliyə keçir.
+- [ ] **Böyük sistem şrifti və kiçik Android:** hər iki tapşırıq, Kömək 3-cü pillə açıq halda da, sürüşmədən sığırmı? (Brauzerdə 360×640, 375×667, 430×932-də cavabdan əvvəlki bütün hallar sürüşmədi; nəticə paneli açılanda arxadakı kart köhnə ekranlardakı kimi sürüşə bilir.)
+- [ ] **Danışan üz (d4_c10):** ağız cədvəli yenidən quruldu (qurulma hər dəfə bir az fərqli nəticə verirdi — düzəldi). Ağız əvvəlki kimi səslə gedirmi?
 
 ### 🆕 16 dekabr — Danışan üz (pilot: Dərs 4, tapşırıq 10 “Səslə cavab ver”)
 - [ ] **Ağız səslə gedirmi:** ▶ bas — İloranın ağzı “How are you?” ilə açılıb-bağlanır, səs bitəndə bağlanır. Gecikmə hiss olunurmu (ağız səsdən qabaq/geri)? 0.5x və 1.25x-də də yoxla.

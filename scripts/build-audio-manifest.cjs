@@ -146,6 +146,9 @@ function task(t, src, quiet, order) {
     // R1 “Cavabsız qalan” (V2 chatPick): a reading task — tapping a message selects it, nothing is read aloud.
     if (!quiet && !listening && !t.chatPick) for (const o of t.options || []) if (sayable(o)) add(n, o, src);
   }
+  // R1 “Kimə?” (V2): after a right answer the notes are heard again (TƏLƏFFÜZÜ DİNLƏ), in the narrator's voice — listed
+  // here on their own so the sound never depends on another task having the same line (Codex R1 risk 9).
+  if (t.type === 'drag' && t.guests) for (const c of t.chips || []) add(n, c, src);
   if (t.type === 'write') for (const w of t.tiles || []) if (!/^[.,!?]+$/.test(w)) add(n, w, src);
   if (t.type === 'match' && t.mode === 'reply') for (const r of t.rows || []) add(n, r.az, src);
   if (t.type === 'match') for (const r of t.rows || []) if (!r.from || r.from === 'me') add(n, r.en, src);

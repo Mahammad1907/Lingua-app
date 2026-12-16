@@ -45,8 +45,9 @@ for (const lesson of designLessons) for (const card of [...lesson.cards, ...(les
   for (const v of card.review?.variants ?? []) keys.add(kindTagKey(lesson.id, card.id, 'review', v));
 }
 // A card replaced by a V2 screen override (src/data/screens) keeps its lines: they must still name the OLD card's variants.
-const { REPLACED_CARDS } = require('../src/data/screens/index.ts');
-for (const [at, card] of REPLACED_CARDS) {
+// (Codex R1 Q2: computed from the original lessons, not from a table filled while the lessons were built.)
+const { replacedCards } = require('../src/data/screens/index.ts');
+for (const [at, card] of replacedCards(require('../src/data/designLessons.ts').rawDesignLessons)) {
   const lessonId = at.split('|')[0];
   for (const v of card.variants) keys.add(kindTagKey(lessonId, card.id, 'main', v));
   for (const v of card.review?.variants ?? []) keys.add(kindTagKey(lessonId, card.id, 'review', v));

@@ -1,0 +1,41 @@
+// V2 “Yenidən cəhd et” — immediate practice after the first wrong answer (owner decision 6, QERARLAR.md; R1_plan frames
+// R1_08–R1_10; Codex R1 answer, 16 Dec 2026). Kept out of DesignLesson.tsx (Codex: the six screens' states must not all
+// grow inside it). The rules:
+//  • First wrong: the verdict is stored as before (recordTask, mistakes, the end-of-lesson retry). The panel gives the
+//    direction only — no answer, no “Mənə başa sal”, no green/red on the board. Main button “Yenidən cəhd et”.
+//  • Practice: the board starts empty again (notes in a new order), Kömək is closed. The answer is graded with the same
+//    grader but never stored: no XP, no mistake record, no word memory, no retry queue, no error buzz.
+//  • Practice right: “Düzgündür” + “Bu, məşqdir. Nəticən dəyişmir.” Practice wrong: the grey “Doğru yer buradır” panel —
+//    now the answer and the full explanation are shown, and the board shows the right places.
+import { useState } from 'react';
+import type { DesignTask } from '../../../data/designLessonTypes';
+
+/** 0: no practice · 1: the practice attempt is on screen · 2: the practice answer was checked. */
+export type PracticeStage = 0 | 1 | 2;
+
+export function usePractice() {
+  const [stage, setStage] = useState<PracticeStage>(0);
+  return { stage, start: () => setStage(1), answered: () => setStage(2), reset: () => setStage(0) };
+}
+
+export const PRACTICE_NOTE = 'Bu, məşqdir. Nəticən dəyişmir.';
+
+/** A V2 screen's first wrong answer leads to practice only where a second chance means something: a lesson's own first
+ *  try (not the end-of-lesson retry, not the daily review, an exam or Bacarıq yoxlaması). Elsewhere the wrong panel
+ *  shows the answer as usual. */
+export const offersPractice = (task: DesignTask, o: { reviewing: boolean; reviewMode: boolean; exam: boolean; skillCheck: boolean }) =>
+  Boolean(task.screen) && !o.reviewing && !o.reviewMode && !o.exam && !o.skillCheck;
+
+/** The right answer put on the board (“Doğru yer buradır”). */
+export function revealed(task: DesignTask): { pairs?: Record<string, string>; choice?: string } {
+  if (task.type === 'drag') return { pairs: { ...task.answers } };
+  if (task.type === 'choice') return { choice: task.answer };
+  return {};
+}
+
+/** The answer line of “Doğru yer buradır”: every guest with its note (the grader's line names only the first wrong one). */
+export const answerLine = (task: DesignTask, fallback?: string) =>
+  task.type === 'drag' && task.guests ? task.people.map(p => `${p.label ?? p.id} — ${task.answers[p.id]}`).join('; ') : fallback;
+
+/** Notes in a new order for the practice try (R1_09: all notes come back mixed, so their old places tell nothing). */
+export const practiceOrder = <T,>(list: T[]) => list.length < 2 ? list : [...list.slice(1), list[0]];
