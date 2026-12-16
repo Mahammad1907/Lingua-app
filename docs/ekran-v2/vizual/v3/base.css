@@ -209,7 +209,7 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
    Capsule (parts.tsx:90-96, styles ~:340-350): 1 px #E2E4EC border, icon circle with no offset; ghost tone (not small)
    = no border, 16 px, padding 18, 44 px; neutral tone keeps purple text. `.cps` = the S1 small capsule. */
 .phone button.cap,.phone button.cps{border:1px solid #E2E4EC}
-.phone button.cap.neu,.phone button.cps.neu{border-color:#E6E3F0;color:#5B21B6}
+.phone button.cap.neu,.phone button.cps.neu,.phone button.cps.neutral{border-color:#E6E3F0;color:#5B21B6} /* .cps.neutral = S1/S3/W1 name of the neutral tone (parts.tsx:345) */
 .phone button.cap.ghost,.phone button.cps.ghost{border:0;font-size:16px;padding:0 18px;min-height:44px}
 .phone .cap .capi,.phone .cps .capi,.phone .rpsmall .capi{margin-left:0}
 .phone .kchip{line-height:19px}

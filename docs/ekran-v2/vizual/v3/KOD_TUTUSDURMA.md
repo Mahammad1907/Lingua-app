@@ -789,6 +789,7 @@
 - Kod: The pill appears only if ruleOfTask(task.id) exists (DesignLesson.tsx:1323, LessonSheets.tsx:63). Rules are built from explain cards (rules.ts:77-89), and src/data/unit1/lesson4.ts has no `type: 'explain'` card, so d4_c09 gets no "Qaydaya bax". This is the same issue that QERARLAR detail 4 already fixed in S3 frame 14.
 - Yoxlayıcı: The W1_08 PNG shows 'Qaydaya bax'. onRule exists only when ruleOfTask(task.id) exists, and lesson4.ts has no explain card (no match for 'explain'). This is the same case that QERARLAR detail 4 fixed in S3_14.
 - Düzəliş: Remove 'Qaydaya bax' from W1_08 and from the interactive. 'Mənə başa sal' then fills the pill row alone.
+- **Correction (later on 16 Dec 2026): this finding was wrong.** lesson4.ts has no explain card, but `withExplains` adds `d4_c04t` after d4_c04 (explainCards.ts:52, :335-347), and rules.ts links it to the tasks that follow (d4_c05 … d4_c12), so `ruleOfTask` exists and DesignLesson.tsx:1325 passes onRule. 'Qaydaya bax' is back in W1_08, S3_14, L1_08 and the interactives.
 
 ### 111. Wrong-panel short line — medium — TƏSDİQ
 - Kadrlar: 08
