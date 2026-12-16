@@ -2,7 +2,7 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **16 dekabr 2026 (R1: Codex-in qeydləri düzəldi — ilk səhvdə cavab bağlı, dərhal məşq, Kömək 3 pillə)**.
+Son yenilənmə: **16 dekabr 2026 (W1 “Səsli mesaja yaz” pilotu: Dərs 4, tapşırıq 9)**.
 
 > **⚠ İKİ SÖHBƏT EYNİ VAXTDA İŞLƏYİR (15 Dek 2026, sahib)**
 > - **Səs söhbəti** (Claude, branch `claude/gifted-thompson-fr83ar`) bu işləri görür. Sahib dedi: “əvvəl kod düzəlişi et, sonra səsləri yaz”.
@@ -22,6 +22,16 @@ Son yenilənmə: **16 dekabr 2026 (R1: Codex-in qeydləri düzəldi — ilk səh
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 🆕 16 dekabr — Yeni V2 ekranı W1 “Səsli mesaja yaz” (pilot: Dərs 4, tapşırıq 9)
+Açar R1 ilə eynidir (`SCREENS_ON[1]`). Mətn köhnə kartla eynidir, yalnız görünüş dəyişib. Codex üçün: `docs/previews/ekranlar/CODEX_MUZAKIRE_W1.md`.
+- [ ] **Görünüş:** başlıq yoxdur, “DƏRS 4 · DİNLƏMƏ” çipi, altında qalın sətir. Söhbət pəncərəsi: “Qonşu · Onlayn”, Kömək başlıqda. İçində səsli mesaj kartı (“Səsli mesaj · 0:03”, 1x, ▶). “Yoxla” düyməsi yoxdur.
+- [ ] **Dinləmədən göndərmək olmur:** yaz, ▶ basmadan ↑ boz qalır, klaviaturanın “Göndər”i də işləmir, altda “Əvvəlcə səsi dinlə.” görünür. ▶-dən sonra ↑ bənövşəyi olur.
+- [ ] **Göndər:** balon söhbətə düşür, sahə boşalır, qonşu “yazır”. **Düz:** balon yaşıl, 😊, səsli mesajın mətni (“Hello! How are you?”) açılır, “Əla!”.
+- [ ] **İlk səhv** (məs. “Bye!”): balon qırmızı, panel “Bir daha baxaq” + “Halını de və “And you?” soruş.” Düz cavab görünmür. “Yenidən cəhd et” → sahə və balon təmizlənir, “MƏŞQ” çıxır, Kömək yoxdur. Məşqdə səhv → boz “Belə yaza bilərsən” + NÜMUNƏ ▶ (diktor). Məşqdə düz → “Düzgündür” + “Bu, məşqdir…”. Tapşırıq dərsin sonunda yenə gəlməlidir.
+- [ ] **Kömək:** ipucu → “İlk sözü göstər” (I'm) → “Nümunəni göstər” (▶ “I'm fine, thanks. And you?”, diktorun səsi) → “Yazmağa qayıt”. Sonra düz cavab “Düzgündür” + “Köməklə”.
+- [ ] **Klaviatura:** sahəyə toxunanda klaviatura səsli mesajı və sahəni örtürmü? (Brauzerdə yoxlana bilmir. Ortaq klaviatura qaydası hələ yazılmayıb.)
+- [ ] **Kiçik ekran:** cavabdan əvvəl sürüşmür (brauzerdə 360×640…430×932). Nəticə paneli açılanda 360 px-də öz balonun panelin altında qalır (köhnə ekranlardakı kimi, paneli kiçiltmək olur).
 
 ### 🆕 16 dekabr — Yeni V2 ekranı R1 “Oxu və et” (pilot: Dərs 4, tapşırıq 2 və 7)
 Açar: `src/config/screensPilot.ts` (`SCREENS_ON[1]`). Orijinal dərs faylı dəyişmədi. Codex üçün: `docs/previews/ekranlar/CODEX_MUZAKIRE_R1.md`.

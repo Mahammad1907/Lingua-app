@@ -50,8 +50,9 @@ interface BaseTask {
    *  a card's place in progress never changes with its screen). Unset: voice is optional, everything else required. */
   progress?: 'required' | 'optional';
 }
-/** V2 mechanics coded so far (docs/ekran-v2/EKRAN_MEXANIKALARI_VE_REJIMLER.md). R1 = Oxu və et. */
-export type ScreenMode = 'R1.kime' | 'R1.cavabsiz';
+/** V2 mechanics coded so far (docs/ekran-v2/EKRAN_MEXANIKALARI_VE_REJIMLER.md). R1 = Oxu və et, W1 = Yaz (W1.sesli: a
+ *  voice message in a chat, answered by a typed message). */
+export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli';
 /** R1 “Kimə?” guest card: the picture (cut-out figure), what tells their situation (door, empty name badge, a line). */
 export interface Guest { art: 'curly' | 'glasses' | 'bun'; door?: 'in' | 'out'; blankBadge?: true; says?: string }
 /** Who speaks in a chat bubble or sentence: mascot, girl, boy or someone unnamed. */

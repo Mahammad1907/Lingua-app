@@ -34,11 +34,12 @@ function SayChip({ text, onSay, tone = 'white' }: { text: string; onSay?: (t: st
  *  then — wrong: an inline-diff card (✓/✕ per part, or “UYĞUN CAVAB”) and the Qaydaya bax / Mənə başa sal pills;
  *  correct: a mint “TƏLƏFFÜZÜ DİNLƏ” card; neutral (not assessed): grey icon. Green / red / orange gradient CTA.
  *  Kept from before: “Köməklə”, small spelling fixes, meaning, “Təkrarla”, retry and collapse (tap the grabber). */
-export function ResultPanel({ tone, title, short, answers, parts, mine, listen, onSay, meaning, repeatFrom, corrections, assisted, fix, again, checklist, onExplain, onRule, onReport, onContinue, continueLabel = 'Davam et', actions, collapsed, onCollapse, onExpand }: {
+export function ResultPanel({ tone, title, short, answers, answersLabel, parts, mine, listen, onSay, meaning, repeatFrom, corrections, assisted, fix, again, checklist, onExplain, onRule, onReport, onContinue, continueLabel = 'Davam et', actions, collapsed, onCollapse, onExpand }: {
   /** “Bir hissə qaldı!” (Situasiya cavabı, 17 Dec 2026): ✓ a part the answer has, ○ the part still to say. */ checklist?: { done: boolean; text: string }[];
   tone: 'correct' | 'partial' | 'wrong' | 'neutral';
   /** Partial (approved mockup, 14 Dec 2026): the slip in soft grey → ▶ the right form, the rule, and when it comes back. */
-  fix?: Graded['fix']; again?: string; title: string; short?: string; answers?: string; meaning?: string; repeatFrom?: string; corrections?: Graded['spellingCorrections']; assisted?: boolean;
+  fix?: Graded['fix']; again?: string; title: string; short?: string; answers?: string;
+  /** The label over the answers; given, the grey (neutral) panel shows them too (V2 W1 practice: “NÜMUNƏ”). */ answersLabel?: string; meaning?: string; repeatFrom?: string; corrections?: Graded['spellingCorrections']; assisted?: boolean;
   /** Multi-part answers (two-message tasks): one diff row each. */ parts?: ResultPart[];
   /** The learner's single answer, shown struck through on a wrong check when it is English. */ mine?: string;
   /** Correct check: phrases to hear again. */ listen?: string[]; onSay?: (t: string) => void;
@@ -99,8 +100,8 @@ export function ResultPanel({ tone, title, short, answers, parts, mine, listen, 
           : splitAnswers(p.answer).slice(0, 2).map(x => <SayChip key={x} text={x} onSay={onSay} tone="lavender" />)}
       </View>
     </View>)}</View>
-    : tone === 'wrong' && answers ? <View style={s.diff}>
-      <Text style={s.cardLabel}>UYĞUN CAVAB</Text>
+    : (tone === 'wrong' || (tone === 'neutral' && answersLabel)) && answers ? <View style={[s.diff, tone === 'neutral' && s.diffNeutral]}>
+      <Text style={[s.cardLabel, tone === 'neutral' && { color: d.inkSoft }]}>{answersLabel ?? 'UYĞUN CAVAB'}</Text>
       {/* One line (25 Nov 2026): ✕ your answer (struck) → ▶ the right answer(s). */}
       <View style={s.oneRow}>
         {mine ? <><Icon name="close" size={16} color="#EF4444" stroke={2.8} /><Text style={s.struck} numberOfLines={1}>{nameSlot(mine)}</Text><Text style={s.arrow}>→</Text></> : null}
@@ -238,6 +239,8 @@ const s = StyleSheet.create({
   smallNote: { color: d.slate, fontSize: 14, lineHeight: 20, ...font.semibold },
   oneRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
   diff: { gap: 10, backgroundColor: '#FFF9F9', borderWidth: 1, borderColor: '#FDE2E4', borderRadius: 18, padding: 14 },
+  // The grey practice panel's example (V2 W1): the chat's own lavender-grey, not the red of a wrong answer.
+  diffNeutral: { backgroundColor: '#F7F6FC', borderColor: '#EEF0F5' },
   diffRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
   hair: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#F5C9CE', paddingTop: 10 },
   diffLabel: { color: d.inkSoft, fontSize: 15, ...font.semibold },

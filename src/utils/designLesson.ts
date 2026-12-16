@@ -412,6 +412,7 @@ export function firstWordOf(task: Extract<DesignTask, { type: 'write' | 'voice' 
 /** The line under a Kömək model: a free-choice model is one example, not the answer (16 Dec 2026). */
 export function sampleNote(task: Extract<DesignTask, { type: 'write' | 'voice' }>): string {
   if (task.type === 'voice' && task.situation) return 'Bunlar nümunədir. Birini de və ya öz cavabını ver.';
+  if (task.type === 'write' && !task.choices?.length) return 'Bu, bir nümunədir. Öz cavabını yaza bilərsən.';
   if (!task.choices?.length) return 'Dinlə, sonra özün təkrar et.';
   return `Bu, bir nümunədir. Öz seçimini ${task.type === 'write' ? 'yaza' : 'deyə'} bilərsən.`;
 }
@@ -429,10 +430,14 @@ export function helpSteps(task: DesignTask, o: { listening: boolean; sampleOnScr
   const out: HelpStep[] = [];
   if (task.hint) out.push('hint');
   const free = (task.type === 'write' && !task.tiles && !task.letters && !task.keypad) || (task.type === 'voice' && !task.repeat);
-  if (free && !o.listening && firstWordOf(task as Extract<DesignTask, { type: 'write' | 'voice' }>)) out.push('first');
+  // V2 W1.sesli: the answer is a reply to the voice message, not what was heard, so the first word and an example give
+  // nothing of the listening away (W1_plan frames 09–10).
+  const reply = task.type === 'write' && task.screen === 'W1.sesli';
+  if (free && (!o.listening || reply) && firstWordOf(task as Extract<DesignTask, { type: 'write' | 'voice' }>)) out.push('first');
   if (task.type === 'choice' && fewerOptions(task)) out.push('options');
   if (task.type === 'drag' && task.guests) { if (task.helpPlace) out.push('place'); out.push('meaning'); }
   if (task.type === 'voice' && !task.repeat && !o.sampleOnScreen && (task.sample ?? task.rule.answers[0])) out.push('sample');
+  if (reply && task.rule.answers[0]) out.push('sample');
   return out;
 }
 

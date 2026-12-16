@@ -148,6 +148,6 @@ for (const [id, t] of Object.entries(tasks)) {
 // The note is the one under the Kömək model; ordinary tasks keep “Dinlə, sonra özün təkrar et.”
 assert.equal(L.sampleNote({ type: 'voice', rule: { answers: ['Hi!'] } }), 'Dinlə, sonra özün təkrar et.');
 const dl = fs.readFileSync('src/components/design/DesignLesson.tsx', 'utf8');
-assert.match(dl, /\{task\.type === 'voice' \? sampleNote\(task\) : ''\}/, 'the help sheet shows sampleNote');
+assert.match(dl, /\{task\.type === 'voice' \|\| task\.type === 'write' \? sampleNote\(task\) : ''\}/, 'the help sheet shows sampleNote');
 
 console.log(`PASS: sərbəst cavab sınağı — ${Object.keys(tasks).length} tapşırıq (əsas + təkrar), ${n} yoxlama`);

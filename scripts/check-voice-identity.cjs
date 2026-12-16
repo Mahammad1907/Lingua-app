@@ -105,6 +105,7 @@ const SPEAKER_CALLS = [
   "speak(t.replace(/…/g, ''), 0.85)", // say(): the speaker of the line
   'speak(audio!, 0.85)', 'speak(audio!, 0.85)', 'speak(audio, 0.85)', 'speak(audio, 0.85)', 'speak(audio, 0.85, false)', 'speak(audio!, 0.85, true)',
   'speak(audio, 0.85, listeningTask)', 'speak(audio, 0.85, listeningTask)', 'speak(audio, 0.85, listeningTask)', 'speak(audio, 0.85, listeningTask)',
+  'speak(audio, 0.85, listeningTask)', 'speak(audio, 0.85, listeningTask)', // V2 W1.sesli: the voice message in the chat (▶ and speed), the recording's own voice
   'speak(bubbleText, 0.85)',
   "speak(t.replace(/…/g, ''), 0.85, false, listeningTask && t === audio ? undefined : 'narrator')", // the heard recording again, else the narrator
   'speak(t, 0.85, false, roleOfWho(who, genderContext(task)))', // sayAs: live chat “Sorry?” in the voice of the turn's partner

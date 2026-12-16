@@ -81,7 +81,7 @@ assert.match(dl, /const learnOk = correct && !partial;/);
 assert.match(dl, /useRulesStore\.getState\(\)\.recordTask\(id, learnOk\)/, 'rules see the slip');
 assert.match(dl, /kindRecord\(\{ task, id, correct: learnOk,/, 'mistake kinds see the slip');
 assert.match(dl, /all\[id\]\?\.partial\),/, 'a partial task is due tomorrow');
-assert.match(dl, /tone="partial" title="Fikrin aydındır!" short="Kiçik bir düzəliş edək\."/);
+assert.match(dl, /tone="partial" title="Fikrin aydındır!" short=\{practiced \? PRACTICE_NOTE : 'Kiçik bir düzəliş edək\.'\}/);
 assert.match(dl, /'Sabah bunu yenidən məşq edəcəyik\.'/);
 assert.ok(!/if \(graded\.status === 'partial'\)[^\n]*enqueue/.test(dl), 'no end-of-lesson retry for partial');
 assert.equal(L.taskStatus({ first: 'correct', partial: true }), 'minorFix', 'partial without help: Kiçik düzəliş');

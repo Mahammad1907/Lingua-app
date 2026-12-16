@@ -158,7 +158,7 @@ function Bubble({ line, onWord }: { line: ChatLine; onWord?: (w: string) => void
  *  avatar, name, “Onlayn” and Kömək; “Bu gün”; their messages on the left with the time; the learner's bubble on the
  *  right. The learner's bubble appears once something is typed (the answer is typed in the field under the chat, one
  *  place only) and gets the time and ✓ only after Yoxla — before that it is not “sent”. */
-export function ChatThread({ partner, from, lines, mine, placeholder, mark, chips, onSay, onSayMine, onWord, help, sent, posted, reply, partial, children }: {
+export function ChatThread({ partner, from, lines, mine, placeholder, mark, chips, onSay, onSayMine, onWord, help, sent, posted, reply, partial, note, children }: {
   /** Accepted with a small slip (“Fikrin aydındır!”): unmarked, but the partner still replies. */ partial?: boolean;
   partner: string; from: Who; lines: ChatLine[]; mine: string; placeholder: string; mark?: Mark; chips?: ReactNode; onSay?: (t: string) => void; onWord?: (w: string) => void;
   /** The learner's own message: read by the narrator, never in the partner's voice (AGENTS 22). */ onSayMine?: (t: string) => void;
@@ -166,6 +166,7 @@ export function ChatThread({ partner, from, lines, mine, placeholder, mark, chip
   /** The answer was checked: the learner's message counts as sent. */ sent?: boolean; children?: ReactNode;
   /** ↑ was tapped (before Yoxla): the bubble pops into place and the partner “types…” for a moment. */ posted?: boolean;
   /** The partner's reaction, shown only after a correct check (Dərs 1: emoji only; later: taught words). */ reply?: string;
+  /** V2 W1.sesli: the partner's voice message (the app's AudioPanel), the first message of the chat. */ note?: ReactNode;
 }) {
   const dense = useContext(DenseFit);
   const now = new Date(), clock = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
@@ -184,6 +185,7 @@ export function ChatThread({ partner, from, lines, mine, placeholder, mark, chip
     {/* Compact (30 Nov 2026): smaller head, no “Bu gün”, no minimum height — only when the screen does not fit. */}
     <View style={[s.threadBody, dense && { gap: 6, paddingVertical: 10, minHeight: 0 }]}>
       {dense ? null : <View style={s.today}><Text style={s.todayText}>Bu gün</Text></View>}
+      {note}
       {lines.map((l, i) => {
         // A message without words (👋) is not read aloud.
         const speakable = /[A-Za-z]/.test(l.text) && Boolean(onSay);

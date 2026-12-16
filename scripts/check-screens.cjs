@@ -2,7 +2,7 @@
 // and CODEX_MUZAKIRE_R1.md (Q2, Q4, risks 6, 7, 11). Three parts:
 // 1. Shared rules, for EVERY override whether its unit's switch is on or off: it replaces a real card of the original
 //    lessons, has a retry version with the same screen, and its screen has rules below (an unknown screen fails).
-// 2. Rules per screen (R1.kime, R1.cavabsiz). A new screen adds its own function to SCREEN_RULES.
+// 2. Rules per screen (R1.kime, R1.cavabsiz, W1.sesli). A new screen adds its own function to SCREEN_RULES.
 // 3. The switch: withScreens is pure and idempotent; off = the lesson files exactly; on → off → on gives the same
 //    lessons; only the listed cards change and they keep id, number, hintAssists; required / optional progress is the
 //    same as with the switch off (T4 B) — also for a voice card replaced by another type (tested on a made-up override).
@@ -54,7 +54,25 @@ const SCREEN_RULES = {
     if (t.options.length - (t.fewerDrop?.length ?? 0) < 2) out.push('Kömək-dən sonra ən azı iki mesaj qalır');
     return out;
   },
+  // W1 “Səsli mesaja yaz”: a voice message in a chat, answered by a typed message sent with ↑ (W1_plan).
+  'W1.sesli'(t) {
+    if (t.type !== 'write') return ['W1.sesli = write'];
+    const out = [];
+    if (!t.audio) out.push('W1.sesli-də səsli mesaj (audio) yoxdur');
+    if (!t.chat?.partner || !t.chat.from) out.push('W1.sesli-də söhbət (chat: partner, from) yoxdur');
+    if (t.tiles || t.keypad || t.letters || t.photo) out.push('W1.sesli-də kafel / klaviş / hərf / şəkil olmaz — cavab yazılır');
+    if (!t.rule?.answers?.length) out.push('W1.sesli-də nümunə cavab (rule.answers) yoxdur — Kömək nümunəsi və məşq paneli onu göstərir');
+    return out;
+  },
 };
+// W1.sesli (pilot): only how the card is drawn changes — every content field is the old card's, word for word.
+const CONTENT_KEYS = ['title', 'why', 'prompt', 'audio', 'placeholder', 'rule', 'hint', 'variants', 'speaker', 'heard'];
+function sameContentProblems(id, o, old) {
+  const out = [];
+  for (const k of CONTENT_KEYS) if (JSON.stringify(o[k]) !== JSON.stringify(old[k])) out.push(`${id}: “${k}” köhnə kartdakından fərqlidir`);
+  for (const k of CONTENT_KEYS) if (JSON.stringify(o.review?.[k]) !== JSON.stringify(old.review?.[k])) out.push(`${id} (təkrar): “${k}” köhnə kartdakından fərqlidir`);
+  return out;
+}
 const screenProblems = (where, t) => (SCREEN_RULES[t.screen] ? SCREEN_RULES[t.screen](t) : [`naməlum ekran “${t.screen}”`]).map(e => `${where}: ${e}`);
 
 // ── 1. Shared rules, switch on or off ──
@@ -72,6 +90,7 @@ function overrideProblems(overrides, raw) {
     if ('id' in o || 'number' in o || 'hintAssists' in o || 'progress' in o) out.push(`${id}: id / number / hintAssists / progress köhnə kartdan gəlir, override yazmır`);
     out.push(...screenProblems(id, o));
     if (o.review) out.push(...screenProblems(`${id} (təkrar)`, { ...o, ...o.review }));
+    if (o.screen === 'W1.sesli' && at.length === 1) out.push(...sameContentProblems(id, o, replaced.get(at[0])));
   }
   return out;
 }
@@ -140,10 +159,19 @@ fails('cavabı söndürən Kömək tutulmalıdır', { ...chat, fewerDrop: [chat.
 fails('fewerDrop-suz çat tutulmalıdır', { ...chat, fewerDrop: undefined }, 'fewerDrop yoxdur');
 fails('bir mesaj qoyan Kömək tutulmalıdır', { ...chat, fewerDrop: chat.options.filter(o => o !== chat.answer).concat(chat.answer) }, 'ən azı iki mesaj qalır');
 fails('çatsız R1.cavabsiz tutulmalıdır', { ...chat, chatPick: undefined }, 'R1.cavabsiz = choice + chatPick');
+const w1 = Object.values(list1).find(o => o.screen === 'W1.sesli');
+fails('səssiz W1.sesli tutulmalıdır', { ...w1, audio: undefined }, 'səsli mesaj (audio) yoxdur');
+fails('çatsız W1.sesli tutulmalıdır', { ...w1, chat: undefined }, 'söhbət (chat');
+fails('kafelli W1.sesli tutulmalıdır', { ...w1, tiles: ['I'] }, 'kafel / klaviş');
+fails('nümunəsiz W1.sesli tutulmalıdır', { ...w1, rule: { ...w1.rule, answers: [] } }, 'nümunə cavab');
+fails('write olmayan W1.sesli tutulmalıdır', { ...w1, type: 'voice' }, 'W1.sesli = write');
 fails('naməlum ekran tutulmalıdır', { ...kime, screen: 'X9.test' }, 'naməlum ekran');
 // Shared override rules.
 const sharedFails = (what, broken, needle) => assert.ok(overrideProblems({ [unit1]: { ...list1, ...broken } }, rawDesignLessons).some(e => e.includes(needle)), `${what} (“${needle}”)`);
 const [id0] = Object.keys(list1);
+const w1Id = Object.keys(list1).find(k => list1[k] === w1);
+sharedFails('mətni dəyişən W1 tutulmalıdır', { [w1Id]: { ...w1, prompt: `${w1.prompt}!` } }, '“prompt” köhnə kartdakından fərqlidir');
+sharedFails('təkrar mətnini dəyişən W1 tutulmalıdır', { [w1Id]: { ...w1, review: { ...w1.review, audio: 'Bye!' } } }, '(təkrar): “audio” köhnə kartdakından fərqlidir');
 sharedFails('təkrar ekranı fərqli override tutulmalıdır', { [id0]: { ...kime, review: { ...kime.review, screen: 'R1.cavabsiz' } } }, 'təkrar versiyasının ekranı fərqlidir');
 sharedFails('progress yazan override tutulmalıdır', { [id0]: { ...kime, progress: 'optional' } }, 'köhnə kartdan gəlir');
 sharedFails('screen-siz override tutulmalıdır', { [id0]: { ...kime, screen: undefined } }, 'screen yoxdur');

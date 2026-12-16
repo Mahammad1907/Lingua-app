@@ -2,7 +2,16 @@
 // map docs/ekran-v2/is/map/out/u1_d4.json). The lesson file stays as it is (owner, 15 Dec 2026: “Orijinal dərs faylları
 // pilot müddətində dəyişməsin”); src/data/screens/index.ts swaps these in by id while the unit's switch is on.
 import { ex, other, pick } from '../unit1/build';
+import { lesson4 } from '../unit1/lesson4';
+import type { WriteTask } from '../designLessonTypes';
 import type { ScreenOverride } from './index';
+
+/** A V2 screen over an old card whose content stays word for word the same (only how it is drawn changes). */
+function sameContent(id: string, screen: WriteTask['screen'], extra: Partial<WriteTask>): ScreenOverride {
+  const old = lesson4.cards.find(c => c.id === id) as WriteTask & { review: Omit<WriteTask, 'id' | 'number' | 'type'> };
+  const { id: _id, number: _n, hintAssists: _h, review, ...rest } = old;
+  return { ...rest, ...extra, screen, review: { ...review, ...extra, screen } };
+}
 
 const fieldOf = (field: string, short: string, explain: ReturnType<typeof ex>, kind?: 'reply') => ({ field, ...other(short, explain, kind) });
 
@@ -83,4 +92,7 @@ export const unit1Screens: Record<string, ScreenOverride> = {
       ],
     },
   },
+  // W1 “Səsli mesaja yaz” — the neighbour's voice message in a chat; the answer is a typed message sent with ↑ (mockup
+  // v3/W1.html, frames W1_01–W1_12; W1_plan.md). Text, rule, hint and explanations are the old card's, word for word.
+  d4_c09: sameContent('d4_c09', 'W1.sesli', { chat: { partner: 'Qonşu', from: 'other', lines: [], reply: '😊' } }),
 };

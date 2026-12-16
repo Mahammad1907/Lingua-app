@@ -326,6 +326,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const rawAudio = task && (task.type === 'choice' || task.type === 'write' || task.type === 'voice' || task.type === 'drag' || task.type === 'profile') ? task.audio : undefined;
   const audio = rawAudio?.replace(/^(?:\{[A-Za-z:]+\}|[^\s:]*[əğıöüşçƏĞİÖÜŞÇ][^\s:]*):\s+/, '');
   const listeningTask = Boolean(audio && task?.type !== 'voice');
+  /** V2 W1 “Səsli mesaja yaz”: the voice message sits in the chat, the answer is sent with ↑ (no Yoxla). */
+  const w1 = task?.type === 'write' && task.screen === 'W1.sesli';
   const liveChatTask = Boolean(task && task.type === 'match' && task.mode === 'reply');
   const callTask = Boolean(task && task.type === 'choice' && audio && task.callKind);
   const liveWrongReact = useMemo(
@@ -694,7 +696,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   /** “Yenidən cəhd et” after a V2 first wrong: the board empties, the notes come back in a new order, Kömək stays shut. */
   const startPractice = () => {
     locked.current = false; setResult(null); setCollapsed(false); setPairs({}); setChoice(''); setNotice('');
-    setNarrowed(false); setPlaceShown(false); setMeaningShown(false); setHelpOpen(false); setExplainOpen(false); practice.start();
+    setNarrowed(false); setPlaceShown(false); setMeaningShown(false); setHelpOpen(false); setExplainOpen(false); setText(''); setChatPosted(false); practice.start();
   };
   const enqueue = (id: string) => { if (comesBack(id)) setQueue(q => q.includes(id) ? q : [...q, id]); };
   const meaningHint = Boolean(hintUsed && task?.hintAssists);
@@ -891,6 +893,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     Keyboard.dismiss();
     // V2 immediate practice: the same grader, nothing stored (no XP, mistake, word memory or retry queue).
     if (practice.stage === 1) {
+      // A text the checker cannot judge: the same “Yoxlanmadı” as a first try (nothing stored), the practice goes on.
+      if (graded.status === 'unknown') { setResult({ kind: 'unverified', message: lesson.notices.unknown }); return; }
       locked.current = true; practice.answered();
       if (graded.status !== 'correct') { const r = revealed(task); if (r.pairs) setPairs(r.pairs); if (r.choice) setChoice(r.choice); }
       setResult({ kind: 'single', graded, practice: true });
@@ -1112,7 +1116,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     // Section exams measure without help: no Kömək at all.
     // No Kömək on “Səhnəyə qoy” either (user, 9 Dec 2026): a hint would translate the sentence and give the places away.
     const helpButton = !lesson.exam && !lesson.skillCheck && !repeat && !result && !liveWrong && !practice.stage && !(task.type === 'voice' && task.situation && voiceRetry) && task.type !== 'match' && !(task.type === 'drag' && task.scene) && (steps.length > 0 || listeningTask) ? <Capsule tone="soft" small align="flex-end" icon="bulb" label="Kömək" onPress={() => setHelpOpen(true)} /> : null;
-    const helpUnderAudio = Boolean(audio && !voiceBubble && !repeat);
+    const helpUnderAudio = Boolean(audio && !voiceBubble && !repeat && !w1); // W1: Kömək is in the chat header
     // Speaking screens (25 Nov 2026): a utility row under the audio card — sample pill (Dərs 1–2) left, Kömək right.
     const voiceRow = task.type === 'voice' && !repeat;
     // Kömək sits beside the chip on every screen that has no other place for it (2 Dec 2026: one place, frees the bottom).
@@ -1144,7 +1148,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {/* Canlı söhbət / Zəng: hide SituationCard once ResultPanel is up so the chat/call fits 360×640. Dense LiveChat keeps the
           situation (context line only) on turn 1, so the learner always reads it; from turn 2 on the chat itself carries it. */}
       {/* V2 (Qərar 9, 16 Dec 2026): plain text under the chip — situation (slate), then what to do (bold ink); no title, no card. */}
-      {task.screen ? <View>{clean.map((l, i) => <Text key={i} style={[s.v2Line, i === clean.length - 1 && clean.length > 1 && s.v2Do]}>{l}</Text>)}</View>
+      {task.screen ? <View>{clean.map((l, i) => <Text key={i} style={[s.v2Line, i === clean.length - 1 && s.v2Do]}>{l}</Text>)}</View>
         : (liveChatTask && ((dense && liveTurn > 0) || Boolean(liveWrong) || Boolean(result))) || (callTask && Boolean(result)) || (task.type === 'voice' && Boolean(task.situation) && result?.kind === 'single') || (task.type === 'match' && ((task.mode !== 'order' && task.mode !== 'reply') || (tight && task.mode === 'order' && !task.gaps)) && !mascotTalks) ? null : mascotTalks ? <SayBubble who={partner!} text={instruction} /> : <SituationCard lines={task.type === 'match'
         ? [task.mode === 'order' ? (task.gaps ? 'Boşluğa toxun, sonra sözü seç.' : 'Balonlara toxun, söhbəti sıraya düz.')
           : task.mode === 'reply' ? (context || 'Hər suala uyğun cavabı seç.') : 'İfadəyə toxun, sonra mənasını seç.']
@@ -1170,7 +1174,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
           seconds={Math.round(audio.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.8)}
           transcript={callChecked && !textVisible ? <TapText text={audio} style={s.callTranscriptText} onWord={lookUp} /> : undefined} />;
       })() : null}
-      {audio && !voiceBubble && !repeat && !callTask ? <AudioPanel playing={playing} onPlay={() => speak(audio, 0.85, listeningTask)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, listeningTask); }}
+      {audio && !voiceBubble && !repeat && !callTask && !w1 ? <AudioPanel playing={playing} onPlay={() => speak(audio, 0.85, listeningTask)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, listeningTask); }}
         avatar={<Avatar who={task.heard?.who ?? quoteWho} size={48} />} sub={task.heard?.sub ?? listenChannel(task.prompt)}
         name={task.heard ? task.heard.name ?? (task.heard.who === 'other' ? 'Dostun' : `{${task.heard.who}}`) : quoteWho === 'other' ? 'Dostun' : `{${quoteWho}}`}
         seconds={Math.round(audio.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.8)} /> : null}
@@ -1224,7 +1228,13 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         onPlace={az => { const target = activeRow && !pairs[activeRow] ? activeRow : task.rows.find(r => !pairs[r.en])?.en; if (!target) return;
           setPairs(p => ({ ...p, [target]: az })); setNotice(''); setActiveRow(task.rows.find(r => r.en !== target && !pairs[r.en])?.en ?? ''); }} /> : null}
       {chat ? <ChatThread partner={chat.partner} from={chat.from} lines={chat.lines} onSay={say} onSayMine={sayN} onWord={lookUp} placeholder={tiles ? 'Sözlərə toxun…' : 'Sənin cavabın…'}
-        mine={text} mark={single ? markOf(single.status) : undefined} partial={single?.status === 'partial'} help={helpButton} sent={Boolean(result && result.kind !== 'unverified')} posted={chatPosted} reply={chat.reply}
+        // V2 W1.sesli: the voice message is the chat's first message; its words show only after the answer (W1_06).
+        note={w1 && audio ? <AudioPanel playing={playing} onPlay={() => speak(audio, 0.85, listeningTask)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, listeningTask); }}
+          // No avatar or name in the card: the chat header already shows who sent it (the row was cut off at 360–390 pt).
+          name={chat.partner} sub="Səsli mesaj" seconds={Math.round(audio.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.8)}
+          title={result && result.kind !== 'unverified' ? <TapText text={audio} style={s.audioLine} onWord={lookUp} /> : undefined} /> : undefined}
+        // A practice miss is not marked red: the grey panel shows an example instead.
+        mine={text} mark={single && !practiceShown ? markOf(single.status) : undefined} partial={single?.status === 'partial'} help={helpButton} sent={Boolean(result && result.kind !== 'unverified')} posted={chatPosted} reply={chat.reply}
         chips={tiles ? <PickedChips tiles={tiles} picked={picked} disabled={locked.current} placeholder="Sözlərə toxun…" onRemove={i => pickTiles(picked.filter(x => x !== i))}
           extra={emoji ? { label: emoji, onRemove: () => setEmoji('') } : undefined} /> : undefined}>
         {tiles ? <TileTray tiles={tiles} picked={picked} disabled={locked.current} onSay={sayN} onPick={i => pickTiles([...picked, i])}
@@ -1258,8 +1268,11 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         onChange={v => { setText(v.replace(/\D/g, '')); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'write' && letters ? <LetterBoard letters={letters} picked={picked} length={task.rule.answers[0]?.length ?? 4} disabled={locked.current}
         mark={single ? markOf(single.status) : undefined} onPick={i => pickLetters([...picked, i])} onRemove={i => pickLetters(picked.filter(x => x !== i))} /> : null}
-      {task.type === 'write' && !task.tiles && !task.keypad && !letters ? <Field onSubmit={() => { if (text.trim() && !(listeningTask && !heard && !textShown && !technical)) check(); }} value={text} onChange={v => { setText(v); setChatPosted(false); if (result?.kind === 'unverified') setResult(null); }}
-        onSend={chat ? () => { if (!text.trim() || locked.current) return; setChatPosted(true); Keyboard.dismiss(); setTimeout(() => { if (!locked.current) check(); }, 650); } : undefined} placeholder={listeningTask && !task.tiles ? 'Sözü bura yaz...' : task.placeholder} editable={!locked.current} state={fieldState(single?.status)} /> : null}
+      {task.type === 'write' && !task.tiles && !task.keypad && !letters ? <Field onSubmit={() => { if (text.trim() && !(listeningTask && !heard && !textShown && !technical)) check(); }} value={w1 && chatPosted ? '' : text} onChange={v => { setText(v); setChatPosted(false); if (result?.kind === 'unverified') setResult(null); }}
+        // ↑ stays grey until the recording was heard, as Yoxla does (keyboard “Göndər” included).
+        onSend={chat ? () => { if (!text.trim() || locked.current || (listeningTask && !heard && !textShown && !technical)) return; setChatPosted(true); Keyboard.dismiss(); setTimeout(() => { if (!locked.current) check(); }, 650); } : undefined}
+        sendDisabled={listeningTask && !heard && !textShown && !technical} placeholder={listeningTask && !task.tiles && !w1 ? 'Sözü bura yaz...' : task.placeholder} editable={!locked.current} state={w1 ? undefined : fieldState(single?.status)} /> : null}
+      {/* W1: a sent message leaves the box (it is in the chat, green / red there) — the box is empty and unmarked. */}
       {task.type === 'two' && task.thread ? (() => {
         // “İki mesajı özün yaz” as a chat timeline (25 Nov 2026).
         const th = task.thread, fields = task.fields, at = Math.min(twoEdit, fields.length);
@@ -1365,11 +1378,13 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       // Partial (approved mockup, 14 Dec 2026): done, one small slip. “Sabah…” only where it is true: a lesson task (not
       // voice — speaking tasks are not in the daily review) of a first run is registered as difficult, i.e. due tomorrow
       // (a replayed lesson keeps its existing review dates: registerItem never reschedules).
-      if (graded.status === 'partial') return <ResultPanel tone="partial" title="Fikrin aydındır!" short="Kiçik bir düzəliş edək." fix={graded.fix}
-        again={regularPart && !wasDone.current && task.type !== 'voice' && !carriedOf.has(task.id) ? 'Sabah bunu yenidən məşq edəcəyik.' : undefined}
+      if (graded.status === 'partial') return <ResultPanel tone="partial" title="Fikrin aydındır!" short={practiced ? PRACTICE_NOTE : 'Kiçik bir düzəliş edək.'} fix={graded.fix}
+        again={!practiced && regularPart && !wasDone.current && task.type !== 'voice' && !carriedOf.has(task.id) ? 'Sabah bunu yenidən məşq edəcəyik.' : undefined}
         onSay={t => speak(t.replace(/…/g, ''), 0.85, false, 'narrator')} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)} onContinue={next} />;
       // V2 practice miss (R1_10): grey “Doğru yer buradır” — now the answer and the full explanation are open.
-      if (practiced) return <ResultPanel tone="neutral" title="Doğru yer buradır" short={PRACTICE_NOTE} answers={answerLine(task, graded.explain?.answers)}
+      // W1 (writing): no board to show — an example to hear instead (“Belə yaza bilərsən” + NÜMUNƏ ▶, W1_08b).
+      if (practiced) return <ResultPanel tone="neutral" title={task.type === 'write' ? 'Belə yaza bilərsən' : 'Doğru yer buradır'} short={PRACTICE_NOTE} answers={answerLine(task, graded.explain?.answers)}
+        answersLabel={task.type === 'write' ? 'NÜMUNƏ' : undefined}
         meaning={task.type === 'drag' ? undefined : meaningOf(graded.explain?.answers)} onSay={t => speak(t.replace(/…/g, ''), 0.85, false, 'narrator')}
         onExplain={graded.explain ? () => setExplainOpen(true) : undefined} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)}
         onReport={() => setReportOpen(true)} onContinue={next} />;
@@ -1401,7 +1416,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
           incomplete. Neither may turn into “skipped” (İndi danışa bilmirəm), so the way out is “Davam et”. */}
       {task.type === 'voice' && task.situation && (voiceRetry || held.length) ? <Capsule tone="ghost" label="Davam et" onPress={voiceRetry ? next : leaveMissingPart} />
         : task.type === 'voice' && typing ? null
-        : task.type === 'voice' ? <Capsule tone="ghost" icon="micOff" label="İndi danışa bilmirəm" onPress={skipVoice} disabled={voiceBusy} /> : <MainButton label="Yoxla" disabled={empty || needsAudio} onPress={check} />}
+        : task.type === 'voice' ? <Capsule tone="ghost" icon="micOff" label="İndi danışa bilmirəm" onPress={skipVoice} disabled={voiceBusy} /> : w1 ? null : <MainButton label="Yoxla" disabled={empty || needsAudio} onPress={check} />}
       {needsAudio && !empty ? <Text style={[ds.small, { textAlign: 'center' }]}>Əvvəlcə səsi dinlə.</Text> : null}
     </View>;
   })();
@@ -1424,10 +1439,10 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     (attempt && useUserStore.getState().useHelp(attempt));
   };
   const firstWord = task && (task.type === 'write' || task.type === 'voice') && firstShown ? firstWordOf(task) : undefined;
-  const helpSample = task?.type === 'voice' && !task.repeat ? task.sample ?? task.rule.answers[0] : undefined;
+  const helpSample = task?.type === 'voice' && !task.repeat ? task.sample ?? task.rule.answers[0] : w1 && task?.type === 'write' ? task.rule.answers[0] : undefined;
   // Situasiya cavabı: Kömək ends with one right example per choice (accept / refuse), never a single “the” answer.
   const helpSamples = task?.type === 'voice' && task.situation ? task.situation.samples : helpSample ? [helpSample] : [];
-  const STEP_LABEL: Record<HelpStep, string> = { hint: '', first: 'İlk sözü göstər', options: 'Variantları azalt', place: 'Bir qeydi ver', meaning: 'Qeydlərin mənasını göstər', sample: task?.type === 'voice' && task.situation ? 'Cavab nümunələrini göstər' : 'Nümunəni dinlə və təkrarla' };
+  const STEP_LABEL: Record<HelpStep, string> = { hint: '', first: 'İlk sözü göstər', options: 'Variantları azalt', place: 'Bir qeydi ver', meaning: 'Qeydlərin mənasını göstər', sample: task?.type === 'voice' && task.situation ? 'Cavab nümunələrini göstər' : w1 ? 'Nümunəni göstər' : 'Nümunəni dinlə və təkrarla' };
   const strip = steps.length > 1 ? <View style={s.helpStrip} accessibilityLabel={`Kömək: ${steps.filter(opened).length} / ${steps.length}`}>
     {steps.map(st => <View key={st} style={[s.helpDash, opened(st) && s.helpDashOn]} />)}</View> : undefined;
   const help = task ? <Sheet visible={helpOpen} onClose={() => setHelpOpen(false)} title="Kömək" icon="bulb" right={strip}>
@@ -1444,7 +1459,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {helpSamples.map(x => <Pressable key={x} accessibilityRole="button" accessibilityLabel={`Nümunə: ${nameSlot(x)}. Dinlə`} onPress={() => speak(x.replace(/…/g, ''), 0.85, false, 'narrator')} style={({ pressed }) => [s.samplePill, { alignSelf: 'flex-start' }, pressed && { opacity: .8 }]}>
         <SoundIcon size={16} color={d.purple} /><Text style={s.sampleText} numberOfLines={2}>{nameSlot(x)}</Text>
       </Pressable>)}
-      <Text style={ds.body}>{task.type === 'voice' ? sampleNote(task) : ''}</Text>
+      <Text style={ds.body}>{task.type === 'voice' || task.type === 'write' ? sampleNote(task) : ''}</Text>
     </View> : null}
     {nextStep ? <Pressable accessibilityRole="button" accessibilityLabel={STEP_LABEL[nextStep]} onPress={() => openStep(nextStep)} style={({ pressed }) => [s.helpNext, pressed && { opacity: .8 }]}>
       <Text style={s.helpNextText}>{STEP_LABEL[nextStep]}</Text>
@@ -1452,7 +1467,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     {listeningTask ? <SheetOption icon="doc" label="Mətnlə davam et" note="Dinləmə yoxlanmamış qalacaq."
       onPress={() => { setHelpOpen(false); stopAudio(); setTextShown(true); setTextVisible(true); (attempt && useUserStore.getState().useHelp(attempt)); }} /> : null}
     {audio && !textShown ? <Text style={ds.small}>▶ Səsi yenidən dinləmək pulsuzdur.</Text> : null}
-    {sampleShown && helpSamples.length ? <MainButton label={typing ? 'Yazmağa qayıt' : 'Danışmağa qayıt'} onPress={() => setHelpOpen(false)} /> : null}
+    {sampleShown && helpSamples.length ? <MainButton label={typing || w1 ? 'Yazmağa qayıt' : 'Danışmağa qayıt'} onPress={() => setHelpOpen(false)} /> : null}
   </Sheet> : null;
 
   if (gloss) lastGloss.current = gloss; // the word stays while the panel slides down
