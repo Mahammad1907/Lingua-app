@@ -494,7 +494,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - ✅ Sahib qərar verdi (1b 2a 3b 4a 5a 6a, peşəkar yanaşma): `vizual/v3/QERARLAR.md`. Maketlərdə "Yoxlanmadı" düyməsi "Davam et" oldu. HD pozalar: `vizual/SEKIL_PROMPTLARI_2_HD.txt`.
 - Növbəti iş (yeni söhbət): `docs/ekran-v2/is/agilli/TAPSIRIQ_2_SAHIB_QERARLARI.md`.
 - ✅ **16 Dek — sahibin 6 detalı düzəldildi** (`vizual/v3/QERARLAR.md`, “Sahibin 6 detalı”): mikrofon yazarkən ikonla + dalğa halqaları (S1, S2, S3 eyni, `base.css` `.micrec`); S2 mətni “Tessaya qəhvə hazırlayırsan. ① Süd qatmazdan əvvəl onun zövqünü soruş.” (sahibin “Soruş, süd sevir?” variantı tərcümə olduğu üçün yox — istəsən dəyişərəm); S3 sıxlığı azaldı; R1-də qeyd üzü örtmür; səhv panelində əsas düymə hər ekranda “Yenidən cəhd et”, kiçik “Davam et” hər ekranda eyni. Bir Opus yoxlayıcı iki dəfə yoxladı. Telefonda yoxlanmayıb (maketdir). **Növbəti: pilotun kodlaşdırılması** — kodda dəyişəcəklər `QERARLAR.md` 1 və 6-da.
-- [ ] **Sual:** “Bir hissə qaldı!” panelinin əsas düyməsi “Yenidən danış” / “Yenidən yaz” qalsın (indiki kod), yoxsa o da “Yenidən cəhd et” olsun?
+- ✅ **Qərar 7 (16 Dek):** “Bir hissə qaldı!” panelinin əsas düyməsi “Qalanını de” / “Qalanını yaz” (maketlərdə edildi; kodda `DesignLesson.tsx:1285` pilotla dəyişəcək).
 
 ### 🆕 15 Dek — Ağıllı dərs sistemi (`docs/ekran-v2/AGILLI_DERS_SISTEMI.md`, kod dəyişməyib)
 - 31 sıra qaydası (ekran ritmi, şəkil, bacarıq, çətinlik) + 5 adaptiv qayda. Yeni CI yoxlaması `scripts/check-lesson-rhythm.cjs`: indiki 8 pozuntu qəbul olunub, **yeni pozuntu CI-ı qırmızı edir**.
