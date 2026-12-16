@@ -187,3 +187,20 @@ ul.k{padding-left:20px;margin:8px 0}ul.k li{margin:4px 0}
 .phone button.mbtn{font-size:20px;font-weight:700}
 /* "Qaydaya bax / Mənə başa sal" row of a result panel (LessonSheets.tsx pillRow: each pill in a flex:1 box, so a lone pill fills the row). */
 .phone .rppills{display:flex;gap:10px}.phone .rppills>*{flex:1;justify-content:center}
+
+/* ── Shared audio parts taken from the app code (audit 16 Dec 2026) ─────────────────────────────
+   .spd  = AudioBar speed pill (parts.tsx slowPill + slowPillSmall): the ONLY speed control in the app.
+           Text "1x" → "0.75x" → "0.5x" → "1.25x". No turtle, no "Yavaş" anywhere.
+   .gl   = GlowLine (GlowLine.tsx): idle thin lavender line; .on = centre swells with a purple→orange glow.
+           Never fills left to right, no bars.
+   .ipause = the 'pause' icon (Icons.tsx:15), shown instead of ▶ while a line plays. */
+.phone .spd{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:58px;padding:0 10px;border:0;border-radius:999px;background:#EDE9FE;color:#5B21B6;font-size:18px;font-weight:800;line-height:1;flex:none}
+.phone .spd.big{min-height:46px;min-width:76px;padding:0 16px}
+.phone .gl{position:relative;display:block;height:40px;flex:1;min-width:40px}
+.phone .gl::before{content:"";position:absolute;left:0;right:0;top:50%;height:1.2px;margin-top:-.6px;border-radius:2px;background:#C9C3E6}
+.phone .gl.on::before{height:auto;top:6px;bottom:6px;margin:0;border-radius:50%;background:linear-gradient(90deg,rgba(221,214,254,.6),#7C3AED 34%,#A855F7 50%,#F97316 62%,#8B5CF6 80%,rgba(221,214,254,.6));
+  -webkit-mask:radial-gradient(ellipse 38% 50% at 50% 50%,#000 0,#000 30%,transparent 100%),linear-gradient(#000,#000) center/100% 1.2px no-repeat;mask:radial-gradient(ellipse 38% 50% at 50% 50%,#000 0,#000 30%,transparent 100%),linear-gradient(#000,#000) center/100% 1.2px no-repeat;
+  filter:drop-shadow(0 0 5px rgba(196,181,253,.9));animation:glswell 1.1s ease-in-out infinite}
+.phone .gl.sm{height:28px}
+@keyframes glswell{0%,100%{transform:scaleY(.62)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.phone .gl.on::before{animation:none}}
