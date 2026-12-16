@@ -1100,7 +1100,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         {/* Listening tasks: Kömək sits beside the chip, so the picture gets the room (28 Nov 2026, user: picture too small). */}
         {helpButton && (helpUnderAudio || helpBelow) ? <View style={s.chipRow}><KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} /><Capsule tone="soft" small align="center" icon="bulb" label="Kömək" onPress={() => setHelpOpen(true)} /></View>
           : <KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} />}
-        <Text accessibilityRole="header" style={ds.title}>{accentTitle(callTask ? 'Zəng' : liveChatTask ? 'Canlı söhbət' : task.title)}</Text>
+        <Text accessibilityRole="header" style={ds.title}>{accentTitle(callTask ? 'Zəng' : liveChatTask ? 'Canlı söhbət' : sceneTitleWithoutPicture(task) ?? task.title)}</Text>
       </View>
       {/* Task line (25 Nov 2026): one crisp slate subtitle under the title on every task screen — no framed box. */}
       {/* Matching screens show only the instruction (user, 25 Nov 2026): the situation line adds nothing there. */}
@@ -1788,6 +1788,12 @@ const s = StyleSheet.create({
 // Qaydaya bax helpers.
 function ruleOfTaskTitle(id: string) { return getRule(id)?.title ?? ''; }
 function ruleCard(id: string) { return getRule(id)?.card; }
+
+/** “Səhnədə tap” whose picture file is not there yet (3D removed, 15 Dec 2026): the options show as a list, so the title
+ *  must not promise a scene. Returns to “Səhnədə tap” by itself once the picture is added to SCENE_IMAGES. */
+function sceneTitleWithoutPicture(task: DesignTask): string | undefined {
+  return task.type === 'choice' && task.title === 'Səhnədə tap' && task.spots && !task.drawn && !task.map && !sceneImage(task.scenes) ? 'Düzünü seç' : undefined;
+}
 
 /** The task picture. */
 function ScenePicture({ source, wide }: { source: NonNullable<ReturnType<typeof sceneImage>>; wide?: boolean }) {

@@ -23,6 +23,10 @@ Son yenilənmə: **15 dekabr 2026 (Tapşırıq 2 icrası: sıra xəritəsi, Tess
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 16 dekabr — Açıq qalan 4 səhv bağlandı
+- [ ] **Şəkilsiz “Səhnədə tap” (14 tapşırıq, U1 D6/D8, U2 D1b/D3a/D3b/D3c/D7a):** başlıq “Düzünü seç” görünür (şəkil gələndə özü “Səhnədə tap”a qayıdır). U2-nin 8 mətnində “Şəkildə … tap” yerinə “Həmin … seç” yazılıb. Variantlar siyahı kimi düz görünürmü?
+- [ ] **U2 Dərs 2 təkrarı (b2_d2_p1):** nömrələr artıq tamdır — “zero five zero, three two one, four five, six seven” və “zero five five, two one nine, zero three, eight eight”. Diktorun mövcud səsi çalır (yeni səs yazılmadı, 2 köhnə qısa səs tətbiqdən çıxdı).
+
 ### 🆕 15 dekabr — Tapşırıq 2 icrası (hesabat: `docs/ekran-v2/is/agilli/tapsiriq2/ICRA_HESABATI.md`)
 - [ ] **Sıra xəritəsi:** 4 dərsi açın: U2 D1, U3 D3a, U5 D3, U5 imtahanı. Tapşırıq nömrələri 1, 2, 3… ardıcıl getməlidir. Köçürülən tapşırıq düz yerdə olmalıdır (`src/data/lessonOrderMap.json`).
 - [ ] **Yarımçıq dərs:** dərsi yarıda bağlayın, yenidən açın. Dərs normal açılmalıdır, irəliləmə və XP itməməlidir.
@@ -481,7 +485,6 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - Apostrof səhvlərinin (`apostrophe` növü, qrammatikadan ayrıdır) təkrara və mükəmməl dərs bonusuna təsiri — ayrıca müzakirə.
 - Kömək səviyyəsi (`TaskRecord.help`, `TaskEvidence.help`: 0 yox, 1 ipucu, 2 ilk söz, 3 variant azaltma, 4 nümunə) indi yalnız saxlanılır — xal və təkrar müddətləri 3-cü mərhələdə.
 - Bacarıq halqasında partial hələ “köməklə” kimi yarım sayılır (`skillAnswers`) — 3-cü mərhələdə ayrıca qərar.
-- Cavabı açan ipucu (məzmun dəyişmədi): `u5d3_c24` — “here it is bir nəfəsdə…”, cavab “Here it is!” (`node scripts/check-help.cjs --report`).
 
 ## 3. Sənin qərarını gözləyənlər
 
@@ -497,7 +500,6 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - Qərar lazımdır (§5): gün bir oturuşdurmu; səviyyələr; 5 teq + 3 imtahan köçürməsi; U3 açılışları; `u4d5_c12` götürülməsin; Tessa U1–U3-də; imtahanlar dərslərdən asandır; Q3 (SQ3) təkrar cədvəlinə yazsın, ya yalnız məşq olsun.
 
 ### 🆕 15 Dek — 3D silindikdən sonra
-- **22 “Səhnədə tap” tapşırığının şəkli yoxdur.** Variantlar mətn siyahısı kimi göstərilir və cavab vermək olur. Amma tapşırıqların mətnində hələ də “Şəkildə … tap” yazılıb (`unit2/lesson7a.ts:222`, `lesson1b`, `lesson3a/b/c`, `unit1/lesson6/8`, `unit5/*`, `unit6/pools`). Mətni dəyişək, yoxsa 2D şəkilləri gözləyək?
 - **V2 maketləri:** `docs/ekran-v2/vizual/maketler_v2.html`. Qərar lazımdır:
   - B istiqaməti (səhnə + personaj) qəbul olunurmu?
   - Çatışmayan 3 şəkil: kurs səhəri, ziyafət otağı və Bili halları.
@@ -521,7 +523,6 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] **14 Dek · Ölçmə nəticəsi** (`docs/OLCME_ISTEHSAL.md`, `node scripts/measure-production.cjs --write`): köməksiz cavab 28%, spontan 0%. Növbəti addım (pedaqoji rəy, prioritet): 2) mərhələli kömək + 3 nəticəli qiymətləndirmə, 3) Missiya prototipi (Bölmə 6 kafe), 4) Situasiya cavabı, 5) Tərcüməçi ol, 6) bölmələrarası təkrar. Tapılan 7 tapşırıq (dinləmə 2, zəif variant 5) — düzəliş təsdiqini gözləyir.
 
 - [x] **13 Dek · Dərslərin keyfiyyəti — Codex yoxlaması (Bölmə 1–6):** hesabat `codex/ders-yoxlama`; Claude yoxladı, təsdiqlənən bəndlər düzəldildi (aşağıda telefonda yoxla).
-- [ ] **b2_d2_p1 telefon nömrəsi 6 rəqəmdir** (“zero five zero, one two three”) — tam nömrə üçün 2 sətir yenidən səsləndirilməlidir (Bölmə 2 səsləri tətbiqin içindədir). Səsləndirmə ilə birlikdə edilir.
 
 - [ ] **13 Dek · Situasiya cavabı maketi — ChatGPT ilə müzakirə:** Claude maketi `docs/previews/ekranlar/claude-situasiya-maket.html` (+ `.png`). ChatGPT-yə `CHATGPT_SITUASIYA_MUZAKIRE.md` mətnini yapışdır, PNG-ni əlavə et, cavabını Claude-a gətir → birləşmiş maket → təsdiq → kodu Codex yazır.
 
@@ -543,7 +544,6 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] Audio-Serial: ilk 4 hissə (~2–3 MB) tətbiqin içində qalsın? (7 Dek “tətbiq böyüməsin” qaydasına görə məsləhət: yox, hamısı yüklənsin)
 - [ ] Heç yerdə işlənməyən Expo şablon şəkilləri (`assets/images/react-logo*`, `expo-*`, `tabIcons/`, `home/approved_*`, `vocab/nice_to_meet_you.png`) silinsin?
 - [ ] Maskotun ağız şəkilləri — Gemini üçün prompt yazım?
-- [ ] B1 imtahan №14 “Söhbəti sırala”da 4 danışan var (G, B, F, other) — iki nəfərlik söhbət qaydası ilə uyğun deyil; düzəldilsin?
 - [ ] B1 D8 “İki mesaj yaz” hələ sığmasa: söhbət ekranında şəkil qalsın, yoxsa §5.3 qaydası (söhbətdə şəkil yoxdur) tətbiq olunsun?
 
 
@@ -563,6 +563,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ---
 
 ## 5. Bitənlər (son)
+
+- **16 Dek:** 4 açıq səhv bağlandı: şəkilsiz “Səhnədə tap” mətni və başlığı, b2_d2_p1 tam nömrə (mövcud səslə); B1 imtahan №14 (artıq 2 danışan) və u5d3_c24 ipucu (artıq cavabı demir) əvvəlcədən düzəlmişdi — siyahıdan silindi.
 
 - [x] **15 dekabr.** Tapşırıq 2 icrası. Hesabat: `docs/ekran-v2/is/agilli/tapsiriq2/ICRA_HESABATI.md`.
   - Sıra xəritəsi işə salındı: must pozuntusu 8 → 0, xəbərdarlıq 136 → 128.

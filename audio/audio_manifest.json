@@ -17873,21 +17873,13 @@
    ]
   },
   {
-   "id": "narrator_c752e77bc9",
-   "role": "narrator",
-   "text": "It's zero five five, two four six.",
-   "say": "It's zero five five, two four six.",
-   "sources": [
-    "a1_en_b2_d2_2/b2_d2_p1/review"
-   ]
-  },
-  {
    "id": "narrator_8084161ba9",
    "role": "narrator",
    "text": "It's zero five five, two one nine, zero three, eight eight.",
    "say": "It's zero five five, two one nine, zero three, eight eight.",
    "sources": [
-    "a1_en_b2_d2/u2d2_c06"
+    "a1_en_b2_d2/u2d2_c06",
+    "a1_en_b2_d2_2/b2_d2_p1/review"
    ]
   },
   {
@@ -17900,15 +17892,6 @@
    ]
   },
   {
-   "id": "narrator_de7495fba5",
-   "role": "narrator",
-   "text": "It's zero five zero, one two three.",
-   "say": "It's zero five zero, one two three.",
-   "sources": [
-    "a1_en_b2_d2_2/b2_d2_p1"
-   ]
-  },
-  {
    "id": "narrator_8ecb9238a3",
    "role": "narrator",
    "text": "It's zero five zero, three two one, four five, six seven.",
@@ -17918,7 +17901,7 @@
     "a1_en_b2_d2/u2d2_c06",
     "a1_en_b2_d2/u2d2_c06/review",
     "a1_en_b2_d2/vocabulary",
-    "a1_en_b2_d7b/u2d7b_c11"
+    "a1_en_b2_d2_2/b2_d2_p1"
    ]
   },
   {
