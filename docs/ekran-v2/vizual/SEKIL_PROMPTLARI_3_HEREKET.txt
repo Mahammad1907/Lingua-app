@@ -1,0 +1,40 @@
+IMPORTANT: Generate ALL 18 images below, one after another, each as a SEPARATE image, in this order (Prompt 1 … Prompt 18). Do not ask me questions, do not stop after the first image — continue until all 18 are done. If you must stop because of a limit, tell me the number of the last finished image so I can write "continue".
+
+Attach: the canon references (Ilora, Lamir, Tessa sheets, the 4 helper characters sheet) AND the HD waist-up "neutral" images you already made for each of them (HD pack, Prompts 1, 5, 9 and the helper grid). Those neutral images are the BASE for everything here.
+
+You are drawing ACTION POSES for BilTalk, an English-learning app for adults. In the app these images are swapped with the neutral image of the same character with a soft cross-fade, so the change must look like the SAME drawing moving, not a new drawing.
+
+Rules for EVERY image:
+- Start from the attached neutral image of that character. Keep the head size, head position, shoulders, torso, hair, clothes, colours, line weight and shading EXACTLY as in that image. Change ONLY what the prompt names (usually one arm, sometimes the head or the face). If the prompt does not mention a body part, it must not move.
+- Same canvas, same framing, same scale as the neutral image: tall portrait 2:3, waist up, centered, facing the viewer, the head in the upper third, the same empty space above the head. The waistline is cut at the same height.
+- Natural anatomy: correct arm length, elbow and wrist in believable places, a relaxed hand with five fingers, no stiff or doll-like arm. The moved arm must stay fully inside the canvas.
+- Calm adult body language. Small, real-life gestures, not theatrical.
+- Transparent background. NO text, letters, numbers, logos, flags or speech bubbles. NO watermark. Light from the upper left, same as the neutral image.
+- EMPTY HANDS unless the prompt names an object: in the "holding" poses the hand is empty and shaped to hold something, because the app places the object on top as a separate image. Do not draw any object in those hands.
+
+--- HOLDING POSES (the app adds the object) ---
+"Palm-up hold" = the right forearm is raised in front of the body, elbow bent near the waist, the open hand palm-up and flat at chest height, a little to the side of the body, fingers together and slightly curved, as if carrying a small plate or a cup on a saucer. Nothing covers the face or the chest logo.
+"Grip hold" = the right forearm is raised, elbow bent, the hand at chest height a little to the side of the body, closed loosely as if holding an upright thin object (a pen, a phone, an umbrella handle): thumb in front, a clear small gap inside the fist, knuckles toward the viewer.
+
+Prompt 1. ILORA (silver-lavender bob, purple star hair clip, purple t-shirt with a white star), palm-up hold, looking at the viewer, friendly, mouth closed. The left arm stays relaxed as in the neutral image.
+Prompt 2. ILORA, EXACTLY the same as Prompt 1 — only the mouth is half open mid-word.
+Prompt 3. ILORA, grip hold, looking at the viewer, friendly, mouth closed.
+Prompt 4. TESSA (big dark curly hair, small orange star clip, purple-and-white varsity jacket, white top), palm-up hold, looking at the viewer, friendly, mouth closed.
+Prompt 5. TESSA, EXACTLY the same as Prompt 4 — only the mouth is half open mid-word.
+Prompt 6. TESSA, grip hold, looking at the viewer, mouth half open mid-word.
+Prompt 7. LAMIR (brown quiff, orange hoodie with white drawstrings, purple t-shirt under it), grip hold, looking at the viewer, friendly, mouth closed.
+Prompt 8. The woman in her 50s with a low bun and teal blouse, palm-up hold, looking at the viewer, mouth half open mid-word.
+Prompt 9. The woman in her 40s with glasses and mustard cardigan, grip hold, looking at the viewer, mouth half open mid-word.
+Prompt 10. The woman in her 40s with glasses and mustard cardigan, palm-up hold, looking at the viewer, mouth half open mid-word.
+
+--- SITUATION POSES ---
+Prompt 11. TESSA pointing: the right arm is extended forward and down toward the lower left corner of the canvas, index finger pointing at something low in front of her (as if at an object on a table that is not drawn), the hand ends above the bottom edge. Eyes look at the viewer, eyebrows slightly raised in a question, mouth half open mid-word.
+Prompt 12. ILORA, someone stepped on her foot: a small wince — one eye slightly narrowed, eyebrows pulled together, mouth in a small "ooh" — the head tilted slightly down, both shoulders raised a little, the right hand lifted to chest height with the open palm toward the viewer in a small "ow" gesture. A mild reaction, not crying, not angry.
+Prompt 13. ILORA, EXACTLY the same framing as her neutral image — a kind, relieved small smile, the right hand raised at chest height with the open palm toward the viewer in a light "it's fine" wave. (This follows Prompt 12 in the app.)
+Prompt 14. ILORA searching her pockets: both hands patting the sides of her waist at the bottom edge of the canvas, elbows out a little, the head turned slightly down to her right, eyes looking down toward her right hand, eyebrows a little worried, mouth closed.
+Prompt 15. The cafe worker man with beard and green apron, apologising: the right hand raised to shoulder height, open palm toward the viewer, the head slightly bowed, eyebrows raised in the middle, a small embarrassed closed-mouth smile.
+Prompt 16. The young man with curly red-brown hair and denim jacket seen FROM BEHIND: same scale and framing as his neutral image, waist up, centered, his back and the back of his head to the viewer, arms relaxed, the head turned very slightly to his right so that a small part of the cheek and ear is visible. Same hair, same denim jacket (plain back, no print).
+
+--- NEW PEOPLE (same style, same waist-up framing and scale as the helpers) ---
+Prompt 17. A 2×2 grid, same scale, waist up, transparent background, no labels. A GRANDMOTHER about 70: short soft grey hair, round glasses on a chain, a warm plum cardigan over a cream blouse, kind face with gentle wrinkles, not a caricature. (1) neutral friendly, mouth closed, arms relaxed; (2) EXACTLY the same — only the mouth half open mid-word; (3) warm smile; (4) palm-up hold with the right hand (empty hand, as described above), warm smile.
+Prompt 18. A 2×1 row, same scale, transparent background, no labels. (1) A GRANDFATHER about 72, waist up: thin grey hair, a short grey moustache, a dark green knitted vest over a light blue shirt, calm friendly face, mouth closed, arms relaxed. (2) A BOY about 6, drawn at a child's real size next to an adult — the canvas shows him from the knees up, standing, a little shy smile, short dark hair, a yellow t-shirt and blue shorts, arms at his sides.
