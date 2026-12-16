@@ -11,10 +11,10 @@ Sahib: “Eyni anda rol kartı, emojilər, növbə göstəricisi, səs balonu, s
 
 - **Bir kart (3 kart birləşdi):** ad nişanı (“Kursdan tanış”), rol kartı (“Əhvalın: 😊”, “Dərsə tələsirsən ⏰”) və “MİNİ DİALOQ” kartı indi səhnənin sağında bir kartdır: ad · situasiya cümləsi (yalnız ilk sətirdən əvvəl, kadr 1) · incə xətt · halın və səbəbin. 2-ci növbədə ⏰ sətri narıncı yanır. Sonda (kadr 7) və nəticədə kartda yalnız ad qalır. Rejimlərdə də eyni kart: Lamir + tapşırıq sətirləri (18, 19), Tessa + fakt ikonları (20), Katib (forma vərəqi altında, 21).
 - **Silindi:** “MİNİ DİALOQ” başlığı (çip “DANIŞ · DİALOQ” deyir); bütün status nişanları (“indi danışacaq”, “danışır”, “səni dinləyir”, “səni gözləyir”, “yavaş deyir”, “tez danışır”, “sağollaşır”, “söhbət bitdi”) — bunu balon, zolaq, panel və ya nəticə artıq deyir, tanış danışanda yumşaq işıq qalır; “🎙 Sən” nişanı; zolaqdakı ⏰ düyünü (zolaq indi yalnız kimin növbəsidir: o → sən | sən → o); paneldə təkrar ⏰ (“Dərsə tələsirsən ⏰ — sənin növbən” → “Basılı saxla və danış”, “Rol kartına bax ⏰” → “Rol kartına bax”); “Növbə 2/2 · bitdi” → “Növbə 2/2”. “Növbə x/2” yalnız paneldə, bir dəfə.
-- **Balon yalnız danışan olanda:** tanış danışır → onun balonu; sən danışırsan → yalnız sənin “Danışırsan…” balonun. Boş “Sənin növbən” balonları (kadr 6, 18) və sənin keçmiş sətirlərin (“▶ Sən 0:03”, “You too!”, “Hello!”, “Sorry?”, budaqdakı cavab) səhnədə qalmır; nişanlar (“yoxlanmadı · davam edir”, ✓/○, “Bir də de”) qalır. **İstisna (sahib baxsın):** 1-ci növbədə danışan yoxdursa tanışın sətri ▶/🐢 balonunda qalır (kadr 9, 10, 21, interaktiv): mətn bağlıdır, sətri yenidən və yavaş dinləməyin yeri budur. Sonda açılan mətn (kadr 7) dəyişmədi.
+- **Balon yalnız danışan olanda:** tanış danışır → onun balonu; sən danışırsan → yalnız sənin “Danışırsan…” balonun. Boş “Sənin növbən” balonları (kadr 6, 18) və sənin keçmiş sətirlərin (“▶ Sən 0:03”, “You too!”, “Hello!”, “Sorry?”, budaqdakı cavab) səhnədə qalmır; nişanlar (“yoxlanmadı · davam edir”, “Bir də de”) qalır. ✓/○ (kadr 10, interaktiv) səhnədə deyil, aşağıdakı paneldə bir sətirdir: “✓ xoş söz · ○ halını da de” — tanışın balonunun altında onun sətrinə aid nişan kimi oxunurdu və paneldəki “Halını da de” ilə təkrarlanırdı (yoxlama, 16 Dek 2026). **İstisna (sahib baxsın):** 1-ci növbədə danışan yoxdursa tanışın sətri ▶/🐢 balonunda qalır (kadr 9, 10, 21, interaktiv): mətn bağlıdır, sətri yenidən və yavaş dinləməyin yeri budur. Sonda açılan mətn (kadr 7) dəyişmədi.
 - **Səhnə kiçilmədi:** ad nişanı başın üstündən getdi, tanış 62 px yuxarı qalxdı. Klaviatura kadrında (9) çip sətri gizlənir (Kömək sahənin yanındakı lampadır, S1_04 kimi), səhnə 164 → 212 px.
 - **Səs yazılanda:** S3-ün öz görünüşü (orb böyüyür, kölgə, öz halqaları) silindi, ortaq `.micrec` (base.css): mikrofon bənövşəyi qalır, ikonu görünür, ətrafında dalğa halqaları (kadr 3, interaktiv).
-- **Səhv paneli (qərar 6):** kadr 14 və interaktiv — əsas “Yenidən cəhd et”, kiçik “Davam et”. Kadr 14-də “Qaydaya bax” çıxarıldı: lesson4-də explain kartı yoxdur, d4_c12-nin qaydası yoxdur (`rules.ts` `ruleOfTask`), kod onu göstərməz. “Davam et” “Mənə başa sal”-ın yanındadır: ayrıca sətir 360×640-a sığmır (səhnə ≥150 px).
+- **Səhv paneli (qərar 6):** kadr 14 və interaktiv — əsas “Yenidən cəhd et”, kiçik “Davam et”. Kadr 14-də “Qaydaya bax” çıxarıldı: lesson4-də explain kartı yoxdur, d4_c12-nin qaydası yoxdur (`rules.ts` `ruleOfTask`), kod onu göstərməz. “Davam et” bütün ekranlardakı kimi öz sətrindədir (ortaq `.rpacts` / `.rpsmall`, əsas düymə `.rpmain red`, base.css; kod: `LessonSheets.tsx` ResultPanel — “Mənə başa sal” sətri → kiçik düymələr sətri → əsas düymə). Səhnə artıq 150 px-dədir, ona görə yalnız bu paneldə aralıqlar sıxdır: 8 px (kodda 12), alt boşluq 18 px (kodun minimumu), fərq kartının daxili boşluğu 10 px — **təxmini**, koddan deyil. Digər nəticə panellərinin əsas düyməsi də `.rpmain` ölçüsündədir (60 px, 20 px qalın), öz rəngi ilə.
 
 Bu bölmə aşağıda (a) cədvəlinin “Status”, “İki tərəf”, “Növbələr” sətirlərini, (b)-dəki rol kartı və situasiya sətrini, (c)-nin 3-cü (“orb böyüyür”) və 6-cı (“Sənin növbən” balonu) addımlarını əvəz edir. Yoxlama: 22 kadr OK, animasiya keçidi OK; interaktiv kadr Playwright ilə sınandı (səsli “yoxlanmadı” yolu, yazılı yol, səhv paneli), JS xətası yoxdur. Telefonda yoxlanmayıb.
 
@@ -33,7 +33,7 @@ Bu bölmə aşağıda (a) cədvəlinin “Status”, “İki tərəf”, “Növ
 | Növbələr | Aşağıda **növbə zolağı** var: o → sən ǀ ⏰ → sən → o. Hər düyündə nişan: ✓ = düz, boz = yoxlanmadı, sarı halqa = indi. Əvvəlki növbələr yalnız zolaqda qalır. | Çat sıraları yoxdur. “Növbə 1/2, 2/2” zolaqda təbii görünür. |
 | Status | Tanışın ad nişanında görünür: danışır, səni dinləyir, səni gözləyir, yavaş deyir, sağollaşır, söhbət bitdi. Danışanda səhnədə yumşaq sarı işıq yanır. | Danışma, dinləmə və gözləmə ayrılır |
 | Ad | “Kursdan tanış” | Adlar artıq deyilib, “Yeni tanış” situasiyaya zidd idi. Öyrədilmiş ad datada yoxdur (strangerF), uydurmadım. |
-| Mikrofon | **Növbə paneli** (S3-ün özünə məxsus): üstdə növbə zolağı, altda bir sətir — kiçik “Yaz” ikonu (44) · “Sənin növbən / Basılı saxla və danış” + “Növbə 1/2” · kiçik mikrofon (60). Növbə səndə olanda panel bənövşəyi çərçivə ilə “yanır”. Kömək yuxarıda, çipin sağında. | S1-dən fərqlənmək üçün (cilalama raundu): S1-in böyük mərkəzi orbu və Yaz · orb · Kömək sırası S3-də yoxdur |
+| Mikrofon | **Növbə paneli** (S3-ün özünə məxsus): üstdə növbə zolağı, altda bir sətir — kiçik “Yaz” ikonu (44) · ipucu (“Əvvəl dinlə”, “Basılı saxla və danış”, “Rol kartına bax”…) + “Növbə 1/2” · kiçik mikrofon (60). Növbənin kimdə olduğunu zolaq və bu sətir deyir; səhnədə boş “Sənin növbən” balonu yoxdur. Növbə səndə olanda panel bənövşəyi çərçivə ilə “yanır”. Kömək yuxarıda, çipin sağında. | S1-dən fərqlənmək üçün (cilalama raundu): S1-in böyük mərkəzi orbu və Yaz · orb · Kömək sırası S3-də yoxdur |
 | Çip | Ortaq çip “DANIŞ · DİALOQ” solda, Kömək sağda (ortaq yerləşmə). Yekun panel açılanda çip sətri gizlənir ki, tanış səhnədə qalsın (kodda oxşar: `DesignLesson.tsx:1109` panel açılanda SituationCard gizlənir). | Ortaq dil |
 | İki tərəf | Səhnə “iki çəkiliş”dir: solda tanış (adı və statusu başının üstündə), sağda yarımşəffaf “söhbət tərəfi” — rol kartı, nitq balonları və aşağıda “🎙 Sən” nişanı; sənin balonların oradan çıxır. | Söhbətin iki tərəfi bir baxışda görünür |
 | Nəticə | Dialoqun ortasında heç bir tam panel yoxdur. Yekun panel yalnız sonda, bir dəfə açılır, tanış da üstdə qalır. | Bir tapşırıq = bir nəticə |
@@ -61,14 +61,14 @@ Mənbələr: `BUTUN_640_TAPSIRIQ_XERITESI.csv` sətir 37 və `src/data/unit1/les
 3. Sən danışırsan: orb böyüyür, nəbz vurur, səhnədə “Danışırsan…” balonu çıxır.
 4. Səs yoxlanmır. Panel açılmır: balonun altında kiçik “yoxlanmadı · davam edir” nişanı çıxır. Söhbət **kanonik yolla** gedir: ⏰ yanır, 2-ci növbə başlayır. Zolaqda 1-ci növbə boz qalır.
 5. “Başa düşmədim”: Expo Go səsli “Sorry?” sözünü tanıya bilmir. Ona görə balonda 🐢 düyməsi var (pulsuz yardım, mexanika §2.2). Tanış sətri 0.75 sürətlə təkrarlayır, heç nə yazılmır.
-6. İkinci növbə: səhnədə kəsik xətli “Sənin növbən” balonu.
+6. İkinci növbə: səhnədə balon yoxdur (danışan yoxdur); növbənin səndə olduğunu zolaq və aşağıdakı panel deyir (“Basılı saxla və danış”).
 7. Bağlanış: tanış “Bye!” deyib əl yelləyir (bun_talk). Tanışın sətirləri açılır, sənin səsin səs olaraq qalır.
 8. Yekun “Yoxlanmadı”, sonda bir dəfə. Mətn və düymə koddan götürülüb (ortaq qərar 1):
    - mətn: “Səsin yazıldı, amma bu cihazda yoxlanmadı. Yenidən danışa və ya yoxlanmadan davam edə bilərsən.” (`DesignLesson.tsx:984`)
    - düymə: “Yoxlanmadı ilə davam et” (`:1279`)
    - Özünü dinlə: hər növbədə “▶ Sən” və “▶ Nümunə”.
 
-**Yazaraq cavab və nəticələr:** kadr 9 klaviatura, 10 “halını da de” (✓/○ nişanı, panel yox), 11 “Bir də de · bu, məşqdir” (boz nişan, panel yox), 12 Əla, 13 Düzgündür + Köməklə, 14 Bir daha baxaq.
+**Yazaraq cavab və nəticələr:** kadr 9 klaviatura, 10 “halını da de” (✓/○ nişanı aşağıdakı paneldə, bir sətirdə; tam panel yox), 11 “Bir də de · bu, məşqdir” (boz nişan, panel yox), 12 Əla, 13 Düzgündür + Köməklə, 14 Bir daha baxaq.
 
 **Yalnız səs tanıma olanda (dev build / proxy, Expo Go-da yoxdur):** kadr 15 “Belə eşitdim” təsdiqi, 16 “And you?” budağı → “OK, thanks!”, 17 səsli “Sorry?”.
 
@@ -168,7 +168,7 @@ Bu gün kod belə işləyir: `KeyboardAvoidingView` + scroll (`DesignLesson.tsx:
 | Ekran | Görünüş | Təklif |
 |---|---|---|
 | S1 | Yaz · böyük orb · Kömək, başlıq “Basılı saxla və danış” | **ortaq standart** |
-| S3 | növbə paneli: zolaq + “Sənin növbən” sətri + 60 px mikrofon, Yaz kiçik ikon, Kömək yuxarıda | yalnız S3 (HoldToTalk məntiqi eynidir: basılı saxla, burax, yoxlanmadı yolu) |
+| S3 | növbə paneli: zolaq + bir ipucu sətri (“Basılı saxla və danış” + “Növbə 1/2”) + 60 px mikrofon, Yaz kiçik ikon, Kömək yuxarıda; boş “Sənin növbən” balonu yoxdur | yalnız S3 (HoldToTalk məntiqi eynidir: basılı saxla, burax, yoxlanmadı yolu) |
 | S2 | nitq balonunun içində 56 px orb | yalnız S2 |
 
 ### Toqquşmalar
