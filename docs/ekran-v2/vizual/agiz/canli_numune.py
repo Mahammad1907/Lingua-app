@@ -5,12 +5,13 @@ v2 uses the real ChatGPT mouth and blink images (layers cut by kes_qatlar.py) an
     shapes switch on a frame with no cross-fade (a cross-fade of two different mouths showed a "double mouth");
     İlora's f/v image (06) was redrawn in the same thin-line style (ChatGPT, 16 Dec 2026);
   - blink: the real closed-eyes layer, at random 2.5–5 s gaps (fixed seed, so every render is the same),
-    about one in four is a double blink; closing 50 ms, closed 40 ms, opening 70 ms;
+    about one in four is a double blink; the eyes are swapped to closed for 100 ms (3 frames), never faded;
   - breathing: body scaleY 1.000 → 1.010, anchored at the bottom, 3.6 s cycle;
   - idle sway: whole figure rotates ±0.6° around the waist, 7 s cycle;
   - head while speaking: the head layer (cut above the neck, soft edge) tilts up to ±1° and nods up to 3 px with the voice;
-  - neutral → smile: 180 ms cross-fade with a small anticipation; the brows rise 3 px with it;
-    at the end the smile settles back to the calm closed smile (250 ms), and a blink always falls inside the smile.
+  - neutral → smile: a mouth swap on the unchanged head (1 frame slightly open, then the smile layer cut from
+    04-smile), small anticipation, brows rise 1 → 2 → 3 px; at the end 2 frames slightly open, then the calm
+    closed smile, brows settle; a blink always falls inside the smile. Nothing in the video is cross-faded.
 The background is a separate still layer: only the figure breathes and sways (measured: background pixels do not move).
 Head tilt stays at ±1° (not Gemini's ±2°): the head layer is cut from one flat image, more turns would show the seam.
 Usage: python3 docs/ekran-v2/vizual/agiz/kes_qatlar.py && python3 docs/ekran-v2/vizual/agiz/canli_numune.py
@@ -31,58 +32,45 @@ FPS, DUR, W, H = 30, 10.0, 720, 1080
 LINES = [(1.4, 'girl_66a9dd8c11', 'Hello! How are you?'), (4.1, 'girl_589f935fbe', "I'm fine, thanks. And you?")]
 SMILE_AT = 6.9
 SMILE_END = 9.2                                 # back to the calm closed smile
-SMILE_SHIFT = (1, -3)                           # where the eyes/brows sit in 04-smile relative to 01-neutral (measured)
 BROWS = (360, 280, 710, 345)                    # brow area in 01-neutral
 
 neutral = Image.open(f'{HD}/01-Ilora-neutral.png').convert('RGBA')
-smile = Image.open(f'{HD}/04-Ilora-smile.png').convert('RGBA')
 bg = Image.open(f'{HD}/15-Apartment.png').convert('RGB').resize((W, H), Image.LANCZOS)
 IW, IH = neutral.size
 NECK_Y = 640
 meta = json.load(open(f'{LAY}/qatlar.json'))['Ilora']
 MOUTHS = {s: Image.open(f'{LAY}/Ilora/{s}.png') for s in 'BAEOF'}
+SMILE = Image.open(f'{LAY}/Ilora/smile.png')                     # 04-smile's mouth, lined up on the nose (kes_qatlar.py)
+SXY = (meta['smile']['x'], meta['smile']['y'])
 BLINK = Image.open(f'{LAY}/Ilora/blink.png')
 MXY = (meta['mouth']['x'], meta['mouth']['y'])
 BXY = (meta['blink']['x'], meta['blink']['y'])
-MW, MH = MOUTHS['B'].size
 
 
-def faded(img, a):
-    if a >= 1:
-        return img
-    p = img.copy(); p.putalpha(img.getchannel('A').point(lambda v: int(v * a))); return p
-
-
-def with_mouth(base, prev, cur, mix):
-    """cur fully, or a cross-fade from prev (mix = share of cur) on the first frame of a change."""
+def with_mouth(base, shape):
     img = base.copy()
-    if prev != 'X' and mix < 1:
-        img.alpha_composite(MOUTHS[prev], MXY)
-    if cur != 'X':
-        img.alpha_composite(faded(MOUTHS[cur], mix if prev != 'X' else 1), MXY)
-    elif prev != 'X' and mix < 1:
-        img.alpha_composite(faded(base.crop((MXY[0], MXY[1], MXY[0] + MW, MXY[1] + MH)), mix), MXY)
+    if shape != 'X':
+        img.alpha_composite(MOUTHS[shape], MXY)
     return img
 
 
-# brows layer from the smile image: dark brow pixels lifted 3 px over a skin-coloured cover
-sx, sy = SMILE_SHIFT
-bb = (BROWS[0] + sx, BROWS[1] + sy, BROWS[2] + sx, BROWS[3] + sy)
-sm = np.array(smile.crop(bb)).astype(float)
-dark = (sm[..., :3].sum(-1) < 330) & (sm[..., 3] > 0)
+# brows: the neutral brows lifted 1 → 2 → 3 px (moved, never faded) over a skin-coloured cover
+bb = BROWS
+nb = np.array(neutral.crop(bb)).astype(float)
+dark = (nb[..., :3].sum(-1) < 330) & (nb[..., 3] > 0)
 brow_alpha = Image.fromarray((dark * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.2))
-brow = smile.crop(bb); brow.putalpha(brow_alpha)
-skin = tuple(int(v) for v in np.median(sm[~dark][:, :3], axis=0))
+brow = neutral.crop(bb); brow.putalpha(brow_alpha)
+skin = tuple(int(v) for v in np.median(nb[~dark][:, :3], axis=0))
 cover = Image.new('RGBA', brow.size, skin + (255,))
 cover.putalpha(brow_alpha.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(2)))
 
 
-def lift_brows(img, a):
-    if a <= 0:
+def lift_brows(img, px):
+    if px <= 0:
         return img
     img = img.copy()
-    img.alpha_composite(faded(cover, a), bb[:2])
-    img.alpha_composite(brow, (bb[0], bb[1] - round(3 * a)))
+    img.alpha_composite(cover, bb[:2])
+    img.alpha_composite(brow, (bb[0], bb[1] - px))
     return img
 
 
@@ -94,18 +82,32 @@ while t < DUR:
     if rnd.random() < .25: blinks.append(t + .28)
     t += rnd.uniform(2.5, 5.0)
 if not any(SMILE_AT + .5 < b < SMILE_END - .3 for b in blinks):   # a held smile without a blink looks frozen
-    blinks.append(round((SMILE_AT + SMILE_END) / 2 + .4, 2))
+    b = round((SMILE_AT + SMILE_END) / 2 + .4, 2); blinks += [b, b + .28]   # double: the demo keeps one
 blinks.sort()
+kept = []                                       # at least 1.5 s between blinks (a double blink counts as one)
+for b in blinks:
+    if not kept or b - kept[-1] >= 1.5 or (b - kept[-1] < .3 and (len(kept) < 2 or kept[-1] - kept[-2] >= .3)):
+        kept.append(b)
+blinks = kept
 
 
-def lid(t):
-    v = 0.0
-    for b in blinks:
-        d = t - b
-        if 0 <= d < .05: v = max(v, d / .05)
-        elif .05 <= d < .09: v = 1.0
-        elif .09 <= d < .16: v = max(v, 1 - (d - .09) / .07)
-    return v
+def lid(f):
+    """1 = closed for 3 frames (100 ms), else 0 — swapped, never faded (a faded lid showed pale pupils)."""
+    return 1 if any(0 <= f - round(b * FPS) < 3 for b in blinks) else 0
+
+
+# smile as a mouth swap on the unchanged neutral head: in = 1 frame slightly open, then smile;
+# out = 2 frames slightly open, then the closed calm mouth; brows rise / settle one pixel per frame
+F_IN, F_OUT = round(SMILE_AT * FPS), round(SMILE_END * FPS)
+
+
+def smile_state(f):
+    """(mouth override or None, brow lift in px)."""
+    if F_IN <= f < F_OUT:
+        return ('B' if f == F_IN else 'S'), min(3, f - F_IN + 1)
+    if F_OUT <= f < F_OUT + 2:
+        return 'B', 2 - (f - F_OUT)
+    return None, 0
 
 
 # audio track and mouth / head timelines
@@ -151,16 +153,14 @@ S = 0.66
 FW, FH = int(IW * S), int(IH * S)
 for f in range(N):
     t = f / FPS
-    k = min(1, max(0, (t - SMILE_AT) / .18), max(0, 1 - (t - SMILE_END) / .25))
-    if k == 0:
-        face = with_mouth(neutral, 'X', shape_at[f], 1)
+    sm, lift = smile_state(f)
+    if sm == 'S':
+        face = neutral.copy(); face.alpha_composite(SMILE, SXY)
     else:
-        face = Image.blend(neutral, smile, k) if k < 1 else smile.copy()
-        face = lift_brows(face, k)
-    a = lid(t)
-    if a > 0:
-        off = (round(SMILE_SHIFT[0] * k), round(SMILE_SHIFT[1] * k))
-        face.alpha_composite(faded(BLINK, a), (BXY[0] + off[0], BXY[1] + off[1]))
+        face = with_mouth(neutral, sm or shape_at[f])
+    face = lift_brows(face, lift)
+    if lid(f):
+        face.alpha_composite(BLINK, BXY)
     # head while speaking: tilt ±1° (slow, follows the line) + nod up to 3 px on stressed sounds
     ang = 1.0 * talk[f] * math.sin(2 * math.pi * t / 2.3)
     dy = 3.0 * nod[f]

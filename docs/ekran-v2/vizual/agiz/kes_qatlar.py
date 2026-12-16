@@ -6,7 +6,7 @@ For each character:
   - mouth mask = union of the strongly changed pixels of all mouth shapes, widened 10 px, soft edge —
     every mouth patch covers the same area, so any shape can follow any other without leftovers;
   - blink mask = only the strongly changed eye pixels (the faint colour tint ChatGPT left around the eyes is not taken).
-Output: agiz/qatlar/<Name>/{B,A,E,O,F,blink}.png (RGBA, cropped) + agiz/qatlar/qatlar.json (x, y of each patch).
+Output: agiz/qatlar/<Name>/{B,A,E,O,F,blink,smile}.png (RGBA, cropped) + agiz/qatlar/qatlar.json (x, y of each patch).
 Shapes (scripts/lipsync.py): B slightly open, A wide open, E wide (i), O round, F f/v; X = the neutral image itself.
 Usage: python3 docs/ekran-v2/vizual/agiz/kes_qatlar.py
 """
@@ -18,9 +18,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.abspath(os.path.join(HERE, '..', 'chatgpt'))
 OUT = os.path.join(HERE, 'qatlar')
 CHARS = {
-    'Ilora': ('hd2/01-Ilora-neutral.png', 1, 'agiz/19-Ilora-blink.png'),
-    'Lamir': ('hd2/05-Lamir-neutral.png', 7, 'agiz/20-Lamir-blink.png'),
-    'Tessa': ('hd2/09-Tessa-neutral.png', 13, 'agiz/21-Tessa-blink.png'),
+    'Ilora': ('hd2/01-Ilora-neutral.png', 1, 'agiz/19-Ilora-blink.png', 'hd2/04-Ilora-smile.png'),
+    'Lamir': ('hd2/05-Lamir-neutral.png', 7, 'agiz/20-Lamir-blink.png', 'hd2/08-Lamir-smile.png'),
+    'Tessa': ('hd2/09-Tessa-neutral.png', 13, 'agiz/21-Tessa-blink.png', 'hd2/12-Tessa-smile.png'),
 }
 ORDER = ['X', 'B', 'A', 'E', 'O', 'F']          # agiz/NN order: closed, slightly-open, wide-open, wide, round, fv
 STRONG = 60                                      # summed RGB difference that counts as "drawn differently"
@@ -66,7 +66,7 @@ def patch(img, alpha, bb, path):
 
 
 meta, errors = {}, []
-for name, (neu, first, blink_rel) in CHARS.items():
+for name, (neu, first, blink_rel, smile_rel) in CHARS.items():
     base = load(neu)
     shapes = {}
     for i, sh in enumerate(ORDER):
@@ -95,7 +95,22 @@ for name, (neu, first, blink_rel) in CHARS.items():
     for sh in ORDER[1:]:
         patch(shapes[sh], mouth, mb, os.path.join(d, f'{sh}.png'))
     patch(bimg, eye, eb, os.path.join(d, 'blink.png'))
-    print(f'{name}: mouth box {mb}, eye box {eb}')
+    # smile mouth: the hd2 smile image is drawn a few px off, so align it on the nose (between eyes and mouth),
+    # then take only its mouth — the head of the neutral image never changes, a smile is a mouth swap like any other
+    g0 = np.array(base.convert('L')).astype(float); g1 = np.array(load(smile_rel).convert('L')).astype(float)
+    y0, y1, x0, x1 = eb[3], mb[1] - 4, mb[0], mb[2]
+    err, dx, dy = min((np.abs(g0[y0:y1, x0:x1] - g1[y0 + dy:y1 + dy, x0 + dx:x1 + dx]).mean(), dx, dy)
+                      for dx in range(-14, 15) for dy in range(-14, 15))
+    if err > 4:
+        print(f'{name}: smile not cut (nose does not line up, error {err:.1f})')
+    else:
+        sm = load(smile_rel).transform(base.size, Image.AFFINE, (1, 0, dx, 0, 1, dy), Image.NEAREST)
+        lower = np.zeros(union.shape, bool); lower[mb[1] - 10:mb[3] + 30, mb[0] - 40:mb[2] + 40] = True   # mouth area down to the chin only
+        smask = soft(changed(base, sm) & lower | union, 10, 4)
+        sb = box(smask)
+        patch(sm, smask, sb, os.path.join(d, 'smile.png'))
+        meta[name]['smile'] = {'x': sb[0], 'y': sb[1], 'shift': [dx, dy], 'nose_error': round(float(err), 2)}
+    print(f'{name}: mouth box {mb}, eye box {eb}, smile {meta[name].get("smile")}')
 
 with open(os.path.join(OUT, 'qatlar.json'), 'w') as f:
     json.dump(meta, f, indent=2)
