@@ -57,8 +57,8 @@ Yoxlama:
 | 3 | `R1_03_ilk_qeyd_verildi` | Qeyd əldədir, oturma animasiyası oynayır. Masada boş yer qalır. |
 | 4 | `R1_04_hamisi_verildi` | Üçü də verilib, “Yoxla” narıncı olur. |
 | 5 | `R1_05_secimi_deyis` | Verilmiş qeydə toxunulur: qeyd qalxır, “Yoxla” yenə sönür. O biri qonaqlar və boş yer hədəfdir. Dolu qonağa qoyulsa, oradakı qeyd masaya qayıdır. |
-| 6 | `R1_06_duz` | “Əla!” Səssiz reaksiya. “Qeydləri dinlə” düyməsi görünür. |
-| 7 | `R1_07_cavabdan_sonra_dinle` | Diktor qeydləri növbə ilə oxuyur. Oxunan qeyd işıqlanır. Personajların ağzı tərpənmir: səs onların deyil (AGENTS 22). Diktor faylları var: `audioFiles.ts` “Hello!” :258, “Nice to meet you.” :802, “What's your name?” :1096. |
+| 6 | `R1_06_duz` | “Əla!” Səssiz reaksiya. Kodun yaşıl “TƏLƏFFÜZÜ DİNLƏ” kartı görünür: hər ifadə üçün bir ağ ▶ çip (`LessonSheets.tsx:111-114`). (16 Dek audit: əvvəlki “Qeydləri dinlə” kapsulu kodda yoxdur, çıxarıldı.) |
+| 7 | `R1_07_cavabdan_sonra_dinle` | Çipə toxunanda diktor həmin ifadəni oxuyur; çip dəyişmir, ikon həmişə ▶ (SayChip-in “çalır” halı yoxdur — ⏸ və səs zolaqları çıxarıldı, 16 Dek audit). Oxunan qeyd səhnədə işıqlanır (maket təklifi). Personajların ağzı tərpənmir: səs onların deyil (AGENTS 22). Diktor faylları var: `audioFiles.ts` “Hello!” :258, “Nice to meet you.” :802, “What's your name?” :1096. |
 | 8 | `R1_08_bir_daha_baxaq` | İlk səhv yazılır (`recordTask(false)`). Qırmızı “Bir daha baxaq” çıxır. İzah ilk səhv qonaq haqqındadır, ingiliscə cavab yoxdur. Əsas düymə “Yenidən cəhd et” (məşq), ikinci kapsul “Davam et” (məşqsiz növbəti tapşırığa). Düz yer göstərilmir (§3.6). |
 | 9 | `R1_09_mesq_cehdi` | Qeydlər masaya **qarışıq sırada** qayıdır, boz “Məşq” nişanı görünür. Kömək bağlıdır. Hamısı qayıdır ki, hansı qeydin düz olduğu bilinməsin. |
 | 10 | `R1_10_dogru_yer_buradir` | Məşqdə yenə səhv olsa: boz panel “Doğru yer buradır” + “Bu, məşqdir. Nəticən dəyişmir.” Qeydlər özü düz qonaqlara uçur, düz yerlər narıncı qırıq xətlə görünür. Məşqdə düz olsa: “Düzgündür” + “Bir səhvin var idi.” (`DesignLesson.tsx:1314`). |
@@ -132,7 +132,7 @@ Eyni ailə bir dərsdə iki dəfə: **19 dərs**. Çat 2–3 dəfə: d3, d8, U2 
 **Mövcud resurslarla işləyənlər** (DİQQƏT: bu fayllar yalnız `docs/ekran-v2/vizual/cut`-dadır, tətbiqdə deyil — sondakı “Düzəliş raundu”na bax):
 - `bg_party_room`, `curly_neutral` / `curly_talk`, `glasses_neutral` / `glasses_talk`, `bun_neutral` / `bun_talk`.
 - Kağızlar: `sticky_note`, `note_torn` (çəhrayı qeyd maketdə CSS `hue-rotate`-dir; RN-də yoxdur, tətbiqdə əvvəlcədən rənglənmiş `sticky_note_pink.webp` ~8 KB lazımdır). Həmçinin `backpack`, `tea_cup`, `business_card`, `pushpin`.
-- Personaj avatarları: `ilora_neutral`, `lamir_neutral`, `tessa_neutral`, `bun_neutral` (çatda dairəvi kəsik).
+- Personaj avatarları: `ilora_neutral`, `lamir_neutral`, `tessa_neutral`, `bun_neutral` (çatda dairəvi kəsik). 16 Dek audit: halqa və fon koddandır (`Avatar`, `TaskScreens.tsx:24-45`: 2 px halqa — İlora #5B21B6, Lamir #F27A12, Tessa #14B8A6, fon #FFF1DA); içindəki kəsik art yenidir (təxmini). Personajı olmayan adam (çatdakı Nora) kodun neytral dairəsi ilə çəkilir.
 
 **Kodla çəkilənlər (bunlar üçün şəkil lazım deyil):**
 - Qapı və qar, boş ad kartı və cızma, taxta masa, telefon cihazı, sxematik xəritə və bayraq nişanları, avtobuslar.
@@ -153,9 +153,9 @@ Eyni ailə bir dərsdə iki dəfə: **19 dərs**. Çat 2–3 dəfə: d3, d8, U2 
 
 **Yeni kod lazımdır** (bu mərhələdə yazılmır):
 - ActEngine-in `give` lövhəsi: sürüşdürmə + toxunma, əldə saxlanan qeyd, seçimi dəyişmək. Kataloqda “çatışmayan kod” kimi yazılıb.
-- Material komponentləri: `PaperNote`, `PhoneOnDesk` (`ChatThread`-i telefon qabığına salır, `TaskScreens.tsx:161`), `ContactList`, `WallMap` (bayraq nişanları), `NotificationStack`, `DoorRow`.
+- Material komponentləri: `PaperNote`, `PhoneOnDesk` (`ChatThread`-i telefon qabığına salır, `TaskScreens.tsx:161`; 16 Dek audit: balon, 17 px mətn və hər mesajın vaxtı `ChatThread`-dəndir, qrup başlığı “Kurs · 3 nəfər” və balondakı ad isə `ChatThread`-də yoxdur — təklifdir, sahib qərarı), `ContactList`, `WallMap` (bayraq nişanları), `NotificationStack`, `DoorRow`.
 - Mövcud `MenuBoard`, `OrderSheet`, `FormSheet` (EKRAN_MEXANIKALARI §3.5) yeni üslubda istifadə olunur.
-- `ResultPanel` dəyişmir. Düz paneldə “Qeydləri dinlə” üçün mövcud `listen` / `onSay` (diktor) işlədilir.
+- `ResultPanel` dəyişmir. Düz paneldə mövcud `listen` / `onSay` (diktor) işlədilir: kod onu yaşıl “TƏLƏFFÜZÜ DİNLƏ” kartı və hər ifadə üçün bir `SayChip` kimi çəkir (`LessonSheets.tsx:111-114`), tək “Qeydləri dinlə” düyməsi kimi yox (16 Dek audit — əvvəlki cümlə səhv idi). `listen` hər düz panelə gedir, köməklə düz də daxil (`DesignLesson.tsx:1314`).
 
 **Ziddiyyətlər və seçilən yol:**
 - Təsdiqlənmiş qərarlarla ziddiyyət yoxdur: cavabdan əvvəl səs yoxdur, nəticə 1/2/5-dir, ilk səhv yazılır, məşq boz paneldədir, xal və irəliləmə dəyişmir.
@@ -169,7 +169,7 @@ Eyni ailə bir dərsdə iki dəfə: **19 dərs**. Çat 2–3 dəfə: d3, d8, U2 
 - Sürüşdürmə zamanı ancaq bir element hərəkət edir. `filter: drop-shadow` sürüşdürmə zamanı ağır ola bilər. Tətbiqdə kölgə statik şəkil və ya `elevation` olmalıdır.
 - `prefers-reduced-motion` və ya zəif cihazda animasiyalar söndürülür. Bütün dekor animasiyaları (♪, nəfəs) birlikdə dayandırılır.
 
-**Oflayn:** Şəkillər hələ tətbiqdə deyil; `assets/`-ə əlavə olunandan sonra hamısı tətbiqin içində olacaq. Cavabdan əvvəl səs olmadığı üçün tapşırıq **internetsiz tam işləyir**. “Qeydləri dinlə” üçün diktor faylı lazımdır. U1–U4-də fayllar tətbiqin içindədir. U5+ səsləri endirilməyibsə, düymə gizlənir. Nəticə buna görə dəyişmir.
+**Oflayn:** Şəkillər hələ tətbiqdə deyil; `assets/`-ə əlavə olunandan sonra hamısı tətbiqin içində olacaq. Cavabdan əvvəl səs olmadığı üçün tapşırıq **internetsiz tam işləyir**. “TƏLƏFFÜZÜ DİNLƏ” çipləri üçün diktor faylı lazımdır. U1–U4-də fayllar tətbiqin içindədir. U5+ səsləri endirilməyibsə, düymə gizlənir. Nəticə buna görə dəyişmir.
 
 ## f) Özümü qiymətləndirmə (10 üzərindən, dürüst) və suallar
 
@@ -196,7 +196,7 @@ Eyni ailə bir dərsdə iki dəfə: **19 dərs**. Çat 2–3 dəfə: d3, d8, U2 
 **Sahib üçün suallar:**
 1. Qeyd əldə **mətni görünən** halda qalsın (indiki maket, gövdəni örtür), yoxsa kiçilib ancaq rəngli kağız görünsün, mətn isə toxunanda açılsın?
 2. Düz cavabdan sonra emoji nişanları (👋 ✍️ 🤝) qalsın, yoxsa yalnız poza və sıçrayış olsun?
-3. “Qeydləri dinlə” (cavabdan sonra diktor səsi) R1-in hamısında olsun? Bu, oxu bacarığını dəyişmir, ancaq vaxt aparır.
+3. Cavabdan sonra diktor səsi (kodun “TƏLƏFFÜZÜ DİNLƏ” kartı; əvvəl “Qeydləri dinlə” adlanırdı) R1-in hamısında olsun? Bu, oxu bacarığını dəyişmir, ancaq vaxt aparır.
 4. Çat tapşırıqlarının ~20-si “bildiriş + dünya” (E) şablonuna keçsin? Bu, data işidir: situasiya mətni dəyişmir, ancaq `board` tipi dəyişir.
 5. Albom (H) üçün 6 ailə fiquru (~130 KB) indi çəkilsin, yoxsa U4-ə qədər gözləsin?
 
@@ -252,7 +252,7 @@ Alternativ: nəticə vaxtı səhnəni böyütməmək. Onda fiqurlar ~170 px qal�
 
 Öyrənən məcburi məşqdə qalmır. Bu, L1_08 ilə eyni qaydadır.
 
-**SHOULD — “Doğru yer buradır” iki sətirə keçirdi.** Yalnız boz paneldə dəyişiklik etdim: flag düyməsinin eni 40 px-dən 30 px-ə, aralıq 10 px-dən 8 px-ə endi. Şrift 26 px qalır, başlıq indi bir sətirə sığır. Flag-ın toxunma sahəsi kodda `hitSlop={10}` ilə yenə 44 px-dən böyükdür.
+**SHOULD — “Doğru yer buradır” iki sətirə keçirdi.** Yalnız boz paneldə dəyişiklik etdim: flag düyməsinin eni 40 px-dən 30 px-ə, aralıq 10 px-dən 8 px-ə endi. Şrift 26 px qalır, başlıq indi bir sətirə sığır. Flag-ın toxunma sahəsi kodda `hitSlop={10}` ilə yenə 44 px-dən böyükdür. **16 Dek audit: bu dəyişiklik geri alındı** — kodda flag 40×40, aralıq 10-dur (`LessonSheets.tsx:225, 258`); başlıq yenə 2 sətirə keçir (kodun real davranışı).
 
 **SHOULD — L1 ilə eyni kompozisiya.** Qismən etdim:
 - Kağız qatı böyüdü: masa 136 px-dən 150 px-ə, qeyd mətni 17 px-dən 18 px-ə.
@@ -326,3 +326,14 @@ Etmədiyim: qonaqları bir-bir qapıdan gətirmək. Səbəb: üç vəziyyət (g�
 - **Nəticə.** Fiqur 270 px-dən 172 px-ə endi (orta plan, qərar 5a). Başın hamısı 95 px enində kartın içinə sığır, üz mərkəzdədir. Fiqur kartın aşağısında dayanır, qeyd onun aşağı hissəsindədir. Bu bənd yuxarıdakı “270 px” və “kartın aşağı yarısından asılır” sətirlərini əvəz edir.
 - **Səhv paneli** (qərar 6): əsas düymə “Yenidən cəhd et”, “Davam et” kapsuldur. Statik R1_08-də və interaktiv çərçivədə yoxlandı.
 - **Yoxlama:** `check-maket` — 21 çərçivənin hamısı OK, animasiya keçidi OK. İnteraktiv çərçivə Playwright ilə klikləndi (sürüşdürmə, toxunma, seçimi dəyişmək, səhv → məşq → boz panel, Kömək 1–3, köməklə düz), JS xətası yoxdur. Telefonda baxılmayıb.
+
+## Audit düzəlişləri (16 dekabr 2026, maket ↔ kod)
+
+- **89 / 95 — düz paneldə dinləmə.** “Qeydləri dinlə” kapsulu çıxdı. R1_06, R1_07, R1_14 və interaktiv çərçivədə kodun yaşıl “TƏLƏFFÜZÜ DİNLƏ” kartı var (#ECFDF5, 1 px #A7F3D0, radius 18, padding 14, başlıq 13 px), üç ağ `SayChip`: Hello! / What's your name? / Nice to meet you. Sinif və markup S1.html ilə eynidir (`.mint`, `.lbl.g`, `.chips`, `.sc`).
+- **90 — “çalır” halı.** ⏸ və səs zolaqları çıxdı. Çip dəyişmir; oxunan qeyd yalnız səhnədə işıqlanır (`.held.playing`, maket təklifi).
+- **93 / 94 — Kömək kapsulu.** Hər çərçivədə lavanda (`tone soft`), 38 px (`capsuleSmall`); boz “istifadə olunub” halı və 44 px çıxdı.
+- **96 — boz panel.** Flag 40 px, aralıq 10 px, başlıq 2 sətir. Boz fon (#F3F2F8) kodda yoxdur (panel həmişə ağdır): yeni V2 `ResultPanel` variantıdır, sahibin təsdiqini gözləyir (L1, S2 ilə bir resept olmalıdır).
+- **97 / 98 — çat və avatarlar.** Yuxarıdakı e) bəndlərinə bax.
+- **Yer məsələsi (təxmini, kod dəyişikliyi lazımdır).** Üç çipli kart 193 px-dir; 360×640-da kodun paneli ~428 px (köməklə ~454 px) olur və səhnəyə 112 / 86 px qalır. Maketdə panelin orta hissəsi içəridə sürüşür (kodun mövcud `ScrollView`-u, `LessonSheets.tsx:73-75`) və səhnə 150 px qalır: R1_06/07-də 3-cü çip yarımçıq, R1_14-də gizli görünür. Kodda həmin limit bu gün pəncərənin 45 %-idir (288 px) — maketdəki limit ondan kiçikdir. 150 px səhnədə fiqur kiçilir ki, baş bütöv qalsın və qeyd çənədən aşağıda olsun (sahib, detal 5); reaksiya emojisi kartın yuxarı sağ küncünə keçdi.
+- **Toxunulmayanlar (sahib qərarı gözləyir):** 91 (Kömək vərəqi / inline), 92 (nişan mətni), 99 (başlıq + situasiya kartı).
+- **Yoxlama:** `check-maket` — 21 çərçivə OK, animasiya keçidi OK. İnteraktiv Playwright ilə: düz → çiplər → sıfırla, səhv → məşq → boz panel, Kömək 1–3 → köməklə düz; konsol xətası 0. Telefonda baxılmayıb.
