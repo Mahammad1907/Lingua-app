@@ -419,7 +419,10 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const pics = useRef({ card: '', h: {} as Record<string, number> });
   const [picTick, setPicTick] = useState(0); const [kick, setKick] = useState(0);
   const reportArt = useCallback((key: string, full: number) => {
-    if (pics.current.card !== cardKey) pics.current = { card: cardKey, h: {} };
+    if (pics.current.card !== cardKey) {
+      if (full === 0) return; // a late 0 from the old card's picture (unmount cleanup) must not wipe the new card's heights
+      pics.current = { card: cardKey, h: {} };
+    }
     if (Math.abs((pics.current.h[key] ?? 0) - full) < 1) return;
     pics.current.h[key] = full; setPicTick(t => t + 1);
   }, [cardKey]);
