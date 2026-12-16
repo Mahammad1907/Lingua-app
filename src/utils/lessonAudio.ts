@@ -13,18 +13,25 @@ import { audioKey } from './voiceRole';
  *  docs/ekran-v2/SES_KIMLIYI_AUDIT_3.md §4, §6): before, the last step was “any voice that recorded the same text”, so
  *  e.g. Tessa's “OK!” played a strange woman before the Bölmə 5 files were on the phone. */
 export function audioFor(text: string, role: VoiceRole = 'narrator'): AudioSource | undefined {
+  const own = ownAudioFor(text, role);
+  if (own !== undefined) return own;
   const voices = AUDIO_FILES[audioKey(text)];
-  if (voices?.[role] !== undefined) return voices[role];
-  const remoteOwn = role === 'narrator' ? undefined : remoteAudioFor(text, role, true);
-  if (remoteOwn) return remoteOwn;
   if (voices?.narrator !== undefined) return voices.narrator;
   return remoteAudioFor(text, 'narrator', true);
+}
+
+/** Only the speaker's own recording (inside the app, else downloaded), never the narrator's. The talking face moves
+ *  its mouth only with this one, so a narrator's voice never gets the character's lips (16 Dec 2026). */
+export function ownAudioFor(text: string, role: VoiceRole): AudioSource | undefined {
+  const voices = AUDIO_FILES[audioKey(text)];
+  if (voices?.[role] !== undefined) return voices[role];
+  return role === 'narrator' ? undefined : remoteAudioFor(text, role, true);
 }
 
 // One player for the whole app: a new line replaces the old one, so two lines never sound together.
 let player: AudioPlayer | null = null;
 let turn = 0;
-let now: { turn: number; rate: number; rateSet: boolean; onDone: () => void; source: AudioSource } | null = null;
+let now: { turn: number; rate: number; rateSet: boolean; onDone: () => void; source: AudioSource; fresh: boolean } | null = null;
 
 function onStatus(status: AudioStatus) {
   const p = now;
@@ -42,7 +49,12 @@ const sourceId = (a: AudioSource | undefined) => (a && typeof a === 'object' ? a
 export function audioTimeOf(source: AudioSource | undefined): number | null {
   const p = now;
   if (!p || !player || source === undefined || sourceId(p.source) !== sourceId(source)) return null;
-  try { return player.currentTime; } catch { return null; }
+  try {
+    const t = player.currentTime;
+    // Right after replace() the player can still report the old file's position: wait until the new one starts near 0.
+    if (!p.fresh) { if (t > 0.3) return null; p.fresh = true; }
+    return t;
+  } catch { return null; }
 }
 
 /** Plays a recording. `rate` is the speech rate of speak() (0.85 = normal), so the speed pill and “Yavaş” keep working.
@@ -51,7 +63,7 @@ export function playAudioFile(source: AudioSource, rate: number, onDone: () => v
   try {
     const speed = Math.min(2, Math.max(0.5, rate / 0.85));
     turn += 1;
-    now = { turn, rate: speed, rateSet: false, onDone, source };
+    now = { turn, rate: speed, rateSet: false, onDone, source, fresh: false };
     if (!player) {
       player = createAudioPlayer(source);
       player.addListener('playbackStatusUpdate', onStatus);

@@ -8,14 +8,14 @@
 //  - smile: after a correct answer the smile layer replaces the mouth.
 // Reduce motion on: the face stays still (no mouth, blink or breathing). Pictures: scripts/build-talking-faces.py.
 import { Image } from 'expo-image';
-import { useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useContext, useEffect, useId, useMemo, useState } from 'react';
+import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { LIP_SYNC } from '../../data/lipSync';
 import { TALKING_FACES, type FaceLayer, type FaceLayerName } from '../../data/talkingFaces';
-import { audioFor, audioTimeOf } from '../../utils/lessonAudio';
+import { audioTimeOf, ownAudioFor } from '../../utils/lessonAudio';
 import { audioKey } from '../../utils/voiceRole';
-import { ART_MID, useArtFit, useArtLayout } from './fit';
+import { ART_MID, ArtReport, useArtFit } from './fit';
 import { DenseFit } from './parts';
 import { PIC_W } from './TaskScreens';
 import { d } from './theme';
@@ -38,37 +38,45 @@ function expand(timeline: string | undefined): string {
 export function TalkingFace({ who, text, playing, smile }: { who: Who; text: string; playing: boolean; smile?: boolean }) {
   const face = TALKING_FACES[who];
   const still = useReducedMotion();
-  const art = useArtFit(); const onArt = useArtLayout(); const dense = useContext(DenseFit);
+  const art = useArtFit(); const dense = useContext(DenseFit);
+  const report = useContext(ArtReport); const key = useId();
+  // The last step before scrolling (compact rows on AND pictures below 60 %, e.g. 360×640, 16 Dec 2026): no face —
+  // the screen must not scroll (AGENTS 9); the voice row with its round avatar still says who speaks. The hidden face
+  // reports height 0, so the fitting never keeps counting it (otherwise it shrank “nothing” for ~1 s).
+  const hidden = dense && art < ART_MID - 0.001;
+  useEffect(() => { if (hidden) report?.(key, 0); }, [hidden, report, key]);
+  const onLayout = (e: LayoutChangeEvent) => report?.(key, e.nativeEvent.layout.height / Math.max(art, 0.01));
   const h = Math.round(FACE_H * art);
   // Head-and-neck framing: the picture is 1.4× the panel height, top-aligned, so the head fills the panel
   // (the base reaches the chest; the chin sits at ~70 % of it for all three characters).
   const sz = Math.round(h * ZOOM);
   const steps = useMemo(() => expand(LIP_SYNC[audioKey(text)]?.[ROLE[who]]), [text, who]);
-  const source = useMemo(() => audioFor(text, ROLE[who]), [text, who]);
 
   // Mouth: read the recording's time ~30 times a second while something plays; change state only on a new shape.
+  // The character's own file is looked up at every play, not once: a Bölmə 5+ file downloaded while the card is open
+  // is found. Narrator or another voice playing → audioTimeOf gives null → mouth closed.
   const [shape, setShape] = useState('X');
   const live = playing && !still && steps.length > 0;
   useEffect(() => {
     if (!live) return;
+    const source = ownAudioFor(text, ROLE[who]);
     const id = setInterval(() => {
       const t = audioTimeOf(source);
       setShape(t === null ? 'X' : steps[Math.floor(t / STEP_S)] ?? 'X');
     }, 33);
-    return () => clearInterval(id);
-  }, [live, steps, source]);
+    return () => { clearInterval(id); setShape('X'); }; // the next play starts closed, never with the last shape
+  }, [live, steps, text, who]);
 
   // Blink: random gaps, sometimes twice.
   const [closed, setClosed] = useState(false);
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   useEffect(() => {
     if (still) return;
-    const later = (ms: number, fn: () => void) => { timers.current.push(setTimeout(fn, ms)); };
+    const own = new Set<ReturnType<typeof setTimeout>>(); // only the timers still waiting
+    const later = (ms: number, fn: () => void) => { const id = setTimeout(() => { own.delete(id); fn(); }, ms); own.add(id); };
     const blink = (then: () => void) => { setClosed(true); later(100, () => { setClosed(false); then(); }); };
     const next = () => later(2500 + Math.random() * 2500, () => blink(() => (Math.random() < 0.25 ? later(180, () => blink(next)) : next())));
     next();
-    const own = timers.current;
-    return () => { own.forEach(clearTimeout); own.length = 0; setClosed(false); };
+    return () => { own.forEach(clearTimeout); own.clear(); setClosed(false); };
   }, [still]);
 
   // Breathing: 1 % taller and back, bottom edge fixed.
@@ -86,11 +94,9 @@ export function TalkingFace({ who, text, playing, smile }: { who: Who; text: str
     <Image key={name} source={l.src} contentFit="fill" accessible={false}
       style={{ position: 'absolute', left: l.x * sz, top: l.y * sz, width: l.w * sz, height: l.h * sz, opacity: on ? 1 : 0 }} />
   );
-  // The last step before scrolling (compact rows on AND pictures below 60 %, e.g. 360×640, 16 Dec 2026): no face —
-  // the screen must not scroll (AGENTS 9); the voice row with its round avatar still says who speaks.
-  if (dense && art < ART_MID - 0.001) return null;
+  if (hidden) return null;
   // Every layer stays mounted (hidden with opacity 0), so a new shape never waits for its picture to load.
-  return <View onLayout={onArt} style={[s.panel, { height: h }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+  return <View onLayout={onLayout} style={[s.panel, { height: h }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
     <Animated.View style={[{ width: sz, height: sz, position: 'absolute', top: 0 }, breathe]}>
       <Image source={face.base} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />
       {MOUTHS.map(m => layer(m, mouth === m))}

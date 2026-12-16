@@ -1121,7 +1121,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {/* Work area at its natural height; the free space (pad) goes above it, so it sits in the middle (29 Nov 2026). */}
       <View style={[s.work, dense && s.workDense, pad > 0 && !(scene && !spotsShown && !noArt) && { marginTop: pad }]}>
       {noArt ? null : scene && !spotsShown ? <View style={{ marginVertical: (band.current = true, Math.floor(pad * 2 / 3)) }}><ScenePicture source={scene} wide={fitNow.wide && !keyboardOpen} /></View> : !spotsShown ? <ImageSlot scenes={task.scenes} /> : null}
-      {talker && !keyboardOpen ? <View style={{ marginVertical: (band.current = true, Math.floor(pad * 2 / 3)) }}><TalkingFace who={talker} text={audio!} playing={playing} smile={single?.status === 'correct'} /></View> : null}
+      {/* No band: the work area's top pad already centres the card; the face takes only its own height (review, 16 Dec 2026). */}
+      {talker && !keyboardOpen ? <TalkingFace who={talker} text={audio!} playing={playing} smile={single?.status === 'correct'} /> : null}
       {voiceBubble ? <AudioPanel playing={playing} onPlay={() => speak(audio!, 0.85)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio!, 0.85); }}
         avatar={<Avatar who={bubbleWho} size={48} />} title={<TapText text={audio!} style={s.audioLine} onWord={lookUp} />}
         sub={task.type === 'voice' && task.situation ? task.situation.who : bubbleWho === 'other' ? 'Danışan' : `{${bubbleWho}}`} seconds={Math.round(audio!.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.6)} />
