@@ -62,17 +62,36 @@ const SCREEN_RULES = {
     if (!t.chat?.partner || !t.chat.from) out.push('W1.sesli-də söhbət (chat: partner, from) yoxdur');
     if (t.tiles || t.keypad || t.letters || t.photo) out.push('W1.sesli-də kafel / klaviş / hərf / şəkil olmaz — cavab yazılır');
     if (!t.rule?.answers?.length) out.push('W1.sesli-də nümunə cavab (rule.answers) yoxdur — Kömək nümunəsi və məşq paneli onu göstərir');
+    // “Bir hissə qaldı”: ≥ 2 parts, each with its texts; every model answer has every part (else a right answer would
+    // read as incomplete).
+    if (t.parts) {
+      if (t.parts.length < 2) out.push('parts: ən azı 2 hissə');
+      for (const p of t.parts) {
+        try { new RegExp(p.pattern, 'iu'); } catch { out.push(`parts: “${p.pattern}” düzgün regex deyil`); continue; }
+        if (!p.done || !p.todo) out.push('parts: done və todo mətni lazımdır');
+      }
+      for (const a of t.rule.answers) if (L.situationParts(t, a).some(x => !x.done)) out.push(`parts: nümunə “${a}” bütün hissələri ödəmir`);
+    }
     return out;
   },
 };
 // W1.sesli (pilot): only how the card is drawn changes — every content field is the old card's, word for word.
 const CONTENT_KEYS = ['title', 'why', 'prompt', 'audio', 'placeholder', 'rule', 'hint', 'variants', 'speaker', 'heard'];
+// The ONLY text changes the owner approved (16 Dec 2026, decision c): the wrong-answer lines no longer hand over “And
+// you?”. Per task: new line → the old line it replaces. Any other difference still fails.
+const APPROVED_SHORTS = {
+  d4_c09: { 'Əvvəlcə öz halını de.': 'Halını da de.', 'Öz halını de, sonra onun da halını soruş.': 'Halını de və “And you?” soruş.' },
+};
 function sameContentProblems(id, o, old) {
   const out = [];
-  for (const k of CONTENT_KEYS) if (JSON.stringify(o[k]) !== JSON.stringify(old[k])) out.push(`${id}: “${k}” köhnə kartdakından fərqlidir`);
-  for (const k of CONTENT_KEYS) if (JSON.stringify(o.review?.[k]) !== JSON.stringify(old.review?.[k])) out.push(`${id} (təkrar): “${k}” köhnə kartdakından fərqlidir`);
+  const back = x => (x && x.variants ? { ...x, variants: x.variants.map(v => (APPROVED_SHORTS[id]?.[v.short] ? { ...v, short: APPROVED_SHORTS[id][v.short] } : v)) } : x);
+  const a = back(o), ar = back(o.review);
+  for (const k of CONTENT_KEYS) if (JSON.stringify(a[k]) !== JSON.stringify(old[k])) out.push(`${id}: “${k}” köhnə kartdakından fərqlidir`);
+  for (const k of CONTENT_KEYS) if (JSON.stringify(ar?.[k]) !== JSON.stringify(old.review?.[k])) out.push(`${id} (təkrar): “${k}” köhnə kartdakından fərqlidir`);
+  // Every approved line must really be in use (a stale approval would hide a later change).
+  for (const n of Object.keys(APPROVED_SHORTS[id] ?? {})) if (![...o.variants, ...(o.review?.variants ?? [])].some(v => v.short === n)) out.push(`${id}: təsdiqlənmiş “${n}” sətri işlənmir`);
   // Nothing else may come in: only the screen and the chat are new (review 16 Dec 2026: sample / tiles / choices slipped by).
-  const keys = x => Object.keys(x ?? {}).filter(k => !['id', 'number', 'hintAssists', 'review', 'screen', 'chat'].includes(k)).sort().join(',');
+  const keys = x => Object.keys(x ?? {}).filter(k => !['id', 'number', 'hintAssists', 'review', 'screen', 'chat', 'parts'].includes(k)).sort().join(',');
   if (keys(o) !== keys(old)) out.push(`${id}: köhnə kartda olmayan sahə var (${keys(o)} ≠ ${keys(old)})`);
   if (keys(o.review) !== keys(old.review)) out.push(`${id} (təkrar): köhnə kartda olmayan sahə var`);
   return out;
@@ -174,6 +193,28 @@ fails('naməlum ekran tutulmalıdır', { ...kime, screen: 'X9.test' }, 'naməlum
 const sharedFails = (what, broken, needle) => assert.ok(overrideProblems({ [unit1]: { ...list1, ...broken } }, rawDesignLessons).some(e => e.includes(needle)), `${what} (“${needle}”)`);
 const [id0] = Object.keys(list1);
 const w1Id = Object.keys(list1).find(k => list1[k] === w1);
+sharedFails('təsdiqsiz sətir dəyişikliyi tutulmalıdır', { [w1Id]: { ...w1, variants: w1.variants.map((v, i) => (i ? v : { ...v, short: 'Başqa sətir.' })) } }, '“variants” köhnə kartdakından fərqlidir');
+fails('hissəsi çatmayan nümunə tutulmalıdır', { ...w1, parts: [w1.parts[0], { ...w1.parts[1], pattern: 'zzz' }] }, 'bütün hissələri ödəmir');
+fails('tək hissəli parts tutulmalıdır', { ...w1, parts: [w1.parts[0]] }, 'ən azı 2 hissə');
+// “Bir hissə qaldı” on the real task (owner, 16 Dec 2026): one part → held; a grammar mistake → a mistake; the two
+// messages together, in either order → right; the same part twice → no loop, the usual verdict.
+{
+  const card = designLessons.flatMap(l => l.cards).find(c => c.id === w1Id);
+  for (const t of [card, { ...card, ...card.review }]) {
+    const g = v => L.gradeText(t, v, false, { partial: true });
+    const missing = v => L.isMissingPart(t, g(v), v);
+    assert.ok(missing("I'm fine, thanks."), `${w1Id}: yalnız hal → Bir hissə qaldı`);
+    assert.ok(missing('And you?'), `${w1Id}: yalnız sual → Bir hissə qaldı`);
+    assert.ok(missing("I'm fine, thank you."), `${w1Id}: “thank you” sual deyil → Bir hissə qaldı`);
+    assert.ok(missing('im ok'), `${w1Id}: apostrofsuz hal → Bir hissə qaldı`);
+    for (const v of ['I fine, thanks.', 'I fine. And you?', "I'm fine. How you?", 'Bye!', 'Hello!']) assert.ok(!missing(v), `${w1Id}: “${v}” natamam deyil, səhvdir`);
+    assert.equal(L.joinSituation(t, ["I'm fine, thanks."], 'And you?', false, { partial: true })?.graded.status, 'correct', `${w1Id}: iki mesaj birlikdə düzdür`);
+    assert.equal(L.joinSituation(t, ['And you?'], "I'm OK.", false, { partial: true })?.graded.status, 'correct', `${w1Id}: əks sıra da düzdür`);
+    assert.notEqual(L.joinSituation(t, ["I'm fine, thanks."], "I'm OK.", false, { partial: true })?.graded.status, 'correct', `${w1Id}: eyni hissə iki dəfə düz deyil`);
+    // Decision c: no wrong-answer line hands over the English answer.
+    for (const v of t.variants) assert.ok(!/And you/i.test(v.short), `${w1Id}: “${v.short}” cavabı verir`);
+  }
+}
 sharedFails('mətni dəyişən W1 tutulmalıdır', { [w1Id]: { ...w1, prompt: `${w1.prompt}!` } }, '“prompt” köhnə kartdakından fərqlidir');
 sharedFails('yeni sahə əlavə edən W1 tutulmalıdır', { [w1Id]: { ...w1, sample: 'Hi!' } }, 'köhnə kartda olmayan sahə var');
 sharedFails('təkrarına yeni sahə əlavə edən W1 tutulmalıdır', { [w1Id]: { ...w1, review: { ...w1.review, choices: ['a'] } } }, '(təkrar): köhnə kartda olmayan sahə var');

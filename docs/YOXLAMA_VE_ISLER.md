@@ -2,7 +2,7 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **16 dekabr 2026 (W1 “Səsli mesaja yaz” pilotu: Dərs 4, tapşırıq 9)**.
+Son yenilənmə: **16 dekabr 2026 (W1 2-ci raund: Codex düzəlişləri, “Bir hissə qaldı”, bun üzü)**.
 
 > **⚠ İKİ SÖHBƏT EYNİ VAXTDA İŞLƏYİR (15 Dek 2026, sahib)**
 > - **Səs söhbəti** (Claude, branch `claude/gifted-thompson-fr83ar`) bu işləri görür. Sahib dedi: “əvvəl kod düzəlişi et, sonra səsləri yaz”.
@@ -23,16 +23,24 @@ Son yenilənmə: **16 dekabr 2026 (W1 “Səsli mesaja yaz” pilotu: Dərs 4, t
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
-### 🆕 16 dekabr — Yeni V2 ekranı W1 “Səsli mesaja yaz” (pilot: Dərs 4, tapşırıq 9)
-Açar R1 ilə eynidir (`SCREENS_ON[1]`). Mətn köhnə kartla eynidir, yalnız görünüş dəyişib. Codex üçün: `docs/previews/ekranlar/CODEX_MUZAKIRE_W1.md`.
-- [ ] **Görünüş:** başlıq yoxdur, “DƏRS 4 · DİNLƏMƏ” çipi, altında qalın sətir. Söhbət pəncərəsi: “Qonşu · Onlayn”, Kömək başlıqda. İçində səsli mesaj kartı (“Səsli mesaj · 0:03”, 1x, ▶). “Yoxla” düyməsi yoxdur.
-- [ ] **Dinləmədən göndərmək olmur:** yaz, ▶ basmadan ↑ boz qalır, klaviaturanın “Göndər”i də işləmir, altda “Əvvəlcə səsi dinlə.” görünür. ▶-dən sonra ↑ bənövşəyi olur.
-- [ ] **Göndər:** balon söhbətə düşür, sahə boşalır, qonşu “yazır”. **Düz:** balon yaşıl, 😊, səsli mesajın mətni (“Hello! How are you?”) açılır, “Əla!”.
-- [ ] **İlk səhv** (məs. “Bye!”): balon qırmızı, panel “Bir daha baxaq” + “Halını de və “And you?” soruş.” Düz cavab görünmür. “Yenidən cəhd et” → sahə və balon təmizlənir, “MƏŞQ” çıxır, Kömək yoxdur. Məşqdə səhv → boz “Belə yaza bilərsən” + NÜMUNƏ ▶ (diktor). Məşqdə düz → “Düzgündür” + “Bu, məşqdir…”. Tapşırıq dərsin sonunda yenə gəlməlidir.
-- [ ] **Məşqdə yoxlanmayan mətn** (məs. “asdf”): “Yoxlanmadı” çıxır, düymə “Davam et”, nəticə dəyişmir. Məşqdə “İndi dinləyə bilmirəm” görünmür.
-- [ ] **Kömək:** ipucu → “İlk sözü göstər” (I'm) → “Nümunəni göstər” (▶ “I'm fine, thanks. And you?”, diktorun səsi) → “Yazmağa qayıt”. Sonra düz cavab “Düzgündür” + “Köməklə”.
-- [ ] **Klaviatura:** sahəyə toxunanda klaviatura səsli mesajı və sahəni örtürmü? (Brauzerdə yoxlana bilmir. Ortaq klaviatura qaydası hələ yazılmayıb.)
-- [ ] **Kiçik ekran:** cavabdan əvvəl sürüşmür (brauzerdə 360×640…430×932). Nəticə paneli açılanda 360 px-də öz balonun panelin altında qalır (köhnə ekranlardakı kimi, paneli kiçiltmək olur).
+### 🆕 16 dekabr — Yeni V2 ekranı W1 “Səsli mesaja yaz” (pilot: Dərs 4, tapşırıq 9), 2-ci raund
+Açar R1 ilə eynidir (`SCREENS_ON[1]`). Orijinal dərs faylı dəyişmədi. Codex üçün: `docs/previews/ekranlar/CODEX_MUZAKIRE_W1.md` və `CODEX_MUZAKIRE_W1_2.md`.
+- [ ] **Görünüş:** başlıq yoxdur, çip “DƏRS 4 · YAZI”, altında qalın sətir. Çat başlığında qonşunun (bun) üzü dairədə, “Qonşu · Onlayn”, Kömək başlıqda. Səsli mesaj kartında avatar yoxdur, ▶ ayrıca bənövşəyidir. “Yoxla” yoxdur. Üzün kəsimi yaxşı görünürmü (təxmini seçilib)?
+- [ ] **Dinləmədən göndərmək olmur** (↑ boz, klaviaturanın “Göndər”i işləmir, “Əvvəlcə səsi dinlə.”). Səsin yarısında da göndərilmir. ▶ bitəndən sonra ↑ bənövşəyi.
+- [ ] **Göndər:** balon söhbətə düşür, sahə dərhal boşalır və göndərmə bitənə qədər yazmaq olmur; ↑-ə iki dəfə tez bas → bir nəticə. Göndərən kimi dərsdən çıx → çökmə və ya ikinci nəticə olmamalıdır.
+- [ ] **Düz:** balon yaşıl, 😊, qonşunun mesajının mətni açılır, “Əla!”. Aşağıdakı yaşıl kartda **sənin yazdığın cümlə** var, diktor oxuyur (qonşunun səsi yox). Yazı səhvin varsa, kartda düzəldilmiş forması.
+- [ ] **Bir hissə qaldı:** yalnız “I'm fine, thanks.” yaz → narıncı “Bir hissə qaldı!”, ✓ Halını dedin. ○ Onun da halını soruş. “Qalanını yaz” → ilk mesaj söhbətdə qalır, sahə boş (“Qalanını yaz”), “And you?” yaz → “Əla!”, hər iki balon yaşıl. XP bir dəfə artır.
+- [ ] **Tərs sıra:** əvvəl “And you?” → ✓ Onun halını soruşdun ○ Əvvəlcə öz halını de; sonra “I'm fine, thanks.” → “Əla!”, kart “I'm fine, thanks. And you?” oxuyur.
+- [ ] **Bir hissə qaldı → Davam et:** növbəti tapşırığa keçir, tapşırıq səhv kimi dərsin sonunda yenə gəlir. Klaviatura açıq ikən ilk mesaj, sahə və panel bir-birini örtürmü?
+- [ ] **Qrammatika səhvi** (“I fine. And you?”) “Bir hissə qaldı” vermir — adi səhv panelidir.
+- [ ] **İlk səhv** (məs. “Bye!”): qırmızı balon, “Bir daha baxaq” + “Öz halını de, sonra onun da halını soruş.” “And you?” heç yerdə görünmür. “Yenidən cəhd et” → “MƏŞQ”. Məşqdə səhv → boz “Belə yaza bilərsən” + NÜMUNƏ ▶. Məşqdə kiçik səhv (məs. “im fine thanks and you”) → boz “Fikrin aydındır!” + “Bu, məşqdir…” + düzəliş, “Sabah” sözü yoxdur, vibrasiya yoxdur. Məşqdə düz → “Düzgündür”. XP, səhv yaddaşı, təkrar növbəsi məşqdən dəyişmir; tapşırıq dərsin sonunda yenə gəlir.
+- [ ] **Məşqdə yoxlanmayan mətn** (“asdf”): “Yoxlanmadı”, düymə “Davam et”, qonşu “yazır…” göstərmir, nəticə dəyişmir. (Brauzerdə bu yol yoxlanmadı.)
+- [ ] **İndi dinləyə bilmirəm:** tapşırıq keçmir — qonşunun mesajının mətni açılır, “Mətn göstərildi. Dinləmə qiymətləndirilmir.”, yazıb göndərirsən, düz → “Əla!” (Köməklə deyil). Kömək → “Mətnlə davam et” də eyni. Səs texniki səbəbdən açılmayanda da mətnlə davam etmək olur.
+- [ ] **Kömək:** ipucu → “İlk sözü göstər” (I'm) → “Nümunəni göstər” (▶ diktor) → “Yazmağa qayıt”. “İlk sözü göstər” və ya nümunədən sonra düz cavab “Köməklə”; tək ipucu ilə “Əla!” qalır.
+- [ ] **Təkrar versiyası** (dərsin sonunda): eyni davranış, eyni qısa izahlar.
+- [ ] **Statistika:** tapşırıqdan sonra **yazı** bacarığı dəyişir, dinləmə yox.
+- [ ] **Köhnə çatlar** (məs. Dərs 3): göndərəndən sonra sahə boşalır; göndərmə vaxtı (~0,6 san) Kömək gizlənir, Yoxla bağlıdır; sahə artıq qırmızı/yaşıl olmur; yaşıl kart yazı səhvi düzəldilmiş cümləni oxuyur; yoxlanmayan cavabda mətn sahəyə qayıdır.
+- [ ] **Kiçik ekran:** cavabdan əvvəl sürüşmür (brauzerdə 360×640…430×932). 360 px-də nəticə paneli öz balonunu və ▶-i örtür (köhnə ekranlardakı kimi).
 
 ### 🆕 16 dekabr — Yeni V2 ekranı R1 “Oxu və et” (pilot: Dərs 4, tapşırıq 2 və 7)
 Açar: `src/config/screensPilot.ts` (`SCREENS_ON[1]`). Orijinal dərs faylı dəyişmədi. Codex üçün: `docs/previews/ekranlar/CODEX_MUZAKIRE_R1.md`.

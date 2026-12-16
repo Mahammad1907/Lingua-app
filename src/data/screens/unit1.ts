@@ -6,12 +6,23 @@ import { lesson4 } from '../unit1/lesson4';
 import type { WriteTask } from '../designLessonTypes';
 import type { ScreenOverride } from './index';
 
-/** A V2 screen over an old card whose content stays word for word the same (only how it is drawn changes). */
-function sameContent(id: string, screen: WriteTask['screen'], extra: Partial<WriteTask>): ScreenOverride {
+/** A V2 screen over an old card whose content stays word for word the same (only how it is drawn changes). `shorts`:
+ *  the only text changes, each one approved by the owner (old wrong-answer line → new one); check-screens holds the same
+ *  approved list and fails on any other difference. */
+function sameContent(id: string, screen: WriteTask['screen'], extra: Partial<WriteTask>, shorts: Record<string, string> = {}): ScreenOverride {
   const old = lesson4.cards.find(c => c.id === id) as WriteTask & { review: Omit<WriteTask, 'id' | 'number' | 'type'> };
   const { id: _id, number: _n, hintAssists: _h, review, ...rest } = old;
-  return { ...rest, ...extra, screen, review: { ...review, ...extra, screen } };
+  const reword = (vs: WriteTask['variants']) => vs.map(v => (v.short && shorts[v.short] ? { ...v, short: shorts[v.short] } : v));
+  return { ...rest, ...extra, variants: reword(rest.variants), screen, review: { ...review, ...extra, variants: reword(review.variants), screen } };
 }
+
+// d4_c09: the goal's two parts (“Bir hissə qaldı!”). A part written wrongly (“I fine”) is not done, so it stays a mistake.
+const feelingBack: WriteTask['parts'] = [
+  { pattern: String.raw`\bI(?:'?m|\s+am)\s+(?:fine|ok(?:ay)?|good|great|not\s+(?:great|bad|ok(?:ay)?))\b`, done: 'Halını dedin.', todo: 'Əvvəlcə öz halını de.',
+    tried: String.raw`\b(?:fine|ok(?:ay)?|good|great|bad)\b` },
+  { pattern: String.raw`\b(?:and\s+you|how\s+are\s+you|what\s+about\s+you)\b`, done: 'Onun halını soruşdun.', todo: 'Onun da halını soruş.',
+    tried: String.raw`\b(?:and|how|what)\b|\?` },
+];
 
 const fieldOf = (field: string, short: string, explain: ReturnType<typeof ex>, kind?: 'reply') => ({ field, ...other(short, explain, kind) });
 
@@ -94,5 +105,10 @@ export const unit1Screens: Record<string, ScreenOverride> = {
   },
   // W1 “Səsli mesaja yaz” — the neighbour's voice message in a chat; the answer is a typed message sent with ↑ (mockup
   // v3/W1.html, frames W1_01–W1_12; W1_plan.md). Text, rule, hint and explanations are the old card's, word for word.
-  d4_c09: sameContent('d4_c09', 'W1.sesli', { chat: { partner: 'Qonşu', from: 'other', lines: [], reply: '😊' } }),
+  // Owner, 16 Dec 2026: the bun face in the header (R1's file, no new art); the wrong-answer lines no longer hand over
+  // “And you?” (c); a message with one part asks for the rest (d).
+  d4_c09: sameContent('d4_c09', 'W1.sesli', { chat: { partner: 'Qonşu', from: 'other', lines: [], reply: '😊', face: 'bun' }, parts: feelingBack }, {
+    'Halını da de.': 'Əvvəlcə öz halını de.',
+    'Halını de və “And you?” soruş.': 'Öz halını de, sonra onun da halını soruş.',
+  }),
 };

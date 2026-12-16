@@ -446,9 +446,10 @@ const situRe = (p: string) => new RegExp(p, 'iu');
 const situText = (v: string) => v.replace(/[’‘]/g, "'");
 type VoiceLike = Extract<DesignTask, { type: 'write' | 'voice' }>;
 /** Which parts of the goal the answer has (“✓ Təklifə cavab verdin.” / “○ İndi səbəbini də de.”). */
+/** The goal's parts: a Situasiya's (speaking) or a written task's own `parts` (W1). */
+export const goalParts = (task: VoiceLike) => (task.type === 'voice' ? task.situation?.parts : task.parts) ?? [];
 export function situationParts(task: VoiceLike, value: string): { done: boolean; text: string }[] {
-  if (task.type !== 'voice' || !task.situation) return [];
-  return task.situation.parts.map(p => situRe(p.pattern).test(situText(value)) ? { done: true, text: p.done } : { done: false, text: p.todo });
+  return goalParts(task).map(p => situRe(p.pattern).test(situText(value)) ? { done: true, text: p.done } : { done: false, text: p.todo });
 }
 /** The partner's reaction to a right answer: the first matching `replies`, else `reply` (none at all → no reaction). */
 export function situationReply(task: VoiceLike, value: string): string | undefined {
@@ -465,7 +466,7 @@ export function situationModel(task: VoiceLike, value: string): string | undefin
  *  earlier parts and the new one are graded together, in either order (“Yes, please.” + “I'm hungry.”). Returns the
  *  joined answer when it is better than the new answer alone (right, partial or a specific mistake), else undefined. */
 export function joinSituation(task: VoiceLike, before: string[], now: string, voice: boolean, opts: { partial?: boolean; beTarget?: boolean } = {}): { text: string; graded: Graded } | undefined {
-  if (task.type !== 'voice' || !task.situation || !before.length) return undefined;
+  if (!goalParts(task).length || !before.length) return undefined;
   const tries = [[...before, now], [now, ...before]].map(xs => xs.map(x => x.trim().replace(/([^.!?])$/, '$1.')).join(' '));
   let best: { text: string; graded: Graded } | undefined;
   for (const text of tries) {
@@ -477,7 +478,14 @@ export function joinSituation(task: VoiceLike, before: string[], now: string, vo
 }
 /** An incomplete answer of a Situasiya task: graded wrong only because a part is missing — shown as “Bir hissə qaldı!”,
  *  never as a language mistake, a partial slip or “Yoxlanmadı”. */
-export const isMissingPart = (task: VoiceLike, g: Graded) => task.type === 'voice' && Boolean(task.situation) && g.status === 'wrong' && g.kind === 'missing';
+export const isMissingPart = (task: VoiceLike, g: Graded, value?: string) => task.type === 'voice' ? Boolean(task.situation) && g.status === 'wrong' && g.kind === 'missing'
+  // Written (W1): the message has some parts and lacks others — a part written wrongly (“I fine”) is not “done”, so a
+  // grammar mistake stays a mistake (owner, 16 Dec 2026: incomplete ≠ grammar error).
+  : g.status === 'wrong' && value !== undefined && goalParts(task).length > 1 && (() => {
+    const p = situationParts(task, value);
+    const wrongly = goalParts(task).some((x, i) => !p[i].done && x.tried && situRe(x.tried).test(situText(value)));
+    return p.some(x => x.done) && p.some(x => !x.done) && !wrongly;
+  })();
 
 export function taskStatus(r: TaskRecord | undefined): TaskStatus {
   if (!r || r.unverified && !r.first) return 'unverified';

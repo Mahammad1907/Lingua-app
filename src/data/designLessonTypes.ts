@@ -102,12 +102,18 @@ export interface DrawnSpot { option: string; pin: [number, number]; ring: [numbe
 export interface DrawnScene { scene: 'room' | 'shelf' | 'table'; spots: DrawnSpot[] }
 export interface WriteTask extends BaseTask {
   type: 'write'; audio?: string; placeholder: string; rule: PacketRule;
+  /** “Bir hissə qaldı!” for a written answer (V2 W1, 16 Dec 2026): the parts the goal asks for, as in SituationSpec. A
+   *  message with only some of them is not a mistake: the learner writes the rest as a second message, both are graded
+   *  together as one answer. */
+  parts?: SituationSpec['parts'];
   /** “Nömrəni yığ” (Bölmə 2): the answer is typed on a phone keypad (digits only). `placeholder` is the screen label. */
   keypad?: boolean;
   /** “Hərfləri tut” (Bölmə 2): the answer is built from these letter tiles (capital letters, joined without spaces). Extra tiles are distractors. */
   letters?: string[];
   /** “Dialoqu tamamla” / “Mesaj yaz”: the task is shown as a short chat; the learner's reply is the last bubble. */
   chat?: { partner: string; from: Who; lines: ChatLine[];
+    /** V2: the partner's face in the chat header (a figure of the app's art, assets/screens/r1); none → the neutral circle.
+     *  Named per task, never for every unnamed person at once (Codex W1-2). */ face?: 'bun';
     /** The partner's reaction after a correct check. Dərs 1: emoji only; later lessons: taught words only (check-taught). */ reply?: string };
   /** “Mesaj yaz”: the reply is built from these word tiles instead of typed. Extra tiles are distractors. */
   tiles?: string[];
@@ -153,7 +159,9 @@ export interface SituationSpec {
   replies?: { when: string; text: string }[];
   /** The parts the goal asks for (answer to the offer, the reason). An answer with only some of them is “Bir hissə qaldı!”:
    *  `done` for a part that is there (pattern, flags iu), `todo` for the one that is missing. */
-  parts: { pattern: string; done: string; todo: string }[];
+  parts: { pattern: string; done: string; todo: string;
+    /** Written (W1): the part's words without its grammar (“fine”). It matches but `pattern` does not → the part was
+     *  written wrongly (“I fine”): a mistake, never “Bir hissə qaldı”. */ tried?: string }[];
 }
 /** “Kim nə dedi?”: put the meaning next to each sentence. */
 export interface MatchTask extends BaseTask {

@@ -78,7 +78,7 @@ export function ResultPanel({ tone, title, short, answers, answersLabel, parts, 
     {assisted ? <Text style={s.smallNote}>Köməklə qeyd olundu.</Text> : null}
     {corrections?.length ? <Text style={s.smallNote}>Kiçik yazı düzəlişi: {corrections.map(c => `${c.before} → ${c.after}`).join(', ')}</Text> : null}
 
-    {tone === 'partial' && fix ? <View style={s.fixBox}>
+    {(tone === 'partial' || tone === 'neutral') && fix ? <View style={s.fixBox}>
       <View style={s.oneRow}>
         <Text style={s.fixMine} numberOfLines={1}>{nameSlot(fix.mine)}</Text><Text style={s.arrow}>→</Text>
         <SayChip text={fix.right} onSay={onSay} />

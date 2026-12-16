@@ -26,7 +26,19 @@ const markColor = (m: Mark, fallback: string) => m === 'correct' ? d.greenText :
 const portraits = { G: require('../../../assets/characters/girl.webp'), B: require('../../../assets/characters/boy.webp'), F: require('../../../assets/characters/friend.webp') } as const;
 const portraitRole = { G: 'girl', B: 'boy', F: 'friend' } as const;
 const portraitRing = { G: d.purple, B: d.orange, F: '#14B8A6' } as const;
-export function Avatar({ who, size = 34, talking = false }: { who: Who; size?: number; talking?: boolean }) {
+/** V2 chat faces: the R1 guest figures (assets/screens/r1, no new file), cropped to the head. `box`: the head square in
+ *  the picture's own pixels (x, y, side) and the picture's size. Approximate crop, measured by eye on the 256×413 file. */
+const FACES = {
+  bun: { src: require('../../../assets/screens/r1/bun_talk.webp'), w: 256, h: 413, x: 28, y: 0, side: 200, label: 'Qonşu' },
+} as const;
+export type FaceArt = keyof typeof FACES;
+export function Avatar({ who, size = 34, talking = false, face }: { who: Who; size?: number; talking?: boolean; face?: FaceArt }) {
+  if (face) {
+    const f = FACES[face], k = size / f.side;
+    return <View accessibilityLabel={f.label} style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: d.purpleSoft, overflow: 'hidden' }}>
+      <Image source={f.src} style={{ position: 'absolute', left: -f.x * k, top: -f.y * k, width: f.w * k, height: f.h * k }} contentFit="fill" />
+    </View>;
+  }
   // The head picture sits inside the circle with a margin, so the hood is never cut by the circle's edge.
   if (who === 'M') return <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center' }}>
     <Mascot variant="head" width={size * .8} height={size * .8} talking={talking} label={characterAz('mascot') || 'Maskot'} />
@@ -158,7 +170,7 @@ function Bubble({ line, onWord }: { line: ChatLine; onWord?: (w: string) => void
  *  avatar, name, “Onlayn” and Kömək; “Bu gün”; their messages on the left with the time; the learner's bubble on the
  *  right. The learner's bubble appears once something is typed (the answer is typed in the field under the chat, one
  *  place only) and gets the time and ✓ only after Yoxla — before that it is not “sent”. */
-export function ChatThread({ partner, from, lines, mine, placeholder, mark, chips, onSay, onSayMine, onWord, help, sent, posted, reply, partial, note, children }: {
+export function ChatThread({ partner, from, lines, mine, placeholder, mark, chips, onSay, onSayMine, onWord, help, sent, posted, reply, partial, note, face, earlier, children }: {
   /** Accepted with a small slip (“Fikrin aydındır!”): unmarked, but the partner still replies. */ partial?: boolean;
   partner: string; from: Who; lines: ChatLine[]; mine: string; placeholder: string; mark?: Mark; chips?: ReactNode; onSay?: (t: string) => void; onWord?: (w: string) => void;
   /** The learner's own message: read by the narrator, never in the partner's voice (AGENTS 22). */ onSayMine?: (t: string) => void;
@@ -167,6 +179,9 @@ export function ChatThread({ partner, from, lines, mine, placeholder, mark, chip
   /** ↑ was tapped (before Yoxla): the bubble pops into place and the partner “types…” for a moment. */ posted?: boolean;
   /** The partner's reaction, shown only after a correct check (Dərs 1: emoji only; later: taught words). */ reply?: string;
   /** V2 W1.sesli: the partner's voice message (the app's AudioPanel), the first message of the chat. */ note?: ReactNode;
+  /** V2: the partner's face in the header (FACES); none → the neutral circle or the character's portrait. */ face?: FaceArt;
+  /** “Bir hissə qaldı” (W1): the learner's earlier message(s) of this one answer — sent, shown above the new one and
+   *  marked with it after the check. */ earlier?: string[];
 }) {
   const dense = useContext(DenseFit);
   const now = new Date(), clock = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
@@ -175,7 +190,7 @@ export function ChatThread({ partner, from, lines, mine, placeholder, mark, chip
   const showMine = Boolean(chips || (mine && (posted || sent)));
   return <View style={[s.thread, shadow]}>
     <View style={[s.threadHead, dense && { paddingVertical: 6 }]}>
-      <Avatar who={from} size={dense ? 34 : 44} />
+      <Avatar who={from} size={dense ? 34 : 44} face={face} />
       <View style={{ flex: 1 }}>
         <Text style={s.threadName} numberOfLines={1}>{nameSlot(partner)}</Text>
         <Text style={s.threadSub}>Onlayn</Text>
@@ -194,6 +209,9 @@ export function ChatThread({ partner, from, lines, mine, placeholder, mark, chip
           <Text style={s.msgTime}>{clock}</Text>
         </View>;
       })}
+      {earlier?.map((m, i) => <View key={`${i}-${m}`} accessibilityLabel={`Sənin mesajın: ${m}`}
+        style={[s.outBubble, { alignSelf: 'flex-end' }, mark && { backgroundColor: markColor(mark, d.purple), borderColor: markColor(mark, d.purple) }]}>
+        <Text style={[s.bubbleText, { color: '#fff' }]}>{nameSlot(m)}</Text></View>)}
       {showMine ? <View style={{ alignItems: 'flex-end', gap: 4 }}>
         <Pops on={Boolean(posted || sent)}><View accessibilityLabel={mine ? `Sənin cavabın: ${mine}` : placeholder}
           style={[s.outBubble, mark && { backgroundColor: markColor(mark, d.purple), borderColor: markColor(mark, d.purple) }, chips ? s.outChips : null]}>
@@ -206,7 +224,7 @@ export function ChatThread({ partner, from, lines, mine, placeholder, mark, chip
       </View> : null}
       {posted && !sent ? <TypingDots key={mine} /> : null}
       {sent && (mark === 'correct' || partial) && reply ? <Reanimated.View entering={FadeInDown.springify().damping(14)} style={s.inRow}>
-        <Avatar who={from} /><View style={s.inBubble}><Text style={s.bubbleText}>{reply}</Text></View></Reanimated.View> : null}
+        <Avatar who={from} face={face} /><View style={s.inBubble}><Text style={s.bubbleText}>{reply}</Text></View></Reanimated.View> : null}
     </View>
     {children}
   </View>;
