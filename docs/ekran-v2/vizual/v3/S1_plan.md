@@ -31,7 +31,7 @@ Qəbul meyarı (brif §1): başlıq gizlədiləndə də S1 tanınır — böyük
 
 1. **İlora danışır (kadr 1).** Tapşırıq açılan kimi sətir bir dəfə özü çalınır (mexanika §3.1 addım 1). Ağız açılıb-bağlanır, arxada isti işıq, dalğa hərəkətdədir. Mətn yoxdur. ▶ və 1x pulsuzdur (1x → 0.75x → 0.5x → 1.25x).
 2. **Gözləyir (kadr 2).** Sətir bitəndə: İlora sakit nəfəs alır, gözü səndədir. Sətirdə “Sənin növbən ↓”, mikrofonun xarici halqası narıncı döyünür.
-3. **Sən danışırsan (kadr 3).** Basılı saxla (və ya bir toxun, sonra yenə toxun — `HoldToTalk` belədir). İlora `listen` pozasına keçir; onun sətrində “dinləyir” və sənin səs səviyyən; mikrofon “canlı” görünüşə keçir; Yaz və Kömək sönür, yazılar gizlənir (kod: “while listening only the orb”). 1.3 s susanda cavab göndərilir.
+3. **Sən danışırsan (kadr 3).** Basılı saxla (və ya bir toxun, sonra yenə toxun — `HoldToTalk` belədir). İlora `listen` pozasına keçir; onun sətrində “dinləyir” və sənin səs səviyyən; mikrofon bənövşəyi qalır, ağ ikon görünür, ətrafında halqalar dalğa kimi yayılır (ortaq görünüş `base.css` `.micrec`, S1/S2/S3-də eyni — sahib, 16 Dek); Yaz və Kömək sönür, yazılar gizlənir (kod: “while listening only the orb”). 1.3 s susanda cavab göndərilir.
 4. **Nəticə.** Expo Go-da səs tanınmır → **Yoxlanmadı + Özünü dinlə (kadr 10)** — bu, əsas yoldur. Mətn koddakı kimidir (`DesignLesson.tsx:984`): “Səsin yazıldı, amma bu cihazda yoxlanmadı. Yenidən danışa və ya yoxlanmadan davam edə bilərsən.” “Sənin səsin” ▶ (öz yazın), “Nümunə” ▶, “Yenidən danış”, “Yazaraq yoxlat” (T10: Köməklə), əsas düymə **“Yoxlanmadı ilə davam et”** (kod :1279). İlora reaksiya vermir (reaksiya yalnız #1–#3-dən sonra, mexanika §1.4).
 5. **Yazaraq cavab (kadr 4).** “Yaz” → klaviatura açılır. Səhnə kiçilir (İloranın üzü + onun ▶ sətri qalır), sahə klaviaturanın düz üstündədir, “Yoxla” sahənin içindəki ↑-dir. Yazılı cavab yazı bacarığına gedir (DAN-10).
 6. **Reaksiya (kadr 5).** Düzdürsə İlora gülümsəyir və “I'm OK, thanks!” deyir; onun hər iki sətrinin mətni indi açılır. Sənin cavabın sağda balon kimi görünür. Panel yığılı açılır (“Cavaba bax”), səhnə görünür qalır.
@@ -131,7 +131,7 @@ Qəbul meyarı (brif §1): başlıq gizlədiləndə də S1 tanınır — böyük
 **Art dürüstlüyü (MUST).** Tətbiqdə yalnız `assets/characters/{girl,boy,friend}.webp` (256×256) var (`TaskScreens.tsx:26`). Bütün `cut/*.webp` (56 fayl, **≈1.4 MB**) yalnız `docs/ekran-v2/vizual/cut`-dadır. Ona görə “pilot yeni art istəmir” demək səhv idi.
 - **d4_c10 pilotu üçün lazım olan cut faylları:** `bg_course_morning` 53 KB, `ilora_neutral` 21, `ilora_listen` 21, `ilora_smile` 21 = **≈116 KB**. Rejim kadrları üçün əlavə: `ilora_think` 20, `lamir_neutral` 23, `tessa_neutral` 21, `notebook` 17, `bg_kitchen_table` 41 = ≈122 KB. Bunlar `assets/`-ə qoyulmalıdır — **sahibin razılığı lazımdır (AGENTS 16)**. Bütün cut dəsti tətbiqə girərsə: ≈1.4 MB (HD-dən əvvəl).
 - **Ölçü dürüstlüyü:** mənbə pozalar 419 px hündürdür. Yaxın planda (H≈420 CSS px) 3x telefonda bu ~3x böyütmədir — `png/S1/3x/S1_02_cavab_gozleyir_3x.png` real yumşaqlığı göstərir. Ona görə yaxın plan kadrlarının başlığında **“HD poz lazımdır”** yazılıb. **HD fayllar (yaxın plan üçün):** İlora neutral/listen/smile = 3 fayl × ~80 KB ≈ 0.25 MB (pilot); rejimlər üçün Lamir + Tessa neutral = 2 × ~80 KB. Tam dəst (7 adam × 3) ≈1.7 MB.
-- **Mövcud artla alternativ (yeni kadr 02b):** orta plan, beldən yuxarı, üz ~70 px — brifdəki “beldən yuxarı” ilə də uyğundur. 3x-də ~1.7x böyütmə, yüngül yumşaqlıq (`3x/S1_02b_…_3x.png`). Tövsiyə: pilot 02b ilə başlasın, HD gələndə yaxın plana keçsin.
+- **Mövcud artla alternativ (yeni kadr 02b):** orta plan, beldən yuxarı, üz ~70 px — brifdəki “beldən yuxarı” ilə də uyğundur. 3x-də ~1.7x böyütmə, yüngül yumşaqlıq (`3x/S1_02b_…_3x.png`). Tövsiyə: pilot 02b ilə başlasın, HD gələndə yaxın plana keçsin. **Sahib, 16 Dek: yaxın plan daha təsirlidir — HD şəkillər hazır olanda yaxın plan əsas görünüşdür (QERARLAR 5).**
 
 **Yoxlanmadı (MUST).** Bütün kadrlarda (10 və interaktiv) əsas düymə “Yoxlanmadı ilə davam et”, mətn koddakı (`DesignLesson.tsx:984`).
 
@@ -166,7 +166,7 @@ Kod bu gün bir `HoldToTalk` işlədir (orb 112, sıx rejimdə ×0.78); qərar A
 | Fon bulanıqlığı (`filter: blur`) | `expo-image` `blurRadius` (var) və ya əvvəlcədən bulanıq webp (~40 KB) — zəif cihazda ikincisi |
 | Video fonunun tündləşməsi (`brightness`) | `LinearGradient` / yarı şəffaf qara `View` örtük |
 | İsti işıq (radial-gradient spot) | `react-native-svg` `RadialGradient` (VoiceOrb.tsx-dakı `Blob` kimi) |
-| Canlı orb (conic-gradient) | `react-native-svg` bloblar — mövcud `VoiceOrb.tsx:87–102` |
+| Yazma halqaları (`.micrec`, 16 Dek; əvvəl conic-gradient “canlı orb” idi) | dairəvi `View` (borderRadius + border) + Reanimated `scale`/`opacity`; ikon görünür qalır (bu gün `HoldToTalk.tsx:168` yazarkən ikonu gizlədir, `VoiceOrb.tsx` bloblar çəkir — QERARLAR, 16 Dek, 1) |
 | Orb halqaları, zəng halələri | dairəvi `View` (borderRadius) + Reanimated `opacity` (VoiceOrb.tsx:84–85 artıq belədir) |
 | Kölgələr (`box-shadow`) | `theme.ts` `shadow` (iOS shadow* + Android `elevation`); yuxarı kölgə ResultPanel `elevation:12` kimi |
 | Dalğa (GlowLine), ağız, nəfəs | `GlowLine.tsx` (svg) + Reanimated `scaleY`/`translateY` |
