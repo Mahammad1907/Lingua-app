@@ -11,9 +11,9 @@ Tətbiqin koduna toxunulmayıb. Bütün rənglər, şrift ölçüləri, düyməl
 |---|---|---|
 | Başlıq 32 px + ağ situasiya kartı + ~100 px səhnə, İloranın üzü ~20 px | Başlıq yoxdur. Səhnə kənardan-kənara, ekranın yuxarı 58%-i. İloranın üzü ~120 px, sinədən yuxarı | Brif §2: “personaj böyük, öyrənənə yaxın, üzü və emosiyası aydın”. Üz-üzə hissi yalnız böyük üzlə yaranır |
 | Ağ situasiya kartı | 2 qısa sətir səhnənin üstündə, açıq şəffaf keçid (scrim) ilə, kart yoxdur | Brif §8, §11: “hər məlumat üçün ağ kart yaratma” |
-| Balon səhnənin içində, ▶ balonda | İloranın səs sətri aşağı vərəqin ən üst sətridir: ad + dalğa + 1x + ▶. Danışanda dalğa hərəkət edir, adın yanındakı nöqtə narıncı olur | Səs idarəsi səhnəyə “masanın kənarı” kimi bağlanır, üzün üstünü örtmür |
-| Mikrofon səhnədən ayrı, böyük bənövşəyi blok | Ağ vərəq = “sənin tərəfin”. Üst sətir İloranındır, alt sətir sənindir: Yaz · Mikrofon · Kömək. Gözləmə anında İloranın sətrində “Sənin növbən ↓” çıxır və mikrofona göstərir | Mikrofon söhbətin “növbəsi” kimi oxunur, ayrı vidcet kimi yox |
-| Danışma / dinləmə / gözləmə eyni görünürdü | 4 fərqli vəziyyət: danışır (ağız + isti işıq + dalğa), gözləyir (sakit nəfəs, “Sənin növbən”, mikrofon yumşaq döyünür), dinləyir (`ilora_listen` pozası, sənin səsin onun sətrinə “axır”), reaksiya (`ilora_smile`, mətn açılır) | Brif §2 və §9 |
+| Balon səhnənin içində, ▶ balonda | İloranın səs sətri aşağı vərəqin ən üst sətridir: ad + dalğa + 1x + ▶. Danışanda dalğa (koddakı GlowLine: sakitdə nazik xətt, səs gedəndə ortası qabarır) hərəkət edir, ▶ yerində ⏸ görünür (`parts.tsx:190–191`), adın yanındakı nöqtə narıncı olur | Səs idarəsi səhnəyə “masanın kənarı” kimi bağlanır, üzün üstünü örtmür |
+| Mikrofon səhnədən ayrı, böyük bənövşəyi blok | Ağ vərəq = “sənin tərəfin”. Üst sətir İloranındır, alt sətir sənindir: Yaz · Mikrofon · Kömək. Gözləmə anında İloranın sətrində koddakı “Sənin cavabın” yeri (`WaitBubble`, `TaskScreens.tsx:231–233`) çıxır | Mikrofon söhbətin “növbəsi” kimi oxunur, ayrı vidcet kimi yox |
+| Danışma / dinləmə / gözləmə eyni görünürdü | 4 fərqli vəziyyət: danışır (ağız + isti işıq + dalğa), gözləyir (sakit nəfəs, “Sənin cavabın” yeri; mikrofonun narıncı döyüntüsü təklifdir — sahib qərarı gözləyir), dinləyir (`ilora_listen` pozası, sənin səsin onun sətrinə “axır”), reaksiya (`ilora_smile`, İloranın cavabı ağ balonda — koddakı `SituationTalk`) | Brif §2 və §9 |
 | “Yazaraq cavab ver” kapsulu, “Kömək” kapsulu | Mikrofonun iki yanında dairəvi düymələr: “Yaz” və “Kömək” (ikon + qısa söz) | Bir əllə çatılır, ekranda yazı azalır |
 | S1-in bütün rejimləri eyni şablon | 6 vizual şablon: üz-üzə, qrup/növbə, uzaq plan (sən başla), əlindəki şəkil, telefon zəngi, video zəng | Brif §1, §12 |
 
@@ -22,7 +22,7 @@ Qəbul meyarı (brif §1): başlıq gizlədiləndə də S1 tanınır — böyük
 ## b) Pilot tapşırığın qısa situasiyası (d4_c10)
 
 - **Ekranda:** “İlora səndən soruşur.” / **“Cavab ver, sonra sualı ona qaytar.”**
-- **Kod:** `src/data/unit1/lesson4.ts:131–132` — `prompt: '{G} soruşur.\nCavab ver və sualı geri qaytar.'`, `rule: answerBack` (feeling + askFeeling), qəbul: “I'm fine, thanks. And you?”, “I'm OK. And you?” … “I'm not great. And you?” (xəritə, sətir 32).
+- **Kod:** `src/data/unit1/lesson4.ts:131–132` — `prompt: '{G} soruşur.\nCavab ver və sualı geri qaytar.'`, `rule: answerBack` (feeling + askFeeling), qəbul: “I'm fine, thanks. And you?”, “I'm OK. And you?” … “I'm not great. And you?” (xəritə, sətir 32). **Düzəliş (audit, 16 Dek):** d4_c10 bu gün adi `voice` tapşırığıdır — `situation` bloku və `reply` sətri **yoxdur** (`lesson4.ts:131–137`). Ona görə kodda bu tapşırıqda: çip “DƏRS 4 · DANIŞIQ” olur, “Sənin cavabın” yeri (WaitBubble) çıxmır, “Bir hissə qaldı!” siyahısı açılmır (`DesignLesson.tsx:1282` `task.situation` tələb edir; yarımçıq cavab “Fikrin aydındır!” verir, `:1319`), “Yazaraq cavab ver” yoxdur (`:1278`), İloranın reaksiyası çəkilmir. Maketdəki kadr 02 (yer), 05–06, 08 (reaksiya), 09 (siyahı), 10 (“Yazaraq yoxlat”) üçün **d4_c10-a `situation` bloku (`parts`, `samples`, `replies`/`reply`) yazılmalıdır** — bu yeni məzmundur (AGENTS 13 baxışı, AGENTS 21), ya da pilot üçün `situation`-ı olan tapşırıq seçilməlidir. Maketdəki “I'm OK, thanks!” d4_c11-in təkrar variantının `reply` sətridir (`lesson4.ts:147`), d4_c10-un yox.
 - **Yoxlama:** iki hissə qalır (hal + sual) → `Bir hissə qaldı` siyahısı ilə eyni dil (“Sualı ona qaytar”). İngiliscə cavab verilmir. “fine” məcbur edilmir, “I'm not great” da keçir.
 - **Brifin nümunəsindən fərq:** “İlora halını soruşur” yazmadım — o “How are you?” sualını azərbaycanca tərcümə edir, dərsin açar ifadəsini qulaqla tanımaq itir. “Sən də soruş” əvəzinə “sualı ona qaytar” saxladım: daha dəqiqdir və ipucu (`hint`) ilə eyni sözlərdir.
 - “Səhər kursda” sözləri çıxdı: səhnə (kurs dəhlizi, səhər işığı) bunu göstərir.
@@ -30,15 +30,15 @@ Qəbul meyarı (brif §1): başlıq gizlədiləndə də S1 tanınır — böyük
 ## c) Vəziyyətlər addım-addım
 
 1. **İlora danışır (kadr 1).** Tapşırıq açılan kimi sətir bir dəfə özü çalınır (mexanika §3.1 addım 1). Ağız açılıb-bağlanır, arxada isti işıq, dalğa hərəkətdədir. Mətn yoxdur. ▶ və 1x pulsuzdur (1x → 0.75x → 0.5x → 1.25x).
-2. **Gözləyir (kadr 2).** Sətir bitəndə: İlora sakit nəfəs alır, gözü səndədir. Sətirdə “Sənin növbən ↓”, mikrofonun xarici halqası narıncı döyünür.
-3. **Sən danışırsan (kadr 3).** Basılı saxla (və ya bir toxun, sonra yenə toxun — `HoldToTalk` belədir). İlora `listen` pozasına keçir; onun sətrində “dinləyir” və sənin səs səviyyən; mikrofon bənövşəyi qalır, ağ ikon görünür, ətrafında halqalar dalğa kimi yayılır (ortaq görünüş `base.css` `.micrec`, S1/S2/S3-də eyni — sahib, 16 Dek); Yaz və Kömək sönür, yazılar gizlənir (kod: “while listening only the orb”). 1.3 s susanda cavab göndərilir.
-4. **Nəticə.** Expo Go-da səs tanınmır → **Yoxlanmadı + Özünü dinlə (kadr 10)** — bu, əsas yoldur. Mətn koddakı kimidir (`DesignLesson.tsx:984`): “Səsin yazıldı, amma bu cihazda yoxlanmadı. Yenidən danışa və ya yoxlanmadan davam edə bilərsən.” “Sənin səsin” ▶ (öz yazın), “Nümunə” ▶, “Yenidən danış”, “Yazaraq yoxlat” (T10: Köməklə), əsas düymə **“Davam et”** (sahibin qərarı 1, `QERARLAR.md`; kodda hələ “Yoxlanmadı ilə davam et”). İlora reaksiya vermir (reaksiya yalnız #1–#3-dən sonra, mexanika §1.4).
-5. **Yazaraq cavab (kadr 4).** “Yaz” → klaviatura açılır. Səhnə kiçilir (İloranın üzü + onun ▶ sətri qalır), sahə klaviaturanın düz üstündədir, “Yoxla” sahənin içindəki ↑-dir. Yazılı cavab yazı bacarığına gedir (DAN-10).
-6. **Reaksiya (kadr 5).** Düzdürsə İlora gülümsəyir və “I'm OK, thanks!” deyir; onun hər iki sətrinin mətni indi açılır. Sənin cavabın sağda balon kimi görünür. Panel yığılı açılır (“Cavaba bax”), səhnə görünür qalır.
+2. **Gözləyir (kadr 2).** Sətir bitəndə: İlora sakit nəfəs alır, gözü səndədir. Sətirdə “Sənin cavabın” yeri (koddakı WaitBubble: mətn, rəng, ölçü koddan; ikon yoxdur). Mikrofonun xarici halqasının narıncı döyüntüsü təklifdir (kodda gözləmə vəziyyəti yoxdur, halqalar sabit lavandadır — sahib qərarı gözləyir).
+3. **Sən danışırsan (kadr 3).** Basılı saxla (və ya bir toxun, sonra yenə toxun — `HoldToTalk` belədir). İlora `listen` pozasına keçir; onun sətrində “dinləyir” və sənin səs səviyyən; mikrofon bənövşəyi qalır, ağ ikon görünür, ətrafında halqalar dalğa kimi yayılır (ortaq görünüş `base.css` `.micrec`, S1/S2/S3-də eyni — sahib, 16 Dek); Yaz və Kömək sönür, “Basılı saxla və danış” gizlənir (kod: “while listening only the orb”, `HoldToTalk.tsx:159, 171`); “İndi danışa bilmirəm” gizlənmir, yarı şəffaf qalır (`DesignLesson.tsx:1345` `disabled={voiceBusy}` → opacity .5). 1.3 s susanda cavab göndərilir.
+4. **Nəticə.** Expo Go-da səs tanınmır → **Yoxlanmadı + Özünü dinlə (kadr 10)** — bu, əsas yoldur. Mətn koddakı kimidir (`DesignLesson.tsx:984`): “Səsin yazıldı, amma bu cihazda yoxlanmadı. Yenidən danışa və ya yoxlanmadan davam edə bilərsən.” “Sənin səsin” ▶ (öz yazın), “Nümunə” ▶, “Yenidən cəhd et” (koddakı söz, `DesignLesson.tsx:1276`), “Yazaraq yoxlat” (T10: Köməklə); iki kapsul 360 px-də bir sıraya sığmır, kodda olduğu kimi iki sıraya düşür (`LessonSheets.tsx:266`), əsas düymə **“Davam et”** (sahibin qərarı 1, `QERARLAR.md`; kodda hələ “Yoxlanmadı ilə davam et”). İlora reaksiya vermir (reaksiya yalnız #1–#3-dən sonra, mexanika §1.4).
+5. **Yazaraq cavab (kadr 4).** “Yaz” → klaviatura açılır. Səhnə kiçilir (İloranın üzü + onun ▶ sətri qalır), sahə klaviaturanın düz üstündədir, “Yoxla” sahənin içindəki ↑-dir; sahə koddakı `Field`-dir (hündürlük 60, boş olanda ↑ boz), yer tutucu “Cavabını ingiliscə yaz”, altında koddakı qeyd “Yazılı cavab danışıq kimi sayılmır.” (`DesignLesson.tsx:1247–1249`). Yazılı cavab yazı bacarığına gedir (DAN-10).
+6. **Reaksiya (kadr 5).** Düzdürsə İlora gülümsəyir və “I'm OK, thanks!” deyir. Görünüş koddakı `SituationTalk`-dır (`TaskScreens.tsx:221–227, 1147–1161`): sənin cavabın sağda **yaşıl dolu balonda** (ağ yazı, ikon yoxdur), altında İloranın cavabı — 34 px avatar + ağ balon, balona toxunanda səslənir (ayrıca ▶ və “İlora: How are you?” təkrar sətri yoxdur). **Davranış dəyişikliyi (təklif):** panel yığılı açılır (“Cavaba bax”), səhnə görünür qalır — kodda panel açıq açılır (`collapsed=false`).
 7. **Panellər** (indi yalnız yazılı cavabla; səs tanıma qoşulandan sonra danışıqda da): Düz “Əla!” (kadr 6), Köməklə “Düzgündür” + “Köməklə qeyd olundu” (kadr 8), Bir hissə qaldı (kadr 9, İlora `listen` pozasında gözləyir; əsas düymə narıncı “Qalanını de” — sahib, 16 Dek; kiçik “Davam et”), Bir daha baxaq (kadr 7: istiqamət verir, düz cavabı göstərmir; əsas düymə qırmızı “Yenidən cəhd et” (məşq, nəticəni dəyişmir), kiçik kapsul “Davam et”; İlora sakit qalır), boz məşq paneli (kadr 11: “Bu, məşqdir. Nəticən dəyişmir.” + nümunə).
 8. **İndi danışa bilmirəm** → keçildi (mövcud `skipVoice`).
 
-İnteraktiv kadr (17) bu axının hamısını göstərir. Simulyasiya edilənlər kadrın başlığında yazılıb: səs çalınmır (yalnız dalğa və ağız), mikrofon yazmır və tanımır, yazılı cavab sadə yerli qayda ilə yoxlanır (iki hissə + “I fine” → am/is/are).
+İnteraktiv kadr (17) bu axının hamısını göstərir. Simulyasiya edilənlər kadrın başlığında yazılıb: səs çalınmır (yalnız dalğa və ağız), mikrofon yazmır və tanımır, yazılı cavab sadə yerli qayda ilə yoxlanır (iki hissə; “I fine” üçün d4_c10-un yeganə variantının mətni çıxır: “Halını de və “And you?” soruş.” — `am / is / are` mətni datada yoxdur, `kind: 'be'` variantı yeni məzmun olardı, AGENTS 21).
 
 ## d) Bütün S1 rejimləri üçün vizual şablonlar (real saylar)
 
@@ -53,7 +53,7 @@ Qəbul meyarı (brif §1): başlıq gizlədiləndə də S1 tanınır — böyük
 | **C. Qrup / növbə** (kadr 12) | İki adam yan-yana, aşağıda növbə zolağı “İlora → Lamir → Sən”, hər sətir təkrar dinlənir | Növbə sənindir 26, Ötür 1 (A → Sən → B) | ~27 |
 | **D. Uzaq plan — sən başla** (kadr 13) | Geniş səhnə, adam kiçik və hələ söhbətdə deyil, tərəf-müqabil səsi yoxdur, mikrofon narıncı çağırır | Sən başla 15 | 15 |
 | **E. Sənin əlində** (kadr 14) | Fakt ön planda (pasport, kart, şəkil, əşya), tərəf-müqabil arxada, “görmür” nişanı | Şəkildən de 11 + əşyadan asılı Cavab ver (məs. u6d4_c10 su/şirə) | ~20 |
-| **F. Telefon zəngi** (kadr 15) | Üz yoxdur: tünd zəng ekranı, dairəvi avatar, zəng saatı | zəng kanalı (bütün rejimlərdə) | ~22 |
+| **F. Telefon zəngi** (kadr 15) | Üz yoxdur: koddakı ortaq zəng kartı (`CallPanel`: ağ kart, 76 px dairəvi avatar, “Telefon” nişanı, vaxt) | zəng kanalı (bütün rejimlərdə) | ~22 |
 | **G. Video zəng** (kadr 16) | Tam ekran video, küncdə “Sən” pəncərəsi | review/pool variantları (məs. d4_c10 review: Lamir video zəng) | review-larda |
 
 **Yorğunluğu azaltmaq qaydaları:**
@@ -76,22 +76,23 @@ Qəbul meyarı (brif §1): başlıq gizlədiləndə də S1 tanınır — böyük
 | Göz qırpma (bağlı göz qapağı parçası, hər adam üçün) — istəyə bağlı | 7 | ~3 KB → 0.02 MB | hamısı |
 | **Cəmi** | | **≈1.2–2.8 MB** | U1–U4 üçün yalnız İlora/Lamir/Tessa HD tətbiqdə (~0.8 MB), qalanı bölmə səsi ilə yüklənsin (AGENTS 16) — sahibin razılığı lazımdır |
 
-**Yeni kod (tətbiq mərhələsində):** S1 ScreenHost-da şablon seçimi; `FaceStage` (kəsik qutu + baş mərkəzi ilə yerləşdirmə, poza dəyişimi, ağız overlay-i — Reanimated `scaleY`); partner sətri komponenti (mövcud `GlowLine` + sürət + `SoundButton`); “Sənin növbən” nişanı; mikrofonun yan düymələri; “Özünü dinlə” paneli (öz yazın `RecorderHold`-un `uri`-si ilə `useAudioPlayer`, Expo Go-da işləyir); növbə zolağı, zəng/video çərçivələri. Yeni paket yoxdur.
+**Yeni kod (tətbiq mərhələsində):** S1 ScreenHost-da şablon seçimi; `FaceStage` (kəsik qutu + baş mərkəzi ilə yerləşdirmə, poza dəyişimi, ağız overlay-i — Reanimated `scaleY`); partner sətri komponenti (mövcud `GlowLine` + sürət həbi + ▶/⏸ — koddakı `AudioBar`; sahib qərarı gözləyir: ortaq `AudioPanel` qalsın, yoxsa bu sətir bütün danışıq ekranlarında olsun); mikrofonun yan düymələri; “Özünü dinlə” paneli (öz yazın `RecorderHold`-un `uri`-si ilə `useAudioPlayer`, Expo Go-da işləyir); növbə zolağı, zəng/video çərçivələri. Yeni paket yoxdur.
 
 **Ziddiyyətlər və seçdiyim alternativ:**
 1. **Klaviatura:** indi klaviatura açılanda heç nə kiçilmir, səhifə sürüşür (`DesignLesson.tsx:278–285`, `ArtFit = 1` 1413). Mənim təklifim: yazı kiçilmir, yalnız şəkil (səhnə) yığılır — bu AGENTS 9 (“əvvəl şəkillər kiçilir”) ilə uyğundur, amma indiki S1 kodundan fərqlidir. Sahib istəməsə: səhnə yerində qalır, səhifə sahəyə sürüşür (İlora görünməz olur).
 2. **“Yoxla” düyməsi:** yazı rejimində indi sahənin altında böyük “Yoxla” var (1343). Klaviatura açıq olanda mən sahənin içindəki ↑ düyməsini (`Field onSend`, `parts.tsx:303`) istifadə etdim, çünki 640 px-də ikisi də sığmır. Klaviatura bağlı olanda böyük “Yoxla” qala bilər.
 3. **“Yazaraq cavab ver” → “Yaz”:** dairəvi düymə altında qısa söz. Bu S1-ə xas yeni elementdir; AGENTS 8-ə görə başqa danışıq ekranlarında da eyni olmalıdır (S2, S3).
 4. **Yoxlanmadı düyməsi:** ortaq qərar: koddakı “Yoxlanmadı ilə davam et” (1279) və kodun mətni (984). Mexanika §3.1-6 “Davam et” deyir — bu fərq sahibə sualdır (sual 9).
-5. **Növ çipi:** “DƏRS 4 · SİTUASİYA” əvəzinə qısa “DANIŞ” (ZƏNG, VİDEO). Sahə azdır; dərs nömrəsi başlıqda/menyuda qalsın.
+5. **Növ çipi (düzəliş, audit 16 Dek):** maketlər indi koddakı çipi göstərir — öz sətrində, “DƏRS 4 · DANIŞIQ” (`parts.tsx:79–85, 333–334`: 14 px extrabold, ikon 16; `kindOf` d4_c10 üçün “Danışıq” verir, çünki `situation` yoxdur — əvvəl burada yazılan “DƏRS 4 · SİTUASİYA” səhv idi; “Situasiya” yalnız `situation` bloku olan tapşırıqda çıxır, `DesignLesson.tsx:1542`). Çipdə vaxt, “Danış”, “Video” növü kodda yoxdur; “Zəng” yalnız dinləmə zəngindədir (`:1538`). Qısa çip (“DANIŞ”) istənilsə, bu altı maketin hamısı üçün bir sahib qərarıdır.
 6. **Vizual teq:** d4_c10 faylda `yungul` (“kiçik avatar kifayətdir”). Mən **yaxın plan (portret)** seçdim: kanal üz-üzədir, U1-in pilot tapşırığıdır. Amma yaxın plan **HD poza gözləyir**; HD gələnə qədər pilot orta planla gedir (kadr 02b). Təklif: teq faylına üçüncü növ `portret` əlavə olunsun (bir adam + mövcud fon, rekvizitsiz).
-7. Təsdiqlənmiş qərarlar dəyişmir: bir tapşırıq = bir nəticə; yazılı cavab = yazı; Yoxlanmadı + Özünü dinlə; “Bir daha baxaq” qırmızı, məşq boz; reaksiya yalnız düzdən sonra; İngiliscə mətn cavabdan əvvəl görünmür; xal/XP dəyişmir; tətbiq “AI” demir.
+7. Təsdiqlənmiş qərarlar dəyişmir: bir tapşırıq = bir nəticə; yazılı cavab = yazı; Yoxlanmadı + Özünü dinlə; “Bir daha baxaq” qırmızı, məşq boz; reaksiya yalnız düzdən sonra; xal/XP dəyişmir; tətbiq “AI” demir.
+8. **Kod dəyişikliyi (əvvəl “dəyişmir” siyahısında idi — səhv):** “İngiliscə mətn cavabdan əvvəl görünmür”. Bu gün kod tərəf-müqabilin sətrini cavabdan əvvəl həmişə göstərir (`DesignLesson.tsx:1120–1121`, `AudioPanel title={<TapText text={audio} …/>}`, 22/28, sözlərə toxunmaq olur). Maketdəki kimi olması üçün: `title` reaksiyaya qədər gizlənir, səs çalınmasa (oflayn) göstərilir.
 
 **Zəif Android (DAN-13):** ekranda 1 fon + 1 poza (hər biri 20–55 KB). Fonun bulanıqlığı bir dəfə (`blurRadius` və ya əvvəlcədən bulanıq fayl), hər kadrda yox. Hərəkətlər yalnız `transform/opacity` (Reanimated, UI thread): nəfəs, ağız, dalğa, mikrofon halqası. “Nəticə anı” ayarı söndürüləndə və ya cihaz zəif sayılanda: nəfəs, isti işıq, halqa döyüntüsü sönür; ağız və dalğa qalır (kimin danışdığını göstərir). `prefers-reduced-motion`/sistem ayarı da hamısını söndürür. Pozalar tapşırıq açılanda əvvəlcədən yüklənir ki, dəyişəndə boşluq olmasın.
 
 **Oflayn:** U1–U4 səsləri tətbiqin içindədir. Şəkillər (`cut/*.webp`) hələ tətbiqdə **yoxdur** — əvvəlcə `assets/`-ə əlavə olunmalıdır (aşağıda “Art dürüstlüyü”); bundan sonra internetsiz işləyir. Danışıq Expo Go-da onsuz da “Yoxlanmadı”dır; “Özünü dinlə” telefondakı yazını oxuyur. U5+ səsi yüklənməyibsə və internet yoxdursa: tərəf-müqabilin sətrinin mətni göstərilir (vəziyyət 8, mexanika §3.1), danışıq adi qaydada davam edir.
 
-**Toxunma və mətn:** düymələr ≥44 px (sürət 44, yan düymələr 56, mikrofon 100, əsas düymə 60). Paneldəki ▶ çiplər kodda 40 px + `hitSlop 4` (= 48). Ən kiçik mətn 13 px (çip, status), ingiliscə mətn ≥15 px.
+**Toxunma və mətn:** ölçülər koddandır: sürət həbi 40×58 + `hitSlop 6` (`parts.tsx:389–392`), ▶/⏸ 52, yan düymələr 56 (təklif), mikrofon 87 (koddakı 112-nin sıx rejimi, ×0.78), əsas düymə 60, kiçik kapsullar 38 + `hitSlop 6`. Paneldəki ▶ çiplər kodda 40 px + `hitSlop 4` (= 48). Ən kiçik mətn: zəng kartının nişanı 11.5 px (koddakı `CallPanel`), qalanı ≥13 px; ingiliscə mətn ≥15 px.
 
 ## f) Özünüqiymətləndirmə və sahibə suallar
 
@@ -141,9 +142,9 @@ Qəbul meyarı (brif §1): başlıq gizlədiləndə də S1 tanınır — böyük
 
 **İlk səhv düz cavabı göstərmir (ortaq qərar 6).** Kadr 07 yalnız istiqamət verir. Nümunə yalnız ikinci (məşq) səhvdən sonra açılır (kadr 11, §2.3 addım 3).
 
-**Mikrofon halqası (SHOULD).** Orb 92 px, halqalar +18/+32 px; “Basılı saxla və danış” halqadan 14 px aşağıda; döyüntü indi yalnız şəffaflıqdır (ölçü dəyişmir), ona görə yazının və həblərin (kadr 12, 13) üstünə düşmür.
+**Mikrofon halqası (düzəliş, audit 16 Dek).** Ölçülər koddandır: `VoiceOrb.tsx:13, 84–89` ORB 112, halqalar 138/168, kölgə yoxdur; ikon 40 (`HoldToTalk.tsx:168`). 360×640-da yer azdır, ona görə **S1 koddakı sıx rejimdə çəkilib** (`DenseFit`, `HoldToTalk.tsx:163–164, 172`): hər şey ×0.78 → orb 87, halqalar 108/131, ikon 31, və ikinci sətir (“Buraxanda cavabın göndəriləcək.”) göstərilmir. Döyüntü yalnız şəffaflıqdır (ölçü dəyişmir).
 
-**Zəng ekranları yüngülləşdi.** Kadr 15 və 16-da fon isti açıq (#FBF4EA → #F3E4D2), aşağı vərəq ağ, idarələr adi S1 kimi. Tünd yalnız zəng kartında (dairəvi avatar, boz #2E3140) və video kartında (tündləşdirilmiş mətbəx + Lamir + “Sən” pəncərəsi). Bənövşəyi yalnız düymələrdədir.
+**Zəng ekranları yüngülləşdi.** Kadr 15 və 16-da fon isti açıq (#FBF4EA → #F3E4D2), aşağı vərəq ağ, idarələr adi S1 kimi. Zəng kartı (kadr 15) koddakı ortaq `CallPanel`-dir (`parts.tsx:224–254`, 9 Dek təsdiqlənib): ağ kart, 76 px avatar + halə, ad 19 px, “Telefon” nişanı + vaxt; kartın öz səs zolağı çəkilməyib, səs idarəsi aşağıdakı sətirdədir (sahib qərarı gözləyir). Tünd yalnız video kartındadır (tündləşdirilmiş mətbəx + Lamir + “Sən” pəncərəsi). Bənövşəyi yalnız düymələrdədir.
 
 **Video zəng şablonu (SHOULD).** S1_16 (video zəng) S1-ə məxsusdur. S3-ün 19-cu kadrı başqa çərçivə almalıdır (qrup zəngi, iki pəncərə) — bu S3-ün faylıdır, mən dəyişmədim.
 
@@ -173,3 +174,28 @@ Kod bu gün bir `HoldToTalk` işlədir (orb 112, sıx rejimdə ×0.78); qərar A
 | Pasport, “Sən” pəncərəsi, klaviatura | adi `View` + `Text` (klaviatura sistemindir) |
 
 **Zəif cihaz profili (DAN-13).** Normal: nəfəs, ağız, dalğa, isti işıq, orb döyüntüsü. **Zəif cihaz / “Nəticə anı” söndürülüb:** yalnız ağız hərəkəti + bir dalğa; nəfəs yox, işıq döyüntüsü yox, orb halqası sabit. Hamısı Reanimated shared value ilə UI thread-də; `setState` dövrləri yoxdur (maketdəki `setInterval` yalnız brauzer simulyasiyasıdır).
+
+---
+
+## Audit düzəlişləri (16 dekabr 2026) — maket koda uyğunlaşdırıldı
+
+Maket koddan fərqlənən yerlərdə düzəldildi (hər bənddə kod sətri). Ortaq hissələr `base.css`-dəndir: `.kchip`, `.spd`, `.gl`, `.wait`, `.micrec`, `.rpmain/.rpacts/.rpsmall`.
+
+**Maketdə düzəldi (kod dəyişmir):** növ çipi (öz sətrində, “DƏRS 4 · DANIŞIQ”); səs gedəndə ⏸ (`Icons.tsx:15`); dalğa = GlowLine (sakitdə nazik xətt, `GlowLine.tsx:51–73`); sürət həbi 40/58/18 və ▶ 52/24 (`parts.tsx:187–191, 389–392`); “Sənin cavabın” yeri (WaitBubble); mikrofon sıx rejimdə 87 px, kölgəsiz; yazarkən “İndi danışa bilmirəm” yarı şəffaf; cavab balonu yaşıl dolu, reaksiya avatar + ağ balon (`SituationTalk`); “Əla!” / “Düzgündür” panelində qısa sətir `task.why` (“Halını dedin və sualı qaytardın.”, `DesignLesson.tsx:1314`); “Köməklə qeyd olundu.” (`LessonSheets.tsx:77`); kiçik kapsullar 38 px; Yoxlanmadı-da “Yenidən cəhd et”; lavanda nümunə çipinin yazısı bənövşəyi (`LessonSheets.tsx:29`); “Cavaba bax” 8/16, düymədən 10 px yuxarı; yazı sahəsi 60 px, boz ↑, koddakı yer tutucu və qeyd; Kömək vərəqi koddakı `Sheet` + addımlar (tutacaq, tünd fon, 44 px ikon, 26 px başlıq, addım zolağı, 36 px ✕, ipucu 17 bold, “İlk sözü göstər” qutusu, söz qutusu, “▶ Səsi yenidən dinləmək pulsuzdur.”); avatarlar tətbiqin portretləri + rəngli halqa (`TaskScreens.tsx:28–38`); zəng kartı `CallPanel`; başlıq boşluğu 6/18/10 (`parts.tsx:335`); səhv panelinin mətni datadakı variantdan.
+
+**Kömək vərəqində bir fərq:** d4_c10 üçün kod “İLK SÖZ” yox, **“BELƏ BAŞLAYA BİLƏRSƏN”** yazır (`firstWordOf` → `free: true`, çünki qayda `goals`-ludur — `designLesson.ts:406`, `DesignLesson.tsx:1371`); söz “I'm”, “…” yoxdur. Maket bunu göstərir.
+
+**Kod dəyişikliyi olaraq qalanlar (maket təklifi göstərir):**
+1. Tərəf-müqabilin ingiliscə sətri cavabdan əvvəl gizli (bu gün kod göstərir, `DesignLesson.tsx:1120–1121`) — §e-8.
+2. Nəticə paneli düz cavabda yığılı açılır (bu gün açıq açılır).
+3. Klaviatura açıq olanda “Yoxla” sahənin içindəki ↑ (QERARLAR 2).
+4. Yoxlanmadı panelində “Özünü dinlə” qutusu, “Yazaraq yoxlat” (T10), əsas düymə “Davam et” (QERARLAR 1).
+5. Yazarkən mikrofon ikonu görünür, halqalar yayılır (QERARLAR, “6 detal” 1); “Yenidən cəhd et” / “Qalanını de” düymələri (QERARLAR 6, 7).
+
+**Yeni məzmun lazımdır (yazılanda AGENTS 13 baxışı):** d4_c10 üçün `situation` bloku (hissələr: “Halını dedin” / “Sualı ona qaytar”, nümunələr) və İloranın cavab sətri (`reply` / `situation.replies`); istənilsə `kind: 'be'` variantı (“I fine” üçün am / is / are izahı).
+
+**Yeni ikon lazımdır:** kadr 14-dəki “görmür” (göz üstündən xətt) ikonu `Icons.tsx`-də yoxdur — maketdəki çəkiliş təxminidir. Kadr 16-da video ikonu çipdən çıxdı (kodda belə növ yoxdur).
+
+**Sahib qərarı gözləyən (maketdə dəyişdirilmədi):** (a) səs kartı — ortaq `AudioPanel` (avatar, “kim · 0:02”) əvəzinə bir sətirlik “partner sətri”; (b) mikrofonun yanında dairəvi “Yaz” və “Kömək” düymələri (kodda Kömək kapsuldur, bənövşəyi yazı ilə; “Yazaraq cavab ver” yalnız Yoxlanmadı panelindədir); (c) gözləmə anında mikrofonun narıncı döyüntüsü. Kadr 15-də zəng kartının səs zolağı (a)-dan asılıdır, ona görə çəkilməyib. Kadr 03-dəki səs səviyyəsi sütunları (“dinləyir”) da təklifdir, kodda yoxdur.
+
+**Təxmini qalanlar:** GlowLine maketdə CSS ilə çəkilib (kodda hər kadrda yenidən qurulan SVG zolağıdır); hündürlüyü koddakı 22 px-dir. Zəng kartının alt boşluğu 14 px-dir (kodda 8, çünki altında səs zolağı gəlir). Personaj şəkilləri (`cut/*.webp`) tətbiqdə hələ yoxdur.
