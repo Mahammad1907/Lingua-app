@@ -1,0 +1,35 @@
+{
+  "Ilora": {
+    "neutral": "hd2/01-Ilora-neutral.png",
+    "mouth": {
+      "x": 442,
+      "y": 498
+    },
+    "blink": {
+      "x": 343,
+      "y": 345
+    }
+  },
+  "Lamir": {
+    "neutral": "hd2/05-Lamir-neutral.png",
+    "mouth": {
+      "x": 436,
+      "y": 496
+    },
+    "blink": {
+      "x": 378,
+      "y": 348
+    }
+  },
+  "Tessa": {
+    "neutral": "hd2/09-Tessa-neutral.png",
+    "mouth": {
+      "x": 459,
+      "y": 578
+    },
+    "blink": {
+      "x": 364,
+      "y": 428
+    }
+  }
+}

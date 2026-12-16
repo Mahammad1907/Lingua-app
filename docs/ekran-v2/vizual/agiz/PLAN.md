@@ -32,10 +32,24 @@ Reanimated + adi şəkil ilə qurulur.
   onlarla əvəz olunur. Şəkil köhnə kiçik İlora şəklidir (419 px), ona görə bir az bulanıqdır.
 - `../SEKIL_PROMPTLARI_4_AGIZ.txt` — 18 prompt (İlora, Lamir, Tessa × 6 forma).
 
+## Real ağız və göz şəkilləri (16 Dek, ikinci mərhələ)
+
+- ChatGPT-nin 21 şəkli gəldi (`../chatgpt/agiz/`: 3 personaj × 6 ağız + 3 göz qırpma); yoxlama
+  `../chatgpt/YOXLAMA_HD2_HEREKET.md` sonunda — hamısı qəbul.
+- `kes_qatlar.py` → `qatlar/<Ad>/{B,A,E,O,F,blink}.png` + `qatlar/qatlar.json` (yerləri). Bütün ağız formaları
+  eyni sahəni örtür (birləşmiş maska), ona görə istənilən forma istənilən formadan sonra iz qoymadan gəlir.
+  Ağızdan kənarda dəyişiklik varsa skript səhv verir. Cəmi ~740 KB, hamısı sənəd qovluğundadır (tətbiqə hələ girmir).
+- `canli_numune.py` v2 → `ilora_canli_numune.mp4` (10 s, ~690 KB). Gemini rəyindən götürülənlər: real ağız qatları,
+  formalar arası bir kadrlıq yumşaq keçid, təsadüfi göz qırpma (2,5–5 s, təxminən 4-dən biri ikiqat), nəfəs 1 %,
+  yüngül yırğalanma ±0,6°, danışarkən baş ±1° və səsə görə 3 px başını yüngülcə tərpətmə, gülümsəyəndə qaşlar 3 px qalxır.
+  Gemini-nin ±2° baş dönməsi götürülmədi: baş düz şəkildən kəsilir, çox dönsə boyun tikişi görünər.
+- Bilinən həddi: “fine” kimi sözlərdə “a” səsi bəzən dairəvi (O) forma alır — səsdən formant ölçmək 100 % dəqiq deyil.
+  Göz üçün danışıq təbii görünür; Google TTS söz vaxtları gələndə dəqiqləşə bilər.
+
 ## Növbəti addımlar
 
-1. Sahib 2-ci HD paketi, sonra 4-cü ağız paketini ChatGPT-də çəkdirir.
-2. Kəsmə skripti: “sakit” + 6 forma → ağız parçaları + yer; ağızdan kənar fərq yoxlaması.
+1. ✅ Ağız + göz paketi və kəsmə skripti (yuxarıda).
+2. Sahib videoya baxır: hərəkət “bilinmir”mi?
 3. Bütün personaj səsləri üçün cədvəllər (`src/data/lipSync.ts`, avtomatik yaradılır) + yoxlama (`check-all`-a).
 4. `TalkingMouth` komponenti, əvvəl S1 pilotunda; telefonda sinxron yoxlaması.
 5. Sonra: köməkçilər (4 nəfər) üçün də ağız paketi; Google TTS ilə yeni səslərdə söz vaxtları (daha dəqiq F və

@@ -37,3 +37,19 @@ Redo action Prompt 15 (cafe worker apologising). Keep his face, beard, clothes, 
 ```
 
 Yeni şəkillər gələndə eyni yoxlama təkrarlanır (baş sahəsi “sakit” şəkillə müqayisə).
+
+## 2-ci yükləmə (16 Dek, commit 5a22b034): ağız + göz paketi, 14 və 15 yenidən
+
+Hər şəkil öz “sakit” şəkli ilə (hd2/01, 05, 09) piksel-piksel müqayisə olundu.
+
+| Şəkil | Nəticə | Qeyd |
+|---|---|---|
+| agiz 01, 07, 13 (bağlı) | ✅ | “Sakit” şəklin eynisidir (0 % fərq). |
+| agiz 02–06 İlora | ✅ | Dəyişən yalnız ağız sahəsidir (şəklin 0,2–0,8 %-i), baş, saç, gözlər yerindədir. |
+| agiz 08–12 Lamir | ✅ | Eyni: yalnız ağız (0,2–0,8 %). |
+| agiz 14–18 Tessa | ✅ | Eyni: yalnız ağız (0,1–0,5 %). |
+| agiz 19–21 göz qırpma | ✅ (kəsmə ilə) | Dəyişən yalnız göz sahəsidir. Göz ətrafında ChatGPT dərini zəif rəngləyib (Lamirdə ən çox — kvadrat kimi görünə bilərdi); kəsmə skripti yalnız gözün özünü götürür, bu rəng ləkəsi alınmır. |
+| hereket 14 İlora cib axtarır | ✅ | Bir əli cibində, o biri cibin üstündə, baxışı aşağı — “açarım haradadır?” kimi oxunur. |
+| hereket 15 kafe işçisi üzr istəyir | ✅ | Əli ürəyinin üstündə, o biri ovucu açıq, utancaq təbəssüm — artıq “salam” kimi oxunmur. |
+
+Kəsilmiş qatlar: `../agiz/qatlar/` (`../agiz/kes_qatlar.py`).

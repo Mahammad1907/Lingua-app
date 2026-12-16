@@ -1,0 +1,94 @@
+"""Cut mouth and blink layers from the ChatGPT HD images (16 Dec 2026), own tools only.
+
+Input: docs/ekran-v2/vizual/chatgpt/hd2 (neutral) + chatgpt/agiz (01–18 mouths, 19–21 blink).
+For each character:
+  - check: a shape image may change only its own area (mouth box / eye box); anything else → error;
+  - mouth mask = union of the strongly changed pixels of all mouth shapes, widened 10 px, soft edge —
+    every mouth patch covers the same area, so any shape can follow any other without leftovers;
+  - blink mask = only the strongly changed eye pixels (the faint colour tint ChatGPT left around the eyes is not taken).
+Output: agiz/qatlar/<Name>/{B,A,E,O,F,blink}.png (RGBA, cropped) + agiz/qatlar/qatlar.json (x, y of each patch).
+Shapes (scripts/lipsync.py): B slightly open, A wide open, E wide (i), O round, F f/v; X = the neutral image itself.
+Usage: python3 docs/ekran-v2/vizual/agiz/kes_qatlar.py
+"""
+import json, os, sys
+import numpy as np
+from PIL import Image, ImageFilter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.abspath(os.path.join(HERE, '..', 'chatgpt'))
+OUT = os.path.join(HERE, 'qatlar')
+CHARS = {
+    'Ilora': ('hd2/01-Ilora-neutral.png', 1, 'agiz/19-Ilora-blink.png'),
+    'Lamir': ('hd2/05-Lamir-neutral.png', 7, 'agiz/20-Lamir-blink.png'),
+    'Tessa': ('hd2/09-Tessa-neutral.png', 13, 'agiz/21-Tessa-blink.png'),
+}
+ORDER = ['X', 'B', 'A', 'E', 'O', 'F']          # agiz/NN order: closed, slightly-open, wide-open, wide, round, fv
+STRONG = 60                                      # summed RGB difference that counts as "drawn differently"
+
+
+def load(rel):
+    return Image.open(os.path.join(SRC, rel)).convert('RGBA')
+
+
+def flat(im):
+    a = np.array(im).astype(float)
+    return a[..., :3] * (a[..., 3:] / 255)
+
+
+def changed(a, b):
+    return np.abs(flat(a) - flat(b)).sum(-1) > STRONG
+
+
+def soft(mask, grow, blur):
+    m = Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(grow * 2 + 1))
+    return np.array(m.filter(ImageFilter.GaussianBlur(blur)))
+
+
+def box(m):
+    ys, xs = np.where(m > 0)
+    return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+
+
+def patch(img, alpha, bb, path):
+    p = np.array(img).copy()
+    p[..., 3] = np.minimum(p[..., 3], alpha)
+    Image.fromarray(p[bb[1]:bb[3], bb[0]:bb[2]]).save(path, optimize=True)
+
+
+meta, errors = {}, []
+for name, (neu, first, blink_rel) in CHARS.items():
+    base = load(neu)
+    shapes = {}
+    for i, sh in enumerate(ORDER):
+        rel = next(f for f in os.listdir(os.path.join(SRC, 'agiz')) if f.startswith(f'{first + i:02d}-{name}'))
+        shapes[sh] = load('agiz/' + rel)
+    if changed(base, shapes['X']).any():
+        errors.append(f'{name}: closed mouth image differs from neutral')
+    union = np.zeros(base.size[::-1], bool)
+    for sh in ORDER[1:]:
+        union |= changed(base, shapes[sh])
+    mouth = soft(union, 10, 4)
+    mb = box(mouth)
+    bimg = load(blink_rel)
+    eyes = changed(base, bimg)
+    eye = soft(eyes, 8, 3)
+    eb = box(eye)
+    for sh in ORDER[1:]:                         # nothing may change outside the mouth area
+        out = changed(base, shapes[sh]) & (mouth == 0)
+        if out.sum() > 20:
+            errors.append(f'{name} {sh}: {int(out.sum())} px changed outside the mouth')
+    if eb[3] > mb[1]:
+        errors.append(f'{name}: eye area overlaps the mouth area')
+    d = os.path.join(OUT, name)
+    os.makedirs(d, exist_ok=True)
+    meta[name] = {'neutral': neu, 'mouth': {'x': mb[0], 'y': mb[1]}, 'blink': {'x': eb[0], 'y': eb[1]}}
+    for sh in ORDER[1:]:
+        patch(shapes[sh], mouth, mb, os.path.join(d, f'{sh}.png'))
+    patch(bimg, eye, eb, os.path.join(d, 'blink.png'))
+    print(f'{name}: mouth box {mb}, eye box {eb}')
+
+with open(os.path.join(OUT, 'qatlar.json'), 'w') as f:
+    json.dump(meta, f, indent=2)
+if errors:
+    print('\n'.join(errors)); sys.exit(1)
+print('OK', OUT)
