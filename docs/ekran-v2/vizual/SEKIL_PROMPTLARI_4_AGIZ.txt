@@ -1,0 +1,45 @@
+IMPORTANT: Generate ALL 18 images below, one after another, each as a SEPARATE image, in this order (Prompt 1 … Prompt 18). Do not ask me questions, do not stop after the first image — continue until all 18 are done. If you must stop because of a limit, tell me the number of the last finished image so I can write "continue".
+
+Attach: the canon references (Ilora, Lamir, Tessa sheets) AND the HD waist-up "neutral" images you already made for them (HD pack Prompt 1 = Ilora, Prompt 5 = Lamir, Prompt 9 = Tessa). Those neutral images are the BASE: every image here is that neutral image with ONLY THE MOUTH changed.
+
+You are drawing MOUTH SHAPES for lip sync in BilTalk, an English-learning app for adults. In the app the mouth area of these images is cut out by a script and placed over the neutral image while the character speaks, switching many times a second. So everything outside the mouth must stay pixel-identical to the neutral image, or the cut will show.
+
+Rules for EVERY image:
+- Start from the attached neutral image of that character. Same canvas size, same framing, same scale, same pose, same head position, same eyes, eyebrows, nose, hair, clothes, colours, line weight, shading and light. Do NOT redraw the face — change ONLY the lips, teeth and tongue inside the mouth area.
+- The mouth stays the same width and in the same place as in the neutral image; only its opening changes. The chin and the jaw line do not move.
+- Same flat 2D vector style as the references: soft dark-brown lip line, dark plum inside of the mouth, simple white teeth (one shape, no separate teeth lines), soft pink tongue when visible. Calm, natural, not exaggerated, not cartoon-funny.
+- Transparent background. NO text, letters, numbers, logos or speech bubbles. NO watermark.
+
+The six shapes (same order for each character):
+  1. CLOSED — lips gently together, relaxed, a calm neutral expression (as when saying "m", "b", "p" or resting).
+  2. SLIGHTLY OPEN — lips parted a little, the edge of the upper teeth just visible (as in "s", "t", "n" or a soft "uh").
+  3. WIDE OPEN — the jaw dropped, mouth open about twice as tall as shape 2, upper teeth and a little tongue visible (as in "a" in "fine" or "hi").
+  4. WIDE — lips stretched sideways in a slight smile, teeth together and visible, small opening (as in "ee" in "meet" or "e" in "yes").
+  5. ROUND — lips rounded and pushed slightly forward into a small "o", no teeth (as in "o" in "no" or "oo" in "you").
+  6. F/V — upper teeth resting on the lower lip, lips slightly apart (as in "f" in "fine" or "v").
+
+--- ILORA (silver-lavender bob, purple star hair clip, purple t-shirt with a white star) ---
+Prompt 1. ILORA, EXACTLY the neutral image (HD Prompt 1) — only the mouth: shape 1 CLOSED.
+Prompt 2. ILORA, EXACTLY the neutral image — only the mouth: shape 2 SLIGHTLY OPEN.
+Prompt 3. ILORA, EXACTLY the neutral image — only the mouth: shape 3 WIDE OPEN.
+Prompt 4. ILORA, EXACTLY the neutral image — only the mouth: shape 4 WIDE.
+Prompt 5. ILORA, EXACTLY the neutral image — only the mouth: shape 5 ROUND.
+Prompt 6. ILORA, EXACTLY the neutral image — only the mouth: shape 6 F/V.
+
+--- LAMIR (brown quiff, orange hoodie with white drawstrings, purple t-shirt under it) ---
+Prompt 7. LAMIR, EXACTLY the neutral image (HD Prompt 5) — only the mouth: shape 1 CLOSED.
+Prompt 8. LAMIR, EXACTLY the neutral image — only the mouth: shape 2 SLIGHTLY OPEN.
+Prompt 9. LAMIR, EXACTLY the neutral image — only the mouth: shape 3 WIDE OPEN.
+Prompt 10. LAMIR, EXACTLY the neutral image — only the mouth: shape 4 WIDE.
+Prompt 11. LAMIR, EXACTLY the neutral image — only the mouth: shape 5 ROUND.
+Prompt 12. LAMIR, EXACTLY the neutral image — only the mouth: shape 6 F/V.
+
+--- TESSA (big dark curly hair, small orange star clip, purple-and-white varsity jacket, white top) ---
+Prompt 13. TESSA, EXACTLY the neutral image (HD Prompt 9) — only the mouth: shape 1 CLOSED.
+Prompt 14. TESSA, EXACTLY the neutral image — only the mouth: shape 2 SLIGHTLY OPEN.
+Prompt 15. TESSA, EXACTLY the neutral image — only the mouth: shape 3 WIDE OPEN.
+Prompt 16. TESSA, EXACTLY the neutral image — only the mouth: shape 4 WIDE.
+Prompt 17. TESSA, EXACTLY the neutral image — only the mouth: shape 5 ROUND.
+Prompt 18. TESSA, EXACTLY the neutral image — only the mouth: shape 6 F/V.
+
+If any image changes something outside the mouth (the eyes, the head position, the hair or the size), redo it: "Redo Prompt N. Keep everything exactly as the neutral image; change only the mouth."
