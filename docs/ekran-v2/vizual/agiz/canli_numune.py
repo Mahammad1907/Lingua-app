@@ -3,7 +3,7 @@
 v2 uses the real ChatGPT mouth and blink images (layers cut by kes_qatlar.py) and Gemini's review points:
   - mouth: timeline from scripts/lipsync.py; each shape is a real drawn layer (agiz/qatlar/Ilora/B, A, E, O, F);
     shapes switch on a frame with no cross-fade (a cross-fade of two different mouths showed a "double mouth");
-    İlora's f/v image (06) is drawn in another lip style — until it is redrawn, B stands in for F;
+    İlora's f/v image (06) was redrawn in the same thin-line style (ChatGPT, 16 Dec 2026);
   - blink: the real closed-eyes layer, at random 2.5–5 s gaps (fixed seed, so every render is the same),
     about one in four is a double blink; closing 50 ms, closed 40 ms, opening 70 ms;
   - breathing: body scaleY 1.000 → 1.010, anchored at the bottom, 3.6 s cycle;
@@ -41,7 +41,6 @@ IW, IH = neutral.size
 NECK_Y = 640
 meta = json.load(open(f'{LAY}/qatlar.json'))['Ilora']
 MOUTHS = {s: Image.open(f'{LAY}/Ilora/{s}.png') for s in 'BAEOF'}
-MOUTHS['F'] = MOUTHS['B']                       # 06-Ilora-fv waits for a redraw (other lip style)
 BLINK = Image.open(f'{LAY}/Ilora/blink.png')
 MXY = (meta['mouth']['x'], meta['mouth']['y'])
 BXY = (meta['blink']['x'], meta['blink']['y'])

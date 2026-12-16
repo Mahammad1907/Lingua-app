@@ -46,7 +46,8 @@ Reanimated + adi şəkil ilə qurulur.
 - Sahibin rəyindən sonra (16 Dek): formalar arası yumşaq keçid silindi — iki fərqli ağız üst-üstə “qoşa ağız”
   göstərirdi, indi ağız birbaşa dəyişir (2D çizgi filmlərdəki kimi). `lipsync.py`: f/v ağzı artıq yalnız mətndə
   f/v olan yerin vaxtına yaxın fısıltıda verilir (əvvəl “thanks”-dakı “th” də f/v alırdı). İloranın 06 f/v şəkli
-  başqa dodaq üslubunda çəkildiyi üçün yenidən çəkilir, o gələnə qədər yerinə azca açıq ağız (B) işlənir.
+  başqa dodaq üslubunda çəkilmişdi; ChatGPT eyni gün nazik xət üslubunda yenidən çəkdi (küncdəki qalıq nöqtəni
+  `kes_qatlar.py` örtür).
   Sonda: təbəssüm vaxtı bir göz qırpma və 9,2 s-də sakit bağlı təbəssümə qayıdış. Fon ayrıca sabit qatdır
   (ölçüldü: pəncərə və lampa pikselləri kadrlar arası tərpənmir).
 - Bilinən həddi: “fine” kimi sözlərdə “a” səsi bəzən dairəvi (O) forma alır — səsdən formant ölçmək 100 % dəqiq deyil.

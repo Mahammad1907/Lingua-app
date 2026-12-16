@@ -24,10 +24,20 @@ CHARS = {
 }
 ORDER = ['X', 'B', 'A', 'E', 'O', 'F']          # agiz/NN order: closed, slightly-open, wide-open, wide, round, fv
 STRONG = 60                                      # summed RGB difference that counts as "drawn differently"
+# leftovers ChatGPT left in an image, painted over with the nearby skin colour: (file, box x0, y0, x1, y1)
+CLEAN = [('agiz/06-Ilora-fv.png', (588, 515, 611, 530))]   # old closed-mouth corner dot above the right corner
 
 
 def load(rel):
-    return Image.open(os.path.join(SRC, rel)).convert('RGBA')
+    im = Image.open(os.path.join(SRC, rel)).convert('RGBA')
+    for f, (x0, y0, x1, y1) in CLEAN:
+        if f == rel:
+            a = np.array(im)
+            skin = np.median(a[y0 - 8:y0 - 2, x0:x1].reshape(-1, 4), axis=0).astype(np.uint8)
+            region = a[y0:y1, x0:x1]
+            region[region[..., :3].astype(int).sum(-1) < 600] = skin
+            im = Image.fromarray(a)
+    return im
 
 
 def flat(im):
