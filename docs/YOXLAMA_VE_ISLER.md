@@ -2,7 +2,7 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **16 dekabr 2026 (W1 “Səsli mesaja yaz” pilotu: Dərs 4, tapşırıq 9)**.
+Son yenilənmə: **16 dekabr 2026 (BilTalk loqosu tətbiq ikonu oldu)**.
 
 > **⚠ İKİ SÖHBƏT EYNİ VAXTDA İŞLƏYİR (15 Dek 2026, sahib)**
 > - **Səs söhbəti** (Claude, branch `claude/gifted-thompson-fr83ar`) bu işləri görür. Sahib dedi: “əvvəl kod düzəlişi et, sonra səsləri yaz”.
@@ -22,6 +22,12 @@ Son yenilənmə: **16 dekabr 2026 (W1 “Səsli mesaja yaz” pilotu: Dərs 4, t
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 🆕 16 dekabr — BilTalk loqosu tətbiq ikonu oldu (sahibin seçimi, variant 4)
+Mənbə SVG-lər: `docs/brand/loqo/BilTalk-01..06.svg`. İkonların SVG-ləri və önizləmə: `docs/brand/tetbiq_ikonu/`. Profil şəkilləri: `docs/brand/profil/`.
+- `assets/images/icon.png` (1024, şəffaflıqsız): tünd #2A1B4A fon, rəngli B. Android adaptiv ikon: foreground (B, təhlükəsiz dairənin içində), background (#2A1B4A), monochrome (ağ B). `favicon.png` (48): tünd yumru kvadrat.
+- `app.json`: ad “BirTalk” → **“BilTalk”**, adaptiv `backgroundColor` #2A1B4A, iki icazə mətnində “BirTalk” → “BilTalk”. Splash (`splash-icon.png`, #208AEF) **dəyişməyib** — sahib istəsə ayrıca edilir.
+- [ ] **Expo Go ikonu göstərmir.** İkon və ad yalnız ayrıca build-də (EAS / APK) telefonda görünür — o vaxt yoxlanmalı: ana ekranda ikon, Android-də dairə/squircle kəsilməsi, “Themed icons” (monochrome).
 
 ### 🆕 16 dekabr — Yeni V2 ekranı W1 “Səsli mesaja yaz” (pilot: Dərs 4, tapşırıq 9)
 Açar R1 ilə eynidir (`SCREENS_ON[1]`). Mətn köhnə kartla eynidir, yalnız görünüş dəyişib. Codex üçün: `docs/previews/ekranlar/CODEX_MUZAKIRE_W1.md`.

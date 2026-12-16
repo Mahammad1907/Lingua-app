@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "BirTalk",
+    "name": "BilTalk",
     "slug": "lingua-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -12,7 +12,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#2A1B4A",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -38,8 +38,8 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "BirTalk danışıq məşqi üçün mikrofonundan istifadə etmək istəyir.",
-          "speechRecognitionPermission": "BirTalk danışıq cavabını mətnə çevirmək üçün səs tanıma icazəsi istəyir."
+          "microphonePermission": "BilTalk danışıq məşqi üçün mikrofonundan istifadə etmək istəyir.",
+          "speechRecognitionPermission": "BilTalk danışıq cavabını mətnə çevirmək üçün səs tanıma icazəsi istəyir."
         }
       ]
     ],
