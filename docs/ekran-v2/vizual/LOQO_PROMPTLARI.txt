@@ -1,0 +1,22 @@
+IMPORTANT: Generate ALL 6 images below, one after another, each as a SEPARATE image, in this order (Prompt 1 … Prompt 6). Do not ask me questions and do not stop after the first image. If you must stop because of a limit, tell me the number of the last finished image so I can write "continue".
+
+Attach the chosen logo (variant 4: the "B" made of two speech bubbles — purple top, orange bottom with a tail — and the "BilTalk" wordmark with a small purple four-point star over the "i").
+
+Rules for EVERY image:
+- Keep EXACTLY the attached design: the same B shape, the same two speech bubbles, the same tail, the same rounded geometry, the same wordmark letters. Do not redesign, do not add anything.
+- Flat vector style: solid fills only, no gradients, no shadows, no texture, no 3D, no glow, crisp clean edges, perfectly symmetric curves.
+- Colors: purple #7C3AED, orange #F97316, dark text #2A1B4A, white #FFFFFF. No other colors.
+- NO extra sparkles or stars anywhere except the one small star over the "i" in the wordmark (prompts 1–2 only). No text other than "BilTalk".
+- Large square canvas, the biggest size you can make, the artwork centered with generous empty margin.
+
+Prompt 1. Primary logo on a plain white background: the B mark on top, the "BilTalk" wordmark under it ("Bil" dark #2A1B4A, "Talk" orange #F97316, small purple star over the "i"), exactly as attached.
+
+Prompt 2. Horizontal logo on a plain white background: the B mark on the left, the "BilTalk" wordmark to its right, vertically centered, same colors, same small star over the "i".
+
+Prompt 3. App icon: ONLY the B mark (no wordmark, no star), centered on a solid white rounded-square tile, the mark filling about 62% of the tile width. Plain light grey page background around the tile.
+
+Prompt 4. App icon, dark version: ONLY the B mark (no wordmark, no star), centered on a solid deep purple #2A1B4A rounded-square tile, the mark filling about 62% of the tile width. Same mark colors (purple top, orange bottom).
+
+Prompt 5. One-color versions side by side on a plain light grey background: (left) the B mark entirely white on a solid #2A1B4A square; (right) the B mark entirely #2A1B4A on a white square. The inner holes of the B stay as holes. No wordmark, no star.
+
+Prompt 6. Small-size check sheet on a plain white background: the B mark alone repeated in one row at 5 decreasing sizes (very large to very small, the smallest about the size of a phone notification icon), all exactly identical in shape, so I can see it stays readable when tiny.
