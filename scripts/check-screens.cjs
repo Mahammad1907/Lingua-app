@@ -67,8 +67,8 @@ const SCREEN_RULES = {
     if (JSON.stringify([...t.options].sort()) !== JSON.stringify([...labels].sort())) out.push('variantlar = adamlar (give.people label)');
     const target = g.people.find(p => p.label === t.answer);
     if (!target) out.push('cavab lövhədəki adam deyil');
-    // Only a target with a talk pose can say “Thanks!” on the board (L1Boards TALK).
-    else if (!GIVE_TALK_ART.includes(target.art)) out.push(`hədəfin (${target.art}) danışan pozası yoxdur`);
+    // Only a target with a “Thanks!” mouth can say it on the board (tableArt.ts).
+    else if (!GIVE_TALK_ART.includes(target.art)) out.push(`hədəfin (${target.art}) “Thanks!” ağzı yoxdur`);
     for (const p of g.people) {
       if (!p.line?.trim()) out.push(`${p.label}: sətir boşdur`);
       // A picture speaks only with its own voice (AGENTS 22): İlora never in a stranger's voice.
@@ -227,7 +227,7 @@ fails('səsli L1.kime tutulmalıdır', { ...l1, audio: 'Hello!' }, 'audio / hear
 fails('iki nəfərlik L1.kime tutulmalıdır', { ...l1, give: { ...l1.give, people: l1People.slice(0, 2) } }, 'üç nəfər');
 fails('adamla düz gəlməyən variant tutulmalıdır', { ...l1, options: [...l1.options.slice(1), 'Uşaq'] }, 'variantlar = adamlar');
 fails('lövhədə olmayan cavab tutulmalıdır', { ...l1, answer: 'Uşaq' }, 'cavab lövhədəki adam deyil');
-fails('danışan pozası olmayan hədəf tutulmalıdır', { ...l1, give: { ...l1.give, people: l1People.map(p => p.label === l1.answer ? { ...p, art: 'cafeman' } : p) } }, 'danışan pozası yoxdur');
+fails('“Thanks!” ağzı olmayan hədəf tutulmalıdır', { ...l1, give: { ...l1.give, people: l1People.map(p => p.label === l1.answer ? { ...p, art: 'tessa' } : p) } }, '“Thanks!” ağzı yoxdur');
 fails('hədəflə eyni sətir tutulmalıdır', { ...l1, give: { ...l1.give, people: l1People.map(p => p.label === l1Wrong ? { ...p, line: l1People.find(x => x.label === l1.answer).line } : p) } }, 'hədəflə eyni sözü deyir');
 fails('izahı olmayan adam tutulmalıdır', { ...l1, variants: l1.variants.filter(v => v.match.option !== l1Wrong) }, `“${l1Wrong}” üçün səhv izahı yoxdur`);
 fails('hədəfi söndürən Kömək tutulmalıdır', { ...l1, fewerDrop: [l1.answer] }, 'səhv adam deyil');
@@ -305,15 +305,16 @@ try {
   assert.deepEqual(L.lessonTaskIds(fake), L.lessonTaskIds(voiceLesson), 'irəliləmə köhnə kartla eyni qalmalıdır');
 } finally { SCREEN_OVERRIDES[unit1] = saved; }
 
-// The talk poses' head offsets in giveArt.ts are the measured ones (owner, 17 Dec 2026: the reaction must not jump).
+// The L1 pictures and their “Thanks!” mouths are the ones scripts/build-table-art.py makes (the mouth over the same
+// picture, measured — owner, 17 Dec 2026: the reaction must not make anyone jump).
 {
   const { spawnSync } = require('child_process');
   const has = spawnSync('python3', ['-c', 'import PIL'], { encoding: 'utf8' });
   if (has.status !== 0) { console.error("Cannot find module 'pillow' (python3 -m pip install pillow)"); process.exit(1); }
-  const r = spawnSync('python3', [require('path').join(__dirname, 'measure-talk-poses.py'), '--check'], { encoding: 'utf8' });
-  if (r.status !== 0) errors.push(`danışan pozanın yeri: ${(r.stderr || r.stdout).trim()}`);
-  const { GIVE_TALK_SHIFT } = require('../src/data/screens/giveArt.ts');
-  for (const a of GIVE_TALK_ART) if (typeof GIVE_TALK_SHIFT[a] !== 'number') errors.push(`${a}: GIVE_TALK_SHIFT yoxdur`);
+  const r = spawnSync('python3', [require('path').join(__dirname, 'build-table-art.py'), '--check'], { encoding: 'utf8' });
+  if (r.status !== 0) errors.push(`L1 şəkilləri: ${(r.stderr || r.stdout).trim()}`);
+  const art = require('fs').readFileSync(require('path').join(__dirname, '../src/data/screens/tableArt.ts'), 'utf8');
+  for (const a of GIVE_TALK_ART) if (!new RegExp(`\\b${a}: \\{ src: require\\([^)]*\\), talk: \\{`).test(art)) errors.push(`${a}: tableArt.ts-də “Thanks!” ağzı yoxdur`);
 }
 
 if (errors.length) { console.error(`check-screens: ${errors.length} FAIL\n  ${errors.join('\n  ')}`); process.exit(1); }

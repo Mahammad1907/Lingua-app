@@ -6,16 +6,16 @@
 //  • Nothing in English before the answer: a bubble shows only ▶ and the sound line; the lines open after the check (or
 //    with Kömək's “Mətni göstər”).
 //  • The same sign for everyone: the speaker's bubble turns purple and the light behind them comes on; ✓ = heard. The
-//    poses are all neutral before the answer (the target's “talk” pose only for the reaction after a right answer).
+//    poses are all neutral before the answer (the target's “Thanks!” mouth only for the reaction after a right answer).
 //  • Giving: tap a person (the item goes to them); tap the given item to put it back on the plate (Codex R1 Q9: tap is the
 //    pilot's way; dragging is not built yet). One item only, so a second person simply takes it.
 import { Image } from 'expo-image';
 import { useId, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../../AppText'; // system font size capped (MAX_FONT_SCALE): the lines must fit their columns
-import Svg, { Defs, Ellipse, LinearGradient, RadialGradient, Stop } from 'react-native-svg';
+import Svg, { Defs, Ellipse, LinearGradient, Path, RadialGradient, Stop } from 'react-native-svg';
 import type { ChoiceTask, GivePerson } from '../../../data/designLessonTypes';
-import { GIVE_TALK_SHIFT, type GiveArt, type GIVE_TALK_ART } from '../../../data/screens/giveArt';
+import { TABLE_ART, TABLE_PLACE, TABLE_PX, TABLE_RATIO } from '../../../data/screens/tableArt';
 import { resolveNames } from '../../../config/characters';
 import { ART_MIN, PX_TARGET, useArtFit, useArtLayout } from '../fit';
 import GlowLine from '../GlowLine';
@@ -24,28 +24,23 @@ import { SpeedPill, tapHaptic } from '../parts';
 import { SoundButton, SoundIcon } from '../TaskScreens';
 import { d, font, scene } from '../theme';
 
-const ART = {
-  course: require('../../../../assets/screens/l1/bg_course_morning.webp'),
-  cafe: require('../../../../assets/screens/l1/bg_cafe_table.webp'),
-  cafeman: require('../../../../assets/screens/l1/cafeman_neutral.webp'),
-  bun: require('../../../../assets/screens/r1/bun_neutral.webp'),
-  ilora: require('../../../../assets/screens/l1/ilora_neutral.webp'),
-  lamir: require('../../../../assets/screens/l1/lamir_neutral.webp'),
+/** The people at the table, their “Thanks!” mouths and the places: TABLE_ART / TABLE_PLACE (Paket 2/3 HD art, made by
+ *  scripts/build-table-art.py). Every person's picture is the same canvas, so all are drawn at one pixel scale. */
+const ITEM = {
   tea: require('../../../../assets/screens/l1/tea_cup.webp'),
   water: require('../../../../assets/screens/l1/water_glass.webp'),
 };
-/** The reaction pose after a right answer (mockup L1_07: bun_talk “Thanks!”). Only targets need one: the list of
- *  arts with a talk pose is GIVE_TALK_ART (check-screens checks every target against it); the type demands an image for each. */
-const TALK_POSE: Record<(typeof GIVE_TALK_ART)[number], number> = {
-  bun: require('../../../../assets/screens/r1/bun_talk.webp'),
-  lamir: require('../../../../assets/screens/l1/lamir_talk.webp'),
-};
-const TALK: Partial<Record<GiveArt, number>> = TALK_POSE;
-/** Width × height of each picture in pixels (from the files). */
-const SIZE: Record<string, [number, number]> = { cafeman: [243, 423], bun: [232, 416], bunTalk: [256, 413], ilora: [241, 419], lamir: [327, 398], lamirTalk: [368, 398] };
-const RATIO = (k: string) => SIZE[k][1] / SIZE[k][0];
-const SHIFT: Partial<Record<GiveArt, number>> = GIVE_TALK_SHIFT;
 const ITEM_RATIO = { tea: 320 / 276, water: 298 / 320 };
+/** An item on the table is sized by the hands beside it (owner, 17 Dec 2026: natural sizes), as a share of the person's
+ *  picture width. Measured in the 1024 px table poses: a hand is 155–270 px wide, median ≈ 190 px for a ~9 cm hand
+ *  (21 px/cm); a saucer is 14 cm → 295 px, and fills 0.92 of tea_cup's width → 0.31; a glass is 7.5 cm → 158 px, and
+ *  fills 0.77 of water_glass's width → 0.20. */
+const ITEM_W = { tea: 0.31, water: 0.2 };
+/** When the scene is too short for the whole picture (small phones), the people sit lower behind the table instead of
+ *  shrinking: the hands go under its edge, whole — never half a hand. HANDS: the wrist line, 16% of the picture from the
+ *  bottom (measured: bun's sleeve ends at row 1288 of 1536) + a margin; at most MAX_UNDER of the picture goes under
+ *  (seen 17 Dec at 360×640: with 0.3 the heads stayed smaller than the old waist-cut poses'; 0.4 = mid-chest). */
+const HANDS = 0.17, MAX_UNDER = 0.4;
 
 /** Mockup: the columns' widths (1.08 / .92 / 1) and how far each sits back (0 / 30 / 14 px: near-left, far-middle, mid-right). */
 const COLS = [1.08, 0.92, 1];
@@ -62,11 +57,13 @@ const ALL_STOP = 'Dayan';
 /** The table in front (visual audit B, owner 17 Dec 2026). Its top edge stands TABLE_TOP above the scene's bottom (over the
  *  plate row), DONE_TOP once the plate row has gone; a grown scene gives it TABLE_SHARE of the extra height, at most
  *  TABLE_GROW (Codex: the table must not stretch to fill the room — the rest goes to the people and the wall). The near
- *  half of a wide ellipse (TABLE_OVER of the width past each side, radius TABLE_RY up and down): a flat curve. */
-const TABLE_TOP = DOCK + 12, DONE_TOP = 34, TABLE_SHARE = 0.15, TABLE_GROW = 30, TABLE_OVER = 0.6, TABLE_RY = 150;
-/** How deep the people stand behind the table's edge (their waist cut stays hidden), the soft shade above the edge, and
- *  how far an item's foot stands in from the edge, on the table top. */
-const SINK = 12, SHADE = 12, SHADE_STEPS = 6, ITEM_SINK = 16;
+ *  edge of a wide ellipse (TABLE_OVER of the width past each side, radius TABLE_RY up and down): an almost straight
+ *  edge, because the people's hands rest on it (Paket 2 HD poses, 17 Dec 2026) — measured: from the middle to the
+ *  scene's side it drops TABLE_RY × 0.10 = 2.4 pt, so the table never covers a hand by more than that. */
+const TABLE_TOP = DOCK + 12, DONE_TOP = 34, TABLE_SHARE = 0.15, TABLE_GROW = 30, TABLE_OVER = 0.6, TABLE_RY = 24;
+/** How deep the people stand behind the table's edge (only the picture's straight bottom cut: the fingertips rest on the
+ *  edge, all fingers seen), the soft shade above the edge, and how far an item's foot stands in from the edge. */
+const SINK = 1, SHADE = 12, SHADE_STEPS = 6, ITEM_SINK = 16;
 type Table = { top: number; over: number; rx: number; dip: (x: number) => number };
 function tableAt(w: number, h: number, done: boolean): Table {
   const top = (done ? DONE_TOP : TABLE_TOP) + Math.min(TABLE_GROW, Math.max(0, h - SCENE_H) * TABLE_SHARE);
@@ -74,12 +71,15 @@ function tableAt(w: number, h: number, done: boolean): Table {
   return { top, over, rx, dip: x => { const k = (x - w / 2) / Math.max(1, rx); return TABLE_RY * (1 - Math.sqrt(Math.max(0, 1 - k * k))); } };
 }
 
-/** The table's near half: a light-to-dark wood top with a fine grain (arcs along its curve), its rim, and above the
- *  edge the soft shade it casts on the people behind. */
+/** The table's near part: a light-to-dark wood top with a fine grain (arcs along its edge), its rim, and above the
+ *  edge the soft shade it casts on the people behind (their hands). The edge is the top of an ellipse as wide as the
+ *  drawing; below it the wood runs straight down to the scene's bottom. */
 function TableFront({ w, table }: { w: number; table: Table }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
   if (w <= 0) return null;
-  const W = w + 2 * table.over, H = table.top + SHADE, cx = W / 2, cy = SHADE + TABLE_RY;
+  const W = w + 2 * table.over, H = table.top + SHADE, rx = W / 2, cy = SHADE + TABLE_RY;
+  const arc = (y: number, ry = TABLE_RY) => `M0 ${y} A${rx} ${ry} 0 0 1 ${W} ${y}`;
+  const body = (y: number) => `${arc(y)} L${W} ${H} L0 ${H} Z`;
   return <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[b.table, { left: -table.over, width: W, height: H }]}>
     <Svg width={W} height={H}>
       <Defs>
@@ -87,14 +87,14 @@ function TableFront({ w, table }: { w: number; table: Table }) {
           <Stop offset="0" stopColor={scene.tableLight} /><Stop offset="0.45" stopColor={scene.tableMid} /><Stop offset="1" stopColor={scene.tableDark} />
         </LinearGradient>
       </Defs>
-      {/* The shade follows the curve (review 17 Dec: a straight gradient left a hard band at the sides): the edge's own
+      {/* The shade follows the edge (review 17 Dec: a straight gradient left a hard band at the sides): the edge's own
           shape, raised in SHADE_STEPS steps, each a little more of the shade — densest right at the wood. */}
-      {Array.from({ length: SHADE_STEPS }, (_, k) => <Ellipse key={k} cx={cx} cy={cy - SHADE * (1 - k / SHADE_STEPS)} rx={table.rx} ry={TABLE_RY}
-        fill={scene.tableShade} fillOpacity={0.24 / SHADE_STEPS} />)}
-      <Ellipse cx={cx} cy={cy} rx={table.rx} ry={TABLE_RY} fill={`url(#w${id})`} />
-      {[0.06, 0.13, 0.22, 0.33].map(k => <Ellipse key={k} cx={cx} cy={cy} rx={table.rx * (1 - k * 0.55)} ry={TABLE_RY * (1 - k)} fill="none"
+      {Array.from({ length: SHADE_STEPS }, (_, k) => <Path key={k} d={body(cy - SHADE * (1 - k / SHADE_STEPS))} fill={scene.tableShade} fillOpacity={0.24 / SHADE_STEPS} />)}
+      <Path d={body(cy)} fill={`url(#w${id})`} />
+      {/* Grain: arcs further down the top, each a little flatter (nearer the eye). */}
+      {[0.12, 0.3, 0.52, 0.76].map(k => <Path key={k} d={arc(cy + k * (table.top - TABLE_RY), TABLE_RY * (1 - k))} fill="none"
         stroke={scene.tableDark} strokeOpacity={0.22} strokeWidth={1} />)}
-      <Ellipse cx={cx} cy={cy} rx={table.rx} ry={TABLE_RY} fill="none" stroke={scene.tableRim} strokeWidth={3} />
+      <Path d={arc(cy)} fill="none" stroke={scene.tableRim} strokeWidth={3} />
     </Svg>
   </View>;
 }
@@ -111,7 +111,7 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
   onPlay: (p: GivePerson) => void; rate: number; onRate: () => void;
   /** “Hamısı” runs now (■ Dayan stops it). */ all: boolean; onAll: () => void;
   /** The lines are open (after the check, or Kömək's “Mətni göstər”). */ revealed: boolean;
-  /** After a right answer, while its sound plays: the target says this in their own bubble (talk pose). */ reaction?: string;
+  /** After a right answer, while its sound plays: the target says this in their own bubble (its “Thanks!” mouth). */ reaction?: string;
   /** Practice miss: this label is outlined as the right one. */ rightMark?: string;
   disabled: boolean;
 }) {
@@ -133,39 +133,47 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
   // whole waist line of the person there is behind the wood (Codex 17 Dec: no straight cut may show at the sides).
   const dip = cols.map(c => Math.max(table.dip(c.left), table.dip(c.left + c.width)));
   const maxDip = Math.max(0, ...dip);
-  const crowdFor = (h: number) => h - 8 - (tableAt(w, h, done).top - SINK - maxDip);
-  const crowdH = crowdFor(height);
+  const crowdFor = (h: number, after: boolean) => h - 8 - (tableAt(w, h, after).top - SINK - maxDip);
+  const crowdH = crowdFor(height, done);
   // One growth for everyone at the table (seen 17 Dec: an HD İlora growing alone stood bigger than the people nearer the
   // camera). Each person may grow past its art-1 size only while its picture keeps PX_TARGET; the weakest one decides.
   // The art-1 size is the one before the table moved to the front (review 17 Dec: ~420 px poses at 2.5–3 px/pt; drawing
   // them bigger behind the table cost sharpness), and the same before and after the check, so nobody jumps.
   const atOne = (i: number) => SCENE_H - 8 - DOCK - BACK[i] - BUBBLE - 10;
-  const grow = Math.max(1, Math.min(...task.give.people.map((p, i) => SIZE[p.art][1] / PX_TARGET / Math.max(1, atOne(i)))));
+  const grow = Math.max(1, Math.min(...task.give.people.map((_, i) => TABLE_PX / PX_TARGET / Math.max(1, atOne(i)))));
+  const ratio = 1 / TABLE_RATIO; // height ÷ width of every person's picture
+  // Sizes come from the scene before the check (its table stands higher), so after it the people only move down with the
+  // table — nobody grows or jumps (owner, 17 Dec 2026); the room they gain is wall above the bubbles.
+  const sizeH = crowdFor(height, false);
+  const figs = task.give.people.map((_, i) => {
+    const colW = cols[i].width;
+    // A column nearer the table's middle stands higher by what its curve lies higher there (all sink the same depth).
+    const lift = maxDip - dip[i];
+    const area = sizeH - BACK[i] - BUBBLE - 10 - lift;
+    // Never smaller than at art 1 because of the pixel rule (Codex: good pictures are not shrunk for a number); the
+    // HD poses (TABLE_PX) grow while they keep PX_TARGET.
+    const full = Math.min(colW * ratio, atOne(i) * grow);
+    // Room for the whole picture (or nearly: it shrinks by less than its hands) → hands on the table; else → lower,
+    // hands under the edge (`under` of the picture stands below the crowd, behind the table).
+    const low = full * (1 - HANDS) > area;
+    const figH = Math.max(0, low ? Math.min(full, area / (1 - MAX_UNDER)) : Math.min(area, full));
+    const under = low && figH > 0 ? Math.max(0, figH - area) : 0; // no room at all → nothing sinks (review 17 Dec)
+    const figW = figH / ratio;
+    return { figH, figW, under, lift };
+  });
   const item = task.give.item;
-  const itemW = 52, itemH = Math.round(52 * ITEM_RATIO[item]);
   return <View onLayout={e => { onArt?.(e); setW(e.nativeEvent.layout.width); }} style={[b.scene, { height }]}>
-    <Image source={ART[task.give.place]} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ left: '50%', top: '64%' }} />
+    <Image source={TABLE_PLACE[task.give.place]} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ left: '50%', top: '64%' }} />
     <View style={[b.crowd, { height: crowdH }]}>
       {task.give.people.map((p, i) => {
-        const colW = cols[i].width;
+        const { figH, figW, under, lift } = figs[i];
         const off = !shown.includes(p.label);
         const has = choice === p.label;
-        const talk = Boolean(reaction && p.label === task.answer && TALK[p.art]);
-        // The person's box is always the neutral pose's: the talk pose is drawn at the same pixel scale, bottoms together,
-        // its head moved back onto the neutral head (measured GIVE_TALK_SHIFT) — no jump, no resize (owner, 17 Dec 2026).
-        const ratio = RATIO(p.art);
-        // A column nearer the table's middle stands higher by what its curve lies higher there (all sink the same depth).
-        const lift = maxDip - dip[i];
-        const area = crowdH - BACK[i] - BUBBLE - 10 - lift;
-        // Never smaller than at art 1 because of the pixel rule (Codex: good pictures are not shrunk for a number). The
-        // ~420 px poses are at their limit already: the people grow once all of them have HD poses (Paket 1).
-        const figH = Math.max(0, Math.min(area, colW * ratio, atOne(i) * grow));
-        const px = figH / SIZE[p.art][1];
-        const talkSize = SIZE[`${p.art}Talk`];
-        const talkBox = talk && talkSize ? { width: talkSize[0] * px, height: talkSize[1] * px, left: (figH / ratio - talkSize[0] * px) / 2 - (SHIFT[p.art] ?? 0) * px } : null;
+        // “Thanks!”: only the mouth changes — a small layer over the same picture (tableArt.ts), so nobody jumps.
+        const talk = reaction && p.label === task.answer ? TABLE_ART[p.art].talk : null;
         const on = speaking === p.label;
         const name = resolveNames(p.label);
-        return <View key={p.label} style={[b.col, { flex: COLS[i], paddingTop: BACK[i], marginBottom: lift }]}>
+        return <View key={p.label} style={[b.col, { flex: COLS[i], paddingTop: BACK[i], marginBottom: lift - under }]}>
           {revealed
             ? <Pressable accessibilityRole="button" accessibilityLabel={`${name}: ${p.line}. Yenidən dinlə`} disabled={off} accessibilityState={{ disabled: off }}
                 onPress={() => { if (!off) onPlay(p); }} style={[b.bubble, b.bubbleText, on && b.bubbleOn, off && { opacity: 1 - scene.offOpacity }]}>
@@ -187,14 +195,14 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
             disabled={disabled || off} accessibilityState={{ disabled: disabled || off, selected: has }} onPress={() => onPick(has ? '' : p.label)}
             style={[b.person, rightMark === p.label && b.right]}>
             {/* The light behind the one who speaks (mockup .glow): the same for everyone. */}
-            {on ? <View pointerEvents="none" style={b.glow}><Svg width="100%" height="100%"><Defs><RadialGradient id={`l${i}`} cx="50%" cy="50%" rx="50%" ry="50%">
+            {on ? <View pointerEvents="none" style={b.glow}><Svg width="100%" height="100%"><Defs><RadialGradient id={`l${id}${i}`} cx="50%" cy="50%" rx="50%" ry="50%">
               <Stop offset="0" stopColor={scene.light} stopOpacity={0.95} /><Stop offset="1" stopColor={scene.light} stopOpacity={0} /></RadialGradient></Defs>
-              <Ellipse cx="50%" cy="50%" rx="50%" ry="50%" fill={`url(#l${i})`} /></Svg></View> : null}
-            <View style={{ height: figH, width: figH / ratio }}>
-              {talkBox ? <Image source={TALK[p.art]} style={[b.talk, talkBox]} contentFit="contain" />
-                : <Image source={ART[p.art]} style={StyleSheet.absoluteFill} contentFit="contain" />}
+              <Ellipse cx="50%" cy="50%" rx="50%" ry="50%" fill={`url(#l${id}${i})`} /></Svg></View> : null}
+            <View style={{ height: figH, width: figW }}>
+              <Image source={TABLE_ART[p.art].src} style={StyleSheet.absoluteFill} contentFit="contain" />
+              {talk ? <Image source={talk.src} style={[b.talk, { left: talk.x * figW, top: talk.y * figH, width: talk.w * figW, height: talk.h * figH }]} contentFit="fill" /> : null}
               {/* Turned off (owner, 17 Dec 2026): faded colours, not see-through — the same picture as a flat tint laid over it. */}
-              {off ? <Image source={ART[p.art]} style={[StyleSheet.absoluteFill, { opacity: scene.offOpacity }]} contentFit="contain" tintColor={scene.wall} /> : null}
+              {off ? <Image source={TABLE_ART[p.art].src} style={[StyleSheet.absoluteFill, { opacity: scene.offOpacity }]} contentFit="contain" tintColor={scene.wall} /> : null}
             </View>
           </Pressable>
         </View>;
@@ -205,12 +213,16 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
     <TableFront w={w} table={table} />
     {/* The given item stands on the table in front of its person, with a contact shadow (no ring, not in the air). */}
     <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={StyleSheet.absoluteFill}>
-      {task.give.people.map((p, i) => choice === p.label ? <View key={p.label} style={[b.onTable, { left: cols[i].mid - itemW / 2, bottom: table.top - table.dip(cols[i].mid) - ITEM_SINK, width: itemW, height: itemH }]}>
-        <View style={b.contact}><Svg width="100%" height="100%"><Defs><RadialGradient id={`c${id}${i}`} cx="50%" cy="50%" rx="50%" ry="50%">
-          <Stop offset="0" stopColor={scene.contact} stopOpacity={0.45} /><Stop offset="1" stopColor={scene.contact} stopOpacity={0} /></RadialGradient></Defs>
-          <Ellipse cx="50%" cy="50%" rx="50%" ry="50%" fill={`url(#c${id}${i})`} /></Svg></View>
-        <Image source={ART[item]} style={StyleSheet.absoluteFill} contentFit="contain" />
-      </View> : null)}
+      {task.give.people.map((p, i) => {
+        if (choice !== p.label) return null;
+        const itemW = figs[i].figW * ITEM_W[item], itemH = itemW * ITEM_RATIO[item];
+        return <View key={p.label} style={[b.onTable, { left: cols[i].mid - itemW / 2, bottom: table.top - table.dip(cols[i].mid) - ITEM_SINK, width: itemW, height: itemH }]}>
+          <View style={[b.contact, { bottom: -itemW * 0.115, height: itemW * 0.27 }]}><Svg width="100%" height="100%"><Defs><RadialGradient id={`c${id}${i}`} cx="50%" cy="50%" rx="50%" ry="50%">
+            <Stop offset="0" stopColor={scene.contact} stopOpacity={0.45} /><Stop offset="1" stopColor={scene.contact} stopOpacity={0} /></RadialGradient></Defs>
+            <Ellipse cx="50%" cy="50%" rx="50%" ry="50%" fill={`url(#c${id}${i})`} /></Svg></View>
+          <Image source={ITEM[item]} style={StyleSheet.absoluteFill} contentFit="contain" />
+        </View>;
+      })}
     </View>
     {done ? null : <View style={b.dock}>
       {/* Both sides share the room equally, so the plate stays in the middle whatever the pills' widths. */}
@@ -224,7 +236,7 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
             <Ellipse cx={64} cy={15} rx={64} ry={15} fill={`url(#p${id})`} /></Svg>
         </View>
         {choice ? null : <View style={[b.cup, { width: 46, height: Math.round(46 * ITEM_RATIO[item]) }]}>
-          <Image source={ART[item]} style={StyleSheet.absoluteFill} contentFit="contain" /></View>}
+          <Image source={ITEM[item]} style={StyleSheet.absoluteFill} contentFit="contain" /></View>}
       </Pressable>
       <View style={b.side}><AllPill all={all} onAll={onAll} /></View>
     </View>}
@@ -253,7 +265,8 @@ const b = StyleSheet.create({
   crowd: { position: 'absolute', left: 6, right: 6, top: 8, flexDirection: 'row', gap: 4 },
   table: { position: 'absolute', bottom: 0 },
   onTable: { position: 'absolute' },
-  contact: { position: 'absolute', left: -8, right: -8, bottom: -6, height: 14 },
+  // The contact shadow keeps the proportions it had round the 52 pt cup (−8 / −8, 14 high, 6 below), now scaled with the item.
+  contact: { position: 'absolute', left: '-15%', right: '-15%' },
   // Bottom-up: the bubble stands right over the head. When a grown scene is taller than the pictures can use (their
   // column is too narrow), the free room is the wall above the bubbles, never a gap between bubble and head.
   col: { alignItems: 'center', minHeight: 0, justifyContent: 'flex-end' },
@@ -270,7 +283,7 @@ const b = StyleSheet.create({
   right: { borderWidth: 3, borderStyle: 'dashed', borderColor: d.actionLight, backgroundColor: scene.rightFill },
   glow: { position: 'absolute', left: 0, right: 0, top: 0, height: '72%' },
   reactIn: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
-  talk: { position: 'absolute', bottom: 0 },
+  talk: { position: 'absolute' },
   side: { flex: 1, alignItems: 'flex-end' },
   allPill: { minHeight: 40, paddingHorizontal: 8, borderRadius: 999, backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center' },
   allRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },

@@ -3,6 +3,14 @@
 Qısa: nə edildi, harada, nə qaldı. Yeni sətir yuxarıya yazılır. Hər yazı tarixli və commit-lidir.
 
 ## 17 Dek 2026
+- **L1 HD masa pozaları qoşuldu.**
+  - Sahibin qeydi düz idi: Paket 2-də əllər görünür; yalnız tessa-da barmaqlar kəsilib.
+  - Kod və skript: `scripts/build-table-art.py` → `tableArt.ts`.
+  - “Thanks!” = ağız qatı. Ölçülüb: danışan üzün bazası masa pozasının yuxarı kvadratıdır, fərq ~3/255; P1 bun/cafeman başı masa pozası ilə eynidir.
+  - Kiçik ekranda əllər masanın arxasındadır; əşya əllərə görə ölçülür; yoxlamadan sonra adamlar böyümür.
+  - Həcm: xalis +88 KB.
+  - Brauzer: 5 ölçü, 0 sürüşmə. check-all: 61 keçdi, 0 səhv, 0 paket yoxdur.
+  - Masa şəkli sahibdən gözlənilir (prompt söhbətdə verildi). Gəlməsə, SVG masa qalır.
 - **Sahib Paket 1, 3, 2-ni yüklədi** (commit 23bd1b96, 3996f310) — `chatgpt/sehne/`. Claude qəbul yoxlaması: hamısı 1024×1536; personajlar şəffaf; bir personajın pozalarında başın yuxarısı ±2 px; masa pozalarında baş neytral pozadakı yerdədir; üz, saç, geyim, rəng 13-Helpers və hd2 istinadları ilə eynidir; fonlarda insan və yazı yoxdur, şəhər yalnız Bakı. WebP: P1 540 KB, P2 272 KB, P3 830 KB. **Qəbul.**
 - **Birinci mərhələ (audit və plan) bitdi** — `audit/VIZUAL_AUDIT_VE_PLAN.md`, `audit/VIZUAL_XERITE_640.csv`, `audit/POOL_REVIEW_VIZUAL.csv`, `audit/DERS_KONSEPSIYALARI.md`, `audit/MONOTONLUQ_VIZUAL.md`, maketlər `audit/sekil/` (commit 49709a30).
 - **8 sual Codex-ə verildi, sahib qərarları** — `docs/previews/ekranlar/CHATGPT_SUALLAR_VIZUAL.md`; qərarlar `docs/YOXLAMA_VE_ISLER.md` §3 “✅ 17 Dek — Vizual audit”.

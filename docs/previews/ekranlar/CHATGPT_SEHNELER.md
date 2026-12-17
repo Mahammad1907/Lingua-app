@@ -181,7 +181,20 @@ Prompt 12. MARKET STALL OUTDOORS, NO VENDOR: fruit and vegetables in crates unde
 
 ## Paket 2 — Masa arxasında oturan pozalar (7 şəkil): əllər masaya təbii toxunsun
 
-Səbəb: L1-də masa belləri örtür, amma əllər masanın kənarında görünmür. Bu pozalarda qollar irəli uzanır, ovuclar masanın səthindədir. Masanı biz çəkirik, ona görə şəkildə masa olmamalıdır. Paket 2 gələnə qədər L1-də əllər **müvəqqəti həlldir** (`YOXLAMA_VE_ISLER.md`, “Müvəqqəti həllər”).
+Səbəb: L1-də masa belləri örtür, amma əllər masanın kənarında görünmür. Bu pozalarda qollar irəli uzanır, ovuclar masanın səthindədir. Masanı biz çəkirik, ona görə şəkildə masa olmamalıdır.
+
+**Gəldi və qəbul olundu (17 Dek).** Yoxlama nəticələri:
+- 7 şəklin 6-sında əllər və barmaqlar görünür.
+- bun, curly və glasses-də barmaqlar kənardan bir az yuxarıda bitir.
+- cafeman və ilora-da barmaq ucları kənara dəyir; lamir-də 1–2 px kəsilir.
+- Masanın kənarı bu xətti örtür, ona görə hamısı istifadə olunur.
+- Yalnız **tessa**-da barmaqlar kənardan çıxıb. Tessa U4-də lazım olanda yalnız onu yenidən çəkdirmək olar (aşağıda “Tessa təkrarı”).
+- Baş P1 neytral pozası ilə piksel-piksel eynidir. Ona görə “Thanks!” ağzı ayrıca poza deyil, eyni şəklin üstünə qoyulan kiçik qatdır (`scripts/build-table-art.py`).
+
+**Gələcək sifarişlər üçün qayda (sahib, 17 Dek):**
+- Əllər, biləklər və barmaqlar **tam görünür**, masanın üstünə qoyula bilər.
+- Barmaq ucları kətanın alt kənarından ən azı 2% (~30 px) yuxarıda bitir.
+- Əlavə pozalar (tam boy ayaqüstə, tam boy oturaq, əşya alan, əşya verən) yalnız real tapşırıq tələb edəndə sifariş olunur.
 
 ```
 Generate ALL 7 images below, each as a SEPARATE image, in order. Do not stop after the first image.
@@ -191,7 +204,7 @@ Attach: 13-Helpers.png, 01-Ilora-neutral.png, 05-Lamir-neutral.png, 09-Tessa-neu
 [paste the CHARACTER BIBLE here]
 
 Same style, framing and scale as the neutral reference of each character (waist up, 2:3, transparent background, eye level).
-The character sits at a table that is NOT drawn: both forearms rest forward and slightly down, as if on a tabletop at the level of the bottom edge of the canvas; the hands are relaxed, palms down, the lower part of the hands cut by the bottom edge of the canvas. Shoulders relaxed, slightly leaning forward. The head, face, hair and clothes stay EXACTLY as in the character's neutral image (same head position and size), so the head does not jump when we switch images. Neutral friendly face, mouth closed — no emotion (the app must not give away who says what).
+The character sits at a table that is NOT drawn: both forearms rest forward and slightly down, as if on a tabletop at the level of the bottom edge of the canvas; the hands are relaxed, palms down, hands, wrists and ALL fingers fully visible, fingertips ending about 30 px above the bottom edge of the canvas (nothing cut). Shoulders relaxed, slightly leaning forward. The head, face, hair and clothes stay EXACTLY as in the character's neutral image (same head position and size), so the head does not jump when we switch images. Neutral friendly face, mouth closed — no emotion (the app must not give away who says what).
 
 Prompt 1. CAFE WORKER, hands on the table.
 Prompt 2. WOMAN WITH A BUN, hands on the table.
@@ -248,3 +261,14 @@ Prompt 13. A coat on a hanger.
 - Hər dərsə ayrıca fon **soruşulmur**. 85 dərs ~20 məkanı paylaşır, fərqi kamera kəsiyi, kompozisiya, personaj sayı, əşya və işıq verir (`VIZUAL_AUDIT_VE_PLAN.md` §5). Eyni məkanın içində fərq: başqa künc, gün vaxtı, personaj düzülüşü, əşya (məs. hostel: qəbul, otaq, mətbəx, dəhliz). Hostelin alt məkanları ayrıca fon tələb edərsə, həcmi ilə birlikdə ayrıca təklif olunacaq.
 - Deaktiv personajın solğun nüsxəsi **soruşulmur**: skript neytral pozadan hazırlayır.
 - Ağız hərəkəti, çay animasiyası: sonrakı mərhələ (iş siyahısında var).
+
+---
+
+## Tessa təkrarı — yalnız lazım olanda (U4 masa səhnəsi)
+
+Delivered `p2_tessa_table.png` cuts her fingers at the bottom edge. Re-generate only this one, with the Paket 2 prompt above (same CHARACTER BIBLE, attach 09-Tessa-neutral.png and the delivered p2_tessa_table.png as the pose reference):
+
+```
+Re-draw p2_tessa_table.png exactly (same head, face, hair, clothes, pose, size and position — the head must not move by a single pixel), but raise both hands a little: hands, wrists and ALL fingers fully visible, palms down, fingertips ending about 30 px above the bottom edge of the canvas. Transparent background, 1024×1536.
+```
+
