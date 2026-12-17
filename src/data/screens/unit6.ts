@@ -1,6 +1,9 @@
 // V2 screens, Bölmə 6 (owner's S1 task, 17 Dec 2026): u6d4_c08 on the S1 “Danış” screen. The lesson file stays as it
 // is (owner, 15 Dec 2026); src/data/screens/index.ts swaps this in by id while the unit's switch is on.
 import { lesson4 } from '../unit6/lesson4';
+import { ex, other } from '../unit1/build';
+import { said } from '../unit3/shared';
+import { LEAD, TAIL, v } from '../unit6/shared';
 import type { VoiceTask } from '../designLessonTypes';
 import type { ScreenOverride } from './index';
 
@@ -12,7 +15,57 @@ function speakOver(id: string, channel: VoiceTask['channel'], reviewChannel: Voi
   return { ...rest, screen: 'S1.cavab', channel, review: { ...review, screen: 'S1.cavab', channel: reviewChannel } };
 }
 
+/** S2 “Do you like X?” to a named partner: the question alone, the name at the front or the back (LEAD/TAIL carry it). */
+const askLike = (thing: string) => String.raw`${LEAD}do\s+you\s+(?:really\s+)?like\s+${thing}\s*\??${TAIL.replace(String.raw`\s*[.!]*$`, String.raw`\s*[?.!]*$`)}`;
+/** The usual question mistakes, most specific first: are for do (“Are you like milk?”), another drink (situation), no Do (“You like milk?”). */
+const askMistakes = (thing: string, other_: string, model: string, example: string) => [
+  v(String.raw`\bare\s+you\s+like\b`, 'like ilə are işlənmir: Do you like…?', model, 'like özü feldir — sualda Do gəlir, are yox.', `Do you like ${thing}? — düzdür; Are you like ${thing}? — olmur.`, example, 'be'),
+  v(String.raw`\bdo\s+you\s+like\s+(?:${other_})\b`, 'Soruşduğun şey bu deyil.', model, `Qatmaq istədiyin şeyi soruş: ${thing}.`, `Do you like ${thing}?`, example, 'situation'),
+  v(String.raw`^(?:(?!do\b|are\b)\p{L}+[,!.]?\s+)?you\s+like\b`, 'Sual Do ilə başlayır: Do you like…?', model, 'Sual qurmaq üçün əvvələ Do gəlir.', `Do you like ${thing}? — düzdür; You like ${thing}? — olmur.`, example, 'do'),
+];
+
+/** V2 S2 “Soruş və hazırla” over the old “Söhbəti tamamla” (u6d2_c07): the learner asks the named partner, hears the
+ *  answer (a fixed canon fact, never seeded) and prepares the drink. It stays off (SCREENS_WAITING) until its pictures
+ *  are approved; the old card's required place in the lesson does not change (T4 B). */
+function askAndAct(): ScreenOverride {
+  return {
+    type: 'voice', screen: 'S2.hazirla', channel: 'face', replyBy: 'F', title: 'Soruş və hazırla',
+    why: 'Soruşdun, cavabı eşitdin və ona görə hazırladın.',
+    hint: 'Zövq soruşanda sual kiçik bir sözlə başlayır.',
+    prompt: '{F:dat} qəhvə hazırlayırsan.\nSüd qatmazdan əvvəl onun zövqünü soruş.',
+    rule: said(askLike('milk'), 'Do you like milk?', '{NE:F}, do you like milk?', 'Do you like milk, {NE:F}?'),
+    variants: [
+      ...askMistakes('milk', 'coffee|tea|sugar|juice|water', 'Do you like milk?', 'Do you like milk?'),
+      other('Do you like milk?', ex('Do you like milk?', 'Sual Do ilə başlayır: Do you like + şey?', 'Do you like milk? — düzdür.', 'Do you like milk?')),
+    ],
+    act: {
+      answer: "No, I don't.", thanks: 'Oh, thanks!', repair: 'Sorry?',
+      tray: { drink: 'coffee', add: 'milk', right: 'plain' },
+      steps: { listen: 'Dinlə: {F} nə deyir?', prepare: 'Dinlədin. İndi qəhvəni hazırla.', done: '{F} qəhvəni aldı.' },
+    },
+    review: {
+      screen: 'S2.hazirla', channel: 'face', replyBy: 'G', title: 'Soruş və hazırla',
+      why: 'Soruşdun, cavabı eşitdin və ona görə hazırladın.',
+      hint: 'Zövq soruşanda sual kiçik bir sözlə başlayır.',
+      prompt: '{G:dat} çay hazırlayırsan.\nŞəkər qatmazdan əvvəl onun zövqünü soruş.',
+      rule: said(askLike('sugar'), 'Do you like sugar?', '{NE:G}, do you like sugar?', 'Do you like sugar, {NE:G}?'),
+      variants: [
+        ...askMistakes('sugar', 'coffee|tea|milk|juice|water', 'Do you like sugar?', 'Do you like sugar?'),
+        other('Do you like sugar?', ex('Do you like sugar?', 'Sual Do ilə başlayır: Do you like + şey?', 'Do you like sugar? — düzdür.', 'Do you like sugar?')),
+      ],
+      act: {
+        answer: 'Yes, I do.', thanks: 'Oh, thanks!', repair: 'Sorry?',
+        tray: { drink: 'tea', add: 'sugar', right: 'added' },
+        steps: { listen: 'Dinlə: {G} nə deyir?', prepare: 'Dinlədin. İndi çayı hazırla.', done: '{G} çayı aldı.' },
+      },
+    },
+  };
+}
+
 export const unit6Screens: Record<string, ScreenOverride> = {
   // The café worker (bun, strangerF) at the counter offers “Cheese?”; the review: a colleague at the office, face to face.
   u6d4_c08: speakOver('u6d4_c08', 'face', 'face'),
+  // S2 (waits for pictures — SCREENS_WAITING): ask Tessa, hear “No, I don't.”, give the coffee without milk; review:
+  // İlora, tea, “Yes, I do.”, add sugar (the review's text follows the approved main text; owner's decision list).
+  u6d2_c07: askAndAct(),
 };

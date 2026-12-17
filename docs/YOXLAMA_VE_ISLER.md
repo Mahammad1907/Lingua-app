@@ -594,6 +594,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ---
 
 ## 2. Açıq işlər (Claude edəcək)
+- [ ] S2 u6d2_c07 ekranı (`S2Act.tsx`) + DesignLesson qoşulması + tökmə/vermə animasiyası (~4–5 saat, şəkil qərarından sonra). Məlumat, mexanika, səs rolları və `S2.hazirla` yoxlaması hazırdır (18 Dek gecə).
 
 ### Müvəqqəti həllər (sahib, 16 Dek 2026: “heç nə təxmini olmasın” — bunlar yekun dizayn deyil)
 - **17 Dek 2026 — `adjustsFontSizeToFit` qalan iki yer** (rəqəm ekranı “Nömrəni yığ”, daşlar): bir sətirlik rəqəm/söz telefonda kiçilir; brauzer auditi kəsik göstərmir, telefonda ən kiçik ölçü yoxlanmayıb. Kəsik mətn yoxlaması (`audit.tsx` `cutTexts`) yalnız vebdə işləyir.
@@ -649,6 +650,7 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 ## 3. Sənin qərarını gözləyənlər
 
 ### 17 Dek (S1 → S3 → S2 tapşırığı)
+- [ ] **Gecə işi 18 Dek — S2 qərarları** (`docs/ekran-v2/vizual/GECE_HESABAT_18DEK.md` §8): S2 məlumat qatı hazır və açar arxasındadır (`SCREENS_WAITING`); təkrar mətni (İlora/çay/şəkər), yeni ipucu, 4 yeni diktor səsi, mikrofon variantı, DE/RU düzəlişləri, branch adı — sənin cavabını gözləyir.
 - [ ] **S2 u6d2_c07 başlaya bilmir — şəkil:** Tessanın masa pozası (`sehne/p2_tessa_table.png`) barmaqları kəsikdir, tətbiqdə webp yoxdur. ChatGPT promptu: `docs/ekran-v2/vizual/v3/SEKIL_EHTIYACLARI.md` §2 (çıxış 467×700 webp ≈ 40 KB). Şəkli göndər, sonra S2-ni qururam.
 - [ ] **S2 qəhvə dəsti (ölçüldü):** `coffee_black` 17.0 KB, `coffee_milk` 16.6 KB, `milk_jug` 16.9 KB = 50.5 KB, `props_coffee.webp`-dən kəsilir (ağ porselen üslub, `tea_cup`-dan fərqli). Tətbiqə qoyum (Bölmə 6 → yüklənən hissə, yoxsa tətbiqin içi)? Bütün U5–U6 şəkil planı (~185 KB, plate prompts) eyni sənəddədir.
 - [ ] **S3 d4_c12 rol kartı “Əhvalın: 😊”** (təsdiqlənmiş maketdən): öyrənənə “yaxşı” halı göstərir, amma “I'm tired / sad” də qəbul olunur (birinci növbənin qaydası köhnə kartla eyni qalmalıdır — check-screens). Seçim: sətri saxla / çıxar / ziddiyyət variantı əlavə et (köhnə qaydanı dəyişir).

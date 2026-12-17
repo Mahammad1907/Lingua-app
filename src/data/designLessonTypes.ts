@@ -175,6 +175,18 @@ export interface VoiceTask extends BaseTask {
   /** V2 S3 “Mini dialoq” (owner's S1→S3→S2 task, 17 Dec 2026; plan docs/ekran-v2/vizual/v3/S3_plan.md): a short talk of
    *  partner lines and the learner's turns, ONE result for the whole talk (T10). `audio` is the first partner line. */
   dialogue?: DialogueSpecData;
+  /** V2 S2 “Soruş və hazırla” (pilot u6d2_c07; mechanics §3.2, S2_plan): ask, hear the hidden answer, act on it. */
+  act?: AskActData;
+}
+/** S2: the named partner's answer is a fixed canon fact (never seeded); the tray holds the drink and one thing to add. */
+export interface AskActData {
+  /** The answer (its words hidden until the act is done), the thanks after the right act and the repair (“Sorry?”) to a
+   *  question that does not work — all in the partner's voice (`replyBy`). */
+  answer: string; thanks: string; repair: string;
+  /** The drink in the cup, what can be added, and whether the partner wants it added (the answer decides). */
+  tray: { drink: 'coffee' | 'tea'; add: 'milk' | 'sugar'; right: 'plain' | 'added' };
+  /** The task's second line after the question (Azerbaijani; never the answer): listening, preparing, done. */
+  steps: { listen: string; prepare: string; done: string };
 }
 /** One learner turn of an S3 talk: graded like a voice answer of its own (rule, variants, Kömək examples); `parts` →
  *  “Bir hissə qaldı” inside the turn; `tags` (regex, flags iu) name what the answer did, for the partner's next line. */

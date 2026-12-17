@@ -2,7 +2,7 @@
 // changes. Codex review (CODEX_MUZAKIRE_6_EKRAN.md Q2, Q16, TEX-4; CODEX_MUZAKIRE_R1.md Q2): one override per old card,
 // the card's id, number, hintAssists and required/optional status always come from the old card, and withScreens is a
 // pure function — the replaced cards are computed separately from the original lessons (replacedCards).
-import { SCREENS_ON } from '../../config/screensPilot';
+import { SCREENS_ON, SCREENS_WAITING } from '../../config/screensPilot';
 import type { DesignLesson, DesignTask, ReviewOf } from '../designLessonTypes';
 import { unit1Screens } from './unit1';
 import { unit6Screens } from './unit6';
@@ -15,13 +15,17 @@ type Switch = Record<number, boolean>;
 
 export const SCREEN_OVERRIDES: Record<number, Record<string, ScreenOverride>> = { 1: unit1Screens, 6: unit6Screens };
 
-const overridesOf = (lesson: DesignLesson, on: Switch) => on[lesson.unit ?? 1] ? SCREEN_OVERRIDES[lesson.unit ?? 1] : undefined;
+/** The unit's overrides when its switch is on, without the ones still waiting (SCREENS_WAITING). */
+const overridesOf = (lesson: DesignLesson, on: Switch, waiting: ReadonlySet<string>) => {
+  const list = on[lesson.unit ?? 1] ? SCREEN_OVERRIDES[lesson.unit ?? 1] : undefined;
+  return list && waiting.size ? Object.fromEntries(Object.entries(list).filter(([id]) => !waiting.has(id))) : list;
+};
 type Card = DesignLesson['cards'][number];
 
 /** The lesson with its V2 overrides, when its unit's switch is on. Pure: the same lesson and switch give the same
  *  result, and a lesson that already has its overrides comes back unchanged (a card with `screen` is never swapped). */
-export function withScreens(lesson: DesignLesson, on: Switch = SCREENS_ON): DesignLesson {
-  const list = overridesOf(lesson, on);
+export function withScreens(lesson: DesignLesson, on: Switch = SCREENS_ON, waiting: ReadonlySet<string> = SCREENS_WAITING): DesignLesson {
+  const list = overridesOf(lesson, on, waiting);
   if (!list) return lesson;
   const swap = <T extends Card>(c: T): T => {
     if (!('variants' in c) || c.screen) return c;
@@ -36,10 +40,10 @@ export function withScreens(lesson: DesignLesson, on: Switch = SCREENS_ON): Desi
 
 /** The old cards the switched-on overrides replace (key `lessonId|cardId`), computed from the ORIGINAL lessons. Checks
  *  that keep tables for the old cards (errorKindTags) still verify those lines, so turning the switch off stays safe. */
-export function replacedCards(raw: DesignLesson[], on: Switch = SCREENS_ON): Map<string, DesignTask> {
+export function replacedCards(raw: DesignLesson[], on: Switch = SCREENS_ON, waiting: ReadonlySet<string> = SCREENS_WAITING): Map<string, DesignTask> {
   const out = new Map<string, DesignTask>();
   for (const lesson of raw) {
-    const list = overridesOf(lesson, on);
+    const list = overridesOf(lesson, on, waiting);
     if (!list) continue;
     for (const c of [...lesson.cards, ...(lesson.pool ?? [])]) if ('variants' in c && list[c.id] && !c.screen) out.set(`${lesson.id}|${c.id}`, c);
   }

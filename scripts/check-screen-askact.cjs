@@ -192,7 +192,7 @@ async function completionTests() {
     const { id: _i, number: _n, ...rest } = old;
     SCREEN_OVERRIDES[6] = { u6d2_c07: { ...rest, screen: 'S2.masa', review: old.review } };
     try {
-      const on = withScreens(raw, { 6: true });
+      const on = withScreens(raw, { 6: true }, new Set()); // not waiting: this test swaps the made-up S2 card in
       const card = on.cards.find(c => c.id === 'u6d2_c07');
       assert.equal(card.screen, 'S2.masa'); assert.equal(card.progress, 'required'); assert.equal(card.number, old.number);
       assert.deepEqual(lessonTaskIds(on), lessonTaskIds(raw), 'S2 override keeps required / optional');

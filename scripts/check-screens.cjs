@@ -19,9 +19,9 @@ require.extensions['.webp'] = module => { module.exports = 1; }; // tableArt.ts:
 const L = require('../src/utils/designLesson.ts');
 const { designLessons, rawDesignLessons } = require('../src/data/designLessons.ts');
 const { SCREEN_OVERRIDES, replacedCards, withScreens } = require('../src/data/screens/index.ts');
-const { SCREENS_ON } = require('../src/config/screensPilot.ts');
+const { SCREENS_ON, SCREENS_WAITING } = require('../src/config/screensPilot.ts');
 const { GIVE_ART_VOICE, GIVE_TALK_ART } = require('../src/data/screens/giveArt.ts');
-const { voicedLines } = require('../src/utils/voiceRole.ts');
+const { voicedLines, roleOfWho } = require('../src/utils/voiceRole.ts');
 const { resolveNames } = require('../src/config/characters.ts');
 const D = require('../src/utils/screens/dialogue.ts');
 const { SPEAK_PLACE, SPEAK_STRANGER } = require('../src/data/screens/speakScene.ts');
@@ -187,6 +187,31 @@ const SCREEN_RULES = {
     for (const k of tags) if (!named.has(k)) out.push(`budaq “${k}” heç bir növbədə teq deyil`);
     return out;
   },
+  // S2 “Soruş və hazırla” (mechanics §3.2, v3/S2_plan.md, utils/screens/askAct.ts): the learner asks the named partner,
+  // hears the answer and acts on it. The partner is named (replyBy) and says every act line; the task text and the step
+  // lines never hand over the question or the answer; the right act follows the answer (no → plain, yes → added).
+  'S2.hazirla'(t0) {
+    if (t0.type !== 'voice') return ['S2.hazirla = voice'];
+    const t = resolveNames(t0);
+    const out = [];
+    const a = t.act;
+    if (!a) return ['S2.hazirla-da act yoxdur'];
+    if (!t0.replyBy) out.push('S2.hazirla: cavab verən personaj (replyBy) adla verilir');
+    if (t.audio || t.repeat || t.situation || t.reply || t.dialogue) out.push('S2.hazirla: audio / repeat / situation / reply / dialogue olmur (əvvəl öyrənən soruşur)');
+    for (const k of ['answer', 'thanks', 'repair']) if (!a[k]?.trim()) out.push(`act.${k} yoxdur`);
+    for (const k of ['listen', 'prepare', 'done']) if (!a.steps?.[k]?.trim()) out.push(`act.steps.${k} yoxdur`);
+    const yes = /^yes\b/i.test(a.answer), no = /^no\b/i.test(a.answer);
+    if (yes === no) out.push(`act.answer hə və ya yox ilə başlayır (“${a.answer}”)`);
+    else if ((yes ? 'added' : 'plain') !== a.tray?.right) out.push(`act.tray.right cavaba uyğun deyil (“${a.answer}” → ${yes ? 'added' : 'plain'})`);
+    // The answer is heard only: no line on the screen before the act gives it (or the question) away.
+    const shown = [t.prompt, t.hint, a.steps?.listen, a.steps?.prepare].join(' ').toLowerCase();
+    for (const x of [a.answer, ...t.rule.answers]) if (shown.includes(x.toLowerCase().replace(/[.!?]+$/, ''))) out.push(`ekran mətni cavabı verir: “${x}”`);
+    for (const x of t.rule.answers) { const g = L.gradeText(t, x, false, {}); if (g.status !== 'correct') out.push(`nümunə “${x}” düz sayılmır (${g.status})`); }
+    // The partner's voice says every act line (AGENTS 22).
+    const want = roleOfWho(t0.replyBy, '');
+    for (const x of [a.answer, a.thanks, a.repair]) if (!voicedLines(t).some(l => l.text === x && l.role === want)) out.push(`“${x}” ${t0.replyBy} səsi ilə deyilmir`);
+    return out;
+  },
 };
 // W1.sesli (pilot): only how the card is drawn changes — every content field is the old card's, word for word.
 const CONTENT_KEYS = ['title', 'why', 'prompt', 'audio', 'placeholder', 'rule', 'hint', 'variants', 'speaker', 'heard'];
@@ -224,7 +249,7 @@ const allOn = Object.fromEntries(Object.keys(SCREEN_OVERRIDES).map(u => [u, true
 const allOff = Object.fromEntries(Object.keys(SCREEN_OVERRIDES).map(u => [u, false]));
 function overrideProblems(overrides, raw) {
   const out = [];
-  const replaced = replacedCards(raw, Object.fromEntries(Object.keys(overrides).map(u => [u, true])));
+  const replaced = replacedCards(raw, Object.fromEntries(Object.keys(overrides).map(u => [u, true])), new Set());
   for (const [unit, list] of Object.entries(overrides)) for (const [id, o] of Object.entries(list)) {
     const at = [...replaced.keys()].filter(k => k.endsWith(`|${id}`));
     if (at.length !== 1) out.push(`${id}: Bölmə ${unit}-də ${at.length} köhnə kart tapıldı (1 olmalıdır)`);
@@ -263,7 +288,8 @@ function switchProblems(raw, on, ws = withScreens) {
   const list = on[raw.unit ?? 1] ? SCREEN_OVERRIDES[raw.unit ?? 1] ?? {} : {};
   for (const key of ['cards', 'pool']) (raw[key] ?? []).forEach((c, i) => {
     const o = a[key][i];
-    if (!list[c.id]) { if (o !== c) out.push(`${c.id}: override olmayan kart dəyişib`); return; }
+    // A waiting override (SCREENS_WAITING) is not swapped in: the old card stays, untouched.
+    if (!list[c.id] || SCREENS_WAITING.has(c.id)) { if (o !== c) out.push(`${c.id}: override olmayan kart dəyişib`); return; }
     if (o.id !== c.id || o.number !== c.number || Boolean(o.hintAssists) !== Boolean(c.hintAssists)) out.push(`${c.id}: id / nömrə / hintAssists köhnə kartdan gəlmir`);
     if (!o.screen) out.push(`${c.id}: V2 ekranı qoyulmayıb`);
   });
@@ -285,7 +311,8 @@ for (const lesson of designLessons) for (const c of [...lesson.cards, ...(lesson
   errors.push(...screenProblems(`${lesson.id} ${c.id}`, c));
   if (c.review) errors.push(...screenProblems(`${lesson.id} ${c.id} (təkrar)`, L.reviewTask(lesson, c.id)));
 }
-const expected = Object.entries(SCREEN_OVERRIDES).filter(([u]) => SCREENS_ON[u]).reduce((n, [, list]) => n + Object.keys(list).length, 0);
+const expected = Object.entries(SCREEN_OVERRIDES).filter(([u]) => SCREENS_ON[u]).reduce((n, [, list]) => n + Object.keys(list).filter(id => !SCREENS_WAITING.has(id)).length, 0);
+for (const id of SCREENS_WAITING) if (!Object.values(SCREEN_OVERRIDES).some(list => list[id])) errors.push(`gözləyən ${id}: belə override yoxdur`);
 if (shown !== expected) errors.push(`tətbiqdə ${shown} V2 tapşırığı görünür, ${expected} olmalıdır`);
 
 // ── The check catches what it should ──
@@ -521,6 +548,18 @@ errors.push(...sceneProblems(SPEAK_PLACE, SPEAK_STRANGER, onLessons));
   const step = (i, patch) => ({ ...s3, dialogue: { ...s3.dialogue, steps: s3.dialogue.steps.map((st, j) => (j === i ? { ...st, ...patch } : st)) } });
   const learner1 = s3.dialogue.steps.findIndex(st => st.kind === 'learner');
   fails('voice olmayan S3 tutulmalıdır', { ...s3, type: 'write' }, 'S3.budaq = voice');
+// S2 (waiting override, checked anyway): broken copies fail on their own rule.
+{
+  const s2 = SCREEN_OVERRIDES[6].u6d2_c07;
+  const t2 = { ...s2, id: 'u6d2_c07', number: 8 };
+  assert.deepEqual(screenProblems('test', t2), [], 'S2 u6d2_c07 qaydaları keçir');
+  fails('cavaba uyğun olmayan hərəkət tutulmalıdır', { ...t2, act: { ...t2.act, tray: { ...t2.act.tray, right: 'added' } } }, 'cavaba uyğun deyil');
+  fails('cavabı verən tapşırıq mətni tutulmalıdır', { ...t2, prompt: `${t2.prompt} No, I don't.` }, 'ekran mətni cavabı verir');
+  fails('sualı verən ipucu tutulmalıdır', { ...t2, hint: 'De: Do you like milk?' }, 'ekran mətni cavabı verir');
+  fails('adsız tərəf tutulmalıdır', { ...t2, replyBy: undefined }, 'replyBy');
+  fails('act-sız S2 tutulmalıdır', { ...t2, act: undefined }, 'act yoxdur');
+  fails('əvvəlcədən səs tutulmalıdır', { ...t2, audio: 'Coffee?' }, 'əvvəl öyrənən soruşur');
+}
   fails('dialoqsuz S3 tutulmalıdır', { ...s3, dialogue: undefined }, 'dialogue yoxdur');
   fails('audio ilə başlamayan dialoq tutulmalıdır', step(0, { text: 'Hello!' }), 'ilk sətir audio-dur');
   fails('bağlanışı olmayan dialoq tutulmalıdır', { ...s3, dialogue: { ...s3.dialogue, steps: s3.dialogue.steps.slice(0, -1) } }, 'closing');

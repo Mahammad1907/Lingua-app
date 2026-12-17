@@ -14,6 +14,8 @@ export interface VoicedTask {
   situation?: { who?: string; replies?: { text: string }[] };
   /** V2 S3: the partner's lines (and branch lines) and each turn's repair line. */
   dialogue?: { steps: ({ kind: 'partner'; text: string; branches?: Record<string, string> } | { kind: 'learner'; repair?: string })[] };
+  /** V2 S2: the partner's answer, thanks and repair. */
+  act?: { answer: string; thanks: string; repair: string };
   gap?: { speaker?: Who; before: string; after: string };
   dialog?: Line[];
   chat?: { partner?: string; from: Who; lines: Line[]; reply?: string };
@@ -92,6 +94,8 @@ export function voicedLines(task: VoicedTask): { role: VoiceRole; text: string }
     if (st.kind === 'partner') { add(counterpart, st.text); for (const x of Object.values(st.branches || {})) add(counterpart, x); }
     else add(counterpart, st.repair);
   }
+  // V2 S2 “Soruş və hazırla”: the partner's answer, thanks and repair (“Sorry?”) — the named partner's voice (replyBy).
+  if (task.type === 'voice' && task.act) { add(counterpart, task.act.answer); add(counterpart, task.act.thanks); add(counterpart, task.act.repair); }
   if (task.gap) add(roleOfWho(task.gap.speaker, ctx), `${task.gap.before} ${task.answer ?? ''}${/^[.,!?]/.test(task.gap.after) ? '' : ' '}${task.gap.after}`);
   for (const l of task.dialog || []) add(roleOfWho(l.from, ctx), l.text);
   for (const l of task.chat?.lines || []) add(roleOfWho(l.from, ctx), l.text);
