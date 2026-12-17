@@ -50,3 +50,30 @@
 - **L1-Q3.** Mətn köməyindən sonra düz cavabda da “Thanks!” deyilir (panel “Cavab uyğundur”). Bu, Yoxlanmadı ilə ziddiyyət yaradırmı?
 - **L1-Q4.** `chatUp`-u (C variantı) L1-ə genişləndirdim. Bu, AGENTS 8 baxımından (ortaq element) düzdürmü, yoxsa sahibin ayrıca qərarı lazımdır?
 - **L1-Q5.** Şəkil↔səs cədvəli və danışan pozalar bir yerdədir (`src/data/screens/giveArt.ts`): onu tiplər, `L1Boards` və `check-screens` işlədir. S1/S3-də personajların səsi üçün də belə tək cədvəl lazımdırmı (`voiceRole.ts` ilə necə birləşsin)?
+
+## 4. Sahibin qərarını gözləyən suallar — Codex-in fikri lazımdır
+Sahib bu sualları Codex-ə də göstərmək istədi. Hər biri üçün tövsiyə və səbəb lazımdır. Son qərar sahibindir.
+
+1. **Avtomatik dinləmə.** Maket “səs bir dəfə özü çalınır, kodda olduğu kimi” deyir, amma tətbiqdə heç bir dinləmə tapşırığı özü çalmır. İndi öyrənən hər balona özü toxunur.
+   - Əlavə olunsunmu?
+   - Olunsa, bütün dinləmə ekranlarında olmalıdır (AGENTS 8).
+   - Texniki risklər nədir: iPhone-un səssiz rejimi, brauzerin avtomatik çalmaya qadağası, öyrənənin hazır olmaması, ekranın sığdırılması bitməmiş səsin başlaması?
+2. **Təkrar versiyası.** Xəritədə idman klubu və top var, şəkli yoxdur. Kafe, su və Lamir (hədəf) götürüldü. Eyni bacarıq, başqa yer.
+   - Bu kifayətdirmi, yoxsa idman klubunun şəkli çəkilsin?
+3. **“Hamısı” düyməsi** (üç sətri ardıcıl çalır). Yeni elementdir. Faydası: öyrənən üç səsi bir yerdə müqayisə edir. Riski: öyrənən hər adamı ayrıca dinləmədən keçə bilər.
+   - Əlavə olunsunmu?
+   - Olunsa, ✓ işarəsi necə sayılsın?
+4. **Ağız hərəkəti L1-də.** İlora və Lamir üçün danışan üz var (S1-dəki `TalkingFace`). Kişi və qadın üçün üz şəkli yoxdur.
+   - İndi əlavə olunsun, yoxsa S1-dən sonra?
+   - Yalnız bəzi personajların ağzı tərpənəndə qeyri-bərabər görünərmi?
+5. **L1_plan-ın 1–5-ci sualları** (`docs/ekran-v2/vizual/v3/L1_plan.md`):
+   - nəticə paneli açılanda iki sual sətri gizlənsinmi (indi səhnə qalxanda sətirlər başlığın altına keçir);
+   - HD pozalar və gülən pozalar;
+   - kodla çəkilən mühitlər.
+6. **Böyük telefonda səhnə.** 390+ ekranda səhnə 314 pt-də qalır və altında boş yer olur. Maketdə səhnə `flex:1` ilə böyüyür. Tətbiqin ümumi sığdırma qaydası (`DesignLesson` fit) şəkli 1-dən böyütmür.
+   - Səhnə böyüsünmü?
+   - Böyüsə, bu bütün şəkilli ekranlara ortaq qayda olmalıdırmı?
+7. **“Sözü tamamla”** (`TaskScreens.tsx` ~536). Yoxla-dan sonra cümlə seçilən sözlə oxunur, söz səhv olsa belə. Çatlarda səhv cavabın ▶ düyməsini artıq gizlətdik (sahib, 16 Dek).
+   - Orada da gizlədilsinmi?
+   - Yoxsa səhv olanda düz sözlə oxunsun?
+8. **S1-ə hazırlıq.** L1-də qurulanlardan (danışan işığı, balon, ortaq `SpeedPill`, `speak(..., onEnd)`, şəkil↔səs cədvəli) hansı S1-ə köçürülməli, hansı ayrıca qurulmalıdır?
