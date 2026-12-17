@@ -44,6 +44,14 @@ function asks(t) {
   if (t.type === 'two' && t.thread) { t.thread.lines.forEach(l => add('chat', l.text)); (t.thread.replies ?? []).forEach(r => add('reply', r)); }
   if (t.type === 'voice') { add('sample', t.sample); t.rule.answers.forEach(a => add('qəbul', a)); add('reply', t.reply);
     (t.situation?.samples || []).forEach(x => add('sample', x)); (t.situation?.replies || []).forEach(r => add('reply', r.text)); }
+  // V2 S3 “Mini dialoq” (17 Dec 2026): every partner line (and its branches), each turn's repair line, Kömək examples,
+  // accepted answers, hint quotes and explanations are task text too.
+  for (const st of (t.type === 'voice' && t.dialogue?.steps) || []) {
+    if (st.kind === 'partner') { add('dialoq', st.text); Object.values(st.branches || {}).forEach(x => add('dialoq', x)); continue; }
+    add('dialoq', st.repair); st.samples.forEach(x => add('sample', x)); st.rule.answers.forEach(a => add('qəbul', a));
+    for (const m of (st.hint || '').matchAll(/“([^”]+)”/g)) add('ipucu', m[1]);
+    for (const v of st.variants || []) for (const x of [v.explain?.answers, v.explain?.rule, v.explain?.example]) if (x) x.split(/[;/—→·]|\s-\s/).forEach(part => add('izah', part));
+  }
   // Ailə ağacı / Söz sürüklə / Profil kartı (21 Nov 2026): options, node and person labels, chips, row chips.
   if (t.type === 'drag') { t.chips.forEach(c => add('chip', c)); t.people.forEach(x => add('person', x.label)); }
   // V2 R1 (Codex R1 risk 8): a guest's speech bubble and the chat's messages are task text too.

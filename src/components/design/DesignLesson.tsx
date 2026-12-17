@@ -58,6 +58,7 @@ import { TALKING_PILOT } from '../../config/talkingPilot';
 import { ChatPickBoard, NotesBoard } from './screens/R1Boards';
 import { GiveBoard } from './screens/L1Boards';
 import { answerLine, fixSpelling, offersPractice, PRACTICE_NOTE, revealed, usePractice } from './screens/practice';
+import { S3Dock, S3Result, S3Stage, useS3Talk } from './screens/S3Talk';
 
 /** L1 “Yoxlanmadı” line: the given item in the accusative (a new item type must add its word here — the type checker asks). */
 const GIVE_ITEM_ACC: Record<NonNullable<ChoiceTask['give']>['item'], string> = { tea: 'Çayı', water: 'Suyu' };
@@ -316,6 +317,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
    *  it or to the example before answering in writing — then the written answer is Köməklə (owner, 17 Dec 2026). */
   const take = useRef<string | null>(null); const [hasTake, setHasTake] = useState(false); const [selfCheck, setSelfCheck] = useState(false);
   useEffect(() => () => { dropTake(take.current); take.current = null; }, []);
+  /** S3: the dlg ended Köməklə (read by evidence() when its one result is stored). */
+  const talkAssisted = useRef(false);
   // Audio state.
   const [playing, setPlaying] = useState(false); const [heard, setHeard] = useState(false);
   const [soundError, setSoundError] = useState(false);
@@ -823,7 +826,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     setHeard(false); setSoundError(false); setTextShown(false); setTextVisible(false); setTechnical(false); setGiveHeard([]); setGiveOn(''); setGiveReact(false); giveLast.current = null;
     setHelpOpen(false); setHintOpen(false); setExplainOpen(false); setSampleShown(false); setFirstShown(false); setNarrowed(false); setGloss(''); setPeeked(false);
     setPlaceShown(false); setMeaningShown(false); practice.reset();
-    dropTake(take.current); take.current = null; setHasTake(false); setSelfCheck(false);
+    dropTake(take.current); take.current = null; setHasTake(false); setSelfCheck(false); talkAssisted.current = false;
   };
 
   const finishLesson = useCallback(async () => {
@@ -933,7 +936,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
 
   const evidence = (spoken: boolean): TaskEvidence => ({
     input: spoken ? 'spoken' : 'written',
-    assisted: Boolean(reviewing || meaningHint || sampleShown || firstShown || narrowed || placeShown || meaningShown || peeked || (task?.type === 'voice' && task.sample && early) || (selfCheck && !spoken)),
+    assisted: Boolean(reviewing || meaningHint || sampleShown || firstShown || narrowed || placeShown || meaningShown || peeked || (task?.type === 'voice' && task.sample && early) || (selfCheck && !spoken) || talkAssisted.current),
     help: helpLevel,
     listening: Boolean(listeningTask && heardAll && !textShown && !technical),
     technicalText: Boolean(listeningTask && technical), transcriptShown: Boolean(listeningTask && textShown && !technical),
@@ -1028,6 +1031,28 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const partialOpts = (t: DesignTask) => ({
     partial: !lesson.exam && !lesson.skillCheck && !textHelpActive && !(t.type === 'write' && (t.tiles || t.letters || t.keypad)),
     beTarget: beTargetOf(t.id, lesson.reviewOf?.[t.id]),
+  });
+
+  // V2 S3 “Mini dialoq” (screens/S3Talk.tsx): the talk's one result is stored once, when its first run ends — right,
+  // partial or Köməklə (a practice repeat or Nümunə on any turn) as a right answer, a confirmed wrong turn as wrong,
+  // a turn that could not be checked as unverified; turns passed with “İndi danışa bilmirəm” leave it skipped (the card
+  // goes on at once). A written turn makes the task count as writing.
+  const dlg = useS3Talk({
+    task, cardKey, audit: Boolean(audit), exam: Boolean(lesson.exam || lesson.skillCheck), stopAudio, playing,
+    // The partner's lines in their own voice (roleForText: strangerF, voiceRole voicedLines); examples by the narrator.
+    sayLine: (text, rate, onEnd) => speak(text, rate, false, undefined, onEnd), sayNarrator: text => speak(text, 0.85, false, 'narrator'), unknownText: lesson.notices.unknown,
+    grade: (t, value, spoken) => gradeText(t, value, spoken, partialOpts(t)),
+    onDone: r => {
+      if (!task) return;
+      const spoken = !r.written;
+      if (r.written && !reviewing) update(task.id, { written: true });
+      if (r.outcome === 'correct' || r.outcome === 'partial' || r.outcome === 'assisted') {
+        talkAssisted.current = r.outcome === 'assisted';
+        store(task.id, true, spoken, r.outcome === 'partial' ? r.graded?.kind : undefined, r.outcome === 'partial');
+      } else if (r.outcome === 'wrong') store(task.id, false, spoken, r.graded?.kind);
+      else if (r.outcome === 'unverified') settleUnverified(task.id);
+      else { recordSkip(task.id); next(); }
+    },
   });
 
   // A light buzz for confirmed verdicts only (never for unverified or technical states).
@@ -1183,12 +1208,15 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     next();
   };
 
-  const skipVoice = () => {
-    if (!task) return;
+  const recordSkip = (id: string) => {
     markReviewed();
     const s = useUserStore.getState();
-    if (attempt) { s.recordTask(attempt, task.id, null, `${task.id}:skip`); s.settlePacketTask(attempt, task.id, 'skipped'); }
-    if (!reviewing) update(task.id, { unverified: true });
+    if (attempt) { s.recordTask(attempt, id, null, `${id}:skip`); s.settlePacketTask(attempt, id, 'skipped'); }
+    if (!reviewing) update(id, { unverified: true });
+  };
+  const skipVoice = () => {
+    if (!task) return;
+    recordSkip(task.id);
     next();
   };
 
@@ -1355,7 +1383,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     const context = clean.length > 1 ? clean[0] : '';
     const instruction = clean.length > 1 ? clean.slice(1).join('\n') : clean[0];
     // Voice tasks: the counterpart's line is shown in a bubble (it is not listening evidence).
-    const voiceBubble = task.type === 'voice' && audio && !repeat;
+    const voiceBubble = task.type === 'voice' && audio && !repeat && !dlg;
     // Talking face pilot (16 Dec 2026, src/config/talkingPilot.ts): the speaker's face, mouth moving with the recording.
     // V2 S1 “Danış”: every S1 task with İlora, Lamir or Tessa talks with the face (S1_HAZIRLIQ §0).
     const s1 = task.type === 'voice' && task.screen === 'S1.cavab';
@@ -1390,7 +1418,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     // words on request instead (“Mətni göstər”, free: a speaking card is no listening evidence, the answer is still graded).
     const textBtn = s1 && !partnerShown && !result && !held.length ? <Capsule tone="soft" small align="flex-end" icon="doc" label="Mətni göstər" onPress={() => setTextShown(true)} /> : null;
     const utilRight = s1 ? textBtn : helpButton;
-    const helpUnderAudio = Boolean(audio && !voiceBubble && !repeat && !w1); // W1: Kömək is in the chat header
+    const helpUnderAudio = Boolean(audio && !dlg && !voiceBubble && !repeat && !w1); // W1: Kömək is in the chat header
     // Speaking screens (25 Nov 2026): a utility row under the audio card — sample pill (Dərs 1–2) left, Kömək right.
     const voiceRow = task.type === 'voice' && !repeat;
     // Kömək sits beside the chip on every screen that has no other place for it (2 Dec 2026: one place, frees the bottom).
@@ -1411,7 +1439,11 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         {/* When the chip and “Kömək” do not fit side by side (17 Dec 2026: “DƏRS 1 · 1-Cİ HİSSƏ · DİNLƏMƏ” pushed Kömək
             half off every screen), Kömək becomes its round bulb and the chip drops its letter spacing; measured, not guessed:
             the chip's own width (an invisible copy) + the full Kömək's width (kept from its first layout) vs the row's. */}
-        {helpButton && (helpUnderAudio || helpBelow) ? <View style={s.chipRow} onLayout={e => setChipFit(f => ({ ...f, row: e.nativeEvent.layout.width }))}>
+        {/* S3: Kömək beside the chip, on a turn only — first the turn's hint, then its example (Nümunə: Köməklə). */}
+        {dlg ? <View style={s.chipRow}><KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} inRow />
+            {!lesson.exam && !lesson.skillCheck && dlg.learnerTurn && (dlg.aux.help[dlg.learnerTurn.id] ?? 0) < 2 && !dlg.aux.typing
+              ? <Capsule tone="soft" small align="center" icon="bulb" label={dlg.aux.help[dlg.learnerTurn.id] ? 'Nümunə' : 'Kömək'} onPress={dlg.help} disabled={playing} /> : null}</View>
+          : helpButton && (helpUnderAudio || helpBelow) ? <View style={s.chipRow} onLayout={e => setChipFit(f => ({ ...f, row: e.nativeEvent.layout.width }))}>
             <View pointerEvents="none" aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={s.chipMeasure}
               onLayout={e => { const width = e.nativeEvent.layout.width, of = task.id; setChipFit(f => ({ ...f, chip: width, chipOf: of })); }}><KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} /></View>
             <KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} tight={helpTight} inRow />
@@ -1432,7 +1464,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {/* V2 (Qərar 9, 16 Dec 2026): plain text under the chip — situation (slate), then what to do (bold ink); no title, no card. */}
       {/* Owner (17 Dec 2026, Codex L1-Q4 / L1_plan 5.1): while the result panel is up over a rising board (L1, W1 chat) the two
           lines are gone entirely — never half under the header; they come back when the panel is pulled down or practice starts. */}
-      {task.screen && chatUp ? null : task.screen ? <View>{clean.map((l, i) => <Text key={i} style={[s.v2Line, i === clean.length - 1 && s.v2Do]}>{l}</Text>)}</View>
+      {task.screen && (chatUp || dlg?.aux.started) ? null : task.screen ? <View>{clean.map((l, i) => <Text key={i} style={[s.v2Line, i === clean.length - 1 && s.v2Do]}>{l}</Text>)}</View>
         : (liveChatTask && ((dense && liveTurn > 0) || Boolean(liveWrong) || Boolean(result))) || (callTask && Boolean(result)) || (task.type === 'voice' && Boolean(task.situation) && result?.kind === 'single') || (task.type === 'match' && ((task.mode !== 'order' && task.mode !== 'reply') || (tight && task.mode === 'order' && !task.gaps)) && !mascotTalks) ? null : mascotTalks ? <SayBubble who={partner!} text={instruction} /> : <SituationCard lines={task.type === 'match'
         ? [task.mode === 'order' ? (task.gaps ? 'Boşluğa toxun, sonra sözü seç.' : 'Balonlara toxun, söhbəti sıraya düz.')
           : task.mode === 'reply' ? (context || 'Hər suala uyğun cavabı seç.') : 'İfadəyə toxun, sonra mənasını seç.']
@@ -1443,6 +1475,13 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       <View style={[s.work, snug && s.workSnug, dense && s.workDense, snug && dense && s.workSnugDense, pad > 0 && !(scene && !spotsShown && !noArt) && { marginTop: pad }]}>
       {noArt ? null : scene && !spotsShown ? <View style={{ marginVertical: (band.current = true, Math.floor(pad * 2 / 3)) }}><ScenePicture source={scene} wide={fitNow.wide && !keyboardOpen} /></View> : !spotsShown ? <ImageSlot scenes={task.scenes} /> : null}
       {/* No band: the work area's top pad already centres the card; the face takes only its own height (review, 16 Dec 2026). */}
+      {dlg ? <S3Stage t={dlg} playing={playing} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; dlg.replay(); }}
+          recording={voiceBusy} small={dlg.st.done && !collapsed} keyboard={keyboardOpen} /> : null}
+      {dlg && dlg.aux.typing && !dlg.st.done ? <View style={{ gap: 6 }}>
+        <Field value={dlg.aux.text} placeholder="Cavabını ingiliscə yaz" label="Yazılı cavab" onChange={v => dlg.setAux({ text: v, msg: '' })}
+          onSend={() => dlg.answer(dlg.aux.text, false)} sendDisabled={!dlg.aux.text.trim() || dlg.st.phase !== 'learner'} />
+        <Text style={[ds.small, { textAlign: 'center' }]}>{dlg.aux.msg || 'Yazılı cavab danışıq kimi sayılmır.'}</Text>
+      </View> : null}
       {place && sitter ? <TableFace who={sitter} text={audio!} playing={playing} smile={single?.status === 'correct'} place={place} keyboard={keyboardOpen} />
         : talker && !keyboardOpen && s1Channel !== 'phone' ? <TalkingFace who={talker} text={audio!} playing={playing} smile={single?.status === 'correct'} video={s1Channel === 'video'} /> : null}
       {/* S1 phone call (owner's S1 task, 17 Dec 2026): no face — the shared call card; its words only after the check. */}
@@ -1466,7 +1505,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
           seconds={Math.round(audio.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.8)}
           transcript={callChecked && !textVisible ? <TapText text={audio} style={s.callTranscriptText} onWord={lookUp} /> : undefined} />;
       })() : null}
-      {audio && !voiceBubble && !repeat && !callTask && !w1 ? <AudioPanel playing={playing} onPlay={() => speak(audio, 0.85, listeningTask)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, listeningTask); }}
+      {audio && !dlg && !voiceBubble && !repeat && !callTask && !w1 ? <AudioPanel playing={playing} onPlay={() => speak(audio, 0.85, listeningTask)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, listeningTask); }}
         avatar={<Avatar who={task.heard?.who ?? quoteWho} size={48} />} sub={task.heard?.sub ?? listenChannel(task.prompt)}
         name={task.heard ? task.heard.name ?? (task.heard.who === 'other' ? 'Dostun' : `{${task.heard.who}}`) : quoteWho === 'other' ? 'Dostun' : `{${quoteWho}}`}
         seconds={Math.round(audio.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.8)} /> : null}
@@ -1486,7 +1525,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         <Text style={s.transcriptText}>{nameSlot(audio)}</Text>
         <Text style={ds.small}>Audio mətnini görürsən. Bu hissədə dinləmə yoxlanmadı.</Text>
       </Pressable> : null}
-      {voiceRow && (sampleVisible || utilRight) ? <View style={s.utilRow}>
+      {voiceRow && !dlg && (sampleVisible || utilRight) ? <View style={s.utilRow}>
         {sampleVisible && sampleText ? <Pressable accessibilityRole="button" accessibilityLabel={`Nümunə: ${nameSlot(sampleText)}. Dinlə`} onPress={() => sayN(sampleText)} style={({ pressed }) => [s.samplePill, pressed && { opacity: .8 }]}>
           <Text style={s.sampleLabel}>Nümunə:</Text><Text style={s.sampleText}>{nameSlot(sampleText)}</Text><SoundIcon size={16} color={d.purple} />
         </Pressable> : task.type === 'voice' && task.situation && !result && !held.length ? <WaitBubble /> : <View />}
@@ -1621,7 +1660,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
           onChange={v => { setText(v); setNotice(''); }} />
         <Text style={[ds.small, { textAlign: 'center' }]}>Yazılı cavab danışıq kimi sayılmır.</Text>
       </View> : null}
-      {task.type === 'voice' && !typing && (!result || voiceRetry) ? <View style={s.micArea}>
+      {task.type === 'voice' && !dlg && !typing && (!result || voiceRetry) ? <View style={s.micArea}>
         {/* S1: the mic is locked while the partner speaks (any end of the sound — done, stopped, failed, watchdog — sets
             playing false and opens it); “Yaz” and “Kömək” sit beside it. */}
         <HoldToTalk onFinal={onSpoken} onRecording={onRecording} onBusyChange={setVoiceBusy} suspended={helpOpen || explainOpen || reportOpen || menuOpen || Boolean(ruleOpen)}
@@ -1634,7 +1673,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   }
 
   // The post-check sheet replaces the padded footer (edge to edge, own safe-area padding).
-  const sheetUp = Boolean(!showResult && task && (result || liveWrong));
+  const sheetUp = Boolean(!showResult && task && (result || liveWrong || dlg?.st.done));
   // ---------- Footer ----------
   const footer = (() => {
     if (showResult) return finish ? <MainButton label={onExit ? 'Plana qayıt' : lesson.result.button} onPress={exit} arrow /> : null;
@@ -1651,6 +1690,22 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       onExplain={liveWrong.graded.explain ? () => setExplainOpen(true) : undefined}
       onReport={() => setReportOpen(true)} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)}
       onContinue={() => { setLiveWrong(null); setLivePick(''); setCollapsed(false); }} continueLabel="Yenidən seç" />;
+    // V2 S3: the turn panel and the way past a turn; at the end, the talk's one result panel.
+    if (dlg) {
+      if (dlg.st.done) {
+        const wrongTurn = Object.values(dlg.st.turns).find(x => x.outcome === 'wrong');
+        return <S3Result t={dlg} why={task.why} onSay={t => speak(t.replace(/…/g, ''), 0.85, false, 'narrator')} playTake={uri => { stopAudio(); playAudioFile({ uri }, 0.85, () => {}); }}
+          onNext={next} onRule={ruleOfTask(task.id) ? () => setRuleOpen(ruleOfTask(task.id)!.id) : undefined}
+          onExplain={wrongTurn && dlg.aux.graded[wrongTurn.id]?.explain ? () => setExplainOpen(true) : undefined}
+          onReport={() => setReportOpen(true)} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} />;
+      }
+      if (dlg.aux.typing) return <Capsule tone="ghost" small={chromeSnug} icon="mic" label="Danışaraq cavab ver" onPress={() => { Keyboard.dismiss(); dlg.setAux({ typing: false, text: '', msg: '' }); }} />;
+      return <View style={{ gap: chromeSnug ? 4 : 8 }}>
+        <S3Dock t={dlg} playing={playing} recording={voiceBusy} onBusy={setVoiceBusy} suspended={helpOpen || explainOpen || reportOpen || menuOpen || Boolean(ruleOpen)} />
+        {dlg.aux.held.length ? <Capsule tone="ghost" small={chromeSnug} label="Davam et" onPress={dlg.pass} disabled={voiceBusy} />
+          : <Capsule tone="ghost" small={chromeSnug} icon="micOff" label="İndi danışa bilmirəm" onPress={dlg.pass} disabled={voiceBusy || dlg.st.phase !== 'learner'} />}
+      </View>;
+    }
     // V2 S1 (owner's S1 task, 17 Dec 2026; Expo Go, T1): the take could not be checked — never a fake grade. “Özünü dinlə”:
     // ▶ Sən (the learner's own take), ▶ Nümunə (the example, narrator); then talk once more or check it in writing (after
     // listening that is Köməklə); “Davam et” leaves it unverified.
@@ -1885,7 +1940,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     <Sheet visible={Boolean(ruleOpen)} onClose={() => setRuleOpen(null)} tall title={ruleOpen ? ruleOfTaskTitle(ruleOpen) : ''} icon="layers">
       {ruleOpen ? <ScrollView style={{ maxHeight: 560 }}>{(() => { const c = ruleCard(ruleOpen); return c ? <TeacherView card={c} onPlay={t => speak(t, 0.85, false, 'narrator')} /> : null; })()}</ScrollView> : null}
     </Sheet>
-    <ExplainSheet onSay={t => speak(t, 0.85, false, 'narrator')} visible={explainOpen} parts={liveWrong?.graded.explain ? [{ label: '', explain: liveWrong.graded.explain }] : !result || result.kind === 'unverified' ? []
+    <ExplainSheet onSay={t => speak(t, 0.85, false, 'narrator')} visible={explainOpen} parts={liveWrong?.graded.explain ? [{ label: '', explain: liveWrong.graded.explain }]
+      : dlg?.st.done ? Object.values(dlg.st.turns).flatMap(x => x.outcome === 'wrong' && dlg.aux.graded[x.id]?.explain ? [{ label: '', explain: dlg.aux.graded[x.id].explain! }] : []) : !result || result.kind === 'unverified' ? []
       // Two messages (30 Nov 2026, user): every wrong message gets its own explanation, not only the first one.
       : result.kind === 'two' && current?.type === 'two' ? current.fields.flatMap(f => { const g = result.graded.fields[f.id]; return g?.status === 'wrong' && g.explain ? [{ label: f.label, explain: g.explain }] : []; })
       : result.graded.explain ? [{ label: '', explain: result.graded.explain }] : []} onClose={() => setExplainOpen(false)} onReport={() => { setExplainOpen(false); setTimeout(() => setReportOpen(true), SHEET_GAP); }} />

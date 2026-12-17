@@ -140,6 +140,13 @@ function task(t, src, quiet, order) {
     if (t.sample) add(n, t.sample, src);
     if (t.rule?.answers?.[0]) add(n, t.rule.answers[0], src);
     for (const x of t.situation?.samples || []) add(n, x, src); // Kömək's examples (Situasiya cavabı)
+    // V2 S3: each turn's Kömək examples, first answer and explanation examples are read by the narrator (the partner's
+    // own lines come from voicedLines).
+    for (const st of t.dialogue?.steps || []) if (st.kind === 'learner') {
+      for (const x of st.samples) add(n, x, src);
+      if (st.rule.answers[0]) add(n, st.rule.answers[0], src);
+      for (const v of st.variants || []) add(n, v.explain?.example, src);
+    }
   }
   if (t.type === 'choice') {
     const listening = Boolean(t.audio);

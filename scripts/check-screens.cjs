@@ -22,6 +22,7 @@ const { SCREENS_ON } = require('../src/config/screensPilot.ts');
 const { GIVE_ART_VOICE, GIVE_TALK_ART } = require('../src/data/screens/giveArt.ts');
 const { voicedLines } = require('../src/utils/voiceRole.ts');
 const { resolveNames } = require('../src/config/characters.ts');
+const D = require('../src/utils/screens/dialogue.ts');
 const { SPEAK_PLACE, SPEAK_STRANGER } = require('../src/data/screens/speakScene.ts');
 const { TABLE_ART } = require('../src/data/screens/tableArt.ts');
 const SCENE_LIPS = JSON.parse(fs.readFileSync(require('node:path').join(__dirname, 'lib/lipsync-scene.json'), 'utf8'));
@@ -146,6 +147,45 @@ const SCREEN_RULES = {
     for (const a of [...t.rule.answers, ...(si.samples ?? [])]) if (t.prompt.toLowerCase().includes(a.toLowerCase())) out.push(`tapşırıq mətni cavabı verir: “${a}”`);
     return out;
   },
+  // S3 “Mini dialoq” (v3/S3_plan.md, owner's task 17 Dec 2026): partner lines and learner turns, one result. Someone
+  // without a character speaks (a stranger's voice); each turn is graded on its own and its examples are right.
+  'S3.budaq'(t0) {
+    if (t0.type !== 'voice') return ['S3.budaq = voice'];
+    const t = resolveNames(t0);
+    const out = [];
+    const dl = t.dialogue;
+    if (!dl) return ['S3.budaq-da dialogue yoxdur'];
+    if (t.repeat || t.situation || t.reply) out.push('S3.budaq: repeat / situation / reply olmur (dialoq özü aparır)');
+    const steps = dl.steps;
+    if (!steps.length || steps[0].kind !== 'partner' || steps[0].text !== t.audio) out.push('S3.budaq: ilk sətir audio-dur (tərəf əvvəl danışır)');
+    const spec = { turns: steps.map(st => (st.kind === 'partner' ? { kind: 'partner', speaker: 'P', text: st.text, branches: st.branches, onlyBranch: st.onlyBranch } : { kind: 'learner', id: st.id })) };
+    out.push(...D.validateDialogue(spec).map(e => `dialoq: ${e}`));
+    if (!dl.role?.name?.trim() || !dl.role?.mood?.trim() || !dl.role?.reason?.trim()) out.push('rol kartı: ad, əhval və səbəb lazımdır');
+    // Who speaks (AGENTS 22): nobody named — one stranger's voice for every partner line.
+    if (t.speaker || t.replyBy || /\{[A-Za-z]/.test(`${t0.prompt} ${t0.dialogue?.role?.name ?? ''}`)) out.push('S3.budaq: personaj yox, adsız tanış danışır');
+    const roles = new Set(voicedLines(t).map(l => l.role));
+    if (roles.size !== 1 || ![...roles].every(r => /^stranger/.test(r))) out.push(`S3.budaq: tərəfin bütün sətirləri bir adsız səslə (${[...roles].join(', ')})`);
+    const tags = new Set();
+    for (const st of steps) {
+      if (st.kind === 'partner') { Object.keys(st.branches ?? {}).forEach(k => tags.add(k)); continue; }
+      const tt = { ...t, rule: st.rule, variants: st.variants, situation: { who: '', samples: st.samples, parts: st.parts ?? [] } };
+      if (!st.samples?.length) out.push(`${st.id}: Kömək nümunəsi yoxdur`);
+      for (const x of [...(st.samples ?? []), ...st.rule.answers]) { const g = L.gradeText(tt, x, true, {}); if (g.status !== 'correct') out.push(`${st.id}: nümunə “${x}” düz sayılmır (${g.status})`); }
+      for (const p of st.parts ?? []) { try { new RegExp(p.pattern, 'iu'); } catch { out.push(`${st.id}: parts “${p.pattern}” regex deyil`); } }
+      if (st.parts) for (const x of st.samples) if (L.situationParts(tt, x).some(q => !q.done)) out.push(`${st.id}: nümunə “${x}” bütün hissələri ödəmir`);
+      for (const [k, re] of Object.entries(st.tags ?? {})) { try { new RegExp(re, 'iu'); } catch { out.push(`${st.id}: teq ${k} regex deyil`); } }
+      // Kömək's first step and the task text never hand over the answer (AGENTS 21).
+      for (const a of [...st.samples, ...st.rule.answers]) {
+        if ((st.hint ?? '').toLowerCase().includes(a.toLowerCase().replace(/[.!?]+$/, ''))) out.push(`${st.id}: ipucu cavabı verir: “${a}”`);
+        if (t.prompt.toLowerCase().includes(a.toLowerCase())) out.push(`tapşırıq mətni cavabı verir: “${a}”`);
+      }
+      if (!st.hint?.trim()) out.push(`${st.id}: ipucu yoxdur`);
+    }
+    // A branch must be reachable: some turn names that tag.
+    const named = new Set(steps.flatMap(st => (st.kind === 'learner' ? Object.keys(st.tags ?? {}) : [])));
+    for (const k of tags) if (!named.has(k)) out.push(`budaq “${k}” heç bir növbədə teq deyil`);
+    return out;
+  },
 };
 // W1.sesli (pilot): only how the card is drawn changes — every content field is the old card's, word for word.
 const CONTENT_KEYS = ['title', 'why', 'prompt', 'audio', 'placeholder', 'rule', 'hint', 'variants', 'speaker', 'heard'];
@@ -159,6 +199,9 @@ const APPROVED_SHORTS = {
 // S1 (owner's S1 task, 17 Dec 2026): the task text is new (situation, no answer in it); the situation, the partner's
 // reaction and the channel are new fields. Everything else is the old card's.
 const S1_NEW_TEXT = ['prompt'], S1_NEW_KEYS = ['situation', 'reply', 'channel'];
+// S3 (owner's task, 17 Dec 2026): the talk is new (the turns, the goodbye) and so are its task text and “why”; the first
+// turn inside it must still be the old card word for word (checked below), everything else is the old card's.
+const S3_NEW_TEXT = ['prompt', 'why'], S3_NEW_KEYS = ['dialogue'];
 function sameContentProblems(id, o, old, free = [], extra = []) {
   const out = [];
   const back = x => (x && x.variants ? { ...x, variants: x.variants.map(v => (APPROVED_SHORTS[id]?.[v.short] ? { ...v, short: APPROVED_SHORTS[id][v.short] } : v)) } : x);
@@ -192,6 +235,16 @@ function overrideProblems(overrides, raw) {
     if (o.review) out.push(...screenProblems(`${id} (təkrar)`, { ...o, ...o.review }));
     if (o.screen === 'W1.sesli' && at.length === 1) out.push(...sameContentProblems(id, o, replaced.get(at[0])));
     if (o.screen === 'S1.cavab' && at.length === 1) out.push(...sameContentProblems(id, o, replaced.get(at[0]), S1_NEW_TEXT, S1_NEW_KEYS));
+    if (o.screen === 'S3.budaq' && at.length === 1) {
+      const old = replaced.get(at[0]);
+      out.push(...sameContentProblems(id, o, old, S3_NEW_TEXT, S3_NEW_KEYS));
+      // The first turn is the old card: its rule and explanations, word for word, and it answers the old card's line.
+      for (const [x, was, tag] of [[o, old, ''], [{ ...o, ...o.review }, { ...old, ...old.review }, ' (təkrar)']]) {
+        const turn = x.dialogue?.steps.find(st => st.kind === 'learner');
+        if (!turn || JSON.stringify(turn.rule) !== JSON.stringify(was.rule) || JSON.stringify(turn.variants) !== JSON.stringify(was.variants)) out.push(`${id}${tag}: 1-ci növbə köhnə kartın qaydası və izahı deyil`);
+        if (x.dialogue?.steps[0]?.text !== was.audio) out.push(`${id}${tag}: ilk sətir köhnə kartın sətri deyil`);
+      }
+    }
   }
   return out;
 }
@@ -415,16 +468,17 @@ function sceneProblems(places, strangers, lessons) {
   for (const key of new Set([...Object.keys(places), ...Object.keys(strangers)])) {
     const t = card(key);
     if (!t) { out.push(`səhnə ${key}: belə kart tətbiqdə yoxdur`); continue; }
-    if (t.screen !== 'S1.cavab' || (t.channel ?? 'face') !== 'face') out.push(`səhnə ${key}: S1 üz-üzə kartı deyil`);
+    if (!(t.screen === 'S1.cavab' && (t.channel ?? 'face') === 'face') && t.screen !== 'S3.budaq') out.push(`səhnə ${key}: S1 üz-üzə və ya S3 kartı deyil`);
     if (!places[key]) out.push(`səhnə ${key}: yer (SPEAK_PLACE) yoxdur`);
     const art = strangers[key];
     if (!art) { if (t.speaker !== 'G' && t.speaker !== 'B') out.push(`səhnə ${key}: masada oturan yoxdur (İlora / Lamir və ya SPEAK_STRANGER)`); continue; }
     if (t.speaker) out.push(`səhnə ${key}: ${art} personaj deyil, amma kartda speaker var`);
     if (!TABLE_ART[art]) out.push(`səhnə ${key}: ${art} masa şəkli yoxdur`);
     const voice = GIVE_ART_VOICE[art];
-    const roles = voicedLines(resolveNames(t)).filter(l => l.text === t.audio).map(l => l.role);
-    if (!roles.length || roles.some(r => r !== voice)) out.push(`səhnə ${key}: ${art} ${voice} səsi ilə danışmalıdır, “${t.audio}” isə ${roles.join(', ') || 'səssiz'}`);
-    if (!(SCENE_LIPS[voice] ?? []).includes(t.audio)) out.push(`səhnə ${key}: “${t.audio}” lipsync-scene.json-da (${voice}) yoxdur — ağız tərpənməz`);
+    // Every line the pictured partner says on screen: the S1 line, or each S3 partner line (branches and repairs too).
+    const said = t.dialogue ? voicedLines(resolveNames(t)) : voicedLines(resolveNames(t)).filter(l => l.text === t.audio);
+    if (!said.length || said.some(l => l.role !== voice)) out.push(`səhnə ${key}: ${art} ${voice} səsi ilə danışmalıdır (${said.map(l => `“${l.text}” ${l.role}`).join(', ') || 'səssiz'})`);
+    for (const l of said) if (!(SCENE_LIPS[voice] ?? []).includes(l.text)) out.push(`səhnə ${key}: “${l.text}” lipsync-scene.json-da (${voice}) yoxdur — ağız tərpənməz`);
   }
   return out;
 }
@@ -434,10 +488,48 @@ errors.push(...sceneProblems(SPEAK_PLACE, SPEAK_STRANGER, onLessons));
 {
   const bad = (what, places, strangers, needle) => assert.ok(sceneProblems(places, strangers, onLessons).some(e => e.includes(needle)), `${what} (“${needle}” gözlənilirdi)`);
   bad('ofisdəki təkrar kafe şəklini almamalıdır', { ...SPEAK_PLACE, 'u6d4_c08@review': 'cafe' }, { ...SPEAK_STRANGER, 'u6d4_c08@review': 'bun' }, 'lipsync-scene.json');
-  bad('S1 olmayan kart səhnə ala bilməz', { ...SPEAK_PLACE, d4_c12: 'course' }, SPEAK_STRANGER, 'S1 üz-üzə kartı deyil');
+  bad('S1 / S3 olmayan kart səhnə ala bilməz', { ...SPEAK_PLACE, d4_c09: 'course' }, SPEAK_STRANGER, 'S1 üz-üzə və ya S3 kartı deyil');
   bad('kafe işçisi başqa səslə danışa bilməz', SPEAK_PLACE, { ...SPEAK_STRANGER, u6d4_c08: 'cafeman' }, 'strangerM səsi ilə');
   bad('yeri olmayan səhnə tutulmalıdır', {}, SPEAK_STRANGER, 'yer (SPEAK_PLACE) yoxdur');
   bad('olmayan kart tutulmalıdır', { nope_c99: 'cafe' }, {}, 'belə kart tətbiqdə yoxdur');
+}
+// S3 d4_c12 on the real task: turn 1 is the old card (every answer it took is still right; one part → held, “I fine” →
+// a mistake, never held); asking back tags “andYou” (her “OK, thanks!”); turn 2 is a goodbye. Broken copies fail on their rule.
+{
+  const talk = rawDesignLessons.map(l => L.resolveLesson(withScreens(l, allOn))).flatMap(l => l.cards).find(c => c.id === 'd4_c12');
+  assert.equal(talk?.screen, 'S3.budaq', 'd4_c12 S3 ekranındadır (açar ON)');
+  const oldTalk = rawDesignLessons.flatMap(l => l.cards).find(c => c.id === 'd4_c12');
+  for (const [t, o] of [[talk, oldTalk], [{ ...talk, ...talk.review }, { ...oldTalk, ...oldTalk.review }]]) {
+    const [meet, bye] = t.dialogue.steps.filter(st => st.kind === 'learner');
+    const as = st => ({ ...t, rule: st.rule, variants: st.variants, situation: { who: '', samples: st.samples, parts: st.parts ?? [] } });
+    const g = (st, v) => L.gradeText(as(st), v, true, { partial: true });
+    for (const v of ["You too! I'm fine, thanks.", "Nice to meet you too! I'm OK. And you?", 'You too! Fine, thanks.', ...o.rule.answers]) {
+      const was = L.gradeText(o, v, true, { partial: true }).status;
+      if (was === 'correct') assert.equal(g(meet, v).status, 'correct', `d4_c12: “${v}” köhnə kartda düz idi, 1-ci növbədə də düzdür`);
+    }
+    assert.ok(L.partsMissing(as(meet), 'You too!'), 'd4_c12: yalnız xoş söz → Bir hissə qaldı');
+    assert.ok(L.partsMissing(as(meet), "I'm fine, thanks."), 'd4_c12: yalnız hal → Bir hissə qaldı');
+    assert.ok(!L.partsMissing(as(meet), 'I fine.'), 'd4_c12: “I fine” səhvdir, Bir hissə qaldı deyil');
+    assert.ok(!L.partsMissing(as(meet), "You too! I'm fine."), 'd4_c12: tam cavab saxlanmır');
+    assert.ok(new RegExp(meet.tags.andYou, 'iu').test("You too! I'm fine. And you?") && !new RegExp(meet.tags.andYou, 'iu').test("You too! I'm fine."), 'd4_c12: andYou teqi yalnız geri soruşanda');
+    for (const v of ['Bye!', 'Goodbye!', 'OK, bye!']) assert.equal(g(bye, v).status, 'correct', `d4_c12: 2-ci növbədə “${v}” düzdür`);
+    for (const v of ['Hello!', "I'm fine.", 'You too!']) assert.notEqual(g(bye, v).status, 'correct', `d4_c12: 2-ci növbədə “${v}” sağollaşma deyil`);
+    assert.equal(g(meet, 'Bye!').status === 'correct', false, 'd4_c12: 1-ci növbədə “Bye!” düz deyil');
+  }
+  const s3 = talk;
+  const step = (i, patch) => ({ ...s3, dialogue: { ...s3.dialogue, steps: s3.dialogue.steps.map((st, j) => (j === i ? { ...st, ...patch } : st)) } });
+  const learner1 = s3.dialogue.steps.findIndex(st => st.kind === 'learner');
+  fails('voice olmayan S3 tutulmalıdır', { ...s3, type: 'write' }, 'S3.budaq = voice');
+  fails('dialoqsuz S3 tutulmalıdır', { ...s3, dialogue: undefined }, 'dialogue yoxdur');
+  fails('audio ilə başlamayan dialoq tutulmalıdır', step(0, { text: 'Hello!' }), 'ilk sətir audio-dur');
+  fails('bağlanışı olmayan dialoq tutulmalıdır', { ...s3, dialogue: { ...s3.dialogue, steps: s3.dialogue.steps.slice(0, -1) } }, 'closing');
+  fails('rolsuz dialoq tutulmalıdır', { ...s3, dialogue: { ...s3.dialogue, role: { ...s3.dialogue.role, reason: '' } } }, 'rol kartı');
+  fails('personajın danışdığı S3 tutulmalıdır', { ...s3, speaker: 'G' }, 'adsız tanış danışır');
+  fails('səhv nümunə tutulmalıdır', step(learner1, { samples: ['Bye!'] }), 'nümunə “Bye!” düz sayılmır');
+  fails('cavabı verən ipucu tutulmalıdır', step(learner1, { hint: "Sadəcə de: You too! I'm fine, thanks." }), 'ipucu cavabı verir');
+  fails('cavabı verən tapşırıq mətni tutulmalıdır', { ...s3, prompt: "Kursdasan.\nDe: You too! I'm fine, thanks." }, 'tapşırıq mətni cavabı verir');
+  fails('teqi olmayan budaq tutulmalıdır', step(learner1, { tags: {} }), 'heç bir növbədə teq deyil');
+  sharedFails('1-ci növbəsi köhnə kart olmayan S3 tutulmalıdır', { d4_c12: { ...list1.d4_c12, dialogue: { ...list1.d4_c12.dialogue, steps: list1.d4_c12.dialogue.steps.map(st => (st.kind === 'learner' && st.id === 'meet' ? { ...st, variants: [] } : st)) } } }, '1-ci növbə köhnə kartın');
 }
 // u6d4_c08 on S1 (the café worker): a speaking task with no character passes the S1 rule; with a character's voice it fails.
 {

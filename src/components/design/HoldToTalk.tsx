@@ -24,19 +24,24 @@ import { d, font } from './theme';
  * With native speech recognition only a final transcript is delivered (never a partial).
  * Without it (e.g. Expo Go) a real recording is delivered as unverified — it is never graded.
  */
-export default function HoldToTalk({ onFinal, onRecording, onBusyChange, disabled, suspended, sides }: {
+export default function HoldToTalk({ onFinal, onRecording, onBusyChange, disabled, suspended, sides, small, onMessage }: {
   onFinal: (answer: SpokenAnswer) => string | null;
   onRecording: (recording: UnverifiedRecording) => void;
   onBusyChange: (busy: boolean) => void;
   disabled?: boolean; suspended?: boolean;
   /** V2 speaking screens: the round “Yaz” and “Kömək” buttons on the microphone's left and right (v3/S1_plan). */
   sides?: [ReactNode, ReactNode];
+  /** V2 S3 turn panel (v3/S3_plan “HoldToTalk variantları”): only the 60 pt mic — the same purple button, rings and
+   *  hold / tap logic; its texts are the panel's own line, so status and messages go to `onMessage` instead. */
+  small?: boolean; onMessage?: (text: string) => void;
 }) {
   const speech = useLessonSpeech({ onFinal, onBusyChange, suspended, autoSubmit: true });
+  const look = { sides, small, onMessage };
   return speech.available
-    ? <NativeHold speech={speech} disabled={disabled} sides={sides} />
-    : <RecorderHold onRecording={onRecording} onBusyChange={onBusyChange} disabled={disabled} suspended={suspended} sides={sides} />;
+    ? <NativeHold speech={speech} disabled={disabled} look={look} />
+    : <RecorderHold onRecording={onRecording} onBusyChange={onBusyChange} disabled={disabled} suspended={suspended} look={look} />;
 }
+type Look = { sides?: [ReactNode, ReactNode]; small?: boolean; onMessage?: (text: string) => void };
 
 type SpeechApi = ReturnType<typeof useLessonSpeech>;
 
@@ -51,7 +56,7 @@ function useOrbSounds() {
 }
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
 
-function NativeHold({ speech, disabled, sides }: { speech: SpeechApi; disabled?: boolean; sides?: [ReactNode, ReactNode] }) {
+function NativeHold({ speech, disabled, look }: { speech: SpeechApi; disabled?: boolean; look: Look }) {
   const held = useRef(false);
   const sounds = useOrbSounds();
   const was = useRef(speech.phase);
@@ -67,7 +72,7 @@ function NativeHold({ speech, disabled, sides }: { speech: SpeechApi; disabled?:
   useEffect(() => { if (listening && !held.current) speech.stop(); }, [listening, speech]);
   const status = listening ? '' : speech.phase === 'processing' ? 'Yoxlanılır…' : speech.phase === 'preparing' ? 'Hazırlanır…' : '';
   return <View style={{ gap: 8, alignItems: 'center' }}>
-    <MicView active={listening} level={listening ? speech.level : 0} disabled={disabled || speech.phase === 'processing'} status={status} message={pending ? '' : speech.message} sides={sides}
+    <MicView active={listening} level={listening ? speech.level : 0} disabled={disabled || speech.phase === 'processing'} status={status} message={pending ? '' : speech.message} look={look}
       onIn={() => {
         held.current = true;
         // A stale review/processing state (e.g. after backgrounding) must never leave the mic dead.
@@ -82,7 +87,7 @@ function NativeHold({ speech, disabled, sides }: { speech: SpeechApi; disabled?:
   </View>;
 }
 
-function RecorderHold({ onRecording, onBusyChange, disabled, suspended, sides }: { onRecording: (r: UnverifiedRecording) => void; onBusyChange: (b: boolean) => void; disabled?: boolean; suspended?: boolean; sides?: [ReactNode, ReactNode] }) {
+function RecorderHold({ onRecording, onBusyChange, disabled, suspended, look }: { onRecording: (r: UnverifiedRecording) => void; onBusyChange: (b: boolean) => void; disabled?: boolean; suspended?: boolean; look: Look }) {
   const recorder = useAudioRecorder({ ...RecordingPresets.HIGH_QUALITY, isMeteringEnabled: true });
   const live = useAudioRecorderState(recorder, 120);
   const sounds = useOrbSounds();
@@ -136,11 +141,12 @@ function RecorderHold({ onRecording, onBusyChange, disabled, suspended, sides }:
   }, [recorder, stop]);
   // Voice level for the orb: metering is dBFS (about -60 quiet … 0 loud).
   const meterLevel = recording ? Math.max(0, Math.min(1, ((live.metering ?? -160) + 55) / 40)) : 0;
-  return <MicView active={recording} level={meterLevel} disabled={disabled} status={recording ? '' : busy ? 'Hazırlanır…' : ''} message={message} sides={sides}
+  return <MicView active={recording} level={meterLevel} disabled={disabled} status={recording ? '' : busy ? 'Hazırlanır…' : ''} message={message} look={look}
     onIn={() => { held.current = true; void start(); }} onOut={() => { held.current = false; void stop(true); }} />;
 }
 
-function MicView({ active, level, disabled, status, message, onIn, onOut, sides }: { active: boolean; level: number; disabled?: boolean; status: string; message?: string; onIn: () => void; onOut: () => void; sides?: [ReactNode, ReactNode] }) {
+function MicView({ active, level, disabled, status, message, onIn, onOut, look }: { active: boolean; level: number; disabled?: boolean; status: string; message?: string; onIn: () => void; onOut: () => void; look: Look }) {
+  const { sides, small, onMessage } = look;
   // Two ways to talk: hold and release (sends on release), or a short tap to start and another tap to finish.
   const pressedAt = useRef(0), tapMode = useRef(false), ending = useRef(false), wasActive = useRef(false);
   const [, setTapping] = useState(false);
@@ -169,6 +175,16 @@ function MicView({ active, level, disabled, status, message, onIn, onOut, sides 
   // never the card) and the second hint line goes away.
   const dense = useContext(DenseFit); const snug = useContext(SnugFit) && dense;
   const k = snug ? SNUG_ORB : DENSE_ORB;
+  // The small mic's words live in its panel: the status (“Hazırlanır…”) or a message (no permission, too short).
+  const told = small ? (active ? '' : status || message || '') : '';
+  useEffect(() => { if (small) onMessage?.(told); }, [small, told, onMessage]);
+  const label = active ? 'Dinləyirəm. Susanda cavabın göndəriləcək.' : 'Mikrofon. Basılı saxla və danış, və ya bir dəfə toxun və danış. Susanda cavabın göndəriləcək.';
+  if (small) return <View style={s.small}>
+    <View style={[s.smallOrb, { transform: [{ scale: SMALL / ORB }] }]}><VoiceOrb active={active} disabled={disabled} level={level} /></View>
+    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled, busy: active }} disabled={disabled} onPressIn={pressIn} onPressOut={pressOut} style={s.smallMic} hitSlop={4}>
+      <Icon name="mic" size={26} color="#fff" stroke={2.2} />
+    </Pressable>
+  </View>;
   return <View style={s.wrap}>
     {/* With side buttons the three sit in one row; the orb's empty ring space overlaps them (SIDE_IN each side), so
         the row fits 320 pt. While recording the side buttons step back (no tap) — only the mic is live. */}
@@ -176,7 +192,7 @@ function MicView({ active, level, disabled, status, message, onIn, onOut, sides 
     {sides ? <View pointerEvents={active ? 'none' : 'auto'} style={[s.sideSlot, active && { opacity: .35 }]}>{sides[0]}</View> : null}
     <View style={[s.orbBox, sides && s.orbSided, dense && { transform: [{ scale: k }], marginVertical: snug ? Math.max(-45 - (ORB_BOX * (1 - k)) / 2, (ORB * k + 8 - ORB_BOX) / 2) : -45 - (ORB_BOX * (1 - k)) / 2 }]}>
       <VoiceOrb active={active} disabled={disabled} level={level} />
-      <Pressable accessibilityRole="button" accessibilityLabel={active ? 'Dinləyirəm. Susanda cavabın göndəriləcək.' : 'Mikrofon. Basılı saxla və danış, və ya bir dəfə toxun və danış. Susanda cavabın göndəriləcək.'} accessibilityState={{ disabled, busy: active }}
+      <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled, busy: active }}
         disabled={disabled} onPressIn={pressIn} onPressOut={pressOut} style={s.mic}>
         <Icon name="mic" size={40} color="#fff" stroke={2.2} />
       </Pressable>
@@ -189,7 +205,12 @@ function MicView({ active, level, disabled, status, message, onIn, onOut, sides 
   </View>;
 }
 
+/** S3's small mic (v3/S3.html .orbz.s: 60 pt). */
+export const SMALL = 60;
 const s = StyleSheet.create({
+  small: { width: SMALL, height: SMALL },
+  smallOrb: { position: 'absolute', left: (SMALL - ORB_BOX) / 2, top: (SMALL - ORB_BOX) / 2, width: ORB_BOX, height: ORB_BOX },
+  smallMic: { width: SMALL, height: SMALL, borderRadius: SMALL / 2, alignItems: 'center', justifyContent: 'center' },
   wrap: { alignItems: 'center', gap: 2 },
   orbBox: { width: ORB_BOX, height: ORB_BOX, marginVertical: -45 },
   orbSided: { marginHorizontal: -SIDE_IN },

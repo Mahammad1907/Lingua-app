@@ -161,6 +161,25 @@ test('spec validation', () => {
 
 // ── Priority matrix: every pair of turn behaviours × help flags, driven through the reducer ──
 // C correct · P partial · W wrong twice · R wrong then correct on retry · U unverified · S skipped (continue)
+test('onlyBranch line: said only after its tag, else left out; never the closing', () => {
+  const spec = { turns: [
+    { kind: 'partner', speaker: 'P', text: 'Nice to meet you! How are you?' },
+    { kind: 'learner', id: 't1' },
+    { kind: 'partner', speaker: 'P', text: '', onlyBranch: true, branches: { andYou: 'OK, thanks!' } },
+    { kind: 'learner', id: 't2' },
+    { kind: 'partner', speaker: 'P', text: 'Bye!' },
+  ] };
+  const asked = run(D.initDialogue(spec), END, ans('correct', { tag: 'andYou' }));
+  assert.equal(asked.line.text, 'OK, thanks!');
+  assert.equal(run(asked, END).phase, 'learner');
+  const plain = run(D.initDialogue(spec), END, ans('correct'));
+  assert.equal(plain.phase, 'learner', 'no tag → the line is left out, the next turn opens');
+  assert.equal(plain.spec.turns[plain.step].id, 't2');
+  const unknown = run(D.initDialogue(spec), END, unv);
+  assert.equal(unknown.spec.turns[unknown.step].id, 't2', 'unverified → canonical: left out');
+  assert.ok(D.validateDialogue({ turns: [...spec.turns.slice(0, 4), { kind: 'partner', speaker: 'P', text: '', onlyBranch: true, branches: { a: 'x' } }] }).length, 'an onlyBranch closing is refused');
+  assert.ok(D.validateDialogue({ turns: [spec.turns[0], spec.turns[1], { kind: 'partner', speaker: 'P', text: '', onlyBranch: true }, spec.turns[4]] }).length, 'onlyBranch without branches is refused');
+});
 const BEHAVIOUR = {
   C: [ans('correct')],
   P: [ans('partial')],

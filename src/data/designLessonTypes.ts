@@ -172,6 +172,21 @@ export interface VoiceTask extends BaseTask {
    *  panel) or a video call (live face and a small “Sən” window, no real camera). Unset = face. ChoiceTask keeps its own
    *  `callKind` (listening calls). */
   channel?: 'face' | 'phone' | 'video';
+  /** V2 S3 “Mini dialoq” (owner's S1→S3→S2 task, 17 Dec 2026; plan docs/ekran-v2/vizual/v3/S3_plan.md): a short talk of
+   *  partner lines and the learner's turns, ONE result for the whole talk (T10). `audio` is the first partner line. */
+  dialogue?: DialogueSpecData;
+}
+/** One learner turn of an S3 talk: graded like a voice answer of its own (rule, variants, Kömək examples); `parts` →
+ *  “Bir hissə qaldı” inside the turn; `tags` (regex, flags iu) name what the answer did, for the partner's next line. */
+export interface DialogueTurnData { id: string; rule: PacketRule; variants: Variant[]; samples: string[]; parts?: SituationSpec['parts'];
+  tags?: Record<string, string>; /** What the partner says before a practice repeat of this turn (“Sorry?”). */ repair?: string;
+  /** The role card's reason line lights up on this turn (it is what the turn answers to). */ reasonLit?: boolean;
+  /** Kömək's first step for this turn (never the answer). */ hint: string }
+export interface DialogueSpecData {
+  /** The role card: who the partner is, the learner's mood and reason (Azerbaijani; no English answer in it). */
+  role: { name: string; mood: string; reason: string };
+  steps: ({ kind: 'partner'; text: string; /** by the tag of the learner's last answer */ branches?: Record<string, string>;
+    /** said only when a branch matches (else the step is left out) */ onlyBranch?: boolean } | ({ kind: 'learner' } & DialogueTurnData))[];
 }
 export interface SituationSpec {
   /** Who speaks, shown under the partner's line (no character), e.g. “Kafe işçisi”. */

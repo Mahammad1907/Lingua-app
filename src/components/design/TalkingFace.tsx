@@ -169,6 +169,19 @@ export function TableFace({ who, text, playing, smile, place, keyboard }: { who:
   </View>;
 }
 
+/** V2 S3 “Mini dialoq” (approved mockup v3/S3.html .pfw/.pfi): the pictured stranger standing in the scene's left window,
+ *  waist up — her table pose drawn `height` tall (the table edge and hands fall below the scene), with her one open-mouth
+ *  layer while her own recording's timeline is not closed, and the same breathing as every talking face. */
+export function StrangerPose({ text, playing, height, left, top }: { text: string; playing: boolean; height: number; left: number; top: number }) {
+  const pose = TABLE_ART.bun, width = Math.round(height * TABLE_RATIO);
+  const { mouth, breathe } = useFace('strangerF', text, playing, false, height);
+  const talk = pose.talk;
+  return <Animated.View pointerEvents="none" style={[{ position: 'absolute', width, height, top, left: Math.round(left - width / 2) }, breathe]}>
+    <Image source={pose.src} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />
+    <Image source={talk.src} contentFit="fill" accessible={false} style={{ position: 'absolute', left: talk.x * width, top: talk.y * height, width: talk.w * width, height: talk.h * height, opacity: mouth ? 1 : 0 }} />
+  </Animated.View>;
+}
+
 const s = StyleSheet.create({
   panel: { width: PIC_W, maxWidth: '100%', alignSelf: 'center', alignItems: 'center', borderRadius: 22, overflow: 'hidden', backgroundColor: d.purpleSoft },
   scene: { alignSelf: 'stretch', borderRadius: 22, overflow: 'hidden', backgroundColor: d.purpleSoft },

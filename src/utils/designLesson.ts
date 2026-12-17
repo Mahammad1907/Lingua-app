@@ -483,7 +483,7 @@ export function joinSituation(task: VoiceLike, before: string[], now: string, vo
 }
 /** Some parts of the goal are there and others are not — a part said or written wrongly (“I fine”) is not “done”, so a
  *  grammar mistake stays a mistake (owner, 16 Dec 2026: incomplete ≠ grammar error). */
-const partsMissing = (task: VoiceLike, value: string) => goalParts(task).length > 1 && (() => {
+export const partsMissing = (task: VoiceLike, value: string) => goalParts(task).length > 1 && (() => {
   const p = situationParts(task, value);
   const wrongly = goalParts(task).some((x, i) => !p[i].done && x.tried && situRe(x.tried).test(situText(value)));
   return p.some(x => x.done) && p.some(x => !x.done) && !wrongly;

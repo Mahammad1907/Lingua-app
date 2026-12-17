@@ -60,6 +60,14 @@ export const scene = {
   offOpacity: 0.62,
 } as const;
 
+/** V2 S3 “Mini dialoq” scene (approved mockup v3/S3.html: .rcol, .rc, .ntag/.mnote, .sp.p.now): the see-through column
+ *  over the place picture that holds the role card and the speech bubbles, the near-white cards on it, and the ring of
+ *  the bubble that is speaking now. */
+export const talk = {
+  column: 'rgba(255,255,255,0.42)',
+  card: 'rgba(255,255,255,0.95)',
+  ring: d.lavenderMist,
+} as const;
 export const shadow = { shadowColor: d.shadow, shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 2 } as const;
 export const radius = { card: 22, field: 16, pill: 999 };
 

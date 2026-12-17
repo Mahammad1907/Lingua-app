@@ -8,7 +8,9 @@
 export type SpeakerLine = { speaker: string; text: string };
 
 /** A partner line. `branches` picks the text by the tag of the learner's previous answer; `text` is the default. */
-export type PartnerStep = SpeakerLine & { kind: 'partner'; branches?: Record<string, string> };
+/** `onlyBranch`: said only when a branch matches the last answer's tag, else the step is left out (d4_c12: “OK, thanks!”
+ *  only after the learner asked back). */
+export type PartnerStep = SpeakerLine & { kind: 'partner'; branches?: Record<string, string>; onlyBranch?: boolean };
 
 /** A learner turn. `graded` defaults to true. `repair` = what the partner says before a practice repeat ("Sorry?"). */
 export type LearnerStep = { kind: 'learner'; id: string; graded?: boolean; repair?: SpeakerLine };
@@ -116,6 +118,7 @@ function enter(s: DialogueState, i: number): DialogueState {
     return { ...done, outcome, firstOutcome: s.practice ? s.firstOutcome : outcome };
   }
   const st = s.spec.turns[i];
+  if (st.kind === 'partner' && st.onlyBranch && !(s.lastTag !== undefined && st.branches && Object.prototype.hasOwnProperty.call(st.branches, s.lastTag))) return enter(s, i + 1);
   if (st.kind === 'partner') return { ...base, phase: 'partner', line: partnerText(st, s.lastTag), micOpen: false };
   return { ...base, phase: 'learner', line: null, micOpen: true };
 }
@@ -124,13 +127,14 @@ export function validateDialogue(spec: DialogueSpec): string[] {
   const errors: string[] = [];
   const t = spec.turns;
   if (!t.length) errors.push('dialogue has no steps');
-  else if (t[t.length - 1].kind !== 'partner') errors.push('the last step must be the partner closing line');
+  else if (t[t.length - 1].kind !== 'partner' || (t[t.length - 1] as PartnerStep).onlyBranch) errors.push('the last step must be the partner closing line');
   const ids = new Set<string>();
   for (const s of t) {
     if (s.kind === 'learner') {
       if (ids.has(s.id)) errors.push(`duplicate learner turn id ${s.id}`);
       ids.add(s.id);
-    } else if (!s.speaker || !s.text) errors.push('partner line needs speaker and text');
+    } else if (!s.speaker || (!s.text && !s.onlyBranch)) errors.push('partner line needs speaker and text');
+    else if (s.onlyBranch && !Object.keys(s.branches ?? {}).length) errors.push('an onlyBranch line needs branches');
   }
   if (!ids.size) errors.push('dialogue has no learner turn');
   return errors;

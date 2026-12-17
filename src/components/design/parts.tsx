@@ -205,7 +205,7 @@ export function SpeedPill({ rate, onRate }: { rate: number; onRate: () => void }
 }
 
 /** Shared audio controls (speed pill + purple ▶/⏸, with optional inline GlowLine) used by AudioPanel and CallPanel. */
-function AudioBar({ playing, onPlay, rate, onRate, waveHeight, snug }: {
+export function AudioBar({ playing, onPlay, rate, onRate, waveHeight, snug }: {
   playing: boolean; onPlay: () => void; rate: number; onRate: () => void; waveHeight?: number; /** ▶ 46 pt (SnugFit). */ snug?: boolean;
 }) {
   return <>

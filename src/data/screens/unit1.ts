@@ -1,7 +1,7 @@
 // V2 screens, Bölmə 1 (pilot, 16 Dec 2026): Dərs 4 tasks drawn with the new mechanics (docs/ekran-v2/vizual/v3,
 // map docs/ekran-v2/is/map/out/u1_d4.json). The lesson file stays as it is (owner, 15 Dec 2026: “Orijinal dərs faylları
 // pilot müddətində dəyişməsin”); src/data/screens/index.ts swaps these in by id while the unit's switch is on.
-import { ex, other, pick } from '../unit1/build';
+import { ex, goal, other, pick } from '../unit1/build';
 import { lesson4 } from '../unit1/lesson4';
 import type { VoiceTask, WriteTask } from '../designLessonTypes';
 import type { ScreenOverride } from './index';
@@ -34,6 +34,43 @@ function voiceOver(id: string, screen: VoiceTask['screen'], extra: Partial<Voice
 }
 
 const fieldOf = (field: string, short: string, explain: ReturnType<typeof ex>, kind?: 'reply') => ({ field, ...other(short, explain, kind) });
+
+// S3 d4_c12 (owner's S1→S3→S2 task, 17 Dec 2026; mockup v3/S3.html, plan v3/S3_plan.md): a short talk with a new
+// acquaintance from the course (bun, strangerF — no character). Turn 1 is the old card (its rule, examples and
+// explanation, word for word); the parts give “Bir hissə qaldı” inside the turn; asking back (“And you?”) makes her
+// answer “OK, thanks!”. Turn 2: the role card says you are late for class — the talk ends with a goodbye. Every line is
+// already recorded in her voice (Nice to meet you! How are you? / OK, thanks! / Bye!), so no new audio. Before a practice
+// repeat she asks her question again (“Sorry?” is not taught before Dərs 5 — check-taught); turn 2 has no repair line.
+const meetFeeling: NonNullable<VoiceTask['situation']>['parts'] = [
+  { pattern: String.raw`\b(?:(?:nice|pleased|glad)\s+to\s+meet\s+you(?:\s+too)?|you\s+too|same\s+here)\b`, done: 'Xoş sözə cavab verdin.', todo: 'Xoş sözə də cavab ver.' },
+  // The state said with I'm (“I'm fine”) or on its own (“Fine, thanks.”); “I fine” is the state written wrongly — a
+  // mistake, never “Bir hissə qaldı” (as d4_c09).
+  { pattern: String.raw`(?:\bI(?:'?m|\s+am)\s+(?:(?:very|not|a\s+bit)\s+)?|(?:^|[.!?,]\s*))(?:fine|ok(?:ay)?|good|great|well|all\s+right|tired|happy|sad|busy|hungry|bad|so\s+so)\b`,
+    done: 'Halını dedin.', todo: 'Halını da de.', tried: String.raw`\b(?:fine|ok(?:ay)?|good|great|well|tired|happy|sad|busy|hungry|bad)\b` },
+];
+const ASKED_BACK = String.raw`\b(?:and\s+you|how\s+(?:are|about)\s+you|what\s+about\s+you)\b`;
+function talkOver(id: string, prompt: string, role: { name: string; mood: string; reason: string }, review: boolean): Partial<VoiceTask> {
+  const old = lesson4.cards.find(c => c.id === id) as VoiceTask & { review: Omit<VoiceTask, 'id' | 'number' | 'type'> };
+  const first = review ? old.review : old;
+  const farewell = goal(['farewell'], ['Bye!', 'Goodbye!']);
+  return {
+    prompt, why: 'Tanışlığa cavab verdin, halını dedin və sağollaşdın.',
+    dialogue: {
+      role,
+      steps: [
+        { kind: 'partner', text: first.audio! },
+        // Kömək's examples: the main card's two answers (both already recorded by the narrator — no new audio).
+        { kind: 'learner', id: 'meet', rule: first.rule, variants: first.variants, samples: old.rule.answers, parts: meetFeeling,
+          tags: { andYou: ASKED_BACK }, repair: first.audio!, hint: first.hint! },
+        { kind: 'partner', text: '', onlyBranch: true, branches: { andYou: 'OK, thanks!' } },
+        { kind: 'learner', id: 'bye', rule: farewell, samples: ['Bye!', 'Goodbye!'], reasonLit: true,
+          hint: 'Rol kartına bax: tələsirsən. Söhbəti necə bitirərsən?',
+          variants: [other('Tələsirsən — söhbəti bitirmək lazımdır.', ex('Bye! / Goodbye!', 'Tələsəndə söhbəti sağollaşaraq bitirirsən.', 'Bye! — gedəndə deyilir.', 'Goodbye!'))] },
+        { kind: 'partner', text: 'Bye!' },
+      ],
+    },
+  };
+}
 
 export const unit1Screens: Record<string, ScreenOverride> = {
   // R1 “Kimə?” — Qeydləri qonaqlara ver (mockup v3/R1.html, frames R1_01–R1_14).
@@ -174,4 +211,8 @@ export const unit1Screens: Record<string, ScreenOverride> = {
     prompt: 'Axşam {g} yenə səndən soruşur.\nCavab ver, sonra sualı ona qaytar.', channel: 'face', reply: "I'm OK, thanks!",
     situation: { who: '{G}', parts: feelingBack, samples: ["I'm OK. And you?", "I'm fine, thanks. And you?"] },
   }, { 'Halını de və “And you?” soruş.': 'Öz halını de, sonra onun da halını soruş.' }),
+  // S3 “Mini dialoq” — Tanışlıq və hal (mockup v3/S3.html, frames S3_01–S3_14).
+  d4_c12: voiceOver('d4_c12', 'S3.budaq',
+    talkOver('d4_c12', 'Kursda yeni tanışla indicə adlarınızı dediniz.\nHər dediyinə cavab ver.', { name: 'Kursdan tanış', mood: 'Əhvalın: 😊', reason: 'Dərsə tələsirsən ⏰' }, false),
+    talkOver('d4_c12', 'Kursun fasiləsidir. Qrupdan yeni yoldaşla indicə adlarınızı dediniz.\nHər dediyinə cavab ver.', { name: 'Qrupdan yoldaş', mood: 'Əhvalın: 😊', reason: 'Avtobusa tələsirsən ⏰' }, true)),
 };

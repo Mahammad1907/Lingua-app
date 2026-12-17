@@ -116,6 +116,9 @@ const SPEAKER_CALLS = [
   // V2 S1 “Danış” (17 Dec 2026): the partner's line in their own voice (roleForText of the task) — the phone call card's
   // ▶ and speed, and the line playing once by itself when the card opens.
   'speak(audio!, 0.85)', 'speak(audio!, 0.85)', 'speak(sAuto, 0.85)',
+  // V2 S3 “Mini dialoq” (17 Dec 2026): the partner's lines (and their replay) in their own voice — roleForText of the task,
+  // which voicedLines gives the stranger's voice (dialogue partner lines, branches, repair); examples go through sayNarrator.
+  'speak(text, rate, false, undefined, onEnd)',
 ].sort();
 const SAY_USES = ['say(task.callReact!.text) in <SoundButton>', 'say(l.text) in <SayBubble>', '<LiveChat onSay={say}>', '<MatchBoard onSay={say}>',
   '<ChatThread onSay={say}>', '<SituationTalk onSay={say}>'].sort();

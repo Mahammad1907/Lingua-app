@@ -12,6 +12,8 @@ export interface VoicedTask {
   heard?: { who: Who; name?: string; sub?: string };
   repeat?: unknown; answer?: string;
   situation?: { who?: string; replies?: { text: string }[] };
+  /** V2 S3: the partner's lines (and branch lines) and each turn's repair line. */
+  dialogue?: { steps: ({ kind: 'partner'; text: string; branches?: Record<string, string> } | { kind: 'learner'; repair?: string })[] };
   gap?: { speaker?: Who; before: string; after: string };
   dialog?: Line[];
   chat?: { partner?: string; from: Who; lines: Line[]; reply?: string };
@@ -85,6 +87,11 @@ export function voicedLines(task: VoicedTask): { role: VoiceRole; text: string }
   }
   if (task.type === 'voice') add(counterpart, task.reply);
   if (task.type === 'voice') for (const r of task.situation?.replies || []) add(counterpart, r.text);
+  // V2 S3 “Mini dialoq”: the partner's lines, the branch lines and each turn's repair (“Sorry?”) — all in the partner's voice.
+  if (task.type === 'voice') for (const st of task.dialogue?.steps || []) {
+    if (st.kind === 'partner') { add(counterpart, st.text); for (const x of Object.values(st.branches || {})) add(counterpart, x); }
+    else add(counterpart, st.repair);
+  }
   if (task.gap) add(roleOfWho(task.gap.speaker, ctx), `${task.gap.before} ${task.answer ?? ''}${/^[.,!?]/.test(task.gap.after) ? '' : ' '}${task.gap.after}`);
   for (const l of task.dialog || []) add(roleOfWho(l.from, ctx), l.text);
   for (const l of task.chat?.lines || []) add(roleOfWho(l.from, ctx), l.text);
