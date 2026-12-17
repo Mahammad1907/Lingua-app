@@ -1286,7 +1286,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     next();
   };
   const onRecording = (recording: UnverifiedRecording) => {
-    if (!task || locked.current || (result && result.kind !== 'unverified')) return;
+    // A take that is not kept is deleted at once (review 17 Dec 2026: it was left on the phone).
+    if (!task || locked.current || (result && result.kind !== 'unverified')) { dropTake(recording.uri); return; }
     // V2 S screens: the take is kept for “Özünü dinlə” (the one before it is deleted); other screens drop it at once.
     if (task.type === 'voice' && task.screen?.startsWith('S')) { if (take.current !== recording.uri) dropTake(take.current); take.current = recording.uri; setHasTake(true); }
     else dropTake(recording.uri);
@@ -1673,7 +1674,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   }
 
   // The post-check sheet replaces the padded footer (edge to edge, own safe-area padding).
-  const sheetUp = Boolean(!showResult && task && (result || liveWrong || dlg?.st.done));
+  const sheetUp = Boolean(!showResult && task && (result || liveWrong || (dlg?.st.done && !(dlg.st.outcome === 'skipped' && !dlg.st.practice))));
   // ---------- Footer ----------
   const footer = (() => {
     if (showResult) return finish ? <MainButton label={onExit ? 'Plana qayıt' : lesson.result.button} onPress={exit} arrow /> : null;
@@ -1694,7 +1695,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     if (dlg) {
       if (dlg.st.done) {
         const wrongTurn = Object.values(dlg.st.turns).find(x => x.outcome === 'wrong');
-        return <S3Result t={dlg} why={task.why} onSay={t => speak(t.replace(/…/g, ''), 0.85, false, 'narrator')} playTake={uri => { stopAudio(); playAudioFile({ uri }, 0.85, () => {}); }}
+        return <S3Result t={dlg} why={task.why} onSay={t => { dlg.quiet(); speak(t.replace(/…/g, ''), 0.85, false, 'narrator'); }} playTake={uri => { dlg.quiet(); stopAudio(); playAudioFile({ uri }, 0.85, () => {}); }}
           onNext={next} onRule={ruleOfTask(task.id) ? () => setRuleOpen(ruleOfTask(task.id)!.id) : undefined}
           onExplain={wrongTurn && dlg.aux.graded[wrongTurn.id]?.explain ? () => setExplainOpen(true) : undefined}
           onReport={() => setReportOpen(true)} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} />;

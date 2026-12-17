@@ -230,8 +230,9 @@ export function dialogueReducer(s: DialogueState, a: DialogueAction): DialogueSt
       if (!step) return s;
       // Declining the practice repeat keeps the first wrong as the turn's mistake.
       if (s.phase === 'retryOffer') return enter(setTurn({ ...s, lastTag: undefined }, step.id, { outcome: 'wrong' }), s.step + 1);
-      // Moving on without an answer = Keçildi for this turn; the dialogue goes on canonically.
-      if (s.phase === 'learner') return enter(setTurn({ ...s, lastTag: undefined }, step.id, { outcome: 'skipped', tag: undefined }), s.step + 1);
+      // Moving on without an answer = Keçildi for this turn; the dialogue goes on canonically. On a practice repeat the
+      // first wrong stays the turn's mistake (leaving the repeat never erases it — review 17 Dec 2026).
+      if (s.phase === 'learner') return enter(setTurn({ ...s, lastTag: undefined }, step.id, { outcome: s.turns[step.id].firstWrong ? 'wrong' : 'skipped', tag: undefined }), s.step + 1);
       return s;
     }
     case 'restartPractice': {

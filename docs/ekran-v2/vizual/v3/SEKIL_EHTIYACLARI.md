@@ -49,11 +49,13 @@ Artıq var (mövcud, tətbiqə kəsilməmiş): `docs/ekran-v2/vizual/chatgpt/pro
 
 **Qərar:** S2 pilotu u6d2_c07 üçün yeni şəkil çəkmək lazım deyil, vərəqdən kəsmək (rembg/Pillow) kifayətdir. Hədəf ölçü: `tea_cup` kimi (~276x320, RGBA webp).
 
-| Fayl | Mənbə | Hədəf | Təxmini KB |
+| Fayl | Mənbə | Hədəf | KB (ölçüldü, 17 Dek) |
 |---|---|---|---|
-| `coffee_black.webp` | `props_coffee.webp` sol üst | ~300x270 RGBA | ~18 |
-| `coffee_milk.webp` | `props_coffee.webp` orta üst | ~300x270 RGBA | ~18 |
-| `milk_jug.webp` | `props_coffee.webp` sağ üst | ~250x300 RGBA | ~14 |
+| `coffee_black.webp` | `props_coffee.webp` sol üst (48,72)–(496,472) | 300x268 RGBA webp q82 | 17.0 |
+| `coffee_milk.webp` | `props_coffee.webp` orta üst (552,80)–(1000,472) | 300x262 RGBA webp q82 | 16.6 |
+| `milk_jug.webp` | `props_coffee.webp` sağ üst (1088,104)–(1464,464) | 300x287 RGBA webp q82 | 16.9 |
+
+Ölçmə (17 Dek, S2 tapşırığı): vərəq alfa kənarlarına görə kəsildi, ən uzun tərəf 300 px (`tea_cup` 276x320 kimi), webp keyfiyyət 82. Qəhvə dəsti cəmi **50.5 KB**. Kəsiklər tətbiqə hələ qoyulmayıb (sahibin təsdiqi gözlənilir); iki fincanın kəsik qutuları 448x400 və 448x392-dir — opacity keçidi üçün eyni qutuya (448x400) gətirilməlidir.
 
 Qeyd: iki fincan eyni ölçü və eyni mövqedə kəsilsin (opacity keçidi üçün, S2_plan `coffee_black` -> `coffee_milk`). Üslub fərqi: bu vərəq ağ porselen, yarı-realist kölgəli; `tea_cup` isə bənövşəyi yarpaqlı, daha düz. İlk ehtiyatda sahibə göstərib qərar almaq lazımdır, uyğun gəlməsə `tea_cup` üslubunda yenidən çəkdir (prompt aşağıda, 3b).
 
@@ -89,9 +91,9 @@ Sahibin AGENTS 16 razılığı lazımdır (tətbiq böyüməməlidir).
 | Yeni fayl | Təxmini KB |
 |---|---|
 | `table_tessa.webp` (467x700) | 40 |
-| `coffee_black.webp` | 18 |
-| `coffee_milk.webp` | 18 |
-| `milk_jug.webp` | 14 |
+| `coffee_black.webp` | 17.0 (ölçüldü) |
+| `coffee_milk.webp` | 16.6 (ölçüldü) |
+| `milk_jug.webp` | 16.9 (ölçüldü) |
 | `plate_cheese.webp` | 18 |
 | `plate_empty.webp` (ehtiyat) | 12 |
 | Fon (hər biri, 720x1080) | 25-45 |

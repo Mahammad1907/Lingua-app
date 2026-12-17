@@ -648,6 +648,11 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 
 ## 3. Sənin qərarını gözləyənlər
 
+### 17 Dek (S1 → S3 → S2 tapşırığı)
+- [ ] **S2 u6d2_c07 başlaya bilmir — şəkil:** Tessanın masa pozası (`sehne/p2_tessa_table.png`) barmaqları kəsikdir, tətbiqdə webp yoxdur. ChatGPT promptu: `docs/ekran-v2/vizual/v3/SEKIL_EHTIYACLARI.md` §2 (çıxış 467×700 webp ≈ 40 KB). Şəkli göndər, sonra S2-ni qururam.
+- [ ] **S2 qəhvə dəsti (ölçüldü):** `coffee_black` 17.0 KB, `coffee_milk` 16.6 KB, `milk_jug` 16.9 KB = 50.5 KB, `props_coffee.webp`-dən kəsilir (ağ porselen üslub, `tea_cup`-dan fərqli). Tətbiqə qoyum (Bölmə 6 → yüklənən hissə, yoxsa tətbiqin içi)? Bütün U5–U6 şəkil planı (~185 KB, plate prompts) eyni sənəddədir.
+- [ ] **S3 d4_c12 rol kartı “Əhvalın: 😊”** (təsdiqlənmiş maketdən): öyrənənə “yaxşı” halı göstərir, amma “I'm tired / sad” də qəbul olunur (birinci növbənin qaydası köhnə kartla eyni qalmalıdır — check-screens). Seçim: sətri saxla / çıxar / ziddiyyət variantı əlavə et (köhnə qaydanı dəyişir).
+
 ### ✅ 17 Dek (3) — “Müəllim izahı” kartları kiçik ekranda sığmır → cavablandı: **A**
 Sahib (17 Dek): yer çatmadıqda məntiqi hissələrə bölünsün, 1/2, 2/2 göstəricisi olsun, mətn itməsin, XP və irəliləmə dəyişməsin. Qalan 33 ekranın sıx görünüşü (səbəbə görə qruplaşdırılıb, ortaq komponentlərdə), foto kiçik görünən 13 ekran (şəkil vacibdirsə həddən artıq kiçilməsin) də düzəlsin. Alman/rus dillərinin uzun mətnləri nəzərə alınsın — sığdırma cümlələrə və tapşırıq ID-lərinə bağlı olmasın. Hədəf: standart şrift, klaviatura bağlı, 5 ölçüdə 0 məcburi sürüşmə, 0 kəsilmiş mətn, oxunaqlı şəkillər.
 

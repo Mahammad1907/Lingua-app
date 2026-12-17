@@ -20,7 +20,7 @@ import { DenseFit } from './parts';
 import { TableFront, tableShape } from './screens/TableScene';
 import { TABLE_ART, TABLE_RATIO } from '../../data/screens/tableArt';
 import { PIC_W } from './TaskScreens';
-import { d, font } from './theme';
+import { d, font, overlay } from './theme';
 import { Text } from '../AppText';
 
 type Who = 'G' | 'B' | 'F';
@@ -186,7 +186,7 @@ const s = StyleSheet.create({
   panel: { width: PIC_W, maxWidth: '100%', alignSelf: 'center', alignItems: 'center', borderRadius: 22, overflow: 'hidden', backgroundColor: d.purpleSoft },
   scene: { alignSelf: 'stretch', borderRadius: 22, overflow: 'hidden', backgroundColor: d.purpleSoft },
   video: { width: '100%', backgroundColor: d.lavenderMist },
-  live: { position: 'absolute', left: 10, top: 10, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: 'rgba(15,23,42,.55)' },
+  live: { position: 'absolute', left: 10, top: 10, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: overlay.label },
   liveDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: d.actionLight },
   liveText: { color: '#fff', fontSize: 13, lineHeight: 17, ...font.semibold },
   pip: { position: 'absolute', right: 10, bottom: 10, borderRadius: 12, borderWidth: 2, borderColor: '#fff', backgroundColor: d.purple, alignItems: 'center', justifyContent: 'center' },

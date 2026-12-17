@@ -40,6 +40,12 @@ Qısa: nə edildi, harada, nə qaldı. Yeni sətir yuxarıya yazılır. Hər yaz
   - hesabat `audit/SURUSME_360x640.md`;
   - gözləyir: “Müəllim izahı” qərarı (§3 “17 Dek (3)”), qalan 33 ekranın öz sıx forması.
 
+- **S1 → S3 → S2 (17 Dek, sahibin tam icra tapşırığı):**
+  - S1 “Danış”: d4_c10 (`9adbe608`), u6d4_c08 (`faf6063b`);
+  - S3 “Mini dialoq” d4_c12 (`7494b9e6` + yoxlayıcı düzəlişləri): səhnə, növbə paneli, bir nəticə (T10), məşq təkrarı; 5 ölçüdə sürüşmə 0;
+  - Opus yoxlayıcı 2 əsas səhv tapdı (məşq təkrarında “İndi danışa bilmirəm” səhvi silirdi; “Davam et” 2-ci növbəni keçirirdi) — düzəldi, test əlavə olundu;
+  - S2 u6d2_c07 **dayandı**: Tessanın masa pozasında barmaqlar kəsikdir (yeni ChatGPT şəkli lazımdır), şəkil planı sahibin təsdiqini gözləyir; qəhvə dəsti ölçüldü (50.5 KB, `SEKIL_EHTIYACLARI.md`).
+
 ## Vaxt (bu mərhələdə nə çox vaxt apardı)
 - Bütün tətbiqin auditi (1447 ekran) bir ölçüdə 4 paralel səhifə ilə ~4 dəq çəkir (`audit-fit.cjs`). Köhnə üsul (bir səhifə) ~15 dəq idi.
 - Expo veb serveri hər kod dəyişikliyindən sonra ~55 s yenidən açılır (fayl izləmə yoxdur). Təklif: ekran görüntüləri bir dəfədə, bütün düzəlişlərdən sonra.

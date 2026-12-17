@@ -68,6 +68,8 @@ export const talk = {
   card: 'rgba(255,255,255,0.95)',
   ring: d.lavenderMist,
 } as const;
+/** The dark see-through label over a picture (S1 video call “Video zəng”). */
+export const overlay = { label: 'rgba(15,23,42,0.55)' } as const;
 export const shadow = { shadowColor: d.shadow, shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 2 } as const;
 export const radius = { card: 22, field: 16, pill: 999 };
 

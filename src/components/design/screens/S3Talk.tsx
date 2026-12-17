@@ -45,6 +45,8 @@ type Aux = {
   typing: boolean; text: string;
   /** Parts already said on the current turn (“✓ xoş söz · ○ halını da de”). */
   held: string[];
+  /** A held part was written (the whole turn then counts as writing). */
+  heldWritten: boolean;
   /** Kömək per turn: 1 = the hint (ordinary), 2 = Nümunə (makes the talk Köməklə). */
   help: Record<string, 1 | 2>;
   /** What the learner said or wrote on each turn (its last answer), and its verdict (explanations, result rows). */
@@ -57,8 +59,10 @@ type Aux = {
   lines: string[]; lastStep: number;
   /** The learner's recordings of this run, by turn (the files: `takes` ref). */
   takes: Record<string, string>;
+  /** The partner's own line that is playing ('' none; her mouth moves only then — never to the narrator's sample or the learner's take). */
+  mouth: string;
 };
-const freshAux = (): Aux => ({ started: false, typing: false, text: '', held: [], help: {}, said: {}, graded: {}, note: null, msg: '', lines: [], lastStep: -1, takes: {} });
+const freshAux = (): Aux => ({ started: false, typing: false, text: '', held: [], heldWritten: false, help: {}, said: {}, graded: {}, note: null, msg: '', lines: [], lastStep: -1, takes: {}, mouth: '' });
 
 /** `graded`: the wrong turn's verdict (wrong) or the slipped turn's (partial) — its error kind for the learning records. */
 export type TalkStore = { outcome: NonNullable<DialogueState['outcome']>; written: boolean; graded?: Graded };
@@ -83,12 +87,13 @@ export function useS3Talk(o: {
   /** Every change goes through the reducer, as a pure update of this card's talk (a stale card's state is never used).
    *  T10: the first wrong on a turn → only that turn again at once, as practice (the grey mark; the partner asks again
    *  when the turn has a repair line). `patch` gets whether that happened. */
-  const apply = (acts: DialogueAction[], patch?: (a: Aux, s: DialogueState, practiced: boolean) => Partial<Aux>) => setBox(b => {
+  /** `decline`: a first wrong is not repeated but kept as the turn's mistake (“Davam et” with a part held). */
+  const apply = (acts: DialogueAction[], patch?: (a: Aux, s: DialogueState, practiced: boolean) => Partial<Aux>, decline = false) => setBox(b => {
     const c = b && b.key === key ? b : initial ? { key, st: initial, aux: freshAux() } : null;
     if (!c) return b;
     let s = c.st; for (const a of acts) s = dialogueReducer(s, a);
-    const practiced = s.phase === 'retryOffer';
-    if (practiced) s = dialogueReducer(s, { type: 'retryTurn' });
+    const practiced = s.phase === 'retryOffer' && !decline;
+    if (s.phase === 'retryOffer') s = dialogueReducer(s, { type: decline ? 'continue' : 'retryTurn' });
     return { key, st: s, aux: { ...c.aux, ...(patch ? patch(c.aux, s, practiced) : {}) } };
   });
   const setAux = (patch: Partial<Aux>) => apply([], () => patch);
@@ -106,8 +111,12 @@ export function useS3Talk(o: {
     if (!st || st.phase !== 'partner' || !st.line) return;
     const seq = st.seq;
     if (o.audit) { apply([{ type: 'partnerEnd', seq }]); return; } // screen check: silent, the talk moves on at once
-    o.sayLine(st.line.text, rate, () => apply([{ type: 'partnerEnd', seq }]));
+    setAux({ mouth: st.line.text });
+    o.sayLine(st.line.text, rate, () => apply([{ type: 'partnerEnd', seq }], () => ({ mouth: '' })));
   };
+  /** Another of her lines (no talk step); a newer sound reports no end, so every other sound calls `quiet`. */
+  const sayPartner = (line: string, rate: number) => { setAux({ mouth: line }); o.sayLine(line, rate, () => setAux({ mouth: '' })); };
+  const quiet = () => setAux({ mouth: '' });
   useEffect(() => {
     if (!st || st.phase !== 'partner' || !st.line) return;
     const line = st.line.text, step = st.step, first = !aux.started;
@@ -138,13 +147,14 @@ export function useS3Talk(o: {
     const j = judgeTurn(task, learnerTurn, c.aux.held, value, spoken, o.grade);
     if (j.kind === 'unknown') {
       // Not recognised: never a mistake. Typed, or with a part held → only a message; spoken → this turn is unverified.
-      if (!spoken || c.aux.held.length) { setAux({ msg: o.unknownText, typing: !spoken && c.aux.typing }); return; }
+      // On a practice repeat too (as S1): the first wrong stays, an unchecked repeat only gets a message.
+      if (!spoken || c.aux.held.length || c.st.turnPractice) { setAux({ msg: o.unknownText, typing: !spoken && c.aux.typing }); return; }
       apply([{ type: 'unverified', seq, written: false }], () => ({ note: { id, kind: 'unverified' }, said: { ...c.aux.said, [id]: value.trim() }, msg: '' }));
       return;
     }
-    if (j.kind === 'held') { setAux({ held: j.held, msg: '', typing: false, text: '' }); return; }
-    apply([{ type: 'answer', seq, status: j.status, written: !spoken, tag: j.tag }], (a, _s, practiced) => ({
-      held: [], msg: '', typing: false, text: '',
+    if (j.kind === 'held') { setAux({ held: j.held, heldWritten: c.aux.heldWritten || !spoken, msg: '', typing: false, text: '' }); return; }
+    apply([{ type: 'answer', seq, status: j.status, written: !spoken || c.aux.heldWritten, tag: j.tag }], (a, _s, practiced) => ({
+      held: [], heldWritten: false, msg: '', typing: false, text: '',
       said: { ...a.said, [id]: j.text }, graded: { ...a.graded, [id]: j.graded },
       // The first wrong (T10) → the grey “Bir də de” mark; any other answer clears the last mark.
       note: practiced ? { id, kind: 'practice' } : null,
@@ -161,6 +171,8 @@ export function useS3Talk(o: {
     const taken = { ...c.aux.takes, [id]: r.uri };
     // A part held: nothing may be settled as unverified — only a message (as on S1).
     if (c.aux.held.length) { setAux({ takes: taken, msg: 'Səsin bu cihazda yoxlanmadı. Qalanını yaz və ya “Davam et” seç.' }); return; }
+    // A practice repeat (T10) is never settled as unverified: the first wrong stays; only a message (as on S1).
+    if (c.st.turnPractice) { setAux({ takes: taken, msg: 'Səsin bu cihazda yoxlanmadı. Yaz və ya “İndi danışa bilmirəm” seç.' }); return; }
     apply([{ type: 'unverified', seq: c.st.seq, written: false }], () => ({ takes: taken, note: { id, kind: 'unverified' }, msg: '' }));
   };
   /** “İndi danışa bilmirəm” (this turn is passed, the talk goes on) / with a part held “Davam et” (the incomplete
@@ -171,7 +183,9 @@ export function useS3Talk(o: {
     const id = learnerTurn.id;
     if (c.aux.held.length) {
       const seq = c.st.seq;
-      apply([{ type: 'answer', seq, status: 'wrong', written: c.aux.typing }, { type: 'continue' }], a => ({ held: [], typing: false, text: '', msg: '', said: { ...a.said, [id]: a.held.join(' ') } }));
+      // The incomplete answer is this turn's mistake; a first wrong is kept, not repeated (decline). A confirmed wrong
+      // (practice repeat, exam) already moves on by itself — no extra “continue” that would pass the next turn.
+      apply([{ type: 'answer', seq, status: 'wrong', written: c.aux.heldWritten }], a => ({ held: [], heldWritten: false, typing: false, text: '', msg: '', said: { ...a.said, [id]: a.held.join(' ') } }), true);
       return;
     }
     apply([{ type: 'continue' }], () => ({ note: { id, kind: 'skipped' }, typing: false, text: '', msg: '' }));
@@ -180,21 +194,28 @@ export function useS3Talk(o: {
     if (!learnerTurn || !st) return;
     const id = learnerTurn.id, level: number = aux.help[id] ?? 0;
     if (level === 0) { apply([{ type: 'hint', kind: 'ordinary' }], a => ({ help: { ...a.help, [id]: 1 } })); return; }
-    apply([{ type: 'hint', kind: 'sample' }], a => ({ help: { ...a.help, [id]: 2 } }));
+    apply([{ type: 'hint', kind: 'sample' }], a => ({ help: { ...a.help, [id]: 2 }, mouth: '' }));
     o.sayNarrator(learnerTurn.samples[0]);
   };
   const replay = (rate?: number) => {
     const c = cur; if (!c) return;
     if (c.st.phase === 'partner') { playLine(rate); return; }
     const last = c.aux.lines[c.aux.lines.length - 1];
-    if (last) { apply([{ type: 'replay' }]); o.sayLine(last, rate ?? 0.85); }
+    if (last) { apply([{ type: 'replay' }]); sayPartner(last, rate ?? 0.85); }
+  };
+  /** A revealed line again, in the partner's voice (each ▶ its own line). While her line is still the talk's step
+   *  (the closing line plays with the bubbles shown), ▶ plays that step again with its end, so the talk never stalls. */
+  const replayLine = (line: string) => {
+    const c = cur; if (!c) return;
+    if (c.st.phase === 'partner') { playLine(); return; }
+    apply([{ type: 'replay' }]); sayPartner(line, 0.85);
   };
   const restart = () => { o.stopAudio(); dropTakes(); apply([{ type: 'restartPractice' }], () => ({ ...freshAux(), started: true })); };
 
   return task && st ? {
     task, st, aux, takes: aux.takes, learnerTurn, turnNo, turnCount,
     place: TABLE_PLACE[SPEAK_PLACE[task.id] ?? 'course'],
-    answer, onFinal, onRecording, pass, help, replay, restart, setAux,
+    answer, onFinal, onRecording, pass, help, replay, replayLine, restart, setAux, quiet,
     sample: (id: string) => turnOf(task, id)?.samples[0] ?? '',
   } : null;
 }
@@ -244,7 +265,7 @@ export function S3Stage({ t, playing, rate, onRate, recording, small, keyboard }
   return <View style={[s.scene, { height: h }]} onLayout={e => { setW(e.nativeEvent.layout.width); if (!fixed) report?.(rid, e.nativeEvent.layout.height / Math.max(art, 0.01)); }}>
     <Image source={t.place} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
     <View style={s.figWin} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <StrangerPose text={st.line?.text ?? ''} playing={playing && speaking} height={Math.round(h * FIG_SCALE)} left={FIG_W / 2} top={Math.round(FIG_TOP * h / SCENE_H)} />
+      <StrangerPose text={aux.mouth || (st.line?.text ?? aux.lines[aux.lines.length - 1] ?? '')} playing={playing && Boolean(aux.mouth)} height={Math.round(h * FIG_SCALE)} left={FIG_W / 2} top={Math.round(FIG_TOP * h / SCENE_H)} />
     </View>
     <View style={[s.col, small && s.colPlain]}>
       <View style={s.card} accessibilityLabel={small || reveal ? role.name : `${role.name}. ${role.mood}. ${role.reason}`}>
@@ -256,7 +277,7 @@ export function S3Stage({ t, playing, rate, onRate, recording, small, keyboard }
       </View>
       {small ? null : reveal ? aux.lines.map((line, i) => <View key={i} style={[s.bubble, s.bubbleRow, speaking && i === aux.lines.length - 1 && s.bubbleNow]}>
           <Text style={s.bubbleText}>{line}</Text>
-          <Capsule small iconOnly icon="play" label={`Dinlə: ${line}`} onPress={() => t.replay()} />
+          <Capsule small iconOnly icon="play" label={`Dinlə: ${line}`} onPress={() => t.replayLine(line)} />
         </View>)
         : recording && st.phase === 'learner' ? <View style={[s.bubble, s.mine]}><Text style={s.mineText}>Danışırsan…</Text></View>
         : speaking || heardBefore ? <View style={[s.bubble, speaking && s.bubbleNow]}>
@@ -384,6 +405,10 @@ export function S3Result({ t, why, onSay, playTake, onNext, onRule, onExplain, o
     {t.takes[x.id] ? <Capsule small icon="play" label="Sən" accessibilityLabel={`Növbə ${i + 1}: öz səsini dinlə`} onPress={() => playTake(t.takes[x.id])} /> : null}
     <Capsule small icon="play" label="Nümunə" accessibilityLabel={`Növbə ${i + 1}: nümunəni dinlə`} onPress={() => onSay(x.samples[0])} />
   </View>)}</View>;
+  // A skipped first run moves on at once (DesignLesson onDone): no panel flashes before it.
+  if (!st.practice && outcome === 'skipped') return null;
+  // No practice run in an exam or skill check (the reducer ignores it): no restart button there.
+  const canRestart = !st.exam;
   if (st.practice) {
     if (outcome === 'correct' || outcome === 'assisted' || outcome === 'partial')
       return <ResultPanel tone="neutral" title="Bu dəfə düzdür!" short={PRACTICE_NOTE} listen={listen} onSay={onSay} onContinue={onNext} {...panel} />;
@@ -391,12 +416,12 @@ export function S3Result({ t, why, onSay, playTake, onNext, onRule, onExplain, o
     return <ResultPanel tone="neutral" title="Belə deyə bilərsən" short={PRACTICE_NOTE} answersLabel="NÜMUNƏ" answers={turns.map(x => x.samples[0]).join(' / ')} onSay={onSay} onContinue={onNext} {...panel} />;
   }
   if (outcome === 'unverified') return <ResultPanel tone="neutral" title="Yoxlanmadı" short="Səsin yazıldı, amma bu cihazda yoxlanmadı. Yenidən danışa və ya yoxlanmadan davam edə bilərsən."
-    actions={<>{selfRows}<Capsule small icon="retry" label="Yenidən cəhd et" onPress={t.restart} /></>} onContinue={onNext} continueLabel="Davam et" {...panel} />;
+    actions={<>{selfRows}{canRestart ? <Capsule small icon="retry" label="Yenidən cəhd et" onPress={t.restart} /> : null}</>} onContinue={onNext} continueLabel="Davam et" {...panel} />;
   if (outcome === 'wrong') {
     const wrongId = turns.find(x => outOf(x.id) === 'wrong')?.id;
     const parts: ResultPart[] = turns.map((x, i) => ({ label: `Növbə ${i + 1}`, ok: good(x.id), mine: aux.said[x.id] || undefined, answer: x.samples[0] }));
     return <ResultPanel tone="wrong" title="Bir daha baxaq" short={(wrongId && aux.graded[wrongId]?.short) || undefined} parts={parts} onSay={onSay} onRule={onRule} onExplain={onExplain}
-      onContinue={t.restart} continueLabel="Yenidən cəhd et" actions={<Capsule small label="Davam et" onPress={onNext} />} {...panel} />;
+      {...(canRestart ? { onContinue: t.restart, continueLabel: 'Yenidən cəhd et', actions: <Capsule small label="Davam et" onPress={onNext} /> } : { onContinue: onNext })} {...panel} />;
   }
   if (outcome === 'partial') {
     const id = turns.find(x => outOf(x.id) === 'partial')?.id;

@@ -96,6 +96,11 @@ test('declining the practice repeat keeps the mistake', () => {
   assert.equal(s.outcome, 'wrong');
 });
 
+test('leaving the practice repeat without an answer keeps the mistake (not skipped)', () => {
+  const s = run(D.initDialogue(SPEC), END, ans('wrong'), { type: 'retryTurn' }, END, { type: 'continue' }, END, ans('correct'), END);
+  assert.equal(s.turns[Object.keys(s.turns)[0]].outcome, 'wrong'); assert.equal(s.outcome, 'wrong');
+});
+
 test('replay changes nothing; ordinary hint independent; firstWord / sample → assisted', () => {
   const s1 = run(D.initDialogue(SPEC), END);
   assert.equal(D.dialogueReducer(s1, { type: 'replay' }), s1);
