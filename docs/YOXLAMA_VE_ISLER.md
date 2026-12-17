@@ -556,11 +556,13 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 - [ ] **Balonda qısa mesaj (“And you?”) iki sətrə bölünür** (brauzerdə görüldü; `outBubble` `maxWidth: '82%'` + `minWidth: 90` ölçüyə görə qısalan qabın içində). Köhnə üslubdur, bu dəyişiklikdən deyil. Telefonda da belədirmi — baxmaq lazımdır.
 - [ ] **`LessonSheets.tsx`-də tokensiz rənglər** (köhnədən): ✓ #10B981, nişan #22C55E / #EF4444, səhv qutusu #FFF9F9 / #FDE2E4, düzəliş qutusu #FFF7ED, mint kart #ECFDF5 / #A7F3D0 və s. `theme.ts`-ə ortaq token kimi köçürülməlidir (görünüş dəyişmədən).
 - [ ] **L1 (16 Dek):** avtomatik dinləmə yoxdur (kodda da yoxdur, sahibin sualı). “Hamısı” düyməsi var (17 Dek). Ağız hərəkəti, nəfəs və çayın “oturma” sıçrayışı yoxdur. Sürükləmə yoxdur, yalnız toxun. Uzun ekranda səhnə 1.20-yə qədər böyüyür (17 Dek), amma **personajlar art 1 ölçüsündən böyümür**: pozalar ~420 px-dir, böyütmək 430 pt ekranda keyfiyyəti 2.52 → 1.84 px/pt salırdı (ölçülüb). HD pozalar gələndə `L1Boards.tsx` `atOne` həddi götürülür. Fiqurlar ~420 px mənbədir (HD pozalar gələndə dəyişir). Köhnə kartın diktor səsi `narrator_cfbe2121fb.m4a` artıq işlənmir: fayl qalır, açar söndürüləndə yenidən qoşulur.
+- [ ] **Vizual audit (17 Dek):** ön plan mebelinin (Paket 4) faylının ölçüsü təxminidir (~25 KB), şəkil gələndə ölçüləcək. Tətbiqdəki 4 fon 720×1080-dir (430 pt-də ~1,8 px/pt, təklif olunan 2 px/pt həddindən aşağı): HD mənbədən yenidən ixrac olunacaq. Bölmələr arasında şəkil həcminin bölgüsü hər faylın işləndiyi bölmə kodda yazılanda hesablanacaq (`VIZUAL_AUDIT_VE_PLAN.md` §6).
 - [ ] **R1 fiqurları** ~420 px mənbədir (telefonda bulanıq ola bilər); HD pozalar gələndə dəyişir (`docs/ekran-v2/vizual/v3/R1_plan.md`).
 - [x] ~~Bun avatarı gözlə kəsilmişdi~~ → ölçü + standart (`measure-faces.py`, `avatarStandard.ts`, `check-avatars`), ağzı bağlı `bun_neutral.webp`.
 - [x] ~~NÜMUNƏ qutusunun gözlə seçilmiş bozu~~ → ortaq `practice` tokeni (`theme.ts`).
 
 
+- [ ] **Vizual audit tapıntıları (17 Dek, brauzerdə görüldü, telefonda yoxlanmalı):** T3 — 360×640-da 9 köhnə ekran sürüşür, son variant kəsilir (AGENTS 9); T4 — izah kartında “Necə qurulur?” düsturu hərf-hərf şaquli düzülür; T5 — boş təkrar ekranı qara fondadır. Düzəliş ikinci mərhələdə, təsdiqdən sonra (`VIZUAL_AUDIT_VE_PLAN.md` §3, §10).
 - [ ] **Ağıllı öyrənim sistemi** (`docs/AGILLI_OYRENIM.md` §6): ~~səhv növləri~~ ✅ → ~~söz yaddaşı~~ ✅ → ~~ağıllı təkrar~~ ✅ → ~~fərdi plan~~ ✅ → ~~ekran~~ ✅ (9 Dek kodda; telefonda yoxlanmalı — §1).
 - [ ] **Bulud yaddaşı (istifadəçi, 9 Dek: “sonda edərik”):** irəliləyiş Supabase-də hesaba yazılır, çıxışda telefon təmizlənir, girişdə geri gəlir. Plan: `docs/BULUD_YADDAS.md` (yazılacaq), `user_state` cədvəli + RLS (SQL-i istifadəçi işlədir), `cloudSync.ts`, `check-cloud-sync`. Lazım: Supabase layihəsi və `.env` (URL, açar). Bu işə qədər çıxışda yaddaş silinmir (köhnə vəziyyət).
 
@@ -590,6 +592,16 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 - Bacarıq halqasında partial hələ “köməklə” kimi yarım sayılır (`skillAnswers`) — 3-cü mərhələdə ayrıca qərar.
 
 ## 3. Sənin qərarını gözləyənlər
+
+### 🆕 17 Dek — Vizual audit və səhnə müxtəlifliyi, birinci mərhələ (`docs/ekran-v2/vizual/audit/VIZUAL_AUDIT_VE_PLAN.md` §9; kod dəyişməyib)
+1. L1: **B** (dairəvi masa ön planda, belləri örtür) + deaktiv adam üçün “solğun nüsxə”?
+2. L1 məkanı: “kursun istirahət otağı” (yeni fon), yoxsa kurs dəhlizində qalıb kafe işçisi başqa personajla əvəzlənsin?
+3. Böyütmə: sabit 1.20 yerinə “boş yer + personaj ≥ 3 px/pt” qaydası?
+4. ChatGPT paketləri (`docs/previews/ekranlar/CHATGPT_SEHNELER.md`): 1 HD köməkçilər, 2 masada pozalar, 3 on iki məkan, 4 ön plan (istəyə bağlı). Hansıları göndərək?
+5. Həcm (~3,0 MB, 4 fonun yenidən ixracı daxil): Bölmə 1–4-ün şəkilləri tətbiqin içində qalsın, Bölmə 5–6-nınkılar yüklənsin?
+6. Şəkil gələn tapşırıqlarda cavabı verən situasiya mətni (məsələn, “masanın üstündə”) dəyişsin? Bu məzmun dəyişikliyidir.
+7. Mətnə zidd məkan təklifləri (məsələn, U3.d4 hostel → qatar): yer olduğu kimi qalsın?
+8. B-teqdə U1–U3-dəki 17 Tessa fiquru yad qadına çevrilsin?
 
 ### ✅ 17 Dek — L1 pilotunun sualları cavablandı (sahib, Codex-in rəyindən sonra)
 1. Avtomatik dinləmə — **hələlik yox**. 2. Kafe, su, Lamir — **qəbul**. 3. “Hamısını dinlə” — **hə**, əvvəl maket (Codex qaydaları: soldan sağa, 300–500 ms ara, danışan işıqlanır, ✓ yalnız sona qədər dinlənəndə, tək balona toxunmaq ardıcıllığı dayandırır, sönən adam atlanır, sürət hamısına, kart dəyişəndə dayanır, Kömək sayılmır). 4. Ağız hərəkəti — **S1-dən sonra**. 5. Panel açıq olanda sətirlər tam gizlənir — **edildi**. 6. “Thanks!” adamın öz balonunda müvəqqəti görünür, sonra əvvəlki sətir qayıdır, üz və saç örtülmür — **əvvəl maket**. 7. Məşqdə düz cavab: ortaq neytral panel “Bu dəfə düzdür!” / “Bu, məşqdir. Nəticən dəyişmir.” — **edildi**. 8. Dinləmə ekranlarında “Yoxlanmadı” + tapşırığa uyğun mətn — **edildi** (“Cavabın düzdür.” L1-dən başqa tapşırıqlar üçün Claude-un ifadəsidir — sahib baxsın). 9. Böyük telefonda interaktiv səhnə böyüyür, ilk sınaq həddi 1.15–1.20 — **növbədə**. 10. “Sözü tamamla”da səhv cümlə səslənmir — **edildi**.

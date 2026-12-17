@@ -1,0 +1,4853 @@
+{
+ "split": {
+  "yungul": 366,
+  "sahne": 220,
+  "sekilsiz": 54
+ },
+ "split_ids": {
+  "u2d1a_c10": "sahne",
+  "u4d1_c13": "sahne",
+  "u6d1_c02": "sahne",
+  "d5_c11": "yungul",
+  "u5d3_c24": "yungul",
+  "u5d6_c10": "yungul",
+  "u6d2_c05": "yungul"
+ },
+ "split_by_unit": {
+  "1": {
+   "yungul": 60,
+   "sahne": 29
+  },
+  "2": {
+   "sahne": 25,
+   "sekilsiz": 29,
+   "yungul": 73
+  },
+  "3": {
+   "yungul": 77,
+   "sahne": 32,
+   "sekilsiz": 18
+  },
+  "4": {
+   "sahne": 42,
+   "yungul": 66,
+   "sekilsiz": 2
+  },
+  "5": {
+   "sahne": 60,
+   "yungul": 45,
+   "sekilsiz": 3
+  },
+  "6": {
+   "sahne": 32,
+   "yungul": 45,
+   "sekilsiz": 2
+  }
+ },
+ "bg_counts": {
+  "bg_cafe_table": 21,
+  "kod:DrawnScene_room": 19,
+  "bg_party_room": 15,
+  "bg_course_morning": 15,
+  "bg_kitchen_table": 12,
+  "kod:DrawnScene_shelf": 11,
+  "kod:CountryMap": 10,
+  "new:bg_gym": 8,
+  "new:bg_cafe_counter": 8,
+  "new:bg_language_club": 6,
+  "new:bg_home_door": 6,
+  "new:bg_train": 5,
+  "new:map_club_wall": 5,
+  "new:bg_street": 3,
+  "new:bg_hotel": 3,
+  "new:bg_airport": 3,
+  "new:bg_market": 3,
+  "new:bg_office": 2,
+  "new:bg_bus_stop": 2,
+  "new:bg_hostel_reception": 2,
+  "kod:DrawnScene_table": 2,
+  "new:map_city": 2
+ },
+ "sahne_nobg": 57,
+ "sahne_nofig": 17,
+ "bg_lessons": {
+  "bg_cafe_table": 14,
+  "bg_party_room": 9,
+  "bg_course_morning": 10,
+  "new:bg_street": 3,
+  "new:bg_hotel": 2,
+  "new:bg_office": 2,
+  "new:bg_gym": 5,
+  "new:bg_bus_stop": 1,
+  "new:bg_airport": 3,
+  "new:bg_train": 5,
+  "new:bg_cafe_counter": 4,
+  "new:map_club_wall": 5,
+  "new:bg_language_club": 5,
+  "kod:CountryMap": 8,
+  "new:bg_hostel_reception": 2,
+  "bg_kitchen_table": 7,
+  "new:bg_home_door": 4,
+  "kod:DrawnScene_table": 2,
+  "kod:DrawnScene_shelf": 5,
+  "kod:DrawnScene_room": 7,
+  "new:map_city": 1,
+  "new:bg_market": 2
+ },
+ "place_counts": {
+  "kurs/sinif": 81,
+  "çat/mesaj (rəqəmsal)": 71,
+  "kafe": 67,
+  "göstərilmir": 49,
+  "ziyafət/ad günü": 49,
+  "ev/mətbəx": 45,
+  "dil klubu": 42,
+  "hostel": 35,
+  "masa/qapı": 22,
+  "otaq/rəf/dolab": 22,
+  "otel/resepsiya": 18,
+  "ofis": 17,
+  "albom/şəkil": 17,
+  "mağaza/bazar/kassa": 15,
+  "video": 14,
+  "hava limanı": 14,
+  "idman zalı": 13,
+  "avtobus/dayanacaq": 12,
+  "telefon": 11,
+  "qatar": 8,
+  "qeydiyyat masası": 8,
+  "küçə/metro/park": 7,
+  "xəritə": 2,
+  "telefon zəngi": 1
+ },
+ "dom_place": {
+  "U1.d1": [
+   "kafe",
+   0.3
+  ],
+  "U1.d2": [
+   "kurs/sinif",
+   0.8571428571428571
+  ],
+  "U1.d3": [
+   "ziyafət/ad günü",
+   0.5
+  ],
+  "U1.d4": [
+   "kurs/sinif",
+   0.5555555555555556
+  ],
+  "U1.d5": [
+   "kafe",
+   0.3
+  ],
+  "U1.d6": [
+   "otel/resepsiya",
+   0.3
+  ],
+  "U1.d7": [
+   "kafe",
+   0.25
+  ],
+  "U1.d8": [
+   "ziyafət/ad günü",
+   0.9090909090909091
+  ],
+  "U1.exam": [
+   "kafe",
+   0.35714285714285715
+  ],
+  "U2.d1a": [
+   "otel/resepsiya",
+   0.375
+  ],
+  "U2.d1b": [
+   "avtobus/dayanacaq",
+   1.0
+  ],
+  "U2.d2": [
+   "kurs/sinif",
+   1.0
+  ],
+  "U2.d2_2": [
+   "kurs/sinif",
+   1.0
+  ],
+  "U2.d3a": [
+   "kurs/sinif",
+   0.3333333333333333
+  ],
+  "U2.d3b": [
+   "kurs/sinif",
+   0.16666666666666666
+  ],
+  "U2.d3c": [
+   "hava limanı",
+   0.5
+  ],
+  "U2.d4": [
+   "otel/resepsiya",
+   0.5
+  ],
+  "U2.d4_2": [
+   "otel/resepsiya",
+   0.5714285714285714
+  ],
+  "U2.d5": [
+   "kurs/sinif",
+   0.6666666666666666
+  ],
+  "U2.d5_2": [
+   "kurs/sinif",
+   0.5
+  ],
+  "U2.d6": [
+   "ofis",
+   0.8
+  ],
+  "U2.d6_2": [
+   "ofis",
+   0.7142857142857143
+  ],
+  "U2.d7a": [
+   "otaq/rəf/dolab",
+   0.5
+  ],
+  "U2.d7a_2": [
+   "idman zalı",
+   0.4444444444444444
+  ],
+  "U2.d7b": [
+   "idman zalı",
+   0.5
+  ],
+  "U2.d8": [
+   "ziyafət/ad günü",
+   0.5
+  ],
+  "U2.exam": [
+   "kurs/sinif",
+   0.3333333333333333
+  ],
+  "U3.d1": [
+   "dil klubu",
+   1.0
+  ],
+  "U3.d1_2": [
+   "dil klubu",
+   1.0
+  ],
+  "U3.d2a": [
+   "hostel",
+   0.5
+  ],
+  "U3.d2a_2": [
+   "kurs/sinif",
+   0.2857142857142857
+  ],
+  "U3.d2b": [
+   "dil klubu",
+   0.375
+  ],
+  "U3.d3a": [
+   "hostel",
+   0.5
+  ],
+  "U3.d3a_2": [
+   "hostel",
+   0.625
+  ],
+  "U3.d3b": [
+   "hostel",
+   0.42857142857142855
+  ],
+  "U3.d4": [
+   "hostel",
+   0.8
+  ],
+  "U3.d4_2": [
+   "hostel",
+   0.6666666666666666
+  ],
+  "U3.d5a": [
+   "dil klubu",
+   0.14285714285714285
+  ],
+  "U3.d5b": [
+   "hostel",
+   0.6
+  ],
+  "U3.d5b_2": [
+   "dil klubu",
+   0.4
+  ],
+  "U3.d6": [
+   "kafe",
+   0.6
+  ],
+  "U3.d6_2": [
+   "avtobus/dayanacaq",
+   0.4
+  ],
+  "U3.d7": [
+   "dil klubu",
+   1.0
+  ],
+  "U3.d7_2": [
+   "dil klubu",
+   0.42857142857142855
+  ],
+  "U3.d8": [
+   "ziyafət/ad günü",
+   0.5
+  ],
+  "U3.exam": [
+   "dil klubu",
+   0.38461538461538464
+  ],
+  "U4.d1": [
+   "ziyafət/ad günü",
+   0.4
+  ],
+  "U4.d1_2": [
+   "ev/mətbəx",
+   0.3333333333333333
+  ],
+  "U4.d2a": [
+   "kurs/sinif",
+   0.16666666666666666
+  ],
+  "U4.d2a_2": [
+   "kurs/sinif",
+   0.5714285714285714
+  ],
+  "U4.d2b": [
+   "ev/mətbəx",
+   0.42857142857142855
+  ],
+  "U4.d3": [
+   "masa/qapı",
+   0.25
+  ],
+  "U4.d3_2": [
+   "ev/mətbəx",
+   0.6
+  ],
+  "U4.d4": [
+   "kurs/sinif",
+   0.4
+  ],
+  "U4.d4_2": [
+   "otaq/rəf/dolab",
+   0.16666666666666666
+  ],
+  "U4.d5": [
+   "küçə/metro/park",
+   0.2
+  ],
+  "U4.d5_2": [
+   "kurs/sinif",
+   0.3333333333333333
+  ],
+  "U4.d6": [
+   "ziyafət/ad günü",
+   0.6666666666666666
+  ],
+  "U4.d6_2": [
+   "ziyafət/ad günü",
+   0.8571428571428571
+  ],
+  "U4.d7": [
+   "ev/mətbəx",
+   0.25
+  ],
+  "U4.d7_2": [
+   "kurs/sinif",
+   0.4
+  ],
+  "U4.d8": [
+   "otaq/rəf/dolab",
+   0.4166666666666667
+  ],
+  "U4.exam": [
+   "ev/mətbəx",
+   0.14285714285714285
+  ],
+  "U5.d1": [
+   "ev/mətbəx",
+   0.2857142857142857
+  ],
+  "U5.d1_2": [
+   "masa/qapı",
+   0.25
+  ],
+  "U5.d2": [
+   "masa/qapı",
+   0.5
+  ],
+  "U5.d3": [
+   "otaq/rəf/dolab",
+   0.42857142857142855
+  ],
+  "U5.d3_2": [
+   "kafe",
+   0.14285714285714285
+  ],
+  "U5.d4": [
+   "ev/mətbəx",
+   0.625
+  ],
+  "U5.d4_2": [
+   "masa/qapı",
+   0.14285714285714285
+  ],
+  "U5.d5": [
+   "kafe",
+   0.8571428571428571
+  ],
+  "U5.d5_2": [
+   "kafe",
+   0.5
+  ],
+  "U5.d6": [
+   "ev/mətbəx",
+   0.25
+  ],
+  "U5.d7": [
+   "xəritə",
+   0.25
+  ],
+  "U5.d8": [
+   "kafe",
+   0.18181818181818182
+  ],
+  "U5.exam": [
+   "kafe",
+   0.35714285714285715
+  ],
+  "U6.d1": [
+   "masa/qapı",
+   0.14285714285714285
+  ],
+  "U6.d2": [
+   "ev/mətbəx",
+   0.3333333333333333
+  ],
+  "U6.d3": [
+   "mağaza/bazar/kassa",
+   0.625
+  ],
+  "U6.d4": [
+   "ev/mətbəx",
+   0.42857142857142855
+  ],
+  "U6.d5": [
+   "kafe",
+   0.5555555555555556
+  ],
+  "U6.d6": [
+   "ev/mətbəx",
+   0.25
+  ],
+  "U6.d7": [
+   "ev/mətbəx",
+   0.125
+  ],
+  "U6.d8": [
+   "kafe",
+   0.45454545454545453
+  ],
+  "U6.exam": [
+   "kafe",
+   0.3333333333333333
+  ]
+ },
+ "dom_bg": {
+  "U1.d1": [
+   "bg_cafe_table",
+   1,
+   1
+  ],
+  "U1.d2": [
+   "bg_party_room",
+   1,
+   1
+  ],
+  "U1.d3": [
+   "bg_party_room",
+   2,
+   2
+  ],
+  "U1.d4": [
+   "bg_party_room",
+   1,
+   2
+  ],
+  "U1.d5": [
+   "bg_cafe_table",
+   3,
+   5
+  ],
+  "U1.d6": [
+   "bg_course_morning",
+   1,
+   4
+  ],
+  "U1.d7": [
+   "bg_cafe_table",
+   1,
+   2
+  ],
+  "U1.d8": [
+   "bg_party_room",
+   3,
+   3
+  ],
+  "U1.exam": [
+   "bg_course_morning",
+   2,
+   6
+  ],
+  "U2.d1a": [
+   "new:bg_hotel",
+   2,
+   4
+  ],
+  "U2.d1b": [
+   "new:bg_bus_stop",
+   2,
+   2
+  ],
+  "U2.d2": [
+   "bg_course_morning",
+   1,
+   1
+  ],
+  "U2.d2_2": [
+   "bg_course_morning",
+   1,
+   1
+  ],
+  "U2.d3a": [
+   "new:bg_airport",
+   1,
+   2
+  ],
+  "U2.d3b": [
+   "new:bg_airport",
+   1,
+   1
+  ],
+  "U2.d3c": [
+   "new:bg_cafe_counter",
+   1,
+   1
+  ],
+  "U2.d4": [
+   "—",
+   0,
+   0
+  ],
+  "U2.d4_2": [
+   "bg_course_morning",
+   1,
+   1
+  ],
+  "U2.d5": [
+   "—",
+   0,
+   0
+  ],
+  "U2.d5_2": [
+   "new:bg_office",
+   1,
+   1
+  ],
+  "U2.d6": [
+   "—",
+   0,
+   0
+  ],
+  "U2.d6_2": [
+   "—",
+   0,
+   0
+  ],
+  "U2.d7a": [
+   "new:bg_gym",
+   1,
+   1
+  ],
+  "U2.d7a_2": [
+   "new:bg_gym",
+   3,
+   3
+  ],
+  "U2.d7b": [
+   "new:bg_gym",
+   2,
+   2
+  ],
+  "U2.d8": [
+   "—",
+   0,
+   0
+  ],
+  "U2.exam": [
+   "new:bg_gym",
+   1,
+   1
+  ],
+  "U3.d1": [
+   "new:map_club_wall",
+   1,
+   2
+  ],
+  "U3.d1_2": [
+   "new:map_club_wall",
+   1,
+   1
+  ],
+  "U3.d2a": [
+   "—",
+   0,
+   0
+  ],
+  "U3.d2a_2": [
+   "kod:CountryMap",
+   2,
+   2
+  ],
+  "U3.d2b": [
+   "kod:CountryMap",
+   1,
+   2
+  ],
+  "U3.d3a": [
+   "new:bg_hostel_reception",
+   1,
+   1
+  ],
+  "U3.d3a_2": [
+   "new:bg_language_club",
+   2,
+   2
+  ],
+  "U3.d3b": [
+   "new:bg_language_club",
+   1,
+   1
+  ],
+  "U3.d4": [
+   "kod:CountryMap",
+   1,
+   1
+  ],
+  "U3.d4_2": [
+   "kod:CountryMap",
+   1,
+   2
+  ],
+  "U3.d5a": [
+   "new:bg_train",
+   1,
+   2
+  ],
+  "U3.d5b": [
+   "bg_kitchen_table",
+   1,
+   1
+  ],
+  "U3.d5b_2": [
+   "—",
+   0,
+   0
+  ],
+  "U3.d6": [
+   "new:map_club_wall",
+   1,
+   2
+  ],
+  "U3.d6_2": [
+   "new:map_club_wall",
+   1,
+   2
+  ],
+  "U3.d7": [
+   "—",
+   0,
+   0
+  ],
+  "U3.d7_2": [
+   "new:bg_language_club",
+   1,
+   1
+  ],
+  "U3.d8": [
+   "kod:CountryMap",
+   1,
+   2
+  ],
+  "U3.exam": [
+   "kod:CountryMap",
+   2,
+   5
+  ],
+  "U4.d1": [
+   "new:bg_home_door",
+   1,
+   1
+  ],
+  "U4.d1_2": [
+   "new:bg_home_door",
+   3,
+   4
+  ],
+  "U4.d2a": [
+   "—",
+   0,
+   0
+  ],
+  "U4.d2a_2": [
+   "kod:CountryMap",
+   1,
+   1
+  ],
+  "U4.d2b": [
+   "—",
+   0,
+   0
+  ],
+  "U4.d3": [
+   "bg_kitchen_table",
+   1,
+   1
+  ],
+  "U4.d3_2": [
+   "bg_kitchen_table",
+   1,
+   1
+  ],
+  "U4.d4": [
+   "—",
+   0,
+   0
+  ],
+  "U4.d4_2": [
+   "—",
+   0,
+   0
+  ],
+  "U4.d5": [
+   "—",
+   0,
+   0
+  ],
+  "U4.d5_2": [
+   "—",
+   0,
+   0
+  ],
+  "U4.d6": [
+   "bg_party_room",
+   3,
+   3
+  ],
+  "U4.d6_2": [
+   "bg_party_room",
+   2,
+   2
+  ],
+  "U4.d7": [
+   "—",
+   0,
+   0
+  ],
+  "U4.d7_2": [
+   "—",
+   0,
+   0
+  ],
+  "U4.d8": [
+   "—",
+   0,
+   0
+  ],
+  "U4.exam": [
+   "new:bg_street",
+   1,
+   1
+  ],
+  "U5.d1": [
+   "kod:DrawnScene_table",
+   1,
+   1
+  ],
+  "U5.d1_2": [
+   "kod:DrawnScene_shelf",
+   2,
+   4
+  ],
+  "U5.d2": [
+   "bg_cafe_table",
+   4,
+   4
+  ],
+  "U5.d3": [
+   "kod:DrawnScene_room",
+   5,
+   5
+  ],
+  "U5.d3_2": [
+   "kod:DrawnScene_room",
+   4,
+   4
+  ],
+  "U5.d4": [
+   "kod:DrawnScene_room",
+   3,
+   4
+  ],
+  "U5.d4_2": [
+   "kod:DrawnScene_room",
+   2,
+   2
+  ],
+  "U5.d5": [
+   "kod:DrawnScene_shelf",
+   4,
+   5
+  ],
+  "U5.d5_2": [
+   "kod:DrawnScene_shelf",
+   3,
+   4
+  ],
+  "U5.d6": [
+   "bg_course_morning",
+   4,
+   5
+  ],
+  "U5.d7": [
+   "new:map_city",
+   2,
+   2
+  ],
+  "U5.d8": [
+   "bg_cafe_table",
+   1,
+   4
+  ],
+  "U5.exam": [
+   "kod:DrawnScene_room",
+   3,
+   5
+  ],
+  "U6.d1": [
+   "bg_kitchen_table",
+   3,
+   4
+  ],
+  "U6.d2": [
+   "bg_kitchen_table",
+   3,
+   3
+  ],
+  "U6.d3": [
+   "new:bg_market",
+   2,
+   2
+  ],
+  "U6.d4": [
+   "new:bg_train",
+   1,
+   3
+  ],
+  "U6.d5": [
+   "bg_cafe_table",
+   2,
+   4
+  ],
+  "U6.d6": [
+   "bg_kitchen_table",
+   2,
+   2
+  ],
+  "U6.d7": [
+   "—",
+   0,
+   0
+  ],
+  "U6.d8": [
+   "new:bg_cafe_counter",
+   3,
+   3
+  ],
+  "U6.exam": [
+   "new:bg_cafe_counter",
+   2,
+   3
+  ]
+ },
+ "place_runs": [
+  [
+   "kurs/sinif",
+   "U2.d2",
+   "U2.d3b",
+   4
+  ],
+  [
+   "otel/resepsiya",
+   "U2.d4",
+   "U2.d4_2",
+   2
+  ],
+  [
+   "kurs/sinif",
+   "U2.d5",
+   "U2.d5_2",
+   2
+  ],
+  [
+   "ofis",
+   "U2.d6",
+   "U2.d6_2",
+   2
+  ],
+  [
+   "idman zalı",
+   "U2.d7a_2",
+   "U2.d7b",
+   2
+  ],
+  [
+   "dil klubu",
+   "U3.d1",
+   "U3.d1_2",
+   2
+  ],
+  [
+   "hostel",
+   "U3.d3a",
+   "U3.d4_2",
+   5
+  ],
+  [
+   "dil klubu",
+   "U3.d7",
+   "U3.d7_2",
+   2
+  ],
+  [
+   "kurs/sinif",
+   "U4.d2a",
+   "U4.d2a_2",
+   2
+  ],
+  [
+   "ziyafət/ad günü",
+   "U4.d6",
+   "U4.d6_2",
+   2
+  ],
+  [
+   "ev/mətbəx",
+   "U4.exam",
+   "U5.d1",
+   2
+  ],
+  [
+   "masa/qapı",
+   "U5.d1_2",
+   "U5.d2",
+   2
+  ],
+  [
+   "kafe",
+   "U5.d5",
+   "U5.d5_2",
+   2
+  ],
+  [
+   "kafe",
+   "U5.d8",
+   "U5.exam",
+   2
+  ],
+  [
+   "ev/mətbəx",
+   "U6.d6",
+   "U6.d7",
+   2
+  ],
+  [
+   "kafe",
+   "U6.d8",
+   "U6.exam",
+   2
+  ]
+ ],
+ "bg_runs": [
+  [
+   "bg_party_room",
+   "U1.d2",
+   "U1.d4",
+   3
+  ],
+  [
+   "bg_course_morning",
+   "U2.d2",
+   "U2.d2_2",
+   2
+  ],
+  [
+   "new:bg_airport",
+   "U2.d3a",
+   "U2.d3b",
+   2
+  ],
+  [
+   "new:bg_gym",
+   "U2.d7a",
+   "U2.d7b",
+   3
+  ],
+  [
+   "new:map_club_wall",
+   "U3.d1",
+   "U3.d1_2",
+   2
+  ],
+  [
+   "kod:CountryMap",
+   "U3.d2a_2",
+   "U3.d2b",
+   2
+  ],
+  [
+   "new:bg_language_club",
+   "U3.d3a_2",
+   "U3.d3b",
+   2
+  ],
+  [
+   "kod:CountryMap",
+   "U3.d4",
+   "U3.d4_2",
+   2
+  ],
+  [
+   "new:map_club_wall",
+   "U3.d6",
+   "U3.d6_2",
+   2
+  ],
+  [
+   "kod:CountryMap",
+   "U3.d8",
+   "U3.exam",
+   2
+  ],
+  [
+   "new:bg_home_door",
+   "U4.d1",
+   "U4.d1_2",
+   2
+  ],
+  [
+   "bg_kitchen_table",
+   "U4.d3",
+   "U4.d3_2",
+   2
+  ],
+  [
+   "bg_party_room",
+   "U4.d6",
+   "U4.d6_2",
+   2
+  ],
+  [
+   "kod:DrawnScene_room",
+   "U5.d3",
+   "U5.d4_2",
+   4
+  ],
+  [
+   "kod:DrawnScene_shelf",
+   "U5.d5",
+   "U5.d5_2",
+   2
+  ],
+  [
+   "bg_kitchen_table",
+   "U6.d1",
+   "U6.d2",
+   2
+  ],
+  [
+   "new:bg_cafe_counter",
+   "U6.d8",
+   "U6.exam",
+   2
+  ]
+ ],
+ "bg_overuse_in_lesson": [
+  [
+   "U1.d5",
+   "bg_cafe_table",
+   3,
+   5
+  ],
+  [
+   "U1.d8",
+   "bg_party_room",
+   3,
+   3
+  ],
+  [
+   "U2.d7a_2",
+   "new:bg_gym",
+   3,
+   3
+  ],
+  [
+   "U4.d1_2",
+   "new:bg_home_door",
+   3,
+   4
+  ],
+  [
+   "U4.d6",
+   "bg_party_room",
+   3,
+   3
+  ],
+  [
+   "U5.d2",
+   "bg_cafe_table",
+   4,
+   4
+  ],
+  [
+   "U5.d3",
+   "kod:DrawnScene_room",
+   5,
+   5
+  ],
+  [
+   "U5.d3_2",
+   "kod:DrawnScene_room",
+   4,
+   4
+  ],
+  [
+   "U5.d4",
+   "kod:DrawnScene_room",
+   3,
+   4
+  ],
+  [
+   "U5.d5",
+   "kod:DrawnScene_shelf",
+   4,
+   5
+  ],
+  [
+   "U5.d5_2",
+   "kod:DrawnScene_shelf",
+   3,
+   4
+  ],
+  [
+   "U5.d6",
+   "bg_course_morning",
+   4,
+   5
+  ],
+  [
+   "U5.exam",
+   "kod:DrawnScene_room",
+   3,
+   5
+  ],
+  [
+   "U6.d1",
+   "bg_kitchen_table",
+   3,
+   4
+  ],
+  [
+   "U6.d2",
+   "bg_kitchen_table",
+   3,
+   3
+  ],
+  [
+   "U6.d8",
+   "new:bg_cafe_counter",
+   3,
+   3
+  ]
+ ],
+ "bg_shared_adjacent": [
+  [
+   "U1.d2",
+   "U1.d3",
+   [
+    "bg_party_room"
+   ]
+  ],
+  [
+   "U1.d3",
+   "U1.d4",
+   [
+    "bg_party_room"
+   ]
+  ],
+  [
+   "U1.d4",
+   "U1.d5",
+   [
+    "bg_course_morning"
+   ]
+  ],
+  [
+   "U1.d5",
+   "U1.d6",
+   [
+    "bg_cafe_table",
+    "bg_course_morning"
+   ]
+  ],
+  [
+   "U1.d6",
+   "U1.d7",
+   [
+    "bg_cafe_table"
+   ]
+  ],
+  [
+   "U1.d7",
+   "U1.d8",
+   [
+    "bg_party_room"
+   ]
+  ],
+  [
+   "U1.exam",
+   "U2.d1a",
+   [
+    "bg_cafe_table"
+   ]
+  ],
+  [
+   "U2.d2",
+   "U2.d2_2",
+   [
+    "bg_course_morning"
+   ]
+  ],
+  [
+   "U2.d3a",
+   "U2.d3b",
+   [
+    "new:bg_airport"
+   ]
+  ],
+  [
+   "U2.d7a",
+   "U2.d7a_2",
+   [
+    "new:bg_gym"
+   ]
+  ],
+  [
+   "U2.d7a_2",
+   "U2.d7b",
+   [
+    "new:bg_gym"
+   ]
+  ],
+  [
+   "U3.d1",
+   "U3.d1_2",
+   [
+    "new:map_club_wall"
+   ]
+  ],
+  [
+   "U3.d2a_2",
+   "U3.d2b",
+   [
+    "kod:CountryMap"
+   ]
+  ],
+  [
+   "U3.d3a_2",
+   "U3.d3b",
+   [
+    "new:bg_language_club"
+   ]
+  ],
+  [
+   "U3.d4",
+   "U3.d4_2",
+   [
+    "kod:CountryMap"
+   ]
+  ],
+  [
+   "U3.d4_2",
+   "U3.d5a",
+   [
+    "new:bg_train"
+   ]
+  ],
+  [
+   "U3.d6",
+   "U3.d6_2",
+   [
+    "new:map_club_wall"
+   ]
+  ],
+  [
+   "U3.d8",
+   "U3.exam",
+   [
+    "bg_party_room",
+    "kod:CountryMap"
+   ]
+  ],
+  [
+   "U4.d1",
+   "U4.d1_2",
+   [
+    "new:bg_home_door"
+   ]
+  ],
+  [
+   "U4.d3",
+   "U4.d3_2",
+   [
+    "bg_kitchen_table"
+   ]
+  ],
+  [
+   "U4.d6",
+   "U4.d6_2",
+   [
+    "bg_party_room"
+   ]
+  ],
+  [
+   "U5.d1",
+   "U5.d1_2",
+   [
+    "kod:DrawnScene_table"
+   ]
+  ],
+  [
+   "U5.d3",
+   "U5.d3_2",
+   [
+    "kod:DrawnScene_room"
+   ]
+  ],
+  [
+   "U5.d3_2",
+   "U5.d4",
+   [
+    "kod:DrawnScene_room"
+   ]
+  ],
+  [
+   "U5.d4",
+   "U5.d4_2",
+   [
+    "kod:DrawnScene_room"
+   ]
+  ],
+  [
+   "U5.d5",
+   "U5.d5_2",
+   [
+    "bg_cafe_table",
+    "kod:DrawnScene_shelf"
+   ]
+  ],
+  [
+   "U5.d5_2",
+   "U5.d6",
+   [
+    "bg_cafe_table"
+   ]
+  ],
+  [
+   "U5.d8",
+   "U5.exam",
+   [
+    "kod:DrawnScene_room",
+    "kod:DrawnScene_shelf"
+   ]
+  ],
+  [
+   "U6.d1",
+   "U6.d2",
+   [
+    "bg_kitchen_table"
+   ]
+  ],
+  [
+   "U6.d4",
+   "U6.d5",
+   [
+    "bg_cafe_table"
+   ]
+  ],
+  [
+   "U6.d8",
+   "U6.exam",
+   [
+    "new:bg_cafe_counter"
+   ]
+  ]
+ ],
+ "face": {
+  "glasses": 130,
+  "ilora": 126,
+  "tessa": 113,
+  "bun": 99,
+  "lamir": 96,
+  "cafeman": 64,
+  "curly": 24,
+  "pose": 18,
+  "grandma": 6,
+  "grandpa": 1,
+  "child": 1
+ },
+ "face_lessons": {
+  "ilora": 49,
+  "glasses": 51,
+  "lamir": 48,
+  "cafeman": 40,
+  "tessa": 49,
+  "curly": 19,
+  "bun": 45,
+  "pose": 12,
+  "grandpa": 1,
+  "child": 1,
+  "grandma": 2
+ },
+ "face_total_tasks_with_fig": 484,
+ "sig_top": [
+  [
+   "glasses_talk",
+   25
+  ],
+  [
+   "bun_talk",
+   19
+  ],
+  [
+   "ilora_talk|tessa_talk",
+   10
+  ],
+  [
+   "tessa_talk",
+   8
+  ],
+  [
+   "tessa_listen",
+   8
+  ],
+  [
+   "ilora_talk",
+   6
+  ],
+  [
+   "cafeman_talk",
+   5
+  ],
+  [
+   "ilora_think",
+   5
+  ],
+  [
+   "bun_neutral|glasses_talk",
+   4
+  ],
+  [
+   "new:pose_hold_item|tessa_talk",
+   4
+  ]
+ ],
+ "sig_adj": [
+  [
+   "U2.d1b",
+   "u2d1b_c05",
+   "u2d1b_c03",
+   "lamir_talk"
+  ],
+  [
+   "U2.d3a",
+   "u2d3a_c08",
+   "u2d3a_c12",
+   "glasses_talk"
+  ],
+  [
+   "U3.exam",
+   "u3x_c06",
+   "u3x_c08",
+   "bun_neutral|cafeman_neutral|curly_neutral|glasses_neutral"
+  ],
+  [
+   "U5.d1",
+   "u5d1_c06",
+   "u5d1_c09",
+   "new:pose_hold_item|tessa_talk"
+  ],
+  [
+   "U5.d1_2",
+   "u5d1_c25",
+   "u5d1_c29",
+   "ilora_talk|tessa_talk"
+  ],
+  [
+   "U5.d2",
+   "u5d2_c04",
+   "u5d2_c05",
+   "ilora_talk"
+  ],
+  [
+   "U6.exam",
+   "u6x_c06",
+   "u6x_c10",
+   "glasses_talk"
+  ]
+ ],
+ "sahne_nfig": {
+  "1": 92,
+  "3": 41,
+  "4": 13,
+  "2": 57,
+  "0": 17
+ },
+ "same_fig_adjacent_tasks": [
+  [
+   "U1.d4",
+   "d4_c09",
+   "d4_c12",
+   "bun_talk"
+  ],
+  [
+   "U1.d7",
+   "d7_c10",
+   "d7_c13",
+   "lamir_talk"
+  ],
+  [
+   "U2.d1b",
+   "u2d1b_c05",
+   "u2d1b_c03",
+   "lamir_talk"
+  ],
+  [
+   "U2.d1b",
+   "u2d1b_c11",
+   "u2d1b_c12",
+   "tessa_neutral"
+  ],
+  [
+   "U2.d3a",
+   "u2d3a_c08",
+   "u2d3a_c13",
+   "glasses_talk"
+  ],
+  [
+   "U2.d3a",
+   "u2d3a_c13",
+   "u2d3a_c12",
+   "glasses_talk"
+  ],
+  [
+   "U2.d3b",
+   "u2d3b_c07",
+   "u2d3b_c17",
+   "glasses_talk"
+  ],
+  [
+   "U2.d4_2",
+   "u2d4_c12",
+   "u2d4_c03",
+   "bun_talk"
+  ],
+  [
+   "U2.d4_2",
+   "u2d4_c03",
+   "u2d4_c15",
+   "bun_talk"
+  ],
+  [
+   "U2.d8",
+   "u2d8_c08",
+   "u2d8_c09",
+   "bun_talk"
+  ],
+  [
+   "U3.d2a",
+   "u3d2a_c03",
+   "u3d2a_c05",
+   "bun_talk"
+  ],
+  [
+   "U3.d2a",
+   "u3d2a_c05",
+   "u3d2a_c07",
+   "bun_talk"
+  ],
+  [
+   "U3.d2b",
+   "u3d2b_c07",
+   "u3d2b_c15",
+   "bun_talk"
+  ],
+  [
+   "U3.d2b",
+   "u3d2b_c15",
+   "u3d2b_c09",
+   "bun_talk"
+  ],
+  [
+   "U3.d3a_2",
+   "u3d3b_c05",
+   "u3d3b_c07",
+   "glasses_talk"
+  ],
+  [
+   "U3.d3b",
+   "u3d3b_c09",
+   "u3d3b_c17",
+   "glasses_talk"
+  ],
+  [
+   "U3.d4",
+   "u3d4_c03",
+   "u3d4_c05",
+   "bun_talk"
+  ],
+  [
+   "U3.d6",
+   "u3d6_c03",
+   "u3d6_c05",
+   "bun_talk"
+  ],
+  [
+   "U3.d6",
+   "u3d6_c05",
+   "u3d6_c15",
+   "bun_talk"
+  ],
+  [
+   "U3.d6_2",
+   "u3d6_c11",
+   "u3d6_c12",
+   "bun_talk"
+  ],
+  [
+   "U3.d7_2",
+   "u3d7_c15",
+   "u3d7_c09",
+   "glasses_talk"
+  ],
+  [
+   "U3.d7_2",
+   "u3d7_c09",
+   "u3d7_c16",
+   "glasses_talk"
+  ],
+  [
+   "U3.d8",
+   "u3d8_c03",
+   "u3d8_c04",
+   "bun_talk"
+  ],
+  [
+   "U3.exam",
+   "u3x_c02",
+   "u3x_c03",
+   "glasses_talk"
+  ],
+  [
+   "U3.exam",
+   "u3x_c11",
+   "u3x_c12",
+   "glasses_talk"
+  ],
+  [
+   "U4.d2a_2",
+   "u4d2b_c03",
+   "u4d2b_c05",
+   "bun_talk"
+  ],
+  [
+   "U4.d2a_2",
+   "u4d2b_c05",
+   "u4d2b_c07",
+   "bun_talk"
+  ],
+  [
+   "U4.d5",
+   "u4d5_c15",
+   "u4d5_c16",
+   "glasses_talk"
+  ],
+  [
+   "U4.d5_2",
+   "u4d5_c09",
+   "u4d5_c10",
+   "glasses_talk"
+  ],
+  [
+   "U4.d6_2",
+   "u4d6_c10",
+   "u4d6_profile",
+   "bun_talk"
+  ],
+  [
+   "U4.d6_2",
+   "u4d6_profile",
+   "u4d6_c11",
+   "bun_talk"
+  ],
+  [
+   "U4.d7",
+   "u4d7_c03",
+   "u4d7_c15",
+   "bun_talk"
+  ],
+  [
+   "U4.d7_2",
+   "u4d7_profile",
+   "u4d7_c13",
+   "glasses_talk"
+  ],
+  [
+   "U4.exam",
+   "u4x_c08",
+   "u4x_c09",
+   "tessa_neutral"
+  ],
+  [
+   "U5.d2",
+   "u5d2_c04",
+   "u5d2_c05",
+   "ilora_talk"
+  ],
+  [
+   "U5.exam",
+   "u5x_c09",
+   "u5x_c10",
+   "ilora_talk"
+  ],
+  [
+   "U6.exam",
+   "u6x_c07",
+   "u6x_c08",
+   "ilora_talk"
+  ],
+  [
+   "U6.exam",
+   "u6x_c09",
+   "u6x_c10",
+   "glasses_talk"
+  ]
+ ],
+ "cam": {
+  "çat": 159,
+  "yaxın": 235,
+  "orta": 112,
+  "geniş": 80,
+  "yoxdur": 54
+ },
+ "cam_runs4": [
+  [
+   "U1.d4",
+   "yaxın",
+   "d4_c10",
+   "d4_c11",
+   4
+  ],
+  [
+   "U4.d7_2",
+   "yaxın",
+   "u4d7_c09",
+   "u4d7_c13",
+   4
+  ],
+  [
+   "U4.d8",
+   "yaxın",
+   "u4d8_c04",
+   "u4d8_c08",
+   5
+  ],
+  [
+   "U4.d8",
+   "yaxın",
+   "u4d8_c10",
+   "u4d8_c14",
+   5
+  ],
+  [
+   "U5.d2",
+   "orta",
+   "u5d2_c03",
+   "u5d2_c08",
+   4
+  ],
+  [
+   "U5.d3",
+   "orta",
+   "u5d3_c04",
+   "u5d3_c09",
+   4
+  ],
+  [
+   "U6.d5",
+   "orta",
+   "u6d5_c05",
+   "u6d5_c09",
+   4
+  ]
+ ],
+ "cam_runs_by_len": {
+  "4": 5,
+  "5": 2
+ },
+ "first": [
+  {
+   "ders": "U1.d1",
+   "first_id": "d1_c03",
+   "first_tag": "yungul",
+   "first_screen": "W1",
+   "first_mode": "W1.sesli",
+   "first_fig": "ilora_talk",
+   "first_sahne": "d1_c07a",
+   "first_sahne_pos": 4,
+   "first_sahne_bg": "bg_cafe_table"
+  },
+  {
+   "ders": "U1.d2",
+   "first_id": "d2_c08",
+   "first_tag": "yungul",
+   "first_screen": "S1",
+   "first_mode": "S1.ozun",
+   "first_fig": "lamir_talk",
+   "first_sahne": "d2_c05",
+   "first_sahne_pos": 4,
+   "first_sahne_bg": "bg_party_room"
+  },
+  {
+   "ders": "U1.d3",
+   "first_id": "d3_c02",
+   "first_tag": "yungul",
+   "first_screen": "R1",
+   "first_mode": "R1.kime",
+   "first_fig": "",
+   "first_sahne": "d3_c10",
+   "first_sahne_pos": 6,
+   "first_sahne_bg": "bg_party_room"
+  },
+  {
+   "ders": "U1.d4",
+   "first_id": "d4_c02",
+   "first_tag": "sahne",
+   "first_screen": "R1",
+   "first_mode": "R1.kime",
+   "first_fig": "glasses_talk|curly_neutral|cafeman_neutral",
+   "first_sahne": "d4_c02",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "bg_party_room"
+  },
+  {
+   "ders": "U1.d5",
+   "first_id": "d5_c02",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "lamir_bye|glasses_talk|cafeman_talk",
+   "first_sahne": "d5_c02",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "bg_course_morning"
+  },
+  {
+   "ders": "U1.d6",
+   "first_id": "d6_c02",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.kime",
+   "first_fig": "ilora_thanks|lamir_talk|tessa_talk",
+   "first_sahne": "d6_c02",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "bg_course_morning"
+  },
+  {
+   "ders": "U1.d7",
+   "first_id": "d7_c02",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "ilora_talk|glasses_talk|cafeman_talk",
+   "first_sahne": "d7_c02",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "bg_cafe_table"
+  },
+  {
+   "ders": "U1.d8",
+   "first_id": "d8_c03",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "lamir_thanks|tessa_bye|cafeman_talk",
+   "first_sahne": "d8_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "bg_party_room"
+  },
+  {
+   "ders": "U1.exam",
+   "first_id": "u1x_c02",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "lamir_thanks|glasses_talk|cafeman_talk",
+   "first_sahne": "u1x_c02",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "bg_course_morning"
+  },
+  {
+   "ders": "U2.d1a",
+   "first_id": "u2d1a_c03",
+   "first_tag": "sahne",
+   "first_screen": "S1",
+   "first_mode": "S1.novbe",
+   "first_fig": "glasses_talk|cafeman_talk",
+   "first_sahne": "u2d1a_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "bg_cafe_table"
+  },
+  {
+   "ders": "U2.d1b",
+   "first_id": "u2d1b_c05",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "lamir_talk",
+   "first_sahne": "u2d1b_c05",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "new:bg_bus_stop"
+  },
+  {
+   "ders": "U2.d2",
+   "first_id": "u2d2_c03",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "curly_talk",
+   "first_sahne": "u2d2_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "bg_course_morning"
+  },
+  {
+   "ders": "U2.d2_2",
+   "first_id": "u2d2_c16",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "ilora_talk|lamir_talk|curly_talk",
+   "first_sahne": "u2d2_c16",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "bg_course_morning"
+  },
+  {
+   "ders": "U2.d3a",
+   "first_id": "u2d3a_c02",
+   "first_tag": "yungul",
+   "first_screen": "W1",
+   "first_mode": "W1.cavab",
+   "first_fig": "",
+   "first_sahne": "u2d3a_c08",
+   "first_sahne_pos": 4,
+   "first_sahne_bg": "new:bg_airport"
+  },
+  {
+   "ders": "U2.d3b",
+   "first_id": "u2d3b_c03",
+   "first_tag": "yungul",
+   "first_screen": "S1",
+   "first_mode": "S1.novbe",
+   "first_fig": "glasses_talk",
+   "first_sahne": "u2d3b_c07",
+   "first_sahne_pos": 3,
+   "first_sahne_bg": "new:bg_airport"
+  },
+  {
+   "ders": "U2.d3c",
+   "first_id": "u2d3c_c03",
+   "first_tag": "yungul",
+   "first_screen": "S1",
+   "first_mode": "S1.novbe",
+   "first_fig": "glasses_talk",
+   "first_sahne": "u2d3c_c12",
+   "first_sahne_pos": 6,
+   "first_sahne_bg": "new:bg_cafe_counter"
+  },
+  {
+   "ders": "U2.d4",
+   "first_id": "u2d4_c07",
+   "first_tag": "yungul",
+   "first_screen": "W1",
+   "first_mode": "W1.sesli",
+   "first_fig": "bun_talk",
+   "first_sahne": "",
+   "first_sahne_pos": 0,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U2.d4_2",
+   "first_id": "u2d4_c16",
+   "first_tag": "sahne",
+   "first_screen": "R1",
+   "first_mode": "R1.kime",
+   "first_fig": "lamir_talk|ilora_talk|tessa_talk|bun_neutral",
+   "first_sahne": "u2d4_c16",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "bg_course_morning"
+  },
+  {
+   "ders": "U2.d5",
+   "first_id": "u2d5_c03",
+   "first_tag": "sekilsiz",
+   "first_screen": "R1",
+   "first_mode": "R1.hara",
+   "first_fig": "",
+   "first_sahne": "",
+   "first_sahne_pos": 0,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U2.d5_2",
+   "first_id": "u2d5_c15",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.kime",
+   "first_fig": "bun_talk|cafeman_talk|glasses_neutral",
+   "first_sahne": "u2d5_c15",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "new:bg_office"
+  },
+  {
+   "ders": "U2.d6",
+   "first_id": "u2d6_c03",
+   "first_tag": "yungul",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "bun_talk",
+   "first_sahne": "",
+   "first_sahne_pos": 0,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U2.d6_2",
+   "first_id": "u2d6_c07",
+   "first_tag": "yungul",
+   "first_screen": "R1",
+   "first_mode": "R1.son",
+   "first_fig": "tessa_neutral",
+   "first_sahne": "",
+   "first_sahne_pos": 0,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U2.d7a",
+   "first_id": "u2d7a_c03",
+   "first_tag": "sahne",
+   "first_screen": "R1",
+   "first_mode": "R1.hara",
+   "first_fig": "",
+   "first_sahne": "u2d7a_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "new:bg_gym"
+  },
+  {
+   "ders": "U2.d7a_2",
+   "first_id": "u2d7a_c10",
+   "first_tag": "yungul",
+   "first_screen": "W1",
+   "first_mode": "W1.sesli",
+   "first_fig": "glasses_talk",
+   "first_sahne": "u2d7a_c17",
+   "first_sahne_pos": 3,
+   "first_sahne_bg": "new:bg_gym"
+  },
+  {
+   "ders": "U2.d7b",
+   "first_id": "u2d7b_c15",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "cafeman_talk",
+   "first_sahne": "u2d7b_c15",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "new:bg_gym"
+  },
+  {
+   "ders": "U2.d8",
+   "first_id": "u2d8_c03",
+   "first_tag": "yungul",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "bun_talk",
+   "first_sahne": "",
+   "first_sahne_pos": 0,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U2.exam",
+   "first_id": "u2x_c02",
+   "first_tag": "sekilsiz",
+   "first_screen": "L1",
+   "first_mode": "L1.qeyd",
+   "first_fig": "",
+   "first_sahne": "u2x_c10",
+   "first_sahne_pos": 9,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U3.d1",
+   "first_id": "u3d1_c03",
+   "first_tag": "yungul",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "glasses_talk",
+   "first_sahne": "u3d1_c15",
+   "first_sahne_pos": 4,
+   "first_sahne_bg": "new:map_club_wall"
+  },
+  {
+   "ders": "U3.d1_2",
+   "first_id": "u3d1_c07",
+   "first_tag": "yungul",
+   "first_screen": "S1",
+   "first_mode": "S1.ozun",
+   "first_fig": "glasses_talk",
+   "first_sahne": "u3d1_c10",
+   "first_sahne_pos": 3,
+   "first_sahne_bg": "new:map_club_wall"
+  },
+  {
+   "ders": "U3.d2a",
+   "first_id": "u3d2a_c03",
+   "first_tag": "yungul",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "bun_talk",
+   "first_sahne": "",
+   "first_sahne_pos": 0,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U3.d2a_2",
+   "first_id": "u3d2a_c17",
+   "first_tag": "sekilsiz",
+   "first_screen": "L1",
+   "first_mode": "L1.qeyd",
+   "first_fig": "",
+   "first_sahne": "u3d2a_c14",
+   "first_sahne_pos": 2,
+   "first_sahne_bg": "kod:CountryMap"
+  },
+  {
+   "ders": "U3.d2b",
+   "first_id": "u3d2b_c07",
+   "first_tag": "yungul",
+   "first_screen": "L1",
+   "first_mode": "L1.qeyd",
+   "first_fig": "bun_talk",
+   "first_sahne": "u3d2b_c14",
+   "first_sahne_pos": 5,
+   "first_sahne_bg": "kod:CountryMap"
+  },
+  {
+   "ders": "U3.d3a",
+   "first_id": "u3d3a_c03",
+   "first_tag": "yungul",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "curly_talk",
+   "first_sahne": "u3d3a_c07",
+   "first_sahne_pos": 6,
+   "first_sahne_bg": "new:bg_hostel_reception"
+  },
+  {
+   "ders": "U3.d3a_2",
+   "first_id": "u3d3a_c10",
+   "first_tag": "yungul",
+   "first_screen": "W1",
+   "first_mode": "W1.cavab",
+   "first_fig": "",
+   "first_sahne": "u3d3b_c05",
+   "first_sahne_pos": 5,
+   "first_sahne_bg": "new:bg_language_club"
+  },
+  {
+   "ders": "U3.d3b",
+   "first_id": "u3d3b_c15",
+   "first_tag": "sekilsiz",
+   "first_screen": "R1",
+   "first_mode": "R1.hara",
+   "first_fig": "",
+   "first_sahne": "u3d3b_c13",
+   "first_sahne_pos": 7,
+   "first_sahne_bg": "new:bg_language_club"
+  },
+  {
+   "ders": "U3.d4",
+   "first_id": "u3d4_c03",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "bun_talk",
+   "first_sahne": "u3d4_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "kod:CountryMap"
+  },
+  {
+   "ders": "U3.d4_2",
+   "first_id": "u3d4_c07",
+   "first_tag": "yungul",
+   "first_screen": "S3",
+   "first_mode": "S3.budaq",
+   "first_fig": "bun_talk",
+   "first_sahne": "u3d4_c09",
+   "first_sahne_pos": 2,
+   "first_sahne_bg": "kod:CountryMap"
+  },
+  {
+   "ders": "U3.d5a",
+   "first_id": "u3d5a_c03",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "cafeman_talk|curly_neutral|glasses_neutral",
+   "first_sahne": "u3d5a_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U3.d5b",
+   "first_id": "u3d5b_c03",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.kime",
+   "first_fig": "ilora_listen|lamir_listen|cafeman_talk",
+   "first_sahne": "u3d5b_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "bg_kitchen_table"
+  },
+  {
+   "ders": "U3.d5b_2",
+   "first_id": "u3d5b_c08",
+   "first_tag": "yungul",
+   "first_screen": "S3",
+   "first_mode": "S3.budaq",
+   "first_fig": "glasses_talk",
+   "first_sahne": "",
+   "first_sahne_pos": 0,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U3.d6",
+   "first_id": "u3d6_c03",
+   "first_tag": "yungul",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "bun_talk",
+   "first_sahne": "u3d6_c15",
+   "first_sahne_pos": 3,
+   "first_sahne_bg": "new:map_club_wall"
+  },
+  {
+   "ders": "U3.d6_2",
+   "first_id": "u3d6_c07",
+   "first_tag": "sahne",
+   "first_screen": "R1",
+   "first_mode": "R1.hara",
+   "first_fig": "",
+   "first_sahne": "u3d6_c07",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "new:map_club_wall"
+  },
+  {
+   "ders": "U3.d7",
+   "first_id": "u3d7_c03",
+   "first_tag": "yungul",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "glasses_talk",
+   "first_sahne": "",
+   "first_sahne_pos": 0,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U3.d7_2",
+   "first_id": "u3d7_c15",
+   "first_tag": "yungul",
+   "first_screen": "S1",
+   "first_mode": "S1.novbe",
+   "first_fig": "glasses_talk",
+   "first_sahne": "u3d7_c17",
+   "first_sahne_pos": 5,
+   "first_sahne_bg": "new:bg_language_club"
+  },
+  {
+   "ders": "U3.d8",
+   "first_id": "u3d8_c03",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "bun_talk",
+   "first_sahne": "u3d8_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "kod:CountryMap"
+  },
+  {
+   "ders": "U3.exam",
+   "first_id": "u3x_c02",
+   "first_tag": "yungul",
+   "first_screen": "S1",
+   "first_mode": "S1.ozun",
+   "first_fig": "glasses_talk",
+   "first_sahne": "u3x_c03",
+   "first_sahne_pos": 2,
+   "first_sahne_bg": "kod:CountryMap"
+  },
+  {
+   "ders": "U4.d1",
+   "first_id": "u4d1_c03",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "glasses_talk|cafeman_neutral",
+   "first_sahne": "u4d1_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "new:bg_home_door"
+  },
+  {
+   "ders": "U4.d1_2",
+   "first_id": "u4d1_c09",
+   "first_tag": "sahne",
+   "first_screen": "S2",
+   "first_mode": "S2.sec",
+   "first_fig": "glasses_talk|bun_neutral",
+   "first_sahne": "u4d1_c09",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "bg_course_morning"
+  },
+  {
+   "ders": "U4.d2a",
+   "first_id": "u4d2a_c03",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "bun_talk",
+   "first_sahne": "u4d2a_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U4.d2a_2",
+   "first_id": "u4d2a_c15",
+   "first_tag": "yungul",
+   "first_screen": "L1",
+   "first_mode": "L1.qeyd",
+   "first_fig": "bun_talk",
+   "first_sahne": "u4d2a_c13",
+   "first_sahne_pos": 4,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U4.d2b",
+   "first_id": "u4d2b_c12",
+   "first_tag": "yungul",
+   "first_screen": "S1",
+   "first_mode": "S1.ozun",
+   "first_fig": "bun_talk",
+   "first_sahne": "u4d2b_c16",
+   "first_sahne_pos": 2,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U4.d3",
+   "first_id": "u4d3_c03",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.kime",
+   "first_fig": "glasses_talk",
+   "first_sahne": "u4d3_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "bg_kitchen_table"
+  },
+  {
+   "ders": "U4.d3_2",
+   "first_id": "u4d3_c14",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "cafeman_talk",
+   "first_sahne": "u4d3_c14",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U4.d4",
+   "first_id": "u4d4_c03",
+   "first_tag": "sahne",
+   "first_screen": "R1",
+   "first_mode": "R1.hara",
+   "first_fig": "",
+   "first_sahne": "u4d4_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U4.d4_2",
+   "first_id": "u4d4_c09",
+   "first_tag": "yungul",
+   "first_screen": "S1",
+   "first_mode": "S1.cavab",
+   "first_fig": "glasses_talk",
+   "first_sahne": "u4d4_c11",
+   "first_sahne_pos": 3,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U4.d5",
+   "first_id": "u4d5_c03",
+   "first_tag": "sahne",
+   "first_screen": "R1",
+   "first_mode": "R1.kime",
+   "first_fig": "ilora_talk|glasses_talk|cafeman_talk",
+   "first_sahne": "u4d5_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U4.d5_2",
+   "first_id": "u4d5_c07",
+   "first_tag": "yungul",
+   "first_screen": "W1",
+   "first_mode": "W1.cavab",
+   "first_fig": "tessa_neutral",
+   "first_sahne": "",
+   "first_sahne_pos": 0,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U4.d6",
+   "first_id": "u4d6_c03",
+   "first_tag": "sahne",
+   "first_screen": "R1",
+   "first_mode": "R1.kime",
+   "first_fig": "ilora_talk|lamir_talk|glasses_talk|new:grandpa",
+   "first_sahne": "u4d6_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "bg_party_room"
+  },
+  {
+   "ders": "U4.d6_2",
+   "first_id": "u4d6_c07",
+   "first_tag": "yungul",
+   "first_screen": "L1",
+   "first_mode": "L1.qeyd",
+   "first_fig": "cafeman_talk",
+   "first_sahne": "u4d6_c09",
+   "first_sahne_pos": 2,
+   "first_sahne_bg": "bg_party_room"
+  },
+  {
+   "ders": "U4.d7",
+   "first_id": "u4d7_c03",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "bun_talk",
+   "first_sahne": "u4d7_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U4.d7_2",
+   "first_id": "u4d7_c09",
+   "first_tag": "yungul",
+   "first_screen": "R1",
+   "first_mode": "R1.son",
+   "first_fig": "tessa_neutral",
+   "first_sahne": "",
+   "first_sahne_pos": 0,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U4.d8",
+   "first_id": "u4d8_c03",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "bun_talk",
+   "first_sahne": "u4d8_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U4.exam",
+   "first_id": "u4x_c02",
+   "first_tag": "sahne",
+   "first_screen": "S1",
+   "first_mode": "S1.basla",
+   "first_fig": "glasses_talk|bun_neutral",
+   "first_sahne": "u4x_c02",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "new:bg_street"
+  },
+  {
+   "ders": "U5.d1",
+   "first_id": "u5d1_c03",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "tessa_talk|ilora_listen|glasses_talk|cafeman_talk",
+   "first_sahne": "u5d1_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U5.d1_2",
+   "first_id": "u5d1_c21",
+   "first_tag": "sahne",
+   "first_screen": "S2",
+   "first_mode": "S2.sec",
+   "first_fig": "ilora_talk",
+   "first_sahne": "u5d1_c21",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U5.d2",
+   "first_id": "u5d2_c03",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "tessa_talk|ilora_talk",
+   "first_sahne": "u5d2_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "bg_cafe_table"
+  },
+  {
+   "ders": "U5.d3",
+   "first_id": "u5d3_c02",
+   "first_tag": "yungul",
+   "first_screen": "R1",
+   "first_mode": "R1.kime",
+   "first_fig": "ilora_neutral",
+   "first_sahne": "u5d3_c04",
+   "first_sahne_pos": 2,
+   "first_sahne_bg": "kod:DrawnScene_room"
+  },
+  {
+   "ders": "U5.d3_2",
+   "first_id": "u5d3_c21",
+   "first_tag": "sahne",
+   "first_screen": "S1",
+   "first_mode": "S1.cavab",
+   "first_fig": "ilora_think",
+   "first_sahne": "u5d3_c21",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "kod:DrawnScene_room"
+  },
+  {
+   "ders": "U5.d4",
+   "first_id": "u5d4_c03",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "ilora_think",
+   "first_sahne": "u5d4_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "kod:DrawnScene_room"
+  },
+  {
+   "ders": "U5.d4_2",
+   "first_id": "u5d4_c22",
+   "first_tag": "yungul",
+   "first_screen": "S1",
+   "first_mode": "S1.novbe",
+   "first_fig": "lamir_talk|ilora_think",
+   "first_sahne": "u5d4_c23",
+   "first_sahne_pos": 2,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U5.d5",
+   "first_id": "u5d5_c03",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "glasses_talk",
+   "first_sahne": "u5d5_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "kod:DrawnScene_shelf"
+  },
+  {
+   "ders": "U5.d5_2",
+   "first_id": "u5d5_c21",
+   "first_tag": "yungul",
+   "first_screen": "S1",
+   "first_mode": "S1.ozun",
+   "first_fig": "ilora_talk",
+   "first_sahne": "u5d5_c22",
+   "first_sahne_pos": 2,
+   "first_sahne_bg": "bg_cafe_table"
+  },
+  {
+   "ders": "U5.d6",
+   "first_id": "u5d6_c04",
+   "first_tag": "sahne",
+   "first_screen": "S1",
+   "first_mode": "S1.basla",
+   "first_fig": "tessa_talk",
+   "first_sahne": "u5d6_c04",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "bg_course_morning"
+  },
+  {
+   "ders": "U5.d7",
+   "first_id": "u5d7_c03",
+   "first_tag": "yungul",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "tessa_talk",
+   "first_sahne": "u5d7_c06",
+   "first_sahne_pos": 3,
+   "first_sahne_bg": "new:map_city"
+  },
+  {
+   "ders": "U5.d8",
+   "first_id": "u5d8_c03",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "glasses_talk",
+   "first_sahne": "u5d8_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "bg_cafe_table"
+  },
+  {
+   "ders": "U5.exam",
+   "first_id": "u5x_c02",
+   "first_tag": "sahne",
+   "first_screen": "S1",
+   "first_mode": "S1.cavab",
+   "first_fig": "tessa_talk|new:pose_pointing",
+   "first_sahne": "u5x_c02",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U6.d1",
+   "first_id": "u6d1_c02",
+   "first_tag": "sahne",
+   "first_screen": "S1",
+   "first_mode": "S1.cavab",
+   "first_fig": "tessa_talk",
+   "first_sahne": "u6d1_c02",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "new:bg_home_door"
+  },
+  {
+   "ders": "U6.d2",
+   "first_id": "u6d2_c03",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "bun_talk",
+   "first_sahne": "u6d2_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "bg_kitchen_table"
+  },
+  {
+   "ders": "U6.d3",
+   "first_id": "u6d3_c03",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.tap",
+   "first_fig": "bun_talk",
+   "first_sahne": "u6d3_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "new:bg_market"
+  },
+  {
+   "ders": "U6.d4",
+   "first_id": "u6d4_c03",
+   "first_tag": "yungul",
+   "first_screen": "S1",
+   "first_mode": "S1.basla",
+   "first_fig": "ilora_smile",
+   "first_sahne": "u6d4_c05",
+   "first_sahne_pos": 2,
+   "first_sahne_bg": "new:bg_train"
+  },
+  {
+   "ders": "U6.d5",
+   "first_id": "u6d5_c02",
+   "first_tag": "yungul",
+   "first_screen": "S1",
+   "first_mode": "S1.cavab",
+   "first_fig": "glasses_talk",
+   "first_sahne": "u6d5_c05",
+   "first_sahne_pos": 3,
+   "first_sahne_bg": "bg_cafe_table"
+  },
+  {
+   "ders": "U6.d6",
+   "first_id": "u6d6_c02",
+   "first_tag": "sahne",
+   "first_screen": "S1",
+   "first_mode": "S1.cavab",
+   "first_fig": "ilora_talk|new:grandma|new:pose_hold_item",
+   "first_sahne": "u6d6_c02",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "bg_kitchen_table"
+  },
+  {
+   "ders": "U6.d7",
+   "first_id": "u6d7_c02",
+   "first_tag": "yungul",
+   "first_screen": "W1",
+   "first_mode": "W1.cavab",
+   "first_fig": "tessa_neutral",
+   "first_sahne": "",
+   "first_sahne_pos": 0,
+   "first_sahne_bg": ""
+  },
+  {
+   "ders": "U6.d8",
+   "first_id": "u6d8_c03",
+   "first_tag": "sahne",
+   "first_screen": "L1",
+   "first_mode": "L1.hazirla",
+   "first_fig": "tessa_talk",
+   "first_sahne": "u6d8_c03",
+   "first_sahne_pos": 1,
+   "first_sahne_bg": "new:bg_cafe_counter"
+  },
+  {
+   "ders": "U6.exam",
+   "first_id": "u6x_c02",
+   "first_tag": "yungul",
+   "first_screen": "S1",
+   "first_mode": "S1.cavab",
+   "first_fig": "glasses_talk",
+   "first_sahne": "u6x_c06",
+   "first_sahne_pos": 5,
+   "first_sahne_bg": "new:bg_market"
+  }
+ ],
+ "first_tag": {
+  "yungul": 37,
+  "sahne": 44,
+  "sekilsiz": 4
+ },
+ "first_screen": {
+  "W1": 7,
+  "S1": 20,
+  "R1": 13,
+  "L1": 41,
+  "S3": 2,
+  "S2": 2
+ },
+ "first_same_fig_as_prev": [
+  [
+   "U2.d3b",
+   "U2.d3c",
+   "glasses_talk"
+  ],
+  [
+   "U3.d1",
+   "U3.d1_2",
+   "glasses_talk"
+  ],
+  [
+   "U3.d4",
+   "U3.d4_2",
+   "bun_talk"
+  ],
+  [
+   "U3.d7",
+   "U3.d7_2",
+   "glasses_talk"
+  ],
+  [
+   "U4.d2a",
+   "U4.d2a_2",
+   "bun_talk"
+  ],
+  [
+   "U4.d2a_2",
+   "U4.d2b",
+   "bun_talk"
+  ],
+  [
+   "U5.d3_2",
+   "U5.d4",
+   "ilora_think"
+  ],
+  [
+   "U5.d6",
+   "U5.d7",
+   "tessa_talk"
+  ],
+  [
+   "U6.d2",
+   "U6.d3",
+   "bun_talk"
+  ]
+ ],
+ "first_same_bg_as_prev": [
+  [
+   "U1.d2",
+   "U1.d3",
+   "bg_party_room"
+  ],
+  [
+   "U1.d3",
+   "U1.d4",
+   "bg_party_room"
+  ],
+  [
+   "U1.d5",
+   "U1.d6",
+   "bg_course_morning"
+  ],
+  [
+   "U2.d2",
+   "U2.d2_2",
+   "bg_course_morning"
+  ],
+  [
+   "U2.d3a",
+   "U2.d3b",
+   "new:bg_airport"
+  ],
+  [
+   "U2.d7a",
+   "U2.d7a_2",
+   "new:bg_gym"
+  ],
+  [
+   "U2.d7a_2",
+   "U2.d7b",
+   "new:bg_gym"
+  ],
+  [
+   "U3.d1",
+   "U3.d1_2",
+   "new:map_club_wall"
+  ],
+  [
+   "U3.d2a_2",
+   "U3.d2b",
+   "kod:CountryMap"
+  ],
+  [
+   "U3.d3a_2",
+   "U3.d3b",
+   "new:bg_language_club"
+  ],
+  [
+   "U3.d4",
+   "U3.d4_2",
+   "kod:CountryMap"
+  ],
+  [
+   "U3.d6",
+   "U3.d6_2",
+   "new:map_club_wall"
+  ],
+  [
+   "U3.d8",
+   "U3.exam",
+   "kod:CountryMap"
+  ],
+  [
+   "U4.d6",
+   "U4.d6_2",
+   "bg_party_room"
+  ],
+  [
+   "U5.d3",
+   "U5.d3_2",
+   "kod:DrawnScene_room"
+  ],
+  [
+   "U5.d3_2",
+   "U5.d4",
+   "kod:DrawnScene_room"
+  ]
+ ],
+ "first_sahne_pos": {
+  "4": 5,
+  "6": 3,
+  "1": 44,
+  "3": 7,
+  "0": 11,
+  "9": 1,
+  "2": 9,
+  "5": 4,
+  "7": 1
+ },
+ "first_same_face_as_prev": [
+  [
+   "U1.d6",
+   "U1.d7",
+   "ilora_talk|glasses_talk|cafeman_talk"
+  ],
+  [
+   "U1.d8",
+   "U1.exam",
+   "lamir_thanks|glasses_talk|cafeman_talk"
+  ],
+  [
+   "U2.d3b",
+   "U2.d3c",
+   "glasses_talk"
+  ],
+  [
+   "U2.d5_2",
+   "U2.d6",
+   "bun_talk"
+  ],
+  [
+   "U3.d1",
+   "U3.d1_2",
+   "glasses_talk"
+  ],
+  [
+   "U3.d4",
+   "U3.d4_2",
+   "bun_talk"
+  ],
+  [
+   "U3.d7",
+   "U3.d7_2",
+   "glasses_talk"
+  ],
+  [
+   "U3.exam",
+   "U4.d1",
+   "glasses_talk|cafeman_neutral"
+  ],
+  [
+   "U4.d1",
+   "U4.d1_2",
+   "glasses_talk|bun_neutral"
+  ],
+  [
+   "U4.d2a",
+   "U4.d2a_2",
+   "bun_talk"
+  ],
+  [
+   "U4.d2a_2",
+   "U4.d2b",
+   "bun_talk"
+  ],
+  [
+   "U5.d3",
+   "U5.d3_2",
+   "ilora_think"
+  ],
+  [
+   "U5.d3_2",
+   "U5.d4",
+   "ilora_think"
+  ],
+  [
+   "U5.d6",
+   "U5.d7",
+   "tessa_talk"
+  ],
+  [
+   "U5.exam",
+   "U6.d1",
+   "tessa_talk"
+  ],
+  [
+   "U6.d2",
+   "U6.d3",
+   "bun_talk"
+  ],
+  [
+   "U6.d7",
+   "U6.d8",
+   "tessa_talk"
+  ]
+ ],
+ "pr_counts": {
+  "pool": 159,
+  "pool yazılı əkiz": 31,
+  "review": 555,
+  "review yazılı əkiz": 176
+ },
+ "pr_risk": {
+  "pool": {
+   "aşağı": 101,
+   "orta": 34,
+   "yox": 7,
+   "yüksək": 17
+  },
+  "pool yazılı əkiz": {
+   "aşağı": 31
+  },
+  "review": {
+   "aşağı": 393,
+   "orta": 89,
+   "yüksək": 26,
+   "yox": 47
+  },
+  "review yazılı əkiz": {
+   "aşağı": 176
+  }
+ },
+ "pr_yer_changed": {
+  "pool": {
+   "bəli": 87,
+   "xeyr": 72
+  },
+  "pool yazılı əkiz": {
+   "bəli": 13,
+   "xeyr": 18
+  },
+  "review": {
+   "xeyr": 163,
+   "bəli": 392
+  },
+  "review yazılı əkiz": {
+   "xeyr": 115,
+   "bəli": 61
+  }
+ },
+ "no_review": [
+  "u1x_c02",
+  "u1x_c03",
+  "u1x_c04",
+  "u1x_c05",
+  "u1x_c06",
+  "u1x_c07",
+  "u1x_c08",
+  "u1x_c09",
+  "u1x_c10",
+  "u1x_c11",
+  "u1x_c12",
+  "u1x_c13",
+  "u1x_c14",
+  "u1x_c15",
+  "u2x_c02",
+  "u2x_c03",
+  "u2x_c04",
+  "u2x_c05",
+  "u2x_c06",
+  "u2x_c07",
+  "u2x_c08",
+  "u2x_c09",
+  "u2x_c10",
+  "u2x_c11",
+  "u2x_c12",
+  "u2x_c13",
+  "u2x_c14",
+  "u2x_c15",
+  "u2x_c16",
+  "u3x_c02",
+  "u3x_c03",
+  "u3x_c04",
+  "u3x_c05",
+  "u3x_c06",
+  "u3x_c07",
+  "u3x_c08",
+  "u3x_c09",
+  "u3x_c10",
+  "u3x_c11",
+  "u3x_c12",
+  "u3x_c13",
+  "u3x_c14",
+  "u4x_c02",
+  "u4x_c04",
+  "u4x_c05",
+  "u4x_c06",
+  "u4x_c07",
+  "u4x_c08",
+  "u4x_c09",
+  "u4x_c10",
+  "u4x_c11",
+  "u4x_c12",
+  "u4x_profile",
+  "u4x_c13",
+  "u4x_c14",
+  "u4x_c15",
+  "u5x_c02",
+  "u5x_c03",
+  "u5x_c04",
+  "u5x_c05",
+  "u5x_c06",
+  "u5x_c07",
+  "u5x_c08",
+  "u5x_c09",
+  "u5x_c10",
+  "u5x_c11",
+  "u5x_c12",
+  "u5x_c13",
+  "u5x_c14",
+  "u5x_c15",
+  "u6x_c02",
+  "u6x_c03",
+  "u6x_c04",
+  "u6x_c05",
+  "u6x_c06",
+  "u6x_c07",
+  "u6x_c08",
+  "u6x_c09",
+  "u6x_c10",
+  "u6x_c11",
+  "u6x_c12",
+  "u6x_c13",
+  "u6x_c14",
+  "u6x_c15",
+  "u6x_c16"
+ ],
+ "no_review_by_tag": {
+  "sahne": 30,
+  "yungul": 48,
+  "sekilsiz": 7
+ },
+ "pr_high_ids": [
+  [
+   "pool",
+   "b3_d1_p3",
+   "u3d1_c10"
+  ],
+  [
+   "pool",
+   "b3_d2_p1",
+   "u3d2b_c14"
+  ],
+  [
+   "pool",
+   "b3_d6_p2",
+   "u3d6_c07"
+  ],
+  [
+   "pool",
+   "u4d2a_c17",
+   "u4d2b_c03"
+  ],
+  [
+   "pool",
+   "b4_d2_p1",
+   "u4d2b_drag"
+  ],
+  [
+   "pool",
+   "b4_d2_p2",
+   "u4d2b_drag"
+  ],
+  [
+   "pool",
+   "b4_d6_p1",
+   "u4d6_c09"
+  ],
+  [
+   "pool",
+   "b4_d8_p2",
+   "u4d8_c03"
+  ],
+  [
+   "pool",
+   "b5_d3_p3",
+   "u5d3_c25"
+  ],
+  [
+   "pool",
+   "b5_d3_p4",
+   "u5d3_c26"
+  ],
+  [
+   "pool",
+   "b5_d4_p2",
+   "u5d4_c24"
+  ],
+  [
+   "pool",
+   "b5_d4_p3",
+   "u5d4_c24"
+  ],
+  [
+   "pool",
+   "b5_d4_p4",
+   "u5d4_c23"
+  ],
+  [
+   "pool",
+   "b5_d6_p3",
+   "u5d6_c09"
+  ],
+  [
+   "pool",
+   "b6_d1_p3",
+   "u6d1_c04"
+  ],
+  [
+   "pool",
+   "b6_d4_p3",
+   "u6d4_c05"
+  ],
+  [
+   "pool",
+   "b6_d6_p3",
+   "u6d6_c07"
+  ],
+  [
+   "review",
+   "d8_c06",
+   "d8_c06"
+  ],
+  [
+   "review",
+   "u2d1a_c03",
+   "u2d1a_c03"
+  ],
+  [
+   "review",
+   "u2d1b_c05",
+   "u2d1b_c05"
+  ],
+  [
+   "review",
+   "u2d1b_c03",
+   "u2d1b_c03"
+  ],
+  [
+   "review",
+   "u2d5_c13",
+   "u2d5_c13"
+  ],
+  [
+   "review",
+   "u2d7a_c17",
+   "u2d7a_c17"
+  ],
+  [
+   "review",
+   "u3d3a_c07",
+   "u3d3a_c07"
+  ],
+  [
+   "review",
+   "u3d5a_c12",
+   "u3d5a_c12"
+  ],
+  [
+   "review",
+   "u3d8_c08",
+   "u3d8_c08"
+  ],
+  [
+   "review",
+   "u4d3_c14",
+   "u4d3_c14"
+  ],
+  [
+   "review",
+   "u4d3_c16",
+   "u4d3_c16"
+  ],
+  [
+   "review",
+   "u4d6_c17",
+   "u4d6_c17"
+  ],
+  [
+   "review",
+   "u4d7_c07",
+   "u4d7_c07"
+  ],
+  [
+   "review",
+   "u4d8_c06",
+   "u4d8_c06"
+  ],
+  [
+   "review",
+   "u4d8_c13",
+   "u4d8_c13"
+  ],
+  [
+   "review",
+   "u5d2_c03",
+   "u5d2_c03"
+  ],
+  [
+   "review",
+   "u5d5_c09",
+   "u5d5_c09"
+  ],
+  [
+   "review",
+   "u5d5_c22",
+   "u5d5_c22"
+  ],
+  [
+   "review",
+   "u5d5_c25",
+   "u5d5_c25"
+  ],
+  [
+   "review",
+   "u5d6_c09",
+   "u5d6_c09"
+  ],
+  [
+   "review",
+   "u5d7_c06",
+   "u5d7_c06"
+  ],
+  [
+   "review",
+   "u5d7_c10",
+   "u5d7_c10"
+  ],
+  [
+   "review",
+   "u5d8_c03",
+   "u5d8_c03"
+  ],
+  [
+   "review",
+   "u5d8_c12",
+   "u5d8_c12"
+  ],
+  [
+   "review",
+   "u6d2_c07",
+   "u6d2_c07"
+  ],
+  [
+   "review",
+   "u6d4_c06",
+   "u6d4_c06"
+  ]
+ ],
+ "review_sahne_high": [
+  "d8_c06",
+  "u2d1a_c03",
+  "u2d1b_c05",
+  "u2d1b_c03",
+  "u2d5_c13",
+  "u2d7a_c17",
+  "u3d3a_c07",
+  "u3d5a_c12",
+  "u3d8_c08",
+  "u4d3_c14",
+  "u4d3_c16",
+  "u4d6_c17",
+  "u4d7_c07",
+  "u4d8_c06",
+  "u4d8_c13",
+  "u5d2_c03",
+  "u5d5_c09",
+  "u5d5_c22",
+  "u5d5_c25",
+  "u5d6_c09",
+  "u5d7_c06",
+  "u5d7_c10",
+  "u5d8_c03",
+  "u5d8_c12",
+  "u6d2_c07",
+  "u6d4_c06"
+ ],
+ "pool_parent_how": {
+  "təklif (uyğunlaşdırma): eyni dərs + eyni ekran": 61,
+  "təklif (uyğunlaşdırma): eyni dərs + eyni rejim": 90,
+  "təklif (uyğunlaşdırma): eyni dərs (rejim uyğun gəlmədi)": 8
+ },
+ "mismatch": [
+  [
+   "u3d5b_c03",
+   "uyğunsuz: mətn=hostel, fon=bg_kitchen_table"
+  ],
+  [
+   "u3d7_c17",
+   "uyğunsuz: mətn=masa/qapı, fon=new:bg_language_club"
+  ],
+  [
+   "u3d8_c03",
+   "uyğunsuz: mətn=ziyafət/ad günü, fon=kod:CountryMap"
+  ],
+  [
+   "u5d2_c04",
+   "uyğunsuz: mətn=masa/qapı, fon=bg_cafe_table"
+  ],
+  [
+   "u5d2_c05",
+   "uyğunsuz: mətn=masa/qapı, fon=bg_cafe_table"
+  ],
+  [
+   "u5d2_c08",
+   "uyğunsuz: mətn=masa/qapı, fon=bg_cafe_table"
+  ],
+  [
+   "u5d6_c04",
+   "uyğunsuz: mətn=ev/mətbəx, fon=bg_course_morning"
+  ],
+  [
+   "u6d5_c07",
+   "uyğunsuz: mətn=masa/qapı, fon=bg_cafe_table"
+  ],
+  [
+   "u6d6_c09",
+   "uyğunsuz: mətn=ziyafət/ad günü, fon=bg_kitchen_table"
+  ]
+ ],
+ "place_unknown": 49,
+ "missing_files": [],
+ "new_tokens": {
+  "family_photos": 81,
+  "name_badge": 24,
+  "cake": 22,
+  "pen": 20,
+  "book": 17,
+  "passport": 14,
+  "job_items": 13,
+  "pose_hold_item": 12,
+  "fruit_set": 10,
+  "plate": 10,
+  "locker_wall": 9,
+  "bg_gym": 8,
+  "bg_cafe_counter": 8,
+  "sandwich": 8,
+  "bus": 7,
+  "coat": 6,
+  "bg_language_club": 6,
+  "bg_home_door": 6,
+  "grandma": 6,
+  "bg_train": 5,
+  "map_club_wall": 5,
+  "shoes": 5,
+  "juice": 5,
+  "salad": 5,
+  "soup_bowl": 5,
+  "wallet": 4,
+  "city_landmarks": 4,
+  "charger": 4,
+  "coffee_pot": 4,
+  "bread": 4,
+  "bg_street": 3,
+  "bg_hotel": 3,
+  "ticket": 3,
+  "bg_airport": 3,
+  "laptop": 3,
+  "box": 3,
+  "bg_market": 3,
+  "bg_office": 2,
+  "lift_panel": 2,
+  "bg_bus_stop": 2,
+  "door": 2,
+  "postcard": 2,
+  "bg_hostel_reception": 2,
+  "metro_card": 2,
+  "glasses_item": 2,
+  "map_city": 2,
+  "shopping_bag": 2,
+  "pose_hand_up": 1,
+  "pose_back_turned": 1,
+  "pose_foot_hurt": 1,
+  "pose_street_3": 1,
+  "train_cars": 1,
+  "dumbbell_rack": 1,
+  "gym_mats": 1,
+  "suitcase": 1,
+  "grandpa": 1,
+  "child": 1,
+  "hand_give": 1,
+  "pose_search_pockets": 1,
+  "pose_pointing": 1
+ },
+ "tasks_needing_new": 279,
+ "sahne_nobg_by_unit": {
+  "1": 3,
+  "2": 4,
+  "3": 3,
+  "4": 28,
+  "5": 11,
+  "6": 8
+ },
+ "tessa_fig_u1_3": [
+  "d2_c05",
+  "d3_c08",
+  "d5_c07",
+  "d5_c08",
+  "d6_c02",
+  "d8_c03",
+  "d8_c04",
+  "d8_c05",
+  "u1x_c11",
+  "u2d1b_c11",
+  "u2d1b_c12",
+  "u2d3a_c04",
+  "u2d3c_c07",
+  "u2d4_c16",
+  "u2d6_c07",
+  "u2d7a_c09",
+  "u2d7a_c15"
+ ],
+ "tessa_text_u1_3": [
+  "d8_c04",
+  "u2d1b_c11",
+  "u2d1b_c12",
+  "u2d6_c07",
+  "u2d7a_c09",
+  "u2d7a_c15"
+ ],
+ "risk": {
+  "yox": 511,
+  "aşağı": 103,
+  "orta": 23,
+  "yüksək": 3
+ },
+ "risk_by_unit": {
+  "1": {
+   "yox": 70,
+   "aşağı": 16,
+   "orta": 3
+  },
+  "2": {
+   "yox": 104,
+   "orta": 3,
+   "aşağı": 20
+  },
+  "3": {
+   "yox": 98,
+   "aşağı": 29
+  },
+  "4": {
+   "yox": 92,
+   "aşağı": 14,
+   "orta": 4
+  },
+  "5": {
+   "yox": 79,
+   "aşağı": 17,
+   "yüksək": 3,
+   "orta": 9
+  },
+  "6": {
+   "yox": 68,
+   "aşağı": 7,
+   "orta": 4
+  }
+ },
+ "risk_high_orta": [
+  [
+   "d3_c08",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (bg_party_room); eyni yer 4 tapşırıq ardıcıl (ziyafət/ad günü)"
+  ],
+  [
+   "d5_c08",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (bg_cafe_table); dərsdə bu fon 3-cü dəfə"
+  ],
+  [
+   "d8_c06",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (bg_party_room); dərsdə bu fon 3-cü dəfə"
+  ],
+  [
+   "u2d1b_c03",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (new:bg_bus_stop); əvvəlki səhnə ilə eyni fiqur dəsti"
+  ],
+  [
+   "u2d1b_c12",
+   "orta",
+   "əvvəlki tapşırıqla eyni avatar/poza; eyni yer 4 tapşırıq ardıcıl (avtobus/dayanacaq)"
+  ],
+  [
+   "u2d7b_c07",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (new:bg_gym); dərsdə bu fon 3-cü dəfə"
+  ],
+  [
+   "u4d1_c14",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (new:bg_home_door); dərsdə bu fon 3-cü dəfə"
+  ],
+  [
+   "u4d6_profile",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (bg_party_room); eyni yer 4 tapşırıq ardıcıl (ziyafət/ad günü)"
+  ],
+  [
+   "u4d6_c11",
+   "orta",
+   "əvvəlki tapşırıqla eyni avatar/poza; eyni yer 4 tapşırıq ardıcıl (ziyafət/ad günü)"
+  ],
+  [
+   "u4d7_c13",
+   "orta",
+   "eyni kamera 4 tapşırıq ardıcıl (yaxın); əvvəlki tapşırıqla eyni avatar/poza"
+  ],
+  [
+   "u5d2_c05",
+   "yüksək",
+   "əvvəlki səhnə ilə eyni fon (bg_cafe_table); əvvəlki səhnə ilə eyni fiqur dəsti; dərsdə bu fon 3-cü dəfə"
+  ],
+  [
+   "u5d2_c08",
+   "yüksək",
+   "əvvəlki səhnə ilə eyni fon (bg_cafe_table); dərsdə bu fon 4-cü dəfə; eyni kamera 4 tapşırıq ardıcıl (orta)"
+  ],
+  [
+   "u5d3_c08",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (kod:DrawnScene_room); dərsdə bu fon 3-cü dəfə"
+  ],
+  [
+   "u5d3_c09",
+   "yüksək",
+   "əvvəlki səhnə ilə eyni fon (kod:DrawnScene_room); dərsdə bu fon 4-cü dəfə; eyni kamera 4 tapşırıq ardıcıl (orta)"
+  ],
+  [
+   "u5d3_c11",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (kod:DrawnScene_room); dərsdə bu fon 5-cü dəfə"
+  ],
+  [
+   "u5d3_c26",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (kod:DrawnScene_room); dərsdə bu fon 3-cü dəfə"
+  ],
+  [
+   "u5d3_c28",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (kod:DrawnScene_room); dərsdə bu fon 4-cü dəfə"
+  ],
+  [
+   "u5d4_c06",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (kod:DrawnScene_room); dərsdə bu fon 3-cü dəfə"
+  ],
+  [
+   "u5d5_c08",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (kod:DrawnScene_shelf); dərsdə bu fon 3-cü dəfə"
+  ],
+  [
+   "u5d5_c09",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (kod:DrawnScene_shelf); dərsdə bu fon 4-cü dəfə"
+  ],
+  [
+   "u5d5_c28",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (kod:DrawnScene_shelf); dərsdə bu fon 3-cü dəfə"
+  ],
+  [
+   "u5d6_c08",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (bg_course_morning); dərsdə bu fon 3-cü dəfə"
+  ],
+  [
+   "u6d1_c09",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (bg_kitchen_table); dərsdə bu fon 3-cü dəfə"
+  ],
+  [
+   "u6d2_c08",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (bg_kitchen_table); dərsdə bu fon 3-cü dəfə"
+  ],
+  [
+   "u6d5_c09",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (new:bg_cafe_counter); eyni kamera 4 tapşırıq ardıcıl (orta)"
+  ],
+  [
+   "u6d8_c10",
+   "orta",
+   "əvvəlki səhnə ilə eyni fon (new:bg_cafe_counter); dərsdə bu fon 3-cü dəfə"
+  ]
+ ],
+ "risk_by_lesson": {
+  "U1.d1": 0,
+  "U1.d2": 0,
+  "U1.d3": 1,
+  "U1.d4": 0,
+  "U1.d5": 1,
+  "U1.d6": 0,
+  "U1.d7": 0,
+  "U1.d8": 1,
+  "U1.exam": 0,
+  "U2.d1a": 0,
+  "U2.d1b": 2,
+  "U2.d2": 0,
+  "U2.d2_2": 0,
+  "U2.d3a": 0,
+  "U2.d3b": 0,
+  "U2.d3c": 0,
+  "U2.d4": 0,
+  "U2.d4_2": 0,
+  "U2.d5": 0,
+  "U2.d5_2": 0,
+  "U2.d6": 0,
+  "U2.d6_2": 0,
+  "U2.d7a": 0,
+  "U2.d7a_2": 1,
+  "U2.d7b": 0,
+  "U2.d8": 0,
+  "U2.exam": 0,
+  "U3.d1": 0,
+  "U3.d1_2": 0,
+  "U3.d2a": 0,
+  "U3.d2a_2": 0,
+  "U3.d2b": 0,
+  "U3.d3a": 0,
+  "U3.d3a_2": 0,
+  "U3.d3b": 0,
+  "U3.d4": 0,
+  "U3.d4_2": 0,
+  "U3.d5a": 0,
+  "U3.d5b": 0,
+  "U3.d5b_2": 0,
+  "U3.d6": 0,
+  "U3.d6_2": 0,
+  "U3.d7": 0,
+  "U3.d7_2": 0,
+  "U3.d8": 0,
+  "U3.exam": 0,
+  "U4.d1": 0,
+  "U4.d1_2": 1,
+  "U4.d2a": 0,
+  "U4.d2a_2": 0,
+  "U4.d2b": 0,
+  "U4.d3": 0,
+  "U4.d3_2": 0,
+  "U4.d4": 0,
+  "U4.d4_2": 0,
+  "U4.d5": 0,
+  "U4.d5_2": 0,
+  "U4.d6": 0,
+  "U4.d6_2": 2,
+  "U4.d7": 0,
+  "U4.d7_2": 1,
+  "U4.d8": 0,
+  "U4.exam": 0,
+  "U5.d1": 0,
+  "U5.d1_2": 0,
+  "U5.d2": 2,
+  "U5.d3": 3,
+  "U5.d3_2": 2,
+  "U5.d4": 1,
+  "U5.d4_2": 0,
+  "U5.d5": 2,
+  "U5.d5_2": 1,
+  "U5.d6": 1,
+  "U5.d7": 0,
+  "U5.d8": 0,
+  "U5.exam": 0,
+  "U6.d1": 1,
+  "U6.d2": 1,
+  "U6.d3": 0,
+  "U6.d4": 0,
+  "U6.d5": 1,
+  "U6.d6": 0,
+  "U6.d7": 0,
+  "U6.d8": 1,
+  "U6.exam": 0
+ },
+ "concept_adjacent_same_main": [
+  [
+   "U2.d4",
+   "U2.d4_2",
+   "otel",
+   "cont"
+  ],
+  [
+   "U2.d6",
+   "U2.d6_2",
+   "ofis",
+   "cont"
+  ],
+  [
+   "U2.d7a",
+   "U2.d7a_2",
+   "gym",
+   "cont"
+  ],
+  [
+   "U3.d1",
+   "U3.d1_2",
+   "klub",
+   "cont"
+  ]
+ ],
+ "concept_main_counts": {
+  "kafe": 11,
+  "kurs": 10,
+  "mətbəx": 8,
+  "otaq": 6,
+  "ofis": 5,
+  "klub": 5,
+  "hostel": 5,
+  "party": 4,
+  "çat": 4,
+  "otel": 3,
+  "hava": 3,
+  "evqapı": 3,
+  "foye": 2,
+  "küçə": 2,
+  "dayanacaq": 2,
+  "gym": 2,
+  "xəritə": 2,
+  "albom": 2,
+  "rəf": 2,
+  "kassa": 1,
+  "qatar": 1,
+  "masa": 1,
+  "bazar": 1
+ },
+ "concept_lessons_per_place": {
+  "çat": 44,
+  "kafe": 28,
+  "kurs": 25,
+  "mətbəx": 21,
+  "otaq": 15,
+  "party": 12,
+  "klub": 11,
+  "hostel": 10,
+  "hava": 9,
+  "xəritə": 9,
+  "küçə": 8,
+  "ofis": 8,
+  "foye": 7,
+  "otel": 7,
+  "qatar": 6,
+  "albom": 6,
+  "gym": 5,
+  "evqapı": 5,
+  "rəf": 5,
+  "kassa": 4,
+  "masa": 4,
+  "dayanacaq": 3,
+  "bazar": 3,
+  "avtobus": 1
+ },
+ "concept_light_unique": 16,
+ "adj_same_bg_pairs": [
+  [
+   "U1.d3",
+   "d3_c10",
+   "d3_c08",
+   "bg_party_room"
+  ],
+  [
+   "U1.d5",
+   "d5_c02",
+   "d5_c04",
+   "bg_course_morning"
+  ],
+  [
+   "U1.d5",
+   "d5_c06",
+   "d5_c07",
+   "bg_cafe_table"
+  ],
+  [
+   "U1.d5",
+   "d5_c07",
+   "d5_c08",
+   "bg_cafe_table"
+  ],
+  [
+   "U1.d8",
+   "d8_c03",
+   "d8_c05",
+   "bg_party_room"
+  ],
+  [
+   "U1.d8",
+   "d8_c05",
+   "d8_c06",
+   "bg_party_room"
+  ],
+  [
+   "U1.exam",
+   "u1x_c04",
+   "u1x_c05",
+   "bg_cafe_table"
+  ],
+  [
+   "U2.d1b",
+   "u2d1b_c05",
+   "u2d1b_c03",
+   "new:bg_bus_stop"
+  ],
+  [
+   "U2.d7a_2",
+   "u2d7a_c17",
+   "u2d7a_c12",
+   "new:bg_gym"
+  ],
+  [
+   "U2.d7a_2",
+   "u2d7a_c12",
+   "u2d7b_c07",
+   "new:bg_gym"
+  ],
+  [
+   "U2.d7b",
+   "u2d7b_c15",
+   "u2d7b_c12",
+   "new:bg_gym"
+  ],
+  [
+   "U3.d2a_2",
+   "u3d2a_c14",
+   "u3d2a_c11",
+   "kod:CountryMap"
+  ],
+  [
+   "U3.d3a_2",
+   "u3d3b_c05",
+   "u3d3b_c14",
+   "new:bg_language_club"
+  ],
+  [
+   "U4.d1_2",
+   "u4d1_c17",
+   "u4d1_c13",
+   "new:bg_home_door"
+  ],
+  [
+   "U4.d1_2",
+   "u4d1_c13",
+   "u4d1_c14",
+   "new:bg_home_door"
+  ],
+  [
+   "U4.d6",
+   "u4d6_c03",
+   "u4d6_c05",
+   "bg_party_room"
+  ],
+  [
+   "U4.d6",
+   "u4d6_c05",
+   "u4d6_c16",
+   "bg_party_room"
+  ],
+  [
+   "U4.d6_2",
+   "u4d6_c09",
+   "u4d6_profile",
+   "bg_party_room"
+  ],
+  [
+   "U5.d1_2",
+   "u5d1_c24",
+   "u5d1_c25",
+   "kod:DrawnScene_shelf"
+  ],
+  [
+   "U5.d2",
+   "u5d2_c03",
+   "u5d2_c04",
+   "bg_cafe_table"
+  ],
+  [
+   "U5.d2",
+   "u5d2_c04",
+   "u5d2_c05",
+   "bg_cafe_table"
+  ],
+  [
+   "U5.d2",
+   "u5d2_c05",
+   "u5d2_c08",
+   "bg_cafe_table"
+  ],
+  [
+   "U5.d3",
+   "u5d3_c04",
+   "u5d3_c06",
+   "kod:DrawnScene_room"
+  ],
+  [
+   "U5.d3",
+   "u5d3_c06",
+   "u5d3_c08",
+   "kod:DrawnScene_room"
+  ],
+  [
+   "U5.d3",
+   "u5d3_c08",
+   "u5d3_c09",
+   "kod:DrawnScene_room"
+  ],
+  [
+   "U5.d3",
+   "u5d3_c09",
+   "u5d3_c11",
+   "kod:DrawnScene_room"
+  ],
+  [
+   "U5.d3_2",
+   "u5d3_c21",
+   "u5d3_c25",
+   "kod:DrawnScene_room"
+  ],
+  [
+   "U5.d3_2",
+   "u5d3_c25",
+   "u5d3_c26",
+   "kod:DrawnScene_room"
+  ],
+  [
+   "U5.d3_2",
+   "u5d3_c26",
+   "u5d3_c28",
+   "kod:DrawnScene_room"
+  ],
+  [
+   "U5.d4",
+   "u5d4_c03",
+   "u5d4_c04",
+   "kod:DrawnScene_room"
+  ],
+  [
+   "U5.d4",
+   "u5d4_c04",
+   "u5d4_c06",
+   "kod:DrawnScene_room"
+  ],
+  [
+   "U5.d4_2",
+   "u5d4_c24",
+   "u5d4_c26",
+   "kod:DrawnScene_room"
+  ],
+  [
+   "U5.d5",
+   "u5d5_c06",
+   "u5d5_c08",
+   "kod:DrawnScene_shelf"
+  ],
+  [
+   "U5.d5",
+   "u5d5_c08",
+   "u5d5_c09",
+   "kod:DrawnScene_shelf"
+  ],
+  [
+   "U5.d5_2",
+   "u5d5_c23",
+   "u5d5_c25",
+   "kod:DrawnScene_shelf"
+  ],
+  [
+   "U5.d5_2",
+   "u5d5_c25",
+   "u5d5_c28",
+   "kod:DrawnScene_shelf"
+  ],
+  [
+   "U5.d6",
+   "u5d6_c04",
+   "u5d6_c06",
+   "bg_course_morning"
+  ],
+  [
+   "U5.d6",
+   "u5d6_c06",
+   "u5d6_c08",
+   "bg_course_morning"
+  ],
+  [
+   "U5.d7",
+   "u5d7_c06",
+   "u5d7_c10",
+   "new:map_city"
+  ],
+  [
+   "U5.exam",
+   "u5x_c04",
+   "u5x_c05",
+   "kod:DrawnScene_room"
+  ],
+  [
+   "U5.exam",
+   "u5x_c05",
+   "u5x_c07",
+   "kod:DrawnScene_room"
+  ],
+  [
+   "U6.d1",
+   "u6d1_c04",
+   "u6d1_c06",
+   "bg_kitchen_table"
+  ],
+  [
+   "U6.d1",
+   "u6d1_c06",
+   "u6d1_c09",
+   "bg_kitchen_table"
+  ],
+  [
+   "U6.d2",
+   "u6d2_c03",
+   "u6d2_c07",
+   "bg_kitchen_table"
+  ],
+  [
+   "U6.d2",
+   "u6d2_c07",
+   "u6d2_c08",
+   "bg_kitchen_table"
+  ],
+  [
+   "U6.d3",
+   "u6d3_c03",
+   "u6d3_c05",
+   "new:bg_market"
+  ],
+  [
+   "U6.d5",
+   "u6d5_c05",
+   "u6d5_c07",
+   "bg_cafe_table"
+  ],
+  [
+   "U6.d5",
+   "u6d5_c08",
+   "u6d5_c09",
+   "new:bg_cafe_counter"
+  ],
+  [
+   "U6.d6",
+   "u6d6_c02",
+   "u6d6_c09",
+   "bg_kitchen_table"
+  ],
+  [
+   "U6.d8",
+   "u6d8_c03",
+   "u6d8_c05",
+   "new:bg_cafe_counter"
+  ],
+  [
+   "U6.d8",
+   "u6d8_c05",
+   "u6d8_c10",
+   "new:bg_cafe_counter"
+  ],
+  [
+   "U6.exam",
+   "u6x_c10",
+   "u6x_c15",
+   "new:bg_cafe_counter"
+  ]
+ ],
+ "lessons_bgshare": {
+  "U1.d1": [
+   "bg_cafe_table",
+   1,
+   1
+  ],
+  "U1.d2": [
+   "bg_party_room",
+   1,
+   1
+  ],
+  "U1.d3": [
+   "bg_party_room",
+   2,
+   2
+  ],
+  "U1.d4": [
+   "bg_party_room",
+   1,
+   2
+  ],
+  "U1.d5": [
+   "bg_cafe_table",
+   3,
+   5
+  ],
+  "U1.d6": [
+   "bg_course_morning",
+   1,
+   4
+  ],
+  "U1.d7": [
+   "bg_cafe_table",
+   1,
+   2
+  ],
+  "U1.d8": [
+   "bg_party_room",
+   3,
+   3
+  ],
+  "U1.exam": [
+   "bg_course_morning",
+   2,
+   6
+  ],
+  "U2.d1a": [
+   "new:bg_hotel",
+   2,
+   4
+  ],
+  "U2.d1b": [
+   "new:bg_bus_stop",
+   2,
+   2
+  ],
+  "U2.d2": [
+   "bg_course_morning",
+   1,
+   1
+  ],
+  "U2.d2_2": [
+   "bg_course_morning",
+   1,
+   1
+  ],
+  "U2.d3a": [
+   "new:bg_airport",
+   1,
+   2
+  ],
+  "U2.d3b": [
+   "new:bg_airport",
+   1,
+   1
+  ],
+  "U2.d3c": [
+   "new:bg_cafe_counter",
+   1,
+   1
+  ],
+  "U2.d4": [
+   "—",
+   0,
+   0
+  ],
+  "U2.d4_2": [
+   "bg_course_morning",
+   1,
+   1
+  ],
+  "U2.d5": [
+   "—",
+   0,
+   0
+  ],
+  "U2.d5_2": [
+   "new:bg_office",
+   1,
+   1
+  ],
+  "U2.d6": [
+   "—",
+   0,
+   0
+  ],
+  "U2.d6_2": [
+   "—",
+   0,
+   0
+  ],
+  "U2.d7a": [
+   "new:bg_gym",
+   1,
+   1
+  ],
+  "U2.d7a_2": [
+   "new:bg_gym",
+   3,
+   3
+  ],
+  "U2.d7b": [
+   "new:bg_gym",
+   2,
+   2
+  ],
+  "U2.d8": [
+   "—",
+   0,
+   0
+  ],
+  "U2.exam": [
+   "new:bg_gym",
+   1,
+   1
+  ],
+  "U3.d1": [
+   "new:map_club_wall",
+   1,
+   2
+  ],
+  "U3.d1_2": [
+   "new:map_club_wall",
+   1,
+   1
+  ],
+  "U3.d2a": [
+   "—",
+   0,
+   0
+  ],
+  "U3.d2a_2": [
+   "kod:CountryMap",
+   2,
+   2
+  ],
+  "U3.d2b": [
+   "kod:CountryMap",
+   1,
+   2
+  ],
+  "U3.d3a": [
+   "new:bg_hostel_reception",
+   1,
+   1
+  ],
+  "U3.d3a_2": [
+   "new:bg_language_club",
+   2,
+   2
+  ],
+  "U3.d3b": [
+   "new:bg_language_club",
+   1,
+   1
+  ],
+  "U3.d4": [
+   "kod:CountryMap",
+   1,
+   1
+  ],
+  "U3.d4_2": [
+   "kod:CountryMap",
+   1,
+   2
+  ],
+  "U3.d5a": [
+   "new:bg_train",
+   1,
+   2
+  ],
+  "U3.d5b": [
+   "bg_kitchen_table",
+   1,
+   1
+  ],
+  "U3.d5b_2": [
+   "—",
+   0,
+   0
+  ],
+  "U3.d6": [
+   "new:map_club_wall",
+   1,
+   2
+  ],
+  "U3.d6_2": [
+   "new:map_club_wall",
+   1,
+   2
+  ],
+  "U3.d7": [
+   "—",
+   0,
+   0
+  ],
+  "U3.d7_2": [
+   "new:bg_language_club",
+   1,
+   1
+  ],
+  "U3.d8": [
+   "kod:CountryMap",
+   1,
+   2
+  ],
+  "U3.exam": [
+   "kod:CountryMap",
+   2,
+   5
+  ],
+  "U4.d1": [
+   "new:bg_home_door",
+   1,
+   1
+  ],
+  "U4.d1_2": [
+   "new:bg_home_door",
+   3,
+   4
+  ],
+  "U4.d2a": [
+   "—",
+   0,
+   0
+  ],
+  "U4.d2a_2": [
+   "kod:CountryMap",
+   1,
+   1
+  ],
+  "U4.d2b": [
+   "—",
+   0,
+   0
+  ],
+  "U4.d3": [
+   "bg_kitchen_table",
+   1,
+   1
+  ],
+  "U4.d3_2": [
+   "bg_kitchen_table",
+   1,
+   1
+  ],
+  "U4.d4": [
+   "—",
+   0,
+   0
+  ],
+  "U4.d4_2": [
+   "—",
+   0,
+   0
+  ],
+  "U4.d5": [
+   "—",
+   0,
+   0
+  ],
+  "U4.d5_2": [
+   "—",
+   0,
+   0
+  ],
+  "U4.d6": [
+   "bg_party_room",
+   3,
+   3
+  ],
+  "U4.d6_2": [
+   "bg_party_room",
+   2,
+   2
+  ],
+  "U4.d7": [
+   "—",
+   0,
+   0
+  ],
+  "U4.d7_2": [
+   "—",
+   0,
+   0
+  ],
+  "U4.d8": [
+   "—",
+   0,
+   0
+  ],
+  "U4.exam": [
+   "new:bg_street",
+   1,
+   1
+  ],
+  "U5.d1": [
+   "kod:DrawnScene_table",
+   1,
+   1
+  ],
+  "U5.d1_2": [
+   "kod:DrawnScene_shelf",
+   2,
+   4
+  ],
+  "U5.d2": [
+   "bg_cafe_table",
+   4,
+   4
+  ],
+  "U5.d3": [
+   "kod:DrawnScene_room",
+   5,
+   5
+  ],
+  "U5.d3_2": [
+   "kod:DrawnScene_room",
+   4,
+   4
+  ],
+  "U5.d4": [
+   "kod:DrawnScene_room",
+   3,
+   4
+  ],
+  "U5.d4_2": [
+   "kod:DrawnScene_room",
+   2,
+   2
+  ],
+  "U5.d5": [
+   "kod:DrawnScene_shelf",
+   4,
+   5
+  ],
+  "U5.d5_2": [
+   "kod:DrawnScene_shelf",
+   3,
+   4
+  ],
+  "U5.d6": [
+   "bg_course_morning",
+   4,
+   5
+  ],
+  "U5.d7": [
+   "new:map_city",
+   2,
+   2
+  ],
+  "U5.d8": [
+   "bg_cafe_table",
+   1,
+   4
+  ],
+  "U5.exam": [
+   "kod:DrawnScene_room",
+   3,
+   5
+  ],
+  "U6.d1": [
+   "bg_kitchen_table",
+   3,
+   4
+  ],
+  "U6.d2": [
+   "bg_kitchen_table",
+   3,
+   3
+  ],
+  "U6.d3": [
+   "new:bg_market",
+   2,
+   2
+  ],
+  "U6.d4": [
+   "new:bg_train",
+   1,
+   3
+  ],
+  "U6.d5": [
+   "bg_cafe_table",
+   2,
+   4
+  ],
+  "U6.d6": [
+   "bg_kitchen_table",
+   2,
+   2
+  ],
+  "U6.d7": [
+   "—",
+   0,
+   0
+  ],
+  "U6.d8": [
+   "new:bg_cafe_counter",
+   3,
+   3
+  ],
+  "U6.exam": [
+   "new:bg_cafe_counter",
+   2,
+   3
+  ]
+ },
+ "thr_bg_in_lesson": {
+  "2": 32,
+  "3": 16,
+  "4": 5,
+  "5": 1
+ },
+ "thr_bg_run": {
+  "2": 17,
+  "3": 3,
+  "4": 1
+ },
+ "thr_place_run": {
+  "2": 16,
+  "3": 2,
+  "4": 2,
+  "5": 1
+ },
+ "thr_cam_run": {
+  "4": 7,
+  "5": 2,
+  "6": 0
+ },
+ "sahne_lessons_nobg": [
+  "U4.d2a",
+  "U4.d2b",
+  "U4.d4",
+  "U4.d4_2",
+  "U4.d5",
+  "U4.d7",
+  "U4.d8"
+ ],
+ "lessons_no_sahne": [
+  "U2.d4",
+  "U2.d5",
+  "U2.d6",
+  "U2.d6_2",
+  "U2.d8",
+  "U3.d2a",
+  "U3.d5b_2",
+  "U3.d7",
+  "U4.d5_2",
+  "U4.d7_2",
+  "U6.d7"
+ ],
+ "lesson_sizes": {
+  "U1.d1": 10,
+  "U1.d2": 7,
+  "U1.d3": 10,
+  "U1.d4": 9,
+  "U1.d5": 10,
+  "U1.d6": 10,
+  "U1.d7": 8,
+  "U1.d8": 11,
+  "U1.exam": 14,
+  "U2.d1a": 8,
+  "U2.d1b": 8,
+  "U2.d2": 4,
+  "U2.d2_2": 6,
+  "U2.d3a": 6,
+  "U2.d3b": 6,
+  "U2.d3c": 6,
+  "U2.d4": 4,
+  "U2.d4_2": 7,
+  "U2.d5": 6,
+  "U2.d5_2": 6,
+  "U2.d6": 5,
+  "U2.d6_2": 7,
+  "U2.d7a": 6,
+  "U2.d7a_2": 9,
+  "U2.d7b": 6,
+  "U2.d8": 12,
+  "U2.exam": 15,
+  "U3.d1": 5,
+  "U3.d1_2": 6,
+  "U3.d2a": 6,
+  "U3.d2a_2": 7,
+  "U3.d2b": 8,
+  "U3.d3a": 6,
+  "U3.d3a_2": 8,
+  "U3.d3b": 7,
+  "U3.d4": 5,
+  "U3.d4_2": 6,
+  "U3.d5a": 7,
+  "U3.d5b": 5,
+  "U3.d5b_2": 5,
+  "U3.d6": 5,
+  "U3.d6_2": 5,
+  "U3.d7": 4,
+  "U3.d7_2": 7,
+  "U3.d8": 12,
+  "U3.exam": 13,
+  "U4.d1": 5,
+  "U4.d1_2": 6,
+  "U4.d2a": 6,
+  "U4.d2a_2": 7,
+  "U4.d2b": 7,
+  "U4.d3": 4,
+  "U4.d3_2": 5,
+  "U4.d4": 5,
+  "U4.d4_2": 6,
+  "U4.d5": 5,
+  "U4.d5_2": 6,
+  "U4.d6": 6,
+  "U4.d6_2": 7,
+  "U4.d7": 4,
+  "U4.d7_2": 5,
+  "U4.d8": 12,
+  "U4.exam": 14,
+  "U5.d1": 7,
+  "U5.d1_2": 8,
+  "U5.d2": 8,
+  "U5.d3": 7,
+  "U5.d3_2": 7,
+  "U5.d4": 8,
+  "U5.d4_2": 7,
+  "U5.d5": 7,
+  "U5.d5_2": 8,
+  "U5.d6": 8,
+  "U5.d7": 8,
+  "U5.d8": 11,
+  "U5.exam": 14,
+  "U6.d1": 7,
+  "U6.d2": 6,
+  "U6.d3": 8,
+  "U6.d4": 7,
+  "U6.d5": 9,
+  "U6.d6": 8,
+  "U6.d7": 8,
+  "U6.d8": 11,
+  "U6.exam": 15
+ },
+ "avatar_runs3": [
+  [
+   "U2.d3a",
+   "glasses_talk",
+   "u2d3a_c08",
+   "u2d3a_c12",
+   3
+  ],
+  [
+   "U2.d4_2",
+   "bun_talk",
+   "u2d4_c12",
+   "u2d4_c15",
+   3
+  ],
+  [
+   "U3.d2a",
+   "bun_talk",
+   "u3d2a_c03",
+   "u3d2a_c07",
+   3
+  ],
+  [
+   "U3.d2b",
+   "bun_talk",
+   "u3d2b_c07",
+   "u3d2b_c09",
+   3
+  ],
+  [
+   "U3.d6",
+   "bun_talk",
+   "u3d6_c03",
+   "u3d6_c15",
+   3
+  ],
+  [
+   "U3.d7_2",
+   "glasses_talk",
+   "u3d7_c15",
+   "u3d7_c16",
+   3
+  ],
+  [
+   "U4.d2a_2",
+   "bun_talk",
+   "u4d2b_c03",
+   "u4d2b_c07",
+   3
+  ],
+  [
+   "U4.d6_2",
+   "bun_talk",
+   "u4d6_c10",
+   "u4d6_c11",
+   3
+  ]
+ ],
+ "face_by_unit": {
+  "1": {
+   "lamir": 29,
+   "ilora": 27,
+   "cafeman": 22,
+   "glasses": 21,
+   "tessa": 9,
+   "curly": 9,
+   "bun": 7,
+   "pose": 6
+  },
+  "2": {
+   "glasses": 28,
+   "cafeman": 17,
+   "bun": 17,
+   "tessa": 8,
+   "ilora": 7,
+   "lamir": 7,
+   "curly": 2
+  },
+  "3": {
+   "glasses": 38,
+   "bun": 33,
+   "lamir": 9,
+   "cafeman": 9,
+   "curly": 7,
+   "ilora": 6
+  },
+  "4": {
+   "tessa": 31,
+   "bun": 26,
+   "glasses": 22,
+   "cafeman": 11,
+   "ilora": 9,
+   "lamir": 8,
+   "curly": 5,
+   "grandpa": 1
+  },
+  "5": {
+   "ilora": 51,
+   "tessa": 39,
+   "lamir": 28,
+   "glasses": 10,
+   "pose": 5,
+   "bun": 5,
+   "cafeman": 4,
+   "curly": 1
+  },
+  "6": {
+   "tessa": 26,
+   "ilora": 26,
+   "lamir": 16,
+   "bun": 11,
+   "glasses": 11,
+   "pose": 7,
+   "grandma": 6,
+   "cafeman": 1
+  }
+ },
+ "stranger_faces_tasks": 215
+}
