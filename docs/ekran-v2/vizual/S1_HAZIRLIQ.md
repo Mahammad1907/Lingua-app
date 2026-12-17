@@ -7,6 +7,14 @@ Mənbələr: `YENI_EKRANLAR_KATALOQU_V2.md` (S1 bölməsi ~218, sətir 43 və 11
 
 ---
 
+
+## 0. Sahibin S1 qərarları (17 Dek 2026 — bu bölmə əsasdır, aşağıdakı suallardan üstündür)
+1. **Pilot:** əvvəl `d4_c10`, sonra `u6d4_c08`.
+2. **Situasiya mətni (d4_c10, yeni):** “İlora səndən soruşur. Cavab ver, sonra sualı ona qaytar.”
+3. **Qarşı tərəfin mətni** cavabdan əvvəl gizlənir. Təkrar dinləmə və sürət dəyişmək pulsuzdur (Kömək sayılmır).
+4. **Kanallar** — hər birinin öz görünüşü: telefon zəngi → zəng interfeysi; video zəng → canlı görüntülü danışıq; üz-üzə → real məkan hissi. Ortaq idarəetmə elementləri (mikrofon, Kömək, Yaz, ▶/sürət, Yoxla/Davam et) hər üçündə eynidir. Əvvəl mövcud şəkillərdən istifadə olunur.
+5. **İş sırası:** S1 hazırlığı və maketləri sürüşmə işi ilə paralel; S1 kodu sürüşmə düzəlişlərindən sonra.
+
 ## 1. İndi danışıq tapşırığı necə işləyir
 
 ### Fayllar

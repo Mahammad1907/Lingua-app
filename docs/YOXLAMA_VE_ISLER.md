@@ -632,7 +632,10 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 
 ## 3. Sənin qərarını gözləyənlər
 
-### 🆕 17 Dek (3) — “Müəllim izahı” kartları kiçik ekranda sığmır
+### ✅ 17 Dek (3) — “Müəllim izahı” kartları kiçik ekranda sığmır → cavablandı: **A**
+Sahib (17 Dek): yer çatmadıqda məntiqi hissələrə bölünsün, 1/2, 2/2 göstəricisi olsun, mətn itməsin, XP və irəliləmə dəyişməsin. Qalan 33 ekranın sıx görünüşü (səbəbə görə qruplaşdırılıb, ortaq komponentlərdə), foto kiçik görünən 13 ekran (şəkil vacibdirsə həddən artıq kiçilməsin) də düzəlsin. Alman/rus dillərinin uzun mətnləri nəzərə alınsın — sığdırma cümlələrə və tapşırıq ID-lərinə bağlı olmasın. Hədəf: standart şrift, klaviatura bağlı, 5 ölçüdə 0 məcburi sürüşmə, 0 kəsilmiş mətn, oxunaqlı şəkillər.
+
+(köhnə sual) “Müəllim izahı” kartları kiçik ekranda sığmır
 - 28 kart 360×640-da sığmır (51–442 pt artıq); 5-i 390×844-də, 1-i 430×932-də də sığmır. Uzun qayda mətnidir; mətni gizlətmədən bir ekrana sığmır, indi sürüşür.
 - **Seçim:** (A) uzun izahı iki ekrana bölmək (“Davam et” ilə ikinci hissə) — məzmun eyni qalır, sürüşmə olmur, iş: kartların bölünməsi + yoxlama; (B) yalnız bu oxu kartında sürüşməyə icazə (tapşırıq deyil, oxu kartıdır). Tövsiyə: A — qayda 9-a uyğundur.
 
@@ -640,7 +643,7 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 1. **Həcm (L1 ilk dilimi, ölçülüb WebP q80):** Paket 1–3 gəldi və qəbul olundu (35 şəkil; hamısı tətbiqə çevrilsə 1,64 MB: P1 540 KB, P2 272 KB, P3 830 KB). L1 üçün indi lazım olan: masa pozaları (kafe işçisi, topuzlu qadın, İlora, Lamir) 152 KB + kursun istirahət otağı 73 KB + 4 solğun nüsxə 123 KB + 2 danışan poza (topuzlu qadın, Lamir — masa pozasının üzü, skriptlə; ~75 KB, hazırlananda ölçülür) ≈ **0,42 MB**; köhnə L1 faylları (~68 KB) çıxır → **xalis ~+0,36 MB**. Tətbiqə daxil edilsinmi? (Əvvəlki “HD İlora +13 KB və 57 KB solğun nüsxə” sualını bu əvəz edir.)
 2. **T2 məzmun dəyişikliyi:** 32 tapşırıqda situasiya cavabı verir (`docs/ekran-v2/vizual/audit/T2_SITUASIYA_CAVAB.md`, 10 şübhəli ayrıca). Hamısında şəkil lazımdır; şəkil gəlmədən mətn dəyişməz. Bəzi təkliflər zəifdir (məs. u4d2b_c16: “şəkildəki uşaq” oğul ilə qardaşı ayırmır) — tətbiqdən əvvəl hər biri ayrıca göstəriləcək.
 3. **Ekran oxuyucusu:** tövsiyə — şəklə Azərbaycanca təsvir etiketi (vəziyyəti deyir, ingiliscə cavab sözünü yox); oxunması Kömək sayılmır.
-4. **S1:** pilot `d4_c10` yoxsa `u6d4_c08`; d4_c10-a yeni `situation` yazılsınmı; tərəf-müqabilin mətni cavabdan əvvəl gizlənsinmi; telefon/video kanalı ayrıca fonla, yoxsa eyni ekranın görünüşü (`docs/ekran-v2/vizual/S1_HAZIRLIQ.md` §7).
+4. ✅ **S1 — cavablandı (sahib, 17 Dek):** bax `docs/ekran-v2/vizual/S1_HAZIRLIQ.md` §0 “Sahibin S1 qərarları”.
 
 ### ✅ 17 Dek — Vizual audit, birinci mərhələ: cavablandı (sahib, Codex-in rəyi ilə)
 B + HD, solğun nüsxə (yalnız lazımi neytral pozalar, həcm əvvəl göstərilir); kursun kiçik kafesi olan istirahət otağı; PixelRatio ilə adaptiv böyütmə, ən çox 3 px/pt; paketlər 1, 3, 2 yüksək, 4 ehtiyaca görə, əşya kitabxanası; U1–U4 içəridə, U5–U6 yüklənir (əlavə həcm ayrıca təsdiq); situasiya cavab verməsin (məzmun dəyişikliyi əvvəl göstərilir); yer hekayədə qalır, hər dərsin öz konsepsiyası; Tessa ilk dəfə U4-də, şəkil səsə uyğun; u5d3_c06: “İlora telefonunu axtarır. Tessa cavab verir. Şəklə bax.”; SVG masa yaxşı alınsa şəkil məcburi deyil; əllər Paket 2-yə qədər müvəqqəti.
