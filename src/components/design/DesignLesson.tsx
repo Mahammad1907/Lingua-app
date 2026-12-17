@@ -16,13 +16,14 @@ import { Alert, BackHandler, Keyboard, KeyboardAvoidingView, Platform, Pressable
 import { Text } from '../AppText';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { ChoiceTask, DesignLesson as Lesson, DesignTask, GivePerson, IntroCard, TwoTask, Who } from '../../data/designLessonTypes';
+import { SCENE_SCREENS } from '../../data/designLessonTypes';
 import { useUserStore } from '../../store/userStore';
 import { carryKey, useCarryStore } from '../../store/carryStore';
 import { mixedKey, pickMixed } from '../../utils/mixedPractice';
 import { designLessons, getDesignLesson } from '../../data/designLessons';
 import StonesReview from './StonesReview';
 import { isPass } from '../../utils/examResults';
-import { ART_MID, ART_MIN, ArtFit, ArtReport } from './fit';
+import { ART_GROW_MAX, ART_MID, ART_MIN, ArtFit, ArtReport } from './fit';
 import { useReviewStore } from '../../store/reviewStore';
 import { useVocabularyStore } from '../../store/vocabularyStore';
 import {
@@ -94,6 +95,8 @@ type Result = { kind: 'single'; graded: Graded; /** V2 immediate practice: grade
 const SPEED_FACTOR: Record<number, number> = { 1: 1, .75: .7, .5: .47, 1.25: 1.24 };
 /** Vertical padding of the scroll content (s.content: 6 top + 16 bottom). */
 const CONTENT_PAD = 22;
+/** L1 “Hamısı”: the pause between two people (owner, 17 Dec 2026: 300–500 ms; the middle). */
+const GIVE_ALL_GAP = 400;
 /** One safety room at the bottom: a card fits only if this much space is left under it. */
 const FIT_SAFE = 16;
 /** Most a short Yeni söz / Öyrən card's phrase, icons and key text may grow (never the card's width). */
@@ -272,6 +275,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const [soundError, setSoundError] = useState(false);
   /** V2 L1 “Kimə?”: whose lines were heard to the end, who speaks now, and the last line played (“Yenidən dinlə”). */
   const [giveHeard, setGiveHeard] = useState<string[]>([]); const [giveOn, setGiveOn] = useState('');
+  // L1: the sound playing now is the target's “Thanks!” (it shows in their bubble only while it plays; owner, 17 Dec 2026).
+  const [giveReact, setGiveReact] = useState(false);
   const giveLast = useRef<GivePerson | null>(null);
   const [textShown, setTextShown] = useState(false); const [textVisible, setTextVisible] = useState(false);
   const [technical, setTechnical] = useState(false);
@@ -419,7 +424,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const centred = learning || isTask(current);
   // Söhbəti sırala / tamamla boards shrink in steps (TalkFit: full → medium → light → tight), 4 Dec 2026.
   const talkBoard = Boolean(task && task.type === 'match' && task.mode === 'order');
-  const freshFit = { art: 1, dense: false, talk: 0, big: 1, bigTried: false, wide: false, wideTried: false, scroll: false, pad: 0, done: false };
+  const sceneScreen = Boolean(task && 'screen' in task && task.screen && SCENE_SCREENS.includes(task.screen));
+  const freshFit = { art: 1, grown: false, dense: false, talk: 0, big: 1, bigTried: false, wide: false, wideTried: false, scroll: false, pad: 0, done: false };
   type FitState = typeof freshFit & { card: string };
   const [fitS, setFitS] = useState<FitState>({ card: '', ...freshFit });
   // State of another card (or reset) counts as fresh: a new card never inherits the old sizes.
@@ -483,6 +489,14 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       }
       if (!f.dense) { setF({ dense: true, pad: 0 }); return; }
       setF({ scroll: true, pad: 0, done: true }); return;
+    }
+    // Room left: an interactive V2 scene (L1 table, R1 board) takes it, in one step, up to ART_GROW_MAX — on any tall
+    // screen, not only wide ones (owner, 17 Dec 2026). If the card then does not fit, the steps above shrink it again.
+    if (sceneScreen && !f.grown && !f.dense && !showResult && f.art >= 1) {
+      const full = pics.current.card === cardKey ? Object.values(pics.current.h).reduce((a, b) => a + b, 0) : 0;
+      const want = full > 0 ? Math.floor(((avail - (natural - full * f.art)) / full) * 100) / 100 : 1;
+      const g = Math.min(ART_GROW_MAX, want);
+      if (g > f.art + 0.01) { setF({ art: g, grown: true, pad: 0 }); return; }
     }
     if (learning && !f.bigTried && !f.dense && !showResult) {
       const g = Math.min(BIG_MAX, Math.floor((avail / natural) * 100) / 100);
@@ -550,15 +564,20 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     setAttempt(id);
   }, [attempt, lesson, reviewMode]);
 
-  const stopAudio = useCallback(() => { sequence.current += 1; if (reactTimer.current) clearTimeout(reactTimer.current); setPlaying(false); stopAudioFile(); void Speech.stop(); }, []);
+  // L1 “Hamısı”: any sound that is not the run's own line, and any stop, ends the run (review, 17 Dec 2026) — else the
+  // pill stayed on ■ with nothing playing, or the next person started over the sound the learner chose.
+  const endRun = useRef(() => {}); const runOwn = useRef(false);
+  const stopAudio = useCallback(() => { endRun.current(); sequence.current += 1; if (reactTimer.current) clearTimeout(reactTimer.current); setPlaying(false); stopAudioFile(); void Speech.stop(); }, []);
   useFocusEffect(useCallback(() => () => stopAudio(), [stopAudio]));
 
   /** `voice`: who reads it. Left out, the line's speaker in this task (else the narrator); answer options, answers,
    *  samples and explanations pass 'narrator', so a character's voice never gives an answer away (AGENTS 22). */
-  /** `onEnd`: called when the line was heard to the end, in place of marking the whole recording heard (L1: one person). */
-  const speak = useCallback((value: string, rate = 0.85, listening = false, voice?: VoiceRole, onEnd?: () => void) => {
+  /** `onEnd(true)`: the line was heard to the end, in place of marking the whole recording heard (L1: one person);
+   *  `onEnd(false)`: it stopped or failed before the end (L1 “Hamısı” then stops). A newer sound reports nothing. */
+  const speak = useCallback((value: string, rate = 0.85, listening = false, voice?: VoiceRole, onEnd?: (heard: boolean) => void) => {
     if (auditRef.current) return; // screen check: silent
-    const request = ++sequence.current; setSoundError(false); setGiveOn(''); // L1: no bubble lights for another sound (Opus L1 review)
+    if (!runOwn.current) endRun.current();
+    const request = ++sequence.current; setSoundError(false); setGiveOn(''); setGiveReact(false); // L1: no bubble lights, and no “Thanks!” shows, for another sound (Opus L1 review)
     // A sound started now wins over a reaction still waiting to start (“Thanks!”, the partner's reply): it is cancelled,
     // never cuts the learner's own ▶ (Codex L1 risk 2). The timer's own call runs after it fired, so it is not affected.
     if (reactTimer.current) { clearTimeout(reactTimer.current); reactTimer.current = null; }
@@ -567,7 +586,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     let ended = false;
     // Normal-speed buttons follow the speed pill; buttons that are slow on purpose (“Yavaş”) keep their own rate.
     if (rate >= 0.8) rate = rate * (SPEED_FACTOR[rateRef.current] ?? 1);
-    const failed = () => { if (ended || request !== sequence.current) return; ended = true; setPlaying(false); if (listening) setSoundError(true); };
+    const failed = () => { if (ended || request !== sequence.current) return; ended = true; setPlaying(false); if (listening) setSoundError(true); onEnd?.(false); };
     const watchdog = setTimeout(failed, Math.max(8000, value.length * 200 / rate + 5000));
     // Slow listening: a lower rate alone is barely audible on iOS, so short pauses go between words and letters (15 Nov 2026).
     // Hyphens (letter spellings like M-A-double M-…) get a pause at any speed, so letters are not blurred together.
@@ -581,34 +600,67 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     void Speech.stop().then(() => setAudioModeAsync({ playsInSilentMode: true }).catch(() => {})).then(() => {
       if (request !== sequence.current) { clearTimeout(watchdog); return; }
       setPlaying(true);
-      const done = () => { clearTimeout(watchdog); if (ended) return; ended = true; if (request === sequence.current) { setPlaying(false); if (onEnd) onEnd(); else if (listening) setHeard(true); } };
+      const done = () => { clearTimeout(watchdog); if (ended) return; ended = true; if (request === sequence.current) { setPlaying(false); if (onEnd) onEnd(true); else if (listening) setHeard(true); } };
       if (file !== undefined && playAudioFile(file, rate, done)) return;
       Speech.speak(text, {
         language: 'en-US', rate,
         onDone: done,
-        onStopped: () => { clearTimeout(watchdog); if (ended) return; ended = true; if (request === sequence.current) setPlaying(false); },
+        onStopped: () => { clearTimeout(watchdog); if (ended) return; ended = true; if (request === sequence.current) { setPlaying(false); onEnd?.(false); } },
         onError: () => { clearTimeout(watchdog); failed(); },
       });
     }).catch(() => { clearTimeout(watchdog); failed(); });
   }, []);
 
   /** L1: one person's line in their own voice (AGENTS 22); heard to the end → ✓ on their bubble. */
-  const playGive = (p: GivePerson) => {
+  const playGive = (p: GivePerson, then?: (heard: boolean) => void) => {
     // A person Kömək turned off is never heard again, by any way in (bubble, speed, “Yenidən dinlə”; Codex L1 risk 3).
     // The last one heard may be turned off later: forget them, so the speed pill stays quiet and “Yenidən dinlə” starts
     // with the first person still on (review, 17 Dec 2026).
-    if (task?.type === 'choice' && narrowed && !(fewerOptions(task) ?? task.options).includes(p.label)) { if (giveLast.current === p) giveLast.current = null; return; }
+    if (task?.type === 'choice' && narrowed && !(fewerOptions(task) ?? task.options).includes(p.label)) { if (giveLast.current === p) giveLast.current = null; then?.(true); return; }
     giveLast.current = p;
-    speak(p.line, 0.85, true, p.voice, () => setGiveHeard(h => h.includes(p.label) ? h : [...h, p.label]));
+    speak(p.line, 0.85, true, p.voice, ok => { if (ok) setGiveHeard(h => h.includes(p.label) ? h : [...h, p.label]); then?.(ok); });
     setGiveOn(p.label); // after the call above, which clears it: only a person's own line lights their bubble
   };
+  // L1 “Hamısı” (owner, 17 Dec 2026, Codex rules): every person still on, left to right, a short pause between; the one
+  // speaking lights up; ✓ only for a line heard to the end (playGive); tapping one bubble, ■, a new card, the check or
+  // Kömək ends it; the speed pill restarts the current person at the new speed and goes on. Not a Kömək step.
+  // The run belongs to one state of the board: a new card, the check, practice or Kömək's narrowing ends it.
+  const allScope = `${cardKey}|${result ? result.kind : ''}|${narrowed}|${practice.stage ?? ''}`;
+  const [allKey, setAllKey] = useState('');
+  const giveAll = allKey === allScope;
+  const setGiveAll = (on: boolean) => setAllKey(on ? allScope : '');
+  const allRun = useRef(0); const allAt = useRef(0); const allGap = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cutAll = () => { allRun.current += 1; if (allGap.current) { clearTimeout(allGap.current); allGap.current = null; } };
+  const endAll = () => { cutAll(); setGiveAll(false); };
+  const allStep = useRef<(run: number, i: number) => void>(() => {});
+  // The step reads this render's people and narrowing; the pause timer calls the newest one through the ref.
+  const stepAll = (run: number, i: number) => {
+    if (run !== allRun.current || !give) return;
+    if (i >= give.people.length) { setGiveAll(false); return; }
+    allAt.current = i;
+    // A person Kömək turned off is skipped at once (no pause for them).
+    if (task?.type === 'choice' && narrowed && !(fewerOptions(task) ?? task.options).includes(give.people[i].label)) { stepAll(run, i + 1); return; }
+    runOwn.current = true;
+    playGive(give.people[i], ok => {
+      if (run !== allRun.current) return;
+      if (!ok) { endAll(); return; }
+      allGap.current = setTimeout(() => { allGap.current = null; allStep.current(run, i + 1); }, GIVE_ALL_GAP);
+    });
+    runOwn.current = false;
+  };
+  useEffect(() => { allStep.current = stepAll; endRun.current = endAll; });
+  const playAll = () => { if (giveAll) { endAll(); stopAudio(); return; } endAll(); const run = allRun.current; setGiveAll(true); stepAll(run, 0); };
+  // A new card, the check, practice or Kömək's narrowing ends the run (the board is gone or changed).
+  useEffect(() => { cutAll(); }, [allScope]);
+
   // L1 right answer: the one who got the item says “Thanks!” in their own voice (mockup L1_07); cancelled with the card.
   const giveRight = Boolean(give && result?.kind === 'single' && result.graded.status === 'correct');
   useEffect(() => {
     if (!giveRight || !give || task?.type !== 'choice') return;
     const to = give.people.find(p => p.label === task.answer);
     if (reactTimer.current) clearTimeout(reactTimer.current);
-    reactTimer.current = setTimeout(() => { speak(give.thanks, 0.85, false, to?.voice); if (to) setGiveOn(to.label); }, 350);
+    // No onEnd: “Thanks!” is not a heard line, so it never adds a ✓ (owner, 17 Dec 2026).
+    reactTimer.current = setTimeout(() => { speak(give.thanks, 0.85, false, to?.voice); if (to) { setGiveOn(to.label); setGiveReact(true); } }, 350);
   }, [giveRight]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // “Sözü tamamla”: after the answer the full sentence is read piece by piece and each piece lights up green
@@ -657,7 +709,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     setChoice(''); setText(''); setTwo({}); setTwoSent({}); setTwoEdit(0); setChatPosted(false); setPicked([]); setEmoji(''); setPairs({}); setActiveRow('');
     setLiveTurn(0); setLivePick(''); setLiveDone([]); setLiveWrong(null); setLiveHadWrong(false);
     setResult(null); setNotice(''); setCollapsed(false); setHintUsed(false); setVoiceRetry(false); setVoiceRetried(false); setTyping(false); setHeld([]); setWHeld([]); setWJoined(''); setSaid(''); setReaction(''); if (reactTimer.current) clearTimeout(reactTimer.current);
-    setHeard(false); setSoundError(false); setTextShown(false); setTextVisible(false); setTechnical(false); setGiveHeard([]); setGiveOn(''); giveLast.current = null;
+    setHeard(false); setSoundError(false); setTextShown(false); setTextVisible(false); setTechnical(false); setGiveHeard([]); setGiveOn(''); setGiveReact(false); giveLast.current = null;
     setHelpOpen(false); setHintOpen(false); setExplainOpen(false); setSampleShown(false); setFirstShown(false); setNarrowed(false); setGloss(''); setPeeked(false);
     setPlaceShown(false); setMeaningShown(false); practice.reset();
   };
@@ -1360,10 +1412,12 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {task.type === 'profile' ? <ProfileCard task={task} values={pairs} marks={single?.rows} notes={single?.notes} disabled={Boolean(result && result.kind !== 'unverified')}
         onSay={o => { if (sayOption(o)) sayN(o); }} onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'choice' && task.give ? <GiveBoard task={{ ...task, give: task.give }} choice={choice} shown={(narrowed && fewerOptions(task)) || task.options}
-        heard={giveHeard} speaking={playing ? giveOn : ''} onPlay={playGive} rate={rate}
-        onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; if (giveLast.current) playGive(giveLast.current); }}
+        heard={giveHeard} speaking={playing ? giveOn : ''} onPlay={p => { endAll(); playGive(p); }} rate={rate}
+        all={giveAll} onAll={playAll}
+        onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; if (giveAll) { endAll(); const run = allRun.current; setGiveAll(true); stepAll(run, allAt.current); } else if (giveLast.current) playGive(giveLast.current); }}
         // The lines open after a checked answer — not after a first wrong that leads to practice (L1_08) — or with “Mətni göstər”.
-        revealed={textShown || Boolean(result && result.kind !== 'unverified' && !hidePlaces)} reaction={giveRight ? task.give.thanks : undefined}
+        revealed={textShown || Boolean(result && result.kind !== 'unverified' && !hidePlaces)} // “Thanks!” stands in the target's own bubble exactly while its sound plays (any speed), then their line comes back.
+        reaction={giveRight && giveReact && playing && giveOn === task.answer ? task.give.thanks : undefined}
         // The right one is marked after a practice miss, and after a wrong answer where no practice comes (retry round, review).
         rightMark={practiceShown || (single?.status === 'wrong' && !hidePlaces) ? task.answer : undefined} disabled={Boolean(result && result.kind !== 'unverified')}
         onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
@@ -1572,7 +1626,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       const id = task.helpPlace; const note = task.answers[id];
       setPlaceShown(true); setPairs(p => ({ ...Object.fromEntries(Object.entries(p).filter(([k, v]) => k !== id && v !== note)), [id]: note }));
     }
-    else if (st === 'options') { setNarrowed(true); if (task?.type === 'choice' && choice && !fewerOptions(task)?.includes(choice)) setChoice(''); } // no hidden pick
+    // L1: the person Kömək turns off stops at once if speaking now, so their line never earns a ✓ (review, 17 Dec 2026).
+    else if (st === 'options') { setNarrowed(true); if (task?.type === 'choice' && task.give && giveOn && !fewerOptions(task)?.includes(giveOn)) stopAudio(); if (task?.type === 'choice' && choice && !fewerOptions(task)?.includes(choice)) setChoice(''); } // no hidden pick
     (attempt && useUserStore.getState().useHelp(attempt));
   };
   const firstWord = task && (task.type === 'write' || task.type === 'voice') && firstShown ? firstWordOf(task) : undefined;

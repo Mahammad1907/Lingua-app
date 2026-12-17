@@ -111,7 +111,7 @@ const SPEAKER_CALLS = [
   "speak(t.replace(/…/g, ''), 0.85, false, listeningTask && t === audio ? undefined : 'narrator')", // the same in the practice-right panel (17 Dec 2026)
   'speak(t, 0.85, false, roleOfWho(who, genderContext(task)))', // sayAs: live chat “Sorry?” in the voice of the turn's partner
   // V2 L1 “Kimə?”: each person's line, and the target's “Thanks!”, in the voice the data names (give.people[].voice).
-  'speak(p.line, 0.85, true, p.voice, () => setGiveHeard(h => h.includes(p.label) ? h : [...h, p.label]))',
+  'speak(p.line, 0.85, true, p.voice, ok => { if (ok) setGiveHeard(h => h.includes(p.label) ? h : [...h, p.label]); then?.(ok); })',
   'speak(give.thanks, 0.85, false, to?.voice)',
 ].sort();
 const SAY_USES = ['say(task.callReact!.text) in <SoundButton>', 'say(l.text) in <SayBubble>', '<LiveChat onSay={say}>', '<MatchBoard onSay={say}>',

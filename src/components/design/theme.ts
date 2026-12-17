@@ -50,6 +50,9 @@ export const scene = {
   light: '#FFF4CD',
   /** L1 mockup (.per.right, .held .ring, .ltray.empty .plate): the right person's fill, the given item's ring, the empty plate. */
   rightFill: 'rgba(255,237,213,0.45)', ring: 'rgba(255,255,255,0.95)', plateEmpty: 'rgba(255,255,255,0.45)', plateEmptyLine: 'rgba(91,33,182,0.5)',
+  /** A person Kömək turned off (owner, 17 Dec 2026): the picture's own shape in the wall colour laid over it at this
+   *  strength — faded colours, not see-through. */
+  offOpacity: 0.62,
 } as const;
 
 export const shadow = { shadowColor: d.shadow, shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 2 } as const;

@@ -15,13 +15,13 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../../AppText'; // system font size capped (MAX_FONT_SCALE): the lines must fit their columns
 import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg';
 import type { ChoiceTask, GivePerson } from '../../../data/designLessonTypes';
-import type { GiveArt, GIVE_TALK_ART } from '../../../data/screens/giveArt';
+import { GIVE_TALK_SHIFT, type GiveArt, type GIVE_TALK_ART } from '../../../data/screens/giveArt';
 import { resolveNames } from '../../../config/characters';
 import { ART_MIN, useArtFit, useArtLayout } from '../fit';
 import GlowLine from '../GlowLine';
 import Icon from '../Icons';
-import { SpeedPill } from '../parts';
-import { SoundButton } from '../TaskScreens';
+import { SpeedPill, tapHaptic } from '../parts';
+import { SoundButton, SoundIcon } from '../TaskScreens';
 import { d, font, scene } from '../theme';
 
 const ART = {
@@ -41,8 +41,10 @@ const TALK_POSE: Record<(typeof GIVE_TALK_ART)[number], number> = {
   lamir: require('../../../../assets/screens/l1/lamir_talk.webp'),
 };
 const TALK: Partial<Record<GiveArt, number>> = TALK_POSE;
-/** Height / width of each picture (measured from the files). */
-const RATIO: Record<string, number> = { cafeman: 423 / 243, bun: 416 / 232, bunTalk: 413 / 256, ilora: 419 / 241, lamir: 398 / 327, lamirTalk: 398 / 368 };
+/** Width × height of each picture in pixels (from the files). */
+const SIZE: Record<string, [number, number]> = { cafeman: [243, 423], bun: [232, 416], bunTalk: [256, 413], ilora: [241, 419], lamir: [327, 398], lamirTalk: [368, 398] };
+const RATIO = (k: string) => SIZE[k][1] / SIZE[k][0];
+const SHIFT: Partial<Record<GiveArt, number>> = GIVE_TALK_SHIFT;
 const ITEM_RATIO = { tea: 320 / 276, water: 298 / 320 };
 
 /** Mockup: the columns' widths (1.08 / .92 / 1) and how far each sits back (0 / 30 / 14 px: near-left, far-middle, mid-right). */
@@ -53,10 +55,13 @@ const SCENE_H = 314;
 const MIN_H = 236;
 const BUBBLE = 48;
 const DOCK = 80; // the plate row under the table (mockup .crowd bottom 80, .dock 62 + 8 + gap)
+/** The stop label (owner, 17 Dec 2026: “Dayandır”, else “Dayan”). Measured 17 Dec: “■ Dayandır” makes the pill 102 pt, and on a
+ *  360 pt phone only 86 pt lie between the plate and the scene's edge — so “Dayan”. */
+const ALL_STOP = 'Dayan';
 
 export type GiveMark = 'right'; // practice miss (L1_10): the right person outlined, the item flies to them
 
-export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay, rate, onRate, revealed, reaction, rightMark, disabled }: {
+export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay, all, onAll, rate, onRate, revealed, reaction, rightMark, disabled }: {
   task: ChoiceTask & { give: NonNullable<ChoiceTask['give']> };
   /** The label of the person who has the item ('' = it is on the plate). */ choice: string;
   onPick: (label: string) => void;
@@ -64,8 +69,9 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
   /** Labels whose line was heard to the end (✓ on the bubble). */ heard: string[];
   /** The label whose line is playing now. */ speaking: string;
   onPlay: (p: GivePerson) => void; rate: number; onRate: () => void;
+  /** “Hamısı” runs now (■ Dayan stops it). */ all: boolean; onAll: () => void;
   /** The lines are open (after the check, or Kömək's “Mətni göstər”). */ revealed: boolean;
-  /** After a right answer: the target's reaction bubble (“Thanks!”) and talk pose. */ reaction?: string;
+  /** After a right answer, while its sound plays: the target says this in their own bubble (talk pose). */ reaction?: string;
   /** Practice miss: this label is outlined as the right one. */ rightMark?: string;
   disabled: boolean;
 }) {
@@ -98,22 +104,34 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
         const off = !shown.includes(p.label);
         const has = choice === p.label;
         const talk = Boolean(reaction && p.label === task.answer && TALK[p.art]);
-        const ratio = talk ? RATIO[`${p.art}Talk`] : RATIO[p.art];
+        // The person's box is always the neutral pose's: the talk pose is drawn at the same pixel scale, bottoms together,
+        // its head moved back onto the neutral head (measured GIVE_TALK_SHIFT) — no jump, no resize (owner, 17 Dec 2026).
+        const ratio = RATIO(p.art);
         const area = crowdH - BACK[i] - BUBBLE - 10;
-        const figH = Math.max(0, Math.min(area, colW * ratio));
+        // Never larger than at art 1 (owner, 17 Dec 2026: no stretching, no loss of quality): the poses are ~420 px tall
+        // and at art 1 already near the phone's own pixels (2.5–3 px/pt). A grown scene gives the room to the wall above;
+        // the people grow once HD poses come (docs/YOXLAMA_VE_ISLER.md “Müvəqqəti həllər”).
+        const atOne = SCENE_H - 8 - (done ? 6 : DOCK) - BACK[i] - BUBBLE - 10;
+        const figH = Math.max(0, Math.min(area, colW * ratio, atOne));
+        const px = figH / SIZE[p.art][1];
+        const talkSize = SIZE[`${p.art}Talk`];
+        const talkBox = talk && talkSize ? { width: talkSize[0] * px, height: talkSize[1] * px, left: (figH / ratio - talkSize[0] * px) / 2 - (SHIFT[p.art] ?? 0) * px } : null;
         const on = speaking === p.label;
         const name = resolveNames(p.label);
-        return <View key={p.label} style={[b.col, { flex: COLS[i], paddingTop: BACK[i] }, off && { opacity: .38 }]}>
+        return <View key={p.label} style={[b.col, { flex: COLS[i], paddingTop: BACK[i] }]}>
           {revealed
             ? <Pressable accessibilityRole="button" accessibilityLabel={`${name}: ${p.line}. Yenidən dinlə`} disabled={off} accessibilityState={{ disabled: off }}
-                onPress={() => { if (!off) onPlay(p); }} style={[b.bubble, b.bubbleText, on && b.bubbleOn]}>
-                <Text style={[b.line, on && { color: d.surface }]}>{p.line}</Text>
+                onPress={() => { if (!off) onPlay(p); }} style={[b.bubble, b.bubbleText, on && b.bubbleOn, off && { opacity: 1 - scene.offOpacity }]}>
+                {/* “Thanks!” stands over the line, which keeps its room (invisible): the bubble never changes size. */}
+                <Text style={[b.line, on && { color: d.surface }, reaction && p.label === task.answer && { opacity: 0 }]}>{p.line}</Text>
+                {reaction && p.label === task.answer ? <View pointerEvents="none" style={b.reactIn}><Text style={[b.line, on && { color: d.surface }]}>{reaction}</Text></View> : null}
                 {heard.includes(p.label) ? <Tick /> : null}
                 <View style={[b.tail, on && b.tailOn]} />
               </Pressable>
+            // A person Kömək turned off has no sound bubble at all (owner, 17 Dec 2026); its room stays, so nothing moves.
+            : off ? <View style={{ height: BUBBLE, alignSelf: 'stretch' }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
             : <View style={[b.bubble, on && b.bubbleOn]}>
-                {/* A person Kömək turned off is not heard (no button, so a screen reader offers nothing dead). */}
-                {off ? <View style={{ width: 36, height: 36 }} /> : <SoundButton size={36} label={`${name} — dinlə`} onPress={() => onPlay(p)} />}
+                <SoundButton size={36} label={`${name} — dinlə`} onPress={() => onPlay(p)} />
                 <View style={{ flex: 1, minWidth: 0 }}><GlowLine active={on} rate={rate} height={28} /></View>
                 {heard.includes(p.label) ? <Tick /> : null}
                 <View style={[b.tail, on && b.tailOn]} />
@@ -126,19 +144,22 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
               <Stop offset="0" stopColor={scene.light} stopOpacity={0.95} /><Stop offset="1" stopColor={scene.light} stopOpacity={0} /></RadialGradient></Defs>
               <Ellipse cx="50%" cy="50%" rx="50%" ry="50%" fill={`url(#l${i})`} /></Svg></View> : null}
             <View style={{ height: figH, width: figH / ratio }}>
-              <Image source={talk ? TALK[p.art] : ART[p.art]} style={StyleSheet.absoluteFill} contentFit="contain" />
+              {talkBox ? <Image source={TALK[p.art]} style={[b.talk, talkBox]} contentFit="contain" />
+                : <Image source={ART[p.art]} style={StyleSheet.absoluteFill} contentFit="contain" />}
+              {/* Turned off (owner, 17 Dec 2026): faded colours, not see-through — the same picture as a flat tint laid over it. */}
+              {off ? <Image source={ART[p.art]} style={[StyleSheet.absoluteFill, { opacity: scene.offOpacity }]} contentFit="contain" tintColor={scene.wall} /> : null}
             </View>
             {has ? <View pointerEvents="none" style={[b.held, { width: itemW, height: itemH }]}>
               <View style={b.ring} />
               <Image source={ART[item]} style={StyleSheet.absoluteFill} contentFit="contain" accessibilityLabel={item === 'tea' ? 'Çay fincanı' : 'Su stəkanı'} />
             </View> : null}
-            {reaction && p.label === task.answer ? <View style={b.react}><Text style={b.reactText}>{reaction}</Text></View> : null}
           </Pressable>
         </View>;
       })}
     </View>
     {done ? null : <View style={b.dock}>
-      <SpeedPill rate={rate} onRate={onRate} />
+      {/* Both sides share the room equally, so the plate stays in the middle whatever the pills' widths. */}
+      <View style={[b.side, { alignItems: 'flex-start' }]}><SpeedPill rate={rate} onRate={onRate} /></View>
       {/* The learner's plate: the item waits here; empty (dashed) once it is given. */}
       <Pressable accessibilityRole="button" accessibilityLabel={choice ? (item === 'tea' ? 'Çayı boşqaba qaytar' : 'Suyu boşqaba qaytar') : item === 'tea' ? 'Çay fincanı boşqabdadır' : 'Su stəkanı boşqabdadır'}
         accessibilityState={{ disabled: disabled || !choice }} disabled={disabled || !choice} onPress={() => onPick('')} style={b.tray}>
@@ -150,11 +171,22 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
         {choice ? null : <View style={[b.cup, { width: 46, height: Math.round(46 * ITEM_RATIO[item]) }]}>
           <Image source={ART[item]} style={StyleSheet.absoluteFill} contentFit="contain" /></View>}
       </Pressable>
-      {/* Same width as the speed pill on the other side, so the plate stays in the middle (no “Hamısı” button yet:
-          a new element waiting for the owner, L1_plan audit 84). */}
-      <View style={{ width: 58 }} />
+      <View style={b.side}><AllPill all={all} onAll={onAll} /></View>
     </View>}
   </View>;
+}
+
+/** “▶ Hamısı” / “■ Dayan” (owner, 17 Dec 2026): the speed pill's size and colours; both labels are laid out in the
+ *  same box (one invisible), so the pill never changes size when it switches. */
+function AllPill({ all, onAll }: { all: boolean; onAll: () => void }) {
+  const label = (stop: boolean, hidden: boolean) => <View style={[b.allRow, hidden && b.allHidden]}>
+    {stop ? <Icon name="stop" size={14} color={d.surface} stroke={2.4} /> : <SoundIcon size={14} color={d.purple} />}
+    <Text style={[b.allText, stop && { color: d.surface }]}>{stop ? ALL_STOP : 'Hamısı'}</Text>
+  </View>;
+  return <Pressable accessibilityRole="button" accessibilityLabel={all ? 'Dinləməni dayandır' : 'Hamısını dinlə'} onPress={() => { tapHaptic(); onAll(); }} hitSlop={6}
+    style={({ pressed }) => [b.allPill, all && { backgroundColor: d.purple }, pressed && { opacity: .8 }]}>
+    {label(all, false)}{label(!all, true)}
+  </Pressable>;
 }
 
 function Tick() {
@@ -165,7 +197,9 @@ const b = StyleSheet.create({
   scene: { borderRadius: 24, overflow: 'hidden', backgroundColor: scene.wall },
   table: { position: 'absolute', left: -8, right: -8, height: 100, transform: [{ translateY: 50 }] },
   crowd: { position: 'absolute', left: 6, right: 6, top: 8, flexDirection: 'row', gap: 4 },
-  col: { alignItems: 'center', minHeight: 0 },
+  // Bottom-up: the bubble stands right over the head. When a grown scene is taller than the pictures can use (their
+  // column is too narrow), the free room is the wall above the bubbles, never a gap between bubble and head.
+  col: { alignItems: 'center', minHeight: 0, justifyContent: 'flex-end' },
   bubble: { height: BUBBLE, minWidth: 92, maxWidth: '100%', alignSelf: 'stretch', borderRadius: 24, backgroundColor: d.surface, flexDirection: 'row', alignItems: 'center', gap: 6,
     paddingLeft: 6, paddingRight: 10, shadowColor: d.shadow, shadowOpacity: .18, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
   bubbleOn: { backgroundColor: d.purple },
@@ -175,14 +209,18 @@ const b = StyleSheet.create({
     borderLeftColor: 'transparent', borderRightColor: 'transparent', borderTopColor: d.surface },
   tailOn: { borderTopColor: d.purple },
   tick: { position: 'absolute', top: -5, right: -5, width: 20, height: 20, borderRadius: 10, backgroundColor: d.purpleSoft, borderWidth: 2, borderColor: d.surface, alignItems: 'center', justifyContent: 'center' },
-  person: { flex: 1, alignSelf: 'stretch', marginTop: 10, borderRadius: 18, alignItems: 'center', justifyContent: 'flex-end' },
+  person: { alignSelf: 'stretch', marginTop: 10, borderRadius: 18, alignItems: 'center', justifyContent: 'flex-end' },
   right: { borderWidth: 3, borderStyle: 'dashed', borderColor: d.actionLight, backgroundColor: scene.rightFill },
   glow: { position: 'absolute', left: 0, right: 0, top: 0, height: '72%' },
   held: { position: 'absolute', bottom: 8, alignSelf: 'center' },
   ring: { position: 'absolute', left: -8, right: -8, bottom: -5, height: 16, borderRadius: 999, borderWidth: 2, borderColor: scene.ring },
-  react: { position: 'absolute', top: 4, right: 0, backgroundColor: d.surface, borderRadius: 14, borderBottomRightRadius: 4, paddingVertical: 3, paddingHorizontal: 8,
-    shadowColor: d.ink, shadowOpacity: .18, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
-  reactText: { color: d.ink, fontSize: 15, lineHeight: 20, ...font.extrabold },
+  reactIn: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
+  talk: { position: 'absolute', bottom: 0 },
+  side: { flex: 1, alignItems: 'flex-end' },
+  allPill: { minHeight: 40, paddingHorizontal: 8, borderRadius: 999, backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center' },
+  allRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  allHidden: { height: 0, opacity: 0, overflow: 'hidden' },
+  allText: { color: d.purple, fontSize: 15, ...font.extrabold },
   dock: { position: 'absolute', left: 10, right: 10, bottom: 8, height: 62, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   tray: { width: 128, height: 62 },
   plate: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 30, borderRadius: 999, overflow: 'hidden' },
