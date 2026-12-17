@@ -1140,9 +1140,11 @@ function WordParts({ parts, onPlay, thNote, dense }: { parts: { word: string; az
     {note ? <Text style={s.partNote}><Text style={{ color: d.purple, ...font.extrabold }}>th</Text>{note.slice(2)}</Text> : null}
   </View>;
 }
+/** The row is shared so that each meaning takes about this many lines (a word's own width is the least a segment gets). */
+const SEG_MEANING_LINES = 2;
 function Segments({ items, active, onPick, dense }: { items: { word: string; az: string; fresh?: boolean }[]; active: number; onPick: (k: number) => void; dense?: boolean }) {
-  // A segment is at least as wide as its word on one line (measured: invisible one-line copies), the rest of the row is
-  // shared; when the words do not fit in one row the segments wrap. Meanings wrap freely. Nothing is shrunk or cut
+  // A segment is at least as wide as its word on one line (measured: invisible one-line copies), the row is
+  // shared by max(word, meaning ÷ SEG_MEANING_LINES), so a long meaning gets the room; when the words do not fit in one row the segments wrap. Meanings wrap freely. Nothing is shrunk or cut
   // (owner, 17 Dec 2026: no cut text, and longer languages later — “understand”, “umbrella” were cut in a quarter row).
   const [need, setNeed] = useState<Record<string, number>>({});
   const [box, setBox] = useState<Record<number, { x: number; y: number; w: number; h: number }>>({});
@@ -1162,12 +1164,14 @@ function Segments({ items, active, onPick, dense }: { items: { word: string; az:
     <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={s.tvMeasure}>
       {items.map(p => <View key={p.word} style={{ flexDirection: 'row' }}><Text style={s.segWord} onLayout={e => {
         const w = e.nativeEvent.layout.width; setNeed(m => (Math.abs((m[p.word] ?? -1) - w) < .5 ? m : { ...m, [p.word]: w }));
-      }}>{p.word}</Text></View>)}
+      }}>{p.word}</Text><Text style={s.segAz} onLayout={e => {
+        const w = e.nativeEvent.layout.width, k = `az:${p.word}`; setNeed(m => (Math.abs((m[k] ?? -1) - w) < .5 ? m : { ...m, [k]: w }));
+      }}>{p.az}</Text></View>)}
     </View>
     {b ? <Reanimated.View pointerEvents="none" style={[s.segPill, pill]} /> : null}
     {items.map((p, k) => <Pressable key={p.word} accessibilityRole="tab" accessibilityState={{ selected: k === active }} accessibilityLabel={`${p.word}, ${p.az}. Dinlə`} onPress={() => onPick(k)}
       onLayout={e => { const { x, y, width, height } = e.nativeEvent.layout; setBox(m => ({ ...m, [k]: { x, y, w: width, h: height } })); }}
-      style={[s.seg, need[p.word] != null && { flexBasis: Math.ceil(need[p.word]) + 2 * pad }, dense && { paddingVertical: 3 }]}>
+      style={[s.seg, need[p.word] != null && need[`az:${p.word}`] != null && { minWidth: Math.ceil(need[p.word]) + 2 * pad, flexGrow: Math.max(need[p.word], need[`az:${p.word}`] / SEG_MEANING_LINES) }, dense && { paddingVertical: 3 }]}>
       <Text style={[s.segWord, p.fresh && { color: d.purple }]}>{p.word}</Text>
       <Text style={s.segAz}>{p.az}</Text>
     </Pressable>)}

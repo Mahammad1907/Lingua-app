@@ -191,7 +191,7 @@ Məqsəd (sahib): standart şrift, klaviatura bağlı, 360×640 daxil 5 ölçüd
 
 - **Yoxlama:** `src/app/audit.tsx` `cutTexts()` dərs ekranındakı hər mətni yoxlayır (“…” ilə kəsilən və ya sətir limiti ilə gizlənən); `scripts/audit-fit.cjs` “kəsik mətn: …” yazır. İlk ölçmə: 171 ekran (360×640).
 - **Forma kartları (Müəllim izahı, `FormPairs`):** sıranın eni və hər formanın bir sətirlik eni ölçülür; əvvəl hamısı bir sırada, sığmasa 2 sütun, o da sığmasa 1 sütun. Tək sütunda ▶ mətnin yanında durur (kart ~40 pt alçaq). Mətn tam ölçüdədir, kiçilmir, kəsilmir.
-- **Söz-söz (Segments):** hər seqment ən azı öz sözünün enində (ölçülür), qalan yer bölünür; sığmayanda ikinci sıraya keçir; məna sətri limitsizdir. Ağ “pill” seqmentin ölçülmüş yerinə gedir.
+- **Söz-söz (Segments):** hər seqment ən azı öz sözünün enində (ölçülür); sıra max(söz, məna ÷ 2) payı ilə bölünür (uzun məna çox yer alır); sığmayanda ikinci sıraya keçir; məna sətri limitsizdir. Ağ “pill” seqmentin ölçülmüş yerinə gedir.
 - **Səs kartı:** “ad · 0:07” bir sətrə sığırsa uzunluq adın yanında (boz), növ ikinci sətirdə; sığmırsa uzunluq növün yanına keçir. Heç bir sətir “…” olmur, iki sətrə keçə bilər; “· 0:07” bir yerdə qalır.
 - **“Nümunə:”** sətri və **“Kim nə dedi?”** yerindəki söz iki sətrə keçə bilər.
 
