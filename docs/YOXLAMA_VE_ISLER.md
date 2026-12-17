@@ -2,7 +2,7 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **17 dekabr 2026 (S3 “Mini dialoq” d4_c12; əvvəl: S1 d4_c10, u6d4_c08)**.
+Son yenilənmə: **17 dekabr 2026 (S3 “Mini dialoq” d4_c12 + yoxlayıcı düzəlişləri; S1 2-ci variant şəkli; əvvəl: S1 d4_c10, u6d4_c08)**.
 
 > **⚠ İKİ SÖHBƏT EYNİ VAXTDA İŞLƏYİR (15 Dek 2026, sahib)**
 > - **Səs söhbəti** (Claude, branch `claude/gifted-thompson-fr83ar`) bu işləri görür. Sahib dedi: “əvvəl kod düzəlişi et, sonra səsləri yaz”.

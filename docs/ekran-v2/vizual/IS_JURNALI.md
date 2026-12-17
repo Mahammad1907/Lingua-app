@@ -44,6 +44,8 @@ Qısa: nə edildi, harada, nə qaldı. Yeni sətir yuxarıya yazılır. Hər yaz
   - S1 “Danış”: d4_c10 (`9adbe608`), u6d4_c08 (`faf6063b`);
   - S3 “Mini dialoq” d4_c12 (`7494b9e6` + yoxlayıcı düzəlişləri): səhnə, növbə paneli, bir nəticə (T10), məşq təkrarı; 5 ölçüdə sürüşmə 0;
   - Opus yoxlayıcı 2 əsas səhv tapdı (məşq təkrarında “İndi danışa bilmirəm” səhvi silirdi; “Davam et” 2-ci növbəni keçirirdi) — düzəldi, test əlavə olundu;
+  - yoxlayıcının 2-ci baxışı daha 2 səhv tapdı: bağlanış sətri çalarkən köhnə balonun ▶-i söhbəti dondururdu; qızın ağzı diktorun nümunəsində və öyrənənin öz səsində də tərpənirdi. Hər ikisi düzəldi;
+  - GitHub-un ölçü yoxlaması (360×640) `faf6063b`-dən bəri qırmızı idi: u6d4_c08-in 2-ci variantında (ofis) kafe səhnəsi çıxırdı və şəkil 57%-ə qədər kiçilirdi. Səbəb: S1 variantı yanlış bayraqdan seçirdi (`reviewing` əvəzinə `swapped`; Bacarıq yoxlamasında `skillCheck.items` versiyası). Düzəldi: ofisdə şəkil yoxdur, 360×640-da 1447 ekranda 0 problem;
   - S2 u6d2_c07 **dayandı**: Tessanın masa pozasında barmaqlar kəsikdir (yeni ChatGPT şəkli lazımdır), şəkil planı sahibin təsdiqini gözləyir; qəhvə dəsti ölçüldü (50.5 KB, `SEKIL_EHTIYACLARI.md`).
 
 ## Vaxt (bu mərhələdə nə çox vaxt apardı)
