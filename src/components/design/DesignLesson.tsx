@@ -23,7 +23,7 @@ import { mixedKey, pickMixed } from '../../utils/mixedPractice';
 import { designLessons, getDesignLesson } from '../../data/designLessons';
 import StonesReview from './StonesReview';
 import { isPass } from '../../utils/examResults';
-import { ART_GROW_MAX, ART_MID, ART_MIN, ArtFit, ArtReport } from './fit';
+import { ART_GROW_MAX, ART_MID, ART_MIN, ArtFit, ArtReport, PIC_READABLE } from './fit';
 import { useReviewStore } from '../../store/reviewStore';
 import { useVocabularyStore } from '../../store/vocabularyStore';
 import {
@@ -104,6 +104,35 @@ const FIT_SAFE = 16;
 const FIT_SAFE_SNUG = 4;
 /** Room the card may take: the scroll area minus its padding and the safety room (snug: the tighter ones). */
 const roomFor = (viewH: number, snug: boolean) => viewH - (snug ? CONTENT_PAD_SNUG + FIT_SAFE_SNUG : CONTENT_PAD + FIT_SAFE);
+
+/** “Müəllim izahı” in parts (owner, 17 Dec 2026: when it does not fit, logical parts with 1/2, 2/2; no text lost). Cuts only between
+ *  sections, from the measured places of the unsplit card (`top` = chip + heading, `bubble`, `s0…`, `att` = Diqqət, which stays with
+ *  the last section, or becomes the last part itself when they do not fit together) — never by sentence, card id or language, so longer German or Russian texts are cut the same way. `natural` is the
+ *  whole card as measured, `limit` the room it may take. Returns the first section of each part, or null when cutting cannot help. */
+/** A Yeni söz / Öyrən card can be shown in two parts only when both have something: the meaning rows (Mənası, Qısa forma,
+ *  Quruluşu) and the example (Nümunə, with its note). */
+function learnSplits(card: FlowCard): boolean {
+  if (card.type === 'word') return true; // Mənası always; Nümunə always
+  if (card.type !== 'teach') return false;
+  const first = card.phrases.length <= 2 || Boolean(card.structure?.length || card.shortForm); // dialog cards hide Mənası
+  // Part 2 needs the example: a note alone may be hidden by LearnView (it only restated the short form) — never an empty part (review 17 Dec 2026).
+  return first && Boolean(card.example);
+}
+
+export function splitExplain(n: number, at: Record<string, { y: number; h: number }>, natural: number, limit: number): number[] | null {
+  const top = at.top, secs = Array.from({ length: n }, (_, i) => at[`s${i}`]);
+  if (n < 2 || !top || secs.some(b => !b)) return null;
+  const end = (i: number) => { const b = i === n - 1 && at.att ? at.att : secs[i]; return b.y + b.h; };
+  const other = natural - end(n - 1); // what the card holds besides the explanation itself (paddings)
+  const gap = (at.bubble ?? secs[0]).y - (top.y + top.h);
+  const cost = (a: number, b: number) => other + (a === 0 ? end(b) : top.y + top.h + gap + end(b) - secs[a].y);
+  const starts = [0];
+  let a = 0;
+  for (let b = 1; b < n; b++) if (cost(a, b) > limit) { starts.push(b); a = b; }
+  // The last part still too tall with Diqqət under its section: Diqqət becomes a part of its own (start n = no section, only Diqqət).
+  if (at.att && cost(a, n - 1) > limit) starts.push(n);
+  return starts.length > 1 ? starts : null;
+}
 /** Most a short Yeni söz / Öyrən card's phrase, icons and key text may grow (never the card's width). */
 const BIG_MAX = 1.25;
 
@@ -118,7 +147,7 @@ function shuffleOptions<T extends FlowCard>(t: T): T {
 }
 
 /** One measured screen of the “Ekran yoxlaması” (30 Nov 2026): how far it is over the room, and what the fit did. */
-export interface AuditRow { lessonId: string; /** The card's own id (stable when cards are added). */ id: string; lesson: string; unit: number; number: number; title: string; variant: 'main' | 'review'; over: number; scroll: boolean; snug: boolean; dense: boolean; art: number; done: boolean;
+export interface AuditRow { lessonId: string; /** The card's own id (stable when cards are added). */ id: string; lesson: string; unit: number; number: number; title: string; variant: 'main' | 'review'; over: number; scroll: boolean; /** Web audit: texts the screen cuts (“…” or hidden lines). */ cut?: string[]; snug: boolean; dense: boolean; art: number; done: boolean;
   /** Height on screen of the smallest picture that shrinks with the fit (pt); 0 = the screen has no such picture (2 Dec 2026). */
   pic: number }
 /** Screen check (developer only): open every card of the lesson one after another, measure, report, move on.
@@ -435,7 +464,9 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   // Söhbəti sırala / tamamla boards shrink in steps (TalkFit: full → medium → light → tight), 4 Dec 2026.
   const talkBoard = Boolean(task && task.type === 'match' && task.mode === 'order');
   const sceneScreen = Boolean(task && 'screen' in task && task.screen && SCENE_SCREENS.includes(task.screen));
-  const freshFit = { art: 1, grown: false, snug: false, dense: false, talk: 0, big: 1, bigTried: false, wide: false, wideTried: false, scroll: false, pad: 0, done: false };
+  const freshFit = { art: 1, grown: false, snug: false, dense: false, talk: 0, big: 1, bigTried: false, wide: false, wideTried: false, scroll: false, pad: 0, done: false,
+    /** “Müəllim izahı” in parts (owner, 17 Dec 2026): the first section of each part; null = one page. */
+    split: null as number[] | null };
   type FitState = typeof freshFit & { card: string };
   const [fitS, setFitS] = useState<FitState>({ card: '', ...freshFit });
   // State of another card (or reset) counts as fresh: a new card never inherits the old sizes.
@@ -450,6 +481,17 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   if (fitNow.done && chromeCarry !== fitNow.snug) setChromeCarry(fitNow.snug); // React's “adjust state while rendering”
   const chromeSnug = (fitNow.done ? fitNow.snug : fitNow.snug || chromeCarry) && !keyboardOpen;
   const talk = talkBoard ? fitNow.talk : 0;
+  // Split explanation: which part is open (per card) and where each block of the unsplit card stood (measured, not guessed).
+  const [partS, setPartS] = useState({ card: '', page: 0 });
+  const split = current && (current.type === 'explain' || current.type === 'word' || current.type === 'teach') ? fitNow.split : null;
+  const page = split && partS.card === cardKey ? Math.min(partS.page, split.length - 1) : 0;
+  const partOf = split ? { page, count: split.length, onBack: page > 0 ? () => setPartS({ card: cardKey, page: page - 1 }) : undefined } : undefined;
+  const tvBlocks = useRef({ card: '', at: {} as Record<string, { y: number; h: number }> });
+  const explainFull = useRef<{ card: string; natural: number; at: Record<string, { y: number; h: number }> } | null>(null);
+  const onTvMeasure = useCallback((key: string, y: number, h: number) => {
+    if (tvBlocks.current.card !== cardKey) tvBlocks.current = { card: cardKey, at: {} };
+    tvBlocks.current.at[key] = { y, h };
+  }, [cardKey]);
   const tight = talk >= 3;
   // Keyboard open: nothing shrinks and the card is not centred (the field goes right above the button).
   const pad = keyboardOpen || fitNow.scroll ? 0 : fitNow.pad;
@@ -457,6 +499,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const band = { current: false }; // fresh on every render
   // Every new screen starts at 1x (28 Nov 2026, user: 0.5x stayed on the next screen) and at the top of the page.
   useEffect(() => { setRate(1); rateRef.current = 1; scrollRef.current?.scrollTo({ y: 0, animated: false }); }, [cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { scrollRef.current?.scrollTo({ y: 0, animated: false }); }, [page]); // a new part of an explanation starts at its top
   // When the screen grows back (keyboard closed), fit again from full size — otherwise a card shrunk while the
   // keyboard was closing stayed small (German card, user, 25 Nov 2026).
   // Not when the screen grew only because snug made the header and footer lower (that would undo snug, then redo it, forever).
@@ -508,14 +551,30 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       //    first only down to ART_MID; 2. compact rows / gaps — once; 3. pictures further down to ART_MIN; 4. scroll.
       // Then the rest of the screen goes compact (board stays light); the tight board only if that does not fit either.
       if (f.dense && talkBoard && f.talk < 3) { setF({ talk: 3, pad: 0 }); return; }
-      const floor = f.dense ? ART_MIN : ART_MID;
+      // Before the compact rows, the smallest picture keeps PIC_READABLE pt (17 Dec 2026, owner: readable pictures); after them, down to ART_MIN.
+      const fulls = pics.current.card === cardKey ? Object.values(pics.current.h).filter(h => h > 0) : [];
+      const floor = f.dense ? ART_MIN : fulls.length ? Math.min(1, Math.max(ART_MID, PIC_READABLE / Math.min(...fulls))) : ART_MID;
       if (full > 0 && f.art > floor + 0.001) {
         const want = Math.floor(((avail - (natural - full * f.art)) / full) * 100) / 100;
         setF({ art: Math.max(floor, Math.min(want, f.art - 0.03)), pad: 0 }); return;
       }
-      if (!f.dense) { setF({ dense: true, pad: 0 }); return; }
+      // Before the compact rows, an explanation keeps its full-size block places: if compact does not fit either, the parts are
+      // chosen from these — the size each part opens at (from compact heights a part opened too tall: audit 17 Dec 2026, 71 pt).
+      if (!f.dense) {
+        if (current?.type === 'explain' && tvBlocks.current.card === cardKey) explainFull.current = { card: cardKey, natural, at: Object.fromEntries(Object.entries(tvBlocks.current.at).map(([k, v]) => [k, { ...v }])) };
+        setF({ dense: true, pad: 0 }); return;
+      }
       // The safety room is for measuring late growth, not a reason to scroll: a card that fits the screen itself stays fixed.
       if (natural <= avail + (f.snug ? FIT_SAFE_SNUG : FIT_SAFE)) { setF({ pad: 0, done: true }); return; }
+      // A long explanation is cut into parts at section borders (owner, 17 Dec 2026: only when snug + compact do not fit; no text lost,
+      // XP and progress the same). Each part starts at full size (pictures back); the steps above shrink it only if it needs it.
+      if (current?.type === 'explain' && !f.split) {
+        const sized = explainFull.current?.card === cardKey ? explainFull.current : null;
+        const parts = sized ? splitExplain(current.sections.length, sized.at, sized.natural, avail + (f.snug ? FIT_SAFE_SNUG : FIT_SAFE)) : null;
+        if (parts) { setF({ split: parts, dense: false, art: 1, pad: 0 }); return; }
+      }
+      // Yeni söz / Öyrən the same way, in two logical parts (meaning first, then the example) — each part is measured as it opens.
+      if (current && (current.type === 'word' || current.type === 'teach') && !f.split && learnSplits(current)) { setF({ split: [0, 1], dense: false, art: 1, pad: 0 }); return; }
       setF({ scroll: true, pad: 0, done: true }); return;
     }
     // Room left: an interactive V2 scene (L1 table, R1 board) takes it, in one step, up to its SCENE_GROW (else ART_GROW_MAX) — on any tall
@@ -571,13 +630,18 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   }, [keyboardOpen, contentHeight, viewport.h, chatUp]);
   // Screen check: once the card is fitted (or after 3 s at most), note the result and open the next card.
   const auditNow = useRef({ box, fitNow, viewH: viewport.h }); auditNow.current = { box, fitNow, viewH: viewport.h };
+  const auditParts = useRef({ card: '', over: [] as number[] });
   useEffect(() => {
     const a = auditRef.current; if (!a || showResult || reviewing) return;
     const card = flow[index]; if (!card) { a.onDone(); return; }
     const id = setTimeout(() => {
       const { box: b, fitNow: f, viewH } = auditNow.current;
       // Past the screen itself (the safety room may be used: the card is still fully on screen, nothing scrolls).
-      const over = b.card === cardKey && b.h > 0 ? Math.round(b.h - b.pad - roomFor(viewH, f.snug) - (f.snug ? FIT_SAFE_SNUG : FIT_SAFE)) : 0;
+      const overNow = b.card === cardKey && b.h > 0 ? Math.round(b.h - b.pad - roomFor(viewH, f.snug) - (f.snug ? FIT_SAFE_SNUG : FIT_SAFE)) : 0;
+      // A split explanation: every part is opened and measured; the card's result is its worst part.
+      const partsSeen = auditParts.current.card === cardKey ? auditParts.current.over : [];
+      if (split && page < split.length - 1) { auditParts.current = { card: cardKey, over: [...partsSeen, overNow] }; setPartS({ card: cardKey, page: page + 1 }); return; }
+      const over = Math.max(overNow, ...partsSeen);
       const title = 'title' in card && card.title ? card.title : 'word' in card && card.word ? card.word : card.type;
       const fulls = pics.current.card === cardKey ? Object.values(pics.current.h).filter(h => h > 0) : [];
       const pic = fulls.length ? Math.round(Math.min(...fulls) * f.art) : 0;
@@ -586,7 +650,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       if (index + 1 >= flow.length) a.onDone(); else setIndex(index + 1);
     }, fitNow.done || fullCard ? 600 : 3000);
     return () => clearTimeout(id);
-  }, [index, fitNow.done, fullCard, showResult, reviewing, flow, cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [index, fitNow.done, fullCard, showResult, reviewing, flow, cardKey, page]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (attempt || reviewMode || auditRef.current) return;
@@ -1209,13 +1273,14 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     if (current.type === 'intro') return <IntroView card={current} title={lesson.title} size={imageSize} />;
     if (current.type === 'stones') return <StonesReview pairs={current.pairs} goal={current.goal} onSpeak={t => speak(t, 0.85)}
       onDone={(missed, hit) => { const c = useCarryStore.getState(); missed.forEach(k => c.wordResult(k, false)); hit.forEach(k => c.wordResult(k, true)); next(); }} />;
-    if (current.type === 'word') return <WordView card={current} onPlay={(t, r) => speak(t, r ?? 0.85)} onWord={setGloss} rate={rate} playing={playing} dense={dense} big={big}
+    if (current.type === 'word') return <WordView card={current} onPlay={(t, r) => speak(t, r ?? 0.85)} onWord={setGloss} rate={rate} playing={playing} dense={dense} big={big} part={partOf}
       onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(current.word.split(/\s*·\s*/).join('. '), 0.85); }} />;
-    if (current.type === 'explain') return <TeacherView card={current} onPlay={t => speak(t, 0.85)} playing={playing} />;
+    if (current.type === 'explain') return <TeacherView card={current} onPlay={t => speak(t, 0.85)} playing={playing} onMeasure={onTvMeasure}
+      part={split && partOf ? { from: split[page], to: split[page + 1] ?? current.sections.length, ...partOf } : undefined} />;
     if (current.type === 'teach') return <LearnView chip="Öyrən" title={current.title} lead={current.lead} phrases={current.phrases.map(p => p.en)} az={[...new Set(current.phrases.map(p => p.az))].join(' · ')} shortForm={current.shortForm}
       dialog={current.phrases.length > 2 ? current.phrases : undefined}
       structure={current.structure} notes={current.notes} example={current.example} scenes={current.scenes} onPlay={(t, r) => speak(t, r ?? 0.85)} onWord={setGloss}
-      rate={rate} playing={playing} dense={dense} big={big} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(current.phrases.map(p => p.en).join('. '), 0.85); }} />;
+      rate={rate} playing={playing} dense={dense} big={big} part={partOf} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(current.phrases.map(p => p.en).join('. '), 0.85); }} />;
     return taskView();
   })();
 
@@ -1375,7 +1440,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       </Pressable> : null}
       {voiceRow && (sampleVisible || helpButton) ? <View style={s.utilRow}>
         {sampleVisible && sampleText ? <Pressable accessibilityRole="button" accessibilityLabel={`Nümunə: ${nameSlot(sampleText)}. Dinlə`} onPress={() => sayN(sampleText)} style={({ pressed }) => [s.samplePill, pressed && { opacity: .8 }]}>
-          <Text style={s.sampleLabel}>Nümunə:</Text><Text style={s.sampleText} numberOfLines={1}>{nameSlot(sampleText)}</Text><SoundIcon size={16} color={d.purple} />
+          <Text style={s.sampleLabel}>Nümunə:</Text><Text style={s.sampleText}>{nameSlot(sampleText)}</Text><SoundIcon size={16} color={d.purple} />
         </Pressable> : task.type === 'voice' && task.situation && !result && !held.length ? <WaitBubble /> : <View />}
         {helpButton}
       </View> : null}
@@ -1523,6 +1588,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     if (!current) return null;
     if (current.type === 'stones') return null; // the path ends the screen by itself
     if (current.type === 'intro') return <MainButton label={current.start} onPress={next} arrow />;
+    if (split && page < split.length - 1) return <MainButton label="Davam et" onPress={() => setPartS({ card: cardKey, page: page + 1 })} arrow />;
     if (current.type === 'explain') return <MainButton label="Başa düşdüm" onPress={() => { useRulesStore.getState().markSeen(current.id); next(); }} arrow />;
     if (current.type === 'teach') return <MainButton label="Davam et" onPress={next} arrow />;
     if (current.type === 'word') return <MainButton label="Davam et" onPress={next} arrow />;
@@ -1693,7 +1759,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     {sampleShown && helpSamples.length ? <View style={{ gap: 6 }}>
       <Text style={s.helpLabel}>{helpSamples.length > 1 ? 'NÜMUNƏLƏR' : 'NÜMUNƏ'}</Text>
       {helpSamples.map(x => <Pressable key={x} accessibilityRole="button" accessibilityLabel={`Nümunə: ${nameSlot(x)}. Dinlə`} onPress={() => speak(x.replace(/…/g, ''), 0.85, false, 'narrator')} style={({ pressed }) => [s.samplePill, { alignSelf: 'flex-start' }, pressed && { opacity: .8 }]}>
-        <SoundIcon size={16} color={d.purple} /><Text style={s.sampleText} numberOfLines={2}>{nameSlot(x)}</Text>
+        <SoundIcon size={16} color={d.purple} /><Text style={s.sampleText}>{nameSlot(x)}</Text>
       </Pressable>)}
       <Text style={ds.body}>{task.type === 'voice' || task.type === 'write' ? sampleNote(task) : ''}</Text>
     </View> : null}
@@ -1792,7 +1858,7 @@ function TwoFields({ task, values, onChange, graded, keep }: { task: TwoTask; va
     const status = graded?.fields[f.id]?.status ?? (kept ? 'correct' : undefined);
     // Compact (30 Nov 2026, screen check: forms were up to 200 pt too tall): the label sits beside its field.
     return <View key={f.id} style={dense ? { flexDirection: 'row', alignItems: 'center', gap: 10 } : { gap: 4 }}>
-      <Text numberOfLines={2} style={[ds.label, { color: d.purple }, dense && { width: '36%' }]}>{i + 1}. {f.label}</Text>
+      <Text style={[ds.label, { color: d.purple }, dense && { width: '36%' }]}>{i + 1}. {f.label}</Text>
       {dense ? <View style={{ flex: 1 }}><Field label={f.label} value={values[f.id] ?? ''} onChange={v => onChange(f.id, v)} placeholder={f.placeholder}
         editable={!graded && !kept} state={status === 'correct' ? 'correct' : status === 'wrong' ? 'wrong' : undefined} /></View> : <Field label={f.label} value={values[f.id] ?? ''} onChange={v => onChange(f.id, v)} placeholder={f.placeholder}
         editable={!graded && !kept} state={status === 'correct' ? 'correct' : status === 'wrong' ? 'wrong' : undefined} />}
@@ -2087,7 +2153,7 @@ const s = StyleSheet.create({
   helpWordText: { color: d.title, fontSize: 20, ...font.extrabold },
   helpNext: { borderWidth: 2, borderColor: d.purple, backgroundColor: '#F7F5FF', borderRadius: 16, minHeight: 52, justifyContent: 'center', paddingHorizontal: 18 },
   helpNextText: { color: d.title, fontSize: 17, ...font.bold },
-  samplePill: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, paddingHorizontal: 16, borderRadius: 999, backgroundColor: '#fff', borderWidth: 1, borderColor: '#DDD6FE', flexShrink: 1 },
+  samplePill: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, paddingHorizontal: 16, paddingVertical: 6, borderRadius: 999, backgroundColor: '#fff', borderWidth: 1, borderColor: '#DDD6FE', flexShrink: 1 },
   micArea: { alignItems: 'center', justifyContent: 'center', paddingTop: 4 },
   examScore: { alignItems: 'center', gap: 6, padding: 18, borderRadius: 24, borderWidth: 2, backgroundColor: '#fff' },
   screen: { flex: 1, backgroundColor: d.bg },

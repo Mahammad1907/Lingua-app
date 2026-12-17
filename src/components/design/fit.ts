@@ -7,6 +7,9 @@ export const ART_MIN = 0.4;
 /** Pictures shrink only to this size before the compact rows are tried; below it only if compact rows were not enough
  *  (2 Dec 2026, screen check: forms and choices kept 40% pictures although compact rows would have fitted them). */
 export const ART_MID = 0.6;
+/** A picture stays at least this tall (pt) until the compact rows have been tried (owner, 17 Dec 2026: a picture the task needs must not
+ *  shrink too much). The same line the screen audit marks as “too small” (src/app/audit.tsx, user 2 Dec 2026). */
+export const PIC_READABLE = 120;
 /** Interactive V2 scenes (SCENE_SCREENS) may grow past 1 into free height, up to this (owner, 17 Dec 2026: first trial
  *  limit 1.15–1.20). Pictures never stretch (contain) — they grow only as far as their column allows. */
 export const ART_GROW_MAX = 1.2;

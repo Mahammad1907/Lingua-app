@@ -3,6 +3,13 @@
 Qısa: nə edildi, harada, nə qaldı. Yeni sətir yuxarıya yazılır. Hər yazı tarixli və commit-lidir.
 
 ## 17 Dek 2026
+- **Sürüşmə mərhələ 2 (sahib: izah A variantı, qalan ekranlar, foto, kəsik mətn):**
+  - izah / Yeni söz / Öyrən sığmayanda hissələrə bölünür (`splitExplain`, `PartPill`, “Davam et”);
+  - söhbət, mesaj, profil, sırala, boşluq ekranlarının sıx forması; foto oxunaqlı həddə qədər (`PIC_READABLE` 120);
+  - kəsik mətn yoxlaması (`audit.tsx` `cutTexts`) + ölçü ilə düzülüş: `FormPairs`, `Segments`, səs kartı uzunluğu, “Nümunə”, “Kim nə dedi?” yeri;
+  - Opus yoxlayıcı 2 tapıntı (PickedChips kəsilməsi, boş 2-ci hissə) — düzəldi;
+  - səs kartında “Tessa · 0:07” ilk cəhdi 38 ekranı uzatdı → geri alındı, ölçü ilə yenidən quruldu;
+  - nəticə və rəqəmlər: `audit/SURUSME_360x640.md` §7.
 - **L1 çay hərəkəti hazırdır** (`L1Boards.tsx` `GiveItem`):
   - 300 ms, qövslə; `useReducedMotion`-a əməl edir.
   - Yalnız sahib dəyişəndə hərəkət edir.

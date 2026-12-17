@@ -217,14 +217,25 @@ export function AudioPanel({ playing, onPlay, avatar, name, title, sub, seconds,
   // One compact card (28 Nov 2026, user: the picture had no room): avatar, who / what, ▶ and speed in one row,
   // the Glow Line under them. About 50 pt lower than the old two-row card.
   const dense = useContext(DenseFit); const snug = useContext(SnugFit);
+  const [nameH, setNameH] = useState(0);
+  const lenUp = nameH > 0 && nameH <= s.audioName.lineHeight + .5; // “name · 0:07” stays on one line at the column's width
+  const len = <Text accessibilityLabel={`Uzunluq ${total} saniyə`}>{mm}</Text>;
   // A spoken sentence (title) goes under the row, full width (30 Nov 2026, user: squeezed between avatar and ▶ it
   // broke into six lines and the screen had to scroll). The row keeps avatar · who + length · speed · ▶.
   return <View style={[s.audio, dense && { paddingTop: 10, gap: 4 }, snug && s.audioSnug, shadow]}>
     <View style={s.audioTop}>
       {avatar ? <View style={s.avatar}>{avatar}</View> : null}
       <View style={{ flex: 1, gap: 1 }}>
-        {!title && name ? <Text style={s.audioName} numberOfLines={1}>{resolveNames(name)}</Text> : null}
-        <Text style={name && !title ? s.audioSub : s.audioName} numberOfLines={1}>{resolveNames(subtitle)} · <Text accessibilityLabel={`Uzunluq ${total} saniyə`}>{mm}</Text></Text>
+        {/* No “…” (owner, 17 Dec 2026: no cut text; 360 pt: “Danışan · 0:03”, “Video zəng · 0:07” were cut beside ▶ and speed).
+            With a name: when “name · 0:07” fits on one line (an invisible copy at the column's width) the length stands there in the muted
+            sub style and the kind gets the second line; otherwise the length joins the kind. Without a name, who + length share
+            a line. A line may wrap (no line cap: German/Russian kinds later), never “…”; “· 0:07” stays together. */}
+        {!title && name ? <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={s.measure}>
+          <Text style={s.audioName} onLayout={e => { const h = e.nativeEvent.layout.height; setNameH(v => (Math.abs(v - h) < .5 ? v : h)); }}>{resolveNames(name)} <Text style={s.audioSub}>·{'\u00A0'}{mm}</Text></Text>
+        </View> : null}
+        {!title && name ? <Text style={s.audioName}>{resolveNames(name)}{lenUp ? <Text style={s.audioSub}> ·{'\u00A0'}{len}</Text> : null}</Text> : null}
+        {!title && name ? <Text style={s.audioSub}>{resolveNames(subtitle)}{lenUp ? null : <> ·{'\u00A0'}{len}</>}</Text>
+          : <Text style={s.audioName}>{resolveNames(subtitle)} ·{'\u00A0'}{len}</Text>}
       </View>
       <AudioBar playing={playing} onPlay={onPlay} rate={rate} onRate={onRate} snug={snug} />
     </View>
@@ -405,6 +416,7 @@ const s = StyleSheet.create({
   audioTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   audioBottom: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   audioName: { color: d.ink, fontSize: 18, lineHeight: 23, ...font.extrabold },
+  measure: { position: 'absolute', left: 0, right: 0, top: 0, opacity: 0 },
   audioSub: { color: d.inkSoft, fontSize: 15, lineHeight: 20, ...font.regular },
   audioTime: { color: d.inkSoft, fontSize: 16, ...font.semibold, alignSelf: 'flex-start' },
   slowPill: { minHeight: 46, minWidth: 76, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center' },

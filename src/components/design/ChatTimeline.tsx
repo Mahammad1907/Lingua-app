@@ -9,7 +9,7 @@ import { Text } from '../AppText';
 import Reanimated, { FadeInDown } from 'react-native-reanimated';
 import type { ChatLine, Who } from '../../data/designLessonTypes';
 import Icon from './Icons';
-import { DenseFit, nameSlot, tapHaptic } from './parts';
+import { DenseFit, nameSlot, SnugFit, tapHaptic } from './parts';
 import { Avatar, Pops, SoundButton, TapText, TypingDots } from './TaskScreens';
 import { d, font, shadow } from './theme';
 
@@ -23,6 +23,8 @@ export function ChatTimeline({ partner, from, lines, steps, editing, checked, he
   help?: ReactNode; onEdit: (i: number) => void; onSay?: (t: string) => void; onWord?: (w: string) => void;
 }) {
   const dense = useContext(DenseFit);
+  // Snug + compact (17 Dec 2026, 360×640): header, body and bubbles lose padding; text keeps its size.
+  const snug = useContext(SnugFit) && dense;
   // Which steps are revealed: step 0 always; step i after step i-1 was sent and the partner finished “typing”.
   const [typingAfter, setTypingAfter] = useState(-1);
   const [shown, setShown] = useState(() => Math.max(1, steps.findIndex(s => !s.sent) < 0 ? steps.length : steps.findIndex(s => !s.sent) + 1));
@@ -31,15 +33,15 @@ export function ChatTimeline({ partner, from, lines, steps, editing, checked, he
     if (lastSent >= 0 && lastSent + 1 < steps.length && shown <= lastSent + 1 && typingAfter !== lastSent) setTypingAfter(lastSent);
   }, [lastSent]); // eslint-disable-line react-hooks/exhaustive-deps
   return <View style={[s.card, shadow]}>
-    <View style={[s.head, dense && { paddingVertical: 6 }]}>
+    <View style={[s.head, dense && { paddingVertical: 6 }, snug && { paddingVertical: 2 }]}>
       <Avatar who={from} size={dense ? 34 : 44} />
-      <Text style={s.name} numberOfLines={1}>{nameSlot(partner)}</Text>
+      <Text style={s.name} numberOfLines={2}>{nameSlot(partner)}</Text>
       {help}
     </View>
-    <View style={[s.body, dense && { gap: 8, paddingVertical: 10, minHeight: 0 }]}>
-      {steps.map((st, i) => i >= shown ? null : <Reanimated.View key={st.id} entering={i ? FadeInDown.duration(320) : undefined} style={{ gap: dense ? 6 : 10 }}>
+    <View style={[s.body, dense && { gap: 8, paddingVertical: 10, minHeight: 0 }, snug && { gap: 4, paddingVertical: 6 }]}>
+      {steps.map((st, i) => i >= shown ? null : <Reanimated.View key={st.id} entering={i ? FadeInDown.duration(320) : undefined} style={{ gap: snug ? 4 : dense ? 6 : 10 }}>
         <View style={[s.pill, dense && { paddingVertical: 2 }]}><Text style={s.pillText}>{st.pill}</Text></View>
-        {i === 0 ? lines.map((l, k) => <View key={k} style={s.inRow}><Avatar who={l.from} size={30} /><View style={s.inBubble}><TapText text={l.text} style={s.text} onWord={onWord} /></View></View>) : null}
+        {i === 0 ? lines.map((l, k) => <View key={k} style={s.inRow}><Avatar who={l.from} size={30} /><View style={[s.inBubble, snug && { paddingVertical: 6 }]}><TapText text={l.text} style={s.text} onWord={onWord} /></View></View>) : null}
         {st.sent && editing !== i ? <View style={{ alignItems: 'flex-end', gap: 4 }}>
           <Pops on={st.sent}>
             <Pressable accessibilityRole="button" accessibilityLabel={checked ? `Sənin mesajın: ${st.mine}` : `Sənin mesajın: ${st.mine}. Düzəltmək üçün toxun`} disabled={checked}
@@ -53,8 +55,8 @@ export function ChatTimeline({ partner, from, lines, steps, editing, checked, he
             <Text style={s.time}>{st.pill.match(/\d{1,2}:\d{2}/)?.[0] ?? ''}</Text>
             {checked ? <Icon name="check" size={15} color={d.purple} /> : <Icon name="edit" size={15} color={d.purple} />}
           </View>
-        </View> : <View style={[s.waiting, editing === i && st.mine ? { borderStyle: 'solid' } : null]}>
-          <Text style={[s.text, { color: st.mine ? d.ink : d.violet }]} numberOfLines={2}>{st.mine ? nameSlot(st.mine) : `${st.placeholder}...`}</Text>
+        </View> : <View style={[s.waiting, snug && { paddingVertical: 6 }, editing === i && st.mine ? { borderStyle: 'solid' } : null]}>
+          <Text style={[s.text, { color: st.mine ? d.ink : d.violet }]}>{st.mine ? nameSlot(st.mine) : `${st.placeholder}...`}</Text>
         </View>}
         {checked && st.mark === 'correct' && st.reply ? <Reanimated.View entering={FadeInDown.springify().damping(14)} style={s.inRow}>
           <Avatar who={from} size={30} /><View style={s.inBubble}><Text style={s.text}>{st.reply}</Text></View></Reanimated.View> : null}

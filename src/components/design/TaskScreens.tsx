@@ -14,7 +14,7 @@ import { missingScenes, sceneImage } from '../../config/sceneImages';
 import type { ChatLine, DrawnScene as DrawnSceneData, ExplainCard, MatchTask, WordCard, Who } from '../../data/designLessonTypes';
 import { glossOf } from '../../data/unit1/glossary';
 import Icon, { type IconName } from './Icons';
-import { DenseFit, SnugFit, ds, KindChip, nameSlot, Pop, tapHaptic, TalkFit } from './parts';
+import { DenseFit, SnugFit, ds, KindChip, LessonCaption, nameSlot, Pop, tapHaptic, TalkFit } from './parts';
 import { ArtReport, useArtFit, useArtLayout } from './fit';
 import { d, font, radius, shadow } from './theme';
 import { FACE_BOXES, faceCrop } from './avatarStandard';
@@ -150,10 +150,12 @@ export function SayBubble({ who, text, onPlay, onSlow, playing, onWord }: { who:
   // One row (30 Nov 2026, screen check: “Söhbəti tamamla” was up to 255 pt too tall): avatar · sentence · ▶ —
   // the ▶ no longer takes its own row under the text, the avatar is smaller. Text size stays.
   const dense = useContext(DenseFit);
-  return <View style={[s.sayCard, dense && { padding: 8, gap: 10 }, shadow]}>
+  // Snug + compact (17 Dec 2026, 360×640): less padding and line spacing; the text keeps its 20 pt.
+  const snug = useContext(SnugFit) && dense;
+  return <View style={[s.sayCard, dense && { padding: 8, gap: 10 }, snug && { paddingVertical: 5 }, shadow]}>
     <Avatar who={who} size={dense ? 32 : 44} />
     <View style={{ flex: 1 }}>
-      <TapText text={text} style={s.sayText} onWord={onWord} />
+      <TapText text={text} style={[s.sayText, snug && { lineHeight: 24 }]} onWord={onWord} />
     </View>
     {onPlay ? <PlayButton onPress={onPlay} playing={playing} size={dense ? 32 : 40} /> : null}
     {onSlow ? <><View style={s.vline} /><SlowButton onPress={onSlow} /></> : null}
@@ -188,21 +190,23 @@ export function ChatThread({ partner, from, lines, mine, placeholder, mark, chip
    *  marked with it after the check. */ earlier?: string[];
 }) {
   const dense = useContext(DenseFit);
+  // Snug + compact (17 Dec 2026, 360×640): the header and the chat body lose padding; “Onlayn” (decoration) goes; messages stay.
+  const snug = useContext(SnugFit) && dense;
   const now = new Date(), clock = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
   // A typed message appears only once it is sent with ↑ (like a real chat — user, 28 Nov 2026: typing showed a bubble
   // already, so ↑ seemed to do nothing). Chip answers are built in place.
   const showMine = Boolean(chips || (mine && (posted || sent)));
   return <View style={[s.thread, shadow]}>
-    <View style={[s.threadHead, dense && { paddingVertical: 6 }]}>
+    <View style={[s.threadHead, dense && { paddingVertical: 6 }, snug && { paddingVertical: 2 }]}>
       <Avatar who={from} size={dense ? 34 : 44} face={face} />
       <View style={{ flex: 1 }}>
-        <Text style={s.threadName} numberOfLines={1}>{nameSlot(partner)}</Text>
-        <Text style={s.threadSub}>Onlayn</Text>
+        <Text style={s.threadName} numberOfLines={2}>{nameSlot(partner)}</Text>
+        {snug ? null : <Text style={s.threadSub}>Onlayn</Text>}
       </View>
       {help}
     </View>
     {/* Compact (30 Nov 2026): smaller head, no “Bu gün”, no minimum height — only when the screen does not fit. */}
-    <View style={[s.threadBody, dense && { gap: 6, paddingVertical: 10, minHeight: 0 }]}>
+    <View style={[s.threadBody, dense && { gap: 6, paddingVertical: 10, minHeight: 0 }, snug && { gap: 4, paddingVertical: 6 }]}>
       {dense ? null : <View style={s.today}><Text style={s.todayText}>Bu gün</Text></View>}
       {note}
       {lines.map((l, i) => {
@@ -348,6 +352,9 @@ export function GapSentence({ before, after, options, value, onPick, onSay, mark
       {words(after).map((w, i) => <Text key={`a${i}`} style={[s.gapText, gt, i === 0 && /^[.,!?]/.test(w) && { marginLeft: -8 }]}>{w}</Text>)}
     </View>;
   // Natural height (29 Nov 2026): no flex stretching — the lesson screen centres the work area itself.
+  // Snug + compact (17 Dec 2026, 360×640): word pills may be narrower (min 72 pt wide, still 44 pt tall), so short options
+  // stand in one row instead of two; text size stays.
+  const snug = useContext(SnugFit) && dense;
   return <View style={{ gap: dense ? 6 : 18 }}>
     <View style={{ gap: dense ? 6 : 22 }}>
       {sentence}
@@ -360,11 +367,11 @@ export function GapSentence({ before, after, options, value, onPick, onSay, mark
           <Icon name="bulb" size={18} color={d.purple} /><Text style={s.gapToolText}>Kömək</Text></Pressable> : null}
       </View>
     </View>
-    <View style={s.pills}>
+    <View style={[s.pills, snug && { gap: 8 }]}>
       {options.map(o => {
         const on = value === o;
         return <Pressable key={o} accessibilityRole="radio" accessibilityState={{ selected: on, disabled }} disabled={disabled} onPress={() => { tapHaptic(); onSay?.(o); onPick(o); }}
-          style={({ pressed }) => [s.pill, dense && { minHeight: 44 }, s.softShadow, on && s.pillOn, on && mark && { borderColor: color, backgroundColor: mark === 'correct' ? d.greenSoft : d.redSoft }, pressed && { transform: [{ scale: .96 }] }]}>
+          style={({ pressed }) => [s.pill, dense && { minHeight: 44 }, snug && { minWidth: 72, paddingHorizontal: 16 }, s.softShadow, on && s.pillOn, on && mark && { borderColor: color, backgroundColor: mark === 'correct' ? d.greenSoft : d.redSoft }, pressed && { transform: [{ scale: .96 }] }]}>
           <Text style={[s.pillText, on && { color }]}>{nameSlot(o)}</Text>
         </Pressable>;
       })}
@@ -402,7 +409,7 @@ export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, onSa
         return <View key={r.en} style={[{ gap: dense ? 4 : 8, paddingVertical: dense ? 3 : 8 }, ri > 0 && { borderTopWidth: 1, borderTopColor: '#F1F5F9' }]}>
           <View style={[s.mTop, dense && { gap: 8 }]}>
             {r.avatar ? <View style={[s.mAvatar, dense && { width: av, height: av, borderRadius: av / 2 }]}><Image source={r.avatar} style={{ width: av, height: av }} contentFit="cover" /></View> : <Avatar who={r.from && r.from !== 'me' ? r.from : 'other'} size={av} />}
-            <Text style={s.mEn} numberOfLines={2}>{nameSlot(r.en)}</Text>
+            <Text style={s.mEn}>{nameSlot(r.en)}</Text>
             {onSay && !letters ? <SoundButton soft size={dense ? 28 : 36} label={`Dinlə: ${r.en}`} onPress={() => onSay(r.en)} /> : null}
           </View>
           <Pressable accessibilityRole="button" disabled={disabled}
@@ -412,7 +419,7 @@ export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, onSa
               mark === 'correct' && { backgroundColor: d.greenSoft, borderColor: d.green, borderWidth: 1.5 }, mark === 'wrong' && { backgroundColor: d.redSoft, borderColor: d.red, borderWidth: 1.5 }]}>
             {/* Plain fade (25 Nov 2026): the spring zoom made the answer jump inside the slot. */}
             {value ? <Reanimated.View key={value} entering={FadeIn.duration(180)} style={s.mFilledRow}>
-              <Text numberOfLines={2} style={[s.mFilledText, mark && { color: markColor(mark, d.purple) }]}>{nameSlot(value)}</Text>
+              <Text style={[s.mFilledText, mark && { color: markColor(mark, d.purple) }]}>{nameSlot(value)}</Text>
               {!disabled ? <Icon name="close" size={16} color={d.lavenderText} /> : null}
             </Reanimated.View>
               : <Text style={[s.mPrompt, !on && { opacity: 0 }]}>Mənasını seç...</Text>}
@@ -427,7 +434,7 @@ export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, onSa
           <Pressable accessibilityRole="button" accessibilityState={{ disabled: disabled || gone }} disabled={disabled || gone}
             onPress={() => { tapHaptic(); const heard = letters ? task.rows.find(r => r.az === m)?.en : undefined; if (heard) onSay?.(heard); onPlace(m); }}
             style={({ pressed }) => [s.mChip, dense && { minHeight: 34 }, gone ? s.mChipUsed : shadow, pressed && { transform: [{ scale: .96 }] }]}>
-            <Text numberOfLines={2} style={[s.mChipText, gone && { color: d.purpleDisabledText }]}>{nameSlot(m)}</Text>
+            <Text style={[s.mChipText, gone && { color: d.purpleDisabledText }]}>{nameSlot(m)}</Text>
           </Pressable>
         </Reanimated.View>;
       })}
@@ -474,7 +481,9 @@ function OrderBoard({ task, pairs, active, onActive, onPlace, onSay, onSayN, mar
   // Size step from the lesson screen (TalkFit): 1 medium, 2 light, 3 tight.
   const step = useContext(TalkFit);
   const tight = step >= 3, light = step === 2, mid = step === 1;
-  return <View style={{ gap: tight ? 4 : light ? 7 : mid ? 8 : 10 }}>
+  // Snug + tight (17 Dec 2026, 360×640): the tray loses its frame padding and gaps; text and chip heights stay.
+  const snug = useContext(SnugFit) && tight;
+  return <View style={{ gap: snug ? 3 : tight ? 4 : light ? 7 : mid ? 8 : 10 }}>
     {task.rows.map(r => {
       const value = pairs[r.en], mark = marks?.[r.en], right = turnOnRight(task, r.from);
       const color = mark === 'correct' ? d.greenText : mark === 'wrong' ? d.redText : undefined;
@@ -489,7 +498,7 @@ function OrderBoard({ task, pairs, active, onActive, onPlace, onSay, onSayN, mar
         </Pressable>
       </View>;
     })}
-    <View style={[s.orderTray, tight && { gap: 4, padding: 6 }, light && { gap: 6, padding: 8 }, mid && { gap: 7, padding: 9 }]}>
+    <View style={[s.orderTray, tight && { gap: 4, padding: 6 }, snug && { gap: 3, padding: 4 }, light && { gap: 6, padding: 8 }, mid && { gap: 7, padding: 9 }]}>
       {/* Tray chips are answer options: the narrator reads them (a speaker's voice would give the order away, AGENTS 22). */}
       {tray.filter(t => !used.has(t)).map(t => <Pressable key={t} accessibilityRole="button" accessibilityHint={onSayN ? 'Dinlə və növbəti boş yerə qoy' : 'Növbəti boş yerə qoy'} disabled={disabled}
         onPress={() => { onSayN?.(t.replace(/\s*\([^)]*\)/g, '')); onPlace(t); }} style={({ pressed }) => [s.orderChip, tight && { minHeight: 30, gap: 8 }, light && { minHeight: 40 }, mid && { minHeight: 43 }, pressed && { transform: [{ scale: .97 }] }]}>
@@ -518,15 +527,17 @@ function GapBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disabl
   // Size step from the lesson screen (TalkFit): 1 medium, 2 light, 3 tight.
   const step = useContext(TalkFit);
   const tight = step >= 3, light = step === 2, mid = step === 1;
-  return <View style={{ gap: tight ? 8 : light ? 11 : mid ? 12 : 14 }}>
+  // Snug + tight (17 Dec 2026, 360×640: 8–93 pt too tall): bubbles 6 pt lower padding, line spacing 24, row gap 6 — text 19 pt stays, chips keep 44 pt.
+  const snug = useContext(SnugFit) && tight;
+  return <View style={{ gap: snug ? 6 : tight ? 8 : light ? 11 : mid ? 12 : 14 }}>
     {task.rows.map(r => {
       const value = pairs[r.en], mark = marks?.[r.en], right = turnOnRight(task, r.from), on = target === r.en && !disabled && !value;
       const color = mark === 'correct' ? d.greenText : mark === 'wrong' ? d.redText : d.purple;
       const [before, after] = (r.line ?? '___').split('___');
       return <View key={r.en} style={[s.turn, right && { flexDirection: 'row-reverse' }]}>
         {r.from === 'me' ? <MeTag dense={tight} /> : r.from ? <Avatar who={r.from} size={tight ? 30 : light ? 36 : mid ? 39 : 42} /> : null}
-        <View style={[s.gapBubble, tight && { paddingHorizontal: 14, paddingVertical: 10 }, light && { paddingHorizontal: 16, paddingVertical: 13 }, mid && { paddingHorizontal: 17, paddingVertical: 14 }, right && { borderBottomRightRadius: 6, borderBottomLeftRadius: 18 }]}>
-          <Text style={[s.turnText, s.gapLine]}>{nameSlot(before)}
+        <View style={[s.gapBubble, tight && { paddingHorizontal: 14, paddingVertical: 10 }, snug && { paddingVertical: 6 }, light && { paddingHorizontal: 16, paddingVertical: 13 }, mid && { paddingHorizontal: 17, paddingVertical: 14 }, right && { borderBottomRightRadius: 6, borderBottomLeftRadius: 18 }]}>
+          <Text style={[s.turnText, s.gapLine, snug && { lineHeight: 24 }]}>{nameSlot(before)}
             <Text accessibilityRole="button" onPress={disabled ? undefined : () => { tapHaptic(); onActive(r.en); }}
               accessibilityLabel={value ? `${value}. Geri qaytarmaq üçün toxun` : 'Boşluq'}
               style={[s.gapWord, value ? { color, textDecorationLine: 'none' } : on ? s.gapOn : s.gapEmpty]}>{value ? ` ${value} ` : ' ______ '}</Text>
@@ -538,7 +549,7 @@ function GapBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disabl
       </View>;
     })}
     {/* Compact (3 Dec 2026, screen check B2 D2: 17 pt): smaller avatars, bubble padding, chips and tray gaps; text stays. */}
-    <View style={[s.gapTray, tight && { gap: 8, paddingTop: 4 }, light && { gap: 10, paddingTop: 8 }, mid && { gap: 11, paddingTop: 10 }]}>
+    <View style={[s.gapTray, tight && { gap: 8, paddingTop: 4 }, snug && { gap: 6, paddingTop: 0 }, light && { gap: 10, paddingTop: 8 }, mid && { gap: 11, paddingTop: 10 }]}>
       {[...new Set(tray)].map(w => {
         const gone = left(w) <= 0;
         return <Pressable key={w} accessibilityRole="button" accessibilityState={{ disabled: disabled || gone }} disabled={disabled || gone}
@@ -748,7 +759,7 @@ function marked(text: string, forms: string[], style: object) {
  *  same sound button, an optional Səmimi … Rəsmi scale, the explanation in a white card and the “Diqqət” box. */
 /** Müəllim izahı phrase card (25 Nov 2026): tapping it (or its ▶) plays the phrase, pops the card, glows its border
  *  lavender and shows a small Glow Line for a moment. */
-function FormCard({ on, onPlay, label, children }: { on: boolean; onPlay: () => void; label: string; children: (play: () => void) => ReactNode }) {
+function FormCard({ on, onPlay, label, children, width }: { on: boolean; onPlay: () => void; label: string; children: (play: () => void) => ReactNode; /** measured column width; none yet = share the row */ width?: number }) {
   const [lit, setLit] = useState(false);
   const dense = useContext(DenseFit);
   const k = useSharedValue(1);
@@ -761,11 +772,57 @@ function FormCard({ on, onPlay, label, children }: { on: boolean; onPlay: () => 
     timer.current = setTimeout(() => setLit(false), 1500);
   };
   const a = useAnimatedStyle(() => ({ transform: [{ scale: k.value }] }));
-  return <Reanimated.View style={[s.tvForm, dense && { padding: 8, gap: 2 }, on ? s.tvFormOn : null, lit && s.tvFormLit, a]}>
+  return <Reanimated.View style={[s.tvForm, width != null ? { width } : { flex: 1 }, dense && { padding: 8, gap: 2 }, on ? s.tvFormOn : null, lit && s.tvFormLit, a]}>
     <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={play} style={{ gap: 4 }}>
       {children(play)}
     </Pressable>
   </Reanimated.View>;
+}
+
+/** The forms of a “Müəllim izahı” section: all in one row when each form (and its tag) fits its column, else two columns, else
+ *  one column where a form may wrap. Measured on the device (the row's width, invisible one-line copies of the texts) — never
+ *  shrunk or cut, never tied to a sentence or a language (owner, 17 Dec 2026: no cut text; “My favorite food is cake.” was cut
+ *  to “…” in a half card, and German or Russian forms will be longer). */
+function FormPairs({ pairs, dense, onPlay }: { pairs: { en: string; az: string; tag?: string }[]; dense?: boolean; onPlay: (t: string) => void }) {
+  const [rowW, setRowW] = useState(0);
+  const [need, setNeed] = useState<Record<string, number>>({});
+  const sound = dense ? 32 : 40, gap = 10;
+  // A tag stands in a row with the ▶ button: its pill padding, the 6 pt gap and the button count too.
+  const widest = Math.max(0, ...Object.entries(need).map(([key, w]) => (key.startsWith('tag:') ? w + 2 * s.tvTag.paddingHorizontal + 6 + sound : w)));
+  // A column's width, and the room inside its card (FormCard: padding 12, compact 8, and the border).
+  const colW = (c: number) => Math.floor((rowW - gap * (c - 1)) / c);
+  const room = (c: number) => colW(c) - 2 * (dense ? 8 : s.tvForm.padding) - 2 * s.tvForm.borderWidth;
+  const measured = rowW > 0 && pairs.every(p => need[`en:${p.en}`] != null && (!p.tag || need[`tag:${p.en}`] != null));
+  const cols = !measured ? pairs.length : [pairs.length, 2, 1].find(c => c <= pairs.length && widest <= room(c) + .5) ?? 1;
+  const wide = measured && cols === 1;
+  const measure = (key: string) => (e: LayoutChangeEvent) => {
+    const w = e.nativeEvent.layout.width;
+    setNeed(m => (Math.abs((m[key] ?? -1) - w) < .5 ? m : { ...m, [key]: w }));
+  };
+  return <View onLayout={e => { const w = e.nativeEvent.layout.width; setRowW(v => (Math.abs(v - w) < .5 ? v : w)); }}
+    style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
+    {/* Invisible one-line copies: their natural width decides the layout. */}
+    <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={s.tvMeasure}>
+      {pairs.map(p => <View key={p.en} style={{ flexDirection: 'row' }}>
+        <Text style={[s.tvFormEn, dense && { fontSize: 24 }]} onLayout={measure(`en:${p.en}`)}>{nameSlot(p.en)}</Text>
+        {p.tag ? <Text style={s.tvTagText} onLayout={measure(`tag:${p.en}`)}>{p.tag.toLocaleUpperCase('az')}</Text> : null}
+      </View>)}
+    </View>
+    {pairs.map((p, k) => <FormCard key={p.en} on={k % 2 === 1} onPlay={() => onPlay(p.en)} label={`Dinlə: ${p.en}`} width={rowW > 0 ? colW(cols) : undefined}>
+      {lit => {
+        const tag = p.tag ? <View style={[s.tvTag, k % 2 ? { backgroundColor: d.purpleSoft } : null]}><Text style={[s.tvTagText, k % 2 ? { color: d.purple } : null]}>{p.tag.toLocaleUpperCase('az')}</Text></View> : null;
+        const play = <SoundButton size={sound} label={`Dinlə: ${p.en}`} onPress={lit} />;
+        const en = <Text style={[s.tvFormEn, dense && { fontSize: 24 }]}>{nameSlot(p.en)}</Text>, az = <Text style={s.tvFormAz}>{p.az}</Text>;
+        // One column: the card is wide, so ▶ stands beside the texts instead of on a row of its own (about 40 pt lower a card).
+        return wide ? <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <View style={{ flex: 1, gap: 4, alignItems: 'flex-start' }}>{tag}{en}{az}</View>{play}
+        </View> : <>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>{tag ?? <View />}{play}</View>
+          {en}{az}
+        </>;
+      }}
+    </FormCard>)}
+  </View>;
 }
 
 /** A formality marker that glides from the middle to its place when the card opens. */
@@ -775,7 +832,24 @@ function ScaleMark({ at, children }: { at: number; children: ReactNode }) {
   return <Animated.View style={[s.tvMarkAt, { left: x.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }) }]}>{children}</Animated.View>;
 }
 
-export function TeacherView({ card, onPlay, playing = false }: { card: ExplainCard; onPlay: (t: string) => void; playing?: boolean }) {
+/** One page of a split “Müəllim izahı” (owner, 17 Dec 2026): sections `from`…`to - 1` of `count` pages. */
+export type ExplainPage = { from: number; to: number; page: number; count: number; onBack?: () => void };
+
+/** “1/2” beside the screen chip of a card shown in parts; on a later part it is also the way back (← 2/2). */
+export function PartPill({ part }: { part: { page: number; count: number; onBack?: () => void } }) {
+  return <Pressable disabled={!part.onBack} onPress={part.onBack} hitSlop={12} accessibilityRole={part.onBack ? 'button' : 'text'}
+    accessibilityLabel={part.onBack ? `Hissə ${part.page + 1} / ${part.count}. Əvvəlki hissəyə qayıt` : `Hissə ${part.page + 1} / ${part.count}`}
+    style={s.tvPartPill}>
+    {part.onBack ? <Icon name="back" size={14} color={d.purple} /> : null}
+    <Text style={s.tvPartText}>{part.page + 1}/{part.count}</Text>
+  </Pressable>;
+}
+
+export function TeacherView({ card, onPlay, playing = false, part, onMeasure }: { card: ExplainCard; onPlay: (t: string) => void; playing?: boolean;
+  /** When the whole card does not fit even compact, it is shown in parts (1/2, 2/2) — the fit system chooses them by measured height. */
+  part?: ExplainPage;
+  /** Unsplit only: reports each block's place (top, bubble, s0…sN, att) so the fit system can cut it at section borders. */
+  onMeasure?: (key: string, y: number, h: number) => void }) {
   const forms = [...new Set(card.sections.flatMap(sec => [
     ...(sec.pairs ?? []).map(p => p.en.replace(/[!?.,]+$/, '')), ...(sec.scale?.marks ?? []).map(m => m.en)]))].filter(f => /[A-Za-z]/.test(f));
   const heading = card.heading ?? card.sections[0]?.title;
@@ -786,32 +860,35 @@ export function TeacherView({ card, onPlay, playing = false }: { card: ExplainCa
   const bold = { color: d.ink, ...font.extrabold };
   // The “Diqqət” box slides under the white card above it (design 24 Nov 2026) when the last section has one.
   const lastSec = card.sections[card.sections.length - 1];
-  const tucked = Boolean(lastSec && (lastSec.text || lastSec.scale || lastSec.short || lastSec.build));
+  // Not when Diqqət is a part of its own (a split card whose last part has no section): nothing to slide under.
+  const tucked = Boolean(lastSec && (lastSec.text || lastSec.scale || lastSec.short || lastSec.build)) && !(part && part.from >= card.sections.length);
   // Compact (30 Nov 2026, screen check): tighter cards and gaps, smaller avatar and ▶ — text sizes stay.
   const dense = useContext(DenseFit);
   // 3 Dec 2026 (screen check, 12 cards 4–238 pt over): compact heading 24 pt, tighter form cards, cards and gaps.
+  // Split (owner, 17 Dec 2026): the parts cut only between sections; the bubble is on the first part, “Diqqət” on the last.
+  const caption = useContext(LessonCaption);
+  const from = part ? part.from : 0, to = part ? part.to : card.sections.length;
+  const first = !part || part.page === 0, last = !part || part.page === part.count - 1;
+  const at = (key: string) => onMeasure && !part ? (e: LayoutChangeEvent) => onMeasure(key, e.nativeEvent.layout.y, e.nativeEvent.layout.height) : undefined;
   return <View style={{ gap: dense ? 6 : 12 }}>
-    <View style={{ gap: 2 }}>
-      <KindChip kind="Müəllim izahı" icon="bulb" />
+    <View style={{ gap: 2 }} onLayout={at('top')}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        {/* In parts the chip drops the lesson caption (“DƏRS 1 · 1-Cİ HİSSƏ”): 1/2 must fit beside it on a 360 pt phone,
+            and two “hissə” numbers side by side would only confuse. */}
+        <LessonCaption.Provider value={part ? '' : caption}><KindChip kind="Müəllim izahı" icon="bulb" /></LessonCaption.Provider>
+        {part ? <PartPill part={part} /> : null}
+      </View>
       {heading ? <Text accessibilityRole="header" style={[s.tvHeading, dense && { fontSize: 24, lineHeight: 29 }]}>{heading}</Text> : null}
     </View>
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+    {first ? <View onLayout={at('bubble')} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
       <Avatar who="M" size={dense ? 40 : 52} talking={playing} />
       <View style={[s.tvBubble, dense && { paddingVertical: 6 }]}><View style={s.tvTail} /><Text style={ds.body}>{forms.length ? marked(card.lead, forms, { color: d.purple, ...font.extrabold })
         : (card.focus ? card.lead.split(card.focus) : [card.lead]).map((p, i, all) => <Text key={i}>{p}{i < all.length - 1 ? <Text style={{ color: d.purple, ...font.bold }}>{card.focus}</Text> : null}</Text>)}</Text></View>
-    </View>
+    </View> : null}
     {card.sections.map((sec, i) => {
+      if (i < from || i >= to) return null;
       const label = !card.heading && i > 0 ? <Text style={ds.label}>{sec.title}</Text> : null;
-      const pairs = sec.pairs ? <View style={{ flexDirection: 'row', gap: 10 }}>{sec.pairs.map((p, k) => <FormCard key={p.en} on={k % 2 === 1} onPlay={() => onPlay(p.en)} label={`Dinlə: ${p.en}`}>
-        {lit => <>
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
-          {p.tag ? <View style={[s.tvTag, k % 2 ? { backgroundColor: d.purpleSoft } : null]}><Text style={[s.tvTagText, k % 2 ? { color: d.purple } : null]} numberOfLines={1}>{p.tag.toLocaleUpperCase('az')}</Text></View> : <View />}
-          <SoundButton size={dense ? 32 : 40} label={`Dinlə: ${p.en}`} onPress={lit} />
-        </View>
-        <Text style={[s.tvFormEn, dense && { fontSize: 24 }]} numberOfLines={1} adjustsFontSizeToFit>{nameSlot(p.en)}</Text>
-        <Text style={s.tvFormAz}>{p.az}</Text>
-        </>}
-      </FormCard>)}</View> : null;
+      const pairs = sec.pairs ? <FormPairs pairs={sec.pairs} dense={dense} onPlay={onPlay} /> : null;
       const inner = sec.text || sec.scale || sec.short || sec.build ? <View style={[s.tvCard, dense && { padding: 10, gap: 6 }]}>
         {label}
         {sec.scale ? <View style={{ gap: 6 }}>
@@ -843,9 +920,9 @@ export function TeacherView({ card, onPlay, playing = false }: { card: ExplainCa
             <View style={{ flex: 1 }}><Text style={ds.strong}>{nameSlot(e.en)}</Text><Text style={[ds.body, { color: d.lavenderText }]}>{e.az}</Text></View></View>)}
         </> : null}
       </View> : null;
-      return <View key={i} style={[{ gap: dense ? 4 : 8 }, inner ? { zIndex: 1 } : null]}>{pairs && label && !inner ? label : null}{pairs}{inner}</View>;
+      return <View key={i} onLayout={at(`s${i}`)} style={[{ gap: dense ? 4 : 8 }, inner ? { zIndex: 1 } : null]}>{pairs && label && !inner ? label : null}{pairs}{inner}</View>;
     })}
-    {card.attention ? <View style={[s.tvAttention, tucked && s.tvAttentionTucked, dense && { padding: 10 }, dense && tucked && { paddingTop: 34 + 10 }]}>
+    {card.attention && last ? <View onLayout={at('att')} style={[s.tvAttention, tucked && s.tvAttentionTucked, dense && { padding: 10 }, dense && tucked && { paddingTop: 34 + 10 }]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Icon name="bulb" size={18} color={d.purple} /><Text style={s.tvAttentionTitle}>Diqqət:</Text></View>
       <Text style={ds.body}>{marked(card.attention, forms, bold)}</Text>
     </View> : null}
@@ -931,7 +1008,7 @@ function Pattern({ text, small }: { text: string; small?: boolean }) {
 
 /** Teaching card for Yeni söz and Öyrən (one look, 27 Nov 2026): a white card with the phrase, its reading and the
  *  ▶ | speed capsule, then Mənası · Qısa forma · Quruluşu · Nümunə · one tip. The old mascot banner is gone. */
-export function LearnView({ chip, title, lead, phrases, az, reading, ipa, structure, notes, example, scenes, dialog, shortForm, onPlay, onWord, rate = 1, onRate, playing, dense, big = 1, glossParts }: {
+export function LearnView({ chip, title, lead, phrases, az, reading, ipa, structure, notes, example, scenes, dialog, shortForm, onPlay, onWord, rate = 1, onRate, playing, dense, big = 1, glossParts, part }: {
   chip: string; title?: string; lead?: string; phrases: string[]; az: string; reading?: string; ipa?: string; structure?: string[];
   notes?: string[]; example?: { en: string; az: string }; scenes?: string[];
   /** A short conversation (girl and boy take turns) instead of one phrase in the banner. */
@@ -943,7 +1020,12 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
   /** Compact rows — only when the card does not fit at normal size (decided by the lesson screen). */ dense?: boolean;
   /** A short card that has room: phrase, icons and key text grow by this factor (≤ 1.25) — the width stays (29 Nov 2026). */ big?: number;
   /** The word-by-word strip is shown under the card, so a word-by-word note would only repeat it. */ glossParts?: boolean;
+  /** In two parts when even the compact card does not fit (17 Dec 2026, like “Müəllim izahı”): the phrase with ▶ stays on both;
+   *  part 1 = Mənası · Qısa forma · Quruluşu, part 2 = Nümunə · note (and, on Yeni söz, the word-by-word strip). */
+  part?: { page: number; count: number; onBack?: () => void };
 }) {
+  const rowsA = !part || part.page === 0, rowsB = !part || part.page === part.count - 1;
+  const caption = useContext(LessonCaption);
   // Approved simple card (user, 13 Nov 2026): one phrase, its reading in the bubble, then Mənası · (Quruluşu) · Nümunə · one short note.
   // No scrolling, no phonetic line (that stays in the word pop-up and Lüğətim).
   const [openLines, setOpenLines] = useState<Record<number, boolean>>({});
@@ -976,7 +1058,10 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
   const note = notes?.[0] && !(glossParts && pureGloss(notes[0])) && !restatesShort(notes[0].replace(/’/g, "'")) ? notes[0] : '';
   return <View style={{ gap: tight ? 6 : 10 }}>
     <View style={{ gap: 4 }}>
-      <KindChip kind={chip} icon={chip === 'Yeni söz' ? 'tag' : 'layers'} />
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        <LessonCaption.Provider value={part ? '' : caption}><KindChip kind={chip} icon={chip === 'Yeni söz' ? 'tag' : 'layers'} /></LessonCaption.Provider>
+        {part ? <PartPill part={part} /> : null}
+      </View>
       {title && !dialog ? <Text accessibilityRole="header" style={ds.title}>{title}</Text> : null}
       {lead ? <Text style={ds.subtitle}>{lead}</Text> : null}
     </View>
@@ -998,6 +1083,9 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
       <View style={[s.bannerBubble, hero && { flex: 1, paddingHorizontal: 0, paddingVertical: 0 }, tight && { paddingVertical: hero ? 0 : noIcons ? 4 : 8, gap: 4 }]}>
         {/* Short phrase pairs on one line: “Hello! · Hi!” (user, 25 Nov 2026). */}
         {(oneLine || (tight && phrases.length > 2) ? [phrases.join(' · ')] : phrases).map(p => <Text key={p} accessibilityRole="header" style={[s.bannerText, big > 1 && { fontSize: Math.round((long ? 24 : 30) * big), lineHeight: Math.round((long ? 30 : 36) * big) }, big === 1 && long && { fontSize: 24, lineHeight: 30 }, tight && phrases.length > 1 && !oneLine && { fontSize: 22, lineHeight: 27 }, hero && long && { fontSize: tight ? 20 : 22, lineHeight: tight ? 25 : 28 }]}>{nameSlot(p)}</Text>)}
+        {/* Snug + compact (17 Dec 2026, 360×640): the reading and the [▶ | 1x] capsule share one line when they fit side by side
+            (a long reading wraps the capsule under it, as before) — measured by the layout, not by the text. */}
+        <View style={noIcons ? { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', columnGap: 12, rowGap: 4 } : { alignItems: 'center', gap: tight ? 4 : 8 }}>
         {reading ? <Reading text={reading} /> : null}
         {/* ▶ and the lesson speed in one capsule (approved picture, 25 Nov 2026). */}
         <View style={s.audioCapsule}><PlayButton onPress={() => onPlay(spoken)} size={tight ? 36 : Math.round(44 * big)} label={playing ? 'Dinləmə gedir' : 'Dinlə'} />
@@ -1005,11 +1093,12 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
           {onRate ? <Pressable accessibilityRole="button" accessibilityLabel={`Sürət ${rate}x. Dəyişmək üçün toxun`} onPress={() => { tapHaptic(); onRate(); }} style={({ pressed }) => [s.speedPlain, pressed && { opacity: .8 }]}>
             <Text style={s.capRateText}>{rate}x</Text></Pressable> : null}
         </View>
+        </View>
       </View>
     </View>}
     <View style={[s.info, s.softShadow, s.infoTight]}>
-      {dialog ? null : <InfoRow first icon="tag" label="Mənası" tight={tight} bare={noIcons}><Slotted text={az} style={[s.infoStrong, big > 1 && { fontSize: Math.round(20 * big), lineHeight: Math.round(26 * big) }, tight && { fontSize: 18, lineHeight: 23 }]} /></InfoRow>}
-      {shortForm ? <View style={[s.infoRow, s.infoLine, { alignItems: 'center', paddingVertical: tight ? 4 : 6 }]} accessibilityLabel="Qısa forma">
+      {dialog || !rowsA ? null : <InfoRow first icon="tag" label="Mənası" tight={tight} bare={noIcons}><Slotted text={az} style={[s.infoStrong, big > 1 && { fontSize: Math.round(20 * big), lineHeight: Math.round(26 * big) }, tight && { fontSize: 18, lineHeight: 23 }]} /></InfoRow>}
+      {shortForm && rowsA ? <View style={[s.infoRow, s.infoLine, { alignItems: 'center', paddingVertical: tight ? 4 : 6 }]} accessibilityLabel="Qısa forma">
         {/* Short forms are explained where they first appear, without grammar terms (20 Nov 2026). */}
         {noIcons ? null : <View style={s.infoIcon}><Icon name="layers" size={20} color={d.purple} /></View>}
         <View style={{ flex: 1, gap: 3 }}>
@@ -1023,13 +1112,13 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
           <Text style={s.partAz}>{tight ? "Mənası eynidir; (') düşən hərfin yeridir." : "Danışıqda qısa deyilir, mənası eynidir. (') düşən hərfin yerini göstərir."}</Text>
         </View>
       </View> : null}
-      {showStructure ? <InfoRow icon="layers" label="Quruluşu" tight={tight} bare={noIcons}><View style={[s.patterns, tight && { gap: 6 }]}>{structure.map(p => <Pattern key={p} text={p} small={tight} />)}</View></InfoRow> : null}
-      {example ? <View style={[s.infoRow, !dialog && s.infoLine, { alignItems: 'center' }, tight && { paddingVertical: 4 }]}>
+      {showStructure && rowsA ? <InfoRow icon="layers" label="Quruluşu" tight={tight} bare={noIcons}><View style={[s.patterns, tight && { gap: 6 }]}>{structure.map(p => <Pattern key={p} text={p} small={tight} />)}</View></InfoRow> : null}
+      {example && rowsB ? <View style={[s.infoRow, !dialog && rowsA && s.infoLine, { alignItems: 'center' }, tight && { paddingVertical: 4 }]}>
         {noIcons ? null : <View style={s.infoIcon}><Icon name="chat" size={20} color={d.purple} /></View>}
         <View style={{ flex: 1, gap: 1 }}><Text style={s.rowLabel}>NÜMUNƏ</Text><TapText text={example.en} style={[s.exampleEn, big > 1 && { fontSize: Math.round(18 * big) }, tight && { fontSize: 17 }]} onWord={onWord} /><Text style={[s.moreAz, word && { color: d.slate }]}>{nameSlot(example.az)}</Text></View>
         <PlayButton onPress={() => onPlay(example.en)} size={Math.round(40 * big)} label="Nümunəni dinlə" />
       </View> : null}
-      {note ? <View style={[s.infoRow, (example || !dialog) && s.infoLine, { alignItems: 'center' }, s.tipStrip, tight && { paddingVertical: 4 }]}>
+      {note && rowsB ? <View style={[s.infoRow, (example || (!dialog && rowsA)) && s.infoLine, { alignItems: 'center' }, s.tipStrip, tight && { paddingVertical: 4 }]}>
         {noIcons ? null : <View style={[s.infoIcon, s.tipIcon]}><Icon name="bulb" size={20} color="#B45309" /></View>}
         <Text style={[s.noteText, s.tipText, { flex: 1 }, tight && { fontSize: 14, lineHeight: 19 }]}>{note}</Text>
       </View> : null}
@@ -1052,32 +1141,47 @@ function WordParts({ parts, onPlay, thNote, dense }: { parts: { word: string; az
   </View>;
 }
 function Segments({ items, active, onPick, dense }: { items: { word: string; az: string; fresh?: boolean }[]; active: number; onPick: (k: number) => void; dense?: boolean }) {
-  const [w, setW] = useState(0);
-  const seg = w / Math.max(1, items.length);
-  const x = useSharedValue(0), shown = useSharedValue(active >= 0 && active < items.length ? 1 : 0);
+  // A segment is at least as wide as its word on one line (measured: invisible one-line copies), the rest of the row is
+  // shared; when the words do not fit in one row the segments wrap. Meanings wrap freely. Nothing is shrunk or cut
+  // (owner, 17 Dec 2026: no cut text, and longer languages later — “understand”, “umbrella” were cut in a quarter row).
+  const [need, setNeed] = useState<Record<string, number>>({});
+  const [box, setBox] = useState<Record<number, { x: number; y: number; w: number; h: number }>>({});
+  const px = useSharedValue(0), py = useSharedValue(0), pw = useSharedValue(0), ph = useSharedValue(0);
+  const on = active >= 0 && active < items.length;
+  const shown = useSharedValue(on ? 1 : 0);
+  const b = on ? box[active] : undefined;
   useEffect(() => {
-    const on = active >= 0 && active < items.length;
     shown.value = withTiming(on ? 1 : 0, { duration: 160 });
-    if (on) x.value = withSpring(active * seg, { damping: 18, stiffness: 220 });
-  }, [active, seg, x, shown, items.length]);
-  const pill = useAnimatedStyle(() => ({ opacity: shown.value, transform: [{ translateX: x.value }] }));
-  return <View style={s.segTrack} onLayout={e => setW(e.nativeEvent.layout.width - 8)}>
-    {w > 0 ? <Reanimated.View pointerEvents="none" style={[s.segPill, { width: seg }, pill]} /> : null}
-    {items.map((p, k) => <Pressable key={p.word} accessibilityRole="tab" accessibilityState={{ selected: k === active }} accessibilityLabel={`${p.word}, ${p.az}. Dinlə`} onPress={() => onPick(k)} style={[s.seg, dense && { paddingVertical: 3 }]}>
-      <Text style={[s.segWord, p.fresh && { color: d.purple }]} numberOfLines={1} adjustsFontSizeToFit>{p.word}</Text>
-      <Text style={s.segAz} numberOfLines={1} adjustsFontSizeToFit>{p.az}</Text>
+    if (!b) return;
+    const first = pw.value === 0, go = (v: number) => (first ? v : withSpring(v, { damping: 18, stiffness: 220 }));
+    px.value = go(b.x); py.value = go(b.y); pw.value = go(b.w); ph.value = go(b.h);
+  }, [on, b, px, py, pw, ph, shown]);
+  const pill = useAnimatedStyle(() => ({ opacity: shown.value, width: pw.value, height: ph.value, transform: [{ translateX: px.value }, { translateY: py.value }] }));
+  const pad = s.seg.paddingHorizontal;
+  return <View style={s.segTrack}>
+    <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={s.tvMeasure}>
+      {items.map(p => <View key={p.word} style={{ flexDirection: 'row' }}><Text style={s.segWord} onLayout={e => {
+        const w = e.nativeEvent.layout.width; setNeed(m => (Math.abs((m[p.word] ?? -1) - w) < .5 ? m : { ...m, [p.word]: w }));
+      }}>{p.word}</Text></View>)}
+    </View>
+    {b ? <Reanimated.View pointerEvents="none" style={[s.segPill, pill]} /> : null}
+    {items.map((p, k) => <Pressable key={p.word} accessibilityRole="tab" accessibilityState={{ selected: k === active }} accessibilityLabel={`${p.word}, ${p.az}. Dinlə`} onPress={() => onPick(k)}
+      onLayout={e => { const { x, y, width, height } = e.nativeEvent.layout; setBox(m => ({ ...m, [k]: { x, y, w: width, h: height } })); }}
+      style={[s.seg, need[p.word] != null && { flexBasis: Math.ceil(need[p.word]) + 2 * pad }, dense && { paddingVertical: 3 }]}>
+      <Text style={[s.segWord, p.fresh && { color: d.purple }]}>{p.word}</Text>
+      <Text style={s.segAz}>{p.az}</Text>
     </Pressable>)}
   </View>;
 }
 
 /** “Yeni söz” card on the approved teaching layout. */
-export function WordView({ card, onPlay, onWord, rate, onRate, playing, dense, big }: { card: WordCard; onPlay: (t: string, rate?: number) => void; onWord?: (w: string) => void; rate?: number; onRate?: () => void; playing?: boolean; dense?: boolean; big?: number }) {
+export function WordView({ card, onPlay, onWord, rate, onRate, playing, dense, big, part }: { card: WordCard; onPlay: (t: string, rate?: number) => void; onWord?: (w: string) => void; rate?: number; onRate?: () => void; playing?: boolean; dense?: boolean; big?: number; part?: { page: number; count: number; onBack?: () => void } }) {
   const parts = wordParts(card);
   // Cards start at the top at full size (centering them made the auto-fit shrink the text — user, 25 Nov 2026).
   return <View style={{ gap: dense ? 6 : 10 }}>
     <LearnView chip="Yeni söz" phrases={card.word.split(/\s*·\s*/)} az={card.az} reading={card.reading} ipa={card.pronunciation} structure={card.structure}
-      notes={card.notes} example={{ en: card.example, az: card.exampleAz }} scenes={card.scenes} shortForm={card.shortForm} onPlay={onPlay} onWord={onWord} rate={rate} onRate={onRate} playing={playing} dense={dense} big={big} glossParts={parts.length > 0} />
-    {parts.length ? <WordParts parts={parts} onPlay={onPlay} dense={dense} thNote={!card.notes?.some(n => /\bth\b/i.test(n))} /> : null}
+      notes={card.notes} example={{ en: card.example, az: card.exampleAz }} scenes={card.scenes} shortForm={card.shortForm} onPlay={onPlay} onWord={onWord} rate={rate} onRate={onRate} playing={playing} dense={dense} big={big} glossParts={parts.length > 0} part={part} />
+    {parts.length && (!part || part.page === part.count - 1) ? <WordParts parts={parts} onPlay={onPlay} dense={dense} thNote={!card.notes?.some(n => /\bth\b/i.test(n))} /> : null}
   </View>;
 }
 
@@ -1111,9 +1215,9 @@ function wordParts(card: WordCard) {
 
 const s = StyleSheet.create({
   parts: { gap: 8, padding: 10, borderRadius: 24, backgroundColor: '#fff' },
-  segTrack: { flexDirection: 'row', backgroundColor: '#F1F0F7', borderRadius: 16, padding: 4 },
-  segPill: { position: 'absolute', left: 4, top: 4, bottom: 4, borderRadius: 12, backgroundColor: '#fff', shadowColor: '#0F172A', shadowOpacity: .1, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 2 },
-  seg: { flex: 1, alignItems: 'center', paddingVertical: 6, paddingHorizontal: 4 },
+  segTrack: { flexDirection: 'row', flexWrap: 'wrap', backgroundColor: '#F1F0F7', borderRadius: 16, padding: 4 },
+  segPill: { position: 'absolute', left: 0, top: 0, borderRadius: 12, backgroundColor: '#fff', shadowColor: '#0F172A', shadowOpacity: .1, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 2 },
+  seg: { flexGrow: 1, flexShrink: 0, flexBasis: 0, alignItems: 'center', paddingVertical: 6, paddingHorizontal: 4 },
   segWord: { color: d.title, fontSize: 18, ...font.extrabold },
   segAz: { color: d.inkSoft, fontSize: 13, ...font.semibold },
   slotPill: { color: d.purple, backgroundColor: '#F3F0FF', ...font.extrabold },
@@ -1162,7 +1266,8 @@ const s = StyleSheet.create({
   infoIcon: { width: 38, height: 38, borderRadius: 12, backgroundColor: '#F5F3FF', alignItems: 'center', justifyContent: 'center' },
   infoStrong: { color: d.ink, fontSize: 20, lineHeight: 26, ...font.extrabold },
   patterns: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  pattern: { paddingHorizontal: 14, paddingVertical: 6, borderRadius: 999, backgroundColor: d.purpleSoft },
+  // maxWidth (17 Dec 2026, 360 pt: “three → thirty; four → forty; five → fifty” ran out of the card): a long pattern wraps inside its pill.
+  pattern: { maxWidth: '100%', paddingHorizontal: 14, paddingVertical: 6, borderRadius: 999, backgroundColor: d.purpleSoft },
   patternText: { color: d.ink, fontSize: 17, ...font.extrabold },
   moreRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 2 },
   dialogEn: { color: d.ink, fontSize: 16, lineHeight: 21, ...font.extrabold },
@@ -1271,12 +1376,16 @@ const s = StyleSheet.create({
   tvTail: { position: 'absolute', left: -7, top: '50%', marginTop: -7, width: 14, height: 14, backgroundColor: '#fff', borderLeftWidth: 1.5, borderBottomWidth: 1.5, borderColor: d.purpleSoft, transform: [{ rotate: '45deg' }] },
   tvScaleSpan: { position: 'absolute', height: 8, borderRadius: 4, backgroundColor: '#B3A9D6' },
   tvHeading: { color: d.ink, fontSize: 30, lineHeight: 36, ...font.extrabold },
-  tvForm: { flex: 1, gap: 4, backgroundColor: '#fff', borderRadius: 20, borderWidth: 1.5, borderColor: d.border, padding: 12, ...shadow },
+  // Part marker of a split explanation (1/2, 2/2): same pill shape and lavender as KindChip, outlined so it reads as a marker, not a second chip.
+  tvPartPill: { flexDirection: 'row', alignItems: 'center', gap: 2, borderRadius: 999, borderWidth: 1.5, borderColor: d.border, backgroundColor: '#fff', paddingHorizontal: 10, paddingVertical: 3 },
+  tvPartText: { color: d.purple, fontSize: 13, ...font.extrabold },
+  tvForm: { gap: 4, backgroundColor: '#fff', borderRadius: 20, borderWidth: 1.5, borderColor: d.border, padding: 12, ...shadow },
   tvFormOn: { backgroundColor: '#F4EFFF', borderColor: '#B9A4F2' },
   tvFormLit: { borderColor: d.lavenderMist, borderWidth: 2, shadowColor: d.violetLight, shadowOpacity: .28, shadowRadius: 12 },
   tvTag: { flexShrink: 1, backgroundColor: '#EEF0F5', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
   tvTagText: { color: d.inkSoft, fontSize: 12, letterSpacing: .4, ...font.extrabold },
   tvFormEn: { color: d.ink, fontSize: 28, ...font.extrabold },
+  tvMeasure: { position: 'absolute', left: 0, right: 0, top: 0, opacity: 0, overflow: 'hidden', alignItems: 'flex-start' },
   tvFormAz: { color: d.inkSoft, fontSize: 17, lineHeight: 22, ...font.semibold },
   tvScaleEnd: { color: d.inkSoft, fontSize: 14, ...font.semibold },
   tvScale: { height: 36, justifyContent: 'center' },

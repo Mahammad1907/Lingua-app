@@ -23,6 +23,17 @@ Son yenilənmə: **17 dekabr 2026 (L1: “Thanks!” öz balonunda, “Hamısı�
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 17 dekabr (8) — Sürüşmə mərhələ 2: izah hissələrə bölünür, kəsik mətn yoxdur (yalnız brauzerdə yoxlanıb, 5 ölçü; hesabat `docs/ekran-v2/vizual/audit/SURUSME_360x640.md` §7)
+- [ ] **Müəllim izahı, kiçik telefon** (məs. Bölmə 6 Dərs 7 “What's your favorite food?” izahı): sığmayanda yuxarıda “1/2” görünür, alt düymə “Davam et”; 2-ci hissədə “← 2/2” — oxla geri qayıtmaq olur; “Başa düşdüm” yalnız son hissədədir. Mətnin heç biri itməyib.
+- [ ] **Yeni söz kartı, kiçik telefon** (Bölmə 1 Dərs 7 “Sorry? I don't understand.”): 1/2 məna + qısa forma, 2/2 söz-söz hissələri.
+- [ ] **Forma kartları** (“My favorite food is cake.”, “Lamir's bag / Tessa's cup / Ilora's key”): sığırsa bir sırada, sığmasa 2 sütun, o da sığmasa alt-alta (▶ mətnin yanında); tam ölçüdə, “…” yoxdur.
+- [ ] **“Diqqət” ayrıca hissə** (Bölmə 6 Dərs 2 “Sevirəm / sevmirəm”, kiçik telefon): son hissədə yalnız başlıq və “Diqqət” qutusu — boş görünmür, oxunur.
+- [ ] **Söz-söz seqmentləri** (“understand”, “umbrella”, “sualı qurur, ayrıca tərcümə olunmur”): söz kəsilmir, xırdalanmır; uzun söz geniş seqment alır, sığmayanda ikinci sıraya keçir. Toxunanda ağ seçim düzgün sözün üstünə gedir.
+- [ ] **Səs kartı:** “Tessa · 0:07” adın yanında, altında “Video zəng”; ad uzundursa (“Dostun”) “Üz-üzə · 0:04” alt sətirdə. Heç yerdə “…” yoxdur.
+- [ ] **Söhbət və mesaj ekranları** (kiçik telefon): başlıq bir az alçaqdır, “Onlayn” yazısı görünmür, mesajlar arası boşluq kiçikdir; mətn ölçüsü eynidir.
+- [ ] **Foto kartı ekranları:** şəkil 120 pt-dan kiçik deyil, aydın görünür.
+- [ ] **“Kim nə dedi?”**: yerə qoyulan uzun cümlə iki sətrə keçir, kəsilmir.
+
 ### 🆕 17 dekabr (7) — Sürüşmə 360×640: “sıx” addım (yalnız brauzerdə yoxlanıb; hesabat `docs/ekran-v2/vizual/audit/SURUSME_360x640.md`)
 - [ ] **Kiçik telefon** (360×640 və ya iPhone SE): dinləmə tapşırığı (məs. Bölmə 2 “Nömrəni yığ”, Bölmə 3 Dərs 5 “Dinlə və seç”) sürüşmür. Başlıq bir az alçaqdır (geri düyməsi 44 pt), alt düymələr bir az kiçikdir, situasiya kartında sənəd ikonu yoxdur. Mətn ölçüsü eynidir; toxunmaq rahat olmalıdır.
 - [ ] **Telefon klaviaturası** (“Nömrəni yığ”): “Daxili nömrə” yazısı nömrənin solundadır, düymələr əvvəlki ölçüdədir.
@@ -585,6 +596,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ## 2. Açıq işlər (Claude edəcək)
 
 ### Müvəqqəti həllər (sahib, 16 Dek 2026: “heç nə təxmini olmasın” — bunlar yekun dizayn deyil)
+- **17 Dek 2026 — `adjustsFontSizeToFit` qalan iki yer** (rəqəm ekranı “Nömrəni yığ”, daşlar): bir sətirlik rəqəm/söz telefonda kiçilir; brauzer auditi kəsik göstərmir, telefonda ən kiçik ölçü yoxlanmayıb. Kəsik mətn yoxlaması (`audit.tsx` `cutTexts`) yalnız vebdə işləyir.
 Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burada durur, təhvildə deyilir; həll olunanda siyahıdan çıxır.
 - [ ] **Səsli mesajın müddəti** (“Səsli mesaj · 0:03”, W1/L1): sözlərin sayından hesablanır, səs faylının əsl müddətindən yox (Codex W1 risk 7). Bütün ekranlar üçün birlikdə həll olunacaq.
 - [x] ~~Nəticə paneli kiçik telefonda balonu örtürdü~~ → C variantı (sahib, 16 Dek): yığcam panel (yalnız yer çatmayanda) + söhbət yuxarı qalxır + boş sahə gizlənir.

@@ -4,7 +4,7 @@ import { useContext } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import type { PhotoSpec } from '../../data/designLessonTypes';
-import { nameSlot } from './parts';
+import { nameSlot, SnugFit } from './parts';
 import { Avatar } from './TaskScreens';
 import { ArtFit, useArtLayout } from './fit';
 import { d, font } from './theme';
@@ -12,9 +12,11 @@ import { d, font } from './theme';
 export function PhotoCard({ photo }: { photo: PhotoSpec }) {
   // A picture like any other (17 Dec 2026, 360×640): it shrinks with the screen's picture step (ArtFit), never below ART_MIN.
   const art = useContext(ArtFit); const onArt = useArtLayout();
-  return <View style={s.card} accessibilityLabel={`Şəkil: ${nameSlot(photo.shows)}`}>
+  // Snug (17 Dec 2026, 360×640: the photo the task asks about fell to 105 pt): the frame around it gets lower, so the photo keeps ≥ 120 pt.
+  const snug = useContext(SnugFit);
+  return <View style={[s.card, snug && { padding: 6, gap: 4 }]} accessibilityLabel={`Şəkil: ${nameSlot(photo.shows)}`}>
     <View style={s.head}>
-      <Avatar who={photo.who ?? 'other'} size={30} />
+      <Avatar who={photo.who ?? 'other'} size={snug ? 24 : 30} />
       <Text style={s.from} numberOfLines={1}>{nameSlot(photo.from)}</Text>
     </View>
     <View onLayout={onArt} style={[s.photo, { height: Math.round(PHOTO_H * art) }]}><Text style={s.wait}>Şəkil burada olacaq</Text></View>

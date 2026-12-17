@@ -86,7 +86,8 @@ function DropSlot({ label, value, mark, active, disabled, onPress, refSet }: {
       <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress}
         accessibilityLabel={`${label}: ${shown ?? (mark === 'wrong' ? 'səhv söz, geri qayıtdı' : 'boş yer')}${shown && !disabled ? '. Geri qaytarmaq üçün toxun' : ''}`}
         style={[t.slot, shown ? t.slotFilled : null, active && !shown && t.slotActive, tone(mark)]}>
-        {shown ? <Text numberOfLines={1} style={[t.chipText, { color: ink(mark, d.purple) }]}>{nameSlot(shown)}</Text>
+        {/* Wraps, never “…” (owner, 17 Dec 2026: “Hərf-hərf deyə bilərsən, zəhmət olmasa?” was cut in its place). */}
+        {shown ? <Text style={[t.chipText, { color: ink(mark, d.purple), textAlign: 'center' }]}>{nameSlot(shown)}</Text>
           : mark === 'wrong' ? <Icon name="close" size={18} color={d.redText} /> : null}
       </Pressable>
     </View>
@@ -377,9 +378,12 @@ export function ProfileCard({ task, values, onChange, marks, notes, disabled, on
   };
   const dense = useContext(DenseFit);
   // Compact (2 Dec 2026, screen check: 16–74 pt too tall): smaller head dot, lower rows and chips; text stays.
-  return <View style={{ gap: dense ? 6 : 14 }}>
-    <View style={[t.card, dense && { padding: 8, gap: 4 }, shadow]}>
-      <View style={t.cardHead}><PersonDot tint={1} size={dense ? 28 : 56} /><Text style={[ds.strong, { flex: 1 }]}>Profil</Text></View>
+  // Snug + compact (17 Dec 2026, 360×640: 39 pt too tall): the card's own “Profil” head goes — the screen title “Profil kartı”
+  // already says it; rows, values and chips keep their sizes.
+  const snug = useContext(SnugFit) && dense;
+  return <View style={{ gap: snug ? 4 : dense ? 6 : 14 }}>
+    <View style={[t.card, dense && { padding: 8, gap: 4 }, snug && { padding: 6, gap: 3 }, shadow]} accessibilityLabel={snug ? 'Profil' : undefined}>
+      {snug ? null : <View style={t.cardHead}><PersonDot tint={1} size={dense ? 28 : 56} /><Text style={[ds.strong, { flex: 1 }]}>Profil</Text></View>}
       {task.rows.map(r => {
         const m = marks?.[r.id], on = active === r.id && !disabled;
         return <View key={r.id} style={{ gap: 4 }}>
@@ -394,7 +398,7 @@ export function ProfileCard({ task, values, onChange, marks, notes, disabled, on
       })}
     </View>
     {row && !disabled && row.number ? <PhoneKeypad label={row.label} value={values[row.id] ?? ''} onChange={v => set(row.id, v.replace(/\D/g, '').slice(0, 3), false)} /> : null}
-    {row && !disabled && !row.number ? <View style={[t.tray, dense && { gap: 6 }]}>
+    {row && !disabled && !row.number ? <View style={[t.tray, dense && { gap: 6 }, snug && { rowGap: 4 }]}>
       {(row.options ?? []).map(o => <Pressable key={o} accessibilityRole="radio" accessibilityState={{ selected: values[row.id] === o }} accessibilityLabel={`${row.label}: ${o}`}
         onPress={() => { onSay?.(o); set(row.id, o, true); }} style={({ pressed }) => [t.chip, dense && { minHeight: 40 }, values[row.id] === o && t.chipOn, pressed && { transform: [{ scale: .96 }] }]}>
         <Text style={t.chipText}>{nameSlot(o)}</Text>

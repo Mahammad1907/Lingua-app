@@ -66,7 +66,7 @@ function compare(results) {
 }
 
 function describe(r) {
-  return [r.over > 0 ? `${r.over} pt artıq` : '', r.scroll ? 'sürüşür' : r.over > 0 ? 'kəsilir' : '', r.pic > 0 ? `şəkil ${r.pic} pt · ${Math.round(r.art * 100)}%` : '', r.done ? '' : 'ölçü bitmədi'].filter(Boolean).join(' · ');
+  return [r.over > 0 ? `${r.over} pt artıq` : '', r.scroll ? 'sürüşür' : r.over > 0 ? 'kəsilir' : '', r.pic > 0 ? `şəkil ${r.pic} pt · ${Math.round(r.art * 100)}%` : '', r.cut?.length ? `kəsik mətn: “${r.cut.join('”, “')}”` : '', r.done ? '' : 'ölçü bitmədi'].filter(Boolean).join(' · ');
 }
 
 /** A small static server for the export (an unknown path gets the app's index.html, as on a web host). */

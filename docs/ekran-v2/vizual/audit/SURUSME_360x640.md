@@ -172,3 +172,47 @@ Növbəti addım: hər növün öz sıx forması (söz daşları, söhbət balon
 | `a1_en_b2_d4_2` | `u2d4_c08` | Can you spell it, please? | 1 |
 | `a1_en_b2_d6_2` | `u2d6_c13` | Söhbəti sırala | 1 |
 | `a1_en_b3_d2a_2` | `u3d2b_c02` | the UK | 1 |
+
+## 7. Mərhələ 2 (17 Dek 2026, sahibin qərarları: izah bölünür, qalan ekranlar, foto, kəsik mətn)
+
+Məqsəd (sahib): standart şrift, klaviatura bağlı, 360×640 daxil 5 ölçüdə **0 məcburi sürüşmə, 0 kəsilmiş mətn, oxunaqlı şəkil**. Hamısı ortaq komponentlərdə; heç nə konkret cümləyə və ya tapşırıq ID-sinə bağlı deyil — hər qərar cihazda ölçülür (alman və rus dilləri üçün də işləyir).
+
+### 7.1. Səbəblərə görə qruplar və həll
+
+| Qrup | Səbəb | Ortaq həll |
+|---|---|---|
+| **Müəllim izahı** (sahib: A variantı) | uzun qayda bir ekrana sığmır | `DesignLesson.tsx` `splitExplain`: sıx + yığcam da sığmayanda (hissələr yığcamdan əvvəl yadda saxlanan tam ölçülərdən seçilir — hər hissə tam ölçüdə açılır) bölmə sərhədlərində hissələrə bölünür; son bölmə ilə “Diqqət” birlikdə sığmasa “Diqqət” öz hissəsinə keçir; “1/2 · 2/2” göstəricisi (`PartPill`, geri ox), “Davam et” → növbəti hissə, “Başa düşdüm” yalnız sonuncuda; mətn itmir, XP/irəliləmə dəyişmir. Bölünəndə kart tam ölçüyə qayıdır (sıx/kiçik şəkil yox). Hissələr ölçülmüş blok hündürlüklərindən seçilir. |
+| **Yeni söz / Öyrən** (izahın davamı) | eyni səbəb | eyni bölmə, 2 hissə: məna + forma / nümunə. Öyrən kartı yalnız nümunəsi olanda bölünür (boş 2-ci hissə olmasın). *Təsdiqlənmiş izah bölməsinin genişlənməsidir — sahib istəsə geri alınır.* |
+| **Söhbət / mesaj / profil / sırala / boşluq** | sıx addım bu növlərin öz boşluqlarına çatmırdı | sıx forma: `ChatThread`, `ChatTimeline` (başlıq 2 pt, “Onlayn” gizli, boşluq 4), `GapBoard`, `OrderBoard`, `GapSentence`, `SayBubble`, `ProfileCard` (başlıq gizli), `PhotoCard`. Şrift eyni, toxunma ≥ 44 pt. |
+| **Foto kiçik** (13 ekran) | şəkil 0.4-ə qədər kiçilirdi, sonra kart sığırdı | şəkil yalnız oxunaqlı həddə qədər kiçilir: `PIC_READABLE = 120` pt (`fit.ts`), sonra yığcam addım; şəkil başa düşmək üçün lazımdırsa daha kiçilmir. |
+| **Kəsik mətn** (yeni ölçü) | `numberOfLines` + “…”, ya da `adjustsFontSizeToFit` (vebdə “…”, telefonda xırdalanır) | aşağıdakı 7.2 |
+
+### 7.2. Kəsik mətn — yeni yoxlama və düzəlişlər
+
+- **Yoxlama:** `src/app/audit.tsx` `cutTexts()` dərs ekranındakı hər mətni yoxlayır (“…” ilə kəsilən və ya sətir limiti ilə gizlənən); `scripts/audit-fit.cjs` “kəsik mətn: …” yazır. İlk ölçmə: 171 ekran (360×640).
+- **Forma kartları (Müəllim izahı, `FormPairs`):** sıranın eni və hər formanın bir sətirlik eni ölçülür; əvvəl hamısı bir sırada, sığmasa 2 sütun, o da sığmasa 1 sütun. Tək sütunda ▶ mətnin yanında durur (kart ~40 pt alçaq). Mətn tam ölçüdədir, kiçilmir, kəsilmir.
+- **Söz-söz (Segments):** hər seqment ən azı öz sözünün enində (ölçülür), qalan yer bölünür; sığmayanda ikinci sıraya keçir; məna sətri limitsizdir. Ağ “pill” seqmentin ölçülmüş yerinə gedir.
+- **Səs kartı:** “ad · 0:07” bir sətrə sığırsa uzunluq adın yanında (boz), növ ikinci sətirdə; sığmırsa uzunluq növün yanına keçir. Heç bir sətir “…” olmur, iki sətrə keçə bilər; “· 0:07” bir yerdə qalır.
+- **“Nümunə:”** sətri və **“Kim nə dedi?”** yerindəki söz iki sətrə keçə bilər.
+
+### 7.3. Nəticə (brauzer, Chromium, 5 ölçü; telefonda yoxlanmayıb)
+
+1447 ekran hər ölçüdə (hər dərs, 4 vəziyyət; bölünən izahın hər hissəsi ayrıca), `scripts/audit-fit.cjs`, export build:
+
+| Ölçü | Mərhələ 1-dən sonra (sürüşən / kiçik şəkil, `fit-known`) | Kəsik mətn (ilk ölçmə) | Mərhələ 2-dən sonra |
+|---|---|---|---|
+| 360×640 | 74 | 171 | **0** |
+| 375×667 | 45 | — | **0** |
+| 360×740 | 15 | — | **0** |
+| 390×844 | 5 | — | **0** |
+| 430×932 | 1 | — | **0** |
+
+`scripts/lib/fit-known.json` boşdur (`{}`): istisna qalmadı; GitHub “Ekran sığması” hər yeni sürüşmə, kəsik mətn və kiçik şəkli qırmızı göstərir.
+Ölçü ilə alınan qərarlar: izah yığcam halda da sığmayanda bölünür; 390×844-də də bir neçə izah kartı (məs. `u5d2_c07t`, `u6d3_c04t`) hissələrə bölünür — orada da yığcam forma sığmır (brauzerdə yoxlandı).
+
+### 7.4. Yoxlanmayanlar
+
+- Telefon (iPhone, Android), açıq klaviatura, böyük şrift.
+- `adjustsFontSizeToFit` qalan iki yer: rəqəm ekranı (Nömrəni yığ) və daşlar — bir sətirlik rəqəm/söz, telefonda kiçilir; vebdə audit onları kəsik göstərməyib.
+- Audit tapşırıq ekranını (4 vəziyyət) yoxlayır; nəticə vərəqləri (`LessonSheets`), canlı söhbət (`LiveChat`), şəxs etiketləri, profil sətir dəyəri, foto “kimdən”, ekran növü çipi (`KindChip`) hələ bir sətir limitlidir — orada kəsik audit tərəfindən görülmədi, amma bütün vəziyyətlər yoxlanmayıb (növbəti addım: bu yerləri də ölçü ilə düzülüşə keçirmək).
+- Söhbətdə tərəfdaşın adı 2 sətir limitlidir (ad üçün kifayətdir).

@@ -12,11 +12,28 @@ import { Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions,
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import DesignLesson, { type AuditRow } from '../components/design/DesignLesson';
 import { designLessons } from '../data/designLessons';
+import { PIC_READABLE } from '../components/design/fit';
 
 /** A picture lower than this on screen is too small to read (pt), or shrunk below this share of its full size. */
-const SMALL_PIC_PT = 120;
+const SMALL_PIC_PT = PIC_READABLE;
 const SMALL_ART = 0.6;
 const smallPic = (r: AuditRow) => r.pic > 0 && (r.pic < SMALL_PIC_PT || r.art < SMALL_ART);
+/** Owner, 17 Dec 2026: no cut text. On the web a text the screen cuts ends in “…” (one line) or has more lines than it may
+ *  show; a text that is cut on the web is too long for its place on the phone too (there it shrinks or ends in “…”). */
+const cutTexts = (): string[] => {
+  if (Platform.OS !== 'web' || typeof document === 'undefined') return [];
+  const root = document.getElementById('fit-lesson'); if (!root) return [];
+  const out: string[] = [];
+  root.querySelectorAll('[dir="auto"]').forEach(e => {
+    const el = e as HTMLElement; if (!el.offsetParent) return;
+    const st = getComputedStyle(el) as CSSStyleDeclaration & { webkitLineClamp?: string };
+    const oneLine = st.textOverflow === 'ellipsis' && el.scrollWidth > el.clientWidth + 1;
+    const lines = Boolean(st.webkitLineClamp && st.webkitLineClamp !== 'none') && el.scrollHeight > el.clientHeight + 1;
+    if (oneLine || lines) out.push((el.innerText || el.textContent || '').replace(/\s+/g, ' ').slice(0, 40));
+  });
+  return out;
+};
+const bad = (r: AuditRow) => r.over > 0 || r.scroll || smallPic(r) || Boolean(r.cut?.length);
 
 export default function AuditScreen() {
   const router = useRouter(); const insets = useSafeAreaInsets(); const { width, height } = useWindowDimensions();
@@ -42,14 +59,14 @@ export default function AuditScreen() {
 
   if (running) {
     const run = runs[at];
-    return <View style={{ flex: 1 }}>
+    return <View style={{ flex: 1 }} nativeID="fit-lesson">
       <DesignLesson key={`${at}-${run.lesson.id}-${run.variant}`} source={run.lesson} audit={{
         variant: run.variant,
-        onCard: row => { setChecked(n => n + 1); if (row.over > 0 || row.scroll || smallPic(row)) setRows(r => [...r, row]); },
+        onCard: raw => { const cut = cutTexts(); const row = cut.length ? { ...raw, cut } : raw; setChecked(n => n + 1); if (bad(row)) setRows(r => [...r, row]); },
         onDone: () => setAt(a => a + 1),
       }} />
       <View style={[s.bar, { top: insets.top + 4 }]}>
-        <Text style={s.barText}>Yoxlanılır {at + 1}/{runs.length} · {checked} ekran · {rows.filter(r => r.over > 0 || r.scroll).length} sığmır · {rows.filter(smallPic).length} kiçik şəkil</Text>
+        <Text style={s.barText}>Yoxlanılır {at + 1}/{runs.length} · {checked} ekran · {rows.filter(r => r.over > 0 || r.scroll).length} sığmır · {rows.filter(smallPic).length} kiçik şəkil · {rows.filter(r => r.cut?.length).length} kəsik mətn</Text>
         <Pressable accessibilityRole="button" onPress={() => setStopped(true)} hitSlop={8}><Text style={s.stop}>Dayandır</Text></Pressable>
       </View>
     </View>;
@@ -64,7 +81,7 @@ export default function AuditScreen() {
       {rows.map((r, i) => <View key={i} style={s.row}>
         <Text style={s.rowTitle}>Bölmə {r.unit} · {r.lesson} · №{r.number}{r.variant === 'review' ? ' (2-ci variant)' : ''}</Text>
         <Text style={s.rowText}>{r.title}</Text>
-        <Text style={s.rowNote}>{[r.over > 0 ? `${r.over} pt artıq` : r.scroll ? '' : '', r.scroll ? 'sürüşür' : r.over > 0 ? 'kəsilir' : '', r.snug ? 'sıx' : '', r.dense ? 'yığcam' : '', r.pic > 0 ? `şəkil ${r.pic} pt · ${Math.round(r.art * 100)}%${smallPic(r) ? ' (kiçik)' : ''}` : '', !r.done ? 'ölçü bitmədi' : ''].filter(Boolean).join(' · ')}</Text>
+        <Text style={s.rowNote}>{[r.over > 0 ? `${r.over} pt artıq` : r.scroll ? '' : '', r.scroll ? 'sürüşür' : r.over > 0 ? 'kəsilir' : '', r.snug ? 'sıx' : '', r.dense ? 'yığcam' : '', r.pic > 0 ? `şəkil ${r.pic} pt · ${Math.round(r.art * 100)}%${smallPic(r) ? ' (kiçik)' : ''}` : '', r.cut?.length ? `kəsik mətn: ${r.cut.join(' | ')}` : '', !r.done ? 'ölçü bitmədi' : ''].filter(Boolean).join(' · ')}</Text>
       </View>)}
     </ScrollView>
     <View style={[s.actions, { paddingBottom: insets.bottom + 12 }]}>
