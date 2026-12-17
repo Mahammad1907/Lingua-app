@@ -10,8 +10,11 @@ import { safelyReadRecorder, safelyStopRecorder } from '../../utils/recordedAudi
 import type { SpokenAnswer, UnverifiedRecording } from '../../utils/speechTurn';
 import Icon from './Icons';
 import VoiceOrb, { ORB, ORB_BOX } from './VoiceOrb';
-import { DenseFit } from './parts';
+import { DenseFit, SnugFit } from './parts';
 const DENSE_ORB = 0.78;
+/** Snug + compact (17 Dec 2026, 360×640): the orb a little smaller again (mic 76 pt); its box never gets lower than the
+ *  mic itself + 8, so the button never overlaps the lines above and below it. */
+const SNUG_ORB = 0.68;
 import { d, font } from './theme';
 
 /**
@@ -159,9 +162,10 @@ function MicView({ active, level, disabled, status, message, onIn, onOut }: { ac
   const hide = active ? { opacity: 0 } : null;
   // Compact (30 Nov 2026): only when the screen does not fit — the orb is drawn smaller (its own graphic only,
   // never the card) and the second hint line goes away.
-  const dense = useContext(DenseFit);
+  const dense = useContext(DenseFit); const snug = useContext(SnugFit) && dense;
+  const k = snug ? SNUG_ORB : DENSE_ORB;
   return <View style={s.wrap}>
-    <View style={[s.orbBox, dense && { transform: [{ scale: DENSE_ORB }], marginVertical: -45 - (ORB_BOX * (1 - DENSE_ORB)) / 2 }]}>
+    <View style={[s.orbBox, dense && { transform: [{ scale: k }], marginVertical: snug ? Math.max(-45 - (ORB_BOX * (1 - k)) / 2, (ORB * k + 8 - ORB_BOX) / 2) : -45 - (ORB_BOX * (1 - k)) / 2 }]}>
       <VoiceOrb active={active} disabled={disabled} level={level} />
       <Pressable accessibilityRole="button" accessibilityLabel={active ? 'Dinləyirəm. Susanda cavabın göndəriləcək.' : 'Mikrofon. Basılı saxla və danış, və ya bir dəfə toxun və danış. Susanda cavabın göndəriləcək.'} accessibilityState={{ disabled, busy: active }}
         disabled={disabled} onPressIn={pressIn} onPressOut={pressOut} style={s.mic}>

@@ -14,7 +14,7 @@ import { missingScenes, sceneImage } from '../../config/sceneImages';
 import type { ChatLine, DrawnScene as DrawnSceneData, ExplainCard, MatchTask, WordCard, Who } from '../../data/designLessonTypes';
 import { glossOf } from '../../data/unit1/glossary';
 import Icon, { type IconName } from './Icons';
-import { DenseFit, ds, KindChip, nameSlot, Pop, tapHaptic, TalkFit } from './parts';
+import { DenseFit, SnugFit, ds, KindChip, nameSlot, Pop, tapHaptic, TalkFit } from './parts';
 import { ArtReport, useArtFit, useArtLayout } from './fit';
 import { d, font, radius, shadow } from './theme';
 import { FACE_BOXES, faceCrop } from './avatarStandard';
@@ -837,7 +837,7 @@ export function TeacherView({ card, onPlay, playing = false }: { card: ExplainCa
         </> : null}
         {sec.build ? <>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>{sec.build.parts.map((p, k) => <View key={k} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            {k ? <Text style={ds.strong}>+</Text> : null}<View style={[s.tvPair, { flex: 0, backgroundColor: k % 2 ? d.orangeSoft : d.purpleSoft }]}><Text style={ds.strong}>{nameSlot(p)}</Text></View></View>)}</View>
+            {k ? <Text style={ds.strong}>+</Text> : null}<View style={[s.tvPiece, { backgroundColor: k % 2 ? d.orangeSoft : d.purpleSoft }]}><Text style={ds.strong}>{nameSlot(p)}</Text></View></View>)}</View>
           {sec.build.examples.map(e => <View key={e.en} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
             <SoundButton size={dense ? 30 : 36} label={`Dinlə: ${e.en}`} onPress={() => onPlay(e.en)} />
             <View style={{ flex: 1 }}><Text style={ds.strong}>{nameSlot(e.en)}</Text><Text style={[ds.body, { color: d.lavenderText }]}>{e.az}</Text></View></View>)}
@@ -893,7 +893,9 @@ export function CountryMap({ map, options, value, onPick, mark, disabled }: {
 /** “Dinlə və təkrarla”: the phrase, with the stressed word in orange. */
 export function PhraseCard({ text, stress, note, reading }: { text: string; stress?: string; note?: string; reading?: string }) {
   const parts = stress ? text.split(new RegExp(`(\\b${stress.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b)`)) : [text];
-  return <View style={s.phrase}>
+  // Snug (17 Dec 2026): less padding, same text.
+  const snug = useContext(SnugFit);
+  return <View style={[s.phrase, snug && { padding: 12, gap: 4 }]}>
     <Text style={s.phraseText}>{parts.map((p, i) => p === stress ? <Text key={i} style={{ color: d.orangeText }}>{p}</Text> : nameSlot(p))}</Text>
     {reading ? <Reading text={reading} /> : null}
     {note ? <Text style={s.phraseNote}>{note}</Text> : null}
@@ -909,9 +911,10 @@ export function Reading({ text, left }: { text: string; left?: boolean }) {
   </Text>;
 }
 
-function InfoRow({ icon, label, children, first, tight }: { icon: IconName; label: string; children: ReactNode; first?: boolean; tight?: boolean }) {
+function InfoRow({ icon, label, children, first, tight, bare }: { icon: IconName; label: string; children: ReactNode; first?: boolean; tight?: boolean;
+  /** Snug (17 Dec 2026): no decorative icon — the text gets its 50 pt of width (fewer lines). */ bare?: boolean }) {
   return <View style={[s.infoRow, !first && s.infoLine, tight && { paddingVertical: 4 }]}>
-    <View style={s.infoIcon}><Icon name={icon} size={18} color={d.purple} /></View>
+    {bare ? null : <View style={s.infoIcon}><Icon name={icon} size={18} color={d.purple} /></View>}
     <View style={{ flex: 1, gap: tight ? 2 : 4 }}><Text style={s.rowLabel}>{label.toLocaleUpperCase('az')}</Text>{children}</View>
   </View>;
 }
@@ -957,6 +960,9 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
   // Compact: a list of 3+ phrases (thirteen · fourteen · …) flows as one wrapped line instead of one line each (30 Nov 2026).
   // Roomy by default; compact only on cards that would not fit (user, 25 Nov 2026: “why is it squeezed”).
   const tight = Boolean(dense);
+  // Snug + compact (17 Dec 2026, 360×640: Yeni söz cards were up to 176 pt too tall): the rows' decorative icons go, so
+  // the text and the Quruluşu pills get the full width; nothing is hidden.
+  const noIcons = useContext(SnugFit) && tight;
   void ipa;
   // No repeats on Yeni söz (user, 25 Nov 2026): a Quruluşu that only restates the phrase and a note that only glosses
   // the words (the strip below already does) are hidden. Rows keep their natural size (approved picture, 25 Nov 2026).
@@ -989,7 +995,7 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
       {hero ? <View style={[s.heroPic, tight && { width: 96, height: 96, borderRadius: 16 }]}>
         <Image source={image} style={{ width: '100%', height: '100%' }} contentFit="cover" accessibilityIgnoresInvertColors />
       </View> : null}
-      <View style={[s.bannerBubble, hero && { flex: 1, paddingHorizontal: 0, paddingVertical: 0 }, tight && { paddingVertical: hero ? 0 : 8, gap: 4 }]}>
+      <View style={[s.bannerBubble, hero && { flex: 1, paddingHorizontal: 0, paddingVertical: 0 }, tight && { paddingVertical: hero ? 0 : noIcons ? 4 : 8, gap: 4 }]}>
         {/* Short phrase pairs on one line: “Hello! · Hi!” (user, 25 Nov 2026). */}
         {(oneLine || (tight && phrases.length > 2) ? [phrases.join(' · ')] : phrases).map(p => <Text key={p} accessibilityRole="header" style={[s.bannerText, big > 1 && { fontSize: Math.round((long ? 24 : 30) * big), lineHeight: Math.round((long ? 30 : 36) * big) }, big === 1 && long && { fontSize: 24, lineHeight: 30 }, tight && phrases.length > 1 && !oneLine && { fontSize: 22, lineHeight: 27 }, hero && long && { fontSize: tight ? 20 : 22, lineHeight: tight ? 25 : 28 }]}>{nameSlot(p)}</Text>)}
         {reading ? <Reading text={reading} /> : null}
@@ -1002,10 +1008,10 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
       </View>
     </View>}
     <View style={[s.info, s.softShadow, s.infoTight]}>
-      {dialog ? null : <InfoRow first icon="tag" label="Mənası" tight={tight}><Slotted text={az} style={[s.infoStrong, big > 1 && { fontSize: Math.round(20 * big), lineHeight: Math.round(26 * big) }, tight && { fontSize: 18, lineHeight: 23 }]} /></InfoRow>}
+      {dialog ? null : <InfoRow first icon="tag" label="Mənası" tight={tight} bare={noIcons}><Slotted text={az} style={[s.infoStrong, big > 1 && { fontSize: Math.round(20 * big), lineHeight: Math.round(26 * big) }, tight && { fontSize: 18, lineHeight: 23 }]} /></InfoRow>}
       {shortForm ? <View style={[s.infoRow, s.infoLine, { alignItems: 'center', paddingVertical: tight ? 4 : 6 }]} accessibilityLabel="Qısa forma">
         {/* Short forms are explained where they first appear, without grammar terms (20 Nov 2026). */}
-        <View style={s.infoIcon}><Icon name="layers" size={20} color={d.purple} /></View>
+        {noIcons ? null : <View style={s.infoIcon}><Icon name="layers" size={20} color={d.purple} /></View>}
         <View style={{ flex: 1, gap: 3 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
             <Text style={s.rowLabel}>QISA FORMA</Text>
@@ -1017,14 +1023,14 @@ export function LearnView({ chip, title, lead, phrases, az, reading, ipa, struct
           <Text style={s.partAz}>{tight ? "Mənası eynidir; (') düşən hərfin yeridir." : "Danışıqda qısa deyilir, mənası eynidir. (') düşən hərfin yerini göstərir."}</Text>
         </View>
       </View> : null}
-      {showStructure ? <InfoRow icon="layers" label="Quruluşu" tight={tight}><View style={[s.patterns, tight && { gap: 6 }]}>{structure.map(p => <Pattern key={p} text={p} small={tight} />)}</View></InfoRow> : null}
+      {showStructure ? <InfoRow icon="layers" label="Quruluşu" tight={tight} bare={noIcons}><View style={[s.patterns, tight && { gap: 6 }]}>{structure.map(p => <Pattern key={p} text={p} small={tight} />)}</View></InfoRow> : null}
       {example ? <View style={[s.infoRow, !dialog && s.infoLine, { alignItems: 'center' }, tight && { paddingVertical: 4 }]}>
-        <View style={s.infoIcon}><Icon name="chat" size={20} color={d.purple} /></View>
+        {noIcons ? null : <View style={s.infoIcon}><Icon name="chat" size={20} color={d.purple} /></View>}
         <View style={{ flex: 1, gap: 1 }}><Text style={s.rowLabel}>NÜMUNƏ</Text><TapText text={example.en} style={[s.exampleEn, big > 1 && { fontSize: Math.round(18 * big) }, tight && { fontSize: 17 }]} onWord={onWord} /><Text style={[s.moreAz, word && { color: d.slate }]}>{nameSlot(example.az)}</Text></View>
         <PlayButton onPress={() => onPlay(example.en)} size={Math.round(40 * big)} label="Nümunəni dinlə" />
       </View> : null}
       {note ? <View style={[s.infoRow, (example || !dialog) && s.infoLine, { alignItems: 'center' }, s.tipStrip, tight && { paddingVertical: 4 }]}>
-        <View style={[s.infoIcon, s.tipIcon]}><Icon name="bulb" size={20} color="#B45309" /></View>
+        {noIcons ? null : <View style={[s.infoIcon, s.tipIcon]}><Icon name="bulb" size={20} color="#B45309" /></View>}
         <Text style={[s.noteText, s.tipText, { flex: 1 }, tight && { fontSize: 14, lineHeight: 19 }]}>{note}</Text>
       </View> : null}
     </View>
@@ -1285,6 +1291,9 @@ const s = StyleSheet.create({
   tvCard: { backgroundColor: '#fff', borderRadius: 22, borderWidth: 1.5, borderColor: d.purpleSoft, padding: 16, gap: 14, ...shadow },
   tvDivider: { borderTopWidth: 1, borderTopColor: d.purpleSoft, paddingTop: 14 },
   tvPair: { flex: 1, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10 },
+  /** A piece of a “build” formula: its own text width (as tvPair with flex 0 on a phone; on the web flex 0 meant a 0 width
+   *  and the words stood letter by letter — screen check 17 Dec 2026). */
+  tvPiece: { borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10 },
   tvBig: { color: d.ink, fontSize: 22, ...font.extrabold },
   tvPlay: { width: 44, height: 44, borderRadius: 22, backgroundColor: d.purple, alignItems: 'center', justifyContent: 'center' },
   mapBox: { width: '100%', aspectRatio: 1.55, borderRadius: 18, overflow: 'hidden', borderWidth: 1, borderColor: d.border, backgroundColor: '#E3EEFB' },
@@ -1308,9 +1317,12 @@ export function PhoneKeypad({ value, onChange, disabled, mark, label }: { value:
   const color = markColor(mark, d.ink);
   // Compact (30 Nov 2026, screen check: every keypad screen was 64 pt too tall): lower keys and display, same widths and text.
   const dense = useContext(DenseFit);
+  // Snug (17 Dec 2026, 360×640): only the gaps get smaller — the label stays above the number, so the number keeps its full
+  // width and size (a row layout shrank “050 555 12 34” to ~20 pt, review 17 Dec 2026); keys keep their size.
+  const snug = useContext(SnugFit);
   const kh = dense ? 40 : 52;
-  return <View style={[n.phone, dense && { gap: 8 }]}>
-    <View style={[n.display, dense && { paddingVertical: 4 }, mark === 'correct' && { borderColor: d.green }, mark === 'wrong' && { borderColor: d.red }]} accessibilityLabel={`${label}: ${value || 'boş'}`}>
+  return <View style={[n.phone, dense && { gap: 8 }, snug && { gap: 6 }]}>
+    <View style={[n.display, dense && { paddingVertical: 4 }, snug && n.displaySnug, mark === 'correct' && { borderColor: d.green }, mark === 'wrong' && { borderColor: d.red }]} accessibilityLabel={`${label}: ${value || 'boş'}`}>
       <Text style={n.displayLabel}>{label}</Text>
       <Text style={[n.displayText, dense && { lineHeight: 34 }, { color }, !value && { color: d.purpleDisabledText }]} numberOfLines={1} adjustsFontSizeToFit>{value ? groupDigits(value) : '— — —'}</Text>
     </View>
@@ -1369,6 +1381,7 @@ export function FormSheet({ title, subtitle, cover, children }: { title: string;
 const n = StyleSheet.create({
   phone: { gap: 14, alignItems: 'center' },
   display: { alignSelf: 'stretch', borderRadius: 20, borderWidth: 2, borderColor: d.border, backgroundColor: '#fff', paddingHorizontal: 18, paddingVertical: 10, gap: 2 },
+  displaySnug: { paddingVertical: 4, gap: 0 },
   displayLabel: { color: d.lavenderText, fontSize: 14, ...font.bold },
   displayText: { fontSize: 32, lineHeight: 40, letterSpacing: 2, ...font.extrabold },
   keys: { width: 264, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 },

@@ -7,7 +7,7 @@ import Svg, { Circle, Defs, Ellipse, LinearGradient, Path, Rect as SvgRect, Stop
 import type { ChoiceTask, DragTask, ProfileTask } from '../../data/designLessonTypes';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import Icon from './Icons';
-import { DenseFit, ds, nameSlot } from './parts';
+import { DenseFit, ds, nameSlot, SnugFit } from './parts';
 import { FormSheet, PhoneKeypad, RoomArt } from './TaskScreens';
 import { ROOM_PLACES } from '../../data/scenePlaces';
 import { ArtReport, useArtFit } from './fit';
@@ -109,17 +109,19 @@ export function DragBoard({ task, placed, onChange, marks, disabled, onSay }: {
   const wrongWords = new Set(Object.entries(placed).filter(([pid]) => marks?.[pid] === 'wrong').map(([, w]) => w));
   // Compact (30 Nov 2026, screen check): smaller person dots and gaps — text sizes stay.
   const dense = useContext(DenseFit);
-  return <View style={{ gap: dense ? 10 : 18 }}>
+  // Snug (17 Dec 2026, 360×640): smaller dots and gaps again; the slots and word chips keep their touch size.
+  const snug = useContext(SnugFit) && dense;
+  return <View style={{ gap: snug ? 6 : dense ? 10 : 18 }}>
     <View style={t.people}>
-      {task.people.map((p, i) => <View key={p.id} style={t.person}>
-        <PersonDot tint={i} size={dense ? 40 : 52} />
+      {task.people.map((p, i) => <View key={p.id} style={[t.person, snug && { gap: 4 }]}>
+        <PersonDot tint={i} size={snug ? 32 : dense ? 40 : 52} />
         {p.label ? <Text numberOfLines={1} style={t.personLabel}>{nameSlot(p.label)}</Text> : null}
         <DropSlot label={p.label || `${i + 1}-ci adam`} value={placed[p.id]} mark={marks?.[p.id]} active={Boolean(selected)} disabled={disabled}
           refSet={v => { refs.current[p.id] = v; }}
           onPress={() => { if (selected) put(p.id, selected); else if (placed[p.id]) { const { [p.id]: _gone, ...rest } = placed; onChange(rest); } }} />
       </View>)}
     </View>
-    <View style={t.tray}>
+    <View style={[t.tray, snug && { gap: 6 }]}>
       {task.chips.filter(c => !live.includes(c)).map(c => <DragChip key={c} word={c} selected={selected === c} wrong={wrongWords.has(c)} disabled={disabled}
         onGrab={measure} onTap={() => { onSay?.(c); setSelected(v => v === c ? '' : c); }}
         onDrop={(x, y) => {

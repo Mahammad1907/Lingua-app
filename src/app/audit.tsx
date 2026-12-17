@@ -3,9 +3,12 @@
 // lets the lesson screen fit it as usual, and lists the screens that still do not fit (they would scroll).
 // 2 Dec 2026 (user): it also lists screens where a picture had to shrink too much (SMALL_PIC_PT / SMALL_ART).
 // Opened from the lesson menu (⚙) in Expo Go / a dev build. Nothing is saved; no sound is played.
-import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+// 17 Dec 2026 (owner: “gələcəkdə yeni ekranlarda sürüşmə … aşkar edilsin”): the same check runs in a browser at five phone
+// sizes (scripts/audit-fit.cjs, CI). On the web it takes ?from=&to= (a slice of the lessons, so several pages share the
+// work) and leaves its result in window.__fitAudit; nothing changes on the phone.
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import DesignLesson, { type AuditRow } from '../components/design/DesignLesson';
 import { designLessons } from '../data/designLessons';
@@ -17,16 +20,25 @@ const smallPic = (r: AuditRow) => r.pic > 0 && (r.pic < SMALL_PIC_PT || r.art < 
 
 export default function AuditScreen() {
   const router = useRouter(); const insets = useSafeAreaInsets(); const { width, height } = useWindowDimensions();
-  const runs = useMemo(() => designLessons.flatMap(l => {
-    const hasReview = l.cards.some(c => 'review' in c && Boolean((c as { review?: unknown }).review));
-    return [{ lesson: l, variant: 'main' as const }, ...(hasReview ? [{ lesson: l, variant: 'review' as const }] : [])];
-  }), []);
+  const params = useLocalSearchParams<{ from?: string; to?: string }>();
+  const { runs, total } = useMemo(() => {
+    const all = designLessons.flatMap(l => {
+      const hasReview = l.cards.some(c => 'review' in c && Boolean((c as { review?: unknown }).review));
+      return [{ lesson: l, variant: 'main' as const }, ...(hasReview ? [{ lesson: l, variant: 'review' as const }] : [])];
+    });
+    const from = Number(params.from ?? 0) || 0, to = params.to ? Number(params.to) : all.length;
+    return { runs: Platform.OS === 'web' ? all.slice(from, to) : all, total: all.length };
+  }, [params.from, params.to]);
   const [at, setAt] = useState(0);
   const [checked, setChecked] = useState(0);
   const [rows, setRows] = useState<AuditRow[]>([]);
   const [stopped, setStopped] = useState(false);
   const restart = () => { setAt(0); setChecked(0); setRows([]); setStopped(false); };
   const running = !stopped && at < runs.length;
+  // Browser runs (scripts/audit-fit.cjs) read the result from here.
+  useEffect(() => {
+    if (Platform.OS === 'web') (globalThis as { __fitAudit?: unknown }).__fitAudit = { done: !running, runs: runs.length, total, checked, rows, width, height };
+  }, [running, runs.length, total, checked, rows, width, height]);
 
   if (running) {
     const run = runs[at];
@@ -52,7 +64,7 @@ export default function AuditScreen() {
       {rows.map((r, i) => <View key={i} style={s.row}>
         <Text style={s.rowTitle}>Bölmə {r.unit} · {r.lesson} · №{r.number}{r.variant === 'review' ? ' (2-ci variant)' : ''}</Text>
         <Text style={s.rowText}>{r.title}</Text>
-        <Text style={s.rowNote}>{[r.over > 0 ? `${r.over} pt artıq` : r.scroll ? '' : '', r.scroll ? 'sürüşür' : '', r.dense ? 'yığcam' : '', r.pic > 0 ? `şəkil ${r.pic} pt · ${Math.round(r.art * 100)}%${smallPic(r) ? ' (kiçik)' : ''}` : '', !r.done ? 'ölçü bitmədi' : ''].filter(Boolean).join(' · ')}</Text>
+        <Text style={s.rowNote}>{[r.over > 0 ? `${r.over} pt artıq` : r.scroll ? '' : '', r.scroll ? 'sürüşür' : r.over > 0 ? 'kəsilir' : '', r.snug ? 'sıx' : '', r.dense ? 'yığcam' : '', r.pic > 0 ? `şəkil ${r.pic} pt · ${Math.round(r.art * 100)}%${smallPic(r) ? ' (kiçik)' : ''}` : '', !r.done ? 'ölçü bitmədi' : ''].filter(Boolean).join(' · ')}</Text>
       </View>)}
     </ScrollView>
     <View style={[s.actions, { paddingBottom: insets.bottom + 12 }]}>

@@ -1,93 +1,174 @@
-# Dinləmə tapşırıqlarında sürüşmə — 360×640 (17 Dek 2026)
+# Sürüşmə 360×640 — səbəb, düzəliş, nəticə (17 Dek 2026)
 
-**Necə ölçüldü:**
-- `expo export --platform web`, Chromium 360×640.
-- Hər tapşırıq tək açıldı (müvəqqəti `only` süzgəci).
-- Ölçülən: səhifənin və ya içdəki sürüşən blokun artığı (`scrollHeight − clientHeight`, pt).
-- Yoxlanan: Bölmə 1–6-nın 128 dinləmə tapşırığı (`choice`, `write`, `match`, `drag`, `two`, `profile` + `audio`).
+Sahibin tapşırığı (17 Dek): 128 dinləmə tapşırığının 75-i 360×640-da sürüşürdü. Kök səbəbi tapmaq, ortaq sistemdə düzəltmək, başqa ekran növlərini də yoxlamaq, avtomatik qoruyucu qurmaq.
 
-**Nəticə:**
-- 128 tapşırığın **75-i sürüşür**. Bu, L1 işindən əvvəl də belə idi; ölçmə L1 dəyişikliyi olmadan quruldu.
-- Qayda 9 (dərs ekranı sürüşmür) bu ölçüdə pozulur.
-- Nümunə: “Nömrəni yığ” (u2d1a_c07): rəqəm klaviaturası 93 pt sığmır. Həmin ekranda “Kömək” düyməsi də sağ kənardan çıxır.
-- Telefonda baxılmalıdır: real telefonun 360×640 ekranında status zolağı və naviqasiya ayrıca yer tutur.
+## 1. Kök səbəb
 
-Ayrıca iş kimi planlaşdırılmalıdır (`YOXLAMA_VE_ISLER.md`).
+Sığdırma sistemi (`DesignLesson.tsx`, ekran effekti) yer çatmayanda yalnız **kartın içini** kiçildirdi və bu ardıcıllıqla:
+1. şəkillər 0.6-ya qədər;
+2. yığcam sətirlər;
+3. şəkillər 0.4-ə qədər;
+4. sonra sürüşmə.
 
-| Dərs | Tapşırıq | Artıq (pt) |
+Kartdan kənardakı ortaq hissələr **heç vaxt kiçilmirdi**. 360×640-da bunlar ekranın təxminən 60%-ni tuturdu:
+
+| Hissə | Hündürlük |
+|---|---|
+| Başlıq (geri düyməsi 52 pt) | 68 pt |
+| Alt panel (“İndi dinləyə bilmirəm” 44 + Yoxla 60 + boşluqlar) | 138 pt |
+| Səhifə boşluğu + ehtiyat | 22 + 16 pt |
+| Səs kartı (yığcamda belə) | 92 pt |
+| Tapşırıq başlığı | 80 pt |
+
+Dinləmə tapşırıqlarının çoxunda şəkil yoxdur, ona görə 1-ci və 3-cü addım heç nə vermirdi. Kart dərhal “yığcam”a, oradan da sürüşməyə düşürdü.
+
+Problem yalnız dinləmədə deyildi. Mövcud “Ekran yoxlaması” brauzerdə bütün dərslərə (1447 ekran) işlədiləndə 360×640-da **734 ekran** sığmırdı.
+
+## 2. Düzəliş (ortaq sistem, sahibin ardıcıllığı ilə)
+
+Yeni **“sıx” (snug) addımı** (`SnugFit` konteksti, `parts.tsx`) — yer çatmayanda **ilk addım**, şəkildən əvvəl:
+
+**Boşluqlar:**
+- başlıq 68 → 50 pt (geri düyməsi 44 pt, hələ tam toxunma sahəsi);
+- səhifə boşluğu 6/16 → 2/4;
+- ehtiyat 16 → 4 pt;
+- kart boşluqları 14 → 10 (yığcamla 8 → 6);
+- başlıq və nişan arası 4 → 2;
+- alt panel: üst 8 → 4, aralıq 12 → 6.
+
+**Düymələr:**
+- Yoxla / Davam et 60 → 52 pt (≥ 48);
+- “İndi dinləyə / danışa bilmirəm” kapsulu 44 → 38 pt + 6 pt toxunma payı (nəticə panelindəki kiçik kapsul kimi).
+
+**Dekorativ hissələr:**
+- situasiya kartının sənəd ikonu gizlənir (mətn tam enə yayılır, çox vaxt bir sətir az olur; yazanın üzü qalır);
+- səs kartında dalğa xətti 16 → 10, ▶ 52 → 46;
+- Yeni söz kartının sətir ikonları gizlənir (yalnız sıx + yığcamda);
+- tapşırıq başlığı 32 → 28 pt (yeganə mətn kiçilməsi; başlıq yenə ən iri yazıdır, əsas mətn və cavab variantları eyni ölçüdə qalır).
+
+**Sonra əvvəlki addımlar:**
+1. şəkillər 0.6-ya qədər;
+2. yığcam (kart içi boşluqlar);
+3. şəkillər 0.4-ə qədər.
+
+Komponentlərin öz sıx forması:
+- telefon klaviaturasında ekranın boşluqları kiçilir (etiket nömrənin üstündə qalır, nömrə tam ölçüdə — yoxlayıcının qeydi);
+- söz sürükləmədə nişan 32 pt;
+- mikrofon dairəsi 0.68 (mikrofon 76 pt, üst-üstə düşməz);
+- ifadə kartı;
+- mesajdakı foto yeri indi digər şəkillər kimi kiçilir.
+
+**Sürüşmə yalnız kart ekranın özünə sığmayanda** açılır (ehtiyat boşluq sürüşmə səbəbi deyil). Sonradan qısalan kartda sürüşmə bağlanır.
+
+**Böyük ekranlar dəyişmir:** sıx addım yalnız kart tam ölçüdə sığmayanda işləyir. 390×844 və 430×932-də 128 dinləmə tapşırığının ekran görüntüləri piksel-piksel eynidir (fərq yalnız variantların təsadüfi sırasıdır).
+
+**Kart dəyişəndə:** başlıq və alt panel yeni kart sığdırılana qədər əvvəlki kartın sıx halını saxlayır — kiçik telefonda hər “Davam et”də başlıq və düymə bir anlıq böyüyüb yenidən kiçilmir (yoxlayıcının qeydi).
+
+**Klaviatura:** açıq olanda sıx addım işləmir (əvvəlki kimi); bağlananda kart tam ölçüdən yenidən sığdırılır (sıx kart da).
+
+**Nəticə paneli:** eyni kartda sıx rejim saxlanır (əvvəl panel çıxanda başlıq 44 → 52 pt sıçrayırdı). Panel və düymələri tam görünür. Panelin altında səhifə sürüşə bilir — bu əvvəldən belədir, cavaba geri baxmaq üçündür.
+
+**Yalnız veb-də olan xəta da düzəldi:** “Müəllim izahı” düsturunun hissələri (`flex: 0`) brauzerdə hərf-hərf şaquli düzülürdü. Telefonda düz idi, amma veb auditi bu kartları ~190 pt artıq ölçürdü.
+
+## 3. Nəticə (brauzer, Chromium; telefonda yoxlanmayıb)
+
+**128 dinləmə tapşırığı, başlanğıc vəziyyəti:**
+
+| Ölçü | Əvvəl | Sonra |
 |---|---|---|
-| `a1_en_b1_v2_d3` | `d3_c08` | 20 |
-| `a1_en_b1_v2_d5` | `d5_c02` | 20 |
-| `a1_en_b1_v2_d7` | `d7_c02` | 20 |
-| `a1_en_b1_v2_d7` | `d7_c05` | 20 |
-| `a1_en_b1_v2_d8` | `d8_c03` | 43 |
-| `a1_en_b2_d1a` | `u2d1a_c05` | 66 |
-| `a1_en_b2_d1a` | `u2d1a_c07` | 93 |
-| `a1_en_b2_d1b` | `u2d1b_c05` | 43 |
-| `a1_en_b2_d1b` | `u2d1b_c07` | 93 |
-| `a1_en_b2_d2` | `u2d2_c03` | 43 |
-| `a1_en_b2_d2` | `u2d2_c08` | 93 |
-| `a1_en_b2_d3a` | `u2d3a_c06` | 34 |
-| `a1_en_b2_d3a` | `u2d3a_c08` | 43 |
-| `a1_en_b2_d3a` | `u2d3a_c12` | 43 |
-| `a1_en_b2_d3b` | `u2d3b_c05` | 34 |
-| `a1_en_b2_d3b` | `u2d3b_c07` | 43 |
-| `a1_en_b2_d3b` | `u2d3b_c17` | 43 |
-| `a1_en_b2_d3b` | `u2d3b_c11` | 66 |
-| `a1_en_b2_d3b` | `u2d3b_c15` | 34 |
-| `a1_en_b2_d3c` | `u2d3c_c05` | 34 |
-| `a1_en_b2_d3c` | `u2d3c_c09` | 43 |
-| `a1_en_b2_d3c` | `u2d3c_c12` | 43 |
-| `a1_en_b2_d4` | `u2d4_c05` | 34 |
-| `a1_en_b2_d4` | `u2d4_c14` | 43 |
-| `a1_en_b2_d6` | `u2d6_c03` | 43 |
-| `a1_en_b2_d7a` | `u2d7a_c03` | 66 |
-| `a1_en_b2_d7a` | `u2d7a_c05` | 93 |
-| `a1_en_b2_d7a` | `u2d7a_c14` | 34 |
-| `a1_en_b2_d7a` | `u2d7a_c15` | 93 |
-| `a1_en_b2_d7b` | `u2d7b_c15` | 43 |
-| `a1_en_b2_d8` | `u2d8_c03` | 43 |
-| `a1_en_b2_d8` | `u2d8_c04` | 100 |
-| `a1_en_b2_d8` | `u2d8_c06` | 93 |
-| `a1_en_b3_d1` | `u3d1_c03` | 59 |
-| `a1_en_b3_d2a` | `u3d2a_c03` | 98 |
-| `a1_en_b3_d2a` | `u3d2a_c05` | 100 |
-| `a1_en_b3_d2a` | `u3d2a_c09` | 43 |
-| `a1_en_b3_d2b` | `u3d2b_c11` | 100 |
-| `a1_en_b3_d3a` | `u3d3a_c03` | 66 |
-| `a1_en_b3_d3b` | `u3d3b_c17` | 43 |
-| `a1_en_b3_d5a` | `u3d5a_c03` | 27 |
-| `a1_en_b3_d5b` | `u3d5b_c03` | 105 |
-| `a1_en_b3_d6` | `u3d6_c03` | 20 |
-| `a1_en_b3_d7` | `u3d7_c03` | 91 |
-| `a1_en_b3_d8` | `u3d8_c03` | 91 |
-| `a1_en_b3_d8` | `u3d8_c05` | 100 |
-| `a1_en_b3_d8` | `u3d8_c10` | 93 |
-| `a1_en_b4_d1` | `u4d1_c03` | 59 |
-| `a1_en_b4_d2a` | `u4d2a_c03` | 43 |
-| `a1_en_b4_d2b` | `u4d2b_drag` | 108 |
-| `a1_en_b4_d3` | `u4d3_c03` | 43 |
-| `a1_en_b4_d4` | `u4d4_c16` | 27 |
-| `a1_en_b4_d5` | `u4d5_c05` | 27 |
-| `a1_en_b4_d6` | `u4d6_c05` | 43 |
-| `a1_en_b4_d6` | `u4d6_c16` | 93 |
-| `a1_en_b4_d7` | `u4d7_c03` | 43 |
-| `a1_en_b4_d8` | `u4d8_c03` | 75 |
-| `a1_en_b4_d8` | `u4d8_c05` | 34 |
-| `a1_en_b4_d8` | `u4d8_c10` | 93 |
-| `a1_en_b5_d1` | `u5d1_c03` | 66 |
-| `a1_en_b5_d2` | `u5d2_c03` | 43 |
-| `a1_en_b5_d3` | `u5d3_c04` | 20 |
-| `a1_en_b5_d4` | `u5d4_c03` | 43 |
-| `a1_en_b5_d5` | `u5d5_c03` | 43 |
-| `a1_en_b5_d6` | `u5d6_c08` | 98 |
-| `a1_en_b5_d7` | `u5d7_c03` | 27 |
-| `a1_en_b5_d8` | `u5d8_c03` | 75 |
-| `a1_en_b6_d1` | `u6d1_c04` | 43 |
-| `a1_en_b6_d2` | `u6d2_c03` | 43 |
-| `a1_en_b6_d3` | `u6d3_c03` | 66 |
-| `a1_en_b6_d4` | `u6d4_c05` | 43 |
-| `a1_en_b6_d5` | `u6d5_c05` | 43 |
-| `a1_en_b6_d6` | `u6d6_c07` | 43 |
-| `a1_en_b6_d7` | `u6d7_c04` | 20 |
-| `a1_en_b6_d8` | `u6d8_c03` | 75 |
+| 360×640 | 75 | **0** |
+| 360×740 | 0 | 0 |
+| 375×667 | — | 0 |
+| 390×844 | 0 | 0 |
+| 430×932 | — | 0 |
+
+**Bütün tətbiq** (“Ekran yoxlaması”, 1447 ekran: əsas + 2-ci variant), sığmayan ekranlar:
+
+| Ölçü | Əvvəl | Sonra | Bunlardan “Müəllim izahı” |
+|---|---|---|---|
+| 360×640 | 734 | **61** | 28 |
+| 375×667 | 586 | **33** | 23 |
+| 360×740 | 135 | **15** | 14 |
+| 390×844 | 20 | **5** | 5 |
+| 430×932 | 13 | **1** | 1 |
+
+**Vəziyyətlər** (4 tapşırıq × 5 ölçü: başlanğıc, Kömək açıb-bağlamaq, dinləmə, seçim, yoxlama paneli):
+- sürüşmə 0;
+- əsas düymə ekrandan çıxmır;
+- panel tam görünür.
+
+Şəkillər: `sekil/21_surusme_evvel_sonra_360x640.webp`.
+
+## 4. Qalan istisnalar (səbəbi ilə; `scripts/lib/fit-known.json`)
+
+**1. “Müəllim izahı” kartları** — 360×640-da 28, 430×932-də belə 1.
+- Uzun qayda mətnidir; oxu kartıdır.
+- Mətni gizlətmədən bir ekrana sığmır.
+- **Sahibin qərarı lazımdır:** iki səhifəyə bölmək, yoxsa yalnız bu oxu kartında sürüşməyə icazə vermək.
+
+**2. Başqa 33 ekran (360×640)** — öz sıx forması hələ olmayan növlər:
+- uzun Yeni söz kartları (nümunə + qeyd + söz-söz zolağı);
+- “Mesaj yaz” / “Sualı qur” / “Cümləni qur” (söz daşları 2–3 sıra);
+- “Söhbəti sırala / tamamla” (3–4 balon, hər biri 2–3 sətir);
+- “Profil kartı”.
+
+Növbəti addım: hər növün öz sıx forması (söz daşları, söhbət balonu, Yeni söz kartı). Siyahı yalnız kiçilir.
+
+**3. Foto yeri** (“Şəkil burada olacaq”): 360/375-də 60%-ə qədər kiçilir. Auditin “kiçik şəkil” xəbərdarlığı (13 ekran). Real şəkil gələndə yenidən baxılmalıdır.
+
+**4. Klaviatura açıq:**
+- qaydaya görə (25 Noy) heç nə kiçilmir, səhifə sahəyə sürüşür;
+- sıx rejim klaviatura açıq olanda işləmir;
+- dəyişməyib.
+
+**5. Böyük şrift (əlçatanlıq):**
+- brauzerdə yoxlanmadı;
+- sistem eyni ardıcıllığı keçir, sığmayanda sürüşmə açılır — məzmun kəsilmir;
+- telefonda baxılmalıdır.
+
+## 5. Avtomatik qoruyucu
+
+- `scripts/audit-fit.cjs`: “Ekran yoxlaması”nı (`src/app/audit.tsx`) brauzerdə 5 ölçüdə işlədir (veb-də `?from=&to=` hissələri, nəticə `window.__fitAudit`-də).
+- Məlum siyahı ilə müqayisə edir: `scripts/lib/fit-known.json`, səbəbli; yalnız kiçilir.
+- **Yeni** sığmayan, kəsilən və ya çox kiçik şəkilli ekranda **qırmızı** olur.
+- GitHub: `.github/workflows/fit.yml` (“Ekran sığması”) `src/`, `assets/` dəyişəndə 5 ölçünü paralel işlədir.
+- `--compare fayl.json` saxlanmış nəticəni brauzersiz yoxlayır.
+- Kartdakı düymələr kartın içindədir. Alt düymələr ayrıca paneldədir, kart sığanda örtülmür. “Kəsilir” = sürüşmə bağlı olduğu halda kart ekrandan uzundur; audit bunu ayrıca yazır.
+
+## 6. Qalan ekranlar (360×640, “Müəllim izahı”ndan başqa)
+
+| Dərs | Kart | Başlıq | Artıq (pt) |
+|---|---|---|---|
+| `a1_en_b6_d7` | `u6d7_c03` | What's your favorite food? | 125 |
+| `a1_en_b2_d2_2` | `u2d2_c14` | Söhbəti tamamla | 93 |
+| `a1_en_b6_d5` | `u6d5_c06` | That's all, thanks. | 71 |
+| `a1_en_b2_exam` | `u2x_c16` | Söhbəti sırala | 55 |
+| `a1_en_b3_d6` | `u3d6_c04` | I live in [şəhər] | 54 |
+| `a1_en_b5_d3` | `u5d3_c03` | Where's my phone? | 50 |
+| `a1_en_b5_d4_2` | `u5d4_c21` | They're in your bag. | 50 |
+| `a1_en_b4_d7_2` | `u4d7_profile` | Profil kartı | 39 |
+| `a1_en_b4_d5_2` | `u4d5_c08` | Do you have a brother? | 34 |
+| `a1_en_b2_d2_2` | `u2d2_c14` (2-ci variant) | Söhbəti tamamla | 32 |
+| `a1_en_b2_d6_2` | `u2d6_c13` (2-ci variant) | Söhbəti sırala | 28 |
+| `a1_en_b2_d7a_2` | `u2d7b_c04` | thirty · forty · fifty · sixty | 26 |
+| `a1_en_b3_d3a_2` | `u3d3a_c12` | Söhbəti sırala | 26 |
+| `a1_en_b3_d3a_2` | `u3d3a_c12` (2-ci variant) | Söhbəti sırala | 26 |
+| `a1_en_b3_d8` | `u3d8_c14` | Söhbəti sırala | 26 |
+| `a1_en_b5_d6` | `u5d6_c12` | İki mesaj yaz | 21 |
+| `a1_en_b4_d6` | `u4d6_c04` | How old is he? | 15 |
+| `a1_en_b4_d6_2` | `u4d6_c08` | How old is she? | 15 |
+| `a1_en_b2_d4` | `u2d4_c04` | It's B-A-K-U. | 13 |
+| `a1_en_b5_d3` | `u5d3_c05` | It's on the table. | 13 |
+| `a1_en_b5_d4` | `u5d4_c02` | Where are my keys? | 13 |
+| `a1_en_b2_d2` | `u2d2_c05` | It's zero five zero… | 11 |
+| `a1_en_b5_d6` | `u5d6_c02` | Can I have a pen, please? | 11 |
+| `a1_en_b6_d6` | `u6d6_c03` | It's delicious! | 10 |
+| `a1_en_b5_d2` | `u5d2_c10` | Mesaj yaz | 9 |
+| `a1_en_b6_d4` | `u6d4_c09` (2-ci variant) | Mesaj yaz | 9 |
+| `a1_en_b6_d6` | `u6d6_c08` (2-ci variant) | Mesaj yaz | 9 |
+| `a1_en_b3_d1_2` | `u3d1_c13` (2-ci variant) | Söhbəti tamamla | 8 |
+| `a1_en_b5_d6` | `u5d6_c13` | Mesaj yaz | 7 |
+| `a1_en_b5_d6` | `u5d6_c13` (2-ci variant) | Mesaj yaz | 7 |
+| `a1_en_b2_d4_2` | `u2d4_c08` | Can you spell it, please? | 1 |
+| `a1_en_b2_d6_2` | `u2d6_c13` | Söhbəti sırala | 1 |
+| `a1_en_b3_d2a_2` | `u3d2b_c02` | the UK | 1 |

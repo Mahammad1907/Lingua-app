@@ -25,7 +25,16 @@ Qısa: nə edildi, harada, nə qaldı. Yeni sətir yuxarıya yazılır. Hər yaz
 - **Paralel hesabatlar (agentlər, Claude yoxladı)** — `audit/T2_SITUASIYA_CAVAB.md` (32 + 10 şübhəli), `audit/TESSA_17_EVEZ.md` (17), `S1_HAZIRLIQ.md`.
 - **Gözləyir:** sahibin 4 qərarı (`YOXLAMA_VE_ISLER.md` §3 “17 Dek (2)”), ChatGPT şəkilləri.
 
+- **Sürüşmə 360×640 (17 Dek, sahib: iş sırası dəyişdi — əvvəl sürüşmə, sonra S1):**
+  - kök səbəb: başlıq + alt panel + boşluqlar heç vaxt kiçilmirdi;
+  - düzəliş: ortaq “sıx” addım (`SnugFit`);
+  - dinləmə 75 → 0; bütün tətbiq 360×640 734 → 61;
+  - qoruyucu: `scripts/audit-fit.cjs` + GitHub “Ekran sığması”;
+  - hesabat `audit/SURUSME_360x640.md`;
+  - gözləyir: “Müəllim izahı” qərarı (§3 “17 Dek (3)”), qalan 33 ekranın öz sıx forması.
+
 ## Vaxt (bu mərhələdə nə çox vaxt apardı)
+- Bütün tətbiqin auditi (1447 ekran) bir ölçüdə 4 paralel səhifə ilə ~4 dəq çəkir (`audit-fit.cjs`). Köhnə üsul (bir səhifə) ~15 dəq idi.
 - Expo veb serveri hər kod dəyişikliyindən sonra ~55 s yenidən açılır (fayl izləmə yoxdur). Təklif: ekran görüntüləri bir dəfədə, bütün düzəlişlərdən sonra.
 - Ekran görüntüsü skriptində Yoxla düyməsini veb dev-xəbərdarlığı örtür: klaviatura ilə basılır (skript hazırdır).
 - Agentlər paralel işlədi (3 agent ~3–5 dəq), əsas iş dayanmadı.

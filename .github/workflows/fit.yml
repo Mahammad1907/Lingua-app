@@ -1,0 +1,33 @@
+# Ekran sığması (17 Dec 2026, owner: “gələcəkdə yeni ekranlarda sürüşmə, məzmunun kəsilməsi və düymələrin örtülməsi
+# aşkar edilsin”). Every lesson card is fitted in a browser at five phone sizes (scripts/audit-fit.cjs, the app's own
+# “Ekran yoxlaması”). A red mark: a card that still does not fit (it scrolls or would be cut) or a picture shrunk too far,
+# and it is not on scripts/lib/fit-known.json. Fix the screen; that list only shrinks.
+name: Ekran sığması
+on:
+  push:
+    paths: ['src/**', 'assets/**', 'scripts/audit-fit.cjs', 'scripts/lib/fit-known.json', '.github/workflows/fit.yml']
+  pull_request:
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [360x640, 360x740, 375x667, 390x844, 430x932]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # playwright is not in package.json (it must not change without the user's permission): installed here only.
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: CI=1 EXPO_OFFLINE=1 npx expo export --platform web --output-dir web-fit
+      - run: node scripts/audit-fit.cjs web-fit --sizes ${{ matrix.size }} --pages 4 --json fit-${{ matrix.size }}.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fit-${{ matrix.size }}
+          path: fit-${{ matrix.size }}.json
+          if-no-files-found: ignore

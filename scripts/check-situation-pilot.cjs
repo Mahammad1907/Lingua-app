@@ -121,7 +121,7 @@ ok(toWrite && !/useHelp|setSampleShown|setHintUsed/.test(toWrite[1]), 'switching
 const situBody = dl.slice(dl.indexOf('const answerSituation'), dl.indexOf('const leaveMissingPart'));
 ok(/graded\.status === 'unknown' \|\| graded\.status === 'empty'\) \{[^}]*\}[^}]*setResult\(\{ kind: 'unverified'/.test(situBody) && situBody.indexOf("kind: 'unverified'") < situBody.indexOf('store('), 'unrecognised → Yoxlanmadı, never stored');
 
-ok(/task\.situation && \(voiceRetry \|\| held\.length\) \? <Capsule tone="ghost" label="Davam et" onPress=\{voiceRetry \? next : leaveMissingPart\} \/>/.test(dl), 'retry / held part: the way out is Davam et, never “İndi danışa bilmirəm” (skipped)');
+ok(/task\.situation && \(voiceRetry \|\| held\.length\) \? <Capsule tone="ghost"(?: small=\{chromeSnug\})? label="Davam et" onPress=\{voiceRetry \? next : leaveMissingPart\} \/>/.test(dl), 'retry / held part: the way out is Davam et, never “İndi danışa bilmirəm” (skipped)');
 ok(/task\.situation && \(voiceRetry \|\| held\.length\)\) \{ setNotice\(/.test(dl), 'not checkable on the device during a retry / held part: a notice, nothing settled');
 ok(/clearTimeout\(reactTimer\.current\)/.test(dl), 'the reaction never plays on the next card');
 console.log(`PASS: Situasiya cavabı pilotu (u6d4_c08 əsas + təkrar) — ${n} yoxlama`);

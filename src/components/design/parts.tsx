@@ -28,7 +28,8 @@ export function Pop({ to = .94, style, children, onPressIn, onPressOut, ...rest 
 /** “…” standing alone in an English line is the name slot: it is shown as [ad] (earlier item 10). “Slowly…” keeps its dots. */
 export const nameSlot = (text: string) => text.replace(/(^|[\s,(“"])…/g, '$1[ad]');
 
-export function Header({ progress, onBack, onMenu, streak = 0 }: { title?: string; progress: number; onBack: () => void; onMenu?: () => void; streak?: number }) {
+export function Header({ progress, onBack, onMenu, streak = 0, snug }: { title?: string; progress: number; onBack: () => void; onMenu?: () => void; streak?: number;
+  /** Snug screen (SnugFit): the back button 44 pt (still a full touch target) and thinner padding — 16 pt lower. */ snug?: boolean }) {
   const reduced = useReducedMotion();
   const width = useRef(new Animated.Value(progress)).current;
   const bump = useRef(new Animated.Value(1)).current;
@@ -53,8 +54,8 @@ export function Header({ progress, onBack, onMenu, streak = 0 }: { title?: strin
   }, [progress, reduced, width, bump, shine]);
   // 3+ correct answers in a row: the bar turns bright mascot orange.
   const hot = streak >= 3;
-  return <View style={s.header}>
-    <Pressable accessibilityRole="button" accessibilityLabel="Geri" onPress={onBack} hitSlop={8} style={s.round}><Icon name="back" size={20} color={d.ink} /></Pressable>
+  return <View style={[s.header, snug && s.headerSnug]}>
+    <Pressable accessibilityRole="button" accessibilityLabel="Geri" onPress={onBack} hitSlop={8} style={[s.round, snug && s.roundSnug]}><Icon name="back" size={20} color={d.ink} /></Pressable>
     <Animated.View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(progress * 100) }} style={[s.track, { transform: [{ scaleY: bump }] }]}>
       <Animated.View style={[s.fill, { width: width.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }) }]}>
         <LinearGradient colors={hot ? [d.actionHot, d.actionLight] : [d.actionLight, d.action]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} />
@@ -70,6 +71,11 @@ export const LessonCaption = createContext('');
 /** Compact mode of the lesson screen (30 Nov 2026): true only when the card does not fit. Shared parts read it and
  *  get tighter (padding, heights, small icons) — text sizes stay. One switch for every screen type. */
 export const DenseFit = createContext(false);
+/** Snug mode (17 Dec 2026, owner: 75 of 128 listening tasks scrolled at 360×640): the FIRST step when a screen does not
+ *  fit — before any picture shrinks. Spacing and decoration get tighter (header, footer, gaps, the situation card's doc
+ *  icon, the audio card's wave line); text sizes stay and every touch target stays at least 44 pt. Set by the lesson
+ *  screen for the card AND its footer; DenseFit still comes later (card padding). */
+export const SnugFit = createContext(false);
 /** Size step of a conversation board (Söhbəti sırala / tamamla), 4 Dec 2026 (user: the bubbles looked tiny with empty
  *  screen around them): 0 full, 1 medium, 2 light, 3 tight. The lesson screen goes one step down at a time and stops at
  *  the first one that fits; only the board shrinks in steps 1–2, the rest of the screen keeps its full size. */
@@ -99,8 +105,9 @@ export function Capsule({ label, icon, onPress, tone = 'soft', disabled, small, 
 export type ButtonTone = 'purple' | 'green' | 'red';
 export function MainButton({ label, onPress, disabled, tone = 'purple', arrow }: { label: string; onPress: () => void; disabled?: boolean; tone?: ButtonTone; arrow?: boolean }) {
   const bg = disabled ? d.purpleDisabled : tone === 'green' ? d.green : tone === 'red' ? d.red : d.action;
+  const snug = useContext(SnugFit);
   return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress}
-    style={({ pressed }) => [s.main, { backgroundColor: bg }, !disabled && { ...shadow, shadowColor: bg, shadowOpacity: .28, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } }, pressed && { opacity: .88, transform: [{ scale: .98 }] }]}>
+    style={({ pressed }) => [s.main, snug && s.mainSnug, { backgroundColor: bg }, !disabled && { ...shadow, shadowColor: bg, shadowOpacity: .28, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } }, pressed && { opacity: .88, transform: [{ scale: .98 }] }]}>
     {/* Gradients (25 Nov 2026): warm orange forward; after a check green (#16A34A→#15803D, darker than #22C55E so white text reads) / red. */}
     {!disabled ? <LinearGradient colors={tone === 'green' ? ['#16A34A', '#15803D'] : tone === 'red' ? ['#EF4444', '#DC2626'] : [d.actionLight, d.action]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[StyleSheet.absoluteFill, { borderRadius: radius.pill }]} /> : null}
     <Text style={[s.mainText, disabled && { color: d.purpleDisabledText }]}>{label}</Text>
@@ -188,13 +195,13 @@ export function SpeedPill({ rate, onRate }: { rate: number; onRate: () => void }
 }
 
 /** Shared audio controls (speed pill + purple ▶/⏸, with optional inline GlowLine) used by AudioPanel and CallPanel. */
-function AudioBar({ playing, onPlay, rate, onRate, waveHeight }: {
-  playing: boolean; onPlay: () => void; rate: number; onRate: () => void; waveHeight?: number;
+function AudioBar({ playing, onPlay, rate, onRate, waveHeight, snug }: {
+  playing: boolean; onPlay: () => void; rate: number; onRate: () => void; waveHeight?: number; /** ▶ 46 pt (SnugFit). */ snug?: boolean;
 }) {
   return <>
     {waveHeight ? <View style={{ flex: 1, minWidth: 0 }}><GlowLine active={playing} rate={rate} height={waveHeight} /></View> : null}
     <SpeedPill rate={rate} onRate={onRate} />
-    <Pop accessibilityRole="button" accessibilityLabel={playing ? 'Dinləmə gedir' : 'Səsi dinlə'} onPress={() => { tapHaptic(); onPlay(); }} style={[s.play, s.playSmall, !playing && { paddingLeft: 3 }]}>
+    <Pop accessibilityRole="button" accessibilityLabel={playing ? 'Dinləmə gedir' : 'Səsi dinlə'} onPress={() => { tapHaptic(); onPlay(); }} style={[s.play, s.playSmall, snug && s.playSnug, !playing && { paddingLeft: 3 }]}>
       <Icon name={playing ? 'pause' : 'play'} size={24} color="#fff" />
     </Pop>
   </>;
@@ -209,20 +216,20 @@ export function AudioPanel({ playing, onPlay, avatar, name, title, sub, seconds,
   const subtitle = sub ?? 'Səsli mesaj';
   // One compact card (28 Nov 2026, user: the picture had no room): avatar, who / what, ▶ and speed in one row,
   // the Glow Line under them. About 50 pt lower than the old two-row card.
-  const dense = useContext(DenseFit);
+  const dense = useContext(DenseFit); const snug = useContext(SnugFit);
   // A spoken sentence (title) goes under the row, full width (30 Nov 2026, user: squeezed between avatar and ▶ it
   // broke into six lines and the screen had to scroll). The row keeps avatar · who + length · speed · ▶.
-  return <View style={[s.audio, dense && { paddingTop: 10, gap: 4 }, shadow]}>
+  return <View style={[s.audio, dense && { paddingTop: 10, gap: 4 }, snug && s.audioSnug, shadow]}>
     <View style={s.audioTop}>
       {avatar ? <View style={s.avatar}>{avatar}</View> : null}
       <View style={{ flex: 1, gap: 1 }}>
         {!title && name ? <Text style={s.audioName} numberOfLines={1}>{resolveNames(name)}</Text> : null}
         <Text style={name && !title ? s.audioSub : s.audioName} numberOfLines={1}>{resolveNames(subtitle)} · <Text accessibilityLabel={`Uzunluq ${total} saniyə`}>{mm}</Text></Text>
       </View>
-      <AudioBar playing={playing} onPlay={onPlay} rate={rate} onRate={onRate} />
+      <AudioBar playing={playing} onPlay={onPlay} rate={rate} onRate={onRate} snug={snug} />
     </View>
     {title ? <View>{title}</View> : null}
-    <GlowLine active={playing} rate={rate} height={dense ? 16 : 22} />
+    <GlowLine active={playing} rate={rate} height={snug ? 10 : dense ? 16 : 22} />
   </View>;
 }
 
@@ -264,12 +271,13 @@ export function CallPanel({ playing, heard, onPlay, avatar, name, kindLabel, sec
  *  and icon on every task screen; the last line — what to do — is bold. */
 export function SituationCard({ lines, dense: denseProp, who }: { lines: string[]; dense?: boolean;
   /** The writer's round face in place of the icon (9 Dec 2026, “Səhnəyə qoy”: the note's writer), same 34 px. */ who?: ReactNode }) {
-  const dense = useContext(DenseFit) || denseProp;
+  const dense = useContext(DenseFit) || denseProp; const snug = useContext(SnugFit);
   const shown = lines.map(l => l.trim()).filter(Boolean);
   if (!shown.length) return null;
   // Compact (30 Nov 2026): only when the screen does not fit — less padding, same text size.
-  return <View style={[s.situation, dense && { paddingVertical: 8 }]} accessibilityRole="text">
-    {who ?? <View style={s.situationIcon}><Icon name="doc" size={18} color={d.purple} /></View>}
+  // Snug: the doc icon (decoration) goes, so the text gets the full width and often one line less; a writer's face stays.
+  return <View style={[s.situation, dense && { paddingVertical: 8 }, snug && { paddingVertical: dense ? 6 : 8 }]} accessibilityRole="text">
+    {who ?? (snug ? null : <View style={s.situationIcon}><Icon name="doc" size={18} color={d.purple} /></View>)}
     <View style={{ flex: 1, gap: 2 }}>
       {shown.map((l, i) => <Text key={i} style={i === shown.length - 1 ? s.situationAsk : s.situationText}>{resolveNames(l)}</Text>)}
     </View>
@@ -288,10 +296,10 @@ export function ChoiceOption({ label, selected, state, onPress, disabled, compac
   }, [selected, k, tint]);
   const a = useAnimatedStyle(() => ({ transform: [{ scale: k.value }] }));
   const glow = useAnimatedStyle(() => ({ opacity: tint.value }));
-  const dense = useContext(DenseFit);
+  const dense = useContext(DenseFit); const snug = useContext(SnugFit);
   const textStyle = compact ? [s.choiceText, s.choiceTextCompact] : s.choiceText;
   return <APressable accessibilityRole="radio" accessibilityState={{ selected, disabled }} accessibilityLabel={label} disabled={disabled} onPress={() => { tapHaptic(); onPress(); }}
-    style={[s.choice, dense && { minHeight: 50, paddingVertical: 6 }, compact && s.choiceCompact, { borderColor: border }, state && { borderWidth: 2 }, selected && !state && { borderWidth: 2 }, a]}>
+    style={[s.choice, dense && { minHeight: 50, paddingVertical: 6 }, snug && (dense ? s.choiceSnugDense : s.choiceSnug), compact && s.choiceCompact, { borderColor: border }, state && { borderWidth: 2 }, selected && !state && { borderWidth: 2 }, a]}>
     {!state ? <Reanimated.View pointerEvents="none" style={[s.choiceTint, glow]} /> : null}
     <View style={[s.radio, compact && s.radioCompact, selected && { borderColor: border }]}>{selected ? <View style={[s.radioDot, compact && s.radioDotCompact, { backgroundColor: border }]} /> : null}</View>
     {renderLabel ? renderLabel(textStyle) : <Text style={textStyle}>{nameSlot(label)}</Text>}
@@ -341,6 +349,8 @@ const s = StyleSheet.create({
   kindInRow: { flexShrink: 1, minWidth: 0 },
   kindText: { flexShrink: 1, color: d.purple, fontSize: 14, letterSpacing: .6, ...font.extrabold },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 18, paddingTop: 6, paddingBottom: 10 },
+  headerSnug: { paddingTop: 2, paddingBottom: 4 },
+  roundSnug: { width: 44, height: 44, borderRadius: 22 },
   round: { width: 52, height: 52, borderRadius: 26, backgroundColor: '#FFFFFF', borderWidth: 0, alignItems: 'center', justifyContent: 'center', ...shadow },
   track: { flex: 1, height: 10, borderRadius: 5, backgroundColor: d.track, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 5, backgroundColor: d.action, overflow: 'hidden' },
@@ -359,6 +369,7 @@ const s = StyleSheet.create({
   capsuleIcon: { width: 28, height: 28, borderRadius: 14, backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center' },
   capsuleText: { color: d.purple, fontSize: 16, ...font.semibold },
   main: { minHeight: 60, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 10, paddingHorizontal: 20 },
+  mainSnug: { minHeight: 52 },
   mainText: { color: '#fff', fontSize: 20, ...font.bold },
   backdrop: { flex: 1, backgroundColor: 'rgba(15,23,42,.25)' },
   sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: '#FFFFFF', borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 20, paddingTop: 10, gap: 10, maxHeight: '75%', ...shadow },
@@ -399,6 +410,8 @@ const s = StyleSheet.create({
   slowPill: { minHeight: 46, minWidth: 76, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center' },
   slowPillSmall: { minHeight: 40, minWidth: 58, paddingHorizontal: 10 },
   playSmall: { width: 52, height: 52, borderRadius: 26 },
+  playSnug: { width: 46, height: 46, borderRadius: 23 },
+  audioSnug: { paddingTop: 8, paddingBottom: 4, gap: 2 },
   slowPillText: { color: d.purple, fontSize: 18, ...font.extrabold },
   avatar: { width: 48, height: 48, borderRadius: 24, backgroundColor: '#F3F0FB', alignItems: 'center', justifyContent: 'center' },
   vline: { width: 1, alignSelf: 'stretch', backgroundColor: d.border },
@@ -412,6 +425,8 @@ const s = StyleSheet.create({
   radioCompact: { width: 22, height: 22, borderRadius: 11 },
   radioDot: { width: 14, height: 14, borderRadius: 7 },
   radioDotCompact: { width: 11, height: 11, borderRadius: 5.5 },
+  choiceSnug: { minHeight: 56 },
+  choiceSnugDense: { minHeight: 46, paddingVertical: 4 },
   choiceText: { color: d.ink, fontSize: 19, ...font.bold, flex: 1 },
   choiceTextCompact: { fontSize: 16.5, lineHeight: 21 },
   fieldFocus: { borderWidth: 2, borderColor: d.purple, shadowColor: d.violetLight, shadowOpacity: 0.22, shadowRadius: 10, shadowOffset: { width: 0, height: 0 }, elevation: 2 },

@@ -62,7 +62,7 @@ import { PhotoCard } from './PhotoCard';
 import { ordinal } from '../../utils/ordinal';
 import { CALL_KIND_LABEL, callSpeaker, listenChannel, liveChatWrongReact, speakerLabel, taskOriginOrder } from '../../utils/liveChat';
 import { isEnglish, ExplainSheet, MenuPopover, ReportSheet, ResultPanel } from './LessonSheets';
-import { AudioPanel, CallPanel, Capsule, GlossBody, NewWordMark, DenseFit, TalkFit, accentTitle, Card, Chip, ChoiceOption, Field, Header, KindChip, LessonCaption, MainButton, Sheet, SheetOption, SituationCard, ds, nameSlot } from './parts';
+import { AudioPanel, CallPanel, Capsule, GlossBody, NewWordMark, DenseFit, SnugFit, TalkFit, accentTitle, Card, Chip, ChoiceOption, Field, Header, KindChip, LessonCaption, MainButton, Sheet, SheetOption, SituationCard, ds, nameSlot } from './parts';
 import { d, shadow, font } from './theme';
 import { sceneImage } from '../../config/sceneImages';
 import { glossOf } from '../../data/unit1/glossary';
@@ -93,12 +93,17 @@ type Result = { kind: 'single'; graded: Graded; /** V2 immediate practice: grade
 
 /** Pill label → real change of the speech rate (wider than the label so the difference is heard). */
 const SPEED_FACTOR: Record<number, number> = { 1: 1, .75: .7, .5: .47, 1.25: 1.24 };
-/** Vertical padding of the scroll content (s.content: 6 top + 16 bottom). */
+/** Vertical padding of the scroll content (s.content: 6 top + 16 bottom; snug s.contentSnug: 2 + 4). */
 const CONTENT_PAD = 22;
+const CONTENT_PAD_SNUG = 6;
 /** L1 “Hamısı”: the pause between two people (owner, 17 Dec 2026: 300–500 ms; the middle). */
 const GIVE_ALL_GAP = 400;
 /** One safety room at the bottom: a card fits only if this much space is left under it. */
 const FIT_SAFE = 16;
+/** Snug screens: the card is laid out exactly, so a small room is enough (the 16 pt above was most of a scroll). */
+const FIT_SAFE_SNUG = 4;
+/** Room the card may take: the scroll area minus its padding and the safety room (snug: the tighter ones). */
+const roomFor = (viewH: number, snug: boolean) => viewH - (snug ? CONTENT_PAD_SNUG + FIT_SAFE_SNUG : CONTENT_PAD + FIT_SAFE);
 /** Most a short Yeni söz / Öyrən card's phrase, icons and key text may grow (never the card's width). */
 const BIG_MAX = 1.25;
 
@@ -113,7 +118,7 @@ function shuffleOptions<T extends FlowCard>(t: T): T {
 }
 
 /** One measured screen of the “Ekran yoxlaması” (30 Nov 2026): how far it is over the room, and what the fit did. */
-export interface AuditRow { lessonId: string; lesson: string; unit: number; number: number; title: string; variant: 'main' | 'review'; over: number; scroll: boolean; dense: boolean; art: number; done: boolean;
+export interface AuditRow { lessonId: string; /** The card's own id (stable when cards are added). */ id: string; lesson: string; unit: number; number: number; title: string; variant: 'main' | 'review'; over: number; scroll: boolean; snug: boolean; dense: boolean; art: number; done: boolean;
   /** Height on screen of the smallest picture that shrinks with the fit (pt); 0 = the screen has no such picture (2 Dec 2026). */
   pic: number }
 /** Screen check (developer only): open every card of the lesson one after another, measure, report, move on.
@@ -430,13 +435,20 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   // Söhbəti sırala / tamamla boards shrink in steps (TalkFit: full → medium → light → tight), 4 Dec 2026.
   const talkBoard = Boolean(task && task.type === 'match' && task.mode === 'order');
   const sceneScreen = Boolean(task && 'screen' in task && task.screen && SCENE_SCREENS.includes(task.screen));
-  const freshFit = { art: 1, grown: false, dense: false, talk: 0, big: 1, bigTried: false, wide: false, wideTried: false, scroll: false, pad: 0, done: false };
+  const freshFit = { art: 1, grown: false, snug: false, dense: false, talk: 0, big: 1, bigTried: false, wide: false, wideTried: false, scroll: false, pad: 0, done: false };
   type FitState = typeof freshFit & { card: string };
   const [fitS, setFitS] = useState<FitState>({ card: '', ...freshFit });
   // State of another card (or reset) counts as fresh: a new card never inherits the old sizes.
   const fitNow: FitState = fitS.card === cardKey ? fitS : { card: cardKey, ...freshFit };
   const setF = (ch: Partial<typeof freshFit>) => setFitS(p => ({ ...(p.card === cardKey ? p : { card: cardKey, ...freshFit }), ...ch }));
   const { art, dense, big } = fitNow;
+  // Snug: never with the keyboard open (nothing shrinks then — the page scrolls to the field).
+  const snug = fitNow.snug && !keyboardOpen;
+  // The header and footer keep the last card's snug until the new card is fitted (review 17 Dec 2026): on a small phone
+  // most cards are snug, and without this the header and the main button grew back for a frame on every new card.
+  const [chromeCarry, setChromeCarry] = useState(false);
+  if (fitNow.done && chromeCarry !== fitNow.snug) setChromeCarry(fitNow.snug); // React's “adjust state while rendering”
+  const chromeSnug = (fitNow.done ? fitNow.snug : fitNow.snug || chromeCarry) && !keyboardOpen;
   const talk = talkBoard ? fitNow.talk : 0;
   const tight = talk >= 3;
   // Keyboard open: nothing shrinks and the card is not centred (the field goes right above the button).
@@ -447,10 +459,16 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   useEffect(() => { setRate(1); rateRef.current = 1; scrollRef.current?.scrollTo({ y: 0, animated: false }); }, [cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
   // When the screen grows back (keyboard closed), fit again from full size — otherwise a card shrunk while the
   // keyboard was closing stayed small (German card, user, 25 Nov 2026).
-  const lastViewH = useRef(0);
+  // Not when the screen grew only because snug made the header and footer lower (that would undo snug, then redo it, forever).
+  // Skipped only when the header and footer got lower while the keyboard stayed closed; after the keyboard it always re-fits
+  // (with the keyboard open snug is off, so a snug card must not count the keyboard closing as “snug turned on” — review 17 Dec 2026).
+  const lastViewH = useRef({ h: 0, snug: false, kb: false });
   useEffect(() => {
-    if (viewport.h > lastViewH.current + 2 && lastViewH.current > 0) setFitS({ card: '', ...freshFit });
-    lastViewH.current = viewport.h;
+    const was = lastViewH.current;
+    // The same card keeps snug (17 Dec 2026): when the result panel replaces the footer, the screen grows for a moment —
+    // without this the header jumped back to full size under the panel.
+    if (viewport.h > was.h + 2 && was.h > 0 && (was.kb || was.snug === chromeSnug)) setFitS(fitNow.snug ? { ...freshFit, card: cardKey, snug: true } : { card: '', ...freshFit });
+    lastViewH.current = { h: viewport.h, snug: chromeSnug, kb: keyboardOpen };
   }, [viewport.h]); // eslint-disable-line react-hooks/exhaustive-deps
   // Measured height of the card (with the centring pad it had when it was laid out) and full-size picture heights.
   const [box, setBox] = useState({ card: '', h: 0, pad: 0 });
@@ -467,19 +485,22 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   useEffect(() => {
     if (fullCard || keyboardOpen || !viewport.h || box.card !== cardKey || box.h <= 0) return;
     const f = fitNow;
-    const avail = viewport.h - CONTENT_PAD - FIT_SAFE;
+    const avail = roomFor(viewport.h, f.snug);
     const natural = box.h - box.pad;
     const padFor = () => centred ? Math.max(0, Math.floor((avail - natural) / 2)) : 0;
     if (f.done) {
-      if (f.scroll) return;
+      // A scrolling card that became short enough (a compact board after its last step, a closed notice) stops scrolling.
+      if (f.scroll) { if (natural <= avail) setF({ scroll: false, pad: padFor() }); return; }
       // The content grew later (answer shown, notice…): fit again, only downwards. Otherwise just keep it centred.
-      if (natural > avail + 1) { setF({ done: false, pad: 0 }); return; }
+      if (natural > avail + (f.snug ? FIT_SAFE_SNUG : FIT_SAFE)) { setF({ done: false, pad: 0 }); return; } // past the screen itself (the same line as the last step below)
       const p = padFor(); if (Math.abs(p - f.pad) > 1) setF({ pad: p });
       return;
     }
     if (natural > avail) {
       if (f.wide) { setF({ wide: false, pad: 0 }); return; } // the wide picture did not fit: back to the fixed frame
       if (f.big > 1) { setF({ big: 1, pad: 0 }); return; } // grown text did not fit: back to normal (only once)
+      // Snug first (owner, 17 Dec 2026: spacing and decoration before pictures): header, footer, gaps, decoration.
+      if (!f.snug) { setF({ snug: true, pad: 0 }); return; }
       // A conversation board first shrinks itself, one step at a time (medium, then light) — the rest stays full size.
       if (talkBoard && f.talk < 2) { setF({ talk: f.talk + 1, pad: 0 }); return; }
       const full = pics.current.card === cardKey ? Object.values(pics.current.h).reduce((a, b) => a + b, 0) : 0;
@@ -493,23 +514,25 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         setF({ art: Math.max(floor, Math.min(want, f.art - 0.03)), pad: 0 }); return;
       }
       if (!f.dense) { setF({ dense: true, pad: 0 }); return; }
+      // The safety room is for measuring late growth, not a reason to scroll: a card that fits the screen itself stays fixed.
+      if (natural <= avail + (f.snug ? FIT_SAFE_SNUG : FIT_SAFE)) { setF({ pad: 0, done: true }); return; }
       setF({ scroll: true, pad: 0, done: true }); return;
     }
     // Room left: an interactive V2 scene (L1 table, R1 board) takes it, in one step, up to its SCENE_GROW (else ART_GROW_MAX) — on any tall
     // screen, not only wide ones (owner, 17 Dec 2026). If the card then does not fit, the steps above shrink it again.
-    if (sceneScreen && !f.grown && !f.dense && !showResult && f.art >= 1) {
+    if (sceneScreen && !f.grown && !f.snug && !f.dense && !showResult && f.art >= 1) {
       const full = pics.current.card === cardKey ? Object.values(pics.current.h).reduce((a, b) => a + b, 0) : 0;
       const want = full > 0 ? Math.floor(((avail - (natural - full * f.art)) / full) * 100) / 100 : 1;
       const mode = task && 'screen' in task ? task.screen : undefined;
       const g = Math.min((mode && SCENE_GROW[mode]) ?? ART_GROW_MAX, want);
       if (g > f.art + 0.01) { setF({ art: g, grown: true, pad: 0 }); return; }
     }
-    if (learning && !f.bigTried && !f.dense && !showResult) {
+    if (learning && !f.bigTried && !f.snug && !f.dense && !showResult) {
       const g = Math.min(BIG_MAX, Math.floor((avail / natural) * 100) / 100);
       if (g > 1.02) { setF({ big: g, bigTried: true }); return; }
     }
     // Room left: the task picture takes the full card width (only if the whole screen still fits).
-    if (band.current && !f.wideTried && !f.dense && !showResult
+    if (band.current && !f.wideTried && !f.snug && !f.dense && !showResult
       && avail - natural >= Math.round((viewport.w - 40) * PIC_H / PIC_W) - PIC_H) { setF({ wide: true, wideTried: true, pad: 0 }); return; }
     setF({ pad: padFor(), done: true });
   }, [box, viewport.h, keyboardOpen, picTick, cardKey, fullCard, kick]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -553,12 +576,13 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     const card = flow[index]; if (!card) { a.onDone(); return; }
     const id = setTimeout(() => {
       const { box: b, fitNow: f, viewH } = auditNow.current;
-      const over = b.card === cardKey && b.h > 0 ? Math.round(b.h - b.pad - (viewH - CONTENT_PAD - FIT_SAFE)) : 0;
+      // Past the screen itself (the safety room may be used: the card is still fully on screen, nothing scrolls).
+      const over = b.card === cardKey && b.h > 0 ? Math.round(b.h - b.pad - roomFor(viewH, f.snug) - (f.snug ? FIT_SAFE_SNUG : FIT_SAFE)) : 0;
       const title = 'title' in card && card.title ? card.title : 'word' in card && card.word ? card.word : card.type;
       const fulls = pics.current.card === cardKey ? Object.values(pics.current.h).filter(h => h > 0) : [];
       const pic = fulls.length ? Math.round(Math.min(...fulls) * f.art) : 0;
-      a.onCard({ lessonId: lesson.id, lesson: lessonLabel(lesson), unit: lesson.unit ?? 1, number: card.number ?? index + 1, title, variant: a.variant,
-        over, scroll: f.scroll, dense: f.dense, art: f.art, done: f.done, pic });
+      a.onCard({ lessonId: lesson.id, id: 'id' in card && card.id ? String(card.id) : `#${index}`, lesson: lessonLabel(lesson), unit: lesson.unit ?? 1, number: card.number ?? index + 1, title, variant: a.variant,
+        over, scroll: f.scroll, snug: f.snug, dense: f.dense, art: f.art, done: f.done, pic });
       if (index + 1 >= flow.length) a.onDone(); else setIndex(index + 1);
     }, fitNow.done || fullCard ? 600 : 3000);
     return () => clearTimeout(id);
@@ -1274,10 +1298,10 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     // Bug fixed 13 Nov: tasks without a written sample offered “Nümunəni göstər” but showed nothing.
     const sampleText = task.type === 'voice' && !task.repeat ? task.sample ?? (sampleShown ? task.rule.answers[0] : undefined) : undefined;
     const sampleVisible = Boolean(sampleText) && ((early && task.type === 'voice' && Boolean(task.sample)) || sampleShown);
-    return <View style={[s.gap, dense && s.gapDense]}>
+    return <View style={[s.gap, snug && s.gapSnug, dense && s.gapDense, snug && dense && s.gapSnugDense]}>
       {!reviewing && carriedOf.has(task.id) ? <Chip label={carriedOf.get(task.id)!.startsWith('mix:') ? 'Əvvəlki bölmədən' : 'Keçən dərsdə səhv etmişdin'} /> : null}
       {reviewing ? <View style={{ gap: 6 }}><Chip label="Təkrar" />{reviewStep === 0 ? <Text style={ds.small}>{lesson.notices.review}</Text> : null}</View> : null}
-      <View style={{ gap: 4 }}>
+      <View style={{ gap: snug ? 2 : 4 }}>
         {/* Listening tasks: Kömək sits beside the chip, so the picture gets the room (28 Nov 2026, user: picture too small). */}
         {/* When the chip and “Kömək” do not fit side by side (17 Dec 2026: “DƏRS 1 · 1-Cİ HİSSƏ · DİNLƏMƏ” pushed Kömək
             half off every screen), Kömək becomes its round bulb and the chip drops its letter spacing; measured, not guessed:
@@ -1292,7 +1316,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
           : practice.stage ? <View style={[s.chipRow, { justifyContent: 'flex-start' }]}><KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} />
             <View style={s.practiceTag} accessibilityLabel="Məşq: nəticən dəyişmir"><Text style={s.practiceTagText}>MƏŞQ</Text></View></View>
           : <KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} />}
-        {task.screen ? null : <Text accessibilityRole="header" style={ds.title}>{accentTitle(callTask ? 'Zəng' : liveChatTask ? 'Canlı söhbət' : sceneTitleWithoutPicture(task) ?? task.title)}</Text>}
+        {task.screen ? null : <Text accessibilityRole="header" style={[ds.title, snug && s.titleSnug]}>{accentTitle(callTask ? 'Zəng' : liveChatTask ? 'Canlı söhbət' : sceneTitleWithoutPicture(task) ?? task.title)}</Text>}
       </View>
       {/* Task line (25 Nov 2026): one crisp slate subtitle under the title on every task screen — no framed box. */}
       {/* Matching screens show only the instruction (user, 25 Nov 2026): the situation line adds nothing there. */}
@@ -1311,7 +1335,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         who={noteWriter ? <Avatar who={noteWriter} size={34} /> : undefined} />}
       {mascotTalks && context ? <SituationCard lines={[context]} /> : null}
       {/* Work area at its natural height; the free space (pad) goes above it, so it sits in the middle (29 Nov 2026). */}
-      <View style={[s.work, dense && s.workDense, pad > 0 && !(scene && !spotsShown && !noArt) && { marginTop: pad }]}>
+      <View style={[s.work, snug && s.workSnug, dense && s.workDense, snug && dense && s.workSnugDense, pad > 0 && !(scene && !spotsShown && !noArt) && { marginTop: pad }]}>
       {noArt ? null : scene && !spotsShown ? <View style={{ marginVertical: (band.current = true, Math.floor(pad * 2 / 3)) }}><ScenePicture source={scene} wide={fitNow.wide && !keyboardOpen} /></View> : !spotsShown ? <ImageSlot scenes={task.scenes} /> : null}
       {/* No band: the work area's top pad already centres the card; the face takes only its own height (review, 16 Dec 2026). */}
       {talker && !keyboardOpen ? <TalkingFace who={talker} text={audio!} playing={playing} smile={single?.status === 'correct'} /> : null}
@@ -1612,16 +1636,17 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       : task.type === 'profile' ? task.rows.some(r => !(pairs[r.id] ?? '').trim()) : task.type === 'write' ? !text.trim() : task.type === 'two' ? (task.thread ? task.fields.some(f => !twoSent[f.id]) : !Object.values(two).some(v => v.trim()))
       : liveChatTask ? !livePick : task.type === 'match' ? task.rows.some(r => !pairs[r.en]) : true;
     const needsAudio = hearFirst && !heardAll && !textShown && !technical;
-    return <View style={{ gap: 12 }}>
+    return <View style={{ gap: chromeSnug ? 6 : 12 }}>
       {/* Not in practice: it would store an extra “unverified” record for a task already recorded (review 16 Dec 2026). */}
-      {hearFirst && !practice.stage && !(w1 && textShown) ? <Capsule tone="ghost" icon="muted" label="İndi dinləyə bilmirəm" onPress={cannotListen} /> : null}
+      {/* Snug: the small capsule (38 pt + 6 pt hit slop), like the result panel's actions. */}
+      {hearFirst && !practice.stage && !(w1 && textShown) ? <Capsule tone="ghost" icon="muted" label="İndi dinləyə bilmirəm" small={chromeSnug} onPress={cannotListen} /> : null}
       {/* Speaking: no main button — a quiet “can't speak now” link sits at the bottom instead (replaces the “Keç” pill). */}
       {task.type === 'voice' && typing ? <MainButton label="Yoxla" disabled={!text.trim()} onPress={check} /> : null}
       {/* Situasiya: in a practice retry the first verdict is already stored; with a part held, leaving stores it as
           incomplete. Neither may turn into “skipped” (İndi danışa bilmirəm), so the way out is “Davam et”. */}
-      {task.type === 'voice' && task.situation && (voiceRetry || held.length) ? <Capsule tone="ghost" label="Davam et" onPress={voiceRetry ? next : leaveMissingPart} />
+      {task.type === 'voice' && task.situation && (voiceRetry || held.length) ? <Capsule tone="ghost" small={chromeSnug} label="Davam et" onPress={voiceRetry ? next : leaveMissingPart} />
         : task.type === 'voice' && typing ? null
-        : task.type === 'voice' ? <Capsule tone="ghost" icon="micOff" label="İndi danışa bilmirəm" onPress={skipVoice} disabled={voiceBusy} /> : w1 ? null : <MainButton label="Yoxla" disabled={empty || needsAudio || sending} onPress={check} />}
+        : task.type === 'voice' ? <Capsule tone="ghost" small={chromeSnug} icon="micOff" label="İndi danışa bilmirəm" onPress={skipVoice} disabled={voiceBusy} /> : w1 ? null : <MainButton label="Yoxla" disabled={empty || needsAudio || sending} onPress={check} />}
       {/* On the “Kimə?” board its line is kept from the start, shown only when needed (17 Dec 2026: appearing after the
           first give it pushed the screen up and shrank the scene by ~30 pt while the cup moved). Only there: 75 of the 128
           other listening tasks already scroll at 360×640 (measured 17 Dec), a kept line would make them all worse. */}
@@ -1699,25 +1724,25 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
 
   return <KeyboardAvoidingView style={[s.screen, { paddingTop: insets.top }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
     <Stack.Screen options={{ headerShown: false, gestureEnabled: false }} />
-    <Header title={lessonLabel(lesson)} progress={progress} streak={streak} onBack={exit} onMenu={showResult ? undefined : () => setMenuOpen(true)} />
+    <Header title={lessonLabel(lesson)} progress={progress} streak={streak} snug={chromeSnug} onBack={exit} onMenu={showResult ? undefined : () => setMenuOpen(true)} />
     {/* Fits without scrolling on normal phones; scrolls only when the content is taller (large text, keyboard). */}
-    <ScrollView ref={scrollRef} style={{ flex: 1 }} contentContainerStyle={[s.content, fullCard && { flexGrow: 1 }]} keyboardShouldPersistTaps="handled" bounces={false} alwaysBounceVertical={false}
+    <ScrollView ref={scrollRef} style={{ flex: 1 }} contentContainerStyle={[s.content, snug && s.contentSnug, fullCard && { flexGrow: 1 }]} keyboardShouldPersistTaps="handled" bounces={false} alwaysBounceVertical={false}
       overScrollMode="never" scrollEnabled={canScroll} showsVerticalScrollIndicator={canScroll}
       onLayout={e => setViewport({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
       onContentSizeChange={(_w, h) => setContentHeight(h)}>
-      <ArtFit.Provider value={keyboardOpen ? 1 : art}><ArtReport.Provider value={reportArt}><LessonCaption.Provider value={lessonLabel(lesson)}><DenseFit.Provider value={dense}><TalkFit.Provider value={talk}>
+      <ArtFit.Provider value={keyboardOpen ? 1 : art}><ArtReport.Provider value={reportArt}><LessonCaption.Provider value={lessonLabel(lesson)}><SnugFit.Provider value={snug}><DenseFit.Provider value={dense}><TalkFit.Provider value={talk}>
       {/* Each new card fades in once it has its final size (no visible shrinking steps). */}
       {/* Natural height: only the stones screen stretches to the screen. Invisible until fitted (or ~120 ms). */}
       <Animated.View key={cardKey} style={[fullCard && { flexGrow: 1 }, settled ? fadeStyle : { opacity: 0 }]}
         onLayout={e => { const h = e.nativeEvent.layout.height; setBox(v => v.card === cardKey && Math.abs(v.h - h) < 1 && v.pad === added ? v : { card: cardKey, h, pad: added }); }}>
         <WordMarks.Provider value={wordMarks}>{learning ? <View style={pad > 0 ? { marginTop: pad } : null}>{body}</View> : body}</WordMarks.Provider>
       </Animated.View>
-      </TalkFit.Provider></DenseFit.Provider></LessonCaption.Provider></ArtReport.Provider></ArtFit.Provider>
+      </TalkFit.Provider></DenseFit.Provider></SnugFit.Provider></LessonCaption.Provider></ArtReport.Provider></ArtFit.Provider>
     </ScrollView>
     {/* The result sheet dims the lesson behind it (taps still reach the ▶ beside sent bubbles).
         Canlı söhbət and Zəng keep their conversation / call card bright and uncovered above the sheet. */}
     {sheetUp && !collapsed && !liveChatTask && !callTask ? <Animated.View pointerEvents="none" entering={DimIn} style={s.dim} /> : null}
-    <View style={sheetUp ? null : [s.footer, { paddingBottom: Math.max(14, insets.bottom + 6) }]}>{footer}</View>
+    <SnugFit.Provider value={chromeSnug}><View style={sheetUp ? null : [s.footer, chromeSnug && s.footerSnug, { paddingBottom: Math.max(14, insets.bottom + 6) }]}>{footer}</View></SnugFit.Provider>
 
     {help}
     {glossSheet}
@@ -2067,12 +2092,19 @@ const s = StyleSheet.create({
   examScore: { alignItems: 'center', gap: 6, padding: 18, borderRadius: 24, borderWidth: 2, backgroundColor: '#fff' },
   screen: { flex: 1, backgroundColor: d.bg },
   dim: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(15,23,42,.25)' },
+  contentSnug: { paddingTop: 2, paddingBottom: 4 },
   content: { paddingHorizontal: 20, paddingTop: 6, paddingBottom: 16 },
   footer: { paddingHorizontal: 20, paddingTop: 8, gap: 10 },
+  footerSnug: { paddingTop: 4, gap: 6 },
   gap: { gap: 14 },
+  gapSnug: { gap: 10 },
   gapDense: { gap: 8 },
+  gapSnugDense: { gap: 6 },
   work: { gap: 14, paddingVertical: 8 },
+  workSnug: { gap: 10, paddingVertical: 4 },
   workDense: { gap: 8, paddingVertical: 2 },
+  workSnugDense: { gap: 6, paddingVertical: 0 },
+  titleSnug: { fontSize: 28, lineHeight: 34 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' },
   disc: { backgroundColor: 'rgba(142,99,232,.13)', alignItems: 'center', justifyContent: 'center' },
   goal: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 58 },

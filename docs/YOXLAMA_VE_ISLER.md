@@ -23,6 +23,15 @@ Son yenilənmə: **17 dekabr 2026 (L1: “Thanks!” öz balonunda, “Hamısı�
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 17 dekabr (7) — Sürüşmə 360×640: “sıx” addım (yalnız brauzerdə yoxlanıb; hesabat `docs/ekran-v2/vizual/audit/SURUSME_360x640.md`)
+- [ ] **Kiçik telefon** (360×640 və ya iPhone SE): dinləmə tapşırığı (məs. Bölmə 2 “Nömrəni yığ”, Bölmə 3 Dərs 5 “Dinlə və seç”) sürüşmür. Başlıq bir az alçaqdır (geri düyməsi 44 pt), alt düymələr bir az kiçikdir, situasiya kartında sənəd ikonu yoxdur. Mətn ölçüsü eynidir; toxunmaq rahat olmalıdır.
+- [ ] **Telefon klaviaturası** (“Nömrəni yığ”): “Daxili nömrə” yazısı nömrənin solundadır, düymələr əvvəlki ölçüdədir.
+- [ ] **Yoxla → nəticə paneli:** başlıq panel çıxanda böyüyüb sıçramır, panel və düyməsi tam görünür.
+- [ ] **Böyük telefon** (390×844, 430×932): heç nə dəyişməyib (brauzerdə piksel-piksel eynidir).
+- [ ] **Böyük şrift (əlçatanlıq):** məzmun kəsilmir; sığmayanda səhifə sürüşür (brauzerdə yoxlanmadı).
+- [ ] **Danışıq:** “Dinlə və təkrarla” kiçik ekranda mikrofon dairəsi bir az kiçikdir (76 pt), yazılarla üst-üstə düşmür.
+- [ ] **Müəllim izahı:** düsturun hissələri (“Can I have + a əşya + please?”) yan-yana görünür. Veb-də hərf-hərf şaquli düzülürdü, telefonda düz olmalı idi.
+
 ### 🆕 17 dekabr (6) — “Kömək” ekrandan çıxmır (yalnız brauzerdə yoxlanıb: 128 dinləmə tapşırığı × 5 ölçü, 0 problem)
 - [ ] **Uzun başlıq** (məs. Bölmə 2 “Nömrəni yığ”, “DƏRS 1 · 1-Cİ HİSSƏ · DİNLƏMƏ”): “Kömək” yalnız lampa olan dairə kimi görünür, tam ekrandadır. Toxunanda Kömək açılır.
 - [ ] **Qısa başlıq** (məs. “DƏRS 4 · DİNLƏMƏ”): “Kömək” əvvəlki kimi yazı ilə görünür.
@@ -584,7 +593,7 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 - [ ] **`LessonSheets.tsx`-də tokensiz rənglər** (köhnədən): ✓ #10B981, nişan #22C55E / #EF4444, səhv qutusu #FFF9F9 / #FDE2E4, düzəliş qutusu #FFF7ED, mint kart #ECFDF5 / #A7F3D0 və s. `theme.ts`-ə ortaq token kimi köçürülməlidir (görünüş dəyişmədən).
 - [ ] **L1 (16 Dek):** avtomatik dinləmə yoxdur (kodda da yoxdur, sahibin sualı). “Hamısı” düyməsi var (17 Dek). Ağız hərəkəti, nəfəs və çayın “oturma” sıçrayışı yoxdur. Sürükləmə yoxdur, yalnız toxun. Uzun ekranda səhnə 1.6-ya qədər böyüyür (`SCENE_GROW`, 17 Dek, sahib: sabit 1.20 yox), amma **3x ekranlarda personajlar art 1 ölçüsündən böyümür** (pozalar ~420 px-dir, 2.5–3 px/pt); 2x ekranlarda (iPhone SE/8, bəzi Android-lər) yer varsa ~1.2 qədər böyüyürlər. Böyümə hamı üçün birdir və yalnız şəkil `PX_TARGET`-i (cihazın sıxlığı, ən çox 3) saxlayanda olur: Paket 1 gələndə özü işə düşür. 430×932-də artan yerin çoxu balonların üstündə divara gedir — telefonda baxılmalı; boş görünərsə Paket 1-ə qədər `SCENE_GROW` aşağı salınır. Fiqurlar ~420 px mənbədir (HD pozalar gələndə dəyişir). Köhnə kartın diktor səsi `narrator_cfbe2121fb.m4a` artıq işlənmir: fayl qalır, açar söndürüləndə yenidən qoşulur.
 - [ ] **Vizual audit (17 Dek):** ön plan mebelinin (Paket 4) faylının ölçüsü təxminidir (~25 KB), şəkil gələndə ölçüləcək. Tətbiqdəki 4 fon 720×1080-dir (430 pt-də ~1,8 px/pt, təklif olunan 2 px/pt həddindən aşağı): HD mənbədən yenidən ixrac olunacaq. Bölmələr arasında şəkil həcminin bölgüsü hər faylın işləndiyi bölmə kodda yazılanda hesablanacaq (`VIZUAL_AUDIT_VE_PLAN.md` §6).
-- [ ] **Sürüşmə 360×640 (17 Dek, köhnə problem):** 128 dinləmə tapşırığının 75-i brauzerdə 360×640-da sürüşür. Qayda 9 pozulur; telefonda baxılmalıdır. Siyahı: `docs/ekran-v2/vizual/audit/SURUSME_360x640.md`. Ayrıca iş kimi planlaşdırılmalıdır.
+- [ ] **Sürüşmə 360×640 (17 Dek):** kök səbəb düzəldi — ortaq “sıx” addım (`SnugFit`). Dinləmə: 75 → 0 (5 ölçünün hamısında 0). Bütün tətbiq: 360×640 734 → 61, 375×667 586 → 33. **Qalan:** (1) 28 “Müəllim izahı” — sahibin qərarı lazımdır (§3); (2) 33 ekran — öz sıx forması olmayan növlər (uzun Yeni söz, söz daşları, Söhbəti sırala/tamamla, Profil kartı) — növbəti addım; (3) foto yeri 60%-ə qədər kiçilir (13 “kiçik şəkil”). Siyahı: `scripts/lib/fit-known.json` (yalnız kiçilir), hesabat `docs/ekran-v2/vizual/audit/SURUSME_360x640.md`. Qoruyucu: `scripts/audit-fit.cjs` + GitHub “Ekran sığması” (`.github/workflows/fit.yml`) — ilk GitHub işi yoxlanmalıdır.
 - [ ] **L1 B (17 Dek):** (a) ✅ bağlandı (17 Dek, 4): Paket 2 masa pozaları qoşuldu, əllər masadadır. Kiçik ekranda əllər masanın arxasında qalır (`HANDS` 0.17, `MAX_UNDER` 0.4 — ölçülüb, telefonda baxılmalı); (b) ✅ bağlandı: HD pozalar 700 px-dir, 3x-də də böyüyür; (c) ✅ bağlandı: söndürülən adam divar rəngli örtüklə solğunlaşır (0 KB). Solğun nüsxə faylları lazım olmadı; (d) masanın ölçüləri (TABLE_TOP, DONE_TOP, TABLE_SHARE, TABLE_GROW, TABLE_OVER, TABLE_RY, SINK, SHADE, SHADE_STEPS, ITEM_SINK) brauzer ekran görüntüləri ilə seçilib, telefonda baxılmalıdır; (e) məşqdə səhv cavabdan sonra düz adamın qırıq xətli çərçivəsinin alt tərəfi masanın arxasında qalır — telefonda baxılmalı.
 - [ ] **`SPEECH_DEBUG = true`** (`src/utils/speechEngine.ts:14`): danışıq tapşırığında tanıma izi ekranda görünür (S1 hazırlığı, 17 Dek). Telefon testi üçün qəsdən açıqdırsa, buraxılışdan əvvəl bağlanmalıdır.
 - [ ] **R1 fiqurları** ~420 px mənbədir (telefonda bulanıq ola bilər); HD pozalar gələndə dəyişir (`docs/ekran-v2/vizual/v3/R1_plan.md`).
@@ -622,6 +631,10 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 - Bacarıq halqasında partial hələ “köməklə” kimi yarım sayılır (`skillAnswers`) — 3-cü mərhələdə ayrıca qərar.
 
 ## 3. Sənin qərarını gözləyənlər
+
+### 🆕 17 Dek (3) — “Müəllim izahı” kartları kiçik ekranda sığmır
+- 28 kart 360×640-da sığmır (51–442 pt artıq); 5-i 390×844-də, 1-i 430×932-də də sığmır. Uzun qayda mətnidir; mətni gizlətmədən bir ekrana sığmır, indi sürüşür.
+- **Seçim:** (A) uzun izahı iki ekrana bölmək (“Davam et” ilə ikinci hissə) — məzmun eyni qalır, sürüşmə olmur, iş: kartların bölünməsi + yoxlama; (B) yalnız bu oxu kartında sürüşməyə icazə (tapşırıq deyil, oxu kartıdır). Tövsiyə: A — qayda 9-a uyğundur.
 
 ### 🆕 17 Dek (2) — vizual audit, ikinci mərhələ: yeni qərarlar (bir yerdə)
 1. **Həcm (L1 ilk dilimi, ölçülüb WebP q80):** Paket 1–3 gəldi və qəbul olundu (35 şəkil; hamısı tətbiqə çevrilsə 1,64 MB: P1 540 KB, P2 272 KB, P3 830 KB). L1 üçün indi lazım olan: masa pozaları (kafe işçisi, topuzlu qadın, İlora, Lamir) 152 KB + kursun istirahət otağı 73 KB + 4 solğun nüsxə 123 KB + 2 danışan poza (topuzlu qadın, Lamir — masa pozasının üzü, skriptlə; ~75 KB, hazırlananda ölçülür) ≈ **0,42 MB**; köhnə L1 faylları (~68 KB) çıxır → **xalis ~+0,36 MB**. Tətbiqə daxil edilsinmi? (Əvvəlki “HD İlora +13 KB və 57 KB solğun nüsxə” sualını bu əvəz edir.)
