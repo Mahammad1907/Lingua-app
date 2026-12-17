@@ -15,7 +15,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState, type Rea
 import { Alert, BackHandler, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from '../AppText';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import type { DesignLesson as Lesson, DesignTask, GivePerson, IntroCard, TwoTask, Who } from '../../data/designLessonTypes';
+import type { ChoiceTask, DesignLesson as Lesson, DesignTask, GivePerson, IntroCard, TwoTask, Who } from '../../data/designLessonTypes';
 import { useUserStore } from '../../store/userStore';
 import { carryKey, useCarryStore } from '../../store/carryStore';
 import { mixedKey, pickMixed } from '../../utils/mixedPractice';
@@ -53,6 +53,9 @@ import { TALKING_PILOT } from '../../config/talkingPilot';
 import { ChatPickBoard, NotesBoard } from './screens/R1Boards';
 import { GiveBoard } from './screens/L1Boards';
 import { answerLine, fixSpelling, offersPractice, PRACTICE_NOTE, revealed, usePractice } from './screens/practice';
+
+/** L1 “Yoxlanmadı” line: the given item in the accusative (a new item type must add its word here — the type checker asks). */
+const GIVE_ITEM_ACC: Record<NonNullable<ChoiceTask['give']>['item'], string> = { tea: 'Çayı', water: 'Suyu' };
 import { ROOM_PLACES } from '../../data/scenePlaces';
 import { PhotoCard } from './PhotoCard';
 import { ordinal } from '../../utils/ordinal';
@@ -342,8 +345,9 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
    *  works and nothing counts as listening evidence (Codex W1 round 2, 16 Dec 2026). */
   const listeningTask = hearFirst && !w1;
   /** Heard to the end. L1: every person still on the board (a person Kömək turned off need not be heard). */
-  const heardAll = heard || Boolean(give && task?.type === 'choice'
-    && ((narrowed && fewerOptions(task)) || give.people.map(p => p.label)).every(l => giveHeard.includes(l)));
+  //  L1 counts only the people's lines: the shared `heard` flag is never a way past it (Codex L1-Q1).
+  const heardAll = give && task?.type === 'choice'
+    ? ((narrowed && fewerOptions(task)) || give.people.map(p => p.label)).every(l => giveHeard.includes(l)) : heard;
   const liveChatTask = Boolean(task && task.type === 'match' && task.mode === 'reply');
   const callTask = Boolean(task && task.type === 'choice' && audio && task.callKind);
   const liveWrongReact = useMemo(
@@ -555,9 +559,15 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const speak = useCallback((value: string, rate = 0.85, listening = false, voice?: VoiceRole, onEnd?: () => void) => {
     if (auditRef.current) return; // screen check: silent
     const request = ++sequence.current; setSoundError(false); setGiveOn(''); // L1: no bubble lights for another sound (Opus L1 review)
+    // A sound started now wins over a reaction still waiting to start (“Thanks!”, the partner's reply): it is cancelled,
+    // never cuts the learner's own ▶ (Codex L1 risk 2). The timer's own call runs after it fired, so it is not affected.
+    if (reactTimer.current) { clearTimeout(reactTimer.current); reactTimer.current = null; }
+    // One outcome per request (Codex L1 risk 1): finished, stopped or failed — whichever comes first. A line that already
+    // failed (watchdog, error) and ends late gives no ✓ and does not mark the recording heard.
+    let ended = false;
     // Normal-speed buttons follow the speed pill; buttons that are slow on purpose (“Yavaş”) keep their own rate.
     if (rate >= 0.8) rate = rate * (SPEED_FACTOR[rateRef.current] ?? 1);
-    const failed = () => { if (request !== sequence.current) return; setPlaying(false); if (listening) setSoundError(true); };
+    const failed = () => { if (ended || request !== sequence.current) return; ended = true; setPlaying(false); if (listening) setSoundError(true); };
     const watchdog = setTimeout(failed, Math.max(8000, value.length * 200 / rate + 5000));
     // Slow listening: a lower rate alone is barely audible on iOS, so short pauses go between words and letters (15 Nov 2026).
     // Hyphens (letter spellings like M-A-double M-…) get a pause at any speed, so letters are not blurred together.
@@ -571,12 +581,12 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     void Speech.stop().then(() => setAudioModeAsync({ playsInSilentMode: true }).catch(() => {})).then(() => {
       if (request !== sequence.current) { clearTimeout(watchdog); return; }
       setPlaying(true);
-      const done = () => { clearTimeout(watchdog); if (request === sequence.current) { setPlaying(false); if (onEnd) onEnd(); else if (listening) setHeard(true); } };
+      const done = () => { clearTimeout(watchdog); if (ended) return; ended = true; if (request === sequence.current) { setPlaying(false); if (onEnd) onEnd(); else if (listening) setHeard(true); } };
       if (file !== undefined && playAudioFile(file, rate, done)) return;
       Speech.speak(text, {
         language: 'en-US', rate,
         onDone: done,
-        onStopped: () => { clearTimeout(watchdog); if (request === sequence.current) setPlaying(false); },
+        onStopped: () => { clearTimeout(watchdog); if (ended) return; ended = true; if (request === sequence.current) setPlaying(false); },
         onError: () => { clearTimeout(watchdog); failed(); },
       });
     }).catch(() => { clearTimeout(watchdog); failed(); });
@@ -584,6 +594,10 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
 
   /** L1: one person's line in their own voice (AGENTS 22); heard to the end → ✓ on their bubble. */
   const playGive = (p: GivePerson) => {
+    // A person Kömək turned off is never heard again, by any way in (bubble, speed, “Yenidən dinlə”; Codex L1 risk 3).
+    // The last one heard may be turned off later: forget them, so the speed pill stays quiet and “Yenidən dinlə” starts
+    // with the first person still on (review, 17 Dec 2026).
+    if (task?.type === 'choice' && narrowed && !(fewerOptions(task) ?? task.options).includes(p.label)) { if (giveLast.current === p) giveLast.current = null; return; }
     giveLast.current = p;
     speak(p.line, 0.85, true, p.voice, () => setGiveHeard(h => h.includes(p.label) ? h : [...h, p.label]));
     setGiveOn(p.label); // after the call above, which clears it: only a person's own line lights their bubble
@@ -745,7 +759,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   /** “Yenidən cəhd et” after a V2 first wrong: the board empties, the notes come back in a new order, Kömək stays shut. */
   const startPractice = () => {
     locked.current = false; setResult(null); setCollapsed(false); setPairs({}); setChoice(''); setNotice('');
-    setNarrowed(false); setPlaceShown(false); setMeaningShown(false); setHelpOpen(false); setExplainOpen(false); setText(''); setChatPosted(false); stopSend(); setWHeld([]); setWJoined(''); practice.start();
+    // L1: a person Kömək turned off stays off in the practice, so the lines already heard still open Yoxla (Codex L1 risk 4).
+    setNarrowed(n => task?.type === 'choice' && task.give ? n : false); setPlaceShown(false); setMeaningShown(false); setHelpOpen(false); setExplainOpen(false); setText(''); setChatPosted(false); stopSend(); setWHeld([]); setWJoined(''); practice.start();
   };
   const enqueue = (id: string) => { if (comesBack(id)) setQueue(q => q.includes(id) ? q : [...q, id]); };
   const meaningHint = Boolean(hintUsed && task?.hintAssists);
@@ -862,13 +877,14 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   useEffect(() => {
     if (!result || result.kind === 'unverified') return;
     const status = result.graded.status;
-    if (result.kind === 'single' && result.practice && status !== 'correct') return; // practice: no error buzz
+    if (result.kind === 'single' && result.practice) return; // practice: no buzz at all — the neutral panel changes nothing (owner, 17 Dec 2026)
     if (result.kind === 'single' && result.missing) return; // a part to add is no mistake
+    if (result.kind === 'single' && textHelpActive) return; // “Yoxlanmadı” (text seen): neutral, no reward and no buzz
     if (status === 'correct') {
       if (!(liveChatTask && liveHadWrong)) void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     } else if (status === 'partial') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
     else if (status === 'wrong') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
-  }, [result, liveChatTask, liveHadWrong]);
+  }, [result, liveChatTask, liveHadWrong, textHelpActive]);
 
   const check = () => {
     if (task?.type === 'voice') { if (!locked.current && !result && typing && text.trim()) answerSituation(text, false); return; }
@@ -1219,7 +1235,9 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {/* Canlı söhbət / Zəng: hide SituationCard once ResultPanel is up so the chat/call fits 360×640. Dense LiveChat keeps the
           situation (context line only) on turn 1, so the learner always reads it; from turn 2 on the chat itself carries it. */}
       {/* V2 (Qərar 9, 16 Dec 2026): plain text under the chip — situation (slate), then what to do (bold ink); no title, no card. */}
-      {task.screen ? <View>{clean.map((l, i) => <Text key={i} style={[s.v2Line, i === clean.length - 1 && s.v2Do]}>{l}</Text>)}</View>
+      {/* Owner (17 Dec 2026, Codex L1-Q4 / L1_plan 5.1): while the result panel is up over a rising board (L1, W1 chat) the two
+          lines are gone entirely — never half under the header; they come back when the panel is pulled down or practice starts. */}
+      {task.screen && chatUp ? null : task.screen ? <View>{clean.map((l, i) => <Text key={i} style={[s.v2Line, i === clean.length - 1 && s.v2Do]}>{l}</Text>)}</View>
         : (liveChatTask && ((dense && liveTurn > 0) || Boolean(liveWrong) || Boolean(result))) || (callTask && Boolean(result)) || (task.type === 'voice' && Boolean(task.situation) && result?.kind === 'single') || (task.type === 'match' && ((task.mode !== 'order' && task.mode !== 'reply') || (tight && task.mode === 'order' && !task.gaps)) && !mascotTalks) ? null : mascotTalks ? <SayBubble who={partner!} text={instruction} /> : <SituationCard lines={task.type === 'match'
         ? [task.mode === 'order' ? (task.gaps ? 'Boşluğa toxun, sonra sözü seç.' : 'Balonlara toxun, söhbəti sıraya düz.')
           : task.mode === 'reply' ? (context || 'Hər suala uyğun cavabı seç.') : 'İfadəyə toxun, sonra mənasını seç.']
@@ -1260,7 +1278,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         </View>
       ) : null}
       {soundError && !textShown ? <Card style={{ gap: 10 }}><Text style={ds.body}>{lesson.notices.soundFailed}</Text>
-        <View style={s.row}><Capsule small icon="retry" label="Yenidən dinlə" onPress={() => giveLast.current ? playGive(giveLast.current) : speak(audio!, 0.85, true)} /><Capsule small icon="doc" label="Mətnlə davam et" onPress={() => { setTechnical(true); setTextShown(true); setTextVisible(true); }} /></View></Card> : null}
+        <View style={s.row}><Capsule small icon="retry" label="Yenidən dinlə" onPress={() => { const firstOn = give && task.type === 'choice' ? give.people.find(p => !narrowed || (fewerOptions(task) ?? task.options).includes(p.label)) : undefined; if (giveLast.current) playGive(giveLast.current); else if (firstOn) playGive(firstOn); else speak(audio!, 0.85, true); }} /><Capsule small icon="doc" label="Mətnlə davam et" onPress={() => { setTechnical(true); setTextShown(true); setTextVisible(true); }} /></View></Card> : null}
       {textVisible && audio && listeningTask ? <Pressable accessibilityRole="button" accessibilityHint="Mətni gizlətmək üçün toxun" onPress={() => setTextVisible(false)} style={s.transcript}>
         <Text style={s.transcriptText}>{nameSlot(audio)}</Text>
         <Text style={ds.small}>Audio mətnini görürsən. Bu hissədə dinləmə yoxlanmadı.</Text>
@@ -1343,7 +1361,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         onSay={o => { if (sayOption(o)) sayN(o); }} onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'choice' && task.give ? <GiveBoard task={{ ...task, give: task.give }} choice={choice} shown={(narrowed && fewerOptions(task)) || task.options}
         heard={giveHeard} speaking={playing ? giveOn : ''} onPlay={playGive} rate={rate}
-        onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; if (giveLast.current && ((narrowed && fewerOptions(task)) || task.options).includes(giveLast.current.label)) playGive(giveLast.current); }}
+        onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; if (giveLast.current) playGive(giveLast.current); }}
         // The lines open after a checked answer — not after a first wrong that leads to practice (L1_08) — or with “Mətni göstər”.
         revealed={textShown || Boolean(result && result.kind !== 'unverified' && !hidePlaces)} reaction={giveRight ? task.give.thanks : undefined}
         // The right one is marked after a practice miss, and after a wrong answer where no practice comes (retry round, review).
@@ -1444,8 +1462,13 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         actions={<Capsule small label="Davam et" onPress={leaveMissingPart} />} />;
     if (result) {
       const graded = result.graded;
-      const textHelp = textHelpActive && result.kind === 'single';
-      if (textHelp) return <ResultPanel tone="neutral" title={graded.status === 'correct' ? 'Cavab uyğundur' : 'Mətnlə məşq etdin'} short={technical ? lesson.result.technical : 'Audio mətnini gördün. Dinləmə yoxlanmadı.'}
+      // Not in practice: the practice panels answer there; a practice miss stays “Doğru yer buradır” (review, 17 Dec 2026).
+      const textHelp = textHelpActive && result.kind === 'single' && !result.practice;
+      // Owner (17 Dec 2026, every listening screen): one title, “Yoxlanmadı”; the line says what happened — the right action
+      // (L1: who got the item), the text seen, or the sound problem (its own line). No reward sound (practice-like, neutral).
+      const seenText = 'Mətni gördüyün üçün dinləmə yoxlanmadı.';
+      const rightNote = task.type === 'choice' && task.give ? `${GIVE_ITEM_ACC[task.give.item]} düzgün adama verdin. ` : 'Cavabın düzdür. ';
+      if (textHelp) return <ResultPanel tone="neutral" title="Yoxlanmadı" short={technical ? lesson.result.technical : graded.status === 'correct' ? rightNote + seenText : seenText}
         collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)} onContinue={next} />;
       // Sheet content (25 Nov 2026): diff rows for two-part answers, phrases to hear again after a correct answer.
       const english = (x?: string) => Boolean(x && isEnglish(x));
@@ -1479,6 +1502,10 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       const assistedNow = !reviewing && Boolean(meaningHint || sampleShown || firstShown || narrowed || placeShown || meaningShown || peeked || (task.type === 'voice' && task.sample && early));
       const liveAfterWrong = liveChatTask && liveHadWrong;
       const practiced = result.kind === 'single' && Boolean(result.practice);
+      // Practice right (owner, 17 Dec 2026; every V2 screen): the shared neutral practice panel — no green “win”, the answer changes nothing.
+      if (graded.status === 'correct' && practiced) return <ResultPanel tone="neutral" title="Bu dəfə düzdür!" short={PRACTICE_NOTE} listen={listen}
+        onSay={t => speak(t.replace(/…/g, ''), 0.85, false, listeningTask && t === audio ? undefined : 'narrator')} corrections={result.kind === 'single' ? result.graded.spellingCorrections : undefined}
+        collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)} onContinue={next} />;
       if (graded.status === 'correct') return <ResultPanel tone="correct" title={practiced || liveAfterWrong || assistedNow ? 'Düzgündür' : 'Əla!'} short={practiced ? PRACTICE_NOTE : liveAfterWrong ? (comesBack(task.id) ? 'Bir səhvin var idi — bu tapşırıq təkrarda yenə gələcək.' : 'Bir səhvin var idi.') : task.why} listen={listen} onSay={t => speak(t.replace(/…/g, ''), 0.85, false, listeningTask && t === audio ? undefined : 'narrator')} corrections={result.kind === 'single' ? result.graded.spellingCorrections : undefined}
         assisted={!practiced && assistedNow} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)} onContinue={next} />;
       // Partial (approved mockup, 14 Dec 2026): done, one small slip. “Sabah…” only where it is true: a lesson task (not

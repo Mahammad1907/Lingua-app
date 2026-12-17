@@ -2,7 +2,7 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **16 dekabr 2026 (L1 “Kimə?” pilotu; W1 yaşıl kart çıxdı; səhv cavabda ▶ yoxdur)**.
+Son yenilənmə: **17 dekabr 2026 (L1 Codex düzəlişləri R1–R4, Q1; sahibin qərarları 5, 7, 8, 10)**.
 
 > **⚠ İKİ SÖHBƏT EYNİ VAXTDA İŞLƏYİR (15 Dek 2026, sahib)**
 > - **Səs söhbəti** (Claude, branch `claude/gifted-thompson-fr83ar`) bu işləri görür. Sahib dedi: “əvvəl kod düzəlişi et, sonra səsləri yaz”.
@@ -22,6 +22,15 @@ Son yenilənmə: **16 dekabr 2026 (L1 “Kimə?” pilotu; W1 yaşıl kart çıx
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 🆕 17 dekabr — L1 düzəlişləri və ortaq panellər (sahibin qərarları; yalnız brauzerdə yoxlanıb, 360/375/390/430)
+- [ ] **L1, Kömək → “Variantları azalt”:** sönən adamın balonuna toxunanda heç nə çalmır. Sonuncu dinlədiyin o idisə, sürət düyməsi (1x → 0.75x) da onu çalmır. Qalan iki nəfəri dinləmək Yoxla üçün bəs edir.
+- [ ] **L1, Kömək → səhv → “Yenidən cəhd et”:** məşqdə də sönən adam sönük qalır.
+- [ ] **L1, düz cavabdan sonra “Thanks!” gəlməmiş paneldəki ▶-a tez toxun:** “Thanks!” sənin ▶ səsini kəsmir.
+- [ ] **Panel açıq olanda (L1, W1):** yuxarıdakı tapşırıq sətirləri tam gizlənir, yarımçıq görünmür. Paneli aşağı salanda və ya məşqə keçəndə geri gəlir.
+- [ ] **Məşqdə düz cavab (məşqi olan V2 ekranları: R1, W1, L1; sonra gələn V2 ekranları da eyni paneli alacaq):** boz panel, başlıq “Bu dəfə düzdür!”, mətn “Bu, məşqdir. Nəticən dəyişmir.” Titrəmə və uğur səsi yoxdur.
+- [ ] **“Mətnlə davam et”dən sonra (bütün dinləmə ekranları, köhnələr də):** başlıq “Yoxlanmadı”. L1-də düz: “Çayı düzgün adama verdin. Mətni gördüyün üçün dinləmə yoxlanmadı.” Başqa dinləmə tapşırığında düz: “Cavabın düzdür. Mətni gördüyün üçün dinləmə yoxlanmadı.” Səhv: yalnız “Mətni gördüyün üçün dinləmə yoxlanmadı.” Səs problemi (“İndi dinləyə bilmirəm”) öz köhnə mətni ilə qalır.
+- [ ] **“Söhbəti tamamla” (köhnə ekran, məs. Bölmə 2 · Dərs 1):** səhv sözlü sətirdə ▶ yoxdur; düz sətirlərdə ▶ var.
 
 ### 🆕 16 dekabr — Yeni V2 ekranı L1 “Dinlə və et — Kimə?” (pilot: Dərs 4, tapşırıq 5 “Çayı ona ver”)
 Masa ətrafında üç nəfər. Hər balonun ▶ düyməsi o adamın sətrini **öz səsi ilə** çalır. Çayı özünü yaxşı hiss etməyənə ver. Yalnız brauzerdə yoxlanıb (360/375/390/430).
@@ -538,7 +547,7 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 - [ ] **Kiçik telefonda (360–375) qonşunun səsli mesajı** — yaşıl kart W1-dən çıxandan sonra (sahibin qərarı, 16 Dek) brauzerdə ölçüldü, görünən hündürlük / kartın hündürlüyü (52 pt): düz, Köməklə, yazı səhvi, səhv — 360 və 375-də tam (52/52); məşqdə səhv — 360-da 23/52, 375-də tam; partial — 360-da 0/52, 375-də 14/52 (düzəliş kartı və “Sabah…” sətri qalır, panel 306 pt). Öz cavabın, ▶ və reaksiya hər halda tam görünür. Açıq: partial və məşqdə kiçik ekranda səsli mesaj yuxarıda qalır (söhbəti sürüşdürmək olur).
 - [ ] **Balonda qısa mesaj (“And you?”) iki sətrə bölünür** (brauzerdə görüldü; `outBubble` `maxWidth: '82%'` + `minWidth: 90` ölçüyə görə qısalan qabın içində). Köhnə üslubdur, bu dəyişiklikdən deyil. Telefonda da belədirmi — baxmaq lazımdır.
 - [ ] **`LessonSheets.tsx`-də tokensiz rənglər** (köhnədən): ✓ #10B981, nişan #22C55E / #EF4444, səhv qutusu #FFF9F9 / #FDE2E4, düzəliş qutusu #FFF7ED, mint kart #ECFDF5 / #A7F3D0 və s. `theme.ts`-ə ortaq token kimi köçürülməlidir (görünüş dəyişmədən).
-- [ ] **L1 (16 Dek):** avtomatik dinləmə yoxdur (kodda da yoxdur, sahibin sualı). “Hamısı” düyməsi yoxdur (yeni element, təsdiq gözləyir). Ağız hərəkəti, nəfəs və çayın “oturma” sıçrayışı yoxdur. Sürükləmə yoxdur, yalnız toxun. Böyük telefonda (390+) səhnə 314 pt-də qalır və altında boş yer olur (maketdə səhnə böyüyür). Fiqurlar ~420 px mənbədir (HD pozalar gələndə dəyişir). Köhnə kartın diktor səsi `narrator_cfbe2121fb.m4a` artıq işlənmir: fayl qalır, açar söndürüləndə yenidən qoşulur.
+- [ ] **L1 (16 Dek):** avtomatik dinləmə yoxdur (kodda da yoxdur, sahibin sualı). “Hamısını dinlə” düyməsi yoxdur (sahib təsdiqlədi 17 Dek, maket gözləyir). Ağız hərəkəti, nəfəs və çayın “oturma” sıçrayışı yoxdur. Sürükləmə yoxdur, yalnız toxun. Böyük telefonda (390+) səhnə 314 pt-də qalır və altında boş yer olur (sahib 17 Dek: böyüsün, 1.15–1.20 — növbədə). Fiqurlar ~420 px mənbədir (HD pozalar gələndə dəyişir). Köhnə kartın diktor səsi `narrator_cfbe2121fb.m4a` artıq işlənmir: fayl qalır, açar söndürüləndə yenidən qoşulur.
 - [ ] **R1 fiqurları** ~420 px mənbədir (telefonda bulanıq ola bilər); HD pozalar gələndə dəyişir (`docs/ekran-v2/vizual/v3/R1_plan.md`).
 - [x] ~~Bun avatarı gözlə kəsilmişdi~~ → ölçü + standart (`measure-faces.py`, `avatarStandard.ts`, `check-avatars`), ağzı bağlı `bun_neutral.webp`.
 - [x] ~~NÜMUNƏ qutusunun gözlə seçilmiş bozu~~ → ortaq `practice` tokeni (`theme.ts`).
@@ -574,14 +583,10 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 
 ## 3. Sənin qərarını gözləyənlər
 
-### 🆕 16 Dek — L1 pilotunun sualları (`docs/previews/ekranlar/CODEX_MUZAKIRE_L1.md`)
-1. **Avtomatik dinləmə:** maket “səs bir dəfə özü çalınır, kodda olduğu kimi” deyir, amma tətbiqdə heç bir dinləmə tapşırığı özü çalmır. İndi öyrənən hər balona özü toxunur. Avtomatik çalınma əlavə olunsunmu? Olunsa, bütün dinləmə ekranlarında olmalıdır (AGENTS 8).
-2. **Təkrar versiyası:** xəritədə idman klubu və top var, şəkli yoxdur. Kafe, su və Lamir hədəfdir. Qəbulmu, yoxsa idman klubunun şəkli çəkilsin?
-3. **“Hamısı” düyməsi** (üçünü ardıcıl çal) — yeni element. Əlavə olunsunmu?
-4. **Ağız hərəkəti** L1-də: S1-dəki `TalkingFace` yolu ilə (İlora/Lamir üçün var, kişi və qadın üçün üz yoxdur).
-5. **L1_plan sualları 1–5** (panel açılanda sual sətirləri gizlənsin, HD / gülən pozalar, kodla çəkilən mühitlər) hələ cavabsızdır.
-6. **Böyük telefonda səhnə** böyüsün (maket kimi), yoxsa ümumi qayda ilə 314 pt-də qalsın?
-7. **“Sözü tamamla”** (köhnə sual): Yoxla-dan sonra seçilən söz səhv olsa da cümlə o sözlə oxunur. ▶ orada da gizlədilsinmi?
+### ✅ 17 Dek — L1 pilotunun sualları cavablandı (sahib, Codex-in rəyindən sonra)
+1. Avtomatik dinləmə — **hələlik yox**. 2. Kafe, su, Lamir — **qəbul**. 3. “Hamısını dinlə” — **hə**, əvvəl maket (Codex qaydaları: soldan sağa, 300–500 ms ara, danışan işıqlanır, ✓ yalnız sona qədər dinlənəndə, tək balona toxunmaq ardıcıllığı dayandırır, sönən adam atlanır, sürət hamısına, kart dəyişəndə dayanır, Kömək sayılmır). 4. Ağız hərəkəti — **S1-dən sonra**. 5. Panel açıq olanda sətirlər tam gizlənir — **edildi**. 6. “Thanks!” adamın öz balonunda müvəqqəti görünür, sonra əvvəlki sətir qayıdır, üz və saç örtülmür — **əvvəl maket**. 7. Məşqdə düz cavab: ortaq neytral panel “Bu dəfə düzdür!” / “Bu, məşqdir. Nəticən dəyişmir.” — **edildi**. 8. Dinləmə ekranlarında “Yoxlanmadı” + tapşırığa uyğun mətn — **edildi** (“Cavabın düzdür.” L1-dən başqa tapşırıqlar üçün Claude-un ifadəsidir — sahib baxsın). 9. Böyük telefonda interaktiv səhnə böyüyür, ilk sınaq həddi 1.15–1.20 — **növbədə**. 10. “Sözü tamamla”da səhv cümlə səslənmir — **edildi**.
+- Codex riskləri R1–R4 və Q1 düzəldi (17 Dek). R7 (toxunma sahəsi) artıq düz idi: 36 pt + hitSlop 4 = 44 pt. R6 — gələcək məlumat üçün qeyd: təkrar versiyasında `give.people` sırası dəyişəndə `narrowNote` yenidən yoxlanmalıdır.
+- **İş sırası:** R1–R4/Q1 ✅ → 5 ✅, 7 ✅, 8 ✅, 10 ✅ → 6 maketi → “Hamısını dinlə” maketi → səhnənin böyüməsi (9) → telefon yoxlaması → S1.
 
 ### 🆕 15 Dek — V2 maketlər, 2-ci raund (`docs/ekran-v2/vizual/maketler_v3.html`, kod dəyişməyib)
 - 6 ekran yenidən quruldu (S1 üz-üzə, S2 əşyalı mətbəx, S3 iki tərəfli dialoq, L1 masa ətrafı, R1 mantar lövhə, W1 mesajlaşma). 3 qiymətləndirici: ciddi səhv yoxdur, orta ~7.2 (köhnə ~5.6). Telefonda yoxlanmayıb.

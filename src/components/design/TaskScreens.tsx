@@ -533,7 +533,8 @@ function GapBoard({ task, pairs, active, onActive, onPlace, onSay, marks, disabl
             {nameSlot(after)}</Text>
         </View>
         {/* Only after Yoxla (AGENTS 22): before it, a right word played the speaker and a wrong one the robot. */}
-        {onSay && value && disabled ? <SoundButton soft size={tight ? 30 : light ? 34 : mid ? 36 : 38} label="Dinlə" onPress={() => onSay(`${before}${value}${after}`)} /> : null}
+        {/* Owner (17 Dec 2026, as in the chats): a wrong sentence is never read aloud — no ▶ on a row marked wrong. */}
+        {onSay && value && disabled && mark !== 'wrong' ? <SoundButton soft size={tight ? 30 : light ? 34 : mid ? 36 : 38} label="Dinlə" onPress={() => onSay(`${before}${value}${after}`)} /> : null}
       </View>;
     })}
     {/* Compact (3 Dec 2026, screen check B2 D2: 17 pt): smaller avatars, bubble padding, chips and tray gaps; text stays. */}

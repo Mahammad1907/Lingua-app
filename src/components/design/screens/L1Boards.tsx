@@ -105,7 +105,8 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
         const name = resolveNames(p.label);
         return <View key={p.label} style={[b.col, { flex: COLS[i], paddingTop: BACK[i] }, off && { opacity: .38 }]}>
           {revealed
-            ? <Pressable accessibilityRole="button" accessibilityLabel={`${name}: ${p.line}. Yenidən dinlə`} onPress={() => onPlay(p)} style={[b.bubble, b.bubbleText, on && b.bubbleOn]}>
+            ? <Pressable accessibilityRole="button" accessibilityLabel={`${name}: ${p.line}. Yenidən dinlə`} disabled={off} accessibilityState={{ disabled: off }}
+                onPress={() => { if (!off) onPlay(p); }} style={[b.bubble, b.bubbleText, on && b.bubbleOn]}>
                 <Text style={[b.line, on && { color: d.surface }]}>{p.line}</Text>
                 {heard.includes(p.label) ? <Tick /> : null}
                 <View style={[b.tail, on && b.tailOn]} />

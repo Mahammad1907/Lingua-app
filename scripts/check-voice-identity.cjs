@@ -108,6 +108,7 @@ const SPEAKER_CALLS = [
   'speak(audio, 0.85, hearFirst)', 'speak(audio, 0.85, hearFirst)', // V2 W1.sesli: the voice message in the chat (▶ and speed), the recording's own voice
   'speak(bubbleText, 0.85)',
   "speak(t.replace(/…/g, ''), 0.85, false, listeningTask && t === audio ? undefined : 'narrator')", // the heard recording again, else the narrator
+  "speak(t.replace(/…/g, ''), 0.85, false, listeningTask && t === audio ? undefined : 'narrator')", // the same in the practice-right panel (17 Dec 2026)
   'speak(t, 0.85, false, roleOfWho(who, genderContext(task)))', // sayAs: live chat “Sorry?” in the voice of the turn's partner
   // V2 L1 “Kimə?”: each person's line, and the target's “Thanks!”, in the voice the data names (give.people[].voice).
   'speak(p.line, 0.85, true, p.voice, () => setGiveHeard(h => h.includes(p.label) ? h : [...h, p.label]))',
@@ -173,7 +174,8 @@ assert.ok(/<ChatTimeline[\s\S]{0,400}?onSay=\{sayN\}/.test(DL), 'ChatTimeline: �
 assert.ok(/<MatchBoard[^\n]*\n[^\n]*onSayN=\{lesson\.exam \|\| lesson\.skillCheck \? undefined : sayN\}/.test(DL), 'DesignLesson: “Söhbəti sırala” çipləri diktorla (onSayN={… sayN}) və imtahanda səssiz olmalıdır');
 assert.ok(/onPress=\{\(\) => \{ onSayN\?\.\(t\.replace\(\/\\s\*\\\(\[\^\)\]\*\\\)\/g, ''\)\); onPlace\(t\); \}\}/.test(TS) && !/onSay\?\.\(t\); onPlace\(t\)/.test(TS), 'OrderBoard: çip (cavab variantı) diktorla oxunmalıdır — onSayN, mötərizədəki Azərbaycanca qeyd oxunmur (d7_c09)');
 assert.ok(/onPress=\{\(\) => \(disabled \? onSay\?\.\(value\) : onActive\(r\.en\)\)\}/.test(TS), 'OrderBoard: yerləşən sətir danışanın səsi ilə yalnız Yoxla-dan sonra oxunur');
-assert.ok(/\{onSay && value && disabled \? <SoundButton/.test(TS) && !/\{onSay && value \? <SoundButton/.test(TS), 'GapBoard: ▶ yalnız Yoxla-dan sonra (əvvəl düz söz personajın, səhv söz robotun səsi idi)');
+assert.ok(/\{onSay && value && disabled && mark !== 'wrong' \? <SoundButton/.test(TS) && !/\{onSay && value \? <SoundButton/.test(TS) && !/\{onSay && value && disabled \? <SoundButton/.test(TS),
+  'GapBoard: ▶ yalnız Yoxla-dan sonra (əvvəl düz söz personajın, səhv söz robotun səsi idi) və səhv sətirdə ▶ yoxdur — səhv cümlə oxunmur (sahib, 17 Dek)');
 // Live chat “Sorry?” (AUDIT_3 §7): in the voice of the turn's partner, not looked up by text (a chat has several partners).
 const LCS = fs.readFileSync(path.join(ROOT, 'src/components/design/LiveChat.tsx'), 'utf8');
 assert.ok(/<LiveChat\b[\s\S]{0,400}?onSayReact=\{sayAs\}/.test(DL) && /onPress=\{\(\) => onSayReact\(wrongReact, who\)\}/.test(LCS) && !/onSay\(wrongReact\)/.test(LCS),
