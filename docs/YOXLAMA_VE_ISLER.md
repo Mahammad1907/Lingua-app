@@ -603,7 +603,7 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 ## 3. Sənin qərarını gözləyənlər
 
 ### 🆕 17 Dek (2) — vizual audit, ikinci mərhələ: yeni qərarlar (bir yerdə)
-1. **Həcm:** HD İlora (+13 KB, 22 → 35 KB) və söndürülən adam üçün solğun nüsxələr (4 fayl 57 KB; HD İlora ilə 70 KB) — cəmi ~83 KB tətbiqə əlavə olunsunmu? HD İlora tək böyümür (hamı birlikdə böyüyür), yalnız daha kəskin görünür.
+1. **Həcm (L1 ilk dilimi, ölçülüb WebP q80):** Paket 1–3 gəldi və qəbul olundu (35 şəkil; hamısı tətbiqə çevrilsə 1,64 MB: P1 540 KB, P2 272 KB, P3 830 KB). L1 üçün indi lazım olan: masa pozaları (kafe işçisi, topuzlu qadın, İlora, Lamir) 152 KB + kursun istirahət otağı 73 KB + 4 solğun nüsxə 123 KB + 2 danışan poza (topuzlu qadın, Lamir — masa pozasının üzü, skriptlə; ~75 KB, hazırlananda ölçülür) ≈ **0,42 MB**; köhnə L1 faylları (~68 KB) çıxır → **xalis ~+0,36 MB**. Tətbiqə daxil edilsinmi? (Əvvəlki “HD İlora +13 KB və 57 KB solğun nüsxə” sualını bu əvəz edir.)
 2. **T2 məzmun dəyişikliyi:** 32 tapşırıqda situasiya cavabı verir (`docs/ekran-v2/vizual/audit/T2_SITUASIYA_CAVAB.md`, 10 şübhəli ayrıca). Hamısında şəkil lazımdır; şəkil gəlmədən mətn dəyişməz. Bəzi təkliflər zəifdir (məs. u4d2b_c16: “şəkildəki uşaq” oğul ilə qardaşı ayırmır) — tətbiqdən əvvəl hər biri ayrıca göstəriləcək.
 3. **Ekran oxuyucusu:** tövsiyə — şəklə Azərbaycanca təsvir etiketi (vəziyyəti deyir, ingiliscə cavab sözünü yox); oxunması Kömək sayılmır.
 4. **S1:** pilot `d4_c10` yoxsa `u6d4_c08`; d4_c10-a yeni `situation` yazılsınmı; tərəf-müqabilin mətni cavabdan əvvəl gizlənsinmi; telefon/video kanalı ayrıca fonla, yoxsa eyni ekranın görünüşü (`docs/ekran-v2/vizual/S1_HAZIRLIQ.md` §7).
