@@ -5956,6 +5956,7 @@
    "sources": [
     "a1_en_b1_v2_d4/d4_c05",
     "a1_en_b1_v2_d4/d4_c05/review",
+    "a1_en_b1_v2_d4/d4_c10",
     "a1_en_b1_v2_d4/d4_c11"
    ]
   },
@@ -6104,6 +6105,7 @@
    "text": "I'm OK, thanks!",
    "say": "I'm OK, thanks.",
    "sources": [
+    "a1_en_b1_v2_d4/d4_c10/review",
     "a1_en_b1_v2_d4/d4_c11/review"
    ]
   },

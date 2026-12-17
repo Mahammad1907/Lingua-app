@@ -4,7 +4,7 @@
 // not unverified) and the next answer is graded with the held part; contradictions are `reply`; language mistakes keep
 // their kinds; Kömək is hint → two examples (no first word: it would be the choice); the partner reacts to the choice
 // only after a right/partial answer, with recorded lines; a typed answer counts as writing, never speaking, and typing
-// is not Kömək; the pilot is in no other task.
+// is not Kömək; the pilot is in no other task but the V2 S1 screens (S1.cavab).
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const ts = require('typescript');
@@ -27,7 +27,8 @@ for (const raw of designLessons) {
   const l = L.resolveLesson(raw);
   for (const c of [...l.cards, ...(l.pool ?? [])]) {
     const has = Boolean(c.situation || c.review?.situation);
-    assert.ok(!has || c.id === 'u6d4_c08', `${c.id}: Situasiya cavabı is a pilot of u6d4_c08 only`);
+    // V2 S1 “Danış” (owner, 17 Dec 2026) is built on this mechanic: its overrides carry a situation too (check-screens).
+    assert.ok(!has || c.id === 'u6d4_c08' || c.screen === 'S1.cavab', `${c.id}: Situasiya cavabı is a pilot of u6d4_c08 (and V2 S1) only`);
   }
 }
 ok(main.type === 'voice' && review.type === 'voice' && main.situation && review.situation, 'u6d4_c08 main + review are Situasiya tasks');
@@ -108,7 +109,7 @@ for (const [k, t] of Object.entries(T)) {
 }
 const dl = fs.readFileSync('src/components/design/DesignLesson.tsx', 'utf8');
 ok(/const react = ok \? situationReply\(task, text0\) : undefined;/.test(dl), 'the partner reacts only to a right or partial answer');
-ok(/if \(!voiceRetry && isMissingPart\(task, graded\)\) \{[^}]*setHeld\(parts\)/.test(dl), 'an incomplete answer is held, not stored');
+ok(/if \(!voiceRetry && isMissingPart\(task, graded, text0\)\) \{[^}]*setHeld\(parts\)/.test(dl), 'an incomplete answer is held, not stored');
 ok(/onContinue=\{situRetry \? retrySituation : next\}/.test(dl) && /situRetry = task\.type === 'voice' && Boolean\(task\.situation\) && !reviewing && !voiceRetried/.test(dl), 'a wrong answer: trying again is the main action (once), Davam et second');
 ok(/title="Bir hissə qaldı!"[\s\S]{0,400}continueLabel=\{typing \? 'Yenidən yaz' : 'Yenidən danış'\}[\s\S]{0,120}label="Davam et" onPress=\{leaveMissingPart\}/.test(dl), '“Bir hissə qaldı!”: Yenidən danış first, Davam et second');
 

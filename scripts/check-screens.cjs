@@ -19,6 +19,7 @@ const { designLessons, rawDesignLessons } = require('../src/data/designLessons.t
 const { SCREEN_OVERRIDES, replacedCards, withScreens } = require('../src/data/screens/index.ts');
 const { SCREENS_ON } = require('../src/config/screensPilot.ts');
 const { GIVE_ART_VOICE, GIVE_TALK_ART } = require('../src/data/screens/giveArt.ts');
+const { voicedLines } = require('../src/utils/voiceRole.ts');
 
 // ── 2. Rules per screen ──
 /** R1 = reading: nothing is heard before the answer. */
@@ -105,6 +106,36 @@ const SCREEN_RULES = {
     }
     return out;
   },
+  // S1 “Danış” (S1_HAZIRLIQ §0, v3/S1_plan): the partner speaks first, the learner answers by voice (or “Yaz”); the
+  // situation names who speaks, gives Kömək's examples and the goal's parts; the partner reacts in their own voice.
+  'S1.cavab'(t) {
+    if (t.type !== 'voice') return ['S1.cavab = voice'];
+    const out = [];
+    if (!t.audio) out.push('S1.cavab-da tərəf əvvəl danışır (audio yoxdur)');
+    if (t.repeat) out.push('S1.cavab təkrar (repeat) deyil');
+    if (!t.speaker && !t.replyBy) out.push('S1.cavab: kim danışır datada yazılmalıdır (speaker / replyBy, AGENTS 22)');
+    if (t.channel && !['face', 'phone', 'video'].includes(t.channel)) out.push(`naməlum kanal “${t.channel}”`);
+    const si = t.situation;
+    if (!si) return [...out, 'S1.cavab-da situation yoxdur'];
+    if (!si.who?.trim()) out.push('situation.who boşdur');
+    if (!si.samples?.length) out.push('situation.samples boşdur (Kömək nümunəsi)');
+    // Every Kömək example and every model answer is graded right (an example the checker rejects would teach a mistake).
+    for (const x of [...(si.samples ?? []), ...t.rule.answers]) {
+      const g = L.gradeText(t, x, true, {});
+      if (g.status !== 'correct') out.push(`nümunə “${x}” düz sayılmır (${g.status})`);
+    }
+    if (si.parts) {
+      if (si.parts.length < 2) out.push('parts: ən azı 2 hissə');
+      for (const p of si.parts) {
+        try { new RegExp(p.pattern, 'iu'); } catch { out.push(`parts: “${p.pattern}” düzgün regex deyil`); continue; }
+        if (!p.done || !p.todo) out.push('parts: done və todo mətni lazımdır');
+      }
+      for (const a of [...t.rule.answers, ...si.samples]) if (L.situationParts(t, a).some(x => !x.done)) out.push(`parts: nümunə “${a}” bütün hissələri ödəmir`);
+    }
+    // The task text never hands over the answer (AGENTS 21): no English model answer in the prompt.
+    for (const a of [...t.rule.answers, ...(si.samples ?? [])]) if (t.prompt.toLowerCase().includes(a.toLowerCase())) out.push(`tapşırıq mətni cavabı verir: “${a}”`);
+    return out;
+  },
 };
 // W1.sesli (pilot): only how the card is drawn changes — every content field is the old card's, word for word.
 const CONTENT_KEYS = ['title', 'why', 'prompt', 'audio', 'placeholder', 'rule', 'hint', 'variants', 'speaker', 'heard'];
@@ -112,17 +143,22 @@ const CONTENT_KEYS = ['title', 'why', 'prompt', 'audio', 'placeholder', 'rule', 
 // you?”. Per task: new line → the old line it replaces. Any other difference still fails.
 const APPROVED_SHORTS = {
   d4_c09: { 'Əvvəlcə öz halını de.': 'Halını da de.', 'Öz halını de, sonra onun da halını soruş.': 'Halını de və “And you?” soruş.' },
+  // S1 (owner, 17 Dec 2026): the same decision as d4_c09 — the line no longer hands over “And you?”.
+  d4_c10: { 'Öz halını de, sonra onun da halını soruş.': 'Halını de və “And you?” soruş.' },
 };
-function sameContentProblems(id, o, old) {
+// S1 (owner's S1 task, 17 Dec 2026): the task text is new (situation, no answer in it); the situation, the partner's
+// reaction and the channel are new fields. Everything else is the old card's.
+const S1_NEW_TEXT = ['prompt'], S1_NEW_KEYS = ['situation', 'reply', 'channel'];
+function sameContentProblems(id, o, old, free = [], extra = []) {
   const out = [];
   const back = x => (x && x.variants ? { ...x, variants: x.variants.map(v => (APPROVED_SHORTS[id]?.[v.short] ? { ...v, short: APPROVED_SHORTS[id][v.short] } : v)) } : x);
   const a = back(o), ar = back(o.review);
-  for (const k of CONTENT_KEYS) if (JSON.stringify(a[k]) !== JSON.stringify(old[k])) out.push(`${id}: “${k}” köhnə kartdakından fərqlidir`);
-  for (const k of CONTENT_KEYS) if (JSON.stringify(ar?.[k]) !== JSON.stringify(old.review?.[k])) out.push(`${id} (təkrar): “${k}” köhnə kartdakından fərqlidir`);
+  for (const k of CONTENT_KEYS) if (!free.includes(k) && JSON.stringify(a[k]) !== JSON.stringify(old[k])) out.push(`${id}: “${k}” köhnə kartdakından fərqlidir`);
+  for (const k of CONTENT_KEYS) if (!free.includes(k) && JSON.stringify(ar?.[k]) !== JSON.stringify(old.review?.[k])) out.push(`${id} (təkrar): “${k}” köhnə kartdakından fərqlidir`);
   // Every approved line must really be in use (a stale approval would hide a later change).
   for (const n of Object.keys(APPROVED_SHORTS[id] ?? {})) if (![...o.variants, ...(o.review?.variants ?? [])].some(v => v.short === n)) out.push(`${id}: təsdiqlənmiş “${n}” sətri işlənmir`);
   // Nothing else may come in: only the screen and the chat are new (review 16 Dec 2026: sample / tiles / choices slipped by).
-  const keys = x => Object.keys(x ?? {}).filter(k => !['id', 'number', 'hintAssists', 'review', 'screen', 'chat', 'parts'].includes(k)).sort().join(',');
+  const keys = x => Object.keys(x ?? {}).filter(k => !['id', 'number', 'hintAssists', 'review', 'screen', 'chat', 'parts', ...extra].includes(k)).sort().join(',');
   if (keys(o) !== keys(old)) out.push(`${id}: köhnə kartda olmayan sahə var (${keys(o)} ≠ ${keys(old)})`);
   if (keys(o.review) !== keys(old.review)) out.push(`${id} (təkrar): köhnə kartda olmayan sahə var`);
   return out;
@@ -145,6 +181,7 @@ function overrideProblems(overrides, raw) {
     out.push(...screenProblems(id, o));
     if (o.review) out.push(...screenProblems(`${id} (təkrar)`, { ...o, ...o.review }));
     if (o.screen === 'W1.sesli' && at.length === 1) out.push(...sameContentProblems(id, o, replaced.get(at[0])));
+    if (o.screen === 'S1.cavab' && at.length === 1) out.push(...sameContentProblems(id, o, replaced.get(at[0]), S1_NEW_TEXT, S1_NEW_KEYS));
   }
   return out;
 }
@@ -241,12 +278,49 @@ fails('boş sətir tutulmalıdır', { ...l1, give: { ...l1.give, people: l1Peopl
 fails('başqa səslə danışan şəkil tutulmalıdır', { ...l1, give: { ...l1.give, people: l1People.map(p => p.art === 'ilora' ? { ...p, voice: 'strangerF' } : p) } }, 'şəkil “ilora”');
 fails('olmayan adamın izahı tutulmalıdır', { ...l1, variants: [...l1.variants, { ...l1.variants[0], match: { option: 'Uşaq' } }] }, 'variant “Uşaq” adamı yoxdur');
 fails('eyni adlı iki adam tutulmalıdır', { ...l1, options: [...l1.options.slice(0, 2), l1.options[0]], give: { ...l1.give, people: l1People.map((p, i) => i === 2 ? { ...p, label: l1People[0].label } : p) } }, 'hər adamın ayrı adı');
+const s1 = Object.values(list1).find(o => o.screen === 'S1.cavab');
+const s1Id = Object.keys(list1).find(k => list1[k] === s1);
+fails('voice olmayan S1 tutulmalıdır', { ...s1, type: 'write' }, 'S1.cavab = voice');
+fails('səssiz S1 tutulmalıdır', { ...s1, audio: undefined }, 'audio yoxdur');
+fails('danışanı yazılmayan S1 tutulmalıdır', { ...s1, speaker: undefined }, 'kim danışır');
+fails('situasiyasız S1 tutulmalıdır', { ...s1, situation: undefined }, 'situation yoxdur');
+fails('naməlum kanal tutulmalıdır', { ...s1, channel: 'radio' }, 'naməlum kanal');
+fails('nümunəsiz S1 tutulmalıdır', { ...s1, situation: { ...s1.situation, samples: [] } }, 'samples boşdur');
+fails('düz sayılmayan nümunə tutulmalıdır', { ...s1, situation: { ...s1.situation, samples: ['Bye!'] } }, 'düz sayılmır');
+fails('cavabı verən S1 mətni tutulmalıdır', { ...s1, prompt: `De: ${s1.situation.samples[0]}` }, 'cavabı verir');
+fails('hissəsi çatmayan S1 nümunəsi tutulmalıdır', { ...s1, situation: { ...s1.situation, parts: [s1.situation.parts[0], { ...s1.situation.parts[1], pattern: 'zzz' }] } }, 'bütün hissələri ödəmir');
 fails('naməlum ekran tutulmalıdır', { ...kime, screen: 'X9.test' }, 'naməlum ekran');
 // Shared override rules.
 const sharedFails = (what, broken, needle) => assert.ok(overrideProblems({ [unit1]: { ...list1, ...broken } }, rawDesignLessons).some(e => e.includes(needle)), `${what} (“${needle}”)`);
 const [id0] = Object.keys(list1);
 const w1Id = Object.keys(list1).find(k => list1[k] === w1);
 sharedFails('təsdiqsiz sətir dəyişikliyi tutulmalıdır', { [w1Id]: { ...w1, variants: w1.variants.map((v, i) => (i ? v : { ...v, short: 'Başqa sətir.' })) } }, '“variants” köhnə kartdakından fərqlidir');
+// S1 d4_c10 on the real task (owner's S1 task, 17 Dec 2026): one part → “Bir hissə qaldı!”, the second part joins it;
+// every answer the old card took is still right (“I'm not great. And you?” too); a grammar mistake stays a mistake;
+// İlora reacts only to a right answer, in her own recorded voice.
+{
+  const card = designLessons.flatMap(l => l.cards).find(c => c.id === s1Id);
+  assert.equal(card.screen, 'S1.cavab', `${s1Id}: dərsdə S1 ekranıdır (açar ON)`);
+  const old = rawDesignLessons.flatMap(l => l.cards).find(c => c.id === s1Id);
+  for (const [t, o] of [[card, old], [{ ...card, ...card.review }, { ...old, ...old.review }]]) {
+    const g = (v, spoken) => L.gradeText(t, v, spoken, { partial: true });
+    for (const spoken of [true, false]) {
+      for (const v of ["I'm fine, thanks.", "I'm OK.", 'And you?']) assert.ok(L.isMissingPart(t, g(v, spoken), v), `${s1Id}: “${v}” → Bir hissə qaldı`);
+      for (const v of ["I'm fine, thanks. And you?", "I'm OK. And you?", "I'm not great. And you?", "I'm good, thanks. How are you?"]) {
+        // Never stricter than the old card: what it took, S1 takes.
+        if (L.gradeText(o, v, spoken, {}).status === 'correct') assert.equal(g(v, spoken).status, 'correct', `${s1Id}: “${v}” köhnə kartda düz idi`);
+      }
+      for (const v of ['I fine. And you?', 'Bye!']) assert.ok(!L.isMissingPart(t, g(v, spoken), v) && g(v, spoken).status !== 'correct', `${s1Id}: “${v}” natamam deyil, düz də deyil`);
+      assert.equal(L.joinSituation(t, ["I'm fine, thanks."], 'And you?', spoken, { partial: true })?.graded.status, 'correct', `${s1Id}: iki hissə birlikdə düzdür`);
+    }
+    assert.ok(L.situationReply(t, "I'm fine, thanks. And you?"), `${s1Id}: düz cavaba reaksiya var`);
+    const lines = voicedLines(t);
+    assert.ok(lines.some(l => l.text === t.reply && l.role === 'girl'), `${s1Id}: reaksiya “${t.reply}” İloranın (girl) səsidir`);
+    assert.ok(lines.some(l => l.text === t.audio && l.role === 'girl'), `${s1Id}: sual İloranın səsidir`);
+  }
+}
+sharedFails('S1-də dəyişmiş qayda tutulmalıdır', { [s1Id]: { ...s1, hint: 'Başqa ipucu.' } }, '“hint” köhnə kartdakından fərqlidir');
+sharedFails('S1-də yeni sahə tutulmalıdır', { [s1Id]: { ...s1, tiles: ['I'] } }, 'köhnə kartda olmayan sahə');
 fails('hissəsi çatmayan nümunə tutulmalıdır', { ...w1, parts: [w1.parts[0], { ...w1.parts[1], pattern: 'zzz' }] }, 'bütün hissələri ödəmir');
 fails('tək hissəli parts tutulmalıdır', { ...w1, parts: [w1.parts[0]] }, 'ən azı 2 hissə');
 // “Bir hissə qaldı” on the real task (owner, 16 Dec 2026): one part → held; a grammar mistake → a mistake; the two

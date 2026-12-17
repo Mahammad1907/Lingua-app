@@ -53,7 +53,10 @@ interface BaseTask {
 }
 /** V2 mechanics coded so far (docs/ekran-v2/EKRAN_MEXANIKALARI_VE_REJIMLER.md). R1 = Oxu və et, W1 = Yaz (W1.sesli: a
  *  voice message in a chat, answered by a typed message). */
-export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli' | 'L1.kime';
+export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli' | 'L1.kime'
+  /** V2 speaking screens (S1_HAZIRLIQ §0, v3/S1_plan, S3_plan, S2_plan; owner, 17 Dec 2026): S1 Danış — one answer to the
+   *  partner; S3 Mini dialoq — two graded turns with a branch; S2 Soruş və et — ask, then act on the answer. */
+  | 'S1.cavab' | 'S3.budaq' | 'S2.hazirla';
 /** V2 screens drawn as an interactive scene (people / board to act on): with room left on a tall phone they grow up to
  *  ART_GROW_MAX (owner, 17 Dec 2026). The chat screen W1 does not — its messages are text. */
 export const SCENE_SCREENS: readonly ScreenMode[] = ['R1.kime', 'R1.cavabsiz', 'L1.kime'];
@@ -165,6 +168,10 @@ export interface VoiceTask extends BaseTask {
   /** “Situasiya cavabı” (pilot u6d4_c08 only, 17 Dec 2026, mockup docs/previews/ekranlar/claude-situasiya-maket-v3): the
    *  learner chooses what to say (yes or no) and gives a reason. The task text gives only the situation and the goal. */
   situation?: SituationSpec;
+  /** V2 speaking screens: how the partner is met — face to face (the talking face at the table), a phone call (call
+   *  panel) or a video call (live face and a small “Sən” window, no real camera). Unset = face. ChoiceTask keeps its own
+   *  `callKind` (listening calls). */
+  channel?: 'face' | 'phone' | 'video';
 }
 export interface SituationSpec {
   /** Who speaks, shown under the partner's line (no character), e.g. “Kafe işçisi”. */

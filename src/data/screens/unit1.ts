@@ -3,7 +3,7 @@
 // pilot müddətində dəyişməsin”); src/data/screens/index.ts swaps these in by id while the unit's switch is on.
 import { ex, other, pick } from '../unit1/build';
 import { lesson4 } from '../unit1/lesson4';
-import type { WriteTask } from '../designLessonTypes';
+import type { VoiceTask, WriteTask } from '../designLessonTypes';
 import type { ScreenOverride } from './index';
 
 /** A V2 screen over an old card whose content stays word for word the same (only how it is drawn changes). `shorts`:
@@ -23,6 +23,15 @@ const feelingBack: WriteTask['parts'] = [
   { pattern: String.raw`\b(?:and\s+you|how\s+are\s+you|what\s+about\s+you)\b`, done: 'Onun halını soruşdun.', todo: 'Onun da halını soruş.',
     tried: String.raw`\b(?:and|how|what)\b|\?` },
 ];
+
+/** A V2 speaking screen over an old voice card: rule, hint, audio, speaker and the explanations stay the old card's; the
+ *  task text and the new fields (situation, reaction, channel) come from the plan. `shorts` as in sameContent. */
+function voiceOver(id: string, screen: VoiceTask['screen'], extra: Partial<VoiceTask>, review: Partial<VoiceTask>, shorts: Record<string, string> = {}): ScreenOverride {
+  const old = lesson4.cards.find(c => c.id === id) as VoiceTask & { review: Omit<VoiceTask, 'id' | 'number' | 'type'> };
+  const { id: _id, number: _n, hintAssists: _h, review: oldReview, ...rest } = old;
+  const reword = (vs: VoiceTask['variants']) => vs.map(v => (v.short && shorts[v.short] ? { ...v, short: shorts[v.short] } : v));
+  return { ...rest, ...extra, variants: reword(rest.variants), screen, review: { ...oldReview, ...review, variants: reword(oldReview.variants), screen } };
+}
 
 const fieldOf = (field: string, short: string, explain: ReturnType<typeof ex>, kind?: 'reply') => ({ field, ...other(short, explain, kind) });
 
@@ -155,4 +164,14 @@ export const unit1Screens: Record<string, ScreenOverride> = {
     'Halını da de.': 'Əvvəlcə öz halını de.',
     'Halını de və “And you?” soruş.': 'Öz halını de, sonra onun da halını soruş.',
   }),
+  // S1 “Danış” — İlora at the table asks; the learner answers and asks back (S1_HAZIRLIQ §0, v3/S1_plan template A).
+  // The rule, the samples' answers and the explanations are the old card's; the two parts give “Bir hissə qaldı!”; İlora
+  // reacts in her own voice with a line already recorded (d4_c05 / d4_c11), so no new audio.
+  d4_c10: voiceOver('d4_c10', 'S1.cavab', {
+    prompt: '{G} səndən soruşur.\nCavab ver, sonra sualı ona qaytar.', channel: 'face', reply: "I'm fine, thanks!",
+    situation: { who: '{G}', parts: feelingBack, samples: ["I'm fine, thanks. And you?", "I'm OK. And you?"] },
+  }, {
+    prompt: 'Axşam {g} yenə səndən soruşur.\nCavab ver, sonra sualı ona qaytar.', channel: 'face', reply: "I'm OK, thanks!",
+    situation: { who: '{G}', parts: feelingBack, samples: ["I'm OK. And you?", "I'm fine, thanks. And you?"] },
+  }, { 'Halını de və “And you?” soruş.': 'Öz halını de, sonra onun da halını soruş.' }),
 };

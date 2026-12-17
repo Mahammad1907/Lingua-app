@@ -481,16 +481,19 @@ export function joinSituation(task: VoiceLike, before: string[], now: string, vo
   }
   return best;
 }
-/** An incomplete answer of a Situasiya task: graded wrong only because a part is missing — shown as “Bir hissə qaldı!”,
- *  never as a language mistake, a partial slip or “Yoxlanmadı”. */
-export const isMissingPart = (task: VoiceLike, g: Graded, value?: string) => task.type === 'voice' ? Boolean(task.situation) && g.status === 'wrong' && g.kind === 'missing'
-  // Written (W1): the message has some parts and lacks others — a part written wrongly (“I fine”) is not “done”, so a
-  // grammar mistake stays a mistake (owner, 16 Dec 2026: incomplete ≠ grammar error).
-  : g.status === 'wrong' && value !== undefined && goalParts(task).length > 1 && (() => {
-    const p = situationParts(task, value);
-    const wrongly = goalParts(task).some((x, i) => !p[i].done && x.tried && situRe(x.tried).test(situText(value)));
-    return p.some(x => x.done) && p.some(x => !x.done) && !wrongly;
-  })();
+/** Some parts of the goal are there and others are not — a part said or written wrongly (“I fine”) is not “done”, so a
+ *  grammar mistake stays a mistake (owner, 16 Dec 2026: incomplete ≠ grammar error). */
+const partsMissing = (task: VoiceLike, value: string) => goalParts(task).length > 1 && (() => {
+  const p = situationParts(task, value);
+  const wrongly = goalParts(task).some((x, i) => !p[i].done && x.tried && situRe(x.tried).test(situText(value)));
+  return p.some(x => x.done) && p.some(x => !x.done) && !wrongly;
+})();
+/** An incomplete answer, graded wrong only because a part is missing — shown as “Bir hissə qaldı!”, never as a
+ *  language mistake, a partial slip or “Yoxlanmadı”. Spoken (Situasiya pilot u6d4_c08): the checker's own “missing” verdict. V2 S1 (owner, 17 Dec 2026:
+ *  partial keeps the part said, asks for the rest) and written W1: the goal's parts, as above. */
+export const isMissingPart = (task: VoiceLike, g: Graded, value?: string) => task.type === 'voice'
+  ? Boolean(task.situation) && g.status === 'wrong' && (g.kind === 'missing' || (task.screen === 'S1.cavab' && value !== undefined && partsMissing(task, value)))
+  : g.status === 'wrong' && value !== undefined && partsMissing(task, value);
 
 export function taskStatus(r: TaskRecord | undefined): TaskStatus {
   if (!r || r.unverified && !r.first) return 'unverified';

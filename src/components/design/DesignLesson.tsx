@@ -51,6 +51,7 @@ import Icon, { type IconName } from './Icons';
 import { DragBoard, MenuBoard, OrderSheet, ProfileCard, ScenePlaceBoard, SortBoard } from './NewTaskScreens';
 import { TalkingFace } from './TalkingFace';
 import { TALKING_PILOT } from '../../config/talkingPilot';
+import { LEARN_LANG } from '../../config/learnLang';
 import { ChatPickBoard, NotesBoard } from './screens/R1Boards';
 import { GiveBoard } from './screens/L1Boards';
 import { answerLine, fixSpelling, offersPractice, PRACTICE_NOTE, revealed, usePractice } from './screens/practice';
@@ -697,7 +698,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       const done = () => { clearTimeout(watchdog); if (ended) return; ended = true; if (request === sequence.current) { setPlaying(false); if (onEnd) onEnd(true); else if (listening) setHeard(true); } };
       if (file !== undefined && playAudioFile(file, rate, done)) return;
       Speech.speak(text, {
-        language: 'en-US', rate,
+        language: LEARN_LANG.speech, rate,
         onDone: done,
         onStopped: () => { clearTimeout(watchdog); if (ended) return; ended = true; if (request === sequence.current) { setPlaying(false); onEnd?.(false); } },
         onError: () => { clearTimeout(watchdog); failed(); },
@@ -769,7 +770,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       setLit({ card, index: i }); setPlaying(true);
       const spoken = pieces[i].replace(/[-.,!?]+$/, '').replace(/…/g, '');
       if (!spoken) { step(i + 1); return; }
-      Speech.speak(spoken, { language: 'en-US', rate: 0.85 * (SPEED_FACTOR[rateRef.current] ?? 1), onDone: () => setTimeout(() => step(i + 1), 120), onStopped: () => setLit(null), onError: () => step(i + 1) });
+      Speech.speak(spoken, { language: LEARN_LANG.speech, rate: 0.85 * (SPEED_FACTOR[rateRef.current] ?? 1), onDone: () => setTimeout(() => step(i + 1), 120), onStopped: () => setLit(null), onError: () => step(i + 1) });
     };
     void Speech.stop().then(() => setAudioModeAsync({ playsInSilentMode: true }).catch(() => {})).then(() => step(0));
   }, []);
@@ -1210,7 +1211,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     }
     setNotice('');
     if (!spoken) Keyboard.dismiss();
-    if (!voiceRetry && isMissingPart(task, graded)) {
+    if (!voiceRetry && isMissingPart(task, graded, text0)) {
       // The same part said again is not added twice (“Yes, please. Yes, please.”).
       const before = situationParts(task, held.join(' ')), now = situationParts(task, value);
       const adds = !held.length || now.some((p, i) => p.done && !before[i]?.done);
@@ -1603,10 +1604,10 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         {/* Situasiya cavabı: not recognised (or not checkable on this device) → answer in writing; counted as writing. */}
         {task.type === 'voice' && task.situation && !typing ? <Capsule small icon="edit" label="Yazaraq cavab ver" onPress={() => { setTyping(true); setText(''); setResult(null); setCollapsed(false); }} /> : null}</>}
       // In practice the first try is already stored: leaving stores nothing more (review 16 Dec 2026).
-      onContinue={task.type === 'voice' && !result.recording ? undefined : practice.stage ? next : continueUnverified} continueLabel={practice.stage ? 'Davam et' : 'Yoxlanmadı ilə davam et'} />;
+      onContinue={task.type === 'voice' && !result.recording ? undefined : practice.stage ? next : continueUnverified} continueLabel="Davam et" />;
     // “Bir hissə qaldı!” (Situasiya cavabı, approved 17 Dec 2026): orange, ✓ the part said, ○ the part to add; the main
     // action is to try again (only the missing part is needed), “Davam et” takes the incomplete answer as the verdict.
-    if (result?.kind === 'single' && task.type === 'voice' && task.situation && held.length && isMissingPart(task, result.graded))
+    if (result?.kind === 'single' && task.type === 'voice' && task.situation && held.length && isMissingPart(task, result.graded, said))
       return <ResultPanel tone="partial" title="Bir hissə qaldı!" checklist={situationParts(task, held.join(' '))}
         collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)}
         onContinue={() => { setResult(null); setCollapsed(false); setText(''); }} continueLabel={typing ? 'Yenidən yaz' : 'Yenidən danış'}

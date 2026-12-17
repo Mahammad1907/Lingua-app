@@ -157,7 +157,8 @@ function MicView({ active, level, disabled, status, message, onIn, onOut }: { ac
     if (Date.now() - pressedAt.current < 350) { tapMode.current = true; setTapping(true); return; }
     onOut();
   };
-  // While listening only the orb is on screen (user, 25 Nov 2026): no icon, no words. Texts keep their space (opacity) so nothing jumps.
+  // While listening no words (user, 25 Nov 2026); the white mic icon stays on the purple button (owner, 16 Dec 2026,
+  // QERARLAR “6 detal” 1). Texts keep their space (opacity) so nothing jumps.
   const sub = status || 'Buraxanda cavabın göndəriləcək.';
   const hide = active ? { opacity: 0 } : null;
   // Compact (30 Nov 2026): only when the screen does not fit — the orb is drawn smaller (its own graphic only,
@@ -169,7 +170,7 @@ function MicView({ active, level, disabled, status, message, onIn, onOut }: { ac
       <VoiceOrb active={active} disabled={disabled} level={level} />
       <Pressable accessibilityRole="button" accessibilityLabel={active ? 'Dinləyirəm. Susanda cavabın göndəriləcək.' : 'Mikrofon. Basılı saxla və danış, və ya bir dəfə toxun və danış. Susanda cavabın göndəriləcək.'} accessibilityState={{ disabled, busy: active }}
         disabled={disabled} onPressIn={pressIn} onPressOut={pressOut} style={s.mic}>
-        {active ? null : <Icon name="mic" size={40} color="#fff" stroke={2.2} />}
+        <Icon name="mic" size={40} color="#fff" stroke={2.2} />
       </Pressable>
     </View>
     <Text style={[s.title, hide]}>Basılı saxla və danış</Text>

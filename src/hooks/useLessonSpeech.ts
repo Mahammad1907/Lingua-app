@@ -2,6 +2,7 @@ import * as Speech from 'expo-speech';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 import { getSpeechEngine, SPEECH_DEBUG } from '../utils/speechEngine';
+import { LEARN_LANG } from '../config/learnLang';
 import { SpeechTurn, type SpokenAnswer } from '../utils/speechTurn';
 
 export function useLessonSpeech({ onFinal, onBusyChange, suspended = false, autoStart = false, autoSubmit = false }: {
@@ -138,7 +139,7 @@ export function useLessonSpeech({ onFinal, onBusyChange, suspended = false, auto
         note(`api=${Platform.Version} local=${local} net=${useNetwork} rec=${engine.supportsRecording?.() ?? false} def=${def} svc=${svc}`);
       }
       turn.begin(Date.now()); setNeedsModel(false); setNeedsNetwork(false); setLevel(0); setPhase('listening');
-      engine.start({ lang: 'en-US', interimResults: true, continuous: false, maxAlternatives: 1, requiresOnDeviceRecognition: !useNetwork, ...(engine.supportsRecording?.() ? { recordingOptions: { persist: true } } : {}), volumeChangeEventOptions: { enabled: true, intervalMillis: 120 } });
+      engine.start({ lang: LEARN_LANG.speech, interimResults: true, continuous: false, maxAlternatives: 1, requiresOnDeviceRecognition: !useNetwork, ...(engine.supportsRecording?.() ? { recordingOptions: { persist: true } } : {}), volumeChangeEventOptions: { enabled: true, intervalMillis: 120 } });
     } catch { if (!alive.current || request !== generation.current) return; turn.cancel(); try { engine.abort(); } catch { /* Native service may already be closed. */ } if (alive.current) setMessage('Səs tanıma açılmadı. Yenidən cəhd et.'); }
     finally {
       if (request === generation.current) { pending.current = false; if (alive.current && turn.phase === 'idle') setPhase('idle'); }
@@ -170,7 +171,7 @@ export function useLessonSpeech({ onFinal, onBusyChange, suspended = false, auto
     if (!engine || Platform.OS !== 'android' || !(Number(Platform.Version) >= 33) || pending.current || candidate.current || handlers.current.suspended || turn.phase !== 'idle') return;
     const request = ++generation.current; pending.current = true; setPhase('preparing'); setMessage('');
     try {
-      const result = await engine.androidTriggerOfflineModelDownload({ locale: 'en-US' });
+      const result = await engine.androidTriggerOfflineModelDownload({ locale: LEARN_LANG.offlineModel });
       if (!alive.current || request !== generation.current) return;
       setMessage(result.status === 'download_success' ? 'İngilis dili modeli hazırdır. Mikrofona toxunub yenidən danış.' : 'Telefonun model yükləməsini tamamla, sonra mikrofona toxun.');
       if (result.status === 'download_success') setNeedsModel(false);
