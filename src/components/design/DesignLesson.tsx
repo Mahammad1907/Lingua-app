@@ -219,6 +219,10 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const [index, setIndex] = useState(0);
   // Audio speed: tapping the pill cycles 1x → 0.75x → 0.5x → 1.25x; kept for the whole lesson (23 Nov 2026).
   const [rate, setRate] = useState(1);
+  // The chip row's widths (see the chip row): Kömək goes round when the chip and the full Kömək do not fit.
+  // The chip's width counts only for the task it was measured on (review 17 Dec: the last task's width could show Kömək
+  // round for a frame). It relies on the card remounting per task (`key={cardKey}`), so its copy is measured again.
+  const [chipFit, setChipFit] = useState({ row: 0, chip: 0, chipOf: '', help: 0 });
   // The chosen speed applies to every play button of the lesson (user, 23 Nov 2026). The real speech rates are
   // spread wider than the labels, because a small change (0.85 → 0.64) is hardly heard, above all on iPhone.
   const rateRef = useRef(1); rateRef.current = rate;
@@ -361,6 +365,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   );
   const taskRef = useRef(task); // speak() picks the voice of the line's speaker in this task
   useEffect(() => { taskRef.current = task; }, [task]);
+  const helpTight = chipFit.row > 0 && chipFit.chip > 0 && chipFit.chipOf === task?.id && chipFit.help > 0 && chipFit.chip + 8 + chipFit.help > chipFit.row;
 
   // Each new card starts at full size and only shrinks as far as it must (no back-and-forth).
   const cardKey = `${showResult ? 'result' : reviewing ? `r${reviewStep}` : index}`;
@@ -1274,7 +1279,15 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {reviewing ? <View style={{ gap: 6 }}><Chip label="Təkrar" />{reviewStep === 0 ? <Text style={ds.small}>{lesson.notices.review}</Text> : null}</View> : null}
       <View style={{ gap: 4 }}>
         {/* Listening tasks: Kömək sits beside the chip, so the picture gets the room (28 Nov 2026, user: picture too small). */}
-        {helpButton && (helpUnderAudio || helpBelow) ? <View style={s.chipRow}><KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} /><Capsule tone="soft" small align="center" icon="bulb" label="Kömək" onPress={() => setHelpOpen(true)} /></View>
+        {/* When the chip and “Kömək” do not fit side by side (17 Dec 2026: “DƏRS 1 · 1-Cİ HİSSƏ · DİNLƏMƏ” pushed Kömək
+            half off every screen), Kömək becomes its round bulb and the chip drops its letter spacing; measured, not guessed:
+            the chip's own width (an invisible copy) + the full Kömək's width (kept from its first layout) vs the row's. */}
+        {helpButton && (helpUnderAudio || helpBelow) ? <View style={s.chipRow} onLayout={e => setChipFit(f => ({ ...f, row: e.nativeEvent.layout.width }))}>
+            <View pointerEvents="none" aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={s.chipMeasure}
+              onLayout={e => { const width = e.nativeEvent.layout.width, of = task.id; setChipFit(f => ({ ...f, chip: width, chipOf: of })); }}><KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} /></View>
+            <KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} tight={helpTight} inRow />
+            <View onLayout={e => { const width = e.nativeEvent.layout.width; if (!helpTight) setChipFit(f => (f.help === width ? f : { ...f, help: width })); }}>
+              <Capsule tone="soft" small align="center" icon="bulb" label="Kömək" iconOnly={helpTight} onPress={() => setHelpOpen(true)} /></View></View>
           // V2 practice try (R1_09): a grey “Məşq” mark beside the chip — this answer changes nothing.
           : practice.stage ? <View style={[s.chipRow, { justifyContent: 'flex-start' }]}><KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} />
             <View style={s.practiceTag} accessibilityLabel="Məşq: nəticən dəyişmir"><Text style={s.practiceTagText}>MƏŞQ</Text></View></View>
@@ -2029,6 +2042,7 @@ const s = StyleSheet.create({
   tileMore: { color: '#6B45C8', fontSize: 11, ...font.extrabold },
   tileCheck: { position: 'absolute', right: 6, top: 6, width: 16, height: 16, borderRadius: 8, backgroundColor: '#2BA68C', alignItems: 'center', justifyContent: 'center' },
   chipRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  chipMeasure: { position: 'absolute', left: 0, top: 0, opacity: 0 },
   // Same size as KindChip (parts.tsx s.kind), in the disabled grey of the theme: practice, not a scored try.
   practiceTag: { borderRadius: 999, paddingHorizontal: 12, paddingVertical: 5, backgroundColor: d.purpleDisabled },
   practiceTagText: { ...font.extrabold, fontSize: 14, letterSpacing: .6, color: d.slate },

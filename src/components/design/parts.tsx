@@ -76,22 +76,23 @@ export const DenseFit = createContext(false);
 export const TalkFit = createContext(0);
 const upAz = (v: string) => v.replace(/i/g, 'İ').toUpperCase();
 /** THE screen-type label, the same on every lesson screen (rule G7, 24 Nov 2026): icon + “DƏRS 1 · NÖV”. */
-export function KindChip({ kind, icon }: { kind: string; icon: IconName }) {
+export function KindChip({ kind, icon, tight, inRow }: { kind: string; icon: IconName; /** A row too narrow for it: no letter spacing. */ tight?: boolean;
+  /** Beside Kömək: may shrink (its label ends in “…”) rather than push Kömək off screen — the last resort. */ inRow?: boolean }) {
   const caption = useContext(LessonCaption);
-  return <View style={s.kind} accessibilityLabel={caption ? `${caption}, ${kind}` : kind}>
+  return <View style={[s.kind, inRow && s.kindInRow]} accessibilityLabel={caption ? `${caption}, ${kind}` : kind}>
     <Icon name={icon} size={16} color={d.purple} />
-    <Text style={s.kindText} numberOfLines={1}>{caption ? `${upAz(caption)} · ` : ''}{upAz(kind)}</Text>
+    <Text style={[s.kindText, tight && { letterSpacing: 0 }]} numberOfLines={1}>{caption ? `${upAz(caption)} · ` : ''}{upAz(kind)}</Text>
   </View>;
 }
 export function Chip({ label }: { label: string }) {
   return <View style={s.chip}><Text style={s.chipText}>{label}</Text></View>;
 }
 
-export function Capsule({ label, icon, onPress, tone = 'soft', disabled, small, accessibilityLabel, align = 'center' }: { label: string; icon?: IconName; onPress: () => void; tone?: 'soft' | 'ghost' | 'outline' | 'orange' | 'neutral'; disabled?: boolean; small?: boolean; accessibilityLabel?: string; align?: 'center' | 'flex-start' | 'flex-end' | 'stretch' }) {
+export function Capsule({ label, icon, onPress, tone = 'soft', disabled, small, accessibilityLabel, align = 'center', iconOnly }: { label: string; icon?: IconName; onPress: () => void; tone?: 'soft' | 'ghost' | 'outline' | 'orange' | 'neutral'; disabled?: boolean; small?: boolean; accessibilityLabel?: string; align?: 'center' | 'flex-start' | 'flex-end' | 'stretch'; /** Only the icon, in a round button of the capsule's height (the label stays its accessibility name). */ iconOnly?: boolean }) {
   return <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? label} accessibilityState={{ disabled }} disabled={disabled} onPress={() => { tapHaptic(); onPress(); }} hitSlop={6}
-    style={({ pressed }) => [s.capsule, { alignSelf: align }, tone === 'outline' && s.capsuleOutline, tone === 'ghost' && s.capsuleGhost, tone === 'orange' && s.capsuleOrange, tone === 'neutral' && s.capsuleNeutral, small && s.capsuleSmall, pressed && { opacity: .75 }, disabled && { opacity: .5 }]}>
+    style={({ pressed }) => [s.capsule, { alignSelf: align }, tone === 'outline' && s.capsuleOutline, tone === 'ghost' && s.capsuleGhost, tone === 'orange' && s.capsuleOrange, tone === 'neutral' && s.capsuleNeutral, small && s.capsuleSmall, iconOnly && icon && (small ? s.capsuleRoundSmall : s.capsuleRound), pressed && { opacity: .75 }, disabled && { opacity: .5 }]}>
     {icon ? <View style={tone === 'soft' ? s.capsuleIcon : undefined}><Icon name={icon} size={small ? 17 : 19} color={tone === 'ghost' ? d.inkSoft : d.purple} /></View> : null}
-    <Text style={[s.capsuleText, small && { fontSize: 14 }, tone === 'ghost' && { color: d.inkSoft }]}>{label}</Text>
+    {iconOnly && icon ? null : <Text style={[s.capsuleText, small && { fontSize: 14 }, tone === 'ghost' && { color: d.inkSoft }]}>{label}</Text>}
   </Pressable>;
 }
 
@@ -337,6 +338,7 @@ export const ds = StyleSheet.create({
 
 const s = StyleSheet.create({
   kind: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: d.purpleSoft, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 5 },
+  kindInRow: { flexShrink: 1, minWidth: 0 },
   kindText: { flexShrink: 1, color: d.purple, fontSize: 14, letterSpacing: .6, ...font.extrabold },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 18, paddingTop: 6, paddingBottom: 10 },
   round: { width: 52, height: 52, borderRadius: 26, backgroundColor: '#FFFFFF', borderWidth: 0, alignItems: 'center', justifyContent: 'center', ...shadow },
@@ -352,6 +354,8 @@ const s = StyleSheet.create({
   capsuleOutline: { backgroundColor: 'transparent', borderColor: d.purple, shadowOpacity: 0, elevation: 0 },
   capsuleOrange: { backgroundColor: d.orangeSoft, borderColor: d.orange },
   capsuleSmall: { minHeight: 38, paddingHorizontal: 14 },
+  capsuleRound: { width: 44, paddingHorizontal: 0, justifyContent: 'center' },
+  capsuleRoundSmall: { width: 38, paddingHorizontal: 0, justifyContent: 'center' },
   capsuleIcon: { width: 28, height: 28, borderRadius: 14, backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center' },
   capsuleText: { color: d.purple, fontSize: 16, ...font.semibold },
   main: { minHeight: 60, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 10, paddingHorizontal: 20 },

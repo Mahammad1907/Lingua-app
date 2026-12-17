@@ -23,6 +23,11 @@ Son yenilənmə: **17 dekabr 2026 (L1: “Thanks!” öz balonunda, “Hamısı�
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 17 dekabr (6) — “Kömək” ekrandan çıxmır (yalnız brauzerdə yoxlanıb: 128 dinləmə tapşırığı × 5 ölçü, 0 problem)
+- [ ] **Uzun başlıq** (məs. Bölmə 2 “Nömrəni yığ”, “DƏRS 1 · 1-Cİ HİSSƏ · DİNLƏMƏ”): “Kömək” yalnız lampa olan dairə kimi görünür, tam ekrandadır. Toxunanda Kömək açılır.
+- [ ] **Qısa başlıq** (məs. “DƏRS 4 · DİNLƏMƏ”): “Kömək” əvvəlki kimi yazı ilə görünür.
+- [ ] **Ekran oxuyucu (VoiceOver):** başlıq bir dəfə oxunur, dairəvi düymə “Kömək” kimi oxunur.
+
 ### 🆕 17 dekabr (5) — L1: çay hərəkəti (yalnız brauzerdə yoxlanıb: kadr-kadr 390×844, 5 ölçüdə sürüşmə 0)
 - [ ] **Çayı ver:** çay boşqabdan seçilən adama 0,3 saniyədə kiçik qövslə keçir və masada dayanır; altında kölgə var.
 - [ ] **Başqasına ver:** çay bir adamdan o birinə keçir.
