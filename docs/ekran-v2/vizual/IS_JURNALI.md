@@ -1,0 +1,16 @@
+# Vizual iş jurnalı (söhbət sıxlaşanda iş itməsin)
+
+Qısa: nə edildi, harada, nə qaldı. Yeni sətir yuxarıya yazılır. Hər yazı tarixli və commit-lidir.
+
+## 17 Dek 2026
+- **Birinci mərhələ (audit və plan) bitdi** — `audit/VIZUAL_AUDIT_VE_PLAN.md`, `audit/VIZUAL_XERITE_640.csv`, `audit/POOL_REVIEW_VIZUAL.csv`, `audit/DERS_KONSEPSIYALARI.md`, `audit/MONOTONLUQ_VIZUAL.md`, maketlər `audit/sekil/` (commit 49709a30).
+- **8 sual Codex-ə verildi, sahib qərarları** — `docs/previews/ekranlar/CHATGPT_SUALLAR_VIZUAL.md`; qərarlar `docs/YOXLAMA_VE_ISLER.md` §3 “✅ 17 Dek — Vizual audit”.
+- **ChatGPT şəkil tapşırığı yeniləndi** — `docs/previews/ekranlar/CHATGPT_SEHNELER.md`: vahid personaj istinadı (CHARACTER BIBLE), hər şəkil üçün cədvəl, sıra 1 → 3 → 2, Paket 5 əşyalar (commit 8d5e7c1e). Sahib şəkilləri hazırlayır; gələnlər `docs/ekran-v2/vizual/chatgpt/sehne/`.
+- **L1 B (kod)** — `screens/L1Boards.tsx` (TableFront, tableAt, əşya masada, solğun nəlbəki), `fit.ts` (PX_TARGET), `designLessonTypes.ts` (SCENE_GROW), `theme.ts` (tableShade, contact, plateGone). Brauzerdə 5 ölçü, 0 sürüşmə. Telefon testi sahibdədir.
+- **Paralel hesabatlar (agentlər, Claude yoxladı)** — `audit/T2_SITUASIYA_CAVAB.md` (32 + 10 şübhəli), `audit/TESSA_17_EVEZ.md` (17), `S1_HAZIRLIQ.md`.
+- **Gözləyir:** sahibin 4 qərarı (`YOXLAMA_VE_ISLER.md` §3 “17 Dek (2)”), ChatGPT şəkilləri.
+
+## Vaxt (bu mərhələdə nə çox vaxt apardı)
+- Expo veb serveri hər kod dəyişikliyindən sonra ~55 s yenidən açılır (fayl izləmə yoxdur). Təklif: ekran görüntüləri bir dəfədə, bütün düzəlişlərdən sonra.
+- Ekran görüntüsü skriptində Yoxla düyməsini veb dev-xəbərdarlığı örtür: klaviatura ilə basılır (skript hazırdır).
+- Agentlər paralel işlədi (3 agent ~3–5 dəq), əsas iş dayanmadı.

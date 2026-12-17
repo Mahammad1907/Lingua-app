@@ -16,7 +16,7 @@ import { Alert, BackHandler, Keyboard, KeyboardAvoidingView, Platform, Pressable
 import { Text } from '../AppText';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { ChoiceTask, DesignLesson as Lesson, DesignTask, GivePerson, IntroCard, TwoTask, Who } from '../../data/designLessonTypes';
-import { SCENE_SCREENS } from '../../data/designLessonTypes';
+import { SCENE_GROW, SCENE_SCREENS } from '../../data/designLessonTypes';
 import { useUserStore } from '../../store/userStore';
 import { carryKey, useCarryStore } from '../../store/carryStore';
 import { mixedKey, pickMixed } from '../../utils/mixedPractice';
@@ -490,12 +490,13 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       if (!f.dense) { setF({ dense: true, pad: 0 }); return; }
       setF({ scroll: true, pad: 0, done: true }); return;
     }
-    // Room left: an interactive V2 scene (L1 table, R1 board) takes it, in one step, up to ART_GROW_MAX — on any tall
+    // Room left: an interactive V2 scene (L1 table, R1 board) takes it, in one step, up to its SCENE_GROW (else ART_GROW_MAX) — on any tall
     // screen, not only wide ones (owner, 17 Dec 2026). If the card then does not fit, the steps above shrink it again.
     if (sceneScreen && !f.grown && !f.dense && !showResult && f.art >= 1) {
       const full = pics.current.card === cardKey ? Object.values(pics.current.h).reduce((a, b) => a + b, 0) : 0;
       const want = full > 0 ? Math.floor(((avail - (natural - full * f.art)) / full) * 100) / 100 : 1;
-      const g = Math.min(ART_GROW_MAX, want);
+      const mode = task && 'screen' in task ? task.screen : undefined;
+      const g = Math.min((mode && SCENE_GROW[mode]) ?? ART_GROW_MAX, want);
       if (g > f.art + 0.01) { setF({ art: g, grown: true, pad: 0 }); return; }
     }
     if (learning && !f.bigTried && !f.dense && !showResult) {

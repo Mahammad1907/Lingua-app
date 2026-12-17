@@ -48,8 +48,13 @@ export const scene = {
   tableLight: '#E9B979', tableMid: '#D9A262', tableDark: '#C68C4E', tableRim: '#F3CD95',
   plateLight: '#FDF8F1', plateMid: '#E8D6BE', plateDark: '#C9A982',
   light: '#FFF4CD',
-  /** L1 mockup (.per.right, .held .ring, .ltray.empty .plate): the right person's fill, the given item's ring, the empty plate. */
-  rightFill: 'rgba(255,237,213,0.45)', ring: 'rgba(255,255,255,0.95)', plateEmpty: 'rgba(255,255,255,0.45)', plateEmptyLine: 'rgba(91,33,182,0.5)',
+  /** L1 mockup (.per.right): the right person's fill. */
+  rightFill: 'rgba(255,237,213,0.45)',
+  /** Visual audit B (owner, 17 Dec 2026): the soft shade the table casts on the people behind it, and the contact
+   *  shadow under an item standing on it (warm browns of the wood, never black). */
+  tableShade: '#4A2E14', contact: '#5A3A1E',
+  /** The learner's plate once its item is given: the same saucer, faded (not a dashed hole). */
+  plateGone: 0.7,
   /** A person Kömək turned off (owner, 17 Dec 2026): the picture's own shape in the wall colour laid over it at this
    *  strength — faded colours, not see-through. */
   offOpacity: 0.62,

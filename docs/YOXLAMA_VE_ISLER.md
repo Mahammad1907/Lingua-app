@@ -23,6 +23,13 @@ Son yenilənmə: **17 dekabr 2026 (L1: “Thanks!” öz balonunda, “Hamısı�
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 17 dekabr (3) — L1: masa ön planda, çay masanın üstündə (vizual audit B; yalnız brauzerdə yoxlanıb: 5 ölçü, başlanğıc / verilib / Kömək / yoxlandı, sürüşmə 0)
+- [ ] **Bel xətti:** üç nəfərin heç birində düz kəsik görünmür, kənardakılarda da; masa onların qarşısındadır, üstündə yumşaq kölgə var.
+- [ ] **Çayı ver:** çay seçilən adamın qarşısında masanın üstündə durur, altında kölgə var (ağ halqa yoxdur, havada deyil); boşqab solğun nəlbəki kimi yerində qalır.
+- [ ] **Geri götür:** adama yenidən toxunanda çay boşqaba qayıdır.
+- [ ] **Uzun ekran (6.1″, 6.7″):** masa çox böyümür; personajlar hələ əvvəlki ölçüdədir (HD köməkçilər gələnə qədər), artan yer divara gedir.
+- [ ] **Kiçik ekran (360×640):** səhnə sığır, sürüşmə yoxdur; personajların üzü aydındır.
+
 ### 🆕 17 dekabr (2) — L1: “Thanks!” öz balonunda, “Hamısı”, səhnənin ölçüsü (yalnız brauzerdə yoxlanıb: 360×640, 360×740, 375×667, 390×844, 430×932)
 - [ ] **Düz cavab:** “Thanks!” Qadının öz balonunda görünür (bənövşəyi), səs bitən kimi “I'm not great.” geri qayıdır. Balonun ölçüsü dəyişmir, Qadın yerindən oynamır; gülən poza səs bitəndə neytrala qayıdır. Sürəti 0.5x edib yoxla: “Thanks!” səs bitənə qədər qalır. ✓ işarəsi dəyişmir.
 - [ ] **“▶ Hamısı”** (səhnənin sağ aşağı küncü): üç nəfər soldan sağa, aralarında qısa fasilə ilə danışır; danışanın balonu bənövşəyi olur; sona qədər dinlənən hər sətir ✓ alır. Çalarkən düymə “■ Dayan” olur (ölçüsü dəyişmir), toxunanda dayanır.
@@ -555,8 +562,10 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 - [ ] **Kiçik telefonda (360–375) qonşunun səsli mesajı** — yaşıl kart W1-dən çıxandan sonra (sahibin qərarı, 16 Dek) brauzerdə ölçüldü, görünən hündürlük / kartın hündürlüyü (52 pt): düz, Köməklə, yazı səhvi, səhv — 360 və 375-də tam (52/52); məşqdə səhv — 360-da 23/52, 375-də tam; partial — 360-da 0/52, 375-də 14/52 (düzəliş kartı və “Sabah…” sətri qalır, panel 306 pt). Öz cavabın, ▶ və reaksiya hər halda tam görünür. Açıq: partial və məşqdə kiçik ekranda səsli mesaj yuxarıda qalır (söhbəti sürüşdürmək olur).
 - [ ] **Balonda qısa mesaj (“And you?”) iki sətrə bölünür** (brauzerdə görüldü; `outBubble` `maxWidth: '82%'` + `minWidth: 90` ölçüyə görə qısalan qabın içində). Köhnə üslubdur, bu dəyişiklikdən deyil. Telefonda da belədirmi — baxmaq lazımdır.
 - [ ] **`LessonSheets.tsx`-də tokensiz rənglər** (köhnədən): ✓ #10B981, nişan #22C55E / #EF4444, səhv qutusu #FFF9F9 / #FDE2E4, düzəliş qutusu #FFF7ED, mint kart #ECFDF5 / #A7F3D0 və s. `theme.ts`-ə ortaq token kimi köçürülməlidir (görünüş dəyişmədən).
-- [ ] **L1 (16 Dek):** avtomatik dinləmə yoxdur (kodda da yoxdur, sahibin sualı). “Hamısı” düyməsi var (17 Dek). Ağız hərəkəti, nəfəs və çayın “oturma” sıçrayışı yoxdur. Sürükləmə yoxdur, yalnız toxun. Uzun ekranda səhnə 1.20-yə qədər böyüyür (17 Dek), amma **personajlar art 1 ölçüsündən böyümür**: pozalar ~420 px-dir, böyütmək 430 pt ekranda keyfiyyəti 2.52 → 1.84 px/pt salırdı (ölçülüb). HD pozalar gələndə `L1Boards.tsx` `atOne` həddi götürülür. Fiqurlar ~420 px mənbədir (HD pozalar gələndə dəyişir). Köhnə kartın diktor səsi `narrator_cfbe2121fb.m4a` artıq işlənmir: fayl qalır, açar söndürüləndə yenidən qoşulur.
+- [ ] **L1 (16 Dek):** avtomatik dinləmə yoxdur (kodda da yoxdur, sahibin sualı). “Hamısı” düyməsi var (17 Dek). Ağız hərəkəti, nəfəs və çayın “oturma” sıçrayışı yoxdur. Sürükləmə yoxdur, yalnız toxun. Uzun ekranda səhnə 1.6-ya qədər böyüyür (`SCENE_GROW`, 17 Dek, sahib: sabit 1.20 yox), amma **3x ekranlarda personajlar art 1 ölçüsündən böyümür** (pozalar ~420 px-dir, 2.5–3 px/pt); 2x ekranlarda (iPhone SE/8, bəzi Android-lər) yer varsa ~1.2 qədər böyüyürlər. Böyümə hamı üçün birdir və yalnız şəkil `PX_TARGET`-i (cihazın sıxlığı, ən çox 3) saxlayanda olur: Paket 1 gələndə özü işə düşür. 430×932-də artan yerin çoxu balonların üstündə divara gedir — telefonda baxılmalı; boş görünərsə Paket 1-ə qədər `SCENE_GROW` aşağı salınır. Fiqurlar ~420 px mənbədir (HD pozalar gələndə dəyişir). Köhnə kartın diktor səsi `narrator_cfbe2121fb.m4a` artıq işlənmir: fayl qalır, açar söndürüləndə yenidən qoşulur.
 - [ ] **Vizual audit (17 Dek):** ön plan mebelinin (Paket 4) faylının ölçüsü təxminidir (~25 KB), şəkil gələndə ölçüləcək. Tətbiqdəki 4 fon 720×1080-dir (430 pt-də ~1,8 px/pt, təklif olunan 2 px/pt həddindən aşağı): HD mənbədən yenidən ixrac olunacaq. Bölmələr arasında şəkil həcminin bölgüsü hər faylın işləndiyi bölmə kodda yazılanda hesablanacaq (`VIZUAL_AUDIT_VE_PLAN.md` §6).
+- [ ] **L1 B (17 Dek):** (a) əllər masada deyil — Paket 2 (masa pozaları) gələnə qədər **müvəqqətidir**, yekun iş kimi bağlanmır (sahib); (b) 3x ekranlarda personajlar böyümür (2x-də ~1.2 qədər): hamı üçün bir böyütmə var və ən zəif şəkil (~420 px köməkçilər) həddi təyin edir, Paket 1 gələndə özü böyüyür; (c) söndürülən adam hələ divar rəngi ilə örtülür — solğun nüsxə faylları hazırdır (4 fayl 57 KB), sahib həcmi təsdiqləyəndə qoşulur; (d) masanın ölçüləri (TABLE_TOP, DONE_TOP, TABLE_SHARE, TABLE_GROW, TABLE_OVER, TABLE_RY, SINK, SHADE, SHADE_STEPS, ITEM_SINK) brauzer ekran görüntüləri ilə seçilib, telefonda baxılmalıdır; (e) məşqdə səhv cavabdan sonra düz adamın qırıq xətli çərçivəsinin alt tərəfi masanın arxasında qalır — telefonda baxılmalı.
+- [ ] **`SPEECH_DEBUG = true`** (`src/utils/speechEngine.ts:14`): danışıq tapşırığında tanıma izi ekranda görünür (S1 hazırlığı, 17 Dek). Telefon testi üçün qəsdən açıqdırsa, buraxılışdan əvvəl bağlanmalıdır.
 - [ ] **R1 fiqurları** ~420 px mənbədir (telefonda bulanıq ola bilər); HD pozalar gələndə dəyişir (`docs/ekran-v2/vizual/v3/R1_plan.md`).
 - [x] ~~Bun avatarı gözlə kəsilmişdi~~ → ölçü + standart (`measure-faces.py`, `avatarStandard.ts`, `check-avatars`), ağzı bağlı `bun_neutral.webp`.
 - [x] ~~NÜMUNƏ qutusunun gözlə seçilmiş bozu~~ → ortaq `practice` tokeni (`theme.ts`).
@@ -593,7 +602,16 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 
 ## 3. Sənin qərarını gözləyənlər
 
-### 🆕 17 Dek — Vizual audit və səhnə müxtəlifliyi, birinci mərhələ (`docs/ekran-v2/vizual/audit/VIZUAL_AUDIT_VE_PLAN.md` §9; kod dəyişməyib)
+### 🆕 17 Dek (2) — vizual audit, ikinci mərhələ: yeni qərarlar (bir yerdə)
+1. **Həcm:** HD İlora (+13 KB, 22 → 35 KB) və söndürülən adam üçün solğun nüsxələr (4 fayl 57 KB; HD İlora ilə 70 KB) — cəmi ~83 KB tətbiqə əlavə olunsunmu? HD İlora tək böyümür (hamı birlikdə böyüyür), yalnız daha kəskin görünür.
+2. **T2 məzmun dəyişikliyi:** 32 tapşırıqda situasiya cavabı verir (`docs/ekran-v2/vizual/audit/T2_SITUASIYA_CAVAB.md`, 10 şübhəli ayrıca). Hamısında şəkil lazımdır; şəkil gəlmədən mətn dəyişməz. Bəzi təkliflər zəifdir (məs. u4d2b_c16: “şəkildəki uşaq” oğul ilə qardaşı ayırmır) — tətbiqdən əvvəl hər biri ayrıca göstəriləcək.
+3. **Ekran oxuyucusu:** tövsiyə — şəklə Azərbaycanca təsvir etiketi (vəziyyəti deyir, ingiliscə cavab sözünü yox); oxunması Kömək sayılmır.
+4. **S1:** pilot `d4_c10` yoxsa `u6d4_c08`; d4_c10-a yeni `situation` yazılsınmı; tərəf-müqabilin mətni cavabdan əvvəl gizlənsinmi; telefon/video kanalı ayrıca fonla, yoxsa eyni ekranın görünüşü (`docs/ekran-v2/vizual/S1_HAZIRLIQ.md` §7).
+
+### ✅ 17 Dek — Vizual audit, birinci mərhələ: cavablandı (sahib, Codex-in rəyi ilə)
+B + HD, solğun nüsxə (yalnız lazımi neytral pozalar, həcm əvvəl göstərilir); kursun kiçik kafesi olan istirahət otağı; PixelRatio ilə adaptiv böyütmə, ən çox 3 px/pt; paketlər 1, 3, 2 yüksək, 4 ehtiyaca görə, əşya kitabxanası; U1–U4 içəridə, U5–U6 yüklənir (əlavə həcm ayrıca təsdiq); situasiya cavab verməsin (məzmun dəyişikliyi əvvəl göstərilir); yer hekayədə qalır, hər dərsin öz konsepsiyası; Tessa ilk dəfə U4-də, şəkil səsə uyğun; u5d3_c06: “İlora telefonunu axtarır. Tessa cavab verir. Şəklə bax.”; SVG masa yaxşı alınsa şəkil məcburi deyil; əllər Paket 2-yə qədər müvəqqəti.
+
+### (köhnə sual siyahısı) 17 Dek — Vizual audit və səhnə müxtəlifliyi, birinci mərhələ (`docs/ekran-v2/vizual/audit/VIZUAL_AUDIT_VE_PLAN.md` §9)
 1. L1: **B** (dairəvi masa ön planda, belləri örtür) + deaktiv adam üçün “solğun nüsxə”?
 2. L1 məkanı: “kursun istirahət otağı” (yeni fon), yoxsa kurs dəhlizində qalıb kafe işçisi başqa personajla əvəzlənsin?
 3. Böyütmə: sabit 1.20 yerinə “boş yer + personaj ≥ 3 px/pt” qaydası?

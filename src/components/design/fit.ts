@@ -1,7 +1,7 @@
 // Fixed lesson screens (user, 23 Nov 2026): when a card does not fit between the header and the footer, the
 // pictures shrink first (this factor, 1 → ART_MIN); then compact rows; the page scrolls only as the last resort (no card scale since 29 Nov 2026). Same on iPhone and Android.
 import { createContext, useContext, useId } from 'react';
-import type { LayoutChangeEvent } from 'react-native';
+import { PixelRatio, type LayoutChangeEvent } from 'react-native';
 
 export const ART_MIN = 0.4;
 /** Pictures shrink only to this size before the compact rows are tried; below it only if compact rows were not enough
@@ -10,6 +10,10 @@ export const ART_MID = 0.6;
 /** Interactive V2 scenes (SCENE_SCREENS) may grow past 1 into free height, up to this (owner, 17 Dec 2026: first trial
  *  limit 1.15–1.20). Pictures never stretch (contain) — they grow only as far as their column allows. */
 export const ART_GROW_MAX = 1.2;
+/** How many picture pixels a person needs per screen point to stay sharp (visual audit, owner 17 Dec 2026): the phone's
+ *  own pixel density, at most 3. A person grows past its art-1 size only while it keeps this; a picture is never made
+ *  smaller than at art 1 because of it (Codex: good pictures are not shrunk for a number). */
+export const PX_TARGET = Math.min(3, PixelRatio.get());
 export const ArtFit = createContext(1);
 export const useArtFit = () => useContext(ArtFit);
 
