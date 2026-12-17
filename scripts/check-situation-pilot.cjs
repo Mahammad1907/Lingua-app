@@ -111,7 +111,7 @@ const dl = fs.readFileSync('src/components/design/DesignLesson.tsx', 'utf8');
 ok(/const react = ok \? situationReply\(task, text0\) : undefined;/.test(dl), 'the partner reacts only to a right or partial answer');
 ok(/if \(!voiceRetry && isMissingPart\(task, graded, text0\)\) \{[^}]*setHeld\(parts\)/.test(dl), 'an incomplete answer is held, not stored');
 ok(/onContinue=\{situRetry \? retrySituation : next\}/.test(dl) && /situRetry = task\.type === 'voice' && Boolean\(task\.situation\) && !reviewing && !voiceRetried/.test(dl), 'a wrong answer: trying again is the main action (once), Davam et second');
-ok(/title="Bir hissə qaldı!"[\s\S]{0,400}continueLabel=\{typing \? 'Yenidən yaz' : 'Yenidən danış'\}[\s\S]{0,120}label="Davam et" onPress=\{leaveMissingPart\}/.test(dl), '“Bir hissə qaldı!”: Yenidən danış first, Davam et second');
+ok(/title="Bir hissə qaldı!"[\s\S]{0,600}continueLabel=\{typing \? 'Qalanını yaz' : 'Qalanını de'\}[\s\S]{0,120}label="Davam et" onPress=\{leaveMissingPart\}/.test(dl), '“Bir hissə qaldı!”: Qalanını de first (QERARLAR 7), Davam et second');
 
 // 8. Writing instead of speaking: stored as written input and as the writing skill; switching to it is not Kömək;
 //    an unrecognised answer is never stored as a mistake.

@@ -102,6 +102,16 @@ export function Capsule({ label, icon, onPress, tone = 'soft', disabled, small, 
   </Pressable>;
 }
 
+/** V2 speaking screens (S1/S2/S3, v3/S1_plan “Yaz · Mikrofon · Kömək”): a round button beside the microphone — the
+ *  capsule's purple-soft circle with its icon, the word under it. 48 pt circle; the whole button is ≥ 44 pt both ways. */
+export function SideButton({ label, icon, onPress, disabled }: { label: string; icon: IconName; onPress: () => void; disabled?: boolean }) {
+  return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={() => { tapHaptic(); onPress(); }} hitSlop={6}
+    style={({ pressed }) => [s.side, pressed && { opacity: .75 }, disabled && { opacity: .35 }]}>
+    <View style={s.sideCircle}><Icon name={icon} size={22} color={d.purple} /></View>
+    <Text style={s.sideText}>{label}</Text>
+  </Pressable>;
+}
+
 export type ButtonTone = 'purple' | 'green' | 'red';
 export function MainButton({ label, onPress, disabled, tone = 'purple', arrow }: { label: string; onPress: () => void; disabled?: boolean; tone?: ButtonTone; arrow?: boolean }) {
   const bg = disabled ? d.purpleDisabled : tone === 'green' ? d.green : tone === 'red' ? d.red : d.action;
@@ -379,6 +389,9 @@ const s = StyleSheet.create({
   capsuleRoundSmall: { width: 38, paddingHorizontal: 0, justifyContent: 'center' },
   capsuleIcon: { width: 28, height: 28, borderRadius: 14, backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center' },
   capsuleText: { color: d.purple, fontSize: 16, ...font.semibold },
+  side: { alignItems: 'center', gap: 4, minWidth: 56 },
+  sideCircle: { width: 48, height: 48, borderRadius: 24, borderWidth: 1, borderColor: d.border, backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center', ...shadow },
+  sideText: { color: d.purple, fontSize: 14, lineHeight: 18, ...font.semibold, textAlign: 'center' },
   main: { minHeight: 60, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 10, paddingHorizontal: 20 },
   mainSnug: { minHeight: 52 },
   mainText: { color: '#fff', fontSize: 20, ...font.bold },

@@ -14,9 +14,10 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { Text } from '../../AppText'; // system font size capped (MAX_FONT_SCALE): the lines must fit their columns
-import Svg, { Defs, Ellipse, LinearGradient, Path, RadialGradient, Stop } from 'react-native-svg';
+import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg';
 import type { ChoiceTask, GivePerson } from '../../../data/designLessonTypes';
 import { TABLE_ART, TABLE_PLACE, TABLE_PX, TABLE_RATIO } from '../../../data/screens/tableArt';
+import { TableFront, tableShape, type Table } from './TableScene';
 import { resolveNames } from '../../../config/characters';
 import { ART_MIN, PX_TARGET, useArtFit, useArtLayout } from '../fit';
 import GlowLine from '../GlowLine';
@@ -58,47 +59,14 @@ const ALL_STOP = 'Dayan';
 
 /** The table in front (visual audit B, owner 17 Dec 2026). Its top edge stands TABLE_TOP above the scene's bottom (over the
  *  plate row), DONE_TOP once the plate row has gone; a grown scene gives it TABLE_SHARE of the extra height, at most
- *  TABLE_GROW (Codex: the table must not stretch to fill the room — the rest goes to the people and the wall). The near
- *  edge of a wide ellipse (TABLE_OVER of the width past each side, radius TABLE_RY up and down): an almost straight
- *  edge, because the people's hands rest on it (Paket 2 HD poses, 17 Dec 2026) — measured: from the middle to the
- *  scene's side it drops TABLE_RY × 0.10 = 2.4 pt, so the table never covers a hand by more than that. */
-const TABLE_TOP = DOCK + 12, DONE_TOP = 34, TABLE_SHARE = 0.15, TABLE_GROW = 30, TABLE_OVER = 0.6, TABLE_RY = 24;
+ *  TABLE_GROW (Codex: the table must not stretch to fill the room — the rest goes to the people and the wall). The edge's
+ *  shape and drawing are the shared TableScene's (S1/S2 use the same table). */
+const TABLE_TOP = DOCK + 12, DONE_TOP = 34, TABLE_SHARE = 0.15, TABLE_GROW = 30;
 /** How deep the people stand behind the table's edge (only the picture's straight bottom cut: the fingertips rest on the
- *  edge, all fingers seen), the soft shade above the edge, and how far an item's foot stands in from the edge. */
-const SINK = 1, SHADE = 12, SHADE_STEPS = 6, ITEM_SINK = 16;
-type Table = { top: number; over: number; rx: number; dip: (x: number) => number };
+ *  edge, all fingers seen), and how far an item's foot stands in from the edge. */
+const SINK = 1, ITEM_SINK = 16;
 function tableAt(w: number, h: number, done: boolean): Table {
-  const top = (done ? DONE_TOP : TABLE_TOP) + Math.min(TABLE_GROW, Math.max(0, h - SCENE_H) * TABLE_SHARE);
-  const over = w * TABLE_OVER, rx = w / 2 + over;
-  return { top, over, rx, dip: x => { const k = (x - w / 2) / Math.max(1, rx); return TABLE_RY * (1 - Math.sqrt(Math.max(0, 1 - k * k))); } };
-}
-
-/** The table's near part: a light-to-dark wood top with a fine grain (arcs along its edge), its rim, and above the
- *  edge the soft shade it casts on the people behind (their hands). The edge is the top of an ellipse as wide as the
- *  drawing; below it the wood runs straight down to the scene's bottom. */
-function TableFront({ w, table }: { w: number; table: Table }) {
-  const id = useId().replace(/[^a-zA-Z0-9]/g, '');
-  if (w <= 0) return null;
-  const W = w + 2 * table.over, H = table.top + SHADE, rx = W / 2, cy = SHADE + TABLE_RY;
-  const arc = (y: number, ry = TABLE_RY) => `M0 ${y} A${rx} ${ry} 0 0 1 ${W} ${y}`;
-  const body = (y: number) => `${arc(y)} L${W} ${H} L0 ${H} Z`;
-  return <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[b.table, { left: -table.over, width: W, height: H }]}>
-    <Svg width={W} height={H}>
-      <Defs>
-        <LinearGradient id={`w${id}`} x1="0" y1={SHADE} x2="0" y2={H} gradientUnits="userSpaceOnUse">
-          <Stop offset="0" stopColor={scene.tableLight} /><Stop offset="0.45" stopColor={scene.tableMid} /><Stop offset="1" stopColor={scene.tableDark} />
-        </LinearGradient>
-      </Defs>
-      {/* The shade follows the edge (review 17 Dec: a straight gradient left a hard band at the sides): the edge's own
-          shape, raised in SHADE_STEPS steps, each a little more of the shade — densest right at the wood. */}
-      {Array.from({ length: SHADE_STEPS }, (_, k) => <Path key={k} d={body(cy - SHADE * (1 - k / SHADE_STEPS))} fill={scene.tableShade} fillOpacity={0.24 / SHADE_STEPS} />)}
-      <Path d={body(cy)} fill={`url(#w${id})`} />
-      {/* Grain: arcs further down the top, each a little flatter (nearer the eye). */}
-      {[0.12, 0.3, 0.52, 0.76].map(k => <Path key={k} d={arc(cy + k * (table.top - TABLE_RY), TABLE_RY * (1 - k))} fill="none"
-        stroke={scene.tableDark} strokeOpacity={0.22} strokeWidth={1} />)}
-      <Path d={arc(cy)} fill="none" stroke={scene.tableRim} strokeWidth={3} />
-    </Svg>
-  </View>;
+  return tableShape(w, (done ? DONE_TOP : TABLE_TOP) + Math.min(TABLE_GROW, Math.max(0, h - SCENE_H) * TABLE_SHARE));
 }
 
 export type GiveMark = 'right'; // practice miss (L1_10): the right person outlined, the item flies to them
@@ -300,7 +268,6 @@ function Tick() {
 const b = StyleSheet.create({
   scene: { borderRadius: 24, overflow: 'hidden', backgroundColor: scene.wall },
   crowd: { position: 'absolute', left: 6, right: 6, top: 8, flexDirection: 'row', gap: 4 },
-  table: { position: 'absolute', bottom: 0 },
   onTable: { position: 'absolute' },
   // The contact shadow keeps the proportions it had round the 52 pt cup (−8 / −8, 14 high, 6 below), now scaled with the item.
   contact: { position: 'absolute', left: '-15%', right: '-15%' },

@@ -113,6 +113,9 @@ const SPEAKER_CALLS = [
   // V2 L1 “Kimə?”: each person's line, and the target's “Thanks!”, in the voice the data names (give.people[].voice).
   'speak(p.line, 0.85, true, p.voice, ok => { if (ok) setGiveHeard(h => h.includes(p.label) ? h : [...h, p.label]); then?.(ok); })',
   'speak(give.thanks, 0.85, false, to?.voice)',
+  // V2 S1 “Danış” (17 Dec 2026): the partner's line in their own voice (roleForText of the task) — the phone call card's
+  // ▶ and speed, and the line playing once by itself when the card opens.
+  'speak(audio!, 0.85)', 'speak(audio!, 0.85)', 'speak(sAuto, 0.85)',
 ].sort();
 const SAY_USES = ['say(task.callReact!.text) in <SoundButton>', 'say(l.text) in <SayBubble>', '<LiveChat onSay={say}>', '<MatchBoard onSay={say}>',
   '<ChatThread onSay={say}>', '<SituationTalk onSay={say}>'].sort();
