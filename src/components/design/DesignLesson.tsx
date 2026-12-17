@@ -1609,7 +1609,12 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {task.type === 'voice' && task.situation && (voiceRetry || held.length) ? <Capsule tone="ghost" label="Davam et" onPress={voiceRetry ? next : leaveMissingPart} />
         : task.type === 'voice' && typing ? null
         : task.type === 'voice' ? <Capsule tone="ghost" icon="micOff" label="İndi danışa bilmirəm" onPress={skipVoice} disabled={voiceBusy} /> : w1 ? null : <MainButton label="Yoxla" disabled={empty || needsAudio || sending} onPress={check} />}
-      {needsAudio && !empty ? <Text style={[ds.small, { textAlign: 'center' }]}>Əvvəlcə səsi dinlə.</Text> : null}
+      {/* On the “Kimə?” board its line is kept from the start, shown only when needed (17 Dec 2026: appearing after the
+          first give it pushed the screen up and shrank the scene by ~30 pt while the cup moved). Only there: 75 of the 128
+          other listening tasks already scroll at 360×640 (measured 17 Dec), a kept line would make them all worse. */}
+      {give ? <Text style={[ds.small, { textAlign: 'center' }, needsAudio && !empty ? null : { opacity: 0 }]} accessibilityElementsHidden={!(needsAudio && !empty)}
+        importantForAccessibility={needsAudio && !empty ? 'auto' : 'no-hide-descendants'}>Əvvəlcə səsi dinlə.</Text>
+        : needsAudio && !empty ? <Text style={[ds.small, { textAlign: 'center' }]}>Əvvəlcə səsi dinlə.</Text> : null}
     </View>;
   })();
 

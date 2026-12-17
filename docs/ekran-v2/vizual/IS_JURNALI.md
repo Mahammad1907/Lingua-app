@@ -3,6 +3,12 @@
 Qısa: nə edildi, harada, nə qaldı. Yeni sətir yuxarıya yazılır. Hər yazı tarixli və commit-lidir.
 
 ## 17 Dek 2026
+- **L1 çay hərəkəti hazırdır** (`L1Boards.tsx` `GiveItem`):
+  - 300 ms, qövslə; `useReducedMotion`-a əməl edir.
+  - Yalnız sahib dəyişəndə hərəkət edir.
+- **“Əvvəlcə səsi dinlə.” sıçrayışı düzəldi:** yazının yeri yalnız “Kimə?” ekranında əvvəldən saxlanır.
+- **Yolda tapıldı:** 360×640-da 128 dinləmə tapşırığının 75-i sürüşür. Bu, köhnə problemdir; `audit/SURUSME_360x640.md`.
+- **Vaxt:** dev serverdə hər səhifə ~11 s açılırdı, sınaq 40 dəqiqə uzandı. `expo export` + kiçik statik server ilə səhifə 1,7 s açılır, 128 tapşırıq 50 s-də yoxlanır. Növbəti dəfə birbaşa bu üsul.
 - **L1 HD masa pozaları qoşuldu.**
   - Sahibin qeydi düz idi: Paket 2-də əllər görünür; yalnız tessa-da barmaqlar kəsilib.
   - Kod və skript: `scripts/build-table-art.py` → `tableArt.ts`.

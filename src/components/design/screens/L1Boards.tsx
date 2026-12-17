@@ -10,8 +10,9 @@
 //  • Giving: tap a person (the item goes to them); tap the given item to put it back on the plate (Codex R1 Q9: tap is the
 //    pilot's way; dragging is not built yet). One item only, so a second person simply takes it.
 import { Image } from 'expo-image';
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { Text } from '../../AppText'; // system font size capped (MAX_FONT_SCALE): the lines must fit their columns
 import Svg, { Defs, Ellipse, LinearGradient, Path, RadialGradient, Stop } from 'react-native-svg';
 import type { ChoiceTask, GivePerson } from '../../../data/designLessonTypes';
@@ -23,6 +24,7 @@ import Icon from '../Icons';
 import { SpeedPill, tapHaptic } from '../parts';
 import { SoundButton, SoundIcon } from '../TaskScreens';
 import { d, font, scene } from '../theme';
+import { useReducedMotion } from '../../../hooks/useReducedMotion';
 
 /** The people at the table, their “Thanks!” mouths and the places: TABLE_ART / TABLE_PLACE (Paket 2/3 HD art, made by
  *  scripts/build-table-art.py). Every person's picture is the same canvas, so all are drawn at one pixel scale. */
@@ -162,6 +164,7 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
     return { figH, figW, under, lift };
   });
   const item = task.give.item;
+  const i = task.give.people.findIndex(p => p.label === choice); // who has the item (-1: the plate)
   return <View onLayout={e => { onArt?.(e); setW(e.nativeEvent.layout.width); }} style={[b.scene, { height }]}>
     <Image source={TABLE_PLACE[task.give.place]} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ left: '50%', top: '64%' }} />
     <View style={[b.crowd, { height: crowdH }]}>
@@ -211,19 +214,6 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
     {/* The round table's near half, in FRONT of the people (visual audit B, owner 17 Dec 2026): its top edge covers their
         waist line, its shade falls softly on them. Taps go through it to the people. */}
     <TableFront w={w} table={table} />
-    {/* The given item stands on the table in front of its person, with a contact shadow (no ring, not in the air). */}
-    <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={StyleSheet.absoluteFill}>
-      {task.give.people.map((p, i) => {
-        if (choice !== p.label) return null;
-        const itemW = figs[i].figW * ITEM_W[item], itemH = itemW * ITEM_RATIO[item];
-        return <View key={p.label} style={[b.onTable, { left: cols[i].mid - itemW / 2, bottom: table.top - table.dip(cols[i].mid) - ITEM_SINK, width: itemW, height: itemH }]}>
-          <View style={[b.contact, { bottom: -itemW * 0.115, height: itemW * 0.27 }]}><Svg width="100%" height="100%"><Defs><RadialGradient id={`c${id}${i}`} cx="50%" cy="50%" rx="50%" ry="50%">
-            <Stop offset="0" stopColor={scene.contact} stopOpacity={0.45} /><Stop offset="1" stopColor={scene.contact} stopOpacity={0} /></RadialGradient></Defs>
-            <Ellipse cx="50%" cy="50%" rx="50%" ry="50%" fill={`url(#c${id}${i})`} /></Svg></View>
-          <Image source={ITEM[item]} style={StyleSheet.absoluteFill} contentFit="contain" />
-        </View>;
-      })}
-    </View>
     {done ? null : <View style={b.dock}>
       {/* Both sides share the room equally, so the plate stays in the middle whatever the pills' widths. */}
       <View style={[b.side, { alignItems: 'flex-start' }]}><SpeedPill rate={rate} onRate={onRate} /></View>
@@ -235,12 +225,59 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
             <Stop offset="0.52" stopColor={scene.plateLight} /><Stop offset="0.68" stopColor={scene.plateMid} /><Stop offset="1" stopColor={scene.plateDark} /></RadialGradient></Defs>
             <Ellipse cx={64} cy={15} rx={64} ry={15} fill={`url(#p${id})`} /></Svg>
         </View>
-        {choice ? null : <View style={[b.cup, { width: 46, height: Math.round(46 * ITEM_RATIO[item]) }]}>
-          <Image source={ITEM[item]} style={StyleSheet.absoluteFill} contentFit="contain" /></View>}
       </Pressable>
       <View style={b.side}><AllPill all={all} onAll={onAll} /></View>
     </View>}
+    {/* The item: on the plate, or on the table in front of the one who has it (contact shadow, no ring, not in the air).
+        One picture that moves between the places (owner, 17 Dec 2026), drawn over the plate and the table; taps go
+        through it to the plate and the people. */}
+    {/* Not before the scene is measured (the plate's place depends on its width), nor on a plate that has gone. */}
+    {w > 0 && !(done && i < 0) ? <GiveItem src={ITEM[item]} ratio={ITEM_RATIO[item]} id={id} owner={i >= 0 ? choice : ''} rest={i >= 0
+      ? { cx: cols[i].mid, bottom: table.top - table.dip(cols[i].mid) - ITEM_SINK, w: figs[i].figW * ITEM_W[item] }
+      : PLATE_CUP(w)} /> : null}
   </View>;
+}
+
+/** Where the cup waits on the learner's plate: the tray is the dock's middle (dock bottom 8, cup 9 above the tray's
+ *  bottom, 46 wide — the sizes the plate had). */
+const PLATE_CUP = (w: number) => ({ cx: w / 2, bottom: 8 + 9, w: 46 });
+/** The move (owner, 17 Dec 2026: 200–400 ms, no physics): 300 ms, eased both ends, along a low arc — it rises by
+ *  ARC of its own height at the middle, as an item lifted from one place and set down at the other. Reduce motion on:
+ *  it is simply there (DAN-13). Only the picture moves; the answer, the check and the score do not wait for it. */
+const MOVE_MS = 300, ARC = 0.35;
+type Rest = { cx: number; bottom: number; w: number };
+function GiveItem({ src, ratio, id, owner, rest }: { src: number; ratio: number; id: string; owner: string; rest: Rest }) {
+  const reduced = useReducedMotion();
+  const onTable = owner !== '';
+  const cx = useSharedValue(rest.cx), bottom = useSharedValue(rest.bottom), w = useSharedValue(rest.w);
+  const arc = useSharedValue(0), shade = useSharedValue(onTable ? 1 : 0);
+  const was = useRef(owner); // who had it last ('' = the plate)
+  useEffect(() => {
+    // Only a new owner moves it; the scene's own changes (layout, the table going down after the check) set it at once.
+    const move = owner !== was.current && !reduced;
+    was.current = owner;
+    const t = (v: number) => withTiming(v, { duration: MOVE_MS, easing: Easing.inOut(Easing.cubic) });
+    if (move) {
+      cx.value = t(rest.cx); bottom.value = t(rest.bottom); w.value = t(rest.w); shade.value = t(onTable ? 1 : 0);
+      // A new owner mid-flight: carry on from the same height (sin is symmetric), never drop (review 17 Dec).
+      const a = arc.value;
+      arc.value = a > 0 && a < 1 ? Math.min(a, 1 - a) : 0;
+      arc.value = withTiming(1, { duration: MOVE_MS, easing: Easing.linear });
+    } else {
+      cx.value = rest.cx; bottom.value = rest.bottom; w.value = rest.w; shade.value = onTable ? 1 : 0; arc.value = 1;
+    }
+  }, [owner, onTable, rest.cx, rest.bottom, rest.w, reduced, cx, bottom, w, arc, shade]);
+  const box = useAnimatedStyle(() => ({
+    left: cx.value - w.value / 2, bottom: bottom.value, width: w.value, height: w.value * ratio,
+    transform: [{ translateY: -Math.sin(Math.PI * arc.value) * ARC * w.value * ratio }],
+  }));
+  const contact = useAnimatedStyle(() => ({ opacity: shade.value, bottom: -w.value * 0.115, height: w.value * 0.27 }));
+  return <Animated.View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[b.onTable, box]}>
+    <Animated.View style={[b.contact, contact]}><Svg width="100%" height="100%"><Defs><RadialGradient id={`c${id}`} cx="50%" cy="50%" rx="50%" ry="50%">
+      <Stop offset="0" stopColor={scene.contact} stopOpacity={0.45} /><Stop offset="1" stopColor={scene.contact} stopOpacity={0} /></RadialGradient></Defs>
+      <Ellipse cx="50%" cy="50%" rx="50%" ry="50%" fill={`url(#c${id})`} /></Svg></Animated.View>
+    <Image source={src} style={StyleSheet.absoluteFill} contentFit="contain" />
+  </Animated.View>;
 }
 
 /** “▶ Hamısı” / “■ Dayan” (owner, 17 Dec 2026): the speed pill's size and colours; both labels are laid out in the
@@ -292,5 +329,4 @@ const b = StyleSheet.create({
   dock: { position: 'absolute', left: 10, right: 10, bottom: 8, height: 62, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   tray: { width: 128, height: 62 },
   plate: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 30, borderRadius: 999, overflow: 'hidden' },
-  cup: { position: 'absolute', bottom: 9, alignSelf: 'center' },
 });
