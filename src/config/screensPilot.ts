@@ -5,4 +5,4 @@
 // `python3 scripts/build-lipsync.py` — and run `node scripts/check-all.cjs`.
 // Before changing the switch (or before a release): `node scripts/screens-switch-test.cjs` tries OFF and ON again in a
 // temporary copy (rebuilds everything, check-all must be green both ways, ON → OFF → ON gives the same generated files).
-export const SCREENS_ON: Record<number, boolean> = { 1: true };
+export const SCREENS_ON: Record<number, boolean> = { 1: true, 6: true };

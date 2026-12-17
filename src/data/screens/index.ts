@@ -5,6 +5,7 @@
 import { SCREENS_ON } from '../../config/screensPilot';
 import type { DesignLesson, DesignTask, ReviewOf } from '../designLessonTypes';
 import { unit1Screens } from './unit1';
+import { unit6Screens } from './unit6';
 
 /** An override: the new task without what the old card decides, and its retry version — always present (TEX-3: the
  *  end-of-lesson retry of a V2 card is a V2 card too, never the old card's review). */
@@ -12,7 +13,7 @@ type Override<T> = T extends DesignTask ? Omit<T, 'id' | 'number' | 'hintAssists
 export type ScreenOverride = Override<DesignTask>;
 type Switch = Record<number, boolean>;
 
-export const SCREEN_OVERRIDES: Record<number, Record<string, ScreenOverride>> = { 1: unit1Screens };
+export const SCREEN_OVERRIDES: Record<number, Record<string, ScreenOverride>> = { 1: unit1Screens, 6: unit6Screens };
 
 const overridesOf = (lesson: DesignLesson, on: Switch) => on[lesson.unit ?? 1] ? SCREEN_OVERRIDES[lesson.unit ?? 1] : undefined;
 type Card = DesignLesson['cards'][number];

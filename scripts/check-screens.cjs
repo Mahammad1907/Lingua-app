@@ -13,6 +13,7 @@ const ts = require('typescript');
 require.extensions['.ts'] = (module, filename) => module._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true, resolveJsonModule: true },
 }).outputText, filename);
+require.extensions['.webp'] = module => { module.exports = 1; }; // tableArt.ts: only which pictures exist is read here
 
 const L = require('../src/utils/designLesson.ts');
 const { designLessons, rawDesignLessons } = require('../src/data/designLessons.ts');
@@ -20,6 +21,10 @@ const { SCREEN_OVERRIDES, replacedCards, withScreens } = require('../src/data/sc
 const { SCREENS_ON } = require('../src/config/screensPilot.ts');
 const { GIVE_ART_VOICE, GIVE_TALK_ART } = require('../src/data/screens/giveArt.ts');
 const { voicedLines } = require('../src/utils/voiceRole.ts');
+const { resolveNames } = require('../src/config/characters.ts');
+const { SPEAK_PLACE, SPEAK_STRANGER } = require('../src/data/screens/speakScene.ts');
+const { TABLE_ART } = require('../src/data/screens/tableArt.ts');
+const SCENE_LIPS = JSON.parse(fs.readFileSync(require('node:path').join(__dirname, 'lib/lipsync-scene.json'), 'utf8'));
 
 // ── 2. Rules per screen ──
 /** R1 = reading: nothing is heard before the answer. */
@@ -108,12 +113,17 @@ const SCREEN_RULES = {
   },
   // S1 “Danış” (S1_HAZIRLIQ §0, v3/S1_plan): the partner speaks first, the learner answers by voice (or “Yaz”); the
   // situation names who speaks, gives Kömək's examples and the goal's parts; the partner reacts in their own voice.
-  'S1.cavab'(t) {
-    if (t.type !== 'voice') return ['S1.cavab = voice'];
+  'S1.cavab'(t0) {
+    if (t0.type !== 'voice') return ['S1.cavab = voice'];
+    const t = resolveNames(t0); // lesson rules carry {NE:…} name slots until the lesson is resolved
     const out = [];
     if (!t.audio) out.push('S1.cavab-da tərəf əvvəl danışır (audio yoxdur)');
     if (t.repeat) out.push('S1.cavab təkrar (repeat) deyil');
-    if (!t.speaker && !t.replyBy) out.push('S1.cavab: kim danışır datada yazılmalıdır (speaker / replyBy, AGENTS 22)');
+    // Who speaks (AGENTS 22): a character is named in the data (speaker / replyBy); someone without a character is named
+    // by the situation (situation.who) and speaks in a stranger's voice, never a character's.
+    const roles = voicedLines(t).filter(l => l.text === t.audio || l.text === t.reply).map(l => l.role);
+    const named = /\{[A-Za-z]/.test(`${t0.situation?.who ?? ''} ${t0.prompt ?? ''}`); // a character's name slot ({G}, {b}, …)
+    if (!t.speaker && !t.replyBy && (named || roles.some(r => !/^stranger/.test(r)))) out.push(`S1.cavab: kim danışır datada yazılmalıdır (speaker / replyBy, AGENTS 22) — səs ${roles.join(', ')}`);
     if (t.channel && !['face', 'phone', 'video'].includes(t.channel)) out.push(`naməlum kanal “${t.channel}”`);
     const si = t.situation;
     if (!si) return [...out, 'S1.cavab-da situation yoxdur'];
@@ -299,8 +309,9 @@ sharedFails('təsdiqsiz sətir dəyişikliyi tutulmalıdır', { [w1Id]: { ...w1,
 // every answer the old card took is still right (“I'm not great. And you?” too); a grammar mistake stays a mistake;
 // İlora reacts only to a right answer, in her own recorded voice.
 {
-  const card = designLessons.flatMap(l => l.cards).find(c => c.id === s1Id);
-  assert.equal(card.screen, 'S1.cavab', `${s1Id}: dərsdə S1 ekranıdır (açar ON)`);
+  // With every unit switched on (the switch test turns them off; the rules hold either way).
+  const card = rawDesignLessons.map(l => L.resolveLesson(withScreens(l, allOn))).flatMap(l => l.cards).find(c => c.id === s1Id);
+  assert.equal(card.screen, 'S1.cavab', `${s1Id}: S1 ekranıdır (açar ON)`);
   const old = rawDesignLessons.flatMap(l => l.cards).find(c => c.id === s1Id);
   for (const [t, o] of [[card, old], [{ ...card, ...card.review }, { ...old, ...old.review }]]) {
     const g = (v, spoken) => L.gradeText(t, v, spoken, { partial: true });
@@ -326,7 +337,7 @@ fails('tək hissəli parts tutulmalıdır', { ...w1, parts: [w1.parts[0]] }, 'ə
 // “Bir hissə qaldı” on the real task (owner, 16 Dec 2026): one part → held; a grammar mistake → a mistake; the two
 // messages together, in either order → right; the same part twice → no loop, the usual verdict.
 {
-  const card = designLessons.flatMap(l => l.cards).find(c => c.id === w1Id);
+  const card = rawDesignLessons.map(l => L.resolveLesson(withScreens(l, allOn))).flatMap(l => l.cards).find(c => c.id === w1Id);
   for (const t of [card, { ...card, ...card.review }]) {
     const g = v => L.gradeText(t, v, false, { partial: true });
     const missing = v => L.isMissingPart(t, g(v), v);
@@ -389,6 +400,51 @@ try {
   if (r.status !== 0) errors.push(`L1 şəkilləri: ${(r.stderr || r.stdout).trim()}`);
   const art = require('fs').readFileSync(require('path').join(__dirname, '../src/data/screens/tableArt.ts'), 'utf8');
   for (const a of GIVE_TALK_ART) if (!new RegExp(`\\b${a}: \\{ src: require\\([^)]*\\), talk: \\{`).test(art)) errors.push(`${a}: tableArt.ts-də “Thanks!” ağzı yoxdur`);
+}
+
+// S1 table scenes (speakScene.ts, owner's S1 task 17 Dec 2026): every place key is an S1 face-to-face card (main or
+// `id@review`) of a switched-on unit; a pictured stranger has no character, speaks in the picture's own voice
+// (GIVE_ART_VOICE — the café worker is strangerF, never another voice, AGENTS 22) and her line has a mouth timeline.
+function sceneProblems(places, strangers, lessons) {
+  const out = [];
+  const card = key => {
+    const [id, rev] = key.split('@');
+    for (const l of lessons) if ([...l.cards, ...(l.pool ?? [])].some(c => c.id === id)) return rev ? L.reviewTask(l, id) : [...l.cards, ...(l.pool ?? [])].find(c => c.id === id);
+    return undefined;
+  };
+  for (const key of new Set([...Object.keys(places), ...Object.keys(strangers)])) {
+    const t = card(key);
+    if (!t) { out.push(`səhnə ${key}: belə kart tətbiqdə yoxdur`); continue; }
+    if (t.screen !== 'S1.cavab' || (t.channel ?? 'face') !== 'face') out.push(`səhnə ${key}: S1 üz-üzə kartı deyil`);
+    if (!places[key]) out.push(`səhnə ${key}: yer (SPEAK_PLACE) yoxdur`);
+    const art = strangers[key];
+    if (!art) { if (t.speaker !== 'G' && t.speaker !== 'B') out.push(`səhnə ${key}: masada oturan yoxdur (İlora / Lamir və ya SPEAK_STRANGER)`); continue; }
+    if (t.speaker) out.push(`səhnə ${key}: ${art} personaj deyil, amma kartda speaker var`);
+    if (!TABLE_ART[art]) out.push(`səhnə ${key}: ${art} masa şəkli yoxdur`);
+    const voice = GIVE_ART_VOICE[art];
+    const roles = voicedLines(resolveNames(t)).filter(l => l.text === t.audio).map(l => l.role);
+    if (!roles.length || roles.some(r => r !== voice)) out.push(`səhnə ${key}: ${art} ${voice} səsi ilə danışmalıdır, “${t.audio}” isə ${roles.join(', ') || 'səssiz'}`);
+    if (!(SCENE_LIPS[voice] ?? []).includes(t.audio)) out.push(`səhnə ${key}: “${t.audio}” lipsync-scene.json-da (${voice}) yoxdur — ağız tərpənməz`);
+  }
+  return out;
+}
+// Checked on the lessons with every unit switched on: a unit switched off simply shows no V2 card (and no scene).
+const onLessons = rawDesignLessons.map(l => withScreens(l, allOn));
+errors.push(...sceneProblems(SPEAK_PLACE, SPEAK_STRANGER, onLessons));
+{
+  const bad = (what, places, strangers, needle) => assert.ok(sceneProblems(places, strangers, onLessons).some(e => e.includes(needle)), `${what} (“${needle}” gözlənilirdi)`);
+  bad('ofisdəki təkrar kafe şəklini almamalıdır', { ...SPEAK_PLACE, 'u6d4_c08@review': 'cafe' }, { ...SPEAK_STRANGER, 'u6d4_c08@review': 'bun' }, 'lipsync-scene.json');
+  bad('S1 olmayan kart səhnə ala bilməz', { ...SPEAK_PLACE, d4_c12: 'course' }, SPEAK_STRANGER, 'S1 üz-üzə kartı deyil');
+  bad('kafe işçisi başqa səslə danışa bilməz', SPEAK_PLACE, { ...SPEAK_STRANGER, u6d4_c08: 'cafeman' }, 'strangerM səsi ilə');
+  bad('yeri olmayan səhnə tutulmalıdır', {}, SPEAK_STRANGER, 'yer (SPEAK_PLACE) yoxdur');
+  bad('olmayan kart tutulmalıdır', { nope_c99: 'cafe' }, {}, 'belə kart tətbiqdə yoxdur');
+}
+// u6d4_c08 on S1 (the café worker): a speaking task with no character passes the S1 rule; with a character's voice it fails.
+{
+  const cafe = onLessons.flatMap(l => l.cards).find(c => c.id === 'u6d4_c08');
+  assert.equal(cafe?.screen, 'S1.cavab', 'u6d4_c08 S1 ekranında olmalıdır');
+  assert.deepEqual(screenProblems('u6d4_c08', cafe), [], 'u6d4_c08 S1 qaydalarını ödəməlidir');
+  fails('xarakter səsi ilə adsız danışan tutulmalıdır', { ...cafe, situation: { ...cafe.situation, who: '{G}' } }, 'kim danışır datada yazılmalıdır');
 }
 
 if (errors.length) { console.error(`check-screens: ${errors.length} FAIL\n  ${errors.join('\n  ')}`); process.exit(1); }

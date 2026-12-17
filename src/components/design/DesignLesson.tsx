@@ -3,7 +3,7 @@ import * as Haptics from 'expo-haptics';
 import Animated, { Keyframe, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { dropTake } from '../../utils/screens/ownTake';
 import { LEARN_LANG } from '../../config/learnLang';
-import { SPEAK_PLACE } from '../../data/screens/speakScene';
+import { SPEAK_PLACE, SPEAK_STRANGER } from '../../data/screens/speakScene';
 import { TABLE_PLACE } from '../../data/screens/tableArt';
 
 // New step (25 Nov 2026): a short fade + 8px slide-up. Reanimated skips layout animations under Reduce Motion.
@@ -1361,12 +1361,20 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     const s1 = task.type === 'voice' && task.screen === 'S1.cavab';
     const s1Channel = s1 && task.type === 'voice' ? task.channel ?? 'face' : undefined;
     const talker = voiceBubble && (TALKING_PILOT.has(task.id) || s1) && (task.speaker === 'G' || task.speaker === 'B' || task.speaker === 'F') ? task.speaker : undefined;
-    // Face to face at a table in a place (SPEAK_PLACE), for the two with a table pose; otherwise the close face.
-    const place = s1Channel === 'face' && (talker === 'G' || talker === 'B') && SPEAK_PLACE[task.id] ? TABLE_PLACE[SPEAK_PLACE[task.id]] : undefined;
-    // S1: the partner's words stay hidden until the answer is checked (S1_HAZIRLIQ §0.3) or “Mətni göstər”.
-    const partnerShown = !s1 || Boolean(result && result.kind !== 'unverified') || textShown;
+    // Face to face at a table in a place (SPEAK_PLACE), for the two with a table pose or a pictured stranger
+    // (SPEAK_STRANGER, no character of her own); otherwise the close face.
+    const sceneKey = reviewing ? `${task.id}@review` : task.id;
+    const stranger = s1Channel === 'face' && voiceBubble && !task.speaker ? SPEAK_STRANGER[sceneKey] : undefined;
+    const sitter = talker === 'G' || talker === 'B' ? talker : stranger;
+    const place = s1Channel === 'face' && sitter && SPEAK_PLACE[sceneKey] ? TABLE_PLACE[SPEAK_PLACE[sceneKey]] : undefined;
+    // S1: the partner's words stay hidden until the answer is checked (S1_HAZIRLIQ §0.3) or “Mətni göstər” — except a
+    // line that teaches a new word here (AGENTS 14: the word is highlighted where it first appears, u6d4_c08 “Cheese?”).
+    const teachesHere = Boolean(audio) && audio!.split(/[^\p{L}']+/u).some(w => w && freshHere.has(freshKey(w)));
+    const partnerShown = !s1 || teachesHere || Boolean(result && result.kind !== 'unverified') || textShown;
     const bubbleText = voiceBubble ? audio! : quote;
     const bubbleWho: Who = voiceBubble ? partner ?? 'other' : quoteWho;
+    // Who speaks, by name: the character, or the situation's person (“Kafe işçisi”) for someone without a character.
+    const s1Name = bubbleWho === 'other' ? (task.type === 'voice' && task.situation?.who) || 'Danışan' : `{${bubbleWho}}`;
     const mascotTalks = Boolean(partner) && !audio && !quote;
     // A WRITTEN quote (“mesajda yazır: …”) is a message, not speech (27 Nov 2026, rule 6): it is shown as a chat
     // with the sender's name and avatar — no ▶ and no sound wave.
@@ -1435,7 +1443,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       <View style={[s.work, snug && s.workSnug, dense && s.workDense, snug && dense && s.workSnugDense, pad > 0 && !(scene && !spotsShown && !noArt) && { marginTop: pad }]}>
       {noArt ? null : scene && !spotsShown ? <View style={{ marginVertical: (band.current = true, Math.floor(pad * 2 / 3)) }}><ScenePicture source={scene} wide={fitNow.wide && !keyboardOpen} /></View> : !spotsShown ? <ImageSlot scenes={task.scenes} /> : null}
       {/* No band: the work area's top pad already centres the card; the face takes only its own height (review, 16 Dec 2026). */}
-      {place && (talker === 'G' || talker === 'B') ? <TableFace who={talker} text={audio!} playing={playing} smile={single?.status === 'correct'} place={place} keyboard={keyboardOpen} />
+      {place && sitter ? <TableFace who={sitter} text={audio!} playing={playing} smile={single?.status === 'correct'} place={place} keyboard={keyboardOpen} />
         : talker && !keyboardOpen && s1Channel !== 'phone' ? <TalkingFace who={talker} text={audio!} playing={playing} smile={single?.status === 'correct'} video={s1Channel === 'video'} /> : null}
       {/* S1 phone call (owner's S1 task, 17 Dec 2026): no face — the shared call card; its words only after the check. */}
       {voiceBubble && s1Channel === 'phone' ? <CallPanel playing={playing} heard onPlay={() => speak(audio!, 0.85)} rate={rate}
@@ -1444,9 +1452,9 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         seconds={Math.round(audio!.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.6)}
         transcript={partnerShown ? <TapText text={audio!} style={s.callTranscriptText} onWord={lookUp} /> : undefined} />
         : voiceBubble ? <AudioPanel playing={playing} onPlay={() => speak(audio!, 0.85)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio!, 0.85); }}
-        avatar={<Avatar who={bubbleWho} size={48} />} title={partnerShown ? <TapText text={audio!} style={s.audioLine} onWord={lookUp} /> : undefined}
-        name={s1 && !partnerShown ? `{${bubbleWho}}` : undefined}
-        sub={s1 ? (partnerShown ? `{${bubbleWho}}` : CHANNEL_LABEL[s1Channel ?? 'face']) : task.type === 'voice' && task.situation ? task.situation.who : bubbleWho === 'other' ? 'Danışan' : `{${bubbleWho}}`} seconds={Math.round(audio!.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.6)} />
+        avatar={<Avatar who={bubbleWho} size={48} face={stranger} label={stranger ? s1Name : undefined} />} title={partnerShown ? <TapText text={audio!} style={s.audioLine} onWord={lookUp} /> : undefined}
+        name={s1 && !partnerShown ? s1Name : undefined}
+        sub={s1 ? (partnerShown ? s1Name : CHANNEL_LABEL[s1Channel ?? 'face']) : task.type === 'voice' && task.situation ? task.situation.who : bubbleWho === 'other' ? 'Danışan' : `{${bubbleWho}}`} seconds={Math.round(audio!.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.6)} />
         : quoteChat && task.type !== 'write' ? <ChatThread partner={quoteChat.partner} from={quoteChat.from} lines={quoteChat.lines} mine="" placeholder="" onWord={lookUp} />
         : bubbleText && !quoteChat ? <SayBubble who={bubbleWho} text={bubbleText} onWord={listeningTask ? undefined : lookUp} playing={playing} onPlay={() => speak(bubbleText, 0.85)} /> : null}
       {audio && !voiceBubble && !repeat && callTask && task.type === 'choice' && task.callKind ? (() => {

@@ -1,7 +1,8 @@
 // Made by scripts/build-lipsync.py from the recordings of İlora (girl), Lamir (boy) and Tessa (friend) — do not edit by hand.
 // Text (audioKey) → voice → mouth timeline: a shape letter and how many 40 ms steps it lasts (scripts/lipsync.py).
 // X closed, B slightly open, A wide open, E wide (i), O round, F f/v. Used by src/components/design/TalkingFace.tsx.
-export type LipRole = 'girl' | 'boy' | 'friend';
+// strangerF: only the lines a pictured stranger says on a V2 screen (scripts/lib/lipsync-scene.json).
+export type LipRole = 'girl' | 'boy' | 'friend' | 'strangerF';
 
 export const LIP_SYNC: Record<string, Partial<Record<LipRole, string>>> = {
   "050 321 45 67? Is that right?": { girl: 'X1A5E3B4O7X13B2A10B4X6B4E4B4A4O7X16B2O2E9X1B4E2B3O6B2O6A2B8X21O12B4X17A7B9X20B1X2B4X3B6X10B2X1B2A2B3O4X18B4A4O5X1' },
@@ -41,6 +42,7 @@ export const LIP_SYNC: Record<string, Partial<Record<LipRole, string>>> = {
   "Can I have a tea, please?": { boy: 'X1A3B3A7X2B4E4X2B3E3B8X2' },
   "Can I have your pen?": { girl: 'X1B2O2A6B3A5B2X1' },
   "Can you spell it, please?": { boy: 'X3E4B4X1B2O2B2X1O2B2E3B4X3' },
+  "Cheese?": { strangerF: 'X1B2E9B6X1' },
   "Coffee or juice?": { boy: 'X1A7X2E6X1O3A8B3X2B6X1', friend: 'X2A6X2E5X3O2B5E3B3X7' },
   "Coffee or tea?": { friend: 'X3A3X2E4X3E5X3' },
   "Coffee! ☕": { friend: 'X1B2A4X2E3X4' },

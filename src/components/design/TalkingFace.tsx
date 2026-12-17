@@ -11,7 +11,7 @@ import { Image } from 'expo-image';
 import { useContext, useEffect, useId, useMemo, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
-import { LIP_SYNC } from '../../data/lipSync';
+import { LIP_SYNC, type LipRole } from '../../data/lipSync';
 import { TALKING_FACES, type FaceLayer, type FaceLayerName } from '../../data/talkingFaces';
 import { audioTimeOf, ownAudioFor } from '../../utils/lessonAudio';
 import { audioKey } from '../../utils/voiceRole';
@@ -40,9 +40,9 @@ function expand(timeline: string | undefined): string {
 
 /** The face's life, shared by the close face (TalkingFace) and the partner at the table (TableFace): the mouth for the
  *  recording's time, blinks, breathing (`sz`: the drawn picture's height, for the 0.5 % lift) and the smile. */
-function useFace(who: Who, text: string, playing: boolean, smile: boolean | undefined, sz: number) {
+function useFace(role: LipRole, text: string, playing: boolean, smile: boolean | undefined, sz: number) {
   const still = useReducedMotion();
-  const steps = useMemo(() => expand(LIP_SYNC[audioKey(text)]?.[ROLE[who]]), [text, who]);
+  const steps = useMemo(() => expand(LIP_SYNC[audioKey(text)]?.[role]), [text, role]);
 
   // Mouth: read the recording's time ~30 times a second while something plays; change state only on a new shape.
   // The character's own file is looked up at every play, not once: a Bölmə 5+ file downloaded while the card is open
@@ -51,13 +51,13 @@ function useFace(who: Who, text: string, playing: boolean, smile: boolean | unde
   const live = playing && !still && steps.length > 0;
   useEffect(() => {
     if (!live) return;
-    const source = ownAudioFor(text, ROLE[who]);
+    const source = ownAudioFor(text, role);
     const id = setInterval(() => {
       const t = audioTimeOf(source);
       setShape(t === null ? 'X' : steps[Math.floor(t / STEP_S)] ?? 'X');
     }, 33);
     return () => { clearInterval(id); setShape('X'); }; // the next play starts closed, never with the last shape
-  }, [live, steps, text, who]);
+  }, [live, steps, text, role]);
 
   // Blink: random gaps, sometimes twice.
   const [closed, setClosed] = useState(false);
@@ -114,7 +114,7 @@ export function TalkingFace({ who, text, playing, smile, video }: { who: Who; te
   // Head-and-neck framing: the picture is 1.4× the panel height, top-aligned, so the head fills the panel
   // (the base reaches the chest; the chin sits at ~70 % of it for all three characters).
   const sz = Math.round(h * ZOOM);
-  const { mouth, closed, breathe } = useFace(who, text, playing, smile, sz);
+  const { mouth, closed, breathe } = useFace(ROLE[who], text, playing, smile, sz);
   if (hidden) return null;
   return <View onLayout={onLayout} style={[s.panel, video && s.video, { height: h }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
     <Animated.View style={[{ width: sz, height: sz, position: 'absolute', top: 0 }, breathe]}>
@@ -135,9 +135,12 @@ export function TalkingFace({ who, text, playing, smile, video }: { who: Who; te
  *  KEYBOARD_FACE_H — it never goes away (owner: the face shrinks, never vanishes). */
 export const SCENE_FACE_H = 250, KEYBOARD_FACE_H = 112;
 const FACE_TABLE_TOP = 30, FACE_TABLE_MIN = 18, FACE_TOP = 6;
-export function TableFace({ who, text, playing, smile, place, keyboard }: { who: 'G' | 'B'; text: string; playing: boolean; smile?: boolean; place: number; keyboard?: boolean }) {
-  const face = TALKING_FACES[who];
-  const pose = TABLE_ART[who === 'G' ? 'ilora' : 'lamir'].src;
+/** `who`: İlora / Lamir (their HD table pose, with every face layer) or a pictured stranger (`bun`, the café worker of
+ *  u6d4_c08: her table pose and its one open-mouth layer, shown while her recording's timeline is not closed — the
+ *  timeline comes from her real recording, scripts/lib/lipsync-scene.json; she has no blink or smile layer). */
+export function TableFace({ who, text, playing, smile, place, keyboard }: { who: 'G' | 'B' | 'bun'; text: string; playing: boolean; smile?: boolean; place: number; keyboard?: boolean }) {
+  const stranger = who === 'bun';
+  const pose = TABLE_ART[who === 'G' ? 'ilora' : who === 'B' ? 'lamir' : who];
   const art = useArtFit();
   const report = useContext(ArtReport); const key = useId();
   useEffect(() => () => report?.(key, 0), [report, key]);
@@ -152,12 +155,15 @@ export function TableFace({ who, text, playing, smile, place, keyboard }: { who:
   const top = Math.max(FACE_TABLE_MIN, Math.round(FACE_TABLE_TOP * h / SCENE_FACE_H));
   // The pose's bottom rows are the fingertips: they rest on the table's edge (1 pt under it), all fingers seen.
   const ph = h - top - FACE_TOP + 1, pw = Math.round(ph * TABLE_RATIO);
-  const { mouth, closed, breathe } = useFace(who, text, playing, smile, ph);
+  const { mouth, closed, breathe } = useFace(stranger ? 'strangerF' : ROLE[who], text, playing, stranger ? false : smile, ph);
+  const talk = pose.talk;
   return <View onLayout={onLayout} style={[s.scene, { height: h }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
     <Image source={place} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
     <Animated.View style={[{ position: 'absolute', width: pw, height: ph, top: FACE_TOP, left: Math.round((w - pw) / 2) }, breathe]}>
-      <Image source={pose} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />
-      <FaceLayers face={face} mouth={mouth} closed={closed} sz={pw} />
+      <Image source={pose.src} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />
+      {stranger
+        ? <Image source={talk.src} contentFit="fill" accessible={false} style={{ position: 'absolute', left: talk.x * pw, top: talk.y * ph, width: talk.w * pw, height: talk.h * ph, opacity: mouth ? 1 : 0 }} />
+        : <FaceLayers face={TALKING_FACES[who]} mouth={mouth} closed={closed} sz={pw} />}
     </Animated.View>
     {w > 0 ? <TableFront w={w} table={tableShape(w, top)} /> : null}
   </View>;

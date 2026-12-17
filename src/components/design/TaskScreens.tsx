@@ -33,10 +33,10 @@ const FACES = {
   bun: { src: require('../../../assets/screens/r1/bun_neutral.webp'), box: FACE_BOXES.bun, label: 'Qonşu' },
 } as const;
 export type FaceArt = keyof typeof FACES;
-export function Avatar({ who, size = 34, talking = false, face }: { who: Who; size?: number; talking?: boolean; face?: FaceArt }) {
+export function Avatar({ who, size = 34, talking = false, face, label }: { who: Who; size?: number; talking?: boolean; face?: FaceArt; /** who the face is here (“Kafe işçisi”), else FACES' own label */ label?: string }) {
   if (face) {
     const f = FACES[face], c = faceCrop(f.box, size);
-    return <View accessibilityLabel={f.label} style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: d.purpleSoft, overflow: 'hidden' }}>
+    return <View accessibilityLabel={label ?? f.label} style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: d.purpleSoft, overflow: 'hidden' }}>
       <Image source={f.src} style={{ position: 'absolute', ...c }} contentFit="fill" />
     </View>;
   }
