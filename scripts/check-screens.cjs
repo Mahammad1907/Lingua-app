@@ -9,6 +9,7 @@
 // The rules are tested on broken copies: each copy must fail on the message of the rule it breaks.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const path = require('node:path');
 const ts = require('typescript');
 require.extensions['.ts'] = (module, filename) => module._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true, resolveJsonModule: true },
@@ -537,6 +538,26 @@ errors.push(...sceneProblems(SPEAK_PLACE, SPEAK_STRANGER, onLessons));
   assert.equal(cafe?.screen, 'S1.cavab', 'u6d4_c08 S1 ekranında olmalıdır');
   assert.deepEqual(screenProblems('u6d4_c08', cafe), [], 'u6d4_c08 S1 qaydalarını ödəməlidir');
   fails('xarakter səsi ilə adsız danışan tutulmalıdır', { ...cafe, situation: { ...cafe.situation, who: '{G}' } }, 'kim danışır datada yazılmalıdır');
+}
+
+// The card's version on screen (17 Dec 2026: the office version of u6d4_c08 showed the café, because the picture
+// followed the end-of-lesson retry pass instead of the version). Every way a card is shown, with its expected version.
+{
+  const { isSecondVersion: v } = require('../src/utils/screens/cardVersion.ts');
+  const cases = [
+    [{ hasReview: true, reviewing: false, swapped: false }, false, 'dərsdə, dəyişdirilməyən kart → əsas'],
+    [{ hasReview: true, reviewing: false, swapped: true }, true, 'dərsdə, dəyişdirilmiş kart → 2-ci'],
+    [{ hasReview: true, reviewing: true, swapped: false }, true, 'sonda təkrar, dəyişdirilməyən kart → 2-ci'],
+    [{ hasReview: true, reviewing: true, swapped: true }, false, 'sonda təkrar, dəyişdirilmiş kart → əsas'],
+    [{ hasReview: true, checkVersion: 'review', reviewing: false, swapped: false }, true, 'Bacarıq yoxlaması 2-ci'],
+    [{ hasReview: true, checkVersion: 'main', reviewing: false, swapped: true }, false, 'Bacarıq yoxlaması əsas'],
+    [{ hasReview: false, reviewing: true, swapped: false }, false, '2-ci variantı olmayan kart həmişə əsas'],
+    [{ hasReview: false, checkVersion: 'review', reviewing: false, swapped: true }, false, '2-ci variantı olmayan kart (yoxlamada da) əsas'],
+  ];
+  for (const [o, want, what] of cases) assert.equal(v(o), want, `kartın variantı: ${what}`);
+  // The screen asks this helper (not `reviewing` alone) for its picture key.
+  const dl = fs.readFileSync(path.join(__dirname, '../src/components/design/DesignLesson.tsx'), 'utf8');
+  assert.ok(/const sceneKey = isSecondVersion\(/.test(dl), 'S1 səhnəsinin açarı isSecondVersion ilə seçilməlidir');
 }
 
 if (errors.length) { console.error(`check-screens: ${errors.length} FAIL\n  ${errors.join('\n  ')}`); process.exit(1); }

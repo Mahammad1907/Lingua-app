@@ -4,6 +4,7 @@ import Animated, { Keyframe, useAnimatedStyle, useSharedValue, withTiming } from
 import { dropTake } from '../../utils/screens/ownTake';
 import { LEARN_LANG } from '../../config/learnLang';
 import { SPEAK_PLACE, SPEAK_STRANGER } from '../../data/screens/speakScene';
+import { isSecondVersion } from '../../utils/screens/cardVersion';
 import { TABLE_PLACE } from '../../data/screens/tableArt';
 
 // New step (25 Nov 2026): a short fade + 8px slide-up. Reanimated skips layout animations under Reduce Motion.
@@ -1392,13 +1393,11 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     const talker = voiceBubble && (TALKING_PILOT.has(task.id) || s1) && (task.speaker === 'G' || task.speaker === 'B' || task.speaker === 'F') ? task.speaker : undefined;
     // Face to face at a table in a place (SPEAK_PLACE), for the two with a table pose or a pictured stranger
     // (SPEAK_STRANGER, no character of her own); otherwise the close face.
-    // The card's second version (`review`): swapped in the lesson, or brought back at the end for a task first seen in
-    // its main version (retry). The end-of-lesson pass alone is not the version: a swapped task comes back as its main.
-    const hasReview = lesson.cards.some(c => c.id === task.id && 'review' in c && Boolean((c as { review?: unknown }).review));
-    // A Bacarıq yoxlaması names the version it took for each task (skillCheck.items); `swapped` is empty there.
-    const checkVersion = lesson.skillCheck?.items.find(i => i.taskId === task.id)?.version;
-    const secondVersion = checkVersion ? checkVersion === 'review' : reviewing ? !swapped.has(task.id) : swapped.has(task.id);
-    const sceneKey = hasReview && secondVersion ? `${task.id}@review` : task.id;
+    // The card's version on screen (utils/screens/cardVersion: skill check, swapped, end-of-lesson retry).
+    const sceneKey = isSecondVersion({
+      hasReview: lesson.cards.some(c => c.id === task.id && 'review' in c && Boolean((c as { review?: unknown }).review)),
+      checkVersion: lesson.skillCheck?.items.find(i => i.taskId === task.id)?.version, reviewing, swapped: swapped.has(task.id),
+    }) ? `${task.id}@review` : task.id;
     const stranger = s1Channel === 'face' && voiceBubble && !task.speaker ? SPEAK_STRANGER[sceneKey] : undefined;
     const sitter = talker === 'G' || talker === 'B' ? talker : stranger;
     const place = s1Channel === 'face' && sitter && SPEAK_PLACE[sceneKey] ? TABLE_PLACE[SPEAK_PLACE[sceneKey]] : undefined;
