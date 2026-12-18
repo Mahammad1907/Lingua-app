@@ -36,3 +36,80 @@ V2: c10 təkrarı “Axşam”, şəkildə gündüz; c10–c11 ardıcıl iki “
 ## Avtomatik yoxlama təklifi
 
 Personaj faktları cədvəli (kim nəyi sevir/sevmir, kimdə nə var, kim kiminlə tanışdır — hansı dərsdən) və bir yoxlama: dərs sırası ilə gedib zidd fakta qırmızı verir. A3–A7, A11–A12 kimi səhvlər belə tutulur.
+
+---
+
+# 2-ci yoxlama — 18 Dek 2026 (sahib: “Başla, əvvəl ikinci yoxlamanı et”)
+
+**Necə:** bütün kartlar (V2 ekranları, təkrar versiyaları və pool tapşırıqları ilə birlikdə) `scripts/dump-cards.cjs` ilə mətnə çıxarıldı. Hər bölməyə bir müstəqil agent (Sonnet) baxdı və birinci siyahını görmədi. Agentlər dərsləri öyrənənin gözü ilə ardıcıl keçdi, tapıntıları və personaj faktlarını yazdı. Sonra iki agent işlədi:
+- Opus: faktları bölmələr arasında müqayisə etdi və hər ziddiyyəti kodda sitatla təsdiqlədi;
+- Sonnet: 104 tapıntının hər birini kodda təkzib etməyə çalışdı.
+
+Ciddi tapıntıları Claude özü də kodda yoxladı. Bütün fayllar: `docs/ekran-v2/mentiq2/` (`find1–6.md`, `facts1–6.md`, `verified.md`, `cross.md`).
+
+**Rəqəmlər:**
+- Bölmə üzrə 104 tapıntı:
+  - 9-u təkzib olundu (1-8, 1-9, 2-11, 2-15, 3-3, 3-9, 5-12, 6-22, 6-24);
+  - təxminən 30-u birinci siyahıda artıq var idi;
+  - **65-i yenidir: A 1, B 25, C 39.**
+- Bölmələr arası müqayisə: **30 ziddiyyət (A 4, B 13, C 13)**, `cross.md`. Bir hissəsi bölmə tapıntıları ilə üst-üstə düşür.
+
+## 2A. Yeni ciddi tapıntılar
+- **X-1 (sistem xətası, ən böyüyü).** Bölmə 1–3-də İloranın (`G`) və Lamirin (`B`) üzü və səsi adsız yad adamlar üçün işlənir. Söhbətlərdə `from: 'G'/'B'` olan sətirlərdə avatar (`ChatTimeline`/`TaskScreens` `Avatar who={from}`) və səs həmin personajındır. Bu sətirlərdə təxminən 450 yer var, hamısı səhv deyil. Nəticədə:
+  - İlora dost kimi salam verir (d1_c05), sonra “Hi! I'm Ilora” deyib özünü yenidən tanıdır (d3_c02, d3_c09);
+  - öyrənənin adını yenə soruşur (d8_c08);
+  - Bölmə 2-də kurs müəllimidir (u2d3a_c02, u2d5_c14);
+  - Bölmə 3-də bir yerdə “Bakıdanam”, başqa yerdə “Gürcüstandanam / Türkiyədənəm” deyir (X-2);
+  - Lamir rus, türk, amerikalı olur (X-3);
+  - Bölmə 2-də ikisi bir-biri ilə yeni tanış olur.
+
+  Bu, BIRTALK §15-ə ziddir: “Dostun adını bilirsən — ad soruşan ‘yeni tanış’dır”. **Düzəlişin miqyası sahibin qərarını tələb edir**, çünki yeni səs və proqramın həcmi məsələsi var (aşağıda).
+- **X-6.** Lamir qardaşını göstərir (u4d2a_c09), amma imtahanda “I don't have a brother.” deyir (u4x_c14, b4_d5_p3 REVIEW).
+- **4-1.** “Bacın yoxdur.” (`unit4/lesson5.ts:161`), halbuki öyrənən Dərs 3-dən bacısı Nigarı göstərir (`lesson3.ts:116`). Claude yoxladı.
+- **1-2 (Claude-un öz S3 dəyişikliyindən).** Dərs 4-də ofisiantla “adlarınızı dediniz” (`screens/unit1.ts:225`), Dərs 6-da isə “ofisiant… adını bilmirsən” (`unit1/lesson6.ts:155`).
+
+## 2B. Orta (seçmə; tam siyahı `verified.md` və `cross.md`-dədir)
+- **Ailə və yaş rəqəmləri dəyişir:**
+  - Tessanın atası 55 ↔ 60;
+  - qardaşı 20 ↔ 34, həkim;
+  - bacın Lina tələbədir ↔ həkimdir;
+  - Tessanın qardaşı haqqında yenidən soruşulur (4-13).
+- **Əşyaların rəngi dəyişir:**
+  - İloranın fincanı göy ↔ qırmızı;
+  - çantan qırmızı / göy / qara;
+  - telefon qırmızı ↔ göy.
+- **Bölmə 3:**
+  - eyni video zəngdə kişi Türkiyədən ↔ Gürcüstandan;
+  - “Millətini yaz”, amma cavab eşidilən millətdir;
+  - “Sən Tbilisidənsən / Parisdənsən” rol oyunu kimi işarələnməyib.
+- **Bölmə 2:**
+  - bir dərsdə iki “yeni müəllim” var (Hasanova, Abbasova);
+  - dolabın nömrəsi qonşu kartlarda dəyişir;
+  - REVIEW-dəki telefon nömrəsi öyrənənin nömrəsi deyil.
+- **Bölmə 6:**
+  - nənə şorba və tort bişirib, amma İlora plov dadır;
+  - pool-da İlora “qəhvəni sevmirəm” deyir, halbuki Dərs 2-də “Me too!” ilə qəhvə sevdiyini bildirib;
+  - Lamir şirəni həm sevir, həm sevmir;
+  - pool REVIEW-də pizza sevilmir.
+- **R21 qrupu (Bölmə 6, 5 tapıntı).** “Sən şirə / alma / su / sendviç istəyirsən” kimi tapşırıqlarda cavab şərtdə verilir, öyrənən sadəcə tərcümə edir. Qırmızı qayda 21-ə görə öyrənən özü seçməlidir.
+- **Bölmə 1:**
+  - qonşu gah qızdır (Nora / İloranın üzü), gah oğlandır;
+  - “Ali” beş fərqli roldadır (sinif yoldaşı, qonşu, qonaq, idman zalı üzvü, ofisiant).
+
+## 2C. Kanon (avtomatik yoxlama üçün təklif — `cross.md` “Canon”)
+- **İlora:** Bakıdandır; kurs yoldaşıdır; ofisdə işləyir; çay, qəhvə və banan sevir; şəkəri sevmir (u6d8); ən sevdiyi yemək tortdur. Öyrənənin adını bilir.
+- **Lamir:** Bakıdandır; qardaşı və qızı var; 25 yaşındadır; şirə sevir.
+- **Tessa:** ABŞ-dandır, Bölmə 4-dən görünür; valideynləri Londondadır; anası 50 yaşında və müəllimdir; atası 55 yaşındadır; qardaşı 20 yaşındadır; oğlu Leo 10 yaşındadır; qəhvə, alma, portağal və pizza sevir; süd və banan sevmir.
+- **Öyrənən:** Bakıdandır; qardaşı Elvin, bacısı Nigar/Lina (adlar yoxlanmalıdır, X-12).
+
+Qayda: `G/B/F` sətri kanona zidd ola bilməz. Adsız rol (“Qız”, “Yeni tanış”, “Kurs müəllimi”) `other` olmalıdır.
+
+## Növbəti addım (sahibin qərarı ilə)
+1. **Səhvlərin düzəldilməsi:** A, B və C tapıntıları bir dəfəyə. Mətn düzəlişləri yeni səs tələb etmir. Səs lazım olan sətirlər mövcud səslərlə yazılır.
+2. **X-1 üçün iki yol var:**
+   - (a) yalnız ziddiyyət yaradan sətirlərdə `G/B` → `other`, bu sətirlər yenidən səsləndirilir (strangerF/M). Dəqiq sayı düzəliş planında sətir-sətir çıxarılacaq, hələ sayılmayıb;
+   - (b) Bölmə 1–3-də bütün yad adam sətirləri təmizlənir.
+
+   Hər iki yolda səs faylları proqramın içindədir (Bölmə 1–4), ona görə həcm artır və bunun üçün sahibin icazəsi lazımdır (qayda 16).
+3. **Avtomatik kanon yoxlaması:** `check-character-facts`.
+4. **Düzəlişdən sonra 3-cü yoxlama.** Bu yoxlama iki raund ardıcıl yeni səhv tapmayana qədər təkrarlanır. 2-ci raund 95 yeni tapıntı verdiyi üçün yoxlama hələ “quru” deyil.
