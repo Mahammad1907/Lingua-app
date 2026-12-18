@@ -13,4 +13,4 @@ export const SCREENS_ON: Record<number, boolean> = { 1: true, 6: true };
  *  docs/ekran-v2/vizual/v3/SEKIL_EHTIYACLARI.md. Taking an id out of this set is the same as turning a unit on: rebuild
  *  and run check-all (above). check-screens checks the waiting overrides with every other one. */
 // Faza 1 pilot (18 Dec 2026): every new override waits until the owner accepts the phase (FAZA1_PILOT_PLANI §6).
-export const SCREENS_WAITING: ReadonlySet<string> = new Set(['d4_c06', 'd4_p1']);
+export const SCREENS_WAITING: ReadonlySet<string> = new Set(['d4_c06', 'd4_p1', 'd4_p2', 'u6d6_c06']);

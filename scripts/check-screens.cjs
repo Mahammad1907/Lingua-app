@@ -291,6 +291,8 @@ const NEW_CONTENT = {
   d4_c02: 'R1.kime (owner, 16 Dec 2026, CODEX_MUZAKIRE_R1.md): the match card becomes notes handed to guests (drag + guests).',
   d4_c06: 'W1.cavab (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the gap choice “I ___ fine” becomes a written reply to Lamir.',
   d4_p1: 'W1.cavab (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §2): the pool choice “Cavab ver” becomes a written reply.',
+  d4_p2: 'W1.qaralama (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §2): the pool gap “And ___?” becomes a draft to fix.',
+  u6d6_c06: 'W1.qaralama (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the choice “I have full” becomes a draft to fix.',
   u6d2_c07: 'S2.hazirla (owner, 17 Dec 2026, v3/S2_plan.md): the choice card becomes a spoken question and an act (voice + act).',
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
@@ -562,6 +564,33 @@ sharedFails('screen-siz override tutulmalıdır', { [id0]: { ...kime, screen: un
     for (const v of ['I fine, thanks.', 'I is fine.', 'I are fine.']) assert.ok(g(v).status === 'wrong' && g(v).kind === 'be', `d4_c06: “${v}” am səhvidir (be)`);
     assert.equal(g('How are you?').kind, 'reply', 'd4_c06: halını demədən sual — uyğun cavab deyil');
     assert.equal(g('Im fine').status, 'partial', 'd4_c06: apostrofsuz — kiçik düzəliş');
+  }
+}
+// W1.qaralama (d4_p2, u6d6_c06; waiting, checked anyway): the draft teaches nothing (no new-word card points at it), its
+// broken copies fail on their own rule, and on the real tasks the unchanged draft is that mistake, the fix is right.
+{
+  for (const l of rawDesignLessons.map(x => withScreens(x, allOn, new Set()))) for (const v of l.vocabulary ?? []) {
+    const c = [...l.cards, ...(l.pool ?? [])].find(x => x.id === v.teachCard);
+    if (c?.screen === 'W1.qaralama') errors.push(`${c.id}: qaralama söz öyrətmir (vocabulary teachCard “${v.word}”)`);
+  }
+  const qd = { ...SCREEN_OVERRIDES[6].u6d6_c06, id: 'u6d6_c06', number: 6 };
+  assert.deepEqual(screenProblems('test', qd), [], 'W1.qaralama u6d6_c06 qaydaları keçir');
+  fails('qaralamasız W1.qaralama tutulmalıdır', { ...qd, draft: undefined }, 'qaralama (draft');
+  fails('səhvsiz qaralama tutulmalıdır', { ...qd, draft: { ...qd.draft, text: qd.rule.answers[0] } }, 'nümunə cavabla eynidir');
+  fails('düz qaralama tutulmalıdır', { ...qd, draft: { ...qd.draft, text: 'No, thanks. I am full.' } }, 'öz-özünə literal səhvi sayılmır');
+  fails('başqa növlü qaralama tutulmalıdır', { ...qd, draft: { ...qd.draft, kind: 'be' } }, 'öz-özünə be səhvi sayılmır');
+  fails('emojili qaralama tutulmalıdır', { ...qd, draft: { ...qd.draft, text: `${qd.draft.text} 😄` } }, 'emoji');
+  fails('çatda duran qaralama tutulmalıdır', { ...qd, chat: { ...qd.chat, lines: [...qd.chat.lines, { from: 'G', text: qd.draft.text }] } }, 'öyrənənin sahəsindədir');
+  for (const [unit, id] of [[1, 'd4_p2'], [6, 'u6d6_c06']]) {
+    const lesson = rawDesignLessons.find(l => [...l.cards, ...(l.pool ?? [])].some(c => c.id === id));
+    const on = L.resolveLesson(withScreens(lesson, allOn, new Set()));
+    const card = [...on.cards, ...(on.pool ?? [])].find(c => c.id === id);
+    assert.equal(card.screen, 'W1.qaralama', `${id} W1.qaralama ekranındadır (Bölmə ${unit})`);
+    for (const t of [card, { ...card, ...card.review }]) {
+      const g = v => L.gradeText(t, v, false, { partial: true, beTarget: L.lessonTeachesBe(on) });
+      for (const v of [t.draft.text, `${t.draft.text} `, t.draft.text.replace(/[.!?]/g, '')]) assert.ok(g(v).status === 'wrong' && g(v).kind === t.draft.kind, `${id}: dəyişməmiş qaralama “${v}” ${t.draft.kind} səhvidir`);
+      for (const a of t.rule.answers) assert.equal(g(a).status, 'correct', `${id}: düzəldilmiş “${a}” düzdür`);
+    }
   }
 }
 // NEW_CONTENT (owner, 18 Dec 2026): a type change off the list fails; on the list it skips only the word-for-word rule —

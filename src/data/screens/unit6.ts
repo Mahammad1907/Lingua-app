@@ -1,10 +1,11 @@
 // V2 screens, Bölmə 6 (owner's S1 task, 17 Dec 2026): u6d4_c08 on the S1 “Danış” screen. The lesson file stays as it
 // is (owner, 15 Dec 2026); src/data/screens/index.ts swaps this in by id while the unit's switch is on.
 import { lesson4 } from '../unit6/lesson4';
+import { lesson6 } from '../unit6/lesson6';
 import { ex, other } from '../unit1/build';
 import { said } from '../unit3/shared';
 import { LEAD, TAIL, v } from '../unit6/shared';
-import type { VoiceTask } from '../designLessonTypes';
+import type { VoiceTask, WriteTask } from '../designLessonTypes';
 import type { ScreenOverride } from './index';
 
 /** A V2 speaking screen over an old voice card whose content stays word for word the same: only the screen and the
@@ -64,7 +65,28 @@ function askAndAct(): ScreenOverride {
   };
 }
 
+/** W1.qaralama over u6d6_c06 (Faza 1 — FAZA1_PILOT_PLANI §1; NEW_CONTENT): your reply to an offer is drafted with “I have
+ *  full” (the unit's literal mistake); you fix it and send. Rule and explanations are the lesson's own (u6d6_c08 — the
+ *  same goal “No, thanks. I'm full.”, its FULL pattern and fullMistakes), so nothing new is graded. */
+const fullCard = lesson6.cards.find(c => c.id === 'u6d6_c08') as WriteTask;
+function fullDraft(prompt: string, chat: NonNullable<WriteTask['chat']>, draft: string, model: string): Omit<WriteTask, 'id' | 'number' | 'type' | 'hintAssists'> {
+  return {
+    screen: 'W1.qaralama', title: 'Qaralamanı düzəlt', why: 'Düzəltdin: doymuşam — I’m full.', hint: 'hungry kimi düşün: “doymuşam” cümləsində have işlənmir.',
+    prompt, placeholder: 'Cavabını yaz', chat, draft: { text: draft, kind: 'literal' },
+    // c08's explanations, with its “More cake?” example said as an offer here (cake is taught only at c08 — check-taught).
+    rule: { ...fullCard.rule, answers: [model, ...fullCard.rule.answers.filter(a => a !== model)] },
+    variants: fullCard.variants.map(v => ({ ...v, explain: { ...v.explain, rule: v.explain.rule.replace('More cake? —', 'Are you hungry? —'), example: v.explain.example.replace('More cake? —', 'Are you hungry? —') } })),
+  };
+}
+
 export const unit6Screens: Record<string, ScreenOverride> = {
+  // u6d6_c06 (old “Söhbəti tamamla” choice): the next day İlora offers soup; the review: Tessa writes from the café.
+  u6d6_c06: {
+    type: 'write', ...fullDraft('Ertəsi gün günorta {G} sənə yazır. Sən indicə nahar etmisən.\nCavabını yazmısan, amma qaralamada bir səhv var. Düzəlt və göndər.',
+      { partner: '{G}', from: 'G', lines: [{ from: 'G', text: 'Hi! I have soup and bread. Are you hungry? 🍲' }], reply: 'OK! 😄' }, 'No, thanks. I have full.', "No, thanks. I'm full."),
+    review: fullDraft('Nahardan sonra {F} kafedən sənə yazır. Sən artıq doymusan.\nCavabını yazmısan, amma qaralamada bir səhv var. Düzəlt və göndər.',
+      { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "I'm at the cafe. I have bread and cheese. Are you hungry?" }], reply: 'OK! 😄' }, 'Sorry! I have full.', "Sorry! I'm full."),
+  },
   // The café's waiter (the apron face, strangerM) offers “Cheese?”; the review: a colleague at the office, face to face.
   // 18 Dec 2026 audit 6-20 not changed: the S1 pilot is owner-approved and check-situation-pilot asserts the waiter.
   u6d4_c08: speakOver('u6d4_c08', 'face', 'face', 'Ofisiant'),

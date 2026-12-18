@@ -99,7 +99,32 @@ function replyTask(prompt: string, chat: NonNullable<WriteTask['chat']>, answers
   };
 }
 
+// W1 “Qaralamanı düzəlt” (W1.qaralama, Faza 1 — FAZA1_PILOT_PLANI §2, EKRAN_MEXANIKALARI §3.6 W1.draft): your reply is
+// already written in the field, with one mistake; you fix it and send. Sent unchanged it is that mistake (draft.kind).
+// The old pool card asked for “And you?”: here the reply has both parts (the goal of d4_c09, answerBack).
+const ANSWER_BACK = goal(['feeling', 'askFeeling'], ["I'm fine, thanks. And you?", "I'm OK. And you?"]);
+const DRAFT_MISTAKES = (model: string): Variant[] => [
+  ...FINE_MISTAKES(model, model).slice(0, 2),
+  { match: { pattern: String.raw`\band\s+your\b` }, kind: 'possessive', short: 'your “sənin” deməkdir. Burada başqa söz lazımdır.',
+    explain: ex(model, '“Bəs sən?” soruşursan. your “sənin” deməkdir, ondan sonra bir şey gəlir: your name.', 'And you? — bəs sən? And your? — olmur.', model) },
+  insteadOf('askFeeling', 'Halını da de.', ex(model, 'Sualı qaytarmısan, amma öz halını deməmisən.', 'Halın + And you?', model)),
+  other('Öz halını de, sonra onun da halını soruş.', ex(model, 'Halını deyirsən və eyni sualı qaytarırsan.', 'Halın + And you?', model)),
+];
+function draftTask(prompt: string, chat: NonNullable<WriteTask['chat']>, draft: NonNullable<WriteTask['draft']>, model: string): Omit<WriteTask, 'id' | 'number' | 'type' | 'hintAssists'> {
+  return {
+    screen: 'W1.qaralama', title: 'Qaralamanı düzəlt', why: 'Halını dedin və sualı qaytardın.', hint: 'Hər sözə bax: biri səhvdir.',
+    prompt, placeholder: 'Cavabını yaz', chat, draft, rule: { ...ANSWER_BACK, answers: [model, ...ANSWER_BACK.answers.filter(a => a !== model)] }, variants: DRAFT_MISTAKES(model),
+  };
+}
+
 export const unit1Screens: Record<string, ScreenOverride> = {
+  // d4_p2 (pool, old “Sözü tamamla” And ___?): İlora asks, your draft has “I fine”; the review: Lamir asks, “And your?”.
+  d4_p2: {
+    type: 'write', ...draftTask('{G} halını soruşdu. Cavabını yazmısan, amma hələ göndərməmisən.\nQaralamada bir səhv var. Düzəlt və göndər.',
+      { partner: '{G}', from: 'G', lines: [{ from: 'G', text: 'Hi! How are you?' }], reply: '😊' }, { text: 'I fine, thanks. And you?', kind: 'be' }, "I'm fine, thanks. And you?"),
+    review: draftTask('Axşam {B} halını soruşdu. Cavabını yazmısan, amma hələ göndərməmisən.\nQaralamada bir səhv var. Düzəlt və göndər.',
+      { partner: '{B}', from: 'B', lines: [{ from: 'B', text: 'Hello! How are you?' }], reply: '👍' }, { text: "I'm OK. And your?", kind: 'possessive' }, "I'm OK. And you?"),
+  },
   // d4_c06 (old “Sözü tamamla” I ___ fine): Lamir writes, the learner answers; the review: İlora in the evening.
   d4_c06: {
     type: 'write', ...replyTask('{B} sənə yazdı.\nSənin əhvalın: 😊. Ona cavab yaz.',
