@@ -1553,13 +1553,13 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
           onSend={() => dlg.answer(dlg.aux.text, false)} sendDisabled={!dlg.aux.text.trim() || dlg.st.phase !== 'learner'} />
         <Text style={[ds.small, { textAlign: 'center' }]}>{dlg.aux.msg || 'Yazılı cavab danışıq kimi sayılmır.'}</Text>
       </View> : null}
-      {s2 ? <S2Stage t={s2} playing={playing} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; s2.replay(); }} keyboard={keyboardOpen} /> : null}
+      {s2 ? <S2Stage t={s2} playing={playing} recording={voiceBusy} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; s2.replay(); }} keyboard={keyboardOpen} /> : null}
       {s2 && s2.aux.typing && s2.st.phase === 'ask' && !s2.st.wrongPanel ? <View style={{ gap: 6 }}>
         <Field value={s2.aux.text} placeholder="Sualını ingiliscə yaz" label="Yazılı sual" onChange={v => s2.setAux({ text: v, msg: '' })}
           onSend={s2.send} sendDisabled={!s2.aux.text.trim()} />
         <Text style={[ds.small, { textAlign: 'center' }]}>{s2.aux.msg || 'Yazılı sual danışıq kimi sayılmır.'}</Text>
       </View> : null}
-      {place && sitter ? <TableFace who={sitter} text={audio!} playing={playing} smile={single?.status === 'correct'} place={place} keyboard={keyboardOpen} />
+      {place && sitter ? <TableFace who={sitter} text={audio!} playing={playing} smile={single?.status === 'correct'} place={place} keyboard={keyboardOpen} listening={voiceBusy} />
         : talker && !keyboardOpen && s1Channel !== 'phone' ? <TalkingFace who={talker} text={audio!} playing={playing} smile={single?.status === 'correct'} video={s1Channel === 'video'} /> : null}
       {/* S1 phone call (owner's S1 task, 17 Dec 2026): no face — the shared call card; its words only after the check. */}
       {voiceBubble && s1Channel === 'phone' ? <CallPanel playing={playing} heard onPlay={() => speak(audio!, 0.85)} rate={rate}

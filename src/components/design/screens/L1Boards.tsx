@@ -8,8 +8,8 @@
 //  • The same sign for everyone: the speaker's bubble turns purple and the light behind them comes on; ✓ = heard. The
 //    poses are all neutral; each person lives as every talking face does (TalkingFace useFace, Faza 0, 18 Dec 2026): the
 //    mouth moves only while that person's own recording plays (their line, or the target's “Thanks!” after a right
-//    answer), the eyes blink, the picture breathes — reduce motion keeps them still. No listening pose: the owner's
-//    Paket 1 “listen” pictures redraw the whole head and body, so they would jump (measured, hesabat-18dek-3).
+//    answer), the eyes blink, the picture breathes, and while another one speaks the others listen (the owner's listen
+//    faces, 18 Dec 2026) — reduce motion keeps them still.
 //  • Giving: tap a person (the item goes to them); tap the given item to put it back on the plate (Codex R1 Q9: tap is the
 //    pilot's way; dragging is not built yet). One item only, so a second person simply takes it.
 import { Image } from 'expo-image';
@@ -21,7 +21,7 @@ import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg';
 import type { ChoiceTask, GivePerson } from '../../../data/designLessonTypes';
 import { TABLE_ART, TABLE_PLACE, TABLE_PX, TABLE_RATIO, TRAY_PLATE } from '../../../data/screens/tableArt';
 import { TALKING_FACES } from '../../../data/talkingFaces';
-import { FaceLayers, PoseLayers, useFace } from '../TalkingFace';
+import { FaceLayers, ListenLayers, PoseLayers, useFace } from '../TalkingFace';
 import { TableFront, tableShape, type Table } from './TableScene';
 import { resolveNames } from '../../../config/characters';
 import { ART_MIN, PX_TARGET, useArtFit, useArtLayout } from '../fit';
@@ -173,7 +173,8 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
               <Stop offset="0" stopColor={scene.light} stopOpacity={0.95} /><Stop offset="1" stopColor={scene.light} stopOpacity={0} /></RadialGradient></Defs>
               <Ellipse cx="50%" cy="50%" rx="50%" ry="50%" fill={`url(#l${id}${i})`} /></Svg></View> : null}
             {/* “Thanks!” (after a right answer) is said by the target in their own voice: the same mouth layers, so nobody jumps. */}
-            <Person p={p} text={reaction && p.label === task.answer ? reaction : p.line} playing={on} off={off} w={figW} h={figH} breathDelay={BREATH_DELAY[i]} />
+            {/* The others listen while one speaks (all alike, so it never points at the answer); a person Kömək turned off does not. */}
+            <Person p={p} text={reaction && p.label === task.answer ? reaction : p.line} playing={on} listening={speaking !== '' && !on && !off} off={off} w={figW} h={figH} breathDelay={BREATH_DELAY[i]} />
           </Pressable>
         </View>;
       })}
@@ -207,11 +208,12 @@ const BREATH_DELAY = [0, 1200, 2400];
 /** One person's picture with its life (TalkingFace useFace): İlora and Lamir with their talking face's layers (that face
  *  is the top square of this same picture, measured by build-table-art.py), a pictured stranger with its table pose's
  *  open-mouth and closed-eyes layers (PoseLayers). Every layer sits inside the breathing picture, so nothing moves apart. */
-function Person({ p, text, playing, off, w, h, breathDelay }: { p: GivePerson; text: string; playing: boolean; off: boolean; w: number; h: number; breathDelay: number }) {
-  const { mouth, closed, breathe } = useFace(p.voice, text, playing, false, h, breathDelay);
+function Person({ p, text, playing, listening, off, w, h, breathDelay }: { p: GivePerson; text: string; playing: boolean; listening: boolean; off: boolean; w: number; h: number; breathDelay: number }) {
+  const { mouth, closed, breathe, listen } = useFace(p.voice, text, playing, false, h, breathDelay, listening);
   const face = p.art === 'ilora' ? TALKING_FACES.G : p.art === 'lamir' ? TALKING_FACES.B : null;
   return <Animated.View style={[{ height: h, width: w }, breathe]}>
     <Image source={TABLE_ART[p.art].src} style={StyleSheet.absoluteFill} contentFit="contain" />
+    <ListenLayers pose={TABLE_ART[p.art]} on={listen} closed={closed} w={w} h={h} />
     {face ? <FaceLayers face={face} mouth={mouth} closed={closed} sz={w} /> : <PoseLayers pose={TABLE_ART[p.art]} mouth={Boolean(mouth)} closed={closed} w={w} h={h} />}
     {/* Turned off (owner, 17 Dec 2026): faded colours, not see-through — the same picture as a flat tint laid over it. */}
     {off ? <Image source={TABLE_ART[p.art].src} style={[StyleSheet.absoluteFill, { opacity: scene.offOpacity }]} contentFit="contain" tintColor={scene.wall} /> : null}

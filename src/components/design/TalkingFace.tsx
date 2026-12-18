@@ -6,7 +6,13 @@
 //  - eyes: a blink every 2.5–5 s, about one in four double; closed for 100 ms, swapped, never faded (İlora, Lamir: the
 //    face's blink layer; the pictured strangers — waiter, Nora, colleague: their table pose's eye layer, PoseLayers);
 //  - breathing: the picture grows 1 % in height and back, its bottom edge fixed, 3.6 s;
-//  - smile: after a correct answer the smile layer replaces the mouth.
+//  - smile: after a correct answer the smile layer replaces the mouth;
+//  - listening (owner's listen pictures, 18 Dec 2026): while someone else speaks (another person at the L1 table) or the
+//    learner records (S1, S2, S3), the listening brows, eyes and mouth (two layers over the table pose, ListenLayers).
+//    Never while the person's own line plays or smiles; while it blinks, the closed eyes replace the listening eyes (the
+//    brows and mouth stay) — never two eye drawings. It comes 150–450 ms after the cue and stays 400–800 ms after it.
+// Nobody moves in step with anyone (owner, 18 Dec 2026): each face has its own blink gaps, its own breath length
+// (3.3–4.0 s) and start, and its own listening onset.
 // Reduce motion on: the face stays still (no mouth, blink or breathing). Pictures: scripts/build-talking-faces.py.
 import { Image } from 'expo-image';
 import { useContext, useEffect, useId, useMemo, useState } from 'react';
@@ -19,7 +25,7 @@ import { audioKey } from '../../utils/voiceRole';
 import { ART_MID, ArtReport, useArtFit } from './fit';
 import { DenseFit } from './parts';
 import { HANDS_X, TableFront, tableUnder } from './screens/TableScene';
-import { TABLE_ART, TABLE_RATIO } from '../../data/screens/tableArt';
+import { TABLE_ART, TABLE_RATIO, type ArtLayer } from '../../data/screens/tableArt';
 import { GIVE_ART_VOICE } from '../../data/screens/giveArt';
 import type { StrangerArt } from '../../data/screens/speakScene';
 import { PIC_W } from './TaskScreens';
@@ -45,7 +51,7 @@ function expand(timeline: string | undefined): string {
  *  the three people at the L1 table: the mouth for the recording's time, blinks, breathing (`sz`: the drawn picture's
  *  height, for the 0.5 % lift) and the smile. `breathDelay` (ms): where several people sit together (L1), each starts
  *  breathing at its own moment, so the three never rise and fall as one. */
-export function useFace(role: LipRole, text: string, playing: boolean, smile: boolean | undefined, sz: number, breathDelay = 0) {
+export function useFace(role: LipRole, text: string, playing: boolean, smile: boolean | undefined, sz: number, breathDelay = 0, listening = false) {
   const still = useReducedMotion();
   const steps = useMemo(() => expand(LIP_SYNC[audioKey(text)]?.[role]), [text, role]);
 
@@ -76,19 +82,31 @@ export function useFace(role: LipRole, text: string, playing: boolean, smile: bo
     return () => { own.forEach(clearTimeout); own.clear(); setClosed(false); };
   }, [still]);
 
-  // Breathing: 1 % taller and back, bottom edge fixed.
+  // Breathing: 1 % taller and back, bottom edge fixed; each face its own half-breath (1650–2000 ms) and start (+0–600 ms).
   const breath = useSharedValue(0);
+  const [own] = useState(() => ({ half: 1650 + Math.random() * 350, start: Math.random() * 600, on: 150 + Math.random() * 300, off: 400 + Math.random() * 400 }));
   useEffect(() => {
     if (still) { cancelAnimation(breath); breath.value = 0; return; }
-    const cycle = withRepeat(withTiming(1, { duration: 1800, easing: Easing.inOut(Easing.sin) }), -1, true);
-    breath.value = breathDelay > 0 ? withDelay(breathDelay, cycle) : cycle;
+    const cycle = withRepeat(withTiming(1, { duration: own.half, easing: Easing.inOut(Easing.sin) }), -1, true);
+    breath.value = withDelay(breathDelay + own.start, cycle);
     return () => cancelAnimation(breath);
-  }, [still, breath, breathDelay]);
+  }, [still, breath, breathDelay, own]);
   const breathe = useAnimatedStyle(() => ({ transform: [{ translateY: -0.005 * sz * breath.value }, { scaleY: 1 + 0.01 * breath.value }] }));
+
+  // Listening: on a moment after the cue, off a moment after it ends (a short pause between two lines keeps it).
+  const want = listening && !still && !playing && !smile;
+  const [heard, setHeard] = useState(false);
+  useEffect(() => {
+    if (want === heard) return;
+    const id = setTimeout(() => setHeard(want), want ? own.on : own.off);
+    return () => clearTimeout(id);
+  }, [want, heard, own]);
 
   const now = live ? shape : 'X'; // a stale shape from the last line never shows once the sound stops
   const mouth: FaceLayerName | null = smile ? 'smile' : now === 'X' ? null : (now as FaceLayerName);
-  return { mouth, closed, breathe };
+  // Their own line or the smile ends the listening at once (never a listening mouth under a talking one).
+  const listen = heard && want && mouth === null;
+  return { mouth, closed, breathe, listen };
 }
 
 /** The layers over the face, `sz` = the side of the picture's top square (the base picture itself, or the table pose's
@@ -109,6 +127,16 @@ export function PoseLayers({ pose, mouth, closed, w, h }: { pose: (typeof TABLE_
   const layer = (l: { src: number; x: number; y: number; w: number; h: number }, on: boolean) => <Image source={l.src} contentFit="fill" accessible={false}
     style={{ position: 'absolute', left: l.x * w, top: l.y * h, width: l.w * w, height: l.h * h, opacity: on ? 1 : 0 }} />;
   return <>{layer(pose.talk, mouth)}{pose.blink ? layer(pose.blink, closed) : null}</>;
+}
+
+/** The listening face over a table pose (TABLE_ART `listen` + `listenEyes`, fractions of the pose): brows and mouth
+ *  while `on`; the listening eyes while `on` and the eyes are open (a blink draws the pose's own closed eyes instead).
+ *  Both always mounted (opacity 0), so neither waits to load and neither moves the face. Drawn under the mouth / eye layers. */
+export function ListenLayers({ pose, on, closed, w, h }: { pose: { listen?: ArtLayer; listenEyes?: ArtLayer } | undefined; on: boolean; closed: boolean; w: number; h: number }) {
+  if (!pose?.listen || !pose.listenEyes) return null;
+  const layer = (l: ArtLayer, show: boolean) => <Image source={l.src} contentFit="fill" accessible={false}
+    style={{ position: 'absolute', left: l.x * w, top: l.y * h, width: l.w * w, height: l.h * h, opacity: show ? 1 : 0 }} />;
+  return <>{layer(pose.listen, on)}{layer(pose.listenEyes, on && !closed)}</>;
 }
 
 /** `video` (S1 video call, owner's S1 task 17 Dec 2026): the same live face, full width, with the call's marks — a
@@ -154,7 +182,7 @@ const FACE_TABLE_TOP = 30, FACE_TABLE_MIN = 18, FACE_TOP = 6;
  *  café's waiter: the table pose, its one open-mouth layer, shown while the recording's timeline is not closed — the
  *  timeline comes from the real recording in the pose's own voice, GIVE_ART_VOICE / scripts/lib/lipsync-scene.json —
  *  and its closed-eyes layer; no smile layer). */
-export function TableFace({ who, text, playing, smile, place, keyboard }: { who: 'G' | 'B' | StrangerArt; text: string; playing: boolean; smile?: boolean; place: number; keyboard?: boolean }) {
+export function TableFace({ who, text, playing, smile, place, keyboard, listening }: { who: 'G' | 'B' | StrangerArt; text: string; playing: boolean; smile?: boolean; place: number; keyboard?: boolean; /** the learner is recording */ listening?: boolean }) {
   const stranger = who !== 'G' && who !== 'B';
   const pose = TABLE_ART[who === 'G' ? 'ilora' : who === 'B' ? 'lamir' : who];
   const art = useArtFit();
@@ -171,11 +199,12 @@ export function TableFace({ who, text, playing, smile, place, keyboard }: { who:
   const top = Math.max(FACE_TABLE_MIN, Math.round(FACE_TABLE_TOP * h / SCENE_FACE_H));
   // The pose's bottom rows are the fingertips: they rest on the table's edge (1 pt under it), all fingers seen.
   const ph = h - top - FACE_TOP + 1, pw = Math.round(ph * TABLE_RATIO);
-  const { mouth, closed, breathe } = useFace(stranger ? GIVE_ART_VOICE[who] : ROLE[who], text, playing, stranger ? false : smile, ph);
+  const { mouth, closed, breathe, listen } = useFace(stranger ? GIVE_ART_VOICE[who] : ROLE[who], text, playing, stranger ? false : smile, ph, 0, listening);
   return <View onLayout={onLayout} style={[s.scene, { height: h }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
     <Image source={place} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
     <Animated.View style={[{ position: 'absolute', width: pw, height: ph, top: FACE_TOP, left: Math.round((w - pw) / 2) }, breathe]}>
       <Image source={pose.src} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />
+      <ListenLayers pose={pose} on={listen} closed={closed} w={pw} h={ph} />
       {stranger
         ? <PoseLayers pose={pose} mouth={Boolean(mouth)} closed={closed} w={pw} h={ph} />
         : <FaceLayers face={TALKING_FACES[who]} mouth={mouth} closed={closed} sz={pw} />}
@@ -187,11 +216,12 @@ export function TableFace({ who, text, playing, smile, place, keyboard }: { who:
 /** V2 S3 “Mini dialoq” (approved mockup v3/S3.html .pfw/.pfi): the pictured stranger standing in the scene's left window,
  *  waist up — the table pose drawn `height` tall (the table edge and hands fall below the scene), with its one open-mouth
  *  layer while its own recording's timeline is not closed, its blinks and the same breathing as every talking face. */
-export function StrangerPose({ art, text, playing, height, left, top }: { art: StrangerArt; text: string; playing: boolean; height: number; left: number; top: number }) {
+export function StrangerPose({ art, text, playing, height, left, top, listening }: { art: StrangerArt; text: string; playing: boolean; height: number; left: number; top: number; /** the learner is recording */ listening?: boolean }) {
   const pose = TABLE_ART[art], width = Math.round(height * TABLE_RATIO);
-  const { mouth, closed, breathe } = useFace(GIVE_ART_VOICE[art], text, playing, false, height);
+  const { mouth, closed, breathe, listen } = useFace(GIVE_ART_VOICE[art], text, playing, false, height, 0, listening);
   return <Animated.View pointerEvents="none" style={[{ position: 'absolute', width, height, top, left: Math.round(left - width / 2) }, breathe]}>
     <Image source={pose.src} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />
+    <ListenLayers pose={pose} on={listen} closed={closed} w={width} h={height} />
     <PoseLayers pose={pose} mouth={Boolean(mouth)} closed={closed} w={width} h={height} />
   </Animated.View>;
 }

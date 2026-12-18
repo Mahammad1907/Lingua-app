@@ -51,7 +51,7 @@ import { ResultPanel } from '../LessonSheets';
 import { ArtReport, useArtFit } from '../fit';
 import { Capsule, MainButton, SpeedPill } from '../parts';
 import { SoundButton } from '../TaskScreens';
-import { FaceLayers, KEYBOARD_FACE_H, SCENE_FACE_H, useFace } from '../TalkingFace';
+import { FaceLayers, KEYBOARD_FACE_H, ListenLayers, SCENE_FACE_H, useFace } from '../TalkingFace';
 import { HANDS_X, TableFront, tableUnder } from './TableScene';
 import { PRACTICE_NOTE } from './practice';
 import Icon from '../Icons';
@@ -300,9 +300,11 @@ function PoseLayerImage({ l, on, w, h, onLoad }: { l: PoseLayer; on: boolean; w:
  *  the phone) the talking portrait at the same scale — the raised table edge hides its cut. A pose with its own layers
  *  (Tessa): the open mouth while her own recording's timeline is not closed, the closed eyes while she blinks — two
  *  separate layers inside the same breathing picture (as TalkingFace's PoseLayers); no smile layer, so no smile. */
-function PartnerFigure({ who, pose, ready, box, text, playing, smile }: { who: Partner; pose: ArtSrc | undefined; ready: boolean; box: AskStage['fig']; text: string; playing: boolean; smile: boolean }) {
+function PartnerFigure({ who, pose, ready, box, text, playing, smile, listening }: { who: Partner; pose: ArtSrc | undefined; ready: boolean; box: AskStage['fig']; text: string; playing: boolean; smile: boolean; listening: boolean }) {
   const own = pose ? layersOf(who) : undefined;
-  const { mouth, closed, breathe } = useFace(ROLE[who], text, playing, own ? false : smile, box.h);
+  const { mouth, closed, breathe, listen } = useFace(ROLE[who], text, playing, own ? false : smile, box.h, 0, listening);
+  // İlora's and Lamir's table pose (in the app) has the listening face (TABLE_ART); Tessa's downloaded pose has none yet.
+  const listenPose = pose && !remoteOf(pose) ? (who === 'G' ? TABLE_ART.ilora : who === 'B' ? TABLE_ART.lamir : undefined) : undefined;
   // A downloaded pose is shown only when it is on the phone AND its picture and both layers are drawn: one step, never
   // the body first and the face's layers after it.
   const remote = Boolean(pose && remoteOf(pose));
@@ -322,6 +324,7 @@ function PartnerFigure({ who, pose, ready, box, text, playing, smile }: { who: P
   return <Animated.View style={[{ position: 'absolute', width: box.w, height: box.h, top: box.top, left: box.left, opacity: shown ? 1 : 0 }, breathe]}>
     {pose && remote ? (ready ? <RemoteImage id={remoteOf(pose)} style={StyleSheet.absoluteFill} contentFit="fill" onLoad={seen(1)} /> : null)
       : <Image source={(pose as number | undefined) ?? TALKING_FACES[who].base} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />}
+    <ListenLayers pose={listenPose} on={listen} closed={closed} w={box.w} h={box.h} />
     {own ? (ready ? <><PoseLayerImage l={own.talk} on={Boolean(mouth)} w={box.w} h={box.h} onLoad={seen(2)} /><PoseLayerImage l={own.blink} on={closed} w={box.w} h={box.h} onLoad={seen(4)} /></> : null)
       : <FaceLayers face={TALKING_FACES[who]} mouth={mouth} closed={closed} sz={box.w} />}
   </Animated.View>;
@@ -350,7 +353,7 @@ export function S2DoLine({ t, text, style }: { t: S2Controller | null; text: str
 
 /** The scene: the place, the partner (zoomed a little while they speak), the table with the cup and the thing to add,
  *  the partner's bubble in its own column (words closed until the end, or opened when their audio failed). */
-export function S2Stage({ t, playing, rate, onRate, keyboard }: { t: S2Controller; playing: boolean; rate: number; onRate: () => void; keyboard: boolean }) {
+export function S2Stage({ t, playing, recording, rate, onRate, keyboard }: { t: S2Controller; playing: boolean; /** the learner is recording the question */ recording: boolean; rate: number; onRate: () => void; keyboard: boolean }) {
   const { st, aux, act, task } = t;
   const art = useArtFit();
   const report = useContext(ArtReport); const rid = useId();
@@ -445,7 +448,7 @@ export function S2Stage({ t, playing, rate, onRate, keyboard }: { t: S2Controlle
   return <View testID="s2-scene" style={[s.scene, { height: h }]} onLayout={e => { setW(e.nativeEvent.layout.width); if (!keyboard) report?.(rid, e.nativeEvent.layout.height / Math.max(art, 0.01)); }}>
     <Image source={act.tray.drink === 'coffee' ? TABLE_PLACE.cafe : TABLE_PLACE.course} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
     {w > 0 ? <Animated.View style={[StyleSheet.absoluteFill, { transformOrigin: [L.fig.left + L.fig.w / 2, L.fig.top + L.fig.originY, 0] }, zoomStyle]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <PartnerFigure who={task.replyBy} pose={pose} ready={ready || standIn} box={L.fig} text={lineText} playing={playing && speaking} smile={smile} />
+      <PartnerFigure who={task.replyBy} pose={pose} ready={ready || standIn} box={L.fig} text={lineText} playing={playing && speaking} smile={smile} listening={recording && st.phase === 'ask'} />
     </Animated.View> : null}
     {/* The owner's table edge dips towards the sides (TABLE_FRONT.dip): the edge passes through the lower hand's fingertips,
         never under them (review 18 Dec: the right hand hung over the wood) — as S1 and S3. */}

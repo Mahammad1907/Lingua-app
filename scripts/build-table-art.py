@@ -241,12 +241,45 @@ def eye_layer(a, b, thr=24, same=6):
     return out
 
 
+# The listening face (owner's pictures, 18 Dec 2026, docs/ekran-v2/vizual/chatgpt/yeni/p2_<who>_table_listen.png): the
+# same canvas with only the brows, the eyes and the mouth changed. Kept as two layers of only the strongly changed pixels
+# (> 24 on a channel), 2 px round them, feathered over 2 px more — outside them the pose's own skin shows through, so
+# nothing shifts: `listen` (the brows and the mouth) and `listenEyes` (the open listening eyes, the band between the two
+# widest unchanged row gaps). While the person blinks, the listening eyes give way to the closed-eye layer (made for the
+# pose's own eyes) and the brows and mouth stay — never two eye drawings at once. Anything changed outside LISTEN_BOX
+# (the face, measured 18 Dec: all six inside x 362–696, y 276–561) stops the build — a head or body that moved would jump.
+# Pillow only (CI has no numpy); build-ask-art.py makes Tessa's the same way.
+LISTEN_BOX = (340, 250, 720, 600)
+
+
+def listen_layers(a, b):
+    """(`listen` brows + mouth, `listenEyes`) over the pose `a`, from the listening picture `b` (full canvas, RGBA)."""
+    d = ImageChops.difference(a, b).split(); m = d[0]
+    for c in d[1:]: m = ImageChops.lighter(m, c)
+    core = m.point(lambda v: 255 if v > 24 else 0)
+    got = core.getbbox()
+    if not got or not (got[0] >= LISTEN_BOX[0] and got[1] >= LISTEN_BOX[1] and got[2] <= LISTEN_BOX[2] and got[3] <= LISTEN_BOX[3]):
+        sys.exit(f'build-table-art: the listen picture differs at {got}, not only in the face {LISTEN_BOX}')
+    rows = [y for y in range(got[1], got[3]) if core.crop((0, y, core.size[0], y + 1)).getbbox()]
+    gaps = sorted(((rows[i + 1] - rows[i], rows[i], rows[i + 1]) for i in range(len(rows) - 1)), reverse=True)[:2]
+    if len(gaps) < 2 or gaps[1][0] < 10: sys.exit(f'build-table-art: no brow / eye / mouth bands in the listen picture ({gaps})')
+    (_, g0a, g0b), (_, g1a, g1b) = sorted(gaps, key=lambda g: g[1])
+    cut0, cut1 = (g0a + g0b) // 2, (g1a + g1b) // 2        # brows | eyes | mouth
+    band = Image.new('L', core.size, 0); band.paste(255, (0, cut0, core.size[0], cut1))
+    out = []
+    for part in (ImageChops.subtract(core, band), ImageChops.multiply(core, band)):
+        hard = part.filter(ImageFilter.MaxFilter(5))
+        soft = ImageChops.lighter(hard, hard.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.2)))
+        lay = b.copy(); lay.putalpha(ImageChops.multiply(soft, a.getchannel('A'))); out.append(lay)
+    return out
+
+
 def diff_box(a, b):
     return ImageChops.difference(a, b).convert('L').point(lambda v: 255 if v > 24 else 0).getbbox()
 
 
 def build():
-    files, art, blink = {}, {}, {}
+    files, art, blink, listen = {}, {}, {}, {}
     for who in WHO:
         h_ = H_OF.get(who, H)
         k = h_ / CANVAS[1]
@@ -274,7 +307,17 @@ def build():
             ex0, ey0, ex1, ey1 = eyes.getchannel('A').getbbox()
             files[f'{OUT}/table_{who}_blink.webp'] = webp(eyes.crop((ex0, ey0, ex1, ey1)), 90)
             blink[who] = (f'{OUT}/table_{who}_blink.webp', ex0 / W, ey0 / h_, (ex1 - ex0) / W, (ey1 - ey0) / h_)
-        else:
+        lp = os.path.join(NEW, f'p2_{who}_table_listen.png')
+        if os.path.exists(lp):
+            li = Image.open(lp).convert('RGBA')
+            if li.size != CANVAS: sys.exit(f'build-table-art: p2_{who}_table_listen is {li.size}')
+            listen[who] = []
+            for part, lay in zip(('listen', 'listen_eyes'), listen_layers(table, li)):
+                lay = lay.resize((W, h_), Image.LANCZOS)
+                lx0, ly0, lx1, ly1 = lay.getchannel('A').getbbox()
+                files[f'{OUT}/table_{who}_{part}.webp'] = webp(lay.crop((lx0, ly0, lx1, ly1)), 90)
+                listen[who].append((f'{OUT}/table_{who}_{part}.webp', lx0 / W, ly0 / h_, (lx1 - lx0) / W, (ly1 - ly0) / h_))
+        if who not in P1:
             # The talking face's base must be this picture's top square (measured, not assumed).
             base = Image.open(os.path.join(ROOT, f'assets/characters/talk/{who}/base.webp')).convert('RGB')
             top = Image.new('RGBA', CANVAS, (255, 255, 255, 255)); top.alpha_composite(table)
@@ -319,12 +362,14 @@ def build():
         '  *  height in pixels (for the sharpness rule, fit.ts PX_TARGET). */',
         f'export const TABLE_RATIO = {r(W0 / H)};',
         f'export const TABLE_PX = {H};',
-        '/** `blink`: the closed eyes (cafeman, bun, glasses — İlora and Lamir blink with their talking face’s layers). */',
-    'export const TABLE_ART: Record<GiveArt, { src: number; talk: ArtLayer; blink?: ArtLayer }> = {',
+        '/** `blink`: the closed eyes (cafeman, bun, glasses — İlora and Lamir blink with their talking face’s layers);',
+        ' *  `listen` (brows, mouth) + `listenEyes`: the listening face, shown while someone else speaks; while it blinks the',
+        ' *  closed eyes replace `listenEyes` (TalkingFace ListenLayers). */',
+    'export const TABLE_ART: Record<GiveArt, { src: number; talk: ArtLayer; blink?: ArtLayer; listen?: ArtLayer; listenEyes?: ArtLayer }> = {',
     ]
     lay = lambda l: f"{{ src: require('../../../{l[0]}'), x: {r(l[1])}, y: {r(l[2])}, w: {r(l[3])}, h: {r(l[4])} }}"
     for who in WHO:
-        eyes = f', blink: {lay(blink[who])}' if who in blink else ''
+        eyes = (f', blink: {lay(blink[who])}' if who in blink else '') + (f', listen: {lay(listen[who][0])}, listenEyes: {lay(listen[who][1])}' if who in listen else '')
         lines.append(f"  {who}: {{ src: require('../../../{OUT}/table_{who}.webp'), talk: {lay(art[who])}{eyes} }},")
     lines += ['};', 'export const TABLE_PLACE = {']
     for key, name in PLACES.items():
