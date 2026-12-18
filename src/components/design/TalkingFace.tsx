@@ -105,7 +105,7 @@ export function useFace(role: LipRole, text: string, playing: boolean, smile: bo
   const now = live ? shape : 'X'; // a stale shape from the last line never shows once the sound stops
   const mouth: FaceLayerName | null = smile ? 'smile' : now === 'X' ? null : (now as FaceLayerName);
   // Their own line or the smile ends the listening at once (never a listening mouth under a talking one).
-  const listen = heard && want && mouth === null;
+  const listen = heard && !playing && !smile && !still && mouth === null;
   return { mouth, closed, breathe, listen };
 }
 
