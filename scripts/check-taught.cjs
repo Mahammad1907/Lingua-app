@@ -79,11 +79,11 @@ function asks(t) {
 }
 
 const problems = [];
-// One pass over the lessons in order; `only` (a set of task ids) reports the problems of those tasks alone.
-function taughtPass(lessons, only) {
+// One pass over the lessons in order; its problems go to `sink`.
+function taughtPass(lessons, sink = problems) {
 const names = new Set();
 const known = new Set();
-const report = (id, msg) => { if (!only || only.has(id)) problems.push(msg); };
+const report = (id, msg) => sink.push(msg);
 for (const raw of lessons) {
   const lesson = L.resolveLesson(raw);
   // Names used in the lesson are not vocabulary.
@@ -118,13 +118,21 @@ for (const raw of lessons) {
 }
 taughtPass(designLessons);
 // Faza 1 (Opus review, 18 Dec 2026): the overrides that wait (SCREENS_WAITING) are read too, as they will be shown,
-// so an untaught word never reaches the release day unseen. Only their own problems count (the order rule below
-// judges the lessons as the app has them).
+// so an untaught word never reaches the release day unseen. Every problem that pass finds and the first did not counts
+// — in a waiting task, or in a later task a waiting override would leave untaught (Opus review). The order rule below
+// judges the lessons as the app has them.
 {
   const { rawDesignLessons } = require('../src/data/designLessons.ts');
   const { withScreens } = require('../src/data/screens/index.ts');
   const { SCREENS_ON, SCREENS_WAITING } = require('../src/config/screensPilot.ts');
-  if (SCREENS_WAITING.size) taughtPass(rawDesignLessons.map(raw => withScreens(raw, SCREENS_ON, new Set())), SCREENS_WAITING);
+  if (SCREENS_WAITING.size) {
+    const first = new Set(problems), after = [];
+    // The same steps as designLessons (designLessons.ts), with the waiting overrides let in.
+    const { withOrder } = require('../src/data/lessonOrder.ts'), { withExplains } = require('../src/data/explainCards.ts');
+    const { withKindTags } = require('../src/data/errorKindTags.ts'), { withPronunciation } = require('../src/data/pronunciation/index.ts');
+    taughtPass(rawDesignLessons.map(raw => withScreens(raw, SCREENS_ON, new Set())).map(l => withOrder(l)).map(withExplains).map(withKindTags).map(withPronunciation), after);
+    problems.push(...after.filter(m => !first.has(m)).map(m => `${m} (SCREENS_WAITING açılanda)`));
+  }
 }
 
 // Variety (user, 13 Nov 2026): no template. The same screen type never comes twice in a row
