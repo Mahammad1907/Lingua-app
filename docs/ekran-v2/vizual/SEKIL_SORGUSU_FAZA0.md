@@ -165,3 +165,23 @@ Now the SAME image again, identical in every pixel except the eyes: both eyes ge
 | 17 | `table_tessa_blink.png` (köhnəni əvəz edir) | 1024×1536, şəffaf |
 
 Qəbul: Claude danışan və qırpan şəklin fərqini ölçür (yalnız ağız / yalnız göz), və S2-də əllərin masada oturduğunu, ətəyin kəsilmədiyini ekran şəklində yoxlayır. Həcm dəyişmir (uzaqdan yüklənir, ≈ 45 KB).
+
+## Əlavə 3 (18 Dek): dinləmə pozası — mövcud material yararsızdır
+
+**Ölçülüb (512 px-də orta |fərq|, neytral ilə):** mövcud `sehne/p1_{cafeman,bun,glasses,curly}_listen.png` şəkillərində baş bütöv yenidən çəkilib (baş 13.8–23.6, bədən 2.95–7.69; müqayisə üçün talk/smile: baş 0.5–1.9, bədən 0). Qat kimi qoyulsa üz, saç və bədən sıçrayar — ona görə qoşulmayıb. İlora, Lamir, Tessa üçün dinləmə materialı ümumiyyətlə yoxdur. Müqayisə: `docs/ekran-v2/hesabat-18dek-3/ekranlar/dinleme_pozasi_neytral_listen_ferq.webp`.
+
+**Prompt (hər biri üçün istinad = cədvəldəki mənbə şəkil):**
+```
+Now the SAME image again, identical in every pixel except the face expression: a calm, attentive listening expression — eyes looking slightly toward the speaker, eyebrows a little raised, mouth closed in a soft neutral line. Head, hair, ears, outline, body and clothes must stay exactly the same, same canvas size and position, transparent background, no other change.
+```
+
+| # | Fayl adı (yükləmə: `docs/ekran-v2/vizual/chatgpt/yeni/`) | İstinad | Harada |
+|---|---|---|---|
+| 18 | `table_tessa_listen.png` | `yeni/table_tessa.png` (yeni, f8960b9) | S2 |
+| 19 | `p2_ilora_table_listen.png` | `sehne/p2_ilora_table.png` | S1, S2, L1 |
+| 20 | `p2_lamir_table_listen.png` | `sehne/p2_lamir_table.png` | S1, L1 |
+| 21 | `p2_cafeman_table_listen.png` | `sehne/p2_cafeman_table.png` | S1, S3 |
+| 22 | `p2_bun_table_listen.png` | `sehne/p2_bun_table.png` | L1, S3 |
+| 23 | `p2_glasses_table_listen.png` | `sehne/p2_glasses_table.png` | S1 |
+
+Qəbul: fərq yalnız üz sahəsində olmalıdır (göz, qaş, ağız). Həcm: hər qat ≈ 2–4 KB. Qeyd: yadların `p1_*_smile` şəkilləri qat kimi yararlıdır (bədən fərqi 0); L1 reaksiyasına qoşulması sahibin qərarıdır.

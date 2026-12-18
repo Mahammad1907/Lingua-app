@@ -86,6 +86,8 @@
 - Hamısı bu qovluqdadır: `scratchpad/shots/s2/` (360×640, 390×844, 430×932; ask/act/pour/poured/done).
 
 ## 9. Hazırlıq
+> **Yenilənib (18 Dek, `c61e0e79`):** S2 sonradan `SCREENS_WAITING`-dən çıxarılıb, aşağıdakı səbəblər aradan qalxıb (Tessa pozası, şəkər kubu, uzaqdan yükləmə). Bu bölmə tarixidir.
+
 `SCREENS_WAITING`-dən çıxarılmayıb. Səbəblər:
 - Tessanın son pozası gözlənilir;
 - masa kodla çəkilib (ortaq, sahibin qaydası);

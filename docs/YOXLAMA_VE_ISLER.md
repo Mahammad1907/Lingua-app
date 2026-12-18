@@ -629,6 +629,9 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ## 2. Açıq işlər (Claude edəcək)
 - [ ] S2 u6d2_c07 ekranı (`S2Act.tsx`) + DesignLesson qoşulması + tökmə/vermə animasiyası (~4–5 saat, şəkil qərarından sonra). Məlumat, mexanika, səs rolları və `S2.hazirla` yoxlaması hazırdır (18 Dek gecə).
 
+- [ ] **🆕 18 Dek — ortaq səhv panelinin sürüşməsi (sahib: ayrıca iş, indi başlanmır):** S1-də 360×640 / 375×667-də qırmızı panel (“UYĞUN CAVAB”, iki çip, məna sətri, iki düymə, “Yenidən cəhd”) y≈204–255-dən başlayır və öz içində 60–111 pt sürüşür; səhnə arxada ~100 pt qalır. Əvvəldən belə idi (geriləmə deyil). Panel bütün ekranlarda ortaqdır — məzmununa dair qərar lazımdır.
+- [x] **18 Dek — S1 nəticə paneli (sahib təsdiqlədi):** nanə “TƏLƏFFÜZÜ DİNLƏ” kartı S1-də qayıtmır; öyrənənin yaşıl balonunun yanında ▶ (qəbul edilmiş cümləni diktor oxuyur), toxunma sahəsi ≥44 pt (ortaq `SoundButton` hitSlop); alternativ düzgün cavabda nümunənin göstərilməsi məcburi deyil. S3 sütunu və R1 d4_c07 düzəlişi təsdiqləndi.
+
 ### Müvəqqəti həllər (sahib, 16 Dek 2026: “heç nə təxmini olmasın” — bunlar yekun dizayn deyil)
 - 🆕 18 Dek (Faza 0, yenilənib): **S2-də Tessa** sahibin masa pozası ilə (uzaqdan yüklənir, `28002499`/`dc675194`); şəkil barmaq uclarında kəsilib, əllər taxtanın kənarındadır. **Qalan:** sahibin şəklində ətək əllərin arasında düz kəsilib (mənbə sətir 634) — S2-də əllərin arasında ~7–8 pt yaşıl zolaq görünür. Əvəzi: yeni `table_tessa.png` + `_talk` + `_blink` (prompt: `docs/ekran-v2/vizual/SEKIL_SORGUSU_FAZA0.md` “Əlavə 2”, №15–17).
 - [ ] **🔴 18 Dek 2026 — müvəqqəti vizual qadağandır** (AGENTS 24, BIRTALK §5.7). 6 V2 ekranında kodla çəkilmiş və ya aşağı həllli bütün vizualların siyahısı, hazır HD şəkillər və çatışan şəkillər üçün ChatGPT promptları: `docs/ekran-v2/vizual/MUVEQQETI_VIZUALLAR_18DEK.md`. Hamısı əvəzlənməyincə ekran tamamlanmış sayılmır.
