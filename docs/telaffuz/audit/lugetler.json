@@ -1,0 +1,2002 @@
+{
+"a": {
+"cambridge_us": [
+"eɪ"
+],
+"oxford_name": [
+"ə",
+"eɪ",
+"ən",
+"æn"
+]
+},
+"again": {
+"cambridge_us": [
+"əˈɡen"
+],
+"oxford_name": [
+"əˈɡɛn"
+]
+},
+"all": {
+"cambridge_us": [
+"ɑːl"
+],
+"oxford_name": [
+"ɔl"
+]
+},
+"am": {
+"cambridge_us": [
+"æm"
+],
+"oxford_name": [
+"ˌeɪ ˈɛm"
+]
+},
+"american": {
+"cambridge_us": [
+"əˈmer.ɪ.kən"
+],
+"oxford_name": [
+"əˈmɛrɪkən"
+]
+},
+"an": {
+"cambridge_us": [
+"æn"
+],
+"oxford_name": [
+"ən",
+"æn"
+]
+},
+"and": {
+"cambridge_us": [
+"ænd"
+],
+"oxford_name": [
+"ən",
+"ənd",
+"n",
+"t"
+]
+},
+"anything": {
+"cambridge_us": [
+"ˈen.i.θɪŋ"
+],
+"oxford_name": [
+"ˈɛniˌθɪŋ"
+]
+},
+"apples": {
+"cambridge_us": [
+"ˈæp.əl"
+],
+"oxford_name": []
+},
+"are": {
+"cambridge_us": [
+"ɑːr"
+],
+"oxford_name": [
+"ər",
+"ɑr"
+]
+},
+"at": {
+"cambridge_us": [
+"æt"
+],
+"oxford_name": [
+"ət",
+"æt"
+]
+},
+"azerbaijan": {
+"cambridge_us": [
+"ˌɑː.zɚ.baɪˈdʒɑːn"
+],
+"oxford_name": [
+"ˌæzərbaɪˈdʒɑn",
+"ˌɑzərbaɪˈdʒɑn"
+]
+},
+"azerbaijani": {
+"cambridge_us": [
+"ˌɑː.zɚ.baɪˈdʒɑː.ni"
+],
+"oxford_name": [
+"ˌæzərbaɪˈdʒɑni",
+"ˌɑzərbaɪˈdʒɑni"
+]
+},
+"b": {
+"cambridge_us": [
+"biː"
+],
+"oxford_name": [
+"bi",
+"biz"
+]
+},
+"b-a-k-u": {
+"cambridge_us": [],
+"oxford_name": []
+},
+"bag": {
+"cambridge_us": [
+"bæɡ"
+],
+"oxford_name": [
+"bæɡ"
+]
+},
+"baku": {
+"cambridge_us": [
+"bɑːˈkuː"
+],
+"oxford_name": []
+},
+"bananas": {
+"cambridge_us": [
+"bəˈnæn.əz"
+],
+"oxford_name": [
+"bəˈnænəz"
+]
+},
+"bed": {
+"cambridge_us": [
+"bed"
+],
+"oxford_name": [
+"bɛd"
+]
+},
+"black": {
+"cambridge_us": [
+"blæk"
+],
+"oxford_name": [
+"blæk"
+]
+},
+"blue": {
+"cambridge_us": [
+"bluː"
+],
+"oxford_name": [
+"blu"
+]
+},
+"book": {
+"cambridge_us": [
+"bʊk"
+],
+"oxford_name": [
+"bʊk"
+]
+},
+"box": {
+"cambridge_us": [
+"bɑːks"
+],
+"oxford_name": [
+"bɑks"
+]
+},
+"bread": {
+"cambridge_us": [
+"bred"
+],
+"oxford_name": [
+"brɛd"
+]
+},
+"brother": {
+"cambridge_us": [
+"ˈbrʌð.ɚ"
+],
+"oxford_name": [
+"ˈbrʌðər"
+]
+},
+"brown": {
+"cambridge_us": [
+"braʊn"
+],
+"oxford_name": [
+"braʊn"
+]
+},
+"but": {
+"cambridge_us": [
+"bʌt"
+],
+"oxford_name": [
+"bət",
+"bʌt"
+]
+},
+"bye": {
+"cambridge_us": [
+"baɪ"
+],
+"oxford_name": [
+"baɪ"
+]
+},
+"c": {
+"cambridge_us": [
+"siː"
+],
+"oxford_name": [
+"si"
+]
+},
+"cafe": {
+"cambridge_us": [
+"kæfˈeɪ"
+],
+"oxford_name": [
+"kæˈfeɪ"
+]
+},
+"cake": {
+"cambridge_us": [
+"keɪk"
+],
+"oxford_name": [
+"keɪk"
+]
+},
+"can": {
+"cambridge_us": [
+"kæn"
+],
+"oxford_name": [
+"kən",
+"kæn"
+]
+},
+"chair": {
+"cambridge_us": [
+"tʃer"
+],
+"oxford_name": [
+"tʃɛr"
+]
+},
+"charger": {
+"cambridge_us": [
+"ˈtʃɑːr.dʒɚ"
+],
+"oxford_name": [
+"ˈtʃɑrdʒər"
+]
+},
+"cheese": {
+"cambridge_us": [
+"tʃiːz"
+],
+"oxford_name": [
+"tʃiz"
+]
+},
+"chocolate": {
+"cambridge_us": [
+"ˈtʃɑːk.lət"
+],
+"oxford_name": [
+"ˈtʃɑklət",
+"ˈtʃɔklət"
+]
+},
+"city": {
+"cambridge_us": [
+"ˈsɪt̬.i"
+],
+"oxford_name": [
+"ˈsɪt̮i"
+]
+},
+"coffee": {
+"cambridge_us": [
+"ˈkɑː.fi"
+],
+"oxford_name": [
+"ˈkɔfi",
+"ˈkɑfi"
+]
+},
+"color": {
+"cambridge_us": [
+"ˈkʌl.ɚ"
+],
+"oxford_name": [
+"ˈkʌlər"
+]
+},
+"country": {
+"cambridge_us": [
+"ˈkʌn.tri"
+],
+"oxford_name": [
+"ˈkʌntri"
+]
+},
+"cup": {
+"cambridge_us": [
+"kʌp"
+],
+"oxford_name": [
+"kʌp"
+]
+},
+"d": {
+"cambridge_us": [
+"diː"
+],
+"oxford_name": [
+"di",
+"diz"
+]
+},
+"daughter": {
+"cambridge_us": [
+"ˈdɑː.t̬ɚ"
+],
+"oxford_name": [
+"ˈdɔt̮ər"
+]
+},
+"delicious": {
+"cambridge_us": [
+"dɪˈlɪʃ.əs"
+],
+"oxford_name": [
+"dɪˈlɪʃəs"
+]
+},
+"do": {
+"cambridge_us": [
+"də"
+],
+"oxford_name": [
+"du"
+]
+},
+"doctor": {
+"cambridge_us": [
+"ˈdɑːk.tɚ"
+],
+"oxford_name": [
+"ˈdɑktər"
+]
+},
+"don't": {
+"cambridge_us": [
+"doʊnt"
+],
+"oxford_name": [
+"doʊnt"
+]
+},
+"dot": {
+"cambridge_us": [
+"dɑːt"
+],
+"oxford_name": [
+"dɑt"
+]
+},
+"double": {
+"cambridge_us": [
+"ˈdʌb.əl"
+],
+"oxford_name": [
+"ˈdʌbl"
+]
+},
+"drink": {
+"cambridge_us": [
+"drɪŋk"
+],
+"oxford_name": [
+"drɪŋk"
+]
+},
+"e": {
+"cambridge_us": [
+"iː"
+],
+"oxford_name": [
+"i",
+"iz"
+]
+},
+"eggs": {
+"cambridge_us": [
+"eɡ"
+],
+"oxford_name": []
+},
+"eight": {
+"cambridge_us": [
+"eɪt"
+],
+"oxford_name": [
+"eɪt"
+]
+},
+"eighteen": {
+"cambridge_us": [
+"ˌeɪˈtiːn"
+],
+"oxford_name": []
+},
+"eleven": {
+"cambridge_us": [
+"əˈlev.ən"
+],
+"oxford_name": [
+"ɪˈlɛvn",
+"ɪˈlɛvənθ"
+]
+},
+"else": {
+"cambridge_us": [
+"els"
+],
+"oxford_name": [
+"ɛls"
+]
+},
+"email": {
+"cambridge_us": [
+"ˈiː.meɪl"
+],
+"oxford_name": []
+},
+"engineer": {
+"cambridge_us": [
+"ˌen.dʒɪˈnɪr"
+],
+"oxford_name": [
+"ˌɛndʒəˈnɪr"
+]
+},
+"england": {
+"cambridge_us": [
+"ˈɪŋ.ɡlənd"
+],
+"oxford_name": [
+"ˈɪŋɡlənd"
+]
+},
+"english": {
+"cambridge_us": [
+"ˈɪŋ.ɡlɪʃ"
+],
+"oxford_name": [
+"ˈɪŋɡlɪʃ"
+]
+},
+"excuse": {
+"cambridge_us": [
+"ɪkˈskjuːz"
+],
+"oxford_name": [
+"ɪkˈskyus"
+]
+},
+"f": {
+"cambridge_us": [
+"ef"
+],
+"oxford_name": [
+"ɛf"
+]
+},
+"family": {
+"cambridge_us": [
+"ˈfæm.əl.i"
+],
+"oxford_name": [
+"ˈfæmli",
+"ˈfæməli"
+]
+},
+"father": {
+"cambridge_us": [
+"ˈfɑː.ðɚ"
+],
+"oxford_name": [
+"ˈfɑðər"
+]
+},
+"favorite": {
+"cambridge_us": [
+"ˈfeɪ.vər.ət"
+],
+"oxford_name": [
+"ˈfeɪvrət",
+"ˈfeɪvərət"
+]
+},
+"fifteen": {
+"cambridge_us": [
+"ˌfɪfˈtiːn"
+],
+"oxford_name": [
+"ˌfɪfˈtin",
+"ˌfɪfˈtinθ"
+]
+},
+"fifty": {
+"cambridge_us": [
+"ˈfɪf.ti"
+],
+"oxford_name": [
+"ˈfɪfti",
+"ˈfɪftiəθ"
+]
+},
+"fine": {
+"cambridge_us": [
+"faɪn"
+],
+"oxford_name": [
+"faɪn"
+]
+},
+"first": {
+"cambridge_us": [
+"ˈfɝːst"
+],
+"oxford_name": [
+"fərst"
+]
+},
+"five": {
+"cambridge_us": [
+"faɪv"
+],
+"oxford_name": [
+"faɪv"
+]
+},
+"food": {
+"cambridge_us": [
+"fuːd"
+],
+"oxford_name": [
+"fud"
+]
+},
+"forty": {
+"cambridge_us": [
+"ˈfɔːr.t̬i"
+],
+"oxford_name": [
+"ˈfɔrt̮i",
+"ˈfɔrt̮iəθ"
+]
+},
+"four": {
+"cambridge_us": [
+"fɔːr"
+],
+"oxford_name": [
+"fɔr"
+]
+},
+"fourteen": {
+"cambridge_us": [
+"ˌfɔːrˈtiːn"
+],
+"oxford_name": [
+"ˌfɔrˈtin",
+"ˌfɔrˈtinθ"
+]
+},
+"france": {
+"cambridge_us": [
+"fræns"
+],
+"oxford_name": [
+"fræns"
+]
+},
+"french": {
+"cambridge_us": [
+"frentʃ"
+],
+"oxford_name": [
+"frɛntʃ"
+]
+},
+"friend": {
+"cambridge_us": [
+"frend"
+],
+"oxford_name": [
+"frɛnd"
+]
+},
+"from": {
+"cambridge_us": [
+"frʌm"
+],
+"oxford_name": [
+"frəm",
+"frʌm",
+"frɑm"
+]
+},
+"full": {
+"cambridge_us": [
+"fʊl"
+],
+"oxford_name": [
+"fʊl"
+]
+},
+"g": {
+"cambridge_us": [
+"dʒiː"
+],
+"oxford_name": [
+"dʒi",
+"dʒiz"
+]
+},
+"georgia": {
+"cambridge_us": [
+"ˈdʒɔːr.dʒə"
+],
+"oxford_name": [
+"ˈdʒɔrdʒə"
+]
+},
+"georgian": {
+"cambridge_us": [
+"ˈdʒɔːr.dʒən"
+],
+"oxford_name": [
+"ˈdʒɔrdʒən"
+]
+},
+"german": {
+"cambridge_us": [
+"ˈdʒɝː.mən"
+],
+"oxford_name": [
+"ˈdʒərmən"
+]
+},
+"germany": {
+"cambridge_us": [
+"ˈdʒɝː.mə.ni"
+],
+"oxford_name": [
+"ˈdʒərməni"
+]
+},
+"glasses": {
+"cambridge_us": [
+"ˈɡlæs·əz"
+],
+"oxford_name": []
+},
+"go": {
+"cambridge_us": [
+"ɡoʊ"
+],
+"oxford_name": [
+"ɡoʊ"
+]
+},
+"goodbye": {
+"cambridge_us": [
+"ɡʊdˈbaɪ"
+],
+"oxford_name": [
+"ˌɡʊdˈbaɪ",
+"ɡəˈbaɪ"
+]
+},
+"grandfather": {
+"cambridge_us": [
+"ˈɡræn.fɑː.ðɚ"
+],
+"oxford_name": [
+"ˈɡrænˌfɑðər"
+]
+},
+"grandmother": {
+"cambridge_us": [
+"ˈɡræn.mʌð.ɚ"
+],
+"oxford_name": [
+"ˈɡrænˌmʌðər"
+]
+},
+"great": {
+"cambridge_us": [
+"ɡreɪt"
+],
+"oxford_name": [
+"ɡreɪt"
+]
+},
+"green": {
+"cambridge_us": [
+"ɡriːn"
+],
+"oxford_name": [
+"ɡrin"
+]
+},
+"guliyev": {
+"cambridge_us": [],
+"oxford_name": []
+},
+"h": {
+"cambridge_us": [
+"eɪtʃ"
+],
+"oxford_name": [
+"eɪtʃ",
+"ˈeɪtʃəz"
+]
+},
+"hasanova": {
+"cambridge_us": [],
+"oxford_name": []
+},
+"have": {
+"cambridge_us": [
+"hæv"
+],
+"oxford_name": [
+"həv",
+"əv",
+"v",
+"hæv"
+]
+},
+"he": {
+"cambridge_us": [
+"hiː"
+],
+"oxford_name": [
+"hi",
+"i"
+]
+},
+"he's": {
+"cambridge_us": [
+"hiːz"
+],
+"oxford_name": [
+"hiz",
+"iz"
+]
+},
+"hello": {
+"cambridge_us": [
+"heˈloʊ"
+],
+"oxford_name": [
+"həˈloʊ",
+"hɛˈloʊ",
+"ˈhɛloʊ"
+]
+},
+"her": {
+"cambridge_us": [
+"hɝː"
+],
+"oxford_name": [
+"hər",
+"ər"
+]
+},
+"here": {
+"cambridge_us": [
+"hɪr"
+],
+"oxford_name": [
+"hɪr"
+]
+},
+"hi": {
+"cambridge_us": [
+"haɪ"
+],
+"oxford_name": [
+"haɪ"
+]
+},
+"his": {
+"cambridge_us": [
+"hɪz"
+],
+"oxford_name": [
+"hɪz",
+"ɪz"
+]
+},
+"home": {
+"cambridge_us": [
+"hoʊm"
+],
+"oxford_name": [
+"hoʊm"
+]
+},
+"how": {
+"cambridge_us": [
+"haʊ"
+],
+"oxford_name": [
+"haʊ"
+]
+},
+"hungry": {
+"cambridge_us": [
+"ˈhʌŋ.ɡri"
+],
+"oxford_name": [
+"ˈhʌŋɡri",
+"ˈhʌŋɡrəli"
+]
+},
+"husband": {
+"cambridge_us": [
+"ˈhʌz.bənd"
+],
+"oxford_name": [
+"ˈhʌzbənd"
+]
+},
+"i": {
+"cambridge_us": [
+"aɪ"
+],
+"oxford_name": [
+"aɪ"
+]
+},
+"i'm": {
+"cambridge_us": [
+"aɪm"
+],
+"oxford_name": [
+"aɪm"
+]
+},
+"in": {
+"cambridge_us": [
+"ɪn"
+],
+"oxford_name": []
+},
+"iran": {
+"cambridge_us": [
+"ɪˈræn"
+],
+"oxford_name": [
+"ɪˈrɑn",
+"ɪˈræn"
+]
+},
+"is": {
+"cambridge_us": [
+"ɪz"
+],
+"oxford_name": [
+"ɪz"
+]
+},
+"isn't": {
+"cambridge_us": [
+"ˈɪz.ənt"
+],
+"oxford_name": [
+"ˈɪznt"
+]
+},
+"istanbul": {
+"cambridge_us": [
+"ˌɪs.tænˈbʊl"
+],
+"oxford_name": []
+},
+"it": {
+"cambridge_us": [
+"ɪt"
+],
+"oxford_name": [
+"ɪt"
+]
+},
+"it's": {
+"cambridge_us": [
+"ɪts"
+],
+"oxford_name": [
+"ɪts"
+]
+},
+"j": {
+"cambridge_us": [
+"dʒeɪ"
+],
+"oxford_name": [
+"dʒeɪ",
+"dʒeɪz"
+]
+},
+"jacket": {
+"cambridge_us": [
+"ˈdʒæk.ɪt"
+],
+"oxford_name": [
+"ˈdʒækət"
+]
+},
+"job": {
+"cambridge_us": [
+"dʒɑːb"
+],
+"oxford_name": [
+"dʒɑb"
+]
+},
+"juice": {
+"cambridge_us": [
+"dʒuːs"
+],
+"oxford_name": [
+"dʒus"
+]
+},
+"k": {
+"cambridge_us": [
+"keɪ"
+],
+"oxford_name": [
+"keɪ",
+"keɪz"
+]
+},
+"key": {
+"cambridge_us": [
+"kiː"
+],
+"oxford_name": [
+"ki"
+]
+},
+"keys": {
+"cambridge_us": [
+"kiː"
+],
+"oxford_name": []
+},
+"l": {
+"cambridge_us": [
+"el"
+],
+"oxford_name": [
+"ɛl",
+"ɛlz"
+]
+},
+"language": {
+"cambridge_us": [
+"ˈlæŋ.ɡwɪdʒ"
+],
+"oxford_name": [
+"ˈlæŋɡwɪdʒ"
+]
+},
+"laptop": {
+"cambridge_us": [
+"ˈlæp.tɑːp"
+],
+"oxford_name": [
+"ˈlæptɑp"
+]
+},
+"last": {
+"cambridge_us": [
+"læst"
+],
+"oxford_name": [
+"læst"
+]
+},
+"lemons": {
+"cambridge_us": [
+"ˈlem.ən"
+],
+"oxford_name": []
+},
+"like": {
+"cambridge_us": [
+"laɪk"
+],
+"oxford_name": [
+"laɪk"
+]
+},
+"little": {
+"cambridge_us": [
+"ˈlɪt̬.əl"
+],
+"oxford_name": [
+"ˈlɪt̮l"
+]
+},
+"live": {
+"cambridge_us": [
+"lɪv"
+],
+"oxford_name": [
+"lɪv"
+]
+},
+"m": {
+"cambridge_us": [
+"em"
+],
+"oxford_name": [
+"ɛm",
+"ɛmz"
+]
+},
+"me": {
+"cambridge_us": [
+"miː"
+],
+"oxford_name": [
+"mi"
+]
+},
+"meet": {
+"cambridge_us": [
+"miːt"
+],
+"oxford_name": [
+"mit"
+]
+},
+"milk": {
+"cambridge_us": [
+"mɪlk"
+],
+"oxford_name": [
+"mɪlk"
+]
+},
+"more": {
+"cambridge_us": [
+"mɔːr"
+],
+"oxford_name": [
+"mɔr"
+]
+},
+"mother": {
+"cambridge_us": [
+"ˈmʌð.ɚ"
+],
+"oxford_name": [
+"ˈmʌðər"
+]
+},
+"mr": {
+"cambridge_us": [
+"ˈmɪs.tɚ"
+],
+"oxford_name": []
+},
+"ms": {
+"cambridge_us": [],
+"oxford_name": [
+"ˌɛm ˈɛs"
+]
+},
+"my": {
+"cambridge_us": [
+"maɪ"
+],
+"oxford_name": [
+"maɪ"
+]
+},
+"n": {
+"cambridge_us": [
+"en"
+],
+"oxford_name": []
+},
+"name": {
+"cambridge_us": [
+"neɪm"
+],
+"oxford_name": [
+"neɪm"
+]
+},
+"nationality": {
+"cambridge_us": [
+"ˌnæʃ.ənˈæl.ə.t̬i"
+],
+"oxford_name": [
+"ˌnæʃəˈnælət̮i"
+]
+},
+"nice": {
+"cambridge_us": [
+"naɪs"
+],
+"oxford_name": [
+"naɪs"
+]
+},
+"nine": {
+"cambridge_us": [
+"naɪn"
+],
+"oxford_name": [
+"naɪn"
+]
+},
+"nineteen": {
+"cambridge_us": [
+"ˌnaɪnˈtiːn"
+],
+"oxford_name": [
+"ˌnaɪnˈtin",
+"ˌnaɪnˈtinθ"
+]
+},
+"no": {
+"cambridge_us": [
+"noʊ"
+],
+"oxford_name": [
+"noʊ"
+]
+},
+"not": {
+"cambridge_us": [
+"nɑːt"
+],
+"oxford_name": [
+"nɑt"
+]
+},
+"notebook": {
+"cambridge_us": [
+"ˈnoʊt.bʊk"
+],
+"oxford_name": [
+"ˈnoʊtbʊk"
+]
+},
+"number": {
+"cambridge_us": [
+"ˈnʌm.bɚ"
+],
+"oxford_name": [
+"ˈnʌmbər"
+]
+},
+"o": {
+"cambridge_us": [
+"oʊ"
+],
+"oxford_name": [
+"oʊ",
+"oʊz"
+]
+},
+"oh": {
+"cambridge_us": [
+"oʊ"
+],
+"oxford_name": [
+"oʊ"
+]
+},
+"ok": {
+"cambridge_us": [
+"ˌoʊˈkeɪ"
+],
+"oxford_name": [
+"ˌoʊˈkeɪ"
+]
+},
+"old": {
+"cambridge_us": [
+"oʊld"
+],
+"oxford_name": [
+"oʊld"
+]
+},
+"on": {
+"cambridge_us": [
+"ɑːn"
+],
+"oxford_name": [
+"ɑn",
+"ɔn"
+]
+},
+"one": {
+"cambridge_us": [
+"wʌn"
+],
+"oxford_name": [
+"wʌn"
+]
+},
+"or": {
+"cambridge_us": [
+"ɔːr"
+],
+"oxford_name": [
+"ər",
+"ɔr"
+]
+},
+"orange": {
+"cambridge_us": [
+"ˈɔːr.ɪndʒ"
+],
+"oxford_name": [
+"ˈɔrɪndʒ",
+"ˈɑrɪndʒ"
+]
+},
+"p": {
+"cambridge_us": [
+"piː"
+],
+"oxford_name": [
+"pi",
+"piz"
+]
+},
+"parents": {
+"cambridge_us": [
+"ˈper.ənt"
+],
+"oxford_name": []
+},
+"pen": {
+"cambridge_us": [
+"pen"
+],
+"oxford_name": [
+"pɛn"
+]
+},
+"phone": {
+"cambridge_us": [
+"foʊn"
+],
+"oxford_name": [
+"foʊn"
+]
+},
+"pizza": {
+"cambridge_us": [
+"ˈpiːt.sə"
+],
+"oxford_name": [
+"ˈpitsə"
+]
+},
+"please": {
+"cambridge_us": [
+"pliːz"
+],
+"oxford_name": [
+"pliz",
+"pəˈliz"
+]
+},
+"problem": {
+"cambridge_us": [
+"ˈprɑː.bləm"
+],
+"oxford_name": [
+"ˈprɑbləm"
+]
+},
+"q": {
+"cambridge_us": [
+"kjuː"
+],
+"oxford_name": [
+"kyu",
+"kyuz"
+]
+},
+"r": {
+"cambridge_us": [
+"ɑːr"
+],
+"oxford_name": [
+"ɑr",
+"ɑrz"
+]
+},
+"really": {
+"cambridge_us": [
+"ˈriː.ə.li"
+],
+"oxford_name": [
+"ˈrili",
+"ˈrɪli",
+"ˈriəli"
+]
+},
+"red": {
+"cambridge_us": [
+"red"
+],
+"oxford_name": [
+"rɛd"
+]
+},
+"right": {
+"cambridge_us": [
+"raɪt"
+],
+"oxford_name": [
+"raɪt"
+]
+},
+"russia": {
+"cambridge_us": [
+"ˈrʌʃ.ə"
+],
+"oxford_name": [
+"ˈrʌʃə"
+]
+},
+"russian": {
+"cambridge_us": [
+"ˈrʌʃ.ən"
+],
+"oxford_name": [
+"ˈrʌʃn"
+]
+},
+"s": {
+"cambridge_us": [
+"es"
+],
+"oxford_name": [
+"ɛs",
+"ˈɛsəz"
+]
+},
+"salad": {
+"cambridge_us": [
+"ˈsæl.əd"
+],
+"oxford_name": [
+"ˈsæləd"
+]
+},
+"sandwich": {
+"cambridge_us": [
+"ˈsæn.wɪtʃ"
+],
+"oxford_name": [
+"ˈsænwɪtʃ",
+"ˈsændwɪtʃ"
+]
+},
+"say": {
+"cambridge_us": [
+"seɪ"
+],
+"oxford_name": [
+"seɪ"
+]
+},
+"seven": {
+"cambridge_us": [
+"ˈsev.ən"
+],
+"oxford_name": [
+"ˈsɛvn"
+]
+},
+"seventeen": {
+"cambridge_us": [
+"ˌsev.ənˈtiːn"
+],
+"oxford_name": [
+"ˌsɛvnˈtin",
+"ˌsɛvnˈtinθ"
+]
+},
+"she": {
+"cambridge_us": [
+"ʃiː"
+],
+"oxford_name": [
+"ʃi"
+]
+},
+"she's": {
+"cambridge_us": [
+"ʃiːz"
+],
+"oxford_name": [
+"ʃiz"
+]
+},
+"shoes": {
+"cambridge_us": [
+"ʃuː"
+],
+"oxford_name": []
+},
+"sister": {
+"cambridge_us": [
+"ˈsɪs.tɚ"
+],
+"oxford_name": [
+"ˈsɪstər"
+]
+},
+"six": {
+"cambridge_us": [
+"sɪks"
+],
+"oxford_name": [
+"sɪks"
+]
+},
+"sixteen": {
+"cambridge_us": [
+"ˌsɪkˈstiːn"
+],
+"oxford_name": [
+"ˌsɪksˈtin",
+"ˌsɪksˈtinθ"
+]
+},
+"sixty": {
+"cambridge_us": [
+"ˈsɪk.sti"
+],
+"oxford_name": [
+"ˈsɪksti",
+"ˈsɪkstiəθ"
+]
+},
+"slowly": {
+"cambridge_us": [
+"ˈsloʊ.li"
+],
+"oxford_name": [
+"ˈsloʊli"
+]
+},
+"son": {
+"cambridge_us": [
+"sʌn"
+],
+"oxford_name": [
+"sʌn"
+]
+},
+"sorry": {
+"cambridge_us": [
+"ˈsɔːr.i"
+],
+"oxford_name": [
+"ˈsɑri",
+"ˈsɔri"
+]
+},
+"soup": {
+"cambridge_us": [
+"suːp"
+],
+"oxford_name": [
+"sup"
+]
+},
+"speak": {
+"cambridge_us": [
+"spiːk"
+],
+"oxford_name": [
+"spik"
+]
+},
+"spell": {
+"cambridge_us": [
+"spel"
+],
+"oxford_name": [
+"spɛl"
+]
+},
+"student": {
+"cambridge_us": [
+"ˈstuː.dənt"
+],
+"oxford_name": [
+"ˈstudnt"
+]
+},
+"sugar": {
+"cambridge_us": [
+"ˈʃʊɡ.ɚ"
+],
+"oxford_name": [
+"ˈʃʊɡər"
+]
+},
+"sure": {
+"cambridge_us": [
+"ʃʊr"
+],
+"oxford_name": [
+"ʃʊr",
+"ʃər"
+]
+},
+"t": {
+"cambridge_us": [
+"tiː"
+],
+"oxford_name": [
+"ti",
+"tiz"
+]
+},
+"table": {
+"cambridge_us": [
+"ˈteɪ.bəl"
+],
+"oxford_name": [
+"ˈteɪbl"
+]
+},
+"tea": {
+"cambridge_us": [
+"tiː"
+],
+"oxford_name": [
+"ti"
+]
+},
+"teacher": {
+"cambridge_us": [
+"ˈtiː.tʃɚ"
+],
+"oxford_name": [
+"ˈtitʃər"
+]
+},
+"ten": {
+"cambridge_us": [
+"ten"
+],
+"oxford_name": [
+"tɛn"
+]
+},
+"thank": {
+"cambridge_us": [
+"θæŋk"
+],
+"oxford_name": [
+"θæŋk"
+]
+},
+"thanks": {
+"cambridge_us": [
+"θæŋks"
+],
+"oxford_name": [
+"θæŋks"
+]
+},
+"that": {
+"cambridge_us": [
+"ðæt",
+"ðoʊz"
+],
+"oxford_name": [
+"ðæt",
+"ðoʊz"
+]
+},
+"that's": {
+"cambridge_us": [
+"ðæts"
+],
+"oxford_name": []
+},
+"the": {
+"cambridge_us": [
+"ðiː"
+],
+"oxford_name": []
+},
+"they": {
+"cambridge_us": [
+"ðeɪ"
+],
+"oxford_name": [
+"ðeɪ"
+]
+},
+"they're": {
+"cambridge_us": [
+"ðer"
+],
+"oxford_name": [
+"ðɛr",
+"ðər"
+]
+},
+"thirsty": {
+"cambridge_us": [
+"ˈθɝː.sti"
+],
+"oxford_name": [
+"ˈθərsti",
+"ˈθərstəli"
+]
+},
+"thirteen": {
+"cambridge_us": [
+"θɝːˈtiːn"
+],
+"oxford_name": [
+"ˌθərˈtin",
+"ˌθərˈtinθ"
+]
+},
+"thirty": {
+"cambridge_us": [
+"ˈθɝː.t̬i"
+],
+"oxford_name": [
+"ˈθərt̮i",
+"ˈθərt̮iəθ"
+]
+},
+"this": {
+"cambridge_us": [
+"ðɪs",
+"ðiːz"
+],
+"oxford_name": [
+"ðɪs",
+"ðiz"
+]
+},
+"three": {
+"cambridge_us": [
+"θriː"
+],
+"oxford_name": [
+"θri"
+]
+},
+"to": {
+"cambridge_us": [
+"tuː"
+],
+"oxford_name": [
+"tə",
+"tu"
+]
+},
+"too": {
+"cambridge_us": [
+"tuː"
+],
+"oxford_name": [
+"tu"
+]
+},
+"turkey": {
+"cambridge_us": [
+"ˈtɝː.ki"
+],
+"oxford_name": [
+"ˈtərki"
+]
+},
+"turkish": {
+"cambridge_us": [
+"ˈtɝː.kɪʃ"
+],
+"oxford_name": [
+"ˈtərkɪʃ"
+]
+},
+"twelve": {
+"cambridge_us": [
+"twelv"
+],
+"oxford_name": [
+"twɛlv",
+"twɛlfθ"
+]
+},
+"twenty": {
+"cambridge_us": [
+"ˈtwen.t̬i"
+],
+"oxford_name": [
+"ˈtwɛnti",
+"ˈtwɛni",
+"ˈtwʌni",
+"ˈtwɛntiəθ"
+]
+},
+"twenty-five": {
+"cambridge_us": [],
+"oxford_name": []
+},
+"two": {
+"cambridge_us": [
+"tuː"
+],
+"oxford_name": [
+"tu"
+]
+},
+"u": {
+"cambridge_us": [
+"juː"
+],
+"oxford_name": [
+"yu",
+"yuz"
+]
+},
+"uk": {
+"cambridge_us": [
+"ˌjuːˈkeɪ"
+],
+"oxford_name": []
+},
+"umbrella": {
+"cambridge_us": [
+"ʌmˈbrel.ə"
+],
+"oxford_name": [
+"ʌmˈbrɛlə"
+]
+},
+"under": {
+"cambridge_us": [
+"ˈʌn.dɚ"
+],
+"oxford_name": [
+"ˈʌndər"
+]
+},
+"understand": {
+"cambridge_us": [
+"ˌʌn.dɚˈstænd"
+],
+"oxford_name": [
+"ˌʌndərˈstænd"
+]
+},
+"usa": {
+"cambridge_us": [
+"ˌjuː.esˈeɪ"
+],
+"oxford_name": []
+},
+"v": {
+"cambridge_us": [
+"viː"
+],
+"oxford_name": [
+"vi",
+"viz"
+]
+},
+"w": {
+"cambridge_us": [
+"ˈdʌb.əl.juː"
+],
+"oxford_name": [
+"ˈdʌblˌyu",
+"ˈdʌblyə",
+"ˈdʌblˌyuz",
+"ˈdʌblyəz"
+]
+},
+"wallet": {
+"cambridge_us": [
+"ˈwɑː.lɪt"
+],
+"oxford_name": [
+"ˈwɑlət",
+"ˈwɔlət"
+]
+},
+"water": {
+"cambridge_us": [
+"ˈwɑː.t̬ɚ"
+],
+"oxford_name": [
+"ˈwɔt̮ər",
+"ˈwɑt̮ər"
+]
+},
+"welcome": {
+"cambridge_us": [
+"ˈwel.kəm"
+],
+"oxford_name": [
+"ˈwɛlkəm"
+]
+},
+"what": {
+"cambridge_us": [
+"wɑːt"
+],
+"oxford_name": [
+"wʌt",
+"wɑt",
+"wət"
+]
+},
+"what's": {
+"cambridge_us": [
+"wɑːts"
+],
+"oxford_name": []
+},
+"where": {
+"cambridge_us": [
+"wer"
+],
+"oxford_name": [
+"wɛr"
+]
+},
+"where's": {
+"cambridge_us": [],
+"oxford_name": []
+},
+"white": {
+"cambridge_us": [
+"waɪt"
+],
+"oxford_name": [
+"waɪt"
+]
+},
+"who's": {
+"cambridge_us": [
+"huːz"
+],
+"oxford_name": [
+"huz"
+]
+},
+"wife": {
+"cambridge_us": [
+"waɪf"
+],
+"oxford_name": [
+"waɪf",
+"waɪvz"
+]
+},
+"work": {
+"cambridge_us": [
+"wɝːk"
+],
+"oxford_name": [
+"wərk"
+]
+},
+"x": {
+"cambridge_us": [
+"eks"
+],
+"oxford_name": [
+"ɛks",
+"ˈɛksəz"
+]
+},
+"y": {
+"cambridge_us": [
+"waɪ"
+],
+"oxford_name": [
+"waɪ",
+"waɪz"
+]
+},
+"years": {
+"cambridge_us": [],
+"oxford_name": []
+},
+"yes": {
+"cambridge_us": [
+"jes"
+],
+"oxford_name": [
+"yɛs"
+]
+},
+"you": {
+"cambridge_us": [
+"juː"
+],
+"oxford_name": [
+"yə",
+"yu"
+]
+},
+"you're": {
+"cambridge_us": [
+"jʊr"
+],
+"oxford_name": [
+"yər",
+"yɔr",
+"yʊr"
+]
+},
+"your": {
+"cambridge_us": [
+"jʊr"
+],
+"oxford_name": [
+"yər",
+"yɔr",
+"yʊr"
+]
+},
+"z": {
+"cambridge_us": [
+"ziː"
+],
+"oxford_name": [
+"zi",
+"ziz"
+]
+},
+"zero": {
+"cambridge_us": [
+"ˈzɪr.oʊ"
+],
+"oxford_name": [
+"ˈzɪroʊ",
+"ˈziroʊ"
+]
+}
+}
