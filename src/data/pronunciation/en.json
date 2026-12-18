@@ -2118,12 +2118,12 @@
    "status": "checked"
   },
   "mr guliyev": {
-   "reading": "mistər quliyev",
-   "status": "manual"
+   "reading": "mistər qu-Lİ-yev",
+   "status": "checked"
   },
   "ms hasanova": {
-   "reading": "miz hasanova",
-   "status": "manual"
+   "reading": "miz hə-SƏ-no-va",
+   "status": "checked"
   },
   "what's your email": {
    "reading": "**w**ats yər İİ-meyl?",
@@ -2441,8 +2441,8 @@
    "status": "checked"
   },
   "it's {ne b}'s": {
-   "reading": "its lamirz",
-   "status": "manual"
+   "reading": "its la-MİRZ",
+   "status": "checked"
   },
   "where's my phone": {
    "reading": "**w**erz may FOUN?",

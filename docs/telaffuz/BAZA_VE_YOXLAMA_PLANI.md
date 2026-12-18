@@ -1,7 +1,7 @@
 # Ortaq tələffüz bazası və `check-pronunciation`
 
 **Qurulub (2-ci mərhələ, 18 Dek 2026).** Aşağıdakı §1–§5 1-ci mərhələnin planıdır (tarix üçün saxlanılıb). Qurulan forma planından bir neçə yerdə fərqlənir:
-- Baza: `src/data/pronunciation/en.json` — 214 söz (197 `dict`, 17 `cmu`), 164 cümlə (`checked`; 3-ü `manual`: Lamir, Quliyev, Həsənova adlarının vurğusu sahibin qərarını gözləyir), 26 hərf adı (`AlphabetBoard`).
+- Baza: `src/data/pronunciation/en.json` — 214 söz (197 `dict`, 17 `cmu`), 164 cümlə (`checked`; adların vurğusu sahibin qərarı ilə, 18 Dek 2026: la-MİR, qu-Lİ-yev, hə-SƏ-no-va), 26 hərf adı (`AlphabetBoard`).
 - Dərs faylları dəyişmədi: oxunuşu `withPronunciation` (`src/data/pronunciation/index.ts`) dərs siyahısı qurulanda qoyur. Səbəb: başqa söhbət eyni dərs fayllarında işləyir, ~60 faylda sahə dəyişmək konflikt yaradardı.
 - `pron-suggest` skripti yazılmadı; bazanı yaradan skript arxivdədir (`baza/gen_db.cjs`). Yeni söz qaydası: `STANDART_EN.md` §7.
 - Görünüş: `src/components/design/Reading.tsx` (Yeni söz kartı, söz pəncərəsi, Lüğətim, Əlifba lövhəsi); "Dinlə və təkrarla" vurğusu `src/data/pronunciation/stress.ts` (`splitStress`) — 22 görünməyən vurğu indi görünür.

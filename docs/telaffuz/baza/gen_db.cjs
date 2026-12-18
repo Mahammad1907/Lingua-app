@@ -28,19 +28,19 @@ function word(ph,ipa){
   if(idx.length>1)parts=parts.map((p,k)=>syl[k].stress==='1'?upAz(p):p);
   return {r:parts.join('-'),n:idx.length};
 }
-const OVR={umbrella:'am-BRE-lə',chocolate:'ÇOK-lət',really:'Rİ-li',understand:'an-dər-STƏND',guliyev:'quliyev',hasanova:'hasanova'};
+const OVR={umbrella:'am-BRE-lə',chocolate:'ÇOK-lət',really:'Rİ-li',understand:'an-dər-STƏND',guliyev:'qu-Lİ-yev',hasanova:'hə-SƏ-no-va'};
 const IPA_FIX={number:'/ˈnʌmbɚ/',really:'/ˈrɪli/',to:'/tu/',a:'/ə/',an:'/æn/',the:'/ðə/',can:'/kæn/',and:'/ænd/',of:'/ʌv/',for:'/fɔr/',your:'/jʊr/',at:'/æt/',are:'/ɑr/',from:'/frʌm/',have:'/hæv/',do:'/du/',you:'/ju/'};
 const LET={a:'ey',b:'bii',c:'sii',d:'dii',e:'ii',f:'ef',g:'cii',h:'eyç',i:'ay',j:'cey',k:'key',l:'el',m:'em',n:'en',o:'ou',p:'pii',q:'kyuu',r:'ar',s:'es',t:'tii',u:'yuu',v:'vii',w:'DA-bəl-yuu',x:'eks',y:'**w**ay',z:'zii'};
 const IN_PHRASE={favorite:'feyvrit'};
-const MANUAL_PHRASE={"it's {ne b}'s":'its lamirz',"it's an umbrella":'its ən‿am-BRE-lə',"where are you":'**w**er AR yuu',"and you":'ənd YUU',
+const MANUAL_PHRASE={"it's {ne b}'s":'its la-MİRZ',"it's an umbrella":'its ən‿am-BRE-lə',"where are you":'**w**er AR yuu',"and you":'ənd YUU',
  "i'm fine thanks and you":'aym FAYN, **th**ənks, ənd YUU',"i speak azerbaijani and a little english":'ay spiik ə-zər-bay-CA-ni ənd ə lidəl İN-qliş',
  "i'm from istanbul but i live in baku":'aym frəm is-tan-BUUL, bat ay liv in ba-KUU',"tea or coffee":'Tİİ ər KO-fi',"how do you spell it":'hau də yə SPEL it',
- "the usa":'**dh**ə yuu-es-EY',"i'm from the usa":'aym frəm **dh**ə yuu-es-EY',"mr guliyev":'mistər quliyev',"ms hasanova":'miz hasanova',
+ "the usa":'**dh**ə yuu-es-EY',"i'm from the usa":'aym frəm **dh**ə yuu-es-EY',"mr guliyev":'mistər qu-Lİ-yev',"ms hasanova":'miz hə-SƏ-no-va',
  "three please":'**TH**Rİİ, pliiz',"no thanks":'nou, **TH**ƏNKS',"thirteen – nineteen":'**th**ər-TİİN – nayn-TİİN',
  // one nuclear stress only: with two (ə-zər-bay-CA-ni … İN-qliş) the line wrapped and the card scrolled at 360×640 (fit CI, 18 Dec 2026); unstressed little = lidl (Oxford NAmE /ˈlɪt̮l/, syllabic l)
  "i speak azerbaijani and a little english":'ay spiik əzərbaycani ənd ə lidl İN-qliş'};
-// Names whose stress waits for the owner (Lamir, Quliyev, Həsənova): shown without a stress mark, status manual.
-const OWNER_WAIT=new Set(["it's {ne b}'s","mr guliyev","ms hasanova"]);
+// Name stress: owner, 18 Dec 2026 — la-MİR, qu-Lİ-yev, hə-SƏ-no-va.
+const OWNER_WAIT=new Set();
 const STRESS_OVR={"i speak azerbaijani and a little english":'English',"i'm from istanbul but i live in baku":'Baku'};
 const NUC_OVR={"she's an engineer":'engineer'};
 function ipaPhones(ipa){ // lesson IPA → ARPAbet-like phones with stress digits; null if a symbol is unknown
