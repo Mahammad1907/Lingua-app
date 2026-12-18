@@ -109,7 +109,7 @@ const SPEAKER_CALLS = [
   'speak(bubbleText, 0.85)',
   "speak(t.replace(/…/g, ''), 0.85, false, listeningTask && t === audio ? undefined : 'narrator')", // the heard recording again, else the narrator
   "speak(t.replace(/…/g, ''), 0.85, false, listeningTask && t === audio ? undefined : 'narrator')", // the same in the practice-right panel (17 Dec 2026)
-  'speak(t, 0.85, false, roleOfWho(who, genderContext(task)))', // sayAs: live chat “Sorry?” in the voice of the turn's partner
+  'speak(t, 0.85, false, voice ?? roleOfWho(who, genderContext(task)))', // sayAs: live chat “Sorry?” in the voice of the turn's partner (its written stranger voice first, 18 Dec 2026)
   // V2 L1 “Kimə?”: each person's line, and the target's “Thanks!”, in the voice the data names (give.people[].voice).
   'speak(p.line, 0.85, true, p.voice, ok => { if (ok) setGiveHeard(h => h.includes(p.label) ? h : [...h, p.label]); then?.(ok); })',
   'speak(give.thanks, 0.85, false, to?.voice)',
@@ -184,8 +184,8 @@ assert.ok(/\{onSay && value && disabled && mark !== 'wrong' \? <SoundButton/.tes
   'GapBoard: ▶ yalnız Yoxla-dan sonra (əvvəl düz söz personajın, səhv söz robotun səsi idi) və səhv sətirdə ▶ yoxdur — səhv cümlə oxunmur (sahib, 17 Dek)');
 // Live chat “Sorry?” (AUDIT_3 §7): in the voice of the turn's partner, not looked up by text (a chat has several partners).
 const LCS = fs.readFileSync(path.join(ROOT, 'src/components/design/LiveChat.tsx'), 'utf8');
-assert.ok(/<LiveChat\b[\s\S]{0,400}?onSayReact=\{sayAs\}/.test(DL) && /onPress=\{\(\) => onSayReact\(wrongReact, who\)\}/.test(LCS) && !/onSay\(wrongReact\)/.test(LCS),
-  'LiveChat: “Sorry?” növbənin partnyorunun səsi ilə oxunmalıdır (onSayReact={sayAs}, who) — AUDIT_3 §7');
+assert.ok(/<LiveChat\b[\s\S]{0,400}?onSayReact=\{sayAs\}/.test(DL) && /onPress=\{\(\) => onSayReact\(wrongReact, who, row\?\.voice\)\}/.test(LCS) && !/onSay\(wrongReact\)/.test(LCS),
+  'LiveChat: “Sorry?” növbənin partnyorunun səsi ilə oxunmalıdır (onSayReact={sayAs}, who, the row’s written stranger voice) — AUDIT_3 §7');
 
 const KNOWN_FILE = path.join(__dirname, 'lib', 'voice-identity-known.json');
 const STRANGER = new Set(['strangerF', 'strangerM']);
