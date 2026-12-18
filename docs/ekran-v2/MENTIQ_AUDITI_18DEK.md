@@ -151,3 +151,20 @@ Qayda: `G/B/F` sətri kanona zidd ola bilməz. Adsız rol (“Qız”, “Yeni t
 - **Səs:** 20 yeni sətir yazıldı (8-i tətbiqdə, 12-si yüklənən hissədə). `REMOTE_AUDIO_BASE` yeniləndi.
 - **Yoxlamalar:** check-all 0 səhv; 360×640-da 1447 ekran, 0 problem.
 - **Hələ edilməyib:** 4-cü yoxlama. Qayda belədir: iki dövr ardıcıl yeni heç nə tapılmayana qədər davam edilir.
+
+---
+
+# 4-cü yoxlama — 18 Dek 2026
+
+- **Necə aparıldı:** 6 yeni, müstəqil yoxlayıcı (Sonnet) hər bölməni sıfırdan keçdi (`mentiq4/find1–6.md`). Cəmi 29 tapıntı oldu (3-cüdə 63 idi), heç biri A deyil.
+- **Nəticə:** düzəldicilər hər tapıntını kodda yoxladı. Təxminən 25-i təsdiqləndi və mətndə düzəldi, 3-ü rədd edildi (`mentiq4/fixed1–6.md`). Məzmun yoxlayıcısı iki dəfə baxdı: 1 köhnə hərf səhvi tapdı (Leyladur), o da düzəldi; son nəticə 0/0.
+- **Əsas düzəlişlər:**
+  - Bölmə 2: kurs ardıcıllığı (“yeni mərhələyə yazılırsan”), ofis Dərs 6-dan əvvəl yoxdur, Tbilisi kartı.
+  - Bölmə 3: pool-da başqa ölkədən olmaq “Rol oyunu” kimi işarələndi; otaq yoldaşının və rəfiqənin ölkəsi artıq bir-birinə zidd deyil.
+  - Bölmə 4: Tessa ailəni ikinci dəfə “yeni” kimi soruşmur; bacın həkimdir (Nigar).
+  - Bölmə 5: vaxt və yer ardıcıllığı.
+  - Bölmə 6: sifarişlər “sevmirəm” cümlələrinə zidd deyil.
+- **Səs:** 4 yeni yüklənən səs (Bölmə 6). `REMOTE_AUDIO_BASE` yeniləndi.
+- **Sahibin qərarı lazımdır (2-6):** Bölmə 2-nin köhnə 9 tapşırığında (6 dərs) vəziyyət cavabı əvvəlcədən deyir, məsələn “2-ci mərtəbəyə gedirsən” → “Two, please”. Ən kiçik həll: vəziyyəti cavabsız yazmaq (“Düymələrə çatmırsan…”). Qayda 21 yeni dərslər üçündür, ona görə bu tapşırıqlara toxunulmayıb.
+- **Yoxlamalar:** check-all 0 səhv; 360×640-da ekran sığması 0 problem.
+- **Növbəti addım:** 5-ci yoxlama. Qayda: iki dövr ardıcıl yeni heç nə tapılmayana qədər.

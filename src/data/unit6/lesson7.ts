@@ -208,11 +208,11 @@ export const lesson7: DesignLesson = {
       },
     },
     {
-      type: 'match', mode: 'order', id: 'u6d7_c10', number: 10, title: 'Söhbəti sırala', why: 'Sual, cavab, “bəs sən?” və “mən də” düz sıradadır.', hint: 'Əvvəl {F} soruşur. Me too! sonda gəlir.',
+      type: 'match', mode: 'order', id: 'u6d7_c10', number: 10, title: 'Söhbəti sırala', why: 'Sual, cavab, “bəs sən?” və sənin cavabın düz sıradadır.', hint: 'Əvvəl {F} soruşur. Oh, nice! sonda gəlir.',
       prompt: 'Çatda {F} ilə yazışırsan.\nBalonlara toxun, mesajları sıraya düz.',
-      rows: [{ en: '1', az: "What's your favorite food?", from: 'F' }, { en: '2', az: 'My favorite food is pizza. And you?', from: 'me' }, { en: '3', az: 'Pizza! I like pizza.', from: 'F' }, { en: '4', az: 'Me too!', from: 'me' }],
+      rows: [{ en: '1', az: "What's your favorite food?", from: 'F' }, { en: '2', az: 'My favorite food is pizza. And you?', from: 'me' }, { en: '3', az: 'Pizza! I like pizza.', from: 'F' }, { en: '4', az: 'Oh, nice!', from: 'me' }],
       extra: [],
-      variants: [other('Mesajların sırası düz deyil.', ex("What's your favorite food? → My favorite food is pizza. And you? → Pizza! I like pizza. → Me too!", 'Əvvəl sual, sonra cavab və “bəs sən?”, sonra onun cavabı, sonda “mən də”.', "What's your favorite food? — My favorite food is pizza.", 'I like pizza. — Me too!'))],
+      variants: [other('Mesajların sırası düz deyil.', ex("What's your favorite food? → My favorite food is pizza. And you? → Pizza! I like pizza. → Oh, nice!", 'Əvvəl sual, sonra cavab və “bəs sən?”, sonra onun cavabı, sonda sənin cavabın.', "What's your favorite food? — My favorite food is pizza.", 'I like pizza. — Oh, nice!'))],
       review: {
         title: 'Söhbəti sırala', why: 'Sual, cavab, “bəs sən?” və onun cavabı düz sıradadır.', hint: 'Əvvəl {G} soruşur, sonra sən cavab verib “bəs sən?” deyirsən.',
         prompt: 'Çatda {G} ilə yazışırsan.\nBalonlara toxun, mesajları sıraya düz.',

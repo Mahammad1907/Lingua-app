@@ -72,7 +72,7 @@ export const lesson5: DesignLesson = {
   notices,
   cards: [
     {
-      type: 'intro', id: 'u5d5_c01', badge: SECTION, subtitle: 'Günortadan sonra dil kafesindəsiniz, {F} də gəlib. {G} çətirini yenə itirib. Kafedə itmiş əşyalar rəfi var — {F} və sən ona kömək edirsiniz.', start: 'Dərsə başla',
+      type: 'intro', id: 'u5d5_c01', badge: SECTION, subtitle: 'Günortadan sonra dil kafesindəsiniz, {F} də qayıdıb. {G} çətirini yenə itirib. Kafedə itmiş əşyalar rəfi var — {F} və sən ona kömək edirsiniz.', start: 'Dərsə başla',
       goals: [
         { icon: 'chat', text: 'Əşyanın rəngini deyə bilirəm.' },
         { icon: 'wave', text: 'Əşyanın hansı rəngdə olduğunu soruşa bilirəm.' },

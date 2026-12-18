@@ -53,7 +53,7 @@ export const lesson4: DesignLesson = {
   notices,
   cards: [
     {
-      type: 'intro', id: 'u5d4_c01', badge: SECTION, subtitle: 'Həmin səhər. {F} artıq gedib, indi yalnız mesaj yazır. {B} {G:acc} götürməyə gəlib, {G} qapıdadır — amma açarları, ayaqqabıları, eynəyi yenə yoxdur. {B} kömək edir, amma özü də səhv edir.', start: 'Dərsə başla',
+      type: 'intro', id: 'u5d4_c01', badge: SECTION, subtitle: 'Həmin səhər. {F} artıq {G:gen} evindən çıxıb, indi yalnız mesaj yazır. {B} {G:acc} götürməyə gəlib, {G} qapıdadır — amma açarları, ayaqqabıları, eynəyi yenə yoxdur. {B} kömək edir, amma özü də səhv edir.', start: 'Dərsə başla',
       goals: [
         { icon: 'chat', text: 'Bir neçə əşyanın harada olduğunu soruşa bilirəm.' },
         { icon: 'wave', text: 'Sözün sonuna -s gələndə çox əşya olduğunu bilirəm.' },

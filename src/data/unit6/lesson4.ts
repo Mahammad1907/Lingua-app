@@ -22,8 +22,8 @@ const YES_I_AM = String.raw`${LEAD}yes[,!.]?\s*(?:i\s+am(?:[,!.]?\s*${AM}hungry)
 
 /** Hungry and thirsty take am: “I'm hungry”, not “I hungry” / “I have hungry” / “I'm hunger”. */
 const amMistakes = (word: 'hungry' | 'thirsty', model: string, example: string): Variant[] => [
-  v(String.raw`\bi\s+(?:really\s+)?${word}\b`, `am lazımdır: I'm ${word}.`, model, `${word} “ac/susuz” deməkdir; “-am” hissəsini I’m verir.`, `I'm ${word}. — düzdür; I ${word}. — olmur.`, example, 'be'),
-  v(String.raw`\bi\s+have\s+(?:a\s+)?(?:${word}|hunger|thirst)\b`, `Acam — I’m ${word}; have yox.`, model, 'Azərbaycanca “aclığım var” demirik; ingiliscə də I’m + söz.', `I'm ${word}. — düzdür; I have ${word}. — olmur.`, example, 'literal'),
+  v(String.raw`\bi\s+(?:really\s+)?${word}\b`, `am lazımdır: I'm ${word}.`, model, `${word} “${word === 'hungry' ? 'ac' : 'susuz'}” deməkdir; “-am” hissəsini I’m verir.`, `I'm ${word}. — düzdür; I ${word}. — olmur.`, example, 'be'),
+  v(String.raw`\bi\s+have\s+(?:a\s+)?(?:${word}|hunger|thirst)\b`, `${word === 'hungry' ? 'Acam' : 'Susamışam'} — I’m ${word}; have yox.`, model, 'Azərbaycanca “aclığım var” demirik; ingiliscə də I’m + söz.', `I'm ${word}. — düzdür; I have ${word}. — olmur.`, example, 'literal'),
   v(String.raw`\b(?:i'm|i\s+am)\s+(?:hunger|thirst)\b`, `Söz belədir: ${word}.`, model, `I’m-dən sonra ${word} gəlir.`, `I'm ${word}. — düzdür.`, example, 'spelling'),
 ];
 

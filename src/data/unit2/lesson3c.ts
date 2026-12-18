@@ -151,7 +151,7 @@ export const lesson3c: DesignLesson = {
       title: "Adını hərf-hərf de",
       why: "Adını hərf-hərf dedin.",
       hint: "Adının hər hərfini ingiliscə oxunuşla, ayrı-ayrı de.",
-      prompt: "Müəllim adını soruşur.\nAdını hərf-hərf de (Ş → SH, Ə → A).",
+      prompt: "Yeni müəllim adını soruşur.\nAdını hərf-hərf de (Ş → SH, Ə → A).",
       audio: "What's your name?",
       reply: "Thank you!",
       rule: own(NAME_SPELLED, "It's N-A-D-I-A."),

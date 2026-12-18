@@ -220,7 +220,7 @@ export const lesson5b_2: DesignLesson = {
     },
     {
       type: 'voice', id: 'u3d5b_c11', number: 11, title: 'Qısa cavab ver', why: 'Qadın haqqında qısa “xeyr” cavabı verdin.', hint: 'Sual kimin haqqındadır? Cavabda da o söz qayıdır.',
-      prompt: 'Hostelin mətbəxində rəfiqən oturub. O, Fransadandır. Yeni tanış soruşur.\nQısa cavab ver.', audio: 'Is she from Germany?', reply: 'Oh, OK!',
+      prompt: 'Hostelin mətbəxində yanında oturan qız var. O, Fransadandır. Yeni tanış soruşur.\nQısa cavab ver.', audio: 'Is she from Germany?', reply: 'Oh, OK!',
       rule: noShort('she', 'France'),
       variants: [wrongPerson("No, she isn't.", 'she'), shortNot("No, she isn't."), aboutSelf("No, she isn't."), other("No, she isn't.", ex("No, she isn't.", 'O, Almaniyadan deyil — qısa “xeyr” cavabı.', "Is she [millət]? — No, she isn't.; Is she [millət]? — Yes, she is.", "Is she from Iran? — No, she isn't."))],
       review: {

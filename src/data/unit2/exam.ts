@@ -79,9 +79,9 @@ export const exam: DesignLesson = {
     },
     {
       type: 'voice', id: 'u2x_c08', number: 8, title: 'Hərf-hərf soruş', why: 'Hərf-hərf deməyi xahiş etdin.',
-      prompt: 'Sən resepsiyaçısan: qonaq şəhərini deyir, sən onu tanımırsan.\nHərf-hərf deməsini xahiş et.', audio: "It's Tbilisi.", reply: "It's T-B-I-L-I-S-I.",
+      prompt: 'Sən resepsiyaçısan: qonaq şəhərini deyir, amma yazılışını bilmirsən.\nHərf-hərf deməsini xahiş et.', audio: "It's Tbilisi.", reply: "It's T-B-I-L-I-S-I.",
       rule: goal(['askSpell'], ['Can you spell it, please?', 'How do you spell it?']),
-      variants: [other('Can you spell it, please?', ex('Can you spell it, please?', 'Adı tanımırsan — hərf-hərf deməsini xahiş edirsən.', 'Can you spell it, please? — hərf-hərf; Say that again, please. — bir də.', 'Tbilisi? Can you spell it, please?'))],
+      variants: [other('Can you spell it, please?', ex('Can you spell it, please?', 'Yazılışını bilmirsən — hərf-hərf deməsini xahiş edirsən.', 'Can you spell it, please? — hərf-hərf; Say that again, please. — bir də.', 'Tbilisi? Can you spell it, please?'))],
     },
     {
       type: 'write', id: 'u2x_c09', number: 9, keypad: true, title: 'Nömrəni yığ', why: 'oh — sıfır; nömrəni rəqəm-rəqəm yığdın.',

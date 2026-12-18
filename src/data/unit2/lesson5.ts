@@ -18,7 +18,7 @@ export const lesson5: DesignLesson = {
   notices,
   cards: [
     {
-      type: 'intro', id: 'u2d5_c01', badge: 'Şəxsi məlumat', subtitle: 'Kursa yazılırsan: qeydiyyat masasında ad və soyad.', start: 'Dərsə başla',
+      type: 'intro', id: 'u2d5_c01', badge: 'Şəxsi məlumat', subtitle: 'Kursun yeni mərhələsinə yazılırsan: qeydiyyat masasında ad və soyad.', start: 'Dərsə başla',
       goals: [
         { icon: 'chat', text: 'Formada adımı və soyadımı öz yerinə yazıram.' },
         { icon: 'wave', text: 'Soyadı soruşa və eşitdiyim soyadı yaza bilirəm.' },
@@ -56,7 +56,7 @@ export const lesson5: DesignLesson = {
     },
     {
       type: 'two', id: 'u2d5_c05', number: 5, title: 'Formanı doldur', why: 'Adını və soyadını öz yerinə yazdın.', hint: 'Hər sətrin başlığını oxu: biri ad, biri soyaddır.', scenes: ['u2/form-course'],
-      prompt: 'Kursa yazılırsan.\nQeydiyyat vərəqində adını və soyadını yaz.', form: { title: 'Kurs qeydiyyatı', subtitle: 'İngilis dili kursu' },
+      prompt: 'Yeni mərhələyə yazılırsan.\nQeydiyyat vərəqində adını və soyadını yaz.', form: { title: 'Kurs qeydiyyatı', subtitle: 'İngilis dili kursu — yeni mərhələ' },
       fields: [
         { id: 'u2d5_c05a', label: 'First name', placeholder: 'Adını yaz', rule: first, purpose: 'adını yazmaq', empty: 'Adını da yaz.' },
         { id: 'u2d5_c05b', label: 'Last name', placeholder: 'Soyadını yaz', rule: last, purpose: 'soyadını yazmaq', empty: 'Soyadını da yaz.' },

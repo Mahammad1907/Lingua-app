@@ -100,13 +100,13 @@ export const lesson3: DesignLesson = {
     },
     {
       type: 'choice', id: 'd3_c08', number: 8, title: 'Dinlə və seç', why: 'You too — “Mən də”.', hint: 'Oğlan tanışlığın xoş sözünü dedi — ona necə cavab verilir?',
-      prompt: 'Oğlanı dinlə.\nNecə cavab verərsən?', audio: 'Nice to meet you!', options: ['Goodbye!', 'You too!', "What's your name?"], answer: 'You too!',
+      prompt: 'Oğlan adını dedi və sənə deyir.\nNecə cavab verərsən?', audio: 'Nice to meet you!', options: ['Goodbye!', 'You too!', "What's your name?"], answer: 'You too!',
       variants: [
         pick('Goodbye!', 'Tanışlıq yeni başladı, hələ sağollaşmırsan.', ex('You too!', '“Nice to meet you” tanışlığın xoş sözüdür, cavabı “You too!” olur.', 'Nice to meet you → You too!', 'Nice to meet you! — You too!')),
         pick("What's your name?", 'Oğlan sual vermədi, xoş söz dedi.', ex('You too!', 'Oğlan “Nice to meet you!” dedi — buna “You too!” cavabdır.', 'Nice to meet you → You too!', 'Nice to meet you! — You too!')),
       ],
       review: {
-        title: 'Dinlə və seç', why: 'You too — “Mən də”.', hint: 'Qız tanışlığın xoş sözünü dedi — ona necə cavab verilir?', prompt: 'Qızı dinlə.\nNecə cavab verərsən?', audio: 'Nice to meet you!', options: ['You too!', 'My name is [ad]', 'Hi!'], answer: 'You too!',
+        title: 'Dinlə və seç', why: 'You too — “Mən də”.', hint: 'Qız tanışlığın xoş sözünü dedi — ona necə cavab verilir?', prompt: 'Qız adını dedi və sənə deyir.\nNecə cavab verərsən?', audio: 'Nice to meet you!', options: ['You too!', 'My name is [ad]', 'Hi!'], answer: 'You too!',
         variants: [other('Burada “Mən də” deyirsən.', ex('You too!', '“Nice to meet you”ya qısa cavab “You too!”dur.', 'Nice to meet you → You too!', 'Nice to meet you! — You too!'))],
       },
     },
@@ -146,10 +146,10 @@ export const lesson3: DesignLesson = {
     },
     {
       type: 'voice', id: 'd3_c11', number: 11, title: 'Tanışlığa cavab ver', why: 'Tanışlığa xoş cavab verdin.', hint: 'Xoş sözə “Mən də” mənasında qısa cavab ver.',
-      prompt: 'Yeni tanışın deyir: “Nice to meet you!”\nCavab ver.', audio: 'Nice to meet you!', rule: meet,
+      prompt: 'Yeni tanışın adını dedi və deyir: “Nice to meet you!”\nCavab ver.', audio: 'Nice to meet you!', rule: meet,
       variants: [other('Qısa cavab: You too!', ex('You too! / Nice to meet you too!', 'Xoş sözə xoş cavab verilir.', 'Nice to meet you → You too!', 'You too!'))],
       review: {
-        title: 'Tanışlığa cavab ver', why: 'Tanışlığa xoş cavab verdin.', hint: 'Xoş sözə “Mən də” mənasında qısa cavab ver.', prompt: 'Yeni yoldaşın deyir: “Nice to meet you!”\nCavab ver.', audio: 'Nice to meet you!', rule: meet,
+        title: 'Tanışlığa cavab ver', why: 'Tanışlığa xoş cavab verdin.', hint: 'Xoş sözə “Mən də” mənasında qısa cavab ver.', prompt: 'Yeni yoldaşın adını dedi və deyir: “Nice to meet you!”\nCavab ver.', audio: 'Nice to meet you!', rule: meet,
         variants: [other('Qısa cavab: You too!', ex('You too! / Nice to meet you too!', 'Xoş sözə xoş cavab verilir.', 'Nice to meet you → You too!', 'Nice to meet you too!'))],
       },
     },
@@ -162,8 +162,8 @@ export const lesson3: DesignLesson = {
         other('Sağollaşma ifadəsi yaz.', ex('Bye! / Goodbye!', 'Görüş bitir, sağollaşırsan.', 'Ayrılarkən: Bye! / Goodbye!', 'Goodbye!')),
       ],
       review: {
-        title: 'Söhbəti bitir', why: 'Yazışmanı sağollaşma ilə bitirdin.', hint: 'Dərs 1-in sağollaşma sözlərini xatırla.', prompt: 'Zal yoldaşınla yazışma bitir.\nMesajla sağollaş.', placeholder: 'Cavabını yaz',
-        chat: { partner: 'Zal yoldaşı', from: 'B', lines: [{ from: 'B', text: 'Bye!' }] }, rule: bye,
+        title: 'Söhbəti bitir', why: 'Yazışmanı sağollaşma ilə bitirdin.', hint: 'Dərs 1-in sağollaşma sözlərini xatırla.', prompt: 'Dostunla yazışma bitir.\nMesajla sağollaş.', placeholder: 'Cavabını yaz',
+        chat: { partner: 'Dostun', from: 'B', lines: [{ from: 'B', text: 'Bye!' }] }, rule: bye,
         variants: [other('Sağollaşma ifadəsi yaz.', ex('Bye! / Goodbye!', 'Görüş bitir, sağollaşırsan.', 'Ayrılarkən: Bye! / Goodbye!', 'Bye!'))],
       },
     },

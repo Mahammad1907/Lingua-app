@@ -211,7 +211,7 @@ export const lesson8: DesignLesson = {
     },
     {
       type: 'choice', id: 'u5d8_c09', number: 9, title: 'Söhbəti tamamla', why: '{B:gen} şarj cihazı yoxdur: Sorry, I don\'t have a charger.', hint: '{B:gen} şarj cihazı var, yoxsa yox?',
-      prompt: '{G} {B:abl} şarj cihazı istəyir. {B:gen} şarj cihazı yoxdur.\nHansı cavab uyğundur?',
+      prompt: 'Başqa gün {G} {B:abl} şarj cihazı istəyir. {B:gen} şarj cihazı yoxdur.\nHansı cavab uyğundur?',
       dialog: [{ from: 'G', text: 'Can I have a charger, please?' }],
       gap: { speaker: 'B', before: '', after: '' },
       options: ['Sure. Here you go.', "Sorry, I don't have a charger.", "No, it isn't."], answer: "Sorry, I don't have a charger.",

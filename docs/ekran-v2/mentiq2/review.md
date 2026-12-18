@@ -223,3 +223,45 @@ Read: audit3/diff.patch (all +/- lines), fixed1-6 (verdicts), who_says_what.txt 
 - [ok] check-all: 64 pass, 0 errors, 0 packages missing.
 
 Counts (Round 3 Final): must-fix 0, should-fix 0, ok 3.
+
+---
+
+## Round 4
+
+Read: audit4/diff.patch (all added lines), fixed1-6, voices-of on u6d7_c10, u6d5_c12, b6_d5_p4, d3_c12; askMistakes/haveA regexes; mother Leyla engineer grep.
+
+### 4-A. [should-fix] Azerbaijani typo (pre-existing, same card family as the mother-engineer edit)
+- `src/data/unit4/lesson8.ts:215`: "Ananın adı Leyladur, mühəndisdir." Harmony: "Leyladır". Fix: "Ananın adı Leyladır, mühəndisdir." Text only.
+
+### 4-B. [ok] Mother Leyla engineer
+- pools.ts b4_d7_p2 "Anan mühəndisdir." / "She's an engineer." (distractor "He's an engineer." explained "Anan qadındır"), exam u4x c13 and lesson8 c? all say engineer; no card gives Leyla another job (grep). Sister Nigar doctor, brother Elvin engineer: unchanged and distinct.
+
+### 4-C. [ok] Bölmə 6 changes
+- b6_d5_p4 REVIEW: Tessa (friend voice) orders sandwich + tea, "That's all, thanks."; the sheet/answers/options/each() explanations all moved salad -> sandwich consistently; no salad for Tessa (p5 says she does not like salad) - contradiction fixed. Main card is Lamir (boy) sandwich + water: fine.
+- u6d5_c12 main: [salad, coffee] after the sandwich in c07 and "yenə" - story fits (the earlier sandwich offer is gone). "a coffee": acceptable - "a coffee" is normal cafe English; the rule `haveA` makes the article optional (`(?:a\s+)?`) so "Coffee, please." is also accepted, and only "an coffee" is flagged. No change needed. Voices: worker strangerF for both lines; learner's line is typed.
+- u6d7_c10 main: learner rows 'me' (not voiced), only Tessa's two lines voiced (friend); "Pizza! I like pizza." matches Tessa's likes; "Oh, nice!" replaces the learner's "Me too!" (learner does not claim Tessa's pizza after saying it first). The narrator recording "I like pizza. — Oh, nice!" is not played by any current role in voices-of (learner rows are silent) - harmless, may be unused.
+- u6d7_c10 hint "Əvvəl {F} soruşur. Oh, nice! sonda gəlir." names the last and first rows; same style as the old hint ("… Me too! sonda gəlir"), order cards have no other way to hint; accepted.
+- lesson4 amMistakes: "Acam — I'm hungry; have yox." / "Susamışam — I'm thirsty" now follow the word (hungry/thirsty); correct Azerbaijani (acam, susamışam).
+- screens/unit6 S2: "ikinci fincan qəhvə hazırlayırsan" removes "already made"; Tessa no milk / İlora no sugar canon intact.
+
+### 4-D. [ok] Bölmə 1-5 fixes
+- d1_c09 "getdi" (past) + "Ona mesajla sağollaş" fits a message; d3_c08/c11 "adını dedi və sənə deyir" removes the name-less "Nice to meet you"; d3_c12 REVIEW partner "Dostun" with Lamir's "Bye!" (boy voice) fits a friend chat; hints do not give the answer. u1x "Kursda dərs bitdi."
+- Bölmə 2: kurs/yeni mərhələ wording is consistent (enrolment, party, lift in "kurs binası", Ms. Abbasova "Ofisdə" kept as the lesson's office, Tbilisi "yazılışını bilmirsən" - fixes "tanımırsan" and the receptionist role is stated).
+- Bölmə 3: "Rol oyunu:" added to pool cards where the learner is Turkish/Georgian; hostel/club wording removes the room-mate/friend nationality clash; "hal-əhval" instead of "hal"; the three video-call members are called members, not friends.
+- Bölmə 4: pool engineer fix; u4d5 c01/c07/c15 no longer treat Tessa as a newcomer ("Kurs yoldaşın mesajda ... Tutaq ki, bacın yoxdur" natural; "{f} öz ailəsindən danışır. Sənin qardaşın və bacın var" keeps Tessa's own family out of the learner's mouth); u4d1_c13 "Qapını açırsan"; u4d8_c10 "Tanışın soruşduğu yaşı yığ." matches the question audio.
+- Bölmə 5: charger "Başqa gün", "Dərs başlayır, qələmin yoxdur", "Səhərdir, sən işdəsən", Tessa leaves/returns - scene order now consistent.
+
+### 4-E. Refutations and owner decision
+- [ok] 3-2 (İlora "Really?" reaction) - correct to refute: natural reaction, no gender/canon issue. 5-1 (İlora "This is my son") - correct: she has a son (canon). 4-2 c16 (Tessa "I have a brother. And you?" speaks about herself) - correct.
+- [ok] 2-6 left as owner decision: agree. About nine prompts across six lessons; rewriting them as situations changes teaching flow and is not a logic error; keep on the owner list in docs/YOXLAMA_VE_ISLER.md.
+
+Counts (Round 4): must-fix 0, should-fix 1 (4-A), ok 5 (4-B to 4-E, 2-6 and refutations counted as one each).
+
+---
+
+## Round 4 Final
+
+- [ok] 4-A fixed: `unit4/lesson8.ts:215` reads "Leyladır, mühəndisdir."; no other "-dur" harmony slip on a name in the added lines.
+- [ok] Whole round-4 diff re-read against the rules: no new contradiction; check-all 64 pass, 0 errors, 0 packages missing.
+
+Counts (Round 4 Final): must-fix 0, should-fix 0, ok 2.

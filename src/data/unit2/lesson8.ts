@@ -1,5 +1,5 @@
 // Bölmə 2 · Dərs 8 — Bölmə söhbəti: qeydiyyat. Yeni söz yoxdur: ad, soyad (hərf-hərf), telefon, e-poçt və yaş bir yerdə.
-// Kursun açılış ziyafəti + qeydiyyat masası. Spiral: bütün Bölmə 1 (salam, tanışlıq, təşəkkür, başa düşmədim) və Bölmə 2.
+// Kursun yeni mərhələsinin ziyafəti + qeydiyyat masası. Spiral: bütün Bölmə 1 (salam, tanışlıq, təşəkkür, başa düşmədim) və Bölmə 2.
 // Səs işləməsə, yazılı tapşırıqlar hər məqsədi yenə əhatə edir.
 import type { DesignLesson } from '../designLessonTypes';
 import type { Variant } from '../designLessonTypes';
@@ -16,7 +16,7 @@ export const lesson8: DesignLesson = {
   notices,
   cards: [
     {
-      type: 'intro', id: 'u2d8_c01', badge: 'Bölmə söhbəti', subtitle: 'Kursun açılış ziyafəti və qeydiyyat masası. Öyrəndiklərin bir yerdə.', start: 'Söhbətə başla',
+      type: 'intro', id: 'u2d8_c01', badge: 'Bölmə söhbəti', subtitle: 'Kursun yeni mərhələsinin ziyafəti və qeydiyyat masası. Öyrəndiklərin bir yerdə.', start: 'Söhbətə başla',
       goals: [
         { icon: 'chat', text: 'Qeydiyyatda ad, soyad, telefon, e-poçt və yaşımı verə bilirəm.' },
         { icon: 'wave', text: 'Hərf-hərf soruşa və eşitdiyimi yaza bilirəm.' },

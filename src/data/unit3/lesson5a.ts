@@ -62,7 +62,7 @@ export const lesson5a: DesignLesson = {
     },
     {
       type: 'match', id: 'u3d5a_c05', number: 5, title: 'Kim nə dedi?', why: 'He və she fərqini tapdın.', hint: 'Hər cümlənin birinci sözünə bax: kişi, qadın, yoxsa özü?',
-      prompt: 'Video zəngdə üç dost hal-əhvaldan danışır.\nHər cümləyə mənasını qoş.',
+      prompt: 'Dil klubunun video zəngində üç üzv hal-əhvaldan danışır.\nHər cümləyə mənasını qoş.',
       rows: [{ en: 'He is fine.', az: 'O (kişi) yaxşıdır.', from: 'other', voice: 'strangerF' }, { en: 'She is OK.', az: 'O (qadın) normaldır.', from: 'other', voice: 'strangerM' }, { en: "I'm not great.", az: 'Mən çox yaxşı deyiləm.', from: 'other' }],
       extra: ['O (kişi) normaldır.'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex('He is fine. — O (kişi) yaxşıdır.; She is OK. — O (qadın) normaldır.; I\'m not great. — Mən çox yaxşı deyiləm.', 'He kişi, she qadın haqqındadır; fine və OK da fərqlidir.', 'He is fine. — kişi; She is fine. — qadın.', 'She is OK. He is fine.'))],
@@ -135,7 +135,7 @@ export const lesson5a: DesignLesson = {
       variants: [wrongPerson('he', 'Germany'), other("She's from Germany.", ex("She's from Germany.", 'Qadın haqqında She’s from, sonra ölkə: Germany.', "She's from Germany. — ölkə; She's German. — millət.", "She's from France."))],
       review: { scenes: ['u3/hostel'],
         title: 'Mesaj yaz', why: 'Kişi haqqında — He’s from.', hint: 'Kişi haqqında yazırsan; “-dandır” hissəsi ayrıca sözdür.',
-        prompt: 'Hostelin çatına yazırsan: yeni otaq yoldaşın İrandan olan bir oğlandır.\nSözlərdən cümlə qur.', placeholder: 'Sözlərə toxun',
+        prompt: 'Hostelin çatına yazırsan: hostelin yeni qonağı İrandan olan bir oğlandır.\nSözlərdən cümlə qur.', placeholder: 'Sözlərə toxun',
         tiles: ['from', "He's", "She's", 'Iran', 'at', 'Turkish', '.'], rule: heFrom('Iran'),
         variants: [wrongPerson('she', 'Iran'), other("He's from Iran.", ex("He's from Iran.", 'Kişi haqqında He’s from, sonra ölkə: Iran.', "He's from Iran. — kişi; She's from Iran. — qadın.", "He's from Turkey."))],
       },

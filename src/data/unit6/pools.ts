@@ -27,9 +27,9 @@ const each = (field: string, short: string, explain: Explanation): Variant => ({
 const LIKE_A = ex('alma → Sevir, portağal → Sevir, banan → Sevmir', 'I like — sevirəm; I don’t like — sevmirəm.', "I like oranges. — portağal sevirəm; I don't like bananas. — banan sevmirəm.", "I like apples. I like oranges. I don't like bananas.");
 const LIKE_B = ex('portağal → Sevir, banan → Sevmir, limon → Sevir', 'I like — sevirəm; I don’t like — sevmirəm.', "I like bananas. — banan sevirəm; I don't like bananas. — banan sevmirəm.", "I like oranges. I don't like bananas. I like lemons.");
 const ORDER_A = "Can I have a sandwich, please? Water, please. That's all, thanks.";
-const ORDER_B = "Can I have a salad, please? Tea, please. That's all, thanks.";
+const ORDER_B = "Can I have a sandwich, please? Tea, please. That's all, thanks.";
 const SHEET_A = ex('sendviç, su', '{B} iki şey istədi: a sandwich və water. That’s all — başqa heç nə.', 'sandwich — sendviç; water — su; salad — salat; coffee — qəhvə.', ORDER_A);
-const SHEET_B = ex('salat, çay', '{F} iki şey istədi: a salad və tea. That’s all — başqa heç nə.', 'salad — salat; tea — çay; juice — şirə; cheese — pendir.', ORDER_B);
+const SHEET_B = ex('sendviç, çay', '{F} iki şey istədi: a sandwich və tea. That’s all — başqa heç nə.', 'sandwich — sendviç; tea — çay; juice — şirə; cheese — pendir.', ORDER_B);
 
 export const unit6Pools: Record<string, TaskWithReview[]> = {
   // Dərs 1 — Tea or coffee? · Coffee, please. · No, thanks. · water · juice. Vəziyyətlər: ofis; qatar; {B:gen} evi.
@@ -171,13 +171,13 @@ export const unit6Pools: Record<string, TaskWithReview[]> = {
           each('qəhvə', '{B} qəhvə istəmədi. O dedi: Water, please. That’s all, thanks.', SHEET_A),
           each('su', '{B} su da istədi: Water, please.', SHEET_A),
         ] },
-      { type: 'choice', heard: { who: 'F' }, title: 'Vərəqdə işarələ', why: '{F} salat və çay istədi: Can I have a salad, please? Tea, please.', hint: '{F} neçə şey istəyir? please-dən əvvəlki sözlərə qulaq as.',
+      { type: 'choice', heard: { who: 'F' }, title: 'Vərəqdə işarələ', why: '{F} sendviç və çay istədi: Can I have a sandwich, please? Tea, please.', hint: '{F} neçə şey istəyir? please-dən əvvəlki sözlərə qulaq as.',
         prompt: 'Hava limanının kafesində {F} sifariş verir.\n{F} nə istədi? Vərəqdə işarələ.', audio: ORDER_B,
-        options: ['çay', 'salat', 'pendir', 'şirə'], answer: 'çay, salat', sheet: { title: 'SİFARİŞ', subtitle: 'Hava limanı kafesi · {F}', answers: ['çay', 'salat'] },
+        options: ['çay', 'sendviç', 'pendir', 'şirə'], answer: 'çay, sendviç', sheet: { title: 'SİFARİŞ', subtitle: 'Hava limanı kafesi · {F}', answers: ['çay', 'sendviç'] },
         variants: [
           each('çay', '{F} çay da istədi: Tea, please.', SHEET_B),
-          each('salat', '{F} salat istədi: Can I have a salad, please?', SHEET_B),
-          each('pendir', '{F} pendir istəmədi. O dedi: Can I have a salad, please?', SHEET_B),
+          each('sendviç', '{F} sendviç istədi: Can I have a sandwich, please?', SHEET_B),
+          each('pendir', '{F} pendir istəmədi. O dedi: Can I have a sandwich, please?', SHEET_B),
           each('şirə', '{F} şirə istəmədi. O dedi: Tea, please. That’s all, thanks.', SHEET_B),
         ] }),
     task('b6_d5_p5',

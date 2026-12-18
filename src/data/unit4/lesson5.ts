@@ -27,7 +27,7 @@ export const lesson5: DesignLesson = {
   notices,
   cards: [
     {
-      type: 'intro', id: 'u4d5_c01', badge: 'Ailə və insanlar', subtitle: '{F} video zəngdə ailə albomunu göstərir və sənin ailəni soruşur.', start: 'Dərsə başla',
+      type: 'intro', id: 'u4d5_c01', badge: 'Ailə və insanlar', subtitle: '{F} video zəngdə ailə albomunu göstərir və öz ailəsindən danışır.', start: 'Dərsə başla',
       goals: [
         { icon: 'wave', text: 'Qardaşım, bacım olduğunu deyə bilirəm.' },
         { icon: 'chat', text: 'Ailəm haqqında eşitdiyimi başa düşürəm.' },
@@ -96,7 +96,7 @@ export const lesson5: DesignLesson = {
     },
     {
       type: 'voice', id: 'u4d5_c15', replyBy: 'F', number: 7, title: 'Səslə de', why: '“Qardaşım və bacım var” — I have a brother and a sister.', hint: 'Əvvəl “var” üçün I have, sonra iki ailə sözünü and ilə birləşdir.',
-      prompt: 'Video zəngdə {f} sənin ailən haqqında maraqlanır. Qardaşın və bacın var.\nBunu de.', reply: 'Oh, nice!',
+      prompt: 'Video zəngdə {f} öz ailəsindən danışır. Sənin qardaşın və bacın var.\nBunu de.', reply: 'Oh, nice!',
       rule: said(String.raw`^(?:hi\s*[,!.]?\s*)?i\s+have\s+a\s+(?:brother\s+and\s+a\s+sister|sister\s+and\s+a\s+brother)\s*[.!]?$`, 'I have a brother and a sister.'),
       variants: [...HAVE_FIRST('I have a brother and a sister.'), haveOther('I have a brother and a sister.')],
       review: {
@@ -158,7 +158,7 @@ export const lesson5_2: DesignLesson = {
     },
     {
       type: 'write', id: 'u4d5_c07', number: 7, title: 'Cümlə qur', why: '“Bacım yoxdur” — I don\'t have a sister.', hint: '“yoxdur” üçün have-dən əvvəl hansı söz gəlir?',
-      prompt: '{F} mesajda bacın olub-olmadığını soruşur. Tutaq ki, bacın yoxdur.\nSözlərdən cümlə qur.', placeholder: 'Sözlərə toxun',
+      prompt: 'Kurs yoldaşın mesajda bacın olub-olmadığını soruşur. Tutaq ki, bacın yoxdur.\nSözlərdən cümlə qur.', placeholder: 'Sözlərə toxun',
       tiles: ['have', 'I', 'sister', "don't", 'a', 'not', 'am', '.'], rule: exact("I don't have a sister."),
       variants: [...HAVE_MISTAKES("I don't have a sister."), familyOther("I don't have a sister.")],
       review: {

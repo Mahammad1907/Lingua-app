@@ -21,7 +21,7 @@ export const lesson3a: DesignLesson = {
       title: "Adını yaz",
       why: "Adını latın hərfləri ilə yazdın.",
       hint: "Adında ə, ş, ç varsa, pasportdakı kimi yaz (Ş → SH, Ə → A).",
-      prompt: "Kursun siyahısı ingiliscə yazılır. Müəllim yazır.\nAdını latın hərfləri ilə yaz.",
+      prompt: "Yeni qrupun siyahısı ingiliscə yazılır. Yeni müəllim yazır.\nAdını latın hərfləri ilə yaz.",
       placeholder: "Adını yaz",
       chat: {"partner": "Kurs müəllimi", "from": "other", "voice": "strangerF", "lines": [{"from": "other", "voice": "strangerF", "text": "Hello! What's your name?"}]},
       rule: own(NAME, '[ad]'),

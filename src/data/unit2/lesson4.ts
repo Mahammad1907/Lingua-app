@@ -152,9 +152,9 @@ export const lesson4Part2: DesignLesson = {
     },
     {
       type: 'voice', id: 'u2d4_c12', number: 12, title: 'Hərf-hərf soruş', why: 'Hərf-hərf deməyi xahiş etdin.', hint: 'Bu dərsin xahişini xatırla.',
-      prompt: 'Sən resepsiyaçısan: qonaq şəhərini deyir, sən onu tanımırsan.\nHərf-hərf deməsini xahiş et.', audio: "It's Tbilisi.", reply: "It's T-B-I-L-I-S-I.",
+      prompt: 'Sən resepsiyaçısan: qonaq şəhərini deyir, amma yazılışını bilmirsən.\nHərf-hərf deməsini xahiş et.', audio: "It's Tbilisi.", reply: "It's T-B-I-L-I-S-I.",
       rule: askSpell,
-      variants: [other('Can you spell it, please?', ex('Can you spell it, please?', 'Adı tanımırsan — hərf-hərf deməsini xahiş edirsən.', 'Can you spell it, please? — hərf-hərf; Say that again, please. — bir də.', 'Tbilisi? Can you spell it, please?'))],
+      variants: [other('Can you spell it, please?', ex('Can you spell it, please?', 'Yazılışını bilmirsən — hərf-hərf deməsini xahiş edirsən.', 'Can you spell it, please? — hərf-hərf; Say that again, please. — bir də.', 'Tbilisi? Can you spell it, please?'))],
       review: {
         title: 'Hərf-hərf soruş', why: 'Hərf-hərf deməyi xahiş etdin.', hint: 'Bu dərsin xahişini xatırla.',
         prompt: 'Kursda yeni yoldaş soyadını deyir. Formaya yazmalısan.\nHərf-hərf deməsini xahiş et.', audio: "It's Guliyeva.", reply: "It's G-U-L-I-Y-E-V-A.",
@@ -182,9 +182,9 @@ export const lesson4Part2: DesignLesson = {
     },
     {
       type: 'write', id: 'u2d4_c15', number: 6, title: 'Mesajla xahiş et', why: 'Hərf-hərf yazmağı xahiş etdin.', hint: 'Bu hissənin xahişini xatırla.',
-      prompt: 'Sən resepsiyaçısan: qonaq səsli mesaj göndərib, şəhərinin adını tanımırsan.\nYaz: hərf-hərf yazmasını xahiş et.', placeholder: 'Mesajını yaz',
+      prompt: 'Sən resepsiyaçısan: qonaq səsli mesaj göndərib, şəhərinin adının yazılışını bilmirsən.\nYaz: hərf-hərf yazmasını xahiş et.', placeholder: 'Mesajını yaz',
       chat: { partner: 'Qonaq', from: 'other', voice: 'strangerF', lines: [{ from: 'other', voice: 'strangerF', text: '🎤' }] }, rule: askSpell,
-      variants: [other('Can you spell it, please?', ex('Can you spell it, please?', 'Adı tanımırsan — hərf-hərf yazmasını xahiş edirsən.', 'Can you spell it, please? — hərf-hərf; Say that again, please. — bir də.', 'Tbilisi? Can you spell it, please?'))],
+      variants: [other('Can you spell it, please?', ex('Can you spell it, please?', 'Yazılışını bilmirsən — hərf-hərf yazmasını xahiş edirsən.', 'Can you spell it, please? — hərf-hərf; Say that again, please. — bir də.', 'Tbilisi? Can you spell it, please?'))],
       review: {
         title: 'Mesajla xahiş et', why: 'Hərf-hərf yazmağı xahiş etdin.', hint: 'Bu hissənin xahişini xatırla.',
         prompt: 'Yeni tanış səsli mesajda soyadını göndərib. Onu siyahıya yazmalısan.\nYaz: hərf-hərf yazmasını xahiş et.', placeholder: 'Mesajını yaz',

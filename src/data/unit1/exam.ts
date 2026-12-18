@@ -102,7 +102,7 @@ export const unit1Exam: DesignLesson[] = [{
     },
     {
       type: 'match', mode: 'reply', id: 'u1x_c11', number: 11, title: 'Cavab cütü', why: 'Hər cümləyə uyğun cavabı tapdın.',
-      prompt: 'Kursda fasilədir. Hər deyilənə bir cavab var.\nCümləyə toxun, sonra onun cavabını seç.',
+      prompt: 'Kursda dərs bitdi. Hər deyilənə bir cavab var.\nCümləyə toxun, sonra onun cavabını seç.',
       rows: [{ en: 'Thanks!', az: "You're welcome.", from: 'G' }, { en: 'How are you?', az: "I'm OK. And you?", from: 'B' }, { en: 'Goodbye!', az: 'Bye!', from: 'other', voice: 'strangerF' }],
       extra: ['You too.'],
       variants: [other('Bir cümlənin cavabı yerində deyil.', ex("Thanks! — You're welcome.; How are you? — I'm OK. And you?; Goodbye! — Bye!", 'Təşəkkürə, hal sualına və sağollaşmaya fərqli cavab verilir.', 'Thanks! → You’re welcome; Goodbye! → Bye!', "Thank you! — You're welcome."))],

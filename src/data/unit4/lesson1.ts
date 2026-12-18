@@ -263,7 +263,7 @@ export const lesson1_2: DesignLesson = {
     },
     {
       type: 'voice', id: 'u4d1_c13', replyBy: 'F', number: 12, title: 'Səslə cavab', why: 'Qonağı qarşıladın: Welcome!', hint: 'Qonaq gələndə deyilən yeni sözü xatırla.',
-      prompt: '{F} ilk dəfə sənin evinə gəlir. Qapını açırsan.\nOnu qarşıla.', reply: 'Thank you!',
+      prompt: '{F} sənə qonaq gəlir. Qapını açırsan.\nOnu qarşıla.', reply: 'Thank you!',
       rule: said(WELCOME, 'Hello! Welcome!'),
       variants: [...welcomeMistakes, other('Welcome!', ex('Welcome!', 'Qonağı qarşılayanda Welcome! deyilir.', 'Welcome! — qonaq gəlir; Goodbye! — qonaq gedir.', 'Hello! Welcome!'))],
       review: {

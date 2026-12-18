@@ -52,7 +52,7 @@ export const lesson1a: DesignLesson = {
       ],
       review: {
         title: 'Dinlə və seç', why: '“two” — iki.', hint: 'Rəqəmin ilk səsinə qulaq as.',
-        prompt: 'Ofis binasının liftindəsən.\nİş yoldaşı nəsə deyir. Hansı düyməni basırsan?', audio: 'Excuse me, two, please.',
+        prompt: 'Kurs binasının liftindəsən.\nKurs yoldaşı nəsə deyir. Hansı düyməni basırsan?', audio: 'Excuse me, two, please.',
         options: ['3', '1', '2'], answer: '2',
         variants: [
           pick('3', '“three” — üç, səsdə isə başqa rəqəm var.', ex('2', 'Səsdə “two” deyilir, “three” yox.', 'Two, please. — iki; Three, please. — üç.', 'Excuse me, two, please.')),
@@ -117,7 +117,7 @@ export const lesson1a: DesignLesson = {
       variants: [other('Rəqəm + please.', ex('Excuse me, two, please.', 'Sənə 2-ci mərtəbə lazımdır: rəqəmi de və “please” əlavə et.', 'Two, please. — iki; Three, please. — üç.', 'Excuse me, two, please.'))],
       review: {
         title: 'Mərtəbəni de', why: 'Rəqəmi dedin və nəzakətlə xahiş etdin.', hint: 'Əvvəl diqqəti çək, sonra rəqəmi de və xahişi nəzakətli et.',
-        prompt: 'Ofis liftində 5-ci mərtəbəyə gedirsən, düymələr yanındakı adamın tərəfindədir.\nNəzakətlə xahiş et.', reply: 'Five. OK!',
+        prompt: 'Kurs binasının liftində 5-ci mərtəbəyə gedirsən, düymələr yanındakı adamın tərəfindədir.\nNəzakətlə xahiş et.', reply: 'Five. OK!',
         rule: floor('five', '5', 'Excuse me, five, please.', 'Five, please.'),
         variants: [other('Rəqəm + please.', ex('Excuse me, five, please.', 'Sənə 5-ci mərtəbə lazımdır: rəqəmi de və “please” əlavə et.', 'Five, please. — beş; Four, please. — dörd.', 'Excuse me, five, please.'))],
       },

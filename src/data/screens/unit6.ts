@@ -34,7 +34,7 @@ function askAndAct(): ScreenOverride {
     type: 'voice', screen: 'S2.hazirla', channel: 'face', replyBy: 'F', title: 'Soruş və hazırla',
     why: 'Soruşdun, cavabı eşitdin və ona görə hazırladın.',
     hint: 'Zövq soruşanda sual kiçik bir sözlə başlayır.',
-    prompt: '{F:dat} qəhvə hazırlayırsan.\nSüd qatmazdan əvvəl onun zövqünü soruş.',
+    prompt: '{F:dat} ikinci fincan qəhvə hazırlayırsan.\nSüd qatmazdan əvvəl onun zövqünü soruş.',
     rule: said(askLike('milk'), 'Do you like milk?', '{NE:F}, do you like milk?', 'Do you like milk, {NE:F}?'),
     variants: [
       ...askMistakes('milk', 'coffee|tea|sugar|juice|water', 'Do you like milk?', 'Do you like milk?'),

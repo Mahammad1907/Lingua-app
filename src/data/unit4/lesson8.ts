@@ -155,12 +155,12 @@ export const lesson8: DesignLesson = {
     },
     {
       type: 'write', id: 'u4d8_c10', number: 10, keypad: true, title: 'Yaşı yığ', why: 'Yaşı rəqəmlə yığdın.', hint: 'Əvvəl onluğu, sonra təkliyi eşit.',
-      prompt: 'Tanışın dediyi yaşı yığ.', audio: 'Is he sixty-five?', placeholder: 'Yaş',
+      prompt: 'Tanışın soruşduğu yaşı yığ.', audio: 'Is he sixty-five?', placeholder: 'Yaş',
       rule: exact('65'),
       variants: [other('Rəqəmləri bir-bir yoxla.', ex('65', 'sixty — 60, five — 5: birlikdə 65.', 'sixty — 60; five — 5.', "He's sixty-five."))],
       review: {
         keypad: true, title: 'Yaşı yığ', why: 'Yaşı rəqəmlə yığdın.', hint: 'Bu yaşda da əvvəl onluğu, sonra təkliyi eşit.',
-        prompt: 'Tanışın dediyi yaşı yığ.', audio: 'Is she thirty-six?', placeholder: 'Yaş',
+        prompt: 'Tanışın soruşduğu yaşı yığ.', audio: 'Is she thirty-six?', placeholder: 'Yaş',
         rule: exact('36'),
         variants: [other('Rəqəmləri bir-bir yoxla.', ex('36', 'thirty — 30, six — 6: birlikdə 36.', 'thirty — 30; six — 6.', "She's thirty-six."))],
       },
@@ -212,7 +212,7 @@ export const lesson8: DesignLesson = {
       ],
       review: {
         title: 'İki mesaj yaz', why: 'Ananın adını və peşəsini yazdın.', hint: 'Anan qadındır — adını Dərs 3-dəki, peşəsini Dərs 7-dəki kimi yaz.',
-        prompt: 'Ananın adı Leyladur, mühəndisdir.\nİki mesaj yaz:\n1. Adı.\n2. Peşəsi.',
+        prompt: 'Ananın adı Leyladır, mühəndisdir.\nİki mesaj yaz:\n1. Adı.\n2. Peşəsi.',
         fields: [
           { id: 'u4d8_c13a', label: 'Birinci mesaj', placeholder: 'Adı', rule: exact('Her name is Leyla.'), purpose: 'adını demək', empty: 'Birinci mesajı da yaz.' },
           { id: 'u4d8_c13b', label: 'İkinci mesaj', placeholder: 'Peşəsi', rule: exact("She's an engineer.", 'She is an engineer.'), purpose: 'peşəsini demək', empty: 'İkinci mesajı da yaz.' },

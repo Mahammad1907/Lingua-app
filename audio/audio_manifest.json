@@ -2026,21 +2026,21 @@
    ]
   },
   {
-   "id": "friend_1d161854fc",
-   "role": "friend",
-   "text": "Can I have a salad, please? Tea, please. That's all, thanks.",
-   "say": "Can I have a salad, please? Tea, please. That's all, thanks.",
-   "sources": [
-    "a1_en_b6_d5/b6_d5_p4/review"
-   ]
-  },
-  {
    "id": "friend_9504f08319",
    "role": "friend",
    "text": "Can I have a sandwich, please?",
    "say": "Can I have a sandwich, please?",
    "sources": [
     "a1_en_b6_d5/u6d5_c08/review"
+   ]
+  },
+  {
+   "id": "friend_233fad290c",
+   "role": "friend",
+   "text": "Can I have a sandwich, please? Tea, please. That's all, thanks.",
+   "say": "Can I have a sandwich, please? Tea, please. That's all, thanks.",
+   "sources": [
+    "a1_en_b6_d5/b6_d5_p4/review"
    ]
   },
   {
@@ -6233,6 +6233,15 @@
    ]
   },
   {
+   "id": "narrator_f730fa2386",
+   "role": "narrator",
+   "text": "Anything else? — Yes, a coffee, please.",
+   "say": "Anything else? Yes, a coffee, please.",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c12"
+   ]
+  },
+  {
    "id": "narrator_695f7ac51e",
    "role": "narrator",
    "text": "Anything else? — Yes, a salad, please.",
@@ -6250,7 +6259,6 @@
    "text": "Anything else? — Yes, a sandwich, please.",
    "say": "Anything else? Yes, a sandwich, please.",
    "sources": [
-    "a1_en_b6_d5/u6d5_c12",
     "a1_en_b6_d5/u6d5_c12/review",
     "a1_en_b6_d8/u6d8_c06"
    ]
@@ -7224,15 +7232,6 @@
    ]
   },
   {
-   "id": "narrator_13707ad2ba",
-   "role": "narrator",
-   "text": "Can I have a salad, please? Tea, please. That's all, thanks.",
-   "say": "Can I have a salad, please? Tea, please. That's all, thanks.",
-   "sources": [
-    "a1_en_b6_d5/b6_d5_p4/review"
-   ]
-  },
-  {
    "id": "narrator_d2908cf6ab",
    "role": "narrator",
    "text": "Can I have a sandwich, please?",
@@ -7243,6 +7242,15 @@
     "a1_en_b6_d5/vocabulary",
     "a1_en_b6_d8/u6d8_c02",
     "a1_en_b6_d8/u6d8_c06"
+   ]
+  },
+  {
+   "id": "narrator_0d12dd4ec9",
+   "role": "narrator",
+   "text": "Can I have a sandwich, please? Tea, please. That's all, thanks.",
+   "say": "Can I have a sandwich, please? Tea, please. That's all, thanks.",
+   "sources": [
+    "a1_en_b6_d5/b6_d5_p4/review"
    ]
   },
   {
@@ -11960,10 +11968,10 @@
    ]
   },
   {
-   "id": "narrator_71adff1b59",
+   "id": "narrator_acc71f039b",
    "role": "narrator",
-   "text": "I like pizza. — Me too!",
-   "say": "I like pizza. Me too.",
+   "text": "I like pizza. — Oh, nice!",
+   "say": "I like pizza. Oh, nice.",
    "sources": [
     "a1_en_b6_d7/u6d7_c10"
    ]
@@ -17631,6 +17639,7 @@
    "text": "Oh, nice!",
    "say": "Oh, nice.",
    "sources": [
+    "a1_en_b6_d7/u6d7_c10",
     "a1_en_b6_d7/u6d7_c10/review"
    ]
   },

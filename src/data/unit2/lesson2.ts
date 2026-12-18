@@ -40,7 +40,7 @@ export const lesson2: DesignLesson = {
       ],
       review: {
         title: 'Dinlə və anla', why: 'Excuse me ilə nəzakətlə nömrəni soruşdu.', hint: 'Cümlənin iki hissəsinə ayrıca qulaq as.',
-        prompt: 'İşdə yeni iş yoldaşı yanına gəlir.\nO nə istəyir?', audio: "Excuse me, what's your phone number?",
+        prompt: 'Kursda yeni kurs yoldaşı yanına gəlir.\nO nə istəyir?', audio: "Excuse me, what's your phone number?",
         options: ['Üzr istəyir.', 'Telefon nömrəni nəzakətlə soruşur.', 'Adını soruşur.'], answer: 'Telefon nömrəni nəzakətlə soruşur.',
         variants: [
           pick('Üzr istəyir.', '“Excuse me” üzr deyil — diqqət çəkir.', ex('Telefon nömrəni nəzakətlə soruşur.', '“Excuse me” diqqəti çəkir, sonra nömrə sualı gəlir.', "Excuse me — diqqət; What's your phone number? — sual.", "Excuse me, what's your phone number?")),
@@ -56,8 +56,8 @@ export const lesson2: DesignLesson = {
       variants: [other("Sıra: What's your phone number?", ex("What's your phone number?", 'Əvvəl “phone”, sonra “number” gəlir.', "What's your phone number? — nömrə; What's your name? — ad.", "Hi! What's your phone number?"))],
       review: {
         title: 'Sualı qur', why: 'Sual düzgün sıradadır: phone number.', hint: 'Azərbaycancada “telefon nömrəsi” necə sıralanır? İngiliscə də elədir.',
-        prompt: 'Yeni iş yoldaşına mesaj yazırsan.\nSözlərdən nömrəsini soruşan sual qur.', placeholder: 'Sözlərə toxun',
-        chat: { partner: 'Yeni iş yoldaşı', from: 'other', voice: 'strangerM', lines: [{ from: 'other', voice: 'strangerM', text: 'Hello!' }] },
+        prompt: 'Yeni kurs yoldaşına mesaj yazırsan.\nSözlərdən nömrəsini soruşan sual qur.', placeholder: 'Sözlərə toxun',
+        chat: { partner: 'Yeni kurs yoldaşı', from: 'other', voice: 'strangerM', lines: [{ from: 'other', voice: 'strangerM', text: 'Hello!' }] },
         tiles: ['phone', "What's", 'your', 'number', 'is', 'name', '?'], rule: exact("What's your phone number?"),
         variants: [other("Sıra: What's your phone number?", ex("What's your phone number?", 'Əvvəl “phone”, sonra “number” gəlir.', "What's your phone number? — nömrə; What's your name? — ad.", "Excuse me, what's your phone number?"))],
       },
@@ -77,7 +77,7 @@ export const lesson2: DesignLesson = {
       variants: [...PHONE_MISTAKES, other("It's + nömrə.", ex(MY, 'Nömrəni “It’s” ilə başla və rəqəmləri bir-bir de.', "What's your phone number? — It's zero five zero…", "It's zero five five, two one nine, zero three, eight eight."))],
       review: {
         title: 'Nömrəni de', why: 'Nömrəni rəqəm-rəqəm dedin.', hint: 'Kartdakı kimi başla və rəqəmləri bir-bir de.',
-        prompt: 'Ofisdə yeni iş yoldaşı nömrəni soruşur.\nÖz nömrəni de (istəsən, uydurma nömrə).', audio: "Excuse me, what's your phone number?", reply: 'Thank you!',
+        prompt: 'Kursda yeni kurs yoldaşı nömrəni soruşur.\nÖz nömrəni de (istəsən, uydurma nömrə).', audio: "Excuse me, what's your phone number?", reply: 'Thank you!',
         rule: own(PHONE, MY),
         variants: [...PHONE_MISTAKES, other("It's + nömrə.", ex(MY, 'Nömrəni “It’s” ilə başla və rəqəmləri bir-bir de.', "What's your phone number? — It's zero five zero…", MY))],
       },
@@ -146,7 +146,7 @@ export const lesson2Part2: DesignLesson = {
       ],
       review: {
         title: 'Dinlə və anla', why: '“Yes, that\'s right.” — nömrə düzdür.', hint: 'Cavabın ilk sözünə qulaq as.',
-        prompt: 'Nömrəni oxuyub soruşdun. Ofisdə iş yoldaşın cavab verir.\nO nə deyir?', audio: "Yes, that's right.",
+        prompt: 'Nömrəni oxuyub soruşdun. Kursda kurs yoldaşın cavab verir.\nO nə deyir?', audio: "Yes, that's right.",
         options: ['Nömrə düzdür.', 'Nömrə səhvdir.', 'Bir daha deməyini istəyir.'], answer: 'Nömrə düzdür.',
         variants: [
           pick('Nömrə səhvdir.', 'Səsdə “Yes” var — razılıqdır.', ex('Nömrə düzdür.', '“Yes, that\'s right.” — razılıq, nömrə düzdür.', "Is that right? — sual; Yes, that's right. — təsdiq.", "Is that right? — Yes, that's right.")),
@@ -162,7 +162,7 @@ export const lesson2Part2: DesignLesson = {
       variants: [other('Bir cümlənin mənası yerində deyil.', ex("Is that right? — Düzdür?; What's your phone number? — Telefon nömrən nədir?; Thanks! — You're welcome. — Sağ ol! — Dəyməz.", 'Yoxlama, sual və təşəkkür fərqli işlərdir.', "Is that right? — yoxlayırsan; What's your phone number? — soruşursan.", 'Oh five five… Is that right?'))],
       review: {
         title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.',
-        prompt: 'Ofisdə nömrə mübadiləsi.\nHər cümləyə mənasını qoş.',
+        prompt: 'Kursda nömrə mübadiləsi.\nHər cümləyə mənasını qoş.',
         rows: [{ en: "It's oh five oh…", az: 'Nömrəm 050…-dir.', from: 'other', voice: 'strangerM' }, { en: "Yes, that's right.", az: 'Bəli, düzdür.', from: 'other', voice: 'strangerF' }, { en: 'Say that again, please.', az: 'Bunu bir daha deyin, zəhmət olmasa.', from: 'other' }],
         extra: ['Telefon nömrən nədir?'],
         variants: [other('Bir cümlənin mənası yerində deyil.', ex("It's oh five oh… — Nömrəm 050…-dır.; Yes, that's right. — Bəli, düzdür.; Say that again, please. — Bunu bir daha deyin, zəhmət olmasa.", 'Nömrə, təsdiq və xahiş fərqli işlərdir.', "Is that right? — sual; Yes, that's right. — cavab.", "Yes, that's right."))],
@@ -236,7 +236,7 @@ export const lesson2Part2: DesignLesson = {
       ],
       review: {
         title: 'Söhbəti tamamla', why: 'Qız yavaş danışmağı xahiş etdi.', hint: 'Nömrə çox sürətli idi — qız nə xahiş edir?',
-        prompt: 'Ofisdə nömrə mübadiləsi. Əskik sözü seç.',
+        prompt: 'Kursda nömrə mübadiləsi. Əskik sözü seç.',
         dialog: [{ from: 'other', voice: 'strangerF', text: "What's your phone number?" }, { from: 'other', voice: 'strangerM', text: "It's oh seven oh, two two one, eight eight, three oh." }],
         gap: { voice: 'strangerF', before: 'Sorry? More', after: ', please.' }, options: ['slowly', 'again', 'right'], answer: 'slowly',
         variants: [

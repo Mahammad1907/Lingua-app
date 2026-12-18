@@ -142,7 +142,7 @@ export const lesson7: DesignLesson = {
     },
     {
       type: 'write', id: 'u5d7_c07', number: 7, title: 'Mesaj yaz', why: 'İşdə olduğunu yazdın: I’m at work.', hint: '“İşdə” — at work, the olmadan.',
-      prompt: 'Sən işdəsən. {F} sənə yazır.\nCavab ver: işdəsən.', placeholder: 'Mesajını yaz',
+      prompt: 'Səhərdir, sən işdəsən. {F} sənə yazır.\nCavab ver: işdəsən.', placeholder: 'Mesajını yaz',
       chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "Hi! I'm at the cafe. Where are you?" }], reply: 'Oh, OK!' },
       rule: said(AT_WORK, "I'm at work."),
       variants: [
