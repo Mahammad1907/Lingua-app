@@ -65,11 +65,10 @@ export const scene = {
   doorShade: '#1E1B3A', doorInDim: 0.28,
 } as const;
 
-/** V2 S3 “Mini dialoq” scene (approved mockup v3/S3.html: .rcol, .rc, .ntag/.mnote, .sp.p.now): the see-through column
- *  over the place picture that holds the role card and the speech bubbles, the near-white cards on it, and the ring of
- *  the bubble that is speaking now. */
+/** V2 S3 “Mini dialoq” scene (approved mockup v3/S3.html: .rc, .ntag/.mnote, .sp.p.now): the near-white role card and
+ *  notes over the place picture, and the ring of the bubble that is speaking now. The see-through column behind them is
+ *  gone (owner, 18 Dec 2026). */
 export const talk = {
-  column: 'rgba(255,255,255,0.42)',
   card: 'rgba(255,255,255,0.95)',
   ring: d.lavenderMist,
 } as const;

@@ -529,6 +529,10 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const panelOpen = useRef(false);
   /** The size the card's scene grew to (S2: restored when a result panel closes). */
   const grownArt = useRef({ card: '', art: 1 });
+  /** Set when the screen grew and the fitting was reset just now: the fitting's run in the same commit still sees the old
+   *  state, so it waits for the next one (18 Dec 2026, R1 d4_c07 at 360×640: an old “compact rows” step landed on the fresh
+   *  state as “scroll”, the rows went back to full size and the board ran under the result panel). */
+  const fitReset = useRef(false);
   useEffect(() => {
     const was = lastViewH.current;
     // The same card keeps snug (17 Dec 2026): when the result panel replaces the footer, the screen grows for a moment —
@@ -536,7 +540,10 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     // S2 (owner 18 Dec 2026: the scene must not jump): its result panels come and go mid-card; when one closes the scene goes
     // back to the size it had grown to on this card (if that no longer fits, the steps below shrink it as always).
     const regrow = sceneScreen && task && 'screen' in task && task.screen === 'S2.hazirla' && grownArt.current.card === cardKey ? { art: grownArt.current.art, grown: true } : {};
-    if (viewport.h > was.h + 2 && was.h > 0 && (was.kb || was.snug === chromeSnug)) setFitS(fitNow.snug ? { ...freshFit, card: cardKey, snug: true, ...regrow } : { card: '', ...freshFit });
+    if (viewport.h > was.h + 2 && was.h > 0 && (was.kb || was.snug === chromeSnug)) {
+      fitReset.current = true;
+      setFitS(fitNow.snug ? { ...freshFit, card: cardKey, snug: true, ...regrow } : { card: '', ...freshFit });
+    }
     lastViewH.current = { h: viewport.h, snug: chromeSnug, kb: keyboardOpen };
   }, [viewport.h]); // eslint-disable-line react-hooks/exhaustive-deps
   // Measured height of the card (with the centring pad it had when it was laid out) and full-size picture heights.
@@ -552,6 +559,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     pics.current.h[key] = full; setPicTick(t => t + 1);
   }, [cardKey]);
   useEffect(() => {
+    if (fitReset.current) { fitReset.current = false; return; } // the reset's own re-render (box / kick) fits from the fresh state
     if (fullCard || keyboardOpen || !viewport.h || box.card !== cardKey || box.h <= 0) return;
     const f = fitNow;
     const avail = roomFor(viewport.h, f.snug);
@@ -1721,7 +1729,9 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         graded={result?.kind === 'two' ? result.graded : undefined} keep={reviewing ? keepFields[task.id]?.fields : undefined} /> : null}
       {/* Help sits under the answers, on the right: read the task, try, then ask for help. */}
       {notice ? <Text accessibilityLiveRegion="polite" style={s.notice}>{notice}</Text> : null}
-      {task.type === 'voice' && task.situation ? <SituationTalk who={bubbleWho} onSay={say} reaction={reaction || undefined}
+      {task.type === 'voice' && task.situation ? <SituationTalk who={bubbleWho} face={stranger} faceLabel={stranger ? s1Name : undefined} onSay={say} reaction={reaction || undefined}
+        // S1: after a right answer the learner's own sentence (spelling fixed, narrator) is heard from its bubble — the mint card's job (W1 the same).
+        onSayMine={s1 && single?.status === 'correct' && !held.length && !voiceRetry && said ? () => sayN(fixSpelling(said, single.spellingCorrections)) : undefined}
         mine={held.length ? said : result?.kind === 'single' && !voiceRetry ? said || undefined : undefined}
         tone={held.length ? 'partial' : single ? (single.status === 'correct' ? 'correct' : single.status === 'partial' ? 'partial' : 'wrong') : undefined} /> : null}
       {task.type === 'voice' && typing && !result ? <View style={{ gap: 6 }}>
@@ -1845,6 +1855,9 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         : task.type === 'drag' && task.scene && task.say ? task.people.map(p => task.say?.[p.id] ?? '').filter(english)
         : liveChatTask && task.type === 'match' ? task.rows.map(r => r.az).filter(english)
         : parts ? parts.map(p => p.mine ?? '').filter(english)
+        // S1 “Danış” (18 Dec 2026, 360×640: the mint card under the same sentence in the learner's bubble left the scene a
+        // 100 pt strip): as on W1, no mint card — the learner's bubble carries its own ▶ (SituationTalk onSayMine).
+        : task.type === 'voice' && task.screen === 'S1.cavab' && task.situation ? []
         : task.type === 'voice' ? [(task.situation && situationModel(task, said)) || task.rule.answers[0]].filter(english)
         // Listening: hear the recording again (not the Azerbaijani option you picked).
         : listeningTask && audio ? [audio].filter(english)

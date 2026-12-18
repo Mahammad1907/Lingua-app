@@ -280,7 +280,7 @@ export function S3Stage({ t, playing, rate, onRate, recording, small, keyboard }
       <StrangerPose art={t.art} text={aux.mouth || (st.line?.text ?? aux.lines[aux.lines.length - 1] ?? '')} playing={playing && Boolean(aux.mouth)} height={ph} left={FIG_LEFT + figW / 2} top={FIG_TOP} />
       {w > 0 ? <TableFront w={w} table={tableUnder(w, tableTop, FIG_LEFT + figW / 2 + (HANDS_X[0] - 0.5) * ph * TABLE_RATIO, FIG_LEFT + figW / 2 + (HANDS_X[1] - 0.5) * ph * TABLE_RATIO)} /> : null}
     </View>
-    <View style={[s.col, { left: FIG_LEFT + figW + COL_GAP }, small && s.colPlain]}>
+    <View style={[s.col, { left: FIG_LEFT + figW + COL_GAP }]}>
       <View style={s.card} accessibilityLabel={small || reveal ? role.name : `${role.name}. ${role.mood}. ${role.reason}`}>
         <Text style={s.cardName}>{role.name}</Text>
         {small || reveal ? null : <View style={s.cardRule}>
@@ -356,8 +356,8 @@ function situationPartsOf(t: S3Controller, turn: DialogueTurnData) {
 
 const s = StyleSheet.create({
   scene: { alignSelf: 'stretch', borderRadius: 22, overflow: 'hidden', backgroundColor: d.purpleSoft },
-  col: { position: 'absolute', right: 4, top: 6, bottom: 6, padding: 4, gap: 8, borderRadius: 18, backgroundColor: tk.column },
-  colPlain: { backgroundColor: 'transparent' },
+  // No see-through column behind the cards (owner, 18 Dec 2026: it ran from the role card down over the table); each card keeps its own background.
+  col: { position: 'absolute', right: 4, top: 6, bottom: 6, padding: 4, gap: 8 },
   card: { paddingHorizontal: 8, paddingVertical: 5, borderRadius: 14, backgroundColor: tk.card },
   cardName: { fontSize: 16, lineHeight: 20, color: d.title, ...font.extrabold },
   cardRule: { borderTopWidth: 1, borderTopColor: d.purpleSoft, paddingTop: 4, marginTop: 2 },

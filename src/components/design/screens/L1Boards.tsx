@@ -6,7 +6,10 @@
 //  • Nothing in English before the answer: a bubble shows only ▶ and the sound line; the lines open after the check (or
 //    with Kömək's “Mətni göstər”).
 //  • The same sign for everyone: the speaker's bubble turns purple and the light behind them comes on; ✓ = heard. The
-//    poses are all neutral before the answer (the target's “Thanks!” mouth only for the reaction after a right answer).
+//    poses are all neutral; each person lives as every talking face does (TalkingFace useFace, Faza 0, 18 Dec 2026): the
+//    mouth moves only while that person's own recording plays (their line, or the target's “Thanks!” after a right
+//    answer), the eyes blink, the picture breathes — reduce motion keeps them still. No listening pose: the owner's
+//    Paket 1 “listen” pictures redraw the whole head and body, so they would jump (measured, hesabat-18dek-3).
 //  • Giving: tap a person (the item goes to them); tap the given item to put it back on the plate (Codex R1 Q9: tap is the
 //    pilot's way; dragging is not built yet). One item only, so a second person simply takes it.
 import { Image } from 'expo-image';
@@ -17,6 +20,8 @@ import { Text } from '../../AppText'; // system font size capped (MAX_FONT_SCALE
 import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg';
 import type { ChoiceTask, GivePerson } from '../../../data/designLessonTypes';
 import { TABLE_ART, TABLE_PLACE, TABLE_PX, TABLE_RATIO, TRAY_PLATE } from '../../../data/screens/tableArt';
+import { TALKING_FACES } from '../../../data/talkingFaces';
+import { FaceLayers, PoseLayers, useFace } from '../TalkingFace';
 import { TableFront, tableShape, type Table } from './TableScene';
 import { resolveNames } from '../../../config/characters';
 import { ART_MIN, PX_TARGET, useArtFit, useArtLayout } from '../fit';
@@ -140,8 +145,6 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
         const { figH, figW, under, lift } = figs[i];
         const off = !shown.includes(p.label);
         const has = choice === p.label;
-        // “Thanks!”: only the mouth changes — a small layer over the same picture (tableArt.ts), so nobody jumps.
-        const talk = reaction && p.label === task.answer ? TABLE_ART[p.art].talk : null;
         const on = speaking === p.label;
         const name = resolveNames(p.label);
         return <View key={p.label} style={[b.col, { flex: COLS[i], paddingTop: BACK[i], marginBottom: lift - under }]}>
@@ -169,12 +172,8 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
             {on ? <View pointerEvents="none" style={b.glow}><Svg width="100%" height="100%"><Defs><RadialGradient id={`l${id}${i}`} cx="50%" cy="50%" rx="50%" ry="50%">
               <Stop offset="0" stopColor={scene.light} stopOpacity={0.95} /><Stop offset="1" stopColor={scene.light} stopOpacity={0} /></RadialGradient></Defs>
               <Ellipse cx="50%" cy="50%" rx="50%" ry="50%" fill={`url(#l${id}${i})`} /></Svg></View> : null}
-            <View style={{ height: figH, width: figW }}>
-              <Image source={TABLE_ART[p.art].src} style={StyleSheet.absoluteFill} contentFit="contain" />
-              {talk ? <Image source={talk.src} style={[b.talk, { left: talk.x * figW, top: talk.y * figH, width: talk.w * figW, height: talk.h * figH }]} contentFit="fill" /> : null}
-              {/* Turned off (owner, 17 Dec 2026): faded colours, not see-through — the same picture as a flat tint laid over it. */}
-              {off ? <Image source={TABLE_ART[p.art].src} style={[StyleSheet.absoluteFill, { opacity: scene.offOpacity }]} contentFit="contain" tintColor={scene.wall} /> : null}
-            </View>
+            {/* “Thanks!” (after a right answer) is said by the target in their own voice: the same mouth layers, so nobody jumps. */}
+            <Person p={p} text={reaction && p.label === task.answer ? reaction : p.line} playing={on} off={off} w={figW} h={figH} breathDelay={BREATH_DELAY[i]} />
           </Pressable>
         </View>;
       })}
@@ -201,6 +200,22 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
       ? { cx: cols[i].mid, bottom: table.top - table.dip(cols[i].mid) - ITEM_SINK, w: figs[i].figW * ITEM_W[item] }
       : PLATE_CUP(w)} /> : null}
   </View>;
+}
+
+/** Each person at the table starts breathing a third of a breath (3.6 s) after the one before, so they never move as one. */
+const BREATH_DELAY = [0, 1200, 2400];
+/** One person's picture with its life (TalkingFace useFace): İlora and Lamir with their talking face's layers (that face
+ *  is the top square of this same picture, measured by build-table-art.py), a pictured stranger with its table pose's
+ *  open-mouth and closed-eyes layers (PoseLayers). Every layer sits inside the breathing picture, so nothing moves apart. */
+function Person({ p, text, playing, off, w, h, breathDelay }: { p: GivePerson; text: string; playing: boolean; off: boolean; w: number; h: number; breathDelay: number }) {
+  const { mouth, closed, breathe } = useFace(p.voice, text, playing, false, h, breathDelay);
+  const face = p.art === 'ilora' ? TALKING_FACES.G : p.art === 'lamir' ? TALKING_FACES.B : null;
+  return <Animated.View style={[{ height: h, width: w }, breathe]}>
+    <Image source={TABLE_ART[p.art].src} style={StyleSheet.absoluteFill} contentFit="contain" />
+    {face ? <FaceLayers face={face} mouth={mouth} closed={closed} sz={w} /> : <PoseLayers pose={TABLE_ART[p.art]} mouth={Boolean(mouth)} closed={closed} w={w} h={h} />}
+    {/* Turned off (owner, 17 Dec 2026): faded colours, not see-through — the same picture as a flat tint laid over it. */}
+    {off ? <Image source={TABLE_ART[p.art].src} style={[StyleSheet.absoluteFill, { opacity: scene.offOpacity }]} contentFit="contain" tintColor={scene.wall} /> : null}
+  </Animated.View>;
 }
 
 /** Where the cup waits on the learner's plate: the tray is the dock's middle (dock bottom 8, cup 9 above the tray's
@@ -284,7 +299,6 @@ const b = StyleSheet.create({
   right: { borderWidth: 3, borderStyle: 'dashed', borderColor: d.actionLight, backgroundColor: scene.rightFill },
   glow: { position: 'absolute', left: 0, right: 0, top: 0, height: '72%' },
   reactIn: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
-  talk: { position: 'absolute' },
   side: { flex: 1, alignItems: 'flex-end' },
   allPill: { minHeight: 40, paddingHorizontal: 8, borderRadius: 999, backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center' },
   allRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },

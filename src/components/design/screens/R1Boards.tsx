@@ -197,7 +197,7 @@ export function ChatPickBoard({ task, choice, onPick, shown, mark, disabled }: {
               <Avatar who={l.from} size={32} face={l.face} label={l.face ? l.name : undefined} />
               <View style={[n.bubble, dense && { paddingVertical: 6 }]}>
                 <Text style={[n.from, { color: nameColor(l.from) }]}>{l.name}</Text>
-                <Text style={n.msgText}>{l.text}</Text>
+                <Text style={[n.msgText, dense && n.msgTextDense]}>{l.text}</Text>
               </View>
               {sel ? <View style={[n.tick, mark === 'wrong' && { backgroundColor: d.red }]}><Text style={n.tickText}>{mark === 'wrong' ? '✕' : '✓'}</Text></View> : null}
             </Pressable>;
@@ -254,6 +254,8 @@ const n = StyleSheet.create({
   bubble: { flexShrink: 1, backgroundColor: '#fff', borderTopLeftRadius: 20, borderTopRightRadius: 20, borderBottomRightRadius: 20, borderBottomLeftRadius: 6, paddingVertical: 11, paddingHorizontal: 16, shadowColor: d.shadow, shadowOpacity: .06, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 1 },
   from: { fontSize: 13, lineHeight: 17, fontWeight: '800' },
   msgText: { fontSize: 17, lineHeight: 23, fontWeight: '700', color: d.ink },
+  // Compact rows (dense): tighter lines, same letters — 360×640 wrong panel, 2-line messages (18 Dec 2026: the board ran 3 pt under the panel).
+  msgTextDense: { lineHeight: 21 },
   tick: { position: 'absolute', right: -4, top: -6, width: 22, height: 22, borderRadius: 11, backgroundColor: d.purple, borderWidth: 2, borderColor: '#fff', alignItems: 'center', justifyContent: 'center' },
   tickText: { color: '#fff', fontSize: 12, fontWeight: '900', lineHeight: 14 },
 });

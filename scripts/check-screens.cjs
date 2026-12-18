@@ -81,6 +81,9 @@ const SCREEN_RULES = {
       if (!p.line?.trim()) out.push(`${p.label}: sətir boşdur`);
       // A picture speaks only with its own voice (AGENTS 22): İlora never in a stranger's voice.
       if (GIVE_ART_VOICE[p.art] !== p.voice) out.push(`${p.label}: şəkil “${p.art}” ${GIVE_ART_VOICE[p.art] ?? '?'} səsi ilə danışır, datada ${p.voice}`);
+      // A pictured stranger's mouth moves with its own recording (Faza 0 canlılıq, 18 Dec 2026): its line, and the target's
+      // “Thanks!”, need a timeline in that voice (scripts/lib/lipsync-scene.json → build-lipsync.py).
+      if (/^stranger/.test(p.voice)) for (const l of [p.line, ...(p === target ? [g.thanks] : [])]) if (!(SCENE_LIPS[p.voice] ?? []).includes(l)) out.push(`${p.label}: “${l}” lipsync-scene.json-da (${p.voice}) yoxdur — ağız tərpənməz`);
       if (target && p !== target && p.line.replace(/[.!?]+$/, '') === target.line.replace(/[.!?]+$/, '')) out.push(`${p.label} hədəflə eyni sözü deyir — eşidərək ayırmaq olmur`);
     }
     if (new Set(labels).size !== labels.length) out.push('hər adamın ayrı adı');
@@ -401,6 +404,7 @@ fails('heard-li L1 tutulmalıdır', { ...l1, heard: { who: 'other' } }, 'audio /
 fails('chatPick-li L1 tutulmalıdır', { ...l1, chatPick: { lines: [] } }, 'audio / heard / chatPick olmaz');
 fails('boş sətir tutulmalıdır', { ...l1, give: { ...l1.give, people: l1People.map(p => p.label === l1Wrong ? { ...p, line: ' ' } : p) } }, `${l1Wrong}: sətir boşdur`);
 fails('başqa səslə danışan şəkil tutulmalıdır', { ...l1, give: { ...l1.give, people: l1People.map(p => p.art === 'ilora' ? { ...p, voice: 'strangerF' } : p) } }, 'şəkil “ilora”');
+fails('ağız xətti olmayan L1 yad sətri tutulmalıdır', { ...l1, give: { ...l1.give, people: l1People.map(p => p.art === 'bun' ? { ...p, line: "I'm OK." } : p) } }, 'lipsync-scene.json');
 fails('olmayan adamın izahı tutulmalıdır', { ...l1, variants: [...l1.variants, { ...l1.variants[0], match: { option: 'Uşaq' } }] }, 'variant “Uşaq” adamı yoxdur');
 fails('eyni adlı iki adam tutulmalıdır', { ...l1, options: [...l1.options.slice(0, 2), l1.options[0]], give: { ...l1.give, people: l1People.map((p, i) => i === 2 ? { ...p, label: l1People[0].label } : p) } }, 'hər adamın ayrı adı');
 const s1 = Object.values(list1).find(o => o.screen === 'S1.cavab');

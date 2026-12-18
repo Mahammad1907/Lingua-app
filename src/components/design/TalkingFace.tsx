@@ -11,7 +11,7 @@
 import { Image } from 'expo-image';
 import { useContext, useEffect, useId, useMemo, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
-import Animated, { cancelAnimation, Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { cancelAnimation, Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withTiming } from 'react-native-reanimated';
 import { LIP_SYNC, type LipRole } from '../../data/lipSync';
 import { TALKING_FACES, type FaceLayer, type FaceLayerName } from '../../data/talkingFaces';
 import { audioTimeOf, ownAudioFor } from '../../utils/lessonAudio';
@@ -41,9 +41,11 @@ function expand(timeline: string | undefined): string {
   return out;
 }
 
-/** The face's life, shared by the close face (TalkingFace) and the partner at the table (TableFace): the mouth for the
- *  recording's time, blinks, breathing (`sz`: the drawn picture's height, for the 0.5 % lift) and the smile. */
-export function useFace(role: LipRole, text: string, playing: boolean, smile: boolean | undefined, sz: number) {
+/** The face's life, shared by the close face (TalkingFace), the partner at the table (TableFace), the S3 stranger and
+ *  the three people at the L1 table: the mouth for the recording's time, blinks, breathing (`sz`: the drawn picture's
+ *  height, for the 0.5 % lift) and the smile. `breathDelay` (ms): where several people sit together (L1), each starts
+ *  breathing at its own moment, so the three never rise and fall as one. */
+export function useFace(role: LipRole, text: string, playing: boolean, smile: boolean | undefined, sz: number, breathDelay = 0) {
   const still = useReducedMotion();
   const steps = useMemo(() => expand(LIP_SYNC[audioKey(text)]?.[role]), [text, role]);
 
@@ -78,9 +80,10 @@ export function useFace(role: LipRole, text: string, playing: boolean, smile: bo
   const breath = useSharedValue(0);
   useEffect(() => {
     if (still) { cancelAnimation(breath); breath.value = 0; return; }
-    breath.value = withRepeat(withTiming(1, { duration: 1800, easing: Easing.inOut(Easing.sin) }), -1, true);
+    const cycle = withRepeat(withTiming(1, { duration: 1800, easing: Easing.inOut(Easing.sin) }), -1, true);
+    breath.value = breathDelay > 0 ? withDelay(breathDelay, cycle) : cycle;
     return () => cancelAnimation(breath);
-  }, [still, breath]);
+  }, [still, breath, breathDelay]);
   const breathe = useAnimatedStyle(() => ({ transform: [{ translateY: -0.005 * sz * breath.value }, { scaleY: 1 + 0.01 * breath.value }] }));
 
   const now = live ? shape : 'X'; // a stale shape from the last line never shows once the sound stops
@@ -102,7 +105,7 @@ export function FaceLayers({ face, mouth, closed, sz }: { face: (typeof TALKING_
 /** A pictured stranger's table pose (TABLE_ART): its open mouth while its own recording plays, and its closed eyes
  *  (the owner's blink pictures, 18 Dec 2026, eyes only) while it blinks — two separate layers, inside the same breathing
  *  picture, both always mounted (opacity 0), so neither waits to load and neither moves the face. */
-function PoseLayers({ pose, mouth, closed, w, h }: { pose: (typeof TABLE_ART)[keyof typeof TABLE_ART]; mouth: boolean; closed: boolean; w: number; h: number }) {
+export function PoseLayers({ pose, mouth, closed, w, h }: { pose: (typeof TABLE_ART)[keyof typeof TABLE_ART]; mouth: boolean; closed: boolean; w: number; h: number }) {
   const layer = (l: { src: number; x: number; y: number; w: number; h: number }, on: boolean) => <Image source={l.src} contentFit="fill" accessible={false}
     style={{ position: 'absolute', left: l.x * w, top: l.y * h, width: l.w * w, height: l.h * h, opacity: on ? 1 : 0 }} />;
   return <>{layer(pose.talk, mouth)}{pose.blink ? layer(pose.blink, closed) : null}</>;
@@ -148,9 +151,9 @@ export function TalkingFace({ who, text, playing, smile, video }: { who: Who; te
 export const SCENE_FACE_H = 250, KEYBOARD_FACE_H = 112;
 const FACE_TABLE_TOP = 30, FACE_TABLE_MIN = 18, FACE_TOP = 6;
 /** `who`: İlora / Lamir (their HD table pose, with every face layer) or a pictured stranger (SPEAK_STRANGER, e.g. the
- *  café's waiter: the table pose and its one open-mouth layer, shown while the recording's timeline is not closed — the
- *  timeline comes from the real recording in the pose's own voice, GIVE_ART_VOICE / scripts/lib/lipsync-scene.json;
- *  no blink or smile layer). */
+ *  café's waiter: the table pose, its one open-mouth layer, shown while the recording's timeline is not closed — the
+ *  timeline comes from the real recording in the pose's own voice, GIVE_ART_VOICE / scripts/lib/lipsync-scene.json —
+ *  and its closed-eyes layer; no smile layer). */
 export function TableFace({ who, text, playing, smile, place, keyboard }: { who: 'G' | 'B' | StrangerArt; text: string; playing: boolean; smile?: boolean; place: number; keyboard?: boolean }) {
   const stranger = who !== 'G' && who !== 'B';
   const pose = TABLE_ART[who === 'G' ? 'ilora' : who === 'B' ? 'lamir' : who];
@@ -182,8 +185,8 @@ export function TableFace({ who, text, playing, smile, place, keyboard }: { who:
 }
 
 /** V2 S3 “Mini dialoq” (approved mockup v3/S3.html .pfw/.pfi): the pictured stranger standing in the scene's left window,
- *  waist up — her table pose drawn `height` tall (the table edge and hands fall below the scene), with her one open-mouth
- *  layer while her own recording's timeline is not closed, and the same breathing as every talking face. */
+ *  waist up — the table pose drawn `height` tall (the table edge and hands fall below the scene), with its one open-mouth
+ *  layer while its own recording's timeline is not closed, its blinks and the same breathing as every talking face. */
 export function StrangerPose({ art, text, playing, height, left, top }: { art: StrangerArt; text: string; playing: boolean; height: number; left: number; top: number }) {
   const pose = TABLE_ART[art], width = Math.round(height * TABLE_RATIO);
   const { mouth, closed, breathe } = useFace(GIVE_ART_VOICE[art], text, playing, false, height);

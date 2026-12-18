@@ -133,7 +133,7 @@ export function ImageSlot({ scenes, height = 150 }: { scenes?: string[]; height?
 /** THE listening button (rule G6, 24 Nov 2026): every “listen” control uses this same round button and the ▶ icon. */
 export function SoundButton({ onPress, size = 48, playing, label = 'Dinlə', soft }: { onPress: () => void; size?: number; playing?: boolean; label?: string; soft?: boolean }) {
   // soft (25 Nov 2026): lavender round with a purple ▶ — used inside white cards (Uyğunlaşdır). Same ▶ icon everywhere.
-  return <Pop accessibilityRole="button" accessibilityLabel={playing ? 'Dinləmə gedir' : label} onPress={() => { tapHaptic(); onPress(); }} hitSlop={4}
+  return <Pop accessibilityRole="button" accessibilityLabel={playing ? 'Dinləmə gedir' : label} onPress={() => { tapHaptic(); onPress(); }} hitSlop={Math.max(4, Math.ceil((44 - size) / 2))}
     style={[s.playRound, soft && { backgroundColor: d.purpleSoft }, { width: size, height: size, borderRadius: size / 2 }]}>
     <View style={{ marginLeft: size * .06 }}><SoundIcon size={size * .46} color={soft ? d.purple : '#fff'} /></View>
   </Pop>;
@@ -251,16 +251,19 @@ export function ChatThread({ partner, from, lines, mine, placeholder, mark, chip
  *  After an answer, under the partner's line: the learner's answer (green right, orange partial or a part missing, red
  *  wrong) and — only after a right or partial answer — the partner's reaction. Before the answer the soft “Sənin cavabın”
  *  place (WaitBubble) sits in the Kömək row, so the screen is no taller than an ordinary speaking task. */
-export function SituationTalk({ mine, tone, reaction, who, onSay }: { mine?: string; tone?: 'correct' | 'partial' | 'wrong';
+export function SituationTalk({ mine, tone, reaction, who, face, faceLabel, onSay, onSayMine }: { mine?: string; tone?: 'correct' | 'partial' | 'wrong';
+  /** The partner's pictured face (a stranger without a character, e.g. the café's waiter) — never the grey circle. */ face?: FaceArt; faceLabel?: string;
+  /** S1 after a right answer (18 Dec 2026, as W1): ▶ beside the learner's bubble instead of the result panel's mint card. */ onSayMine?: () => void;
   reaction?: string; who: Who; onSay?: (t: string) => void }) {
   const dense = useContext(DenseFit);
   if (!mine && !reaction) return null;
   const color = tone === 'correct' ? d.greenText : tone === 'wrong' ? d.redText : tone === 'partial' ? d.action : d.purple;
+  const bubble = mine ? <View accessibilityLabel={`Sənin cavabın: ${mine}`} style={[s.outBubble, { backgroundColor: color, borderColor: color }, dense && { paddingVertical: 8 }, onSayMine && { alignSelf: 'auto', flexShrink: 1 }]}>
+    <Text style={[s.bubbleText, { color: '#fff' }]}>{nameSlot(mine)}</Text></View> : null;
   return <View style={{ gap: dense ? 6 : 8 }}>
-    {mine ? <Pops on><View accessibilityLabel={`Sənin cavabın: ${mine}`} style={[s.outBubble, { backgroundColor: color, borderColor: color }, dense && { paddingVertical: 8 }]}>
-      <Text style={[s.bubbleText, { color: '#fff' }]}>{nameSlot(mine)}</Text></View></Pops> : null}
+    {mine ? <Pops on>{onSayMine ? <View style={s.mineRow}><SoundButton size={28} label={`Dinlə: ${mine}`} onPress={onSayMine} />{bubble}</View> : bubble}</Pops> : null}
     {reaction ? <Reanimated.View entering={FadeInDown.springify().damping(14)} style={s.inRow}>
-      <Avatar who={who} /><Pressable accessibilityRole="button" accessibilityHint="Dinləmək üçün toxun" onPress={() => onSay?.(reaction)} style={s.inBubble}>
+      <Avatar who={who} face={face} label={faceLabel} /><Pressable accessibilityRole="button" accessibilityHint="Dinləmək üçün toxun" onPress={() => onSay?.(reaction)} style={s.inBubble}>
         <Text style={s.bubbleText}>{reaction}</Text></Pressable></Reanimated.View> : null}
   </View>;
 }
@@ -1294,6 +1297,7 @@ const s = StyleSheet.create({
   chipText: { color: '#fff', fontSize: 17, ...font.extrabold },
   reading: { color: d.purple, fontSize: 17, textAlign: 'center', ...font.extrabold },
   inRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
+  mineRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 6 },
   inBubble: { maxWidth: '78%', paddingHorizontal: 16, paddingVertical: 11, borderRadius: 20, borderBottomLeftRadius: 6, backgroundColor: '#fff', ...shadow, shadowOpacity: .06 },
   bubbleText: { color: d.ink, fontSize: 17, lineHeight: 23, ...font.bold },
   thread: { borderRadius: 24, backgroundColor: '#F7F6FC', borderWidth: 1, borderColor: '#EEF0F5' },
