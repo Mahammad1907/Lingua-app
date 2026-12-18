@@ -218,6 +218,9 @@ export function useS2Act(o: {
   /** The mic's own messages (no permission, too short, not heard): a technical notice, never a wrong question. */
   const onMicMessage = (text: string) => {
     if (!text || text === 'Hazırlanır…') { if (aux.msg !== text) setAux({ msg: text }); return; }
+    // Already shown: nothing. The mic panel hands its message over in an effect that runs again on every render (this
+    // function is new each time), and `tech` always makes a new state — without this the two looped (React #185).
+    if (aux.msg === text) return;
     apply([{ type: 'tech' }], () => ({ msg: text }));
   };
   const give = () => { o.stopAudio(); apply([{ type: 'act', choice: aux.poured ? ADDED : PLAIN }]); };
