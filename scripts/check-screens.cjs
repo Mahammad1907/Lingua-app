@@ -25,7 +25,7 @@ const { voicedLines, roleOfWho } = require('../src/utils/voiceRole.ts');
 const { resolveNames } = require('../src/config/characters.ts');
 const D = require('../src/utils/screens/dialogue.ts');
 const { SPEAK_PLACE, SPEAK_STRANGER } = require('../src/data/screens/speakScene.ts');
-const { TABLE_ART } = require('../src/data/screens/tableArt.ts');
+const { TABLE_ART, TABLE_PLACE } = require('../src/data/screens/tableArt.ts');
 const SCENE_LIPS = JSON.parse(fs.readFileSync(require('node:path').join(__dirname, 'lib/lipsync-scene.json'), 'utf8'));
 
 // ── 2. Rules per screen ──
@@ -136,7 +136,37 @@ const SCREEN_RULES = {
     if (!['G', 'B', 'F'].includes(t.speaker)) out.push('S1.basla: cavab verən personaj (speaker) adla verilir — üzü çəkilir');
     return [...out, ...s1Common(t0, t, 'S1.basla')];
   },
+  // S1.novbe “Növbə sənindir” (Faza 1, FAZA1_PILOT_PLANI §1): two people at a table talk first (overheard), each in the
+  // voice of their own picture; the first one is the task's speaker (who then turns to the learner and reacts). What is
+  // heard is never a right answer (AGENTS 21: the learner says their own sentence, not the one heard).
+  'S1.novbe'(t0) {
+    if (t0.type !== 'voice') return ['S1.novbe = voice'];
+    const t = resolveNames(t0);
+    const out = [];
+    const ov = t.overheard;
+    if (t.audio || t.dialogue || t.act) out.push('S1.novbe: audio / dialogue / act olmaz — eşidilənlər overheard-dadır');
+    if (!ov || ov.people?.length !== 2) return [...out, 'S1.novbe: masada iki nəfər danışır (overheard.people = 2)'];
+    if (!TABLE_PLACE_KEYS.includes(ov.place)) out.push(`S1.novbe: yer “${ov.place}” TABLE_PLACE-də yoxdur`);
+    if (!['G', 'B', 'F'].includes(t.speaker)) out.push('S1.novbe: öyrənənə dönən personaj (speaker) adla verilir');
+    else if (roleOfWho(t.speaker, '') !== ov.people[0].voice) out.push(`S1.novbe: ilk danışan (${ov.people[0].label}) speaker deyil — sonra öyrənənə o dönür`);
+    if (ov.people[0].art === ov.people[1].art) out.push('S1.novbe: masada iki ayrı adam');
+    if (!t.reply?.trim()) out.push('S1.novbe-də reaksiya (reply) yoxdur');
+    for (const p of ov.people) {
+      if (!p.line?.trim()) out.push(`${p.label}: sətir boşdur`);
+      if (!TABLE_ART[p.art]) out.push(`${p.label}: “${p.art}” masa şəkli yoxdur`);
+      // A picture speaks only with its own voice (AGENTS 22), and a pictured stranger's mouth needs its timeline.
+      if (GIVE_ART_VOICE[p.art] !== p.voice) out.push(`${p.label}: şəkil “${p.art}” ${GIVE_ART_VOICE[p.art] ?? '?'} səsi ilə danışır, datada ${p.voice}`);
+      if (/^stranger/.test(p.voice) && !(SCENE_LIPS[p.voice] ?? []).includes(p.line)) out.push(`${p.label}: “${p.line}” lipsync-scene.json-da (${p.voice}) yoxdur — ağız tərpənməz`);
+      // The heard line is never the learner's answer (repeating it is not speaking — AGENTS 21).
+      if (L.gradeText(t, p.line, true, {}).status === 'correct' || L.gradeText(t, p.line, false, {}).status === 'correct') out.push(`eşidilən “${p.line}” düz cavab sayılır — öyrənən onu təkrar edər`);
+    }
+    // The first one's lines (the question, then the reaction) are in their voice; the second one says only their line.
+    for (const x of [ov.people[0].line, t.reply]) if (!voicedLines(t).some(l => l.text === x && l.role === ov.people[0].voice)) out.push(`“${x}” ${ov.people[0].label} səsi ilə deyilmir`);
+    if (t.situation?.parts?.length) out.push('S1.novbe: cavab bir cümlədir (situation.parts boş)');
+    return [...out, ...s1Common(t0, t, 'S1.novbe')];
+  },
 };
+const TABLE_PLACE_KEYS = Object.keys(TABLE_PLACE);
 /** What every S1 mode shares: who speaks is in the data, a known channel, the situation (who, Kömək's examples that are
  *  graded right, the goal's parts), and no task text that hands over the answer. */
 function s1Common(t0, t, mode) {
@@ -157,7 +187,7 @@ function s1Common(t0, t, mode) {
       const g = L.gradeText(t, x, true, {});
       if (g.status !== 'correct') out.push(`nümunə “${x}” düz sayılmır (${g.status})`);
     }
-    if (si.parts) {
+    if (si.parts && !(mode === 'S1.novbe' && !si.parts.length)) {
       if (si.parts.length < 2) out.push('parts: ən azı 2 hissə');
       for (const p of si.parts) {
         try { new RegExp(p.pattern, 'iu'); } catch { out.push(`parts: “${p.pattern}” düzgün regex deyil`); continue; }
@@ -479,6 +509,45 @@ sharedFails('təsdiqsiz sətir dəyişikliyi tutulmalıdır', { [w1Id]: { ...w1,
 }
 sharedFails('S1-də dəyişmiş qayda tutulmalıdır', { [s1Id]: { ...s1, hint: 'Başqa ipucu.' } }, '“hint” köhnə kartdakından fərqlidir');
 sharedFails('S1-də yeni sahə tutulmalıdır', { [s1Id]: { ...s1, tiles: ['I'] } }, 'köhnə kartda olmayan sahə');
+// S1.novbe d4_c08 (Faza 1, waiting): broken copies fail on their own rule; on the real task the learner's own 😊 state
+// is right (fine / OK / good, with or without “And you?”), the heard “I'm not great.” is a mistake (situation), “I fine”
+// a be-mistake, a question back a reply-mistake; İlora reacts only to a right answer, in her own voice; nothing is heard
+// before the two people's lines.
+{
+  const nv = list1.d4_c08, nvt = { ...nv, id: 'd4_c08', number: 8 };
+  assert.equal(nv?.screen, 'S1.novbe', 'd4_c08 S1.novbe override-dır');
+  assert.deepEqual(screenProblems('d4_c08', nvt), [], 'd4_c08 S1.novbe qaydalarını ödəyir');
+  assert.deepEqual(screenProblems('d4_c08 (təkrar)', { ...nvt, ...nv.review }), [], 'd4_c08 təkrarı S1.novbe qaydalarını ödəyir');
+  const ppl = (f) => ({ ...nvt, overheard: { ...nvt.overheard, people: f(nvt.overheard.people) } });
+  fails('bir nəfərlik S1.novbe tutulmalıdır', ppl(p => [p[0]]), 'iki nəfər danışır');
+  fails('başqa səslə danışan şəkil tutulmalıdır', ppl(p => [p[0], { ...p[1], voice: 'strangerF' }]), 'səsi ilə danışır');
+  fails('düz cavabı eşidən S1.novbe tutulmalıdır', ppl(p => [p[0], { ...p[1], line: "I'm fine, thanks." }]), 'düz cavab sayılır');
+  fails('ilk danışanı speaker olmayan S1.novbe tutulmalıdır', { ...nvt, speaker: 'B' }, 'speaker deyil');
+  fails('reaksiyasız S1.novbe tutulmalıdır', { ...nvt, reply: undefined }, 'reply) yoxdur');
+  fails('əvvəl səsli S1.novbe tutulmalıdır', { ...nvt, audio: 'How are you?' }, 'eşidilənlər overheard-dadır');
+  fails('yeri olmayan S1.novbe tutulmalıdır', { ...nvt, overheard: { ...nvt.overheard, place: 'park' } }, 'TABLE_PLACE-də yoxdur');
+  fails('iki eyni adamlı S1.novbe tutulmalıdır', ppl(p => [p[0], { ...p[0], label: 'X' }]), 'iki ayrı adam');
+  fails('cavabı verən S1.novbe mətni tutulmalıdır', { ...nvt, prompt: "Dinlə.\nDe: I'm fine, thanks." }, 'cavabı verir');
+  { // Nora's line with no mouth timeline (taken out of lipsync-scene.json)
+    const saved = SCENE_LIPS.strangerF; SCENE_LIPS.strangerF = saved.filter(x => x !== "I'm not great.");
+    try { fails('ağız xətti olmayan S1.novbe tutulmalıdır', { ...nvt, ...nv.review }, 'lipsync-scene.json'); } finally { SCENE_LIPS.strangerF = saved; }
+  }
+  const card = rawDesignLessons.map(l => L.resolveLesson(withScreens(l, allOn, new Set()))).flatMap(l => l.cards).find(c => c.id === 'd4_c08');
+  assert.equal(card.screen, 'S1.novbe', 'd4_c08: S1.novbe ekranıdır (gözləmə siyahısı olmadan)');
+  for (const t of [card, { ...card, ...card.review }]) {
+    for (const spoken of [true, false]) {
+      const g = v => L.gradeText(t, v, spoken, { partial: true });
+      for (const v of ["I'm fine, thanks.", "I'm OK, thanks.", "I'm OK.", 'OK, thanks.', 'Fine, thanks.', "I'm good.", "I'm fine, thanks. And you?", "I'm OK, thank you. And you?", 'I am fine.']) assert.equal(g(v).status, 'correct', `d4_c08: “${v}” düzdür`);
+      for (const [v, kind] of [["I'm not great.", 'situation'], ["I'm not OK.", 'situation'], ['How are you?', 'reply']]) { const r = g(v); assert.ok(r.status === 'wrong' && r.kind === kind, `d4_c08: “${v}” → səhv (${kind}), alındı ${r.status}/${r.kind}`); }
+      assert.equal(g('I fine.').kind, 'be', 'd4_c08: “I fine” → be səhvi');
+      for (const v of ["I'm fine, thanks.", 'Bye!']) assert.ok(!L.isMissingPart(t, g(v), v), `d4_c08: “${v}” Bir hissə qaldı deyil`);
+    }
+    assert.equal(L.situationReply(t, "I'm fine, thanks."), 'Great! 😄', 'd4_c08: düz cavaba İloranın reaksiyası');
+    const lines = voicedLines(t);
+    assert.ok(lines.some(l => l.text === 'Great! 😄' && l.role === 'girl'), 'd4_c08: “Great! 😄” İloranın (girl) səsidir');
+    assert.ok(!t.audio, 'd4_c08: iki nəfərin sətrindən başqa əvvəlcədən səs yoxdur');
+  }
+}
 // S1.basla d4_c11 (Faza 1, waiting): broken copies fail on their own rule; on the real task every answer the old card
 // took is still right, one part → “Bir hissə qaldı!”, the two parts join; telling her own state is a mistake; İlora
 // answers in her own voice only.
@@ -641,6 +710,7 @@ function facePeople(lessons, strangers) {
         const t = resolveNames(t0), where = `${c.id}${tag}`;
         for (const p of t.people ?? []) add(unit, t.guests?.[p.id]?.art, p.label, where);
         for (const p of t.give?.people ?? []) add(unit, p.art, p.label, where);
+        for (const p of t.overheard?.people ?? []) add(unit, p.art, p.label, where);
         if (t.chat?.face) add(unit, t.chat.face, t.chat.partner, where);
         for (const l of t.chatPick?.lines ?? []) add(unit, l.face, l.name, where);
         const art = strangers[where] ?? (tag ? undefined : strangers[c.id]);

@@ -24,6 +24,8 @@ export interface VoicedTask {
   mode?: string; callReact?: { who: Who; text: string };
   /** L1 “Kimə?”: each person's line in the voice the data names (designLessonTypes GivePerson). */
   give?: { people: { label: string; voice: VoiceRole; line: string }[]; thanks: string };
+  /** V2 S1.novbe: the two people at the table talk first, each in the voice the data names. */
+  overheard?: { people: { label: string; voice: VoiceRole; line: string }[] };
   /** Match rows. “Söhbəti sırala / tamamla” (mode 'order'): en is only the turn number and az is the line; in the word
    *  version (utils/orderGaps) az is the missing word and `line` is the sentence with “___”. In other modes en is the line. */
   rows?: { en: string; az?: string; line?: string; from?: Who | 'me'; voice?: SV }[];
@@ -88,6 +90,8 @@ export function voicedLines(task: VoicedTask): { role: VoiceRole; text: string }
     else if (task.type === 'voice') add(counterpart, audio);
     else add(task.heard?.voice ?? roleOfWho(task.heard?.who ?? quote?.who ?? 'other', ctx), audio);
   }
+  // V2 S1.novbe: the two people's lines before the learner's turn, each in its own voice (the data names it).
+  if (task.type === 'voice') for (const p of task.overheard?.people || []) add(p.voice, p.line);
   if (task.type === 'voice') add(counterpart, task.reply);
   if (task.type === 'voice') for (const r of task.situation?.replies || []) add(counterpart, r.text);
   // V2 S3 “Mini dialoq”: the partner's lines, the branch lines and each turn's repair (“Sorry?”) — all in the partner's voice.

@@ -1,7 +1,7 @@
 // V2 screens, Bölmə 1 (pilot, 16 Dec 2026): Dərs 4 tasks drawn with the new mechanics (docs/ekran-v2/vizual/v3,
 // map docs/ekran-v2/is/map/out/u1_d4.json). The lesson file stays as it is (owner, 15 Dec 2026: “Orijinal dərs faylları
 // pilot müddətində dəyişməsin”); src/data/screens/index.ts swaps these in by id while the unit's switch is on.
-import { ex, goal, other, pick } from '../unit1/build';
+import { ex, goal, insteadOf, other, pick } from '../unit1/build';
 import { lesson4 } from '../unit1/lesson4';
 import type { VoiceTask, WriteTask } from '../designLessonTypes';
 import type { ScreenOverride } from './index';
@@ -39,6 +39,26 @@ function voiceOver(id: string, screen: VoiceTask['screen'], extra: Partial<Voice
 }
 
 const fieldOf = (field: string, short: string, explain: ReturnType<typeof ex>, kind?: 'reply') => ({ field, ...other(short, explain, kind) });
+
+// S1.novbe d4_c08: the learner's own state, which is 😊 — fine / good / great, or OK (the pattern: “I'm OK, thanks.” and
+// its short forms; the 'fine' goal alone does not take OK). “Not …” is the heard line, against the mood: never right.
+const myTurn: VoiceTask['rule'] = {
+  goals: ['fine'], answers: ["I'm fine, thanks.", "I'm OK, thanks."],
+  pattern: String.raw`^(?:(?:hi|hello)[,!.]?\s+)?(?:i'm\s+|i\s+am\s+)?(?:ok|okay)[,.!]?(?:\s+(?:thanks|thank\s+you)[,.!]?)?(?:\s+(?:and\s+you|how\s+(?:are|about)\s+you)\??)?\s*$`,
+};
+/** The wrong answers of S1.novbe; `before` is who answered before the learner (Lamir, or Nora in the review), `otherGen` its genitive. */
+const turnVariants = (before: string, otherGen: string): VoiceTask['variants'] => [
+  { match: { pattern: String.raw`\bnot\s+(?:great|fine|good|well|ok(?:ay)?)\b` }, kind: 'situation',
+    short: `Sənin əhvalın 😊. ${otherGen} cavabını yox, öz halını de.`,
+    explain: ex("I'm fine, thanks.", `${before} “I’m not great” dedi: o, çox yaxşı deyil. Sənin əhvalın isə 😊, yəni yaxşısan.`, 'I’m fine — yaxşıyam; I’m not great — çox yaxşı deyiləm.', "I'm OK, thanks.") },
+  { match: { pattern: String.raw`^\s*(?:(?:hi|hello)[,!.]?\s+)?i\s+(?:fine|ok(?:ay)?|good|great)\b` }, kind: 'be',
+    short: 'Halını deyəndə “I” sözündən sonra “am” gəlir.',
+    explain: ex("I'm fine, thanks.", '“I fine” deyilmir: “I” ilə “am” işlənir — I am, qısası I’m.', 'I am fine = I’m fine.', "I'm OK, thanks.") },
+  insteadOf('askFeeling', '{G} sənin halını soruşur. Əvvəl öz halını de.',
+    ex("I'm fine, thanks.", '{G} səndən halını soruşdu. Suala sualla yox, öz halınla cavab verirsən.', 'How are you? — I’m fine, thanks.', "I'm OK, thanks."), 'reply'),
+  other('Sənin əhvalın 😊. Öz halını de.',
+    ex("I'm fine, thanks.", `{G} əvvəl ${otherGen}, sonra sənin halını soruşdu. Ona öz halını deyirsən.`, 'How are you? — I’m fine, thanks.', "I'm OK, thanks.")),
+];
 
 // S1.basla d4_c11: the goal's two parts — a greeting and the question about how she is.
 const greetAsk: NonNullable<VoiceTask['situation']>['parts'] = [
@@ -231,6 +251,36 @@ export const unit1Screens: Record<string, ScreenOverride> = {
     prompt: 'Ertəsi gün {g} yenə səndən soruşur.\nCavab ver, sonra sualı ona qaytar.', channel: 'face', reply: "I'm OK, thanks!",
     situation: { who: '{G}', parts: feelingBack, samples: ["I'm OK. And you?", "I'm fine, thanks. And you?"] },
   }, { 'Halını de və “And you?” soruş.': 'Öz halını de, sonra onun da halını soruş.' }),
+  // S1.novbe “Növbə sənindir” (Faza 1, FAZA1_PILOT_PLANI §1, §5; owner 18 Dec 2026: İlora's “Great! 😄”, 1 bundled
+  // U1 file): at a two-person table İlora asks Lamir how he is, he says he is not great, then she turns to the learner,
+  // whose mood is 😊 — the learner tells their own state. The old card was “Dinlə və təkrarla” (isolated repetition):
+  // NEW content (check-screens NEW_CONTENT). Each line in its speaker's voice (recordings the app has); what is heard
+  // (“I'm not great.”) is never a right answer here — repeating it goes against the 😊 mood (a mistake, kind situation).
+  // The review: another place (the café), another partner at the table (Nora, the bun face — Nora in all of Dərs 4).
+  d4_c08: {
+    type: 'voice', screen: 'S1.novbe', speaker: 'G', channel: 'face', title: 'Növbə sənindir', why: '{G:gen} sualına öz halını dedin.',
+    hint: '{B} öz halını dedi. İndi növbə sənindir: sən də öz halını de.',
+    prompt: 'Kursda {G} əvvəl {B:abl}, sonra səndən halını soruşur.\nDinlə. Sənin əhvalın: 😊. Növbən gələndə öz halını de.',
+    overheard: { place: 'course', people: [
+      { label: '{G}', art: 'ilora', voice: 'girl', line: 'How are you?' },
+      { label: '{B}', art: 'lamir', voice: 'boy', line: "I'm not great." },
+    ] },
+    rule: myTurn, reply: 'Great! 😄',
+    situation: { who: '{G}', parts: [], samples: ["I'm fine, thanks.", "I'm OK, thanks."] },
+    variants: turnVariants('{B}', '{B:gen}'),
+    review: {
+      screen: 'S1.novbe', speaker: 'G', channel: 'face', title: 'Növbə sənindir', why: '{G:gen} sualına öz halını dedin.',
+      hint: 'Nora öz halını dedi. İndi növbə sənindir: sən də öz halını de.',
+      prompt: 'Kafedə {G} əvvəl Noradan, sonra səndən halını soruşur.\nDinlə. Sənin əhvalın: 😊. Növbən gələndə öz halını de.',
+      overheard: { place: 'cafe', people: [
+        { label: '{G}', art: 'ilora', voice: 'girl', line: 'How are you?' },
+        { label: 'Nora', art: 'bun', voice: 'strangerF', line: "I'm not great." },
+      ] },
+      rule: myTurn, reply: 'Great! 😄',
+      situation: { who: '{G}', parts: [], samples: ["I'm OK, thanks.", "I'm fine, thanks."] },
+      variants: turnVariants('Nora', 'Noranın'),
+    },
+  },
   // S1.basla “Sən başla” (Faza 1, FAZA1_PILOT_PLANI §1, §3): the learner opens the talk — no line of İlora's before
   // the answer; her face is there (the close face, no table: d4_c10 sits at the course table, d4_c08 at a two-person
   // table — monotony rule). Rule, hint, reply and explanations are the old card's; the two parts give “Bir hissə qaldı!”

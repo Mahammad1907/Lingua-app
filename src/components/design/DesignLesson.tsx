@@ -16,6 +16,7 @@ import { audioFor, playAudioFile, stopAudioFile } from '../../utils/lessonAudio'
 import { prefetchUnitAudio } from '../../utils/remoteAudio';
 import { prefetchUnitImages } from '../../utils/remoteImages';
 import { genderContext, partnerOf, roleForText, roleOfWho } from '../../utils/voiceRole';
+import { resolveNames } from '../../config/characters';
 import type { VoiceRole } from '../../config/voices';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Alert, BackHandler, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
@@ -55,7 +56,7 @@ import { freshGlossOf, freshKey, freshWordsOf, type FreshWord } from '../../data
 import { Avatar, ChatThread, DrawnScene, TapText, WordMarks, freshBare, SoundButton, SoundIcon, CountryMap, FormSheet, GapSentence, ImageSlot, LetterBoard, MatchBoard, PhoneKeypad, PhraseCard, PickedChips, PictureBand, PIC_H, PIC_W, SayBubble, SceneSpots, SituationTalk, WaitBubble, TeacherView, TileTray, EmojiKeys, WordView, LearnView, PlayButton } from './TaskScreens';
 import Icon, { type IconName } from './Icons';
 import { DragBoard, MenuBoard, OrderSheet, ProfileCard, ScenePlaceBoard, SortBoard } from './NewTaskScreens';
-import { TableFace, TalkingFace } from './TalkingFace';
+import { TableFace, TableTwo, TalkingFace } from './TalkingFace';
 import { TALKING_PILOT } from '../../config/talkingPilot';
 import { ChatPickBoard, NotesBoard } from './screens/R1Boards';
 import { GiveBoard } from './screens/L1Boards';
@@ -107,6 +108,8 @@ const CONTENT_PAD = 22;
 const CONTENT_PAD_SNUG = 6;
 /** L1 “Hamısı”: the pause between two people (owner, 17 Dec 2026: 300–500 ms; the middle). */
 const GIVE_ALL_GAP = 400;
+/** S1.novbe: the pause between the two people's lines (ms), a little shorter than L1's (one talk, not three answers). */
+const TALK_GAP = 350;
 /** One safety room at the bottom: a card fits only if this much space is left under it. */
 const FIT_SAFE = 16;
 /** Snug screens: the card is laid out exactly, so a small room is enough (the 16 pt above was most of a scroll). */
@@ -834,6 +837,30 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     return () => clearTimeout(id);
   }, [cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // V2 S1.novbe (Faza 1, d4_c08): the two people at the table talk first — one line, a short pause, the other line, each
+  // in its own voice — once by itself when the card opens, again with ▶. Any other sound started meanwhile (the learner's
+  // ▶, “Yaz”, a new card) ends the run: the pause never starts the second line over it.
+  const overheard = task?.type === 'voice' && task.screen === 'S1.novbe' ? task.overheard : undefined;
+  const talkRun = useRef(0);
+  const playTalk = () => {
+    if (!overheard) return;
+    const run = ++talkRun.current;
+    const step = (i: number) => {
+      if (run !== talkRun.current || i >= overheard.people.length) return;
+      const p = overheard.people[i];
+      speak(p.line, 0.85, false, p.voice, ok => {
+        const at = sequence.current;
+        if (ok) setTimeout(() => { if (sequence.current === at) step(i + 1); }, TALK_GAP);
+      });
+    };
+    step(0);
+  };
+  useEffect(() => {
+    if (!overheard || audit) return;
+    const id = setTimeout(playTalk, 450);
+    return () => { clearTimeout(id); talkRun.current += 1; };
+  }, [cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // New words go into “Lüğətim” the moment they are first taught (no duplicates).
   useEffect(() => {
     if (current?.type !== 'teach' && current?.type !== 'word' && !isTask(current)) return; // a task: its highlighted new words (Bölmə 5+)
@@ -1454,6 +1481,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     const faceLine = reaction || audio || (task.type === 'voice' ? task.reply : undefined) || '';
     // The smile waits while the partner says the reaction, so the mouth moves with it (never a smile over speech).
     const faceSmile = single?.status === 'correct' && !(playing && Boolean(reaction));
+    const talkNames = overheard ? `${overheard.people[0].label} və ${overheard.people[1].label}` : '';
     // Face to face at a table in a place (SPEAK_PLACE), for the two with a table pose or a pictured stranger
     // (SPEAK_STRANGER, no character of her own); otherwise the close face.
     // The card's version on screen (utils/screens/cardVersion: skill check, swapped, end-of-lesson retry).
@@ -1567,8 +1595,17 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
           onSend={s2.send} sendDisabled={!s2.aux.text.trim()} />
         <Text style={[ds.small, { textAlign: 'center' }]}>{s2.aux.msg || 'Yazılı sual danışıq kimi sayılmır.'}</Text>
       </View> : null}
-      {place && sitter ? <TableFace who={sitter} text={s1 ? faceLine : audio!} playing={playing} smile={s1 ? faceSmile : single?.status === 'correct'} place={place} keyboard={keyboardOpen} />
+      {overheard && s1Channel === 'face' ? <TableTwo arts={[overheard.people[0].art, overheard.people[1].art]} voices={[overheard.people[0].voice, overheard.people[1].voice]}
+          lines={[reaction || overheard.people[0].line, overheard.people[1].line]} playing={playing} smile={faceSmile} place={TABLE_PLACE[overheard.place]} keyboard={keyboardOpen} />
+        : place && sitter ? <TableFace who={sitter} text={s1 ? faceLine : audio!} playing={playing} smile={s1 ? faceSmile : single?.status === 'correct'} place={place} keyboard={keyboardOpen} />
         : talker && !keyboardOpen && s1Channel !== 'phone' ? <TalkingFace who={talker} text={s1 ? faceLine : audio!} playing={playing} smile={s1 ? faceSmile : single?.status === 'correct'} video={s1Channel === 'video'} /> : null}
+      {/* S1.novbe: the talk at the table as one voice card (▶ plays both lines again); its words only after the check or
+          “Mətni göstər”, each line under the speaker's name. */}
+      {overheard ? <AudioPanel playing={playing} onPlay={playTalk} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; playTalk(); }}
+        avatar={<Avatar who={bubbleWho} size={48} />} name={partnerShown ? undefined : talkNames} sub={partnerShown ? talkNames : CHANNEL_LABEL.face}
+        title={partnerShown ? <View style={{ gap: 2 }}>{overheard.people.map(p => <Text key={p.label} style={s.talkLine}><Text style={s.talkWho}>{resolveNames(p.label)}: </Text>
+          <TapText text={p.line} style={s.talkLine} onWord={lookUp} /></Text>)}</View> : undefined}
+        seconds={Math.round(overheard.people.map(p => p.line).join(' ').split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 1.2)} /> : null}
       {/* S1 phone call (owner's S1 task, 17 Dec 2026): no face — the shared call card; its words only after the check. */}
       {voiceBubble && s1Channel === 'phone' ? <CallPanel playing={playing} heard onPlay={() => speak(audio!, 0.85)} rate={rate}
         onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio!, 0.85); }}
@@ -2370,6 +2407,9 @@ const s = StyleSheet.create({
   practiceTagText: { ...font.extrabold, fontSize: 14, letterSpacing: .6, color: d.slate },
   taskSub: { color: '#334155', fontSize: 20, lineHeight: 27, ...font.semibold, marginTop: -2 }, // larger, darker (user, 25 Nov 2026)
   audioLine: { color: d.title, fontSize: 22, lineHeight: 28, ...font.extrabold },
+  // S1.novbe: two lines under each other in the voice card (smaller than one line, so both fit 360×640).
+  talkLine: { color: d.title, fontSize: 18, lineHeight: 23, ...font.extrabold },
+  talkWho: { color: d.inkSoft, fontSize: 15, lineHeight: 23, ...font.semibold },
   callTranscriptText: { color: d.ink, fontSize: 15, lineHeight: 20, ...font.extrabold },
   callReact: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#A7F3D0', borderRadius: 16, paddingHorizontal: 12, paddingVertical: 8 },
   callReactWho: { color: d.inkSoft, fontSize: 12, lineHeight: 15, ...font.bold },
