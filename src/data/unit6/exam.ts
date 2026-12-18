@@ -5,6 +5,7 @@ import type { DesignLesson, Variant } from '../designLessonTypes';
 import { ex, other, pick } from '../unit1/build';
 import { notices, resultTexts, said } from '../unit3/shared';
 import { LEAD, NAMES, SECTION, TAIL, dontLike, likeMistakes, v } from './shared';
+import { chooseMistakes } from './lesson1';
 
 const AM = String.raw`(?:i'm|i\s+am)\s+(?:really\s+)?`;
 const END = String.raw`(?:[,\s]+${NAMES})?\s*[.!?]*$`;
@@ -42,13 +43,12 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u6x_c02', speaker: 'F', number: 2, title: 'Səslə cavab', why: 'Seçdiyin içkini dedin: Coffee, please.',
-      prompt: 'Səhər ofisdə {F} içki hazırlayır və səndən soruşur. Sən qəhvə istəyirsən.\nCavab ver.', audio: 'Coffee or tea?', reply: 'Here you go!',
-      rule: said(choose('coffee'), 'Coffee, please.', 'Can I have a coffee, please?'),
+      type: 'voice', id: 'u6x_c02', speaker: 'F', number: 2, title: 'Səslə cavab', why: 'Seçdiyin içkinin adını dedin.',
+      prompt: 'Səhər ofisdə {F} içki hazırlayır və səndən soruşur.\nİkisindən birini seç və cavab ver.', audio: 'Coffee or tea?', reply: 'Here you go!', choices: ['coffee', 'tea'],
+      rule: said(`(?:${choose('coffee')})|(?:${choose('tea')})`, 'Coffee, please.', 'Tea, please.', 'Can I have a coffee, please?'),
       variants: [
-        v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|sure|ok(?:ay)?)\b`, 'Bu, hə/yox sualı deyil — seçim sualıdır.', 'Coffee, please.', 'or — “yoxsa”: cavabda seçdiyin şeyin adı gəlir.', 'Coffee, please. — düzdür; Yes, please. — burada olmur.', 'Coffee or tea? — Coffee, please.', 'reply'),
-        v(String.raw`\btea\b`, 'Sən qəhvə istəyirsən: Coffee, please.', 'Coffee, please.', 'Tapşırıqda nə istədiyin yazılıb — onu seç.', 'Coffee, please. — qəhvə, zəhmət olmasa.', 'Coffee or tea? — Coffee, please.', 'situation'),
-        other('Coffee, please.', ex('Coffee, please.', 'Seçim sualına seçdiyin şeylə cavab verirsən.', 'Coffee, please. — qəhvə, zəhmət olmasa.', 'Coffee or tea? — Coffee, please.')),
+        ...chooseMistakes('coffee', '', 'Coffee, please.', 'Coffee or tea? — Coffee, please.', ['coffee', 'tea']),
+        other('Coffee, please.', ex('Coffee, please. / Tea, please.', 'Seçim sualına seçdiyin şeylə cavab verirsən.', 'Coffee, please. — qəhvə, zəhmət olmasa.', 'Coffee or tea? — Coffee, please.')),
       ],
     },
     {

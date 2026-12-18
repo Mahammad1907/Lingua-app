@@ -6,9 +6,11 @@
 // söhbəti sırala (c10), mesaj (c12), iki mesaj (c13).
 import type { DesignLesson, ExplainCard, Variant } from '../designLessonTypes';
 import { forField } from '../unit4/shared78';
-import { ex, other, pick } from '../unit1/build';
+import { ex, onlyWhen, other, pick } from '../unit1/build';
 import { notices, resultTexts, said } from '../unit3/shared';
 import { LEAD, NAMES, SECTION, TAIL, like, v, yesIDo } from './shared';
+import { chooseMistakes } from './lesson1';
+import { askMistakes } from './lesson5';
 
 const AM = String.raw`(?:i'm|i\s+am)\s+(?:really\s+)?`;
 const END = String.raw`(?:[,\s]+${NAMES})?\s*[.!?]*$`;
@@ -79,22 +81,17 @@ export const lesson8: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u6d8_c04', number: 4, title: 'Səslə cavab', why: 'Seçdiyin içkini dedin: Tea, please.', hint: 'Sualda or var — seçdiyin şeyi de, sonda please.',
-      prompt: 'Kassada işçi səndən soruşur. Sən çay istəyirsən.\nCavab ver.', audio: 'Hello! Coffee or tea?', reply: 'Sure!',
-      rule: said(choose('tea'), 'Tea, please.', 'Can I have a tea, please?'),
-      variants: [
-        v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|sure|ok(?:ay)?)\b`, 'Bu, hə/yox sualı deyil — seçim sualıdır.', 'Tea, please.', 'or — “yoxsa”: cavabda seçdiyin şeyin adı gəlir.', 'Tea, please. — düzdür; Yes, please. — burada olmur.', 'Coffee or tea? — Tea, please.', 'reply'),
-        v(String.raw`\bcoffee\b`, 'Sən çay istəyirsən: Tea, please.', 'Tea, please.', 'Tapşırıqda nə istədiyin yazılıb — onu seç.', 'Tea, please. — çay, zəhmət olmasa.', 'Coffee or tea? — Tea, please.', 'situation'),
-        v(String.raw`^(?:\p{L}+[,!.]?\s+)?please[,\s]+tea\b`, 'Başa düşüləndir, amma ingiliscə belə daha təbiidir: Tea, please.', 'Tea, please.', 'Qısa seçim cavabında əvvəl istədiyin şey, sonra please gəlir — belə daha təbii səslənir.', 'Tea, please. — təbii; Please, tea. — anlaşılır, amma az işlənir.', 'Coffee or tea? — Tea, please.', 'order'),
-        other('Tea, please.', ex('Tea, please.', 'Seçim sualına seçdiyin şeylə cavab verirsən.', 'Tea, please. — çay, zəhmət olmasa.', 'Coffee or tea? — Tea, please.'))],
+      type: 'voice', id: 'u6d8_c04', number: 4, title: 'Səslə cavab', why: 'Seçdiyin içkinin adını dedin.', hint: 'Sualda or var — seçdiyin şeyi de, sonda please.',
+      prompt: 'Kassada işçi səndən soruşur.\nİkisindən birini seç və cavab ver.', audio: 'Hello! Coffee or tea?', reply: 'Sure!', choices: ['coffee', 'tea'],
+      rule: said(`(?:${choose('tea')})|(?:${choose('coffee')})`, 'Tea, please.', 'Coffee, please.', 'Can I have a tea, please?'),
+      variants: [...chooseMistakes('tea', '', 'Tea, please.', 'Coffee or tea? — Tea, please.', ['tea', 'coffee']),
+        other('Tea, please.', ex('Tea, please. / Coffee, please.', 'Seçim sualına seçdiyin şeylə cavab verirsən.', 'Tea, please. — çay, zəhmət olmasa.', 'Coffee or tea? — Tea, please.'))],
       review: {
-        title: 'Səslə cavab', why: 'Seçdiyin içkini dedin: Juice, please.', hint: 'Sualda or var — seçdiyin şeyi de, sonda please.',
-        prompt: 'Qatarda işçi səndən soruşur. Sən şirə istəyirsən.\nCavab ver.', audio: 'Water or juice?', reply: 'Here you go!',
-        rule: said(choose('juice'), 'Juice, please.', 'Can I have a juice, please?'),
-        variants: [
-          v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|sure|ok(?:ay)?)\b`, 'Bu, hə/yox sualı deyil — seçim sualıdır.', 'Juice, please.', 'or — “yoxsa”: cavabda seçdiyin şeyin adı gəlir.', 'Juice, please. — düzdür; Yes, please. — burada olmur.', 'Water or juice? — Juice, please.', 'reply'),
-          v(String.raw`\bwater\b`, 'Sən şirə istəyirsən: Juice, please.', 'Juice, please.', 'Tapşırıqda nə istədiyin yazılıb — onu seç.', 'Juice, please. — şirə, zəhmət olmasa.', 'Water or juice? — Juice, please.', 'situation'),
-          other('Juice, please.', ex('Juice, please.', 'Seçim sualına seçdiyin şeylə cavab verirsən.', 'Juice, please. — şirə, zəhmət olmasa.', 'Water or juice? — Juice, please.'))],
+        title: 'Səslə cavab', why: 'Seçdiyin içkinin adını dedin.', hint: 'Sualda or var — seçdiyin şeyi de, sonda please.',
+        prompt: 'Qatarda işçi səndən soruşur.\nİkisindən birini seç və cavab ver.', audio: 'Water or juice?', reply: 'Here you go!', choices: ['water', 'juice'],
+        rule: said(`(?:${choose('juice')})|(?:${choose('water')})`, 'Juice, please.', 'Water, please.', 'Can I have a juice, please?'),
+        variants: [...chooseMistakes('juice', '', 'Juice, please.', 'Water or juice? — Juice, please.', ['water', 'juice']),
+          other('Juice, please.', ex('Juice, please. / Water, please.', 'Seçim sualına seçdiyin şeylə cavab verirsən.', 'Juice, please. — şirə, zəhmət olmasa.', 'Water or juice? — Juice, please.'))],
       },
     },
     {
@@ -120,23 +117,24 @@ export const lesson8: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u6d8_c06', number: 6, title: 'Səslə cavab', why: 'Nəzakətlə sendviç istədin.', hint: 'Başqa nəsə istəyirsən: Yes, + bir sendviç + please. Can I have… da olar.',
-      prompt: 'İşçi çayını verir və soruşur. Sən acsan, bir sendviç də istəyirsən.\nSendviç istə.', audio: 'Here you go! Anything else?', reply: 'Sure!',
-      rule: said(haveA('sandwich'), 'Can I have a sandwich, please?', 'Yes, a sandwich, please.'),
+      type: 'voice', id: 'u6d8_c06', number: 6, title: 'Səslə cavab', why: 'Nəzakətlə bir şey də istədin.', hint: 'Başqa nəsə istəyirsən: Yes, + seçdiyin yemək + please. Can I have… da olar.',
+      prompt: 'İşçi çayını verir və soruşur. Sən acsan, bir şey də istəyirsən.\nMenyudan seç və istə.', audio: 'Here you go! Anything else?', reply: 'Sure!', choices: ['sandwich', 'salad'],
+      rule: said(`(?:${haveA('sandwich')})|(?:${haveA('salad')})`, 'Can I have a sandwich, please?', 'Yes, a salad, please.'),
       variants: [
-        v(String.raw`\bcan\s+i\s+(?:a|an)\s+`, 'have lazımdır: Can I have…?', 'Can I have a sandwich, please?', 'İstəyəndə Can I have…? deyirsən — have buraxılmır.', 'Can I have a sandwich, please? — düzdür; Can I a sandwich? — olmur.', 'Anything else? — Can I have a sandwich, please?', 'missing'),
-        v(String.raw`\ban\s+sandwich\b`, 's samit səsdir: a sandwich.', 'Can I have a sandwich, please?', 'an sait səsdən əvvəl gəlir: an apple, an orange.', 'a sandwich — düzdür; an sandwich — olmur.', 'Anything else? — Yes, a sandwich, please.', 'article'),
-        v(String.raw`\b(?:that's|that\s+is)\s+all\b|^(?:\p{L}+[,!.]?\s+)?no\b`, 'Sən sendviç də istəyirsən — onu de.', 'Can I have a sandwich, please?', 'That’s all — başqa heç nə istəmirsənsə deyilir.', 'Anything else? — Yes, a sandwich, please.', 'Anything else? — Yes, a sandwich, please.', 'situation'),
+        ...onlyWhen(String.raw`\bsandwich\b`, askMistakes('sandwich', 'Can I have a sandwich, please?', 'Anything else? — Can I have a sandwich, please?')),
+        ...onlyWhen(String.raw`\bsalad\b`, askMistakes('salad', 'Can I have a salad, please?', 'Anything else? — Can I have a salad, please?')),
+        v(String.raw`\b(?:that's|that\s+is)\s+all\b|^(?:\p{L}+[,!.]?\s+)?no\b`, 'Sən bir şey də istəyirsən — onu de.', 'Can I have a sandwich, please?', 'That’s all — başqa heç nə istəmirsənsə deyilir.', 'Anything else? — Yes, a sandwich, please.', 'Anything else? — Yes, a sandwich, please.', 'situation'),
         v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|ok(?:ay)?)[,!.]?\s*(?:please)?\s*[.!]*$`, 'Yes dedin. Nə istədiyini də de: a sandwich, please.', 'Yes, a sandwich, please.', 'Yes-dən sonra işçi nə istədiyini gözləyir.', 'Anything else? — Yes, a sandwich, please.', 'Anything else? — Yes, a sandwich, please.', 'missing'),
-        other('Can I have a sandwich, please?', ex('Can I have a sandwich, please?', 'Başqa nəsə istəyirsənsə: Can I have…, please? və ya Yes, + şey + please.', 'Anything else? — Yes, a sandwich, please.', 'Anything else? — Can I have a sandwich, please?'))],
+        other('Can I have a sandwich, please?', ex('Can I have a sandwich, please? / Can I have a salad, please?', 'Başqa nəsə istəyirsənsə: Can I have…, please? və ya Yes, + şey + please.', 'Anything else? — Yes, a sandwich, please.', 'Anything else? — Can I have a sandwich, please?'))],
       review: {
-        title: 'Səslə cavab', why: 'Nəzakətlə salat istədin.', hint: 'Başqa nəsə istəyirsən: Yes, + bir salat + please. Can I have… da olar.',
-        prompt: 'Ofisin kafesində işçi qəhvəni verir və soruşur. Sən bir salat da istəyirsən.\nSalat istə.', audio: 'Your coffee! Anything else?', reply: 'Sure!',
-        rule: said(haveA('salad'), 'Can I have a salad, please?', 'Yes, a salad, please.'),
+        title: 'Səslə cavab', why: 'Nəzakətlə bir şey də istədin.', hint: 'Başqa nəsə istəyirsən: Yes, + seçdiyin yemək + please. Can I have… da olar.',
+        prompt: 'Ofisin kafesində işçi qəhvəni verir və soruşur. Bir şey də istəyirsən.\nMenyudan seç və istə.', audio: 'Your coffee! Anything else?', reply: 'Sure!', choices: ['salad', 'sandwich'],
+        rule: said(`(?:${haveA('salad')})|(?:${haveA('sandwich')})`, 'Can I have a salad, please?', 'Yes, a salad, please.'),
         variants: [
-          v(String.raw`\bcan\s+i\s+(?:a|an)\s+`, 'have lazımdır: Can I have…?', 'Can I have a salad, please?', 'İstəyəndə Can I have…? deyirsən — have buraxılmır.', 'Can I have a salad, please? — düzdür; Can I a salad? — olmur.', 'Anything else? — Can I have a salad, please?', 'missing'),
+          ...onlyWhen(String.raw`\bsalad\b`, askMistakes('salad', 'Can I have a salad, please?', 'Anything else? — Can I have a salad, please?')),
+          ...onlyWhen(String.raw`\bsandwich\b`, askMistakes('sandwich', 'Can I have a sandwich, please?', 'Anything else? — Can I have a sandwich, please?')),
           v(String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|ok(?:ay)?)[,!.]?\s*(?:please)?\s*[.!]*$`, 'Yes dedin. Nə istədiyini də de: a salad, please.', 'Yes, a salad, please.', 'Yes-dən sonra işçi nə istədiyini gözləyir.', 'Anything else? — Yes, a salad, please.', 'Anything else? — Yes, a salad, please.', 'missing'),
-          other('Can I have a salad, please?', ex('Can I have a salad, please?', 'Başqa nəsə istəyirsənsə: Can I have…, please? və ya Yes, + şey + please.', 'Anything else? — Yes, a salad, please.', 'Anything else? — Can I have a salad, please?'))],
+          other('Can I have a salad, please?', ex('Can I have a salad, please? / Can I have a sandwich, please?', 'Başqa nəsə istəyirsənsə: Can I have…, please? və ya Yes, + şey + please.', 'Anything else? — Yes, a salad, please.', 'Anything else? — Can I have a salad, please?'))],
       },
     },
     {
@@ -148,9 +146,9 @@ export const lesson8: DesignLesson = {
       review: {
         title: 'Söhbət', why: '{G:gen} hər sualına uyğun cavab verdin.',
         prompt: '{G:gen} evində {G} sənə suallar verir.\nHər sualına uyğun cavabı seç.',
-        rows: [{ en: 'Are you hungry?', az: "No, thanks. I'm full.", from: 'G' }, { en: "What's your favorite drink?", az: 'My favorite drink is tea.', from: 'G' }, { en: 'Do you like oranges?', az: "No, I don't.", from: 'G' }],
+        rows: [{ en: 'Are you hungry?', az: "No, I'm not. I'm full.", from: 'G' }, { en: "What's your favorite drink?", az: 'My favorite drink is tea.', from: 'G' }, { en: 'Do you like oranges?', az: "No, I don't.", from: 'G' }],
         extra: ['Yes, I do.'],
-        variants: [other('Bir cavab yerində deyil.', ex("Are you hungry? — No, thanks. I'm full.; What's your favorite drink? — My favorite drink is tea.; Do you like oranges? — No, I don't.", 'Doymusansa — I’m full.; What’s your favorite…? — My favorite… is…; Do you like…? — No, I don’t.', "Are you hungry? — No, thanks. I'm full.", "What's your favorite drink? — My favorite drink is tea."))],
+        variants: [other('Bir cavab yerində deyil.', ex("Are you hungry? — No, I'm not. I'm full.; What's your favorite drink? — My favorite drink is tea.; Do you like oranges? — No, I don't.", 'Doymusansa — I’m full.; What’s your favorite…? — My favorite… is…; Do you like…? — No, I don’t.', "Are you hungry? — No, I'm not. I'm full.", "What's your favorite drink? — My favorite drink is tea."))],
       },
     },
     {
@@ -198,7 +196,7 @@ export const lesson8: DesignLesson = {
       variants: [other('Söhbətin sırası düz deyil.', ex("Coffee or tea? → Coffee, please. And a sandwich, please. → Sure. Anything else? → That's all, thanks.", 'Əvvəl seçim sualı, sonra sifariş, sonra “başqa nəsə?”, sonda “bu qədər”.', 'Coffee or tea? — Coffee, please.', "Anything else? — That's all, thanks."))],
       review: {
         title: 'Söhbəti sırala', why: 'Sual, tərif, təklif və imtina düz sıradadır.', hint: 'Əvvəl {G} şorba haqqında soruşur, sonra yenə təklif edir; {B} doyub.',
-        prompt: 'Restoranda {G} və {B} şam yeməyindədir.\nBalonlara toxun, söhbəti sıraya düz.',
+        prompt: '{G:gen} evində {G} və {B} şam yeməyindədir.\nBalonlara toxun, söhbəti sıraya düz.',
         rows: [{ en: '1', az: 'Do you like the soup?', from: 'G' }, { en: '2', az: "Yes! It's delicious!", from: 'B' }, { en: '3', az: 'More soup?', from: 'G' }, { en: '4', az: "No, thanks. I'm full.", from: 'B' }],
         extra: [],
         variants: [other('Söhbətin sırası düz deyil.', ex("Do you like the soup? → Yes! It's delicious! → More soup? → No, thanks. I'm full.", 'Əvvəl sual və tərif, sonra təklif və imtina.', "Do you like the soup? — Yes! It's delicious!", "More soup? — No, thanks. I'm full."))],
@@ -215,7 +213,7 @@ export const lesson8: DesignLesson = {
         other('My favorite drink is tea.', ex('My favorite drink is tea.', 'My favorite + drink + is + ad.', 'My favorite drink is tea. — ən sevdiyim içki çaydır.', "What's your favorite drink? — My favorite drink is tea."))],
       review: {
         speaker: 'B', title: 'Səslə cavab', why: 'Ən sevdiyin içkini dedin.', hint: 'My favorite + drink + is + içkinin adı. Hər içki olar.',
-        prompt: 'Ofisdə {B} soruşur. Ən sevdiyin içki hansıdır?\nÖz cavabını tam cümlə ilə de.', audio: "What's your favorite drink?", reply: 'Me too! 😄',
+        prompt: 'Ofisdə {B} soruşur. Ən sevdiyin içki hansıdır?\nÖz cavabını tam cümlə ilə de.', audio: "What's your favorite drink?", reply: 'Oh, nice! 😄',
         rule: said(MY_DRINK, 'My favorite drink is coffee.', 'My favorite drink is tea.'),
         variants: [
           v(String.raw`\bmy\s+${FAV}\s+drink\s+(?!is\b)\p{L}`, 'is lazımdır: My favorite drink is…', 'My favorite drink is coffee.', 'Azərbaycanca “-dır” şəkilçisidir; ingiliscə is ayrı söz kimi gəlir.', 'My favorite drink is coffee. — düzdür; My favorite drink coffee. — olmur.', "What's your favorite drink? — My favorite drink is coffee.", 'be'),
@@ -260,7 +258,7 @@ export const lesson8: DesignLesson = {
       review: {
         title: 'İki mesaj yaz', why: 'Şokoladı sevdiyini yazdın və ən sevdiyi yeməyi soruşdun.', hint: 'Birinci mesaj Do you like…? sualına cavabdır. İkincidə What’s your… ilə soruş.',
         prompt: 'Axşam {B} sənə yazır. Sən şokoladı sevirsən.\nİki mesaj yaz:\n1. Sevdiyini de.\n2. {B:abl} ən sevdiyi yeməyi soruş.',
-        thread: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: 'I have chocolate! Do you like chocolate?' }], pills: ['Bu gün · 19:45', '19:46'], replies: ['Great! 😄', 'Soup! 🍲'] },
+        thread: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: 'I have chocolate! Do you like chocolate?' }], pills: ['Bu gün · 19:45', '19:46'], replies: ['Great! 😄', 'Cake! 🍰'] },
         fields: [
           { id: 'u6d8_c13a', label: 'Birinci mesaj', placeholder: 'Sevdiyini de', rule: said(`(?:${yesIDo('chocolate')})|(?:${like('chocolate')})`, 'Yes, I do.', 'I like chocolate.'), purpose: 'sevdiyini demək', empty: 'Birinci mesajı da yaz.' },
           { id: 'u6d8_c13b', label: 'İkinci mesaj', placeholder: 'Ən sevdiyi yeməyi soruş', rule: said(WHATS_FOOD, "What's your favorite food?"), purpose: 'ən sevdiyi yeməyi soruşmaq', empty: 'İkinci mesajı da yaz.' },

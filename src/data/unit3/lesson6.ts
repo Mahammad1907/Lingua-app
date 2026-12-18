@@ -7,7 +7,7 @@ import { ex, exact, goal, other, pick } from '../unit1/build';
 import { FROM_LIVE, FROM_MISTAKES, LIVE, LIVE_MISTAKES, notices, own, resultTexts, said } from './shared';
 
 const myCity = own(LIVE, 'I live in [şəhər]');
-const fromLive = own(FROM_LIVE, "I'm from [ölkə], but I live in [şəhər]");
+const fromLive = own(FROM_LIVE, "I'm from [ölkə]. I live in [şəhər].");
 const fromBut = (from: string, live: string) =>
   said(String.raw`^i(?:'m|’m|\s+am)\s+from\s+${from.toLowerCase()}\s*,?\s+but\s+i\s+live\s+in\s+${live.toLowerCase()}\s*[.!]?$`, `I'm from ${from}, but I live in ${live}.`);
 const andNotBut = (answer: string): Variant => ({
@@ -84,7 +84,7 @@ export const lesson6: DesignLesson = {
       review: {
         title: 'Mesaj yaz', why: 'Sualda do var: Where do you live?', hint: 'Bu dərsin ilk sualını xatırla: “are” yox, başqa kiçik söz.',
         prompt: 'Kursun qrup çatına yeni üzv yazdı.\nHarada yaşadığını soruş: sözlərdən sual qur.', placeholder: 'Sözlərə toxun',
-        chat: { partner: 'Yeni üzv', from: 'other', lines: [{ from: 'other', text: 'Hello! My name is Murad.' }], reply: 'I live in Baku.' },
+        chat: { partner: 'Yeni üzv', from: 'other', lines: [{ from: 'other', text: 'Hello! My name is Hans.', voice: 'strangerM' }], reply: 'I live in Baku.', voice: 'strangerM' },
         tiles: ['you', 'live', 'Where', 'are', 'do', '?', 'in'], rule: exact('Where do you live?'),
         variants: [
           { match: { pattern: String.raw`^where\s+are\s+you\s+live` }, short: 'Bu sualda are yox, do gəlir.', explain: ex('Where do you live?', 'live ilə sualı do açır: Where do you live?', 'Where do you live? — harada yaşayırsan; Where are you from? — haradan.', 'Hello! Where do you live?') },
@@ -163,13 +163,13 @@ export const lesson6_2: DesignLesson = {
     {
       type: 'match', id: 'u3d6_c07', number: 7, title: 'Kim nə dedi?', why: 'from və live fərqini tapdın.', hint: 'from — haradan, live — harada yaşamaq.',
       prompt: 'Kafedə hər kəs özü haqqında danışır.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: 'I live in Baku.', az: 'Bakıda yaşayıram.', from: 'G' }, { en: "I'm from Baku.", az: 'Bakıdanam.', from: 'B' }, { en: 'What city are you from?', az: 'Hansı şəhərdənsən?', from: 'other' }],
+      rows: [{ en: 'I live in Baku.', az: 'Bakıda yaşayıram.', from: 'other', voice: 'strangerF' }, { en: "I'm from Baku.", az: 'Bakıdanam.', from: 'other', voice: 'strangerM' }, { en: 'What city are you from?', az: 'Hansı şəhərdənsən?', from: 'other' }],
       extra: ['Hansı ölkədənsən?'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex("I live in Baku. — Bakıda yaşayıram.; I'm from Baku. — Bakıdanam.; What city are you from? — Hansı şəhərdənsən?", 'from haradan olduğunu, live harada yaşadığını deyir; city şəhərdir.', "I live in Baku. — yaşayıram; I'm from Baku. — Bakıdanam.", 'What city are you from? — Istanbul.'))],
       review: {
         title: 'Kim nə dedi?', why: 'from və live fərqini tapdın.', hint: 'Əvvəl sualı tap, sonra iki cavabı ayır.',
         prompt: 'Şəhər turu avtobusunda tanışlıq.\nHər cümləyə mənasını qoş.',
-        rows: [{ en: "I'm from Berlin.", az: 'Berlindənəm.', from: 'other' }, { en: 'I live in Baku.', az: 'Bakıda yaşayıram.', from: 'G' }, { en: 'Where do you live?', az: 'Harada yaşayırsan?', from: 'B' }],
+        rows: [{ en: "I'm from Berlin.", az: 'Berlindənəm.', from: 'other' }, { en: 'I live in Baku.', az: 'Bakıda yaşayıram.', from: 'other', voice: 'strangerF' }, { en: 'Where do you live?', az: 'Harada yaşayırsan?', from: 'other', voice: 'strangerM' }],
         extra: ['Haradansan?'],
         variants: [other('Bir cümlənin mənası yerində deyil.', ex("I'm from Berlin. — Berlindənəm.; I live in Baku. — Bakıda yaşayıram.; Where do you live? — Harada yaşayırsan?", 'from haradan olduğunu, live harada yaşadığını deyir.', 'Where do you live? — yaşayırsan; Where are you from? — haradansan.', 'Where do you live? — I live in Baku.'))],
       },
@@ -182,7 +182,7 @@ export const lesson6_2: DesignLesson = {
     },
     {
       type: 'write', id: 'u3d6_c09', number: 9, title: 'Mesaj yaz', why: 'Haradan olduğunu və harada yaşadığını but ilə birləşdirdin.', hint: 'Əvvəl haradan olduğun, sonra “amma”, sonra harada yaşadığın.', scenes: ['u3/cafe'],
-      prompt: 'Kafedəki tanışa yazırsan: Tbilisidənsən, Bakıda yaşayırsan.\nSözlərdən cümlə qur.', placeholder: 'Sözlərə toxun',
+      prompt: 'Rol oyunu: kafedə tanış olduğun adama sonra mesaj yazırsan; Tbilisidənsən, Bakıda yaşayırsan.\nSözlərdən cümlə qur.', placeholder: 'Sözlərə toxun',
       tiles: ["I'm", 'from', 'Tbilisi,', 'but', 'I', 'live', 'in', 'Baku', 'at', 'and', '.'], rule: fromBut('Tbilisi', 'Baku'),
       variants: [andNotBut("I'm from Tbilisi, but I live in Baku."), ...LIVE_MISTAKES, other("I'm from Tbilisi, but I live in Baku.", ex("I'm from Tbilisi, but I live in Baku.", 'Əvvəl from + şəhər, sonra but, sonra I live in + şəhər.', "I'm from Tbilisi. — haradan; I live in Baku. — harada.", "I'm from Istanbul, but I live in Baku."))],
       review: { scenes: [],
@@ -220,12 +220,12 @@ export const lesson6_2: DesignLesson = {
       type: 'voice', id: 'u3d6_c12', number: 12, title: 'Özün haqqında de', why: 'Haradan olduğunu və harada yaşadığını dedin.', hint: 'İki hissə: əvvəl haradan olduğun, sonra harada yaşadığın.',
       prompt: 'Şəhər turu avtobusunda bələdçi səninlə tanış olur.\nDe: haradansan və harada yaşayırsan.', audio: 'Where are you from? And where do you live?', reply: 'Nice to meet you!',
       rule: fromLive,
-      variants: [...FROM_MISTAKES, ...LIVE_MISTAKES, other("I'm from [ölkə], but I live in [şəhər]", ex("I'm from [ölkə], but I live in [şəhər]", 'Əvvəl haradan olduğunu, sonra harada yaşadığını de.', "I'm from Istanbul. — haradan; I live in Baku. — harada.", "I'm from Istanbul, but I live in Baku."))],
+      variants: [...FROM_MISTAKES, ...LIVE_MISTAKES, other("I'm from [ölkə]. I live in [şəhər].", ex("I'm from Azerbaijan. I live in Baku.", 'Əvvəl haradan olduğunu, sonra harada yaşadığını de.', "I'm from Azerbaijan. — haradan; I live in Baku. — harada.", "I'm from Azerbaijan. I live in Baku."))],
       review: {
         title: 'Özün haqqında de', why: 'Haradan olduğunu və harada yaşadığını dedin.', hint: 'İki hissə: əvvəl haradan olduğun, sonra harada yaşadığın.',
         prompt: 'Kafedə yeni tanış qadın səndən soruşur.\nDe: haradansan və harada yaşayırsan.', audio: "I'm from England, but I live here. And you?", reply: 'Really? Nice!',
         rule: fromLive,
-        variants: [...FROM_MISTAKES, ...LIVE_MISTAKES, other("I'm from [ölkə], but I live in [şəhər]", ex("I'm from [ölkə], but I live in [şəhər]", 'Əvvəl haradan olduğunu, sonra harada yaşadığını de.', "I'm from Baku. — haradan; I live in London. — harada.", "I'm from Baku, but I live in London."))],
+        variants: [...FROM_MISTAKES, ...LIVE_MISTAKES, other("I'm from [ölkə]. I live in [şəhər].", ex("I'm from Azerbaijan. I live in Baku.", 'Əvvəl haradan olduğunu, sonra harada yaşadığını de.', "I'm from Azerbaijan. — haradan; I live in Baku. — harada.", "I'm from Azerbaijan. I live in Baku."))],
       },
     },
     {

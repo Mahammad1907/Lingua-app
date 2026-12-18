@@ -6,7 +6,7 @@ module.exports = (rejects, find, rejectsField) => {
   rejects('u6d5_c07', 'Yes.', true);
   rejects('u6d5_c07', 'No.', true);
   rejects('u6d5_c07', 'That all, thanks.', true);
-  rejectsField('u6d5_c11', 'u6d5_c11a', 'Coffee, please.');
+  rejectsField('u6d5_c11', 'u6d5_c11a', 'Juice, please.'); // free choice (18 Dec 2026): tea or coffee are both right
   rejectsField('u6d5_c11', 'u6d5_c11a', 'Yes, please.');
   rejectsField('u6d5_c11', 'u6d5_c11a', 'Please, tea.');
   rejectsField('u6d5_c11', 'u6d5_c11b', 'Can I a sandwich, please?');

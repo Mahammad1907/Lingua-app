@@ -7,7 +7,7 @@ import { ex, exact, goal, other, pick } from '../unit1/build';
 import { EMAIL, EMAIL_SAID, NAME, notices, own, resultTexts, said } from './shared';
 
 const askEmail = goal(['askEmail'], ["What's your email?"]);
-const MY = "It's K-B at mail dot com.";
+const MY = "It's N-A-D-I-A at mail dot com.";
 /** The address written as words instead of @ and “.”. */
 const asWords = (address: string, words: string): Variant => ({
   match: { words: [words] }, short: 'Sözlər yox, işarələr yaz: @ və nöqtə.',
@@ -55,8 +55,8 @@ export const lesson6: DesignLesson = {
       example: "Hi! What's your email?", exampleAz: 'Salam! E-poçtun nədir?',
     },
     {
-      type: 'choice', id: 'u2d6_c16', number: 5, title: 'Sözü tamamla', why: 'E-poçtu soruşur: email.', hint: 'Oğlan ünvanı yazmaq istəyir — telefon yox.',
-      prompt: 'Ofisdə yeni iş yoldaşı sənin e-poçtunu öyrənmək istəyir.\nHansı söz çatmır?', gap: { speaker: 'B', before: "Hi! What's your", after: '?' },
+      type: 'choice', id: 'u2d6_c16', number: 5, title: 'Sözü tamamla', why: 'E-poçtu soruşur: email.', hint: 'O, ünvanı yazmaq istəyir — telefon yox.',
+      prompt: 'Ofisdə yeni iş yoldaşı sənin e-poçtunu öyrənmək istəyir.\nHansı söz çatmır?', gap: { voice: 'strangerM', before: "Hi! What's your", after: '?' },
       options: ['name', 'email', 'phone'], answer: 'email',
       variants: [
         pick('name', '“name” — ad; o, e-poçtu soruşur.', ex('email', 'E-poçt soruşulanda “email” deyilir.', "What's your email? — e-poçt; What's your name? — ad.", "Hi! What's your email?")),
@@ -64,7 +64,7 @@ export const lesson6: DesignLesson = {
       ],
       review: {
         title: 'Sözü tamamla', why: 'E-poçtu soruşur: email.', hint: 'Müəllim ünvan istəyir — telefon yox.',
-        prompt: 'Kursda müəllim siyahı üçün e-poçtunu soruşur.\nHansı söz çatmır?', gap: { speaker: 'G', before: "What's your", after: ', please?' },
+        prompt: 'Kursda müəllim siyahı üçün e-poçtunu soruşur.\nHansı söz çatmır?', gap: { voice: 'strangerF', before: "What's your", after: ', please?' },
         options: ['phone', 'last', 'email'], answer: 'email',
         variants: [
           pick('phone', '“What’s your phone?” deyilmir; nömrə “phone number”dir.', ex('email', 'Müəllim e-poçtu soruşur.', "What's your email? — e-poçt; What's your phone number? — nömrə.", "What's your email?")),
@@ -75,13 +75,13 @@ export const lesson6: DesignLesson = {
     {
       type: 'write', id: 'u2d6_c05', number: 5, title: 'Sualı qur', why: 'E-poçtunu soruşdun.', hint: 'Telefon yox, e-poçt soruşursan.',
       prompt: 'Yeni iş yoldaşına yazırsan.\nSözlərdən e-poçtunu soruşan sual qur.', placeholder: 'Sözlərə toxun',
-      chat: { partner: 'Yeni iş yoldaşı', from: 'B', lines: [{ from: 'B', text: 'Hi! Nice to meet you!' }] },
+      chat: { partner: 'Yeni iş yoldaşı', from: 'other', voice: 'strangerM', lines: [{ from: 'other', voice: 'strangerM', text: 'Hi! Nice to meet you!' }] },
       tiles: ["What's", 'email', 'your', 'phone', 'my', 'is', '?'], rule: exact("What's your email?"),
       variants: [other("What's your email?", ex("What's your email?", 'Burada e-poçt soruşulur, telefon yox.', "What's your email? — e-poçt; What's your phone number? — nömrə.", "Hi! What's your email?"))],
       review: {
         title: 'Sualı qur', why: 'E-poçtunu soruşdun.', hint: 'Telefon yox, e-poçt soruşursan.',
         prompt: 'Kurs yoldaşının e-poçtunu soruş.\nSözlərdən sual qur.', placeholder: 'Sözlərə toxun',
-        chat: { partner: 'Kurs yoldaşı', from: 'G', lines: [{ from: 'G', text: 'OK, bye!' }] },
+        chat: { partner: 'Kurs yoldaşı', from: 'other', voice: 'strangerF', lines: [{ from: 'other', voice: 'strangerF', text: 'Hello!' }] },
         tiles: ['email', "What's", 'number', 'your', 'name', '?'], rule: exact("What's your email?"),
         variants: [other("What's your email?", ex("What's your email?", 'Burada e-poçt soruşulur.', "What's your email? — e-poçt; What's your name? — ad.", "What's your email?"))],
       },
@@ -149,13 +149,13 @@ export const lesson6Part2: DesignLesson = {
     {
       type: 'match', id: 'u2d6_c07', number: 7, title: 'Kim nə dedi?', why: 'Hər sözün mənasını tapdın.', hint: 'Əvvəl ən əmin olduğun sözü yerinə qoy.',
       prompt: 'Ofisdə eşitdiklərin.\nHər birinə mənasını qoş.',
-      rows: [{ en: 'dot', az: 'nöqtə (.)', from: 'B' }, { en: "What's your email?", az: 'E-poçtun nədir?', from: 'G' }, { en: 'Email, please.', az: 'E-poçt, zəhmət olmasa.', from: 'other' }],
+      rows: [{ en: 'dot', az: 'nöqtə (.)', from: 'other', voice: 'strangerM' }, { en: "What's your email?", az: 'E-poçtun nədir?', from: 'other', voice: 'strangerF' }, { en: 'Email, please.', az: 'E-poçt, zəhmət olmasa.', from: 'other' }],
       extra: ['Telefon nömrən nədir?'],
       variants: [other('Bir mənası yerində deyil.', ex("dot — nöqtə (.); What's your email? — E-poçtun nədir?; Email, please. — E-poçt, zəhmət olmasa.", 'Sual və xahiş fərqlidir; dot — nöqtədir.', "What's your email? — sual; Email, please. — xahiş.", 'mail dot com'))],
       review: {
         title: 'Kim nə dedi?', why: 'Hər sözün mənasını tapdın.', hint: 'Əvvəl ən əmin olduğun sözü yerinə qoy.',
         prompt: 'E-poçt sözləri.\nHər birinə mənasını qoş.',
-        rows: [{ en: 'at', az: '@', from: 'B' }, { en: 'dot', az: '.', from: 'G' }, { en: "What's your phone number?", az: 'Telefon nömrən nədir?', from: 'other' }],
+        rows: [{ en: 'at', az: '@', from: 'other', voice: 'strangerM' }, { en: 'dot', az: '.', from: 'other', voice: 'strangerF' }, { en: "What's your phone number?", az: 'Telefon nömrən nədir?', from: 'other' }],
         extra: ['E-poçtun nədir?'],
         variants: [other('Bir mənası yerində deyil.', ex("at — @; dot — .; What's your phone number? — Telefon nömrən nədir?", 'at — @ işarəsi, dot — nöqtə.', 'at — @; dot — nöqtə.', MY))],
       },
@@ -164,7 +164,7 @@ export const lesson6Part2: DesignLesson = {
       type: 'word', id: 'u2d6_c08', number: 8, scenes: ['u2/word-at'],
       word: 'at', pronunciation: '/æt/', reading: 'ət', az: '@ (e-poçtda)',
       notes: ['@ işarəsi “at” deyilir, “et” yox.'],
-      example: MY, exampleAz: 'kb@mail.com',
+      example: MY, exampleAz: 'nadia@mail.com',
     },
     {
       type: 'write', id: 'u2d6_c09', number: 9, title: 'Dinlə və yaz', why: 'abbasova@mail.com — double B, @ və nöqtə.', hint: 'Hərfləri bir-bir yaz; qoşa hərfə diqqət et, ünvanda boşluq olmur.',
@@ -181,13 +181,13 @@ export const lesson6Part2: DesignLesson = {
     {
       type: 'match', mode: 'order', id: 'u2d6_c13', number: 13, title: 'Söhbəti sırala', why: 'Sual, ünvan, hərf-hərf xahişi və hərflər düz sıradadır.', hint: 'Əvvəl sual gəlir; sözü tanımayan nə soruşur?',
       prompt: 'Ofisdə e-poçt mübadiləsi.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: "What's your email?", from: 'B' }, { en: '2', az: "It's paris five at mail dot com.", from: 'G' }, { en: '3', az: 'Paris? How do you spell it?', from: 'B' }, { en: '4', az: "P-A-R-I-S five at mail dot com.", from: 'G' }],
+      rows: [{ en: '1', az: "What's your email?", from: 'other', voice: 'strangerM' }, { en: '2', az: "It's paris five at mail dot com.", from: 'other', voice: 'strangerF' }, { en: '3', az: 'Paris? How do you spell it?', from: 'other', voice: 'strangerM' }, { en: '4', az: "P-A-R-I-S five at mail dot com.", from: 'other', voice: 'strangerF' }],
       extra: [],
       variants: [other('Söhbətin sırası düz deyil.', ex("What's your email? → It's paris five at mail dot com. → Paris? How do you spell it? → P-A-R-I-S five at mail dot com.", 'Sual, ünvan, hərf-hərf xahişi, sonra hərflər.', "How do you spell it? — xahiş; P-A-R-I-S — hərflər.", "What's your email?"))],
       review: {
         title: 'Söhbəti sırala', why: 'Sual, ünvan, xahiş və yavaş təkrar düz sıradadır.', hint: 'Əvvəl sual gəlir; çox sürətli olanda nə xahiş edirsən?',
         prompt: 'Kursda e-poçt mübadiləsi.\nBalonlara toxun, söhbəti sıraya düz.',
-        rows: [{ en: '1', az: "Excuse me, what's your email?", from: 'G' }, { en: '2', az: "It's B-A-K-U nine at mail dot com.", from: 'B' }, { en: '3', az: 'Sorry? More slowly, please.', from: 'G' }, { en: '4', az: 'B… A… K… U… nine at mail dot com.', from: 'B' }],
+        rows: [{ en: '1', az: "Excuse me, what's your email?", from: 'other', voice: 'strangerF' }, { en: '2', az: "It's B-A-K-U nine at mail dot com.", from: 'other', voice: 'strangerM' }, { en: '3', az: 'Sorry? More slowly, please.', from: 'other', voice: 'strangerF' }, { en: '4', az: 'B… A… K… U… nine at mail dot com.', from: 'other', voice: 'strangerM' }],
         extra: [],
         variants: [other('Söhbətin sırası düz deyil.', ex("Excuse me, what's your email? → It's B-A-K-U nine at mail dot com. → Sorry? More slowly, please. → B… A… K… U…", 'Ünvanı çox sürətlə dedi; xahişdən sonra yavaş təkrar etdi.', 'More slowly, please. — sürətli idi; Say that again, please. — eşitmədin.', 'Sorry? More slowly, please.'))],
       },
@@ -196,7 +196,7 @@ export const lesson6Part2: DesignLesson = {
       type: 'voice', id: 'u2d6_c10', number: 10, title: 'E-poçtunu de', why: 'Ünvanını dedin: @ — at, nöqtə — dot.', hint: 'Ünvanı hərf-hərf de; işarələri ingiliscə de.',
       prompt: 'Yeni iş yoldaşı soruşur: “What\'s your email?”\nÖz e-poçtunu de (istəsən, uydurma).', audio: "What's your email?", reply: 'Thanks!',
       rule: own(EMAIL_SAID, MY),
-      variants: [other("It's [ad] at mail dot com.", ex(MY, '@ “at”, nöqtə “dot” deyilir, “et” və “nöqtə” yox.', 'at — @; dot — nöqtə.', "It's P-A-R-I-S five at mail dot com."))],
+      variants: [other("It's [ad] at mail dot com.", ex(MY, '@ “at”, nöqtə “dot” deyilir, “et” və “nöqtə” yox.', 'at — @; dot — nöqtə.', MY))],
       review: {
         title: 'E-poçtunu de', why: 'Ünvanını dedin: @ — at, nöqtə — dot.', hint: 'Ünvanı hərf-hərf de; işarələri ingiliscə de.',
         prompt: 'İdman zalının qəbulu soruşur: “Email, please.”\nÖz e-poçtunu de (istəsən, uydurma).', audio: 'Email, please.', reply: 'Thank you!',
@@ -207,18 +207,18 @@ export const lesson6Part2: DesignLesson = {
     {
       type: 'write', id: 'u2d6_c17', number: 8, title: 'Cavab yaz', why: 'E-poçtunu yazdın: @ və nöqtə ilə.', hint: 'Ünvanı işarələrlə yaz: @ və nöqtə.',
       prompt: 'Kurs yoldaşın mesaj yazır.\nÖz e-poçtunu yaz (istəsən, uydurma).', placeholder: 'Cavabını yaz',
-      chat: { partner: 'Kurs yoldaşı', from: 'G', lines: [{ from: 'G', text: "Hi! What's your email?" }] }, rule: own(EMAIL, 'paris5@mail.com'),
-      variants: [asWords('paris5@mail.com', 'at mail dot com'), other('Ünvanı yoxla.', ex('paris5@mail.com', 'Ünvanda @ və nöqtə olur, boşluq olmur.', 'at — @; dot — nöqtə.', MY))],
+      chat: { partner: 'Kurs yoldaşı', from: 'other', voice: 'strangerF', lines: [{ from: 'other', voice: 'strangerF', text: "Hi! What's your email?" }] }, rule: own(EMAIL, 'nadia@mail.com'),
+      variants: [asWords('nadia@mail.com', 'at mail dot com'), other('Ünvanı yoxla.', ex('nadia@mail.com', 'Ünvanda @ və nöqtə olur, boşluq olmur.', 'at — @; dot — nöqtə.', MY))],
       review: {
         title: 'Cavab yaz', why: 'E-poçtunu yazdın: @ və nöqtə ilə.', hint: 'Ünvanı işarələrlə yaz: @ və nöqtə.',
         prompt: 'Yeni iş yoldaşı mesaj yazır.\nÖz e-poçtunu yaz (istəsən, uydurma).', placeholder: 'Cavabını yaz',
-        chat: { partner: 'Yeni iş yoldaşı', from: 'B', lines: [{ from: 'B', text: 'Hello! Email, please.' }] }, rule: own(EMAIL, 'paris5@mail.com'),
-        variants: [asWords('paris5@mail.com', 'at mail dot com'), other('Ünvanı yoxla.', ex('paris5@mail.com', 'Ünvanda @ və nöqtə olur, boşluq olmur.', 'at — @; dot — nöqtə.', MY))],
+        chat: { partner: 'Yeni iş yoldaşı', from: 'other', voice: 'strangerM', lines: [{ from: 'other', voice: 'strangerM', text: 'Hello! Email, please.' }] }, rule: own(EMAIL, 'nadia@mail.com'),
+        variants: [asWords('nadia@mail.com', 'at mail dot com'), other('Ünvanı yoxla.', ex('nadia@mail.com', 'Ünvanda @ və nöqtə olur, boşluq olmur.', 'at — @; dot — nöqtə.', MY))],
       },
     },
     {
       type: 'choice', id: 'u2d6_c11', number: 11, title: 'Sözü tamamla', why: '@ — at.', hint: '@ işarəsi ingiliscə necə deyilir? Azərbaycanca oxunuşa aldanma.',
-      prompt: 'Oğlan e-poçtunu deyir: kb@mail.com.\nHansı söz çatmır?', gap: { speaker: 'B', before: "It's K-B", after: 'mail dot com.' },
+      prompt: 'Oğlan e-poçtunu deyir: kb@mail.com.\nHansı söz çatmır?', gap: { voice: 'strangerM', before: "It's K-B", after: 'mail dot com.' },
       options: ['at', 'et', 'dot'], answer: 'at',
       variants: [
         pick('et', '“et” ingiliscə söz deyil.', ex('at', '@ işarəsi ingiliscə “at” deyilir, “et” yox.', 'at — @; dot — nöqtə.', MY)),
@@ -226,7 +226,7 @@ export const lesson6Part2: DesignLesson = {
       ],
       review: {
         title: 'Sözü tamamla', why: '. — dot.', hint: 'Nöqtə ingiliscə necə deyilir? Azərbaycanca sözə aldanma.',
-        prompt: 'Qız e-poçtunu deyir: paris5@mail.com.\nHansı söz çatmır?', gap: { speaker: 'G', before: "It's P-A-R-I-S five at mail", after: 'com.' },
+        prompt: 'Qız e-poçtunu deyir: paris5@mail.com.\nHansı söz çatmır?', gap: { voice: 'strangerF', before: "It's P-A-R-I-S five at mail", after: 'com.' },
         options: ['dot', 'nöqtə', 'at'], answer: 'dot',
         variants: [
           pick('nöqtə', 'İngiliscə ünvanda nöqtə “dot” deyilir.', ex('dot', 'Nöqtə ingiliscə “dot” deyilir.', 'dot — nöqtə; at — @.', "It's P-A-R-I-S five at mail dot com.")),
@@ -240,23 +240,23 @@ export const lesson6Part2: DesignLesson = {
       fields: [
         { id: 'u2d6_c12a', label: 'First name', placeholder: 'Adını yaz', rule: own(NAME, '[ad]'), purpose: 'adını yazmaq', empty: 'Adını da yaz.' },
         { id: 'u2d6_c12b', label: 'Last name', placeholder: 'Soyadını yaz', rule: own(NAME, 'Mammadova'), purpose: 'soyadını yazmaq', empty: 'Soyadını da yaz.' },
-        { id: 'u2d6_c12c', label: 'Email', placeholder: 'E-poçtunu yaz', rule: own(EMAIL, 'paris5@mail.com'), purpose: 'e-poçtunu yazmaq', empty: 'E-poçtunu da yaz.' },
+        { id: 'u2d6_c12c', label: 'Email', placeholder: 'E-poçtunu yaz', rule: own(EMAIL, 'nadia@mail.com'), purpose: 'e-poçtunu yazmaq', empty: 'E-poçtunu da yaz.' },
       ],
       variants: [
         { field: 'u2d6_c12a', match: { other: true }, explain: ex('[ad]', 'Bu sətirdə yalnız adın lazımdır.', 'First name — adın; Last name — soyadın.', 'My first name is [ad]') },
         { field: 'u2d6_c12b', match: { other: true }, explain: ex('Mammadova', 'Bu sətirdə yalnız soyadın lazımdır.', 'First name — adın; Last name — soyadın.', 'My last name is Mammadova.') },
-        { field: 'u2d6_c12c', match: { other: true }, explain: ex('paris5@mail.com', 'Ünvanda @ və nöqtə olur, söz yox.', 'at — @; dot — nöqtə.', MY) },
+        { field: 'u2d6_c12c', match: { other: true }, explain: ex('nadia@mail.com', 'Ünvanda @ və nöqtə olur, söz yox.', 'at — @; dot — nöqtə.', MY) },
       ],
       review: {
         title: 'Formanı doldur', why: 'Adını, soyadını və e-poçtunu yazdın.', hint: 'Hər sətrin başlığını oxu; sıra fərqli ola bilər.', scenes: ['u2/form-library'],
         prompt: 'Kitabxanaya yazılırsan.\nVərəqi doldur (istəsən, uydurma e-poçt yaz).', form: { title: 'Kitabxana', subtitle: 'Yeni oxucu' },
         fields: [
-          { id: 'u2d6_c12c', label: 'Email', placeholder: 'E-poçtunu yaz', rule: own(EMAIL, 'paris5@mail.com'), purpose: 'e-poçtunu yazmaq', empty: 'E-poçtunu da yaz.' },
+          { id: 'u2d6_c12c', label: 'Email', placeholder: 'E-poçtunu yaz', rule: own(EMAIL, 'nadia@mail.com'), purpose: 'e-poçtunu yazmaq', empty: 'E-poçtunu da yaz.' },
           { id: 'u2d6_c12b', label: 'Last name', placeholder: 'Soyadını yaz', rule: own(NAME, 'Mammadova'), purpose: 'soyadını yazmaq', empty: 'Soyadını da yaz.' },
           { id: 'u2d6_c12a', label: 'First name', placeholder: 'Adını yaz', rule: own(NAME, '[ad]'), purpose: 'adını yazmaq', empty: 'Adını da yaz.' },
         ],
         variants: [
-          { field: 'u2d6_c12c', match: { other: true }, explain: ex('paris5@mail.com', 'Ünvanda @ və nöqtə olur, söz yox.', 'at — @; dot — nöqtə.', MY) },
+          { field: 'u2d6_c12c', match: { other: true }, explain: ex('nadia@mail.com', 'Ünvanda @ və nöqtə olur, söz yox.', 'at — @; dot — nöqtə.', MY) },
           { field: 'u2d6_c12b', match: { other: true }, explain: ex('Mammadova', 'Bu sətirdə yalnız soyadın lazımdır.', 'Last name — soyadın; First name — adın.', 'My last name is Mammadova.') },
           { field: 'u2d6_c12a', match: { other: true }, explain: ex('[ad]', 'Bu sətirdə yalnız adın lazımdır.', 'Last name — soyadın; First name — adın.', 'My first name is [ad]') },
         ],
@@ -275,6 +275,6 @@ export const lesson6Part2: DesignLesson = {
     technical: resultTexts.technical, unverified: resultTexts.unverified,
   },
   vocabulary: [
-    { word: 'at', translation: '@', example: MY, exampleAz: 'kb@mail.com', usageNote: '@ — “at”, “et” yox.', pronunciation: '/æt/', teachCard: 'u2d6_c08' },
+    { word: 'at', translation: '@', example: MY, exampleAz: 'nadia@mail.com', usageNote: '@ — “at”, “et” yox.', pronunciation: '/æt/', teachCard: 'u2d6_c08' },
   ],
 };

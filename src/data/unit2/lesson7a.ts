@@ -90,13 +90,13 @@ export const lesson7a: DesignLesson = {
     {
       type: 'match', mode: 'reply', id: 'u2d7a_c09', number: 9, title: 'Cavab cütü', why: 'Hər sıranı düz davam etdirdin.', hint: 'Hər sıranın son rəqəmindən sonra hansının gəldiyini düşün.',
       prompt: 'Zalda təkrarları birlikdə sayırsınız.\nSıraya toxun, sonra onun davamını seç.',
-      rows: [{ en: 'Eleven, twelve…', az: 'Thirteen!', from: 'G' }, { en: 'Eighteen, nineteen…', az: 'Twenty!', from: 'B' }, { en: 'Fifteen, sixteen…', az: 'Seventeen!', from: 'other' }],
+      rows: [{ en: 'Eleven, twelve…', az: 'Thirteen!', from: 'other', voice: 'strangerF' }, { en: 'Eighteen, nineteen…', az: 'Twenty!', from: 'other', voice: 'strangerM' }, { en: 'Fifteen, sixteen…', az: 'Seventeen!', from: 'other' }],
       extra: ['Ten!'],
       variants: [other('Bir sıranın davamı yerində deyil.', ex('Eleven, twelve… — Thirteen!; Eighteen, nineteen… — Twenty!; Fifteen, sixteen… — Seventeen!', 'Hər sıra son rəqəmdən sonra davam edir.', 'Twelve… → thirteen; Nineteen… → twenty.', 'Eighteen, nineteen, twenty!'))],
       review: {
         title: 'Cavab cütü', why: 'Geriyə sayımı düz davam etdirdin.', hint: 'Geriyə sayırsan: son rəqəmdən əvvəl hansı gəlir?',
         prompt: 'İndi geriyə sayırsınız.\nSıraya toxun, sonra onun davamını seç.',
-        rows: [{ en: 'Twenty, nineteen…', az: 'Eighteen!', from: 'B' }, { en: 'Thirteen, twelve…', az: 'Eleven!', from: 'G' }, { en: 'Seventeen, sixteen…', az: 'Fifteen!', from: 'other' }],
+        rows: [{ en: 'Twenty, nineteen…', az: 'Eighteen!', from: 'other', voice: 'strangerM' }, { en: 'Thirteen, twelve…', az: 'Eleven!', from: 'other', voice: 'strangerF' }, { en: 'Seventeen, sixteen…', az: 'Fifteen!', from: 'other' }],
         extra: ['Fourteen!'],
         variants: [other('Bir sıranın davamı yerində deyil.', ex('Twenty, nineteen… — Eighteen!; Thirteen, twelve… — Eleven!; Seventeen, sixteen… — Fifteen!', 'Geriyə sayanda hər sıra bir rəqəm azalır.', 'Twelve… → eleven; Sixteen… → fifteen.', 'Twenty, nineteen, eighteen!'))],
       },
@@ -183,7 +183,7 @@ export const lesson7aPart2: DesignLesson = {
     },
     {
       type: 'choice', id: 'u2d7a_c11', number: 11, title: 'Sözü tamamla', why: '12 — twelve.', hint: 'On ikinin öz ayrıca sözü var — kartı xatırla.',
-      prompt: 'Qız dolabının nömrəsini deyir: 12.\nHansı söz çatmır?', gap: { speaker: 'G', before: "It's", after: '.' },
+      prompt: 'Qız dolabının nömrəsini deyir: 12.\nHansı söz çatmır?', gap: { voice: 'strangerF', before: "It's", after: '.' },
       options: ['twelve', 'twoteen', 'twenty'], answer: 'twelve',
       variants: [
         pick('twoteen', 'Belə söz yoxdur: 12 — twelve.', ex('twelve', '“-teen” 13-dən başlayır; 12-nin öz sözü var.', 'twelve — 12; thirteen — 13.', "It's twelve.")),
@@ -191,7 +191,7 @@ export const lesson7aPart2: DesignLesson = {
       ],
       review: {
         title: 'Sözü tamamla', why: '11 — eleven.', hint: 'On birin öz ayrıca sözü var — kartı xatırla.',
-        prompt: 'Oğlan dolabının nömrəsini deyir: 11.\nHansı söz çatmır?', gap: { speaker: 'B', before: "It's", after: '.' },
+        prompt: 'Oğlan dolabının nömrəsini deyir: 11.\nHansı söz çatmır?', gap: { voice: 'strangerM', before: "It's", after: '.' },
         options: ['oneteen', 'eleven', 'seventeen'], answer: 'eleven',
         variants: [
           pick('oneteen', 'Belə söz yoxdur: 11 — eleven.', ex('eleven', '“-teen” 13-dən başlayır; 11-in öz sözü var.', 'eleven — 11; thirteen — 13.', "It's eleven.")),
@@ -239,14 +239,14 @@ export const lesson7aPart2: DesignLesson = {
     },
     {
       type: 'voice', id: 'u2d7a_c13', number: 13, title: 'Dolabını de', why: 'Dolabının nömrəsini dedin.', hint: 'Dərs 2-dəki kimi qısa sözlə başla, sonra nömrəni de.',
-      prompt: 'Qəbulda soruşurlar ki, dolabın neçədir. Sənin dolabın 18-dir.\nNömrəni de.', reply: 'Eighteen. Thank you!',
-      rule: itsNumber('eighteen', '18', "It's eighteen."),
-      variants: [other("It's eighteen.", ex("It's eighteen.", '18 — eight + teen; “gh” oxunmur.', 'eight — 8; eighteen — 18.', "It's eighteen."))],
+      prompt: 'Qəbulda soruşurlar ki, dolabın neçədir. Sənin dolabın 17-dir.\nNömrəni de.', reply: 'Seventeen. Thank you!',
+      rule: itsNumber('seventeen', '17', "It's seventeen."),
+      variants: [other("It's seventeen.", ex("It's seventeen.", '17 — seven + teen; vurğu sondadır.', 'seven — 7; seventeen — 17.', "It's seventeen."))],
       review: {
         title: 'Dolabını de', why: 'Dolabının nömrəsini dedin.', hint: 'Dərs 2-dəki kimi qısa sözlə başla, sonra nömrəni de.',
-        prompt: 'Hovuzda soruşurlar ki, dolabın neçədir. Sənin dolabın 13-dür.\nNömrəni de.', reply: 'Thirteen. Thank you!',
-        rule: itsNumber('thirteen', '13', "It's thirteen."),
-        variants: [other("It's thirteen.", ex("It's thirteen.", '13 — thir- + teen, “three” dəyişir.', 'three — 3; thirteen — 13.', "It's thirteen."))],
+        prompt: 'Hovuzda soruşurlar ki, dolabın neçədir. Sənin dolabın 19-dur.\nNömrəni de.', reply: 'Nineteen. Thank you!',
+        rule: itsNumber('nineteen', '19', "It's nineteen."),
+        variants: [other("It's nineteen.", ex("It's nineteen.", '19 — nine + teen; vurğu sondadır.', 'nine — 9; nineteen — 19.', "It's nineteen."))],
       },
     },
   ],

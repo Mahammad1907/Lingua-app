@@ -107,13 +107,13 @@ export const lesson2a: DesignLesson = {
     {
       type: 'match', mode: 'reply', id: 'u3d2a_c16', number: 9, title: 'Cavab cütü', why: 'Hər cümləyə uyğun cavabı tapdın.',
       prompt: 'Hostelin mətbəxində tanışlıq.\nHər cümləyə uyğun cavabı qoş.',
-      rows: [{ en: 'What country are you from?', az: "I'm from Turkey.", from: 'other' }, { en: "I'm from Georgia.", az: 'Me too!', from: 'G' }, { en: 'How are you?', az: "I'm fine, thanks.", from: 'B' }],
+      rows: [{ en: 'What country are you from?', az: "I'm from Turkey.", from: 'other' }, { en: "I'm from Georgia.", az: 'Me too!', from: 'other', voice: 'strangerF' }, { en: 'How are you?', az: "I'm fine, thanks.", from: 'other', voice: 'strangerM' }],
       extra: ['You too.'],
       variants: [other('Bir cavab yerində deyil.', ex("What country are you from? → I'm from Turkey.; I'm from Georgia. → Me too!; How are you? → I'm fine, thanks.", 'Ölkə sualına ölkə ilə, eyni yerə “Me too!” ilə, hala “fine” ilə cavab verilir.', 'What country are you from? — ölkə; How are you? — hal.', "What country are you from? — I'm from Turkey."))],
       review: {
         title: 'Cavab cütü', why: 'Hər cümləyə uyğun cavabı tapdın.',
         prompt: 'Hava limanında gözləmə zalında söhbət.\nHər cümləyə uyğun cavabı qoş.',
-        rows: [{ en: "Hi! I'm from Turkey.", az: 'Me too!', from: 'other' }, { en: 'Nice to meet you.', az: 'You too.', from: 'G' }, { en: 'What country are you from?', az: "I'm from Georgia.", from: 'B' }],
+        rows: [{ en: "Hi! I'm from Turkey.", az: 'Me too!', from: 'other' }, { en: 'Nice to meet you.', az: 'You too.', from: 'other', voice: 'strangerF' }, { en: 'What country are you from?', az: "I'm from Georgia.", from: 'other', voice: 'strangerM' }],
         extra: ["I'm fine, thanks."],
         variants: [other('Bir cavab yerində deyil.', ex("Hi! I'm from Turkey. → Me too!; Nice to meet you. → You too.; What country are you from? → I'm from Georgia.", 'Eyni yerə “Me too!”, tanışlığa “You too.”, ölkə sualına ölkə ilə cavab verilir.', 'Me too! — mən də; You too. — sənə də.', "What country are you from? — I'm from Georgia."))],
       },
@@ -211,20 +211,20 @@ export const lesson2a_2: DesignLesson = {
     {
       type: 'match', id: 'u3d2a_c11', number: 11, title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.',
       prompt: 'Kurs sinfində dünya xəritəsinin qarşısında söhbət.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: "I'm from Iran.", az: 'İrandanam.', from: 'other' }, { en: "I'm from Georgia.", az: 'Gürcüstandanam.', from: 'G' }, { en: 'What country are you from?', az: 'Hansı ölkədənsən?', from: 'B' }],
+      rows: [{ en: "I'm from Iran.", az: 'İrandanam.', from: 'other' }, { en: "I'm from Georgia.", az: 'Gürcüstandanam.', from: 'other', voice: 'strangerF' }, { en: 'What country are you from?', az: 'Hansı ölkədənsən?', from: 'other', voice: 'strangerM' }],
       extra: ['Rusiyadanam.'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex("I'm from Iran. — İrandanam.; I'm from Georgia. — Gürcüstandanam.; What country are you from? — Hansı ölkədənsən?", 'Ölkə adları fərqlidir; sual “country” ilə soruşur.', "I'm from Iran. — İrandan; I'm from Georgia. — Gürcüstandan.", 'What country are you from?'))],
       review: {
         title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.',
         prompt: 'Hava limanında gözləmə zalında söhbət.\nHər cümləyə mənasını qoş.',
-        rows: [{ en: "I'm from Russia.", az: 'Rusiyadanam.', from: 'other' }, { en: "I'm from Turkey.", az: 'Türkiyədənəm.', from: 'B' }, { en: 'Where are you from?', az: 'Haradansan?', from: 'G' }],
+        rows: [{ en: "I'm from Russia.", az: 'Rusiyadanam.', from: 'other' }, { en: "I'm from Turkey.", az: 'Türkiyədənəm.', from: 'other', voice: 'strangerM' }, { en: 'Where are you from?', az: 'Haradansan?', from: 'other', voice: 'strangerF' }],
         extra: ['İrandanam.'],
         variants: [other('Bir cümlənin mənası yerində deyil.', ex("I'm from Russia. — Rusiyadanam.; I'm from Turkey. — Türkiyədənəm.; Where are you from? — Haradansan?", 'Ölkə adları fərqlidir; sual “where” ilə başlayır.', "I'm from Russia. — Rusiyadan; I'm from Turkey. — Türkiyədən.", 'Where are you from?'))],
       },
     },
     {
       type: 'write', id: 'u3d2a_c12', number: 12, title: 'Yaz', why: 'İstanbul Türkiyədədir — Turkey.', hint: 'İstanbul hansı ölkədədir — 1-ci hissədəki ingiliscə adını xatırla.', scenes: ['u3/airport'],
-      prompt: 'Hava limanında tabloda “Istanbul” var, dostun çatda soruşur.\nÖlkəsini ingiliscə yaz.', placeholder: 'Ölkə',
+      prompt: 'Hava limanında tabloda Istanbul yazılıb. Dostun çatda yazır: “Bu hansı ölkədədir?”\nÖlkəsini ingiliscə yaz.', placeholder: 'Ölkə',
       rule: exact('Turkey'),
       variants: [
         { match: { words: ['Turkiye', 'Türkiye', 'Turkiya', 'Turkia'] }, short: 'İngiliscə bu ölkənin adı başqa cür yazılır.', explain: ex('Turkey', 'Türkiyə ingiliscə Turkey yazılır.', "I'm from Turkey. — Türkiyədən; I'm from Russia. — Rusiyadan.", "I'm from Turkey.") },
@@ -232,7 +232,7 @@ export const lesson2a_2: DesignLesson = {
       ],
       review: { scenes: ['u3/train'],
         title: 'Yaz', why: 'Tbilisi Gürcüstandadır — Georgia.', hint: 'Tbilisi hansı ölkədədir — 1-ci hissədəki ingiliscə adını xatırla.',
-        prompt: 'Qatar tablosunda “Tbilisi” var, dostun çatda soruşur.\nÖlkəsini ingiliscə yaz.', placeholder: 'Ölkə',
+        prompt: 'Qatar tablosunda Tbilisi yazılıb. Dostun çatda yazır: “Bu hansı ölkədədir?”\nÖlkəsini ingiliscə yaz.', placeholder: 'Ölkə',
         rule: exact('Georgia'),
         variants: [
           { match: { words: ['Gruziya', 'Gruzia', 'Gurcustan', 'Gürcüstan'] }, short: 'İngiliscə bu ölkənin adı başqa cür yazılır.', explain: ex('Georgia', 'Gürcüstan ingiliscə Georgia yazılır.', "I'm from Georgia. — Gürcüstandan; I'm from Russia. — Rusiyadan.", "I'm from Georgia.") },

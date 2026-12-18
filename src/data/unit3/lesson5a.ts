@@ -37,7 +37,7 @@ export const lesson5a: DesignLesson = {
     },
     {
       type: 'choice', id: 'u3d5a_c03', heard: { who: 'G' }, number: 3, title: 'Dinlə və seç', why: '“he” — kişi haqqında.', hint: 'Cümlənin birinci sözünə qulaq as.',
-      prompt: 'Qız video zəngdədir, ekranda bir kişi və bir qadın görünür.\nQız kim haqqında danışır?', audio: 'He is OK.', callKind: 'video',
+      prompt: '{G} video zəngdədir, ekranda bir kişi və bir qadın görünür.\n{G} kim haqqında danışır?', audio: 'He is OK.', callKind: 'video',
       options: ['Kişi haqqında', 'Qadın haqqında', 'Özü haqqında'], answer: 'Kişi haqqında',
       variants: [
         pick('Qadın haqqında', 'Səsdə “he” var — bu, kişidir.', ex('Kişi haqqında', '“he” kişi və ya oğlan haqqında deyilir.', 'He is OK. — o (kişi); I am OK. — mən.', 'He is fine, thanks.')),
@@ -63,13 +63,13 @@ export const lesson5a: DesignLesson = {
     {
       type: 'match', id: 'u3d5a_c05', number: 5, title: 'Kim nə dedi?', why: 'He və she fərqini tapdın.', hint: 'Hər cümlənin birinci sözünə bax: kişi, qadın, yoxsa özü?',
       prompt: 'Video zəngdə üç dost hal-əhvaldan danışır.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: 'He is fine.', az: 'O (kişi) yaxşıdır.', from: 'G' }, { en: 'She is OK.', az: 'O (qadın) normaldır.', from: 'B' }, { en: "I'm not great.", az: 'Mən çox yaxşı deyiləm.', from: 'other' }],
+      rows: [{ en: 'He is fine.', az: 'O (kişi) yaxşıdır.', from: 'other', voice: 'strangerF' }, { en: 'She is OK.', az: 'O (qadın) normaldır.', from: 'other', voice: 'strangerM' }, { en: "I'm not great.", az: 'Mən çox yaxşı deyiləm.', from: 'other' }],
       extra: ['O (kişi) normaldır.'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex('He is fine. — O (kişi) yaxşıdır.; She is OK. — O (qadın) normaldır.; I\'m not great. — Mən çox yaxşı deyiləm.', 'He kişi, she qadın haqqındadır; fine və OK da fərqlidir.', 'He is fine. — kişi; She is fine. — qadın.', 'She is OK. He is fine.'))],
       review: {
         title: 'Kim nə dedi?', why: 'He və she fərqini tapdın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.',
         prompt: 'Qatarda iki yeni tanış yol yoldaşları haqqında danışır.\nHər cümləyə mənasını qoş.',
-        rows: [{ en: 'She is fine.', az: 'O (qadın) yaxşıdır.', from: 'other' }, { en: 'He is not great.', az: 'O (kişi) çox yaxşı deyil.', from: 'G' }, { en: 'He is OK.', az: 'O (kişi) normaldır.', from: 'B' }],
+        rows: [{ en: 'She is fine.', az: 'O (qadın) yaxşıdır.', from: 'other' }, { en: 'He is not great.', az: 'O (kişi) çox yaxşı deyil.', from: 'other', voice: 'strangerF' }, { en: 'He is OK.', az: 'O (kişi) normaldır.', from: 'other', voice: 'strangerM' }],
         extra: ['O (qadın) çox yaxşı deyil.'],
         variants: [other('Bir cümlənin mənası yerində deyil.', ex('She is fine. — O (qadın) yaxşıdır.; He is not great. — O (kişi) çox yaxşı deyil.; He is OK. — O (kişi) normaldır.', 'Birinci söz kimin haqqında olduğunu deyir.', 'He is OK. — kişi; She is OK. — qadın.', 'She is fine.'))],
       },
@@ -83,7 +83,7 @@ export const lesson5a: DesignLesson = {
     },
     {
       type: 'choice', id: 'u3d5a_c07', number: 7, title: 'Sözü tamamla', why: 'Kişi haqqında — He.', hint: 'Ekrandakı adam kişidir, yoxsa qadın?',
-      prompt: 'Qız video zəngdə ekrandakı kişi dostunu göstərir. Dost Türkiyədəndir.\nHansı söz çatmır?', gap: { speaker: 'G', before: '', after: "'s from Turkey." },
+      prompt: '{G} video zəngdə yeni qoşulan kişi dostunu göstərir. Dost Türkiyədəndir.\nHansı söz çatmır?', gap: { speaker: 'G', before: '', after: "'s from Turkey." },
       options: ['She', 'He', 'I'], answer: 'He',
       variants: [
         pick('She', 'Azərbaycancada “o” deyirik, ingiliscə kişi üçün he.', ex('He', 'Ekrandakı dost kişidir, ona görə He.', "He's from Turkey. — kişi; She is from Turkey. — qadın.", "He's from Turkey.")),
@@ -91,7 +91,7 @@ export const lesson5a: DesignLesson = {
       ],
       review: {
         title: 'Sözü tamamla', why: 'Qadın haqqında — She.', hint: 'Yanındakı adam kişidir, yoxsa qadın?',
-        prompt: 'Qatarda oğlan yanındakı qadını dostuna təqdim edir. Qadın Fransadandır.\nHansı söz çatmır?', gap: { speaker: 'B', before: '', after: "'s from France." },
+        prompt: 'Qatarda oğlan yanındakı qadını dostuna təqdim edir. Qadın Fransadandır.\nHansı söz çatmır?', gap: { speaker: 'other', voice: 'strangerM', before: '', after: "'s from France." },
         options: ['He', 'I', 'She'], answer: 'She',
         variants: [
           pick('He', 'Qadın üçün she deyilir.', ex('She', 'Yanındakı qadındır, ona görə She.', "She's from France. — qadın; He's from France. — kişi.", "She's from France.")),

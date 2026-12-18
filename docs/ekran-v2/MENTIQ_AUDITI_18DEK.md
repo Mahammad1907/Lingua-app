@@ -113,3 +113,25 @@ Qayda: `G/B/F` sətri kanona zidd ola bilməz. Adsız rol (“Qız”, “Yeni t
    Hər iki yolda səs faylları proqramın içindədir (Bölmə 1–4), ona görə həcm artır və bunun üçün sahibin icazəsi lazımdır (qayda 16).
 3. **Avtomatik kanon yoxlaması:** `check-character-facts`.
 4. **Düzəlişdən sonra 3-cü yoxlama.** Bu yoxlama iki raund ardıcıl yeni səhv tapmayana qədər təkrarlanır. 2-ci raund 95 yeni tapıntı verdiyi üçün yoxlama hələ “quru” deyil.
+
+---
+
+# Düzəlişlər — 18 Dek 2026 (sahib: “yol düzgündürsə başla”, X-1 üçün b yolu)
+
+- **X-1 həll olundu.** Bölmə 1–3-də İlora və Lamir yalnız dostdur. Yad adamlar `from: 'other'` ilə yazılır və hər sətirdə səs açıq göstərilir: `voice: 'strangerF' | 'strangerM'` (`StrangerVoice`, `voiceRole.ts`). Bir tapşırıqda iki yad adam varsa, fərqli səslə danışır. Köçürülən sətirlər: Bölmə 1 — 34, Bölmə 2 — 89, Bölmə 3 — 152. Tam cədvəl: `mentiq2/fixed1–3.md`.
+- **Bölmə 1–6 tapıntıları:** 1-ci və 2-ci yoxlamanın təsdiqlənən bütün tapıntıları düzəldildi. Hər birinin necə düzəldiyi `mentiq2/fixed1–6.md`-dədir. Məzmun yoxlayıcısı (Sonnet) iki dəfə baxdı, nəticə `mentiq2/review.md`-dədir.
+- **Yeni yoxlama `scripts/check-character-facts.cjs`.** Bu sətirləri qırmızı göstərir:
+  - Bölmə 1–3-də İlora/Lamir adını deyir, adını soruşur, “Nice to meet you” deyir, yaxud Bakıdan olmadığını söyləyir;
+  - Tessa Bölmə 1–3-də danışır;
+  - sevdiklərində və ailəsində kanona zidd nəsə deyilir.
+
+  Bilinənlər siyahısı yoxdur.
+- **Səs:** 275 yeni səs faylı yazıldı: 236-sı tətbiqdə, 39-u yüklənən hissədə. Tətbiqdəki səslər 45.5 MB-dan 44.6 MB-a düşdü, çünki köhnə İlora/Lamir yazıları artıq işlənmir. Fayllar diskdə qalır.
+- **Yüklənən səslər:** `REMOTE_AUDIO_BASE` 311fa30d commit-inə çevrildi.
+- **Qulaqla yoxlanmalı:** 6 yeni fayl pik səviyyəsinə görə -17.1…-17.9 LUFS-də qaldı: `boy_7ba77c9238`, `strangerF_a000f791a1`, `strangerM_2039153410`, `strangerM_4b243ea96e`, `strangerM_4bded7c1ce`, `strangerM_b14ef303ab`.
+- **Qəbul edilmiş qərarlar:**
+  - Bölmə 2-də öyrənənin nümunə şəxsi “Nadia Mammadova”dır. Bu yalnız nümunədir, cavab qaydaları öyrənənin öz adını qəbul edir.
+  - Tessanın qardaşı 34 yaşındadır və həkimdir. İmtahan testi də bunu tələb edir.
+  - Bacın Nigar 30 yaşındadır və həkimdir, qardaşın Elvin 20 yaşındadır.
+  - Nora Dərs 4-də R1 məclisində yenidən “I'm Nora” deyir (A2). Bu, şəkil məsələsidir və sahibin qərarını gözləyir.
+- **Hələ edilməyib:** düzəlişlərdən sonra 3-cü yoxlama.

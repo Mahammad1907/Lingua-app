@@ -46,7 +46,7 @@ export const unit1Exam: DesignLesson[] = [{
     },
     {
       type: 'choice', id: 'u1x_c04', number: 4, title: 'Sözü tamamla', why: 'I’m not great — not am-dan sonra gəlir.',
-      prompt: 'İşdə həmkarın yorğun görünür. Halını soruşdun, o cavab verir.\nHansı söz çatmır?', gap: { speaker: 'B', before: "I'm", after: 'great.' },
+      prompt: 'İşdə həmkarın yorğun görünür. Halını soruşdun, o cavab verir.\nHansı söz çatmır?', gap: { voice: 'strangerM', before: "I'm", after: 'great.' },
       options: ['not', "don't", 'no'], answer: 'not',
       variants: [
         pick("don't", '“I’m” cümləsində don’t işlənmir.', ex('not', 'Burada artıq “I’m” var, ondan sonra don’t yox, not gəlir.', 'I’m not great. — burada not; I don’t understand. — burada don’t.', "How are you? — I'm not great.")),
@@ -63,8 +63,8 @@ export const unit1Exam: DesignLesson[] = [{
     },
     {
       type: 'match', id: 'u1x_c06', number: 6, title: 'Kim nə dedi?', why: 'Üç “bağışlayın”ı ayırdın.',
-      prompt: 'Küçədə üç nəfər “bağışlayın” deyir, amma hərəsi başqa iş üçün.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: 'Excuse me.', az: 'Bağışlayın (diqqət).', from: 'G' }, { en: 'Sorry!', az: 'Bağışlayın (səhv).', from: 'B' }, { en: 'Sorry?', az: 'Necə?', from: 'other' }],
+      prompt: 'Küçədə iki dostun və bir yad adam “bağışlayın” deyir, amma hərəsi başqa iş üçün.\nHər cümləyə mənasını qoş.',
+      rows: [{ en: 'Excuse me.', az: 'Bağışlayın (diqqət).', from: 'G' }, { en: 'Sorry!', az: 'Bağışlayın (səhv).', from: 'B' }, { en: 'Sorry?', az: 'Necə?', from: 'other', voice: 'strangerF' }],
       extra: ['Eybi yox.'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex('Excuse me. — Bağışlayın (diqqət).; Sorry! — Bağışlayın (səhv).; Sorry? — Necə?', 'Excuse me burada diqqət çəkir, Sorry! üzrdür, sual kimi deyilən Sorry? isə “Bağışlayın? / Necə?” deməkdir.', 'Sorry! — üzr; Sorry? — Necə?.', 'Sorry! — No problem.'))],
     },
@@ -90,7 +90,7 @@ export const unit1Exam: DesignLesson[] = [{
     {
       type: 'write', id: 'u1x_c09', number: 9, title: 'Mesaj yaz', why: 'Özünü təqdim etdin və tanışlığa cavab verdin.',
       prompt: 'Yeni həmkar sənə yazır.\nOna cavab yaz və özünü təqdim et.', placeholder: 'Mesajını yaz',
-      chat: { partner: 'Yeni həmkar', from: 'other', lines: [{ from: 'other', text: 'Hello! Nice to meet you.' }] },
+      chat: { partner: 'Yeni həmkar', from: 'other', lines: [{ from: 'other', text: 'Hello! Nice to meet you.', voice: 'strangerF' }] },
       rule: goal(['introduce', 'meet'], ["Hi! I'm [ad]. Nice to meet you too!", 'Hello! My name is [ad]. You too!']),
       variants: [other('Adını yaz və tanışlığa cavab ver.', ex("Hi! I'm [ad]. Nice to meet you too!", 'İki şey lazımdır: özünü təqdim etmək və “Nice to meet you” sözünə cavab vermək.', "I'm [ad]. — özünü təqdim etmək; You too! — “Nice to meet you” sözünə cavab.", 'Nice to meet you! — You too!'))],
     },
@@ -103,7 +103,7 @@ export const unit1Exam: DesignLesson[] = [{
     {
       type: 'match', mode: 'reply', id: 'u1x_c11', number: 11, title: 'Cavab cütü', why: 'Hər cümləyə uyğun cavabı tapdın.',
       prompt: 'Kursda fasilədir. Hər deyilənə bir cavab var.\nCümləyə toxun, sonra onun cavabını seç.',
-      rows: [{ en: 'Thanks!', az: "You're welcome.", from: 'G' }, { en: 'How are you?', az: "I'm OK. And you?", from: 'B' }, { en: 'Goodbye!', az: 'Bye!', from: 'other' }],
+      rows: [{ en: 'Thanks!', az: "You're welcome.", from: 'G' }, { en: 'How are you?', az: "I'm OK. And you?", from: 'B' }, { en: 'Goodbye!', az: 'Bye!', from: 'other', voice: 'strangerF' }],
       extra: ['You too.'],
       variants: [other('Bir cümlənin cavabı yerində deyil.', ex("Thanks! — You're welcome.; How are you? — I'm OK. And you?; Goodbye! — Bye!", 'Təşəkkürə, hal sualına və sağollaşmaya fərqli cavab verilir.', 'Thanks! → You’re welcome; Goodbye! → Bye!', "Thank you! — You're welcome."))],
     },
@@ -124,12 +124,12 @@ export const unit1Exam: DesignLesson[] = [{
     },
     {
       type: 'match', mode: 'order', id: 'u1x_c14', number: 14, title: 'Söhbəti sırala', why: 'Salam, təkrar xahişi, sual və cavab düz sıradadır.',
-      prompt: 'Kafedə iki nəfər tanış olur.\nBalonlara toxun, söhbəti sıraya düz.',
+      prompt: 'Kafedə yeni tanışınla söhbət edirsən.\nBalonlara toxun, söhbəti sıraya düz.',
       rows: [
-        { en: '1', az: "Hi! What's your name?", from: 'G' },
-        { en: '2', az: 'Sorry? Say that again, please.', from: 'B' },
-        { en: '3', az: "What's your name?", from: 'G' },
-        { en: '4', az: 'My name is [ad]. Nice to meet you.', from: 'B' },
+        { en: '1', az: "Hi! What's your name?", from: 'other', voice: 'strangerF' },
+        { en: '2', az: 'Sorry? Say that again, please.', from: 'me' },
+        { en: '3', az: "What's your name?", from: 'other', voice: 'strangerF' },
+        { en: '4', az: 'My name is [ad]. Nice to meet you.', from: 'me' },
       ],
       extra: [],
       variants: [other('Söhbətin sırası düz deyil.', ex("Hi! What's your name? → Sorry? Say that again, please. → What's your name? → My name is [ad]. Nice to meet you.", 'Əvvəl salamlaşıb soruşur, eşitməyən bir də xahiş edir, sual təkrarlanır, sonra cavab gəlir.', 'What’s your name? — əvvəl sual; My name is [ad] — sonra cavab.', "Hello! What's your name? — Hi! I'm [ad]"))],

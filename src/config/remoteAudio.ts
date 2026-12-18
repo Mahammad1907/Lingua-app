@@ -10,4 +10,4 @@
 
 /** The course language's folder: audio-remote/en/unitN/… (another course language gets its own folder). */
 export const REMOTE_AUDIO_LANG = 'en';
-export const REMOTE_AUDIO_BASE = `https://raw.githubusercontent.com/mahammad1907/lingua-app/358947ad8bcff0f1252e4dc2c26b50f63aaf72cd/audio-remote/${REMOTE_AUDIO_LANG}`;
+export const REMOTE_AUDIO_BASE = `https://raw.githubusercontent.com/mahammad1907/lingua-app/311fa30d451fd33833ab0b94a165bdc12261920f/audio-remote/${REMOTE_AUDIO_LANG}`;

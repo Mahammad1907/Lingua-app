@@ -81,20 +81,20 @@ export const lesson1a: DesignLesson = {
     {
       type: 'match', id: 'u2d1a_c08', number: 8, title: 'Kim nə dedi?', why: 'Hər rəqəmi tanıdın.', hint: 'Hər cümlədə rəqəmi tap, qalan sözlər eynidir.',
       prompt: 'Liftdə hər kəs öz mərtəbəsini deyir.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: 'Three, please.', az: 'Üç, zəhmət olmasa.', from: 'G' }, { en: 'Excuse me, five, please.', az: 'Bağışlayın, beş, zəhmət olmasa.', from: 'B' }, { en: 'Zero, please.', az: 'Sıfır, zəhmət olmasa.', from: 'other' }],
+      rows: [{ en: 'Three, please.', az: 'Üç, zəhmət olmasa.', from: 'other', voice: 'strangerF' }, { en: 'Excuse me, five, please.', az: 'Bağışlayın, beş, zəhmət olmasa.', from: 'other', voice: 'strangerM' }, { en: 'Zero, please.', az: 'Sıfır, zəhmət olmasa.', from: 'other' }],
       extra: ['Dörd, zəhmət olmasa.'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex('Three, please. — Üç, zəhmət olmasa.; Excuse me, five, please. — Bağışlayın, beş, zəhmət olmasa.; Zero, please. — Sıfır, zəhmət olmasa.', 'Cümlələr oxşardır, yalnız rəqəm dəyişir.', 'Three, please. — üç; Five, please. — beş.', 'Excuse me, four, please.'))],
       review: {
         title: 'Kim nə dedi?', why: 'Hər rəqəmi tanıdın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.',
         prompt: 'Kafedə və liftdə.\nHər cümləyə mənasını qoş.',
-        rows: [{ en: 'Four, please.', az: 'Dörd, zəhmət olmasa.', from: 'B' }, { en: 'One tea, please.', az: 'Bir çay, zəhmət olmasa.', from: 'G' }, { en: 'Two, please. Thank you!', az: 'İki, zəhmət olmasa. Təşəkkür edirəm!', from: 'other' }],
+        rows: [{ en: 'Four, please.', az: 'Dörd, zəhmət olmasa.', from: 'other', voice: 'strangerM' }, { en: 'One tea, please.', az: 'Bir çay, zəhmət olmasa.', from: 'other', voice: 'strangerF' }, { en: 'Two, please. Thank you!', az: 'İki, zəhmət olmasa. Təşəkkür edirəm!', from: 'other' }],
         extra: ['Beş, zəhmət olmasa.'],
         variants: [other('Bir cümlənin mənası yerində deyil.', ex('Four, please. — Dörd, zəhmət olmasa.; One tea, please. — Bir çay, zəhmət olmasa.; Two, please. Thank you! — İki, zəhmət olmasa. Təşəkkür edirəm!', 'Hər cümlədə başqa rəqəm var.', 'Four, please. — dörd; Two, please. — iki.', 'One tea, please.'))],
       },
     },
     {
       type: 'choice', id: 'u2d1a_c09', number: 9, title: 'Sözü tamamla', why: '“four” — dörd.', hint: 'Üç söz eyni hərflə başlayır, yalnız biri dörd deməkdir — kartı xatırla.',
-      prompt: 'Qız 4-cü mərtəbəyə gedir.\nHansı söz çatmır?', gap: { speaker: 'G', before: 'Excuse me,', after: ', please.' },
+      prompt: 'Qız 4-cü mərtəbəyə gedir.\nHansı söz çatmır?', gap: { voice: 'strangerF', before: 'Excuse me,', after: ', please.' },
       options: ['five', 'four', 'fine'], answer: 'four',
       variants: [
         pick('five', '“five” — beş.', ex('four', '“five” beşdir, qız isə 4-cü mərtəbəyə gedir.', 'Four, please. — dörd; Five, please. — beş.', 'Excuse me, four, please.')),
@@ -102,7 +102,7 @@ export const lesson1a: DesignLesson = {
       ],
       review: {
         title: 'Sözü tamamla', why: '“three” — üç.', hint: 'Dilin dişlərin arasına gəldiyi səsi xatırla.',
-        prompt: 'Oğlan 3-cü mərtəbəyə gedir.\nHansı söz çatmır?', gap: { speaker: 'B', before: 'Excuse me,', after: ', please.' },
+        prompt: 'Oğlan 3-cü mərtəbəyə gedir.\nHansı söz çatmır?', gap: { voice: 'strangerM', before: 'Excuse me,', after: ', please.' },
         options: ['tea', 'three', 'two'], answer: 'three',
         variants: [
           pick('tea', '“tea” — çay, rəqəm deyil.', ex('three', '“tea” çaydır; “three”də dil dişlərin arasına gəlir.', 'One tea, please. — bir çay; Three, please. — üç.', 'Excuse me, three, please.')),
@@ -137,13 +137,13 @@ export const lesson1a: DesignLesson = {
     {
       type: 'match', mode: 'order', id: 'u2d1a_c12', number: 12, title: 'Söhbəti sırala', why: 'Xahiş, təkrar, təşəkkür və cavab düz sıradadır.', hint: 'Düşün: eşitməyən nə deyir və bundan sonra nə olur?',
       prompt: 'Liftdə səs-küy var.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: 'Excuse me. Four, please.', from: 'G' }, { en: '2', az: 'Sorry? Say that again, please.', from: 'me' }, { en: '3', az: 'Four, please. Thank you!', from: 'G' }, { en: '4', az: "You're welcome.", from: 'me' }],
+      rows: [{ en: '1', az: 'Excuse me. Four, please.', from: 'other', voice: 'strangerF' }, { en: '2', az: 'Sorry? Say that again, please.', from: 'me' }, { en: '3', az: 'Four, please. Thank you!', from: 'other', voice: 'strangerF' }, { en: '4', az: "You're welcome.", from: 'me' }],
       extra: [],
       variants: [other('Söhbətin sırası düz deyil.', ex("Excuse me. Four, please. → Sorry? Say that again, please. → Four, please. Thank you! → You're welcome.", 'Sən eşitmədin və təkrar istədin; qız yenə dedi və təşəkkür etdi.', "Sorry? Say that again, please. — eşitmədin; Thank you! — You're welcome.", 'Sorry? Say that again, please.'))],
       review: {
         title: 'Söhbəti sırala', why: 'Sifariş, təkrar, təşəkkür və cavab düz sıradadır.', hint: 'Düşün: eşitməyən nə deyir və bundan sonra nə olur?',
         prompt: 'Kafedə səs-küy var.\nBalonlara toxun, söhbəti sıraya düz.',
-        rows: [{ en: '1', az: 'Hello! One tea, please.', from: 'B' }, { en: '2', az: 'Sorry? Say that again, please.', from: 'me' }, { en: '3', az: 'One tea, please. Thank you!', from: 'B' }, { en: '4', az: "You're welcome.", from: 'me' }],
+        rows: [{ en: '1', az: 'Hello! One tea, please.', from: 'other', voice: 'strangerM' }, { en: '2', az: 'Sorry? Say that again, please.', from: 'me' }, { en: '3', az: 'One tea, please. Thank you!', from: 'other', voice: 'strangerM' }, { en: '4', az: "You're welcome.", from: 'me' }],
         extra: [],
         variants: [other('Söhbətin sırası düz deyil.', ex("Hello! One tea, please. → Sorry? Say that again, please. → One tea, please. Thank you! → You're welcome.", 'Sən eşitmədin və təkrar istədin; oğlan sifarişi yenə dedi.', "Sorry? Say that again, please. — eşitmədin; Thank you! — You're welcome.", 'One tea, please.'))],
       },

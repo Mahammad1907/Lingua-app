@@ -232,7 +232,7 @@ export const lesson7_2: DesignLesson = {
     },
     {
       type: 'two', id: 'u4d7_c14', number: 14, title: 'İki mesaj yaz', why: 'İki peşəni düzgün a və an ilə yazdın.', hint: 'Hər mesajda əvvəl kimdən danışdığını, sonra peşəsini söz kartındakı kimi yaz.',
-      prompt: 'Kişi müəllimdir, qadın mühəndisdir.\nİki mesaj yaz:\n1. Kişinin peşəsi.\n2. Qadının peşəsi.',
+      prompt: 'Şəkildə iki nəfər var: kişi müəllimdir, qadın mühəndisdir. {F:dat} yaz.\nİki mesaj yaz:\n1. Kişinin peşəsi.\n2. Qadının peşəsi.',
       thread: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: '👋' }], pills: ['Bu gün · 17:15', '17:16'], replies: ['😊', '👍'] },
       fields: [
         { id: 'u4d7_c14a', label: 'Birinci mesaj', placeholder: 'Kişinin peşəsi', rule: exact("He's a teacher.", 'He is a teacher.'), purpose: 'kişinin peşəsini demək', empty: 'Birinci mesajı da yaz.' },
@@ -250,7 +250,7 @@ export const lesson7_2: DesignLesson = {
       ],
       review: {
         title: 'İki mesaj yaz', why: 'İki peşəni düzgün a və an ilə yazdın.', hint: 'Bu albomda peşələr yer dəyişib — kişini və qadını qarışdırma.',
-        prompt: 'Kişi mühəndisdir, qadın həkimdir.\nİki mesaj yaz:\n1. Kişinin peşəsi.\n2. Qadının peşəsi.',
+        prompt: 'Şəkildə iki nəfər var: kişi mühəndisdir, qadın həkimdir. {F:dat} yaz.\nİki mesaj yaz:\n1. Kişinin peşəsi.\n2. Qadının peşəsi.',
         fields: [
           { id: 'u4d7_c14a', label: 'Birinci mesaj', placeholder: 'Kişinin peşəsi', rule: exact("He's an engineer.", 'He is an engineer.'), purpose: 'kişinin peşəsini demək', empty: 'Birinci mesajı da yaz.' },
           { id: 'u4d7_c14b', label: 'İkinci mesaj', placeholder: 'Qadının peşəsi', rule: exact("She's a doctor.", 'She is a doctor.'), purpose: 'qadının peşəsini demək', empty: 'İkinci mesajı da yaz.' },

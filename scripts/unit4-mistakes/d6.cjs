@@ -4,8 +4,8 @@ const L = require('../../src/utils/designLesson.ts');
 module.exports = (rejects, find, rejectsField) => {
   const accepts = (id, value, voice = false) => assert.equal(L.gradeText(find(id), value, voice).status, 'correct', `${id}: “${value}” must be accepted`);
   rejects('u4d6_c07', '40');
-  for (const v of ['She has sixteen.', "She's sixteen years.", "He's sixteen.", 'She sixteen.', "She's sixty.", 'She is 16 years.']) rejects('u4d6_c10', v, true);
-  for (const v of ["She's sixteen.", 'She is 16.', "Yes, it is. She's sixteen.", "She's sixteen years old.", "Yes, she is. She's sixteen.", 'Yes. She\'s sixteen.']) accepts('u4d6_c10', v, true);
+  for (const v of ['She has thirty.', "She's thirty years.", "He's thirty.", 'She thirty.', "She's sixty.", 'She is 30 years.']) rejects('u4d6_c10', v, true);
+  for (const v of ["She's thirty.", 'She is 30.', "Yes, it is. She's thirty.", "She's thirty years old.", "Yes, she is. She's thirty.", 'Yes. She\'s thirty.']) accepts('u4d6_c10', v, true);
   rejects('u4d6_c11', 'How old your grandmother is?');
   rejects('u4d6_c11', 'How old are your grandmother?');
   rejects('u4d6_c11', 'How old she is?');

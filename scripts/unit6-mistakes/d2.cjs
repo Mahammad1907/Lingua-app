@@ -12,5 +12,6 @@ module.exports = (rejects) => {
   rejects('u6d2_c10', 'Yes, I like.');
   rejects('u6d2_c10', 'Yes, I am.');
   rejects('u6d2_c10', 'Yes, I am like juice.');
-  rejects('u6d2_c10', "No, I don't.");
+  rejects('u6d2_c10', "Yes, I don't."); // free yes/no (18 Dec 2026): “No, I don't.” is right now, a mixed answer is not
+  rejects('u6d2_c10', "Yes, I do. I don't like juice.");
 };

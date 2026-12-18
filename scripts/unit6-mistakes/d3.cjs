@@ -10,6 +10,6 @@ module.exports = (rejects) => {
   rejects('u6d3_c10', "No, I don't like lemon.");
   rejects('u6d3_c10', "No, I'm not.");
   rejects('u6d3_c11', 'Yes, please.', true);
-  rejects('u6d3_c11', 'Bananas, please.', true);
+  rejects('u6d3_c11', 'Oranges, please.', true); // free choice (18 Dec 2026): apples or bananas are both right, a fruit not offered is not
   rejects('u6d3_c11', 'An apple, please.', true);
 };

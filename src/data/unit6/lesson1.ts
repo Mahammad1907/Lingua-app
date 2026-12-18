@@ -30,23 +30,27 @@ const GIVE_BACK = String.raw`${LEAD}(?:yes[,!.]?\s*(?:i\s+do[,!.]?\s*)?)?(?:sure
 const pleaseFirst = (want: string, model: string, example: string): Variant => ({ match: { pattern: String.raw`^please[,!.]?\s+(?:a\s+)?\p{L}+` },
   short: `Başa düşüləndir, amma ingiliscə belə daha təbiidir: ${model}`,
   explain: ex(model, 'Qısa seçim cavabında əvvəl istədiyin şey, sonra please gəlir — belə daha təbii səslənir.', `${model} — təbii; Please, ${want}. — anlaşılır, amma az işlənir.`, example), kind: 'order' as const });
-/** “Tea or coffee?” is a choice: no Yes/No, the wanted thing (`want`), not the other one (`not`); please at the end. */
-const chooseMistakes = (want: string, not: string, model: string, example: string): Variant[] => [
+/** “Tea or coffee?” is a choice: no Yes/No, the wanted thing (`want`), not the other one (`not`); please at the end.
+ *  `pair`: the two drinks on offer (default tea / coffee; Dərs 1 c10 and Dərs 8 also use juice / coffee, water / juice). */
+const DRINKS = ['tea', 'coffee', 'water', 'juice', 'milk'];
+const cap = (w: string) => `${w[0].toUpperCase()}${w.slice(1)}`;
+export const chooseMistakes = (want: string, not: string, modelOne: string, example: string, pair: string[] = ['tea', 'coffee']): Variant[] => {
+  // Free choice (`not` empty, 18 Dec 2026): both offered answers are shown, not one model (the learner may have chosen the other drink).
+  const model = not ? modelOne : `${cap(pair[0])}, please. / ${cap(pair[1])}, please.`;
+  return [
   // Both drinks at once answers no choice (“Tea and coffee, please.”).
-  ...(not ? [] : [{ match: { pattern: String.raw`\b(?:tea|coffee)\b.*\b(?:and|or)\b.*\b(?:tea|coffee)\b` }, short: `Birini seç: ${model}`,
+  ...(not ? [] : [{ match: { pattern: String.raw`\b(?:${pair.join('|')})\b.*\b(?:and|or)\b.*\b(?:${pair.join('|')})\b` }, short: `Birini seç: ${model}`,
     explain: ex(model, 'or — “yoxsa”: iki içkidən yalnız birini seçirsən.', `${model} — düzdür.`, example), kind: 'reply' as const }]),
   { match: { pattern: String.raw`^(?:\p{L}+[,!.]?\s+)?(?:yes|sure|ok(?:ay)?)\b` }, short: `Bu, hə/yox sualı deyil — seçim sualıdır: ${model}`,
     explain: ex(model, 'or — “yoxsa”: iki şeydən birini seçirsən. Cavabda Yes yox, seçdiyin şeyin adı gəlir.', `${model} — düzdür; Yes, please. — olmur.`, example), kind: 'reply' as const },
-  // `not` empty: the learner chooses (sərbəst seçim) — either drink is right.
-  ...(not ? [{ match: { pattern: String.raw`\b${not}\b` }, short: `Sən ${want === 'coffee' ? 'qəhvə' : want === 'tea' ? 'çay' : want === 'juice' ? 'şirə' : 'su'} istəyirsən: ${model}`,
-    explain: ex(model, 'Tapşırıqda nə istədiyin yazılıb — onu seç.', model, example), kind: 'situation' as const }] : []),
   // “Please, coffee.” is understood — it is not wrong English, only less natural in a short answer (16 Dec 2026, ChatGPT).
   ...(not ? [pleaseFirst(want, model, example)]
-    : ['tea', 'coffee'].flatMap(d => onlyWhen(String.raw`\b${d}\b`, [pleaseFirst(d, `${d[0].toUpperCase()}${d.slice(1)}, please.`, example)]))),
+    : pair.flatMap(d => onlyWhen(String.raw`\b${d}\b`, [pleaseFirst(d, `${cap(d)}, please.`, example)]))),
   // Free choice: another drink is fine in real life, but the question offers two (task fit, not a language error).
-  ...(not ? [] : onlyWhen(String.raw`\b(?:tea|coffee)\b`, [{ match: { pattern: String.raw`\b(?:water|juice|milk)\b` }, short: 'Real həyatda başqa içki də istəmək olar. Burada isə soruşduğu iki içkidən birini seç.',
-    explain: ex('Tea, please. / Coffee, please.', 'Sual iki içki təklif edir — cavabda onlardan birinin adını deyirsən.', 'Tea, please. / Coffee, please. — seçim cavabı.', example), kind: 'situation' as const }], true)),
-];
+  ...(not ? [] : onlyWhen(String.raw`\b(?:${pair.join('|')})\b`, [{ match: { pattern: String.raw`\b(?:${DRINKS.filter(x => !pair.includes(x)).join('|')})\b` }, short: 'Real həyatda başqa içki də istəmək olar. Burada isə soruşduğu iki içkidən birini seç.',
+    explain: ex(`${cap(pair[0])}, please. / ${cap(pair[1])}, please.`, 'Sual iki içki təklif edir — cavabda onlardan birinin adını deyirsən.', `${cap(pair[0])}, please. / ${cap(pair[1])}, please. — seçim cavabı.`, example), kind: 'situation' as const }], true)),
+  ];
+};
 /** “No, thanks.”: not a dry No, not “No, thank”, not a Yes and not an answer to another question. */
 const noMistakes = (example: string): Variant[] => [
   { match: { pattern: String.raw`^no\s*[.!]?$` }, short: 'Tək No quru səslənir. Nəzakətlə: No, thanks.',
@@ -83,12 +87,12 @@ export const lesson1: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u6d1_c02', speaker: 'F', number: 2, title: 'Səslə cavab', why: 'Qələm səndədir: Yes, I do. Here you go.', hint: 'Əvvəl “hə, məndədir” — Yes, I do. Sonra verəndə deyilən ifadə.',
+      type: 'voice', id: 'u6d1_c02', speaker: 'F', number: 2, title: 'Səslə cavab', why: 'Qələm səndədir: Yes, I do. Here you go.', hint: 'Əvvəl nəyisə soruşana “hə, məndədir” de. Sonra əşyanı verəndə deyilən ifadəni de.',
       prompt: '{F} {G:gen} qapısında səni görür. Dünən axşam yazmışdın ki, onun qələmi səndədir.\nCavab ver və qələmi ver.', audio: 'Hi! Do you have my pen?', reply: 'Thanks!',
       rule: said(GIVE_BACK, 'Yes, I do. Here you go.', 'Here you go.', 'Here you are.'),
       variants: [...giveMistakes('Qələm', 'Do you have my pen? — Yes, I do. Here you go.'), other('Yes, I do. Here you go.', ex('Yes, I do. Here you go.', 'Əşya səndədirsə, Yes, I do. deyib verirsən: Here you go.', 'Do you have my pen? — Yes, I do. Here you go.', 'Do you have my pen? — Yes, I do. Here you go.'))],
       review: {
-        speaker: 'B', title: 'Səslə cavab', why: 'Şarj cihazı səndədir: Yes, I do. Here you go.', hint: 'Əvvəl “hə, məndədir” — Yes, I do. Sonra verəndə deyilən ifadə.',
+        speaker: 'B', title: 'Səslə cavab', why: 'Şarj cihazı səndədir: Yes, I do. Here you go.', hint: 'Əvvəl nəyisə soruşana “hə, məndədir” de. Sonra əşyanı verəndə deyilən ifadəni de.',
         prompt: 'Ofisdəsən. {B:gen} şarj cihazı dünəndən səndə qalıb. {B} yanına gəlir.\nCavab ver və şarj cihazını ver.', audio: 'Hi! Do you have my charger?', reply: 'Thanks!',
         rule: said(GIVE_BACK, 'Yes, I do. Here you go.', 'Here you go.', 'Here you are.'),
         variants: [...giveMistakes('Şarj cihazı', 'Do you have my charger? — Yes, I do. Here you go.'), other('Yes, I do. Here you go.', ex('Yes, I do. Here you go.', 'Əşya səndədirsə, Yes, I do. deyib verirsən: Here you go.', 'Do you have my charger? — Yes, I do. Here you go.', 'Do you have my charger? — Yes, I do. Here you go.'))],
@@ -147,7 +151,7 @@ export const lesson1: DesignLesson = {
     },
     {
       type: 'match', mode: 'reply', id: 'u6d1_c08', number: 11, title: 'Söhbət', why: '{G:gen} hər sözünə uyğun cavab verdin.',
-      prompt: 'Süfrə hazırdır, sənin qəhvən artıq var. {G} fincanları düzür, sənə təklif edir, soruşur və xahiş edir.\nHər sözünə uyğun cavabı seç.',
+      prompt: 'Səhər yeməyi qurtarır. {G} fincanları yığışdırır, sənə təklif edir, soruşur və xahiş edir.\nHər sözünə uyğun cavabı seç.',
       rows: [{ en: 'Is this your cup?', az: 'Yes, it is.', from: 'G' }, { en: 'Tea?', az: 'No, thanks.', from: 'G' }, { en: 'Can I have a cup, please?', az: 'Sure. Here you go.', from: 'G' }],
       extra: ['Coffee, please.'],
       variants: [other('Bir cavab yerində deyil.', ex('Is this your cup? — Yes, it is.; Tea? — No, thanks.; Can I have a cup, please? — Sure. Here you go.', 'Is this…? — Yes, it is.; təklifə — No, thanks.; xahişə — Sure. Here you go.', 'Tea? — No, thanks.', 'Can I have a cup, please? — Sure. Here you go.'))],
@@ -182,17 +186,17 @@ export const lesson1: DesignLesson = {
       },
     },
     {
-      type: 'write', id: 'u6d1_c10', number: 10, title: 'Mesaj yaz', why: 'Seçdin: Juice, please.', hint: 'Yes yazma — seçdiyin şeyin adı, sonra please.',
-      prompt: '{B} kafedədir və sənə içki almaq istəyir. O sənə yazır. Sən şirə istəyirsən.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
+      type: 'write', id: 'u6d1_c10', number: 10, title: 'Mesaj yaz', why: 'Seçdiyin içkinin adını yazdın.', hint: 'Yes yazma — seçdiyin şeyin adı, sonra please.',
+      prompt: '{B} kafedədir və sənə içki almaq istəyir. O sənə yazır.\nİkisindən birini seç və sözlərdən cavab qur.', placeholder: 'Sözlərə toxun', choices: ['juice', 'coffee'],
       chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: "Hi! I'm at the cafe. Coffee or juice?" }], reply: 'OK! 👍' },
-      tiles: ['Yes,', 'Juice,', 'please', 'Coffee,', '.', 'thanks'], rule: said(choose('juice'), 'Juice, please.'),
-      variants: [...chooseMistakes('juice', 'coffee', 'Juice, please.', 'Coffee or juice? — Juice, please.'), other('Juice, please.', ex('Juice, please.', 'Seçim sualına seçdiyin şeyin adı ilə cavab verirsən.', 'Juice, please. — şirə, zəhmət olmasa.', 'Coffee or juice? — Juice, please.'))],
+      tiles: ['Yes,', 'Juice,', 'please', 'Coffee,', '.', 'thanks'], rule: said(`(?:${choose('juice')})|(?:${choose('coffee')})`, 'Juice, please.', 'Coffee, please.'),
+      variants: [...chooseMistakes('juice', '', 'Juice, please.', 'Coffee or juice? — Juice, please.', ['juice', 'coffee']), other('Juice, please.', ex('Juice, please. / Coffee, please.', 'Seçim sualına seçdiyin şeyin adı ilə cavab verirsən.', 'Juice, please. — şirə, zəhmət olmasa.', 'Coffee or juice? — Juice, please.'))],
       review: {
-        title: 'Mesaj yaz', why: 'Seçdin: Water, please.', hint: 'Yes yazma — seçdiyin şeyin adı, sonra please.',
-        prompt: '{F} mağazadadır, sənə içki alacaq. O sənə yazır. Sən su istəyirsən.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
+        title: 'Mesaj yaz', why: 'Seçdiyin içkinin adını yazdın.', hint: 'Yes yazma — seçdiyin şeyin adı, sonra please.',
+        prompt: '{F} mağazadadır, sənə içki alacaq. O sənə yazır.\nİkisindən birini seç və sözlərdən cavab qur.', placeholder: 'Sözlərə toxun', choices: ['water', 'juice'],
         chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Hi! Juice or water?' }], reply: 'OK! 👍' },
-        tiles: ['please', 'Juice,', 'Yes,', '.', 'Water,', 'thanks'], rule: said(choose('water'), 'Water, please.'),
-        variants: [...chooseMistakes('water', 'juice', 'Water, please.', 'Juice or water? — Water, please.'), other('Water, please.', ex('Water, please.', 'Seçim sualına seçdiyin şeyin adı ilə cavab verirsən.', 'Water, please. — su, zəhmət olmasa.', 'Juice or water? — Water, please.'))],
+        tiles: ['please', 'Juice,', 'Yes,', '.', 'Water,', 'thanks'], rule: said(`(?:${choose('water')})|(?:${choose('juice')})`, 'Water, please.', 'Juice, please.'),
+        variants: [...chooseMistakes('water', '', 'Water, please.', 'Juice or water? — Water, please.', ['water', 'juice']), other('Water, please.', ex('Water, please. / Juice, please.', 'Seçim sualına seçdiyin şeyin adı ilə cavab verirsən.', 'Water, please. — su, zəhmət olmasa.', 'Juice or water? — Water, please.'))],
       },
     },
     {

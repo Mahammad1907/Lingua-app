@@ -219,7 +219,7 @@ function playedLines(t, lessonOrder) {
   if (order) shown.rows = undefined;
   const out = voicedLines(shown).map(l => ({ ...l, field: 'line' }));
   const ctx = genderContext(t);
-  if (order) for (const r of t.rows || []) if (r.from && r.from !== 'me') out.push({ role: roleOfWho(r.from, ctx), text: r.line ? r.line.replace('___', () => r.az ?? '') : r.az, field: 'order row' });
+  if (order) for (const r of t.rows || []) if (r.from && r.from !== 'me') out.push({ role: r.voice ?? roleOfWho(r.from, ctx), text: r.line ? r.line.replace('___', () => r.az ?? '') : r.az, field: 'order row' });
   for (const l of liveReactLines(t, liveChatWrongReact(t, taskOriginOrder(t.id, designLessons, lessonOrder)))) out.push({ ...l, field: 'wrongReact' });
   return out.filter(l => spoken(l.text));
 }

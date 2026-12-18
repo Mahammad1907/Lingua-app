@@ -64,7 +64,7 @@ export const lesson1Design: DesignLesson = {
       },
     },
     {
-      type: 'write', chat: { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: '👋' }], reply: '😊' }, id: 'd1_c04', why: 'Hello və Hi görüşü başladır.', number: 4, title: 'Salamı özün yaz', prompt: 'Yeni tanışınla ilk dəfə mesajlaşırsan.\nOna ingiliscə salam yaz.',
+      type: 'write', chat: { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: '👋', voice: 'strangerF' }], reply: '😊', voice: 'strangerF' }, id: 'd1_c04', why: 'Hello və Hi görüşü başladır.', number: 4, title: 'Salamı özün yaz', prompt: 'Yeni tanışınla ilk dəfə mesajlaşırsan.\nOna ingiliscə salam yaz.',
       placeholder: 'Cavabını yaz', rule: greet, hint: 'Dərsin əvvəlindəki salam sözlərindən birini yaz.',
       variants: [
         { match: { goal: 'farewell' }, short: 'Bu ifadə sağollaşmaq üçündür. Burada salam vermək lazımdır.', explain: {
@@ -189,7 +189,7 @@ export const lesson1Design: DesignLesson = {
       },
     },
     {
-      type: 'write', id: 'd1_c09', why: '{B} gedir — ona Bye və ya Goodbye yaraşır.', scenes: ['d1/boy-leaving'], number: 10, title: '{B:dat} kömək et', prompt: '{B} görüşü bitirib gedir, amma “Hello!” deyir.\nOnun yerinə uyğun sağollaşma yaz.',
+      type: 'write', id: 'd1_c09', why: '{B} gedir — ona Bye və ya Goodbye yaraşır.', scenes: ['d1/boy-leaving'], number: 10, title: '{B:dat} kömək et', prompt: '{B} görüşü bitirib gedir və mesajda “Hello!” yazır.\nOnun yerinə uyğun sağollaşma yaz.',
       placeholder: 'Uyğun ifadəni yaz', rule: farewell, hint: 'Gedən adam salam verir, yoxsa sağollaşır?',
       variants: [
         { match: { goal: 'greet' }, short: 'Bu ifadə salamlaşmaq üçündür. Burada görüş bitir və sağollaşmaq lazımdır.', explain: {
@@ -200,7 +200,7 @@ export const lesson1Design: DesignLesson = {
           rule: 'İfadəni vəziyyətin başlanmasına və ya bitməsinə uyğun seç.', example: '{B} qapıdan çıxarkən “Goodbye!” deyir.' } },
       ],
       review: {
-        scenes: ['d1/boy-party-leaving'], title: '{B:dat} kömək et', prompt: '{B} qonaqlıqdan gedir, amma “Hi!” deyir. Onun yerinə uyğun sağollaşma yaz.', placeholder: 'Uyğun ifadəni yaz', rule: farewell,
+        scenes: ['d1/boy-party-leaving'], title: '{B:dat} kömək et', prompt: '{B} qonaqlıqdan çıxıb gedir və mesajda “Hi!” yazır. Onun yerinə uyğun sağollaşma yaz.', placeholder: 'Uyğun ifadəni yaz', rule: farewell,
         hint: 'Gedən adam salam verir, yoxsa sağollaşır?',
         variants: [
           { match: { goal: 'greet' }, short: 'Bu ifadə salamlaşmaq üçündür. Burada görüş bitir və sağollaşmaq lazımdır.', explain: {

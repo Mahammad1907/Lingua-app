@@ -83,13 +83,13 @@ export const lesson7b: DesignLesson = {
     {
       type: 'write', id: 'u2d7b_c13', number: 13, title: 'Sualı qur', why: 'Yaşı soruşdun: How old are you?', hint: 'Kartdakı sualı xatırla — yaş haqqında.',
       prompt: 'Yeni tanışa mesaj yazırsan, yaşını soruş.\nSözlərdən sual qur.', placeholder: 'Sözlərə toxun',
-      chat: { partner: 'Yeni tanış', from: 'G', lines: [{ from: 'G', text: 'Hello! Nice to meet you.' }] },
+      chat: { partner: 'Yeni tanış', from: 'other', voice: 'strangerF', lines: [{ from: 'other', voice: 'strangerF', text: 'Hello! Nice to meet you.' }] },
       tiles: ['old', 'How', 'you', 'are', 'is', 'your', '?'], rule: exact('How old are you?'),
       variants: [other('How old are you?', ex('How old are you?', 'Yaş “How old” ilə soruşulur, sonra “are you”.', 'How are you? — hal; How old are you? — yaş.', 'Hi! How old are you?'))],
       review: {
         title: 'Sualı qur', why: 'Yaşı soruşdun: How old are you?', hint: 'Kartdakı sualı xatırla — yaş haqqında.',
         prompt: 'Yeni yoldaşına mesaj yazırsan, yaşını soruş.\nSözlərdən sual qur.', placeholder: 'Sözlərə toxun',
-        chat: { partner: 'Kurs yoldaşı', from: 'B', lines: [{ from: 'B', text: 'Hello!' }] },
+        chat: { partner: 'Kurs yoldaşı', from: 'other', voice: 'strangerM', lines: [{ from: 'other', voice: 'strangerM', text: 'Hello!' }] },
         tiles: ['are', 'old', 'How', 'is', 'you', 'name', '?'], rule: exact('How old are you?'),
         variants: [other('How old are you?', ex('How old are you?', 'Yaş “How old” ilə soruşulur, sonra “are you”.', 'How are you? — hal; How old are you? — yaş.', 'How old are you?'))],
       },
@@ -97,13 +97,13 @@ export const lesson7b: DesignLesson = {
     {
       type: 'match', mode: 'order', id: 'u2d7b_c14', number: 14, title: 'Söhbəti sırala', why: 'Sual, cavab, yanlış eşitmə və düzəliş düz sıradadır.', hint: 'Əvvəl sual gəlir; yanlış eşidən soruşur, o biri düzəldir.',
       prompt: 'İdman zalında tanışlıq.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: 'How old are you?', from: 'B' }, { en: '2', az: "I'm thirty. And you?", from: 'G' }, { en: '3', az: 'Sorry? Thirteen?', from: 'B' }, { en: '4', az: 'No, thirty. Three, zero.', from: 'G' }],
+      rows: [{ en: '1', az: 'How old are you?', from: 'other', voice: 'strangerM' }, { en: '2', az: "I'm thirty. And you?", from: 'other', voice: 'strangerF' }, { en: '3', az: 'Sorry? Thirteen?', from: 'other', voice: 'strangerM' }, { en: '4', az: 'No, thirty. Three, zero.', from: 'other', voice: 'strangerF' }],
       extra: [],
       variants: [other('Söhbətin sırası düz deyil.', ex("How old are you? → I'm thirty. And you? → Sorry? Thirteen? → No, thirty. Three, zero.", 'Oğlan 30-u 13 kimi eşitdi, qız düzəltdi.', 'thirteen — 13; thirty — 30.', 'No, thirty. Three, zero.'))],
       review: {
         title: 'Söhbəti sırala', why: 'Sual, cavab, yanlış eşitmə və düzəliş düz sıradadır.', hint: 'Əvvəl sual gəlir; yanlış eşidən soruşur, o biri düzəldir.',
         prompt: 'Kursda tanışlıq.\nBalonlara toxun, söhbəti sıraya düz.',
-        rows: [{ en: '1', az: 'How old are you?', from: 'G' }, { en: '2', az: "I'm forty. And you?", from: 'B' }, { en: '3', az: 'Sorry? Fourteen?', from: 'G' }, { en: '4', az: 'No, forty. Four, zero.', from: 'B' }],
+        rows: [{ en: '1', az: 'How old are you?', from: 'other', voice: 'strangerF' }, { en: '2', az: "I'm forty. And you?", from: 'other', voice: 'strangerM' }, { en: '3', az: 'Sorry? Fourteen?', from: 'other', voice: 'strangerF' }, { en: '4', az: 'No, forty. Four, zero.', from: 'other', voice: 'strangerM' }],
         extra: [],
         variants: [other('Söhbətin sırası düz deyil.', ex("How old are you? → I'm forty. And you? → Sorry? Fourteen? → No, forty. Four, zero.", 'Qız 40-ı 14 kimi eşitdi, oğlan düzəltdi.', 'fourteen — 14; forty — 40.', 'No, forty. Four, zero.'))],
       },
@@ -145,7 +145,7 @@ export const lesson7bPart2: DesignLesson = {
     },
     {
       type: 'choice', id: 'u2d7b_c15', number: 3, title: 'Dinlə və seç', why: 'thirty-two — 32: əvvəl onluq, sonra tək rəqəm.', hint: 'Əvvəl onluğa, sonra tək rəqəmə qulaq as.',
-      prompt: 'İdman zalında qəbul sənin dolabını deyir.\nHansı nömrədir?', audio: 'Thirty-two.',
+      prompt: 'İdman zalında qəbul dostunun dolabını deyir.\nHansı nömrədir?', audio: 'Thirty-two.',
       options: ['23', '32', '320'], answer: '32',
       variants: [
         pick('23', 'Rəqəmlərin sırası tərsdir.', ex('32', 'Əvvəl thirty (30), sonra two (2) deyilir: 32.', 'thirty-two — 32; twenty-three — 23.', 'Twenty-five, thirty-two, forty-one.')),
@@ -153,7 +153,7 @@ export const lesson7bPart2: DesignLesson = {
       ],
       review: {
         title: 'Dinlə və seç', why: 'forty-one — 41: əvvəl onluq, sonra tək rəqəm.', hint: 'Əvvəl onluğa, sonra tək rəqəmə qulaq as.',
-        prompt: 'Hovuzda qəbul sənin dolabını deyir.\nHansı nömrədir?', audio: 'Forty-one.',
+        prompt: 'Hovuzda qəbul dostunun dolabını deyir.\nHansı nömrədir?', audio: 'Forty-one.',
         options: ['14', '410', '41'], answer: '41',
         variants: [
           pick('14', 'Rəqəmlərin sırası tərsdir.', ex('41', 'Əvvəl forty (40), sonra one (1) deyilir: 41.', 'forty-one — 41; fourteen — 14.', 'Twenty-five, thirty-two, forty-one.')),
@@ -171,12 +171,12 @@ export const lesson7bPart2: DesignLesson = {
     {
       type: 'write', id: 'u2d7b_c16', number: 5, title: 'Cavab yaz', why: 'Yaşını yazdın.', hint: 'Kartdakı kimi: “I’m” + yaş.',
       prompt: 'Yeni tanış mesaj yazır.\nYaşını yaz (istəsən, istənilən yaş).', placeholder: 'Cavabını yaz',
-      chat: { partner: 'Yeni tanış', from: 'G', lines: [{ from: 'G', text: "I'm twenty-five. How old are you?" }] }, rule: myAge,
+      chat: { partner: 'Yeni tanış', from: 'other', voice: 'strangerF', lines: [{ from: 'other', voice: 'strangerF', text: "I'm twenty-five. How old are you?" }] }, rule: myAge,
       variants: [...AGE_MISTAKES, other("I'm + yaş.", ex("I'm twenty-five.", 'Yaş “I’m” ilə yazılır, “var” mənasında söz lazım deyil.', "I'm twenty-five. — yaş; I'm fine. — hal.", "How old are you? — I'm thirty."))],
       review: {
         title: 'Cavab yaz', why: 'Yaşını yazdın.', hint: 'Kartdakı kimi: “I’m” + yaş.',
         prompt: 'Kurs yoldaşın mesaj yazır.\nYaşını yaz (istəsən, istənilən yaş).', placeholder: 'Cavabını yaz',
-        chat: { partner: 'Kurs yoldaşı', from: 'B', lines: [{ from: 'B', text: 'Hi! How old are you?' }] }, rule: myAge,
+        chat: { partner: 'Kurs yoldaşı', from: 'other', voice: 'strangerM', lines: [{ from: 'other', voice: 'strangerM', text: 'Hi! How old are you?' }] }, rule: myAge,
         variants: [...AGE_MISTAKES, other("I'm + yaş.", ex("I'm twenty-five.", 'Yaş “I’m” ilə yazılır, “var” mənasında söz lazım deyil.', "I'm twenty-five. — yaş; I'm fine. — hal.", "How old are you? — I'm forty."))],
       },
     },
@@ -200,7 +200,7 @@ export const lesson7bPart2: DesignLesson = {
     },
     {
       type: 'choice', id: 'u2d7b_c12', number: 12, title: 'Sözü tamamla', why: "I'm thirty years old.", hint: 'Yaşdan sonra hansı ifadə gəlir — kartı xatırla.',
-      prompt: 'Oğlan yaşını tam cümlə ilə deyir.\nHansı söz çatmır?', gap: { speaker: 'B', before: "I'm thirty", after: '.' },
+      prompt: 'Oğlan yaşını tam cümlə ilə deyir.\nHansı söz çatmır?', gap: { voice: 'strangerM', before: "I'm thirty", after: '.' },
       options: ['years', 'years old', 'old years'], answer: 'years old',
       variants: [
         pick('years', '“I’m thirty years” deyilmir.', ex('years old', 'Ya “I’m thirty”, ya “I’m thirty years old” deyilir.', "I'm thirty. — düzdür; I'm thirty years old. — düzdür.", "I'm twenty-five years old.")),
@@ -208,7 +208,7 @@ export const lesson7bPart2: DesignLesson = {
       ],
       review: {
         title: 'Sözü tamamla', why: "I'm forty-two years old.", hint: 'Yaşdan sonra hansı ifadə gəlir — kartı xatırla.',
-        prompt: 'Qız mesajda yaşını tam cümlə ilə yazır.\nHansı söz çatmır?', gap: { speaker: 'G', before: "I'm forty-two", after: '.' },
+        prompt: 'Qız mesajda yaşını tam cümlə ilə yazır.\nHansı söz çatmır?', gap: { voice: 'strangerF', before: "I'm forty-two", after: '.' },
         options: ['old years', 'years old', 'years'], answer: 'years old',
         variants: [
           pick('years', '“I’m forty-two years” deyilmir.', ex('years old', 'Ya “I’m forty-two”, ya “I’m forty-two years old” deyilir.', "I'm forty-two. — düzdür; I'm forty-two years old. — düzdür.", "I'm forty-two years old.")),

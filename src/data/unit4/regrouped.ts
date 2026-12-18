@@ -37,7 +37,7 @@ export function lesson2Parts(src: DesignLesson[]): DesignLesson[] {
     }),
     regroup(src, {
       id: 'a1_en_b4_d2b', order: 63, part: 3, title: 'Ailə (3)',
-      intro: { id: b('c01'), subtitle: '{F} albomun son səhifələrini açır: ailə harada yaşayır, bir də oğul və qız övladları.',
+      intro: { id: b('c01'), subtitle: '{F} albomun növbəti səhifələrini açır: ailə harada yaşayır, bir də oğul və qız övladları.',
         goals: [{ icon: 'chat', text: 'Oğul və qız sözlərini eşidib tanıyıram.' }, { icon: 'wave', text: 'Ailəmin harada olduğunu deyə bilirəm.' }, { icon: 'bye', text: 'Oğlumu və qızımı təqdim edə bilirəm.' }] },
       cards: [b('c12'), b('c08'), b('c16'), b('c17'), b('drag'), b('c10'), b('c15'), b('c11'), b('c14')],
       done: ['Dərs 2 · 3-cü hissə tamamlandı', 'Artıq ailənin harada olduğunu deyir, oğul və qız övladını da adlandırır, ailəni təqdim edirsən.'],

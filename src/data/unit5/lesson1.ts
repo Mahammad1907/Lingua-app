@@ -164,10 +164,10 @@ export const lesson1: DesignLesson = {
       variants: [other('Bir cavab yerində deyil.', ex("What's this? — It's a key.; Who's this? — This is my friend.; Is this your bag? — Yes, it is.", 'Əşyanı soruşana It’s a…, adamı soruşana This is…, “sənindir?” sualına Yes, it is.', "What's this? — It's a key. ; Who's this? — This is my friend.", "What's this? — It's a key."))],
       review: {
         title: 'Cavab cütü', why: 'Hər suala uyğun cavabı tapdın.', hint: 'Əvvəl “Bu nədir?” sualını tap.',
-        prompt: 'Kafedə dostlar tanış olur və masadakı əşyalardan danışır.\nCümləyə toxun, sonra ona uyğun cavabı seç.',
-        rows: [{ en: "What's this?", az: "It's a pen.", from: 'B' }, { en: "What's your name?", az: "I'm Tom.", from: 'G' }, { en: 'Is this your key?', az: "No, it isn't.", from: 'F' }],
+        prompt: 'Kafedə dostlar masadakı əşyalardan danışır, yanlarında yeni bir adam da var.\nCümləyə toxun, sonra ona uyğun cavabı seç.',
+        rows: [{ en: "What's this?", az: "It's a pen.", from: 'B' }, { en: "Who's this?", az: 'This is my friend.', from: 'G' }, { en: 'Is this your key?', az: "No, it isn't.", from: 'F' }],
         extra: ['You too.'],
-        variants: [other('Bir cavab yerində deyil.', ex("What's this? — It's a pen.; What's your name? — I'm Tom.; Is this your key? — No, it isn't.", 'Əşyanı soruşana It’s a…, adı soruşana I’m…, “sənindir?” sualına Yes, it is. və ya No, it isn’t.', "What's this? — It's a pen. ; What's your name? — I'm Tom.", "What's this? — It's a pen."))],
+        variants: [other('Bir cavab yerində deyil.', ex("What's this? — It's a pen.; Who's this? — This is my friend.; Is this your key? — No, it isn't.", 'Əşyanı soruşana It’s a…, adamı soruşana This is…, “sənindir?” sualına Yes, it is. və ya No, it isn’t.', "What's this? — It's a pen. ; Who's this? — This is my friend.", "What's this? — It's a pen."))],
       },
     },
   ],

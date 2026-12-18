@@ -163,19 +163,20 @@ export const unit1Screens: Record<string, ScreenOverride> = {
     type: 'choice', screen: 'L1.kime', title: 'Çayı ona ver',
     why: 'I’m not great — Çox yaxşı deyiləm.',
     hint: 'Hər cavabı sonuna qədər dinlə.',
-    prompt: 'Kim özünü yaxşı hiss etmir?\nDinlə və çayı ona ver.',
+    prompt: 'Hamıdan halını soruşdun.\nKim özünü yaxşı hiss etmir? Dinlə və çayı ona ver.',
     give: { place: 'cafe', item: 'tea', thanks: 'Thanks!', narrowNote: 'Səsdə “not” sözü varmı? Diqqətlə dinlə.', people: [
-      { label: 'Ofisiant', art: 'cafeman', voice: 'strangerM', line: "I'm fine, thanks." },
+      { label: '{B}', art: 'lamir', voice: 'boy', line: "I'm fine, thanks." },
       { label: 'Nora', art: 'bun', voice: 'strangerF', line: "I'm not great." },
       { label: '{G}', art: 'ilora', voice: 'girl', line: "I'm fine, thanks!" },
     ] },
-    options: ['Ofisiant', 'Nora', '{G}'], answer: 'Nora',
-    // Kömək step 2: İlora goes dark (mockup L1_12), the waiter and Nora stay. The bun face is Nora everywhere in Dərs 4
-    // (R1 party, here, W1) and the apron face is the café's waiter (here, S3, Bölmə 6) — one face, one person (owner, 18 Dec 2026).
+    options: ['{B}', 'Nora', '{G}'], answer: 'Nora',
+    // Kömək step 2: İlora goes dark (mockup L1_12), {B} and Nora stay. The bun face is Nora everywhere in Dərs 4
+    // (R1 party, here, W1) and the apron face is the café's waiter (S3, Bölmə 6) — one face, one person (owner, 18 Dec 2026).
+    // The waiter serves the table, so he is never the one who is handed the tea or water (logic audit, 18 Dec 2026).
     fewerDrop: ['{G}'],
     variants: [
-      pick('Ofisiant', 'Ofisiant “yaxşıyam” deyir. Çay özünü yaxşı hiss etməyənə lazımdır.',
-        ex("Nora — I'm not great.", 'Ofisiant “I’m fine, thanks” deyir: o yaxşıdır. Nora “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
+      pick('{B}', '{B} “yaxşıyam” deyir. Çay özünü yaxşı hiss etməyənə lazımdır.',
+        ex("Nora — I'm not great.", '{B} “I’m fine, thanks” deyir: o yaxşıdır. Nora “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
       pick('{G}', '{G} “yaxşıyam” deyir. Çay özünü yaxşı hiss etməyənə lazımdır.',
         ex("Nora — I'm not great.", '{G} “I’m fine, thanks!” deyir: o yaxşıdır. Nora “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
     ],
@@ -183,17 +184,17 @@ export const unit1Screens: Record<string, ScreenOverride> = {
       title: 'Suyu ona ver', screen: 'L1.kime',
       why: 'I’m not great — Çox yaxşı deyiləm.',
       hint: 'Hər cavabı sonuna qədər dinlə.',
-      prompt: 'Kim özünü yaxşı hiss etmir?\nDinlə və suyu ona ver.',
+      prompt: 'Hamıdan halını soruşdun.\nKim özünü yaxşı hiss etmir? Dinlə və suyu ona ver.',
       give: { place: 'cafe', item: 'water', thanks: 'Thanks!', narrowNote: 'Səsdə “not” sözü varmı? Diqqətlə dinlə.', people: [
         { label: '{B}', art: 'lamir', voice: 'boy', line: "I'm not great." },
-        { label: 'Ofisiant', art: 'cafeman', voice: 'strangerM', line: "I'm fine, thanks." },
+        { label: 'Nora', art: 'bun', voice: 'strangerF', line: "I'm fine, thanks." },
         { label: '{G}', art: 'ilora', voice: 'girl', line: "I'm fine, thanks!" },
       ] },
-      options: ['{B}', 'Ofisiant', '{G}'], answer: '{B}',
-      fewerDrop: ['Ofisiant'],
+      options: ['{B}', 'Nora', '{G}'], answer: '{B}',
+      fewerDrop: ['Nora'],
       variants: [
-        pick('Ofisiant', 'Ofisiant “yaxşıyam” deyir. Su özünü yaxşı hiss etməyənə lazımdır.',
-          ex("{B} — I'm not great.", 'Ofisiant “I’m fine, thanks” deyir: o yaxşıdır. {B} “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
+        pick('Nora', 'Nora “yaxşıyam” deyir. Su özünü yaxşı hiss etməyənə lazımdır.',
+          ex("{B} — I'm not great.", 'Nora “I’m fine, thanks” deyir: o yaxşıdır. {B} “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
         pick('{G}', '{G} “yaxşıyam” deyir. Su özünü yaxşı hiss etməyənə lazımdır.',
           ex("{B} — I'm not great.", '{G} “I’m fine, thanks!” deyir: o yaxşıdır. {B} “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
       ],
@@ -217,11 +218,11 @@ export const unit1Screens: Record<string, ScreenOverride> = {
     prompt: '{G} səndən soruşur.\nCavab ver, sonra sualı ona qaytar.', channel: 'face', reply: "I'm fine, thanks!",
     situation: { who: '{G}', parts: feelingBack, samples: ["I'm fine, thanks. And you?", "I'm OK. And you?"] },
   }, {
-    prompt: 'Axşam {g} yenə səndən soruşur.\nCavab ver, sonra sualı ona qaytar.', channel: 'face', reply: "I'm OK, thanks!",
+    prompt: 'Ertəsi gün {g} yenə səndən soruşur.\nCavab ver, sonra sualı ona qaytar.', channel: 'face', reply: "I'm OK, thanks!",
     situation: { who: '{G}', parts: feelingBack, samples: ["I'm OK. And you?", "I'm fine, thanks. And you?"] },
   }, { 'Halını de və “And you?” soruş.': 'Öz halını de, sonra onun da halını soruş.' }),
   // S3 “Mini dialoq” — Tanışlıq və hal (mockup v3/S3.html, frames S3_01–S3_14).
   d4_c12: voiceOver('d4_c12', 'S3.budaq',
-    talkOver('d4_c12', 'Kafedə yeni ofisiantla indicə adlarınızı dediniz.\nHər dediyinə cavab ver.', { name: 'Ofisiant', mood: 'Əhvalın: 😊', reason: 'Dərsə tələsirsən ⏰' }, false),
-    talkOver('d4_c12', 'Dərsdən sonra kafedəsən. Yeni ofisiantla indicə adlarınızı dediniz.\nHər dediyinə cavab ver.', { name: 'Ofisiant', mood: 'Əhvalın: 😊', reason: 'Avtobusa tələsirsən ⏰' }, true)),
+    talkOver('d4_c12', 'Kafedə yeni ofisiantla indicə adlarınızı dediniz.\nHər dediyinə cavab ver.', { name: 'Ofisiant', mood: 'Əhvalın: 😊', reason: 'Sən dərsə tələsirsən ⏰' }, false),
+    talkOver('d4_c12', 'Dərsdən sonra kafedəsən. Yeni ofisiantla indicə adlarınızı dediniz.\nHər dediyinə cavab ver.', { name: 'Ofisiant', mood: 'Əhvalın: 😊', reason: 'Sən avtobusa tələsirsən ⏰' }, true)),
 };

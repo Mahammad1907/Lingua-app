@@ -28,9 +28,9 @@ export const unit1Pools: Record<string, TaskWithReview[]> = {
   a1_en_b1_v2_d2: [
     task('d2_p1',
       choiceTask('Sözü tamamla', 'My name is — mənim adım.', 'Oğlan özünü təqdim edir.\nCümləsində hansı söz çatmır?', ['name', 'I', 'my'], 'name',
-        {}, ex('name', 'My name is — “mənim adım”dır, “name” ad deməkdir.', 'My name is + adın.', 'My name is [ad]'), { gap: { speaker: 'B', before: 'My', after: 'is [ad]' }, hint: 'Cümləni ucadan oxu: oğlan özü haqqında nəyi deyir?' }),
+        {}, ex('name', 'My name is — “mənim adım”dır, “name” ad deməkdir.', 'My name is + adın.', 'My name is [ad]'), { gap: { voice: 'strangerM', before: 'My', after: 'is [ad]' }, hint: 'Cümləni ucadan oxu: oğlan özü haqqında nəyi deyir?' }),
       choiceTask('Sözü tamamla', 'My name is — mənim adım.', 'Qız yeni qrupda özünü təqdim edir.\nCümləsində hansı söz çatmır?', ['name', 'my', 'I'], 'name',
-        {}, ex('name', 'My name is — “mənim adım”dır, “name” ad deməkdir.', 'My name is + adın.', 'Hello! My name is [ad]'), { gap: { speaker: 'G', before: 'Hello! My', after: 'is [ad]' }, hint: 'Qız yeni qrupda özünü təqdim edir — cümləni sonuna qədər oxu və mənasını düşün.' })),
+        {}, ex('name', 'My name is — “mənim adım”dır, “name” ad deməkdir.', 'My name is + adın.', 'Hello! My name is [ad]'), { gap: { voice: 'strangerF', before: 'Hello! My', after: 'is [ad]' }, hint: 'Qız yeni qrupda özünü təqdim edir — cümləni sonuna qədər oxu və mənasını düşün.' })),
     task('d2_p2',
       choiceTask('Mənasını tap', 'My name is — mənim adım.', 'Hansı cümlə “Mənim adım [ad]” deməkdir?', ['My name is [ad]', 'Bye, [ad]!', 'Hi, [ad]!'], 'My name is [ad]',
         { 'Bye, [ad]!': 'Bu, sağollaşmadır.', 'Hi, [ad]!': 'Bu, salamdır.' }, ex('My name is [ad]', 'Adını deyəndə My name is işlənir.', 'My name is + adın.', 'My name is [ad]'), { hint: 'Düşün: adını bildirmək istəyirsən — hansı cümlə bunu deyir?' }),
@@ -38,9 +38,9 @@ export const unit1Pools: Record<string, TaskWithReview[]> = {
         { 'Hello, [ad]!': 'Bu, salamdır.', 'Goodbye, [ad]!': 'Bu, sağollaşmadır.' }, ex("I'm [ad]", 'Özünü təqdim edəndə I’m işlənir.', 'I’m + adın.', "I'm [ad]"), { hint: 'Cümlənin əvvəlinə bax: sən kim haqqında danışırsan?' })),
     task('d2_p3',
       choiceTask('Dinlə və anla', 'I’m ilə adını deyir.', 'Yeni yoldaşın danışır.\nO nə edir?', ['Salam verir və özünü təqdim edir.', 'Sağollaşır.', 'Təşəkkür edir.'], 'Salam verir və özünü təqdim edir.',
-        {}, ex("Hello! I'm Ali.", 'Hello salamdır, I’m ilə adını deyir.', 'Salam + I’m + adın.', "Hello! I'm Ali."), { audio: "Hello! I'm Ali.", hint: 'Qulaq as: danışan əvvəl nə deyir, sonra nə?' }),
-      choiceTask('Dinlə və anla', 'My name is ilə adını deyir.', 'Qonşu oğlan danışır.\nO nə edir?', ['Özünü təqdim edir.', 'Sağollaşır.', 'Salam verir.'], 'Özünü təqdim edir.',
-        {}, ex('My name is Ali.', 'My name is ilə adını deyir.', 'My name is + adın.', 'My name is Ali.'), { audio: 'My name is Ali.', hint: 'Qulaq as: oğlan sənə nəyi bildirir?' })),
+        {}, ex("Hello! I'm Aynur.", 'Hello salamdır, I’m ilə adını deyir.', 'Salam + I’m + adın.', "Hello! I'm Aynur."), { audio: "Hello! I'm Aynur.", hint: 'Qulaq as: danışan əvvəl nə deyir, sonra nə?' }),
+      choiceTask('Dinlə və anla', 'My name is ilə adını deyir.', 'Kursda yeni oğlan danışır.\nO nə edir?', ['Özünü təqdim edir.', 'Sağollaşır.', 'Salam verir.'], 'Özünü təqdim edir.',
+        {}, ex('My name is Adam.', 'My name is ilə adını deyir.', 'My name is + adın.', 'My name is Adam.'), { audio: 'My name is Adam.', hint: 'Qulaq as: oğlan sənə nəyi bildirir?' })),
   ],
   // Dərs 3 — What's your name? / Nice to meet you. / You too.
   a1_en_b1_v2_d3: [
@@ -88,7 +88,7 @@ export const unit1Pools: Record<string, TaskWithReview[]> = {
     task('d5_p2',
       choiceTask('Cavab ver', 'Thank you — You’re welcome.', 'Yoldaşına kömək etdin, o deyir: “Thank you!”\nNə cavab verirsən?', ["You're welcome!", 'Thank you!', 'Nice to meet you.'], "You're welcome!",
         { 'Thank you!': 'Təşəkkür edən odur, sən cavab verirsən.', 'Nice to meet you.': 'Bu, tanışlıqda deyilir.' }, ex("You're welcome!", 'Təşəkkürə You’re welcome ilə cavab verilir.', 'Thank you! — You’re welcome!', "Thank you! — You're welcome!"), { hint: 'Sənə təşəkkür etdilər — indi cavab vermək növbəsi səndədir.' }),
-      choiceTask('Cavab ver', 'Thanks — You’re welcome.', 'Qonşu qız üçün qapını tutdun, o deyir: “Thanks!”\nNə cavab verirsən?', ["You're welcome!", 'Thanks!', 'You too.'], "You're welcome!",
+      choiceTask('Cavab ver', 'Thanks — You’re welcome.', 'Yanındakı qız üçün qapını tutdun, o deyir: “Thanks!”\nNə cavab verirsən?', ["You're welcome!", 'Thanks!', 'You too.'], "You're welcome!",
         { 'Thanks!': 'Təşəkkür edən odur, sən cavab verirsən.', 'You too.': 'Bu, Nice to meet you cümləsinə cavabdır.' }, ex("You're welcome!", 'Təşəkkürə You’re welcome ilə cavab verilir.', 'Thanks! — You’re welcome!', "Thanks! — You're welcome!"), { hint: 'Qız təşəkkür etdi — cavab verən sənsən, təşəkkür edən yox.' })),
     task('d5_p3',
       choiceTask('Sözü tamamla', 'Thank you — təşəkkür edirəm.', 'Qız təşəkkür edir.\nCümləsində hansı söz çatmır?', ['you', 'your', 'my'], 'you',

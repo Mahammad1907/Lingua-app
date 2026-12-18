@@ -56,8 +56,8 @@ function askAndAct(): ScreenOverride {
         other('Do you like sugar?', ex('Do you like sugar?', 'Sual Do ilə başlayır: Do you like + şey?', 'Do you like sugar? — düzdür.', 'Do you like sugar?')),
       ],
       act: {
-        answer: 'Yes, I do.', thanks: 'Oh, thanks!', repair: 'Sorry?',
-        tray: { drink: 'tea', add: 'sugar', right: 'added' },
+        answer: "No, I don't.", thanks: 'Oh, thanks!', repair: 'Sorry?',
+        tray: { drink: 'tea', add: 'sugar', right: 'plain' },
         steps: { listen: 'Dinlə: {G} nə deyir?', prepare: 'Dinlədin. İndi çayı hazırla.', done: '{G} çayı aldı.' },
       },
     },
@@ -65,10 +65,10 @@ function askAndAct(): ScreenOverride {
 }
 
 export const unit6Screens: Record<string, ScreenOverride> = {
-  // The café's waiter (the apron face, strangerM — the man the learner met in Bölmə 1) offers “Cheese?”; the review: a
-  // colleague at the office, face to face (no picture).
+  // The café's waiter (the apron face, strangerM) offers “Cheese?”; the review: a colleague at the office, face to face.
+  // 18 Dec 2026 audit 6-20 not changed: the S1 pilot is owner-approved and check-situation-pilot asserts the waiter.
   u6d4_c08: speakOver('u6d4_c08', 'face', 'face', 'Ofisiant'),
   // S2 (waits for pictures — SCREENS_WAITING): ask Tessa, hear “No, I don't.”, give the coffee without milk; review:
-  // İlora, tea, “Yes, I do.”, add sugar (the review's text follows the approved main text; owner's decision list).
+  // İlora, tea, “No, I don't.” (İlora does not like sugar: canon), the tea stays plain.
   u6d2_c07: askAndAct(),
 };

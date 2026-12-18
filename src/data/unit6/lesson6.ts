@@ -117,7 +117,7 @@ export const lesson6: DesignLesson = {
     },
     {
       type: 'choice', id: 'u6d6_c07', heard: { who: 'G' }, number: 7, title: 'Dinlə və anla', why: 'It’s delicious! — “çox dadlıdır!”', hint: 'delicious, full, hungry — hansını eşidirsən?',
-      prompt: '{G} nənənin plovunu dadır və {F:dat} deyir.\n{G} nə deyir?', audio: "Oh, it's delicious!",
+      prompt: '{G} nənənin şorbasını dadır və {F:dat} deyir.\n{G} nə deyir?', audio: "Oh, it's delicious!",
       options: ['Doymuşam.', 'Çox dadlıdır!', 'Acmışam.'], answer: 'Çox dadlıdır!',
       variants: [
         pick('Doymuşam.', 'Doymuşam — I’m full. Səsdə It’s delicious! var.', ex('Çox dadlıdır!', 'delicious — çox dadlı; full — tox.', "It's delicious! — çox dadlıdır!; I'm full. — doymuşam.", "Oh, it's delicious!"), 'hearing'),
@@ -171,7 +171,7 @@ export const lesson6: DesignLesson = {
       variants: [other('Söhbətin sırası düz deyil.', ex("Do you like the cake? → Yes! It's delicious! → More cake? → No, thanks. I'm full.", 'Əvvəl sual və tərif, sonra təklif və nəzakətli imtina.', "Do you like the cake? — Yes! It's delicious!", "More cake? — No, thanks. I'm full."))],
       review: {
         title: 'Söhbəti sırala', why: 'Təklif, tərif, ikinci təklif və imtina düz sıradadır.', hint: 'Əvvəl təklif və “hə”, sonra tərif; sonda imtina.',
-        prompt: 'Restoranda {B} və {G} şam yeməyindədir.\nBalonlara toxun, söhbəti sıraya düz.',
+        prompt: '{B:gen} evində {B} və {G} şam yeməyindədir.\nBalonlara toxun, söhbəti sıraya düz.',
         rows: [{ en: '1', az: 'Soup?', from: 'B' }, { en: '2', az: "Yes, please. I'm hungry.", from: 'G' }, { en: '3', az: "Oh, it's delicious!", from: 'G' }, { en: '4', az: 'More soup?', from: 'B' }, { en: '5', az: "No, thanks. I'm full.", from: 'G' }],
         extra: [],
         variants: [other('Söhbətin sırası düz deyil.', ex("Soup? → Yes, please. I'm hungry. → Oh, it's delicious! → More soup? → No, thanks. I'm full.", 'Əvvəl təklif və razılıq, sonra tərif, sonda ikinci təklif və imtina.', "Soup? — Yes, please. I'm hungry.", "More soup? — No, thanks. I'm full."))],

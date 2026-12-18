@@ -165,7 +165,7 @@ export const lesson4: DesignLesson = {
     },
     {
       type: 'write', id: 'u5d4_c08', number: 8, title: 'Mesaj yaz', why: 'Qələmlərinin harada olduğunu soruşdun: Where are my pens?', hint: 'Qələm çoxdur: Where-dən sonra hansı söz? Qələm sözünün sonunda nə olmalıdır?',
-      prompt: 'Dünən {F} sənin evində idi, indi qələmlərini tapa bilmirsən. {F} sənə yazıb.\nSözlərdən sual qur.', placeholder: 'Sözlərə toxun',
+      prompt: 'Bu səhər {F} {G:gen} evində idi, sən də oradaydın. İndi qələmlərini tapa bilmirsən. {F} sənə yazıb.\nSözlərdən sual qur.', placeholder: 'Sözlərə toxun',
       chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Hi!' }], reply: 'On the table!' },
       tiles: ['Where', 'are', 'my', 'pens', '?', 'is', 'pen'], rule: said(whereAre('pens'), 'Where are my pens?'),
       variants: [...whereAreMistakes('pens', 'pen'), other('Where are my pens?', ex('Where are my pens?', 'Əvvəl Where are, sonra my və sonu -s olan söz.', "Where are my pens? — çox; Where's my pen? — bir.", 'Where are my pens?'))],

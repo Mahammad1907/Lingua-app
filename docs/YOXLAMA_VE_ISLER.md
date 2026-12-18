@@ -22,7 +22,8 @@ Son yenilənmə: **17 dekabr 2026 (S3 “Mini dialoq” d4_c12 + yoxlayıcı dü
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
-- [ ] **18 Dek — Ofisiant:** Bölmə 1 Dərs 4 S3 (d4_c12) və L1 (d4_c05) kafedədir, danışan önlüklü kişi, səsi kişi səsidir, ağzı səslə tərpənir; Bölmə 6 Dərs 4 “Cheese?” da kişi səsi ilə (ilk dəfə səs yüklənir). Nora: L1 seçimi, W1 başlığı.
+- [ ] **18 Dek — Məntiq düzəlişləri (2-ci yoxlama, `docs/ekran-v2/MENTIQ_AUDITI_18DEK.md`):** Bölmə 1–3-də İlora və Lamir artıq yad adam rolunu oynamır — müəllim, yeni tanış, başqa ölkədən olan adam adsız qadın/kişi səsidir (dairəvi boz avatar). Qulaqla yoxla: Bölmə 2 və 3-də söhbətlərdə iki yad adam fərqli səslə (qadın/kişi) danışır; “My name is Ivan / Hans / Samir” kişi səsidir. L1 d4_c05: masada Lamir, Nora, İlora (ofisiant çay almır). Bölmə 6: “Çay, yoxsa qəhvə?” kimi tapşırıqlarda hansını seçsən düzdür. 6 yeni səs pik səbəbindən normadan 0.1–0.9 LU sakitdir (siyahı: `docs/ekran-v2/MENTIQ_AUDITI_18DEK.md` “Düzəlişlər”) — qulaqla yoxla.
+- [ ] **18 Dek — Ofisiant:** Bölmə 1 Dərs 4 S3 (d4_c12) kafedədir, danışan önlüklü kişi, səsi kişi səsidir, ağzı səslə tərpənir; Bölmə 6 Dərs 4 “Cheese?” da kişi səsi ilə (ilk dəfə səs yüklənir). Nora: L1 seçimi, W1 başlığı.
 
 ### 🆕 17 dekabr (8) — Sürüşmə mərhələ 2: izah hissələrə bölünür, kəsik mətn yoxdur (yalnız brauzerdə yoxlanıb, 5 ölçü; hesabat `docs/ekran-v2/vizual/audit/SURUSME_360x640.md` §7)
 - [ ] **Müəllim izahı, kiçik telefon** (məs. Bölmə 6 Dərs 7 “What's your favorite food?” izahı): sığmayanda yuxarıda “1/2” görünür, alt düymə “Davam et”; 2-ci hissədə “← 2/2” — oxla geri qayıtmaq olur; “Başa düşdüm” yalnız son hissədədir. Mətnin heç biri itməyib.

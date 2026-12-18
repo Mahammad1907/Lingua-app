@@ -59,13 +59,13 @@ export const lesson3b: DesignLesson = {
     {
       type: 'match', mode: 'reply', id: 'u3d3b_c05', number: 5, title: 'Cavab cütü', why: 'Hər ölkəyə öz millətini qoşdun.', hint: 'Hər cümlədəki ölkədən millətə keç.',
       prompt: 'Dil klubunda hər kəs əvvəl ölkəsini deyir.\nCümləyə toxun, sonra onun davamını seç.',
-      rows: [{ en: "I'm from England.", az: "I'm English.", from: 'other' }, { en: "I'm from the USA.", az: "I'm American.", from: 'G' }, { en: "I'm from Turkey.", az: "I'm Turkish.", from: 'B' }],
+      rows: [{ en: "I'm from England.", az: "I'm English.", from: 'other' }, { en: "I'm from the USA.", az: "I'm American.", from: 'other', voice: 'strangerF' }, { en: "I'm from Turkey.", az: "I'm Turkish.", from: 'other', voice: 'strangerM' }],
       extra: ["I'm Russian."],
       variants: [other('Bir cümlənin davamı yerində deyil.', ex("I'm from England. — I'm English.; I'm from the USA. — I'm American.; I'm from Turkey. — I'm Turkish.", 'Hər ölkədən öz milləti gəlir.', "I'm from the USA. — ölkə; I'm American. — millət.", "I'm from the USA. I'm American."))],
       review: {
         title: 'Cavab cütü', why: 'Hər ölkəyə öz millətini qoşdun.', hint: 'Hər cümlədəki ölkədən millətə keç.',
         prompt: 'Hostelin mətbəxində qonaqlar əvvəl ölkəsini deyir.\nCümləyə toxun, sonra onun davamını seç.',
-        rows: [{ en: "I'm from Russia.", az: "I'm Russian.", from: 'other' }, { en: "I'm from Georgia.", az: "I'm Georgian.", from: 'G' }, { en: "I'm from England.", az: "I'm English.", from: 'B' }],
+        rows: [{ en: "I'm from Russia.", az: "I'm Russian.", from: 'other' }, { en: "I'm from Georgia.", az: "I'm Georgian.", from: 'other', voice: 'strangerF' }, { en: "I'm from England.", az: "I'm English.", from: 'other', voice: 'strangerM' }],
         extra: ["I'm American."],
         variants: [other('Bir cümlənin davamı yerində deyil.', ex("I'm from Russia. — I'm Russian.; I'm from Georgia. — I'm Georgian.; I'm from England. — I'm English.", 'Hər ölkədən öz milləti gəlir.', "I'm from England. — ölkə; I'm English. — millət.", "I'm from Georgia. I'm Georgian."))],
       },
@@ -110,20 +110,20 @@ export const lesson3b: DesignLesson = {
     {
       type: 'match', id: 'u3d3b_c15', number: 9, title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'from olan cümləni millət cümlələrindən ayır.',
       prompt: 'Hostelin mətbəxində tanışlıq.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: "I'm from England.", az: 'İngiltərədənəm.', from: 'other' }, { en: "I'm English.", az: 'İngilisəm.', from: 'G' }, { en: "I'm American.", az: 'Amerikalıyam.', from: 'B' }],
+      rows: [{ en: "I'm from England.", az: 'İngiltərədənəm.', from: 'other' }, { en: "I'm English.", az: 'İngilisəm.', from: 'other', voice: 'strangerF' }, { en: "I'm American.", az: 'Amerikalıyam.', from: 'other', voice: 'strangerM' }],
       extra: ['ABŞ-danam.'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex("I'm from England. — İngiltərədənəm.; I'm English. — İngilisəm.; I'm American. — Amerikalıyam.", 'from olan cümlə ölkəni, from-suz cümlə milləti deyir.', "I'm English. — millət; I'm from England. — ölkə.", "I'm from England. I'm English."))],
       review: {
         title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'from olan cümləni millət cümlələrindən ayır.',
         prompt: 'Qatarda sərnişinlər tanış olur.\nHər cümləyə mənasını qoş.',
-        rows: [{ en: "I'm German.", az: 'Almanam.', from: 'other' }, { en: "I'm from the USA.", az: 'ABŞ-danam.', from: 'G' }, { en: "I'm English.", az: 'İngilisəm.', from: 'B' }],
+        rows: [{ en: "I'm German.", az: 'Almanam.', from: 'other' }, { en: "I'm from the USA.", az: 'ABŞ-danam.', from: 'other', voice: 'strangerF' }, { en: "I'm English.", az: 'İngilisəm.', from: 'other', voice: 'strangerM' }],
         extra: ['Almaniyadanam.'],
         variants: [other('Bir cümlənin mənası yerində deyil.', ex("I'm German. — Almanam.; I'm from the USA. — ABŞ-danam.; I'm English. — İngilisəm.", 'from olan cümlə ölkəni, from-suz cümlə milləti deyir.', "I'm German. — millət; I'm from Germany. — ölkə.", "I'm from Germany. I'm German."))],
       },
     },
     {
       type: 'write', id: 'u3d3b_c16', number: 10, title: 'Dinlə və yaz', why: 'American — amerikalı.', hint: 'Ölkənin adı ilə millət sözü fərqlidir — millət sözünü yaz.',
-      prompt: 'Millətini yaz.', audio: "I'm American.", placeholder: 'Millət',
+      prompt: 'Eşitdiyin millətin adını yaz.', audio: "I'm American.", placeholder: 'Millət',
       rule: exact('American', "I'm American."),
       variants: [
         { match: { words: ['the USA', 'USA', "I'm from the USA"] }, short: 'the USA ölkədir; səsdə millət deyilir.', explain: ex('American', 'Səsdə from yoxdur — bu, millətdir: American.', "I'm American. — millət; I'm from the USA. — ölkə.", "I'm American.") },
@@ -131,7 +131,7 @@ export const lesson3b: DesignLesson = {
       ],
       review: {
         title: 'Dinlə və yaz', why: 'German — alman.', hint: 'Ölkənin adı ilə millət sözü fərqlidir — millət sözünü yaz.',
-        prompt: 'Millətini yaz.', audio: "I'm German.", placeholder: 'Millət',
+        prompt: 'Eşitdiyin millətin adını yaz.', audio: "I'm German.", placeholder: 'Millət',
         rule: exact('German', "I'm German."),
         variants: [
           { match: { words: ['Germany', "I'm from Germany"] }, short: 'Germany ölkədir; səsdə millət deyilir.', explain: ex('German', 'Səsdə from yoxdur — bu, millətdir: German.', "I'm German. — millət; I'm from Germany. — ölkə.", "I'm German.") },
@@ -236,15 +236,15 @@ export const lesson3b_2: DesignLesson = {
       ],
       review: {
         title: 'Formanı doldur', why: 'Soyadı, adı və milləti öz yerinə yazdın.', hint: 'Hər sətrin başlığını oxu; millət sətrinə ölkə adı yazılmır.', scenes: ['u3/hostel'],
-        prompt: 'Hosteldə dostunu yazırsan. Pasportda: “SMITH ANNA”, the USA.\nFormanı doldur.', form: { title: 'Hostel qeydiyyatı', subtitle: 'Yeni qonaq' },
+        prompt: 'Hosteldə dostunu yazırsan. Pasportda: “SMITH MARIE”, the USA.\nFormanı doldur.', form: { title: 'Hostel qeydiyyatı', subtitle: 'Yeni qonaq' },
         fields: [
           { id: 'u3d3b_c11b', label: 'Last name', placeholder: 'Soyadını yaz', rule: exact('Smith'), purpose: 'soyadı yazmaq', empty: 'Soyadı da yaz.' },
-          { id: 'u3d3b_c11a', label: 'First name', placeholder: 'Adını yaz', rule: exact('Anna'), purpose: 'adı yazmaq', empty: 'Adı da yaz.' },
+          { id: 'u3d3b_c11a', label: 'First name', placeholder: 'Adını yaz', rule: exact('Marie'), purpose: 'adı yazmaq', empty: 'Adı da yaz.' },
           { id: 'u3d3b_c11c', label: 'Nationality', placeholder: 'Millətini yaz', rule: exact('American'), purpose: 'milləti yazmaq', empty: 'Milləti də yaz.' },
         ],
         variants: [
-          { field: 'u3d3b_c11b', match: { other: true }, explain: ex('Smith', 'Last name — soyaddır: pasportdakı birinci söz.', 'Last name — Smith; First name — Anna.', 'My last name is Smith.') },
-          { field: 'u3d3b_c11a', match: { other: true }, explain: ex('Anna', 'First name — addır: pasportdakı ikinci söz.', 'First name — Anna; Last name — Smith.', 'My first name is Anna.') },
+          { field: 'u3d3b_c11b', match: { other: true }, explain: ex('Smith', 'Last name — soyaddır: pasportdakı birinci söz.', 'Last name — Smith; First name — Marie.', 'My last name is Smith.') },
+          { field: 'u3d3b_c11a', match: { other: true }, explain: ex('Marie', 'First name — addır: pasportdakı ikinci söz.', 'First name — Marie; Last name — Smith.', 'My first name is Marie.') },
           { field: 'u3d3b_c11c', match: { other: true }, explain: ex('American', 'the USA ölkədir; millət sətrinə American yazılır.', "I'm American. — millət; I'm from the USA. — ölkə.", 'Nationality: American.') },
         ],
       },
@@ -264,13 +264,13 @@ export const lesson3b_2: DesignLesson = {
     {
       type: 'match', id: 'u3d3b_c13', number: 13, title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'from olan cümləni millət cümlələrindən ayır.',
       prompt: 'Dil klubunda qonaqlar özlərini təqdim edir.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: "I'm American.", az: 'Amerikalıyam.', from: 'other' }, { en: "I'm from France.", az: 'Fransadanam.', from: 'G' }, { en: "I'm German.", az: 'Almanam.', from: 'B' }],
+      rows: [{ en: "I'm American.", az: 'Amerikalıyam.', from: 'other' }, { en: "I'm from France.", az: 'Fransadanam.', from: 'other', voice: 'strangerF' }, { en: "I'm German.", az: 'Almanam.', from: 'other', voice: 'strangerM' }],
       extra: ['Almaniyadanam.'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex("I'm American. — Amerikalıyam; I'm from France. — Fransadanam; I'm German. — Almanam.", 'from olan cümlə ölkədir, from-suz cümlələr millətdir.', "I'm German. — almanam; I'm from Germany. — Almaniyadanam.", "I'm from Germany. I'm German."))],
       review: {
         title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'from olan cümləni millət cümlələrindən ayır.',
         prompt: 'Hava limanında sərnişinlər tanış olur.\nHər cümləyə mənasını qoş.',
-        rows: [{ en: "I'm French.", az: 'Fransızam.', from: 'other' }, { en: "I'm English.", az: 'İngilisəm.', from: 'G' }, { en: "I'm from the USA.", az: 'ABŞ-danam.', from: 'B' }],
+        rows: [{ en: "I'm French.", az: 'Fransızam.', from: 'other' }, { en: "I'm English.", az: 'İngilisəm.', from: 'other', voice: 'strangerF' }, { en: "I'm from the USA.", az: 'ABŞ-danam.', from: 'other', voice: 'strangerM' }],
         extra: ['Amerikalıyam.'],
         variants: [other('Bir cümlənin mənası yerində deyil.', ex("I'm French. — Fransızam; I'm English. — İngilisəm; I'm from the USA. — ABŞ-danam.", 'from olan cümlə ölkədir, from-suz cümlələr millətdir.', "I'm American. — amerikalıyam; I'm from the USA. — ABŞ-danam.", "I'm from the USA. I'm American."))],
       },

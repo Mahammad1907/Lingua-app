@@ -75,7 +75,7 @@ export const exam: DesignLesson = {
     {
       type: 'match', mode: 'reply', id: 'u3x_c07', number: 7, title: 'Cavab cütü', why: 'Hər suala uyğun qısa cavabı tapdın.',
       prompt: 'Hostelin mətbəxində suallar.\nSuala toxun, sonra onun cavabını seç.',
-      rows: [{ en: 'Are you from Iran?', az: "No, I'm not.", from: 'other' }, { en: 'Is she Russian?', az: 'Yes, she is.', from: 'G' }, { en: 'Do you speak French?', az: "No, I don't.", from: 'B' }],
+      rows: [{ en: 'Are you from Iran?', az: "No, I'm not.", from: 'other' }, { en: 'Is she Russian?', az: 'Yes, she is.', from: 'other', voice: 'strangerF' }, { en: 'Do you speak French?', az: "No, I don't.", from: 'other', voice: 'strangerM' }],
       extra: ['Yes, he is.'],
       variants: [other('Bir sualın cavabı yerində deyil.', ex("Are you from Iran? — No, I'm not.; Is she Russian? — Yes, she is.; Do you speak French? — No, I don't.", 'Cavab sualın ilk sözünü və adamını qaytarır: you — I am, she — she is, do — I do.', "Is she Russian? — Yes, she is.; Do you speak French? — No, I don't.", "Are you from Iran? — No, I'm not."))],
     },
@@ -136,9 +136,9 @@ export const exam: DesignLesson = {
     {
       type: 'match', mode: 'order', id: 'u3x_c14', number: 14, title: 'Söhbəti sırala', why: 'Tanışlıq söhbəti düz sıradadır.',
       prompt: 'Dil klubunun ziyafəti.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: 'Hello! Where are you from?', from: 'other' }, { en: '2', az: "I'm from Azerbaijan. And you?", from: 'B' }, { en: '3', az: "I'm from Georgia, but I live here.", from: 'other' }, { en: '4', az: 'Really? Me too! I live here too.', from: 'B' }],
+      rows: [{ en: '1', az: 'Hello! Where are you from?', from: 'other' }, { en: '2', az: "I'm from Azerbaijan. And you?", from: 'other', voice: 'strangerM' }, { en: '3', az: "I'm from Georgia, but I live here.", from: 'other' }, { en: '4', az: 'Really? I live here too!', from: 'other', voice: 'strangerM' }],
       extra: [],
-      variants: [other('Söhbətin sırası düz deyil.', ex("Hello! Where are you from? → I'm from Azerbaijan. And you? → I'm from Georgia, but I live here. → Really? Me too! I live here too.", 'Sual, cavab və qarşı sual, sonra o biri cavab verir.', "Where are you from? — sual; And you? — qarşı sual.", 'Hello! Where are you from?'))],
+      variants: [other('Söhbətin sırası düz deyil.', ex("Hello! Where are you from? → I'm from Azerbaijan. And you? → I'm from Georgia, but I live here. → Really? I live here too!", 'Sual, cavab və qarşı sual, sonra o biri cavab verir.', "Where are you from? — sual; And you? — qarşı sual.", 'Hello! Where are you from?'))],
     },
   ],
   result: {

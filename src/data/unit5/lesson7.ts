@@ -1,7 +1,7 @@
 // Bölmə 5 · Dərs 7 — Mesaj: çətirin məndədir! (Where are you? · I'm at home. · I have your umbrella!)
 // docs/BOLME_5_XERITESI.md. “Tələsik gün”: axşam, dil kafesində dərs bitib, kafedə çətir, açar qalıb. {G:gen} çətirini sən
 // tapırsan (c09), sənin çətirini {F} (c12); hamı bir-birinə mesaj yazır, zəng edir. Bir hissəli dərsdir (3 kart + work, cafe) — Dərs 6 kimi.
-// Götürür → Əlavə edir: Dərs 6-nın kafesi, Dərs 5-in rəngi (What color is your umbrella? — It's red.), Dərs 3-ün Where's my…?,
+// Götürür → Əlavə edir: Dərs 6-nın kafesi, Dərs 5-in rəngi (What color is your umbrella? — It's blue.), Dərs 3-ün Where's my…?,
 // Bölmə 4-ün I have → at-ın yeni mənası (yerdə: at home, at work, at the cafe) və “əşyan məndədir” demək.
 // Kart: Where are you? · I'm at home. · I have your umbrella! Vurğu: work, cafe. İzah: at home (the yoxdur) ↔ at the cafe.
 // Yazılış “cafe” (vurğusuz): ekranın söz vurğusu (freshBare) və check-taught yalnız a–z hərflərini tanıyır — “café”-nin é-si kəsilirdi.
@@ -204,9 +204,9 @@ export const lesson7: DesignLesson = {
     {
       type: 'match', mode: 'reply', id: 'u5d7_c11', number: 11, title: 'Mesajlara cavab', why: 'Hər mesaja uyğun cavabı verdin.',
       prompt: 'Axşam telefonunda üç mesaj var: {F}, {B} və qonşu yazıb.\nHər mesaja uyğun cavabı seç.',
-      rows: [{ en: 'Where are you?', az: "I'm at home.", from: 'F' }, { en: 'What color is your umbrella?', az: "It's red.", from: 'B' }, { en: 'Is this your umbrella?', az: 'Yes, it is! Thanks!', from: 'other' }],
+      rows: [{ en: 'Where are you?', az: "I'm at home.", from: 'F' }, { en: 'What color is your umbrella?', az: "It's blue.", from: 'B' }, { en: 'Is this your umbrella?', az: 'Yes, it is! Thanks!', from: 'other' }],
       extra: ['Sure.'],
-      variants: [other('Bir mesajın cavabı yerində deyil.', ex("Where are you? — I'm at home.; What color is your umbrella? — It's red.; Is this your umbrella? — Yes, it is! Thanks!", 'Yeri soruşana at home; rəngi soruşana It’s red; “sənindir?” sualına Yes, it is!', "Where are you? — I'm at home.", 'Is this your umbrella? — Yes, it is!'))],
+      variants: [other('Bir mesajın cavabı yerində deyil.', ex("Where are you? — I'm at home.; What color is your umbrella? — It's blue.; Is this your umbrella? — Yes, it is! Thanks!", 'Yeri soruşana at home; rəngi soruşana It’s blue; “sənindir?” sualına Yes, it is!', "Where are you? — I'm at home.", 'Is this your umbrella? — Yes, it is!'))],
       review: {
         title: 'Mesajlara cavab', why: 'Hər mesaja uyğun cavabı verdin.',
         prompt: 'Səhər işdəsən. Telefonunda üç mesaj var: {G}, {F} və {B} yazıb.\nHər mesaja uyğun cavabı seç.',

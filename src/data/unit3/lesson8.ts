@@ -80,7 +80,7 @@ export const lesson8: DesignLesson = {
     {
       type: 'match', id: 'u3d8_c06', number: 6, title: 'Kim nə dedi?', why: 'Hər cümləni mənası ilə birləşdirdin.',
       prompt: 'Ziyafətdə eşitdiyin cümlələr.\nCümləyə toxun, sonra mənasını seç.',
-      rows: [{ en: "She's from Iran.", az: 'O İrandandır.', from: 'G' }, { en: "He's German.", az: 'O almandır.', from: 'other' }, { en: 'I live in Baku.', az: 'Bakıda yaşayıram.', from: 'B' }],
+      rows: [{ en: "She's from Iran.", az: 'O İrandandır.', from: 'other', voice: 'strangerF' }, { en: "He's German.", az: 'O almandır.', from: 'other' }, { en: 'I live in Baku.', az: 'Bakıda yaşayıram.', from: 'other', voice: 'strangerM' }],
       extra: ['O Almaniyadandır.'],
       variants: [
         pick("He's German.", '“German” — millət, ölkə yox.', ex("He's German. — O almandır.", 'German millətdir; ölkə “Germany”dir.', "He's German. — millət; He's from Germany. — ölkə.", "He's German.")),
@@ -89,7 +89,7 @@ export const lesson8: DesignLesson = {
       review: {
         title: 'Kim nə dedi?', why: 'Hər cümləni mənası ilə birləşdirdin.',
         prompt: 'Video zəngdə eşitdiyin cümlələr.\nCümləyə toxun, sonra mənasını seç.',
-        rows: [{ en: "He's from the USA.", az: 'O ABŞ-dandır.', from: 'B' }, { en: 'Do you speak French?', az: 'Fransızca danışırsan?', from: 'other' }, { en: "I'm Georgian.", az: 'Mən gürcüyəm.', from: 'G' }],
+        rows: [{ en: "He's from the USA.", az: 'O ABŞ-dandır.', from: 'other', voice: 'strangerM' }, { en: 'Do you speak French?', az: 'Fransızca danışırsan?', from: 'other' }, { en: "I'm Georgian.", az: 'Mən gürcüyəm.', from: 'other', voice: 'strangerF' }],
         extra: ['Mən Gürcüstandanam.'],
         variants: [
           pick("I'm Georgian.", '“Georgian” — millət, ölkə yox.', ex("I'm Georgian. — Mən gürcüyəm.", 'Georgian millətdir; ölkə “Georgia”dır.', "I'm Georgian. — millət; I'm from Georgia. — ölkə.", "I'm Georgian.")),
@@ -128,7 +128,7 @@ export const lesson8: DesignLesson = {
     },
     {
       type: 'choice', id: 'u3d8_c08', number: 8, title: 'Sözü tamamla', why: 'Qız haqqında soruşanda “she” gəlir.', hint: 'Kim haqqında soruşur — qız, yoxsa oğlan?',
-      prompt: 'Ziyafətdə oğlan yeni tanışın yanındakı qızı göstərir.\nQızın haradan olduğunu soruşur. Hansı söz çatmır?', gap: { speaker: 'B', before: "Where's", after: 'from?' },
+      prompt: 'Ziyafətdə oğlan yeni tanışın yanındakı qızı göstərir.\nQızın haradan olduğunu soruşur. Hansı söz çatmır?', gap: { speaker: 'other', voice: 'strangerM', before: "Where's", after: 'from?' },
       options: ['he', 'she', 'you'], answer: 'she',
       variants: [
         pick('he', '“he” oğlan üçündür.', ex("Where's she from?", 'Azərbaycancada “o” birdir, ingiliscə qız üçün “she” deyilir.', "Where's she from? — qız; Where's he from? — oğlan.", "Where's she from? — She's from Georgia.")),
@@ -173,13 +173,13 @@ export const lesson8: DesignLesson = {
     {
       type: 'match', mode: 'reply', id: 'u3d8_c11', number: 11, title: 'Cavab cütü', why: 'Hər suala uyğun cavabı tapdın.',
       prompt: 'Ziyafətdə suallar.\nSuala toxun, sonra onun cavabını seç.',
-      rows: [{ en: 'Do you speak Russian?', az: 'Yes, a little.', from: 'other' }, { en: 'Are you from Iran?', az: "No, I'm not.", from: 'G' }, { en: "Is he Turkish?", az: 'Yes, he is.', from: 'B' }],
+      rows: [{ en: 'Do you speak Russian?', az: 'Yes, a little.', from: 'other' }, { en: 'Are you from Iran?', az: "No, I'm not.", from: 'other', voice: 'strangerF' }, { en: "Is he Turkish?", az: 'Yes, he is.', from: 'other', voice: 'strangerM' }],
       extra: ['I live in Paris.'],
       variants: [other('Bir sualın cavabı yerində deyil.', ex("Do you speak Russian? — Yes, a little.; Are you from Iran? — No, I'm not.; Is he Turkish? — Yes, he is.", 'Dil, sən və o haqqında suallar fərqli cavab istəyir.', "Are you from Iran? — No, I'm not.; Is he Turkish? — Yes, he is.", 'Do you speak Russian? — Yes, a little.'))],
       review: {
         title: 'Cavab cütü', why: 'Hər suala uyğun cavabı tapdın.',
         prompt: 'Hostelin mətbəxində suallar.\nSuala toxun, sonra onun cavabını seç.',
-        rows: [{ en: 'Where do you live?', az: 'I live in Baku.', from: 'other' }, { en: 'Do you speak German?', az: "No, I don't.", from: 'B' }, { en: 'Is she from France?', az: "No, she isn't.", from: 'G' }],
+        rows: [{ en: 'Where do you live?', az: 'I live in Baku.', from: 'other' }, { en: 'Do you speak German?', az: "No, I don't.", from: 'other', voice: 'strangerM' }, { en: 'Is she from France?', az: "No, she isn't.", from: 'other', voice: 'strangerF' }],
         extra: ["I'm from Georgia."],
         variants: [other('Bir sualın cavabı yerində deyil.', ex("Where do you live? — I live in Baku.; Do you speak German? — No, I don't.; Is she from France? — No, she isn't.", '“Do you” sualına “do”, “Is she” sualına “is” ilə cavab verilir.', "Do you speak German? — No, I don't.; Is she from France? — No, she isn't.", 'Where do you live? — I live in Baku.'))],
       },
@@ -213,13 +213,13 @@ export const lesson8: DesignLesson = {
     {
       type: 'match', mode: 'order', id: 'u3d8_c14', number: 14, title: 'Söhbəti sırala', why: 'Tanışlıq, ölkə, dil və cavab düz sıradadır.', hint: 'Əvvəl salam və sual gəlir; ölkəni eşidən dil haqqında soruşur.',
       prompt: 'Dil klubunun ziyafəti.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: "Hi! I'm from Baku. Where are you from?", from: 'G' }, { en: '2', az: "I'm from France.", from: 'other' }, { en: '3', az: 'Really? Do you speak Azerbaijani?', from: 'G' }, { en: '4', az: 'Yes, a little.', from: 'other' }],
+      rows: [{ en: '1', az: "Hi! I'm from Baku. Where are you from?", from: 'other', voice: 'strangerF' }, { en: '2', az: "I'm from France.", from: 'other', voice: 'strangerM' }, { en: '3', az: 'Really? Do you speak Azerbaijani?', from: 'other', voice: 'strangerF' }, { en: '4', az: 'Yes, a little.', from: 'other', voice: 'strangerM' }],
       extra: [],
       variants: [other('Söhbətin sırası düz deyil.', ex("Hi! I'm from Baku. Where are you from? → I'm from France. → Really? Do you speak Azerbaijani? → Yes, a little.", 'Əvvəl ölkə soruşulur, sonra dil.', "Where are you from? — ölkə; Do you speak Azerbaijani? — dil.", "Hi! I'm from Baku. Where are you from?"))],
       review: {
         title: 'Söhbəti sırala', why: 'Sual, cavab, yoxlama və təsdiq düz sıradadır.', hint: 'Əvvəl sual gəlir; cavabı eşidən millətini yoxlayır.',
         prompt: 'Ziyafətdə iki dost başqa bir qonaq haqqında danışır.\nBalonlara toxun, söhbəti sıraya düz.',
-        rows: [{ en: '1', az: "Where's she from?", from: 'B' }, { en: '2', az: "She's from Turkey.", from: 'G' }, { en: '3', az: 'Is she Turkish?', from: 'B' }, { en: '4', az: 'Yes, she is.', from: 'G' }],
+        rows: [{ en: '1', az: "Where's she from?", from: 'other', voice: 'strangerM' }, { en: '2', az: "She's from Turkey.", from: 'other', voice: 'strangerF' }, { en: '3', az: 'Is she Turkish?', from: 'other', voice: 'strangerM' }, { en: '4', az: 'Yes, she is.', from: 'other', voice: 'strangerF' }],
         extra: [],
         variants: [other('Söhbətin sırası düz deyil.', ex("Where's she from? → She's from Turkey. → Is she Turkish? → Yes, she is.", 'Sual, ölkə, millət haqqında yoxlama, sonra təsdiq.', "Where's she from? — ölkə; Is she Turkish? — millət.", "Where's she from? — She's from Turkey."))],
       },

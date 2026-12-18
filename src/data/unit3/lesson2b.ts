@@ -46,7 +46,7 @@ export const lesson2b: DesignLesson = {
       ],
       review: {
         title: 'Sözü tamamla', why: 'the UK — “the” atılmır.', hint: 'Bu ölkənin adından əvvəl kiçik bir söz gəlir.',
-        prompt: 'Hava limanında oğlan yeni tanışa haradan olduğunu deyir.\nHansı söz çatmır?', gap: { speaker: 'B', before: "I'm from", after: 'UK.' },
+        prompt: 'Hava limanında oğlan yeni tanışa haradan olduğunu deyir.\nHansı söz çatmır?', gap: { speaker: 'other', voice: 'strangerM', before: "I'm from", after: 'UK.' },
         options: ['at', 'the', 'my'], answer: 'the',
         variants: [
           pick('at', '“at” e-poçtda @ deməkdir.', ex('the', 'Bu ölkənin adından əvvəl “the” gəlir.', "I'm from the UK. — ölkə; at — @ (e-poçtda).", "I'm from the UK.")),
@@ -230,13 +230,13 @@ export const lesson2b_2: DesignLesson = {
     {
       type: 'match', id: 'u3d2b_c12', number: 12, title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.',
       prompt: 'Hostelin mətbəxində tanışlıq.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: "I'm from Germany.", az: 'Almaniyadanam.', from: 'other' }, { en: "I'm from France.", az: 'Fransadanam.', from: 'G' }, { en: "I'm from the USA.", az: 'ABŞ-danam.', from: 'B' }],
+      rows: [{ en: "I'm from Germany.", az: 'Almaniyadanam.', from: 'other' }, { en: "I'm from France.", az: 'Fransadanam.', from: 'other', voice: 'strangerF' }, { en: "I'm from the USA.", az: 'ABŞ-danam.', from: 'other', voice: 'strangerM' }],
       extra: ['İngiltərədənəm.'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex("I'm from Germany. — Almaniyadanam.; I'm from France. — Fransadanam.; I'm from the USA. — ABŞ-danam.", 'Ölkə adları ingiliscə başqa cür səslənir.', "I'm from Germany. — Almaniyadan; I'm from the USA. — ABŞ-dan.", "I'm from Germany."))],
       review: {
         title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.',
         prompt: 'Hava limanında gözləmə zalında söhbət.\nHər cümləyə mənasını qoş.',
-        rows: [{ en: "I'm from England.", az: 'İngiltərədənəm.', from: 'other' }, { en: "I'm from the UK.", az: 'Böyük Britaniyadanam.', from: 'G' }, { en: 'What country are you from?', az: 'Hansı ölkədənsən?', from: 'B' }],
+        rows: [{ en: "I'm from England.", az: 'İngiltərədənəm.', from: 'other' }, { en: "I'm from the UK.", az: 'Böyük Britaniyadanam.', from: 'other', voice: 'strangerF' }, { en: 'What country are you from?', az: 'Hansı ölkədənsən?', from: 'other', voice: 'strangerM' }],
         extra: ['Fransadanam.'],
         variants: [other('Bir cümlənin mənası yerində deyil.', ex("I'm from England. — İngiltərədənəm.; I'm from the UK. — Böyük Britaniyadanam.; What country are you from? — Hansı ölkədənsən?", 'England İngiltərədir, the UK isə Böyük Britaniya.', "I'm from England. — İngiltərədən; I'm from the UK. — Böyük Britaniyadan.", 'What country are you from?'))],
       },
@@ -244,7 +244,7 @@ export const lesson2b_2: DesignLesson = {
     {
       type: 'choice', id: 'u3d2b_c17', number: 13, title: 'Söhbəti tamamla', why: 'France-dan əvvəl “the” gəlmir.', hint: 'Yeni tanış hansı ölkədəndir? Bu adın əvvəlinə nəsə gəlirmi?',
       prompt: 'Hava limanında söhbət. Yeni tanış Parisdəndir.\nSöhbətdə bir söz əskikdir. Düzgün sözü seç.',
-      dialog: [{ from: 'G', text: 'Hi! Where are you from?' }],
+      dialog: [{ from: 'other', voice: 'strangerM', text: 'Hi! Where are you from?' }],
       gap: { speaker: 'other', before: "I'm from", after: '. And you?' }, options: ['France', 'the France', 'Germany'], answer: 'France',
       variants: [
         pick('the France', 'France-dan əvvəl “the” gəlmir.', ex('France', '“the” yalnız bəzi ölkələrdən əvvəl gəlir.', "I'm from France. — “the”siz; I'm from the UK. — “the” ilə.", "I'm from France. And you?")),
@@ -253,8 +253,8 @@ export const lesson2b_2: DesignLesson = {
       review: {
         title: 'Söhbəti tamamla', why: 'Germany-dən əvvəl “the” gəlmir.', hint: 'Yeni tanış hansı ölkədəndir? Bu adın əvvəlinə nəsə gəlirmi?',
         prompt: 'Qatarda söhbət. Yeni tanış Berlindəndir.\nSöhbətdə bir söz əskikdir. Düzgün sözü seç.',
-        dialog: [{ from: 'B', text: 'Excuse me, where are you from?' }],
-        gap: { speaker: 'other', before: "I'm from", after: '. And you?' }, options: ['the Germany', 'France', 'Germany'], answer: 'Germany',
+        dialog: [{ from: 'other', voice: 'strangerM', text: 'Excuse me, where are you from?' }],
+        gap: { speaker: 'other', voice: 'strangerF', before: "I'm from", after: '. And you?' }, options: ['the Germany', 'France', 'Germany'], answer: 'Germany',
         variants: [
           pick('the Germany', 'Germany-dən əvvəl “the” gəlmir.', ex('Germany', '“the” yalnız bəzi ölkələrdən əvvəl gəlir.', "I'm from Germany. — “the”siz; I'm from the USA. — “the” ilə.", "I'm from Germany. And you?")),
           pick('France', 'Berlin Fransada deyil.', ex('Germany', 'Berlin Almaniyadadır: Germany.', "I'm from Germany. — Almaniyadan; I'm from France. — Fransadan.", "I'm from Germany. And you?")),

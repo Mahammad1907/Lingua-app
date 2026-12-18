@@ -18,11 +18,11 @@ const PERSON_MISTAKES = (who: 'he' | 'she', word: string) => {
     { match: { pattern: who === 'he' ? String.raw`^she\b` : String.raw`^he\b` }, short: who === 'he' ? 'Kişi haqqında danışırsan — he.' : 'Qadın haqqında danışırsan — she.',
       explain: ex(answer, `Sual ${who === 'he' ? 'he' : 'she'} ilə gəlib, cavabda da eyni söz qayıdır.`, who === 'he' ? "Who's he? — He's my brother.; Who's she? — She's my sister." : "Who's she? — She's my sister.; Who's he? — He's my brother.", example) },
     { match: { pattern: String.raw`^(?:his|her)\s+my\b` }, short: '“odur” üçün he’s / she’s lazımdır.',
-      explain: ex(answer, 'his və her “onun” deməkdir; burada “o, mənim qardaşımdır” deyirsən.', "He's my brother. — odur; His name is Elvin. — onun.", example) },
+      explain: ex(answer, 'his və her “onun” deməkdir; burada “odur” deyirsən: he’s / she’s.', "He's my brother. — odur; His name is Elvin. — onun.", example) },
     { match: { pattern: String.raw`^s?he\s+my\b` }, short: 'He / she-dən sonra ’s (is) lazımdır.',
       explain: ex(answer, 'Azərbaycancada “-dır” şəkilçidir, ingiliscə ayrıca gəlir: ’s.', `${answer} — düzdür; ${answer.replace("'s", '')} — olmur.`, example) },
     { match: { pattern: String.raw`^s?he(?:'s|’s|\s+is)\s+(?!my\b)\p{L}` }, short: 'Ailə sözündən əvvəl my lazımdır.',
-      explain: ex(answer, 'Azərbaycancada “qardaşım” bir sözdür; ingiliscə my ayrıca gəlir.', `${answer} — düzdür; ${answer.replace('my ', '')} — olmur.`, example) },
+      explain: ex(answer, 'Azərbaycancada “mənim” şəkilçidir (-ım, -ım); ingiliscə my ayrıca gəlir.', `${answer} — düzdür; ${answer.replace('my ', '')} — olmur.`, example) },
   ];
 };
 
@@ -112,13 +112,13 @@ export const lesson4: DesignLesson = {
     },
     {
       type: 'match', mode: 'reply', id: 'u4d4_c07', number: 7, title: 'Cavab cütü', why: 'Hər suala uyğun qısa cavabı tapdın.', hint: 'Sualın ilk iki sözünə bax: cavabda hansı söz qayıdır?',
-      prompt: 'Video zəngdə {f} sənə suallar verir.\nSuala toxun, sonra onun cavabını seç.',
+      prompt: 'Video zəngdə üç nəfər şəkildəki qadın haqqında və sənin haqqında suallar verir.\nSuala toxun, sonra onun cavabını seç.',
       rows: [{ en: 'Is this your brother?', az: 'Yes, it is.', from: 'F' }, { en: 'Are you from Baku?', az: 'Yes, I am.', from: 'G' }, { en: 'Is she Turkish?', az: 'Yes, she is.', from: 'B' }],
       extra: ["No, I don't."],
       variants: [other('Bir cavab yerində deyil.', ex('Is this your brother? — Yes, it is.; Are you from Baku? — Yes, I am.; Is she Turkish? — Yes, she is.', 'Sualdakı söz cavabda qayıdır: this → it, you → I, she → she.', 'Is this your brother? — Yes, it is.; Are you from Baku? — Yes, I am.', 'Is this your sister? — Yes, it is.'))],
       review: {
         title: 'Cavab cütü', why: 'Hər suala uyğun qısa cavabı tapdın.', hint: 'Əvvəl this olan sualı tap.',
-        prompt: 'Ailə yeməyində yeni tanış suallar verir.\nSuala toxun, sonra onun cavabını seç.',
+        prompt: 'Ailə yeməyində üç nəfər albomdakı şəxs haqqında və sənin haqqında suallar verir.\nSuala toxun, sonra onun cavabını seç.',
         rows: [{ en: 'Is this your father?', az: 'Yes, it is.', from: 'other' }, { en: 'Is he from Baku?', az: 'Yes, he is.', from: 'G' }, { en: 'Do you speak English?', az: 'Yes, I do.', from: 'B' }],
         extra: ['Yes, I am.'],
         variants: [other('Bir cavab yerində deyil.', ex('Is this your father? — Yes, it is.; Is he from Baku? — Yes, he is.; Do you speak English? — Yes, I do.', 'Sualdakı söz cavabda qayıdır: this → it, he → he, do → do.', 'Is this your father? — Yes, it is.; Do you speak English? — Yes, I do.', 'Is this your sister? — Yes, it is.'))],

@@ -27,13 +27,13 @@ export const lesson6: DesignLesson = {
     {
       type: 'match', id: 'd6_c02', number: 2, title: 'Kim nə dedi?', why: 'Keçən dərslərin ifadələrini xatırladın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.',
       prompt: 'Keçən dərsləri xatırla.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: 'Thank you!', az: 'Təşəkkür edirəm!', from: 'G' }, { en: "You're welcome.", az: 'Dəyməz.', from: 'B' }, { en: 'How are you?', az: 'Necəsən?', from: 'other' }],
+      rows: [{ en: 'Thank you!', az: 'Təşəkkür edirəm!', from: 'G' }, { en: "You're welcome.", az: 'Dəyməz.', from: 'B' }, { en: 'How are you?', az: 'Necəsən?', from: 'other', voice: 'strangerF' }],
       extra: ['Zəhmət olmasa.'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex('Thank you! — Təşəkkür edirəm!; You’re welcome. — Dəyməz.; How are you? — Necəsən?', 'Təşəkkür, ona cavab və hal sualı — üç ayrı iş.', 'Thank you! — təşəkkür; You’re welcome. — təşəkkürə cavab.', "Thank you! — You're welcome."))],
       review: {
         title: 'Kim nə dedi?', why: 'Bu dərsin ifadələrini xatırladın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.', prompt: 'Bu dərsi xatırla.\nHər cümləyə mənasını qoş.',
-        rows: [{ en: 'Excuse me', az: 'Bağışlayın (diqqət)', from: 'other' }, { en: 'Sorry!', az: 'Bağışlayın (səhv)', from: 'B' }, { en: 'No problem.', az: 'Eybi yox.', from: 'G' }],
-        extra: ['Dəyməz.'],
+        rows: [{ en: 'Excuse me', az: 'Bağışlayın (diqqət)', from: 'other', voice: 'strangerF' }, { en: 'Sorry!', az: 'Bağışlayın (səhv)', from: 'B' }, { en: 'No problem.', az: 'Eybi yox.', from: 'G' }],
+        extra: ['Sağ ol.'],
         variants: [other('Bir cümlənin mənası yerində deyil.', ex('Excuse me — Bağışlayın (diqqət); Sorry! — Bağışlayın (səhv); No problem. — Eybi yox.', '“Excuse me” diqqəti çəkir, “Sorry” üzrdür, “No problem” üzrə cavabdır.', 'Excuse me — diqqət; Sorry! — səhv.', 'Sorry! — No problem.'))],
       },
     },
@@ -99,7 +99,7 @@ export const lesson6: DesignLesson = {
     },
     {
       type: 'choice', id: 'd6_c08', number: 8, title: 'Sözü tamamla', why: 'Excuse me + sual.', hint: 'Dərs 3-ün ad sualını xatırla.',
-      prompt: 'Qız ona kömək edən işçini səsləyir və adını soruşur.\nHansı söz çatmır?', gap: { speaker: 'G', before: 'Excuse me,', after: 'your name?' }, options: ['how', "what's", 'sorry'], answer: "what's",
+      prompt: 'Qız ona kömək edən işçini səsləyir və adını soruşur.\nHansı söz çatmır?', gap: { voice: 'strangerF', before: 'Excuse me,', after: 'your name?' }, options: ['how', "what's", 'sorry'], answer: "what's",
       variants: [other('Ad sualı “What’s” ilə başlayır.', ex("what's", 'Ad sualı What’s ilə başlayır, “Excuse me” isə ondan əvvəl gəlir.', 'Excuse me, what’s your name?', "Excuse me, what's your name?"))],
       review: {
         title: 'Sözü tamamla', why: 'No problem — Eybi yox.', hint: 'Üzrə cavab ifadəsinin ikinci sözü hansıdır?', prompt: 'Oğlan üzr istədi. Qız cavab verir.\nHansı söz çatmır?', gap: { speaker: 'G', before: 'No', after: '.' }, options: ['sorry', 'problem', 'please'], answer: 'problem',
@@ -108,12 +108,12 @@ export const lesson6: DesignLesson = {
     },
     {
       type: 'write', id: 'd6_c09', number: 9, title: 'Mesajı qur', why: 'Nəzakətlə diqqət çəkib adı soruşdun.', hint: 'Əvvəl diqqəti çək, sonra Dərs 3-ün sualını ver.',
-      prompt: 'Sənə kömək edən qızın adını bilmirsən.\nSözlərdən nəzakətli sual qur.', placeholder: 'Sözlərə toxun',
-      chat: { partner: 'Otelin resepsiyası', from: 'G', lines: [] }, tiles: ['your', 'Excuse', 'sorry', "what's", 'me,', 'name', '?'], rule: exact("Excuse me, what's your name?"),
+      prompt: 'Sənə kömək edən qıza mesaj yazırsan, adını bilmirsən.\nSözlərdən nəzakətli sual qur.', placeholder: 'Sözlərə toxun',
+      chat: { partner: 'Kömək edən qız', from: 'other', lines: [] }, tiles: ['your', 'Excuse', 'sorry', "what's", 'me,', 'name', '?'], rule: exact("Excuse me, what's your name?"),
       variants: [other('Excuse me, what’s your name?', ex("Excuse me, what's your name?", 'Əvvəl Excuse me ilə diqqət çəkirsən, sonra sual verirsən — sorry burada lazım deyil.', 'Excuse me + sual.', "Excuse me, what's your name?"))],
       review: {
-        title: 'Mesajı qur', why: 'Nəzakətlə diqqət çəkib adı soruşdun.', hint: 'Əvvəl diqqəti çək, sonra Dərs 3-ün sualını ver.', prompt: 'Sənə kömək edən oğlanın adını bilmirsən.\nSözlərdən nəzakətli sual qur.', placeholder: 'Sözlərə toxun',
-        chat: { partner: 'Kömək edən oğlan', from: 'B', lines: [] }, tiles: ['me,', 'name', 'Excuse', 'you', "what's", 'your', '?'], rule: exact("Excuse me, what's your name?"),
+        title: 'Mesajı qur', why: 'Nəzakətlə diqqət çəkib adı soruşdun.', hint: 'Əvvəl diqqəti çək, sonra Dərs 3-ün sualını ver.', prompt: 'Sənə kömək edən oğlana mesaj yazırsan, adını bilmirsən.\nSözlərdən nəzakətli sual qur.', placeholder: 'Sözlərə toxun',
+        chat: { partner: 'Kömək edən oğlan', from: 'other', lines: [] }, tiles: ['me,', 'name', 'Excuse', 'you', "what's", 'your', '?'], rule: exact("Excuse me, what's your name?"),
         variants: [other('Excuse me, what’s your name?', ex("Excuse me, what's your name?", '“your” — sənin; “you” burada uyğun deyil.', 'Excuse me + sual.', "Excuse me, what's your name?"))],
       },
     },
@@ -152,10 +152,10 @@ export const lesson6: DesignLesson = {
     },
     {
       type: 'voice', id: 'd6_c13', number: 13, title: 'Nəzakətlə soruş', why: 'Diqqət çəkib adı soruşdun.', hint: 'İki hissə: əvvəl diqqəti çək, sonra adını soruş.',
-      prompt: 'Kafedə ofisiant sənə kömək etdi, adını bilmirsən.\nDiqqətini çək və adını soruş.', rule: politeAsk, reply: 'My name is Ali.',
+      prompt: 'Başqa kafedə ofisiant sənə kömək etdi, adını bilmirsən.\nDiqqətini çək və adını soruş.', rule: politeAsk, reply: 'My name is Samir.',
       variants: [other('Excuse me + ad sualı.', ex("Excuse me, what's your name?", 'Tanımadığın adamı səsləyəndə əvvəl “Excuse me” deyirsən — burada diqqət çəkir.', 'Excuse me + What’s your name?', "Excuse me, what's your name?"))],
       review: {
-        title: 'Nəzakətlə soruş', why: 'Diqqət çəkib adı soruşdun.', hint: 'İki hissə: əvvəl diqqəti çək, sonra adını soruş.', prompt: 'Kitabxanada sənə kömək edən işçi qızın adını bilmirsən.\nDiqqətini çək və adını soruş.', rule: politeAsk, reply: 'My name is Aysel.',
+        title: 'Nəzakətlə soruş', why: 'Diqqət çəkib adı soruşdun.', hint: 'İki hissə: əvvəl diqqəti çək, sonra adını soruş.', prompt: 'Kitabxanada sənə kömək edən işçi qızın adını bilmirsən.\nDiqqətini çək və adını soruş.', rule: politeAsk, reply: 'My name is Rena.',
         variants: [other('Excuse me + ad sualı.', ex("Excuse me, what's your name?", 'Tanımadığın adamı səsləyəndə əvvəl “Excuse me” deyirsən — burada diqqət çəkir.', 'Excuse me + What’s your name?', "Excuse me, what's your name?"))],
       },
     },

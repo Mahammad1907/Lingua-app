@@ -159,7 +159,7 @@ export const lesson6: DesignLesson = {
     },
     {
       type: 'voice', id: 'u5d6_c10', speaker: 'G', number: 10, title: 'Səslə cavab', why: 'Dəftəri verdin: Sure. Here you go.', hint: 'Əvvəl “əlbəttə”, sonra verəndə deyilən ifadə.',
-      prompt: 'Dərsdə {G} səndən dəftər istəyir. Sənin iki dəftərin var.\nDəftəri ver və cavab ver.', audio: 'Can I have a notebook, please?', reply: 'Thanks!',
+      prompt: 'Dərsdə {G} səndən dəftər istəyir. Çantan evdə qalıb, amma masanın üstündə iki dəftər var.\nDəftəri ver və cavab ver.', audio: 'Can I have a notebook, please?', reply: 'Thanks!',
       rule: said(HERE_YOU_GO, 'Sure. Here you go.', 'Here you are.'),
       variants: [...giveMistakes('dəftər', 'Can I have a notebook, please? — Sure. Here you go.'), other('Sure. Here you go.', ex('Sure. Here you go.', 'Verəndə Sure. Here you go. deyirsən.', 'Sure. Here you go. — əlbəttə, buyur.', 'Can I have a notebook, please? — Sure. Here you go.'))],
       review: {
@@ -177,10 +177,10 @@ export const lesson6: DesignLesson = {
       variants: [other('Söhbətin sırası düz deyil.', ex("Can I have a charger, please? → Sorry, I don't have a charger. → I have a charger. Here you go. → Thanks!", 'Əvvəl xahiş, sonra cavablar, sonda təşəkkür.', 'Can I have a charger, please? — Here you go.', 'Here you go. — Thanks!'))],
       review: {
         title: 'Söhbəti sırala', why: 'Sual, cavab, “buyur” və təşəkkür düz sıradadır.', hint: 'Əvvəl “sənindir?”, sonra cavab; verəndə Here you go, alanda Thanks.',
-        prompt: '{F} və {G} kafedə itmiş əşyalar rəfinin yanındadır. {F} rəfdən ağ çanta götürür.\nBalonlara toxun, söhbəti sıraya düz.',
-        rows: [{ en: '1', az: 'Is this your bag?', from: 'F' }, { en: '2', az: 'Yes, it is! My bag is white.', from: 'G' }, { en: '3', az: 'Here you go.', from: 'F' }, { en: '4', az: 'Thanks!', from: 'G' }],
+        prompt: '{F} və {G} kafedə itmiş əşyalar rəfinin yanındadır. {F} rəfdən qırmızı çanta götürür.\nBalonlara toxun, söhbəti sıraya düz.',
+        rows: [{ en: '1', az: 'Is this your bag?', from: 'F' }, { en: '2', az: 'Yes, it is! My bag is red.', from: 'G' }, { en: '3', az: 'Here you go.', from: 'F' }, { en: '4', az: 'Thanks!', from: 'G' }],
         extra: [],
-        variants: [other('Söhbətin sırası düz deyil.', ex('Is this your bag? → Yes, it is! My bag is white. → Here you go. → Thanks!', 'Əvvəl sual və cavab, sonra verir, sonda təşəkkür.', 'Is this your bag? — Yes, it is!', 'Here you go. — Thanks!'))],
+        variants: [other('Söhbətin sırası düz deyil.', ex('Is this your bag? → Yes, it is! My bag is red. → Here you go. → Thanks!', 'Əvvəl sual və cavab, sonra verir, sonda təşəkkür.', 'Is this your bag? — Yes, it is!', 'Here you go. — Thanks!'))],
       },
     },
     {

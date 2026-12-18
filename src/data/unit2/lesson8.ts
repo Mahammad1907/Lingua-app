@@ -8,7 +8,7 @@ import { PHONE_MISTAKES, AGE_MISTAKES, AGE_FIELD, AGE_RETURN, EMAIL, NAME, NAME_
 
 const asWords = (address: string, words: string): Variant => ({
   match: { words: [words] }, short: 'Sözlər yox, işarələr yaz: @ və nöqtə.',
-  explain: ex(address, '“at” @ ilə, “dot” nöqtə ilə yazılır.', 'at — @; dot — nöqtə.', "It's K-B at mail dot com."),
+  explain: ex(address, '“at” @ ilə, “dot” nöqtə ilə yazılır.', 'at — @; dot — nöqtə.', "It's N-A-D-I-A at mail dot com."),
 });
 
 export const lesson8: DesignLesson = {
@@ -44,7 +44,7 @@ export const lesson8: DesignLesson = {
       ],
       review: {
         title: 'Dinlə və anla', why: '“email” — e-poçt.', hint: 'Sualın sonundakı sözə qulaq as.',
-        prompt: 'Ziyafətin sonunda iş yoldaşı sənə yaxınlaşır.\nO nə soruşur?', audio: "Excuse me, what's your email? Thanks!",
+        prompt: 'Ziyafətin sonunda kurs yoldaşı sənə yaxınlaşır.\nO nə soruşur?', audio: "Excuse me, what's your email? Thanks!",
         options: ['Telefon nömrəni soruşur.', 'E-poçtunu soruşur.', 'Halını soruşur.'], answer: 'E-poçtunu soruşur.',
         variants: [
           pick('Telefon nömrəni soruşur.', 'Səsdə “phone number” yoxdur.', ex('E-poçtunu soruşur.', 'Sualın sonunda “email” var.', "What's your email? — e-poçt; What's your phone number? — nömrə.", "What's your email?")),
@@ -91,13 +91,13 @@ export const lesson8: DesignLesson = {
     {
       type: 'match', mode: 'reply', id: 'u2d8_c07', number: 7, title: 'Cavab cütü', why: 'Hər suala uyğun cavabı tapdın.', hint: 'Hər suala uyğun cavabı tap, bir cavab artıqdır.',
       prompt: 'Qeydiyyat masasında suallar.\nSuala toxun, sonra onun cavabını seç.',
-      rows: [{ en: 'How old are you?', az: "I'm thirty.", from: 'G' }, { en: 'How do you spell it?', az: "It's B-A-K-U.", from: 'B' }, { en: 'Is that right?', az: "Yes, that's right.", from: 'other' }],
+      rows: [{ en: 'How old are you?', az: "I'm thirty.", from: 'other', voice: 'strangerF' }, { en: 'How do you spell it?', az: "It's B-A-K-U.", from: 'other', voice: 'strangerM' }, { en: 'Is that right?', az: "Yes, that's right.", from: 'other' }],
       extra: ['Nice to meet you.'],
       variants: [other('Bir sualın cavabı yerində deyil.', ex("How old are you? — I'm thirty.; How do you spell it? — It's B-A-K-U.; Is that right? — Yes, that's right.", 'Yaş, hərflər və təsdiq fərqli suallara cavabdır.', "How old are you? → I'm thirty; Is that right? → Yes, that's right.", "How do you spell it? — It's B-A-K-U."))],
       review: {
         title: 'Cavab cütü', why: 'Hər suala uyğun cavabı tapdın.', hint: 'Hər suala uyğun cavabı tap, bir cavab artıqdır.',
         prompt: 'Ziyafətdə suallar.\nSuala toxun, sonra onun cavabını seç.',
-        rows: [{ en: "What's your email?", az: "It's K-B at mail dot com.", from: 'B' }, { en: 'Thank you!', az: "You're welcome.", from: 'G' }, { en: "What's your phone number?", az: "It's oh five oh…", from: 'other' }],
+        rows: [{ en: "What's your email?", az: "It's K-B at mail dot com.", from: 'other', voice: 'strangerM' }, { en: 'Thank you!', az: "You're welcome.", from: 'other', voice: 'strangerF' }, { en: "What's your phone number?", az: "It's oh five oh…", from: 'other' }],
         extra: ["I'm fine, thanks."],
         variants: [other('Bir sualın cavabı yerində deyil.', ex("What's your email? — It's K-B at mail dot com.; Thank you! — You're welcome.; What's your phone number? — It's oh five oh…", 'E-poçt, təşəkkür və nömrə fərqli cavab istəyir.', "Thank you! → You're welcome; What's your email? → It's [ad] at mail dot com.", "What's your email? — It's K-B at mail dot com."))],
       },
@@ -117,12 +117,12 @@ export const lesson8: DesignLesson = {
     {
       type: 'voice', id: 'u2d8_c09', number: 9, title: 'Soyadını hərf-hərf de', why: 'Soyadını hərf-hərf dedin.', hint: 'Soyadının hər hərfini ingiliscə oxunuşla, ayrı-ayrı de.',
       prompt: 'Qeydiyyatçı soyadını soruşur.\nSoyadını hərf-hərf de (Ş → SH, Ə → A).', audio: "What's your last name? How do you spell it?", reply: 'Thank you!',
-      rule: own(NAME_SPELLED, 'My last name is A-L-I-Y-E-V.'),
-      variants: [other("It's + hərflər.", ex('My last name is [soyad]', 'Soyadını hərf-hərf de: hər hərfin ingiliscə oxunuşu ilə.', "How do you spell it? — It's M-A-double M-A-D-O-V-A.", "It's H-A-S-A-N-O-V-A."))],
+      rule: own(NAME_SPELLED, 'My last name is M-A-double M-A-D-O-V-A.'),
+      variants: [other("It's + hərflər.", ex('My last name is [soyad]', 'Soyadını hərf-hərf de: hər hərfin ingiliscə oxunuşu ilə.', "How do you spell it? — It's M-A-double M-A-D-O-V-A.", "It's M-A-double M-A-D-O-V-A."))],
       review: {
         title: 'Adını hərf-hərf de', why: 'Adını hərf-hərf dedin.', hint: 'Adının hər hərfini ingiliscə oxunuşla, ayrı-ayrı de.',
         prompt: 'Yeni tanış adını yazmaq istəyir.\nAdını hərf-hərf de (Ş → SH, Ə → A).', audio: "What's your first name? Can you spell it, please?", reply: 'Thanks!',
-        rule: own(NAME_SPELLED, "It's A-L-I."),
+        rule: own(NAME_SPELLED, "It's N-A-D-I-A."),
         variants: [other("It's + hərflər.", ex("It's [ad]", 'Adını hərf-hərf de: hər hərfin ingiliscə oxunuşu ilə.', "Can you spell it, please? — It's L-O-N-D-O-N.", "It's B-A-K-U."))],
       },
     },
@@ -148,27 +148,27 @@ export const lesson8: DesignLesson = {
           { id: 'u2d8_c10b', label: 'Last name', placeholder: 'Soyadını yaz', rule: own(NAME, 'Mammadova'), purpose: 'soyadını yazmaq', empty: 'Soyadını da yaz.' },
           { id: 'u2d8_c10a', label: 'First name', placeholder: 'Adını yaz', rule: own(NAME, '[ad]'), purpose: 'adını yazmaq', empty: 'Adını da yaz.' },
           { id: 'u2d8_c10d', label: 'How old are you?', placeholder: 'Yaşını yaz', rule: own(AGE_FIELD, '25'), purpose: 'yaşını yazmaq', empty: 'Yaşını da yaz.' },
-          { id: 'u2d8_c10c', label: 'Email', placeholder: 'E-poçtunu yaz', rule: own(EMAIL, 'paris5@mail.com'), purpose: 'e-poçtunu yazmaq', empty: 'E-poçtunu da yaz.' },
+          { id: 'u2d8_c10c', label: 'Email', placeholder: 'E-poçtunu yaz', rule: own(EMAIL, 'nadia@mail.com'), purpose: 'e-poçtunu yazmaq', empty: 'E-poçtunu da yaz.' },
         ],
         variants: [
           { field: 'u2d8_c10b', match: { other: true }, explain: ex('Mammadova', 'Bu sətirdə yalnız soyadın lazımdır.', 'Last name — soyadın; First name — adın.', 'My last name is Mammadova.') },
           { field: 'u2d8_c10a', match: { other: true }, explain: ex('[ad]', 'Bu sətirdə yalnız adın lazımdır.', 'Last name — soyadın; First name — adın.', 'My first name is [ad]') },
           { field: 'u2d8_c10d', match: { other: true }, explain: ex('25', 'Bu sətirdə yaşın lazımdır.', "25 — rəqəmlə; I'm twenty-five. — cümlə ilə.", "I'm twenty-five.") },
-          { field: 'u2d8_c10c', match: { other: true }, explain: ex('paris5@mail.com', 'Ünvanda @ və nöqtə olur, söz yox.', 'at — @; dot — nöqtə.', "It's P-A-R-I-S five at mail dot com.") },
+          { field: 'u2d8_c10c', match: { other: true }, explain: ex('nadia@mail.com', 'Ünvanda @ və nöqtə olur, söz yox.', 'at — @; dot — nöqtə.', "It's N-A-D-I-A at mail dot com.") },
         ],
       },
     },
     {
-      type: 'choice', id: 'u2d8_c11', number: 11, title: 'Sözü tamamla', why: '-ov ilə bitən soyad kişinindir — Mr.', hint: 'Soyadın sonuna bax: -ova, yoxsa -ov?',
-      prompt: 'Ziyafətə kursun direktoru gəlir, soyadı Mammadov.\nQız ona salam verir. Hansı söz çatmır?', gap: { speaker: 'G', before: 'Hello,', after: 'Mammadov! Nice to meet you.' },
+      type: 'choice', id: 'u2d8_c11', number: 11, title: 'Sözü tamamla', why: '-ev ilə bitən soyad kişinindir — Mr.', hint: 'Soyadın sonuna bax: -eva, yoxsa -ev?',
+      prompt: 'Ziyafətə kursun direktoru gəlir, soyadı Rzayev.\nQız ona salam verir. Hansı söz çatmır?', gap: { voice: 'strangerF', before: 'Hello,', after: 'Rzayev! Nice to meet you.' },
       options: ['Ms.', 'Mr.', 'last'], answer: 'Mr.',
       variants: [
-        pick('Ms.', '“Ms.” qadına deyilir.', ex('Mr.', 'Mammadov — kişi soyadıdır, ona “Mr.” deyilir.', 'Mr. Mammadov — kişi; Ms. Mammadova — qadın.', 'Hello, Mr. Mammadov!')),
-        pick('last', '“last” soyad sözündədir: last name.', ex('Mr.', 'Salam verəndə soyaddan əvvəl “Mr.” və ya “Ms.” gəlir.', 'Hello, Mr. Mammadov! — müraciət; last name — soyad.', 'Hello, Mr. Mammadov!')),
+        pick('Ms.', '“Ms.” qadına deyilir.', ex('Mr.', 'Rzayev — kişi soyadıdır, ona “Mr.” deyilir.', 'Mr. Rzayev — kişi; Ms. Rzayeva — qadın.', 'Hello, Mr. Rzayev!')),
+        pick('last', '“last” soyad sözündədir: last name.', ex('Mr.', 'Salam verəndə soyaddan əvvəl “Mr.” və ya “Ms.” gəlir.', 'Hello, Mr. Rzayev! — müraciət; last name — soyad.', 'Hello, Mr. Rzayev!')),
       ],
       review: {
         title: 'Sözü tamamla', why: '-yeva ilə bitən soyad qadınındır — Ms.', hint: 'Soyadın sonuna bax: -yeva, yoxsa -yev?',
-        prompt: 'Qeydiyyatçının soyadı Aliyeva.\nOğlan ona təşəkkür edir. Hansı söz çatmır?', gap: { speaker: 'B', before: 'Thank you,', after: 'Aliyeva!' },
+        prompt: 'Qeydiyyatçının soyadı Aliyeva.\nOğlan ona təşəkkür edir. Hansı söz çatmır?', gap: { voice: 'strangerM', before: 'Thank you,', after: 'Aliyeva!' },
         options: ['Mr.', 'first', 'Ms.'], answer: 'Ms.',
         variants: [
           pick('Mr.', '“Mr.” kişiyə deyilir.', ex('Ms.', 'Aliyeva — qadın soyadıdır, ona “Ms.” deyilir.', 'Mr. Aliyev — kişi; Ms. Aliyeva — qadın.', 'Thank you, Ms. Aliyeva!')),
@@ -179,13 +179,13 @@ export const lesson8: DesignLesson = {
     {
       type: 'write', id: 'u2d8_c12', number: 12, title: 'Mesaj yaz', why: 'E-poçtunu yazdın.', hint: 'Ünvanı @ və nöqtə ilə yaz.',
       prompt: 'Ziyafətdən sonra yeni tanış yazır.\nÖz e-poçtunu yaz (istəsən, uydurma).', placeholder: 'Cavabını yaz',
-      chat: { partner: 'Yeni tanış', from: 'B', lines: [{ from: 'B', text: "Hi! Nice to meet you! What's your email?" }] }, rule: own(EMAIL, "It's paris5@mail.com."),
-      variants: [other('ad@mail.com', ex("It's paris5@mail.com.", 'Yazanda “at” yox, @; “dot” yox, nöqtə yazılır.', 'at — @; dot — nöqtə.', "It's P-A-R-I-S five at mail dot com."))],
+      chat: { partner: 'Yeni tanış', from: 'other', voice: 'strangerM', lines: [{ from: 'other', voice: 'strangerM', text: "Hi! Nice to meet you! What's your email?" }] }, rule: own(EMAIL, "It's nadia@mail.com."),
+      variants: [other('ad@mail.com', ex("It's nadia@mail.com.", 'Yazanda “at” yox, @; “dot” yox, nöqtə yazılır.', 'at — @; dot — nöqtə.', "It's N-A-D-I-A at mail dot com."))],
       review: {
         title: 'Mesaj yaz', why: 'E-poçtunu yazdın.', hint: 'Ünvanı @ və nöqtə ilə yaz.',
         prompt: 'Kurs müəllimi hamıdan e-poçt istəyir.\nÖz e-poçtunu yaz (istəsən, uydurma).', placeholder: 'Cavabını yaz',
-        chat: { partner: 'Kurs müəllimi', from: 'G', lines: [{ from: 'G', text: 'Hello! Email, please.' }] }, rule: own(EMAIL, "It's paris5@mail.com."),
-        variants: [other('ad@mail.com', ex("It's paris5@mail.com.", 'Yazanda @ və nöqtə işarəsi qoyulur.', 'at — @; dot — nöqtə.', "It's paris5@mail.com."))],
+        chat: { partner: 'Kurs müəllimi', from: 'other', voice: 'strangerF', lines: [{ from: 'other', voice: 'strangerF', text: 'Hello! Email, please.' }] }, rule: own(EMAIL, "It's nadia@mail.com."),
+        variants: [other('ad@mail.com', ex("It's nadia@mail.com.", 'Yazanda @ və nöqtə işarəsi qoyulur.', 'at — @; dot — nöqtə.', "It's nadia@mail.com."))],
       },
     },
     {
@@ -203,13 +203,13 @@ export const lesson8: DesignLesson = {
     {
       type: 'match', mode: 'order', id: 'u2d8_c14', number: 14, title: 'Söhbəti sırala', why: 'Sual, nömrə, çaşqınlıq və izah düz sıradadır.', hint: 'Əvvəl sual gəlir; tanış olmayan səsi eşidən soruşur, o biri izah edir.',
       prompt: 'Ziyafətdə nömrə mübadiləsi.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: "What's your phone number?", from: 'G' }, { en: '2', az: "It's oh five five, two one nine, three oh, eight eight.", from: 'B' }, { en: '3', az: "Sorry? Oh? I don't understand.", from: 'G' }, { en: '4', az: 'Oh — zero. Zero five five, two one nine…', from: 'B' }],
+      rows: [{ en: '1', az: "What's your phone number?", from: 'other', voice: 'strangerF' }, { en: '2', az: "It's oh five five, two one nine, three oh, eight eight.", from: 'other', voice: 'strangerM' }, { en: '3', az: "Sorry? Oh? I don't understand.", from: 'other', voice: 'strangerF' }, { en: '4', az: 'Oh — zero. Zero five five, two one nine…', from: 'other', voice: 'strangerM' }],
       extra: [],
       variants: [other('Söhbətin sırası düz deyil.', ex("What's your phone number? → It's oh five five… → Sorry? Oh? I don't understand. → Oh — zero. Zero five five…", 'Qız “oh” sözünü başa düşmədi, oğlan onun sıfır olduğunu izah etdi.', "oh five five — 055; zero five five — 055.", "Sorry? I don't understand."))],
       review: {
         title: 'Söhbəti sırala', why: 'Sual, cavab, qarşı sual və xoş söz düz sıradadır.', hint: 'Əvvəl sual gəlir; cavab verən sualı geri qaytarır.',
         prompt: 'Kursda yeni yoldaşla tanışlıq.\nBalonlara toxun, söhbəti sıraya düz.',
-        rows: [{ en: '1', az: 'Hi! How old are you?', from: 'G' }, { en: '2', az: "I'm thirty-five. And you?", from: 'B' }, { en: '3', az: "I'm thirty.", from: 'G' }, { en: '4', az: 'Nice to meet you!', from: 'B' }],
+        rows: [{ en: '1', az: 'Hi! How old are you?', from: 'other', voice: 'strangerF' }, { en: '2', az: "I'm thirty-five. And you?", from: 'other', voice: 'strangerM' }, { en: '3', az: "I'm thirty.", from: 'other', voice: 'strangerF' }, { en: '4', az: 'Nice to meet you!', from: 'other', voice: 'strangerM' }],
         extra: [],
         variants: [other('Söhbətin sırası düz deyil.', ex("Hi! How old are you? → I'm thirty-five. And you? → I'm thirty. → Nice to meet you!", 'Sual, cavab və qarşı sual, sonra ikinci cavab.', "How old are you? — sual; And you? — qarşı sual.", "I'm thirty-five. And you?"))],
       },

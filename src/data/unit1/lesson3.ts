@@ -28,13 +28,13 @@ export const lesson3: DesignLesson = {
     },
     {
       type: 'choice', id: 'd3_c02', number: 2, title: 'Oxu və anla', why: 'I’m [ad] ilə adını deyir.', hint: 'Qız sual verir, yoxsa özü haqqında nəsə deyir?',
-      prompt: 'Qız yazır: “Hi! I’m {NE:G}”\nO nə edir?', options: ['Adını soruşur.', 'Adını deyir.', 'Sağollaşır.'], answer: 'Adını deyir.',
+      prompt: 'Qız yazır: “Hi! I’m Sara”\nO nə edir?', options: ['Adını soruşur.', 'Adını deyir.', 'Sağollaşır.'], answer: 'Adını deyir.',
       variants: [
         pick('Adını soruşur.', 'Sual yoxdur — o, adını deyir.', ex('Adını deyir.', '“I’m [ad]” — “Mən [ad]-am” deməkdir, bu sual deyil.', 'I’m + ad = adını demək.', 'Hi! I’m [ad]')),
         pick('Sağollaşır.', 'Hi salamdır, sağollaşma deyil.', ex('Adını deyir.', 'Hi görüşü başladır, sonra “I’m [ad]” ilə adını deyir.', 'I’m + ad = adını demək.', 'Hello! My name is [ad]')),
       ],
       review: {
-        title: 'Oxu və anla', why: 'My name is [ad] ilə adını deyir.', hint: 'Oğlan sual verir, yoxsa özü haqqında nəsə deyir?', prompt: 'Oğlan yazır: “Hello! My name is {NE:B}”\nO nə edir?',
+        title: 'Oxu və anla', why: 'My name is [ad] ilə adını deyir.', hint: 'Oğlan sual verir, yoxsa özü haqqında nəsə deyir?', prompt: 'Oğlan yazır: “Hello! My name is Emil”\nO nə edir?',
         options: ['Sağollaşır.', 'Adını soruşur.', 'Adını deyir.'], answer: 'Adını deyir.',
         variants: [other('O, adını deyir.', ex('Adını deyir.', '“My name is [ad]” — “Mənim adım [ad]” deməkdir.', 'My name is + ad = adını demək.', 'Hi! I’m [ad]'))],
       },
@@ -49,13 +49,13 @@ export const lesson3: DesignLesson = {
     {
       type: 'write', id: 'd3_c04', number: 4, title: 'Mesajı qur', why: 'Sual düzgün sırada qurulub.',
       prompt: 'Yeni yoldaşının adını bilmirsən.\nSözlərdən sual qur.', placeholder: 'Sözlərə toxun',
-      chat: { partner: 'Yeni yoldaş', from: 'B', lines: [{ from: 'B', text: 'Hello!' }] },
+      chat: { partner: 'Yeni yoldaş', from: 'other', lines: [{ from: 'other', text: 'Hello!', voice: 'strangerM' }] },
       tiles: ['your', 'is', "What's", 'name', 'my', '?'], rule: exact("What's your name?"),
       hint: 'Sual “nə” mənasındakı sözlə başlayır.', hintAssists: false,
       variants: [other('Sıra: What’s + your + name?', ex("What's your name?", '“my” — mənim, “your” — sənin; sən onun adını soruşursan.', 'What’s + your + name?', "Hello! What's your name?"))],
       review: {
         title: 'Mesajı qur', why: 'Sual düzgün sırada qurulub.', prompt: 'Kursdakı yeni qız sənə yazır.\nSözlərdən sual qur.', placeholder: 'Sözlərə toxun',
-        chat: { partner: 'Kurs yoldaşı', from: 'G', lines: [{ from: 'G', text: 'Hi!' }] },
+        chat: { partner: 'Kursdakı yeni qız', from: 'other', lines: [{ from: 'other', text: 'Hi!', voice: 'strangerF' }] },
         tiles: ['name', "What's", 'my', 'your', 'is', '?'], rule: exact("What's your name?"),
         hint: 'Sual “nə” mənasındakı sözlə başlayır.', hintAssists: false,
         variants: [other('Sıra: What’s + your + name?', ex("What's your name?", '“my” — mənim, “your” — sənin; sən onun adını soruşursan.', 'What’s + your + name?', "Hi! What's your name?"))],
@@ -64,14 +64,14 @@ export const lesson3: DesignLesson = {
     {
       type: 'choice', id: 'd3_c05', number: 5, title: 'Sözü tamamla', why: '“your” — sənin.', hint: 'Burada “sənin” mənasındakı söz lazımdır.',
       prompt: 'Oğlan qızın adını soruşur.\nHansı söz çatmır?',
-      gap: { speaker: 'B', before: "What's", after: 'name?' }, options: ['I', 'your', 'my'], answer: 'your',
+      gap: { voice: 'strangerM', before: "What's", after: 'name?' }, options: ['I', 'your', 'my'], answer: 'your',
       variants: [
         pick('I', '“I” — mən; burada “sənin” lazımdır.', ex('your', '“Sənin adın” deyirik, ona görə “your”.', 'What’s your name?', "Hi! What's your name?")),
         pick('my', '“my” — mənim. O, öz adını soruşmur.', ex('your', 'Qarşı tərəfin adını soruşanda “your” deyilir.', 'What’s your name?', "Hello! What's your name?")),
       ],
       review: {
         title: 'Sözü tamamla', why: '“your” — sənin.', hint: '“Sən” yox, “sənin” mənasındakı sözü seç.', prompt: 'Qız oğlanın adını soruşur.\nHansı söz çatmır?',
-        gap: { speaker: 'G', before: "Hi! What's", after: 'name?' }, options: ['my', 'you', 'your'], answer: 'your',
+        gap: { voice: 'strangerF', before: "Hi! What's", after: 'name?' }, options: ['my', 'you', 'your'], answer: 'your',
         variants: [other('Burada “sənin” — your lazımdır.', ex('your', 'Qarşı tərəfin adını soruşanda “your” deyilir.', 'What’s your name?', "What's your name?"))],
       },
     },
@@ -112,25 +112,25 @@ export const lesson3: DesignLesson = {
     },
     {
       type: 'write', id: 'd3_c09', number: 9, title: 'Adını yaz', why: 'Sualı başa düşdün və adını dedin.', hint: 'Dərs 2-də adını necə deyirdin, onu xatırla.',
-      prompt: 'Qız mesajda adını yazıb soruşur: “Hi! I’m {NE:G}. What’s your name?”\nAdını yaz.', placeholder: 'Cavabını yaz', rule: intro,
+      prompt: 'Qız mesajda adını yazıb soruşur: “Hi! I’m Nina. What’s your name?”\nAdını yaz.', placeholder: 'Cavabını yaz', rule: intro,
       variants: [
         insteadOf('askName', 'O artıq soruşdu — sən cavab verirsən.', ex("I'm [ad] / My name is [ad]", 'Qız artıq soruşdu, sən isə adını deyirsən.', 'What’s your name? → I’m [ad]', "My name is [ad]")),
         other('Adını I’m və ya My name is ilə de.', ex("I'm [ad] / My name is [ad]", '“What’s your name?” sualına cavab adındır.', 'What’s your name? → I’m [ad]', "I'm [ad]")),
       ],
       review: {
-        title: 'Adını yaz', why: 'Sualı başa düşdün və adını dedin.', hint: 'Dərs 2-də adını necə deyirdin, onu xatırla.', prompt: 'İdman zalından tanış oğlan mesajda soruşur: “Hello! What’s your name?”\nAdını yaz.', placeholder: 'Cavabını yaz', rule: intro,
+        title: 'Adını yaz', why: 'Sualı başa düşdün və adını dedin.', hint: 'Dərs 2-də adını necə deyirdin, onu xatırla.', prompt: 'İdman zalında gördüyün oğlan mesajda soruşur: “Hello! What’s your name?”\nAdını yaz.', placeholder: 'Cavabını yaz', rule: intro,
         variants: [other('Adını I’m və ya My name is ilə de.', ex("I'm [ad] / My name is [ad]", '“What’s your name?” sualına cavab adındır.', 'What’s your name? → My name is [ad]', "I'm [ad]"))],
       },
     },
     {
       type: 'match', id: 'd3_c13', number: 13, title: 'Kim nə dedi?', why: 'Tanışlığın üç cümləsini tanıdın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.',
       prompt: 'Tanışlıq söhbəti.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: "What's your name?", az: 'Adın nədir?', from: 'B' }, { en: 'Nice to meet you.', az: 'Tanış olduğuma şadam.', from: 'G' }, { en: 'You too.', az: 'Mən də.', from: 'other' }],
+      rows: [{ en: "What's your name?", az: 'Adın nədir?', from: 'other', voice: 'strangerM' }, { en: 'Nice to meet you.', az: 'Tanış olduğuma şadam.' }, { en: 'You too.', az: 'Mən də.', from: 'me' }],
       extra: ['Hələlik!'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex('What’s your name? — Adın nədir?; Nice to meet you. — Tanış olduğuma şadam.; You too. — Mən də.', 'Əvvəl ad soruşulur, sonra xoş söz deyilir və ona cavab verilir.', 'Nice to meet you. — tanışlığın xoş sözü; You too. — ona cavab.', "What's your name? I'm [ad]. Nice to meet you! — You too!"))],
       review: {
         title: 'Kim nə dedi?', why: 'Tanışlığın cümlələrini tanıdın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.', prompt: 'Başqa tanışlıq.\nHər cümləyə mənasını qoş.',
-        rows: [{ en: 'Hi!', az: 'Salam!', from: 'G' }, { en: 'My name is [ad]', az: 'Mənim adım [ad]-dır.', from: 'B' }, { en: 'Nice to meet you.', az: 'Tanış olduğuma şadam.', from: 'other' }],
+        rows: [{ en: 'Hi!', az: 'Salam!', from: 'G' }, { en: 'My name is [ad]', az: 'Mənim adım [ad]-dır.', from: 'other', voice: 'strangerM' }, { en: 'Nice to meet you.', az: 'Tanış olduğuma şadam.' }],
         extra: ['Mən də.'],
         variants: [other('Bir cümlənin mənası yerində deyil.', ex('Hi! — Salam!; My name is [ad] — Mənim adım [ad]-dır.; Nice to meet you. — Tanış olduğuma şadam.', 'Hi salam verir, My name is adını deyir, Nice to meet you isə xoş sözdür.', 'My name is [ad] — adını demək; Nice to meet you. — xoş söz.', 'Hi! My name is [ad]. Nice to meet you!'))],
       },
@@ -140,7 +140,7 @@ export const lesson3: DesignLesson = {
       prompt: 'Yeni tanışın deyir: “Hi!”\nOnun adını soruş.', rule: askName, reply: "I'm Nora. Nice to meet you!",
       variants: [other('Adı soruşmaq üçün sual lazımdır.', ex("What's your name?", 'Adını demək yox, onun adını soruşmaq lazımdır.', 'What’s your name?', "Hi! What's your name?"))],
       review: {
-        title: 'Adını soruş', why: 'Adı düzgün soruşdun.', hint: 'Bu dərsin əvvəlində öyrəndiyin ad sualını xatırla.', prompt: 'Kursda yeni yoldaş var.\nOnun adını soruş.', rule: askName, reply: "I'm Murad. Nice to meet you!",
+        title: 'Adını soruş', why: 'Adı düzgün soruşdun.', hint: 'Bu dərsin əvvəlində öyrəndiyin ad sualını xatırla.', prompt: 'Kursda yeni oğlan var.\nOnun adını soruş.', rule: askName, reply: "I'm Murad. Nice to meet you!",
         variants: [other('Adı soruşmaq üçün sual lazımdır.', ex("What's your name?", 'Sən onun adını öyrənmək istəyirsən.', 'What’s your name?', "Hello! What's your name?"))],
       },
     },
@@ -156,7 +156,7 @@ export const lesson3: DesignLesson = {
     {
       type: 'write', id: 'd3_c12', number: 12, title: 'Söhbəti bitir', why: 'Yazışmanı sağollaşma ilə bitirdin.', hint: 'Dərs 1-in sağollaşma sözlərini xatırla.',
       prompt: 'Yazışma bitir, sən çıxırsan.\nMesajla sağollaş.', placeholder: 'Cavabını yaz',
-      chat: { partner: 'Qonşu qız', from: 'G', lines: [{ from: 'G', text: 'Nice to meet you!' }] }, rule: byeAfterMeet,
+      chat: { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: 'Nice to meet you!', voice: 'strangerF' }] }, rule: byeAfterMeet,
       variants: [
         insteadOf('greet', 'Gedirsən — salam yox, sağollaşma.', ex('Bye! / Goodbye!', 'Hello və Hi görüşü başladır, sən isə gedirsən.', 'Ayrılarkən: Bye! / Goodbye!', 'Bye!')),
         other('Sağollaşma ifadəsi yaz.', ex('Bye! / Goodbye!', 'Görüş bitir, sağollaşırsan.', 'Ayrılarkən: Bye! / Goodbye!', 'Goodbye!')),

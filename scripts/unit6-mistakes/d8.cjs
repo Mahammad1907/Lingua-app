@@ -2,7 +2,7 @@
 // “My favorite drink tea”, “What your…”.
 module.exports = (rejects, find, rejectsField) => {
   rejects('u6d8_c04', 'Yes, please.', true);
-  rejects('u6d8_c04', 'Coffee, please.', true);
+  rejects('u6d8_c04', 'Juice, please.', true); // free choice (18 Dec 2026, MENTIQ_AUDITI R21): both offered things are right, one not offered is not
   rejects('u6d8_c06', 'Can I a sandwich, please?', true);
   rejects('u6d8_c06', "That's all, thanks.", true);
   rejects('u6d8_c06', 'Yes.', true);

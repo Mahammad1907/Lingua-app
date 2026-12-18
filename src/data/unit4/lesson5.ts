@@ -109,7 +109,7 @@ export const lesson5: DesignLesson = {
     {
       type: 'write', id: 'u4d5_c16', number: 8, title: 'Mesaj yaz', why: 'Ailəndə kimin olduğunu özün dedin: I have…', hint: 'I have ilə başla, sonra a və ailə sözü.',
       prompt: '{F} ailəsi haqqında yazdı.\nCavab yaz: qardaşın, yoxsa bacın var? (uydura bilərsən)', placeholder: 'Cavabını yaz',
-      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'I have a son. And you?' }] },
+      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'I have a brother. And you?' }] },
       rule: own(HAVE_ONLY, 'I have a sister.', 'I have a brother.'),
       variants: [...HAVE_FIRST('I have a sister.'), haveOther('I have a sister.')],
       review: { scenes: [],
@@ -158,12 +158,12 @@ export const lesson5_2: DesignLesson = {
     },
     {
       type: 'write', id: 'u4d5_c07', number: 7, title: 'Cümlə qur', why: '“Bacım yoxdur” — I don\'t have a sister.', hint: '“yoxdur” üçün have-dən əvvəl hansı söz gəlir?',
-      prompt: '{F} mesajda bacın olub-olmadığını soruşur. Bacın yoxdur.\nSözlərdən cümlə qur.', placeholder: 'Sözlərə toxun',
+      prompt: '{F} mesajda bacın olub-olmadığını soruşur. Tutaq ki, bacın yoxdur.\nSözlərdən cümlə qur.', placeholder: 'Sözlərə toxun',
       tiles: ['have', 'I', 'sister', "don't", 'a', 'not', 'am', '.'], rule: exact("I don't have a sister."),
       variants: [...HAVE_MISTAKES("I don't have a sister."), familyOther("I don't have a sister.")],
       review: {
         title: 'Cümlə qur', why: '“Qardaşım yoxdur” — I don\'t have a brother.', hint: 'Qardaşın yoxdur — “yoxdur” üçün have-dən əvvəl nə lazımdır?',
-        prompt: 'Kurs yoldaşın mesajda soruşur. Qardaşın yoxdur.\nSözlərdən cümlə qur.', placeholder: 'Sözlərə toxun',
+        prompt: 'Kurs yoldaşın mesajda soruşur. Tutaq ki, qardaşın yoxdur.\nSözlərdən cümlə qur.', placeholder: 'Sözlərə toxun',
         tiles: ['brother', "don't", 'I', 'am', 'have', 'a', 'not', '.'], rule: exact("I don't have a brother."),
         variants: [...HAVE_MISTAKES("I don't have a brother."), familyOther("I don't have a brother.")],
       },
@@ -177,7 +177,7 @@ export const lesson5_2: DesignLesson = {
     },
     {
       type: 'choice', id: 'u4d5_c09', number: 9, title: 'Düz sualı seç', why: 'Sual Do ilə başlayır: Do you have a brother?', hint: 'Bölmə 3-dəki “İngiliscə danışırsan?” sualının quruluşunu xatırla.',
-      prompt: 'Video zəngdə {f:dat} sual vermək istəyirsən: qardaşı varmı?\nHansı sual düzdür?',
+      prompt: 'Kursda yeni yoldaşa sual vermək istəyirsən: qardaşı varmı?\nHansı sual düzdür?',
       options: ['Have you a brother?', 'Do you have a brother?', 'Are you have a brother?'], answer: 'Do you have a brother?',
       variants: [
         pick('Have you a brother?', 'Sual Do ilə başlayır.', ex('Do you have a brother?', 'Biz sonda -mı deyirik; ingiliscə əvvələ Do gəlir.', 'Do you have a brother? — sual; I have a brother. — cümlə.', 'Do you have a sister? — Yes, I do.')),
@@ -207,7 +207,7 @@ export const lesson5_2: DesignLesson = {
     },
     {
       type: 'match', mode: 'reply', id: 'u4d5_c11', number: 11, title: 'Cavab cütü', why: 'Hər suala uyğun cavabı tapdın.',
-      prompt: '{F} ailə albomunu vərəqləyir və suallar verir.\nHər suala cavabını qoş.',
+      prompt: 'Ailə albomunu vərəqləyən üç nəfər suallar verir.\nHər suala cavabını qoş.',
       rows: [{ en: 'Do you have a sister?', az: 'Yes, I do.', from: 'F' }, { en: 'Is this your sister?', az: 'Yes, it is.', from: 'G' }, { en: "Who's this?", az: 'This is my sister.', from: 'B' }],
       extra: ['Yes, I have.'],
       variants: [
@@ -216,19 +216,19 @@ export const lesson5_2: DesignLesson = {
       ],
       review: {
         title: 'Cavab cütü', why: 'Hər suala uyğun cavabı tapdın.',
-        prompt: 'Kursda yoldaşın telefonda ailə şəkillərini göstərir və soruşur.\nHər suala cavabını qoş.',
-        rows: [{ en: 'Do you have a brother?', az: "No, I don't.", from: 'other' }, { en: 'Is this your brother?', az: "No, it isn't.", from: 'G' }, { en: "Who's he?", az: "He's my friend.", from: 'B' }],
+        prompt: 'Kursda üç nəfər telefonda ailə şəkillərinə baxır və soruşur.\nHər suala cavabını qoş.',
+        rows: [{ en: 'Do you have a brother?', az: 'Yes, I do.', from: 'other' }, { en: 'Is this your brother?', az: "No, it isn't.", from: 'G' }, { en: "Who's he?", az: "He's my friend.", from: 'B' }],
         extra: ["No, I'm not."],
         variants: [
-          pick('Do you have a brother?', "Do ilə suala No, I don't. cavab verilir.", ex("Do you have a brother? — No, I don't.", 'Sual Do ilə başlayıb — cavabda da do gəlir.', "Do you have a brother? — No, I don't.; Is this your brother? — No, it isn't.", 'Do you have a sister? — Yes, I do.')),
-          other('Bir cavab yerində deyil.', ex("Do you have a brother? — No, I don't.; Is this your brother? — No, it isn't.; Who's he? — He's my friend.", 'Do ilə suala do, Is ilə suala is, Who ilə suala kim olduğu.', "Do you have a brother? — No, I don't.; Is this your brother? — No, it isn't.", "Who's he? — He's my brother.")),
+          pick('Do you have a brother?', 'Do ilə suala Yes, I do. cavab verilir.', ex('Do you have a brother? — Yes, I do.', 'Sual Do ilə başlayıb — cavabda da do gəlir.', "Do you have a brother? — Yes, I do.; Is this your brother? — No, it isn't.", 'Do you have a sister? — No, I don\'t.')),
+          other('Bir cavab yerində deyil.', ex("Do you have a brother? — Yes, I do.; Is this your brother? — No, it isn't.; Who's he? — He's my friend.", 'Do ilə suala do, Is ilə suala is, Who ilə suala kim olduğu.', "Do you have a brother? — Yes, I do.; Is this your brother? — No, it isn't.", "Who's he? — He's my brother.")),
         ],
       },
     },
     {
-      type: 'two', id: 'u4d5_c12', number: 12, title: 'İki mesaj yaz', why: 'Ailəni dedin və {f:dat} sual verdin.', hint: 'Birinci mesajda “var/yoxdur” sözlərini, ikincidə bu dərsin sual quruluşunu xatırla.',
-      prompt: '{F} yazdı: “I have a brother and a sister.”\nİki mesaj yaz:\n1. Bacın var, yoxsa yox (uydura bilərsən).\n2. Soruş: oğlu varmı?',
-      thread: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'I have a brother and a sister.' }], pills: ['Bu gün · 20:02', '20:03'], replies: ['😊', '👍'] },
+      type: 'two', id: 'u4d5_c12', number: 12, title: 'İki mesaj yaz', why: 'Ailəni dedin və {B:dat} sual verdin.', hint: 'Birinci mesajda “var/yoxdur” sözlərini, ikincidə bu dərsin sual quruluşunu xatırla.',
+      prompt: '{B} yazdı: “I have a brother and a sister.”\nİki mesaj yaz:\n1. Bacın var, yoxsa yox (uydura bilərsən).\n2. Soruş: oğlu varmı?',
+      thread: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: 'I have a brother and a sister.' }], pills: ['Bu gün · 20:02', '20:03'], replies: ['😊', '👍'] },
       fields: [
         { id: 'u4d5_c12a', label: 'Birinci mesaj', placeholder: 'Bacın var, yoxsa yox?', rule: own(MY_FAMILY, 'I have a sister.', "I don't have a sister."), purpose: 'bacın olub-olmadığını demək', empty: 'Birinci mesajı da yaz.' },
         { id: 'u4d5_c12b', label: 'İkinci mesaj', placeholder: 'Oğlu varmı — soruş', rule: said(askHave('son'), 'Do you have a son?'), purpose: 'oğlu olub-olmadığını soruşmaq', empty: 'İkinci mesajı da yaz.' },
@@ -259,7 +259,7 @@ export const lesson5_2: DesignLesson = {
       variants: [...HAVE_MISTAKES("I have a brother, but I don't have a sister."), familyOther("I have a brother, but I don't have a sister.")],
       review: { scenes: [],
         title: 'Mesaj yaz', why: 'Ailəndə kimin olub-olmadığını özün dedin.', hint: 'Yeni yoldaşa hər ailə üzvünü ayrıca yaz: var, yoxsa yoxdur.',
-        prompt: 'Kursda yeni yoldaş mesaj yazdı.\nCavab yaz: qardaşın və bacın var, yoxsa yox? (istəsən, uydurma)', placeholder: 'Cavabını yaz',
+        prompt: 'Kursda yeni yoldaş mesaj yazdı.\nCavab yaz: qardaşın və bacın var, yoxsa yox? (istəsən, uydura bilərsən)', placeholder: 'Cavabını yaz',
         chat: { partner: 'Kurs yoldaşı', from: 'other', lines: [{ from: 'other', text: "Hi! I don't have a brother, but I have a sister. And you?" }] },
         rule: myFamily,
         variants: [...HAVE_MISTAKES("I have a sister, but I don't have a brother."), familyOther("I have a sister, but I don't have a brother.")],

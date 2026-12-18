@@ -7,7 +7,7 @@ import { ex, exact, goal, other, pick } from '../unit1/build';
 import { NAME_SPELLED, notices, own, resultTexts } from './shared';
 
 const askSpell = goal(['askSpell'], ['Can you spell it, please?', 'How do you spell it?']);
-const myName = own(NAME_SPELLED, "It's A-L-I.");
+const myName = own(NAME_SPELLED, "It's N-A-D-I-A.");
 
 export const lesson4: DesignLesson = {
   id: 'a1_en_b2_d4', order: 26, unit: 2, number: 4, part: 1, title: 'Hərf-hərf de', section: 'Şəxsi məlumat',
@@ -53,21 +53,21 @@ export const lesson4: DesignLesson = {
     },
     {
       type: 'write', id: 'u2d4_c07', number: 7, title: 'Sualı qur', why: 'How-dan sonra “do” gəlir.', hint: 'Azərbaycancada olmayan kiçik bir söz ingiliscə sualda lazımdır.',
-      prompt: 'Qonaq çatda tanımadığın şəhəri yazdı.\nSözlərdən sual qur: necə yazılır?', placeholder: 'Sözlərə toxun',
-      chat: { partner: 'Qonaq', from: 'G', lines: [{ from: 'G', text: '🎤' }] },
+      prompt: 'Qonaq çatda səsli mesaj göndərdi: tanımadığın şəhərin adı orada səslənir.\nSözlərdən sual qur: necə yazılır?', placeholder: 'Sözlərə toxun',
+      chat: { partner: 'Qonaq', from: 'other', voice: 'strangerF', lines: [{ from: 'other', voice: 'strangerF', text: '🎤' }] },
       tiles: ['How', 'you', 'spell', 'it', 'do', 'is', 'your', '?'], rule: exact('How do you spell it?'),
       variants: [other('Sıra: How do you spell it?', ex('How do you spell it?', 'How-dan sonra “do” gəlir, sonra you spell it.', 'How do you spell it? — hərf-hərf; What\'s your name? — ad.', 'Tbilisi? How do you spell it?'))],
       review: {
         title: 'Sualı qur', why: 'How-dan sonra “do” gəlir.', hint: 'Azərbaycancada olmayan kiçik bir söz ingiliscə sualda lazımdır.',
-        prompt: 'Tanışın mesajda tanımadığın şəhəri yazdı.\nSözlərdən sual qur: necə yazılır?', placeholder: 'Sözlərə toxun',
-        chat: { partner: 'Yeni tanış', from: 'B', lines: [{ from: 'B', text: '🎤' }] },
+        prompt: 'Tanış səsli mesaj göndərdi: tanımadığın şəhərin adı orada səslənir.\nSözlərdən sual qur: necə yazılır?', placeholder: 'Sözlərə toxun',
+        chat: { partner: 'Yeni tanış', from: 'other', voice: 'strangerM', lines: [{ from: 'other', voice: 'strangerM', text: '🎤' }] },
         tiles: ['spell', 'How', 'it', 'you', 'do', 'name', 'is', '?'], rule: exact('How do you spell it?'),
         variants: [other('Sıra: How do you spell it?', ex('How do you spell it?', 'How-dan sonra “do” gəlir, sonra you spell it.', 'How do you spell it? — hərf-hərf; What\'s your name? — ad.', 'Berlin? How do you spell it?'))],
       },
     },
     {
       type: 'choice', id: 'u2d4_c10', number: 10, title: 'Sözü tamamla', why: 'MM — double M.', hint: 'Eyni hərf yan-yana gəlir — onu necə deyirsən?',
-      prompt: 'Resepsiyada oğlan qonağın soyadını hərf-hərf oxuyur: Mammadov.\nHansı söz çatmır?', gap: { speaker: 'B', before: "It's M-A-", after: 'M-A-D-O-V.' },
+      prompt: 'Resepsiyada oğlan qonağın soyadını hərf-hərf oxuyur: Mammadov.\nHansı söz çatmır?', gap: { voice: 'strangerM', before: "It's M-A-", after: 'M-A-D-O-V.' },
       options: ['double', 'two', 'again'], answer: 'double',
       variants: [
         pick('two', '“two M” — iki M; hərf-hərf deyəndə “double M” deyilir.', ex('double', 'Azərbaycancada “iki M” deyirik, ingiliscə “double M”.', 'double M — MM; two — 2.', "It's M-A-double M-A-D-O-V.")),
@@ -75,7 +75,7 @@ export const lesson4: DesignLesson = {
       ],
       review: {
         title: 'Sözü tamamla', why: 'LL — double L.', hint: 'Eyni hərf yan-yana gəlir — onu necə deyirsən?',
-        prompt: 'Kursda qız lövhədəki “Hello” sözünü hərf-hərf deyir.\nHansı söz çatmır?', gap: { speaker: 'G', before: 'H-E-', after: 'L-O.' },
+        prompt: 'Kursda qız lövhədəki “Hello” sözünü hərf-hərf deyir.\nHansı söz çatmır?', gap: { voice: 'strangerF', before: 'H-E-', after: 'L-O.' },
         options: ['two', 'double', 'sorry'], answer: 'double',
         variants: [
           pick('two', '“two L” — iki L; hərf-hərf deyəndə “double L” deyilir.', ex('double', 'Azərbaycancada “iki L” deyirik, ingiliscə “double L”.', 'double L — LL; two — 2.', 'H-E-double L-O.')),
@@ -85,7 +85,7 @@ export const lesson4: DesignLesson = {
     },
     {
       type: 'choice', id: 'u2d4_c14', number: 8, title: 'Dinlə və seç', why: 'M-A-double M-A-D-L-I — Mammadli.', hint: 'Qoşa hərfə və sonuncu hərfin oxunuşuna qulaq as.',
-      prompt: 'Resepsiyaçı qonağın soyadını hərf-hərf oxuyur.\nSoyad necə yazılır?', audio: "It's M-A-double M-A-D-L-I.",
+      prompt: 'Qonaq resepsiyaçının xahişi ilə soyadını hərf-hərf deyir.\nSoyad necə yazılır?', audio: "It's M-A-double M-A-D-L-I.",
       options: ['Mamadli', 'Mammadli', 'Mammadly'], answer: 'Mammadli',
       variants: [
         pick('Mamadli', '“double M” — iki M yan-yana.', ex('Mammadli', 'Səsdə “double M” var: MM.', 'double M — MM; M — tək M.', "It's M-A-double M-A-D-L-I.")),
@@ -93,7 +93,7 @@ export const lesson4: DesignLesson = {
       ],
       review: {
         title: 'Dinlə və seç', why: 'G-U-double L-U — Gullu.', hint: 'Qoşa hərfə və sonuncu hərfin oxunuşuna qulaq as.',
-        prompt: 'Kursda müəllim yeni tələbənin adını hərf-hərf oxuyur.\nAd necə yazılır?', audio: "It's G-U-double L-U.",
+        prompt: 'Kursda yeni tələbə müəllimin xahişi ilə adını hərf-hərf deyir.\nAd necə yazılır?', audio: "It's G-U-double L-U.",
         options: ['Gulu', 'Gullo', 'Gullu'], answer: 'Gullu',
         variants: [
           pick('Gulu', '“double L” — iki L yan-yana.', ex('Gullu', 'Səsdə “double L” var: LL.', 'double L — LL; L — tək L.', "It's G-U-double L-U.")),
@@ -139,32 +139,32 @@ export const lesson4Part2: DesignLesson = {
     {
       type: 'match', id: 'u2d4_c16', number: 3, title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.',
       prompt: 'Otel resepsiyasında eşitdiklərin.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: 'Can you spell it, please?', az: 'Hərf-hərf deyə bilərsən, zəhmət olmasa?', from: 'B' }, { en: "It's B-A-K-U.", az: 'B-A-K-U (hərflər).', from: 'G' }, { en: 'double L', az: 'qoşa L', from: 'other' }],
+      rows: [{ en: 'Can you spell it, please?', az: 'Hərf-hərf deyə bilərsən, zəhmət olmasa?', from: 'other', voice: 'strangerM' }, { en: "It's B-A-K-U.", az: 'B-A-K-U (hərflər).', from: 'other', voice: 'strangerF' }, { en: 'double L', az: 'qoşa L', from: 'other' }],
       extra: ['iki dəfə de'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex("Can you spell it, please? — Hərf-hərf deyə bilərsən, zəhmət olmasa?; It's B-A-K-U. — B-A-K-U (hərflər).; double L — qoşa L", 'Xahiş, hərflər və qoşa hərf fərqli şeylərdir.', "Can you spell it, please? — xahiş; It's B-A-K-U. — cavab.", 'Berlin? Can you spell it, please?'))],
       review: {
         title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.',
         prompt: 'Hava limanında qeydiyyatda eşitdiklərin.\nHər cümləyə mənasını qoş.',
-        rows: [{ en: 'How do you spell it?', az: 'Hərf-hərf necə yazılır?', from: 'G' }, { en: 'Sorry? More slowly, please.', az: 'Bağışlayın? Daha yavaş, zəhmət olmasa.', from: 'B' }, { en: 'Can you spell it, please?', az: 'Hərf-hərf deyə bilərsən, zəhmət olmasa?', from: 'other' }],
+        rows: [{ en: 'How do you spell it?', az: 'Hərf-hərf necə yazılır?', from: 'other', voice: 'strangerF' }, { en: 'Sorry? More slowly, please.', az: 'Bağışlayın? Daha yavaş, zəhmət olmasa.', from: 'other', voice: 'strangerM' }, { en: 'Can you spell it, please?', az: 'Hərf-hərf deyə bilərsən, zəhmət olmasa?', from: 'other' }],
         extra: ['Adın nədir?'],
         variants: [other('Bir cümlənin mənası yerində deyil.', ex('How do you spell it? — Hərf-hərf necə yazılır?; Sorry? More slowly, please. — Bağışlayın? Daha yavaş, zəhmət olmasa.; Can you spell it, please? — Hərf-hərf deyə bilərsən, zəhmət olmasa?', 'Sual, yavaşlıq xahişi və nəzakətli xahiş fərqlidir.', 'More slowly, please. — yavaş; Can you spell it, please? — hərf-hərf.', 'London? Can you spell it, please?'))],
       },
     },
     {
-      type: 'voice', id: 'u2d4_c12', number: 12, title: 'Hərf-hərf soruş', why: 'Hərf-hərf deməyi nəzakətlə xahiş etdin.', hint: 'Bu dərsin nəzakətli xahişini xatırla.',
-      prompt: 'Oteldə qonaq şəhərini deyir, sən onu tanımırsan.\nHərf-hərf deməsini nəzakətlə xahiş et.', audio: "It's Tbilisi.", reply: "It's T-B-I-L-I-S-I.",
+      type: 'voice', id: 'u2d4_c12', number: 12, title: 'Hərf-hərf soruş', why: 'Hərf-hərf deməyi xahiş etdin.', hint: 'Bu dərsin xahişini xatırla.',
+      prompt: 'Sən resepsiyaçısan: qonaq şəhərini deyir, sən onu tanımırsan.\nHərf-hərf deməsini xahiş et.', audio: "It's Tbilisi.", reply: "It's T-B-I-L-I-S-I.",
       rule: askSpell,
       variants: [other('Can you spell it, please?', ex('Can you spell it, please?', 'Adı tanımırsan — hərf-hərf deməsini xahiş edirsən.', 'Can you spell it, please? — hərf-hərf; Say that again, please. — bir də.', 'Tbilisi? Can you spell it, please?'))],
       review: {
-        title: 'Hərf-hərf soruş', why: 'Hərf-hərf deməyi nəzakətlə xahiş etdin.', hint: 'Bu dərsin nəzakətli xahişini xatırla.',
-        prompt: 'Kursda yeni yoldaş soyadını deyir. Formaya yazmalısan.\nHərf-hərf deməsini nəzakətlə xahiş et.', audio: "It's Guliyeva.", reply: "It's G-U-L-I-Y-E-V-A.",
+        title: 'Hərf-hərf soruş', why: 'Hərf-hərf deməyi xahiş etdin.', hint: 'Bu dərsin xahişini xatırla.',
+        prompt: 'Kursda yeni yoldaş soyadını deyir. Formaya yazmalısan.\nHərf-hərf deməsini xahiş et.', audio: "It's Guliyeva.", reply: "It's G-U-L-I-Y-E-V-A.",
         rule: askSpell,
         variants: [other('Can you spell it, please?', ex('Can you spell it, please?', 'Soyadı yazmaq üçün hərflər lazımdır.', 'Can you spell it, please? — hərf-hərf; More slowly, please. — yavaş.', 'Guliyeva? Can you spell it, please?'))],
       },
     },
     {
       type: 'choice', id: 'u2d4_c03', number: 3, title: 'Dinlə və anla', why: '“spell” — hərf-hərf demək.', hint: 'Sualın sonundakı yeni sözə qulaq as.',
-      prompt: 'Otel resepsiyasındasan. Şəhərinin adını dedin.\nResepsiyaçı nə istəyir?', audio: 'Baku? How do you spell it?',
+      prompt: 'Sən qonaqsan: otel resepsiyasında şəhərinin adını dedin.\nResepsiyaçı nə istəyir?', audio: 'Baku? How do you spell it?',
       options: ['Hərf-hərf deməyini istəyir.', 'Şəhərin adını soruşur.', 'Yavaş danışmağını istəyir.'], answer: 'Hərf-hərf deməyini istəyir.',
       variants: [
         pick('Şəhərin adını soruşur.', 'Adı artıq dedin — indi hərfləri istəyir.', ex('Hərf-hərf deməyini istəyir.', 'O, adı təkrar edir və “spell” deyir — hərfləri istəyir.', 'How do you spell it? — hərf-hərf; More slowly, please. — yavaş.', 'Baku? How do you spell it?')),
@@ -172,7 +172,7 @@ export const lesson4Part2: DesignLesson = {
       ],
       review: {
         title: 'Dinlə və anla', why: '“spell” — hərf-hərf demək.', hint: 'Sualın sonundakı sözlərə qulaq as.',
-        prompt: 'İdman zalında qeydiyyatdasan. Soyadını dedin.\nQeydiyyatçı nə istəyir?', audio: 'Sorry? Can you spell it, please?',
+        prompt: 'Sən yeni üzvsən: idman zalında qeydiyyatdasan, soyadını dedin.\nQeydiyyatçı nə istəyir?', audio: 'Sorry? Can you spell it, please?',
         options: ['Soyadını soruşur.', 'Hərf-hərf deməyini istəyir.', 'Təşəkkür edir.'], answer: 'Hərf-hərf deməyini istəyir.',
         variants: [
           pick('Soyadını soruşur.', 'Soyadı artıq dedin — indi hərfləri istəyir.', ex('Hərf-hərf deməyini istəyir.', 'O, “spell” deyir — hərfləri istəyir.', 'Can you spell it, please? — hərf-hərf; Thank you! — təşəkkür.', 'Sorry? Can you spell it, please?')),
@@ -181,33 +181,33 @@ export const lesson4Part2: DesignLesson = {
       },
     },
     {
-      type: 'write', id: 'u2d4_c15', number: 6, title: 'Mesajla xahiş et', why: 'Hərf-hərf yazmağı nəzakətlə xahiş etdin.', hint: 'Bu hissənin nəzakətli xahişini xatırla.',
-      prompt: 'Qonaq səsli mesaj göndərib, şəhərinin adını tanımırsan.\nYaz: hərf-hərf yazmasını nəzakətlə xahiş et.', placeholder: 'Mesajını yaz',
-      chat: { partner: 'Qonaq', from: 'G', lines: [{ from: 'G', text: '🎤' }] }, rule: askSpell,
+      type: 'write', id: 'u2d4_c15', number: 6, title: 'Mesajla xahiş et', why: 'Hərf-hərf yazmağı xahiş etdin.', hint: 'Bu hissənin xahişini xatırla.',
+      prompt: 'Sən resepsiyaçısan: qonaq səsli mesaj göndərib, şəhərinin adını tanımırsan.\nYaz: hərf-hərf yazmasını xahiş et.', placeholder: 'Mesajını yaz',
+      chat: { partner: 'Qonaq', from: 'other', voice: 'strangerF', lines: [{ from: 'other', voice: 'strangerF', text: '🎤' }] }, rule: askSpell,
       variants: [other('Can you spell it, please?', ex('Can you spell it, please?', 'Adı tanımırsan — hərf-hərf yazmasını xahiş edirsən.', 'Can you spell it, please? — hərf-hərf; Say that again, please. — bir də.', 'Tbilisi? Can you spell it, please?'))],
       review: {
-        title: 'Mesajla xahiş et', why: 'Hərf-hərf yazmağı nəzakətlə xahiş etdin.', hint: 'Bu hissənin nəzakətli xahişini xatırla.',
-        prompt: 'Yeni tanış səsli mesajda soyadını göndərib. Onu siyahıya yazmalısan.\nYaz: hərf-hərf yazmasını nəzakətlə xahiş et.', placeholder: 'Mesajını yaz',
-        chat: { partner: 'Yeni tanış', from: 'B', lines: [{ from: 'B', text: '🎤' }] }, rule: askSpell,
+        title: 'Mesajla xahiş et', why: 'Hərf-hərf yazmağı xahiş etdin.', hint: 'Bu hissənin xahişini xatırla.',
+        prompt: 'Yeni tanış səsli mesajda soyadını göndərib. Onu siyahıya yazmalısan.\nYaz: hərf-hərf yazmasını xahiş et.', placeholder: 'Mesajını yaz',
+        chat: { partner: 'Yeni tanış', from: 'other', voice: 'strangerM', lines: [{ from: 'other', voice: 'strangerM', text: '🎤' }] }, rule: askSpell,
         variants: [other('Can you spell it, please?', ex('Can you spell it, please?', 'Soyadı yazmaq üçün hərflər lazımdır.', 'Can you spell it, please? — hərf-hərf; More slowly, please. — yavaş.', 'Guliyeva? Can you spell it, please?'))],
       },
     },
     {
       type: 'match', mode: 'order', id: 'u2d4_c13', number: 13, title: 'Söhbəti sırala', why: 'Sual, hərflər, xahiş və yavaş təkrar düz sıradadır.', hint: 'Əvvəl sual gəlir; çox sürətli olanda nə xahiş edirsən?',
       prompt: 'Otel resepsiyası.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: 'Istanbul? How do you spell it?', from: 'B' }, { en: '2', az: "It's I-S-T-A-N-B-U-L.", from: 'G' }, { en: '3', az: 'Sorry? More slowly, please.', from: 'B' }, { en: '4', az: 'I… S… T… A… N… B… U… L.', from: 'G' }],
+      rows: [{ en: '1', az: 'Istanbul? How do you spell it?', from: 'other', voice: 'strangerM' }, { en: '2', az: "It's I-S-T-A-N-B-U-L.", from: 'other', voice: 'strangerF' }, { en: '3', az: 'Sorry? More slowly, please.', from: 'other', voice: 'strangerM' }, { en: '4', az: 'I… S… T… A… N… B… U… L.', from: 'other', voice: 'strangerF' }],
       extra: [],
       variants: [other('Söhbətin sırası düz deyil.', ex("Istanbul? How do you spell it? → It's I-S-T-A-N-B-U-L. → Sorry? More slowly, please. → I… S… T…", 'Sual, hərflər, sonra yavaş təkrar xahişi.', 'How do you spell it? — sual; More slowly, please. — xahiş.', 'Istanbul? How do you spell it?'))],
       review: {
         title: 'Söhbəti sırala', why: 'Xahiş, hərflər, yoxlama və təsdiq düz sıradadır.', hint: 'Əvvəl xahiş gəlir; hərfləri eşidən onları yoxlayır.',
         prompt: 'Hava limanında qeydiyyat.\nBalonlara toxun, söhbəti sıraya düz.',
-        rows: [{ en: '1', az: 'Paris? Can you spell it, please?', from: 'G' }, { en: '2', az: "It's P-A-R-I-S.", from: 'B' }, { en: '3', az: 'P-A-R-I-S. Is that right?', from: 'G' }, { en: '4', az: "Yes, that's right.", from: 'B' }],
+        rows: [{ en: '1', az: 'Paris? Can you spell it, please?', from: 'other', voice: 'strangerF' }, { en: '2', az: "It's P-A-R-I-S.", from: 'other', voice: 'strangerM' }, { en: '3', az: 'P-A-R-I-S. Is that right?', from: 'other', voice: 'strangerF' }, { en: '4', az: "Yes, that's right.", from: 'other', voice: 'strangerM' }],
         extra: [],
         variants: [other('Söhbətin sırası düz deyil.', ex("Paris? Can you spell it, please? → It's P-A-R-I-S. → P-A-R-I-S. Is that right? → Yes, that's right.", 'Xahiş, hərflər, yoxlama, sonra təsdiq.', "Is that right? — yoxlama; Yes, that's right. — təsdiq.", 'Paris? Can you spell it, please?'))],
       },
     },
     {
-      type: 'write', id: 'u2d4_c11', number: 11, title: 'Dinlə və yaz', why: 'H-A-S-A-N-O-V — Hasanov.', hint: 'Hər hərfi eşidən kimi yaz; “ey” və “i” səslərini qarışdırma.',
+      type: 'write', id: 'u2d4_c11', number: 11, title: 'Dinlə və yaz', why: 'H-A-S-A-N-O-V — Hasanov.', hint: 'Hər hərfi eşidən kimi yaz; A — “ey”, O — “ou”.',
       prompt: 'Soyadı yaz.', audio: "It's H-A-S-A-N-O-V.", placeholder: 'Soyad',
       rule: exact('Hasanov'),
       variants: [other('Hərfləri yoxla.', ex('Hasanov', 'Səsdə H, A, S, A, N, O, V deyilir; A “ey” oxunur.', 'A — ey; E — i.', "It's H-A-S-A-N-O-V."))],
@@ -220,7 +220,7 @@ export const lesson4Part2: DesignLesson = {
     },
     {
       type: 'voice', id: 'u2d4_c09', number: 9, title: 'Adını hərf-hərf de', why: 'Adını hərf-hərf dedin.', hint: 'Adının hər hərfini ingiliscə oxunuşla, ayrı-ayrı de.',
-      prompt: 'Resepsiyaçı adını soruşur.\nAdını hərf-hərf de (Ş → SH, Ə → A).', audio: "What's your name? How do you spell it?", reply: 'Thank you!',
+      prompt: 'Sən qonaqsan. Resepsiyaçı adını soruşur.\nAdını hərf-hərf de (Ş → SH, Ə → A).', audio: "What's your name? How do you spell it?", reply: 'Thank you!',
       rule: myName,
       variants: [other("It's + hərflər.", ex("It's [ad]", 'Adını hərf-hərf de: hər hərfin ingiliscə oxunuşu ilə.', "How do you spell it? — It's B-A-K-U.", "It's B-A-K-U."))],
       review: {

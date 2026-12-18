@@ -68,12 +68,12 @@ export const lesson3: DesignLesson = {
         pick("What's your name?", 'Bu, ad sualıdır.', ex("What's that?", 'Ad soruşana I’m… ilə cavab verirlər; It’s a table! əşyanın nə olduğunu deyir.', "What's that? — It's a table! ; What's your name? — I'm Tom.", "What's that? — It's a table!"), 'reply'),
       ],
       review: {
-        speaker: 'B', title: 'Sual nə idi?', why: 'It’s my table. — What’s that? sualının cavabıdır.', hint: 'Cavabda əşya var — sual adam, ad, yoxsa əşya haqqında idi?',
-        prompt: 'Kafedə {B} pəncərənin yanındakı masanı göstərib deyir: “It\'s my table.”\n{F} bundan əvvəl nə soruşmuşdu?',
+        speaker: 'B', title: 'Sual nə idi?', why: 'It’s a table. — What’s that? sualının cavabıdır.', hint: 'Cavabda əşya var — sual adam, ad, yoxsa əşya haqqında idi?',
+        prompt: 'Kafedə {B} pəncərənin yanındakı masanı göstərib deyir: “It\'s a table.”\n{F} bundan əvvəl nə soruşmuşdu?',
         options: ["What's your name?", "What's that?", "Who's that?"], answer: "What's that?",
         variants: [
-          pick("Who's that?", 'Who’s that? adamı soruşur.', ex("What's that?", 'Cavabda əşya var — masa; uzaqdakı əşyanı What’s that? ilə soruşurlar.', "What's that? — It's my table. ; Who's that? — adam.", "What's that? — It's my table."), 'question'),
-          pick("What's your name?", 'Bu, ad sualıdır.', ex("What's that?", 'Ad soruşana I’m… ilə cavab verirlər; It’s my table. əşyanın kimin olduğunu deyir.', "What's that? — It's my table. ; What's your name? — I'm Tom.", "What's that? — It's my table."), 'reply'),
+          pick("Who's that?", 'Who’s that? adamı soruşur.', ex("What's that?", 'Cavabda əşya var — masa; uzaqdakı əşyanı What’s that? ilə soruşurlar.', "What's that? — It's a table. ; Who's that? — adam.", "What's that? — It's a table."), 'question'),
+          pick("What's your name?", 'Bu, ad sualıdır.', ex("What's that?", 'Ad soruşana I’m… ilə cavab verirlər; It’s a table. əşyanın nə olduğunu deyir.', "What's that? — It's a table. ; What's your name? — I'm Tom.", "What's that? — It's a table."), 'reply'),
         ],
       },
     },

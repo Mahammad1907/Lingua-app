@@ -104,8 +104,11 @@ assert.equal(L.HELP_LEVEL.hint, 1); assert.equal(L.HELP_LEVEL.sample, 4);
 // 5. Known tasks.
 const find = id => { for (const l of designLessons) for (const c of [...l.cards, ...(l.pool ?? [])]) if (c.id === id) return resolveNames(c); };
 const steps = (id, listening = false) => L.helpSteps(find(id), { listening, sampleOnScreen: false });
-assert.deepEqual(steps('u6d4_c10'), ['hint', 'first', 'sample'], 'mockup task: hint, first word, model');
-assert.equal(L.firstWordOf(find('u6d4_c10')).word, 'Water');
+// The mockup's task u6d4_c10 became a free choice (18 Dec 2026, MENTIQ_AUDITI R21: “Water or juice?” — either is right), so its
+// answers start with different words and no first word is given; a one-answer task of the same kind keeps all three steps.
+assert.deepEqual(steps('u6d5_c07'), ['hint', 'first', 'sample'], 'one-answer task: hint, first word, model');
+assert.equal(L.firstWordOf(find('u6d5_c07')).word, "That's");
+assert.deepEqual(steps('u6d4_c10'), ['hint', 'sample'], 'free choice: no first word (it would choose for the learner)');
 
 if (report) {
   console.log('Növ | tapşırıq | Kömək əvvəl | Kömək sonra | ipucu | ilk söz | variant | nümunə | mətnlə');

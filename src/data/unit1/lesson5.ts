@@ -102,14 +102,14 @@ export const lesson5: DesignLesson = {
         pick('welcome', '“welcome” təşəkkürə cavabdır.', ex('please', 'Xahiş edəndə “please” deyilir.', 'Xahiş → please.', 'Tea, please.')),
       ],
       review: {
-        title: 'Sözü tamamla', why: '“You’re welcome” — Dəyməz.', hint: 'Təşəkkürə cavabın ikinci sözü hansıdır?', prompt: 'Qonşun təşəkkür etdi.\nCavabında hansı söz çatmır?', gap: { speaker: 'G', before: "You're", after: '.' }, options: ['please', 'welcome', 'thanks'], answer: 'welcome',
+        title: 'Sözü tamamla', why: '“You’re welcome” — Dəyməz.', hint: 'Təşəkkürə cavabın ikinci sözü hansıdır?', prompt: '{G:dat} təşəkkür etdin. O cavab verir.\nCavabında hansı söz çatmır?', gap: { speaker: 'G', before: "You're", after: '.' }, options: ['please', 'welcome', 'thanks'], answer: 'welcome',
         variants: [other('Təşəkkürə cavab: You’re welcome.', ex('welcome', '“You’re welcome” birlikdə “Dəyməz” deməkdir.', 'Thank you → You’re welcome.', "You're welcome."))],
       },
     },
     {
       type: 'write', id: 'd5_c09', number: 9, title: 'Mesajı qur', why: 'Halını dedin, təşəkkür etdin və sualı qaytardın.', hint: 'Dərs 4-dəki cavabı xatırla: əvvəl halın, sonra təşəkkür, sonda sualı qaytar.',
-      prompt: 'Qonşun halını soruşur.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
-      chat: { partner: 'Qonşu qız', from: 'G', lines: [{ from: 'G', text: 'Hi! How are you?' }] },
+      prompt: 'Kurs yoldaşın halını soruşur.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
+      chat: { partner: 'Kurs yoldaşı', from: 'G', lines: [{ from: 'G', text: 'Hi! How are you?' }] },
       tiles: ['And', "I'm", 'please', 'thanks.', 'fine,', 'you', '?'], rule: exact("I'm fine, thanks. And you?"),
       variants: [other('Sıra: I’m fine, thanks. And you?', ex("I'm fine, thanks. And you?", '“please” xahişdir, burada isə halını deyib təşəkkür edirsən.', 'Halın + thanks + And you?', "I'm fine, thanks. And you?"))],
       review: {
@@ -121,8 +121,8 @@ export const lesson5: DesignLesson = {
     },
     {
       type: 'write', id: 'd5_c10', number: 10, title: 'Təşəkkür et', why: 'Kömək üçün təşəkkür etdin.', hint: 'Sənə kömək edəndə nə deyirsən?',
-      prompt: 'Qonşun yazır ki, yerə saldığın açarı tapıb.\nOna mesajla təşəkkür et.', placeholder: 'Cavabını yaz',
-      chat: { partner: 'Qonşu oğlan', from: 'B', lines: [{ from: 'B', text: '🔑' }] }, rule: thanks,
+      prompt: 'Dostun yazır ki, yerə saldığın açarı tapıb.\nOna mesajla təşəkkür et.', placeholder: 'Cavabını yaz',
+      chat: { partner: 'Dostun', from: 'B', lines: [{ from: 'B', text: '🔑' }] }, rule: thanks,
       variants: [
         insteadOf('welcome', 'Kömək sənə edildi — sən təşəkkür edirsən.', ex('Thank you! / Thanks!', '“You’re welcome” təşəkkürə cavabdır.', 'Kömək alanda: Thank you!', 'Thanks!')),
         other('Təşəkkür ifadəsi yaz.', ex('Thank you! / Thanks!', 'Kimsə sənə kömək edəndə təşəkkür edirsən.', 'Kimsə sənə kömək edəndə və ya nəsə verəndə təşəkkür edirsən.', 'Thank you!')),
@@ -148,12 +148,12 @@ export const lesson5: DesignLesson = {
     {
       type: 'match', mode: 'reply', id: 'd5_c13', number: 13, title: 'Cavab cütü', why: 'Hər cümləyə uyğun cavabı tapdın.', hint: 'Hər cümləyə uyğun cavabı tap, bir cavab artıqdır.',
       prompt: 'Hər deyilənə bir cavab var.\nCümləyə toxun, sonra onun cavabını seç.',
-      rows: [{ en: 'Thank you!', az: "You're welcome.", from: 'G' }, { en: 'How are you?', az: "I'm fine, thanks.", from: 'B' }, { en: 'Nice to meet you.', az: 'You too.', from: 'other' }],
+      rows: [{ en: 'Thank you!', az: "You're welcome.", from: 'G' }, { en: 'How are you?', az: "I'm fine, thanks.", from: 'B' }, { en: 'Nice to meet you.', az: 'You too.', from: 'other', voice: 'strangerF' }],
       extra: ['Please.'],
       variants: [other('Bir cümlənin cavabı yerində deyil.', ex("Thank you! — You're welcome.; How are you? — I'm fine, thanks.; Nice to meet you. — You too.", 'Təşəkkürə, suala və xoş sözə fərqli cavab verilir.', 'Thank you! → You’re welcome; Nice to meet you. → You too.', "Thank you! — You're welcome."))],
       review: {
         title: 'Cavab cütü', why: 'Hər cümləyə uyğun cavabı tapdın.', hint: 'Hər cümləyə uyğun cavabı tap, bir cavab artıqdır.', prompt: 'Başqa söhbətlər.\nCümləyə toxun, sonra onun cavabını seç.',
-        rows: [{ en: 'Thanks!', az: "You're welcome.", from: 'B' }, { en: "What's your name?", az: "I'm [ad]", from: 'G' }, { en: 'Hello!', az: 'Hi!', from: 'other' }],
+        rows: [{ en: 'Thanks!', az: "You're welcome.", from: 'B' }, { en: "What's your name?", az: "I'm [ad]", from: 'other', voice: 'strangerF' }, { en: 'Hello!', az: 'Hi!', from: 'G' }],
         extra: ['Please.'],
         variants: [other('Bir cümlənin cavabı yerində deyil.', ex("Thanks! — You're welcome.; What's your name? — I'm [ad]; Hello! — Hi!", 'Təşəkkürə, ad sualına və salama fərqli cavab verilir.', 'Thanks! → You’re welcome; What’s your name? → I’m [ad]', "Thanks! — You're welcome."))],
       },

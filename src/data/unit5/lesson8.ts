@@ -117,12 +117,12 @@ export const lesson8: DesignLesson = {
       notes: ['Bu cümlələrin hamısını əvvəlki dərslərdə öyrəndin. İndi özün danışırsan.'],
     },
     {
-      type: 'choice', id: 'u5d8_c03', heard: { who: 'F' }, number: 3, title: 'Dinlə və anla', why: '“I have your umbrella.” — çətirin məndədir; “It\'s red.” — qırmızıdır.', hint: 'İki şeyə qulaq as: çətir haqqında nə deyir və hansı rəng.',
-      prompt: '{F} kafeyə gəlir. {F} sənə deyir.\n{F} nə deyir?', audio: "Hi! I have your umbrella. It's red!",
-      options: ['Çətirin məndədir. Qırmızıdır.', 'Çətirin haradadır? Qırmızıdır.', 'Çətirin məndədir. Qaradır.'], answer: 'Çətirin məndədir. Qırmızıdır.',
+      type: 'choice', id: 'u5d8_c03', heard: { who: 'F' }, number: 3, title: 'Dinlə və anla', why: '“I have your umbrella.” — çətirin məndədir; “It\'s blue.” — mavidir.', hint: 'İki şeyə qulaq as: çətir haqqında nə deyir və hansı rəng.',
+      prompt: '{F} kafeyə gəlir. {F} sənə deyir.\n{F} nə deyir?', audio: "Hi! I have your umbrella. It's blue!",
+      options: ['Çətirin məndədir. Mavidir.', 'Çətirin haradadır? Mavidir.', 'Çətirin məndədir. Qaradır.'], answer: 'Çətirin məndədir. Mavidir.',
       variants: [
-        pick('Çətirin haradadır? Qırmızıdır.', 'Səsdə where yoxdur — I have your umbrella var.', ex('Çətirin məndədir. Qırmızıdır.', 'I have your umbrella — çətirin məndədir.', "I have your umbrella. — məndədir; Where's your umbrella? — haradadır?", "Hi! I have your umbrella!"), 'hearing'),
-        pick('Çətirin məndədir. Qaradır.', 'Səsdə black yox, red var.', ex('Çətirin məndədir. Qırmızıdır.', 'red — qırmızı, black — qara.', "It's red. — qırmızıdır; It's black. — qaradır.", "I have your umbrella. It's red!"), 'hearing'),
+        pick('Çətirin haradadır? Mavidir.', 'Səsdə where yoxdur — I have your umbrella var.', ex('Çətirin məndədir. Mavidir.', 'I have your umbrella — çətirin məndədir.', "I have your umbrella. — məndədir; Where's your umbrella? — haradadır?", "Hi! I have your umbrella!"), 'hearing'),
+        pick('Çətirin məndədir. Qaradır.', 'Səsdə black yox, blue var.', ex('Çətirin məndədir. Mavidir.', 'blue — mavi, black — qara.', "It's blue. — mavidir; It's black. — qaradır.", "I have your umbrella. It's blue!"), 'hearing'),
       ],
       review: {
         heard: { who: 'G' }, title: 'Dinlə və anla', why: '“Is this your bag?” — çanta sənindir?; “It\'s white.” — ağdır.', hint: 'İki şeyə qulaq as: nəyi soruşur və hansı rəng deyir.',
@@ -136,7 +136,7 @@ export const lesson8: DesignLesson = {
     },
     {
       type: 'voice', id: 'u5d8_c04', speaker: 'F', number: 4, title: 'Səslə cavab', why: 'Çətirin sənindir — Yes, it is! Thanks!', hint: 'Sual Is this ilə başlayır — qısa cavabda da it is olur. Sonra təşəkkür et.',
-      prompt: '{F} çətirin sənin olduğundan əmin olmaq istəyir. Qırmızı çətir sənindir.\n{F:dat} cavab ver və təşəkkür et.', audio: 'Is this your umbrella?', reply: 'Here you go!',
+      prompt: '{F} çətirin sənin olduğundan əmin olmaq istəyir. Mavi çətir sənindir.\n{F:dat} cavab ver və təşəkkür et.', audio: 'Is this your umbrella?', reply: 'Here you go!',
       rule: said(YES_IT_IS, 'Yes, it is! Thanks!', 'Yes, it is. Thank you!'),
       variants: [...yesMistakes('Çətir', "Is this your umbrella? — Yes, it is! Thanks!"), other('Yes, it is! Thanks!', ex('Yes, it is! Thanks!', 'Is this your…? sualına Yes, it is. ilə cavab verirsən.', 'Yes, it is! — bəli, mənimdir.', "Is this your umbrella? — Yes, it is! Thanks!"))],
       review: {
@@ -156,13 +156,13 @@ export const lesson8: DesignLesson = {
         pick('ağ fincan', 'Cümlədə white yox, red var.', ex('qırmızı fincan', 'red — qırmızı, white — ağ.', 'My cup is red. — qırmızı fincan.', 'My cup is red.'), 'meaning'),
       ],
       review: {
-        speaker: 'B', title: 'Səhnədə tap', why: 'My cup is white. — ağ fincan.', hint: 'Cümlədə iki şey var: əşya (fincan/çanta) və rəng.',
-        prompt: 'İdman zalında itmiş əşyalar rəfi var. {B} deyir: “My cup is white.”\nOnun fincanı hansıdır? Rəfdə toxun.',
-        options: ['qara fincan', 'ağ fincan', 'qırmızı çanta'], answer: 'ağ fincan',
-        drawn: shelf(['qara fincan', 'ağ fincan', 'qırmızı çanta'], ['black', 'white', 'red']),
+        speaker: 'B', title: 'Səhnədə tap', why: 'My cup is red. — qırmızı fincan.', hint: 'Cümlədə iki şey var: əşya (fincan/çanta) və rəng.',
+        prompt: 'İdman zalında itmiş əşyalar rəfi var. {B} deyir: “My cup is red.”\nOnun fincanı hansıdır? Rəfdə toxun.',
+        options: ['qara fincan', 'qırmızı fincan', 'ağ çanta'], answer: 'qırmızı fincan',
+        drawn: shelf(['qara fincan', 'qırmızı fincan', 'ağ çanta'], ['black', 'red', 'white']),
         variants: [
-          pick('qırmızı çanta', 'Cümlədə bag yox, cup var; rəng də red yox, white.', ex('ağ fincan', 'My cup — fincanım; white — ağ.', 'My cup is white. — ağ fincan; My bag is red. — qırmızı çanta.', 'My cup is white.'), 'meaning'),
-          pick('qara fincan', 'Cümlədə black yox, white var.', ex('ağ fincan', 'white — ağ, black — qara.', 'My cup is white. — ağ fincan.', 'My cup is white.'), 'meaning'),
+          pick('ağ çanta', 'Cümlədə bag yox, cup var; rəng də white yox, red.', ex('qırmızı fincan', 'My cup — fincanım; red — qırmızı.', 'My cup is red. — qırmızı fincan; My bag is white. — ağ çanta.', 'My cup is red.'), 'meaning'),
+          pick('qara fincan', 'Cümlədə black yox, red var.', ex('qırmızı fincan', 'red — qırmızı, black — qara.', 'My cup is red. — qırmızı fincan.', 'My cup is red.'), 'meaning'),
         ],
       },
     },
@@ -202,21 +202,21 @@ export const lesson8: DesignLesson = {
       rule: said(canIHave('pen'), 'Can I have a pen, please?'),
       variants: [...askMistakes('Can I have a pen, please?', 'Can I have a pen, please? — Sure. Here you go.'), other('Can I have a pen, please?', ex('Can I have a pen, please?', 'Nəzakətli xahiş Can I have…? ilə olur.', 'Can I have a pen, please? — bir qələm olar?', 'Can I have a pen, please? — Sure. Here you go.'))],
       review: {
-        speaker: 'B',
+        speaker: 'F',
         title: 'Nəzakətlə istə', why: 'Nəzakətlə istədin: Can I have a charger, please?', hint: 'Xahiş Can I have ilə başlayır; sonda please.',
-        prompt: 'Telefonunun enerjisi bitir. {B:gen} şarj cihazı var.\n{B:abl} nəzakətlə şarj cihazı istə.', audio: 'Hello!', reply: 'Sure. Here you go.',
+        prompt: 'Telefonunun enerjisi bitir. {F:gen} şarj cihazı var.\n{F:abl} nəzakətlə şarj cihazı istə.', audio: 'Hi!', reply: 'Sure. Here you go.',
         rule: said(canIHave('charger'), 'Can I have a charger, please?', 'Can I have your charger, please?'),
         variants: [...askMistakes('Can I have a charger, please?', 'Can I have a charger, please? — Sure. Here you go.'), other('Can I have a charger, please?', ex('Can I have a charger, please?', 'Nəzakətli xahiş Can I have…? ilə olur.', 'Can I have a charger, please? — şarj cihazı olar?', 'Can I have a charger, please? — Sure. Here you go.'))],
       },
     },
     {
-      type: 'choice', id: 'u5d8_c09', number: 9, title: 'Söhbəti tamamla', why: '{F:gen} şarj cihazı yoxdur: Sorry, I don\'t have a charger.', hint: '{F:gen} şarj cihazı var, yoxsa yox?',
-      prompt: '{G} {F:abl} şarj cihazı istəyir. {F:gen} şarj cihazı yoxdur.\nHansı cavab uyğundur?',
+      type: 'choice', id: 'u5d8_c09', number: 9, title: 'Söhbəti tamamla', why: '{B:gen} şarj cihazı yoxdur: Sorry, I don\'t have a charger.', hint: '{B:gen} şarj cihazı var, yoxsa yox?',
+      prompt: '{G} {B:abl} şarj cihazı istəyir. {B:gen} şarj cihazı yoxdur.\nHansı cavab uyğundur?',
       dialog: [{ from: 'G', text: 'Can I have a charger, please?' }],
-      gap: { speaker: 'F', before: '', after: '' },
+      gap: { speaker: 'B', before: '', after: '' },
       options: ['Sure. Here you go.', "Sorry, I don't have a charger.", "No, it isn't."], answer: "Sorry, I don't have a charger.",
       variants: [
-        pick('Sure. Here you go.', '{F:gen} şarj cihazı yoxdur — verə bilməz.', ex("Sorry, I don't have a charger.", 'Əşya yoxdursa: Sorry, I don’t have…', "Sorry, I don't have a charger. — yoxdur; Sure. Here you go. — var, verirsən.", "Can I have a charger, please? — Sorry, I don't have a charger."), 'situation'),
+        pick('Sure. Here you go.', '{B:gen} şarj cihazı yoxdur — verə bilməz.', ex("Sorry, I don't have a charger.", 'Əşya yoxdursa: Sorry, I don’t have…', "Sorry, I don't have a charger. — yoxdur; Sure. Here you go. — var, verirsən.", "Can I have a charger, please? — Sorry, I don't have a charger."), 'situation'),
         pick("No, it isn't.", 'No, it isn’t. — Is this…? sualının cavabıdır.', ex("Sorry, I don't have a charger.", 'Xahişə “yoxdur” deyəndə: Sorry, I don’t have…', "Can I have…? — Sorry, I don't have…; Is this…? — No, it isn't.", "Can I have a charger, please? — Sorry, I don't have a charger."), 'reply'),
       ],
       review: {
@@ -233,7 +233,7 @@ export const lesson8: DesignLesson = {
     },
     {
       type: 'write', id: 'u5d8_c10', number: 10, title: 'Mesaj yaz', why: 'Çanta sənin deyil, səninki qaradır: No, it isn’t. My bag is black.', hint: 'Əvvəl “sənin deyil” — No, it isn’t. Sonra səninkinin rəngi.',
-      prompt: '{B} idman zalından ağ çantanın şəklini göndərir. Sənin çantan qaradır.\nCavab yaz: bu sənin deyil, səninki qaradır.', placeholder: 'Mesajını yaz',
+      prompt: '{B} işdən ağ çantanın şəklini göndərir. Sənin çantan qaradır.\nCavab yaz: bu sənin deyil, səninki qaradır.', placeholder: 'Mesajını yaz',
       chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: 'Is this your bag?' }], reply: 'Oh, OK!' },
       rule: said(notMine('bag', 'black'), "No, it isn't. My bag is black.", "No, it isn't. It's black."),
       variants: [...notMineMistakes('bag', 'black', "No, it isn't. My bag is black.", "Is this your bag? — No, it isn't. My bag is black."), other("No, it isn't. My bag is black.", ex("No, it isn't. My bag is black.", 'Əvvəl No, it isn’t., sonra səninkinin rəngi.', "No, it isn't. — mənim deyil; My bag is black. — çantam qaradır.", "Is this your bag? — No, it isn't. My bag is black."))],

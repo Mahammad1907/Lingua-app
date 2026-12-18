@@ -210,16 +210,16 @@ export const lesson1_2: DesignLesson = {
     },
     {
       type: 'match', mode: 'reply', id: 'u4d1_c10', number: 10, title: 'Cavab cütü', why: 'Hər cümləyə uyğun cavabı tapdın.', hint: 'Əvvəl kim, ad və tanışlıq sualını ayır.',
-      prompt: '{F:gen} qapısında hamı bir-birini tanıyır.\nCümləyə toxun, sonra ona uyğun cavabı seç.',
+      prompt: '{F:gen} qapısında yeni qonaqlar gəlir, hamı tanış olur.\nCümləyə toxun, sonra ona uyğun cavabı seç.',
       rows: [{ en: "Who's this?", az: 'This is my friend.', from: 'other' }, { en: "What's your name?", az: "I'm Tom.", from: 'G' }, { en: 'Nice to meet you.', az: 'You too.', from: 'B' }],
       extra: ['Goodbye.'],
       variants: [other('Bir cavab yerində deyil.', ex("Who's this? — This is my friend.; What's your name? — I'm Tom.; Nice to meet you. — You too.", 'Kim olduğunu soruşana təqdim cavabı, adı soruşana I’m və ad, tanışlığa You too.', "Who's this? — This is my friend. ; What's your name? — I'm Tom.", "Who's this? — This is my friend."))],
       review: {
         title: 'Cavab cütü', why: 'Hər cümləyə uyğun cavabı tapdın.', hint: 'Əvvəl “Bu kimdir?” sualını tap.',
         prompt: 'Ofisə yeni yoldaş gəlib, hamı tanış olur.\nCümləyə toxun, sonra ona uyğun cavabı seç.',
-        rows: [{ en: "Who's this?", az: 'This is Anna.', from: 'other' }, { en: 'Hello!', az: 'Hi!', from: 'G' }, { en: 'Thank you!', az: "You're welcome.", from: 'B' }],
+        rows: [{ en: "Who's this?", az: 'This is Max.', from: 'other' }, { en: 'Hello!', az: 'Hi!', from: 'G' }, { en: 'Thank you!', az: "You're welcome.", from: 'B' }],
         extra: ['Sorry!'],
-        variants: [other('Bir cavab yerində deyil.', ex("Who's this? — This is Anna.; Hello! — Hi!; Thank you! — You're welcome.", 'Kim olduğunu soruşana təqdim cavabı, salama salam, təşəkkürə You’re welcome.', "Who's this? — This is Anna. ; Hello! — Hi!", "Who's this? — This is my friend."))],
+        variants: [other('Bir cavab yerində deyil.', ex("Who's this? — This is Max.; Hello! — Hi!; Thank you! — You're welcome.", 'Kim olduğunu soruşana təqdim cavabı, salama salam, təşəkkürə You’re welcome.', "Who's this? — This is Max. ; Hello! — Hi!", "Who's this? — This is my friend."))],
       },
     },
     {

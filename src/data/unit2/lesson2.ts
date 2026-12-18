@@ -9,7 +9,8 @@ const askPhone = goal(['askPhone'], ["What's your phone number?"]);
 const yes = goal(['confirmYes'], ["Yes, that's right."]);
 /** “Is that right?”, optionally after the number read back (digits or words). */
 const CHECK = String.raw`^(?:(?:[\d\s,.-]|zero|o(?:h)|one|two|three|four|five|six|seven|eight|nine)+[.?]?\s*)?is (?:that|it) (?:right|correct)\s*\??$`;
-const check = own(CHECK, '050 321 45 67? Is that right?');
+const check = own(CHECK, '055 637 20 41? Is that right?');
+const checkGym = own(CHECK, '055 742 18 90? Is that right?');
 const MY = "It's zero five zero, three two one, four five, six seven.";
 
 export const lesson2: DesignLesson = {
@@ -50,13 +51,13 @@ export const lesson2: DesignLesson = {
     {
       type: 'write', id: 'u2d2_c04', number: 4, title: 'Sualı qur', why: 'Sual düzgün sıradadır: phone number.', hint: 'Azərbaycancada “telefon nömrəsi” necə sıralanır? İngiliscə də elədir.',
       prompt: 'Kursun yeni üzvünə mesaj yazırsan.\nSözlərdən nömrəsini soruşan sual qur.', placeholder: 'Sözlərə toxun',
-      chat: { partner: 'Yeni kurs yoldaşı', from: 'G', lines: [{ from: 'G', text: 'Hi! Nice to meet you!' }] },
+      chat: { partner: 'Yeni kurs yoldaşı', from: 'other', voice: 'strangerF', lines: [{ from: 'other', voice: 'strangerF', text: 'Hi! Nice to meet you!' }] },
       tiles: ["What's", 'number', 'your', 'phone', 'name', 'my', '?'], rule: exact("What's your phone number?"),
       variants: [other("Sıra: What's your phone number?", ex("What's your phone number?", 'Əvvəl “phone”, sonra “number” gəlir.', "What's your phone number? — nömrə; What's your name? — ad.", "Hi! What's your phone number?"))],
       review: {
         title: 'Sualı qur', why: 'Sual düzgün sıradadır: phone number.', hint: 'Azərbaycancada “telefon nömrəsi” necə sıralanır? İngiliscə də elədir.',
         prompt: 'Yeni iş yoldaşına mesaj yazırsan.\nSözlərdən nömrəsini soruşan sual qur.', placeholder: 'Sözlərə toxun',
-        chat: { partner: 'Yeni iş yoldaşı', from: 'B', lines: [{ from: 'B', text: 'Hello! How are you?' }] },
+        chat: { partner: 'Yeni iş yoldaşı', from: 'other', voice: 'strangerM', lines: [{ from: 'other', voice: 'strangerM', text: 'Hello! How are you?' }] },
         tiles: ['phone', "What's", 'your', 'number', 'is', 'name', '?'], rule: exact("What's your phone number?"),
         variants: [other("Sıra: What's your phone number?", ex("What's your phone number?", 'Əvvəl “phone”, sonra “number” gəlir.', "What's your phone number? — nömrə; What's your name? — ad.", "Excuse me, what's your phone number?"))],
       },
@@ -156,13 +157,13 @@ export const lesson2Part2: DesignLesson = {
     {
       type: 'match', id: 'u2d2_c10', number: 10, title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.',
       prompt: 'Kursda nömrə mübadiləsi.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: 'Is that right?', az: 'Düzdür?', from: 'G' }, { en: "What's your phone number?", az: 'Telefon nömrən nədir?', from: 'B' }, { en: "Thanks! — You're welcome.", az: 'Sağ ol! — Dəyməz.', from: 'other' }],
+      rows: [{ en: 'Is that right?', az: 'Düzdür?', from: 'other', voice: 'strangerF' }, { en: "What's your phone number?", az: 'Telefon nömrən nədir?', from: 'other', voice: 'strangerM' }, { en: "Thanks! — You're welcome.", az: 'Sağ ol! — Dəyməz.', from: 'other' }],
       extra: ['Telefonun haradadır?'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex("Is that right? — Düzdür?; What's your phone number? — Telefon nömrən nədir?; Thanks! — You're welcome. — Sağ ol! — Dəyməz.", 'Yoxlama, sual və təşəkkür fərqli işlərdir.', "Is that right? — yoxlayırsan; What's your phone number? — soruşursan.", 'Oh five five… Is that right?'))],
       review: {
         title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.',
         prompt: 'Ofisdə nömrə mübadiləsi.\nHər cümləyə mənasını qoş.',
-        rows: [{ en: "It's oh five oh…", az: 'Nömrəm 050…-dir.', from: 'B' }, { en: "Yes, that's right.", az: 'Bəli, düzdür.', from: 'G' }, { en: 'Say that again, please.', az: 'Bunu bir daha deyin, zəhmət olmasa.', from: 'other' }],
+        rows: [{ en: "It's oh five oh…", az: 'Nömrəm 050…-dir.', from: 'other', voice: 'strangerM' }, { en: "Yes, that's right.", az: 'Bəli, düzdür.', from: 'other', voice: 'strangerF' }, { en: 'Say that again, please.', az: 'Bunu bir daha deyin, zəhmət olmasa.', from: 'other' }],
         extra: ['Telefon nömrən nədir?'],
         variants: [other('Bir cümlənin mənası yerində deyil.', ex("It's oh five oh… — Nömrəm 050…-dır.; Yes, that's right. — Bəli, düzdür.; Say that again, please. — Bunu bir daha deyin, zəhmət olmasa.", 'Nömrə, təsdiq və xahiş fərqli işlərdir.', "Is that right? — sual; Yes, that's right. — cavab.", "Yes, that's right."))],
       },
@@ -176,12 +177,12 @@ export const lesson2Part2: DesignLesson = {
     {
       type: 'write', id: 'u2d2_c12', number: 12, title: 'Cavab yaz', why: 'Nömrənin düz olduğunu təsdiqlədin.', hint: 'Nömrə düzdür — onun sualına razılıqla cavab ver.',
       prompt: 'Kurs yoldaşın nömrəni yazıb yoxlayır. Nömrə düzdür.\nTəsdiqlə.', placeholder: 'Cavabını yaz',
-      chat: { partner: 'Kurs yoldaşı', from: 'G', lines: [{ from: 'G', text: '050 321 45 67? Is that right?' }] }, rule: yes,
+      chat: { partner: 'Kurs yoldaşı', from: 'other', voice: 'strangerF', lines: [{ from: 'other', voice: 'strangerF', text: '050 321 45 67? Is that right?' }] }, rule: yes,
       variants: [{ match: { words: ['yes', 'yeah', 'yep', 'yes yes'] }, short: "Tam cavab ver: Yes, that's right.", explain: ex("Yes, that's right.", 'Təkcə “yes” azdır. Nömrənin düz olduğunu tam ifadə ilə təsdiqlə.', "Is that right? — Yes, that's right.", "Yes, that's right.") }, other("Yes, that's right.", ex("Yes, that's right.", 'Nömrə düzdür, ona görə razılıq bildirirsən.', "Is that right? — Yes, that's right.", "Oh five five… Is that right? — Yes, that's right."))],
       review: {
         title: 'Cavab yaz', why: 'Nömrənin düz olduğunu təsdiqlədin.', hint: 'Nömrə düzdür — onun sualına razılıqla cavab ver.',
         prompt: 'İdman zalının qəbulu nömrəni mesajla yoxlayır. Nömrə düzdür.\nTəsdiqlə.', placeholder: 'Cavabını yaz',
-        chat: { partner: 'İdman zalının qəbulu', from: 'B', lines: [{ from: 'B', text: '055 219 03 88? Is that right?' }] }, rule: yes,
+        chat: { partner: 'İdman zalının qəbulu', from: 'other', voice: 'strangerM', lines: [{ from: 'other', voice: 'strangerM', text: '050 321 45 67? Is that right?' }] }, rule: yes,
         variants: [{ match: { words: ['yes', 'yeah', 'yep', 'yes yes'] }, short: "Tam cavab ver: Yes, that's right.", explain: ex("Yes, that's right.", 'Təkcə “yes” azdır. Nömrənin düz olduğunu tam ifadə ilə təsdiqlə.', "Is that right? — Yes, that's right.", "Yes, that's right.") }, other("Yes, that's right.", ex("Yes, that's right.", 'Nömrə düzdür, ona görə razılıq bildirirsən.', "Is that right? — Yes, that's right.", "Yes, that's right."))],
       },
     },
@@ -200,7 +201,7 @@ export const lesson2Part2: DesignLesson = {
     {
       type: 'two', id: 'u2d2_c13', number: 13, title: 'İki mesaj yaz', why: 'Nömrəni soruşdun və yazdığını yoxladın.', hint: 'Birinci mesajda sual ver, ikincidə yazdığını yoxla.',
       prompt: 'Kursun yeni üzvünə yazırsan.\nİki mesaj yaz:\n1. Nömrəsini soruş.\n2. Düz yazdığını soruş.',
-      thread: { partner: 'Kurs yoldaşı', from: 'B', lines: [{ from: 'B', text: 'Hi! 👋' }], pills: ['Bu gün · 18:40', '18:41'], replies: ['050 321 45 67', '👍'] },
+      thread: { partner: 'Kurs yoldaşı', from: 'other', voice: 'strangerM', lines: [{ from: 'other', voice: 'strangerM', text: 'Hi! 👋' }], pills: ['Bu gün · 18:40', '18:41'], replies: ['055 637 20 41', '👍'] },
       fields: [
         { id: 'u2d2_c13a', label: 'Birinci mesaj', placeholder: 'Nömrəsini soruş', rule: askPhone, purpose: 'nömrəsini soruşmaq', empty: 'Birinci mesajı da yaz.' },
         { id: 'u2d2_c13b', label: 'İkinci mesaj', placeholder: 'Düz olduğunu soruş', rule: check, purpose: 'düz olduğunu soruşmaq', empty: 'İkinci mesajı da yaz.' },
@@ -212,10 +213,10 @@ export const lesson2Part2: DesignLesson = {
       review: {
         title: 'İki mesaj yaz', why: 'Nömrəni soruşdun və yazdığını yoxladın.', hint: 'Birinci mesajda sual ver, ikincidə yazdığını yoxla.',
         prompt: 'İdman zalının yeni üzvünə yazırsan.\nİki mesaj yaz:\n1. Nömrəsini soruş.\n2. Düz yazdığını soruş.',
-        thread: { partner: 'Zalın yeni üzvü', from: 'G', lines: [{ from: 'G', text: 'Hi! 👋' }], pills: ['Bu gün · 19:05', '19:06'], replies: ['055 742 18 90', '👍'] },
+        thread: { partner: 'Zalın yeni üzvü', from: 'other', voice: 'strangerF', lines: [{ from: 'other', voice: 'strangerF', text: 'Hi! 👋' }], pills: ['Bu gün · 19:05', '19:06'], replies: ['055 742 18 90', '👍'] },
         fields: [
           { id: 'u2d2_c13a', label: 'Birinci mesaj', placeholder: 'Nömrəsini soruş', rule: askPhone, purpose: 'nömrəsini soruşmaq', empty: 'Birinci mesajı da yaz.' },
-          { id: 'u2d2_c13b', label: 'İkinci mesaj', placeholder: 'Düz olduğunu soruş', rule: check, purpose: 'düz olduğunu soruşmaq', empty: 'İkinci mesajı da yaz.' },
+          { id: 'u2d2_c13b', label: 'İkinci mesaj', placeholder: 'Düz olduğunu soruş', rule: checkGym, purpose: 'düz olduğunu soruşmaq', empty: 'İkinci mesajı da yaz.' },
         ],
         variants: [
           { field: 'u2d2_c13a', match: { other: true }, explain: ex("What's your phone number?", 'Bu mesajda onun nömrəsini soruşmalısan.', "What's your phone number? — nömrə; What's your name? — ad.", "Excuse me, what's your phone number?") },
@@ -227,19 +228,19 @@ export const lesson2Part2: DesignLesson = {
       // “Söhbəti tamamla” (20 Nov 2026): turns are ready, one word is missing. Each section keeps both kinds.
       type: 'choice', id: 'u2d2_c14', number: 14, title: 'Söhbəti tamamla', why: 'Nömrə yoxlandı və təsdiq olundu.', hint: 'Oğlan “Is that right?” soruşdu — qız nömrənin düz olduğunu deyir.',
       prompt: 'Kursda nömrə mübadiləsi. Əskik sözü seç.',
-      dialog: [{ from: 'B', text: "What's your phone number?" }, { from: 'G', text: "It's zero five one, four four two, three eight, nine six." }, { from: 'B', text: 'Zero five one, four four two, three eight, nine six. Is that right?' }],
-      gap: { speaker: 'G', before: "Yes, that's", after: '.' }, options: ['right', 'fine', 'name'], answer: 'right',
+      dialog: [{ from: 'other', voice: 'strangerM', text: "What's your phone number?" }, { from: 'other', voice: 'strangerF', text: "It's zero five one, four four two, three eight, nine six." }, { from: 'other', voice: 'strangerM', text: 'Zero five one, four four two, three eight, nine six. Is that right?' }],
+      gap: { voice: 'strangerF', before: "Yes, that's", after: '.' }, options: ['right', 'fine', 'name'], answer: 'right',
       variants: [
         pick('fine', '“Is that right?” sualına “right” ilə cavab verilir.', ex('right', 'Oğlan nömrənin düz olub-olmadığını soruşdu.', "Yes, that's right. — düzdür; I'm fine. — yaxşıyam.", "Yes, that's right.")),
         pick('name', 'Burada ad yox, nömrənin düzlüyü soruşulur.', ex('right', 'Sual nömrə haqqındadır, ad haqqında deyil.', "Yes, that's right. — düzdür; My name is [ad] — ad.", "Yes, that's right.")),
       ],
       review: {
-        title: 'Söhbəti tamamla', why: 'Yavaş danışmağı xahiş etdin.', hint: 'Nömrə çox sürətli deyildi — nə xahiş edirsən?',
+        title: 'Söhbəti tamamla', why: 'Yavaş danışmağı xahiş etdin.', hint: 'Nömrə çox sürətli idi — nə xahiş edirsən?',
         prompt: 'Ofisdə nömrə mübadiləsi. Əskik sözü seç.',
-        dialog: [{ from: 'G', text: "What's your phone number?" }, { from: 'B', text: "It's oh seven oh, two two one, eight eight, three oh." }],
-        gap: { speaker: 'G', before: 'Sorry? More', after: ', please.' }, options: ['slowly', 'again', 'right'], answer: 'slowly',
+        dialog: [{ from: 'other', voice: 'strangerF', text: "What's your phone number?" }, { from: 'other', voice: 'strangerM', text: "It's oh seven oh, two two one, eight eight, three oh." }],
+        gap: { voice: 'strangerF', before: 'Sorry? More', after: ', please.' }, options: ['slowly', 'again', 'right'], answer: 'slowly',
         variants: [
-          pick('again', '“again” “Say that again” içində gəlir; burada problem sürətdədir.', ex('slowly', 'Nömrə çox sürətli deyildi, ona görə “More slowly”.', 'More slowly, please. — yavaş; Say that again, please. — bir də.', 'Sorry? More slowly, please.')),
+          pick('again', '“again” “Say that again” içində gəlir; burada problem sürətdədir.', ex('slowly', 'Nömrə çox sürətli idi, ona görə “More slowly”.', 'More slowly, please. — yavaş; Say that again, please. — bir də.', 'Sorry? More slowly, please.')),
           pick('right', '“right” düzlüyü yoxlayır, yavaşlığı yox.', ex('slowly', 'Sürətli danışana “More slowly” deyirsən.', 'More slowly, please. — yavaş; Is that right? — düzdür?', 'Sorry? More slowly, please.')),
         ],
       },

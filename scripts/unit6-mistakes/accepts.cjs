@@ -23,6 +23,8 @@ module.exports = [
   ['u6x_c11', "A salad, please. I'm hungry."], ['u6x_c11', "Yes! Can I have a salad, please? I'm hungry."],
   ['u6x_c13', "No, thank you. I'm full."], ['u6x_c13', "It's delicious! No, thanks. I'm full."], ['u6x_c13', "I'm full, thanks."],
   ['u6x_c14', 'My favourite food is cake! My favourite drink is tea!'], ['u6x_c14', 'My favorite food is dolma. My favorite drink is water.'], ['u6x_c14', 'My favorite food is pizza. My favorite drink is juice. And you?'],
+  // 18 Dec 2026 (MENTIQ_AUDITI R21): free choice — the other offered thing is right too.
+  ['u6d3_c11', 'Bananas, please.'], ['u6d4_c10', "Juice, please. I'm thirsty."], ['u6d8_c04', 'Coffee, please.'], ['u6x_c02', 'Tea, please.'],
   // 11 Dec review (9b): more right answers.
   ['u6d2_c09', 'Yes, thanks. I like sugar.'], ['u6d2_c09', 'Sure. I like sugar.'], ['u6d4_c07', "Yes, thanks. I'm hungry."], ['u6d4_c07', "Thanks! I'm hungry."],
   ['u6d4_c10', "Water, thanks. I'm thirsty."], ['u6d4_c10', "Can I have water, please? I'm thirsty."], ['u6d5_c12', 'Yes, please. A salad.'], ['u6d5_c12', 'Yes, please, a salad.'],

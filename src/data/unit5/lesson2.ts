@@ -74,7 +74,7 @@ export const lesson2: DesignLesson = {
     },
     {
       type: 'choice', id: 'u5d2_c03', heard: { who: 'F' }, number: 3, title: 'Dinlə və anla', why: 'What’s that? — uzaqdakı əşyanın nə olduğunu soruşur.', hint: 'Sualın sonundakı sözə qulaq as: this, yoxsa başqa söz?',
-      prompt: '{F} kafedə masaları yığışdırır və bir əşyanı göstərib soruşur.\nO nə soruşur?', audio: "What's that?",
+      prompt: '{F} kafedə qalan əşyalara baxır və birini göstərib soruşur.\nO nə soruşur?', audio: "What's that?",
       options: ['O nədir?', 'Bu nədir?', 'Bu kimdir?'], answer: 'O nədir?',
       variants: [
         pick('Bu nədir?', 'Səsdə this yoxdur.', ex('O nədir?', 'Bu nədir? — What’s this?; səsdə that var — uzaqdakı əşya.', "What's this? — bu; What's that? — o.", "What's that?"), 'hearing'),
@@ -189,21 +189,21 @@ export const lesson2: DesignLesson = {
       variants: [other('Bir cavab yerində deyil.', ex("What's that? — It's a wallet.; Is this your notebook? — No, it's {NE:B}'s.; Who's this? — This is my friend.", 'Əşyanı soruşana It’s a wallet; “sənindir?” sualına No və kimin olduğu; adamı soruşana This is my friend.', "Is this your notebook? — No, it's {NE:B}'s.", "Is this your notebook? — No, it's {NE:B}'s."))],
       review: {
         title: 'Cavab cütü', why: 'Hər suala uyğun cavabı tapdın.', hint: 'Əvvəl “Bu sənindir?” sualını tap.',
-        prompt: 'Axşam dostlar kafedə yenə görüşür və masadakı əşyalardan danışır.\nCümləyə toxun, sonra ona uyğun cavabı seç.',
-        rows: [{ en: "What's that?", az: "It's a laptop.", from: 'G' }, { en: 'Is this your cup?', az: "No, it's {NE:F}'s.", from: 'B' }, { en: "What's your name?", az: "I'm Tom.", from: 'other' }],
+        prompt: 'Axşam dostlar kafedə yenə görüşür. Masadakı əşyalardan danışırlar, bir qonaq da yanlarına gəlib.\nCümləyə toxun, sonra ona uyğun cavabı seç.',
+        rows: [{ en: "What's that?", az: "It's a laptop.", from: 'G' }, { en: 'Is this your cup?', az: "No, it's {NE:F}'s.", from: 'B' }, { en: "Who's this?", az: 'This is my friend.', from: 'other', voice: 'strangerF' }],
         extra: ['You too.'],
-        variants: [other('Bir cavab yerində deyil.', ex("What's that? — It's a laptop.; Is this your cup? — No, it's {NE:F}'s.; What's your name? — I'm Tom.", 'Əşyanı soruşana It’s a laptop; “sənindir?” sualına No və kimin olduğu; adı soruşana I’m Tom.', "Is this your cup? — No, it's {NE:F}'s.", "Is this your cup? — No, it's {NE:F}'s."))],
+        variants: [other('Bir cavab yerində deyil.', ex("What's that? — It's a laptop.; Is this your cup? — No, it's {NE:F}'s.; Who's this? — This is my friend.", 'Əşyanı soruşana It’s a laptop; “sənindir?” sualına No və kimin olduğu; adamı soruşana This is my friend.', "Is this your cup? — No, it's {NE:F}'s.", "Is this your cup? — No, it's {NE:F}'s."))],
       },
     },
     {
       type: 'write', id: 'u5d2_c12', number: 12, title: 'Mesaj yaz', why: 'Noutbukun onun olub-olmadığını soruşdun: Is this your laptop?', hint: 'Sualda is əvvəldə gəlir; “sənin” — your.',
-      prompt: 'Axşamdır. {B} sənə yazır. Kafedə qalan noutbuk indi səndədir — şəklini ona göndərdin.\nSoruş: bu sənin noutbukundur?', placeholder: 'Mesajını yaz',
+      prompt: 'Axşamdır. {B} sənə yazır. Kafedə qalan noutbuk indi səndədir — şəklini ona göndərdin. Onun olub-olmadığını bilmək istəyirsən.\nMesaj yaz.', placeholder: 'Mesajını yaz',
       chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: "Hi! I don't have my laptop!" }], reply: 'Yes, it is! Thank you!' },
       rule: said(askYour('B', 'laptop'), 'Is this your laptop?', 'Is it your laptop?'),
       variants: [...askYourMistakes('laptop'), other('Is this your laptop?', ex('Is this your laptop?', 'Sənindir? sualı: Is this your + əşya?', 'Is this your laptop? — sual; This is my laptop. — xəbər.', 'Is this your laptop? — Yes, it is.'))],
       review: {
         title: 'Mesaj yaz', why: 'Çətirin onun olub-olmadığını soruşdun: Is this your umbrella?', hint: 'Sualda is əvvəldə gəlir; “sənin” — your.',
-        prompt: 'Axşamdır. {F} sənə yazır. Kafedə qalan çətir indi səndədir — şəklini ona göndərdin.\nSoruş: bu sənin çətirindir?', placeholder: 'Mesajını yaz',
+        prompt: 'Axşamdır. {F} sənə yazır. Kafedə qalan çətir indi səndədir — şəklini ona göndərdin. Onun olub-olmadığını bilmək istəyirsən.\nMesaj yaz.', placeholder: 'Mesajını yaz',
         chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "Hi! I don't have my umbrella!" }], reply: 'Yes, it is! Thanks!' },
         rule: said(askYour('F', 'umbrella'), 'Is this your umbrella?', 'Is it your umbrella?'),
         variants: [...askYourMistakes('umbrella'), other('Is this your umbrella?', ex('Is this your umbrella?', 'Sənindir? sualı: Is this your + əşya?', 'Is this your umbrella? — sual; This is my umbrella. — xəbər.', 'Is this your umbrella? — Yes, it is.'))],

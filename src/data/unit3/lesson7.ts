@@ -84,13 +84,13 @@ export const lesson7: DesignLesson = {
     {
       type: 'match', mode: 'reply', id: 'u3d7_c07', number: 7, title: 'Cavab cütü', why: 'Hər suala uyğun qısa cavabı tapdın.',
       prompt: 'Dil mübadiləsi masasında suallar.\nSuala toxun, sonra onun cavabını seç.',
-      rows: [{ en: 'Do you speak Turkish?', az: 'Yes, I do.', from: 'other' }, { en: 'Are you Turkish?', az: "No, I'm not.", from: 'G' }, { en: 'Where are you from?', az: "I'm from Georgia.", from: 'B' }],
+      rows: [{ en: 'Do you speak Turkish?', az: 'Yes, I do.', from: 'other' }, { en: 'Are you Turkish?', az: "No, I'm not.", from: 'other', voice: 'strangerF' }, { en: 'Where are you from?', az: "I'm from Georgia.", from: 'other', voice: 'strangerM' }],
       extra: ['Yes, he is.'],
       variants: [other('Bir sualın cavabı yerində deyil.', ex("Do you speak Turkish? — Yes, I do.; Are you Turkish? — No, I'm not.; Where are you from? — I'm from Georgia.", '“Do you” sualına “do” ilə, “Are you” sualına “am” ilə cavab verilir.', "Do you speak Turkish? — Yes, I do.; Are you Turkish? — No, I'm not.", 'Do you speak Turkish? — Yes, I do.'))],
       review: {
         title: 'Cavab cütü', why: 'Hər suala uyğun qısa cavabı tapdın.',
         prompt: 'Hostelin mətbəxində suallar.\nSuala toxun, sonra onun cavabını seç.',
-        rows: [{ en: 'Do you speak French?', az: "No, I don't.", from: 'other' }, { en: 'Are you from Iran?', az: 'Yes, I am.', from: 'G' }, { en: 'Where do you live?', az: 'I live in Baku.', from: 'B' }],
+        rows: [{ en: 'Do you speak French?', az: "No, I don't.", from: 'other' }, { en: 'Are you from Iran?', az: 'Yes, I am.', from: 'other', voice: 'strangerF' }, { en: 'Where do you live?', az: 'I live in Baku.', from: 'other', voice: 'strangerM' }],
         extra: ['More slowly, please.'],
         variants: [other('Bir sualın cavabı yerində deyil.', ex("Do you speak French? — No, I don't.; Are you from Iran? — Yes, I am.; Where do you live? — I live in Baku.", '“Do you” sualına “do” ilə, “Are you” sualına “am” ilə cavab verilir.', "Do you speak French? — No, I don't.; Are you from Iran? — Yes, I am.", "Do you speak French? — No, I don't."))],
       },
@@ -195,7 +195,7 @@ export const lesson7_2: DesignLesson = {
     },
     {
       type: 'choice', id: 'u3d7_c11', number: 11, title: 'Sözü tamamla', why: '“Do you speak [dil]?” sualına “No, I don’t.” ilə cavab verilir.', hint: 'Sual “Are you” ilə yox, başqa sözlə başlayıb.',
-      prompt: 'Oğlan almanca bilmir.\nHansı söz çatmır?', gap: { speaker: 'B', before: 'No, I', after: '.' },
+      prompt: 'Oğlan almanca bilmir.\nHansı söz çatmır?', gap: { speaker: 'other', voice: 'strangerM', before: 'No, I', after: '.' },
       options: ['am', "don't", 'not'], answer: "don't",
       variants: [
         pick('am', '“am” ilə “Are you [millət]?” sualına cavab verilir.', ex("No, I don't.", 'Sual “Do” ilə başlayıb, cavabda da “do” işlənir.', "Do you speak German? — No, I don't.; Are you German? — No, I'm not.", "Do you speak German? — No, I don't.")),
@@ -203,7 +203,7 @@ export const lesson7_2: DesignLesson = {
       ],
       review: {
         title: 'Sözü tamamla', why: '“Do you speak [dil]?” sualına “Yes, I do.” ilə cavab verilir.', hint: 'Sual “Are you” ilə yox, başqa sözlə başlayıb.',
-        prompt: 'Hostelin mətbəxində qızdan soruşurlar: “Do you speak French?”\nQız fransızca bilir. Hansı söz çatmır?', gap: { speaker: 'G', before: 'Yes, I', after: '. I speak French.' },
+        prompt: 'Hostelin mətbəxində qızdan soruşurlar: “Do you speak French?”\nQız fransızca bilir. Hansı söz çatmır?', gap: { speaker: 'other', voice: 'strangerF', before: 'Yes, I', after: '. I speak French.' },
         options: ['am', 'speak', 'do'], answer: 'do',
         variants: [
           pick('am', '“am” ilə “Are you [millət]?” sualına cavab verilir.', ex('Yes, I do.', 'Sual “Do” ilə başlayıb, cavabda da “do” işlənir.', 'Do you speak French? — Yes, I do.; Are you French? — Yes, I am.', 'Do you speak French? — Yes, I do.')),
@@ -214,13 +214,13 @@ export const lesson7_2: DesignLesson = {
     {
       type: 'match', id: 'u3d7_c17', number: 14, title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.',
       prompt: 'Dil mübadiləsi masasında söhbət.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: 'I speak a little English.', az: 'Bir az ingiliscə danışıram.', from: 'other' }, { en: 'What language do you speak?', az: 'Hansı dildə danışırsan?', from: 'G' }, { en: 'Do you speak Russian?', az: 'Rusca danışırsan?', from: 'B' }],
+      rows: [{ en: 'I speak a little English.', az: 'Bir az ingiliscə danışıram.', from: 'other' }, { en: 'What language do you speak?', az: 'Hansı dildə danışırsan?', from: 'other', voice: 'strangerF' }, { en: 'Do you speak Russian?', az: 'Rusca danışırsan?', from: 'other', voice: 'strangerM' }],
       extra: ['Rusam.'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex('I speak a little English. — Bir az ingiliscə danışıram.; What language do you speak? — Hansı dildə danışırsan?; Do you speak Russian? — Rusca danışırsan?', 'speak — danışmaq; language — dil; a little — bir az.', "Do you speak Russian? — dil; Are you Russian? — millət.", 'What language do you speak? — I speak a little English.'))],
       review: {
         title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.',
         prompt: 'Hostelin mətbəxində söhbət.\nHər cümləyə mənasını qoş.',
-        rows: [{ en: "No, I don't.", az: 'Xeyr, danışmıram.', from: 'other' }, { en: 'Yes, a little.', az: 'Bəli, bir az.', from: 'G' }, { en: "I'm Russian.", az: 'Rusam.', from: 'B' }],
+        rows: [{ en: "No, I don't.", az: 'Xeyr, danışmıram.', from: 'other' }, { en: 'Yes, a little.', az: 'Bəli, bir az.', from: 'other', voice: 'strangerF' }, { en: "I'm Russian.", az: 'Rusam.', from: 'other', voice: 'strangerM' }],
         extra: ['Rusca danışıram.'],
         variants: [other('Bir cümlənin mənası yerində deyil.', ex("No, I don't. — Xeyr, danışmıram.; Yes, a little. — Bəli, bir az.; I'm Russian. — Rusam.", 'I’m millət deyir; dil haqqında qısa cavab do və ya a little ilə gəlir.', "No, I don't. — dil; No, I'm not. — millət.", 'Do you speak Russian? — Yes, a little.'))],
       },
@@ -243,13 +243,13 @@ export const lesson7_2: DesignLesson = {
     {
       type: 'match', mode: 'order', id: 'u3d7_c13', number: 13, title: 'Söhbəti sırala', why: 'Sual, cavab və qarşı sual, sonra dil haqqında cavab düz sıradadır.', hint: 'Əvvəl sual gəlir; cavab verən sualı geri qaytarır.',
       prompt: 'Dil mübadiləsi masası.\nBalonlara toxun, söhbəti sıraya düz.',
-      rows: [{ en: '1', az: 'Hello! Do you speak Azerbaijani?', from: 'other' }, { en: '2', az: 'Yes, I do. And you?', from: 'B' }, { en: '3', az: "A little. I'm Turkish.", from: 'other' }, { en: '4', az: 'Really? Nice to meet you!', from: 'B' }],
+      rows: [{ en: '1', az: 'Hello! Do you speak Azerbaijani?', from: 'other' }, { en: '2', az: 'Yes, I do. And you?', from: 'other', voice: 'strangerM' }, { en: '3', az: "A little. I'm Turkish.", from: 'other' }, { en: '4', az: 'Really? Nice to meet you!', from: 'other', voice: 'strangerM' }],
       extra: [],
       variants: [other('Söhbətin sırası düz deyil.', ex("Hello! Do you speak Azerbaijani? → Yes, I do. And you? → A little. I'm Turkish. → Really? Nice to meet you!", 'Sual, cavab və qarşı sual, sonra o biri haradan olduğunu deyir.', 'Do you speak Azerbaijani? — sual; And you? — qarşı sual.', 'Yes, I do. And you?'))],
       review: {
         title: 'Söhbəti sırala', why: 'Sual, “xeyr”, yeni sual və “bəli” düz sıradadır.', hint: 'Əvvəl sual gəlir; “xeyr” eşidən başqa dil soruşur.',
         prompt: 'Hostelin mətbəxi.\nBalonlara toxun, söhbəti sıraya düz.',
-        rows: [{ en: '1', az: 'Excuse me, do you speak English?', from: 'G' }, { en: '2', az: "No, I don't. Sorry!", from: 'other' }, { en: '3', az: 'Do you speak Russian?', from: 'G' }, { en: '4', az: 'Yes, I do!', from: 'other' }],
+        rows: [{ en: '1', az: 'Excuse me, do you speak English?', from: 'other', voice: 'strangerF' }, { en: '2', az: "No, I don't. Sorry!", from: 'other', voice: 'strangerM' }, { en: '3', az: 'Do you speak Russian?', from: 'other', voice: 'strangerF' }, { en: '4', az: 'Yes, I do!', from: 'other', voice: 'strangerM' }],
         extra: [],
         variants: [other('Söhbətin sırası düz deyil.', ex("Excuse me, do you speak English? → No, I don't. Sorry! → Do you speak Russian? → Yes, I do!", 'Birinci dil olmadı, qız başqa dil soruşdu.', "No, I don't. — bilmirəm; Yes, I do. — bilirəm.", 'Do you speak Russian? — Yes, I do!'))],
       },

@@ -46,7 +46,7 @@ export const lesson1b: DesignLesson = {
     {
       type: 'choice', id: 'u2d1b_c05', number: 5, title: 'Səhnədə tap', why: '“six” — altı.', hint: 'İki rəqəm eyni hərflə başlayır — sözün uzunluğuna qulaq as.', scenes: ['u2/bus-stop'],
       prompt: 'Dayanacağa üç avtobus gəlir. Oğlan sürücüdən soruşur.\nO hansı avtobusa minir?', audio: 'Excuse me, six?',
-      heard: { who: 'B', sub: 'Sürücüdən soruşur' },
+      heard: { who: 'other', voice: 'strangerM', sub: 'Sürücüdən soruşur' },
       spots: [{ option: '7 nömrəli avtobus', x: 18, y: 73 }, { option: '6 nömrəli avtobus', x: 50, y: 73 }, { option: '5 nömrəli avtobus', x: 84, y: 73 }],
       options: ['7 nömrəli avtobus', '6 nömrəli avtobus', '5 nömrəli avtobus'], answer: '6 nömrəli avtobus',
       variants: [
@@ -56,7 +56,7 @@ export const lesson1b: DesignLesson = {
       review: {
         title: 'Səhnədə tap', why: '“nine” — doqquz.', hint: 'Rəqəmin ilk səsinə qulaq as.', scenes: ['u2/bus-stop-2'],
         prompt: 'Başqa dayanacaqda qız sürücüdən soruşur.\nO hansı avtobusu gözləyir?', audio: 'Excuse me, nine?',
-        heard: { who: 'G', sub: 'Sürücüdən soruşur' },
+        heard: { who: 'other', voice: 'strangerF', sub: 'Sürücüdən soruşur' },
         spots: [{ option: '9 nömrəli avtobus', x: 22, y: 73 }, { option: '5 nömrəli avtobus', x: 51, y: 73 }, { option: '8 nömrəli avtobus', x: 84, y: 73 }],
         options: ['9 nömrəli avtobus', '5 nömrəli avtobus', '8 nömrəli avtobus'], answer: '9 nömrəli avtobus',
         variants: [
@@ -85,7 +85,7 @@ export const lesson1b: DesignLesson = {
     },
     {
       type: 'choice', id: 'u2d1b_c08', number: 8, title: 'Sözü tamamla', why: '“seven” — yeddi.', hint: 'Yeddi sözünün iki hecası var — kartı xatırla.',
-      prompt: 'Oğlan 7 nömrəli avtobusu gözləyir.\nSürücüdən soruşur. Hansı söz çatmır?', gap: { speaker: 'B', before: 'Excuse me,', after: '?' },
+      prompt: 'Oğlan 7 nömrəli avtobusu gözləyir.\nSürücüdən soruşur. Hansı söz çatmır?', gap: { voice: 'strangerM', before: 'Excuse me,', after: '?' },
       options: ['six', 'seven', 'eight'], answer: 'seven',
       variants: [
         pick('six', '“six” — altı.', ex('seven', '“six” altıdır, oğlan isə 7 nömrəni gözləyir.', 'Six? — altı; Seven? — yeddi.', 'Excuse me, seven?')),
@@ -93,7 +93,7 @@ export const lesson1b: DesignLesson = {
       ],
       review: {
         title: 'Sözü tamamla', why: '“eight” — səkkiz.', hint: 'Səkkizin yazılışında oxunmayan hərflər var — kartı xatırla.',
-        prompt: 'Qız 8 nömrəli avtobusu gözləyir.\nSürücüdən soruşur. Hansı söz çatmır?', gap: { speaker: 'G', before: 'Excuse me,', after: '?' },
+        prompt: 'Qız 8 nömrəli avtobusu gözləyir.\nSürücüdən soruşur. Hansı söz çatmır?', gap: { voice: 'strangerF', before: 'Excuse me,', after: '?' },
         options: ['nine', 'ten', 'eight'], answer: 'eight',
         variants: [
           pick('nine', '“nine” — doqquz.', ex('eight', '“nine” doqquzdur, qız isə 8 nömrəni gözləyir.', 'Eight? — səkkiz; Nine? — doqquz.', 'Excuse me, eight?')),
@@ -104,13 +104,13 @@ export const lesson1b: DesignLesson = {
     {
       type: 'match', mode: 'reply', id: 'u2d1b_c09', number: 9, title: 'Cavab cütü', why: 'Hər sıranı düz davam etdirdin.', hint: 'Hər sıranın son rəqəmindən sonra hansının gəldiyini düşün.',
       prompt: 'Avtobusu gözləyərkən sayma oyunu.\nSıraya toxun, sonra onun davamını seç.',
-      rows: [{ en: 'One, two, three…', az: 'Four, five, six!', from: 'G' }, { en: 'Six, seven…', az: 'Eight, nine, ten!', from: 'B' }, { en: 'Zero, one…', az: 'Two, three!', from: 'other' }],
+      rows: [{ en: 'One, two, three…', az: 'Four, five, six!', from: 'other', voice: 'strangerF' }, { en: 'Six, seven…', az: 'Eight, nine, ten!', from: 'other', voice: 'strangerM' }, { en: 'Zero, one…', az: 'Two, three!', from: 'other' }],
       extra: ['Nine, ten!'],
       variants: [other('Bir sıranın davamı yerində deyil.', ex('One, two, three… — Four, five, six!; Six, seven… — Eight, nine, ten!; Zero, one… — Two, three!', 'Hər sıra son rəqəmdən sonra davam edir.', 'Six, seven… → eight; Eight, nine… → ten.', 'Eight, nine, ten!'))],
       review: {
         title: 'Cavab cütü', why: 'Geriyə sayımı düz davam etdirdin.', hint: 'Geriyə sayırsan: son rəqəmdən əvvəl hansı gəlir?',
         prompt: 'İndi geriyə sayırıq.\nSıraya toxun, sonra onun davamını seç.',
-        rows: [{ en: 'Ten, nine, eight…', az: 'Seven, six, five!', from: 'B' }, { en: 'Four, three…', az: 'Two, one, zero!', from: 'G' }, { en: 'Seven, six…', az: 'Five, four!', from: 'other' }],
+        rows: [{ en: 'Ten, nine, eight…', az: 'Seven, six, five!', from: 'other', voice: 'strangerM' }, { en: 'Four, three…', az: 'Two, one, zero!', from: 'other', voice: 'strangerF' }, { en: 'Seven, six…', az: 'Five, four!', from: 'other' }],
         extra: ['Six, five!'],
         variants: [other('Bir sıranın davamı yerində deyil.', ex('Ten, nine, eight… — Seven, six, five!; Four, three… — Two, one, zero!; Seven, six… — Five, four!', 'Geriyə sayanda hər sıra bir rəqəm azalır.', 'Ten, nine… → eight; Seven, six… → five.', 'Ten, nine, eight, seven!'))],
       },
@@ -142,7 +142,7 @@ export const lesson1b: DesignLesson = {
     {
       type: 'write', id: 'u2d1b_c12', number: 12, title: 'Mesaj yaz', why: 'Təşəkkürə cavab verdin.', hint: 'Bölmə 1, Dərs 5: təşəkkürə necə cavab verilirdi?',
       prompt: 'Kurs yoldaşına avtobusun nömrəsini yazdın: 7. O cavab yazır.\nOna cavab ver.', placeholder: 'Cavabını yaz',
-      chat: { partner: 'Kurs yoldaşı', from: 'B', lines: [{ from: 'B', text: 'Seven? Thank you!' }] }, rule: welcome,
+      chat: { partner: 'Kurs yoldaşı', from: 'other', voice: 'strangerM', lines: [{ from: 'other', voice: 'strangerM', text: 'Seven? Thank you!' }] }, rule: welcome,
       variants: [
         insteadOf('thanks', 'O sənə təşəkkür etdi — sən cavab verirsən.', ex("You're welcome.", 'Təşəkkür edən odur, sən təşəkkürə cavab verirsən.', "Thank you! — You're welcome.", "Seven? Thank you! — You're welcome.")),
         other('Təşəkkürə cavab yaz.', ex("You're welcome.", 'Kimsə təşəkkür edəndə “Dəyməz” deyirsən.', "Thank you! — You're welcome.", "Thanks! — You're welcome.")),
@@ -150,7 +150,7 @@ export const lesson1b: DesignLesson = {
       review: {
         title: 'Mesaj yaz', why: 'Təşəkkürə cavab verdin.', hint: 'Kimsə sənə təşəkkür edəndə nə deyirsən?',
         prompt: 'İş yoldaşına taksinin nömrəsini yazdın. O təşəkkür edir.\nOna cavab ver.', placeholder: 'Cavabını yaz',
-        chat: { partner: 'İş yoldaşı', from: 'G', lines: [{ from: 'G', text: 'Eight? Thanks!' }] }, rule: welcome,
+        chat: { partner: 'İş yoldaşı', from: 'other', voice: 'strangerF', lines: [{ from: 'other', voice: 'strangerF', text: 'Eight? Thanks!' }] }, rule: welcome,
         variants: [other('Təşəkkürə cavab yaz.', ex("You're welcome.", 'Kimsə təşəkkür edəndə “Dəyməz” deyirsən.', "Thanks! — You're welcome.", "Thank you! — You're welcome."))],
       },
     },
