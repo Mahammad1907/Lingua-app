@@ -650,6 +650,7 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 ## 3. Sənin qərarını gözləyənlər
 
 ### 17 Dek (S1 → S3 → S2 tapşırığı)
+- [ ] **Bir sifət — bir adam (sahib, 18 Dek: A):** topuzlu qadın Dərs 4-də hər yerdə Nora oldu (R1 məclis, L1 “Kişi / Nora / İlora”, W1 mesaj). Qalan 2 yer başqa adamdır və eyni sifəti göstərir: S3 d4_c12 “Kursdan tanış” (ilk sətri “Nice to meet you!” — Nora ola bilməz, onunla məclisdə tanış olmuşuq) və Bölmə 6 u6d4_c08 “Kafe işçisi”. Seçim: yeni qadın şəkli, yoxsa kafedəki kişi (yeni kişi səsi).
 - [ ] **Gecə işi 18 Dek — S2 qərarları** (`docs/ekran-v2/vizual/GECE_HESABAT_18DEK.md` §8): S2 məlumat qatı hazır və açar arxasındadır (`SCREENS_WAITING`); təkrar mətni (İlora/çay/şəkər), yeni ipucu, 4 yeni diktor səsi, mikrofon variantı, DE/RU düzəlişləri, branch adı — sənin cavabını gözləyir.
 - [ ] **S2 u6d2_c07 başlaya bilmir — şəkil:** Tessanın masa pozası (`sehne/p2_tessa_table.png`) barmaqları kəsikdir, tətbiqdə webp yoxdur. ChatGPT promptu: `docs/ekran-v2/vizual/v3/SEKIL_EHTIYACLARI.md` §2 (çıxış 467×700 webp ≈ 40 KB). Şəkli göndər, sonra S2-ni qururam.
 - [ ] **S2 qəhvə dəsti (ölçüldü):** `coffee_black` 17.0 KB, `coffee_milk` 16.6 KB, `milk_jug` 16.9 KB = 50.5 KB, `props_coffee.webp`-dən kəsilir (ağ porselen üslub, `tea_cup`-dan fərqli). Tətbiqə qoyum (Bölmə 6 → yüklənən hissə, yoxsa tətbiqin içi)? Bütün U5–U6 şəkil planı (~185 KB, plate prompts) eyni sənəddədir.

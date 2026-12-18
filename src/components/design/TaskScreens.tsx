@@ -30,7 +30,7 @@ const portraitRing = { G: d.purple, B: d.orange, F: '#14B8A6' } as const;
 /** V2 chat faces: the R1 guests' still poses (assets/screens/r1; mouth closed). The crop is never written by hand: the head box
  *  is measured from the picture (scripts/measure-faces.py → faceBoxes.json) and placed by the avatar standard (avatarStandard.ts). */
 const FACES = {
-  bun: { src: require('../../../assets/screens/r1/bun_neutral.webp'), box: FACE_BOXES.bun, label: 'Qonşu' },
+  bun: { src: require('../../../assets/screens/r1/bun_neutral.webp'), box: FACE_BOXES.bun, label: 'Nora' },
 } as const;
 export type FaceArt = keyof typeof FACES;
 export function Avatar({ who, size = 34, talking = false, face, label }: { who: Who; size?: number; talking?: boolean; face?: FaceArt; /** who the face is here (“Kafe işçisi”), else FACES' own label */ label?: string }) {

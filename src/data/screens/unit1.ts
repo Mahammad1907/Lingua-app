@@ -161,17 +161,18 @@ export const unit1Screens: Record<string, ScreenOverride> = {
     prompt: 'Kim özünü yaxşı hiss etmir?\nDinlə və çayı ona ver.',
     give: { place: 'course', item: 'tea', thanks: 'Thanks!', narrowNote: 'Səsdə “not” sözü varmı? Diqqətlə dinlə.', people: [
       { label: 'Kişi', art: 'cafeman', voice: 'strangerM', line: "I'm fine, thanks." },
-      { label: 'Qadın', art: 'bun', voice: 'strangerF', line: "I'm not great." },
+      { label: 'Nora', art: 'bun', voice: 'strangerF', line: "I'm not great." },
       { label: '{G}', art: 'ilora', voice: 'girl', line: "I'm fine, thanks!" },
     ] },
-    options: ['Kişi', 'Qadın', '{G}'], answer: 'Qadın',
-    // Kömək step 2: İlora goes dark (mockup L1_12), the man and the woman stay.
+    options: ['Kişi', 'Nora', '{G}'], answer: 'Nora',
+    // Kömək step 2: İlora goes dark (mockup L1_12), the man and Nora stay. The bun face is Nora everywhere in Dərs 4
+    // (R1 party, here, W1) — one face, one person (owner, 18 Dec 2026).
     fewerDrop: ['{G}'],
     variants: [
       pick('Kişi', 'Kişi “yaxşıyam” deyir. Çay özünü yaxşı hiss etməyənə lazımdır.',
-        ex("Qadın — I'm not great.", 'Kişi “I’m fine, thanks” deyir: o yaxşıdır. Qadın “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
+        ex("Nora — I'm not great.", 'Kişi “I’m fine, thanks” deyir: o yaxşıdır. Nora “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
       pick('{G}', '{G} “yaxşıyam” deyir. Çay özünü yaxşı hiss etməyənə lazımdır.',
-        ex("Qadın — I'm not great.", '{G} “I’m fine, thanks!” deyir: o yaxşıdır. Qadın “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
+        ex("Nora — I'm not great.", '{G} “I’m fine, thanks!” deyir: o yaxşıdır. Nora “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
     ],
     review: {
       title: 'Suyu ona ver', screen: 'L1.kime',
@@ -193,11 +194,11 @@ export const unit1Screens: Record<string, ScreenOverride> = {
       ],
     },
   },
-  // W1 “Səsli mesaja yaz” — the neighbour's voice message in a chat; the answer is a typed message sent with ↑ (mockup
+  // W1 “Səsli mesaja yaz” — Nora's voice message (the bun face is Nora in all of Dərs 4; owner, 18 Dec 2026) in a chat; the answer is a typed message sent with ↑ (mockup
   // v3/W1.html, frames W1_01–W1_12; W1_plan.md). Text, rule, hint and explanations are the old card's, word for word.
   // Owner, 16 Dec 2026: the bun face in the header (R1's file, no new art); the wrong-answer lines no longer hand over
   // “And you?” (c); a message with one part asks for the rest (d).
-  d4_c09: sameContent('d4_c09', 'W1.sesli', { chat: { partner: 'Qonşu', from: 'other', lines: [], reply: '😊', face: 'bun' }, parts: feelingBack }, {
+  d4_c09: sameContent('d4_c09', 'W1.sesli', { chat: { partner: 'Nora', from: 'other', lines: [], reply: '😊', face: 'bun' }, parts: feelingBack }, {
     'Halını da de.': 'Əvvəlcə öz halını de.',
     'Halını de və “And you?” soruş.': 'Öz halını de, sonra onun da halını soruş.',
   }),
