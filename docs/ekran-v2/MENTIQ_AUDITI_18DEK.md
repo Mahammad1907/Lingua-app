@@ -133,5 +133,5 @@ Qayda: `G/B/F` sətri kanona zidd ola bilməz. Adsız rol (“Qız”, “Yeni t
   - Bölmə 2-də öyrənənin nümunə şəxsi “Nadia Mammadova”dır. Bu yalnız nümunədir, cavab qaydaları öyrənənin öz adını qəbul edir.
   - Tessanın qardaşı 34 yaşındadır və həkimdir. İmtahan testi də bunu tələb edir.
   - Bacın Nigar 30 yaşındadır və həkimdir, qardaşın Elvin 20 yaşındadır.
-  - Nora Dərs 4-də R1 məclisində yenidən “I'm Nora” deyir (A2). Bu, şəkil məsələsidir və sahibin qərarını gözləyir.
+  - A2 həll olundu (sahib, 18 Dek: “Noranı dəyişərik”): Dərs 3 d3_c10-da yeni tanış artıq “I'm Mina. Nice to meet you!” deyir (strangerF, yeni səs). Nora ilk dəfə Dərs 4 məclisində görünür; şəkil dəyişmədi.
 - **Hələ edilməyib:** düzəlişlərdən sonra 3-cü yoxlama.

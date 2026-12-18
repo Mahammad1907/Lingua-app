@@ -26206,21 +26206,21 @@
    ]
   },
   {
+   "id": "strangerF_b987bb1256",
+   "role": "strangerF",
+   "text": "I'm Mina. Nice to meet you!",
+   "say": "I'm Mina. Nice to meet you.",
+   "sources": [
+    "a1_en_b1_v2_d3/d3_c10"
+   ]
+  },
+  {
    "id": "strangerF_dba5981878",
    "role": "strangerF",
    "text": "I'm nineteen years old.",
    "say": "I'm nineteen years old.",
    "sources": [
     "a1_en_b2_d8/b2_d8_p3/review"
-   ]
-  },
-  {
-   "id": "strangerF_e981693012",
-   "role": "strangerF",
-   "text": "I'm Nora. Nice to meet you!",
-   "say": "I'm Nora. Nice to meet you.",
-   "sources": [
-    "a1_en_b1_v2_d3/d3_c10"
    ]
   },
   {
