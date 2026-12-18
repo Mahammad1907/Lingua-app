@@ -54,6 +54,17 @@ BOWL_MOUTH = (301, 751)                 # the cubes' middle
 POSE_H = 700                 # as the other table poses (tableArt.ts TABLE_PX)
 
 
+def fingertips(im):
+    """The row under the lowest skin pixel (the hands' outline included): warm, red over blue, opaque — the skirt and
+    the vest are blue-purple (measured: skirt ≈ 68,40,77; the fingertips' outline ≈ 135–150,68–82,42–60)."""
+    px, (w, h) = im.load(), im.size
+    for y in range(h - 1, -1, -1):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            if a > 200 and r > 110 and r - b > 60 and r > g: return y + 1
+    sys.exit('build-ask-art: no hands found in table_tessa.png')
+
+
 def webp(im, q=Q):
     b = io.BytesIO(); im.save(b, 'WEBP', quality=q, method=6); return b.getvalue()
 
@@ -161,10 +172,12 @@ def build():
         for n, im, box in (('talk', talk, MOUTH_BOX), ('blink', shut, EYES_BOX)):
             got = changed(t, im).getbbox()
             if not got or not inside(got, box): sys.exit(f'build-ask-art: table_tessa_{n}.png differs from the pose at {got}, not only in {box}')
-        # Her picture ends in a transparent margin under the fingertips (the other table poses end at them): cut it off at
-        # the lowest fingertip, so the pose's bottom row is the fingertips, as askStage and tableUnder expect (review 18
-        # Dec 2026: the hands hung ~4 pt over the edge). Same scale as the other poses; only the height (and ratio) shrink.
-        foot = t.getchannel('A').point(lambda v: 255 if v > 128 else 0).getbbox()[3]
+        # The owner's corrected picture (f8960b9b, 18 Dec 2026): the body and skirt run on behind the hands to the bottom
+        # edge — nothing cut flat. Her fingertips end above that edge (row 1476 of 1536, measured: the lowest skin or
+        # skin-outline pixel), where İlora's and Lamir's reach their bottom row: the pose ends at the fingertips, as
+        # askStage and tableUnder expect (the table's edge just under them; review 18 Dec: else the hands hang ~4 pt over the
+        # wood); the skirt below them is behind the table. Same scale as the other poses; only the height (and ratio) shrink.
+        foot = fingertips(t)
         k = POSE_H / 1536; pw = round(1024 * k); ph = round(foot * k)
         im = t.crop((0, 0, 1024, foot)).resize((pw, ph), Image.LANCZOS)
         files[f'{OUT}/table_tessa.webp'] = (webp(im), im.size)

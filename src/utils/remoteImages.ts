@@ -26,8 +26,29 @@ const inflight = new Map<string, Promise<void>>();
 const listeners = new Set<() => void>();
 let version = 0;
 const notify = () => { version++; listeners.forEach(l => l()); };
+// A download starting or ending (arrived or failed): a screen that waits a moment for a set of pictures to appear together
+// (S2's Tessa: the pose and its two layers) learns here whether they are still coming.
+const busyListeners = new Set<() => void>();
+let busy = 0;
+const notifyBusy = () => { busy++; busyListeners.forEach(l => l()); };
 
-function dir(): Directory { return new Directory(Paths.cache, 'images', 'shared'); }
+// The cache is kept per REMOTE_IMAGES_BASE commit: a picture redrawn under the same name (Tessa's table pose, 18 Dec 2026)
+// is downloaded again when the base moves to its new commit — a phone never keeps showing the old bytes. The other
+// commits' copies are removed once per app run (cleanOld), so the cache holds one library.
+const VERSION = (REMOTE_IMAGES_BASE.match(/\/([0-9a-f]{40})\//)?.[1] ?? 'base').slice(0, 12);
+function root(): Directory { return new Directory(Paths.cache, 'images', 'shared'); }
+function dir(): Directory { return new Directory(root(), VERSION); }
+let cleaned = false;
+/** Removes what an older library left in the cache (another commit's folder; files of the first, unversioned cache). */
+function cleanOld(): void {
+  if (cleaned) return;
+  cleaned = true;
+  try {
+    const r = root();
+    if (!r.exists) return;
+    for (const item of r.list()) if (item.name !== VERSION) item.delete();
+  } catch { /* nothing to remove, or it is removed next time */ }
+}
 function localFile(id: string): File { return new File(dir(), `${id}.webp`); }
 
 function onPhone(id: string): boolean {
@@ -63,8 +84,9 @@ async function downloadOnce(id: string): Promise<void> {
 function download(id: string): Promise<void> {
   const busy = inflight.get(id);
   if (busy) return busy;
-  const job = downloadOnce(id).then(notify).finally(() => inflight.delete(id));
+  const job = downloadOnce(id).then(notify).finally(() => { inflight.delete(id); notifyBusy(); });
   inflight.set(id, job);
+  notifyBusy();
   return job;
 }
 
@@ -77,6 +99,7 @@ export function prefetchUnitImages(unit: number | undefined): Promise<void> {
   if (busy) return busy;
   const run = (async () => {
     try {
+      cleanOld();
       dir().create({ intermediates: true, idempotent: true });
       const todo = ids.filter(id => !onPhone(id));
       let next = 0; let failures = 0;
@@ -108,6 +131,15 @@ export function ensureRemoteImage(id: string): void {
   tries.set(id, n + 1);
   try { dir().create({ intermediates: true, idempotent: true }); } catch { return; }
   download(id).catch(() => { /* offline: tried again later */ });
+}
+
+/** The picture is being downloaded right now (the unit's download or a screen's retry). Offline the try fails at once, so
+ *  this is false again: a screen never waits for a picture that is not coming. */
+export function remoteImageComing(id: string): boolean { return inflight.has(id); }
+
+/** Re-renders when a download starts or ends (also a failed one), for remoteImageComing(). */
+export function useRemoteImagesBusy(): void {
+  useSyncExternalStore(l => { busyListeners.add(l); return () => { busyListeners.delete(l); }; }, () => busy, () => busy);
 }
 
 /** Changes whenever a download finishes or a file is discarded (a picture that broke may be whole again). */

@@ -6,7 +6,7 @@
 //  5. opening a lesson downloads the unit's pictures (DesignLesson), and <RemoteImage> has the offline/damaged fallback;
 //  6. REMOTE_IMAGES_BASE is https, a fixed commit in this branch's history that holds every `ready` file;
 //  7. the download code itself (src/utils/remoteImages.ts, run here on a disk-backed expo-file-system): the first lesson
-//     downloads every ready picture of its unit from REMOTE_IMAGES_BASE into Paths.cache/images/shared (the same bytes),
+//     downloads every ready picture of its unit from REMOTE_IMAGES_BASE into Paths.cache/images/shared/<commit> (the same bytes; an older library is removed),
 //     the next one uses the cached copies (no request), offline it never throws, stops after a few failures and leaves no
 //     file or “.part”; a cut-off download leaves nothing; a damaged copy is thrown away; a picture shown while missing is
 //     tried again (at most once per RETRY_MS). `--live`: the same first download from the real REMOTE_IMAGES_BASE over the
@@ -114,13 +114,17 @@ const behaviour = (() => {
     constructor(...parts) { this.path = path.join(...parts.map(x => (typeof x === 'string' ? x : x.path))); }
     get uri() { return `file://${this.path}`; }
     get exists() { return fs.existsSync(this.path) && fs.statSync(this.path).isDirectory(); }
+    get name() { return path.basename(this.path); }
     create() { fs.mkdirSync(this.path, { recursive: true }); }
+    list() { return fs.readdirSync(this.path, { withFileTypes: true }).map(e => (e.isDirectory() ? new Directory(this.path, e.name) : new File(this.path, e.name))); }
+    delete() { fs.rmSync(this.path, { recursive: true, force: true }); }
   }
   class File {
     constructor(...parts) { this.path = path.join(...parts.map(x => (typeof x === 'string' ? x : x.path))); }
     get uri() { return `file://${this.path}`; }
     get exists() { return fs.existsSync(this.path) && fs.statSync(this.path).isFile(); }
     get size() { return fs.statSync(this.path).size; }
+    get name() { return path.basename(this.path); }
     delete() { fs.unlinkSync(this.path); }
     moveSync(to) { fs.renameSync(this.path, to.path); this.path = to.path; }
     static async downloadFileAsync(url, dest, opts) {
@@ -150,7 +154,10 @@ const behaviour = (() => {
     net.requests = [];
     return require(path.join(ROOT, 'src/utils/remoteImages.ts'));
   };
-  const shared = path.join(cacheRoot, 'images', 'shared');
+  // The cache is per REMOTE_IMAGES_BASE commit (a picture redrawn under the same name is fetched again when the base moves).
+  const tag = base.match(/\/([0-9a-f]{40})\//)?.[1]?.slice(0, 12);
+  assert.ok(tag, 'REMOTE_IMAGES_BASE: commit oxunmadı (keş commit-ə görə saxlanır)');
+  const libRoot = path.join(cacheRoot, 'images', 'shared'), shared = path.join(libRoot, tag);
   const leftovers = () => (fs.existsSync(shared) ? fs.readdirSync(shared) : []);
   const unit = 6;
   const want = ready.filter(id => entries[id].units.includes(unit));
@@ -164,11 +171,24 @@ const behaviour = (() => {
     await R.prefetchUnitImages(unit);
     assert.deepEqual([...net.requests].sort(), want.map(id => `${base}/${id}.webp`).sort(), 'ilk açılış: bölmənin hər hazır şəkli REMOTE_IMAGES_BASE-dən bir dəfə yüklənməlidir');
     for (const id of want) {
-      assert.ok(R.remoteImageUri(id)?.endsWith(`/images/shared/${id}.webp`), `${id}: yükləndikdən sonra keşdəki fayl göstərilməlidir`);
+      assert.ok(R.remoteImageUri(id)?.endsWith(`/images/shared/${tag}/${id}.webp`), `${id}: yükləndikdən sonra keşdəki fayl (bu commit-in qovluğu) göstərilməlidir`);
       assert.ok(fs.readFileSync(path.join(shared, `${id}.webp`)).equals(fs.readFileSync(path.join(dir, `${id}.webp`))), `${id}: keşdəki fayl images-remote/shared-dəkinin eynisi olmalıdır${live ? ' (canlı yükləmə)' : ''}`);
     }
     assert.ok(!leftovers().some(f => f.endsWith('.part')), 'yükləmədən sonra .part qalmamalıdır');
     assert.ok(!Object.keys(entries).filter(id => !entries[id].ready).some(id => net.requests.some(u => u.endsWith(`/${id}.webp`))), 'ready: false şəkil yüklənməməlidir');
+    // 7a'. A phone that kept an older library (the first unversioned cache, another commit's folder): the old bytes are
+    // never shown — removed, and the pictures come again from REMOTE_IMAGES_BASE.
+    {
+      const old = fresh();
+      fs.mkdirSync(path.join(libRoot, 'aaaaaaaaaaaa'), { recursive: true });
+      fs.writeFileSync(path.join(libRoot, 'aaaaaaaaaaaa', `${want[0]}.webp`), 'old');
+      fs.writeFileSync(path.join(libRoot, `${want[0]}.webp`), 'old');
+      assert.equal(old.remoteImageUri(want[0]), undefined, 'köhnə kitabxananın faylı göstərilməməlidir');
+      await old.prefetchUnitImages(unit);
+      assert.deepEqual(fs.readdirSync(libRoot), [tag], 'köhnə commit-in qovluğu və köhnə fayllar keşdən silinməlidir');
+      assert.ok(fs.readFileSync(path.join(shared, `${want[0]}.webp`)).equals(fs.readFileSync(path.join(dir, `${want[0]}.webp`))), 'yeni baytlar yüklənməlidir');
+      R = old;
+    }
     // 7b. Next lesson: the cached copies, no request.
     net.requests = []; net.serve = async () => { throw new Error('the network must not be asked'); };
     await R.prefetchUnitImages(unit);
@@ -188,8 +208,13 @@ const behaviour = (() => {
     await R.prefetchUnitImages(unit);
     assert.deepEqual(leftovers(), [], 'yarımçıq yükləmədən fayl qalmamalıdır');
     // 7f. Shown while missing: tried at once, then not again before RETRY_MS, then again (the network is back).
+    // While the try runs the picture counts as coming (S2 waits for Tessa's set to appear in one step); a failed try ends
+    // it at once (offline: the screen never waits for what is not coming).
     R = fresh(); net.serve = async () => null;
-    R.ensureRemoteImage(want[0]); await new Promise(r => setImmediate(r));
+    R.ensureRemoteImage(want[0]);
+    assert.equal(R.remoteImageComing(want[0]), true, 'yüklənən şəkil “gəlir” sayılmalıdır (S2 Tessanı bir addımda göstərir)');
+    await new Promise(r => setImmediate(r)); for (let i = 0; i < 3; i++) await new Promise(r => setImmediate(r));
+    assert.equal(R.remoteImageComing(want[0]), false, 'alınmayan yükləmədən sonra şəkil “gəlir” sayılmamalıdır (internetsiz gözləmə yoxdur)');
     assert.equal(net.requests.length, 1, 'göstərilən, amma olmayan şəkil dərhal yenidən yoxlanmalıdır');
     R.ensureRemoteImage(want[0]); await new Promise(r => setImmediate(r));
     assert.equal(net.requests.length, 1, `RETRY_MS (${R.RETRY_MS} ms) bitməmiş yenidən sorğu olmamalıdır`);

@@ -21,6 +21,10 @@
 //    Tessa's table pose is the owner's (askArt ASK_POSE.F, 18 Dec 2026) with its open-mouth and closed-eyes layers (her head
 //    is not the talking face's): the mouth only while her own recording plays, the blinks, the same breathing. Until the
 //    three are on the phone her talking portrait stands in at the table poses' scale, the table's edge over its cut (askStage).
+//    One step (owner, 18 Dec 2026: on a slow first load she must not appear in two steps): while the three are still being
+//    downloaded the table waits without her (the place, the table and its things — nothing blocks the learner), at most
+//    POSE_WAIT_MS and never past her first line; she then appears once, the pose with both layers decoded (or, when they
+//    did not come, the portrait) — and stays so for the task: the portrait is never swapped for the pose mid-task.
 //  - Layout (askStage, owner 18 Dec 2026): the voice bubble has its own column left of the partner (never over a face,
 //    hair or hands); the things are sized by the partner's hands and stand on the table; the scene grows into free height
 //    (SCENE_SCREENS / SCENE_GROW).
@@ -33,7 +37,7 @@ import { Text } from '../../AppText';
 import { withNames } from '../../../config/characters';
 import type { AskActData, VoiceTask } from '../../../data/designLessonTypes';
 import { ASK_ADD, ASK_CUBE, ASK_CUP, ASK_POSE, type ArtSrc, type PoseLayer } from '../../../data/screens/askArt';
-import { useRemoteImage } from '../../../utils/remoteImages';
+import { remoteImageComing, useRemoteImage, useRemoteImagesBusy } from '../../../utils/remoteImages';
 import { RemoteImage } from '../RemoteImage';
 import { TABLE_ART, TABLE_PLACE, TABLE_RATIO } from '../../../data/screens/tableArt';
 import { TALKING_FACES } from '../../../data/talkingFaces';
@@ -64,6 +68,10 @@ const START_DELAY = 400;
 const BUBBLE_PLAY = 36;
 /** The no-picture note's height (one line: 17 + 2 × 4). */
 const NO_PIC_H = 25;
+/** How long the table waits without the partner for a downloaded pose that is on its way (ms) before the portrait stands in
+ *  (it never waits past the partner's first line); a pose on the phone whose pictures did not report drawn by
+ *  POSE_DRAW_MS is shown all the same (a decoder that never reports must not hide her). */
+const POSE_WAIT_MS = 6000, POSE_DRAW_MS = 1500;
 /** Pouring: the jug's and the bowl's tilt (degrees, towards the cup); the sugar cubes that go in, their width (of the cup's:
  *  a real cube is ~1.6 cm on a ~9 cm cup) and how far one sinks before it is gone (of its own height). */
 const TILT = { milk: -38, sugar: -22 } as const, CUBES = 2, CUBE_OF_CUP = 0.17, SINK = 1.1;
@@ -284,21 +292,34 @@ const poseOf = (who: Partner): ArtSrc | undefined => (who === 'G' ? TABLE_ART.il
 const layersOf = (who: Partner) => (who === 'F' ? ASK_POSE.F : undefined);
 
 /** A layer of a downloaded pose: always mounted (opacity 0 when off), so it never waits to load and never moves the face. */
-function PoseLayerImage({ l, on, w, h }: { l: PoseLayer; on: boolean; w: number; h: number }) {
-  return <RemoteImage id={remoteOf(l.src)} contentFit="fill" style={{ position: 'absolute', left: l.x * w, top: l.y * h, width: l.w * w, height: l.h * h, opacity: on ? 1 : 0 }} />;
+function PoseLayerImage({ l, on, w, h, onLoad }: { l: PoseLayer; on: boolean; w: number; h: number; onLoad: () => void }) {
+  return <RemoteImage id={remoteOf(l.src)} contentFit="fill" onLoad={onLoad} style={{ position: 'absolute', left: l.x * w, top: l.y * h, width: l.w * w, height: l.h * h, opacity: on ? 1 : 0 }} />;
 }
 
 /** The partner behind the table, in the box askStage gives: the table pose, or (no pose yet, or a downloaded one not on
  *  the phone) the talking portrait at the same scale — the raised table edge hides its cut. A pose with its own layers
  *  (Tessa): the open mouth while her own recording's timeline is not closed, the closed eyes while she blinks — two
  *  separate layers inside the same breathing picture (as TalkingFace's PoseLayers); no smile layer, so no smile. */
-function PartnerFigure({ who, pose, box, text, playing, smile }: { who: Partner; pose: ArtSrc | undefined; box: AskStage['fig']; text: string; playing: boolean; smile: boolean }) {
+function PartnerFigure({ who, pose, ready, box, text, playing, smile }: { who: Partner; pose: ArtSrc | undefined; ready: boolean; box: AskStage['fig']; text: string; playing: boolean; smile: boolean }) {
   const own = pose ? layersOf(who) : undefined;
   const { mouth, closed, breathe } = useFace(ROLE[who], text, playing, own ? false : smile, box.h);
-  return <Animated.View style={[{ position: 'absolute', width: box.w, height: box.h, top: box.top, left: box.left }, breathe]}>
-    {pose && remoteOf(pose) ? <RemoteImage id={remoteOf(pose)} style={StyleSheet.absoluteFill} contentFit="fill" />
+  // A downloaded pose is shown only when it is on the phone AND its picture and both layers are drawn: one step, never
+  // the body first and the face's layers after it.
+  const remote = Boolean(pose && remoteOf(pose));
+  const [drawn, setDrawn] = useState(0); // bits: 1 the pose, 2 the mouth, 4 the eyes
+  const [late, setLate] = useState(false);
+  const all = own ? 7 : 1;
+  useEffect(() => {
+    if (!remote || !ready) return;
+    const t = setTimeout(() => setLate(true), POSE_DRAW_MS);
+    return () => clearTimeout(t);
+  }, [remote, ready]);
+  const seen = (bit: number) => () => setDrawn(v => v | bit);
+  const shown = !remote || (ready && ((drawn & all) === all || late));
+  return <Animated.View style={[{ position: 'absolute', width: box.w, height: box.h, top: box.top, left: box.left, opacity: shown ? 1 : 0 }, breathe]}>
+    {pose && remote ? (ready ? <RemoteImage id={remoteOf(pose)} style={StyleSheet.absoluteFill} contentFit="fill" onLoad={seen(1)} /> : null)
       : <Image source={(pose as number | undefined) ?? TALKING_FACES[who].base} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />}
-    {own ? <><PoseLayerImage l={own.talk} on={Boolean(mouth)} w={box.w} h={box.h} /><PoseLayerImage l={own.blink} on={closed} w={box.w} h={box.h} /></>
+    {own ? (ready ? <><PoseLayerImage l={own.talk} on={Boolean(mouth)} w={box.w} h={box.h} onLoad={seen(2)} /><PoseLayerImage l={own.blink} on={closed} w={box.w} h={box.h} onLoad={seen(4)} /></> : null)
       : <FaceLayers face={TALKING_FACES[who]} mouth={mouth} closed={closed} sz={box.w} />}
   </Animated.View>;
 }
@@ -335,13 +356,29 @@ export function S2Stage({ t, playing, rate, onRate, keyboard }: { t: S2Controlle
   const [w, setW] = useState(0);
   const h = keyboard ? KEYBOARD_FACE_H : Math.round(SCENE_FACE_H * art);
   const own = poseOf(task.replyBy), layers = layersOf(task.replyBy);
-  // A downloaded pose that is not on the phone yet (or its mouth / eye layer): the talking portrait stands in.
+  const speaking = st.partnerSpeaking;
+  // A downloaded pose and its mouth / eye layers: all three on the phone, or the table waits without her while any of them
+  // is still coming (at most POSE_WAIT_MS, never past her first line); then, if they did not all come, the talking portrait
+  // stands in — for the rest of the task (no swap to the pose mid-task: one step).
   const hasTalk = useHas(layers?.talk.src), hasBlink = useHas(layers?.blink.src);
-  const pose = useHas(own) && (!layers || (hasTalk && hasBlink)) ? own : undefined;
+  const ready = useHas(own) && (!layers || (hasTalk && hasBlink));
+  const poseSet = [remoteOf(own), remoteOf(layers?.talk.src), remoteOf(layers?.blink.src)].filter(Boolean).join(' ');
+  useRemoteImagesBusy();
+  const coming = poseSet.split(' ').some(remoteImageComing);
+  const [waited, setWaited] = useState(false);
+  useEffect(() => { const id = setTimeout(() => setWaited(true), POSE_WAIT_MS); return () => clearTimeout(id); }, []);
+  const [standIn, setStandIn] = useState(false);
+  const due = waited || speaking || st.phase !== 'ask';
+  useEffect(() => {
+    if (ready || standIn || (!due && coming)) return;
+    // Looked at again a moment later: a download that useHas's own effect has just started counts as coming.
+    const t = setTimeout(() => { if (due || !poseSet.split(' ').some(remoteImageComing)) setStandIn(true); }, 0);
+    return () => clearTimeout(t);
+  }, [ready, standIn, due, coming, poseSet]);
+  const pose = standIn ? undefined : own; // laid out for her pose while it is on its way (nothing on the table moves when she comes)
   // Tessa's pose is cut at her fingertips (its own ratio); İlora's and Lamir's have the table poses' canvas.
   const L = askStage(Math.max(w, 1), h, pose && layers ? layers.ratio : TABLE_RATIO, Boolean(pose));
   const still = useReducedMotion();
-  const speaking = st.partnerSpeaking;
   const lineText = st.partnerLine === 'repair' ? act.repair : st.partnerLine === 'thanks' ? act.thanks : act.answer;
 
   // Zoom on the partner while they speak, round their face (the table and its things are outside the zoom).
@@ -406,7 +443,7 @@ export function S2Stage({ t, playing, rate, onRate, keyboard }: { t: S2Controlle
   return <View testID="s2-scene" style={[s.scene, { height: h }]} onLayout={e => { setW(e.nativeEvent.layout.width); if (!keyboard) report?.(rid, e.nativeEvent.layout.height / Math.max(art, 0.01)); }}>
     <Image source={act.tray.drink === 'coffee' ? TABLE_PLACE.cafe : TABLE_PLACE.course} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
     {w > 0 ? <Animated.View style={[StyleSheet.absoluteFill, { transformOrigin: [L.fig.left + L.fig.w / 2, L.fig.top + L.fig.originY, 0] }, zoomStyle]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <PartnerFigure who={task.replyBy} pose={pose} box={L.fig} text={lineText} playing={playing && speaking} smile={smile} />
+      <PartnerFigure who={task.replyBy} pose={pose} ready={ready || standIn} box={L.fig} text={lineText} playing={playing && speaking} smile={smile} />
     </Animated.View> : null}
     {/* The owner's table edge dips towards the sides (TABLE_FRONT.dip): the edge passes through the lower hand's fingertips,
         never under them (review 18 Dec: the right hand hung over the wood) — as S1 and S3. */}

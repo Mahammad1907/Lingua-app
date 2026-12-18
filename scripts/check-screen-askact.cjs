@@ -551,6 +551,22 @@ function layoutTests() {
   assert.ok(tessa, 'askArt.ts: Tessanın pozasının nisbəti (ratio) oxunmadı');
   assert.ok(/askStage\(Math\.max\(w, 1\), h, pose && layers \? layers\.ratio : TABLE_RATIO, Boolean\(pose\)\)/.test(rd('src/components/design/screens/S2Act.tsx')),
     'S2Act: Tessanın pozası öz nisbəti ilə yerləşməlidir (layers.ratio), yoxsa əlləri masadan ayrılır');
+  // One step (owner 18 Dec 2026): Tessa's downloaded pose is drawn only when the pose AND both layers are on the phone and
+  // drawn (bits 1 | 2 | 4); while they are still coming the table waits without her; a portrait that stood in is not
+  // swapped for the pose mid-task (the latch is set once, never cleared).
+  {
+    const sa = rd('src/components/design/screens/S2Act.tsx');
+    for (const [needle, why] of [
+      ['const ready = useHas(own) && (!layers || (hasTalk && hasBlink));', 'poza yalnız üç şəkil də telefondadırsa hazırdır'],
+      ["const all = own ? 7 : 1;", 'poza + ağız + göz qatı çəkilməmiş göstərilmir'],
+      ['const shown = !remote || (ready && ((drawn & all) === all || late));', 'poza yalnız hamısı çəkiləndə görünür'],
+      ['onLoad={seen(1)}', 'pozanın çəkilməsi gözlənilir'], ['onLoad={seen(2)}', 'ağız qatının çəkilməsi gözlənilir'], ['onLoad={seen(4)}', 'göz qatının çəkilməsi gözlənilir'],
+      ["if (due || !poseSet.split(' ').some(remoteImageComing)) setStandIn(true);", 'gəlməyən poza üçün portret dərhal (internetsiz gözləmə yoxdur)'],
+      ["const due = waited || speaking || st.phase !== 'ask';", 'ilk sətrindən sonra gözləmə yoxdur'],
+      ['const pose = standIn ? undefined : own;', 'portret tapşırıq ərzində pozaya dəyişmir'],
+    ]) assert.ok(sa.includes(needle), `S2Act (bir addımda görünmə): “${needle}” yoxdur — ${why}`);
+    assert.ok(!/setStandIn\(false\)/.test(sa), 'S2Act: portret pozaya tapşırıq ortasında dəyişməməlidir (setStandIn(false) yoxdur)');
+  }
   for (const [ratio, pose] of [[RATIO, true], [+tessa[1], true], [RATIO, false]]) for (let w = 300; w <= 400; w += 4) for (let h = 112; h <= 650; h += 3) {
     const g = L.askStage(w, h, ratio, pose); n++;
     const at = `askStage(${w}, ${h}, ${pose ? `poza ${ratio.toFixed(3)}` : 'portret'})`;
