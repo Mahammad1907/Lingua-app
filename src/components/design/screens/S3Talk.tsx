@@ -5,13 +5,13 @@
 //  - here: the controller (useS3Talk) that plays the partner's lines through the lesson's own `speak` (the board never
 //    plays a sound itself), and the pieces DesignLesson places: the scene (S3Stage), the turn panel (S3Dock), the
 //    Kömək capsule, the typing field and the result panel's per-turn rows.
-// Partner lines play in the stranger's own voice (voiceRole voicedLines → strangerF); samples are read by the narrator.
+// Partner lines play in the stranger's own voice (voiceRole voicedLines: the pictured stranger's voice, GIVE_ART_VOICE); samples are read by the narrator.
 import { useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../../AppText';
 import type { DialogueTurnData, VoiceTask } from '../../../data/designLessonTypes';
-import { SPEAK_PLACE } from '../../../data/screens/speakScene';
+import { SPEAK_PLACE, SPEAK_STRANGER } from '../../../data/screens/speakScene';
 import { TABLE_PLACE } from '../../../data/screens/tableArt';
 import { situationParts, type Graded } from '../../../utils/designLesson';
 import { dialogueReducer, initDialogue, type DialogueAction, type DialogueState } from '../../../utils/screens/dialogue';
@@ -215,6 +215,8 @@ export function useS3Talk(o: {
   return task && st ? {
     task, st, aux, takes: aux.takes, learnerTurn, turnNo, turnCount,
     place: TABLE_PLACE[SPEAK_PLACE[task.id] ?? 'course'],
+    // The pictured partner (one face, one person — owner, 18 Dec 2026); check-screens requires one for every S3 card.
+    art: SPEAK_STRANGER[task.id] ?? 'cafeman',
     answer, onFinal, onRecording, pass, help, replay, replayLine, restart, setAux, quiet,
     sample: (id: string) => turnOf(task, id)?.samples[0] ?? '',
   } : null;
@@ -265,7 +267,7 @@ export function S3Stage({ t, playing, rate, onRate, recording, small, keyboard }
   return <View style={[s.scene, { height: h }]} onLayout={e => { setW(e.nativeEvent.layout.width); if (!fixed) report?.(rid, e.nativeEvent.layout.height / Math.max(art, 0.01)); }}>
     <Image source={t.place} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
     <View style={s.figWin} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <StrangerPose text={aux.mouth || (st.line?.text ?? aux.lines[aux.lines.length - 1] ?? '')} playing={playing && Boolean(aux.mouth)} height={Math.round(h * FIG_SCALE)} left={FIG_W / 2} top={Math.round(FIG_TOP * h / SCENE_H)} />
+      <StrangerPose art={t.art} text={aux.mouth || (st.line?.text ?? aux.lines[aux.lines.length - 1] ?? '')} playing={playing && Boolean(aux.mouth)} height={Math.round(h * FIG_SCALE)} left={FIG_W / 2} top={Math.round(FIG_TOP * h / SCENE_H)} />
     </View>
     <View style={[s.col, small && s.colPlain]}>
       <View style={s.card} accessibilityLabel={small || reveal ? role.name : `${role.name}. ${role.mood}. ${role.reason}`}>
@@ -301,7 +303,7 @@ function Track({ t }: { t: S3Controller }) {
     const prev = steps[n - 1]?.x;
     const done = st.done || i < st.step, now = !st.done && i === st.step;
     if (n > 0) nodes.push(prev?.kind === 'learner' && x.kind === 'learner' ? <View key={`s${i}`} style={s.sep} /> : <View key={`l${i}`} style={[s.link, done || now ? s.linkDone : null]} />);
-    if (x.kind === 'partner') nodes.push(<View key={i} style={[s.node, !done && !now && s.nodeTodo, now && s.nodeNow]}><Avatar who="other" size={32} face="bun" label={task.dialogue.role.name} /></View>);
+    if (x.kind === 'partner') nodes.push(<View key={i} style={[s.node, !done && !now && s.nodeTodo, now && s.nodeNow]}><Avatar who="other" size={32} face={t.art} label={task.dialogue.role.name} /></View>);
     else {
       const out = st.turns[x.id]?.outcome;
       const badge = !done || !out ? null : out === 'correct' || out === 'partial' ? 'ok' : out === 'wrong' ? 'no' : 'un';

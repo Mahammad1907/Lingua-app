@@ -26263,8 +26263,7 @@
     "a1_en_b1_v2_d1/d1_c07b",
     "a1_en_b1_v2_d1/d1_p1/review",
     "a1_en_b1_v2_d2/d2_c05",
-    "a1_en_b1_v2_d4/d4_c12",
-    "a1_en_b1_v2_d4/d4_c12/review"
+    "a1_en_b1_exam/u1x_c02"
    ]
   },
   {
@@ -26302,15 +26301,6 @@
    "sources": [
     "a1_en_b2_d4_2/u2d4_c16/review",
     "a1_en_b2_d4_2/u2d4_c09/review"
-   ]
-  },
-  {
-   "id": "strangerF_af9f83e26d",
-   "role": "strangerF",
-   "text": "Cheese?",
-   "say": "Cheese?",
-   "sources": [
-    "a1_en_b6_d4/u6d4_c08"
    ]
   },
   {
@@ -27173,7 +27163,6 @@
    "text": "Here you go!",
    "say": "Here you go.",
    "sources": [
-    "a1_en_b6_d4/u6d4_c08",
     "a1_en_b6_d4/u6d4_c08/review",
     "a1_en_b6_d5/u6d5_c09",
     "a1_en_b6_d5/u6d5_c09/review",
@@ -28906,16 +28895,6 @@
    ]
   },
   {
-   "id": "strangerF_af43a053b3",
-   "role": "strangerF",
-   "text": "Nice to meet you! How are you?",
-   "say": "Nice to meet you. How are you?",
-   "sources": [
-    "a1_en_b1_v2_d4/d4_c12",
-    "a1_en_b1_v2_d4/d4_c12/review"
-   ]
-  },
-  {
    "id": "strangerF_f2ee04ae24",
    "role": "strangerF",
    "text": "Nice to meet you! What's your last name?",
@@ -29033,7 +29012,6 @@
    "say": "Oh, OK.",
    "sources": [
     "a1_en_b3_d5b_2/u3d5b_c11",
-    "a1_en_b6_d4/u6d4_c08",
     "a1_en_b6_d4/u6d4_c08/review"
    ]
   },
@@ -29063,11 +29041,10 @@
    "text": "OK, thanks!",
    "say": "OK, thanks.",
    "sources": [
-    "a1_en_b1_v2_d4/d4_c12",
-    "a1_en_b1_v2_d4/d4_c12/review",
     "a1_en_b3_d6/u3d6_c05/review",
     "a1_en_b3_d6/u3d6_c16/review",
-    "a1_en_b3_d7/u3d7_c14/review"
+    "a1_en_b3_d7/u3d7_c14/review",
+    "a1_en_b3_d7_2/u3d7_c09/review"
    ]
   },
   {
@@ -30227,6 +30204,25 @@
    ]
   },
   {
+   "id": "strangerM_01d5173a25",
+   "role": "strangerM",
+   "text": "Bye!",
+   "say": "Bye.",
+   "sources": [
+    "a1_en_b1_v2_d4/d4_c12",
+    "a1_en_b1_v2_d4/d4_c12/review"
+   ]
+  },
+  {
+   "id": "strangerM_d3dc7b677f",
+   "role": "strangerM",
+   "text": "Cheese?",
+   "say": "Cheese?",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c08"
+   ]
+  },
+  {
    "id": "strangerM_6df7a97942",
    "role": "strangerM",
    "text": "D, seven.",
@@ -30242,6 +30238,15 @@
    "say": "G, P, S.",
    "sources": [
     "a1_en_b2_d3b/u2d3b_c11/review"
+   ]
+  },
+  {
+   "id": "strangerM_040233e347",
+   "role": "strangerM",
+   "text": "Here you go!",
+   "say": "Here you go.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c08"
    ]
   },
   {
@@ -30365,12 +30370,41 @@
    ]
   },
   {
+   "id": "strangerM_2f2d765add",
+   "role": "strangerM",
+   "text": "Nice to meet you! How are you?",
+   "say": "Nice to meet you. How are you?",
+   "sources": [
+    "a1_en_b1_v2_d4/d4_c12",
+    "a1_en_b1_v2_d4/d4_c12/review"
+   ]
+  },
+  {
    "id": "strangerM_1b7c94e789",
    "role": "strangerM",
    "text": "No problem.",
    "say": "No problem.",
    "sources": [
     "a1_en_b1_v2_d8/d8_p2/review"
+   ]
+  },
+  {
+   "id": "strangerM_ca6e0a2ba3",
+   "role": "strangerM",
+   "text": "Oh, OK!",
+   "say": "Oh, OK.",
+   "sources": [
+    "a1_en_b6_d4/u6d4_c08"
+   ]
+  },
+  {
+   "id": "strangerM_df6c875633",
+   "role": "strangerM",
+   "text": "OK, thanks!",
+   "say": "OK, thanks.",
+   "sources": [
+    "a1_en_b1_v2_d4/d4_c12",
+    "a1_en_b1_v2_d4/d4_c12/review"
    ]
   },
   {

@@ -22,6 +22,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FACES = {  # key → (picture, skin colour range). Add a character here, then run the script.
     # closed mouth, soft smile: a still avatar does not talk (owner)
     'bun': ('assets/screens/r1/bun_neutral.webp', {'r': (200, 256), 'g': (140, 200), 'b': (90, 160), 'rb': 60}),
+    # the café's waiter (18 Dec 2026): his table pose, the same picture as the S1 / S3 scene (no second file)
+    'cafeman': ('assets/screens/l1/table_cafeman.webp', {'r': (200, 256), 'g': (140, 200), 'b': (90, 160), 'rb': 60}),
 }
 
 def measure(key, path, tone):

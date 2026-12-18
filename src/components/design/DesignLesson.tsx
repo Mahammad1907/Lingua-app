@@ -1040,7 +1040,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   // goes on at once). A written turn makes the task count as writing.
   const dlg = useS3Talk({
     task, cardKey, audit: Boolean(audit), exam: Boolean(lesson.exam || lesson.skillCheck), stopAudio, playing,
-    // The partner's lines in their own voice (roleForText: strangerF, voiceRole voicedLines); examples by the narrator.
+    // The partner's lines in their own voice (roleForText, voiceRole voicedLines: the waiter's strangerM); examples by the narrator.
     sayLine: (text, rate, onEnd) => speak(text, rate, false, undefined, onEnd), sayNarrator: text => speak(text, 0.85, false, 'narrator'), unknownText: lesson.notices.unknown,
     grade: (t, value, spoken) => gradeText(t, value, spoken, partialOpts(t)),
     onDone: r => {

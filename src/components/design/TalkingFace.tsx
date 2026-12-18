@@ -19,6 +19,8 @@ import { ART_MID, ArtReport, useArtFit } from './fit';
 import { DenseFit } from './parts';
 import { TableFront, tableShape } from './screens/TableScene';
 import { TABLE_ART, TABLE_RATIO } from '../../data/screens/tableArt';
+import { GIVE_ART_VOICE } from '../../data/screens/giveArt';
+import type { StrangerArt } from '../../data/screens/speakScene';
 import { PIC_W } from './TaskScreens';
 import { d, font, overlay } from './theme';
 import { Text } from '../AppText';
@@ -135,11 +137,12 @@ export function TalkingFace({ who, text, playing, smile, video }: { who: Who; te
  *  KEYBOARD_FACE_H — it never goes away (owner: the face shrinks, never vanishes). */
 export const SCENE_FACE_H = 250, KEYBOARD_FACE_H = 112;
 const FACE_TABLE_TOP = 30, FACE_TABLE_MIN = 18, FACE_TOP = 6;
-/** `who`: İlora / Lamir (their HD table pose, with every face layer) or a pictured stranger (`bun`, the café worker of
- *  u6d4_c08: her table pose and its one open-mouth layer, shown while her recording's timeline is not closed — the
- *  timeline comes from her real recording, scripts/lib/lipsync-scene.json; she has no blink or smile layer). */
-export function TableFace({ who, text, playing, smile, place, keyboard }: { who: 'G' | 'B' | 'bun'; text: string; playing: boolean; smile?: boolean; place: number; keyboard?: boolean }) {
-  const stranger = who === 'bun';
+/** `who`: İlora / Lamir (their HD table pose, with every face layer) or a pictured stranger (SPEAK_STRANGER, e.g. the
+ *  café's waiter: the table pose and its one open-mouth layer, shown while the recording's timeline is not closed — the
+ *  timeline comes from the real recording in the pose's own voice, GIVE_ART_VOICE / scripts/lib/lipsync-scene.json;
+ *  no blink or smile layer). */
+export function TableFace({ who, text, playing, smile, place, keyboard }: { who: 'G' | 'B' | StrangerArt; text: string; playing: boolean; smile?: boolean; place: number; keyboard?: boolean }) {
+  const stranger = who !== 'G' && who !== 'B';
   const pose = TABLE_ART[who === 'G' ? 'ilora' : who === 'B' ? 'lamir' : who];
   const art = useArtFit();
   const report = useContext(ArtReport); const key = useId();
@@ -155,7 +158,7 @@ export function TableFace({ who, text, playing, smile, place, keyboard }: { who:
   const top = Math.max(FACE_TABLE_MIN, Math.round(FACE_TABLE_TOP * h / SCENE_FACE_H));
   // The pose's bottom rows are the fingertips: they rest on the table's edge (1 pt under it), all fingers seen.
   const ph = h - top - FACE_TOP + 1, pw = Math.round(ph * TABLE_RATIO);
-  const { mouth, closed, breathe } = useFace(stranger ? 'strangerF' : ROLE[who], text, playing, stranger ? false : smile, ph);
+  const { mouth, closed, breathe } = useFace(stranger ? GIVE_ART_VOICE[who] : ROLE[who], text, playing, stranger ? false : smile, ph);
   const talk = pose.talk;
   return <View onLayout={onLayout} style={[s.scene, { height: h }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
     <Image source={place} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
@@ -172,9 +175,9 @@ export function TableFace({ who, text, playing, smile, place, keyboard }: { who:
 /** V2 S3 “Mini dialoq” (approved mockup v3/S3.html .pfw/.pfi): the pictured stranger standing in the scene's left window,
  *  waist up — her table pose drawn `height` tall (the table edge and hands fall below the scene), with her one open-mouth
  *  layer while her own recording's timeline is not closed, and the same breathing as every talking face. */
-export function StrangerPose({ text, playing, height, left, top }: { text: string; playing: boolean; height: number; left: number; top: number }) {
-  const pose = TABLE_ART.bun, width = Math.round(height * TABLE_RATIO);
-  const { mouth, breathe } = useFace('strangerF', text, playing, false, height);
+export function StrangerPose({ art, text, playing, height, left, top }: { art: StrangerArt; text: string; playing: boolean; height: number; left: number; top: number }) {
+  const pose = TABLE_ART[art], width = Math.round(height * TABLE_RATIO);
+  const { mouth, breathe } = useFace(GIVE_ART_VOICE[art], text, playing, false, height);
   const talk = pose.talk;
   return <Animated.View pointerEvents="none" style={[{ position: 'absolute', width, height, top, left: Math.round(left - width / 2) }, breathe]}>
     <Image source={pose.src} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />

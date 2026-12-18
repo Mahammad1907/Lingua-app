@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import lipsync as L
 
 ROLES = ('girl', 'boy', 'friend')
-SCENE_ROLES = ('strangerF',)
+SCENE_ROLES = ('strangerF', 'strangerM')
 import json as _json
 SCENE = {r: set(v) for r, v in _json.load(open(os.path.join(ROOT, 'scripts/lib/lipsync-scene.json'), encoding='utf8')).items() if r in SCENE_ROLES}
 KEY = re.compile(r'^  ("(?:[^"\\]|\\.)*"): \{(.*)\},$')
@@ -56,8 +56,8 @@ def main():
     out = ['// Made by scripts/build-lipsync.py from the recordings of İlora (girl), Lamir (boy) and Tessa (friend) — do not edit by hand.',
            '// Text (audioKey) → voice → mouth timeline: a shape letter and how many 40 ms steps it lasts (scripts/lipsync.py).',
            '// X closed, B slightly open, A wide open, E wide (i), O round, F f/v. Used by src/components/design/TalkingFace.tsx.',
-           '// strangerF: only the lines a pictured stranger says on a V2 screen (scripts/lib/lipsync-scene.json).',
-           "export type LipRole = 'girl' | 'boy' | 'friend' | 'strangerF';", '',
+           '// strangerF / strangerM: only the lines a pictured stranger says on a V2 screen (scripts/lib/lipsync-scene.json).',
+           "export type LipRole = 'girl' | 'boy' | 'friend' | 'strangerF' | 'strangerM';", '',
            'export const LIP_SYNC: Record<string, Partial<Record<LipRole, string>>> = {']
     for key in sorted(table):
         out.append(f"  {key}: {{ " + ', '.join(f"{r}: '{table[key][r]}'" for r in ROLES + SCENE_ROLES if r in table[key]) + ' },')

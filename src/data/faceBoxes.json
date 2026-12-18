@@ -9,5 +9,16 @@
     "left": 24,
     "right": 196,
     "sha1": "ed56ef535553bf5dfdf0de85d6114241446924f8"
+  },
+  "cafeman": {
+    "file": "assets/screens/l1/table_cafeman.webp",
+    "w": 467,
+    "h": 700,
+    "top": 13,
+    "chin": 261,
+    "axis": 234,
+    "left": 118,
+    "right": 347,
+    "sha1": "e6f0d92642c6ce781e5029f82baf649888a85a5a"
   }
 }

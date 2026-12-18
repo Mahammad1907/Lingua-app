@@ -103,7 +103,11 @@ for (const [k, t] of Object.entries(T)) {
   const lines = voicedLines(t);
   for (const text of [t.audio, t.reply, ...t.situation.replies.map(r => r.text)]) {
     const role = lines.find(l => l.text === text)?.role;
-    ok(role === 'strangerF' && voiced(role, text), `${k}: “${text}” is said by the partner (strangerF) and is in the manifest`);
+    // The partner's own voice (Bölmə 6's V2 switch is on): at the café the waiter (“Ofisiant”, strangerM — one face,
+    // one person, owner 18 Dec 2026), at the office the colleague (strangerF).
+    const want = { main: 'strangerM', review: 'strangerF' }[k];
+    ok(k !== 'main' || t.situation.who === 'Ofisiant', 'main: the café partner is the waiter (Ofisiant)');
+    ok(role === want && voiced(role, text), `${k}: “${text}” is said by the partner (${want}) and is in the manifest`);
   }
   for (const x of t.situation.samples) ok(voiced('narrator', x), `${k}: example “${x}” is in the manifest`);
 }

@@ -4,19 +4,22 @@
 // without one. The key is the card id, `id@review` for its end-of-lesson version (it often happens somewhere else).
 import type { TABLE_PLACE } from './tableArt';
 
+/** A pictured partner without a character of their own: their table pose (TABLE_ART) and voice (GIVE_ART_VOICE). */
+export type StrangerArt = 'bun' | 'cafeman';
+
 export const SPEAK_PLACE: Record<string, keyof typeof TABLE_PLACE> = {
-  d4_c10: 'course', // Dərs 4: the course lounge, as the lesson's other screens (d4_c05 L1)
+  d4_c10: 'course', // Dərs 4: İlora at the course lounge (L1 and S3 are at the café, 18 Dec 2026)
   'd4_c10@review': 'course', // the same course, in the evening
   u6d4_c08: 'cafe', // Bölmə 6 Dərs 4: the café worker at the counter (the review is at an office: no picture there)
-  d4_c12: 'course', // S3: a new acquaintance in the course lounge (Dərs 4's place)
-  'd4_c12@review': 'course', // the review: a break at the course, the same lounge
+  d4_c12: 'cafe', // S3: the café's new waiter (owner, 18 Dec 2026: one face, one person — the apron face is the waiter)
+  'd4_c12@review': 'cafe', // the review: after class at the same café
 };
 
-/** A partner without a character of their own, drawn at the table: the pose (TABLE_ART) for the card. Her voice must be
- *  the pose's voice (strangerF) and her line must have a mouth timeline (scripts/lib/lipsync-scene.json) —
- *  check-screens checks both. */
-export const SPEAK_STRANGER: Record<string, 'bun'> = {
-  u6d4_c08: 'bun', // “Kafe işçisi”, a woman (strangerF), as on the lesson's other café screens
-  d4_c12: 'bun', // S3 “Kursdan tanış” (strangerF): the same picture as the course guests in R1 / L1
-  'd4_c12@review': 'bun',
+/** A partner without a character of their own, drawn at the table: the pose (TABLE_ART) for the card. Their voice must
+ *  be the pose's voice (GIVE_ART_VOICE) and every line they say must have a mouth timeline
+ *  (scripts/lib/lipsync-scene.json) — check-screens checks both. One face is one person (check-screens: one name). */
+export const SPEAK_STRANGER: Record<string, StrangerArt> = {
+  u6d4_c08: 'cafeman', // the café's waiter (“Ofisiant”, strangerM) — the same man as in Bölmə 1 (L1, S3)
+  d4_c12: 'cafeman', // S3 “Ofisiant” (strangerM); the bun face is Nora, never a stranger (owner, 18 Dec 2026)
+  'd4_c12@review': 'cafeman',
 };

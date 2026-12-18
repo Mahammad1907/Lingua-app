@@ -27,10 +27,12 @@ const markColor = (m: Mark, fallback: string) => m === 'correct' ? d.greenText :
 const portraits = { G: require('../../../assets/characters/girl.webp'), B: require('../../../assets/characters/boy.webp'), F: require('../../../assets/characters/friend.webp') } as const;
 const portraitRole = { G: 'girl', B: 'boy', F: 'friend' } as const;
 const portraitRing = { G: d.purple, B: d.orange, F: '#14B8A6' } as const;
-/** V2 chat faces: the R1 guests' still poses (assets/screens/r1; mouth closed). The crop is never written by hand: the head box
+/** V2 chat faces: the R1 guests' still poses (assets/screens/r1; mouth closed) and the café waiter's table pose. The crop is never written by hand: the head box
  *  is measured from the picture (scripts/measure-faces.py → faceBoxes.json) and placed by the avatar standard (avatarStandard.ts). */
 const FACES = {
   bun: { src: require('../../../assets/screens/r1/bun_neutral.webp'), box: FACE_BOXES.bun, label: 'Nora' },
+  // The café's waiter: his table pose (the S1 / S3 scene's own picture, no second file), head box measured.
+  cafeman: { src: require('../../../assets/screens/l1/table_cafeman.webp'), box: FACE_BOXES.cafeman, label: 'Ofisiant' },
 } as const;
 export type FaceArt = keyof typeof FACES;
 export function Avatar({ who, size = 34, talking = false, face, label }: { who: Who; size?: number; talking?: boolean; face?: FaceArt; /** who the face is here (“Kafe işçisi”), else FACES' own label */ label?: string }) {

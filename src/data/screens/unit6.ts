@@ -9,10 +9,12 @@ import type { ScreenOverride } from './index';
 
 /** A V2 speaking screen over an old voice card whose content stays word for word the same: only the screen and the
  *  channel are new (the card is already a Situasiya task: its parts, samples and reactions come with it). */
-function speakOver(id: string, channel: VoiceTask['channel'], reviewChannel: VoiceTask['channel']): ScreenOverride {
+function speakOver(id: string, channel: VoiceTask['channel'], reviewChannel: VoiceTask['channel'], who?: string): ScreenOverride {
   const old = lesson4.cards.find(c => c.id === id) as VoiceTask & { review: Omit<VoiceTask, 'id' | 'number' | 'type'> };
   const { id: _id, number: _n, hintAssists: _h, review, ...rest } = old;
-  return { ...rest, screen: 'S1.cavab', channel, review: { ...review, screen: 'S1.cavab', channel: reviewChannel } };
+  // `who`: the pictured person's name on the screen (one face, one person — owner, 18 Dec 2026); it also picks the voice.
+  const situation = who && rest.situation ? { ...rest.situation, who } : rest.situation;
+  return { ...rest, ...(situation ? { situation } : {}), screen: 'S1.cavab', channel, review: { ...review, screen: 'S1.cavab', channel: reviewChannel } };
 }
 
 /** S2 “Do you like X?” to a named partner: the question alone, the name at the front or the back (LEAD/TAIL carry it). */
@@ -63,8 +65,9 @@ function askAndAct(): ScreenOverride {
 }
 
 export const unit6Screens: Record<string, ScreenOverride> = {
-  // The café worker (bun, strangerF) at the counter offers “Cheese?”; the review: a colleague at the office, face to face.
-  u6d4_c08: speakOver('u6d4_c08', 'face', 'face'),
+  // The café's waiter (the apron face, strangerM — the man the learner met in Bölmə 1) offers “Cheese?”; the review: a
+  // colleague at the office, face to face (no picture).
+  u6d4_c08: speakOver('u6d4_c08', 'face', 'face', 'Ofisiant'),
   // S2 (waits for pictures — SCREENS_WAITING): ask Tessa, hear “No, I don't.”, give the coffee without milk; review:
   // İlora, tea, “Yes, I do.”, add sugar (the review's text follows the approved main text; owner's decision list).
   u6d2_c07: askAndAct(),

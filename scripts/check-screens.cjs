@@ -222,6 +222,11 @@ const APPROVED_SHORTS = {
   // S1 (owner, 17 Dec 2026): the same decision as d4_c09 — the line no longer hands over “And you?”.
   d4_c10: { 'Öz halını de, sonra onun da halını soruş.': 'Halını de və “And you?” soruş.' },
 };
+// The ONLY explanation reasons changed (owner, 18 Dec 2026: one face, one person — the neighbour's face is Nora): per
+// task, new reason → the old reason it replaces.
+const APPROVED_REASONS = {
+  d4_c09: { 'Nora soruşdu, sən cavab verib eyni sualı ona qaytarırsan.': 'Qonşun soruşdu, sən cavab verib eyni sualı ona qaytarırsan.' },
+};
 // S1 (owner's S1 task, 17 Dec 2026): the task text is new (situation, no answer in it); the situation, the partner's
 // reaction and the channel are new fields. Everything else is the old card's.
 const S1_NEW_TEXT = ['prompt'], S1_NEW_KEYS = ['situation', 'reply', 'channel'];
@@ -230,12 +235,17 @@ const S1_NEW_TEXT = ['prompt'], S1_NEW_KEYS = ['situation', 'reply', 'channel'];
 const S3_NEW_TEXT = ['prompt', 'why'], S3_NEW_KEYS = ['dialogue'];
 function sameContentProblems(id, o, old, free = [], extra = []) {
   const out = [];
-  const back = x => (x && x.variants ? { ...x, variants: x.variants.map(v => (APPROVED_SHORTS[id]?.[v.short] ? { ...v, short: APPROVED_SHORTS[id][v.short] } : v)) } : x);
+  const backOne = v => {
+    const x = APPROVED_SHORTS[id]?.[v.short] ? { ...v, short: APPROVED_SHORTS[id][v.short] } : v;
+    return APPROVED_REASONS[id]?.[x.explain?.reason] ? { ...x, explain: { ...x.explain, reason: APPROVED_REASONS[id][x.explain.reason] } } : x;
+  };
+  const back = x => (x && x.variants ? { ...x, variants: x.variants.map(backOne) } : x);
   const a = back(o), ar = back(o.review);
   for (const k of CONTENT_KEYS) if (!free.includes(k) && JSON.stringify(a[k]) !== JSON.stringify(old[k])) out.push(`${id}: “${k}” köhnə kartdakından fərqlidir`);
   for (const k of CONTENT_KEYS) if (!free.includes(k) && JSON.stringify(ar?.[k]) !== JSON.stringify(old.review?.[k])) out.push(`${id} (təkrar): “${k}” köhnə kartdakından fərqlidir`);
   // Every approved line must really be in use (a stale approval would hide a later change).
   for (const n of Object.keys(APPROVED_SHORTS[id] ?? {})) if (![...o.variants, ...(o.review?.variants ?? [])].some(v => v.short === n)) out.push(`${id}: təsdiqlənmiş “${n}” sətri işlənmir`);
+  for (const n of Object.keys(APPROVED_REASONS[id] ?? {})) if (![...o.variants, ...(o.review?.variants ?? [])].some(v => v.explain?.reason === n)) out.push(`${id}: təsdiqlənmiş izah “${n}” işlənmir`);
   // Nothing else may come in: only the screen and the chat are new (review 16 Dec 2026: sample / tiles / choices slipped by).
   const keys = x => Object.keys(x ?? {}).filter(k => !['id', 'number', 'hintAssists', 'review', 'screen', 'chat', 'parts', ...extra].includes(k)).sort().join(',');
   if (keys(o) !== keys(old)) out.push(`${id}: köhnə kartda olmayan sahə var (${keys(o)} ≠ ${keys(old)})`);
@@ -517,9 +527,45 @@ errors.push(...sceneProblems(SPEAK_PLACE, SPEAK_STRANGER, onLessons));
   const bad = (what, places, strangers, needle) => assert.ok(sceneProblems(places, strangers, onLessons).some(e => e.includes(needle)), `${what} (“${needle}” gözlənilirdi)`);
   bad('ofisdəki təkrar kafe şəklini almamalıdır', { ...SPEAK_PLACE, 'u6d4_c08@review': 'cafe' }, { ...SPEAK_STRANGER, 'u6d4_c08@review': 'bun' }, 'lipsync-scene.json');
   bad('S1 / S3 olmayan kart səhnə ala bilməz', { ...SPEAK_PLACE, d4_c09: 'course' }, SPEAK_STRANGER, 'S1 üz-üzə və ya S3 kartı deyil');
-  bad('kafe işçisi başqa səslə danışa bilməz', SPEAK_PLACE, { ...SPEAK_STRANGER, u6d4_c08: 'cafeman' }, 'strangerM səsi ilə');
+  bad('ofisiant başqa səslə danışa bilməz', SPEAK_PLACE, { ...SPEAK_STRANGER, u6d4_c08: 'bun' }, 'strangerF səsi ilə');
   bad('yeri olmayan səhnə tutulmalıdır', {}, SPEAK_STRANGER, 'yer (SPEAK_PLACE) yoxdur');
   bad('olmayan kart tutulmalıdır', { nope_c99: 'cafe' }, {}, 'belə kart tətbiqdə yoxdur');
+}
+// One face, one person (owner, 18 Dec 2026): a picture is always the same person in a unit — the R1 guest, the L1
+// person, the W1 chat face, the S1 / S3 pictured partner. Its name on screen is the same on every card (Nora, Ofisiant).
+// One card's two versions tell the same moment twice, so there an unnamed guest may be described by what they do
+// (R1 d4_c02: “Ad kartı boş olan qonaq” / “Xoş söz deyən qonaq”); across cards the name must be the same.
+function facePeople(lessons, strangers) {
+  const seen = new Map(); // `unit|art` → Map(name → where)
+  const add = (unit, art, name, where) => {
+    if (!art || !name) return;
+    const k = `${unit}|${art}`;
+    if (!seen.has(k)) seen.set(k, new Map());
+    const card = where.split('@')[0];
+    if (![...seen.get(k)].some(([n, w]) => n === name || w.split('@')[0] === card)) seen.get(k).set(name, where);
+  };
+  for (const l of lessons) {
+    const unit = l.unit ?? 1;
+    for (const c of [...l.cards, ...(l.pool ?? [])]) {
+      if (!L.isTask(c)) continue;
+      for (const [t0, tag] of [[c, ''], ...(c.review ? [[L.reviewTask(l, c.id), '@review']] : [])]) {
+        const t = resolveNames(t0), where = `${c.id}${tag}`;
+        for (const p of t.people ?? []) add(unit, t.guests?.[p.id]?.art, p.label, where);
+        for (const p of t.give?.people ?? []) add(unit, p.art, p.label, where);
+        if (t.chat?.face) add(unit, t.chat.face, t.chat.partner, where);
+        const art = strangers[where] ?? (tag ? undefined : strangers[c.id]);
+        if (art && t.screen) add(unit, art, t.dialogue?.role?.name ?? t.situation?.who, where);
+      }
+    }
+  }
+  const out = [];
+  for (const [k, names] of seen) if (names.size > 1) out.push(`bir sifət — bir adam: ${k} ${[...names].map(([n, w]) => `“${n}” (${w})`).join(', ')}`);
+  return out;
+}
+errors.push(...facePeople(onLessons, SPEAK_STRANGER));
+{
+  const two = facePeople(onLessons.map(l => ({ ...l, cards: l.cards.map(c => (c.id === 'd4_c05' ? { ...c, give: { ...c.give, people: c.give.people.map(p => (p.art === 'bun' ? { ...p, label: 'Qadın' } : p)) } } : c)) })), SPEAK_STRANGER);
+  assert.ok(two.some(e => e.includes('1|bun')), 'eyni sifətə ikinci ad tutulmalıdır (bir sifət — bir adam)');
 }
 // S3 d4_c12 on the real task: turn 1 is the old card (every answer it took is still right; one part → held, “I fine” →
 // a mistake, never held); asking back tags “andYou” (her “OK, thanks!”); turn 2 is a goodbye. Broken copies fail on their rule.

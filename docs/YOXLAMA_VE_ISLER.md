@@ -22,6 +22,7 @@ Son yenilənmə: **17 dekabr 2026 (S3 “Mini dialoq” d4_c12 + yoxlayıcı dü
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+- [ ] **18 Dek — Ofisiant:** Bölmə 1 Dərs 4 S3 (d4_c12) və L1 (d4_c05) kafedədir, danışan önlüklü kişi, səsi kişi səsidir, ağzı səslə tərpənir; Bölmə 6 Dərs 4 “Cheese?” da kişi səsi ilə (ilk dəfə səs yüklənir). Nora: L1 seçimi, W1 başlığı.
 
 ### 🆕 17 dekabr (8) — Sürüşmə mərhələ 2: izah hissələrə bölünür, kəsik mətn yoxdur (yalnız brauzerdə yoxlanıb, 5 ölçü; hesabat `docs/ekran-v2/vizual/audit/SURUSME_360x640.md` §7)
 - [ ] **Müəllim izahı, kiçik telefon** (məs. Bölmə 6 Dərs 7 “What's your favorite food?” izahı): sığmayanda yuxarıda “1/2” görünür, alt düymə “Davam et”; 2-ci hissədə “← 2/2” — oxla geri qayıtmaq olur; “Başa düşdüm” yalnız son hissədədir. Mətnin heç biri itməyib.
@@ -650,7 +651,7 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 ## 3. Sənin qərarını gözləyənlər
 
 ### 17 Dek (S1 → S3 → S2 tapşırığı)
-- [ ] **Bir sifət — bir adam (sahib, 18 Dek: A):** topuzlu qadın Dərs 4-də hər yerdə Nora oldu (R1 məclis, L1 “Kişi / Nora / İlora”, W1 mesaj). Qalan 2 yer başqa adamdır və eyni sifəti göstərir: S3 d4_c12 “Kursdan tanış” (ilk sətri “Nice to meet you!” — Nora ola bilməz, onunla məclisdə tanış olmuşuq) və Bölmə 6 u6d4_c08 “Kafe işçisi”. Seçim: yeni qadın şəkli, yoxsa kafedəki kişi (yeni kişi səsi).
+- [x] **Bir sifət — bir adam (sahib, 18 Dek):** topuzlu qadın Bölmə 1-də hər yerdə **Nora** (R1 məclis, L1, W1); önlüklü kişi **Ofisiant** — L1 (kafeyə köçdü), S3 d4_c12 (kafedə yeni ofisiant, kişi səsi) və Bölmə 6 u6d4_c08 (tanış ofisiant “Cheese?”). 5 yeni kişi səsi sətri (3 tətbiqdə ~49 KB, 2 yüklənən), ağız hərəkəti ölçüldü; `check-screens` “bir sifət — bir adam” yoxlaması (bir kartın iki variantında təsvir dəyişə bilər). Yeni şəkil yoxdur. `OK, thanks!` (kişi) -17.8 LUFS — normadan 0.8 LU sakit, qulaqla yoxla.
 - [ ] **Gecə işi 18 Dek — S2 qərarları** (`docs/ekran-v2/vizual/GECE_HESABAT_18DEK.md` §8): S2 məlumat qatı hazır və açar arxasındadır (`SCREENS_WAITING`); təkrar mətni (İlora/çay/şəkər), yeni ipucu, 4 yeni diktor səsi, mikrofon variantı, DE/RU düzəlişləri, branch adı — sənin cavabını gözləyir.
 - [ ] **S2 u6d2_c07 başlaya bilmir — şəkil:** Tessanın masa pozası (`sehne/p2_tessa_table.png`) barmaqları kəsikdir, tətbiqdə webp yoxdur. ChatGPT promptu: `docs/ekran-v2/vizual/v3/SEKIL_EHTIYACLARI.md` §2 (çıxış 467×700 webp ≈ 40 KB). Şəkli göndər, sonra S2-ni qururam.
 - [ ] **S2 qəhvə dəsti (ölçüldü):** `coffee_black` 17.0 KB, `coffee_milk` 16.6 KB, `milk_jug` 16.9 KB = 50.5 KB, `props_coffee.webp`-dən kəsilir (ağ porselen üslub, `tea_cup`-dan fərqli). Tətbiqə qoyum (Bölmə 6 → yüklənən hissə, yoxsa tətbiqin içi)? Bütün U5–U6 şəkil planı (~185 KB, plate prompts) eyni sənəddədir.

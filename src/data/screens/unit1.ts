@@ -9,10 +9,15 @@ import type { ScreenOverride } from './index';
 /** A V2 screen over an old card whose content stays word for word the same (only how it is drawn changes). `shorts`:
  *  the only text changes, each one approved by the owner (old wrong-answer line → new one); check-screens holds the same
  *  approved list and fails on any other difference. */
-function sameContent(id: string, screen: WriteTask['screen'], extra: Partial<WriteTask>, shorts: Record<string, string> = {}): ScreenOverride {
+function sameContent(id: string, screen: WriteTask['screen'], extra: Partial<WriteTask>, shorts: Record<string, string> = {}, reasons: Record<string, string> = {}): ScreenOverride {
   const old = lesson4.cards.find(c => c.id === id) as WriteTask & { review: Omit<WriteTask, 'id' | 'number' | 'type'> };
   const { id: _id, number: _n, hintAssists: _h, review, ...rest } = old;
-  const reword = (vs: WriteTask['variants']) => vs.map(v => (v.short && shorts[v.short] ? { ...v, short: shorts[v.short] } : v));
+  // Only the owner-approved lines change (check-screens APPROVED_SHORTS / APPROVED_REASONS): a wrong-answer line, an
+  // explanation's reason.
+  const reword = (vs: WriteTask['variants']) => vs.map(v => {
+    const x = v.short && shorts[v.short] ? { ...v, short: shorts[v.short] } : v;
+    return reasons[x.explain.reason] ? { ...x, explain: { ...x.explain, reason: reasons[x.explain.reason] } } : x;
+  });
   return { ...rest, ...extra, variants: reword(rest.variants), screen, review: { ...review, ...extra, variants: reword(review.variants), screen } };
 }
 
@@ -159,18 +164,18 @@ export const unit1Screens: Record<string, ScreenOverride> = {
     why: 'I’m not great — Çox yaxşı deyiləm.',
     hint: 'Hər cavabı sonuna qədər dinlə.',
     prompt: 'Kim özünü yaxşı hiss etmir?\nDinlə və çayı ona ver.',
-    give: { place: 'course', item: 'tea', thanks: 'Thanks!', narrowNote: 'Səsdə “not” sözü varmı? Diqqətlə dinlə.', people: [
-      { label: 'Kişi', art: 'cafeman', voice: 'strangerM', line: "I'm fine, thanks." },
+    give: { place: 'cafe', item: 'tea', thanks: 'Thanks!', narrowNote: 'Səsdə “not” sözü varmı? Diqqətlə dinlə.', people: [
+      { label: 'Ofisiant', art: 'cafeman', voice: 'strangerM', line: "I'm fine, thanks." },
       { label: 'Nora', art: 'bun', voice: 'strangerF', line: "I'm not great." },
       { label: '{G}', art: 'ilora', voice: 'girl', line: "I'm fine, thanks!" },
     ] },
-    options: ['Kişi', 'Nora', '{G}'], answer: 'Nora',
-    // Kömək step 2: İlora goes dark (mockup L1_12), the man and Nora stay. The bun face is Nora everywhere in Dərs 4
-    // (R1 party, here, W1) — one face, one person (owner, 18 Dec 2026).
+    options: ['Ofisiant', 'Nora', '{G}'], answer: 'Nora',
+    // Kömək step 2: İlora goes dark (mockup L1_12), the waiter and Nora stay. The bun face is Nora everywhere in Dərs 4
+    // (R1 party, here, W1) and the apron face is the café's waiter (here, S3, Bölmə 6) — one face, one person (owner, 18 Dec 2026).
     fewerDrop: ['{G}'],
     variants: [
-      pick('Kişi', 'Kişi “yaxşıyam” deyir. Çay özünü yaxşı hiss etməyənə lazımdır.',
-        ex("Nora — I'm not great.", 'Kişi “I’m fine, thanks” deyir: o yaxşıdır. Nora “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
+      pick('Ofisiant', 'Ofisiant “yaxşıyam” deyir. Çay özünü yaxşı hiss etməyənə lazımdır.',
+        ex("Nora — I'm not great.", 'Ofisiant “I’m fine, thanks” deyir: o yaxşıdır. Nora “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
       pick('{G}', '{G} “yaxşıyam” deyir. Çay özünü yaxşı hiss etməyənə lazımdır.',
         ex("Nora — I'm not great.", '{G} “I’m fine, thanks!” deyir: o yaxşıdır. Nora “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
     ],
@@ -181,14 +186,14 @@ export const unit1Screens: Record<string, ScreenOverride> = {
       prompt: 'Kim özünü yaxşı hiss etmir?\nDinlə və suyu ona ver.',
       give: { place: 'cafe', item: 'water', thanks: 'Thanks!', narrowNote: 'Səsdə “not” sözü varmı? Diqqətlə dinlə.', people: [
         { label: '{B}', art: 'lamir', voice: 'boy', line: "I'm not great." },
-        { label: 'Kişi', art: 'cafeman', voice: 'strangerM', line: "I'm fine, thanks." },
+        { label: 'Ofisiant', art: 'cafeman', voice: 'strangerM', line: "I'm fine, thanks." },
         { label: '{G}', art: 'ilora', voice: 'girl', line: "I'm fine, thanks!" },
       ] },
-      options: ['{B}', 'Kişi', '{G}'], answer: '{B}',
-      fewerDrop: ['Kişi'],
+      options: ['{B}', 'Ofisiant', '{G}'], answer: '{B}',
+      fewerDrop: ['Ofisiant'],
       variants: [
-        pick('Kişi', 'Kişi “yaxşıyam” deyir. Su özünü yaxşı hiss etməyənə lazımdır.',
-          ex("{B} — I'm not great.", 'Kişi “I’m fine, thanks” deyir: o yaxşıdır. {B} “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
+        pick('Ofisiant', 'Ofisiant “yaxşıyam” deyir. Su özünü yaxşı hiss etməyənə lazımdır.',
+          ex("{B} — I'm not great.", 'Ofisiant “I’m fine, thanks” deyir: o yaxşıdır. {B} “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
         pick('{G}', '{G} “yaxşıyam” deyir. Su özünü yaxşı hiss etməyənə lazımdır.',
           ex("{B} — I'm not great.", '{G} “I’m fine, thanks!” deyir: o yaxşıdır. {B} “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
       ],
@@ -201,6 +206,9 @@ export const unit1Screens: Record<string, ScreenOverride> = {
   d4_c09: sameContent('d4_c09', 'W1.sesli', { chat: { partner: 'Nora', from: 'other', lines: [], reply: '😊', face: 'bun' }, parts: feelingBack }, {
     'Halını da de.': 'Əvvəlcə öz halını de.',
     'Halını de və “And you?” soruş.': 'Öz halını de, sonra onun da halını soruş.',
+  }, {
+    // The neighbour is Nora now (one face, one person — owner, 18 Dec 2026).
+    'Qonşun soruşdu, sən cavab verib eyni sualı ona qaytarırsan.': 'Nora soruşdu, sən cavab verib eyni sualı ona qaytarırsan.',
   }),
   // S1 “Danış” — İlora at the table asks; the learner answers and asks back (S1_HAZIRLIQ §0, v3/S1_plan template A).
   // The rule, the samples' answers and the explanations are the old card's; the two parts give “Bir hissə qaldı!”; İlora
@@ -214,6 +222,6 @@ export const unit1Screens: Record<string, ScreenOverride> = {
   }, { 'Halını de və “And you?” soruş.': 'Öz halını de, sonra onun da halını soruş.' }),
   // S3 “Mini dialoq” — Tanışlıq və hal (mockup v3/S3.html, frames S3_01–S3_14).
   d4_c12: voiceOver('d4_c12', 'S3.budaq',
-    talkOver('d4_c12', 'Kursda yeni tanışla indicə adlarınızı dediniz.\nHər dediyinə cavab ver.', { name: 'Kursdan tanış', mood: 'Əhvalın: 😊', reason: 'Dərsə tələsirsən ⏰' }, false),
-    talkOver('d4_c12', 'Kursun fasiləsidir. Qrupdan yeni yoldaşla indicə adlarınızı dediniz.\nHər dediyinə cavab ver.', { name: 'Qrupdan yoldaş', mood: 'Əhvalın: 😊', reason: 'Avtobusa tələsirsən ⏰' }, true)),
+    talkOver('d4_c12', 'Kafedə yeni ofisiantla indicə adlarınızı dediniz.\nHər dediyinə cavab ver.', { name: 'Ofisiant', mood: 'Əhvalın: 😊', reason: 'Dərsə tələsirsən ⏰' }, false),
+    talkOver('d4_c12', 'Dərsdən sonra kafedəsən. Yeni ofisiantla indicə adlarınızı dediniz.\nHər dediyinə cavab ver.', { name: 'Ofisiant', mood: 'Əhvalın: 😊', reason: 'Avtobusa tələsirsən ⏰' }, true)),
 };
