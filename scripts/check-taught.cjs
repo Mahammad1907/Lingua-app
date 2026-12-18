@@ -61,6 +61,9 @@ function asks(t) {
   if (t.type === 'choice') (t.chatPick?.lines || []).forEach(l => add('chat', l.text));
   // V2 L1 “Kimə?”: every person's line and the target's “Thanks!” are heard English (Opus L1 review, 16 Dec 2026).
   if (t.type === 'choice' && t.give) { t.give.people.forEach(p => add('give', p.line)); add('give', t.give.thanks); }
+  // V2 L1 “Hazırla” / S1.novbe (Faza 1): the heard order, the customer's thanks and the two people's lines at the table.
+  if (t.type === 'choice') { (t.dialog || []).forEach(l => add('dialog', l.text)); add('thanks', t.prepare?.thanks?.text); }
+  if (t.type === 'voice') (t.overheard?.people || []).forEach(p => add('overheard', p.line));
   if (t.type === 'profile') t.rows.forEach(r => { (r.options || []).forEach(o => add('row', o)); add('row', r.answer); });
   if (t.type === 'match') {
     if (t.mode !== 'order') t.rows.forEach(r => add('row', r.en));
@@ -75,10 +78,13 @@ function asks(t) {
   return out;
 }
 
+const problems = [];
+// One pass over the lessons in order; `only` (a set of task ids) reports the problems of those tasks alone.
+function taughtPass(lessons, only) {
 const names = new Set();
 const known = new Set();
-const problems = [];
-for (const raw of designLessons) {
+const report = (id, msg) => { if (!only || only.has(id)) problems.push(msg); };
+for (const raw of lessons) {
   const lesson = L.resolveLesson(raw);
   // Names used in the lesson are not vocabulary.
   collectLessonNames(lesson, names);
@@ -86,7 +92,7 @@ for (const raw of designLessons) {
   const check = (card, t, label) => {
     for (const [where, text] of asks(t)) {
       const missing = untaughtWords(text, here, names);
-      if (missing.length) problems.push(`Dərs ${lesson.order} ${card.id}${label} ${where}: “${text}” — öyrədilməyib: ${missing.join(', ')}`);
+      if (missing.length) report(card.id, `Dərs ${lesson.order} ${card.id}${label} ${where}: “${text}” — öyrədilməyib: ${missing.join(', ')}`);
     }
   };
   lesson.cards.forEach((card, i) => {
@@ -96,18 +102,29 @@ for (const raw of designLessons) {
     const entries = (lesson.vocabulary || []).filter(v => v.teachCard === card.id);
     if (entries.length) {
       const earlier = lesson.cards.slice(0, i).filter(c => c.type !== 'intro').flatMap(c => textsOf(c));
-      problems.push(...freshProblems({ task: card, entries, known: here, earlier, unit: raw.unit, where: `Dərs ${lesson.order} ${card.id}` }));
+      freshProblems({ task: card, entries, known: here, earlier, unit: raw.unit, where: `Dərs ${lesson.order} ${card.id}` }).forEach(m => report(card.id, m));
       entries.forEach(v => words(v.word).forEach(w => here.add(w)));
     }
     check(card, card, '');
   });
   // A pool task comes after the whole lesson: it cannot teach a new word.
-  for (const t of raw.pool ?? []) for (const v of lesson.vocabulary || []) if (v.teachCard === t.id) problems.push(`Dərs ${lesson.order} ${t.id} (pool): pool tapşırığı yeni söz öyrədə bilməz (“${v.word}”)`);
+  for (const t of raw.pool ?? []) for (const v of lesson.vocabulary || []) if (v.teachCard === t.id) report(t.id, `Dərs ${lesson.order} ${t.id} (pool): pool tapşırığı yeni söz öyrədə bilməz (“${v.word}”)`);
   for (const card of lesson.cards) if (L.isTask(card) && card.review) check(card, L.reviewTask(lesson, card.id), ' (təkrar)');
   // Repeat pool (3 Dec 2026): pool tasks come after the whole lesson, so they may use every word the lesson taught.
   // The pool is checked with the names filled in (as the screen shows it), like the lesson's own cards.
   for (const t of lesson.pool ?? []) if (L.isTask(t)) { check(t, t, ' (pool)'); if (t.review) check(t, L.reviewTask(lesson, t.id), ' (pool, təkrar)'); }
   here.forEach(w => known.add(w));
+}
+}
+taughtPass(designLessons);
+// Faza 1 (Opus review, 18 Dec 2026): the overrides that wait (SCREENS_WAITING) are read too, as they will be shown,
+// so an untaught word never reaches the release day unseen. Only their own problems count (the order rule below
+// judges the lessons as the app has them).
+{
+  const { rawDesignLessons } = require('../src/data/designLessons.ts');
+  const { withScreens } = require('../src/data/screens/index.ts');
+  const { SCREENS_ON, SCREENS_WAITING } = require('../src/config/screensPilot.ts');
+  if (SCREENS_WAITING.size) taughtPass(rawDesignLessons.map(raw => withScreens(raw, SCREENS_ON, new Set())), SCREENS_WAITING);
 }
 
 // Variety (user, 13 Nov 2026): no template. The same screen type never comes twice in a row
@@ -194,6 +211,13 @@ for (const raw of designLessons) {
   }
 }
 
+// The Faza 1 heard lines are read (made-up tasks): the L1.hazirla order and thanks, the S1.novbe table talk.
+{
+  const seen = t => asks(t).map(([w, x]) => `${w}:${x}`);
+  const prep = seen({ type: 'choice', options: [], variants: [], dialog: [{ from: 'B', text: 'Can I have a salad?' }], prepare: { thanks: { from: 'B', text: 'Oh, thanks!' } } });
+  const nov = seen({ type: 'voice', rule: { answers: [] }, variants: [], overheard: { people: [{ line: "I'm not great." }] } });
+  if (!prep.includes('dialog:Can I have a salad?') || !prep.includes('thanks:Oh, thanks!') || !nov.includes("overheard:I'm not great.")) problems.push('L1.hazirla / S1.novbe: eşidilən sətirlər check-taught-da oxunmur');
+}
 // The W1.qaralama draft is read (a made-up task: the pilot drafts still wait in SCREENS_WAITING, so the app has none yet).
 if (!asks({ type: 'write', rule: { answers: [] }, variants: [], draft: { text: 'No, thanks. I have full.', kind: 'literal' } }).some(([w, x]) => w === 'draft' && x === 'No, thanks. I have full.')) problems.push('W1.qaralama: qaralama check-taught-da oxunmur');
 

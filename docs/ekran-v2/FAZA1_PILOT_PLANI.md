@@ -121,9 +121,11 @@ Monotonluq riski: D4-də 3 çat ekranı var (c06, c07, c09) və 3 S1 (c10, c08, 
 | W1.qaralama + u6d6_c06 + d4_p2 | deny-list, `literal`/`be`/`polite` variantları, dəyişməmiş qaralama səhv sayılır; check-remote-audio | Opus | 4–6 saat + maket/Codex | 20:26 / 20:50 (kod 4, yoxlama 3; maket: export 2 + şəkillər 9 gözləmə, Codex sənədləri 2, düzəliş + yoxlama 4) |
 | L1.hazirla + u6d5_c08 | lövhə testi (artıq şey → `hearing`), gizli dialoq, check-remote-images (yeni 2 şəkil), səs kimliyi | Opus | 8–12 saat + şəkil + maket/Codex | 20:08 / 20:44 (kod ~16, yoxlama ~8, gözləmə ~14; səsləndirmə 1 sətir) |
 | d4_p3 (L1.kime) | `L1.kime` qaydası, `facePeople`, check-pools, check-taught | Sonnet | 0,5–1 saat | 19:59 / 20:06 (kod ~4, yoxlama ~3) |
-| Hamısı | `check-all` (0 səhv / 0 paket yoxdur), `screens-switch-test`, GitHub `fit.yml`, `check-voice-identity` (`fix` siyahısı böyümür) | — | — | |
+| Hamısı | `check-all` (0 səhv / 0 paket yoxdur), `screens-switch-test`, GitHub `fit.yml`, `check-voice-identity` (`fix` siyahısı böyümür) | — | — | 20:54 / 21:30: 3 birləşdirmə (~20 dəq, münaqişələr əl ilə), check-all 3 dəfə (~3 dəq hər biri), Sonnet məzmun rəyi 2 dəfə (~1 dəq), Opus kod rəyi + təkrar (~3,5 dəq), düzəlişlər (~10 dəq); `screens-switch-test` OFF-da 2 köhnə xəta (Faza 1-dən əvvəl də var, aşağıda) |
 
-Cəmi ≈ 22–34 saat, maket, Codex və şəkil gözləmələri xaric. Bu təxmindir. **Ölçmə:** hər tapşırıq üçün başlama və bitmə vaxtı bu cədvələ yazılacaq (commit vaxtı ilə). Faza 2+ hesablaması ona əsaslanacaq.
+Cəmi ≈ 22–34 saat, maket, Codex və şəkil gözləmələri xaric. Bu təxmindir.
+
+**Faktiki (18 Dek 2026):** pilot 19:45-də başladı, 21:30-da bitdi — **real vaxt ≈ 1 saat 45 dəq** (4 agent paralel). Agentlərin cəmi: kodlaşdırma ≈ 67 dəq, yoxlama ≈ 40 dəq, gözləmə (export, ekran şəkilləri, switch-test) ≈ 45 dəq; birləşdirmə + rəy + düzəliş ≈ 35 dəq. Təxmin (22–34 saat) iş saatı idi və çox böyük çıxdı: mövcud ekran kodu, yoxlayıcılar və səs sistemi hazır olduğu üçün hər rejim 15–36 dəqiqəyə yazıldı. Faza 2 üçün əsas: **bir tapşırıq qrupu (eyni rejim) ≈ 15–30 dəq agent vaxtı + qrup sonunda bir rəy**; ən uzun hissə yeni rejimin maketi və gözləmədir, məzmun deyil. **Ölçmə:** hər tapşırıq üçün başlama və bitmə vaxtı bu cədvələ yazılacaq (commit vaxtı ilə). Faza 2+ hesablaması ona əsaslanacaq.
 
 ## 8. Sahib sualları
 
