@@ -1,4 +1,5 @@
 // Pure lesson logic for the redesigned lesson screens (no React, so it can be tested in Node).
+import { isS1 } from '../data/designLessonTypes';
 import type { DesignLesson, DesignTask, DragTask, ExplainCard, Explanation, IntroCard, MatchTask, ProfileTask, ReviewOf, TeachCard, TwoTask, Variant, WordCard } from '../data/designLessonTypes';
 import { CHARACTERS, resolveNames } from '../config/characters';
 import { assessPacketAnswer, normalizePacketAnswer, type PacketVerdict } from './packetAnswer';
@@ -492,7 +493,7 @@ export const partsMissing = (task: VoiceLike, value: string) => goalParts(task).
  *  language mistake, a partial slip or “Yoxlanmadı”. Spoken (Situasiya pilot u6d4_c08): the checker's own “missing” verdict. V2 S1 (owner, 17 Dec 2026:
  *  partial keeps the part said, asks for the rest) and written W1: the goal's parts, as above. */
 export const isMissingPart = (task: VoiceLike, g: Graded, value?: string) => task.type === 'voice'
-  ? Boolean(task.situation) && g.status === 'wrong' && (g.kind === 'missing' || (task.screen === 'S1.cavab' && value !== undefined && partsMissing(task, value)))
+  ? Boolean(task.situation) && g.status === 'wrong' && (g.kind === 'missing' || (isS1(task.screen) && value !== undefined && partsMissing(task, value)))
   : g.status === 'wrong' && value !== undefined && partsMissing(task, value);
 
 export function taskStatus(r: TaskRecord | undefined): TaskStatus {

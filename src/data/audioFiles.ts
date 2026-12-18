@@ -191,6 +191,7 @@ export const AUDIO_FILES: Record<string, Partial<Record<VoiceRole, number>>> = {
   "Goodbye!. Bye!": { narrator: require('../../assets/audio/narrator_f556f2ec47.m4a') },
   "Goodbye, Ilora!": { narrator: require('../../assets/audio/narrator_764988f535.m4a') },
   "Goodbye, [ad]!": { narrator: require('../../assets/audio/narrator_6ec5453254.m4a') },
+  "Great! 😄": { girl: require('../../assets/audio/girl_8fcec3ca22.m4a') },
   "Guliyeva? Can you spell it, please?": { narrator: require('../../assets/audio/narrator_41c76756d2.m4a') },
   "H, D": { narrator: require('../../assets/audio/narrator_88d45e4140.m4a') },
   "H, K, G.": { narrator: require('../../assets/audio/narrator_f1e2b7ab27.m4a'), strangerF: require('../../assets/audio/strangerF_0cd613faff.m4a') },

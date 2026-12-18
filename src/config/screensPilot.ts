@@ -12,7 +12,10 @@ export const SCREENS_ON: Record<number, boolean> = { 1: true, 6: true };
  *  (the one drawn has cut fingers) and the coffee set (50.5 KB, AGENTS 16: no picture is added without the owner's OK);
  *  docs/ekran-v2/vizual/v3/SEKIL_EHTIYACLARI.md. Taking an id out of this set is the same as turning a unit on: rebuild
  *  and run check-all (above). check-screens checks the waiting overrides with every other one. */
+/** Faza 1 (18 Dec 2026): every new override waits here until the owner accepts the phase (FAZA1_PILOT_PLANI §6). */
 export const SCREENS_WAITING: ReadonlySet<string> = new Set([
   'u6d5_c08', // Faza 1 pilot (18 Dec 2026): L1.hazirla, waits for its mockup approval, the salad/sandwich pictures and one recording
+  'd4_c08', // Faza 1 pilot: S1.novbe
+  'd4_c11', // Faza 1 pilot: S1.basla
   'd4_p3', // Faza 1 pilot (18 Dec 2026): L1.kime pool, waits for the owner's acceptance of Faza 1
 ]);

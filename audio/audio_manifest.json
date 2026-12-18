@@ -827,6 +827,7 @@
    "say": "I'm not great.",
    "sources": [
     "a1_en_b1_v2_d4/d4_c05/review",
+    "a1_en_b1_v2_d4/d4_c08",
     "a1_en_b1_v2_d4/d4_p3"
    ]
   },
@@ -4093,7 +4094,9 @@
    "text": "Great! 😄",
    "say": "Great.",
    "sources": [
-    "a1_en_b6_d7/u6d7_c08"
+    "a1_en_b6_d7/u6d7_c08",
+    "a1_en_b1_v2_d4/d4_c08",
+    "a1_en_b1_v2_d4/d4_c08/review"
    ]
   },
   {
@@ -4332,7 +4335,8 @@
     "a1_en_b1_v2_d4/d4_c06/review",
     "a1_en_b1_v2_d4/d4_c10",
     "a1_en_b1_v2_d4/d4_c10/review",
-    "a1_en_b4_d8/b4_d8_p3/review"
+    "a1_en_b4_d8/b4_d8_p3/review",
+    "a1_en_b1_v2_d4/d4_c08"
    ]
   },
   {
@@ -13240,7 +13244,9 @@
    "text": "I'm OK, thanks.",
    "say": "I'm OK, thanks.",
    "sources": [
-    "a1_en_b1_v2_d4/d4_p1/review"
+    "a1_en_b1_v2_d4/d4_p1/review",
+    "a1_en_b1_v2_d4/d4_c08",
+    "a1_en_b1_v2_d4/d4_c08/review"
    ]
   },
   {
@@ -26135,6 +26141,7 @@
    "sources": [
     "a1_en_b1_v2_d4/d4_c05",
     "a1_en_b3_d5a/u3d5a_c05",
+    "a1_en_b1_v2_d4/d4_c08/review",
     "a1_en_b1_v2_d4/d4_p3/review"
    ]
   },

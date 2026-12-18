@@ -33,7 +33,7 @@ export const offersPractice = (task: DesignTask, o: { reviewing: boolean; review
 export const PRACTICE: Record<ScreenMode, boolean> = { 'R1.kime': true, 'R1.cavabsiz': true, 'W1.sesli': true, 'L1.kime': true,
   // S1 uses the Situasiya retry (the first verdict stays, the retry is practice); S3 retries a turn inside the dialogue
   // (src/utils/screens/dialogue.ts); S2's wrong action is practice inside its own flow (src/utils/screens/askAct.ts).
-  'S1.cavab': false, 'S3.budaq': false, 'S2.hazirla': false,
+  'S1.cavab': false, 'S1.basla': false, 'S1.novbe': false, 'S3.budaq': false, 'S2.hazirla': false,
   // L1 “Hazırla” (Faza 1): as L1 “Kimə?” — the counter starts again, a practice miss puts the right things on the tray.
   'L1.hazirla': true };
 

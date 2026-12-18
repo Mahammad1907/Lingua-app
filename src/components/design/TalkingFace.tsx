@@ -213,6 +213,52 @@ export function TableFace({ who, text, playing, smile, place, keyboard, listenin
   </View>;
 }
 
+/** S1.novbe “Növbə sənindir” (Faza 1, d4_c08): two people side by side at one table in a real place — the same parts
+ *  as TableFace (the place picture, the HD table poses with their own face layers, the shared table with the hands on
+ *  its edge), at the same height, so the scene is as big as the one-person table. Each person's mouth moves only while
+ *  their own recording plays (`lines[i]`: the line they say now); the first one (who then turns to the learner) smiles
+ *  after a right answer. Every pose keeps its own pixel size: none is stretched or cut. */
+export function TableTwo({ arts, lines, voices, playing, smile, place, keyboard }: { arts: [keyof typeof TABLE_ART, keyof typeof TABLE_ART];
+  lines: [string, string]; voices: [LipRole, LipRole]; playing: boolean; smile?: boolean; place: number; keyboard?: boolean }) {
+  const art = useArtFit();
+  const report = useContext(ArtReport); const key = useId();
+  useEffect(() => () => report?.(key, 0), [report, key]);
+  const [w, setW] = useState(0);
+  const onLayout = (e: LayoutChangeEvent) => {
+    setW(e.nativeEvent.layout.width);
+    if (!keyboard) report?.(key, e.nativeEvent.layout.height / Math.max(art, 0.01));
+  };
+  useEffect(() => { if (keyboard) report?.(key, 0); }, [keyboard, report, key]);
+  const h = keyboard ? KEYBOARD_FACE_H : Math.round(SCENE_FACE_H * art);
+  const top = Math.max(FACE_TABLE_MIN, Math.round(FACE_TABLE_TOP * h / SCENE_FACE_H));
+  // Both poses at the one-person table's size while two fit side by side (a gap of TWO_GAP of the width between them);
+  // on a narrow scene both shrink alike and sit a little lower behind the table (their hands still on its edge).
+  const ph0 = h - top - FACE_TOP + 1;
+  const pw = Math.min(Math.round(ph0 * TABLE_RATIO), Math.floor((w * (1 - TWO_GAP)) / 2));
+  const ph = Math.round(pw / TABLE_RATIO);
+  const lefts = [Math.round(w / 2 - w * TWO_GAP / 2 - pw), Math.round(w / 2 + w * TWO_GAP / 2)];
+  const poseTop = h - top + 1 - ph;
+  return <View onLayout={onLayout} style={[s.scene, { height: h }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+    <Image source={place} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
+    {w > 0 ? [0, 1].map(i => <Seat key={i} art={arts[i]} line={lines[i]} voice={voices[i]} playing={playing} smile={i === 0 ? smile : false}
+      left={lefts[i]} top={poseTop} w={pw} h={ph} breathDelay={i * TWO_BREATH} />) : null}
+    {w > 0 ? <TableFront w={w} table={tableUnder(w, top, lefts[0] + HANDS_X[0] * pw, lefts[1] + HANDS_X[1] * pw)} /> : null}
+  </View>;
+}
+/** The gap between the two people at TableTwo, as a share of the scene's width. */
+const TWO_GAP = 0.04;
+/** The second person starts breathing this much later (ms), so the two never rise and fall as one (as L1). */
+const TWO_BREATH = 1100;
+function Seat({ art, line, voice, playing, smile, left, top, w, h, breathDelay }: { art: keyof typeof TABLE_ART; line: string; voice: LipRole; playing: boolean; smile?: boolean; left: number; top: number; w: number; h: number; breathDelay: number }) {
+  const pose = TABLE_ART[art];
+  const who = art === 'ilora' ? 'G' : art === 'lamir' ? 'B' : undefined;
+  const { mouth, closed, breathe } = useFace(voice, line, playing, who ? smile : false, h, breathDelay);
+  return <Animated.View style={[{ position: 'absolute', width: w, height: h, top, left }, breathe]}>
+    <Image source={pose.src} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />
+    {who ? <FaceLayers face={TALKING_FACES[who]} mouth={mouth} closed={closed} sz={w} /> : <PoseLayers pose={pose} mouth={Boolean(mouth)} closed={closed} w={w} h={h} />}
+  </Animated.View>;
+}
+
 /** V2 S3 “Mini dialoq” (approved mockup v3/S3.html .pfw/.pfi): the pictured stranger standing in the scene's left window,
  *  waist up — the table pose drawn `height` tall (the table edge and hands fall below the scene), with its one open-mouth
  *  layer while its own recording's timeline is not closed, its blinks and the same breathing as every talking face. */

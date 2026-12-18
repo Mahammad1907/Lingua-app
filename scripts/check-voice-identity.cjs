@@ -114,6 +114,8 @@ const SPEAKER_CALLS = [
   'speak(p.line, 0.85, true, p.voice, ok => { if (ok) setGiveHeard(h => h.includes(p.label) ? h : [...h, p.label]); then?.(ok); })',
   'speak(prep.thanks.text, 0.85, false, roleOfWho(prep.thanks.from, genderContext(task)))', // L1 “Hazırla”: the customer who takes the tray thanks in their own voice (Faza 1)
   'speak(give.thanks, 0.85, false, to?.voice)',
+  // V2 S1.novbe (Faza 1, 18 Dec 2026): the two people's lines at the table, each in the voice the data names (overheard.people[].voice).
+  'speak(p.line, 0.85, false, p.voice, ok => { const at = sequence.current; if (ok) setTimeout(() => { if (sequence.current === at) step(i + 1); }, TALK_GAP); })',
   // V2 S1 “Danış” (17 Dec 2026): the partner's line in their own voice (roleForText of the task) — the phone call card's
   // ▶ and speed, and the line playing once by itself when the card opens.
   'speak(audio!, 0.85)', 'speak(audio!, 0.85)', 'speak(sAuto, 0.85)',
