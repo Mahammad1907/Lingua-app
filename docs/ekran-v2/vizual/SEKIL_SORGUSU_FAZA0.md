@@ -185,3 +185,24 @@ Now the SAME image again, identical in every pixel except the face expression: a
 | 23 | `p2_glasses_table_listen.png` | `sehne/p2_glasses_table.png` | S1 |
 
 Qəbul: fərq yalnız üz sahəsində olmalıdır (göz, qaş, ağız). Həcm: hər qat ≈ 2–4 KB. Qeyd: yadların `p1_*_smile` şəkilləri qat kimi yararlıdır (bədən fərqi 0); L1 reaksiyasına qoşulması sahibin qərarıdır.
+
+## Əlavə 4 (Faza 1, 18 Dek): salat və sendviç — 2 şəkil (L1.hazirla, `u6d5_c08`)
+
+**Niyə:** `u6d5_c08`-də öyrənən piştaxtadakı 4 şeydən (salat, sendviç, çay, su) eşitdiyini siniyə qoyur. Çay və su var (`assets/screens/l1/tea_cup.webp`, `water_glass.webp`). Salat və sendviç şəkli heç yerdə yoxdur (`assets`, `images-remote`, `vizual/cut`, `chatgpt` yoxlanıldı). Kodla çəkilmir (qayda 24). Sahib təsdiqi: 18 Dek 2026.
+
+**İstinadlar (əlavə et):** `assets/screens/l1/tea_cup.webp` (nəlbəki, xətt qalınlığı, işıq), `docs/ekran-v2/vizual/chatgpt/props_table.webp` (pendirli boşqab — çini və yemək üslubu), `docs/ekran-v2/vizual/chatgpt/props_coffee.webp` (rəng).
+
+“Ümumi başlanğıc”dan sonra, eyni söhbətdə:
+```
+Prompt F1. Prop, transparent background. ONE small fresh green salad in a round cream porcelain bowl with a thin lavender rim (the same porcelain as the attached cup and saucer): green leaves, a few cherry tomato halves and cucumber slices, seen from a slight 3/4 front angle like the attached cup, so the bowl's front and a little of the inside show. Same flat 2D storybook style, thin warm outline and soft cel shading as the references, light from the upper left. Sized so it reads at the same scale as the attached tea cup. Nothing else: no fork, no table, no tray, no shadow on the ground, no text. Canvas 1024x1024 px, the bowl centred and filling about 80% of the width, transparent background.
+```
+```
+Prompt F2. Prop, transparent background. ONE sandwich cut in two triangles on a small round cream porcelain plate with a thin lavender rim (the same plate style as the salad bowl): light bread, a lettuce leaf, a slice of cheese and tomato visible at the cut, the two halves leaning on each other, seen from the same slight 3/4 front angle and the same scale as the salad bowl. Same flat 2D storybook style, outline and cel shading, light from the upper left. Nothing else: no table, no tray, no napkin, no shadow on the ground, no text. Canvas 1024x1024 px, the plate centred and filling about 80% of the width, transparent background.
+```
+
+| # | Fayl adı (yükləmə: `docs/ekran-v2/vizual/chatgpt/yeni/`) | Ölçü | Hara gedir |
+|---|---|---|---|
+| 24 | `salad_bowl.png` | 1024×1024, şəffaf | `images-remote/shared/salad_bowl.webp` (U6, yüklənir) |
+| 25 | `sandwich_plate.png` | 1024×1024, şəffaf | `images-remote/shared/sandwich_plate.webp` (U6, yüklənir) |
+
+Qəbul: Claude kəsir (kənar boşluq 0), 320 px enə salır, WebP; hər biri ≤ 20 KB (U6 yüklənən büdcəsi 300 KB içində). Piştaxtada çay fincanı və su stəkanı ilə yan-yana eyni miqyasda görünməli, siniyə və piştaxtaya oturmalıdır (təmas kölgəsini kod çəkir). Şəkil gələnə qədər ekran şəkilsiz işləyir: həmin yerdə “Şəkil yüklənmədi” yazısı və sözün adı, tapşırıq bloklanmır, XP itmir.
