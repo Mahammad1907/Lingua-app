@@ -90,7 +90,7 @@ export function KindChip({ kind, icon, tight, inRow }: { kind: string; icon: Ico
   const caption = useContext(LessonCaption);
   return <View style={[s.kind, inRow && s.kindInRow]} accessibilityLabel={caption ? `${caption}, ${kind}` : kind}>
     <Icon name={icon} size={16} color={d.purple} />
-    <Text style={[s.kindText, tight && { letterSpacing: 0 }]} numberOfLines={2}>{caption ? `${upAz(caption)} · ` : ''}{upAz(kind)}</Text>
+    <Text style={[s.kindText, tight && { letterSpacing: 0 }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={LONG_WORD_SCALE}>{caption ? `${upAz(caption)} · ` : ''}{upAz(kind)}</Text>
   </View>;
 }
 export function Chip({ label }: { label: string }) {
