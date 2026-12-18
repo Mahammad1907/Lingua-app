@@ -70,7 +70,7 @@ export const lesson3: DesignLesson = {
         pick('my', '“my” — mənim. O, öz adını soruşmur.', ex('your', 'Qarşı tərəfin adını soruşanda “your” deyilir.', 'What’s your name?', "Hello! What's your name?")),
       ],
       review: {
-        title: 'Sözü tamamla', why: '“your” — sənin.', hint: '“Sən” yox, “sənin” mənasındakı sözü seç.', prompt: 'Qız oğlanın adını soruşur.\nHansı söz çatmır?',
+        title: 'Sözü tamamla', why: '“your” — sənin.', hint: 'Qız kimin adını soruşur: öz adını, yoxsa oğlanın?', prompt: 'Qız oğlanın adını soruşur.\nHansı söz çatmır?',
         gap: { voice: 'strangerF', before: "Hi! What's", after: 'name?' }, options: ['my', 'you', 'your'], answer: 'your',
         variants: [other('Burada “sənin” — your lazımdır.', ex('your', 'Qarşı tərəfin adını soruşanda “your” deyilir.', 'What’s your name?', "What's your name?"))],
       },

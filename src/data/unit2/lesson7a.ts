@@ -182,7 +182,7 @@ export const lesson7aPart2: DesignLesson = {
       },
     },
     {
-      type: 'choice', id: 'u2d7a_c11', number: 11, title: 'Sözü tamamla', why: '12 — twelve.', hint: 'On ikinin öz ayrıca sözü var — kartı xatırla.',
+      type: 'choice', id: 'u2d7a_c11', number: 11, title: 'Sözü tamamla', why: '12 — twelve.', hint: 'Sözün sonuna qulaq as: “teen” var, yoxsa yox? — kartı xatırla.',
       prompt: 'Qız dolabının nömrəsini deyir.\nQulaq as: hansı söz çatmır?', gap: { voice: 'strangerF', before: "It's", after: '.' },
       options: ['twelve', 'twoteen', 'twenty'], answer: 'twelve',
       variants: [
@@ -190,7 +190,7 @@ export const lesson7aPart2: DesignLesson = {
         pick('twenty', '“twenty” — 20.', ex('twelve', '“twenty” iyirmidir, dolab isə 12-dir.', 'twelve — 12; twenty — 20.', "It's twelve.")),
       ],
       review: {
-        title: 'Sözü tamamla', why: '11 — eleven.', hint: 'On birin öz ayrıca sözü var — kartı xatırla.',
+        title: 'Sözü tamamla', why: '11 — eleven.', hint: 'Sözün sonuna qulaq as: “teen” var, yoxsa yox? — kartı xatırla.',
         prompt: 'Oğlan dolabının nömrəsini deyir.\nQulaq as: hansı söz çatmır?', gap: { voice: 'strangerM', before: "It's", after: '.' },
         options: ['oneteen', 'eleven', 'seventeen'], answer: 'eleven',
         variants: [

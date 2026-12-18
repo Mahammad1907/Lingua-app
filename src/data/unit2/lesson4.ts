@@ -157,7 +157,7 @@ export const lesson4Part2: DesignLesson = {
       variants: [other('Can you spell it, please?', ex('Can you spell it, please?', 'Yazılışını bilmirsən — hərf-hərf deməsini xahiş edirsən.', 'Can you spell it, please? — hərf-hərf; Say that again, please. — bir də.', 'Tbilisi? Can you spell it, please?'))],
       review: {
         title: 'Hərf-hərf soruş', why: 'Hərf-hərf deməyi xahiş etdin.', hint: 'Bu dərsin xahişini xatırla.',
-        prompt: 'Kursda yeni yoldaş soyadını deyir. Formaya düzgün yazmalısan, amma yazılışını bilmirsən.\nNə edərdin?', audio: "It's Guliyeva.", reply: "It's G-U-L-I-Y-E-V-A.",
+        prompt: 'Kursda yeni yoldaş soyadını deyir. Soyadı formaya yazmalısan, amma necə yazıldığını bilmirsən.\nNə edərdin?', audio: "It's Guliyeva.", reply: "It's G-U-L-I-Y-E-V-A.",
         rule: askSpell,
         variants: [other('Can you spell it, please?', ex('Can you spell it, please?', 'Soyadı yazmaq üçün hərflər lazımdır.', 'Can you spell it, please? — hərf-hərf; More slowly, please. — yavaş.', 'Guliyeva? Can you spell it, please?'))],
       },
@@ -187,20 +187,20 @@ export const lesson4Part2: DesignLesson = {
       variants: [other('Can you spell it, please?', ex('Can you spell it, please?', 'Yazılışını bilmirsən — hərf-hərf yazmasını xahiş edirsən.', 'Can you spell it, please? — hərf-hərf; Say that again, please. — bir də.', 'Tbilisi? Can you spell it, please?'))],
       review: {
         title: 'Mesajla xahiş et', why: 'Hərf-hərf yazmağı xahiş etdin.', hint: 'Bu hissənin xahişini xatırla.',
-        prompt: 'Yeni tanış səsli mesajda soyadını göndərib. Onu siyahıya düzgün yazmalısan, amma yazılışını bilmirsən.\nMesajla cavab yaz.', placeholder: 'Mesajını yaz',
+        prompt: 'Yeni tanış səsli mesajda soyadını göndərib. Onu siyahıya yazmalısan, amma necə yazıldığını bilmirsən.\nMesajla cavab yaz.', placeholder: 'Mesajını yaz',
         chat: { partner: 'Yeni tanış', from: 'other', voice: 'strangerM', lines: [{ from: 'other', voice: 'strangerM', text: '🎤' }] }, rule: askSpell,
         variants: [other('Can you spell it, please?', ex('Can you spell it, please?', 'Soyadı yazmaq üçün hərflər lazımdır.', 'Can you spell it, please? — hərf-hərf; More slowly, please. — yavaş.', 'Guliyeva? Can you spell it, please?'))],
       },
     },
     {
       type: 'match', mode: 'order', id: 'u2d4_c13', number: 13, title: 'Söhbəti sırala', why: 'Sual, hərflər, xahiş və yavaş təkrar düz sıradadır.', hint: 'Əvvəl sual gəlir; çox sürətli olanda nə xahiş edirsən?',
-      prompt: 'Otel resepsiyası.\nBalonlara toxun, söhbəti sıraya düz.',
+      prompt: 'Otel resepsiyası: qonaq şəhərini dedi.\nBalonlara toxun, söhbəti sıraya düz.',
       rows: [{ en: '1', az: 'Istanbul? How do you spell it?', from: 'other', voice: 'strangerM' }, { en: '2', az: "It's I-S-T-A-N-B-U-L.", from: 'other', voice: 'strangerF' }, { en: '3', az: 'Sorry? More slowly, please.', from: 'other', voice: 'strangerM' }, { en: '4', az: 'I… S… T… A… N… B… U… L.', from: 'other', voice: 'strangerF' }],
       extra: [],
       variants: [other('Söhbətin sırası düz deyil.', ex("Istanbul? How do you spell it? → It's I-S-T-A-N-B-U-L. → Sorry? More slowly, please. → I… S… T…", 'Sual, hərflər, sonra yavaş təkrar xahişi.', 'How do you spell it? — sual; More slowly, please. — xahiş.', 'Istanbul? How do you spell it?'))],
       review: {
         title: 'Söhbəti sırala', why: 'Xahiş, hərflər, yoxlama və təsdiq düz sıradadır.', hint: 'Əvvəl xahiş gəlir; hərfləri eşidən onları yoxlayır.',
-        prompt: 'Hava limanında qeydiyyat.\nBalonlara toxun, söhbəti sıraya düz.',
+        prompt: 'Hava limanında qeydiyyat: yolçu şəhərini dedi.\nBalonlara toxun, söhbəti sıraya düz.',
         rows: [{ en: '1', az: 'Paris? Can you spell it, please?', from: 'other', voice: 'strangerF' }, { en: '2', az: "It's P-A-R-I-S.", from: 'other', voice: 'strangerM' }, { en: '3', az: 'P-A-R-I-S. Is that right?', from: 'other', voice: 'strangerF' }, { en: '4', az: "Yes, that's right.", from: 'other', voice: 'strangerM' }],
         extra: [],
         variants: [other('Söhbətin sırası düz deyil.', ex("Paris? Can you spell it, please? → It's P-A-R-I-S. → P-A-R-I-S. Is that right? → Yes, that's right.", 'Xahiş, hərflər, yoxlama, sonra təsdiq.', "Is that right? — yoxlama; Yes, that's right. — təsdiq.", 'Paris? Can you spell it, please?'))],

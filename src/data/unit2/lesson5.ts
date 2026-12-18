@@ -119,7 +119,7 @@ export const lesson5: DesignLesson = {
       ],
       review: {
         title: 'Soyadı soruş', why: 'Soyadı soruşdun.', hint: 'Ad yox, soyad soruşulur — kartdakı sualı xatırla.',
-        prompt: 'İdman zalında yeni üzv adını dedi. Onun adı formada yazılıb, amma bir xana boşdur.\nOnunla danış.', reply: "It's Hasanova.",
+        prompt: 'İdman zalında yeni üzvün adı formada yazılıb, soyadı xanası boşdur.\nOnunla danış.', reply: "It's Karimova.",
         rule: askLast,
         variants: [other("What's your last name?", ex("What's your last name?", 'Ad məlumdur, soyad lazımdır.', "What's your name? — ad; What's your last name? — soyad.", "What's your last name?"))],
       },
@@ -175,7 +175,7 @@ export const lesson5Part2: DesignLesson = {
     },
     {
       type: 'choice', id: 'u2d5_c15', number: 4, title: 'Dinlə və anla', why: '“Mr.” kişiyə deyilir.', hint: 'Soyaddan əvvəlki sözə qulaq as.',
-      prompt: 'Ofisdə katib yeni gələn qonağa salam verir.\nO kimə müraciət edir?', audio: 'Hello, Mr. Guliyev!',
+      prompt: 'Ofisdə katib yeni müdirə salam verir.\nO kimə müraciət edir?', audio: 'Hello, Mr. Guliyev!', heard: { who: 'other', voice: 'strangerF', sub: 'Katib salam verir' },
       options: ['Qadına', 'Kişiyə', 'Yaxın dostuna'], answer: 'Kişiyə',
       variants: [
         pick('Qadına', 'Qadına “Ms.” deyilir.', ex('Kişiyə', 'Səsdə “Mr.” var — kişiyə müraciətdir.', 'Mr. Guliyev — kişi; Ms. Guliyeva — qadın.', 'Hello, Mr. Guliyev!')),

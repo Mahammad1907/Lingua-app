@@ -226,7 +226,7 @@ export const lesson2Part2: DesignLesson = {
     },
     {
       // “Söhbəti tamamla” (20 Nov 2026): turns are ready, one word is missing. Each section keeps both kinds.
-      type: 'choice', id: 'u2d2_c14', number: 14, title: 'Söhbəti tamamla', why: 'Nömrə yoxlandı və təsdiq olundu.', hint: 'Oğlan “Is that right?” soruşdu — qız nömrənin düz olduğunu deyir.',
+      type: 'choice', id: 'u2d2_c14', number: 14, title: 'Söhbəti tamamla', why: 'Nömrə yoxlandı və təsdiq olundu.', hint: 'Oğlan nömrəni təkrar edib soruşdu — qız ona təsdiq cavabı verir. Kartdakı cavabı xatırla.',
       prompt: 'Kursda nömrə mübadiləsi. Əskik sözü seç.',
       dialog: [{ from: 'other', voice: 'strangerM', text: "What's your phone number?" }, { from: 'other', voice: 'strangerF', text: "It's zero five one, four four two, three eight, nine six." }, { from: 'other', voice: 'strangerM', text: 'Zero five one, four four two, three eight, nine six. Is that right?' }],
       gap: { voice: 'strangerF', before: "Yes, that's", after: '.' }, options: ['right', 'fine', 'name'], answer: 'right',

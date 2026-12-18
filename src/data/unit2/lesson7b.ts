@@ -64,7 +64,7 @@ export const lesson7b: DesignLesson = {
     },
     {
       type: 'choice', id: 'u2d7b_c07', number: 7, title: 'Cütü ayır: -teen yoxsa -ty?', why: 'thir-TEEN, FOR-ty, FIF-ty, SIX-ty.', hint: 'Vurğuya qulaq as: sonda güclüdürsə “teen”, əvvəldə güclüdürsə “ty”.',
-      prompt: 'İdman zalında məşqçi dörd dolabın nömrəsini deyir.\nHansı nömrələrdir?', audio: 'Thirteen, forty, fifty, sixty.',
+      prompt: 'İdman zalında məşqçi sənin yoldaşlarının dörd dolabının nömrəsini deyir.\nHansı nömrələrdir?', audio: 'Thirteen, forty, fifty, sixty.',
       options: ['30, 14, 15, 16', '13, 40, 50, 60', '13, 14, 50, 60'], answer: '13, 40, 50, 60',
       variants: [
         pick('30, 14, 15, 16', '“-teen” və “-ty” yerini dəyişdin.', ex('13, 40, 50, 60', 'Birinci sözdə vurğu sondadır (thir-TEEN), qalanlarda əvvəldə (FOR-ty, FIF-ty, SIX-ty).', 'thir-TEEN — 13; THIR-ty — 30.', 'Thirteen, forty, fifty, sixty.')),
@@ -72,7 +72,7 @@ export const lesson7b: DesignLesson = {
       ],
       review: {
         title: 'Cütü ayır: -teen yoxsa -ty?', why: 'THIR-ty, four-TEEN, fif-TEEN.', hint: 'Vurğuya qulaq as: sonda güclüdürsə “teen”, əvvəldə güclüdürsə “ty”.',
-        prompt: 'Hovuzda qəbul üç dolabın nömrəsini deyir.\nHansı nömrələrdir?', audio: 'Thirty, fourteen, fifteen.',
+        prompt: 'Hovuzda qəbul sənin yoldaşlarının üç dolabının nömrəsini deyir.\nHansı nömrələrdir?', audio: 'Thirty, fourteen, fifteen.',
         options: ['30, 14, 15', '13, 40, 50', '30, 40, 15'], answer: '30, 14, 15',
         variants: [
           pick('13, 40, 50', '“-teen” və “-ty” yerini dəyişdin.', ex('30, 14, 15', 'Birinci sözdə vurğu əvvəldədir (THIR-ty), qalanlarda sonda (four-TEEN, fif-TEEN).', 'THIR-ty — 30; thir-TEEN — 13.', 'Thirty, fourteen, fifteen.')),
@@ -208,7 +208,7 @@ export const lesson7bPart2: DesignLesson = {
       ],
       review: {
         title: 'Sözü tamamla', why: "I'm forty-two years old.", hint: 'Yaşdan sonra hansı ifadə gəlir — kartı xatırla.',
-        prompt: 'Qız mesajda yaşını tam cümlə ilə yazır.\nHansı söz çatmır?', gap: { voice: 'strangerF', before: "I'm forty-two", after: '.' },
+        prompt: 'Qız yaşını tam cümlə ilə deyir.\nQulaq as: hansı söz çatmır?', gap: { voice: 'strangerF', before: "I'm forty-two", after: '.' },
         options: ['old years', 'years old', 'years'], answer: 'years old',
         variants: [
           pick('years', '“I’m forty-two years” deyilmir.', ex('years old', 'Ya “I’m forty-two”, ya “I’m forty-two years old” deyilir.', "I'm forty-two. — düzdür; I'm forty-two years old. — düzdür.", "I'm forty-two years old.")),

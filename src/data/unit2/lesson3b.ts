@@ -61,7 +61,7 @@ export const lesson3b: DesignLesson = {
         letters: ["L", "I", "S", "E", "A", "F"],
         title: "Hərfləri tut",
         why: "L-I-S — Lissabon hava limanının kodu.",
-        hint: "Hər hərfi eşidən kimi toxun; ortadakı hərfin oxunuşu “ay”dır.",
+        hint: "Hər hərfi eşidən kimi toxun; ortadakı hərfə diqqətlə qulaq as.",
         prompt: 'Eşitdiyin hərflərə toxun.',
         audio: "L, I, S.",
         placeholder: "Şəhər kodu",

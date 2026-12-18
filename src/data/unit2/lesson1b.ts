@@ -84,16 +84,16 @@ export const lesson1b: DesignLesson = {
       },
     },
     {
-      type: 'choice', id: 'u2d1b_c08', number: 8, title: 'Sözü tamamla', why: '“seven” — yeddi.', hint: 'Yeddi sözünün iki hecası var — kartı xatırla.',
-      prompt: 'Oğlan avtobus gözləyir və sürücüdən nömrəni soruşur.\nQulaq as: hansı söz çatmır?', gap: { voice: 'strangerM', before: 'Excuse me,', after: '?' },
+      type: 'choice', id: 'u2d1b_c08', number: 8, title: 'Sözü tamamla', why: '“seven” — yeddi.', hint: 'Rəqəmin hecalarına və ilk səsinə qulaq as — kartı xatırla.',
+      prompt: 'Oğlan avtobus gözləyir və sürücüdən avtobusun nömrəsini soruşur.\nQulaq as: hansı söz çatmır?', gap: { voice: 'strangerM', before: 'Excuse me,', after: '?' },
       options: ['six', 'seven', 'eight'], answer: 'seven',
       variants: [
         pick('six', '“six” — altı.', ex('seven', '“six” altıdır, oğlan isə 7 nömrəni gözləyir.', 'Six? — altı; Seven? — yeddi.', 'Excuse me, seven?')),
         pick('eight', '“eight” — səkkiz.', ex('seven', '“eight” səkkizdir, oğlan isə 7 nömrəni gözləyir.', 'Seven? — yeddi; Eight? — səkkiz.', 'Excuse me, seven?')),
       ],
       review: {
-        title: 'Sözü tamamla', why: '“eight” — səkkiz.', hint: 'Səkkizin yazılışında oxunmayan hərflər var — kartı xatırla.',
-        prompt: 'Qız avtobus gözləyir və sürücüdən nömrəni soruşur.\nQulaq as: hansı söz çatmır?', gap: { voice: 'strangerF', before: 'Excuse me,', after: '?' },
+        title: 'Sözü tamamla', why: '“eight” — səkkiz.', hint: 'Rəqəmin hecalarına və ilk səsinə qulaq as — kartı xatırla.',
+        prompt: 'Qız avtobus gözləyir və sürücüdən avtobusun nömrəsini soruşur.\nQulaq as: hansı söz çatmır?', gap: { voice: 'strangerF', before: 'Excuse me,', after: '?' },
         options: ['nine', 'ten', 'eight'], answer: 'eight',
         variants: [
           pick('nine', '“nine” — doqquz.', ex('eight', '“nine” doqquzdur, qız isə 8 nömrəni gözləyir.', 'Eight? — səkkiz; Nine? — doqquz.', 'Excuse me, eight?')),

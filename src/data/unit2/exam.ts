@@ -101,7 +101,7 @@ export const exam: DesignLesson = {
     {
       type: 'write', id: 'u2x_c11', number: 11, title: 'Mesaj yaz', why: 'Nömrəni və e-poçtunu yazdın.',
       prompt: 'Yeni iş yoldaşı yazır.\nOna cavab yaz (istəsən, uydurma).', placeholder: 'Mesajını yaz',
-      chat: { partner: 'Yeni iş yoldaşı', from: 'other', lines: [{ from: 'other', text: 'Phone number and email, please.' }] },
+      chat: { partner: 'Yeni iş yoldaşı', from: 'other', voice: 'strangerF', lines: [{ from: 'other', voice: 'strangerF', text: 'Phone number and email, please.' }] },
       rule: own(PHONE_EMAIL, "It's 050 321 45 67. It's nadia@mail.com."),
       variants: [
         { match: { pattern: EMAIL }, short: 'Nömrəni də yaz.', explain: ex("It's 050 321 45 67. It's nadia@mail.com.", 'Səndən iki şey istəyir: nömrə (phone number) və e-poçt (email).', 'Phone number — nömrə; Email — e-poçt.', 'Phone number and email, please.'), kind: 'missing' },

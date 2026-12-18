@@ -55,16 +55,16 @@ export const lesson6: DesignLesson = {
       example: "Hi! What's your email?", exampleAz: 'Salam! E-poçtun nədir?',
     },
     {
-      type: 'choice', id: 'u2d6_c16', number: 5, title: 'Sözü tamamla', why: 'E-poçtu soruşur: email.', hint: 'O, ünvanı yazmaq istəyir — telefon yox.',
-      prompt: 'Ofisdə yeni iş yoldaşı sənin e-poçtunu öyrənmək istəyir.\nHansı söz çatmır?', gap: { voice: 'strangerM', before: "Hi! What's your", after: '?' },
+      type: 'choice', id: 'u2d6_c16', number: 5, title: 'Sözü tamamla', why: 'E-poçtu soruşur: email.', hint: 'Sözün mənasını kartdan xatırla.',
+      prompt: 'Ofisdə yeni iş yoldaşı sənə nəsə soruşur.\nQulaq as: hansı söz çatmır?', gap: { voice: 'strangerM', before: "Hi! What's your", after: '?' },
       options: ['name', 'email', 'phone'], answer: 'email',
       variants: [
         pick('name', '“name” — ad; o, e-poçtu soruşur.', ex('email', 'E-poçt soruşulanda “email” deyilir.', "What's your email? — e-poçt; What's your name? — ad.", "Hi! What's your email?")),
         pick('phone', '“What’s your phone?” deyilmir; nömrə “phone number”dir.', ex('email', 'O, e-poçtu soruşur, telefonu yox.', "What's your email? — e-poçt; What's your phone number? — nömrə.", "Hi! What's your email?")),
       ],
       review: {
-        title: 'Sözü tamamla', why: 'E-poçtu soruşur: email.', hint: 'Müəllim ünvan istəyir — telefon yox.',
-        prompt: 'Kursda müəllim siyahı üçün e-poçtunu soruşur.\nHansı söz çatmır?', gap: { voice: 'strangerF', before: "What's your", after: ', please?' },
+        title: 'Sözü tamamla', why: 'E-poçtu soruşur: email.', hint: 'Sözün mənasını kartdan xatırla.',
+        prompt: 'Kursda müəllim siyahı üçün sənə nəsə soruşur.\nQulaq as: hansı söz çatmır?', gap: { voice: 'strangerF', before: "What's your", after: ', please?' },
         options: ['phone', 'last', 'email'], answer: 'email',
         variants: [
           pick('phone', '“What’s your phone?” deyilmir; nömrə “phone number”dir.', ex('email', 'Müəllim e-poçtu soruşur.', "What's your email? — e-poçt; What's your phone number? — nömrə.", "What's your email?")),
@@ -105,13 +105,13 @@ export const lesson6: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u2d6_c15', number: 9, title: 'E-poçtu soruş', why: 'E-poçtunu soruşdun.', hint: 'Telefon yox, e-poçt soruşursan — kartdakı sualı xatırla.',
-      prompt: 'Ofisdə yeni iş yoldaşı ilə tanış oldun. Sonra ona yazmaq istəyirsən, amma ünvanını bilmirsən.\nOnunla danış.',
+      type: 'voice', id: 'u2d6_c15', number: 9, title: 'Əlaqəni soruş', why: 'E-poçtunu soruşdun.', hint: 'Mesaj yazmaq üçün nə lazımdır — kartdakı sualı xatırla.',
+      prompt: 'Ofisdə yeni iş yoldaşı ilə tanış oldun. Sonra onunla əlaqə saxlamaq istəyirsən, amma bunun üçün lazım olan məlumatı bilmirsən.\nOnunla danış.',
       rule: askEmail,
       variants: [other("What's your email?", ex("What's your email?", 'E-poçt “email” sözü ilə soruşulur.', "What's your email? — e-poçt; What's your phone number? — nömrə.", "Hi! What's your email?"))],
       review: {
-        title: 'E-poçtu soruş', why: 'E-poçtunu soruşdun.', hint: 'Telefon yox, e-poçt soruşursan — kartdakı sualı xatırla.',
-        prompt: 'Kursda yeni yoldaşla danışırsan. Sonra ona yazmaq istəyirsən, amma ünvanını bilmirsən.\nOnunla danış.',
+        title: 'Əlaqəni soruş', why: 'E-poçtunu soruşdun.', hint: 'Mesaj yazmaq üçün nə lazımdır — kartdakı sualı xatırla.',
+        prompt: 'Kursda yeni yoldaşla danışırsan. Sonra onunla əlaqə saxlamaq istəyirsən, amma bunun üçün lazım olan məlumatı bilmirsən.\nOnunla danış.',
         rule: askEmail,
         variants: [other("What's your email?", ex("What's your email?", 'E-poçt “email” sözü ilə soruşulur.', "What's your email? — e-poçt; What's your name? — ad.", "What's your email?"))],
       },
@@ -206,8 +206,8 @@ export const lesson6Part2: DesignLesson = {
     },
     {
       type: 'write', id: 'u2d6_c17', number: 8, title: 'Cavab yaz', why: 'E-poçtunu yazdın: @ və nöqtə ilə.', hint: 'Ünvanı işarələrlə yaz: @ və nöqtə.',
-      prompt: 'Kurs yoldaşın mesaj yazır.\nÖz e-poçtunu yaz (istəsən, uydurma).', placeholder: 'Cavabını yaz',
-      chat: { partner: 'Kurs yoldaşı', from: 'other', voice: 'strangerF', lines: [{ from: 'other', voice: 'strangerF', text: "Hi! What's your email?" }] }, rule: own(EMAIL, 'nadia@mail.com'),
+      prompt: 'Yeni iş yoldaşı mesaj yazır.\nÖz e-poçtunu yaz (istəsən, uydurma).', placeholder: 'Cavabını yaz',
+      chat: { partner: 'Yeni iş yoldaşı', from: 'other', voice: 'strangerF', lines: [{ from: 'other', voice: 'strangerF', text: "Hi! What's your email?" }] }, rule: own(EMAIL, 'nadia@mail.com'),
       variants: [asWords('nadia@mail.com', 'at mail dot com'), other('Ünvanı yoxla.', ex('nadia@mail.com', 'Ünvanda @ və nöqtə olur, boşluq olmur.', 'at — @; dot — nöqtə.', MY))],
       review: {
         title: 'Cavab yaz', why: 'E-poçtunu yazdın: @ və nöqtə ilə.', hint: 'Ünvanı işarələrlə yaz: @ və nöqtə.',

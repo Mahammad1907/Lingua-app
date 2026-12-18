@@ -104,7 +104,7 @@ export const lesson2b: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u3d2b_c15', number: 8, title: 'Səslə cavab', why: 'Haradan olduğunu düz dedin.', hint: 'Bəzi ölkə adlarından əvvəl kiçik söz gəlir. Seçdiyin adda gəlirmi?',
+      type: 'voice', id: 'u3d2b_c15', number: 8, title: 'Səslə cavab', why: 'Haradan olduğunu düz dedin.', hint: 'Bəzi ölkə adlarından əvvəl kiçik söz gəlir. Dediyin ölkədə gəlirmi?',
       prompt: 'Dil klubunda rol oyunu: sən Londondan gələn qonaqsan. Yeni tanış soruşur.\nHansı ölkədən olduğunu de.', audio: 'What country are you from?', reply: 'Nice to meet you!',
       rule: fromPlace(String.raw`england|the\s+uk`, "I'm from England.", "I'm from the UK."),
       variants: [
@@ -114,7 +114,7 @@ export const lesson2b: DesignLesson = {
         other("I'm from + ölkə.", ex("I'm from England.", 'Rol oyununda Londondansan — ölkə İngiltərədir.', "I'm from England. — “the”siz; I'm from the UK. — “the” ilə.", "What country are you from? — I'm from England.")),
       ],
       review: {
-        title: 'Səslə cavab', why: 'Haradan olduğunu düz dedin.', hint: 'Bəzi ölkə adlarından əvvəl kiçik söz gəlir. Seçdiyin adda gəlirmi?',
+        title: 'Səslə cavab', why: 'Haradan olduğunu düz dedin.', hint: 'Ölkə adından əvvəl kiçik söz lazımdırmı — yadına sal.',
         prompt: 'Rol oyunu: sən Nyu-Yorkdan gələn turistsən. Hostelin resepsiyasında işçi soruşur.\nHansı ölkədən olduğunu de.', audio: 'Hello! Where are you from?', reply: 'Thank you!',
         rule: fromPlace(String.raw`the\s+usa`, "I'm from the USA."),
         variants: [
