@@ -13,7 +13,7 @@
 export type RemoteImageInfo = { units: number[]; w: number; h: number; maxKB: number; ready: boolean };
 
 export const REMOTE_IMAGES: Record<string, RemoteImageInfo> = {
-  table_tessa: { units: [6], w: 467, h: 700, maxKB: 36, ready: true },
+  table_tessa: { units: [6], w: 467, h: 673, maxKB: 36, ready: true },
   table_tessa_talk: { units: [6], w: 60, h: 37, maxKB: 2, ready: true },
   table_tessa_blink: { units: [6], w: 134, h: 40, maxKB: 4, ready: true },
   sugar_cube: { units: [6], w: 96, h: 106, maxKB: 5, ready: true },

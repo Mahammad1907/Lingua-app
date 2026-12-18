@@ -161,16 +161,20 @@ def build():
         for n, im, box in (('talk', talk, MOUTH_BOX), ('blink', shut, EYES_BOX)):
             got = changed(t, im).getbbox()
             if not got or not inside(got, box): sys.exit(f'build-ask-art: table_tessa_{n}.png differs from the pose at {got}, not only in {box}')
-        k = POSE_H / 1536; pw = round(1024 * k)
-        im = t.resize((pw, POSE_H), Image.LANCZOS)
+        # Her picture ends in a transparent margin under the fingertips (the other table poses end at them): cut it off at
+        # the lowest fingertip, so the pose's bottom row is the fingertips, as askStage and tableUnder expect (review 18
+        # Dec 2026: the hands hung ~4 pt over the edge). Same scale as the other poses; only the height (and ratio) shrink.
+        foot = t.getchannel('A').point(lambda v: 255 if v > 128 else 0).getbbox()[3]
+        k = POSE_H / 1536; pw = round(1024 * k); ph = round(foot * k)
+        im = t.crop((0, 0, 1024, foot)).resize((pw, ph), Image.LANCZOS)
         files[f'{OUT}/table_tessa.webp'] = (webp(im), im.size)
-        layers = {}
+        layers = {'ratio': r(pw / ph)}
         for name, layer in (('talk', change_layer(t, talk)), ('blink', change_layer(t, skin_matched(t, shut, EYES_BOX)))):
-            small = layer.resize((pw, POSE_H), Image.LANCZOS)
+            small = layer.crop((0, 0, 1024, foot)).resize((pw, ph), Image.LANCZOS)
             x0, y0, x1, y1 = small.getchannel('A').getbbox()
             cut = small.crop((x0, y0, x1, y1))
             files[f'{OUT}/table_tessa_{name}.webp'] = (webp(cut, 90), cut.size)
-            layers[name] = (r(x0 / pw), r(y0 / POSE_H), r((x1 - x0) / pw), r((y1 - y0) / POSE_H))
+            layers[name] = (r(x0 / pw), r(y0 / ph), r((x1 - x0) / pw), r((y1 - y0) / ph))
         pose = layers
     cube = Image.open(CUBE).convert('RGBA')
     cube = cube.crop(cube.getchannel('A').getbbox())
@@ -198,9 +202,9 @@ def build():
         f"export const ASK_CUBE = {{ src: {{ remote: 'sugar_cube' }} as ArtSrc, ratio: {ratio('sugar_cube')} }};",
         '/** A layer over a table pose (fractions of the pose): `talk` the open mouth, `blink` the closed eyes. */',
         'export interface PoseLayer { src: ArtSrc; x: number; y: number; w: number; h: number }',
-        '/** Table poses made for S2 (the same canvas and scale as tableArt.ts): Tessa’s (the owner’s pictures, 18 Dec 2026). */',
-        'export const ASK_POSE: Partial<Record<\'F\', { src: ArtSrc; talk: PoseLayer; blink: PoseLayer }>> = {' + (
-          " F: { src: { remote: 'table_tessa' }, talk: " + f"{{ src: {{ remote: 'table_tessa_talk' }}, x: {pose['talk'][0]}, y: {pose['talk'][1]}, w: {pose['talk'][2]}, h: {pose['talk'][3]} }}" + ", blink: " + f"{{ src: {{ remote: 'table_tessa_blink' }}, x: {pose['blink'][0]}, y: {pose['blink'][1]}, w: {pose['blink'][2]}, h: {pose['blink'][3]} }}" + " } " if pose else '') + '};',
+        '/** Table poses made for S2 (the scale of tableArt.ts; cut at the fingertips, so `ratio` is the pose’s own width ÷ height): Tessa’s (the owner’s pictures, 18 Dec 2026). */',
+        'export const ASK_POSE: Partial<Record<\'F\', { src: ArtSrc; ratio: number; talk: PoseLayer; blink: PoseLayer }>> = {' + (
+          f" F: {{ src: {{ remote: 'table_tessa' }}, ratio: {pose['ratio'] if pose else 0}, talk: " + f"{{ src: {{ remote: 'table_tessa_talk' }}, x: {pose['talk'][0]}, y: {pose['talk'][1]}, w: {pose['talk'][2]}, h: {pose['talk'][3]} }}" + ", blink: " + f"{{ src: {{ remote: 'table_tessa_blink' }}, x: {pose['blink'][0]}, y: {pose['blink'][1]}, w: {pose['blink'][2]}, h: {pose['blink'][3]} }}" + " } " if pose else '') + '};',
         '',
     ]
     return files, '\n'.join(lines)

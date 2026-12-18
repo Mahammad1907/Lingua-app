@@ -546,9 +546,14 @@ function layoutTests() {
     'S2Act: masa əllərin altından keçməlidir (tableUnder + HANDS_X), yoxsa əl masanın üstündə havada qalır');
   let flatHangs = 0;
   // Scene widths: the card on 360…430 pt phones; heights: the keyboard's 112 pt up to SCENE_FACE_H (250) × SCENE_GROW (2.6).
-  for (let w = 300; w <= 400; w += 4) for (let h = 112; h <= 650; h += 3) for (const pose of [true, false]) {
-    const g = L.askStage(w, h, RATIO, pose); n++;
-    const at = `askStage(${w}, ${h}, ${pose ? 'poza' : 'portret'})`;
+  // Every table pose's own ratio: the canvas of tableArt (İlora, Lamir) and Tessa's, cut at her fingertips (askArt.ts).
+  const tessa = rd('src/data/screens/askArt.ts').match(/F: \{ src: \{ remote: 'table_tessa' \}, ratio: ([\d.]+)/);
+  assert.ok(tessa, 'askArt.ts: Tessanın pozasının nisbəti (ratio) oxunmadı');
+  assert.ok(/askStage\(Math\.max\(w, 1\), h, pose && layers \? layers\.ratio : TABLE_RATIO, Boolean\(pose\)\)/.test(rd('src/components/design/screens/S2Act.tsx')),
+    'S2Act: Tessanın pozası öz nisbəti ilə yerləşməlidir (layers.ratio), yoxsa əlləri masadan ayrılır');
+  for (const [ratio, pose] of [[RATIO, true], [+tessa[1], true], [RATIO, false]]) for (let w = 300; w <= 400; w += 4) for (let h = 112; h <= 650; h += 3) {
+    const g = L.askStage(w, h, ratio, pose); n++;
+    const at = `askStage(${w}, ${h}, ${pose ? `poza ${ratio.toFixed(3)}` : 'portret'})`;
     if (pose) {
       const x0 = g.fig.left + HX[0] * g.fig.w, x1 = g.fig.left + HX[1] * g.fig.w;
       assert.ok(!hangs(under(w, g.band, x0, x1), g), `${at}: əl masanın kənarından yuxarıda havada qalır`);

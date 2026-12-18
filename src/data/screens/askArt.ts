@@ -19,5 +19,5 @@ export const ASK_ADD: Record<'milk' | 'sugar', { src: ArtSrc; ratio: number; lip
 export const ASK_CUBE = { src: { remote: 'sugar_cube' } as ArtSrc, ratio: 0.9057 };
 /** A layer over a table pose (fractions of the pose): `talk` the open mouth, `blink` the closed eyes. */
 export interface PoseLayer { src: ArtSrc; x: number; y: number; w: number; h: number }
-/** Table poses made for S2 (the same canvas and scale as tableArt.ts): Tessa’s (the owner’s pictures, 18 Dec 2026). */
-export const ASK_POSE: Partial<Record<'F', { src: ArtSrc; talk: PoseLayer; blink: PoseLayer }>> = { F: { src: { remote: 'table_tessa' }, talk: { src: { remote: 'table_tessa_talk' }, x: 0.454, y: 0.32, w: 0.1285, h: 0.0529 }, blink: { src: { remote: 'table_tessa_blink' }, x: 0.3812, y: 0.2386, w: 0.2869, h: 0.0571 } } };
+/** Table poses made for S2 (the scale of tableArt.ts; cut at the fingertips, so `ratio` is the pose’s own width ÷ height): Tessa’s (the owner’s pictures, 18 Dec 2026). */
+export const ASK_POSE: Partial<Record<'F', { src: ArtSrc; ratio: number; talk: PoseLayer; blink: PoseLayer }>> = { F: { src: { remote: 'table_tessa' }, ratio: 0.6939, talk: { src: { remote: 'table_tessa_talk' }, x: 0.454, y: 0.3328, w: 0.1285, h: 0.055 }, blink: { src: { remote: 'table_tessa_blink' }, x: 0.3812, y: 0.2481, w: 0.2869, h: 0.0594 } } };

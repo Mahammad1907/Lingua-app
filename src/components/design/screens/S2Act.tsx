@@ -338,7 +338,8 @@ export function S2Stage({ t, playing, rate, onRate, keyboard }: { t: S2Controlle
   // A downloaded pose that is not on the phone yet (or its mouth / eye layer): the talking portrait stands in.
   const hasTalk = useHas(layers?.talk.src), hasBlink = useHas(layers?.blink.src);
   const pose = useHas(own) && (!layers || (hasTalk && hasBlink)) ? own : undefined;
-  const L = askStage(Math.max(w, 1), h, TABLE_RATIO, Boolean(pose));
+  // Tessa's pose is cut at her fingertips (its own ratio); İlora's and Lamir's have the table poses' canvas.
+  const L = askStage(Math.max(w, 1), h, pose && layers ? layers.ratio : TABLE_RATIO, Boolean(pose));
   const still = useReducedMotion();
   const speaking = st.partnerSpeaking;
   const lineText = st.partnerLine === 'repair' ? act.repair : st.partnerLine === 'thanks' ? act.thanks : act.answer;
