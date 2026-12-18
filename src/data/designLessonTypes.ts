@@ -54,6 +54,9 @@ interface BaseTask {
 /** V2 mechanics coded so far (docs/ekran-v2/EKRAN_MEXANIKALARI_VE_REJIMLER.md). R1 = Oxu və et, W1 = Yaz (W1.sesli: a
  *  voice message in a chat, answered by a typed message). */
 export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli' | 'L1.kime'
+  /** W1 with a text message (Faza 1, FAZA1_PILOT_PLANI §1): W1.cavab — the partner's message is text, the learner answers;
+   *  W1.qaralama — the learner's reply is already drafted in the field with one mistake, fixed before it is sent. */
+  | 'W1.cavab' | 'W1.qaralama'
   /** V2 speaking screens (S1_HAZIRLIQ §0, v3/S1_plan, S3_plan, S2_plan; owner, 17 Dec 2026): S1 Danış — one answer to the
    *  partner; S3 Mini dialoq — two graded turns with a branch; S2 Soruş və et — ask, then act on the answer.
    *  Faza 1 (FAZA1_PILOT_PLANI §1): S1.basla — the learner speaks first (no partner line before; the partner only
@@ -64,6 +67,9 @@ export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli' | 'L1.kime'
 /** The V2 S1 “Danış” modes (one screen, three ways the talk starts). */
 export const S1_MODES: readonly ScreenMode[] = ['S1.cavab', 'S1.basla', 'S1.novbe'];
 export const isS1 = (screen?: ScreenMode) => Boolean(screen && S1_MODES.includes(screen));
+/** The W1 “Yaz” screens: a chat, the answer typed and sent with ↑ (no Yoxla). */
+export const W1_SCREENS: readonly ScreenMode[] = ['W1.sesli', 'W1.cavab', 'W1.qaralama'];
+export const isW1Screen = (s?: ScreenMode) => Boolean(s && W1_SCREENS.includes(s));
 /** V2 screens drawn as an interactive scene (people / board to act on): with room left on a tall phone they grow up to
  *  ART_GROW_MAX (owner, 17 Dec 2026). The chat screen W1 does not — its messages are text. */
 export const SCENE_SCREENS: readonly ScreenMode[] = ['R1.kime', 'R1.cavabsiz', 'L1.kime', 'S2.hazirla', 'L1.hazirla'];
@@ -145,6 +151,9 @@ export interface WriteTask extends BaseTask {
    *  message with only some of them is not a mistake: the learner writes the rest as a second message, both are graded
    *  together as one answer. */
   parts?: SituationSpec['parts'];
+  /** V2 W1.qaralama: the learner's reply as drafted, with one mistake (never sounded, no emoji, teaches nothing). Sent
+   *  unchanged, it is wrong with `kind` (check-screens proves the grader agrees; gradeText never takes it as right). */
+  draft?: { text: string; kind: NonNullable<Variant['kind']> };
   /** “Nömrəni yığ” (Bölmə 2): the answer is typed on a phone keypad (digits only). `placeholder` is the screen label. */
   keypad?: boolean;
   /** “Hərfləri tut” (Bölmə 2): the answer is built from these letter tiles (capital letters, joined without spaces). Extra tiles are distractors. */

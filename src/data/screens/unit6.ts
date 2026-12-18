@@ -1,10 +1,11 @@
 // V2 screens, Bölmə 6 (owner's S1 task, 17 Dec 2026): u6d4_c08 on the S1 “Danış” screen. The lesson file stays as it
 // is (owner, 15 Dec 2026); src/data/screens/index.ts swaps this in by id while the unit's switch is on.
 import { lesson4 } from '../unit6/lesson4';
+import { lesson6 } from '../unit6/lesson6';
 import { ex, other } from '../unit1/build';
 import { said } from '../unit3/shared';
 import { LEAD, TAIL, v } from '../unit6/shared';
-import type { Explanation, Variant, VoiceTask } from '../designLessonTypes';
+import type { Explanation, Variant, VoiceTask, WriteTask } from '../designLessonTypes';
 import type { ScreenOverride } from './index';
 import { strangerVoice } from './speakScene';
 
@@ -71,8 +72,8 @@ function askAndAct(): ScreenOverride {
 /** L1 “Hazırla”: one note per item on the counter (field = the item): a missed one or one put on the tray that nobody
  *  ordered — what was heard decides, so every mistake is `hearing`. */
 const item = (field: string, short: string, explain: Explanation): Variant => ({ field, ...other(short, explain, 'hearing') });
-const PREP_A = ex('salad', '{B} salat istədi, sonra işçinin “Anything else?” sualına “That’s all, thanks.” dedi: başqa heç nə lazım deyil.', 'Anything else? — Başqa nəsə?; That’s all, thanks. — Bu qədər, sağ ol.', "Anything else? — That's all, thanks.");
-const PREP_B = ex('sandwich', '{F} sendviç istədi, sonra işçinin “Anything else?” sualına “That’s all, thanks.” dedi: başqa heç nə lazım deyil.', 'Anything else? — Başqa nəsə?; That’s all, thanks. — Bu qədər, sağ ol.', "Anything else? — That's all, thanks.");
+const PREP_A = ex('salad', '{B} salat istədi, sonra kafe işçisinin “Anything else?” sualına “That’s all, thanks.” dedi: başqa heç nə lazım deyil.', 'Anything else? — Başqa nəsə?; That’s all, thanks. — Bu qədər, sağ ol.', "Anything else? — That's all, thanks.");
+const PREP_B = ex('sandwich', '{F} sendviç istədi, sonra kafe işçisinin “Anything else?” sualına “That’s all, thanks.” dedi: başqa heç nə lazım deyil.', 'Anything else? — Başqa nəsə?; That’s all, thanks. — Bu qədər, sağ ol.', "Anything else? — That's all, thanks.");
 
 /** V2 L1 “Hazırla” over the old “Söhbəti tamamla” (u6d5_c08; Faza 1 pilot, owner 18 Dec 2026): the order is heard at
  *  the café counter (text hidden until the check), the learner puts on the tray only what was ordered. The Kafe işçisi
@@ -82,10 +83,10 @@ function prepareOrder(): ScreenOverride {
   return {
     type: 'choice', screen: 'L1.hazirla', title: 'Siniyə qoy',
     why: '{B:dat} başqa heç nə lazım deyil: That’s all, thanks.',
-    hint: '{B} əvvəl bir şey istəyir. İşçinin sualından sonra onun cavabına diqqət et.',
+    hint: '{B} əvvəl bir şey istəyir. Kafe işçisinin sualından sonra {B:gen} cavabına diqqət et.',
     prompt: 'Kafedə {B} sifariş verir, sinini sən aparırsan.\nDinlə və siniyə yalnız onun istədiyini qoy.',
     dialog: [{ from: 'B', text: 'Can I have a salad, please?' }, { from: 'other', voice: 'strangerM', text: 'Sure. Anything else?' }, { from: 'B', text: "That's all, thanks." }],
-    prepare: { place: 'cafe', answers: ['salad'], thanks: { from: 'B', text: 'Thanks!' }, narrowNote: 'İşçinin sualından sonra {B} nə deyir? Diqqətlə dinlə.' },
+    prepare: { place: 'cafe', answers: ['salad'], thanks: { from: 'B', text: 'Thanks!' }, narrowNote: 'Kafe işçisinin sualından sonra {B} nə deyir? Diqqətlə dinlə.' },
     options: ['salad', 'sandwich', 'tea', 'water'], answer: 'salad', fewerDrop: ['sandwich', 'water'],
     variants: [
       item('salad', '{B} salat istədi: Can I have a salad, please?', PREP_A),
@@ -96,10 +97,10 @@ function prepareOrder(): ScreenOverride {
     review: {
       screen: 'L1.hazirla', title: 'Siniyə qoy',
       why: '{F:dat} başqa heç nə lazım deyil: That’s all, thanks.',
-      hint: '{F} əvvəl bir şey istəyir. İşçinin sualından sonra onun cavabına diqqət et.',
+      hint: '{F} əvvəl bir şey istəyir. Kafe işçisinin sualından sonra {F:gen} cavabına diqqət et.',
       prompt: 'Başqa gün kafedə {F} sifariş verir, sinini sən aparırsan.\nDinlə və siniyə yalnız onun istədiyini qoy.',
       dialog: [{ from: 'F', text: 'Can I have a sandwich, please?' }, { from: 'other', voice: 'strangerM', text: 'Sure. Anything else?' }, { from: 'F', text: "That's all, thanks." }],
-      prepare: { place: 'cafe', answers: ['sandwich'], thanks: { from: 'F', text: 'Oh, thanks!' }, narrowNote: 'İşçinin sualından sonra {F} nə deyir? Diqqətlə dinlə.' },
+      prepare: { place: 'cafe', answers: ['sandwich'], thanks: { from: 'F', text: 'Oh, thanks!' }, narrowNote: 'Kafe işçisinin sualından sonra {F} nə deyir? Diqqətlə dinlə.' },
       options: ['tea', 'sandwich', 'water', 'salad'], answer: 'sandwich', fewerDrop: ['water', 'salad'],
       variants: [
         item('sandwich', '{F} sendviç istədi: Can I have a sandwich, please?', PREP_B),
@@ -111,7 +112,28 @@ function prepareOrder(): ScreenOverride {
   };
 }
 
+/** W1.qaralama over u6d6_c06 (Faza 1 — FAZA1_PILOT_PLANI §1; NEW_CONTENT): your reply to an offer is drafted with “I have
+ *  full” (the unit's literal mistake); you fix it and send. Rule and explanations are the lesson's own (u6d6_c08 — the
+ *  same goal “No, thanks. I'm full.”, its FULL pattern and fullMistakes), so nothing new is graded. */
+const fullCard = lesson6.cards.find(c => c.id === 'u6d6_c08') as WriteTask;
+function fullDraft(prompt: string, chat: NonNullable<WriteTask['chat']>, draft: string, model: string): Omit<WriteTask, 'id' | 'number' | 'type' | 'hintAssists'> {
+  return {
+    screen: 'W1.qaralama', title: 'Qaralamanı düzəlt', why: 'Düzəltdin: doymuşam — I’m full.', hint: 'hungry kimi düşün: “doymuşam” cümləsində have işlənmir.',
+    prompt, placeholder: 'Cavabını yaz', chat, draft: { text: draft, kind: 'literal' },
+    // c08's explanations, with its “More cake?” example said as an offer here (cake is taught only at c08 — check-taught).
+    rule: { ...fullCard.rule, answers: [model, ...fullCard.rule.answers.filter(a => a !== model)] },
+    variants: fullCard.variants.map(v => ({ ...v, explain: { ...v.explain, rule: v.explain.rule.replace('More cake? —', 'Are you hungry? —'), example: v.explain.example.replace('More cake? —', 'Are you hungry? —') } })),
+  };
+}
+
 export const unit6Screens: Record<string, ScreenOverride> = {
+  // u6d6_c06 (old “Söhbəti tamamla” choice): the next day İlora offers soup; the review: Tessa writes from the café.
+  u6d6_c06: {
+    type: 'write', ...fullDraft('Ertəsi gün günorta {G} sənə yazır. Sən indicə nahar etmisən.\nCavabını yazmısan, amma qaralamada bir səhv var. Düzəlt və göndər.',
+      { partner: '{G}', from: 'G', lines: [{ from: 'G', text: 'Hi! I have soup and bread. Are you hungry? 🍲' }], reply: 'OK! 😄' }, 'No, thanks. I have full.', "No, thanks. I'm full."),
+    review: fullDraft('Nahardan sonra {F} kafedən sənə yazır. Sən artıq doymusan.\nCavabını yazmısan, amma qaralamada bir səhv var. Düzəlt və göndər.',
+      { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "I'm at the cafe. I have bread and cheese. Are you hungry?" }], reply: 'OK! 😄' }, 'Sorry! I have full.', "Sorry! I'm full."),
+  },
   // The café worker (“Kafe işçisi”, the apron face, strangerM; owner 18 Dec 2026) offers “Cheese?”; the review: a
   // colleague at the office, face to face. check-situation-pilot asserts the café worker.
   u6d4_c08: speakOver('u6d4_c08', 'face', 'face', 'Kafe işçisi'),

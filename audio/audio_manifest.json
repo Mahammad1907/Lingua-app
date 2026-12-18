@@ -378,7 +378,9 @@
    "say": "Hello. How are you?",
    "sources": [
     "a1_en_b1_v2_d5/d5_c09/review",
-    "a1_en_b1_v2_d7/d7_c11"
+    "a1_en_b1_v2_d7/d7_c11",
+    "a1_en_b1_v2_d4/d4_p1/review",
+    "a1_en_b1_v2_d4/d4_p2/review"
    ]
   },
   {
@@ -494,7 +496,8 @@
    "text": "Hi! How are you?",
    "say": "Hi. How are you?",
    "sources": [
-    "a1_en_b1_v2_d7/d7_c11/review"
+    "a1_en_b1_v2_d7/d7_c11/review",
+    "a1_en_b1_v2_d4/d4_c06"
    ]
   },
   {
@@ -2557,7 +2560,8 @@
    "text": "I'm at the cafe. I have bread and cheese. Are you hungry?",
    "say": "I'm at the cafe. I have bread and cheese. Are you hungry?",
    "sources": [
-    "a1_en_b6_d4/u6d4_c09/review"
+    "a1_en_b6_d4/u6d4_c09/review",
+    "a1_en_b6_d6/u6d6_c06/review"
    ]
   },
   {
@@ -3220,7 +3224,8 @@
    "say": "OK.",
    "sources": [
     "a1_en_b6_d4/u6d4_c09/review",
-    "a1_en_b6_d6/u6d6_c08/review"
+    "a1_en_b6_d6/u6d6_c08/review",
+    "a1_en_b6_d6/u6d6_c06/review"
    ]
   },
   {
@@ -4163,7 +4168,8 @@
    "text": "Hello! How are you?",
    "say": "Hello. How are you?",
    "sources": [
-    "a1_en_b1_v2_d8/d8_c10/review"
+    "a1_en_b1_v2_d8/d8_c10/review",
+    "a1_en_b1_v2_d4/d4_c06/review"
    ]
   },
   {
@@ -4250,7 +4256,8 @@
    "sources": [
     "a1_en_b1_v2_d5/d5_c09",
     "a1_en_b1_v2_d8/d8_c10",
-    "a1_en_b1_exam/u1x_c07"
+    "a1_en_b1_exam/u1x_c07",
+    "a1_en_b1_v2_d4/d4_p2"
    ]
   },
   {
@@ -4259,7 +4266,8 @@
    "text": "Hi! I have soup and bread. Are you hungry? 🍲",
    "say": "Hi. I have soup and bread. Are you hungry?",
    "sources": [
-    "a1_en_b6_d8/u6d8_c12"
+    "a1_en_b6_d8/u6d8_c12",
+    "a1_en_b6_d6/u6d6_c06"
    ]
   },
   {
@@ -5186,7 +5194,8 @@
    "text": "OK! 😄",
    "say": "OK.",
    "sources": [
-    "a1_en_b6_d8/u6d8_c12"
+    "a1_en_b6_d8/u6d8_c12",
+    "a1_en_b6_d6/u6d6_c06"
    ]
   },
   {
@@ -6511,7 +6520,9 @@
    "sources": [
     "a1_en_b6_d6/u6d6_c08",
     "a1_en_b6_d6/u6d6_c08/review",
-    "a1_en_b6_d8/u6d8_c12"
+    "a1_en_b6_d8/u6d8_c12",
+    "a1_en_b6_d6/u6d6_c06",
+    "a1_en_b6_d6/u6d6_c06/review"
    ]
   },
   {
@@ -13246,7 +13257,8 @@
    "sources": [
     "a1_en_b1_v2_d4/d4_p1/review",
     "a1_en_b1_v2_d4/d4_c08",
-    "a1_en_b1_v2_d4/d4_c08/review"
+    "a1_en_b1_v2_d4/d4_c08/review",
+    "a1_en_b1_v2_d4/d4_p1"
    ]
   },
   {
@@ -25215,7 +25227,8 @@
    "sources": [
     "a1_en_b1_v2_d4/d4_c09/review",
     "a1_en_b1_v2_d4/d4_p1/review",
-    "a1_en_b1_v2_d8/d8_c08"
+    "a1_en_b1_v2_d8/d8_c08",
+    "a1_en_b1_v2_d4/d4_p1"
    ]
   },
   {

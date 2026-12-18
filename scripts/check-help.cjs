@@ -39,8 +39,9 @@ for (const lesson of designLessons) {
       assert.equal(new Set(steps).size, steps.length, `${t.id}: no step twice`);
       if (steps.includes('hint')) assert.ok(t.hint, `${t.id}: hint step needs a hint`);
       if (steps.includes('options')) assert.equal(t.type, 'choice');
-      // V2 W1.sesli: the answer is a reply to the voice message, so a first word and an example give no listening away.
-      const reply = t.type === 'write' && t.screen === 'W1.sesli';
+      // V2 W1 (W1.sesli / W1.cavab / W1.qaralama): the answer is a reply to the message, so a first word and an example
+      // give no listening away.
+      const reply = t.type === 'write' && ['W1.sesli', 'W1.cavab', 'W1.qaralama'].includes(t.screen);
       if (steps.includes('sample')) assert.ok(t.type === 'voice' || reply, `${t.id}: an example only on speaking and W1.sesli`);
       if (reply) assert.deepEqual(steps.filter(s => s !== 'hint'), L.firstWordOf(t) ? ['first', 'sample'] : ['sample'], `${t.id}: W1.sesli Kömək steps`);
       // 2. First word.

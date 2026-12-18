@@ -159,6 +159,26 @@ const SCREEN_RULES = {
     }
     return out;
   },
+  // W1 “Cavab yaz” (Faza 1, FAZA1_PILOT_PLANI §1 d4_c06): as W1.sesli, but the partner's message is TEXT in the chat
+  // (no voice message); the learner writes the reply. Every model answer is right; the task text never hands it over.
+  'W1.cavab'(t) { return w1TextProblems('W1.cavab', t); },
+  // W1 “Qaralamanı düzəlt” (EKRAN_MEXANIKALARI §3.6 W1.draft): the reply is already drafted in the field with ONE mistake.
+  // The draft is never a right answer, and sent unchanged the grader marks it wrong with the draft's own kind.
+  'W1.qaralama'(t) {
+    const out = w1TextProblems('W1.qaralama', t);
+    const dr = t.draft;
+    if (!dr?.text?.trim() || !dr.kind) return [...out, 'W1.qaralama-da qaralama (draft: text, kind) yoxdur'];
+    if (/\p{Extended_Pictographic}/u.test(dr.text)) out.push('qaralamada emoji olmaz');
+    const r = resolveNames(t);
+    if (r.rule.answers.some(a => a.trim() === r.draft.text.trim())) out.push('qaralama nümunə cavabla eynidir — səhvi yoxdur');
+    // Its mistake is a real one: without the unchanged-draft guard the grader alone already marks it wrong, with that kind.
+    const plain = L.gradeText({ ...r, draft: undefined }, r.draft.text, false, { partial: true });
+    if (plain.status !== 'wrong' || plain.kind !== dr.kind) out.push(`qaralama “${r.draft.text}” öz-özünə ${dr.kind} səhvi sayılmır (${plain.status}${plain.kind ? ` ${plain.kind}` : ''})`);
+    const sent = L.gradeText(r, r.draft.text, false, { partial: true });
+    if (sent.status !== 'wrong' || sent.kind !== dr.kind) out.push('dəyişməmiş qaralama səhv sayılmır');
+    if (t.chat?.lines.some(l => l.text === dr.text)) out.push('qaralama çatın mesajı deyil, öyrənənin sahəsindədir');
+    return out;
+  },
   // S1 “Danış” (S1_HAZIRLIQ §0, v3/S1_plan): the partner speaks first, the learner answers by voice (or “Yaz”); the
   // situation names who speaks, gives Kömək's examples and the goal's parts; the partner reacts in their own voice.
   'S1.cavab'(t0) {
@@ -314,6 +334,22 @@ const SCREEN_RULES_MORE = {
   },
 };
 Object.assign(SCREEN_RULES, SCREEN_RULES_MORE);
+/** W1.cavab / W1.qaralama: a written reply to a TEXT message in a chat (no voice message, nothing heard first). */
+function w1TextProblems(mode, t0) {
+  if (t0.type !== 'write') return [`${mode} = write`];
+  const t = resolveNames(t0);
+  const out = [];
+  if (t.audio || t.heard) out.push(`${mode}-də səsli mesaj olmaz — tərəfin mesajı mətndir (chat.lines)`);
+  if (!t.chat?.partner || !t.chat.from) out.push(`${mode}-də söhbət (chat: partner, from) yoxdur`);
+  else if (!t.chat.lines.length || t.chat.lines[t.chat.lines.length - 1].from !== t.chat.from) out.push(`${mode}: çatın son mesajı tərəfindir (chat.lines)`);
+  if (t.tiles || t.keypad || t.letters || t.photo) out.push(`${mode}-də kafel / klaviş / hərf / şəkil olmaz — cavab yazılır`);
+  if (mode === 'W1.cavab' && t.draft) out.push('W1.cavab-da qaralama olmaz (W1.qaralama)');
+  if (!t.rule?.answers?.length) return [...out, `${mode}-də nümunə cavab (rule.answers) yoxdur`];
+  for (const a of t.rule.answers) { const g = L.gradeText(t, a, false, { partial: true }); if (g.status !== 'correct') out.push(`nümunə “${a}” düz sayılmır (${g.status})`); }
+  for (const a of t.rule.answers) if (t.prompt.toLowerCase().includes(a.toLowerCase().replace(/[.!?]+$/, ''))) out.push(`tapşırıq mətni cavabı verir: “${a}”`);
+  if (t.parts) for (const a of t.rule.answers) if (L.situationParts(t, a).some(x => !x.done)) out.push(`parts: nümunə “${a}” bütün hissələri ödəmir`);
+  return out;
+}
 /** S2 “Soruş və hazırla”: who likes what may be added to their drink (the canon, MENTIQ_AUDITI_18DEK.md 2C): Tessa does
  *  not like milk, İlora does not like sugar. A new S2 card adds its pair here; the answer must follow it. */
 const S2_CANON = { F: { milk: false }, G: { sugar: false } };
@@ -341,6 +377,30 @@ const S1_NEW_TEXT = ['prompt'], S1_NEW_KEYS = ['situation', 'reply', 'channel', 
 // S3 (owner's task, 17 Dec 2026): the talk is new (the turns, the goodbye) and so are its task text and “why”; the first
 // turn inside it must still be the old card word for word (checked below), everything else is the old card's.
 const S3_NEW_TEXT = ['prompt', 'why'], S3_NEW_KEYS = ['dialogue', 'voice'];
+// NEW_CONTENT (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §0.2): the ONLY overrides whose task is new — the task
+// type changes (choice → write, match → drag, …) or the old card's content cannot carry the new screen. For these ids
+// the word-for-word rule below (sameContentProblems) does not apply: the screen's own rule (SCREEN_RULES) and the
+// AGENTS 13 content review replace it. Every other override keeps the old card's type, and a W1 / S1 / S3 override keeps
+// its content word for word. Per id: why its content is new and who approved it. An entry with no override fails.
+const NEW_CONTENT = {
+  d4_c02: 'R1.kime (owner, 16 Dec 2026, CODEX_MUZAKIRE_R1.md): the match card becomes notes handed to guests (drag + guests).',
+  d4_c06: 'W1.cavab (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the gap choice “I ___ fine” becomes a written reply to Lamir.',
+  d4_p1: 'W1.cavab (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §2): the pool choice “Cavab ver” becomes a written reply.',
+  d4_p2: 'W1.qaralama (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §2): the pool gap “And ___?” becomes a draft to fix.',
+  u6d6_c06: 'W1.qaralama (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the choice “I have full” becomes a draft to fix.',
+  u6d2_c07: 'S2.hazirla (owner, 17 Dec 2026, v3/S2_plan.md): the choice card becomes a spoken question and an act (voice + act).',
+};
+/** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
+const SAME_CONTENT = { 'W1.sesli': [[], []], 'W1.cavab': [[], []], 'W1.qaralama': [[], []], 'S1.cavab': [S1_NEW_TEXT, S1_NEW_KEYS], 'S1.basla': [S1_NEW_TEXT, S1_NEW_KEYS], 'S3.budaq': [S3_NEW_TEXT, S3_NEW_KEYS] };
+/** The allow-list itself: every entry names a real override and says why (a stale entry would let a later override in). */
+function newContentListProblems(allow, overrides) {
+  const out = [];
+  for (const [id, why] of Object.entries(allow)) {
+    if (!Object.values(overrides).some(list => list[id])) out.push(`NEW_CONTENT ${id}: belə override yoxdur`);
+    if (typeof why !== 'string' || !why.trim()) out.push(`NEW_CONTENT ${id}: səbəb (kim, nə vaxt təsdiqləyib) yazılmayıb`);
+  }
+  return out;
+}
 function sameContentProblems(id, o, old, free = [], extra = []) {
   const out = [];
   const backOne = v => {
@@ -373,7 +433,7 @@ function prepReleaseProblems(id, o, waiting = SCREENS_WAITING) {
 // ── 1. Shared rules, switch on or off ──
 const allOn = Object.fromEntries(Object.keys(SCREEN_OVERRIDES).map(u => [u, true]));
 const allOff = Object.fromEntries(Object.keys(SCREEN_OVERRIDES).map(u => [u, false]));
-function overrideProblems(overrides, raw) {
+function overrideProblems(overrides, raw, allow = NEW_CONTENT) {
   const out = [];
   const replaced = replacedCards(raw, Object.fromEntries(Object.keys(overrides).map(u => [u, true])), new Set());
   for (const [unit, list] of Object.entries(overrides)) for (const [id, o] of Object.entries(list)) {
@@ -386,19 +446,19 @@ function overrideProblems(overrides, raw) {
     out.push(...screenProblems(id, o));
     if (o.review) out.push(...screenProblems(`${id} (təkrar)`, { ...o, ...o.review }));
     out.push(...prepReleaseProblems(id, o));
-    if (o.screen === 'W1.sesli' && at.length === 1) out.push(...sameContentProblems(id, o, replaced.get(at[0])));
-    // S1.basla (Faza 1) keeps the old card's content the same way (the card was already “you start”; only the task text,
-    // the situation and the channel are new).
-    if ((o.screen === 'S1.cavab' || o.screen === 'S1.basla') && at.length === 1) out.push(...sameContentProblems(id, o, replaced.get(at[0]), S1_NEW_TEXT, S1_NEW_KEYS));
-    // The old “you start” card already had the partner's answer: it stays the old card's, word for word.
-    if (o.screen === 'S1.basla' && at.length === 1) {
-      const old = replaced.get(at[0]);
-      if (o.reply !== old.reply) out.push(`${id}: “reply” köhnə kartdakından fərqlidir`);
-      if (o.review?.reply !== old.review?.reply) out.push(`${id} (təkrar): “reply” köhnə kartdakından fərqlidir`);
+    if (at.length !== 1) continue;
+    const was = replaced.get(at[0]);
+    // A task whose type changes is new content: only an id on NEW_CONTENT may do it.
+    if (o.type !== was.type && !allow[id]) out.push(`${id}: tipi dəyişir (${was.type} → ${o.type}), amma NEW_CONTENT siyahısında yoxdur`);
+    if (allow[id]) continue; // new content: the screen rule above and the AGENTS 13 review judge it, not the old card
+    if (SAME_CONTENT[o.screen]) out.push(...sameContentProblems(id, o, was, ...SAME_CONTENT[o.screen]));
+    // S1.basla (Faza 1): the old “you start” card already had the partner's answer: it stays the old card's, word for word.
+    if (o.screen === 'S1.basla') {
+      if (o.reply !== was.reply) out.push(`${id}: “reply” köhnə kartdakından fərqlidir`);
+      if (o.review?.reply !== was.review?.reply) out.push(`${id} (təkrar): “reply” köhnə kartdakından fərqlidir`);
     }
-    if (o.screen === 'S3.budaq' && at.length === 1) {
-      const old = replaced.get(at[0]);
-      out.push(...sameContentProblems(id, o, old, S3_NEW_TEXT, S3_NEW_KEYS));
+    if (o.screen === 'S3.budaq') {
+      const old = was;
       // The first turn is the old card: its rule and explanations, word for word, and it answers the old card's line.
       for (const [x, was, tag] of [[o, old, ''], [{ ...o, ...o.review }, { ...old, ...old.review }, ' (təkrar)']]) {
         const turn = x.dialogue?.steps.find(st => st.kind === 'learner');
@@ -409,7 +469,7 @@ function overrideProblems(overrides, raw) {
   }
   return out;
 }
-const errors = overrideProblems(SCREEN_OVERRIDES, rawDesignLessons);
+const errors = [...overrideProblems(SCREEN_OVERRIDES, rawDesignLessons), ...newContentListProblems(NEW_CONTENT, SCREEN_OVERRIDES)];
 
 // ── 3. The switch ──
 const json = x => JSON.stringify(x);
@@ -690,6 +750,83 @@ sharedFails('təkrar mətnini dəyişən W1 tutulmalıdır', { [w1Id]: { ...w1, 
 sharedFails('təkrar ekranı fərqli override tutulmalıdır', { [id0]: { ...kime, review: { ...kime.review, screen: 'R1.cavabsiz' } } }, 'təkrar versiyasının ekranı fərqlidir');
 sharedFails('progress yazan override tutulmalıdır', { [id0]: { ...kime, progress: 'optional' } }, 'köhnə kartdan gəlir');
 sharedFails('screen-siz override tutulmalıdır', { [id0]: { ...kime, screen: undefined } }, 'screen yoxdur');
+// W1.cavab d4_c06 (waiting, checked anyway): broken copies fail on their own rule; on the real task an am-mistake is a
+// mistake (kind be, never “Fikrin aydındır”), any own state is right, a missing apostrophe is partial.
+{
+  const wc = { ...list1.d4_c06, id: 'd4_c06', number: 5 };
+  assert.deepEqual(screenProblems('test', wc), [], 'W1.cavab d4_c06 qaydaları keçir');
+  fails('write olmayan W1.cavab tutulmalıdır', { ...wc, type: 'voice' }, 'W1.cavab = write');
+  fails('səsli mesajlı W1.cavab tutulmalıdır', { ...wc, audio: 'Hi! How are you?' }, 'səsli mesaj olmaz');
+  fails('mesajsız W1.cavab tutulmalıdır', { ...wc, chat: { ...wc.chat, lines: [] } }, 'son mesajı tərəfindir');
+  fails('kafelli W1.cavab tutulmalıdır', { ...wc, tiles: ['I'] }, 'kafel / klaviş');
+  fails('düz sayılmayan nümunəli W1.cavab tutulmalıdır', { ...wc, rule: { ...wc.rule, answers: ['Bye!'] } }, 'düz sayılmır');
+  fails('cavabı verən W1.cavab mətni tutulmalıdır', { ...wc, prompt: `${wc.prompt} I'm fine, thanks.` }, 'cavabı verir');
+  fails('qaralamalı W1.cavab tutulmalıdır', { ...wc, draft: { text: 'I fine.', kind: 'be' } }, 'qaralama olmaz');
+  const lesson = rawDesignLessons.find(l => l.cards.some(c => c.id === 'd4_c06'));
+  const on = L.resolveLesson(withScreens(lesson, allOn, new Set()));
+  const card = on.cards.find(c => c.id === 'd4_c06');
+  assert.equal(card.screen, 'W1.cavab', 'd4_c06 W1.cavab ekranındadır (gözləmədən çıxanda)');
+  for (const t of [card, { ...card, ...card.review }]) {
+    const g = v => L.gradeText(t, v, false, { partial: true, beTarget: L.lessonTeachesBe(on) });
+    for (const v of ["I'm fine, thanks.", 'I am fine.', 'Fine, thanks.', "I'm fine, thanks. And you?", "I'm not great."]) assert.equal(g(v).status, 'correct', `d4_c06: “${v}” düzdür`);
+    for (const v of ['I fine, thanks.', 'I is fine.', 'I are fine.']) assert.ok(g(v).status === 'wrong' && g(v).kind === 'be', `d4_c06: “${v}” am səhvidir (be)`);
+    assert.equal(g('How are you?').kind, 'reply', 'd4_c06: halını demədən sual — uyğun cavab deyil');
+    assert.equal(g('Im fine').status, 'partial', 'd4_c06: apostrofsuz — kiçik düzəliş');
+  }
+}
+// W1.qaralama (d4_p2, u6d6_c06; waiting, checked anyway): the draft teaches nothing (no new-word card points at it), its
+// broken copies fail on their own rule, and on the real tasks the unchanged draft is that mistake, the fix is right.
+{
+  for (const l of rawDesignLessons.map(x => withScreens(x, allOn, new Set()))) for (const v of l.vocabulary ?? []) {
+    const c = [...l.cards, ...(l.pool ?? [])].find(x => x.id === v.teachCard);
+    if (c?.screen === 'W1.qaralama') errors.push(`${c.id}: qaralama söz öyrətmir (vocabulary teachCard “${v.word}”)`);
+  }
+  const qd = { ...SCREEN_OVERRIDES[6].u6d6_c06, id: 'u6d6_c06', number: 6 };
+  assert.deepEqual(screenProblems('test', qd), [], 'W1.qaralama u6d6_c06 qaydaları keçir');
+  fails('qaralamasız W1.qaralama tutulmalıdır', { ...qd, draft: undefined }, 'qaralama (draft');
+  fails('səhvsiz qaralama tutulmalıdır', { ...qd, draft: { ...qd.draft, text: qd.rule.answers[0] } }, 'nümunə cavabla eynidir');
+  fails('düz qaralama tutulmalıdır', { ...qd, draft: { ...qd.draft, text: 'No, thanks. I am full.' } }, 'öz-özünə literal səhvi sayılmır');
+  fails('başqa növlü qaralama tutulmalıdır', { ...qd, draft: { ...qd.draft, kind: 'be' } }, 'öz-özünə be səhvi sayılmır');
+  fails('emojili qaralama tutulmalıdır', { ...qd, draft: { ...qd.draft, text: `${qd.draft.text} 😄` } }, 'emoji');
+  fails('çatda duran qaralama tutulmalıdır', { ...qd, chat: { ...qd.chat, lines: [...qd.chat.lines, { from: 'G', text: qd.draft.text }] } }, 'öyrənənin sahəsindədir');
+  for (const [unit, id] of [[1, 'd4_p2'], [6, 'u6d6_c06']]) {
+    const lesson = rawDesignLessons.find(l => [...l.cards, ...(l.pool ?? [])].some(c => c.id === id));
+    const on = L.resolveLesson(withScreens(lesson, allOn, new Set()));
+    const card = [...on.cards, ...(on.pool ?? [])].find(c => c.id === id);
+    assert.equal(card.screen, 'W1.qaralama', `${id} W1.qaralama ekranındadır (Bölmə ${unit})`);
+    for (const t of [card, { ...card, ...card.review }]) {
+      const g = v => L.gradeText(t, v, false, { partial: true, beTarget: L.lessonTeachesBe(on) });
+      for (const v of [t.draft.text, `${t.draft.text} `, t.draft.text.replace(/[.!?]/g, '')]) assert.ok(g(v).status === 'wrong' && g(v).kind === t.draft.kind, `${id}: dəyişməmiş qaralama “${v}” ${t.draft.kind} səhvidir`);
+      for (const a of t.rule.answers) assert.equal(g(a).status, 'correct', `${id}: düzəldilmiş “${a}” düzdür`);
+    }
+  }
+}
+// NEW_CONTENT (owner, 18 Dec 2026): a type change off the list fails; on the list it skips only the word-for-word rule —
+// the screen's own rule still runs; the list itself names real overrides and says why.
+{
+  const typeErr = e => e.includes('tipi dəyişir');
+  const real = overrideProblems(SCREEN_OVERRIDES, rawDesignLessons, {}).filter(typeErr);
+  for (const id of Object.keys(NEW_CONTENT)) {
+    const was = rawDesignLessons.flatMap(l => [...l.cards, ...(l.pool ?? [])]).find(c => c.id === id);
+    const o = Object.values(SCREEN_OVERRIDES).map(list => list[id]).find(Boolean);
+    if (o && was && o.type !== was.type) assert.ok(real.some(e => e.startsWith(`${id}:`)), `${id}: siyahısız tip dəyişikliyi tutulmalıdır`);
+  }
+  assert.ok(!overrideProblems(SCREEN_OVERRIDES, rawDesignLessons).some(typeErr), 'siyahıdakı tip dəyişikliyi keçməlidir');
+  // A made-up W1.sesli (write) over the choice card d4_c07 (replacedCards finds only ids that have an override): off the list → the type rule; on the list → no word-for-word
+  // errors, but W1.sesli's own rule still catches a missing voice message.
+  const choiceId = 'd4_c07';
+  const fake = { ...w1, review: { ...w1.review } };
+  const off = overrideProblems({ [unit1]: { [choiceId]: fake } }, rawDesignLessons, {});
+  assert.ok(off.some(e => e.startsWith(`${choiceId}: tipi dəyişir (choice → write)`)), 'NEW_CONTENT-də olmayan tip dəyişikliyi tutulmalıdır');
+  assert.ok(off.some(e => e.includes('köhnə kartdakından fərqlidir')), 'siyahıda olmayan W1 sözbəsöz yoxlanmalıdır');
+  const on = overrideProblems({ [unit1]: { [choiceId]: fake } }, rawDesignLessons, { [choiceId]: 'test' });
+  assert.deepEqual(on, [], 'siyahıdakı yeni məzmunlu W1 öz qaydasını ödəyirsə keçməlidir');
+  const onBroken = overrideProblems({ [unit1]: { [choiceId]: { ...fake, audio: undefined } } }, rawDesignLessons, { [choiceId]: 'test' });
+  assert.ok(onBroken.some(e => e.includes('səsli mesaj (audio) yoxdur')), 'siyahıdakı override-ın ekran qaydası yenə işləməlidir');
+  // The same content rule stays strict for an override off the list whose type is the same (existing W1 tests above).
+  assert.ok(newContentListProblems({ nope_c99: 'x' }, SCREEN_OVERRIDES).some(e => e.includes('belə override yoxdur')), 'köhnəlmiş NEW_CONTENT girişi tutulmalıdır');
+  assert.ok(newContentListProblems({ [choiceId]: ' ' }, { [unit1]: { [choiceId]: fake } }).some(e => e.includes('səbəb')), 'səbəbsiz NEW_CONTENT girişi tutulmalıdır');
+}
 // Switch rules: a broken withScreens must be caught (it changes a card without override / loses the progress).
 {
   const raw = rawDesignLessons.find(l => (l.unit ?? 1) === Number(unit1) && l.cards.some(c => list1[c.id]));

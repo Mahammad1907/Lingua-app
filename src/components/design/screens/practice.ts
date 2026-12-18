@@ -30,7 +30,7 @@ export const offersPractice = (task: DesignTask, o: { reviewing: boolean; review
 
 /** Which V2 screens offer the practice try — said for every screen, never by default (Codex W1-2, risk 9: S2's action
  *  mistakes and S3's turn retries have their own rules). A new screen mode must be added here (the type demands it). */
-export const PRACTICE: Record<ScreenMode, boolean> = { 'R1.kime': true, 'R1.cavabsiz': true, 'W1.sesli': true, 'L1.kime': true,
+export const PRACTICE: Record<ScreenMode, boolean> = { 'R1.kime': true, 'R1.cavabsiz': true, 'W1.sesli': true, 'W1.cavab': true, 'W1.qaralama': true, 'L1.kime': true,
   // S1 uses the Situasiya retry (the first verdict stays, the retry is practice); S3 retries a turn inside the dialogue
   // (src/utils/screens/dialogue.ts); S2's wrong action is practice inside its own flow (src/utils/screens/askAct.ts).
   'S1.cavab': false, 'S1.basla': false, 'S1.novbe': false, 'S3.budaq': false, 'S2.hazirla': false,

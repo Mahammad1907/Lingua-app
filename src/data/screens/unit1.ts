@@ -3,7 +3,7 @@
 // pilot müddətində dəyişməsin”); src/data/screens/index.ts swaps these in by id while the unit's switch is on.
 import { ex, goal, insteadOf, other, pick } from '../unit1/build';
 import { lesson4 } from '../unit1/lesson4';
-import type { VoiceTask, WriteTask } from '../designLessonTypes';
+import type { Variant, VoiceTask, WriteTask } from '../designLessonTypes';
 import type { ScreenOverride } from './index';
 import { strangerVoice } from './speakScene';
 
@@ -55,7 +55,7 @@ const turnVariants = (before: string, otherGen: string): VoiceTask['variants'] =
   { match: { pattern: String.raw`^\s*(?:(?:hi|hello)[,!.]?\s+)?i\s+(?:fine|ok(?:ay)?|good|great)\b` }, kind: 'be',
     short: 'Halını deyəndə “I” sözündən sonra “am” gəlir.',
     explain: ex("I'm fine, thanks.", '“I fine” deyilmir: “I” ilə “am” işlənir — I am, qısası I’m.', 'I am fine = I’m fine.', "I'm OK, thanks.") },
-  insteadOf('askFeeling', '{G} sənin halını soruşur. Əvvəl öz halını de.',
+  insteadOf('askFeeling', '{G} sənin halını soruşur. Öz halını de.',
     ex("I'm fine, thanks.", '{G} səndən halını soruşdu. Suala sualla yox, öz halınla cavab verirsən.', 'How are you? — I’m fine, thanks.', "I'm OK, thanks."), 'reply'),
   other('Sənin əhvalın 😊. Öz halını de.',
     ex("I'm fine, thanks.", `{G} əvvəl ${otherGen}, sonra sənin halını soruşdu. Ona öz halını deyirsən.`, 'How are you? — I’m fine, thanks.', "I'm OK, thanks.")),
@@ -105,7 +105,69 @@ function talkOver(id: string, prompt: string, role: { name: string; mood: string
   };
 }
 
+// W1 “Cavab yaz” (W1.cavab, Faza 1 — FAZA1_PILOT_PLANI §1, §2; NEW_CONTENT): a text message in a private chat, the
+// learner writes their own state. The old card's target stays (I + am): “I fine” / “I is fine” are am-mistakes (kind
+// 'be', AGENTS 21), never “Fikrin aydındır”. The mood (😊) is the situation, not the answer: any state is accepted.
+// Kömək's example and the first word come from rule.answers[0] (“I'm …”). “OK” is taught only after d4_c06 (card order,
+// unit1/index.ts), so the lesson card's models use “fine”; the pool (after the lesson) may use OK.
+const FINE_MISTAKES = (model: string, example: string): Variant[] => [
+  { match: { pattern: String.raw`\bi\s+(?:fine|ok(?:ay)?|good|great|not)\b` }, kind: 'be', short: 'I ilə am gəlir.',
+    explain: ex(model, 'Azərbaycancada “yaxşıyam” bir sözdür. İngiliscə “-am” hissəsi ayrıca sözdür: am.', "I am fine → I'm fine. I fine — olmur.", example) },
+  { match: { pattern: String.raw`\bi\s+(?:is|are)\b` }, kind: 'be', short: 'I ilə is / are işlənmir.',
+    explain: ex(model, 'is və are başqa sözlərlə gəlir. I ilə am gəlir.', "I am fine → I'm fine. I is fine — olmur.", example) },
+  insteadOf('askFeeling', 'Səndən halını soruşdular. Öz halını de.',
+    ex(model, '“How are you?” sənin halını soruşur. Cavabda öz halını deyirsən.', "How are you? — I'm fine, thanks.", example), 'reply'),
+  other('Öz halını de.', ex(model, '“How are you?” — “Necəsən?” deməkdir. Cavabda öz halını deyirsən.', "How are you? — I'm fine, thanks.", example)),
+];
+const feelingRule = (...answers: string[]) => goal(['feeling'], answers);
+function replyTask(prompt: string, chat: NonNullable<WriteTask['chat']>, answers: string[]): Omit<WriteTask, 'id' | 'number' | 'type' | 'hintAssists'> {
+  return {
+    screen: 'W1.cavab', title: 'Cavab yaz', why: 'I ilə am gəlir: I am fine → I’m fine.', hint: 'Səndən halını soruşurlar. Öz halını de.',
+    prompt, placeholder: 'Cavabını yaz', chat, rule: feelingRule(...answers), variants: FINE_MISTAKES(answers[0], answers[0]),
+  };
+}
+
+// W1 “Qaralamanı düzəlt” (W1.qaralama, Faza 1 — FAZA1_PILOT_PLANI §2, EKRAN_MEXANIKALARI §3.6 W1.draft): your reply is
+// already written in the field, with one mistake; you fix it and send. Sent unchanged it is that mistake (draft.kind).
+// The old pool card asked for “And you?”: here the reply has both parts (the goal of d4_c09, answerBack).
+const ANSWER_BACK = goal(['feeling', 'askFeeling'], ["I'm fine, thanks. And you?", "I'm OK. And you?"]);
+const DRAFT_MISTAKES = (model: string): Variant[] => [
+  ...FINE_MISTAKES(model, model).slice(0, 2),
+  { match: { pattern: String.raw`\band\s+your\b` }, kind: 'possessive', short: 'your “sənin” deməkdir. Burada başqa söz lazımdır.',
+    explain: ex(model, '“Bəs sən?” soruşursan. your “sənin” deməkdir, ondan sonra bir şey gəlir: your name.', 'And you? — bəs sən? And your? — olmur.', model) },
+  insteadOf('askFeeling', 'Halını da de.', ex(model, 'Sualı qaytarmısan, amma öz halını deməmisən.', 'Halın + And you?', model)),
+  other('Öz halını de, sonra onun da halını soruş.', ex(model, 'Halını deyirsən və eyni sualı qaytarırsan.', 'Halın + And you?', model)),
+];
+function draftTask(prompt: string, chat: NonNullable<WriteTask['chat']>, draft: NonNullable<WriteTask['draft']>, model: string): Omit<WriteTask, 'id' | 'number' | 'type' | 'hintAssists'> {
+  return {
+    screen: 'W1.qaralama', title: 'Qaralamanı düzəlt', why: 'Halını dedin və sualı qaytardın.', hint: 'Hər sözə bax: biri səhvdir.',
+    prompt, placeholder: 'Cavabını yaz', chat, draft, rule: { ...ANSWER_BACK, answers: [model, ...ANSWER_BACK.answers.filter(a => a !== model)] }, variants: DRAFT_MISTAKES(model),
+  };
+}
+
 export const unit1Screens: Record<string, ScreenOverride> = {
+  // d4_p2 (pool, old “Sözü tamamla” And ___?): İlora asks, your draft has “I fine”; the review: Lamir asks, “And your?”.
+  d4_p2: {
+    type: 'write', ...draftTask('{G} halını soruşdu. Cavabını yazmısan, amma hələ göndərməmisən.\nQaralamada bir səhv var. Düzəlt və göndər.',
+      { partner: '{G}', from: 'G', lines: [{ from: 'G', text: 'Hi! How are you?' }], reply: '😊' }, { text: 'I fine, thanks. And you?', kind: 'be' }, "I'm fine, thanks. And you?"),
+    review: draftTask('Axşam {B} halını soruşdu. Cavabını yazmısan, amma hələ göndərməmisən.\nQaralamada bir səhv var. Düzəlt və göndər.',
+      { partner: '{B}', from: 'B', lines: [{ from: 'B', text: 'Hello! How are you?' }], reply: '👍' }, { text: "I'm OK. And your?", kind: 'possessive' }, "I'm OK. And you?"),
+  },
+  // d4_c06 (old “Sözü tamamla” I ___ fine): Lamir writes, the learner answers; the review: İlora in the evening.
+  d4_c06: {
+    type: 'write', ...replyTask('{B} sənə yazdı.\nSənin əhvalın: 😊. Ona cavab yaz.',
+      { partner: '{B}', from: 'B', lines: [{ from: 'B', text: 'Hi! How are you?' }], reply: '👍' }, ["I'm fine, thanks.", 'I am fine, thanks.']),
+    review: replyTask('Axşam {G} sənə yazdı.\nSənin əhvalın: 😊. Ona cavab yaz.',
+      { partner: '{G}', from: 'G', lines: [{ from: 'G', text: 'Hello! How are you?' }], reply: '😊' }, ["I'm fine, thanks.", 'I am fine, thanks.']),
+  },
+  // d4_p1 (pool, old “Cavab ver” choice; AGENTS 11 — the same skill, another situation): Nora writes after class (the bun
+  // face is Nora in all of Dərs 4); the review: Lamir in the morning.
+  d4_p1: {
+    type: 'write', ...replyTask('Dərsdən sonra Nora sənə yazdı.\nSənin əhvalın: 🙂. Ona cavab yaz.',
+      { partner: 'Nora', from: 'other', lines: [{ from: 'other', text: 'Hi! How are you?' }], reply: '😊', face: 'bun' }, ["I'm OK, thanks.", "I'm fine, thanks."]),
+    review: replyTask('Səhər {B} sənə yazdı.\nSənin əhvalın: 🙂. Ona cavab yaz.',
+      { partner: '{B}', from: 'B', lines: [{ from: 'B', text: 'Hello! How are you?' }], reply: '👍' }, ["I'm OK, thanks.", "I'm fine, thanks."]),
+  },
   // R1 “Kimə?” — Qeydləri qonaqlara ver (mockup v3/R1.html, frames R1_01–R1_14).
   d4_c02: {
     type: 'drag', screen: 'R1.kime', title: 'Qeydləri qonaqlara ver',

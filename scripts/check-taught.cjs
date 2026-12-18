@@ -37,6 +37,8 @@ function asks(t) {
   const add = (label, text) => { if (text && english(text, label)) out.push([label, text]); };
   if (t.audio) add('audio', t.audio);
   if (t.type === 'choice') { t.options.forEach(o => add('option', o)); if (t.gap) { add('gap', t.gap.before); add('gap', t.gap.after); } add('callReact', t.callReact?.text); }
+  // V2 W1.qaralama: the draft is task text too — every word of it is taught (its mistake is a taught word misused).
+  if (t.type === 'write') add('draft', t.draft?.text);
   if (t.type === 'write') { t.rule.answers.forEach(a => add('qəbul', a)); t.chat?.lines.forEach(l => add('chat', l.text)); add('reply', t.chat?.reply); t.tiles?.forEach(x => add('tile', x)); }
   if (t.type === 'two' && t.form) { add('form', t.form.title); add('form', t.form.subtitle); t.fields.forEach(f => add('form', f.label)); }
   if (t.type === 'two') t.fields.forEach(f => f.rule.answers.forEach(a => add('qəbul', a)));
@@ -191,6 +193,9 @@ for (const raw of designLessons) {
     for (const x of [...t.give.people.map(p => p.line), t.give.thanks]) if (!seen.includes(x)) problems.push(`${c.id}: L1 sətri “${x}” check-taught-da oxunmur`);
   }
 }
+
+// The W1.qaralama draft is read (a made-up task: the pilot drafts still wait in SCREENS_WAITING, so the app has none yet).
+if (!asks({ type: 'write', rule: { answers: [] }, variants: [], draft: { text: 'No, thanks. I have full.', kind: 'literal' } }).some(([w, x]) => w === 'draft' && x === 'No, thanks. I have full.')) problems.push('W1.qaralama: qaralama check-taught-da oxunmur');
 
 if (problems.length) {
   console.error(`${problems.length} problem:\n` + problems.join('\n'));

@@ -1,6 +1,7 @@
 // Pure lesson logic for the redesigned lesson screens (no React, so it can be tested in Node).
 import { isS1 } from '../data/designLessonTypes';
 import type { DesignLesson, DesignTask, DragTask, ExplainCard, Explanation, IntroCard, MatchTask, ProfileTask, ReviewOf, TeachCard, TwoTask, Variant, WordCard } from '../data/designLessonTypes';
+import { isW1Screen } from '../data/designLessonTypes';
 import { CHARACTERS, resolveNames } from '../config/characters';
 import { assessPacketAnswer, normalizePacketAnswer, type PacketVerdict } from './packetAnswer';
 import type { ErrorKind } from './errorKinds';
@@ -252,6 +253,11 @@ function partialOf(task: Extract<DesignTask, { type: 'write' | 'voice' }>, value
  *  review, never an exam or a two-field form). Without it the grader behaves exactly as before. */
 export function gradeText(task: Extract<DesignTask, { type: 'write' | 'voice' }>, value: string, voice = false, opts: { partial?: boolean; beTarget?: boolean } = {}): Graded {
   if (!value.trim()) return { status: 'empty' };
+  // W1.qaralama: the draft sent unchanged is never right or partial — it is the draft's own mistake.
+  if (task.type === 'write' && task.draft && normalizePacketAnswer(value) === normalizePacketAnswer(task.draft.text)) {
+    const variant = pickVariant(task.variants, value, voice);
+    return { status: 'wrong', short: variant?.short ?? variant?.explain.reason, explain: explainOf(variant, value), kind: task.draft.kind };
+  }
   const verdict = assessPacketAnswer(value, task.rule, voice);
   if (verdict.status === 'correct') {
     // A missing apostrophe the grader already forgave (isnt → isn't) is the written partial slip.
@@ -438,7 +444,7 @@ export function helpSteps(task: DesignTask, o: { listening: boolean; sampleOnScr
   const free = (task.type === 'write' && !task.tiles && !task.letters && !task.keypad) || (task.type === 'voice' && !task.repeat);
   // V2 W1.sesli: the answer is a reply to the voice message, not what was heard, so the first word and an example give
   // nothing of the listening away (W1_plan frames 09–10).
-  const reply = task.type === 'write' && task.screen === 'W1.sesli';
+  const reply = task.type === 'write' && isW1Screen(task.screen);
   if (free && (!o.listening || reply) && firstWordOf(task as Extract<DesignTask, { type: 'write' | 'voice' }>)) out.push('first');
   if (task.type === 'choice' && fewerOptions(task)) out.push('options');
   if (task.type === 'drag' && task.guests) { if (task.helpPlace) out.push('place'); out.push('meaning'); }

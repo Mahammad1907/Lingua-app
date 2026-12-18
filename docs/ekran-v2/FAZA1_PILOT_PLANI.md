@@ -112,16 +112,16 @@ Monotonluq riski: D4-də 3 çat ekranı var (c06, c07, c09) və 3 S1 (c10, c08, 
 
 ## 7. Yoxlamalar və müddət (təxmin — faktiki ölçüləcək)
 
-| İş | Yoxlama | Agent | Təxmin |
-|---|---|---|---|
-| `NEW_CONTENT` siyahısı (check-screens) | sınıq nüsxə: siyahıda olmayan tip dəyişikliyi tutulur | Opus | 0,5–1 saat |
-| W1.cavab kodu + d4_c06 + d4_p1 | `SCREEN_RULES` + 4 sınıq nüsxə; `kind:'be'` variantı (AGENTS 21, `I fine` / `I is`); check-taught (c06-da OK hələ öyrədilməyib); check-pools; fit 5 ölçü | Opus (kod), Sonnet (məzmun) | 2–3 saat |
-| S1.basla + d4_c11 | rejim qaydası (`reply`, `speaker` məcburi, `audio` yoxdur); sameContent; səs kimliyi; fit | Opus | 2–3 saat |
-| S1.novbe + d4_c08 | qayda: iki personaj öz səsi ilə danışır, eşidilən cümlə cavabı vermir; `NEW_CONTENT`; lipsync; fit; maket | Opus | 5–8 saat + maket/Codex |
-| W1.qaralama + u6d6_c06 + d4_p2 | deny-list, `literal`/`be`/`polite` variantları, dəyişməmiş qaralama səhv sayılır; check-remote-audio | Opus | 4–6 saat + maket/Codex |
-| L1.hazirla + u6d5_c08 | lövhə testi (artıq şey → `hearing`), gizli dialoq, check-remote-images (yeni 2 şəkil), səs kimliyi | Opus | 8–12 saat + şəkil + maket/Codex |
-| d4_p3 (L1.kime) | `L1.kime` qaydası, `facePeople`, check-pools, check-taught | Sonnet | 0,5–1 saat |
-| Hamısı | `check-all` (0 səhv / 0 paket yoxdur), `screens-switch-test`, GitHub `fit.yml`, `check-voice-identity` (`fix` siyahısı böyümür) | — | — |
+| İş | Yoxlama | Agent | Təxmin | Başladı / Bitdi (UTC) |
+|---|---|---|---|---|
+| `NEW_CONTENT` siyahısı (check-screens) | sınıq nüsxə: siyahıda olmayan tip dəyişikliyi tutulur | Opus | 0,5–1 saat | 19:59 / 20:11 (kod 8 dəq, yoxlama 4 dəq) |
+| W1.cavab kodu + d4_c06 + d4_p1 | `SCREEN_RULES` + 4 sınıq nüsxə; `kind:'be'` variantı (AGENTS 21, `I fine` / `I is`); check-taught (c06-da OK hələ öyrədilməyib); check-pools; fit 5 ölçü | Opus (kod), Sonnet (məzmun) | 2–3 saat | 20:11 / 20:26 (kod 9, yoxlama 6) |
+| S1.basla + d4_c11 | rejim qaydası (`reply`, `speaker` məcburi, `audio` yoxdur); sameContent; səs kimliyi; fit | Opus | 2–3 saat | 19:59 / 20:14 (kod ~9, yoxlama ~6) |
+| S1.novbe + d4_c08 | qayda: iki personaj öz səsi ilə danışır, eşidilən cümlə cavabı vermir; `NEW_CONTENT`; lipsync; fit; maket | Opus | 5–8 saat + maket/Codex | 20:14 / 20:31 (kod ~11, yoxlama ~6; maket şəkilləri daxil) |
+| W1.qaralama + u6d6_c06 + d4_p2 | deny-list, `literal`/`be`/`polite` variantları, dəyişməmiş qaralama səhv sayılır; check-remote-audio | Opus | 4–6 saat + maket/Codex | 20:26 / 20:50 (kod 4, yoxlama 3; maket: export 2 + şəkillər 9 gözləmə, Codex sənədləri 2, düzəliş + yoxlama 4) |
+| L1.hazirla + u6d5_c08 | lövhə testi (artıq şey → `hearing`), gizli dialoq, check-remote-images (yeni 2 şəkil), səs kimliyi | Opus | 8–12 saat + şəkil + maket/Codex | 20:08 / 20:44 (kod ~16, yoxlama ~8, gözləmə ~14; səsləndirmə 1 sətir) |
+| d4_p3 (L1.kime) | `L1.kime` qaydası, `facePeople`, check-pools, check-taught | Sonnet | 0,5–1 saat | 19:59 / 20:06 (kod ~4, yoxlama ~3) |
+| Hamısı | `check-all` (0 səhv / 0 paket yoxdur), `screens-switch-test`, GitHub `fit.yml`, `check-voice-identity` (`fix` siyahısı böyümür) | — | — | |
 
 Cəmi ≈ 22–34 saat, maket, Codex və şəkil gözləmələri xaric. Bu təxmindir. **Ölçmə:** hər tapşırıq üçün başlama və bitmə vaxtı bu cədvələ yazılacaq (commit vaxtı ilə). Faza 2+ hesablaması ona əsaslanacaq.
 
