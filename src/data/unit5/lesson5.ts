@@ -108,7 +108,7 @@ export const lesson5: DesignLesson = {
       type: 'word', id: 'u5d5_c04', number: 4, scenes: ['mascot/ask'],
       word: 'What color is it?', pronunciation: '/wʌt ˈkʌlər ɪz ɪt/', reading: 'uat kalır iz it?', az: 'Hansı rəngdədir?',
       structure: ['What color is it?', 'What color is your + əşya?'],
-      notes: ['color “kalır” kimi deyilir, “kolor” yox. Sualda is it-dən əvvəl gəlir.'],
+      notes: ['color “KA-lər” kimi deyilir, “kolor” yox. Sualda is it-dən əvvəl gəlir.'],
       example: "What color is it? — It's black.", exampleAz: 'Hansı rəngdədir? — Qaradır.',
     },
     {
@@ -225,7 +225,7 @@ export const lesson5: DesignLesson = {
   },
   vocabulary: [
     { word: "It's black.", translation: 'Qaradır.', example: "It's a bag. It's black.", exampleAz: 'Bu, çantadır. Qaradır.', usageNote: 'Rəngin adı tək: It’s black. (black color yox)', pronunciation: '/ɪts blæk/', teachCard: 'u5d5_c02' },
-    { word: 'What color is it?', translation: 'Hansı rəngdədir?', example: "What color is it? — It's black.", exampleAz: 'Hansı rəngdədir? — Qaradır.', usageNote: 'color — “kalır”; Britaniyada colour yazılır.', pronunciation: '/wʌt ˈkʌlər ɪz ɪt/', teachCard: 'u5d5_c04' },
+    { word: 'What color is it?', translation: 'Hansı rəngdədir?', example: "What color is it? — It's black.", exampleAz: 'Hansı rəngdədir? — Qaradır.', usageNote: 'color — “KA-lər”; Britaniyada colour yazılır.', pronunciation: '/wʌt ˈkʌlər ɪz ɪt/', teachCard: 'u5d5_c04' },
     { word: 'white', translation: 'ağ', reading: 'uayt', example: 'My bag is white.', exampleAz: 'Çantam ağdır.', usageNote: 'wh — “u” kimi: uayt (“vayt” yox).', pronunciation: '/waɪt/', teachCard: 'u5d5_c06' },
     { word: 'red', translation: 'qırmızı', reading: 'red', example: 'My umbrella is red.', exampleAz: 'Çətirim qırmızıdır.', usageNote: 'It’s red. — qırmızıdır.', pronunciation: '/rɛd/', teachCard: 'u5d5_c07' },
   ],

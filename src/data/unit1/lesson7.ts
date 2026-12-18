@@ -45,7 +45,7 @@ export const lesson7: DesignLesson = {
     {
       type: 'word', id: 'd7_c04', number: 4, scenes: ['d7/word-again'],
       word: 'Say that again, please.', pronunciation: '/seɪ ðæt əˈɡen pliz/', reading: 'sey thət əgen, pliz', az: 'Bunu bir daha deyin, zəhmət olmasa.',
-      notes: ['Eşitmədiyini təkrar istəməyin təbii yolu: “bunu bir daha de”.', 'th — dil ucu dişlərin arasında.'],
+      notes: ['Eşitmədiyini təkrar istəməyin təbii yolu: “bunu bir daha de”.', 'that — dh: dil ucu dişlərin arasında, səsli (boğaz titrəyir).'],
       example: 'Sorry? Say that again, please.', exampleAz: 'Bağışlayın? Bunu bir daha deyin, zəhmət olmasa.',
     },
     {

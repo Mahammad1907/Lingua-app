@@ -1,6 +1,6 @@
-# BilTalk — ingilis dili tələffüz standartı (EN, Amerika) — TƏKLİF, təsdiq gözləyir
+# BilTalk — ingilis dili tələffüz standartı (EN, Amerika)
 
-Status: **qaralama**, sahibin təsdiqini gözləyir. Kod və dərs faylları hələ dəyişməyib.
+Status: **təsdiqlənib** (sahib, 18 Dek 2026) və **qurulub** (2-ci mərhələ): baza `src/data/pronunciation/en.json`, görünüş `src/components/design/Reading.tsx`, yoxlama `scripts/check-pronunciation.cjs`. Yeni söz və dərs üçün qayda: §7.
 Yalnız ingilis dili üçündür. Alman (DE) və rus (RU) dillərinin standartı ayrıca yazılacaq; bu qaydalar onlara avtomatik tətbiq edilmir.
 
 ## 1. Əsas prinsiplər
@@ -73,7 +73,7 @@ Qeyd: zəif sait indi bəzi yerlərdə "ı" ilə yazılır (şuqır, bıne-nız,
   - **Qısalma:** favorite cümlədə tez-tez FEYV-rit kimi deyilir. Bu, bazada "alternativ" kimi qeyd olunur.
   - **Birləşmə** ‿ ilə göstərilir, yalnız A1 üçün vacib olan yerlərdə: `its ən‿am-BRE-lə`.
 - **"Dinlə və təkrarla"** kartında vurğulu ingilis sözü narıncı rəngdədir, altından da xətt çəkilir. Belə olanda vurğu təkcə rənglə göstərilmir.
-- **Amerika "flap t"** sahibin qərarını gözləyir. İki sait arasında, vurğulu hecadan sonra gələn t (water, thirty) US-də qısa "d" kimi səslənir. Təklif: oxunuşda d yazılsın (**W**O-dər), t isə alternativ olsun.
+- **Amerika "flap t"** (sahib, 18 Dek 2026): iki sait arasında, vurğulu hecadan sonra gələn t (water, thirty) US-də qısa "d" kimi səslənir. Oxunuşda d yazılır (**W**O-dər, **TH**ƏR-di), t alternativdir (`alts`).
 
 ## 5. Görünüş (maket: `maket/oncesi_sonrasi.png`)
 - **Oxunuş sətri:**
@@ -81,7 +81,7 @@ Qeyd: zəif sait indi bəzi yerlərdə "ı" ilə yazılır (şuqır, bıne-nız,
   - vurğulu heca BÖYÜK hərflə və Nunito-ExtraBold ilə yazılır, yəni rəngsiz də seçilir.
 - **Xüsusi səs** (th, dh, w, ng):
   - `d.orangeText` rəngi;
-  - açıq fon (yeni ortaq token lazım olacaq, məs. `d.soundTint`);
+  - açıq fon (ortaq token `d.soundTint`);
   - alt xətt (rəngsiz də seçilir).
   
   İndiki **…** yazılışı saxlanılır, sadəcə görünüşü dəyişir.
@@ -102,3 +102,15 @@ Qeyd: zəif sait indi bəzi yerlərdə "ı" ilə yazılır (şuqır, bıne-nız,
 | r | Dil titrəmir, ucu geri bükülür, heç yerə toxunmur. Sözün sonunda da deyilir (car, teacher). |
 | **ng** | Dilin arxası yumşaq damağa qalxır, hava burundan çıxır, sonda "q" eşidilmir: MOR-ni**ng**. |
 | son samit | Sözün sonunda b, d, q, z, v, c tam səsli deyilir: bag ≠ back, bed ≠ bet. q heç vaxt x olmur (Azərbaycan nitqində sondakı samit karlaşır, ingiliscədə bu mənanı dəyişir). |
+
+## 7. Gələcək dərslər: yeni söz və cümlə necə əlavə olunur (qurulub, 18 Dek 2026)
+1. **Dərs faylı oxunuş yazmır.** Yeni söz kartının `reading`/`pronunciation`, lüğətin `reading`/`pronunciation` və "Dinlə və təkrarla"-nın `repeat.reading`/`repeat.stress` sahələrini `withPronunciation` (`src/data/pronunciation/index.ts`) dərs siyahısı qurulanda bazadan qoyur (`designLessons.ts`). Dərs fayllarında qalan köhnə `reading` sahələri ekranda görünmür (müvəqqəti, `docs/YOXLAMA_VE_ISLER.md` “Müvəqqəti həllər”).
+2. **Söz bazada yoxdursa** `src/data/pronunciation/en.json`-a əlavə et:
+   - açar = `pronKey(mətn)` (kiçik hərf, durğu işarəsiz, `[ad]` kimi boşluqlar qalır);
+   - söz: `{"ipa": "/…/", "reading": "…", "alts": [...], "status": "dict", "sources": ["cambridge-us", "oxford-name"]}` — IPA Cambridge US və ya Oxford NAmE-dən, §2a işarələri ilə; yalnız CMUdict-də varsa `"status": "cmu"`; ad və ya xüsusi hal `"manual"`;
+   - cümlə: `{"reading": "…", "status": "checked"}` (§4: zəif formalar, ən çoxu 2 vurğu); ekranda narıncı vurğu sözü dərsdəkindən fərqli olmalıdırsa `"stress"`;
+   - oxunuş §2–§4-ə görə: hecalar defislə, çoxhecalı sözdə bir BÖYÜK heca, xüsusi səs `**th**`, `**dh**`, `**w**`, `**ng**`.
+3. **Yoxlama:** `node scripts/check-all.cjs` (`check-pronunciation`): göstərilən hər söz/cümlənin bazada olması, oxunuş və IPA formatı, vurğunun IPA ilə eyni hecada olması, `pending` statusun olmaması, dərslərin bazanın oxunuşunu alması, "Dinlə və təkrarla" vurğusunun cümlədə tapılması.
+4. **İzah mətnlərində** (notes, why, hint, explain) oxunuş düz mətnlə yazılır, `**` işlənmir (mətn onu göstərmir): “MA-dhər”, “wats”. Forma bazadakı ilə eyni olur.
+5. 2-ci mərhələdə bazanı yaradan skript (lüğət IPA-sı → oxunuş) arxivdədir: `docs/telaffuz/baza/gen_db.cjs`. Yeni söz üçün onu işlətmək məcburi deyil, giriş əl ilə də yazılır.
+6. DE və RU üçün ayrıca standart və ayrıca baza faylı (`de.json`, `ru.json`) yazılacaq; bu qaydalar onlara keçmir.

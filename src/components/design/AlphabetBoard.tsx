@@ -6,12 +6,11 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../AppText';
 import { d, font, shadow } from './theme';
+import { Reading } from './Reading';
+import { pronunciationBase } from '../../data/pronunciation';
 
-const LETTERS: [string, string][] = [
-  ['A', 'ey'], ['B', 'bi'], ['C', 'si'], ['D', 'di'], ['E', 'i'], ['F', 'ef'], ['G', 'ci'], ['H', 'eyç'], ['I', 'ay'],
-  ['J', 'cey'], ['K', 'key'], ['L', 'el'], ['M', 'em'], ['N', 'en'], ['O', 'ou'], ['P', 'pi'], ['Q', 'kyu'], ['R', 'ar'],
-  ['S', 'es'], ['T', 'ti'], ['U', 'yu'], ['V', 'vi'], ['W', 'dabl-yu'], ['X', 'eks'], ['Y', 'uay'], ['Z', 'zi'],
-];
+// Letter names from the shared pronunciation base (docs/telaffuz/STANDART_EN.md, 18 Dec 2026).
+const LETTERS: [string, string][] = Object.entries(pronunciationBase.letters);
 
 export function AlphabetBoard() {
   const [on, setOn] = useState<string | null>(null);
@@ -24,10 +23,10 @@ export function AlphabetBoard() {
     <Text style={s.title}>Əlifba lövhəsi</Text>
     <Text style={s.sub}>Hərfə toxun — eşit. Basıb saxla — yavaş.</Text>
     <View style={s.grid}>
-      {LETTERS.map(([l, r]) => <Pressable key={l} accessibilityRole="button" accessibilityLabel={`${l}, ${r}`} onPress={() => say(l, 0.85)} onLongPress={() => say(l, 0.4)}
+      {LETTERS.map(([l, r]) => <Pressable key={l} accessibilityRole="button" accessibilityLabel={`${l}, ${r.replace(/\*|-/g, '').toLocaleLowerCase('az')}`} onPress={() => say(l, 0.85)} onLongPress={() => say(l, 0.4)}
         style={({ pressed }) => [s.cell, on === l && s.cellOn, pressed && { transform: [{ scale: .95 }] }]}>
         <Text style={[s.letter, on === l && { color: d.greenText }]}>{l}</Text>
-        <Text style={s.reading}>{r}</Text>
+        <Reading text={r} style={s.reading} />
       </Pressable>)}
     </View>
   </View>;

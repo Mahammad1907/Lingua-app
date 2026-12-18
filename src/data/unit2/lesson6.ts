@@ -163,7 +163,7 @@ export const lesson6Part2: DesignLesson = {
     {
       type: 'word', id: 'u2d6_c08', number: 8, scenes: ['u2/word-at'],
       word: 'at', pronunciation: '/æt/', reading: 'ət', az: '@ (e-poçtda)',
-      notes: ['@ işarəsi “at” deyilir, “et” yox.'],
+      notes: ['@ işarəsi “at” deyilir (oxunuşu “ət”), “et” yox.'],
       example: MY, exampleAz: 'nadia@mail.com',
     },
     {
@@ -275,6 +275,6 @@ export const lesson6Part2: DesignLesson = {
     technical: resultTexts.technical, unverified: resultTexts.unverified,
   },
   vocabulary: [
-    { word: 'at', translation: '@', example: MY, exampleAz: 'nadia@mail.com', usageNote: '@ — “at”, “et” yox.', pronunciation: '/æt/', teachCard: 'u2d6_c08' },
+    { word: 'at', translation: '@', example: MY, exampleAz: 'nadia@mail.com', usageNote: '@ — “at” (oxunuşu “ət”), “et” yox.', pronunciation: '/æt/', teachCard: 'u2d6_c08' },
   ],
 };

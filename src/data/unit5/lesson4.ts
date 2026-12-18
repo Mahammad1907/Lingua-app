@@ -243,7 +243,7 @@ export const lesson4_2: DesignLesson = {
       word: "They're in your bag.", pronunciation: '/ðɛr ɪn jʊr bæɡ/', reading: '**th**er in yor beq', az: 'Sənin çantanın içindədir.',
       shortForm: { full: 'They are', short: "They're" },
       structure: ["They're + in / on / under + the + əşya."],
-      notes: ['They’re — çox əşya üçün “-dadır”. th: “d” yox — dilin ucu dişlərin arasında.'],
+      notes: ['They’re — çox əşya üçün “-dadır”. th: “d” yox — dilin ucu dişlərin arasında, səsli (boğaz titrəyir).'],
       example: "Where are my keys? — They're in your bag.", exampleAz: 'Açarlarım haradadır? — Sənin çantanın içindədir.',
     },
     {
@@ -399,7 +399,7 @@ export const explains2: { after: string; card: ExplainCard }[] = [
     sections: [
       { title: 'Bir və çox', pairs: [{ en: "Where's my key? — It's on the table.", az: 'bir əşya: It’s' }, { en: "Where are my keys? — They're on the table.", az: 'çox əşya: They’re' }] },
       { title: 'They’re = They are', text: 'they ilə are gəlir, is yox.', build: { parts: ["They're", 'in / on / under', 'the + əşya'], examples: [{ en: "They're under the chair.", az: 'Stulun altındadır.' }] } },
-      { title: 'th səsi', text: 'They’re-də th: dilin ucu dişlərin arasında, yüngülcə. “Der” və ya “zer” yox.' },
+      { title: 'th səsi', text: 'They’re-də th səsli deyilir (dh): dilin ucu dişlərin arasında, yüngülcə, boğaz titrəyir. “Der” və ya “zer” yox.' },
     ],
     attention: '“They is on the table.” olmur; çox əşya üçün “It\'s…” də olmur.',
   } },

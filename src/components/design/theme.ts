@@ -26,6 +26,7 @@ export const d = {
   purpleDisabledText: '#9A94B3',
   orange: '#F27A12',
   orangeSoft: '#FFE3C7',
+  soundTint: '#FFF1E6',           // reading: background of a sound Azerbaijani has no letter for (th, dh, w, ng), 18 Dec 2026
   green: '#169A3A',
   greenSoft: '#DDF4E3',
   red: '#DC2626',

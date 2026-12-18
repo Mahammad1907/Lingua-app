@@ -53,7 +53,7 @@ export const lesson3b: DesignLesson = {
       type: 'word', id: 'u3d3b_c04', number: 4, scenes: ['mascot/point'],
       word: 'American', pronunciation: '/əˈmɛrɪkən/', reading: 'əmerikən', az: 'amerikalı',
       structure: ['the USA — ölkə; American — millət.'],
-      notes: ['Vurğu ikinci hecadadır: a-ME-rican.'],
+      notes: ['Vurğu ikinci hecadadır: ə-ME-ri-kən.'],
       example: "I'm from the USA. I'm American.", exampleAz: 'Mən ABŞ-danam. Amerikalıyam.',
     },
     {
@@ -84,9 +84,9 @@ export const lesson3b: DesignLesson = {
       variants: [other('Bir daha dinlə və yavaş de.', ex("I'm German.", 'German “q” ilə yox, “c” ilə başlayır.', "I'm German. — millət; I'm from Germany. — ölkə.", "I'm German."))],
       review: {
         title: 'Dinlə və təkrarla', why: 'Cümləni dedin; American-da vurğu ikinci hecadadır.', hint: 'Əvvəl yavaş dinlə, sonra sözləri bir-bir de.',
-        prompt: 'Dil klubunda amerikalı qonaq özünü təqdim edir.\nDinlə, sonra eyni cür de.', audio: "I'm American.", repeat: { stress: 'me', note: 'American — vurğu ikinci hecada: ə-ME-rikən.', reading: 'aym əmerikən' },
+        prompt: 'Dil klubunda amerikalı qonaq özünü təqdim edir.\nDinlə, sonra eyni cür de.', audio: "I'm American.", repeat: { stress: 'me', note: 'American — vurğu ikinci hecada: ə-ME-ri-kən.', reading: 'aym əmerikən' },
         rule: exact("I'm American."),
-        variants: [other('Bir daha dinlə və yavaş de.', ex("I'm American.", 'Vurğu ikinci hecadadır: ə-ME-rikən.', "I'm American. — millət; I'm from the USA. — ölkə.", "I'm American."))],
+        variants: [other('Bir daha dinlə və yavaş de.', ex("I'm American.", 'Vurğu ikinci hecadadır: ə-ME-ri-kən.', "I'm American. — millət; I'm from the USA. — ölkə.", "I'm American."))],
       },
     },
     {

@@ -147,12 +147,12 @@ export const lesson1: DesignLesson = {
     },
     {
       type: 'voice', id: 'u4d1_c15', number: 9, title: 'Dinlə və təkrarla', why: 'Cümləni dedin: This is my friend.', hint: 'Əvvəl yavaş dinlə, sonra cümləni iki hissədə de.',
-      prompt: '{F} qapıda yanındakı qızı sənə təqdim edir.\nDinlə, sonra eyni cür de.', audio: 'This is my friend.', repeat: { stress: 'friend', note: 'this — **th** dil dişlərin arasında; friend — “frend”: i oxunmur.', reading: '**th**is iz may frend' },
+      prompt: '{F} qapıda yanındakı qızı sənə təqdim edir.\nDinlə, sonra eyni cür de.', audio: 'This is my friend.', repeat: { stress: 'friend', note: 'this — th dil dişlərin arasında, səsli (boğaz titrəyir); friend — “frend”: i oxunmur.', reading: '**th**is iz may frend' },
       rule: said(String.raw`^this\s+is\s+my\s+friend\s*[.!]?$`, 'This is my friend.'),
       variants: [...thisMistakes('This is my friend.', 'This is my friend.'), other('This is my friend.', ex('This is my friend.', 'Əvvəl This is, sonra my friend.', 'This is my friend. — dostum; This is Tom. — ad.', 'This is my friend.'))],
       review: {
         title: 'Dinlə və təkrarla', why: 'Cümləni dedin: This is my friend.', hint: 'Sürət düyməsi ilə yavaş dinlə, sonra cümləni bir nəfəsdə de.',
-        prompt: 'Kafedə {b} yanındakı oğlanı sənə təqdim edir.\nDinlə, sonra eyni cür de.', audio: 'This is my friend.', repeat: { stress: 'friend', note: 'this — **th** dil dişlərin arasında; friend — “frend”: i oxunmur.', reading: '**th**is iz may frend' },
+        prompt: 'Kafedə {b} yanındakı oğlanı sənə təqdim edir.\nDinlə, sonra eyni cür de.', audio: 'This is my friend.', repeat: { stress: 'friend', note: 'this — th dil dişlərin arasında, səsli (boğaz titrəyir); friend — “frend”: i oxunmur.', reading: '**th**is iz may frend' },
         rule: said(String.raw`^this\s+is\s+my\s+friend\s*[.!]?$`, 'This is my friend.'),
         variants: [...thisMistakes('This is my friend.', 'This is my friend.'), other('This is my friend.', ex('This is my friend.', 'Əvvəl This is, sonra my friend.', 'This is my friend. — dostum; This is Tom. — ad.', 'This is my friend.'))],
       },

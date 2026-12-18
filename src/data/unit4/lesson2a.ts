@@ -51,7 +51,7 @@ export const lesson2a: DesignLesson = {
     {
       type: 'word', id: 'u4d2a_c04', number: 4, scenes: ['mascot/happy'],
       word: 'mother', pronunciation: '/ˈmʌðər/', reading: 'ma**th**ər', az: 'ana',
-      notes: ['Yazılışı mother, oxunuşu “ma**th**ər”: o hərfi “a” kimi oxunur, th dil dişlərin arasındadır.'],
+      notes: ['Yazılışı mother, oxunuşu “MA-dhər”: o hərfi “a” kimi oxunur; th dil dişlərin arasındadır, səsli (boğaz titrəyir).'],
       example: 'This is my mother.', exampleAz: 'Bu mənim anamdır.',
     },
     {
@@ -84,17 +84,17 @@ export const lesson2a: DesignLesson = {
     {
       type: 'word', id: 'u4d2a_c06', number: 6, scenes: ['mascot/ask'],
       word: 'father', pronunciation: '/ˈfɑðər/', reading: 'fa**th**ər', az: 'ata',
-      notes: ['Oxunuşu “fa**th**ər”: yazılışdakı a-dan sonra th gəlir, dil dişlərin arasında.'],
+      notes: ['Oxunuşu “FA-dhər”: a-dan sonra th gəlir; dil dişlərin arasında, səsli (boğaz titrəyir).'],
       example: 'This is my father.', exampleAz: 'Bu mənim atamdır.',
     },
     {
       type: 'voice', id: 'u4d2a_c07', number: 7, title: 'Dinlə və təkrarla', why: 'Cümləni dedin: This is my father.', hint: 'Əvvəl yavaş dinlə, sonra cümləni iki hissədə de.',
-      prompt: '{F} atasının şəklini göstərir.\nDinlə, sonra eyni cür de.', audio: 'This is my father.', repeat: { stress: 'fa', note: 'father — “fa**th**ər”: **th** dil dişlərin arasında, “d” kimi demə.', reading: '**th**is iz may fa**th**ər' },
+      prompt: '{F} atasının şəklini göstərir.\nDinlə, sonra eyni cür de.', audio: 'This is my father.', repeat: { stress: 'fa', note: 'father — “FA-dhər”: th dil dişlərin arasında, səsli; “d” kimi demə.', reading: '**th**is iz may fa**th**ər' },
       rule: said(String.raw`^this\s+is\s+my\s+father\s*[.!]?$`, 'This is my father.'),
       variants: [other('This is my father.', ex('This is my father.', 'Əvvəl This is, sonra my və father.', 'This is my father. — ata; This is my mother. — ana.', 'This is my father.'))],
       review: {
         title: 'Dinlə və təkrarla', why: 'Cümləni dedin: This is my father.', hint: 'Sürəti 0.5x et və yavaş dinlə, sonra cümləni bir nəfəsdə de.',
-        prompt: 'Video zəngdə iş yoldaşı atasının şəklini göstərir.\nDinlə, sonra eyni cür de.', audio: 'This is my father.', repeat: { stress: 'fa', note: 'father — “fa**th**ər”: **th** dil dişlərin arasında, “d” kimi demə.', reading: '**th**is iz may fa**th**ər' },
+        prompt: 'Video zəngdə iş yoldaşı atasının şəklini göstərir.\nDinlə, sonra eyni cür de.', audio: 'This is my father.', repeat: { stress: 'fa', note: 'father — “FA-dhər”: th dil dişlərin arasında, səsli; “d” kimi demə.', reading: '**th**is iz may fa**th**ər' },
         rule: said(String.raw`^this\s+is\s+my\s+father\s*[.!]?$`, 'This is my father.'),
         variants: [other('This is my father.', ex('This is my father.', 'Əvvəl This is, sonra my və father.', 'This is my father. — ata; This is my mother. — ana.', 'This is my father.'))],
       },
@@ -113,8 +113,8 @@ export const lesson2a: DesignLesson = {
   },
   vocabulary: [
     { word: 'family', translation: 'ailə', example: 'This is my family.', exampleAz: 'Bu mənim ailəmdir.', usageNote: 'Üç hecadır: fə-mə-li.', pronunciation: '/ˈfæməli/', teachCard: 'u4d2a_c02' },
-    { word: 'mother', translation: 'ana', example: 'This is my mother.', exampleAz: 'Bu mənim anamdır.', usageNote: 'Oxunuşu “ma**th**ər”.', pronunciation: '/ˈmʌðər/', teachCard: 'u4d2a_c04' },
-    { word: 'father', translation: 'ata', example: 'This is my father.', exampleAz: 'Bu mənim atamdır.', usageNote: 'Oxunuşu “fa**th**ər”.', pronunciation: '/ˈfɑðər/', teachCard: 'u4d2a_c06' },
+    { word: 'mother', translation: 'ana', example: 'This is my mother.', exampleAz: 'Bu mənim anamdır.', usageNote: 'Oxunuşu “MA-dhər”.', pronunciation: '/ˈmʌðər/', teachCard: 'u4d2a_c04' },
+    { word: 'father', translation: 'ata', example: 'This is my father.', exampleAz: 'Bu mənim atamdır.', usageNote: 'Oxunuşu “FA-dhər”.', pronunciation: '/ˈfɑðər/', teachCard: 'u4d2a_c06' },
   ],
 };
 
@@ -133,7 +133,7 @@ export const lesson2a_2: DesignLesson = {
     {
       type: 'word', id: 'u4d2a_c08', number: 8, scenes: ['mascot/wave'],
       word: 'brother', pronunciation: '/ˈbrʌðər/', reading: 'bra**th**ər', az: 'qardaş',
-      notes: ['Oxunuşu “bra**th**ər”: o hərfi “a” kimi, th dil dişlərin arasında.'],
+      notes: ['Oxunuşu “BRA-dhər”: o hərfi “a” kimi; th dil dişlərin arasında, səsli (boğaz titrəyir).'],
       example: 'This is my brother.', exampleAz: 'Bu mənim qardaşımdır.',
     },
     {

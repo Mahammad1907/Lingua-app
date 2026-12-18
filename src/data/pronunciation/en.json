@@ -1,0 +1,2572 @@
+{
+ "lang": "en",
+ "accent": "en-US",
+ "standard": "docs/telaffuz/STANDART_EN.md",
+ "letters": {
+  "A": "ey",
+  "B": "bii",
+  "C": "sii",
+  "D": "dii",
+  "E": "ii",
+  "F": "ef",
+  "G": "cii",
+  "H": "eyç",
+  "I": "ay",
+  "J": "cey",
+  "K": "key",
+  "L": "el",
+  "M": "em",
+  "N": "en",
+  "O": "ou",
+  "P": "pii",
+  "Q": "kyuu",
+  "R": "ar",
+  "S": "es",
+  "T": "tii",
+  "U": "yuu",
+  "V": "vii",
+  "W": "DA-bəl-yuu",
+  "X": "eks",
+  "Y": "**w**ay",
+  "Z": "zii"
+ },
+ "words": {
+  "hello": {
+   "ipa": "/həˈloʊ/",
+   "reading": "hə-LOU",
+   "status": "dict",
+   "sources": [
+    "oxford-name"
+   ]
+  },
+  "hi": {
+   "ipa": "/haɪ/",
+   "reading": "hay",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "goodbye": {
+   "ipa": "/ˌɡʊdˈbaɪ/",
+   "reading": "qud-BAY",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "bye": {
+   "ipa": "/baɪ/",
+   "reading": "bay",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "i'm": {
+   "ipa": "/aɪm/",
+   "reading": "aym",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "thanks": {
+   "ipa": "/θæŋks/",
+   "reading": "**th**ənks",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "please": {
+   "ipa": "/pliz/",
+   "reading": "pliiz",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "sorry": {
+   "ipa": "/ˈsɑri/",
+   "reading": "SA-ri",
+   "status": "dict",
+   "sources": [
+    "oxford-name"
+   ]
+  },
+  "zero": {
+   "ipa": "/ˈzɪroʊ/",
+   "reading": "Zİ-rou",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "one": {
+   "ipa": "/wʌn/",
+   "reading": "**w**an",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "two": {
+   "ipa": "/tu/",
+   "reading": "tuu",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "three": {
+   "ipa": "/θri/",
+   "reading": "**th**rii",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "four": {
+   "ipa": "/fɔr/",
+   "reading": "for",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "five": {
+   "ipa": "/faɪv/",
+   "reading": "fayv",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "six": {
+   "ipa": "/sɪks/",
+   "reading": "siks",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "seven": {
+   "ipa": "/ˈsɛvən/",
+   "reading": "SE-vən",
+   "status": "dict",
+   "sources": [
+    "cambridge-us"
+   ]
+  },
+  "eight": {
+   "ipa": "/eɪt/",
+   "reading": "eyt",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "nine": {
+   "ipa": "/naɪn/",
+   "reading": "nayn",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "ten": {
+   "ipa": "/tɛn/",
+   "reading": "ten",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "oh": {
+   "ipa": "/oʊ/",
+   "reading": "ou",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "double": {
+   "ipa": "/ˈdʌbəl/",
+   "reading": "DA-bəl",
+   "status": "dict",
+   "sources": [
+    "cambridge-us"
+   ]
+  },
+  "mr": {
+   "ipa": "/ˈmɪstɚ/",
+   "reading": "MİS-tər",
+   "status": "dict",
+   "sources": [
+    "cambridge-us"
+   ]
+  },
+  "ms": {
+   "ipa": "/mɪz/",
+   "reading": "miz",
+   "status": "cmu"
+  },
+  "email": {
+   "ipa": "/ˈimeɪl/",
+   "reading": "İİ-meyl",
+   "status": "dict",
+   "sources": [
+    "cambridge-us"
+   ]
+  },
+  "dot": {
+   "ipa": "/dɑt/",
+   "reading": "dat",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "at": {
+   "ipa": "/æt/",
+   "reading": "ət",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "eleven": {
+   "ipa": "/ɪˈlɛvən/",
+   "reading": "i-LE-vən",
+   "status": "cmu"
+  },
+  "twelve": {
+   "ipa": "/twɛlv/",
+   "reading": "t**w**elv",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "thirteen": {
+   "ipa": "/ˌθɝˈtin/",
+   "reading": "**th**ər-TİİN",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "fourteen": {
+   "ipa": "/ˌfɔrˈtin/",
+   "reading": "for-TİİN",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "fifteen": {
+   "ipa": "/ˌfɪfˈtin/",
+   "reading": "fif-TİİN",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "sixteen": {
+   "ipa": "/ˌsɪksˈtin/",
+   "reading": "siks-TİİN",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "seventeen": {
+   "ipa": "/ˌsɛvənˈtin/",
+   "reading": "se-vən-TİİN",
+   "status": "dict",
+   "sources": [
+    "cambridge-us"
+   ]
+  },
+  "eighteen": {
+   "ipa": "/ˌeɪˈtin/",
+   "reading": "ey-TİİN",
+   "status": "dict",
+   "sources": [
+    "cambridge-us"
+   ]
+  },
+  "nineteen": {
+   "ipa": "/ˌnaɪnˈtin/",
+   "reading": "nayn-TİİN",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "twenty": {
+   "ipa": "/ˈtwɛnti/",
+   "reading": "T**W**EN-ti",
+   "alts": [
+    "T**W**E-ni"
+   ],
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "thirty": {
+   "ipa": "/ˈθɝti/",
+   "reading": "**TH**ƏR-di",
+   "alts": [
+    "**TH**ƏR-ti"
+   ],
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "forty": {
+   "ipa": "/ˈfɔrti/",
+   "reading": "FOR-di",
+   "alts": [
+    "FOR-ti"
+   ],
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "fifty": {
+   "ipa": "/ˈfɪfti/",
+   "reading": "FİF-ti",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "sixty": {
+   "ipa": "/ˈsɪksti/",
+   "reading": "SİKS-ti",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "twenty-five": {
+   "ipa": "/ˌtwɛnti ˈfaɪv/",
+   "reading": "t**w**en-ti-FAYV",
+   "status": "cmu"
+  },
+  "azerbaijan": {
+   "ipa": "/ˌæzɚbaɪˈdʒɑn/",
+   "reading": "ə-zər-bay-CAN",
+   "status": "dict",
+   "sources": [
+    "oxford-name"
+   ]
+  },
+  "country": {
+   "ipa": "/ˈkʌntri/",
+   "reading": "KAN-tri",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "turkey": {
+   "ipa": "/ˈtɝki/",
+   "reading": "TƏR-ki",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "georgia": {
+   "ipa": "/ˈdʒɔrdʒə/",
+   "reading": "COR-cə",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "russia": {
+   "ipa": "/ˈrʌʃə/",
+   "reading": "RA-şə",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "iran": {
+   "ipa": "/ɪˈrɑn/",
+   "reading": "i-RAN",
+   "alts": [
+    "ay-RƏN",
+    "i-RƏN"
+   ],
+   "status": "dict",
+   "sources": [
+    "oxford-name"
+   ]
+  },
+  "england": {
+   "ipa": "/ˈɪŋɡlənd/",
+   "reading": "İN-qlənd",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "germany": {
+   "ipa": "/ˈdʒɝməni/",
+   "reading": "CƏR-mə-ni",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "france": {
+   "ipa": "/fræns/",
+   "reading": "frəns",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "turkish": {
+   "ipa": "/ˈtɝkɪʃ/",
+   "reading": "TƏR-kiş",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "russian": {
+   "ipa": "/ˈrʌʃən/",
+   "reading": "RA-şən",
+   "status": "dict",
+   "sources": [
+    "cambridge-us"
+   ]
+  },
+  "georgian": {
+   "ipa": "/ˈdʒɔrdʒən/",
+   "reading": "COR-cən",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "english": {
+   "ipa": "/ˈɪŋɡlɪʃ/",
+   "reading": "İN-qliş",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "american": {
+   "ipa": "/əˈmɛrɪkən/",
+   "reading": "ə-ME-ri-kən",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "german": {
+   "ipa": "/ˈdʒɝmən/",
+   "reading": "CƏR-mən",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "french": {
+   "ipa": "/frɛntʃ/",
+   "reading": "frenç",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "nationality": {
+   "ipa": "/ˌnæʃəˈnæləti/",
+   "reading": "nə-şə-NƏ-lə-ti",
+   "alts": [
+    "nə-şə-NƏ-lə-di"
+   ],
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "really": {
+   "ipa": "/ˈrɪli/",
+   "reading": "Rİ-li",
+   "alts": [
+    "Rİİ-ə-li"
+   ],
+   "status": "dict",
+   "sources": [
+    "oxford-name"
+   ]
+  },
+  "he": {
+   "ipa": "/hi/",
+   "reading": "hii",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "she": {
+   "ipa": "/ʃi/",
+   "reading": "şii",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "city": {
+   "ipa": "/ˈsɪti/",
+   "reading": "Sİ-di",
+   "alts": [
+    "Sİ-ti"
+   ],
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "but": {
+   "ipa": "/bʌt/",
+   "reading": "bat",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "here": {
+   "ipa": "/hɪr/",
+   "reading": "hir",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "language": {
+   "ipa": "/ˈlæŋɡwɪdʒ/",
+   "reading": "LƏN-q**w**ic",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "friend": {
+   "ipa": "/frɛnd/",
+   "reading": "frend",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "welcome": {
+   "ipa": "/ˈwɛlkəm/",
+   "reading": "**W**EL-kəm",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "family": {
+   "ipa": "/ˈfæməli/",
+   "reading": "FƏ-mə-li",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "mother": {
+   "ipa": "/ˈmʌðɚ/",
+   "reading": "MA-**dh**ər",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "father": {
+   "ipa": "/ˈfɑðɚ/",
+   "reading": "FA-**dh**ər",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "brother": {
+   "ipa": "/ˈbrʌðɚ/",
+   "reading": "BRA-**dh**ər",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "sister": {
+   "ipa": "/ˈsɪstɚ/",
+   "reading": "SİS-tər",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "parents": {
+   "ipa": "/ˈpɛrənts/",
+   "reading": "PE-rənts",
+   "status": "cmu"
+  },
+  "grandmother": {
+   "ipa": "/ˈɡrænˌmʌðɚ/",
+   "reading": "QRƏN-ma-**dh**ər",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "grandfather": {
+   "ipa": "/ˈɡrænˌfɑðɚ/",
+   "reading": "QRƏN-fa-**dh**ər",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "son": {
+   "ipa": "/sʌn/",
+   "reading": "san",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "daughter": {
+   "ipa": "/ˈdɔtɚ/",
+   "reading": "DO-dər",
+   "alts": [
+    "DO-tər"
+   ],
+   "status": "dict",
+   "sources": [
+    "oxford-name"
+   ]
+  },
+  "his": {
+   "ipa": "/hɪz/",
+   "reading": "hiz",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "her": {
+   "ipa": "/hɝ/",
+   "reading": "hər",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "husband": {
+   "ipa": "/ˈhʌzbənd/",
+   "reading": "HAZ-bənd",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "wife": {
+   "ipa": "/waɪf/",
+   "reading": "**w**ayf",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "your": {
+   "ipa": "/jʊr/",
+   "reading": "yur",
+   "alts": [
+    "yor",
+    "yər"
+   ],
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "old": {
+   "ipa": "/oʊld/",
+   "reading": "ould",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "teacher": {
+   "ipa": "/ˈtitʃɚ/",
+   "reading": "Tİİ-çər",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "student": {
+   "ipa": "/ˈstudənt/",
+   "reading": "STUU-dənt",
+   "status": "dict",
+   "sources": [
+    "cambridge-us"
+   ]
+  },
+  "doctor": {
+   "ipa": "/ˈdɑktɚ/",
+   "reading": "DAK-tər",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "engineer": {
+   "ipa": "/ˌɛndʒəˈnɪr/",
+   "reading": "en-cə-NİR",
+   "status": "dict",
+   "sources": [
+    "oxford-name"
+   ]
+  },
+  "pen": {
+   "ipa": "/pɛn/",
+   "reading": "pen",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "bag": {
+   "ipa": "/bæɡ/",
+   "reading": "bəq",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "key": {
+   "ipa": "/ki/",
+   "reading": "kii",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "umbrella": {
+   "ipa": "/ʌmˈbrɛlə/",
+   "reading": "am-BRE-lə",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "cup": {
+   "ipa": "/kʌp/",
+   "reading": "kap",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "book": {
+   "ipa": "/bʊk/",
+   "reading": "buk",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "laptop": {
+   "ipa": "/ˈlæptɑp/",
+   "reading": "LƏP-tap",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "notebook": {
+   "ipa": "/ˈnoʊtbʊk/",
+   "reading": "NOUT-buk",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "wallet": {
+   "ipa": "/ˈwɑlɪt/",
+   "reading": "**W**A-lit",
+   "status": "dict",
+   "sources": [
+    "cambridge-us"
+   ]
+  },
+  "table": {
+   "ipa": "/ˈteɪbəl/",
+   "reading": "TEY-bəl",
+   "status": "dict",
+   "sources": [
+    "cambridge-us"
+   ]
+  },
+  "chair": {
+   "ipa": "/tʃɛr/",
+   "reading": "çer",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "box": {
+   "ipa": "/bɑks/",
+   "reading": "baks",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "bed": {
+   "ipa": "/bɛd/",
+   "reading": "bed",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "shoes": {
+   "ipa": "/ʃuz/",
+   "reading": "şuuz",
+   "status": "cmu"
+  },
+  "glasses": {
+   "ipa": "/ˈɡlæsɪz/",
+   "reading": "QLƏ-siz",
+   "status": "cmu"
+  },
+  "jacket": {
+   "ipa": "/ˈdʒækɪt/",
+   "reading": "CƏ-kit",
+   "status": "dict",
+   "sources": [
+    "cambridge-us"
+   ]
+  },
+  "white": {
+   "ipa": "/waɪt/",
+   "reading": "**w**ayt",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "red": {
+   "ipa": "/rɛd/",
+   "reading": "red",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "blue": {
+   "ipa": "/blu/",
+   "reading": "bluu",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "green": {
+   "ipa": "/ɡrin/",
+   "reading": "qriin",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "brown": {
+   "ipa": "/braʊn/",
+   "reading": "braun",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "sure": {
+   "ipa": "/ʃʊr/",
+   "reading": "şur",
+   "alts": [
+    "şər"
+   ],
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "charger": {
+   "ipa": "/ˈtʃɑrdʒɚ/",
+   "reading": "ÇAR-cər",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "work": {
+   "ipa": "/wɝk/",
+   "reading": "**w**ərk",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "cafe": {
+   "ipa": "/kæˈfeɪ/",
+   "reading": "kə-FEY",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "water": {
+   "ipa": "/ˈwɔtɚ/",
+   "reading": "**W**O-dər",
+   "alts": [
+    "**W**A-dər",
+    "**W**O-tər"
+   ],
+   "status": "dict",
+   "sources": [
+    "oxford-name"
+   ]
+  },
+  "juice": {
+   "ipa": "/dʒus/",
+   "reading": "cuus",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "sugar": {
+   "ipa": "/ˈʃʊɡɚ/",
+   "reading": "ŞU-qər",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "bananas": {
+   "ipa": "/bəˈnænəz/",
+   "reading": "bə-NƏ-nəz",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "lemons": {
+   "ipa": "/ˈlɛmənz/",
+   "reading": "LE-mənz",
+   "status": "cmu"
+  },
+  "bread": {
+   "ipa": "/brɛd/",
+   "reading": "bred",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "cheese": {
+   "ipa": "/tʃiz/",
+   "reading": "çiiz",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "eggs": {
+   "ipa": "/ɛɡz/",
+   "reading": "eqz",
+   "status": "cmu"
+  },
+  "sandwich": {
+   "ipa": "/ˈsænwɪtʃ/",
+   "reading": "SƏN-**w**iç",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "salad": {
+   "ipa": "/ˈsæləd/",
+   "reading": "SƏ-ləd",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "soup": {
+   "ipa": "/sup/",
+   "reading": "suup",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "cake": {
+   "ipa": "/keɪk/",
+   "reading": "keyk",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "pizza": {
+   "ipa": "/ˈpitsə/",
+   "reading": "PİİT-sə",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "chocolate": {
+   "ipa": "/ˈtʃɔklət/",
+   "reading": "ÇOK-lət",
+   "alts": [
+    "ÇO-kə-lət"
+   ],
+   "status": "dict",
+   "sources": [
+    "oxford-name"
+   ]
+  },
+  "my": {
+   "ipa": "/maɪ/",
+   "reading": "may",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "name": {
+   "ipa": "/neɪm/",
+   "reading": "neym",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "is": {
+   "ipa": "/ɪz/",
+   "reading": "iz",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "what's": {
+   "ipa": "/wʌts/",
+   "reading": "**w**ats",
+   "status": "cmu"
+  },
+  "nice": {
+   "ipa": "/naɪs/",
+   "reading": "nays",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "to": {
+   "ipa": "/tu/",
+   "reading": "tuu",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "meet": {
+   "ipa": "/mit/",
+   "reading": "miit",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "you": {
+   "ipa": "/ju/",
+   "reading": "yuu",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "too": {
+   "ipa": "/tu/",
+   "reading": "tuu",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "how": {
+   "ipa": "/haʊ/",
+   "reading": "hau",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "are": {
+   "ipa": "/ɑr/",
+   "reading": "ar",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "not": {
+   "ipa": "/nɑt/",
+   "reading": "nat",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "great": {
+   "ipa": "/ɡreɪt/",
+   "reading": "qreyt",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "ok": {
+   "ipa": "/oʊˈkeɪ/",
+   "reading": "ou-KEY",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "fine": {
+   "ipa": "/faɪn/",
+   "reading": "fayn",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "thank": {
+   "ipa": "/θæŋk/",
+   "reading": "**th**ənk",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "you're": {
+   "ipa": "/jʊr/",
+   "reading": "yur",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "excuse": {
+   "ipa": "/ɪkˈskjuz/",
+   "reading": "iks-KYUUZ",
+   "status": "dict",
+   "sources": [
+    "cambridge-us"
+   ]
+  },
+  "me": {
+   "ipa": "/mi/",
+   "reading": "mii",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "no": {
+   "ipa": "/noʊ/",
+   "reading": "nou",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "problem": {
+   "ipa": "/ˈprɑbləm/",
+   "reading": "PRA-bləm",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "i": {
+   "ipa": "/aɪ/",
+   "reading": "ay",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "don't": {
+   "ipa": "/doʊnt/",
+   "reading": "dount",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "understand": {
+   "ipa": "/ˌʌndɚˈstænd/",
+   "reading": "an-dər-STƏND",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "say": {
+   "ipa": "/seɪ/",
+   "reading": "sey",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "that": {
+   "ipa": "/ðæt/",
+   "reading": "**dh**ət",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "again": {
+   "ipa": "/əˈɡɛn/",
+   "reading": "ə-QEN",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "more": {
+   "ipa": "/mɔr/",
+   "reading": "mor",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "slowly": {
+   "ipa": "/ˈsloʊli/",
+   "reading": "SLOU-li",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "tea": {
+   "ipa": "/ti/",
+   "reading": "tii",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "phone": {
+   "ipa": "/foʊn/",
+   "reading": "foun",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "number": {
+   "ipa": "/ˈnʌmbɚ/",
+   "reading": "NAM-bər",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "it's": {
+   "ipa": "/ɪts/",
+   "reading": "its",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "right": {
+   "ipa": "/raɪt/",
+   "reading": "rayt",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "yes": {
+   "ipa": "/jɛs/",
+   "reading": "yes",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "that's": {
+   "ipa": "/ðæts/",
+   "reading": "**dh**əts",
+   "status": "dict",
+   "sources": [
+    "cambridge-us"
+   ]
+  },
+  "can": {
+   "ipa": "/kæn/",
+   "reading": "kən",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "spell": {
+   "ipa": "/spɛl/",
+   "reading": "spel",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "it": {
+   "ipa": "/ɪt/",
+   "reading": "it",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "first": {
+   "ipa": "/fɝst/",
+   "reading": "fərst",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "last": {
+   "ipa": "/læst/",
+   "reading": "ləst",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "years": {
+   "ipa": "/jɪrz/",
+   "reading": "yirz",
+   "status": "cmu"
+  },
+  "where": {
+   "ipa": "/wɛr/",
+   "reading": "**w**er",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "from": {
+   "ipa": "/frʌm/",
+   "reading": "fram",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "the": {
+   "ipa": "/ðə/",
+   "reading": "**dh**ə",
+   "status": "cmu"
+  },
+  "uk": {
+   "ipa": "/ˌjuˈkeɪ/",
+   "reading": "yuu-KEY",
+   "status": "dict",
+   "sources": [
+    "cambridge-us"
+   ]
+  },
+  "azerbaijani": {
+   "ipa": "/ˌæzɚbaɪˈdʒɑni/",
+   "reading": "ə-zər-bay-CA-ni",
+   "status": "dict",
+   "sources": [
+    "oxford-name"
+   ]
+  },
+  "am": {
+   "ipa": "/æm/",
+   "reading": "əm",
+   "status": "dict",
+   "sources": [
+    "cambridge-us"
+   ]
+  },
+  "he's": {
+   "reading": "hiiz",
+   "status": "cmu",
+   "ipa": "/hiz/"
+  },
+  "she's": {
+   "reading": "şiiz",
+   "status": "cmu",
+   "ipa": "/ʃiz/"
+  },
+  "where's": {
+   "ipa": "/wɛrz/",
+   "reading": "**w**erz",
+   "status": "cmu"
+  },
+  "isn't": {
+   "ipa": "/ˈɪzənt/",
+   "reading": "İ-zənt",
+   "status": "dict",
+   "sources": [
+    "cambridge-us"
+   ]
+  },
+  "do": {
+   "ipa": "/du/",
+   "reading": "duu",
+   "status": "dict",
+   "sources": [
+    "oxford-name"
+   ]
+  },
+  "live": {
+   "ipa": "/lɪv/",
+   "reading": "liv",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "in": {
+   "ipa": "/ɪn/",
+   "reading": "in",
+   "status": "dict",
+   "sources": [
+    "cambridge-us"
+   ]
+  },
+  "speak": {
+   "ipa": "/spik/",
+   "reading": "spiik",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "a": {
+   "ipa": "/ə/",
+   "reading": "ə",
+   "status": "dict",
+   "sources": [
+    "oxford-name"
+   ]
+  },
+  "little": {
+   "ipa": "/ˈlɪtəl/",
+   "reading": "Lİ-dəl",
+   "alts": [
+    "Lİ-təl"
+   ],
+   "status": "dict",
+   "sources": [
+    "cambridge-us"
+   ]
+  },
+  "this": {
+   "ipa": "/ðɪs/",
+   "reading": "**dh**is",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "who's": {
+   "ipa": "/huz/",
+   "reading": "huuz",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "have": {
+   "ipa": "/hæv/",
+   "reading": "həv",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "job": {
+   "ipa": "/dʒɑb/",
+   "reading": "cab",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "an": {
+   "ipa": "/æn/",
+   "reading": "ən",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "on": {
+   "ipa": "/ɑn/",
+   "reading": "an",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "under": {
+   "ipa": "/ˈʌndɚ/",
+   "reading": "AN-dər",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "keys": {
+   "ipa": "/kiz/",
+   "reading": "kiiz",
+   "status": "cmu"
+  },
+  "they're": {
+   "ipa": "/ðɛr/",
+   "reading": "**dh**er",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "they": {
+   "ipa": "/ðeɪ/",
+   "reading": "**dh**ey",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "black": {
+   "ipa": "/blæk/",
+   "reading": "blək",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "what": {
+   "ipa": "/wʌt/",
+   "reading": "**w**at",
+   "status": "dict",
+   "sources": [
+    "oxford-name"
+   ]
+  },
+  "color": {
+   "ipa": "/ˈkʌlɚ/",
+   "reading": "KA-lər",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "go": {
+   "ipa": "/ɡoʊ/",
+   "reading": "qou",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "home": {
+   "ipa": "/hoʊm/",
+   "reading": "houm",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "coffee": {
+   "ipa": "/ˈkɔfi/",
+   "reading": "KO-fi",
+   "alts": [
+    "KA-fi"
+   ],
+   "status": "dict",
+   "sources": [
+    "oxford-name"
+   ]
+  },
+  "like": {
+   "ipa": "/laɪk/",
+   "reading": "layk",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "milk": {
+   "ipa": "/mɪlk/",
+   "reading": "milk",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "apples": {
+   "ipa": "/ˈæpəlz/",
+   "reading": "Ə-pəlz",
+   "status": "cmu"
+  },
+  "orange": {
+   "ipa": "/ˈɔrɪndʒ/",
+   "reading": "O-rinc",
+   "alts": [
+    "OR-inc"
+   ],
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "hungry": {
+   "ipa": "/ˈhʌŋɡri/",
+   "reading": "HAN-qri",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "thirsty": {
+   "ipa": "/ˈθɝsti/",
+   "reading": "**TH**ƏRS-ti",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "anything": {
+   "ipa": "/ˈɛniθɪŋ/",
+   "reading": "E-ni-**th**i**ng**",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "else": {
+   "ipa": "/ɛls/",
+   "reading": "els",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "all": {
+   "ipa": "/ɔl/",
+   "reading": "ol",
+   "status": "dict",
+   "sources": [
+    "oxford-name"
+   ]
+  },
+  "delicious": {
+   "ipa": "/dɪˈlɪʃəs/",
+   "reading": "di-Lİ-şəs",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "full": {
+   "ipa": "/fʊl/",
+   "reading": "ful",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "favorite": {
+   "ipa": "/ˈfeɪvɚɪt/",
+   "reading": "FEY-və-rit",
+   "alts": [
+    "FEYV-rit"
+   ],
+   "status": "cmu"
+  },
+  "food": {
+   "ipa": "/fud/",
+   "reading": "fuud",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  },
+  "drink": {
+   "ipa": "/drɪŋk/",
+   "reading": "drink",
+   "status": "dict",
+   "sources": [
+    "cambridge-us",
+    "oxford-name"
+   ]
+  }
+ },
+ "phrases": {
+  "i'm [ad]": {
+   "reading": "aym [ad]",
+   "status": "checked"
+  },
+  "my name is [ad]": {
+   "reading": "may NEYM iz [ad]",
+   "status": "checked"
+  },
+  "my name is": {
+   "reading": "may NEYM iz",
+   "status": "checked"
+  },
+  "hello i'm": {
+   "reading": "hə-LOU! aym",
+   "status": "checked"
+  },
+  "what's your name": {
+   "reading": "**w**ats yər NEYM?",
+   "status": "checked"
+  },
+  "nice to meet you": {
+   "reading": "nays tə MİİT yuu",
+   "status": "checked"
+  },
+  "you too": {
+   "reading": "yuu TUU",
+   "status": "checked"
+  },
+  "how are you": {
+   "reading": "hau AR yuu?",
+   "status": "checked"
+  },
+  "i'm fine thanks and you": {
+   "reading": "aym FAYN, **th**ənks, ənd YUU",
+   "status": "checked"
+  },
+  "i'm not great": {
+   "reading": "aym nat QREYT",
+   "status": "checked"
+  },
+  "i'm ok": {
+   "reading": "aym ou-KEY",
+   "status": "checked"
+  },
+  "i'm fine thanks": {
+   "reading": "aym FAYN, **th**ənks",
+   "status": "checked"
+  },
+  "i'm fine": {
+   "reading": "aym FAYN",
+   "status": "checked"
+  },
+  "and you": {
+   "reading": "ənd YUU",
+   "status": "checked"
+  },
+  "thank you": {
+   "reading": "**TH**ƏNK yuu!",
+   "status": "checked"
+  },
+  "you're welcome": {
+   "reading": "yur **W**EL-kəm",
+   "status": "checked"
+  },
+  "excuse me": {
+   "reading": "iks-KYUUZ mii",
+   "status": "checked"
+  },
+  "no problem": {
+   "reading": "nou PRA-bləm",
+   "status": "checked"
+  },
+  "sorry i don't understand": {
+   "reading": "SA-ri? ay dount an-dər-STƏND",
+   "status": "checked"
+  },
+  "say that again please": {
+   "reading": "sey **dh**ət ə-QEN, pliiz",
+   "status": "checked"
+  },
+  "more slowly please": {
+   "reading": "mor SLOU-li, pliiz",
+   "status": "checked"
+  },
+  "i don't understand": {
+   "reading": "ay dount an-dər-STƏND",
+   "status": "checked"
+  },
+  "one tea please": {
+   "reading": "**W**AN tii, pliiz",
+   "status": "checked"
+  },
+  "three please": {
+   "reading": "**TH**Rİİ, pliiz",
+   "status": "checked"
+  },
+  "seven eight nine": {
+   "reading": "SE-vən, eyt, nayn",
+   "status": "checked"
+  },
+  "eight nine ten": {
+   "reading": "eyt, nayn, ten",
+   "status": "checked"
+  },
+  "what's your phone number": {
+   "reading": "**w**ats yər foun NAM-bər?",
+   "status": "checked"
+  },
+  "it's zero five zero": {
+   "reading": "its zirou fayv Zİ-rou",
+   "status": "checked"
+  },
+  "it's [nömrə]": {
+   "reading": "its [nömrə]",
+   "status": "checked"
+  },
+  "is that right": {
+   "reading": "iz **dh**ət RAYT?",
+   "status": "checked"
+  },
+  "yes that's right": {
+   "reading": "yes, **dh**əts RAYT",
+   "status": "checked"
+  },
+  "f l m n s x": {
+   "reading": "ef, el, em, en, es, eks",
+   "status": "checked"
+  },
+  "t v": {
+   "reading": "tii, vii",
+   "status": "checked"
+  },
+  "i d": {
+   "reading": "ay, dii",
+   "status": "checked"
+  },
+  "e i": {
+   "reading": "ii, ay",
+   "status": "checked"
+  },
+  "u a": {
+   "reading": "yuu, ey",
+   "status": "checked"
+  },
+  "g p": {
+   "reading": "cii, pii",
+   "status": "checked"
+  },
+  "d j": {
+   "reading": "dii, cey",
+   "status": "checked"
+  },
+  "c d": {
+   "reading": "sii, dii",
+   "status": "checked"
+  },
+  "b w": {
+   "reading": "bii, DA-bəl-yuu",
+   "status": "checked"
+  },
+  "o k": {
+   "reading": "ou, key",
+   "status": "checked"
+  },
+  "a e i o u": {
+   "reading": "ey, ii, ay, ou, yuu",
+   "status": "checked"
+  },
+  "g j r": {
+   "reading": "cii, cey, ar",
+   "status": "checked"
+  },
+  "h d": {
+   "reading": "eyç, dii",
+   "status": "checked"
+  },
+  "q r": {
+   "reading": "kyuu, ar",
+   "status": "checked"
+  },
+  "y z": {
+   "reading": "**w**ay, zii",
+   "status": "checked"
+  },
+  "how do you spell it": {
+   "reading": "hau də yə SPEL it",
+   "status": "checked"
+  },
+  "it's b-a-k-u": {
+   "reading": "its bii-ey-key-yuu",
+   "status": "checked"
+  },
+  "can you spell it please": {
+   "reading": "kən yuu SPEL it, pliiz?",
+   "status": "checked"
+  },
+  "first name": {
+   "reading": "fərst NEYM",
+   "status": "checked"
+  },
+  "last name": {
+   "reading": "ləst NEYM",
+   "status": "checked"
+  },
+  "what's your last name": {
+   "reading": "**w**ats yər ləst NEYM?",
+   "status": "checked"
+  },
+  "mr guliyev": {
+   "reading": "mistər quliyev",
+   "status": "manual"
+  },
+  "ms hasanova": {
+   "reading": "miz hasanova",
+   "status": "manual"
+  },
+  "what's your email": {
+   "reading": "**w**ats yər İİ-meyl?",
+   "status": "checked"
+  },
+  "thirteen fourteen fifteen": {
+   "reading": "**th**ər-TİİN, for-TİİN, fif-TİİN",
+   "status": "checked"
+  },
+  "sixteen seventeen eighteen": {
+   "reading": "siks-TİİN, se-vən-TİİN, ey-TİİN",
+   "status": "checked"
+  },
+  "thirteen – nineteen": {
+   "reading": "**th**ər-TİİN – nayn-TİİN",
+   "status": "checked"
+  },
+  "how old are you": {
+   "reading": "hau OULD ər yuu?",
+   "status": "checked"
+  },
+  "thirty · forty · fifty · sixty": {
+   "reading": "**TH**ƏR-di · FOR-di · FİF-ti · SİKS-ti",
+   "status": "checked"
+  },
+  "i'm twenty-five": {
+   "reading": "aym t**w**en-ti-FAYV",
+   "status": "checked"
+  },
+  "years old": {
+   "reading": "yirz OULD",
+   "status": "checked"
+  },
+  "where are you from": {
+   "reading": "**w**er ər yuu FRAM?",
+   "status": "checked"
+  },
+  "i'm from [ölkə]": {
+   "reading": "aym frəm [ölkə]",
+   "status": "checked"
+  },
+  "me too": {
+   "reading": "mii TUU",
+   "status": "checked"
+  },
+  "i'm from georgia": {
+   "reading": "aym frəm COR-cə",
+   "status": "checked"
+  },
+  "i'm from turkey": {
+   "reading": "aym frəm TƏR-ki",
+   "status": "checked"
+  },
+  "the uk": {
+   "reading": "**dh**ə yuu-KEY",
+   "status": "checked"
+  },
+  "the usa": {
+   "reading": "**dh**ə yuu-es-EY",
+   "status": "checked"
+  },
+  "i'm from germany": {
+   "reading": "aym frəm CƏR-mə-ni",
+   "status": "checked"
+  },
+  "i'm from the uk": {
+   "reading": "aym frəm **dh**ə yuu-KEY",
+   "status": "checked"
+  },
+  "i'm azerbaijani": {
+   "reading": "aym ə-zər-bay-CA-ni",
+   "status": "checked"
+  },
+  "i'm turkish": {
+   "reading": "aym TƏR-kiş",
+   "status": "checked"
+  },
+  "i'm german": {
+   "reading": "aym CƏR-mən",
+   "status": "checked"
+  },
+  "i'm american": {
+   "reading": "aym ə-ME-ri-kən",
+   "status": "checked"
+  },
+  "are you from [ölkə]": {
+   "reading": "ər yuu frəm [ölkə]?",
+   "status": "checked"
+  },
+  "yes i am": {
+   "reading": "yes, ay ƏM",
+   "status": "checked"
+  },
+  "no i'm not": {
+   "reading": "nou, aym NAT",
+   "status": "checked"
+  },
+  "he's from [ölkə]": {
+   "reading": "hiiz frəm [ölkə]",
+   "status": "checked"
+  },
+  "she's from [ölkə]": {
+   "reading": "şiiz frəm [ölkə]",
+   "status": "checked"
+  },
+  "where's he from": {
+   "reading": "**w**erz hii FRAM?",
+   "status": "checked"
+  },
+  "where's she from": {
+   "reading": "**w**erz şii FRAM?",
+   "status": "checked"
+  },
+  "is she [millət]": {
+   "reading": "iz şii [millət]?",
+   "status": "checked"
+  },
+  "is he [millət]": {
+   "reading": "iz hii [millət]?",
+   "status": "checked"
+  },
+  "where's he from · where's she from": {
+   "reading": "**w**erz hii FRAM? · **w**erz şii FRAM?",
+   "status": "checked"
+  },
+  "is she [millət] · is he [millət]": {
+   "reading": "iz şii [millət]? · iz hii [millət]?",
+   "status": "checked"
+  },
+  "yes he is": {
+   "reading": "yes, hii İZ",
+   "status": "checked"
+  },
+  "no she isn't": {
+   "reading": "nou, şii İ-zənt",
+   "status": "checked"
+  },
+  "where do you live": {
+   "reading": "**w**er duu yuu LİV?",
+   "status": "checked"
+  },
+  "i live in [şəhər]": {
+   "reading": "ay LİV in [şəhər]",
+   "status": "checked"
+  },
+  "do you speak english": {
+   "reading": "duu yuu spiik İN-qliş?",
+   "status": "checked"
+  },
+  "yes i do": {
+   "reading": "yes, ay DUU",
+   "status": "checked"
+  },
+  "no i don't": {
+   "reading": "nou, ay DOUNT",
+   "status": "checked"
+  },
+  "a little": {
+   "reading": "ə Lİ-dəl",
+   "status": "checked"
+  },
+  "i speak a little english": {
+   "reading": "ay spiik ə Lİ-dəl inqliş",
+   "status": "checked"
+  },
+  "i speak a little russian": {
+   "reading": "ay spiik ə Lİ-dəl raşən",
+   "status": "checked"
+  },
+  "i'm from istanbul but i live in baku": {
+   "reading": "aym frəm is-tan-BUUL, bat ay liv in ba-KUU",
+   "status": "checked",
+   "stress": "Baku"
+  },
+  "i speak azerbaijani and a little english": {
+   "reading": "ay spiik ə-zər-bay-CA-ni ənd ə lidəl İN-qliş",
+   "status": "checked",
+   "stress": "English"
+  },
+  "this is [ad]": {
+   "reading": "**dh**is iz [ad]",
+   "status": "checked"
+  },
+  "my friend": {
+   "reading": "may FREND",
+   "status": "checked"
+  },
+  "this is my friend": {
+   "reading": "**dh**is iz may FREND",
+   "status": "checked"
+  },
+  "who's this": {
+   "reading": "huuz **dh**is?",
+   "status": "checked"
+  },
+  "this is my father": {
+   "reading": "**dh**is iz may FA-**dh**ər",
+   "status": "checked"
+  },
+  "this is my daughter": {
+   "reading": "**dh**is iz may DO-dər",
+   "status": "checked"
+  },
+  "his name is [ad]": {
+   "reading": "hiz NEYM iz [ad]",
+   "status": "checked"
+  },
+  "her name is [ad]": {
+   "reading": "hər NEYM iz [ad]",
+   "status": "checked"
+  },
+  "is this your mother": {
+   "reading": "iz **dh**is yər MA-**dh**ər?",
+   "status": "checked"
+  },
+  "yes it is": {
+   "reading": "yes, it İZ",
+   "status": "checked"
+  },
+  "no it isn't": {
+   "reading": "nou, it İ-zənt",
+   "status": "checked"
+  },
+  "who's he": {
+   "reading": "huuz hii?",
+   "status": "checked"
+  },
+  "who's she": {
+   "reading": "huuz şii?",
+   "status": "checked"
+  },
+  "who's he · who's she": {
+   "reading": "huuz hii? · huuz şii?",
+   "status": "checked"
+  },
+  "i have": {
+   "reading": "ay həv",
+   "status": "checked"
+  },
+  "a brother": {
+   "reading": "ə BRA-**dh**ər",
+   "status": "checked"
+  },
+  "a sister": {
+   "reading": "ə SİS-tər",
+   "status": "checked"
+  },
+  "a brother · a sister": {
+   "reading": "ə BRA-**dh**ər · ə SİS-tər",
+   "status": "checked"
+  },
+  "i don't have": {
+   "reading": "ay dount həv",
+   "status": "checked"
+  },
+  "do you have a brother": {
+   "reading": "duu yuu həv ə BRA-**dh**ər?",
+   "status": "checked"
+  },
+  "how old is he": {
+   "reading": "hau OULD iz hii?",
+   "status": "checked"
+  },
+  "he's [yaş]": {
+   "reading": "hiiz [yaş]",
+   "status": "checked"
+  },
+  "she's [yaş]": {
+   "reading": "şiiz [yaş]",
+   "status": "checked"
+  },
+  "how old is she": {
+   "reading": "hau OULD iz şii?",
+   "status": "checked"
+  },
+  "he's [yaş] · she's [yaş]": {
+   "reading": "hiiz [yaş] · şiiz [yaş]",
+   "status": "checked"
+  },
+  "she's a teacher": {
+   "reading": "şiiz ə Tİİ-çər",
+   "status": "checked"
+  },
+  "he's a teacher": {
+   "reading": "hiiz ə Tİİ-çər",
+   "status": "checked"
+  },
+  "what's his job": {
+   "reading": "**w**ats hiz CAB?",
+   "status": "checked"
+  },
+  "she's an engineer": {
+   "reading": "şiiz ən en-cə-NİR",
+   "stress": "engineer",
+   "status": "checked"
+  },
+  "he's a student": {
+   "reading": "hiiz ə STUU-dənt",
+   "status": "checked"
+  },
+  "what's this": {
+   "reading": "**w**ats **dh**is?",
+   "status": "checked"
+  },
+  "it's a pen": {
+   "reading": "its ə PEN",
+   "status": "checked"
+  },
+  "it's an umbrella": {
+   "reading": "its ən‿am-BRE-lə",
+   "status": "checked"
+  },
+  "what's that": {
+   "reading": "**w**ats **dh**ət?",
+   "status": "checked"
+  },
+  "it's {ne b}'s": {
+   "reading": "its lamirz",
+   "status": "manual"
+  },
+  "where's my phone": {
+   "reading": "**w**erz may FOUN?",
+   "status": "checked"
+  },
+  "it's on the table": {
+   "reading": "its an **dh**ə TEY-bəl",
+   "status": "checked"
+  },
+  "it's under the chair": {
+   "reading": "its andər **dh**ə ÇER",
+   "status": "checked"
+  },
+  "here it is": {
+   "reading": "HİR it iz!",
+   "status": "checked"
+  },
+  "where are my keys": {
+   "reading": "**w**er ər may KİİZ?",
+   "status": "checked"
+  },
+  "they're in your bag": {
+   "reading": "**dh**er in yər BƏQ",
+   "status": "checked"
+  },
+  "they're on the table": {
+   "reading": "**dh**er an **dh**ə TEY-bəl",
+   "status": "checked"
+  },
+  "here they are": {
+   "reading": "HİR **dh**ey ar!",
+   "status": "checked"
+  },
+  "it's black": {
+   "reading": "its BLƏK",
+   "status": "checked"
+  },
+  "what color is it": {
+   "reading": "**w**at KA-lər iz it?",
+   "status": "checked"
+  },
+  "can i have a pen please": {
+   "reading": "kən ay həv ə PEN, pliiz?",
+   "status": "checked"
+  },
+  "here you go": {
+   "reading": "hir yuu QOU",
+   "status": "checked"
+  },
+  "where are you": {
+   "reading": "**w**er AR yuu",
+   "status": "checked"
+  },
+  "i'm at home": {
+   "reading": "aym ət HOUM",
+   "status": "checked"
+  },
+  "i have your umbrella": {
+   "reading": "ay həv yər am-BRE-lə!",
+   "status": "checked"
+  },
+  "tea or coffee": {
+   "reading": "Tİİ ər KO-fi",
+   "status": "checked"
+  },
+  "coffee please": {
+   "reading": "KO-fi, pliiz",
+   "status": "checked"
+  },
+  "no thanks": {
+   "reading": "nou, **TH**ƏNKS",
+   "status": "checked"
+  },
+  "i like coffee": {
+   "reading": "ay layk KO-fi",
+   "status": "checked"
+  },
+  "i don't like milk": {
+   "reading": "ay dount layk MİLK",
+   "status": "checked"
+  },
+  "do you like tea": {
+   "reading": "duu yuu layk Tİİ?",
+   "status": "checked"
+  },
+  "i like apples": {
+   "reading": "ay layk Ə-pəlz",
+   "status": "checked"
+  },
+  "it's an orange": {
+   "reading": "its ən O-rinc",
+   "status": "checked"
+  },
+  "i'm hungry": {
+   "reading": "aym HAN-qri",
+   "status": "checked"
+  },
+  "i'm thirsty": {
+   "reading": "aym **TH**ƏRS-ti",
+   "status": "checked"
+  },
+  "anything else": {
+   "reading": "eni**th**i**ng** ELS?",
+   "status": "checked"
+  },
+  "that's all thanks": {
+   "reading": "**dh**əts ol, **TH**ƏNKS",
+   "status": "checked"
+  },
+  "it's delicious": {
+   "reading": "its di-Lİ-şəs!",
+   "status": "checked"
+  },
+  "i'm full": {
+   "reading": "aym FUL",
+   "status": "checked"
+  },
+  "what's your favorite food": {
+   "reading": "**w**ats yər feyvrit FUUD?",
+   "status": "checked"
+  },
+  "my favorite drink is tea": {
+   "reading": "may feyvrit drink iz Tİİ",
+   "status": "checked"
+  }
+ }
+}

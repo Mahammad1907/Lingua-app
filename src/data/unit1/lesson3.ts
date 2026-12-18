@@ -95,7 +95,7 @@ export const lesson3: DesignLesson = {
       review: {
         title: 'Dinlə və təkrarla', why: 'Sual axıcı səsləndi.', prompt: 'Sualı dinlə, sonra eyni cür de.', audio: "What's your name?", repeat: { stress: 'name', note: 'Səs sonda bir az enir.', reading: 'uats yor neym?' },
         rule: exact("What's your name"),
-        variants: [other('Bir daha dinlə və yavaş de.', ex("What's your name?", '“What’s” bir hecadır: “uats”.', 'Vurğu “name” sözünə düşür.', "What's your NAME?"))],
+        variants: [other('Bir daha dinlə və yavaş de.', ex("What's your name?", '“What’s” bir hecadır: “wats”.', 'Vurğu “name” sözünə düşür.', "What's your NAME?"))],
       },
     },
     {

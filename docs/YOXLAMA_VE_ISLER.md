@@ -25,6 +25,13 @@ Son yenilənmə: **17 dekabr 2026 (S3 “Mini dialoq” d4_c12 + yoxlayıcı dü
 - [ ] **18 Dek — Məntiq düzəlişləri (2-ci yoxlama, `docs/ekran-v2/MENTIQ_AUDITI_18DEK.md`):** Bölmə 1–3-də İlora və Lamir artıq yad adam rolunu oynamır — müəllim, yeni tanış, başqa ölkədən olan adam adsız qadın/kişi səsidir (dairəvi boz avatar). Qulaqla yoxla: Bölmə 2 və 3-də söhbətlərdə iki yad adam fərqli səslə (qadın/kişi) danışır; “My name is Ivan / Hans / Samir” kişi səsidir. L1 d4_c05: masada Lamir, Nora, İlora (ofisiant çay almır). Bölmə 6: “Çay, yoxsa qəhvə?” kimi tapşırıqlarda hansını seçsən düzdür. Dərs 3, tapşırıq 10: yeni tanış “I'm Mina” deyir (əvvəl Nora idi). Məntiq yoxlaması 5-ci dövrdə qalıb — davamı: `docs/ekran-v2/mentiq5/DAVAM_ET.md`. 6 yeni səs pik səbəbindən normadan 0.1–0.9 LU sakitdir (siyahı: `docs/ekran-v2/MENTIQ_AUDITI_18DEK.md` “Düzəlişlər”) — qulaqla yoxla.
 - [ ] **18 Dek — Ofisiant:** Bölmə 1 Dərs 4 S3 (d4_c12) kafedədir, danışan önlüklü kişi, səsi kişi səsidir, ağzı səslə tərpənir; Bölmə 6 Dərs 4 “Cheese?” da kişi səsi ilə (ilk dəfə səs yüklənir). Nora: L1 seçimi, W1 başlığı.
 
+### 🆕 18 dekabr — Tələffüz 2-ci mərhələ: ortaq baza və yeni oxunuş görünüşü (yalnız kodla və check-all ilə yoxlanıb; telefonda və brauzerdə baxılmayıb, səs dinlənməyib)
+- [ ] Yeni söz kartı (məs. Bölmə 5, umbrella): oxunuş “am-BRE-lə” — vurğulu heca qalın; **th / dh / w / ng** narıncı, açıq fonda, altdan xətt.
+- [ ] Böyük **İ**-nin nöqtəsi qalın şriftdə görünür (məs. “Tİİ-çər”, “**th**ər-TİİN”); “TII” kimi görünürsə, de (`STANDART_EN.md` §5).
+- [ ] “Dinlə və təkrarla”: əvvəl görünməyən vurğular indi narıncıdır (This is my **fa**ther, It’s de**li**cious, Seven…, -teen).
+- [ ] Əlifba lövhəsi (Bölmə 2): W hərfinin “DA-bəl-yuu” yazısı xanaya sığır.
+- [ ] Söz pəncərəsi və Lüğətim: oxunuş eyni görünüşdədir.
+
 ### 🆕 17 dekabr (8) — Sürüşmə mərhələ 2: izah hissələrə bölünür, kəsik mətn yoxdur (yalnız brauzerdə yoxlanıb, 5 ölçü; hesabat `docs/ekran-v2/vizual/audit/SURUSME_360x640.md` §7)
 - [ ] **Müəllim izahı, kiçik telefon** (məs. Bölmə 6 Dərs 7 “What's your favorite food?” izahı): sığmayanda yuxarıda “1/2” görünür, alt düymə “Davam et”; 2-ci hissədə “← 2/2” — oxla geri qayıtmaq olur; “Başa düşdüm” yalnız son hissədədir. Mətnin heç biri itməyib.
 - [ ] **Yeni söz kartı, kiçik telefon** (Bölmə 1 Dərs 7 “Sorry? I don't understand.”): 1/2 məna + qısa forma, 2/2 söz-söz hissələri.
@@ -601,6 +608,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ### Müvəqqəti həllər (sahib, 16 Dek 2026: “heç nə təxmini olmasın” — bunlar yekun dizayn deyil)
 - **17 Dek 2026 — `adjustsFontSizeToFit` qalan iki yer** (rəqəm ekranı “Nömrəni yığ”, daşlar): bir sətirlik rəqəm/söz telefonda kiçilir; brauzer auditi kəsik göstərmir, telefonda ən kiçik ölçü yoxlanmayıb. Kəsik mətn yoxlaması (`audit.tsx` `cutTexts`) yalnız vebdə işləyir.
 Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burada durur, təhvildə deyilir; həll olunanda siyahıdan çıxır.
+- [ ] **18 Dek 2026 — dərs fayllarındakı köhnə `reading` sahələri** (Yeni söz, lüğət, “Dinlə və təkrarla”): ekranda görünmür, oxunuşu `withPronunciation` bazadan qoyur (`src/data/pronunciation/`). Başqa söhbət dərs fayllarında işlədiyi üçün silinmədi; o iş bitəndə təmizlənəcək.
+- [ ] **18 Dek 2026 — adların vurğusu** (Lamir, Quliyev, Həsənova; “It's Lamir's”, “Mr. Guliyev”, “Ms. Hasanova”): oxunuşda vurğu yoxdur, bazada `manual` — sahibin qərarını gözləyir.
 - [ ] **Səsli mesajın müddəti** (“Səsli mesaj · 0:03”, W1/L1): sözlərin sayından hesablanır, səs faylının əsl müddətindən yox (Codex W1 risk 7). Bütün ekranlar üçün birlikdə həll olunacaq.
 - [x] ~~Nəticə paneli kiçik telefonda balonu örtürdü~~ → C variantı (sahib, 16 Dek): yığcam panel (yalnız yer çatmayanda) + söhbət yuxarı qalxır + boş sahə gizlənir.
 - [ ] **Kiçik telefonda (360–375) qonşunun səsli mesajı** — yaşıl kart W1-dən çıxandan sonra (sahibin qərarı, 16 Dek) brauzerdə ölçüldü, görünən hündürlük / kartın hündürlüyü (52 pt): düz, Köməklə, yazı səhvi, səhv — 360 və 375-də tam (52/52); məşqdə səhv — 360-da 23/52, 375-də tam; partial — 360-da 0/52, 375-də 14/52 (düzəliş kartı və “Sabah…” sətri qalır, panel 306 pt). Öz cavabın, ▶ və reaksiya hər halda tam görünür. Açıq: partial və məşqdə kiçik ekranda səsli mesaj yuxarıda qalır (söhbəti sürüşdürmək olur).
