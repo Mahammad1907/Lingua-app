@@ -32,8 +32,8 @@ const askMistakes = (thing: string, other_: string, model: string, example: stri
 ];
 
 /** V2 S2 “Soruş və hazırla” over the old “Söhbəti tamamla” (u6d2_c07): the learner asks the named partner, hears the
- *  answer (a fixed canon fact, never seeded) and prepares the drink. It stays off (SCREENS_WAITING) until its pictures
- *  are approved; the old card's required place in the lesson does not change (T4 B). */
+ *  answer (a fixed canon fact, never seeded) and prepares the drink. It waited (SCREENS_WAITING) for its pictures until
+ *  18 Dec 2026, when the owner's images came; the old card's required place in the lesson does not change (T4 B). */
 function askAndAct(): ScreenOverride {
   return {
     type: 'voice', screen: 'S2.hazirla', channel: 'face', replyBy: 'F', title: 'Soruş və hazırla',
@@ -118,7 +118,7 @@ function prepareOrder(): ScreenOverride {
 const fullCard = lesson6.cards.find(c => c.id === 'u6d6_c08') as WriteTask;
 function fullDraft(prompt: string, chat: NonNullable<WriteTask['chat']>, draft: string, model: string): Omit<WriteTask, 'id' | 'number' | 'type' | 'hintAssists'> {
   return {
-    screen: 'W1.qaralama', title: 'Qaralamanı düzəlt', why: 'Düzəltdin: doymuşam — I’m full.', hint: 'hungry kimi düşün: “doymuşam” cümləsində have işlənmir.',
+    screen: 'W1.qaralama', title: 'Qaralamanı düzəlt', why: 'Düzəltdin: doymuşam — I’m full.', hint: 'Hər sözə bax: biri səhvdir.',
     prompt, placeholder: 'Cavabını yaz', chat, draft: { text: draft, kind: 'literal' },
     // c08's explanations, with its “More cake?” example said as an offer here (cake is taught only at c08 — check-taught).
     rule: { ...fullCard.rule, answers: [model, ...fullCard.rule.answers.filter(a => a !== model)] },
@@ -137,7 +137,7 @@ export const unit6Screens: Record<string, ScreenOverride> = {
   // The café worker (“Kafe işçisi”, the apron face, strangerM; owner 18 Dec 2026) offers “Cheese?”; the review: a
   // colleague at the office, face to face. check-situation-pilot asserts the café worker.
   u6d4_c08: speakOver('u6d4_c08', 'face', 'face', 'Kafe işçisi'),
-  // S2 (waits for pictures — SCREENS_WAITING): ask Tessa, hear “No, I don't.”, give the coffee without milk; review:
+  // S2 (on since 18 Dec 2026, the owner's pictures): ask Tessa, hear “No, I don't.”, give the coffee without milk; review:
   // İlora, tea, “No, I don't.” (İlora does not like sugar: canon), the tea stays plain.
   u6d2_c07: askAndAct(),
   // L1 “Hazırla” (Faza 1 pilot, waits — SCREENS_WAITING): Lamir orders a salad; review: Tessa, a sandwich.

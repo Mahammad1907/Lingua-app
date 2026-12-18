@@ -54,7 +54,7 @@ const turnVariants = (before: string, otherGen: string): VoiceTask['variants'] =
     explain: ex("I'm fine, thanks.", `${before} “I’m not great” dedi: o, çox yaxşı deyil. Sənin əhvalın isə 😊, yəni yaxşısan.`, 'I’m fine — yaxşıyam; I’m not great — çox yaxşı deyiləm.', "I'm OK, thanks.") },
   { match: { pattern: String.raw`^\s*(?:(?:hi|hello)[,!.]?\s+)?i\s+(?:fine|ok(?:ay)?|good|great)\b` }, kind: 'be',
     short: 'Halını deyəndə “I” sözündən sonra “am” gəlir.',
-    explain: ex("I'm fine, thanks.", '“I fine” deyilmir: “I” ilə “am” işlənir — I am, qısası I’m.', 'I am fine = I’m fine.', "I'm OK, thanks.") },
+    explain: ex("I'm fine, thanks.", '“I fine” deyilmir: “I” ilə “am” işlənir — I am, qısası I’m.', 'I am fine — qısası I’m fine.', "I'm OK, thanks.") },
   insteadOf('askFeeling', '{G} sənin halını soruşur. Öz halını de.',
     ex("I'm fine, thanks.", '{G} səndən halını soruşdu. Suala sualla yox, öz halınla cavab verirsən.', 'How are you? — I’m fine, thanks.', "I'm OK, thanks."), 'reply'),
   other('Sənin əhvalın 😊. Öz halını de.',
@@ -115,6 +115,9 @@ const FINE_MISTAKES = (model: string, example: string): Variant[] => [
     explain: ex(model, 'Azərbaycancada “yaxşıyam” bir sözdür. İngiliscə “-am” hissəsi ayrıca sözdür: am.', "I am fine → I'm fine. I fine — olmur.", example) },
   { match: { pattern: String.raw`\bi\s+(?:is|are)\b` }, kind: 'be', short: 'I ilə is / are işlənmir.',
     explain: ex(model, 'is və are başqa sözlərlə gəlir. I ilə am gəlir.', "I am fine → I'm fine. I is fine — olmur.", example) },
+  // The mood is 😊 / 🙂: “I'm not …” says the opposite (AGENTS 21 contradiction variant; the same as d4_c08).
+  { match: { pattern: String.raw`\bnot\s+(?:great|fine|good|well|ok(?:ay)?)\b` }, kind: 'situation', short: 'Əhvalın yaxşıdır. Öz halını de.',
+    explain: ex(model, 'Əhvalın yaxşıdır. “not” isə “deyil” deməkdir: “I’m not fine” — yaxşı deyiləm.', "I'm fine — yaxşıyam.", example) },
   insteadOf('askFeeling', 'Səndən halını soruşdular. Öz halını de.',
     ex(model, '“How are you?” sənin halını soruşur. Cavabda öz halını deyirsən.', "How are you? — I'm fine, thanks.", example), 'reply'),
   other('Öz halını de.', ex(model, '“How are you?” — “Necəsən?” deməkdir. Cavabda öz halını deyirsən.', "How are you? — I'm fine, thanks.", example)),

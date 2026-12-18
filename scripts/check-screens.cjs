@@ -120,6 +120,8 @@ const SCREEN_RULES = {
     const lines = t.dialog ?? [];
     const worker = lines.filter(l => l.from === 'other'), customer = lines.filter(l => l.from !== 'other');
     if (lines.length < 2 || !worker.length || !customer.length) out.push('dialog: müştəri və Kafe işçisi danışır');
+    // L1Prepare moves the worker's mouth with his first line only (Opus review, 18 Dec 2026): one worker line.
+    if (worker.length > 1) out.push('dialog: Kafe işçisinin bir sətri olur (L1Prepare onun yalnız ilk sətrini oynadır)');
     for (const l of worker) if (l.voice !== GIVE_ART_VOICE[PREP_SERVER]) out.push(`Kafe işçisi “${l.text}” öz səsi ilə (${GIVE_ART_VOICE[PREP_SERVER]}) deyil: ${l.voice ?? 'səs yazılmayıb'}`);
     const who = new Set(customer.map(l => l.from));
     if (who.size !== 1 || !['G', 'B', 'F'].includes([...who][0])) out.push('müştəri bir personajdır (G / B / F), datada yazılır');
@@ -214,6 +216,8 @@ const SCREEN_RULES = {
     else if (roleOfWho(t.speaker, '') !== ov.people[0].voice) out.push(`S1.novbe: ilk danışan (${ov.people[0].label}) speaker deyil — sonra öyrənənə o dönür`);
     if (ov.people[0].art === ov.people[1].art) out.push('S1.novbe: masada iki ayrı adam');
     if (!t.reply?.trim()) out.push('S1.novbe-də reaksiya (reply) yoxdur');
+    // The reaction is the first one's (voiceRole: overheard lines come before reply) — never the second one's line too.
+    else if (ov.people[1].line === t.reply) out.push(`S1.novbe: reaksiya “${t.reply}” ikinci danışanın sətri ilə eynidir — səsi qarışar`);
     for (const p of ov.people) {
       if (!p.line?.trim()) out.push(`${p.label}: sətir boşdur`);
       if (!TABLE_ART[p.art]) out.push(`${p.label}: “${p.art}” masa şəkli yoxdur`);
@@ -388,6 +392,12 @@ const NEW_CONTENT = {
   d4_p1: 'W1.cavab (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §2): the pool choice “Cavab ver” becomes a written reply.',
   d4_p2: 'W1.qaralama (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §2): the pool gap “And ___?” becomes a draft to fix.',
   u6d6_c06: 'W1.qaralama (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the choice “I have full” becomes a draft to fix.',
+  // Same type, a screen with no word-for-word rule (Opus review, 18 Dec 2026): listed so every new content is named here.
+  d4_c05: 'L1.kime (owner, 16 Dec 2026, mockup v3/L1.html): the choice card “Dinlə və anla” becomes giving tea / water to the one who asked (choice + give).',
+  d4_c07: 'R1.cavabsiz (owner, 16 Dec 2026, mockup v3/R1.html R1_20): the choice card becomes the unanswered message in the course chat.',
+  d4_p3: 'L1.kime pool (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §2): the d4_c05 skill in the course lounge, another order and target.',
+  d4_c08: 'S1.novbe (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the “Dinlə və təkrarla” drill becomes your turn after two people talk.',
+  u6d5_c08: 'L1.hazirla (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the dialog gap becomes a heard order put on the tray.',
   u6d2_c07: 'S2.hazirla (owner, 17 Dec 2026, v3/S2_plan.md): the choice card becomes a spoken question and an act (voice + act).',
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
@@ -450,6 +460,11 @@ function overrideProblems(overrides, raw, allow = NEW_CONTENT) {
     const was = replaced.get(at[0]);
     // A task whose type changes is new content: only an id on NEW_CONTENT may do it.
     if (o.type !== was.type && !allow[id]) out.push(`${id}: tipi dəyişir (${was.type} → ${o.type}), amma NEW_CONTENT siyahısında yoxdur`);
+    // A screen with no word-for-word rule (R1, L1, S1.novbe, S2 …) gives the old card new content: it must be listed too
+    // (Opus review, 18 Dec 2026: d4_c08 and u6d5_c08 slipped by with the same type).
+    if (o.type === was.type && !SAME_CONTENT[o.screen] && !allow[id]) out.push(`${id}: ${o.screen} köhnə kartın məzmununu sözbəsöz saxlamır — NEW_CONTENT siyahısında olmalıdır`);
+    // …and a list entry may not switch the word-for-word rule off for a same-type W1 / S1 / S3 override.
+    if (allow[id] && o.type === was.type && SAME_CONTENT[o.screen]) out.push(`${id}: NEW_CONTENT girişi ${o.screen}-in sözbəsöz qaydasını söndürür — tip dəyişmir, siyahıdan çıxar`);
     if (allow[id]) continue; // new content: the screen rule above and the AGENTS 13 review judge it, not the old card
     if (SAME_CONTENT[o.screen]) out.push(...sameContentProblems(id, o, was, ...SAME_CONTENT[o.screen]));
     // S1.basla (Faza 1): the old “you start” card already had the partner's answer: it stays the old card's, word for word.
@@ -596,6 +611,7 @@ fails('istənilməyən şeyi deyən müştəri tutulmalıdır', { ...prep, dialo
 fails('şeyi adlandıran Kafe işçisi tutulmalıdır', { ...prep, dialog: prep.dialog.map(l => l.from === 'other' ? { ...l, text: 'A salad?' } : l) }, 'cavabı verir');
 fails('sifarişi söndürən Kömək tutulmalıdır', { ...prep, fewerDrop: prep.prepare.answers }, 'artıq şey deyil');
 fails('fewerDrop-suz L1.hazirla tutulmalıdır', { ...prep, fewerDrop: undefined }, 'Kömək üçün fewerDrop yoxdur');
+fails('iki sətirli Kafe işçisi tutulmalıdır', { ...prep, dialog: [...prep.dialog, prep.dialog.find(l => l.from === 'other')] }, 'Kafe işçisinin bir sətri olur');
 fails('narrowNote-suz L1.hazirla tutulmalıdır', { ...prep, prepare: { ...prep.prepare, narrowNote: '' } }, 'narrowNote');
 // Its grading is the order sheet's (DesignLesson: gradeSheet with sheet.answers = prepare.answers), per item:
 {
@@ -671,6 +687,7 @@ sharedFails('S1-də yeni sahə tutulmalıdır', { [s1Id]: { ...s1, tiles: ['I'] 
   fails('reaksiyasız S1.novbe tutulmalıdır', { ...nvt, reply: undefined }, 'reply) yoxdur');
   fails('əvvəl səsli S1.novbe tutulmalıdır', { ...nvt, audio: 'How are you?' }, 'eşidilənlər overheard-dadır');
   fails('yeri olmayan S1.novbe tutulmalıdır', { ...nvt, overheard: { ...nvt.overheard, place: 'park' } }, 'TABLE_PLACE-də yoxdur');
+  fails('reaksiyası ikinci danışanınkı olan S1.novbe tutulmalıdır', { ...nvt, reply: nvt.overheard.people[1].line }, 'ikinci danışanın sətri ilə eynidir');
   fails('iki eyni adamlı S1.novbe tutulmalıdır', ppl(p => [p[0], { ...p[0], label: 'X' }]), 'iki ayrı adam');
   fails('cavabı verən S1.novbe mətni tutulmalıdır', { ...nvt, prompt: "Dinlə.\nDe: I'm fine, thanks." }, 'cavabı verir');
   { // Nora's line with no mouth timeline (taken out of lipsync-scene.json)
@@ -812,6 +829,12 @@ sharedFails('screen-siz override tutulmalıdır', { [id0]: { ...kime, screen: un
     if (o && was && o.type !== was.type) assert.ok(real.some(e => e.startsWith(`${id}:`)), `${id}: siyahısız tip dəyişikliyi tutulmalıdır`);
   }
   assert.ok(!overrideProblems(SCREEN_OVERRIDES, rawDesignLessons).some(typeErr), 'siyahıdakı tip dəyişikliyi keçməlidir');
+  // Same type on a screen with no word-for-word rule (L1, R1, S1.novbe …): off the list it fails; a list entry for a
+  // same-type W1 / S1 / S3 override fails too (it would switch the word-for-word rule off).
+  const listErr = e => e.includes('NEW_CONTENT siyahısında olmalıdır');
+  const unlisted = overrideProblems(SCREEN_OVERRIDES, rawDesignLessons, {}).filter(listErr);
+  for (const id of ['d4_c05', 'd4_c07', 'd4_c08', 'u6d5_c08']) assert.ok(unlisted.some(e => e.startsWith(`${id}:`)), `${id}: siyahısız eyni tipli yeni məzmun tutulmalıdır`);
+  assert.ok(overrideProblems(SCREEN_OVERRIDES, rawDesignLessons, { ...NEW_CONTENT, d4_c11: 'test' }).some(e => e.startsWith('d4_c11: NEW_CONTENT girişi')), 'S1.basla-nın sözbəsöz qaydasını söndürən giriş tutulmalıdır');
   // A made-up W1.sesli (write) over the choice card d4_c07 (replacedCards finds only ids that have an override): off the list → the type rule; on the list → no word-for-word
   // errors, but W1.sesli's own rule still catches a missing voice message.
   const choiceId = 'd4_c07';
