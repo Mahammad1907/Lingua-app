@@ -139,3 +139,29 @@ Now the SAME image again, identical in every pixel except the eyes: both eyes ge
 
 Qəbul: Claude iki şəklin fərqini ölçür — fərq yalnız göz sahəsində olmalıdır (Tessanın danışan şəklində olduğu kimi: yalnız ağız, 109×58 px). Fərq başqa yerdədirsə, şəkil təkrar istənir. Həcm: hər qat ≈ 1–3 KB (ölçüləcək).
 Lazım deyil: R1 lövhəsindəki qonaq kartları və W1 dairəvi üzləri (statik kart/avatar, danışmır).
+
+## Əlavə 2 (18 Dek): Tessanın masa pozası yenidən — 3 şəkil
+
+**Niyə lazımdır (ölçülüb):** `table_tessa.png`-də ətək əllərin arasında düz xətlə kəsilib (sətir 634), barmaq ucları 672-də, altı boşdur. S2-də masa kənarı əllərin altından keçəndə əllərin arasında bu düz kəsik görünür (qayda 24/25: heç nə düz kəsilmiş görünməməlidir). İlora pozası (`table_ilora`) şəklin alt kənarına qədər davam edir — Tessa da elə olmalıdır. Müvəqqəti: şəkil barmaq uclarının altından kəsilib (boşluq yoxdur), amma ətəyin kəsiyi əllərin arasında hələ qalır — "Müvəqqəti həllər" siyahısındadır.
+
+**İstinad şəkilləri:** `docs/ekran-v2/vizual/chatgpt/yeni/table_tessa.png` (eyni poza, üz, geyim) və `docs/ekran-v2/vizual/chatgpt/sehne/table_ilora.png` (bədən alt kənara qədər necə davam edir).
+
+```
+Redraw the attached Tessa table pose: the SAME character, face, hair, clothes, colours, pose, hand position and drawing style, the same 1024x1536 canvas and the same position on it. Only change: the body is NOT cut off — her torso and skirt continue naturally downward between and behind her hands all the way to the bottom edge of the canvas, exactly like the second reference (the girl at the table), as if she sits behind a table whose edge will be placed just under her fingertips. Hands rest flat and relaxed, fingers fully visible, nothing floating. Transparent background, no table, no shadow on the ground.
+```
+
+Sonra eyni söhbətdə daha iki şəkil (eyni kətan, hər piksel eyni):
+```
+Now the SAME image again, identical in every pixel except the mouth: mouth slightly open as if speaking. Same canvas, same position, transparent background, no other change.
+```
+```
+Now the SAME image again, identical in every pixel except the eyes: both eyes gently closed in a natural, relaxed blink. Same canvas, same position, transparent background, no other change.
+```
+
+| # | Fayl adı (yükləmə: `docs/ekran-v2/vizual/chatgpt/yeni/`) | Ölçü |
+|---|---|---|
+| 15 | `table_tessa.png` (köhnəni əvəz edir) | 1024×1536, şəffaf |
+| 16 | `table_tessa_talk.png` | 1024×1536, şəffaf |
+| 17 | `table_tessa_blink.png` (köhnəni əvəz edir) | 1024×1536, şəffaf |
+
+Qəbul: Claude danışan və qırpan şəklin fərqini ölçür (yalnız ağız / yalnız göz), və S2-də əllərin masada oturduğunu, ətəyin kəsilmədiyini ekran şəklində yoxlayır. Həcm dəyişmir (uzaqdan yüklənir, ≈ 45 KB).
