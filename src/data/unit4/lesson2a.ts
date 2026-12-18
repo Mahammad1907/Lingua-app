@@ -10,7 +10,7 @@ const sayMy = (word: string, pron: 'he' | 'she') => said(String.raw`^(?:this\s+i
 const noMy = (word: string, example: string): Variant => ({
   match: { pattern: String.raw`^this\s+is\s+${word}\b` }, short: `${word}-dən əvvəl my lazımdır.`,
   explain: ex(`This is my ${word}.`, `Azərbaycancada “${({ mother: 'anam', brother: 'qardaşım' } as Record<string, string>)[word] ?? 'bacım'}” bir sözdür; ingiliscə “mənim” ayrıca gəlir: my.`, `This is my ${word}. — düzdür; This is ${word}. — olmur.`, example) });
-const otherMember = (word: string): Variant => other(`This is my ${word}.`, ex(`This is my ${word}.`, 'Ailə üzvünü This is my və onun adı ilə deyirsən.', 'This is my mother. — ana; This is my friend. — dost.', "Who's this? — This is my friend."));
+const otherMember = (word: string): Variant => other(`This is my ${word}.`, ex(`This is my ${word}.`, 'Ailə üzvünü This is my və ailə sözü ilə deyirsən.', 'This is my mother. — ana; This is my friend. — dost.', "Who's this? — This is my friend."));
 
 export const lesson2a: DesignLesson = {
   id: 'a1_en_b4_d2a', order: 61, unit: 4, number: 2, part: 1, title: 'Ailə (1)', section: 'Ailə və insanlar',

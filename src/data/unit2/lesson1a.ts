@@ -26,7 +26,7 @@ export const lesson1a: DesignLesson = {
     },
     {
       type: 'voice', id: 'u2d1a_c03', number: 3, title: 'Dinlə və təkrarla', why: 'Cümləni dedin; one — “uan”.', hint: 'Əvvəl yavaş dinlə, sonra sözləri bir-bir de.',
-      prompt: 'Kafedəsən, çay sifariş edirsən.\nDinlə, sonra eyni cür de.', audio: 'One tea, please.', repeat: { stress: 'One', note: 'one — “uan”: dodaqlar əvvəl yumrulanır.', reading: 'uan ti, pliz' },
+      prompt: 'Kafedə sifariş verməyə hazırsan.\nDinlə, sonra eyni cür de.', audio: 'One tea, please.', repeat: { stress: 'One', note: 'one — “uan”: dodaqlar əvvəl yumrulanır.', reading: 'uan ti, pliz' },
       rule: exact('One tea, please.', '1 tea please'),
       variants: [other('Bir daha dinlə və yavaş de.', ex('One tea, please.', '“one” yazıldığı kimi yox, “uan” kimi oxunur.', 'One tea, please. — bir çay; Tea, please. — çay.', 'One tea, please.'))],
       review: {
@@ -94,7 +94,7 @@ export const lesson1a: DesignLesson = {
     },
     {
       type: 'choice', id: 'u2d1a_c09', number: 9, title: 'Sözü tamamla', why: '“four” — dörd.', hint: 'Üç söz eyni hərflə başlayır, yalnız biri dörd deməkdir — kartı xatırla.',
-      prompt: 'Qız 4-cü mərtəbəyə gedir.\nHansı söz çatmır?', gap: { voice: 'strangerF', before: 'Excuse me,', after: ', please.' },
+      prompt: 'Qız liftdə mərtəbəni deyir.\nQulaq as: hansı söz çatmır?', gap: { voice: 'strangerF', before: 'Excuse me,', after: ', please.' },
       options: ['five', 'four', 'fine'], answer: 'four',
       variants: [
         pick('five', '“five” — beş.', ex('four', '“five” beşdir, qız isə 4-cü mərtəbəyə gedir.', 'Four, please. — dörd; Five, please. — beş.', 'Excuse me, four, please.')),
@@ -112,12 +112,12 @@ export const lesson1a: DesignLesson = {
     },
     {
       type: 'voice', id: 'u2d1a_c10', number: 10, title: 'Mərtəbəni de', why: 'Rəqəmi dedin və nəzakətlə xahiş etdin.', hint: 'Əvvəl diqqəti çək, sonra rəqəmi de və xahişi nəzakətli et.',
-      prompt: 'Liftdə düymələr yanındakı adamın tərəfindədir. Sən 2-ci mərtəbəyə gedirsən.\nNəzakətlə xahiş et.', reply: 'Two. OK!',
+      prompt: 'Liftdə düymələr yanındakı adamın tərəfindədir. Ofisin 2-ci mərtəbədədir.\nNəzakətlə xahiş et.', reply: 'Two. OK!',
       rule: floor('two', '2', 'Excuse me, two, please.', 'Two, please.'),
       variants: [other('Rəqəm + please.', ex('Excuse me, two, please.', 'Sənə 2-ci mərtəbə lazımdır: rəqəmi de və “please” əlavə et.', 'Two, please. — iki; Three, please. — üç.', 'Excuse me, two, please.'))],
       review: {
         title: 'Mərtəbəni de', why: 'Rəqəmi dedin və nəzakətlə xahiş etdin.', hint: 'Əvvəl diqqəti çək, sonra rəqəmi de və xahişi nəzakətli et.',
-        prompt: 'Kurs binasının liftində 5-ci mərtəbəyə gedirsən, düymələr yanındakı adamın tərəfindədir.\nNəzakətlə xahiş et.', reply: 'Five. OK!',
+        prompt: 'Kurs binasının liftindəsən, düymələr yanındakı adamın tərəfindədir. Sinfin 5-ci mərtəbədədir.\nNəzakətlə xahiş et.', reply: 'Five. OK!',
         rule: floor('five', '5', 'Excuse me, five, please.', 'Five, please.'),
         variants: [other('Rəqəm + please.', ex('Excuse me, five, please.', 'Sənə 5-ci mərtəbə lazımdır: rəqəmi de və “please” əlavə et.', 'Five, please. — beş; Four, please. — dörd.', 'Excuse me, five, please.'))],
       },

@@ -1019,15 +1019,6 @@
    ]
   },
   {
-   "id": "boy_6143101e17",
-   "role": "boy",
-   "text": "It's Ilora's wallet.",
-   "say": "It's Ilora's wallet.",
-   "sources": [
-    "a1_en_b5_d2/b5_d2_p3/review"
-   ]
-  },
-  {
    "id": "boy_47c13d31b6",
    "role": "boy",
    "text": "It's in my bag!",
@@ -1079,6 +1070,15 @@
    "say": "It's red.",
    "sources": [
     "a1_en_b5_d5/u5d5_c09/review"
+   ]
+  },
+  {
+   "id": "boy_2156f00e4c",
+   "role": "boy",
+   "text": "It's Tessa's notebook.",
+   "say": "It's Tessa's notebook.",
+   "sources": [
+    "a1_en_b5_d2/b5_d2_p3"
    ]
   },
   {
@@ -2846,15 +2846,6 @@
    "say": "It's Lamir's laptop.",
    "sources": [
     "a1_en_b5_d2/u5d2_c08/review"
-   ]
-  },
-  {
-   "id": "friend_64c9f3202c",
-   "role": "friend",
-   "text": "It's Lamir's notebook.",
-   "say": "It's Lamir's notebook.",
-   "sources": [
-    "a1_en_b5_d2/b5_d2_p3"
    ]
   },
   {
@@ -4768,12 +4759,30 @@
    ]
   },
   {
+   "id": "girl_820911ff62",
+   "role": "girl",
+   "text": "It's Lamir's laptop.",
+   "say": "It's Lamir's laptop.",
+   "sources": [
+    "a1_en_b5_d2/b5_d2_p3"
+   ]
+  },
+  {
    "id": "girl_753d51bf60",
    "role": "girl",
    "text": "It's Lamir's notebook.",
    "say": "It's Lamir's notebook.",
    "sources": [
     "a1_en_b5_d2/u5d2_c08"
+   ]
+  },
+  {
+   "id": "girl_dd7115c76d",
+   "role": "girl",
+   "text": "It's Lamir's wallet.",
+   "say": "It's Lamir's wallet.",
+   "sources": [
+    "a1_en_b5_d2/b5_d2_p3/review"
    ]
   },
   {
@@ -4841,15 +4850,6 @@
    "sources": [
     "a1_en_b5_d5/u5d5_c05/review",
     "a1_en_b5_d5/u5d5_c09"
-   ]
-  },
-  {
-   "id": "girl_1a1f2abb3c",
-   "role": "girl",
-   "text": "It's Tessa's laptop.",
-   "say": "It's Tessa's laptop.",
-   "sources": [
-    "a1_en_b5_d2/b5_d2_p3"
    ]
   },
   {
@@ -8857,10 +8857,10 @@
    ]
   },
   {
-   "id": "narrator_41e7b284d4",
+   "id": "narrator_b37eaafc63",
    "role": "narrator",
-   "text": "Favorite drink is juice.",
-   "say": "Favorite drink is juice.",
+   "text": "Favorite drink is coffee.",
+   "say": "Favorite drink is coffee.",
    "sources": [
     "a1_en_b6_d7/b6_d7_p1/review"
    ]
@@ -15116,8 +15116,7 @@
    "text": "It's Lamir's notebook.",
    "say": "It's Lamir's notebook.",
    "sources": [
-    "a1_en_b5_d2/u5d2_c08",
-    "a1_en_b5_d2/b5_d2_p3"
+    "a1_en_b5_d2/u5d2_c08"
    ]
   },
   {
@@ -15497,6 +15496,15 @@
    "say": "It's T, U, R, K, E, Y.",
    "sources": [
     "a1_en_b3_d2a/u3d2a_c05"
+   ]
+  },
+  {
+   "id": "narrator_9b026b8e12",
+   "role": "narrator",
+   "text": "It's Tessa's notebook.",
+   "say": "It's Tessa's notebook.",
+   "sources": [
+    "a1_en_b5_d2/b5_d2_p3"
    ]
   },
   {
@@ -16363,10 +16371,10 @@
    ]
   },
   {
-   "id": "narrator_881c4fd1d5",
+   "id": "narrator_d9795c4c2c",
    "role": "narrator",
-   "text": "My favorite drink are juice.",
-   "say": "My favorite drink are juice.",
+   "text": "My favorite drink are coffee.",
+   "say": "My favorite drink are coffee.",
    "sources": [
     "a1_en_b6_d7/b6_d7_p1/review"
    ]
@@ -16380,8 +16388,8 @@
     "a1_en_b6_d7/u6d7_c06/review",
     "a1_en_b6_d7/u6d7_c09",
     "a1_en_b6_d7/u6d7_c09/review",
-    "a1_en_b6_d7/b6_d7_p3",
-    "a1_en_b6_d7/b6_d7_p3/review"
+    "a1_en_b6_d7/b6_d7_p1/review",
+    "a1_en_b6_d7/b6_d7_p3"
    ]
   },
   {
@@ -16391,15 +16399,6 @@
    "say": "My favorite drink is coffee. And you?",
    "sources": [
     "a1_en_b6_d7/u6d7_c10/review"
-   ]
-  },
-  {
-   "id": "narrator_e85d0bb30f",
-   "role": "narrator",
-   "text": "My favorite drink is juice.",
-   "say": "My favorite drink is juice.",
-   "sources": [
-    "a1_en_b6_d7/b6_d7_p1/review"
    ]
   },
   {
@@ -20282,13 +20281,21 @@
    ]
   },
   {
+   "id": "narrator_e047927935",
+   "role": "narrator",
+   "text": "This is my husband. His name is Orxan.",
+   "say": "This is my husband. His name is Orxan.",
+   "sources": [
+    "a1_en_b4_d3_2/u4d3_drag/review"
+   ]
+  },
+  {
    "id": "narrator_a6f7bfa40b",
    "role": "narrator",
    "text": "This is my husband. His name is Rauf.",
    "say": "This is my husband. His name is Rauf.",
    "sources": [
     "a1_en_b4_d3_2/u4d3_c10",
-    "a1_en_b4_d3_2/u4d3_drag/review",
     "a1_en_b4_d3_2/b4_d3_p2",
     "a1_en_b4_d3_2/vocabulary"
    ]
@@ -21566,18 +21573,9 @@
    "sources": [
     "a1_en_b6_d7/u6d7_c07",
     "a1_en_b6_d7/u6d7_c09",
+    "a1_en_b6_d7/b6_d7_p1/review",
     "a1_en_b6_d7/b6_d7_p3/review",
-    "a1_en_b6_d7/b6_d7_p4/review",
-    "a1_en_b6_d8/u6d8_c11/review"
-   ]
-  },
-  {
-   "id": "narrator_f35dfb2fc6",
-   "role": "narrator",
-   "text": "What's your favorite drink? — My favorite drink is juice.",
-   "say": "What's your favorite drink? My favorite drink is juice.",
-   "sources": [
-    "a1_en_b6_d7/b6_d7_p1/review"
+    "a1_en_b6_d7/b6_d7_p4/review"
    ]
   },
   {
@@ -28005,10 +28003,10 @@
    ]
   },
   {
-   "id": "strangerF_9d69c14513",
+   "id": "strangerF_87c5f771e4",
    "role": "strangerF",
-   "text": "This is my sister. Her name is Lala. This is her husband. His name is Rauf.",
-   "say": "This is my sister. Her name is Lala. This is her husband. His name is Rauf.",
+   "text": "This is my sister. Her name is Kamala. This is her husband. His name is Orxan.",
+   "say": "This is my sister. Her name is Kamala. This is her husband. His name is Orxan.",
    "sources": [
     "a1_en_b4_d3_2/u4d3_drag/review"
    ]

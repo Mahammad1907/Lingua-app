@@ -106,12 +106,12 @@ export const lesson6: DesignLesson = {
     },
     {
       type: 'voice', id: 'u2d6_c15', number: 9, title: 'E-poçtu soruş', why: 'E-poçtunu soruşdun.', hint: 'Telefon yox, e-poçt soruşursan — kartdakı sualı xatırla.',
-      prompt: 'Ofisdə yeni iş yoldaşı ilə tanış oldun.\nOnun e-poçtunu soruş.',
+      prompt: 'Ofisdə yeni iş yoldaşı ilə tanış oldun. Sonra ona yazmaq istəyirsən, amma ünvanını bilmirsən.\nOnunla danış.',
       rule: askEmail,
       variants: [other("What's your email?", ex("What's your email?", 'E-poçt “email” sözü ilə soruşulur.', "What's your email? — e-poçt; What's your phone number? — nömrə.", "Hi! What's your email?"))],
       review: {
         title: 'E-poçtu soruş', why: 'E-poçtunu soruşdun.', hint: 'Telefon yox, e-poçt soruşursan — kartdakı sualı xatırla.',
-        prompt: 'Kursda yeni yoldaşla danışırsan.\nOnun e-poçtunu soruş.',
+        prompt: 'Kursda yeni yoldaşla danışırsan. Sonra ona yazmaq istəyirsən, amma ünvanını bilmirsən.\nOnunla danış.',
         rule: askEmail,
         variants: [other("What's your email?", ex("What's your email?", 'E-poçt “email” sözü ilə soruşulur.', "What's your email? — e-poçt; What's your name? — ad.", "What's your email?"))],
       },

@@ -199,7 +199,7 @@ export const lesson6: DesignLesson = {
       ],
       review: {
         title: 'İki mesaj yaz', why: 'Razılaşdın və qələmin yerini dedin.', hint: 'Birinci mesaj bir sözdür: “əlbəttə”. İkincidə yeri de: içində — in.',
-        prompt: 'Sən artıq ofisdən çıxmısan. {F} kafedədir, sənin qələmini istəyir. Qələm masadakı qutunun içindədir.\nİki mesaj yaz:\n1. Razılaş.\n2. Qələmin yerini de.',
+        prompt: 'Sən artıq ofisdən çıxmısan. {F} kafedədir, sənin qələmini istəyir. Qələm kafedə, masadakı qutunun içində qalıb.\nİki mesaj yaz:\n1. Razılaş.\n2. Qələmin yerini de.',
         thread: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Hi! Can I have your pen, please?' }], pills: ['Bu gün · 17:05', '17:06'], replies: ['👍', 'Thanks!'] },
         fields: [
           { id: 'u5d6_c12a', label: 'Birinci mesaj', placeholder: 'Razılaş', rule: said(String.raw`^(?:(?:sure|yes|ok(?:ay)?)[,!.]?\s*){1,2}(?:${NAMES})?\s*[.!]?$`, 'Sure.'), purpose: 'razılaşmaq', empty: 'Birinci mesajı da yaz.' },

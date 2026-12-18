@@ -189,7 +189,7 @@ export const lesson1Design: DesignLesson = {
       },
     },
     {
-      type: 'write', id: 'd1_c09', why: '{B} gedir — ona Bye və ya Goodbye yaraşır.', scenes: ['d1/boy-leaving'], number: 10, title: '{B:dat} kömək et', prompt: '{B} görüşü bitirib getdi.\nOna mesajla sağollaş.',
+      type: 'write', id: 'd1_c09', why: '{B} gedir — ona Bye və ya Goodbye yaraşır.', scenes: ['d1/boy-leaving'], number: 10, title: 'Dostunla sağollaş', prompt: '{B} görüşü bitirib getdi.\nOna mesajla sağollaş.',
       placeholder: 'Uyğun ifadəni yaz', rule: farewell, hint: 'Gedən dostuna nə yazırsan?',
       variants: [
         { match: { goal: 'greet' }, short: 'Bu ifadə salamlaşmaq üçündür. Burada görüş bitir və sağollaşmaq lazımdır.', explain: {
@@ -200,7 +200,7 @@ export const lesson1Design: DesignLesson = {
           rule: 'İfadəni vəziyyətin başlanmasına və ya bitməsinə uyğun seç.', example: '{B} qapıdan çıxarkən “Goodbye!” deyir.' } },
       ],
       review: {
-        scenes: ['d1/boy-party-leaving'], title: '{B:dat} kömək et', prompt: '{B} qonaqlıqdan çıxıb getdi. Ona mesajla sağollaş.', placeholder: 'Uyğun ifadəni yaz', rule: farewell,
+        scenes: ['d1/boy-party-leaving'], title: 'Dostunla sağollaş', prompt: '{B} qonaqlıqdan çıxıb getdi. Ona mesajla sağollaş.', placeholder: 'Uyğun ifadəni yaz', rule: farewell,
         hint: 'Gedən dostuna nə yazırsan?',
         variants: [
           { match: { goal: 'greet' }, short: 'Bu ifadə salamlaşmaq üçündür. Burada görüş bitir və sağollaşmaq lazımdır.', explain: {

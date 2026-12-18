@@ -183,7 +183,7 @@ export const lesson4_2: DesignLesson = {
       review: {
         heard: { who: 'other', name: 'Danışan' },
         speaker: undefined, title: 'Qısa cavab ver', why: "Qısa “xeyr” cavabı verdin: No, it isn't.", hint: 'Masadakı kişi sənin atan deyil — “xeyr” cavabının sonunu xatırla.',
-        prompt: 'O kişi atan deyil, babandır.\nQısa cavab ver.', audio: 'Is this your father?', reply: 'Oh, sorry!',
+        prompt: 'Ailə yeməyində yeni tanış masadakı kişini göstərib soruşur. O kişi atan deyil, babandır.\nQısa cavab ver.', audio: 'Is this your father?', reply: 'Oh, sorry!',
         rule: said(noIt('he', 'grandfather'), "No, it isn't."),
         variants: [...NO_IT_MISTAKES("No, it isn't."), other("No, it isn't.", ex("No, it isn't.", 'O, sənin atan deyil — qısa “xeyr” cavabı.', "Yes, it is. — bəli; No, it isn't. — xeyr.", "Is this your mother? — No, it isn't."))],
       },

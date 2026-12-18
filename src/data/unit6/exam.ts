@@ -150,7 +150,7 @@ export const exam: DesignLesson = {
     },
     {
       type: 'choice', id: 'u6x_c12', number: 12, title: 'Düz cümləni seç', why: 'Yeməyi təriflədin: It’s delicious!',
-      prompt: '{F} nənənin şorbasını dadır və tərifləmək istəyir.\nHansı cümlə düzdür?',
+      prompt: '{F} şorbanı dadır və tərifləmək istəyir.\nHansı cümlə düzdür?',
       options: ["I'm delicious!", "It's delicious!", 'It delicious!'], answer: "It's delicious!",
       variants: [
         pick('It delicious!', '’s lazımdır: It’s delicious!', ex("It's delicious!", 'It’s = It is. “-dır” hissəsini is verir.', "It's delicious! — düzdür; It delicious. — olmur.", "Oh, it's delicious!"), 'be'),

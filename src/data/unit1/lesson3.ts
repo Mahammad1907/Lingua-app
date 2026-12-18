@@ -62,7 +62,7 @@ export const lesson3: DesignLesson = {
       },
     },
     {
-      type: 'choice', id: 'd3_c05', number: 5, title: 'Sözü tamamla', why: '“your” — sənin.', hint: 'Burada “sənin” mənasındakı söz lazımdır.',
+      type: 'choice', id: 'd3_c05', number: 5, title: 'Sözü tamamla', why: '“your” — sənin.', hint: 'Oğlan kimin adını soruşur: öz adını, yoxsa qızın?',
       prompt: 'Oğlan qızın adını soruşur.\nHansı söz çatmır?',
       gap: { voice: 'strangerM', before: "What's", after: 'name?' }, options: ['I', 'your', 'my'], answer: 'your',
       variants: [

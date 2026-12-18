@@ -111,7 +111,7 @@ export const lesson5: DesignLesson = {
     },
     {
       type: 'voice', id: 'u2d5_c10', number: 10, title: 'Soyadı soruş', why: 'Soyadı soruşdun.', hint: 'Ad yox, soyad soruşulur — kartdakı sualı xatırla.',
-      prompt: 'Kurs qeydiyyat masasındasan. Yeni tələbə yalnız adını dedi.\nOndan soyadını soruş.', reply: "It's Mammadov. M-A-double M-A-D-O-V.",
+      prompt: 'Kurs qeydiyyat masasındasan. Yeni tələbənin adını bilirsən, amma soyadı formada boşdur.\nOnunla danış.', reply: "It's Mammadov. M-A-double M-A-D-O-V.",
       rule: askLast,
       variants: [
         insteadOf('askName', 'Adını artıq dedi — soyadını soruş.', ex("What's your last name?", 'Ad məlumdur, soyad lazımdır.', "What's your name? — ad; What's your last name? — soyad.", "Hi! What's your last name?")),
@@ -119,7 +119,7 @@ export const lesson5: DesignLesson = {
       ],
       review: {
         title: 'Soyadı soruş', why: 'Soyadı soruşdun.', hint: 'Ad yox, soyad soruşulur — kartdakı sualı xatırla.',
-        prompt: 'İdman zalında yeni üzv adını dedi. Formaya soyadı da lazımdır.\nOndan soyadını soruş.', reply: "It's Hasanova.",
+        prompt: 'İdman zalında yeni üzv adını dedi. Onun adı formada yazılıb, amma bir xana boşdur.\nOnunla danış.', reply: "It's Hasanova.",
         rule: askLast,
         variants: [other("What's your last name?", ex("What's your last name?", 'Ad məlumdur, soyad lazımdır.', "What's your name? — ad; What's your last name? — soyad.", "What's your last name?"))],
       },

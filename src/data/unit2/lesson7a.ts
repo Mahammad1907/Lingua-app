@@ -183,7 +183,7 @@ export const lesson7aPart2: DesignLesson = {
     },
     {
       type: 'choice', id: 'u2d7a_c11', number: 11, title: 'Sözü tamamla', why: '12 — twelve.', hint: 'On ikinin öz ayrıca sözü var — kartı xatırla.',
-      prompt: 'Qız dolabının nömrəsini deyir: 12.\nHansı söz çatmır?', gap: { voice: 'strangerF', before: "It's", after: '.' },
+      prompt: 'Qız dolabının nömrəsini deyir.\nQulaq as: hansı söz çatmır?', gap: { voice: 'strangerF', before: "It's", after: '.' },
       options: ['twelve', 'twoteen', 'twenty'], answer: 'twelve',
       variants: [
         pick('twoteen', 'Belə söz yoxdur: 12 — twelve.', ex('twelve', '“-teen” 13-dən başlayır; 12-nin öz sözü var.', 'twelve — 12; thirteen — 13.', "It's twelve.")),
@@ -191,7 +191,7 @@ export const lesson7aPart2: DesignLesson = {
       ],
       review: {
         title: 'Sözü tamamla', why: '11 — eleven.', hint: 'On birin öz ayrıca sözü var — kartı xatırla.',
-        prompt: 'Oğlan dolabının nömrəsini deyir: 11.\nHansı söz çatmır?', gap: { voice: 'strangerM', before: "It's", after: '.' },
+        prompt: 'Oğlan dolabının nömrəsini deyir.\nQulaq as: hansı söz çatmır?', gap: { voice: 'strangerM', before: "It's", after: '.' },
         options: ['oneteen', 'eleven', 'seventeen'], answer: 'eleven',
         variants: [
           pick('oneteen', 'Belə söz yoxdur: 11 — eleven.', ex('eleven', '“-teen” 13-dən başlayır; 11-in öz sözü var.', 'eleven — 11; thirteen — 13.', "It's eleven.")),

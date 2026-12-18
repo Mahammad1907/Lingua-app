@@ -167,4 +167,4 @@ Qayda: `G/B/F` sətri kanona zidd ola bilməz. Adsız rol (“Qız”, “Yeni t
 - **Səs:** 4 yeni yüklənən səs (Bölmə 6). `REMOTE_AUDIO_BASE` yeniləndi.
 - **Sahibin qərarı lazımdır (2-6):** Bölmə 2-nin köhnə 9 tapşırığında (6 dərs) vəziyyət cavabı əvvəlcədən deyir, məsələn “2-ci mərtəbəyə gedirsən” → “Two, please”. Ən kiçik həll: vəziyyəti cavabsız yazmaq (“Düymələrə çatmırsan…”). Qayda 21 yeni dərslər üçündür, ona görə bu tapşırıqlara toxunulmayıb.
 - **Yoxlamalar:** check-all 0 səhv; 360×640-da ekran sığması 0 problem.
-- **Növbəti addım:** 5-ci yoxlama. Qayda: iki dövr ardıcıl yeni heç nə tapılmayana qədər.
+- **Növbəti addım:** 5-ci yoxlama başladı; vəziyyət: `mentiq5/DAVAM_ET.md`.

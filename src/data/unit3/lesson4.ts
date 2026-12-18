@@ -56,7 +56,7 @@ export const lesson4: DesignLesson = {
     },
     {
       type: 'choice', id: 'u3d4_c03', number: 3, title: 'Sözü tamamla', why: 'Haradan olduğunu soruşanda ölkədən əvvəl from gəlir.', hint: 'Ölkədən əvvəl hansı söz “-dan” mənasını verir?',
-      prompt: 'Hostelin mətbəxində yeni tanış sənin pasportunu görür və soruşur.\nHansı söz çatmır?', gap: { speaker: 'other', before: 'Are you', after: 'Azerbaijan?' },
+      prompt: 'Hostelin mətbəxində yeni tanış səninlə danışır və soruşur.\nHansı söz çatmır?', gap: { speaker: 'other', before: 'Are you', after: 'Azerbaijan?' },
       options: ['from', 'is', 'do'], answer: 'from',
       variants: [
         pick('is', 'you ilə is işlənmir; burada from lazımdır.', ex('from', 'Ölkədən əvvəl “-dan” mənasını from verir.', 'Are you from Azerbaijan? — haradan; Are you Azerbaijani? — millət.', 'Are you from Azerbaijan?')),

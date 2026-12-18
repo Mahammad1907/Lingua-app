@@ -84,7 +84,7 @@ export const lesson5: DesignLesson = {
     },
     {
       type: 'write', id: 'u4d5_c14', number: 6, title: 'Cümlə qur', why: '“Qardaşım var” — I have a brother.', hint: '“var” üçün bu dərsin ilk söz kartını xatırla, sonra a və ailə sözü.',
-      prompt: '{F} mesajda ailən haqqında soruşur. Qardaşın var.\nSözlərdən cümlə qur.', placeholder: 'Sözlərə toxun',
+      prompt: 'Kurs yoldaşın mesajda ailən haqqında soruşur. Qardaşın var.\nSözlərdən cümlə qur.', placeholder: 'Sözlərə toxun',
       tiles: ['have', 'I', 'brother', 'a', 'am', 'sister', '.'], rule: exact('I have a brother.'),
       variants: [...HAVE_FIRST('I have a brother.'), haveOther('I have a brother.')],
       review: {

@@ -1377,7 +1377,7 @@ export const TASK_WORDS: Record<string, readonly string[]> = {
   "a1_en_b6_d6:u6d6_c11": ["i'm","i'm full","no, thanks","thanks"],
   "a1_en_b6_d6:u6d6_c11@review": ["i'm","i'm full","no, thanks","thanks"],
   "a1_en_b6_d7:b6_d7_p1": ["pizza"],
-  "a1_en_b6_d7:b6_d7_p1@review": ["juice"],
+  "a1_en_b6_d7:b6_d7_p1@review": ["your"],
   "a1_en_b6_d7:b6_d7_p2": ["your"],
   "a1_en_b6_d7:b6_d7_p2@review": ["what's your favorite food","your"],
   "a1_en_b6_d7:b6_d7_p3": ["chocolate","what's your favorite food","your"],
