@@ -40,6 +40,12 @@ function voiceOver(id: string, screen: VoiceTask['screen'], extra: Partial<Voice
 
 const fieldOf = (field: string, short: string, explain: ReturnType<typeof ex>, kind?: 'reply') => ({ field, ...other(short, explain, kind) });
 
+// S1.basla d4_c11: the goal's two parts — a greeting and the question about how she is.
+const greetAsk: NonNullable<VoiceTask['situation']>['parts'] = [
+  { pattern: String.raw`\b(?:hi|hello|hey|good\s+(?:morning|afternoon|evening))\b`, done: 'Salam verdin.', todo: 'Əvvəl salam ver.' },
+  { pattern: String.raw`\bhow\s+are\s+you\b`, done: 'Onun halını soruşdun.', todo: 'Onun da halını soruş.' },
+];
+
 // S3 d4_c12 (owner's S1→S3→S2 task, 17 Dec 2026; mockup v3/S3.html, plan v3/S3_plan.md): a short talk with a new
 // acquaintance from the course (bun, strangerF — no character). Turn 1 is the old card (its rule, examples and
 // explanation, word for word); the parts give “Bir hissə qaldı” inside the turn; asking back (“And you?”) makes her
@@ -225,6 +231,17 @@ export const unit1Screens: Record<string, ScreenOverride> = {
     prompt: 'Ertəsi gün {g} yenə səndən soruşur.\nCavab ver, sonra sualı ona qaytar.', channel: 'face', reply: "I'm OK, thanks!",
     situation: { who: '{G}', parts: feelingBack, samples: ["I'm OK. And you?", "I'm fine, thanks. And you?"] },
   }, { 'Halını de və “And you?” soruş.': 'Öz halını de, sonra onun da halını soruş.' }),
+  // S1.basla “Sən başla” (Faza 1, FAZA1_PILOT_PLANI §1, §3): the learner opens the talk — no line of İlora's before
+  // the answer; her face is there (the close face, no table: d4_c10 sits at the course table, d4_c08 at a two-person
+  // table — monotony rule). Rule, hint, reply and explanations are the old card's; the two parts give “Bir hissə qaldı!”
+  // (greeting / asking how she is). Her reply is the old card's line in her own voice (in the app already, no new audio).
+  d4_c11: voiceOver('d4_c11', 'S1.basla', {
+    prompt: 'Səhər kursun qapısında {G:acc} görürsən.\nSöhbəti sən başlat: salam ver və onun halını soruş.', channel: 'face',
+    situation: { who: '{G}', parts: greetAsk, samples: ['Hi! How are you?', 'Hello! How are you?'] },
+  }, {
+    prompt: 'Ertəsi səhər {g:acc} yenə görürsən.\nSöhbəti sən başlat: salam ver və onun halını soruş.', channel: 'face',
+    situation: { who: '{G}', parts: greetAsk, samples: ['Hello! How are you?', 'Hi! How are you?'] },
+  }),
   // S3 “Mini dialoq” — Tanışlıq və hal (mockup v3/S3.html, frames S3_01–S3_14).
   d4_c12: voiceOver('d4_c12', 'S3.budaq',
     talkOver('d4_c12', 'Kafedə yeni ofisiantla indicə adlarınızı dediniz.\nHər dediyinə cavab ver.', { name: 'Ofisiant', mood: 'Əhvalın: 😊', reason: 'Sən dərsə tələsirsən ⏰' }, false),

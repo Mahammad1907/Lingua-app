@@ -22,7 +22,7 @@ import { Alert, BackHandler, Keyboard, KeyboardAvoidingView, Platform, Pressable
 import { Text } from '../AppText';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { ChoiceTask, DesignLesson as Lesson, DesignTask, GivePerson, IntroCard, StrangerVoice, TwoTask, Who } from '../../data/designLessonTypes';
-import { SCENE_GROW, SCENE_SCREENS } from '../../data/designLessonTypes';
+import { SCENE_GROW, SCENE_SCREENS, isS1 } from '../../data/designLessonTypes';
 import { useUserStore } from '../../store/userStore';
 import { carryKey, useCarryStore } from '../../store/carryStore';
 import { mixedKey, pickMixed } from '../../utils/mixedPractice';
@@ -1444,9 +1444,16 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     const voiceBubble = task.type === 'voice' && audio && !repeat && !dlg;
     // Talking face pilot (16 Dec 2026, src/config/talkingPilot.ts): the speaker's face, mouth moving with the recording.
     // V2 S1 “Danış”: every S1 task with İlora, Lamir or Tessa talks with the face (S1_HAZIRLIQ §0).
-    const s1 = task.type === 'voice' && task.screen === 'S1.cavab';
+    const s1 = task.type === 'voice' && isS1(task.screen);
+    // S1.basla (Faza 1): the learner speaks first — no partner line before the answer, yet the partner's face is there
+    // (it only answers, `reply`, in its own voice: the mouth follows that recording).
+    const basla = task.type === 'voice' && task.screen === 'S1.basla';
     const s1Channel = s1 && task.type === 'voice' ? task.channel ?? 'face' : undefined;
-    const talker = voiceBubble && (TALKING_PILOT.has(task.id) || s1) && (task.speaker === 'G' || task.speaker === 'B' || task.speaker === 'F') ? task.speaker : undefined;
+    const talker = (voiceBubble || basla) && (TALKING_PILOT.has(task.id) || s1) && (task.speaker === 'G' || task.speaker === 'B' || task.speaker === 'F') ? task.speaker : undefined;
+    // The line the partner's mouth follows: the reaction once it is said (its own recording), else the first line.
+    const faceLine = reaction || audio || (task.type === 'voice' ? task.reply : undefined) || '';
+    // The smile waits while the partner says the reaction, so the mouth moves with it (never a smile over speech).
+    const faceSmile = single?.status === 'correct' && !(playing && Boolean(reaction));
     // Face to face at a table in a place (SPEAK_PLACE), for the two with a table pose or a pictured stranger
     // (SPEAK_STRANGER, no character of her own); otherwise the close face.
     // The card's version on screen (utils/screens/cardVersion: skill check, swapped, end-of-lesson retry).
@@ -1465,7 +1472,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     const bubbleWho: Who = voiceBubble ? partner ?? 'other' : quoteWho;
     // Who speaks, by name: the character, or the situation's person (“Kafe işçisi”) for someone without a character.
     const s1Name = bubbleWho === 'other' ? (task.type === 'voice' && task.situation?.who) || 'Danışan' : `{${bubbleWho}}`;
-    const mascotTalks = Boolean(partner) && !audio && !quote;
+    // V2 screens draw the task text themselves (S1.basla has a partner and no line before the answer: never the old bubble).
+    const mascotTalks = Boolean(partner) && !audio && !quote && !task.screen;
     // A WRITTEN quote (“mesajda yazır: …”) is a message, not speech (27 Nov 2026, rule 6): it is shown as a chat
     // with the sender's name and avatar — no ▶ and no sound wave.
     const written = quoteAt >= 0 && /(mesaj|yazır|yazıb|yazdı)/i.test(lines[quoteAt]);
@@ -1478,7 +1486,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     const helpButton = !lesson.exam && !lesson.skillCheck && !sending && !repeat && !result && !liveWrong && !practice.stage && !(task.type === 'voice' && task.situation && voiceRetry) && task.type !== 'match' && !(task.type === 'drag' && task.scene) && (steps.length > 0 || listeningTask) ? <Capsule tone="soft" small align="flex-end" icon="bulb" label="Kömək" onPress={() => setHelpOpen(true)} /> : null;
     // S1: Kömək sits on the mic's right (v3/S1_plan “Yaz · Mikrofon · Kömək”); the row's right side shows the partner's
     // words on request instead (“Mətni göstər”, free: a speaking card is no listening evidence, the answer is still graded).
-    const textBtn = s1 && !partnerShown && !result && !held.length ? <Capsule tone="soft" small align="flex-end" icon="doc" label="Mətni göstər" onPress={() => setTextShown(true)} /> : null;
+    const textBtn = s1 && !basla && !partnerShown && !result && !held.length ? <Capsule tone="soft" small align="flex-end" icon="doc" label="Mətni göstər" onPress={() => setTextShown(true)} /> : null;
     const utilRight = s1 ? textBtn : helpButton;
     const helpUnderAudio = Boolean(audio && !dlg && !voiceBubble && !repeat && !w1); // W1: Kömək is in the chat header
     // Speaking screens (25 Nov 2026): a utility row under the audio card — sample pill (Dərs 1–2) left, Kömək right.
@@ -1559,8 +1567,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
           onSend={s2.send} sendDisabled={!s2.aux.text.trim()} />
         <Text style={[ds.small, { textAlign: 'center' }]}>{s2.aux.msg || 'Yazılı sual danışıq kimi sayılmır.'}</Text>
       </View> : null}
-      {place && sitter ? <TableFace who={sitter} text={audio!} playing={playing} smile={single?.status === 'correct'} place={place} keyboard={keyboardOpen} />
-        : talker && !keyboardOpen && s1Channel !== 'phone' ? <TalkingFace who={talker} text={audio!} playing={playing} smile={single?.status === 'correct'} video={s1Channel === 'video'} /> : null}
+      {place && sitter ? <TableFace who={sitter} text={s1 ? faceLine : audio!} playing={playing} smile={s1 ? faceSmile : single?.status === 'correct'} place={place} keyboard={keyboardOpen} />
+        : talker && !keyboardOpen && s1Channel !== 'phone' ? <TalkingFace who={talker} text={s1 ? faceLine : audio!} playing={playing} smile={s1 ? faceSmile : single?.status === 'correct'} video={s1Channel === 'video'} /> : null}
       {/* S1 phone call (owner's S1 task, 17 Dec 2026): no face — the shared call card; its words only after the check. */}
       {voiceBubble && s1Channel === 'phone' ? <CallPanel playing={playing} heard onPlay={() => speak(audio!, 0.85)} rate={rate}
         onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio!, 0.85); }}
@@ -1793,7 +1801,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     // V2 S1 (owner's S1 task, 17 Dec 2026; Expo Go, T1): the take could not be checked — never a fake grade. “Özünü dinlə”:
     // ▶ Sən (the learner's own take), ▶ Nümunə (the example, narrator); then talk once more or check it in writing (after
     // listening that is Köməklə); “Davam et” leaves it unverified.
-    if (result?.kind === 'unverified' && result.recording && task.type === 'voice' && task.screen === 'S1.cavab') {
+    if (result?.kind === 'unverified' && result.recording && task.type === 'voice' && isS1(task.screen)) {
       const sample = task.situation?.samples[0] ?? task.rule.answers[0];
       return <ResultPanel tone="neutral" title="Yoxlanmadı" short={result.message} collapsed={collapsed} onCollapse={() => setCollapsed(true)} onExpand={() => setCollapsed(false)} onReport={() => setReportOpen(true)}
         actions={<>
@@ -1857,7 +1865,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         : parts ? parts.map(p => p.mine ?? '').filter(english)
         // S1 “Danış” (18 Dec 2026, 360×640: the mint card under the same sentence in the learner's bubble left the scene a
         // 100 pt strip): as on W1, no mint card — the learner's bubble carries its own ▶ (SituationTalk onSayMine).
-        : task.type === 'voice' && task.screen === 'S1.cavab' && task.situation ? []
+        : task.type === 'voice' && isS1(task.screen) && task.situation ? []
         : task.type === 'voice' ? [(task.situation && situationModel(task, said)) || task.rule.answers[0]].filter(english)
         // Listening: hear the recording again (not the Azerbaijani option you picked).
         : listeningTask && audio ? [audio].filter(english)
@@ -2140,7 +2148,7 @@ function kindOf(task: { type: string; chat?: unknown; scene?: unknown; mode?: st
   // V2 screens (Codex, CODEX_MUZAKIRE_6_EKRAN.md “Ortaq çip”): the chip names the skill; R1 = Oxu.
   if (task.screen?.startsWith('R1.')) return { kind: 'Oxu', icon: 'doc' };
   // S1 and S3 are speaking (Danışıq), S2 acts on what it hears (Situasiya) — owner's S1→S3→S2 task, 17 Dec 2026.
-  if (task.screen === 'S1.cavab' || task.screen === 'S3.budaq') return { kind: 'Danışıq', icon: 'mic' };
+  if (isS1(task.screen as never) || task.screen === 'S3.budaq') return { kind: 'Danışıq', icon: 'mic' };
   if (task.screen === 'S2.hazirla') return { kind: 'Situasiya', icon: 'mic' };
   if (listening && task.callKind) return { kind: 'Zəng', icon: 'phone' };
   if (listening) return { kind: 'Dinləmə', icon: 'play' };

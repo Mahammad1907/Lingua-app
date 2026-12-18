@@ -28,7 +28,7 @@ for (const raw of designLessons) {
   for (const c of [...l.cards, ...(l.pool ?? [])]) {
     const has = Boolean(c.situation || c.review?.situation);
     // V2 S1 “Danış” (owner, 17 Dec 2026) is built on this mechanic: its overrides carry a situation too (check-screens).
-    assert.ok(!has || c.id === 'u6d4_c08' || c.screen === 'S1.cavab', `${c.id}: Situasiya cavabı is a pilot of u6d4_c08 (and V2 S1) only`);
+    assert.ok(!has || c.id === 'u6d4_c08' || /^S1\./.test(c.screen ?? ''), `${c.id}: Situasiya cavabı is a pilot of u6d4_c08 (and V2 S1) only`);
   }
 }
 ok(main.type === 'voice' && review.type === 'voice' && main.situation && review.situation, 'u6d4_c08 main + review are Situasiya tasks');

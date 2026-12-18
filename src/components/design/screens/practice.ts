@@ -32,7 +32,7 @@ export const offersPractice = (task: DesignTask, o: { reviewing: boolean; review
 export const PRACTICE: Record<ScreenMode, boolean> = { 'R1.kime': true, 'R1.cavabsiz': true, 'W1.sesli': true, 'L1.kime': true,
   // S1 uses the Situasiya retry (the first verdict stays, the retry is practice); S3 retries a turn inside the dialogue
   // (src/utils/screens/dialogue.ts); S2's wrong action is practice inside its own flow (src/utils/screens/askAct.ts).
-  'S1.cavab': false, 'S3.budaq': false, 'S2.hazirla': false };
+  'S1.cavab': false, 'S1.basla': false, 'S1.novbe': false, 'S3.budaq': false, 'S2.hazirla': false };
 
 /** The learner's sentence with the checker's spelling fixes (“im fine” → “I'm fine”), to be read aloud as a model. */
 export function fixSpelling(text: string, fixes?: { before: string; after: string }[]): string {
