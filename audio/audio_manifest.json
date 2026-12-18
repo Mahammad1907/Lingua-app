@@ -278,15 +278,6 @@
    ]
   },
   {
-   "id": "boy_4ed45b9f2e",
-   "role": "boy",
-   "text": "Do you like sugar?",
-   "say": "Do you like sugar?",
-   "sources": [
-    "a1_en_b6_d2/u6d2_c07/review"
-   ]
-  },
-  {
    "id": "boy_9734fb77e4",
    "role": "boy",
    "text": "Do you like tea, Ilora?",
@@ -2613,15 +2604,6 @@
    ]
   },
   {
-   "id": "friend_8936387fc0",
-   "role": "friend",
-   "text": "Ilora, do you like coffee?",
-   "say": "Ilora, do you like coffee?",
-   "sources": [
-    "a1_en_b6_d2/u6d2_c07"
-   ]
-  },
-  {
    "id": "friend_04dc23bbc8",
    "role": "friend",
    "text": "Is he your brother?",
@@ -3044,8 +3026,8 @@
    "text": "No, I don't.",
    "say": "No, I don't.",
    "sources": [
-    "a1_en_b6_d3/u6d3_c08",
-    "a1_en_b6_d2/u6d2_c07"
+    "a1_en_b6_d2/u6d2_c07",
+    "a1_en_b6_d3/u6d3_c08"
    ]
   },
   {
@@ -5833,7 +5815,6 @@
    "text": "Yes, I do.",
    "say": "Yes, I do.",
    "sources": [
-    "a1_en_b6_d2/u6d2_c07",
     "a1_en_b6_exam/u6x_c05"
    ]
   },
@@ -7990,15 +7971,6 @@
    "role": "narrator",
    "text": "Do you like sugar?",
    "say": "Do you like sugar?",
-   "sources": [
-    "a1_en_b6_d2/u6d2_c07/review"
-   ]
-  },
-  {
-   "id": "narrator_fa0696eeec",
-   "role": "narrator",
-   "text": "Do you like sugar? — No, I don't.",
-   "say": "Do you like sugar? No, I don't.",
    "sources": [
     "a1_en_b6_d2/u6d2_c07/review"
    ]
@@ -13601,15 +13573,6 @@
    ]
   },
   {
-   "id": "narrator_9c8e67c91d",
-   "role": "narrator",
-   "text": "Ilora, do you like coffee? — Yes, I do.",
-   "say": "Ilora, do you like coffee? Yes, I do.",
-   "sources": [
-    "a1_en_b6_d2/u6d2_c07"
-   ]
-  },
-  {
    "id": "narrator_1f8afa1b75",
    "role": "narrator",
    "text": "Ilora's",
@@ -17078,15 +17041,6 @@
    "say": "No, I don't. Sorry.",
    "sources": [
     "a1_en_b3_d7_2/u3d7_c13/review"
-   ]
-  },
-  {
-   "id": "narrator_7c1bfbc00c",
-   "role": "narrator",
-   "text": "No, I not.",
-   "say": "No, I not.",
-   "sources": [
-    "a1_en_b6_d2/u6d2_c07/review"
    ]
   },
   {
@@ -23395,7 +23349,6 @@
    "text": "Yes, I like.",
    "say": "Yes, I like.",
    "sources": [
-    "a1_en_b6_d2/u6d2_c07",
     "a1_en_b6_d2/b6_d2_p1"
    ]
   },
