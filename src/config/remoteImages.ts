@@ -9,4 +9,4 @@
 // A commit (not a branch) never changes, so a file once downloaded stays right. When pictures are added: commit
 // images-remote/shared/, set `ready: true` in the list, then put that commit here (check-remote-images fails while the
 // commit lacks a file the app lists as ready). Until the first picture is ready this is the audio commit (no image files).
-export const REMOTE_IMAGES_BASE = 'https://raw.githubusercontent.com/mahammad1907/lingua-app/a78cf5fd4f5ad717723acb1ee256c6d1dc6c1e3c/images-remote/shared';
+export const REMOTE_IMAGES_BASE = 'https://raw.githubusercontent.com/mahammad1907/lingua-app/81d2507a5f6931f1e1de4ee842bb6f3c7fe96120/images-remote/shared';
