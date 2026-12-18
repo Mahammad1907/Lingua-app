@@ -63,12 +63,15 @@ def load(name):
 def pink(im):
     """The yellow sticky note in pink: each pixel keeps its lightness relative to the paper's own colour (the median of
     the note), so the shading, the curl and the outline stay the drawing's; alpha is untouched."""
-    import numpy as np
-    a = np.asarray(im).astype(np.float64)
-    lum = a[..., :3] @ np.array([0.299, 0.587, 0.114])
-    l0 = np.median(lum[a[..., 3] > 250])
-    rgb = np.clip(np.rint(lum[..., None] / l0 * np.array(PINK, dtype=np.float64)), 0, 255)
-    return Image.fromarray(np.dstack([rgb, a[..., 3:]]).astype(np.uint8), 'RGBA')
+    # Plain Python (CI has Pillow, not numpy); the same numbers as the numpy version (median, round half to even).
+    px = list(getattr(im, 'get_flattened_data', im.getdata)())
+    lum = [r * 0.299 + g * 0.587 + b * 0.114 for r, g, b, _ in px]
+    paper = sorted(l for l, p in zip(lum, px) if p[3] > 250)
+    n = len(paper)
+    l0 = paper[n // 2] if n % 2 else (paper[n // 2 - 1] + paper[n // 2]) / 2
+    out = Image.new('RGBA', im.size)
+    out.putdata([tuple(min(255, max(0, round(l / l0 * c))) for c in PINK) + (p[3],) for l, p in zip(lum, px)])
+    return out
 
 
 def diff_box(a, b):
