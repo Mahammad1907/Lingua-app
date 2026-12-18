@@ -55,3 +55,4 @@ Budaq: `claude/gifted-thompson-fr83ar`. Sahib bu söhbəti limit səbəbindən b
 - **Qulaqla yoxlanacaq:** `unit6`-da 5 səs -17.3…-17.7 LUFS (relevel ≥1 LU qaldıra bilmir), Bölmə 2 `strangerM_4292ea153f` “Hi!” -17.1.
 - **Hələ sahibin qərarını gözləyən:** 4-6 (qardaşın həyat yoldaşı), “De: …” tapşırıqları (qayda 21), Bölmə 2 2-9.
 - **DE/RU mətn sığması (§6):** tətbiqdə DE/RU dili hələ yoxdur; ölçü süni uzun mətnlə (`../de-ru/pseudo.cjs`) 1447 ekranda, veb + 360×640. Ümumi komponent düzəlişləri (`parts.tsx`, ChatTimeline, TaskScreens, NewTaskScreens, PhotoCard, StonesReview), ekrandan çıxan element DE 216→0, RU 175→0. Hesabat və rəy: `../de-ru/`. Cihazda yoxlanmayıb (`adjustsFontSizeToFit` vebdə işləmir).
+- **GitHub “Ekran sığması” (18 Dek, `3b099f08`):** 5 ölçüdən 4-ü yaşıl; 360×640-da 1 kart: u3d8_c13 (2-ci variant) 7 pt sürüşür. Bu, tələffüz işinin commit-i `ac15e6cd` ilə gəlib (həmin commit-in öz yoxlamasında da var) — tələffüz işini aparan həll etməlidir.
