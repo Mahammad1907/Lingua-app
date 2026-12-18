@@ -18,7 +18,7 @@ Ayrıca standart sənədləri (burada təkrarlanmır, linklə keçərlidir):
 
 - **BilTalk**: Azərbaycan dilində danışanlara ingilis dili öyrədən mobil tətbiq. A1, “CEFR A1 təsvirlərinə əsaslanır” — “CEFR sertifikatlı” deyilmir. Auditoriya **böyüklərdir** (kurs, iş, kafe, küçə — “sinifdə uşaq” yox).
 - Kurs planı: A1 10 bölmə, A2 14, B1 18, B2 20. Hazırdır: **Bölmə 1–4** (`src/data/lesson1Design.ts`, `src/data/unit1..unit4/`); Bölmə 5 yazıldı (`src/data/unit5/`, 10 Dek: Dərs 1–8 + imtahan; səsləri `audio-remote/en/unit5/`-dədir, dərs açılanda yüklənir, §3.7). Bölmə 6 “Yemək və içki” yazıldı (`src/data/unit6/`, 11 Dek: Dərs 1–8 + imtahan; səsləri 12 Dek yaradılıb, `audio-remote/en/unit6/`, dərs açılanda yüklənir; xəritə `docs/BOLME_6_XERITESI.md`).
-- Repo `Mahammad1907/Lingua-app`, iş branch-i **`claude/lesson1-new-screens`** (bütün iş yalnız bura gedir).
+- Repo `Mahammad1907/Lingua-app`, iş branch-i **`claude/gifted-thompson-fr83ar`** (sahib, 18 Dek 2026; əvvəl `claude/lesson1-new-screens`) (bütün iş yalnız bura gedir).
 - Stack: Expo, React Native, expo-router, zustand (AsyncStorage), expo-speech, expo-image, react-native-svg, reanimated, Nunito şrifti.
 - İstifadəçi tək işləyir (müəllim, ana dilli yoxlayıcı, test edən adam yoxdur). Windows 10 PowerShell, iPhone (Expo Go), evdə Android telefon.
 - **SDK:** istifadəçinin kompüterində yerli `sdk-58` branch-i var (iPhone Expo Go yalnız SDK 58 açır). O, işi belə gətirir: `git fetch origin` → `git merge origin/claude/lesson1-new-screens` → `npx expo start -c` (və ya `npx.cmd expo start -c --go`). Git “Unlink of file … (y/n)” → `n`, Metro-nu dayandır, yenidən.

@@ -1,5 +1,7 @@
 # Yeni söhbət üçün: məntiq yoxlaması harada qaldı (18 Dek 2026)
 
+> **Əvvəl oxu:** `docs/ekran-v2/SAHIB_QERARLARI_18DEK.md` — sahibin 18 Dek qərarları (S2, DE/RU, U5–U6 şəkilləri, budaq, audit dayanma qaydası).
+
 Budaq: `claude/gifted-thompson-fr83ar`. Sahib bu söhbəti limit səbəbindən bağladı. Əvvəl `docs/ekran-v2/MENTIQ_AUDITI_18DEK.md` faylını oxu (1–4-cü yoxlama).
 
 ## Bitən (commit olunub)
