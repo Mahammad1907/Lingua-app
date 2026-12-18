@@ -420,7 +420,9 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const cardKey = `${showResult ? 'result' : reviewing ? `r${reviewStep}` : index}`;
   /** V2 W1.qaralama: the draft is in the field when the card (or its practice try) starts; the learner fixes it there. */
   const draftText = task?.type === 'write' && task.screen === 'W1.qaralama' ? task.draft?.text : undefined;
-  useEffect(() => { if (draftText) setText(draftText); }, [cardKey, practice.stage === 1, draftText]); // eslint-disable-line react-hooks/exhaustive-deps
+  //  Keyed on the card and on “practice started” only (stage 1 and 2 alike): the checked answer is never overwritten.
+  const draftKey = `${cardKey}|${practice.stage > 0 ? 'practice' : 'first'}`;
+  useEffect(() => { if (draftText) setText(draftText); }, [draftKey, draftText]);
   // Fərdi plan timer, keyed on the card (not the task id): the same task coming back right after itself (the retry)
   // is a new showing; a re-render of one card (the retry builds a new object each time) is not.
   const timerKey = task ? `${cardKey}:${task.id}` : '';
@@ -1983,7 +1985,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     {listeningTask ? <SheetOption icon="doc" label="Mətnlə davam et" note="Dinləmə yoxlanmamış qalacaq."
       onPress={() => { setHelpOpen(false); stopAudio(); setTextShown(true); setTextVisible(true); (attempt && useUserStore.getState().useHelp(attempt)); }} />
       // W1: the text is no writing help — the answer is graded as usual, nothing is counted as Kömək.
-      : w1 && !textShown ? <SheetOption icon="doc" label="Mətnlə davam et" note="Cavabın yazı kimi yoxlanacaq." onPress={showVoiceText} /> : null}
+      : w1 && audio && !textShown ? <SheetOption icon="doc" label="Mətnlə davam et" note="Cavabın yazı kimi yoxlanacaq." onPress={showVoiceText} /> : null}
     {(audio || give) && !textShown ? <Text style={ds.small}>▶ Səsi yenidən dinləmək pulsuzdur.</Text> : null}
     {sampleShown && helpSamples.length ? <MainButton label={typing || w1 ? 'Yazmağa qayıt' : 'Danışmağa qayıt'} onPress={() => setHelpOpen(false)} /> : null}
   </Sheet> : null;
