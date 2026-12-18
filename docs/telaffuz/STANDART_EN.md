@@ -71,6 +71,7 @@ Qeyd: zəif sait indi bəzi yerlərdə "ı" ilə yazılır (şuqır, bıne-nız,
   - **Zəif formalar:** to → tə, your → yər, and → ənd, a → ə, can → kən, have → həv, of → əv. Tək sözün kartında tam forma yazılır.
   - **Vurğu:** yalnız cümlənin əsas vurğusu böyük hərflə yazılır. Uzun cümlədə ən çoxu 2 vurğu ola bilər. Vurğulu söz hecalara bölünür (am-BRE-lə), qalan sözlər bütöv və kiçik yazılır: `nays tə MİİT yuu`. Təbii birləşmə MİİÇU alternativ kimi verilə bilər.
   - **Qısalma:** favorite cümlədə tez-tez FEYV-rit kimi deyilir. Bu, bazada "alternativ" kimi qeyd olunur.
+  - **Vurğusuz söz cümlədə qısa forma ala bilər**, lüğətdə varsa: little vurğusuz olanda “lidl” (Oxford NAmE /ˈlɪt̮l/, heca yaradan l). Tək sözün kartında tam forma (Lİ-dəl) qalır.
   - **Birləşmə** ‿ ilə göstərilir, yalnız A1 üçün vacib olan yerlərdə: `its ən‿am-BRE-lə`.
 - **"Dinlə və təkrarla"** kartında vurğulu ingilis sözü narıncı rəngdədir, altından da xətt çəkilir. Belə olanda vurğu təkcə rənglə göstərilmir.
 - **Amerika "flap t"** (sahib, 18 Dek 2026): iki sait arasında, vurğulu hecadan sonra gələn t (water, thirty) US-də qısa "d" kimi səslənir. Oxunuşda d yazılır (**W**O-dər, **TH**ƏR-di), t alternativdir (`alts`).

@@ -36,7 +36,9 @@ const MANUAL_PHRASE={"it's {ne b}'s":'its lamirz',"it's an umbrella":'its ən‿
  "i'm fine thanks and you":'aym FAYN, **th**ənks, ənd YUU',"i speak azerbaijani and a little english":'ay spiik ə-zər-bay-CA-ni ənd ə lidəl İN-qliş',
  "i'm from istanbul but i live in baku":'aym frəm is-tan-BUUL, bat ay liv in ba-KUU',"tea or coffee":'Tİİ ər KO-fi',"how do you spell it":'hau də yə SPEL it',
  "the usa":'**dh**ə yuu-es-EY',"i'm from the usa":'aym frəm **dh**ə yuu-es-EY',"mr guliyev":'mistər quliyev',"ms hasanova":'miz hasanova',
- "three please":'**TH**Rİİ, pliiz',"no thanks":'nou, **TH**ƏNKS',"thirteen – nineteen":'**th**ər-TİİN – nayn-TİİN'};
+ "three please":'**TH**Rİİ, pliiz',"no thanks":'nou, **TH**ƏNKS',"thirteen – nineteen":'**th**ər-TİİN – nayn-TİİN',
+ // one nuclear stress only: with two (ə-zər-bay-CA-ni … İN-qliş) the line wrapped and the card scrolled at 360×640 (fit CI, 18 Dec 2026); unstressed little = lidl (Oxford NAmE /ˈlɪt̮l/, syllabic l)
+ "i speak azerbaijani and a little english":'ay spiik əzərbaycani ənd ə lidl İN-qliş'};
 // Names whose stress waits for the owner (Lamir, Quliyev, Həsənova): shown without a stress mark, status manual.
 const OWNER_WAIT=new Set(["it's {ne b}'s","mr guliyev","ms hasanova"]);
 const STRESS_OVR={"i speak azerbaijani and a little english":'English',"i'm from istanbul but i live in baku":'Baku'};
