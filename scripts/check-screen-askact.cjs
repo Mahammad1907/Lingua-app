@@ -526,10 +526,34 @@ function layoutTests() {
   const L = require('../src/utils/screens/askStage.ts');
   const RATIO = 467 / 700; // tableArt TABLE_RATIO (the table poses' canvas)
   let n = 0;
+  // The owner's table edge dips towards the sides (TABLE_FRONT.dip, review 18 Dec 2026): the hands must rest on the wood,
+  // never hang over it. TableScene's tableShape / tableUnder, mirrored here (TableScene.tsx imports React Native).
+  const rd = f => fs.readFileSync(require('node:path').join(__dirname, '..', f), 'utf8');
+  const tf = rd('src/data/screens/tableArt.ts').match(/TABLE_FRONT = \{[^}]*w: ([\d.]+), h: ([\d.]+), edge: ([\d.]+), dip: \[([^\]]+)\]/);
+  assert.ok(tf, 'tableArt.ts: TABLE_FRONT (w, h, edge, dip) oxunmadı');
+  const T = { w: +tf[1], h: +tf[2], edge: +tf[3], dip: tf[4].split(',').map(Number) };
+  const hx = rd('src/components/design/screens/TableScene.tsx').match(/HANDS_X[^=]*= \[([\d.]+), ([\d.]+)\]/);
+  assert.ok(hx, 'TableScene.tsx: HANDS_X oxunmadı');
+  const HX = [+hx[1], +hx[2]];
+  const shape = (w, top) => {
+    const k = T.dip.length - 1, scale = Math.max(w / T.w, (top + 2) / Math.max(1, T.h - T.edge));
+    return { top, dip: x => { const f = Math.min(k, Math.max(0, (x / Math.max(1, w)) * k)), i = Math.min(k - 1, Math.floor(f)); return (T.dip[i] + (T.dip[i + 1] - T.dip[i]) * (f - i)) * scale; } };
+  };
+  const under = (w, top, x0, x1) => { const f = shape(w, top); return shape(w, top + Math.max(f.dip(x0), f.dip(x1))); };
+  // The edge's height above the scene's bottom at both hands' outer ends, against the fingertips (band − 1 above it).
+  const hangs = (tb, g) => [0, 1].some(i => { const x = g.fig.left + HX[i] * g.fig.w; return tb.top - tb.dip(x) < g.band - 1.5; });
+  assert.ok(/<TableFront w=\{w\} table=\{tableUnder\(w, L\.band, L\.fig\.left \+ HANDS_X\[0\] \* L\.fig\.w, L\.fig\.left \+ HANDS_X\[1\] \* L\.fig\.w\)\}/.test(rd('src/components/design/screens/S2Act.tsx')),
+    'S2Act: masa əllərin altından keçməlidir (tableUnder + HANDS_X), yoxsa əl masanın üstündə havada qalır');
+  let flatHangs = 0;
   // Scene widths: the card on 360…430 pt phones; heights: the keyboard's 112 pt up to SCENE_FACE_H (250) × SCENE_GROW (2.6).
   for (let w = 300; w <= 400; w += 4) for (let h = 112; h <= 650; h += 3) for (const pose of [true, false]) {
     const g = L.askStage(w, h, RATIO, pose); n++;
     const at = `askStage(${w}, ${h}, ${pose ? 'poza' : 'portret'})`;
+    if (pose) {
+      const x0 = g.fig.left + HX[0] * g.fig.w, x1 = g.fig.left + HX[1] * g.fig.w;
+      assert.ok(!hangs(under(w, g.band, x0, x1), g), `${at}: əl masanın kənarından yuxarıda havada qalır`);
+      if (hangs(shape(w, g.band), g)) flatHangs++; // the old flat placement (the broken copy below)
+    }
     const grow = (g.fig.w * (L.ZOOM - 1)) / 2;
     assert.ok(g.bubble.left + g.bubble.width + L.TAIL <= g.fig.left - grow, `${at}: səs balonu personajın sütununa girir (üz/saç/əl örtülər)`);
     assert.ok(g.fig.left - grow >= 0 && g.fig.left + g.fig.w + grow <= w, `${at}: personaj (zoom ilə) səhnədən çıxır`);
@@ -545,6 +569,8 @@ function layoutTests() {
   // A broken layout (the bubble at the old right-top place over the partner) must fail the bubble rule.
   const old = { ...L.askStage(350, 300, RATIO, true) }; old.bubble = { left: 350 - 8 - 168, top: 8, width: 168 };
   assert.ok(!(old.bubble.left + old.bubble.width + L.TAIL <= old.fig.left), 'the broken layout must fail the bubble rule');
+  // The broken copy of the table: the old flat placement (tableShape at the band) must fail the hands rule somewhere.
+  assert.ok(flatHangs > 0, 'the broken table placement (no tableUnder) must fail the hands rule');
 
   const src = f => fs.readFileSync(require('node:path').join(__dirname, '..', f), 'utf8');
   const sa = src('src/components/design/screens/S2Act.tsx'), act = src('src/utils/screens/askAct.ts');

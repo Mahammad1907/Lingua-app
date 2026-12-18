@@ -566,6 +566,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       // it, once per panel — a scene screen up to its SCENE_GROW, any other picture up to its full size. S2 keeps its own sizes
       // (its scene must not jump between the steps). If it then does not fit, the line above shrinks it as always.
       const mode = task && 'screen' in task ? task.screen : undefined;
+      // The panel went (retry): the next panel may grow the pictures again (the same once-per-panel rule each time).
+      if (!panelOpen.current && f.resGrown) { setF({ resGrown: false }); return; }
       if (panelOpen.current && !f.resGrown && mode !== 'S2.hazirla') {
         const full = pics.current.card === cardKey ? Object.values(pics.current.h).reduce((a, b) => a + b, 0) : 0;
         const cap = sceneScreen ? (mode && SCENE_GROW[mode]) ?? ART_GROW_MAX : 1;

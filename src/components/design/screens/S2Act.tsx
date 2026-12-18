@@ -48,7 +48,7 @@ import { ArtReport, useArtFit } from '../fit';
 import { Capsule, MainButton, SpeedPill } from '../parts';
 import { SoundButton } from '../TaskScreens';
 import { FaceLayers, KEYBOARD_FACE_H, SCENE_FACE_H, useFace } from '../TalkingFace';
-import { TableFront, tableShape } from './TableScene';
+import { HANDS_X, TableFront, tableUnder } from './TableScene';
 import { PRACTICE_NOTE } from './practice';
 import Icon from '../Icons';
 import { d, font, scene, talk as tk } from '../theme';
@@ -407,7 +407,9 @@ export function S2Stage({ t, playing, rate, onRate, keyboard }: { t: S2Controlle
     {w > 0 ? <Animated.View style={[StyleSheet.absoluteFill, { transformOrigin: [L.fig.left + L.fig.w / 2, L.fig.top + L.fig.originY, 0] }, zoomStyle]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <PartnerFigure who={task.replyBy} pose={pose} box={L.fig} text={lineText} playing={playing && speaking} smile={smile} />
     </Animated.View> : null}
-    {w > 0 ? <TableFront w={w} table={tableShape(w, L.band)} /> : null}
+    {/* The owner's table edge dips towards the sides (TABLE_FRONT.dip): the edge passes through the lower hand's fingertips,
+        never under them (review 18 Dec: the right hand hung over the wood) — as S1 and S3. */}
+    {w > 0 ? <TableFront w={w} table={tableUnder(w, L.band, L.fig.left + HANDS_X[0] * L.fig.w, L.fig.left + HANDS_X[1] * L.fig.w)} /> : null}
     {w > 0 ? <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={StyleSheet.absoluteFill}>
       {hasCup ? <Animated.View style={[{ position: 'absolute', left: cupL, top: cupT, width: cw, height: ch }, cupStyle]}>
         <Contact w={cw} />
