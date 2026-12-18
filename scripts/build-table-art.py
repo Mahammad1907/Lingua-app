@@ -20,7 +20,7 @@ stands 372 pt tall on S3), places 1024 wide.
   python3 scripts/build-table-art.py --check  fail when tableArt.ts or a picture is not what this script makes
 """
 import io, os, re, sys
-from PIL import Image, ImageChops, ImageStat
+from PIL import Image, ImageChops, ImageFilter, ImageStat
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'docs/ekran-v2/vizual/chatgpt/sehne')
@@ -47,6 +47,33 @@ PIN_W = 72                       # the pin is drawn 18 pt wide (R1Boards PIN_W):
 PINK = (249, 201, 212)           # the pink note's paper (#F9C9D4, the colour R1 drew before)
 PIN_TOKEN = 'purple'             # the pin's head (owner, 18 Dec 2026: dark purple): theme.ts `d.purple`, read from the file
 FACE_CROP, FACE_SIZE = 1024, 800 # build-talking-faces.py: the top square, at 800 px (İlora, Lamir)
+
+# Faza 0 props (owner's PNGs, 18 Dec 2026, docs/ekran-v2/vizual/chatgpt/yeni; SEKIL_SORGUSU_FAZA0 N1, N3–N8) → the shared,
+# language-free library assets/art (MUVEQQETI_VIZUALLAR_18DEK §7). Each at its source size or 3 px/pt of the largest size it
+# is drawn at, whichever is smaller (AGENTS 16: nothing bigger than the screen needs).
+NEW = os.path.join(VIZ, 'chatgpt/yeni')
+ART_OUT = 'assets/art'
+# N1 the table's near part: the middle half of the 1536 drawing (x 384–1152) spans the scene's width — its edge drops 24 px
+# from the middle to the sides (≈12 pt on a 390 pt phone; the whole drawing would drop 115 px, a round table seen up close).
+# 768 px over a 328–398 pt scene = 1.9–2.3 px/pt (the drawing's own pixels; nothing is enlarged).
+TABLE_X = (384, 1152)
+TABLE_SAMPLES = 32               # the edge measured at 33 points across (every 24 px)
+# N3 the learner's plate, drawn 128 pt wide (L1Boards tray): 384 px = 3 px/pt; the drawing's box (alpha) only.
+PLATE_W = 384
+# N4 the cork board: the whole 1024 width (a board is ≤ 398 pt wide: 2.6 px/pt), its top rows only — the board is at most
+# 206 pt tall (R1 SCENE_H 350 − strip 132 − 12) on a scene ≥ 312 pt wide: 0.66 of its width → 1024 × 676 rows.
+CORK_ROWS = 676
+# N7 the desk under the phone: the whole 1024 square (the desk is ≤ 398 pt wide; most of it lies under the phone).
+# N5 the doorway behind a guest who arrives or leaves: a guest card is ≤ 124 × 92 pt (R1 strip) → 372 × 276 px (3 px/pt),
+# cut from the 768 square at that ratio (rows 30–600: the door's top frame and lamp, the floor under the guest).
+DOOR_SIZE, DOOR_ROWS = (372, 276), (30, 600)
+# N6 the blank name badge on a guest's chest, drawn 24 pt wide: 72 px.
+BADGE_W = 72
+# N8 the phone's body round the chat (≤ 320 pt wide): the drawing’s box (949 px = 3.0 px/pt), in three parts so the chat
+# can be any height — the top and the bottom with their round corners, and between them PHONE_MID rows of the straight
+# sides (measured: x 38–93 and 932–986 on every row 240–1830), stretched. Measured once more here (the check below).
+PHONE_BOX = (37, 39, 986, 2017)
+PHONE_TOP, PHONE_BOT, PHONE_MID = 240, 1830, (1000, 1008)
 FACE_MAX_ERR = 4.0               # mean |difference| (0–255) between the talking face's base and this picture's top square
                                  # (measured 17 Dec: aligned ilora 2.3, lamir 3.3; lamir 3 px off 5.6 — must fail)
 
@@ -95,12 +122,131 @@ def recolor_pin(im):
     return out
 
 
+def edge_rows(im, xs):
+    """Where the table's top edge is at each column: the first row whose alpha reaches 128, to a tenth of a pixel (the
+    row before it read linearly)."""
+    a = im.getchannel('A').load(); out = []
+    for x in xs:
+        x = min(x, im.size[0] - 1)
+        y = next(y for y in range(im.size[1]) if a[x, y] >= 128)
+        prev = a[x, y - 1] if y else 0
+        out.append(y - (a[x, y] - 128) / max(1, a[x, y] - prev))
+    return out
+
+
+def props(files):
+    """The Faza 0 props (N1, N3–N8): pictures, and the numbers the screens place them by."""
+    out = {}
+    t = Image.open(os.path.join(NEW, 'table_front_wood.png')).convert('RGBA')
+    if t.size != (1536, 384): sys.exit(f'build-table-art: table_front_wood is {t.size}')
+    x0, x1 = TABLE_X
+    edge = edge_rows(t, [x0 + round(k * (x1 - x0) / TABLE_SAMPLES) for k in range(TABLE_SAMPLES + 1)])
+    top = int(min(edge)) - 4                         # 4 rows of transparency over the highest point of the edge
+    crop = t.crop((x0, top, x1, t.size[1]))
+    files[f'{ART_OUT}/props/table_front_wood.webp'] = webp(crop, 80)
+    lo = min(edge)
+    out['table'] = dict(w=crop.size[0], h=crop.size[1], edge=round(lo - top, 1), dip=[round(e - lo, 1) for e in edge])
+
+    pl = Image.open(os.path.join(NEW, 'tray_plate.png')).convert('RGBA')
+    pl = pl.crop(pl.getchannel('A').getbbox())
+    ph = round(pl.size[1] * PLATE_W / pl.size[0])
+    files[f'{ART_OUT}/props/tray_plate.webp'] = webp(pl.resize((PLATE_W, ph), Image.LANCZOS), 85)
+    out['plate'] = dict(w=PLATE_W, h=ph)
+
+    cork = Image.open(os.path.join(NEW, 'corkboard.png')).convert('RGB')
+    files[f'{ART_OUT}/places/corkboard.webp'] = webp(cork.crop((0, 0, cork.size[0], CORK_ROWS)), 80)
+    desk = Image.open(os.path.join(NEW, 'desk_top_wood.png')).convert('RGB')
+    files[f'{ART_OUT}/places/desk_top_wood.webp'] = webp(desk, 80)
+    door = Image.open(os.path.join(NEW, 'doorway_night.png')).convert('RGB')
+    r0, r1 = DOOR_ROWS
+    dw = round((r1 - r0) * DOOR_SIZE[0] / DOOR_SIZE[1])  # the columns at the card's ratio, round the doorway's middle
+    c0 = (door.size[0] - dw) // 2
+    files[f'{ART_OUT}/places/doorway_night.webp'] = webp(door.crop((c0, r0, c0 + dw, r1)).resize(DOOR_SIZE, Image.LANCZOS), 80)
+
+    bd = Image.open(os.path.join(NEW, 'name_tag_blank.png')).convert('RGBA')
+    bd = bd.crop(bd.getchannel('A').getbbox())
+    bh = round(bd.size[1] * BADGE_W / bd.size[0])
+    files[f'{ART_OUT}/props/name_tag_blank.webp'] = webp(bd.resize((BADGE_W, bh), Image.LANCZOS), 85)
+    out['badge'] = dict(w=BADGE_W, h=bh)
+
+    ph_ = Image.open(os.path.join(NEW, 'phone_frame.png')).convert('RGBA')
+    if ph_.getchannel('A').getbbox() != PHONE_BOX: sys.exit(f'build-table-art: phone_frame box is {ph_.getchannel("A").getbbox()}')
+    a = ph_.getchannel('A').load()
+    runs = lambda y: [x for x in range(1, ph_.size[0]) if (a[x, y] >= 128) != (a[x - 1, y] >= 128)]
+    side = runs(PHONE_MID[0])
+    if any(len(runs(y)) != 4 or abs(runs(y)[1] - side[1]) > 1 for y in range(PHONE_TOP, PHONE_BOT, 10)):
+        sys.exit('build-table-art: phone_frame sides are not straight between the caps')
+    bx0, by0, bx1, by1 = PHONE_BOX
+    col = [a[(bx0 + bx1) // 2, y] >= 128 for y in range(ph_.size[1])]
+    first = next(y for y in range(by0, by1) if col[y]); last = next(y for y in range(by1 - 1, by0, -1) if col[y])
+    inner_top = next(y for y in range(first, by1) if not col[y])            # the screen's top: the body's top border ends
+    inner_bot = next(y for y in range(last, by0, -1) if not col[y]) + 1     # and its bottom border begins
+    # The screen's corner: the row where the inner side becomes straight, measured from the inner top.
+    straight = next(y for y in range(inner_top, PHONE_TOP + 1) if runs(y)[1:2] and abs(runs(y)[1] - side[1]) <= 1 and len(runs(y)) == 4)
+    files[f'{ART_OUT}/props/phone_frame_top.webp'] = webp(ph_.crop((bx0, by0, bx1, PHONE_TOP)), 85)
+    files[f'{ART_OUT}/props/phone_frame_mid.webp'] = webp(ph_.crop((bx0, PHONE_MID[0], bx1, PHONE_MID[1])), 85)
+    files[f'{ART_OUT}/props/phone_frame_bot.webp'] = webp(ph_.crop((bx0, PHONE_BOT, bx1, by1)), 85)
+    out['phone'] = dict(w=bx1 - bx0, top=PHONE_TOP - by0, bot=by1 - PHONE_BOT, side=side[1] - bx0,
+                        inTop=inner_top - by0, inBot=by1 - inner_bot, radius=straight - inner_top)
+    return out
+
+
+lum = lambda p: p[0] * .299 + p[1] * .587 + p[2] * .114
+
+
+def eye_layer(a, b, thr=24, same=6):
+    """The closed eyes (owner's blink pictures, 18 Dec 2026) as a layer over the open-eyed pose `a`, without the blink
+    picture's own re-drawn skin (its faint lighter circles round the eyes, seen on bun): the layer covers the eyes (the
+    pixels where `b` differs from `a` by more than `thr` on a channel) and 2 px round them, then feathers out over 2 px
+    more. Its skin is the pose's own: filled from the nearest unchanged skin in 8 directions (never across a line — the
+    glasses' frame, the hair), smoothed inside the eye area only; the lash line is the blink picture's, its darkness kept
+    against that skin. Outside the layer the pose is untouched, so nothing shifts."""
+    d = ImageChops.difference(a, b); ch = d.split(); m = ch[0]
+    for c in ch[1:]: m = ImageChops.lighter(m, c)
+    core = m.point(lambda v: 255 if v > thr else 0)
+    hard = core.filter(ImageFilter.MaxFilter(5))                      # the eye and 2 px round it: fully the layer
+    soft = hard.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.5))
+    mask = soft.point(lambda v: 255 if v > 0 else 0)
+    x0, y0, x1, y1 = mask.getbbox()
+    A, B, M, D = a.load(), b.load(), mask.load(), m.load()
+    skin = lambda x, y: D[x, y] <= same and A[x, y][3] > 250 and lum(A[x, y]) > 140
+    def scan(x, y, dx, dy, n=60):
+        for k in range(1, n):
+            xx, yy = x + dx * k, y + dy * k
+            if M[xx, yy] or D[xx, yy] > same: continue      # the eye, or the blink's re-drawn skin round it
+            if A[xx, yy][3] > 250 and lum(A[xx, yy]) > 140: return (k, A[xx, yy])
+            return None                                      # a line (the glasses' frame, hair): not across it
+        return None
+    F = {}
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            if not M[x, y]: continue
+            got = [s for s in (scan(x, y, dx, dy) for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (1, -1), (-1, 1), (1, 1))) if s]
+            wsum = sum(1 / k for k, _ in got)
+            F[x, y] = tuple(sum(p[i] / k for k, p in got) / wsum for i in range(3))
+    # Smooth the fill inside the eye area only (normalised blur: the frame or hair outside never bleeds in).
+    fimg = Image.new('RGB', a.size); wimg = Image.new('L', a.size); FP, WP = fimg.load(), wimg.load()
+    for (x, y), f in F.items(): FP[x, y] = tuple(round(v) for v in f); WP[x, y] = 255
+    num = [ImageChops.multiply(c, wimg).filter(ImageFilter.GaussianBlur(4)).load() for c in fimg.split()]
+    den = wimg.filter(ImageFilter.GaussianBlur(4)).load()
+    for (x, y) in F: F[x, y] = tuple(num[i][x, y] * 255 / max(1, den[x, y]) for i in range(3))
+    dark = sorted((B[x, y] for (x, y) in F if lum(B[x, y]) < 60), key=lum)
+    C = dark[len(dark) // 2] if dark else (30, 20, 20, 255)
+    out = Image.new('RGBA', a.size, (0, 0, 0, 0)); O = out.load()
+    hl = hard.load(); sl = soft.load()
+    for (x, y), f in F.items():
+        ls, lb, lc = lum(f), lum(B[x, y]), lum(C)
+        al = min(1, max(0, (ls - lb) / max(1, ls - lc)))
+        O[x, y] = tuple(round(f[i] * (1 - al) + C[i] * al) for i in range(3)) + (round((255 if hl[x, y] else sl[x, y]) * A[x, y][3] / 255),)
+    return out
+
+
 def diff_box(a, b):
     return ImageChops.difference(a, b).convert('L').point(lambda v: 255 if v > 24 else 0).getbbox()
 
 
 def build():
-    files, art = {}, {}
+    files, art, blink = {}, {}, {}
     for who in WHO:
         h_ = H_OF.get(who, H)
         k = h_ / CANVAS[1]
@@ -121,6 +267,13 @@ def build():
             sx1, sy1 = int(sx1), int(sy1)
             files[f'{OUT}/table_{who}_talk.webp'] = webp(small.crop((sx0, sy0, sx1, sy1)), 90)
             art[who] = (f'{OUT}/table_{who}_talk.webp', sx0 / W, sy0 / h_, (sx1 - sx0) / W, (sy1 - sy0) / h_)
+            # The blink (owner, 18 Dec 2026): only the eye layer is kept (AGENTS 16), at the picture's own scale.
+            bl = Image.open(os.path.join(NEW, f'p2_{who}_table_blink.png')).convert('RGBA')
+            if bl.size != CANVAS: sys.exit(f'build-table-art: p2_{who}_table_blink is {bl.size}')
+            eyes = eye_layer(table, bl).resize((W, h_), Image.LANCZOS)
+            ex0, ey0, ex1, ey1 = eyes.getchannel('A').getbbox()
+            files[f'{OUT}/table_{who}_blink.webp'] = webp(eyes.crop((ex0, ey0, ex1, ey1)), 90)
+            blink[who] = (f'{OUT}/table_{who}_blink.webp', ex0 / W, ey0 / h_, (ex1 - ex0) / W, (ey1 - ey0) / h_)
         else:
             # The talking face's base must be this picture's top square (measured, not assumed).
             base = Image.open(os.path.join(ROOT, f'assets/characters/talk/{who}/base.webp')).convert('RGB')
@@ -151,6 +304,8 @@ def build():
     pin = recolor_pin(Image.open(os.path.join(VIZ, 'cut/pushpin.webp')).convert('RGBA'))
     files[f'{R1}/pushpin.webp'] = webp(pin.resize((PIN_W, round(pin.size[1] * PIN_W / pin.size[0])), Image.LANCZOS), 85)
 
+    pr = props(files)
+
     r = lambda v: f'{v:.4f}'.rstrip('0').rstrip('.')
     W0 = round(CANVAS[0] * H / CANVAS[1])
     lines = [
@@ -164,15 +319,34 @@ def build():
         '  *  height in pixels (for the sharpness rule, fit.ts PX_TARGET). */',
         f'export const TABLE_RATIO = {r(W0 / H)};',
         f'export const TABLE_PX = {H};',
-        'export const TABLE_ART: Record<GiveArt, { src: number; talk: ArtLayer }> = {',
+        '/** `blink`: the closed eyes (cafeman, bun, glasses — İlora and Lamir blink with their talking face’s layers). */',
+    'export const TABLE_ART: Record<GiveArt, { src: number; talk: ArtLayer; blink?: ArtLayer }> = {',
     ]
+    lay = lambda l: f"{{ src: require('../../../{l[0]}'), x: {r(l[1])}, y: {r(l[2])}, w: {r(l[3])}, h: {r(l[4])} }}"
     for who in WHO:
-        p, x, y, w, h = art[who]
-        lines.append(f"  {who}: {{ src: require('../../../{OUT}/table_{who}.webp'), talk: {{ src: require('../../../{p}'), x: {r(x)}, y: {r(y)}, w: {r(w)}, h: {r(h)} }} }},")
+        eyes = f', blink: {lay(blink[who])}' if who in blink else ''
+        lines.append(f"  {who}: {{ src: require('../../../{OUT}/table_{who}.webp'), talk: {lay(art[who])}{eyes} }},")
     lines += ['};', 'export const TABLE_PLACE = {']
     for key, name in PLACES.items():
         lines.append(f"  {key}: require('../../../{OUT}/bg_{name}.webp'),")
-    lines += ['};', '']
+    tb, pl, bd, ph = pr['table'], pr['plate'], pr['badge'], pr['phone']
+    lines += ['};', '',
+        '// Faza 0 props (owner, 18 Dec 2026; shared library assets/art, any course): pictures and the numbers they are placed by.',
+        f'/** N1 the table’s near part, {tb["w"]}×{tb["h"]}: drawn as wide as the scene. `edge`: the row (px) of its top edge’s highest',
+        f' *  point; `dip`: how far (px) the edge lies under that point at {TABLE_SAMPLES + 1} even steps from the left side to the right. */',
+        f"export const TABLE_FRONT = {{ src: require('../../../{ART_OUT}/props/table_front_wood.webp'), w: {tb['w']}, h: {tb['h']}, edge: {tb['edge']}, dip: [{', '.join(str(v) for v in tb['dip'])}] }};",
+        f"/** N3 the learner’s plate ({pl['w']}×{pl['h']}). */",
+        f"export const TRAY_PLATE = {{ src: require('../../../{ART_OUT}/props/tray_plate.webp'), ratio: {r(pl['h'] / pl['w'])} }};",
+        '/** R1: N4 the cork board, N7 the desk, N5 the doorway, N6 the blank name badge (height ÷ width), N8 the phone’s body in',
+        ' *  three parts (px of the drawing, `w` wide: the caps’ heights, the side and the screen’s top/bottom border, its corner). */',
+        'export const R1_PROPS = {',
+        f"  cork: require('../../../{ART_OUT}/places/corkboard.webp'),",
+        f"  desk: require('../../../{ART_OUT}/places/desk_top_wood.webp'),",
+        f"  door: require('../../../{ART_OUT}/places/doorway_night.webp'),",
+        f"  badge: require('../../../{ART_OUT}/props/name_tag_blank.webp'), badgeRatio: {r(bd['h'] / bd['w'])},",
+        f"  phone: {{ top: require('../../../{ART_OUT}/props/phone_frame_top.webp'), mid: require('../../../{ART_OUT}/props/phone_frame_mid.webp'), bot: require('../../../{ART_OUT}/props/phone_frame_bot.webp'),",
+        f"    w: {ph['w']}, topH: {ph['top']}, botH: {ph['bot']}, side: {ph['side']}, inTop: {ph['inTop']}, inBot: {ph['inBot']}, radius: {ph['radius']} }},",
+        '};', '']
     return files, '\n'.join(lines)
 
 

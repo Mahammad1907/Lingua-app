@@ -13,22 +13,30 @@ askArt.ts names them `{ remote: id }`; a picture inside the app is its require()
   • milk_jug, sugar_bowl: trimmed to their alpha box.
 Measured points (fractions of each picture) for the effects the code draws: the drink's surface (the milk stream's end,
 the sugar's ripple), the jug's spout, the bowl's opening.
-Tessa's table pose (SAHIB_QERARLARI §1): the owner makes it. Drop the new picture in as
-docs/ekran-v2/vizual/chatgpt/sehne/p2_tessa_table_final.png (1024×1536, the same canvas and head as p2_<who>_table.png)
-and run this script: it checks that the head is the talking face's (the mouth layers must fit) and writes
-images-remote/shared/table_tessa.webp + ASK_POSE.F; then set table_tessa `ready: true` in src/data/remoteImageFiles.ts.
-Until then ASK_POSE.F is absent and S2 shows her talking face.
+Tessa's table pose (SAHIB_QERARLARI §1; the owner's pictures, 18 Dec 2026, docs/ekran-v2/vizual/chatgpt/yeni/):
+table_tessa.png (1024×1536, the canvas and scale of the other table poses: hands on the table at the bottom), with
+table_tessa_talk.png (only the mouth differs) and table_tessa_blink.png (only the eyes differ). Her head is NOT the
+talking face's (measured: 39.6 mean difference), so she gets the strangers' two layers (as build-table-art.py): the
+open mouth (shown while her own recording plays) and the closed eyes (the blinks). Only the layers are kept, at the
+pose's own scale (AGENTS 16): the mouth from the strongly changed pixels (> 24 on a channel), 2 px round them, feathered
+over 2 px more; the closed eyes the same way (the blink picture's faint re-drawn lighter skin, ≤ 24, stays out). All three are Bölmə 6's: images-remote/shared/table_tessa*.webp (ASK_POSE.F).
+The sugar cube (sugar_cube.png): trimmed to its alpha box; S2 drops it from the bowl into the tea (the motion is code).
   python3 scripts/build-ask-art.py          write the pictures and askArt.ts
   python3 scripts/build-ask-art.py --check  fail when askArt.ts or a picture is not what this script makes
 """
 import io, os, sys
-import numpy as np
-from PIL import Image, ImageChops, ImageStat
+from PIL import Image, ImageChops, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEET = os.path.join(ROOT, 'docs/ekran-v2/vizual/chatgpt/props_coffee.webp')
 TEA = 'assets/screens/l1/tea_cup.webp'
-TESSA = os.path.join(ROOT, 'docs/ekran-v2/vizual/chatgpt/sehne/p2_tessa_table_final.png')
+NEW = os.path.join(ROOT, 'docs/ekran-v2/vizual/chatgpt/yeni')
+TESSA = os.path.join(NEW, 'table_tessa.png')
+CUBE = os.path.join(NEW, 'sugar_cube.png')
+CUBE_W = 96                  # the cube is drawn ≤ 0.2 of the cup (≤ 16 pt): 96 px is ≥ 6 px/pt
+CHANGED, GROW, FEATHER = 24, 5, 5   # a changed pixel (> 24 on a channel); the layer: 2 px round it (MaxFilter 5), 2 px feathered
+# Where the two layers may differ from the pose (measured 18 Dec 2026, owner's files): anything outside is an error.
+MOUTH_BOX, EYES_BOX = (440, 470, 620, 600), (380, 340, 690, 480)
 OUT = 'images-remote/shared'
 TS = os.path.join(ROOT, 'src/data/screens/askArt.ts')
 W = 300                      # picture width in pixels: ≥ 3.9 px/pt at the largest cup (76 pt), AGENTS 16 keeps it small
@@ -43,12 +51,74 @@ COFFEE_SURFACE = (264, 186, 126, 63)    # dark coffee inside the rim (138–390 
 TEA_SURFACE = (128, 146, 92, 26)        # tea inside the rim (36–220 × 122–170)
 SPOUT = (1096, 150)
 BOWL_MOUTH = (301, 751)                 # the cubes' middle
-FACE_CROP, FACE_SIZE, FACE_MAX_ERR = 1024, 600, 4.0  # as scripts/build-table-art.py
-POSE_H = 700
+POSE_H = 700                 # as the other table poses (tableArt.ts TABLE_PX)
 
 
-def webp(im):
-    b = io.BytesIO(); im.save(b, 'WEBP', quality=Q, method=6); return b.getvalue()
+def webp(im, q=Q):
+    b = io.BytesIO(); im.save(b, 'WEBP', quality=q, method=6); return b.getvalue()
+
+
+def changed(a, b):
+    """The pixels where `b` differs from `a` by more than CHANGED on a channel (white), as an L image."""
+    d = ImageChops.difference(a, b).split(); m = d[0]
+    for c in d[1:]: m = ImageChops.lighter(m, c)
+    return m.point(lambda v: 255 if v > CHANGED else 0)
+
+
+def inside(got, box):
+    return got[0] >= box[0] and got[1] >= box[1] and got[2] <= box[2] and got[3] <= box[3]
+
+
+def change_layer(a, b):
+    """The open mouth (the closed eyes) over the pose `a`: `b`'s pixels where it changed strongly, 2 px round them,
+    feathered out over 2 px more; transparent elsewhere (the pose's own skin shows through, so nothing shifts). The blink
+    picture's faint re-drawn lighter skin round the eyes (≤ 24) stays out but for that thin ring. Alpha follows the pose's.
+    (build-table-art.py's eye_layer refills the skin from light neighbours — it finds none on Tessa's darker skin.)"""
+    hard = changed(a, b).filter(ImageFilter.MaxFilter(GROW))
+    soft = ImageChops.lighter(hard, hard.filter(ImageFilter.MaxFilter(FEATHER)).filter(ImageFilter.GaussianBlur(1.2)))
+    out = b.copy(); out.putalpha(ImageChops.multiply(soft, a.getchannel('A')))
+    return out
+
+
+def skin_matched(a, b, box):
+    """The blink picture with its re-drawn skin brought to the pose's own skin tone: where the open eyes were, the owner's
+    blink picture has lighter skin (the faint circles). Inside `box`: the pose's local skin (a normalised blur of its
+    unchanged pixels) minus the blink's local skin (a normalised blur of its light pixels where it changed), added to
+    every pixel in proportion to how light it is — the lash line (dark) keeps its own colour. Pillow only."""
+    a_, b_ = a.crop(box), b.crop(box)
+    ch = changed(a_, b_)
+    lum = lambda im: im.convert('L')
+    la, lb = lum(a_), lum(b_)
+    # Skin = not a line: lighter than the darkest third of the eye area (hair, brows, lashes are dark).
+    lv = sorted(la.tobytes()); line = lv[len(lv) // 3]
+    near = ImageChops.lighter(ch.filter(ImageFilter.MaxFilter(GROW + 2 * FEATHER)), Image.new('L', ch.size, 0))
+    known_a = ImageChops.multiply(ImageChops.invert(near), la.point(lambda v: 255 if v > line else 0))
+    known_b = ImageChops.multiply(ch, lb.point(lambda v: 255 if v > line else 0))
+    def local(img, known, r=14):
+        w = known.filter(ImageFilter.GaussianBlur(r))
+        out = []
+        for c in img.convert('RGB').split():
+            out.append(ImageChops.multiply(c, known).filter(ImageFilter.GaussianBlur(r)))
+        return out, w
+    # The pose's skin over the whole hole (an open eye is ~50 px across): a near estimate, and a wide one in the middle.
+    (ra, wa), (rw, ww), (rb, wb) = local(a_, known_a), local(a_, known_a, 40), local(b_, known_b)
+    PA, PW, PB = [c.load() for c in ra], [c.load() for c in rw], [c.load() for c in rb]; WA, WW, WB = wa.load(), ww.load(), wb.load()
+    B, LB, CH = b_.load(), lb.load(), ch.filter(ImageFilter.MaxFilter(GROW + 2 * FEATHER)).load()
+    dark = sorted(v for v, m in zip(lb.tobytes(), ch.tobytes()) if m and v <= line); lc = dark[len(dark) // 2] if dark else 40
+    out = b_.copy(); O = out.load()
+    for y in range(out.size[1]):
+        for x in range(out.size[0]):
+            if not CH[x, y] or WB[x, y] < 4: continue
+            P, Wt = (PA, WA) if WA[x, y] >= 40 else (PW, WW)
+            if Wt[x, y] < 1: continue
+            sa = [P[i][x, y] / Wt[x, y] * 255 for i in range(3)]   # normalised (the blur of known·colour ÷ blur of known)
+            sb = [PB[i][x, y] / WB[x, y] * 255 for i in range(3)]
+            sl = (sb[0] * .299 + sb[1] * .587 + sb[2] * .114)
+            k = min(1, max(0, (LB[x, y] - lc) / max(1, sl - lc)))
+            p = B[x, y]
+            O[x, y] = tuple(max(0, min(255, round(p[i] * (1 - k) + sa[i] * k))) for i in range(3)) + (p[3],)
+    full = b.copy(); full.paste(out, box[:2])
+    return full
 
 
 def sized(im):
@@ -58,10 +128,13 @@ def sized(im):
 def build():
     sheet = Image.open(SHEET).convert('RGBA')
     if sheet.size != (1536, 1024): sys.exit(f'build-ask-art: props_coffee.webp is {sheet.size}, not (1536, 1024)')
-    a = np.array(sheet)[..., 3] > 128
-    # The two cups must still line up (the fade from black to milk would jump otherwise).
-    b, m = a[0:512, 0:512], np.roll(a[0:512, 512:1024], 8, 1)
-    if (b ^ m).sum() > 0.015 * b.sum(): sys.exit('build-ask-art: the black and the milk cup no longer line up')
+    # The two cups must still line up (the fade from black to milk would jump otherwise). Pillow only (CI has no numpy).
+    al = sheet.getchannel('A').point(lambda v: 255 if v > 128 else 0)
+    b = al.crop((0, 0, 512, 512))
+    m = ImageChops.offset(al.crop((512, 0, 1024, 512)), 8, 0)    # np.roll by 8 columns
+    count = lambda im: im.histogram()[255]
+    if count(ImageChops.logical_xor(b.convert('1'), m.convert('1')).convert('L')) > 0.015 * count(b):
+        sys.exit('build-ask-art: the black and the milk cup no longer line up')
     files, art = {}, {}
     x0, y0, x1, y1 = BLACK
     bw, bh = x1 - x0, y1 - y0
@@ -81,16 +154,28 @@ def build():
     pose = None
     if os.path.exists(TESSA):
         t = Image.open(TESSA).convert('RGBA')
-        if t.size != (1024, 1536): sys.exit(f'build-ask-art: p2_tessa_table_final.png is {t.size}, not (1024, 1536)')
-        base = Image.open(os.path.join(ROOT, 'assets/characters/talk/tessa/base.webp')).convert('RGBA')
-        top = Image.new('RGBA', t.size, (255, 255, 255, 255)); top.alpha_composite(t)
-        top = top.convert('RGB').crop((0, 0, FACE_CROP, FACE_CROP)).resize((FACE_SIZE, FACE_SIZE), Image.LANCZOS)
-        flat = Image.new('RGBA', base.size, (255, 255, 255, 255)); flat.alpha_composite(base)
-        err = sum(ImageStat.Stat(ImageChops.difference(flat.convert('RGB'), top)).mean) / 3
-        if err > FACE_MAX_ERR: sys.exit(f'build-ask-art: Tessa: the talking face is not this picture ({err:.1f} > {FACE_MAX_ERR}) — her head must be 09-Tessa-neutral’s')
-        im = t.resize((round(1024 * POSE_H / 1536), POSE_H), Image.LANCZOS)
+        talk = Image.open(os.path.join(NEW, 'table_tessa_talk.png')).convert('RGBA')
+        shut = Image.open(os.path.join(NEW, 'table_tessa_blink.png')).convert('RGBA')
+        for n, im in (('table_tessa', t), ('table_tessa_talk', talk), ('table_tessa_blink', shut)):
+            if im.size != (1024, 1536): sys.exit(f'build-ask-art: {n}.png is {im.size}, not (1024, 1536)')
+        for n, im, box in (('talk', talk, MOUTH_BOX), ('blink', shut, EYES_BOX)):
+            got = changed(t, im).getbbox()
+            if not got or not inside(got, box): sys.exit(f'build-ask-art: table_tessa_{n}.png differs from the pose at {got}, not only in {box}')
+        k = POSE_H / 1536; pw = round(1024 * k)
+        im = t.resize((pw, POSE_H), Image.LANCZOS)
         files[f'{OUT}/table_tessa.webp'] = (webp(im), im.size)
-        pose = 'table_tessa'
+        layers = {}
+        for name, layer in (('talk', change_layer(t, talk)), ('blink', change_layer(t, skin_matched(t, shut, EYES_BOX)))):
+            small = layer.resize((pw, POSE_H), Image.LANCZOS)
+            x0, y0, x1, y1 = small.getchannel('A').getbbox()
+            cut = small.crop((x0, y0, x1, y1))
+            files[f'{OUT}/table_tessa_{name}.webp'] = (webp(cut, 90), cut.size)
+            layers[name] = (r(x0 / pw), r(y0 / POSE_H), r((x1 - x0) / pw), r((y1 - y0) / POSE_H))
+        pose = layers
+    cube = Image.open(CUBE).convert('RGBA')
+    cube = cube.crop(cube.getchannel('A').getbbox())
+    cube = cube.resize((CUBE_W, round(cube.size[1] * CUBE_W / cube.size[0])), Image.LANCZOS)
+    files[f'{OUT}/sugar_cube.webp'] = (webp(cube, 90), cube.size)
     lines = [
         '// Made by scripts/build-ask-art.py — do not edit by hand.',
         '// V2 S2 “Soruş və hazırla”: the approved illustrations (props_coffee.webp crops, the L1 tea cup) and the points the',
@@ -109,9 +194,13 @@ def build():
         f"  milk: {{ src: {{ remote: 'milk_jug' }}, ratio: {ratio('milk_jug')}, lip: {{ x: {r((SPOUT[0] - jx0) / (jx1 - jx0))}, y: {r((SPOUT[1] - jy0) / (jy1 - jy0))} }} }},",
         f"  sugar: {{ src: {{ remote: 'sugar_bowl' }}, ratio: {ratio('sugar_bowl')}, lip: {{ x: {r((BOWL_MOUTH[0] - bx0) / (bx1 - bx0))}, y: {r((BOWL_MOUTH[1] - by0) / (by1 - by0))} }} }},",
         '};',
-        '/** Table poses made for S2 (the same canvas and scale as tableArt.ts). Tessa’s comes with the owner’s picture',
-        ' *  (p2_tessa_table_final.png); until then she is shown by her talking face. */',
-        'export const ASK_POSE: Partial<Record<\'F\', ArtSrc>> = {' + (f" F: {{ remote: '{pose}' }} " if pose else '') + '};',
+        '/** The sugar cube that falls from the bowl into the tea (width ÷ height). */',
+        f"export const ASK_CUBE = {{ src: {{ remote: 'sugar_cube' }} as ArtSrc, ratio: {ratio('sugar_cube')} }};",
+        '/** A layer over a table pose (fractions of the pose): `talk` the open mouth, `blink` the closed eyes. */',
+        'export interface PoseLayer { src: ArtSrc; x: number; y: number; w: number; h: number }',
+        '/** Table poses made for S2 (the same canvas and scale as tableArt.ts): Tessa’s (the owner’s pictures, 18 Dec 2026). */',
+        'export const ASK_POSE: Partial<Record<\'F\', { src: ArtSrc; talk: PoseLayer; blink: PoseLayer }>> = {' + (
+          " F: { src: { remote: 'table_tessa' }, talk: " + f"{{ src: {{ remote: 'table_tessa_talk' }}, x: {pose['talk'][0]}, y: {pose['talk'][1]}, w: {pose['talk'][2]}, h: {pose['talk'][3]} }}" + ", blink: " + f"{{ src: {{ remote: 'table_tessa_blink' }}, x: {pose['blink'][0]}, y: {pose['blink'][1]}, w: {pose['blink'][2]}, h: {pose['blink'][3]} }}" + " } " if pose else '') + '};',
         '',
     ]
     return files, '\n'.join(lines)

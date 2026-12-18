@@ -196,8 +196,8 @@ const behaviour = (() => {
     now += R.RETRY_MS; net.serve = async url => local(url);
     R.ensureRemoteImage(want[0]); for (let i = 0; i < 5; i++) await new Promise(r => setImmediate(r));
     assert.ok(R.remoteImageUri(want[0]), 'internet qayıdanda göstərilən şəkil yüklənməlidir');
-    R.ensureRemoteImage('table_tessa');
-    assert.ok(!net.requests.some(u => u.endsWith('/table_tessa.webp')), 'ready: false şəkil heç vaxt soruşulmur');
+    R.ensureRemoteImage('plate_cheese');
+    assert.ok(!net.requests.some(u => u.endsWith('/plate_cheese.webp')), 'ready: false şəkil heç vaxt soruşulmur');
   };
   return run().then(() => `yükləmə/keş/internetsiz işləyir (${want.length} şəkil${live ? ', canlı: REMOTE_IMAGES_BASE-dən, baytlar eynidir' : ''})`)
     .finally(() => { Module._load = nativeLoad; require.extensions['.ts'] = nativeTs; Date.now = nativeNow; fs.rmSync(cacheRoot, { recursive: true, force: true }); });

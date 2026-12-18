@@ -42,12 +42,10 @@ export const d = {
 /** The neutral practice state (owner, 16 Dec 2026): one colour set for every V2 practice panel (R1, W1 and later screens).
  *  Very light lavender, a thin neutral border, dark readable text, the purple ▶ — never the red of a wrong answer. */
 export const practice = { bg: d.purpleTint, border: d.border, soft: d.slate, label: d.inkSoft } as const;
-/** Drawn scene pieces of the V2 L1 “Kimə?” table (approved mockup v3/L1.html: .lsc, .rtable, .plate, .glow): the warm
- *  wall behind the picture, the round wooden table, the learner's plate and the soft light behind the one who speaks. */
+/** Scene pieces drawn over the V2 pictures (approved mockup v3/L1.html: .lsc, .glow): the warm wall behind the picture
+ *  and the soft light behind the one who speaks. The table and the plate are the owner's drawings (N1, N3, 18 Dec 2026). */
 export const scene = {
   wall: '#F3E9DC',
-  tableLight: '#E9B979', tableMid: '#D9A262', tableDark: '#C68C4E', tableRim: '#F3CD95',
-  plateLight: '#FDF8F1', plateMid: '#E8D6BE', plateDark: '#C9A982',
   light: '#FFF4CD',
   /** L1 mockup (.per.right): the right person's fill. */
   rightFill: 'rgba(255,237,213,0.45)',
@@ -62,6 +60,9 @@ export const scene = {
   /** A person Kömək turned off (owner, 17 Dec 2026): the picture's own shape in the wall colour laid over it at this
    *  strength — faded colours, not see-through. */
   offOpacity: 0.62,
+  /** R1 doorway (N5 doorway_night): the light level the code keeps — a guest who arrives stands in the dim doorway of
+   *  the night (the picture under this shade), one who leaves in the lit hall (the picture as drawn). */
+  doorShade: '#1E1B3A', doorInDim: 0.28,
 } as const;
 
 /** V2 S3 “Mini dialoq” scene (approved mockup v3/S3.html: .rcol, .rc, .ntag/.mnote, .sp.p.now): the see-through column

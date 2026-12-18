@@ -21,12 +21,13 @@ const splitAnswers = (x: string) => x.split(/\s+\/\s+|;\s*/).map(v => v.trim()).
 export interface ResultPart { label: string; ok: boolean; mine?: string; answer: string }
 
 /** Tappable phrase chip with the royal-purple ▶ (pronunciation). */
-function SayChip({ text, onSay, tone = 'white' }: { text: string; onSay?: (t: string) => void; tone?: 'white' | 'lavender' }) {
+function SayChip({ text, onSay, tone = 'white', tight }: { text: string; onSay?: (t: string) => void; tone?: 'white' | 'lavender'; /** The tight panel: body size (ds.body), less air. */ tight?: boolean }) {
   const playable = Boolean(onSay) && isEnglish(text);
   return <Pressable accessibilityRole="button" accessibilityLabel={playable ? `Dinlə: ${text}` : text} disabled={!playable} onPress={() => { tapHaptic(); onSay?.(text); }} hitSlop={4}
-    style={({ pressed }) => [s.chip, tone === 'lavender' && s.chipLav, pressed && { transform: [{ scale: .96 }] }]}>
+    style={({ pressed }) => [s.chip, tight && s.chipTight, tone === 'lavender' && s.chipLav, pressed && { transform: [{ scale: .96 }] }]}>
     {playable ? <SoundIcon size={14} color={d.purple} /> : null}
-    <Text style={[s.chipText, tone === 'lavender' && { color: d.purple }]}>{nameSlot(text)}</Text>
+    {/* Never cut with “…” (AGENTS 5, owner 18 Dec 2026): a long line wraps inside the chip. */}
+    <Text style={[s.chipText, tight && s.chipTextTight, tone === 'lavender' && { color: d.purple }]}>{nameSlot(text)}</Text>
   </Pressable>;
 }
 
@@ -88,8 +89,8 @@ export function ResultPanel({ tone, title, short, answers, answersLabel, parts, 
 
     {(tone === 'partial' || tone === 'neutral') && fix ? <View style={[s.fixBox, tone === 'neutral' && s.fixNeutral, tight && s.boxTight]}>
       <View style={s.oneRow}>
-        <Text style={s.fixMine} numberOfLines={1}>{nameSlot(fix.mine)}</Text><Text style={s.arrow}>→</Text>
-        <SayChip text={fix.right} onSay={onSay} />
+        <Text style={s.fixMine}>{nameSlot(fix.mine)}</Text><Text style={s.arrow}>→</Text>
+        <SayChip text={fix.right} onSay={onSay} tight={tight} />
       </View>
       <Text style={[s.fixRule, tone === 'neutral' && { color: practice.soft }]}>Qayda: {fix.rule}</Text>
     </View> : null}
@@ -102,25 +103,28 @@ export function ResultPanel({ tone, title, short, answers, answersLabel, parts, 
     {tone === 'wrong' && parts?.length ? <View style={s.diff}>{parts.map((p, i) => <View key={p.label} style={[s.diffRow, i > 0 && s.hair]}>
       <Icon name={p.ok ? 'check' : 'close'} size={16} color={p.ok ? '#10B981' : '#EF4444'} stroke={2.8} />
       <Text style={s.diffLabel}>{p.label}:</Text>
-      <View style={s.diffBody}>
-        {!p.ok && p.mine ? <><Text style={s.struck} numberOfLines={1}>{nameSlot(p.mine)}</Text><Text style={s.arrow}>→</Text></> : null}
-        {p.ok ? <><Text style={s.okText} numberOfLines={1}>{nameSlot(p.mine || splitAnswers(p.answer)[0])}</Text><View style={{ flex: 1 }} /><SayChip text={splitAnswers(p.mine || p.answer)[0]} onSay={onSay} /></>
-          : splitAnswers(p.answer).slice(0, 2).map(x => <SayChip key={x} text={x} onSay={onSay} tone="lavender" />)}
-      </View>
+      {/* A wrong part flows in the row itself (owner 18 Dec 2026: no cut text): the answer chip takes the row's whole width
+          on the next line when it does not fit beside “✕ Növbə 1: Hello →”, instead of wrapping in a narrow column. */}
+      {p.ok ? <View style={s.diffBody}>
+        <Text style={s.okText}>{nameSlot(p.mine || splitAnswers(p.answer)[0])}</Text><View style={{ flex: 1 }} /><SayChip text={splitAnswers(p.mine || p.answer)[0]} onSay={onSay} tight={tight} />
+      </View> : <>
+        {p.mine ? <><Text style={s.struck}>{nameSlot(p.mine)}</Text><Text style={s.arrow}>→</Text></> : null}
+        {splitAnswers(p.answer).slice(0, 2).map(x => <SayChip key={x} text={x} onSay={onSay} tone="lavender" tight={tight} />)}
+      </>}
     </View>)}</View>
     : (tone === 'wrong' || (tone === 'neutral' && answersLabel)) && answers ? <View style={[s.diff, tone === 'neutral' && s.diffNeutral, tight && s.boxTight]}>
       <Text style={[s.cardLabel, tone === 'neutral' && { color: practice.label }]}>{answersLabel ?? 'UYĞUN CAVAB'}</Text>
       {/* One line (25 Nov 2026): ✕ your answer (struck) → ▶ the right answer(s). */}
       <View style={s.oneRow}>
-        {mine ? <><Icon name="close" size={16} color="#EF4444" stroke={2.8} /><Text style={s.struck} numberOfLines={1}>{nameSlot(mine)}</Text><Text style={s.arrow}>→</Text></> : null}
-        {splitAnswers(answers).slice(0, 4).map(x => <SayChip key={x} text={x} onSay={onSay} tone="lavender" />)}
+        {mine ? <><Icon name="close" size={16} color="#EF4444" stroke={2.8} /><Text style={s.struck}>{nameSlot(mine)}</Text><Text style={s.arrow}>→</Text></> : null}
+        {splitAnswers(answers).slice(0, 4).map(x => <SayChip key={x} text={x} onSay={onSay} tone="lavender" tight={tight} />)}
       </View>
       {meaning ? <Text style={s.smallNote}>Mənası: {nameSlot(meaning)}</Text> : null}
     </View> : null}
 
     {tone === 'correct' && say.length ? <View style={[s.mint, tight && s.boxTight]}>
       <Text style={[s.cardLabel, { color: d.greenText }]}>TƏLƏFFÜZÜ DİNLƏ</Text>
-      <View style={s.chips}>{say.slice(0, 4).map(x => <SayChip key={x} text={x} onSay={onSay} />)}</View>
+      <View style={s.chips}>{say.slice(0, 4).map(x => <SayChip key={x} text={x} onSay={onSay} tight={tight} />)}</View>
     </View> : null}
 
     {repeatFrom ? <Text style={[s.smallNote, { ...font.bold }]}>Təkrarla: {repeatFrom}</Text> : null}
@@ -273,9 +277,11 @@ const s = StyleSheet.create({
   fixRule: { color: d.orangeText, fontSize: 14, lineHeight: 20, ...font.bold },
   cardLabel: { color: d.redText, fontSize: 13, letterSpacing: .8, ...font.extrabold },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 40, paddingHorizontal: 14, borderRadius: 999, backgroundColor: '#fff', ...shadow, shadowOpacity: .1 },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 40, maxWidth: '100%', paddingHorizontal: 14, paddingVertical: 6, borderRadius: 999, backgroundColor: '#fff', ...shadow, shadowOpacity: .1 },
+  chipTight: { minHeight: 36, paddingHorizontal: 12, paddingVertical: 4, gap: 6 },
   chipLav: { backgroundColor: d.purpleSoft, shadowOpacity: 0, elevation: 0 },
-  chipText: { color: d.title, fontSize: 17, ...font.extrabold },
+  chipText: { color: d.title, fontSize: 17, lineHeight: 22, ...font.extrabold, flexShrink: 1 },
+  chipTextTight: { fontSize: 16, lineHeight: 21 },
   mint: { gap: 10, backgroundColor: '#ECFDF5', borderWidth: 1, borderColor: '#A7F3D0', borderRadius: 18, padding: 14 },
   pillRow: { flexDirection: 'row', gap: 10 },
   topRow: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', gap: 8 },

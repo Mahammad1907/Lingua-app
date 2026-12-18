@@ -314,9 +314,11 @@ mascot/     (mövcud assets/mascot/* qalır)
 
 | Ekran | Müvəqqəti qalan hissələr | Gözlədiyi şəkillər |
 |---|---|---|
-| S1 | masa (KÇ); Tessanın yaxın üzü 600 px (yetkin yenidən çəkiliş gözlənir) | N1; Tessa (C1, C4 İlora/Lamir edildi 18 Dek) |
-| S2 | fincan/süd/şəkər (əvəzlənir), Tessa pozası yoxdur, masa (KÇ), şəkər kubları | props kəsikləri (gedir); N2; N1; N10 (şərti) |
-| S3 | — (ofisiant HD, C3 edildi 18 Dek) | — |
-| L1 | masa (KÇ), boşqab (KÇ) | N1; N3 |
-| R1 | lövhə, qapı+qar, ad kartı, masa üstü + telefon çərçivəsi (KÇ); “Cavabsız qalan” təkrarında (`d4_c07@review`) Ali və Murad silueta: Nora artıq `bun` üzüdür (18 Dek, `chatPick` sətrində `face`), Alinin `curly` başı `measure-faces.py`-dan keçmir (saç nisbəti 0,85 — əllə kəsik qadağandır, sahib qərarı), Muradın şəkli yoxdur (yeni şəkil və ya adı mövcud üzə dəyişmək — sahib qərarı) | N4, N5, N6, N7, N8 (şərti) (C2, C5, C6 — qonaqlar, fon, pin, çəhrayı kağız — edildi 18 Dek) |
+| S1 | Tessanın yaxın üzü 600 px (yetkin yenidən çəkiliş gözlənir). Masa = N1 şəkli (18 Dek, ortaq `TableFront`); kafe işçisi və ofis kolleqası göz qırpır (sahibin blink şəkillərindən yalnız göz qatı) | Tessa (C1, C4 İlora/Lamir edildi 18 Dek) |
+| S2 | fincan/süd/şəkər (əvəzlənir), Tessa pozası yoxdur, şəkər kubları. Masa = N1 şəkli (18 Dek: ortaq `TableFront` dəyişdi, `S2Act.tsx`-ə toxunulmadı — S2 ekranında ayrıca baxılmalıdır) | props kəsikləri (gedir); N2; N10 (şərti) |
+| S3 | — (ofisiant HD, C3; masa = N1, ofisiant göz qırpır — 18 Dek) | — |
+| L1 | — (masa = N1, boşqab = N3, 18 Dek) | — |
+| R1 | — (18 Dek: lövhə = N4 `corkboard`, masa üstü = N7 `desk_top_wood`, qapı = N5 `doorway_night` — kod yalnız “gəlir” üçün işığı azaldır, `scene.doorInDim`; ad kartı = N6 `name_tag_blank`, telefon gövdəsi = N8 `phone_frame` üç hissədə, çat dinamik interfeysdir; `d4_c07@review` artıq İlora/Lamir/Nora ilə, silueta yoxdur) | — |
 | W1 | şəkil kartı boş (15 tapşırıq) | 15 foto (§5) |
+
+**N1, N3–N8 və göz qırpma qatları (18 Dek 2026, axşam):** hamısı `scripts/build-table-art.py`-dan (numpy-siz), ortaq kitabxanaya `assets/art/{props,places}/` (göz qatları `assets/screens/l1/table_<ad>_blink.webp`, pozanın yanında). Ölçülər (`stat`, bayt; hamısı yeni fayl): `props/table_front_wood` 7 880 (768×329 — şəklin orta yarısı, səhnənin eni; 1,9–2,3 px/pt, mənbədən böyük deyil), `props/tray_plate` 9 392 (384×89, 3 px/pt), `places/corkboard` 62 806 (1024×676), `places/desk_top_wood` 37 628 (1024²), `places/doorway_night` 10 944 (372×276, 3 px/pt), `props/name_tag_blank` 956 (72×47), `props/phone_frame_{top,mid,bot}` 7 342 + 284 + 6 330 (949 px en, 3,0 px/pt), göz qatları `cafeman` 4 094, `bun` 3 694, `glasses` 3 186. **Cəmi +154 536 bayt (+150,9 KB).** Ən böyüyü lövhədir (q80; q70 = 42 338, 768 px = 37 336 — sahib istəsə). Silinən kod: `TableFront`-un Svg taxtası (qradiyent, liflər, kənar xətti), L1 boşqabının Svg ovalı, R1 `n.board`/`n.door`/`n.snow`/`n.badge`/`n.desk`/`n.device` rəngləri və `scene.table*`/`plate*` tokenləri. Masa kənarının forması şəklin özündən ölçülür (`TABLE_FRONT.dip`); S1 və S3-də masa barmaq uclarından keçir (`tableUnder`), L1 onsuz da `dip` ilə yerləşdirir. Göz qatı: blink şəklinin öz dərisi işlədilmir (bun-da açıq dairələr var idi) — dəri pozanın öz dərisindən doldurulur, kirpik xətti blink şəklindən; 3× böyüdülüb baxıldı.

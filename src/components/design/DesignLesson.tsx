@@ -475,11 +475,15 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   // The stones screen fills the screen by itself (its path area takes the free height): it is not measured.
   const fullCard = current?.type === 'stones';
   const learning = current?.type === 'word' || current?.type === 'teach';
-  const centred = learning || isTask(current);
+  // W1 (owner rule 25, 18 Dec 2026): the chat starts right under the task line like the other screens, not in the middle;
+  // with the result panel open the free room goes above it instead, so the chat stands right on the panel (option C, below).
+  const w1Screen = Boolean(current && 'screen' in current && current.screen === 'W1.sesli');
+  const centred = learning || (isTask(current) && !w1Screen);
   // Söhbəti sırala / tamamla boards shrink in steps (TalkFit: full → medium → light → tight), 4 Dec 2026.
   const talkBoard = Boolean(task && task.type === 'match' && task.mode === 'order');
   const sceneScreen = Boolean(task && 'screen' in task && task.screen && SCENE_SCREENS.includes(task.screen));
   const freshFit = { art: 1, grown: false, snug: false, dense: false, talk: 0, big: 1, bigTried: false, wide: false, wideTried: false, scroll: false, pad: 0, done: false,
+    /** The pictures grew once into the room above a result panel (rule 25); reset when the panel goes. */ resGrown: false,
     /** “Müəllim izahı” in parts (owner, 17 Dec 2026): the first section of each part; null = one page. */
     split: null as number[] | null };
   type FitState = typeof freshFit & { card: string };
@@ -521,6 +525,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   // Skipped only when the header and footer got lower while the keyboard stayed closed; after the keyboard it always re-fits
   // (with the keyboard open snug is off, so a snug card must not count the keyboard closing as “snug turned on” — review 17 Dec 2026).
   const lastViewH = useRef({ h: 0, snug: false, kb: false });
+  /** A result panel is up and open (set while rendering, read by the fitting below). */
+  const panelOpen = useRef(false);
   /** The size the card's scene grew to (S2: restored when a result panel closes). */
   const grownArt = useRef({ card: '', art: 1 });
   useEffect(() => {
@@ -550,12 +556,22 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     const f = fitNow;
     const avail = roomFor(viewport.h, f.snug);
     const natural = box.h - box.pad;
-    const padFor = () => centred ? Math.max(0, Math.floor((avail - natural) / 2)) : 0;
+    const padFor = () => w1Screen ? (panelOpen.current ? Math.max(0, Math.floor(avail - natural)) : 0) : centred ? Math.max(0, Math.floor((avail - natural) / 2)) : 0;
     if (f.done) {
       // A scrolling card that became short enough (a compact board after its last step, a closed notice) stops scrolling.
       if (f.scroll) { if (natural <= avail) setF({ scroll: false, pad: padFor() }); return; }
       // The content grew later (answer shown, notice…): fit again, only downwards. Otherwise just keep it centred.
       if (natural > avail + (f.snug ? FIT_SAFE_SNUG : FIT_SAFE)) { setF({ done: false, pad: 0 }); return; } // past the screen itself (the same line as the last step below)
+      // A result panel is up (owner rule 25, 18 Dec 2026: no empty band above the panel): the pictures take the room left above
+      // it, once per panel — a scene screen up to its SCENE_GROW, any other picture up to its full size. S2 keeps its own sizes
+      // (its scene must not jump between the steps). If it then does not fit, the line above shrinks it as always.
+      const mode = task && 'screen' in task ? task.screen : undefined;
+      if (panelOpen.current && !f.resGrown && mode !== 'S2.hazirla') {
+        const full = pics.current.card === cardKey ? Object.values(pics.current.h).reduce((a, b) => a + b, 0) : 0;
+        const cap = sceneScreen ? (mode && SCENE_GROW[mode]) ?? ART_GROW_MAX : 1;
+        const want = full > 0 ? Math.floor(((avail - (natural - full * f.art)) / full) * 100) / 100 : 0;
+        if (Math.min(cap, want) > f.art + 0.02) { setF({ art: Math.min(cap, want), resGrown: true, pad: 0 }); return; }
+      }
       const p = padFor(); if (Math.abs(p - f.pad) > 1) setF({ pad: p });
       return;
     }
@@ -1340,6 +1356,13 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
 
   // ---------- Content ----------
   const imageSize = Math.max(120, Math.min(250, (viewport.h || height * .6) * .32));
+  // The post-check sheet replaces the padded footer (edge to edge, own safe-area padding).
+  const sheetUp = Boolean(!showResult && task && (result || liveWrong || (dlg?.st.done && !(dlg.st.outcome === 'skipped' && !dlg.st.practice)) || (s2 && s2Sheet(s2))));
+  panelOpen.current = sheetUp && !collapsed;
+  // While the result panel is open the V2 task lines and the chip row step aside (as over the L1 / W1 boards, owner 17 Dec 2026), so the
+  // scene and the answer stand above the panel without scrolling (rule 9 / 25); pulling the panel down brings them back. S2 keeps
+  // its line (its green confirmation stands in it).
+  const linesAway = sheetUp && !collapsed && !s2;
   const body = (() => {
     if (showResult) return lesson.skillCheck ? <SkillCheckResult lesson={lesson} result={checkResult} /> : lesson.exam ? <ExamResult lesson={lesson} records={records} finish={finish} /> : <ResultView lesson={lesson} records={records} finish={finish} signalFrom={signalAtStart}
       extra={extra ? <ExtraOffer pick={extra} review={reviewMode} onTake={() => { stopAudio(); router.replace({ pathname: '/lesson/session', params: { id: 'review', keys: extra.taskIds.join(','), ...(onExit ? { from: 'plan' } : {}) } }); }} /> : null} />;
@@ -1463,7 +1486,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     return <View style={[s.gap, snug && s.gapSnug, dense && s.gapDense, snug && dense && s.gapSnugDense]}>
       {!reviewing && carriedOf.has(task.id) ? <Chip label={carriedOf.get(task.id)!.startsWith('mix:') ? 'Əvvəlki bölmədən' : 'Keçən dərsdə səhv etmişdin'} /> : null}
       {reviewing ? <View style={{ gap: 6 }}><Chip label="Təkrar" />{reviewStep === 0 ? <Text style={ds.small}>{lesson.notices.review}</Text> : null}</View> : null}
-      <View style={{ gap: snug ? 2 : 4 }}>
+      {/* The chip row steps aside with the task lines while the result panel is open (linesAway; the header keeps the progress). */}
+      <View style={[{ gap: snug ? 2 : 4 }, linesAway && Boolean(task.screen) && { display: 'none' }]}>
         {/* Listening tasks: Kömək sits beside the chip, so the picture gets the room (28 Nov 2026, user: picture too small). */}
         {/* When the chip and “Kömək” do not fit side by side (17 Dec 2026: “DƏRS 1 · 1-Cİ HİSSƏ · DİNLƏMƏ” pushed Kömək
             half off every screen), Kömək becomes its round bulb and the chip drops its letter spacing; measured, not guessed:
@@ -1501,7 +1525,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {/* V2 (Qərar 9, 16 Dec 2026): plain text under the chip — situation (slate), then what to do (bold ink); no title, no card. */}
       {/* Owner (17 Dec 2026, Codex L1-Q4 / L1_plan 5.1): while the result panel is up over a rising board (L1, W1 chat) the two
           lines are gone entirely — never half under the header; they come back when the panel is pulled down or practice starts. */}
-      {task.screen && (chatUp || dlg?.aux.started) ? null : task.screen ? <View>{clean.map((l, i) => s2 && i === clean.length - 1 ? <S2DoLine key={i} t={s2} text={l} style={[s.v2Line, s.v2Do]} /> : <Text key={i} style={[s.v2Line, i === clean.length - 1 && s.v2Do]}>{l}</Text>)}</View>
+      {task.screen && (chatUp || dlg?.aux.started || linesAway) ? null : task.screen ? <View>{clean.map((l, i) => s2 && i === clean.length - 1 ? <S2DoLine key={i} t={s2} text={l} style={[s.v2Line, s.v2Do]} /> : <Text key={i} style={[s.v2Line, i === clean.length - 1 && s.v2Do]}>{l}</Text>)}</View>
         : (liveChatTask && ((dense && liveTurn > 0) || Boolean(liveWrong) || Boolean(result))) || (callTask && Boolean(result)) || (task.type === 'voice' && Boolean(task.situation) && result?.kind === 'single') || (task.type === 'match' && ((task.mode !== 'order' && task.mode !== 'reply') || (tight && task.mode === 'order' && !task.gaps)) && !mascotTalks) ? null : mascotTalks ? <SayBubble who={partner!} text={instruction} /> : <SituationCard lines={task.type === 'match'
         ? [task.mode === 'order' ? (task.gaps ? 'Boşluğa toxun, sonra sözü seç.' : 'Balonlara toxun, söhbəti sıraya düz.')
           : task.mode === 'reply' ? (context || 'Hər suala uyğun cavabı seç.') : 'İfadəyə toxun, sonra mənasını seç.']
@@ -1715,8 +1739,6 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     </View>;
   }
 
-  // The post-check sheet replaces the padded footer (edge to edge, own safe-area padding).
-  const sheetUp = Boolean(!showResult && task && (result || liveWrong || (dlg?.st.done && !(dlg.st.outcome === 'skipped' && !dlg.st.practice)) || (s2 && s2Sheet(s2))));
   // ---------- Footer ----------
   const footer = (() => {
     if (showResult) return finish ? <MainButton label={onExit ? 'Plana qayıt' : lesson.result.button} onPress={exit} arrow /> : null;

@@ -7,12 +7,16 @@
 //   in REMOTE_IMAGES_BASE. `maxKB` is the size budget the check enforces. `ready: false` = expected, not downloaded, never
 //   shown: the screen then uses its picture-less layout (no placeholder art, user rule “müvəqqəti vizual yoxdur”).
 // Sources already cut from the approved sheets (not yet approved for shipping): docs/ekran-v2/vizual/cut/*.webp.
-// S2 (owner 18 Dec 2026, approved): coffee_black, coffee_milk, milk_jug, sugar_bowl and later table_tessa are made by
-// scripts/build-ask-art.py from props_coffee.webp (the two cups aligned to one box).
+// S2 (owner 18 Dec 2026, approved): coffee_black, coffee_milk, milk_jug, sugar_bowl are made by scripts/build-ask-art.py
+// from props_coffee.webp (the two cups aligned to one box); table_tessa (+ its mouth and eye layers) and sugar_cube from the
+// owner's pictures in docs/ekran-v2/vizual/chatgpt/yeni/.
 export type RemoteImageInfo = { units: number[]; w: number; h: number; maxKB: number; ready: boolean };
 
 export const REMOTE_IMAGES: Record<string, RemoteImageInfo> = {
-  table_tessa: { units: [6], w: 467, h: 700, maxKB: 45, ready: false },
+  table_tessa: { units: [6], w: 467, h: 700, maxKB: 36, ready: true },
+  table_tessa_talk: { units: [6], w: 60, h: 37, maxKB: 2, ready: true },
+  table_tessa_blink: { units: [6], w: 134, h: 40, maxKB: 4, ready: true },
+  sugar_cube: { units: [6], w: 96, h: 106, maxKB: 5, ready: true },
   coffee_black: { units: [6], w: 300, h: 260, maxKB: 20, ready: true },
   coffee_milk: { units: [6], w: 300, h: 260, maxKB: 20, ready: true },
   milk_jug: { units: [6], w: 300, h: 283, maxKB: 20, ready: true },

@@ -16,7 +16,7 @@ import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from '
 import { Text } from '../../AppText'; // system font size capped (MAX_FONT_SCALE): the lines must fit their columns
 import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg';
 import type { ChoiceTask, GivePerson } from '../../../data/designLessonTypes';
-import { TABLE_ART, TABLE_PLACE, TABLE_PX, TABLE_RATIO } from '../../../data/screens/tableArt';
+import { TABLE_ART, TABLE_PLACE, TABLE_PX, TABLE_RATIO, TRAY_PLATE } from '../../../data/screens/tableArt';
 import { TableFront, tableShape, type Table } from './TableScene';
 import { resolveNames } from '../../../config/characters';
 import { ART_MIN, PX_TARGET, useArtFit, useArtLayout } from '../fit';
@@ -188,11 +188,8 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
       {/* The learner's plate: the item waits here; once it is given, the saucer stays, faded (owner, 17 Dec 2026). */}
       <Pressable accessibilityRole="button" accessibilityLabel={choice ? (item === 'tea' ? 'Çayı boşqaba qaytar' : 'Suyu boşqaba qaytar') : item === 'tea' ? 'Çay fincanı boşqabdadır' : 'Su stəkanı boşqabdadır'}
         accessibilityState={{ disabled: disabled || !choice }} disabled={disabled || !choice} onPress={() => onPick('')} style={b.tray}>
-        <View style={[b.plate, choice ? { opacity: scene.plateGone } : null]}>
-          <Svg width="100%" height="100%" viewBox="0 0 128 30" preserveAspectRatio="none"><Defs><RadialGradient id={`p${id}`} cx="50%" cy="38%" rx="50%" ry="62%">
-            <Stop offset="0.52" stopColor={scene.plateLight} /><Stop offset="0.68" stopColor={scene.plateMid} /><Stop offset="1" stopColor={scene.plateDark} /></RadialGradient></Defs>
-            <Ellipse cx={64} cy={15} rx={64} ry={15} fill={`url(#p${id})`} /></Svg>
-        </View>
+        {/* The owner's plate drawing (N3 tray_plate, 18 Dec 2026 — AGENTS 24), 128 pt wide on the tray's bottom. */}
+        <Image source={TRAY_PLATE.src} style={[b.plate, { height: 128 * TRAY_PLATE.ratio }, choice ? { opacity: scene.plateGone } : null]} contentFit="contain" accessible={false} />
       </Pressable>
       <View style={b.side}><AllPill all={all} onAll={onAll} /></View>
     </View>}
@@ -295,5 +292,5 @@ const b = StyleSheet.create({
   allText: { color: d.purple, fontSize: 15, ...font.extrabold },
   dock: { position: 'absolute', left: 10, right: 10, bottom: 8, height: 62, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   tray: { width: 128, height: 62 },
-  plate: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 30, borderRadius: 999, overflow: 'hidden' },
+  plate: { position: 'absolute', left: 0, right: 0, bottom: 0 },
 });

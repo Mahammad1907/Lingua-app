@@ -8,10 +8,11 @@ export interface ArtLayer { src: number; x: number; y: number; w: number; h: num
   *  height in pixels (for the sharpness rule, fit.ts PX_TARGET). */
 export const TABLE_RATIO = 0.6671;
 export const TABLE_PX = 700;
-export const TABLE_ART: Record<GiveArt, { src: number; talk: ArtLayer }> = {
-  cafeman: { src: require('../../../assets/screens/l1/table_cafeman.webp'), talk: { src: require('../../../assets/screens/l1/table_cafeman_talk.webp'), x: 0.4214, y: 0.3143, w: 0.1829, h: 0.0552 } },
-  bun: { src: require('../../../assets/screens/l1/table_bun.webp'), talk: { src: require('../../../assets/screens/l1/table_bun_talk.webp'), x: 0.4454, y: 0.3357, w: 0.1392, h: 0.04 } },
-  glasses: { src: require('../../../assets/screens/l1/table_glasses.webp'), talk: { src: require('../../../assets/screens/l1/table_glasses_talk.webp'), x: 0.4347, y: 0.33, w: 0.1392, h: 0.0457 } },
+/** `blink`: the closed eyes (cafeman, bun, glasses — İlora and Lamir blink with their talking face’s layers). */
+export const TABLE_ART: Record<GiveArt, { src: number; talk: ArtLayer; blink?: ArtLayer }> = {
+  cafeman: { src: require('../../../assets/screens/l1/table_cafeman.webp'), talk: { src: require('../../../assets/screens/l1/table_cafeman_talk.webp'), x: 0.4214, y: 0.3143, w: 0.1829, h: 0.0552 }, blink: { src: require('../../../assets/screens/l1/table_cafeman_blink.webp'), x: 0.3814, y: 0.2219, w: 0.2557, h: 0.0657 } },
+  bun: { src: require('../../../assets/screens/l1/table_bun.webp'), talk: { src: require('../../../assets/screens/l1/table_bun_talk.webp'), x: 0.4454, y: 0.3357, w: 0.1392, h: 0.04 }, blink: { src: require('../../../assets/screens/l1/table_bun_blink.webp'), x: 0.349, y: 0.2271, w: 0.3191, h: 0.0714 } },
+  glasses: { src: require('../../../assets/screens/l1/table_glasses.webp'), talk: { src: require('../../../assets/screens/l1/table_glasses_talk.webp'), x: 0.4347, y: 0.33, w: 0.1392, h: 0.0457 }, blink: { src: require('../../../assets/screens/l1/table_glasses_blink.webp'), x: 0.3576, y: 0.2314, w: 0.2934, h: 0.0629 } },
   ilora: { src: require('../../../assets/screens/l1/table_ilora.webp'), talk: { src: require('../../../assets/characters/talk/ilora/A.webp'), x: 0.4316, y: 0.3242, w: 0.1812, h: 0.0875 } },
   lamir: { src: require('../../../assets/screens/l1/table_lamir.webp'), talk: { src: require('../../../assets/characters/talk/lamir/A.webp'), x: 0.4258, y: 0.3229, w: 0.1775, h: 0.085 } },
 };
@@ -19,4 +20,21 @@ export const TABLE_PLACE = {
   course: require('../../../assets/screens/l1/bg_course_lounge.webp'),
   cafe: require('../../../assets/screens/l1/bg_cafe_counter.webp'),
   office: require('../../../assets/screens/l1/bg_office.webp'),
+};
+
+// Faza 0 props (owner, 18 Dec 2026; shared library assets/art, any course): pictures and the numbers they are placed by.
+/** N1 the table’s near part, 768×329: drawn as wide as the scene. `edge`: the row (px) of its top edge’s highest
+ *  point; `dip`: how far (px) the edge lies under that point at 33 even steps from the left side to the right. */
+export const TABLE_FRONT = { src: require('../../../assets/art/props/table_front_wood.webp'), w: 768, h: 329, edge: 4.7, dip: [23.5, 20.6, 17.6, 15.2, 12.9, 10.9, 8.9, 7.2, 5.7, 4.4, 3.3, 2.3, 1.4, 0.8, 0.4, 0.1, 0.0, 0.1, 0.6, 0.9, 1.6, 2.6, 3.4, 4.5, 5.8, 7.4, 9.2, 11.0, 13.4, 15.6, 18.1, 20.8, 23.8] };
+/** N3 the learner’s plate (384×89). */
+export const TRAY_PLATE = { src: require('../../../assets/art/props/tray_plate.webp'), ratio: 0.2318 };
+/** R1: N4 the cork board, N7 the desk, N5 the doorway, N6 the blank name badge (height ÷ width), N8 the phone’s body in
+ *  three parts (px of the drawing, `w` wide: the caps’ heights, the side and the screen’s top/bottom border, its corner). */
+export const R1_PROPS = {
+  cork: require('../../../assets/art/places/corkboard.webp'),
+  desk: require('../../../assets/art/places/desk_top_wood.webp'),
+  door: require('../../../assets/art/places/doorway_night.webp'),
+  badge: require('../../../assets/art/props/name_tag_blank.webp'), badgeRatio: 0.6528,
+  phone: { top: require('../../../assets/art/props/phone_frame_top.webp'), mid: require('../../../assets/art/props/phone_frame_mid.webp'), bot: require('../../../assets/art/props/phone_frame_bot.webp'),
+    w: 949, topH: 201, botH: 187, side: 56, inTop: 71, inBot: 67, radius: 93 },
 };

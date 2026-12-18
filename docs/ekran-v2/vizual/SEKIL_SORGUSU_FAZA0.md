@@ -16,6 +16,8 @@ Qərar: `docs/ekran-v2/SAHIB_QERARLARI_18DEK_FAZA0.md` §2 (N1–N8 və N10; N9 
 | 8 | `name_tag_blank.png` (N6) | R1 (ad kartı; ad yazısını kod qoyur) | 512×352, şəffaf | R1 ad kartı |
 | 9 | `phone_frame.png` (N8) | R1 (telefon gövdəsi; mesajlar dinamik interfeys) | 1024×2048, şəffaf (ekran hissəsi də) | R1 telefon çərçivəsi |
 
+**Vəziyyət (18 Dek 2026, axşam):** 10 PNG gəldi (dd5f38ad) və 4 göz qırpma şəkli (6b3ca190). Qoşulub: **N1** `table_front_wood` (L1, S1, S3, S2 — ortaq `TableFront`), **N3** `tray_plate` (L1), **N4** `corkboard`, **N5** `doorway_night`, **N6** `name_tag_blank`, **N7** `desk_top_wood`, **N8** `phone_frame` (R1), göz qırpma `p2_{cafeman,bun,glasses}_table_blink` (yalnız göz qatı). N2 `table_tessa`, N10 `sugar_cube` — S2 işi (ayrıca). Ölçülər: `MUVEQQETI_VIZUALLAR_18DEK.md` §8.
+
 ## Ümumi başlanğıc
 
 Üç kanon vərəqi əlavə et (`docs/2d/ilora.png`, `docs/2d/lamir.png`, `docs/2d/tessa.png`) və aşağıdakı mətni olduğu kimi (SEKIL_PROMPTLARI.md §0 + HD qaydası; yeni mətn uydurulmayıb) yapışdır:
@@ -117,3 +119,23 @@ Qeyd (sahib qərarı): telefonun içindəki mesajlar şəkil deyil, dinamik inte
 15 foto: siyahı və promptun quruluşu `MUVEQQETI_VIZUALLAR_18DEK.md` §5. Qərar: U1–U4 tətbiqin içində, U5–U6 yüklənən. Hazırda 13-ü U4 (tətbiqə), 2-si U5 (yüklənən).
 
 **Həcm ölçüsü (18 Dek, ölçüldü):** foto 960×540 webp (q 80, `build-table-art.py` ilə eyni üsul). Hələ foto olmadığı üçün eyni üslublu 6 mövcud səhnə (`sehne/p3_*`) bu ölçüyə salınıb ölçüldü: **25–60 KB**, əksəriyyəti 25–35 KB (kafe 27, otaq 25, sinif 25, ofis 35, bazar 46, küçə 60). Tətbiqə gələcək: 13 × 25–45 KB ≈ **0,33–0,59 MB**; yüklənən U5: 2 × ≈ 50–90 KB. Həqiqi rəqəm fotolar gələndə ölçülüb bildiriləcək.
+
+## Əlavə (18 Dek): göz qırpma şəkilləri — 4 şəkil
+
+**Niyə lazımdır (yoxlanıb):** canlılıq qərarı — personaj təbii göz qırpır, göz kodla çəkilmir. İlora və Lamir masa pozalarında qırpma qatı var (onların danışan üzündən). Tessanın mövcud `chatgpt/agiz/21-Tessa-blink.png` şəkli **yeni masa pozasına uyğun gəlmir**: başqa rəsmdir (ayaq üstə poza, daha gənc üz nisbəti, göz və kirpik forması/miqyası fərqli) — yamaq kimi qoyulsa üz sıçrayar. Kafe işçisi, Nora (`bun`) və eynəkli qadın (`glasses`) üçün mövcud materiallarda (`sehne/p1_*_{neutral,talk,listen,smile}`, `p2_*_table`) gözü yumulu variant **yoxdur**. Hər şəkildən yalnız göz sahəsi kəsilib qat olur (ağız qatı kimi); qalan piksellər eyni olmalıdır, yoxsa üz, saç, geyim sıçrayar.
+
+**Necə:** eyni ChatGPT söhbətində (və ya yeni söhbətdə həmin şəkli əlavə edib) aşağıdakı promptu yapışdır. Hər biri üçün **istinad şəkli = cədvəldəki mənbə şəkil** (əlavə et).
+
+```
+Now the SAME image again, identical in every pixel except the eyes: both eyes gently closed in a natural, relaxed blink — the upper eyelid lowered to a soft curved line with the same lashes, no squint, no smile change, eyebrows unchanged. Same canvas size, same position, same transparent background, no other change.
+```
+
+| # | Fayl adı (yükləmə: `docs/ekran-v2/vizual/chatgpt/yeni/`) | İstinad (mənbə şəkil) | Ölçü | Harada |
+|---|---|---|---|---|
+| 11 | `table_tessa_blink.png` | `docs/ekran-v2/vizual/chatgpt/yeni/table_tessa.png` | 1024×1536, şəffaf | S2 (Tessa) |
+| 12 | `p2_cafeman_table_blink.png` | `docs/ekran-v2/vizual/chatgpt/sehne/p2_cafeman_table.png` | 1024×1536, şəffaf | S3, L1 (kafe işçisi) |
+| 13 | `p2_bun_table_blink.png` | `docs/ekran-v2/vizual/chatgpt/sehne/p2_bun_table.png` | 1024×1536, şəffaf | L1 (Nora) |
+| 14 | `p2_glasses_table_blink.png` | `docs/ekran-v2/vizual/chatgpt/sehne/p2_glasses_table.png` | 1024×1536, şəffaf | S1 təkrarı (ofis həmkarı) |
+
+Qəbul: Claude iki şəklin fərqini ölçür — fərq yalnız göz sahəsində olmalıdır (Tessanın danışan şəklində olduğu kimi: yalnız ağız, 109×58 px). Fərq başqa yerdədirsə, şəkil təkrar istənir. Həcm: hər qat ≈ 1–3 KB (ölçüləcək).
+Lazım deyil: R1 lövhəsindəki qonaq kartları və W1 dairəvi üzləri (statik kart/avatar, danışmır).

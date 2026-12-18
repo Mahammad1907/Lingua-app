@@ -12,13 +12,15 @@
 //  - The cup and the thing to add look the same whatever the answer: nothing on the table gives the answer away.
 //  - Pictures (owner 18 Dec 2026: no code-drawn things on a lesson screen): the cups, the milk jug and the sugar bowl are
 //    the approved illustrations (src/data/screens/askArt.ts, scripts/build-ask-art.py); the code only places and moves
-//    them, casts their contact shadows and draws the effects — the milk stream, the sugar going in and its ripple. Milk
-//    lightens the coffee (the milk cup's own picture fades in); sugar never changes the tea's colour.
+//    them, casts their contact shadows and draws the effects — the milk stream and the ripple. The sugar cubes are the
+//    owner's picture (sugar_cube); the code only drops them from the bowl into the tea, where they sink under the surface.
+//    Milk lightens the coffee (the milk cup's own picture fades in); sugar never changes the tea's colour.
 //    Bölmə 6's pictures are downloaded with the unit (RemoteImage, SAHIB_QERARLARI §7): one not on the phone yet (offline)
 //    is simply not drawn, with its shadow and effects — the task is solved from its words and the partner's answer, and
 //    a missing picture is never the learner's mistake.
-//    WAITING (SCREENS_WAITING): Tessa's table pose is the owner's (askArt ASK_POSE.F); until it comes her talking portrait
-//    stands in at the table poses' scale, the table's edge raised over its cut (askStage) — her hands are not seen.
+//    Tessa's table pose is the owner's (askArt ASK_POSE.F, 18 Dec 2026) with its open-mouth and closed-eyes layers (her head
+//    is not the talking face's): the mouth only while her own recording plays, the blinks, the same breathing. Until the
+//    three are on the phone her talking portrait stands in at the table poses' scale, the table's edge over its cut (askStage).
 //  - Layout (askStage, owner 18 Dec 2026): the voice bubble has its own column left of the partner (never over a face,
 //    hair or hands); the things are sized by the partner's hands and stand on the table; the scene grows into free height
 //    (SCENE_SCREENS / SCENE_GROW).
@@ -30,7 +32,7 @@ import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg';
 import { Text } from '../../AppText';
 import { withNames } from '../../../config/characters';
 import type { AskActData, VoiceTask } from '../../../data/designLessonTypes';
-import { ASK_ADD, ASK_CUP, ASK_POSE, type ArtSrc } from '../../../data/screens/askArt';
+import { ASK_ADD, ASK_CUBE, ASK_CUP, ASK_POSE, type ArtSrc, type PoseLayer } from '../../../data/screens/askArt';
 import { useRemoteImage } from '../../../utils/remoteImages';
 import { RemoteImage } from '../RemoteImage';
 import { TABLE_ART, TABLE_PLACE, TABLE_RATIO } from '../../../data/screens/tableArt';
@@ -62,8 +64,9 @@ const START_DELAY = 400;
 const BUBBLE_PLAY = 36;
 /** The no-picture note's height (one line: 17 + 2 × 4). */
 const NO_PIC_H = 25;
-/** Pouring: the jug's and the bowl's tilt (degrees, towards the cup); the sugar grains that go in. */
-const TILT = { milk: -38, sugar: -22 } as const, GRAINS = 5;
+/** Pouring: the jug's and the bowl's tilt (degrees, towards the cup); the sugar cubes that go in, their width (of the cup's:
+ *  a real cube is ~1.6 cm on a ~9 cm cup) and how far one sinks before it is gone (of its own height). */
+const TILT = { milk: -38, sugar: -22 } as const, CUBES = 2, CUBE_OF_CUP = 0.17, SINK = 1.1;
 
 export const isActTask = (t: unknown): t is ActTask => {
   const v = t as VoiceTask | null;
@@ -262,27 +265,41 @@ function Contact({ w }: { w: number }) {
     <Ellipse cx="50%" cy="50%" rx="50%" ry="50%" fill={`url(#c${id})`} /></Svg></View>;
 }
 
-/** A sugar grain falling from the bowl into the drink (`i`: its place in the handful), gone as it touches the surface. */
-function Grain({ i, drop, from, to, size }: { i: number; drop: { value: number }; from: { x: number; y: number }; to: { x: number; y: number }; size: number }) {
-  const dx = (i - (GRAINS - 1) / 2) * size * 0.9;
+/** A sugar cube (the owner's picture) falling from the bowl into the tea (`i`: the first or the second), turning a little;
+ *  under the surface line it sinks out of sight (the clip round the cubes ends there), then it is gone. */
+function Cube({ i, drop, from, to, w, h }: { i: number; drop: { value: number }; from: { x: number; y: number }; to: { x: number; y: number }; w: number; h: number }) {
+  const dx = (i - (CUBES - 1) / 2) * w * 0.7;
   const style = useAnimatedStyle(() => {
-    const p = Math.min(1, Math.max(0, drop.value * 1.6 - i * 0.15));
-    return { opacity: p > 0 && p < 1 ? 1 : 0, transform: [{ translateX: from.x + dx * (1 - p * 0.6) - size / 2 }, { translateY: from.y + (to.y - from.y) * p * p - size / 2 }, { rotate: `${i * 37 + p * 90}deg` }] };
+    const p = Math.min(1, Math.max(0, drop.value * 1.45 - i * 0.45));
+    // p² (falling) to the surface at 0.8, then sinking SINK of its height by 1.
+    const y = p < 0.8 ? from.y + (to.y - from.y) * (p / 0.8) * (p / 0.8) - h : to.y - h + SINK * h * (p - 0.8) / 0.2;
+    return { opacity: p > 0 && p < 1 ? 1 : 0, transform: [{ translateX: from.x + dx * (1 - p * 0.5) - w / 2 }, { translateY: y }, { rotate: `${(i ? -1 : 1) * (8 + p * 24)}deg` }] };
   });
-  return <Animated.View style={[s.grain, { width: size, height: size }, style]} />;
+  return <Animated.View style={[{ position: 'absolute', left: 0, top: 0, width: w, height: h }, style]}><Art src={ASK_CUBE.src} /></Animated.View>;
 }
 
-/** The partner's own table pose: İlora / Lamir (in the app), Tessa's once the owner's picture is in (askArt ASK_POSE.F). */
-const poseOf = (who: Partner): ArtSrc | undefined => (who === 'G' ? TABLE_ART.ilora.src : who === 'B' ? TABLE_ART.lamir.src : ASK_POSE.F);
+/** The partner's own table pose: İlora / Lamir (in the app; their head is the talking face's, so its layers fit), Tessa's
+ *  the owner's (downloaded with the unit) with its own two layers. */
+const poseOf = (who: Partner): ArtSrc | undefined => (who === 'G' ? TABLE_ART.ilora.src : who === 'B' ? TABLE_ART.lamir.src : ASK_POSE.F?.src);
+const layersOf = (who: Partner) => (who === 'F' ? ASK_POSE.F : undefined);
+
+/** A layer of a downloaded pose: always mounted (opacity 0 when off), so it never waits to load and never moves the face. */
+function PoseLayerImage({ l, on, w, h }: { l: PoseLayer; on: boolean; w: number; h: number }) {
+  return <RemoteImage id={remoteOf(l.src)} contentFit="fill" style={{ position: 'absolute', left: l.x * w, top: l.y * h, width: l.w * w, height: l.h * h, opacity: on ? 1 : 0 }} />;
+}
 
 /** The partner behind the table, in the box askStage gives: the table pose, or (no pose yet, or a downloaded one not on
- *  the phone) the talking portrait at the same scale — the raised table edge hides its cut. */
+ *  the phone) the talking portrait at the same scale — the raised table edge hides its cut. A pose with its own layers
+ *  (Tessa): the open mouth while her own recording's timeline is not closed, the closed eyes while she blinks — two
+ *  separate layers inside the same breathing picture (as TalkingFace's PoseLayers); no smile layer, so no smile. */
 function PartnerFigure({ who, pose, box, text, playing, smile }: { who: Partner; pose: ArtSrc | undefined; box: AskStage['fig']; text: string; playing: boolean; smile: boolean }) {
-  const { mouth, closed, breathe } = useFace(ROLE[who], text, playing, smile, box.h);
+  const own = pose ? layersOf(who) : undefined;
+  const { mouth, closed, breathe } = useFace(ROLE[who], text, playing, own ? false : smile, box.h);
   return <Animated.View style={[{ position: 'absolute', width: box.w, height: box.h, top: box.top, left: box.left }, breathe]}>
     {pose && remoteOf(pose) ? <RemoteImage id={remoteOf(pose)} style={StyleSheet.absoluteFill} contentFit="fill" />
       : <Image source={(pose as number | undefined) ?? TALKING_FACES[who].base} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />}
-    <FaceLayers face={TALKING_FACES[who]} mouth={mouth} closed={closed} sz={box.w} />
+    {own ? <><PoseLayerImage l={own.talk} on={Boolean(mouth)} w={box.w} h={box.h} /><PoseLayerImage l={own.blink} on={closed} w={box.w} h={box.h} /></>
+      : <FaceLayers face={TALKING_FACES[who]} mouth={mouth} closed={closed} sz={box.w} />}
   </Animated.View>;
 }
 
@@ -317,9 +334,10 @@ export function S2Stage({ t, playing, rate, onRate, keyboard }: { t: S2Controlle
   useEffect(() => { if (keyboard) report?.(rid, 0); }, [keyboard, report, rid]);
   const [w, setW] = useState(0);
   const h = keyboard ? KEYBOARD_FACE_H : Math.round(SCENE_FACE_H * art);
-  const own = poseOf(task.replyBy);
-  // A downloaded pose that is not on the phone yet: the talking portrait stands in.
-  const pose = useHas(own) ? own : undefined;
+  const own = poseOf(task.replyBy), layers = layersOf(task.replyBy);
+  // A downloaded pose that is not on the phone yet (or its mouth / eye layer): the talking portrait stands in.
+  const hasTalk = useHas(layers?.talk.src), hasBlink = useHas(layers?.blink.src);
+  const pose = useHas(own) && (!layers || (hasTalk && hasBlink)) ? own : undefined;
   const L = askStage(Math.max(w, 1), h, TABLE_RATIO, Boolean(pose));
   const still = useReducedMotion();
   const speaking = st.partnerSpeaking;
@@ -331,8 +349,8 @@ export function S2Stage({ t, playing, rate, onRate, keyboard }: { t: S2Controlle
   const zoomStyle = useAnimatedStyle(() => ({ transform: [{ scale: zoom.value }] }));
 
   // The thing poured in: the jug (the bowl) rises over the cup and tilts, then goes back. Milk: a stream from the spout
-  // and the milk cup's picture fades in (the coffee gets lighter). Sugar: a few grains fall in and a ripple spreads on the
-  // tea — its colour stays the same.
+  // and the milk cup's picture fades in (the coffee gets lighter). Sugar: two cubes fall in, sink under the surface and a
+  // ripple spreads on the tea — its colour stays the same.
   const mix = useSharedValue(0), tilt = useSharedValue(0), drop = useSharedValue(0), ripple = useSharedValue(0);
   const milk = act.tray.add === 'milk';
   useEffect(() => {
@@ -341,8 +359,8 @@ export function S2Stage({ t, playing, rate, onRate, keyboard }: { t: S2Controlle
     tilt.value = withSequence(withTiming(1, { duration: 350 }), withDelay(milk ? 600 : 500, withTiming(0, { duration: 350 })));
     if (milk) mix.value = withDelay(300, withTiming(1, { duration: 700 }));
     else {
-      drop.value = withDelay(330, withTiming(1, { duration: 520, easing: Easing.in(Easing.quad) }));
-      ripple.value = withDelay(560, withTiming(1, { duration: 900, easing: Easing.out(Easing.quad) }));
+      drop.value = withDelay(330, withTiming(1, { duration: 800, easing: Easing.linear })); // the fall's own curve is in Cube
+      ripple.value = withDelay(330 + 440, withTiming(1, { duration: 900, easing: Easing.out(Easing.quad) })); // the first cube in
     }
   }, [aux.poured, still, milk, mix, tilt, drop, ripple]);
   // Given: the cup slides back to the partner's edge of the table (the act's choice), and comes back for another try.
@@ -366,7 +384,8 @@ export function S2Stage({ t, playing, rate, onRate, keyboard }: { t: S2Controlle
   const pour = { x: surf.x + surf.rx * (milk ? -0.1 : 0.1), y: cupT - ch * (milk ? 0.12 : 0.3) };
   const a = (TILT[act.tray.add] * Math.PI) / 180, vx = addArt.lip.x * aw - aw / 2, vy = addArt.lip.y * ah - ah / 2;
   const tx = pour.x - (addL + aw / 2 + vx * Math.cos(a) - vy * Math.sin(a)), ty = pour.y - (addT + ah / 2 + vx * Math.sin(a) + vy * Math.cos(a));
-  const grain = Math.max(3, Math.round(cw * 0.06));
+  const hasCube = useHas(ASK_CUBE.src);
+  const cubeW = Math.max(6, Math.round(cw * CUBE_OF_CUP)), cubeH = Math.round(cubeW / ASK_CUBE.ratio);
   const back = L.things.base - L.things.given;
   // Slid back it is further away: its size at the edge (1 / NEAR), its baseline kept on the table (scaled from its bottom).
   const cupStyle = useAnimatedStyle(() => ({ transform: [{ translateY: -slide.value * back + (ch * slide.value * (1 - 1 / NEAR)) / 2 }, { scale: 1 - slide.value * (1 - 1 / NEAR) }] }));
@@ -398,10 +417,13 @@ export function S2Stage({ t, playing, rate, onRate, keyboard }: { t: S2Controlle
       {hasAdd ? <Animated.View style={[{ position: 'absolute', left: addL, top: addT, width: aw, height: ah }, restShade]}><Contact w={aw} /></Animated.View> : null}
       {/* The effects only with both pictures there (no stream out of nothing). */}
       {hasCup && hasAdd ? milk ? <Animated.View style={[s.stream, { left: Math.round(pour.x - 1.5), top: Math.round(pour.y), height: Math.max(0, Math.round(surf.y - pour.y)) }, streamStyle]} />
-        : <>
-          {Array.from({ length: GRAINS }, (_, i) => <Grain key={i} i={i} drop={drop} from={pour} to={surf} size={grain} />)}
+        : hasCube ? <>
+          {/* The cubes are clipped at the tea's surface line: below it they sink out of sight. */}
+          <View style={[s.cubes, { height: Math.round(surf.y) }]}>
+            {Array.from({ length: CUBES }, (_, i) => <Cube key={i} i={i} drop={drop} from={pour} to={surf} w={cubeW} h={cubeH} />)}
+          </View>
           <Animated.View style={[s.ripple, { left: surf.x - surf.rx, top: surf.y - surf.ry, width: surf.rx * 2, height: surf.ry * 2, borderRadius: surf.rx }, rippleStyle]} />
-        </> : null}
+        </> : null : null}
       {hasAdd ? <Animated.View style={[{ position: 'absolute', left: addL, top: addT, width: aw, height: ah }, adderStyle]}><Art src={addArt.src} /></Animated.View> : null}
     </View> : null}
     {w > 0 && noPictures ? <View style={[s.noPic, { top: h - EDGE - NO_PIC_H }]} accessibilityLiveRegion="polite">
@@ -452,7 +474,10 @@ export function S2Footer({ t, playing, recording, onBusy, suspended, snug, onNex
   const [tall, setTall] = useState({ key: '', h: 0 });
   const hold = (node: ReactNode, end = false) => <View style={{ minHeight: tall.key === t.cardKey ? tall.h : 0, justifyContent: end ? 'flex-end' : 'flex-start' }}
     onLayout={e => { const h = e.nativeEvent.layout.height; if (tall.key !== t.cardKey || h > tall.h + 0.5) setTall({ key: t.cardKey, h }); }}>{node}</View>;
-  if (st.phase === 'done') return hold(<MainButton label="Davam et" onPress={onNext} arrow />, true);
+  // AGENTS 7: after the answer the button is green when the task's result is right (as on S1 / S3 / L1, ResultPanel's
+  // 'correct'); a partial question or practice after a wrong one keeps the orange forward button (ResultPanel's partial / neutral).
+  // No arrow, like every after-answer button (the arrow is for forward buttons of teaching cards).
+  if (st.phase === 'done') return hold(<MainButton label="Davam et" tone={st.askResult?.correct && !st.askResult.partial ? 'green' : undefined} onPress={onNext} />, true);
   // The first graded question was wrong: the shared wrong panel; the answer itself is not shown (first wrong).
   if (st.phase === 'ask' && st.wrongPanel) return <ResultPanel tone="wrong" title="Bir daha baxaq" short={aux.graded?.short} mine={aux.said || undefined}
     onRule={onRule} onExplain={onExplain} onContinue={t.retryAsk} continueLabel="Yenidən cəhd et"
@@ -514,7 +539,7 @@ const s = StyleSheet.create({
   // L1's contact shadow round its 52 pt cup (−8 / −8, 14 high, 6 below), scaled with the thing (L1Boards b.contact).
   contact: { position: 'absolute', left: '-15%', right: '-15%' },
   stream: { position: 'absolute', width: 3, borderRadius: 1.5, backgroundColor: scene.milk },
-  grain: { position: 'absolute', left: 0, top: 0, borderRadius: 1, backgroundColor: scene.sugar },
+  cubes: { position: 'absolute', left: 0, right: 0, top: 0, overflow: 'hidden' },
   ripple: { position: 'absolute', borderWidth: 1.5, borderColor: scene.sugar },
   // The bubble as L1's scene bubbles (white, 24 round, the same shadow; its tail towards the one who speaks).
   bubble: { position: 'absolute', backgroundColor: d.surface, borderRadius: 24, paddingVertical: 8, paddingHorizontal: 10, gap: 4,

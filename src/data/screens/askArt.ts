@@ -15,6 +15,9 @@ export const ASK_ADD: Record<'milk' | 'sugar', { src: ArtSrc; ratio: number; lip
   milk: { src: { remote: 'milk_jug' }, ratio: 1.0601, lip: { x: 0.0054, y: 0.1124 } },
   sugar: { src: { remote: 'sugar_bowl' }, ratio: 0.9934, lip: { x: 0.5882, y: 0.4835 } },
 };
-/** Table poses made for S2 (the same canvas and scale as tableArt.ts). Tessa’s comes with the owner’s picture
- *  (p2_tessa_table_final.png); until then she is shown by her talking face. */
-export const ASK_POSE: Partial<Record<'F', ArtSrc>> = {};
+/** The sugar cube that falls from the bowl into the tea (width ÷ height). */
+export const ASK_CUBE = { src: { remote: 'sugar_cube' } as ArtSrc, ratio: 0.9057 };
+/** A layer over a table pose (fractions of the pose): `talk` the open mouth, `blink` the closed eyes. */
+export interface PoseLayer { src: ArtSrc; x: number; y: number; w: number; h: number }
+/** Table poses made for S2 (the same canvas and scale as tableArt.ts): Tessa’s (the owner’s pictures, 18 Dec 2026). */
+export const ASK_POSE: Partial<Record<'F', { src: ArtSrc; talk: PoseLayer; blink: PoseLayer }>> = { F: { src: { remote: 'table_tessa' }, talk: { src: { remote: 'table_tessa_talk' }, x: 0.454, y: 0.32, w: 0.1285, h: 0.0529 }, blink: { src: { remote: 'table_tessa_blink' }, x: 0.3812, y: 0.2386, w: 0.2869, h: 0.0571 } } };

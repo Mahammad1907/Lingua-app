@@ -26,7 +26,7 @@ import { ArtReport, useArtFit } from '../fit';
 import { AudioBar, Capsule } from '../parts';
 import { Avatar } from '../TaskScreens';
 import { StrangerPose } from '../TalkingFace';
-import { TableFront, tableShape } from './TableScene';
+import { HANDS_X, TableFront, tableUnder } from './TableScene';
 import { d, font, talk as tk } from '../theme';
 
 type Talk = VoiceTask & { dialogue: NonNullable<VoiceTask['dialogue']> };
@@ -278,7 +278,7 @@ export function S3Stage({ t, playing, rate, onRate, recording, small, keyboard }
     <Image source={t.place} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
     <View style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <StrangerPose art={t.art} text={aux.mouth || (st.line?.text ?? aux.lines[aux.lines.length - 1] ?? '')} playing={playing && Boolean(aux.mouth)} height={ph} left={FIG_LEFT + figW / 2} top={FIG_TOP} />
-      {w > 0 ? <TableFront w={w} table={tableShape(w, tableTop)} /> : null}
+      {w > 0 ? <TableFront w={w} table={tableUnder(w, tableTop, FIG_LEFT + figW / 2 + (HANDS_X[0] - 0.5) * ph * TABLE_RATIO, FIG_LEFT + figW / 2 + (HANDS_X[1] - 0.5) * ph * TABLE_RATIO)} /> : null}
     </View>
     <View style={[s.col, { left: FIG_LEFT + figW + COL_GAP }, small && s.colPlain]}>
       <View style={s.card} accessibilityLabel={small || reveal ? role.name : `${role.name}. ${role.mood}. ${role.reason}`}>

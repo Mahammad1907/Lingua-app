@@ -2,14 +2,15 @@
 // plan v3/R1_plan.md. Reading only: nothing here is read aloud before the answer (R1 rule), so no onSay.
 // Tap a note, then a guest (Codex Q9: tap-tap is the main way for the pilot; dragging is not built yet).
 import { Image } from 'expo-image';
-import { useContext, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useContext, useEffect, useState } from 'react';
+import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { Text } from '../../AppText'; // system font size capped (MAX_FONT_SCALE), as on every lesson screen
 import type { ChoiceTask, DragTask, Guest, Who } from '../../../data/designLessonTypes';
 import { ART_MIN, useArtFit, useArtLayout } from '../fit';
 import { DenseFit } from '../parts';
 import { Avatar } from '../TaskScreens';
-import { d } from '../theme';
+import { R1_PROPS } from '../../../data/screens/tableArt';
+import { d, scene } from '../theme';
 import { practiceOrder } from './practice';
 
 const ART = {
@@ -32,6 +33,11 @@ const FIG_RATIO = 388 / 545;
 /** The pin (cut/pushpin.webp, 72×104): drawn PIN_W wide; its needle's tip (column 0.093, the last row) pierces the note
  *  PIN_IN below the paper's top edge, at the note's middle. */
 const PIN_W = 18, PIN_H = PIN_W * 104 / 72, PIN_TIP_X = 0.093, PIN_IN = 5;
+/** The blank name badge on the glasses guest's chest (N6 name_tag_blank): BADGE_W pt wide. */
+const BADGE_W = 24;
+/** The phone's body (N8 phone_frame, three parts: R1_PROPS.phone) round the chat: as wide as the phone, its pixels → pt by
+ *  that width; the chat sits PHONE_TUCK pt under the body's inner edge all round (no gap at the round corners). */
+const PHONE = R1_PROPS.phone, PHONE_TUCK = 2;
 
 /** Full height of the scene at art 1 (guests strip + cork board); it shrinks with the picture factor like every picture. */
 const SCENE_H = 350;
@@ -47,6 +53,10 @@ const MIN_H = 310;
  *  so a handed note and a note still on the board never overlap (the board's upper notes sit a further 20 pt down: their
  *  pin, PIN_H − PIN_IN above the paper, stays under the handed row). */
 const HELD_W = 70, HELD_TOP = 3, HELD_H = Math.ceil(HELD_W * 306 / 320), NOTES_TOP = STRIP_ALL + HELD_TOP + HELD_H + 4, NOTE_STEP = 20;
+/** After the check, with every note handed (coordinator, 18 Dec 2026 — rule 9: on a 360×640 phone the result state
+ *  scrolled 28 pt): the board's row holds only empty places, so it goes — the scene ends DONE_PAD under the handed notes.
+ *  The guests and their notes stay where they were (the scene keeps its top); only the empty cork below goes. */
+const DONE_PAD = 10, DONE_H = NOTES_TOP + DONE_PAD;
 
 function Paper({ kind, width, children }: { kind: typeof PAPER[number]; width: number; children: React.ReactNode }) {
   const h = kind === 'torn' ? width * 271 / 320 : width * 306 / 320;
@@ -71,10 +81,12 @@ function GuestCard({ guest, label, height, children, zone, mark, faded, onPress 
   <Pressable accessibilityRole="button" accessibilityLabel={label} disabled={!onPress} onPress={onPress}
     style={[n.guest, { height }, zone && n.zone, mark === 'correct' && n.right, mark === 'wrong' && n.wrong, faded && { opacity: .55 }]}>
     <View style={n.guestClip}>
-      {guest.door ? <View style={[n.door, guest.door === 'out' && n.doorOut]}><View style={n.snow} /></View> : null}
+      {/* The doorway (N5, owner's drawing): the code keeps only its light — dimmer for a guest who comes in from the night. */}
+      {guest.door ? <Image source={R1_PROPS.door} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} /> : null}
+      {guest.door === 'in' ? <View style={[StyleSheet.absoluteFill, { backgroundColor: scene.doorShade, opacity: scene.doorInDim }]} /> : null}
       <View style={[n.figure, { height: figH, width: figH * FIG_RATIO }]}>
         <Image source={ART[guest.art]} style={StyleSheet.absoluteFill} contentFit="contain" />
-        {guest.blankBadge ? <View style={n.badge}><View style={n.badgeBand} /></View> : null}
+        {guest.blankBadge ? <Image source={R1_PROPS.badge} style={[n.badge, { height: BADGE_W * R1_PROPS.badgeRatio }]} contentFit="contain" accessible={false} /> : null}
       </View>
       {guest.door ? <Image source={ART.bag} style={n.bag} contentFit="contain" /> : null}
     </View>
@@ -94,10 +106,13 @@ export function NotesBoard({ task, placed, onChange, marks, disabled, fixed, mea
   const [selected, setSelected] = useState('');
   const [width, setWidth] = useState(0);
   // Pictures shrink first (rule 9), but never below the size where three notes still fit on the board under the guests.
-  const height = Math.max(MIN_H, Math.round(SCENE_H * Math.max(art, ART_MIN)));
+  const heldOf = (note: string) => Object.entries(placed).find(([, v]) => v === note)?.[0];
+  const done = Boolean(disabled) && task.chips.every(c => heldOf(c));
+  const height = done ? DONE_H : Math.max(MIN_H, Math.round(SCENE_H * Math.max(art, ART_MIN)));
+  // Done, its height is fixed (not the pictures' to shrink): out of the fitting, as a face with the keyboard up.
+  useEffect(() => { if (done) onArt?.({ nativeEvent: { layout: { height: 0 } } } as LayoutChangeEvent); }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
   const board = height - STRIP_ALL - 12;
   const noteW = Math.min(98, Math.round(board * 0.5), Math.floor((height - 6 - NOTES_TOP - NOTE_STEP) / 0.96));
-  const heldOf = (note: string) => Object.entries(placed).find(([, v]) => v === note)?.[0];
   // Kömək may hand over the very note that is lifted: drop the lift, so it cannot be taken off the locked guest (review).
   // (React's “state from a changed prop” pattern, not an effect: no extra render pass.)
   const [lockedFor, setLockedFor] = useState(fixed);
@@ -114,9 +129,10 @@ export function NotesBoard({ task, placed, onChange, marks, disabled, fixed, mea
     onChange({ ...rest, [guest]: selected }); setSelected('');
   };
   const guests = task.people.map(p => ({ ...p, guest: task.guests?.[p.id] })).filter(p => p.guest);
-  return <View onLayout={e => { onArt?.(e); setWidth(e.nativeEvent.layout.width); }} style={[n.scene, { height }]}>
+  return <View onLayout={e => { if (!done) onArt?.(e); setWidth(e.nativeEvent.layout.width); }} style={[n.scene, { height }]}>
     <Image source={ART.room} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="top" />
-    <View style={[n.board, { top: STRIP_ALL + 12 }]} />
+    {/* The cork board (N4, owner's drawing; its wooden frame along the top). */}
+    <View style={[n.board, { top: STRIP_ALL + 12 }]}><Image source={R1_PROPS.cork} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="top" accessible={false} /></View>
     {/* The strip holds the handed-notes row too (a note outside its parent's box could not be tapped on Android). */}
     <View pointerEvents="box-none" style={[n.strip, { height: NOTES_TOP - 6, gap: dense ? 6 : 8 }]}>
       {guests.map(p => {
@@ -135,7 +151,7 @@ export function NotesBoard({ task, placed, onChange, marks, disabled, fixed, mea
     </View>
     {/* box-none: the empty parts of the board row must not swallow a tap on a handed note above it (its lower part
         reaches into this row — Codex R1 risk 3, seen in the browser 16 Dec 2026). */}
-    <View pointerEvents="box-none" style={[n.notes, { top: NOTES_TOP, bottom: 6 }]}>
+    {done ? null : <View pointerEvents="box-none" style={[n.notes, { top: NOTES_TOP, bottom: 6 }]}>
       {(mixed ? practiceOrder(task.chips) : task.chips).map((c, at) => {
         const i = task.chips.indexOf(c); // the paper stays with its note; only the place on the board changes
         const given = Boolean(heldOf(c));
@@ -151,7 +167,7 @@ export function NotesBoard({ task, placed, onChange, marks, disabled, fixed, mea
             </Pressable>}
         </View>;
       })}
-    </View>
+    </View>}
   </View>;
 }
 
@@ -162,10 +178,15 @@ export function ChatPickBoard({ task, choice, onPick, shown, mark, disabled }: {
   task: ChoiceTask; choice: string; onPick: (v: string) => void; shown: string[]; mark?: 'correct' | 'wrong'; disabled?: boolean;
 }) {
   const dense = useContext(DenseFit);
+  const [devW, setDevW] = useState(0);
   const chat = task.chatPick!;
+  // The body's pixels in pt: as wide as the phone (measured; 300 until then — it is laid out once before it is shown).
+  const k = (devW || 300) / PHONE.w;
   return <View style={[n.desk, dense && { padding: 6 }]}>
-    <View style={[n.device, dense && { padding: 6 }]}>
-      <View style={n.screen}>
+    {/* The desk (N7) and the phone's body (N8): the owner's drawings; the chat inside is the app's own interface. */}
+    <Image source={R1_PROPS.desk} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
+    <View style={n.device} onLayout={e => setDevW(e.nativeEvent.layout.width)}>
+      <View style={[n.screen, { marginTop: PHONE.inTop * k - PHONE_TUCK, marginBottom: PHONE.inBot * k - PHONE_TUCK, marginHorizontal: PHONE.side * k - PHONE_TUCK, borderRadius: PHONE.radius * k }]}>
         <View style={[n.bar, dense && { paddingVertical: 6, marginBottom: 4 }]}><Text style={n.barTitle}>{chat.group}</Text><Text style={n.barSub}>{chat.members} nəfər</Text></View>
         <View style={{ gap: dense ? 4 : 6, paddingHorizontal: 8, paddingBottom: 8 }}>
           {chat.lines.map(l => {
@@ -183,6 +204,11 @@ export function ChatPickBoard({ task, choice, onPick, shown, mark, disabled }: {
           })}
         </View>
       </View>
+      <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        <Image source={PHONE.top} style={{ position: 'absolute', left: 0, right: 0, top: 0, height: PHONE.topH * k }} contentFit="fill" accessible={false} />
+        <Image source={PHONE.mid} style={{ position: 'absolute', left: 0, right: 0, top: PHONE.topH * k, bottom: PHONE.botH * k }} contentFit="fill" accessible={false} />
+        <Image source={PHONE.bot} style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: PHONE.botH * k }} contentFit="fill" accessible={false} />
+      </View>
     </View>
   </View>;
 }
@@ -197,18 +223,14 @@ const n = StyleSheet.create({
   zone: { borderColor: d.violetLight, borderStyle: 'dashed' },
   right: { borderColor: d.green },
   wrong: { borderColor: d.red },
-  door: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderWidth: 5, borderBottomWidth: 0, borderColor: '#8A5A3C', borderTopLeftRadius: 12, borderTopRightRadius: 12, backgroundColor: '#2E3D72' },
-  doorOut: { backgroundColor: '#3C4F86' },
-  snow: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, opacity: .25, backgroundColor: '#fff' },
   bag: { position: 'absolute', left: 2, bottom: 2, width: 30, height: 35 },
-  badge: { position: 'absolute', left: '55%', top: '44%', width: 24, height: 17, borderRadius: 3, backgroundColor: '#fff', overflow: 'hidden', transform: [{ rotate: '-4deg' }], shadowColor: '#000', shadowOpacity: .35, shadowRadius: 1, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
-  badgeBand: { height: 5, backgroundColor: '#DC2626' },
+  badge: { position: 'absolute', left: '55%', top: '44%', width: BADGE_W, transform: [{ rotate: '-4deg' }] },
   caption: { height: CAP_H, marginBottom: CAP_GAP, justifyContent: 'flex-end', alignItems: 'center' },
   name: { backgroundColor: '#fff', borderRadius: 12, paddingHorizontal: 10, fontSize: 15, lineHeight: 20, fontWeight: '800', color: d.ink, overflow: 'hidden' },
   says: { backgroundColor: '#fff', borderTopLeftRadius: 12, borderTopRightRadius: 12, borderBottomRightRadius: 12, borderBottomLeftRadius: 4, paddingHorizontal: 5, paddingVertical: 2, maxWidth: '100%', shadowColor: '#1C1A2E', shadowOpacity: .16, shadowRadius: 4, shadowOffset: { width: 0, height: 3 }, elevation: 2 },
   saysText: { fontSize: 13, lineHeight: 16, fontWeight: '800', color: d.ink, textAlign: 'center' },
   held: { position: 'absolute', alignSelf: 'center', zIndex: 6, shadowColor: '#281405', shadowOpacity: .35, shadowRadius: 3, shadowOffset: { width: 0, height: 3 }, elevation: 4 },
-  board: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: '#C99A66', borderTopWidth: 6, borderTopColor: '#9C6B45', borderTopLeftRadius: 22, borderTopRightRadius: 22 },
+  board: { position: 'absolute', left: 0, right: 0, bottom: 0, borderTopLeftRadius: 22, borderTopRightRadius: 22, overflow: 'hidden' },
   notes: { position: 'absolute', left: 8, right: 8, flexDirection: 'row', zIndex: 5 },
   noteCol: { flex: 1, alignItems: 'center' },
   note: { shadowColor: '#3C1E0A', shadowOpacity: .28, shadowRadius: 2, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
@@ -219,9 +241,9 @@ const n = StyleSheet.create({
   spot: { borderWidth: 2, borderStyle: 'dashed', borderColor: 'rgba(255,255,255,.75)', borderRadius: 12 },
   noteTextBox: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8, paddingTop: 6 },
   noteText: { textAlign: 'center', color: '#23306B', fontWeight: '800' },
-  desk: { borderRadius: 24, overflow: 'hidden', backgroundColor: '#B98251', padding: 11, alignItems: 'center' },
-  device: { width: '100%', maxWidth: 320, borderRadius: 30, backgroundColor: '#1E1B2E', padding: 9 },
-  screen: { borderRadius: 22, backgroundColor: '#F6F4FB', overflow: 'hidden' },
+  desk: { borderRadius: 24, overflow: 'hidden', padding: 11, alignItems: 'center' },
+  device: { width: '100%', maxWidth: 320 },
+  screen: { backgroundColor: '#F6F4FB', overflow: 'hidden' },
   bar: { flexDirection: 'row', alignItems: 'baseline', gap: 8, paddingVertical: 9, paddingHorizontal: 16, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#E4E1EE', marginBottom: 6 },
   barTitle: { fontSize: 16, fontWeight: '800', color: d.ink },
   barSub: { fontSize: 13, fontWeight: '700', color: d.inkSoft },

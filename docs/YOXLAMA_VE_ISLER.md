@@ -688,7 +688,7 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 
 ### 🆕 18 Dek (Faza 0)
 - **9 şəkil** prioritet sırası ilə: `docs/ekran-v2/vizual/SEKIL_SORGUSU_FAZA0.md` (1 `table_tessa` + ağzı açıq variant, 2 `sugar_cube`, 3 `table_front_wood`, 4 `tray_plate`, 5–9 R1).
-- ✅ Qərar verildi (sahib, 18 Dek): Ali və Murad üçün şəkil yoxdur — R1 `d4_c07` təkrarı İlora, Lamir və Nora ilə qurulur; ofis həmkarı və Nora mövcud qadın səsində qalır; R1 pini tünd bənövşəyi; HD şəkillərin +229 KB həcmi təsdiq; mövcud personaj heyəti və Bölmə 7-dən Bili — AGENTS 26, 27.
+- ✅ Qərar verildi (sahib, 18 Dek): Ali və Murad üçün şəkil yoxdur — R1 `d4_c07` təkrarı İlora, Lamir və Nora ilə qurulur; ofis həmkarı və Nora mövcud qadın səsində qalır; R1 pini tünd bənövşəyi; HD şəkillərin +229 KB həcmi təsdiq; sahibin yeni şəkilləri (masa, L1 boşqabı, R1 lövhə/qapı/ad kartı/masa üstü/telefon çərçivəsi, 3 göz qırpma qatı) üçün tətbiqə +151 KB (154 536 bayt) təsdiq; mövcud personaj heyəti və Bölmə 7-dən Bili — AGENTS 26, 27.
 
 
 ### 17 Dek (S1 → S3 → S2 tapşırığı)
