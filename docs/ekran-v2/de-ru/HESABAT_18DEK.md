@@ -76,3 +76,7 @@ Diqqət: "sürüşən/uyğunlaşmayan" kart sayı artdı (DE 271 → 313, RU 300
 9. `check-all` (NODE_PATH ilə): 64 keçdi, 0 səhv.
 10. Yoxlama: yalnız 360x640 (əsas ölçü). 390x844 və başqa ölçülər sonrakı keçidə qalıb.
 11. Dəyişikliklər commit edilməyib.
+
+## Əlavə (18 Dek, CI nəticəsi)
+- Dərs çipi (KindChip) əvvəlki vəziyyətinə qaytarıldı: GitHub-un 360×640/360×740 ölçüsündə 2 sətrə keçəndə u2d3a_c04 3–5 pt sürüşdü, `maxWidth` ilə bir sətirdə isə 63–75 kartda “kəsik mətn” oldu (yerli Chromium-da hər ikisi sığırdı). Çipin DE/RU sığması qalan işdir: qısa başlıq variantı (məs. “DƏRS 3 · NÖV”) dar ekranda — sahibin dizayn qərarı ilə.
+- `choice` daxili boşluğu 8 → 4 (Azərbaycan 3 sətirlik seçimlər hündürləşməsin).

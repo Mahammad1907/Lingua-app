@@ -91,7 +91,7 @@ export function KindChip({ kind, icon, tight, inRow }: { kind: string; icon: Ico
   const caption = useContext(LessonCaption);
   return <View style={[s.kind, inRow && s.kindInRow]} accessibilityLabel={caption ? `${caption}, ${kind}` : kind}>
     <Icon name={icon} size={16} color={d.purple} />
-    <Text style={[s.kindText, tight && { letterSpacing: 0 }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={LONG_WORD_SCALE}>{caption ? `${upAz(caption)} · ` : ''}{upAz(kind)}</Text>
+    <Text style={[s.kindText, tight && { letterSpacing: 0 }]} numberOfLines={1}>{caption ? `${upAz(caption)} · ` : ''}{upAz(kind)}</Text>
   </View>;
 }
 export function Chip({ label }: { label: string }) {
@@ -370,7 +370,7 @@ export const ds = StyleSheet.create({
 });
 
 const s = StyleSheet.create({
-  kind: { alignSelf: 'flex-start', maxWidth: '100%', flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: d.purpleSoft, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 5 },
+  kind: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: d.purpleSoft, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 5 },
   kindInRow: { flexShrink: 1, minWidth: 0 },
   kindText: { flexShrink: 1, color: d.purple, fontSize: 14, letterSpacing: .6, ...font.extrabold },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 18, paddingTop: 6, paddingBottom: 10 },
