@@ -30,7 +30,8 @@ export function skillOf(task: DesignTask): Skill {
       return 'writing';
     case 'choice': case 'drag': case 'profile':
       // L1 “Kimə?” (V2): the lines are heard from the people at the table (give), not from one recording.
-      return task.audio || (task.type === 'choice' && task.give) ? 'listening' : 'reading';
+      // L1 “Hazırla”: the order is heard (the dialog's text is hidden until the check).
+      return task.audio || (task.type === 'choice' && (task.give || task.prepare)) ? 'listening' : 'reading';
     case 'match': return 'reading';
     default: return 'reading';
   }

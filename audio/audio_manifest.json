@@ -806,7 +806,8 @@
    "text": "I'm fine, thanks.",
    "say": "I'm fine, thanks.",
    "sources": [
-    "a1_en_b1_v2_d4/d4_c05"
+    "a1_en_b1_v2_d4/d4_c05",
+    "a1_en_b1_v2_d4/d4_p3/review"
    ]
   },
   {
@@ -825,7 +826,8 @@
    "text": "I'm not great.",
    "say": "I'm not great.",
    "sources": [
-    "a1_en_b1_v2_d4/d4_c05/review"
+    "a1_en_b1_v2_d4/d4_c05/review",
+    "a1_en_b1_v2_d4/d4_p3"
    ]
   },
   {
@@ -3157,7 +3159,8 @@
    "sources": [
     "a1_en_b5_d8/u5d8_c13",
     "a1_en_b5_exam/u5x_c07",
-    "a1_en_b6_d2/u6d2_c07"
+    "a1_en_b6_d2/u6d2_c07",
+    "a1_en_b6_d5/u6d5_c08/review"
    ]
   },
   {
@@ -4396,7 +4399,8 @@
     "a1_en_b1_v2_d4/d4_c05",
     "a1_en_b1_v2_d4/d4_c05/review",
     "a1_en_b1_v2_d4/d4_c10",
-    "a1_en_b1_v2_d4/d4_c11"
+    "a1_en_b1_v2_d4/d4_c11",
+    "a1_en_b1_v2_d4/d4_p3/review"
    ]
   },
   {
@@ -4425,7 +4429,8 @@
    "say": "I'm OK, thanks.",
    "sources": [
     "a1_en_b1_v2_d4/d4_c10/review",
-    "a1_en_b1_v2_d4/d4_c11/review"
+    "a1_en_b1_v2_d4/d4_c11/review",
+    "a1_en_b1_v2_d4/d4_p3"
    ]
   },
   {
@@ -19229,7 +19234,9 @@
    "text": "tea",
    "say": "tea",
    "sources": [
-    "a1_en_b2_d1a/u2d1a_c09/review"
+    "a1_en_b2_d1a/u2d1a_c09/review",
+    "a1_en_b6_d5/u6d5_c08",
+    "a1_en_b6_d5/u6d5_c08/review"
    ]
   },
   {
@@ -25689,7 +25696,8 @@
    "text": "I'm fine, thanks.",
    "say": "I'm fine, thanks.",
    "sources": [
-    "a1_en_b1_v2_d4/d4_c05/review"
+    "a1_en_b1_v2_d4/d4_c05/review",
+    "a1_en_b1_v2_d4/d4_p3"
    ]
   },
   {
@@ -26126,7 +26134,8 @@
    "say": "I'm not great.",
    "sources": [
     "a1_en_b1_v2_d4/d4_c05",
-    "a1_en_b3_d5a/u3d5a_c05"
+    "a1_en_b3_d5a/u3d5a_c05",
+    "a1_en_b1_v2_d4/d4_p3/review"
    ]
   },
   {
@@ -29793,6 +29802,16 @@
    "say": "Sure.",
    "sources": [
     "a1_en_b6_d6/u6d6_c02/review"
+   ]
+  },
+  {
+   "id": "strangerM_fd4d8cfc86",
+   "role": "strangerM",
+   "text": "Sure. Anything else?",
+   "say": "Sure. Anything else?",
+   "sources": [
+    "a1_en_b6_d5/u6d5_c08",
+    "a1_en_b6_d5/u6d5_c08/review"
    ]
   },
   {

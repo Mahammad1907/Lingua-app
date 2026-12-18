@@ -56,6 +56,13 @@ function checkOne(where, t, main) {
       if (!ex.answers.split(' / ').some(a => norm(a) === norm(t.answer))) bad(where, `izahdakı cavab (“${ex.answers}”) tapşırığın cavabı deyil (“${t.answer}”)`);
       if (!quote) bad(where, 'səhnə tapşırığında deyilən cümlə (“…”) yoxdur');
       else if (!has(ex.example, quote)) bad(where, `izahın nümunəsi (“${ex.example}”) tapşırıqdakı cümlə (“${quote}”) deyil`);
+    } else if (t.give) {
+      // L1 “Kimə?” (V2, Faza 1 d4_p3): the answer is the label of the person who gets the item; the explanation names that
+      // person first (“{B} — I'm not great.”) and its example is the line that person says in the task.
+      const target = t.give.people.find(p => p.label === t.answer);
+      if (norm(ex.answers.split(' — ')[0]) !== norm(t.answer)) bad(where, `izahdakı cavab (“${ex.answers}”) tapşırığın cavabı (“${t.answer}”) ilə başlamır`);
+      if (!target) bad(where, `cavab (“${t.answer}”) lövhədəki adam deyil`);
+      else if (!has(ex.example, target.line) || !has(ex.answers, target.line)) bad(where, `izah (“${ex.answers}” / “${ex.example}”) hədəfin sətri (“${target.line}”) deyil`);
     } else if (/[a-z]/i.test(t.answer) && !/[əğıöüşçƏĞİÖÜŞÇ]/.test(t.answer)) {
       if (!ex.answers.split(' / ').some(a => norm(a) === norm(t.answer))) bad(where, `izahdakı cavab (“${ex.answers}”) tapşırığın cavabı deyil (“${t.answer}”)`);
       if (!has(ex.example, t.answer) && !has(t.answer, ex.example)) bad(where, `izahın nümunəsi (“${ex.example}”) cavabı (“${t.answer}”) göstərmir`);
@@ -111,8 +118,34 @@ for (const lesson of designLessons) {
   }
 }
 
+// Pool overrides still waiting for the owner (SCREENS_WAITING) are not in the app's lessons, but they are checked the same
+// way now, so a waiting task is already right when it is let in (Faza 1, 18 Dec 2026).
+const { rawDesignLessons } = require('../src/data/designLessons.ts');
+const { withScreens } = require('../src/data/screens/index.ts');
+const { SCREENS_ON, SCREENS_WAITING } = require('../src/config/screensPilot.ts');
+let waiting = 0, giveProbe;
+for (const raw of rawDesignLessons) {
+  if (!(raw.pool ?? []).some(c => SCREENS_WAITING.has(c.id))) continue;
+  const full = withScreens(raw, SCREENS_ON, new Set());
+  for (const t of full.pool ?? []) {
+    if (!SCREENS_WAITING.has(t.id) || !t.screen || !L.isTask(t)) continue;
+    waiting++;
+    checkOne(`${raw.id} ${t.id} (gözləyir)`, t);
+    if (t.review) checkOne(`${raw.id} ${t.id} (gözləyir, təkrar)`, L.reviewTask(full, t.id), t);
+    if (t.give && !giveProbe) giveProbe = t;
+  }
+}
+// Broken copies of an L1 pool task must fail (the give branch above).
+for (const t of [giveProbe, ...designLessons.flatMap(l => (l.pool ?? []).filter(c => c.give))].filter(Boolean).slice(0, 1)) {
+  const other = t.give.people.find(p => p.label !== t.answer);
+  const broken = (name, copy) => { const before = problems.length; checkOne('sınaq', copy); if (problems.splice(before).length === 0) problems.push(`sınıq nüsxə tutulmadı: ${name}`); };
+  const withEx = e => ({ ...t, variants: t.variants.map(v => ({ ...v, explain: { ...v.explain, ...e } })) });
+  broken('başqa adamın adı', withEx({ answers: `${other.label} — ${other.line}` }));
+  broken('başqa adamın sətri', withEx({ answers: `${t.answer} — ${other.line}`, example: other.line }));
+}
+
 if (problems.length) {
   console.log(`check-pools: ${problems.length} problem:\n${problems.join('\n')}`);
   process.exit(1);
 }
-console.log(`check-pools: ${n} pool tapşırığı (və təkrar versiyaları) — izah tapşırığın özünə aiddir, ad/cins uyğundur, təkrar başqa vəziyyətdir; hərf-hərf audio dərslərdəki kimidir.`);
+console.log(`check-pools: ${n} pool tapşırığı (+${waiting} gözləyən) (və təkrar versiyaları) — izah tapşırığın özünə aiddir, ad/cins uyğundur, təkrar başqa vəziyyətdir; hərf-hərf audio dərslərdəki kimidir.`);

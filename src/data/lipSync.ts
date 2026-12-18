@@ -355,6 +355,7 @@ export const LIP_SYNC: Record<string, Partial<Record<LipRole, string>>> = {
   "Sugar?": { boy: 'X2A4B11X3', friend: 'X2B13X2' },
   "Sure! 👍": { boy: 'X1B2A2O6X1', friend: 'X1B12X1' },
   "Sure! 😊": { boy: 'X1B2A2O6X1', friend: 'X1B8X1' },
+  "Sure. Anything else?": { strangerM: 'X2B6X8B3E5A4O3X5' },
   "Sure. Here you go.": { girl: 'X1B10X7B2E4B2A3O2X1', boy: 'X1B8X7B2E3B3O4X1', friend: 'X1B7O3B5X5E7X1B2A3O4X2' },
   "Sure.": { girl: 'X1B6X2', friend: 'X2B9X1' },
   "Tea or coffee?": { girl: 'X1E8O2X2A4X2E5X1', boy: 'X1B2E4B3X1B2A4X2E6X1' },

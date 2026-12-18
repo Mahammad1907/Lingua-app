@@ -112,6 +112,7 @@ const SPEAKER_CALLS = [
   'speak(t, 0.85, false, voice ?? roleOfWho(who, genderContext(task)))', // sayAs: live chat “Sorry?” in the voice of the turn's partner (its written stranger voice first, 18 Dec 2026)
   // V2 L1 “Kimə?”: each person's line, and the target's “Thanks!”, in the voice the data names (give.people[].voice).
   'speak(p.line, 0.85, true, p.voice, ok => { if (ok) setGiveHeard(h => h.includes(p.label) ? h : [...h, p.label]); then?.(ok); })',
+  'speak(prep.thanks.text, 0.85, false, roleOfWho(prep.thanks.from, genderContext(task)))', // L1 “Hazırla”: the customer who takes the tray thanks in their own voice (Faza 1)
   'speak(give.thanks, 0.85, false, to?.voice)',
   // V2 S1 “Danış” (17 Dec 2026): the partner's line in their own voice (roleForText of the task) — the phone call card's
   // ▶ and speed, and the line playing once by itself when the card opens.
