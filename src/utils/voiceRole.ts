@@ -5,27 +5,28 @@
 import type { VoiceRole } from '../config/voices';
 
 type Who = 'M' | 'G' | 'B' | 'F' | 'other';
-interface Line { from: Who | 'me'; text: string }
+type SV = 'strangerF' | 'strangerM';
+interface Line { from: Who | 'me'; text: string; voice?: SV }
 /** The fields of a task that carry speech (any task type; missing fields are simply absent). */
 export interface VoicedTask {
   type: string; prompt?: string; speaker?: 'mascot' | 'G' | 'B' | 'F'; audio?: string; reply?: string; replyBy?: 'G' | 'B' | 'F';
-  heard?: { who: Who; name?: string; sub?: string };
+  heard?: { who: Who; name?: string; sub?: string; voice?: SV };
   repeat?: unknown; answer?: string;
   situation?: { who?: string; replies?: { text: string }[] };
   /** V2 S3: the partner's lines (and branch lines) and each turn's repair line. */
   dialogue?: { steps: ({ kind: 'partner'; text: string; branches?: Record<string, string> } | { kind: 'learner'; repair?: string })[] };
   /** V2 S2: the partner's answer, thanks and repair. */
   act?: { answer: string; thanks: string; repair: string };
-  gap?: { speaker?: Who; before: string; after: string };
+  gap?: { speaker?: Who; before: string; after: string; voice?: SV };
   dialog?: Line[];
-  chat?: { partner?: string; from: Who; lines: Line[]; reply?: string };
-  thread?: { partner?: string; from: Who; lines: Line[]; replies?: string[] };
+  chat?: { partner?: string; from: Who; lines: Line[]; reply?: string; voice?: SV };
+  thread?: { partner?: string; from: Who; lines: Line[]; replies?: string[]; voice?: SV };
   mode?: string; callReact?: { who: Who; text: string };
   /** L1 “Kimə?”: each person's line in the voice the data names (designLessonTypes GivePerson). */
   give?: { people: { label: string; voice: VoiceRole; line: string }[]; thanks: string };
   /** Match rows. “Söhbəti sırala / tamamla” (mode 'order'): en is only the turn number and az is the line; in the word
    *  version (utils/orderGaps) az is the missing word and `line` is the sentence with “___”. In other modes en is the line. */
-  rows?: { en: string; az?: string; line?: string; from?: Who | 'me' }[];
+  rows?: { en: string; az?: string; line?: string; from?: Who | 'me'; voice?: SV }[];
 }
 
 /** The key a recording is found by: the text as the screen shows it, without “…” and extra spaces. */
@@ -85,7 +86,7 @@ export function voicedLines(task: VoicedTask): { role: VoiceRole; text: string }
   if (audio) {
     if (task.type === 'voice' && task.repeat) add('narrator', audio); // the model phrase to imitate
     else if (task.type === 'voice') add(counterpart, audio);
-    else add(roleOfWho(task.heard?.who ?? quote?.who ?? 'other', ctx), audio);
+    else add(task.heard?.voice ?? roleOfWho(task.heard?.who ?? quote?.who ?? 'other', ctx), audio);
   }
   if (task.type === 'voice') add(counterpart, task.reply);
   if (task.type === 'voice') for (const r of task.situation?.replies || []) add(counterpart, r.text);
@@ -96,16 +97,16 @@ export function voicedLines(task: VoicedTask): { role: VoiceRole; text: string }
   }
   // V2 S2 “Soruş və hazırla”: the partner's answer, thanks and repair (“Sorry?”) — the named partner's voice (replyBy).
   if (task.type === 'voice' && task.act) { add(counterpart, task.act.answer); add(counterpart, task.act.thanks); add(counterpart, task.act.repair); }
-  if (task.gap) add(roleOfWho(task.gap.speaker, ctx), `${task.gap.before} ${task.answer ?? ''}${/^[.,!?]/.test(task.gap.after) ? '' : ' '}${task.gap.after}`);
-  for (const l of task.dialog || []) add(roleOfWho(l.from, ctx), l.text);
-  for (const l of task.chat?.lines || []) add(roleOfWho(l.from, ctx), l.text);
-  if (task.chat?.reply) add(roleOfWho(task.chat.from, ctx), task.chat.reply);
-  for (const l of task.thread?.lines || []) add(roleOfWho(l.from, ctx), l.text);
-  for (const r of task.thread?.replies || []) add(roleOfWho(task.thread!.from, ctx), r);
+  if (task.gap) add(task.gap.voice ?? roleOfWho(task.gap.speaker, ctx), `${task.gap.before} ${task.answer ?? ''}${/^[.,!?]/.test(task.gap.after) ? '' : ' '}${task.gap.after}`);
+  for (const l of task.dialog || []) add(l.voice ?? roleOfWho(l.from, ctx), l.text);
+  for (const l of task.chat?.lines || []) add(l.voice ?? roleOfWho(l.from, ctx), l.text);
+  if (task.chat?.reply) add(task.chat.voice ?? roleOfWho(task.chat.from, ctx), task.chat.reply);
+  for (const l of task.thread?.lines || []) add(l.voice ?? roleOfWho(l.from, ctx), l.text);
+  for (const r of task.thread?.replies || []) add(task.thread!.voice ?? roleOfWho(task.thread!.from, ctx), r);
   // Söhbəti sırala / tamamla (SES_KIMLIYI_AUDIT_3 §3): the sentence, not the turn number. The word version puts its
   // missing word back, so both versions give the same line and use the same recording.
   const order = task.type === 'match' && task.mode === 'order';
-  for (const r of task.rows || []) if (r.from && r.from !== 'me') add(roleOfWho(r.from, ctx), order ? (r.line ? r.line.replace('___', () => r.az ?? '') : r.az) : r.en);
+  for (const r of task.rows || []) if (r.from && r.from !== 'me') add(r.voice ?? roleOfWho(r.from, ctx), order ? (r.line ? r.line.replace('___', () => r.az ?? '') : r.az) : r.en);
   // L1 “Kimə?” (V2): each person's line in the voice the data names, and the target's “Thanks!” in theirs.
   if (task.type === 'choice' && task.give) {
     for (const p of task.give.people) add(p.voice, p.line);
@@ -123,7 +124,7 @@ export function voicedLines(task: VoicedTask): { role: VoiceRole; text: string }
 export function liveReactLines(task: VoicedTask, react: string | undefined): { role: VoiceRole; text: string }[] {
   if (!react || task.type !== 'match' || task.mode !== 'reply') return [];
   const ctx = genderContext(task);
-  const roles = new Set((task.rows || []).map(r => roleOfWho(r.from && r.from !== 'me' ? r.from : 'other', ctx)));
+  const roles = new Set((task.rows || []).map(r => r.voice ?? roleOfWho(r.from && r.from !== 'me' ? r.from : 'other', ctx)));
   return [...roles].map(role => ({ role, text: react }));
 }
 

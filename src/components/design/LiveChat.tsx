@@ -5,7 +5,7 @@ import { useContext, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Reanimated, { FadeInDown } from 'react-native-reanimated';
 import { Text } from '../AppText';
-import type { MatchTask, Who } from '../../data/designLessonTypes';
+import type { MatchTask, Who, StrangerVoice } from '../../data/designLessonTypes';
 import { liveChatOptions, speakerLabel } from '../../utils/liveChat';
 import Icon from './Icons';
 import { ChoiceOption, DenseFit, nameSlot } from './parts';
@@ -35,7 +35,7 @@ export interface LiveChatProps {
   onPick: (option: string) => void;
   onSay?: (text: string) => void;
   /** The reaction to a wrong pick (“Sorry?”), in the voice of the turn's partner `who` (AUDIT_3 §7). */
-  onSayReact?: (text: string, who: Who) => void;
+  onSayReact?: (text: string, who: Who, voice?: StrangerVoice) => void;
   onWord?: (word: string) => void;
 }
 
@@ -180,7 +180,7 @@ export function LiveChat({
                             soft
                             size={24}
                             label={`Dinlə: ${wrongReact}`}
-                            onPress={() => onSayReact(wrongReact, who)}
+                            onPress={() => onSayReact(wrongReact, who, row?.voice)}
                           />
                         ) : null}
                       </View>

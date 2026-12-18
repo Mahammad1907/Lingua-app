@@ -20,7 +20,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState, type Rea
 import { Alert, BackHandler, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from '../AppText';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import type { ChoiceTask, DesignLesson as Lesson, DesignTask, GivePerson, IntroCard, TwoTask, Who } from '../../data/designLessonTypes';
+import type { ChoiceTask, DesignLesson as Lesson, DesignTask, GivePerson, IntroCard, StrangerVoice, TwoTask, Who } from '../../data/designLessonTypes';
 import { SCENE_GROW, SCENE_SCREENS } from '../../data/designLessonTypes';
 import { useUserStore } from '../../store/userStore';
 import { carryKey, useCarryStore } from '../../store/carryStore';
@@ -1351,7 +1351,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     // Options, tiles and samples: always the narrator (a character's voice on the right option gives it away, AGENTS 22).
     const sayN = (t: string) => speak(t.replace(/…/g, ''), 0.85, false, 'narrator');
     // Canlı söhbət “Sorry?”: in the voice of the turn's partner (one chat has several), passed, not looked up (AUDIT_3 §7).
-    const sayAs = (t: string, who: Who) => speak(t, 0.85, false, roleOfWho(who, genderContext(task)));
+    const sayAs = (t: string, who: Who, voice?: StrangerVoice) => speak(t, 0.85, false, voice ?? roleOfWho(who, genderContext(task)));
     // Tapping an English option reads it aloud (20 Nov 2026) — not in exams, and not in listening tasks, where it would give the answer away.
     const sayOption = (o: string) => !lesson.exam && !lesson.skillCheck && !listeningTask && /[A-Za-z]/.test(o) && !/[əğıöüçşƏĞİÖÜÇŞ]/.test(o) && o.split(/[^A-Za-z'’]+/).some(w => w && glossOf(w));
     // Bacarıq yoxlaması measures without help: no word meanings either.

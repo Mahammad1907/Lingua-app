@@ -34,7 +34,7 @@ interface BaseTask {
   /** Who is heard on a listening card when it is not a voice message (face to face): avatar, name and the line under it
    *  (28 Nov 2026, the bus stop showed “Dostun · Səsli mesaj”). With no sub the lesson screen reads the channel from the
    *  task text (`listenChannel`: Üz-üzə, Səsli mesaj, Video zəng, Telefon; 15 Dec 2026), so heard may leave it out. */
-  heard?: { who: 'G' | 'B' | 'F' | 'other'; name?: string; sub?: string };
+  heard?: { who: 'G' | 'B' | 'F' | 'other'; name?: string; sub?: string; voice?: StrangerVoice };
   /** Planned scene image(s) — see docs/SEKIL_SIYAHISI.md. Registered in src/config/sceneImages.ts; nothing is shown until the file exists. */
   scenes?: string[];
   /** Fərdi plan (docs/AGILLI_OYRENIM.md §4.3): the learner goal a POOL task's situation suits. Unlabelled = everyone.
@@ -72,12 +72,15 @@ export interface Guest { art: 'curly' | 'glasses' | 'bun'; door?: 'in' | 'out'; 
 /** Who speaks in a chat bubble or sentence: mascot, girl, boy or someone unnamed. */
 /** M mascot · G girl · B boy · F the foreign friend (curly hair) · other: someone without a character. */
 export type Who = 'M' | 'G' | 'B' | 'F' | 'other';
-export interface ChatLine { from: Who; text: string }
+/** The voice of a one-time person (`from: 'other'`) named in the data (18 Dec 2026, MENTIQ_AUDITI X-1): İlora and Lamir
+ *  never play strangers, and two strangers of one task may differ — so their voice is written, never guessed. */
+export type StrangerVoice = 'strangerF' | 'strangerM';
+export interface ChatLine { from: Who; text: string; voice?: StrangerVoice }
 
 export interface ChoiceTask extends BaseTask {
   type: 'choice'; audio?: string; options: string[]; answer: string;
   /** “Sözü tamamla”: the options fill a gap in one spoken sentence. */
-  gap?: { speaker?: Who; before: string; after: string };
+  gap?: { speaker?: Who; before: string; after: string; voice?: StrangerVoice };
   /** “Söhbəti tamamla” (20 Nov 2026): the earlier turns, shown ready above the sentence with the gap. */
   dialog?: ChatLine[];
   /** “Səhnədə tap”: numbered places on the scene picture, one per option (x, y in % of the picture).
@@ -131,7 +134,7 @@ export interface WriteTask extends BaseTask {
   /** “Hərfləri tut” (Bölmə 2): the answer is built from these letter tiles (capital letters, joined without spaces). Extra tiles are distractors. */
   letters?: string[];
   /** “Dialoqu tamamla” / “Mesaj yaz”: the task is shown as a short chat; the learner's reply is the last bubble. */
-  chat?: { partner: string; from: Who; lines: ChatLine[];
+  chat?: { partner: string; from: Who; lines: ChatLine[]; /** the stranger partner's voice (reply) */ voice?: StrangerVoice;
     /** V2: the partner's face in the chat header (a figure of the app's art, assets/screens/r1); none → the neutral circle.
      *  Named per task, never for every unnamed person at once (Codex W1-2). */ face?: 'bun';
     /** The partner's reaction after a correct check. Dərs 1: emoji only; later lessons: taught words only (check-taught). */ reply?: string };
@@ -150,7 +153,7 @@ export interface TwoField { id: string; label: string; placeholder: string; rule
 export interface TwoTask extends BaseTask { type: 'two'; fields: TwoField[]; form?: { title: string; subtitle?: string };
   /** “İki mesajı özün yaz” as a chat timeline (25 Nov 2026): one time pill per field, the partner's opening lines, and
    *  optional reactions per field shown after a correct check (Dərs 1: emoji; later: taught words). */
-  thread?: { partner: string; from: Who; lines: ChatLine[]; pills: string[]; replies?: string[] } }
+  thread?: { partner: string; from: Who; lines: ChatLine[]; pills: string[]; replies?: string[]; voice?: StrangerVoice } }
 export interface VoiceTask extends BaseTask {
   type: 'voice';
   /** What the counterpart says before the learner answers. Absent = the learner speaks first. */
@@ -223,7 +226,7 @@ export interface MatchTask extends BaseTask {
   mode?: 'meaning' | 'reply' | 'order';
   /** avatar (25 Nov 2026): the character's picture for this sentence, e.g. require('../../../assets/characters/nene.png').
    *  Optional — until the picture exists, the speaker's circle (from) or a neutral placeholder is shown. */
-  rows: { en: string; az: string; /** 'me' (3 Dec 2026): the learner's own turn in “Söhbəti sırala” — shown as “Sən” on the right, no avatar. */ from?: Who | 'me'; avatar?: number | { uri: string };
+  rows: { en: string; az: string; /** 'me' (3 Dec 2026): the learner's own turn in “Söhbəti sırala” — shown as “Sən” on the right, no avatar. */ from?: Who | 'me'; /** the stranger's voice (from 'other') */ voice?: StrangerVoice; avatar?: number | { uri: string };
     /** Word mode of “Söhbəti sırala” (set by utils/orderGaps): the whole line with “___” where `az` (the missing word) goes. */ line?: string }[];
   /** Word mode of an order task (“Söhbəti tamamla”, 25 Nov 2026) — set at run time, never in lesson data. */
   gaps?: boolean;
