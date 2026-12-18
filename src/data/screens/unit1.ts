@@ -204,6 +204,47 @@ export const unit1Screens: Record<string, ScreenOverride> = {
       ],
     },
   },
+  // d4_p3 (pool, Faza 1 pilot, owner 18 Dec 2026): the same L1 “Kimə?” skill as d4_c05 in another place (the course
+  // lounge), another order at the table and another target (FAZA1_PILOT_PLANI §2). Every line is a recording the app
+  // already has, in its speaker's own voice (no new audio). Waits in SCREENS_WAITING until the owner accepts Faza 1.
+  d4_p3: {
+    type: 'choice', screen: 'L1.kime', title: 'Çayı ona ver',
+    why: 'I’m not great — Çox yaxşı deyiləm.',
+    hint: 'Hər cavabı sonuna qədər dinlə.',
+    prompt: 'Fasilədə yoldaşlarından halını soruşdun.\nKim özünü yaxşı hiss etmir? Dinlə və çayı ona ver.',
+    give: { place: 'course', item: 'tea', thanks: 'Thanks!', narrowNote: 'Səsdə “not” sözü varmı? Diqqətlə dinlə.', people: [
+      { label: '{G}', art: 'ilora', voice: 'girl', line: "I'm OK, thanks!" },
+      { label: '{B}', art: 'lamir', voice: 'boy', line: "I'm not great." },
+      { label: 'Nora', art: 'bun', voice: 'strangerF', line: "I'm fine, thanks." },
+    ] },
+    options: ['{G}', '{B}', 'Nora'], answer: '{B}',
+    fewerDrop: ['Nora'],
+    variants: [
+      pick('{G}', '{G} “normalam” deyir. Çay özünü yaxşı hiss etməyənə lazımdır.',
+        ex("{B} — I'm not great.", '{G} “I’m OK, thanks!” deyir: o, normaldır. {B} “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m OK — Normalam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
+      pick('Nora', 'Nora “yaxşıyam” deyir. Çay özünü yaxşı hiss etməyənə lazımdır.',
+        ex("{B} — I'm not great.", 'Nora “I’m fine, thanks” deyir: o yaxşıdır. {B} “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
+    ],
+    review: {
+      title: 'Suyu ona ver', screen: 'L1.kime',
+      why: 'I’m not great — Çox yaxşı deyiləm.',
+      hint: 'Hər cavabı sonuna qədər dinlə.',
+      prompt: 'Dərsdən sonra yoldaşlarından halını soruşdun.\nKim özünü yaxşı hiss etmir? Dinlə və suyu ona ver.',
+      give: { place: 'course', item: 'water', thanks: 'Thanks!', narrowNote: 'Səsdə “not” sözü varmı? Diqqətlə dinlə.', people: [
+        { label: 'Nora', art: 'bun', voice: 'strangerF', line: "I'm not great." },
+        { label: '{G}', art: 'ilora', voice: 'girl', line: "I'm fine, thanks!" },
+        { label: '{B}', art: 'lamir', voice: 'boy', line: "I'm fine, thanks." },
+      ] },
+      options: ['Nora', '{G}', '{B}'], answer: 'Nora',
+      fewerDrop: ['{B}'],
+      variants: [
+        pick('{G}', '{G} “yaxşıyam” deyir. Su özünü yaxşı hiss etməyənə lazımdır.',
+          ex("Nora — I'm not great.", '{G} “I’m fine, thanks!” deyir: o yaxşıdır. Nora “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
+        pick('{B}', '{B} “yaxşıyam” deyir. Su özünü yaxşı hiss etməyənə lazımdır.',
+          ex("Nora — I'm not great.", '{B} “I’m fine, thanks” deyir: o yaxşıdır. Nora “I’m not great” deyir: o, çox yaxşı deyil.', 'I’m fine — Yaxşıyam; I’m not great — Çox yaxşı deyiləm.', "I'm not great."), 'hearing'),
+      ],
+    },
+  },
   // W1 “Səsli mesaja yaz” — Nora's voice message (the bun face is Nora in all of Dərs 4; owner, 18 Dec 2026) in a chat; the answer is a typed message sent with ↑ (mockup
   // v3/W1.html, frames W1_01–W1_12; W1_plan.md). Text, rule, hint and explanations are the old card's, word for word.
   // Owner, 16 Dec 2026: the bun face in the header (R1's file, no new art); the wrong-answer lines no longer hand over
