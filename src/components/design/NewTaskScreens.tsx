@@ -116,7 +116,7 @@ export function DragBoard({ task, placed, onChange, marks, disabled, onSay }: {
     <View style={t.people}>
       {task.people.map((p, i) => <View key={p.id} style={[t.person, snug && { gap: 4 }]}>
         <PersonDot tint={i} size={snug ? 32 : dense ? 40 : 52} />
-        {p.label ? <Text numberOfLines={1} style={t.personLabel}>{nameSlot(p.label)}</Text> : null}
+        {p.label ? <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={t.personLabel}>{nameSlot(p.label)}</Text> : null}
         <DropSlot label={p.label || `${i + 1}-ci adam`} value={placed[p.id]} mark={marks?.[p.id]} active={Boolean(selected)} disabled={disabled}
           refSet={v => { refs.current[p.id] = v; }}
           onPress={() => { if (selected) put(p.id, selected); else if (placed[p.id]) { const { [p.id]: _gone, ...rest } = placed; onChange(rest); } }} />
@@ -391,7 +391,7 @@ export function ProfileCard({ task, values, onChange, marks, notes, disabled, on
             accessibilityLabel={`${r.label}: ${values[r.id] || 'boş'}`} accessibilityHint="Bu sətri doldurmaq üçün toxun"
             style={[t.row, dense && { minHeight: 36 }, on && t.rowOn, tone(m)]}>
             <Text style={t.rowLabel}>{r.label}</Text>
-            <Text numberOfLines={1} style={[t.rowValue, { color: ink(m, values[r.id] ? d.ink : d.purpleDisabledText) }]}>{values[r.id] ? nameSlot(values[r.id]) : '—'}</Text>
+            <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={[t.rowValue, { color: ink(m, values[r.id] ? d.ink : d.purpleDisabledText) }]}>{values[r.id] ? nameSlot(values[r.id]) : '—'}</Text>
           </Pressable>
           {m === 'wrong' && notes?.[r.id] ? <Text style={[ds.small, { color: d.redText }]}>{notes[r.id]}</Text> : null}
         </View>;

@@ -44,3 +44,14 @@ Budaq: `claude/gifted-thompson-fr83ar`. Sahib bu söhbəti limit səbəbindən b
    - Bölmə 4, 4-6: qardaşın həyat yoldaşı.
    - S2 şəkilləri və mikrofon variantı, DE/RU, budaq adı, BIRTALK.md → BILTALK.md (`vizual/GECE_HESABAT_18DEK.md` §8).
 6. **Qulaqla yoxlanacaq:** bir neçə səs pik səbəbindən -17 LUFS-ə yaxın qalıb. Biri `unit6/narrator_d9795c4c2c` -17.1-dir (yanlış cavab variantıdır, diktor səsi).
+
+## 18 Dek, ikinci söhbət — görülən iş (budaq `claude/gifted-thompson-fr83ar`)
+- **QALAN 1 bitdi:** Bölmə 2-nin 12 tapıntısından 11-i düzəldi (`fixed2.md`). **2-9 sahibə qalır:** Bölmə 2-də səssiz yad adam sətirləri — ya səssiz qalır, ya üçüncü yad adam səsi lazımdır (iki səslə növbə “eyni adam iki sətirdə” yoxlamasını pozur).
+- **QALAN 2 bitdi:** 5-ci dövr düzəlişlərinin məzmun yoxlaması və yekun təkrar baxış (`yoxlama_r5.md`). Düzələnlər: d3_c05 təkrar ipucu, d3_p2 “öz adını”, u3d4_c03 təkrar, u3d2b_c15 ipucu, u4d4_c09 danışan, Bölmə 2-dən 6 kart. Yeni adlar: Rustamov, Mahmudov(a) (yalnız pool), Karimova (idman zalı). **Rədd:** b5_d2_p3 sahiblər — ayrı səhnələr, əsas dərs də əşyaları səhnəyə görə fərqli adamlara verir.
+- 13 yeni Bölmə 2 səsi yazıldı. check-all 64/0.
+- **Dayanma qaydası (§10):** 5-ci dövr bitdi; 6–7-ci geniş audit başlanmır.
+- **S2:** `S2Act.tsx`, askAct düzəlişləri, §5 testləri — `../S2_HESABAT_18DEK.md`, rəy `../S2_REY_18DEK.md` (Opus, təkrar baxış OK). Ekran `SCREENS_WAITING` arxasındadır. §3-ün 4 diktor səsi ekran açılanda yazılır (indi heç yerə bağlanmır).
+- **tender-sagan müqayisəsi:** `TENDER_SAGAN_MUQAYISE.md` — köçürülmədi, faydalı olanlar siyahıdadır (AZ “İ” kiçilməsi, `acceptedAnswers`, typo siyahısı, complete.tsx ScrollView…).
+- **Qulaqla yoxlanacaq:** `unit6`-da 5 səs -17.3…-17.7 LUFS (relevel ≥1 LU qaldıra bilmir), Bölmə 2 `strangerM_4292ea153f` “Hi!” -17.1.
+- **Hələ sahibin qərarını gözləyən:** 4-6 (qardaşın həyat yoldaşı), “De: …” tapşırıqları (qayda 21), Bölmə 2 2-9.
+- **DE/RU mətn sığması (§6):** tətbiqdə DE/RU dili hələ yoxdur; ölçü süni uzun mətnlə (`../de-ru/pseudo.cjs`) 1447 ekranda, veb + 360×640. Ümumi komponent düzəlişləri (`parts.tsx`, ChatTimeline, TaskScreens, NewTaskScreens, PhotoCard, StonesReview), ekrandan çıxan element DE 216→0, RU 175→0. Hesabat və rəy: `../de-ru/`. Cihazda yoxlanmayıb (`adjustsFontSizeToFit` vebdə işləmir).

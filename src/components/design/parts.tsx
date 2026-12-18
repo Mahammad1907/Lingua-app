@@ -80,6 +80,9 @@ export const SnugFit = createContext(false);
  *  screen around them): 0 full, 1 medium, 2 light, 3 tight. The lesson screen goes one step down at a time and stops at
  *  the first one that fits; only the board shrinks in steps 1–2, the rest of the screen keeps its full size. */
 export const TalkFit = createContext(0);
+/** Longer languages (German, Russian): a one-word label that is still too wide shrinks at most this far (the app's one floor,
+ *  as on StonesReview and the board label: 0.8) before a line may break inside the word; otherwise labels wrap to 2 lines. */
+const LONG_WORD_SCALE = 0.8;
 const upAz = (v: string) => v.replace(/i/g, 'İ').toUpperCase();
 /** THE screen-type label, the same on every lesson screen (rule G7, 24 Nov 2026): icon + “DƏRS 1 · NÖV”. */
 export function KindChip({ kind, icon, tight, inRow }: { kind: string; icon: IconName; /** A row too narrow for it: no letter spacing. */ tight?: boolean;
@@ -87,7 +90,7 @@ export function KindChip({ kind, icon, tight, inRow }: { kind: string; icon: Ico
   const caption = useContext(LessonCaption);
   return <View style={[s.kind, inRow && s.kindInRow]} accessibilityLabel={caption ? `${caption}, ${kind}` : kind}>
     <Icon name={icon} size={16} color={d.purple} />
-    <Text style={[s.kindText, tight && { letterSpacing: 0 }]} numberOfLines={1}>{caption ? `${upAz(caption)} · ` : ''}{upAz(kind)}</Text>
+    <Text style={[s.kindText, tight && { letterSpacing: 0 }]} numberOfLines={2}>{caption ? `${upAz(caption)} · ` : ''}{upAz(kind)}</Text>
   </View>;
 }
 export function Chip({ label }: { label: string }) {
@@ -96,9 +99,9 @@ export function Chip({ label }: { label: string }) {
 
 export function Capsule({ label, icon, onPress, tone = 'soft', disabled, small, accessibilityLabel, align = 'center', iconOnly }: { label: string; icon?: IconName; onPress: () => void; tone?: 'soft' | 'ghost' | 'outline' | 'orange' | 'neutral'; disabled?: boolean; small?: boolean; accessibilityLabel?: string; align?: 'center' | 'flex-start' | 'flex-end' | 'stretch'; /** Only the icon, in a round button of the capsule's height (the label stays its accessibility name). */ iconOnly?: boolean }) {
   return <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? label} accessibilityState={{ disabled }} disabled={disabled} onPress={() => { tapHaptic(); onPress(); }} hitSlop={6}
-    style={({ pressed }) => [s.capsule, { alignSelf: align }, tone === 'outline' && s.capsuleOutline, tone === 'ghost' && s.capsuleGhost, tone === 'orange' && s.capsuleOrange, tone === 'neutral' && s.capsuleNeutral, small && s.capsuleSmall, iconOnly && icon && (small ? s.capsuleRoundSmall : s.capsuleRound), pressed && { opacity: .75 }, disabled && { opacity: .5 }]}>
+    style={({ pressed }) => [s.capsule, { alignSelf: align }, align === 'stretch' && { justifyContent: 'flex-start' }, tone === 'outline' && s.capsuleOutline, tone === 'ghost' && s.capsuleGhost, tone === 'orange' && s.capsuleOrange, tone === 'neutral' && s.capsuleNeutral, small && s.capsuleSmall, iconOnly && icon && (small ? s.capsuleRoundSmall : s.capsuleRound), pressed && { opacity: .75 }, disabled && { opacity: .5 }]}>
     {icon ? <View style={tone === 'soft' ? s.capsuleIcon : undefined}><Icon name={icon} size={small ? 17 : 19} color={tone === 'ghost' ? d.inkSoft : d.purple} /></View> : null}
-    {iconOnly && icon ? null : <Text style={[s.capsuleText, small && { fontSize: 14 }, tone === 'ghost' && { color: d.inkSoft }]}>{label}</Text>}
+    {iconOnly && icon ? null : <Text style={[s.capsuleText, small && { fontSize: 14 }, tone === 'ghost' && { color: d.inkSoft }]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={LONG_WORD_SCALE}>{label}</Text>}
   </Pressable>;
 }
 
@@ -108,7 +111,7 @@ export function SideButton({ label, icon, onPress, disabled }: { label: string; 
   return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={() => { tapHaptic(); onPress(); }} hitSlop={6}
     style={({ pressed }) => [s.side, pressed && { opacity: .75 }, disabled && { opacity: .35 }]}>
     <View style={s.sideCircle}><Icon name={icon} size={22} color={d.purple} /></View>
-    <Text style={s.sideText}>{label}</Text>
+    <Text style={s.sideText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={LONG_WORD_SCALE}>{label}</Text>
   </Pressable>;
 }
 
@@ -120,7 +123,7 @@ export function MainButton({ label, onPress, disabled, tone = 'purple', arrow }:
     style={({ pressed }) => [s.main, snug && s.mainSnug, { backgroundColor: bg }, !disabled && { ...shadow, shadowColor: bg, shadowOpacity: .28, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } }, pressed && { opacity: .88, transform: [{ scale: .98 }] }]}>
     {/* Gradients (25 Nov 2026): warm orange forward; after a check green (#16A34A→#15803D, darker than #22C55E so white text reads) / red. */}
     {!disabled ? <LinearGradient colors={tone === 'green' ? ['#16A34A', '#15803D'] : tone === 'red' ? ['#EF4444', '#DC2626'] : [d.actionLight, d.action]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[StyleSheet.absoluteFill, { borderRadius: radius.pill }]} /> : null}
-    <Text style={[s.mainText, disabled && { color: d.purpleDisabledText }]}>{label}</Text>
+    <Text style={[s.mainText, disabled && { color: d.purpleDisabledText }]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={LONG_WORD_SCALE}>{label}</Text>
     {arrow && !disabled ? <Icon name="arrow" size={24} color="#fff" /> : null}
   </Pressable>;
 }
@@ -267,7 +270,7 @@ export function CallPanel({ playing, heard, onPlay, avatar, name, kindLabel, sec
     <View style={[s.callHero, dense && { gap: 8 }]}>
       <View style={[s.callAvatarWrap, !heard && s.callHalo]}>{avatar}</View>
       <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-        <Text style={[s.callName, dense && { fontSize: 16.5, lineHeight: 20 }]} numberOfLines={1}>{resolveNames(name)}</Text>
+        <Text style={[s.callName, dense && { fontSize: 16.5, lineHeight: 20 }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{resolveNames(name)}</Text>
         <View style={s.callMetaRow}>
           <View style={s.callBadge}>
             <Icon name="phone" size={11} color={d.purple} />
@@ -366,9 +369,9 @@ export const ds = StyleSheet.create({
 });
 
 const s = StyleSheet.create({
-  kind: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: d.purpleSoft, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 5 },
+  kind: { alignSelf: 'flex-start', maxWidth: '100%', flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: d.purpleSoft, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 5 },
   kindInRow: { flexShrink: 1, minWidth: 0 },
-  kindText: { flexShrink: 1, color: d.purple, fontSize: 14, letterSpacing: .6, ...font.extrabold },
+  kindText: { flexShrink: 1, color: d.purple, fontSize: 14, lineHeight: 18, letterSpacing: .6, ...font.extrabold },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 18, paddingTop: 6, paddingBottom: 10 },
   headerSnug: { paddingTop: 2, paddingBottom: 4 },
   roundSnug: { width: 44, height: 44, borderRadius: 22 },
@@ -377,24 +380,24 @@ const s = StyleSheet.create({
   fill: { height: '100%', borderRadius: 5, backgroundColor: d.action, overflow: 'hidden' },
   glint: { position: 'absolute', right: 0, top: 0, bottom: 0, width: 22, borderRadius: 5, backgroundColor: 'rgba(255,255,255,.75)' },
   dots: { width: 28, alignItems: 'center', justifyContent: 'center', minHeight: 44 },
-  chip: { alignSelf: 'flex-start', backgroundColor: d.purpleSoft, borderRadius: radius.pill, paddingHorizontal: 16, paddingVertical: 6 },
-  chipText: { color: d.purple, fontSize: 15, ...font.bold },
-  capsule: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'center', minHeight: 44, paddingHorizontal: 18, borderRadius: radius.pill, borderWidth: 1, borderColor: d.border, backgroundColor: d.purpleSoft, ...shadow },
+  chip: { alignSelf: 'flex-start', maxWidth: '100%', backgroundColor: d.purpleSoft, borderRadius: radius.pill, paddingHorizontal: 16, paddingVertical: 6 },
+  chipText: { flexShrink: 1, color: d.purple, fontSize: 15, ...font.bold },
+  capsule: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, alignSelf: 'center', flexShrink: 1, maxWidth: '100%', minHeight: 44, paddingVertical: 4, paddingHorizontal: 18, borderRadius: radius.pill, borderWidth: 1, borderColor: d.border, backgroundColor: d.purpleSoft, ...shadow },
   capsuleGhost: { backgroundColor: 'transparent', borderWidth: 0, shadowOpacity: 0, elevation: 0 },
   capsuleNeutral: { backgroundColor: '#F8F7FC', borderColor: '#E6E3F0', shadowOpacity: 0, elevation: 0 },
   capsuleOutline: { backgroundColor: 'transparent', borderColor: d.purple, shadowOpacity: 0, elevation: 0 },
   capsuleOrange: { backgroundColor: d.orangeSoft, borderColor: d.orange },
-  capsuleSmall: { minHeight: 38, paddingHorizontal: 14 },
-  capsuleRound: { width: 44, paddingHorizontal: 0, justifyContent: 'center' },
-  capsuleRoundSmall: { width: 38, paddingHorizontal: 0, justifyContent: 'center' },
-  capsuleIcon: { width: 28, height: 28, borderRadius: 14, backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center' },
-  capsuleText: { color: d.purple, fontSize: 16, ...font.semibold },
-  side: { alignItems: 'center', gap: 4, minWidth: 56 },
+  capsuleSmall: { minHeight: 38, paddingHorizontal: 14, paddingVertical: 2 },
+  capsuleRound: { width: 44, flexShrink: 0, paddingHorizontal: 0, justifyContent: 'center' },
+  capsuleRoundSmall: { width: 38, flexShrink: 0, paddingHorizontal: 0, justifyContent: 'center' },
+  capsuleIcon: { flexShrink: 0, width: 28, height: 28, borderRadius: 14, backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center' },
+  capsuleText: { flexShrink: 1, color: d.purple, fontSize: 16, textAlign: 'center', ...font.semibold },
+  side: { alignItems: 'center', gap: 4, minWidth: 56, maxWidth: 84 },
   sideCircle: { width: 48, height: 48, borderRadius: 24, borderWidth: 1, borderColor: d.border, backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center', ...shadow },
-  sideText: { color: d.purple, fontSize: 14, lineHeight: 18, ...font.semibold, textAlign: 'center' },
-  main: { minHeight: 60, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 10, paddingHorizontal: 20 },
+  sideText: { alignSelf: 'stretch', color: d.purple, fontSize: 14, lineHeight: 18, ...font.semibold, textAlign: 'center' },
+  main: { minHeight: 60, paddingVertical: 6, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 10, paddingHorizontal: 20 },
   mainSnug: { minHeight: 52 },
-  mainText: { color: '#fff', fontSize: 20, ...font.bold },
+  mainText: { flexShrink: 1, color: '#fff', fontSize: 20, textAlign: 'center', ...font.bold },
   backdrop: { flex: 1, backgroundColor: 'rgba(15,23,42,.25)' },
   sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: '#FFFFFF', borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 20, paddingTop: 10, gap: 10, maxHeight: '75%', ...shadow },
   handle: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: '#E2E8F0' },
@@ -418,7 +421,7 @@ const s = StyleSheet.create({
   newMarkText: { color: d.purple, fontSize: 12, letterSpacing: .8, ...font.extrabold },
   option: { flexDirection: 'row', alignItems: 'center', gap: 18, minHeight: 56, paddingHorizontal: 20, borderRadius: radius.field, borderWidth: 1.5, borderColor: d.borderStrong, backgroundColor: '#F2EAFE' },
   optionOrange: { backgroundColor: d.orangeSoft, borderColor: d.orange },
-  optionText: { color: d.ink, fontSize: 19, ...font.bold },
+  optionText: { flex: 1, flexShrink: 1, color: d.ink, fontSize: 19, ...font.bold },
   optionNote: { color: d.purple, fontSize: 13, ...font.regular, textAlign: 'center', marginTop: 4 },
   wave: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 3 },
   situation: { flexDirection: 'row', gap: 12, alignItems: 'flex-start', backgroundColor: '#FFFFFF', borderRadius: 18, borderWidth: 1.5, borderColor: '#DDD6FE', paddingVertical: 12, paddingHorizontal: 14 },
@@ -444,7 +447,7 @@ const s = StyleSheet.create({
   slowIcon: { width: 56, height: 56, borderRadius: 28, backgroundColor: d.purpleSoft, alignItems: 'center', justifyContent: 'center' },
   choiceTint: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderRadius: radius.field - 1, backgroundColor: d.purpleTint },
   send: { position: 'absolute', right: 8, top: 8, bottom: 8, aspectRatio: 1, borderRadius: 999, backgroundColor: d.purple, alignItems: 'center', justifyContent: 'center' },
-  choice: { flexDirection: 'row', alignItems: 'center', gap: 16, minHeight: 64, paddingHorizontal: 20, borderRadius: radius.field, borderWidth: 1, backgroundColor: d.surface, overflow: 'hidden' },
+  choice: { flexDirection: 'row', alignItems: 'center', gap: 16, minHeight: 64, paddingHorizontal: 20, paddingVertical: 8, borderRadius: radius.field, borderWidth: 1, backgroundColor: d.surface, overflow: 'hidden' },
   choiceCompact: { minHeight: 44, paddingVertical: 4, paddingHorizontal: 14, gap: 12 },
   radio: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: d.borderStrong, alignItems: 'center', justifyContent: 'center' },
   radioCompact: { width: 22, height: 22, borderRadius: 11 },

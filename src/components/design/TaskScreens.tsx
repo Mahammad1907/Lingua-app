@@ -201,11 +201,11 @@ export function ChatThread({ partner, from, lines, mine, placeholder, mark, chip
   return <View style={[s.thread, shadow]}>
     <View style={[s.threadHead, dense && { paddingVertical: 6 }, snug && { paddingVertical: 2 }]}>
       <Avatar who={from} size={dense ? 34 : 44} face={face} />
-      <View style={{ flex: 1 }}>
+      <View style={{ flex: 1, minWidth: 96 }}>
         <Text style={s.threadName} numberOfLines={2}>{nameSlot(partner)}</Text>
         {snug ? null : <Text style={s.threadSub}>Onlayn</Text>}
       </View>
-      {help}
+      {help ? <View style={s.helpSlot}>{help}</View> : null}
     </View>
     {/* Compact (30 Nov 2026): smaller head, no “Bu gün”, no minimum height — only when the screen does not fit. */}
     <View style={[s.threadBody, dense && { gap: 6, paddingVertical: 10, minHeight: 0 }, snug && { gap: 4, paddingVertical: 6 }]}>
@@ -1144,6 +1144,7 @@ function WordParts({ parts, onPlay, thNote, dense }: { parts: { word: string; az
 }
 /** The row is shared so that each meaning takes about this many lines (a word's own width is the least a segment gets). */
 const SEG_MEANING_LINES = 2;
+const longestWord = (t: string) => t.split(/\s+/).reduce((m, w) => (w.length > m.length ? w : m), '');
 function Segments({ items, active, onPick, dense }: { items: { word: string; az: string; fresh?: boolean }[]; active: number; onPick: (k: number) => void; dense?: boolean }) {
   // A segment is at least as wide as its word on one line (measured: invisible one-line copies), the row is
   // shared by max(word, meaning ÷ SEG_MEANING_LINES), so a long meaning gets the room; when the words do not fit in one row the segments wrap. Meanings wrap freely. Nothing is shrunk or cut
@@ -1168,12 +1169,16 @@ function Segments({ items, active, onPick, dense }: { items: { word: string; az:
         const w = e.nativeEvent.layout.width; setNeed(m => (Math.abs((m[p.word] ?? -1) - w) < .5 ? m : { ...m, [p.word]: w }));
       }}>{p.word}</Text><Text style={s.segAz} onLayout={e => {
         const w = e.nativeEvent.layout.width, k = `az:${p.word}`; setNeed(m => (Math.abs((m[k] ?? -1) - w) < .5 ? m : { ...m, [k]: w }));
-      }}>{p.az}</Text></View>)}
+      }}>{p.az}</Text>
+        {/* Longer languages: the meaning's longest single word must fit the segment too (a word is never broken in the middle). */}
+        <Text style={s.segAz} onLayout={e => {
+          const w = e.nativeEvent.layout.width, k = `lw:${p.word}`; setNeed(m => (Math.abs((m[k] ?? -1) - w) < .5 ? m : { ...m, [k]: w }));
+        }}>{longestWord(p.az)}</Text></View>)}
     </View>
     {b ? <Reanimated.View pointerEvents="none" style={[s.segPill, pill]} /> : null}
     {items.map((p, k) => <Pressable key={p.word} accessibilityRole="tab" accessibilityState={{ selected: k === active }} accessibilityLabel={`${p.word}, ${p.az}. Dinlə`} onPress={() => onPick(k)}
       onLayout={e => { const { x, y, width, height } = e.nativeEvent.layout; setBox(m => ({ ...m, [k]: { x, y, w: width, h: height } })); }}
-      style={[s.seg, need[p.word] != null && need[`az:${p.word}`] != null && { minWidth: Math.ceil(need[p.word]) + 2 * pad, flexGrow: Math.max(need[p.word], need[`az:${p.word}`] / SEG_MEANING_LINES) }, dense && { paddingVertical: 3 }]}>
+      style={[s.seg, need[p.word] != null && need[`az:${p.word}`] != null && { minWidth: Math.ceil(Math.max(need[p.word], need[`lw:${p.word}`] ?? 0)) + 2 * pad, flexGrow: Math.max(need[p.word], need[`az:${p.word}`] / SEG_MEANING_LINES) }, dense && { paddingVertical: 3 }]}>
       <Text style={[s.segWord, p.fresh && { color: d.purple }]}>{p.word}</Text>
       <Text style={s.segAz}>{p.az}</Text>
     </Pressable>)}
@@ -1300,6 +1305,8 @@ const s = StyleSheet.create({
   todayText: { color: d.inkSoft, fontSize: 12, ...font.semibold },
   msgTime: { color: d.inkSoft, fontSize: 12, ...font.regular },
   threadHead: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 10, backgroundColor: '#fff', borderTopLeftRadius: 24, borderTopRightRadius: 24, borderBottomWidth: 1, borderBottomColor: d.purpleSoft },
+  /** Longer languages: the help button wraps its label inside this share, the partner's name keeps ≥ 96 pt. */
+  helpSlot: { flexShrink: 1, maxWidth: '55%' },
   threadName: { color: d.ink, fontSize: 17, ...font.extrabold },
   threadBody: { gap: 10, padding: 14, minHeight: 120, justifyContent: 'flex-end' },
   waitBubble: { minWidth: 120, paddingHorizontal: 14, paddingVertical: 7, borderRadius: 20, borderBottomRightRadius: 6, backgroundColor: d.purpleTint, borderWidth: 1.5, borderColor: d.purpleSoft, borderStyle: 'dashed' },

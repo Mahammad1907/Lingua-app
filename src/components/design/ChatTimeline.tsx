@@ -36,7 +36,7 @@ export function ChatTimeline({ partner, from, lines, steps, editing, checked, he
     <View style={[s.head, dense && { paddingVertical: 6 }, snug && { paddingVertical: 2 }]}>
       <Avatar who={from} size={dense ? 34 : 44} />
       <Text style={s.name} numberOfLines={2}>{nameSlot(partner)}</Text>
-      {help}
+      {help ? <View style={s.helpSlot}>{help}</View> : null}
     </View>
     <View style={[s.body, dense && { gap: 8, paddingVertical: 10, minHeight: 0 }, snug && { gap: 4, paddingVertical: 6 }]}>
       {steps.map((st, i) => i >= shown ? null : <Reanimated.View key={st.id} entering={i ? FadeInDown.duration(320) : undefined} style={{ gap: snug ? 4 : dense ? 6 : 10 }}>
@@ -69,7 +69,9 @@ export function ChatTimeline({ partner, from, lines, steps, editing, checked, he
 const s = StyleSheet.create({
   card: { borderRadius: 24, backgroundColor: '#F7F6FC', borderWidth: 1, borderColor: '#EEF0F5' },
   head: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 10, backgroundColor: '#fff', borderTopLeftRadius: 24, borderTopRightRadius: 24, borderBottomWidth: 1, borderBottomColor: '#EEF0F5' },
-  name: { flex: 1, color: d.title, fontSize: 18, ...font.extrabold },
+  name: { flex: 1, minWidth: 96, color: d.title, fontSize: 18, ...font.extrabold },
+  /** Longer languages: the help button may wrap its label inside this share, so the partner's name always keeps ≥ 96 pt. */
+  helpSlot: { flexShrink: 1, maxWidth: '55%' },
   body: { gap: 12, padding: 14, minHeight: 160 },
   pill: { alignSelf: 'center', backgroundColor: '#E9E7F1', borderRadius: 999, paddingHorizontal: 12, paddingVertical: 4 },
   pillText: { color: d.inkSoft, fontSize: 13, ...font.semibold },

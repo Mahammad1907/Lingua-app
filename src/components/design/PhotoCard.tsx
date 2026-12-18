@@ -17,7 +17,7 @@ export function PhotoCard({ photo }: { photo: PhotoSpec }) {
   return <View style={[s.card, snug && { padding: 6, gap: 4 }]} accessibilityLabel={`Şəkil: ${nameSlot(photo.shows)}`}>
     <View style={s.head}>
       <Avatar who={photo.who ?? 'other'} size={snug ? 24 : 30} />
-      <Text style={s.from} numberOfLines={1}>{nameSlot(photo.from)}</Text>
+      <Text style={s.from} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{nameSlot(photo.from)}</Text>
     </View>
     <View onLayout={onArt} style={[s.photo, { height: Math.round(PHOTO_H * art) }]}><Text style={s.wait}>Şəkil burada olacaq</Text></View>
   </View>;

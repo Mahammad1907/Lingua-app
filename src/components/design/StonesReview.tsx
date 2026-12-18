@@ -143,7 +143,7 @@ export default function StonesReview({ pairs, goal, onSpeak, onDone }: {
         </Svg>
         {/* Goal portal */}
         <Animated.View style={[s.goal, { top: cy(n) - 22, left: zone.w / 2 - 110 }, goalStyle]}>
-          <Text style={s.goalStar}>★</Text><Text style={s.goalText} numberOfLines={1}>{goal}</Text>
+          <Text style={s.goalStar}>★</Text><Text style={s.goalText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{goal}</Text>
         </Animated.View>
         {/* Start */}
         <View style={[s.start, { top: cy(-1) + 2, left: zone.w / 2 - 74 }]}><Text style={s.startText}>Başlanğıc</Text></View>
@@ -236,7 +236,7 @@ const s = StyleSheet.create({
   stoneWrong: { color: '#B91C1C', textDecorationLine: 'line-through' },
   goal: { position: 'absolute', width: 220, height: 44, borderRadius: 22, borderWidth: 1.5, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   goalStar: { color: d.action, fontSize: 18, ...font.extrabold },
-  goalText: { color: d.purple, fontSize: 16, ...font.extrabold },
+  goalText: { flexShrink: 1, color: d.purple, fontSize: 16, ...font.extrabold },
   start: { position: 'absolute', width: 148, height: 48, paddingTop: 16, borderRadius: 24, backgroundColor: '#FFFFFF', borderWidth: 1.5, borderColor: '#DDD6FE', alignItems: 'center', justifyContent: 'center' },
   startText: { color: '#7C3AED', fontSize: 16, ...font.extrabold },
   orbWrap: { position: 'absolute', left: 0, top: 0, width: 34, height: 34, alignItems: 'center', justifyContent: 'center', shadowColor: '#C026D3', shadowOpacity: .55, shadowRadius: 12, shadowOffset: { width: 0, height: 0 } },
