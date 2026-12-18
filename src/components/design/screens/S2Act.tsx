@@ -37,7 +37,7 @@ import { Text } from '../../AppText';
 import { withNames } from '../../../config/characters';
 import type { AskActData, VoiceTask } from '../../../data/designLessonTypes';
 import { ASK_ADD, ASK_CUBE, ASK_CUP, ASK_POSE, type ArtSrc, type PoseLayer } from '../../../data/screens/askArt';
-import { remoteImageComing, useRemoteImage, useRemoteImagesBusy } from '../../../utils/remoteImages';
+import { remoteImageComing, useRemoteImage, useRemoteImagesComing } from '../../../utils/remoteImages';
 import { RemoteImage } from '../RemoteImage';
 import { TABLE_ART, TABLE_PLACE, TABLE_RATIO } from '../../../data/screens/tableArt';
 import { TALKING_FACES } from '../../../data/talkingFaces';
@@ -363,12 +363,11 @@ export function S2Stage({ t, playing, rate, onRate, keyboard }: { t: S2Controlle
   const hasTalk = useHas(layers?.talk.src), hasBlink = useHas(layers?.blink.src);
   const ready = useHas(own) && (!layers || (hasTalk && hasBlink));
   const poseSet = [remoteOf(own), remoteOf(layers?.talk.src), remoteOf(layers?.blink.src)].filter(Boolean).join(' ');
-  useRemoteImagesBusy();
-  const coming = poseSet.split(' ').some(remoteImageComing);
+  const coming = useRemoteImagesComing(poseSet);
   const [waited, setWaited] = useState(false);
   useEffect(() => { const id = setTimeout(() => setWaited(true), POSE_WAIT_MS); return () => clearTimeout(id); }, []);
   const [standIn, setStandIn] = useState(false);
-  const due = waited || speaking || st.phase !== 'ask';
+  const due = waited || speaking || (st.phase !== 'intro' && st.phase !== 'ask');
   useEffect(() => {
     if (ready || standIn || (!due && coming)) return;
     // Looked at again a moment later: a download that useHas's own effect has just started counts as coming.

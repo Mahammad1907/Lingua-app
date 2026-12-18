@@ -74,6 +74,15 @@ for (const [id, f] of used) assert.ok(entries[id], `${path.relative(ROOT, f)}: �
 
 // 5. Hook points.
 assert.ok(/prefetchUnitImages\(lesson\.unit\)/.test(read('src/components/design/DesignLesson.tsx')), 'DesignLesson: dərs açılanda prefetchUnitImages(lesson.unit) çağırılmalıdır');
+// React Compiler (app.json experiments.reactCompiler) memoizes a plain call by its arguments: the hook must return the
+// store's snapshot itself, or a picture downloaded while its screen is open never appears (18 Dec 2026, web bundle).
+{
+  const lib = read('src/utils/remoteImages.ts');
+  assert.ok(/const uri = useSyncExternalStore\(subscribe, get, get\);/.test(lib) && /const get = \(\) => remoteImageUri\(id\);/.test(lib),
+    'useRemoteImage: ünvan useSyncExternalStore-un öz cavabı olmalıdır (React Compiler köhnə cavabı saxlayır — yüklənən şəkil görünmür)');
+  assert.ok(/const at = `\$\{uri\}#\$\{useRemoteImagesVersion\(\)\}`;/.test(read('src/components/design/RemoteImage.tsx')),
+    'RemoteImage: versiya render-də useRemoteImagesVersion() ilə oxunmalıdır (React Compiler köhnə versiyanı saxlayır)');
+}
 const comp = read('src/components/design/RemoteImage.tsx');
 assert.ok(/fallback/.test(comp) && /onError/.test(comp), 'RemoteImage: şəkil yoxdur/zədəlidirsə fallback və onError olmalıdır (internetsiz tapşırıq həll olunmalıdır)');
 

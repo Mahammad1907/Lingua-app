@@ -562,7 +562,7 @@ function layoutTests() {
       ['const shown = !remote || (ready && ((drawn & all) === all || late));', 'poza yalnız hamısı çəkiləndə görünür'],
       ['onLoad={seen(1)}', 'pozanın çəkilməsi gözlənilir'], ['onLoad={seen(2)}', 'ağız qatının çəkilməsi gözlənilir'], ['onLoad={seen(4)}', 'göz qatının çəkilməsi gözlənilir'],
       ["if (due || !poseSet.split(' ').some(remoteImageComing)) setStandIn(true);", 'gəlməyən poza üçün portret dərhal (internetsiz gözləmə yoxdur)'],
-      ["const due = waited || speaking || st.phase !== 'ask';", 'ilk sətrindən sonra gözləmə yoxdur'],
+      ["const due = waited || speaking || (st.phase !== 'intro' && st.phase !== 'ask');", 'ilk sətrindən sonra gözləmə yoxdur'],
       ['const pose = standIn ? undefined : own;', 'portret tapşırıq ərzində pozaya dəyişmir'],
     ]) assert.ok(sa.includes(needle), `S2Act (bir addımda görünmə): “${needle}” yoxdur — ${why}`);
     assert.ok(!/setStandIn\(false\)/.test(sa), 'S2Act: portret pozaya tapşırıq ortasında dəyişməməlidir (setStandIn(false) yoxdur)');

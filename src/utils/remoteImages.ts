@@ -29,8 +29,7 @@ const notify = () => { version++; listeners.forEach(l => l()); };
 // A download starting or ending (arrived or failed): a screen that waits a moment for a set of pictures to appear together
 // (S2's Tessa: the pose and its two layers) learns here whether they are still coming.
 const busyListeners = new Set<() => void>();
-let busy = 0;
-const notifyBusy = () => { busy++; busyListeners.forEach(l => l()); };
+const notifyBusy = () => { busyListeners.forEach(l => l()); };
 
 // The cache is kept per REMOTE_IMAGES_BASE commit: a picture redrawn under the same name (Tessa's table pose, 18 Dec 2026)
 // is downloaded again when the base moves to its new commit — a phone never keeps showing the old bytes. The other
@@ -137,18 +136,30 @@ export function ensureRemoteImage(id: string): void {
  *  this is false again: a screen never waits for a picture that is not coming. */
 export function remoteImageComing(id: string): boolean { return inflight.has(id); }
 
-/** Re-renders when a download starts or ends (also a failed one), for remoteImageComing(). */
-export function useRemoteImagesBusy(): void {
-  useSyncExternalStore(l => { busyListeners.add(l); return () => { busyListeners.delete(l); }; }, () => busy, () => busy);
+const subscribeBusy = (l: () => void) => { busyListeners.add(l); return () => { busyListeners.delete(l); }; };
+/** Any of these pictures (ids separated by spaces) is being downloaded now, as state: changes when a download starts or
+ *  ends (also a failed one). The answer itself is the store's snapshot, so the React Compiler never keeps an old one. */
+export function useRemoteImagesComing(ids: string): boolean {
+  const get = () => ids.split(' ').some(id => inflight.has(id));
+  return useSyncExternalStore(subscribeBusy, get, get);
 }
 
 /** Changes whenever a download finishes or a file is discarded (a picture that broke may be whole again). */
 export const remoteImagesVersion = () => version;
 
-/** The picture's address as state: re-renders when a download finishes, so a picture appears without reopening the lesson. */
+const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
+/** The library's version as state (a download finished, a file was discarded). */
+export function useRemoteImagesVersion(): number {
+  return useSyncExternalStore(subscribe, remoteImagesVersion, remoteImagesVersion);
+}
+
+/** The picture's address as state: re-renders when a download finishes, so a picture appears without reopening the lesson.
+ *  The address is the store's snapshot itself (not computed beside it): the React Compiler memoizes a plain call by its
+ *  arguments, so `remoteImageUri(id)` next to the subscription kept the first (empty) answer and a picture downloaded
+ *  while its screen was open never appeared (found 18 Dec 2026 in the web bundle). */
 export function useRemoteImage(id: string): string | undefined {
-  useSyncExternalStore(l => { listeners.add(l); return () => { listeners.delete(l); }; }, () => version, () => version);
-  const uri = remoteImageUri(id);
+  const get = () => remoteImageUri(id);
+  const uri = useSyncExternalStore(subscribe, get, get);
   // Not on the phone while it is shown: tried again now and every RETRY_MS (the download's end re-renders it).
   useEffect(() => {
     if (!id || uri) return;
