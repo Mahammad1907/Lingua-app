@@ -12,7 +12,7 @@ import { StyleSheet, View } from 'react-native';
 import { Text } from '../../AppText';
 import type { DialogueTurnData, VoiceTask } from '../../../data/designLessonTypes';
 import { SPEAK_PLACE, SPEAK_STRANGER } from '../../../data/screens/speakScene';
-import { TABLE_PLACE } from '../../../data/screens/tableArt';
+import { TABLE_PLACE, TABLE_RATIO } from '../../../data/screens/tableArt';
 import { situationParts, type Graded } from '../../../utils/designLesson';
 import { dialogueReducer, initDialogue, type DialogueAction, type DialogueState } from '../../../utils/screens/dialogue';
 import { isTalk, judgeTurn, specOf, turnOf } from '../../../utils/screens/dialogueTurn';
@@ -26,15 +26,20 @@ import { ArtReport, useArtFit } from '../fit';
 import { AudioBar, Capsule } from '../parts';
 import { Avatar } from '../TaskScreens';
 import { StrangerPose } from '../TalkingFace';
+import { TableFront, tableShape } from './TableScene';
 import { d, font, talk as tk } from '../theme';
 
 type Talk = VoiceTask & { dialogue: NonNullable<VoiceTask['dialogue']> };
 
-/** Scene sizes from the mockup (S3_plan (a) “Səhnə”, .pfw/.pfi/.rcol): ~310 pt at full size, 150 pt with the keyboard or a
- *  result panel up; the figure centred on a 148 pt window 4 pt from the left (her shoulder runs on under the see-through
- *  column, as in the mockup frames), 1.2× the scene's height (372 / 310) and 10 pt from its top; the card column from 158 pt.
- *  A wider phone keeps the mockup's shape: the full height grows with the scene's width over its 320 pt on a 360 pt phone. */
-const SCENE_H = 310, SCENE_W = 320, SCENE_MIN = 150, FIG_LEFT = 4, FIG_W = 148, FIG_SCALE = 372 / 310, FIG_TOP = 10, COL_LEFT = 158;
+/** Scene sizes (mockup S3_plan (a) “Səhnə”; owner, 18 Dec 2026 — rule 25: the waiter was in too close a shot and the role
+ *  card covered his shoulder): the waiter sits behind the café table like the S1 / L1 table scenes — his whole table pose
+ *  (TABLE_ART, 700×1050) in the left window, the fingertips resting on the shared table's edge (TableFront), so the camera
+ *  distance and his proportions are the S1 ones; the card column (COL_W: the role card and the 1x ▶ bar fit) stands right of
+ *  the window and never covers him. The pose fills the window's width (FIG_W at 320 pt, wider on a wider phone) or the
+ *  scene's height above the table's smallest top (TABLE_MIN of the height), whichever is smaller; the table fills the rest
+ *  below his hands. SCENE_H at a 320 pt wide scene (taller than the mockup's 310: the empty band above the scene, rule 25),
+ *  growing with the width; 150 pt with the keyboard up (a result panel up: the room above it, the lesson's fitting). */
+const SCENE_H = 360, SCENE_W = 320, SCENE_MIN = 150, FIG_LEFT = 4, FIG_W = 148, FIG_TOP = 6, COL_W = 150, COL_GAP = 6, TABLE_MIN = 0.12;
 /** The first line waits a little (the learner reads the card), the next ones follow the answer (S3_plan (c), interactive frame). */
 const FIRST_DELAY = 800, NEXT_DELAY = 350;
 
@@ -244,18 +249,23 @@ function panelLine(t: S3Controller, recording: boolean, micMsg: string): { text:
 /** The scene: the place, the stranger standing on the left, the column on the right — the role card, the speech bubble of
  *  whoever speaks now, and the grey mark of the last turn. At the end the partner's words open (S3_07). */
 export function S3Stage({ t, playing, rate, onRate, recording, small, keyboard }: { t: S3Controller; playing: boolean; rate: number; onRate: () => void; recording: boolean;
-  /** A result panel is up: the scene keeps its smallest height and only the name stays on the card. */ small: boolean; keyboard: boolean }) {
+  /** A result panel is up: only the name stays on the card; the scene takes the room above the panel (the lesson's fitting,
+   *  owner rule 25, 18 Dec 2026 — no longer fixed at its smallest). */ small: boolean; keyboard: boolean }) {
   const art = useArtFit();
   const { st, aux, task } = t;
   const role = task.dialogue.role;
   // Its full height shrinks with the other pictures (the lesson's fitting, as TableFace); fixed at its smallest with the
-  // keyboard or a result panel up, and then out of the fitting.
+  // keyboard up, and then out of the fitting.
   const report = useContext(ArtReport); const rid = useId();
-  const fixed = small || keyboard;
+  const fixed = keyboard;
   useEffect(() => () => report?.(rid, 0), [report, rid]);
   useEffect(() => { if (fixed) report?.(rid, 0); }, [fixed, report, rid]);
   const [w, setW] = useState(0);
   const h = fixed ? SCENE_MIN : Math.max(SCENE_MIN, Math.round(SCENE_H * Math.max(1, w / SCENE_W) * art));
+  // The window left of the column; the pose's height from its width (or the room above the table), the table below it.
+  const figW = w > 0 ? Math.max(FIG_W, w - COL_W - FIG_LEFT - COL_GAP) : FIG_W;
+  const ph = Math.round(Math.min(figW / TABLE_RATIO, h - FIG_TOP - Math.max(18, h * TABLE_MIN) + 1));
+  const tableTop = h - FIG_TOP - ph + 1;
   const turn = t.learnerTurn;
   const lit = Boolean(turn?.reasonLit);
   const speaking = st.phase === 'partner' && Boolean(st.line);
@@ -266,10 +276,11 @@ export function S3Stage({ t, playing, rate, onRate, recording, small, keyboard }
   const note = aux.note && !reveal ? aux.note.kind === 'unverified' ? 'yoxlanmadı · davam edir' : aux.note.kind === 'practice' ? 'Bir də de · bu, məşqdir' : 'keçildi · davam edir' : '';
   return <View style={[s.scene, { height: h }]} onLayout={e => { setW(e.nativeEvent.layout.width); if (!fixed) report?.(rid, e.nativeEvent.layout.height / Math.max(art, 0.01)); }}>
     <Image source={t.place} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
-    <View style={s.figWin} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <StrangerPose art={t.art} text={aux.mouth || (st.line?.text ?? aux.lines[aux.lines.length - 1] ?? '')} playing={playing && Boolean(aux.mouth)} height={Math.round(h * FIG_SCALE)} left={FIG_W / 2} top={Math.round(FIG_TOP * h / SCENE_H)} />
+    <View style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <StrangerPose art={t.art} text={aux.mouth || (st.line?.text ?? aux.lines[aux.lines.length - 1] ?? '')} playing={playing && Boolean(aux.mouth)} height={ph} left={FIG_LEFT + figW / 2} top={FIG_TOP} />
+      {w > 0 ? <TableFront w={w} table={tableShape(w, tableTop)} /> : null}
     </View>
-    <View style={[s.col, small && s.colPlain]}>
+    <View style={[s.col, { left: FIG_LEFT + figW + COL_GAP }, small && s.colPlain]}>
       <View style={s.card} accessibilityLabel={small || reveal ? role.name : `${role.name}. ${role.mood}. ${role.reason}`}>
         <Text style={s.cardName}>{role.name}</Text>
         {small || reveal ? null : <View style={s.cardRule}>
@@ -345,8 +356,7 @@ function situationPartsOf(t: S3Controller, turn: DialogueTurnData) {
 
 const s = StyleSheet.create({
   scene: { alignSelf: 'stretch', borderRadius: 22, overflow: 'hidden', backgroundColor: d.purpleSoft },
-  figWin: { position: 'absolute', left: FIG_LEFT, width: FIG_W, top: 0, bottom: 0 },
-  col: { position: 'absolute', left: COL_LEFT, right: 4, top: 6, bottom: 6, padding: 4, gap: 8, borderRadius: 18, backgroundColor: tk.column },
+  col: { position: 'absolute', right: 4, top: 6, bottom: 6, padding: 4, gap: 8, borderRadius: 18, backgroundColor: tk.column },
   colPlain: { backgroundColor: 'transparent' },
   card: { paddingHorizontal: 8, paddingVertical: 5, borderRadius: 14, backgroundColor: tk.card },
   cardName: { fontSize: 16, lineHeight: 20, color: d.title, ...font.extrabold },

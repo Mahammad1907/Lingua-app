@@ -183,7 +183,7 @@ Açar: `src/config/screensPilot.ts` (`SCREENS_ON[1]`). Orijinal dərs faylı də
 - [ ] **Kömək 3 pillə (tapşırıq 2):** 1) ipucu; 2) “Bir qeydi ver” — Hello! özü Aliyə keçir, Ali solğun olur, ✓ çıxır, ona başqa qeyd vermək olmur; 3) “Qeydlərin mənasını göstər” — lövhədəki qeydlərin altında bənövşəyi mənası çıxır, səs çalmır. 2-ci və ya 3-cü pillədən sonra düz cavab “Düzgündür” + “Köməklə” olur.
 - [ ] **Tapşırıq 7 “Cavabsız qalan sual”:** masadakı telefonda “Kurs” çatı, 3 mesaj. İloranın mesajı düzdür. Kömək → “Variantları azalt” **həmişə Noranın mesajını** söndürür (bir neçə dəfə açıb yoxla), cavab “Köməklə” yazılır. İlk səhvdə də cavab görünmür, məşq tapşırıq 2-dəki kimidir. Heç bir mesaj səsli oxunmur.
 - [ ] **Ölçü:** kiçik telefonda (iPhone SE) ekran sürüşmür (brauzerdə 360×640, 375×667, 430×932-də sürüşmədi). Şəkillər bulanıq görünürmü (fiqurlar ~420 px mənbədir; HD poz gələndə dəyişir)?
-- [ ] **Təkrar versiyalar** (səhv edəndə dərsin sonunda): “Ziyafət bitir…” (Goodbye! / You too! / I'm fine, thanks.) və “İdman klubu” çatı. Burada məşq yoxdur: səhvdə düz cavab dərhal göstərilir. Kömək 2-ci pillədə Goodbye! Aliyə keçir.
+- [ ] **Təkrar versiyalar** (səhv edəndə dərsin sonunda): “Ziyafət bitir…” (Goodbye! / You too! / I'm fine, thanks.) və “Ziyafət” çatı (Lamir, Nora, İlora; cavabsız qalan Lamirin “Hi, Nora! How are you?” sualı). Burada məşq yoxdur: səhvdə düz cavab dərhal göstərilir. Kömək 2-ci pillədə Goodbye! Aliyə keçir.
 - [ ] **Böyük sistem şrifti və kiçik Android:** hər iki tapşırıq, Kömək 3-cü pillə açıq halda da, sürüşmədən sığırmı? (Brauzerdə 360×640, 375×667, 430×932-də cavabdan əvvəlki bütün hallar sürüşmədi; nəticə paneli açılanda arxadakı kart köhnə ekranlardakı kimi sürüşə bilir.)
 - [ ] **Danışan üz (d4_c10):** ağız cədvəli yenidən quruldu (qurulma hər dəfə bir az fərqli nəticə verirdi — düzəldi). Ağız əvvəlki kimi səslə gedirmi?
 
@@ -688,9 +688,7 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 
 ### 🆕 18 Dek (Faza 0)
 - **9 şəkil** prioritet sırası ilə: `docs/ekran-v2/vizual/SEKIL_SORGUSU_FAZA0.md` (1 `table_tessa` + ağzı açıq variant, 2 `sugar_cube`, 3 `table_front_wood`, 4 `tray_plate`, 5–9 R1).
-- **R1 `d4_c07` təkrarı:** Ali (şəkli `curly` qonağıdır, amma başı ölçüdən keçmir) və Murad (şəkli yoxdur) hələ boz siluetdir — yeni şəkil, yoxsa adın mövcud üzü olan adama dəyişməsi?
-- **Səs:** S1 ofis həmkarı (eynəkli) və Nora fərqli üzlərdir, ikisi də `strangerF` səsindədir (başqa yad qadın səsi yoxdur). Qalsın, yoxsa 2-ci yad qadın səsi?
-- **R1 pin rəngi** narıncıdır, “irəli” düyməsinin rənginə yaxındır — qalsın?
+- ✅ Qərar verildi (sahib, 18 Dek): Ali və Murad üçün şəkil yoxdur — R1 `d4_c07` təkrarı İlora, Lamir və Nora ilə qurulur; ofis həmkarı və Nora mövcud qadın səsində qalır; R1 pini tünd bənövşəyi; HD şəkillərin +229 KB həcmi təsdiq; mövcud personaj heyəti və Bölmə 7-dən Bili — AGENTS 26, 27.
 
 
 ### 17 Dek (S1 → S3 → S2 tapşırığı)

@@ -91,7 +91,7 @@ export const TASK_WORDS: Record<string, readonly string[]> = {
   "a1_en_b1_v2_d4:d4_c05@review": ["i'm","i'm not great"],
   "a1_en_b1_v2_d4:d4_c06@review": [],
   "a1_en_b1_v2_d4:d4_c07": ["and you","i'm","i'm ok"],
-  "a1_en_b1_v2_d4:d4_c07@review": ["and you","i'm","i'm not great"],
+  "a1_en_b1_v2_d4:d4_c07@review": ["hi","how are you"],
   "a1_en_b1_v2_d4:d4_c08": ["i'm","i'm fine"],
   "a1_en_b1_v2_d4:d4_c08@review": ["how are you"],
   "a1_en_b1_v2_d4:d4_c09": ["and you","i'm","i'm fine"],

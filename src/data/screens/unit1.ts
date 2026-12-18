@@ -138,19 +138,23 @@ export const unit1Screens: Record<string, ScreenOverride> = {
     ],
     review: {
       title: 'Cavabsız qalan sual', screen: 'R1.cavabsiz',
-      why: 'Murad “And you?” soruşdu, amma ona hələ heç kim cavab verməyib.',
+      // Owner, 18 Dec 2026 (AGENTS 26): the existing cast only — İlora, Lamir and Nora (no Ali / Murad pictures). Another
+      // place (the party's chat), another order (Nora first) and another target: Lamir's question, which İlora's answer
+      // to Nora passes by (content review 18 Dec: Nora greets İlora by name, so her line is clearly no answer to Lamir).
+      why: '{B} Noradan “How are you?” soruşdu, amma Nora ona cavab verməyib.',
       hint: 'Kim kimə sual verib? Hər suala kim cavab verib, yoxla.',
-      prompt: 'İdman klubunun çatında bir sual cavabsız qalıb.\nOnu tap və toxun.',
-      chatPick: { group: 'İdman klubu', members: 3, lines: [
-        { from: 'other', name: 'Ali', text: 'Hello! How are you?' },
-        { from: 'other', name: 'Murad', text: "I'm not great. And you?" },
-        { from: 'other', name: 'Nora', text: "Hi, Ali! I'm OK, thanks.", face: 'bun' },
+      prompt: 'Ziyafət çatında bir sual cavabsız qalıb.\nOnu tap və toxun.',
+      chatPick: { group: 'Ziyafət', members: 3, lines: [
+        { from: 'other', name: 'Nora', text: 'Hi, {NE:G}! How are you?', face: 'bun' },
+        { from: 'B', name: '{B}', text: 'Hi, Nora! How are you?' },
+        { from: 'G', name: '{G}', text: "I'm fine, thanks, Nora!" },
       ] },
-      options: ['Hello! How are you?', "I'm not great. And you?", "Hi, Ali! I'm OK, thanks."], answer: "I'm not great. And you?",
-      fewerDrop: ["Hi, Ali! I'm OK, thanks."],
+      options: ['Hi, {NE:G}! How are you?', 'Hi, Nora! How are you?', "I'm fine, thanks, Nora!"], answer: 'Hi, Nora! How are you?',
+      // Kömək: {G:gen} message goes dark (it asks nothing) — the two questions stay to think about.
+      fewerDrop: ["I'm fine, thanks, Nora!"],
       variants: [
-        pick('Hello! How are you?', 'Alinin sualına artıq cavab verilib.', ex("Murad — I'm not great. And you?", 'Alinin sualına Murad və Nora cavab verib. Muradın “And you?” sualı isə cavabsız qalıb.', 'And you? — bəs sən? Cavab gözləyir.', 'And you?'), 'reply'),
-        pick("Hi, Ali! I'm OK, thanks.", 'Nora sual vermir, Aliyə halını deyir.', ex("Murad — I'm not great. And you?", 'Noranın mesajı cavabdır, sual deyil. Cavabsız qalan Muradın “And you?” sualıdır.', 'And you? — bəs sən? Cavab gözləyir.', 'And you?'), 'reply'),
+        pick('Hi, {NE:G}! How are you?', 'Noranın sualına {G} cavab verib.', ex('{B} — Hi, Nora! How are you?', 'Nora {G:abl} halını soruşdu və {G} cavab verdi. {B:gen} Noraya verdiyi “How are you?” sualı isə cavabsız qalıb.', 'How are you? — necəsən? Cavab gözləyir.', 'How are you?'), 'reply'),
+        pick("I'm fine, thanks, Nora!", '{G} sual vermir, Noraya halını deyir.', ex('{B} — Hi, Nora! How are you?', '{G:gen} mesajı cavabdır, sual deyil. Cavabsız qalan {B:gen} “How are you?” sualıdır.', 'How are you? — necəsən? Cavab gözləyir.', 'How are you?'), 'reply'),
       ],
     },
   },

@@ -6181,7 +6181,6 @@
    "text": "And you?",
    "say": "And you?",
    "sources": [
-    "a1_en_b1_v2_d4/d4_c07/review",
     "a1_en_b1_v2_d4/vocabulary",
     "a1_en_b1_v2_d8/d8_p1",
     "a1_en_b1_v2_d8/d8_p1/review"
@@ -11098,10 +11097,10 @@
    "say": "How are you?",
    "sources": [
     "a1_en_b1_v2_d4/d4_c03",
+    "a1_en_b1_v2_d4/d4_c07/review",
     "a1_en_b1_v2_d4/d4_c08/review",
     "a1_en_b1_v2_d4/vocabulary",
-    "a1_en_b1_v2_d7/d7_c09",
-    "a1_en_b2_d4_2/b2_d4_p1"
+    "a1_en_b1_v2_d7/d7_c09"
    ]
   },
   {

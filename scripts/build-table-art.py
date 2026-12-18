@@ -45,6 +45,7 @@ R1_GUEST_CROP = (0, 19, 1024, 1458)
 R1_GUEST_W = 388                 # 388×545: R1Boards draws a guest 1.85 × 98 = 181.3 pt tall → 545 / 181.3 = 3.0 px/pt (PX_TARGET)
 PIN_W = 72                       # the pin is drawn 18 pt wide (R1Boards PIN_W): 4 px/pt
 PINK = (249, 201, 212)           # the pink note's paper (#F9C9D4, the colour R1 drew before)
+PIN_TOKEN = 'purple'             # the pin's head (owner, 18 Dec 2026: dark purple): theme.ts `d.purple`, read from the file
 FACE_CROP, FACE_SIZE = 1024, 800 # build-talking-faces.py: the top square, at 800 px (İlora, Lamir)
 FACE_MAX_ERR = 4.0               # mean |difference| (0–255) between the talking face's base and this picture's top square
                                  # (measured 17 Dec: aligned ilora 2.3, lamir 3.3; lamir 3 px off 5.6 — must fail)
@@ -71,6 +72,26 @@ def pink(im):
     l0 = paper[n // 2] if n % 2 else (paper[n // 2 - 1] + paper[n // 2]) / 2
     out = Image.new('RGBA', im.size)
     out.putdata([tuple(min(255, max(0, round(l / l0 * c))) for c in PINK) + (p[3],) for l, p in zip(lum, px)])
+    return out
+
+
+def theme_rgb(token):
+    m = re.search(rf"^\s*{token}: '#([0-9A-Fa-f]{{6}})'", open(os.path.join(ROOT, 'src/components/design/theme.ts'), encoding='utf8').read(), re.M)
+    if not m: sys.exit(f'build-table-art: theme.ts has no {token}')
+    return tuple(int(m.group(1)[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def recolor_pin(im):
+    """The orange pushpin's head in the theme's purple: only the warm (orange) pixels, each keeping its lightness relative
+    to the head's own median, so the shading and the highlight stay the drawing's; the steel needle and alpha untouched."""
+    col = theme_rgb(PIN_TOKEN)
+    px = list(getattr(im, 'get_flattened_data', im.getdata)())
+    warm = lambda p: p[3] > 0 and p[0] > p[2] + 40 and p[0] >= p[1]
+    lum = [r * 0.299 + g * 0.587 + b * 0.114 for r, g, b, _ in px]
+    head = sorted(l for l, p in zip(lum, px) if warm(p) and p[3] > 250)
+    l0 = head[len(head) // 2]
+    out = Image.new('RGBA', im.size)
+    out.putdata([(tuple(min(255, max(0, round(l / l0 * c))) for c in col) + (p[3],)) if warm(p) else p for l, p in zip(lum, px)])
     return out
 
 
@@ -127,7 +148,7 @@ def build():
     if room.size != (BG_W, 1536): sys.exit(f'build-table-art: bg_party_room is {room.size}')
     files[f'{R1}/bg_party_room.webp'] = webp(room, 80)
     files[f'{R1}/sticky_note_pink.webp'] = webp(pink(Image.open(os.path.join(VIZ, 'cut/sticky_note.webp')).convert('RGBA')), 85)
-    pin = Image.open(os.path.join(VIZ, 'cut/pushpin.webp')).convert('RGBA')
+    pin = recolor_pin(Image.open(os.path.join(VIZ, 'cut/pushpin.webp')).convert('RGBA'))
     files[f'{R1}/pushpin.webp'] = webp(pin.resize((PIN_W, round(pin.size[1] * PIN_W / pin.size[0])), Image.LANCZOS), 85)
 
     r = lambda v: f'{v:.4f}'.rstrip('0').rstrip('.')

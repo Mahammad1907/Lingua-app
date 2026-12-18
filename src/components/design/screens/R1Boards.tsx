@@ -34,10 +34,19 @@ const FIG_RATIO = 388 / 545;
 const PIN_W = 18, PIN_H = PIN_W * 104 / 72, PIN_TIP_X = 0.093, PIN_IN = 5;
 
 /** Full height of the scene at art 1 (guests strip + cork board); it shrinks with the picture factor like every picture. */
-const SCENE_H = 330;
-const STRIP = 98;
-/** Smallest scene: guests strip + a board that still holds the notes with readable text (review, 16 Dec 2026). */
-const MIN_H = 260;
+const SCENE_H = 350;
+/** The guest card (STRIP) and, above it, the caption row (CAP_H: the name tag or the speech bubble, two lines of 13 pt at
+ *  most — owner, 18 Dec 2026, rule 25: they covered the guest's hair and, on a 360 pt phone, the face). The guest is drawn
+ *  FIG_H tall whatever the card's height (388×545 at 3 px/pt, scripts/build-table-art.py). */
+const STRIP = 92, CAP_H = 36, CAP_GAP = 4, STRIP_ALL = CAP_H + CAP_GAP + STRIP, FIG_H = 1.85 * 98;
+/** Smallest scene: guests strip + a board that still holds the notes with readable text (review, 16 Dec 2026; 280 since
+ *  the handed notes got their own row, 18 Dec 2026). */
+const MIN_H = 310;
+/** A handed note (owner, 18 Dec 2026 — rule 25: it covered the guest's chin and chest): it hangs just under the guest's
+ *  card (HELD_TOP below the strip), never over the picture, HELD_W wide; the board's notes start under that row (NOTES_TOP),
+ *  so a handed note and a note still on the board never overlap (the board's upper notes sit a further 20 pt down: their
+ *  pin, PIN_H − PIN_IN above the paper, stays under the handed row). */
+const HELD_W = 70, HELD_TOP = 3, HELD_H = Math.ceil(HELD_W * 306 / 320), NOTES_TOP = STRIP_ALL + HELD_TOP + HELD_H + 4, NOTE_STEP = 20;
 
 function Paper({ kind, width, children }: { kind: typeof PAPER[number]; width: number; children: React.ReactNode }) {
   const h = kind === 'torn' ? width * 271 / 320 : width * 306 / 320;
@@ -54,8 +63,12 @@ function NoteText({ text, size }: { text: string; size: number }) {
 function GuestCard({ guest, label, height, children, zone, mark, faded, onPress }: {
   guest: Guest; label: string; height: number; children?: React.ReactNode; zone: boolean; mark?: 'correct' | 'wrong'; faded?: boolean; onPress?: () => void;
 }) {
-  const figH = height * 1.85;
-  return <Pressable accessibilityRole="button" accessibilityLabel={label} disabled={!onPress} onPress={onPress}
+  const figH = FIG_H;
+  const caption = guest.says ? <View style={n.says}><Text style={n.saysText}>{guest.says}</Text></View>
+    : label && !guest.blankBadge ? <Text style={n.name}>{label}</Text> : null;
+  return <>
+  <View style={n.caption}>{caption}</View>
+  <Pressable accessibilityRole="button" accessibilityLabel={label} disabled={!onPress} onPress={onPress}
     style={[n.guest, { height }, zone && n.zone, mark === 'correct' && n.right, mark === 'wrong' && n.wrong, faded && { opacity: .55 }]}>
     <View style={n.guestClip}>
       {guest.door ? <View style={[n.door, guest.door === 'out' && n.doorOut]}><View style={n.snow} /></View> : null}
@@ -65,10 +78,9 @@ function GuestCard({ guest, label, height, children, zone, mark, faded, onPress 
       </View>
       {guest.door ? <Image source={ART.bag} style={n.bag} contentFit="contain" /> : null}
     </View>
-    {label && !guest.blankBadge && !guest.says ? <Text style={n.name}>{label}</Text> : null}
-    {guest.says ? <View style={n.says}><Text style={n.saysText}>{guest.says}</Text></View> : null}
     {children}
-  </Pressable>;
+  </Pressable>
+  </>;
 }
 
 /** R1 “Kimə?”: notes on a cork board, guests above. placed = guest id → note. `fixed`: Kömək handed this guest its
@@ -83,8 +95,8 @@ export function NotesBoard({ task, placed, onChange, marks, disabled, fixed, mea
   const [width, setWidth] = useState(0);
   // Pictures shrink first (rule 9), but never below the size where three notes still fit on the board under the guests.
   const height = Math.max(MIN_H, Math.round(SCENE_H * Math.max(art, ART_MIN)));
-  const board = height - STRIP - 12;
-  const noteW = Math.min(98, Math.round(board * 0.5));
+  const board = height - STRIP_ALL - 12;
+  const noteW = Math.min(98, Math.round(board * 0.5), Math.floor((height - 6 - NOTES_TOP - NOTE_STEP) / 0.96));
   const heldOf = (note: string) => Object.entries(placed).find(([, v]) => v === note)?.[0];
   // Kömək may hand over the very note that is lifted: drop the lift, so it cannot be taken off the locked guest (review).
   // (React's “state from a changed prop” pattern, not an effect: no extra render pass.)
@@ -104,17 +116,18 @@ export function NotesBoard({ task, placed, onChange, marks, disabled, fixed, mea
   const guests = task.people.map(p => ({ ...p, guest: task.guests?.[p.id] })).filter(p => p.guest);
   return <View onLayout={e => { onArt?.(e); setWidth(e.nativeEvent.layout.width); }} style={[n.scene, { height }]}>
     <Image source={ART.room} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="top" />
-    <View style={[n.board, { top: STRIP + 12 }]} />
-    <View style={[n.strip, { height: STRIP, gap: dense ? 6 : 8 }]}>
+    <View style={[n.board, { top: STRIP_ALL + 12 }]} />
+    {/* The strip holds the handed-notes row too (a note outside its parent's box could not be tapped on Android). */}
+    <View pointerEvents="box-none" style={[n.strip, { height: NOTES_TOP - 6, gap: dense ? 6 : 8 }]}>
       {guests.map(p => {
         const note = placed[p.id]; const i = task.chips.indexOf(note);
-        return <View key={p.id} style={n.col}>
+        return <View key={p.id} pointerEvents="box-none" style={n.col}>
           <GuestCard guest={p.guest!} label={p.label ?? ''} height={STRIP} zone={Boolean(selected) && !disabled && p.id !== fixed} mark={marks?.[p.id]} faded={p.id === fixed}
             onPress={disabled || p.id === fixed ? undefined : () => give(p.id)} />
           {/* The handed note is a target too (Codex R1 risk 3): its whole visible part takes it back, or takes the lifted note. */}
           {note ? <Pressable accessibilityRole="button" accessibilityLabel={`${p.label ?? ''}: ${note}`} accessibilityHint={p.id === fixed ? undefined : 'Qeydi geri götür'}
-            disabled={disabled || p.id === fixed} onPress={() => give(p.id)} style={[n.held, { transform: [{ rotate: TILT[i] ?? '0deg' }] }]}>
-            <Paper kind={PAPER[i] ?? 'sticky'} width={80}><NoteText text={note} size={14} /></Paper>
+            disabled={disabled || p.id === fixed} onPress={() => give(p.id)} style={[n.held, { top: STRIP_ALL + HELD_TOP, transform: [{ rotate: TILT[i] ?? '0deg' }] }]}>
+            <Paper kind={PAPER[i] ?? 'sticky'} width={HELD_W}><NoteText text={note} size={14} /></Paper>
             {p.id === fixed ? <View style={[n.tick, { right: -6, top: -6 }]}><Text style={n.tickText}>✓</Text></View> : null}
           </Pressable> : null}
         </View>;
@@ -122,12 +135,12 @@ export function NotesBoard({ task, placed, onChange, marks, disabled, fixed, mea
     </View>
     {/* box-none: the empty parts of the board row must not swallow a tap on a handed note above it (its lower part
         reaches into this row — Codex R1 risk 3, seen in the browser 16 Dec 2026). */}
-    <View pointerEvents="box-none" style={[n.notes, { top: STRIP + 12 + 22 + 6, bottom: 6 }]}>
+    <View pointerEvents="box-none" style={[n.notes, { top: NOTES_TOP, bottom: 6 }]}>
       {(mixed ? practiceOrder(task.chips) : task.chips).map((c, at) => {
         const i = task.chips.indexOf(c); // the paper stays with its note; only the place on the board changes
         const given = Boolean(heldOf(c));
         const odd = at % 2 === 0;
-        return <View key={c} pointerEvents="box-none" style={[n.noteCol, { justifyContent: odd ? 'flex-start' : 'flex-end', paddingTop: odd ? 20 : 0 }]}>
+        return <View key={c} pointerEvents="box-none" style={[n.noteCol, { justifyContent: odd ? 'flex-start' : 'flex-end', paddingTop: odd ? NOTE_STEP : 0 }]}>
           {given ? <View style={[n.spot, { width: noteW, height: noteW * 0.9 }]} />
             : <Pressable accessibilityRole="button" accessibilityLabel={`Qeyd: ${c}`} accessibilityState={{ selected: selected === c, disabled }} disabled={disabled}
               onPress={() => setSelected(v => v === c ? '' : c)}
@@ -190,10 +203,11 @@ const n = StyleSheet.create({
   bag: { position: 'absolute', left: 2, bottom: 2, width: 30, height: 35 },
   badge: { position: 'absolute', left: '55%', top: '44%', width: 24, height: 17, borderRadius: 3, backgroundColor: '#fff', overflow: 'hidden', transform: [{ rotate: '-4deg' }], shadowColor: '#000', shadowOpacity: .35, shadowRadius: 1, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
   badgeBand: { height: 5, backgroundColor: '#DC2626' },
-  name: { position: 'absolute', left: 4, top: 4, backgroundColor: '#fff', borderRadius: 12, paddingHorizontal: 10, fontSize: 15, lineHeight: 20, fontWeight: '800', color: d.ink, overflow: 'hidden' },
-  says: { position: 'absolute', right: 3, top: 2, backgroundColor: '#fff', borderTopLeftRadius: 12, borderTopRightRadius: 12, borderBottomRightRadius: 12, borderBottomLeftRadius: 4, paddingHorizontal: 8, maxWidth: '96%', shadowColor: '#1C1A2E', shadowOpacity: .16, shadowRadius: 4, shadowOffset: { width: 0, height: 3 }, elevation: 2 },
-  saysText: { fontSize: 15, lineHeight: 19, fontWeight: '800', color: d.ink },
-  held: { position: 'absolute', top: 72, alignSelf: 'center', zIndex: 6, shadowColor: '#281405', shadowOpacity: .35, shadowRadius: 3, shadowOffset: { width: 0, height: 3 }, elevation: 4 },
+  caption: { height: CAP_H, marginBottom: CAP_GAP, justifyContent: 'flex-end', alignItems: 'center' },
+  name: { backgroundColor: '#fff', borderRadius: 12, paddingHorizontal: 10, fontSize: 15, lineHeight: 20, fontWeight: '800', color: d.ink, overflow: 'hidden' },
+  says: { backgroundColor: '#fff', borderTopLeftRadius: 12, borderTopRightRadius: 12, borderBottomRightRadius: 12, borderBottomLeftRadius: 4, paddingHorizontal: 5, paddingVertical: 2, maxWidth: '100%', shadowColor: '#1C1A2E', shadowOpacity: .16, shadowRadius: 4, shadowOffset: { width: 0, height: 3 }, elevation: 2 },
+  saysText: { fontSize: 13, lineHeight: 16, fontWeight: '800', color: d.ink, textAlign: 'center' },
+  held: { position: 'absolute', alignSelf: 'center', zIndex: 6, shadowColor: '#281405', shadowOpacity: .35, shadowRadius: 3, shadowOffset: { width: 0, height: 3 }, elevation: 4 },
   board: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: '#C99A66', borderTopWidth: 6, borderTopColor: '#9C6B45', borderTopLeftRadius: 22, borderTopRightRadius: 22 },
   notes: { position: 'absolute', left: 8, right: 8, flexDirection: 'row', zIndex: 5 },
   noteCol: { flex: 1, alignItems: 'center' },
