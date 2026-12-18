@@ -168,6 +168,9 @@ export interface VoiceTask extends BaseTask {
   /** Who says `reply` when the learner speaks first (no `audio`) and the task has no `speaker`. Voice only: unlike
    *  `speaker`, it does not show the instruction as that character's bubble (15 Dec 2026). */
   replyBy?: 'G' | 'B' | 'F';
+  /** The voice of a partner without a character (no `speaker` / `replyBy`): a pictured stranger's own voice, set from the
+   *  picture (screens/speakScene strangerVoice), so the man/woman word guess never decides it (AGENTS 22, 18 Dec 2026). */
+  voice?: StrangerVoice;
   /** “Dinlə və təkrarla”: the phrase is shown; `audio` is the model to imitate. Pronunciation practice, not listening evidence. */
   repeat?: { stress?: string; note?: string; reading?: string };
   /** “Situasiya cavabı” (pilot u6d4_c08 only, 17 Dec 2026, mockup docs/previews/ekranlar/claude-situasiya-maket-v3): the

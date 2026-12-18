@@ -1,5 +1,5 @@
 // Bölmə 6 · Dərs 5 — Kafedə (Anything else? · That's all, thanks.)
-// docs/BOLME_6_XERITESI.md. Günortadan sonra dil kafesindəsiniz. {B} də yeməyə gəlib; sifarişi kafe işçisi götürür. Ertəsi gün
+// docs/BOLME_6_XERITESI.md. Günortadan sonra dil kafesindəsiniz. {B} də yeməyə gəlib; sifarişi işçi qız götürür. Ertəsi gün
 // səhər {F} kafedən mesaj yazır (c11, dərsin sonunda). Bir hissəli dərsdir (2 kart + sandwich, salad), izah kartı yoxdur: Can I have…? Bölmə 5-də izah olunub.
 // Götürür → Əlavə edir: Dərs 4-ün Are you hungry? — Yes, I am., Bölmə 5-in Can I have…, please?, Dərs 1-in seçim sualı
 // → kafedə sifariş: başqa nəsə? — bu qədər, sağ ol.
@@ -50,7 +50,7 @@ export const lesson5: DesignLesson = {
   notices,
   cards: [
     {
-      type: 'intro', id: 'u6d5_c01', badge: SECTION, subtitle: 'Axşama yaxındır, dil kafesindəsən. {B} də yeməyə gəlib. Kafe işçisi masaya yaxınlaşır.', start: 'Dərsə başla',
+      type: 'intro', id: 'u6d5_c01', badge: SECTION, subtitle: 'Axşama yaxındır, dil kafesindəsən. {B} də yeməyə gəlib. İşçi qız masaya yaxınlaşır.', start: 'Dərsə başla',
       goals: [
         { icon: 'chat', text: 'Kafedə yemək istəyə bilirəm.' },
         { icon: 'wave', text: '“Başqa nəsə?” sualına cavab verə bilirəm.' },
@@ -59,7 +59,7 @@ export const lesson5: DesignLesson = {
     },
     {
       type: 'voice', id: 'u6d5_c02', number: 2, title: 'Səslə cavab', why: 'Acdığını dedin.', hint: 'Sual Are ilə başlayır — qısa cavabda da am gəlir. Sonra “acmışam” da de.',
-      prompt: 'Dil kafesində masaya oturursan. Kafe işçisi soruşur. Sən çox acsan.\nCavab ver.', audio: 'Hello! Are you hungry?', reply: 'Great!',
+      prompt: 'Dil kafesində masaya oturursan. İşçi qız soruşur. Sən çox acsan.\nCavab ver.', audio: 'Hello! Are you hungry?', reply: 'Great!',
       rule: said(yesIAm('hungry'), "Yes, I am. I'm hungry.", 'Yes, I am.'),
       variants: [
         v(String.raw`^(?:\p{L}+[,!.]?\s+)?yes[,!.]?\s*i\s+do\b`, 'Sual Are ilə başlayır — cavabda am: Yes, I am.', "Yes, I am. I'm hungry.", 'Are you…? — Yes, I am.; Do you…? — Yes, I do.', 'Are you hungry? — Yes, I am.', "Are you hungry? — Yes, I am. I'm hungry.", 'be'),
@@ -178,7 +178,7 @@ export const lesson5: DesignLesson = {
     },
     {
       type: 'match', mode: 'reply', id: 'u6d5_c10', number: 10, title: 'Söhbət', why: 'İşçinin hər sözünə uyğun cavab verdin.',
-      prompt: 'Kafe işçisi sənin masana gəlir və suallar verir.\nHər sözünə uyğun cavabı seç.',
+      prompt: 'İşçi qız sənin masana gəlir və suallar verir.\nHər sözünə uyğun cavabı seç.',
       rows: [{ en: 'Are you hungry?', az: 'Yes, I am.', from: 'other' }, { en: 'Anything else?', az: "That's all, thanks.", from: 'other' }, { en: 'Coffee or tea?', az: 'Tea, please.', from: 'other' }],
       extra: ['Yes, I do.'],
       variants: [other('Bir cavab yerində deyil.', ex("Are you hungry? — Yes, I am.; Anything else? — That's all, thanks.; Coffee or tea? — Tea, please.", 'Are you…? — Yes, I am.; başqa heç nə istəmirsənsə — That’s all, thanks.; seçim sualına — seçdiyin şey.', 'Are you hungry? — Yes, I am.', "Anything else? — That's all, thanks."))],
@@ -247,7 +247,7 @@ export const lesson5: DesignLesson = {
     incomplete: resultTexts.incomplete,
     goals: [
       { group: 'Tanıma', text: 'Kafedə düz istəyi və cavabı seçmək', tasks: ['u6d5_c03', 'u6d5_c05', 'u6d5_c08', 'u6d5_c09', 'u6d5_c10'] },
-      { group: 'Danışıq', text: 'Kafe işçisinə cavab vermək, yemək istəmək', tasks: ['u6d5_c02', 'u6d5_c07', 'u6d5_c12'] },
+      { group: 'Danışıq', text: 'İşçi qıza cavab vermək, yemək istəmək', tasks: ['u6d5_c02', 'u6d5_c07', 'u6d5_c12'] },
       { group: 'Yazı', text: 'Mesajla içki və yemək istəmək', tasks: ['u6d5_c11'] },
     ],
     closing: 'Növbəti dərs — nənənin evində şam yeməyi.', button: resultTexts.button,

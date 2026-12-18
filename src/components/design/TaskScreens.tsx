@@ -33,7 +33,7 @@ const portraitRing = { G: d.purple, B: d.orange, F: '#14B8A6' } as const;
 const FACES = {
   bun: { src: require('../../../assets/screens/r1/bun_neutral.webp'), box: FACE_BOXES.bun, label: 'Nora' },
   // The café's waiter: his table pose (the S1 / S3 scene's own picture, no second file), head box measured.
-  cafeman: { src: require('../../../assets/screens/l1/table_cafeman.webp'), box: FACE_BOXES.cafeman, label: 'Ofisiant' },
+  cafeman: { src: require('../../../assets/screens/l1/table_cafeman.webp'), box: FACE_BOXES.cafeman, label: 'Kafe işçisi' },
   // The office colleague (S1 u6d4_c08@review, 18 Dec 2026): her table pose, head box measured; the card names her.
   glasses: { src: require('../../../assets/screens/l1/table_glasses.webp'), box: FACE_BOXES.glasses, label: 'Həmkarın' },
 } as const;
@@ -388,6 +388,9 @@ export function GapSentence({ before, after, options, value, onPick, onSay, mark
 }
 
 /** “Kim nə dedi?”: sentence bubbles with a meaning slot; meanings below. Tap a slot, then a meaning (or just a meaning: it fills the first empty slot). */
+/** Compact match rows (owner, 18 Dec 2026): the 28-pt ▶'s touch slop (SoundButton: (44 − 28) / 2 = 8) — the room kept free above
+ *  and below the sentence line, so its 44-pt touch area never reaches a slot. */
+const MATCH_SAY_SLOP = Math.max(4, Math.ceil((44 - 28) / 2));
 export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, onSayN, marks, disabled, dense }: {
   task: MatchTask; pairs: Record<string, string>; active: string; onActive: (en: string) => void; onPlace: (az: string) => void; onSay?: (t: string) => void;
   /** The narrator (answer options: “Söhbəti sırala” tray chips); left out in exams, where options are silent (AGENTS 22). */
@@ -414,7 +417,12 @@ export function MatchBoard({ task, pairs, active, onActive, onPlace, onSay, onSa
       {task.rows.map((r, ri) => {
         const value = pairs[r.en], mark = marks?.[r.en], on = target === r.en && !disabled && !value;
         const slotStyle = value ? s.mSlotFilled : on ? s.mSlotActive : s.mSlotWaiting;
-        return <View key={r.en} style={[{ gap: dense ? 4 : 8, paddingVertical: dense ? 3 : 8 }, ri > 0 && { borderTopWidth: 1, borderTopColor: '#F1F5F9' }]}>
+        // Compact rows with ▶ (owner, 18 Dec 2026): ▶ is 28 pt with a 44-pt touch area (8 pt round it). The gap under the sentence
+        // line is that 8 pt (was 4) and the room above it too (row top 3 → 4, + the 1-pt line + the row above's 3), so the touch area
+        // ends where a slot begins — no overlap, full widths, text unchanged.
+        const saySpace = dense && Boolean(onSay) && !letters;
+        return <View key={r.en} style={[{ gap: saySpace ? MATCH_SAY_SLOP : dense ? 4 : 8, paddingVertical: dense ? 3 : 8 }, saySpace && { paddingTop: MATCH_SAY_SLOP - 3 - 1 },
+          ri > 0 && { borderTopWidth: 1, borderTopColor: '#F1F5F9' }]}>
           <View style={[s.mTop, dense && { gap: 8 }]}>
             {r.avatar ? <View style={[s.mAvatar, dense && { width: av, height: av, borderRadius: av / 2 }]}><Image source={r.avatar} style={{ width: av, height: av }} contentFit="cover" /></View> : <Avatar who={r.from && r.from !== 'me' ? r.from : 'other'} size={av} />}
             <Text style={s.mEn}>{nameSlot(r.en)}</Text>

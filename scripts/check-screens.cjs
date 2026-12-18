@@ -241,11 +241,13 @@ const APPROVED_REASONS = {
   d4_c09: { 'Nora soruşdu, sən cavab verib eyni sualı ona qaytarırsan.': 'Qonşun soruşdu, sən cavab verib eyni sualı ona qaytarırsan.' },
 };
 // S1 (owner's S1 task, 17 Dec 2026): the task text is new (situation, no answer in it); the situation, the partner's
-// reaction and the channel are new fields. Everything else is the old card's.
-const S1_NEW_TEXT = ['prompt'], S1_NEW_KEYS = ['situation', 'reply', 'channel'];
+// reaction and the channel are new fields; `voice` is the pictured partner's own voice (speakScene strangerVoice —
+// owner 18 Dec 2026: “Kafe işçisi” has no man's word, so the picture says who speaks; sceneProblems checks it against
+// the picture). Everything else is the old card's.
+const S1_NEW_TEXT = ['prompt'], S1_NEW_KEYS = ['situation', 'reply', 'channel', 'voice'];
 // S3 (owner's task, 17 Dec 2026): the talk is new (the turns, the goodbye) and so are its task text and “why”; the first
 // turn inside it must still be the old card word for word (checked below), everything else is the old card's.
-const S3_NEW_TEXT = ['prompt', 'why'], S3_NEW_KEYS = ['dialogue'];
+const S3_NEW_TEXT = ['prompt', 'why'], S3_NEW_KEYS = ['dialogue', 'voice'];
 function sameContentProblems(id, o, old, free = [], extra = []) {
   const out = [];
   const backOne = v => {
@@ -523,7 +525,8 @@ try {
 
 // S1 table scenes (speakScene.ts, owner's S1 task 17 Dec 2026): every place key is an S1 face-to-face card (main or
 // `id@review`) of a switched-on unit; a pictured stranger has no character, speaks in the picture's own voice
-// (GIVE_ART_VOICE — the café worker is strangerF, never another voice, AGENTS 22) and her line has a mouth timeline.
+// (GIVE_ART_VOICE — the café worker is strangerM, never another voice, AGENTS 22; the card's `voice` says it, never the
+// man/woman word guess) and every line has a mouth timeline.
 function sceneProblems(places, strangers, lessons) {
   const out = [];
   const card = key => {
@@ -559,12 +562,16 @@ errors.push(...sceneProblems(SPEAK_PLACE, SPEAK_STRANGER, onLessons));
     try { bad('ağız xətti olmayan səhnə tutulmalıdır', SPEAK_PLACE, SPEAK_STRANGER, 'lipsync-scene.json'); } finally { SCENE_LIPS.strangerF = saved; }
   }
   bad('S1 / S3 olmayan kart səhnə ala bilməz', { ...SPEAK_PLACE, d4_c09: 'course' }, SPEAK_STRANGER, 'S1 üz-üzə və ya S3 kartı deyil');
-  bad('ofisiant başqa səslə danışa bilməz', SPEAK_PLACE, { ...SPEAK_STRANGER, u6d4_c08: 'bun' }, 'strangerF səsi ilə');
+  bad('kafe işçisi başqa səslə danışa bilməz', SPEAK_PLACE, { ...SPEAK_STRANGER, u6d4_c08: 'bun' }, 'strangerF səsi ilə');
   bad('yeri olmayan səhnə tutulmalıdır', {}, SPEAK_STRANGER, 'yer (SPEAK_PLACE) yoxdur');
+  { // without the card's own `voice` the word guess reads “Kafe işçisi” as a woman — that must be caught (AGENTS 22)
+    const noVoice = onLessons.map(l => ({ ...l, cards: l.cards.map(c => (c.id === 'u6d4_c08' ? (({ voice: _v, ...c2 }) => c2)(c) : c)) }));
+    assert.ok(sceneProblems(SPEAK_PLACE, SPEAK_STRANGER, noVoice).some(e => e.includes('u6d4_c08') && e.includes('strangerM səsi ilə')), 'səsi göstərilməyən kafe işçisi tutulmalıdır');
+  }
   bad('olmayan kart tutulmalıdır', { nope_c99: 'cafe' }, {}, 'belə kart tətbiqdə yoxdur');
 }
 // One face, one person (owner, 18 Dec 2026): a picture is always the same person in a unit — the R1 guest, the L1
-// person, the W1 chat face, the S1 / S3 pictured partner. Its name on screen is the same on every card (Nora, Ofisiant).
+// person, the W1 chat face, the S1 / S3 pictured partner. Its name on screen is the same on every card (Nora, Kafe işçisi).
 // One card's two versions tell the same moment twice, so there an unnamed guest may be described by what they do
 // (R1 d4_c02: “Ad kartı boş olan qonaq” / “Xoş söz deyən qonaq”); across cards the name must be the same.
 function facePeople(lessons, strangers) {

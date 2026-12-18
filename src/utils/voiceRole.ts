@@ -10,6 +10,9 @@ interface Line { from: Who | 'me'; text: string; voice?: SV }
 /** The fields of a task that carry speech (any task type; missing fields are simply absent). */
 export interface VoicedTask {
   type: string; prompt?: string; speaker?: 'mascot' | 'G' | 'B' | 'F'; audio?: string; reply?: string; replyBy?: 'G' | 'B' | 'F';
+  /** Voice only: the voice of a partner without a character (no `speaker` / `replyBy`) — a pictured stranger speaks in
+   *  their picture's voice (screens/speakScene strangerVoice: SPEAK_STRANGER → GIVE_ART_VOICE), never the word guess. */
+  voice?: SV;
   heard?: { who: Who; name?: string; sub?: string; voice?: SV };
   repeat?: unknown; answer?: string;
   situation?: { who?: string; replies?: { text: string }[] };
@@ -80,7 +83,8 @@ export function voicedLines(task: VoicedTask): { role: VoiceRole; text: string }
   const out: { role: VoiceRole; text: string }[] = [];
   const add = (role: VoiceRole, text?: string) => { if (text) out.push({ role, text }); };
   const quote = quoteOf(task);
-  const counterpart = roleOfWho(partnerOf(task) ?? task.replyBy ?? 'other', ctx);
+  const named = partnerOf(task) ?? task.replyBy;
+  const counterpart = named ? roleOfWho(named, ctx) : task.type === 'voice' && task.voice ? task.voice : roleOfWho('other', ctx);
   if (quote?.heard) add(roleOfWho(quote.who, ctx), quote.text);
   const audio = spokenAudio(task.audio);
   if (audio) {

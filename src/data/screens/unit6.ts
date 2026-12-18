@@ -6,6 +6,7 @@ import { said } from '../unit3/shared';
 import { LEAD, TAIL, v } from '../unit6/shared';
 import type { VoiceTask } from '../designLessonTypes';
 import type { ScreenOverride } from './index';
+import { strangerVoice } from './speakScene';
 
 /** A V2 speaking screen over an old voice card whose content stays word for word the same: only the screen and the
  *  channel are new (the card is already a Situasiya task: its parts, samples and reactions come with it). */
@@ -14,7 +15,10 @@ function speakOver(id: string, channel: VoiceTask['channel'], reviewChannel: Voi
   const { id: _id, number: _n, hintAssists: _h, review, ...rest } = old;
   // `who`: the pictured person's name on the screen (one face, one person — owner, 18 Dec 2026); it also picks the voice.
   const situation = who && rest.situation ? { ...rest.situation, who } : rest.situation;
-  return { ...rest, ...(situation ? { situation } : {}), screen: 'S1.cavab', channel, review: { ...review, screen: 'S1.cavab', channel: reviewChannel } };
+  // The pictured partner's own voice for each version (speakScene strangerVoice), never the word guess (AGENTS 22).
+  const voice = strangerVoice(id), reviewVoice = strangerVoice(`${id}@review`);
+  return { ...rest, ...(situation ? { situation } : {}), ...(voice ? { voice } : {}), screen: 'S1.cavab', channel,
+    review: { ...review, voice: reviewVoice, screen: 'S1.cavab', channel: reviewChannel } };
 }
 
 /** S2 “Do you like X?” to a named partner: the question alone, the name at the front or the back (LEAD/TAIL carry it). */
@@ -65,9 +69,9 @@ function askAndAct(): ScreenOverride {
 }
 
 export const unit6Screens: Record<string, ScreenOverride> = {
-  // The café's waiter (the apron face, strangerM) offers “Cheese?”; the review: a colleague at the office, face to face.
-  // 18 Dec 2026 audit 6-20 not changed: the S1 pilot is owner-approved and check-situation-pilot asserts the waiter.
-  u6d4_c08: speakOver('u6d4_c08', 'face', 'face', 'Ofisiant'),
+  // The café worker (“Kafe işçisi”, the apron face, strangerM; owner 18 Dec 2026) offers “Cheese?”; the review: a
+  // colleague at the office, face to face. check-situation-pilot asserts the café worker.
+  u6d4_c08: speakOver('u6d4_c08', 'face', 'face', 'Kafe işçisi'),
   // S2 (waits for pictures — SCREENS_WAITING): ask Tessa, hear “No, I don't.”, give the coffee without milk; review:
   // İlora, tea, “No, I don't.” (İlora does not like sugar: canon), the tea stays plain.
   u6d2_c07: askAndAct(),

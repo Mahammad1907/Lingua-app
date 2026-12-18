@@ -5,6 +5,7 @@ import { ex, goal, other, pick } from '../unit1/build';
 import { lesson4 } from '../unit1/lesson4';
 import type { VoiceTask, WriteTask } from '../designLessonTypes';
 import type { ScreenOverride } from './index';
+import { strangerVoice } from './speakScene';
 
 /** A V2 screen over an old card whose content stays word for word the same (only how it is drawn changes). `shorts`:
  *  the only text changes, each one approved by the owner (old wrong-answer line → new one); check-screens holds the same
@@ -40,12 +41,12 @@ function voiceOver(id: string, screen: VoiceTask['screen'], extra: Partial<Voice
 
 const fieldOf = (field: string, short: string, explain: ReturnType<typeof ex>, kind?: 'reply') => ({ field, ...other(short, explain, kind) });
 
-// S3 d4_c12 (owner's S1→S3→S2 task, 17 Dec 2026; mockup v3/S3.html, plan v3/S3_plan.md): a short talk with a new
-// acquaintance from the course (bun, strangerF — no character). Turn 1 is the old card (its rule, examples and
-// explanation, word for word); the parts give “Bir hissə qaldı” inside the turn; asking back (“And you?”) makes her
+// S3 d4_c12 (owner's S1→S3→S2 task, 17 Dec 2026; mockup v3/S3.html, plan v3/S3_plan.md): a short talk with the café's
+// new worker (“Kafe işçisi”, the apron face, strangerM — no character; owner 18 Dec 2026). Turn 1 is the old card (its rule, examples and
+// explanation, word for word); the parts give “Bir hissə qaldı” inside the turn; asking back (“And you?”) makes him
 // answer “OK, thanks!”. Turn 2: the role card says you are late for class — the talk ends with a goodbye. Every line is
-// already recorded in her voice (Nice to meet you! How are you? / OK, thanks! / Bye!), so no new audio. Before a practice
-// repeat she asks her question again (“Sorry?” is not taught before Dərs 5 — check-taught); turn 2 has no repair line.
+// already recorded in his voice (Nice to meet you! How are you? / OK, thanks! / Bye!), so no new audio. Before a practice
+// repeat he asks his question again (“Sorry?” is not taught before Dərs 5 — check-taught); turn 2 has no repair line.
 const meetFeeling: NonNullable<VoiceTask['situation']>['parts'] = [
   { pattern: String.raw`\b(?:(?:nice|pleased|glad)\s+to\s+meet\s+you(?:\s+too)?|you\s+too|same\s+here)\b`, done: 'Xoş sözə cavab verdin.', todo: 'Xoş sözə də cavab ver.' },
   // The state said with I'm (“I'm fine”) or on its own (“Fine, thanks.”); “I fine” is the state written wrongly — a
@@ -59,7 +60,8 @@ function talkOver(id: string, prompt: string, role: { name: string; mood: string
   const first = review ? old.review : old;
   const farewell = goal(['farewell'], ['Bye!', 'Goodbye!']);
   return {
-    prompt, why: 'Tanışlığa cavab verdin və halını dedin.',
+    // The pictured partner's own voice (speakScene strangerVoice: the apron face, strangerM), never the word guess.
+    prompt, why: 'Tanışlığa cavab verdin və halını dedin.', voice: strangerVoice(review ? `${id}@review` : id),
     dialogue: {
       role,
       steps: [
@@ -175,8 +177,8 @@ export const unit1Screens: Record<string, ScreenOverride> = {
     ] },
     options: ['{B}', 'Nora', '{G}'], answer: 'Nora',
     // Kömək step 2: İlora goes dark (mockup L1_12), {B} and Nora stay. The bun face is Nora everywhere in Dərs 4
-    // (R1 party, here, W1) and the apron face is the café's waiter (S3, Bölmə 6) — one face, one person (owner, 18 Dec 2026).
-    // The waiter serves the table, so he is never the one who is handed the tea or water (logic audit, 18 Dec 2026).
+    // (R1 party, here, W1) and the apron face is the café worker, “Kafe işçisi” (S3, Bölmə 6) — one face, one person (owner, 18 Dec 2026).
+    // The café worker serves the table, so he is never the one who is handed the tea or water (logic audit, 18 Dec 2026).
     fewerDrop: ['{G}'],
     variants: [
       pick('{B}', '{B} “yaxşıyam” deyir. Çay özünü yaxşı hiss etməyənə lazımdır.',
@@ -227,6 +229,6 @@ export const unit1Screens: Record<string, ScreenOverride> = {
   }, { 'Halını de və “And you?” soruş.': 'Öz halını de, sonra onun da halını soruş.' }),
   // S3 “Mini dialoq” — Tanışlıq və hal (mockup v3/S3.html, frames S3_01–S3_14).
   d4_c12: voiceOver('d4_c12', 'S3.budaq',
-    talkOver('d4_c12', 'Kafedə yeni ofisiantla indicə adlarınızı dediniz.\nHər dediyinə cavab ver.', { name: 'Ofisiant', mood: 'Əhvalın: 😊', reason: 'Sən dərsə tələsirsən ⏰' }, false),
-    talkOver('d4_c12', 'Dərsdən sonra kafedəsən. Yeni ofisiantla indicə adlarınızı dediniz.\nHər dediyinə cavab ver.', { name: 'Ofisiant', mood: 'Əhvalın: 😊', reason: 'Sən avtobusa tələsirsən ⏰' }, true)),
+    talkOver('d4_c12', 'Yeni kafe işçisi ilə indicə adlarınızı dediniz.\nHər dediyinə cavab ver.', { name: 'Kafe işçisi', mood: 'Əhvalın: 😊', reason: 'Sən dərsə tələsirsən ⏰' }, false),
+    talkOver('d4_c12', 'Dərsdən sonra kafedəsən. Yeni işçi ilə indicə adlarınızı dediniz.\nHər dediyinə cavab ver.', { name: 'Kafe işçisi', mood: 'Əhvalın: 😊', reason: 'Sən avtobusa tələsirsən ⏰' }, true)),
 };

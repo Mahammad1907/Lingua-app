@@ -63,7 +63,7 @@ Bölmə 5 dil kafesində bitdi: {F} çətiri qaytardı, axşam sən ona yazdın 
 - **Vurğu (2):** sandwich · salad
 - **Götürür → Əlavə edir:** Dərs 4-ün “I'm hungry.” və Bölmə 5-in “Can I have…?” (dil kafesi) → kafedə sifariş: başqa bir şey? — bu qədər.
 - **Məqsəd:** kafedə yemək və içki istəyirəm, “başqa bir şey?” sualına cavab verirəm.
-- **Məkan:** günortadan sonra dil kafesi; {B} də yeməyə gəlib; sifarişi kafe işçisi götürür. Ertəsi gün səhər {F} kafedən evdə olan sənə yazır (c11).
+- **Məkan:** günortadan sonra dil kafesi; {B} də yeməyə gəlib; sifarişi işçi qız götürür (“Kafe işçisi” adı yalnız önlüklü kişi üçündür — sahib, 18 Dek 2026). Ertəsi gün səhər {F} kafedən evdə olan sənə yazır (c11).
 - **Səhv:** “Give me a sandwich” (kobud), “That's all” əvəzinə “Finish” / “It's all”, “Anything else? — Yes.” (nə istədiyini demədən); oxunuş: sandwich → “senviç”, salad → “selıd”.
 - **İzah kartı:** yoxdur (Can I have…? Bölmə 5-də izah olunub).
 
