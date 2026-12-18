@@ -34,6 +34,8 @@ const FACES = {
   bun: { src: require('../../../assets/screens/r1/bun_neutral.webp'), box: FACE_BOXES.bun, label: 'Nora' },
   // The café's waiter: his table pose (the S1 / S3 scene's own picture, no second file), head box measured.
   cafeman: { src: require('../../../assets/screens/l1/table_cafeman.webp'), box: FACE_BOXES.cafeman, label: 'Ofisiant' },
+  // The office colleague (S1 u6d4_c08@review, 18 Dec 2026): her table pose, head box measured; the card names her.
+  glasses: { src: require('../../../assets/screens/l1/table_glasses.webp'), box: FACE_BOXES.glasses, label: 'Həmkarın' },
 } as const;
 export type FaceArt = keyof typeof FACES;
 export function Avatar({ who, size = 34, talking = false, face, label }: { who: Who; size?: number; talking?: boolean; face?: FaceArt; /** who the face is here (“Kafe işçisi”), else FACES' own label */ label?: string }) {

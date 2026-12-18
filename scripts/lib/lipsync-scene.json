@@ -1,6 +1,8 @@
 {
-  "_why": "Lines a pictured stranger says on a V2 screen (S1 table scene, S3) — their mouth moves with the voice, so they need a timeline too. Only these lines: every stranger line would add ~30 KB of text the app does not use. A line is added here when a screen draws its speaker (check-screens checks that every pictured stranger line is listed). 18 Dec 2026: the pictured stranger is the café's waiter (strangerM); the bun face is Nora and says no stranger line.",
-  "strangerF": [],
+  "_why": "Lines a pictured stranger says on a V2 screen (S1 table scene, S3) — their mouth moves with the voice, so they need a timeline too. Only these lines: every stranger line would add ~30 KB of text the app does not use. A line is added here when a screen draws its speaker (check-screens checks that every pictured stranger line is listed). 18 Dec 2026: the pictured stranger is the café's waiter (strangerM); the bun face is Nora and says no stranger line. The office colleague (glasses, strangerF) says “Milk?” on S1 u6d4_c08@review.",
+  "strangerF": [
+    "Milk?"
+  ],
   "strangerM": [
     "Cheese?",
     "Nice to meet you! How are you?",

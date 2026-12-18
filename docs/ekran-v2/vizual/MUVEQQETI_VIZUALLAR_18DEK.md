@@ -130,6 +130,22 @@ Fayl yolları `src/components/design/…` (başqa yazılmayıbsa). “HD” süt
 
 Tətbiq ölçüsü (AGENTS 16): C2 +≈0 (əvəz), C3 +29 KB, C4 +≈45 KB, C5 +≈19 KB, C1 +≈72 KB. Cəmi ≈ +165 KB (ölçülmüş yeni ixrac; əvəzlənənlər çıxıldıqdan sonra təxmini). Sahibin razılığı olmadan tətbiqə girmir.
 
+### 3.1 Görülən iş (18 Dek 2026, axşam) — C1–C6 hamısı edildi
+Hamısı bir boru xəttindən: `scripts/build-table-art.py` (masa pozaları, ağız yamaqları, yerlər, R1 qonaqları, R1 fonu, çəhrayı kağız, pin) və `scripts/build-talking-faces.py` (yaxın üz). Ölçülər `stat` ilə baytla ölçülüb (HEAD ↔ indi). Webp keyfiyyəti mövcud fayllarla eynidir (poza/fon 80, yamaq 90, üz 82, kiçik əşya 85).
+
+| # | Nə edildi | Fayllar (HEAD → indi, bayt) |
+|---|---|---|
+| C1 | S1 `u6d4_c08@review`: ofis (`p3_office`) + kolleqa masa pozası (`p2_glasses_table`), ağız yamağı `p1_glasses_talk`-dan (baş piksel-piksel eyni, skript yoxlayır). `SPEAK_PLACE`/`SPEAK_STRANGER` = `office`/`glasses`; səs `strangerF` (`GIVE_ART_VOICE.glasses`; “Milk?” artıq `strangerF` ilə yazılıb), ağız xətti `lipsync-scene.json` → `lipSync.ts` (“Milk?” strangerF). Başlıqdakı dairəvi üz də onun şəklidir (`FACES.glasses`, baş qutusu `measure-faces.py` ilə ölçülüb). Silueta kodu (`Avatar` “başqası”) silinmədi: R1 “Cavabsız qalan” (Nora), W1 və başqa yerlər hələ işlədir | `l1/bg_office.webp` 0 → 60 204; `l1/table_glasses.webp` 0 → 43 440; `l1/table_glasses_talk.webp` 0 → 576 |
+| C2 | R1 qonaqları Paket 1 HD pozalarından (`p1_bun_talk`, `p1_bun_neutral`, `p1_curly_neutral`, `p1_glasses_neutral`), hamısı bir kəsik və bir miqyas (`R1_GUEST_CROP`; Noranın başı şəklin 0,4066-sı — köhnə ilə eyni, ekranda baş ölçüsü dəyişmir). 388×545 = 3,0 px/pt (qonaq 181 pt). `FIG_RATIO` hamısı üçün 388/545. Yalnız tətbiqin göstərdiyi 4 fayl (`curly_talk`, `glasses_talk` istifadə olunmur → yaradılmadı). W1 başlıq üzü (Nora) eyni `bun_neutral`-dır → `faceBoxes.json` yenidən ölçüldü | `r1/bun_talk` 18 496 → 23 914; `r1/bun_neutral` 17 610 → 23 934; `r1/curly_neutral` 22 048 → 24 904; `r1/glasses_neutral` 22 544 → 27 670 |
+| C3 | S3 ofisiant 700×1050 (372 pt-də 2,8 px/pt); ağız yamağı yenidən hesablandı (koordinatlar `tableArt.ts`), birləşdirmə ilə yoxlandı. `TABLE_RATIO` 0,6671 qalır (700×1050 = 0,6667: fərq <1 px) | `l1/table_cafeman` 37 298 → 64 196; `l1/table_cafeman_talk` 1 346 → 1 958 |
+| C4 | Yaxın üz İlora və Lamir: `base` 800×800 + bütün 7 qat (B, A, E, O, F, blink, smile) eyni mənbə qatlarından (`agiz/qatlar`) yenidən; hər qat bazaya qoyulub baxıldı (ikiqat ağız, sürüşmə yoxdur). **Tessa toxunulmadı** (600, yetkin yenidən çəkiləcək). `build-table-art` üz yoxlaması 800-ə keçdi (keçir) | İlora 8 fayl: 58 630 → 84 892; Lamir: 61 584 → 90 974 (cəmi +55 652) |
+| C5 | R1 fonu `chatgpt/bg_party_room.webp` 1024×1536 (q80) | `r1/bg_party_room` 26 264 → 42 532 |
+| C6 | R1 pin = `cut/pushpin.webp` (72×104, 18 pt; iynənin ucu kağızın ortasına 5 pt girir); çəhrayı kağız = sarı `sticky_note` şəklinin rəngi `#F9C9D4`-ə köçürülüb (kölgə, qıvrım, xətt şəklin özününkü). Kodla çəkilən dairə və çəhrayı `View` silindi | `r1/pushpin.webp` 0 → 3 436; `r1/sticky_note_pink.webp` 0 → 7 246 |
+
+**Cəmi ölçü dəyişikliyi:** 28 fayl, 265 820 → 499 876 bayt = **+234 056 bayt (+228,6 KB)**. Ən böyükləri: yeni ofis fonu (+60 KB), kolleqanın pozası (+43 KB), yaxın üzlər (+56 KB), ofisiant (+27 KB).
+Qeyd: Lamir `blink` qatında gözlərin yerində zəif açıq dairə izləri var — köhnə 600 px versiyada da eynidir (`agiz/qatlar` mənbəsindən), yeni deyil; göz qırpımı 1 kadrdır.
+Ekran şəkilləri (veb, 390×844, ×2): `docs/ekran-v2/hesabat-18dek-2/ekranlar/S1_u6d4_c08_tekrar_sual.png`, `S3_d4_c12_sual.png`, `R1_d4_c02_sual.png`, `R1_d4_c07_sual.png`. Telefonda baxılmayıb.
+
 ---
 
 ## 4. Sahibdən istənən yeni şəkillər (ChatGPT promptları)
@@ -298,9 +314,9 @@ mascot/     (mövcud assets/mascot/* qalır)
 
 | Ekran | Müvəqqəti qalan hissələr | Gözlədiyi şəkillər |
 |---|---|---|
-| S1 | masa (KÇ), ofis kolleqası silueti (u6d4_c08 təkrar), yaxın üz low-res | N1; C1; C4 |
+| S1 | masa (KÇ); Tessanın yaxın üzü 600 px (yetkin yenidən çəkiliş gözlənir) | N1; Tessa (C1, C4 İlora/Lamir edildi 18 Dek) |
 | S2 | fincan/süd/şəkər (əvəzlənir), Tessa pozası yoxdur, masa (KÇ), şəkər kubları | props kəsikləri (gedir); N2; N1; N10 (şərti) |
-| S3 | ofisiant low-res (1,88 px/pt) | C3 |
+| S3 | — (ofisiant HD, C3 edildi 18 Dek) | — |
 | L1 | masa (KÇ), boşqab (KÇ) | N1; N3 |
-| R1 | lövhə, qapı+qar, ad kartı, çəhrayı kağız, pin, masa üstü + telefon çərçivəsi (KÇ); qonaqlar low-res; fon low-res | N4, N5, N6, N7, N8 (şərti); C2; C5; çəhrayı və pin mövcud |
+| R1 | lövhə, qapı+qar, ad kartı, masa üstü + telefon çərçivəsi (KÇ); “Cavabsız qalan” təkrarında (`d4_c07@review`) Ali və Murad silueta: Nora artıq `bun` üzüdür (18 Dek, `chatPick` sətrində `face`), Alinin `curly` başı `measure-faces.py`-dan keçmir (saç nisbəti 0,85 — əllə kəsik qadağandır, sahib qərarı), Muradın şəkli yoxdur (yeni şəkil və ya adı mövcud üzə dəyişmək — sahib qərarı) | N4, N5, N6, N7, N8 (şərti) (C2, C5, C6 — qonaqlar, fon, pin, çəhrayı kağız — edildi 18 Dek) |
 | W1 | şəkil kartı boş (15 tapşırıq) | 15 foto (§5) |

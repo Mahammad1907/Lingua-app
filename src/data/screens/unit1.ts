@@ -127,7 +127,7 @@ export const unit1Screens: Record<string, ScreenOverride> = {
     chatPick: { group: 'Kurs', members: 3, lines: [
       { from: 'B', name: '{B}', text: 'Hi! How are you?' },
       { from: 'G', name: '{G}', text: "I'm OK, thanks. And you?" },
-      { from: 'other', name: 'Nora', text: "Hi, {NE:B}! I'm fine, thanks." },
+      { from: 'other', name: 'Nora', text: "Hi, {NE:B}! I'm fine, thanks.", face: 'bun' },
     ] },
     options: ['Hi! How are you?', "I'm OK, thanks. And you?", "Hi, {NE:B}! I'm fine, thanks."], answer: "I'm OK, thanks. And you?",
     // Kömək: Nora's message goes dark (it asks nothing) — the two questions stay to think about (Codex R1 risk 4).
@@ -144,7 +144,7 @@ export const unit1Screens: Record<string, ScreenOverride> = {
       chatPick: { group: 'İdman klubu', members: 3, lines: [
         { from: 'other', name: 'Ali', text: 'Hello! How are you?' },
         { from: 'other', name: 'Murad', text: "I'm not great. And you?" },
-        { from: 'other', name: 'Nora', text: "Hi, Ali! I'm OK, thanks." },
+        { from: 'other', name: 'Nora', text: "Hi, Ali! I'm OK, thanks.", face: 'bun' },
       ] },
       options: ['Hello! How are you?', "I'm not great. And you?", "Hi, Ali! I'm OK, thanks."], answer: "I'm not great. And you?",
       fewerDrop: ["Hi, Ali! I'm OK, thanks."],

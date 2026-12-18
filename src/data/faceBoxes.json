@@ -1,24 +1,35 @@
 {
   "bun": {
     "file": "assets/screens/r1/bun_neutral.webp",
-    "w": 232,
-    "h": 416,
-    "top": 0,
-    "chin": 169,
-    "axis": 114,
-    "left": 24,
-    "right": 196,
-    "sha1": "ed56ef535553bf5dfdf0de85d6114241446924f8"
+    "w": 388,
+    "h": 545,
+    "top": 11,
+    "chin": 232,
+    "axis": 196,
+    "left": 80,
+    "right": 302,
+    "sha1": "d6cc1d3d2865121e60eac737f5a6be3e562a4969"
   },
   "cafeman": {
     "file": "assets/screens/l1/table_cafeman.webp",
+    "w": 700,
+    "h": 1050,
+    "top": 19,
+    "chin": 392,
+    "axis": 352,
+    "left": 177,
+    "right": 521,
+    "sha1": "f10c4070a812682dfc1f920f6b37b1bab3feb6d0"
+  },
+  "glasses": {
+    "file": "assets/screens/l1/table_glasses.webp",
     "w": 467,
     "h": 700,
-    "top": 13,
-    "chin": 261,
+    "top": 26,
+    "chin": 282,
     "axis": 234,
-    "left": 118,
-    "right": 347,
-    "sha1": "e6f0d92642c6ce781e5029f82baf649888a85a5a"
+    "left": 69,
+    "right": 387,
+    "sha1": "25cc025a0fc265bbef73183f87b9c71a180350c6"
   }
 }

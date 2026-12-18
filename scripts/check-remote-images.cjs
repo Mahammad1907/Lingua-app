@@ -4,7 +4,13 @@
 //  3. nothing under images-remote is require()d, and no listed picture is also bundled under assets/ (it would grow the app);
 //  4. every picture id the code uses (<RemoteImage id>, useRemoteImage, remoteImageUri) is in the list;
 //  5. opening a lesson downloads the unit's pictures (DesignLesson), and <RemoteImage> has the offline/damaged fallback;
-//  6. REMOTE_IMAGES_BASE is https, a fixed commit in this branch's history that holds every `ready` file.
+//  6. REMOTE_IMAGES_BASE is https, a fixed commit in this branch's history that holds every `ready` file;
+//  7. the download code itself (src/utils/remoteImages.ts, run here on a disk-backed expo-file-system): the first lesson
+//     downloads every ready picture of its unit from REMOTE_IMAGES_BASE into Paths.cache/images/shared (the same bytes),
+//     the next one uses the cached copies (no request), offline it never throws, stops after a few failures and leaves no
+//     file or “.part”; a cut-off download leaves nothing; a damaged copy is thrown away; a picture shown while missing is
+//     tried again (at most once per RETRY_MS). `--live`: the same first download from the real REMOTE_IMAGES_BASE over the
+//     network (not in CI: needs internet).
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -93,4 +99,110 @@ if (ready.length) {
     note = `${ready.length} hazır`;
   }
 }
-console.log(`PASS: yüklənən şəkillər — ${ids.length} planda (${total} KB büdcə), ${note}; gözlənilir: ${ids.filter(i => !entries[i].ready).join(', ') || 'yoxdur'}`);
+// 7. The download code, run.
+const behaviour = (() => {
+  // No silent skip (AGENTS 10: green means the report): without typescript this throws “Cannot find module”, and
+  // check-all lists the check under “Paket yoxdur”.
+  const ts = require('typescript');
+  const Module = require('node:module');
+  const os = require('node:os');
+  const cacheRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'remote-images-'));
+  const net = { requests: [], serve: null };
+  let now = 1_000_000;
+  // expo-file-system (SDK 57: File / Directory / Paths) on the real disk: what the phone does, minus the phone.
+  class Directory {
+    constructor(...parts) { this.path = path.join(...parts.map(x => (typeof x === 'string' ? x : x.path))); }
+    get uri() { return `file://${this.path}`; }
+    get exists() { return fs.existsSync(this.path) && fs.statSync(this.path).isDirectory(); }
+    create() { fs.mkdirSync(this.path, { recursive: true }); }
+  }
+  class File {
+    constructor(...parts) { this.path = path.join(...parts.map(x => (typeof x === 'string' ? x : x.path))); }
+    get uri() { return `file://${this.path}`; }
+    get exists() { return fs.existsSync(this.path) && fs.statSync(this.path).isFile(); }
+    get size() { return fs.statSync(this.path).size; }
+    delete() { fs.unlinkSync(this.path); }
+    moveSync(to) { fs.renameSync(this.path, to.path); this.path = to.path; }
+    static async downloadFileAsync(url, dest, opts) {
+      net.requests.push(url);
+      if (dest.exists && !opts?.idempotent) throw new Error('DestinationAlreadyExists');
+      const r = await net.serve(url, dest);
+      if (!r) throw new Error('UnableToDownload: no network');
+      fs.writeFileSync(dest.path, r);
+      return dest;
+    }
+  }
+  const fakes = {
+    'expo-file-system': { File, Directory, Paths: { cache: new Directory(cacheRoot) } },
+    react: { useSyncExternalStore: () => 0, useEffect: () => {} },
+  };
+  const nativeLoad = Module._load;
+  const nativeTs = require.extensions['.ts'];
+  const nativeNow = Date.now;
+  require.extensions['.ts'] = (module, filename) => module._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
+  }).outputText, filename);
+  Module._load = function (request, ...rest) { return fakes[request] ?? nativeLoad.call(this, request, ...rest); };
+  Date.now = () => now;
+  const fresh = () => {
+    for (const k of Object.keys(require.cache)) if (/src[\\/](utils[\\/]remoteImages|config[\\/]remoteImages|data[\\/]remoteImageFiles)/.test(k)) delete require.cache[k];
+    fs.rmSync(path.join(cacheRoot, 'images'), { recursive: true, force: true });
+    net.requests = [];
+    return require(path.join(ROOT, 'src/utils/remoteImages.ts'));
+  };
+  const shared = path.join(cacheRoot, 'images', 'shared');
+  const leftovers = () => (fs.existsSync(shared) ? fs.readdirSync(shared) : []);
+  const unit = 6;
+  const want = ready.filter(id => entries[id].units.includes(unit));
+  const local = url => { const id = url.slice(base.length + 1).replace(/\.webp$/, ''); return url === `${base}/${id}.webp` && entries[id]?.ready ? fs.readFileSync(path.join(dir, `${id}.webp`)) : null; };
+  const live = process.argv.includes('--live');
+  const real = url => { try { return execFileSync('curl', ['-sfL', '--max-time', '20', url], { maxBuffer: 1 << 22 }); } catch { return null; } };
+  const run = async () => {
+    // 7a. First lesson of the unit: every ready picture, from REMOTE_IMAGES_BASE, into the cache, the same bytes.
+    let R = fresh(); net.serve = async url => (live ? real(url) : local(url));
+    for (const id of want) assert.equal(R.remoteImageUri(id), undefined, `${id}: yüklənməmiş şəkil göstərilməməlidir`);
+    await R.prefetchUnitImages(unit);
+    assert.deepEqual([...net.requests].sort(), want.map(id => `${base}/${id}.webp`).sort(), 'ilk açılış: bölmənin hər hazır şəkli REMOTE_IMAGES_BASE-dən bir dəfə yüklənməlidir');
+    for (const id of want) {
+      assert.ok(R.remoteImageUri(id)?.endsWith(`/images/shared/${id}.webp`), `${id}: yükləndikdən sonra keşdəki fayl göstərilməlidir`);
+      assert.ok(fs.readFileSync(path.join(shared, `${id}.webp`)).equals(fs.readFileSync(path.join(dir, `${id}.webp`))), `${id}: keşdəki fayl images-remote/shared-dəkinin eynisi olmalıdır${live ? ' (canlı yükləmə)' : ''}`);
+    }
+    assert.ok(!leftovers().some(f => f.endsWith('.part')), 'yükləmədən sonra .part qalmamalıdır');
+    assert.ok(!Object.keys(entries).filter(id => !entries[id].ready).some(id => net.requests.some(u => u.endsWith(`/${id}.webp`))), 'ready: false şəkil yüklənməməlidir');
+    // 7b. Next lesson: the cached copies, no request.
+    net.requests = []; net.serve = async () => { throw new Error('the network must not be asked'); };
+    await R.prefetchUnitImages(unit);
+    assert.equal(net.requests.length, 0, 'keşdə olan şəkil yenidən yüklənməməlidir');
+    for (const id of want) assert.ok(R.remoteImageUri(id), `${id}: keşdən göstərilməlidir`);
+    // 7c. A damaged copy is thrown away (and downloaded again next time).
+    const v0 = R.remoteImagesVersion(); R.discardRemoteImage(want[0]);
+    assert.equal(R.remoteImageUri(want[0]), undefined, 'zədəli şəkil atılmalıdır'); assert.ok(R.remoteImagesVersion() > v0, 'atılanda ekran yenilənməlidir');
+    // 7d. Offline: no throw, a few tries at most, nothing on disk, nothing shown.
+    R = fresh(); net.serve = async () => null;
+    await R.prefetchUnitImages(unit);
+    assert.ok(net.requests.length >= 1 && net.requests.length <= Math.max(3, Math.min(want.length, 4) + 2), `internetsiz: bir neçə cəhddən sonra dayanmalıdır (${net.requests.length} sorğu)`);
+    assert.deepEqual(leftovers().filter(f => f !== '.'), [], 'internetsiz: keşdə fayl və ya .part qalmamalıdır');
+    for (const id of want) assert.equal(R.remoteImageUri(id), undefined, `${id}: internetsiz göstərilməməlidir (ekran şəkilsiz işləyir)`);
+    // 7e. A cut-off download (the connection drops mid-file): nothing kept.
+    R = fresh(); net.serve = async (_url, dest) => { fs.writeFileSync(dest.path, Buffer.from('RIFF')); throw new Error('connection reset'); };
+    await R.prefetchUnitImages(unit);
+    assert.deepEqual(leftovers(), [], 'yarımçıq yükləmədən fayl qalmamalıdır');
+    // 7f. Shown while missing: tried at once, then not again before RETRY_MS, then again (the network is back).
+    R = fresh(); net.serve = async () => null;
+    R.ensureRemoteImage(want[0]); await new Promise(r => setImmediate(r));
+    assert.equal(net.requests.length, 1, 'göstərilən, amma olmayan şəkil dərhal yenidən yoxlanmalıdır');
+    R.ensureRemoteImage(want[0]); await new Promise(r => setImmediate(r));
+    assert.equal(net.requests.length, 1, `RETRY_MS (${R.RETRY_MS} ms) bitməmiş yenidən sorğu olmamalıdır`);
+    now += R.RETRY_MS; net.serve = async url => local(url);
+    R.ensureRemoteImage(want[0]); for (let i = 0; i < 5; i++) await new Promise(r => setImmediate(r));
+    assert.ok(R.remoteImageUri(want[0]), 'internet qayıdanda göstərilən şəkil yüklənməlidir');
+    R.ensureRemoteImage('table_tessa');
+    assert.ok(!net.requests.some(u => u.endsWith('/table_tessa.webp')), 'ready: false şəkil heç vaxt soruşulmur');
+  };
+  return run().then(() => `yükləmə/keş/internetsiz işləyir (${want.length} şəkil${live ? ', canlı: REMOTE_IMAGES_BASE-dən, baytlar eynidir' : ''})`)
+    .finally(() => { Module._load = nativeLoad; require.extensions['.ts'] = nativeTs; Date.now = nativeNow; fs.rmSync(cacheRoot, { recursive: true, force: true }); });
+})();
+
+Promise.resolve(behaviour).then(b => {
+  console.log(`PASS: yüklənən şəkillər — ${ids.length} planda (${total} KB büdcə), ${note}; ${b}; gözlənilir: ${ids.filter(i => !entries[i].ready).join(', ') || 'yoxdur'}`);
+}).catch(error => { console.error(error); process.exitCode = 1; });

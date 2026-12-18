@@ -19,12 +19,19 @@ const ART = {
   bun: require('../../../../assets/screens/r1/bun_talk.webp'),
   bag: require('../../../../assets/screens/r1/backpack.webp'),
   sticky: require('../../../../assets/screens/r1/sticky_note.webp'),
+  // The pink note: the same sticky-note drawing, recoloured (scripts/build-table-art.py) — no code-drawn paper (AGENTS 24).
+  pink: require('../../../../assets/screens/r1/sticky_note_pink.webp'),
   torn: require('../../../../assets/screens/r1/note_torn.webp'),
+  pin: require('../../../../assets/screens/r1/pushpin.webp'),
 };
 // Paper of each note, in chip order (mockup: yellow sticky, torn white page, pink sticky).
 const PAPER = ['sticky', 'torn', 'pink'] as const;
 const TILT = ['-4deg', '3deg', '-2deg'];
-const FIG_RATIO: Record<Guest['art'], number> = { curly: 258 / 427, glasses: 234 / 418, bun: 256 / 413 };
+/** Every guest is one crop of their Paket 1 HD pose at one scale (scripts/build-table-art.py R1_GUEST_CROP): 388×545. */
+const FIG_RATIO = 388 / 545;
+/** The pin (cut/pushpin.webp, 72×104): drawn PIN_W wide; its needle's tip (column 0.093, the last row) pierces the note
+ *  PIN_IN below the paper's top edge, at the note's middle. */
+const PIN_W = 18, PIN_H = PIN_W * 104 / 72, PIN_TIP_X = 0.093, PIN_IN = 5;
 
 /** Full height of the scene at art 1 (guests strip + cork board); it shrinks with the picture factor like every picture. */
 const SCENE_H = 330;
@@ -33,10 +40,9 @@ const STRIP = 98;
 const MIN_H = 260;
 
 function Paper({ kind, width, children }: { kind: typeof PAPER[number]; width: number; children: React.ReactNode }) {
-  if (kind === 'pink') return <View style={[n.pink, { width, height: width * 0.92 }]}><View style={n.pinkFold} />{children}</View>;
   const h = kind === 'torn' ? width * 271 / 320 : width * 306 / 320;
   return <View style={{ width, height: h }}>
-    <Image source={kind === 'torn' ? ART.torn : ART.sticky} style={StyleSheet.absoluteFill} contentFit="contain" />
+    <Image source={ART[kind]} style={StyleSheet.absoluteFill} contentFit="contain" />
     {children}
   </View>;
 }
@@ -53,7 +59,7 @@ function GuestCard({ guest, label, height, children, zone, mark, faded, onPress 
     style={[n.guest, { height }, zone && n.zone, mark === 'correct' && n.right, mark === 'wrong' && n.wrong, faded && { opacity: .55 }]}>
     <View style={n.guestClip}>
       {guest.door ? <View style={[n.door, guest.door === 'out' && n.doorOut]}><View style={n.snow} /></View> : null}
-      <View style={[n.figure, { height: figH, width: figH * FIG_RATIO[guest.art] }]}>
+      <View style={[n.figure, { height: figH, width: figH * FIG_RATIO }]}>
         <Image source={ART[guest.art]} style={StyleSheet.absoluteFill} contentFit="contain" />
         {guest.blankBadge ? <View style={n.badge}><View style={n.badgeBand} /></View> : null}
       </View>
@@ -126,7 +132,7 @@ export function NotesBoard({ task, placed, onChange, marks, disabled, fixed, mea
             : <Pressable accessibilityRole="button" accessibilityLabel={`Qeyd: ${c}`} accessibilityState={{ selected: selected === c, disabled }} disabled={disabled}
               onPress={() => setSelected(v => v === c ? '' : c)}
               style={[n.note, { transform: [{ rotate: selected === c ? '0deg' : TILT[i] ?? '0deg' }, { scale: selected === c ? 1.06 : 1 }] }, selected === c && n.lift]}>
-              <View style={n.pin} />
+              <Image source={ART.pin} style={[n.pin, { width: PIN_W, height: PIN_H, top: PIN_IN - PIN_H, marginLeft: -PIN_TIP_X * PIN_W }]} contentFit="contain" />
               <Paper kind={PAPER[i] ?? 'sticky'} width={noteW}><NoteText text={c} size={noteW < 84 || (width && width < 330) ? 15 : 18} /></Paper>
               {meanings?.[c] ? <View style={n.meaning}><Text style={n.meaningText} numberOfLines={2}>{meanings[c]}</Text></View> : null}
             </Pressable>}
@@ -154,7 +160,7 @@ export function ChatPickBoard({ task, choice, onPick, shown, mark, disabled }: {
             return <Pressable key={l.text} accessibilityRole="button" accessibilityLabel={`${l.name}: ${l.text}`} accessibilityState={{ selected: sel, disabled: disabled || !on }}
               disabled={disabled || !on} onPress={() => onPick(sel ? '' : l.text)}
               style={[n.msg, sel && n.msgSel, sel && mark === 'correct' && n.msgRight, sel && mark === 'wrong' && n.msgWrong, !on && { opacity: .35 }]}>
-              <Avatar who={l.from} size={32} />
+              <Avatar who={l.from} size={32} face={l.face} label={l.face ? l.name : undefined} />
               <View style={[n.bubble, dense && { paddingVertical: 6 }]}>
                 <Text style={[n.from, { color: nameColor(l.from) }]}>{l.name}</Text>
                 <Text style={n.msgText}>{l.text}</Text>
@@ -193,12 +199,10 @@ const n = StyleSheet.create({
   noteCol: { flex: 1, alignItems: 'center' },
   note: { shadowColor: '#3C1E0A', shadowOpacity: .28, shadowRadius: 2, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
   lift: { shadowOpacity: .35, shadowRadius: 10, shadowOffset: { width: 0, height: 16 }, elevation: 8 },
-  pin: { position: 'absolute', left: '50%', top: -4, width: 14, height: 14, marginLeft: -7, borderRadius: 7, backgroundColor: '#DC2626', zIndex: 2 },
+  pin: { position: 'absolute', left: '50%', zIndex: 2 },
   meaning: { position: 'absolute', left: -6, right: -6, bottom: -10, backgroundColor: d.purple, borderRadius: 10, paddingHorizontal: 6, paddingVertical: 2 },
   meaningText: { color: '#fff', fontSize: 12, lineHeight: 15, fontWeight: '800', textAlign: 'center' },
   spot: { borderWidth: 2, borderStyle: 'dashed', borderColor: 'rgba(255,255,255,.75)', borderRadius: 12 },
-  pink: { backgroundColor: '#F9C9D4', borderRadius: 3 },
-  pinkFold: { position: 'absolute', right: 0, bottom: 0, width: 16, height: 16, backgroundColor: '#EFA9BA', borderTopLeftRadius: 4 },
   noteTextBox: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8, paddingTop: 6 },
   noteText: { textAlign: 'center', color: '#23306B', fontWeight: '800' },
   desk: { borderRadius: 24, overflow: 'hidden', backgroundColor: '#B98251', padding: 11, alignItems: 'center' },

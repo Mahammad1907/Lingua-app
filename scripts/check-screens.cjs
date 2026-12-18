@@ -549,7 +549,11 @@ const onLessons = rawDesignLessons.map(l => withScreens(l, allOn));
 errors.push(...sceneProblems(SPEAK_PLACE, SPEAK_STRANGER, onLessons));
 {
   const bad = (what, places, strangers, needle) => assert.ok(sceneProblems(places, strangers, onLessons).some(e => e.includes(needle)), `${what} (“${needle}” gözlənilirdi)`);
-  bad('ofisdəki təkrar kafe şəklini almamalıdır', { ...SPEAK_PLACE, 'u6d4_c08@review': 'cafe' }, { ...SPEAK_STRANGER, 'u6d4_c08@review': 'bun' }, 'lipsync-scene.json');
+  bad('ofisdəki təkrar kafe şəklini almamalıdır', { ...SPEAK_PLACE, 'u6d4_c08@review': 'cafe' }, { ...SPEAK_STRANGER, 'u6d4_c08@review': 'cafeman' }, 'strangerM səsi ilə');
+  { // a pictured line with no mouth timeline (the office colleague's “Milk?” taken out of lipsync-scene.json)
+    const saved = SCENE_LIPS.strangerF; SCENE_LIPS.strangerF = saved.filter(t => t !== 'Milk?');
+    try { bad('ağız xətti olmayan səhnə tutulmalıdır', SPEAK_PLACE, SPEAK_STRANGER, 'lipsync-scene.json'); } finally { SCENE_LIPS.strangerF = saved; }
+  }
   bad('S1 / S3 olmayan kart səhnə ala bilməz', { ...SPEAK_PLACE, d4_c09: 'course' }, SPEAK_STRANGER, 'S1 üz-üzə və ya S3 kartı deyil');
   bad('ofisiant başqa səslə danışa bilməz', SPEAK_PLACE, { ...SPEAK_STRANGER, u6d4_c08: 'bun' }, 'strangerF səsi ilə');
   bad('yeri olmayan səhnə tutulmalıdır', {}, SPEAK_STRANGER, 'yer (SPEAK_PLACE) yoxdur');
@@ -577,6 +581,7 @@ function facePeople(lessons, strangers) {
         for (const p of t.people ?? []) add(unit, t.guests?.[p.id]?.art, p.label, where);
         for (const p of t.give?.people ?? []) add(unit, p.art, p.label, where);
         if (t.chat?.face) add(unit, t.chat.face, t.chat.partner, where);
+        for (const l of t.chatPick?.lines ?? []) add(unit, l.face, l.name, where);
         const art = strangers[where] ?? (tag ? undefined : strangers[c.id]);
         if (art && t.screen) add(unit, art, t.dialogue?.role?.name ?? t.situation?.who, where);
       }

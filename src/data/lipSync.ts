@@ -267,7 +267,7 @@ export const LIP_SYNC: Record<string, Partial<Record<LipRole, string>>> = {
   "Me too! 🍕": { friend: 'X1B3E3X2B1X1E4B2O4X1' },
   "Me too! 😄": { friend: 'X2E5B2E2B2O3X3' },
   "Me too!": { girl: 'X1O3E4X1B2X1E2B2O4X1' },
-  "Milk?": { girl: 'X1O2B3O4X6', boy: 'X1O3B5O3X3B1X5' },
+  "Milk?": { girl: 'X1O2B3O4X6', boy: 'X1O3B5O3X3B1X5', strangerF: 'X1B3E4X8' },
   "More bread?": { girl: 'X2O10A3B2E2X2' },
   "More cake?": { girl: 'X1O7X2B4X3', friend: 'X2O5X3E5X2' },
   "More soup?": { girl: 'X1O6B9X5', boy: 'X1A6O4B9O2X2B1X1', friend: 'X2O4B3X2B3X9' },

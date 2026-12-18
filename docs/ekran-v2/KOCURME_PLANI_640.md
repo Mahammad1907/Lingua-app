@@ -99,6 +99,32 @@ Bu, **aşağı həddir**. CSV yeni override-ın “Nümunə” diktor sətirlər
 - `SES_VE_VIZUAL_EHTIYACLAR.csv`: 608 vizual sətir; **241-i “kodla”** yazılıb. AGENTS 24 (18 Dek) bunu dəyişib: əşya/personaj/mebel/məkan kodla olmaz. **Hər fazanın 1-ci addımı bu sətirləri yenidən təsnif etməkdir**: interfeys (ikon, düymə, lövhə çərçivəsi) → kod qalır; əşya/məkan/adam → mövcud HD və ya sahibdən yeni şəkil.
 - Köhnə kodla çəkilmiş səhnələr `RoomArt`, `TableArt`, `ShelfArt` (`TaskScreens.tsx:594,605,619`): `drawn:` U5 dərs 3, 4, 5, 8, imtahan və U6 `pools.ts` (13 yer). V2-yə keçəndə şəkilsiz qala bilməz.
 
+### 2.7 Pilot ID-ləri — tutuşdurma (18 Dek)
+
+Mənbə: kod — `src/data/screens/unit1.ts`, `src/data/screens/unit6.ts`, `src/config/screensPilot.ts` (`SCREENS_ON` = {1, 6}; `SCREENS_WAITING` = {`u6d2_c07`}) — və `PILOT_VE_TEST_PLANI.md` §1. Status: **aktiv** = override var, bölmənin açarı açıqdır, gözləmədədir; **gözləyir** = `SCREENS_WAITING`-dədir; **Faza 1** = hələ override yoxdur.
+
+| Tapşırıq ID | Bölmə | Kod ekranı (override) | Status | Pilot planı (§1) |
+|---|---|---|---|---|
+| `d4_c02` | U1 D4 | R1.kime | aktiv | pilot 1 |
+| `d4_c05` | U1 D4 | L1.kime | aktiv | pilot 1 |
+| `d4_c07` | U1 D4 | R1.cavabsiz | aktiv | pilot 1 |
+| `d4_c09` | U1 D4 | W1.sesli | aktiv | pilot 1 |
+| `d4_c10` | U1 D4 | S1.cavab | aktiv | pilot 1 |
+| `d4_c12` | U1 D4 | S3.budaq | aktiv | pilot 1 |
+| `u6d4_c08` | U6 | S1.cavab | aktiv | pilot 3 |
+| `u6d2_c07` | U6 | S2.hazirla | **gözləyir** | pilot 2 |
+| `d4_c06` | U1 D4 | — (W1.cavab) | Faza 1 | pilot 1 |
+| `d4_c08` | U1 D4 | — (S1.novbe) | Faza 1 | pilot 1 |
+| `d4_c11` | U1 D4 | — (S1.basla) | Faza 1 | pilot 1 |
+| `u6d5_c08` | U6 | — (L1.hazirla) | Faza 1 | pilot 4 |
+| `u6d6_c06` | U6 | — (W1.qaralama) | Faza 1 | pilot 5 |
+
+Pool `d4_p1`, `d4_p2`, `d4_p3` (`src/data/unit1/pools.ts`): override yoxdur, Faza 1-də yazılacaq.
+
+**Düzəldilmiş saylar:** pilot əsas tapşırığı **13** (U1 D4: 9; U6: 4) + 3 pool. Override var: **8** = 7 aktiv (U1: 6; U6: 1) + 1 gözləyir. Qalan: **5** (`d4_c06`, `d4_c08`, `d4_c11`, `u6d5_c08`, `u6d6_c06`). Yoxlama: 8 + 5 = 13. Sahibin gözləntisi (7 aktiv, 1 gözləyən, 5 əlavə) koda uyğundur. ID təkrarı və ya əsas/pool qarışığı yoxdur.
+
+**Faza sayları (yoxlanıldı):** U1 89 − 14 imtahan = 75; 75 − 6 (hazır) − 3 (Faza 1) = **66**. U6 79 − 15 = 64; 64 − 1 (u6d4_c08) − 1 (u6d2_c07, Faza 0) − 2 (Faza 1) = **60**. Cəm: 555 + 85 imtahan = 640.
+
 ---
 
 ## 3. Fazalar
@@ -113,7 +139,7 @@ Bu, **aşağı həddir**. CSV yeni override-ın “Nümunə” diktor sətirlər
 | Sahib | N1 `table_front_wood`, N2 `table_tessa`, N3 `tray_plate`, N4 `corkboard`, N5 `doorway_night`, N6 `name_tag_blank`, N7 `desk_top_wood`; qərarlar §6 MUVEQQETI (N8 telefon çərçivəsi, N10 şəkər kubu, foto yükü); C1–C6 üçün tətbiq ölçüsü (+≈165 KB) razılığı; **köçürməyə ayrıca təsdiq** |
 | Sessiya | 3–6 (şəkillərin gəlmə vaxtından asılı) |
 
-### Faza 1 — Pilotu bitir (11 tapşırıq + 3 pool)
+### Faza 1 — Pilotu bitir (5 tapşırıq + 3 pool)
 | | |
 |---|---|
 | ID | U1 D4: `d4_c06` (W1.cavab), `d4_c08` (S1.novbe), `d4_c11` (S1.basla), pool `d4_p1–p3`; U6: `u6d5_c08` (L1.hazirla), `u6d6_c06` (W1.qaralama) — pilot planı §1 |
@@ -241,3 +267,5 @@ Məsələn: A 2b-ni yazanda B U1-in 2a tapşırıqlarını yazır, C U2–U3 ş�
 | **Cəm** | **≈51–84 sessiya** |
 
 Qeyri-müəyyənlik böyükdür: şəkillərin gəlmə vaxtı, sahibin telefon yoxlamaları və maket müzakirələri kritik yoldadır; kod ilə məzmun paralel getsə yuxarı hədd azalır. Bu saylar ölçülməyib, S2 təcrübəsinə əsaslanan təxmindir.
+
+Sessiya təxmini pilotdan (Faza 1) sonra faktiki iş müddətinə görə yenidən hesablanacaq (sahib, 18 Dek).

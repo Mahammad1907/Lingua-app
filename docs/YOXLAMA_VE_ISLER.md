@@ -23,6 +23,14 @@ Son yenilənmə: **17 dekabr 2026 (S3 “Mini dialoq” d4_c12 + yoxlayıcı dü
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 18 Dek 2026 (Faza 0) — telefonda baxılacaq (hamısı yalnız vebdə yoxlanıb; telefonda heç nə yoxlanmayıb)
+- **S2** (`u6d2_c07`, hələ `SCREENS_WAITING`-də — açılanda): yaşıl təsdiq tapşırıq mətninin yerində; səs balonu solda, üzü/saçı/əlləri örtmür; səhnə mətnin dərhal altında; klaviatura açılıb-bağlananda səhnənin ölçüsü; ▶ və sürət düyməsinin toxunma sahəsi; dodaq hərəkəti.
+- **S2 uzaqdan şəkillər:** ilk açılışda yükləmə, tətbiq yenidən açılanda keşdən göstərmə, uçuş rejimində “Şəkil yüklənmədi. Düymələrlə hazırla.” qeydi və kartın sona qədər keçilməsi, dərsin ortasında internet qayıdanda şəklin özü gəlməsi (≤30 s).
+- **S1 təkrar `u6d4_c08`:** ofis fonu, eynəkli həmkar (HD), “Milk?” səsi ilə ağzın tərpənməsi; yeni mətn “Ofisdə həmkarın sənə nəsə təklif edir.”
+- **S3 `d4_c12`:** ofisiant HD (700×1050), ağız yamağı.
+- **İlora və Lamir yaxın üzləri HD (800×800):** göz qırpma, gülüş, ağız formaları (bütün danışan üz ekranları).
+- **R1:** HD qonaqlar, yeni fon, pin və çəhrayı kağız şəkil olaraq; `d4_c07`-də Noranın dairəsində öz üzü.
+
 ### 18 Dek 2026 (ikinci söhbət) — telefonda baxılacaq
 - [ ] **Dərs çipi adaptivdir:** yer çatanda “DƏRS 3 · 1-Cİ HİSSƏ · NÖV”, çatmayanda “DƏRS 3 · NÖV”; “…” yoxdur; VoiceOver/TalkBack tam etiketi oxuyur. Brauzerdə 5 ölçüdə 0 problem; native-də ölçü yoxlanmayıb.
 - [ ] **Üçüncü yad adam səsi `strangerM2`** (Chirp3-HD Charon, kişi) — Bölmə 2 “Kim nə dedi?” / “Cavab cütü” 3-cü sətirləri. Qulaqla seçilməyib: dinlə, uyğun deyilsə başqa Chirp səsi.
@@ -622,6 +630,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] S2 u6d2_c07 ekranı (`S2Act.tsx`) + DesignLesson qoşulması + tökmə/vermə animasiyası (~4–5 saat, şəkil qərarından sonra). Məlumat, mexanika, səs rolları və `S2.hazirla` yoxlaması hazırdır (18 Dek gecə).
 
 ### Müvəqqəti həllər (sahib, 16 Dek 2026: “heç nə təxmini olmasın” — bunlar yekun dizayn deyil)
+- 🆕 18 Dek (Faza 0): **S2-də Tessa** masa pozası yoxdur — yerində danışan portreti İloranın masa pozası miqyasında, masanın arxasında; əllər görünmür, İloradan alçaq oturmuş görünür. Əvəzi: N2 `table_tessa` (`docs/ekran-v2/vizual/SEKIL_SORGUSU_FAZA0.md` 1). **Masa** (L1, S1, S2) və **R1 lövhə, qapı, ad kartı, masa üstü, telefon çərçivəsi** hələ kodla çəkilir → N1, N4–N8. **S2 şəkər dənələri** kodla → N10.
 - [ ] **🔴 18 Dek 2026 — müvəqqəti vizual qadağandır** (AGENTS 24, BIRTALK §5.7). 6 V2 ekranında kodla çəkilmiş və ya aşağı həllli bütün vizualların siyahısı, hazır HD şəkillər və çatışan şəkillər üçün ChatGPT promptları: `docs/ekran-v2/vizual/MUVEQQETI_VIZUALLAR_18DEK.md`. Hamısı əvəzlənməyincə ekran tamamlanmış sayılmır.
 - **17 Dek 2026 — `adjustsFontSizeToFit` qalan iki yer** (rəqəm ekranı “Nömrəni yığ”, daşlar): bir sətirlik rəqəm/söz telefonda kiçilir; brauzer auditi kəsik göstərmir, telefonda ən kiçik ölçü yoxlanmayıb. Kəsik mətn yoxlaması (`audit.tsx` `cutTexts`) yalnız vebdə işləyir.
 Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burada durur, təhvildə deyilir; həll olunanda siyahıdan çıxır.
@@ -676,6 +685,13 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 - Bacarıq halqasında partial hələ “köməklə” kimi yarım sayılır (`skillAnswers`) — 3-cü mərhələdə ayrıca qərar.
 
 ## 3. Sənin qərarını gözləyənlər
+
+### 🆕 18 Dek (Faza 0)
+- **9 şəkil** prioritet sırası ilə: `docs/ekran-v2/vizual/SEKIL_SORGUSU_FAZA0.md` (1 `table_tessa` + ağzı açıq variant, 2 `sugar_cube`, 3 `table_front_wood`, 4 `tray_plate`, 5–9 R1).
+- **R1 `d4_c07` təkrarı:** Ali (şəkli `curly` qonağıdır, amma başı ölçüdən keçmir) və Murad (şəkli yoxdur) hələ boz siluetdir — yeni şəkil, yoxsa adın mövcud üzü olan adama dəyişməsi?
+- **Səs:** S1 ofis həmkarı (eynəkli) və Nora fərqli üzlərdir, ikisi də `strangerF` səsindədir (başqa yad qadın səsi yoxdur). Qalsın, yoxsa 2-ci yad qadın səsi?
+- **R1 pin rəngi** narıncıdır, “irəli” düyməsinin rənginə yaxındır — qalsın?
+
 
 ### 17 Dek (S1 → S3 → S2 tapşırığı)
 - [x] **Bir sifət — bir adam (sahib, 18 Dek):** topuzlu qadın Bölmə 1-də hər yerdə **Nora** (R1 məclis, L1, W1); önlüklü kişi **Ofisiant** — L1 (kafeyə köçdü), S3 d4_c12 (kafedə yeni ofisiant, kişi səsi) və Bölmə 6 u6d4_c08 (tanış ofisiant “Cheese?”). 5 yeni kişi səsi sətri (3 tətbiqdə ~49 KB, 2 yüklənən), ağız hərəkəti ölçüldü; `check-screens` “bir sifət — bir adam” yoxlaması (bir kartın iki variantında təsvir dəyişə bilər). Yeni şəkil yoxdur. `OK, thanks!` (kişi) -17.8 LUFS — normadan 0.8 LU sakit, qulaqla yoxla.

@@ -59,11 +59,12 @@ export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli' | 'L1.kime'
   | 'S1.cavab' | 'S3.budaq' | 'S2.hazirla';
 /** V2 screens drawn as an interactive scene (people / board to act on): with room left on a tall phone they grow up to
  *  ART_GROW_MAX (owner, 17 Dec 2026). The chat screen W1 does not — its messages are text. */
-export const SCENE_SCREENS: readonly ScreenMode[] = ['R1.kime', 'R1.cavabsiz', 'L1.kime'];
+export const SCENE_SCREENS: readonly ScreenMode[] = ['R1.kime', 'R1.cavabsiz', 'L1.kime', 'S2.hazirla'];
 /** How far a scene may grow (visual audit, owner 17 Dec 2026: no fixed 1.20 — as far as the composition allows). L1 gives
  *  the extra room to its people (while they stay sharp, PX_TARGET), the table and the wall; R1's cork board keeps the
- *  first trial limit until its own composition is checked. */
-export const SCENE_GROW: Partial<Record<ScreenMode, number>> = { 'L1.kime': 1.6 };
+ *  first trial limit until its own composition is checked. S2 (owner 18 Dec 2026: “use the empty space”) gives it to its
+ *  table and the partner, who steps back rather than widen (askStage). */
+export const SCENE_GROW: Partial<Record<ScreenMode, number>> = { 'L1.kime': 1.6, 'S2.hazirla': 2.6 };
 /** L1 “Kimə?” (V2, Dinlə və et): someone at the table, with the line they say in their own voice (AGENTS 22: the data
  *  names the voice, never a guess). `label` is the option the learner picks (an Azerbaijani name or “Kişi” / “Qadın”). */
 export interface GivePerson { label: string; art: GiveArt; voice: (typeof GIVE_ART_VOICE)[GiveArt]; line: string }
@@ -110,7 +111,8 @@ export interface ChoiceTask extends BaseTask {
    *  said in their voice after a right answer. `narrowNote`: Kömək step 2's line under “one person went dark”. */
   give?: { place: 'course' | 'cafe'; item: 'tea' | 'water'; people: GivePerson[]; thanks: string; narrowNote: string };
   /** R1 “Cavabsız qalan” (V2): a group chat; the options are the message texts (tap a message). */
-  chatPick?: { group: string; members: number; lines: { from: Who; name: string; text: string }[] };
+  /** `face`: the pictured person's chat face (FACES, measured head box) — Nora is `bun`, one face, one person (18 Dec 2026). */
+  chatPick?: { group: string; members: number; lines: { from: Who; name: string; text: string; face?: 'bun' }[] };
   /** “Vərəqdə işarələ” (Bölmə 6, 12 Dec 2026, approved mockup): a printed order sheet; every option is a checkbox and
    *  `answers` are ALL the options to tick (`answer` = the same, joined with ', ', in option order). Graded per option
    *  (gradeSheet): variants with `field` = the option explain a wrong tick or a missed one. */

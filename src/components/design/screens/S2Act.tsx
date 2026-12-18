@@ -6,7 +6,8 @@
 //  - The scene is an interactive life scene (§2: S1 is face to face, S3 a dialogue): the place, the partner behind the
 //    table, the cup and the thing to add ON the table. A light zoom on the partner while they speak; the table and the
 //    things on it stay in view (they are outside the zoom).
-//  - A right question: a compact green strip on the scene — no result panel splitting it. A wrong one: the wrong panel
+//  - A right question: the green confirmation in the place of the task's “ask” line (S2DoLine; owner 18 Dec 2026: never over
+//    the scene) — no result panel splitting it. A wrong one: the wrong panel
 //    (“Yenidən cəhd et” asks again as practice, “Davam et” lets the partner answer). A wrong act: the grey practice panel.
 //  - The cup and the thing to add look the same whatever the answer: nothing on the table gives the answer away.
 //  - Pictures (owner 18 Dec 2026: no code-drawn things on a lesson screen): the cups, the milk jug and the sugar bowl are
@@ -16,11 +17,14 @@
 //    Bölmə 6's pictures are downloaded with the unit (RemoteImage, SAHIB_QERARLARI §7): one not on the phone yet (offline)
 //    is simply not drawn, with its shadow and effects — the task is solved from its words and the partner's answer, and
 //    a missing picture is never the learner's mistake.
-//    WAITING (SCREENS_WAITING): Tessa's table pose is the owner's (askArt ASK_POSE.F); until it comes her talking face
-//    stands in behind the table.
-import { useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
+//    WAITING (SCREENS_WAITING): Tessa's table pose is the owner's (askArt ASK_POSE.F); until it comes her talking portrait
+//    stands in at the table poses' scale, the table's edge raised over its cut (askStage) — her hands are not seen.
+//  - Layout (askStage, owner 18 Dec 2026): the voice bubble has its own column left of the partner (never over a face,
+//    hair or hands); the things are sized by the partner's hands and stand on the table; the scene grows into free height
+//    (SCENE_SCREENS / SCENE_GROW).
+import { type ReactNode, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Image } from 'expo-image';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type StyleProp, type TextStyle } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg';
 import { Text } from '../../AppText';
@@ -33,12 +37,14 @@ import { TABLE_ART, TABLE_PLACE, TABLE_RATIO } from '../../../data/screens/table
 import { TALKING_FACES } from '../../../data/talkingFaces';
 import type { Graded } from '../../../utils/designLesson';
 import { askActReducer, canAct, initAskAct, LINE_START_LIMIT, lineCutOff, resultToStore, type AskActAction, type AskActState, type AskResult, type LineWatch } from '../../../utils/screens/askAct';
+import { askStage, EDGE, NEAR, THING_W, ZOOM, type AskStage } from '../../../utils/screens/askStage';
 import { dropTake } from '../../../utils/screens/ownTake';
 import type { SpokenAnswer, UnverifiedRecording } from '../../../utils/speechTurn';
 import HoldToTalk from '../HoldToTalk';
 import { ResultPanel } from '../LessonSheets';
 import { ArtReport, useArtFit } from '../fit';
-import { AudioBar, Capsule, MainButton } from '../parts';
+import { Capsule, MainButton, SpeedPill } from '../parts';
+import { SoundButton } from '../TaskScreens';
 import { FaceLayers, KEYBOARD_FACE_H, SCENE_FACE_H, useFace } from '../TalkingFace';
 import { TableFront, tableShape } from './TableScene';
 import { PRACTICE_NOTE } from './practice';
@@ -52,10 +58,10 @@ const ROLE = { G: 'girl', B: 'boy', F: 'friend' } as const;
 const PLAIN = 'plain', ADDED = 'added';
 /** The first line of the task text stays readable before the mic opens. */
 const START_DELAY = 400;
-/** The table's top edge, as a share of the scene's height (the cup and the jug stand on it). */
-const TABLE_SHARE = 0.27, TABLE_MIN = 30, FIG_TOP = 6;
-/** Zoom on the partner while they speak (§2: light, the table and its things stay in view). */
-const ZOOM = 1.06;
+/** The bubble's ▶ (the same SoundButton size as L1's scene bubbles). Where things stand: askStage (utils/screens). */
+const BUBBLE_PLAY = 36;
+/** The no-picture note's height (one line: 17 + 2 × 4). */
+const NO_PIC_H = 25;
 /** Pouring: the jug's and the bowl's tilt (degrees, towards the cup); the sugar grains that go in. */
 const TILT = { milk: -38, sugar: -22 } as const, GRAINS = 5;
 
@@ -206,7 +212,7 @@ export function useS2Act(o: {
   const give = () => { o.stopAudio(); apply([{ type: 'act', choice: aux.poured ? ADDED : PLAIN }]); };
 
   return task && st ? {
-    task, st, aux, act: task.act,
+    task, st, aux, act: task.act, cardKey: key,
     /** The partner's name in a case, for the buttons and lines (“Tessaya”). */
     name: (kind: 'nom' | 'dat' = 'nom') => withNames(kind === 'dat' ? `{${task.replyBy}:dat}` : `{${task.replyBy}}`),
     ask, onFinal, onRecording, onMicMessage, setAux, give,
@@ -266,24 +272,43 @@ function Grain({ i, drop, from, to, size }: { i: number; drop: { value: number }
   return <Animated.View style={[s.grain, { width: size, height: size }, style]} />;
 }
 
-/** The partner behind the table: İlora / Lamir in their table pose; Tessa in hers once the owner's picture is in
- *  (askArt ASK_POSE.F), until then by her talking face. */
-function PartnerFigure({ who, w, h, top, text, playing, smile }: { who: Partner; w: number; h: number; top: number; text: string; playing: boolean; smile: boolean }) {
-  const own = who === 'G' ? TABLE_ART.ilora.src : who === 'B' ? TABLE_ART.lamir.src : ASK_POSE.F;
-  // A downloaded pose that is not on the phone yet: the talking face stands in.
-  const pose = useHas(own) ? own : undefined;
-  const ph = h - top - FIG_TOP + 1;
-  const pw = pose ? Math.round(ph * TABLE_RATIO) : Math.round(ph * 1.05);
-  const { mouth, closed, breathe } = useFace(ROLE[who], text, playing, smile, ph);
-  return <Animated.View style={[{ position: 'absolute', width: pw, height: pose ? ph : pw, top: FIG_TOP, left: Math.round((w - pw) / 2) }, breathe]}>
+/** The partner's own table pose: İlora / Lamir (in the app), Tessa's once the owner's picture is in (askArt ASK_POSE.F). */
+const poseOf = (who: Partner): ArtSrc | undefined => (who === 'G' ? TABLE_ART.ilora.src : who === 'B' ? TABLE_ART.lamir.src : ASK_POSE.F);
+
+/** The partner behind the table, in the box askStage gives: the table pose, or (no pose yet, or a downloaded one not on
+ *  the phone) the talking portrait at the same scale — the raised table edge hides its cut. */
+function PartnerFigure({ who, pose, box, text, playing, smile }: { who: Partner; pose: ArtSrc | undefined; box: AskStage['fig']; text: string; playing: boolean; smile: boolean }) {
+  const { mouth, closed, breathe } = useFace(ROLE[who], text, playing, smile, box.h);
+  return <Animated.View style={[{ position: 'absolute', width: box.w, height: box.h, top: box.top, left: box.left }, breathe]}>
     {pose && remoteOf(pose) ? <RemoteImage id={remoteOf(pose)} style={StyleSheet.absoluteFill} contentFit="fill" />
       : <Image source={(pose as number | undefined) ?? TALKING_FACES[who].base} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />}
-    <FaceLayers face={TALKING_FACES[who]} mouth={mouth} closed={closed} sz={pw} />
+    <FaceLayers face={TALKING_FACES[who]} mouth={mouth} closed={closed} sz={box.w} />
   </Animated.View>;
 }
 
+/** The green confirmation after a right question (owner, 18 Dec 2026: not over the scene — in the place of the task's
+ *  “ask” line, which is done). The line keeps its room (invisible), so nothing on the screen moves; the confirmation
+ *  has the line's own line height. Before the question, or after a wrong one, the line itself. */
+export function S2DoLine({ t, text, style }: { t: S2Controller | null; text: string; style: StyleProp<TextStyle> }) {
+  const [stripH, setStripH] = useState(0);
+  const st = t?.st;
+  const on = Boolean(t && st && st.askOk && st.phase !== 'ask' && st.askResult);
+  if (!t || !st || !on) return <Text style={style}>{text}</Text>;
+  const practice = Boolean(st.askResult && !st.askResult.correct);
+  const label = practice ? 'Bu dəfə düzdür · məşq' : st.askResult?.partial ? 'Fikrin aydındır' : st.askResult?.assisted ? 'Düzgündür · Köməklə' : 'Düzgündür';
+  // A 2-line confirmation over a 1-line ask line never covers the text above: the room grows to the strip's height.
+  return <View style={{ minHeight: stripH }}>
+    <Text style={[style, { opacity: 0 }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">{text}</Text>
+    <View style={[s.strip, practice && s.stripPractice]} onLayout={e => { const h = Math.ceil(e.nativeEvent.layout.height); if (h !== stripH) setStripH(h); }} accessibilityLiveRegion="polite" accessible
+      accessibilityLabel={practice ? `Bu dəfə düzdür. ${PRACTICE_NOTE}` : `${label}${t.aux.said ? `: ${t.aux.said}` : ''}`}>
+      <Icon name="check" size={14} color={practice ? d.inkSoft : d.surface} stroke={3} />
+      <Text style={[s.stripText, practice && s.stripTextPractice]} numberOfLines={2}>{label}{t.aux.said ? `: ${t.aux.said}` : ''}</Text>
+    </View>
+  </View>;
+}
+
 /** The scene: the place, the partner (zoomed a little while they speak), the table with the cup and the thing to add,
- *  the partner's bubble (words closed until the end, or opened when their audio failed), the green strip. */
+ *  the partner's bubble in its own column (words closed until the end, or opened when their audio failed). */
 export function S2Stage({ t, playing, rate, onRate, keyboard }: { t: S2Controller; playing: boolean; rate: number; onRate: () => void; keyboard: boolean }) {
   const { st, aux, act, task } = t;
   const art = useArtFit();
@@ -292,12 +317,15 @@ export function S2Stage({ t, playing, rate, onRate, keyboard }: { t: S2Controlle
   useEffect(() => { if (keyboard) report?.(rid, 0); }, [keyboard, report, rid]);
   const [w, setW] = useState(0);
   const h = keyboard ? KEYBOARD_FACE_H : Math.round(SCENE_FACE_H * art);
-  const top = Math.max(TABLE_MIN, Math.round(h * TABLE_SHARE));
+  const own = poseOf(task.replyBy);
+  // A downloaded pose that is not on the phone yet: the talking portrait stands in.
+  const pose = useHas(own) ? own : undefined;
+  const L = askStage(Math.max(w, 1), h, TABLE_RATIO, Boolean(pose));
   const still = useReducedMotion();
   const speaking = st.partnerSpeaking;
   const lineText = st.partnerLine === 'repair' ? act.repair : st.partnerLine === 'thanks' ? act.thanks : act.answer;
 
-  // Zoom on the partner while they speak (the table and its things are outside the zoom).
+  // Zoom on the partner while they speak, round their face (the table and its things are outside the zoom).
   const zoom = useSharedValue(1);
   useEffect(() => { zoom.value = still ? 1 : withTiming(speaking ? ZOOM : 1, { duration: 450, easing: Easing.inOut(Easing.quad) }); }, [speaking, still, zoom]);
   const zoomStyle = useAnimatedStyle(() => ({ transform: [{ scale: zoom.value }] }));
@@ -317,29 +345,31 @@ export function S2Stage({ t, playing, rate, onRate, keyboard }: { t: S2Controlle
       ripple.value = withDelay(560, withTiming(1, { duration: 900, easing: Easing.out(Easing.quad) }));
     }
   }, [aux.poured, still, milk, mix, tilt, drop, ripple]);
-  // Given: the cup slides to the partner (the act's choice), and comes back for another try.
+  // Given: the cup slides back to the partner's edge of the table (the act's choice), and comes back for another try.
   const given = st.choice !== null && (st.phase === 'check' || st.phase === 'done');
   const slide = useSharedValue(0);
   useEffect(() => { slide.value = still ? (given ? 1 : 0) : given ? withSpring(1, { damping: 14, stiffness: 120 }) : withTiming(0, { duration: 300 }); }, [given, still, slide]);
 
-  // The things on the table, placed in one box at the bottom middle (all sizes follow the table's depth).
+  // The things at the table's front, in front of the partner, sized by the partner's hands (askStage THING_W).
   const cupArt = ASK_CUP[act.tray.drink], addArt = ASK_ADD[act.tray.add];
   const hasCup = useHas(cupArt.src), hasMixed = useHas(cupArt.mixed);
   // Milk shows only with the milky cup picture too (else the colour change could not be seen).
   const hasAdd = useHas(addArt.src) && (!cupArt.mixed || hasMixed);
-  const base = Math.max(36, Math.min(80, Math.round(top * 1.15)));
-  const cw = act.tray.drink === 'tea' ? Math.round(base * 0.9) : base, ch = Math.round(cw / cupArt.ratio);
-  const aw = Math.round(base * (milk ? 0.85 : 0.8)), ah = Math.round(aw / addArt.ratio);
-  const gap = Math.round(base * 0.45), boxW = cw + gap + aw, boxH = Math.max(ch, ah);
-  const cupT = boxH - ch, addL = cw + gap, addT = boxH - ah;
-  const surf = { x: cupArt.surface.x * cw, y: cupT + cupArt.surface.y * ch, rx: cupArt.surface.rx * cw, ry: cupArt.surface.ry * ch };
+  const cw = Math.round(THING_W[act.tray.drink] * L.things.unit * NEAR), ch = Math.round(cw / cupArt.ratio);
+  const aw = Math.round(THING_W[act.tray.add] * L.things.unit * NEAR), ah = Math.round(aw / addArt.ratio);
+  const gap = Math.round(cw * 0.3), group = cw + gap + aw;
+  const cupL = Math.round(Math.max(EDGE, Math.min(w - EDGE - group, L.things.cx - group / 2)));
+  const cupT = L.things.base - ch, addL = cupL + cw + gap, addT = L.things.base - ah;
+  const surf = { x: cupL + cupArt.surface.x * cw, y: cupT + cupArt.surface.y * ch, rx: cupArt.surface.rx * cw, ry: cupArt.surface.ry * ch };
   // Where the spout (the bowl's opening) must be when tilted: over the drink, a little above the rim; the move that puts
   // it there (the tilt turns the picture round its middle).
   const pour = { x: surf.x + surf.rx * (milk ? -0.1 : 0.1), y: cupT - ch * (milk ? 0.12 : 0.3) };
   const a = (TILT[act.tray.add] * Math.PI) / 180, vx = addArt.lip.x * aw - aw / 2, vy = addArt.lip.y * ah - ah / 2;
   const tx = pour.x - (addL + aw / 2 + vx * Math.cos(a) - vy * Math.sin(a)), ty = pour.y - (addT + ah / 2 + vx * Math.sin(a) + vy * Math.cos(a));
-  const grain = Math.max(3, Math.round(base * 0.06));
-  const cupStyle = useAnimatedStyle(() => ({ transform: [{ translateY: -slide.value * top * 0.75 }, { scale: 1 - 0.2 * slide.value }] }));
+  const grain = Math.max(3, Math.round(cw * 0.06));
+  const back = L.things.base - L.things.given;
+  // Slid back it is further away: its size at the edge (1 / NEAR), its baseline kept on the table (scaled from its bottom).
+  const cupStyle = useAnimatedStyle(() => ({ transform: [{ translateY: -slide.value * back + (ch * slide.value * (1 - 1 / NEAR)) / 2 }, { scale: 1 - slide.value * (1 - 1 / NEAR) }] }));
   const adderStyle = useAnimatedStyle(() => ({ transform: [{ translateX: tilt.value * tx }, { translateY: tilt.value * ty }, { rotate: `${TILT[act.tray.add] * tilt.value}deg` }] }));
   const restShade = useAnimatedStyle(() => ({ opacity: 1 - tilt.value }));
   const streamStyle = useAnimatedStyle(() => ({ opacity: tilt.value > 0.8 ? 1 : 0 }));
@@ -351,16 +381,16 @@ export function S2Stage({ t, playing, rate, onRate, keyboard }: { t: S2Controlle
   const bubble = speaking || st.phase === 'act' || st.phase === 'check' || st.phase === 'done';
   const showText = st.partnerLine === 'repair' && speaking ? act.repair : open ? (st.phase === 'done' ? `${act.answer} ${act.thanks}` : act.answer) : '';
   const smile = st.actOk && st.phase === 'done'; // after “Oh, thanks!” (its mouth moves while it plays)
-  const strip = st.askOk && st.phase !== 'ask' && st.askResult;
-  const practiceAsk = Boolean(strip && st.askResult && !st.askResult.correct);
-  return <View style={[s.scene, { height: h }]} onLayout={e => { setW(e.nativeEvent.layout.width); if (!keyboard) report?.(rid, e.nativeEvent.layout.height / Math.max(art, 0.01)); }}>
+  // A picture not on the phone (offline, not downloaded yet): the buttons still prepare the drink — say so, never block.
+  const noPictures = (st.phase === 'act' || st.phase === 'check') && !(hasCup && hasAdd);
+  return <View testID="s2-scene" style={[s.scene, { height: h }]} onLayout={e => { setW(e.nativeEvent.layout.width); if (!keyboard) report?.(rid, e.nativeEvent.layout.height / Math.max(art, 0.01)); }}>
     <Image source={act.tray.drink === 'coffee' ? TABLE_PLACE.cafe : TABLE_PLACE.course} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
-    <Animated.View style={[StyleSheet.absoluteFill, zoomStyle]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      {w > 0 ? <PartnerFigure who={task.replyBy} w={w} h={h} top={top} text={lineText} playing={playing && speaking} smile={smile} /> : null}
-    </Animated.View>
-    {w > 0 ? <TableFront w={w} table={tableShape(w, top)} /> : null}
-    {w > 0 ? <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[s.props, { width: boxW, height: boxH, left: Math.round((w - boxW) / 2) }]}>
-      {hasCup ? <Animated.View style={[{ position: 'absolute', left: 0, top: cupT, width: cw, height: ch }, cupStyle]}>
+    {w > 0 ? <Animated.View style={[StyleSheet.absoluteFill, { transformOrigin: [L.fig.left + L.fig.w / 2, L.fig.top + L.fig.originY, 0] }, zoomStyle]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <PartnerFigure who={task.replyBy} pose={pose} box={L.fig} text={lineText} playing={playing && speaking} smile={smile} />
+    </Animated.View> : null}
+    {w > 0 ? <TableFront w={w} table={tableShape(w, L.band)} /> : null}
+    {w > 0 ? <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={StyleSheet.absoluteFill}>
+      {hasCup ? <Animated.View style={[{ position: 'absolute', left: cupL, top: cupT, width: cw, height: ch }, cupStyle]}>
         <Contact w={cw} />
         <Art src={cupArt.src} />
         {cupArt.mixed ? <Animated.View style={[StyleSheet.absoluteFill, mixedStyle]}><Art src={cupArt.mixed} /></Animated.View> : null}
@@ -374,20 +404,18 @@ export function S2Stage({ t, playing, rate, onRate, keyboard }: { t: S2Controlle
         </> : null}
       {hasAdd ? <Animated.View style={[{ position: 'absolute', left: addL, top: addT, width: aw, height: ah }, adderStyle]}><Art src={addArt.src} /></Animated.View> : null}
     </View> : null}
-    {bubble ? <View style={s.bubble} accessibilityLabel={showText ? `${t.name()}: ${showText}` : `${t.name()} danışır`}>
+    {w > 0 && noPictures ? <View style={[s.noPic, { top: h - EDGE - NO_PIC_H }]} accessibilityLiveRegion="polite">
+      <Text style={s.noPicText} numberOfLines={2}>Şəkil yüklənmədi. Düymələrlə hazırla.</Text>
+    </View> : null}
+    {w > 0 && bubble ? <View style={[s.bubble, { left: L.bubble.left, top: L.bubble.top, width: L.bubble.width }]} accessibilityLabel={showText ? `${t.name()}: ${showText}` : `${t.name()} danışır`}>
       <Text style={s.bubbleName} numberOfLines={1}>{t.name()}</Text>
-      {showText ? <Text style={s.bubbleText}>{showText}</Text> : <View style={s.closed}><View style={[s.bar, { width: '70%' }]} /><View style={[s.bar, { width: '45%' }]} /></View>}
+      {showText ? <Text style={s.bubbleText}>{showText}</Text> : <View style={s.closed}><View style={[s.bar, { width: '80%' }]} /><View style={[s.bar, { width: '50%' }]} /></View>}
       {/* ▶ again while the answer can be heard again (act, practice); not on “Sorry?” and not at the end. */}
       {(st.partnerLine !== 'repair' || !speaking) && st.phase !== 'done' ? <View style={s.bubbleRow}>
-        <AudioBar snug playing={playing && speaking} onPlay={t.replay} rate={rate} onRate={onRate} />
+        <SoundButton size={BUBBLE_PLAY} playing={playing && speaking} label={`${t.name()} — dinlə`} onPress={t.replay} />
+        <SpeedPill rate={rate} onRate={onRate} />
       </View> : null}
-    </View> : null}
-    {strip ? <View style={[s.strip, practiceAsk && s.stripPractice]} accessibilityLiveRegion="polite"
-      accessibilityLabel={practiceAsk ? `Bu dəfə düzdür. ${PRACTICE_NOTE}` : 'Düzgündür'}>
-      <Icon name="check" size={14} color={practiceAsk ? d.inkSoft : '#fff'} stroke={3} />
-      <Text style={[s.stripText, practiceAsk && s.stripTextPractice]} numberOfLines={2}>
-        {practiceAsk ? 'Bu dəfə düzdür · məşq' : st.askResult?.partial ? 'Fikrin aydındır' : st.askResult?.assisted ? 'Düzgündür · Köməklə' : 'Düzgündür'}{aux.said ? `: ${aux.said}` : ''}
-      </Text>
+      <View style={s.tail} />
     </View> : null}
   </View>;
 }
@@ -417,7 +445,14 @@ export function S2Footer({ t, playing, recording, onBusy, suspended, snug, onNex
 }) {
   const { st, aux, act } = t;
   const panel = { onReport, collapsed, onCollapse, onExpand };
-  if (st.phase === 'done') return <MainButton label="Davam et" onPress={onNext} arrow />;
+  // The footer keeps the tallest height it had on this card (the ask panel), so the room above never grows and the scene
+  // never moves or resizes between the steps. A shorter step (the act's buttons) starts where the ask panel started, right
+  // under the scene, and the spare room goes to the screen's bottom edge (least seen); “Davam et” stays at the bottom like
+  // every main button. The result panels (wrong question, practice) are sheets of their own.
+  const [tall, setTall] = useState({ key: '', h: 0 });
+  const hold = (node: ReactNode, end = false) => <View style={{ minHeight: tall.key === t.cardKey ? tall.h : 0, justifyContent: end ? 'flex-end' : 'flex-start' }}
+    onLayout={e => { const h = e.nativeEvent.layout.height; if (tall.key !== t.cardKey || h > tall.h + 0.5) setTall({ key: t.cardKey, h }); }}>{node}</View>;
+  if (st.phase === 'done') return hold(<MainButton label="Davam et" onPress={onNext} arrow />, true);
   // The first graded question was wrong: the shared wrong panel; the answer itself is not shown (first wrong).
   if (st.phase === 'ask' && st.wrongPanel) return <ResultPanel tone="wrong" title="Bir daha baxaq" short={aux.graded?.short} mine={aux.said || undefined}
     onRule={onRule} onExplain={onExplain} onContinue={t.retryAsk} continueLabel="Yenidən cəhd et"
@@ -432,15 +467,15 @@ export function S2Footer({ t, playing, recording, onBusy, suspended, snug, onNex
     onContinue={st.partnerSpeaking ? undefined : t.retryAct} continueLabel="Yenidən cəhd et" {...panel} />;
   if (st.phase === 'act') {
     const ready = canAct(st);
-    if (!ready && !st.partnerSpeaking) return <View style={s.failBox} accessibilityLiveRegion="polite">
+    if (!ready && !st.partnerSpeaking) return hold(<View style={s.failBox} accessibilityLiveRegion="polite">
       <Text style={[s.labelText, s.center]}>Səs çalınmadı. Cavabı eşitmədən hazırlama.</Text>
       <View style={s.row}>
         <Capsule small icon="retry" label="Yenidən dinlə" onPress={t.replay} />
         {st.answerFailed ? <Capsule small icon="doc" label="Mətni göstər" onPress={t.showAnswer} /> : null}
       </View>
-    </View>;
+    </View>);
     const addLabel = act.tray.add === 'milk' ? 'Süd qat' : 'Şəkər qat';
-    return <View style={{ gap: snug ? 4 : 8 }}>
+    return hold(<View style={{ gap: snug ? 4 : 8 }}>
       <Text style={[s.labelText, s.center, !ready && s.labelMuted]}>{ready ? act.steps.prepare : 'Dinlə…'}</Text>
       {/* The two ways look alike (same size, same tone): nothing here says which one fits the answer. */}
       <View style={s.row}>
@@ -448,19 +483,20 @@ export function S2Footer({ t, playing, recording, onBusy, suspended, snug, onNex
           : <Capsule label={addLabel} onPress={t.pour} disabled={!ready} />}
         <Capsule label={`${t.name('dat')} ver`} onPress={t.give} disabled={!ready} />
       </View>
-    </View>;
+    </View>);
   }
-  if (st.phase === 'answer' || st.phase === 'check' || st.phase === 'intro') {
+  if (st.phase === 'answer' || st.phase === 'check') {
     const l = dockLine(t, recording);
-    return <View style={s.panel}><View style={s.label}><Text style={[s.labelText, l.muted && s.labelMuted]}>{l.text}</Text></View></View>;
+    return hold(<View style={s.panel}><View style={s.label}><Text style={[s.labelText, l.muted && s.labelMuted]}>{l.text}</Text></View></View>);
   }
-  // ask
+  // ask (and the moment before it: the same panel, not yet open — so the footer's height is right from the first frame)
+  // Typing: the keyboard takes the room, so the footer is only its one button (no held height — rule 9 at 360×640).
   if (aux.typing) return <Capsule tone="ghost" small={snug} icon="mic" label="Danışaraq soruş" onPress={t.speak} disabled={st.mode === 'written'} />;
   const l = dockLine(t, recording);
   const open = !st.micLocked && !playing;
-  return <View style={{ gap: snug ? 4 : 8 }}>
+  return hold(<View style={{ gap: snug ? 4 : 8 }}>
     <View style={[s.panel, open && s.panelOn]}>
-      <Capsule iconOnly icon="edit" label="Yaz" accessibilityLabel="Yazaraq soruş" onPress={t.write} />
+      <Capsule iconOnly icon="edit" label="Yaz" accessibilityLabel="Yazaraq soruş" onPress={t.write} disabled={st.phase === 'intro'} />
       <View style={s.label} accessibilityLiveRegion="polite">
         <Text style={[s.labelText, l.muted && s.labelMuted, l.lit && s.labelLit]}>{l.text}</Text>
       </View>
@@ -470,26 +506,34 @@ export function S2Footer({ t, playing, recording, onBusy, suspended, snug, onNex
       {aux.take ? <Capsule tone="ghost" small={snug} icon="play" label="Özünü dinlə" onPress={() => { t.selfListen(); onPlayTake(aux.take); }} disabled={recording} /> : null}
       {st.mode === 'spoken' ? <Capsule tone="ghost" small={snug} icon="micOff" label="İndi danışa bilmirəm" onPress={t.cantSpeak} disabled={recording} /> : null}
     </View>
-  </View>;
+  </View>);
 }
 
 const s = StyleSheet.create({
   scene: { alignSelf: 'stretch', borderRadius: 22, overflow: 'hidden', backgroundColor: d.purpleSoft },
-  props: { position: 'absolute', bottom: 6 },
   // L1's contact shadow round its 52 pt cup (−8 / −8, 14 high, 6 below), scaled with the thing (L1Boards b.contact).
   contact: { position: 'absolute', left: '-15%', right: '-15%' },
   stream: { position: 'absolute', width: 3, borderRadius: 1.5, backgroundColor: scene.milk },
   grain: { position: 'absolute', left: 0, top: 0, borderRadius: 1, backgroundColor: scene.sugar },
   ripple: { position: 'absolute', borderWidth: 1.5, borderColor: scene.sugar },
-  bubble: { position: 'absolute', right: 8, top: 8, maxWidth: '48%', minWidth: 120, backgroundColor: tk.card, borderRadius: 18, padding: 8, gap: 4 },
+  // The bubble as L1's scene bubbles (white, 24 round, the same shadow; its tail towards the one who speaks).
+  bubble: { position: 'absolute', backgroundColor: d.surface, borderRadius: 24, paddingVertical: 8, paddingHorizontal: 10, gap: 4,
+    shadowColor: d.shadow, shadowOpacity: .18, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
+  tail: { position: 'absolute', right: -7, top: 18, width: 0, height: 0, borderTopWidth: 7, borderBottomWidth: 7, borderLeftWidth: 7,
+    borderTopColor: 'transparent', borderBottomColor: 'transparent', borderLeftColor: d.surface },
   bubbleName: { fontSize: 14, lineHeight: 18, color: d.title, ...font.extrabold },
   bubbleText: { fontSize: 15, lineHeight: 20, color: d.ink, ...font.extrabold },
-  bubbleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 6 },
+  bubbleRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   closed: { gap: 5, paddingVertical: 3 },
   bar: { height: 8, borderRadius: 4, backgroundColor: d.border },
-  strip: { position: 'absolute', left: 8, top: 8, maxWidth: '50%', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: d.green },
-  stripPractice: { backgroundColor: tk.card, borderWidth: 1, borderColor: d.border },
-  stripText: { flexShrink: 1, fontSize: 14, lineHeight: 18, color: '#fff', ...font.extrabold },
+  // A picture not downloaded: a quiet note on the table (never red, never a block).
+  noPic: { position: 'absolute', left: EDGE, right: EDGE, alignItems: 'center' },
+  noPicText: { fontSize: 13, lineHeight: 17, color: d.inkSoft, ...font.semibold, textAlign: 'center', backgroundColor: tk.card, borderRadius: 12, paddingHorizontal: 8, paddingVertical: 4, overflow: 'hidden' },
+  // The confirmation over the task's “ask” line: the line's own height (v2Line 23 pt: 21 + 2), so nothing moves; on the
+  // reserved room's last line, right above the scene (a 2-line ask line leaves its spare line between the text lines).
+  strip: { position: 'absolute', left: 0, bottom: 0, maxWidth: '100%', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 1, borderRadius: 12, backgroundColor: d.green },
+  stripPractice: { backgroundColor: tk.card, borderWidth: 1, borderColor: d.border, paddingVertical: 0 },
+  stripText: { flexShrink: 1, fontSize: 15, lineHeight: 21, color: d.surface, ...font.extrabold },
   stripTextPractice: { color: d.inkSoft },
   failBox: { gap: 8, alignItems: 'center', padding: 10, borderRadius: 18, backgroundColor: d.purpleTint, borderWidth: 1.5, borderColor: d.purpleSoft },
   row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 },

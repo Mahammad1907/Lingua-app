@@ -185,7 +185,7 @@ export const lesson4: DesignLesson = {
       review: {
         title: 'Situasiya cavabı', why: 'Təklifə cavab verdin və səbəbini dedin.', hintAssists: true,
         hint: 'Milk? — “süd istəyirsən?” Əvvəl təklifə qısa cavab ver, sonra səbəbini de: susamısan, ya da sevmirsən.',
-        prompt: 'Ofisdəsən. Həmkarın sənə bir şey təklif edir.\nTəklifə cavab ver və səbəbini de.', audio: 'Milk?',
+        prompt: 'Ofisdə həmkarın sənə nəsə təklif edir.\nTəklifə cavab ver və səbəbini de.', audio: 'Milk?',
         ...situ('Həmkarın', 'milk', 'thirsty', "Yes, please. I'm thirsty.", "No, thanks. I don't like milk.", "Milk? — No, thanks. I don't like milk."),
       },
     },

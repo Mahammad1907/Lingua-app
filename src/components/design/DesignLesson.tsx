@@ -61,7 +61,7 @@ import { ChatPickBoard, NotesBoard } from './screens/R1Boards';
 import { GiveBoard } from './screens/L1Boards';
 import { answerLine, fixSpelling, offersPractice, PRACTICE_NOTE, revealed, usePractice } from './screens/practice';
 import { S3Dock, S3Result, S3Stage, useS3Talk } from './screens/S3Talk';
-import { S2Footer, S2Stage, s2Sheet, useS2Act } from './screens/S2Act';
+import { S2DoLine, S2Footer, S2Stage, s2Sheet, useS2Act } from './screens/S2Act';
 import { storeArgs } from '../../utils/screens/askAct';
 
 /** L1 “Yoxlanmadı” line: the given item in the accusative (a new item type must add its word here — the type checker asks). */
@@ -521,11 +521,16 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   // Skipped only when the header and footer got lower while the keyboard stayed closed; after the keyboard it always re-fits
   // (with the keyboard open snug is off, so a snug card must not count the keyboard closing as “snug turned on” — review 17 Dec 2026).
   const lastViewH = useRef({ h: 0, snug: false, kb: false });
+  /** The size the card's scene grew to (S2: restored when a result panel closes). */
+  const grownArt = useRef({ card: '', art: 1 });
   useEffect(() => {
     const was = lastViewH.current;
     // The same card keeps snug (17 Dec 2026): when the result panel replaces the footer, the screen grows for a moment —
     // without this the header jumped back to full size under the panel.
-    if (viewport.h > was.h + 2 && was.h > 0 && (was.kb || was.snug === chromeSnug)) setFitS(fitNow.snug ? { ...freshFit, card: cardKey, snug: true } : { card: '', ...freshFit });
+    // S2 (owner 18 Dec 2026: the scene must not jump): its result panels come and go mid-card; when one closes the scene goes
+    // back to the size it had grown to on this card (if that no longer fits, the steps below shrink it as always).
+    const regrow = sceneScreen && task && 'screen' in task && task.screen === 'S2.hazirla' && grownArt.current.card === cardKey ? { art: grownArt.current.art, grown: true } : {};
+    if (viewport.h > was.h + 2 && was.h > 0 && (was.kb || was.snug === chromeSnug)) setFitS(fitNow.snug ? { ...freshFit, card: cardKey, snug: true, ...regrow } : { card: '', ...freshFit });
     lastViewH.current = { h: viewport.h, snug: chromeSnug, kb: keyboardOpen };
   }, [viewport.h]); // eslint-disable-line react-hooks/exhaustive-deps
   // Measured height of the card (with the centring pad it had when it was laid out) and full-size picture heights.
@@ -599,7 +604,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       const want = full > 0 ? Math.floor(((avail - (natural - full * f.art)) / full) * 100) / 100 : 1;
       const mode = task && 'screen' in task ? task.screen : undefined;
       const g = Math.min((mode && SCENE_GROW[mode]) ?? ART_GROW_MAX, want);
-      if (g > f.art + 0.01) { setF({ art: g, grown: true, pad: 0 }); return; }
+      if (g > f.art + 0.01) { grownArt.current = { card: cardKey, art: g }; setF({ art: g, grown: true, pad: 0 }); return; }
     }
     if (learning && !f.bigTried && !f.snug && !f.dense && !showResult) {
       const g = Math.min(BIG_MAX, Math.floor((avail / natural) * 100) / 100);
@@ -1471,7 +1476,10 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
             {!lesson.exam && !lesson.skillCheck && s2.st.phase === 'ask' && !s2.st.sampled && task.hint
               // The Kömək step is the task record's `help` too (store(): hintUsed 1, sampleShown 4 — only the example is Köməklə).
               ? <Capsule tone="soft" small align="center" icon="bulb" label={s2.st.helped ? 'Nümunə' : 'Kömək'} disabled={playing}
-                onPress={() => { if (s2.st.helped) setSampleShown(true); else setHintUsed(true); s2.help(); }} /> : null}</View>
+                onPress={() => { if (s2.st.helped) setSampleShown(true); else setHintUsed(true); s2.help(); }} />
+              // After the question Kömək is gone, its room stays (the row's height, so the screen below does not move up).
+              : !lesson.exam && !lesson.skillCheck && task.hint ? <View style={{ opacity: 0 }} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                <Capsule tone="soft" small align="center" icon="bulb" label="Kömək" onPress={() => {}} /></View> : null}</View>
           : helpButton && (helpUnderAudio || helpBelow) ? <View style={s.chipRow} onLayout={e => setChipFit(f => ({ ...f, row: e.nativeEvent.layout.width }))}>
             <View pointerEvents="none" aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={s.chipMeasure}
               onLayout={e => { const width = e.nativeEvent.layout.width, of = task.id; setChipFit(f => ({ ...f, chip: width, chipOf: of })); }}><KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} short /></View>
@@ -1493,7 +1501,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {/* V2 (Qərar 9, 16 Dec 2026): plain text under the chip — situation (slate), then what to do (bold ink); no title, no card. */}
       {/* Owner (17 Dec 2026, Codex L1-Q4 / L1_plan 5.1): while the result panel is up over a rising board (L1, W1 chat) the two
           lines are gone entirely — never half under the header; they come back when the panel is pulled down or practice starts. */}
-      {task.screen && (chatUp || dlg?.aux.started) ? null : task.screen ? <View>{clean.map((l, i) => <Text key={i} style={[s.v2Line, i === clean.length - 1 && s.v2Do]}>{l}</Text>)}</View>
+      {task.screen && (chatUp || dlg?.aux.started) ? null : task.screen ? <View>{clean.map((l, i) => s2 && i === clean.length - 1 ? <S2DoLine key={i} t={s2} text={l} style={[s.v2Line, s.v2Do]} /> : <Text key={i} style={[s.v2Line, i === clean.length - 1 && s.v2Do]}>{l}</Text>)}</View>
         : (liveChatTask && ((dense && liveTurn > 0) || Boolean(liveWrong) || Boolean(result))) || (callTask && Boolean(result)) || (task.type === 'voice' && Boolean(task.situation) && result?.kind === 'single') || (task.type === 'match' && ((task.mode !== 'order' && task.mode !== 'reply') || (tight && task.mode === 'order' && !task.gaps)) && !mascotTalks) ? null : mascotTalks ? <SayBubble who={partner!} text={instruction} /> : <SituationCard lines={task.type === 'match'
         ? [task.mode === 'order' ? (task.gaps ? 'Boşluğa toxun, sonra sözü seç.' : 'Balonlara toxun, söhbəti sıraya düz.')
           : task.mode === 'reply' ? (context || 'Hər suala uyğun cavabı seç.') : 'İfadəyə toxun, sonra mənasını seç.']

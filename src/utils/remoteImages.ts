@@ -5,14 +5,22 @@
 // OFFLINE (owner: “İnternet olmasa tapşırıq həllolunmaz qalmasın; şəkil yüklənməməsi öyrənənin səhvi sayılmasın”):
 // a picture that is not on the phone simply is not there — remoteImageUri() is undefined, <RemoteImage> shows its
 // `fallback` (default: nothing), no error reaches the learner, and no answer is ever judged by a picture's presence.
-// A task must be answerable from its text; the picture only decorates or shows the scene.
-import { useSyncExternalStore } from 'react';
+// A task must be answerable from its text; the picture only decorates or shows the scene. A picture a screen shows that
+// is not on the phone is tried again while it is shown (ensureRemoteImage, every RETRY_MS), and appears when it arrives.
+import { useEffect, useSyncExternalStore } from 'react';
 import { Directory, File, Paths } from 'expo-file-system';
 import { REMOTE_IMAGES_BASE } from '../config/remoteImages';
 import { REMOTE_IMAGES, REMOTE_IMAGE_UNITS } from '../data/remoteImageFiles';
 
 const PARALLEL = 4;
 const MAX_FAILURES = 3;
+/** A picture a screen is showing but the phone does not have is tried again at most this often (ms) while it is shown. */
+export const RETRY_MS = 30_000;
+/** A picture the server keeps sending broken (or the phone keeps losing) is not fetched forever: at most this many
+ *  tries per picture while the app runs (≈ 5 min at RETRY_MS); the next app start tries again. */
+const MAX_TRIES = 10;
+const tries = new Map<string, number>();
+const lastTry = new Map<string, number>();
 const running = new Map<number, Promise<void>>();
 const inflight = new Map<string, Promise<void>>();
 const listeners = new Set<() => void>();
@@ -88,11 +96,33 @@ export function prefetchUnitImages(unit: number | undefined): Promise<void> {
   return run;
 }
 
+/** One picture a screen shows now but the phone does not have (the lesson opened offline, the network is back since):
+ *  downloaded at most once per RETRY_MS; never throws, never blocks — until it is here the screen shows its fallback. */
+export function ensureRemoteImage(id: string): void {
+  if (!REMOTE_IMAGES[id]?.ready || onPhone(id)) return;
+  const now = Date.now();
+  if (now - (lastTry.get(id) ?? -Infinity) < RETRY_MS) return;
+  lastTry.set(id, now);
+  const n = tries.get(id) ?? 0;
+  if (n >= MAX_TRIES) return;
+  tries.set(id, n + 1);
+  try { dir().create({ intermediates: true, idempotent: true }); } catch { return; }
+  download(id).catch(() => { /* offline: tried again later */ });
+}
+
 /** Changes whenever a download finishes or a file is discarded (a picture that broke may be whole again). */
 export const remoteImagesVersion = () => version;
 
 /** The picture's address as state: re-renders when a download finishes, so a picture appears without reopening the lesson. */
 export function useRemoteImage(id: string): string | undefined {
   useSyncExternalStore(l => { listeners.add(l); return () => { listeners.delete(l); }; }, () => version, () => version);
-  return remoteImageUri(id);
+  const uri = remoteImageUri(id);
+  // Not on the phone while it is shown: tried again now and every RETRY_MS (the download's end re-renders it).
+  useEffect(() => {
+    if (!id || uri) return;
+    ensureRemoteImage(id);
+    const t = setInterval(() => ensureRemoteImage(id), RETRY_MS);
+    return () => clearInterval(t);
+  }, [id, uri]);
+  return uri;
 }

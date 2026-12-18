@@ -3,7 +3,8 @@
 From the ChatGPT HD art (docs/ekran-v2/vizual/chatgpt/hd2) and the layers cut by
 docs/ekran-v2/vizual/agiz/kes_qatlar.py: the calm picture (top square: head and shoulders) and, laid over it,
 the mouth shapes B, A, E, O, F, the closed eyes and the smile. Sizes are small on purpose (AGENTS 16): the base is
-600 px, the layers keep their own small boxes at the same scale; positions are written as fractions of the base, so
+800 px for İlora and Lamir (18 Dec 2026, MUVEQQETI_VIZUALLAR_18DEK §3 C4: the close face is drawn 1.4 × 220 = 308 pt,
+600 px was 1.95 px/pt) and 600 px for Tessa (her adult redraw is coming — owner, 18 Dec 2026), the layers keep their own small boxes at the same scale; positions are written as fractions of the base, so
 the component can show the face at any size.
 Usage: python3 docs/ekran-v2/vizual/agiz/kes_qatlar.py && python3 scripts/build-talking-faces.py
 """
@@ -15,8 +16,7 @@ HD = os.path.join(ROOT, 'docs/ekran-v2/vizual/chatgpt')
 LAY = os.path.join(ROOT, 'docs/ekran-v2/vizual/agiz/qatlar')
 OUT = os.path.join(ROOT, 'assets/characters/talk')
 CROP = 1024                      # top square of the 1024×1536 picture: head and shoulders
-SIZE = 600
-K = SIZE / CROP
+SIZE_OF = {'G': 800, 'B': 800, 'F': 600}
 WHO = {'G': 'Ilora', 'B': 'Lamir', 'F': 'Tessa'}
 LAYERS = ['B', 'A', 'E', 'O', 'F', 'blink', 'smile']
 
@@ -32,6 +32,8 @@ for who, name in WHO.items():
     d = os.path.join(OUT, name.lower())
     os.makedirs(d, exist_ok=True)
     m = meta[name]
+    SIZE = SIZE_OF[who]
+    K = SIZE / CROP
     base = Image.open(os.path.join(HD, m['neutral'])).convert('RGBA').crop((0, 0, CROP, CROP)).resize((SIZE, SIZE), Image.LANCZOS)
     total += save(base, os.path.join(d, 'base.webp'))
     parts = []

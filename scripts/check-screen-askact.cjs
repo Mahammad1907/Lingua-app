@@ -6,6 +6,12 @@
 // 3. Broken copies of the reducer (one that skips, one that stores twice, one where the act changes the result, one that
 //    loses the first wrong, one that takes a technical error for a wrong question, one that lets the learner act on an
 //    answer they could not hear) must fail the assertion of the rule they break.
+// 4. The scene's layout (src/utils/screens/askStage.ts, owner 18 Dec 2026) at every scene size the five phones give, with and
+//    without a table pose: the voice bubble's column never reaches the partner (face, hair, hands — zoom included), the
+//    figure stays inside the scene, no flat-cut body (the portrait's bottom is under the table edge), the things stand
+//    on the table (baseline below the edge, inside the scene) and stay in front of the partner; and offline: the act's
+//    buttons and the reducer never depend on a picture (a missing picture cannot block the card or cost its XP), the
+//    green confirmation is not drawn on the scene.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const Module = require('node:module');
@@ -515,10 +521,52 @@ async function completionTests() {
   } finally { Module._load = nativeLoad; }
 }
 
+/** 4. Layout and pictures (see the header). Returns how many scene sizes were checked. */
+function layoutTests() {
+  const L = require('../src/utils/screens/askStage.ts');
+  const RATIO = 467 / 700; // tableArt TABLE_RATIO (the table poses' canvas)
+  let n = 0;
+  // Scene widths: the card on 360…430 pt phones; heights: the keyboard's 112 pt up to SCENE_FACE_H (250) × SCENE_GROW (2.6).
+  for (let w = 300; w <= 400; w += 4) for (let h = 112; h <= 650; h += 3) for (const pose of [true, false]) {
+    const g = L.askStage(w, h, RATIO, pose); n++;
+    const at = `askStage(${w}, ${h}, ${pose ? 'poza' : 'portret'})`;
+    const grow = (g.fig.w * (L.ZOOM - 1)) / 2;
+    assert.ok(g.bubble.left + g.bubble.width + L.TAIL <= g.fig.left - grow, `${at}: səs balonu personajın sütununa girir (üz/saç/əl örtülər)`);
+    assert.ok(g.fig.left - grow >= 0 && g.fig.left + g.fig.w + grow <= w, `${at}: personaj (zoom ilə) səhnədən çıxır`);
+    assert.ok(g.fig.top >= L.FIG_TOP, `${at}: baş səhnənin üstündən kəsilir`);
+    assert.ok(g.edge < h && g.band >= L.TABLE_MIN - 1, `${at}: masa görünməlidir`);
+    assert.ok(g.edge <= g.fig.top + g.fig.h, `${at}: bədən masanın kənarından yuxarıda düz kəsilir`);
+    if (!pose) assert.ok(g.fig.top + g.fig.h - g.edge >= g.fig.h * L.PORTRAIT_UNDER - 1, `${at}: portretin kəsiyi masanın altında deyil`);
+    assert.ok(g.things.base > g.edge && g.things.base < h && g.things.given > g.edge && g.things.given < g.things.base, `${at}: əşyalar masanın üstündə dayanmır`);
+    const group = (L.THING_W.coffee * 1.3 + L.THING_W.milk) * L.NEAR * g.things.unit;
+    // Within the partner's column (the group's both ends), not just narrower than it (that alone was always true).
+    assert.ok(g.things.cx - group / 2 >= g.fig.left - 0.5 && g.things.cx + group / 2 <= g.fig.left + g.fig.w + 0.5, `${at}: masadakı əşyalar personajın qarşısına sığmır`);
+  }
+  // A broken layout (the bubble at the old right-top place over the partner) must fail the bubble rule.
+  const old = { ...L.askStage(350, 300, RATIO, true) }; old.bubble = { left: 350 - 8 - 168, top: 8, width: 168 };
+  assert.ok(!(old.bubble.left + old.bubble.width + L.TAIL <= old.fig.left), 'the broken layout must fail the bubble rule');
+
+  const src = f => fs.readFileSync(require('node:path').join(__dirname, '..', f), 'utf8');
+  const sa = src('src/components/design/screens/S2Act.tsx'), act = src('src/utils/screens/askAct.ts');
+  const footer = sa.slice(sa.indexOf('export function S2Footer'), sa.indexOf('const s = StyleSheet.create'));
+  const ctl = sa.slice(sa.indexOf('export function useS2Act'), sa.indexOf('export type S2Controller'));
+  for (const [name, part] of [['S2Footer', footer], ['useS2Act', ctl], ['askAct.ts', act]])
+    for (const pic of ['useHas', 'hasCup', 'hasAdd', 'RemoteImage', 'remoteImage', 'useRemoteImage'])
+      assert.ok(!part.includes(pic), `${name}: “${pic}” — hazırlama/qiymət şəklin olub-olmamasından asılı olmamalıdır (internetsiz kart keçilməlidir)`);
+  assert.ok(/noPictures = \(st\.phase === 'act' \|\| st\.phase === 'check'\) && !\(hasCup && hasAdd\)/.test(sa) && sa.includes('Şəkil yüklənmədi. Düymələrlə hazırla.'),
+    'S2Stage: şəkil yoxdursa hazırlama vaxtı sakit qeyd göstərilməlidir');
+  const stage = sa.slice(sa.indexOf('export function S2Stage'), sa.indexOf('// ───────────── the panel and the footer'));
+  assert.ok(!stage.includes('s.strip'), 'S2Stage: yaşıl təsdiq səhnənin üstündə çəkilməməlidir (tapşırıq sətrinin yerindədir, S2DoLine)');
+  assert.ok(src('src/components/design/DesignLesson.tsx').includes('<S2DoLine key={i} t={s2} text={l}'), 'DesignLesson: S2-nin “soruş” sətri S2DoLine ilə göstərilməlidir');
+  passed.push('layout/offline');
+  return n;
+}
+
 (async () => {
+  const layouts = layoutTests();
   const states = reducerTests();
   guaranteeTests();
   const broken = brokenSamples();
   const { xp } = await completionTests();
-  console.log(`PASS: S2 askAct — ${states} reachable states reach done by writing; ${passed.length} owner guarantees (${passed.map(n => n.split(' ')[0]).join(', ')}); U6 D2 via S2 written: XP ${xp} = normal, first wrong kept, unverified / skipped do not complete; ${broken + 2} broken copies fail (${broken} reducer / screen, 1 store guard, 1 S2_MIN_FOR_MIX in check-screens).`);
+  console.log(`PASS: S2 askAct — ${layouts} scene layouts (bubble clear of the partner, things on the table, pictures never block); ${states} reachable states reach done by writing; ${passed.length} owner guarantees (${passed.map(n => n.split(' ')[0]).join(', ')}); U6 D2 via S2 written: XP ${xp} = normal, first wrong kept, unverified / skipped do not complete; ${broken + 2} broken copies fail (${broken} reducer / screen, 1 store guard, 1 S2_MIN_FOR_MIX in check-screens).`);
 })().catch(error => { console.error(error); process.exitCode = 1; });
