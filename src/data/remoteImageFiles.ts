@@ -16,6 +16,8 @@ export const REMOTE_IMAGES: Record<string, RemoteImageInfo> = {
   table_tessa: { units: [6], w: 467, h: 673, maxKB: 36, ready: true },
   table_tessa_talk: { units: [6], w: 60, h: 37, maxKB: 2, ready: true },
   table_tessa_blink: { units: [6], w: 134, h: 40, maxKB: 4, ready: true },
+  table_tessa_listen: { units: [6], w: 121, h: 105, maxKB: 4, ready: true },
+  table_tessa_listen_eyes: { units: [6], w: 105, h: 40, maxKB: 4, ready: true },
   sugar_cube: { units: [6], w: 96, h: 106, maxKB: 5, ready: true },
   coffee_black: { units: [6], w: 300, h: 260, maxKB: 20, ready: true },
   coffee_milk: { units: [6], w: 300, h: 260, maxKB: 20, ready: true },

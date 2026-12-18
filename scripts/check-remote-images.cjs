@@ -1,5 +1,5 @@
 // Pictures kept outside the app (AGENTS rule 16, owner 18 Dec 2026, src/utils/remoteImages.ts):
-//  1. src/data/remoteImageFiles.ts: every entry is for Bölmə 5+ only, has a size budget, and the budgets stay within the approved ~185 KB plan;
+//  1. src/data/remoteImageFiles.ts: every entry is for Bölmə 5+ only, has a size budget, and the budgets stay within the owner's 300 KB limit (18 Dec 2026; was the ~185 KB plan);
 //  2. a `ready` picture has its file in images-remote/shared (webp, within budget); a file there that is not `ready` is a mistake;
 //  3. nothing under images-remote is require()d, and no listed picture is also bundled under assets/ (it would grow the app);
 //  4. every picture id the code uses (<RemoteImage id>, useRemoteImage, remoteImageUri) is in the list;
@@ -19,7 +19,7 @@ const { execFileSync } = require('node:child_process');
 const ROOT = path.join(__dirname, '..');
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const walk = d => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap(f => f.isDirectory() ? walk(path.join(d, f.name)) : [path.join(d, f.name)]) : [];
-const BUDGET_KB = 185 + 30; // approved plan ~185 KB (SAHIB_QERARLARI_18DEK §7) + the optional spare plate
+const BUDGET_KB = 300; // owner, 18 Dec 2026 (night): 215 → 300 KB (Tessa's listening layers, the salad and the sandwich); was the ~185 KB plan (SAHIB_QERARLARI_18DEK §7) + the spare plate
 
 // 1. The list.
 const entries = {};
@@ -35,7 +35,7 @@ for (const id of ids) {
   assert.ok(e.maxKB > 0 && e.w > 0 && e.h > 0, `${id}: ölçü və KB büdcəsi lazımdır`);
 }
 const total = ids.reduce((s, id) => s + entries[id].maxKB, 0);
-assert.ok(total <= BUDGET_KB, `Şəkil büdcəsi ${total} KB > ${BUDGET_KB} KB (sahibin təsdiqlədiyi plan ~185 KB) — artırmaq üçün sahibin razılığı lazımdır`);
+assert.ok(total <= BUDGET_KB, `Şəkil büdcəsi ${total} KB > ${BUDGET_KB} KB (sahibin təsdiqlədiyi hədd 300 KB) — artırmaq üçün sahibin razılığı lazımdır`);
 
 // 2. Files.
 const dir = path.join(ROOT, 'images-remote', 'shared');

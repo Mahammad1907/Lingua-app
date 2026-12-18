@@ -557,8 +557,11 @@ function layoutTests() {
   {
     const sa = rd('src/components/design/screens/S2Act.tsx');
     for (const [needle, why] of [
-      ['const ready = useHas(own) && (!layers || (hasTalk && hasBlink));', 'poza yalnız üç şəkil də telefondadırsa hazırdır'],
-      ["const all = own ? 7 : 1;", 'poza + ağız + göz qatı çəkilməmiş göstərilmir'],
+      ['const ready = useHas(own) && (!layers || (hasTalk && hasBlink && (!layers.listen || hasListen) && (!layers.listenEyes || hasListenEyes)));', 'poza yalnız bütün qatları (ağız, göz, dinləmə üzü) telefondadırsa hazırdır'],
+      ["remoteOf(layers?.listen?.src), remoteOf(layers?.listenEyes?.src)].filter(Boolean).join(' ');", 'dinləmə qatları da “gəlir” dəstindədir'],
+      ['onLoad={seen(8)}', 'dinləmə üzünün çəkilməsi gözlənilir'], ['onLoad={seen(16)}', 'dinləmə gözlərinin çəkilməsi gözlənilir'],
+      ['on={listen && !closed}', 'göz qırpanda dinləmə gözləri gizlənir'],
+      ["const all = own ? 7 | (own.listen ? 8 : 0) | (own.listenEyes ? 16 : 0) : 1;", 'poza + ağız + göz + dinləmə qatları çəkilməmiş göstərilmir'],
       ['const shown = !remote || (ready && ((drawn & all) === all || late || playing));', 'poza yalnız hamısı çəkiləndə görünür (və ya öz sətri çalanda: görünməz danışan yoxdur)'],
       ['onLoad={seen(1)}', 'pozanın çəkilməsi gözlənilir'], ['onLoad={seen(2)}', 'ağız qatının çəkilməsi gözlənilir'], ['onLoad={seen(4)}', 'göz qatının çəkilməsi gözlənilir'],
       ["if (due || !poseSet.split(' ').some(remoteImageComing)) setStandIn(true);", 'gəlməyən poza üçün portret dərhal (internetsiz gözləmə yoxdur)'],

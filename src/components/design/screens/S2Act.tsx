@@ -306,14 +306,14 @@ function PoseLayerImage({ l, on, w, h, onLoad }: { l: PoseLayer; on: boolean; w:
 function PartnerFigure({ who, pose, ready, box, text, playing, smile, listening }: { who: Partner; pose: ArtSrc | undefined; ready: boolean; box: AskStage['fig']; text: string; playing: boolean; smile: boolean; listening: boolean }) {
   const own = pose ? layersOf(who) : undefined;
   const { mouth, closed, breathe, listen } = useFace(ROLE[who], text, playing, own ? false : smile, box.h, 0, listening);
-  // İlora's and Lamir's table pose (in the app) has the listening face (TABLE_ART); Tessa's downloaded pose has none yet.
+  // İlora's and Lamir's table pose (in the app) has the listening face (TABLE_ART); Tessa's downloaded pose has its own (below).
   const listenPose = pose && !remoteOf(pose) ? (who === 'G' ? TABLE_ART.ilora : who === 'B' ? TABLE_ART.lamir : undefined) : undefined;
   // A downloaded pose is shown only when it is on the phone AND its picture and both layers are drawn: one step, never
   // the body first and the face's layers after it.
   const remote = Boolean(pose && remoteOf(pose));
-  const [drawn, setDrawn] = useState(0); // bits: 1 the pose, 2 the mouth, 4 the eyes
+  const [drawn, setDrawn] = useState(0); // bits: 1 the pose, 2 the mouth, 4 the eyes, 8 the listening face, 16 its eyes
   const [late, setLate] = useState(false);
-  const all = own ? 7 : 1;
+  const all = own ? 7 | (own.listen ? 8 : 0) | (own.listenEyes ? 16 : 0) : 1;
   useEffect(() => {
     if (!remote || !ready) return;
     const t = setTimeout(() => setLate(true), POSE_DRAW_MS);
@@ -328,6 +328,10 @@ function PartnerFigure({ who, pose, ready, box, text, playing, smile, listening 
     {pose && remote ? (ready ? <RemoteImage id={remoteOf(pose)} style={StyleSheet.absoluteFill} contentFit="fill" onLoad={seen(1)} /> : null)
       : <Image source={(pose as number | undefined) ?? TALKING_FACES[who].base} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />}
     <ListenLayers pose={listenPose} on={listen} closed={closed} w={box.w} h={box.h} />
+    {/* Tessa's listening face (downloaded): the same rules as ListenLayers — off at once on her own line or smile (useFace),
+        its eyes give way to the closed eyes while she blinks. */}
+    {own && ready && own.listen ? <PoseLayerImage l={own.listen} on={listen} w={box.w} h={box.h} onLoad={seen(8)} /> : null}
+    {own && ready && own.listenEyes ? <PoseLayerImage l={own.listenEyes} on={listen && !closed} w={box.w} h={box.h} onLoad={seen(16)} /> : null}
     {own ? (ready ? <><PoseLayerImage l={own.talk} on={Boolean(mouth)} w={box.w} h={box.h} onLoad={seen(2)} /><PoseLayerImage l={own.blink} on={closed} w={box.w} h={box.h} onLoad={seen(4)} /></> : null)
       : <FaceLayers face={TALKING_FACES[who]} mouth={mouth} closed={closed} sz={box.w} />}
   </Animated.View>;
@@ -369,9 +373,11 @@ export function S2Stage({ t, playing, recording, rate, onRate, keyboard }: { t: 
   // A downloaded pose and its mouth / eye layers: all three on the phone, or the table waits without her while any of them
   // is still coming (at most POSE_WAIT_MS, never past her first line); then, if they did not all come, the talking portrait
   // stands in — for the rest of the task (no swap to the pose mid-task: one step).
+  // Her listening face (`listen`, `listenEyes`) belongs to the same set: all of it or none of it (no face that changes later).
   const hasTalk = useHas(layers?.talk.src), hasBlink = useHas(layers?.blink.src);
-  const ready = useHas(own) && (!layers || (hasTalk && hasBlink));
-  const poseSet = [remoteOf(own), remoteOf(layers?.talk.src), remoteOf(layers?.blink.src)].filter(Boolean).join(' ');
+  const hasListen = useHas(layers?.listen?.src), hasListenEyes = useHas(layers?.listenEyes?.src);
+  const ready = useHas(own) && (!layers || (hasTalk && hasBlink && (!layers.listen || hasListen) && (!layers.listenEyes || hasListenEyes)));
+  const poseSet = [remoteOf(own), remoteOf(layers?.talk.src), remoteOf(layers?.blink.src), remoteOf(layers?.listen?.src), remoteOf(layers?.listenEyes?.src)].filter(Boolean).join(' ');
   const coming = useRemoteImagesComing(poseSet);
   const [waited, setWaited] = useState(false);
   useEffect(() => { const id = setTimeout(() => setWaited(true), POSE_WAIT_MS); return () => clearTimeout(id); }, []);

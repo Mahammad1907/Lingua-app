@@ -69,6 +69,14 @@ def fingertips(im):
     sys.exit('build-ask-art: no hands found in table_tessa.png')
 
 
+def table_art():
+    """build-table-art.py as a module (its listen_layers: one method for every table pose)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('build_table_art', os.path.join(ROOT, 'scripts/build-table-art.py'))
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    return mod
+
+
 def webp(im, q=Q):
     b = io.BytesIO(); im.save(b, 'WEBP', quality=q, method=6); return b.getvalue()
 
@@ -192,6 +200,20 @@ def build():
             cut = small.crop((x0, y0, x1, y1))
             files[f'{OUT}/table_tessa_{name}.webp'] = (webp(cut, 90), cut.size)
             layers[name] = (r(x0 / pw), r(y0 / ph), r((x1 - x0) / pw), r((y1 - y0) / ph))
+        # Her listening face (owner, 18 Dec 2026: table_tessa_listen.png, the same canvas; budget 300 KB approved): the
+        # same method as the other table poses — build-table-art.py's listen_layers (`listen` the brows + mouth,
+        # `listenEyes` the open listening eyes, only the strongly changed pixels; anything outside the face stops the build),
+        # cut and scaled as the pose.
+        lp = os.path.join(NEW, 'table_tessa_listen.png')
+        if os.path.exists(lp):
+            li = Image.open(lp).convert('RGBA')
+            if li.size != (1024, 1536): sys.exit(f'build-ask-art: table_tessa_listen.png is {li.size}, not (1024, 1536)')
+            for name, layer in zip(('listen', 'listen_eyes'), table_art().listen_layers(t, li)):
+                small = layer.crop((0, 0, 1024, foot)).resize((pw, ph), Image.LANCZOS)
+                x0, y0, x1, y1 = small.getchannel('A').getbbox()
+                cut = small.crop((x0, y0, x1, y1))
+                files[f'{OUT}/table_tessa_{name}.webp'] = (webp(cut, 90), cut.size)
+                layers[name] = (r(x0 / pw), r(y0 / ph), r((x1 - x0) / pw), r((y1 - y0) / ph))
         pose = layers
     cube = Image.open(CUBE).convert('RGBA')
     cube = cube.crop(cube.getchannel('A').getbbox())
@@ -217,11 +239,11 @@ def build():
         '};',
         '/** The sugar cube that falls from the bowl into the tea (width ÷ height). */',
         f"export const ASK_CUBE = {{ src: {{ remote: 'sugar_cube' }} as ArtSrc, ratio: {ratio('sugar_cube')} }};",
-        '/** A layer over a table pose (fractions of the pose): `talk` the open mouth, `blink` the closed eyes. */',
+        '/** A layer over a table pose (fractions of the pose): `talk` the open mouth, `blink` the closed eyes, `listen` the listening brows + mouth, `listenEyes` the listening eyes. */',
         'export interface PoseLayer { src: ArtSrc; x: number; y: number; w: number; h: number }',
         '/** Table poses made for S2 (the scale of tableArt.ts; cut at the fingertips, so `ratio` is the pose’s own width ÷ height): Tessa’s (the owner’s pictures, 18 Dec 2026). */',
-        'export const ASK_POSE: Partial<Record<\'F\', { src: ArtSrc; ratio: number; talk: PoseLayer; blink: PoseLayer }>> = {' + (
-          f" F: {{ src: {{ remote: 'table_tessa' }}, ratio: {pose['ratio'] if pose else 0}, talk: " + f"{{ src: {{ remote: 'table_tessa_talk' }}, x: {pose['talk'][0]}, y: {pose['talk'][1]}, w: {pose['talk'][2]}, h: {pose['talk'][3]} }}" + ", blink: " + f"{{ src: {{ remote: 'table_tessa_blink' }}, x: {pose['blink'][0]}, y: {pose['blink'][1]}, w: {pose['blink'][2]}, h: {pose['blink'][3]} }}" + " } " if pose else '') + '};',
+        'export const ASK_POSE: Partial<Record<\'F\', { src: ArtSrc; ratio: number; talk: PoseLayer; blink: PoseLayer; listen?: PoseLayer; listenEyes?: PoseLayer }>> = {' + (
+          f" F: {{ src: {{ remote: 'table_tessa' }}, ratio: {pose['ratio'] if pose else 0}, talk: " + f"{{ src: {{ remote: 'table_tessa_talk' }}, x: {pose['talk'][0]}, y: {pose['talk'][1]}, w: {pose['talk'][2]}, h: {pose['talk'][3]} }}" + ", blink: " + f"{{ src: {{ remote: 'table_tessa_blink' }}, x: {pose['blink'][0]}, y: {pose['blink'][1]}, w: {pose['blink'][2]}, h: {pose['blink'][3]} }}" + ''.join(f", {key}: {{ src: {{ remote: 'table_tessa_{name}' }}, x: {pose[name][0]}, y: {pose[name][1]}, w: {pose[name][2]}, h: {pose[name][3]} }}" for key, name in (('listen', 'listen'), ('listenEyes', 'listen_eyes')) if name in pose) + " } " if pose else '') + '};',
         '',
     ]
     return files, '\n'.join(lines)
