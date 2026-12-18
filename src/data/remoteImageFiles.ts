@@ -1,0 +1,33 @@
+// Pictures kept OUTSIDE the app (AGENTS rule 16; owner plan ~185 KB, 18 Dec 2026): Bölmə 5–6 lessons. A unit's `ready`
+// pictures are downloaded when a lesson of the unit opens (src/utils/remoteImages.ts) and cached; nothing is require()d,
+// so the app does not grow. The file is images-remote/shared/<file>.webp (one library for every course language).
+//
+// One line per picture (scripts/check-remote-images.cjs reads this by line — keep the shape):
+//   id: { units: [..], w, h, maxKB, ready } — `ready: true` only when the file exists in images-remote/shared AND its commit is
+//   in REMOTE_IMAGES_BASE. `maxKB` is the size budget the check enforces. `ready: false` = expected, not downloaded, never
+//   shown: the screen then uses its picture-less layout (no placeholder art, user rule “müvəqqəti vizual yoxdur”).
+// Sources already cut from the approved sheets (not yet approved for shipping): docs/ekran-v2/vizual/cut/*.webp.
+// S2 (owner 18 Dec 2026, approved): coffee_black, coffee_milk, milk_jug, sugar_bowl and later table_tessa are made by
+// scripts/build-ask-art.py from props_coffee.webp (the two cups aligned to one box).
+export type RemoteImageInfo = { units: number[]; w: number; h: number; maxKB: number; ready: boolean };
+
+export const REMOTE_IMAGES: Record<string, RemoteImageInfo> = {
+  table_tessa: { units: [6], w: 467, h: 700, maxKB: 45, ready: false },
+  coffee_black: { units: [6], w: 300, h: 260, maxKB: 20, ready: true },
+  coffee_milk: { units: [6], w: 300, h: 260, maxKB: 20, ready: true },
+  milk_jug: { units: [6], w: 300, h: 283, maxKB: 20, ready: true },
+  sugar_bowl: { units: [6], w: 300, h: 302, maxKB: 20, ready: true },
+  plate_cheese: { units: [6], w: 320, h: 300, maxKB: 20, ready: false },
+  plate_empty: { units: [6], w: 320, h: 300, maxKB: 14, ready: false },
+  bg_cafe_table: { units: [6], w: 720, h: 1080, maxKB: 50, ready: false },
+};
+
+/** The ready pictures of each unit (what opening a lesson of the unit downloads). */
+export const REMOTE_IMAGE_UNITS: Record<number, string[]> = (() => {
+  const out: Record<number, string[]> = {};
+  for (const [id, info] of Object.entries(REMOTE_IMAGES)) {
+    if (!info.ready) continue;
+    for (const u of info.units) (out[u] ??= []).push(id);
+  }
+  return out;
+})();

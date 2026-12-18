@@ -1,4 +1,5 @@
 import { normalizeApostrophes, isSafeEnglishTypo } from './spelling';
+import { lowerFor } from './letterCase';
 // ═══════════════════════════════════════
 // TYPO-TOLERANT CAVAB YOXLAMASI
 // Data-driven: söz bazası ilə işləyir
@@ -17,9 +18,8 @@ import {
 // - Çoxlu boşluqlar təkə çevrilir
 // - Boşluqlar TAM SİLİNMİR (a man ≠ aman)
 // ═══════════════════════════════════════
-function cleanAnswer(text: string): string {
-  return normalizeApostrophes(text)
-    .toLowerCase()
+function cleanAnswer(text: string, language: AnswerLanguage): string {
+  return lowerFor(normalizeApostrophes(text), language)
     .trim()
     .replace(/\([^)]*\)/g, '')
     .replace(/[.!?,;:'"]/g, '')
@@ -69,8 +69,8 @@ export function isWordMatch(
   correct: string,
   language: AnswerLanguage
 ): boolean {
-  const userLower = user.toLowerCase().trim();
-  const correctLower = correct.toLowerCase().trim();
+  const userLower = lowerFor(user, language).trim();
+  const correctLower = lowerFor(correct, language).trim();
 
   if (userLower === correctLower) return true;
   if (language === 'en') return isSafeEnglishTypo(userLower, correctLower);
@@ -95,13 +95,15 @@ export function isAnswerCorrect(
   language: AnswerLanguage,
   acceptedAnswers?: string[]
 ): boolean {
-  const user = cleanAnswer(userAnswer);
-  if (!user) return false;
-  return [correctAnswer, ...(acceptedAnswers || [])].some(target => {
-    const correct = cleanAnswer(target);
+  // Azerbaijani: the learner's own capital “I” may be a dotless I (→ ı) or an English-keyboard İ (→ i); both are tried.
+  const users = [...new Set([userAnswer, ...(language === 'az' && userAnswer.includes('I') ? [userAnswer.replace(/I/g, 'İ')] : [])]
+    .map(u => cleanAnswer(u, language)))];
+  if (!users[0]) return false;
+  return users.some(user => [correctAnswer, ...(acceptedAnswers || [])].some(target => {
+    const correct = cleanAnswer(target, language);
     if (user === correct) return true;
     if (language === 'az' && new Set(['sağ ol', 'sağol']).has(user) && new Set(['sağ ol', 'sağol']).has(correct)) return true;
     const actual = user.split(' '), expected = correct.split(' ');
     return actual.length === expected.length && expected.every((word, i) => isWordMatch(actual[i], word, language));
-  });
+  }));
 }

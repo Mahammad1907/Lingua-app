@@ -257,7 +257,7 @@ export const TASK_WORDS: Record<string, readonly string[]> = {
   "a1_en_b2_d2_2:b2_d2_p2@review": ["yes, that's right"],
   "a1_en_b2_d2_2:b2_d2_p3": ["five","one","three","two","zero"],
   "a1_en_b2_d2_2:b2_d2_p3@review": ["five","four","oh","two"],
-  "a1_en_b2_d2_2:u2d2_c10": ["is that right","thanks","what's your phone number","you're welcome"],
+  "a1_en_b2_d2_2:u2d2_c10": ["is that right","what's your phone number","you're welcome"],
   "a1_en_b2_d2_2:u2d2_c10@review": ["five","oh","please","say that again, please","yes, that's right"],
   "a1_en_b2_d2_2:u2d2_c12": ["yes, that's right"],
   "a1_en_b2_d2_2:u2d2_c12@review": ["yes, that's right"],

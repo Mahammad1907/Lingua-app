@@ -6,7 +6,7 @@
 // lessons and episodes. The clips are only for generation: the app does not play them (they are not required in code).
 // All seven roles have a clip (4 Dec 2026).
 
-export type VoiceRole = 'mascot' | 'girl' | 'boy' | 'friend' | 'narrator' | 'strangerF' | 'strangerM';
+export type VoiceRole = 'mascot' | 'girl' | 'boy' | 'friend' | 'narrator' | 'strangerF' | 'strangerM' | 'strangerM2';
 
 export interface VoiceConfig {
   /** Reference clip, path from the project root. Empty = not chosen yet. */
@@ -89,5 +89,16 @@ export const VOICES: Record<VoiceRole, VoiceConfig> = {
     description: 'An adult man, about 40 years old. Polite and natural. Clear American English.' + VOICE_STYLE,
     wish: 'birdəfəlik kişi',
     cloudVoice: 'Alnilam',
+  },
+  // A third one-time person (owner, 18 Dec 2026, Bölmə 2 finding 2-9): “Kim nə dedi?” / “Cavab cütü” cards where three
+  // different strangers speak — with only strangerF and strangerM the third sounded like the first. Only for such a
+  // third person, written in the data (`voice: 'strangerM2'`); never picked by the man/woman word rule. Chirp 3 HD only
+  // (no Qwen clip): a deeper man's voice that no other role uses — to be checked by ear after recording.
+  strangerM2: {
+    clip: '',
+    clipText: '',
+    description: 'An adult man, about 50 years old, deeper and calmer than strangerM. Polite and natural. Clear American English.' + VOICE_STYLE,
+    wish: 'birdəfəlik üçüncü adam (kişi, daha dərin səs)',
+    cloudVoice: 'Charon',
   },
 };

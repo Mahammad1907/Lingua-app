@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
-import { Animated, Modal, Pressable, ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Animated, Modal, PixelRatio, Pressable, ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Text, TextInput } from '../AppText';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -67,8 +67,9 @@ export function Header({ progress, onBack, onMenu, streak = 0, snug }: { title?:
   </View>;
 }
 
-/** The lesson's own label (“Dərs 1”, “Bölmə imtahanı” …), given once by the lesson screen to every card. */
-export const LessonCaption = createContext('');
+/** The lesson's own label, given once by the lesson screen to every card: one text (“Dərs 1”, “Bölmə imtahanı” …) or its
+ *  segments, most important first (“Dərs 3”, “1-ci hissə”) — KindChip drops the later segments when the row is narrow. */
+export const LessonCaption = createContext<string | readonly string[]>('');
 /** Compact mode of the lesson screen (30 Nov 2026): true only when the card does not fit. Shared parts read it and
  *  get tighter (padding, heights, small icons) — text sizes stay. One switch for every screen type. */
 export const DenseFit = createContext(false);
@@ -85,13 +86,59 @@ export const TalkFit = createContext(0);
  *  as on StonesReview and the board label: 0.8) before a line may break inside the word; otherwise labels wrap to 2 lines. */
 const LONG_WORD_SCALE = 0.8;
 const upAz = (v: string) => v.replace(/i/g, 'İ').toUpperCase();
-/** THE screen-type label, the same on every lesson screen (rule G7, 24 Nov 2026): icon + “DƏRS 1 · NÖV”. */
-export function KindChip({ kind, icon, tight, inRow }: { kind: string; icon: IconName; /** A row too narrow for it: no letter spacing. */ tight?: boolean;
-  /** Beside Kömək: may shrink (its label ends in “…”) rather than push Kömək off screen — the last resort. */ inRow?: boolean }) {
+/** KindChip's fixed parts beside its label (s.kind padding 12 + 12, icon 16, gap 6) and the room it keeps spare once it is
+ *  short of space (GitHub's fonts render 1–5 pt wider than a local browser). */
+const CHIP_SIDE = 12 + 16 + 6 + 12, CHIP_SPARE = 6;
+/** Natural label widths, kept across cards (the same few labels come back on every card: no hidden first frame). */
+const chipWidths = new Map<string, number>();
+/** THE screen-type label, the same on every lesson screen (rule G7, 24 Nov 2026): icon + “DƏRS 1 · NÖV”.
+ *  Adaptive (owner, 18 Dec 2026): “DƏRS 3 · 1-Cİ HİSSƏ · DANIŞIQ” when it fits, else “DƏRS 3 · DANIŞIQ” (the header
+ *  above still names the part). Measured, not guessed: an in-flow, zero-height copy of the full chip asks for its width,
+ *  so the chip's slot is the full width when there is room and the real room when there is not; hidden texts give each
+ *  variant's own width. If even the short one does not fit: no letter spacing, then smaller (at most to 0.8), then two
+ *  lines — never “…”. The screen reader always hears the full label. */
+export function KindChip({ kind, icon, tight, inRow, short }: { kind: string; icon: IconName; /** A row too narrow for it: no letter spacing. */ tight?: boolean;
+  /** In a row beside other parts (Kömək, 1/2): the chip gives way to them. */ inRow?: boolean;
+  /** Always the short form (an invisible copy that measures the least room the chip needs). */ short?: boolean }) {
   const caption = useContext(LessonCaption);
-  return <View style={[s.kind, inRow && s.kindInRow]} accessibilityLabel={caption ? `${caption}, ${kind}` : kind}>
-    <Icon name={icon} size={16} color={d.purple} />
-    <Text style={[s.kindText, tight && { letterSpacing: 0 }]} numberOfLines={1}>{caption ? `${upAz(caption)} · ` : ''}{upAz(kind)}</Text>
+  const parts = (typeof caption === 'string' ? [caption] : [...caption]).filter(Boolean);
+  const full = [...parts, kind].map(upAz).join(' · '), brief = [...parts.slice(0, 1), kind].map(upAz).join(' · ');
+  // The ways to show it, best first: [label, letter spacing].
+  const steps: [string, number][] = [];
+  const add = (t: string, sp: number) => { if (!steps.some(([a, b]) => a === t && b === sp)) steps.push([t, sp]); };
+  if (!short) add(full, tight ? 0 : .6);
+  if (!tight) add(brief, .6);
+  add(brief, 0);
+  const keyOf = (t: string, sp: number) => `${PixelRatio.getFontScale()}|${sp}|${t}`;
+  const [slot, setSlot] = useState(0);
+  const [, setMeasured] = useState(0);
+  const widths = steps.map(([t, sp]) => chipWidths.get(keyOf(t, sp)));
+  const ready = slot > 0 && widths.every(w => w !== undefined);
+  let pick = steps.length - 1, scale = 1, lines = 1;
+  if (ready) {
+    const room = slot - CHIP_SIDE;
+    // Not short of space (the slot is the full chip's own width): the first way, as it always was.
+    if (room >= widths[0]! - .5) pick = 0;
+    else {
+      const i = widths.findIndex(w => w! <= room - CHIP_SPARE);
+      if (i >= 0) pick = i;
+      else { scale = Math.max(LONG_WORD_SCALE, (room - CHIP_SPARE) / widths[pick]!); if (widths[pick]! * scale > room - CHIP_SPARE) lines = 2; }
+    }
+  }
+  const [text, spacing] = steps[pick];
+  return <View style={[s.kindSlot, inRow && s.kindInRow]} onLayout={e => { const w = e.nativeEvent.layout.width; setSlot(v => (Math.abs(v - w) < .5 ? v : w)); }}>
+    {/* The full chip's width, asked for but not drawn: the slot is never narrower than this unless the row is. */}
+    <View pointerEvents="none" aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={s.kindGhost}>
+      <Text style={[s.kindText, { letterSpacing: steps[0][1] }]}>{steps[0][0]}</Text></View>
+    {/* Each way's natural width, in a wide box that is clipped to nothing. */}
+    <View pointerEvents="none" aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={s.kindMeasureBox}>
+      <View style={s.kindMeasure}>{steps.filter(([t, sp]) => !chipWidths.has(keyOf(t, sp))).map(([t, sp]) =>
+        <Text key={keyOf(t, sp)} style={[s.kindText, { letterSpacing: sp, alignSelf: 'flex-start' }]}
+          onLayout={e => { chipWidths.set(keyOf(t, sp), e.nativeEvent.layout.width); setMeasured(n => n + 1); }}>{t}</Text>)}</View></View>
+    <View style={[s.kind, !ready && { opacity: 0 }]} accessible accessibilityRole="text" accessibilityLabel={parts.length ? `${parts.join(' · ')}, ${kind}` : kind}>
+      <Icon name={icon} size={16} color={d.purple} />
+      <Text style={[s.kindText, { letterSpacing: spacing }, scale < 1 && { fontSize: 14 * scale }]} numberOfLines={lines}>{text}</Text>
+    </View>
   </View>;
 }
 export function Chip({ label }: { label: string }) {
@@ -371,7 +418,11 @@ export const ds = StyleSheet.create({
 
 const s = StyleSheet.create({
   kind: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: d.purpleSoft, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 5 },
-  kindInRow: { flexShrink: 1, minWidth: 0 },
+  kindSlot: { alignSelf: 'flex-start', maxWidth: '100%', flexShrink: 1, minWidth: 0 },
+  kindInRow: { alignSelf: 'auto' },
+  kindGhost: { height: 0, overflow: 'hidden', opacity: 0, paddingLeft: 12 + 16 + 6, paddingRight: 12 },
+  kindMeasureBox: { position: 'absolute', left: 0, top: 0, width: 0, height: 0, overflow: 'hidden', opacity: 0 },
+  kindMeasure: { width: 2000, alignItems: 'flex-start' },
   kindText: { flexShrink: 1, color: d.purple, fontSize: 14, letterSpacing: .6, ...font.extrabold },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 18, paddingTop: 6, paddingBottom: 10 },
   headerSnug: { paddingTop: 2, paddingBottom: 4 },

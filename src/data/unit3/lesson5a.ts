@@ -13,6 +13,10 @@ const sheFrom = (country: string) => said(String.raw`^she(?:'s|’s|\s+is)\s+fro
 const wrongPerson = (said: 'he' | 'she', country: string): Variant => said === 'she'
   ? { match: { pattern: String.raw`^she\b` }, short: 'Kişi haqqında danışırsan — he.', explain: ex(`He's from ${country}.`, 'Azərbaycancada ikisi də “o”dur, ingiliscə kişi üçün he deyilir.', `He's from ${country}. — kişi; She is from ${country}. — qadın.`, "He's from Turkey.") }
   : { match: { pattern: String.raw`^he\b` }, short: 'Qadın haqqında danışırsan — she.', explain: ex(`She's from ${country}.`, 'Azərbaycancada ikisi də “o”dur, ingiliscə qadın üçün she deyilir.', `She's from ${country}. — qadın; He's from ${country}. — kişi.`, "She's from Turkey.") };
+const iAm = (country: string): Variant => ({
+  match: { pattern: String.raw`^i(?:'m|’m|\s+am)\b` }, short: 'Kişi özü haqqında I’m deyir; sən onun haqqında danışırsan — he.',
+  explain: ex(`He's from ${country}.`, 'Kişinin dediyini sən başqasına danışırsan: I’m əvəzinə he’s.', `I'm from ${country}. — mən; He's from ${country}. — o (kişi).`, "He's from Turkey."),
+});
 const noIs = (answer: string): Variant => ({
   match: { pattern: String.raw`^s?he\s+from\b` }, short: 'He/she-dən sonra “is” lazımdır.',
   explain: ex(answer, 'Azərbaycancada “-dır” şəkilçidir, ingiliscə ayrıca söz kimi gəlir: is, qısası ’s.', `${answer} — düzdür; ${answer.replace(/'s/, '')} — olmur.`, "He's from Turkey."),
@@ -101,14 +105,14 @@ export const lesson5a: DesignLesson = {
     },
     {
       type: 'voice', id: 'u3d5a_c08', number: 8, speaker: 'G', title: 'Səslə cavab', why: 'Kişi haqqında haradan olduğunu dedin.', hint: 'Kişi haqqında danışırsan; sonra ölkənin adı gəlir.',
-      prompt: 'Video zəngdə {G} ekrandakı kişini göstərir. O kişi Gürcüstandandır.\nDe: o, Gürcüstandandır.', reply: 'Really? Nice!',
+      prompt: 'Video zəngdə {G} ekrandakı kişini göstərir. Kişinin ölkəsi: Gürcüstan.\n{G:dat} onun haradan olduğunu de.', reply: 'Really? Nice!',
       rule: heFrom('Georgia'),
-      variants: [wrongPerson('she', 'Georgia'), noIs("He's from Georgia."), other("He's from + ölkə.", ex("He's from Georgia.", 'Kişi haqqında He’s from, sonra ölkə.', "He's from Georgia. — kişi; She is from Georgia. — qadın.", "He's from Turkey."))],
+      variants: [wrongPerson('she', 'Georgia'), iAm('Georgia'), noIs("He's from Georgia."), other("He's from + ölkə.", ex("He's from Georgia.", 'Kişi haqqında He’s from, sonra ölkə.', "He's from Georgia. — kişi; She is from Georgia. — qadın.", "He's from Turkey."))],
       review: {
         title: 'Səslə cavab', why: 'Kişi haqqında haradan olduğunu dedin.', hint: 'Yanındakı adam kişidir; sonra ölkənin adı gəlir.',
-        prompt: 'Qatarda {G} yanındakı yaşlı kişini göstərir. Kişi Rusiyadandır.\nDe: o, Rusiyadandır.', reply: 'Really? Thanks!',
+        prompt: 'Qatarda {G} yanındakı yaşlı kişini göstərir. Kişinin ölkəsi: Rusiya.\n{G:dat} onun haradan olduğunu de.', reply: 'Really? Thanks!',
         rule: heFrom('Russia'),
-        variants: [wrongPerson('she', 'Russia'), noIs("He's from Russia."), other("He's from + ölkə.", ex("He's from Russia.", 'Kişi haqqında He’s from, sonra ölkə.', "He's from Russia. — kişi; She's from Russia. — qadın.", "He's from Turkey."))],
+        variants: [wrongPerson('she', 'Russia'), iAm('Russia'), noIs("He's from Russia."), other("He's from + ölkə.", ex("He's from Russia.", 'Kişi haqqında He’s from, sonra ölkə.', "He's from Russia. — kişi; She's from Russia. — qadın.", "He's from Turkey."))],
       },
     },
     {

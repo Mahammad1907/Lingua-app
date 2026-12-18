@@ -14,6 +14,7 @@ import * as Speech from 'expo-speech';
 import { setAudioModeAsync } from 'expo-audio';
 import { audioFor, playAudioFile, stopAudioFile } from '../../utils/lessonAudio';
 import { prefetchUnitAudio } from '../../utils/remoteAudio';
+import { prefetchUnitImages } from '../../utils/remoteImages';
 import { genderContext, partnerOf, roleForText, roleOfWho } from '../../utils/voiceRole';
 import type { VoiceRole } from '../../config/voices';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -359,7 +360,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   }, []);
   // Bölmə 5+ recordings are not inside the app (AGENTS rule 16): opening a lesson downloads its unit's files in the
   // background; until a file is on the phone its line is read by expo-speech.
-  useEffect(() => { void prefetchUnitAudio(lesson.unit); }, [lesson.unit]);
+  useEffect(() => { void prefetchUnitAudio(lesson.unit); void prefetchUnitImages(lesson.unit); }, [lesson.unit]);
 
   const sequence = useRef(0); const locked = useRef(false); const tokens = useRef(0);
   /** A chat message sent with ↑: checked 650 ms later (the partner “types”). One send at a time; the timer dies with the card. */
@@ -1473,7 +1474,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
                 onPress={() => { if (s2.st.helped) setSampleShown(true); else setHintUsed(true); s2.help(); }} /> : null}</View>
           : helpButton && (helpUnderAudio || helpBelow) ? <View style={s.chipRow} onLayout={e => setChipFit(f => ({ ...f, row: e.nativeEvent.layout.width }))}>
             <View pointerEvents="none" aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={s.chipMeasure}
-              onLayout={e => { const width = e.nativeEvent.layout.width, of = task.id; setChipFit(f => ({ ...f, chip: width, chipOf: of })); }}><KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} /></View>
+              onLayout={e => { const width = e.nativeEvent.layout.width, of = task.id; setChipFit(f => ({ ...f, chip: width, chipOf: of })); }}><KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} short /></View>
             <KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} tight={helpTight} inRow />
             <View onLayout={e => { const width = e.nativeEvent.layout.width; if (!helpTight) setChipFit(f => (f.help === width ? f : { ...f, help: width })); }}>
               <Capsule tone="soft" small align="center" icon="bulb" label="Kömək" iconOnly={helpTight} onPress={() => setHelpOpen(true)} /></View></View>
@@ -1961,7 +1962,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       overScrollMode="never" scrollEnabled={canScroll} showsVerticalScrollIndicator={canScroll}
       onLayout={e => setViewport({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
       onContentSizeChange={(_w, h) => setContentHeight(h)}>
-      <ArtFit.Provider value={keyboardOpen ? 1 : art}><ArtReport.Provider value={reportArt}><LessonCaption.Provider value={lessonLabel(lesson)}><SnugFit.Provider value={snug}><DenseFit.Provider value={dense}><TalkFit.Provider value={talk}>
+      <ArtFit.Provider value={keyboardOpen ? 1 : art}><ArtReport.Provider value={reportArt}><LessonCaption.Provider value={lessonCaption(lesson)}><SnugFit.Provider value={snug}><DenseFit.Provider value={dense}><TalkFit.Provider value={talk}>
       {/* Each new card fades in once it has its final size (no visible shrinking steps). */}
       {/* Natural height: only the stones screen stretches to the screen. Invisible until fitted (or ~120 ms). */}
       <Animated.View key={cardKey} style={[fullCard && { flexGrow: 1 }, settled ? fadeStyle : { opacity: 0 }]}
@@ -2109,11 +2110,15 @@ function kindOf(task: { type: string; chat?: unknown; scene?: unknown; mode?: st
 }
 
 function lessonLabel(lesson: Lesson) {
-  if (lesson.reviewOf) return 'Gündəlik təkrar';
-  if (lesson.skillCheck) return 'Bacarıq yoxlaması';
-  if (lesson.exam) return 'Bölmə imtahanı';
+  return lessonCaption(lesson).join(' · ');
+}
+/** The label's segments, most important first: KindChip drops “1-ci hissə” when its row is narrow (owner, 18 Dec 2026). */
+function lessonCaption(lesson: Lesson): string[] {
+  if (lesson.reviewOf) return ['Gündəlik təkrar'];
+  if (lesson.skillCheck) return ['Bacarıq yoxlaması'];
+  if (lesson.exam) return ['Bölmə imtahanı'];
   const n = lesson.number ?? lesson.order;
-  return lesson.part ? `Dərs ${n} · ${ordinal(lesson.part)} hissə` : `Dərs ${n}`;
+  return lesson.part ? [`Dərs ${n}`, `${ordinal(lesson.part)} hissə`] : [`Dərs ${n}`];
 }
 
 /** Exam score: only verified first answers count (Expo Go cannot check speech — those stay “Yoxlanmadı”).

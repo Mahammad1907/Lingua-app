@@ -81,13 +81,13 @@ export const lesson1a: DesignLesson = {
     {
       type: 'match', id: 'u2d1a_c08', number: 8, title: 'Kim nə dedi?', why: 'Hər rəqəmi tanıdın.', hint: 'Hər cümlədə rəqəmi tap, qalan sözlər eynidir.',
       prompt: 'Liftdə hər kəs öz mərtəbəsini deyir.\nHər cümləyə mənasını qoş.',
-      rows: [{ en: 'Three, please.', az: 'Üç, zəhmət olmasa.', from: 'other', voice: 'strangerF' }, { en: 'Excuse me, five, please.', az: 'Bağışlayın, beş, zəhmət olmasa.', from: 'other', voice: 'strangerM' }, { en: 'Zero, please.', az: 'Sıfır, zəhmət olmasa.', from: 'other' }],
+      rows: [{ en: 'Three, please.', az: 'Üç, zəhmət olmasa.', from: 'other', voice: 'strangerF' }, { en: 'Excuse me, five, please.', az: 'Bağışlayın, beş, zəhmət olmasa.', from: 'other', voice: 'strangerM' }, { en: 'Zero, please.', az: 'Sıfır, zəhmət olmasa.', from: 'other', voice: 'strangerM2' }],
       extra: ['Dörd, zəhmət olmasa.'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex('Three, please. — Üç, zəhmət olmasa.; Excuse me, five, please. — Bağışlayın, beş, zəhmət olmasa.; Zero, please. — Sıfır, zəhmət olmasa.', 'Cümlələr oxşardır, yalnız rəqəm dəyişir.', 'Three, please. — üç; Five, please. — beş.', 'Excuse me, four, please.'))],
       review: {
         title: 'Kim nə dedi?', why: 'Hər rəqəmi tanıdın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.',
         prompt: 'Kafedə və liftdə.\nHər cümləyə mənasını qoş.',
-        rows: [{ en: 'Four, please.', az: 'Dörd, zəhmət olmasa.', from: 'other', voice: 'strangerM' }, { en: 'One tea, please.', az: 'Bir çay, zəhmət olmasa.', from: 'other', voice: 'strangerF' }, { en: 'Two, please. Thank you!', az: 'İki, zəhmət olmasa. Təşəkkür edirəm!', from: 'other' }],
+        rows: [{ en: 'Four, please.', az: 'Dörd, zəhmət olmasa.', from: 'other', voice: 'strangerM' }, { en: 'One tea, please.', az: 'Bir çay, zəhmət olmasa.', from: 'other', voice: 'strangerF' }, { en: 'Two, please. Thank you!', az: 'İki, zəhmət olmasa. Təşəkkür edirəm!', from: 'other', voice: 'strangerM2' }],
         extra: ['Beş, zəhmət olmasa.'],
         variants: [other('Bir cümlənin mənası yerində deyil.', ex('Four, please. — Dörd, zəhmət olmasa.; One tea, please. — Bir çay, zəhmət olmasa.; Two, please. Thank you! — İki, zəhmət olmasa. Təşəkkür edirəm!', 'Hər cümlədə başqa rəqəm var.', 'Four, please. — dörd; Two, please. — iki.', 'One tea, please.'))],
       },

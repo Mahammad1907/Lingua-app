@@ -8,7 +8,9 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const ts = require('typescript');
 require.extensions['.ts'] = (m, f) => m._compile(ts.transpileModule(fs.readFileSync(f, 'utf8'), { compilerOptions: { module: 1, target: 9, esModuleInterop: true, resolveJsonModule: true } }).outputText, f);
-const { designLessons } = require('../src/data/designLessons.ts');
+const { designLessons, rawDesignLessons } = require('../src/data/designLessons.ts');
+const { withScreens } = require('../src/data/screens/index.ts');
+const { SCREENS_ON, SCREENS_WAITING } = require('../src/config/screensPilot.ts');
 const { resolveLesson } = require('../src/utils/designLesson.ts');
 const { VOICES } = require('../src/config/voices.ts');
 const { glossOf } = require('../src/data/unit1/glossary.ts');
@@ -177,13 +179,26 @@ for (const raw of designLessons) {
   }
   for (const v of lesson.vocabulary || []) { add('narrator', v.word, `${lesson.id}/vocabulary`); add('narrator', v.example, `${lesson.id}/vocabulary`); }
 }
+// V2 screens that wait for their pictures (SCREENS_WAITING, unit switched on): their lines are listed ahead, so they are
+// recorded and the screen has its voices the day it opens (owner 18 Dec 2026, SAHIB_QERARLARI §3: the S2 narrator lines).
+// Nothing plays them before; a unit's download list takes a file only once it exists in audio-remote.
+for (const raw of rawDesignLessons) {
+  if (!SCREENS_ON[raw.unit ?? 1]) continue;
+  const lesson = resolveLesson(withScreens(raw, SCREENS_ON, new Set()));
+  for (const c of [...(lesson.cards || []), ...(lesson.pool || [])]) if (SCREENS_WAITING.has(c.id) && c.screen) {
+    const src = `${lesson.id}/${c.id}`, quiet = Boolean(lesson.exam || lesson.skillCheck);
+    task(c, src, quiet, lesson.order);
+    if (c.review) task({ ...c, ...c.review }, `${src}/review`, quiet, lesson.order);
+  }
+}
 
 const list = [...entries.values()].sort((a, b) => a.role.localeCompare(b.role) || a.text.localeCompare(b.text));
 const voices = Object.fromEntries(Object.entries(VOICES).map(([role, v]) => [role, { clip: v.clip, clipText: v.clipText }]));
 const manifest = { note: 'Made by scripts/build-audio-manifest.cjs — do not edit by hand.', voices, entries: list };
 const json = JSON.stringify(manifest, null, 1) + '\n';
 
-const missing = Object.entries(VOICES).filter(([, v]) => !v.clip).map(([r]) => r);
+// A role needs a voice: the Qwen clip or (strangerM2, 18 Dec 2026: Chirp 3 HD only) a cloudVoice.
+const missing = Object.entries(VOICES).filter(([, v]) => !v.clip && !v.cloudVoice).map(([r]) => r);
 if (missing.length) { console.error(`Nümunəsi olmayan rol: ${missing.join(', ')}`); process.exit(1); }
 
 const byText = {};

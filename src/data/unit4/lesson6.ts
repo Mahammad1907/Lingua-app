@@ -212,7 +212,7 @@ export const lesson6_2: DesignLesson = {
     },
     {
       type: 'voice', id: 'u4d6_c10', speaker: 'F', number: 10, title: 'Yaşını de', why: "She's + yaş: She's thirty.", hint: 'Bacın haqqında de — “yaşındadır” üçün ayrıca söz lazım deyil.',
-      prompt: '{F} sənin ailə şəklinə baxır və bacını soruşur.\nDe: o, 30 yaşındadır.', audio: 'Is this your sister? How old is she?', reply: 'Oh, nice!',
+      prompt: '{F} sənin ailə şəklinə baxır və bacını soruşur.\nBacının yaşı: 30. Ona cavab ver.', audio: 'Is this your sister? How old is she?', reply: 'Oh, nice!',
       rule: said(ageOf('she', num('thirty', '30')), "She's thirty."),
       variants: [...AGE_OF_MISTAKES("She's thirty."), heShe('she', "She's thirty."),
         { match: { pattern: String.raw`\bthirteen\b|\b13\b` }, short: 'thirteen — 13; 30 thirty-dır.', explain: ex("She's thirty.", 'Vurğu əvvəldədir: THIR-ty — 30.', 'THIR-ty — 30; thir-TEEN — 13.', "She's thirty.") },
@@ -220,7 +220,7 @@ export const lesson6_2: DesignLesson = {
       review: {
         heard: { who: 'other', name: 'Kurs yoldaşın' },
         speaker: undefined, title: 'Yaşını de', why: "He's + yaş: He's sixty-two.", hint: 'Baban haqqında de — “yaşındadır” üçün ayrıca söz lazım deyil.',
-        prompt: 'Kursda yoldaşın sənin babanın şəklinə baxır və soruşur.\nDe: o, 62 yaşındadır.', audio: 'Is this your grandfather? How old is he?', reply: 'Really? Nice!',
+        prompt: 'Kursda yoldaşın sənin babanın şəklinə baxır və soruşur.\nBabanın yaşı: 62. Ona cavab ver.', audio: 'Is this your grandfather? How old is he?', reply: 'Really? Nice!',
         rule: said(ageOf('he', num('sixty-two', '62')), "He's sixty-two."),
         variants: [...AGE_OF_MISTAKES("He's sixty-two."), heShe('he', "He's sixty-two."), ageOther("He's sixty-two.")],
       },
@@ -288,13 +288,13 @@ export const lesson6_2: DesignLesson = {
     },
     {
       type: 'write', id: 'u4d6_c13', number: 14, title: 'Mesaj yaz', why: 'Kim olduğunu və yaşını dedin.', hint: 'İki cümlə yaz: əvvəl bacının kim olduğunu, sonra yaşını.',
-      prompt: '{F} bacın haqqında yazır.\nYaz: o, bacımdır; yaşını da de (uydura bilərsən).', placeholder: 'Cavabını yaz',
+      prompt: '{F} bacın haqqında yazır.\nOnun sualına cavab yaz; bacının yaşını da de (uydura bilərsən).', placeholder: 'Cavabını yaz',
       chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: "Who's she? How old is she?" }] },
       rule: own(whoAge('she', 'sister'), "She's my sister. She's thirty."),
       variants: [...AGE_OF_MISTAKES("She's my sister. She's thirty."), heShe('she', "She's my sister. She's thirty."), other("She's my sister. She's [yaş].", ex("She's my sister. She's thirty.", 'Əvvəl kim olduğunu, sonra yaşını de.', "She's my sister. — kim; She's thirty. — yaş.", "He's my brother. He's thirty."))],
       review: { scenes: [],
         title: 'Mesaj yaz', why: 'Kim olduğunu və yaşını dedin.', hint: 'İki cümlə yaz: əvvəl qardaşının kim olduğunu, sonra yaşını.',
-        prompt: 'Kurs yoldaşın qardaşın haqqında yazır.\nYaz: o, qardaşımdır; yaşını da de (uydura bilərsən).', placeholder: 'Cavabını yaz',
+        prompt: 'Kurs yoldaşın qardaşın haqqında yazır.\nOnun sualına cavab yaz; qardaşının yaşını da de (uydura bilərsən).', placeholder: 'Cavabını yaz',
         chat: { partner: 'Kurs yoldaşı', from: 'other', lines: [{ from: 'other', text: "Who's he? How old is he?" }] },
         rule: own(whoAge('he', 'brother'), "He's my brother. He's twenty."),
         variants: [...AGE_OF_MISTAKES("He's my brother. He's twenty."), heShe('he', "He's my brother. He's twenty."), other("He's my brother. He's [yaş].", ex("He's my brother. He's twenty.", 'Əvvəl kim olduğunu, sonra yaşını de.', "He's my brother. — kim; He's twenty. — yaş.", "She's my sister. She's twenty."))],

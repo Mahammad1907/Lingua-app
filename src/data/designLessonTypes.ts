@@ -74,7 +74,7 @@ export interface Guest { art: 'curly' | 'glasses' | 'bun'; door?: 'in' | 'out'; 
 export type Who = 'M' | 'G' | 'B' | 'F' | 'other';
 /** The voice of a one-time person (`from: 'other'`) named in the data (18 Dec 2026, MENTIQ_AUDITI X-1): İlora and Lamir
  *  never play strangers, and two strangers of one task may differ — so their voice is written, never guessed. */
-export type StrangerVoice = 'strangerF' | 'strangerM';
+export type StrangerVoice = 'strangerF' | 'strangerM' | 'strangerM2';
 export interface ChatLine { from: Who; text: string; voice?: StrangerVoice }
 
 export interface ChoiceTask extends BaseTask {

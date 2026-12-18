@@ -31,7 +31,7 @@ OUT = os.environ.get('AUDIO_OUT') or os.path.join(ROOT, 'assets', 'audio')
 # so they are slowed only a little (user's choice) — the 0.75x button in the app is for slower listening.
 # New İlora / Lamir / Tessa voices (5 Dec 2026): DNSMOS of their lines drops below tempo 0.85 (girl 2.70 → 2.47 at 0.85),
 # so girl/boy 0.9 and friend 0.85 (Tessa speaks fastest).
-TEMPO = {'mascot': 0.94, 'girl': 0.90, 'boy': 0.90, 'friend': 0.85, 'narrator': 0.94, 'strangerF': 0.92, 'strangerM': 0.85}
+TEMPO = {'mascot': 0.94, 'girl': 0.90, 'boy': 0.90, 'friend': 0.85, 'narrator': 0.94, 'strangerF': 0.92, 'strangerM': 0.85, 'strangerM2': 0.85}
 if os.environ.get('AUDIO_TEMPO'):
     TEMPO = {role: float(os.environ['AUDIO_TEMPO']) for role in TEMPO}
 TARGET = -16.0

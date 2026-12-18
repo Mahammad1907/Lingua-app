@@ -14,7 +14,7 @@ for (const lesson of lessons) for (const card of [...(lesson.cards ?? []), ...(l
   // Every line in “Kim nə dedi?” has its own speaker (27 Nov 2026, user: the boy appeared twice in one task).
   // Not for “Söhbəti sırala” (mode 'order', 3 Dec 2026): that is a real two-person talk, the speakers take turns.
   // A one-time person (from 'other') is told apart by the voice the data writes (18 Dec 2026, MENTIQ_AUDITI X-1):
-  // 'other/strangerF' and 'other/strangerM' are two people; 'other' with no voice is one more.
+  // 'other/strangerF', 'other/strangerM' and 'other/strangerM2' (a third stranger, 18 Dec 2026) are different people; 'other' with no voice is one more.
   const froms = (t.rows ?? []).filter(r => r.from).map(r => r.from === 'other' && r.voice ? `other/${r.voice}` : r.from);
   // “Söhbəti sırala” is a real talk (3 Dec 2026, user): turns alternate (nobody speaks twice in a row) and at most three
   // people take part — four different avatars gave the order away.

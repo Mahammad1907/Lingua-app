@@ -6,6 +6,7 @@
 
 import { lessons } from '../data/lessons';
 import { Language as LessonLanguage } from '../data/types';
+import { lowerFor } from './letterCase';
 
 /**
  * Cavabın dili — dərs dili + 'az' (Azərbaycan tərcümələri üçün)
@@ -40,7 +41,7 @@ export function getWordDatabase(): WordDatabase {
 
     // ═══ 1) Xarici sözlər (vocabulary.word) ═══
     for (const v of lesson.vocabulary) {
-      const word = v.word.toLowerCase().trim();
+      const word = lowerFor(v.word, lessonLang).trim();
       if (word) {
         db[lessonLang].add(word);
       }
@@ -48,7 +49,7 @@ export function getWordDatabase(): WordDatabase {
 
     // ═══ 2) Azərbaycan tərcümələri (vocabulary.translation) ═══
     for (const v of lesson.vocabulary) {
-      const translation = v.translation.toLowerCase().trim();
+      const translation = lowerFor(v.translation, 'az').trim();
       if (translation) {
         db.az.add(translation);
       }
@@ -57,7 +58,7 @@ export function getWordDatabase(): WordDatabase {
     // ═══ 3) sentenceDictionary — yalnız tək sözlər ═══
     if (lesson.sentenceDictionary) {
       for (const key of Object.keys(lesson.sentenceDictionary)) {
-        const normalized = key.toLowerCase().trim();
+        const normalized = lowerFor(key, lessonLang).trim();
         // Yalnız tək söz (boşluq yoxdur)
         if (normalized && !normalized.includes(' ')) {
           db[lessonLang].add(normalized);
@@ -78,7 +79,7 @@ export function isWordInDatabase(
   language: AnswerLanguage
 ): boolean {
   const db = getWordDatabase();
-  return db[language].has(word.toLowerCase().trim());
+  return db[language].has(lowerFor(word, language).trim());
 }
 
 /**

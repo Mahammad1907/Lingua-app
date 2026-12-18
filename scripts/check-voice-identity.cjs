@@ -76,7 +76,7 @@ Module._load = realLoad;
 
 // Guard: audioFor gives exactly: own voice (built in, then downloaded) → narrator (built in, then downloaded) → none.
 // Never another character's recording, and the speaker's own downloaded file before the built-in narrator.
-const ROLES = ['narrator', 'girl', 'boy', 'friend', 'strangerF', 'strangerM'];
+const ROLES = ['narrator', 'girl', 'boy', 'friend', 'strangerF', 'strangerM', 'strangerM2'];
 let guarded = 0;
 const guardKeys = [...new Set([...Object.keys(AUDIO_FILES), ...Object.keys(REMOTE_AUDIO_FILES)])];
 for (const state of [true, false]) for (const key of guardKeys) for (const role of ROLES) {
@@ -191,7 +191,7 @@ assert.ok(/<LiveChat\b[\s\S]{0,400}?onSayReact=\{sayAs\}/.test(DL) && /onPress=\
   'LiveChat: “Sorry?” növbənin partnyorunun səsi ilə oxunmalıdır (onSayReact={sayAs}, who, the row’s written stranger voice) — AUDIT_3 §7');
 
 const KNOWN_FILE = path.join(__dirname, 'lib', 'voice-identity-known.json');
-const STRANGER = new Set(['strangerF', 'strangerM']);
+const STRANGER = new Set(['strangerF', 'strangerM', 'strangerM2']);
 const spoken = text => /[A-Za-z]/.test(text || '');
 // A main character named in the task text: the name with any case ending, or a {G|B|F[:case]} name slot.
 const NAMED = [['G', /(?<!\p{L})(İlora|Ilora)/u, /\{G(?::\w+)?\}/], ['B', /(?<!\p{L})Lamir/u, /\{B(?::\w+)?\}/], ['F', /(?<!\p{L})Tessa/u, /\{F(?::\w+)?\}/]];

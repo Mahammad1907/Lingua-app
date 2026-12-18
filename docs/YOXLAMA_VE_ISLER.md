@@ -22,6 +22,22 @@ Son yenilənmə: **17 dekabr 2026 (S3 “Mini dialoq” d4_c12 + yoxlayıcı dü
 ---
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
+
+### 18 Dek 2026 (ikinci söhbət) — telefonda baxılacaq
+- [ ] **Dərs çipi adaptivdir:** yer çatanda “DƏRS 3 · 1-Cİ HİSSƏ · NÖV”, çatmayanda “DƏRS 3 · NÖV”; “…” yoxdur; VoiceOver/TalkBack tam etiketi oxuyur. Brauzerdə 5 ölçüdə 0 problem; native-də ölçü yoxlanmayıb.
+- [ ] **Üçüncü yad adam səsi `strangerM2`** (Chirp3-HD Charon, kişi) — Bölmə 2 “Kim nə dedi?” / “Cavab cütü” 3-cü sətirləri. Qulaqla seçilməyib: dinlə, uyğun deyilsə başqa Chirp səsi.
+- [ ] **Azərbaycan cavabında böyük İ/I:** “İran”, “İki”, ingilis klaviaturası ilə “Iki” qəbul olunur (VocabularyTest en→az).
+- [ ] **S2 (u6d2_c07)** hələ `SCREENS_WAITING`-dədir (öyrənən görmür): Tessanın masa pozası və masa şəkli gözlənilir. Hesabat: `docs/ekran-v2/hesabat-18dek-2/S2_YEKUN.md`.
+
+### Qulaqla yoxlanacaq səslər: -17 LUFS ətrafı (sahib, 18 Dek 2026: qulaqla yoxlanmadan yenidən yazılmır)
+Hədd -16 LUFS-dir. `relevel-audio.py` bunları ≥1 LU qaldıra bilmir (pik həddi). Sahib dinləyib “sakitdir” desə, yalnız o sətir `tts-generate --only <id> --force` ilə yenidən yazılır.
+- [ ] `unit6/strangerF_67d9a2df40` -17.5: “Hello! Coffee or tea?” (u6d8_c04)
+- [ ] `unit6/strangerF_79babc597a` -17.7: “Milk?” (b6_d2_p1 təkrar, u6d4_c08 təkrar)
+- [ ] `unit6/strangerF_b6737f2080` -17.5: “Great!” (u6d5_c02)
+- [ ] `unit6/strangerF_f323c8c940` -17.7: “Coffee?” (b6_d1_p2 təkrar)
+- [ ] `unit6/strangerM_0b0d7fa8ee` -17.3: indi heç bir sətir işlətmir (köhnə fayl)
+- [ ] `assets/audio/strangerM_4292ea153f` -17.1: “Hi!” (u2d5_c07 təkrar)
+- [ ] `unit6/narrator_d9795c4c2c` -17.1: yanlış cavab variantı (diktor)
 - [ ] **18 Dek — Məntiq düzəlişləri (2-ci yoxlama, `docs/ekran-v2/MENTIQ_AUDITI_18DEK.md`):** Bölmə 1–3-də İlora və Lamir artıq yad adam rolunu oynamır — müəllim, yeni tanış, başqa ölkədən olan adam adsız qadın/kişi səsidir (dairəvi boz avatar). Qulaqla yoxla: Bölmə 2 və 3-də söhbətlərdə iki yad adam fərqli səslə (qadın/kişi) danışır; “My name is Ivan / Hans / Samir” kişi səsidir. L1 d4_c05: masada Lamir, Nora, İlora (ofisiant çay almır). Bölmə 6: “Çay, yoxsa qəhvə?” kimi tapşırıqlarda hansını seçsən düzdür. Dərs 3, tapşırıq 10: yeni tanış “I'm Mina” deyir (əvvəl Nora idi). Məntiq yoxlaması 5-ci dövrdə qalıb — davamı: `docs/ekran-v2/mentiq5/DAVAM_ET.md`. 6 yeni səs pik səbəbindən normadan 0.1–0.9 LU sakitdir (siyahı: `docs/ekran-v2/MENTIQ_AUDITI_18DEK.md` “Düzəlişlər”) — qulaqla yoxla.
 - [ ] **18 Dek — Ofisiant:** Bölmə 1 Dərs 4 S3 (d4_c12) kafedədir, danışan önlüklü kişi, səsi kişi səsidir, ağzı səslə tərpənir; Bölmə 6 Dərs 4 “Cheese?” da kişi səsi ilə (ilk dəfə səs yüklənir). Nora: L1 seçimi, W1 başlığı.
 
@@ -606,6 +622,7 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 - [ ] S2 u6d2_c07 ekranı (`S2Act.tsx`) + DesignLesson qoşulması + tökmə/vermə animasiyası (~4–5 saat, şəkil qərarından sonra). Məlumat, mexanika, səs rolları və `S2.hazirla` yoxlaması hazırdır (18 Dek gecə).
 
 ### Müvəqqəti həllər (sahib, 16 Dek 2026: “heç nə təxmini olmasın” — bunlar yekun dizayn deyil)
+- [ ] **🔴 18 Dek 2026 — müvəqqəti vizual qadağandır** (AGENTS 24, BIRTALK §5.7). 6 V2 ekranında kodla çəkilmiş və ya aşağı həllli bütün vizualların siyahısı, hazır HD şəkillər və çatışan şəkillər üçün ChatGPT promptları: `docs/ekran-v2/vizual/MUVEQQETI_VIZUALLAR_18DEK.md`. Hamısı əvəzlənməyincə ekran tamamlanmış sayılmır.
 - **17 Dek 2026 — `adjustsFontSizeToFit` qalan iki yer** (rəqəm ekranı “Nömrəni yığ”, daşlar): bir sətirlik rəqəm/söz telefonda kiçilir; brauzer auditi kəsik göstərmir, telefonda ən kiçik ölçü yoxlanmayıb. Kəsik mətn yoxlaması (`audit.tsx` `cutTexts`) yalnız vebdə işləyir.
 Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burada durur, təhvildə deyilir; həll olunanda siyahıdan çıxır.
 - [ ] **18 Dek 2026 — dərs fayllarındakı köhnə `reading` sahələri** (Yeni söz, lüğət, “Dinlə və təkrarla”): ekranda görünmür, oxunuşu `withPronunciation` bazadan qoyur (`src/data/pronunciation/`). Başqa söhbət dərs fayllarında işlədiyi üçün silinmədi; o iş bitəndə təmizlənəcək.
@@ -778,6 +795,7 @@ B + HD, solğun nüsxə (yalnız lazımi neytral pozalar, həcm əvvəl göstər
 ---
 
 ## 5. Bitənlər (son)
+- **18 Dek 2026 (ikinci söhbət):** 5-ci məntiq yoxlaması bağlandı (Bölmə 2 + yoxlayıcı); Bölmə 2-də səssiz yad adam sətirləri → `strangerM2`; “De: …” tapşırıqlarına qayda 21 (Bölmə 3–4, 8 kart); Azərbaycan İ/I kiçilməsi + `check-letter-case`; adaptiv dərs çipi; DE/RU mətn sığması; U5–U6 şəkil yükləmə və keş (`check-remote-images`); S2: əşyalar `props_coffee.webp`-dən (yüklənən), südlü qəhvə açılır, şəkər çayın rəngini dəyişmir, real dərs axını testi; qayda 24 (müvəqqəti vizual yoxdur); 640 tapşırığın köçürmə planı `docs/ekran-v2/KOCURME_PLANI_640.md` (köçürmə ayrıca təsdiqlə). Hesabatlar `docs/ekran-v2/hesabat-18dek-2/`.
 
 - **16 Dek:** 4 açıq səhv bağlandı: şəkilsiz “Səhnədə tap” mətni və başlığı, b2_d2_p1 tam nömrə (mövcud səslə); B1 imtahan №14 (artıq 2 danışan) və u5d3_c24 ipucu (artıq cavabı demir) əvvəlcədən düzəlmişdi — siyahıdan silindi.
 

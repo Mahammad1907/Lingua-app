@@ -9,17 +9,26 @@
 //  - A right question: a compact green strip on the scene — no result panel splitting it. A wrong one: the wrong panel
 //    (“Yenidən cəhd et” asks again as practice, “Davam et” lets the partner answer). A wrong act: the grey practice panel.
 //  - The cup and the thing to add look the same whatever the answer: nothing on the table gives the answer away.
-//  - Pictures: WAITING (SCREENS_WAITING). Tessa has no table pose yet (her close face stands in, behind the table); the
-//    cup, the milk jug and the sugar bowl are drawn shapes in the colours measured from the approved props sheet
-//    (docs/ekran-v2/vizual/chatgpt/props_coffee.webp; tea: assets/screens/l1/tea_cup.webp) until its crops come in.
+//  - Pictures (owner 18 Dec 2026: no code-drawn things on a lesson screen): the cups, the milk jug and the sugar bowl are
+//    the approved illustrations (src/data/screens/askArt.ts, scripts/build-ask-art.py); the code only places and moves
+//    them, casts their contact shadows and draws the effects — the milk stream, the sugar going in and its ripple. Milk
+//    lightens the coffee (the milk cup's own picture fades in); sugar never changes the tea's colour.
+//    Bölmə 6's pictures are downloaded with the unit (RemoteImage, SAHIB_QERARLARI §7): one not on the phone yet (offline)
+//    is simply not drawn, with its shadow and effects — the task is solved from its words and the partner's answer, and
+//    a missing picture is never the learner's mistake.
+//    WAITING (SCREENS_WAITING): Tessa's table pose is the owner's (askArt ASK_POSE.F); until it comes her talking face
+//    stands in behind the table.
 import { useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSequence, withSpring, withTiming } from 'react-native-reanimated';
-import Svg, { Ellipse, Path, Rect } from 'react-native-svg';
+import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg';
 import { Text } from '../../AppText';
 import { withNames } from '../../../config/characters';
 import type { AskActData, VoiceTask } from '../../../data/designLessonTypes';
+import { ASK_ADD, ASK_CUP, ASK_POSE, type ArtSrc } from '../../../data/screens/askArt';
+import { useRemoteImage } from '../../../utils/remoteImages';
+import { RemoteImage } from '../RemoteImage';
 import { TABLE_ART, TABLE_PLACE, TABLE_RATIO } from '../../../data/screens/tableArt';
 import { TALKING_FACES } from '../../../data/talkingFaces';
 import type { Graded } from '../../../utils/designLesson';
@@ -34,7 +43,7 @@ import { FaceLayers, KEYBOARD_FACE_H, SCENE_FACE_H, useFace } from '../TalkingFa
 import { TableFront, tableShape } from './TableScene';
 import { PRACTICE_NOTE } from './practice';
 import Icon from '../Icons';
-import { d, font, talk as tk } from '../theme';
+import { d, font, scene, talk as tk } from '../theme';
 
 type Partner = 'G' | 'B' | 'F';
 type ActTask = VoiceTask & { act: AskActData; replyBy: Partner };
@@ -47,10 +56,8 @@ const START_DELAY = 400;
 const TABLE_SHARE = 0.27, TABLE_MIN = 30, FIG_TOP = 6;
 /** Zoom on the partner while they speak (§2: light, the table and its things stay in view). */
 const ZOOM = 1.06;
-/** Placeholder drink colours, measured from the approved props sheet (props_coffee.webp, 16-colour quantise: black coffee,
- *  coffee with milk, the cup, its shade, the jug, the outline) and the app's tea cup (assets/screens/l1/tea_cup.webp). */
-const PROP = { coffee: '#231913', latte: '#C08556', cup: '#FCF5EF', cupShade: '#CDB7B0', jug: '#EFE8E5', line: '#B0A9AA',
-  tea: '#D86000', teaDark: '#783000', sugar: '#FFFFFF' } as const;
+/** Pouring: the jug's and the bowl's tilt (degrees, towards the cup); the sugar grains that go in. */
+const TILT = { milk: -38, sugar: -22 } as const, GRAINS = 5;
 
 export const isActTask = (t: unknown): t is ActTask => {
   const v = t as VoiceTask | null;
@@ -231,50 +238,46 @@ export const s2Sheet = (t: S2Controller) => (t.st.phase === 'ask' && t.st.wrongP
 
 // ───────────── the scene ─────────────
 
-/** A cup on its saucer, `w` wide; the drink's top in `fill` (the added one fades in over it). */
-function Cup({ w, drink, mixed, mix }: { w: number; drink: string; mixed: string; mix: { value: number } }) {
-  const h = Math.round(w * 0.72);
-  const top = useAnimatedStyle(() => ({ opacity: mix.value }));
-  const body = `M${w * 0.14} ${h * 0.3} L${w * 0.24} ${h * 0.84} Q${w * 0.5} ${h * 0.94} ${w * 0.76} ${h * 0.84} L${w * 0.86} ${h * 0.3} Z`;
-  const surface = (fill: string) => <Svg width={w} height={h} style={StyleSheet.absoluteFill}><Ellipse cx={w * 0.5} cy={h * 0.3} rx={w * 0.33} ry={h * 0.08} fill={fill} /></Svg>;
-  return <View style={{ width: w, height: h }}>
-    <Svg width={w} height={h} style={StyleSheet.absoluteFill}>
-      <Ellipse cx={w * 0.5} cy={h * 0.9} rx={w * 0.48} ry={h * 0.09} fill={PROP.cupShade} />
-      <Ellipse cx={w * 0.5} cy={h * 0.87} rx={w * 0.44} ry={h * 0.07} fill={PROP.cup} />
-      <Path d={`M${w * 0.84} ${h * 0.42} q${w * 0.17} ${h * 0.02} ${w * 0.1} ${h * 0.2} t${-w * 0.14} ${h * 0.12}`} fill="none" stroke={PROP.cup} strokeWidth={w * 0.05} />
-      <Path d={body} fill={PROP.cup} stroke={PROP.line} strokeWidth={1} />
-      <Ellipse cx={w * 0.5} cy={h * 0.3} rx={w * 0.36} ry={h * 0.1} fill={PROP.cup} stroke={PROP.line} strokeWidth={1} />
-    </Svg>
-    {surface(drink)}
-    <Animated.View style={[StyleSheet.absoluteFill, top]}>{surface(mixed)}</Animated.View>
-  </View>;
+/** A picture of askArt: inside the app (a number) or downloaded with the unit (a remote id; nothing until it is here). */
+const remoteOf = (src: ArtSrc | undefined) => (src && typeof src === 'object' && 'remote' in src ? src.remote : '');
+function Art({ src }: { src: ArtSrc }) {
+  const id = remoteOf(src);
+  return id ? <RemoteImage id={id} style={StyleSheet.absoluteFill} contentFit="contain" />
+    : <Image source={src as number} style={StyleSheet.absoluteFill} contentFit="contain" accessible={false} />;
+}
+/** The picture can be drawn now (a remote one only once it is on the phone). */
+const useHas = (src: ArtSrc | undefined) => { const id = remoteOf(src); const uri = useRemoteImage(id); return src !== undefined && (!id || Boolean(uri)); };
+
+/** The soft contact shadow under a thing standing on the table (the same as L1's: scene.contact, −15 % at the sides). */
+function Contact({ w }: { w: number }) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '');
+  return <View style={[s.contact, { bottom: -w * 0.115, height: w * 0.27 }]}><Svg width="100%" height="100%"><Defs><RadialGradient id={`c${id}`} cx="50%" cy="50%" rx="50%" ry="50%">
+    <Stop offset="0" stopColor={scene.contact} stopOpacity={0.45} /><Stop offset="1" stopColor={scene.contact} stopOpacity={0} /></RadialGradient></Defs>
+    <Ellipse cx="50%" cy="50%" rx="50%" ry="50%" fill={`url(#c${id})`} /></Svg></View>;
 }
 
-/** The thing to add: a milk jug or a sugar bowl, `w` wide. */
-function Adder({ w, add }: { w: number; add: AskActData['tray']['add'] }) {
-  const h = Math.round(w * 1.0);
-  if (add === 'sugar') return <Svg width={w} height={h}>
-    <Ellipse cx={w * 0.5} cy={h * 0.88} rx={w * 0.46} ry={h * 0.08} fill={PROP.cupShade} />
-    <Path d={`M${w * 0.08} ${h * 0.45} Q${w * 0.12} ${h * 0.88} ${w * 0.5} ${h * 0.88} Q${w * 0.88} ${h * 0.88} ${w * 0.92} ${h * 0.45} Z`} fill={PROP.jug} stroke={PROP.line} strokeWidth={1} />
-    <Ellipse cx={w * 0.5} cy={h * 0.45} rx={w * 0.42} ry={h * 0.08} fill={PROP.sugar} stroke={PROP.line} strokeWidth={1} />
-    {[0.36, 0.5, 0.62].map((x, i) => <Rect key={i} x={w * x - w * 0.05} y={h * (0.36 + (i % 2) * 0.03)} width={w * 0.1} height={w * 0.1} fill={PROP.sugar} stroke={PROP.line} strokeWidth={0.8} />)}
-  </Svg>;
-  return <Svg width={w} height={h}>
-    <Ellipse cx={w * 0.5} cy={h * 0.92} rx={w * 0.4} ry={h * 0.06} fill={PROP.cupShade} />
-    <Path d={`M${w * 0.2} ${h * 0.18} L${w * 0.06} ${h * 0.1} L${w * 0.24} ${h * 0.28} Q${w * 0.14} ${h * 0.88} ${w * 0.5} ${h * 0.9} Q${w * 0.8} ${h * 0.88} ${w * 0.74} ${h * 0.2} Z`} fill={PROP.jug} stroke={PROP.line} strokeWidth={1} />
-    <Path d={`M${w * 0.74} ${h * 0.32} q${w * 0.24} ${h * 0.06} ${w * 0.06} ${h * 0.4}`} fill="none" stroke={PROP.jug} strokeWidth={w * 0.07} />
-    <Ellipse cx={w * 0.47} cy={h * 0.2} rx={w * 0.26} ry={h * 0.05} fill={PROP.sugar} stroke={PROP.line} strokeWidth={1} />
-  </Svg>;
+/** A sugar grain falling from the bowl into the drink (`i`: its place in the handful), gone as it touches the surface. */
+function Grain({ i, drop, from, to, size }: { i: number; drop: { value: number }; from: { x: number; y: number }; to: { x: number; y: number }; size: number }) {
+  const dx = (i - (GRAINS - 1) / 2) * size * 0.9;
+  const style = useAnimatedStyle(() => {
+    const p = Math.min(1, Math.max(0, drop.value * 1.6 - i * 0.15));
+    return { opacity: p > 0 && p < 1 ? 1 : 0, transform: [{ translateX: from.x + dx * (1 - p * 0.6) - size / 2 }, { translateY: from.y + (to.y - from.y) * p * p - size / 2 }, { rotate: `${i * 37 + p * 90}deg` }] };
+  });
+  return <Animated.View style={[s.grain, { width: size, height: size }, style]} />;
 }
 
-/** The partner behind the table: İlora / Lamir in their table pose; Tessa (no table pose yet) by her close face. */
+/** The partner behind the table: İlora / Lamir in their table pose; Tessa in hers once the owner's picture is in
+ *  (askArt ASK_POSE.F), until then by her talking face. */
 function PartnerFigure({ who, w, h, top, text, playing, smile }: { who: Partner; w: number; h: number; top: number; text: string; playing: boolean; smile: boolean }) {
-  const pose = who === 'G' ? TABLE_ART.ilora : who === 'B' ? TABLE_ART.lamir : null;
+  const own = who === 'G' ? TABLE_ART.ilora.src : who === 'B' ? TABLE_ART.lamir.src : ASK_POSE.F;
+  // A downloaded pose that is not on the phone yet: the talking face stands in.
+  const pose = useHas(own) ? own : undefined;
   const ph = h - top - FIG_TOP + 1;
   const pw = pose ? Math.round(ph * TABLE_RATIO) : Math.round(ph * 1.05);
   const { mouth, closed, breathe } = useFace(ROLE[who], text, playing, smile, ph);
   return <Animated.View style={[{ position: 'absolute', width: pw, height: pose ? ph : pw, top: FIG_TOP, left: Math.round((w - pw) / 2) }, breathe]}>
-    <Image source={pose ? pose.src : TALKING_FACES[who].base} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />
+    {pose && remoteOf(pose) ? <RemoteImage id={remoteOf(pose)} style={StyleSheet.absoluteFill} contentFit="fill" />
+      : <Image source={(pose as number | undefined) ?? TALKING_FACES[who].base} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />}
     <FaceLayers face={TALKING_FACES[who]} mouth={mouth} closed={closed} sz={pw} />
   </Animated.View>;
 }
@@ -299,27 +302,49 @@ export function S2Stage({ t, playing, rate, onRate, keyboard }: { t: S2Controlle
   useEffect(() => { zoom.value = still ? 1 : withTiming(speaking ? ZOOM : 1, { duration: 450, easing: Easing.inOut(Easing.quad) }); }, [speaking, still, zoom]);
   const zoomStyle = useAnimatedStyle(() => ({ transform: [{ scale: zoom.value }] }));
 
-  // The thing poured in: the jug tilts over the cup and back, the drink's top changes (milk) or the cubes go in (sugar).
-  const mix = useSharedValue(0), tilt = useSharedValue(0);
+  // The thing poured in: the jug (the bowl) rises over the cup and tilts, then goes back. Milk: a stream from the spout
+  // and the milk cup's picture fades in (the coffee gets lighter). Sugar: a few grains fall in and a ripple spreads on the
+  // tea — its colour stays the same.
+  const mix = useSharedValue(0), tilt = useSharedValue(0), drop = useSharedValue(0), ripple = useSharedValue(0);
+  const milk = act.tray.add === 'milk';
   useEffect(() => {
-    if (!aux.poured) { mix.value = 0; tilt.value = 0; return; }
+    if (!aux.poured) { mix.value = 0; tilt.value = 0; drop.value = 0; ripple.value = 0; return; }
     if (still) { mix.value = 1; return; }
-    tilt.value = withSequence(withTiming(1, { duration: 350 }), withDelay(600, withTiming(0, { duration: 350 })));
-    mix.value = withDelay(300, withTiming(1, { duration: 700 }));
-  }, [aux.poured, still, mix, tilt]);
+    tilt.value = withSequence(withTiming(1, { duration: 350 }), withDelay(milk ? 600 : 500, withTiming(0, { duration: 350 })));
+    if (milk) mix.value = withDelay(300, withTiming(1, { duration: 700 }));
+    else {
+      drop.value = withDelay(330, withTiming(1, { duration: 520, easing: Easing.in(Easing.quad) }));
+      ripple.value = withDelay(560, withTiming(1, { duration: 900, easing: Easing.out(Easing.quad) }));
+    }
+  }, [aux.poured, still, milk, mix, tilt, drop, ripple]);
   // Given: the cup slides to the partner (the act's choice), and comes back for another try.
   const given = st.choice !== null && (st.phase === 'check' || st.phase === 'done');
   const slide = useSharedValue(0);
   useEffect(() => { slide.value = still ? (given ? 1 : 0) : given ? withSpring(1, { damping: 14, stiffness: 120 }) : withTiming(0, { duration: 300 }); }, [given, still, slide]);
 
-  const cw = Math.max(36, Math.min(76, Math.round(top * 1.15))), aw = Math.round(cw * 0.8);
-  const gap = Math.round(cw * 0.5);
+  // The things on the table, placed in one box at the bottom middle (all sizes follow the table's depth).
+  const cupArt = ASK_CUP[act.tray.drink], addArt = ASK_ADD[act.tray.add];
+  const hasCup = useHas(cupArt.src), hasMixed = useHas(cupArt.mixed);
+  // Milk shows only with the milky cup picture too (else the colour change could not be seen).
+  const hasAdd = useHas(addArt.src) && (!cupArt.mixed || hasMixed);
+  const base = Math.max(36, Math.min(80, Math.round(top * 1.15)));
+  const cw = act.tray.drink === 'tea' ? Math.round(base * 0.9) : base, ch = Math.round(cw / cupArt.ratio);
+  const aw = Math.round(base * (milk ? 0.85 : 0.8)), ah = Math.round(aw / addArt.ratio);
+  const gap = Math.round(base * 0.45), boxW = cw + gap + aw, boxH = Math.max(ch, ah);
+  const cupT = boxH - ch, addL = cw + gap, addT = boxH - ah;
+  const surf = { x: cupArt.surface.x * cw, y: cupT + cupArt.surface.y * ch, rx: cupArt.surface.rx * cw, ry: cupArt.surface.ry * ch };
+  // Where the spout (the bowl's opening) must be when tilted: over the drink, a little above the rim; the move that puts
+  // it there (the tilt turns the picture round its middle).
+  const pour = { x: surf.x + surf.rx * (milk ? -0.1 : 0.1), y: cupT - ch * (milk ? 0.12 : 0.3) };
+  const a = (TILT[act.tray.add] * Math.PI) / 180, vx = addArt.lip.x * aw - aw / 2, vy = addArt.lip.y * ah - ah / 2;
+  const tx = pour.x - (addL + aw / 2 + vx * Math.cos(a) - vy * Math.sin(a)), ty = pour.y - (addT + ah / 2 + vx * Math.sin(a) + vy * Math.cos(a));
+  const grain = Math.max(3, Math.round(base * 0.06));
   const cupStyle = useAnimatedStyle(() => ({ transform: [{ translateY: -slide.value * top * 0.75 }, { scale: 1 - 0.2 * slide.value }] }));
-  const adderStyle = useAnimatedStyle(() => ({ transform: [{ translateX: -tilt.value * (gap + cw * 0.35) }, { translateY: -tilt.value * cw * 0.35 }, { rotate: `${-38 * tilt.value}deg` }] }));
+  const adderStyle = useAnimatedStyle(() => ({ transform: [{ translateX: tilt.value * tx }, { translateY: tilt.value * ty }, { rotate: `${TILT[act.tray.add] * tilt.value}deg` }] }));
+  const restShade = useAnimatedStyle(() => ({ opacity: 1 - tilt.value }));
   const streamStyle = useAnimatedStyle(() => ({ opacity: tilt.value > 0.8 ? 1 : 0 }));
-  const drink = act.tray.drink === 'tea' ? PROP.tea : PROP.coffee;
-  // Sugar does not change the tea's colour: a darker, stirred top shows it went in.
-  const mixed = act.tray.drink === 'tea' ? (act.tray.add === 'sugar' ? PROP.teaDark : PROP.tea) : PROP.latte;
+  const mixedStyle = useAnimatedStyle(() => ({ opacity: mix.value }));
+  const rippleStyle = useAnimatedStyle(() => ({ opacity: ripple.value > 0 ? 0.9 * (1 - ripple.value) : 0, transform: [{ scale: 0.25 + 0.6 * ripple.value }] }));
 
   // The bubble: the partner's words stay closed until the end (or opened when their audio failed); “Sorry?” is no secret.
   const open = st.phase === 'done' || st.answerShown;
@@ -334,13 +359,21 @@ export function S2Stage({ t, playing, rate, onRate, keyboard }: { t: S2Controlle
       {w > 0 ? <PartnerFigure who={task.replyBy} w={w} h={h} top={top} text={lineText} playing={playing && speaking} smile={smile} /> : null}
     </Animated.View>
     {w > 0 ? <TableFront w={w} table={tableShape(w, top)} /> : null}
-    <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[s.props, { height: top + cw, gap }]}>
-      <Animated.View style={cupStyle}><Cup w={cw} drink={drink} mixed={mixed} mix={mix} /></Animated.View>
-      <Animated.View style={adderStyle}>
-        <Adder w={aw} add={act.tray.add} />
-        <Animated.View style={[s.stream, { left: Math.round(aw * 0.02), top: Math.round(aw * 0.1), height: Math.round(cw * 0.5), backgroundColor: act.tray.add === 'milk' ? PROP.cup : 'transparent' }, streamStyle]} />
-      </Animated.View>
-    </View>
+    {w > 0 ? <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[s.props, { width: boxW, height: boxH, left: Math.round((w - boxW) / 2) }]}>
+      {hasCup ? <Animated.View style={[{ position: 'absolute', left: 0, top: cupT, width: cw, height: ch }, cupStyle]}>
+        <Contact w={cw} />
+        <Art src={cupArt.src} />
+        {cupArt.mixed ? <Animated.View style={[StyleSheet.absoluteFill, mixedStyle]}><Art src={cupArt.mixed} /></Animated.View> : null}
+      </Animated.View> : null}
+      {hasAdd ? <Animated.View style={[{ position: 'absolute', left: addL, top: addT, width: aw, height: ah }, restShade]}><Contact w={aw} /></Animated.View> : null}
+      {/* The effects only with both pictures there (no stream out of nothing). */}
+      {hasCup && hasAdd ? milk ? <Animated.View style={[s.stream, { left: Math.round(pour.x - 1.5), top: Math.round(pour.y), height: Math.max(0, Math.round(surf.y - pour.y)) }, streamStyle]} />
+        : <>
+          {Array.from({ length: GRAINS }, (_, i) => <Grain key={i} i={i} drop={drop} from={pour} to={surf} size={grain} />)}
+          <Animated.View style={[s.ripple, { left: surf.x - surf.rx, top: surf.y - surf.ry, width: surf.rx * 2, height: surf.ry * 2, borderRadius: surf.rx }, rippleStyle]} />
+        </> : null}
+      {hasAdd ? <Animated.View style={[{ position: 'absolute', left: addL, top: addT, width: aw, height: ah }, adderStyle]}><Art src={addArt.src} /></Animated.View> : null}
+    </View> : null}
     {bubble ? <View style={s.bubble} accessibilityLabel={showText ? `${t.name()}: ${showText}` : `${t.name()} danışır`}>
       <Text style={s.bubbleName} numberOfLines={1}>{t.name()}</Text>
       {showText ? <Text style={s.bubbleText}>{showText}</Text> : <View style={s.closed}><View style={[s.bar, { width: '70%' }]} /><View style={[s.bar, { width: '45%' }]} /></View>}
@@ -442,8 +475,12 @@ export function S2Footer({ t, playing, recording, onBusy, suspended, snug, onNex
 
 const s = StyleSheet.create({
   scene: { alignSelf: 'stretch', borderRadius: 22, overflow: 'hidden', backgroundColor: d.purpleSoft },
-  props: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 6 },
-  stream: { position: 'absolute', width: 4, borderRadius: 2 },
+  props: { position: 'absolute', bottom: 6 },
+  // L1's contact shadow round its 52 pt cup (−8 / −8, 14 high, 6 below), scaled with the thing (L1Boards b.contact).
+  contact: { position: 'absolute', left: '-15%', right: '-15%' },
+  stream: { position: 'absolute', width: 3, borderRadius: 1.5, backgroundColor: scene.milk },
+  grain: { position: 'absolute', left: 0, top: 0, borderRadius: 1, backgroundColor: scene.sugar },
+  ripple: { position: 'absolute', borderWidth: 1.5, borderColor: scene.sugar },
   bubble: { position: 'absolute', right: 8, top: 8, maxWidth: '48%', minWidth: 120, backgroundColor: tk.card, borderRadius: 18, padding: 8, gap: 4 },
   bubbleName: { fontSize: 14, lineHeight: 18, color: d.title, ...font.extrabold },
   bubbleText: { fontSize: 15, lineHeight: 20, color: d.ink, ...font.extrabold },

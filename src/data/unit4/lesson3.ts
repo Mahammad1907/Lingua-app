@@ -113,7 +113,7 @@ export const lesson3: DesignLesson = {
     },
     {
       type: 'voice', id: 'u4d3_c09', number: 9, title: 'Səslə cavab', why: 'Bacını təqdim etdin və adını dedin.', hint: 'Əvvəl kim olduğunu de, sonra qadının adını.',
-      prompt: 'Şəkildəki bacının adı Nigardır.\nDe: bu, bacımdır, onun adı Nigardır.', audio: "Who's this?", reply: 'Nice!',
+      prompt: 'Şəkildəki qadın Nigardır.\nOnun sənə kim olduğunu və adını de.', audio: "Who's this?", reply: 'Nice!',
       rule: herNameIs('sister', 'Nigar'),
       variants: [
         ownerNotIs('her', 'Her name is Nigar.', "She's my mother. Her name is Leyla."),
@@ -123,7 +123,7 @@ export const lesson3: DesignLesson = {
       ],
       review: {
         title: 'Səslə cavab', why: 'Rəfiqəni təqdim etdin və adını dedin.', hint: 'Əvvəl Ayselin kim olduğunu de, sonra onun adını.',
-        prompt: 'Yanındakı rəfiqənin adı Ayseldir.\nDe: bu, rəfiqəmdir, onun adı Ayseldir.', audio: "Who's this?", reply: 'Nice to meet you, Aysel!',
+        prompt: 'Yanındakı qadın sənin rəfiqəndir (Aysel).\nOnun sənə kim olduğunu və adını de.', audio: "Who's this?", reply: 'Nice to meet you, Aysel!',
         rule: herNameIs('friend', 'Aysel'),
         variants: [
           ownerNotIs('her', 'Her name is Aysel.', "She's my mother. Her name is Leyla."),
@@ -191,7 +191,7 @@ export const lesson3_2: DesignLesson = {
     },
     {
       type: 'write', id: 'u4d3_c13', number: 13, title: 'Dialoqu tamamla', why: 'Bacının əri — her husband.', hint: 'Əvvəl suala qısa cavab ver, sonra ərin kimin əri olduğunu düşün.',
-      prompt: 'Çatda şəklinə baxırlar: bacın və onun əri.\nYaz: bəli, o bacımdır. Bu da onun əridir.', placeholder: 'Cavabın',
+      prompt: 'Çatda şəklinə baxırlar: bacın və onun əri.\nSuala cavab yaz və əri də təqdim et.', placeholder: 'Cavabın',
       chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Is she your sister?' }] },
       rule: yesOwner('she', 'her', 'husband'),
       variants: [
@@ -201,7 +201,7 @@ export const lesson3_2: DesignLesson = {
       ],
       review: {
         title: 'Dialoqu tamamla', why: 'Qardaşının həyat yoldaşı — his wife.', hint: 'Əvvəl suala qısa cavab ver, sonra həyat yoldaşının kimin həyat yoldaşı olduğunu düşün.',
-        prompt: 'Çatda şəklinə baxırlar: qardaşın və həyat yoldaşı.\nYaz: bəli, o qardaşımdır. Bu da onun həyat yoldaşıdır.', placeholder: 'Cavabın',
+        prompt: 'Çatda şəklinə baxırlar: qardaşın və həyat yoldaşı.\nSuala cavab yaz və həyat yoldaşını da təqdim et.', placeholder: 'Cavabın',
         chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Is he your brother?' }] },
         rule: yesOwner('he', 'his', 'wife'),
         variants: [
@@ -219,7 +219,7 @@ export const lesson3_2: DesignLesson = {
     },
     {
       type: 'voice', id: 'u4d3_c15', speaker: 'F', number: 13, title: 'Səslə cavab', why: 'Qardaşının həyat yoldaşı — his wife.', hint: 'Həyat yoldaşı kimindir: kişinin, yoxsa qadının?',
-      prompt: 'Telefonunda {f:dat} şəkil göstərirsən: qardaşın və həyat yoldaşı.\nDe: bu, qardaşımdır. Bu da onun həyat yoldaşıdır.', audio: "Who's this?", reply: 'Oh, nice!',
+      prompt: 'Telefonunda {f:dat} şəkil göstərirsən: qardaşın və onun yanındakı qadın — onlar evlidir.\nİkisini də təqdim et.', audio: "Who's this?", reply: 'Oh, nice!',
       rule: said(String.raw`^(?:(?:this\s+is|${HE_IS})\s+my\s+brother\s*[.,!]?\s*)?(?:and\s+)?(?:this\s+is|${SHE_IS})\s+his\s+wife${END}$`, 'This is my brother. This is his wife.', 'This is his wife.'),
       variants: [
         wrongOwner('his', 'This is my brother. This is his wife.', 'This is my brother. This is his wife.', 'Həyat yoldaşı qardaşınındır, qardaşın kişidir — his.'),
@@ -229,7 +229,7 @@ export const lesson3_2: DesignLesson = {
       review: {
         speaker: undefined,
         title: 'Səslə cavab', why: 'Bacının əri — her husband.', hint: 'Ər kimindir: kişinin, yoxsa qadının?',
-        prompt: 'Qonşu evinizdəki şəklə baxıb soruşur. Şəkildə bacın və onun əri var.\nDe: bu, bacımdır. Bu da onun əridir.', audio: "Who's this?", reply: 'Oh, nice!',
+        prompt: 'Qonşu evinizdəki şəklə baxıb soruşur. Şəkildə bacın və onun yanındakı kişi var — onlar evlidir.\nİkisini də təqdim et.', audio: "Who's this?", reply: 'Oh, nice!',
         rule: said(String.raw`^(?:(?:this\s+is|${SHE_IS})\s+my\s+sister\s*[.,!]?\s*)?(?:and\s+)?(?:this\s+is|${HE_IS})\s+her\s+husband${END}$`, 'This is my sister. This is her husband.', 'This is her husband.'),
         variants: [
           wrongOwner('her', 'This is my sister. This is her husband.', 'This is my sister. This is her husband.', 'Ər bacınındır, bacın qadındır — her.'),

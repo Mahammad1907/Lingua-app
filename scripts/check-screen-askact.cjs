@@ -427,6 +427,45 @@ async function completionTests() {
     });
     const skipped = await freshRun(ctx => ctx.record(ctx.attempt, 'u6d2_c07', null, 'u6d2_c07:skip'));
 
+    // §5.8b The REAL S2 card (src/data/screens/unit6.ts, taken out of SCREENS_WAITING here only) inside the real U6 D2:
+    // its place and required status in the lesson, the learner's written question graded by the real grader
+    // (gradeText, as DesignLesson's grade), the reducer started as useS2Act starts it (the act's tray), the act chosen by
+    // the partner's canon answer, then store() → finishLesson: completion, XP, completedLessons / lessonProgress.
+    const { resolveLesson, gradeText } = require('../src/utils/designLesson.ts');
+    const realLesson = resolveLesson(withScreens(raw, { 6: true }, new Set()));
+    const real = realLesson.cards.find(c => c.id === 'u6d2_c07');
+    const realIds = lessonTaskIds(realLesson);
+    const realSpec = (t) => ({ taskId: t.id, choices: ['plain', 'added'], rightChoice: t.act.tray.right === 'added' ? 'added' : 'plain' });
+    const asked = (t, text) => { const g = gradeText(t, text, false, { partial: true }); return g.status === 'correct' || g.status === 'partial' || g.status === 'wrong' ? g.status : 'unknown'; };
+    const realS2 = (t, questions) => ctx => {
+      let st = A.initAskAct(realSpec(t)); let storedFor = '';
+      const run = a => { st = A.askActReducer(st, { ...a, seq: st.seq }); const r = A.resultToStore(storedFor, 'k', st); if (r) { storedFor = 'k'; designStore(ctx, A.storeArgs(r, r.correct ? undefined : 'do')); } };
+      run({ type: 'start' }); run({ type: 'cantSpeak' });
+      for (const q of questions) { run({ type: 'ask', status: asked(t, q), written: true }); if (st.wrongPanel) run({ type: 'retryAsk' }); run({ type: 'partnerEnd' }); }
+      run({ type: 'act', choice: t.act.tray.right }); run({ type: 'partnerEnd' });
+      assert.equal(st.phase, 'done', 'the real S2 card reaches its end');
+    };
+    const realRight = await freshRun(realS2(real, ['Do you like milk, Tessa?']));
+    const realWrong = await freshRun(realS2(real, ['Are you like milk?', 'Do you like milk?']), realS2({ ...real, ...real.review }, ['Do you like sugar?']));
+    test('§5.8b real u6d2_c07 (S2) in the real U6 D2: written path, XP and progress', () => {
+      assert.equal(real.screen, 'S2.hazirla'); assert.equal(real.progress, 'required', 'the real S2 card stays required');
+      assert.deepEqual(realIds, ids, 'the real S2 card keeps U6 D2 required / optional lists');
+      assert.equal(asked(real, 'Do you like milk, Tessa?'), 'correct', 'the real grader takes the written question');
+      assert.equal(asked(real, 'Are you like milk?'), 'wrong', 'the real grader marks the be-mistake wrong');
+      assert.equal(asked({ ...real, ...real.review }, 'Do you like sugar?'), 'correct', 'the review version takes its question');
+      assert.equal(realRight.c07Writes, 1);
+      assert.equal(realRight.task.firstCorrect, true); assert.equal(realRight.task.evidence.input, 'written');
+      assert.equal(realRight.receipt.completed, true, 'U6 D2 completes');
+      assert.equal(realRight.receipt.xp, normal.receipt.xp, `XP ${realRight.receipt.xp} = the old card's ${normal.receipt.xp}`);
+      const st = realRight.store.getState();
+      assert.ok(st.completedLessons.includes(design.id), 'U6 D2 is in completedLessons');
+      assert.equal(st.xp, realRight.receipt.xp, 'the user XP grew by the receipt');
+      assert.ok(st.lessonProgress.some(p => p.lessonId === design.id), 'U6 D2 has its lessonProgress entry');
+      assert.equal(realWrong.task.firstCorrect, false); assert.equal(realWrong.firstWrites, 1);
+      assert.equal(realWrong.receipt.completed, true, 'a first wrong question: completes after the retry round');
+      assert.equal(realWrong.receipt.xp, normalWrong.receipt.xp, 'the same XP as the old card wrong → right in the retry');
+    });
+
     test('§5.8 U6 D2 dərsinin tamamlanması və XP avtomatik yoxlanılır', () => {
       assert.equal(s2Right.receipt.completed, true, 'U6 D2 completes with u6d2_c07 answered through S2 (written)');
       assert.equal(s2Right.receipt.xp, normal.receipt.xp, `XP unchanged: S2 ${s2Right.receipt.xp} vs normal ${normal.receipt.xp}`);

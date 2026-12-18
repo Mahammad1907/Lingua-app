@@ -5,7 +5,7 @@
 import type { VoiceRole } from '../config/voices';
 
 type Who = 'M' | 'G' | 'B' | 'F' | 'other';
-type SV = 'strangerF' | 'strangerM';
+type SV = 'strangerF' | 'strangerM' | 'strangerM2';
 interface Line { from: Who | 'me'; text: string; voice?: SV }
 /** The fields of a task that carry speech (any task type; missing fields are simply absent). */
 export interface VoicedTask {

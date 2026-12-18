@@ -31,7 +31,7 @@ URL = 'https://texttospeech.googleapis.com/v1/text:synthesize'
 SR = 24000
 # Speed per role, Chirp's own speakingRate (no rubberband: process-audio.py runs with AUDIO_TEMPO=1).
 # Start values (6 Dec 2026) — the user checks them by ear; A1 learners need a calm pace.
-RATE = {'mascot': 0.95, 'girl': 0.92, 'boy': 0.92, 'friend': 0.90, 'narrator': 0.95, 'strangerF': 0.93, 'strangerM': 0.92}
+RATE = {'mascot': 0.95, 'girl': 0.92, 'boy': 0.92, 'friend': 0.90, 'narrator': 0.95, 'strangerF': 0.93, 'strangerM': 0.92, 'strangerM2': 0.92}
 FREE_PER_MONTH = 1_000_000  # Chirp 3 HD free characters a month (Google's price page — check before a big run)
 PRICE_PER_MILLION = 30.0    # USD after the free part (check the price page)
 

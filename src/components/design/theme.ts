@@ -54,6 +54,9 @@ export const scene = {
   /** Visual audit B (owner, 17 Dec 2026): the soft shade the table casts on the people behind it, and the contact
    *  shadow under an item standing on it (warm browns of the wood, never black). */
   tableShade: '#4A2E14', contact: '#5A3A1E',
+  /** S2 effects drawn over the illustrations (owner 18 Dec 2026: code only moves and pours): the milk stream, measured
+   *  from the milk in milk_jug.webp; the sugar going in, measured from a cube's top in sugar_bowl.webp. */
+  milk: '#FCF3E7', sugar: '#FEF8F1',
   /** The learner's plate once its item is given: the same saucer, faded (not a dashed hole). */
   plateGone: 0.7,
   /** A person Kömək turned off (owner, 17 Dec 2026): the picture's own shape in the wall colour laid over it at this

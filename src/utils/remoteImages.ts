@@ -1,0 +1,98 @@
+// Pictures of Bölmə 5+ (AGENTS rule 16, owner 18 Dec 2026): not inside the app. When a lesson of a unit opens, the unit's
+// ready pictures are downloaded once into the cache and kept. Same pattern as src/utils/remoteAudio.ts (“.part” file,
+// 4 in parallel, stops after a few failures, tried again on the next lesson).
+//
+// OFFLINE (owner: “İnternet olmasa tapşırıq həllolunmaz qalmasın; şəkil yüklənməməsi öyrənənin səhvi sayılmasın”):
+// a picture that is not on the phone simply is not there — remoteImageUri() is undefined, <RemoteImage> shows its
+// `fallback` (default: nothing), no error reaches the learner, and no answer is ever judged by a picture's presence.
+// A task must be answerable from its text; the picture only decorates or shows the scene.
+import { useSyncExternalStore } from 'react';
+import { Directory, File, Paths } from 'expo-file-system';
+import { REMOTE_IMAGES_BASE } from '../config/remoteImages';
+import { REMOTE_IMAGES, REMOTE_IMAGE_UNITS } from '../data/remoteImageFiles';
+
+const PARALLEL = 4;
+const MAX_FAILURES = 3;
+const running = new Map<number, Promise<void>>();
+const inflight = new Map<string, Promise<void>>();
+const listeners = new Set<() => void>();
+let version = 0;
+const notify = () => { version++; listeners.forEach(l => l()); };
+
+function dir(): Directory { return new Directory(Paths.cache, 'images', 'shared'); }
+function localFile(id: string): File { return new File(dir(), `${id}.webp`); }
+
+function onPhone(id: string): boolean {
+  try { const f = localFile(id); return f.exists && f.size > 0; } catch { return false; }
+}
+
+/** The downloaded picture's address, or undefined (unknown id, not ready, or not on the phone yet). */
+export function remoteImageUri(id: string): string | undefined {
+  if (!REMOTE_IMAGES[id]?.ready || !onPhone(id)) return undefined;
+  try { return localFile(id).uri; } catch { return undefined; }
+}
+
+/** Throws away a cached copy that would not decode (cut-off or damaged file) so the next lesson downloads it again. */
+export function discardRemoteImage(id: string): void {
+  try { const f = localFile(id); if (f.exists) f.delete(); } catch { /* nothing to remove */ }
+  notify();
+}
+
+async function downloadOnce(id: string): Promise<void> {
+  const file = localFile(id);
+  if (file.exists && file.size > 0) return;
+  const part = new File(dir(), `${id}.webp.part`);
+  try {
+    if (part.exists) part.delete();
+    await File.downloadFileAsync(`${REMOTE_IMAGES_BASE}/${id}.webp`, part, { idempotent: true });
+    part.moveSync(file, { overwrite: true });
+  } catch (e) {
+    try { if (part.exists) part.delete(); } catch { /* nothing to remove */ }
+    throw e;
+  }
+}
+
+function download(id: string): Promise<void> {
+  const busy = inflight.get(id);
+  if (busy) return busy;
+  const job = downloadOnce(id).then(notify).finally(() => inflight.delete(id));
+  inflight.set(id, job);
+  return job;
+}
+
+/** Downloads the unit's ready pictures that are not on the phone yet (into the cache). Safe to call on every lesson open:
+ *  one run per unit at a time; stops after a few failures (no internet); never throws. */
+export function prefetchUnitImages(unit: number | undefined): Promise<void> {
+  const ids = unit ? REMOTE_IMAGE_UNITS[unit] : undefined;
+  if (!unit || !ids?.length) return Promise.resolve();
+  const busy = running.get(unit);
+  if (busy) return busy;
+  const run = (async () => {
+    try {
+      dir().create({ intermediates: true, idempotent: true });
+      const todo = ids.filter(id => !onPhone(id));
+      let next = 0; let failures = 0;
+      const worker = async () => {
+        while (failures < MAX_FAILURES && next < todo.length) {
+          try { await download(todo[next++]); } catch { failures++; }
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(PARALLEL, todo.length) }, worker));
+    } catch {
+      // No space, no folder: the lesson goes on without its pictures.
+    } finally {
+      running.delete(unit);
+    }
+  })();
+  running.set(unit, run);
+  return run;
+}
+
+/** Changes whenever a download finishes or a file is discarded (a picture that broke may be whole again). */
+export const remoteImagesVersion = () => version;
+
+/** The picture's address as state: re-renders when a download finishes, so a picture appears without reopening the lesson. */
+export function useRemoteImage(id: string): string | undefined {
+  useSyncExternalStore(l => { listeners.add(l); return () => { listeners.delete(l); }; }, () => version, () => version);
+  return remoteImageUri(id);
+}

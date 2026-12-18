@@ -218,12 +218,12 @@ export const lesson6_2: DesignLesson = {
     },
     {
       type: 'voice', id: 'u3d6_c12', number: 12, title: 'Özün haqqında de', why: 'Haradan olduğunu və harada yaşadığını dedin.', hint: 'İki hissə: əvvəl haradan olduğun, sonra harada yaşadığın.',
-      prompt: 'Şəhər turu avtobusunda bələdçi səninlə tanış olur.\nDe: haradansan və harada yaşayırsan.', audio: 'Where are you from? And where do you live?', reply: 'Nice to meet you!',
+      prompt: 'Şəhər turu avtobusunda bələdçi səninlə tanış olur.\nÖzün haqqında ona de: ölkən və yaşadığın yer.', audio: 'Where are you from? And where do you live?', reply: 'Nice to meet you!',
       rule: fromLive,
       variants: [...FROM_MISTAKES, ...LIVE_MISTAKES, other("I'm from [ölkə]. I live in [şəhər].", ex("I'm from Azerbaijan. I live in Baku.", 'Əvvəl haradan olduğunu, sonra harada yaşadığını de.', "I'm from Azerbaijan. — haradan; I live in Baku. — harada.", "I'm from Azerbaijan. I live in Baku."))],
       review: {
         title: 'Özün haqqında de', why: 'Haradan olduğunu və harada yaşadığını dedin.', hint: 'İki hissə: əvvəl haradan olduğun, sonra harada yaşadığın.',
-        prompt: 'Kafedə yeni tanış qadın səndən soruşur.\nDe: haradansan və harada yaşayırsan.', audio: "I'm from England, but I live here. And you?", reply: 'Really? Nice!',
+        prompt: 'Kafedə yeni tanış qadın səndən soruşur.\nÖzün haqqında ona de: ölkən və yaşadığın yer.', audio: "I'm from England, but I live here. And you?", reply: 'Really? Nice!',
         rule: fromLive,
         variants: [...FROM_MISTAKES, ...LIVE_MISTAKES, other("I'm from [ölkə]. I live in [şəhər].", ex("I'm from Azerbaijan. I live in Baku.", 'Əvvəl haradan olduğunu, sonra harada yaşadığını de.', "I'm from Azerbaijan. — haradan; I live in Baku. — harada.", "I'm from Azerbaijan. I live in Baku."))],
       },
