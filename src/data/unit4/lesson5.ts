@@ -194,8 +194,8 @@ export const lesson5_2: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u4d5_c10', speaker: 'F', number: 10, title: 'Səslə cavab', why: 'Do ilə suala do ilə cavab verdin.', hint: 'Sual Do ilə başlayır — Do you speak English? sualına necə qısa cavab verdiyini xatırla.',
-      prompt: '{F} ailən haqqında soruşur.\nSualı dinlə və düzünü qısa cavabla de.', audio: 'Do you have a brother?', reply: 'OK, thanks!',
+      type: 'voice', id: 'u4d5_c10', speaker: undefined, heard: { who: 'other', name: 'Kurs yoldaşı', voice: 'strangerF' }, number: 10, title: 'Səslə cavab', why: 'Do ilə suala do ilə cavab verdin.', hint: 'Sual Do ilə başlayır — Do you speak English? sualına necə qısa cavab verdiyini xatırla.',
+      prompt: 'Kursda yeni yoldaş ailən haqqında soruşur.\nSualı dinlə və düzünü qısa cavabla de.', audio: 'Do you have a brother?', reply: 'OK, thanks!',
       rule: reply('brother'),
       variants: [...ASK_MISTAKES, ...HAVE_MISTAKES("Yes, I do. / No, I don't."), replyOther('Do you have a brother?')],
       review: {
@@ -253,8 +253,8 @@ export const lesson5_2: DesignLesson = {
     },
     {
       type: 'write', id: 'u4d5_c13', number: 13, title: 'Mesaj yaz', why: 'Ailəndə kimin olub-olmadığını özün dedin.', hint: 'Hər ailə üzvü üçün ayrıca de: var, yoxsa yoxdur.',
-      prompt: '{F} ailən haqqında soruşur.\nYaz: qardaşın və bacın var, yoxsa yox? (uydura bilərsən)', placeholder: 'Cavabını yaz',
-      chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'I have a brother and a sister. And you?' }] },
+      prompt: 'Kursda yeni yoldaş ailən haqqında soruşur.\nYaz: qardaşın və bacın var, yoxsa yox? (uydura bilərsən)', placeholder: 'Cavabını yaz',
+      chat: { partner: 'Kurs yoldaşı', from: 'other', voice: 'strangerF', lines: [{ from: 'other', text: 'I have a brother and a sister. And you?', voice: 'strangerF' }] },
       rule: myFamily,
       variants: [...HAVE_MISTAKES("I have a brother, but I don't have a sister."), familyOther("I have a brother, but I don't have a sister.")],
       review: { scenes: [],

@@ -70,7 +70,7 @@ export const lesson3: DesignLesson = {
       ],
       review: {
         title: 'Mesaj yaz', why: 'Kişinin adı — His name is.', hint: 'Dostun adından əvvəl hansı “onun” sözü gəlir? Sıra My name is kimidir.',
-        prompt: 'Şəkildəki dostunun adı Turaldır.\nSözlərdən cümlə qur: “Onun adı Turaldır.”', placeholder: 'Sözlərə toxun',
+        prompt: 'Şəkildəki {B:gen} dostunun adı Turaldır.\nSözlərdən cümlə qur: “Onun adı Turaldır.”', placeholder: 'Sözlərə toxun',
         photo: { from: '{B} şəkil göndərdi', who: 'B', shows: '{B} və dostu Tural' },
         tiles: ['name', 'His', 'is', "He's", 'Tural', 'my', '.'], rule: exact('His name is Tural.'),
         variants: [
@@ -113,7 +113,7 @@ export const lesson3: DesignLesson = {
     },
     {
       type: 'voice', id: 'u4d3_c09', number: 9, title: 'Səslə cavab', why: 'Bacını təqdim etdin və adını dedin.', hint: 'Əvvəl kim olduğunu de, sonra qadının adını.',
-      prompt: 'Şəkildəki bacının adı Nigardır.\nDe: bu, bacımdır, onun adı Nigardır.', audio: "Who's this?", reply: 'Hi, Nigar!',
+      prompt: 'Şəkildəki bacının adı Nigardır.\nDe: bu, bacımdır, onun adı Nigardır.', audio: "Who's this?", reply: 'Nice!',
       rule: herNameIs('sister', 'Nigar'),
       variants: [
         ownerNotIs('her', 'Her name is Nigar.', "She's my mother. Her name is Leyla."),

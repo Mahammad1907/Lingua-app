@@ -339,7 +339,7 @@ export const lesson3_2: DesignLesson = {
     },
     {
       type: 'voice', id: 'u5d3_c28', speaker: 'G', number: 9, title: 'Səslə cavab', why: 'Tapdığın çətiri verdin: Here it is!', hint: 'Çətir artıq əlindədir — yerini demə, onu verərkən nə deyirsən?',
-      prompt: '{G} qapıdadır və soruşur. Sən onun çətirini tapmısan, əlindədir — ona uzadırsan.\nCavab ver.', audio: "Where's my umbrella?", reply: 'Thank you! Bye!',
+      prompt: '{G} qapıdadır və soruşur. Sən onun çətirini tapmısan, əlindədir — ona uzadırsan.\nCavab ver.', audio: "Where's my umbrella?", reply: 'Oh, thank you!',
       rule: said(HERE, 'Here it is!'),
       variants: [...hereMistakes, other('Here it is!', ex('Here it is!', 'Əşya əlindədirsə, yerini demirsən — verib Here it is! deyirsən.', 'Here it is! — budur; It is under the chair. — yerini deyir.', "Where's my umbrella? — Here it is!"))],
       review: {

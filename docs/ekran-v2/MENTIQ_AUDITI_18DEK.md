@@ -135,3 +135,19 @@ Qayda: `G/B/F` sətri kanona zidd ola bilməz. Adsız rol (“Qız”, “Yeni t
   - Bacın Nigar 30 yaşındadır və həkimdir, qardaşın Elvin 20 yaşındadır.
   - A2 həll olundu (sahib, 18 Dek: “Noranı dəyişərik”): Dərs 3 d3_c10-da yeni tanış artıq “I'm Mina. Nice to meet you!” deyir (strangerF, yeni səs). Nora ilk dəfə Dərs 4 məclisində görünür; şəkil dəyişmədi.
 - **Hələ edilməyib:** düzəlişlərdən sonra 3-cü yoxlama.
+
+---
+
+# 3-cü yoxlama — 18 Dek 2026
+
+- **Necə aparıldı:** 6 yeni, müstəqil yoxlayıcı (Sonnet) hər bölmənin bütün kartlarını sıfırdan keçdi (`mentiq3/find1–6.md`). Cəmi 63 tapıntı oldu, heç biri A (ciddi) deyil.
+- **Nəticə:** düzəldicilər hər tapıntını kodda yoxladı. Təxminən 52-si təsdiqləndi və düzəldi, qalanları rədd edildi. Səbəblər `mentiq3/fixed1–6.md`-dədir. 4-3 səhv rədd edilmişdi, onu özüm düzəltdim. Məzmun yoxlayıcısı iki dəfə baxdı (`mentiq2/review.md` “Round 3”, “Round 3 Final”), son nəticə: 0 must-fix, 0 should-fix.
+- **Əsas düzəlişlər:**
+  - Bölmə 5: əşyaların rəngi hər kartda eynidir.
+  - Bölmə 4: qardaşın 20 yaşındadır və mühəndisdir; u4d8_c07-də yad adam öz bacısını (Sabina) və qardaşını (Kamil) göstərir, öyrənənin cümləsi yad səsdə çalınmır.
+  - Bölmə 1: imtahandakı yeni həmkarın adı Dilaradır (Aynur başqa yerdə kurs yoldaşıdır).
+  - Tessa Bölmə 5-də artıq ofisdə deyil.
+  - Bölmə 1–3 və 6: vəziyyət mətnləri düzəldi.
+- **Səs:** 20 yeni sətir yazıldı (8-i tətbiqdə, 12-si yüklənən hissədə). `REMOTE_AUDIO_BASE` yeniləndi.
+- **Yoxlamalar:** check-all 0 səhv; 360×640-da 1447 ekran, 0 problem.
+- **Hələ edilməyib:** 4-cü yoxlama. Qayda belədir: iki dövr ardıcıl yeni heç nə tapılmayana qədər davam edilir.

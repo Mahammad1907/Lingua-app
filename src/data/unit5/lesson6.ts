@@ -149,7 +149,7 @@ export const lesson6: DesignLesson = {
       ],
       review: {
         speaker: 'F', title: 'Cavabı seç', why: '{B:gen} qələmi yoxdur: Sorry, I don’t have a pen.', hint: '{B:gen} qələmi varmı? Bu, “sənindir?” sualıdır, yoxsa xahiş?',
-        prompt: 'Ofisdə {F} {B:dat} deyir: “Can I have a pen, please?”\n{B:gen} qələmi yoxdur. {B} nə deyir?',
+        prompt: 'Kafedə {F} {B:dat} deyir: “Can I have a pen, please?”\n{B:gen} qələmi yoxdur. {B} nə deyir?',
         options: ['Sure. Here you go.', "Sorry, I don't have a pen.", "No, it isn't."], answer: "Sorry, I don't have a pen.",
         variants: [
           pick('Sure. Here you go.', '{B:gen} qələmi yoxdur — verə bilməz.', ex("Sorry, I don't have a pen.", 'Əşya səndə yoxdursa: Sorry, I don’t have a + əşya.', "Sure. Here you go. — var, verirsən; Sorry, I don't have a pen. — yoxdur.", "Can I have a pen, please? — Sorry, I don't have a pen."), 'situation'),
@@ -159,7 +159,7 @@ export const lesson6: DesignLesson = {
     },
     {
       type: 'voice', id: 'u5d6_c10', speaker: 'G', number: 10, title: 'Səslə cavab', why: 'Dəftəri verdin: Sure. Here you go.', hint: 'Əvvəl “əlbəttə”, sonra verəndə deyilən ifadə.',
-      prompt: 'Dərsdə {G} səndən dəftər istəyir. Çantan evdə qalıb, amma masanın üstündə iki dəftər var.\nDəftəri ver və cavab ver.', audio: 'Can I have a notebook, please?', reply: 'Thanks!',
+      prompt: 'Dərsdə {G} səndən dəftər istəyir. Sənin masanda ehtiyat iki dəftər var.\nDəftəri ver və cavab ver.', audio: 'Can I have a notebook, please?', reply: 'Thanks!',
       rule: said(HERE_YOU_GO, 'Sure. Here you go.', 'Here you are.'),
       variants: [...giveMistakes('dəftər', 'Can I have a notebook, please? — Sure. Here you go.'), other('Sure. Here you go.', ex('Sure. Here you go.', 'Verəndə Sure. Here you go. deyirsən.', 'Sure. Here you go. — əlbəttə, buyur.', 'Can I have a notebook, please? — Sure. Here you go.'))],
       review: {
@@ -199,7 +199,7 @@ export const lesson6: DesignLesson = {
       ],
       review: {
         title: 'İki mesaj yaz', why: 'Razılaşdın və qələmin yerini dedin.', hint: 'Birinci mesaj bir sözdür: “əlbəttə”. İkincidə yeri de: içində — in.',
-        prompt: 'Sən artıq ofisdən çıxmısan. {F} ofisdədir, sənin qələmini istəyir. Qələm masadakı qutunun içindədir.\nİki mesaj yaz:\n1. Razılaş.\n2. Qələmin yerini de.',
+        prompt: 'Sən artıq ofisdən çıxmısan. {F} kafedədir, sənin qələmini istəyir. Qələm masadakı qutunun içindədir.\nİki mesaj yaz:\n1. Razılaş.\n2. Qələmin yerini de.',
         thread: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Hi! Can I have your pen, please?' }], pills: ['Bu gün · 17:05', '17:06'], replies: ['👍', 'Thanks!'] },
         fields: [
           { id: 'u5d6_c12a', label: 'Birinci mesaj', placeholder: 'Razılaş', rule: said(String.raw`^(?:(?:sure|yes|ok(?:ay)?)[,!.]?\s*){1,2}(?:${NAMES})?\s*[.!]?$`, 'Sure.'), purpose: 'razılaşmaq', empty: 'Birinci mesajı da yaz.' },

@@ -264,14 +264,14 @@ export const lesson6_2: DesignLesson = {
     },
     {
       type: 'two', id: 'u4d6_c12', number: 13, title: 'Vərəqi doldur', why: 'Ananın və atanın yaşını yazdın.', hint: 'Hər sətrin başlığını oxu; yaşı rəqəmlə yaza bilərsən.',
-      prompt: 'Ad günü qonaqlarının siyahısını doldurursan.\nAnanın və atanın yaşını yaz (istəsən, uydura bilərsən).', form: { title: 'Ad günü', subtitle: 'Qonaqlar' },
+      prompt: 'Ad günü qonaqlarının siyahısını doldurursan.\n{F:gen} anasının və atasının yaşını yaz (istəsən, uydura bilərsən).', form: { title: 'Ad günü', subtitle: 'Qonaqlar' },
       fields: [
-        { id: 'u4d6_c12a', label: 'Mother', placeholder: 'Ananın yaşı', rule: own(ageField('she'), '50'), purpose: 'ananın yaşını yazmaq', empty: 'Ananın yaşını da yaz.' },
-        { id: 'u4d6_c12b', label: 'Father', placeholder: 'Atanın yaşı', rule: own(ageField('he'), '55'), purpose: 'atanın yaşını yazmaq', empty: 'Atanın yaşını da yaz.' },
+        { id: 'u4d6_c12a', label: 'Mother', placeholder: 'Anasının yaşı', rule: own(ageField('she'), '50'), purpose: 'anasının yaşını yazmaq', empty: 'Anasının yaşını da yaz.' },
+        { id: 'u4d6_c12b', label: 'Father', placeholder: 'Atasının yaşı', rule: own(ageField('he'), '55'), purpose: 'atasının yaşını yazmaq', empty: 'Atasının yaşını da yaz.' },
       ],
       variants: [
-        { field: 'u4d6_c12a', match: { other: true }, explain: ex('50', 'Bu sətirdə ananın yaşı lazımdır: rəqəmlə və ya She\'s ilə.', "50 — rəqəmlə; She's fifty. — cümlə ilə.", "How old is she? — She's fifty.") },
-        { field: 'u4d6_c12b', match: { other: true }, explain: ex('55', 'Bu sətirdə atanın yaşı lazımdır: rəqəmlə və ya He\'s ilə.', "55 — rəqəmlə; He's fifty-five. — cümlə ilə.", "How old is he? — He's fifty-five.") },
+        { field: 'u4d6_c12a', match: { other: true }, explain: ex('50', 'Bu sətirdə anasının yaşı lazımdır: rəqəmlə və ya She\'s ilə.', "50 — rəqəmlə; She's fifty. — cümlə ilə.", "How old is she? — She's fifty.") },
+        { field: 'u4d6_c12b', match: { other: true }, explain: ex('55', 'Bu sətirdə atasının yaşı lazımdır: rəqəmlə və ya He\'s ilə.', "55 — rəqəmlə; He's fifty-five. — cümlə ilə.", "How old is he? — He's fifty-five.") },
       ],
       review: {
         title: 'Vərəqi doldur', why: 'Babanın və nənənin yaşını yazdın.', hint: 'Hər sətrin başlığını oxu; sıra fərqli ola bilər.',

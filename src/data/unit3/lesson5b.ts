@@ -119,7 +119,7 @@ export const lesson5b: DesignLesson = {
       ],
       review: { scenes: ['u3/hostel-kitchen'],
         title: 'Mesaj yaz', why: 'Sualda Is əvvəldədir.', hint: 'Bəli/xeyr sualında hansı söz birinci gəlir?',
-        prompt: 'Mətbəxdəki qadın fransızdırmı?\nSözlərdən sual qur.', placeholder: 'Sözlərə toxun',
+        prompt: 'Hostelin çatına yazırsan: mətbəxdəki qadın fransızdırmı?\nSözlərdən sual qur.', placeholder: 'Sözlərə toxun',
         tiles: ['French', 'Is', 'she', 'is', 'She', 'France', '?'], rule: exact('Is she French?'),
         variants: [
           { match: { pattern: String.raw`^she\s+is\b` }, short: 'Sualda Is əvvələ keçir.', explain: ex('Is she French?', 'Bəli/xeyr sualında Is birinci gəlir, she ondan sonra.', 'Is she French? — sual; She is French. — cavab.', 'Is she Turkish?') },

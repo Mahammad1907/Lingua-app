@@ -63,7 +63,7 @@ export const lesson7: DesignLesson = {
     },
     {
       type: 'match', id: 'u4d7_c05', number: 5, title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.',
-      prompt: '{F} albomdakı şəkillərin altına yazılar qoyub.\nHər cümləyə mənasını qoş.',
+      prompt: 'Albomdakı şəkillərin altındakı yazıları üç nəfər oxuyur.\nHər cümləyə mənasını qoş.',
       rows: [{ en: "She's a teacher.", az: 'O müəllimdir.', from: 'F' }, { en: "He's a student.", az: 'O tələbədir.', from: 'G' }, { en: "He's from Baku.", az: 'O Bakıdandır.', from: 'B' }],
       extra: ['O Londondandır.'],
       variants: [other('Bir cümlənin mənası yerində deyil.', ex("She's a teacher. — O müəllimdir.; He's a student. — O tələbədir.; He's from Baku. — O Bakıdandır.", 'a teacher və a student işdir, from olan cümlə yerdir.', "He's a student. — iş; He's from Baku. — haradan.", "She's a teacher."))],

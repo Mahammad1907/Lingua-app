@@ -176,3 +176,50 @@ Verified: check-all = 64 pass, 0 errors, 0 packages missing (recordings now pres
 - [ok] check-voice-identity.cjs:222 reads r.voice for order rows; check passes.
 
 Final counts: must-fix 0, should-fix 0, ok 4. Whole change: no open content findings.
+
+---
+
+## Round 3
+
+Read: audit3/diff.patch (all +/- lines), fixed1-6 (verdicts), who_says_what.txt (20 lines), grep over src/data for Elvin/Nigar jobs/ages, Sabina/Kamil/Dilara/Aynur uniqueness, voices of changed cards.
+
+### 3-A. [should-fix] Wrong number in an explanation: "He's twenty. — 40"
+- `src/data/unit4/lesson8.ts:136` (u4d8_c14 REVIEW, hearing variant for twelve/12): `"He's twenty. — 40; He's twelve. — 12."`. The fixer changed forty -> twenty but left "— 40".
+- Fix: `"He's twenty. — 20; He's twelve. — 12."`. Text only, no recording.
+
+### 3-B. [ok] Elvin's job / age
+- Only one job for the learner's brother: engineer (u4d8_c14 main/review, `lesson8.ts:245-250`; pool b4_d7_p1 "He's an engineer." with errorKindTags keys renamed to match; pools.ts:140-141 Elvin card has no job). Age twenty (u4d8_c14 and u4d6_c13 REVIEW, pool b4_d6_p2). No card gives Elvin forty, doctor, teacher or student. The "student, 25" brother (`lesson7.ts:207-217`) and "doctor, 34" (`exam.ts:156-166`) belong to a stranger and to Tessa; nothing says they are Elvin. Nigar thirty/doctor unchanged.
+
+### 3-C. [ok] u4d8_c07 stranger's sister Sabina / brother Kamil (coordinator's edit)
+- Prompts say "Yeni tanış qadın / kişi sənə bacısının / qardaşının şəklini göstərir"; gap voice strangerF / strangerM matches the person; recordings exist (Sabina strangerF_c94aa2a4d2, Kamil strangerM_7a7d124beb). Hints and ex strings updated everywhere (Her name is Sabina / His name is Kamil); the learner's line is no longer in a stranger's voice about their own family. Sabina, Kamil, Dilara appear nowhere else in src/data (grep). Aynur is only the Bölmə 1 pool classmate; Dilara is the new colleague in u1x_c09 - one name = one person holds.
+
+### 3-D. [ok] Bölmə 1
+- u1x_c09: stranger now introduces first ("Hello! I'm Dilara."), answer "Nice to meet you!" - fixes the "nice to meet you before any name" finding; rule/variant text consistent. d1_c09/c10 prompts: the friend leaves, the learner writes the goodbye (message -> write); pills "Görüş bitir / Zəng bitir" fit. d3_c13: Hi! row narrator (recorded), name row strangerM. Screen S "Ali isə gedir" - Ali is a name already used in that screen set; OK.
+
+### 3-E. [ok] Bölmə 2
+- "Hasanova / Guliyev sənə 👋 göndərdi" fits the written greeting; "Qonşu tələbə / İş yoldaşı ona salam verir" gives the gap line to a bystander with a stranger voice (no learner line in another voice); u2d5_c17 hints "-ova, yoxsa -ov?" teach the method without handing the answer (the name is in the prompt, the ending rule is the lesson); u2d8_c13 REVIEW reply "I'm thirty-two." answers the learner's "And you?"; "avtobusun nömrəsi" removes the taxi mismatch; "Rol oyunu: kafedə ofisiantsan" marks the role switch. Refutations 2-1, 2-4a, 2-10, 2-11 are acceptable ("Thanks!" in advance is natural; Mammadov/Mammadova pair is the lesson's point).
+
+### 3-F. [ok] Bölmə 3
+- u3d6_c05/c09/c11, u3d5b_c06, u3d5a_c08 ("göstərir"), u3d7_c12 ("çox az bilirsən. Qısa cavab yaz." no longer gives the answer): all natural Azerbaijani, scenes fit. Refutation 3-5 (different men on different calls) is correct.
+
+### 3-G. [ok] Bölmə 4
+- Tessa/İlora/Lamir lines re-distributed in u4d4 main/review (F asks "Are you from Baku?", G "Is this your brother?", B "Is she Turkish?"; review stranger M / G / B) - roles consistent with the who_says list ("Are you from Baku?" friend, "Is he from Baku?" boy, "Is this your father?" girl). u4d5_c10/c13 no longer name Tessa for the stranger-classmate question (heard: Kurs yoldaşı, strangerF) and keep canon (Tessa's brother/sister not claimed by a stranger). u4d6 form "{F:gen} anasının və atasının yaşı" with labels "Anasının/Atasının yaşı" = Tessa's parents 50/55, grammar correct. Nigar reply "Nice!" instead of "Hi, Nigar!" (no name repeat). u4d3 / u4d2a / u4d7 "üç nəfər oxuyur" prompts fine. Refutation 4-3 is moot after the coordinator's Sabina/Kamil edit; 4-5 known.
+
+### 3-H. [ok] Bölmə 5
+- Kafe instead of ofis/hotel for Tessa and for the shared-items cards; bag black / phone blue / cup red are consistent with the earlier-fixed canon; "{G} oğlunun" (İlora has a son) and "{B} qızının" (Lamir has a daughter) fit; u5x_c08 black bag audio and hearing options updated consistently (answer and distractors both changed); u5d8 "What color is it?" with "rəfdəki fincanı göstərib" removes the out-of-nowhere "my cup". Refutation 5-9 (hotel/airport are plan settings) acceptable.
+
+### 3-I. [ok] Bölmə 6
+- u6x_c02 now Lamir offers the drink (boy voice "Coffee or tea?", Here you go!); u6 exam match "Are you hungry? No, I'm not. I'm full." for İlora; pools "Do you like milk? No, I don't." (İlora; matches canon - no milk for Tessa/İlora confirmed by who_says and cards), "Bread or cheese? Cheese, please." Tessa (friend voice), "I like apples" with "meyvə şirəsi", drink "coffee" with "Oh, nice! ☕" (boy) - not in conflict, the learner's favourite is a free choice and this pool card dictates it only as a typed example (other cards say "Hər içki olar").
+- The extra distractor "Yes, I like." in u6x match and the wrong-English options ("I am like apples.", "I'm not like milk.") are spoken by the narrator as before; confirm the owner wants wrong English recorded (existing practice).
+
+### Counts (Round 3): must-fix 0, should-fix 1 (3-A), ok 8 (3-B to 3-I).
+
+---
+
+## Round 3 Final
+
+- [ok] 3-A fixed: `unit4/lesson8.ts:136` now "He's twenty. — 20; He's twelve. — 12."; no other "twenty — 40/30/14" mismatch in the added diff lines (grep).
+- [ok] Re-read of the whole round-3 diff against the rules: no new contradiction (Elvin engineer/20 only; Nigar thirty doctor; Sabina/Kamil/Dilara unique; stranger voices match gender; learner's own lines not in another person's voice; hints do not give answers).
+- [ok] check-all: 64 pass, 0 errors, 0 packages missing.
+
+Counts (Round 3 Final): must-fix 0, should-fix 0, ok 3.

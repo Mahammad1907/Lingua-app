@@ -142,7 +142,7 @@ export const lesson1a: DesignLesson = {
       variants: [other('Söhbətin sırası düz deyil.', ex("Excuse me. Four, please. → Sorry? Say that again, please. → Four, please. Thank you! → You're welcome.", 'Sən eşitmədin və təkrar istədin; qız yenə dedi və təşəkkür etdi.', "Sorry? Say that again, please. — eşitmədin; Thank you! — You're welcome.", 'Sorry? Say that again, please.'))],
       review: {
         title: 'Söhbəti sırala', why: 'Sifariş, təkrar, təşəkkür və cavab düz sıradadır.', hint: 'Düşün: eşitməyən nə deyir və bundan sonra nə olur?',
-        prompt: 'Kafedə səs-küy var.\nBalonlara toxun, söhbəti sıraya düz.',
+        prompt: 'Rol oyunu: kafedə ofisiantsan, səs-küy var.\nBalonlara toxun, söhbəti sıraya düz.',
         rows: [{ en: '1', az: 'Hello! One tea, please.', from: 'other', voice: 'strangerM' }, { en: '2', az: 'Sorry? Say that again, please.', from: 'me' }, { en: '3', az: 'One tea, please. Thank you!', from: 'other', voice: 'strangerM' }, { en: '4', az: "You're welcome.", from: 'me' }],
         extra: [],
         variants: [other('Söhbətin sırası düz deyil.', ex("Hello! One tea, please. → Sorry? Say that again, please. → One tea, please. Thank you! → You're welcome.", 'Sən eşitmədin və təkrar istədin; oğlan sifarişi yenə dedi.', "Sorry? Say that again, please. — eşitmədin; Thank you! — You're welcome.", 'One tea, please.'))],

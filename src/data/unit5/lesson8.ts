@@ -174,10 +174,10 @@ export const lesson8: DesignLesson = {
       variants: [other('Bir sualın cavabı yerində deyil.', ex("What's this? — It's a charger.; Is this your notebook? — No, it isn't. It's {NE:B}'s.; Where's {NE:B}? — He's at work.", 'Nədir? — əşyanın adı; sənindir? — Yes/No; haradadır? — yer.', "What's this? — It's a charger.", "Where's {NE:B}? — He's at work."))],
       review: {
         title: 'Söhbət', why: '{G:gen} hər sualına uyğun cavab verdin.',
-        prompt: '{G} tələsir, kafedə əşyalarını axtarır və səndən soruşur.\nHər suala uyğun cavabı seç.',
-        rows: [{ en: 'Where are my keys?', az: "They're in your bag.", from: 'G' }, { en: 'What color is my cup?', az: "It's red.", from: 'G' }, { en: 'Can I have a pen, please?', az: 'Sure. Here you go.', from: 'G' }],
+        prompt: '{G} tələsir, kafedə əşyalarını axtarır, rəfdəki fincanı göstərib səndən soruşur.\nHər suala uyğun cavabı seç.',
+        rows: [{ en: 'Where are my keys?', az: "They're in your bag.", from: 'G' }, { en: 'What color is it?', az: "It's red.", from: 'G' }, { en: 'Can I have a pen, please?', az: 'Sure. Here you go.', from: 'G' }],
         extra: ["I'm at work."],
-        variants: [other('Bir sualın cavabı yerində deyil.', ex("Where are my keys? — They're in your bag.; What color is my cup? — It's red.; Can I have a pen, please? — Sure. Here you go.", 'Çox əşyanın yeri — They’re; rəng — It’s red; xahiş — Sure. Here you go.', "Where are my keys? — They're in your bag.", 'Can I have a pen, please? — Sure. Here you go.'))],
+        variants: [other('Bir sualın cavabı yerində deyil.', ex("Where are my keys? — They're in your bag.; What color is it? — It's red.; Can I have a pen, please? — Sure. Here you go.", 'Çox əşyanın yeri — They’re; rəng — It’s red; xahiş — Sure. Here you go.', "Where are my keys? — They're in your bag.", 'Can I have a pen, please? — Sure. Here you go.'))],
       },
     },
     {
@@ -271,7 +271,7 @@ export const lesson8: DesignLesson = {
       ],
       review: {
         title: 'Söhbəti tamamla', why: 'Ayaqqabılar çoxdur: They’re under the bed.', hint: 'shoes bir əşyadır, yoxsa çox? It’s, yoxsa They’re?',
-        prompt: '{B} evdə ayaqqabılarını axtarır, {G:abl} soruşur. Ayaqqabılar çarpayının altındadır.\nHansı cavab uyğundur?',
+        prompt: '{B} {G:gen} evində ayaqqabılarını axtarır, {G:abl} soruşur. Ayaqqabılar çarpayının altındadır.\nHansı cavab uyğundur?',
         dialog: [{ from: 'B', text: 'Where are my shoes?' }],
         gap: { speaker: 'G', before: '', after: '' },
         options: ["They're under the bed.", "It's under the bed.", 'They is under the bed.'], answer: "They're under the bed.",

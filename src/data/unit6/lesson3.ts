@@ -127,8 +127,8 @@ export const lesson3: DesignLesson = {
       variants: [other('Söhbətin sırası düz deyil.', ex("Do you like bananas? → No, I don't. → Oranges? → Yes! I like oranges.", 'Əvvəl sual və cavab, sonra yeni təklif və cavab.', "Do you like bananas? — No, I don't.", 'I like oranges. — Me too!'))],
       review: {
         title: 'Söhbəti sırala', why: 'Sual, cavab, ikinci sual və cavab düz sıradadır.', hint: 'Əvvəl “bu nədir?”, sonra adı; “sevirsən?” sualından sonra cavab.',
-        prompt: 'Ofisdə {B} {F:gen} masasındakı meyvəni görür.\nBalonlara toxun, söhbəti sıraya düz.',
-        rows: [{ en: '1', az: "What's this?", from: 'B' }, { en: '2', az: "It's an orange.", from: 'F' }, { en: '3', az: 'Do you like oranges?', from: 'B' }, { en: '4', az: 'Yes, I do!', from: 'F' }],
+        prompt: 'Ofisdə {B} {G:gen} masasındakı meyvəni görür.\nBalonlara toxun, söhbəti sıraya düz.',
+        rows: [{ en: '1', az: "What's this?", from: 'B' }, { en: '2', az: "It's an orange.", from: 'G' }, { en: '3', az: 'Do you like oranges?', from: 'B' }, { en: '4', az: 'Yes, I do!', from: 'G' }],
         extra: [],
         variants: [other('Söhbətin sırası düz deyil.', ex("What's this? → It's an orange. → Do you like oranges? → Yes, I do!", 'Əvvəl sual və cavab, sonra ikinci sual və cavab.', "What's this? — It's an orange.", 'Do you like oranges? — Yes, I do!'))],
       },

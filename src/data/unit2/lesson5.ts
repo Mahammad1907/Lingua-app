@@ -193,7 +193,7 @@ export const lesson5Part2: DesignLesson = {
     },
     {
       type: 'choice', id: 'u2d5_c09', number: 9, title: 'Sözü tamamla', why: '-ova ilə bitən soyad qadınındır — Ms.', hint: 'Soyadın sonuna bax: -ova, yoxsa -ov?',
-      prompt: 'Kursun yeni müəllimi gəldi, soyadı Hasanova.\nOna salam verirsən. Hansı söz çatmır?', gap: { voice: 'strangerM', before: 'Hello,', after: 'Hasanova!' },
+      prompt: 'Kursun yeni müəllimi gəldi, soyadı Hasanova.\nQonşu tələbə ona salam verir. Hansı söz çatmır?', gap: { voice: 'strangerM', before: 'Hello,', after: 'Hasanova!' },
       options: ['Ms.', 'Mr.', 'last'], answer: 'Ms.',
       variants: [
         pick('Mr.', '“Mr.” kişiyə deyilir.', ex('Ms.', 'Hasanova — qadın soyadıdır, ona “Ms.” deyilir.', 'Mr. Hasanov — kişi; Ms. Hasanova — qadın.', 'Hello, Ms. Hasanova!')),
@@ -201,7 +201,7 @@ export const lesson5Part2: DesignLesson = {
       ],
       review: {
         title: 'Sözü tamamla', why: '-ov/-yev ilə bitən soyad kişinindir — Mr.', hint: 'Soyadın sonuna bax: -yeva, yoxsa -yev?',
-        prompt: 'Ofisdə yeni müdirin soyadı Guliyev.\nOna salam verirsən. Hansı söz çatmır?', gap: { voice: 'strangerF', before: 'Hello,', after: 'Guliyev!' },
+        prompt: 'Ofisdə yeni müdirin soyadı Guliyev.\nİş yoldaşı ona salam verir. Hansı söz çatmır?', gap: { voice: 'strangerF', before: 'Hello,', after: 'Guliyev!' },
         options: ['Ms.', 'first', 'Mr.'], answer: 'Mr.',
         variants: [
           pick('Ms.', '“Ms.” qadına deyilir.', ex('Mr.', 'Guliyev — kişi soyadıdır, ona “Mr.” deyilir.', 'Mr. Guliyev — kişi; Ms. Guliyeva — qadın.', 'Hello, Mr. Guliyev!')),
@@ -210,25 +210,25 @@ export const lesson5Part2: DesignLesson = {
       },
     },
     {
-      type: 'voice', id: 'u2d5_c17', number: 6, title: 'Salam ver', why: 'Müəllimə nəzakətlə salam verdin.', hint: 'Qadın müəllimdir — soyaddan əvvəl hansı söz gəlir?',
-      prompt: 'Dərsdən əvvəl yeni müəllim sinfə gəlir. O qadındır, soyadı Hasanova.\nOna nəzakətlə salam ver.', reply: 'Hello! Nice to meet you.',
+      type: 'voice', id: 'u2d5_c17', number: 6, title: 'Salam ver', why: 'Müəllimə nəzakətlə salam verdin.', hint: 'Soyadın sonuna bax: -ova, yoxsa -ov? Soyaddan əvvəl hansı söz gəlir?',
+      prompt: 'Dərsdən əvvəl yeni müəllim sinfə gəlir, soyadı Hasanova.\nOna nəzakətlə salam ver.', reply: 'Hello! Nice to meet you.',
       rule: greet('Ms', 'Hasanova'),
       variants: [other('Hello, Ms. Hasanova!', ex('Hello, Ms. Hasanova!', 'Qadın müəllimə “Ms.” və soyadla müraciət edirsən.', 'Ms. Hasanova — qadın; Mr. Hasanov — kişi.', 'Hello, Ms. Hasanova!'))],
       review: {
-        title: 'Salam ver', why: 'Müdirə nəzakətlə salam verdin.', hint: 'Müdir kişidir — soyaddan əvvəl hansı söz gəlir?',
-        prompt: 'Ofisdə yeni müdirin yanına gedirsən. O kişidir, soyadı Guliyev.\nOna nəzakətlə salam ver.', reply: 'Hi! How are you?',
+        title: 'Salam ver', why: 'Müdirə nəzakətlə salam verdin.', hint: 'Soyadın sonuna bax: -yev, yoxsa -yeva? Soyaddan əvvəl hansı söz gəlir?',
+        prompt: 'Ofisdə yeni müdirin yanına gedirsən, soyadı Guliyev.\nOna nəzakətlə salam ver.', reply: 'Hi! How are you?',
         rule: greet('Mr', 'Guliyev'),
         variants: [other('Hello, Mr. Guliyev!', ex('Hello, Mr. Guliyev!', 'Kişi müdirə “Mr.” və soyadla müraciət edirsən.', 'Mr. Guliyev — kişi; Ms. Guliyeva — qadın.', 'Hello, Mr. Guliyev!'))],
       },
     },
     {
       type: 'write', id: 'u2d5_c16', number: 7, title: 'Mesajda salam yaz', why: 'Müəllimə nəzakətlə salam yazdın.', hint: 'Soyad -ova ilə bitir — kimə yazırsan?',
-      prompt: 'Kursun müəllimi Hasanovaya ilk dəfə mesaj yazırsan.\nOna nəzakətlə salam yaz.', placeholder: 'Mesajını yaz',
+      prompt: 'Kursun müəllimi Hasanova sənə 👋 göndərdi.\nOna nəzakətlə salam yaz.', placeholder: 'Mesajını yaz',
       chat: { partner: 'Hasanova (müəllim)', from: 'other', voice: 'strangerF', lines: [{ from: 'other', voice: 'strangerF', text: '👋' }] }, rule: greet('Ms', 'Hasanova'),
       variants: [other('Hello, Ms. Hasanova!', ex('Hello, Ms. Hasanova!', 'Hasanova qadın soyadıdır — “Ms.” və soyad yazılır.', 'Ms. Hasanova — qadın; Mr. Hasanov — kişi.', 'Hello, Ms. Hasanova!'))],
       review: {
         title: 'Mesajda salam yaz', why: 'Müdirə nəzakətlə salam yazdın.', hint: 'Soyad -yev ilə bitir — kimə yazırsan?',
-        prompt: 'Yeni müdirin Guliyevə ilk dəfə mesaj yazırsan.\nOna nəzakətlə salam yaz.', placeholder: 'Mesajını yaz',
+        prompt: 'Yeni müdir Guliyev sənə 👋 göndərdi.\nOna nəzakətlə salam yaz.', placeholder: 'Mesajını yaz',
         chat: { partner: 'Guliyev (müdir)', from: 'other', voice: 'strangerM', lines: [{ from: 'other', voice: 'strangerM', text: '👋' }] }, rule: greet('Mr', 'Guliyev'),
         variants: [other('Hello, Mr. Guliyev!', ex('Hello, Mr. Guliyev!', 'Guliyev kişi soyadıdır — “Mr.” və soyad yazılır.', 'Mr. Guliyev — kişi; Ms. Guliyeva — qadın.', 'Hello, Mr. Guliyev!'))],
       },

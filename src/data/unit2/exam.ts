@@ -90,8 +90,8 @@ export const exam: DesignLesson = {
       variants: [other('Rəqəmləri bir-bir yoxla.', ex('0773021599', '“oh” sıfırdır; nömrə rəqəm-rəqəm deyilir.', "It's oh seven seven… — 077; It's seven seven… — 77.", "It's oh seven seven, three oh two, one five, nine nine."))],
     },
     {
-      type: 'choice', id: 'u2x_c10', number: 10, title: 'Sözü tamamla', why: '-yeva ilə bitən soyad qadınındır — Ms.',
-      prompt: 'Kursun yeni müəlliminin soyadı Hasanova.\nOna salam verirsən. Hansı söz çatmır?', gap: { voice: 'strangerM', before: 'Hello,', after: 'Hasanova!' },
+      type: 'choice', id: 'u2x_c10', number: 10, title: 'Sözü tamamla', why: '-ova ilə bitən soyad qadınındır — Ms.',
+      prompt: 'Kursun yeni müəlliminin soyadı Hasanova.\nQonşu tələbə ona salam verir. Hansı söz çatmır?', gap: { voice: 'strangerM', before: 'Hello,', after: 'Hasanova!' },
       options: ['Mr.', 'Ms.', 'first'], answer: 'Ms.',
       variants: [
         pick('Mr.', '“Mr.” kişiyə deyilir.', ex('Ms.', 'Hasanova — qadın soyadıdır, ona “Ms.” deyilir.', 'Mr. Hasanov — kişi; Ms. Hasanova — qadın.', 'Hello, Ms. Hasanova!')),

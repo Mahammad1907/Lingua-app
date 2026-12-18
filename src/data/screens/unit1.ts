@@ -59,7 +59,7 @@ function talkOver(id: string, prompt: string, role: { name: string; mood: string
   const first = review ? old.review : old;
   const farewell = goal(['farewell'], ['Bye!', 'Goodbye!']);
   return {
-    prompt, why: 'Tanışlığa cavab verdin, halını dedin və sağollaşdın.',
+    prompt, why: 'Tanışlığa cavab verdin və halını dedin.',
     dialogue: {
       role,
       steps: [
@@ -102,7 +102,7 @@ export const unit1Screens: Record<string, ScreenOverride> = {
       title: 'Qeydləri qonaqlara ver', screen: 'R1.kime',
       why: 'Gedənə sağollaşma, xoş sözə cavab, hal sualına cavab.',
       hint: 'Qonağa bax: gedir, sənə xoş söz deyib, yoxsa halını soruşur?',
-      prompt: 'Ziyafət bitir. {G} qonaqlara yenə qeyd yazıb.\nHər qeydi uyğun qonağa ver.',
+      prompt: 'Ziyafət davam edir, Ali isə gedir. {G} qonaqlara yenə qeyd yazıb.\nHər qeydi uyğun qonağa ver.',
       people: [{ id: 'ali', label: 'Ali' }, { id: 'meet', label: 'Xoş söz deyən qonaq' }, { id: 'nora', label: 'Nora' }],
       guests: { ali: { art: 'curly', door: 'out' }, meet: { art: 'glasses', says: 'Nice to meet you!' }, nora: { art: 'bun', says: 'How are you?' } },
       chips: ["I'm fine, thanks.", 'Goodbye!', 'You too!'],

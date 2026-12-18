@@ -210,9 +210,9 @@ export const lesson7: DesignLesson = {
       review: {
         title: 'Mesajlara cavab', why: 'Hər mesaja uyğun cavabı verdin.',
         prompt: 'Səhər işdəsən. Telefonunda üç mesaj var: {G}, {F} və {B} yazıb.\nHər mesaja uyğun cavabı seç.',
-        rows: [{ en: 'Where are you?', az: "I'm at work.", from: 'G' }, { en: 'Is this your bag?', az: "No, it isn't.", from: 'F' }, { en: 'What color is your phone?', az: "It's black.", from: 'B' }],
+        rows: [{ en: 'Where are you?', az: "I'm at work.", from: 'G' }, { en: 'Is this your bag?', az: "No, it isn't.", from: 'F' }, { en: 'What color is your phone?', az: "It's blue.", from: 'B' }],
         extra: ['Here you go.'],
-        variants: [other('Bir mesajın cavabı yerində deyil.', ex("Where are you? — I'm at work.; Is this your bag? — No, it isn't.; What color is your phone? — It's black.", 'Səni soruşana at work; “sənindir?” sualına No, it isn’t; rəngi soruşana rəngi de: It’s black.', "Where are you? — I'm at work.", "What color is your phone? — It's black."))],
+        variants: [other('Bir mesajın cavabı yerində deyil.', ex("Where are you? — I'm at work.; Is this your bag? — No, it isn't.; What color is your phone? — It's blue.", 'Səni soruşana at work; “sənindir?” sualına No, it isn’t; rəngi soruşana rəngi de: It’s blue.', "Where are you? — I'm at work.", "What color is your phone? — It's blue."))],
       },
     },
     {

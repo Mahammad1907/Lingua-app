@@ -88,7 +88,7 @@ export const lesson1: DesignLesson = {
     },
     {
       type: 'voice', id: 'u6d1_c02', speaker: 'F', number: 2, title: 'Səslə cavab', why: 'Qələm səndədir: Yes, I do. Here you go.', hint: 'Əvvəl nəyisə soruşana “hə, məndədir” de. Sonra əşyanı verəndə deyilən ifadəni de.',
-      prompt: '{F} {G:gen} qapısında səni görür. Dünən axşam yazmışdın ki, onun qələmi səndədir.\nCavab ver və qələmi ver.', audio: 'Hi! Do you have my pen?', reply: 'Thanks!',
+      prompt: '{F} {G:gen} qapısında sənə yaxınlaşır. Dünən axşam yazmışdın ki, onun qələmi səndədir.\nCavab ver və qələmi ver.', audio: 'Hi! Do you have my pen?', reply: 'Thanks!',
       rule: said(GIVE_BACK, 'Yes, I do. Here you go.', 'Here you go.', 'Here you are.'),
       variants: [...giveMistakes('Qələm', 'Do you have my pen? — Yes, I do. Here you go.'), other('Yes, I do. Here you go.', ex('Yes, I do. Here you go.', 'Əşya səndədirsə, Yes, I do. deyib verirsən: Here you go.', 'Do you have my pen? — Yes, I do. Here you go.', 'Do you have my pen? — Yes, I do. Here you go.'))],
       review: {
@@ -187,7 +187,7 @@ export const lesson1: DesignLesson = {
     },
     {
       type: 'write', id: 'u6d1_c10', number: 10, title: 'Mesaj yaz', why: 'Seçdiyin içkinin adını yazdın.', hint: 'Yes yazma — seçdiyin şeyin adı, sonra please.',
-      prompt: '{B} kafedədir və sənə içki almaq istəyir. O sənə yazır.\nİkisindən birini seç və sözlərdən cavab qur.', placeholder: 'Sözlərə toxun', choices: ['juice', 'coffee'],
+      prompt: 'Səhər yeməyindən sonra {B} kafedən sənə yazır, sənə içki almaq istəyir.\nİkisindən birini seç və sözlərdən cavab qur.', placeholder: 'Sözlərə toxun', choices: ['juice', 'coffee'],
       chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: "Hi! I'm at the cafe. Coffee or juice?" }], reply: 'OK! 👍' },
       tiles: ['Yes,', 'Juice,', 'please', 'Coffee,', '.', 'thanks'], rule: said(`(?:${choose('juice')})|(?:${choose('coffee')})`, 'Juice, please.', 'Coffee, please.'),
       variants: [...chooseMistakes('juice', '', 'Juice, please.', 'Coffee or juice? — Juice, please.', ['juice', 'coffee']), other('Juice, please.', ex('Juice, please. / Coffee, please.', 'Seçim sualına seçdiyin şeyin adı ilə cavab verirsən.', 'Juice, please. — şirə, zəhmət olmasa.', 'Coffee or juice? — Juice, please.'))],

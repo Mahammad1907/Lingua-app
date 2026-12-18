@@ -94,7 +94,7 @@ export const exam: DesignLesson = {
     },
     {
       type: 'match', mode: 'reply', id: 'u4x_c08', number: 8, title: 'Cavab cütü', why: 'Hər suala uyğun qısa cavabı tapdın.',
-      prompt: 'Ailə yeməyində üç nəfər sənə suallar verir.\nSuala toxun, sonra onun cavabını seç.',
+      prompt: 'Ailə yeməyində üç nəfər sənə suallar verir. Masada kiçik oğlan da var.\nSuala toxun, sonra onun cavabını seç.',
       rows: [{ en: 'Do you have a brother?', az: 'Yes, I do.', from: 'F' }, { en: 'Is she your sister?', az: 'Yes, she is.', from: 'G' }, { en: 'How old is he?', az: "He's ten.", from: 'B' }],
       extra: ['Yes, I am.'],
       variants: [other('Bir sualın cavabı yerində deyil.', ex("Do you have a brother? — Yes, I do.; Is she your sister? — Yes, she is.; How old is he? — He's ten.", 'Do ilə suala do ilə, Is she ilə suala she is ilə, yaş sualına yaşla cavab verilir.', "Do you have a brother? — Yes, I do.; How old is he? — He's ten.", 'Is she your sister? — Yes, she is.'))],

@@ -130,7 +130,7 @@ export const lesson3: DesignLesson = {
       variants: [other('Bir cümlənin mənası yerində deyil.', ex('What’s your name? — Adın nədir?; Nice to meet you. — Tanış olduğuma şadam.; You too. — Mən də.', 'Əvvəl ad soruşulur, sonra xoş söz deyilir və ona cavab verilir.', 'Nice to meet you. — tanışlığın xoş sözü; You too. — ona cavab.', "What's your name? I'm [ad]. Nice to meet you! — You too!"))],
       review: {
         title: 'Kim nə dedi?', why: 'Tanışlığın cümlələrini tanıdın.', hint: 'Əvvəl ən əmin olduğun cümləni yerinə qoy.', prompt: 'Başqa tanışlıq.\nHər cümləyə mənasını qoş.',
-        rows: [{ en: 'Hi!', az: 'Salam!', from: 'G' }, { en: 'My name is [ad]', az: 'Mənim adım [ad]-dır.', from: 'other', voice: 'strangerM' }, { en: 'Nice to meet you.', az: 'Tanış olduğuma şadam.' }],
+        rows: [{ en: 'Hi!', az: 'Salam!' }, { en: 'My name is [ad]', az: 'Mənim adım [ad]-dır.', from: 'other', voice: 'strangerM' }, { en: 'Nice to meet you.', az: 'Tanış olduğuma şadam.' }],
         extra: ['Mən də.'],
         variants: [other('Bir cümlənin mənası yerində deyil.', ex('Hi! — Salam!; My name is [ad] — Mənim adım [ad]-dır.; Nice to meet you. — Tanış olduğuma şadam.', 'Hi salam verir, My name is adını deyir, Nice to meet you isə xoş sözdür.', 'My name is [ad] — adını demək; Nice to meet you. — xoş söz.', 'Hi! My name is [ad]. Nice to meet you!'))],
       },

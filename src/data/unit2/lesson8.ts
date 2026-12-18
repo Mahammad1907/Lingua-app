@@ -195,7 +195,7 @@ export const lesson8: DesignLesson = {
       variants: [...AGE_MISTAKES, other("I'm [yaş]. And you?", ex("I'm twenty-five. And you?", 'Yaşından sonra “And you?” ilə sualı qaytarırsan.', "I'm twenty-five. — yaş; And you? — qarşı sual.", "I'm thirty. And you?"))],
       review: {
         title: 'Yaşını de və soruş', why: 'Yaşını dedin və sualı qaytardın.', hint: 'Əvvəl yaşını de, sonra qısa qarşı sualı əlavə et.',
-        prompt: 'Kurs yoldaşın formanı doldurur və soruşur.\nYaşını de və ondan da soruş (istəsən, istənilən yaş).', audio: 'Hi! How old are you?', reply: 'Nice!',
+        prompt: 'Kurs yoldaşın formanı doldurur və soruşur.\nYaşını de və ondan da soruş (istəsən, istənilən yaş).', audio: 'Hi! How old are you?', reply: "I'm thirty-two.",
         rule: own(AGE_RETURN, "I'm twenty-five. And you?"),
         variants: [...AGE_MISTAKES, other("I'm [yaş]. And you?", ex("I'm twenty-five. And you?", 'Yaşından sonra “And you?” ilə sualı qaytarırsan.', "I'm twenty-five. — yaş; And you? — qarşı sual.", "I'm thirty. And you?"))],
       },

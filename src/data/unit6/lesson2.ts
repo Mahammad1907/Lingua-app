@@ -159,7 +159,7 @@ export const lesson2: DesignLesson = {
     },
     {
       type: 'write', id: 'u6d2_c10', number: 9, title: 'Mesaj yaz', why: 'Suala uyğun cavab yazdın.', hint: 'Sual Do ilə başlayır. Cavabda hansı köməkçi söz gəlir? Sevirsənmi, yox?',
-      prompt: '{B} hələ kafedədir, sənə içki almaq istəyir. O sənə yazır.\nÖz cavabını yaz.', placeholder: 'Mesajını yaz', choices: ['yes', 'no'],
+      prompt: '{B} yenə yazır: o hələ kafedədir və sənə içki almaq istəyir.\nÖz cavabını yaz.', placeholder: 'Mesajını yaz', choices: ['yes', 'no'],
       chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: "Hi! I'm at the cafe. Do you like juice?" }], reply: 'Oh, OK! 😄' },
       rule: said(likeOrNot('juice', 'coffee'), 'Yes, I do. I like juice.', 'Yes, I do.', "No, I don't.", "No, I don't. I don't like juice.", "I don't like juice."),
       variants: [contradiction('juice', 'Yes, I do. I like juice.', 'Do you like juice? — Yes, I do.'),

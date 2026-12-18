@@ -189,8 +189,8 @@ export const lesson1Design: DesignLesson = {
       },
     },
     {
-      type: 'write', id: 'd1_c09', why: '{B} gedir — ona Bye və ya Goodbye yaraşır.', scenes: ['d1/boy-leaving'], number: 10, title: '{B:dat} kömək et', prompt: '{B} görüşü bitirib gedir və mesajda “Hello!” yazır.\nOnun yerinə uyğun sağollaşma yaz.',
-      placeholder: 'Uyğun ifadəni yaz', rule: farewell, hint: 'Gedən adam salam verir, yoxsa sağollaşır?',
+      type: 'write', id: 'd1_c09', why: '{B} gedir — ona Bye və ya Goodbye yaraşır.', scenes: ['d1/boy-leaving'], number: 10, title: '{B:dat} kömək et', prompt: '{B} görüşü bitirib gedir.\nOna mesajla sağollaş.',
+      placeholder: 'Uyğun ifadəni yaz', rule: farewell, hint: 'Gedən dostuna nə yazırsan?',
       variants: [
         { match: { goal: 'greet' }, short: 'Bu ifadə salamlaşmaq üçündür. Burada görüş bitir və sağollaşmaq lazımdır.', explain: {
           answers: 'Goodbye! / Bye!', reason: '{B} gedir, salam isə görüşü bitirmir.',
@@ -200,8 +200,8 @@ export const lesson1Design: DesignLesson = {
           rule: 'İfadəni vəziyyətin başlanmasına və ya bitməsinə uyğun seç.', example: '{B} qapıdan çıxarkən “Goodbye!” deyir.' } },
       ],
       review: {
-        scenes: ['d1/boy-party-leaving'], title: '{B:dat} kömək et', prompt: '{B} qonaqlıqdan çıxıb gedir və mesajda “Hi!” yazır. Onun yerinə uyğun sağollaşma yaz.', placeholder: 'Uyğun ifadəni yaz', rule: farewell,
-        hint: 'Gedən adam salam verir, yoxsa sağollaşır?',
+        scenes: ['d1/boy-party-leaving'], title: '{B:dat} kömək et', prompt: '{B} qonaqlıqdan çıxıb gedir. Ona mesajla sağollaş.', placeholder: 'Uyğun ifadəni yaz', rule: farewell,
+        hint: 'Gedən dostuna nə yazırsan?',
         variants: [
           { match: { goal: 'greet' }, short: 'Bu ifadə salamlaşmaq üçündür. Burada görüş bitir və sağollaşmaq lazımdır.', explain: {
             answers: 'Goodbye! / Bye!', reason: '{B} gedir, salam isə görüşü bitirmir.',
@@ -216,19 +216,19 @@ export const lesson1Design: DesignLesson = {
       type: 'two', id: 'd1_c10', why: 'Əvvəldə salam, sonda sağollaşma.', number: 11, title: 'İki mesajı özün yaz',
       prompt: 'Bu gün tanışınla görüşəcəksən.\nİki qısa mesaj yaz.',
       hint: 'Birinci mesajda görüş başlayır, ikincidə bitir.',
-      thread: { partner: 'Tanışın', from: 'B', lines: [{ from: 'B', text: '👋' }], pills: ['14:00 · Görüşdən əvvəl', '☕ Görüş bitdi · 16:30'], replies: ['😊', '👋'] },
+      thread: { partner: 'Tanışın', from: 'B', lines: [{ from: 'B', text: '👋' }], pills: ['14:00 · Görüşdən əvvəl', '☕ Görüş bitir · 16:30'], replies: ['😊', '👋'] },
       fields: [
         { id: 'd1_c10a', label: 'Görüşdən əvvəl', placeholder: 'Salamını yaz', rule: greet, purpose: 'salam vermək', empty: 'Birinci mesajı da yaz.' },
-        { id: 'd1_c10b', label: 'Görüşdən sonra', placeholder: 'Sağollaşmanı yaz', rule: farewell, purpose: 'sağollaşmaq', empty: 'İkinci mesajı da yaz.' },
+        { id: 'd1_c10b', label: 'Ayrılarkən', placeholder: 'Sağollaşmanı yaz', rule: farewell, purpose: 'sağollaşmaq', empty: 'İkinci mesajı da yaz.' },
       ],
       variants: twoVariants,
       review: {
         scenes: ['d1/video-start', 'd1/video-end'], title: 'İki mesajı özün yaz', prompt: 'Video zəngdən əvvəl salam, sonra sağollaşma mesajı yaz.',
         hint: 'Birinci mesajda zəng başlayır, ikincidə bitir.',
-        thread: { partner: 'Tanışın', from: 'B', lines: [{ from: 'B', text: '👋' }], pills: ['19:00 · Zəngdən əvvəl', '📹 Zəng bitdi · 19:20'], replies: ['😊', '👋'] },
+        thread: { partner: 'Tanışın', from: 'B', lines: [{ from: 'B', text: '👋' }], pills: ['19:00 · Zəngdən əvvəl', '📹 Zəng bitir · 19:20'], replies: ['😊', '👋'] },
         fields: [
           { id: 'd1_c10a', label: 'Zəngdən əvvəl', placeholder: 'Salamını yaz', rule: greet, purpose: 'salam vermək', empty: 'Birinci mesajı da yaz.' },
-          { id: 'd1_c10b', label: 'Zəngdən sonra', placeholder: 'Sağollaşmanı yaz', rule: farewell, purpose: 'sağollaşmaq', empty: 'İkinci mesajı da yaz.' },
+          { id: 'd1_c10b', label: 'Zəng bitəndə', placeholder: 'Sağollaşmanı yaz', rule: farewell, purpose: 'sağollaşmaq', empty: 'İkinci mesajı da yaz.' },
         ],
         variants: twoVariants, // T8 uses the same explanations as card 10
       },

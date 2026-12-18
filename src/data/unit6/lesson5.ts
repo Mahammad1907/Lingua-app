@@ -50,7 +50,7 @@ export const lesson5: DesignLesson = {
   notices,
   cards: [
     {
-      type: 'intro', id: 'u6d5_c01', badge: SECTION, subtitle: 'Günortadan sonradır, dil kafesindəsən. {B} də yeməyə gəlib. Kafe işçisi masaya yaxınlaşır.', start: 'Dərsə başla',
+      type: 'intro', id: 'u6d5_c01', badge: SECTION, subtitle: 'Axşama yaxındır, dil kafesindəsən. {B} də yeməyə gəlib. Kafe işçisi masaya yaxınlaşır.', start: 'Dərsə başla',
       goals: [
         { icon: 'chat', text: 'Kafedə yemək istəyə bilirəm.' },
         { icon: 'wave', text: '“Başqa nəsə?” sualına cavab verə bilirəm.' },

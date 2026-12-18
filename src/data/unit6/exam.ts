@@ -43,8 +43,8 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'voice', id: 'u6x_c02', speaker: 'F', number: 2, title: 'Səslə cavab', why: 'Seçdiyin içkinin adını dedin.',
-      prompt: 'Səhər ofisdə {F} içki hazırlayır və səndən soruşur.\nİkisindən birini seç və cavab ver.', audio: 'Coffee or tea?', reply: 'Here you go!', choices: ['coffee', 'tea'],
+      type: 'voice', id: 'u6x_c02', speaker: 'B', number: 2, title: 'Səslə cavab', why: 'Seçdiyin içkinin adını dedin.',
+      prompt: 'Səhər ofisdə {B} içki hazırlayır və səndən soruşur.\nİkisindən birini seç və cavab ver.', audio: 'Coffee or tea?', reply: 'Here you go!', choices: ['coffee', 'tea'],
       rule: said(`(?:${choose('coffee')})|(?:${choose('tea')})`, 'Coffee, please.', 'Tea, please.', 'Can I have a coffee, please?'),
       variants: [
         ...chooseMistakes('coffee', '', 'Coffee, please.', 'Coffee or tea? — Coffee, please.', ['coffee', 'tea']),
@@ -193,9 +193,9 @@ export const exam: DesignLesson = {
     {
       type: 'match', mode: 'reply', id: 'u6x_c16', number: 16, title: 'Mesajlara cavab', why: 'Hər mesaja uyğun cavabı verdin.',
       prompt: 'Axşam evdəsən. Telefonunda üç mesaj var: {F}, {B} və {G} yazıb.\nHər mesaja uyğun cavabı seç.',
-      rows: [{ en: "What's your favorite drink?", az: 'My favorite drink is tea.', from: 'F' }, { en: 'Do you like cake?', az: 'Yes, I do.', from: 'B' }, { en: 'More soup?', az: "No, thanks. I'm full.", from: 'G' }],
-      extra: ['Yes, I am.'],
-      variants: [other('Bir mesajın cavabı yerində deyil.', ex("What's your favorite drink? — My favorite drink is tea.; Do you like cake? — Yes, I do.; More soup? — No, thanks. I'm full.", 'What’s your favorite…? — My favorite… is…; Do you like…? — Yes, I do.; doymusansa — No, thanks. I’m full.', "What's your favorite drink? — My favorite drink is tea.", "More soup? — No, thanks. I'm full."))],
+      rows: [{ en: "What's your favorite drink?", az: 'My favorite drink is tea.', from: 'F' }, { en: 'Do you like cake?', az: 'Yes, I do.', from: 'B' }, { en: 'Are you hungry?', az: "No, I'm not. I'm full.", from: 'G' }],
+      extra: ['Yes, I like.'],
+      variants: [other('Bir mesajın cavabı yerində deyil.', ex("What's your favorite drink? — My favorite drink is tea.; Do you like cake? — Yes, I do.; Are you hungry? — No, I'm not. I'm full.", 'What’s your favorite…? — My favorite… is…; Do you like…? — Yes, I do.; Are you…? — No, I’m not. doymusansa: I’m full.', "What's your favorite drink? — My favorite drink is tea.", "Are you hungry? — No, I'm not. I'm full."))],
     },
   ],
   result: {

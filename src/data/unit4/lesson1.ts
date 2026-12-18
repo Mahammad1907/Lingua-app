@@ -109,7 +109,7 @@ export const lesson1: DesignLesson = {
     },
     {
       type: 'choice', id: 'u4d1_c16', number: 7, title: 'Sözü tamamla', why: 'This ilə is gəlir: This is my friend.', hint: 'Bir nəfəri təqdim edir — “-dır” üçün hansı söz lazımdır?',
-      prompt: 'Parkda {f} yanındakı qızı sənə təqdim edir.\nHansı söz çatmır?', gap: { speaker: 'F', before: 'Hi! This', after: 'my friend.' },
+      prompt: 'Qapıda {f} yanındakı qızı sənə təqdim edir.\nHansı söz çatmır?', gap: { speaker: 'F', before: 'Hi! This', after: 'my friend.' },
       options: ['is', 'are', 'am'], answer: 'is',
       variants: [
         pick('are', 'This ilə are olmur: is gəlir.', ex('is', 'Bir nəfəri təqdim edəndə This is deyilir.', 'This is my friend. — düzdür; This are my friend. — olmur.', 'This is my friend.')),
@@ -127,7 +127,7 @@ export const lesson1: DesignLesson = {
     },
     {
       type: 'write', id: 'u4d1_c07', number: 7, title: 'Mesaj yaz', why: 'This is my friend. — dostunu təqdim etdin.', hint: 'Təqdim cümləsi bu dərsin ilk söz kartındakı kimi başlayır.',
-      prompt: 'Qrupa öz dostunu əlavə etdin.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
+      prompt: 'Söhbətə öz dostunu əlavə etdin.\nSözlərdən cavab qur.', placeholder: 'Sözlərə toxun',
       chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Hi!' }] },
       tiles: ['This', 'is', 'my', 'friend', '.', 'are', "I'm"], rule: exact('This is my friend.'),
       variants: [

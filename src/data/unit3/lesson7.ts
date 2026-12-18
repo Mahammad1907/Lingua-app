@@ -227,13 +227,13 @@ export const lesson7_2: DesignLesson = {
     },
     {
       type: 'write', id: 'u3d7_c12', number: 12, title: 'Dialoqu tamamla', why: '“a little” — bir az.', hint: 'Bəli de və nə qədər bildiyini iki sözlə əlavə et.',
-      prompt: 'Yeni tanış yazır. Sən ingiliscə bir az bilirsən.\nQısa cavab yaz: bəli, bir az.', placeholder: 'Cavabını yaz',
+      prompt: 'Yeni tanış yazır. İngiliscə çox az bilirsən.\nQısa cavab yaz.', placeholder: 'Cavabını yaz',
       chat: { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: 'Hi! Do you speak English?' }] },
       rule: exact('Yes, a little.', 'Yes, I do. A little.', 'Yes, I do, a little.', 'A little.', 'Yes, I speak a little English.', 'Yes, I speak English a little.', 'Yes, a little English.'),
       variants: [noLittle, other('Yes, a little.', ex('Yes, a little.', 'Bəli deyirsən və “a little” ilə bir az bildiyini bildirirsən.', "Yes, a little. — bir az; Yes, I do. — bilirəm.", 'Do you speak English? — Yes, a little.'))],
       review: {
         title: 'Dialoqu tamamla', why: '“a little” — bir az.', hint: 'Bəli de və nə qədər bildiyini iki sözlə əlavə et.',
-        prompt: 'Qrup çatında soruşurlar. Rusca bir az bilirsən.\nQısa cavab yaz.', placeholder: 'Cavabını yaz',
+        prompt: 'Qrup çatında soruşurlar. Rusca çox az bilirsən.\nQısa cavab yaz.', placeholder: 'Cavabını yaz',
         chat: { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: 'Hello! Do you speak Russian?' }] },
         rule: exact('Yes, a little.', 'Yes, I do. A little.', 'Yes, I do, a little.', 'A little.', 'Yes, I speak a little Russian.', 'Yes, I speak Russian a little.', 'Yes, a little Russian.'),
         variants: [{ ...noLittle, explain: ex('Yes, a little.', '“little”dən əvvəl “a” gəlir: a little — bir az.', 'Yes, a little. — düzdür; Yes, little. — olmur.', 'Do you speak Russian? — Yes, a little.') },

@@ -57,7 +57,7 @@ export const lesson2: DesignLesson = {
       review: {
         title: 'Sualı qur', why: 'Sual düzgün sıradadır: phone number.', hint: 'Azərbaycancada “telefon nömrəsi” necə sıralanır? İngiliscə də elədir.',
         prompt: 'Yeni iş yoldaşına mesaj yazırsan.\nSözlərdən nömrəsini soruşan sual qur.', placeholder: 'Sözlərə toxun',
-        chat: { partner: 'Yeni iş yoldaşı', from: 'other', voice: 'strangerM', lines: [{ from: 'other', voice: 'strangerM', text: 'Hello! How are you?' }] },
+        chat: { partner: 'Yeni iş yoldaşı', from: 'other', voice: 'strangerM', lines: [{ from: 'other', voice: 'strangerM', text: 'Hello!' }] },
         tiles: ['phone', "What's", 'your', 'number', 'is', 'name', '?'], rule: exact("What's your phone number?"),
         variants: [other("Sıra: What's your phone number?", ex("What's your phone number?", 'Əvvəl “phone”, sonra “number” gəlir.', "What's your phone number? — nömrə; What's your name? — ad.", "Excuse me, what's your phone number?"))],
       },
@@ -235,7 +235,7 @@ export const lesson2Part2: DesignLesson = {
         pick('name', 'Burada ad yox, nömrənin düzlüyü soruşulur.', ex('right', 'Sual nömrə haqqındadır, ad haqqında deyil.', "Yes, that's right. — düzdür; My name is [ad] — ad.", "Yes, that's right.")),
       ],
       review: {
-        title: 'Söhbəti tamamla', why: 'Yavaş danışmağı xahiş etdin.', hint: 'Nömrə çox sürətli idi — nə xahiş edirsən?',
+        title: 'Söhbəti tamamla', why: 'Qız yavaş danışmağı xahiş etdi.', hint: 'Nömrə çox sürətli idi — qız nə xahiş edir?',
         prompt: 'Ofisdə nömrə mübadiləsi. Əskik sözü seç.',
         dialog: [{ from: 'other', voice: 'strangerF', text: "What's your phone number?" }, { from: 'other', voice: 'strangerM', text: "It's oh seven oh, two two one, eight eight, three oh." }],
         gap: { voice: 'strangerF', before: 'Sorry? More', after: ', please.' }, options: ['slowly', 'again', 'right'], answer: 'slowly',

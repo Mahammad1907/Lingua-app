@@ -54,7 +54,7 @@ export const unit1Exam: DesignLesson[] = [{
       ],
     },
     {
-      type: 'voice', id: 'u1x_c05', number: 5, title: 'Danış: adını soruş', why: 'Yeni tanışın adını soruşdun.',
+      type: 'voice', id: 'u1x_c05', number: 5, title: 'Danış: adını soruş', why: 'Tanışın adını soruşdun.',
       prompt: 'Kafedə növbədə yanındakı qadını kursdan tanıyırsan, amma adını bilmirsən.\nOnun adını soruş.', rule: goal(['askName'], ["What's your name?"]),
       variants: [
         insteadOf('introduce', 'Sən öz adını dedin, onunkunu soruşmadın.', ex("What's your name?", '“My name is [ad]” sənin adındır, sual deyil.', 'My name is [ad] — öz adın; What’s your name? — onun adı.', "Hi! What's your name?")),
@@ -88,11 +88,11 @@ export const unit1Exam: DesignLesson[] = [{
       ],
     },
     {
-      type: 'write', id: 'u1x_c09', number: 9, title: 'Mesaj yaz', why: 'Özünü təqdim etdin və tanışlığa cavab verdin.',
+      type: 'write', id: 'u1x_c09', number: 9, title: 'Mesaj yaz', why: 'Özünü təqdim etdin və tanışlığa xoş söz dedin.',
       prompt: 'Yeni həmkar sənə yazır.\nOna cavab yaz və özünü təqdim et.', placeholder: 'Mesajını yaz',
-      chat: { partner: 'Yeni həmkar', from: 'other', lines: [{ from: 'other', text: 'Hello! Nice to meet you.', voice: 'strangerF' }] },
-      rule: goal(['introduce', 'meet'], ["Hi! I'm [ad]. Nice to meet you too!", 'Hello! My name is [ad]. You too!']),
-      variants: [other('Adını yaz və tanışlığa cavab ver.', ex("Hi! I'm [ad]. Nice to meet you too!", 'İki şey lazımdır: özünü təqdim etmək və “Nice to meet you” sözünə cavab vermək.', "I'm [ad]. — özünü təqdim etmək; You too! — “Nice to meet you” sözünə cavab.", 'Nice to meet you! — You too!'))],
+      chat: { partner: 'Yeni həmkar', from: 'other', lines: [{ from: 'other', text: "Hello! I'm Dilara.", voice: 'strangerF' }] },
+      rule: goal(['introduce', 'meet'], ["Hi! I'm [ad]. Nice to meet you!", 'Hello! My name is [ad]. Nice to meet you!']),
+      variants: [other('Adını yaz və tanışlığa xoş söz de.', ex("Hi! I'm [ad]. Nice to meet you!", 'İki şey lazımdır: özünü təqdim etmək və adlar deyiləndən sonra “Nice to meet you” demək.', 'I’m [ad]. — özünü təqdim etmək; Nice to meet you! — ad deyiləndən sonra xoş söz.', "Hello! I'm [ad]. Nice to meet you!"))],
     },
     {
       type: 'voice', id: 'u1x_c10', number: 10, title: 'Danış: kömək istə', why: 'Başa düşmədiyini dedin və təkrar istədin.',
@@ -118,7 +118,7 @@ export const unit1Exam: DesignLesson[] = [{
     },
     {
       type: 'write', id: 'u1x_c13', number: 13, title: 'Mesaj yaz', why: 'Bir mesajda təşəkkür etdin və sağollaşdın.',
-      prompt: 'İşdə həmkarın sənə kömək etdi və evə getdi.\nOna bir mesaj yaz: həm təşəkkür et, həm sağollaş.', placeholder: 'Mesajını yaz',
+      prompt: 'İşdə həmkarın sənə kömək etdi və indi evə gedir.\nOna bir mesaj yaz: həm təşəkkür et, həm sağollaş.', placeholder: 'Mesajını yaz',
       rule: goal(['thanks', 'farewell'], ['Thank you! Goodbye!', 'Thanks! Bye!']),
       variants: [other('Mesajda həm təşəkkür, həm sağollaşma olsun.', ex('Thank you! Goodbye!', 'Kömək edən adam gedir: əvvəl təşəkkür edirsən, sonra sağollaşırsan.', 'Thank you! / Thanks! — təşəkkür; Goodbye! / Bye! — sağollaşma.', 'Thanks! Bye!'))],
     },

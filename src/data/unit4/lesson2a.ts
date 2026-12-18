@@ -158,7 +158,7 @@ export const lesson2a_2: DesignLesson = {
       variants: [other('Bir məna yerində deyil.', ex('This is my mother. — anam; This is my father. — atam; This is my brother. — qardaşım.', 'Cümlənin sonundakı söz kimin olduğunu göstərir: mother, father, brother.', 'This is my mother. — ana; This is my father. — ata.', 'This is my brother.'))],
       review: {
         title: 'Kim nə dedi?', why: 'Hər cümlənin mənasını tapdın.', hint: 'Cümlənin sonundakı ailə sözünə fikir ver.',
-        prompt: 'Video zəngdə {f} yeni şəkillər göstərir.\nHər cümləni mənasına uyğun gətir.',
+        prompt: 'Albomun yeni şəkillərinin altındakı yazıları üç nəfər oxuyur.\nHər cümləni mənasına uyğun gətir.',
         rows: [{ en: 'This is my brother.', az: 'Bu mənim qardaşımdır.', from: 'F' }, { en: 'This is my mother.', az: 'Bu mənim anamdır.', from: 'G' }, { en: 'This is my father.', az: 'Bu mənim atamdır.', from: 'B' }],
         extra: ['Bu mənim ailəmdir.'],
         variants: [other('Bir məna yerində deyil.', ex('This is my brother. — qardaşım; This is my mother. — anam; This is my father. — atam.', 'Cümlənin sonundakı söz kimin olduğunu göstərir: brother, mother, father.', 'This is my mother. — ana; This is my father. — ata.', 'This is my brother.'))],
@@ -199,8 +199,8 @@ export const lesson2a_2: DesignLesson = {
         pick('I', 'I “mən” deməkdir, “mənim” deyil.', ex('my', 'Ailə üzvündən əvvəl “mənim” mənasında my gəlir.', "my sister — mənim bacım; I'm Tom. — mən Tomam.", 'This is my sister.')),
       ],
       review: {
-        title: 'Sözü tamamla', why: 'Ailə üzvündən əvvəl “mənim” — my gəlir.', hint: 'Şəkildəki qardaş sənindir — Dərs 1-dəki “mənim dostum” ifadəsini xatırla.',
-        prompt: 'Ofisdə iş yoldaşına telefonundakı şəkli göstərirsən. Şəkildə sənin qardaşın var.\nHansı söz çatmır?', gap: { speaker: 'B', before: 'Hi! This is', after: 'brother.' },
+        title: 'Sözü tamamla', why: 'Ailə üzvündən əvvəl “mənim” — my gəlir.', hint: 'Şəkildəki qardaş danışanındır — Dərs 1-dəki “mənim dostum” ifadəsini xatırla.',
+        prompt: 'Video zəngdə {B} qardaşının şəklini göstərir.\nHansı söz çatmır?', gap: { speaker: 'B', before: 'Hi! This is', after: 'brother.' },
         options: ['I', 'my', 'me'], answer: 'my',
         variants: [
           pick('me', 'me “mən” mənasındadır, “mənim” deyil.', ex('my', 'Ailə üzvündən əvvəl “mənim” mənasında my gəlir.', 'my brother — mənim qardaşım; Me too. — mən də.', 'This is my brother.')),

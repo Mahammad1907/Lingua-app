@@ -42,7 +42,7 @@ export const exam: DesignLesson = {
     },
     {
       type: 'write', id: 'u5x_c03', number: 3, title: 'Mesaj yaz', why: 'Dəftər {G:gen}dir: No, it isn’t. It’s {NE:G}’s.',
-      prompt: '{F} ofisdən dəftərin şəklini göndərir. Bu, sənin yox, {G:gen} dəftəridir.\nCavab yaz.', placeholder: 'Mesajını yaz',
+      prompt: '{F} kafedən dəftərin şəklini göndərir. Bu, sənin yox, {G:gen} dəftəridir.\nCavab yaz.', placeholder: 'Mesajını yaz',
       chat: { partner: '{F}', from: 'F', lines: [{ from: 'F', text: 'Is this your notebook?' }], reply: 'Oh, OK!' },
       rule: said(String.raw`^no[,!.]?\s*(?:(?:it\s+isn't|it\s+is\s+not|it's\s+not)\s*[.!,]?\s*)?it(?:'s|\s+is)\s+(?:{NE:G}|ilora|elora)'s(?:\s+notebook)?\s*[.!]?$`, "No, it isn't. It's {NE:G}'s.", "No, it's {NE:G}'s."),
       variants: [
@@ -98,12 +98,12 @@ export const exam: DesignLesson = {
       ],
     },
     {
-      type: 'choice', id: 'u5x_c08', heard: { who: 'B' }, number: 8, title: 'Dinlə və anla', why: '“My bag is brown.” — çantam qəhvəyidir.',
-      prompt: 'Kafedə itmiş əşyalar rəfi var. {B} sənə çantasını təsvir edir.\n{B} nə deyir?', audio: 'My bag is brown.',
-      options: ['Çantam qaradır.', 'Çantam qəhvəyidir.', 'Çantam yaşıldır.'], answer: 'Çantam qəhvəyidir.',
+      type: 'choice', id: 'u5x_c08', heard: { who: 'B' }, number: 8, title: 'Dinlə və anla', why: '“My bag is black.” — çantam qaradır.',
+      prompt: 'Kafedə itmiş əşyalar rəfi var. {B} sənə çantasını təsvir edir.\n{B} nə deyir?', audio: 'My bag is black.',
+      options: ['Çantam qaradır.', 'Çantam qəhvəyidir.', 'Çantam yaşıldır.'], answer: 'Çantam qaradır.',
       variants: [
-        pick('Çantam qaradır.', 'Səsdə black yox, brown var.', ex('Çantam qəhvəyidir.', 'brown — qəhvəyi, black — qara.', 'My bag is brown. — qəhvəyi; My bag is black. — qara.', 'My bag is brown.'), 'hearing'),
-        pick('Çantam yaşıldır.', 'Səsdə green yox, brown var.', ex('Çantam qəhvəyidir.', 'brown — qəhvəyi, green — yaşıl.', 'My bag is brown. — qəhvəyi; My bag is green. — yaşıl.', 'My bag is brown.'), 'hearing'),
+        pick('Çantam qəhvəyidir.', 'Səsdə brown yox, black var.', ex('Çantam qaradır.', 'black — qara, brown — qəhvəyi.', 'My bag is black. — qara; My bag is brown. — qəhvəyi.', 'My bag is black.'), 'hearing'),
+        pick('Çantam yaşıldır.', 'Səsdə green yox, black var.', ex('Çantam qaradır.', 'black — qara, green — yaşıl.', 'My bag is black. — qara; My bag is green. — yaşıl.', 'My bag is black.'), 'hearing'),
       ],
     },
     {
@@ -143,7 +143,7 @@ export const exam: DesignLesson = {
     },
     {
       type: 'write', id: 'u5x_c12', number: 12, title: 'Mesaj yaz', why: 'Harada olduğunu və telefonun yerini yazdın.',
-      prompt: 'Axşamdır, sən evdəsən. {B} telefonunu sizdə unudub.\nİki sualına da cavab yaz (telefonun yerini özün seç).', placeholder: 'Mesajını yaz',
+      prompt: 'Axşamdır, sən evdəsən. {B} telefonunu sizdə unudub, iş yoldaşının telefonundan yazır.\nİki sualına da cavab yaz (telefonun yerini özün seç).', placeholder: 'Mesajını yaz',
       chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: "Hi! I'm at work. Where are you?" }, { from: 'B', text: "Where's my phone?" }], reply: 'OK!' },
       rule: said(String.raw`${LEAD_PLACE}(?:${AT_HOME}[,!.]?\s*(?:and\s+)?${PHONE_AT}|${PHONE_AT}[,!.]?\s*(?:and\s+)?${AT_HOME})${TAIL}`, "I'm at home. It's on the table.", "I'm at home. Your phone is here."),
       variants: [

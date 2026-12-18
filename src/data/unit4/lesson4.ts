@@ -112,14 +112,14 @@ export const lesson4: DesignLesson = {
     },
     {
       type: 'match', mode: 'reply', id: 'u4d4_c07', number: 7, title: 'Cavab cütü', why: 'Hər suala uyğun qısa cavabı tapdın.', hint: 'Sualın ilk iki sözünə bax: cavabda hansı söz qayıdır?',
-      prompt: 'Video zəngdə üç nəfər şəkildəki qadın haqqında və sənin haqqında suallar verir.\nSuala toxun, sonra onun cavabını seç.',
-      rows: [{ en: 'Is this your brother?', az: 'Yes, it is.', from: 'F' }, { en: 'Are you from Baku?', az: 'Yes, I am.', from: 'G' }, { en: 'Is she Turkish?', az: 'Yes, she is.', from: 'B' }],
+      prompt: 'Video zəngdə üç nəfər şəkildəki adamlar haqqında və sənin haqqında suallar verir.\nSuala toxun, sonra onun cavabını seç.',
+      rows: [{ en: 'Are you from Baku?', az: 'Yes, I am.', from: 'F' }, { en: 'Is this your brother?', az: 'Yes, it is.', from: 'G' }, { en: 'Is she Turkish?', az: 'Yes, she is.', from: 'B' }],
       extra: ["No, I don't."],
       variants: [other('Bir cavab yerində deyil.', ex('Is this your brother? — Yes, it is.; Are you from Baku? — Yes, I am.; Is she Turkish? — Yes, she is.', 'Sualdakı söz cavabda qayıdır: this → it, you → I, she → she.', 'Is this your brother? — Yes, it is.; Are you from Baku? — Yes, I am.', 'Is this your sister? — Yes, it is.'))],
       review: {
         title: 'Cavab cütü', why: 'Hər suala uyğun qısa cavabı tapdın.', hint: 'Əvvəl this olan sualı tap.',
         prompt: 'Ailə yeməyində üç nəfər albomdakı şəxs haqqında və sənin haqqında suallar verir.\nSuala toxun, sonra onun cavabını seç.',
-        rows: [{ en: 'Is this your father?', az: 'Yes, it is.', from: 'other' }, { en: 'Is he from Baku?', az: 'Yes, he is.', from: 'G' }, { en: 'Do you speak English?', az: 'Yes, I do.', from: 'B' }],
+        rows: [{ en: 'Do you speak English?', az: 'Yes, I do.', from: 'other', voice: 'strangerM' }, { en: 'Is this your father?', az: 'Yes, it is.', from: 'G' }, { en: 'Is he from Baku?', az: 'Yes, he is.', from: 'B' }],
         extra: ['Yes, I am.'],
         variants: [other('Bir cavab yerində deyil.', ex('Is this your father? — Yes, it is.; Is he from Baku? — Yes, he is.; Do you speak English? — Yes, I do.', 'Sualdakı söz cavabda qayıdır: this → it, he → he, do → do.', 'Is this your father? — Yes, it is.; Do you speak English? — Yes, I do.', 'Is this your sister? — Yes, it is.'))],
       },

@@ -118,7 +118,7 @@ export const lesson8: DesignLesson = {
     },
     {
       type: 'voice', id: 'u6d8_c06', number: 6, title: 'Səslə cavab', why: 'Nəzakətlə bir şey də istədin.', hint: 'Başqa nəsə istəyirsən: Yes, + seçdiyin yemək + please. Can I have… da olar.',
-      prompt: 'İşçi çayını verir və soruşur. Sən acsan, bir şey də istəyirsən.\nMenyudan seç və istə.', audio: 'Here you go! Anything else?', reply: 'Sure!', choices: ['sandwich', 'salad'],
+      prompt: 'İşçi içkini verir və soruşur. Sən acsan, bir şey də istəyirsən.\nMenyudan seç və istə.', audio: 'Here you go! Anything else?', reply: 'Sure!', choices: ['sandwich', 'salad'],
       rule: said(`(?:${haveA('sandwich')})|(?:${haveA('salad')})`, 'Can I have a sandwich, please?', 'Yes, a salad, please.'),
       variants: [
         ...onlyWhen(String.raw`\bsandwich\b`, askMistakes('sandwich', 'Can I have a sandwich, please?', 'Anything else? — Can I have a sandwich, please?')),
@@ -146,9 +146,9 @@ export const lesson8: DesignLesson = {
       review: {
         title: 'Söhbət', why: '{G:gen} hər sualına uyğun cavab verdin.',
         prompt: '{G:gen} evində {G} sənə suallar verir.\nHər sualına uyğun cavabı seç.',
-        rows: [{ en: 'Are you hungry?', az: "No, I'm not. I'm full.", from: 'G' }, { en: "What's your favorite drink?", az: 'My favorite drink is tea.', from: 'G' }, { en: 'Do you like oranges?', az: "No, I don't.", from: 'G' }],
+        rows: [{ en: 'Are you hungry?', az: "No, I'm not. I'm full.", from: 'G' }, { en: "What's your favorite drink?", az: 'My favorite drink is tea.', from: 'G' }, { en: 'Do you like lemons?', az: "No, I don't.", from: 'G' }],
         extra: ['Yes, I do.'],
-        variants: [other('Bir cavab yerində deyil.', ex("Are you hungry? — No, I'm not. I'm full.; What's your favorite drink? — My favorite drink is tea.; Do you like oranges? — No, I don't.", 'Doymusansa — I’m full.; What’s your favorite…? — My favorite… is…; Do you like…? — No, I don’t.', "Are you hungry? — No, I'm not. I'm full.", "What's your favorite drink? — My favorite drink is tea."))],
+        variants: [other('Bir cavab yerində deyil.', ex("Are you hungry? — No, I'm not. I'm full.; What's your favorite drink? — My favorite drink is tea.; Do you like lemons? — No, I don't.", 'Doymusansa — I’m full.; What’s your favorite…? — My favorite… is…; Do you like…? — No, I don’t.', "Are you hungry? — No, I'm not. I'm full.", "What's your favorite drink? — My favorite drink is tea."))],
       },
     },
     {

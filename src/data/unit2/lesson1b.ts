@@ -149,7 +149,7 @@ export const lesson1b: DesignLesson = {
       ],
       review: {
         title: 'Mesaj yaz', why: 'Təşəkkürə cavab verdin.', hint: 'Kimsə sənə təşəkkür edəndə nə deyirsən?',
-        prompt: 'İş yoldaşına taksinin nömrəsini yazdın. O təşəkkür edir.\nOna cavab ver.', placeholder: 'Cavabını yaz',
+        prompt: 'İş yoldaşına avtobusun nömrəsini yazdın. O təşəkkür edir.\nOna cavab ver.', placeholder: 'Cavabını yaz',
         chat: { partner: 'İş yoldaşı', from: 'other', voice: 'strangerF', lines: [{ from: 'other', voice: 'strangerF', text: 'Eight? Thanks!' }] }, rule: welcome,
         variants: [other('Təşəkkürə cavab yaz.', ex("You're welcome.", 'Kimsə təşəkkür edəndə “Dəyməz” deyirsən.', "Thanks! — You're welcome.", "Thank you! — You're welcome."))],
       },

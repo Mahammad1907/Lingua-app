@@ -67,7 +67,7 @@ export const lesson6: DesignLesson = {
       variants: [...LIVE_MISTAKES, other('I live in + şəhər.', ex('I live in [şəhər]', 'Harada yaşadığını I live in ilə deyirsən.', "I live in Baku. — yaşayıram; I'm from Baku. — Bakıdanam.", 'Where do you live? — I live in London.'))],
       review: {
         title: 'Səslə cavab', why: 'Harada yaşadığını dedin.', hint: '“-da” ingiliscə şəhərdən əvvəl ayrıca gəlir.',
-        prompt: 'Şəhər turu avtobusunda bələdçi hər kəsdən soruşur.\nHarada yaşadığını de.', audio: 'And you? Where do you live?', reply: 'OK, thanks!',
+        prompt: 'Şəhər turu avtobusunda bələdçi bir-bir hamıdan soruşur, növbə sənindir.\nHarada yaşadığını de.', audio: 'And you? Where do you live?', reply: 'OK, thanks!',
         rule: myCity,
         variants: [...LIVE_MISTAKES, other('I live in + şəhər.', ex('I live in [şəhər]', 'Harada yaşadığını I live in ilə deyirsən.', "I live in Paris. — yaşayıram; I'm from Paris. — Parisdənəm.", 'Where do you live? — I live in Baku.'))],
       },
@@ -187,7 +187,7 @@ export const lesson6_2: DesignLesson = {
       variants: [andNotBut("I'm from Tbilisi, but I live in Baku."), ...LIVE_MISTAKES, other("I'm from Tbilisi, but I live in Baku.", ex("I'm from Tbilisi, but I live in Baku.", 'Əvvəl from + şəhər, sonra but, sonra I live in + şəhər.', "I'm from Tbilisi. — haradan; I live in Baku. — harada.", "I'm from Istanbul, but I live in Baku."))],
       review: { scenes: [],
         title: 'Mesaj yaz', why: 'Haradan olduğunu və harada yaşadığını but ilə birləşdirdin.', hint: 'Əvvəl haradan olduğun, sonra “amma”, sonra harada yaşadığın.',
-        prompt: 'Bakıdansan, amma Londonda yaşayırsan.\nSözlərdən cümlə qur.', placeholder: 'Sözlərə toxun',
+        prompt: 'Rol oyunu: kafedə tanış olduğun adama sonra mesaj yazırsan; Bakıdansan, amma Londonda yaşayırsan.\nSözlərdən cümlə qur.', placeholder: 'Sözlərə toxun',
         tiles: ['live', "I'm", 'Baku,', 'from', 'but', 'in', 'I', 'London', 'and', 'at', '.'], rule: fromBut('Baku', 'London'),
         variants: [andNotBut("I'm from Baku, but I live in London."), ...LIVE_MISTAKES, other("I'm from Baku, but I live in London.", ex("I'm from Baku, but I live in London.", 'Əvvəl from + şəhər, sonra but, sonra I live in + şəhər.', "I'm from Baku. — haradan; I live in London. — harada.", "I'm from Istanbul, but I live in Baku."))],
       },
@@ -208,7 +208,7 @@ export const lesson6_2: DesignLesson = {
       ],
       review: {
         title: 'Sözü tamamla', why: '“here” — burada, yəni Tbilisidə.', hint: 'Kafe hansı şəhərdədir? Bəs kişi indi haradadır?',
-        prompt: 'Tbilisidə kafedəsən. Yeni tanış kişi özü haqqında danışır.\nHansı söz çatmır?', gap: { speaker: 'other', before: "I'm from Germany, but I live", after: '.' },
+        prompt: 'Rol oyunu: Tbilisidə kafedəsən. Yeni tanış kişi özü haqqında danışır.\nHansı söz çatmır?', gap: { speaker: 'other', before: "I'm from Germany, but I live", after: '.' },
         options: ['from', 'here', 'in'], answer: 'here',
         variants: [
           pick('in', '“in”dən sonra şəhərin adı gəlməlidir.', ex('here', 'Şəhərin adı yoxdur — onda “burada”: here.', 'I live here. — burada; I live in Tbilisi. — Tbilisidə.', "I'm from Berlin, but I live here.")),
