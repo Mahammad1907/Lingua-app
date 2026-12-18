@@ -22,7 +22,7 @@ import { Alert, BackHandler, Keyboard, KeyboardAvoidingView, Platform, Pressable
 import { Text } from '../AppText';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { ChoiceTask, DesignLesson as Lesson, DesignTask, GivePerson, IntroCard, StrangerVoice, TwoTask, Who } from '../../data/designLessonTypes';
-import { SCENE_GROW, SCENE_SCREENS } from '../../data/designLessonTypes';
+import { SCENE_GROW, SCENE_SCREENS, isW1Screen } from '../../data/designLessonTypes';
 import { useUserStore } from '../../store/userStore';
 import { carryKey, useCarryStore } from '../../store/carryStore';
 import { mixedKey, pickMixed } from '../../utils/mixedPractice';
@@ -393,7 +393,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const rawAudio = task && (task.type === 'choice' || task.type === 'write' || task.type === 'voice' || task.type === 'drag' || task.type === 'profile') ? task.audio : undefined;
   const audio = rawAudio?.replace(/^(?:\{[A-Za-z:]+\}|[^\s:]*[əğıöüşçƏĞİÖÜŞÇ][^\s:]*):\s+/, '');
   /** V2 W1 “Səsli mesaja yaz”: the voice message sits in the chat, the answer is sent with ↑ (no Yoxla). */
-  const w1 = task?.type === 'write' && task.screen === 'W1.sesli';
+  const w1 = task?.type === 'write' && isW1Screen(task.screen);
   /** V2 L1 “Kimə?”: three people's lines instead of one recording (each heard from its own bubble). */
   const give = task?.type === 'choice' ? task.give : undefined;
   /** The recording must be heard (or its text shown) before the answer can be given. */
@@ -418,6 +418,9 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
 
   // Each new card starts at full size and only shrinks as far as it must (no back-and-forth).
   const cardKey = `${showResult ? 'result' : reviewing ? `r${reviewStep}` : index}`;
+  /** V2 W1.qaralama: the draft is in the field when the card (or its practice try) starts; the learner fixes it there. */
+  const draftText = task?.type === 'write' && task.screen === 'W1.qaralama' ? task.draft?.text : undefined;
+  useEffect(() => { if (draftText) setText(draftText); }, [cardKey, practice.stage === 1, draftText]); // eslint-disable-line react-hooks/exhaustive-deps
   // Fərdi plan timer, keyed on the card (not the task id): the same task coming back right after itself (the retry)
   // is a new showing; a re-render of one card (the retry builds a new object each time) is not.
   const timerKey = task ? `${cardKey}:${task.id}` : '';
@@ -477,7 +480,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   const learning = current?.type === 'word' || current?.type === 'teach';
   // W1 (owner rule 25, 18 Dec 2026): the chat starts right under the task line like the other screens, not in the middle;
   // with the result panel open the free room goes above it instead, so the chat stands right on the panel (option C, below).
-  const w1Screen = Boolean(current && 'screen' in current && current.screen === 'W1.sesli');
+  const w1Screen = Boolean(current && 'screen' in current && isW1Screen(current.screen));
   const centred = learning || (isTask(current) && !w1Screen);
   // Söhbəti sırala / tamamla boards shrink in steps (TalkFit: full → medium → light → tight), 4 Dec 2026.
   const talkBoard = Boolean(task && task.type === 'match' && task.mode === 'order');

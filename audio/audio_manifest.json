@@ -378,7 +378,8 @@
    "say": "Hello. How are you?",
    "sources": [
     "a1_en_b1_v2_d5/d5_c09/review",
-    "a1_en_b1_v2_d7/d7_c11"
+    "a1_en_b1_v2_d7/d7_c11",
+    "a1_en_b1_v2_d4/d4_p1/review"
    ]
   },
   {
@@ -494,7 +495,8 @@
    "text": "Hi! How are you?",
    "say": "Hi. How are you?",
    "sources": [
-    "a1_en_b1_v2_d7/d7_c11/review"
+    "a1_en_b1_v2_d7/d7_c11/review",
+    "a1_en_b1_v2_d4/d4_c06"
    ]
   },
   {
@@ -4157,7 +4159,8 @@
    "text": "Hello! How are you?",
    "say": "Hello. How are you?",
    "sources": [
-    "a1_en_b1_v2_d8/d8_c10/review"
+    "a1_en_b1_v2_d8/d8_c10/review",
+    "a1_en_b1_v2_d4/d4_c06/review"
    ]
   },
   {
@@ -13235,7 +13238,8 @@
    "text": "I'm OK, thanks.",
    "say": "I'm OK, thanks.",
    "sources": [
-    "a1_en_b1_v2_d4/d4_p1/review"
+    "a1_en_b1_v2_d4/d4_p1/review",
+    "a1_en_b1_v2_d4/d4_p1"
    ]
   },
   {
@@ -25202,7 +25206,8 @@
    "sources": [
     "a1_en_b1_v2_d4/d4_c09/review",
     "a1_en_b1_v2_d4/d4_p1/review",
-    "a1_en_b1_v2_d8/d8_c08"
+    "a1_en_b1_v2_d8/d8_c08",
+    "a1_en_b1_v2_d4/d4_p1"
    ]
   },
   {
