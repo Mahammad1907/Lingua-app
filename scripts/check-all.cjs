@@ -17,6 +17,7 @@ const dir = __dirname;
 const withOld = process.argv.includes('--old');
 const files = fs.readdirSync(dir).filter(f => /^check-.*\.cjs$/.test(f) && f !== 'check-all.cjs').sort();
 const rows = { pass: [], fail: [], pkg: [], old: [] };
+const details = []; // a failing check's last lines (in CI the one-line reason alone may not say which assertion)
 for (const file of files) {
   if (OLD[file] && !withOld) { rows.old.push(`${file} — ${OLD[file]}`); continue; }
   const run = spawnSync(process.execPath, [path.join(dir, file)], { encoding: 'utf8', timeout: 300000, cwd: path.join(dir, '..') });
@@ -27,6 +28,7 @@ for (const file of files) {
   else {
     const reason = out.split('\n').find(l => /AssertionError|Error:|yoxlanmalıdır|FAIL/.test(l)) || `exit ${run.status ?? 'timeout'}`;
     rows.fail.push(`${file} — ${reason.trim().slice(0, 160)}`);
+    details.push(`— ${file}:\n${out.trim().split('\n').slice(-25).join('\n')}`);
   }
 }
 const list = (title, items) => items.length && console.log(`\n${title} (${items.length}):\n  ${items.join('\n  ')}`);
@@ -35,4 +37,5 @@ list('SƏHV', rows.fail);
 list('Paket yoxdur (npm install olan kompüterdə işlət)', rows.pkg);
 list('Köhnə — işlədilmədi (--old ilə işlədilir)', rows.old);
 list('Keçdi', rows.pass);
+if (details.length) console.log(`\nSəhvlərin mətni:\n${details.join('\n\n')}`);
 process.exit(rows.fail.length ? 1 : 0);
