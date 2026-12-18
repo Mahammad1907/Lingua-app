@@ -11,6 +11,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { resolveNames } from '../../config/characters';
 import Icon, { type IconName } from './Icons';
 import { d, radius, shadow, font } from './theme';
+import { Reading } from './Reading';
 
 /** Light tap feedback (25 Nov 2026): selections, ▶, speed, Kömək, ↑ send. Never throws. */
 export const tapHaptic = () => { void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}); };
@@ -166,7 +167,7 @@ export function GlossBody({ word, reading, meaning, role, context, isNew, rate, 
     <View style={s.glossHead}>
       <View style={{ flex: 1, gap: 2 }}>
         <Text accessibilityRole="header" style={s.glossWord}>{word}</Text>
-        {reading ? <Text style={s.glossReading}>{reading}</Text> : null}
+        {reading ? <Reading text={reading} left style={s.glossReading} /> : null}
       </View>
       <Pressable accessibilityRole="button" accessibilityLabel={`Sürət ${rate}x. Dəyişmək üçün toxun`} onPress={() => { tapHaptic(); onRate(); }} hitSlop={6} style={({ pressed }) => [s.slowPill, s.slowPillSmall, pressed && { opacity: .8 }]}>
         <Text style={s.slowPillText}>{rate}x</Text>

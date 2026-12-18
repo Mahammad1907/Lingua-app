@@ -35,7 +35,7 @@ export const lesson3: DesignLesson = {
       type: 'word', id: 'u6d3_c02', number: 2, scenes: ['mascot/point'],
       word: 'I like apples.', pronunciation: '/aɪ laɪk ˈæpəlz/', reading: 'ay layk epılz', az: 'Alma sevirəm.',
       structure: ['I like + şeylər (-s).'],
-      notes: ['apple — alma. Ümumiyyətlə sevəndə cəm deyirsən: apples. Sonu “z” kimi səslənir: epılz.'],
+      notes: ['apple — alma. Ümumiyyətlə sevəndə cəm deyirsən: apples. Sonu “z” kimi səslənir: Ə-pəlz.'],
       example: 'Do you like apples? — Yes, I do. I like apples.', exampleAz: 'Alma sevirsən? — Hə. Alma sevirəm.',
     },
     {
@@ -60,7 +60,7 @@ export const lesson3: DesignLesson = {
       type: 'word', id: 'u6d3_c04', number: 4, scenes: ['mascot/point'],
       word: "It's an orange.", pronunciation: '/ɪts ən ˈɔrɪndʒ/', reading: 'its ın orınc', az: 'Bu, portağaldır.',
       structure: ["It's an + şey."],
-      notes: ['orange — portağal; o sait səsdir, ona görə an. orange həm də rəngdir: narıncı. Oxunuşu “oranj” yox, “orınc”.'],
+      notes: ['orange — portağal; o sait səsdir, ona görə an. orange həm də rəngdir: narıncı. Oxunuşu “oranj” yox, “O-rinc”.'],
       example: "What's this? — It's an orange.", exampleAz: 'Bu nədir? — Portağaldır.',
     },
     {
@@ -200,7 +200,7 @@ export const lesson3: DesignLesson = {
   },
   vocabulary: [
     { word: 'I like apples.', translation: 'Alma sevirəm.', example: 'Do you like apples? — Yes, I do. I like apples.', exampleAz: 'Alma sevirsən? — Hə. Alma sevirəm.', usageNote: 'Ümumiyyətlə sevəndə cəm: apples. apple — alma.', pronunciation: '/aɪ laɪk ˈæpəlz/', teachCard: 'u6d3_c02' },
-    { word: "It's an orange.", translation: 'Bu, portağaldır.', example: "What's this? — It's an orange.", exampleAz: 'Bu nədir? — Portağaldır.', usageNote: 'orange — portağal, həm də narıncı rəng. Oxunuşu: orınc.', pronunciation: '/ɪts ən ˈɔrɪndʒ/', teachCard: 'u6d3_c04' },
+    { word: "It's an orange.", translation: 'Bu, portağaldır.', example: "What's this? — It's an orange.", exampleAz: 'Bu nədir? — Portağaldır.', usageNote: 'orange — portağal, həm də narıncı rəng. Oxunuşu: O-rinc.', pronunciation: '/ɪts ən ˈɔrɪndʒ/', teachCard: 'u6d3_c04' },
     { word: 'bananas', translation: 'banan (cəm)', reading: 'bıne-nız', example: 'I like bananas.', exampleAz: 'Banan sevirəm.', usageNote: 'Bir ədəd: a banana. Vurğu ortadadır: bı-NE-nız.', pronunciation: '/bəˈnænəz/', teachCard: 'u6d3_c07' },
     { word: 'lemons', translation: 'limon (cəm)', reading: 'lemınz', example: "Do you like lemons? — No, I don't.", exampleAz: 'Limon sevirsən? — Yox.', usageNote: 'Bir ədəd: a lemon. Vurğu birinci hecadadır: LE-mınz.', pronunciation: '/ˈlɛmənz/', teachCard: 'u6d3_c10' },
   ],

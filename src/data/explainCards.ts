@@ -88,7 +88,7 @@ const EXPLAINS: Record<string, { after: string; card: ExplainCard }[]> = {
       { title: 'th necə deyilir?', text: 'Dilin ucunu dişlərin arasına qoy və yavaşca hava burax. “s” deyil, th: three.' },
       { title: 'Saymaq', build: { parts: ['One', 'two', 'three'], examples: [{ en: 'One, two, three!', az: 'Bir, iki, üç!' }] } },
     ],
-    attention: 'zero “zirou” oxunur, z səsi ilə başlayır.',
+    attention: 'zero “Zİ-rou” oxunur, z səsi ilə başlayır.',
   })],
   a1_en_b2_d1b: [E('u2d1b_c04t', 'u2d1b_c04', {
     lead: 'Bəzi rəqəmlər yazıldığı kimi oxunmur.', focus: 'oxunmur',
@@ -173,13 +173,13 @@ const EXPLAINS: Record<string, { after: string; card: ExplainCard }[]> = {
         { title: 'Rəqəmlər', pairs: [{ en: 'eleven', az: '11' }, { en: 'twelve', az: '12' }] },
         { title: 'Nə fərqi var?', text: 'Biz “on bir”, “on iki” deyirik. İngiliscə bunlar iki hissədən qurulmur, ayrıca söz kimi yadda saxlanır.' },
       ],
-      attention: 'eleven-də “i” səsi ilə başla: “ilevn”.',
+      attention: 'eleven-də “i” səsi ilə başla: “i-LE-vən”.',
     }),
     E('u2d7a_c06t', 'u2d7a_c06', {
       lead: '13-dən 19-a qədər sonda -teen gəlir.', focus: '-teen',
       sections: [
         { title: 'Necə qurulur?', text: 'Rəqəmin adına -teen artırılır: four + teen → fourteen.', build: { parts: ['four', 'teen'], examples: [{ en: 'Thirteen, fourteen, fifteen!', az: 'On üç, on dörd, on beş!' }] } },
-        { title: 'Vurğu harada?', text: '-teen hissəsini uzun və güclü de: “fortiin”. Onda 40 ilə qarışmaz.' },
+        { title: 'Vurğu harada?', text: '-teen hissəsini uzun və güclü de: “for-TİİN”. Onda 40 ilə qarışmaz.' },
       ],
       attention: 'thirteen və fifteen bir az fərqli qurulur: three → thir, five → fif.',
     }),
@@ -189,7 +189,7 @@ const EXPLAINS: Record<string, { after: string; card: ExplainCard }[]> = {
       lead: '-teen və -ty asan qarışır.', focus: '-teen və -ty',
       sections: [
         { title: 'Fərq', pairs: [{ en: 'fourteen', az: '14' }, { en: 'forty', az: '40' }] },
-        { title: 'Necə ayırırsan?', text: '-teen-də son hissə uzun və güclü deyilir. -ty-də isə əvvəl güclüdür: “FORdi”.' },
+        { title: 'Necə ayırırsan?', text: '-teen-də son hissə uzun və güclü deyilir. -ty-də isə əvvəl güclüdür: “FOR-di”.' },
       ],
       attention: 'four → forty: forty sözündə u yoxdur.',
     }),

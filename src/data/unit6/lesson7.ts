@@ -95,7 +95,7 @@ export const lesson7: DesignLesson = {
       type: 'word', id: 'u6d7_c03', number: 3, scenes: ['mascot/point'],
       word: "What's your favorite food?", pronunciation: '/wʌts jʊr ˈfeɪvərɪt fud/', reading: 'vots yor **fey**vərit fud', az: 'Ən sevdiyin yemək nədir?',
       structure: ["what's = what is — nədir", 'your — sənin', 'favorite — ən çox sevdiyin', 'food — yemək'],
-      notes: ['Sözbəsöz: “nədir sənin ən sevdiyin yemək?” favorite — “feyvərit”, vurğu birinci hecadadır. Britaniyada favourite yazılır — ikisi də düzdür.'],
+      notes: ['Sözbəsöz: “nədir sənin ən sevdiyin yemək?” favorite — “FEY-və-rit”, vurğu birinci hecadadır. Britaniyada favourite yazılır — ikisi də düzdür.'],
       example: "What's your favorite food? — Cake!", exampleAz: 'Ən sevdiyin yemək nədir? — Tort!',
     },
     {

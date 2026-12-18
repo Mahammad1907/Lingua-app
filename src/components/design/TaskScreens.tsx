@@ -18,6 +18,7 @@ import { DenseFit, SnugFit, ds, KindChip, LessonCaption, nameSlot, Pop, tapHapti
 import { ArtReport, useArtFit, useArtLayout } from './fit';
 import { d, font, radius, shadow } from './theme';
 import { FACE_BOXES, faceCrop } from './avatarStandard';
+import { Reading, splitStress } from './Reading';
 
 
 type Mark = 'correct' | 'wrong' | undefined;
@@ -971,24 +972,19 @@ export function CountryMap({ map, options, value, onPick, mark, disabled }: {
 
 /** “Dinlə və təkrarla”: the phrase, with the stressed word in orange. */
 export function PhraseCard({ text, stress, note, reading }: { text: string; stress?: string; note?: string; reading?: string }) {
-  const parts = stress ? text.split(new RegExp(`(\\b${stress.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b)`)) : [text];
+  const parts = splitStress(text, stress);
   // Snug (17 Dec 2026): less padding, same text.
   const snug = useContext(SnugFit);
   return <View style={[s.phrase, snug && { padding: 12, gap: 4 }]}>
-    <Text style={s.phraseText}>{parts.map((p, i) => p === stress ? <Text key={i} style={{ color: d.orangeText }}>{p}</Text> : nameSlot(p))}</Text>
+    {/* Stress: orange + underline, seen without colour too (docs/telaffuz/STANDART_EN.md §4, 18 Dec 2026). */}
+    <Text style={s.phraseText}>{parts.map((p, i) => p.on ? <Text key={i} style={{ color: d.orangeText, textDecorationLine: 'underline', textDecorationColor: d.orangeText }}>{p.t}</Text> : nameSlot(p.t))}</Text>
     {reading ? <Reading text={reading} /> : null}
     {note ? <Text style={s.phraseNote}>{note}</Text> : null}
   </View>;
 }
 
-/** Azerbaijani-letter reading; **th** parts are bold (no Azerbaijani letter for that sound). */
-export function Reading({ text, left }: { text: string; left?: boolean }) {
-  const parts = text.split(/(\*\*[^*]+\*\*)/);
-  return <Text style={[s.reading, left && { textAlign: 'left' }]} accessibilityLabel={`Oxunuşu: ${text.replace(/\*/g, '')}`}>
-    {/* th in orange on the purple reading line — the approved card look the user asked back (25 Nov 2026). */}
-    {parts.map((p, i) => p.startsWith('**') ? <Text key={i} style={{ ...font.extrabold, color: d.orangeText }}>{p.slice(2, -2)}</Text> : p)}
-  </Text>;
-}
+/** Azerbaijani-letter reading: moved to ./Reading (18 Dec 2026), kept here so existing imports work. */
+export { Reading } from './Reading';
 
 function InfoRow({ icon, label, children, first, tight, bare }: { icon: IconName; label: string; children: ReactNode; first?: boolean; tight?: boolean;
   /** Snug (17 Dec 2026): no decorative icon — the text gets its 50 pt of width (fewer lines). */ bare?: boolean }) {

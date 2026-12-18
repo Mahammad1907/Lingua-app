@@ -1,6 +1,8 @@
-# Tələffüz işi (EN) — 1-ci mərhələ, 18 Dek 2026
+# Tələffüz işi (EN) — 18 Dek 2026
 
-Bu qovluq yalnız sənədlərdən ibarətdir. Tətbiq kodu, dərs faylları və səs faylları dəyişdirilməyib.
+**2-ci mərhələ (qurulub):** ortaq baza `src/data/pronunciation/en.json`, görünüş `src/components/design/Reading.tsx`, yoxlama `scripts/check-pronunciation.cjs`, dərs izahlarındakı köhnə oxunuşlar standarta salındı. Yeni söz qaydası: `STANDART_EN.md` §7. Səs faylları dəyişmədi və dinlənmədi. İnteraktiv Səs bələdçisi sonrakı mərhələdədir.
+
+**1-ci mərhələ:** audit, standart, plan və maket (aşağıdakı fayllar).
 
 | Fayl | Nədir |
 |---|---|
@@ -14,4 +16,4 @@ Bu qovluq yalnız sənədlərdən ibarətdir. Tətbiq kodu, dərs faylları və 
 | `audit/lugetler.json` | Cambridge US və Oxford NAmE IPA-ları |
 | `audit/*.cjs`, `audit/*.py` | İstifadə olunan skriptlər. Scratchpad yolları ilə yazılıb, arxiv üçün saxlanılıb |
 
-Növbəti addım: sahib standartı və vizual görünüşü təsdiqləyir (`AUDIT_HESABATI.md` §6). Sonra kod dəyişiklikləri üçün fayl bölgüsü müəyyənləşdirilir.
+| `baza/gen_db.cjs`, `baza/targets.cjs` | 2-ci mərhələdə bazanı yaradan skriptlər (arxiv; scratchpad yolları ilə) |

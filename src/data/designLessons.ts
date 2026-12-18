@@ -14,11 +14,13 @@ import { withExplains } from './explainCards';
 import { withKindTags } from './errorKindTags';
 import { withOrder } from './lessonOrder';
 import { withScreens } from './screens';
+import { withPronunciation } from './pronunciation';
 
 // Müəllim izahı cards are added to every lesson here (src/data/explainCards.ts, 21 Nov 2026).
 // Lesson 1 gets its repeat pool here (the pools live in unit1/pools.ts).
 // Pilot order map (lessonOrderMap.json, 15 Dec 2026): a few tasks move inside their lesson before the explain cards are added.
 /** The lessons as their files write them (no V2 screen overrides yet): the source the pilot checks compare with. */
 export const rawDesignLessons: DesignLesson[] = [{ ...lesson1Design, pool: unit1Pools[lesson1Design.id] }, ...unit1Lessons, ...unit1Exam, ...unit2Lessons, ...unit2Exam, ...unit3Lessons, ...unit3Exam, ...unit4Lessons, ...unit4Exam, ...unit5Lessons, ...unit5Exam, ...unit6Lessons, ...unit6Exam];
-export const designLessons: DesignLesson[] = rawDesignLessons.map(l => withScreens(l)).map(l => withOrder(l)).map(withExplains).map(withKindTags);
+// withPronunciation last: readings and IPA from the shared base (src/data/pronunciation, 18 Dec 2026), screens included.
+export const designLessons: DesignLesson[] = rawDesignLessons.map(l => withScreens(l)).map(l => withOrder(l)).map(withExplains).map(withKindTags).map(withPronunciation);
 export const getDesignLesson = (id: string) => designLessons.find(l => l.id === id);

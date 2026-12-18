@@ -158,19 +158,19 @@ export const lesson2b_2: DesignLesson = {
     {
       type: 'word', id: 'u3d2b_c08', number: 8, scenes: ['u3/word-germany'],
       word: 'Germany', pronunciation: '/ˈdʒɝməni/', reading: 'cörməni', az: 'Almaniya',
-      notes: ['“Almaniya” yox: ingiliscə Germany, “cörməni” oxunur.'],
+      notes: ['“Almaniya” yox: ingiliscə Germany, “CƏR-mə-ni” oxunur.'],
       example: "I'm from Germany.", exampleAz: 'Almaniyadanam.',
     },
     {
-      type: 'voice', id: 'u3d2b_c09', number: 9, title: 'Dinlə və təkrarla', why: 'Cümləni dedin; Germany — “cörməni”.', hint: 'Əvvəl yavaş dinlə, sonra sözləri bir-bir de.',
-      prompt: 'Hostelin resepsiyasında qonaq Almaniyadan olduğunu deyir.\nDinlə, sonra eyni cür de.', audio: "I'm from Germany.", repeat: { stress: 'Ger', note: 'Germany — “cörməni”: G burada “c” oxunur.', reading: 'aym fram cörməni' },
+      type: 'voice', id: 'u3d2b_c09', number: 9, title: 'Dinlə və təkrarla', why: 'Cümləni dedin; Germany — “CƏR-mə-ni”.', hint: 'Əvvəl yavaş dinlə, sonra sözləri bir-bir de.',
+      prompt: 'Hostelin resepsiyasında qonaq Almaniyadan olduğunu deyir.\nDinlə, sonra eyni cür de.', audio: "I'm from Germany.", repeat: { stress: 'Ger', note: 'Germany — “CƏR-mə-ni”: G burada “c” oxunur.', reading: 'aym fram cörməni' },
       rule: exact("I'm from Germany."),
-      variants: [other('Bir daha dinlə və yavaş de.', ex("I'm from Germany.", '“Germany” “cörməni” kimi oxunur, “Almaniya” deyilmir.', "I'm from Germany. — Almaniyadan; I'm from the USA. — ABŞ-dan.", "I'm from Germany."))],
+      variants: [other('Bir daha dinlə və yavaş de.', ex("I'm from Germany.", '“Germany” “CƏR-mə-ni” kimi oxunur, “Almaniya” deyilmir.', "I'm from Germany. — Almaniyadan; I'm from the USA. — ABŞ-dan.", "I'm from Germany."))],
       review: {
-        title: 'Dinlə və təkrarla', why: 'Cümləni dedin; the UK — “**th**ə yu-key”.', hint: 'Əvvəl yavaş dinlə, sonra sözləri bir-bir de.',
-        prompt: 'Kafedə yeni tanış haradan olduğunu deyir.\nDinlə, sonra eyni cür de.', audio: "I'm from the UK.", repeat: { stress: 'UK', note: '“the” — dil dişlərin arasına gəlir.', reading: 'aym fram **th**ə yu-key' },
+        title: 'Dinlə və təkrarla', why: 'Cümləni dedin; the UK — “dhə yuu-KEY”.', hint: 'Əvvəl yavaş dinlə, sonra sözləri bir-bir de.',
+        prompt: 'Kafedə yeni tanış haradan olduğunu deyir.\nDinlə, sonra eyni cür de.', audio: "I'm from the UK.", repeat: { stress: 'UK', note: '“the” — dh: dil dişlərin arasına gəlir, səsli (boğaz titrəyir).', reading: 'aym fram **th**ə yu-key' },
         rule: exact("I'm from the UK."),
-        variants: [other('Bir daha dinlə və yavaş de.', ex("I'm from the UK.", '“the” atılmır və dil dişlərin arasında deyilir.', "I'm from the UK. — düzdür; I'm from UK. — olmur.", "I'm from the UK."))],
+        variants: [other('Bir daha dinlə və yavaş de.', ex("I'm from the UK.", '“the” atılmır; dil dişlərin arasında, səsli deyilir (dh).', "I'm from the UK. — düzdür; I'm from UK. — olmur.", "I'm from the UK."))],
       },
     },
     {
@@ -202,8 +202,8 @@ export const lesson2b_2: DesignLesson = {
       prompt: 'Hava limanında elan: təyyarə hansı ölkəyə uçur?\nDinlə və xəritədə ölkəyə toxun.', audio: 'Germany.',
       options: ['France', 'the UK', 'Germany'], answer: 'Germany',
       variants: [
-        pick('France', 'Səsdə “France” yox, “Germany” deyilir.', ex('Germany', 'Germany “cörməni” oxunur və Almaniyadır.', "I'm from Germany. — Almaniyadanam; I'm from France. — Fransadanam.", "I'm from Germany.")),
-        pick('the UK', 'Səsdə “the UK” yox, “Germany” deyilir.', ex('Germany', 'Germany “cörməni” oxunur və Almaniyadır.', "I'm from Germany. — Almaniyadanam; I'm from the UK. — Böyük Britaniyadanam.", "I'm from Germany.")),
+        pick('France', 'Səsdə “France” yox, “Germany” deyilir.', ex('Germany', 'Germany “CƏR-mə-ni” oxunur və Almaniyadır.', "I'm from Germany. — Almaniyadanam; I'm from France. — Fransadanam.", "I'm from Germany.")),
+        pick('the UK', 'Səsdə “the UK” yox, “Germany” deyilir.', ex('Germany', 'Germany “CƏR-mə-ni” oxunur və Almaniyadır.', "I'm from Germany. — Almaniyadanam; I'm from the UK. — Böyük Britaniyadanam.", "I'm from Germany.")),
       ],
       review: {
         title: 'Xəritədə tap', why: 'the USA — ABŞ.', hint: 'Bu ölkə xəritədə ən qərbdədir, okeanın o tayında.',
@@ -285,7 +285,7 @@ export const lesson2b_2: DesignLesson = {
     technical: resultTexts.technical, unverified: resultTexts.unverified,
   },
   vocabulary: [
-    { word: 'Germany', translation: 'Almaniya', example: "I'm from Germany.", exampleAz: 'Almaniyadanam.', usageNote: '“cörməni” oxunur.', pronunciation: '/ˈdʒɝməni/', teachCard: 'u3d2b_c08' },
+    { word: 'Germany', translation: 'Almaniya', example: "I'm from Germany.", exampleAz: 'Almaniyadanam.', usageNote: '“CƏR-mə-ni” oxunur.', pronunciation: '/ˈdʒɝməni/', teachCard: 'u3d2b_c08' },
     { word: 'France', translation: 'Fransa', example: "I'm from France.", exampleAz: 'Fransadanam.', usageNote: '“frəns” oxunur.', pronunciation: '/fræns/', teachCard: 'u3d2b_c10' },
   ],
 };

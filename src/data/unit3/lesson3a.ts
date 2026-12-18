@@ -113,8 +113,8 @@ export const lesson3a: DesignLesson = {
       rule: exact("I'm Azerbaijani."),
       variants: [other('Bir daha dinlə və yavaş de.', ex("I'm Azerbaijani.", 'Millət sözünün sonunda “-i” səsi var: Azerbaijani.', "I'm Azerbaijani. — millət; I'm from Azerbaijan. — ölkə.", "I'm Azerbaijani."))],
       review: {
-        title: 'Dinlə və təkrarla', why: 'Millətini dedin; Turkish — “törkiş”.', hint: 'Əvvəl yavaş dinlə, sonra sözləri bir-bir de.',
-        prompt: 'Hostelin resepsiyasında qonaq millətini deyir.\nDinlə, sonra eyni cür de.', audio: "I'm Turkish.", repeat: { stress: 'Tur', note: 'Turkish — “törkiş”: sonda “ş” səsi var.', reading: 'aym törkiş' },
+        title: 'Dinlə və təkrarla', why: 'Millətini dedin; Turkish — “TƏR-kiş”.', hint: 'Əvvəl yavaş dinlə, sonra sözləri bir-bir de.',
+        prompt: 'Hostelin resepsiyasında qonaq millətini deyir.\nDinlə, sonra eyni cür de.', audio: "I'm Turkish.", repeat: { stress: 'Tur', note: 'Turkish — “TƏR-kiş”: sonda “ş” səsi var.', reading: 'aym törkiş' },
         rule: exact("I'm Turkish."),
         variants: [other('Bir daha dinlə və yavaş de.', ex("I'm Turkish.", 'Millət sözünün sonunda “ş” səsi var: Turkish.', "I'm Turkish. — millət; I'm from Turkey. — ölkə.", "I'm Turkish."))],
       },
@@ -207,12 +207,12 @@ export const lesson3a_2: DesignLesson = {
       type: 'write', id: 'u3d3a_c11', number: 11, title: 'Dinlə və yaz', why: 'Georgian — gürcü.', hint: 'Ölkənin adını xatırla: millət sözü ondan düzəlir.',
       prompt: 'Eşitdiyin millətin adını yaz.', audio: "I'm Georgian.", placeholder: 'Millət',
       rule: exact('Georgian', "I'm Georgian."),
-      variants: [other('Yazılışı yoxla: Georgian.', ex('Georgian', 'Səsdə “corcən” eşidilir, yazıda Georgia + n.', "I'm Georgian. — millət; I'm from Georgia. — ölkə.", "I'm Georgian."))],
+      variants: [other('Yazılışı yoxla: Georgian.', ex('Georgian', 'Səsdə “COR-cən” eşidilir, yazıda Georgia + n.', "I'm Georgian. — millət; I'm from Georgia. — ölkə.", "I'm Georgian."))],
       review: {
         title: 'Dinlə və yaz', why: 'Russian — rus.', hint: 'Ölkənin adını xatırla: millət sözü ondan düzəlir.',
         prompt: 'Eşitdiyin millətin adını yaz.', audio: "I'm Russian.", placeholder: 'Millət',
         rule: exact('Russian', "I'm Russian."),
-        variants: [other('Yazılışı yoxla: Russian.', ex('Russian', 'Səsdə “raşən” eşidilir, yazıda Russia + n.', "I'm Russian. — millət; I'm from Russia. — ölkə.", "I'm Russian."))],
+        variants: [other('Yazılışı yoxla: Russian.', ex('Russian', 'Səsdə “RA-şən” eşidilir, yazıda Russia + n.', "I'm Russian. — millət; I'm from Russia. — ölkə.", "I'm Russian."))],
       },
     },
     {

@@ -348,7 +348,7 @@ export const lesson1_2: DesignLesson = {
   },
   vocabulary: [
     { word: "It's an umbrella.", translation: 'Bu çətirdir.', example: "What's this? — It's an umbrella.", exampleAz: 'Bu nədir? — Bu çətirdir.', usageNote: 'umbrella “a” səsi ilə başlayır: an umbrella.', pronunciation: '/ɪts ən ʌmˈbrɛlə/', teachCard: 'u5d1_c22' },
-    { word: 'umbrella', translation: 'çətir', example: "It's an umbrella.", exampleAz: 'Bu çətirdir.', usageNote: 'Vurğu ortada: um-BRE-lla; iki l.', pronunciation: '/ʌmˈbrɛlə/', teachCard: 'u5d1_c22' },
+    { word: 'umbrella', translation: 'çətir', example: "It's an umbrella.", exampleAz: 'Bu çətirdir.', usageNote: 'Vurğu ortada: am-BRE-lə; yazıda iki l, səsdə bir.', pronunciation: '/ʌmˈbrɛlə/', teachCard: 'u5d1_c22' },
     { word: 'cup', translation: 'fincan', reading: 'kap', example: "It's my cup.", exampleAz: 'Bu mənim fincanımdır.', usageNote: 'a cup — k səsi ilə başlayır.', pronunciation: '/kʌp/', teachCard: 'u5d1_c23' },
     { word: 'book', translation: 'kitab', reading: 'buk', example: "It's a book.", exampleAz: 'Bu kitabdır.', usageNote: 'a book — b səsi ilə başlayır.', pronunciation: '/bʊk/', teachCard: 'u5d1_c24' },
   ],

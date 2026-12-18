@@ -48,7 +48,7 @@ export const lesson5b: DesignLesson = {
       shortForm: { full: "Where is", short: "Where's" },
       word: "Where's he from? · Where's she from?", pronunciation: '/wɛrz hi frʌm/ · /wɛrz ʃi frʌm/', reading: 'uerz hi fram? · uerz şi fram?', az: 'O (kişi / qadın) haradandır?',
       structure: ["Where's + he / she + from?"],
-      notes: ["Where's — where is-in qısası, “uerz” oxunur."],
+      notes: ["Where's — where is-in qısası, “werz” oxunur."],
       example: "Where's she from? — She's from Turkey.", exampleAz: 'O haradandır? — Türkiyədəndir.',
     },
     {

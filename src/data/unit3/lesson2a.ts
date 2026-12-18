@@ -53,7 +53,7 @@ export const lesson2a: DesignLesson = {
     {
       type: 'word', id: 'u3d2a_c04', number: 4, scenes: ['u3/word-turkey'],
       word: 'Turkey', pronunciation: '/ˈtɝki/', reading: 'törki', az: 'Türkiyə',
-      notes: ['Türkiyə ingiliscə Turkey yazılır və “törki” oxunur.'],
+      notes: ['Türkiyə ingiliscə Turkey yazılır və “TƏR-ki” oxunur.'],
       example: "I'm from Turkey.", exampleAz: 'Türkiyədənəm.',
     },
     {
@@ -71,19 +71,19 @@ export const lesson2a: DesignLesson = {
     {
       type: 'word', id: 'u3d2a_c06', number: 6, scenes: ['u3/word-georgia'],
       word: 'Georgia', pronunciation: '/ˈdʒɔrdʒə/', reading: 'corcə', az: 'Gürcüstan',
-      notes: ['“corcə” oxunur; ABŞ-da da Georgia adlı ştat var.'],
+      notes: ['“COR-cə” oxunur; ABŞ-da da Georgia adlı ştat var.'],
       example: "I'm from Georgia.", exampleAz: 'Gürcüstandanam.',
     },
     {
-      type: 'voice', id: 'u3d2a_c07', number: 7, title: 'Dinlə və təkrarla', why: 'Cümləni dedin; Georgia — “corcə”.', hint: 'Əvvəl yavaş dinlə, sonra sözləri bir-bir de.',
-      prompt: 'Qatarda yeni tanış Gürcüstandan olduğunu deyir.\nDinlə, sonra eyni cür de.', audio: "I'm from Georgia.", repeat: { stress: 'Geor', note: 'Georgia — “corcə”: iki “c” səsi var.', reading: 'aym fram corcə' },
+      type: 'voice', id: 'u3d2a_c07', number: 7, title: 'Dinlə və təkrarla', why: 'Cümləni dedin; Georgia — “COR-cə”.', hint: 'Əvvəl yavaş dinlə, sonra sözləri bir-bir de.',
+      prompt: 'Qatarda yeni tanış Gürcüstandan olduğunu deyir.\nDinlə, sonra eyni cür de.', audio: "I'm from Georgia.", repeat: { stress: 'Geor', note: 'Georgia — “COR-cə”: iki “c” səsi var.', reading: 'aym fram corcə' },
       rule: exact("I'm from Georgia."),
-      variants: [other('Bir daha dinlə və yavaş de.', ex("I'm from Georgia.", '“Georgia” yazıldığı kimi yox, “corcə” kimi oxunur.', "I'm from Georgia. — Gürcüstandan; I'm from Turkey. — Türkiyədən.", "I'm from Georgia."))],
+      variants: [other('Bir daha dinlə və yavaş de.', ex("I'm from Georgia.", '“Georgia” yazıldığı kimi yox, “COR-cə” kimi oxunur.', "I'm from Georgia. — Gürcüstandan; I'm from Turkey. — Türkiyədən.", "I'm from Georgia."))],
       review: {
-        title: 'Dinlə və təkrarla', why: 'Cümləni dedin; Turkey — “törki”.', hint: 'Əvvəl yavaş dinlə, sonra sözləri bir-bir de.',
-        prompt: 'Hostelin mətbəxində yeni tanış Türkiyədən olduğunu deyir.\nDinlə, sonra eyni cür de.', audio: "I'm from Turkey.", repeat: { stress: 'Tur', note: 'Turkey — “törki”: “ü” yox, “ö” kimi.', reading: 'aym fram törki' },
+        title: 'Dinlə və təkrarla', why: 'Cümləni dedin; Turkey — “TƏR-ki”.', hint: 'Əvvəl yavaş dinlə, sonra sözləri bir-bir de.',
+        prompt: 'Hostelin mətbəxində yeni tanış Türkiyədən olduğunu deyir.\nDinlə, sonra eyni cür de.', audio: "I'm from Turkey.", repeat: { stress: 'Tur', note: 'Turkey — “TƏR-ki”: “ü” də, “ö” də yox: “ər” kimi.', reading: 'aym fram törki' },
         rule: exact("I'm from Turkey."),
-        variants: [other('Bir daha dinlə və yavaş de.', ex("I'm from Turkey.", '“Turkey” “törki” kimi oxunur.', "I'm from Turkey. — Türkiyədən; I'm from Georgia. — Gürcüstandan.", "I'm from Turkey."))],
+        variants: [other('Bir daha dinlə və yavaş de.', ex("I'm from Turkey.", '“Turkey” “TƏR-ki” kimi oxunur.', "I'm from Turkey. — Türkiyədən; I'm from Georgia. — Gürcüstandan.", "I'm from Turkey."))],
       },
     },
     {
@@ -131,8 +131,8 @@ export const lesson2a: DesignLesson = {
   },
   vocabulary: [
     { word: 'country', translation: 'ölkə', example: "What country are you from? — I'm from Azerbaijan.", exampleAz: 'Hansı ölkədənsən? — Azərbaycandanam.', usageNote: 'What country is it? — hansı ölkə?', pronunciation: '/ˈkʌntri/', teachCard: 'u3d2a_c02' },
-    { word: 'Turkey', translation: 'Türkiyə', example: "I'm from Turkey.", exampleAz: 'Türkiyədənəm.', usageNote: '“törki” oxunur.', pronunciation: '/ˈtɝki/', teachCard: 'u3d2a_c04' },
-    { word: 'Georgia', translation: 'Gürcüstan', example: "I'm from Georgia.", exampleAz: 'Gürcüstandanam.', usageNote: '“corcə” oxunur.', pronunciation: '/ˈdʒɔrdʒə/', teachCard: 'u3d2a_c06' },
+    { word: 'Turkey', translation: 'Türkiyə', example: "I'm from Turkey.", exampleAz: 'Türkiyədənəm.', usageNote: '“TƏR-ki” oxunur.', pronunciation: '/ˈtɝki/', teachCard: 'u3d2a_c04' },
+    { word: 'Georgia', translation: 'Gürcüstan', example: "I'm from Georgia.", exampleAz: 'Gürcüstandanam.', usageNote: '“COR-cə” oxunur.', pronunciation: '/ˈdʒɔrdʒə/', teachCard: 'u3d2a_c06' },
   ],
 };
 
@@ -151,7 +151,7 @@ export const lesson2a_2: DesignLesson = {
     {
       type: 'word', id: 'u3d2a_c08', number: 8, scenes: ['u3/word-russia'],
       word: 'Russia', pronunciation: '/ˈrʌʃə/', reading: 'raşə', az: 'Rusiya',
-      notes: ['“Rusiya” yox, “raşə” oxunur.'],
+      notes: ['“Rusiya” yox, “RA-şə” oxunur.'],
       example: "I'm from Russia.", exampleAz: 'Rusiyadanam.',
     },
     {
@@ -159,16 +159,16 @@ export const lesson2a_2: DesignLesson = {
       prompt: 'Hostelin resepsiyasında yeni gələn qonaq danışır.\nO hansı ölkədəndir?', audio: "Hello! I'm from Russia.",
       options: ['Rusiya', 'Türkiyə', 'Gürcüstan'], answer: 'Rusiya',
       variants: [
-        pick('Türkiyə', 'Səsdə “Turkey” yoxdur.', ex('Rusiya', 'Səsdə “Russia” — “raşə” var.', "I'm from Russia. — Rusiyadan; I'm from Turkey. — Türkiyədən.", "Hello! I'm from Russia.")),
-        pick('Gürcüstan', 'Səsdə “Georgia” yoxdur.', ex('Rusiya', 'Səsdə “raşə” var, “corcə” yox.', "I'm from Russia. — Rusiyadan; I'm from Georgia. — Gürcüstandan.", "Hello! I'm from Russia.")),
+        pick('Türkiyə', 'Səsdə “Turkey” yoxdur.', ex('Rusiya', 'Səsdə “Russia” — “RA-şə” var.', "I'm from Russia. — Rusiyadan; I'm from Turkey. — Türkiyədən.", "Hello! I'm from Russia.")),
+        pick('Gürcüstan', 'Səsdə “Georgia” yoxdur.', ex('Rusiya', 'Səsdə “RA-şə” var, “COR-cə” yox.', "I'm from Russia. — Rusiyadan; I'm from Georgia. — Gürcüstandan.", "Hello! I'm from Russia.")),
       ],
       review: {
         title: 'Dinlə və seç', why: 'Georgia — Gürcüstan.', hint: 'Cümlənin sonundakı ölkə adına qulaq as.',
         prompt: 'Kafedə yeni tanış haradan olduğunu deyir.\nO hansı ölkədəndir?', audio: "Hi! I'm from Georgia.",
         options: ['Türkiyə', 'Gürcüstan', 'Rusiya'], answer: 'Gürcüstan',
         variants: [
-          pick('Türkiyə', 'Səsdə “Turkey” yoxdur.', ex('Gürcüstan', 'Səsdə “Georgia” — “corcə” var.', "I'm from Georgia. — Gürcüstandan; I'm from Turkey. — Türkiyədən.", "Hi! I'm from Georgia.")),
-          pick('Rusiya', 'Səsdə “Russia” yoxdur.', ex('Gürcüstan', 'Səsdə “corcə” var, “raşə” yox.', "I'm from Georgia. — Gürcüstandan; I'm from Russia. — Rusiyadan.", "Hi! I'm from Georgia.")),
+          pick('Türkiyə', 'Səsdə “Turkey” yoxdur.', ex('Gürcüstan', 'Səsdə “Georgia” — “COR-cə” var.', "I'm from Georgia. — Gürcüstandan; I'm from Turkey. — Türkiyədən.", "Hi! I'm from Georgia.")),
+          pick('Rusiya', 'Səsdə “Russia” yoxdur.', ex('Gürcüstan', 'Səsdə “COR-cə” var, “RA-şə” yox.', "I'm from Georgia. — Gürcüstandan; I'm from Russia. — Rusiyadan.", "Hi! I'm from Georgia.")),
         ],
       },
     },
@@ -195,16 +195,16 @@ export const lesson2a_2: DesignLesson = {
       prompt: 'Qatarda yeni tanış haradan olduğunu deyir.\nDinlə və xəritədə ölkəyə toxun.', audio: "I'm from Georgia.",
       options: ['Turkey', 'Georgia', 'Iran'], answer: 'Georgia',
       variants: [
-        pick('Turkey', 'Səsdə “Turkey” yox, “Georgia” deyilir.', ex('Georgia', 'Georgia “corcə” kimi oxunur və Gürcüstandır.', "I'm from Georgia. — Gürcüstandanam; I'm from Turkey. — Türkiyədənəm.", "I'm from Georgia.")),
-        pick('Iran', 'Səsdə “Iran” yox, “Georgia” deyilir.', ex('Georgia', 'Georgia “corcə” kimi oxunur və Gürcüstandır.', "I'm from Georgia. — Gürcüstandanam; I'm from Iran. — İrandanam.", "I'm from Georgia.")),
+        pick('Turkey', 'Səsdə “Turkey” yox, “Georgia” deyilir.', ex('Georgia', 'Georgia “COR-cə” kimi oxunur və Gürcüstandır.', "I'm from Georgia. — Gürcüstandanam; I'm from Turkey. — Türkiyədənəm.", "I'm from Georgia.")),
+        pick('Iran', 'Səsdə “Iran” yox, “Georgia” deyilir.', ex('Georgia', 'Georgia “COR-cə” kimi oxunur və Gürcüstandır.', "I'm from Georgia. — Gürcüstandanam; I'm from Iran. — İrandanam.", "I'm from Georgia.")),
       ],
       review: {
         title: 'Xəritədə tap', why: 'Russia — Rusiya.', hint: 'Xəritədə ən böyük ölkə, “Sən buradasan” nöqtəsinin şimalında.',
         prompt: 'Hostelin mətbəxində yeni tanış haradan olduğunu deyir.\nDinlə və xəritədə ölkəyə toxun.', audio: "I'm from Russia.",
         options: ['Iran', 'Georgia', 'Russia'], answer: 'Russia',
         variants: [
-          pick('Iran', 'Səsdə “Iran” yox, “Russia” deyilir.', ex('Russia', 'Russia “raşə” kimi oxunur və Rusiyadır.', "I'm from Russia. — Rusiyadanam; I'm from Iran. — İrandanam.", "I'm from Russia.")),
-          pick('Georgia', 'Səsdə “Georgia” yox, “Russia” deyilir.', ex('Russia', 'Russia “raşə” kimi oxunur və Rusiyadır.', "I'm from Russia. — Rusiyadanam; I'm from Georgia. — Gürcüstandanam.", "I'm from Russia.")),
+          pick('Iran', 'Səsdə “Iran” yox, “Russia” deyilir.', ex('Russia', 'Russia “RA-şə” kimi oxunur və Rusiyadır.', "I'm from Russia. — Rusiyadanam; I'm from Iran. — İrandanam.", "I'm from Russia.")),
+          pick('Georgia', 'Səsdə “Georgia” yox, “Russia” deyilir.', ex('Russia', 'Russia “RA-şə” kimi oxunur və Rusiyadır.', "I'm from Russia. — Rusiyadanam; I'm from Georgia. — Gürcüstandanam.", "I'm from Russia.")),
         ],
       },
     },
@@ -265,7 +265,7 @@ export const lesson2a_2: DesignLesson = {
     technical: resultTexts.technical, unverified: resultTexts.unverified,
   },
   vocabulary: [
-    { word: 'Russia', translation: 'Rusiya', example: "I'm from Russia.", exampleAz: 'Rusiyadanam.', usageNote: '“raşə” oxunur.', pronunciation: '/ˈrʌʃə/', teachCard: 'u3d2a_c08' },
+    { word: 'Russia', translation: 'Rusiya', example: "I'm from Russia.", exampleAz: 'Rusiyadanam.', usageNote: '“RA-şə” oxunur.', pronunciation: '/ˈrʌʃə/', teachCard: 'u3d2a_c08' },
     { word: 'Iran', translation: 'İran', example: "I'm from Iran.", exampleAz: 'İrandanam.', usageNote: 'Vurğu sondadır.', pronunciation: '/ɪˈrɑn/', teachCard: 'u3d2a_c10' },
   ],
 };
