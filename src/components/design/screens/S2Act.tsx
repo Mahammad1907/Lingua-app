@@ -314,8 +314,11 @@ function PartnerFigure({ who, pose, ready, box, text, playing, smile }: { who: P
     const t = setTimeout(() => setLate(true), POSE_DRAW_MS);
     return () => clearTimeout(t);
   }, [remote, ready]);
+  // Once her own line has played she stays (a short line ending before the decoder reports must not hide her again).
+  useEffect(() => { if (playing && ready) setLate(true); }, [playing, ready]);
   const seen = (bit: number) => () => setDrawn(v => v | bit);
-  const shown = !remote || (ready && ((drawn & all) === all || late));
+  // Her own line playing: she is shown at once (never an invisible speaker while a decoder is slow to report).
+  const shown = !remote || (ready && ((drawn & all) === all || late || playing));
   return <Animated.View style={[{ position: 'absolute', width: box.w, height: box.h, top: box.top, left: box.left, opacity: shown ? 1 : 0 }, breathe]}>
     {pose && remote ? (ready ? <RemoteImage id={remoteOf(pose)} style={StyleSheet.absoluteFill} contentFit="fill" onLoad={seen(1)} /> : null)
       : <Image source={(pose as number | undefined) ?? TALKING_FACES[who].base} style={StyleSheet.absoluteFill} contentFit="fill" accessible={false} />}

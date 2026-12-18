@@ -61,7 +61,11 @@ def fingertips(im):
     for y in range(h - 1, -1, -1):
         for x in range(w):
             r, g, b, a = px[x, y]
-            if a > 200 and r > 110 and r - b > 60 and r > g: return y + 1
+            if a > 200 and r > 110 and r - b > 60 and r > g:
+                # Sanity (measured 1476 of 1536): the hands rest in the lowest fifth, above the bottom edge; anything
+                # else means a knee or a warm shadow was found, not the fingertips.
+                if not h * 0.8 < y + 1 < h - 10: sys.exit(f'build-ask-art: fingertips at row {y + 1} of {h} — not the hands')
+                return y + 1
     sys.exit('build-ask-art: no hands found in table_tessa.png')
 
 

@@ -559,7 +559,7 @@ function layoutTests() {
     for (const [needle, why] of [
       ['const ready = useHas(own) && (!layers || (hasTalk && hasBlink));', 'poza yalnız üç şəkil də telefondadırsa hazırdır'],
       ["const all = own ? 7 : 1;", 'poza + ağız + göz qatı çəkilməmiş göstərilmir'],
-      ['const shown = !remote || (ready && ((drawn & all) === all || late));', 'poza yalnız hamısı çəkiləndə görünür'],
+      ['const shown = !remote || (ready && ((drawn & all) === all || late || playing));', 'poza yalnız hamısı çəkiləndə görünür (və ya öz sətri çalanda: görünməz danışan yoxdur)'],
       ['onLoad={seen(1)}', 'pozanın çəkilməsi gözlənilir'], ['onLoad={seen(2)}', 'ağız qatının çəkilməsi gözlənilir'], ['onLoad={seen(4)}', 'göz qatının çəkilməsi gözlənilir'],
       ["if (due || !poseSet.split(' ').some(remoteImageComing)) setStandIn(true);", 'gəlməyən poza üçün portret dərhal (internetsiz gözləmə yoxdur)'],
       ["const due = waited || speaking || (st.phase !== 'intro' && st.phase !== 'ask');", 'ilk sətrindən sonra gözləmə yoxdur'],
