@@ -42,7 +42,7 @@ function expand(timeline: string | undefined): string {
 
 /** The face's life, shared by the close face (TalkingFace) and the partner at the table (TableFace): the mouth for the
  *  recording's time, blinks, breathing (`sz`: the drawn picture's height, for the 0.5 % lift) and the smile. */
-function useFace(role: LipRole, text: string, playing: boolean, smile: boolean | undefined, sz: number) {
+export function useFace(role: LipRole, text: string, playing: boolean, smile: boolean | undefined, sz: number) {
   const still = useReducedMotion();
   const steps = useMemo(() => expand(LIP_SYNC[audioKey(text)]?.[role]), [text, role]);
 
@@ -90,7 +90,7 @@ function useFace(role: LipRole, text: string, playing: boolean, smile: boolean |
 /** The layers over the face, `sz` = the side of the picture's top square (the base picture itself, or the table pose's
  *  width: both are the same HD art, the table pose the whole 2:3 canvas). Every layer stays mounted (opacity 0), so a new
  *  shape never waits for its picture to load. */
-function FaceLayers({ face, mouth, closed, sz }: { face: (typeof TALKING_FACES)[Who]; mouth: FaceLayerName | null; closed: boolean; sz: number }) {
+export function FaceLayers({ face, mouth, closed, sz }: { face: (typeof TALKING_FACES)[Who]; mouth: FaceLayerName | null; closed: boolean; sz: number }) {
   const layer = (name: FaceLayerName, on: boolean, l: FaceLayer = face[name]) => (
     <Image key={name} source={l.src} contentFit="fill" accessible={false}
       style={{ position: 'absolute', left: l.x * sz, top: l.y * sz, width: l.w * sz, height: l.h * sz, opacity: on ? 1 : 0 }} />

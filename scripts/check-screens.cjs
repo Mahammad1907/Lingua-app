@@ -203,6 +203,11 @@ const SCREEN_RULES = {
     const yes = /^yes\b/i.test(a.answer), no = /^no\b/i.test(a.answer);
     if (yes === no) out.push(`act.answer hə və ya yox ilə başlayır (“${a.answer}”)`);
     else if ((yes ? 'added' : 'plain') !== a.tray?.right) out.push(`act.tray.right cavaba uyğun deyil (“${a.answer}” → ${yes ? 'added' : 'plain'})`);
+    // The answer is a canon fact (owner 18 Dec 2026 §4; MENTIQ_AUDITI_18DEK 2C): a pair that is not in S2_CANON is not
+    // guessed — it is added there first, from the canon.
+    const likes = S2_CANON[t0.replyBy]?.[a.tray?.add];
+    if (likes === undefined) out.push(`S2 kanonu: ${t0.replyBy} / ${a.tray?.add} S2_CANON-da yoxdur`);
+    else if (yes !== likes) out.push(`S2 kanonu: ${t0.replyBy} ${a.tray?.add} ${likes ? 'sevir' : 'sevmir'}, cavab “${a.answer}”`);
     // The answer is heard only: no line on the screen before the act gives it (or the question) away.
     const shown = [t.prompt, t.hint, a.steps?.listen, a.steps?.prepare].join(' ').toLowerCase();
     for (const x of [a.answer, ...t.rule.answers]) if (shown.includes(x.toLowerCase().replace(/[.!?]+$/, ''))) out.push(`ekran mətni cavabı verir: “${x}”`);
@@ -213,6 +218,11 @@ const SCREEN_RULES = {
     return out;
   },
 };
+/** S2 “Soruş və hazırla”: who likes what may be added to their drink (the canon, MENTIQ_AUDITI_18DEK.md 2C): Tessa does
+ *  not like milk, İlora does not like sugar. A new S2 card adds its pair here; the answer must follow it. */
+const S2_CANON = { F: { milk: false }, G: { sugar: false } };
+/** Owner 18 Dec 2026 §4: the right act is not always “add nothing” — once there are enough S2 cards, some must be yes. */
+const S2_MIN_FOR_MIX = 4;
 // W1.sesli (pilot): only how the card is drawn changes — every content field is the old card's, word for word.
 const CONTENT_KEYS = ['title', 'why', 'prompt', 'audio', 'placeholder', 'rule', 'hint', 'variants', 'speaker', 'heard'];
 // The ONLY text changes the owner approved (16 Dec 2026, decision c): the wrong-answer lines no longer hand over “And
@@ -324,6 +334,20 @@ for (const lesson of designLessons) for (const c of [...lesson.cards, ...(lesson
 const expected = Object.entries(SCREEN_OVERRIDES).filter(([u]) => SCREENS_ON[u]).reduce((n, [, list]) => n + Object.keys(list).filter(id => !SCREENS_WAITING.has(id)).length, 0);
 for (const id of SCREENS_WAITING) if (!Object.values(SCREEN_OVERRIDES).some(list => list[id])) errors.push(`gözləyən ${id}: belə override yoxdur`);
 if (shown !== expected) errors.push(`tətbiqdə ${shown} V2 tapşırığı görünür, ${expected} olmalıdır`);
+// S2 (owner §4): across every S2 version (waiting ones too) the right act is not always “plain” once there are enough.
+function s2MixProblems(overrides) {
+  const s2 = Object.values(overrides).flatMap(list => Object.values(list)).filter(o => o.screen === 'S2.hazirla').flatMap(o => [o, { ...o, ...o.review }]);
+  return s2.length >= S2_MIN_FOR_MIX && !s2.some(o => o.act?.tray?.right === 'added') ? [`S2: ${s2.length} versiyanın hamısında düz hərəkət “heç nə əlavə etmə”dir — müsbət cavablar da olmalıdır (kanona uyğun)`] : [];
+}
+errors.push(...s2MixProblems(SCREEN_OVERRIDES));
+{
+  // Its broken copies: two more “no” S2 cards (4 versions, all plain) must fail; one of them “yes” must pass.
+  const o = SCREEN_OVERRIDES[6].u6d2_c07;
+  const yes = { ...o, act: { ...o.act, answer: 'Yes, I do.', tray: { ...o.act.tray, right: 'added' } } };
+  assert.ok(s2MixProblems({ 6: { a: o, b: o } }).length === 1, 'S2: 4 versiyanın hamısı “plain” olanda tutulmalıdır');
+  assert.deepEqual(s2MixProblems({ 6: { a: o, b: yes } }), [], 'S2: bir “added” versiya varsa keçməlidir');
+  assert.deepEqual(s2MixProblems({ 6: { a: o } }), [], 'S2: 2 versiya hələ qaydaya düşmür');
+}
 
 // ── The check catches what it should ──
 const [unit1] = Object.keys(SCREEN_OVERRIDES);
@@ -605,6 +629,10 @@ errors.push(...facePeople(onLessons, SPEAK_STRANGER));
   fails('adsız tərəf tutulmalıdır', { ...t2, replyBy: undefined }, 'replyBy');
   fails('act-sız S2 tutulmalıdır', { ...t2, act: undefined }, 'act yoxdur');
   fails('əvvəlcədən səs tutulmalıdır', { ...t2, audio: 'Coffee?' }, 'əvvəl öyrənən soruşur');
+  // Canon (owner §4): Tessa saying yes to milk, or İlora to sugar, is against the canon even when the tray follows it.
+  fails('kanona zidd cavab tutulmalıdır', { ...t2, act: { ...t2.act, answer: 'Yes, I do.', tray: { ...t2.act.tray, right: 'added' } } }, 'S2 kanonu');
+  fails('kanona zidd təkrar (İlora şəkər) tutulmalıdır', { ...t2, ...t2.review, act: { ...t2.review.act, answer: 'Yes, I do.', tray: { ...t2.review.act.tray, right: 'added' } } }, 'S2 kanonu: G sugar sevmir');
+  fails('kanonda olmayan cüt tutulmalıdır', { ...t2, replyBy: 'B' }, 'S2_CANON-da yoxdur');
 }
   fails('dialoqsuz S3 tutulmalıdır', { ...s3, dialogue: undefined }, 'dialogue yoxdur');
   fails('audio ilə başlamayan dialoq tutulmalıdır', step(0, { text: 'Hello!' }), 'ilk sətir audio-dur');

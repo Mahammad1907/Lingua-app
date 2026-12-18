@@ -33,7 +33,7 @@ function askAndAct(): ScreenOverride {
   return {
     type: 'voice', screen: 'S2.hazirla', channel: 'face', replyBy: 'F', title: 'Soruş və hazırla',
     why: 'Soruşdun, cavabı eşitdin və ona görə hazırladın.',
-    hint: 'Zövq soruşanda sual kiçik bir sözlə başlayır.',
+    hint: 'Belə sualı hansı köməkçi sözlə başlayırıq?',
     prompt: '{F:dat} ikinci fincan qəhvə hazırlayırsan.\nSüd qatmazdan əvvəl onun zövqünü soruş.',
     rule: said(askLike('milk'), 'Do you like milk?', '{NE:F}, do you like milk?', 'Do you like milk, {NE:F}?'),
     variants: [
@@ -48,7 +48,7 @@ function askAndAct(): ScreenOverride {
     review: {
       screen: 'S2.hazirla', channel: 'face', replyBy: 'G', title: 'Soruş və hazırla',
       why: 'Soruşdun, cavabı eşitdin və ona görə hazırladın.',
-      hint: 'Zövq soruşanda sual kiçik bir sözlə başlayır.',
+      hint: 'Belə sualı hansı köməkçi sözlə başlayırıq?',
       prompt: '{G:dat} çay hazırlayırsan.\nŞəkər qatmazdan əvvəl onun zövqünü soruş.',
       rule: said(askLike('sugar'), 'Do you like sugar?', '{NE:G}, do you like sugar?', 'Do you like sugar, {NE:G}?'),
       variants: [

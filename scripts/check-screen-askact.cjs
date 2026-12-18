@@ -1,11 +1,11 @@
 // V2 screen S2 · “Soruş və et” (src/utils/screens/askAct.ts, pilot u6d2_c07; docs/ekran-v2/vizual/v3/S2_plan.md).
 // 1. The reducer: phases, repair on wrong / unknown, writing instead of a skip, the question stored once, a wrong act is
 //    practice only, stale actions ignored, and no dead end (every reachable state reaches done by the written path).
-// 2. Completion (the real store, src/store/userStore.ts): U6 D2 with u6d2_c07 answered through S2 completes with the
-//    same XP as the lesson answered normally, u6d2_c07 is written once, a wrong act changes nothing, and an unverified
-//    or skipped u6d2_c07 does not complete the lesson. withScreens keeps u6d2_c07 required.
-// 3. Broken copies of the reducer (one that skips, one that stores twice, one where the act changes the result) must
-//    fail the assertion of the rule they break.
+// 2. The owner's eight S2 guarantees (SAHIB_QERARLARI_18DEK.md §5), each a named test of its own (§5.1 … §5.8); §5.8
+//    and the completion cases run on the real store (src/store/userStore.ts).
+// 3. Broken copies of the reducer (one that skips, one that stores twice, one where the act changes the result, one that
+//    loses the first wrong, one that takes a technical error for a wrong question, one that lets the learner act on an
+//    answer they could not hear) must fail the assertion of the rule they break.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const Module = require('node:module');
@@ -17,6 +17,12 @@ require.extensions['.ts'] = (module, filename) => module._compile(ts.transpileMo
 const A = require('../src/utils/screens/askAct.ts');
 const SPEC = { taskId: 'u6d2_c07', choices: ['coffee_black', 'coffee_milk'], rightChoice: 'coffee_black' };
 const WRITTEN_PATH = [{ type: 'cantSpeak' }, { type: 'ask', status: 'correct', written: true }, { type: 'partnerEnd' }, { type: 'act', choice: 'coffee_black' }, { type: 'partnerEnd' }];
+const passed = [];
+/** One named guarantee: its own assertion messages carry its name, and it is listed in the PASS line. */
+function test(name, fn) {
+  try { fn(); } catch (e) { e.message = `${name}: ${e.message}`; throw e; }
+  passed.push(name);
+}
 
 /** Runs actions with the current seq; counts shouldStore transitions. */
 function drive(reducer, actions, state = A.initAskAct(SPEC), log = []) {
@@ -37,18 +43,74 @@ function ruleNoSkip(reducer) {
     assert.equal(after.phase, 'ask', `no skip: “${type}” must not leave ask (required card)`);
     assert.equal(A.taskRecord(after), null, `no skip: “${type}” must not create a result`);
   }
-  // Unknown / wrong forever: never done, never stored.
+  // Unknown forever: never done, never stored.
   const { state, stores } = drive(reducer, [{ type: 'start' }, ...Array(5).fill([{ type: 'ask', status: 'unknown', written: false }, { type: 'partnerEnd' }]).flat()]);
   assert.equal(state.phase, 'ask', 'no skip: unknown speech keeps the learner in ask');
   assert.equal(stores, 0, 'no skip: unknown speech is never stored');
 }
+/** §5.1 The first graded wrong question's result is kept: stored as wrong, and a later right question does not replace it. */
+function ruleFirstWrongKept(reducer) {
+  const r = drive(reducer, [{ type: 'start' }, { type: 'ask', status: 'unknown', written: false }, { type: 'partnerEnd' },
+    { type: 'ask', status: 'wrong', written: false }]);
+  assert.equal(r.stores, 1, 'first wrong kept: the first graded (wrong) question is stored');
+  assert.deepEqual(A.taskRecord(r.state), { correct: false, written: false, assisted: false, partial: false }, 'first wrong kept: the result is the wrong question');
+  assert.equal(r.state.wrongPanel, true); assert.equal(r.state.partnerLine, 'repair');
+  // Practice after it: right question, the answer, the act, done — the wrong stays, nothing is written again.
+  const after = drive(reducer, [{ type: 'partnerEnd' }, { type: 'retryAsk' }, { type: 'ask', status: 'correct', written: false }, { type: 'partnerEnd' },
+    { type: 'act', choice: 'coffee_black' }, { type: 'partnerEnd' }], r.state);
+  assert.equal(after.state.phase, 'done', 'first wrong kept: the practice question still leads to the end');
+  assert.equal(after.stores, 0, 'first wrong kept: the later right question writes nothing');
+  assert.equal(A.taskRecord(after.state).correct, false, 'first wrong kept: a later right question does not replace the first wrong');
+  // “Davam et” instead: the partner answers, the result is still the wrong one.
+  const cont = drive(reducer, [{ type: 'partnerEnd' }, { type: 'continue' }], r.state);
+  assert.equal(cont.state.phase, 'answer'); assert.equal(A.taskRecord(cont.state).correct, false, 'first wrong kept: “Davam et” keeps it');
+}
+/** §5.3 A wrong question is not a technical error, and a technical error is not a wrong question. */
+function ruleWrongIsNotTech(reducer) {
+  const tech = drive(reducer, [{ type: 'start' }, { type: 'tech' }, { type: 'tech' }]);
+  assert.equal(tech.stores, 0, 'wrong ≠ technical: a technical error stores nothing');
+  assert.equal(A.taskRecord(tech.state), null, 'wrong ≠ technical: a technical error is no result');
+  assert.equal(tech.state.notice, 'tech'); assert.equal(tech.state.partnerLine, null, 'wrong ≠ technical: no “Sorry?” for a technical error');
+  assert.equal(tech.state.micLocked, false, 'wrong ≠ technical: the mic stays open after a technical error');
+  const then = drive(reducer, [{ type: 'ask', status: 'correct', written: false }], tech.state);
+  assert.equal(A.taskRecord(then.state).correct, true, 'wrong ≠ technical: after a technical error the first real question counts as first');
+  const wrong = drive(reducer, [{ type: 'start' }, { type: 'ask', status: 'wrong', written: false }]);
+  assert.equal(wrong.state.notice, 'wrong', 'wrong ≠ technical: a wrong question is not shown as a technical error');
+  assert.equal(A.taskRecord(wrong.state).correct, false, 'wrong ≠ technical: a wrong question is graded');
+  // A technical error after the stored wrong changes nothing about it.
+  const later = drive(reducer, [{ type: 'partnerEnd' }, { type: 'retryAsk' }, { type: 'tech' }], wrong.state);
+  assert.deepEqual(A.taskRecord(later.state), A.taskRecord(wrong.state), 'wrong ≠ technical: a later technical error does not touch the result');
+}
+/** §5.4 The partner's audio fails: the learner is never made to act without the answer — ▶ again and “Mətni göstər”. */
+function ruleNoBlindAct(reducer) {
+  const failed = drive(reducer, [{ type: 'start' }, { type: 'ask', status: 'correct', written: false }, { type: 'partnerFail' }]).state;
+  assert.equal(failed.phase, 'act'); assert.equal(failed.answerFailed, true);
+  assert.equal(A.canAct(failed), false, 'no blind act: the act is locked while the answer was not heard');
+  for (const choice of SPEC.choices) assert.equal(reducer(failed, { type: 'act', choice, seq: failed.seq }).phase, 'act', `no blind act: “${choice}” must not be taken unheard`);
+  // ▶ again: heard → the act opens.
+  const replay = drive(reducer, [{ type: 'replay' }], failed).state;
+  assert.equal(replay.partnerSpeaking, true, 'no blind act: ▶ plays the answer again');
+  const heard = drive(reducer, [{ type: 'partnerEnd' }], replay).state;
+  assert.equal(A.canAct(heard), true, 'no blind act: heard again → the act opens');
+  // Failed again → still locked; the technical alternative (its words) opens it.
+  const twice = drive(reducer, [{ type: 'partnerFail' }], replay).state;
+  assert.equal(A.canAct(twice), false, 'no blind act: a second failure keeps it locked');
+  const shown = drive(reducer, [{ type: 'showAnswer' }], twice).state;
+  assert.equal(shown.answerShown, true, 'no blind act: “Mətni göstər” is offered when the audio failed');
+  assert.equal(drive(reducer, [{ type: 'act', choice: 'coffee_black' }, { type: 'partnerFail' }], shown).state.phase, 'done', 'no blind act: a failed “Oh, thanks!” still ends the card');
+  // The words are not handed out when the audio worked.
+  const ok = drive(reducer, [{ type: 'start' }, { type: 'ask', status: 'correct', written: false }, { type: 'partnerEnd' }]).state;
+  assert.equal(reducer(ok, { type: 'showAnswer', seq: ok.seq }), ok, 'no blind act: no free text when the audio played');
+}
+/** §5.6 The right question's result is not written a second time. */
 function ruleStoredOnce(reducer) {
-  const { state, stores } = drive(reducer, [{ type: 'start' }, { type: 'ask', status: 'wrong', written: false }, { type: 'partnerEnd' },
-    { type: 'ask', status: 'correct', written: false }, { type: 'ask', status: 'correct', written: false }, { type: 'partnerEnd' },
+  const { state, stores } = drive(reducer, [{ type: 'start' }, { type: 'ask', status: 'unknown', written: false }, { type: 'partnerEnd' },
+    { type: 'ask', status: 'correct', written: false }, { type: 'ask', status: 'correct', written: false }, { type: 'ask', status: 'correct', written: true }, { type: 'partnerEnd' },
     { type: 'act', choice: 'coffee_milk' }, { type: 'replay' }, { type: 'partnerEnd' }, { type: 'retryAct' }, { type: 'act', choice: 'coffee_black' }, { type: 'partnerEnd' }]);
   assert.equal(state.phase, 'done');
   assert.equal(stores, 1, `stored once: shouldStore fired ${stores} times`);
 }
+/** §5.5 A wrong act is local practice only. */
 function ruleActPracticeOnly(reducer) {
   const base = drive(reducer, [{ type: 'start' }, { type: 'ask', status: 'correct', written: false }, { type: 'partnerEnd' }]);
   const before = A.taskRecord(base.state);
@@ -56,6 +118,41 @@ function ruleActPracticeOnly(reducer) {
   assert.equal(wrong.stores, 0, 'act practice: a wrong act stores nothing');
   assert.equal(wrong.state.actPractice, true);
   assert.deepEqual(A.taskRecord(wrong.state), before, 'act practice: the question result is unchanged by a wrong act');
+  const again = drive(reducer, [{ type: 'retryAct' }, { type: 'act', choice: 'coffee_milk' }, { type: 'retryAct' }, { type: 'act', choice: 'coffee_black' }, { type: 'partnerEnd' }], wrong.state);
+  assert.equal(again.state.phase, 'done'); assert.equal(again.stores, 0, 'act practice: repeated wrong acts store nothing');
+  assert.deepEqual(A.taskRecord(again.state), before, 'act practice: the result is unchanged at the end');
+}
+
+/** Kömək: the hint alone is ordinary help (as the old card, no hintAssists, and S3); only Nümunə makes it Köməklə. */
+function ruleHintNotAssisted(reducer) {
+  const hint = drive(reducer, [{ type: 'start' }, { type: 'help' }, { type: 'ask', status: 'correct', written: false }]).state;
+  assert.equal(A.taskRecord(hint).assisted, false, 'hint: the hint alone does not make the result Köməklə');
+  const sample = drive(reducer, [{ type: 'start' }, { type: 'help' }, { type: 'sample' }, { type: 'ask', status: 'correct', written: false }]).state;
+  assert.equal(A.taskRecord(sample).assisted, true, 'hint: Nümunə ⇒ Köməklə');
+}
+/** A partner line that stops without its end (stopAudio on leaving / blur / the learner's take, or a newer sound) is
+ *  noticed by the screen (lineCutOff) and ended as failed; from every state where the partner “speaks”, that leaves a
+ *  way on — the mic opens, “Davam et” on the wrong panel works, the answer can be heard again or read. */
+function ruleNoStuckLine(cutOff, reducer, states) {
+  const w = (o = {}) => ({ token: 1, at: 0, sawPlaying: false, ended: false, ...o });
+  assert.equal(cutOff(w({ sawPlaying: true }), true, 10), false, 'stuck line: still playing is not cut off');
+  assert.equal(cutOff(w({ sawPlaying: true }), false, 10), true, 'stuck line: played, then stopped without its end → cut off');
+  assert.equal(cutOff(w({ sawPlaying: true, ended: true }), false, 10), false, 'stuck line: a line that ended normally is not cut off again');
+  assert.equal(cutOff(w(), false, 100), false, 'stuck line: a line about to start is not cut off at once');
+  assert.equal(cutOff(w(), false, A.LINE_START_LIMIT), true, 'stuck line: a line that never started is cut off after the limit');
+  assert.equal(cutOff(null, false, 0), false);
+  let speaking = 0;
+  for (const st of states) {
+    if (!st.partnerSpeaking) continue;
+    speaking++;
+    const n = reducer(st, { type: 'partnerFail', seq: st.seq });
+    assert.equal(n.partnerSpeaking, false, `stuck line: partnerFail must end the line (${st.phase}/${st.partnerLine})`);
+    if (n.phase === 'ask' && !n.wrongPanel) assert.equal(n.micLocked, false, 'stuck line: the mic opens again');
+    if (n.phase === 'ask' && n.wrongPanel) assert.notEqual(reducer(n, { type: 'continue', seq: n.seq }), n, 'stuck line: “Davam et” works');
+    if (n.phase === 'act' || (n.phase === 'check' && n.actPractice)) assert.notEqual(reducer(n, { type: 'replay', seq: n.seq }), n, 'stuck line: ▶ again works');
+    if (n.phase === 'check' && n.actOk) assert.fail('stuck line: a cut “Oh, thanks!” must end the card (done)');
+  }
+  assert.ok(speaking > 0);
 }
 
 // ── 1. The reducer ──
@@ -76,20 +173,26 @@ function reducerTests() {
   assert.equal(spoken.state.partnerLine, 'answer'); assert.equal(spoken.state.micLocked, true, 'mic locked while the partner speaks');
   assert.deepEqual(A.taskRecord(spoken.state), { correct: true, written: false, assisted: false, partial: false });
   assert.equal(R(spoken.state, { type: 'act', choice: 'coffee_black', seq: spoken.state.seq }), spoken.state, 'no act before the answer ends');
-  const ended = drive(R, [{ type: 'partnerEnd' }], spoken.state).state; // audio end or audio error: the same action
-  assert.equal(ended.phase, 'act'); assert.equal(ended.askOk, true);
+  const ended = drive(R, [{ type: 'partnerEnd' }], spoken.state).state;
+  assert.equal(ended.phase, 'act'); assert.equal(ended.askOk, true); assert.equal(ended.answerHeard, true);
   const right = drive(R, [{ type: 'act', choice: 'coffee_black' }], ended).state;
   assert.equal(right.phase, 'check'); assert.equal(right.partnerLine, 'thanks'); assert.equal(right.actPractice, false);
   assert.equal(drive(R, [{ type: 'partnerEnd' }], right).state.phase, 'done');
 
-  // Wrong / unknown → “Sorry?”, stay in ask; a written question may come while “Sorry?” plays, a spoken one may not.
-  for (const status of ['wrong', 'unknown']) {
-    const r = drive(R, [{ type: 'start' }, { type: 'ask', status, written: false }]).state;
-    assert.equal(r.phase, 'ask'); assert.equal(r.partnerLine, 'repair'); assert.equal(r.askOk, false); assert.equal(A.taskRecord(r), null);
-    assert.equal(r.micLocked, true);
-    assert.equal(R(r, { type: 'ask', status: 'correct', written: false, seq: r.seq }), r, 'no speaking over “Sorry?”');
-    assert.equal(R(r, { type: 'ask', status: 'correct', written: true, seq: r.seq }).phase, 'answer');
-  }
+  // Unknown → “Sorry?”, stay in ask, nothing stored; a written question may come while “Sorry?” plays, a spoken one may not.
+  const u = drive(R, [{ type: 'start' }, { type: 'ask', status: 'unknown', written: false }]).state;
+  assert.equal(u.phase, 'ask'); assert.equal(u.partnerLine, 'repair'); assert.equal(u.askOk, false); assert.equal(A.taskRecord(u), null);
+  assert.equal(u.micLocked, true); assert.equal(u.notice, 'unknown');
+  assert.equal(R(u, { type: 'ask', status: 'correct', written: false, seq: u.seq }), u, 'no speaking over “Sorry?”');
+  assert.equal(R(u, { type: 'ask', status: 'correct', written: true, seq: u.seq }).phase, 'answer');
+  // Wrong → stored wrong, the wrong panel; no question while it is up; “Yenidən cəhd et” → ask again.
+  const w0 = drive(R, [{ type: 'start' }, { type: 'ask', status: 'wrong', written: false }]).state;
+  assert.equal(w0.wrongPanel, true); assert.equal(w0.micLocked, true);
+  assert.equal(R(w0, { type: 'ask', status: 'correct', written: true, seq: w0.seq }), w0, 'no question under the wrong panel');
+  const w1 = drive(R, [{ type: 'partnerEnd' }, { type: 'retryAsk' }], w0).state;
+  assert.equal(w1.wrongPanel, false); assert.equal(w1.micLocked, false);
+  const w2 = drive(R, [{ type: 'ask', status: 'wrong', written: false }], w1).state;
+  assert.equal(w2.wrongPanel, false, 'a practice wrong gets “Sorry?” only, no second panel'); assert.equal(w2.partnerLine, 'repair');
   // Partial (accepted with a slip) proceeds and is marked.
   assert.equal(A.taskRecord(drive(R, [{ type: 'start' }, { type: 'ask', status: 'partial', written: false }]).state).partial, true);
 
@@ -99,16 +202,13 @@ function reducerTests() {
   assert.equal(R(w, { type: 'ask', status: 'correct', written: false, seq: w.seq }), w);
   const fromIntro = drive(R, [{ type: 'cantSpeak' }]).state;
   assert.equal(fromIntro.phase, 'ask'); assert.equal(fromIntro.mode, 'written');
-  const writtenRun = drive(R, WRITTEN_PATH);
-  assert.equal(writtenRun.state.phase, 'done'); assert.equal(writtenRun.stores, 1);
-  assert.deepEqual(A.taskRecord(writtenRun.state), { correct: true, written: true, assisted: false, partial: false }, 'written ⇒ writing skill');
 
   // Written after “Özünü dinlə” ⇒ Köməklə (by flag or by the earlier action); spoken after it is not.
   assert.equal(A.taskRecord(drive(R, [{ type: 'start' }, { type: 'ask', status: 'unknown', written: false }, { type: 'partnerEnd' },
     { type: 'ask', status: 'correct', written: true, afterSelfListen: true }]).state).assisted, true);
   assert.equal(A.taskRecord(drive(R, [{ type: 'start' }, { type: 'selfListen' }, { type: 'ask', status: 'correct', written: true }]).state).assisted, true);
   assert.equal(A.taskRecord(drive(R, [{ type: 'start' }, { type: 'selfListen' }, { type: 'ask', status: 'correct', written: false }]).state).assisted, false);
-  assert.equal(A.taskRecord(drive(R, [{ type: 'start' }, { type: 'help' }, { type: 'ask', status: 'correct', written: false }]).state).assisted, true, 'Kömək ⇒ Köməklə');
+  ruleHintNotAssisted(R);
 
   // Wrong act: practice, retry, replay.
   const act = drive(R, [{ type: 'start' }, { type: 'ask', status: 'correct', written: false }, { type: 'partnerEnd' }, { type: 'act', choice: 'coffee_milk' }]).state;
@@ -119,10 +219,17 @@ function reducerTests() {
   assert.equal(drive(R, [{ type: 'retryAct' }], act).state.phase, 'act');
   assert.equal(R(act, { type: 'act', choice: 'not-on-the-table', seq: act.seq }), act);
 
-  ruleNoSkip(R); ruleStoredOnce(R); ruleActPracticeOnly(R);
+  // The right act need not be “nothing added” (owner §4): a partner who says yes wants it added — the same flow.
+  const YES = { taskId: 'u6d2_c07', choices: ['plain', 'added'], rightChoice: 'added' };
+  const yes = drive(R, [{ type: 'start' }, { type: 'ask', status: 'correct', written: false }, { type: 'partnerEnd' }, { type: 'act', choice: 'plain' }], A.initAskAct(YES)).state;
+  assert.equal(yes.actPractice, true, 'yes-answer: leaving it plain is the practice mistake');
+  assert.equal(drive(R, [{ type: 'retryAct' }, { type: 'act', choice: 'added' }, { type: 'partnerEnd' }], yes).state.phase, 'done', 'yes-answer: adding it ends the card');
+
+  ruleNoSkip(R);
 
   // No dead end: every reachable state (any action, any order, depth 8) still reaches done by the written path.
-  const actions = [{ type: 'start' }, { type: 'cantSpeak' }, { type: 'help' }, { type: 'selfListen' }, { type: 'partnerEnd' }, { type: 'retryAct' }, { type: 'replay' },
+  const actions = [{ type: 'start' }, { type: 'cantSpeak' }, { type: 'help' }, { type: 'sample' }, { type: 'selfListen' }, { type: 'partnerEnd' }, { type: 'partnerFail' }, { type: 'retryAct' },
+    { type: 'replay' }, { type: 'tech' }, { type: 'retryAsk' }, { type: 'continue' }, { type: 'showAnswer' },
     ...SPEC.choices.map(choice => ({ type: 'act', choice })),
     ...['correct', 'partial', 'wrong', 'unknown'].flatMap(status => [true, false].map(written => ({ type: 'ask', status, written })))];
   const key = st => JSON.stringify({ ...st, seq: 0 });
@@ -136,7 +243,9 @@ function reducerTests() {
     }
     frontier = nextFrontier;
   }
-  const escape = [{ type: 'partnerEnd' }, { type: 'retryAct' }, { type: 'partnerEnd' }, ...WRITTEN_PATH];
+  // The way out the screen always offers: let the line end, the wrong panel's “Yenidən cəhd et”, the act panel's retry,
+  // ▶ the answer again, then the written question and the right act.
+  const escape = [{ type: 'partnerEnd' }, { type: 'retryAsk' }, { type: 'retryAct' }, { type: 'partnerEnd' }, { type: 'replay' }, { type: 'partnerEnd' }, ...WRITTEN_PATH];
   for (const st of seen.values()) {
     if (st.phase === 'done') continue;
     let cur = st;
@@ -144,7 +253,37 @@ function reducerTests() {
     assert.equal(cur.phase, 'done', `dead end from ${key(st)}`);
     assert.ok(A.taskRecord(cur), 'done always has the question result');
   }
+  reachable = [...seen.values()];
   return seen.size;
+}
+
+let reachable = [];
+// ── 2. The owner's guarantees (§5), reducer part ──
+function guaranteeTests() {
+  const R = A.askActReducer;
+  test('§2 ipucu tək nəticəni Köməklə etmir (yalnız Nümunə)', () => ruleHintNotAssisted(R));
+  test('§5.4a kəsilən partnyor səsi S2-ni ilişdirmir', () => ruleNoStuckLine(A.lineCutOff, R, reachable));
+  test('§5.1 ilk qiymətli səhv sualın nəticəsi itmir', () => ruleFirstWrongKept(R));
+  test('§5.2 yoxlanmamış səs qiymətli səhv sayılmır', () => {
+    const r = drive(R, [{ type: 'start' }, ...Array(4).fill([{ type: 'ask', status: 'unknown', written: false }, { type: 'partnerEnd' }]).flat()]);
+    assert.equal(r.stores, 0, 'unverified speech is never stored'); assert.equal(A.taskRecord(r.state), null);
+    assert.equal(r.state.wrongPanel, false, 'no wrong panel for unverified speech');
+    const then = drive(R, [{ type: 'ask', status: 'correct', written: false }], r.state);
+    assert.equal(then.stores, 1); assert.equal(A.taskRecord(then.state).correct, true, 'after unverified speech the first checked question is right — no mistake was counted');
+  });
+  test('§5.3 səhv sual texniki xəta ilə qarışdırılmır', () => ruleWrongIsNotTech(R));
+  test('§5.4 Tessanın səsi xəta versə, cavab eşidilmədən hərəkət yoxdur; yenidən dinlə və mətn var', () => ruleNoBlindAct(R));
+  test('§5.5 hərəkət səhvi yalnız yerli məşqdir', () => ruleActPracticeOnly(R));
+  test('§5.6 düz sualın nəticəsi ikinci dəfə yazılmır', () => ruleStoredOnce(R));
+  test('§5.7 məcburi S2 yazılı yolla da tamamlanır', () => {
+    const run = drive(R, WRITTEN_PATH);
+    assert.equal(run.state.phase, 'done'); assert.equal(run.stores, 1);
+    assert.deepEqual(A.taskRecord(run.state), { correct: true, written: true, assisted: false, partial: false }, 'written ⇒ writing skill');
+    // Also after a failed mic, an unchecked try and a failed answer audio.
+    const rough = drive(R, [{ type: 'start' }, { type: 'tech' }, { type: 'ask', status: 'unknown', written: false }, { type: 'partnerEnd' }, { type: 'cantSpeak' },
+      { type: 'ask', status: 'correct', written: true }, { type: 'partnerFail' }, { type: 'showAnswer' }, { type: 'act', choice: 'coffee_black' }, { type: 'partnerEnd' }]);
+    assert.equal(rough.state.phase, 'done'); assert.equal(A.taskRecord(rough.state).written, true);
+  });
 }
 
 // ── 3. Broken copies ──
@@ -159,13 +298,29 @@ function brokenSamples() {
     return n;
   };
   const actTouches = (s, a) => { const n = R(s, a); return a.type === 'act' && n.actPractice ? { ...n, askResult: { ...n.askResult, assisted: true } } : n; };
+  // The old reducer's mistake: a wrong question only gets “Sorry?”, the later right one is stored as right.
+  const losesWrong = (s, a) => a.type === 'ask' && a.status === 'wrong' && s.phase === 'ask' ? R(s, { ...a, status: 'unknown' }) : R(s, a);
+  const techIsWrong = (s, a) => a.type === 'tech' ? R(s, { type: 'ask', status: 'wrong', written: false, seq: a.seq }) : R(s, a);
+  const blindAct = (s, a) => a.type === 'act' && s.phase === 'act' && !s.partnerSpeaking ? R({ ...s, answerShown: true }, a) : R(s, a);
   assert.throws(() => ruleNoSkip(skips), /no skip/, 'a reducer that skips must fail the no-skip rule');
   assert.throws(() => ruleStoredOnce(twice), /stored once/, 'a reducer that stores twice must fail the stored-once rule');
   assert.throws(() => ruleActPracticeOnly(actTouches), /act practice/, 'a wrong act that changes the result must fail');
-  // And a store double write: the store test's counter catches it (checked below on the real store).
+  assert.throws(() => ruleFirstWrongKept(losesWrong), /first wrong kept/, 'a reducer that loses the first wrong must fail');
+  assert.throws(() => ruleWrongIsNotTech(techIsWrong), /wrong ≠ technical/, 'a technical error taken for a wrong question must fail');
+  assert.throws(() => ruleNoBlindAct(blindAct), /no blind act/, 'an act on an unheard answer must fail');
+  // The hint counted as Köməklə (the first version of this screen).
+  const hintAssists = (s, a) => a.type === 'help' ? R(s, { type: 'sample', seq: a.seq }) : R(s, a);
+  assert.throws(() => ruleHintNotAssisted(hintAssists), /hint:/, 'a hint that makes it Köməklə must fail');
+  // A watcher that only waits for the line's end (the first version): a stopped line is never ended.
+  const waitsForEnd = w => Boolean(w && !w.ended && false);
+  assert.throws(() => ruleNoStuckLine(waitsForEnd, R, reachable), /stuck line/, 'a screen that waits for a stopped line forever must fail');
+  // A reducer where a failed line does not end the partner's turn.
+  const failKeepsSpeaking = (s, a) => a.type === 'partnerFail' ? s : R(s, a);
+  assert.throws(() => ruleNoStuckLine(A.lineCutOff, failKeepsSpeaking, reachable), /stuck line/, 'a failed line that keeps the partner speaking must fail');
+  return 9;
 }
 
-// ── 2. Completion on the real store ──
+// ── §5.8 and completion on the real store ──
 async function completionTests() {
   const { createStore } = require('zustand/vanilla');
   const nativeLoad = Module._load;
@@ -190,16 +345,31 @@ async function completionTests() {
     const raw = rawDesignLessons.find(l => l.id === design.id);
     const old = raw.cards.find(c => c.id === 'u6d2_c07');
     const { id: _i, number: _n, ...rest } = old;
+    const saved = SCREEN_OVERRIDES[6];
     SCREEN_OVERRIDES[6] = { u6d2_c07: { ...rest, screen: 'S2.masa', review: old.review } };
     try {
       const on = withScreens(raw, { 6: true }, new Set()); // not waiting: this test swaps the made-up S2 card in
       const card = on.cards.find(c => c.id === 'u6d2_c07');
       assert.equal(card.screen, 'S2.masa'); assert.equal(card.progress, 'required'); assert.equal(card.number, old.number);
       assert.deepEqual(lessonTaskIds(on), lessonTaskIds(raw), 'S2 override keeps required / optional');
-    } finally { delete SCREEN_OVERRIDES[6]; }
+    } finally { if (saved) SCREEN_OVERRIDES[6] = saved; else delete SCREEN_OVERRIDES[6]; }
 
-    const evidence = written => ({ input: written ? 'written' : 'spoken', assisted: false, listening: false, technicalText: false });
-    async function freshRun(answerC07) {
+    /** DesignLesson's store() for one task, its user-store part (DesignLesson.tsx store(): evidence() — assisted when
+     *  reviewing, or Köməklə (talkAssisted = the result's assisted) — then recordTask, or in the retry round a right
+     *  answer with a `:review:` token and a wrong one settlePacketTask('needsPractice')). */
+    let tokenNo = 0;
+    function designStore(ctx, args) {
+      const ev = { input: args.spoken ? 'spoken' : 'written', assisted: Boolean(ctx.reviewing || args.assisted), listening: false, technicalText: false };
+      if (ctx.reviewing) {
+        if (args.correct) ctx.record(ctx.attempt, 'u6d2_c07', true, `u6d2_c07:review:${++tokenNo}`, ev);
+        else ctx.settle(ctx.attempt, 'u6d2_c07', 'needsPractice');
+        return;
+      }
+      ctx.record(ctx.attempt, 'u6d2_c07', args.correct, `u6d2_c07:${++tokenNo}`, { ...ev, ...(args.partial ? { partial: true } : {}) });
+    }
+    /** One run of U6 D2: every other required task right; u6d2_c07 by `answerC07`; then, like DesignLesson's retry round,
+     *  `retryC07` (when given) answers it again (reviewing). */
+    async function freshRun(answerC07, retryC07) {
       disk = null;
       delete require.cache[require.resolve('../src/store/userStore.ts')];
       const store = require('../src/store/userStore.ts').useUserStore;
@@ -210,73 +380,106 @@ async function completionTests() {
       let c07Writes = 0;
       const realRecord = store.getState().recordTask;
       const record = (...args) => { if (args[1] === 'u6d2_c07') c07Writes++; return realRecord(...args); };
+      const settle = (...args) => store.getState().settlePacketTask(...args);
       for (const [i, key] of ids.required.entries()) {
-        if (key === 'u6d2_c07') answerC07(record, attempt);
-        else record(attempt, key, true, `w:${i}`, evidence(true));
+        if (key === 'u6d2_c07') answerC07({ record, settle, attempt, reviewing: false });
+        else record(attempt, key, true, `w:${i}`, { input: 'written', assisted: false, listening: false, technicalText: false });
       }
+      const firstWrites = c07Writes;
+      if (retryC07) retryC07({ record, settle, attempt, reviewing: true });
       const hearts = store.getState().hearts;
       const receipt = await store.getState().finishLesson(attempt);
-      return { store, attempt, receipt, c07Writes, hearts, task: store.getState().attempts[attempt].tasks.u6d2_c07 };
+      return { store, attempt, receipt, c07Writes, firstWrites, hearts, task: store.getState().attempts[attempt].tasks.u6d2_c07 };
     }
+    /** The S2 screen as S2Act runs it: after every state (rendered twice, as React may) the effect asks `guard`
+     *  (resultToStore with the storedFor ref) and calls onStore once; onStore → storeArgs → store(). */
+    const s2 = (actions, guard = A.resultToStore, spec = SPEC) => ctx => {
+      let st = A.initAskAct(spec); const key = `card|u6d2_c07|${ctx.reviewing ? 'r' : 'm'}`; let storedFor = '';
+      const effect = () => { const r = guard(storedFor, key, st); if (!r) return; storedFor = key; designStore(ctx, A.storeArgs(r, r.correct ? undefined : 'do')); };
+      for (const a of actions) { st = A.askActReducer(st, { ...a, seq: st.seq }); effect(); effect(); }
+      assert.equal(st.phase, 'done', 'the S2 run reaches its end');
+    };
+    const oldCard = correct => ctx => designStore(ctx, { correct, spoken: false, kind: undefined, partial: false, assisted: false });
 
-    // Baseline: the old choice card answered normally (written / tapped, independent).
-    const normal = await freshRun((record, attempt) => record(attempt, 'u6d2_c07', true, 'u6d2_c07:choice', evidence(true)));
+    // Baseline: the old choice card answered normally (independent); and answered wrong, right in the retry.
+    const normal = await freshRun(oldCard(true));
     assert.equal(normal.receipt.completed, true);
+    const normalWrong = await freshRun(oldCard(false), oldCard(true));
 
-    // S2 written path, with a wrong ask and a wrong act on the way; the screen stores only when shouldStore says so.
-    const s2 = await freshRun((record, attempt) => {
-      let st = A.initAskAct(SPEC);
-      for (const a of [{ type: 'start' }, { type: 'ask', status: 'unknown', written: false }, { type: 'partnerEnd' }, { type: 'cantSpeak' },
-        { type: 'ask', status: 'wrong', written: true }, { type: 'partnerEnd' }, { type: 'ask', status: 'correct', written: true }, { type: 'partnerEnd' },
-        { type: 'act', choice: 'coffee_milk' }, { type: 'retryAct' }, { type: 'act', choice: 'coffee_black' }, { type: 'partnerEnd' }]) {
-        const next = A.askActReducer(st, { ...a, seq: st.seq });
-        if (A.shouldStore(st, next)) { const r = A.taskRecord(next); record(attempt, 'u6d2_c07', r.correct, 'u6d2_c07:s2', { ...evidence(r.written), assisted: r.assisted, partial: r.partial }); }
-        st = next;
-      }
-      assert.equal(st.phase, 'done');
-    });
-    assert.equal(s2.receipt.completed, true, 'U6 D2 completes with u6d2_c07 answered through S2 (written)');
-    assert.equal(s2.receipt.xp, normal.receipt.xp, `XP unchanged: S2 ${s2.receipt.xp} vs normal ${normal.receipt.xp}`);
-    assert.equal(s2.receipt.correct, normal.receipt.correct); assert.equal(s2.receipt.total, normal.receipt.total);
-    assert.equal(s2.c07Writes, 1, `u6d2_c07 written to the store once, not ${s2.c07Writes}`);
-    assert.equal(s2.task.wrong, 0, 'the wrong act (and the repairs) did not count as a wrong answer');
-    assert.equal(s2.task.firstCorrect, true);
-    assert.equal(s2.task.evidence.input, 'written');
-    assert.equal(s2.hearts, normal.hearts, 'no heart lost on the wrong act');
-
-    // Unverified speech only: the reducer never stores → u6d2_c07 is missing → not complete.
-    const unverified = await freshRun((record, attempt) => {
-      let st = A.initAskAct(SPEC);
-      for (const a of [{ type: 'start' }, ...Array(3).fill([{ type: 'ask', status: 'unknown', written: false }, { type: 'partnerEnd' }]).flat()]) {
-        const next = A.askActReducer(st, { ...a, seq: st.seq });
-        if (A.shouldStore(st, next)) record(attempt, 'u6d2_c07', true, 'u6d2_c07:s2', evidence(false));
-        st = next;
+    // S2 written path, with a failed mic, unchecked speech, the hint (ordinary help), a failed answer audio and a wrong act.
+    const s2Right = await freshRun(s2([{ type: 'start' }, { type: 'tech' }, { type: 'ask', status: 'unknown', written: false }, { type: 'partnerEnd' }, { type: 'help' }, { type: 'cantSpeak' },
+      { type: 'ask', status: 'correct', written: true }, { type: 'partnerFail' }, { type: 'replay' }, { type: 'partnerEnd' },
+      { type: 'act', choice: 'coffee_milk' }, { type: 'retryAct' }, { type: 'act', choice: 'coffee_black' }, { type: 'partnerEnd' }]));
+    // With Nümunə: Köməklə (no perfect bonus), still complete.
+    const s2Sample = await freshRun(s2([{ type: 'start' }, { type: 'help' }, { type: 'sample' }, { type: 'cantSpeak' },
+      { type: 'ask', status: 'correct', written: true }, { type: 'partnerEnd' }, { type: 'act', choice: 'coffee_black' }, { type: 'partnerEnd' }]));
+    // S2 with the first graded question wrong (written), practice after it, then the retry round's S2 answered right.
+    const s2Wrong = await freshRun(s2([{ type: 'start' }, { type: 'cantSpeak' }, { type: 'ask', status: 'wrong', written: true }, { type: 'partnerEnd' }, { type: 'retryAsk' },
+      { type: 'ask', status: 'correct', written: true }, { type: 'partnerEnd' }, { type: 'act', choice: 'coffee_black' }, { type: 'partnerEnd' }]),
+      s2([{ type: 'start' }, { type: 'cantSpeak' }, { type: 'ask', status: 'correct', written: true }, { type: 'partnerEnd' }, { type: 'act', choice: 'coffee_black' }, { type: 'partnerEnd' }]));
+    const s2Unchecked = await freshRun(ctx => {
+      let st = A.initAskAct(SPEC); let storedFor = '';
+      for (const a of [{ type: 'start' }, ...Array(3).fill([{ type: 'ask', status: 'unknown', written: false }, { type: 'partnerEnd' }]).flat(), { type: 'tech' }]) {
+        st = A.askActReducer(st, { ...a, seq: st.seq });
+        const r = A.resultToStore(storedFor, 'k', st); if (r) { storedFor = 'k'; designStore(ctx, A.storeArgs(r, undefined)); }
       }
       assert.equal(A.taskRecord(st), null);
     });
-    assert.equal(unverified.c07Writes, 0);
-    assert.equal(unverified.receipt.completed, false, 'unverified u6d2_c07 does not complete U6 D2');
-    assert.equal(unverified.receipt.xp, 0);
+    const skipped = await freshRun(ctx => ctx.record(ctx.attempt, 'u6d2_c07', null, 'u6d2_c07:skip'));
 
-    // Skipped (what an old skip records: null) does not complete either.
-    const skipped = await freshRun((record, attempt) => record(attempt, 'u6d2_c07', null, 'u6d2_c07:skip'));
-    assert.equal(skipped.receipt.completed, false, 'skipped u6d2_c07 does not complete U6 D2');
-
-    // Broken sample on the store side: a screen that stores on every correct-looking state writes twice → caught.
-    const double = await freshRun((record, attempt) => {
-      record(attempt, 'u6d2_c07', true, 'u6d2_c07:s2', evidence(true)); record(attempt, 'u6d2_c07', true, 'u6d2_c07:s2b', evidence(true));
+    test('§5.8 U6 D2 dərsinin tamamlanması və XP avtomatik yoxlanılır', () => {
+      assert.equal(s2Right.receipt.completed, true, 'U6 D2 completes with u6d2_c07 answered through S2 (written)');
+      assert.equal(s2Right.receipt.xp, normal.receipt.xp, `XP unchanged: S2 ${s2Right.receipt.xp} vs normal ${normal.receipt.xp}`);
+      assert.equal(s2Right.receipt.correct, normal.receipt.correct); assert.equal(s2Right.receipt.total, normal.receipt.total);
+      assert.equal(s2Right.c07Writes, 1, `u6d2_c07 written to the store once, not ${s2Right.c07Writes}`);
+      assert.equal(s2Right.task.wrong, 0, 'the wrong act, the technical error and the unchecked speech are no wrong answer');
+      assert.equal(s2Right.task.firstCorrect, true);
+      assert.equal(s2Right.task.evidence.input, 'written');
+      assert.equal(s2Right.task.evidence.assisted, false, 'the hint alone is ordinary help: not Köməklə (old card, S3)');
+      assert.equal(s2Right.hearts, normal.hearts, 'no heart lost on the wrong act');
+      assert.equal(s2Sample.receipt.completed, true); assert.equal(s2Sample.task.evidence.assisted, true, 'Nümunə ⇒ Köməklə');
+      assert.ok(s2Sample.receipt.xp <= normal.receipt.xp, 'Köməklə never earns more');
+      // First graded question wrong: kept (1 write, a mistake), not complete until the retry round; then the same as the
+      // old card answered wrong and right in the retry — never more XP, never fewer mistakes.
+      assert.equal(s2Wrong.firstWrites, 1, 'the first wrong is written once; the practice question after it writes nothing');
+      assert.equal(s2Wrong.task.firstCorrect, false, 'the first wrong question is kept');
+      assert.equal(s2Wrong.task.wrong, 1);
+      assert.equal(s2Wrong.receipt.completed, true, 'after the retry round U6 D2 completes');
+      assert.equal(s2Wrong.receipt.xp, normalWrong.receipt.xp, `XP after a wrong: S2 ${s2Wrong.receipt.xp} vs old card ${normalWrong.receipt.xp}`);
+      assert.equal(s2Wrong.receipt.correct, normalWrong.receipt.correct, 'the wrong question costs the same as a wrong answer on the old card');
+      assert.ok(s2Wrong.receipt.correct < s2Right.receipt.correct);
+      assert.equal(s2Wrong.hearts, normalWrong.hearts, 'the wrong question costs a heart like any wrong answer');
+      assert.equal(s2Wrong.task.evidence.assisted, true, 'the retry round is Köməklə (reviewing), as in store()');
+      // Unchecked only (and a technical error): nothing stored → not complete, no XP.
+      assert.equal(s2Unchecked.c07Writes, 0);
+      assert.equal(s2Unchecked.receipt.completed, false, 'unverified u6d2_c07 does not complete U6 D2');
+      assert.equal(s2Unchecked.receipt.xp, 0);
+      assert.equal(skipped.receipt.completed, false, 'skipped u6d2_c07 does not complete U6 D2');
     });
-    assert.throws(() => assert.equal(double.c07Writes, 1, 'double write'), /double write/);
+
+    // Broken sample on the store side: a screen guard that forgets storedFor (stores on every render of a stored state)
+    // writes u6d2_c07 more than once → caught by the same count.
+    const leaky = (_storedFor, _key, st) => (st.stored ? A.taskRecord(st) : null);
+    const double = await freshRun(s2([{ type: 'start' }, { type: 'ask', status: 'correct', written: false }, { type: 'partnerEnd' }, { type: 'act', choice: 'coffee_black' }, { type: 'partnerEnd' }], leaky));
+    assert.ok(double.c07Writes > 1, `the broken guard must write more than once (wrote ${double.c07Writes})`);
+    // The links in the screen code (the pure pieces above are what DesignLesson / S2Act call).
+    const src = f => fs.readFileSync(require('node:path').join(__dirname, '..', f), 'utf8');
+    const dl = src('src/components/design/DesignLesson.tsx'), sa = src('src/components/design/screens/S2Act.tsx');
+    for (const needle of ['const a = storeArgs(r, graded?.kind);', 'talkAssisted.current = a.assisted;', 'store(task.id, a.correct, a.spoken, a.kind, a.partial);'])
+      assert.ok(dl.includes(needle), `DesignLesson onStore: “${needle}” yoxdur`);
+    for (const needle of ['resultToStore(storedFor.current, key, st)', 'storedFor.current = key;', 'lineCutOff(w, playingNow.current, Date.now())'])
+      assert.ok(sa.includes(needle), `S2Act: “${needle}” yoxdur`);
 
     // Store fact (not asserted as a rule, reported): U6 D2 is a packet lesson, so settlePacketTask('skipped' | 'unverified')
     // on u6d2_c07 makes finishLesson complete it. S2 never calls settlePacketTask (no skip, no “continue unverified”).
-    return { xp: s2.receipt.xp };
+    return { xp: s2Right.receipt.xp };
   } finally { Module._load = nativeLoad; }
 }
 
 (async () => {
   const states = reducerTests();
-  brokenSamples();
+  guaranteeTests();
+  const broken = brokenSamples();
   const { xp } = await completionTests();
-  console.log(`PASS: S2 askAct — ${states} reachable states reach done by writing, no skip, stored once, wrong act = practice; U6 D2 completes via S2 written (XP ${xp} = normal), 1 write for u6d2_c07, unverified / skipped do not complete; 4 broken copies fail.`);
+  console.log(`PASS: S2 askAct — ${states} reachable states reach done by writing; ${passed.length} owner guarantees (${passed.map(n => n.split(' ')[0]).join(', ')}); U6 D2 via S2 written: XP ${xp} = normal, first wrong kept, unverified / skipped do not complete; ${broken + 2} broken copies fail (${broken} reducer / screen, 1 store guard, 1 S2_MIN_FOR_MIX in check-screens).`);
 })().catch(error => { console.error(error); process.exitCode = 1; });

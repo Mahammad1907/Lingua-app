@@ -119,6 +119,9 @@ const SPEAKER_CALLS = [
   // V2 S3 “Mini dialoq” (17 Dec 2026): the partner's lines (and their replay) in their own voice — roleForText of the task,
   // which voicedLines gives the stranger's voice (dialogue partner lines, branches, repair); examples go through sayNarrator.
   'speak(text, rate, false, undefined, onEnd)',
+  // V2 S2 “Soruş və hazırla” (18 Dec 2026): the named partner's answer, “Sorry?” and “Oh, thanks!” (act lines, voicedLines
+  // gives them the replyBy character's voice — check-screens S2.hazirla asserts it).
+  'speak(text, rate, false, undefined, onEnd)',
 ].sort();
 const SAY_USES = ['say(task.callReact!.text) in <SoundButton>', 'say(l.text) in <SayBubble>', '<LiveChat onSay={say}>', '<MatchBoard onSay={say}>',
   '<ChatThread onSay={say}>', '<SituationTalk onSay={say}>'].sort();
