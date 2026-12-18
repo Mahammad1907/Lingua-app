@@ -26,6 +26,7 @@ const { resolveNames } = require('../src/config/characters.ts');
 const D = require('../src/utils/screens/dialogue.ts');
 const { SPEAK_PLACE, SPEAK_STRANGER } = require('../src/data/screens/speakScene.ts');
 const { TABLE_ART } = require('../src/data/screens/tableArt.ts');
+const { PREP_ART, PREP_SERVER } = require('../src/data/screens/prepArt.ts');
 const SCENE_LIPS = JSON.parse(fs.readFileSync(require('node:path').join(__dirname, 'lib/lipsync-scene.json'), 'utf8'));
 
 // ── 2. Rules per screen ──
@@ -94,6 +95,48 @@ const SCREEN_RULES = {
     for (const o of t.fewerDrop ?? []) if (!labels.includes(o) || o === t.answer) out.push(`fewerDrop “${o}” səhv adam deyil`);
     if (labels.length - (t.fewerDrop?.length ?? 0) < 2) out.push('Kömək-dən sonra ən azı iki adam qalır');
     if (!g.thanks?.trim() || !g.narrowNote?.trim()) out.push('give: thanks və narrowNote lazımdır');
+    return out;
+  },
+  // L1 “Hazırla” (Faza 1, u6d5_c08): an order is heard at the café counter (dialog, text hidden), the learner puts on
+  // the tray only what was ordered (graded per item, like the order sheet).
+  'L1.hazirla'(t0) {
+    const p = t0.prepare;
+    if (t0.type !== 'choice' || !p) return ['L1.hazirla = choice + prepare'];
+    const t = resolveNames(t0);
+    const out = [];
+    if (t.audio || t.heard || t.chatPick || t.give || t.sheet || t.gap || t.menu) out.push('L1.hazirla-da audio / heard / chatPick / give / sheet / gap / menu olmaz — söhbət dialog-dadır');
+    const opts = t.options;
+    for (const o of opts) if (!PREP_ART[o]) out.push(`“${o}” piştaxtanın şeyi deyil (prepArt.ts)`);
+    if (opts.length < 3 || opts.length > 4) out.push('L1.hazirla: piştaxtada 3–4 şey');
+    if (new Set(opts).size !== opts.length) out.push('piştaxtada eyni şey iki dəfədir');
+    if (!p.answers.length || p.answers.some(a => !opts.includes(a))) out.push('prepare.answers piştaxtanın şeyləridir və boş deyil');
+    if (p.answers.length >= opts.length) out.push('hamısı istənilə bilməz — seçim olmalıdır');
+    if (t.answer !== opts.filter(o => p.answers.includes(o)).join(', ')) out.push('answer = prepare.answers (piştaxta sırası ilə, “, ”)');
+    // Every item has its own note (a missed one, or one put on the tray that nobody ordered), and it is a hearing mistake.
+    for (const o of opts) if (!t.variants.some(v => v.field === o)) out.push(`“${o}” üçün səhv izahı yoxdur`);
+    for (const v of t.variants) { if (!opts.includes(v.field)) out.push(`variant “${v.field}” piştaxtada yoxdur`); else if (v.kind !== 'hearing') out.push(`“${v.field}” izahı hearing növlü deyil`); }
+    // The dialog (AGENTS 22): one customer — a named character — and the pictured Kafe işçisi in his own voice; the
+    // customer orders every answer by its name; nothing else on the counter is said; the worker never names a thing.
+    const lines = t.dialog ?? [];
+    const worker = lines.filter(l => l.from === 'other'), customer = lines.filter(l => l.from !== 'other');
+    if (lines.length < 2 || !worker.length || !customer.length) out.push('dialog: müştəri və Kafe işçisi danışır');
+    for (const l of worker) if (l.voice !== GIVE_ART_VOICE[PREP_SERVER]) out.push(`Kafe işçisi “${l.text}” öz səsi ilə (${GIVE_ART_VOICE[PREP_SERVER]}) deyil: ${l.voice ?? 'səs yazılmayıb'}`);
+    const who = new Set(customer.map(l => l.from));
+    if (who.size !== 1 || !['G', 'B', 'F'].includes([...who][0])) out.push('müştəri bir personajdır (G / B / F), datada yazılır');
+    if (p.thanks?.from !== [...who][0] || !p.thanks?.text?.trim()) out.push('thanks: sinini alan müştəri öz səsi ilə');
+    const says = (text, o) => new RegExp(`\\b${o}\\b`, 'i').test(text);
+    for (const o of opts) {
+      const heard = customer.some(l => says(l.text, o));
+      if (p.answers.includes(o) && !heard) out.push(`“${o}” müştərinin sözündə eşidilmir`);
+      if (!p.answers.includes(o) && heard) out.push(`“${o}” istənilmir, amma müştəri onu deyir`);
+      if (worker.some(l => says(l.text, o))) out.push(`Kafe işçisi “${o}” deyir — cavabı verir`);
+    }
+    for (const l of lines) if (!l.text?.trim()) out.push('dialog: boş sətir');
+    // Kömək 2: two or more things stay, every ordered one among them.
+    if (!t.fewerDrop?.length) out.push('Kömək üçün fewerDrop yoxdur');
+    for (const o of t.fewerDrop ?? []) if (!opts.includes(o) || p.answers.includes(o)) out.push(`fewerDrop “${o}” artıq şey deyil`);
+    if (opts.length - (t.fewerDrop?.length ?? 0) < 2) out.push('Kömək-dən sonra ən azı iki şey qalır');
+    if (!p.narrowNote?.trim()) out.push('prepare: narrowNote lazımdır');
     return out;
   },
   // W1 “Səsli mesaja yaz”: a voice message in a chat, answered by a typed message sent with ↑ (W1_plan).
@@ -267,6 +310,14 @@ function sameContentProblems(id, o, old, free = [], extra = []) {
 }
 const screenProblems = (where, t) => (SCREEN_RULES[t.screen] ? SCREEN_RULES[t.screen](t) : [`naməlum ekran “${t.screen}”`]).map(e => `${where}: ${e}`);
 
+/** L1 “Hazırla” is let in (out of SCREENS_WAITING) only when the Kafe işçisi's mouth can move with his own recording:
+ *  his line is in lipsync-scene.json (check-lipsync then needs that recording). While it waits the line may still be
+ *  unrecorded (Faza 1: “Sure. Anything else?” in strangerM is to be recorded). */
+function prepReleaseProblems(id, o, waiting = SCREENS_WAITING) {
+  if (o.screen !== 'L1.hazirla' || waiting.has(id)) return [];
+  return [o, { ...o, ...o.review }].flatMap(x => (x.dialog ?? []).filter(l => l.from === 'other' && !(SCENE_LIPS[l.voice] ?? []).includes(l.text)))
+    .map(l => `${id}: Kafe işçisinin “${l.text}” sətri lipsync-scene.json-da (${l.voice}) yoxdur — gözləmədən çıxa bilməz`);
+}
 // ── 1. Shared rules, switch on or off ──
 const allOn = Object.fromEntries(Object.keys(SCREEN_OVERRIDES).map(u => [u, true]));
 const allOff = Object.fromEntries(Object.keys(SCREEN_OVERRIDES).map(u => [u, false]));
@@ -282,6 +333,7 @@ function overrideProblems(overrides, raw) {
     if ('id' in o || 'number' in o || 'hintAssists' in o || 'progress' in o) out.push(`${id}: id / number / hintAssists / progress köhnə kartdan gəlir, override yazmır`);
     out.push(...screenProblems(id, o));
     if (o.review) out.push(...screenProblems(`${id} (təkrar)`, { ...o, ...o.review }));
+    out.push(...prepReleaseProblems(id, o));
     if (o.screen === 'W1.sesli' && at.length === 1) out.push(...sameContentProblems(id, o, replaced.get(at[0])));
     if (o.screen === 'S1.cavab' && at.length === 1) out.push(...sameContentProblems(id, o, replaced.get(at[0]), S1_NEW_TEXT, S1_NEW_KEYS));
     if (o.screen === 'S3.budaq' && at.length === 1) {
@@ -407,6 +459,37 @@ fails('başqa səslə danışan şəkil tutulmalıdır', { ...l1, give: { ...l1.
 fails('ağız xətti olmayan L1 yad sətri tutulmalıdır', { ...l1, give: { ...l1.give, people: l1People.map(p => p.art === 'bun' ? { ...p, line: "I'm OK." } : p) } }, 'lipsync-scene.json');
 fails('olmayan adamın izahı tutulmalıdır', { ...l1, variants: [...l1.variants, { ...l1.variants[0], match: { option: 'Uşaq' } }] }, 'variant “Uşaq” adamı yoxdur');
 fails('eyni adlı iki adam tutulmalıdır', { ...l1, options: [...l1.options.slice(0, 2), l1.options[0]], give: { ...l1.give, people: l1People.map((p, i) => i === 2 ? { ...p, label: l1People[0].label } : p) } }, 'hər adamın ayrı adı');
+const prep = SCREEN_OVERRIDES[6].u6d5_c08;
+const prepWrong = prep.options.find(o => !prep.prepare.answers.includes(o));
+fails('prepare-siz L1.hazirla tutulmalıdır', { ...prep, prepare: undefined }, 'L1.hazirla = choice + prepare');
+fails('səsli L1.hazirla tutulmalıdır', { ...prep, audio: 'Hello!' }, 'söhbət dialog-dadır');
+fails('naməlum şey tutulmalıdır', { ...prep, options: [...prep.options.slice(0, 3), 'cake'] }, '“cake” piştaxtanın şeyi deyil');
+fails('hamısı istənən L1.hazirla tutulmalıdır', { ...prep, prepare: { ...prep.prepare, answers: prep.options }, answer: prep.options.join(', ') }, 'seçim olmalıdır');
+fails('answers-ə uymayan answer tutulmalıdır', { ...prep, answer: prepWrong }, 'answer = prepare.answers');
+fails('izahı olmayan şey tutulmalıdır', { ...prep, variants: prep.variants.filter(v => v.field !== prepWrong) }, `“${prepWrong}” üçün səhv izahı yoxdur`);
+fails('hearing olmayan izah tutulmalıdır', { ...prep, variants: prep.variants.map(v => v.field === prepWrong ? { ...v, kind: 'meaning' } : v) }, 'hearing növlü deyil');
+fails('başqa səsli Kafe işçisi tutulmalıdır', { ...prep, dialog: prep.dialog.map(l => l.from === 'other' ? { ...l, voice: 'strangerF' } : l) }, 'öz səsi ilə');
+fails('iki müştərili dialog tutulmalıdır', { ...prep, dialog: [...prep.dialog, { from: 'G', text: 'Hi!' }] }, 'müştəri bir personajdır');
+fails('başqasının təşəkkürü tutulmalıdır', { ...prep, prepare: { ...prep.prepare, thanks: { from: 'G', text: 'Thanks!' } } }, 'sinini alan müştəri');
+fails('eşidilməyən sifariş tutulmalıdır', { ...prep, dialog: prep.dialog.map(l => l.from === 'other' ? l : { ...l, text: l.text.replace(/salad/g, 'pizza') }) }, '“salad” müştərinin sözündə eşidilmir');
+fails('istənilməyən şeyi deyən müştəri tutulmalıdır', { ...prep, dialog: [...prep.dialog, { from: prep.dialog[0].from, text: `No ${prepWrong}.` }] }, `“${prepWrong}” istənilmir`);
+fails('şeyi adlandıran Kafe işçisi tutulmalıdır', { ...prep, dialog: prep.dialog.map(l => l.from === 'other' ? { ...l, text: 'A salad?' } : l) }, 'cavabı verir');
+fails('sifarişi söndürən Kömək tutulmalıdır', { ...prep, fewerDrop: prep.prepare.answers }, 'artıq şey deyil');
+fails('fewerDrop-suz L1.hazirla tutulmalıdır', { ...prep, fewerDrop: undefined }, 'Kömək üçün fewerDrop yoxdur');
+fails('narrowNote-suz L1.hazirla tutulmalıdır', { ...prep, prepare: { ...prep.prepare, narrowNote: '' } }, 'narrowNote');
+// Its grading is the order sheet's (DesignLesson: gradeSheet with sheet.answers = prepare.answers), per item:
+{
+  const g = picks => L.gradeSheet({ ...prep, sheet: { title: '', answers: prep.prepare.answers } }, picks);
+  assert.equal(g(prep.prepare.answers).status, 'correct', 'L1.hazirla: yalnız sifariş sinidə → düz');
+  assert.equal(g([]).status, 'empty', 'L1.hazirla: boş sini → cavab yoxdur');
+  const extra = g([...prep.prepare.answers, prepWrong]);
+  assert.ok(extra.status === 'wrong' && extra.kind === 'hearing' && extra.short === prep.variants.find(v => v.field === prepWrong).short, 'L1.hazirla: artıq şey → səhv, onun öz izahı, hearing');
+  const missed = g([prepWrong]);
+  assert.ok(missed.status === 'wrong' && missed.short === prep.variants.find(v => v.field === prep.prepare.answers[0]).short, 'L1.hazirla: sifariş yoxdur → səhv, sifarişin izahı');
+}
+// The release gate: out of SCREENS_WAITING, a worker's line with no mouth timeline is caught.
+assert.ok(prepReleaseProblems('u6d5_c08', { ...prep, dialog: prep.dialog.map(l => l.from === 'other' ? { ...l, text: 'Anything else today?' } : l) }, new Set()).length > 0, 'L1.hazirla: lipsync-siz Kafe işçisi gözləmədən çıxanda tutulmalıdır');
+assert.equal(prepReleaseProblems('u6d5_c08', { ...prep, dialog: [] }, new Set(['u6d5_c08'])).length, 0, 'gözləyən L1.hazirla hələ yazılmamış sətirlə qala bilər');
 const s1 = Object.values(list1).find(o => o.screen === 'S1.cavab');
 const s1Id = Object.keys(list1).find(k => list1[k] === s1);
 fails('voice olmayan S1 tutulmalıdır', { ...s1, type: 'write' }, 'S1.cavab = voice');

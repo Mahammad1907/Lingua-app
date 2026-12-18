@@ -56,15 +56,17 @@ interface BaseTask {
 export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli' | 'L1.kime'
   /** V2 speaking screens (S1_HAZIRLIQ §0, v3/S1_plan, S3_plan, S2_plan; owner, 17 Dec 2026): S1 Danış — one answer to the
    *  partner; S3 Mini dialoq — two graded turns with a branch; S2 Soruş və et — ask, then act on the answer. */
-  | 'S1.cavab' | 'S3.budaq' | 'S2.hazirla';
+  | 'S1.cavab' | 'S3.budaq' | 'S2.hazirla'
+  /** Faza 1 (owner, 18 Dec 2026): L1 “Hazırla” — a hidden dialog is heard, the learner puts on the tray what was ordered. */
+  | 'L1.hazirla';
 /** V2 screens drawn as an interactive scene (people / board to act on): with room left on a tall phone they grow up to
  *  ART_GROW_MAX (owner, 17 Dec 2026). The chat screen W1 does not — its messages are text. */
-export const SCENE_SCREENS: readonly ScreenMode[] = ['R1.kime', 'R1.cavabsiz', 'L1.kime', 'S2.hazirla'];
+export const SCENE_SCREENS: readonly ScreenMode[] = ['R1.kime', 'R1.cavabsiz', 'L1.kime', 'S2.hazirla', 'L1.hazirla'];
 /** How far a scene may grow (visual audit, owner 17 Dec 2026: no fixed 1.20 — as far as the composition allows). L1 gives
  *  the extra room to its people (while they stay sharp, PX_TARGET), the table and the wall; R1's cork board keeps the
  *  first trial limit until its own composition is checked. S2 (owner 18 Dec 2026: “use the empty space”) gives it to its
  *  table and the partner, who steps back rather than widen (askStage). */
-export const SCENE_GROW: Partial<Record<ScreenMode, number>> = { 'L1.kime': 1.6, 'S2.hazirla': 2.6 };
+export const SCENE_GROW: Partial<Record<ScreenMode, number>> = { 'L1.kime': 1.6, 'S2.hazirla': 2.6, 'L1.hazirla': 1.6 };
 /** L1 “Kimə?” (V2, Dinlə və et): someone at the table, with the line they say in their own voice (AGENTS 22: the data
  *  names the voice, never a guess). `label` is the option the learner picks (an Azerbaijani name or “Kişi” / “Qadın”). */
 export interface GivePerson { label: string; art: GiveArt; voice: (typeof GIVE_ART_VOICE)[GiveArt]; line: string }
@@ -110,6 +112,13 @@ export interface ChoiceTask extends BaseTask {
    *  the lines open in the bubbles after the check (or with Kömək's “Mətni göstər”). `thanks`: the target's reaction,
    *  said in their voice after a right answer. `narrowNote`: Kömək step 2's line under “one person went dark”. */
   give?: { place: 'course' | 'cafe'; item: 'tea' | 'water'; people: GivePerson[]; thanks: string; narrowNote: string };
+  /** L1 “Hazırla” (Faza 1, u6d5_c08; CODEX_MUZAKIRE_L1_hazirla.md): an order is heard at the café counter — `dialog`, its
+   *  text hidden until the check, each line in its speaker's voice — and the learner moves from the counter to the tray
+   *  only what was ordered. `options` are the counter's items (English names, PREP_ITEMS), `answer` = `answers` joined
+   *  with ', ' in option order; graded per item like the order sheet (gradeSheet): a variant with `field` = the item
+   *  explains a wrong one on the tray or a missed one. The Kafe işçisi stands behind the counter and says his line.
+   *  `thanks`: who takes the tray and what they say, in their voice, after a right answer. */
+  prepare?: { place: 'cafe'; answers: string[]; thanks: { from: Who; text: string }; narrowNote: string };
   /** R1 “Cavabsız qalan” (V2): a group chat; the options are the message texts (tap a message). */
   /** `face`: the pictured person's chat face (FACES, measured head box) — Nora is `bun`, one face, one person (18 Dec 2026). */
   chatPick?: { group: string; members: number; lines: { from: Who; name: string; text: string; face?: 'bun' }[] };

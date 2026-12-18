@@ -207,7 +207,7 @@ const BREATH_DELAY = [0, 1200, 2400];
 /** One person's picture with its life (TalkingFace useFace): İlora and Lamir with their talking face's layers (that face
  *  is the top square of this same picture, measured by build-table-art.py), a pictured stranger with its table pose's
  *  open-mouth and closed-eyes layers (PoseLayers). Every layer sits inside the breathing picture, so nothing moves apart. */
-function Person({ p, text, playing, off, w, h, breathDelay }: { p: GivePerson; text: string; playing: boolean; off: boolean; w: number; h: number; breathDelay: number }) {
+export function Person({ p, text, playing, off, w, h, breathDelay }: { p: GivePerson; text: string; playing: boolean; off: boolean; w: number; h: number; breathDelay: number }) {
   const { mouth, closed, breathe } = useFace(p.voice, text, playing, false, h, breathDelay);
   const face = p.art === 'ilora' ? TALKING_FACES.G : p.art === 'lamir' ? TALKING_FACES.B : null;
   return <Animated.View style={[{ height: h, width: w }, breathe]}>
@@ -225,8 +225,8 @@ const PLATE_CUP = (w: number) => ({ cx: w / 2, bottom: 8 + 9, w: 46 });
  *  ARC of its own height at the middle, as an item lifted from one place and set down at the other. Reduce motion on:
  *  it is simply there (DAN-13). Only the picture moves; the answer, the check and the score do not wait for it. */
 const MOVE_MS = 300, ARC = 0.35;
-type Rest = { cx: number; bottom: number; w: number };
-function GiveItem({ src, ratio, id, owner, rest }: { src: number; ratio: number; id: string; owner: string; rest: Rest }) {
+export type Rest = { cx: number; bottom: number; w: number };
+export function GiveItem({ src, ratio, id, owner, rest, children }: { src: number; ratio: number; id: string; owner: string; rest: Rest; children?: import('react').ReactNode }) {
   const reduced = useReducedMotion();
   const onTable = owner !== '';
   const cx = useSharedValue(rest.cx), bottom = useSharedValue(rest.bottom), w = useSharedValue(rest.w);
@@ -256,13 +256,14 @@ function GiveItem({ src, ratio, id, owner, rest }: { src: number; ratio: number;
     <Animated.View style={[b.contact, contact]}><Svg width="100%" height="100%"><Defs><RadialGradient id={`c${id}`} cx="50%" cy="50%" rx="50%" ry="50%">
       <Stop offset="0" stopColor={scene.contact} stopOpacity={0.45} /><Stop offset="1" stopColor={scene.contact} stopOpacity={0} /></RadialGradient></Defs>
       <Ellipse cx="50%" cy="50%" rx="50%" ry="50%" fill={`url(#c${id})`} /></Svg></Animated.View>
-    <Image source={src} style={StyleSheet.absoluteFill} contentFit="contain" />
+    {/* L1 “Hazırla” passes a downloaded picture (RemoteImage) as children instead of a bundled one. */}
+    {children ?? <Image source={src} style={StyleSheet.absoluteFill} contentFit="contain" />}
   </Animated.View>;
 }
 
 /** “▶ Hamısı” / “■ Dayan” (owner, 17 Dec 2026): the speed pill's size and colours; both labels are laid out in the
  *  same box (one invisible), so the pill never changes size when it switches. */
-function AllPill({ all, onAll }: { all: boolean; onAll: () => void }) {
+export function AllPill({ all, onAll }: { all: boolean; onAll: () => void }) {
   const label = (stop: boolean, hidden: boolean) => <View style={[b.allRow, hidden && b.allHidden]}>
     {stop ? <Icon name="stop" size={14} color={d.surface} stroke={2.4} /> : <SoundIcon size={14} color={d.purple} />}
     <Text style={[b.allText, stop && { color: d.surface }]}>{stop ? ALL_STOP : 'Hamısı'}</Text>
@@ -273,7 +274,7 @@ function AllPill({ all, onAll }: { all: boolean; onAll: () => void }) {
   </Pressable>;
 }
 
-function Tick() {
+export function Tick() {
   return <View style={b.tick}><Icon name="check" size={11} color={d.purple} stroke={3} /></View>;
 }
 

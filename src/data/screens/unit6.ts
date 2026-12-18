@@ -4,7 +4,7 @@ import { lesson4 } from '../unit6/lesson4';
 import { ex, other } from '../unit1/build';
 import { said } from '../unit3/shared';
 import { LEAD, TAIL, v } from '../unit6/shared';
-import type { VoiceTask } from '../designLessonTypes';
+import type { Explanation, Variant, VoiceTask } from '../designLessonTypes';
 import type { ScreenOverride } from './index';
 
 /** A V2 speaking screen over an old voice card whose content stays word for word the same: only the screen and the
@@ -64,6 +64,49 @@ function askAndAct(): ScreenOverride {
   };
 }
 
+/** L1 “Hazırla”: one note per item on the counter (field = the item): a missed one or one put on the tray that nobody
+ *  ordered — what was heard decides, so every mistake is `hearing`. */
+const item = (field: string, short: string, explain: Explanation): Variant => ({ field, ...other(short, explain, 'hearing') });
+const PREP_A = ex('salad', '{B} salat istədi, sonra işçinin “Anything else?” sualına “That’s all, thanks.” dedi: başqa heç nə lazım deyil.', 'Anything else? — Başqa nəsə?; That’s all, thanks. — Bu qədər, sağ ol.', "Anything else? — That's all, thanks.");
+const PREP_B = ex('sandwich', '{F} sendviç istədi, sonra işçinin “Anything else?” sualına “That’s all, thanks.” dedi: başqa heç nə lazım deyil.', 'Anything else? — Başqa nəsə?; That’s all, thanks. — Bu qədər, sağ ol.', "Anything else? — That's all, thanks.");
+
+/** V2 L1 “Hazırla” over the old “Söhbəti tamamla” (u6d5_c08; Faza 1 pilot, owner 18 Dec 2026): the order is heard at
+ *  the café counter (text hidden until the check), the learner puts on the tray only what was ordered. The Kafe işçisi
+ *  (the apron man, strangerM) asks “Sure. Anything else?”. Review: Tessa at the same café (the old card's train café has
+ *  no counter picture, and the Kafe işçisi works at this café — one name, one person). Waits in SCREENS_WAITING. */
+function prepareOrder(): ScreenOverride {
+  return {
+    type: 'choice', screen: 'L1.hazirla', title: 'Siniyə qoy',
+    why: '{B:dat} başqa heç nə lazım deyil: That’s all, thanks.',
+    hint: '{B} əvvəl bir şey istəyir. İşçinin sualından sonra onun cavabına diqqət et.',
+    prompt: 'Kafedə {B} sifariş verir, sinini sən aparırsan.\nDinlə və siniyə yalnız onun istədiyini qoy.',
+    dialog: [{ from: 'B', text: 'Can I have a salad, please?' }, { from: 'other', voice: 'strangerM', text: 'Sure. Anything else?' }, { from: 'B', text: "That's all, thanks." }],
+    prepare: { place: 'cafe', answers: ['salad'], thanks: { from: 'B', text: 'Thanks!' }, narrowNote: 'İşçinin sualından sonra {B} nə deyir? Diqqətlə dinlə.' },
+    options: ['salad', 'sandwich', 'tea', 'water'], answer: 'salad', fewerDrop: ['sandwich', 'water'],
+    variants: [
+      item('salad', '{B} salat istədi: Can I have a salad, please?', PREP_A),
+      item('sandwich', '{B} sendviç istəmədi. That’s all — başqa heç nə.', PREP_A),
+      item('tea', '{B} çay istəmədi. That’s all — başqa heç nə.', PREP_A),
+      item('water', '{B} su istəmədi. That’s all — başqa heç nə.', PREP_A),
+    ],
+    review: {
+      screen: 'L1.hazirla', title: 'Siniyə qoy',
+      why: '{F:dat} başqa heç nə lazım deyil: That’s all, thanks.',
+      hint: '{F} əvvəl bir şey istəyir. İşçinin sualından sonra onun cavabına diqqət et.',
+      prompt: 'Başqa gün kafedə {F} sifariş verir, sinini sən aparırsan.\nDinlə və siniyə yalnız onun istədiyini qoy.',
+      dialog: [{ from: 'F', text: 'Can I have a sandwich, please?' }, { from: 'other', voice: 'strangerM', text: 'Sure. Anything else?' }, { from: 'F', text: "That's all, thanks." }],
+      prepare: { place: 'cafe', answers: ['sandwich'], thanks: { from: 'F', text: 'Oh, thanks!' }, narrowNote: 'İşçinin sualından sonra {F} nə deyir? Diqqətlə dinlə.' },
+      options: ['tea', 'sandwich', 'water', 'salad'], answer: 'sandwich', fewerDrop: ['water', 'salad'],
+      variants: [
+        item('sandwich', '{F} sendviç istədi: Can I have a sandwich, please?', PREP_B),
+        item('tea', '{F} çay istəmədi. That’s all — başqa heç nə.', PREP_B),
+        item('water', '{F} su istəmədi. That’s all — başqa heç nə.', PREP_B),
+        item('salad', '{F} salat istəmədi. That’s all — başqa heç nə.', PREP_B),
+      ],
+    },
+  };
+}
+
 export const unit6Screens: Record<string, ScreenOverride> = {
   // The café's waiter (the apron face, strangerM) offers “Cheese?”; the review: a colleague at the office, face to face.
   // 18 Dec 2026 audit 6-20 not changed: the S1 pilot is owner-approved and check-situation-pilot asserts the waiter.
@@ -71,4 +114,6 @@ export const unit6Screens: Record<string, ScreenOverride> = {
   // S2 (waits for pictures — SCREENS_WAITING): ask Tessa, hear “No, I don't.”, give the coffee without milk; review:
   // İlora, tea, “No, I don't.” (İlora does not like sugar: canon), the tea stays plain.
   u6d2_c07: askAndAct(),
+  // L1 “Hazırla” (Faza 1 pilot, waits — SCREENS_WAITING): Lamir orders a salad; review: Tessa, a sandwich.
+  u6d5_c08: prepareOrder(),
 };

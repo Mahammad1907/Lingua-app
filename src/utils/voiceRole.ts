@@ -24,6 +24,8 @@ export interface VoicedTask {
   mode?: string; callReact?: { who: Who; text: string };
   /** L1 “Kimə?”: each person's line in the voice the data names (designLessonTypes GivePerson). */
   give?: { people: { label: string; voice: VoiceRole; line: string }[]; thanks: string };
+  /** L1 “Hazırla”: the dialog lines are in `dialog`; the one who takes the tray thanks in their own voice. */
+  prepare?: { thanks: { from: Who; text: string } };
   /** Match rows. “Söhbəti sırala / tamamla” (mode 'order'): en is only the turn number and az is the line; in the word
    *  version (utils/orderGaps) az is the missing word and `line` is the sentence with “___”. In other modes en is the line. */
   rows?: { en: string; az?: string; line?: string; from?: Who | 'me'; voice?: SV }[];
@@ -113,6 +115,7 @@ export function voicedLines(task: VoicedTask): { role: VoiceRole; text: string }
     const target = task.give.people.find(p => p.label === task.answer);
     if (target) add(target.voice, task.give.thanks);
   }
+  if (task.type === 'choice' && task.prepare) add(roleOfWho(task.prepare.thanks.from, ctx), task.prepare.thanks.text);
   // Zəng: the caller's reaction after a right answer (“Oh, OK!”, AUDIT_3 §7).
   if (task.type === 'choice' && task.callReact) add(roleOfWho(task.callReact.who, ctx), task.callReact.text);
   return out;

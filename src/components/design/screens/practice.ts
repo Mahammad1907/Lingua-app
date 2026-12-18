@@ -9,6 +9,7 @@
 //    now the answer and the full explanation are shown, and the board shows the right places.
 import { useState } from 'react';
 import type { DesignTask, ScreenMode } from '../../../data/designLessonTypes';
+import { SHEET_SEP } from '../../../utils/designLesson';
 
 /** 0: no practice · 1: the practice attempt is on screen · 2: the practice answer was checked. */
 export type PracticeStage = 0 | 1 | 2;
@@ -32,7 +33,9 @@ export const offersPractice = (task: DesignTask, o: { reviewing: boolean; review
 export const PRACTICE: Record<ScreenMode, boolean> = { 'R1.kime': true, 'R1.cavabsiz': true, 'W1.sesli': true, 'L1.kime': true,
   // S1 uses the Situasiya retry (the first verdict stays, the retry is practice); S3 retries a turn inside the dialogue
   // (src/utils/screens/dialogue.ts); S2's wrong action is practice inside its own flow (src/utils/screens/askAct.ts).
-  'S1.cavab': false, 'S3.budaq': false, 'S2.hazirla': false };
+  'S1.cavab': false, 'S3.budaq': false, 'S2.hazirla': false,
+  // L1 “Hazırla” (Faza 1): as L1 “Kimə?” — the counter starts again, a practice miss puts the right things on the tray.
+  'L1.hazirla': true };
 
 /** The learner's sentence with the checker's spelling fixes (“im fine” → “I'm fine”), to be read aloud as a model. */
 export function fixSpelling(text: string, fixes?: { before: string; after: string }[]): string {
@@ -44,6 +47,8 @@ export function fixSpelling(text: string, fixes?: { before: string; after: strin
 /** The right answer put on the board (“Doğru yer buradır”). */
 export function revealed(task: DesignTask): { pairs?: Record<string, string>; choice?: string } {
   if (task.type === 'drag') return { pairs: { ...task.answers } };
+  // L1 “Hazırla”: the ordered things on the tray (the picks are kept as the order sheet keeps its ticks).
+  if (task.type === 'choice' && task.prepare) return { choice: task.prepare.answers.join(SHEET_SEP) };
   if (task.type === 'choice') return { choice: task.answer };
   return {};
 }

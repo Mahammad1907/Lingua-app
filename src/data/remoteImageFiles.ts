@@ -9,7 +9,8 @@
 // Sources already cut from the approved sheets (not yet approved for shipping): docs/ekran-v2/vizual/cut/*.webp.
 // S2 (owner 18 Dec 2026, approved): coffee_black, coffee_milk, milk_jug, sugar_bowl are made by scripts/build-ask-art.py
 // from props_coffee.webp (the two cups aligned to one box); table_tessa (+ its mouth and eye layers) and sugar_cube from the
-// owner's pictures in docs/ekran-v2/vizual/chatgpt/yeni/.
+// owner's pictures in docs/ekran-v2/vizual/chatgpt/yeni/. L1 “Hazırla” (Faza 1, u6d5_c08): salad_bowl and sandwich_plate wait for
+// the owner's pictures (SEKIL_SORGUSU_FAZA0.md Əlavə 4); the budget is 300 KB (owner, 18 Dec 2026).
 export type RemoteImageInfo = { units: number[]; w: number; h: number; maxKB: number; ready: boolean };
 
 export const REMOTE_IMAGES: Record<string, RemoteImageInfo> = {
@@ -24,6 +25,8 @@ export const REMOTE_IMAGES: Record<string, RemoteImageInfo> = {
   plate_cheese: { units: [6], w: 320, h: 300, maxKB: 20, ready: false },
   plate_empty: { units: [6], w: 320, h: 300, maxKB: 14, ready: false },
   bg_cafe_table: { units: [6], w: 720, h: 1080, maxKB: 50, ready: false },
+  salad_bowl: { units: [6], w: 320, h: 320, maxKB: 20, ready: false },
+  sandwich_plate: { units: [6], w: 320, h: 320, maxKB: 20, ready: false },
 };
 
 /** The ready pictures of each unit (what opening a lesson of the unit downloads). */
