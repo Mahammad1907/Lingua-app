@@ -246,6 +246,26 @@ const S1_NEW_TEXT = ['prompt'], S1_NEW_KEYS = ['situation', 'reply', 'channel'];
 // S3 (owner's task, 17 Dec 2026): the talk is new (the turns, the goodbye) and so are its task text and “why”; the first
 // turn inside it must still be the old card word for word (checked below), everything else is the old card's.
 const S3_NEW_TEXT = ['prompt', 'why'], S3_NEW_KEYS = ['dialogue'];
+// NEW_CONTENT (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §0.2): the ONLY overrides whose task is new — the task
+// type changes (choice → write, match → drag, …) or the old card's content cannot carry the new screen. For these ids
+// the word-for-word rule below (sameContentProblems) does not apply: the screen's own rule (SCREEN_RULES) and the
+// AGENTS 13 content review replace it. Every other override keeps the old card's type, and a W1 / S1 / S3 override keeps
+// its content word for word. Per id: why its content is new and who approved it. An entry with no override fails.
+const NEW_CONTENT = {
+  d4_c02: 'R1.kime (owner, 16 Dec 2026, CODEX_MUZAKIRE_R1.md): the match card becomes notes handed to guests (drag + guests).',
+  u6d2_c07: 'S2.hazirla (owner, 17 Dec 2026, v3/S2_plan.md): the choice card becomes a spoken question and an act (voice + act).',
+};
+/** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
+const SAME_CONTENT = { 'W1.sesli': [[], []], 'S1.cavab': [S1_NEW_TEXT, S1_NEW_KEYS], 'S3.budaq': [S3_NEW_TEXT, S3_NEW_KEYS] };
+/** The allow-list itself: every entry names a real override and says why (a stale entry would let a later override in). */
+function newContentListProblems(allow, overrides) {
+  const out = [];
+  for (const [id, why] of Object.entries(allow)) {
+    if (!Object.values(overrides).some(list => list[id])) out.push(`NEW_CONTENT ${id}: belə override yoxdur`);
+    if (typeof why !== 'string' || !why.trim()) out.push(`NEW_CONTENT ${id}: səbəb (kim, nə vaxt təsdiqləyib) yazılmayıb`);
+  }
+  return out;
+}
 function sameContentProblems(id, o, old, free = [], extra = []) {
   const out = [];
   const backOne = v => {
@@ -270,7 +290,7 @@ const screenProblems = (where, t) => (SCREEN_RULES[t.screen] ? SCREEN_RULES[t.sc
 // ── 1. Shared rules, switch on or off ──
 const allOn = Object.fromEntries(Object.keys(SCREEN_OVERRIDES).map(u => [u, true]));
 const allOff = Object.fromEntries(Object.keys(SCREEN_OVERRIDES).map(u => [u, false]));
-function overrideProblems(overrides, raw) {
+function overrideProblems(overrides, raw, allow = NEW_CONTENT) {
   const out = [];
   const replaced = replacedCards(raw, Object.fromEntries(Object.keys(overrides).map(u => [u, true])), new Set());
   for (const [unit, list] of Object.entries(overrides)) for (const [id, o] of Object.entries(list)) {
@@ -282,11 +302,14 @@ function overrideProblems(overrides, raw) {
     if ('id' in o || 'number' in o || 'hintAssists' in o || 'progress' in o) out.push(`${id}: id / number / hintAssists / progress köhnə kartdan gəlir, override yazmır`);
     out.push(...screenProblems(id, o));
     if (o.review) out.push(...screenProblems(`${id} (təkrar)`, { ...o, ...o.review }));
-    if (o.screen === 'W1.sesli' && at.length === 1) out.push(...sameContentProblems(id, o, replaced.get(at[0])));
-    if (o.screen === 'S1.cavab' && at.length === 1) out.push(...sameContentProblems(id, o, replaced.get(at[0]), S1_NEW_TEXT, S1_NEW_KEYS));
-    if (o.screen === 'S3.budaq' && at.length === 1) {
-      const old = replaced.get(at[0]);
-      out.push(...sameContentProblems(id, o, old, S3_NEW_TEXT, S3_NEW_KEYS));
+    if (at.length !== 1) continue;
+    const was = replaced.get(at[0]);
+    // A task whose type changes is new content: only an id on NEW_CONTENT may do it.
+    if (o.type !== was.type && !allow[id]) out.push(`${id}: tipi dəyişir (${was.type} → ${o.type}), amma NEW_CONTENT siyahısında yoxdur`);
+    if (allow[id]) continue; // new content: the screen rule above and the AGENTS 13 review judge it, not the old card
+    if (SAME_CONTENT[o.screen]) out.push(...sameContentProblems(id, o, was, ...SAME_CONTENT[o.screen]));
+    if (o.screen === 'S3.budaq') {
+      const old = was;
       // The first turn is the old card: its rule and explanations, word for word, and it answers the old card's line.
       for (const [x, was, tag] of [[o, old, ''], [{ ...o, ...o.review }, { ...old, ...old.review }, ' (təkrar)']]) {
         const turn = x.dialogue?.steps.find(st => st.kind === 'learner');
@@ -297,7 +320,7 @@ function overrideProblems(overrides, raw) {
   }
   return out;
 }
-const errors = overrideProblems(SCREEN_OVERRIDES, rawDesignLessons);
+const errors = [...overrideProblems(SCREEN_OVERRIDES, rawDesignLessons), ...newContentListProblems(NEW_CONTENT, SCREEN_OVERRIDES)];
 
 // ── 3. The switch ──
 const json = x => JSON.stringify(x);
@@ -479,6 +502,32 @@ sharedFails('təkrar mətnini dəyişən W1 tutulmalıdır', { [w1Id]: { ...w1, 
 sharedFails('təkrar ekranı fərqli override tutulmalıdır', { [id0]: { ...kime, review: { ...kime.review, screen: 'R1.cavabsiz' } } }, 'təkrar versiyasının ekranı fərqlidir');
 sharedFails('progress yazan override tutulmalıdır', { [id0]: { ...kime, progress: 'optional' } }, 'köhnə kartdan gəlir');
 sharedFails('screen-siz override tutulmalıdır', { [id0]: { ...kime, screen: undefined } }, 'screen yoxdur');
+// NEW_CONTENT (owner, 18 Dec 2026): a type change off the list fails; on the list it skips only the word-for-word rule —
+// the screen's own rule still runs; the list itself names real overrides and says why.
+{
+  const typeErr = e => e.includes('tipi dəyişir');
+  const real = overrideProblems(SCREEN_OVERRIDES, rawDesignLessons, {}).filter(typeErr);
+  for (const id of Object.keys(NEW_CONTENT)) {
+    const was = rawDesignLessons.flatMap(l => [...l.cards, ...(l.pool ?? [])]).find(c => c.id === id);
+    const o = Object.values(SCREEN_OVERRIDES).map(list => list[id]).find(Boolean);
+    if (o && was && o.type !== was.type) assert.ok(real.some(e => e.startsWith(`${id}:`)), `${id}: siyahısız tip dəyişikliyi tutulmalıdır`);
+  }
+  assert.ok(!overrideProblems(SCREEN_OVERRIDES, rawDesignLessons).some(typeErr), 'siyahıdakı tip dəyişikliyi keçməlidir');
+  // A made-up W1.sesli (write) over the choice card d4_c07 (replacedCards finds only ids that have an override): off the list → the type rule; on the list → no word-for-word
+  // errors, but W1.sesli's own rule still catches a missing voice message.
+  const choiceId = 'd4_c07';
+  const fake = { ...w1, review: { ...w1.review } };
+  const off = overrideProblems({ [unit1]: { [choiceId]: fake } }, rawDesignLessons, {});
+  assert.ok(off.some(e => e.startsWith(`${choiceId}: tipi dəyişir (choice → write)`)), 'NEW_CONTENT-də olmayan tip dəyişikliyi tutulmalıdır');
+  assert.ok(off.some(e => e.includes('köhnə kartdakından fərqlidir')), 'siyahıda olmayan W1 sözbəsöz yoxlanmalıdır');
+  const on = overrideProblems({ [unit1]: { [choiceId]: fake } }, rawDesignLessons, { [choiceId]: 'test' });
+  assert.deepEqual(on, [], 'siyahıdakı yeni məzmunlu W1 öz qaydasını ödəyirsə keçməlidir');
+  const onBroken = overrideProblems({ [unit1]: { [choiceId]: { ...fake, audio: undefined } } }, rawDesignLessons, { [choiceId]: 'test' });
+  assert.ok(onBroken.some(e => e.includes('səsli mesaj (audio) yoxdur')), 'siyahıdakı override-ın ekran qaydası yenə işləməlidir');
+  // The same content rule stays strict for an override off the list whose type is the same (existing W1 tests above).
+  assert.ok(newContentListProblems({ nope_c99: 'x' }, SCREEN_OVERRIDES).some(e => e.includes('belə override yoxdur')), 'köhnəlmiş NEW_CONTENT girişi tutulmalıdır');
+  assert.ok(newContentListProblems({ [choiceId]: ' ' }, { [unit1]: { [choiceId]: fake } }).some(e => e.includes('səbəb')), 'səbəbsiz NEW_CONTENT girişi tutulmalıdır');
+}
 // Switch rules: a broken withScreens must be caught (it changes a card without override / loses the progress).
 {
   const raw = rawDesignLessons.find(l => (l.unit ?? 1) === Number(unit1) && l.cards.some(c => list1[c.id]));
