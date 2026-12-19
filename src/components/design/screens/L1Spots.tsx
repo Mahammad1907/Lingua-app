@@ -22,11 +22,18 @@ const ART = {
 } as const;
 /** Each picture: its ratio (w/h), how wide it is drawn against the card (zoom), the point kept in view (fx, fy), the
  *  card's height at art 1 and its smallest. The train is shown whole (a prop, its own ground shadow); the lift is a
- *  close camera on its button panel. Measured on the files (19 Dec 2026). */
+ *  close camera on its button panel. Measured on the files (19 Dec 2026).
+ *  Pilot review (owner via Codex, 19 Dec 2026: large empty space): the train is bound by the card's width (the file is
+ *  trimmed to the train, 1518 px, ~2.2× the pixels it needs) — its side margin is cut to 6 pt, the most the round corners
+ *  allow without clipping the wheels (measured on the alpha). The lift comes closer (zoom 1.4: at 430 pt and density 2 it
+ *  draws 546 pt = 1092 px from 1024, ≤1.07×) so its buttons are ~34 pt with ≥45 pt between them, and the card grows
+ *  into the free height (L1.qerar in SCENE_SCREENS) — only more of the picture is seen, its scale does not change. */
 const VIEW: Record<Hotspots['art'], { ratio: number; zoom: number; fx: number; fy: number; h: number; min: number; pad: number }> = {
-  train_3cars: { ratio: 1518 / 299, zoom: 1, fx: .5, fy: .5, h: 150, min: 110, pad: 14 },
-  lift_interior: { ratio: 1024 / 1536, zoom: 1.15, fx: 1, fy: .40, h: 270, min: 180, pad: 0 },
+  train_3cars: { ratio: 1518 / 299, zoom: 1, fx: .5, fy: .5, h: 150, min: 110, pad: 6 },
+  lift_interior: { ratio: 1024 / 1536, zoom: 1.4, fx: 1, fy: .40, h: 270, min: 180, pad: 0 },
 };
+/** The smallest tap area (pt) of a lift button; the hit grows by hitSlop, never past half the gap to the next button. */
+const TAP_MIN = 44;
 
 export function SpotBoard({ spots: hs, value, shown, onPick, mark, rightMark, disabled, playing, heard, onPlay, rate, onRate }: {
   spots: Hotspots; value: string; /** Options still on (Kömək narrows). */ shown: string[];
@@ -48,6 +55,9 @@ export function SpotBoard({ spots: hs, value, shown, onPick, mark, rightMark, di
   const left = hs.art === 'train_3cars' ? (w - imgW) / 2 : Math.min(0, Math.max(w - imgW, w / 2 - v.fx * imgW));
   const top = hs.art === 'train_3cars' ? H - v.pad - imgH : Math.min(0, Math.max(H - imgH, H / 2 - v.fy * imgH));
   const at = (sp: HotSpot) => ({ x: left + sp.x * imgW, y: top + sp.y * imgH, w: sp.w * imgW, h: sp.h * imgH });
+  // Lift buttons: the hit reaches TAP_MIN, but stays inside half the gap between two buttons (no overlapping hits).
+  const gap = hs.spots.length > 1 ? Math.abs(hs.spots[1].y - hs.spots[0].y) * imgH : TAP_MIN;
+  const slop = Math.max(0, Math.min((TAP_MIN - (hs.spots[0]?.w ?? 0) * imgW) / 2, (gap - (hs.spots[0]?.h ?? 0) * imgH) / 2));
   return <View onLayout={e => { onArt?.(e); setW(e.nativeEvent.layout.width); }} style={[st.card, hs.art === 'train_3cars' && st.light, { height: H }]}>
     {w > 0 ? <Image source={ART[hs.art]} style={{ position: 'absolute', left, top, width: imgW, height: imgH }} contentFit="fill" accessible={false} /> : null}
     {w > 0 ? hs.spots.map(sp => {
@@ -58,7 +68,7 @@ export function SpotBoard({ spots: hs, value, shown, onPick, mark, rightMark, di
       const size = round ? r.w : 30;
       return <View key={sp.option} pointerEvents="box-none" style={StyleSheet.absoluteFill}>
         <Pressable accessibilityRole="radio" accessibilityLabel={`${hs.unit} ${sp.option}`} accessibilityState={{ selected: on, disabled: disabled || off }}
-          disabled={disabled || off} hitSlop={round ? 8 : 0} onPress={() => { tapHaptic(); onPick(sp.option); }}
+          disabled={disabled || off} hitSlop={round ? slop : 0} onPress={() => { tapHaptic(); onPick(sp.option); }}
           style={[st.hit, { left: r.x - r.w / 2, top: r.y - r.h / 2, width: r.w, height: r.h, borderRadius: round ? r.w / 2 : 14 },
             ring && { borderColor: ring, borderWidth: 3 }, on && !mark && st.glow]} />
         <View pointerEvents="none" style={[st.badge, { left: b.x - size / 2, top: b.y - size / 2, width: size, height: size, borderRadius: size / 2 },

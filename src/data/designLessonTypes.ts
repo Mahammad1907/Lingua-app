@@ -98,12 +98,14 @@ export const isW1Screen = (s?: ScreenMode) => Boolean(s && W1_SCREENS.includes(s
 /** V2 screens drawn as an interactive scene (people / board to act on): with room left on a tall phone they grow up to
  *  ART_GROW_MAX (owner, 17 Dec 2026). The chat screen W1 does not — its messages are text. */
 export const SCENE_SCREENS: readonly ScreenMode[] = ['R1.kime', 'R1.cavabsiz', 'L1.kime', 'S2.hazirla', 'L1.hazirla',
-  'R1.hara', 'R1.son', 'S2.sec', 'S2.qeyd'];
+  'R1.hara', 'R1.son', 'S2.sec', 'S2.qeyd', 'L1.qerar'];
 /** How far a scene may grow (visual audit, owner 17 Dec 2026: no fixed 1.20 — as far as the composition allows). L1 gives
  *  the extra room to its people (while they stay sharp, PX_TARGET), the table and the wall; R1's cork board keeps the
  *  first trial limit until its own composition is checked. S2 (owner 18 Dec 2026: “use the empty space”) gives it to its
  *  table and the partner, who steps back rather than widen (askStage). */
-export const SCENE_GROW: Partial<Record<ScreenMode, number>> = { 'L1.kime': 1.6, 'S2.hazirla': 2.6, 'L1.hazirla': 1.6, 'S2.sec': 2.6, 'S2.qeyd': 2.6, 'L1.tap': 1.6 };
+export const SCENE_GROW: Partial<Record<ScreenMode, number>> = { 'L1.kime': 1.6, 'S2.hazirla': 2.6, 'L1.hazirla': 1.6, 'S2.sec': 2.6, 'S2.qeyd': 2.6, 'L1.tap': 1.6,
+  /** The lift (pilot review 19 Dec 2026): its card grows into the free height, showing more of the same picture. */
+  'L1.qerar': 1.6 };
 /** L1 “Kimə?” (V2, Dinlə və et): someone at the table, with the line they say in their own voice (AGENTS 22: the data
  *  names the voice, never a guess). `label` is the option the learner picks (an Azerbaijani name or “Kişi” / “Qadın”). */
 export interface GivePerson { label: string; art: GiveArt; voice: (typeof GIVE_ART_VOICE)[GiveArt]; line: string }
