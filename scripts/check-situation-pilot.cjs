@@ -17,10 +17,17 @@ const { designLessons } = require('../src/data/designLessons.ts');
 
 let n = 0;
 const ok = (c, m) => { assert.ok(c, m); n++; };
+const { SCREENS_ON, SCREENS_WAITING } = require('../src/config/screensPilot.ts');
 const lesson = L.resolveLesson(designLessons.find(l => l.id === 'a1_en_b6_d4'));
+// The V2 switch (19 Dec 2026, screens-switch-test OFF): ON = Bölmə 6 on and u6d4_c08 not waiting — the app shows the
+// S1.cavab override (the pictured café worker, his own voice); OFF = the old Situasiya card (no picture, no `voice`).
+// Every check below runs in both states; only the partner's voice (section 7) is pinned per state. The state is read
+// from the switch AND confirmed on the card itself, so the check cannot take the wrong branch silently.
+const v2 = Boolean(SCREENS_ON[lesson.unit ?? 1]) && !SCREENS_WAITING.has('u6d4_c08');
 const main = lesson.cards.find(c => c.id === 'u6d4_c08');
 const review = L.reviewTask(lesson, 'u6d4_c08');
 const T = { main, review };
+for (const [k, t] of Object.entries(T)) assert.equal(t.screen, v2 ? 'S1.cavab' : undefined, `${k}: the switch says ${v2 ? 'V2 S1.cavab' : 'the old card'}`);
 
 // 0. Only the pilot task uses the screen.
 for (const raw of designLessons) {
@@ -103,9 +110,11 @@ for (const [k, t] of Object.entries(T)) {
   const lines = voicedLines(t);
   for (const text of [t.audio, t.reply, ...t.situation.replies.map(r => r.text)]) {
     const role = lines.find(l => l.text === text)?.role;
-    // The partner's own voice (Bölmə 6's V2 switch is on): at the café the café worker (“Kafe işçisi”, strangerM from his picture — one face,
-    // one person, owner 18 Dec 2026), at the office the colleague (strangerF).
-    const want = { main: 'strangerM', review: 'strangerF' }[k];
+    // The partner's own voice. ON (V2): at the café the café worker (“Kafe işçisi”, strangerM from his picture — one face,
+    // one person, owner 18 Dec 2026), at the office the colleague (strangerF) — exactly as before.
+    // OFF (the old card, nothing pictured, no `voice`): the old card's voice, measured 19 Dec 2026 — strangerF for both
+    // (voiceRole's guess; it is what the app plays with the switch off). Still pinned per line and still in the manifest.
+    const want = (v2 ? { main: 'strangerM', review: 'strangerF' } : { main: 'strangerF', review: 'strangerF' })[k];
     ok(k !== 'main' || t.situation.who === 'Kafe işçisi', 'main: the café partner is the café worker (Kafe işçisi)');
     ok(role === want && voiced(role, text), `${k}: “${text}” is said by the partner (${want}) and is in the manifest`);
   }
