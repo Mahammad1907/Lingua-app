@@ -64,6 +64,18 @@ const SCREEN_RULES = {
     if (t.options.length - (t.fewerDrop?.length ?? 0) < 2) out.push('Kömək-dən sonra ən azı iki mesaj qalır');
     return out;
   },
+  // R1 “Hara / hansı” (Faza 2, package B): the comments under a photo post are the options (the same rules as the chat
+  // above); the poster's own reply is what is put under one of them, and the photo shows one or two shared figures.
+  'R1.hara'(t) {
+    const out = SCREEN_RULES['R1.cavabsiz'](t).map(e => e.replace('R1.cavabsiz = choice + chatPick', 'R1.hara = choice + chatPick'));
+    const c = t.chatPick;
+    if (!c?.post || !c?.reply) return [...out, 'R1.hara = şəkil postu (chatPick.post) + cavab (chatPick.reply)'];
+    if (c.reply.from !== c.post.from || c.reply.name !== c.post.name) out.push('cavabı şəkli qoyan özü yazır (reply = post-un sahibi)');
+    if (!c.reply.text.trim()) out.push('cavabın mətni yoxdur');
+    if (!c.post.people.length || c.post.people.length > 2) out.push('şəkildə 1–2 adam olur');
+    if (c.lines.some(l => l.name === c.post.name)) out.push('şəkli qoyan öz postuna şərh yazmır');
+    return out;
+  },
   // L1 “Kimə?” (listening): three people speak, the learner gives the item to the one the task asks for (L1_plan).
   'L1.kime'(t) {
     const g = t.give;
@@ -395,6 +407,7 @@ const NEW_CONTENT = {
   // Same type, a screen with no word-for-word rule (Opus review, 18 Dec 2026): listed so every new content is named here.
   d4_c05: 'L1.kime (owner, 16 Dec 2026, mockup v3/L1.html): the choice card “Dinlə və anla” becomes giving tea / water to the one who asked (choice + give).',
   d4_c07: 'R1.cavabsiz (owner, 16 Dec 2026, mockup v3/R1.html R1_20): the choice card becomes the unanswered message in the course chat.',
+  d8_c13: 'R1.hara (owner approved Faza 2, 19 Dec 2026 — FAZA2_ISBOLGUSU §2 B): the match card “Cavab cütü” becomes a reply put under the comment it answers (choice + chatPick.post).',
   d4_p3: 'L1.kime pool (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §2): the d4_c05 skill in the course lounge, another order and target.',
   d4_c08: 'S1.novbe (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the “Dinlə və təkrarla” drill becomes your turn after two people talk.',
   u6d5_c08: 'L1.hazirla (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the dialog gap becomes a heard order put on the tray.',
@@ -565,6 +578,17 @@ fails('cavabı söndürən Kömək tutulmalıdır', { ...chat, fewerDrop: [chat.
 fails('fewerDrop-suz çat tutulmalıdır', { ...chat, fewerDrop: undefined }, 'fewerDrop yoxdur');
 fails('bir mesaj qoyan Kömək tutulmalıdır', { ...chat, fewerDrop: chat.options.filter(o => o !== chat.answer).concat(chat.answer) }, 'ən azı iki mesaj qalır');
 fails('çatsız R1.cavabsiz tutulmalıdır', { ...chat, chatPick: undefined }, 'R1.cavabsiz = choice + chatPick');
+// R1 “Hara / hansı” (Faza 2): its broken copies fail on its own rules.
+const post = Object.values(list1).find(o => o.screen === 'R1.hara');
+fails('postsuz R1.hara tutulmalıdır', { ...post, chatPick: { ...post.chatPick, post: undefined } }, 'şəkil postu');
+fails('başqasının cavabı tutulmalıdır', { ...post, chatPick: { ...post.chatPick, reply: { ...post.chatPick.reply, name: 'Nora', from: 'other' } } }, 'reply = post-un sahibi');
+fails('adamsız şəkil tutulmalıdır', { ...post, chatPick: { ...post.chatPick, post: { ...post.chatPick.post, people: [] } } }, 'şəkildə 1–2 adam');
+fails('öz postuna şərh tutulmalıdır', { ...post, chatPick: { ...post.chatPick, lines: [...post.chatPick.lines.slice(1), { from: post.chatPick.post.from, name: post.chatPick.post.name, text: post.options[0] }] } }, 'öz postuna şərh');
+fails('şərh olmayan cavab tutulmalıdır', { ...post, answer: 'Bye!' }, 'cavab çatın mesajı deyil');
+fails('cavabı söndürən Kömək (R1.hara) tutulmalıdır', { ...post, fewerDrop: [post.answer] }, 'çatın səhv mesajı deyil');
+fails('izahı olmayan şərh tutulmalıdır', { ...post, variants: post.variants.slice(1) }, 'mesajı üçün səhv izahı yoxdur');
+fails('R1.hara-da səs tutulmalıdır', { ...post, audio: 'You too!' }, 'səs vermir');
+fails('çatsız R1.hara tutulmalıdır', { ...post, chatPick: undefined }, 'R1.hara = choice + chatPick');
 const w1 = Object.values(list1).find(o => o.screen === 'W1.sesli');
 fails('səssiz W1.sesli tutulmalıdır', { ...w1, audio: undefined }, 'səsli mesaj (audio) yoxdur');
 fails('çatsız W1.sesli tutulmalıdır', { ...w1, chat: undefined }, 'söhbət (chat');

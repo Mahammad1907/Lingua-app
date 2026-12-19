@@ -59,6 +59,7 @@ import { DragBoard, MenuBoard, OrderSheet, ProfileCard, ScenePlaceBoard, SortBoa
 import { TableFace, TableTwo, TalkingFace } from './TalkingFace';
 import { TALKING_PILOT } from '../../config/talkingPilot';
 import { ChatPickBoard, NotesBoard } from './screens/R1Boards';
+import { PostReplyBoard } from './screens/R1Post';
 import { GiveBoard } from './screens/L1Boards';
 import { PrepareBoard } from './screens/L1Prepare';
 import { PREP_SERVER } from '../../data/screens/prepArt';
@@ -1743,7 +1744,11 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {task.type === 'drag' && task.guests ? <NotesBoard task={task} placed={pairs} marks={v2Marks(single?.rows)} disabled={Boolean(result && result.kind !== 'unverified')}
         fixed={placeShown ? task.helpPlace : undefined} meanings={meaningShown ? Object.fromEntries(task.chips.map(c => [c, meaningOf(c) ?? ''])) : undefined} mixed={practice.stage > 0}
         onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
-      {task.type === 'choice' && task.chatPick ? <ChatPickBoard task={task} choice={choice} shown={(narrowed && fewerOptions(task)) || task.options}
+      {task.type === 'choice' && task.chatPick?.post ? <PostReplyBoard task={task} choice={choice} shown={(narrowed && fewerOptions(task)) || task.options}
+        mark={single ? (single.status === 'correct' || practiceShown ? 'correct' : single.status === 'wrong' ? 'wrong' : undefined) : undefined}
+        rightMark={practiceShown || (single?.status === 'wrong' && !hidePlaces) ? task.answer : undefined} disabled={Boolean(result && result.kind !== 'unverified')}
+        onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
+      {task.type === 'choice' && task.chatPick && !task.chatPick.post ? <ChatPickBoard task={task} choice={choice} shown={(narrowed && fewerOptions(task)) || task.options}
         mark={single ? (single.status === 'correct' || practiceShown ? 'correct' : single.status === 'wrong' ? 'wrong' : undefined) : undefined} disabled={Boolean(result && result.kind !== 'unverified')}
         onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'drag' && !task.scene && !task.boxes && !task.guests ? <DragBoard task={task} placed={pairs} marks={single?.rows} disabled={Boolean(result && result.kind !== 'unverified')}
