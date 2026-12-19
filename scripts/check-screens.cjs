@@ -1591,5 +1591,18 @@ W1F2.tests({ screenProblems, overrides: SCREEN_OVERRIDES, withScreens, rawDesign
     if (!SCREENS_WAITING.has(id)) errors.push(`${id} (${name}): Faza 2/3 tapşırığı SCREENS_WAITING-də deyil — sahib təsdiqləmədən öyrənənə açılmasın`);
 }
 
+// Faza 5 B (u3d4_c07, review 19 Dec 2026): the learner's “I'm from …” turn takes only the learner's canon (Baku /
+// Azerbaijan); the country they just said no to is the situation mistake, the nationality after from its own mistake.
+{
+  const o = SCREEN_OVERRIDES[3]?.u3d4_c07;
+  if (o) for (const x of [o, { ...o, ...o.review }]) {
+    const turn = resolveNames(x).dialogue.steps.find(st => st.id === 'from');
+    const g = a => L.gradeText({ ...resolveNames(x), rule: turn.rule, variants: turn.variants, situation: { who: '', samples: turn.samples, parts: [] } }, a, true, {});
+    for (const a of ["I'm from Baku.", "I'm from Azerbaijan.", "OK, I'm from Baku, Azerbaijan."]) assert.equal(g(a).status, 'correct', `u3d4_c07: “${a}” düz sayılmalıdır`);
+    for (const a of ["I'm from Turkey.", "I'm from Iran."]) assert.equal(g(a).kind, 'situation', `u3d4_c07: “${a}” situasiya səhvidir (xeyr dedin)`);
+    assert.notEqual(g("I'm from Azerbaijani.").status, 'correct', 'u3d4_c07: from + millət düz sayılmamalıdır');
+    assert.notEqual(g("I'm from France.").status, 'correct', 'u3d4_c07: başqa ölkə düz sayılmamalıdır');
+  }
+}
 if (errors.length) { console.error(`check-screens: ${errors.length} FAIL\n  ${errors.join('\n  ')}`); process.exit(1); }
 console.log(`check-screens: ok — ${Object.values(SCREEN_OVERRIDES).reduce((n, l) => n + Object.keys(l).length, 0)} override (açar ON/OFF yoxlandı), tətbiqdə ${shown} V2 tapşırığı, irəliləmə köhnə kartla eynidir`);

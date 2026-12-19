@@ -50,7 +50,7 @@ function talkOver(id: string, main: { prompt: string; reason: string; close: str
 }
 type LearnerTurn = { kind: 'learner'; id: string; rule: VoiceTask['rule']; variants: Variant[]; samples: string[]; hint: string; reasonLit?: boolean };
 /** More Kömək examples for the old first turn (each graded right by the old rule). */
-const SAMPLES: Record<string, string[]> = { u3d4_c07: ["No, I'm not. I'm from Azerbaijan."] };
+const SAMPLES: Record<string, string[]> = {};
 // The goodbye turn (as unit1 talkOver): the role card says the learner is in a hurry.
 const BYE: LearnerTurn = {
   kind: 'learner', id: 'bye', rule: goal(['farewell'], ['Bye!', 'Goodbye!']), samples: ['Bye!', 'Goodbye!'], reasonLit: true,
@@ -64,10 +64,12 @@ const BYE: LearnerTurn = {
 const FROM_EX = (model: string) => ex(model, 'Haradan olduğunu “I’m from” ilə deyirsən, sonra ölkənin və ya şəhərin adı gəlir.', "I'm from Azerbaijan. — Azərbaycandanam.", "I'm from Baku.");
 const SAY_FROM: LearnerTurn = {
   kind: 'learner', id: 'from', samples: ["I'm from Azerbaijan.", "I'm from Baku."], hint: 'İndi o soruşur: haradansan? Öz cavabını de.',
-  rule: { answers: ["I'm from Azerbaijan."], pattern: String.raw`^(?:(?:oh|ok(?:ay)?)[,!.]?\s+)?(?:i'?m|i am)\s+from\s+(?!(?:azerbaijani|turkish|russian|georgian|english|american|german|french|british|azeri|iranian)\b)(?:the\s+)?\p{L}[\p{L}'’-]*(?:\s+\p{L}[\p{L}'’-]*){0,2}\s*[.!]?$` },
+  rule: { answers: ["I'm from Azerbaijan."], pattern: String.raw`^(?:(?:oh|ok(?:ay)?)[,!.]?\s+)?(?:i'?m|i am)\s+from\s+(?:the\s+)?(?:azerbaijan|baku)(?:\s*,\s*(?:azerbaijan|baku))?\s*[.!]?$` },
   variants: [
     { match: { pattern: String.raw`^i\s+from\b` }, kind: 'be', short: 'I ilə am gəlir: I’m from…', explain: FROM_EX("I'm from Azerbaijan.") },
     { match: { pattern: String.raw`\bfrom\s+(?:azerbaijani|azeri)\b` }, short: 'from-dan sonra ölkə gəlir, millət yox.', explain: ex("I'm from Azerbaijan.", 'Azerbaijani millətdir. from-dan sonra ölkənin adı gəlir: Azerbaijan.', "I'm from Azerbaijan. I'm Azerbaijani.", "I'm from Baku.") },
+    // She asked “Are you from Turkey / Iran?” and the learner said no (AGENTS 21: the contradiction variant).
+    { match: { pattern: String.raw`\bfrom\s+(?:turkey|iran)\b` }, kind: 'situation', short: 'Sən buna xeyr dedin.', explain: ex("I'm from Azerbaijan.", 'Sən o ölkədən deyilsən — bunu indicə “No, I’m not.” ilə dedin. Öz ölkəni və ya şəhərini de.', "I'm from Azerbaijan. — Azərbaycandanam.", "I'm from Baku.") },
     other('Haradan olduğunu de.', FROM_EX("I'm from Azerbaijan.")),
   ],
 };
@@ -76,8 +78,10 @@ const SAY_FROM: LearnerTurn = {
  *  card that teaches the same answer (`from`), a new partner line and situation. */
 function poolSpeak(from: string, v: { title: string; why: string; hint: string }, main: Partial<VoiceTask>, review: Partial<VoiceTask>): ScreenOverride {
   const o = oldCard<VoiceTask>(from);
-  const base = { screen: 'S1.cavab' as const, ...v, rule: o.rule, variants: o.variants };
-  return { type: 'voice', ...base, ...main, review: { ...base, ...review } } as ScreenOverride;
+  // The lesson card's examples name its own question (“Are you from Turkey?”): here they name this task's question.
+  const own = (q: string): Variant[] => o.variants.map(x => (x.explain ? { ...x, explain: { ...x.explain, example: x.explain.example.replace(o.audio!, q), rule: x.explain.rule.replace(o.audio!, q) } } : x));
+  const base = { screen: 'S1.cavab' as const, ...v, rule: o.rule };
+  return { type: 'voice', ...base, variants: own(main.audio!), ...main, review: { ...base, variants: own(review.audio!), ...review } } as ScreenOverride;
 }
 
 export const unit3PackB: Record<string, ScreenOverride> = {
@@ -94,16 +98,16 @@ export const unit3PackB: Record<string, ScreenOverride> = {
   u3d6_c05: speakOver('u3d6_c05',
     face('Kafedə yeni tanış qadın soruşur.\nHarada yaşadığını de.', ['I live in Baku.', 'I live in Baku, Azerbaijan.']),
     face('Kursda yeni tanış hamıdan soruşur.\nHarada yaşadığını de.', ['I live in Baku.', 'I live in Baku, Azerbaijan.'])),
-  // u3d8_c09: she asks about a boy / a girl; the task says only the city — the nationality the learner says from it.
+  // u3d8_c09: she asks about a boy (café) / a girl (course); the task states both facts the rule needs.
   u3d8_c09: speakOver('u3d8_c09',
-    face('Oğlan Bakıdandır, tanış soruşur.\nŞəhərini və millətini de.', ["He's from Baku. He's Azerbaijani.", 'He is from Baku. He is Azerbaijani.']),
-    face('Qız Bakıdandır, tanış soruşur.\nŞəhərini və millətini de.', ["She's from Baku. She's Azerbaijani.", 'She is from Baku. She is Azerbaijani.'])),
+    face('Kafedə oğlan Bakıdandır, azərbaycanlıdır. Tanış soruşur.\nİki cümlə ilə de: haradandır və milləti nədir.', ["He's from Baku. He's Azerbaijani.", 'He is from Baku. He is Azerbaijani.']),
+    face('Kursda qız Bakıdandır, azərbaycanlıdır. Tanış soruşur.\nİki cümlə ilə de: haradandır və milləti nədir.', ["She's from Baku. She's Azerbaijani.", 'She is from Baku. She is Azerbaijani.'])),
 
   // ── S3.budaq “Mini dialoq”: the same woman, a short talk; the old card is its first turn. ──
   // u3d4_c07: “Are you from …?” — no; she asks where from (the old reaction), the learner says it, she is pleased.
   u3d4_c07: talkOver('u3d4_c07',
     { prompt: 'Kursda yeni tanış qadın səninlə danışır. Sən Türkiyədən deyilsən.\nHər dediyinə cavab ver.', reason: 'Fasilədir, vaxtın var ☕', close: 'Oh, nice!', next: SAY_FROM },
-    { prompt: 'Dərsdən sonra kursda yeni tanış qadın səninlə danışır. Sən İrandan deyilsən.\nHər dediyinə cavab ver.', reason: 'Fasilədir, vaxtın var ☕', close: 'Really? Nice!', next: SAY_FROM }),
+    { prompt: 'Dərsdən sonra kursda yeni tanış qadın səninlə danışır. Sən İrandan deyilsən.\nHər dediyinə cavab ver.', reason: 'Fasilədir, vaxtın var ☕', close: 'Oh, nice!', next: SAY_FROM }),
 
   // ── Pools (CSV: S1.cavab), NEW_CONTENT: the old choice pool card becomes saying it, face to face. ──
   // b3_d4_p2: “Are you from …?” — the learner is not from there (u3d4_c07's rule and explanations).
