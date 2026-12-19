@@ -402,6 +402,8 @@ const NEW_CONTENT = {
   // Faza 3 (owner, 19 Dec 2026 — Bölmə 1 onto the existing modes; group d1–d3, unit1_d1d3.ts):
   d1_c07a: 'S1.basla (owner, 19 Dec 2026, Faza 3): the choice “Oxu və seç” becomes saying goodbye first to Lamir face to face.',
   d1_p2: 'S1.basla pool (owner, 19 Dec 2026, Faza 3): the choice “Nə deyirsən?” becomes saying it first, face to face.',
+  d3_c13: 'R1.cavabsiz (owner, 19 Dec 2026, Faza 3): the match card becomes the unanswered message in the course chat.',
+  d3_p2: 'W1.sesli pool (owner, 19 Dec 2026, Faza 3): the choice “Cavab ver” becomes Nora’s voice message answered in writing.',
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
 const SAME_CONTENT = { 'W1.sesli': [[], []], 'W1.cavab': [[], []], 'W1.qaralama': [[], []], 'S1.cavab': [S1_NEW_TEXT, S1_NEW_KEYS], 'S1.basla': [S1_NEW_TEXT, S1_NEW_KEYS], 'S3.budaq': [S3_NEW_TEXT, S3_NEW_KEYS] };

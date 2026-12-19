@@ -16800,7 +16800,8 @@
    "text": "Nice to meet you too!",
    "say": "Nice to meet you too.",
    "sources": [
-    "a1_en_b1_v2_d3/d3_c11/review"
+    "a1_en_b1_v2_d3/d3_c11/review",
+    "a1_en_b1_v2_d3/d3_c11"
    ]
   },
   {
@@ -25302,7 +25303,8 @@
    "text": "Hi! Nice to meet you!",
    "say": "Hi. Nice to meet you.",
    "sources": [
-    "a1_en_b2_d2/u2d2_c04"
+    "a1_en_b2_d2/u2d2_c04",
+    "a1_en_b1_v2_d3/d3_p2/review"
    ]
   },
   {

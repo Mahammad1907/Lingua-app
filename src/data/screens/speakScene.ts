@@ -15,9 +15,11 @@ export const SPEAK_PLACE: Record<string, keyof typeof TABLE_PLACE> = {
   'u6d4_c08@review': 'office', // the review: a colleague at the office (18 Dec 2026: the HD office, no silhouette)
   d4_c12: 'cafe', // S3: the new café worker (owner, 18 Dec 2026: one face, one person — the apron face is “Kafe işçisi”)
   'd4_c12@review': 'cafe', // the review: after class at the same café
-  // Faza 3, Bölmə 1 Dərs 1 (unit1_d1d3.ts):
+  // Faza 3, Bölmə 1 Dərs 1 / 3 (unit1_d1d3.ts):
   d1_c08: 'cafe', // İlora says goodbye at the café table in the evening
   'd1_c08@review': 'course', // the review: after class at the course
+  d3_c11: 'course', // Nora (bun) meets the learner at the course
+  'd3_c11@review': 'cafe', // the review: at the café
 };
 
 /** A partner without a character of their own, drawn at the table: the pose (TABLE_ART) for the card. Their voice must
@@ -28,6 +30,8 @@ export const SPEAK_STRANGER: Record<string, StrangerArt> = {
   'u6d4_c08@review': 'glasses', // the colleague (“Həmkarın”, strangerF: “Milk?”) — her table pose, mouth from p1_glasses_talk
   d4_c12: 'cafeman', // S3 “Kafe işçisi” (strangerM); the bun face is Nora, never a stranger (owner, 18 Dec 2026)
   'd4_c12@review': 'cafeman',
+  d3_c11: 'bun', // Nora (strangerF), “Nice to meet you!” (Faza 3, Dərs 3)
+  'd3_c11@review': 'bun',
 };
 
 /** The voice of the stranger pictured on card `key` (`id` or `id@review`): their picture's own voice. The screen data
