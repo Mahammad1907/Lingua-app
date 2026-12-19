@@ -208,7 +208,7 @@ export function ChatThread({ partner, from, lines, mine, placeholder, mark, chip
   const showMine = Boolean(chips || (mine && (posted || sent)));
   return <View style={[s.thread, shadow]}>
     <View style={[s.threadHead, dense && { paddingVertical: 6 }, snug && { paddingVertical: 2 }]}>
-      {group ? null : <Avatar who={from} size={dense ? 34 : 44} face={face} />}
+      {group ? null : <Avatar who={from} size={dense ? 34 : 44} face={face} label={face ? partner : undefined} />}
       <View style={{ flex: 1, minWidth: 96 }}>
         <Text style={s.threadName} numberOfLines={2}>{nameSlot(partner)}</Text>
         {snug ? null : <Text style={s.threadSub}>{group ? `${group.members} nəfər` : 'Onlayn'}</Text>}

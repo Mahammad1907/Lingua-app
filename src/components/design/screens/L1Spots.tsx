@@ -14,7 +14,7 @@ import { SpeedPill } from '../parts';
 import { SoundButton } from '../TaskScreens';
 import { Tick } from './L1Boards';
 import { tapHaptic } from '../parts';
-import { d, font, overlay } from '../theme';
+import { d, font, layout, overlay } from '../theme';
 
 const ART = {
   train_3cars: require('../../../../assets/art/props/train_3cars.webp'),
@@ -27,7 +27,10 @@ const ART = {
  *  trimmed to the train, 1518 px, ~2.2× the pixels it needs) — its side margin is cut to 6 pt, the most the round corners
  *  allow without clipping the wheels (measured on the alpha). The lift comes closer (zoom 1.4: at 430 pt and density 2 it
  *  draws 546 pt = 1092 px from 1024, ≤1.07×) so its buttons are ~34 pt with ≥45 pt between them, and the card grows
- *  into the free height (L1.qerar in SCENE_SCREENS) — only more of the picture is seen, its scale does not change. */
+ *  into the free height (L1.qerar in SCENE_SCREENS) — only more of the picture is seen, its scale does not change.
+ *  Owner (19 Dec 2026): the train card spans the screen edge to edge (it steps out of the lesson's side margin,
+ *  layout.side; square corners, as a band) — the existing file, no new picture: at 430 pt it draws ~418 pt from
+ *  1518 px (≥3.6 px/pt), so the picture's quality allows it on every phone. */
 const VIEW: Record<Hotspots['art'], { ratio: number; zoom: number; fx: number; fy: number; h: number; min: number; pad: number }> = {
   train_3cars: { ratio: 1518 / 299, zoom: 1, fx: .5, fy: .5, h: 150, min: 110, pad: 6 },
   lift_interior: { ratio: 1024 / 1536, zoom: 1.4, fx: 1, fy: .40, h: 270, min: 180, pad: 0 },
@@ -67,7 +70,7 @@ export function SpotBoard({ spots: hs, value, shown, onPick, mark, rightMark, di
   const ys = hs.spots.map(sp => sp.y).sort((a, b) => a - b);
   const gap = ys.length > 1 ? Math.min(...ys.slice(1).map((y, i) => y - ys[i])) * imgH : TAP_MIN;
   const slop = Math.max(0, Math.min((TAP_MIN - (hs.spots[0]?.w ?? 0) * imgW) / 2, (gap - (hs.spots[0]?.h ?? 0) * imgH) / 2));
-  return <View onLayout={e => { onArt?.(e); setW(e.nativeEvent.layout.width); }} style={[st.card, hs.art === 'train_3cars' && st.light, { height: H }]}>
+  return <View onLayout={e => { onArt?.(e); setW(e.nativeEvent.layout.width); }} style={[st.card, hs.art === 'train_3cars' && st.band, { height: H }]}>
     {w > 0 ? <Image source={ART[hs.art]} style={{ position: 'absolute', left, top, width: imgW, height: imgH }} contentFit="fill" accessible={false} /> : null}
     {w > 0 ? hs.spots.map(sp => {
       const r = at(sp); const off = !shown.includes(sp.option); const on = value === sp.option;
@@ -87,7 +90,7 @@ export function SpotBoard({ spots: hs, value, shown, onPick, mark, rightMark, di
       </View>;
     }) : null}
     {/* The sound strip: ▶, the sound line, ✓ when heard, the speed — over the sky above the train, beside the lift's panel. */}
-    {w > 0 ? <View style={[st.strip, hs.art === 'lift_interior' ? { bottom: 8, left: 8, right: w - (left + PANEL_X * imgW) + 8 } : { top: 8, left: 8, right: 8 }]}>
+    {w > 0 ? <View style={[st.strip, hs.art === 'lift_interior' ? { bottom: 8, left: 8, right: w - (left + PANEL_X * imgW) + 8 } : { top: 8, left: layout.side, right: layout.side }]}>
       <SoundButton size={36} playing={playing} label="Dinlə" onPress={onPlay} />
       <View style={{ flex: 1, minWidth: 0 }}><GlowLine active={playing} rate={rate} height={26} /></View>
       {heard ? <Tick /> : null}
@@ -102,7 +105,8 @@ const PANEL_X = .855;
 
 const st = StyleSheet.create({
   card: { borderRadius: 24, overflow: 'hidden', backgroundColor: d.ink },
-  light: { backgroundColor: d.purpleTint },
+  /** The train: a light band across the whole screen (out of the lesson's side margin; no round corners at the edges). */
+  band: { backgroundColor: d.purpleTint, marginHorizontal: -layout.side, borderRadius: 0 },
   hit: { position: 'absolute', borderWidth: 0, borderColor: 'transparent' },
   glow: { shadowColor: d.purple, shadowOpacity: .45, shadowRadius: 10 },
   badge: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
