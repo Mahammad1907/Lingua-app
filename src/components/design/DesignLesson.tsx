@@ -84,7 +84,7 @@ import { ordinal } from '../../utils/ordinal';
 import { CALL_KIND_LABEL, callSpeaker, listenChannel, liveChatWrongReact, speakerLabel, taskOriginOrder } from '../../utils/liveChat';
 import { isEnglish, ExplainSheet, MenuPopover, ReportSheet, ResultPanel } from './LessonSheets';
 import { AudioPanel, CallPanel, Capsule, SideButton, GlossBody, NewWordMark, DenseFit, SnugFit, TalkFit, accentTitle, Card, Chip, ChoiceOption, Field, Header, KindChip, LessonCaption, MainButton, Sheet, SheetOption, SituationCard, ds, nameSlot } from './parts';
-import { d, shadow, font } from './theme';
+import { d, shadow, font, layout } from './theme';
 import { sceneImage } from '../../config/sceneImages';
 import { glossOf } from '../../data/unit1/glossary';
 import { characterAz } from '../../config/characters';
@@ -1861,7 +1861,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
           setNotice(''); if (result?.kind === 'unverified') setResult(null);
         };
         return <View style={{ gap: 12 }}>
-          <ChatTimeline partner={th.partner} from={th.from} lines={th.lines} steps={steps} editing={cur ? at : -1} checked={Boolean(graded)} help={helpButton} fill={chatFill}
+          <ChatTimeline partner={th.partner} from={th.from} face={th.face} lines={th.lines} steps={steps} editing={cur ? at : -1} checked={Boolean(graded)} help={helpButton} fill={chatFill}
             onSay={sayN} onWord={lookUp} onEdit={i => { if (locked.current) return; setTwoSent(s0 => { const { [fields[i].id]: _x, ...rest } = s0; return rest; }); setTwoEdit(i); }} />
           <Field value={cur ? two[cur.id] ?? '' : ''} placeholder={cur ? cur.placeholder : 'Mesajlar hazırdır'} label={cur?.label} editable={Boolean(cur) && !locked.current}
             onChange={v => { if (!cur) return; setTwo(all => ({ ...all, [cur.id]: v })); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} onSend={send} />
@@ -2536,8 +2536,8 @@ const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: d.bg },
   dim: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(15,23,42,.25)' },
   contentSnug: { paddingTop: 2, paddingBottom: 4 },
-  content: { paddingHorizontal: 20, paddingTop: 6, paddingBottom: 16 },
-  footer: { paddingHorizontal: 20, paddingTop: 8, gap: 10 },
+  content: { paddingHorizontal: layout.side, paddingTop: 6, paddingBottom: 16 },
+  footer: { paddingHorizontal: layout.side, paddingTop: 8, gap: 10 },
   footerSnug: { paddingTop: 4, gap: 6 },
   gap: { gap: 14 },
   gapSnug: { gap: 10 },
