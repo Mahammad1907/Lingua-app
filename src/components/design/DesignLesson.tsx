@@ -59,6 +59,8 @@ import { DragBoard, MenuBoard, OrderSheet, ProfileCard, ScenePlaceBoard, SortBoa
 import { TableFace, TableTwo, TalkingFace } from './TalkingFace';
 import { TALKING_PILOT } from '../../config/talkingPilot';
 import { ChatPickBoard, NotesBoard } from './screens/R1Boards';
+import { PostReplyBoard } from './screens/R1Post';
+import { LastPickBoard } from './screens/R1Son';
 import { GiveBoard } from './screens/L1Boards';
 import { PrepareBoard } from './screens/L1Prepare';
 import { PREP_SERVER } from '../../data/screens/prepArt';
@@ -1743,7 +1745,15 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {task.type === 'drag' && task.guests ? <NotesBoard task={task} placed={pairs} marks={v2Marks(single?.rows)} disabled={Boolean(result && result.kind !== 'unverified')}
         fixed={placeShown ? task.helpPlace : undefined} meanings={meaningShown ? Object.fromEntries(task.chips.map(c => [c, meaningOf(c) ?? ''])) : undefined} mixed={practice.stage > 0}
         onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
-      {task.type === 'choice' && task.chatPick ? <ChatPickBoard task={task} choice={choice} shown={(narrowed && fewerOptions(task)) || task.options}
+      {task.type === 'choice' && task.chatPick?.post ? <PostReplyBoard task={task} choice={choice} shown={(narrowed && fewerOptions(task)) || task.options}
+        mark={single ? (single.status === 'correct' || practiceShown ? 'correct' : single.status === 'wrong' ? 'wrong' : undefined) : undefined}
+        rightMark={practiceShown || (single?.status === 'wrong' && !hidePlaces) ? task.answer : undefined} disabled={Boolean(result && result.kind !== 'unverified')}
+        onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
+      {task.type === 'choice' && task.lastPick ? <LastPickBoard task={task} choice={choice} shown={(narrowed && fewerOptions(task)) || task.options}
+        mark={single ? (single.status === 'correct' || practiceShown ? 'correct' : single.status === 'wrong' ? 'wrong' : undefined) : undefined}
+        rightMark={practiceShown || (single?.status === 'wrong' && !hidePlaces) ? task.answer : undefined} disabled={Boolean(result && result.kind !== 'unverified')}
+        onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
+      {task.type === 'choice' && task.chatPick && !task.chatPick.post ? <ChatPickBoard task={task} choice={choice} shown={(narrowed && fewerOptions(task)) || task.options}
         mark={single ? (single.status === 'correct' || practiceShown ? 'correct' : single.status === 'wrong' ? 'wrong' : undefined) : undefined} disabled={Boolean(result && result.kind !== 'unverified')}
         onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'drag' && !task.scene && !task.boxes && !task.guests ? <DragBoard task={task} placed={pairs} marks={single?.rows} disabled={Boolean(result && result.kind !== 'unverified')}
@@ -1770,7 +1780,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         marks={v2Marks(single?.rows)}
         rightMark={practiceShown || (single?.status === 'wrong' && !hidePlaces) ? task.prepare.answers : undefined} disabled={Boolean(result && result.kind !== 'unverified')}
         onToggle={o => { const now = sheetPicks(choice); setChoice((now.includes(o) ? now.filter(x => x !== o) : task.options.filter(x => x === o || now.includes(x))).join(SHEET_SEP)); if (result?.kind === 'unverified') setResult(null); }} /> : null}
-      {(task.type === 'choice' && !task.gap && !spotsShown && !task.sheet && !task.menu && !task.chatPick && !task.give && !task.prepare) ? <View style={[s.gap, dense && s.gapDense, dense && callTask && { gap: 5 }]}>{((narrowed && fewerOptions(task)) || task.options).map(o => <ChoiceOption key={o} label={o} selected={choice === o} disabled={Boolean(result && result.kind !== 'unverified')} compact={dense && callTask}
+      {(task.type === 'choice' && !task.gap && !spotsShown && !task.sheet && !task.menu && !task.chatPick && !task.give && !task.prepare && !task.lastPick) ? <View style={[s.gap, dense && s.gapDense, dense && callTask && { gap: 5 }]}>{((narrowed && fewerOptions(task)) || task.options).map(o => <ChoiceOption key={o} label={o} selected={choice === o} disabled={Boolean(result && result.kind !== 'unverified')} compact={dense && callTask}
         renderLabel={freshHere.size && o.split(/\s+/).some(w => freshHere.has(freshKey(freshBare(w)))) ? st => <TapText text={o} style={st} onWord={lookUp} freshOnly /> : undefined}
         state={single ? (choice === o ? (single.status === 'correct' ? 'correct' : single.status === 'wrong' ? 'wrong' : undefined) : single.status === 'wrong' && o === task.answer ? 'correct' : undefined) : undefined}
         onPress={() => { if (sayOption(o)) sayN(o); setChoice(o); if (result?.kind === 'unverified') setResult(null); }} />)}</View> : null}
@@ -1934,6 +1944,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       // V2 R1 (reading): a wrong check gives the direction only, never the answer (R1_plan, frame R1_08).
       // After a right answer the notes can be heard (narrator); the chat's messages are not read.
       const listen = task.type === 'drag' && task.guests ? task.chips.filter(english) : task.type === 'choice' && task.chatPick ? []
+        // R1 “Son vəziyyət” (Faza 2): as the R1 chat — the messages are not read.
+        : task.type === 'choice' && task.lastPick ? []
         : task.type === 'drag' && task.scene && task.say ? task.people.map(p => task.say?.[p.id] ?? '').filter(english)
         : liveChatTask && task.type === 'match' ? task.rows.map(r => r.az).filter(english)
         : parts ? parts.map(p => p.mine ?? '').filter(english)

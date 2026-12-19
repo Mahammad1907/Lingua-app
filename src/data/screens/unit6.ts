@@ -2,7 +2,7 @@
 // is (owner, 15 Dec 2026); src/data/screens/index.ts swaps this in by id while the unit's switch is on.
 import { lesson4 } from '../unit6/lesson4';
 import { lesson6 } from '../unit6/lesson6';
-import { ex, other } from '../unit1/build';
+import { ex, other, pick } from '../unit1/build';
 import { said } from '../unit3/shared';
 import { LEAD, TAIL, v } from '../unit6/shared';
 import type { Explanation, Variant, VoiceTask, WriteTask } from '../designLessonTypes';
@@ -71,6 +71,9 @@ function askAndAct(): ScreenOverride {
 
 /** L1 “Hazırla”: one note per item on the counter (field = the item): a missed one or one put on the tray that nobody
  *  ordered — what was heard decides, so every mistake is `hearing`. */
+/** R1 “Son vəziyyət” (u6d8_c10): the explanation of every wrong thing — the last plan counts. */
+const SON_A = ex('tea', '{F} əvvəl qəhvə istədi, sonra yazdı: Oh, sorry! Tea, please. Sonra “That’s all, thanks.” dedi: başqa heç nə lazım deyil.', 'Oh, sorry! — fikrini dəyişir; That’s all — bu qədər.', 'Tea, please.');
+const SON_B = ex('salad', '{B} əvvəl sendviç istədi, sonra yazdı: Oh, sorry! No sandwich. A salad, please. Sonra “That’s all, thanks.” dedi: başqa heç nə lazım deyil.', 'Oh, sorry! — fikrini dəyişir; That’s all — bu qədər.', 'Can I have a salad, please?');
 const item = (field: string, short: string, explain: Explanation): Variant => ({ field, ...other(short, explain, 'hearing') });
 const PREP_A = ex('salad', '{B} salat istədi, sonra kafe işçisinin “Anything else?” sualına “That’s all, thanks.” dedi: başqa heç nə lazım deyil.', 'Anything else? — Başqa nəsə?; That’s all, thanks. — Bu qədər, sağ ol.', "Anything else? — That's all, thanks.");
 const PREP_B = ex('sandwich', '{F} sendviç istədi, sonra kafe işçisinin “Anything else?” sualına “That’s all, thanks.” dedi: başqa heç nə lazım deyil.', 'Anything else? — Başqa nəsə?; That’s all, thanks. — Bu qədər, sağ ol.', "Anything else? — That's all, thanks.");
@@ -142,4 +145,40 @@ export const unit6Screens: Record<string, ScreenOverride> = {
   u6d2_c07: askAndAct(),
   // L1 “Hazırla” (Faza 1 pilot, waits — SCREENS_WAITING): Lamir orders a salad; review: Tessa, a sandwich.
   u6d5_c08: prepareOrder(),
+  // R1 “Son vəziyyət” (Faza 2, package B; CSV u6d8_c10): the old “Söhbəti sırala” becomes Tessa's chat — she changes her
+  // mind once — and the counter: the learner puts on the tray only her last order (R1Son.tsx; existing pictures only).
+  // Review: Lamir at the office café, the food changes. Nothing is heard before the answer. Waits in SCREENS_WAITING.
+  u6d8_c10: {
+    type: 'choice', screen: 'R1.son', title: 'Son sifariş',
+    why: '{F} əvvəl qəhvə istədi, sonra fikrini dəyişdi: Oh, sorry! Tea, please.',
+    hint: '{F} fikrini bir dəfə dəyişir. Sonrakı mesajlara diqqət et.',
+    prompt: 'Sən kassaya gedirsən, {F} masada qalır. O sənə yazır.\nSon sifarişini oxu və siniyə qoy.',
+    lastPick: { from: 'F', name: '{F}', place: 'cafe', lines: [
+      { text: 'Coffee, please. ☕' }, { text: 'Oh, sorry! Tea, please. 🍵' }, { mine: true, text: 'Anything else?' }, { text: "That's all, thanks. 😊" },
+    ] },
+    options: ['coffee', 'sandwich', 'tea', 'water'], answer: 'tea',
+    // Kömək: the two things nobody asked for go dark — the first plan and the last stay to think about.
+    fewerDrop: ['sandwich', 'water'],
+    variants: [
+      pick('coffee', '{F} sonra fikrini dəyişdi. Son mesajlara bax.', SON_A, 'meaning'),
+      pick('sandwich', '{F} sendviç istəmədi. That’s all — başqa heç nə.', SON_A, 'meaning'),
+      pick('water', '{F} su istəmədi. That’s all — başqa heç nə.', SON_A, 'meaning'),
+    ],
+    review: {
+      screen: 'R1.son', title: 'Son sifariş',
+      why: '{B} əvvəl sendviç istədi, sonra fikrini dəyişdi: Oh, sorry! No sandwich. A salad, please.',
+      hint: '{B} fikrini bir dəfə dəyişir. Sonrakı mesajlara diqqət et.',
+      prompt: 'Ofisin kafesində kassadasan, {B} masada qalır. O sənə yazır.\nSon sifarişini oxu və siniyə qoy.',
+      lastPick: { from: 'B', name: '{B}', place: 'office', lines: [
+        { text: 'A sandwich, please. 🥪' }, { text: 'Oh, sorry! No sandwich. A salad, please. 🥗' }, { mine: true, text: 'Anything else?' }, { text: "That's all, thanks. 😊" },
+      ] },
+      options: ['salad', 'tea', 'sandwich', 'coffee'], answer: 'salad',
+      fewerDrop: ['tea', 'coffee'],
+      variants: [
+        pick('sandwich', '{B} sonra fikrini dəyişdi. Son mesajlara bax.', SON_B, 'meaning'),
+        pick('tea', '{B} çay istəmədi. That’s all — başqa heç nə.', SON_B, 'meaning'),
+        pick('coffee', '{B} qəhvə istəmədi. That’s all — başqa heç nə.', SON_B, 'meaning'),
+      ],
+    },
+  },
 };
