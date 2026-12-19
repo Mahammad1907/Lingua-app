@@ -32,7 +32,7 @@ const F4_G1: string[] = ['u2d1b_c12', 'u2d7b_c16', 'u2d8_c12', 'u2d1a_c11', 'u2d
   'u2d1b_c09', 'u2d7a_c09', 'u2d3b_c17', 'u2d6_c12', 'u2d8_c10', 'u2d2_c13',
   'b2_d2_p2', 'b2_d5_p3', 'b2_d6_p1', 'b2_d6_p2', 'b2_d8_p2', 'u2d1b_c11'];
 // Faza 4 G3 (L1)
-const F4_G3: string[] = ['u2d1a_c07', 'u2d2_c08', 'u2d3b_c05', 'u2d4_c11', 'u2d5_c11', 'u2d6_c14', 'u2d6_c09', 'u2d7a_c14', 'u2d8_c04', 'u2d8_c06', 'u2d3a_c14', 'u2d3b_c14', 'u2d2_c03', 'u2d2_c16', 'u2d6_c03', 'u2d8_c03', 'u2d3a_c15', 'u2d3b_c13'];
+const F4_G3: string[] = ['u2d1a_c07', 'u2d2_c08', 'u2d3b_c05', 'u2d4_c11', 'u2d5_c11', 'u2d6_c14', 'u2d6_c09', 'u2d7a_c14', 'u2d8_c04', 'u2d8_c06', 'u2d3a_c14', 'u2d3b_c14', 'u2d2_c03', 'u2d2_c16', 'u2d6_c03', 'u2d8_c03', 'u2d3a_c15', 'u2d3b_c13', 'u2d1b_c07', 'u2d3c_c05', 'u2d4_c05', 'u2d7a_c05', 'u2d7b_c05', 'u2d3a_c06', 'u2d3b_c15', 'u2d5_c15', 'u2d7a_c12', 'u2d7b_c07', 'u2d7b_c15', 'u2d3b_c07'];
 // Faza 4 G4 (S)
 const F4_G4: string[] = ['u2d2_c15', 'u2d3b_c11', 'u2d3b_c16', 'b2_d6_p3', 'u2d3c_c11', 'u2d4_c03', 'u2d5_c12', 'u2d8_c09', 'u2d8_c13'];
 // Faza 6 (existing material)
