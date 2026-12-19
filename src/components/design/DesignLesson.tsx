@@ -1939,6 +1939,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       const listen = task.type === 'drag' && task.guests ? task.chips.filter(english) : task.type === 'choice' && task.chatPick ? []
         : task.type === 'drag' && task.scene && task.say ? task.people.map(p => task.say?.[p.id] ?? '').filter(english)
         : liveChatTask && task.type === 'match' ? task.rows.map(r => r.az).filter(english)
+        // W1.iki (Faza 2): as on W1, no mint card — each sent message in the timeline has its own ▶ (ChatTimeline).
+        : parts && task.type === 'two' && task.screen === 'W1.iki' ? []
         : parts ? parts.map(p => p.mine ?? '').filter(english)
         // S1 “Danış” (18 Dec 2026, 360×640: the mint card under the same sentence in the learner's bubble left the scene a
         // 100 pt strip): as on W1, no mint card — the learner's bubble carries its own ▶ (SituationTalk onSayMine).
