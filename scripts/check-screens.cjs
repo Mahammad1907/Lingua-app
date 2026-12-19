@@ -450,6 +450,13 @@ const NEW_CONTENT = {
   d6_c06: 'R1.kime (Faza 3, owner 19 Dec 2026): the scene choice becomes İlora’s notes (Excuse me + name, No problem, Hello).',
   d6_c08: 'R1.cavabsiz (Faza 3, owner 19 Dec 2026): the gap choice becomes the unanswered apology in the course chat.',
   d6_p3: 'R1.cavabsiz pool (Faza 3, owner 19 Dec 2026): the choice “Cavab ver” becomes the unanswered thanks in the course chat.',
+  // Faza 3 (owner, 19 Dec 2026), Bölmə 1 d7–d8 (unit1_d7d8.ts): new content on the existing modes; AGENTS 13 review.
+  d7_c08: 'W1.cavab (owner, 19 Dec 2026, Faza 3): the gap choice “I ___ understand” becomes a written reply to an emoji message.',
+  d8_c04: 'W1.sesli (owner, 19 Dec 2026, Faza 3): the gap choice “I’m fine, ___” becomes a written reply to a voice message.',
+  d8_c05: 'L1.kime (owner, 19 Dec 2026, Faza 3): the match “Kim nə dedi?” becomes giving tea / water to the one who says Excuse me.',
+  d8_c06: 'R1.kime (owner, 19 Dec 2026, Faza 3): the “Səhnədə tap” choice becomes cards handed to arriving / leaving guests.',
+  d8_c08: 'R1.cavabsiz (owner, 19 Dec 2026, Faza 3): the order card becomes the unanswered question in a chat.',
+  d8_p1: 'W1.cavab pool (owner, 19 Dec 2026, Faza 3): the choice “Sən də soruş” becomes a written reply that asks back.',
   u6d2_c07: 'S2.hazirla (owner, 17 Dec 2026, v3/S2_plan.md): the choice card becomes a spoken question and an act (voice + act).',
   // Faza 2 W1 (owner approved coding 19 Dec 2026, FAZA2_ISBOLGUSU; CSV plan; waiting — SCREENS_WAITING):
   d1_c04: 'W1.ilk (Faza 2): the reply to a 👋 becomes the first message in an empty chat; review in the course group chat.',
