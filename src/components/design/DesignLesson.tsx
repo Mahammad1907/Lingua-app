@@ -1542,7 +1542,11 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     // S1: Kömək sits on the mic's right (v3/S1_plan “Yaz · Mikrofon · Kömək”); the row's right side shows the partner's
     // words on request instead (“Mətni göstər”, free: a speaking card is no listening evidence, the answer is still graded).
     const textBtn = s1 && !basla && !partnerShown && !result && !held.length ? <Capsule tone="soft" small align="flex-end" icon="doc" label="Mətni göstər" onPress={() => setTextShown(true)} /> : null;
-    const utilRight = s1 ? textBtn : helpButton;
+    // S1.novbe compact (the fitting's “yığcam” step, 360×640): the scene above already shows both speakers, so the voice card
+    // drops its avatar (its name then takes one line), and “Mətni göstər” moves beside the chip — the row under the voice card
+    // (the “Sənin cavabın” placeholder + the button) goes, so the two people's scene keeps a readable size (audit-fit).
+    const novbeDense = Boolean(overheard) && dense;
+    const utilRight = s1 ? (novbeDense ? null : textBtn) : helpButton;
     const helpUnderAudio = Boolean(audio && !dlg && !voiceBubble && !repeat && !w1); // W1: Kömək is in the chat header
     // Speaking screens (25 Nov 2026): a utility row under the audio card — sample pill (Dərs 1–2) left, Kömək right.
     const voiceRow = task.type === 'voice' && !repeat;
@@ -1577,6 +1581,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
               // After the question Kömək is gone, its room stays (the row's height, so the screen below does not move up).
               : !lesson.exam && !lesson.skillCheck && task.hint ? <View style={{ opacity: 0 }} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
                 <Capsule tone="soft" small align="center" icon="bulb" label="Kömək" onPress={() => {}} /></View> : null}</View>
+          : novbeDense && textBtn ? <View style={s.chipRow}><KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} inRow /><View style={{ flexShrink: 0 }}>{textBtn}</View></View>
           : helpButton && (helpUnderAudio || helpBelow) ? <View style={s.chipRow} onLayout={e => setChipFit(f => ({ ...f, row: e.nativeEvent.layout.width }))}>
             <View pointerEvents="none" aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={s.chipMeasure}
               onLayout={e => { const width = e.nativeEvent.layout.width, of = task.id; setChipFit(f => ({ ...f, chip: width, chipOf: of })); }}><KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} short /></View>
@@ -1629,7 +1634,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {/* S1.novbe: the talk at the table as one voice card (▶ plays both lines again); its words only after the check or
           “Mətni göstər”, each line under the speaker's name. */}
       {overheard ? <AudioPanel playing={playing} onPlay={playTalk} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; playTalk(); }}
-        avatar={<Avatar who={bubbleWho} size={48} />} name={partnerShown ? undefined : talkNames} sub={partnerShown ? talkNames : CHANNEL_LABEL.face}
+        avatar={novbeDense ? undefined : <Avatar who={bubbleWho} size={48} />} name={partnerShown ? undefined : talkNames} sub={partnerShown ? talkNames : CHANNEL_LABEL.face}
         title={partnerShown ? <View style={{ gap: 2 }}>{overheard.people.map(p => <Text key={p.label} style={s.talkLine}><Text style={s.talkWho}>{resolveNames(p.label)}: </Text>
           <TapText text={p.line} style={s.talkLine} onWord={lookUp} /></Text>)}</View> : undefined}
         seconds={Math.round(overheard.people.map(p => p.line).join(' ').split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 1.2)} /> : null}
@@ -1677,7 +1682,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {voiceRow && !dlg && !s2 && (sampleVisible || utilRight) ? <View style={s.utilRow}>
         {sampleVisible && sampleText ? <Pressable accessibilityRole="button" accessibilityLabel={`Nümunə: ${nameSlot(sampleText)}. Dinlə`} onPress={() => sayN(sampleText)} style={({ pressed }) => [s.samplePill, pressed && { opacity: .8 }]}>
           <Text style={s.sampleLabel}>Nümunə:</Text><Text style={s.sampleText}>{nameSlot(sampleText)}</Text><SoundIcon size={16} color={d.purple} />
-        </Pressable> : task.type === 'voice' && task.situation && !result && !held.length ? <WaitBubble /> : <View />}
+        </Pressable> : task.type === 'voice' && task.situation && !result && !held.length && !novbeDense ? <WaitBubble /> : <View />}
         {utilRight}
       </View> : null}
       {repeat && audio ? <><AudioPanel playing={playing} onPlay={() => speak(audio, 0.85)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85); }} /><PhraseCard text={audio} stress={repeat.stress} note={repeat.note} reading={repeat.reading} /></> : null}
