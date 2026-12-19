@@ -16,10 +16,10 @@
 | Mövcud PNG/kəsik, kitabxanaya qoşulmalı (yeni sorğu deyil) | 6 əşya kəsiyi (`backpack`, `umbrella`, `keys`, `notebook`, `pen`, `book`) ≈ 0,10 MB; `bg_living_room` (Faza 6 ilə ortaq) (§2.1) |
 | **Tətbiqə daxil olan şəkil** (toxunma/cavab üçün məcburi) | **≈ 0,74–0,98 MB** (§2.5, Q1) |
 | **Yüklənən şəkil** (Bölmə 5 açılanda) | **≈ 50–80 KB** yeni (2 foto) + `table_tessa` qatları `units: [5, 6]` (artıq büdcədə) |
-| **Səs: real sətir 204** | Öz səsində var **114** (yüklənən fayllarda; 111 `unit5`, 3 `unit6`), tətbiqdə **0** · öz səsində yox **90**: tamamilə yeni **12**, adlı danışanda yox **8**, adsız danışanda yox **70** |
-| Yeni səs: tam (A) / kiçildilmiş (B) | A: **90** sətir ≈ **1,81 MB** · B: **21** sətir ≈ **0,37 MB** (§3.4) |
-| Səs yükü | **Tətbiq dəyişmir** (`assets/audio` 56 091 358 bayt, 2379 fayl, ölçüldü). Bölmə 5 yükləməsi: indi 17 261 134 bayt (772 fayl) → A ilə ≈ 19,1 MB, B ilə ≈ 17,6 MB |
-| Real bloklar | şəkil ≈ 77 tapşırıq (§1.1); səs **71** tapşırıq/pool (67 dərs + 4 pool) (§3); 3 sahib qərarı (§4) |
+| **Səs: real sətir 204** | Öz səsində var **114** (yüklənən fayllarda; 111 `unit5`, 3 `unit6`), tətbiqdə **0** · öz səsində yox **86**: tamamilə yeni **10**, adlı danışanda yox **8**, adsız danışanda yox **68** |
+| Yeni səs: tam (A) / kiçildilmiş (B) | A: **86** sətir ≈ **1,75 MB** · B: **19** sətir ≈ **0,34 MB** (§3.4) |
+| Səs yükü | **Tətbiq dəyişmir** (`assets/audio` 56 091 358 bayt, 2379 fayl, ölçüldü). Bölmə 5 yükləməsi: indi 17 261 134 bayt (772 fayl) → A ilə ≈ 19,0 MB, B ilə ≈ 17,6 MB |
+| Real bloklar | şəkil ≈ 77 tapşırıq (§1.1); səs **70** tapşırıq/pool (66 dərs + 4 pool) (§3); 3 sahib qərarı (§4) |
 
 Bölmə 5 səsi **tətbiqin içində deyil** (AGENTS 16); yeni səs yalnız yükləmə faylı artırır. Şəkillər isə sahibin qaydası ilə bölünür: **toxunma və cavab üçün məcburi şəkillər tətbiqdədir**, qalanı yüklənir (`images-remote/shared`). `check-remote-images` hələ **global 300 KB** limit tətbiq edir (indi elan olunmuş 259 KB: 175 KB hazır + 84 KB hazır olmayan `plate_cheese`, `plate_empty`, `bg_cafe_table`); bölmə-bölmə limitlər başqa işdə qurulur (Q3).
 
@@ -53,7 +53,7 @@ Təxmini: CSV “Lazım olan vizual” + situasiya mətni açar sözləri; dəqi
 - **“Öyrənənin əlində …” (`d1_c06`, `d3_c24`, `d3_c28`, `d4_c26`, `d5_c05`, `d7_c09`, `u5x_c13`):** öyrənənin əli/bədəni çəkilmir (boz siluet və kodla əl qadağandır, AGENTS 25). Şəkildə **əşyanın özü** (kəsik, stol üstündə) görünür.
 - **Sahiblik nişanı:** “Lamirin avatarı olan dəftər”, “İloranın avatar nişanı ilə çanta”, “Tessanın avatarı olan qələm”, “avatar nişanlı boş stul” (`d2_c08`, `d3_c26`, `d3_c27`, `d8_c06`, `d8_c13`) = mövcud `PersonDot` nişanı əşya şəklinin üstündə; yeni şəkil yoxdur.
 - **Yaddaş balonu** (`d2_c09`, `d2_c10`): “Lamir bu fincandan içir / bu pul kisəsi ilə” = mövcud Lamir portreti + H06/H10 əşyası UI balonunda; yeni şəkil yoxdur.
-- **Adsız personajlar mövcud üzlərlə:** qonşu qadın, ofisiant qadın, müəllim, işçi, satıcı, taksi sürücüsü = mövcud qadın üzləri (eynəkli qadın, Nora) **yazı ilə** adlanır; kişi: **kafe işçisi** (`cafeman`, səsi `strangerM`) yalnız kafe rolunda, qalan yerdə **Ali** (`strangerM2`, mövcud üz: qıvrım saçlı kişi). Bir ad — bir insan (AGENTS 26); yeni üz və yeni səs kimliyi yoxdur. Ali ilə yazılan sətir yeni səs sayılır (§3).
+- **Adsız personajlar mövcud üzlərlə:** qonşu qadın, ofisiant qadın, müəllim, işçi, satıcı, taksi sürücüsü = mövcud qadın üzləri (eynəkli qadın, Nora) **yazı ilə** adlanır. **Adsız kişi:** yalnız **kafe işçisi** (`cafeman`, səsi `strangerM`) və yalnız kafe rolunda. **Kafedən kənarda adsız kişi səslənmir və Ali kimi də səslənmir** (`strangerM2` = Ali; bir ad — bir insan, bir səs — bir insan, AGENTS 26). Seçim: **(a)** hekayə imkan verdikdə sətir **Ali-yə adı və üzü ilə** verilir (`strangerM2`, yeni yazı); **(b)** başqa mövcud heyətə (İlora, Lamir, Tessa, Nora, eynəkli qadın) uyğun rolla verilir (səsi artıq var və ya artıq sayılıb); **(c)** sətir `narrator`/yalnız mətn olur. Təsirlənən 4 sətir (kafedən kənar), §3.5.
 - **Tessa Bölmə 5-də masa poza kimi** (`d6_c06` give lövhəsi, S2 pozası): `table_tessa` və 4 qatı hazırda `units: [6]`-dır → Bölmə 5 açılanda da yüklənməlidir: `units: [5, 6]` (yeni bayt yoxdur, Bölmə 5 yükləməsinə ≈ 50 KB əlavə olunur). Qardaş/ata kimi ailə üzləri Bölmə 5-də lazım deyil.
 - **İlora axtarır** (`d3_c24`, pool `b5_d8_p2`): `hereket/14-Ilora-pockets.png` var (1024×1536, yeni sorğu deyil); S1 üzü ilə kifayətlənmək mümkündür, poza yalnız istəyə görə çevrilir (≈ 60–80 KB, say-a salınmayıb).
 - **Bayraq yoxdur:** Bölmə 5 data və CSV-də bayraq tapşırığı yoxdur; ortaq `FlagBadge` Faza 5/6-da qalır.
@@ -209,28 +209,26 @@ Toxunma və cavab şəkilləri (H01–H11) tətbiqdədir; internetsiz də işlə
 
 ## 3. Səs
 
-Heç nə yazılmır. 215 fərqli (səs, mətn) var (94 tapşırıq, review, 32 pool); 11-i səs deyil (R1/L1 sıra rəqəmləri 1–4, 👍, 👋) → **204** real sətir. **114** sətir CSV-nin yazdığı səsdə yüklənən fayllarda **var** (0 KB). **90** yoxdur (aşağıdakı üç qrup, **71 tapşırıq/pool** buna bağlıdır). KB: Faza 5-dəki uzunluq cədvəli (0–4 simvol 9,8 · 5–11 13,2 · 12–19 17,3 · 20–29 27,3 · 30–44 35,9 · 45+ 68,4 KB), təxmindir; real ölçü yazıdan sonra. CSV-nin “Lazım olan yeni səs” sütunundakı 2 Bölmə 5 sətri (`girl: Under the chair!`, `girl: Where's my umbrella?`) artıq `unit5`-də var (CSV köhnədir). Bölmə 5 səsi **yüklənəndir**: bu sətirlər tətbiqin ölçüsünü dəyişmir.
+Heç nə yazılmır. 215 fərqli (səs, mətn) var (94 tapşırıq, review, 32 pool); 11-i səs deyil (R1/L1 sıra rəqəmləri 1–4, 👍, 👋) → **204** real sətir (3.5-dən sonra 200). **114** sətir CSV-nin yazdığı səsdə yüklənən fayllarda **var** (0 KB). **86** yoxdur (aşağıdakı üç qrup, **70 tapşırıq/pool** buna bağlıdır). KB: Faza 5-dəki uzunluq cədvəli (0–4 simvol 9,8 · 5–11 13,2 · 12–19 17,3 · 20–29 27,3 · 30–44 35,9 · 45+ 68,4 KB), təxmindir; real ölçü yazıdan sonra. CSV-nin “Lazım olan yeni səs” sütunundakı 2 Bölmə 5 sətri (`girl: Under the chair!`, `girl: Where's my umbrella?`) artıq `unit5`-də var (CSV köhnədir). Bölmə 5 səsi **yüklənəndir**: bu sətirlər tətbiqin ölçüsünü dəyişmir.
 
-**Qayda:** adlı danışanın (İlora = `girl`, Lamir = `boy`, Tessa = `friend`) sətri onun öz səsində olmalıdır; adsız danışanda səs şəkildəki üzünkü olmalıdır (qadın `strangerF`, kafe işçisi `strangerM`, Ali `strangerM2`); `narrator` danışan deyil (AGENTS 22). CSV “[fayl var]” yazanda hər hansı səsdə faylı sayır: bu fərq Faza 5/6-dakı ilə eynidir.
+**Qayda:** adlı danışanın (İlora = `girl`, Lamir = `boy`, Tessa = `friend`) sətri onun öz səsində olmalıdır; adsız danışanda səs şəkildəki üzünkü olmalıdır (qadın `strangerF`, kafe işçisi `strangerM` yalnız kafedə); Ali (`strangerM2`) adsız deyil, yalnız adı və üzü ilə; `narrator` danışan deyil (AGENTS 22). CSV “[fayl var]” yazanda hər hansı səsdə faylı sayır: bu fərq Faza 5/6-dakı ilə eynidir.
 
-### 3.1 Tamamilə yeni sətirlər (mətn heç bir səsdə yoxdur): 12 sətir, ≈ 224.8 KB
+### 3.1 Tamamilə yeni sətirlər (mətn heç bir səsdə yoxdur): 10 sətir, ≈ 187.7 KB
 
 | # | Səs | Mətn | KB | Tap. | Tapşırıq |
 |---|---|---|---|---|---|
 | 1 | strangerF | “Hi!” | 9.8 | 2 | `d3_c10`, `d4_c08` |
-| 2 | strangerM | “Hi!” | 9.8 | 2 | `d8_c08`, `d8_c08@r` |
-| 3 | strangerF | “Thank you!” | 13.2 | 2 | `d1_c09`, `d3_c09` |
-| 4 | strangerF | “Hi! I have your umbrella. It's red!” | 35.9 | 1 | `d8_c03` |
-| 5 | strangerF | “Hi! What's your name?” | 27.3 | 1 | `d1_c03@r` |
-| 6 | strangerM | “Hi! What's your name?” | 27.3 | 1 | `d1_c03` |
-| 7 | boy | “It's Ilora's wallet.” | 27.3 | 1 | `b5_d2_p3@r` |
-| 8 | strangerF | “OK, thanks!” | 13.2 | 1 | `b5_d5_p1@r` |
-| 9 | boy | “Thank you!” | 13.2 | 1 | `d3_c24@r` |
-| 10 | girl | “Thank you!” | 13.2 | 1 | `d3_c09` |
-| 11 | girl | “Thank you! Bye!” | 17.3 | 1 | `d3_c28` |
-| 12 | strangerF | “Thank you! Bye!” | 17.3 | 1 | `d3_c28` |
+| 2 | strangerF | “Thank you!” | 13.2 | 2 | `d1_c09`, `d3_c09` |
+| 3 | strangerF | “Hi! I have your umbrella. It's red!” | 35.9 | 1 | `d8_c03` |
+| 4 | strangerF | “Hi! What's your name?” | 27.3 | 1 | `d1_c03@r` |
+| 5 | boy | “It's Ilora's wallet.” | 27.3 | 1 | `b5_d2_p3@r` |
+| 6 | strangerF | “OK, thanks!” | 13.2 | 1 | `b5_d5_p1@r` |
+| 7 | boy | “Thank you!” | 13.2 | 1 | `d3_c24@r` |
+| 8 | girl | “Thank you!” | 13.2 | 1 | `d3_c09` |
+| 9 | girl | “Thank you! Bye!” | 17.3 | 1 | `d3_c28` |
+| 10 | strangerF | “Thank you! Bye!” | 17.3 | 1 | `d3_c28` |
 
-Qeyd: `@r` = review. `strangerM` “Hi!” və “Hi! What's your name?” = kafe işçisi (kafe) və ya Ali (kafe xaricində): seçim tapşırığın yerinə görə kod mərhələsində; KB eynidir.
+Qeyd: `@r` = review. `strangerM` yalnız kafe işçisidir (§1.2, §3.5); kafedən kənar adsız kişi sətirləri bu cədvəldən çıxarılıb (2 sətir, −37,1 KB).
 
 ### 3.2 Adlı danışan, öz səsində yoxdur (mətn başqa səsdə var): 8 sətir, ≈ 136.5 KB
 
@@ -247,9 +245,9 @@ Danışan hekayə ilə sabitdir (İlora/Lamir/Tessa), başqasına keçirmək hek
 | 7 | girl | “Oh, nice!” | 13.2 | 2 | `d5_c05`, `d5_c21` | narrator |
 | 8 | girl | “It's a book!” | 17.3 | 1 | `d2_c04` | friend |
 
-### 3.3 Adsız danışan (`strangerF`/`strangerM`), mətn yalnız başqa səslərdə var: 70 sətir, ≈ 1452.5 KB
+### 3.3 Adsız danışan (`strangerF`/`strangerM`), mətn yalnız başqa səslərdə var: 68 sətir, ≈ 1422.0 KB
 
-CSV danışanı adsız yazır (qonşu, ofisiant, müəllim, satıcı), amma `strangerF` səsində Bölmə 5-də cəmi 32 sətir var. Mətn 69 sətirdə İlora/Lamir/Tessa-da var; 1-i yalnız `narrator`-da (`Oh, nice!`). İki yol: **(a)** adsız səsdə yeni yazı (KB aşağıda), **(b)** hekayə imkan verdikdə danışan İlora/Lamir/Tessa olur (0 KB, situasiya mətni dəyişir). 4 sətir `strangerM`-dir (adsız kişi üzü yoxdur: kafe işçisi/Ali, §1.2).
+CSV danışanı adsız yazır (qonşu, ofisiant, müəllim, satıcı), amma `strangerF` səsində Bölmə 5-də cəmi 32 sətir var. Mətn 67 sətirdə İlora/Lamir/Tessa-da var; 1-i yalnız `narrator`-da (`Oh, nice!`). İki yol: **(a)** adsız səsdə yeni yazı (KB aşağıda), **(b)** hekayə imkan verdikdə danışan İlora/Lamir/Tessa olur (0 KB, situasiya mətni dəyişir). 2 sətir `strangerM`-dir (kafe işçisi: `Sure. Here you go.`, `Who's this?`); kafedən kənar 2 `strangerM` sətri çıxarılıb (§3.5).
 
 | # | Səs | Mətn | KB | Tap. | Tapşırıq | Mətn bu səslərdə var |
 |---|---|---|---|---|---|---|
@@ -257,17 +255,17 @@ CSV danışanı adsız yazır (qonşu, ofisiant, müəllim, satıcı), amma `str
 | 2 | strangerF | “On the table!” | 17.3 | 5 | `d4_c04`, `d4_c04@r`, `d4_c06@r`, `d4_c08` (+1) | boy,friend |
 | 3 | strangerF | “Under the chair!” | 17.3 | 5 | `d4_c04`, `d4_c04@r`, `d4_c06`, `d4_c10` (+1) | friend,girl |
 | 4 | strangerF | “Oh, thanks!” | 13.2 | 4 | `d5_c08`, `d5_c08@r`, `d7_c09`, `d7_c09@r` | boy,friend,girl |
-| 5 | strangerM | “Sure. Here you go.” | 17.3 | 4 | `d6_c09@r`, `d8_c08`, `d8_c08@r`, `d8_c09` | boy,friend,girl,narrator |
-| 6 | strangerF | “It's under the chair.” | 27.3 | 3 | `d3_c08`, `d3_c11@r`, `d8_c11@r` | boy,friend,narrator |
-| 7 | strangerF | “Who's this?” | 13.2 | 3 | `d1_c03`, `d1_c10`, `d2_c11` | girl |
-| 8 | strangerF | “Is it black?” | 17.3 | 2 | `d5_c28`, `d5_c28@r` | boy,girl |
-| 9 | strangerF | “It's a book!” | 17.3 | 2 | `d2_c03@r`, `d2_c04` | friend |
-| 10 | strangerF | “It's a pen.” | 13.2 | 2 | `d1_c21`, `d2_c04@r` | boy,girl,narrator |
-| 11 | strangerF | “It's on the table.” | 17.3 | 2 | `d3_c08@r`, `d3_c11@r` | friend,girl,narrator |
-| 12 | strangerF | “It's under the chair!” | 27.3 | 2 | `d3_c11`, `d3_c23@r` | girl |
-| 13 | strangerF | “My bag is white.” | 17.3 | 2 | `d5_c06`, `d5_c08@r` | friend,narrator |
-| 14 | strangerF | “OK! Thanks!” | 13.2 | 2 | `d5_c10`, `d5_c26` | boy,friend |
-| 15 | strangerF | “Sure. Here you go.” | 17.3 | 2 | `d6_c09`, `d8_c09@r` | boy,friend,girl,narrator |
+| 5 | strangerF | “It's under the chair.” | 27.3 | 3 | `d3_c08`, `d3_c11@r`, `d8_c11@r` | boy,friend,narrator |
+| 6 | strangerF | “Who's this?” | 13.2 | 3 | `d1_c03`, `d1_c10`, `d2_c11` | girl |
+| 7 | strangerF | “Is it black?” | 17.3 | 2 | `d5_c28`, `d5_c28@r` | boy,girl |
+| 8 | strangerF | “It's a book!” | 17.3 | 2 | `d2_c03@r`, `d2_c04` | friend |
+| 9 | strangerF | “It's a pen.” | 13.2 | 2 | `d1_c21`, `d2_c04@r` | boy,girl,narrator |
+| 10 | strangerF | “It's on the table.” | 17.3 | 2 | `d3_c08@r`, `d3_c11@r` | friend,girl,narrator |
+| 11 | strangerF | “It's under the chair!” | 27.3 | 2 | `d3_c11`, `d3_c23@r` | girl |
+| 12 | strangerF | “My bag is white.” | 17.3 | 2 | `d5_c06`, `d5_c08@r` | friend,narrator |
+| 13 | strangerF | “OK! Thanks!” | 13.2 | 2 | `d5_c10`, `d5_c26` | boy,friend |
+| 14 | strangerF | “Sure. Here you go.” | 17.3 | 2 | `d6_c09`, `d8_c09@r` | boy,friend,girl,narrator |
+| 15 | strangerM | “Sure. Here you go.” | 17.3 | 2 | `d6_c09@r`, `d8_c09` | boy,friend,girl,narrator |
 | 16 | strangerF | “Thanks!” | 13.2 | 2 | `d1_c28`, `d6_c10` | friend |
 | 17 | strangerF | “What color is it?” | 17.3 | 2 | `d5_c09`, `d5_c24` | boy,friend,girl,narrator |
 | 18 | strangerF | “What's that?” | 17.3 | 2 | `d2_c03`, `d2_c05` | friend,girl,narrator |
@@ -313,30 +311,39 @@ CSV danışanı adsız yazır (qonşu, ofisiant, müəllim, satıcı), amma `str
 | 58 | strangerF | “Oh, OK. Thanks!” | 17.3 | 1 | `d2_c09` | friend |
 | 59 | strangerF | “Oh, nice!” | 13.2 | 1 | `d5_c21` | narrator |
 | 60 | strangerF | “Oh, yes! Thanks! Bye!” | 27.3 | 1 | `d4_c29` | girl |
-| 61 | strangerM | “Thanks!” | 13.2 | 1 | `d3_c21` | friend |
-| 62 | strangerF | “What color is your phone?” | 27.3 | 1 | `b5_d5_p1@r` | boy,girl,narrator |
-| 63 | strangerF | “Where are my glasses?” | 27.3 | 1 | `d4_c26` | friend,girl,narrator |
-| 64 | strangerF | “Where are my shoes?” | 17.3 | 1 | `d4_c06` | boy,friend,girl,narrator |
-| 65 | strangerF | “Where is your keys?” | 17.3 | 1 | `d4_c09` | boy |
-| 66 | strangerF | “Where's my jacket?” | 17.3 | 1 | `d4_c23` | girl,narrator |
-| 67 | strangerM | “Where's my pen?” | 17.3 | 1 | `d3_c21` | girl |
-| 68 | strangerF | “Where's my wallet?” | 17.3 | 1 | `d3_c28@r` | boy |
-| 69 | strangerM | “Who's this?” | 13.2 | 1 | `d1_c03@r` | girl |
-| 70 | strangerF | “Yes, it is! Thank you!” | 27.3 | 1 | `d2_c12` | boy |
+| 61 | strangerF | “What color is your phone?” | 27.3 | 1 | `b5_d5_p1@r` | boy,girl,narrator |
+| 62 | strangerF | “Where are my glasses?” | 27.3 | 1 | `d4_c26` | friend,girl,narrator |
+| 63 | strangerF | “Where are my shoes?” | 17.3 | 1 | `d4_c06` | boy,friend,girl,narrator |
+| 64 | strangerF | “Where is your keys?” | 17.3 | 1 | `d4_c09` | boy |
+| 65 | strangerF | “Where's my jacket?” | 17.3 | 1 | `d4_c23` | girl,narrator |
+| 66 | strangerF | “Where's my wallet?” | 17.3 | 1 | `d3_c28@r` | boy |
+| 67 | strangerM | “Who's this?” | 13.2 | 1 | `d1_c03@r` | girl |
+| 68 | strangerF | “Yes, it is! Thank you!” | 27.3 | 1 | `d2_c12` | boy |
 
 ### 3.4 Cəmi və variantlar
 
 | Variant | Sətir | KB | Bölmə 5 yükləməsi |
 |---|---|---|---|
-| **A — tam** (3.1 + 3.2 + 3.3 adsız səsdə) | **90** | **≈ 1,81 MB** (1813.8 KB) | 17,26 → ≈ 19,1 MB |
-| **B — kiçildilmiş** (3.1 + 3.2 + 3.3-ün `Oh, nice!`; 3.3-ün 69 sətri hekayə imkan verdikdə adlı danışana keçir) | **21** | **≈ 0,37 MB** (374.5 KB) | 17,26 → ≈ 17,6 MB |
+| **A — tam** (3.1 + 3.2 + 3.3 adsız səsdə) | **86** | **≈ 1,75 MB** (1746.2 KB) | 17,26 → ≈ 19,0 MB |
+| **B — kiçildilmiş** (3.1 + 3.2 + 3.3-ün `Oh, nice!`; 3.3-ün 67 sətri hekayə imkan verdikdə adlı danışana keçir) | **19** | **≈ 0,34 MB** (337.4 KB) | 17,26 → ≈ 17,6 MB |
 
 Faza 5 və 6-da sahib tam variantı (A) seçib və “təkrar tapşırıqlarda dialoqlar müxtəlif qalsın” deyib; A bu qaydaya uyğundur. Yazıdan sonra: `build-audio-manifest.cjs` “kim nə deyir” siyahısını agent yoxlayır (Sonnet), `process-audio.py` ⚠ göstərməməli, `check-voice-identity` yaşıl olmalı, `fix` siyahısı böyüməməlidir; yeni fayllar `audio-remote/en/unit5/`-ə düşür və `REMOTE_AUDIO_BASE` commit-i yenilənir (`check-remote-audio`). Hər yazı üçün sahib razılığı (AGENTS 16): bu sənəd siyahı təqdim edir, yazı əmri deyil.
+
+### 3.5 Kafedən kənar adsız kişi sətirləri (4 sətir; qayda §1.2)
+
+| Sətir | Tapşırıq | (a) Ali (`strangerM2`, yeni yazı) | (b) mövcud heyət | (c) narrator/mətn |
+|---|---|---|---|---|
+| “Hi! What's your name?” | `d1_c03` (ev, qonaq) | 27,3 KB | Nora/eynəkli qadın `strangerF`: **0 KB** (mətn §3.1 #5-də sayılıb) | mətn |
+| “Hi!” | `d8_c08` + review (sinif) | 9,8 KB | `strangerF` “Hi!”: **0 KB** (§3.1 #1) | mətn |
+| “Sure. Here you go.” | `d8_c08` + review | 17,3 KB | `strangerF` (§3.3-də sayılıb): **0 KB** | mətn |
+| “Where's my pen?” / “Thanks!” | `d3_c21` | 17,3 + 13,2 KB | İlora (`girl` “Where's my pen?”), Tessa (`friend` “Thanks!”): **0 KB** | mətn |
+
+Kafe işçisi qalır (öz səsində yeni yazı, §3.3): `Sure. Here you go.` (`d6_c09@r`, `d8_c09`), `Who's this?` (`d1_c03@r`). **Hesab (bu sənəddə qəbul olunan: b):** 4 sətir çıxarılıb → A **86 sətir ≈ 1,75 MB**, B **19 sətir ≈ 0,34 MB**. (a) seçilərsə `strangerM2`-də əlavə: `d1_c03` 27,3 KB, `d8_c08` 27,1 KB (+ `d3_c21` hekayəyə Ali daxil olarsa 30,5 KB); Ali-nin hekayə rolu və adı tapşırıqda görünməlidir.
 
 ## 4. Sahib qərarı tələb edənlər
 
 1. **Q1 — Tətbiqdə qalan şəkillər (≈ 0,74–0,98 MB).** Sahibin qaydası (toxunma/cavab şəkilləri tətbiqdə) 5 fon + 30 əşya kəsiyini tətbiqə salır; fincan/çanta/çətir/telefon rəf və otaq hədəfidir, yüklənsə internetsiz **işləməz**. Tövsiyə: bu həcmi təsdiqləmək və əşyaları 256 px-də saxlamaq (≈ 0,65–0,89 MB). Alternativ: H05 xəritəsini (2 tapşırıq) və H02 yataq otağını (1 tapşırıq) yükləməyə keçirmək (≈ −0,10–0,15 MB), bu tapşırıqlar internetsiz köhnə ekranda qalar. Təsdiq olmadan H01–H11 sorğusu verilmir. Qeyd: Faza 4–7 yekun artımı (Faza 6 təsdiqi ilə) təxminən 2,7–3,6 MB olacaq.
-2. **Q2 — Səs variantı.** A ≈ 1,81 MB (90 sətir) və ya B ≈ 0,37 MB (21 sətir); tətbiq ölçüsü eynidir (yüklənən). Tövsiyə: A (Faza 5–6 seçiminə uyğun). B-də 69 adsız sətir İlora/Lamir/Tessa-ya keçir və bəzi situasiyalar dəyişir.
-3. **Q3 — Yüklənən şəkil limiti.** Global 300 KB limitində 259 KB elan olunub; Bölmə 5-in 2 fotosu (50–80 KB) onu keçir. Bölmə-bölmə limitlər başqa işdə qurulur; təsdiq: Bölmə 5 üçün ≈ 100 KB yüklənən büdcə. Yoxsa fotolar tətbiqə düşür (+0,05–0,08 MB).
+2. **Q2 — Səs variantı.** A ≈ 1,75 MB (86 sətir) və ya B ≈ 0,34 MB (19 sətir); tətbiq ölçüsü eynidir (yüklənən). Tövsiyə: A (Faza 5–6 seçiminə uyğun). B-də 67 adsız sətir İlora/Lamir/Tessa-ya keçir və bəzi situasiyalar dəyişir.
+3. **Q3 — Yüklənən şəkil limiti (sahib sualı deyil).** Yüklənən şəkil büdcəsi bölmə-bölmə (Bölmə 3–6) dəyişdirilir; Bölmə 5 üçün plan ≈ 100 KB (2 foto 50–80 KB sığır). Köhnə global 300 KB limiti (259 KB elan olunub) artıq bu sənədin işi deyil.
 
 Qalanı (CSV “kodla” → şəkil, öyrənənin əli yox, sahiblik nişanı UI, adsız personajlar mövcud üzlərlə, Tessa pozasının `units`-i, bayraq yoxdur) §1.2 qaydaları ilə həll olunur, sual tələb etmir.
