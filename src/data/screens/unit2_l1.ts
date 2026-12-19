@@ -163,7 +163,7 @@ export const unit2L1Screens: Record<string, ScreenOverride> = {
     video: VIDEO.nora('course', 'Noranın videosu'),
   }, {
     title: 'Altyazı yaz', hint: 'Hər hərfi eşidən kimi yaz; qoşa hərfə diqqət et.', placeholder: 'Altyazını yaz', rule: letters('POOL'),
-    prompt: 'Kursun qeydiyyatçısı video göndərib, kursun hovuzunun Wi-Fi adını hərf-hərf deyir.\nVideoya altyazı yaz: hərfləri bitişik.',
+    prompt: 'Kursun qeydiyyatçısı video göndərib, idman zalının hovuzunun Wi-Fi adını hərf-hərf deyir.\nVideoya altyazı yaz: hərfləri bitişik.',
     video: VIDEO.registrar(),
   }),
   u2d8_c04: caption('u2d8_c04', {
@@ -351,29 +351,29 @@ export const unit2L1Screens: Record<string, ScreenOverride> = {
       pick('{B}', '{B} halını soruşur. E-poçtu soruşan başqasıdır.', ex("Nora — Hi! What's your email?", '{B} “How are you?” dedi: halını soruşur. Nora isə “email” deyir.', "How are you? — hal; What's your email? — e-poçt.", "Hi! What's your email?"), 'hearing'),
     ],
   }),
-  // u2d5_c15 (coordinator, 19 Dec 2026: L1.tap table instead of L1.kime — the one greeted is not on the board): two new
-  // teachers come in; the learner taps who greets the man (Mr.) / the woman (Ms.). The same skill as the old card.
+  // u2d5_c15 (coordinator, 19 Dec 2026: L1.tap table instead of L1.kime — the one greeted is not on the board): the new
+  // manager and the new teacher come in; the learner taps who greets the man (Mr.) / the woman (Ms.). The same skill as the old card.
   u2d5_c15: tapOver('u2d5_c15', {
     title: 'Kimə salam verir?', why: 'Mr. — kişiyə, Ms. — qadına müraciətdir.', hint: 'Hər birini dinlə: soyaddan əvvəlki sözə qulaq as.',
-    prompt: 'Kafeyə kursun iki yeni müəllimi girir: bir kişi və bir qadın.\nMasadakılardan kim kişi müəllimə salam verir? Dinlə və ona toxun.',
+    prompt: 'Kafeyə ofisin yeni müdiri (kişi) və kursun yeni müəllimi (qadın) girir.\nMasadakılardan kim müdirə salam verir? Dinlə və ona toxun.',
     tap: { stage: 'table', place: 'cafe', react: '', narrowNote: 'Soyaddan əvvəl nə deyilir? Diqqətlə dinlə.', targets: [
       T('Kafe işçisi', 'cafeman', 'Hello, Ms. Hasanova!'), T('{G}', 'ilora', 'Hi!'), T('Nora', 'bun', 'Hello, Mr. Guliyev!'),
     ] },
     options: ['Kafe işçisi', '{G}', 'Nora'], answer: 'Nora', fewerDrop: ['{G}'],
     variants: [
-      pick('Kafe işçisi', 'Kafe işçisi “Ms.” deyir: qadın müəllimə müraciət edir.', ex('Nora — Hello, Mr. Guliyev!', '“Ms.” qadına deyilir. Nora isə “Mr.” deyir — kişi müəllimə salam verir.', 'Mr. Guliyev — kişi; Ms. Hasanova — qadın.', 'Hello, Mr. Guliyev!'), 'hearing'),
-      pick('{G}', '{G} yalnız “Hi!” deyir: müəllimə yox, dosta salamdır.', ex('Nora — Hello, Mr. Guliyev!', 'Mr. və soyad rəsmi müraciətdir. Nora “Mr.” deyir — kişi müəllimə salam verir.', 'Hello, Mr. Guliyev! — rəsmi; Hi! — dosta.', 'Hello, Mr. Guliyev!'), 'hearing'),
+      pick('Kafe işçisi', 'Kafe işçisi “Ms.” deyir: qadın müəllimə müraciət edir.', ex('Nora — Hello, Mr. Guliyev!', '“Ms.” qadına deyilir. Nora isə “Mr.” deyir — kişi müdirə salam verir.', 'Mr. Guliyev — kişi; Ms. Hasanova — qadın.', 'Hello, Mr. Guliyev!'), 'hearing'),
+      pick('{G}', '{G} yalnız “Hi!” deyir: müdirə yox, dosta salamdır.', ex('Nora — Hello, Mr. Guliyev!', 'Mr. və soyad rəsmi müraciətdir. Nora “Mr.” deyir — kişi müdirə salam verir.', 'Hello, Mr. Guliyev! — rəsmi; Hi! — dosta.', 'Hello, Mr. Guliyev!'), 'hearing'),
     ],
   }, {
     why: 'Ms. — qadına, Mr. — kişiyə müraciətdir.', hint: 'Hər birini dinlə: soyaddan əvvəlki sözə qulaq as.',
-    prompt: 'Kursa iki yeni müəllim gəlib: bir kişi və bir qadın.\nMasadakılardan kim qadın müəllimə salam verir? Dinlə və ona toxun.',
+    prompt: 'Kursun qapısında ofisin yeni müdiri (kişi) və kursun yeni müəllimi (qadın) var.\nMasadakılardan kim qadın müəllimə salam verir? Dinlə və ona toxun.',
     tap: { stage: 'table', place: 'course', react: '', narrowNote: 'Soyaddan əvvəl nə deyilir? Diqqətlə dinlə.', targets: [
       T('{B}', 'lamir', 'Hello!'), T('Nora', 'bun', 'Hello, Ms. Hasanova!'), T('Qeydiyyatçı', 'glasses', 'Hello, Mr. Guliyev!'),
     ] },
     options: ['{B}', 'Nora', 'Qeydiyyatçı'], answer: 'Nora', fewerDrop: ['{B}'],
     variants: [
       pick('{B}', '{B} yalnız “Hello!” deyir: soyad və müraciət yoxdur.', ex('Nora — Hello, Ms. Hasanova!', 'Nora “Ms.” deyir — qadın müəllimə salam verir.', 'Ms. Hasanova — qadın; Mr. Guliyev — kişi.', 'Hello, Ms. Hasanova!'), 'hearing'),
-      pick('Qeydiyyatçı', 'Qeydiyyatçı “Mr.” deyir: kişi müəllimə müraciət edir.', ex('Nora — Hello, Ms. Hasanova!', '“Mr.” kişiyə deyilir. Nora isə “Ms.” deyir — qadın müəllimə salam verir.', 'Ms. Hasanova — qadın; Mr. Guliyev — kişi.', 'Hello, Ms. Hasanova!'), 'hearing'),
+      pick('Qeydiyyatçı', 'Qeydiyyatçı “Mr.” deyir: kişi müdirə müraciət edir.', ex('Nora — Hello, Ms. Hasanova!', '“Mr.” kişiyə deyilir. Nora isə “Ms.” deyir — qadın müəllimə salam verir.', 'Ms. Hasanova — qadın; Mr. Guliyev — kişi.', 'Hello, Ms. Hasanova!'), 'hearing'),
     ],
   }),
   u2d8_c03: tapOver('u2d8_c03', {
