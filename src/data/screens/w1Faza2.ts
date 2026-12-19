@@ -20,8 +20,9 @@ type Old<T> = T & { review: Omit<T, 'id' | 'number' | 'type'> };
 // Review (CSV): the course's new group chat — the explanations say “qrup” there instead of “tanış”.
 // Faces (owner via Codex, 19 Dec 2026: no grey silhouettes; existing cast only, AGENTS 26): the course group is drawn as the
 // approved R1 group chat (“Kurs · 3 nəfər”, no group picture); its 👋 comes from İlora, the learner's course friend from
-// Bölmə 1 (BIRTALK §2 item 15). The new acquaintance keeps the neutral circle until the owner decides (no face fits in
-// Bölmə 1: Nora is met only in Dərs 3; the woman with glasses is d4_c02's “Ad kartı boş olan qonaq” — one face, one person).
+// Bölmə 1 (BIRTALK §2 item 15). The new acquaintance (owner, 19 Dec 2026) is the unnamed woman with glasses (strangerF) —
+// the same person as R1's guest with the empty name card (d4_c02, d5_c06, d6_c06, d8_c06), one label “Yeni tanış”
+// everywhere in Bölmə 1 (check-screens: one face, one label).
 const d1c04 = card<Old<WriteTask>>(lesson1Design.cards, 'd1_c04');
 const groupVariants: WriteTask['variants'] = [
   { match: { goal: 'farewell' }, short: 'Bu ifadə sağollaşmaq üçündür. Burada salam vermək lazımdır.', explain: {
@@ -34,7 +35,7 @@ const groupVariants: WriteTask['variants'] = [
 const firstMessage: ScreenOverride = {
   type: 'write', screen: 'W1.ilk', title: d1c04.title, why: d1c04.why, hint: d1c04.hint, placeholder: d1c04.placeholder, rule: d1c04.rule,
   prompt: 'Yeni tanışının nömrəsini aldın.\nİlk mesajı sən yaz: salam ver.',
-  chat: { partner: 'Yeni tanış', from: 'other', voice: 'strangerF', lines: [], reply: '😊 👋' },
+  chat: { partner: 'Yeni tanış', from: 'other', voice: 'strangerF', lines: [], reply: '😊 👋', face: 'glasses' },
   variants: d1c04.variants,
   review: {
     screen: 'W1.ilk', title: d1c04.review.title, why: d1c04.why, hint: d1c04.review.hint, placeholder: d1c04.review.placeholder, rule: d1c04.review.rule,
@@ -49,13 +50,13 @@ const firstMessage: ScreenOverride = {
 // order mistake (a farewell first, a greeting last) now carries its kind (order). The unnamed acquaintance is no longer
 // drawn with Lamir's portrait (one face, one person — owner, 18 Dec 2026): the neutral contact picture. Review (CSV):
 // a video call with Lamir — his name may be written with the greeting (“Hi, Lamir!”).
-// The acquaintance keeps the neutral circle for now (see W1.ilk: no face of the cast fits an unnamed Dərs 1 acquaintance).
+// The acquaintance is the woman with glasses (owner, 19 Dec 2026; see W1.ilk), under the same label “Yeni tanış”.
 const d1c10 = card<Old<TwoTask>>(lesson1Design.cards, 'd1_c10');
 const withOrderKind = (vs: TwoTask['variants']): TwoTask['variants'] => vs.map(v => ('swapped' in v.match ? { ...v, kind: 'order' as const } : v));
 const twoMessages: ScreenOverride = {
   type: 'two', screen: 'W1.iki', title: d1c10.title, why: d1c10.why, hint: d1c10.hint, fields: d1c10.fields,
   prompt: 'Bu gün tanışınla görüşəcəksən.\nGörüşdən əvvəl və sonra ona bir mesaj yaz.',
-  thread: { partner: 'Tanışın', from: 'other', lines: [{ from: 'other', text: '👋' }], pills: ['14:00 · Görüşdən əvvəl', '☕ Görüş bitdi · 16:30'], replies: ['😊', '👋'] },
+  thread: { partner: 'Yeni tanış', from: 'other', face: 'glasses', lines: [{ from: 'other', text: '👋' }], pills: ['14:00 · Görüşdən əvvəl', '☕ Görüş bitdi · 16:30'], replies: ['😊', '👋'] },
   variants: withOrderKind(d1c10.variants),
   review: {
     screen: 'W1.iki', title: d1c10.review.title, why: d1c10.why, hint: d1c10.review.hint, fields: d1c10.review.fields,
