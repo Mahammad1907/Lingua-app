@@ -186,3 +186,80 @@ Background scene: <MƏZMUN>, no people, soft depth, warm light, lower-middle cal
 **Həcm və növbə:** P1+P2 (11 fayl, #1–11) əvvəlcə göndərilir ki, A–E paketləri pilot tapşırıqlarda gözləməsin. P3-dən sonra bölmə sırası ilə.
 
 **Vaxt:** ölçülüb, aşağıda hesabatda.
+
+---
+
+# Faza 3 — Bölmə 1 (mövcud rejimlər)
+
+**Əhatə (CSV-dən skriptlə):** Bölmə=1, imtahan deyil, “Yeni rejim” ∈ {S1.cavab, R1.kime, W1.cavab, L1.kime, W1.sesli, S1.novbe, S1.basla, R1.cavabsiz, S3.budaq, L1.hazirla}, hazır olan `d4_c02, d4_c05–c12` çıxarılıb: **45 dərs tapşırığı**. Pool (`POOL_VE_REVIEW_XERITESI.csv`, Növ=pool, Bölmə 1, eyni rejimlər, `d4_*` yox): **11 pool tapşırığı**. Cəmi 56 (sahibin “62” sayı bu skriptlə 56 çıxır; fərq `d4_*`/imtahan/`yazılı əkiz` sətirlərindən ola bilər, ayrıca yoxlanmalıdır).
+
+**Nəticə:** 45 tapşırığın **28-i** yalnız UI/çatdır (`yoxdur`, “Özünü dinlə”, give lövhəsi, çat, səsli mesaj). Qalan 17-nin 10-u mövcud kitabxana ilə örtülür. **7 yeni fayl** (6 prompt) lazımdır. Pool tapşırıqlarının hamısı eyni tapşırıqların vizuallarını işlədir: **yeni fayl yoxdur**.
+
+**Vacib:** CSV-nin “mövcud” göstərdiyi `d1/cafe-door-scene`, `d8/party-door`, `d6/cafe-spill`, `d5/word-*` kimi səhnələr şəkil kimi **yoxdur** (`SCENE_IMAGES` boşdur). Aşağıdakı xəritə onları mövcud HD fonlarla/pozalarla əvəzləyir. `bg_party_room` (R1 fonu), `bg_course_lounge`, `bg_cafe_counter`, `doorway_night`, `cut/*_{bye,thanks,puzzled,think,smile,talk}` mövcuddur.
+
+## Mövcud kitabxanadan / Faza 2 şəkilləri ilə
+
+| Qrup | Tapşırıq | Vizual |
+|---|---|---|
+| d1–d3 | `d1_c03, d1_c05, d1_c08, d1_c11a, d2_c04, d2_c10, d3_c02, d3_c04, d3_c09, d3_c12, d3_c13` | UI (çat, səsli mesaj, “Özünü dinlə”, rəngli dairə avatar); şəkil yoxdur |
+| d1–d3 | `d1_c07a` S1.basla | `bg_cafe_door` (Faza 2 #1) + `ilora_bye`, `tessa_bye`, `lamir_bye` pozaları (cut/); qapıdan çıxan Lamir, masada əl yelləyən İlora və Tessa |
+| d1–d3 | `d2_c06, d3_c07, d3_c11` | `bg_course_lounge` / `bg_party_room` + `lamir_*`, `ilora_*` pozaları |
+| d1–d3 | `d2_c09` (+ pool `d2_p2`) | `bg_course_lounge` (qeydiyyat üçün sonradan Faza 2 #12 `bg_registration_desk`); ad kartı `name_tag_blank` |
+| d1–d3 | `d2_c05` L1.kime | `doorway_night` + `bg_party_room`, ad kartı `name_tag_blank`; palto → **G7** |
+| d5–d6 | `d5_c04, d5_c11` | `hd2/15-Apartment.png` qapı mənbəyi + `ilora_thanks`, `lamir_thanks` pozaları (qapı fon kimi kəsilməlidir) |
+| d5–d6 | `d5_c10, d5_c13, d5_c07 (⭐ kart = UI ikon), d6_c02 (`bg_course_lounge`), d6_c08, d6_c10, d6_c11` | UI / mövcud fon |
+| d5–d6 | `d5_c12` S3.budaq | qapı: `hd2/15-Apartment.png`, çətir: `cut/umbrella.webp`, yağış və uzatma = kod animasiyası |
+| d5–d6 | `d6_c07` S1.novbe | `bg_cafe_counter` + `ilora_*` |
+| d5–d6 | `d6_c12` S1.basla | Faza 2 #26 `bg_bus_interior` + `ilora_puzzled` (ayağa basma ayrıca yeni şəkil deyil) |
+| d7–d8 | `d7_c08, d7_c10, d8_c04, d8_c08, d8_c09` | UI (çat, səsli mesaj, tezləşmə) |
+| d7–d8 | `d7_c05, d8_c05` L1.kime | `bg_party_room` + `table_*`/pozalar, çay → `tea_cup` |
+| d7–d8 | `d7_c11` | `bg_course_lounge` + `lamir_*`; səs-küy dalğası = kod effekti |
+| d7–d8 | `d8_c10, d8_c12` | `bg_party_room`, `doorway_night`, `ilora_*` |
+| **Pool** | `d1_p2, d2_p2, d3_p2, d3_p3, d5_p1, d5_p2, d6_p1, d6_p3, d7_p1, d7_p3, d8_p1` | əsas tapşırığın vizualı ilə eynidir; yeni fayl yoxdur |
+
+## Yeni şəkillər (Faza 3, prioritet: dərs sırası)
+
+| # | Fayl | Ölçü | Tapşırıq | Nə göstərir |
+|---|---|---|---|---|
+| G2 | `scene_party_door` | 1024×1536 fon | d8_c06 R1.kime (d2_c05, d8_c12 də) | ziyafətin qapısı: Lamir paltosunu geyinir, masada bir köməkçi oturub, Tessa yenicə içəri girir |
+| G3a | `scene_cafe_three_phone` | 1024×1536 fon | d5_c06 R1.kime | kafe masası: İlora, Lamir, Tessa; Lamir telefonu İloraya qaytarır, masada boş fincan |
+| G3b | `scene_cafe_spill` | 1024×1536 fon | d6_c06 R1.kime (d6_c07 mövcud fon) | kafe: Lamirin qaldırılmış əli, Tessanın fincanı, İlora yaxında |
+| G4 | `bg_cafe_4tables` | 1024×1536 fon | d5_c08 L1.hazirla | kafe yuxarıdan-önə, 4 ayrı boş masa, piştaxta tərəfdə (sini yeri) |
+| G5 | `tourist_card_foreign` | 768×768 şəffaf | d7_c07 S1.novbe | turist kartı və telefon ekranı; ingilis əlifbası olmayan uydurma naxış |
+| G6 | `comic_course_4` | 1536×1536 (4 kvadrat) | d7_c09 R1.kime | 4 kadr: Lamir sürətlə danışır, İlora çaşır, yavaş təkrar, anlayır (balonsuz) |
+| G7 | `coat_hanger_2` | 1024×512 şəffaf | d2_c05 L1.kime | iki palto (tünd göy və çəhrayı) asılqanda |
+
+Asılılıqlar: G-lərdən əvvəl Faza 2 P1–P2-dəki #1 `bg_cafe_door` və P3-dəki #12/#26 lazımdır. Bölmə 1-in hər hansı bir Faza 3 tapşırığı üçün yeni səs yoxdur (mövcud səs fayllarından istifadə).
+
+## Prompt (Faza 3)
+
+Ümumi başlanğıc və STYLE yuxarıdakı kimi.
+
+**G2 `scene_party_door`** (istinad `bg_party_room.webp`, `doorway_night.webp`, 3 kanon + `hd2/13-Helpers.png`)
+```
+Background scene with characters: the entrance area of a party room seen from inside, a coat rack and a door on the left. Lamir (canon) puts on his coat near the door, one helper man in a denim jacket sits at a small table in the middle, Tessa (canon) is just stepping in through the door. Three clearly separate people, natural anatomy, hands and feet fully drawn, no text. STYLE
+```
+**G3a `scene_cafe_three_phone`** (istinad `bg_cafe_counter.webp`, 3 kanon)
+```
+A cafe table seen at a slight 3/4 angle: Ilora, Lamir and Tessa (canon) sitting around it, Lamir hands a phone back to Ilora, an empty cup in front of Tessa. Natural seated anatomy, hands with five fingers, legs under the table consistent. No text. STYLE
+```
+**G3b `scene_cafe_spill`** (eyni istinadlar)
+```
+A cafe from a low side angle: Lamir with a raised hand in an apologetic gesture, Tessa holding a cup, Ilora a step away watching. A small coffee splash on the floor only, nobody soaked. No text. STYLE
+```
+**G4 `bg_cafe_4tables`** (istinad `bg_cafe_counter.webp`)
+```
+Background scene: a cafe interior viewed from above-front with 4 separate empty tables with chairs, a counter on the right edge, no people, nothing on the tables, no writing. STYLE
+```
+**G5 `tourist_card_foreign`**
+```
+A tourist information card and a phone screen side by side, both showing decorative abstract pseudo-script that is NOT any real alphabet (no Latin letters, no digits). Transparent background. STYLE
+```
+**G6 `comic_course_4`**
+```
+4 square comic panels, 2x2 with a thin white gutter, no speech bubbles: (1) Lamir talks very fast with big hand gestures, Ilora listens; (2) Ilora looks puzzled; (3) Lamir repeats slowly, calm face; (4) Ilora smiles, understood. Vary the camera angle (medium, close, over-the-shoulder, medium). Canon faces and clothes. STYLE
+```
+**G7 `coat_hanger_2`**
+```
+Two coats on a wooden hanger rack, side by side: a deep navy coat and a dusty pink coat. Transparent background. STYLE
+```
