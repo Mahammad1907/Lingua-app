@@ -3,8 +3,10 @@
 // recording the app already has, in its speaker's own voice (AGENTS 22) — no new audio; every face is one of the cast's
 // (AGENTS 26: Nora = the bun face, the unnamed woman = the glasses face; one face, one person).
 import { lesson1Design } from '../lesson1Design';
+import { lesson1a } from '../unit2/lesson1a';
+import { lesson3aPart2 } from '../unit2/lesson3a';
 import { ex, pick } from '../unit1/build';
-import type { WriteTask } from '../designLessonTypes';
+import type { ChoiceTask, DesignLesson, HotSpot, WriteTask } from '../designLessonTypes';
 import type { ScreenOverride } from './index';
 
 /** L1.qeyd over an old “Eşitdiyini yaz” card: its audio, rule, hint and explanations word for word; only the task line
@@ -117,5 +119,59 @@ export const l1Unit1Screens: Record<string, ScreenOverride> = {
     title: 'Altyazı yaz', prompt: 'Kafedə çəkilən videoya altyazı yazırsan.\nQadın nə deyir? Dinlə və olduğu kimi yaz.', placeholder: 'Altyazını yaz',
     heard: { who: 'other', sub: 'Videoda qadın', voice: 'strangerF' },
     caption: { place: 'cafe', art: 'glasses', voice: 'strangerF', title: 'Kafe videosu' },
+  }),
+};
+
+/** L1.ferq / L1.qerar over an old “Dinlə və seç” card: its audio, rule and explanations; the options become places on a
+ *  real picture (SpotBoard). `heard` names the speaker's own voice (AGENTS 22) — the recording the old card already had. */
+function spotOver(lesson: DesignLesson, id: string, main: Partial<ChoiceTask>, review: Partial<ChoiceTask>): ScreenOverride {
+  const old = lesson.cards.find(c => c.id === id) as ChoiceTask & { review: Omit<ChoiceTask, 'id' | 'number' | 'type'> };
+  const { id: _id, number: _n, review: oldReview, ...rest } = old;
+  return { ...rest, ...main, review: { ...oldReview, ...review } } as ScreenOverride;
+}
+
+/** train_3cars (1518×299): each car, and its blank door plate where the letter goes (measured on the file, 19 Dec 2026). */
+const CARS = [.165, .499, .833].map((x, i) => ({ x, y: .5, w: .32, h: .9, badge: [[.0702, .404, .738][i], .212] as [number, number] }));
+const cars = (letters: string[]): HotSpot[] => letters.map((option, i) => ({ option, ...CARS[i] }));
+/** lift_interior (1024×1536): the four round buttons, top to bottom (centre x .896, size .07 of the width). */
+const BUTTONS = [.297, .365, .432, .499].map(y => ({ x: .896, y, w: .07, h: .07 * 1024 / 1536 }));
+const lift = (numbers: string[]): HotSpot[] => numbers.map((option, i) => ({ option, ...BUTTONS[i] }));
+const ZERO = (right: string, word: string, line: string) =>
+  pick('0', '“zero” — sıfır, səsdə isə başqa rəqəm var.', ex(right, `Səsdə “${word}” deyilir, “zero” yox.`, `Zero — sıfır; ${word[0].toUpperCase() + word.slice(1)}, please. — ${word === 'three' ? 'üç' : 'iki'}.`, line));
+
+export const l1Unit2Screens: Record<string, ScreenOverride> = {
+  // L1.ferq “Fərqi eşit” (old “Cütü ayır: E yoxsa I?”, the same audio, rule and explanations): the announcement names your
+  // car; the learner taps that car of the train (its letter on the door plate). E / I is the pair; T the third. The review:
+  // another train, the cars in another order (E, D, I). The announcement is the station's woman voice (strangerF, the only
+  // recording of “E.” / “I.”), not pictured.
+  u2d3a_c12: spotOver(lesson3aPart2, 'u2d3a_c12', {
+    screen: 'L1.ferq', title: 'Vaqonu tap',
+    prompt: 'Qatar stansiyaya girir. Elan sənin vaqonunun hərfini deyir.\nDinlə və vaqona toxun.',
+    heard: { who: 'other', sub: 'Stansiyada elan', voice: 'strangerF' },
+    hotspots: { art: 'train_3cars', unit: 'Vaqon', spots: cars(['I', 'E', 'T']) },
+  }, {
+    screen: 'L1.ferq', title: 'Vaqonu tap',
+    prompt: 'Axşam qatara minirsən. Elan sənin vaqonunun hərfini deyir.\nDinlə və vaqona toxun.',
+    heard: { who: 'other', sub: 'Stansiyada elan', voice: 'strangerF' },
+    hotspots: { art: 'train_3cars', unit: 'Vaqon', spots: cars(['E', 'D', 'I']) },
+  }),
+  // L1.qerar “Son qərar” (old “Dinlə və seç”, the same audio, rule and explanations): in the hotel lift the woman beside you
+  // asks for her floor; the learner presses that button on the real panel (0–3, so “zero” joins the old three options — its
+  // explanation is new). Her own recording (strangerF). The mode's two-number line (“two … Sorry! … three”) waits for the
+  // owner's choice: three recordings one after another, or one new line (report). The review: the course building's lift.
+  u2d1a_c05: spotOver(lesson1a, 'u2d1a_c05', {
+    screen: 'L1.qerar', title: 'Düyməni bas',
+    prompt: 'Otel liftindəsən, düymələr sənin tərəfindədir.\nYanındakı qadın nəsə deyir. Onun düyməsini bas.',
+    heard: { who: 'other', sub: 'Yanındakı qadın', voice: 'strangerF' },
+    hotspots: { art: 'lift_interior', unit: 'Düymə', spots: lift(['3', '2', '1', '0']) },
+    options: ['3', '2', '1', '0'],
+    variants: [...(lesson1a.cards.find(c => c.id === 'u2d1a_c05') as ChoiceTask).variants!, ZERO('3', 'three', 'Excuse me, three, please.')],
+  }, {
+    screen: 'L1.qerar', title: 'Düyməni bas',
+    prompt: 'Kurs binasının liftindəsən.\nKursdan bir qadın nəsə deyir. Onun düyməsini bas.',
+    heard: { who: 'other', sub: 'Kursdan qadın', voice: 'strangerF' },
+    hotspots: { art: 'lift_interior', unit: 'Düymə', spots: lift(['3', '2', '1', '0']) },
+    options: ['3', '2', '1', '0'],
+    variants: [...((lesson1a.cards.find(c => c.id === 'u2d1a_c05') as ChoiceTask & { review: ChoiceTask }).review.variants!), ZERO('2', 'two', 'Excuse me, two, please.')],
   }),
 };

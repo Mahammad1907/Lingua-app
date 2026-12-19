@@ -441,6 +441,8 @@ const NEW_CONTENT = {
   d4_c08: 'S1.novbe (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the “Dinlə və təkrarla” drill becomes your turn after two people talk.',
   u6d5_c08: 'L1.hazirla (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the dialog gap becomes a heard order put on the tray.',
   u6d2_c07: 'S2.hazirla (owner, 17 Dec 2026, v3/S2_plan.md): the choice card becomes a spoken question and an act (voice + act).',
+  u2d3a_c12: 'L1.ferq (Faza 2 package A; waits in SCREENS_WAITING): the same audio, rule and explanations; the letter options become the cars of a train (train_3cars), the learner taps the car the announcement names.',
+  u2d1a_c05: 'L1.qerar (Faza 2 package A; waits in SCREENS_WAITING): the same audio, rule and explanations; the number options become the buttons of a real lift panel (lift_interior, 0–3), so “zero” and its explanation are new.',
   d5_c02: 'L1.tap table (Faza 2 package A; waits in SCREENS_WAITING): the same skill (How are you? = halını soruşur); three people at the table each say a line in their own voice and the learner taps the one who asks.',
   d1_c07b: 'L1.qeyd (Faza 2 package A, owner approved Faza 2 on 19 Dec 2026; waits in SCREENS_WAITING): the same audio, rule and explanations; the task line becomes a video whose subtitle the learner writes.',
   d3_c05: 'L1.tap (Faza 2 package A, owner approved Faza 2 on 19 Dec 2026; waits in SCREENS_WAITING): the written gap “What’s ___ name?” becomes tapping, by ear, the voice message that asks your name.',
@@ -1165,6 +1167,7 @@ errors.push(...facePeople(onLessons, SPEAK_STRANGER));
 // Faza 2 package A (L1): broken copies of its screens fail on their own rule.
 L1F2.selfTest({ assert, screenProblems, overrides: SCREEN_OVERRIDES });
 L1F2.selfTestQeyd({ assert, screenProblems, overrides: SCREEN_OVERRIDES });
+L1F2.selfTestSpots({ assert, screenProblems, overrides: SCREEN_OVERRIDES });
 W1F2.tests({ screenProblems, overrides: SCREEN_OVERRIDES, withScreens, rawDesignLessons, allOn });
 
 if (errors.length) { console.error(`check-screens: ${errors.length} FAIL\n  ${errors.join('\n  ')}`); process.exit(1); }

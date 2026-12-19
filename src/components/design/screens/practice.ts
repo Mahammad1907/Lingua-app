@@ -39,6 +39,7 @@ export const PRACTICE: Record<ScreenMode, boolean> = { 'R1.kime': true, 'R1.cava
   // Faza 2 (package A): L1 “Tap” as L1 “Kimə?”; L1 “Qeyd et” as the W1 written screens.
   'L1.tap': true,
   'L1.qeyd': true,
+  'L1.ferq': true, 'L1.qerar': true,
   // R1 “Hara / hansı” (Faza 2): as R1 “Cavabsız qalan” — the reply goes back to its place, a practice miss marks the comment.
   'R1.hara': true,
   // R1 “Son vəziyyət” (Faza 2): a practice miss puts the right thing on the tray.

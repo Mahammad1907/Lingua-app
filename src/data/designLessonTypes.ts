@@ -68,6 +68,8 @@ export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli' | 'L1.kime'
   | 'L1.tap'
   /** Faza 2 (package A): L1 “Qeyd et” — one line is heard in a video, the learner writes it as the subtitle (CaptionBoard). */
   | 'L1.qeyd'
+  /** Faza 2 (package A): L1 “Fərqi eşit” / “Son qərar” — the line is heard, the learner taps the car / lift button it names (SpotBoard). */
+  | 'L1.ferq' | 'L1.qerar'
   /** Faza 2 (package B): R1 “Hara / hansı” — put the poster's reply under the comment it answers (R1Post.tsx). */
   | 'R1.hara'
   /** Faza 2 (package B): R1 “Son vəziyyət” — read the messages, put on the tray what the last one asks for (R1Son.tsx). */
@@ -96,6 +98,11 @@ export const SCENE_GROW: Partial<Record<ScreenMode, number>> = { 'L1.kime': 1.6,
 export interface GivePerson { label: string; art: GiveArt; voice: (typeof GIVE_ART_VOICE)[GiveArt]; line: string }
 /** L1 “Tap” (Faza 2): one message / person the learner can tap, with the line said in its own voice (AGENTS 22). `who` and
  *  `face` give the chat face (a character's portrait, or one of the app's faces — FaceArt; never the neutral mark). */
+/** L1 “Fərqi eşit” / “Son qərar” (Faza 2): a place on the picture the learner can tap. `x, y` its centre and `w, h` its
+ *  size, as parts of the picture (measured on the file); `badge`: where the option's letter / number sits, if not the centre. */
+export interface HotSpot { option: string; x: number; y: number; w: number; h: number; badge?: [number, number] }
+/** `unit`: what a spot is, for the screen reader (“Vaqon”, “Düymə”). */
+export interface Hotspots { art: 'train_3cars' | 'lift_interior'; unit: string; spots: HotSpot[] }
 export interface TapTarget { label: string; who: Who; face?: 'bun' | 'glasses' | 'cafeman'; voice: GivePerson['voice']; line: string;
   /** stage 'table': the person's table pose (its voice is GIVE_ART_VOICE's — check-screens). */ art?: GiveArt }
 /** R1 “Kimə?” guest card: the picture (cut-out figure), what tells their situation (door, empty name badge, a line). */
@@ -161,6 +168,8 @@ export interface ChoiceTask extends BaseTask {
    *  `answers` are ALL the options to tick (`answer` = the same, joined with ', ', in option order). Graded per option
    *  (gradeSheet): variants with `field` = the option explain a wrong tick or a missed one. */
   sheet?: { title: string; subtitle?: string; answers: string[] };
+  /** L1 “Fərqi eşit” / “Son qərar” (Faza 2): the options are places on a picture (SpotBoard); the line is the task's `audio`. */
+  hotspots?: Hotspots;
   /** L1 “Tap” (Faza 2, CODEX_MUZAKIRE_L1_tap.md): `stage` 'chat' — voice messages in a group chat on the phone. `options`
    *  are the targets' labels in order, `answer` the one to tap; graded as any choice. `react`: the target's short reply
    *  after a right answer (an emoji or taught words, no sound); `narrowNote`: Kömək step 2's line. */

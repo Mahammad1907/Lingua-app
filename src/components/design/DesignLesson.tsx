@@ -65,6 +65,7 @@ import { GiveBoard } from './screens/L1Boards';
 import { PrepareBoard } from './screens/L1Prepare';
 import { TapBoard } from './screens/L1Tap';
 import { CaptionBoard } from './screens/L1Qeyd';
+import { SpotBoard } from './screens/L1Spots';
 import { PREP_SERVER } from '../../data/screens/prepArt';
 import { answerLine, fixSpelling, offersPractice, PRACTICE_NOTE, revealed, usePractice } from './screens/practice';
 import { S3Dock, S3Result, S3Stage, useS3Talk } from './screens/S3Talk';
@@ -1668,7 +1669,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {/* L1 “Qeyd et” (Faza 2): the line is heard in a video, the subtitle strip shows what the learner types. */}
       {audio && task.type === 'write' && task.caption ? <CaptionBoard task={{ ...task, caption: task.caption }} line={audio} typed={text} playing={playing} heard={heard}
         onPlay={() => speak(audio, 0.85, listeningTask)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, listeningTask); }} /> : null}
-      {audio && !dlg && !voiceBubble && !repeat && !callTask && !w1 && !(task.type === 'write' && task.caption) ? <AudioPanel playing={playing} onPlay={() => speak(audio, 0.85, listeningTask)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, listeningTask); }}
+      {audio && !dlg && !voiceBubble && !repeat && !callTask && !w1 && !(task.type === 'write' && task.caption) && !(task.type === 'choice' && task.hotspots) ? <AudioPanel playing={playing} onPlay={() => speak(audio, 0.85, listeningTask)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, listeningTask); }}
         avatar={<Avatar who={task.heard?.who ?? quoteWho} size={48} />} sub={task.heard?.sub ?? listenChannel(task.prompt)}
         name={task.heard ? task.heard.name ?? (task.heard.who === 'other' ? 'Dostun' : `{${task.heard.who}}`) : quoteWho === 'other' ? 'Dostun' : `{${quoteWho}}`}
         seconds={Math.round(audio.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.8)} /> : null}
@@ -1708,6 +1709,11 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         mark={single ? markOf(single.status) : undefined} onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'choice' && spotsShown && !task.map && !task.drawn ? <SceneSpots scenes={task.scenes} spots={task.spots!} value={choice} disabled={Boolean(result && result.kind !== 'unverified')}
         mark={single ? markOf(single.status) : undefined} onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
+      {task.type === 'choice' && task.hotspots ? <SpotBoard spots={task.hotspots} value={choice} playing={playing} heard={heard}
+        onPlay={() => { if (audio) speak(audio, 0.85, listeningTask); }} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; if (audio) speak(audio, 0.85, listeningTask); }} shown={(narrowed && fewerOptions(task)) || task.options}
+        mark={single ? (single.status === 'correct' ? 'correct' : single.status === 'wrong' && !practiceShown ? 'wrong' : undefined) : undefined}
+        rightMark={practiceShown || (single?.status === 'wrong' && !hidePlaces) ? task.answer : undefined} disabled={Boolean(result && result.kind !== 'unverified')}
+        onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'choice' && task.sheet ? <OrderSheet sheet={task.sheet} options={task.options} ticked={sheetPicks(choice)} marks={single?.rows} disabled={Boolean(result && result.kind !== 'unverified')}
         onToggle={o => { const now = sheetPicks(choice); setChoice((now.includes(o) ? now.filter(x => x !== o) : [...now, o]).join(SHEET_SEP)); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'choice' && task.menu ? <MenuBoard options={task.options} value={choice} mark={single ? markOf(single.status) : undefined} disabled={Boolean(result && result.kind !== 'unverified')}
@@ -1802,7 +1808,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         mark={single ? (single.status === 'correct' ? 'correct' : single.status === 'wrong' && !practiceShown ? 'wrong' : undefined) : undefined}
         rightMark={practiceShown || (single?.status === 'wrong' && !hidePlaces) ? task.answer : undefined} disabled={Boolean(result && result.kind !== 'unverified')}
         onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
-      {(task.type === 'choice' && !task.gap && !spotsShown && !task.sheet && !task.menu && !task.chatPick && !task.give && !task.prepare && !task.lastPick && !task.tap) ? <View style={[s.gap, dense && s.gapDense, dense && callTask && { gap: 5 }]}>{((narrowed && fewerOptions(task)) || task.options).map(o => <ChoiceOption key={o} label={o} selected={choice === o} disabled={Boolean(result && result.kind !== 'unverified')} compact={dense && callTask}
+      {(task.type === 'choice' && !task.gap && !spotsShown && !task.sheet && !task.menu && !task.chatPick && !task.give && !task.prepare && !task.lastPick && !task.tap && !task.hotspots) ? <View style={[s.gap, dense && s.gapDense, dense && callTask && { gap: 5 }]}>{((narrowed && fewerOptions(task)) || task.options).map(o => <ChoiceOption key={o} label={o} selected={choice === o} disabled={Boolean(result && result.kind !== 'unverified')} compact={dense && callTask}
         renderLabel={freshHere.size && o.split(/\s+/).some(w => freshHere.has(freshKey(freshBare(w)))) ? st => <TapText text={o} style={st} onWord={lookUp} freshOnly /> : undefined}
         state={single ? (choice === o ? (single.status === 'correct' ? 'correct' : single.status === 'wrong' ? 'wrong' : undefined) : single.status === 'wrong' && o === task.answer ? 'correct' : undefined) : undefined}
         onPress={() => { if (sayOption(o)) sayN(o); setChoice(o); if (result?.kind === 'unverified') setResult(null); }} />)}</View> : null}

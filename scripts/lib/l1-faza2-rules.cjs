@@ -92,7 +92,63 @@ const rules = {
     if (!c.title?.trim()) out.push('L1.qeyd: videonun adı (title) yoxdur');
     return out;
   },
+  'L1.ferq'(t) { return spotRule(t, 'L1.ferq', 'train_3cars', 3); },
+  'L1.qerar'(t) { return spotRule(t, 'L1.qerar', 'lift_interior', 4); },
 };
+
+/** L1 “Fərqi eşit” (train cars) / “Son qərar” (lift buttons): the task's audio, in the speaker's own named voice; the options
+ *  are places on the real picture, measured on the file. */
+const SPOT_ART = { train_3cars: 1, lift_interior: 1 };
+const says = (text, line) => new RegExp(`(^|[^\\p{L}])${bare(line).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\p{L}]|$)`, 'u').test(text);
+function spotRule(t, mode, art, n) {
+  const h = t.hotspots;
+  if (t.type !== 'choice' || !h) return [`${mode} = choice + hotspots`];
+  const out = [];
+  if (t.tap || t.give || t.chatPick || t.prepare || t.gap || t.spots || t.map || t.drawn || t.sheet || t.menu) out.push(`${mode}-də tap / give / chatPick / prepare / gap / spots / map / drawn / sheet / menu olmaz`);
+  if (!SPOT_ART[h.art]) out.push(`${mode}: naməlum şəkil “${h.art}”`);
+  else if (h.art !== art) out.push(`${mode}: şəkil ${art} olmalıdır, datada ${h.art}`);
+  if (h.spots.length !== n) out.push(`${mode}: ${n} yer (şəkildə ${n} ${art === 'lift_interior' ? 'düymə' : 'vaqon'} var)`);
+  if (!h.unit?.trim()) out.push(`${mode}: unit (ekran oxuyucu üçün) yoxdur`);
+  const opts = h.spots.map(x => x.option);
+  if (new Set(opts).size !== opts.length) out.push('hər yerin ayrı variantı');
+  if (JSON.stringify(opts) !== JSON.stringify(t.options)) out.push('variantlar = yerlər, eyni sıra ilə (hotspots.spots option)');
+  if (!opts.includes(t.answer)) out.push('cavab yerlərdən deyil');
+  const inside = v => typeof v === 'number' && v >= 0 && v <= 1;
+  for (const x of h.spots) {
+    if (![x.x, x.y].every(inside) || !(x.w > 0 && x.w <= 1 && x.h > 0 && x.h <= 1)) out.push(`${x.option}: yer şəklin içində deyil`);
+    if (x.badge && !x.badge.every(inside)) out.push(`${x.option}: nişan şəklin içində deyil`);
+  }
+  // The heard line: the speaker named, in their own voice, an existing recording (AGENTS 22) — never shown before the answer.
+  if (!t.audio?.trim()) out.push(`${mode}: eşidilən sətir (audio) yoxdur`);
+  else {
+    if (!t.heard?.voice) out.push(`${mode}: kim deyir (heard.voice) yoxdur`);
+    else if (!hasRecording(t.audio, t.heard.voice)) out.push(`“${t.audio}” ${t.heard.voice} səsində yazılmayıb`);
+    if (says(`${t.prompt} ${t.hint ?? ''} ${t.title}`, t.audio)) out.push('tapşırıq mətni eşidilən sətri verir');
+  }
+  for (const v of t.variants) if ('option' in v.match && !opts.includes(v.match.option)) out.push(`variant “${v.match.option}” yeri yoxdur`);
+  for (const o of opts) if (o !== t.answer && !t.variants.some(v => v.match.option === o)) out.push(`“${o}” üçün səhv izahı yoxdur`);
+  return out;
+}
+
+/** Broken copies of the L1.ferq / L1.qerar overrides must fail on their own rule; the real ones pass. */
+function selfTestSpots({ assert, screenProblems, overrides }) {
+  for (const mode of ['L1.ferq', 'L1.qerar']) {
+    const q = Object.values(overrides).flatMap(list => Object.values(list)).find(o => o.screen === mode);
+    if (!q) continue;
+    assert.deepEqual(screenProblems(mode, q), [], `${mode} pilotu qaydalardan keçməlidir`);
+    assert.deepEqual(screenProblems(mode, { ...q, ...q.review }), [], `${mode} təkrarı qaydalardan keçməlidir`);
+    const fails = (what, t, needle) => assert.ok(screenProblems('test', t).some(e => e.includes(needle)), `${mode}: ${what} (“${needle}” gözlənilirdi)`);
+    fails('hotspots-suz', { ...q, hotspots: undefined }, 'choice + hotspots');
+    fails('başqa şəkil', { ...q, hotspots: { ...q.hotspots, art: mode === 'L1.ferq' ? 'lift_interior' : 'train_3cars' } }, 'olmalıdır');
+    fails('bir yer əskik', { ...q, hotspots: { ...q.hotspots, spots: q.hotspots.spots.slice(1) } }, 'yer (şəkildə');
+    fails('variantlar başqa sıra ilə', { ...q, options: [...q.options].reverse() }, 'eyni sıra ilə');
+    fails('şəkildən kənar yer', { ...q, hotspots: { ...q.hotspots, spots: q.hotspots.spots.map((x, i) => i ? x : { ...x, x: 1.4 }) } }, 'şəklin içində deyil');
+    fails('səs adı yoxdur', { ...q, heard: undefined }, 'heard.voice');
+    fails('yazılmamış sətir', { ...q, heard: { ...q.heard, voice: 'boy' } }, 'səsində yazılmayıb');
+    fails('sətri verən mətn', { ...q, prompt: `${q.prompt} ${q.audio}` }, 'eşidilən sətri verir');
+    fails('izahsız səhv yer', { ...q, variants: [] }, 'səhv izahı yoxdur');
+  }
+}
 
 /** Broken copies of every L1.tap override must fail on their own rule; the real ones pass. */
 function selfTest({ assert, screenProblems, overrides }) {
@@ -149,4 +205,4 @@ function selfTestQeyd({ assert, screenProblems, overrides }) {
   fails('naməlum yer tutulmalıdır', { ...q, caption: { ...q.caption, place: 'moon' } }, 'naməlum yer');
 }
 
-module.exports = { rules, selfTest, selfTestQeyd, hasRecording };
+module.exports = { rules, selfTest, selfTestQeyd, selfTestSpots, hasRecording };

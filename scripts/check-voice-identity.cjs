@@ -127,6 +127,8 @@ const SPEAKER_CALLS = [
   'speak(text, rate, false, undefined, onEnd)',
   // Faza 2 L1 “Qeyd et”: the video's line (▶ and speed) in the pictured woman's voice (task.heard.voice → roleForText).
   'speak(audio, 0.85, listeningTask)', 'speak(audio, 0.85, listeningTask)',
+  // L1 “Fərqi eşit” / “Son qərar” (Faza 2, SpotBoard): the task's line on the picture's ▶ and its speed pill — the same task audio in heard.voice, as AudioPanel.
+  'speak(audio, 0.85, listeningTask)', 'speak(audio, 0.85, listeningTask)',
 ].sort();
 const SAY_USES = ['say(task.callReact!.text) in <SoundButton>', 'say(l.text) in <SayBubble>', '<LiveChat onSay={say}>', '<MatchBoard onSay={say}>',
   '<ChatThread onSay={say}>', '<SituationTalk onSay={say}>'].sort();
