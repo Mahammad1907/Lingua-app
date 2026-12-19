@@ -8,7 +8,7 @@ const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, 'src/data', f), 'utf8');
 const ROLES = ['girl', 'boy', 'friend'];
 // A pictured stranger's lines on a V2 screen (scripts/lib/lipsync-scene.json): only those lines, in that voice.
-const SCENE = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(root, 'scripts/lib/lipsync-scene.json'), 'utf8'))).filter(([r]) => r === 'strangerF' || r === 'strangerM').map(([r, v]) => [r, new Set(v)]));
+const SCENE = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(root, 'scripts/lib/lipsync-scene.json'), 'utf8'))).filter(([r]) => r === 'strangerF' || r === 'strangerM' || r === 'strangerM2').map(([r, v]) => [r, new Set(v)]));
 const timed = (key, role) => ROLES.includes(role) || Boolean(SCENE[role]?.has(key));
 const LINE = /^ {2}("(?:[^"\\]|\\.)*"): \{(.*)\},$/;
 

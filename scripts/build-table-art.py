@@ -26,8 +26,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'docs/ekran-v2/vizual/chatgpt/sehne')
 OUT = 'assets/screens/l1'
 TS = os.path.join(ROOT, 'src/data/screens/tableArt.ts')
-WHO = ['cafeman', 'bun', 'glasses', 'ilora', 'lamir']
-P1 = ['cafeman', 'bun', 'glasses']          # talk mouth from Paket 1
+WHO = ['cafeman', 'bun', 'glasses', 'ilora', 'lamir', 'curly']
+P1 = ['cafeman', 'bun', 'glasses', 'curly']  # talk mouth from Paket 1
+# Ali (curly, owner 19 Dec 2026: S2.sec d3_c10@review): his table pose differs from Paket 1's neutral pose from row 663 down
+# (the body), the head above it is the same pixel for pixel (measured) and his talk mouth lies at rows 507–556 — so the
+# head check for him covers rows 0–663, everyone else's 0–700.
+HEAD_ROWS = {'curly': 663}
+# Ali's listening picture (owner, 19 Dec 2026) changes only his brows and mouth — his eyes stay the pose's own, so it gives
+# only `listen` (no `listenEyes`). Only the faces named here may do that, and only when nothing changed inside their eyes
+# (the box where their blink picture differs); every other face still needs the brow / eye / mouth bands.
+NO_LISTEN_EYES = {'curly'}
 FACE = ['ilora', 'lamir']        # talk mouth from the talking face
 PLACES = {'course': 'course_lounge', 'cafe': 'cafe_counter', 'office': 'office'}
 H = 700                          # people: picture height in pixels (the smallest: TABLE_PX)
@@ -252,8 +260,11 @@ def eye_layer(a, b, thr=24, same=6):
 LISTEN_BOX = (340, 250, 720, 600)
 
 
-def listen_layers(a, b):
-    """(`listen` brows + mouth, `listenEyes`) over the pose `a`, from the listening picture `b` (full canvas, RGBA)."""
+def listen_layers(a, b, eyes=None):
+    """(`listen` brows + mouth, `listenEyes`) over the pose `a`, from the listening picture `b` (full canvas, RGBA).
+    A listening picture whose eyes are the pose's own (curly, owner 19 Dec 2026: only the brows and the mouth change —
+    two bands, one gap) gives only (`listen`,): the pose's eyes stay, and its blink still closes them. Only with `eyes`
+    (NO_LISTEN_EYES: the face's blink box), and only when nothing changed inside it."""
     d = ImageChops.difference(a, b).split(); m = d[0]
     for c in d[1:]: m = ImageChops.lighter(m, c)
     core = m.point(lambda v: 255 if v > 24 else 0)
@@ -262,16 +273,18 @@ def listen_layers(a, b):
         sys.exit(f'build-table-art: the listen picture differs at {got}, not only in the face {LISTEN_BOX}')
     rows = [y for y in range(got[1], got[3]) if core.crop((0, y, core.size[0], y + 1)).getbbox()]
     gaps = sorted(((rows[i + 1] - rows[i], rows[i], rows[i + 1]) for i in range(len(rows) - 1)), reverse=True)[:2]
+    def layer(part):
+        hard = part.filter(ImageFilter.MaxFilter(5))
+        soft = ImageChops.lighter(hard, hard.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.2)))
+        lay = b.copy(); lay.putalpha(ImageChops.multiply(soft, a.getchannel('A'))); return lay
+    if eyes and gaps and gaps[0][0] >= 10 and (len(gaps) < 2 or gaps[1][0] < 10):
+        if core.crop(eyes).getbbox(): sys.exit(f'build-table-art: the listen picture changes the eyes {eyes} but has no eye band')
+        return [layer(core)]                                # brows | mouth, the eyes unchanged
     if len(gaps) < 2 or gaps[1][0] < 10: sys.exit(f'build-table-art: no brow / eye / mouth bands in the listen picture ({gaps})')
     (_, g0a, g0b), (_, g1a, g1b) = sorted(gaps, key=lambda g: g[1])
     cut0, cut1 = (g0a + g0b) // 2, (g1a + g1b) // 2        # brows | eyes | mouth
     band = Image.new('L', core.size, 0); band.paste(255, (0, cut0, core.size[0], cut1))
-    out = []
-    for part in (ImageChops.subtract(core, band), ImageChops.multiply(core, band)):
-        hard = part.filter(ImageFilter.MaxFilter(5))
-        soft = ImageChops.lighter(hard, hard.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.2)))
-        lay = b.copy(); lay.putalpha(ImageChops.multiply(soft, a.getchannel('A'))); out.append(lay)
-    return out
+    return [layer(part) for part in (ImageChops.subtract(core, band), ImageChops.multiply(core, band))]
 
 
 def diff_box(a, b):
@@ -288,7 +301,7 @@ def build():
         files[f'{OUT}/table_{who}.webp'] = webp(table.resize((W, h_), Image.LANCZOS), 80)
         if who in P1:
             neutral, talk = load(f'p1_{who}_neutral.png'), load(f'p1_{who}_talk.png')
-            head = (0, 0, CANVAS[0], 700)
+            head = (0, 0, CANVAS[0], HEAD_ROWS.get(who, 700))
             if diff_box(neutral.crop(head), table.crop(head)) is not None:
                 sys.exit(f'build-table-art: {who}: the table pose head is not Paket 1’s head — the mouth would not fit')
             box = diff_box(talk, neutral)
@@ -312,7 +325,8 @@ def build():
             li = Image.open(lp).convert('RGBA')
             if li.size != CANVAS: sys.exit(f'build-table-art: p2_{who}_table_listen is {li.size}')
             listen[who] = []
-            for part, lay in zip(('listen', 'listen_eyes'), listen_layers(table, li)):
+            eyes = diff_box(table, Image.open(os.path.join(NEW, f'p2_{who}_table_blink.png')).convert('RGBA')) if who in NO_LISTEN_EYES else None
+            for part, lay in zip(('listen', 'listen_eyes'), listen_layers(table, li, eyes)):
                 lay = lay.resize((W, h_), Image.LANCZOS)
                 lx0, ly0, lx1, ly1 = lay.getchannel('A').getbbox()
                 files[f'{OUT}/table_{who}_{part}.webp'] = webp(lay.crop((lx0, ly0, lx1, ly1)), 90)
@@ -362,14 +376,15 @@ def build():
         '  *  height in pixels (for the sharpness rule, fit.ts PX_TARGET). */',
         f'export const TABLE_RATIO = {r(W0 / H)};',
         f'export const TABLE_PX = {H};',
-        '/** `blink`: the closed eyes (cafeman, bun, glasses — İlora and Lamir blink with their talking face’s layers);',
+        '/** `blink`: the closed eyes (cafeman, bun, glasses, curly — İlora and Lamir blink with their talking face’s layers);',
         ' *  `listen` (brows, mouth) + `listenEyes`: the listening face, shown while someone else speaks; while it blinks the',
-        ' *  closed eyes replace `listenEyes` (TalkingFace ListenLayers). */',
+        ' *  closed eyes replace `listenEyes` (TalkingFace ListenLayers). No `listenEyes` (curly): his listening picture keeps',
+        ' *  the pose’s own eyes, so only `listen` shows. */',
     'export const TABLE_ART: Record<GiveArt, { src: number; talk: ArtLayer; blink?: ArtLayer; listen?: ArtLayer; listenEyes?: ArtLayer }> = {',
     ]
     lay = lambda l: f"{{ src: require('../../../{l[0]}'), x: {r(l[1])}, y: {r(l[2])}, w: {r(l[3])}, h: {r(l[4])} }}"
     for who in WHO:
-        eyes = (f', blink: {lay(blink[who])}' if who in blink else '') + (f', listen: {lay(listen[who][0])}, listenEyes: {lay(listen[who][1])}' if who in listen else '')
+        eyes = (f', blink: {lay(blink[who])}' if who in blink else '') + (f', listen: {lay(listen[who][0])}' if who in listen else '') + (f', listenEyes: {lay(listen[who][1])}' if len(listen.get(who, [])) > 1 else '')
         lines.append(f"  {who}: {{ src: require('../../../{OUT}/table_{who}.webp'), talk: {lay(art[who])}{eyes} }},")
     lines += ['};', 'export const TABLE_PLACE = {']
     for key, name in PLACES.items():

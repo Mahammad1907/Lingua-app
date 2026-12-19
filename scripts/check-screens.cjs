@@ -542,6 +542,8 @@ const NEW_CONTENT = {
   // Faza 2 paket E (owner approved Faza 2 coding, 19 Dec 2026; FAZA2_ISBOLGUSU §2): the old voice card's rule, hint and
   // explanations stay word for word; the partner now answers and the learner acts on it. Waits in SCREENS_WAITING.
   d3_c10: 'S2.sec (Faza 2, 19 Dec 2026, FAZA2_ISBOLGUSU §2): the name question is answered and the right name card given (voice + act.pick).',
+  // Faza 5 B (L1, S) — owner, 19 Dec 2026: Bölmə 3 tasks on the existing modes start now (src/data/screens/unit3_b.ts).
+  b3_d4_p2: 'S1.cavab pool (Faza 5 B, owner 19 Dec 2026; waits in SCREENS_WAITING): the choice “Cavab ver” becomes answering the woman with glasses face to face (u3d4_c07’s rule and explanations).',
   // Faza 4 G1 (W1) (owner approved Faza 4 coding, 19 Dec 2026 — faza4/HAZIRLIQ.md; waits in SCREENS_WAITING):
   u2d1b_c09: 'W1.cavab (Faza 4 G1): the counting match becomes the next three numbers written in a course group chat game.',
   u2d7a_c09: 'W1.cavab (Faza 4 G1): the counting match becomes the next rep number written in the gym group chat.',
@@ -1571,6 +1573,7 @@ W1F2.tests({ screenProblems, overrides: SCREEN_OVERRIDES, withScreens, rawDesign
     unit2c: require('../src/data/screens/unit2c.ts').unit2PackC,
     l1u1: require('../src/data/screens/l1Faza2.ts').l1Unit1Screens,
     l1u2: require('../src/data/screens/l1Faza2.ts').l1Unit2Screens,
+    u3b: require('../src/data/screens/unit3_b.ts').unit3PackB, // Faza 5 B (L1, S)
     u2w1: require('../src/data/screens/unit2_w1.ts').unit2W1Screens, // Faza 4 G1 (W1)
     g3_l1: require('../src/data/screens/unit2_l1.ts').unit2L1Screens, // Faza 4 G3 (L1)
     unit2s: require('../src/data/screens/unit2_s.ts').unit2SScreens, // Faza 4 G4 (S)
@@ -1588,5 +1591,18 @@ W1F2.tests({ screenProblems, overrides: SCREEN_OVERRIDES, withScreens, rawDesign
     if (!SCREENS_WAITING.has(id)) errors.push(`${id} (${name}): Faza 2/3 tapşırığı SCREENS_WAITING-də deyil — sahib təsdiqləmədən öyrənənə açılmasın`);
 }
 
+// Faza 5 B (u3d4_c07, review 19 Dec 2026): the learner's “I'm from …” turn takes only the learner's canon (Baku /
+// Azerbaijan); the country they just said no to is the situation mistake, the nationality after from its own mistake.
+{
+  const o = SCREEN_OVERRIDES[3]?.u3d4_c07;
+  if (o) for (const x of [o, { ...o, ...o.review }]) {
+    const turn = resolveNames(x).dialogue.steps.find(st => st.id === 'from');
+    const g = a => L.gradeText({ ...resolveNames(x), rule: turn.rule, variants: turn.variants, situation: { who: '', samples: turn.samples, parts: [] } }, a, true, {});
+    for (const a of ["I'm from Baku.", "I'm from Azerbaijan.", "OK, I'm from Baku, Azerbaijan."]) assert.equal(g(a).status, 'correct', `u3d4_c07: “${a}” düz sayılmalıdır`);
+    for (const a of ["I'm from Turkey.", "I'm from Iran."]) assert.equal(g(a).kind, 'situation', `u3d4_c07: “${a}” situasiya səhvidir (xeyr dedin)`);
+    assert.notEqual(g("I'm from Azerbaijani.").status, 'correct', 'u3d4_c07: from + millət düz sayılmamalıdır');
+    assert.notEqual(g("I'm from France.").status, 'correct', 'u3d4_c07: başqa ölkə düz sayılmamalıdır');
+  }
+}
 if (errors.length) { console.error(`check-screens: ${errors.length} FAIL\n  ${errors.join('\n  ')}`); process.exit(1); }
 console.log(`check-screens: ok — ${Object.values(SCREEN_OVERRIDES).reduce((n, l) => n + Object.keys(l).length, 0)} override (açar ON/OFF yoxlandı), tətbiqdə ${shown} V2 tapşırığı, irəliləmə köhnə kartla eynidir`);

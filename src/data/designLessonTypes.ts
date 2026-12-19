@@ -116,7 +116,7 @@ export interface GivePerson { label: string; art: GiveArt; voice: (typeof GIVE_A
 export interface HotSpot { option: string; x: number; y: number; w: number; h: number; badge?: [number, number] }
 /** `unit`: what a spot is, for the screen reader (“Vaqon”, “Düymə”). */
 export interface Hotspots { art: 'train_3cars' | 'lift_interior'; unit: string; spots: HotSpot[] }
-export interface TapTarget { label: string; who: Who; face?: 'bun' | 'glasses' | 'cafeman'; voice: GivePerson['voice']; line: string;
+export interface TapTarget { label: string; who: Who; face?: 'bun' | 'glasses' | 'cafeman' | 'curly'; voice: GivePerson['voice']; line: string;
   /** stage 'table': the person's table pose (its voice is GIVE_ART_VOICE's — check-screens). */ art?: GiveArt }
 /** R1 “Kimə?” guest card: the picture (cut-out figure), what tells their situation (door, empty name badge, a line). */
 export interface Guest { art: 'curly' | 'glasses' | 'bun'; door?: 'in' | 'out'; blankBadge?: true; says?: string }
@@ -292,7 +292,7 @@ export interface AskActData {
   steps: { listen: string; prepare: string; done: string };
   /** Faza 2 S2.sec / S2.qeyd: the partner without a character of their own — their table picture (one face, one person)
    *  and how the screen names them before the answer (never the answer itself: “Yeni tanış”, not her name). */
-  partner?: { art: 'bun' | 'cafeman' | 'glasses'; label: string };
+  partner?: { art: 'bun' | 'cafeman' | 'glasses' | 'curly'; label: string };
   /** Faza 2: the place picture behind the partner. */
   place?: 'party' | 'cafe' | 'course' | 'office';
   /** Faza 2: what the partner says first, before the question (“Hi!”, “It's Tbilisi.”) — never the answer. */

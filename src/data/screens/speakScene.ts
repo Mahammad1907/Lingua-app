@@ -6,8 +6,9 @@ import type { TABLE_PLACE } from './tableArt';
 import type { PLACE_LIB } from './placeLib';
 import { GIVE_ART_VOICE } from './giveArt';
 
-/** A pictured partner without a character of their own: their table pose (TABLE_ART) and voice (GIVE_ART_VOICE). */
-export type StrangerArt = 'bun' | 'cafeman' | 'glasses';
+/** A pictured partner without a character of their own: their table pose (TABLE_ART) and voice (GIVE_ART_VOICE).
+ *  curly = Ali (S2.sec d3_c10@review, 19 Dec 2026; strangerM2). */
+export type StrangerArt = 'bun' | 'cafeman' | 'glasses' | 'curly';
 
 export const SPEAK_PLACE: Record<string, keyof typeof TABLE_PLACE> = {
   d4_c10: 'course', // Dərs 4: İlora at the course lounge (L1 and S3 are at the café, 18 Dec 2026)
@@ -23,6 +24,19 @@ export const SPEAK_PLACE: Record<string, keyof typeof TABLE_PLACE> = {
   'd1_c08@review': 'course', // the review: after class at the course
   d3_c11: 'course', // Nora (bun) meets the learner at the course
   'd3_c11@review': 'cafe', // the review: at the café
+  // Faza 5 B, Bölmə 3 (unit3_b.ts): the woman with glasses (“Yeni tanış”) face to face; S3 cards keep one place for both versions.
+  'u3d4_c16': 'cafe',
+  'u3d4_c16@review': 'course',
+  'u3d5b_c11': 'cafe',
+  'u3d5b_c11@review': 'course',
+  'u3d6_c05': 'cafe',
+  'u3d6_c05@review': 'course',
+  'u3d8_c09': 'cafe',
+  'u3d8_c09@review': 'course',
+  'u3d4_c07': 'course',
+  'u3d4_c07@review': 'course',
+  b3_d4_p2: 'course',
+  'b3_d4_p2@review': 'cafe',
   // Faza 4 G4 (S), Bölmə 2 (unit2_s.ts): Nora (bun) at the course / café; the registrar (glasses) at the course's office.
   u2d2_c15: 'course', 'u2d2_c15@review': 'office',
   u2d8_c13: 'cafe', 'u2d8_c13@review': 'course',
@@ -43,6 +57,19 @@ export const SPEAK_STRANGER: Record<string, StrangerArt> = {
   'd4_c12@review': 'cafeman',
   d3_c11: 'bun', // Nora (strangerF), “Nice to meet you!” (Faza 3, Dərs 3)
   'd3_c11@review': 'bun',
+  // Faza 5 B, Bölmə 3: the woman with glasses (“Yeni tanış”, strangerF) — one face, one person.
+  'u3d4_c16': 'glasses',
+  'u3d4_c16@review': 'glasses',
+  'u3d5b_c11': 'glasses',
+  'u3d5b_c11@review': 'glasses',
+  'u3d6_c05': 'glasses',
+  'u3d6_c05@review': 'glasses',
+  'u3d8_c09': 'glasses',
+  'u3d8_c09@review': 'glasses',
+  'u3d4_c07': 'glasses',
+  'u3d4_c07@review': 'glasses',
+  b3_d4_p2: 'glasses',
+  'b3_d4_p2@review': 'glasses',
   // Faza 4 G4 (S), Bölmə 2: Nora is the bun face; the woman with glasses is “Yeni tanış” (she works at the course's registration desk).
   u2d2_c15: 'bun', 'u2d2_c15@review': 'glasses',
   u2d8_c13: 'bun', 'u2d8_c13@review': 'bun',

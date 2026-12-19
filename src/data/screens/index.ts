@@ -14,6 +14,7 @@ import { W1_FAZA2 } from './w1Faza2';
 import { unit2PackC } from './unit2c';
 import { l1Unit1Screens, l1Unit2Screens } from './l1Faza2';
 import { askModeScreens } from './askModes';
+import { unit3PackB } from './unit3_b';
 import { unit2W1Screens } from './unit2_w1';
 import { unit2L1Screens } from './unit2_l1';
 
@@ -36,6 +37,7 @@ SCREEN_OVERRIDES[1] = { ...SCREEN_OVERRIDES[1], ...l1Unit1Screens };
 SCREEN_OVERRIDES[2] = { ...SCREEN_OVERRIDES[2], ...l1Unit2Screens };
 // Faza 2 paket E (S2.sec, S2.qeyd): added to their units' lists (askModes.ts).
 for (const [u, list] of Object.entries(askModeScreens)) SCREEN_OVERRIDES[+u] = { ...SCREEN_OVERRIDES[+u], ...list };
+SCREEN_OVERRIDES[3] = { ...SCREEN_OVERRIDES[3], ...unit3PackB }; // Faza 5 B (L1, S): unit3_b.ts
 // Faza 4 G1 (W1): Bölmə 2's W1 tasks (unit2_w1.ts; switched off, every id waits).
 SCREEN_OVERRIDES[2] = { ...SCREEN_OVERRIDES[2], ...unit2W1Screens };
 // Faza 4 G3 (L1): Bölmə 2's L1 tasks (unit2_l1.ts), all waiting in SCREENS_WAITING.

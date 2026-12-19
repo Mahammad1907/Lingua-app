@@ -131,12 +131,13 @@ export function PoseLayers({ pose, mouth, closed, w, h }: { pose: (typeof TABLE_
 
 /** The listening face over a table pose (TABLE_ART `listen` + `listenEyes`, fractions of the pose): brows and mouth
  *  while `on`; the listening eyes while `on` and the eyes are open (a blink draws the pose's own closed eyes instead).
- *  Both always mounted (opacity 0), so neither waits to load and neither moves the face. Drawn under the mouth / eye layers. */
+ *  No `listenEyes` (Ali: his listening picture keeps the pose's own eyes): only brows and mouth; the blink still closes
+ *  the pose's eyes. All always mounted (opacity 0), so none waits to load and none moves the face. Drawn under the mouth / eye layers. */
 export function ListenLayers({ pose, on, closed, w, h }: { pose: { listen?: ArtLayer; listenEyes?: ArtLayer } | undefined; on: boolean; closed: boolean; w: number; h: number }) {
-  if (!pose?.listen || !pose.listenEyes) return null;
+  if (!pose?.listen) return null;
   const layer = (l: ArtLayer, show: boolean) => <Image source={l.src} contentFit="fill" accessible={false}
     style={{ position: 'absolute', left: l.x * w, top: l.y * h, width: l.w * w, height: l.h * h, opacity: show ? 1 : 0 }} />;
-  return <>{layer(pose.listen, on)}{layer(pose.listenEyes, on && !closed)}</>;
+  return <>{layer(pose.listen, on)}{pose.listenEyes ? layer(pose.listenEyes, on && !closed) : null}</>;
 }
 
 /** `video` (S1 video call, owner's S1 task 17 Dec 2026): the same live face, full width, with the call's marks — a

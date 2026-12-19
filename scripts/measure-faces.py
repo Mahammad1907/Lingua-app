@@ -26,6 +26,8 @@ FACES = {  # key → (picture, skin colour range). Add a character here, then ru
     'cafeman': ('assets/screens/l1/table_cafeman.webp', {'r': (200, 256), 'g': (140, 200), 'b': (90, 160), 'rb': 60}),
     # the office colleague (S1 u6d4_c08@review, 18 Dec 2026): her table pose, the same picture as the scene
     'glasses': ('assets/screens/l1/table_glasses.webp', {'r': (200, 256), 'g': (140, 200), 'b': (90, 160), 'rb': 60}),
+    # Ali, the curly face (19 Dec 2026, L1.tap d3_c05): his R1 still pose, closed mouth (as bun)
+    'curly': ('assets/screens/r1/curly_neutral.webp', {'r': (200, 256), 'g': (140, 200), 'b': (90, 160), 'rb': 60}),
 }
 
 def measure(key, path, tone):
@@ -48,15 +50,23 @@ def measure(key, path, tone):
     widest = max(upper, key=lambda y: rows[y][1] - rows[y][0])
     lo, hi = rows[widest]
     full = hi - lo
-    def span(y):  # skin of this row inside the widest row's span only
+    def span(y, prev=None):  # skin of this row inside the widest row's span only
         xs = [x for x in range(lo, hi + 1) if skin(px[x, y])]
+        if xs and prev:
+            # Only the skin joined to the row above (its runs touch the row above's span): a lit edge of the neck beside
+            # the chin (curly, 19 Dec 2026: x 163 / 224 under his chin) is not the face going on.
+            runs, a = [], xs[0]
+            for i in range(1, len(xs) + 1):
+                if i == len(xs) or xs[i] != xs[i - 1] + 1:
+                    runs.append((a, xs[i - 1]))
+                    if i < len(xs): a = xs[i]
+            xs = [v for r in runs if r[0] <= prev[1] and r[1] >= prev[0] for v in r]
         return (min(xs), max(xs)) if xs else None
-    chin = widest
-    while chin + 1 < h and span(chin + 1):
-        chin += 1
-    if any(span(y) for y in range(chin + 1, min(h, chin + 3))):
+    chin, s = widest, span(widest)
+    while chin + 1 < h and span(chin + 1, s):
+        chin += 1; s = span(chin, s)
+    if any(span(y, s) for y in range(chin + 1, min(h, chin + 3))):
         fail('no clear line under the chin')
-    s = span(chin)
     if (s[1] - s[0]) > 0.35 * full:
         fail(f'the chin row is too wide ({s[1] - s[0]} of {full}) — the neck is not separated')
     ratio = (chin - widest) / max(1, widest - top)

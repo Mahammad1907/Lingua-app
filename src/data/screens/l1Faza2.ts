@@ -1,7 +1,8 @@
 // Faza 2, package A (L1): the pilots of the new L1 modes in Bölmə 1 (FAZA2_ISBOLGUSU §2; the task map
 // docs/ekran-v2/BUTUN_640_TAPSIRIQ_XERITESI.csv). Each waits in SCREENS_WAITING until the owner accepts it. Every line is a
-// recording the app already has, in its speaker's own voice (AGENTS 22) — no new audio; every face is one of the cast's
-// (AGENTS 26: Nora = the bun face, the unnamed woman = the glasses face; one face, one person).
+// recording in its speaker's own voice (AGENTS 22) — the one new line is Ali's “Bye!” (strangerM2, owner 19 Dec 2026); every
+// face is one of the cast's (AGENTS 26: Nora = the bun face, the unnamed woman = the glasses face, Ali = the curly face;
+// one face, one person).
 import { lesson1Design } from '../lesson1Design';
 import { lesson1a } from '../unit2/lesson1a';
 import { lesson3aPart2 } from '../unit2/lesson3a';
@@ -22,24 +23,27 @@ const HOW_Q = 'How are you? — Necəsən?';
 
 export const l1Unit1Screens: Record<string, ScreenOverride> = {
   // L1.tap “Səsli mesajlar” (old “Sözü tamamla” What's ___ name?): three voice messages in the course's group chat, one asks
-  // your name. Two of the senders are not in your contacts yet (a number, no name: Nora and the unnamed woman, both
-  // strangerF — owner to confirm), the third is Lamir, so the face never tells who asks. NEW content (check-screens
-  // NEW_CONTENT): the old card was a written gap. Kömək: 1 the hint, 2 one message goes dark (Lamir's greeting), 3 “Mətni
-  // göstər”. The review: another chat (the gym), another asker and place in the list, other distractors.
+  // your name. Main: Ali and Nora are not in your contacts yet (a number, no name), the third is Lamir, so the face never
+  // tells who asks. Owner, 19 Dec 2026: no two senders with one voice — the one who says “Bye!” is Ali (the curly face,
+  // his own voice strangerM2, the same number in both chats). The asker: Nora (main, a number) / the woman with glasses
+  // (review): she is the learner's saved contact since Dərs 1 (W1.ilk / W1.iki), so her name in the list is “Yeni tanış”.
+  // NEW content (check-screens NEW_CONTENT): the old card was a written gap. Kömək: 1 the hint,
+  // 2 one message goes dark (Lamir's / İlora's greeting), 3 “Mətni göstər”. The review: another chat (the gym), another
+  // asker and place in the list, other distractors.
   d3_c05: {
     type: 'choice', screen: 'L1.tap', title: 'Səsli mesajlar',
     why: NAME_Q,
     hint: 'Hər mesajı sonuna qədər dinlə: kim sual verir?',
     prompt: 'Kursun qrup çatına üç səsli mesaj gəlib.\nBiri sənin adını öyrənmək istəyir. Dinlə və onun mesajına toxun.',
     tap: { stage: 'chat', group: 'Kurs', members: 12, react: '😊', narrowNote: 'Səsdə sual varmı? Diqqətlə dinlə.', targets: [
-      { label: '+994 70 268 95 31', who: 'other', face: 'glasses', voice: 'strangerF', line: 'Bye!' },
+      { label: '+994 50 417 23 86', who: 'other', face: 'curly', voice: 'strangerM2', line: 'Bye!' },
       { label: '+994 55 312 40 18', who: 'other', face: 'bun', voice: 'strangerF', line: "Hi! What's your name?" },
       { label: '{B}', who: 'B', voice: 'boy', line: 'Hello!' },
     ] },
-    options: ['+994 70 268 95 31', '+994 55 312 40 18', '{B}'], answer: '+994 55 312 40 18',
+    options: ['+994 50 417 23 86', '+994 55 312 40 18', '{B}'], answer: '+994 55 312 40 18',
     fewerDrop: ['{B}'],
     variants: [
-      pick('+994 70 268 95 31', 'Bu mesajda sağollaşırlar. Adını soruşan başqasıdır.',
+      pick('+994 50 417 23 86', 'Bu mesajda sağollaşırlar. Adını soruşan başqasıdır.',
         ex("+994 55 312 40 18 — Hi! What's your name?", '“Bye!” sağollaşmadır. “What’s your name?” isə sənin adını soruşur.', NAME_Q, "Hi! What's your name?"), 'hearing'),
       pick('{B}', '{B} yalnız salam verir. Adını soruşan başqasıdır.',
         ex("+994 55 312 40 18 — Hi! What's your name?", '{B} “Hello!” deyir: bu salamdır. “What’s your name?” isə sənin adını soruşur.', NAME_Q, "Hi! What's your name?"), 'hearing'),
@@ -50,17 +54,17 @@ export const l1Unit1Screens: Record<string, ScreenOverride> = {
       hint: 'Hər mesajı sonuna qədər dinlə: kim sual verir?',
       prompt: 'İdman zalının qrup çatına üç səsli mesaj gəlib.\nBiri sənin adını öyrənmək istəyir. Dinlə və onun mesajına toxun.',
       tap: { stage: 'chat', group: 'İdman zalı', members: 30, react: '👋', narrowNote: 'Səsdə sual varmı? Diqqətlə dinlə.', targets: [
-        { label: '+994 70 268 95 31', who: 'other', face: 'glasses', voice: 'strangerF', line: "Hello! What's your name?" },
+        { label: 'Yeni tanış', who: 'other', face: 'glasses', voice: 'strangerF', line: "Hello! What's your name?" },
         { label: '{G}', who: 'G', voice: 'girl', line: 'Hi!' },
-        { label: '+994 55 312 40 18', who: 'other', face: 'bun', voice: 'strangerF', line: 'Bye!' },
+        { label: '+994 50 417 23 86', who: 'other', face: 'curly', voice: 'strangerM2', line: 'Bye!' },
       ] },
-      options: ['+994 70 268 95 31', '{G}', '+994 55 312 40 18'], answer: '+994 70 268 95 31',
+      options: ['Yeni tanış', '{G}', '+994 50 417 23 86'], answer: 'Yeni tanış',
       fewerDrop: ['{G}'],
       variants: [
         pick('{G}', '{G} yalnız salam verir. Adını soruşan başqasıdır.',
-          ex("+994 70 268 95 31 — Hello! What's your name?", '{G} “Hi!” deyir: bu salamdır. “What’s your name?” isə sənin adını soruşur.', NAME_Q, "Hello! What's your name?"), 'hearing'),
-        pick('+994 55 312 40 18', 'Bu mesajda sağollaşırlar. Adını soruşan başqasıdır.',
-          ex("+994 70 268 95 31 — Hello! What's your name?", '“Bye!” sağollaşmadır. “What’s your name?” isə sənin adını soruşur.', NAME_Q, "Hello! What's your name?"), 'hearing'),
+          ex("Yeni tanış — Hello! What's your name?", '{G} “Hi!” deyir: bu salamdır. “What’s your name?” isə sənin adını soruşur.', NAME_Q, "Hello! What's your name?"), 'hearing'),
+        pick('+994 50 417 23 86', 'Bu mesajda sağollaşırlar. Adını soruşan başqasıdır.',
+          ex("Yeni tanış — Hello! What's your name?", '“Bye!” sağollaşmadır. “What’s your name?” isə sənin adını soruşur.', NAME_Q, "Hello! What's your name?"), 'hearing'),
       ],
     },
   },
