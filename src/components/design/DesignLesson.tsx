@@ -73,6 +73,7 @@ import { storeArgs } from '../../utils/screens/askAct';
 const GIVE_ITEM_ACC: Record<NonNullable<ChoiceTask['give']>['item'], string> = { tea: 'Çayı', water: 'Suyu' };
 import { ROOM_PLACES } from '../../data/scenePlaces';
 import { PhotoCard } from './PhotoCard';
+import { RelayCard } from './screens/W1Relay';
 import { ordinal } from '../../utils/ordinal';
 import { CALL_KIND_LABEL, callSpeaker, listenChannel, liveChatWrongReact, speakerLabel, taskOriginOrder } from '../../utils/liveChat';
 import { isEnglish, ExplainSheet, MenuPopover, ReportSheet, ResultPanel } from './LessonSheets';
@@ -1709,9 +1710,11 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         onActive={en => { setActiveRow(en); if (pairs[en]) setPairs(p => { const { [en]: _gone, ...rest } = p; return rest; }); setNotice(''); }}
         onPlace={az => { const target = activeRow && !pairs[activeRow] ? activeRow : task.rows.find(r => !pairs[r.en])?.en; if (!target) return;
           setPairs(p => ({ ...p, [target]: az })); setNotice(''); setActiveRow(task.rows.find(r => r.en !== target && !pairs[r.en])?.en ?? ''); }} /> : null}
+      {/* V2 W1.xeber: the message seen in another chat stays above the chat the learner writes in. */}
+      {task.type === 'write' && task.relay ? <RelayCard relay={task.relay} onWord={lookUp} /> : null}
       {chat ? <ChatThread partner={chat.partner} from={chat.from} lines={chat.lines} onSay={say} onSayMine={sayN} onWord={lookUp} placeholder={tiles ? 'Sözlərə toxun…' : 'Sənin cavabın…'}
         // V2 W1.sesli: the voice message is the chat's first message; its words show only after the answer (W1_06).
-        note={w1 && audio ? <AudioPanel playing={playing} onPlay={() => speak(audio, 0.85, hearFirst)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, hearFirst); }}
+        note={task.type === 'write' && task.screen === 'W1.sekil' && task.photo ? <PhotoCard photo={task.photo} mine /> : w1 && audio ? <AudioPanel playing={playing} onPlay={() => speak(audio, 0.85, hearFirst)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, hearFirst); }}
           // No avatar or name in the card: the chat header already shows who sent it (the row was cut off at 360–390 pt).
           name={chat.partner} sub="Səsli mesaj" seconds={Math.round(audio.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.8)}
           // Its words: after the check, or at once with “İndi dinləyə bilmirəm” / “Mətnlə davam et” (then a note says so).
@@ -1733,7 +1736,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
           extra={task.type === 'write' && task.emoji ? <EmojiKeys emoji={task.emoji} value={emoji} disabled={locked.current} onPick={setEmoji} /> : undefined} /> : null}
       </ChatThread> : null}
       {/* Tile task without a chat (e.g. “Mesaj yaz”): the picked words and the tray are the whole screen (20 Nov 2026). */}
-      {task.type === 'write' && task.photo ? <PhotoCard photo={task.photo} /> : null}
+      {task.type === 'write' && task.photo && task.screen !== 'W1.sekil' ? <PhotoCard photo={task.photo} /> : null}
       {task.type === 'write' && tiles && !chat ? <View style={{ gap: dense ? 8 : 16 }}>
         <View style={[s.transcript, dense && { padding: 8 }]}><PickedChips tiles={tiles} picked={picked} disabled={locked.current} placeholder="Sözlərə toxun…" onRemove={i => pickTiles(picked.filter(x => x !== i))} /></View>
         <TileTray tiles={tiles} picked={picked} disabled={locked.current} onSay={sayN} onPick={i => pickTiles([...picked, i])} />
@@ -1948,6 +1951,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         : task.type === 'choice' && task.lastPick ? []
         : task.type === 'drag' && task.scene && task.say ? task.people.map(p => task.say?.[p.id] ?? '').filter(english)
         : liveChatTask && task.type === 'match' ? task.rows.map(r => r.az).filter(english)
+        // W1.iki (Faza 2): as on W1, no mint card — each sent message in the timeline has its own ▶ (ChatTimeline).
+        : parts && task.type === 'two' && task.screen === 'W1.iki' ? []
         : parts ? parts.map(p => p.mine ?? '').filter(english)
         // S1 “Danış” (18 Dec 2026, 360×640: the mint card under the same sentence in the learner's bubble left the scene a
         // 100 pt strip): as on W1, no mint card — the learner's bubble carries its own ▶ (SituationTalk onSayMine).
@@ -2162,7 +2167,7 @@ function IntroView({ card, title, size }: { card: IntroCard; title: string; size
 
 function TwoFields({ task, values, onChange, graded, keep }: { task: TwoTask; values: Record<string, string>; onChange: (id: string, v: string) => void; graded?: TwoGraded; keep?: TwoGraded['fields'] }) {
   const dense = useContext(DenseFit);
-  if (task.form) return <FormSheet title={task.form.title} subtitle={task.form.subtitle} cover={sceneImage(task.scenes)}>{task.fields.map((f, i) => {
+  if (task.form) return <FormSheet title={task.form.title} subtitle={task.form.subtitle} cover={sceneImage(task.scenes)} stamp={task.screen === 'W1.forma' && graded?.status === 'correct' ? 'Qəbul olundu' : undefined}>{task.fields.map((f, i) => {
     const kept = keep?.[f.id]?.status === 'correct';
     const status = graded?.fields[f.id]?.status ?? (kept ? 'correct' : undefined);
     // Compact (30 Nov 2026, screen check: forms were up to 200 pt too tall): the label sits beside its field.

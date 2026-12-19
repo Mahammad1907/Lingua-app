@@ -67,12 +67,16 @@ export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli' | 'L1.kime'
   /** Faza 2 (package B): R1 “Hara / hansı” — put the poster's reply under the comment it answers (R1Post.tsx). */
   | 'R1.hara'
   /** Faza 2 (package B): R1 “Son vəziyyət” — read the messages, put on the tray what the last one asks for (R1Son.tsx). */
-  | 'R1.son';
+  | 'R1.son'
+  /** Faza 2 W1 (FAZA2_ISBOLGUSU §1, package D): W1.ilk — the learner writes the chat's first message; W1.iki — two
+   *  timed messages (a 'two' task with a thread); W1.sekil — a caption under the learner's own photo; W1.forma — a
+   *  registration form (a 'two' task with a form); W1.xeber — a message seen in one chat is passed on to someone else. */
+  | 'W1.ilk' | 'W1.iki' | 'W1.sekil' | 'W1.forma' | 'W1.xeber';
 /** The V2 S1 “Danış” modes (one screen, three ways the talk starts). */
 export const S1_MODES: readonly ScreenMode[] = ['S1.cavab', 'S1.basla', 'S1.novbe'];
 export const isS1 = (screen?: ScreenMode) => Boolean(screen && S1_MODES.includes(screen));
 /** The W1 “Yaz” screens: a chat, the answer typed and sent with ↑ (no Yoxla). */
-export const W1_SCREENS: readonly ScreenMode[] = ['W1.sesli', 'W1.cavab', 'W1.qaralama'];
+export const W1_SCREENS: readonly ScreenMode[] = ['W1.sesli', 'W1.cavab', 'W1.qaralama', 'W1.ilk', 'W1.iki', 'W1.sekil', 'W1.forma', 'W1.xeber'];
 export const isW1Screen = (s?: ScreenMode) => Boolean(s && W1_SCREENS.includes(s));
 /** V2 screens drawn as an interactive scene (people / board to act on): with room left on a tall phone they grow up to
  *  ART_GROW_MAX (owner, 17 Dec 2026). The chat screen W1 does not — its messages are text. */
@@ -179,12 +183,16 @@ export interface WriteTask extends BaseTask {
   tiles?: string[];
   /** A code-drawn photo the partner sent (26 Nov 2026): shown instead of describing it in the task line. */
   photo?: PhotoSpec;
+  /** V2 W1.xeber: the message the learner saw in another chat (that chat's name, who wrote it, its text). It stays on
+   *  screen above the chat the learner writes in; it is text, never sounded. */
+  relay?: { place: string; from: string; text: string };
   /** Emoji keys beside the word tiles (Bölmə 6, 12 Dec 2026, approved mockup). One may be added to the reply; it is
    *  never graded. */
   emoji?: string[];
 }
 /** `from`: who sent it (name slots allowed). `shows`: what the picture shows — for the image to be added later. */
-export interface PhotoSpec { from: string; who?: Who; shows: string }
+export interface PhotoSpec { from: string; who?: Who; shows: string;
+  /** V2 W1.sekil: the picture itself — a key of PHOTO_ART (src/data/screens/photoArt.ts, existing HD art only). */ art?: string }
 export interface TwoField { id: string; label: string; placeholder: string; rule: PacketRule; purpose: string; empty: string }
 /** `form` = “Formanı doldur” (Bölmə 2): the fields are shown as a printed registration form with this heading. */
 export interface TwoTask extends BaseTask { type: 'two'; fields: TwoField[]; form?: { title: string; subtitle?: string };
