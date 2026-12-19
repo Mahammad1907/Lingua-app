@@ -23,6 +23,23 @@ export const SPEAK_PLACE: Record<string, keyof typeof TABLE_PLACE> = {
   'd1_c08@review': 'course', // the review: after class at the course
   d3_c11: 'course', // Nora (bun) meets the learner at the course
   'd3_c11@review': 'cafe', // the review: at the café
+  // Faza 5 B, Bölmə 3 (unit3_b.ts): the woman with glasses (“Yeni tanış”) face to face; S3 cards keep one place for both versions.
+  'u3d4_c16': 'cafe',
+  'u3d4_c16@review': 'course',
+  'u3d5b_c11': 'cafe',
+  'u3d5b_c11@review': 'course',
+  'u3d6_c05': 'cafe',
+  'u3d6_c05@review': 'course',
+  'u3d8_c09': 'course',
+  'u3d8_c09@review': 'cafe',
+  'u3d2b_c13': 'cafe',
+  'u3d2b_c13@review': 'cafe',
+  'u3d4_c07': 'course',
+  'u3d4_c07@review': 'course',
+  b3_d4_p2: 'course',
+  'b3_d4_p2@review': 'cafe',
+  b3_d8_p1: 'cafe',
+  'b3_d8_p1@review': 'course',
 };
 
 /** A partner without a character of their own, drawn at the table: the pose (TABLE_ART) for the card. Their voice must
@@ -35,6 +52,23 @@ export const SPEAK_STRANGER: Record<string, StrangerArt> = {
   'd4_c12@review': 'cafeman',
   d3_c11: 'bun', // Nora (strangerF), “Nice to meet you!” (Faza 3, Dərs 3)
   'd3_c11@review': 'bun',
+  // Faza 5 B, Bölmə 3: the woman with glasses (“Yeni tanış”, strangerF) — one face, one person.
+  'u3d4_c16': 'glasses',
+  'u3d4_c16@review': 'glasses',
+  'u3d5b_c11': 'glasses',
+  'u3d5b_c11@review': 'glasses',
+  'u3d6_c05': 'glasses',
+  'u3d6_c05@review': 'glasses',
+  'u3d8_c09': 'glasses',
+  'u3d8_c09@review': 'glasses',
+  'u3d2b_c13': 'glasses',
+  'u3d2b_c13@review': 'glasses',
+  'u3d4_c07': 'glasses',
+  'u3d4_c07@review': 'glasses',
+  b3_d4_p2: 'glasses',
+  'b3_d4_p2@review': 'glasses',
+  b3_d8_p1: 'glasses',
+  'b3_d8_p1@review': 'glasses',
 };
 
 /** The voice of the stranger pictured on card `key` (`id` or `id@review`): their picture's own voice. The screen data
