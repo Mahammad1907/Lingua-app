@@ -124,16 +124,19 @@ Yoxlandı: ölçü, şəffaflıq (8, 10 həqiqi alfa), kanon (İlora, Lamir, kö
 | G5 `tourist_card_foreign` | `assets/art/props/tourist_card_foreign.webp` | 640×531 şəffaf, 46 |
 | G7 `coat_hanger_2` | `assets/art/props/coat_hanger_2.webp` | 496×503 şəffaf, 42 |
 
-### Növbəti paket (Paket 2) — kodlaşdırma gözləməsin deyə, bu sıra ilə
-Promptlar aşağıda §4-dədir (eyni nömrə). Hamısı Bölmə 1–2 pilotları üçündür.
-1. #2 `video_still_cafe` — L1.qeyd pilotu `d1_c07b` (Bölmə 1)
-2. #9 `bg_street_ask` — L1.tap `d6_c05` (Bölmə 1, Faza 3)
-3. #8 `party_photo` — R1.hara pilotu `d8_c13` (Bölmə 1)
-4. #5 `buses_3` — R1.son pilotu `u2d1b_c08`
-5. #3 `lift_interior` — L1.qerar pilotu `u2d1a_c05`
-6. #4 `train_3cars` — L1.ferq pilotu `u2d3a_c12`
-7. #6 `code_card_blank` — S1.sekil pilotu `u2d3a_c04`
-8. #7 `form_sheet_blank` — W1.forma pilotu `u2d5_c05`
+### Paket 2 — hazırdır (19 Dek 2026, sahibin PNG-ləri yoxlandı və WebP-yə çevrildi)
+Yoxlandı: ölçü, şəffaflıq (4 prop həqiqi alfa, kənarı kəsildi), kanon (İlora, Lamir və qıvrımsaç gənc `docs/2d` vərəqləri ilə; eynəkli qadın `glasses_neutral.webp` ilə eynidir; Tessa yoxdur), əllər beş barmaqlı, yazı və rəqəm yoxdur. 8-i birlikdə ≈ 470 KB.
+| Fayl | WebP | Ölçü, KB | Harada |
+|---|---|---|---|
+| #2 `video_still_cafe` | `assets/art/scenes/video_still_cafe.webp` | 1536×1024, 70 | A L1.qeyd `d1_c07b` |
+| #9 `bg_street_ask` | `assets/art/places/bg_street_ask.webp` | 1024×1536, 105 (q65, gözlə fərqsiz) | A L1.tap `d6_c05` |
+| #8 `party_photo` | `assets/art/scenes/party_photo.webp` | 1024×683, 60 | B R1.hara `d8_c13` |
+| #5 `buses_3` | `assets/art/props/buses_3.webp` | 1486×261 şəffaf, 62 | B R1.son `u2d1b_c08` (pilot indi `u6d8_c10`-dadır) |
+| #3 `lift_interior` | `assets/art/places/lift_interior.webp` | 1024×1536, 56 | A L1.qerar `u2d1a_c05` |
+| #4 `train_3cars` | `assets/art/props/train_3cars.webp` | 1518×299 şəffaf, 63 | A L1.ferq `u2d3a_c12` |
+| #6 `code_card_blank` | `assets/art/props/code_card_blank.webp` | 699×350 şəffaf, 20 | C S1.sekil `u2d3a_c04` |
+| #7 `form_sheet_blank` | `assets/art/props/form_sheet_blank.webp` | 693×993 şəffaf, 28 | D W1.forma `u2d5_c05` |
+Kod istifadə edəndə tətbiqə düşür. Növbəti: Paket 3 (Bölmə 2, Faza 4) — aşağıda.
 
 **Paket 3 (Faza 4 — Bölmə 2 üçün, sonra):** #13 `bg_course_hallway`, #14 `bg_gym_lockers`, #15 `locker_lock_blank`, #16 `bg_gym_reception`, #17 `docs_blank_8`, #18 `key_tags_4`, #19 `bg_hotel_room`, #20 `bg_airport_board`, #21 `mats_numbered_blank_4`.
 **İmtahanlar (Faza 9):** #10 `comic_cafe_4` (prompt tapşırığa uyğunlaşdırıldı: səs-küydə tanışlıq, Nora yox), #11 `cups_takeaway_3`.
