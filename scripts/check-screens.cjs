@@ -1284,7 +1284,7 @@ errors.push(...sceneProblems(SPEAK_PLACE, SPEAK_STRANGER, onLessons));
 // One face, one person (owner, 18 Dec 2026): a picture is always the same person in a unit — the R1 guest, the L1
 // person, the W1 chat face, the S1 / S3 pictured partner. Its name on screen is the same on every card (Nora, Kafe işçisi).
 // One card's two versions tell the same moment twice, so there an unnamed guest may be described by what they do
-// (R1 d4_c02: “Ad kartı boş olan qonaq” / “Xoş söz deyən qonaq”); across cards the name must be the same.
+// (an R1 guest described by what they do); across cards the name must be the same.
 function facePeople(lessons, strangers) {
   const seen = new Map(); // `unit|art` → Map(name → where)
   const add = (unit, art, name, where) => {
@@ -1304,6 +1304,7 @@ function facePeople(lessons, strangers) {
         for (const p of t.give?.people ?? []) add(unit, p.art, p.label, where);
         for (const p of t.overheard?.people ?? []) add(unit, p.art, p.label, where);
         if (t.chat?.face) add(unit, t.chat.face, t.chat.partner, where);
+        if (t.thread?.face) add(unit, t.thread.face, t.thread.partner, where); // W1.iki: the timeline partner's face
         if (t.chat?.group?.replyBy?.face) add(unit, t.chat.group.replyBy.face, t.chat.group.replyBy.name, where); // W1 group chat: the member who reacts
         for (const l of t.chatPick?.lines ?? []) add(unit, l.face, l.name, where);
         const art = strangers[where] ?? (tag ? undefined : strangers[c.id]);
@@ -1348,6 +1349,10 @@ errors.push(...groupChatProblems(onLessons));
 {
   const two = facePeople(onLessons.map(l => ({ ...l, cards: l.cards.map(c => (c.id === 'd4_c05' ? { ...c, give: { ...c.give, people: c.give.people.map(p => (p.art === 'bun' ? { ...p, label: 'Qadın' } : p)) } } : c)) })), SPEAK_STRANGER);
   assert.ok(two.some(e => e.includes('1|bun')), 'eyni sifətə ikinci ad tutulmalıdır (bir sifət — bir adam)');
+  // W1.iki's timeline partner (thread.face) is counted too: the acquaintance under another name is caught.
+  assert.ok(onLessons.some(l => l.cards.some(c => c.id === 'd1_c10' && c.thread?.face === 'glasses')), 'd1_c10: tanışın sifəti (glasses) gözlənilirdi');
+  const renamed = facePeople(onLessons.map(l => ({ ...l, cards: l.cards.map(c => (c.id === 'd1_c10' ? { ...c, thread: { ...c.thread, partner: 'Tanışın' } } : c)) })), SPEAK_STRANGER);
+  assert.ok(renamed.some(e => e.includes('1|glasses')), 'W1.iki: thread sifətinə ikinci ad tutulmalıdır');
 }
 // S3 d4_c12 on the real task: turn 1 is the old card (every answer it took is still right; one part → held, “I fine” →
 // a mistake, never held); asking back tags “andYou” (her “OK, thanks!”); turn 2 is a goodbye. Broken copies fail on their rule.
