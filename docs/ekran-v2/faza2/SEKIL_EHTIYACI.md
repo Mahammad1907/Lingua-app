@@ -6,8 +6,8 @@ Mənbə: `BUTUN_640_TAPSIRIQ_XERITESI.csv`-də “Yeni rejim”i 18 Faza 2 rejim
 
 | Paket | Tapşırıq | Şəkilsiz / yalnız UI | Mövcud kitabxanadan | **Yeni fayl** (ilk istifadəçi) |
 |---|---|---|---|---|
-| A — L1 | 121 | 22 | böyük hissə (fon + masa personajları) | **28** giriş |
-| B — R1 | 55 | 5 | lövhə, qeyd kağızı, masa, qapı, çanta | **6** giriş (+ A-nın ortaq faylları) |
+| A — L1 | 121 | 22 | böyük hissə (fon + masa personajları) | **29** giriş |
+| B — R1 | 55 | 5 | lövhə, qeyd kağızı, masa, qapı, çanta | **5** giriş (+ A-nın ortaq faylları) |
 | C — S1/S3 | 44 | 17 | kafe/kurs fonu, personaj poza | **2** giriş (+ ortaq) |
 | D — W1 | 52 | 23 | telefon çərçivəsi, çat (UI) | **1** giriş (+ ortaq) |
 | E — S2 | 24 | 8 | `table_*`, qəhvə/süd/şəkər, fonlar | **1** giriş (+ ortaq) |
@@ -107,7 +107,7 @@ Pilotu şəkil istəməyənlər: L1.tap `d3_c05` (UI), S1.ozun `d2_c08` (`bg_cou
 | 39 | `food_set_8` | 2048×1024 şəffaf | A, B, E (`u6d4_c06, u6d8_c10, u6x_c12`) | çörək, su, şirə, şorba, tort dilimi, nimçə, çay stəkanı, qəhvə qabı |
 | 40 | `bg_cafe_tables_3` | 1024×1536 fon | A, B (`u6d5_c05, u6d5_c09, u6x_c10`) | 3 masa + vitrin (4 yer) |
 
-**Say:** P1 8 + P2 3 + P3 10 + P4 5 + P5 3 (+#30 bloklu) + P6 6 + P7 3 = **38 giriş**; #37 üç fon → **40 fayl**. Giriş sahibi: A 28 (L1-dən başqa ortaq: bayraq, sənəd, əşya), B 6 (#5, 8, 10, 13, 27 və bir ortaq), C 2 (#1,6), D 1 (#7), E 1 (#11).
+**Say:** P1 8 + P2 3 + P3 10 + P4 5 + P5 3 (+#30 bloklu) + P6 6 + P7 3 = **38 giriş**; #37 üç fon → **40 fayl**. Giriş sahibi: A 29 (bayraq, sənəd, əşya kimi ortaqlar daxil), B 5 (#5, 8, 10, 13, 27), C 2 (#1,6), D 1 (#7), E 1 (#11).
 
 ### Sahibdən gözlənən qərarlar
 - **D1 (U4 ailə foto):** albom 26 sətir ata, ana, nənə, baba, bacı, qardaş, qonşu şəkli istəyir. Qayda 26 (yeni personaj yoxdur) ilə ziddir. Seçim: (a) mövcud kast + 4 köməkçi “ailə üzvü” rolunda (bir ad = bir adam pozulmur, çünki adsız qalırlar); (b) sahib yalnız foto üçün adsız qohumlara icazə verir. Cavab gələnə qədər #30 yazılmır, U4 L1/R1 tapşırıqları `SCREENS_WAITING`-də qalır.
