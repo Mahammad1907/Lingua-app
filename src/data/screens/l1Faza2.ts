@@ -132,7 +132,7 @@ function spotOver(lesson: DesignLesson, id: string, main: Partial<ChoiceTask>, r
 
 /** train_3cars (1518×299): each car, and its blank door plate where the letter goes (measured on the file, 19 Dec 2026). */
 const CARS = [.165, .499, .833].map((x, i) => ({ x, y: .5, w: .32, h: .9, badge: [[.0702, .404, .738][i], .212] as [number, number] }));
-const cars = (letters: string[]): HotSpot[] => letters.map((option, i) => ({ option, ...CARS[i] }));
+export const cars = (letters: string[]): HotSpot[] => letters.map((option, i) => ({ option, ...CARS[i] }));
 /** lift_interior (1024×1536): the four round buttons, top to bottom (centre x .896, size .07 of the width). */
 const BUTTONS = [.297, .365, .432, .499].map(y => ({ x: .896, y, w: .07, h: .07 * 1024 / 1536 }));
 const lift = (numbers: string[]): HotSpot[] => numbers.map((option, i) => ({ option, ...BUTTONS[i] }));
