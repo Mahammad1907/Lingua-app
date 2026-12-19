@@ -542,6 +542,11 @@ const NEW_CONTENT = {
   // Faza 2 paket E (owner approved Faza 2 coding, 19 Dec 2026; FAZA2_ISBOLGUSU §2): the old voice card's rule, hint and
   // explanations stay word for word; the partner now answers and the learner acts on it. Waits in SCREENS_WAITING.
   d3_c10: 'S2.sec (Faza 2, 19 Dec 2026, FAZA2_ISBOLGUSU §2): the name question is answered and the right name card given (voice + act.pick).',
+  // Faza 4 G4 (S) (owner approved Faza 4 coding, 19 Dec 2026; HAZIRLIQ §1): Bölmə 2 choice cards onto approved S1 modes.
+  u2d3b_c11: 'S1.sekil (Faza 4, 19 Dec 2026, CSV): hearing a brand spelled becomes saying it from a card on a call to Lamir (choice → voice).',
+  u2d4_c03: 'S1.cavab (Faza 4, 19 Dec 2026, CSV): understanding “How do you spell it?” becomes answering it with the letters (choice → voice).',
+  u2d3b_c16: 'S1.sekil (Faza 4, 19 Dec 2026, CSV): matching letters to readings becomes saying a door code from a card on a call to Lamir (match → voice).',
+  b2_d6_p3: 'S1.cavab pool (Faza 4, 19 Dec 2026, CSV): choosing the missing “at” becomes saying your own email to Nora (choice → voice).',
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
 const SAME_CONTENT = { 'W1.sesli': [[], []], 'W1.cavab': [[], []], 'W1.qaralama': [[], []], 'S1.cavab': [S1_NEW_TEXT, S1_NEW_KEYS], 'S1.basla': [S1_NEW_TEXT, S1_NEW_KEYS], 'S3.budaq': [S3_NEW_TEXT, S3_NEW_KEYS] };
@@ -1529,6 +1534,7 @@ W1F2.tests({ screenProblems, overrides: SCREEN_OVERRIDES, withScreens, rawDesign
     unit2c: require('../src/data/screens/unit2c.ts').unit2PackC,
     l1u1: require('../src/data/screens/l1Faza2.ts').l1Unit1Screens,
     l1u2: require('../src/data/screens/l1Faza2.ts').l1Unit2Screens,
+    unit2s: require('../src/data/screens/unit2_s.ts').unit2SScreens, // Faza 4 G4 (S)
   };
   for (const [u, list] of Object.entries(require('../src/data/screens/w1Faza2.ts').W1_FAZA2)) src[`w1_${u}`] = list;
   for (const [u, list] of Object.entries(require('../src/data/screens/askModes.ts').askModeScreens)) src[`ask_${u}`] = list;

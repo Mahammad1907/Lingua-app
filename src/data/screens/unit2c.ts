@@ -9,15 +9,15 @@ import type { ScreenOverride } from './index';
 /** How speech recognition may write a spoken letter: the letter itself, or its English name as a word (“ef el ex en” —
  *  checked 19 Dec 2026 against the grader; a real phone's recognizer still has to be tried). Only the letters' own names:
  *  “and” / “in” for N stay unknown (“Yoxlanmadı”, never wrong), “xe” stays the X slip below. */
-const NAMES: Record<string, string> = { F: 'ef|eff', L: 'el|ell', X: 'ex|eks', N: 'en', M: 'em', S: 'es|ess' };
+const NAMES: Record<string, string> = { F: 'ef|eff', L: 'el|ell', X: 'ex|eks', N: 'en', M: 'em', S: 'es|ess', B: 'bee', P: 'pee', G: 'gee', C: 'see|cee', W: 'double ?(?:u|you)' };
 const letter = (l: string) => (NAMES[l] ? `(?:${l.toLowerCase()}|${NAMES[l]})` : l.toLowerCase());
 /** The letters said one by one — the letter or its name (above), any spacing or commas, “It's …” before them allowed. */
-const code = (...letters: string[]) => String.raw`^\s*(?:it'?s\s+|it\s+is\s+)?` + letters.map(letter).join(String.raw`[\s,.-]*`) + String.raw`\s*[.!]?\s*$`;
+export const code = (...letters: string[]) => String.raw`^\s*(?:it'?s\s+|it\s+is\s+)?` + letters.map(letter).join(String.raw`[\s,.-]*`) + String.raw`\s*[.!]?\s*$`;
 /** X read as in the Azerbaijani alphabet (“xe”) — the one slip the old card warned about. */
 const XE = String.raw`\bxe\b`;
 
-const shown = (marks: string[]): VoiceTask['shown'] => ({ art: 'codeCard', marks });
-const said = (marks: string[]) => `${marks.join(', ')}.`;
+export const shown = (marks: string[]): VoiceTask['shown'] => ({ art: 'codeCard', marks });
+export const said = (marks: string[]) => `${marks.join(', ')}.`;
 
 const MAIN = ['F', 'L', 'X', 'N'], REVIEW = ['N', 'F', 'M', 'S'];
 

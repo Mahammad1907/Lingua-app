@@ -34,6 +34,7 @@ SCREEN_OVERRIDES[1] = { ...SCREEN_OVERRIDES[1], ...l1Unit1Screens };
 SCREEN_OVERRIDES[2] = { ...SCREEN_OVERRIDES[2], ...l1Unit2Screens };
 // Faza 2 paket E (S2.sec, S2.qeyd): added to their units' lists (askModes.ts).
 for (const [u, list] of Object.entries(askModeScreens)) SCREEN_OVERRIDES[+u] = { ...SCREEN_OVERRIDES[+u], ...list };
+import { unit2SScreens } from './unit2_s'; SCREEN_OVERRIDES[2] = { ...SCREEN_OVERRIDES[2], ...unit2SScreens }; // Faza 4 G4 (S): Bölmə 2 speaking
 
 /** The unit's overrides when its switch is on, without the ones still waiting (SCREENS_WAITING). */
 const overridesOf = (lesson: DesignLesson, on: Switch, waiting: ReadonlySet<string>) => {
