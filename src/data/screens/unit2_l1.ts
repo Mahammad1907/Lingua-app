@@ -378,7 +378,7 @@ export const unit2L1Screens: Record<string, ScreenOverride> = {
   }),
   u2d8_c03: tapOver('u2d8_c03', {
     title: 'Səsli mesajlar', why: LAST_Q, hint: 'Hər mesajı sonuna qədər dinlə: sualın sonundakı iki sözə qulaq as.',
-    prompt: 'Kursun ziyafət çatına üç səsli mesaj gəlib.\nBiri qonaq siyahısı üçün sənin soyadını öyrənmək istəyir. Dinlə və onun mesajına toxun.',
+    prompt: 'Kursun ziyafət çatına üç səsli mesaj gəlib.\nBiri sənin soyadını öyrənmək istəyir. Dinlə və ona toxun.',
     tap: { stage: 'chat', group: 'Ziyafət', members: 18, react: '😊', narrowNote: 'Kim soyadını soruşur? Diqqətlə dinlə.', targets: [
       { label: '{G}', who: 'G', voice: 'girl', line: 'How old are you?' },
       { label: 'Qeydiyyatçı', who: 'other', face: 'glasses', voice: 'strangerF', line: "What's your last name?" },
