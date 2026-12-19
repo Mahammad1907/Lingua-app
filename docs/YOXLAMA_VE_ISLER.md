@@ -23,6 +23,9 @@ Son yenilənmə: **19 dekabr 2026 (Faza 1 bitdi: 8 pilot tapşırıq açıqdır,
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
+### 🆕 19 Dek 2026 (Faza 2 pilotları və Faza 3 köçürmələri — hələ bağlıdır; yalnız brauzerdə yoxlanıb, telefonda heç nə yoxlanmayıb)
+- [ ] **W1 çat balonu, qısa mesaj:** “Hi! How are you?” (Faza 1, `d4_c06`) və “You too!” (`d3_p2`, cavab halı) brauzerdə dar balonda iki sətrə bölünür. Brauzerdə tətbiqin şrifti yüklənmir (serif görünür), ona görə səbəb bilinmir. Telefonda tətbiqin öz şrifti ilə də bölünürsə, balonun eninə baxılacaq (sahib, 19 Dek 2026: hələlik kod dəyişmir).
+
 ### 🆕 19 Dek 2026 (Faza 1 pilotu açıqdır) — telefonda baxılacaq (yalnız vebdə yoxlanıb; telefonda heç nə yoxlanmayıb)
 8 tapşırığın hamısı açıqdır (`SCREENS_WAITING` boş). Son ekran şəkilləri: `docs/ekran-v2/faza1/ekranlar/yekun/` (360×640 və 390×844).
 - [ ] **S1.basla `d4_c11`:** “Səhər kursun qapısında İloranı görürsən. Söhbəti sən başlat…”; birinci sən danışırsan, İlora cavab verir; başda “Mətni göstər” yoxdur; cavabdan sonra gülümsəmə.
