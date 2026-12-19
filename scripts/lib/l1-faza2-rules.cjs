@@ -32,6 +32,8 @@ const rules = {
   // L1 “Tap” (Faza 2, d3_c05): voice messages in a group chat; the learner taps the one the task asks for.
   'L1.tap'(t) {
     const g = t.tap;
+    // Faza 4 G3 (19 Dec 2026): “Səhnədə tap” on a real picture — the places the line names (SpotBoard, the scene pictures).
+    if (t.type === 'choice' && !g && t.hotspots) return spotRule(t, 'L1.tap', SCENE_ART);
     if (t.type !== 'choice' || !g) return ['L1.tap = choice + tap'];
     const out = [];
     if (t.audio || t.heard || t.chatPick || t.give || t.prepare || t.gap) out.push('L1.tap-da audio / heard / chatPick / give / prepare / gap olmaz — sətirlər tap.targets-dədir');
@@ -92,22 +94,27 @@ const rules = {
     if (!c.title?.trim()) out.push('L1.qeyd: videonun adı (title) yoxdur');
     return out;
   },
-  'L1.ferq'(t) { return spotRule(t, 'L1.ferq', 'train_3cars', 3); },
-  'L1.qerar'(t) { return spotRule(t, 'L1.qerar', 'lift_interior', 4); },
+  'L1.ferq'(t) { return spotRule(t, 'L1.ferq', ['train_3cars', 'bg_gym_lockers']); },
+  'L1.qerar'(t) { return spotRule(t, 'L1.qerar', ['lift_interior']); },
 };
 
 /** L1 “Fərqi eşit” (train cars) / “Son qərar” (lift buttons): the task's audio, in the speaker's own named voice; the options
  *  are places on the real picture, measured on the file. */
-const SPOT_ART = { train_3cars: 1, lift_interior: 1 };
+/** Each picture and how many places it has (train cars, lift buttons, lockers, gates, mats — counted on the files). */
+const SPOT_ART = { train_3cars: 3, lift_interior: 4, bg_gym_lockers: 4, bg_airport_board: 4, mats_numbered_blank_4: 4 };
+const SPOT_UNIT = { train_3cars: 'vaqon', lift_interior: 'düymə', bg_gym_lockers: 'dolab', bg_airport_board: 'qapı', mats_numbered_blank_4: 'döşək' };
+/** L1.tap on a picture (Faza 4): the scene pictures of Bölmə 2. */
+const SCENE_ART = ['bg_gym_lockers', 'bg_airport_board', 'mats_numbered_blank_4'];
 const says = (text, line) => new RegExp(`(^|[^\\p{L}])${bare(line).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\p{L}]|$)`, 'u').test(text);
-function spotRule(t, mode, art, n) {
+function spotRule(t, mode, arts) {
   const h = t.hotspots;
   if (t.type !== 'choice' || !h) return [`${mode} = choice + hotspots`];
   const out = [];
   if (t.tap || t.give || t.chatPick || t.prepare || t.gap || t.spots || t.map || t.drawn || t.sheet || t.menu) out.push(`${mode}-də tap / give / chatPick / prepare / gap / spots / map / drawn / sheet / menu olmaz`);
-  if (!SPOT_ART[h.art]) out.push(`${mode}: naməlum şəkil “${h.art}”`);
-  else if (h.art !== art) out.push(`${mode}: şəkil ${art} olmalıdır, datada ${h.art}`);
-  if (h.spots.length !== n) out.push(`${mode}: ${n} yer (şəkildə ${n} ${art === 'lift_interior' ? 'düymə' : 'vaqon'} var)`);
+  const n = SPOT_ART[h.art];
+  if (!n) out.push(`${mode}: naməlum şəkil “${h.art}”`);
+  else if (!arts.includes(h.art)) out.push(`${mode}: şəkil ${arts.join(' / ')} olmalıdır, datada ${h.art}`);
+  else if (h.spots.length !== n) out.push(`${mode}: ${n} yer (şəkildə ${n} ${SPOT_UNIT[h.art]} var)`);
   if (!h.unit?.trim()) out.push(`${mode}: unit (ekran oxuyucu üçün) yoxdur`);
   const opts = h.spots.map(x => x.option);
   if (new Set(opts).size !== opts.length) out.push('hər yerin ayrı variantı');

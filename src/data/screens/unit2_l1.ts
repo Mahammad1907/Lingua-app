@@ -67,6 +67,25 @@ function tapOver(id: string, main: Partial<ChoiceTask>, review: Partial<ChoiceTa
   return { ...rest, ...main, screen: 'L1.tap', review: { title: main.title, ...review, screen: 'L1.tap' } } as ScreenOverride;
 }
 
+
+/** Bölmə 2's scene pictures (Faza 4, measured on the files 19 Dec 2026): each place's centre and size, and its blank plate
+ *  where code draws the number / letter (badge). Lockers: the four doors and their plates; gates: the four gate frames and
+ *  the plates over them; mats: the four mats seen from above and the small label at each one's foot. */
+const LOCKERS = [.237, .416, .596, .775].map(x => ({ x, y: .475, w: .16, h: .42, badge: [x, .31] as [number, number] }));
+const GATES = [.292, .492, .692, .892].map(x => ({ x, y: .585, w: .17, h: .25, badge: [x, .478] as [number, number] }));
+const MATS = [.146, .384, .621, .858].map((x, i) => ({ x, y: .49, w: .19, h: .64, badge: [[.201, .439, .676, .913][i], .792] as [number, number] }));
+const place = (at: typeof LOCKERS, options: string[]) => options.map((option, i) => ({ option, ...at[i] }));
+type Spot = { art: 'bg_gym_lockers' | 'bg_airport_board' | 'mats_numbered_blank_4'; unit: string; at: typeof LOCKERS; options: string[] };
+/** A choice on a scene picture (SpotBoard): the line is the task's audio, said by `sub` in the strangerF voice (not pictured). */
+function onPicture(screen: 'L1.tap' | 'L1.ferq', main: Omit<ChoiceTask, 'id' | 'number' | 'type' | 'options' | 'variants'> & { spot: Spot; sub: string; variants: ChoiceTask['variants'] },
+  review: typeof main): ScreenOverride {
+  const side = ({ spot, sub, ...rest }: typeof main) => ({ ...rest, screen, options: spot.options,
+    heard: { who: 'other' as const, sub, voice: 'strangerF' as const },
+    hotspots: { art: spot.art, unit: spot.unit, spots: place(spot.at, spot.options) } });
+  return { type: 'choice', ...side(main), review: side(review) } as unknown as ScreenOverride;
+}
+const no = (option: string, short: string, right: string, reason: string, rule: string, example: string) => pick(option, short, ex(right, reason, rule, example), 'hearing');
+
 const PHONE_Q = 'What’s your phone number? — Telefon nömrən nədir?';
 const CHECK_Q = 'Is that right? — Düzdür? (yoxlama sualı)';
 const EMAIL_Q = 'What’s your email? / Email, please. — E-poçtunu istəyir.';
@@ -379,6 +398,84 @@ export const unit2L1Screens: Record<string, ScreenOverride> = {
     variants: [
       pick('Kafe işçisi', 'Kafe işçisi telefon nömrəni soruşur. E-poçtu soruşan başqasıdır.', ex("Qadın — Excuse me, what's your email? Thanks!", 'Kafe işçisi “phone number” dedi. Qadının sualının sonunda isə “email” var.', "What's your email? — e-poçt; What's your phone number? — nömrə.", "What's your email?"), 'hearing'),
       pick('{G}', '{G} halını soruşur. E-poçtu soruşan başqasıdır.', ex("Qadın — Excuse me, what's your email? Thanks!", '{G} “How are you?” dedi: halını soruşur. Qadının sualının sonunda isə “email” var.', "How are you? — hal; What's your email? — e-poçt.", "What's your email?"), 'hearing'),
+    ],
+  }),
+
+  // ── Scene pictures (Faza 4, 19 Dec 2026): the lockers, the airport gates, the mats. ──
+  u2d7a_c12: onPicture('L1.tap', {
+    title: 'Dolabını tap', why: '“seventeen” — 17.', hint: 'Sözün sonuna qulaq as: “teen” var, yoxsa yox?', audio: 'Seventeen.', answer: '17',
+    prompt: 'İdman zalının soyunma otağındasan. Qəbuldakı qadın sənin dolabını deyir.\nDinlə və dolabına toxun.',
+    spot: { art: 'bg_gym_lockers', unit: 'Dolab', at: LOCKERS, options: ['16', '7', '17', '10'] }, sub: 'Qəbuldakı qadın',
+    variants: [
+      no('16', '16 — sixteen, səsdə başqa rəqəm var.', '17', 'Səsdə “seventeen” deyilir: seven + teen — 17.', 'sixteen — 16; seventeen — 17.', 'Seventeen.'),
+      no('7', '7 — seven: səsdə sonunda “teen” də var.', '17', '“seven” 7-dir, “seventeen” isə 17.', 'seven — 7; seventeen — 17.', 'Seventeen.'),
+      no('10', '10 — ten, səsdə başqa rəqəm var.', '17', 'Səsdə “seventeen” deyilir — 17.', 'ten — 10; seventeen — 17.', 'Seventeen.'),
+    ],
+  }, {
+    title: 'Dolabını tap', why: '“nineteen” — 19.', hint: 'Sözün sonuna qulaq as: “teen” var, yoxsa yox?', audio: 'Nineteen.', answer: '19',
+    prompt: 'Hovuzun soyunma otağındasan. Qəbuldakı qadın sənin dolabını deyir.\nDinlə və dolabına toxun.',
+    spot: { art: 'bg_gym_lockers', unit: 'Dolab', at: LOCKERS, options: ['9', '18', '19', '10'] }, sub: 'Qəbuldakı qadın',
+    variants: [
+      no('9', '9 — nine: səsdə sonunda “teen” də var.', '19', '“nine” 9-dur, “nineteen” isə 19.', 'nine — 9; nineteen — 19.', 'Nineteen.'),
+      no('18', '18 — eighteen, səsdə başqa rəqəm var.', '19', 'Səsdə “nineteen” deyilir — 19.', 'eighteen — 18; nineteen — 19.', 'Nineteen.'),
+      no('10', '10 — ten, səsdə başqa rəqəm var.', '19', 'Səsdə “nineteen” deyilir — 19.', 'ten — 10; nineteen — 19.', 'Nineteen.'),
+    ],
+  }),
+  u2d7b_c07: onPicture('L1.ferq', {
+    title: 'Dolabı tap', why: 'thir-TEEN — 13: vurğu sondadır.', hint: 'Vurğuya qulaq as: sonda güclüdürsə “teen”, əvvəldə güclüdürsə “ty”.', audio: 'Thirteen.', answer: '13',
+    prompt: 'İdman zalında qəbuldakı qadın sənin dolabının nömrəsini deyir.\nDinlə və dolabına toxun.',
+    spot: { art: 'bg_gym_lockers', unit: 'Dolab', at: LOCKERS, options: ['30', '13', '40', '14'] }, sub: 'Qəbuldakı qadın',
+    variants: [
+      no('30', '30 — thirty: vurğu əvvəldədir, səsdə isə sondadır.', '13', 'Səsdə “thir-TEEN” deyilir: vurğu sonda — 13.', 'thir-TEEN — 13; THIR-ty — 30.', 'Thirteen.'),
+      no('40', '40 — forty, səsdə başqa rəqəm var.', '13', 'Səsdə “thirteen” deyilir — 13.', 'thir-TEEN — 13; FOR-ty — 40.', 'Thirteen.'),
+      no('14', '14 — fourteen, səsdə başqa rəqəm var.', '13', 'Səsdə “thirteen” deyilir — 13.', 'thirteen — 13; fourteen — 14.', 'Thirteen.'),
+    ],
+  }, {
+    title: 'Dolabı tap', why: 'four-TEEN — 14: vurğu sondadır.', hint: 'Vurğuya qulaq as: sonda güclüdürsə “teen”, əvvəldə güclüdürsə “ty”.', audio: 'Fourteen.', answer: '14',
+    prompt: 'Hovuzda qəbuldakı qadın sənin dolabının nömrəsini deyir.\nDinlə və dolabına toxun.',
+    spot: { art: 'bg_gym_lockers', unit: 'Dolab', at: LOCKERS, options: ['40', '14', '15', '50'] }, sub: 'Qəbuldakı qadın',
+    variants: [
+      no('40', '40 — forty: vurğu əvvəldədir, səsdə isə sondadır.', '14', 'Səsdə “four-TEEN” deyilir: vurğu sonda — 14.', 'four-TEEN — 14; FOR-ty — 40.', 'Fourteen.'),
+      no('15', '15 — fifteen, səsdə başqa rəqəm var.', '14', 'Səsdə “fourteen” deyilir — 14.', 'fourteen — 14; fifteen — 15.', 'Fourteen.'),
+      no('50', '50 — fifty, səsdə başqa rəqəm var.', '14', 'Səsdə “fourteen” deyilir — 14.', 'four-TEEN — 14; FIF-ty — 50.', 'Fourteen.'),
+    ],
+  }),
+  u2d7b_c15: onPicture('L1.tap', {
+    title: 'Döşəyini tap', why: 'thirty-two — 32: əvvəl onluq, sonra tək rəqəm.', hint: 'Əvvəl onluğa, sonra tək rəqəmə qulaq as.', audio: 'Thirty-two.', answer: '32',
+    prompt: 'Yoqa zalındasan, döşəklər nömrəlidir. Müəllim sənin döşəyini deyir.\nDinlə və döşəyinə toxun.',
+    spot: { art: 'mats_numbered_blank_4', unit: 'Döşək', at: MATS, options: ['23', '32', '30', '22'] }, sub: 'Müəllim',
+    variants: [
+      no('23', '23 — twenty-three: rəqəmlər yerini dəyişib.', '32', 'Səsdə “thirty-two” deyilir: əvvəl 30, sonra 2.', 'thirty-two — 32; twenty-three — 23.', 'Thirty-two.'),
+      no('30', '30 — thirty: səsdə sonra “two” da var.', '32', '“thirty” 30-dur, “thirty-two” isə 32.', 'thirty — 30; thirty-two — 32.', 'Thirty-two.'),
+      no('22', '22 — twenty-two: səsdə onluq başqadır.', '32', 'Səsdə “thirty-two” deyilir — 32.', 'twenty-two — 22; thirty-two — 32.', 'Thirty-two.'),
+    ],
+  }, {
+    title: 'Döşəyini tap', why: 'forty-one — 41: əvvəl onluq, sonra tək rəqəm.', hint: 'Əvvəl onluğa, sonra tək rəqəmə qulaq as.', audio: 'Forty-one.', answer: '41',
+    prompt: 'İdman zalında məşq başlayır, döşəklər nömrəlidir. Müəllim sənin döşəyini deyir.\nDinlə və döşəyinə toxun.',
+    spot: { art: 'mats_numbered_blank_4', unit: 'Döşək', at: MATS, options: ['14', '41', '40', '11'] }, sub: 'Müəllim',
+    variants: [
+      no('14', '14 — fourteen: rəqəmlər yerini dəyişib.', '41', 'Səsdə “forty-one” deyilir: əvvəl 40, sonra 1.', 'forty-one — 41; fourteen — 14.', 'Forty-one.'),
+      no('40', '40 — forty: səsdə sonra “one” da var.', '41', '“forty” 40-dır, “forty-one” isə 41.', 'forty — 40; forty-one — 41.', 'Forty-one.'),
+      no('11', '11 — eleven, səsdə başqa rəqəm var.', '41', 'Səsdə “forty-one” deyilir — 41.', 'eleven — 11; forty-one — 41.', 'Forty-one.'),
+    ],
+  }),
+  u2d3b_c07: onPicture('L1.tap', {
+    title: 'Qapını tap', why: 'J — “cey”.', hint: '“ci” ilə “cey”i ayır: sonunda “ey” var, yoxsa yox?', audio: 'J, four.', answer: 'J4',
+    prompt: 'Hava limanındasan, uçuşa az qalıb. Elan sənin qapını deyir.\nDinlə və qapına toxun.',
+    spot: { art: 'bg_airport_board', unit: 'Qapı', at: GATES, options: ['G4', 'J4', 'A4', 'E4'] }, sub: 'Hava limanında elan',
+    variants: [
+      no('G4', 'G “ci” oxunur, səsdə “cey” var.', 'J4', 'Səsdəki “cey” — J-dir, sonra “four” — 4.', 'J — cey; G — ci.', 'J, four.'),
+      no('A4', 'A “ey” oxunur, səsdə “cey” var.', 'J4', 'Səsdəki “cey” — J-dir.', 'J — cey; A — ey.', 'J, four.'),
+      no('E4', 'E “i” oxunur, səsdə “cey” var.', 'J4', 'Səsdəki “cey” — J-dir.', 'J — cey; E — i.', 'J, four.'),
+    ],
+  }, {
+    title: 'Qapını tap', why: 'G — “ci”.', hint: '“ci” ilə “cey”i ayır: sonunda “ey” var, yoxsa yox?', audio: 'G, two.', answer: 'G2',
+    prompt: 'Başqa terminaldasan. Elan sənin qapını deyir.\nDinlə və qapına toxun.',
+    spot: { art: 'bg_airport_board', unit: 'Qapı', at: GATES, options: ['J2', 'E2', 'G2', 'I2'] }, sub: 'Hava limanında elan',
+    variants: [
+      no('J2', 'J “cey” oxunur, səsdə “ci” var.', 'G2', 'Səsdəki “ci” — G-dir, sonra “two” — 2.', 'G — ci; J — cey.', 'G, two.'),
+      no('E2', 'E “i” oxunur, səsdə “ci” var.', 'G2', 'Səsdəki “ci” — G-dir.', 'G — ci; E — i.', 'G, two.'),
+      no('I2', 'I “ay” oxunur, səsdə “ci” var.', 'G2', 'Səsdəki “ci” — G-dir.', 'G — ci; I — ay.', 'G, two.'),
     ],
   }),
 

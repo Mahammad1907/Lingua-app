@@ -359,13 +359,13 @@ Mövcud şəkillərlə qapanan hər şey (fonlar `bg_registration_desk`, `lift_i
 | # | Fayl | Ölçü | Fon | Hədəf | KB (təxmini) | İşlədən tapşırıqlar |
 |---|---|---|---|---|---|---|
 | Y01 | `bg_bus_stop.png` | 1024×1536 | fon | **tətbiqin içində** `assets/art/places/bg_bus_stop.webp` (sahib, 19 Dek 2026; gəlib) | 60–100 | 6: `u2d1b_c05`, `u2d1b_c03`, `u2d1b_c07`, `u2d1b_c08`, `u2d1b_c10`, `u2d1b_c11` |
-| Y02 | `bg_course_hallway.png` | 1024×1536 | fon | `images-remote/shared/` (yüklənən; `remoteImageFiles.ts`-də `units: [2]`) | 60–100 | 1: `u2d5_c09` |
+| Y02 | `bg_course_hallway.png` | 1024×1536 | fon | **tətbiqin içində** `assets/art/places/bg_course_hallway.webp` (sahib təsdiqi, 19 Dek 2026) | 60–100 | 1: `u2d5_c09` |
 | Y03 | `bg_gym_lockers.png` | 1024×1536 | fon | **tətbiqin içində** `assets/art/places/bg_gym_lockers.webp` (sahib, 19 Dek 2026; gəlib) | 60–100 | 6: `u2d1a_c09`, `u2d7a_c03`, `u2d7a_c05`, `u2d7a_c12`, `u2d7b_c05`, `u2d7b_c07` |
 | Y04 | `locker_lock_blank.png` | 512×512 | şəffaf | **tətbiqin içində** `assets/art/props/locker_lock_blank.webp` (gəlib) | ≈15–25 | 3: `u2d7a_c05`, `u2d7a_c15`, `u2d7b_c05` |
-| Y05 | `bg_gym_reception.png` | 1024×1536 | fon | `images-remote/shared/` (yüklənən; `remoteImageFiles.ts`-də `units: [2]`) | 60–100 | 5: `u2d5_c14`, `u2d7a_c07`, `u2d7a_c17`, `u2d7a_c13`, `u2d7b_c09` |
-| Y06 | `docs_blank_8.png` | 2048×1024 | şəffaf (4×2 şəbəkə, hər əşya ayrı, aralarında boş sahə) | `images-remote/shared/` (yüklənən; `remoteImageFiles.ts`-də `units: [2]`) | ≈80–120 | 6: `u2d3a_c08`, `u2d3c_c07`, `u2d3c_c12`, `u2d4_c10`, `u2d4_c13`, `u2d7b_c11` |
-| Y07 | `key_tags_4.png` | 1024×512 | şəffaf | `images-remote/shared/` (yüklənən; `remoteImageFiles.ts`-də `units: [2]`) | ≈30–45 | 4: `u2d4_c14`, `u2d7a_c03`, `u2d7a_c11`, `u2d7a_c13` |
-| Y08 | `bg_hotel_room.png` | 1024×1536 | fon | `images-remote/shared/` (yüklənən; `remoteImageFiles.ts`-də `units: [2]`) | 60–100 | 2: `u2d3a_c06`, `u2d3b_c15` |
+| Y05 | `bg_gym_reception.png` | 1024×1536 | fon | **tətbiqin içində** `assets/art/places/bg_gym_reception.webp` (sahib təsdiqi, 19 Dek 2026) | 60–100 | 5: `u2d5_c14`, `u2d7a_c07`, `u2d7a_c17`, `u2d7a_c13`, `u2d7b_c09` |
+| Y06 | `docs_blank_8.png` | 2048×1024 | şəffaf (4×2 şəbəkə, hər əşya ayrı, aralarında boş sahə) | **tətbiqin içində** `assets/art/props/docs_blank_8.webp` (sahib təsdiqi, 19 Dek 2026) | ≈80–120 | 6: `u2d3a_c08`, `u2d3c_c07`, `u2d3c_c12`, `u2d4_c10`, `u2d4_c13`, `u2d7b_c11` |
+| Y07 | `key_tags_4.png` | 1024×512 | şəffaf | **tətbiqin içində** `assets/art/props/key_tags_4.webp` (sahib təsdiqi, 19 Dek 2026) | ≈30–45 | 4: `u2d4_c14`, `u2d7a_c03`, `u2d7a_c11`, `u2d7a_c13` |
+| Y08 | `bg_hotel_room.png` | 1024×1536 | fon | **tətbiqin içində** `assets/art/places/bg_hotel_room.webp` (sahib təsdiqi, 19 Dek 2026) | 60–100 | 2: `u2d3a_c06`, `u2d3b_c15` |
 | Y09 | `bg_airport_board.png` | 1024×1536 | fon | **tətbiqin içində** `assets/art/places/bg_airport_board.webp` (sahib, 19 Dek 2026; gəlib) | 60–100 | 4: `u2d3b_c07`, `u2d3c_c05`, `u2d3c_c09`, `u2d3c_c12` |
 | Y10 | `mats_numbered_blank_4.png` | 1024×768 | fon | **tətbiqin içində** `assets/art/places/mats_numbered_blank_4.webp` (sahib, 19 Dek 2026; gəlib) | ≈50–80 | 1: `u2d7b_c15` |
 | Y11 | `cake_birthday_blank.png` | 512×512 | şəffaf | **tətbiqin içində** `assets/art/props/cake_birthday_blank.webp` (gəlib) | ≈15–25 | 1: `u2d7b_c12` |
@@ -374,7 +374,7 @@ Mövcud şəkillərlə qapanan hər şey (fonlar `bg_registration_desk`, `lift_i
 | Y14 | `postcard_blank.png` | 768×512 | şəffaf | **tətbiqin içində** `assets/art/props/postcard_blank.webp` (gəlib) | ≈15–25 | 1: `u2d4_c16` |
 
 Cəmi: **9 yüklənən** (≈ 0,5–0,8 MB) + **5 tətbiqdəki** (≈ 0,1 MB). Qərar lazımdır: `remoteImageFiles.ts`-in indiki büdcəsi (sahib planı ≈185 KB, salat/sendviç üçün 300 KB) U5–U6 üçündür; Bölmə 2 üçün yeni büdcə təyin olunmalıdır.
-**Yeniləmə (19 Dek 2026, sahib):** Y01, Y03, Y09, Y10 (L1 hotspot fonları) və Y04, Y11–Y14 gəlib, WebP-ə çevrilib və **tətbiqin içindədir**: 4 fon cəmi 317 270 bayt, 5 əşya cəmi 87 012 bayt. Y02, Y05–Y08 `docs/ekran-v2/vizual/chatgpt/yeni/`-dədir; saxlanma yeri (tətbiqdə / yüklənən) sahib qərarını gözləyir.
+**Yeniləmə (19 Dek 2026, sahib):** Y01, Y03, Y09, Y10 (L1 hotspot fonları) və Y04, Y11–Y14 gəlib, WebP-ə çevrilib və **tətbiqin içindədir**: 4 fon cəmi 317 270 bayt, 5 əşya cəmi 87 012 bayt. Y02, Y05–Y08 də sonra tətbiqin içinə alındı (sahib təsdiqi, 19 Dek 2026). L1 hotspot: dolablar, hava limanı qapıları və döşəklər SpotBoard-a qoşulub (Faza 4 G3, koordinatlar fayllarda ölçülüb).
 
 ### Promptlar
 

@@ -569,6 +569,10 @@ const NEW_CONTENT = {
   u2d3a_c06: 'L1.qeyd: the letter tiles become a video subtitle (a TV channel said in a video).',
   u2d3b_c15: 'L1.qeyd: the letter tiles become a video subtitle (a news channel said in a video).',
   u2d5_c15: 'L1.tap table (coordinator 19 Dec 2026, instead of L1.kime): tapping who greets the man (Mr.) / the woman (Ms.) teacher.',
+  u2d7a_c12: 'L1.tap on a picture: the scene list “Səhnədə tap” becomes tapping your locker on the real lockers (bg_gym_lockers).',
+  u2d7b_c07: 'L1.ferq on the lockers: the sequence choice becomes one -teen / -ty locker number heard and tapped.',
+  u2d7b_c15: 'L1.tap on a picture: the number choice becomes tapping your numbered mat (mats_numbered_blank_4).',
+  u2d3b_c07: 'L1.tap on a picture: the scene list becomes tapping your gate on the airport picture (bg_airport_board).',
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
 const SAME_CONTENT = { 'W1.sesli': [[], []], 'W1.cavab': [[], []], 'W1.qaralama': [[], []], 'S1.cavab': [S1_NEW_TEXT, S1_NEW_KEYS], 'S1.basla': [S1_NEW_TEXT, S1_NEW_KEYS], 'S3.budaq': [S3_NEW_TEXT, S3_NEW_KEYS] };

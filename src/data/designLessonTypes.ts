@@ -115,7 +115,7 @@ export interface GivePerson { label: string; art: GiveArt; voice: (typeof GIVE_A
  *  size, as parts of the picture (measured on the file); `badge`: where the option's letter / number sits, if not the centre. */
 export interface HotSpot { option: string; x: number; y: number; w: number; h: number; badge?: [number, number] }
 /** `unit`: what a spot is, for the screen reader (“Vaqon”, “Düymə”). */
-export interface Hotspots { art: 'train_3cars' | 'lift_interior'; unit: string; spots: HotSpot[] }
+export interface Hotspots { art: 'train_3cars' | 'lift_interior' | 'bg_gym_lockers' | 'bg_airport_board' | 'mats_numbered_blank_4'; unit: string; spots: HotSpot[] }
 export interface TapTarget { label: string; who: Who; face?: 'bun' | 'glasses' | 'cafeman'; voice: GivePerson['voice']; line: string;
   /** stage 'table': the person's table pose (its voice is GIVE_ART_VOICE's — check-screens). */ art?: GiveArt }
 /** R1 “Kimə?” guest card: the picture (cut-out figure), what tells their situation (door, empty name badge, a line). */
