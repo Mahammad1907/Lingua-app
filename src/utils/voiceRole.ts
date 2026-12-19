@@ -31,6 +31,8 @@ export interface VoicedTask {
   prepare?: { thanks: { from: Who; text: string } };
   /** V2 S1.novbe: the two people at the table talk first, each in the voice the data names. */
   overheard?: { people: { label: string; voice: VoiceRole; line: string }[] };
+  /** L1 “Tap” (Faza 2): each target's line in the voice the data names. */
+  tap?: { targets: { voice: VoiceRole; line: string }[] };
   /** Match rows. “Söhbəti sırala / tamamla” (mode 'order'): en is only the turn number and az is the line; in the word
    *  version (utils/orderGaps) az is the missing word and `line` is the sentence with “___”. In other modes en is the line. */
   rows?: { en: string; az?: string; line?: string; from?: Who | 'me'; voice?: SV }[];
@@ -125,6 +127,8 @@ export function voicedLines(task: VoicedTask): { role: VoiceRole; text: string }
     if (target) add(target.voice, task.give.thanks);
   }
   if (task.type === 'choice' && task.prepare) add(roleOfWho(task.prepare.thanks.from, ctx), task.prepare.thanks.text);
+  // L1 “Tap” (Faza 2): each target's line in the voice the data names.
+  if (task.type === 'choice' && task.tap) for (const m of task.tap.targets) add(m.voice, m.line);
   // Zəng: the caller's reaction after a right answer (“Oh, OK!”, AUDIT_3 §7).
   if (task.type === 'choice' && task.callReact) add(roleOfWho(task.callReact.who, ctx), task.callReact.text);
   return out;

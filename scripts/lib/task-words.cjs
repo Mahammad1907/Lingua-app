@@ -40,7 +40,8 @@ const shown = t => [t.audio, ...quotes(t.prompt), t.type === 'voice' ? t.sample 
 function targets(t) {
   if (t.type === 'two') return Object.fromEntries(t.fields.map(f => [f.id, [f.rule.answers[0]]]));
   // V2 L1 “Kimə?”: the answer is a person; what the task tests is that person's line (“I'm not great.”).
-  const one = t.type === 'choice' ? (t.give ? t.give.people.filter(p => p.label === t.answer).map(p => p.line) : [t.answer])
+  // L1 “Tap” (Faza 2) the same way: the target's line.
+  const one = t.type === 'choice' ? (t.give ? t.give.people.filter(p => p.label === t.answer).map(p => p.line) : t.tap ? t.tap.targets.filter(m => m.label === t.answer).map(m => m.line) : [t.answer])
     : t.type === 'write' || t.type === 'voice' ? [t.rule.answers[0]]
     : t.type === 'drag' ? Object.values(t.answers || {})
     : t.type === 'profile' ? t.rows.map(r => r.answer)

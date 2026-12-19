@@ -1,0 +1,95 @@
+// V2 L1 “Fərqi eşit” / “Son qərar” (Faza 2, package A; pilots u2d3a_c12, u2d1a_c05, CODEX_MUZAKIRE_L1_ferq_qerar.md): the
+// line is heard in the lesson's own AudioPanel (as the old card), and the learner taps the place it names on a real picture:
+// a train car (train_3cars) or a lift button (lift_interior). Built from approved parts only (AGENTS 24, 28.5): the HD
+// picture, and over it UI only — a letter or number badge on the blank plate / button, the pick ring and the result colours
+// (purple picked, green right, red wrong, the right one shown after a practice miss). Nothing English is shown on it.
+import { Image } from 'expo-image';
+import { useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../../AppText';
+import type { HotSpot, Hotspots } from '../../../data/designLessonTypes';
+import { ART_MIN, useArtFit, useArtLayout } from '../fit';
+import GlowLine from '../GlowLine';
+import { SpeedPill } from '../parts';
+import { SoundButton } from '../TaskScreens';
+import { Tick } from './L1Boards';
+import { tapHaptic } from '../parts';
+import { d, font, overlay } from '../theme';
+
+const ART = {
+  train_3cars: require('../../../../assets/art/props/train_3cars.webp'),
+  lift_interior: require('../../../../assets/art/places/lift_interior.webp'),
+} as const;
+/** Each picture: its ratio (w/h), how wide it is drawn against the card (zoom), the point kept in view (fx, fy), the
+ *  card's height at art 1 and its smallest. The train is shown whole (a prop, its own ground shadow); the lift is a
+ *  close camera on its button panel. Measured on the files (19 Dec 2026). */
+const VIEW: Record<Hotspots['art'], { ratio: number; zoom: number; fx: number; fy: number; h: number; min: number; pad: number }> = {
+  train_3cars: { ratio: 1518 / 299, zoom: 1, fx: .5, fy: .5, h: 150, min: 110, pad: 14 },
+  lift_interior: { ratio: 1024 / 1536, zoom: 1.15, fx: 1, fy: .40, h: 270, min: 180, pad: 0 },
+};
+
+export function SpotBoard({ spots: hs, value, shown, onPick, mark, rightMark, disabled, playing, heard, onPlay, rate, onRate }: {
+  spots: Hotspots; value: string; /** Options still on (Kömək narrows). */ shown: string[];
+  onPick: (o: string) => void; mark?: 'correct' | 'wrong'; /** Shown as right (practice). */ rightMark?: string; disabled?: boolean;
+  /** The heard line's ▶ (the lesson's AudioPanel is not shown: the sound is part of the picture). */
+  playing: boolean; heard: boolean; onPlay: () => void; rate: number; onRate: () => void;
+}) {
+  const art = useArtFit(); const onArt = useArtLayout();
+  const [w, setW] = useState(0);
+  const v = VIEW[hs.art];
+  // The train is a wide prop shown whole: the card is as tall as the sound strip and the train under it (no empty band);
+  // the lift is a picture that shrinks with the card (art).
+  const H = hs.art === 'train_3cars' && w > 0 ? Math.round(TRAIN_TOP + (w - v.pad * 2) / v.ratio + v.pad)
+    : Math.max(v.min, Math.round(v.h * Math.max(art, ART_MIN)));
+  // The picture: as wide as the card (zoom) or, for the train, as wide as fits its height; placed so (fx, fy) stays in view.
+  const inner = Math.max(0, w - v.pad * 2);
+  const imgW = hs.art === 'train_3cars' ? Math.min(inner, (H - v.pad * 2) * v.ratio) : w * v.zoom;
+  const imgH = imgW / v.ratio;
+  const left = hs.art === 'train_3cars' ? (w - imgW) / 2 : Math.min(0, Math.max(w - imgW, w / 2 - v.fx * imgW));
+  const top = hs.art === 'train_3cars' ? H - v.pad - imgH : Math.min(0, Math.max(H - imgH, H / 2 - v.fy * imgH));
+  const at = (sp: HotSpot) => ({ x: left + sp.x * imgW, y: top + sp.y * imgH, w: sp.w * imgW, h: sp.h * imgH });
+  return <View onLayout={e => { onArt?.(e); setW(e.nativeEvent.layout.width); }} style={[st.card, hs.art === 'train_3cars' && st.light, { height: H }]}>
+    {w > 0 ? <Image source={ART[hs.art]} style={{ position: 'absolute', left, top, width: imgW, height: imgH }} contentFit="fill" accessible={false} /> : null}
+    {w > 0 ? hs.spots.map(sp => {
+      const r = at(sp); const off = !shown.includes(sp.option); const on = value === sp.option;
+      const ring = on ? (mark === 'correct' ? d.green : mark === 'wrong' ? d.red : d.purple) : rightMark === sp.option ? d.green : undefined;
+      const round = hs.art === 'lift_interior';
+      const b = sp.badge ? { x: left + sp.badge[0] * imgW, y: top + sp.badge[1] * imgH } : { x: r.x, y: r.y };
+      const size = round ? r.w : 30;
+      return <View key={sp.option} pointerEvents="box-none" style={StyleSheet.absoluteFill}>
+        <Pressable accessibilityRole="radio" accessibilityLabel={`${hs.unit} ${sp.option}`} accessibilityState={{ selected: on, disabled: disabled || off }}
+          disabled={disabled || off} hitSlop={round ? 8 : 0} onPress={() => { tapHaptic(); onPick(sp.option); }}
+          style={[st.hit, { left: r.x - r.w / 2, top: r.y - r.h / 2, width: r.w, height: r.h, borderRadius: round ? r.w / 2 : 14 },
+            ring && { borderColor: ring, borderWidth: 3 }, on && !mark && st.glow]} />
+        <View pointerEvents="none" style={[st.badge, { left: b.x - size / 2, top: b.y - size / 2, width: size, height: size, borderRadius: size / 2 },
+          round ? st.onButton : st.onPlate, on && { backgroundColor: ring ?? d.purple, borderColor: ring ?? d.purple }, off && st.off]}>
+          <Text style={[st.badgeText, { fontSize: Math.round(size * .55), lineHeight: Math.round(size * .7) }, on && { color: d.surface }]}>{sp.option}</Text>
+        </View>
+      </View>;
+    }) : null}
+    {/* The sound strip: ▶, the sound line, ✓ when heard, the speed — over the sky above the train, beside the lift's panel. */}
+    {w > 0 ? <View style={[st.strip, hs.art === 'lift_interior' ? { bottom: 8, left: 8, right: w - (left + PANEL_X * imgW) + 8 } : { top: 8, left: 8, right: 8 }]}>
+      <SoundButton size={36} playing={playing} label="Dinlə" onPress={onPlay} />
+      <View style={{ flex: 1, minWidth: 0 }}><GlowLine active={playing} rate={rate} height={26} /></View>
+      {heard ? <Tick /> : null}
+      <SpeedPill rate={rate} onRate={onRate} />
+    </View> : null}
+  </View>;
+}
+/** The train's top under the sound strip (8 + 46 + the letters' half badge above the plates). */
+const TRAIN_TOP = 8 + 46 + 18;
+/** The lift's button panel starts here (part of the picture's width): the sound strip stays left of it. */
+const PANEL_X = .855;
+
+const st = StyleSheet.create({
+  card: { borderRadius: 24, overflow: 'hidden', backgroundColor: d.ink },
+  light: { backgroundColor: d.purpleTint },
+  hit: { position: 'absolute', borderWidth: 0, borderColor: 'transparent' },
+  glow: { shadowColor: d.purple, shadowOpacity: .45, shadowRadius: 10 },
+  badge: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
+  onPlate: { backgroundColor: d.surface, borderWidth: 2, borderColor: d.purple },
+  onButton: { backgroundColor: 'transparent' },
+  off: { opacity: .3 },
+  strip: { position: 'absolute', height: 46, borderRadius: 23, backgroundColor: overlay.label, flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 5, paddingRight: 5 },
+  badgeText: { color: d.purple, textAlign: 'center', ...font.extrabold },
+});

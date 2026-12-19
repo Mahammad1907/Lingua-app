@@ -61,6 +61,7 @@ function asks(t) {
   if (t.type === 'choice') (t.chatPick?.lines || []).forEach(l => add('chat', l.text));
   // V2 L1 “Kimə?”: every person's line and the target's “Thanks!” are heard English (Opus L1 review, 16 Dec 2026).
   if (t.type === 'choice' && t.give) { t.give.people.forEach(p => add('give', p.line)); add('give', t.give.thanks); }
+  if (t.type === 'choice' && t.tap) { t.tap.targets.forEach(m => add('tap', m.line)); add('tap', t.tap.react); }
   // V2 L1 “Hazırla” / S1.novbe (Faza 1): the heard order, the customer's thanks and the two people's lines at the table.
   if (t.type === 'choice') { (t.dialog || []).forEach(l => add('dialog', l.text)); add('thanks', t.prepare?.thanks?.text); }
   if (t.type === 'voice') (t.overheard?.people || []).forEach(p => add('overheard', p.line));

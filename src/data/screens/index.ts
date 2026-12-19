@@ -12,6 +12,7 @@ import { unit1D78Screens } from './unit1_d7d8';
 import { unit1PackC } from './unit1c';
 import { W1_FAZA2 } from './w1Faza2';
 import { unit2PackC } from './unit2c';
+import { l1Unit1Screens, l1Unit2Screens } from './l1Faza2';
 import { askModeScreens } from './askModes';
 
 /** An override: the new task without what the old card decides, and its retry version — always present (TEX-3: the
@@ -28,6 +29,9 @@ export const SCREEN_OVERRIDES: Record<number, Record<string, ScreenOverride>> = 
 for (const [u, list] of Object.entries(W1_FAZA2)) SCREEN_OVERRIDES[+u] = { ...SCREEN_OVERRIDES[+u], ...list };
 // Faza 2 paket C: S1.sekil (u2d3a_c04) joins unit 2's list (switched off, and the pilot waits).
 SCREEN_OVERRIDES[2] = { ...SCREEN_OVERRIDES[2], ...unit2PackC };
+// Faza 2 package A (L1): its own file, added to its unit (one line per package, so parallel packages never touch the same line).
+SCREEN_OVERRIDES[1] = { ...SCREEN_OVERRIDES[1], ...l1Unit1Screens };
+SCREEN_OVERRIDES[2] = { ...SCREEN_OVERRIDES[2], ...l1Unit2Screens };
 // Faza 2 paket E (S2.sec, S2.qeyd): added to their units' lists (askModes.ts).
 for (const [u, list] of Object.entries(askModeScreens)) SCREEN_OVERRIDES[+u] = { ...SCREEN_OVERRIDES[+u], ...list };
 

@@ -270,6 +270,9 @@ const SCREEN_RULES = {
     return [...out, ...s1Common(t0, t, 'S1.novbe')];
   },
 };
+// Faza 2 package A (L1): its screens' rules live in their own file.
+const L1F2 = require('./lib/l1-faza2-rules.cjs');
+Object.assign(SCREEN_RULES, L1F2.rules);
 const TABLE_PLACE_KEYS = Object.keys(TABLE_PLACE);
 /** What every S1 mode shares: who speaks is in the data, a known channel, the situation (who, Kömək's examples that are
  *  graded right, the goal's parts), and no task text that hands over the answer. */
@@ -518,6 +521,11 @@ const NEW_CONTENT = {
   d7_c13: 'S3.temir (Faza 2 C, 19 Dec 2026): “İndi başa düşdün” becomes a fast line, a repair (or a direct answer) and the old card as turn 2.',
   d1_c11b: 'S3.baslat (Faza 2 C, 19 Dec 2026): “Sağollaşmanı sən başlat” becomes a talk the learner opens and closes; the old card is turn 2.',
   u2d3a_c04: 'S1.sekil (Faza 2 C, 19 Dec 2026): matching letters to their readings becomes reading a code card out on a phone call (match → voice).',
+  u2d3a_c12: 'L1.ferq (Faza 2 package A; waits in SCREENS_WAITING): the same audio, rule and explanations; the letter options become the cars of a train (train_3cars), the learner taps the car the announcement names.',
+  u2d1a_c05: 'L1.qerar (Faza 2 package A; waits in SCREENS_WAITING): the same audio, rule and explanations; the number options become the buttons of a real lift panel (lift_interior, 0–3), so “zero” and its explanation are new.',
+  d5_c02: 'L1.tap table (Faza 2 package A; waits in SCREENS_WAITING): the same skill (How are you? = halını soruşur); three people at the table each say a line in their own voice and the learner taps the one who asks.',
+  d1_c07b: 'L1.qeyd (Faza 2 package A, owner approved Faza 2 on 19 Dec 2026; waits in SCREENS_WAITING): the same audio, rule and explanations; the task line becomes a video whose subtitle the learner writes.',
+  d3_c05: 'L1.tap (Faza 2 package A, owner approved Faza 2 on 19 Dec 2026; waits in SCREENS_WAITING): the written gap “What’s ___ name?” becomes tapping, by ear, the voice message that asks your name.',
   // Faza 2 W1 (owner approved coding 19 Dec 2026, FAZA2_ISBOLGUSU; CSV plan; waiting — SCREENS_WAITING):
   d1_c04: 'W1.ilk (Faza 2): the reply to a 👋 becomes the first message in an empty chat; review in the course group chat.',
   d1_c10: 'W1.iki (Faza 2): the two-message thread on the W1 screen; new task text and time pills, review with Lamir, order kind.',
@@ -1463,6 +1471,10 @@ errors.push(...facePeople(onLessons, SPEAK_STRANGER));
   assert.ok(L.gradeText(sk, 'F L X N', true, {}).status === 'correct' && L.gradeText(sk, "It's FLXN", true, {}).status === 'correct', 'boşluqsuz və It\'s ilə də düzdür');
   assert.notEqual(L.gradeText(sk, 'F, L, xe, N.', false, {}).status, 'correct', 'xe düz deyil');
 }
+// Faza 2 package A (L1): broken copies of its screens fail on their own rule.
+L1F2.selfTest({ assert, screenProblems, overrides: SCREEN_OVERRIDES });
+L1F2.selfTestQeyd({ assert, screenProblems, overrides: SCREEN_OVERRIDES });
+L1F2.selfTestSpots({ assert, screenProblems, overrides: SCREEN_OVERRIDES });
 W1F2.tests({ screenProblems, overrides: SCREEN_OVERRIDES, withScreens, rawDesignLessons, allOn });
 
 if (errors.length) { console.error(`check-screens: ${errors.length} FAIL\n  ${errors.join('\n  ')}`); process.exit(1); }
