@@ -727,7 +727,8 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   // L1 “Hamısı”: any sound that is not the run's own line, and any stop, ends the run (review, 17 Dec 2026) — else the
   // pill stayed on ■ with nothing playing, or the next person started over the sound the learner chose.
   const endRun = useRef(() => {}); const runOwn = useRef(false);
-  const stopAudio = useCallback(() => { endRun.current(); sequence.current += 1; if (reactTimer.current) clearTimeout(reactTimer.current); setPlaying(false); stopAudioFile(); void Speech.stop(); }, []);
+  const [talkGap, setTalkGap] = useState(false); // S1.novbe: the mic stays locked in the pause between the two voices
+  const stopAudio = useCallback(() => { endRun.current(); sequence.current += 1; setTalkGap(false); if (reactTimer.current) clearTimeout(reactTimer.current); setPlaying(false); stopAudioFile(); void Speech.stop(); }, []);
   useFocusEffect(useCallback(() => () => stopAudio(), [stopAudio]));
 
   /** `voice`: who reads it. Left out, the line's speaker in this task (else the narrator); answer options, answers,
@@ -867,7 +868,6 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   // ended, was stopped or failed (owner, 19 Dec 2026).
   const overheard = task?.type === 'voice' && task.screen === 'S1.novbe' ? task.overheard : undefined;
   const talkRun = useRef(0);
-  const [talkGap, setTalkGap] = useState(false);
   const playTalk = () => {
     if (!overheard) return;
     const run = ++talkRun.current;

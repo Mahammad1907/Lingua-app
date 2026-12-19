@@ -122,7 +122,7 @@ const FINE_MISTAKES = (model: string, example: string): Variant[] => [
     explain: ex(model, 'Əhvalın yaxşıdır. “not” isə “deyil” deməkdir: cümlən yaxşı olmadığını deyir.', "I'm fine — yaxşıyam.", example) },
   // Another state said with I'm (“I'm tired.”): the learner did answer with a state, only not the 😊 one (Sonnet review).
   { match: { pattern: String.raw`^\s*(?:(?:hi|hello)[,!.]?\s+)?i(?:'m|’m|\s+am)\s+(?:tired|sad|bad|sick|hungry|thirsty|busy|cold|hot)\b` }, kind: 'situation', short: 'Əhvalın yaxşıdır. Onu de.',
-    explain: ex(model, 'Bu söhbətdə əhvalın yaxşıdır: 😊. Halını deyəndə bunu deyirsən.', "I'm fine — yaxşıyam.", example) },
+    explain: ex(model, 'Bu söhbətdə əhvalın yaxşıdır. Halını deyəndə yaxşı olduğunu de.', "I'm fine — yaxşıyam.", example) },
   insteadOf('askFeeling', 'Səndən halını soruşdular. Öz halını de.',
     ex(model, '“How are you?” sənin halını soruşur. Cavabda öz halını deyirsən.', "How are you? — I'm fine, thanks.", example), 'reply'),
   other('Öz halını de.', ex(model, '“How are you?” — “Necəsən?” deməkdir. Cavabda öz halını deyirsən.', "How are you? — I'm fine, thanks.", example)),
