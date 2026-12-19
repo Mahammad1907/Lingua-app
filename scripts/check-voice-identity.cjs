@@ -231,10 +231,10 @@ function playedLines(t, lessonOrder) {
 }
 
 const problems = new Map(); // key → description
-const add = (rule, src, detail) => problems.set(`${rule}|${src}|${detail}`, true);
+let into = problems; // where add() writes: the app's lessons, or (below) the lessons with every override let in
+const add = (rule, src, detail) => into.set(`${rule}|${src}|${detail}`, true);
 const recordedUnits = new Set();
-const tasks = [];
-for (const raw of designLessons) {
+const tasksOf = lessons => { const tasks = []; for (const raw of lessons) {
   const lesson = resolveLesson(raw);
   const unit = lesson.unit ?? 1;
   for (const card of [...lesson.cards, ...(lesson.pool || [])]) {
@@ -244,11 +244,12 @@ for (const raw of designLessons) {
     if (card.review) versions.push(['@review', reviewTask({ ...lesson, cards: [card], pool: [] }, card.id)]);
     for (const [v, t] of versions) tasks.push({ lesson, unit, src: `${lesson.id}/${card.id}${v}`, t });
   }
-}
+} return tasks; };
+const tasks = tasksOf(designLessons);
 // A unit counts as recorded once any of its played lines has its own recording (Bölmə 7+ before voicing is skipped).
 for (const { unit, t, lesson } of tasks) if (!recordedUnits.has(unit) && playedLines(t, lesson.order).some(l => hasOwn(l.text, l.role, unit))) recordedUnits.add(unit);
 
-for (const { lesson, unit, src, t } of tasks) {
+const collect = list => { for (const { lesson, unit, src, t } of list) {
   const names = namedText(t);
   const all = voicedLines(t);
   // named
@@ -267,14 +268,37 @@ for (const { lesson, unit, src, t } of tasks) {
     const own = hasOwn(l.text, l.role, unit);
     if (!own && recordedUnits.has(unit)) add('own', src, `${l.role} (${l.field}): ${audioKey(l.text)}`);
   }
-}
+} };
+collect(tasks);
 
 const current = [...problems.keys()].sort();
 if (process.argv.includes('--list')) { for (const k of current) console.log(k); console.log(`\n${current.length} problem`); process.exit(0); }
 const known = JSON.parse(fs.readFileSync(KNOWN_FILE, 'utf8'));
 const listed = new Set([...Object.keys(known.fix || {}), ...Object.keys(known.ok || {})]);
 const fresh = current.filter(k => !listed.has(k));
-const gone = [...listed].filter(k => !problems.has(k));
+// The V2 switch (19 Dec 2026, screens-switch-test OFF). A listed problem that is gone fails, as before — with one
+// exception: its task is a V2 override the app does not show now (its unit's SCREENS_ON is off, or the id waits in
+// SCREENS_WAITING) AND the very same problem is still found when every override is let in (the same pipeline as
+// designLessons.ts). Then the entry belongs to the V2 card, which is only switched off, not fixed. ON with nothing
+// waiting: no task is exempt, the rule is exactly as before. New problems (fresh) are never exempt in any state.
+const { rawDesignLessons } = require('../src/data/designLessons.ts');
+const { SCREEN_OVERRIDES, withScreens } = require('../src/data/screens/index.ts');
+const { SCREENS_ON, SCREENS_WAITING } = require('../src/config/screensPilot.ts');
+const hidden = new Set(); // `${lesson.id}/${card.id}` of every override the app does not show now
+for (const raw of rawDesignLessons) { const u = raw.unit ?? 1; for (const id of Object.keys(SCREEN_OVERRIDES[u] ?? {})) if (!SCREENS_ON[u] || SCREENS_WAITING.has(id)) hidden.add(`${raw.id}/${id}`); }
+const srcCard = k => k.split('|')[1].replace(/@review$/, '');
+let gone = [...listed].filter(k => !problems.has(k));
+const switchedOff = [];
+if (gone.some(k => hidden.has(srcCard(k)))) {
+  const { withOrder } = require('../src/data/lessonOrder.ts'), { withExplains } = require('../src/data/explainCards.ts');
+  const { withKindTags } = require('../src/data/errorKindTags.ts'), { withPronunciation } = require('../src/data/pronunciation/index.ts');
+  const allOn = Object.fromEntries(Object.keys(SCREEN_OVERRIDES).map(u => [u, true]));
+  const v2 = new Map(); into = v2;
+  collect(tasksOf(rawDesignLessons.map(raw => withScreens(raw, allOn, new Set())).map(l => withOrder(l)).map(withExplains).map(withKindTags).map(withPronunciation)));
+  into = problems;
+  for (const k of gone) if (hidden.has(srcCard(k)) && v2.has(k)) switchedOff.push(k);
+  gone = gone.filter(k => !switchedOff.includes(k));
+}
 const byRule = {};
 for (const k of current) { const r = k.split('|')[0]; byRule[r] = (byRule[r] || 0) + 1; }
 if (fresh.length || gone.length) {
@@ -282,4 +306,4 @@ if (fresh.length || gone.length) {
   if (gone.length) console.log(`FAIL: ${gone.length} xəta artıq yoxdur — scripts/lib/voice-identity-known.json-dan sil:\n  ${gone.slice(0, 40).join('\n  ')}${gone.length > 40 ? '\n  …' : ''}`);
   process.exit(1);
 }
-console.log(`PASS: səs kimliyi — audioFor ${guarded} hal, variantlar diktorla; yeni xəta yoxdur; düzəlməli qalan ${Object.keys(known.fix || {}).length}, yoxlanıb düz sayılan ${Object.keys(known.ok || {}).length} (${Object.entries(byRule).map(([r, n]) => `${r} ${n}`).join(', ')}).`);
+console.log(`PASS: səs kimliyi — audioFor ${guarded} hal, variantlar diktorla; yeni xəta yoxdur; düzəlməli qalan ${Object.keys(known.fix || {}).length}, yoxlanıb düz sayılan ${Object.keys(known.ok || {}).length} (${Object.entries(byRule).map(([r, n]) => `${r} ${n}`).join(', ')}).${switchedOff.length ? ` V2 açarı sönük — bu kartlar köhnə ekrandadır, qeyd V2 kartınındır: ${switchedOff.join('; ')}` : ''}`);

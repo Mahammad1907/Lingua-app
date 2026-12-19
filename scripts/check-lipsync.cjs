@@ -49,8 +49,25 @@ for (const [key, voices] of lips) {
 }
 if (timelines !== recordings) errors.push(`lipSync.ts has ${timelines} timelines for ${recordings} recordings — rebuild it`);
 // Every listed scene line must have its recording in that voice (else the pictured mouth would never move).
+// The V2 switch (src/config/screensPilot.ts, 19 Dec 2026 — screens-switch-test OFF): a scene line is drawn only by V2
+// overrides. ON (today's app, every unit with an override on): every line is checked exactly as before — no line is
+// left out, waiting overrides (SCREENS_WAITING) included, because build-audio-manifest records their lines while the
+// unit is on. OFF: a line is left out ONLY when it is found in some override and every override that holds it belongs
+// to a unit whose switch is off (the app draws no stranger then and the manifest has no such recording); a line found
+// in no override, or in any override of a switched-on unit, is still required. The left-out lines are printed.
+const ts = require('typescript');
+require.extensions['.ts'] = (m, f) => m._compile(ts.transpileModule(fs.readFileSync(f, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true, resolveJsonModule: true } }).outputText, f);
+const { SCREENS_ON } = require('../src/config/screensPilot.ts');
+const { SCREEN_OVERRIDES } = require('../src/data/screens/index.ts');
+const unitsWith = line => Object.entries(SCREEN_OVERRIDES).filter(([, list]) => Object.values(list).some(o => JSON.stringify(o).includes(JSON.stringify(line).slice(1, -1)))).map(([u]) => Number(u));
+const offOnly = line => { const units = unitsWith(line); return units.length > 0 && units.every(u => !SCREENS_ON[u]); };
 const inApp = table('audioFiles.ts', /(\w+): require\('([^']+)'\)/g), remote = table('remoteAudioFiles.ts', /(\w+): '([^']+)'/g);
-for (const [role, lines] of Object.entries(SCENE)) for (const key of lines) if (!inApp.get(key)?.[role] && !remote.get(key)?.[role]) errors.push(`lipsync-scene.json: "${key}" has no ${role} recording`);
+const switchedOff = [];
+for (const [role, lines] of Object.entries(SCENE)) for (const key of lines) {
+  if (inApp.get(key)?.[role] || remote.get(key)?.[role]) continue;
+  if (offOnly(key)) { switchedOff.push(`${key} (${role})`); continue; }
+  errors.push(`lipsync-scene.json: "${key}" has no ${role} recording`);
+}
 
 // The table must be what the recordings give (Codex R1 Q4, 16 Dec 2026): the build is deterministic (a tie between
 // shapes goes to the first heard, never to set() order, which followed Python's random string hash), and a sample of
@@ -80,4 +97,4 @@ if (errors.length) {
   console.error(`FAIL check-lipsync: ${errors.length}\n  ${errors.slice(0, 20).join('\n  ')}\nRun: python3 scripts/build-lipsync.py`);
   process.exit(1);
 }
-console.log(`check-lipsync: ${recordings} recordings of İlora, Lamir, Tessa and the pictured strangers' lines — every one has a mouth timeline; ${sampled ? `${sampled} analysed again, the same` : `the re-analysis sample was skipped (${skipped})`}`);
+console.log(`check-lipsync: ${recordings} recordings of İlora, Lamir, Tessa and the pictured strangers' lines — every one has a mouth timeline; ${sampled ? `${sampled} analysed again, the same` : `the re-analysis sample was skipped (${skipped})`}${switchedOff.length ? `; V2 switch off — not drawn, no recording: ${switchedOff.join(', ')}` : ''}`);
