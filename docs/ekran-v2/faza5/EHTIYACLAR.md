@@ -18,6 +18,8 @@
 | **Yeni səs sətri** | **30** (28 dəqiq + ≈ 2 təxmin), ≈ **0,70 MB**; kiçildilmiş variantda 17 sətir, ≈ 0,37 MB (§3) |
 | Real bloklar | şəkil 30 tapşırıq, səs 17 tapşırıq (15 əsas + 2 yalnız review) + 3 şəkilli danışan tapşırığı (§1) |
 
+**Yerinə yetirildi (19 Dek 2026):** Z01, Z02, Z04–Z06 və `bg_hostel_lounge` çevrildi — tətbiqdə/yüklənən bölgüsü və baytlar `docs/ekran-v2/UZAQ_SEKILLER_BOLME_3_4.md` §3.
+
 **Tətbiq həcmi (AGENTS 16):** Bölmə 3 səsi **tətbiqin içindədir** (Bölmə 1–4). `assets/audio` indi 56,1 MB (2379 fayl, ölçüldü; AGENTS-dəki “≈ 44 MB” köhnədir). Yeni səs birbaşa tətbiqi böyüdür, hər fayl sahib razılığı istəyir. Şəkillər Faza 4 qaydası ilə **yüklənən** (`images-remote/shared`, `remoteImageFiles.ts`-də `units: [3]`) olur: tətbiqə heç nə əlavə etmir; yalnız mexanikanın özü olan fonlar tətbiqdə qala bilər (§4, Q2).
 
 ## 1. Bloklar və ziddiyyətlər
