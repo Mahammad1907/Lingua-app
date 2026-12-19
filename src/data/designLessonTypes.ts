@@ -65,7 +65,9 @@ export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli' | 'L1.kime'
   /** Faza 1 (owner, 18 Dec 2026): L1 “Hazırla” — a hidden dialog is heard, the learner puts on the tray what was ordered. */
   | 'L1.hazirla'
   /** Faza 2 (package B): R1 “Hara / hansı” — put the poster's reply under the comment it answers (R1Post.tsx). */
-  | 'R1.hara';
+  | 'R1.hara'
+  /** Faza 2 (package B): R1 “Son vəziyyət” — read the messages, put on the tray what the last one asks for (R1Son.tsx). */
+  | 'R1.son';
 /** The V2 S1 “Danış” modes (one screen, three ways the talk starts). */
 export const S1_MODES: readonly ScreenMode[] = ['S1.cavab', 'S1.basla', 'S1.novbe'];
 export const isS1 = (screen?: ScreenMode) => Boolean(screen && S1_MODES.includes(screen));
@@ -75,7 +77,7 @@ export const isW1Screen = (s?: ScreenMode) => Boolean(s && W1_SCREENS.includes(s
 /** V2 screens drawn as an interactive scene (people / board to act on): with room left on a tall phone they grow up to
  *  ART_GROW_MAX (owner, 17 Dec 2026). The chat screen W1 does not — its messages are text. */
 export const SCENE_SCREENS: readonly ScreenMode[] = ['R1.kime', 'R1.cavabsiz', 'L1.kime', 'S2.hazirla', 'L1.hazirla',
-  'R1.hara'];
+  'R1.hara', 'R1.son'];
 /** How far a scene may grow (visual audit, owner 17 Dec 2026: no fixed 1.20 — as far as the composition allows). L1 gives
  *  the extra room to its people (while they stay sharp, PX_TARGET), the table and the wall; R1's cork board keeps the
  *  first trial limit until its own composition is checked. S2 (owner 18 Dec 2026: “use the empty space”) gives it to its
@@ -140,6 +142,9 @@ export interface ChoiceTask extends BaseTask {
      *  the learner puts under the comment it belongs to (the options are the comments). */
     post?: { from: Who; name: string; photo: 'party' | 'cafe'; people: ('curly' | 'glasses' | 'bun')[] };
     reply?: { from: Who; name: string; text: string } };
+  /** R1 “Son vəziyyət” (Faza 2, R1Son.tsx): `from` writes `lines` (the learner's own line `mine`), changing their mind once;
+   *  the options are the things on the counter (R1_SON_ITEMS keys), the answer the thing of the LAST plan. */
+  lastPick?: { from: Who; name: string; place: 'cafe' | 'office'; lines: { mine?: true; text: string }[] };
   /** “Vərəqdə işarələ” (Bölmə 6, 12 Dec 2026, approved mockup): a printed order sheet; every option is a checkbox and
    *  `answers` are ALL the options to tick (`answer` = the same, joined with ', ', in option order). Graded per option
    *  (gradeSheet): variants with `field` = the option explain a wrong tick or a missed one. */

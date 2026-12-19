@@ -37,7 +37,9 @@ export const PRACTICE: Record<ScreenMode, boolean> = { 'R1.kime': true, 'R1.cava
   // L1 “Hazırla” (Faza 1): as L1 “Kimə?” — the counter starts again, a practice miss puts the right things on the tray.
   'L1.hazirla': true,
   // R1 “Hara / hansı” (Faza 2): as R1 “Cavabsız qalan” — the reply goes back to its place, a practice miss marks the comment.
-  'R1.hara': true };
+  'R1.hara': true,
+  // R1 “Son vəziyyət” (Faza 2): a practice miss puts the right thing on the tray.
+  'R1.son': true };
 
 /** The learner's sentence with the checker's spelling fixes (“im fine” → “I'm fine”), to be read aloud as a model. */
 export function fixSpelling(text: string, fixes?: { before: string; after: string }[]): string {

@@ -15,4 +15,5 @@ export const SCREENS_ON: Record<number, boolean> = { 1: true, 6: true };
 export const SCREENS_WAITING: ReadonlySet<string> = new Set<string>([
   // Faza 2, package B (R1): waits until the owner accepts the mode.
   'd8_c13',
+  'u6d8_c10',
 ]);

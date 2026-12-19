@@ -27,6 +27,7 @@ const D = require('../src/utils/screens/dialogue.ts');
 const { SPEAK_PLACE, SPEAK_STRANGER } = require('../src/data/screens/speakScene.ts');
 const { TABLE_ART, TABLE_PLACE } = require('../src/data/screens/tableArt.ts');
 const { PREP_ART, PREP_SERVER } = require('../src/data/screens/prepArt.ts');
+const { R1_SON_ITEMS } = require('../src/data/screens/r1SonArt.ts');
 const SCENE_LIPS = JSON.parse(fs.readFileSync(require('node:path').join(__dirname, 'lib/lipsync-scene.json'), 'utf8'));
 
 // ── 2. Rules per screen ──
@@ -74,6 +75,28 @@ const SCREEN_RULES = {
     if (!c.reply.text.trim()) out.push('cavabın mətni yoxdur');
     if (!c.post.people.length || c.post.people.length > 2) out.push('şəkildə 1–2 adam olur');
     if (c.lines.some(l => l.name === c.post.name)) out.push('şəkli qoyan öz postuna şərh yazmır');
+    return out;
+  },
+  // R1 “Son vəziyyət” (Faza 2, package B): someone writes, changes their mind once; the options are the things on the
+  // counter (pictures of the shared library), the answer is the last plan — and the first plan is among the options.
+  'R1.son'(t) {
+    const out = r1Common(t);
+    const c = t.lastPick;
+    if (t.type !== 'choice' || !c) return [...out, 'R1.son = choice + lastPick'];
+    for (const o of t.options) if (!R1_SON_ITEMS[o]) out.push(`“${o}” piştaxtanın şəkli olan əşyası deyil (R1_SON_ITEMS)`);
+    if (!t.options.includes(t.answer)) out.push('cavab piştaxtada yoxdur');
+    if (t.options.length < 3) out.push('piştaxtada ən azı 3 əşya olur');
+    const theirs = c.lines.filter(l => !l.mine).map(l => l.text.toLowerCase());
+    if (theirs.length < 2) out.push('yazan fikrini dəyişmək üçün ən azı iki mesaj yazır');
+    const said = it => theirs.findIndex(x => new RegExp(`\\b${it}\\b`).test(x));
+    // The last plan: the answer is named in a later message than the first plan (a change of mind), never only in the first.
+    const first = t.options.filter(o => o !== t.answer && said(o) >= 0);
+    if (!first.length) out.push('ilk plan (səhv əşya) mesajlarda yoxdur — fikir dəyişmir');
+    if (said(t.answer) < 0 || first.some(o => said(o) >= said(t.answer) && !theirs[said(o)].includes('no ' + o))) out.push('cavab son plan deyil (ilk planda adı çəkilən əşya ondan sonra gəlməməlidir)');
+    for (const o of t.options) if (o !== t.answer && !t.variants.some(v => v.match.option === o)) out.push(`“${o}” üçün səhv izahı yoxdur`);
+    if (!t.fewerDrop?.length) out.push('Kömək üçün fewerDrop yoxdur');
+    for (const o of t.fewerDrop ?? []) if (!t.options.includes(o) || o === t.answer) out.push(`fewerDrop “${o}” səhv əşya deyil`);
+    if (first.some(o => t.fewerDrop?.includes(o))) out.push('Kömək ilk planı söndürmür (fikir dəyişməsi oxunmalıdır)');
     return out;
   },
   // L1 “Kimə?” (listening): three people speak, the learner gives the item to the one the task asks for (L1_plan).
@@ -407,6 +430,7 @@ const NEW_CONTENT = {
   // Same type, a screen with no word-for-word rule (Opus review, 18 Dec 2026): listed so every new content is named here.
   d4_c05: 'L1.kime (owner, 16 Dec 2026, mockup v3/L1.html): the choice card “Dinlə və anla” becomes giving tea / water to the one who asked (choice + give).',
   d4_c07: 'R1.cavabsiz (owner, 16 Dec 2026, mockup v3/R1.html R1_20): the choice card becomes the unanswered message in the course chat.',
+  u6d8_c10: 'R1.son (owner approved Faza 2, 19 Dec 2026 — FAZA2_ISBOLGUSU §2 B): the match “Söhbəti sırala” becomes Tessa’s changed order put on the tray (choice + lastPick).',
   d8_c13: 'R1.hara (owner approved Faza 2, 19 Dec 2026 — FAZA2_ISBOLGUSU §2 B): the match card “Cavab cütü” becomes a reply put under the comment it answers (choice + chatPick.post).',
   d4_p3: 'L1.kime pool (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §2): the d4_c05 skill in the course lounge, another order and target.',
   d4_c08: 'S1.novbe (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the “Dinlə və təkrarla” drill becomes your turn after two people talk.',
@@ -589,6 +613,17 @@ fails('cavabı söndürən Kömək (R1.hara) tutulmalıdır', { ...post, fewerDr
 fails('izahı olmayan şərh tutulmalıdır', { ...post, variants: post.variants.slice(1) }, 'mesajı üçün səhv izahı yoxdur');
 fails('R1.hara-da səs tutulmalıdır', { ...post, audio: 'You too!' }, 'səs vermir');
 fails('çatsız R1.hara tutulmalıdır', { ...post, chatPick: undefined }, 'R1.hara = choice + chatPick');
+// R1 “Son vəziyyət” (Faza 2): its broken copies fail on its own rules.
+const son = SCREEN_OVERRIDES[6].u6d8_c10;
+const sonFirst = son.options.find(o => o !== son.answer && son.lastPick.lines.some(l => !l.mine && l.text.toLowerCase().includes(o)));
+fails('lastPick-siz R1.son tutulmalıdır', { ...son, lastPick: undefined }, 'R1.son = choice + lastPick');
+fails('şəkli olmayan əşya tutulmalıdır', { ...son, options: [...son.options, 'cake'] }, 'R1_SON_ITEMS');
+fails('fikir dəyişməyən söhbət tutulmalıdır', { ...son, lastPick: { ...son.lastPick, lines: son.lastPick.lines.filter(l => l.mine || !l.text.toLowerCase().includes(sonFirst)) } }, 'fikir dəyişmir');
+fails('ilk plan cavab olanda tutulmalıdır', { ...son, answer: sonFirst }, 'cavab son plan deyil');
+fails('izahı olmayan əşya tutulmalıdır', { ...son, variants: son.variants.slice(1) }, 'səhv izahı yoxdur');
+fails('ilk planı söndürən Kömək tutulmalıdır', { ...son, fewerDrop: [sonFirst] }, 'ilk planı söndürmür');
+fails('cavabı söndürən Kömək (R1.son) tutulmalıdır', { ...son, fewerDrop: [son.answer] }, 'səhv əşya deyil');
+fails('R1.son-da səs tutulmalıdır', { ...son, audio: 'Tea, please.' }, 'səs vermir');
 const w1 = Object.values(list1).find(o => o.screen === 'W1.sesli');
 fails('səssiz W1.sesli tutulmalıdır', { ...w1, audio: undefined }, 'səsli mesaj (audio) yoxdur');
 fails('çatsız W1.sesli tutulmalıdır', { ...w1, chat: undefined }, 'söhbət (chat');
