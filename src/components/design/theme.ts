@@ -76,6 +76,9 @@ export const talk = {
 export const overlay = { label: 'rgba(15,23,42,0.55)' } as const;
 export const shadow = { shadowColor: d.shadow, shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 2 } as const;
 export const radius = { card: 22, field: 16, pill: 999 };
+/** The lesson screen's side margin (DesignLesson s.content / s.footer); a full-width picture card (L1.ferq train) steps out
+ *  by it to reach the screen's edges. */
+export const layout = { side: 20 } as const;
 
 /**
  * Nunito, loaded once in src/app/_layout.tsx. Each weight is its own file, so styles use the family

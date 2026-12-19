@@ -546,6 +546,38 @@ const NEW_CONTENT = {
   b3_d4_p2: 'S1.cavab pool (Faza 5 B, owner 19 Dec 2026; waits in SCREENS_WAITING): the choice “Cavab ver” becomes answering the woman with glasses face to face (u3d4_c07’s rule and explanations).',
   b3_d8_p1: 'S1.cavab pool (Faza 5 B, owner 19 Dec 2026; waits in SCREENS_WAITING): the choice “Cavab ver” becomes answering and asking back face to face (u3d2b_c13’s rule and explanations).',
   u3d2b_c07: 'L1.qeyd (Faza 5 B, owner 19 Dec 2026; waits in SCREENS_WAITING): the same audio, rule and explanations; the line is said in a video (the woman with glasses, strangerF) and the learner writes it as the subtitle.',
+  // Faza 4 G1 (W1) (owner approved Faza 4 coding, 19 Dec 2026 — faza4/HAZIRLIQ.md; waits in SCREENS_WAITING):
+  u2d1b_c09: 'W1.cavab (Faza 4 G1): the counting match becomes the next three numbers written in a course group chat game.',
+  u2d7a_c09: 'W1.cavab (Faza 4 G1): the counting match becomes the next rep number written in the gym group chat.',
+  u2d3b_c17: 'W1.sesli (Faza 4 G1): the seat choice D7 / C7 / G7 becomes the seat heard in Nora’s voice message, written back (hearing kinds).',
+  u2d6_c12: 'W1.forma (Faza 4 G1): the office form on the W1 screen as the u2d5_c05 pilot; an email with at / dot is a spelling mistake.',
+  u2d8_c10: 'W1.forma (Faza 4 G1): the course / gym form on the W1 screen as the u2d5_c05 pilot; age and email slips get their kinds.',
+  u2d2_c13: 'W1.iki (Faza 4 G1): the two-message thread (ask the number, check it) with Lamir / İlora; order kind.',
+  b2_d2_p2: 'W1.cavab pool (Faza 4 G1): the choice “Təsdiq et” becomes a written confirmation to İlora / Lamir.',
+  b2_d5_p3: 'W1.cavab pool (Faza 4 G1): the choice “Nə soruşursan?” becomes a written last-name / first-name question.',
+  b2_d6_p1: 'W1.sesli pool (Faza 4 G1): the email choice becomes the address heard in a voice message, written back.',
+  b2_d6_p2: 'W1.ilk pool (Faza 4 G1): the choice “Nə soruşursan?” becomes the first message asking Lamir / İlora for the email.',
+  b2_d8_p2: 'W1.ilk pool (Faza 4 G1): the choice “Hansı sual?” becomes the first message asking for the form’s empty box.',
+  u2d1b_c11: 'W1.ilk (Faza 4 G1): the number written in words becomes the first message telling İlora / Lamir which bus to take.',
+  // Faza 4 G3 (L1) (owner approved Faza 4 coding, 19 Dec 2026; HAZIRLIQ §1; waits in SCREENS_WAITING):
+  u2d1a_c07: 'L1.qeyd: the keypad “Nömrəni yığ” becomes the subtitle of the colleague’s / Nora’s video (same audio and explanations).',
+  u2d2_c08: 'L1.qeyd: the keypad becomes a video subtitle; digits may be spaced (055 281 40 96).',
+  u2d3b_c05: 'L1.qeyd: the letter tiles become a video subtitle (letters may be spaced).',
+  u2d4_c11: 'L1.qeyd: the spelled surname is written as a video subtitle (same rule and explanations).',
+  u2d5_c11: 'L1.qeyd: the spelled surname is written as a video subtitle (same rule and explanations).',
+  u2d6_c14: 'L1.qeyd: the address end is written as a video subtitle (same rule and explanations).',
+  u2d6_c09: 'L1.qeyd: the spelled e-mail address is written as a video subtitle (same rule and explanations).',
+  u2d7a_c14: 'L1.qeyd: the letter tiles become a video subtitle (letters may be spaced).',
+  u2d8_c04: 'L1.qeyd: the letter tiles become a video subtitle (letters may be spaced).',
+  u2d8_c06: 'L1.qeyd: the keypad becomes a video subtitle; digits may be spaced.',
+  u2d3a_c14: 'L1.qeyd pool: the letter tiles become a video subtitle (letters may be spaced).',
+  u2d3b_c14: 'L1.qeyd pool: the choice of three spellings becomes writing the heard letters as a subtitle (choice → write).',
+  u2d2_c03: 'L1.tap table: “what does he want?” becomes tapping, by ear, the one who asks your phone number.',
+  u2d2_c16: 'L1.tap table: “what is she doing?” becomes tapping the one who checks the number (review: the one who confirms it).',
+  u2d6_c03: 'L1.tap table: “what does she want?” becomes tapping the one who asks for your e-mail.',
+  u2d8_c03: 'L1.tap chat (review: table): “what does she ask?” becomes tapping the voice message that asks your last name.',
+  u2d3a_c15: 'L1.ferq pool: the letter-reading match becomes the train car the announcement names (match → choice).',
+  u2d3b_c13: 'L1.ferq pool: the same audio and explanations; the letter options become the train’s cars.',
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
 const SAME_CONTENT = { 'W1.sesli': [[], []], 'W1.cavab': [[], []], 'W1.qaralama': [[], []], 'S1.cavab': [S1_NEW_TEXT, S1_NEW_KEYS], 'S1.basla': [S1_NEW_TEXT, S1_NEW_KEYS], 'S3.budaq': [S3_NEW_TEXT, S3_NEW_KEYS] };
@@ -1269,7 +1301,7 @@ errors.push(...sceneProblems(SPEAK_PLACE, SPEAK_STRANGER, onLessons));
 // One face, one person (owner, 18 Dec 2026): a picture is always the same person in a unit — the R1 guest, the L1
 // person, the W1 chat face, the S1 / S3 pictured partner. Its name on screen is the same on every card (Nora, Kafe işçisi).
 // One card's two versions tell the same moment twice, so there an unnamed guest may be described by what they do
-// (R1 d4_c02: “Ad kartı boş olan qonaq” / “Xoş söz deyən qonaq”); across cards the name must be the same.
+// (an R1 guest described by what they do); across cards the name must be the same.
 function facePeople(lessons, strangers) {
   const seen = new Map(); // `unit|art` → Map(name → where)
   const add = (unit, art, name, where) => {
@@ -1289,6 +1321,7 @@ function facePeople(lessons, strangers) {
         for (const p of t.give?.people ?? []) add(unit, p.art, p.label, where);
         for (const p of t.overheard?.people ?? []) add(unit, p.art, p.label, where);
         if (t.chat?.face) add(unit, t.chat.face, t.chat.partner, where);
+        if (t.thread?.face) add(unit, t.thread.face, t.thread.partner, where); // W1.iki: the timeline partner's face
         if (t.chat?.group?.replyBy?.face) add(unit, t.chat.group.replyBy.face, t.chat.group.replyBy.name, where); // W1 group chat: the member who reacts
         for (const l of t.chatPick?.lines ?? []) add(unit, l.face, l.name, where);
         const art = strangers[where] ?? (tag ? undefined : strangers[c.id]);
@@ -1333,6 +1366,10 @@ errors.push(...groupChatProblems(onLessons));
 {
   const two = facePeople(onLessons.map(l => ({ ...l, cards: l.cards.map(c => (c.id === 'd4_c05' ? { ...c, give: { ...c.give, people: c.give.people.map(p => (p.art === 'bun' ? { ...p, label: 'Qadın' } : p)) } } : c)) })), SPEAK_STRANGER);
   assert.ok(two.some(e => e.includes('1|bun')), 'eyni sifətə ikinci ad tutulmalıdır (bir sifət — bir adam)');
+  // W1.iki's timeline partner (thread.face) is counted too: the acquaintance under another name is caught.
+  assert.ok(onLessons.some(l => l.cards.some(c => c.id === 'd1_c10' && c.thread?.face === 'glasses')), 'd1_c10: tanışın sifəti (glasses) gözlənilirdi');
+  const renamed = facePeople(onLessons.map(l => ({ ...l, cards: l.cards.map(c => (c.id === 'd1_c10' ? { ...c, thread: { ...c.thread, partner: 'Tanışın' } } : c)) })), SPEAK_STRANGER);
+  assert.ok(renamed.some(e => e.includes('1|glasses')), 'W1.iki: thread sifətinə ikinci ad tutulmalıdır');
 }
 // S3 d4_c12 on the real task: turn 1 is the old card (every answer it took is still right; one part → held, “I fine” →
 // a mistake, never held); asking back tags “andYou” (her “OK, thanks!”); turn 2 is a goodbye. Broken copies fail on their rule.
@@ -1534,6 +1571,8 @@ W1F2.tests({ screenProblems, overrides: SCREEN_OVERRIDES, withScreens, rawDesign
     l1u1: require('../src/data/screens/l1Faza2.ts').l1Unit1Screens,
     l1u2: require('../src/data/screens/l1Faza2.ts').l1Unit2Screens,
     u3b: require('../src/data/screens/unit3_b.ts').unit3PackB, // Faza 5 B (L1, S)
+    u2w1: require('../src/data/screens/unit2_w1.ts').unit2W1Screens, // Faza 4 G1 (W1)
+    g3_l1: require('../src/data/screens/unit2_l1.ts').unit2L1Screens, // Faza 4 G3 (L1)
   };
   for (const [u, list] of Object.entries(require('../src/data/screens/w1Faza2.ts').W1_FAZA2)) src[`w1_${u}`] = list;
   for (const [u, list] of Object.entries(require('../src/data/screens/askModes.ts').askModeScreens)) src[`ask_${u}`] = list;

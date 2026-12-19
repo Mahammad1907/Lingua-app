@@ -10,14 +10,15 @@ import Reanimated, { FadeInDown } from 'react-native-reanimated';
 import type { ChatLine, Who } from '../../data/designLessonTypes';
 import Icon from './Icons';
 import { DenseFit, nameSlot, SnugFit, tapHaptic } from './parts';
-import { Avatar, Pops, SoundButton, TapText, TypingDots } from './TaskScreens';
+import { Avatar, type FaceArt, Pops, SoundButton, TapText, TypingDots } from './TaskScreens';
 import { d, font, shadow } from './theme';
 
 type Mark = 'correct' | 'wrong' | undefined;
 export interface TimelineStep { id: string; pill: string; placeholder: string; mine: string; sent: boolean; mark?: Mark; reply?: string }
 
-export function ChatTimeline({ partner, from, lines, steps, editing, checked, help, onEdit, onSay, onWord, fill = 0 }: {
+export function ChatTimeline({ partner, from, face, lines, steps, editing, checked, help, onEdit, onSay, onWord, fill = 0 }: {
   partner: string; from: Who; lines: ChatLine[]; steps: TimelineStep[];
+  /** V2 W1.iki: the partner's face (FACES), in the header and beside their lines (as ChatThread); none → as before. */ face?: FaceArt;
   /** V2 W1.iki (Faza 2): the screen's free height, between the header and the messages (counted as the screen's pad). */ fill?: number;
   /** Index of the message being typed or edited. */ editing: number;
   /** Yoxla was pressed: bubbles are final (▶ instead of ✎). */ checked: boolean;
@@ -35,7 +36,7 @@ export function ChatTimeline({ partner, from, lines, steps, editing, checked, he
   }, [lastSent]); // eslint-disable-line react-hooks/exhaustive-deps
   return <View style={[s.card, shadow]}>
     <View style={[s.head, dense && { paddingVertical: 6 }, snug && { paddingVertical: 2 }]}>
-      <Avatar who={from} size={dense ? 34 : 44} />
+      <Avatar who={from} size={dense ? 34 : 44} face={face} label={face ? partner : undefined} />
       <Text style={s.name} numberOfLines={2}>{nameSlot(partner)}</Text>
       {help ? <View style={s.helpSlot}>{help}</View> : null}
     </View>
@@ -43,7 +44,7 @@ export function ChatTimeline({ partner, from, lines, steps, editing, checked, he
     <View style={[s.body, dense && { gap: 8, paddingVertical: 10, minHeight: 0 }, snug && { gap: 4, paddingVertical: 6 }]}>
       {steps.map((st, i) => i >= shown ? null : <Reanimated.View key={st.id} entering={i ? FadeInDown.duration(320) : undefined} style={{ gap: snug ? 4 : dense ? 6 : 10 }}>
         <View style={[s.pill, dense && { paddingVertical: 2 }]}><Text style={s.pillText}>{st.pill}</Text></View>
-        {i === 0 ? lines.map((l, k) => <View key={k} style={s.inRow}><Avatar who={l.from} size={30} /><View style={[s.inBubble, snug && { paddingVertical: 6 }]}><TapText text={l.text} style={s.text} onWord={onWord} /></View></View>) : null}
+        {i === 0 ? lines.map((l, k) => <View key={k} style={s.inRow}><Avatar who={l.from} size={30} face={l.from === from ? face : undefined} label={face && l.from === from ? partner : undefined} /><View style={[s.inBubble, snug && { paddingVertical: 6 }]}><TapText text={l.text} style={s.text} onWord={onWord} /></View></View>) : null}
         {st.sent && editing !== i ? <View style={{ alignItems: 'flex-end', gap: 4 }}>
           <Pops on={st.sent}>
             <Pressable accessibilityRole="button" accessibilityLabel={checked ? `Sənin mesajın: ${st.mine}` : `Sənin mesajın: ${st.mine}. Düzəltmək üçün toxun`} disabled={checked}
@@ -61,7 +62,7 @@ export function ChatTimeline({ partner, from, lines, steps, editing, checked, he
           <Text style={[s.text, { color: st.mine ? d.ink : d.violet }]}>{st.mine ? nameSlot(st.mine) : `${st.placeholder}...`}</Text>
         </View>}
         {checked && st.mark === 'correct' && st.reply ? <Reanimated.View entering={FadeInDown.springify().damping(14)} style={s.inRow}>
-          <Avatar who={from} size={30} /><View style={s.inBubble}><Text style={s.text}>{st.reply}</Text></View></Reanimated.View> : null}
+          <Avatar who={from} size={30} face={face} label={face ? partner : undefined} /><View style={s.inBubble}><Text style={s.text}>{st.reply}</Text></View></Reanimated.View> : null}
         {typingAfter === i ? <TypingDots onDone={() => { setTypingAfter(-1); setShown(n => Math.max(n, i + 2)); }} /> : null}
       </Reanimated.View>)}
     </View>
