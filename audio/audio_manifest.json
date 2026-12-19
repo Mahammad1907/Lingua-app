@@ -14678,8 +14678,6 @@
    "text": "It's all, thanks.",
    "say": "It's all, thanks.",
    "sources": [
-    "a1_en_b6_d5/u6d5_c08",
-    "a1_en_b6_d5/u6d5_c08/review",
     "a1_en_b6_d5/b6_d5_p2"
    ]
   },
@@ -17419,8 +17417,8 @@
     "a1_en_b6_d1/u6d1_c07t",
     "a1_en_b6_d1/b6_d1_p2",
     "a1_en_b6_d1/b6_d1_p2/review",
-    "a1_en_b6_d5/u6d5_c08",
-    "a1_en_b6_d5/u6d5_c08/review"
+    "a1_en_b6_d5/b6_d5_p2",
+    "a1_en_b6_d6/b6_d6_p2"
    ]
   },
   {
@@ -19624,8 +19622,8 @@
     "a1_en_b6_d5/u6d5_c06",
     "a1_en_b6_d5/u6d5_c07",
     "a1_en_b6_d5/u6d5_c07/review",
-    "a1_en_b6_d5/u6d5_c08",
-    "a1_en_b6_d5/u6d5_c08/review"
+    "a1_en_b6_d5/u6d5_c09",
+    "a1_en_b6_d5/u6d5_c10"
    ]
   },
   {
@@ -27608,11 +27606,10 @@
    "text": "Sure. Anything else?",
    "say": "Sure. Anything else?",
    "sources": [
-    "a1_en_b6_d5/u6d5_c08",
-    "a1_en_b6_d5/u6d5_c08/review",
     "a1_en_b6_d5/u6d5_c09",
     "a1_en_b6_d5/u6d5_c09/review",
-    "a1_en_b6_d8/u6d8_c10"
+    "a1_en_b6_d8/u6d8_c10",
+    "a1_en_b6_exam/u6x_c15"
    ]
   },
   {
