@@ -6,6 +6,7 @@ import { SCREENS_ON, SCREENS_WAITING } from '../../config/screensPilot';
 import type { DesignLesson, DesignTask, ReviewOf } from '../designLessonTypes';
 import { unit1Screens } from './unit1';
 import { unit6Screens } from './unit6';
+import { l1Unit1Screens } from './l1Faza2';
 
 /** An override: the new task without what the old card decides, and its retry version — always present (TEX-3: the
  *  end-of-lesson retry of a V2 card is a V2 card too, never the old card's review). */
@@ -14,6 +15,8 @@ export type ScreenOverride = Override<DesignTask>;
 type Switch = Record<number, boolean>;
 
 export const SCREEN_OVERRIDES: Record<number, Record<string, ScreenOverride>> = { 1: unit1Screens, 6: unit6Screens };
+// Faza 2 package A (L1): its own file, added to its unit (one line per package, so parallel packages never touch the same line).
+SCREEN_OVERRIDES[1] = { ...SCREEN_OVERRIDES[1], ...l1Unit1Screens };
 
 /** The unit's overrides when its switch is on, without the ones still waiting (SCREENS_WAITING). */
 const overridesOf = (lesson: DesignLesson, on: Switch, waiting: ReadonlySet<string>) => {

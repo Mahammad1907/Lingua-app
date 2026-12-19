@@ -233,6 +233,9 @@ const SCREEN_RULES = {
     return [...out, ...s1Common(t0, t, 'S1.novbe')];
   },
 };
+// Faza 2 package A (L1): its screens' rules live in their own file.
+const L1F2 = require('./lib/l1-faza2-rules.cjs');
+Object.assign(SCREEN_RULES, L1F2.rules);
 const TABLE_PLACE_KEYS = Object.keys(TABLE_PLACE);
 /** What every S1 mode shares: who speaks is in the data, a known channel, the situation (who, Kömək's examples that are
  *  graded right, the goal's parts), and no task text that hands over the answer. */
@@ -399,6 +402,9 @@ const NEW_CONTENT = {
   d4_c08: 'S1.novbe (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the “Dinlə və təkrarla” drill becomes your turn after two people talk.',
   u6d5_c08: 'L1.hazirla (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the dialog gap becomes a heard order put on the tray.',
   u6d2_c07: 'S2.hazirla (owner, 17 Dec 2026, v3/S2_plan.md): the choice card becomes a spoken question and an act (voice + act).',
+  d5_c02: 'L1.tap table (Faza 2 package A; waits in SCREENS_WAITING): the same skill (How are you? = halını soruşur); three people at the table each say a line in their own voice and the learner taps the one who asks.',
+  d1_c07b: 'L1.qeyd (Faza 2 package A, owner approved Faza 2 on 19 Dec 2026; waits in SCREENS_WAITING): the same audio, rule and explanations; the task line becomes a video whose subtitle the learner writes.',
+  d3_c05: 'L1.tap (Faza 2 package A, owner approved Faza 2 on 19 Dec 2026; waits in SCREENS_WAITING): the written gap “What’s ___ name?” becomes tapping, by ear, the voice message that asks your name.',
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
 const SAME_CONTENT = { 'W1.sesli': [[], []], 'W1.cavab': [[], []], 'W1.qaralama': [[], []], 'S1.cavab': [S1_NEW_TEXT, S1_NEW_KEYS], 'S1.basla': [S1_NEW_TEXT, S1_NEW_KEYS], 'S3.budaq': [S3_NEW_TEXT, S3_NEW_KEYS] };
@@ -881,7 +887,8 @@ sharedFails('screen-siz override tutulmalıdır', { [id0]: { ...kime, screen: un
 }
 // Switch rules: a broken withScreens must be caught (it changes a card without override / loses the progress).
 {
-  const raw = rawDesignLessons.find(l => (l.unit ?? 1) === Number(unit1) && l.cards.some(c => list1[c.id]));
+  // A lesson with a switched-on override (a waiting one is not swapped, so it could not show a broken withScreens).
+  const raw = rawDesignLessons.find(l => (l.unit ?? 1) === Number(unit1) && l.cards.some(c => list1[c.id] && !SCREENS_WAITING.has(c.id)));
   const catches = (what, ws, needle) => assert.ok(switchProblems(raw, allOn, ws).some(e => e.includes(needle)), `${what} (“${needle}”)`);
   assert.equal(switchProblems(raw, allOn).length, 0, 'düzgün withScreens keçməlidir');
   catches('override olmayan kartı dəyişən withScreens', (l, on) => { const a = withScreens(l, on); return { ...a, cards: a.cards.map(c => list1[c.id] ? c : { ...c }) }; }, 'override olmayan kart dəyişib');
@@ -1088,5 +1095,8 @@ errors.push(...facePeople(onLessons, SPEAK_STRANGER));
   assert.ok(/const sceneKey = isSecondVersion\(/.test(dl), 'S1 səhnəsinin açarı isSecondVersion ilə seçilməlidir');
 }
 
+// Faza 2 package A (L1): broken copies of its screens fail on their own rule.
+L1F2.selfTest({ assert, screenProblems, overrides: SCREEN_OVERRIDES });
+L1F2.selfTestQeyd({ assert, screenProblems, overrides: SCREEN_OVERRIDES });
 if (errors.length) { console.error(`check-screens: ${errors.length} FAIL\n  ${errors.join('\n  ')}`); process.exit(1); }
 console.log(`check-screens: ok — ${Object.values(SCREEN_OVERRIDES).reduce((n, l) => n + Object.keys(l).length, 0)} override (açar ON/OFF yoxlandı), tətbiqdə ${shown} V2 tapşırığı, irəliləmə köhnə kartla eynidir`);

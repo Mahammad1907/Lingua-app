@@ -4,13 +4,17 @@
     "Milk?",
     "I'm fine, thanks.",
     "I'm not great.",
-    "Thanks!"
+    "Thanks!",
+    "Bye!",
+    "Goodbye!",
+    "How are you?"
   ],
   "strangerM": [
     "Cheese?",
     "Nice to meet you! How are you?",
     "OK, thanks!",
     "Bye!",
-    "Sure. Anything else?"
+    "Sure. Anything else?",
+    "Hi! How are you?"
   ]
 }

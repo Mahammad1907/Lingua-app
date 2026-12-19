@@ -63,7 +63,11 @@ export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli' | 'L1.kime'
    *  answers, `reply`); S1.novbe — two people at a table talk first (`overheard`), then it is the learner's turn. */
   | 'S1.cavab' | 'S1.basla' | 'S1.novbe' | 'S3.budaq' | 'S2.hazirla'
   /** Faza 1 (owner, 18 Dec 2026): L1 “Hazırla” — a hidden dialog is heard, the learner puts on the tray what was ordered. */
-  | 'L1.hazirla';
+  | 'L1.hazirla'
+  /** Faza 2 (package A): L1 “Tap” — several lines are heard, the learner taps the one the task asks for (TapBoard). */
+  | 'L1.tap'
+  /** Faza 2 (package A): L1 “Qeyd et” — one line is heard in a video, the learner writes it as the subtitle (CaptionBoard). */
+  | 'L1.qeyd';
 /** The V2 S1 “Danış” modes (one screen, three ways the talk starts). */
 export const S1_MODES: readonly ScreenMode[] = ['S1.cavab', 'S1.basla', 'S1.novbe'];
 export const isS1 = (screen?: ScreenMode) => Boolean(screen && S1_MODES.includes(screen));
@@ -77,10 +81,14 @@ export const SCENE_SCREENS: readonly ScreenMode[] = ['R1.kime', 'R1.cavabsiz', '
  *  the extra room to its people (while they stay sharp, PX_TARGET), the table and the wall; R1's cork board keeps the
  *  first trial limit until its own composition is checked. S2 (owner 18 Dec 2026: “use the empty space”) gives it to its
  *  table and the partner, who steps back rather than widen (askStage). */
-export const SCENE_GROW: Partial<Record<ScreenMode, number>> = { 'L1.kime': 1.6, 'S2.hazirla': 2.6, 'L1.hazirla': 1.6 };
+export const SCENE_GROW: Partial<Record<ScreenMode, number>> = { 'L1.kime': 1.6, 'S2.hazirla': 2.6, 'L1.hazirla': 1.6, 'L1.tap': 1.6 };
 /** L1 “Kimə?” (V2, Dinlə və et): someone at the table, with the line they say in their own voice (AGENTS 22: the data
  *  names the voice, never a guess). `label` is the option the learner picks (an Azerbaijani name or “Kişi” / “Qadın”). */
 export interface GivePerson { label: string; art: GiveArt; voice: (typeof GIVE_ART_VOICE)[GiveArt]; line: string }
+/** L1 “Tap” (Faza 2): one message / person the learner can tap, with the line said in its own voice (AGENTS 22). `who` and
+ *  `face` give the chat face (a character's portrait, or one of the app's faces — FaceArt; never the neutral mark). */
+export interface TapTarget { label: string; who: Who; face?: 'bun' | 'glasses' | 'cafeman'; voice: GivePerson['voice']; line: string;
+  /** stage 'table': the person's table pose (its voice is GIVE_ART_VOICE's — check-screens). */ art?: GiveArt }
 /** R1 “Kimə?” guest card: the picture (cut-out figure), what tells their situation (door, empty name badge, a line). */
 export interface Guest { art: 'curly' | 'glasses' | 'bun'; door?: 'in' | 'out'; blankBadge?: true; says?: string }
 /** Who speaks in a chat bubble or sentence: mascot, girl, boy or someone unnamed. */
@@ -137,6 +145,12 @@ export interface ChoiceTask extends BaseTask {
    *  `answers` are ALL the options to tick (`answer` = the same, joined with ', ', in option order). Graded per option
    *  (gradeSheet): variants with `field` = the option explain a wrong tick or a missed one. */
   sheet?: { title: string; subtitle?: string; answers: string[] };
+  /** L1 “Tap” (Faza 2, CODEX_MUZAKIRE_L1_tap.md): `stage` 'chat' — voice messages in a group chat on the phone. `options`
+   *  are the targets' labels in order, `answer` the one to tap; graded as any choice. `react`: the target's short reply
+   *  after a right answer (an emoji or taught words, no sound); `narrowNote`: Kömək step 2's line. */
+  tap?: { stage: 'chat'; group: string; members: number; targets: TapTarget[]; react: string; narrowNote: string }
+    /** stage 'table': people at a table (L1 “Kimə?”'s board without the item): the learner taps the person. */
+    | { stage: 'table'; place: 'course' | 'cafe'; targets: TapTarget[]; react: string; narrowNote: string };
 }
 /** Coordinates are in the scene's 300×194 viewBox. pin = the numbered circle (beside the place/item, never on top of it);
  *  ring = the ellipse drawn around the place/item when it is picked (cx, cy, rx, ry); item = what stands on the shelf. */
@@ -170,6 +184,9 @@ export interface WriteTask extends BaseTask {
   /** Emoji keys beside the word tiles (Bölmə 6, 12 Dec 2026, approved mockup). One may be added to the reply; it is
    *  never graded. */
   emoji?: string[];
+  /** L1 “Qeyd et” (Faza 2, CODEX_MUZAKIRE_L1_qeyd.md): the task's `audio` is said by someone in a video (their table pose
+   *  with its talking face, over a place picture, in the phone); the learner writes what they hear as its subtitle. */
+  caption?: { place: 'course' | 'cafe' | 'office'; art: GiveArt; voice: GivePerson['voice']; title: string };
 }
 /** `from`: who sent it (name slots allowed). `shows`: what the picture shows — for the image to be added later. */
 export interface PhotoSpec { from: string; who?: Who; shows: string }

@@ -76,7 +76,7 @@ function tableAt(w: number, h: number, done: boolean): Table {
 
 export type GiveMark = 'right'; // practice miss (L1_10): the right person outlined, the item flies to them
 
-export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay, all, onAll, rate, onRate, revealed, reaction, rightMark, disabled }: {
+export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay, all, onAll, rate, onRate, revealed, reaction, rightMark, disabled, noItem, pickMark }: {
   task: ChoiceTask & { give: NonNullable<ChoiceTask['give']> };
   /** The label of the person who has the item ('' = it is on the plate). */ choice: string;
   onPick: (label: string) => void;
@@ -89,6 +89,9 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
   /** After a right answer, while its sound plays: the target says this in their own bubble (its “Thanks!” mouth). */ reaction?: string;
   /** Practice miss: this label is outlined as the right one. */ rightMark?: string;
   disabled: boolean;
+  /** L1 “Tap” at the table (Faza 2): no item and no plate — the learner taps the person (outlined), the pills stay. */
+  noItem?: boolean;
+  /** L1 “Tap”: the picked person after the check. */ pickMark?: 'correct' | 'wrong';
 }) {
   const art = useArtFit(); const onArt = useArtLayout(); const id = useId().replace(/[^a-zA-Z0-9]/g, '');
   const [w, setW] = useState(0);
@@ -165,9 +168,9 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
                 {heard.includes(p.label) ? <Tick /> : null}
                 <View style={[b.tail, on && b.tailOn]} />
               </View>}
-          <Pressable accessibilityRole="button" accessibilityLabel={has ? `${name}: ${item === 'tea' ? 'çay' : 'su'} ondadır. Geri götür` : `${name}: ${item === 'tea' ? 'çayı' : 'suyu'} ver`}
+          <Pressable accessibilityRole="button" accessibilityLabel={noItem ? `${name}: ${has ? 'seçilib. Geri götür' : 'seç'}` : has ? `${name}: ${item === 'tea' ? 'çay' : 'su'} ondadır. Geri götür` : `${name}: ${item === 'tea' ? 'çayı' : 'suyu'} ver`}
             disabled={disabled || off} accessibilityState={{ disabled: disabled || off, selected: has }} onPress={() => onPick(has ? '' : p.label)}
-            style={[b.person, rightMark === p.label && b.right]}>
+            style={[b.person, rightMark === p.label && b.right, noItem && has && (pickMark === 'correct' ? b.pickRight : pickMark === 'wrong' ? b.pickWrong : b.picked)]}>
             {/* The light behind the one who speaks (mockup .glow): the same for everyone. */}
             {on ? <View pointerEvents="none" style={b.glow}><Svg width="100%" height="100%"><Defs><RadialGradient id={`l${id}${i}`} cx="50%" cy="50%" rx="50%" ry="50%">
               <Stop offset="0" stopColor={scene.light} stopOpacity={0.95} /><Stop offset="1" stopColor={scene.light} stopOpacity={0} /></RadialGradient></Defs>
@@ -186,18 +189,18 @@ export function GiveBoard({ task, choice, onPick, shown, heard, speaking, onPlay
       {/* Both sides share the room equally, so the plate stays in the middle whatever the pills' widths. */}
       <View style={[b.side, { alignItems: 'flex-start' }]}><SpeedPill rate={rate} onRate={onRate} /></View>
       {/* The learner's plate: the item waits here; once it is given, the saucer stays, faded (owner, 17 Dec 2026). */}
-      <Pressable accessibilityRole="button" accessibilityLabel={choice ? (item === 'tea' ? 'Çayı boşqaba qaytar' : 'Suyu boşqaba qaytar') : item === 'tea' ? 'Çay fincanı boşqabdadır' : 'Su stəkanı boşqabdadır'}
+      {noItem ? <View style={b.tray} /> : <Pressable accessibilityRole="button" accessibilityLabel={choice ? (item === 'tea' ? 'Çayı boşqaba qaytar' : 'Suyu boşqaba qaytar') : item === 'tea' ? 'Çay fincanı boşqabdadır' : 'Su stəkanı boşqabdadır'}
         accessibilityState={{ disabled: disabled || !choice }} disabled={disabled || !choice} onPress={() => onPick('')} style={b.tray}>
         {/* The owner's plate drawing (N3 tray_plate, 18 Dec 2026 — AGENTS 24), 128 pt wide on the tray's bottom. */}
         <Image source={TRAY_PLATE.src} style={[b.plate, { height: 128 * TRAY_PLATE.ratio }, choice ? { opacity: scene.plateGone } : null]} contentFit="contain" accessible={false} />
-      </Pressable>
+      </Pressable>}
       <View style={b.side}><AllPill all={all} onAll={onAll} /></View>
     </View>}
     {/* The item: on the plate, or on the table in front of the one who has it (contact shadow, no ring, not in the air).
         One picture that moves between the places (owner, 17 Dec 2026), drawn over the plate and the table; taps go
         through it to the plate and the people. */}
     {/* Not before the scene is measured (the plate's place depends on its width), nor on a plate that has gone. */}
-    {w > 0 && !(done && i < 0) ? <GiveItem src={ITEM[item]} ratio={ITEM_RATIO[item]} id={id} owner={i >= 0 ? choice : ''} rest={i >= 0
+    {w > 0 && !noItem && !(done && i < 0) ? <GiveItem src={ITEM[item]} ratio={ITEM_RATIO[item]} id={id} owner={i >= 0 ? choice : ''} rest={i >= 0
       ? { cx: cols[i].mid, bottom: table.top - table.dip(cols[i].mid) - ITEM_SINK, w: figs[i].figW * ITEM_W[item] }
       : PLATE_CUP(w)} /> : null}
   </View>;
@@ -300,6 +303,10 @@ const b = StyleSheet.create({
   tick: { position: 'absolute', top: -5, right: -5, width: 20, height: 20, borderRadius: 10, backgroundColor: d.purpleSoft, borderWidth: 2, borderColor: d.surface, alignItems: 'center', justifyContent: 'center' },
   person: { alignSelf: 'stretch', marginTop: 10, borderRadius: 18, alignItems: 'center', justifyContent: 'flex-end' },
   right: { borderWidth: 3, borderStyle: 'dashed', borderColor: d.actionLight, backgroundColor: scene.rightFill },
+  // L1 “Tap” at the table (Faza 2): the picked person, and after the check right / wrong (the R1 chat's colours).
+  picked: { borderWidth: 3, borderColor: d.purple },
+  pickRight: { borderWidth: 3, borderColor: d.green },
+  pickWrong: { borderWidth: 3, borderColor: d.red },
   glow: { position: 'absolute', left: 0, right: 0, top: 0, height: '72%' },
   reactIn: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
   side: { flex: 1, alignItems: 'flex-end' },

@@ -125,6 +125,8 @@ const SPEAKER_CALLS = [
   // V2 S2 “Soruş və hazırla” (18 Dec 2026): the named partner's answer, “Sorry?” and “Oh, thanks!” (act lines, voicedLines
   // gives them the replyBy character's voice — check-screens S2.hazirla asserts it).
   'speak(text, rate, false, undefined, onEnd)',
+  // Faza 2 L1 “Qeyd et”: the video's line (▶ and speed) in the pictured woman's voice (task.heard.voice → roleForText).
+  'speak(audio, 0.85, listeningTask)', 'speak(audio, 0.85, listeningTask)',
 ].sort();
 const SAY_USES = ['say(task.callReact!.text) in <SoundButton>', 'say(l.text) in <SayBubble>', '<LiveChat onSay={say}>', '<MatchBoard onSay={say}>',
   '<ChatThread onSay={say}>', '<SituationTalk onSay={say}>'].sort();
