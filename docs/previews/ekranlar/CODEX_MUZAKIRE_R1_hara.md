@@ -9,7 +9,7 @@
 - Lamirin cavabı (“You too!”) aşağıda gözləyir. Öyrənən şərhə toxunur, cavab o şərhin altına keçir (başqasına toxunsa, ora köçür). Sonra Yoxla.
 - Qiymət `gradeChoice` (R1 “Cavabsız qalan” kimi seçim). Cavabdan əvvəl səs yoxdur. Səhvdə yalnız istiqamət, sonra məşq (practice).
 - Kömək: ipucu → bir şərh söner (`fewerDrop`: Nora).
-- Şəkil: mövcud `bg_party_room` + qıvrımsaç gəncin R1 fiquru (fotonun aşağı kənarı onu kəsir, heç nə havada deyil). Kiçik ekranda şəkil əvvəl kiçilir, 360×640-da ad və mətn bir sətirdə.
+- Şəkil: mövcud `bg_party_room` + qıvrımsaç gəncin R1 fiquru (fotonun aşağı kənarı onu kəsir, heç nə havada deyil). Kiçik ekranda şəkil əvvəl kiçilir (5 ölçüdə ≥ 120 pt). Şərhdə ad və mətn bir sətirdədir.
 - Təkrar: İlora kafe şəklini qoyur (`bg_cafe_counter` + eynəkli qadın), cavabı “You're welcome!”, düz şərh Lamirin “Thank you! 🎉”.
 
 ## Vəziyyətlər

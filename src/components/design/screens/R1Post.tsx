@@ -28,8 +28,8 @@ const FIGURE = {
 export type PostPlace = keyof typeof PLACE;
 export type PostFigure = keyof typeof FIGURE;
 const FIG_RATIO = 388 / 545;
-/** The photo at art 1 and its smallest (the faces stay readable: a head ≈ 30 % of the figure). */
-const PHOTO_H = 170, PHOTO_MIN = 96;
+/** The photo at art 1 and its smallest, the last resort (the face stays readable: a head ≈ 30 % of the figure). */
+const PHOTO_H = 200, PHOTO_MIN = 80;
 /** Each figure is FIG_SHARE of the photo's height; their centres stand at these shares of its width. */
 const FIG_SHARE = 0.92, FIG_AT: Record<number, number[]> = { 1: [0.5], 2: [0.36, 0.64] };
 
@@ -54,8 +54,9 @@ export function PostReplyBoard({ task, choice, onPick, shown, mark, rightMark, d
 }) {
   const dense = useContext(DenseFit);
   const chat = task.chatPick!; const post = chat.post!; const reply = chat.reply!;
-  // Compact (dense, a 360×640 phone): the writer's name stands before the words on the same line — each row ≈ 17 pt lower.
-  const replyBubble = (placed: boolean) => <View style={[p.reply, dense && p.inline, placed && p.replyPlaced, placed && mark === 'correct' && p.right, placed && mark === 'wrong' && p.wrong]}
+  // The writer's name stands before the words on the same line (screen audit 19 Dec 2026: two-line rows left the photo
+  // 96 pt on a 375×667 phone).
+  const replyBubble = (placed: boolean) => <View style={[p.reply, p.inline, placed && p.replyPlaced, placed && mark === 'correct' && p.right, placed && mark === 'wrong' && p.wrong]}
     accessibilityLabel={`${reply.name}: ${reply.text}`}>
     <Text style={[p.from, { color: nameColor(reply.from) }]}>{reply.name}</Text>
     <Text style={[p.text, dense && p.textDense]}>{reply.text}</Text>
@@ -74,7 +75,7 @@ export function PostReplyBoard({ task, choice, onPick, shown, mark, rightMark, d
         return <View key={l.text} style={{ gap: 4 }}>
           <Pressable accessibilityRole="button" accessibilityLabel={`Şərh. ${l.name}: ${l.text}`} accessibilityState={{ selected: here, disabled: disabled || !on }}
             disabled={disabled || !on} onPress={() => onPick(here ? '' : l.text)}
-            style={[p.comment, dense && p.inline, dense && { paddingVertical: 5 }, here && p.commentOn, rightMark === l.text && !here && p.commentRight, !on && { opacity: .35 }]}>
+            style={[p.comment, p.inline, dense && { paddingVertical: 5 }, here && p.commentOn, rightMark === l.text && !here && p.commentRight, !on && { opacity: .35 }]}>
             <Text style={[p.from, { color: nameColor(l.from) }]}>{l.name}</Text>
             <Text style={[p.text, dense && p.textDense]}>{l.text}</Text>
           </Pressable>
@@ -97,8 +98,8 @@ const p = StyleSheet.create({
   commentOn: { borderColor: d.purple, backgroundColor: d.purpleSoft },
   commentRight: { borderColor: d.green, borderStyle: 'dashed' },
   from: { fontSize: 13, lineHeight: 17, fontWeight: '800' },
-  text: { fontSize: 17, lineHeight: 23, fontWeight: '700', color: d.ink },
-  textDense: { lineHeight: 21, flexShrink: 1 },
+  text: { fontSize: 17, lineHeight: 23, fontWeight: '700', color: d.ink, flexShrink: 1 },
+  textDense: { lineHeight: 21 },
   thread: { marginLeft: 28, borderLeftWidth: 2, borderLeftColor: '#E4E1EE', paddingLeft: 8 },
   reply: { alignSelf: 'flex-start', backgroundColor: '#fff', borderRadius: 16, paddingVertical: 6, paddingHorizontal: 12, borderWidth: 2, borderColor: d.violetLight, borderStyle: 'dashed' },
   replyPlaced: { borderStyle: 'solid', borderColor: d.purple },
