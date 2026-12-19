@@ -64,7 +64,7 @@ Pilotu şəkil istəməyənlər: L1.tap `d3_c05` (UI), S1.ozun `d2_c08` (`bg_cou
 | # | Fayl | Ölçü | Paket | Nə göstərir |
 |---|---|---|---|---|
 | 9 | `bg_street_ask` | 1024×1536 fon | A L1.tap (`d6_c05`) | Bakıda küçə, piyada keçidi |
-| 10 | `comic_cafe_4` | 1536×1536 (4 kvadrat) fon | B R1.hara (`u1x_c14`) | 4 kadr: kafe işçisi və qadın (bun), kafe |
+| 10 | `comic_cafe_4` | 1536×1536 (4 kvadrat) fon | B R1.hara (`u1x_c14`, imtahan — Faza 9) | 4 kadr: səs-küylü kafedə qıvrımsaç gənc və eynəkli qadın tanış olur (ad soruşur, “Sorry?”, yavaş təkrar, əl sıxır) |
 | 11 | `cups_takeaway_3` | 1024×512 şəffaf | E S2.sec (`u1x_c05`) | 3 eyni, yazısız götürmə stəkanı |
 
 ### P3 — Bölmə 2 (U2): 10 fayl
@@ -108,6 +108,35 @@ Pilotu şəkil istəməyənlər: L1.tap `d3_c05` (UI), S1.ozun `d2_c08` (`bg_cou
 | 40 | `bg_cafe_tables_3` | 1024×1536 fon | A, B (`u6d5_c05, u6d5_c09, u6x_c10`) | 3 masa + vitrin (4 yer) |
 
 **Say:** P1 8 + P2 3 + P3 10 + P4 5 + P5 3 (+#30 bloklu) + P6 6 + P7 3 = **38 giriş**; #37 üç fon → **40 fayl**. Giriş sahibi: A 29 (bayraq, sənəd, əşya kimi ortaqlar daxil), B 5 (#5, 8, 10, 13, 27), C 2 (#1,6), D 1 (#7), E 1 (#11).
+
+### Hazırdır (19 Dek 2026, sahibin PNG-ləri yoxlandı və qoşuldu)
+Yoxlandı: ölçü, şəffaflıq (8, 10 həqiqi alfa), kanon (İlora, Lamir, köməkçilər; Tessa yoxdur), əllər və oturuş, mətn yoxdur. WebP ortaq kitabxanada (dildən asılı deyil, EN/DE/RU); Bölmə 1–4 olduğu üçün tətbiqin içindədir (Faza 0: U1–U4 tətbiqdə, U5–U6 yüklənir). Kod istifadə edəndə tətbiqə düşür; 10-u birlikdə ≈ 727 KB.
+| Fayl | WebP | Ölçü, KB |
+|---|---|---|
+| #1 `bg_cafe_door` | `assets/art/places/bg_cafe_door.webp` | 1024×1536, 77 |
+| #12 `bg_registration_desk` | `assets/art/places/bg_registration_desk.webp` | 1024×1536, 77 |
+| #26 `bg_bus_interior` | `assets/art/places/bg_bus_interior.webp` | 1024×1536, 82 |
+| G4 `bg_cafe_4tables` | `assets/art/places/bg_cafe_4tables.webp` | 1024×1536, 76 |
+| G2 `scene_party_door` | `assets/art/scenes/scene_party_door.webp` | 1024×1536, 77 |
+| G3a `scene_cafe_three_phone` | `assets/art/scenes/scene_cafe_three_phone.webp` | 1024×1536, 77 |
+| G3b `scene_cafe_spill` | `assets/art/scenes/scene_cafe_spill.webp` | 1024×1536, 94 |
+| G6 `comic_course_4` | `assets/art/scenes/comic_course_4.webp` | 1080×1080, 79 |
+| G5 `tourist_card_foreign` | `assets/art/props/tourist_card_foreign.webp` | 640×531 şəffaf, 46 |
+| G7 `coat_hanger_2` | `assets/art/props/coat_hanger_2.webp` | 496×503 şəffaf, 42 |
+
+### Növbəti paket (Paket 2) — kodlaşdırma gözləməsin deyə, bu sıra ilə
+Promptlar aşağıda §4-dədir (eyni nömrə). Hamısı Bölmə 1–2 pilotları üçündür.
+1. #2 `video_still_cafe` — L1.qeyd pilotu `d1_c07b` (Bölmə 1)
+2. #9 `bg_street_ask` — L1.tap `d6_c05` (Bölmə 1, Faza 3)
+3. #8 `party_photo` — R1.hara pilotu `d8_c13` (Bölmə 1)
+4. #5 `buses_3` — R1.son pilotu `u2d1b_c08`
+5. #3 `lift_interior` — L1.qerar pilotu `u2d1a_c05`
+6. #4 `train_3cars` — L1.ferq pilotu `u2d3a_c12`
+7. #6 `code_card_blank` — S1.sekil pilotu `u2d3a_c04`
+8. #7 `form_sheet_blank` — W1.forma pilotu `u2d5_c05`
+
+**Paket 3 (Faza 4 — Bölmə 2 üçün, sonra):** #13 `bg_course_hallway`, #14 `bg_gym_lockers`, #15 `locker_lock_blank`, #16 `bg_gym_reception`, #17 `docs_blank_8`, #18 `key_tags_4`, #19 `bg_hotel_room`, #20 `bg_airport_board`, #21 `mats_numbered_blank_4`.
+**İmtahanlar (Faza 9):** #10 `comic_cafe_4` (prompt tapşırığa uyğunlaşdırıldı: səs-küydə tanışlıq, Nora yox), #11 `cups_takeaway_3`.
 
 ### Sahibdən gözlənən qərarlar
 - **D1 (U4 ailə foto):** albom 26 sətir ata, ana, nənə, baba, bacı, qardaş, qonşu şəkli istəyir. Qayda 26 (yeni personaj yoxdur) ilə ziddir. Seçim: (a) mövcud kast + 4 köməkçi “ailə üzvü” rolunda (bir ad = bir adam pozulmur, çünki adsız qalırlar); (b) sahib yalnız foto üçün adsız qohumlara icazə verir. Cavab gələnə qədər #30 yazılmır, U4 L1/R1 tapşırıqları `SCREENS_WAITING`-də qalır.
@@ -161,9 +190,9 @@ A candid photo-like illustration of a party room: Ilora and Lamir (exact canon) 
 ```
 Background scene: a calm sunny city street in Baku, a pedestrian crossing in the lower middle, a bench, blank shop signs, no people, soft depth. STYLE
 ```
-**10 `comic_cafe_4`** (1536×1536, 4 ayrı kvadrat kadr; istinad `hereket/15-Cafe-apology.png`, `sehne/p1_cafeman_neutral.png`)
+**10 `comic_cafe_4`** (1536×1536, 4 ayrı kvadrat kadr; istinad `hd2/13-Helpers.png`, `assets/screens/r1/curly_neutral.webp`, `assets/screens/r1/glasses_neutral.webp`, `assets/screens/l1/bg_cafe_counter.webp`)
 ```
-4 square comic panels in a 2x2 grid with a thin white gutter, no speech bubbles: (1) the cafe worker with beard and green apron holds a tray, a woman with a low bun waits at the counter; (2) the tray tips and a coffee spills slightly (no mess on people); (3) the worker apologizes with a hand on chest, the woman waves it off; (4) both smile. Different camera angle in each panel. STYLE
+4 square comic panels in a 2x2 grid with a thin white gutter, no speech bubbles: a busy, noisy cafe with blurred people behind. (1) the young man with curly hair (red-brown curly hair, dark denim jacket, cream T-shirt; exact 13-Helpers look) greets the older woman with glasses (grey bob with a light streak, round dark glasses, mustard cardigan; exact 13-Helpers look) at a cafe table and asks her something; (2) she leans in with a hand cupped behind her ear, puzzled; (3) he repeats slowly with a calm open hand; (4) both smile and shake hands. Different camera angle in each panel, same faces and clothes in all four. STYLE
 ```
 **11 `cups_takeaway_3`** (1024×512 şəffaf; istinad `props_coffee.webp`)
 ```
