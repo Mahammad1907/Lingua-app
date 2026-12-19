@@ -542,6 +542,25 @@ const NEW_CONTENT = {
   // Faza 2 paket E (owner approved Faza 2 coding, 19 Dec 2026; FAZA2_ISBOLGUSU §2): the old voice card's rule, hint and
   // explanations stay word for word; the partner now answers and the learner acts on it. Waits in SCREENS_WAITING.
   d3_c10: 'S2.sec (Faza 2, 19 Dec 2026, FAZA2_ISBOLGUSU §2): the name question is answered and the right name card given (voice + act.pick).',
+  // Faza 4 G3 (L1) (owner approved Faza 4 coding, 19 Dec 2026; HAZIRLIQ §1; waits in SCREENS_WAITING):
+  u2d1a_c07: 'L1.qeyd: the keypad “Nömrəni yığ” becomes the subtitle of the colleague’s / Nora’s video (same audio and explanations).',
+  u2d2_c08: 'L1.qeyd: the keypad becomes a video subtitle; digits may be spaced (055 281 40 96).',
+  u2d3b_c05: 'L1.qeyd: the letter tiles become a video subtitle (letters may be spaced).',
+  u2d4_c11: 'L1.qeyd: the spelled surname is written as a video subtitle (same rule and explanations).',
+  u2d5_c11: 'L1.qeyd: the spelled surname is written as a video subtitle (same rule and explanations).',
+  u2d6_c14: 'L1.qeyd: the address end is written as a video subtitle (same rule and explanations).',
+  u2d6_c09: 'L1.qeyd: the spelled e-mail address is written as a video subtitle (same rule and explanations).',
+  u2d7a_c14: 'L1.qeyd: the letter tiles become a video subtitle (letters may be spaced).',
+  u2d8_c04: 'L1.qeyd: the letter tiles become a video subtitle (letters may be spaced).',
+  u2d8_c06: 'L1.qeyd: the keypad becomes a video subtitle; digits may be spaced.',
+  u2d3a_c14: 'L1.qeyd pool: the letter tiles become a video subtitle (letters may be spaced).',
+  u2d3b_c14: 'L1.qeyd pool: the choice of three spellings becomes writing the heard letters as a subtitle (choice → write).',
+  u2d2_c03: 'L1.tap table: “what does he want?” becomes tapping, by ear, the one who asks your phone number.',
+  u2d2_c16: 'L1.tap table: “what is she doing?” becomes tapping the one who checks the number (review: the one who confirms it).',
+  u2d6_c03: 'L1.tap table: “what does she want?” becomes tapping the one who asks for your e-mail.',
+  u2d8_c03: 'L1.tap chat (review: table): “what does she ask?” becomes tapping the voice message that asks your last name.',
+  u2d3a_c15: 'L1.ferq pool: the letter-reading match becomes the train car the announcement names (match → choice).',
+  u2d3b_c13: 'L1.ferq pool: the same audio and explanations; the letter options become the train’s cars.',
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
 const SAME_CONTENT = { 'W1.sesli': [[], []], 'W1.cavab': [[], []], 'W1.qaralama': [[], []], 'S1.cavab': [S1_NEW_TEXT, S1_NEW_KEYS], 'S1.basla': [S1_NEW_TEXT, S1_NEW_KEYS], 'S3.budaq': [S3_NEW_TEXT, S3_NEW_KEYS] };
@@ -1529,6 +1548,7 @@ W1F2.tests({ screenProblems, overrides: SCREEN_OVERRIDES, withScreens, rawDesign
     unit2c: require('../src/data/screens/unit2c.ts').unit2PackC,
     l1u1: require('../src/data/screens/l1Faza2.ts').l1Unit1Screens,
     l1u2: require('../src/data/screens/l1Faza2.ts').l1Unit2Screens,
+    g3_l1: require('../src/data/screens/unit2_l1.ts').unit2L1Screens, // Faza 4 G3 (L1)
   };
   for (const [u, list] of Object.entries(require('../src/data/screens/w1Faza2.ts').W1_FAZA2)) src[`w1_${u}`] = list;
   for (const [u, list] of Object.entries(require('../src/data/screens/askModes.ts').askModeScreens)) src[`ask_${u}`] = list;
