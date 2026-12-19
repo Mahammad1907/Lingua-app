@@ -542,6 +542,19 @@ const NEW_CONTENT = {
   // Faza 2 paket E (owner approved Faza 2 coding, 19 Dec 2026; FAZA2_ISBOLGUSU §2): the old voice card's rule, hint and
   // explanations stay word for word; the partner now answers and the learner acts on it. Waits in SCREENS_WAITING.
   d3_c10: 'S2.sec (Faza 2, 19 Dec 2026, FAZA2_ISBOLGUSU §2): the name question is answered and the right name card given (voice + act.pick).',
+  // Faza 4 G1 (W1) (owner approved Faza 4 coding, 19 Dec 2026 — faza4/HAZIRLIQ.md; waits in SCREENS_WAITING):
+  u2d1b_c09: 'W1.cavab (Faza 4 G1): the counting match becomes the next three numbers written in a course group chat game.',
+  u2d7a_c09: 'W1.cavab (Faza 4 G1): the counting match becomes the next rep number written in the gym group chat.',
+  u2d3b_c17: 'W1.sesli (Faza 4 G1): the seat choice D7 / C7 / G7 becomes the seat heard in Nora’s voice message, written back (hearing kinds).',
+  u2d6_c12: 'W1.forma (Faza 4 G1): the office form on the W1 screen as the u2d5_c05 pilot; an email with at / dot is a spelling mistake.',
+  u2d8_c10: 'W1.forma (Faza 4 G1): the course / gym form on the W1 screen as the u2d5_c05 pilot; age and email slips get their kinds.',
+  u2d2_c13: 'W1.iki (Faza 4 G1): the two-message thread (ask the number, check it) with Lamir / İlora; order kind.',
+  b2_d2_p2: 'W1.cavab pool (Faza 4 G1): the choice “Təsdiq et” becomes a written confirmation to İlora / Lamir.',
+  b2_d5_p3: 'W1.cavab pool (Faza 4 G1): the choice “Nə soruşursan?” becomes a written last-name / first-name question.',
+  b2_d6_p1: 'W1.sesli pool (Faza 4 G1): the email choice becomes the address heard in a voice message, written back.',
+  b2_d6_p2: 'W1.ilk pool (Faza 4 G1): the choice “Nə soruşursan?” becomes the first message asking Lamir / İlora for the email.',
+  b2_d8_p2: 'W1.ilk pool (Faza 4 G1): the choice “Hansı sual?” becomes the first message asking for the form’s empty box.',
+  u2d1b_c11: 'W1.ilk (Faza 4 G1): the number written in words becomes the first message telling İlora / Lamir which bus to take.',
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
 const SAME_CONTENT = { 'W1.sesli': [[], []], 'W1.cavab': [[], []], 'W1.qaralama': [[], []], 'S1.cavab': [S1_NEW_TEXT, S1_NEW_KEYS], 'S1.basla': [S1_NEW_TEXT, S1_NEW_KEYS], 'S3.budaq': [S3_NEW_TEXT, S3_NEW_KEYS] };
@@ -1529,6 +1542,7 @@ W1F2.tests({ screenProblems, overrides: SCREEN_OVERRIDES, withScreens, rawDesign
     unit2c: require('../src/data/screens/unit2c.ts').unit2PackC,
     l1u1: require('../src/data/screens/l1Faza2.ts').l1Unit1Screens,
     l1u2: require('../src/data/screens/l1Faza2.ts').l1Unit2Screens,
+    u2w1: require('../src/data/screens/unit2_w1.ts').unit2W1Screens, // Faza 4 G1 (W1)
   };
   for (const [u, list] of Object.entries(require('../src/data/screens/w1Faza2.ts').W1_FAZA2)) src[`w1_${u}`] = list;
   for (const [u, list] of Object.entries(require('../src/data/screens/askModes.ts').askModeScreens)) src[`ask_${u}`] = list;

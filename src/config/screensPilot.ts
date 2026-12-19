@@ -23,4 +23,8 @@ const F2_B: string[] = ['d8_c13', 'u6d8_c10']; // R1.hara, R1.son
 const F2_C: string[] = ['d2_c08' /* S1.ozun */, 'd7_c13' /* S3.temir */, 'd1_c11b' /* S3.baslat */, 'u2d3a_c04' /* S1.sekil */]; // S1 / S3 (package C)
 const F2_D: string[] = ['d1_c04', 'd1_c10', 'd2_c03', 'u2d5_c05', 'u3d5a_c10']; // W1 (package D)
 const F2_E: string[] = ['d3_c10']; // S2.sec (S2.qeyd u2d4_c12 held: askModes.ts s2QeydHeld)
-export const SCREENS_WAITING: ReadonlySet<string> = new Set<string>([...F3_D13, ...F3_D56, ...F3_D78, ...F2_A, ...F2_B, ...F2_C, ...F2_D, ...F2_E]);
+// Faza 4 G1 (W1)
+const F4_G1: string[] = ['u2d1b_c12', 'u2d7b_c16', 'u2d8_c12', 'u2d1a_c11', 'u2d7a_c10', 'u2d8_c08',
+  'u2d1b_c09', 'u2d7a_c09', 'u2d3b_c17', 'u2d6_c12', 'u2d8_c10', 'u2d2_c13',
+  'b2_d2_p2', 'b2_d5_p3', 'b2_d6_p1', 'b2_d6_p2', 'b2_d8_p2', 'u2d1b_c11'];
+export const SCREENS_WAITING: ReadonlySet<string> = new Set<string>([...F3_D13, ...F3_D56, ...F3_D78, ...F2_A, ...F2_B, ...F2_C, ...F2_D, ...F2_E, ...F4_G1]);
