@@ -2,7 +2,7 @@
 
 Bu fayl hər söhbətin **əvvəlində oxunur** və **sonunda yenilənir** (AGENTS.md, qayda 15).
 Telefonda yoxlananı istifadəçi deyəndə `[x]` edilir və “Bitənlər”ə köçür. Yeni iş çıxanda bura yazılır.
-Son yenilənmə: **18 dekabr 2026, gecə (Faza 0 bitdi; Faza 1 pilotu: 5 rejim, 8 tapşırıq — hamısı SCREENS_WAITING-də)**.
+Son yenilənmə: **19 dekabr 2026 (Faza 1 bitdi: 8 pilot tapşırıq açıqdır, `SCREENS_WAITING` boşdur; Faza 2 planı hazırdır, kodlaşdırma sahibin təsdiqini gözləyir)**.
 
 > **⚠ İKİ SÖHBƏT EYNİ VAXTDA İŞLƏYİR (15 Dek 2026, sahib)**
 > - **Səs söhbəti** (Claude, branch `claude/gifted-thompson-fr83ar`) bu işləri görür. Sahib dedi: “əvvəl kod düzəlişi et, sonra səsləri yaz”.
@@ -23,13 +23,13 @@ Son yenilənmə: **18 dekabr 2026, gecə (Faza 0 bitdi; Faza 1 pilotu: 5 rejim, 
 
 ## 1. Telefonda yoxlanmalı (istifadəçi)
 
-### 🆕 18 Dek 2026 gecə (Faza 1 pilotu) — açılanda telefonda baxılacaq (yalnız vebdə yoxlanıb; telefonda heç nə yoxlanmayıb)
-Hamısı `SCREENS_WAITING`-dədir — öyrənən hələ görmür. Sahib Faza 1-i qəbul edəndə açılır; ekran şəkilləri `docs/ekran-v2/faza1/ekranlar/`.
-- [ ] **S1.basla `d4_c11`:** öyrənən birinci danışır, Tessa cavab verir; mikrofon, “Bir hissə qaldı”.
-- [ ] **S1.novbe `d4_c08`:** masada İlora və Lamir (təkrarda Nora) əvvəl danışır, hər biri öz səsi ilə; sonra növbə sənindir; İloranın “Great! 😄” səsi (tətbiqdə, 5.9 KB).
-- [ ] **W1.cavab `d4_c06`, pool `d4_p1`:** çat mesajına yazılı cavab; “I fine” → am səhvi; klaviatura açılanda çat görünür.
-- [ ] **W1.qaralama `u6d6_c06`, pool `d4_p2`:** qaralama sahədə hazırdır, bir səhvi düzəldib göndərirsən; dəyişmədən göndərmək səhvdir.
-- [ ] **L1.hazirla `u6d5_c08`:** kafe piştaxtası, Kafe işçisinin “Sure. Anything else?” səsi (yeni, yüklənən), siniyə yalnız istənəni qoy; salat/sendviç şəkilləri gələndən sonra.
+### 🆕 19 Dek 2026 (Faza 1 pilotu açıqdır) — telefonda baxılacaq (yalnız vebdə yoxlanıb; telefonda heç nə yoxlanmayıb)
+8 tapşırığın hamısı açıqdır (`SCREENS_WAITING` boş). Son ekran şəkilləri: `docs/ekran-v2/faza1/ekranlar/yekun/` (360×640 və 390×844).
+- [ ] **S1.basla `d4_c11`:** “Səhər kursun qapısında İloranı görürsən. Söhbəti sən başlat…”; birinci sən danışırsan, İlora cavab verir; başda “Mətni göstər” yoxdur; cavabdan sonra gülümsəmə.
+- [ ] **S1.novbe `d4_c08`:** “Günorta fasilədə…”; ▶-ni sən basırsan (avtomatik başlamır); İlora və Lamir (təkrarda Nora) öz səsləri ilə; **iki səs arasında və ikinci səs yüklənərkən mikrofon açılmamalıdır**, yalnız dialoq bitəndə / dayandırılanda / xəta olanda açılır.
+- [ ] **W1.cavab `d4_c06`, pool `d4_p1`:** “Hi, Lamir! I'm fine, thanks.” qəbul olunur; səhv ad (“Hi, Nora!” Lamirə) səhvdir; 😊 ilə “I'm not great.” / “I'm tired.” ziddiyyətdir; klaviatura açılanda çat görünür.
+- [ ] **W1.qaralama `u6d6_c06`, pool `d4_p2`:** qaralama sənindir; dəyişmədən göndərmək səhvdir; d4_p2-də təkcə “And you?” → “Halını da de.”
+- [ ] **L1.hazirla `u6d5_c08`:** salat/sendviç/çay/su təbii ölçüdə; piştaxtada və sinidə kölgə ilə dururlar; siniyə keçid və geri qaytarma; Kafe işçisinin “Sure. Anything else?” səsi (yüklənən). **Şəbəkə:** normal / zəif / internetsiz (vebdə: normal ~1 s; zəif ~4,8 s; internetsiz yalnız etiketlər, tapşırıq bitirilir, 20 s sonra yenidən cəhd).
 - [ ] **L1.kime pool `d4_p3`:** kurs lounge, başqa düzülüş.
 - [ ] **S2 #185 düzəlişi** (`u6d2_c07`, açıqdır): mikrofonu başlat/dayandır, təkrar cəhd, yazılı rejimə keçid — ekran donmamalıdır (avtomatik test `check-s2-mic` var, real mikrofonla yoxlanmayıb).
 - [ ] **Dinləmə pozaları:** başqası danışanda personajın qaşı/ağzı dinləyir; göz qırpma və nəfəs qarışmır; personajlar eyni anda tərpənmir (L1, S3, S1, S2; videolar `docs/ekran-v2/hesabat-18dek-3/video/`).
@@ -638,8 +638,8 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ---
 
 ## 2. Açıq işlər (Claude edəcək)
-- [ ] **🆕 Faza 1 buraxılış addımları (sahib qəbul edəndə, `SCREENS_WAITING` boşaldılanda):** (1) `check-taught` “d4_c08 və d4_c11 eyni ekran növüdür (situation), dalbadal gəlir” deyəcək — sahibin qərarı lazımdır (aşağıda, §3); (2) `scripts/lib/voice-identity-known.json`: u6d5_c08-in iki “Sure. Anything else?” `ok` girişi strangerF → strangerM (eyni danışan, Kafe işçisi; səs indi datadan), d4_c08@review Noranın “I'm not great.” (strangerF, Nora = bun) üçün `ok` girişi səbəbi ilə — rəyçi razıdır, açılmamış sətir üçün indi yazılmır (AGENTS 22.5); (3) salat/sendviç şəkilləri (`ready:true`) və `REMOTE_IMAGES_BASE`; (4) tam check-all + `screens-switch-test` + fit.
-- [ ] **🆕 `screens-switch-test` OFF rejimində 2 köhnə xəta** (Faza 1-dən əvvəl də, 42e9a8e9-da var idi): hamı OFF olanda `check-lipsync` 6 (V2 ekranlarının yad adam sətirləri manifestdə qalmır) və `check-situation-pilot` (u6d4_c08 “Cheese?” pilotun ON olduğunu fərz edir). Yoxlamalar zəiflədilmədən açara bağlı olmalıdır; ON yaşıldır.
+- [x] **🆕 Faza 1 buraxılış addımları (19 Dek edildi):** (1) `check-taught` “d4_c08 və d4_c11 eyni ekran növüdür (situation), dalbadal gəlir” deyəcək — sahibin qərarı lazımdır (aşağıda, §3); (2) `scripts/lib/voice-identity-known.json`: u6d5_c08-in iki “Sure. Anything else?” `ok` girişi strangerF → strangerM (eyni danışan, Kafe işçisi; səs indi datadan), d4_c08@review Noranın “I'm not great.” (strangerF, Nora = bun) üçün `ok` girişi səbəbi ilə — rəyçi razıdır, açılmamış sətir üçün indi yazılmır (AGENTS 22.5); (3) salat/sendviç şəkilləri (`ready:true`) və `REMOTE_IMAGES_BASE`; (4) tam check-all + `screens-switch-test` + fit.
+- [x] **🆕 (19 Dek düzəldi, yoxlamalar açara bağlandı, zəiflədilmədi) `screens-switch-test` OFF rejimində 2 köhnə xəta** (Faza 1-dən əvvəl də, 42e9a8e9-da var idi): hamı OFF olanda `check-lipsync` 6 (V2 ekranlarının yad adam sətirləri manifestdə qalmır) və `check-situation-pilot` (u6d4_c08 “Cheese?” pilotun ON olduğunu fərz edir). Yoxlamalar zəiflədilmədən açara bağlı olmalıdır; ON yaşıldır.
 - [ ] S2 u6d2_c07 ekranı (`S2Act.tsx`) + DesignLesson qoşulması + tökmə/vermə animasiyası (~4–5 saat, şəkil qərarından sonra). Məlumat, mexanika, səs rolları və `S2.hazirla` yoxlaması hazırdır (18 Dek gecə).
 
 - [ ] **🆕 18 Dek — ortaq səhv panelinin sürüşməsi (sahib: ayrıca iş, indi başlanmır):** S1-də 360×640 / 375×667-də qırmızı panel (“UYĞUN CAVAB”, iki çip, məna sətri, iki düymə, “Yenidən cəhd”) y≈204–255-dən başlayır və öz içində 60–111 pt sürüşür; səhnə arxada ~100 pt qalır. Əvvəldən belə idi (geriləmə deyil). Panel bütün ekranlarda ortaqdır — məzmununa dair qərar lazımdır.
@@ -707,15 +707,9 @@ Gözlə seçilmiş və ya hələ dizayn sistemindən gəlməyən hər şey burad
 
 ## 3. Sənin qərarını gözləyənlər
 
-### 🆕 18 Dek gecə (Faza 1 pilotu)
-- **5 rejimin maketləri və Codex müzakirə faylları** — birlikdə: `docs/previews/ekranlar/CODEX_MUZAKIRE_S1_basla.md`, `…_S1_novbe.md`, `…_W1_cavab.md`, `…_W1_qaralama.md`, `…_L1_hazirla.md`; şəkillər `docs/ekran-v2/faza1/ekranlar/`.
-- **d4_c08 → d4_c11 dalbadal iki S1 (situation):** kart sırası qalsın deyə qərar vermişdin; `check-taught` bunu buraxılışda tutacaq. Seçimlər: sıranı dəyişmək, ya d4_c08-i başqa ekranla etmək (yoxlama zəiflədilmir).
-- **POSE_WAIT 6 s / POSE_DRAW 1.5 s** (S2 Tessa pozası) — təsdiq.
-- **“İşçi qız”** (u6 Dərs 5 dil kafesindəki qadın işçi, Kafe işçisindən ayırmaq üçün) — ad uyğundurmu.
-- **u1x_c10 imtahanı “Ofisiantı başa düşmədin”** və unit5 pool-larda “Kafe işçisinə” — toxunulmadı (başqa danışanlardır); istəsən birləşdirilir.
-- **W1 sualları:** 😊 əhvalla “I'm not …” indi ziddiyyət sayılır (W1.cavab, d4_c08 kimi); “Hi, Lamir! I'm fine.” ortaq yoxlayıcıda adı artıq söz sayır (d4_c09-da da) — ayrıca iş; c08-in `literal` qısa sətri cavabı verir (köhnə dərs, toxunulmadı).
-- **L1.hazirla sualları (H-1…H-4):** ad etiketləri dinləməni asanlaşdırırmı; bütün dialoq üçün bir ▶; 360×640-da yoxlamadan sonra işçi ~50 pt; müştəri yalnız avatar.
-- **d4_c11 tapşırıq mətni** “salam ver və onun halını soruş” köhnə kartdandır və cavabın məzmununu deyir (AGENTS 21) — “Söhbəti sən başlat.” kimi dəyişək?
+### 🆕 19 Dek (Faza 2)
+- **Faza 2 kodlaşdırması** — plan `docs/ekran-v2/FAZA2_ISBOLGUSU.md` (18 rejim, 296 tapşırıq, 5 paket, birləşdirmə sırası C→D→E→B→A); başlamaq üçün təsdiqin lazımdır.
+- **“Şəkil yüklənmədi.” yazısı** şəkil hələ yüklənərkən də görünür (zəif internetdə ~5 s; köhnə davranış) — “Yüklənir…” kimi ayırmaq istəyirsənmi?
 
 ### 🆕 18 Dek (Faza 0)
 - **9 şəkil** prioritet sırası ilə: `docs/ekran-v2/vizual/SEKIL_SORGUSU_FAZA0.md` (1 `table_tessa` + ağzı açıq variant, 2 `sugar_cube`, 3 `table_front_wood`, 4 `tray_plate`, 5–9 R1).
@@ -840,6 +834,7 @@ B + HD, solğun nüsxə (yalnız lazımi neytral pozalar, həcm əvvəl göstər
 ---
 
 ## 5. Bitənlər (son)
+- **19 Dek 2026:** Faza 1 bitdi — sahibin qərarları (S1.basla mətni, S1.novbe ▶ və mikrofon kilidi, kart sırası c11→c09→c08, W1-də ünvan adı ortaq yoxlayıcıda, 😊 ziddiyyəti, “Halını da de”, L1.hazirla sahə/ölçü, salat və sendviç WebP + uzaqdan kitabxana, “Dil kafesinin əməkdaşı”, 3 səs girişi, switch-test OFF), 8 tapşırıq açıldı; bir Sonnet + bir Opus rəyi və təkrar yoxlama; check-all 68/0/0, switch-test yaşıl. Faza 2 planı: `docs/ekran-v2/FAZA2_ISBOLGUSU.md`.
 - **18 Dek 2026 gecə:** Faza 0 bitdi (S1 zolaq, S3 sütun, R1 d4_c07, L1 canlılıq, dinləmə pozaları +52 KB, S2 Tessa bir addımda, #185 kökündən + test, Tessanın yeni şəkilləri, “Kafe işçisi” adı hər yerdə). Faza 1 pilotu: 5 rejim (S1.basla, S1.novbe, W1.cavab, W1.qaralama, L1.hazirla) + d4_p3, 8 tapşırıq, `NEW_CONTENT` siyahısı; bir Sonnet məzmun rəyi, bir Opus kod rəyi, düzəlişlər və təkrar yoxlama; real vaxt ≈ 1 saat 45 dəq (`FAZA1_PILOT_PLANI.md` §7).
 - **18 Dek 2026 (ikinci söhbət):** 5-ci məntiq yoxlaması bağlandı (Bölmə 2 + yoxlayıcı); Bölmə 2-də səssiz yad adam sətirləri → `strangerM2`; “De: …” tapşırıqlarına qayda 21 (Bölmə 3–4, 8 kart); Azərbaycan İ/I kiçilməsi + `check-letter-case`; adaptiv dərs çipi; DE/RU mətn sığması; U5–U6 şəkil yükləmə və keş (`check-remote-images`); S2: əşyalar `props_coffee.webp`-dən (yüklənən), südlü qəhvə açılır, şəkər çayın rəngini dəyişmir, real dərs axını testi; qayda 24 (müvəqqəti vizual yoxdur); 640 tapşırığın köçürmə planı `docs/ekran-v2/KOCURME_PLANI_640.md` (köçürmə ayrıca təsdiqlə). Hesabatlar `docs/ekran-v2/hesabat-18dek-2/`.
 

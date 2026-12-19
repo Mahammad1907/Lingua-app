@@ -285,7 +285,8 @@ const { rawDesignLessons } = require('../src/data/designLessons.ts');
 const { SCREEN_OVERRIDES, withScreens } = require('../src/data/screens/index.ts');
 const { SCREENS_ON, SCREENS_WAITING } = require('../src/config/screensPilot.ts');
 const hidden = new Set(); // `${lesson.id}/${card.id}` of every override the app does not show now
-for (const raw of rawDesignLessons) { const u = raw.unit ?? 1; for (const id of Object.keys(SCREEN_OVERRIDES[u] ?? {})) if (!SCREENS_ON[u] || SCREENS_WAITING.has(id)) hidden.add(`${raw.id}/${id}`); }
+const replaced = new Set(); // … and of every override it does show (the old card under it is not shown)
+for (const raw of rawDesignLessons) { const u = raw.unit ?? 1; for (const id of Object.keys(SCREEN_OVERRIDES[u] ?? {})) (!SCREENS_ON[u] || SCREENS_WAITING.has(id) ? hidden : replaced).add(`${raw.id}/${id}`); }
 const srcCard = k => k.split('|')[1].replace(/@review$/, '');
 let gone = [...listed].filter(k => !problems.has(k));
 const switchedOff = [];
@@ -299,6 +300,20 @@ if (gone.some(k => hidden.has(srcCard(k)))) {
   for (const k of gone) if (hidden.has(srcCard(k)) && v2.has(k)) switchedOff.push(k);
   gone = gone.filter(k => !switchedOff.includes(k));
 }
+// The same rule the other way (19 Dec 2026, u6d5_c08: the old card speaks strangerF, the V2 card strangerM): a listed
+// problem of an OLD card that a shown V2 override replaces is kept when the very same problem is still found with every
+// override switched off. Fresh problems are never exempt.
+const oldShown = [];
+if (gone.some(k => replaced.has(srcCard(k)))) {
+  const { withOrder } = require('../src/data/lessonOrder.ts'), { withExplains } = require('../src/data/explainCards.ts');
+  const { withKindTags } = require('../src/data/errorKindTags.ts'), { withPronunciation } = require('../src/data/pronunciation/index.ts');
+  const allOff = Object.fromEntries(Object.keys(SCREEN_OVERRIDES).map(u => [u, false]));
+  const old = new Map(); into = old;
+  collect(tasksOf(rawDesignLessons.map(raw => withScreens(raw, allOff, new Set())).map(l => withOrder(l)).map(withExplains).map(withKindTags).map(withPronunciation)));
+  into = problems;
+  for (const k of gone) if (replaced.has(srcCard(k)) && old.has(k)) oldShown.push(k);
+  gone = gone.filter(k => !oldShown.includes(k));
+}
 const byRule = {};
 for (const k of current) { const r = k.split('|')[0]; byRule[r] = (byRule[r] || 0) + 1; }
 if (fresh.length || gone.length) {
@@ -306,4 +321,4 @@ if (fresh.length || gone.length) {
   if (gone.length) console.log(`FAIL: ${gone.length} xəta artıq yoxdur — scripts/lib/voice-identity-known.json-dan sil:\n  ${gone.slice(0, 40).join('\n  ')}${gone.length > 40 ? '\n  …' : ''}`);
   process.exit(1);
 }
-console.log(`PASS: səs kimliyi — audioFor ${guarded} hal, variantlar diktorla; yeni xəta yoxdur; düzəlməli qalan ${Object.keys(known.fix || {}).length}, yoxlanıb düz sayılan ${Object.keys(known.ok || {}).length} (${Object.entries(byRule).map(([r, n]) => `${r} ${n}`).join(', ')}).${switchedOff.length ? ` V2 açarı sönük — bu kartlar köhnə ekrandadır, qeyd V2 kartınındır: ${switchedOff.join('; ')}` : ''}`);
+console.log(`PASS: səs kimliyi — audioFor ${guarded} hal, variantlar diktorla; yeni xəta yoxdur; düzəlməli qalan ${Object.keys(known.fix || {}).length}, yoxlanıb düz sayılan ${Object.keys(known.ok || {}).length} (${Object.entries(byRule).map(([r, n]) => `${r} ${n}`).join(', ')}).${switchedOff.length ? ` V2 açarı sönük — bu kartlar köhnə ekrandadır, qeyd V2 kartınındır: ${switchedOff.join('; ')}` : ''}${oldShown.length ? ` V2 kartı açıqdır — bu qeydlər onun altındakı köhnə kartındır: ${oldShown.join('; ')}` : ''}`);

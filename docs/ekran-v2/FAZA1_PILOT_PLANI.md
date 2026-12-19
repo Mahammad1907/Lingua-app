@@ -127,6 +127,8 @@ Cəmi ≈ 22–34 saat, maket, Codex və şəkil gözləmələri xaric. Bu təxm
 
 **Faktiki (18 Dek 2026):** pilot 19:45-də başladı, 21:30-da bitdi — **real vaxt ≈ 1 saat 45 dəq** (4 agent paralel). Agentlərin cəmi: kodlaşdırma ≈ 67 dəq, yoxlama ≈ 40 dəq, gözləmə (export, ekran şəkilləri, switch-test) ≈ 45 dəq; birləşdirmə + rəy + düzəliş ≈ 35 dəq. Təxmin (22–34 saat) iş saatı idi və çox böyük çıxdı: mövcud ekran kodu, yoxlayıcılar və səs sistemi hazır olduğu üçün hər rejim 15–36 dəqiqəyə yazıldı. Faza 2 üçün əsas: **bir tapşırıq qrupu (eyni rejim) ≈ 15–30 dəq agent vaxtı + qrup sonunda bir rəy**; ən uzun hissə yeni rejimin maketi və gözləmədir, məzmun deyil. **Ölçmə:** hər tapşırıq üçün başlama və bitmə vaxtı bu cədvələ yazılacaq (commit vaxtı ilə). Faza 2+ hesablaması ona əsaslanacaq.
 
+**19 Dek 2026 (sahibin qərarları, paralel):** G (W1 ünvan adı, ortaq yoxlayıcı + test) 02:26–02:36 (~10 dəq); X (switch-test OFF, 2 köhnə xəta) 02:26–02:45 (18 dəq); P (salat/sendviç WebP, L1.hazirla sahə) 02:26–02:55 (29 dəq); P sini düzəlişi 02:56–03:03 (~6,5 dəq). Rəy + düzəlişlər + son yoxlamalar (Opus 3 dəfə, Sonnet 2 dəfə, check-all, switch-test 2 dəfə ~6 dəq, son ekran şəkilləri ~2 dəq). Ən çox vaxt switch-test (~6 dəq) və rəy gözləməsinə getdi.
+
 ## 8. Sahib sualları
 
 1. **d4_p3:** indi L1.kime ilə (data, d4_c05 ilə eyni bacarıq) qoşulsun, yoxsa L1.ferq gələnə (Faza 2) qədər köhnə ekranda qalsın?
