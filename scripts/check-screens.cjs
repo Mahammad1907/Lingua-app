@@ -551,14 +551,14 @@ const NEW_CONTENT = {
   u3d3a_c05: 'Faza 5 A, W1.qaralama: the gap “I’m from Turkey. I’m ___.” becomes a draft with the country in the nationality’s place.',
   u3d3a_c07: 'Faza 5 A, R1.kime: the meaning match becomes your reply cards (nationality / country / greeting) handed to three guests.',
   u3d3a_c12: 'Faza 5 A, R1.cavabsiz: the order card becomes the unanswered “And you?” in the hostel group chat.',
-  u3d4_c14: 'Faza 5 A, R1.kime: the meaning match becomes reply cards (Yes, I am / No, I’m not / the place) for three questions.',
+  u3d4_c14: 'Faza 5 A, R1.kime: the meaning match becomes reply cards (Yes / No, I’m not / the place / I’m fine) for three people; Ali only asks how you are.',
   u3d5b_c06: 'Faza 5 A, W1.ilk: the word tiles become a typed first message asking İlora “Is he from Russia?”.',
   u3d5b_c15: 'Faza 5 A, R1.cavabsiz: the meaning match becomes the unanswered he / she question in the kitchen chat.',
   u3d6_c13: 'Faza 5 A, W1.iki: the old two fields on the W1 screen; the order mistake gets kind order; the review gets its own thread.',
   u3d7_c05: 'Faza 5 A, W1.ilk: the word tiles become a typed first message “Do you speak Russian?” to Lamir.',
   u3d7_c07: 'Faza 5 A, R1.cavabsiz: the reply-pair match becomes the unanswered Do-question at the language table chat.',
   u3d7_c11: 'Faza 5 A, W1.qaralama: the gap “No, I ___.” becomes a drafted “No, I’m not.” for a Do-question to fix.',
-  u3d7_c13: 'Faza 5 A, R1.kime: the order card becomes reply cards (Yes, I do / A little / No, I don’t) for three questions.',
+  u3d7_c13: 'Faza 5 A, R1.kime: the order card becomes reply cards (Yes, I do / A little / No, I don’t / Hello / Bye) for three people; Ali only comes or goes.',
   u3d8_c11: 'Faza 5 A, R1.cavabsiz: the reply-pair match becomes the unanswered question in the party chat.',
   b3_d1_p1: 'Faza 5 A, W1.cavab pool: the old pool choice becomes a written reply in a chat (POOL_VE_REVIEW_XERITESI).',
   b3_d1_p2: 'Faza 5 A, W1.cavab pool: the old pool choice becomes a written reply in a chat (POOL_VE_REVIEW_XERITESI).',
@@ -1591,7 +1591,7 @@ W1F2.tests({ screenProblems, overrides: SCREEN_OVERRIDES, withScreens, rawDesign
     ['u3d7_c11', false, "No, I don't speak German.", 'correct'], ['u3d7_c11', false, "No, I don't.", 'correct'], ['u3d7_c11', false, "No, I'm not.", 'wrong'],
     ['b3_d7_p1', true, "No, I don't speak Russian.", 'correct'],
     ['b3_d6_p1', true, 'I live in Baku too.', 'correct'], ['b3_d6_p1', true, "I'm from Baku.", 'wrong'],
-    ['b3_d1_p2', false, "I'm from Azerbaijan too!", 'correct'], ['b3_d1_p2', false, 'Me, too!', 'correct'], ['b3_d1_p2', false, 'You too!', 'wrong'],
+    ['b3_d1_p2', false, "I'm from Azerbaijan too!", 'correct'], ['b3_d1_p2', false, 'Me, too!', 'correct'], ['b3_d1_p2', false, 'You too!', 'wrong'], ['b3_d1_p2', false, "I'm from Turkey too!", 'wrong'], ['b3_d1_p2', true, "I'm from Baku too!", 'correct'], ['b3_d1_p2', true, "I'm from Turkey too!", 'wrong'],
   ]) assert.equal(g(id, rev, v), want, `${id}${rev ? ' (təkrar)' : ''}: “${v}” ${want} olmalıdır`);
 }
 
