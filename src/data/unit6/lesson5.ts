@@ -177,13 +177,13 @@ export const lesson5: DesignLesson = {
       },
     },
     {
-      type: 'match', mode: 'reply', id: 'u6d5_c10', number: 10, title: 'Söhbət', why: 'İşçinin hər sözünə uyğun cavab verdin.',
+      type: 'match', mode: 'reply', id: 'u6d5_c10', number: 10, title: 'Söhbət', why: 'Əməkdaşın hər sözünə uyğun cavab verdin.',
       prompt: 'Dil kafesinin əməkdaşı sənin masana gəlir və suallar verir.\nHər sözünə uyğun cavabı seç.',
       rows: [{ en: 'Are you hungry?', az: 'Yes, I am.', from: 'other' }, { en: 'Anything else?', az: "That's all, thanks.", from: 'other' }, { en: 'Coffee or tea?', az: 'Tea, please.', from: 'other' }],
       extra: ['Yes, I do.'],
       variants: [other('Bir cavab yerində deyil.', ex("Are you hungry? — Yes, I am.; Anything else? — That's all, thanks.; Coffee or tea? — Tea, please.", 'Are you…? — Yes, I am.; başqa heç nə istəmirsənsə — That’s all, thanks.; seçim sualına — seçdiyin şey.', 'Are you hungry? — Yes, I am.', "Anything else? — That's all, thanks."))],
       review: {
-        title: 'Söhbət', why: 'İşçinin hər sözünə uyğun cavab verdin.',
+        title: 'Söhbət', why: 'Əməkdaşın hər sözünə uyğun cavab verdin.',
         prompt: 'Ofisin kafesində işçi sənə suallar verir.\nHər sözünə uyğun cavabı seç.',
         rows: [{ en: 'Milk?', az: 'No, thanks.', from: 'other' }, { en: 'Anything else?', az: 'Yes, a salad, please.', from: 'other' }, { en: 'Juice or water?', az: 'Water, please.', from: 'other' }],
         extra: ['Yes, I am.'],
