@@ -107,7 +107,9 @@ function talkOver(id: string, prompt: string, role: { name: string; mood: string
 
 // W1 “Cavab yaz” (W1.cavab, Faza 1 — FAZA1_PILOT_PLANI §1, §2; NEW_CONTENT): a text message in a private chat, the
 // learner writes their own state. The old card's target stays (I + am): “I fine” / “I is fine” are am-mistakes (kind
-// 'be', AGENTS 21), never “Fikrin aydındır”. The mood (😊) is the situation, not the answer: any state is accepted.
+// 'be', AGENTS 21), never “Fikrin aydındır”. The mood (😊 / 🙂) is a condition of the task (owner, 19 Dec 2026): a good
+// state is right — fine / good / great / well, or OK (the same rule as S1.novbe d4_c08, myTurn); “I'm not great.” says the
+// opposite and is a situation mistake.
 // Kömək's example and the first word come from rule.answers[0] (“I'm …”). “OK” is taught only after d4_c06 (card order,
 // unit1/index.ts), so the lesson card's models use “fine”; the pool (after the lesson) may use OK.
 const FINE_MISTAKES = (model: string, example: string): Variant[] => [
@@ -122,7 +124,7 @@ const FINE_MISTAKES = (model: string, example: string): Variant[] => [
     ex(model, '“How are you?” sənin halını soruşur. Cavabda öz halını deyirsən.', "How are you? — I'm fine, thanks.", example), 'reply'),
   other('Öz halını de.', ex(model, '“How are you?” — “Necəsən?” deməkdir. Cavabda öz halını deyirsən.', "How are you? — I'm fine, thanks.", example)),
 ];
-const feelingRule = (...answers: string[]) => goal(['feeling'], answers);
+const feelingRule = (...answers: string[]): WriteTask['rule'] => ({ ...myTurn, answers });
 function replyTask(prompt: string, chat: NonNullable<WriteTask['chat']>, answers: string[]): Omit<WriteTask, 'id' | 'number' | 'type' | 'hintAssists'> {
   return {
     screen: 'W1.cavab', title: 'Cavab yaz', why: 'I ilə am gəlir: I am fine → I’m fine.', hint: 'Səndən halını soruşurlar. Öz halını de.',

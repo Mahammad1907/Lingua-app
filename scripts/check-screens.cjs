@@ -785,11 +785,40 @@ sharedFails('screen-siz override tutulmalıdır', { [id0]: { ...kime, screen: un
   assert.equal(card.screen, 'W1.cavab', 'd4_c06 W1.cavab ekranındadır (gözləmədən çıxanda)');
   for (const t of [card, { ...card, ...card.review }]) {
     const g = v => L.gradeText(t, v, false, { partial: true, beTarget: L.lessonTeachesBe(on) });
-    for (const v of ["I'm fine, thanks.", 'I am fine.', 'Fine, thanks.', "I'm fine, thanks. And you?", "I'm not great."]) assert.equal(g(v).status, 'correct', `d4_c06: “${v}” düzdür`);
+    // The mood 😊 is a condition (owner, 19 Dec 2026): a good state is right, “not …” is a situation mistake.
+    for (const v of ["I'm fine, thanks.", 'I am fine.', 'Fine, thanks.', "I'm fine, thanks. And you?", "I'm OK, thanks.", "I'm good.", "I'm great!"]) assert.equal(g(v).status, 'correct', `d4_c06: “${v}” düzdür`);
+    for (const v of ["I'm not great.", "I'm not OK."]) assert.ok(g(v).status === 'wrong' && g(v).kind === 'situation', `d4_c06: “${v}” əhvala ziddir (situation)`);
     for (const v of ['I fine, thanks.', 'I is fine.', 'I are fine.']) assert.ok(g(v).status === 'wrong' && g(v).kind === 'be', `d4_c06: “${v}” am səhvidir (be)`);
     assert.equal(g('How are you?').kind, 'reply', 'd4_c06: halını demədən sual — uyğun cavab deyil');
     assert.equal(g('Im fine').status, 'partial', 'd4_c06: apostrofsuz — kiçik düzəliş');
+    // The partner's name in an address position (owner, 19 Dec 2026): the right name is right; another name, extra text, the
+    // greeting or name alone are not; a name never changes another mistake's kind.
+    const who = t.chat.partner, otherName = who === 'Lamir' ? 'Tessa' : 'Lamir';
+    for (const v of [`Hi, ${who}! I'm fine, thanks.`, `Hello ${who}, I'm OK.`, `${who}, I'm fine.`, `I'm fine, thanks, ${who}.`, `hi ${who.toLowerCase()} I'm good`]) assert.equal(g(v).status, 'correct', `d4_c06: “${v}” (${who}) düzdür`);
+    assert.equal(g(`Hi, ${who}! Im fine, thanks.`).status, 'partial', 'd4_c06: adla apostrofsuz — kiçik düzəliş');
+    for (const v of [`Hi, ${otherName}! I'm fine, thanks.`, `I'm fine, thanks, ${otherName}.`]) assert.ok(g(v).status === 'wrong' && g(v).kind === 'situation', `d4_c06: başqa ad “${v}” səhvdir (situation)`);
+    for (const v of [`Hi, ${who}!`, `${who}.`, `${who}!`, `Hi, ${who}! I'm fine, thanks. Pizza.`, `Hi, ${who}! ${who}!`]) assert.equal(g(v).status, 'wrong', `d4_c06: natamam / artıq mətn “${v}” düz deyil`);
+    for (const [v, kind] of [[`Hi, ${who}! I fine.`, 'be'], [`Hi, ${otherName}! I fine.`, 'be'], [`Hi, ${who}! I'm not great.`, 'situation'], [`Hi, ${who}! How are you?`, 'reply']]) assert.equal(g(v).kind, kind, `d4_c06: “${v}” → ${kind}`);
+    // Without a partner the name is not set aside (the grader is as before).
+    assert.notEqual(L.gradeText({ ...t, chat: { ...t.chat, partner: undefined } }, `Hi, ${who}! I'm fine, thanks.`, false, {}).status, 'correct', 'd4_c06: tərəfsiz tapşırıqda ad kənara qoyulmur');
   }
+}
+// The address-name helper on its own: only a known name in an address position is set aside.
+{
+  assert.deepEqual(L.withoutAddress("Hi, Lamir! I'm fine."), { text: "Hi! I'm fine.", names: ['lamir'] }, 'ad salamdan sonra');
+  assert.deepEqual(L.withoutAddress("I'm fine, thanks, İlora."), { text: "I'm fine, thanks.", names: ['ilora'] }, 'ad sonda');
+  for (const v of ["Hi, I'm fine.", "I'm Lamir.", 'My name is Lamir.', 'Lamir.', "Hi, Pizza! I'm fine."]) assert.equal(L.withoutAddress(v), undefined, `“${v}”: müraciət adı yoxdur`);
+  assert.ok(L.partnerNames({ speaker: 'B' }).has('lamir') && !L.partnerNames({ speaker: 'B' }).has('ilora'), 'speaker B → yalnız Lamir');
+  assert.ok(L.partnerNames({ chat: { partner: 'Nora' } }).has('nora') && L.partnerNames({}).size === 0, 'chat.partner → ad; tərəfsiz → boş');
+}
+// W1.sesli d4_c09 (Nora): her name after the greeting is right, another one is not.
+{
+  const card = rawDesignLessons.map(l => L.resolveLesson(withScreens(l, allOn, new Set()))).flatMap(l => l.cards).find(c => c.id === 'd4_c09');
+  const g = v => L.gradeText(card, v, false, { partial: true });
+  assert.equal(card.chat.partner, 'Nora', 'd4_c09: tərəf Noradır');
+  assert.equal(g("Hi, Nora! I'm fine, thanks. And you?").status, 'correct', 'd4_c09: “Hi, Nora! …” düzdür');
+  assert.equal(g("Hi, Mila! I'm fine, thanks. And you?").kind, 'situation', 'd4_c09: başqa ad səhvdir');
+  assert.notEqual(g('Hi, Nora!').status, 'correct', 'd4_c09: yalnız salam və ad düz deyil');
 }
 // W1.qaralama (d4_p2, u6d6_c06; waiting, checked anyway): the draft teaches nothing (no new-word card points at it), its
 // broken copies fail on their own rule, and on the real tasks the unchanged draft is that mistake, the fix is right.
