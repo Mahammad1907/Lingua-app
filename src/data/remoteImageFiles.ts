@@ -1,4 +1,6 @@
-// Pictures kept OUTSIDE the app (AGENTS rule 16; owner plan ~185 KB, 18 Dec 2026): Bölmə 5–6 lessons. A unit's `ready`
+// Pictures kept OUTSIDE the app (AGENTS rule 16; owner plan ~185 KB, 18 Dec 2026): Bölmə 5–6 lessons; since 19 Dec 2026
+// (owner, decision 5) also Bölmə 3–4 — but only pictures that decorate a scene: what a learner taps, drags or answers from
+// stays inside the app (assets/art; check-remote-images rule 8). Size limits per unit: docs/ekran-v2/UZAQ_SEKILLER_BOLME_3_4.md. A unit's `ready`
 // pictures are downloaded when a lesson of the unit opens (src/utils/remoteImages.ts) and cached; nothing is require()d,
 // so the app does not grow. The file is images-remote/shared/<file>.webp (one library for every course language).
 //
@@ -11,6 +13,8 @@
 // from props_coffee.webp (the two cups aligned to one box); table_tessa (+ its mouth and eye layers) and sugar_cube from the
 // owner's pictures in docs/ekran-v2/vizual/chatgpt/yeni/. L1 “Hazırla” (Faza 1, u6d5_c08): salad_bowl and sandwich_plate from the
 // owner's pictures there (19 Dec 2026), also by scripts/build-ask-art.py; the budget is 300 KB (owner, 18 Dec 2026).
+// Bölmə 3 (Faza 5, 19 Dec 2026): bg_passport_control (owner's PNG in chatgpt/yeni/) and bg_hostel_lounge (chatgpt/sehne/
+// p3_hostel_night.png), 1024×1536 WebP q80 — backgrounds behind S1/S2/L1.qeyd/W1.forma scenes only, never a tap target.
 export type RemoteImageInfo = { units: number[]; w: number; h: number; maxKB: number; ready: boolean };
 
 export const REMOTE_IMAGES: Record<string, RemoteImageInfo> = {
@@ -29,6 +33,8 @@ export const REMOTE_IMAGES: Record<string, RemoteImageInfo> = {
   bg_cafe_table: { units: [6], w: 720, h: 1080, maxKB: 50, ready: false },
   salad_bowl: { units: [6], w: 300, h: 250, maxKB: 20, ready: true },
   sandwich_plate: { units: [6], w: 300, h: 223, maxKB: 20, ready: true },
+  bg_passport_control: { units: [3], w: 1024, h: 1536, maxKB: 96, ready: true },
+  bg_hostel_lounge: { units: [3], w: 1024, h: 1536, maxKB: 76, ready: true },
 };
 
 /** The ready pictures of each unit (what opening a lesson of the unit downloads). */

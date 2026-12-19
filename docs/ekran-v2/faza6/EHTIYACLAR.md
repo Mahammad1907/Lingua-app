@@ -20,7 +20,7 @@
 | Tətbiqdəki səs (ölçüldü) | **56 091 358 bayt (56,1 MB)**, 2379 fayl; A ilə ≈ 57,5 MB, B ilə ≈ 56,8 MB |
 | Real bloklar | şəkil ≈ 83 tapşırıq (§1.1); səs ≈ 45 tapşırıq (§3); 3 sahib qərarı (§4) |
 
-Bölmə 4 səsi **tətbiqin içindədir** (AGENTS 16, Bölmə 1–4). `check-remote-images` yalnız `units ≥ 5` qəbul edir; deməli Bölmə 4 şəkilləri sahib qaydanı dəyişməyincə **hamısı tətbiqdədir** (W1 U1–U4 qərarı və hotspot mexanikası ilə də uyğundur). Qeyd: `faza5/EHTIYACLAR.md` Bölmə 3 şəkillərini `units: [3]` ilə yüklənən yazır; bu, `check-remote-images` qaydasına ziddir — Faza 5 kodlaşdırmasında düzəldilməlidir (bu sənədin işi deyil).
+Bölmə 4 səsi **tətbiqin içindədir** (AGENTS 16, Bölmə 1–4). `check-remote-images` yalnız `units ≥ 5` qəbul edir; deməli Bölmə 4 şəkilləri sahib qaydanı dəyişməyincə **hamısı tətbiqdədir** (W1 U1–U4 qərarı və hotspot mexanikası ilə də uyğundur). **Yeniləmə (19 Dek 2026, sahib qərarı 5):** `check-remote-images` indi Bölmə 3–4 dekor fonlarını qəbul edir; Bölmə 4 limiti hələ 0-dır (F11–F13 gəlsə ölçülüb yazılır), `docs/ekran-v2/UZAQ_SEKILLER_BOLME_3_4.md`.
 
 ## 1. Bloklar və ziddiyyətlər
 

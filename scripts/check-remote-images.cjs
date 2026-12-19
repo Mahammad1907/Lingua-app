@@ -1,5 +1,7 @@
 // Pictures kept outside the app (AGENTS rule 16, owner 18 Dec 2026, src/utils/remoteImages.ts):
-//  1. src/data/remoteImageFiles.ts: every entry is for Bölmə 5+ only, has a size budget, and the budgets stay within the owner's 300 KB limit (18 Dec 2026; was the ~185 KB plan);
+//  1. src/data/remoteImageFiles.ts: every entry is for Bölmə 3+ only (owner 19 Dec 2026, decision 5: Bölmə 3–4 too; Bölmə 1–2
+//     stay inside the app), has a size budget, and the budgets stay within each unit's limit (UNIT_BUDGET_KB; Bölmə 5–6
+//     together also within the owner's 300 KB of 18 Dec 2026);
 //  2. a `ready` picture has its file in images-remote/shared (webp, within budget); a file there that is not `ready` is a mistake;
 //  3. nothing under images-remote is require()d, and no listed picture is also bundled under assets/ (it would grow the app);
 //  4. every picture id the code uses (<RemoteImage id>, useRemoteImage, remoteImageUri) is in the list;
@@ -10,7 +12,11 @@
 //     the next one uses the cached copies (no request), offline it never throws, stops after a few failures and leaves no
 //     file or “.part”; a cut-off download leaves nothing; a damaged copy is thrown away; a picture shown while missing is
 //     tried again (at most once per RETRY_MS). `--live`: the same first download from the real REMOTE_IMAGES_BASE over the
-//     network (not in CI: needs internet).
+//     network (not in CI: needs internet). Run for EVERY unit that has ready pictures (Bölmə 3 and 6 now), not one;
+//  8. a Bölmə 3–4 picture is never one a tap/answer mechanic needs (owner 19 Dec 2026, decision 5: those stay inside the
+//     app): its id never appears in a mechanic file (MECHANIC_FILES: hotspot boards, S1.sekil cards, W1.sekil photos, give
+//     and tap boards, the table scenes…) and is used only from SCENE_FILES (files where a picture only decorates; a file
+//     can never be in both lists). A new screen file that shows a downloaded picture must be put in one of the lists.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -19,7 +25,13 @@ const { execFileSync } = require('node:child_process');
 const ROOT = path.join(__dirname, '..');
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const walk = d => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap(f => f.isDirectory() ? walk(path.join(d, f.name)) : [path.join(d, f.name)]) : [];
-const BUDGET_KB = 300; // owner, 18 Dec 2026 (night): 215 → 300 KB (Tessa's listening layers, the salad and the sandwich); was the ~185 KB plan (SAHIB_QERARLARI_18DEK §7) + the spare plate
+const BUDGET_KB = 300; // Bölmə 5–6 together — owner, 18 Dec 2026 (night): 215 → 300 KB (Tessa's listening layers, the salad and the sandwich); was the ~185 KB plan (SAHIB_QERARLARI_18DEK §7) + the spare plate
+// Per unit (owner 19 Dec 2026, decision 5: “bölmələr üzrə həcm limitləri ölçülüb sənədləşdirilsin”;
+// docs/ekran-v2/UZAQ_SEKILLER_BOLME_3_4.md). The sum of a unit's maxKB stays within its limit; a unit without a limit
+// takes no downloaded picture. Bölmə 3: measured 156,5 KB (2 files) → maxKB 172 → limit 200 (+25 % of the measured, room
+// for one small decor picture; more needs the owner). Bölmə 4: nothing downloaded yet → 0 (set from measured files when
+// one is). Bölmə 5 and 6: the owner's 300 KB as before.
+const UNIT_BUDGET_KB = { 3: 200, 4: 0, 5: 300, 6: 300 };
 
 // 1. The list.
 const entries = {};
@@ -31,11 +43,16 @@ const declared = (read('src/data/remoteImageFiles.ts').match(/^\s+[a-z0-9_]+: \{
 assert.equal(ids.length, declared, 'src/data/remoteImageFiles.ts: bir sətir bir şəkil formatındadır (id: { units: [..], w, h, maxKB, ready })');
 for (const id of ids) {
   const e = entries[id];
-  assert.ok(e.units.every(u => u >= 5), `${id}: yalnız Bölmə 5+ şəkilləri tətbiqdən kənarda saxlanır (Bölmə 1–4 tətbiqin içindədir)`);
+  assert.ok(e.units.length && e.units.every(u => u >= 3), `${id}: yalnız Bölmə 3+ şəkilləri tətbiqdən kənarda saxlanır (Bölmə 1–2 tətbiqin içindədir)`);
+  for (const u of e.units) assert.ok(UNIT_BUDGET_KB[u] > 0, `${id}: Bölmə ${u} üçün həcm limiti yoxdur (UNIT_BUDGET_KB) — ölç, sənədləşdir, sahibə de`);
   assert.ok(e.maxKB > 0 && e.w > 0 && e.h > 0, `${id}: ölçü və KB büdcəsi lazımdır`);
 }
 const total = ids.reduce((s, id) => s + entries[id].maxKB, 0);
-assert.ok(total <= BUDGET_KB, `Şəkil büdcəsi ${total} KB > ${BUDGET_KB} KB (sahibin təsdiqlədiyi hədd 300 KB) — artırmaq üçün sahibin razılığı lazımdır`);
+const late = ids.filter(id => entries[id].units.some(u => u >= 5)).reduce((s, id) => s + entries[id].maxKB, 0);
+assert.ok(late <= BUDGET_KB, `Bölmə 5–6 şəkil büdcəsi ${late} KB > ${BUDGET_KB} KB (sahibin təsdiqlədiyi hədd 300 KB) — artırmaq üçün sahibin razılığı lazımdır`);
+const perUnit = {};
+for (const id of ids) for (const u of entries[id].units) perUnit[u] = (perUnit[u] ?? 0) + entries[id].maxKB;
+for (const [u, kb] of Object.entries(perUnit)) assert.ok(kb <= UNIT_BUDGET_KB[u], `Bölmə ${u} şəkil büdcəsi ${kb} KB > limit ${UNIT_BUDGET_KB[u]} KB — artırmaq üçün sahibin razılığı lazımdır`);
 
 // 2. Files.
 const dir = path.join(ROOT, 'images-remote', 'shared');
@@ -71,6 +88,46 @@ for (const f of src) {
   for (const m of t.matchAll(/\b(?:useRemoteImage|remoteImageUri)\(\s*['"]([A-Za-z0-9_]+)['"]/g)) used.add([m[1], f]);
 }
 for (const [id, f] of used) assert.ok(entries[id], `${path.relative(ROOT, f)}: “${id}” şəkli src/data/remoteImageFiles.ts siyahısında yoxdur`);
+
+// 8. Bölmə 3–4: a downloaded picture only decorates; what a learner taps or answers from is inside the app.
+{
+  // Where a picture is a tap target, a drag item, a hotspot background or the thing the answer is about.
+  const MECHANIC_FILES = [
+    'src/components/design/screens/L1Spots.tsx', 'src/components/design/screens/L1Tap.tsx', 'src/components/design/screens/L1Boards.tsx',
+    'src/components/design/screens/L1Prepare.tsx', 'src/components/design/screens/L1Qeyd.tsx', 'src/components/design/screens/R1Boards.tsx',
+    'src/components/design/screens/R1Son.tsx', 'src/components/design/screens/R1Post.tsx', 'src/components/design/screens/S1Shown.tsx',
+    'src/components/design/screens/S2Act.tsx', 'src/components/design/screens/S2Ask.tsx', 'src/components/design/screens/TableScene.tsx',
+    'src/components/design/PhotoCard.tsx', 'src/components/design/NewTaskScreens.tsx', 'src/components/design/TaskScreens.tsx',
+    'src/components/design/TalkingFace.tsx', 'src/data/screens/photoArt.ts', 'src/data/screens/askArt.ts', 'src/data/screens/prepArt.ts',
+    'src/data/screens/r1SonArt.ts', 'src/data/screens/tableArt.ts', 'src/data/screens/giveArt.ts', 'src/data/designLessonTypes.ts',
+  ];
+  // Where a Bölmə 3–4 downloaded picture may be shown: only behind a scene, never as what is tapped or answered from.
+  // Empty until Faza 5 shows the first one (its place-background file goes here, after a check that it only decorates).
+  const SCENE_FILES = [];
+  for (const f of MECHANIC_FILES) assert.ok(fs.existsSync(path.join(ROOT, f)), `${f}: mexanika faylı yoxdur — siyahını yenilə (adı dəyişibsə yenisini yaz)`);
+  for (const f of SCENE_FILES) assert.ok(!MECHANIC_FILES.includes(f), `${f}: həm mexanika, həm dekor faylı ola bilməz`);
+  const early = ids.filter(id => entries[id].units.some(u => u < 5));
+  const quoted = (t, id) => new RegExp(`['"\`]${id}['"\`]`).test(t);
+  for (const f of src) {
+    if (/remoteImageFiles\.ts$/.test(f)) continue;
+    const rel = path.relative(ROOT, f).split(path.sep).join('/');
+    const t = fs.readFileSync(f, 'utf8');
+    for (const id of early) {
+      if (!quoted(t, id)) continue;
+      assert.ok(!MECHANIC_FILES.includes(rel), `${rel}: “${id}” (Bölmə ${entries[id].units.join(', ')}) yüklənən şəkildir — toxunma/cavab mexanikası üçündürsə assets/art-a köçür (sahib qərarı 5, 19 Dek 2026)`);
+      assert.ok(SCENE_FILES.includes(rel), `${rel}: “${id}” Bölmə 3–4-ün yüklənən şəklidir — yalnız SCENE_FILES-dəki dekor faylları göstərə bilər (toxunulan/cavab verilən şəkil tətbiqin içindədir)`);
+    }
+    // A screen file that shows downloaded pictures is classified (a new mechanic cannot slip past the list).
+    if (/\b(?:RemoteImage|useRemoteImage)\b/.test(t) && rel.startsWith('src/components/') && !/RemoteImage\.tsx$/.test(rel)) {
+      assert.ok(MECHANIC_FILES.includes(rel) || SCENE_FILES.includes(rel), `${rel}: yüklənən şəkil göstərir — MECHANIC_FILES və ya SCENE_FILES siyahısına yaz (check-remote-images 8)`);
+    }
+  }
+  // The pictures a tap/answer mechanic reads from the remote library are Bölmə 5+ only.
+  for (const f of MECHANIC_FILES) {
+    const t = read(f);
+    for (const id of ids) if (quoted(t, id)) assert.ok(entries[id].units.every(u => u >= 5), `${f}: “${id}” mexanika şəklidir, Bölmə 3–4-də yüklənən ola bilməz`);
+  }
+}
 
 // 5. Hook points.
 assert.ok(/prefetchUnitImages\(lesson\.unit\)/.test(read('src/components/design/DesignLesson.tsx')), 'DesignLesson: dərs açılanda prefetchUnitImages(lesson.unit) çağırılmalıdır');
@@ -168,12 +225,15 @@ const behaviour = (() => {
   assert.ok(tag, 'REMOTE_IMAGES_BASE: commit oxunmadı (keş commit-ə görə saxlanır)');
   const libRoot = path.join(cacheRoot, 'images', 'shared'), shared = path.join(libRoot, tag);
   const leftovers = () => (fs.existsSync(shared) ? fs.readdirSync(shared) : []);
-  const unit = 6;
-  const want = ready.filter(id => entries[id].units.includes(unit));
+  // Every unit with ready pictures (Bölmə 3 and 6 now), one after another, each from an empty cache.
+  const unitsWithPictures = [...new Set(ready.flatMap(id => entries[id].units))].sort((a, b) => a - b);
+  let unit, want;
   const local = url => { const id = url.slice(base.length + 1).replace(/\.webp$/, ''); return url === `${base}/${id}.webp` && entries[id]?.ready ? fs.readFileSync(path.join(dir, `${id}.webp`)) : null; };
   const live = process.argv.includes('--live');
   const real = url => { try { return execFileSync('curl', ['-sfL', '--max-time', '20', url], { maxBuffer: 1 << 22 }); } catch { return null; } };
   const run = async () => {
+   for (unit of unitsWithPictures) {
+    want = ready.filter(id => entries[id].units.includes(unit));
     // 7a. First lesson of the unit: every ready picture, from REMOTE_IMAGES_BASE, into the cache, the same bytes.
     let R = fresh(); net.serve = async url => (live ? real(url) : local(url));
     for (const id of want) assert.equal(R.remoteImageUri(id), undefined, `${id}: yüklənməmiş şəkil göstərilməməlidir`);
@@ -236,11 +296,16 @@ const behaviour = (() => {
       R.ensureRemoteImage(waiting);
       assert.ok(!net.requests.some(u => u.endsWith(`/${waiting}.webp`)), `ready: false şəkil (${waiting}) heç vaxt soruşulmur`);
     }
+    // Another unit's pictures are not fetched by this unit's lesson.
+    R = fresh(); net.serve = async url => local(url);
+    await R.prefetchUnitImages(unit);
+    assert.ok(net.requests.every(u => want.some(id => u === `${base}/${id}.webp`)), `Bölmə ${unit}: başqa bölmənin şəkli yüklənməməlidir`);
+   }
   };
-  return run().then(() => `yükləmə/keş/internetsiz işləyir (${want.length} şəkil${live ? ', canlı: REMOTE_IMAGES_BASE-dən, baytlar eynidir' : ''})`)
+  return run().then(() => `yükləmə/keş/internetsiz işləyir (${unitsWithPictures.map(u => `Bölmə ${u}: ${ready.filter(id => entries[id].units.includes(u)).length} şəkil`).join(', ')}${live ? ', canlı: REMOTE_IMAGES_BASE-dən, baytlar eynidir' : ''})`)
     .finally(() => { Module._load = nativeLoad; require.extensions['.ts'] = nativeTs; Date.now = nativeNow; fs.rmSync(cacheRoot, { recursive: true, force: true }); });
 })();
 
 Promise.resolve(behaviour).then(b => {
-  console.log(`PASS: yüklənən şəkillər — ${ids.length} planda (${total} KB büdcə), ${note}; ${b}; gözlənilir: ${ids.filter(i => !entries[i].ready).join(', ') || 'yoxdur'}`);
+  console.log(`PASS: yüklənən şəkillər — ${ids.length} planda (${total} KB büdcə; ${Object.entries(perUnit).map(([u, kb]) => `B${u} ${kb}/${UNIT_BUDGET_KB[u]} KB`).join(', ')}), ${note}; ${b}; gözlənilir: ${ids.filter(i => !entries[i].ready).join(', ') || 'yoxdur'}`);
 }).catch(error => { console.error(error); process.exitCode = 1; });
