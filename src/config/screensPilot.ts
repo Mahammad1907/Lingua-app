@@ -16,5 +16,5 @@ export const SCREENS_ON: Record<number, boolean> = { 1: true, 6: true };
  *  per group agent (parallel work, no shared line). */
 const F3_D13: string[] = [];
 const F3_D56: string[] = [];
-const F3_D78: string[] = [];
+const F3_D78: string[] = ['d7_c11', 'd7_c08'];
 export const SCREENS_WAITING: ReadonlySet<string> = new Set<string>([...F3_D13, ...F3_D56, ...F3_D78]);

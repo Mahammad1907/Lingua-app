@@ -398,6 +398,8 @@ const NEW_CONTENT = {
   d4_p3: 'L1.kime pool (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §2): the d4_c05 skill in the course lounge, another order and target.',
   d4_c08: 'S1.novbe (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the “Dinlə və təkrarla” drill becomes your turn after two people talk.',
   u6d5_c08: 'L1.hazirla (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the dialog gap becomes a heard order put on the tray.',
+  // Faza 3 (owner, 19 Dec 2026), Bölmə 1 d7–d8 (unit1_d7d8.ts): new content on the existing modes; AGENTS 13 review.
+  d7_c08: 'W1.cavab (owner, 19 Dec 2026, Faza 3): the gap choice “I ___ understand” becomes a written reply to an emoji message.',
   u6d2_c07: 'S2.hazirla (owner, 17 Dec 2026, v3/S2_plan.md): the choice card becomes a spoken question and an act (voice + act).',
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
