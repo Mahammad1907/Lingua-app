@@ -540,7 +540,6 @@ const NEW_CONTENT = {
   // Faza 2 paket E (owner approved Faza 2 coding, 19 Dec 2026; FAZA2_ISBOLGUSU §2): the old voice card's rule, hint and
   // explanations stay word for word; the partner now answers and the learner acts on it. Waits in SCREENS_WAITING.
   d3_c10: 'S2.sec (Faza 2, 19 Dec 2026, FAZA2_ISBOLGUSU §2): the name question is answered and the right name card given (voice + act.pick).',
-  u2d4_c12: 'S2.qeyd (Faza 2, 19 Dec 2026, FAZA2_ISBOLGUSU §2): the spelling request is answered and the letters written down (voice + act.note).',
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
 const SAME_CONTENT = { 'W1.sesli': [[], []], 'W1.cavab': [[], []], 'W1.qaralama': [[], []], 'S1.cavab': [S1_NEW_TEXT, S1_NEW_KEYS], 'S1.basla': [S1_NEW_TEXT, S1_NEW_KEYS], 'S3.budaq': [S3_NEW_TEXT, S3_NEW_KEYS] };
@@ -1344,11 +1343,12 @@ errors.push(...facePeople(onLessons, SPEAK_STRANGER));
 }
 // Faza 2 paket E: S2.sec (d3_c10) and S2.qeyd (u2d4_c12) — both versions pass; broken copies fail on their own rule.
 {
-  const { askModeScreens } = require('../src/data/screens/askModes.ts');
-  const sec = { ...askModeScreens[1].d3_c10, id: 'd3_c10', number: 10 }, qeyd = { ...askModeScreens[2].u2d4_c12, id: 'u2d4_c12', number: 12 };
+  const { askModeScreens, s2QeydHeld } = require('../src/data/screens/askModes.ts');
+  const sec = { ...askModeScreens[1].d3_c10, id: 'd3_c10', number: 10 }, qeyd = { ...s2QeydHeld.u2d4_c12, id: 'u2d4_c12', number: 12 };
   for (const [what, x] of [['S2.sec d3_c10', sec], ['S2.sec d3_c10 review', { ...sec, ...sec.review }], ['S2.qeyd u2d4_c12', qeyd], ['S2.qeyd u2d4_c12 review', { ...qeyd, ...qeyd.review }]])
     assert.deepEqual(screenProblems('test', x), [], `${what} qaydaları keçir`);
-  assert.ok(SCREENS_WAITING.has('d3_c10') && SCREENS_WAITING.has('u2d4_c12'), 'Faza 2 S2 pilotları SCREENS_WAITING-də gözləyir');
+  assert.ok(SCREENS_WAITING.has('d3_c10'), 'Faza 2 S2.sec pilotu SCREENS_WAITING-də gözləyir');
+  assert.ok(!Object.values(SCREEN_OVERRIDES).some(list => list.u2d4_c12), 'u2d4_c12 saxlanılıb: öyrənən köhnə kartı görür (sahib, 19 Dek 2026)');
   // Canon (owner 19 Dec 2026, BIRTALK §1.15): no Tessa before Bölmə 4 — no 'F' partner and no friend voice in these cards.
   for (const x of [sec, sec.review, qeyd, qeyd.review]) assert.ok(x.voice !== 'friend' && x.replyBy !== 'F' && !JSON.stringify(x).includes('{F'), 'Bölmə 1–3 S2: Tessa yoxdur');
   const act = (x, patch) => ({ ...x, act: { ...x.act, ...patch } });
@@ -1476,6 +1476,34 @@ L1F2.selfTest({ assert, screenProblems, overrides: SCREEN_OVERRIDES });
 L1F2.selfTestQeyd({ assert, screenProblems, overrides: SCREEN_OVERRIDES });
 L1F2.selfTestSpots({ assert, screenProblems, overrides: SCREEN_OVERRIDES });
 W1F2.tests({ screenProblems, overrides: SCREEN_OVERRIDES, withScreens, rawDesignLessons, allOn });
+
+// Merge seams (Opus review, 19 Dec 2026): SCREEN_OVERRIDES is built by spreading each package's file into its unit, and a
+// later spread silently replaces an earlier one. The sources never share a task id; every Faza 2/3 override waits
+// (SCREENS_WAITING) until the owner approves it — opening one is a deliberate change here, never a merge's side effect.
+{
+  const src = {
+    unit1: require('../src/data/screens/unit1.ts').unit1Screens,
+    unit6: require('../src/data/screens/unit6.ts').unit6Screens,
+    d1d3: require('../src/data/screens/unit1_d1d3.ts').unit1D13Screens,
+    d5d6: require('../src/data/screens/unit1_d5d6.ts').unit1D56Screens,
+    d7d8: require('../src/data/screens/unit1_d7d8.ts').unit1D78Screens,
+    unit1c: require('../src/data/screens/unit1c.ts').unit1PackC,
+    unit2c: require('../src/data/screens/unit2c.ts').unit2PackC,
+    l1u1: require('../src/data/screens/l1Faza2.ts').l1Unit1Screens,
+    l1u2: require('../src/data/screens/l1Faza2.ts').l1Unit2Screens,
+  };
+  for (const [u, list] of Object.entries(require('../src/data/screens/w1Faza2.ts').W1_FAZA2)) src[`w1_${u}`] = list;
+  for (const [u, list] of Object.entries(require('../src/data/screens/askModes.ts').askModeScreens)) src[`ask_${u}`] = list;
+  const owner = new Map();
+  for (const [name, list] of Object.entries(src)) for (const id of Object.keys(list)) {
+    if (owner.has(id)) errors.push(`${id}: həm ${owner.get(id)}, həm ${name} faylında — birləşmədə biri o birini əzir`);
+    else owner.set(id, name);
+  }
+  const shownIds = new Set(Object.values(SCREEN_OVERRIDES).flatMap(l => Object.keys(l)));
+  assert.deepStrictEqual([...shownIds].sort(), [...owner.keys()].sort(), 'SCREEN_OVERRIDES-dəki hər tapşırıq yuxarıdakı mənbələrdən birindən gəlir');
+  for (const [name, list] of Object.entries(src)) if (!['unit1', 'unit6'].includes(name)) for (const id of Object.keys(list))
+    if (!SCREENS_WAITING.has(id)) errors.push(`${id} (${name}): Faza 2/3 tapşırığı SCREENS_WAITING-də deyil — sahib təsdiqləmədən öyrənənə açılmasın`);
+}
 
 if (errors.length) { console.error(`check-screens: ${errors.length} FAIL\n  ${errors.join('\n  ')}`); process.exit(1); }
 console.log(`check-screens: ok — ${Object.values(SCREEN_OVERRIDES).reduce((n, l) => n + Object.keys(l).length, 0)} override (açar ON/OFF yoxlandı), tətbiqdə ${shown} V2 tapşırığı, irəliləmə köhnə kartla eynidir`);

@@ -93,10 +93,10 @@ export const unit1D13Screens: Record<string, ScreenOverride> = {
     prompt: 'Ertəsi gün həyətdə {G} ilə yenə rastlaşırsan.\nOnu dinlə və cavab ver.', situation: { who: '{G}', samples: ['Hello!', 'Hi!'] },
   }),
   // d1_c07a (old “Oxu və seç”): class is over, the learner leaves first and says goodbye to Lamir (his own “Bye!”).
-  // Review: the café door, İlora stays at the table.
+  // Review: the library, İlora stays reading (not the café: d1_c08 says goodbye to her at the café next).
   d1_c07a: {
     type: 'voice', ...byeFirst('B', 'Dərs bitdi, sinifdən çıxırsan. {B} hələ partada oturur.\nÇıxarkən ona bir söz de.', 'Bye!', 'Gedəndə sağollaşdın.'),
-    review: byeFirst('G', 'Kafedə görüşünüz bitdi, sən gedirsən. {G} masada qalır.\nQapıdan çıxarkən ona bir söz de.', 'Bye!', 'Gedəndə sağollaşdın.'),
+    review: byeFirst('G', 'Kitabxanadan çıxırsan. {G} hələ kitab oxuyur.\nÇıxarkən ona bir söz de.', 'Bye!', 'Gedəndə sağollaşdın.'),
   },
   // d1_c08: later the same day İlora says goodbye at the café table (SPEAK_PLACE); review: the course lounge.
   d1_c08: speakSame('d1_c08', 'S1.cavab', {
@@ -110,10 +110,10 @@ export const unit1D13Screens: Record<string, ScreenOverride> = {
   }, {
     prompt: 'Yeni gün kursun həyətində {g:acc} görürsən.\nSöhbəti sən başlat.', situation: { who: '{G}', samples: ['Hello!', 'Hi!'] },
   }),
-  // d1_p2 (pool, old choice “Nə deyirsən?”): the bus comes, the learner leaves Lamir; review: the morning yard, İlora.
+  // d1_p2 (pool, old choice “Nə deyirsən?”): the bus comes, the learner leaves Lamir; review: the morning metro, İlora.
   d1_p2: {
     type: 'voice', ...byeFirst('B', 'Dayanacaqda {B} ilə söhbət edirsən. Avtobusun gəldi.\nMinməzdən əvvəl ona bir söz de.', 'Bye!', 'Gedəndə sağollaşdın.'),
-    review: hiFirst('G', 'Səhər həyətdə {G:acc} görürsən.\nSöhbəti sən başlat.', 'Hi!'),
+    review: hiFirst('G', 'Səhər metroda {G:acc} görürsən.\nSöhbəti sən başlat.', 'Hi!'),
   },
 
   // ── Dərs 3 ──

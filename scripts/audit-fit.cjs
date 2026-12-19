@@ -33,7 +33,9 @@ const dist = args.find((a, i) => !a.startsWith('--') && !VALUED.has(args[i - 1])
 const SIZES = opt('sizes', '360x640,360x740,375x667,390x844,430x932').split(',').map(s => s.split('x').map(Number));
 const PAGES = Number(opt('pages', 4));
 const known = JSON.parse(fs.readFileSync(path.join(__dirname, 'lib', 'fit-known.json'), 'utf8'));
-const keyOf = (size, r) => `${size} ${r.lessonId} ${r.id}${r.variant === 'review' ? ' (2-ci variant)' : ''}`;
+// A row of the pending pass (?pending=1: a waiting pilot as it will be shown) has its own key: it never hides the shown
+// card's row of the same task, and a problem in either fails the run (Opus review, 19 Dec 2026).
+const keyOf = (size, r) => `${size} ${r.lessonId} ${r.id}${r.variant === 'review' ? ' (2-ci variant)' : ''}${r.pending ? ' (gözləyən)' : ''}`;
 
 if (opt('compare')) compare(JSON.parse(fs.readFileSync(opt('compare'), 'utf8')));
 else if (!dist || !fs.existsSync(path.join(dist, 'index.html'))) {
@@ -55,6 +57,8 @@ async function run() {
     if (pick.full) console.log(`Tam yoxlama: ${pick.why}`); else tasks = pick.tasks;
   }
   if (tasks && !tasks.length) { console.log('Seçmə yoxlama: dəyişən tapşırıq yoxdur — sığma yoxlanacaq heç nə yoxdur.'); await browser.close(); server.close(); return; }
+  // Selective runs draw the tasks as they will be shown once opened (?pending=1: every unit on, nothing waiting), so a
+  // waiting pilot is fitted, not its old card (Opus review, 19 Dec 2026).
   const query = tasks ? `&tasks=${tasks.join(',')}` : '';
   const { total, unknown, lessons } = await countRuns(browser, base, query);
   if (tasks && unknown.length) { console.log(`Tam yoxlama: ${unknown.join(', ')} heç bir dərsdə tapılmadı (təsir dəqiq bilinmir).`); tasks = undefined; }
@@ -64,14 +68,29 @@ async function run() {
   if (tasks) {
     // Selective: all sizes at once, one page per size (a few lessons), on the same export.
     console.log(`Seçmə yoxlama: ${tasks.length} tapşırıq → ${lessons.length} dərs (${lessons.join(', ')}), ${all} keçid × ${SIZES.length} ölçü.`);
-    const per = await Promise.all(SIZES.map(([w, h]) => runSlice(browser, base, w, h, 0, all, q)));
-    SIZES.forEach(([w, h], i) => { results[`${w}x${h}`] = per[i]; console.log(`${w}x${h}: ${per[i].checked} ekran, ${per[i].rows.length} problem`); });
+    // Both forms of the picked tasks: as shown now and as they will be once opened (a waiting pilot's own screen).
+    const pall = (await countRuns(browser, base, q + '&pending=1')).total;
+    const per = await Promise.all(SIZES.flatMap(([w, h]) => [runSlice(browser, base, w, h, 0, all, q), runSlice(browser, base, w, h, 0, pall, q + '&pending=1')]));
+    SIZES.forEach(([w, h], i) => { const [a, b] = [per[2 * i], per[2 * i + 1]];
+      results[`${w}x${h}`] = { checked: a.checked + b.checked, rows: [...a.rows, ...b.rows] };
+      console.log(`${w}x${h}: ${a.checked} ekran + ${b.checked} gözləyən ekran, ${a.rows.length + b.rows.length} problem`); });
     console.log(`Vaxt: ${Math.round((Date.now() - t0) / 1000)} s`);
-  } else for (const [w, h] of SIZES) {
-    const size = `${w}x${h}`; const t0 = Date.now(); const step = Math.ceil(all / PAGES);
-    const parts = await Promise.all(Array.from({ length: PAGES }, (_, i) => runSlice(browser, base, w, h, i * step, Math.min(all, (i + 1) * step), '')));
-    results[size] = { checked: parts.reduce((a, p) => a + p.checked, 0), rows: parts.flatMap(p => p.rows) };
-    console.log(`${size}: ${results[size].checked} ekran, ${results[size].rows.length} problem (${Math.round((Date.now() - t0) / 1000)} s)`);
+  } else {
+    // The full check: every lesson as the learner has it, then (second pass) the lessons that hold a waiting override as
+    // they will be once it opens (?pending=1) — a pilot is never opened unfitted (Opus review, 19 Dec 2026).
+    const pend = (await countRuns(browser, base, '&pending=1')).total;
+    for (const [w, h] of SIZES) {
+      const size = `${w}x${h}`; const t0 = Date.now(); const step = Math.ceil(all / PAGES), pstep = Math.ceil(pend / PAGES);
+      const parts = await Promise.all([
+        ...Array.from({ length: PAGES }, (_, i) => runSlice(browser, base, w, h, i * step, Math.min(all, (i + 1) * step), '')),
+        ...Array.from({ length: PAGES }, (_, i) => runSlice(browser, base, w, h, i * pstep, Math.min(pend, (i + 1) * pstep), '&pending=1')),
+      ]);
+      const rows = new Map();
+      for (const r of parts.flatMap(p => p.rows)) rows.set(keyOf(size, r), r); // the two passes' keys differ (keyOf)
+      const shown = parts.slice(0, PAGES).reduce((a, p) => a + p.checked, 0), waiting = parts.slice(PAGES).reduce((a, p) => a + p.checked, 0);
+      results[size] = { checked: shown + waiting, rows: [...rows.values()] };
+      console.log(`${size}: ${shown} ekran + ${waiting} gözləyən ekran, ${rows.size} problem (${Math.round((Date.now() - t0) / 1000)} s)`);
+    }
   }
   await browser.close(); server.close();
   if (opt('json')) fs.writeFileSync(opt('json'), JSON.stringify(tasks ? { ...results, _lessons: lessons } : results, null, 1));
@@ -131,5 +150,5 @@ async function runSlice(browser, base, w, h, from, to, query) {
   await p.waitForFunction(() => globalThis.__fitAudit && globalThis.__fitAudit.done, null, { timeout: 3 * 3600 * 1000, polling: 2000 });
   const r = await p.evaluate(() => globalThis.__fitAudit);
   await p.close();
-  return { checked: r.checked, rows: r.rows };
+  return { checked: r.checked, rows: query.includes('pending=1') ? r.rows.map(x => ({ ...x, pending: true })) : r.rows };
 }

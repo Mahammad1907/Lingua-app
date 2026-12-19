@@ -9,12 +9,16 @@
 // 19 Dec 2026 (owner: the selective fit check): ?tasks=d8_c13,d1_c08 runs only the lessons that hold these tasks (main
 // and review version, so every changed card is fitted in both); ids no lesson holds are reported (`unknown`) so the
 // script can fall back to the full check.
+// 19 Dec 2026 (Opus review): ?pending=1 fits the lessons as they will be when the owner opens the pilots (every unit on,
+// no override waiting); without ?tasks it runs only the lessons that hold a waiting override (`pendingIds`).
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import DesignLesson, { type AuditRow } from '../components/design/DesignLesson';
-import { designLessons } from '../data/designLessons';
+import { designLessons, pendingDesignLessons } from '../data/designLessons';
+import { SCREEN_OVERRIDES } from '../data/screens';
+import { SCREENS_ON, SCREENS_WAITING } from '../config/screensPilot';
 import { PIC_READABLE } from '../components/design/fit';
 
 /** A picture lower than this on screen is too small to read (pt), or shrunk below this share of its full size. */
@@ -40,20 +44,24 @@ const bad = (r: AuditRow) => r.over > 0 || r.scroll || smallPic(r) || Boolean(r.
 
 export default function AuditScreen() {
   const router = useRouter(); const insets = useSafeAreaInsets(); const { width, height } = useWindowDimensions();
-  const params = useLocalSearchParams<{ from?: string; to?: string; tasks?: string }>();
+  const params = useLocalSearchParams<{ from?: string; to?: string; tasks?: string; pending?: string }>();
   const { runs, total, unknown, lessons } = useMemo(() => {
-    const all = designLessons.flatMap(l => {
+    const pend = Platform.OS === 'web' && params.pending === '1';
+    const source = pend ? pendingDesignLessons() : designLessons;
+    // The overrides a learner does not see yet: their unit is switched off, or they wait for the owner.
+    const pendingIds = Object.entries(SCREEN_OVERRIDES).flatMap(([u, l]) => Object.keys(l).filter(id => !SCREENS_ON[+u] || SCREENS_WAITING.has(id)));
+    const all = source.flatMap(l => {
       const hasReview = l.cards.some(c => 'review' in c && Boolean((c as { review?: unknown }).review));
       return [{ lesson: l, variant: 'main' as const }, ...(hasReview ? [{ lesson: l, variant: 'review' as const }] : [])];
     });
     const from = Number(params.from ?? 0) || 0, to = params.to ? Number(params.to) : all.length;
     // The selective check: the lessons whose cards or pool hold one of the tasks.
-    const wanted = Platform.OS === 'web' && params.tasks ? params.tasks.split(',').filter(Boolean) : undefined;
+    const wanted = Platform.OS === 'web' && params.tasks ? params.tasks.split(',').filter(Boolean) : pend ? pendingIds : undefined;
     const ids = (l: (typeof designLessons)[number]) => [...l.cards, ...(l.pool ?? [])].map(c => c.id);
-    const unknown = wanted ? wanted.filter(t => !designLessons.some(l => ids(l).includes(t))) : [];
+    const unknown = wanted ? wanted.filter(t => !source.some(l => ids(l).includes(t))) : [];
     const picked = wanted ? all.filter(r => ids(r.lesson).some(t => wanted.includes(t))) : all;
     return { runs: Platform.OS === 'web' ? picked.slice(from, to) : all, total: picked.length, unknown, lessons: [...new Set(picked.map(r => r.lesson.id))] };
-  }, [params.from, params.to, params.tasks]);
+  }, [params.from, params.to, params.tasks, params.pending]);
   const [at, setAt] = useState(0);
   const [checked, setChecked] = useState(0);
   const [rows, setRows] = useState<AuditRow[]>([]);

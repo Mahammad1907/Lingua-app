@@ -49,6 +49,7 @@ function classify(files) {
     const sides = [[f.oldText ?? '', f.oldLines ?? []], [f.newText ?? '', f.newLines ?? []]];
     const changed = sides.flatMap(([t, ns]) => { const ls = t.split('\n'); return ns.map(n => ({ ls, i: n - 1, line: ls[n - 1] ?? '' })); });
     if (ID_LINES.has(p) || p === PILOT_FILE) {
+      if (f.status !== 'M') return full(`${p}: yeni / silinmiş / adı dəyişmiş fayl`);
       for (const c of changed) {
         if (quiet(c.line)) continue;
         const ids = c.line.match(TASK_RE);
@@ -62,6 +63,10 @@ function classify(files) {
     if (f.status !== 'M') return full(`${p}: yeni / silinmiş fayl`);
     for (const c of changed) {
       if (quiet(c.line)) continue;
+      // A line at a key's own depth that is neither a key nor a closing brace (a `...spread`, a helper call) belongs to no
+      // single task (Opus review, 19 Dec 2026).
+      if (kind === 'override' && indent(c.line) === 2 && !new RegExp(`^  '?${TASK}(?:@review)?'?\\s*:`).test(c.line) && !/^  [}\]]/.test(c.line))
+        return full(`${p}:${c.i + 1}: sətir heç bir tapşırığın açarı deyil (“${c.line.trim().slice(0, 60)}”)`);
       const id = ownerOf(c.ls, c.i, kind);
       if (!id) return full(`${p}:${c.i + 1}: dəyişiklik heç bir tapşırığın blokunda deyil (“${c.line.trim().slice(0, 60)}”)`);
       tasks.add(id);
@@ -72,7 +77,10 @@ function classify(files) {
 
 /** The change against `base` (default HEAD: what is not committed yet), untracked files included. */
 function changedTasks(base = 'HEAD') {
-  const git = (...a) => execFileSync('git', a, { encoding: 'utf8', maxBuffer: 64 << 20 });
+  // Paths are the repo's own: git and the files are read from its top, wherever the script was started (Opus review).
+  const top = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8', cwd: __dirname }).trim();
+  const git = (...a) => execFileSync('git', a, { encoding: 'utf8', maxBuffer: 64 << 20, cwd: top });
+  const path = require('path');
   const show = (ref, p) => { try { return git('show', `${ref}:${p}`); } catch { return undefined; } };
   const fs = require('fs');
   const files = [];
@@ -81,7 +89,7 @@ function changedTasks(base = 'HEAD') {
     if (st[0] === 'R' || st[0] === 'C') { files.push({ path: p, status: 'R' }); continue; }
     const f = { path: p, status: st[0], oldLines: [], newLines: [] };
     if (st[0] === 'M') {
-      f.oldText = show(base, p); f.newText = fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '';
+      f.oldText = show(base, p); f.newText = fs.existsSync(path.join(top, p)) ? fs.readFileSync(path.join(top, p), 'utf8') : '';
       for (const h of git('diff', '-U0', base, '--', p).matchAll(/^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/gm)) {
         const [o, on, n, nn] = [+h[1], h[2] === undefined ? 1 : +h[2], +h[3], h[4] === undefined ? 1 : +h[4]];
         for (let k = 0; k < on; k++) f.oldLines.push(o + k);
@@ -91,6 +99,9 @@ function changedTasks(base = 'HEAD') {
     files.push(f);
   }
   for (const p of git('ls-files', '--others', '--exclude-standard').split('\n').filter(Boolean)) files.push({ path: p, status: 'A' });
+  // Nothing differs from the base (e.g. run after the commit with the default HEAD): the selective check cannot know what
+  // changed — the full check runs, never “nothing to check” (Opus review, 19 Dec 2026).
+  if (!files.length) return { full: true, why: `${base} ilə fərq yoxdur — commit-dən sonra bazanı verin (--changed origin/<budaq>)` };
   return classify(files);
 }
 

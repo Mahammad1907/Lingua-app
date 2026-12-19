@@ -196,12 +196,12 @@ export const unit1D56Screens: Record<string, ScreenOverride> = {
   },
   // d5_p2 (pool, old choice “Cavab ver”): İlora's voice message thanks you; you write back. Review: Lamir.
   d5_p2: {
-    type: 'write', screen: 'W1.sesli', title: 'Səsli mesaja yaz', why: 'Təşəkkürə cavab verdin.', hint: 'Sənə təşəkkür etdilər. İndi cavab vermək növbəsi səndədir.',
+    type: 'write', screen: 'W1.sesli', title: 'Səsli mesaja yaz', why: 'Təşəkkürə cavab verdin.', hint: 'Mesajı dinlə: sənə nə deyir? Ona uyğun cavab ver.',
     prompt: 'Dünən {G:dat} ev tapşırığında kömək etdin.\nO sənə səsli mesaj göndərdi. Cavab yaz.', placeholder: 'Cavabını yaz',
     audio: 'Thank you!', heard: { who: 'G' }, chat: { partner: '{G}', from: 'G', lines: [], reply: '😊' },
     rule: WELCOME, variants: welcomeMistakes("You're welcome!"),
     review: {
-      screen: 'W1.sesli', title: 'Səsli mesaja yaz', why: 'Təşəkkürə cavab verdin.', hint: 'Sənə təşəkkür etdilər. İndi cavab vermək növbəsi səndədir.',
+      screen: 'W1.sesli', title: 'Səsli mesaja yaz', why: 'Təşəkkürə cavab verdin.', hint: 'Mesajı dinlə: sənə nə deyir? Ona uyğun cavab ver.',
       prompt: 'Bu gün {B:dat} ağır qutunu daşımağa kömək etdin.\nO sənə səsli mesaj göndərdi. Cavab yaz.', placeholder: 'Cavabını yaz',
       audio: 'Thanks!', heard: { who: 'B' }, chat: { partner: '{B}', from: 'B', lines: [], reply: '👍' },
       rule: WELCOME, variants: welcomeMistakes("You're welcome!"),

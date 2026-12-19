@@ -23,7 +23,9 @@ function askName(): ScreenOverride {
   const old = oldCard(lesson3, 'd3_c10');
   const act = (place: 'party' | 'course', options: string[], done: string) => ({
     partner: { art: 'bun' as const, label: 'Yeni tanış' }, place, opener: 'Hi!',
-    answer: "I'm Nora. Nice to meet you!", thanks: 'Thanks!', repair: 'Hi!',
+    answer: "I'm Nora. Nice to meet you!", thanks: 'Nice to meet you.', repair: 'Hi!',
+    // “Thanks” is not taught by Dərs 3 (check-taught, 19 Dec 2026): her taught line in her own recorded voice. TEMPORARY —
+    // it repeats her answer; the owner decides (a smile with no line, or another taught line) — docs/YOXLAMA_VE_ISLER.md.
     pick: { options, right: 'Nora' },
     steps: { listen: 'Dinlə: yeni tanış nə deyir?', prepare: 'Dinlədin. İndi onun kartını ver.', done },
   });
@@ -69,5 +71,8 @@ function askSpell(): ScreenOverride {
 /** By unit (SCREEN_OVERRIDES adds them to the unit's list). */
 export const askModeScreens: Record<number, Record<string, ScreenOverride>> = {
   1: { d3_c10: askName() },
-  2: { u2d4_c12: askSpell() },
 };
+/** HELD — not in SCREEN_OVERRIDES, the learner keeps the old card (owner, 19 Dec 2026: no surname for Nora yet; with no
+ *  natural review in the existing cast the task stays on the old screen). Kept only as the S2.qeyd rule's test case in
+ *  check-screens; S2.qeyd waits for another pilot or the owner's decision. */
+export const s2QeydHeld: Record<string, ScreenOverride> = { u2d4_c12: askSpell() };

@@ -86,7 +86,7 @@ const THANKS_BACK: WriteTask['rule'] = { goals: ['fine', 'thanks', 'askFeeling']
 const FINE_BACK: WriteTask['rule'] = { goals: ['fine', 'askFeeling'], answers: ["I'm fine, thanks. And you?", "I'm OK. And you?"],
   pattern: String.raw`${OK_STATE}(?:\s+(?:thanks|thank\s+you)[,.!]?)?\s+${ASK_BACK}` };
 const thanksBackTask = (prompt: string, audio: string, chat: NonNullable<WriteTask['chat']>, answers: string[], who: string): Omit<WriteTask, 'id' | 'number' | 'type' | 'hintAssists'> => ({
-  screen: 'W1.sesli', title: 'Səsli mesaja yaz', why: 'Halını dedin, təşəkkür etdin və sualı qaytardın.', hint: 'Üç hissə: öz halın, təşəkkür, sonra eyni sual ona.',
+  screen: 'W1.sesli', title: 'Səsli mesaja yaz', why: 'Halını dedin, təşəkkür etdin və sualı qaytardın.', hint: 'Mesajı dinlə: o nə soruşur? Cavabın üç hissədən ibarət olsun.',
   prompt, audio, heard: { who: chat.from as 'B' | 'G' }, placeholder: 'Cavabını yaz', chat, parts: feelingThanksBack, rule: { ...THANKS_BACK, answers },
   variants: [
     ...FINE_MISTAKES(answers[0], answers[0]).slice(0, 4),

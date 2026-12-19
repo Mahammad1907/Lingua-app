@@ -31,8 +31,8 @@ const codeCall: ScreenOverride = {
   situation: { who: '{B}', samples: [said(MAIN), `It's ${said(MAIN)}`] },
   shown: shown(MAIN),
   variants: [
-    { match: { pattern: XE }, short: 'X ingiliscə “eks” oxunur.', explain: ex(said(MAIN), 'X hərfini Azərbaycan əlifbasındakı kimi oxudun.', 'X — eks, F — ef, L — el, N — en.', 'F, L, M, N, S, X.') },
-    other('Kartdakı hərfləri sırası ilə de.', ex(said(MAIN), 'Kodun hərfləri kartdakı sıra ilə deyilir.', 'X — eks, F — ef, L — el, N — en.', 'F, L, M, N, S, X.')),
+    { match: { pattern: XE }, short: 'X ingiliscə “eks” oxunur.', explain: ex(said(MAIN), 'X hərfini Azərbaycan əlifbasındakı kimi oxudun.', 'X — eks; F — ef; L — el; N — en.', 'F, L, M, N, S, X.') },
+    other('Kartdakı hərfləri sırası ilə de.', ex(said(MAIN), 'Kodun hərfləri kartdakı sıra ilə deyilir.', 'X — eks; F — ef; L — el; N — en.', 'F, L, M, N, S, X.')),
   ],
   review: {
     screen: 'S1.sekil', channel: 'phone', speaker: 'G',
@@ -44,7 +44,7 @@ const codeCall: ScreenOverride = {
     situation: { who: '{G}', samples: [said(REVIEW), `It's ${said(REVIEW)}`] },
     shown: shown(REVIEW),
     variants: [
-      other('Kartdakı hərfləri sırası ilə de.', ex(said(REVIEW), 'Kodun hərfləri kartdakı sıra ilə deyilir.', 'M — em, F — ef, N — en, S — es.', 'F, L, M, N, S, X.')),
+      other('Kartdakı hərfləri sırası ilə de.', ex(said(REVIEW), 'Kodun hərfləri kartdakı sıra ilə deyilir.', 'M — em; F — ef; N — en; S — es.', 'F, L, M, N, S, X.')),
     ],
   },
 } as ScreenOverride;

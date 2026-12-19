@@ -59,6 +59,11 @@ function asks(t) {
   // V2 R1 (Codex R1 risk 8): a guest's speech bubble and the chat's messages are task text too.
   if (t.type === 'drag') Object.values(t.guests || {}).forEach(g => add('guest', g.says));
   if (t.type === 'choice') (t.chatPick?.lines || []).forEach(l => add('chat', l.text));
+  // Faza 2 (Opus review, 19 Dec 2026): the poster's reply (R1.hara), the plan lines (R1.son), the forwarded message
+  // (W1.xeber) and every S2 act line (opener, answer, thanks, repair, the cards) are task text too.
+  if (t.type === 'choice') { add('reply', t.chatPick?.reply?.text); (t.lastPick?.lines || []).forEach(l => add('chat', l.text)); }
+  add('relay', t.relay?.text);
+  if (t.act) { for (const x of [t.act.opener, t.act.answer, t.act.thanks, t.act.repair]) add('act', x); (t.act.pick?.options || []).forEach(o => add('act', o)); }
   // V2 L1 “Kimə?”: every person's line and the target's “Thanks!” are heard English (Opus L1 review, 16 Dec 2026).
   if (t.type === 'choice' && t.give) { t.give.people.forEach(p => add('give', p.line)); add('give', t.give.thanks); }
   if (t.type === 'choice' && t.tap) { t.tap.targets.forEach(m => add('tap', m.line)); add('tap', t.tap.react); }
@@ -125,13 +130,15 @@ taughtPass(designLessons);
 {
   const { rawDesignLessons } = require('../src/data/designLessons.ts');
   const { withScreens } = require('../src/data/screens/index.ts');
-  const { SCREENS_ON, SCREENS_WAITING } = require('../src/config/screensPilot.ts');
-  if (SCREENS_WAITING.size) {
+  // Always (Opus review, 19 Dec 2026): an override can wait behind a switched-off unit with the list empty.
+  {
     const first = new Set(problems), after = [];
+    // Every unit on (Opus review, 19 Dec 2026): the unit 2/3 pilots wait behind a switched-off unit, not only the list.
+    const ALL_ON = new Proxy({}, { get: () => true });
     // The same steps as designLessons (designLessons.ts), with the waiting overrides let in.
     const { withOrder } = require('../src/data/lessonOrder.ts'), { withExplains } = require('../src/data/explainCards.ts');
     const { withKindTags } = require('../src/data/errorKindTags.ts'), { withPronunciation } = require('../src/data/pronunciation/index.ts');
-    taughtPass(rawDesignLessons.map(raw => withScreens(raw, SCREENS_ON, new Set())).map(l => withOrder(l)).map(withExplains).map(withKindTags).map(withPronunciation), after);
+    taughtPass(rawDesignLessons.map(raw => withScreens(raw, ALL_ON, new Set())).map(l => withOrder(l)).map(withExplains).map(withKindTags).map(withPronunciation), after);
     problems.push(...after.filter(m => !first.has(m)).map(m => `${m} (SCREENS_WAITING açılanda)`));
   }
 }

@@ -153,7 +153,7 @@ export function useS2Act(o: {
   // intro → ask at once (the partner speaks only after the question).
   // Faza 2 (S2.sec / S2.qeyd): a partner with a first line (act.opener) says it, then the question opens — at its end,
   // heard or not (stopped, failed, never started): the card never waits on a sound.
-  const opened = useRef({ key: '', saw: false, done: false });
+  const opened = useRef({ key: '', saw: false, done: false, started: false });
   const openNow = () => { if (opened.current.key !== key || opened.current.done) return; opened.current.done = true; apply([{ type: 'start' }], () => ({ opening: false })); };
   useEffect(() => {
     if (!task) return;
@@ -162,14 +162,21 @@ export function useS2Act(o: {
       const id = setTimeout(() => apply([{ type: 'start' }]), o.audit ? 0 : START_DELAY);
       return () => clearTimeout(id);
     }
-    opened.current = { key, saw: false, done: false };
+    opened.current = { key, saw: false, done: false, started: false };
     setAux({ opening: true });
-    const id = setTimeout(() => o.sayLine(opener, 0.85, () => openNow()), START_DELAY);
-    const guard = setTimeout(() => { if (!opened.current.saw) openNow(); }, START_DELAY + LINE_START_LIMIT);
+    // Only the opener's own sound counts: the previous card's sound still playing when this card opens (and stopped by
+    // sayLine) never opens the question early (Opus review, 19 Dec 2026).
+    const id = setTimeout(() => { opened.current.started = true; opened.current.saw = false; o.sayLine(opener, 0.85, () => openNow()); }, START_DELAY);
+    // The opener never seen playing (it never started): the question opens; while some sound still plays it looks again a
+    // moment later, so it never opens over a line and never waits for good (Opus review, 19 Dec 2026).
+    let guard: ReturnType<typeof setTimeout>;
+    const check = () => { if (opened.current.saw || opened.current.done) return; if (playingNow.current) { guard = setTimeout(check, 500); return; } openNow(); };
+    guard = setTimeout(check, START_DELAY + LINE_START_LIMIT);
     return () => { clearTimeout(id); clearTimeout(guard); opened.current.done = true; };
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!aux.opening || opened.current.key !== key) return;
+    if (!opened.current.started) return;
     if (o.playing) { opened.current.saw = true; return; }
     if (opened.current.saw) openNow(); // cut off (another sound, leaving): the question opens
   }, [o.playing, aux.opening]); // eslint-disable-line react-hooks/exhaustive-deps

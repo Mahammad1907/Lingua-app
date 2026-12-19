@@ -66,7 +66,11 @@ export function remoteImageUri(id: string): string | undefined {
 /** Throws away a cached copy that would not decode (cut-off or damaged file) so the next lesson downloads it again. */
 export function discardRemoteImage(id: string): void {
   try { const f = localFile(id); if (f.exists) f.delete(); } catch { /* nothing to remove */ }
+  // The broken copy is gone: until a new download arrives the screen says “Şəkil yüklənmədi.”, never “Yüklənir…” for
+  // good (Opus review, 19 Dec 2026). A later successful download clears it.
+  failed.add(id);
   notify();
+  notifyBusy();
 }
 
 async function downloadOnce(id: string): Promise<void> {
@@ -132,7 +136,7 @@ export function ensureRemoteImage(id: string): void {
   const n = tries.get(id) ?? 0;
   if (n >= MAX_TRIES) return;
   tries.set(id, n + 1);
-  try { dir().create({ intermediates: true, idempotent: true }); } catch { return; }
+  try { dir().create({ intermediates: true, idempotent: true }); } catch { failed.add(id); notifyBusy(); return; }
   download(id).catch(() => { /* offline: tried again later */ });
 }
 
@@ -152,7 +156,9 @@ export function useRemoteImagesComing(ids: string): boolean {
  *  phone: “Yüklənir…” until a download has really failed, then “Şəkil yüklənmədi.” (owner, 19 Dec 2026). Once one has
  *  failed, a later retry does not switch it back to “Yüklənir…” (no flicker offline every RETRY_MS). */
 export function useRemoteImagesFailed(ids: string): boolean {
-  const get = () => ids.split(' ').some(id => failed.has(id));
+  // A picture that is not in the library yet (not `ready`) is never coming: it counts as failed, so offline the screen
+  // never says “Yüklənir…” for good (Opus review, 19 Dec 2026).
+  const get = () => ids.split(' ').filter(Boolean).some(id => !REMOTE_IMAGES[id]?.ready || failed.has(id));
   return useSyncExternalStore(subscribeBusy, get, get);
 }
 export const PICTURE_LOADING = 'Yüklənir…';

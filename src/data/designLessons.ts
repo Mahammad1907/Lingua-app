@@ -24,3 +24,10 @@ export const rawDesignLessons: DesignLesson[] = [{ ...lesson1Design, pool: unit1
 // withPronunciation last: readings and IPA from the shared base (src/data/pronunciation, 18 Dec 2026), screens included.
 export const designLessons: DesignLesson[] = rawDesignLessons.map(l => withScreens(l)).map(l => withOrder(l)).map(withExplains).map(withKindTags).map(withPronunciation);
 export const getDesignLesson = (id: string) => designLessons.find(l => l.id === id);
+/** Faza 2/3 (Opus review, 19 Dec 2026): the lessons as they will be once the owner opens the pilots — every unit's switch
+ *  on and no override waiting. Only the screen check (src/app/audit.tsx ?pending=1) uses it: a waiting pilot is fitted
+ *  before it is opened. Learners never see it. Built on first use. */
+let pending: DesignLesson[] | undefined;
+export const pendingDesignLessons = (): DesignLesson[] => (pending ??= rawDesignLessons
+  .map(l => withScreens(l, new Proxy({}, { get: () => true }) as Record<number, boolean>, new Set()))
+  .map(l => withOrder(l)).map(withExplains).map(withKindTags).map(withPronunciation));

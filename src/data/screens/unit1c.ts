@@ -70,11 +70,11 @@ export const unit1PackC: Record<string, ScreenOverride> = {
   // to the learner's table at the café (speakScene SPEAK_PLACE) — another place, another person, another camera.
   d2_c08: voiceOf(lesson2, 'd2_c08', 'S1.ozun', {
     speaker: 'B', channel: 'face', sample: undefined,
-    prompt: 'Kursda {B} sənə yaxınlaşır. O, sənin adını hələ bilmir.\nSalamına cavab ver və özünü tanıt.',
+    prompt: 'Kursda {B} sənə yaxınlaşır və sənin adını soruşmaq istəyir.\nSalamına cavab ver və özünü tanıt.',
     situation: { who: '{B}', parts: greetName, samples: ["Hello! I'm [ad]", "Hi! I'm [ad]"] },
   }, {
     speaker: 'G', channel: 'face', sample: undefined,
-    prompt: 'Kafedə {G} sənin masana yaxınlaşır. O, sənin adını hələ bilmir.\nSalamına cavab ver və özünü tanıt.',
+    prompt: 'Kafedə {G} sənin masana yaxınlaşır və sənin adını soruşmaq istəyir.\nSalamına cavab ver və özünü tanıt.',
     situation: { who: '{G}', parts: greetName, samples: ["Hi! I'm [ad]", 'Hello! My name is [ad]'] },
   }),
   // Main: Lamir at the course entrance; the review: İlora the next day at the course (the same table scene, another person).
