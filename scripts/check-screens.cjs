@@ -583,6 +583,13 @@ const NEW_CONTENT = {
   b2_d6_p2: 'W1.ilk pool (Faza 4 G1): the choice “Nə soruşursan?” becomes the first message asking Lamir / İlora for the email.',
   b2_d8_p2: 'W1.ilk pool (Faza 4 G1): the choice “Hansı sual?” becomes the first message asking for the form’s empty box.',
   u2d1b_c11: 'W1.ilk (Faza 4 G1): the number written in words becomes the first message telling İlora / Lamir which bus to take.',
+  // Faza 6 (existing material)
+  u4d6_c12: 'W1.forma (Faza 6, owner 19 Dec 2026): the guest list on the W1 screen as the u2d5_c05 pilot; age slips with have / years get their kinds.',
+  u4d5_c12: 'W1.iki (Faza 6, owner 19 Dec 2026): the two-message thread with Lamir / the new course mate (recorded lines); the question before the fact is the order kind.',
+  b4_d4_p1: 'W1.cavab pool (Faza 6, owner 19 Dec 2026): the choice “Cavab ver” becomes a written Yes, it is. to Tessa / İlora about the photo.',
+  b4_d4_p3: 'W1.ilk pool (Faza 6, owner 19 Dec 2026): the choice “Nə soruşursan?” becomes the first message asking Tessa / Lamir who is in the photo.',
+  b4_d5_p2: 'W1.cavab pool (Faza 6, owner 19 Dec 2026): the choice “Ailəni say” becomes a written reply to Tessa / Lamir: one person you have, one you do not.',
+  b4_d6_p2: 'W1.sesli pool (Faza 6, owner 19 Dec 2026): the choice “Yaşı de” becomes the age written back to a voice message (course mate / Lamir).',
   // Faza 4 G3 (L1) (owner approved Faza 4 coding, 19 Dec 2026; HAZIRLIQ §1; waits in SCREENS_WAITING):
   u2d1a_c07: 'L1.qeyd: the keypad “Nömrəni yığ” becomes the subtitle of the colleague’s / Nora’s video (same audio and explanations).',
   u2d2_c08: 'L1.qeyd: the keypad becomes a video subtitle; digits may be spaced (055 281 40 96).',
@@ -1615,6 +1622,7 @@ W1F2.tests({ screenProblems, overrides: SCREEN_OVERRIDES, withScreens, rawDesign
     u2w1: require('../src/data/screens/unit2_w1.ts').unit2W1Screens, // Faza 4 G1 (W1)
     g3_l1: require('../src/data/screens/unit2_l1.ts').unit2L1Screens, // Faza 4 G3 (L1)
     unit2s: require('../src/data/screens/unit2_s.ts').unit2SScreens, // Faza 4 G4 (S)
+    unit4a: require('../src/data/screens/unit4_a.ts').unit4AScreens, // Faza 6 (existing material)
   };
   for (const [u, list] of Object.entries(require('../src/data/screens/w1Faza2.ts').W1_FAZA2)) src[`w1_${u}`] = list;
   for (const [u, list] of Object.entries(require('../src/data/screens/askModes.ts').askModeScreens)) src[`ask_${u}`] = list;

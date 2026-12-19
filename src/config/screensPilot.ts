@@ -35,4 +35,6 @@ const F4_G1: string[] = ['u2d1b_c12', 'u2d7b_c16', 'u2d8_c12', 'u2d1a_c11', 'u2d
 const F4_G3: string[] = ['u2d1a_c07', 'u2d2_c08', 'u2d3b_c05', 'u2d4_c11', 'u2d5_c11', 'u2d6_c14', 'u2d6_c09', 'u2d7a_c14', 'u2d8_c04', 'u2d8_c06', 'u2d3a_c14', 'u2d3b_c14', 'u2d2_c03', 'u2d2_c16', 'u2d6_c03', 'u2d8_c03', 'u2d3a_c15', 'u2d3b_c13'];
 // Faza 4 G4 (S)
 const F4_G4: string[] = ['u2d2_c15', 'u2d3b_c11', 'u2d3b_c16', 'b2_d6_p3', 'u2d3c_c11', 'u2d4_c03', 'u2d5_c12', 'u2d8_c09', 'u2d8_c13'];
-export const SCREENS_WAITING: ReadonlySet<string> = new Set<string>([...F3_D13, ...F3_D56, ...F3_D78, ...F2_A, ...F2_B, ...F2_C, ...F2_D, ...F2_E, ...F4_G1, ...F4_G3, ...F4_G4, ...F5_B, ...F5_A]);
+// Faza 6 (existing material)
+const F6_A: string[] = ['u4d4_c13', 'u4d5_c16', 'u4d5_c13', 'u4d6_c13', 'u4d8_c09', 'u4d6_c12', 'u4d5_c12', 'b4_d4_p1', 'b4_d4_p3', 'b4_d5_p2', 'b4_d6_p2'];
+export const SCREENS_WAITING: ReadonlySet<string> = new Set<string>([...F3_D13, ...F3_D56, ...F3_D78, ...F2_A, ...F2_B, ...F2_C, ...F2_D, ...F2_E, ...F4_G1, ...F4_G3, ...F4_G4, ...F5_B, ...F5_A, ...F6_A]);
