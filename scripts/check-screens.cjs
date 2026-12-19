@@ -1285,6 +1285,7 @@ function facePeople(lessons, strangers) {
         for (const p of t.give?.people ?? []) add(unit, p.art, p.label, where);
         for (const p of t.overheard?.people ?? []) add(unit, p.art, p.label, where);
         if (t.chat?.face) add(unit, t.chat.face, t.chat.partner, where);
+        if (t.chat?.group?.replyBy?.face) add(unit, t.chat.group.replyBy.face, t.chat.group.replyBy.name, where); // W1 group chat: the member who reacts
         for (const l of t.chatPick?.lines ?? []) add(unit, l.face, l.name, where);
         const art = strangers[where] ?? (tag ? undefined : strangers[c.id]);
         if (art && t.screen) add(unit, art, t.dialogue?.role?.name ?? t.situation?.who, where);
@@ -1296,6 +1297,35 @@ function facePeople(lessons, strangers) {
   return out;
 }
 errors.push(...facePeople(onLessons, SPEAK_STRANGER));
+// W1 group chats (Opus review, 19 Dec 2026): the member who reacts is named by their own placeholder ({G} for G …), and
+// the reaction is emoji only — a group line with words would be voiced from chat.from, not from this member (rule 22).
+function groupChatProblems(lessons) {
+  const out = [];
+  for (const l of lessons) for (const c of [...l.cards, ...(l.pool ?? [])]) {
+    if (!L.isTask(c)) continue;
+    for (const [t, where] of [[c, c.id], ...(c.review ? [[L.reviewTask(l, c.id), `${c.id}@review`]] : [])]) {
+      const g = t.chat?.group; if (!g) continue;
+      const r = g.replyBy;
+      if (!r || !['G', 'B', 'F'].includes(r.from) || r.name !== `{${r.from}}`) out.push(`${where}: chat.group.replyBy — from (${r?.from}) və ad (${r?.name}) eyni adam deyil`);
+      if (!Number.isInteger(g.members) || g.members < 3) out.push(`${where}: chat.group.members ən azı 3`);
+      if (/\p{L}/u.test(t.chat.reply ?? '')) out.push(`${where}: qrup reaksiyası yalnız emoji olur (söz chat.from səsi ilə oxunardı)`);
+    }
+  }
+  return out;
+}
+errors.push(...groupChatProblems(onLessons));
+{
+  const withGroup = (patch) => onLessons.map(l => ({ ...l, cards: l.cards.map(c => (c.id === 'd2_c03' ? { ...c, chat: { ...c.chat, ...patch(c.chat) } } : c)) }));
+  assert.ok(onLessons.some(l => l.cards.some(c => c.id === 'd2_c03' && c.chat?.group)), 'd2_c03 qrup çatı olmalıdır (yoxlamanın özünü sınamaq üçün)');
+  assert.ok(groupChatProblems(withGroup(ch => ({ group: { ...ch.group, replyBy: { from: 'B', name: '{G}' } } }))).some(e => e.includes('eyni adam deyil')), 'qrupda from/ad uyğunsuzluğu tutulmalıdır');
+  assert.ok(groupChatProblems(withGroup(() => ({ reply: 'Hi! 👋' }))).some(e => e.includes('yalnız emoji')), 'qrupda sözlü reaksiya tutulmalıdır');
+}
+{ // S2.sec: an empty thanks is a silent smile; only spaces or none is still a mistake.
+  const c10 = onLessons.flatMap(l => l.cards).find(c => c.id === 'd3_c10');
+  assert.ok(c10?.act && c10.act.thanks === '', 'd3_c10: səssiz gülüş (boş thanks) gözlənilirdi');
+  assert.ok(!s2ModeProblems('S2.sec', c10).some(e => e.includes('act.thanks')), 'boş thanks (səssiz gülüş) xəta sayılmamalıdır');
+  for (const bad of ['  ', undefined]) assert.ok(s2ModeProblems('S2.sec', { ...c10, act: { ...c10.act, thanks: bad } }).some(e => e.includes('act.thanks yoxdur')), `thanks ${JSON.stringify(bad)} tutulmalıdır`);
+}
 {
   const two = facePeople(onLessons.map(l => ({ ...l, cards: l.cards.map(c => (c.id === 'd4_c05' ? { ...c, give: { ...c.give, people: c.give.people.map(p => (p.art === 'bun' ? { ...p, label: 'Qadın' } : p)) } } : c)) })), SPEAK_STRANGER);
   assert.ok(two.some(e => e.includes('1|bun')), 'eyni sifətə ikinci ad tutulmalıdır (bir sifət — bir adam)');
@@ -1463,6 +1493,12 @@ errors.push(...facePeople(onLessons, SPEAK_STRANGER));
   assert.deepEqual(screenProblems('u2d3a_c04', sk), [], 'u2d3a_c04 S1.sekil qaydalarını ödəməlidir');
   assert.deepEqual(screenProblems('u2d3a_c04 (təkrar)', { ...sk, ...o.review }), [], 'u2d3a_c04 təkrarı S1.sekil qaydalarını ödəməlidir');
   assert.ok(SCREENS_WAITING.has('u2d3a_c04'), 'u2d3a_c04 SCREENS_WAITING-dədir');
+  // The letters are graded by the recognizer's text: the letter or its English name, in the card's order (Opus review, 19 Dec 2026).
+  const re = new RegExp(o.rule.pattern, 'iu'), reR = new RegExp(o.review.rule.pattern, 'iu');
+  for (const s of ['F, L, X, N.', 'ef el ex en', "It's F L X N", 'eff, ell, eks, en!']) assert.ok(re.test(s), `u2d3a_c04 “${s}” düz sayılmalıdır`);
+  for (const s of ['F L N X', 'ef el ex em', 'F L X', 'and', 'ef el xe en']) assert.ok(!re.test(s), `u2d3a_c04 “${s}” düz sayılmamalıdır`);
+  for (const s of ['N, F, M, S.', 'en ef em es']) assert.ok(reR.test(s), `u2d3a_c04 təkrar “${s}” düz sayılmalıdır`);
+  for (const s of ['en ef en es', 'N F S M']) assert.ok(!reR.test(s), `u2d3a_c04 təkrar “${s}” düz sayılmamalıdır`);
   fails('şəkilsiz S1.sekil tutulmalıdır', { ...sk, shown: undefined }, 'shown (codeCard) yoxdur');
   fails('üz-üzə S1.sekil tutulmalıdır', { ...sk, channel: 'face' }, 'zəng kanalı');
   fails('kodu yazan mətn tutulmalıdır', { ...sk, prompt: sk.prompt + ' (F L X N)' }, 'kodu verir');

@@ -11,11 +11,11 @@ import { Image } from 'expo-image';
 import { useContext } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../../AppText';
-import type { ChoiceTask, Who } from '../../../data/designLessonTypes';
+import type { ChoiceTask } from '../../../data/designLessonTypes';
 import { TABLE_PLACE } from '../../../data/screens/tableArt';
 import { ART_MIN, useArtFit, useArtLayout } from '../fit';
 import { DenseFit } from '../parts';
-import { Avatar } from '../TaskScreens';
+import { Avatar, memberNameColor } from '../TaskScreens';
 import { d } from '../theme';
 
 /** The photo's places and the people in it (the R1 guests' figures, 388×545 each, waist-up). `party_group` is a whole
@@ -38,7 +38,6 @@ const PHOTO_H = 200, PHOTO_MIN = 80;
 /** Each figure is FIG_SHARE of the photo's height; their centres stand at these shares of its width. */
 const FIG_SHARE = 0.92, FIG_AT: Record<number, number[]> = { 1: [0.5], 2: [0.36, 0.64] };
 
-const nameColor = (who: Who) => who === 'G' ? d.purple : who === 'B' ? d.orangeText : d.slate;
 
 function Photo({ place, people }: { place: PostPlace; people: PostFigure[] }) {
   const art = useArtFit(); const onArt = useArtLayout();
@@ -63,7 +62,7 @@ export function PostReplyBoard({ task, choice, onPick, shown, mark, rightMark, d
   // 96 pt on a 375×667 phone).
   const replyBubble = (placed: boolean) => <View style={[p.reply, p.inline, placed && p.replyPlaced, placed && mark === 'correct' && p.right, placed && mark === 'wrong' && p.wrong]}
     accessibilityLabel={`${reply.name}: ${reply.text}`}>
-    <Text style={[p.from, { color: nameColor(reply.from) }]}>{reply.name}</Text>
+    <Text style={[p.from, { color: memberNameColor(reply.from) }]}>{reply.name}</Text>
     <Text style={[p.text, dense && p.textDense]}>{reply.text}</Text>
     {placed && mark ? <View style={[p.tick, mark === 'wrong' && { backgroundColor: d.red }]}><Text style={p.tickText}>{mark === 'wrong' ? '✕' : '✓'}</Text></View> : null}
   </View>;
@@ -81,7 +80,7 @@ export function PostReplyBoard({ task, choice, onPick, shown, mark, rightMark, d
           <Pressable accessibilityRole="button" accessibilityLabel={`Şərh. ${l.name}: ${l.text}`} accessibilityState={{ selected: here, disabled: disabled || !on }}
             disabled={disabled || !on} onPress={() => onPick(here ? '' : l.text)}
             style={[p.comment, p.inline, dense && { paddingVertical: 5 }, here && p.commentOn, rightMark === l.text && !here && p.commentRight, !on && { opacity: .35 }]}>
-            <Text style={[p.from, { color: nameColor(l.from) }]}>{l.name}</Text>
+            <Text style={[p.from, { color: memberNameColor(l.from) }]}>{l.name}</Text>
             <Text style={[p.text, dense && p.textDense]}>{l.text}</Text>
           </Pressable>
           {here ? <View style={p.thread}>{replyBubble(true)}</View> : null}

@@ -214,6 +214,9 @@ export interface WriteTask extends BaseTask {
   chat?: { partner: string; from: Who; lines: ChatLine[]; /** the stranger partner's voice (reply) */ voice?: StrangerVoice;
     /** V2: the partner's face in the chat header (a figure of the app's art, assets/screens/r1); none → the neutral circle.
      *  Named per task, never for every unnamed person at once (Codex W1-2). */ face?: 'bun';
+    /** V2 W1 group chat (Faza 2 pilots): the header as the approved R1 group chat shows it — the group's name and “N nəfər”,
+     *  no picture — and the reaction (`reply`) comes from one member with their own face and name, as in R1's rows. */
+    group?: { members: number; replyBy: { from: Who; name: string; face?: 'bun' | 'glasses' | 'cafeman' } };
     /** The partner's reaction after a correct check. Dərs 1: emoji only; later lessons: taught words only (check-taught). */ reply?: string };
   /** “Mesaj yaz”: the reply is built from these word tiles instead of typed. Extra tiles are distractors. */
   tiles?: string[];

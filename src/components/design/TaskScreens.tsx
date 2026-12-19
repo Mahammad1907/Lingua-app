@@ -178,7 +178,7 @@ function Bubble({ line, onWord }: { line: ChatLine; onWord?: (w: string) => void
  *  avatar, name, “Onlayn” and Kömək; “Bu gün”; their messages on the left with the time; the learner's bubble on the
  *  right. The learner's bubble appears once something is typed (the answer is typed in the field under the chat, one
  *  place only) and gets the time and ✓ only after Yoxla — before that it is not “sent”. */
-export function ChatThread({ partner, from, lines, mine, placeholder, mark, chips, onSay, onSayMine, sayAs, missed, onWord, help, sent, posted, reply, partial, note, face, earlier, children }: {
+export function ChatThread({ partner, from, lines, mine, placeholder, mark, chips, onSay, onSayMine, sayAs, missed, onWord, help, sent, posted, reply, partial, note, face, earlier, group, fill = 0, children }: {
   /** Accepted with a small slip (“Fikrin aydındır!”): unmarked, but the partner still replies. */ partial?: boolean;
   partner: string; from: Who; lines: ChatLine[]; mine: string; placeholder: string; mark?: Mark; chips?: ReactNode; onSay?: (t: string) => void; onWord?: (w: string) => void;
   /** The learner's own message: read by the narrator, never in the partner's voice (AGENTS 22). */ onSayMine?: (t: string) => void;
@@ -193,6 +193,11 @@ export function ChatThread({ partner, from, lines, mine, placeholder, mark, chip
   /** V2: the partner's face in the header (FACES); none → the neutral circle or the character's portrait. */ face?: FaceArt;
   /** “Bir hissə qaldı” (W1): the learner's earlier message(s) of this one answer — sent, shown above the new one and
    *  marked with it after the check. */ earlier?: string[];
+  /** V2 W1 group chat: the approved R1 group header (name + “N nəfər”, no picture); the reaction comes from one member. */
+  group?: { members: number; replyBy: { from: Who; name: string; face?: FaceArt } };
+  /** V2 W1 pilots (Faza 2): the screen's free height, given to the chat between its header and messages so the chat
+   *  reaches the bottom like a messenger (the lesson screen's fitting counts it as its pad). */
+  fill?: number;
 }) {
   const dense = useContext(DenseFit);
   // Snug + compact (17 Dec 2026, 360×640): the header and the chat body lose padding; “Onlayn” (decoration) goes; messages stay.
@@ -203,13 +208,14 @@ export function ChatThread({ partner, from, lines, mine, placeholder, mark, chip
   const showMine = Boolean(chips || (mine && (posted || sent)));
   return <View style={[s.thread, shadow]}>
     <View style={[s.threadHead, dense && { paddingVertical: 6 }, snug && { paddingVertical: 2 }]}>
-      <Avatar who={from} size={dense ? 34 : 44} face={face} />
+      {group ? null : <Avatar who={from} size={dense ? 34 : 44} face={face} />}
       <View style={{ flex: 1, minWidth: 96 }}>
         <Text style={s.threadName} numberOfLines={2}>{nameSlot(partner)}</Text>
-        {snug ? null : <Text style={s.threadSub}>Onlayn</Text>}
+        {snug ? null : <Text style={s.threadSub}>{group ? `${group.members} nəfər` : 'Onlayn'}</Text>}
       </View>
       {help ? <View style={s.helpSlot}>{help}</View> : null}
     </View>
+    {fill > 0 ? <View style={{ height: fill }} /> : null}
     {/* Compact (30 Nov 2026): smaller head, no “Bu gün”, no minimum height — only when the screen does not fit. */}
     <View style={[s.threadBody, dense && { gap: 6, paddingVertical: 10, minHeight: 0 }, snug && { gap: 4, paddingVertical: 6 }]}>
       {dense ? null : <View style={s.today}><Text style={s.todayText}>Bu gün</Text></View>}
@@ -241,11 +247,16 @@ export function ChatThread({ partner, from, lines, mine, placeholder, mark, chip
       </View> : null}
       {posted && !sent ? <TypingDots key={mine} /> : null}
       {sent && (mark === 'correct' || partial) && reply ? <Reanimated.View entering={FadeInDown.springify().damping(14)} style={s.inRow}>
-        <Avatar who={from} face={face} /><View style={s.inBubble}><Text style={s.bubbleText}>{reply}</Text></View></Reanimated.View> : null}
+        {group ? <><Avatar who={group.replyBy.from} face={group.replyBy.face} label={group.replyBy.face ? nameSlot(group.replyBy.name) : undefined} />
+          <View style={s.inBubble}><Text style={[s.groupFrom, { color: memberNameColor(group.replyBy.from) }]}>{nameSlot(group.replyBy.name)}</Text><Text style={s.bubbleText}>{reply}</Text></View></>
+          : <><Avatar who={from} face={face} /><View style={s.inBubble}><Text style={s.bubbleText}>{reply}</Text></View></>}</Reanimated.View> : null}
     </View>
     {children}
   </View>;
 }
+
+/** A group member's name colour in a group chat (R1 “Cavabsız qalan”, W1 group chats): one shared rule. */
+export const memberNameColor = (who: Who) => who === 'G' ? d.purple : who === 'B' ? d.orangeText : d.slate;
 
 /** “Situasiya cavabı” (pilot u6d4_c08, 17 Dec 2026, mockup claude-situasiya-maket-v3): face to face, so no chat frame.
  *  After an answer, under the partner's line: the learner's answer (green right, orange partial or a part missing, red
@@ -1318,6 +1329,8 @@ const s = StyleSheet.create({
   /** Longer languages: the help button wraps its label inside this share, the partner's name keeps ≥ 96 pt. */
   helpSlot: { flexShrink: 1, maxWidth: '55%' },
   threadName: { color: d.ink, fontSize: 17, ...font.extrabold },
+  /** A group member's name above their message (the R1 group chat's row: 13 / 17, extra bold). */
+  groupFrom: { fontSize: 13, lineHeight: 17, ...font.extrabold },
   threadBody: { gap: 10, padding: 14, minHeight: 120, justifyContent: 'flex-end' },
   waitBubble: { minWidth: 120, paddingHorizontal: 14, paddingVertical: 7, borderRadius: 20, borderBottomRightRadius: 6, backgroundColor: d.purpleTint, borderWidth: 1.5, borderColor: d.purpleSoft, borderStyle: 'dashed' },
   waitText: { color: d.lavenderText, fontSize: 15, lineHeight: 20, ...font.semibold, textAlign: 'center' },

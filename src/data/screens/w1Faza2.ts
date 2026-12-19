@@ -18,6 +18,10 @@ type Old<T> = T & { review: Omit<T, 'id' | 'number' | 'type'> };
 // acquaintance answers with emoji only (Dərs 1: no English in the reply, no sound). The old card's rule, hint and
 // explanations stay; the old 👋 line goes (the learner opens the talk now, so it is no longer an answer to a wave).
 // Review (CSV): the course's new group chat — the explanations say “qrup” there instead of “tanış”.
+// Faces (owner via Codex, 19 Dec 2026: no grey silhouettes; existing cast only, AGENTS 26): the course group is drawn as the
+// approved R1 group chat (“Kurs · 3 nəfər”, no group picture); its 👋 comes from İlora, the learner's course friend from
+// Bölmə 1 (BIRTALK §2 item 15). The new acquaintance keeps the neutral circle until the owner decides (no face fits in
+// Bölmə 1: Nora is met only in Dərs 3; the woman with glasses is d4_c02's “Ad kartı boş olan qonaq” — one face, one person).
 const d1c04 = card<Old<WriteTask>>(lesson1Design.cards, 'd1_c04');
 const groupVariants: WriteTask['variants'] = [
   { match: { goal: 'farewell' }, short: 'Bu ifadə sağollaşmaq üçündür. Burada salam vermək lazımdır.', explain: {
@@ -35,7 +39,7 @@ const firstMessage: ScreenOverride = {
   review: {
     screen: 'W1.ilk', title: d1c04.review.title, why: d1c04.why, hint: d1c04.review.hint, placeholder: d1c04.review.placeholder, rule: d1c04.review.rule,
     prompt: 'Kursun yeni qrup çatına qoşuldun.\nİlk mesajı sən yaz: salam ver.',
-    chat: { partner: 'Kursun qrupu', from: 'other', lines: [], reply: '👋 😊' },
+    chat: { partner: 'Kursun qrupu', from: 'other', lines: [], reply: '👋 😊', group: { members: 3, replyBy: { from: 'G', name: '{G}' } } },
     variants: groupVariants,
   },
 };
@@ -45,6 +49,7 @@ const firstMessage: ScreenOverride = {
 // order mistake (a farewell first, a greeting last) now carries its kind (order). The unnamed acquaintance is no longer
 // drawn with Lamir's portrait (one face, one person — owner, 18 Dec 2026): the neutral contact picture. Review (CSV):
 // a video call with Lamir — his name may be written with the greeting (“Hi, Lamir!”).
+// The acquaintance keeps the neutral circle for now (see W1.ilk: no face of the cast fits an unnamed Dərs 1 acquaintance).
 const d1c10 = card<Old<TwoTask>>(lesson1Design.cards, 'd1_c10');
 const withOrderKind = (vs: TwoTask['variants']): TwoTask['variants'] => vs.map(v => ('swapped' in v.match ? { ...v, kind: 'order' as const } : v));
 const twoMessages: ScreenOverride = {
@@ -66,6 +71,9 @@ const twoMessages: ScreenOverride = {
 // possessive); their shorts and explanations are the old card's. I'm [ad] is right too (taught in Dərs 2). The picture
 // is existing HD art (photoArt.ts): the course lounge; review — the party room, sent to new friends (no person in
 // either: the learner has no face of their own).
+// Both chats are groups, drawn as the approved R1 group chat (name + “3 nəfər”, no group picture); the 👋 comes from one member
+// with their own portrait: Lamir in the course group, İlora among the new friends from the party (both at the party in R1's
+// “Ziyafət” chat, d4_c07 review).
 const d2c03 = card<Old<ChoiceTask>>(lesson2.cards, 'd2_c03');
 const optionVariant = (vs: ChoiceTask['variants'], option: string, kind: NonNullable<Variant['kind']>, pattern: string): Variant => {
   const v = vs.find(x => 'option' in x.match && x.match.option === option)!;
@@ -81,13 +89,13 @@ const caption = goal(['introduce'], ['My name is [ad]', 'Hi! My name is [ad]', "
 const photoCaption: ScreenOverride = {
   type: 'write', screen: 'W1.sekil', title: 'Şəklin altına yaz', why: d2c03.why, hint: d2c03.hint, placeholder: 'Şəklin altına yaz', rule: caption,
   prompt: 'Kursun qrup çatına kursdan bir şəkil göndərirsən.\nŞəklin altına yaz ki, hamı səni tanısın.',
-  chat: { partner: 'Kursun qrupu', from: 'other', lines: [], reply: '👋 😊' },
+  chat: { partner: 'Kursun qrupu', from: 'other', lines: [], reply: '👋 😊', group: { members: 3, replyBy: { from: 'B', name: '{B}' } } },
   photo: { from: 'Sən', shows: 'Kursun foyesi: kitab rəfi, divan, piştaxta', art: 'course_lounge' },
   variants: captionVariants(d2c03.variants, 'Hi! My name is [ad]'),
   review: {
     screen: 'W1.sekil', title: 'Şəklin altına yaz', why: d2c03.why, hint: d2c03.review.hint, placeholder: 'Şəklin altına yaz', rule: caption,
     prompt: 'Ziyafətdən bir şəkli yeni dostlarının çatına göndərirsən.\nŞəklin altına yaz ki, hamı səni tanısın.',
-    chat: { partner: 'Yeni dostlar', from: 'other', lines: [], reply: '😊 👋' },
+    chat: { partner: 'Yeni dostlar', from: 'other', lines: [], reply: '😊 👋', group: { members: 3, replyBy: { from: 'G', name: '{G}' } } },
     photo: { from: 'Sən', shows: 'Ziyafət otağı: şarlar, divan, işıqlar', art: 'party_room' },
     variants: captionVariants(d2c03.review.variants, 'Hello! My name is [ad]'),
   },

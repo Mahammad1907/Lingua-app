@@ -5,10 +5,10 @@ import { Image } from 'expo-image';
 import { useContext, useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { Text } from '../../AppText'; // system font size capped (MAX_FONT_SCALE), as on every lesson screen
-import type { ChoiceTask, DragTask, Guest, Who } from '../../../data/designLessonTypes';
+import type { ChoiceTask, DragTask, Guest } from '../../../data/designLessonTypes';
 import { ART_MIN, useArtFit, useArtLayout } from '../fit';
 import { DenseFit } from '../parts';
-import { Avatar } from '../TaskScreens';
+import { Avatar, memberNameColor } from '../TaskScreens';
 import { R1_PROPS } from '../../../data/screens/tableArt';
 import { d, scene } from '../theme';
 import { practiceOrder } from './practice';
@@ -171,7 +171,6 @@ export function NotesBoard({ task, placed, onChange, marks, disabled, fixed, mea
   </View>;
 }
 
-const nameColor = (who: Who) => who === 'G' ? d.purple : who === 'B' ? d.orangeText : d.slate;
 
 /** R1 “Cavabsız qalan”: a group chat on a phone lying on the desk; tap the message. `shown` = the options still on (Kömək). */
 export function ChatPickBoard({ task, choice, onPick, shown, mark, disabled }: {
@@ -196,7 +195,7 @@ export function ChatPickBoard({ task, choice, onPick, shown, mark, disabled }: {
               style={[n.msg, sel && n.msgSel, sel && mark === 'correct' && n.msgRight, sel && mark === 'wrong' && n.msgWrong, !on && { opacity: .35 }]}>
               <Avatar who={l.from} size={32} face={l.face} label={l.face ? l.name : undefined} />
               <View style={[n.bubble, dense && { paddingVertical: 6 }]}>
-                <Text style={[n.from, { color: nameColor(l.from) }]}>{l.name}</Text>
+                <Text style={[n.from, { color: memberNameColor(l.from) }]}>{l.name}</Text>
                 <Text style={[n.msgText, dense && n.msgTextDense]}>{l.text}</Text>
               </View>
               {sel ? <View style={[n.tick, mark === 'wrong' && { backgroundColor: d.red }]}><Text style={n.tickText}>{mark === 'wrong' ? '✕' : '✓'}</Text></View> : null}

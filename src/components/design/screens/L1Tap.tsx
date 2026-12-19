@@ -11,12 +11,12 @@ import { Image } from 'expo-image';
 import { useContext, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../../AppText';
-import type { ChoiceTask, TapTarget, Who } from '../../../data/designLessonTypes';
+import type { ChoiceTask, TapTarget } from '../../../data/designLessonTypes';
 import { resolveNames } from '../../../config/characters';
 import { R1_PROPS } from '../../../data/screens/tableArt';
 import GlowLine from '../GlowLine';
 import { DenseFit, SpeedPill } from '../parts';
-import { Avatar, SoundButton } from '../TaskScreens';
+import { Avatar, memberNameColor, SoundButton } from '../TaskScreens';
 import { d, font, scene } from '../theme';
 import { AllPill, GiveBoard, Tick } from './L1Boards';
 
@@ -25,9 +25,6 @@ import { AllPill, GiveBoard, Tick } from './L1Boards';
 const PHONE = R1_PROPS.phone, PHONE_TUCK = 2;
 /** A voice message's sound row (L1 “Kimə?” bubble: ▶ 36, the sound line 28 high). */
 const PLAY = 34, LINE_H = 20;
-
-/** Who a chat name is coloured as (R1 chat: İlora purple, Lamir orange, anyone else slate). */
-const nameColor = (who: Who) => who === 'G' ? d.purple : who === 'B' ? d.orangeText : d.slate;
 
 export type TapMark = 'correct' | 'wrong';
 
@@ -79,7 +76,7 @@ export function TapBoard({ task, choice, onPick, shown, heard, speaking, onPlay,
                 {off ? <View style={{ width: PLAY, height: PLAY }} />
                   : <SoundButton size={PLAY} label={`${name} — dinlə`} onPress={() => onPlay(m)} />}
                 <View style={{ flex: 1, minWidth: 0 }}>
-                  <Text style={[t.from, { color: on ? d.surface : nameColor(m.who) }]}>{name}</Text>
+                  <Text style={[t.from, { color: on ? d.surface : memberNameColor(m.who) }]}>{name}</Text>
                   {revealed
                     ? <Text style={[t.line, on && { color: d.surface }]}>{m.line}</Text>
                     : <GlowLine active={on} rate={rate} height={LINE_H} />}

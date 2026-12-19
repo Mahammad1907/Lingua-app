@@ -34,6 +34,8 @@ const VIEW: Record<Hotspots['art'], { ratio: number; zoom: number; fx: number; f
 };
 /** The smallest tap area (pt) of a lift button; the hit grows by hitSlop, never past half the gap to the next button. */
 const TAP_MIN = 44;
+/** Room (pt) kept above the lift's top button and under its bottom one. */
+const COL_MARGIN = 8;
 
 export function SpotBoard({ spots: hs, value, shown, onPick, mark, rightMark, disabled, playing, heard, onPlay, rate, onRate }: {
   spots: Hotspots; value: string; /** Options still on (Kömək narrows). */ shown: string[];
@@ -50,13 +52,20 @@ export function SpotBoard({ spots: hs, value, shown, onPick, mark, rightMark, di
     : Math.max(v.min, Math.round(v.h * Math.max(art, ART_MIN)));
   // The picture: as wide as the card (zoom) or, for the train, as wide as fits its height; placed so (fx, fy) stays in view.
   const inner = Math.max(0, w - v.pad * 2);
-  const imgW = hs.art === 'train_3cars' ? Math.min(inner, (H - v.pad * 2) * v.ratio) : w * v.zoom;
+  // The lift's button column (top of the first to bottom of the last, as a part of the picture's height) must stay
+  // whole in the card: when the card is low (fitting shrinks art), the camera steps back (zoom down) instead of cutting
+  // the top and bottom buttons (Opus review, 19 Dec 2026).
+  const colTop = Math.min(...hs.spots.map(sp => sp.y - sp.h / 2)); const colBot = Math.max(...hs.spots.map(sp => sp.y + sp.h / 2));
+  const zoom = hs.art === 'train_3cars' || w <= 0 ? v.zoom
+    : Math.max(1, Math.min(v.zoom, (H - COL_MARGIN * 2) * v.ratio / (Math.max(.01, colBot - colTop) * w)));
+  const imgW = hs.art === 'train_3cars' ? Math.min(inner, (H - v.pad * 2) * v.ratio) : w * zoom;
   const imgH = imgW / v.ratio;
   const left = hs.art === 'train_3cars' ? (w - imgW) / 2 : Math.min(0, Math.max(w - imgW, w / 2 - v.fx * imgW));
   const top = hs.art === 'train_3cars' ? H - v.pad - imgH : Math.min(0, Math.max(H - imgH, H / 2 - v.fy * imgH));
   const at = (sp: HotSpot) => ({ x: left + sp.x * imgW, y: top + sp.y * imgH, w: sp.w * imgW, h: sp.h * imgH });
   // Lift buttons: the hit reaches TAP_MIN, but stays inside half the gap between two buttons (no overlapping hits).
-  const gap = hs.spots.length > 1 ? Math.abs(hs.spots[1].y - hs.spots[0].y) * imgH : TAP_MIN;
+  const ys = hs.spots.map(sp => sp.y).sort((a, b) => a - b);
+  const gap = ys.length > 1 ? Math.min(...ys.slice(1).map((y, i) => y - ys[i])) * imgH : TAP_MIN;
   const slop = Math.max(0, Math.min((TAP_MIN - (hs.spots[0]?.w ?? 0) * imgW) / 2, (gap - (hs.spots[0]?.h ?? 0) * imgH) / 2));
   return <View onLayout={e => { onArt?.(e); setW(e.nativeEvent.layout.width); }} style={[st.card, hs.art === 'train_3cars' && st.light, { height: H }]}>
     {w > 0 ? <Image source={ART[hs.art]} style={{ position: 'absolute', left, top, width: imgW, height: imgH }} contentFit="fill" accessible={false} /> : null}
