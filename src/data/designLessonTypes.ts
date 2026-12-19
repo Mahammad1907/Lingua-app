@@ -64,6 +64,12 @@ export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli' | 'L1.kime'
   | 'S1.cavab' | 'S1.basla' | 'S1.novbe' | 'S3.budaq' | 'S2.hazirla'
   /** Faza 1 (owner, 18 Dec 2026): L1 “Hazırla” — a hidden dialog is heard, the learner puts on the tray what was ordered. */
   | 'L1.hazirla'
+  /** Faza 2 paket C: S1.ozun — the learner says something true about themself (their own name, age, country…). */
+  | 'S1.ozun'
+  /** Faza 2 paket C: S1.sekil — the learner says what is on a picture only they have (a code card on a phone call). */
+  | 'S1.sekil'
+  /** Faza 2 paket C: S3.temir — the partner speaks too fast, the learner asks again; S3.baslat — the learner opens and closes the talk. */
+  | 'S3.temir' | 'S3.baslat'
   /** Faza 2 (package B): R1 “Hara / hansı” — put the poster's reply under the comment it answers (R1Post.tsx). */
   | 'R1.hara'
   /** Faza 2 (package B): R1 “Son vəziyyət” — read the messages, put on the tray what the last one asks for (R1Son.tsx). */
@@ -77,7 +83,8 @@ export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli' | 'L1.kime'
   /** Faza 2 (paket E): S2 “Soruş və qeyd et” — ask, hear the hidden answer, write it down (`act.note`). */
   | 'S2.qeyd';
 /** The V2 S1 “Danış” modes (one screen, three ways the talk starts). */
-export const S1_MODES: readonly ScreenMode[] = ['S1.cavab', 'S1.basla', 'S1.novbe'];
+export const S1_MODES: readonly ScreenMode[] = ['S1.cavab', 'S1.basla', 'S1.novbe',
+  'S1.ozun', 'S1.sekil'];
 export const isS1 = (screen?: ScreenMode) => Boolean(screen && S1_MODES.includes(screen));
 /** The W1 “Yaz” screens: a chat, the answer typed and sent with ↑ (no Yoxla). */
 export const W1_SCREENS: readonly ScreenMode[] = ['W1.sesli', 'W1.cavab', 'W1.qaralama', 'W1.ilk', 'W1.iki', 'W1.sekil', 'W1.forma', 'W1.xeber'];
@@ -236,6 +243,9 @@ export interface VoiceTask extends BaseTask {
    *  (it is the task's `speaker`, who then turns to the learner and says `reply`), people[1] answers. Each line in the
    *  voice the data names (AGENTS 22); the heard lines never are the learner's answer (AGENTS 21, check-screens). */
   overheard?: { place: 'course' | 'cafe'; people: [GivePerson, GivePerson] };
+  /** V2 S1.sekil “Şəkildən de” (Faza 2 C): a picture only the learner has (the partner cannot see it), with the marks
+   *  written into its boxes — the learner says what is on it. `art` names a picture of SHOWN_ART (the shared library). */
+  shown?: { art: 'codeCard'; marks: string[] };
 }
 /** S2: the named partner's answer is a fixed canon fact (never seeded); the tray holds the drink and one thing to add. */
 export interface AskActData {
@@ -263,12 +273,14 @@ export interface AskActData {
 export interface DialogueTurnData { id: string; rule: PacketRule; variants: Variant[]; samples: string[]; parts?: SituationSpec['parts'];
   tags?: Record<string, string>; /** What the partner says before a practice repeat of this turn (“Sorry?”). */ repair?: string;
   /** The role card's reason line lights up on this turn (it is what the turn answers to). */ reasonLit?: boolean;
-  /** Kömək's first step for this turn (never the answer). */ hint: string }
+  /** Kömək's first step for this turn (never the answer). */ hint: string;
+  /** S3.temir: left out when the last answer had this tag (the learner already answered it). */ skipOn?: string }
 export interface DialogueSpecData {
   /** The role card: who the partner is, the learner's mood and reason (Azerbaijani; no English answer in it). */
   role: { name: string; mood: string; reason: string };
   steps: ({ kind: 'partner'; text: string; /** by the tag of the learner's last answer */ branches?: Record<string, string>;
-    /** said only when a branch matches (else the step is left out) */ onlyBranch?: boolean } | ({ kind: 'learner' } & DialogueTurnData))[];
+    /** said only when a branch matches (else the step is left out) */ onlyBranch?: boolean;
+    /** S3.temir: played at this speech rate (0.85 normal): the fast first line, the slow repeat */ rate?: number } | ({ kind: 'learner' } & DialogueTurnData))[];
 }
 export interface SituationSpec {
   /** Who speaks, shown under the partner's line (no character), e.g. “Kafe işçisi”. */

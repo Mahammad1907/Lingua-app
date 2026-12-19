@@ -3,6 +3,7 @@
 // here get the table scene; a task not listed shows the close face (TalkingFace) on its own, or no picture for someone
 // without one. The key is the card id, `id@review` for its end-of-lesson version (it often happens somewhere else).
 import type { TABLE_PLACE } from './tableArt';
+import type { PLACE_LIB } from './placeLib';
 import { GIVE_ART_VOICE } from './giveArt';
 
 /** A pictured partner without a character of their own: their table pose (TABLE_ART) and voice (GIVE_ART_VOICE). */
@@ -15,6 +16,8 @@ export const SPEAK_PLACE: Record<string, keyof typeof TABLE_PLACE> = {
   'u6d4_c08@review': 'office', // the review: a colleague at the office (18 Dec 2026: the HD office, no silhouette)
   d4_c12: 'cafe', // S3: the new café worker (owner, 18 Dec 2026: one face, one person — the apron face is “Kafe işçisi”)
   'd4_c12@review': 'cafe', // the review: after class at the same café
+  d7_c13: 'course', // S3.temir: Lamir (the review: İlora) at the course — too fast first, then slowly
+  'd2_c08@review': 'cafe', // S1.ozun: İlora comes to the learner's café table (the main card: Lamir's close face at the course)
   // Faza 3, Bölmə 1 Dərs 1 / 3 (unit1_d1d3.ts):
   d1_c08: 'cafe', // İlora says goodbye at the café table in the evening
   'd1_c08@review': 'course', // the review: after class at the course
@@ -40,4 +43,9 @@ export const SPEAK_STRANGER: Record<string, StrangerArt> = {
 export const strangerVoice = (key: string): (typeof GIVE_ART_VOICE)[StrangerArt] | undefined => {
   const art = SPEAK_STRANGER[key];
   return art ? GIVE_ART_VOICE[art] : undefined;
+};
+
+/** A card listed here sits at a shared-library place (PLACE_LIB, tableArt.ts) instead of a TABLE_PLACE. */
+export const SPEAK_PLACE_LIB: Record<string, keyof typeof PLACE_LIB> = {
+  d1_c11b: 'cafeDoor', // S3.baslat: a terrace table at the café door — the learner opens and closes the talk (main and review)
 };

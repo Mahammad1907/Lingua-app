@@ -66,6 +66,8 @@ import { PrepareBoard } from './screens/L1Prepare';
 import { PREP_SERVER } from '../../data/screens/prepArt';
 import { answerLine, fixSpelling, offersPractice, PRACTICE_NOTE, revealed, usePractice } from './screens/practice';
 import { S3Dock, S3Result, S3Stage, useS3Talk } from './screens/S3Talk';
+import { S3_SCREENS } from '../../utils/screens/dialogueTurn';
+import { S1Shown } from './screens/S1Shown';
 import { S2DoLine, S2Footer, S2Stage, s2Sheet, useS2Act } from './screens/S2Act';
 import { S2NoteField } from './screens/S2Ask';
 import { storeArgs } from '../../utils/screens/askAct';
@@ -858,7 +860,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
 
   // V2 S1 “Danış” (v3/S1_plan c.1): the partner's line plays once by itself when the card opens; the mic stays locked
   // while it plays. Cancelled when the card changes first (no sound from a card already left).
-  const sAuto = task?.type === 'voice' && task.screen === 'S1.cavab' && !task.repeat ? task.audio : undefined;
+  const sAuto = task?.type === 'voice' && (task.screen === 'S1.cavab' || task.screen === 'S1.ozun' || task.screen === 'S1.sekil') && !task.repeat ? task.audio : undefined;
   useEffect(() => {
     if (!sAuto || audit) return;
     const id = setTimeout(() => speak(sAuto, 0.85), 450);
@@ -1546,7 +1548,11 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     // S1: Kömək sits on the mic's right (v3/S1_plan “Yaz · Mikrofon · Kömək”); the row's right side shows the partner's
     // words on request instead (“Mətni göstər”, free: a speaking card is no listening evidence, the answer is still graded).
     const textBtn = s1 && !basla && !partnerShown && !result && !held.length ? <Capsule tone="soft" small align="flex-end" icon="doc" label="Mətni göstər" onPress={() => setTextShown(true)} /> : null;
-    const utilRight = s1 ? textBtn : helpButton;
+    // S1.novbe compact (the fitting's “yığcam” step, 360×640): the scene above already shows both speakers, so the voice card
+    // drops its avatar (its name then takes one line), and “Mətni göstər” moves beside the chip — the row under the voice card
+    // (the “Sənin cavabın” placeholder + the button) goes, so the two people's scene keeps a readable size (audit-fit).
+    const novbeDense = Boolean(overheard) && dense;
+    const utilRight = s1 ? (novbeDense ? null : textBtn) : helpButton;
     const helpUnderAudio = Boolean(audio && !dlg && !voiceBubble && !repeat && !w1); // W1: Kömək is in the chat header
     // Speaking screens (25 Nov 2026): a utility row under the audio card — sample pill (Dərs 1–2) left, Kömək right.
     const voiceRow = task.type === 'voice' && !repeat;
@@ -1581,6 +1587,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
               // After the question Kömək is gone, its room stays (the row's height, so the screen below does not move up).
               : !lesson.exam && !lesson.skillCheck && task.hint ? <View style={{ opacity: 0 }} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
                 <Capsule tone="soft" small align="center" icon="bulb" label="Kömək" onPress={() => {}} /></View> : null}</View>
+          : novbeDense && textBtn ? <View style={s.chipRow}><KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} inRow /><View style={{ flexShrink: 0 }}>{textBtn}</View></View>
           : helpButton && (helpUnderAudio || helpBelow) ? <View style={s.chipRow} onLayout={e => setChipFit(f => ({ ...f, row: e.nativeEvent.layout.width }))}>
             <View pointerEvents="none" aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={s.chipMeasure}
               onLayout={e => { const width = e.nativeEvent.layout.width, of = task.id; setChipFit(f => ({ ...f, chip: width, chipOf: of })); }}><KindChip kind={kindOf(task, listeningTask).kind} icon={kindOf(task, listeningTask).icon} short /></View>
@@ -1634,10 +1641,14 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {/* S1.novbe: the talk at the table as one voice card (▶ plays both lines again); its words only after the check or
           “Mətni göstər”, each line under the speaker's name. */}
       {overheard ? <AudioPanel playing={playing} onPlay={playTalk} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; playTalk(); }}
-        avatar={<Avatar who={bubbleWho} size={48} />} name={partnerShown ? undefined : talkNames} sub={partnerShown ? talkNames : CHANNEL_LABEL.face}
+        avatar={novbeDense ? undefined : <Avatar who={bubbleWho} size={48} />} name={partnerShown ? undefined : talkNames} sub={partnerShown ? talkNames : CHANNEL_LABEL.face}
         title={partnerShown ? <View style={{ gap: 2 }}>{overheard.people.map(p => <Text key={p.label} style={s.talkLine}><Text style={s.talkWho}>{resolveNames(p.label)}: </Text>
           <TapText text={p.line} style={s.talkLine} onWord={lookUp} /></Text>)}</View> : undefined}
         seconds={Math.round(overheard.people.map(p => p.line).join(' ').split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 1.2)} /> : null}
+      {/* S1.sekil (Faza 2 C): the picture only the learner has, above the call — the marks they read out. Under a wrong
+          answer's panel it goes (the panel shows the right marks; at 360×640 the card no longer fit without scrolling);
+          it comes back when the panel is pulled down or on the next try. */}
+      {s1 && task.type === 'voice' && task.shown && !(single && single.status !== 'correct' && !collapsed) ? <S1Shown shown={task.shown} label={`Şəkil: ${task.shown.marks.join(' ')}`} /> : null}
       {/* S1 phone call (owner's S1 task, 17 Dec 2026): no face — the shared call card; its words only after the check. */}
       {voiceBubble && s1Channel === 'phone' ? <CallPanel playing={playing} heard onPlay={() => speak(audio!, 0.85)} rate={rate}
         onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio!, 0.85); }}
@@ -1662,7 +1673,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {audio && !dlg && !voiceBubble && !repeat && !callTask && !w1 ? <AudioPanel playing={playing} onPlay={() => speak(audio, 0.85, listeningTask)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, listeningTask); }}
         avatar={<Avatar who={task.heard?.who ?? quoteWho} size={48} />} sub={task.heard?.sub ?? listenChannel(task.prompt)}
         name={task.heard ? task.heard.name ?? (task.heard.who === 'other' ? 'Dostun' : `{${task.heard.who}}`) : quoteWho === 'other' ? 'Dostun' : `{${quoteWho}}`}
-        seconds={Math.round(audio.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.8)} /> : null}
+        seconds={Math.round((audio ?? '').split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.8)} /> : null}
       {callTask && task.type === 'choice' && task.callReact && single?.status === 'correct' ? (
         <View style={[s.callReact, shadow]}>
           <Avatar who={task.callReact.who} size={dense ? 30 : 34} />
@@ -1682,7 +1693,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {voiceRow && !dlg && !s2 && (sampleVisible || utilRight) ? <View style={s.utilRow}>
         {sampleVisible && sampleText ? <Pressable accessibilityRole="button" accessibilityLabel={`Nümunə: ${nameSlot(sampleText)}. Dinlə`} onPress={() => sayN(sampleText)} style={({ pressed }) => [s.samplePill, pressed && { opacity: .8 }]}>
           <Text style={s.sampleLabel}>Nümunə:</Text><Text style={s.sampleText}>{nameSlot(sampleText)}</Text><SoundIcon size={16} color={d.purple} />
-        </Pressable> : task.type === 'voice' && task.situation && !result && !held.length ? <WaitBubble /> : <View />}
+        </Pressable> : task.type === 'voice' && task.situation && !result && !held.length && !novbeDense ? <WaitBubble /> : <View />}
         {utilRight}
       </View> : null}
       {repeat && audio ? <><AudioPanel playing={playing} onPlay={() => speak(audio, 0.85)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85); }} /><PhraseCard text={audio} stress={repeat.stress} note={repeat.note} reading={repeat.reading} /></> : null}
@@ -2243,7 +2254,7 @@ function kindOf(task: { type: string; chat?: unknown; scene?: unknown; mode?: st
   // V2 screens (Codex, CODEX_MUZAKIRE_6_EKRAN.md “Ortaq çip”): the chip names the skill; R1 = Oxu.
   if (task.screen?.startsWith('R1.')) return { kind: 'Oxu', icon: 'doc' };
   // S1 and S3 are speaking (Danışıq), S2 acts on what it hears (Situasiya) — owner's S1→S3→S2 task, 17 Dec 2026.
-  if (isS1(task.screen as never) || task.screen === 'S3.budaq') return { kind: 'Danışıq', icon: 'mic' };
+  if (isS1(task.screen as never) || S3_SCREENS.includes(task.screen ?? '')) return { kind: 'Danışıq', icon: 'mic' };
   if (task.screen === 'S2.hazirla') return { kind: 'Situasiya', icon: 'mic' };
   if (task.screen === 'S2.sec' || task.screen === 'S2.qeyd') return { kind: 'Situasiya', icon: 'mic' }; // Faza 2: S2 as S2.hazirla
   if (listening && task.callKind) return { kind: 'Zəng', icon: 'phone' };

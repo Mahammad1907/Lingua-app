@@ -514,6 +514,10 @@ const NEW_CONTENT = {
   d8_c08: 'R1.cavabsiz (owner, 19 Dec 2026, Faza 3): the order card becomes the unanswered question in a chat.',
   d8_p1: 'W1.cavab pool (owner, 19 Dec 2026, Faza 3): the choice “Sən də soruş” becomes a written reply that asks back.',
   u6d2_c07: 'S2.hazirla (owner, 17 Dec 2026, v3/S2_plan.md): the choice card becomes a spoken question and an act (voice + act).',
+  // Faza 2 paket C (owner approved Faza 2, 19 Dec 2026; CSV BUTUN_640_TAPSIRIQ_XERITESI) — wait in SCREENS_WAITING.
+  d7_c13: 'S3.temir (Faza 2 C, 19 Dec 2026): “İndi başa düşdün” becomes a fast line, a repair (or a direct answer) and the old card as turn 2.',
+  d1_c11b: 'S3.baslat (Faza 2 C, 19 Dec 2026): “Sağollaşmanı sən başlat” becomes a talk the learner opens and closes; the old card is turn 2.',
+  u2d3a_c04: 'S1.sekil (Faza 2 C, 19 Dec 2026): matching letters to their readings becomes reading a code card out on a phone call (match → voice).',
   // Faza 2 W1 (owner approved coding 19 Dec 2026, FAZA2_ISBOLGUSU; CSV plan; waiting — SCREENS_WAITING):
   d1_c04: 'W1.ilk (Faza 2): the reply to a 👋 becomes the first message in an empty chat; review in the course group chat.',
   d1_c10: 'W1.iki (Faza 2): the two-message thread on the W1 screen; new task text and time pills, review with Lamir, order kind.',
@@ -532,6 +536,131 @@ const NEW_CONTENT = {
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
 const SAME_CONTENT = { 'W1.sesli': [[], []], 'W1.cavab': [[], []], 'W1.qaralama': [[], []], 'S1.cavab': [S1_NEW_TEXT, S1_NEW_KEYS], 'S1.basla': [S1_NEW_TEXT, S1_NEW_KEYS], 'S3.budaq': [S3_NEW_TEXT, S3_NEW_KEYS] };
+// ── Faza 2 paket C (S1 / S3 modes, docs/ekran-v2/FAZA2_ISBOLGUSU.md §2) ──
+/** A learner's own fact in a model answer: the rule's free slot ([ad], [yaş] …) — any real value is right. */
+const OWN_SLOT = /\[[^\]]+\]/;
+Object.assign(SCREEN_RULES, {
+  // S1.ozun “Özün haqqında”: the partner speaks first, the learner tells a true fact about themself (any name, age …).
+  // Every model answer and Kömək example carries the free slot, and two different real values fill it right.
+  'S1.ozun'(t0) {
+    if (t0.type !== 'voice') return ['S1.ozun = voice'];
+    const t = resolveNames(t0);
+    const out = [];
+    if (!t.audio) out.push('S1.ozun-da tərəf əvvəl danışır (audio yoxdur)');
+    if (t.overheard || t.dialogue || t.act) out.push('S1.ozun: overheard / dialogue / act olmaz');
+    if (!['G', 'B'].includes(t.speaker)) out.push('S1.ozun: tərəf personajdır (speaker), adı datada yazılır');
+    for (const a of [...t.rule.answers, ...(t.situation?.samples ?? [])]) {
+      if (!OWN_SLOT.test(a)) { out.push(`S1.ozun: “${a}” öyrənənin öz faktı deyil (boş yer [..] yoxdur)`); continue; }
+      for (const v of ['Leyla', 'Kamran']) { const x = a.replace(OWN_SLOT, v); if (L.gradeText(t, x, true, {}).status !== 'correct') out.push(`S1.ozun: “${x}” düz sayılmır — hər real dəyər düz olmalıdır`); }
+    }
+    // The task text never hands over the answer's frame (AGENTS 21): “Hello! I'm” in the prompt is the answer without the name.
+    for (const a of [...t.rule.answers, ...(t.situation?.samples ?? [])]) { const frame = a.split(OWN_SLOT)[0].trim().toLowerCase(); if (frame && t.prompt.toLowerCase().includes(frame)) out.push(`tapşırıq mətni cavabı verir: “${a}”`); }
+    // The shared S1 checks grade the examples: with the slot filled (the learner says a real name, never “[ad]”).
+    const fill = x => x.replace(OWN_SLOT, 'Leyla');
+    const tf = { ...t, rule: { ...t.rule, answers: t.rule.answers.map(fill) }, ...(t.situation ? { situation: { ...t.situation, samples: (t.situation.samples ?? []).map(fill) } } : {}) };
+    return [...out, ...s1Common(t0, tf, 'S1.ozun')];
+  },
+  // S1.sekil “Şəkildən de”: a picture only the learner has (shown, a library prop with marks in its boxes) on a phone call
+  // with a named character; the learner reads the marks out. The task text never lists them (the picture does), the
+  // marks fit the picture's boxes, the order matters (a code), and the partner thanks them in their own voice.
+  'S1.sekil'(t0) {
+    if (t0.type !== 'voice') return ['S1.sekil = voice'];
+    const t = resolveNames(t0);
+    const out = [];
+    if (!t.audio) out.push('S1.sekil-də tərəf əvvəl danışır (audio yoxdur)');
+    if (t.overheard || t.dialogue || t.act) out.push('S1.sekil: overheard / dialogue / act olmaz');
+    if (!['G', 'B'].includes(t.speaker)) out.push('S1.sekil: tərəf personajdır (speaker), adı datada yazılır');
+    if (t.channel !== 'phone') out.push('S1.sekil: tərəf şəkli görmür — zəng kanalı (phone)');
+    if (!t.reply) out.push('S1.sekil: tərəf təşəkkür edir (reply)');
+    const sh = t.shown;
+    if (!sh || sh.art !== 'codeCard') return [...out, 'S1.sekil: shown (codeCard) yoxdur'];
+    if (!sh.marks.length || sh.marks.length > 4 || sh.marks.some(m => !/^[A-Z0-9]$/.test(m))) out.push('S1.sekil: kod kartında 1–4 xanaya bir hərf / rəqəm');
+    const marks = sh.marks.join(', ');
+    if (L.gradeText(t, `${marks}.`, true, {}).status !== 'correct') out.push(`S1.sekil: kartdakı “${marks}” düz sayılmır`);
+    if (sh.marks.length > 1 && L.gradeText(t, `${[...sh.marks].reverse().join(', ')}.`, true, {}).status === 'correct') out.push('S1.sekil: başqa sıra düz sayılır (kodun sırası var)');
+    const words = (t.prompt + ' ' + (t.hint ?? '')).split(/[^A-Za-z]+/);
+    if (sh.marks.length > 1 && sh.marks.every(m => words.includes(m))) out.push('tapşırıq mətni / ipucu kodu verir');
+    return [...out, ...s1Common(t0, t, 'S1.sekil')];
+  },
+});
+/** S3 with a character as the partner (S3.temir, S3.baslat): the shared talk rules — İlora or Lamir named in the data, every
+ *  partner line in their voice, the dialogue valid, each turn's examples right and never handed over. */
+function s3CharTalk(mode, t0) {
+  if (t0.type !== 'voice') return [`${mode} = voice`];
+  const t = resolveNames(t0);
+  const out = [];
+  const dl = t.dialogue;
+  if (!dl) return [`${mode}-da dialogue yoxdur`];
+  if (t.repeat || t.situation || t.reply) out.push(`${mode}: repeat / situation / reply olmur (dialoq özü aparır)`);
+  if (!['G', 'B'].includes(t0.speaker)) out.push(`${mode}: tərəf personajdır (speaker G / B), datada yazılır`);
+  const steps = dl.steps;
+  const spec = { turns: steps.map(st => (st.kind === 'partner' ? { kind: 'partner', speaker: 'P', text: st.text, branches: st.branches, onlyBranch: st.onlyBranch } : { kind: 'learner', id: st.id, skipOn: st.skipOn })) };
+  out.push(...D.validateDialogue(spec).map(e => `dialoq: ${e}`));
+  if (!dl.role?.name?.trim() || !dl.role?.mood?.trim() || !dl.role?.reason?.trim()) out.push('rol kartı: ad, əhval və səbəb lazımdır');
+  // Who speaks (AGENTS 22): every partner line in the named character's own voice.
+  const want = roleOfWho(t0.speaker, '');
+  const roles = new Set(voicedLines(t).map(l => l.role));
+  if (roles.size !== 1 || !roles.has(want)) out.push(`${mode}: tərəfin bütün sətirləri ${want} səsi ilə (${[...roles].join(', ')})`);
+  const named = new Set();
+  for (const st of steps) {
+    if (st.kind === 'partner') continue;
+    Object.keys(st.tags ?? {}).forEach(k => named.add(k));
+    const tt = { ...t, rule: st.rule, variants: st.variants, situation: { who: '', samples: st.samples, parts: st.parts ?? [] } };
+    if (!st.samples?.length) out.push(`${st.id}: Kömək nümunəsi yoxdur`);
+    for (const x of [...(st.samples ?? []), ...st.rule.answers]) { const g = L.gradeText(tt, x, true, {}); if (g.status !== 'correct') out.push(`${st.id}: nümunə “${x}” düz sayılmır (${g.status})`); }
+    for (const p of st.parts ?? []) { try { new RegExp(p.pattern, 'iu'); } catch { out.push(`${st.id}: parts “${p.pattern}” regex deyil`); } }
+    if (st.parts) for (const x of st.samples) if (L.situationParts(tt, x).some(q => !q.done)) out.push(`${st.id}: nümunə “${x}” bütün hissələri ödəmir`);
+    for (const [k, re] of Object.entries(st.tags ?? {})) { try { new RegExp(re, 'iu'); } catch { out.push(`${st.id}: teq ${k} regex deyil`); } }
+    for (const a of [...st.samples, ...st.rule.answers]) {
+      if ((st.hint ?? '').toLowerCase().includes(a.toLowerCase().replace(/[.!?]+$/, ''))) out.push(`${st.id}: ipucu cavabı verir: “${a}”`);
+      if (t.prompt.toLowerCase().includes(a.toLowerCase().replace(/[.!?]+$/, ''))) out.push(`tapşırıq mətni cavabı verir: “${a}”`);
+    }
+    if (!st.hint?.trim()) out.push(`${st.id}: ipucu yoxdur`);
+  }
+  for (const st of steps) for (const k of [...Object.keys(st.branches ?? {}), ...(st.skipOn ? [st.skipOn] : [])]) if (!named.has(k)) out.push(`budaq / skipOn “${k}” heç bir növbədə teq deyil`);
+  return out;
+}
+const turnTask = (t, st) => ({ ...resolveNames(t), rule: st.rule, variants: st.variants, situation: { who: '', samples: st.samples, parts: st.parts ?? [] } });
+Object.assign(SCREEN_RULES, {
+  // S3.temir “Başa düşmədim”: the partner's first line is fast; turn 1 asks for it again (or answers at once — both right,
+  // and the tags tell which); asked → the slow repeat, then the answer turn; answered → that turn is left out.
+  'S3.temir'(t0) {
+    const out = s3CharTalk('S3.temir', t0);
+    const steps = t0.dialogue?.steps ?? [];
+    if (steps[0]?.kind !== 'partner' || steps[0].text !== t0.audio) out.push('S3.temir: ilk sətir audio-dur (tərəf əvvəl danışır)');
+    if (!(steps[0]?.rate > 0.85)) out.push('S3.temir: ilk sətir sürətlidir (rate > 0.85)');
+    const repair = steps.find(st => st.kind === 'learner' && st.tags?.asked && st.tags?.answered);
+    if (!repair) return [...out, 'S3.temir: təmir növbəsində asked / answered teqləri yoxdur'];
+    const tt = turnTask(t0, repair);
+    for (const x of ['Sorry? More slowly, please.', "I'm fine, thanks!"]) if (L.gradeText(tt, x, true, {}).status !== 'correct') out.push(`S3.temir: təmir növbəsində “${x}” düz sayılmır — xahiş də, birbaşa cavab da düzdür`);
+    const slow = steps.find(st => st.kind === 'partner' && st.onlyBranch && st.branches?.asked);
+    if (!slow || !(slow.rate < 0.8)) out.push('S3.temir: xahişdən sonra tərəf yavaş təkrarlayır (onlyBranch asked, rate < 0.8)');
+    if (!steps.some(st => st.kind === 'learner' && st.skipOn === 'answered')) out.push('S3.temir: birbaşa cavabdan sonra cavab növbəsi buraxılır (skipOn answered)');
+    return out;
+  },
+  // S3.baslat “Sən başlat”: nothing is heard before the learner's first turn (they open the talk); the last turn closes
+  // it, with the role card's reason lit (time to go).
+  'S3.baslat'(t0) {
+    const out = s3CharTalk('S3.baslat', t0);
+    const steps = t0.dialogue?.steps ?? [];
+    if (t0.audio) out.push('S3.baslat: öyrənən başlayır — audio olmaz');
+    if (steps[0]?.kind !== 'learner') out.push('S3.baslat: ilk addım öyrənənin növbəsidir');
+    const turns = steps.filter(st => st.kind === 'learner');
+    if (!turns[turns.length - 1]?.reasonLit) out.push('S3.baslat: son növbədə rol kartının səbəbi işıqlanır (vaxt bitdi)');
+    return out;
+  },
+});
+// S1.ozun keeps the old card's content; the named speaker (AGENTS 22) is the one new content key besides S1's.
+SAME_CONTENT['S1.ozun'] = [[...S1_NEW_TEXT, 'speaker'], [...S1_NEW_KEYS, 'speaker']];
+/** Canon (owner, 19 Dec 2026): Tessa appears only from Bölmə 4 — no 'F' and no 'friend' voice in Bölmə 1–3 overrides. */
+function tessaCanonProblems(overrides) {
+  const out = [];
+  for (const [unit, list] of Object.entries(overrides)) if (Number(unit) <= 3) for (const [id, o] of Object.entries(list)) {
+    const s = JSON.stringify(o);
+    if (/"(?:speaker|replyBy|from|who)":"F"/.test(s) || /"voice":"friend"/.test(s) || /\{F[:}]/.test(s)) out.push(`${id}: Bölmə ${unit}-də Tessa (F / friend) — o yalnız Bölmə 4-dən görünür`);
+  }
+  return out;
+}
 /** The allow-list itself: every entry names a real override and says why (a stale entry would let a later override in). */
 function newContentListProblems(allow, overrides) {
   const out = [];
@@ -615,6 +744,7 @@ function overrideProblems(overrides, raw, allow = NEW_CONTENT) {
   return out;
 }
 const errors = [...overrideProblems(SCREEN_OVERRIDES, rawDesignLessons), ...newContentListProblems(NEW_CONTENT, SCREEN_OVERRIDES)];
+errors.push(...tessaCanonProblems(SCREEN_OVERRIDES));
 
 // ── 3. The switch ──
 const json = x => JSON.stringify(x);
@@ -1089,7 +1219,7 @@ function sceneProblems(places, strangers, lessons) {
   for (const key of new Set([...Object.keys(places), ...Object.keys(strangers)])) {
     const t = card(key);
     if (!t) { out.push(`səhnə ${key}: belə kart tətbiqdə yoxdur`); continue; }
-    if (!(t.screen === 'S1.cavab' && (t.channel ?? 'face') === 'face') && t.screen !== 'S3.budaq') out.push(`səhnə ${key}: S1 üz-üzə və ya S3 kartı deyil`);
+    if (!(['S1.cavab', 'S1.ozun'].includes(t.screen) && (t.channel ?? 'face') === 'face') && !['S3.budaq', 'S3.temir', 'S3.baslat'].includes(t.screen)) out.push(`səhnə ${key}: S1 üz-üzə və ya S3 kartı deyil`);
     if (!places[key]) out.push(`səhnə ${key}: yer (SPEAK_PLACE) yoxdur`);
     const art = strangers[key];
     if (!art) { if (t.speaker !== 'G' && t.speaker !== 'B') out.push(`səhnə ${key}: masada oturan yoxdur (İlora / Lamir və ya SPEAK_STRANGER)`); continue; }
@@ -1269,6 +1399,70 @@ errors.push(...facePeople(onLessons, SPEAK_STRANGER));
   assert.ok(/const sceneKey = isSecondVersion\(/.test(dl), 'S1 səhnəsinin açarı isSecondVersion ilə seçilməlidir');
 }
 
+// Faza 2 paket C: S1.ozun d2_c08 (waits in SCREENS_WAITING) — its rule passes, broken copies fail.
+{
+  const o = SCREEN_OVERRIDES[1].d2_c08;
+  assert.equal(o?.screen, 'S1.ozun', 'd2_c08 S1.ozun override-dur');
+  const ozun = { ...o, id: 'd2_c08', number: 8 };
+  assert.deepEqual(screenProblems('d2_c08', ozun), [], 'd2_c08 S1.ozun qaydalarını ödəməlidir');
+  assert.deepEqual(screenProblems('d2_c08 (təkrar)', { ...ozun, ...o.review }), [], 'd2_c08 təkrarı S1.ozun qaydalarını ödəməlidir');
+  fails('səssiz S1.ozun tutulmalıdır', { ...ozun, audio: undefined }, 'audio yoxdur');
+  fails('danışanı yazılmayan S1.ozun tutulmalıdır', { ...ozun, speaker: undefined }, 'tərəf personajdır');
+  fails('öz faktı olmayan nümunə tutulmalıdır', { ...ozun, situation: { ...ozun.situation, samples: ["Hello! I'm Lamir"] } }, 'öyrənənin öz faktı deyil');
+  fails('tək hissəli S1.ozun tutulmalıdır', { ...ozun, situation: { ...ozun.situation, parts: ozun.situation.parts.slice(0, 1) } }, 'ən azı 2 hissə');
+  fails('cavabı verən mətn tutulmalıdır', { ...ozun, prompt: "De: Hello! I'm [ad]" }, 'cavabı verir');
+  assert.ok(SCREENS_WAITING.has('d2_c08'), 'd2_c08 sahib təsdiqləyənə qədər SCREENS_WAITING-dədir');
+  assert.equal(tessaCanonProblems({ 1: { x: { ...o, speaker: 'F' } } }).length, 1, 'Bölmə 1-də Tessa tutulmalıdır');
+  assert.equal(tessaCanonProblems({ 4: { x: { ...o, speaker: 'F' } } }).length, 0, 'Bölmə 4-də Tessa ola bilər');
+
+  // S3.temir d7_c13 / S3.baslat d1_c11b: their rules pass (main and review), broken copies fail.
+  const temir = { ...SCREEN_OVERRIDES[1].d7_c13, id: 'd7_c13', number: 13 }, baslat = { ...SCREEN_OVERRIDES[1].d1_c11b, id: 'd1_c11b', number: 13 };
+  for (const [k, x] of [['d7_c13', temir], ['d1_c11b', baslat]]) {
+    assert.deepEqual(screenProblems(k, x), [], `${k} ${x.screen} qaydalarını ödəməlidir`);
+    assert.deepEqual(screenProblems(`${k} (təkrar)`, { ...x, ...x.review }), [], `${k} təkrarı qaydaları ödəməlidir`);
+    assert.ok(SCREENS_WAITING.has(k), `${k} SCREENS_WAITING-dədir`);
+  }
+  const steps = temir.dialogue.steps;
+  const swap = (i, st) => ({ ...temir, dialogue: { ...temir.dialogue, steps: steps.map((x, j) => (j === i ? st : x)) } });
+  fails('sürətsiz ilk sətir tutulmalıdır', swap(0, { ...steps[0], rate: undefined }), 'sürətlidir');
+  fails('yavaş olmayan təkrar tutulmalıdır', swap(2, { ...steps[2], rate: undefined }), 'yavaş təkrarlayır');
+  fails('buraxılmayan cavab növbəsi tutulmalıdır', swap(3, { ...steps[3], skipOn: undefined }), 'skipOn answered');
+  fails('birbaşa cavabı qəbul etməyən təmir tutulmalıdır', swap(1, { ...steps[1], rule: { goals: ['slow'], answers: steps[1].rule.answers } }), 'birbaşa cavab da düzdür');
+  fails('adı yazılmayan tərəf tutulmalıdır', { ...temir, speaker: undefined }, 'tərəf personajdır');
+  fails('cavabı verən ipucu tutulmalıdır', swap(1, { ...steps[1], hint: 'De: More slowly, please' }), 'ipucu cavabı verir');
+  const bs = baslat.dialogue.steps;
+  fails('əvvəl danışan tərəf tutulmalıdır (S3.baslat)', { ...baslat, audio: 'Hi!', dialogue: { ...baslat.dialogue, steps: [{ kind: 'partner', text: 'Hi!' }, ...bs] } }, 'öyrənən başlayır');
+  fails('səbəbi işıqlanmayan son növbə tutulmalıdır', { ...baslat, dialogue: { ...baslat.dialogue, steps: bs.map(x => (x.id === 'bye' ? { ...x, reasonLit: false } : x)) } }, 'səbəbi işıqlanır');
+  // skipOn in the reducer: a direct answer on turn 1 leaves turn 2 out (not graded, the talk is right); a repair plays the slow line.
+  const spec = { turns: steps.map(st => (st.kind === 'partner' ? { kind: 'partner', speaker: 'P', text: st.text, branches: st.branches, onlyBranch: st.onlyBranch, rate: st.rate } : { kind: 'learner', id: st.id, skipOn: st.skipOn })) };
+  let ds = D.dialogueReducer(D.initDialogue(spec), { type: 'partnerEnd', seq: 1 });
+  const direct = D.dialogueReducer(ds, { type: 'answer', seq: ds.seq, status: 'correct', written: false, tag: 'answered' });
+  assert.equal(direct.line?.text, steps[4].text, 'birbaşa cavabdan sonra yavaş təkrar və 2-ci növbə buraxılır');
+  assert.equal(direct.turns.answer.graded, false, 'buraxılan növbə qiymətləndirilmir');
+  assert.equal(D.dialogueReducer(direct, { type: 'partnerEnd', seq: direct.seq }).outcome, 'correct', 'birbaşa düz cavab: söhbət düzdür');
+  const asked = D.dialogueReducer(ds, { type: 'answer', seq: ds.seq, status: 'correct', written: false, tag: 'asked' });
+  assert.equal(asked.line?.text, 'How are you?', 'xahişdən sonra yavaş təkrar');
+  assert.ok(asked.line?.rate < 0.8, 'yavaş təkrar öz sürəti ilə');
+  assert.ok(D.validateDialogue({ turns: [{ kind: 'learner', id: 'a', skipOn: 'x' }, { kind: 'partner', speaker: 'P', text: 'Bye!' }] }).length > 0, 'ilk növbə buraxıla bilməz');
+}
+// Faza 2 paket C: S1.sekil u2d3a_c04 (unit 2, switched off; waits) — its rule passes, broken copies fail.
+{
+  const o = SCREEN_OVERRIDES[2]?.u2d3a_c04;
+  assert.equal(o?.screen, 'S1.sekil', 'u2d3a_c04 S1.sekil override-dur');
+  const sk = { ...o, id: 'u2d3a_c04', number: 4 };
+  assert.deepEqual(screenProblems('u2d3a_c04', sk), [], 'u2d3a_c04 S1.sekil qaydalarını ödəməlidir');
+  assert.deepEqual(screenProblems('u2d3a_c04 (təkrar)', { ...sk, ...o.review }), [], 'u2d3a_c04 təkrarı S1.sekil qaydalarını ödəməlidir');
+  assert.ok(SCREENS_WAITING.has('u2d3a_c04'), 'u2d3a_c04 SCREENS_WAITING-dədir');
+  fails('şəkilsiz S1.sekil tutulmalıdır', { ...sk, shown: undefined }, 'shown (codeCard) yoxdur');
+  fails('üz-üzə S1.sekil tutulmalıdır', { ...sk, channel: 'face' }, 'zəng kanalı');
+  fails('kodu yazan mətn tutulmalıdır', { ...sk, prompt: sk.prompt + ' (F L X N)' }, 'kodu verir');
+  fails('sırasız kod tutulmalıdır', { ...sk, rule: { ...sk.rule, pattern: '^[flxn,\\s.]+$' } }, 'başqa sıra');
+  fails('kartla uyğun olmayan cavab tutulmalıdır', { ...sk, shown: { art: 'codeCard', marks: ['M', 'L', 'X', 'N'] } }, 'düz sayılmır');
+  fails('beş xanalı kod tutulmalıdır', { ...sk, shown: { art: 'codeCard', marks: ['F', 'L', 'X', 'N', 'S'] } }, '1–4 xanaya');
+  fails('təşəkkürsüz S1.sekil tutulmalıdır', { ...sk, reply: undefined }, 'reply');
+  assert.ok(L.gradeText(sk, 'F L X N', true, {}).status === 'correct' && L.gradeText(sk, "It's FLXN", true, {}).status === 'correct', 'boşluqsuz və It\'s ilə də düzdür');
+  assert.notEqual(L.gradeText(sk, 'F, L, xe, N.', false, {}).status, 'correct', 'xe düz deyil');
+}
 W1F2.tests({ screenProblems, overrides: SCREEN_OVERRIDES, withScreens, rawDesignLessons, allOn });
 
 if (errors.length) { console.error(`check-screens: ${errors.length} FAIL\n  ${errors.join('\n  ')}`); process.exit(1); }

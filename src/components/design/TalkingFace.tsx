@@ -249,7 +249,7 @@ export function TableTwo({ arts, lines, voices, playing, smile, place, keyboard 
 const TWO_GAP = 0.04;
 /** The second person starts breathing this much later (ms), so the two never rise and fall as one (as L1). */
 const TWO_BREATH = 1100;
-function Seat({ art, line, voice, playing, smile, left, top, w, h, breathDelay }: { art: keyof typeof TABLE_ART; line: string; voice: LipRole; playing: boolean; smile?: boolean; left: number; top: number; w: number; h: number; breathDelay: number }) {
+export function Seat({ art, line, voice, playing, smile, left, top, w, h, breathDelay }: { art: keyof typeof TABLE_ART; line: string; voice: LipRole; playing: boolean; smile?: boolean; left: number; top: number; w: number; h: number; breathDelay: number }) {
   const pose = TABLE_ART[art];
   const who = art === 'ilora' ? 'G' : art === 'lamir' ? 'B' : undefined;
   const { mouth, closed, breathe } = useFace(voice, line, playing, who ? smile : false, h, breathDelay);
