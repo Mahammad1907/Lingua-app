@@ -193,7 +193,7 @@ Background scene: <MƏZMUN>, no people, soft depth, warm light, lower-middle cal
 
 **Əhatə (CSV-dən skriptlə):** Bölmə=1, imtahan deyil, “Yeni rejim” ∈ {S1.cavab, R1.kime, W1.cavab, L1.kime, W1.sesli, S1.novbe, S1.basla, R1.cavabsiz, S3.budaq, L1.hazirla}, hazır olan `d4_c02, d4_c05–c12` çıxarılıb: **45 dərs tapşırığı**. Pool (`POOL_VE_REVIEW_XERITESI.csv`, Növ=pool, Bölmə 1, eyni rejimlər, `d4_*` yox): **11 pool tapşırığı**. Cəmi 56 (sahibin “62” sayı bu skriptlə 56 çıxır; fərq `d4_*`/imtahan/`yazılı əkiz` sətirlərindən ola bilər, ayrıca yoxlanmalıdır).
 
-**Nəticə:** 45 tapşırığın **28-i** yalnız UI/çatdır (`yoxdur`, “Özünü dinlə”, give lövhəsi, çat, səsli mesaj). Qalan 17-nin 10-u mövcud kitabxana ilə örtülür. **7 yeni fayl** (6 prompt) lazımdır. Pool tapşırıqlarının hamısı eyni tapşırıqların vizuallarını işlədir: **yeni fayl yoxdur**.
+**Nəticə:** 45 tapşırıqdan **22-si** yalnız UI/çatdır, **16-sı** mövcud fon və pozalarla örtülür, **7-si** (`d8_c06, d5_c06, d6_c06, d5_c08, d7_c07, d7_c09, d2_c05`) yeni fayl istəyir: **7 fayl** (G2–G7, G3 iki fayl). Pool tapşırıqlarının hamısı eyni tapşırıqların vizuallarını işlədir: **yeni fayl yoxdur**.
 
 **Vacib:** CSV-nin “mövcud” göstərdiyi `d1/cafe-door-scene`, `d8/party-door`, `d6/cafe-spill`, `d5/word-*` kimi səhnələr şəkil kimi **yoxdur** (`SCENE_IMAGES` boşdur). Aşağıdakı xəritə onları mövcud HD fonlarla/pozalarla əvəzləyir. `bg_party_room` (R1 fonu), `bg_course_lounge`, `bg_cafe_counter`, `doorway_night`, `cut/*_{bye,thanks,puzzled,think,smile,talk}` mövcuddur.
 
