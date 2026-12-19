@@ -32,9 +32,11 @@ P1 = ['cafeman', 'bun', 'glasses', 'curly']  # talk mouth from Paket 1
 # (the body), the head above it is the same pixel for pixel (measured) and his talk mouth lies at rows 507–556 — so the
 # head check for him covers rows 0–663, everyone else's 0–700.
 HEAD_ROWS = {'curly': 663}
-# No closed-eyes picture yet (p2_curly_table_blink.png asked for: SEKIL_SORGUSU_ALI.md): until it comes his face does not
-# blink — never a code-drawn eye (AGENTS 24). Everyone else's blink picture must be there.
-BLINK_WAITING = {'curly'}
+# Ali's listening picture (p2_curly_table_listen.png, owner 19 Dec 2026) is not used yet: measured against his table pose
+# it changes only the brows (rows 282–336) and the mouth (rows 507–529) — the eyes (rows 360–430, where his blink differs)
+# are untouched, so listen_layers finds no eye band and stops. Not forced into the brow / eye / mouth split; until the
+# owner decides (a picture with listening eyes, or a listening face without its own eyes) he keeps his still face.
+LISTEN_HELD = {'curly'}
 FACE = ['ilora', 'lamir']        # talk mouth from the talking face
 PLACES = {'course': 'course_lounge', 'cafe': 'cafe_counter', 'office': 'office'}
 H = 700                          # people: picture height in pixels (the smallest: TABLE_PX)
@@ -308,16 +310,14 @@ def build():
             files[f'{OUT}/table_{who}_talk.webp'] = webp(small.crop((sx0, sy0, sx1, sy1)), 90)
             art[who] = (f'{OUT}/table_{who}_talk.webp', sx0 / W, sy0 / h_, (sx1 - sx0) / W, (sy1 - sy0) / h_)
             # The blink (owner, 18 Dec 2026): only the eye layer is kept (AGENTS 16), at the picture's own scale.
-            bp = os.path.join(NEW, f'p2_{who}_table_blink.png')
-            if who not in BLINK_WAITING or os.path.exists(bp):
-                bl = Image.open(bp).convert('RGBA')
-                if bl.size != CANVAS: sys.exit(f'build-table-art: p2_{who}_table_blink is {bl.size}')
-                eyes = eye_layer(table, bl).resize((W, h_), Image.LANCZOS)
-                ex0, ey0, ex1, ey1 = eyes.getchannel('A').getbbox()
-                files[f'{OUT}/table_{who}_blink.webp'] = webp(eyes.crop((ex0, ey0, ex1, ey1)), 90)
-                blink[who] = (f'{OUT}/table_{who}_blink.webp', ex0 / W, ey0 / h_, (ex1 - ex0) / W, (ey1 - ey0) / h_)
+            bl = Image.open(os.path.join(NEW, f'p2_{who}_table_blink.png')).convert('RGBA')
+            if bl.size != CANVAS: sys.exit(f'build-table-art: p2_{who}_table_blink is {bl.size}')
+            eyes = eye_layer(table, bl).resize((W, h_), Image.LANCZOS)
+            ex0, ey0, ex1, ey1 = eyes.getchannel('A').getbbox()
+            files[f'{OUT}/table_{who}_blink.webp'] = webp(eyes.crop((ex0, ey0, ex1, ey1)), 90)
+            blink[who] = (f'{OUT}/table_{who}_blink.webp', ex0 / W, ey0 / h_, (ex1 - ex0) / W, (ey1 - ey0) / h_)
         lp = os.path.join(NEW, f'p2_{who}_table_listen.png')
-        if os.path.exists(lp):
+        if os.path.exists(lp) and who not in LISTEN_HELD:
             li = Image.open(lp).convert('RGBA')
             if li.size != CANVAS: sys.exit(f'build-table-art: p2_{who}_table_listen is {li.size}')
             listen[who] = []
@@ -371,8 +371,7 @@ def build():
         '  *  height in pixels (for the sharpness rule, fit.ts PX_TARGET). */',
         f'export const TABLE_RATIO = {r(W0 / H)};',
         f'export const TABLE_PX = {H};',
-        '/** `blink`: the closed eyes (cafeman, bun, glasses — İlora and Lamir blink with their talking face’s layers; Ali (curly)',
-        ' *  has none until his blink picture comes, nor a listening face);',
+        '/** `blink`: the closed eyes (cafeman, bun, glasses, curly — İlora and Lamir blink with their talking face’s layers);',
         ' *  `listen` (brows, mouth) + `listenEyes`: the listening face, shown while someone else speaks; while it blinks the',
         ' *  closed eyes replace `listenEyes` (TalkingFace ListenLayers). */',
     'export const TABLE_ART: Record<GiveArt, { src: number; talk: ArtLayer; blink?: ArtLayer; listen?: ArtLayer; listenEyes?: ArtLayer }> = {',
