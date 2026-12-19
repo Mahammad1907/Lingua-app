@@ -12,4 +12,9 @@ export const SCREENS_ON: Record<number, boolean> = { 1: true, 6: true };
  *  images came on 18 Dec 2026; it is out now.) Taking an id out of this set is the same as turning a unit on: rebuild
  *  and run check-all (above). check-screens checks the waiting overrides with every other one. */
 /** Faza 1 (18 Dec 2026): every new override waits here until the owner accepts the phase (FAZA1_PILOT_PLANI §6). */
-export const SCREENS_WAITING: ReadonlySet<string> = new Set<string>([]);
+/** Faza 3 (19 Dec 2026): Bölmə 1 lesson groups being moved onto V2 wait here until their group is checked. One line
+ *  per group agent (parallel work, no shared line). */
+const F3_D13: string[] = [];
+const F3_D56: string[] = [];
+const F3_D78: string[] = [];
+export const SCREENS_WAITING: ReadonlySet<string> = new Set<string>([...F3_D13, ...F3_D56, ...F3_D78]);

@@ -10,7 +10,7 @@ import { strangerVoice } from './speakScene';
 /** A V2 screen over an old card whose content stays word for word the same (only how it is drawn changes). `shorts`:
  *  the only text changes, each one approved by the owner (old wrong-answer line → new one); check-screens holds the same
  *  approved list and fails on any other difference. */
-function sameContent(id: string, screen: WriteTask['screen'], extra: Partial<WriteTask>, shorts: Record<string, string> = {}, reasons: Record<string, string> = {}): ScreenOverride {
+export function sameContent(id: string, screen: WriteTask['screen'], extra: Partial<WriteTask>, shorts: Record<string, string> = {}, reasons: Record<string, string> = {}): ScreenOverride {
   const old = lesson4.cards.find(c => c.id === id) as WriteTask & { review: Omit<WriteTask, 'id' | 'number' | 'type'> };
   const { id: _id, number: _n, hintAssists: _h, review, ...rest } = old;
   // Only the owner-approved lines change (check-screens APPROVED_SHORTS / APPROVED_REASONS): a wrong-answer line, an
@@ -23,7 +23,7 @@ function sameContent(id: string, screen: WriteTask['screen'], extra: Partial<Wri
 }
 
 // d4_c09: the goal's two parts (“Bir hissə qaldı!”). A part written wrongly (“I fine”) is not done, so it stays a mistake.
-const feelingBack: WriteTask['parts'] = [
+export const feelingBack: WriteTask['parts'] = [
   { pattern: String.raw`\bI(?:'?m|\s+am)\s+(?:fine|ok(?:ay)?|good|great|not\s+(?:great|bad|ok(?:ay)?))\b`, done: 'Halını dedin.', todo: 'Öz halını de.',
     tried: String.raw`\b(?:fine|ok(?:ay)?|good|great|bad)\b` },
   { pattern: String.raw`\b(?:and\s+you|how\s+are\s+you|what\s+about\s+you)\b`, done: 'Onun halını soruşdun.', todo: 'Onun da halını soruş.',
@@ -32,23 +32,23 @@ const feelingBack: WriteTask['parts'] = [
 
 /** A V2 speaking screen over an old voice card: rule, hint, audio, speaker and the explanations stay the old card's; the
  *  task text and the new fields (situation, reaction, channel) come from the plan. `shorts` as in sameContent. */
-function voiceOver(id: string, screen: VoiceTask['screen'], extra: Partial<VoiceTask>, review: Partial<VoiceTask>, shorts: Record<string, string> = {}): ScreenOverride {
+export function voiceOver(id: string, screen: VoiceTask['screen'], extra: Partial<VoiceTask>, review: Partial<VoiceTask>, shorts: Record<string, string> = {}): ScreenOverride {
   const old = lesson4.cards.find(c => c.id === id) as VoiceTask & { review: Omit<VoiceTask, 'id' | 'number' | 'type'> };
   const { id: _id, number: _n, hintAssists: _h, review: oldReview, ...rest } = old;
   const reword = (vs: VoiceTask['variants']) => vs.map(v => (v.short && shorts[v.short] ? { ...v, short: shorts[v.short] } : v));
   return { ...rest, ...extra, variants: reword(rest.variants), screen, review: { ...oldReview, ...review, variants: reword(oldReview.variants), screen } };
 }
 
-const fieldOf = (field: string, short: string, explain: ReturnType<typeof ex>, kind?: 'reply') => ({ field, ...other(short, explain, kind) });
+export const fieldOf = (field: string, short: string, explain: ReturnType<typeof ex>, kind?: 'reply') => ({ field, ...other(short, explain, kind) });
 
 // S1.novbe d4_c08: the learner's own state, which is 😊 — fine / good / great, or OK (the pattern: “I'm OK, thanks.” and
 // its short forms; the 'fine' goal alone does not take OK). “Not …” is the heard line, against the mood: never right.
-const myTurn: VoiceTask['rule'] = {
+export const myTurn: VoiceTask['rule'] = {
   goals: ['fine'], answers: ["I'm fine, thanks.", "I'm OK, thanks."],
   pattern: String.raw`^(?:(?:hi|hello)[,!.]?\s+)?(?:i'm\s+|i\s+am\s+)?(?:ok|okay)[,.!]?(?:\s+(?:thanks|thank\s+you)[,.!]?)?(?:\s+(?:and\s+you|how\s+(?:are|about)\s+you)\??)?\s*$`,
 };
 /** The wrong answers of S1.novbe; `before` is who answered before the learner (Lamir, or Nora in the review), `otherGen` its genitive. */
-const turnVariants = (before: string, otherGen: string): VoiceTask['variants'] => [
+export const turnVariants = (before: string, otherGen: string): VoiceTask['variants'] => [
   { match: { pattern: String.raw`\bnot\s+(?:great|fine|good|well|ok(?:ay)?)\b` }, kind: 'situation',
     short: `Sənin əhvalın 😊. ${otherGen} cavabını yox, öz halını de.`,
     explain: ex("I'm fine, thanks.", `${before} “I’m not great” dedi: o, çox yaxşı deyil. Sənin əhvalın isə 😊, yəni yaxşısan.`, 'I’m fine — yaxşıyam; I’m not great — çox yaxşı deyiləm.', "I'm OK, thanks.") },
@@ -62,7 +62,7 @@ const turnVariants = (before: string, otherGen: string): VoiceTask['variants'] =
 ];
 
 // S1.basla d4_c11: the goal's two parts — a greeting and the question about how she is.
-const greetAsk: NonNullable<VoiceTask['situation']>['parts'] = [
+export const greetAsk: NonNullable<VoiceTask['situation']>['parts'] = [
   { pattern: String.raw`\b(?:hi|hello|hey|good\s+(?:morning|afternoon|evening))\b`, done: 'Salam verdin.', todo: 'Əvvəl salam ver.' },
   { pattern: String.raw`\bhow\s+are\s+you\b`, done: 'Onun halını soruşdun.', todo: 'Onun da halını soruş.' },
 ];
@@ -73,15 +73,15 @@ const greetAsk: NonNullable<VoiceTask['situation']>['parts'] = [
 // answer “OK, thanks!”. Turn 2: the role card says you are late for class — the talk ends with a goodbye. Every line is
 // already recorded in his voice (Nice to meet you! How are you? / OK, thanks! / Bye!), so no new audio. Before a practice
 // repeat he asks his question again (“Sorry?” is not taught before Dərs 5 — check-taught); turn 2 has no repair line.
-const meetFeeling: NonNullable<VoiceTask['situation']>['parts'] = [
+export const meetFeeling: NonNullable<VoiceTask['situation']>['parts'] = [
   { pattern: String.raw`\b(?:(?:nice|pleased|glad)\s+to\s+meet\s+you(?:\s+too)?|you\s+too|same\s+here)\b`, done: 'Xoş sözə cavab verdin.', todo: 'Xoş sözə də cavab ver.' },
   // The state said with I'm (“I'm fine”) or on its own (“Fine, thanks.”); “I fine” is the state written wrongly — a
   // mistake, never “Bir hissə qaldı” (as d4_c09).
   { pattern: String.raw`(?:\bI(?:'?m|\s+am)\s+(?:(?:very|not|a\s+bit)\s+)?|(?:^|[.!?,]\s*))(?:fine|ok(?:ay)?|good|great|well|all\s+right|tired|happy|sad|busy|hungry|bad|so\s+so)\b`,
     done: 'Halını dedin.', todo: 'Halını da de.', tried: String.raw`\b(?:fine|ok(?:ay)?|good|great|well|tired|happy|sad|busy|hungry|bad)\b` },
 ];
-const ASKED_BACK = String.raw`\b(?:and\s+you|how\s+(?:are|about)\s+you|what\s+about\s+you)\b`;
-function talkOver(id: string, prompt: string, role: { name: string; mood: string; reason: string }, review: boolean): Partial<VoiceTask> {
+export const ASKED_BACK = String.raw`\b(?:and\s+you|how\s+(?:are|about)\s+you|what\s+about\s+you)\b`;
+export function talkOver(id: string, prompt: string, role: { name: string; mood: string; reason: string }, review: boolean): Partial<VoiceTask> {
   const old = lesson4.cards.find(c => c.id === id) as VoiceTask & { review: Omit<VoiceTask, 'id' | 'number' | 'type'> };
   const first = review ? old.review : old;
   const farewell = goal(['farewell'], ['Bye!', 'Goodbye!']);
@@ -112,7 +112,7 @@ function talkOver(id: string, prompt: string, role: { name: string; mood: string
 // opposite and is a situation mistake.
 // Kömək's example and the first word come from rule.answers[0] (“I'm …”). “OK” is taught only after d4_c06 (card order,
 // unit1/index.ts), so the lesson card's models use “fine”; the pool (after the lesson) may use OK.
-const FINE_MISTAKES = (model: string, example: string): Variant[] => [
+export const FINE_MISTAKES = (model: string, example: string): Variant[] => [
   { match: { pattern: String.raw`\bi\s+(?:fine|ok(?:ay)?|good|great|not)\b` }, kind: 'be', short: 'I ilə am gəlir.',
     explain: ex(model, 'Azərbaycancada “yaxşıyam” bir sözdür. İngiliscə “-am” hissəsi ayrıca sözdür: am.', "I am fine → I'm fine. I fine — olmur.", example) },
   { match: { pattern: String.raw`\bi\s+(?:is|are)\b` }, kind: 'be', short: 'I ilə is / are işlənmir.',
@@ -127,8 +127,8 @@ const FINE_MISTAKES = (model: string, example: string): Variant[] => [
     ex(model, '“How are you?” sənin halını soruşur. Cavabda öz halını deyirsən.', "How are you? — I'm fine, thanks.", example), 'reply'),
   other('Öz halını de.', ex(model, '“How are you?” — “Necəsən?” deməkdir. Cavabda öz halını deyirsən.', "How are you? — I'm fine, thanks.", example)),
 ];
-const feelingRule = (...answers: string[]): WriteTask['rule'] => ({ ...myTurn, answers });
-function replyTask(prompt: string, chat: NonNullable<WriteTask['chat']>, answers: string[]): Omit<WriteTask, 'id' | 'number' | 'type' | 'hintAssists'> {
+export const feelingRule = (...answers: string[]): WriteTask['rule'] => ({ ...myTurn, answers });
+export function replyTask(prompt: string, chat: NonNullable<WriteTask['chat']>, answers: string[]): Omit<WriteTask, 'id' | 'number' | 'type' | 'hintAssists'> {
   return {
     screen: 'W1.cavab', title: 'Cavab yaz', why: 'I ilə am gəlir: I am fine → I’m fine.', hint: 'Səndən halını soruşurlar. Öz halını de.',
     prompt, placeholder: 'Cavabını yaz', chat, rule: feelingRule(...answers), variants: FINE_MISTAKES(answers[0], answers[0]),
@@ -138,15 +138,15 @@ function replyTask(prompt: string, chat: NonNullable<WriteTask['chat']>, answers
 // W1 “Qaralamanı düzəlt” (W1.qaralama, Faza 1 — FAZA1_PILOT_PLANI §2, EKRAN_MEXANIKALARI §3.6 W1.draft): your reply is
 // already written in the field, with one mistake; you fix it and send. Sent unchanged it is that mistake (draft.kind).
 // The old pool card asked for “And you?”: here the reply has both parts (the goal of d4_c09, answerBack).
-const ANSWER_BACK = goal(['feeling', 'askFeeling'], ["I'm fine, thanks. And you?", "I'm OK. And you?"]);
-const DRAFT_MISTAKES = (model: string): Variant[] => [
+export const ANSWER_BACK = goal(['feeling', 'askFeeling'], ["I'm fine, thanks. And you?", "I'm OK. And you?"]);
+export const DRAFT_MISTAKES = (model: string): Variant[] => [
   ...FINE_MISTAKES(model, model).slice(0, 2),
   { match: { pattern: String.raw`\band\s+your\b` }, kind: 'possessive', short: 'your “sənin” deməkdir. Burada başqa söz lazımdır.',
     explain: ex(model, '“Bəs sən?” soruşursan. your “sənin” deməkdir, ondan sonra bir şey gəlir: your name.', 'And you? — bəs sən? And your? — olmur.', model) },
   insteadOf('askFeeling', 'Halını da de.', ex(model, 'Sualı qaytarmısan, amma öz halını deməmisən.', 'Halın + And you?', model), 'reply'),
   other('Öz halını de, sonra onun da halını soruş.', ex(model, 'Halını deyirsən və eyni sualı qaytarırsan.', 'Halın + And you?', model)),
 ];
-function draftTask(prompt: string, chat: NonNullable<WriteTask['chat']>, draft: NonNullable<WriteTask['draft']>, model: string): Omit<WriteTask, 'id' | 'number' | 'type' | 'hintAssists'> {
+export function draftTask(prompt: string, chat: NonNullable<WriteTask['chat']>, draft: NonNullable<WriteTask['draft']>, model: string): Omit<WriteTask, 'id' | 'number' | 'type' | 'hintAssists'> {
   return {
     screen: 'W1.qaralama', title: 'Qaralamanı düzəlt', why: 'Halını dedin və sualı qaytardın.', hint: 'Hər sözə bax: biri səhvdir.',
     prompt, placeholder: 'Cavabını yaz', chat, draft, rule: { ...ANSWER_BACK, answers: [model, ...ANSWER_BACK.answers.filter(a => a !== model)] }, variants: DRAFT_MISTAKES(model),
