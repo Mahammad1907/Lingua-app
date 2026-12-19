@@ -25,6 +25,10 @@ const asciiName = plainName;
 const characterNames = () => new Set((['girl', 'boy', 'friend'] as const)
   .flatMap(role => [CHARACTERS[role].az, CHARACTERS[role].en, CHARACTERS[role].temp ?? '', ...(CHARACTERS[role].heard ?? [])])
   .map(asciiName).filter(Boolean));
+/** Other people's names used in the lessons (not recurring characters). */
+export const LESSON_NAMES = ['ali', 'leyla', 'murad', 'aysel', 'nora', 'leo', 'mila', 'tom'];
+/** Every person's name the grader knows (plain form): the recurring characters, Bili and the lessons' other people. */
+export const knownNames = () => new Set([...characterNames(), asciiName(CHARACTERS.mascot.az), ...LESSON_NAMES]);
 const patterns: Partial<Record<PacketGoal, RegExp>> = {
   greet: /\b(hello(?: there)?|hi(?: there)?|hey(?: there)?|hallo|hullo|good morning|good afternoon|good evening)\b/g,
   farewell: /\b(good ?bye|bye(?: bye)?|see you(?: later)?|take care|good night)\b/g,
@@ -88,7 +92,7 @@ function assessNormalizedAnswer(value: string, rule: PacketRule, voice = false):
     'busy working bored married excited single divorced sleepy angry nervous thirsty unemployed retired italian azerbaijani english spanish french tired happy sad hungry ready here there years old living live sick fine good well ok okay').split(' '));
   const plausibleName = introduction && introduction[1].split(' ').every(part => !nonNames.has(part));
   if (plausibleName && (!rule.roleName || nameVariants(rule.roleName).includes(plainName(introduction[1])))) { found.add('introduce'); rest = ''; }
-  if (rule.goals.length === 1 && ['greet','farewell','thanks'].includes(rule.goals[0]) && (/^(ali|leyla|murad|aysel|nora|leo|mila|tom)$/.test(rest) || MASCOT_HEARD.some(m => rest === normalizePacketAnswer(m)) || characterNames().has(asciiName(rest)))) rest = '';
+  if (rule.goals.length === 1 && ['greet','farewell','thanks'].includes(rule.goals[0]) && (LESSON_NAMES.includes(rest) || MASCOT_HEARD.some(m => rest === normalizePacketAnswer(m)) || characterNames().has(asciiName(rest)))) rest = '';
   const criteria = rule.goals.map((goal) => ({ goal: goalLabels[goal], passed: found.has(goal) }));
   const contradiction = found.has('greet') && found.has('farewell') || found.has('fine') && found.has('unwell');
   const all = criteria.every((c) => c.passed);

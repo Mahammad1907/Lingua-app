@@ -2,8 +2,8 @@
 import { isS1 } from '../data/designLessonTypes';
 import type { DesignLesson, DesignTask, DragTask, ExplainCard, Explanation, IntroCard, MatchTask, ProfileTask, ReviewOf, TeachCard, TwoTask, Variant, WordCard } from '../data/designLessonTypes';
 import { isW1Screen } from '../data/designLessonTypes';
-import { CHARACTERS, resolveNames } from '../config/characters';
-import { assessPacketAnswer, normalizePacketAnswer, type PacketVerdict } from './packetAnswer';
+import { CHARACTERS, nameVariants, plainName, resolveNames } from '../config/characters';
+import { assessPacketAnswer, knownNames, normalizePacketAnswer, type PacketVerdict } from './packetAnswer';
 import type { ErrorKind } from './errorKinds';
 
 /** Quick review of OLD words between cards (“Addım daşları” screen, 29 Nov 2026): built at run time, not written in data. */
@@ -249,9 +249,62 @@ function partialOf(task: Extract<DesignTask, { type: 'write' | 'voice' }>, value
   return typos ? { status: 'partial', fix: { mine: m[0], right, rule }, kind: 'be', spellingCorrections: [{ before: m[0], after: right }, ...typos] } : undefined;
 }
 
+// ── Addressing the partner by name (owner, 19 Dec 2026: “Hi, Lamir! I'm fine, thanks.” to Lamir is right) ──────────────
+// A person's name in an address position — right after the greeting (“Hi, Lamir!”, “Hello Nora,”), at the start
+// (“Lamir, I'm fine.”) or after a comma before the end of a sentence (“…, thanks, Lamir.”) — is set aside and the rest is
+// graded as usual. Only the task's own partner (chat.partner, speaker, replyBy) is right; another known name is a
+// mistake of the situation. The name never makes an answer right on its own: the rest must be right.
+const PARTNER_ROLE = { G: 'girl', B: 'boy', F: 'friend' } as const;
+const NAME = String.raw`([\p{L}][\p{L}\p{M}'’-]*)`;
+const ADDRESS_LEAD = new RegExp(String.raw`^(\s*(?:hello|hi|hey|good\s+(?:morning|afternoon|evening)))\s*,?\s*${NAME}\s*([!,.]?)\s*`, 'iu');
+const ADDRESS_START = new RegExp(String.raw`^\s*${NAME}\s*[,!]\s+(?=\S)`, 'u');
+const ADDRESS_COMMA = new RegExp(String.raw`\s*,\s*${NAME}\s*(?=[,.!?]|$)`, 'gu');
+/** Plain forms of the name(s) the learner may call the partner of this task; empty when the task names no one. */
+export function partnerNames(task: Pick<VoiceLike, 'speaker' | 'replyBy'> & { chat?: { partner?: string } }): Set<string> {
+  const out = new Set<string>();
+  if (task.chat?.partner) for (const n of nameVariants(resolveNames(task.chat.partner))) out.add(n);
+  for (const who of [task.speaker, task.replyBy]) if (who && who in PARTNER_ROLE) {
+    const c = CHARACTERS[PARTNER_ROLE[who as keyof typeof PARTNER_ROLE]];
+    for (const n of nameVariants(c.az || c.temp || c.en)) out.add(n);
+  }
+  return out;
+}
+/** The answer with the names in address positions taken out (`names`: their plain forms), or undefined when it has none. */
+export function withoutAddress(value: string): { text: string; names: string[] } | undefined {
+  const known = knownNames();
+  const isName = (w: string) => known.has(plainName(w));
+  const names: string[] = [];
+  let text = value.replace(ADDRESS_LEAD, (all, greet: string, name: string, mark: string) => {
+    if (!isName(name)) return all;
+    names.push(plainName(name));
+    const rest = value.slice(all.length);
+    return rest ? `${greet.trim()}${mark === '.' || mark === '!' ? mark : ','} ` : `${greet.trim()}${mark || '!'}`;
+  });
+  if (!names.length) text = text.replace(ADDRESS_START, (all, name: string) => (isName(name) ? (names.push(plainName(name)), '') : all));
+  text = text.replace(ADDRESS_COMMA, (all, name: string) => (isName(name) ? (names.push(plainName(name)), '') : all));
+  return names.length ? { text: text.trim(), names } : undefined;
+}
+
 /** `partial: true` — this screen can show the 🟠 “Fikrin aydındır!” result (single write/voice tasks of a lesson or
- *  review, never an exam or a two-field form). Without it the grader behaves exactly as before. */
+ *  review, never an exam or a two-field form). Without it the grader behaves exactly as before. The partner's name in
+ *  an address position is set aside first (withoutAddress); an answer right as written stays right. */
 export function gradeText(task: Extract<DesignTask, { type: 'write' | 'voice' }>, value: string, voice = false, opts: { partial?: boolean; beTarget?: boolean } = {}): Graded {
+  const asWritten = gradeTextAs(task, value, voice, opts);
+  const partners = asWritten.status === 'correct' || asWritten.status === 'empty' ? undefined : partnerNames(task);
+  const bare = partners?.size ? withoutAddress(value) : undefined;
+  if (!partners || !bare || !bare.text) return asWritten;
+  const graded = gradeTextAs(task, bare.text, voice, opts);
+  const mine = (g: Graded): Graded => (g.explain ? { ...g, explain: { ...g.explain, yourAnswer: value } } : g);
+  const wrongName = bare.names.find(n => !partners.has(n));
+  if (!wrongName) return mine(graded);
+  if (graded.status !== 'correct' && graded.status !== 'partial') return mine(graded);
+  // The rest is right, the name is someone else's: a mistake of the situation.
+  const partner = resolveNames(task.chat?.partner ?? '') || [task.speaker, task.replyBy].map(w => (w && w in PARTNER_ROLE ? CHARACTERS[PARTNER_ROLE[w as keyof typeof PARTNER_ROLE]].az : '')).find(Boolean) || '';
+  const reason = `Ad səhvdir: bu söhbət ${partner} ilə gedir.`;
+  return { status: 'wrong', short: reason, kind: 'situation', explain: { answers: task.rule.answers[0] ?? '', reason, rule: '', example: '', yourAnswer: value } as Graded['explain'] };
+}
+
+function gradeTextAs(task: Extract<DesignTask, { type: 'write' | 'voice' }>, value: string, voice: boolean, opts: { partial?: boolean; beTarget?: boolean }): Graded {
   if (!value.trim()) return { status: 'empty' };
   // W1.qaralama: the draft sent unchanged is never right or partial — it is the draft's own mistake.
   if (task.type === 'write' && task.draft && normalizePacketAnswer(value) === normalizePacketAnswer(task.draft.text)) {
