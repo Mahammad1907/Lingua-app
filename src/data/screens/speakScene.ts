@@ -6,8 +6,9 @@ import type { TABLE_PLACE } from './tableArt';
 import type { PLACE_LIB } from './placeLib';
 import { GIVE_ART_VOICE } from './giveArt';
 
-/** A pictured partner without a character of their own: their table pose (TABLE_ART) and voice (GIVE_ART_VOICE). */
-export type StrangerArt = 'bun' | 'cafeman' | 'glasses';
+/** A pictured partner without a character of their own: their table pose (TABLE_ART) and voice (GIVE_ART_VOICE).
+ *  curly = Ali (S2.sec d3_c10@review, 19 Dec 2026; strangerM2). */
+export type StrangerArt = 'bun' | 'cafeman' | 'glasses' | 'curly';
 
 export const SPEAK_PLACE: Record<string, keyof typeof TABLE_PLACE> = {
   d4_c10: 'course', // Dərs 4: İlora at the course lounge (L1 and S3 are at the café, 18 Dec 2026)

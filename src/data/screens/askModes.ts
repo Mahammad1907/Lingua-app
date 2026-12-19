@@ -16,27 +16,27 @@ const graded = (c: Pick<VoiceTask, 'title' | 'why' | 'hint' | 'rule' | 'variants
 
 /** S2.sec d3_c10 (Bölmə 1 Dərs 3, “Adını soruş”): at the party (R1 d4_c02's room) a woman the learner does not know says
  *  “Hi!”; the learner asks her name, she answers (“I'm Nora…” — the bun face is Nora, one face one person) and the learner
- *  gives her the right name card. Before the answer she is “Yeni tanış”: her name is the answer. The cards carry only the
- *  existing cast's names (BIRTALK §16a: no Ali / Murad; the Kafe işçisi has no personal name). Review: the first day at the
- *  course, the same Nora (open question for the owner: no other face may be given a name — see the report). */
+ *  gives her the right name card. Before the answer the partner is “Yeni tanış”: the name is the answer. The cards carry
+ *  only the existing cast's names (BIRTALK §16a). Review (owner, 19 Dec 2026): the first day at the course, Ali (the curly
+ *  face, his one voice strangerM2) — the same mechanic, so the right card is not Nora again (no memorising the answer). */
 function askName(): ScreenOverride {
   const old = oldCard(lesson3, 'd3_c10');
-  const act = (place: 'party' | 'course', options: string[], done: string) => ({
-    partner: { art: 'bun' as const, label: 'Yeni tanış' }, place, opener: 'Hi!',
-    answer: "I'm Nora. Nice to meet you!", thanks: '', repair: 'Hi!',
-    // She takes her card with a silent smile (owner, 19 Dec 2026): “Thanks” is not taught by Dərs 3, and repeating her
-    // answer was not natural. An empty `thanks` = no line, only the smile (S2Act).
-    pick: { options, right: 'Nora' },
+  const act = (art: 'bun' | 'curly', place: 'party' | 'course', answer: string, options: string[], right: string, done: string) => ({
+    partner: { art, label: 'Yeni tanış' }, place, opener: 'Hi!',
+    answer, thanks: '', repair: 'Hi!',
+    // The partner takes the card with a silent smile (owner, 19 Dec 2026): “Thanks” is not taught by Dərs 3, and repeating
+    // the answer was not natural. An empty `thanks` = no line, only the smile (S2Act).
+    pick: { options, right },
     steps: { listen: 'Dinlə: yeni tanış nə deyir?', prepare: 'Dinlədin. İndi onun kartını ver.', done },
   });
   return {
     type: 'voice', screen: 'S2.sec', channel: 'face', voice: 'strangerF', ...graded(old),
     prompt: 'Ziyafətdə ad kartları qarışıb.\nYeni tanışın adını öyrən və kartını ona ver.',
-    act: act('party', ['{NE:G}', 'Nora', '{NE:B}'], 'Yeni tanış kartını aldı.'),
+    act: act('bun', 'party', "I'm Nora. Nice to meet you!", ['{NE:G}', 'Nora', '{NE:B}'], 'Nora', 'Yeni tanış kartını aldı.'),
     review: {
-      screen: 'S2.sec', channel: 'face', voice: 'strangerF', ...graded({ ...old, ...old.review }),
-      prompt: 'Kursun ilk günüdür, hamıya ad kartı verilir.\nYanındakı qızın adını öyrən və kartını ona ver.',
-      act: act('course', ['Nora', '{NE:B}', '{NE:G}'], 'Yeni tanış kartını aldı.'),
+      screen: 'S2.sec', channel: 'face', voice: 'strangerM2', ...graded({ ...old, ...old.review }),
+      prompt: 'Kursun ilk günüdür, hamıya ad kartı verilir.\nYanındakı oğlanın adını öyrən və kartını ona ver.',
+      act: act('curly', 'course', "I'm Ali. Nice to meet you!", ['Nora', '{NE:B}', 'Ali'], 'Ali', 'Yeni tanış kartını aldı.'),
     },
   };
 }

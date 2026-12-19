@@ -8,7 +8,8 @@ export interface ArtLayer { src: number; x: number; y: number; w: number; h: num
   *  height in pixels (for the sharpness rule, fit.ts PX_TARGET). */
 export const TABLE_RATIO = 0.6671;
 export const TABLE_PX = 700;
-/** `blink`: the closed eyes (cafeman, bun, glasses — İlora and Lamir blink with their talking face’s layers);
+/** `blink`: the closed eyes (cafeman, bun, glasses — İlora and Lamir blink with their talking face’s layers; Ali (curly)
+ *  has none until his blink picture comes, nor a listening face);
  *  `listen` (brows, mouth) + `listenEyes`: the listening face, shown while someone else speaks; while it blinks the
  *  closed eyes replace `listenEyes` (TalkingFace ListenLayers). */
 export const TABLE_ART: Record<GiveArt, { src: number; talk: ArtLayer; blink?: ArtLayer; listen?: ArtLayer; listenEyes?: ArtLayer }> = {
@@ -17,6 +18,7 @@ export const TABLE_ART: Record<GiveArt, { src: number; talk: ArtLayer; blink?: A
   glasses: { src: require('../../../assets/screens/l1/table_glasses.webp'), talk: { src: require('../../../assets/screens/l1/table_glasses_talk.webp'), x: 0.4347, y: 0.33, w: 0.1392, h: 0.0457 }, blink: { src: require('../../../assets/screens/l1/table_glasses_blink.webp'), x: 0.3576, y: 0.2314, w: 0.2934, h: 0.0629 }, listen: { src: require('../../../assets/screens/l1/table_glasses_listen.webp'), x: 0.3983, y: 0.1786, w: 0.257, h: 0.1871 }, listenEyes: { src: require('../../../assets/screens/l1/table_glasses_listen_eyes.webp'), x: 0.3597, y: 0.23, w: 0.2955, h: 0.0643 } },
   ilora: { src: require('../../../assets/screens/l1/table_ilora.webp'), talk: { src: require('../../../assets/characters/talk/ilora/A.webp'), x: 0.4316, y: 0.3242, w: 0.1812, h: 0.0875 }, listen: { src: require('../../../assets/screens/l1/table_ilora_listen.webp'), x: 0.3512, y: 0.1814, w: 0.3319, h: 0.1914 }, listenEyes: { src: require('../../../assets/screens/l1/table_ilora_listen_eyes.webp'), x: 0.3426, y: 0.2286, w: 0.3469, h: 0.07 } },
   lamir: { src: require('../../../assets/screens/l1/table_lamir.webp'), talk: { src: require('../../../assets/characters/talk/lamir/A.webp'), x: 0.4258, y: 0.3229, w: 0.1775, h: 0.085 }, listen: { src: require('../../../assets/screens/l1/table_lamir_listen.webp'), x: 0.3597, y: 0.1757, w: 0.3105, h: 0.1914 }, listenEyes: { src: require('../../../assets/screens/l1/table_lamir_listen_eyes.webp'), x: 0.3876, y: 0.23, w: 0.2527, h: 0.0729 } },
+  curly: { src: require('../../../assets/screens/l1/table_curly.webp'), talk: { src: require('../../../assets/screens/l1/table_curly_talk.webp'), x: 0.4368, y: 0.3257, w: 0.1328, h: 0.0414 } },
 };
 export const TABLE_PLACE = {
   course: require('../../../assets/screens/l1/bg_course_lounge.webp'),

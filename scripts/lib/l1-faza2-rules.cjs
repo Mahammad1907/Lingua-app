@@ -20,11 +20,11 @@ const REC = recorded();
 const hasRecording = (text, voice) => (REC.get(text.replace(/…/g, '').replace(/\s+/g, ' ').trim()) ?? []).includes(voice);
 
 /** The voice each chat face / character speaks with (AGENTS 22, 26: one face, one person, one voice). */
-const FACE_VOICE = { bun: 'strangerF', glasses: 'strangerF', cafeman: 'strangerM' };
+const FACE_VOICE = { bun: 'strangerF', glasses: 'strangerF', cafeman: 'strangerM', curly: 'strangerM2' };
 const WHO_VOICE = { G: 'girl', B: 'boy', F: 'friend' };
 const bare = s => s.replace(/[.!?]+$/, '').trim();
 /** The pictures of the seated people and their voices (giveArt.ts), and the lines a pictured stranger's mouth can move with. */
-const GIVE_ART_VOICE = { cafeman: 'strangerM', bun: 'strangerF', glasses: 'strangerF', ilora: 'girl', lamir: 'boy' };
+const GIVE_ART_VOICE = { cafeman: 'strangerM', bun: 'strangerF', glasses: 'strangerF', ilora: 'girl', lamir: 'boy', curly: 'strangerM2' };
 const SCENE_LIPS = JSON.parse(fs.readFileSync(path.join(__dirname, 'lipsync-scene.json'), 'utf8'));
 const PLACES = ['course', 'cafe', 'office'];
 

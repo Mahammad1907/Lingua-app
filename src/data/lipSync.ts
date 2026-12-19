@@ -1,8 +1,8 @@
 // Made by scripts/build-lipsync.py from the recordings of İlora (girl), Lamir (boy) and Tessa (friend) — do not edit by hand.
 // Text (audioKey) → voice → mouth timeline: a shape letter and how many 40 ms steps it lasts (scripts/lipsync.py).
 // X closed, B slightly open, A wide open, E wide (i), O round, F f/v. Used by src/components/design/TalkingFace.tsx.
-// strangerF / strangerM: only the lines a pictured stranger says on a V2 screen (scripts/lib/lipsync-scene.json).
-export type LipRole = 'girl' | 'boy' | 'friend' | 'strangerF' | 'strangerM';
+// strangerF / strangerM / strangerM2: only the lines a pictured stranger says on a V2 screen (scripts/lib/lipsync-scene.json).
+export type LipRole = 'girl' | 'boy' | 'friend' | 'strangerF' | 'strangerM' | 'strangerM2';
 
 export const LIP_SYNC: Record<string, Partial<Record<LipRole, string>>> = {
   "And this is her husband.": { friend: 'X2A3B16A3B8X4' },
@@ -135,7 +135,7 @@ export const LIP_SYNC: Record<string, Partial<Record<LipRole, string>>> = {
   "Hi! Where's my wallet?": { boy: 'X2A9B2X11B12O6A2O2B3X3' },
   "Hi! 👋": { boy: 'X1A9X1', friend: 'X2A8E3X3' },
   "Hi! 😊 What's your favorite food?": { girl: 'X1B2A5X10B2X1B3X2E2O2B2X3B4O3X1' },
-  "Hi!": { girl: 'X2A8E4X2', boy: 'X1A10B2X1', friend: 'X1B2A5B3X3', strangerF: 'X2A8E2X1' },
+  "Hi!": { girl: 'X2A8E4X2', boy: 'X1A10B2X1', friend: 'X1B2A5B3X3', strangerF: 'X2A8E2X1', strangerM2: 'X1A9B3X1' },
   "His name is Anar.": { friend: 'X1B7E4B6X2A5B2A6X3' },
   "His name is Elvin.": { girl: 'X1E2B3E2O6B2X1E2B3X1A2O2B7X2' },
   "His name is Rauf.": { girl: 'X3B5O4B4O9X3', boy: 'X1B7E3B2A2B3A6X6' },
@@ -160,6 +160,7 @@ export const LIP_SYNC: Record<string, Partial<Record<LipRole, string>>> = {
   "I like apples.": { boy: 'X2A2O3B5A3X2O3B5X3' },
   "I like juice.": { boy: 'X1O7A2X1A3E2B9X1' },
   "I like oranges. I don't like bananas. I like lemons.": { boy: 'X2A5E2O8A2B8O2E6X2B7A2B7X7O6X1B1X1O2B5A2B6X2' },
+  "I'm Ali. Nice to meet you!": { strangerM2: 'X2A10O2B4X19B7X1B3E3X2B6X3' },
   "I'm Nora. Nice to meet you!": { strangerF: 'X1A5O2B2O3A6X14A3E2B6E3B4X1' },
   "I'm OK, thanks!": { girl: 'X1O3A2X1B6X7B2A2O3B4X1' },
   "I'm at home.": { boy: 'X1A4B3A3O3B3X3' },

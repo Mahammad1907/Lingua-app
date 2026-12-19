@@ -24022,8 +24022,7 @@
     "a1_en_b1_v2_d1/d1_c07b",
     "a1_en_b1_v2_d1/d1_p1/review",
     "a1_en_b1_exam/u1x_c02",
-    "a1_en_b1_v2_d3/d3_c05",
-    "a1_en_b1_v2_d3/d3_c05/review"
+    "a1_en_b1_v2_d5/d5_c02/review"
    ]
   },
   {
@@ -26132,8 +26131,7 @@
    "text": "I'm Nora. Nice to meet you!",
    "say": "I'm Nora. Nice to meet you.",
    "sources": [
-    "a1_en_b1_v2_d3/d3_c10",
-    "a1_en_b1_v2_d3/d3_c10/review"
+    "a1_en_b1_v2_d3/d3_c10"
    ]
   },
   {
@@ -30043,6 +30041,16 @@
    ]
   },
   {
+   "id": "strangerM2_2e9afb1be7",
+   "role": "strangerM2",
+   "text": "Bye!",
+   "say": "Bye.",
+   "sources": [
+    "a1_en_b1_v2_d3/d3_c05",
+    "a1_en_b1_v2_d3/d3_c05/review"
+   ]
+  },
+  {
    "id": "strangerM2_7da657d109",
    "role": "strangerM2",
    "text": "Can you spell it, please?",
@@ -30076,6 +30084,24 @@
    "say": "Fifteen, sixteen",
    "sources": [
     "a1_en_b2_d7a/u2d7a_c09"
+   ]
+  },
+  {
+   "id": "strangerM2_23b769b15b",
+   "role": "strangerM2",
+   "text": "Hi!",
+   "say": "Hi.",
+   "sources": [
+    "a1_en_b1_v2_d3/d3_c10/review"
+   ]
+  },
+  {
+   "id": "strangerM2_d52d6b9980",
+   "role": "strangerM2",
+   "text": "I'm Ali. Nice to meet you!",
+   "say": "I'm Ali. Nice to meet you.",
+   "sources": [
+    "a1_en_b1_v2_d3/d3_c10/review"
    ]
   },
   {

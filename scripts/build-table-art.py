@@ -26,8 +26,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'docs/ekran-v2/vizual/chatgpt/sehne')
 OUT = 'assets/screens/l1'
 TS = os.path.join(ROOT, 'src/data/screens/tableArt.ts')
-WHO = ['cafeman', 'bun', 'glasses', 'ilora', 'lamir']
-P1 = ['cafeman', 'bun', 'glasses']          # talk mouth from Paket 1
+WHO = ['cafeman', 'bun', 'glasses', 'ilora', 'lamir', 'curly']
+P1 = ['cafeman', 'bun', 'glasses', 'curly']  # talk mouth from Paket 1
+# Ali (curly, owner 19 Dec 2026: S2.sec d3_c10@review): his table pose differs from Paket 1's neutral pose from row 663 down
+# (the body), the head above it is the same pixel for pixel (measured) and his talk mouth lies at rows 507–556 — so the
+# head check for him covers rows 0–663, everyone else's 0–700.
+HEAD_ROWS = {'curly': 663}
+# No closed-eyes picture yet (p2_curly_table_blink.png asked for: SEKIL_SORGUSU_ALI.md): until it comes his face does not
+# blink — never a code-drawn eye (AGENTS 24). Everyone else's blink picture must be there.
+BLINK_WAITING = {'curly'}
 FACE = ['ilora', 'lamir']        # talk mouth from the talking face
 PLACES = {'course': 'course_lounge', 'cafe': 'cafe_counter', 'office': 'office'}
 H = 700                          # people: picture height in pixels (the smallest: TABLE_PX)
@@ -288,7 +295,7 @@ def build():
         files[f'{OUT}/table_{who}.webp'] = webp(table.resize((W, h_), Image.LANCZOS), 80)
         if who in P1:
             neutral, talk = load(f'p1_{who}_neutral.png'), load(f'p1_{who}_talk.png')
-            head = (0, 0, CANVAS[0], 700)
+            head = (0, 0, CANVAS[0], HEAD_ROWS.get(who, 700))
             if diff_box(neutral.crop(head), table.crop(head)) is not None:
                 sys.exit(f'build-table-art: {who}: the table pose head is not Paket 1’s head — the mouth would not fit')
             box = diff_box(talk, neutral)
@@ -301,12 +308,14 @@ def build():
             files[f'{OUT}/table_{who}_talk.webp'] = webp(small.crop((sx0, sy0, sx1, sy1)), 90)
             art[who] = (f'{OUT}/table_{who}_talk.webp', sx0 / W, sy0 / h_, (sx1 - sx0) / W, (sy1 - sy0) / h_)
             # The blink (owner, 18 Dec 2026): only the eye layer is kept (AGENTS 16), at the picture's own scale.
-            bl = Image.open(os.path.join(NEW, f'p2_{who}_table_blink.png')).convert('RGBA')
-            if bl.size != CANVAS: sys.exit(f'build-table-art: p2_{who}_table_blink is {bl.size}')
-            eyes = eye_layer(table, bl).resize((W, h_), Image.LANCZOS)
-            ex0, ey0, ex1, ey1 = eyes.getchannel('A').getbbox()
-            files[f'{OUT}/table_{who}_blink.webp'] = webp(eyes.crop((ex0, ey0, ex1, ey1)), 90)
-            blink[who] = (f'{OUT}/table_{who}_blink.webp', ex0 / W, ey0 / h_, (ex1 - ex0) / W, (ey1 - ey0) / h_)
+            bp = os.path.join(NEW, f'p2_{who}_table_blink.png')
+            if who not in BLINK_WAITING or os.path.exists(bp):
+                bl = Image.open(bp).convert('RGBA')
+                if bl.size != CANVAS: sys.exit(f'build-table-art: p2_{who}_table_blink is {bl.size}')
+                eyes = eye_layer(table, bl).resize((W, h_), Image.LANCZOS)
+                ex0, ey0, ex1, ey1 = eyes.getchannel('A').getbbox()
+                files[f'{OUT}/table_{who}_blink.webp'] = webp(eyes.crop((ex0, ey0, ex1, ey1)), 90)
+                blink[who] = (f'{OUT}/table_{who}_blink.webp', ex0 / W, ey0 / h_, (ex1 - ex0) / W, (ey1 - ey0) / h_)
         lp = os.path.join(NEW, f'p2_{who}_table_listen.png')
         if os.path.exists(lp):
             li = Image.open(lp).convert('RGBA')
@@ -362,7 +371,8 @@ def build():
         '  *  height in pixels (for the sharpness rule, fit.ts PX_TARGET). */',
         f'export const TABLE_RATIO = {r(W0 / H)};',
         f'export const TABLE_PX = {H};',
-        '/** `blink`: the closed eyes (cafeman, bun, glasses — İlora and Lamir blink with their talking face’s layers);',
+        '/** `blink`: the closed eyes (cafeman, bun, glasses — İlora and Lamir blink with their talking face’s layers; Ali (curly)',
+        ' *  has none until his blink picture comes, nor a listening face);',
         ' *  `listen` (brows, mouth) + `listenEyes`: the listening face, shown while someone else speaks; while it blinks the',
         ' *  closed eyes replace `listenEyes` (TalkingFace ListenLayers). */',
     'export const TABLE_ART: Record<GiveArt, { src: number; talk: ArtLayer; blink?: ArtLayer; listen?: ArtLayer; listenEyes?: ArtLayer }> = {',

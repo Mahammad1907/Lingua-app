@@ -31,5 +31,16 @@
     "left": 69,
     "right": 387,
     "sha1": "25cc025a0fc265bbef73183f87b9c71a180350c6"
+  },
+  "curly": {
+    "file": "assets/screens/r1/curly_neutral.webp",
+    "w": 388,
+    "h": 545,
+    "top": 2,
+    "chin": 226,
+    "axis": 192,
+    "left": 78,
+    "right": 299,
+    "sha1": "1ca7bb20d02097fe2ad9caa98d49ee3a7cda65b9"
   }
 }
