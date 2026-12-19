@@ -1283,6 +1283,7 @@ function facePeople(lessons, strangers) {
         for (const p of t.give?.people ?? []) add(unit, p.art, p.label, where);
         for (const p of t.overheard?.people ?? []) add(unit, p.art, p.label, where);
         if (t.chat?.face) add(unit, t.chat.face, t.chat.partner, where);
+        if (t.chat?.group?.replyBy?.face) add(unit, t.chat.group.replyBy.face, t.chat.group.replyBy.name, where); // W1 group chat: the member who reacts
         for (const l of t.chatPick?.lines ?? []) add(unit, l.face, l.name, where);
         const art = strangers[where] ?? (tag ? undefined : strangers[c.id]);
         if (art && t.screen) add(unit, art, t.dialogue?.role?.name ?? t.situation?.who, where);

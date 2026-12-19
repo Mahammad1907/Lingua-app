@@ -78,7 +78,7 @@ import { storeArgs } from '../../utils/screens/askAct';
 /** L1 “Yoxlanmadı” line: the given item in the accusative (a new item type must add its word here — the type checker asks). */
 const GIVE_ITEM_ACC: Record<NonNullable<ChoiceTask['give']>['item'], string> = { tea: 'Çayı', water: 'Suyu' };
 import { ROOM_PLACES } from '../../data/scenePlaces';
-import { PhotoCard } from './PhotoCard';
+import { PHOTO_GROW, PhotoCard } from './PhotoCard';
 import { RelayCard } from './screens/W1Relay';
 import { ordinal } from '../../utils/ordinal';
 import { CALL_KIND_LABEL, callSpeaker, listenChannel, liveChatWrongReact, speakerLabel, taskOriginOrder } from '../../utils/liveChat';
@@ -180,6 +180,8 @@ export interface LessonAudit { variant: 'main' | 'review'; onCard: (row: AuditRo
 
 const NO_FRESH = new Map<string, FreshWord>();
 
+/** W1 Faza 2 pilots whose free height goes into the chat (see w1Fill). */
+const W1_FILL: readonly string[] = ['W1.ilk', 'W1.iki', 'W1.sekil'];
 export default function DesignLesson({ source, audit, onExit }: { source: Lesson; audit?: LessonAudit;
   /** Where leaving goes (Planım opens a session and gets it back); default: the home map. */ onExit?: () => void }) {
   const lesson = useMemo(() => resolveLesson(source), [source]);
@@ -512,6 +514,9 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   // W1 (owner rule 25, 18 Dec 2026): the chat starts right under the task line like the other screens, not in the middle;
   // with the result panel open the free room goes above it instead, so the chat stands right on the panel (option C, below).
   const w1Screen = Boolean(current && 'screen' in current && isW1Screen(current.screen));
+  // W1 Faza 2 pilots (owner via Codex, 19 Dec 2026: a big empty band under an almost empty chat): the free height goes into the
+  // chat itself (ChatThread / ChatTimeline `fill`; W1.sekil's photo first, PHOTO_GROW), so the chat reaches the footer.
+  const w1Fill = Boolean(current && 'screen' in current && current.screen && W1_FILL.includes(current.screen));
   const centred = learning || (isTask(current) && !w1Screen);
   // Söhbəti sırala / tamamla boards shrink in steps (TalkFit: full → medium → light → tight), 4 Dec 2026.
   const talkBoard = Boolean(task && task.type === 'match' && task.mode === 'order');
@@ -599,7 +604,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     const f = fitNow;
     const avail = roomFor(viewport.h, f.snug);
     const natural = box.h - box.pad;
-    const padFor = () => w1Screen ? (panelOpen.current ? Math.max(0, Math.floor(avail - natural)) : 0) : centred ? Math.max(0, Math.floor((avail - natural) / 2)) : 0;
+    const padFor = () => w1Screen ? (panelOpen.current || w1Fill ? Math.max(0, Math.floor(avail - natural)) : 0) : centred ? Math.max(0, Math.floor((avail - natural) / 2)) : 0;
     if (f.done) {
       // A scrolling card that became short enough (a compact board after its last step, a closed notice) stops scrolling.
       if (f.scroll) { if (natural <= avail) setF({ scroll: false, pad: padFor() }); return; }
@@ -1438,6 +1443,10 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   // The post-check sheet replaces the padded footer (edge to edge, own safe-area padding).
   const sheetUp = Boolean(!showResult && task && (result || liveWrong || (dlg?.st.done && !(dlg.st.outcome === 'skipped' && !dlg.st.practice)) || (s2 && s2Sheet(s2))));
   panelOpen.current = sheetUp && !collapsed;
+  // W1 pilots: with no result panel the free height (pad) is inside the chat; W1.sekil's photo takes it first (never with a
+  // picture smaller than art 1 — the pad is 0 whenever the card had to shrink).
+  const chatFill = w1Fill && !panelOpen.current ? pad : 0;
+  const photoGrow = task?.type === 'write' && task.screen === 'W1.sekil' && task.photo ? Math.min(PHOTO_GROW, chatFill) : 0;
   // While the result panel is open the V2 task lines and the chip row step aside (as over the L1 / W1 boards, owner 17 Dec 2026), so the
   // scene and the answer stand above the panel without scrolling (rule 9 / 25); pulling the panel down brings them back. S2 keeps
   // its line (its green confirmation stands in it).
@@ -1626,7 +1635,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         who={noteWriter ? <Avatar who={noteWriter} size={34} /> : undefined} />}
       {mascotTalks && context ? <SituationCard lines={[context]} /> : null}
       {/* Work area at its natural height; the free space (pad) goes above it, so it sits in the middle (29 Nov 2026). */}
-      <View style={[s.work, snug && s.workSnug, dense && s.workDense, snug && dense && s.workSnugDense, pad > 0 && !(scene && !spotsShown && !noArt) && { marginTop: pad }]}>
+      <View style={[s.work, snug && s.workSnug, dense && s.workDense, snug && dense && s.workSnugDense, pad > 0 && !chatFill && !(scene && !spotsShown && !noArt) && { marginTop: pad }]}>
       {noArt ? null : scene && !spotsShown ? <View style={{ marginVertical: (band.current = true, Math.floor(pad * 2 / 3)) }}><ScenePicture source={scene} wide={fitNow.wide && !keyboardOpen} /></View> : !spotsShown ? <ImageSlot scenes={task.scenes} /> : null}
       {/* No band: the work area's top pad already centres the card; the face takes only its own height (review, 16 Dec 2026). */}
       {dlg ? <S3Stage t={dlg} playing={playing} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; dlg.replay(); }}
@@ -1744,7 +1753,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {task.type === 'write' && task.relay ? <RelayCard relay={task.relay} onWord={lookUp} /> : null}
       {chat ? <ChatThread partner={chat.partner} from={chat.from} lines={chat.lines} onSay={say} onSayMine={sayN} onWord={lookUp} placeholder={tiles ? 'Sözlərə toxun…' : 'Sənin cavabın…'}
         // V2 W1.sesli: the voice message is the chat's first message; its words show only after the answer (W1_06).
-        note={task.type === 'write' && task.screen === 'W1.sekil' && task.photo ? <PhotoCard photo={task.photo} mine /> : w1 && audio ? <AudioPanel playing={playing} onPlay={() => speak(audio, 0.85, hearFirst)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, hearFirst); }}
+        note={task.type === 'write' && task.screen === 'W1.sekil' && task.photo ? <PhotoCard photo={task.photo} mine grow={photoGrow} /> : w1 && audio ? <AudioPanel playing={playing} onPlay={() => speak(audio, 0.85, hearFirst)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, hearFirst); }}
           // No avatar or name in the card: the chat header already shows who sent it (the row was cut off at 360–390 pt).
           name={chat.partner} sub="Səsli mesaj" seconds={Math.round(audio.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.8)}
           // Its words: after the check, or at once with “İndi dinləyə bilmirəm” / “Mətnlə davam et” (then a note says so).
@@ -1752,7 +1761,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
             {textShown ? <Text style={ds.small}>Mətn göstərildi. Dinləmə qiymətləndirilmir.</Text> : null}</View> : undefined} /> : undefined}
         // A practice miss is not marked red: the grey panel shows an example instead.
         // “Bir hissə qaldı”: the held message stays in the chat (sent, unmarked) and gets the verdict with the second one.
-        face={'face' in chat ? chat.face : undefined} earlier={wHeld.length ? wHeld : undefined}
+        face={'face' in chat ? chat.face : undefined} group={'group' in chat ? chat.group : undefined} fill={chatFill - photoGrow} earlier={wHeld.length ? wHeld : undefined}
         // W1: the bubble ▶ reads the sentence as it should be (accepted spelling slips fixed) — it replaces the mint card.
         // A partial slip (“Im” → “I'm”) is read fixed too; the panel keeps its fix card.
         // Text help turns a wrong answer into “unknown” (never a listening error): it is still not read aloud.
@@ -1852,7 +1861,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
           setNotice(''); if (result?.kind === 'unverified') setResult(null);
         };
         return <View style={{ gap: 12 }}>
-          <ChatTimeline partner={th.partner} from={th.from} lines={th.lines} steps={steps} editing={cur ? at : -1} checked={Boolean(graded)} help={helpButton}
+          <ChatTimeline partner={th.partner} from={th.from} lines={th.lines} steps={steps} editing={cur ? at : -1} checked={Boolean(graded)} help={helpButton} fill={chatFill}
             onSay={sayN} onWord={lookUp} onEdit={i => { if (locked.current) return; setTwoSent(s0 => { const { [fields[i].id]: _x, ...rest } = s0; return rest; }); setTwoEdit(i); }} />
           <Field value={cur ? two[cur.id] ?? '' : ''} placeholder={cur ? cur.placeholder : 'Mesajlar hazırdır'} label={cur?.label} editable={Boolean(cur) && !locked.current}
             onChange={v => { if (!cur) return; setTwo(all => ({ ...all, [cur.id]: v })); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} onSend={send} />

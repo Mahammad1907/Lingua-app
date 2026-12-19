@@ -16,8 +16,9 @@ import { d, font, shadow } from './theme';
 type Mark = 'correct' | 'wrong' | undefined;
 export interface TimelineStep { id: string; pill: string; placeholder: string; mine: string; sent: boolean; mark?: Mark; reply?: string }
 
-export function ChatTimeline({ partner, from, lines, steps, editing, checked, help, onEdit, onSay, onWord }: {
+export function ChatTimeline({ partner, from, lines, steps, editing, checked, help, onEdit, onSay, onWord, fill = 0 }: {
   partner: string; from: Who; lines: ChatLine[]; steps: TimelineStep[];
+  /** V2 W1.iki (Faza 2): the screen's free height, between the header and the messages (counted as the screen's pad). */ fill?: number;
   /** Index of the message being typed or edited. */ editing: number;
   /** Yoxla was pressed: bubbles are final (▶ instead of ✎). */ checked: boolean;
   help?: ReactNode; onEdit: (i: number) => void; onSay?: (t: string) => void; onWord?: (w: string) => void;
@@ -38,6 +39,7 @@ export function ChatTimeline({ partner, from, lines, steps, editing, checked, he
       <Text style={s.name} numberOfLines={2}>{nameSlot(partner)}</Text>
       {help ? <View style={s.helpSlot}>{help}</View> : null}
     </View>
+    {fill > 0 ? <View style={{ height: fill }} /> : null}
     <View style={[s.body, dense && { gap: 8, paddingVertical: 10, minHeight: 0 }, snug && { gap: 4, paddingVertical: 6 }]}>
       {steps.map((st, i) => i >= shown ? null : <Reanimated.View key={st.id} entering={i ? FadeInDown.duration(320) : undefined} style={{ gap: snug ? 4 : dense ? 6 : 10 }}>
         <View style={[s.pill, dense && { paddingVertical: 2 }]}><Text style={s.pillText}>{st.pill}</Text></View>
