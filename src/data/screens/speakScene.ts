@@ -16,7 +16,6 @@ export const SPEAK_PLACE: Record<string, keyof typeof TABLE_PLACE> = {
   d4_c12: 'cafe', // S3: the new café worker (owner, 18 Dec 2026: one face, one person — the apron face is “Kafe işçisi”)
   'd4_c12@review': 'cafe', // the review: after class at the same café
   d7_c13: 'course', // S3.temir: Lamir (the review: İlora) at the course — too fast first, then slowly
-  d1_c11b: 'cafe', // S3.baslat: the learner opens and closes the talk with Lamir (the review: İlora) at the café
   'd2_c08@review': 'cafe', // S1.ozun: İlora comes to the learner's café table (the main card: Lamir's close face at the course)
 };
 
@@ -36,4 +35,13 @@ export const SPEAK_STRANGER: Record<string, StrangerArt> = {
 export const strangerVoice = (key: string): (typeof GIVE_ART_VOICE)[StrangerArt] | undefined => {
   const art = SPEAK_STRANGER[key];
   return art ? GIVE_ART_VOICE[art] : undefined;
+};
+
+/** Places from the shared library (assets/art/places, any course) that are not table-art backgrounds (Faza 2, 19 Dec
+ *  2026: the owner's new pictures). A card listed in SPEAK_PLACE_LIB sits there instead of a TABLE_PLACE. */
+export const PLACE_LIB = {
+  cafeDoor: require('../../../assets/art/places/bg_cafe_door.webp'), // the café's entrance and terrace, evening
+};
+export const SPEAK_PLACE_LIB: Record<string, keyof typeof PLACE_LIB> = {
+  d1_c11b: 'cafeDoor', // S3.baslat: a terrace table at the café door — the learner opens and closes the talk (main and review)
 };

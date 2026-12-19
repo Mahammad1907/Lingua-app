@@ -11,7 +11,7 @@ import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../../AppText';
 import type { DialogueTurnData, VoiceTask } from '../../../data/designLessonTypes';
-import { SPEAK_PLACE, SPEAK_STRANGER } from '../../../data/screens/speakScene';
+import { PLACE_LIB, SPEAK_PLACE, SPEAK_PLACE_LIB, SPEAK_STRANGER } from '../../../data/screens/speakScene';
 import { TABLE_PLACE, TABLE_RATIO } from '../../../data/screens/tableArt';
 import { situationParts, type Graded } from '../../../utils/designLesson';
 import { resolveNames } from '../../../config/characters';
@@ -225,7 +225,7 @@ export function useS3Talk(o: {
 
   return task && st ? {
     task, st, aux, takes: aux.takes, learnerTurn, turnNo, turnCount,
-    place: TABLE_PLACE[SPEAK_PLACE[task.id] ?? 'course'],
+    place: SPEAK_PLACE_LIB[task.id] ? PLACE_LIB[SPEAK_PLACE_LIB[task.id]] : TABLE_PLACE[SPEAK_PLACE[task.id] ?? 'course'],
     // The pictured partner (one face, one person — owner, 18 Dec 2026); check-screens requires one for every S3 card.
     art: SPEAK_STRANGER[task.id] ?? 'cafeman',
     // S3.temir / S3.baslat: a character is the partner (İlora or Lamir at the table, their own face layers and voice).

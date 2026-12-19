@@ -87,15 +87,15 @@ export const unit1PackC: Record<string, ScreenOverride> = {
     prompt: 'Ertəsi gün kursda {G} sənə nəsə deyir, o da çox tez danışır.\nBaşa düşməsən, xahiş et, sonra cavab ver.',
     dialogue: { role: { name: '{G}', mood: 'Əhvalın: 😊', reason: 'O, çox tez danışır ⏩' }, steps: fastTalk({ ...d7, ...d7.review }, 'Hi! How are you?', 'How are you?', "I'm OK, thanks!") },
   }),
-  // Main: Lamir at the café; the review: İlora the next day at the same café. No line before the learner's first turn.
+  // Main: Lamir at a terrace table by the café door (bg_cafe_door, speakScene SPEAK_PLACE_LIB); the review: İlora there the next day. No line before the learner's first turn.
   d1_c11b: voiceOf(lesson1Design, 'd1_c11b', 'S3.baslat', {
     speaker: 'B', reply: undefined, why: 'Görüşü özün açdın və sağollaşaraq özün bitirdin.',
-    prompt: 'Kafedə {B} ilə görüşürsən.\nSöhbəti sən aç, sonda da sən bağla.',
+    prompt: 'Kafenin terrasında {B} ilə görüşürsən.\nSöhbəti sən aç, sonda da sən bağla.',
     dialogue: { role: { name: '{B}', mood: 'Əhvalın: 😊', reason: 'Bir saat keçdi, getməlisən ⏰' },
       steps: openClose(d1a.variants, d1b, [['Hi, Lamir!', 'Hello!'], ['Bye, Lamir!', 'Goodbye!']], 'Bye!') },
   }, {
     speaker: 'G', reply: undefined, why: 'Görüşü özün açdın və sağollaşaraq özün bitirdin.',
-    prompt: 'Ertəsi gün kafedə {G} ilə görüşürsən.\nSöhbəti sən aç, sonda da sən bağla.',
+    prompt: 'Ertəsi gün kafenin terrasında {G} ilə görüşürsən.\nSöhbəti sən aç, sonda da sən bağla.',
     dialogue: { role: { name: '{G}', mood: 'Əhvalın: 😊', reason: 'Bir saat keçdi, getməlisən ⏰' },
       steps: openClose(d1a.review.variants, { ...d1b, ...d1b.review }, [['Hello!', 'Hi!'], ['Goodbye!', 'Bye!']], 'Goodbye!') },
   }),
