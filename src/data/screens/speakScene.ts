@@ -3,6 +3,7 @@
 // here get the table scene; a task not listed shows the close face (TalkingFace) on its own, or no picture for someone
 // without one. The key is the card id, `id@review` for its end-of-lesson version (it often happens somewhere else).
 import type { TABLE_PLACE } from './tableArt';
+import type { PLACE_LIB } from './placeLib';
 import { GIVE_ART_VOICE } from './giveArt';
 
 /** A pictured partner without a character of their own: their table pose (TABLE_ART) and voice (GIVE_ART_VOICE). */
@@ -37,11 +38,7 @@ export const strangerVoice = (key: string): (typeof GIVE_ART_VOICE)[StrangerArt]
   return art ? GIVE_ART_VOICE[art] : undefined;
 };
 
-/** Places from the shared library (assets/art/places, any course) that are not table-art backgrounds (Faza 2, 19 Dec
- *  2026: the owner's new pictures). A card listed in SPEAK_PLACE_LIB sits there instead of a TABLE_PLACE. */
-export const PLACE_LIB = {
-  cafeDoor: require('../../../assets/art/places/bg_cafe_door.webp'), // the café's entrance and terrace, evening
-};
+/** A card listed here sits at a shared-library place (PLACE_LIB, tableArt.ts) instead of a TABLE_PLACE. */
 export const SPEAK_PLACE_LIB: Record<string, keyof typeof PLACE_LIB> = {
   d1_c11b: 'cafeDoor', // S3.baslat: a terrace table at the café door — the learner opens and closes the talk (main and review)
 };

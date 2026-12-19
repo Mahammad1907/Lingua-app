@@ -79,11 +79,11 @@ export const unit1PackC: Record<string, ScreenOverride> = {
   }),
   // Main: Lamir at the course entrance; the review: İlora the next day at the course (the same table scene, another person).
   d7_c13: voiceOf(lesson7, 'd7_c13', 'S3.temir', {
-    speaker: 'B', audio: 'Hello! How are you?', why: 'Yavaş danışmasını istədin və halını dedin.',
-    prompt: 'Kursun qapısında {B} sənə nəsə deyir, amma çox tez danışır.\nBaşa düşməsən, xahiş et, sonra cavab ver.',
+    speaker: 'B', audio: 'Hello! How are you?', why: 'Tez danışsa da, söhbəti başa düşdün və halını dedin.',
+    prompt: 'Kursun istirahət otağında {B} sənə nəsə deyir, amma çox tez danışır.\nBaşa düşməsən, xahiş et, sonra cavab ver.',
     dialogue: { role: { name: '{B}', mood: 'Əhvalın: 😊', reason: 'O, çox tez danışır ⏩' }, steps: fastTalk(d7, 'Hello! How are you?', 'How are you?', "I'm fine, thanks.") },
   }, {
-    speaker: 'G', audio: 'Hi! How are you?', why: 'Yavaş danışmasını istədin və halını dedin.',
+    speaker: 'G', audio: 'Hi! How are you?', why: 'Tez danışsa da, söhbəti başa düşdün və halını dedin.',
     prompt: 'Ertəsi gün kursda {G} sənə nəsə deyir, o da çox tez danışır.\nBaşa düşməsən, xahiş et, sonra cavab ver.',
     dialogue: { role: { name: '{G}', mood: 'Əhvalın: 😊', reason: 'O, çox tez danışır ⏩' }, steps: fastTalk({ ...d7, ...d7.review }, 'Hi! How are you?', 'How are you?', "I'm OK, thanks!") },
   }),

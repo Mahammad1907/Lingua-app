@@ -11,8 +11,9 @@ import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../../AppText';
 import type { DialogueTurnData, VoiceTask } from '../../../data/designLessonTypes';
-import { PLACE_LIB, SPEAK_PLACE, SPEAK_PLACE_LIB, SPEAK_STRANGER } from '../../../data/screens/speakScene';
+import { SPEAK_PLACE, SPEAK_PLACE_LIB, SPEAK_STRANGER } from '../../../data/screens/speakScene';
 import { TABLE_PLACE, TABLE_RATIO } from '../../../data/screens/tableArt';
+import { PLACE_LIB } from '../../../data/screens/placeLib';
 import { situationParts, type Graded } from '../../../utils/designLesson';
 import { resolveNames } from '../../../config/characters';
 import { dialogueReducer, initDialogue, type DialogueAction, type DialogueState } from '../../../utils/screens/dialogue';
@@ -415,7 +416,8 @@ export function S3Result({ t, why, onSay, playTake, onNext, onRule, onExplain, o
   onRule?: () => void; onExplain?: () => void; onReport: () => void; collapsed: boolean; onCollapse: () => void; onExpand: () => void;
 }) {
   const { st, aux, task } = t;
-  const turns = task.dialogue.steps.filter((x): x is { kind: 'learner' } & DialogueTurnData => x.kind === 'learner');
+  // A turn left out (S3.temir skipOn: already answered) is not in the result.
+  const turns = task.dialogue.steps.filter((x): x is { kind: 'learner' } & DialogueTurnData => x.kind === 'learner' && st.turns[x.id]?.graded !== false);
   const outOf = (id: string) => st.turns[id]?.outcome;
   const good = (id: string) => outOf(id) === 'correct' || outOf(id) === 'partial';
   // To hear again: the learner's own right sentence, else the turn's example (narrator).
