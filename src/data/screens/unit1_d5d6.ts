@@ -5,6 +5,7 @@
 // Bölmə 1–3. Every heard line is a recording the app already has, in its speaker's own voice (no new audio).
 import { ex, goal, insteadOf, other, pick } from '../unit1/build';
 import { lesson5 } from '../unit1/lesson5';
+import { lesson6 } from '../unit1/lesson6';
 import type { DesignLesson, SituationSpec, Variant, VoiceTask, WriteTask } from '../designLessonTypes';
 import type { ScreenOverride } from './index';
 import { fieldOf } from './unit1';
@@ -232,4 +233,170 @@ export const unit1D56Screens: Record<string, ScreenOverride> = {
     },
   },
 
+  // L1 “Kimə?” (d6_c02, old recall match): the last cup of tea goes to the one who asks for it (Dərs 5's please).
+  d6_c02: {
+    type: 'choice', screen: 'L1.kime', title: 'Çayı ona ver',
+    why: 'Tea, please — çay istəyir.',
+    hint: 'Kim nəsə istəyir? Xahiş edəndə deyilən sözə qulaq as.',
+    prompt: 'Kafedə dostlarına çay gətirdin, sinidə bir fincan qalıb.\nKim çay istəyir? Dinlə və çayı ona ver.',
+    give: { place: 'cafe', item: 'tea', thanks: 'Thanks!', narrowNote: 'Kim xahiş edir? Diqqətlə dinlə.', people: [
+      { label: '{B}', art: 'lamir', voice: 'boy', line: 'Hi! How are you?' },
+      { label: '{G}', art: 'ilora', voice: 'girl', line: 'Thank you!' },
+      { label: 'Nora', art: 'bun', voice: 'strangerF', line: 'Tea, please.' },
+    ] },
+    options: ['{B}', '{G}', 'Nora'], answer: 'Nora',
+    fewerDrop: ['{B}'],
+    variants: [
+      pick('{B}', '{B} halını soruşur, çay istəmir.', ex('Nora — Tea, please.', '{B} “Hi! How are you?” dedi: salam verib halını soruşur. Nora “Tea, please.” dedi: çay istəyir.', 'Tea, please. — çay, zəhmət olmasa.', 'Tea, please.'), 'hearing'),
+      pick('{G}', '{G} təşəkkür edir: çayını artıq alıb.', ex('Nora — Tea, please.', '{G} “Thank you!” dedi: təşəkkür edir. Xahiş edən Noradır: “Tea, please.”', 'Thank you! — təşəkkür; please — xahiş.', 'Tea, please.'), 'hearing'),
+    ],
+    review: {
+      screen: 'L1.kime', title: 'Çayı ona ver',
+      why: 'Tea, please — çay istəyir.',
+      hint: 'Kim nəsə istəyir? Xahiş edəndə deyilən sözə qulaq as.',
+      prompt: 'Kursda fasilədə çay paylayırsan, sinidə bir fincan qalıb.\nKim çay istəyir? Dinlə və çayı ona ver.',
+      give: { place: 'course', item: 'tea', thanks: 'Thanks!', narrowNote: 'Kim xahiş edir? Diqqətlə dinlə.', people: [
+        { label: 'Nora', art: 'bun', voice: 'strangerF', line: 'Tea, please.' },
+        { label: '{B}', art: 'lamir', voice: 'boy', line: 'Thank you!' },
+        { label: '{G}', art: 'ilora', voice: 'girl', line: "You're welcome." },
+      ] },
+      options: ['Nora', '{B}', '{G}'], answer: 'Nora',
+      fewerDrop: ['{G}'],
+      variants: [
+        pick('{B}', '{B} təşəkkür edir: çayını artıq alıb.', ex('Nora — Tea, please.', '{B} “Thank you!” dedi: təşəkkür edir. Xahiş edən Noradır: “Tea, please.”', 'Thank you! — təşəkkür; please — xahiş.', 'Tea, please.'), 'hearing'),
+        pick('{G}', '{G} təşəkkürə cavab verir.', ex('Nora — Tea, please.', '{G} “You’re welcome.” dedi: təşəkkürə cavab verir. Xahiş edən Noradır.', 'You’re welcome. — dəyməz; please — xahiş.', 'Tea, please.'), 'hearing'),
+      ],
+    },
+  },
+  // R1 “Kimə?” (d6_c06, old “Səhnədə tap”): notes at the course evening — the guest whose name is not known gets the
+  // polite question, an apology gets “No problem.”, the one coming in a greeting.
+  d6_c06: {
+    type: 'drag', screen: 'R1.kime', title: 'Qeydləri qonaqlara ver',
+    why: 'Adı bilinməyənə nəzakətli sual, üzrə “Eybi yox”, gələnə salam.',
+    hint: 'Qonağa bax: adı bilinmir, üzr istəyir, yoxsa yenicə gəlib?',
+    prompt: 'Kursun axşam görüşüdür. {G} qonaqlara qısa qeydlər yazıb.\nHər qeydi uyğun qonağa ver.',
+    people: [{ id: 'ali', label: 'Ali' }, { id: 'nora', label: 'Nora' }, { id: 'badge', label: 'Ad kartı boş olan qonaq' }],
+    guests: { ali: { art: 'curly', says: 'Sorry!' }, nora: { art: 'bun', door: 'in' }, badge: { art: 'glasses', blankBadge: true } },
+    chips: ['Hello!', "Excuse me, what's your name?", 'No problem.'],
+    answers: { ali: 'No problem.', nora: 'Hello!', badge: "Excuse me, what's your name?" },
+    helpPlace: 'nora',
+    variants: [
+      fieldOf('ali', 'Ali üzr istəyir. Üzrə cavab verilir.',
+        ex('Ali — No problem.', '“Sorry!” deyənə “No problem.” ilə cavab verilir — “Eybi yox”.', 'Sorry! — No problem.', 'No problem.'), 'reply'),
+      fieldOf('nora', 'Nora qapıdan indicə girir. Ona ilk deyilən söz lazımdır.',
+        ex('Nora — Hello!', 'Gələn adamı əvvəl salamlayırlar.', 'Hello! — gələnə ilk söz.', 'Hello!'), 'reply'),
+      fieldOf('badge', 'Bu qonağın adı bilinmir: kartı boşdur.',
+        ex("Ad kartı boş olan qonaq — Excuse me, what's your name?", 'Tanımadığın adamın diqqətini “Excuse me” ilə çəkib adını soruşursan.', "Excuse me + What's your name?", "Excuse me, what's your name?"), 'polite'),
+    ],
+    review: {
+      screen: 'R1.kime', title: 'Qeydləri qonaqlara ver',
+      why: 'Təşəkkürə “Dəyməz”, üzrə “Eybi yox”, adı bilinməyənə nəzakətli sual.',
+      hint: 'Qonağa bax: təşəkkür edir, üzr istəyir, yoxsa adı bilinmir?',
+      prompt: 'Görüş davam edir. {G} qonaqlara yenə qeyd yazıb.\nHər qeydi uyğun qonağa ver.',
+      people: [{ id: 'badge', label: 'Ad kartı boş olan qonaq' }, { id: 'ali', label: 'Ali' }, { id: 'nora', label: 'Nora' }],
+      guests: { badge: { art: 'glasses', blankBadge: true }, ali: { art: 'curly', says: 'Thank you!' }, nora: { art: 'bun', says: "I'm sorry!" } },
+      chips: ['No problem.', "Excuse me, what's your name?", "You're welcome."],
+      answers: { badge: "Excuse me, what's your name?", ali: "You're welcome.", nora: 'No problem.' },
+      helpPlace: 'ali',
+      variants: [
+        fieldOf('badge', 'Bu qonağın adı bilinmir: kartı boşdur.',
+          ex("Ad kartı boş olan qonaq — Excuse me, what's your name?", 'Tanımadığın adamın diqqətini “Excuse me” ilə çəkib adını soruşursan.', "Excuse me + What's your name?", "Excuse me, what's your name?"), 'polite'),
+        fieldOf('ali', 'Ali təşəkkür edir. Təşəkkürə cavab verilir.',
+          ex("Ali — You're welcome.", '“Thank you!” deyənə “You’re welcome.” ilə cavab verilir.', 'Thank you! — You’re welcome.', "You're welcome."), 'reply'),
+        fieldOf('nora', 'Nora üzr istəyir. Üzrə cavab verilir.',
+          ex('Nora — No problem.', '“I’m sorry!” deyənə “No problem.” ilə cavab verilir — “Eybi yox”.', 'Sorry! — No problem.', 'No problem.'), 'reply'),
+      ],
+    },
+  },
+  // R1.cavabsiz (d6_c08, old gap “Excuse me, ___ your name?”): in the course chat Lamir's apology to İlora is left
+  // without “No problem”; review: the party chat, Lamir's question to Nora.
+  d6_c08: {
+    type: 'choice', screen: 'R1.cavabsiz', title: 'Cavabsız qalan mesaj',
+    why: '{B} {G:dat} üzr istədi, amma {G} hələ cavab verməyib.',
+    hint: 'Hər mesaj kimə yazılıb? Hansına cavab gəlib, yoxla.',
+    prompt: 'Kurs çatında bir mesaj cavabsız qalıb.\nOnu tap və toxun.',
+    chatPick: { group: 'Kurs', members: 3, lines: [
+      chatLine('B', '{B}', 'Sorry, {NE:G}!'),
+      chatLine('other', 'Nora', 'Thank you, {NE:G}!'),
+      chatLine('G', '{G}', "You're welcome, Nora!"),
+    ] },
+    options: ['Sorry, {NE:G}!', 'Thank you, {NE:G}!', "You're welcome, Nora!"], answer: 'Sorry, {NE:G}!',
+    fewerDrop: ["You're welcome, Nora!"],
+    variants: [
+      pick('Thank you, {NE:G}!', 'Noranın təşəkkürünə {G} cavab verib.', ex('{B} — Sorry, {NE:G}!', 'Nora təşəkkür etdi, {G} “You’re welcome” yazdı. {B:gen} üzrünə isə {G} hələ “No problem” yazmayıb.', 'Sorry! — cavab gözləyir: No problem.', 'Sorry! — No problem.'), 'reply'),
+      pick("You're welcome, Nora!", '{G:gen} mesajı cavabdır — Noranın təşəkkürünə.', ex('{B} — Sorry, {NE:G}!', '{G} Noraya cavab verdi. Cavabsız qalan {B:gen} üzrüdür.', 'Sorry! — cavab gözləyir: No problem.', 'Sorry! — No problem.'), 'reply'),
+    ],
+    review: {
+      screen: 'R1.cavabsiz', title: 'Cavabsız qalan mesaj',
+      why: '{B} Noradan halını soruşdu, amma Nora ona cavab verməyib.',
+      hint: 'Hər mesaj kimə yazılıb? Hansına cavab gəlib, yoxla.',
+      prompt: 'Ad günü çatında bir mesaj cavabsız qalıb.\nOnu tap və toxun.',
+      chatPick: { group: 'Ad günü', members: 3, lines: [
+        chatLine('G', '{G}', "I'm sorry, Nora!"),
+        chatLine('B', '{B}', 'Hi, Nora! How are you?'),
+        chatLine('other', 'Nora', 'No problem, {NE:G}!'),
+      ] },
+      options: ["I'm sorry, Nora!", 'Hi, Nora! How are you?', 'No problem, {NE:G}!'], answer: 'Hi, Nora! How are you?',
+      fewerDrop: ['No problem, {NE:G}!'],
+      variants: [
+        pick("I'm sorry, Nora!", '{G:gen} üzrünə Nora cavab verib.', ex('{B} — Hi, Nora! How are you?', '{G} üzr istədi, Nora “No problem” yazdı. {B:gen} sualına isə Nora cavab verməyib.', 'How are you? — necəsən? Cavab gözləyir.', 'How are you?'), 'reply'),
+        pick('No problem, {NE:G}!', 'Noranın mesajı cavabdır — {G:gen} üzrünə.', ex('{B} — Hi, Nora! How are you?', 'Nora {G:gen} üzrünə cavab verdi. Cavabsız qalan {B:gen} “How are you?” sualıdır.', 'How are you? — necəsən? Cavab gözləyir.', 'How are you?'), 'reply'),
+      ],
+    },
+  },
+  // W1.cavab (d6_c10): the old card word for word; the stranger's wrong message (emoji only) and his “Sorry!”.
+  d6_c10: writeOver(lesson6, 'd6_c10', 'W1.cavab',
+    { partner: 'Tanımadığın oğlan', from: 'other', voice: 'strangerM', lines: [{ from: 'other', voice: 'strangerM', text: '🍕🍕🍕' }, { from: 'other', voice: 'strangerM', text: 'Sorry!' }], reply: 'Thanks!' },
+    { partner: '{G}', from: 'G', lines: [{ from: 'G', text: "I'm sorry!" }], reply: 'Thanks!' }),
+  // S1.cavab (d6_c11): İlora drops your pen and says sorry; the task text no longer quotes her line.
+  d6_c11: speakOver(lesson6, 'd6_c11', 'S1.cavab', {
+    prompt: 'Dərsdə {G} təsadüfən sənin qələmini yerə saldı.\nO sənə nəsə deyir. Ona cavab ver.', channel: 'face', reply: 'Thanks!',
+    situation: oneAnswer('{G}', ['No problem.']),
+  }, {
+    prompt: '{G} kafedəki görüşə gecikdi. İndicə gəlib masaya oturur.\nO sənə nəsə deyir. Ona cavab ver.', channel: 'face', reply: 'Thanks!',
+    situation: oneAnswer('{G}', ['No problem.']),
+  }),
+  // S1.basla (d6_c12): you made the mistake and speak first; İlora's reply is the old card's.
+  d6_c12: speakOver(lesson6, 'd6_c12', 'S1.basla', {
+    prompt: 'Növbədə təsadüfən {G:gen} ayağına basdın.\n{G} sənə baxır. Ona nə deyirsən?', channel: 'face',
+    situation: oneAnswer('{G}', ['Sorry!', "I'm sorry!"]),
+  }, {
+    prompt: 'Kitabxanada səhvən {G:gen} kitabını yerə saldın.\n{G} sənə baxır. Ona nə deyirsən?', channel: 'face',
+    situation: oneAnswer('{G}', ["I'm sorry!", 'Sorry!']),
+  }),
+  // d6_p3 (pool, old choice “Cavab ver”): the course chat — İlora's thanks to Lamir waits; review: Lamir's apology.
+  d6_p3: {
+    type: 'choice', screen: 'R1.cavabsiz', title: 'Cavabsız qalan mesaj',
+    why: '{G} {B:dat} təşəkkür etdi, amma {B} hələ cavab verməyib.',
+    hint: 'Hər mesaj kimə yazılıb? Hansına cavab gəlib, yoxla.',
+    prompt: 'Bu gün kurs çatında bir mesaj cavabsız qalıb.\nOnu tap və toxun.',
+    chatPick: { group: 'Kurs', members: 3, lines: [
+      chatLine('other', 'Nora', 'Sorry, {NE:B}!'),
+      chatLine('G', '{G}', 'Thanks, {NE:B}!'),
+      chatLine('B', '{B}', 'No problem, Nora!'),
+    ] },
+    options: ['Sorry, {NE:B}!', 'Thanks, {NE:B}!', 'No problem, Nora!'], answer: 'Thanks, {NE:B}!',
+    fewerDrop: ['No problem, Nora!'],
+    variants: [
+      pick('Sorry, {NE:B}!', 'Noranın üzrünə {B} cavab verib.', ex('Thanks, {NE:B}!', 'Nora üzr istədi, {B} “No problem” yazdı. {G:gen} təşəkkürünə isə {B} hələ cavab verməyib.', 'Thanks! — cavab gözləyir: You’re welcome.', 'Thanks!'), 'reply'),
+      pick('No problem, Nora!', '{B:gen} mesajı cavabdır — Noranın üzrünə.', ex('Thanks, {NE:B}!', '{B} Noraya cavab verdi. Cavabsız qalan {G:gen} təşəkkürüdür.', 'Thanks! — cavab gözləyir: You’re welcome.', 'Thanks!'), 'reply'),
+    ],
+    review: {
+      screen: 'R1.cavabsiz', title: 'Cavabsız qalan mesaj',
+      why: '{B} {G:dat} üzr istədi, amma {G} hələ cavab verməyib.',
+      hint: 'Hər mesaj kimə yazılıb? Hansına cavab gəlib, yoxla.',
+      prompt: 'Ev tapşırığı çatında bir mesaj cavabsız qalıb.\nOnu tap və toxun.',
+      chatPick: { group: 'Ev tapşırığı', members: 3, lines: [
+        chatLine('G', '{G}', 'Thank you, Nora!'),
+        chatLine('B', '{B}', "I'm sorry, {NE:G}!"),
+        chatLine('other', 'Nora', "You're welcome, {NE:G}!"),
+      ] },
+      options: ['Thank you, Nora!', "I'm sorry, {NE:G}!", "You're welcome, {NE:G}!"], answer: "I'm sorry, {NE:G}!",
+      fewerDrop: ["You're welcome, {NE:G}!"],
+      variants: [
+        pick('Thank you, Nora!', '{G:gen} təşəkkürünə Nora cavab verib.', ex("I'm sorry, {NE:G}!", '{G} təşəkkür etdi, Nora “You’re welcome” yazdı. {B:gen} üzrünə isə {G} hələ cavab verməyib.', 'Sorry! — cavab gözləyir: No problem.', "I'm sorry!"), 'reply'),
+        pick("You're welcome, {NE:G}!", 'Noranın mesajı cavabdır — {G:gen} təşəkkürünə.', ex("I'm sorry, {NE:G}!", 'Nora {G:dat} cavab verdi. Cavabsız qalan {B:gen} üzrüdür.', 'Sorry! — cavab gözləyir: No problem.', "I'm sorry!"), 'reply'),
+      ],
+    },
+  },
 };

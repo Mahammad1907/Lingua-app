@@ -15,6 +15,6 @@ export const SCREENS_ON: Record<number, boolean> = { 1: true, 6: true };
 /** Faza 3 (19 Dec 2026): Bölmə 1 lesson groups being moved onto V2 wait here until their group is checked. One line
  *  per group agent (parallel work, no shared line). */
 const F3_D13: string[] = [];
-const F3_D56: string[] = ['d5_c06', 'd5_c07', 'd5_c10', 'd5_c11', 'd5_c12', 'd5_c13', 'd5_p1', 'd5_p2', 'd5_p3'];
+const F3_D56: string[] = ['d5_c06', 'd5_c07', 'd5_c10', 'd5_c11', 'd5_c12', 'd5_c13', 'd5_p1', 'd5_p2', 'd5_p3', 'd6_c02', 'd6_c06', 'd6_c08', 'd6_c10', 'd6_c11', 'd6_c12', 'd6_p3'];
 const F3_D78: string[] = [];
 export const SCREENS_WAITING: ReadonlySet<string> = new Set<string>([...F3_D13, ...F3_D56, ...F3_D78]);

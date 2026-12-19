@@ -405,6 +405,10 @@ const NEW_CONTENT = {
   d5_p1: 'W1.cavab pool (Faza 3, owner 19 Dec 2026): the choice “Nə deyirsən?” becomes a written thanks.',
   d5_p2: 'W1.sesli pool (Faza 3, owner 19 Dec 2026): the choice “Cavab ver” becomes a written reply to İlora’s voice message.',
   d5_p3: 'W1.qaralama pool (Faza 3, owner 19 Dec 2026): the gap “Thank ___!” becomes a draft to fix.',
+  d6_c02: 'L1.kime (Faza 3, owner 19 Dec 2026): the recall match becomes giving the last tea to the one who asks (please).',
+  d6_c06: 'R1.kime (Faza 3, owner 19 Dec 2026): the scene choice becomes İlora’s notes (Excuse me + name, No problem, Hello).',
+  d6_c08: 'R1.cavabsiz (Faza 3, owner 19 Dec 2026): the gap choice becomes the unanswered apology in the course chat.',
+  d6_p3: 'R1.cavabsiz pool (Faza 3, owner 19 Dec 2026): the choice “Cavab ver” becomes the unanswered thanks in the course chat.',
   u6d2_c07: 'S2.hazirla (owner, 17 Dec 2026, v3/S2_plan.md): the choice card becomes a spoken question and an act (voice + act).',
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
