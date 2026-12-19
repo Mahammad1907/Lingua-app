@@ -412,8 +412,8 @@ export const unit1Screens: Record<string, ScreenOverride> = {
   // R1 “Hara / hansı” (Faza 2, package B; CSV d8_c13): the old “Cavab cütü” match becomes the poster's reply put under
   // the comment it answers (R1Post.tsx). The existing cast only (AGENTS 26; no Tessa before Bölmə 4, no Ali / Murad —
   // BIRTALK §2 16a): Lamir posts and replies; the young man with curly hair (unnamed, in the photo: he met Lamir there),
-  // İlora (thanks) and Nora (“Sorry! 😢”: she was not there) comment. The photo for now: the party room with the curly
-  // young man (shared art); the owner's `party_photo` (İlora, Lamir and him) replaces it. Nothing is heard before the
+  // İlora (thanks) and Nora (“Sorry! 😢”: she was not there) comment. The photo: the owner's `party_photo` (İlora, Lamir and
+  // him — all three, so it points at no one comment; it replaced the party room with only the curly young man). Nothing is heard before the
   // answer. Waits in SCREENS_WAITING.
   d8_c13: {
     type: 'choice', screen: 'R1.hara', title: 'Cavabı şərhə apar',
@@ -424,7 +424,7 @@ export const unit1Screens: Record<string, ScreenOverride> = {
       { from: 'G', name: '{G}', text: 'Thank you! 🎉' },
       { from: 'other', name: 'Qıvrımsaç oğlan', text: 'Nice to meet you! 🙂' },
       { from: 'other', name: 'Nora', text: 'Sorry! 😢' },
-    ], post: { from: 'B', name: '{B}', photo: 'party', people: ['curly'] }, reply: { from: 'B', name: '{B}', text: 'You too!' } },
+    ], post: { from: 'B', name: '{B}', photo: 'party_group', people: [] }, reply: { from: 'B', name: '{B}', text: 'You too!' } },
     options: ['Thank you! 🎉', 'Nice to meet you! 🙂', 'Sorry! 😢'], answer: 'Nice to meet you! 🙂',
     // Kömək: Nora's comment goes dark — the two polite words stay to think about.
     fewerDrop: ['Sorry! 😢'],

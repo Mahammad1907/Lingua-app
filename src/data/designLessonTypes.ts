@@ -144,7 +144,7 @@ export interface ChoiceTask extends BaseTask {
   chatPick?: { group: string; members: number; lines: { from: Who; name: string; text: string; face?: 'bun' }[];
     /** R1 “Hara / hansı” (Faza 2, R1Post.tsx): the lines are comments under a photo `post`; `reply` is the poster's answer
      *  the learner puts under the comment it belongs to (the options are the comments). */
-    post?: { from: Who; name: string; photo: 'party' | 'cafe'; people: ('curly' | 'glasses' | 'bun')[] };
+    post?: { from: Who; name: string; photo: 'party' | 'cafe' | 'party_group'; people: ('curly' | 'glasses' | 'bun')[] };
     reply?: { from: Who; name: string; text: string } };
   /** R1 “Son vəziyyət” (Faza 2, R1Son.tsx): `from` writes `lines` (the learner's own line `mine`), changing their mind once;
    *  the options are the things on the counter (R1_SON_ITEMS keys), the answer the thing of the LAST plan. */

@@ -136,6 +136,11 @@ Yoxlandı: ölçü, şəffaflıq (4 prop həqiqi alfa, kənarı kəsildi), kanon
 | #4 `train_3cars` | `assets/art/props/train_3cars.webp` | 1518×299 şəffaf, 63 | A L1.ferq `u2d3a_c12` |
 | #6 `code_card_blank` | `assets/art/props/code_card_blank.webp` | 699×350 şəffaf, 20 | C S1.sekil `u2d3a_c04` |
 | #7 `form_sheet_blank` | `assets/art/props/form_sheet_blank.webp` | 693×993 şəffaf, 28 | D W1.forma `u2d5_c05` |
+**Qoşulma qərarı (19 Dek 2026, kod oxunaraq; məcburi qoşulmadı):**
+- `party_photo` → **qoşuldu**, `d8_c13` (R1.hara). Əvvəl şəkildə yalnız qıvrımsaç gənc vardı (ziyafət otağı + bir fiqur), bu da cavab şərhinin müəllifinə işarə edirdi. İndi şəkildə üçü birlikdədir (İlora, Lamir, qıvrımsaç gənc), heç bir şərhi önə çəkmir; hazır fotodur, fon üstünə fiqur qoyulmur. `R1Post.tsx`-ə `party_group` yeri əlavə edildi (yeni funksiya deyil, mövcud foto qutusu). `check-screens`: qrup şəklinin üstünə fiqur qoyulmur, yer şəklində 1–2 fiqur qalır (yoxlama zəiflədilmədi, yeni hal ayrıca tutulur). Təkrar (`review`) İloranın kafe şəklidir, olduğu kimi qaldı.
+- `form_sheet_blank` → **istifadə edilmir (hələlik)**. W1.forma-da forma interfeys elementidir (`FormSheet`: başlıq, “First name / Last name” yazılmış sahələr, yazı qutuları; qayda 24-də UI kodda qalır). Boş vərəq şəkli ya formanı təkrarlayardı, ya da yazı qutularını şəklin xətlərinə uyğunlaşdırmaq lazım gələrdi. Bu, yeni vizual mexanizm olardı, həm də 5 ölçüdə (xüsusən 360×640) sığma riski yaradardı. Pedaqoji fayda da yoxdur: şəkil heç bir məlumat vermir. Kitabxanada qalır (DE/RU və gələcək səhnələr üçün).
+- `buses_3` → **istifadə edilmir (indi)**. Sifariş `u2d1b_c08` üçün idi (Bölmə 2, “düz avtobusa toxun”). Bu tapşırıq Bölmə 2-nin köçürülməsinə (Faza 4) aiddir. R1.son pilotu `u6d8_c10`-da piştaxta + sini səhnəsidir. Avtobus səhnəsi R1.son-un ayrıca düzülüşünü tələb edir: dayanacaq fonu, 3 avtobus, lövhələrdə rəqəm UI etiketi kimi (şəkildə yazı yoxdur). Faza 4-də `u2d1b_c08` köçürüləndə qoşulacaq; yeni rejim və ya funksiya deyil.
+
 Kod istifadə edəndə tətbiqə düşür. Növbəti: Paket 3 (Bölmə 2, Faza 4) — aşağıda.
 
 **Paket 3 (Faza 4 — Bölmə 2 üçün, sonra):** #13 `bg_course_hallway`, #14 `bg_gym_lockers`, #15 `locker_lock_blank`, #16 `bg_gym_reception`, #17 `docs_blank_8`, #18 `key_tags_4`, #19 `bg_hotel_room`, #20 `bg_airport_board`, #21 `mats_numbered_blank_4`.

@@ -73,7 +73,9 @@ const SCREEN_RULES = {
     if (!c?.post || !c?.reply) return [...out, 'R1.hara = şəkil postu (chatPick.post) + cavab (chatPick.reply)'];
     if (c.reply.from !== c.post.from || c.reply.name !== c.post.name) out.push('cavabı şəkli qoyan özü yazır (reply = post-un sahibi)');
     if (!c.reply.text.trim()) out.push('cavabın mətni yoxdur');
-    if (!c.post.people.length || c.post.people.length > 2) out.push('şəkildə 1–2 adam olur');
+    // A ready group photo (party_group) holds its people itself; a place photo gets 1–2 figures over it.
+    if (c.post.photo === 'party_group') { if (c.post.people.length) out.push('hazır qrup şəklinin üstünə fiqur qoyulmur'); }
+    else if (!c.post.people.length || c.post.people.length > 2) out.push('şəkildə 1–2 adam olur');
     if (c.lines.some(l => l.name === c.post.name)) out.push('şəkli qoyan öz postuna şərh yazmır');
     return out;
   },
@@ -614,7 +616,8 @@ fails('çatsız R1.cavabsiz tutulmalıdır', { ...chat, chatPick: undefined }, '
 const post = Object.values(list1).find(o => o.screen === 'R1.hara');
 fails('postsuz R1.hara tutulmalıdır', { ...post, chatPick: { ...post.chatPick, post: undefined } }, 'şəkil postu');
 fails('başqasının cavabı tutulmalıdır', { ...post, chatPick: { ...post.chatPick, reply: { ...post.chatPick.reply, name: 'Nora', from: 'other' } } }, 'reply = post-un sahibi');
-fails('adamsız şəkil tutulmalıdır', { ...post, chatPick: { ...post.chatPick, post: { ...post.chatPick.post, people: [] } } }, 'şəkildə 1–2 adam');
+fails('adamsız şəkil tutulmalıdır', { ...post, chatPick: { ...post.chatPick, post: { ...post.chatPick.post, photo: 'party', people: [] } } }, 'şəkildə 1–2 adam');
+fails('qrup şəklinin üstündə fiqur tutulmalıdır', { ...post, chatPick: { ...post.chatPick, post: { ...post.chatPick.post, photo: 'party_group', people: ['curly'] } } }, 'qrup şəklinin üstünə');
 fails('öz postuna şərh tutulmalıdır', { ...post, chatPick: { ...post.chatPick, lines: [...post.chatPick.lines.slice(1), { from: post.chatPick.post.from, name: post.chatPick.post.name, text: post.options[0] }] } }, 'öz postuna şərh');
 fails('şərh olmayan cavab tutulmalıdır', { ...post, answer: 'Bye!' }, 'cavab çatın mesajı deyil');
 fails('cavabı söndürən Kömək (R1.hara) tutulmalıdır', { ...post, fewerDrop: [post.answer] }, 'çatın səhv mesajı deyil');
