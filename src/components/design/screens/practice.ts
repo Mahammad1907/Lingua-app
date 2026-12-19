@@ -35,7 +35,10 @@ export const PRACTICE: Record<ScreenMode, boolean> = { 'R1.kime': true, 'R1.cava
   // (src/utils/screens/dialogue.ts); S2's wrong action is practice inside its own flow (src/utils/screens/askAct.ts).
   'S1.cavab': false, 'S1.basla': false, 'S1.novbe': false, 'S3.budaq': false, 'S2.hazirla': false,
   // L1 “Hazırla” (Faza 1): as L1 “Kimə?” — the counter starts again, a practice miss puts the right things on the tray.
-  'L1.hazirla': true };
+  'L1.hazirla': true,
+  // Faza 2 W1: a written message in a chat practises like W1.cavab; the two-field screens (W1.iki thread, W1.forma)
+  // keep the old two-field flow, which has no practice try.
+  'W1.ilk': true, 'W1.sekil': true, 'W1.xeber': true, 'W1.iki': false, 'W1.forma': false };
 
 /** The learner's sentence with the checker's spelling fixes (“im fine” → “I'm fine”), to be read aloud as a model. */
 export function fixSpelling(text: string, fixes?: { before: string; after: string }[]): string {

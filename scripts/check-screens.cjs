@@ -338,6 +338,8 @@ const SCREEN_RULES_MORE = {
   },
 };
 Object.assign(SCREEN_RULES, SCREEN_RULES_MORE);
+// Faza 2 W1 modes (package D): rules and broken-copy tests in their own file.
+const W1F2 = require('./lib/screens-w1-faza2.cjs')({ L, resolveNames }); Object.assign(SCREEN_RULES, W1F2.rules);
 /** W1.cavab / W1.qaralama: a written reply to a TEXT message in a chat (no voice message, nothing heard first). */
 function w1TextProblems(mode, t0) {
   if (t0.type !== 'write') return [`${mode} = write`];
@@ -399,6 +401,8 @@ const NEW_CONTENT = {
   d4_c08: 'S1.novbe (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the “Dinlə və təkrarla” drill becomes your turn after two people talk.',
   u6d5_c08: 'L1.hazirla (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the dialog gap becomes a heard order put on the tray.',
   u6d2_c07: 'S2.hazirla (owner, 17 Dec 2026, v3/S2_plan.md): the choice card becomes a spoken question and an act (voice + act).',
+  // Faza 2 W1 (owner approved coding 19 Dec 2026, FAZA2_ISBOLGUSU; CSV plan; waiting — SCREENS_WAITING):
+  d1_c04: 'W1.ilk (Faza 2): the reply to a 👋 becomes the first message in an empty chat; review in the course group chat.',
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
 const SAME_CONTENT = { 'W1.sesli': [[], []], 'W1.cavab': [[], []], 'W1.qaralama': [[], []], 'S1.cavab': [S1_NEW_TEXT, S1_NEW_KEYS], 'S1.basla': [S1_NEW_TEXT, S1_NEW_KEYS], 'S3.budaq': [S3_NEW_TEXT, S3_NEW_KEYS] };
@@ -881,7 +885,8 @@ sharedFails('screen-siz override tutulmalıdır', { [id0]: { ...kime, screen: un
 }
 // Switch rules: a broken withScreens must be caught (it changes a card without override / loses the progress).
 {
-  const raw = rawDesignLessons.find(l => (l.unit ?? 1) === Number(unit1) && l.cards.some(c => list1[c.id]));
+  // A lesson with an override that is shown (a waiting one keeps the old card, so nothing could be caught there).
+  const raw = rawDesignLessons.find(l => (l.unit ?? 1) === Number(unit1) && l.cards.some(c => list1[c.id] && !SCREENS_WAITING.has(c.id)));
   const catches = (what, ws, needle) => assert.ok(switchProblems(raw, allOn, ws).some(e => e.includes(needle)), `${what} (“${needle}”)`);
   assert.equal(switchProblems(raw, allOn).length, 0, 'düzgün withScreens keçməlidir');
   catches('override olmayan kartı dəyişən withScreens', (l, on) => { const a = withScreens(l, on); return { ...a, cards: a.cards.map(c => list1[c.id] ? c : { ...c }) }; }, 'override olmayan kart dəyişib');
@@ -1087,6 +1092,8 @@ errors.push(...facePeople(onLessons, SPEAK_STRANGER));
   const dl = fs.readFileSync(path.join(__dirname, '../src/components/design/DesignLesson.tsx'), 'utf8');
   assert.ok(/const sceneKey = isSecondVersion\(/.test(dl), 'S1 səhnəsinin açarı isSecondVersion ilə seçilməlidir');
 }
+
+W1F2.tests({ screenProblems, overrides: SCREEN_OVERRIDES, withScreens, rawDesignLessons, allOn });
 
 if (errors.length) { console.error(`check-screens: ${errors.length} FAIL\n  ${errors.join('\n  ')}`); process.exit(1); }
 console.log(`check-screens: ok — ${Object.values(SCREEN_OVERRIDES).reduce((n, l) => n + Object.keys(l).length, 0)} override (açar ON/OFF yoxlandı), tətbiqdə ${shown} V2 tapşırığı, irəliləmə köhnə kartla eynidir`);
