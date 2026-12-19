@@ -88,7 +88,8 @@
    "text": "Bye!",
    "say": "Bye.",
    "sources": [
-    "a1_en_b1_v2_d3/d3_c12/review"
+    "a1_en_b1_v2_d3/d3_c12/review",
+    "a1_en_b1_v2_d1/d1_c11b"
    ]
   },
   {
@@ -368,7 +369,9 @@
    "text": "Hello!",
    "say": "Hello.",
    "sources": [
-    "a1_en_b1_v2_d2/d2_c05/review"
+    "a1_en_b1_v2_d2/d2_c05/review",
+    "a1_en_b1_v2_d1/d1_c11b",
+    "a1_en_b1_v2_d2/d2_c08"
    ]
   },
   {
@@ -380,7 +383,8 @@
     "a1_en_b1_v2_d4/d4_p1/review",
     "a1_en_b1_v2_d4/d4_p2/review",
     "a1_en_b1_v2_d5/d5_c09/review",
-    "a1_en_b1_v2_d7/d7_c11"
+    "a1_en_b1_v2_d7/d7_c11",
+    "a1_en_b1_v2_d7/d7_c13"
    ]
   },
   {
@@ -460,7 +464,8 @@
    "say": "Hi.",
    "sources": [
     "a1_en_b1_v2_d2/d2_c05",
-    "a1_en_b5_d3/u5d3_c10"
+    "a1_en_b5_d3/u5d3_c10",
+    "a1_en_b1_v2_d1/d1_c11b"
    ]
   },
   {
@@ -801,7 +806,8 @@
    "say": "I'm fine, thanks.",
    "sources": [
     "a1_en_b1_v2_d4/d4_c05",
-    "a1_en_b1_v2_d4/d4_p3/review"
+    "a1_en_b1_v2_d4/d4_p3/review",
+    "a1_en_b1_v2_d7/d7_c13"
    ]
   },
   {
@@ -4216,7 +4222,8 @@
     "a1_en_b1_v2_d1/d1_c03",
     "a1_en_b1_v2_d1/d1_c05/review",
     "a1_en_b1_v2_d1/d1_c11a",
-    "a1_en_b5_d4/u5d4_c08/review"
+    "a1_en_b5_d4/u5d4_c08/review",
+    "a1_en_b1_v2_d1/d1_c11b/review"
    ]
   },
   {
@@ -4246,7 +4253,8 @@
     "a1_en_b1_v2_d4/d4_p2",
     "a1_en_b1_v2_d5/d5_c09",
     "a1_en_b1_v2_d8/d8_c10",
-    "a1_en_b1_exam/u1x_c07"
+    "a1_en_b1_exam/u1x_c07",
+    "a1_en_b1_v2_d7/d7_c13/review"
    ]
   },
   {
@@ -4430,7 +4438,8 @@
    "sources": [
     "a1_en_b1_v2_d4/d4_c10/review",
     "a1_en_b1_v2_d4/d4_c11/review",
-    "a1_en_b1_v2_d4/d4_p3"
+    "a1_en_b1_v2_d4/d4_p3",
+    "a1_en_b1_v2_d7/d7_c13/review"
    ]
   },
   {
@@ -6905,7 +6914,8 @@
    "say": "Bye, Lamir.",
    "sources": [
     "a1_en_b1_v2_d1/d1_c06",
-    "a1_en_b1_v2_d1/vocabulary"
+    "a1_en_b1_v2_d1/vocabulary",
+    "a1_en_b1_v2_d1/d1_c11b"
    ]
   },
   {
@@ -10584,7 +10594,8 @@
    "text": "Hi, Lamir!",
    "say": "Hi, Lamir.",
    "sources": [
-    "a1_en_b1_v2_d1/vocabulary"
+    "a1_en_b1_v2_d1/vocabulary",
+    "a1_en_b1_v2_d1/d1_c11b"
    ]
   },
   {
@@ -10686,7 +10697,9 @@
    "say": "Hi. I'm",
    "sources": [
     "a1_en_b1_v2_d8/d8_c07/review",
-    "a1_en_b1_exam/u1x_c03"
+    "a1_en_b1_exam/u1x_c03",
+    "a1_en_b1_v2_d2/d2_c08",
+    "a1_en_b1_v2_d2/d2_c08/review"
    ]
   },
   {

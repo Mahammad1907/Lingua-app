@@ -64,6 +64,7 @@ import { PrepareBoard } from './screens/L1Prepare';
 import { PREP_SERVER } from '../../data/screens/prepArt';
 import { answerLine, fixSpelling, offersPractice, PRACTICE_NOTE, revealed, usePractice } from './screens/practice';
 import { S3Dock, S3Result, S3Stage, useS3Talk } from './screens/S3Talk';
+import { S3_SCREENS } from '../../utils/screens/dialogueTurn';
 import { S2DoLine, S2Footer, S2Stage, s2Sheet, useS2Act } from './screens/S2Act';
 import { storeArgs } from '../../utils/screens/askAct';
 
@@ -854,7 +855,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
 
   // V2 S1 “Danış” (v3/S1_plan c.1): the partner's line plays once by itself when the card opens; the mic stays locked
   // while it plays. Cancelled when the card changes first (no sound from a card already left).
-  const sAuto = task?.type === 'voice' && task.screen === 'S1.cavab' && !task.repeat ? task.audio : undefined;
+  const sAuto = task?.type === 'voice' && (task.screen === 'S1.cavab' || task.screen === 'S1.ozun') && !task.repeat ? task.audio : undefined;
   useEffect(() => {
     if (!sAuto || audit) return;
     const id = setTimeout(() => speak(sAuto, 0.85), 450);
@@ -1662,7 +1663,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {audio && !dlg && !voiceBubble && !repeat && !callTask && !w1 ? <AudioPanel playing={playing} onPlay={() => speak(audio, 0.85, listeningTask)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, listeningTask); }}
         avatar={<Avatar who={task.heard?.who ?? quoteWho} size={48} />} sub={task.heard?.sub ?? listenChannel(task.prompt)}
         name={task.heard ? task.heard.name ?? (task.heard.who === 'other' ? 'Dostun' : `{${task.heard.who}}`) : quoteWho === 'other' ? 'Dostun' : `{${quoteWho}}`}
-        seconds={Math.round(audio.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.8)} /> : null}
+        seconds={Math.round((audio ?? '').split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.8)} /> : null}
       {callTask && task.type === 'choice' && task.callReact && single?.status === 'correct' ? (
         <View style={[s.callReact, shadow]}>
           <Avatar who={task.callReact.who} size={dense ? 30 : 34} />
@@ -2229,7 +2230,7 @@ function kindOf(task: { type: string; chat?: unknown; scene?: unknown; mode?: st
   // V2 screens (Codex, CODEX_MUZAKIRE_6_EKRAN.md “Ortaq çip”): the chip names the skill; R1 = Oxu.
   if (task.screen?.startsWith('R1.')) return { kind: 'Oxu', icon: 'doc' };
   // S1 and S3 are speaking (Danışıq), S2 acts on what it hears (Situasiya) — owner's S1→S3→S2 task, 17 Dec 2026.
-  if (isS1(task.screen as never) || task.screen === 'S3.budaq') return { kind: 'Danışıq', icon: 'mic' };
+  if (isS1(task.screen as never) || S3_SCREENS.includes(task.screen ?? '')) return { kind: 'Danışıq', icon: 'mic' };
   if (task.screen === 'S2.hazirla') return { kind: 'Situasiya', icon: 'mic' };
   if (listening && task.callKind) return { kind: 'Zəng', icon: 'phone' };
   if (listening) return { kind: 'Dinləmə', icon: 'play' };

@@ -5,7 +5,8 @@
 // the dialogue still runs to the closing line. The result (and the partner texts) appear only once the closing ends.
 // Tests: scripts/check-screen-dialogue.cjs.
 
-export type SpeakerLine = { speaker: string; text: string };
+/** `rate`: the speech rate the line is played at (speak(): 0.85 normal) — S3.temir's fast first line and slow repeat. */
+export type SpeakerLine = { speaker: string; text: string; rate?: number };
 
 /** A partner line. `branches` picks the text by the tag of the learner's previous answer; `text` is the default. */
 /** `onlyBranch`: said only when a branch matches the last answer's tag, else the step is left out (d4_c12: “OK, thanks!”
@@ -13,7 +14,9 @@ export type SpeakerLine = { speaker: string; text: string };
 export type PartnerStep = SpeakerLine & { kind: 'partner'; branches?: Record<string, string>; onlyBranch?: boolean };
 
 /** A learner turn. `graded` defaults to true. `repair` = what the partner says before a practice repeat ("Sorry?"). */
-export type LearnerStep = { kind: 'learner'; id: string; graded?: boolean; repair?: SpeakerLine };
+export type LearnerStep = { kind: 'learner'; id: string; graded?: boolean; repair?: SpeakerLine;
+  /** S3.temir: the turn is left out when the last answer had this tag (the learner already answered it); it is then not graded. */
+  skipOn?: string };
 
 export type DialogueStep = PartnerStep | LearnerStep;
 
@@ -105,7 +108,7 @@ function freshTurns(spec: DialogueSpec): Record<string, TurnRecord> {
 
 function partnerText(p: PartnerStep, tag: string | undefined): SpeakerLine {
   const text = tag !== undefined && p.branches && Object.prototype.hasOwnProperty.call(p.branches, tag) ? p.branches[tag] : p.text;
-  return { speaker: p.speaker, text };
+  return { speaker: p.speaker, text, ...(p.rate ? { rate: p.rate } : {}) };
 }
 
 /** Enter step `i` (or finish the dialogue when past the end). */
@@ -120,6 +123,8 @@ function enter(s: DialogueState, i: number): DialogueState {
   const st = s.spec.turns[i];
   if (st.kind === 'partner' && st.onlyBranch && !(s.lastTag !== undefined && st.branches && Object.prototype.hasOwnProperty.call(st.branches, s.lastTag))) return enter(s, i + 1);
   if (st.kind === 'partner') return { ...base, phase: 'partner', line: partnerText(st, s.lastTag), micOpen: false };
+  // A turn already answered earlier (its skipOn tag) is left out and does not count (S3.temir: the direct answer).
+  if (st.skipOn && s.lastTag === st.skipOn) return enter(setTurn(s, st.id, { graded: false }), i + 1);
   return { ...base, phase: 'learner', line: null, micOpen: true };
 }
 
@@ -137,6 +142,8 @@ export function validateDialogue(spec: DialogueSpec): string[] {
     else if (s.onlyBranch && !Object.keys(s.branches ?? {}).length) errors.push('an onlyBranch line needs branches');
   }
   if (!ids.size) errors.push('dialogue has no learner turn');
+  const firstTurn = t.find(s => s.kind === 'learner') as LearnerStep | undefined;
+  if (firstTurn?.skipOn) errors.push('the first learner turn cannot be skipped');
   return errors;
 }
 

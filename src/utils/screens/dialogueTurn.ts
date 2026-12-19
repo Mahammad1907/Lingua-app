@@ -6,13 +6,16 @@ import { joinSituation, partsMissing, situationParts, type Graded } from '../des
 import type { DialogueSpec } from './dialogue';
 
 type Talk = VoiceTask & { dialogue: NonNullable<VoiceTask['dialogue']> };
-export const isTalk = (t: unknown): t is Talk => Boolean(t && (t as VoiceTask).type === 'voice' && (t as VoiceTask).screen === 'S3.budaq' && (t as VoiceTask).dialogue);
+/** The S3 “Mini dialoq” modes (Faza 2 paket C: S3.temir — the partner speaks too fast, the learner asks for it again;
+ *  S3.baslat — the learner opens and closes the talk). */
+export const S3_SCREENS: readonly string[] = ['S3.budaq', 'S3.temir', 'S3.baslat'];
+export const isTalk = (t: unknown): t is Talk => Boolean(t && (t as VoiceTask).type === 'voice' && S3_SCREENS.includes((t as VoiceTask).screen ?? '') && (t as VoiceTask).dialogue);
 
 /** The reducer's spec: the partner speaks as “P” (one stranger's voice, check-screens). */
 export const specOf = (task: Talk): DialogueSpec => ({
   turns: task.dialogue.steps.map(st => st.kind === 'partner'
-    ? { kind: 'partner' as const, speaker: 'P', text: st.text, branches: st.branches, onlyBranch: st.onlyBranch }
-    : { kind: 'learner' as const, id: st.id, ...(st.repair ? { repair: { speaker: 'P', text: st.repair } } : {}) }),
+    ? { kind: 'partner' as const, speaker: 'P', text: st.text, branches: st.branches, onlyBranch: st.onlyBranch, ...(st.rate ? { rate: st.rate } : {}) }
+    : { kind: 'learner' as const, id: st.id, ...(st.repair ? { repair: { speaker: 'P', text: st.repair } } : {}), ...(st.skipOn ? { skipOn: st.skipOn } : {}) }),
 });
 
 export const turnOf = (task: Talk, id: string) => task.dialogue.steps.find((st): st is { kind: 'learner' } & DialogueTurnData => st.kind === 'learner' && st.id === id);

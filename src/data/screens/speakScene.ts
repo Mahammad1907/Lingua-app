@@ -15,6 +15,9 @@ export const SPEAK_PLACE: Record<string, keyof typeof TABLE_PLACE> = {
   'u6d4_c08@review': 'office', // the review: a colleague at the office (18 Dec 2026: the HD office, no silhouette)
   d4_c12: 'cafe', // S3: the new café worker (owner, 18 Dec 2026: one face, one person — the apron face is “Kafe işçisi”)
   'd4_c12@review': 'cafe', // the review: after class at the same café
+  d7_c13: 'course', // S3.temir: Lamir (the review: İlora) at the course — too fast first, then slowly
+  d1_c11b: 'cafe', // S3.baslat: the learner opens and closes the talk with Lamir (the review: İlora) at the café
+  'd2_c08@review': 'cafe', // S1.ozun: İlora comes to the learner's café table (the main card: Lamir's close face at the course)
 };
 
 /** A partner without a character of their own, drawn at the table: the pose (TABLE_ART) for the card. Their voice must

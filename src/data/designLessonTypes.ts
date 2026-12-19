@@ -63,9 +63,14 @@ export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli' | 'L1.kime'
    *  answers, `reply`); S1.novbe — two people at a table talk first (`overheard`), then it is the learner's turn. */
   | 'S1.cavab' | 'S1.basla' | 'S1.novbe' | 'S3.budaq' | 'S2.hazirla'
   /** Faza 1 (owner, 18 Dec 2026): L1 “Hazırla” — a hidden dialog is heard, the learner puts on the tray what was ordered. */
-  | 'L1.hazirla';
+  | 'L1.hazirla'
+  /** Faza 2 paket C: S1.ozun — the learner says something true about themself (their own name, age, country…). */
+  | 'S1.ozun'
+  /** Faza 2 paket C: S3.temir — the partner speaks too fast, the learner asks again; S3.baslat — the learner opens and closes the talk. */
+  | 'S3.temir' | 'S3.baslat';
 /** The V2 S1 “Danış” modes (one screen, three ways the talk starts). */
-export const S1_MODES: readonly ScreenMode[] = ['S1.cavab', 'S1.basla', 'S1.novbe'];
+export const S1_MODES: readonly ScreenMode[] = ['S1.cavab', 'S1.basla', 'S1.novbe',
+  'S1.ozun'];
 export const isS1 = (screen?: ScreenMode) => Boolean(screen && S1_MODES.includes(screen));
 /** The W1 “Yaz” screens: a chat, the answer typed and sent with ↑ (no Yoxla). */
 export const W1_SCREENS: readonly ScreenMode[] = ['W1.sesli', 'W1.cavab', 'W1.qaralama'];
@@ -228,12 +233,14 @@ export interface AskActData {
 export interface DialogueTurnData { id: string; rule: PacketRule; variants: Variant[]; samples: string[]; parts?: SituationSpec['parts'];
   tags?: Record<string, string>; /** What the partner says before a practice repeat of this turn (“Sorry?”). */ repair?: string;
   /** The role card's reason line lights up on this turn (it is what the turn answers to). */ reasonLit?: boolean;
-  /** Kömək's first step for this turn (never the answer). */ hint: string }
+  /** Kömək's first step for this turn (never the answer). */ hint: string;
+  /** S3.temir: left out when the last answer had this tag (the learner already answered it). */ skipOn?: string }
 export interface DialogueSpecData {
   /** The role card: who the partner is, the learner's mood and reason (Azerbaijani; no English answer in it). */
   role: { name: string; mood: string; reason: string };
   steps: ({ kind: 'partner'; text: string; /** by the tag of the learner's last answer */ branches?: Record<string, string>;
-    /** said only when a branch matches (else the step is left out) */ onlyBranch?: boolean } | ({ kind: 'learner' } & DialogueTurnData))[];
+    /** said only when a branch matches (else the step is left out) */ onlyBranch?: boolean;
+    /** S3.temir: played at this speech rate (0.85 normal): the fast first line, the slow repeat */ rate?: number } | ({ kind: 'learner' } & DialogueTurnData))[];
 }
 export interface SituationSpec {
   /** Who speaks, shown under the partner's line (no character), e.g. “Kafe işçisi”. */

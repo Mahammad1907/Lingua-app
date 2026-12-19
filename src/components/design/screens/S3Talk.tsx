@@ -14,6 +14,7 @@ import type { DialogueTurnData, VoiceTask } from '../../../data/designLessonType
 import { SPEAK_PLACE, SPEAK_STRANGER } from '../../../data/screens/speakScene';
 import { TABLE_PLACE, TABLE_RATIO } from '../../../data/screens/tableArt';
 import { situationParts, type Graded } from '../../../utils/designLesson';
+import { resolveNames } from '../../../config/characters';
 import { dialogueReducer, initDialogue, type DialogueAction, type DialogueState } from '../../../utils/screens/dialogue';
 import { isTalk, judgeTurn, specOf, turnOf } from '../../../utils/screens/dialogueTurn';
 import { dropTake } from '../../../utils/screens/ownTake';
@@ -25,7 +26,7 @@ import Icon from '../Icons';
 import { ArtReport, useArtFit } from '../fit';
 import { AudioBar, Capsule } from '../parts';
 import { Avatar } from '../TaskScreens';
-import { StrangerPose } from '../TalkingFace';
+import { Seat, StrangerPose } from '../TalkingFace';
 import { HANDS_X, TableFront, tableUnder } from './TableScene';
 import { d, font, talk as tk } from '../theme';
 
@@ -112,12 +113,17 @@ export function useS3Talk(o: {
   // ---- partner lines: played through the lesson's speak; the line ends on its onEnd — done, stopped by a newer play of
   // it, or failed (an audio error is never the learner's mistake). A line cut by leaving the screen is played again with
   // its ▶ (its bubble stays).
-  const playLine = (rate = 0.85) => {
+  // A line keeps its own rate when it is played or heard again (S3.temir: the fast line stays fast — asking is the task).
+  const rateOf = (line: string) => {
+    const step = task?.dialogue.steps.find(x => x.kind === 'partner' && x.text === line);
+    return step?.kind === 'partner' && step.rate ? step.rate : 0.85;
+  };
+  const playLine = (rate?: number) => {
     if (!st || st.phase !== 'partner' || !st.line) return;
     const seq = st.seq;
     if (o.audit) { apply([{ type: 'partnerEnd', seq }]); return; } // screen check: silent, the talk moves on at once
     setAux({ mouth: st.line.text });
-    o.sayLine(st.line.text, rate, () => apply([{ type: 'partnerEnd', seq }], () => ({ mouth: '' })));
+    o.sayLine(st.line.text, rate ?? st.line.rate ?? 0.85, () => apply([{ type: 'partnerEnd', seq }], () => ({ mouth: '' })));
   };
   /** Another of her lines (no talk step); a newer sound reports no end, so every other sound calls `quiet`. */
   const sayPartner = (line: string, rate: number) => { setAux({ mouth: line }); o.sayLine(line, rate, () => setAux({ mouth: '' })); };
@@ -206,14 +212,14 @@ export function useS3Talk(o: {
     const c = cur; if (!c) return;
     if (c.st.phase === 'partner') { playLine(rate); return; }
     const last = c.aux.lines[c.aux.lines.length - 1];
-    if (last) { apply([{ type: 'replay' }]); sayPartner(last, rate ?? 0.85); }
+    if (last) { apply([{ type: 'replay' }]); sayPartner(last, rate ?? rateOf(last)); }
   };
   /** A revealed line again, in the partner's voice (each ▶ its own line). While her line is still the talk's step
    *  (the closing line plays with the bubbles shown), ▶ plays that step again with its end, so the talk never stalls. */
   const replayLine = (line: string) => {
     const c = cur; if (!c) return;
     if (c.st.phase === 'partner') { playLine(); return; }
-    apply([{ type: 'replay' }]); sayPartner(line, 0.85);
+    apply([{ type: 'replay' }]); sayPartner(line, rateOf(line));
   };
   const restart = () => { o.stopAudio(); dropTakes(); apply([{ type: 'restartPractice' }], () => ({ ...freshAux(), started: true })); };
 
@@ -222,6 +228,8 @@ export function useS3Talk(o: {
     place: TABLE_PLACE[SPEAK_PLACE[task.id] ?? 'course'],
     // The pictured partner (one face, one person — owner, 18 Dec 2026); check-screens requires one for every S3 card.
     art: SPEAK_STRANGER[task.id] ?? 'cafeman',
+    // S3.temir / S3.baslat: a character is the partner (İlora or Lamir at the table, their own face layers and voice).
+    who: task.speaker === 'G' || task.speaker === 'B' ? task.speaker : undefined,
     answer, onFinal, onRecording, pass, help, replay, replayLine, restart, setAux, quiet,
     sample: (id: string) => turnOf(task, id)?.samples[0] ?? '',
   } : null;
@@ -253,7 +261,7 @@ export function S3Stage({ t, playing, rate, onRate, recording, small, keyboard }
    *  owner rule 25, 18 Dec 2026 — no longer fixed at its smallest). */ small: boolean; keyboard: boolean }) {
   const art = useArtFit();
   const { st, aux, task } = t;
-  const role = task.dialogue.role;
+  const role = resolveNames(task.dialogue.role); // S3.temir / S3.baslat name a character ({B})
   // Its full height shrinks with the other pictures (the lesson's fitting, as TableFace); fixed at its smallest with the
   // keyboard up, and then out of the fitting.
   const report = useContext(ArtReport); const rid = useId();
@@ -277,7 +285,9 @@ export function S3Stage({ t, playing, rate, onRate, recording, small, keyboard }
   return <View style={[s.scene, { height: h }]} onLayout={e => { setW(e.nativeEvent.layout.width); if (!fixed) report?.(rid, e.nativeEvent.layout.height / Math.max(art, 0.01)); }}>
     <Image source={t.place} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
     <View style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <StrangerPose art={t.art} text={aux.mouth || (st.line?.text ?? aux.lines[aux.lines.length - 1] ?? '')} playing={playing && Boolean(aux.mouth)} height={ph} left={FIG_LEFT + figW / 2} top={FIG_TOP} listening={recording && st.phase === 'learner'} />
+      {t.who ? <Seat art={t.who === 'G' ? 'ilora' : 'lamir'} voice={t.who === 'G' ? 'girl' : 'boy'} line={aux.mouth || (st.line?.text ?? aux.lines[aux.lines.length - 1] ?? '')} playing={playing && Boolean(aux.mouth)}
+          smile={st.done && st.outcome !== 'wrong'} left={Math.round(FIG_LEFT + figW / 2 - (ph * TABLE_RATIO) / 2)} top={FIG_TOP} w={Math.round(ph * TABLE_RATIO)} h={ph} breathDelay={0} />
+        : <StrangerPose art={t.art} text={aux.mouth || (st.line?.text ?? aux.lines[aux.lines.length - 1] ?? '')} playing={playing && Boolean(aux.mouth)} height={ph} left={FIG_LEFT + figW / 2} top={FIG_TOP} listening={recording && st.phase === 'learner'} />}
       {w > 0 ? <TableFront w={w} table={tableUnder(w, tableTop, FIG_LEFT + figW / 2 + (HANDS_X[0] - 0.5) * ph * TABLE_RATIO, FIG_LEFT + figW / 2 + (HANDS_X[1] - 0.5) * ph * TABLE_RATIO)} /> : null}
     </View>
     <View style={[s.col, { left: FIG_LEFT + figW + COL_GAP }]}>
@@ -314,7 +324,7 @@ function Track({ t }: { t: S3Controller }) {
     const prev = steps[n - 1]?.x;
     const done = st.done || i < st.step, now = !st.done && i === st.step;
     if (n > 0) nodes.push(prev?.kind === 'learner' && x.kind === 'learner' ? <View key={`s${i}`} style={s.sep} /> : <View key={`l${i}`} style={[s.link, done || now ? s.linkDone : null]} />);
-    if (x.kind === 'partner') nodes.push(<View key={i} style={[s.node, !done && !now && s.nodeTodo, now && s.nodeNow]}><Avatar who="other" size={32} face={t.art} label={task.dialogue.role.name} /></View>);
+    if (x.kind === 'partner') nodes.push(<View key={i} style={[s.node, !done && !now && s.nodeTodo, now && s.nodeNow]}>{t.who ? <Avatar who={t.who} size={32} /> : <Avatar who="other" size={32} face={t.art} label={task.dialogue.role.name} />}</View>);
     else {
       const out = st.turns[x.id]?.outcome;
       const badge = !done || !out ? null : out === 'correct' || out === 'partial' ? 'ok' : out === 'wrong' ? 'no' : 'un';
