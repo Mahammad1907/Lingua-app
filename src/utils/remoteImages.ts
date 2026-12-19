@@ -1,4 +1,4 @@
-// Pictures of Bölmə 5+ (AGENTS rule 16, owner 18 Dec 2026): not inside the app. When a lesson of a unit opens, the unit's
+// Pictures of Bölmə 5+ (AGENTS rule 16, owner 18 Dec 2026) and the decor pictures of Bölmə 3–4 (owner 19 Dec 2026): not inside the app. When a lesson of a unit opens, the unit's
 // ready pictures are downloaded once into the cache and kept. Same pattern as src/utils/remoteAudio.ts (“.part” file,
 // 4 in parallel, stops after a few failures, tried again on the next lesson).
 //
