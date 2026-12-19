@@ -399,6 +399,9 @@ const NEW_CONTENT = {
   d4_c08: 'S1.novbe (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the “Dinlə və təkrarla” drill becomes your turn after two people talk.',
   u6d5_c08: 'L1.hazirla (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the dialog gap becomes a heard order put on the tray.',
   u6d2_c07: 'S2.hazirla (owner, 17 Dec 2026, v3/S2_plan.md): the choice card becomes a spoken question and an act (voice + act).',
+  // Faza 3 (owner, 19 Dec 2026 — Bölmə 1 onto the existing modes; group d1–d3, unit1_d1d3.ts):
+  d1_c07a: 'S1.basla (owner, 19 Dec 2026, Faza 3): the choice “Oxu və seç” becomes saying goodbye first to Lamir face to face.',
+  d1_p2: 'S1.basla pool (owner, 19 Dec 2026, Faza 3): the choice “Nə deyirsən?” becomes saying it first, face to face.',
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
 const SAME_CONTENT = { 'W1.sesli': [[], []], 'W1.cavab': [[], []], 'W1.qaralama': [[], []], 'S1.cavab': [S1_NEW_TEXT, S1_NEW_KEYS], 'S1.basla': [S1_NEW_TEXT, S1_NEW_KEYS], 'S3.budaq': [S3_NEW_TEXT, S3_NEW_KEYS] };
@@ -881,7 +884,8 @@ sharedFails('screen-siz override tutulmalıdır', { [id0]: { ...kime, screen: un
 }
 // Switch rules: a broken withScreens must be caught (it changes a card without override / loses the progress).
 {
-  const raw = rawDesignLessons.find(l => (l.unit ?? 1) === Number(unit1) && l.cards.some(c => list1[c.id]));
+  // A lesson with a LIVE override (one still waiting in SCREENS_WAITING is not swapped in, so it proves nothing here).
+  const raw = rawDesignLessons.find(l => (l.unit ?? 1) === Number(unit1) && l.cards.some(c => list1[c.id] && !SCREENS_WAITING.has(c.id)));
   const catches = (what, ws, needle) => assert.ok(switchProblems(raw, allOn, ws).some(e => e.includes(needle)), `${what} (“${needle}”)`);
   assert.equal(switchProblems(raw, allOn).length, 0, 'düzgün withScreens keçməlidir');
   catches('override olmayan kartı dəyişən withScreens', (l, on) => { const a = withScreens(l, on); return { ...a, cards: a.cards.map(c => list1[c.id] ? c : { ...c }) }; }, 'override olmayan kart dəyişib');
@@ -903,7 +907,7 @@ const voice = voiceLesson.cards.find(c => c.type === 'voice');
 const saved = SCREEN_OVERRIDES[unit1];
 SCREEN_OVERRIDES[unit1] = { [voice.id]: kime };
 try {
-  const fake = withScreens(voiceLesson, { [unit1]: true });
+  const fake = withScreens(voiceLesson, { [unit1]: true }, new Set()); // made-up override: nothing waits
   assert.equal(fake.cards.find(c => c.id === voice.id).type, 'drag', 'sınaq override-ı tətbiq olunmalıdır');
   assert.ok(L.lessonTaskIds(fake).optional.includes(voice.id), 'səs kartının yerinə gələn kart könüllü qalmalıdır (T4 B)');
   assert.deepEqual(L.lessonTaskIds(fake), L.lessonTaskIds(voiceLesson), 'irəliləmə köhnə kartla eyni qalmalıdır');
@@ -950,7 +954,8 @@ function sceneProblems(places, strangers, lessons) {
   return out;
 }
 // Checked on the lessons with every unit switched on: a unit switched off simply shows no V2 card (and no scene).
-const onLessons = rawDesignLessons.map(l => withScreens(l, allOn));
+// Waiting overrides too (SCREENS_WAITING): their scenes and faces are checked before they are let in.
+const onLessons = rawDesignLessons.map(l => withScreens(l, allOn, new Set()));
 errors.push(...sceneProblems(SPEAK_PLACE, SPEAK_STRANGER, onLessons));
 {
   const bad = (what, places, strangers, needle) => assert.ok(sceneProblems(places, strangers, onLessons).some(e => e.includes(needle)), `${what} (“${needle}” gözlənilirdi)`);

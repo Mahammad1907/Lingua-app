@@ -41,7 +41,7 @@ Dərs 1-in yeni ekranlara uyğunlaşdırılması təsdiqlənsə (layihə dəftə
 |---|---|---|---|---|
 | 1.11 | "Yeni söz: Hello / Hi" | Biri tanışını görüb salam verir (1.1-dən fərqli: küçədə) | `assets/lessons/d1/word-hello.webp` | ⏳ |
 | 1.12 | "Yeni söz: Goodbye / Bye" | Biri gedərkən arxaya dönüb əl yelləyir | `assets/lessons/d1/word-goodbye.webp` | ⏳ |
-| 1.13 | Kart 7A · "Səhnədə tap" | Kafe: oğlan qapıdan çıxır, dönüb əl yelləyir; qızlar masada əl yelləyir (heç kim gəlmir, yalnız gedir) | `assets/lessons/d1/cafe-door-scene.webp` |✅ |
+| 1.13 | Kart 7A · "Səhnədə tap" | Kafe: oğlan qapıdan çıxır, dönüb əl yelləyir; qızlar masada əl yelləyir (heç kim gəlmir, yalnız gedir) | `assets/lessons/d1/cafe-door-scene.webp` |✅ Faza 3: V2 d1_c07a (S1.basla) açıq olanda istifadə olunmur — yalnız köhnə kart |
 
 ## 2. Maskot
 

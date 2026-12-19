@@ -15,6 +15,9 @@ export const SPEAK_PLACE: Record<string, keyof typeof TABLE_PLACE> = {
   'u6d4_c08@review': 'office', // the review: a colleague at the office (18 Dec 2026: the HD office, no silhouette)
   d4_c12: 'cafe', // S3: the new café worker (owner, 18 Dec 2026: one face, one person — the apron face is “Kafe işçisi”)
   'd4_c12@review': 'cafe', // the review: after class at the same café
+  // Faza 3, Bölmə 1 Dərs 1 (unit1_d1d3.ts):
+  d1_c08: 'cafe', // İlora says goodbye at the café table in the evening
+  'd1_c08@review': 'course', // the review: after class at the course
 };
 
 /** A partner without a character of their own, drawn at the table: the pose (TABLE_ART) for the card. Their voice must

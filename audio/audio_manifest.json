@@ -88,7 +88,9 @@
    "text": "Bye!",
    "say": "Bye.",
    "sources": [
-    "a1_en_b1_v2_d3/d3_c12/review"
+    "a1_en_b1_v2_d3/d3_c12/review",
+    "a1_en_b1_v2_d1/d1_c07a",
+    "a1_en_b1_v2_d1/d1_p2"
    ]
   },
   {
@@ -3910,7 +3912,8 @@
    "sources": [
     "a1_en_b1_v2_d1/d1_c08/review",
     "a1_en_b1_v2_d1/d1_c11b",
-    "a1_en_b1_v2_d2/d2_c05"
+    "a1_en_b1_v2_d2/d2_c05",
+    "a1_en_b1_v2_d1/d1_c07a/review"
    ]
   },
   {
@@ -4216,7 +4219,8 @@
     "a1_en_b1_v2_d1/d1_c03",
     "a1_en_b1_v2_d1/d1_c05/review",
     "a1_en_b1_v2_d1/d1_c11a",
-    "a1_en_b5_d4/u5d4_c08/review"
+    "a1_en_b5_d4/u5d4_c08/review",
+    "a1_en_b1_v2_d1/d1_p2/review"
    ]
   },
   {

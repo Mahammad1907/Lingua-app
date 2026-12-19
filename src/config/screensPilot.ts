@@ -14,7 +14,7 @@ export const SCREENS_ON: Record<number, boolean> = { 1: true, 6: true };
 /** Faza 1 (18 Dec 2026): every new override waits here until the owner accepts the phase (FAZA1_PILOT_PLANI §6). */
 /** Faza 3 (19 Dec 2026): Bölmə 1 lesson groups being moved onto V2 wait here until their group is checked. One line
  *  per group agent (parallel work, no shared line). */
-const F3_D13: string[] = [];
+const F3_D13: string[] = ['d1_c05', 'd1_c07a', 'd1_c08', 'd1_c11a', 'd1_p2'];
 const F3_D56: string[] = [];
 const F3_D78: string[] = [];
 export const SCREENS_WAITING: ReadonlySet<string> = new Set<string>([...F3_D13, ...F3_D56, ...F3_D78]);
