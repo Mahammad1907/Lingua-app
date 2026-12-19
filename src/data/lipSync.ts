@@ -360,6 +360,7 @@ export const LIP_SYNC: Record<string, Partial<Record<LipRole, string>>> = {
   "Tea or juice?": { girl: 'X1B2E7X1O3B2X1E4B3X3B4X1' },
   "Tea or water?": { boy: 'X1B2E5O11A2B5X3' },
   "Tea! 🍵": { girl: 'X1B2X2E11X2' },
+  "Tea, please.": { strangerF: 'X1B3E8X2A2X2E11X3' },
   "Tea?": { girl: 'X1B3E9X1', boy: 'X1B2E10X2' },
   "Tessa, tea or coffee?": { girl: 'X2A4X2A3X12B2E6X2O5X2A3X2B1X4' },
   "Tessa, water?": { girl: 'X2A4X1A3B2X8O3A6O3X3' },

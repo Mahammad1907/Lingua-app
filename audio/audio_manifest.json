@@ -88,7 +88,9 @@
    "text": "Bye!",
    "say": "Bye.",
    "sources": [
-    "a1_en_b1_v2_d3/d3_c12/review"
+    "a1_en_b1_v2_d3/d3_c12/review",
+    "a1_en_b1_v2_d5/d5_c11",
+    "a1_en_b1_v2_d5/d5_c11/review"
    ]
   },
   {
@@ -460,7 +462,8 @@
    "say": "Hi.",
    "sources": [
     "a1_en_b1_v2_d2/d2_c05",
-    "a1_en_b5_d3/u5d3_c10"
+    "a1_en_b5_d3/u5d3_c10",
+    "a1_en_b1_v2_d5/d5_p1"
    ]
   },
   {
@@ -497,7 +500,9 @@
    "say": "Hi. How are you?",
    "sources": [
     "a1_en_b1_v2_d4/d4_c06",
-    "a1_en_b1_v2_d7/d7_c11/review"
+    "a1_en_b1_v2_d7/d7_c11/review",
+    "a1_en_b1_v2_d5/d5_c07/review",
+    "a1_en_b1_v2_d6/d6_c02"
    ]
   },
   {
@@ -1538,7 +1543,8 @@
     "a1_en_b1_v2_d5/d5_c11",
     "a1_en_b4_d1_2/u4d1_c10/review",
     "a1_en_b5_d1_2/u5d1_c28/review",
-    "a1_en_b5_exam/u5x_c05"
+    "a1_en_b5_exam/u5x_c05",
+    "a1_en_b1_v2_d6/d6_c02/review"
    ]
   },
   {
@@ -1898,7 +1904,9 @@
    "sources": [
     "a1_en_b1_v2_d5/d5_c12",
     "a1_en_b1_v2_d5/d5_c12/review",
-    "a1_en_b1_v2_d5/d5_p3/review"
+    "a1_en_b1_v2_d5/d5_p3/review",
+    "a1_en_b1_v2_d5/d5_c10",
+    "a1_en_b1_v2_d5/d5_p1"
    ]
   },
   {
@@ -1908,7 +1916,8 @@
    "say": "You're welcome.",
    "sources": [
     "a1_en_b1_v2_d5/d5_c06",
-    "a1_en_b1_v2_d6/d6_c02"
+    "a1_en_b1_v2_d6/d6_c02",
+    "a1_en_b1_v2_d5/d5_c07"
    ]
   },
   {
@@ -4216,7 +4225,8 @@
     "a1_en_b1_v2_d1/d1_c03",
     "a1_en_b1_v2_d1/d1_c05/review",
     "a1_en_b1_v2_d1/d1_c11a",
-    "a1_en_b5_d4/u5d4_c08/review"
+    "a1_en_b5_d4/u5d4_c08/review",
+    "a1_en_b1_v2_d5/d5_p1/review"
    ]
   },
   {
@@ -4440,7 +4450,8 @@
    "say": "I'm sorry.",
    "sources": [
     "a1_en_b1_v2_d6/d6_c11/review",
-    "a1_en_b1_v2_d8/d8_c13/review"
+    "a1_en_b1_v2_d8/d8_c13/review",
+    "a1_en_b1_v2_d6/d6_c10/review"
    ]
   },
   {
@@ -5404,7 +5415,8 @@
     "a1_en_b1_exam/u1x_c11",
     "a1_en_b5_d3_2/u5d3_c21",
     "a1_en_b5_d6/u5d6_c10",
-    "a1_en_b5_d6/u5d6_c11/review"
+    "a1_en_b5_d6/u5d6_c11/review",
+    "a1_en_b1_v2_d6/d6_c11"
    ]
   },
   {
@@ -5848,7 +5860,10 @@
    "say": "You're welcome.",
    "sources": [
     "a1_en_b1_v2_d5/d5_c06/review",
-    "a1_en_b1_v2_d5/d5_c08/review"
+    "a1_en_b1_v2_d5/d5_c08/review",
+    "a1_en_b1_v2_d5/d5_c07/review",
+    "a1_en_b1_v2_d5/d5_c10/review",
+    "a1_en_b1_v2_d5/d5_p1/review"
    ]
   },
   {
@@ -13289,7 +13304,9 @@
    "say": "I'm sorry.",
    "sources": [
     "a1_en_b1_v2_d6/d6_c05/review",
-    "a1_en_b1_v2_d6/d6_c12"
+    "a1_en_b1_v2_d6/d6_c12",
+    "a1_en_b1_v2_d6/d6_c12/review",
+    "a1_en_b1_v2_d6/d6_p3/review"
    ]
   },
   {
@@ -19446,6 +19463,8 @@
    "say": "Thank you. You're welcome.",
    "sources": [
     "a1_en_b1_v2_d5/d5_p2",
+    "a1_en_b1_v2_d5/d5_p2/review",
+    "a1_en_b1_v2_d5/d5_p3/review",
     "a1_en_b1_v2_d8/d8_c13/review"
    ]
   },
@@ -19549,7 +19568,9 @@
    "text": "Thanks! — You're welcome!",
    "say": "Thanks. You're welcome.",
    "sources": [
-    "a1_en_b1_v2_d5/d5_p2/review"
+    "a1_en_b1_v2_d5/d5_p2/review",
+    "a1_en_b1_v2_d5/d5_p2",
+    "a1_en_b1_v2_d5/d5_p3/review"
    ]
   },
   {
@@ -25642,7 +25663,8 @@
    "say": "I'm fine, thanks.",
    "sources": [
     "a1_en_b1_v2_d4/d4_c05/review",
-    "a1_en_b1_v2_d4/d4_p3"
+    "a1_en_b1_v2_d4/d4_p3",
+    "a1_en_b1_v2_d5/d5_c07"
    ]
   },
   {
@@ -27649,7 +27671,9 @@
    "text": "Tea, please.",
    "say": "Tea, please.",
    "sources": [
-    "a1_en_b1_v2_d5/d5_c08"
+    "a1_en_b1_v2_d5/d5_c08",
+    "a1_en_b1_v2_d6/d6_c02",
+    "a1_en_b1_v2_d6/d6_c02/review"
    ]
   },
   {
@@ -29676,7 +29700,8 @@
    "text": "Sorry!",
    "say": "Sorry.",
    "sources": [
-    "a1_en_b1_exam/u1x_c15"
+    "a1_en_b1_exam/u1x_c15",
+    "a1_en_b1_v2_d6/d6_c10"
    ]
   },
   {
@@ -29773,7 +29798,8 @@
    "text": "Thanks!",
    "say": "Thanks.",
    "sources": [
-    "a1_en_b3_d1_2/u3d1_c07/review"
+    "a1_en_b3_d1_2/u3d1_c07/review",
+    "a1_en_b1_v2_d6/d6_c10"
    ]
   },
   {

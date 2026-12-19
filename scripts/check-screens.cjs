@@ -439,6 +439,17 @@ const NEW_CONTENT = {
   d4_p3: 'L1.kime pool (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §2): the d4_c05 skill in the course lounge, another order and target.',
   d4_c08: 'S1.novbe (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the “Dinlə və təkrarla” drill becomes your turn after two people talk.',
   u6d5_c08: 'L1.hazirla (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the dialog gap becomes a heard order put on the tray.',
+  // Faza 3 d5–d6 (owner, 19 Dec 2026: Faza 3 approved; BUTUN_640_TAPSIRIQ_XERITESI / POOL_VE_REVIEW_XERITESI proposals).
+  d5_c06: 'R1.kime (Faza 3, owner 19 Dec 2026): the meaning match becomes İlora’s notes to the guests (thanks → You’re welcome).',
+  d5_c07: 'L1.kime (Faza 3, owner 19 Dec 2026): the choice “Cavabı seç” becomes giving tea to the helper — the one who answers the thanks.',
+  d5_c13: 'R1.cavabsiz (Faza 3, owner 19 Dec 2026): the reply-pair match becomes the unanswered thanks in the course chat.',
+  d5_p1: 'W1.cavab pool (Faza 3, owner 19 Dec 2026): the choice “Nə deyirsən?” becomes a written thanks.',
+  d5_p2: 'W1.sesli pool (Faza 3, owner 19 Dec 2026): the choice “Cavab ver” becomes a written reply to İlora’s voice message.',
+  d5_p3: 'W1.qaralama pool (Faza 3, owner 19 Dec 2026): the gap “Thank ___!” becomes a draft to fix.',
+  d6_c02: 'L1.kime (Faza 3, owner 19 Dec 2026): the recall match becomes giving the last tea to the one who asks (please).',
+  d6_c06: 'R1.kime (Faza 3, owner 19 Dec 2026): the scene choice becomes İlora’s notes (Excuse me + name, No problem, Hello).',
+  d6_c08: 'R1.cavabsiz (Faza 3, owner 19 Dec 2026): the gap choice becomes the unanswered apology in the course chat.',
+  d6_p3: 'R1.cavabsiz pool (Faza 3, owner 19 Dec 2026): the choice “Cavab ver” becomes the unanswered thanks in the course chat.',
   u6d2_c07: 'S2.hazirla (owner, 17 Dec 2026, v3/S2_plan.md): the choice card becomes a spoken question and an act (voice + act).',
   // Faza 2 W1 (owner approved coding 19 Dec 2026, FAZA2_ISBOLGUSU; CSV plan; waiting — SCREENS_WAITING):
   d1_c04: 'W1.ilk (Faza 2): the reply to a 👋 becomes the first message in an empty chat; review in the course group chat.',
