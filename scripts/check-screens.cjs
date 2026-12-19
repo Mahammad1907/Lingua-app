@@ -552,7 +552,6 @@ const NEW_CONTENT = {
   u3d3a_c07: 'Faza 5 A, R1.kime: the meaning match becomes your reply cards (nationality / country / greeting) handed to three guests.',
   u3d3a_c12: 'Faza 5 A, R1.cavabsiz: the order card becomes the unanswered “And you?” in the hostel group chat.',
   u3d4_c14: 'Faza 5 A, R1.kime: the meaning match becomes reply cards (Yes, I am / No, I’m not / the place) for three questions.',
-  u3d4_c13: 'Faza 5 A, R1.kime: the order card becomes reply cards (No, I’m not / Really? / Hello!) for three people.',
   u3d5b_c06: 'Faza 5 A, W1.ilk: the word tiles become a typed first message asking İlora “Is he from Russia?”.',
   u3d5b_c15: 'Faza 5 A, R1.cavabsiz: the meaning match becomes the unanswered he / she question in the kitchen chat.',
   u3d6_c13: 'Faza 5 A, W1.iki: the old two fields on the W1 screen; the order mistake gets kind order; the review gets its own thread.',

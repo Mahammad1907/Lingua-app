@@ -2,8 +2,9 @@
 // R1 tasks of Bölmə 3. Plan: docs/ekran-v2/faza5/EHTIYACLAR.md and the CSV rows (BUTUN_640_TAPSIRIQ_XERITESI.csv), read
 // against the code — the old cards of src/data/unit3 decide. Every id here waits in SCREENS_WAITING (Faza 5 A block).
 // Canon (owner, 19 Dec 2026): no Tessa in Bölmə 1–3; İlora and Lamir are from Baku, Azerbaijani (check-character-facts);
-// Ali = the curly-haired young man (from Turkey, as in the pool plan b3_d5_p1), Nora = the bun face, the woman with
-// glasses = “Yeni tanış”. Nora and the woman with glasses get no country here (a fact of theirs would be a story decision).
+// Ali = the curly-haired young man, Nora = the bun face, the woman with glasses = “Yeni tanış”. None of them gets a
+// country, nationality, age, job or family here (owner, 19 Dec 2026: no unapproved fact; Ali says only greetings and
+// questions). A line that states a country is said by an unnamed role in a chat, never with a face of the cast.
 // One-time people in a chat are written by their role (“Yeni qonaq”, “Hostel”), never with a face of the cast.
 // W1 and R1 are read and written: nothing is heard before the answer, so these tasks need no new recording.
 // Same-type W1.cavab overrides keep the old card's content word for word (check-screens SAME_CONTENT); only the chat's
@@ -311,21 +312,21 @@ export const unit3AScreens: Record<string, ScreenOverride> = {
       { text: "I'm from Azerbaijan. I'm Azerbaijan.", kind: 'meaning' }, nationRule('Azerbaijan', 'Azerbaijani'), nationDraft('Azerbaijan', 'Azerbaijani', "I'm from Azerbaijan. I'm Azerbaijani.")),
   },
   // R1.kime u3d3a_c07 (old “Kim nə dedi?” nationality meanings): at the hostel reception your replies are on cards; Ali
-  // says his nationality and asks yours (only one card names a nationality or place, so no card fits two people), Nora
+  // asks if you are Turkish (no fact of his; only one card names a nationality, so no card fits two people), Nora
   // says a kind word, the woman with glasses comes in. Review: the train, other roles.
   u3d3a_c07: {
     type: 'drag', screen: 'R1.kime', title: 'Kartları qonaqlara ver',
-    why: 'Millətini deyib “And you?” soruşana millətinlə cavab verilir.',
-    hint: 'Qonağa bax: millətini deyir, xoş söz deyir, yoxsa gəlir?',
+    why: 'Are you Turkish? sualına “xeyr” deyib millətini deyirsən.',
+    hint: 'Qonağa bax: millətini soruşur, xoş söz deyir, yoxsa gəlir?',
     prompt: 'Hostelin resepsiyasında qonaqlar səninlə tanış olur. Sən azərbaycanlısan. Cavablarını kartlara yazmısan.\nHər kartı uyğun qonağa ver.',
     people: [{ id: 'ali', label: 'Ali' }, { id: 'nora', label: 'Nora' }, { id: 'glasses', label: 'Yeni tanış' }],
-    guests: { ali: { art: 'curly', says: "I'm Turkish. And you?" }, nora: { art: 'bun', says: 'Nice to meet you!' }, glasses: { art: 'glasses', door: 'in' } },
-    chips: ["I'm Azerbaijani.", 'You too!', 'Hello!'],
-    answers: { ali: "I'm Azerbaijani.", nora: 'You too!', glasses: 'Hello!' },
+    guests: { ali: { art: 'curly', says: 'Hi! Are you Turkish?' }, nora: { art: 'bun', says: 'Nice to meet you!' }, glasses: { art: 'glasses', door: 'in' } },
+    chips: ["No, I'm Azerbaijani.", 'You too!', 'Hello!'],
+    answers: { ali: "No, I'm Azerbaijani.", nora: 'You too!', glasses: 'Hello!' },
     helpPlace: 'glasses',
     variants: [
-      fieldOf('ali', 'Ali millətini deyib və səndən də soruşur. Ona millətini de.',
-        ex("Ali — I'm Azerbaijani.", '“I’m Turkish. And you?” — o türkdür və sənin millətini soruşur.', "I'm Azerbaijani. — millət; I'm from Azerbaijan. — ölkə.", "I'm Turkish. And you? — I'm Azerbaijani."), 'reply'),
+      fieldOf('ali', 'Ali sənin türk olub-olmadığını soruşur. Sən azərbaycanlısan: “xeyr” de və millətini de.',
+        ex("Ali — No, I'm Azerbaijani.", '“Are you Turkish?” — o, sənin millətini soruşur. Sən türk deyilsən.', "I'm Azerbaijani. — millət; I'm from Azerbaijan. — ölkə.", "Are you Turkish? — No, I'm Azerbaijani."), 'reply'),
       fieldOf('nora', 'Nora xoş söz deyir. Xoş sözə qısa cavab verilir.',
         ex('Nora — You too!', '“Nice to meet you!” sözünə “You too!” ilə cavab verilir.', 'You too! — sənə də.', 'Nice to meet you! — You too!'), 'reply'),
       fieldOf('glasses', 'Bu qonaq qapıdan indicə girir. Gələnə ilk deyilən söz lazımdır.',
@@ -333,21 +334,21 @@ export const unit3AScreens: Record<string, ScreenOverride> = {
     ],
     review: {
       title: 'Kartları qonaqlara ver', screen: 'R1.kime',
-      why: 'Millətini deyib “And you?” soruşana millətinlə cavab verilir.',
-      hint: 'Adama bax: millətini deyir, xoş söz deyir, yoxsa gedir?',
+      why: 'Are you Turkish? sualına “xeyr” deyib millətini deyirsən.',
+      hint: 'Adama bax: millətini soruşur, xoş söz deyir, yoxsa gedir?',
       prompt: 'Qatarda yol yoldaşları səninlə tanış olur. Sən azərbaycanlısan. Cavablarını yenə kartlara yazmısan.\nHər kartı uyğun adama ver.',
       people: [{ id: 'nora', label: 'Nora' }, { id: 'glasses', label: 'Yeni tanış' }, { id: 'ali', label: 'Ali' }],
-      guests: { nora: { art: 'bun', door: 'out' }, glasses: { art: 'glasses', says: 'Nice to meet you!' }, ali: { art: 'curly', says: "I'm from Turkey. I'm Turkish. And you?" } },
-      chips: ['Bye!', 'You too!', "I'm Azerbaijani."],
-      answers: { nora: 'Bye!', glasses: 'You too!', ali: "I'm Azerbaijani." },
+      guests: { nora: { art: 'bun', door: 'out' }, glasses: { art: 'glasses', says: 'Nice to meet you!' }, ali: { art: 'curly', says: 'Hello! Are you Turkish?' } },
+      chips: ['Bye!', 'You too!', "No, I'm Azerbaijani."],
+      answers: { nora: 'Bye!', glasses: 'You too!', ali: "No, I'm Azerbaijani." },
       helpPlace: 'nora',
       variants: [
         fieldOf('nora', 'Nora çantası ilə gedir. Gedənə sağollaşırlar.',
           ex('Nora — Bye!', 'Gedən adama sağollaşma sözü deyilir.', 'Bye! — görüşənədək.', 'Bye!'), 'reply'),
         fieldOf('glasses', 'Bu qonaq xoş söz deyir. Xoş sözə qısa cavab verilir.',
           ex('Yeni tanış — You too!', '“Nice to meet you!” sözünə “You too!” ilə cavab verilir.', 'You too! — sənə də.', 'Nice to meet you! — You too!'), 'reply'),
-        fieldOf('ali', 'Ali millətini deyib və səndən də soruşur. Ona millətini de.',
-          ex("Ali — I'm Azerbaijani.", 'Ali “I’m Turkish” deyib, sonra “And you?” soruşur: sənin millətin.', "I'm Azerbaijani. — millət; I'm from Azerbaijan. — ölkə.", "I'm Turkish. And you? — I'm Azerbaijani."), 'reply'),
+        fieldOf('ali', 'Ali sənin türk olub-olmadığını soruşur. Sən azərbaycanlısan: “xeyr” de və millətini de.',
+          ex("Ali — No, I'm Azerbaijani.", 'Ali “Are you Turkish?” soruşur: sənin millətini. Sən türk deyilsən.', "I'm Azerbaijani. — millət; I'm from Azerbaijan. — ölkə.", "Are you Turkish? — No, I'm Azerbaijani."), 'reply'),
       ],
     },
   },
@@ -432,48 +433,8 @@ export const unit3AScreens: Record<string, ScreenOverride> = {
       ],
     },
   },
-  // R1.kime u3d4_c13 (old “Söhbəti sırala” Are you from Turkey? — No … Really? Me too!): your cards for the hostel kitchen:
-  // a surprise (Ali is from Turkey — his canon), a short no and a greeting. Nora and the woman with glasses get no fact.
-  // Review: the train carriage, other lines.
-  u3d4_c13: {
-    type: 'drag', screen: 'R1.kime', title: 'Kartları ver',
-    why: 'Təəccübə Really?, Are you [ölkə / millət]? sualına qısa cavab, gələnə salam.',
-    hint: 'Hər adamın sözünü sonuna qədər oxu.',
-    prompt: 'Hostelin mətbəxindəsən. Sən azərbaycanlısan, Bakıdansan.\nCavablarını kartlara yazmısan. Hər kartı uyğun adama ver.',
-    people: [{ id: 'ali', label: 'Ali' }, { id: 'nora', label: 'Nora' }, { id: 'glasses', label: 'Yeni tanış' }],
-    guests: { ali: { art: 'curly', says: "I'm from Turkey!" }, nora: { art: 'bun', door: 'in' }, glasses: { art: 'glasses', says: 'Hi! Are you from Turkey?' } },
-    chips: ["No, I'm not.", 'Really?', 'Hello!'],
-    answers: { ali: 'Really?', nora: 'Hello!', glasses: "No, I'm not." },
-    helpPlace: 'nora',
-    variants: [
-      fieldOf('ali', 'Ali Türkiyədəndir — bu sənin üçün yeni xəbərdir. Təəccüblə cavab ver.',
-        ex('Ali — Really?', 'Gözləmədiyin xəbərə Really? deyirsən.', 'Really? — təəccüb; Me too! — mən də.', "I'm from Turkey! — Really?"), 'reply'),
-      fieldOf('nora', 'Nora mətbəxə indicə girir. Gələnə ilk deyilən söz lazımdır.',
-        ex('Nora — Hello!', 'Gələn adamı əvvəl salamlayırlar.', 'Hello! — gələnə ilk söz.', 'Hello!'), 'reply'),
-      fieldOf('glasses', 'Bu qonaq Türkiyədən olub-olmadığını soruşur. Sən oradan deyilsən.',
-        ex("Yeni tanış — No, I'm not.", 'Are you from Turkey? sualına qısa “xeyr”: No, I’m not.', "No, I'm not. — xeyr; Yes, I am. — bəli.", "Are you from Turkey? — No, I'm not."), 'reply'),
-    ],
-    review: {
-      title: 'Kartları ver', screen: 'R1.kime',
-      why: 'Təəccübə Really?, Are you [ölkə / millət]? sualına qısa cavab, xoş sözə You too!',
-      hint: 'Hər adamın sözünü sonuna qədər oxu.',
-      prompt: 'Qatar vaqonunda yol yoldaşlarınla tanış olursan. Sən azərbaycanlısan, Bakıdansan.\nCavablarını kartlara yazmısan. Hər kartı uyğun adama ver.',
-      people: [{ id: 'glasses', label: 'Yeni tanış' }, { id: 'ali', label: 'Ali' }, { id: 'nora', label: 'Nora' }],
-      guests: { glasses: { art: 'glasses', says: 'Excuse me. Are you from Baku?' }, ali: { art: 'curly', says: "I'm from Turkey." }, nora: { art: 'bun', says: 'Nice to meet you!' } },
-      chips: ['You too!', 'Yes, I am.', 'Really?'],
-      answers: { glasses: 'Yes, I am.', ali: 'Really?', nora: 'You too!' },
-      helpPlace: 'nora',
-      variants: [
-        fieldOf('glasses', 'Bu qonaq Bakıdan olub-olmadığını soruşur. Sən Bakıdansan.',
-          ex('Yeni tanış — Yes, I am.', 'Are you from Baku? sualına qısa “bəli”: Yes, I am.', 'Yes, I am. — bəli; Really? — təəccüb.', 'Are you from Baku? — Yes, I am.'), 'reply'),
-        fieldOf('ali', 'Ali Türkiyədəndir — bu sənin üçün yeni xəbərdir. Təəccüblə cavab ver.',
-        ex('Ali — Really?', 'Gözləmədiyin xəbərə Really? deyirsən.', 'Really? — təəccüb; You too! — sənə də.', "I'm from Turkey. — Really?"), 'reply'),
-        fieldOf('nora', 'Nora xoş söz deyir. Xoş sözə qısa cavab verilir.',
-          ex('Nora — You too!', '“Nice to meet you!” sözünə “You too!” ilə cavab verilir.', 'You too! — sənə də; Really? — təəccüb.', 'Nice to meet you! — You too!'), 'reply'),
-      ],
-    },
-  },
-
+  // u3d4_c13 (old “Söhbəti sırala” … Really? Me too!) stays on the old screen: its surprise needs someone in the room to
+  // state a country, and every R1.kime guest is a cast face that may get no fact (owner, 19 Dec 2026).
   // ── Dərs 5 ──
   // W1.ilk u3d5b_c06 (old tiles “Is he from Russia?”): after the video call you ask İlora about the man on the screen.
   // Review: you ask Lamir about the woman in the hostel kitchen.
@@ -496,14 +457,14 @@ export const unit3AScreens: Record<string, ScreenOverride> = {
     prompt: 'Hostelin mətbəxinin çatında qonaqlar yeni gələnlər haqqında yazışır.\nBir sual cavabsız qalıb. Onu tap və toxun.',
     chatPick: { group: 'Mətbəx', members: 4, lines: [
       { from: 'B', name: '{B}', text: "Where's he from?" },
-      N('Ali', "He's from Iran."),
+      N('Hostel', "He's from Iran."),
       N('Yeni qonaq', 'Is she Turkish?'),
     ] },
     options: ["Where's he from?", "He's from Iran.", 'Is she Turkish?'], answer: 'Is she Turkish?',
     fewerDrop: ["He's from Iran."],
     variants: [
-      pick("Where's he from?", 'Ali cavab verib: o, İrandandır.', ex('Yeni qonaq — Is she Turkish?', '{B} kişi haqqında soruşdu, Ali “He’s from Iran.” yazdı. Qadın haqqında sual isə cavabsız qalıb.', 'Is she Turkish? — o türkdürmü? Cavab gözləyir.', 'Is she Turkish? — Yes, she is.'), 'reply'),
-      pick("He's from Iran.", 'Alinin mesajı cavabdır, sual deyil.', ex('Yeni qonaq — Is she Turkish?', 'Alinin mesajı {B:gen} sualına cavabdır. Cavabsız qalan qadın haqqında sualdır.', 'Is she Turkish? — o türkdürmü? Cavab gözləyir.', 'Is she Turkish? — Yes, she is.'), 'reply'),
+      pick("Where's he from?", 'Hostel cavab verib: o, İrandandır.', ex('Yeni qonaq — Is she Turkish?', '{B} kişi haqqında soruşdu, Hostel “He’s from Iran.” yazdı. Qadın haqqında sual isə cavabsız qalıb.', 'Is she Turkish? — o türkdürmü? Cavab gözləyir.', 'Is she Turkish? — Yes, she is.'), 'reply'),
+      pick("He's from Iran.", 'Hostelin mesajı cavabdır, sual deyil.', ex('Yeni qonaq — Is she Turkish?', 'Hostelin mesajı {B:gen} sualına cavabdır. Cavabsız qalan qadın haqqında sualdır.', 'Is she Turkish? — o türkdürmü? Cavab gözləyir.', 'Is she Turkish? — Yes, she is.'), 'reply'),
     ],
     review: {
       title: 'Cavabsız qalan sual', screen: 'R1.cavabsiz',
@@ -646,22 +607,22 @@ export const unit3AScreens: Record<string, ScreenOverride> = {
   // W1.cavab u3d8_c12: the old card word for word; the reaction is new.
   u3d8_c12: replyOver('u3d8_c12', '😊', 'Nice!'),
   // R1.cavabsiz u3d8_c11 (old “Cavab cütü” Do you speak Russian? / Are you from Iran? / Is he Turkish?): the party chat —
-  // the question about Ali got no answer. Review: the hostel kitchen, the question about a woman is left.
+  // the question about a man got no answer. Review: the hostel kitchen, the question about a woman is left.
   u3d8_c11: {
     type: 'choice', screen: 'R1.cavabsiz', title: 'Cavabsız qalan sual',
-    why: 'Nora “Is Ali Turkish?” soruşdu, amma ona heç kim cavab verməyib.',
+    why: 'Nora “Is he Turkish?” soruşdu, amma ona heç kim cavab verməyib.',
     hint: 'Hər suala kim cavab verib, yoxla.',
     prompt: 'Ziyafətdən sonra qonaqlar çatda yazışır.\nBir sual cavabsız qalıb. Onu tap və toxun.',
     chatPick: { group: 'Ziyafət', members: 5, lines: [
       N('Yeni qonaq', 'Do you speak Russian?'),
       { from: 'B', name: '{B}', text: 'Yes, a little.' },
-      N('Nora', 'Is Ali Turkish?'),
+      N('Nora', 'Is he Turkish?'),
     ] },
-    options: ['Do you speak Russian?', 'Yes, a little.', 'Is Ali Turkish?'], answer: 'Is Ali Turkish?',
+    options: ['Do you speak Russian?', 'Yes, a little.', 'Is he Turkish?'], answer: 'Is he Turkish?',
     fewerDrop: ['Yes, a little.'],
     variants: [
-      pick('Do you speak Russian?', '{B} cavab verib: bir az bilir.', ex('Nora — Is Ali Turkish?', 'Yeni qonaq dili soruşdu, {B} “Yes, a little.” yazdı. Noranın Ali haqqında sualı isə cavabsız qalıb.', 'Is Ali Turkish? — Ali türkdürmü? Cavab gözləyir.', 'Is Ali Turkish? — Yes, he is.'), 'reply'),
-      pick('Yes, a little.', '{B:gen} mesajı cavabdır, sual deyil.', ex('Nora — Is Ali Turkish?', '{B:gen} mesajı yeni qonağın sualına cavabdır. Cavabsız qalan Noranın sualıdır.', 'Is Ali Turkish? — Ali türkdürmü? Cavab gözləyir.', 'Is Ali Turkish? — Yes, he is.'), 'reply'),
+      pick('Do you speak Russian?', '{B} cavab verib: bir az bilir.', ex('Nora — Is he Turkish?', 'Yeni qonaq dili soruşdu, {B} “Yes, a little.” yazdı. Noranın kişi haqqında sualı isə cavabsız qalıb.', 'Is he Turkish? — o türkdürmü? Cavab gözləyir.', 'Is he Turkish? — Yes, he is.'), 'reply'),
+      pick('Yes, a little.', '{B:gen} mesajı cavabdır, sual deyil.', ex('Nora — Is he Turkish?', '{B:gen} mesajı yeni qonağın sualına cavabdır. Cavabsız qalan Noranın sualıdır.', 'Is he Turkish? — o türkdürmü? Cavab gözləyir.', 'Is he Turkish? — Yes, he is.'), 'reply'),
     ],
     review: {
       title: 'Cavabsız qalan sual', screen: 'R1.cavabsiz',
