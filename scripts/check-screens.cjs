@@ -542,6 +542,34 @@ const NEW_CONTENT = {
   // Faza 2 paket E (owner approved Faza 2 coding, 19 Dec 2026; FAZA2_ISBOLGUSU §2): the old voice card's rule, hint and
   // explanations stay word for word; the partner now answers and the learner acts on it. Waits in SCREENS_WAITING.
   d3_c10: 'S2.sec (Faza 2, 19 Dec 2026, FAZA2_ISBOLGUSU §2): the name question is answered and the right name card given (voice + act.pick).',
+  // Faza 5 A (W1, R1) — Bölmə 3 (owner, 19 Dec 2026: start the tasks that move with the existing modes; unit3_a.ts;
+  // waits in SCREENS_WAITING). AGENTS 13 review before release.
+  u3d1_c08: 'Faza 5 A, W1.qaralama: the gap choice from / at / is becomes the learner’s drafted reply “I’m at Baku.” to fix.',
+  u3d2b_c03: 'Faza 5 A, W1.ilk: the gap “I’m from ___ UK.” becomes a role-play first message in a group chat.',
+  u3d2b_c05: 'Faza 5 A, W1.qaralama: the option choice (the England) becomes a drafted role-play reply to fix.',
+  u3d2a_c16: 'Faza 5 A, R1.cavabsiz: the reply-pair match becomes the unanswered question in the hostel group chat.',
+  u3d3a_c05: 'Faza 5 A, W1.qaralama: the gap “I’m from Turkey. I’m ___.” becomes a draft with the country in the nationality’s place.',
+  u3d3a_c07: 'Faza 5 A, R1.kime: the meaning match becomes your reply cards (nationality / country / greeting) handed to three guests.',
+  u3d3a_c12: 'Faza 5 A, R1.cavabsiz: the order card becomes the unanswered “And you?” in the hostel group chat.',
+  u3d4_c14: 'Faza 5 A, R1.kime: the meaning match becomes reply cards (Yes, I am / No, I’m not / the place) for three questions.',
+  u3d4_c13: 'Faza 5 A, R1.kime: the order card becomes reply cards (No, I’m not / Really? / Hello!) for three people.',
+  u3d5b_c06: 'Faza 5 A, W1.ilk: the word tiles become a typed first message asking İlora “Is he from Russia?”.',
+  u3d5b_c15: 'Faza 5 A, R1.cavabsiz: the meaning match becomes the unanswered he / she question in the kitchen chat.',
+  u3d6_c13: 'Faza 5 A, W1.iki: the old two fields on the W1 screen; the order mistake gets kind order; the review gets its own thread.',
+  u3d7_c05: 'Faza 5 A, W1.ilk: the word tiles become a typed first message “Do you speak Russian?” to Lamir.',
+  u3d7_c07: 'Faza 5 A, R1.cavabsiz: the reply-pair match becomes the unanswered Do-question at the language table chat.',
+  u3d7_c11: 'Faza 5 A, W1.qaralama: the gap “No, I ___.” becomes a drafted “No, I’m not.” for a Do-question to fix.',
+  u3d7_c13: 'Faza 5 A, R1.kime: the order card becomes reply cards (Yes, I do / A little / No, I don’t) for three questions.',
+  u3d8_c11: 'Faza 5 A, R1.cavabsiz: the reply-pair match becomes the unanswered question in the party chat.',
+  b3_d1_p1: 'Faza 5 A, W1.cavab pool: the old pool choice becomes a written reply in a chat (POOL_VE_REVIEW_XERITESI).',
+  b3_d1_p2: 'Faza 5 A, W1.cavab pool: the old pool choice becomes a written reply in a chat (POOL_VE_REVIEW_XERITESI).',
+  b3_d4_p1: 'Faza 5 A, W1.cavab pool: the old pool choice becomes a written reply in a chat (POOL_VE_REVIEW_XERITESI).',
+  b3_d4_p2: 'Faza 5 A, W1.cavab pool: the old pool choice becomes a written reply in a chat (POOL_VE_REVIEW_XERITESI).',
+  b3_d4_p3: 'Faza 5 A, W1.cavab pool: the old pool choice becomes a written reply in a chat (POOL_VE_REVIEW_XERITESI).',
+  b3_d6_p1: 'Faza 5 A, W1.cavab pool: the old pool choice becomes a written reply in a chat (POOL_VE_REVIEW_XERITESI).',
+  b3_d7_p1: 'Faza 5 A, W1.cavab pool: the old pool choice becomes a written reply in a chat (POOL_VE_REVIEW_XERITESI).',
+  b3_d7_p2: 'Faza 5 A, W1.qaralama pool: the old pool choice becomes a written reply in a chat (POOL_VE_REVIEW_XERITESI).',
+  b3_d8_p1: 'Faza 5 A, W1.cavab pool: the old pool choice becomes a written reply in a chat (POOL_VE_REVIEW_XERITESI).',
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
 const SAME_CONTENT = { 'W1.sesli': [[], []], 'W1.cavab': [[], []], 'W1.qaralama': [[], []], 'S1.cavab': [S1_NEW_TEXT, S1_NEW_KEYS], 'S1.basla': [S1_NEW_TEXT, S1_NEW_KEYS], 'S3.budaq': [S3_NEW_TEXT, S3_NEW_KEYS] };
@@ -1529,6 +1557,7 @@ W1F2.tests({ screenProblems, overrides: SCREEN_OVERRIDES, withScreens, rawDesign
     unit2c: require('../src/data/screens/unit2c.ts').unit2PackC,
     l1u1: require('../src/data/screens/l1Faza2.ts').l1Unit1Screens,
     l1u2: require('../src/data/screens/l1Faza2.ts').l1Unit2Screens,
+    unit3a: require('../src/data/screens/unit3_a.ts').unit3AScreens,
   };
   for (const [u, list] of Object.entries(require('../src/data/screens/w1Faza2.ts').W1_FAZA2)) src[`w1_${u}`] = list;
   for (const [u, list] of Object.entries(require('../src/data/screens/askModes.ts').askModeScreens)) src[`ask_${u}`] = list;
