@@ -861,10 +861,13 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
   }, [cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // V2 S1.novbe (Faza 1, d4_c08): the two people at the table talk first — one line, a short pause, the other line, each
-  // in its own voice — once by itself when the card opens, again with ▶. Any other sound started meanwhile (the learner's
-  // ▶, “Yaz”, a new card) ends the run: the pause never starts the second line over it.
+  // in its own voice — when the learner presses ▶ (owner, 19 Dec 2026: no autoplay). Any other sound started meanwhile
+  // (the learner's ▶, “Yaz”, a new card) ends the run: the pause never starts the second line over it. The mic stays
+  // locked in the pause too (`talkGap`; while a line plays `playing` locks it), so it opens only when the whole talk has
+  // ended, was stopped or failed (owner, 19 Dec 2026).
   const overheard = task?.type === 'voice' && task.screen === 'S1.novbe' ? task.overheard : undefined;
   const talkRun = useRef(0);
+  const [talkGap, setTalkGap] = useState(false);
   const playTalk = () => {
     if (!overheard) return;
     const run = ++talkRun.current;
@@ -873,16 +876,14 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       const p = overheard.people[i];
       speak(p.line, 0.85, false, p.voice, ok => {
         const at = sequence.current;
-        if (ok) setTimeout(() => { if (sequence.current === at) step(i + 1); }, TALK_GAP);
+        if (!ok || i + 1 >= overheard.people.length) return;
+        setTalkGap(true);
+        setTimeout(() => { setTalkGap(false); if (sequence.current === at) step(i + 1); }, TALK_GAP);
       });
     };
     step(0);
   };
-  useEffect(() => {
-    if (!overheard || audit) return;
-    const id = setTimeout(playTalk, 450);
-    return () => { clearTimeout(id); talkRun.current += 1; };
-  }, [cardKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => { talkRun.current += 1; }, [cardKey]);
 
   // New words go into “Lüğətim” the moment they are first taught (no duplicates).
   useEffect(() => {
@@ -1821,7 +1822,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         {/* S1: the mic is locked while the partner speaks (any end of the sound — done, stopped, failed, watchdog — sets
             playing false and opens it); “Yaz” and “Kömək” sit beside it. */}
         <HoldToTalk onFinal={onSpoken} onRecording={onRecording} onBusyChange={setVoiceBusy} suspended={helpOpen || explainOpen || reportOpen || menuOpen || Boolean(ruleOpen)}
-          disabled={s1 && playing}
+          disabled={s1 && (playing || talkGap)}
           sides={s1 ? [<SideButton key="yaz" label="Yaz" icon="edit" onPress={() => { stopAudio(); setTyping(true); setText(''); setResult(null); setCollapsed(false); }} />,
             <SideButton key="komek" label="Kömək" icon="bulb" onPress={() => setHelpOpen(true)} disabled={!helpButton} />] : undefined} />
       </View> : null}

@@ -406,6 +406,71 @@
   "risk": "Eşidilən cümlə qəbul olunanların heç birinə bərabər deyil (fərziyyə Q7: müstəqil sayılır). Məzmun d4_c10-a yaxındır, amma burada sual qaytarılmır. Köhnə 'exact' qayda yoxdur, təbii hal cavabı qəbuldur. Proxy olmadan Yoxlanmadı (Q2). Yazılı əkiz: fərziyyə Q1."
  },
  {
+  "id": "d4_c09",
+  "goal": "Səsli mesajdakı hal sualına yazılı cavab vermək: halını deyib sualı geri qaytarmaq.",
+  "screen": "W1",
+  "mode": "W1.sesli",
+  "skill": "writing",
+  "situation_az": "Qonşun sənə səsli mesaj göndərdi.\nYazılı cavab ver və eyni sualı ona qaytar.",
+  "learner_action": "Qonşunun səsli mesajını dinləyir (təkrar və Yavaş pulsuzdur), sahəyə öz halını və geri sualı yazıb göndərir.",
+  "accepted": [
+   "I'm fine, thanks. And you?",
+   "I'm OK. And you?",
+   "I'm fine. And you?",
+   "I'm OK, thanks. And you?",
+   "I am fine, thanks. And you?",
+   "Fine, thanks. And you?",
+   "I'm fine, thanks. How are you?",
+   "I'm OK. How are you?",
+   "I'm not great. And you?"
+  ],
+  "partner_lines": [
+   {
+    "role": "strangerF",
+    "text": "Hello! How are you?",
+    "existing": true
+   }
+  ],
+  "shown_english": [],
+  "action_result": "Cavab balonu lentə düşür, qonşu 😊 göndərir, səsli mesajın mətni cavabdan sonra açılır. Yalnız hal → Bir hissə qaldı (sualı qaytar; W1 üçün isMissingPart genişlənir). Yalnız 'And you?' → Bir hissə qaldı (halını da de; köhnə variant kind missing). 'I fine. And you?' → Səhv (kind be).",
+  "new_audio": [],
+  "visual": "mövcud: ChatTimeline, səsli mesaj görünüşü (callKind 'voice'), Field | yeni: səsli mesaj balonunun Yaz ekranına qoşulması",
+  "komek": [
+   "İpucu: İki hissə: öz halın, sonra eyni sual ona.",
+   "İlk söz: I'm",
+   "Söz bankı (U1, sual 20): I'm, fine, OK, thanks, And, you, How, are",
+   "Nümunə və səs: I'm OK. And you? (narrator, mövcud)"
+  ],
+  "review_variant": {
+   "screen": "W1",
+   "mode": "W1.sesli",
+   "skill": "writing",
+   "situation_az": "Axşam Lamir sənə səsli mesaj göndərdi.\nYazılı cavab ver və eyni sualı ona qaytar.",
+   "accepted": [
+    "I'm fine, thanks. And you?",
+    "I'm OK. And you?",
+    "I'm fine. And you?",
+    "I'm OK, thanks. And you?",
+    "I am fine, thanks. And you?",
+    "Fine, thanks. And you?",
+    "I'm fine, thanks. How are you?",
+    "I'm OK. How are you?",
+    "I'm not great. And you?"
+   ],
+   "partner_lines": [
+    {
+     "role": "boy",
+     "text": "Hello! How are you?",
+     "existing": true
+    }
+   ],
+   "shown_english": [],
+   "change": "adam: qonşu (strangerF) → Lamir"
+  },
+  "reason": "Köhnə 'Dinlə və yaz' səsli suala mesajla cavabdır: Yaz → Səsli mesaja yaz. Nəticə yazıdır; d4_c06 (W1.cavab) ilə rejim fərqlənir.",
+  "risk": "Səs açılmasa mətn göstərilir, yazı adi qaydada qiymətlənir (dinləmə yazılmır). Funksiya d4_c10 ilə eynidir, kanal fərqlidir (üz-üzə → səsli mesaj). Söz bankı: fərziyyə Q20."
+ },
+ {
   "id": "d4_c11",
   "goal": "Söhbəti özü açmaq: salam verib qarşı tərəfin halını soruşmaq.",
   "screen": "S1",
@@ -470,71 +535,6 @@
   },
   "reason": "Köhnə 'Söhbəti sən başlat' tək replikadır (salam + sual); kataloqa görə 'Salamı sən başlat' tipi S1 → Sən başla. Bu hissənin Mini dialoqu d4_c12-yə verilib (hissədə ≤1).",
   "risk": "Situasiya niyyəti deyir ('salam ver və halını soruş'), ingiliscə ifadəni vermir. d4_c08-dən sonra ikinci mikrofon tapşırığıdır (ardıcıl ≤2), sonra klaviatura gəlir. Proxy olmadan Yoxlanmadı (Q2). Yazılı əkiz: fərziyyə Q1."
- },
- {
-  "id": "d4_c09",
-  "goal": "Səsli mesajdakı hal sualına yazılı cavab vermək: halını deyib sualı geri qaytarmaq.",
-  "screen": "W1",
-  "mode": "W1.sesli",
-  "skill": "writing",
-  "situation_az": "Qonşun sənə səsli mesaj göndərdi.\nYazılı cavab ver və eyni sualı ona qaytar.",
-  "learner_action": "Qonşunun səsli mesajını dinləyir (təkrar və Yavaş pulsuzdur), sahəyə öz halını və geri sualı yazıb göndərir.",
-  "accepted": [
-   "I'm fine, thanks. And you?",
-   "I'm OK. And you?",
-   "I'm fine. And you?",
-   "I'm OK, thanks. And you?",
-   "I am fine, thanks. And you?",
-   "Fine, thanks. And you?",
-   "I'm fine, thanks. How are you?",
-   "I'm OK. How are you?",
-   "I'm not great. And you?"
-  ],
-  "partner_lines": [
-   {
-    "role": "strangerF",
-    "text": "Hello! How are you?",
-    "existing": true
-   }
-  ],
-  "shown_english": [],
-  "action_result": "Cavab balonu lentə düşür, qonşu 😊 göndərir, səsli mesajın mətni cavabdan sonra açılır. Yalnız hal → Bir hissə qaldı (sualı qaytar; W1 üçün isMissingPart genişlənir). Yalnız 'And you?' → Bir hissə qaldı (halını da de; köhnə variant kind missing). 'I fine. And you?' → Səhv (kind be).",
-  "new_audio": [],
-  "visual": "mövcud: ChatTimeline, səsli mesaj görünüşü (callKind 'voice'), Field | yeni: səsli mesaj balonunun Yaz ekranına qoşulması",
-  "komek": [
-   "İpucu: İki hissə: öz halın, sonra eyni sual ona.",
-   "İlk söz: I'm",
-   "Söz bankı (U1, sual 20): I'm, fine, OK, thanks, And, you, How, are",
-   "Nümunə və səs: I'm OK. And you? (narrator, mövcud)"
-  ],
-  "review_variant": {
-   "screen": "W1",
-   "mode": "W1.sesli",
-   "skill": "writing",
-   "situation_az": "Axşam Lamir sənə səsli mesaj göndərdi.\nYazılı cavab ver və eyni sualı ona qaytar.",
-   "accepted": [
-    "I'm fine, thanks. And you?",
-    "I'm OK. And you?",
-    "I'm fine. And you?",
-    "I'm OK, thanks. And you?",
-    "I am fine, thanks. And you?",
-    "Fine, thanks. And you?",
-    "I'm fine, thanks. How are you?",
-    "I'm OK. How are you?",
-    "I'm not great. And you?"
-   ],
-   "partner_lines": [
-    {
-     "role": "boy",
-     "text": "Hello! How are you?",
-     "existing": true
-    }
-   ],
-   "shown_english": [],
-   "change": "adam: qonşu (strangerF) → Lamir"
-  },
-  "reason": "Köhnə 'Dinlə və yaz' səsli suala mesajla cavabdır: Yaz → Səsli mesaja yaz. Nəticə yazıdır; d4_c06 (W1.cavab) ilə rejim fərqlənir.",
-  "risk": "Səs açılmasa mətn göstərilir, yazı adi qaydada qiymətlənir (dinləmə yazılmır). Funksiya d4_c10 ilə eynidir, kanal fərqlidir (üz-üzə → səsli mesaj). Söz bankı: fərziyyə Q20."
  },
  {
   "id": "d4_c12",

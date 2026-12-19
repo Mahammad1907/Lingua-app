@@ -138,7 +138,7 @@ const DRAFT_MISTAKES = (model: string): Variant[] => [
   ...FINE_MISTAKES(model, model).slice(0, 2),
   { match: { pattern: String.raw`\band\s+your\b` }, kind: 'possessive', short: 'your “sənin” deməkdir. Burada başqa söz lazımdır.',
     explain: ex(model, '“Bəs sən?” soruşursan. your “sənin” deməkdir, ondan sonra bir şey gəlir: your name.', 'And you? — bəs sən? And your? — olmur.', model) },
-  insteadOf('askFeeling', 'Halını da de.', ex(model, 'Sualı qaytarmısan, amma öz halını deməmisən.', 'Halın + And you?', model)),
+  insteadOf('askFeeling', 'Halını da de.', ex(model, 'Sualı qaytarmısan, amma öz halını deməmisən.', 'Halın + And you?', model), 'reply'),
   other('Öz halını de, sonra onun da halını soruş.', ex(model, 'Halını deyirsən və eyni sualı qaytarırsan.', 'Halın + And you?', model)),
 ];
 function draftTask(prompt: string, chat: NonNullable<WriteTask['chat']>, draft: NonNullable<WriteTask['draft']>, model: string): Omit<WriteTask, 'id' | 'number' | 'type' | 'hintAssists'> {
@@ -394,10 +394,10 @@ export const unit1Screens: Record<string, ScreenOverride> = {
   // table — monotony rule). Rule, hint, reply and explanations are the old card's; the two parts give “Bir hissə qaldı!”
   // (greeting / asking how she is). Her reply is the old card's line in her own voice (in the app already, no new audio).
   d4_c11: voiceOver('d4_c11', 'S1.basla', {
-    prompt: 'Səhər kursun qapısında {G:acc} görürsən.\nSöhbəti sən başlat: salam ver və onun halını soruş.', channel: 'face',
+    prompt: 'Səhər kursun qapısında {G:acc} görürsən.\nSöhbəti sən başlat və onun necə olduğunu öyrən.', channel: 'face',
     situation: { who: '{G}', parts: greetAsk, samples: ['Hi! How are you?', 'Hello! How are you?'] },
   }, {
-    prompt: 'Ertəsi səhər {g:acc} yenə görürsən.\nSöhbəti sən başlat: salam ver və onun halını soruş.', channel: 'face',
+    prompt: 'Ertəsi səhər {g:acc} yenə görürsən.\nSöhbəti sən başlat və onun necə olduğunu öyrən.', channel: 'face',
     situation: { who: '{G}', parts: greetAsk, samples: ['Hello! How are you?', 'Hi! How are you?'] },
   }),
   // S3 “Mini dialoq” — Tanışlıq və hal (mockup v3/S3.html, frames S3_01–S3_14).

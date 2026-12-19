@@ -2,6 +2,7 @@
   "_": "scripts/check-voice-identity.cjs üçün (15 dek 2026). fix — düzəldiləcək, siyahı yalnız kiçilir; ok — əl ilə yoxlanıb, düzdür (səbəbi ilə). Düzələn xətanın sətri silinir. 15 dek: offline və options kodda düzəldi (audioFor, sayN) — indi kod yoxlamasıdır, siyahıda deyil. 15 dek (B): səslər yazıldı, fix boşdur.",
   "fix": {},
   "ok": {
+    "named|a1_en_b1_v2_d4/d4_c08@review|strangerF: I'm not great.": "danışan Noradır (bun üzü, adlı personaj deyil — strangerF); İlora yalnız soruşandır. Faza 1 rəyçisi (Opus) yoxladı, 19 dek",
     "named|a1_en_b4_d1_2/u4d1_c10|strangerF: Who's this?": "Tessanın qapısında hamı danışır; bu sətri adsız qonaq deyir",
     "named|a1_en_b4_d1_2/u4d1_c12@review|strangerF: Who's this?": "danışan iş yoldaşıdır; İlora yalnız şəkildəki adamdır",
     "named|a1_en_b4_d1_2/u4d1_c14@review|strangerF: I'm Anna. Nice to meet you!": "Anna İloranın dostudur, personaj deyil (from: 'other') — sahib/yoxlayıcı yoxlamalıdır (15 dek)",

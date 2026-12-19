@@ -377,10 +377,10 @@
    "text": "Hello! How are you?",
    "say": "Hello. How are you?",
    "sources": [
-    "a1_en_b1_v2_d5/d5_c09/review",
-    "a1_en_b1_v2_d7/d7_c11",
     "a1_en_b1_v2_d4/d4_p1/review",
-    "a1_en_b1_v2_d4/d4_p2/review"
+    "a1_en_b1_v2_d4/d4_p2/review",
+    "a1_en_b1_v2_d5/d5_c09/review",
+    "a1_en_b1_v2_d7/d7_c11"
    ]
   },
   {
@@ -496,8 +496,8 @@
    "text": "Hi! How are you?",
    "say": "Hi. How are you?",
    "sources": [
-    "a1_en_b1_v2_d7/d7_c11/review",
-    "a1_en_b1_v2_d4/d4_c06"
+    "a1_en_b1_v2_d4/d4_c06",
+    "a1_en_b1_v2_d7/d7_c11/review"
    ]
   },
   {
@@ -674,15 +674,6 @@
    "say": "How old is he?",
    "sources": [
     "a1_en_b4_exam/u4x_c08"
-   ]
-  },
-  {
-   "id": "boy_0f0e193bcc",
-   "role": "boy",
-   "text": "I am fine, thanks.",
-   "say": "I am fine, thanks.",
-   "sources": [
-    "a1_en_b1_v2_d4/d4_c06"
    ]
   },
   {
@@ -1221,7 +1212,6 @@
    "text": "No, thanks. I'm full.",
    "say": "No, thanks. I'm full.",
    "sources": [
-    "a1_en_b6_d6/u6d6_c06/review",
     "a1_en_b6_d6/u6d6_c07/review",
     "a1_en_b6_d8/u6d8_c10/review"
    ]
@@ -1567,10 +1557,10 @@
    "say": "Thanks.",
    "sources": [
     "a1_en_b1_v2_d4/d4_c05/review",
+    "a1_en_b1_v2_d4/d4_p3",
     "a1_en_b1_v2_d5/d5_c11/review",
     "a1_en_b1_v2_d5/d5_c06/review",
-    "a1_en_b1_v2_d5/d5_c07/review",
-    "a1_en_b1_v2_d5/d5_c13/review"
+    "a1_en_b1_v2_d5/d5_c07/review"
    ]
   },
   {
@@ -3080,7 +3070,6 @@
    "text": "No, thanks. I'm full.",
    "say": "No, thanks. I'm full.",
    "sources": [
-    "a1_en_b6_d6/u6d6_c06",
     "a1_en_b6_d6/u6d6_c10"
    ]
   },
@@ -3224,8 +3213,8 @@
    "say": "OK.",
    "sources": [
     "a1_en_b6_d4/u6d4_c09/review",
-    "a1_en_b6_d6/u6d6_c08/review",
-    "a1_en_b6_d6/u6d6_c06/review"
+    "a1_en_b6_d6/u6d6_c06/review",
+    "a1_en_b6_d6/u6d6_c08/review"
    ]
   },
   {
@@ -4099,9 +4088,9 @@
    "text": "Great! 😄",
    "say": "Great.",
    "sources": [
-    "a1_en_b6_d7/u6d7_c08",
     "a1_en_b1_v2_d4/d4_c08",
-    "a1_en_b1_v2_d4/d4_c08/review"
+    "a1_en_b1_v2_d4/d4_c08/review",
+    "a1_en_b6_d7/u6d7_c08"
    ]
   },
   {
@@ -4168,8 +4157,8 @@
    "text": "Hello! How are you?",
    "say": "Hello. How are you?",
    "sources": [
-    "a1_en_b1_v2_d8/d8_c10/review",
-    "a1_en_b1_v2_d4/d4_c06/review"
+    "a1_en_b1_v2_d4/d4_c06/review",
+    "a1_en_b1_v2_d8/d8_c10/review"
    ]
   },
   {
@@ -4254,10 +4243,10 @@
    "text": "Hi! How are you?",
    "say": "Hi. How are you?",
    "sources": [
+    "a1_en_b1_v2_d4/d4_p2",
     "a1_en_b1_v2_d5/d5_c09",
     "a1_en_b1_v2_d8/d8_c10",
-    "a1_en_b1_exam/u1x_c07",
-    "a1_en_b1_v2_d4/d4_p2"
+    "a1_en_b1_exam/u1x_c07"
    ]
   },
   {
@@ -4266,8 +4255,8 @@
    "text": "Hi! I have soup and bread. Are you hungry? 🍲",
    "say": "Hi. I have soup and bread. Are you hungry?",
    "sources": [
-    "a1_en_b6_d8/u6d8_c12",
-    "a1_en_b6_d6/u6d6_c06"
+    "a1_en_b6_d6/u6d6_c06",
+    "a1_en_b6_d8/u6d8_c12"
    ]
   },
   {
@@ -4340,11 +4329,11 @@
    "text": "How are you?",
    "say": "How are you?",
    "sources": [
-    "a1_en_b1_v2_d4/d4_c06/review",
     "a1_en_b1_v2_d4/d4_c10",
     "a1_en_b1_v2_d4/d4_c10/review",
-    "a1_en_b4_d8/b4_d8_p3/review",
-    "a1_en_b1_v2_d4/d4_c08"
+    "a1_en_b1_v2_d4/d4_c08",
+    "a1_en_b1_v2_d4/d4_c08/review",
+    "a1_en_b4_d8/b4_d8_p3/review"
    ]
   },
   {
@@ -4421,7 +4410,6 @@
    "text": "I'm fine, thanks. And you?",
    "say": "I'm fine, thanks. And you?",
    "sources": [
-    "a1_en_b1_v2_d4/d4_p2",
     "a1_en_b1_v2_d8/d8_c04"
    ]
   },
@@ -4913,15 +4901,6 @@
    ]
   },
   {
-   "id": "girl_d4e832e46b",
-   "role": "girl",
-   "text": "More bread?",
-   "say": "More bread?",
-   "sources": [
-    "a1_en_b6_d6/u6d6_c06/review"
-   ]
-  },
-  {
    "id": "girl_f1c9925725",
    "role": "girl",
    "text": "More cake?",
@@ -4939,7 +4918,6 @@
    "text": "More soup?",
    "say": "More soup?",
    "sources": [
-    "a1_en_b6_d6/u6d6_c06",
     "a1_en_b6_d8/u6d8_c09/review",
     "a1_en_b6_d8/u6d8_c10/review"
    ]
@@ -5194,8 +5172,8 @@
    "text": "OK! 😄",
    "say": "OK.",
    "sources": [
-    "a1_en_b6_d8/u6d8_c12",
-    "a1_en_b6_d6/u6d6_c06"
+    "a1_en_b6_d6/u6d6_c06",
+    "a1_en_b6_d8/u6d8_c12"
    ]
   },
   {
@@ -6065,9 +6043,9 @@
    "sources": [
     "a1_en_b1_v2_d2/d2_c04",
     "a1_en_b1_v2_d2/d2_c04/review",
-    "a1_en_b1_v2_d4/d4_c06",
-    "a1_en_b1_v2_d4/d4_c06/review",
-    "a1_en_b1_v2_d7/d7_c08"
+    "a1_en_b1_v2_d7/d7_c08",
+    "a1_en_b3_d7_2/u3d7_c11",
+    "a1_en_b3_d7_2/u3d7_c11/review"
    ]
   },
   {
@@ -6148,7 +6126,6 @@
    "text": "And",
    "say": "And",
    "sources": [
-    "a1_en_b1_v2_d4/d4_p2/review",
     "a1_en_b1_v2_d5/d5_c09",
     "a1_en_b1_v2_d5/d5_c09/review"
    ]
@@ -6334,11 +6311,11 @@
    "text": "are",
    "say": "are",
    "sources": [
-    "a1_en_b1_v2_d4/d4_c06",
-    "a1_en_b1_v2_d4/d4_c06/review",
     "a1_en_b2_d7a_2/u2d7b_c13",
     "a1_en_b2_d7a_2/u2d7b_c13/review",
-    "a1_en_b3_d6/u3d6_c15"
+    "a1_en_b3_d6/u3d6_c15",
+    "a1_en_b3_d6/u3d6_c15/review",
+    "a1_en_b4_d1/u4d1_c16"
    ]
   },
   {
@@ -6518,11 +6495,11 @@
    "text": "Are you hungry? — No, thanks. I'm full.",
    "say": "Are you hungry? No, thanks. I'm full.",
    "sources": [
+    "a1_en_b6_d6/u6d6_c06",
+    "a1_en_b6_d6/u6d6_c06/review",
     "a1_en_b6_d6/u6d6_c08",
     "a1_en_b6_d6/u6d6_c08/review",
-    "a1_en_b6_d8/u6d8_c12",
-    "a1_en_b6_d6/u6d6_c06",
-    "a1_en_b6_d6/u6d6_c06/review"
+    "a1_en_b6_d8/u6d8_c12"
    ]
   },
   {
@@ -10657,10 +10634,10 @@
    "say": "Hi. How are you?",
    "sources": [
     "a1_en_b1_v2_d4/d4_c03",
-    "a1_en_b1_v2_d4/d4_c06/review",
     "a1_en_b1_v2_d4/d4_c11",
     "a1_en_b1_v2_d4/d4_c11/review",
-    "a1_en_b1_v2_d4/d4_p3"
+    "a1_en_b1_v2_d4/vocabulary",
+    "a1_en_b1_v2_d5/d5_c02"
    ]
   },
   {
@@ -11074,15 +11051,6 @@
    ]
   },
   {
-   "id": "narrator_420dfa1d07",
-   "role": "narrator",
-   "text": "How are you",
-   "say": "How are you",
-   "sources": [
-    "a1_en_b1_v2_d4/d4_c08/review"
-   ]
-  },
-  {
    "id": "narrator_abd8e26ac5",
    "role": "narrator",
    "text": "How are you?",
@@ -11090,9 +11058,9 @@
    "sources": [
     "a1_en_b1_v2_d4/d4_c03",
     "a1_en_b1_v2_d4/d4_c07/review",
-    "a1_en_b1_v2_d4/d4_c08/review",
     "a1_en_b1_v2_d4/vocabulary",
-    "a1_en_b1_v2_d7/d7_c09"
+    "a1_en_b1_v2_d7/d7_c09",
+    "a1_en_b2_d4_2/b2_d4_p1"
    ]
   },
   {
@@ -11445,8 +11413,8 @@
     "a1_en_b1_v2_d2/d2_p1",
     "a1_en_b1_v2_d2/d2_p1/review",
     "a1_en_b1_v2_d3/d3_c05",
-    "a1_en_b1_v2_d4/d4_p2",
-    "a1_en_b1_v2_d4/d4_p2/review"
+    "a1_en_b2_d3a/u2d3a_c09t",
+    "a1_en_b2_d3a/u2d3a_c15"
    ]
   },
   {
@@ -12436,15 +12404,6 @@
    ]
   },
   {
-   "id": "narrator_e9f08d2c8d",
-   "role": "narrator",
-   "text": "I'm fine thanks",
-   "say": "I'm fine thanks",
-   "sources": [
-    "a1_en_b1_v2_d4/d4_c08"
-   ]
-  },
-  {
    "id": "narrator_e20a0b4585",
    "role": "narrator",
    "text": "I'm fine, thanks!",
@@ -12462,9 +12421,9 @@
    "sources": [
     "a1_en_b1_v2_d4/d4_c02/review",
     "a1_en_b1_v2_d4/d4_c06",
+    "a1_en_b1_v2_d4/d4_c06/review",
     "a1_en_b1_v2_d4/d4_c08",
-    "a1_en_b1_v2_d4/d4_p1",
-    "a1_en_b1_v2_d4/vocabulary"
+    "a1_en_b1_v2_d4/d4_c08/review"
    ]
   },
   {
@@ -12477,7 +12436,7 @@
     "a1_en_b1_v2_d4/d4_c10",
     "a1_en_b1_v2_d4/d4_c10/review",
     "a1_en_b1_v2_d4/d4_c09/review",
-    "a1_en_b1_v2_d4/d4_p1"
+    "a1_en_b1_v2_d4/d4_p2"
    ]
   },
   {
@@ -13217,8 +13176,8 @@
     "a1_en_b1_v2_d4/d4_c04c",
     "a1_en_b1_v2_d4/d4_c05",
     "a1_en_b1_v2_d4/d4_c05/review",
-    "a1_en_b1_v2_d4/vocabulary",
-    "a1_en_b1_exam/u1x_c04"
+    "a1_en_b1_v2_d4/d4_p3",
+    "a1_en_b1_v2_d4/d4_p3/review"
    ]
   },
   {
@@ -13255,10 +13214,10 @@
    "text": "I'm OK, thanks.",
    "say": "I'm OK, thanks.",
    "sources": [
-    "a1_en_b1_v2_d4/d4_p1/review",
     "a1_en_b1_v2_d4/d4_c08",
     "a1_en_b1_v2_d4/d4_c08/review",
-    "a1_en_b1_v2_d4/d4_p1"
+    "a1_en_b1_v2_d4/d4_p1",
+    "a1_en_b1_v2_d4/d4_p1/review"
    ]
   },
   {
@@ -13267,8 +13226,7 @@
    "text": "I'm OK, thanks. And you?",
    "say": "I'm OK, thanks. And you?",
    "sources": [
-    "a1_en_b1_v2_d4/d4_c07",
-    "a1_en_b1_v2_d4/d4_p1/review"
+    "a1_en_b1_v2_d4/d4_c07"
    ]
   },
   {
@@ -13291,7 +13249,7 @@
     "a1_en_b1_v2_d4/d4_c10/review",
     "a1_en_b1_v2_d4/d4_c09",
     "a1_en_b1_v2_d4/d4_p2/review",
-    "a1_en_b1_v2_d4/d4_p3/review"
+    "a1_en_b1_v2_d4/vocabulary"
    ]
   },
   {
@@ -16133,15 +16091,6 @@
    ]
   },
   {
-   "id": "narrator_58659d94c8",
-   "role": "narrator",
-   "text": "More bread? — No, thanks. I'm full.",
-   "say": "More bread? No, thanks. I'm full.",
-   "sources": [
-    "a1_en_b6_d6/u6d6_c06/review"
-   ]
-  },
-  {
    "id": "narrator_58b8676ea7",
    "role": "narrator",
    "text": "More cake?",
@@ -16202,10 +16151,10 @@
    "say": "More soup? No, thanks. I'm full.",
    "sources": [
     "a1_en_b6_d6/u6d6_c05",
-    "a1_en_b6_d6/u6d6_c06",
     "a1_en_b6_d6/u6d6_c10/review",
     "a1_en_b6_d6/u6d6_c11/review",
-    "a1_en_b6_d6/b6_d6_p1"
+    "a1_en_b6_d6/b6_d6_p1",
+    "a1_en_b6_d6/vocabulary"
    ]
   },
   {
@@ -16348,11 +16297,11 @@
    "text": "My",
    "say": "My",
    "sources": [
-    "a1_en_b1_v2_d4/d4_p2/review",
     "a1_en_b4_d2a_2/u4d2b_c07",
     "a1_en_b4_d2a_2/u4d2b_c07/review",
     "a1_en_b6_d7/u6d7_c07",
-    "a1_en_b6_d7/u6d7_c07/review"
+    "a1_en_b6_d7/u6d7_c07/review",
+    "a1_en_b6_d7/b6_d7_p4"
    ]
   },
   {
@@ -16662,7 +16611,6 @@
    "text": "My name is [ad].",
    "say": "My name is.",
    "sources": [
-    "a1_en_b1_v2_d4/d4_p1",
     "a1_en_b3_d1_2/b3_d1_p1"
    ]
   },
@@ -17385,16 +17333,6 @@
    ]
   },
   {
-   "id": "narrator_f82f4e006f",
-   "role": "narrator",
-   "text": "No, thanks. I have full.",
-   "say": "No, thanks. I have full.",
-   "sources": [
-    "a1_en_b6_d6/u6d6_c06",
-    "a1_en_b6_d6/u6d6_c06/review"
-   ]
-  },
-  {
    "id": "narrator_6f6238a7fa",
    "role": "narrator",
    "text": "No, thanks. I like coffee.",
@@ -17428,11 +17366,11 @@
    "text": "No, thanks. I'm full.",
    "say": "No, thanks. I'm full.",
    "sources": [
-    "a1_en_b6_d6/u6d6_c06",
-    "a1_en_b6_d6/u6d6_c06/review",
     "a1_en_b6_d6/u6d6_c07/review",
     "a1_en_b6_d6/u6d6_c09",
-    "a1_en_b6_d6/u6d6_c09/review"
+    "a1_en_b6_d6/u6d6_c09/review",
+    "a1_en_b6_d6/u6d6_c10",
+    "a1_en_b6_d6/u6d6_c10/review"
    ]
   },
   {
@@ -17483,16 +17421,6 @@
     "a1_en_b6_d1/b6_d1_p2/review",
     "a1_en_b6_d5/u6d5_c08",
     "a1_en_b6_d5/u6d5_c08/review"
-   ]
-  },
-  {
-   "id": "narrator_94cb5863ed",
-   "role": "narrator",
-   "text": "No. I'm full.",
-   "say": "No. I'm full.",
-   "sources": [
-    "a1_en_b6_d6/u6d6_c06",
-    "a1_en_b6_d6/u6d6_c06/review"
    ]
   },
   {
@@ -23645,10 +23573,10 @@
    "say": "you",
    "sources": [
     "a1_en_b1_v2_d3/d3_c05/review",
-    "a1_en_b1_v2_d4/d4_p2",
     "a1_en_b1_v2_d5/d5_c09",
     "a1_en_b1_v2_d5/d5_c09/review",
-    "a1_en_b1_v2_d5/d5_p3"
+    "a1_en_b1_v2_d5/d5_p3",
+    "a1_en_b1_v2_d6/d6_c09/review"
    ]
   },
   {
@@ -25226,9 +25154,8 @@
    "say": "Hi. How are you?",
    "sources": [
     "a1_en_b1_v2_d4/d4_c09/review",
-    "a1_en_b1_v2_d4/d4_p1/review",
-    "a1_en_b1_v2_d8/d8_c08",
-    "a1_en_b1_v2_d4/d4_p1"
+    "a1_en_b1_v2_d4/d4_p1",
+    "a1_en_b1_v2_d8/d8_c08"
    ]
   },
   {
@@ -25489,8 +25416,6 @@
    "text": "How are you?",
    "say": "How are you?",
    "sources": [
-    "a1_en_b1_v2_d4/d4_p1",
-    "a1_en_b1_v2_d4/d4_p3",
     "a1_en_b1_v2_d5/d5_c06/review",
     "a1_en_b1_v2_d6/d6_c02",
     "a1_en_b3_d1_2/u3d1_c10/review"
@@ -26153,19 +26078,9 @@
    "say": "I'm not great.",
    "sources": [
     "a1_en_b1_v2_d4/d4_c05",
-    "a1_en_b3_d5a/u3d5a_c05",
     "a1_en_b1_v2_d4/d4_c08/review",
-    "a1_en_b1_v2_d4/d4_p3/review"
-   ]
-  },
-  {
-   "id": "strangerF_62755f728e",
-   "role": "strangerF",
-   "text": "I'm OK. And you?",
-   "say": "I'm OK. And you?",
-   "sources": [
-    "a1_en_b1_v2_d4/d4_p2/review",
-    "a1_en_b1_v2_d4/d4_p3/review"
+    "a1_en_b1_v2_d4/d4_p3/review",
+    "a1_en_b3_d5a/u3d5a_c05"
    ]
   },
   {
@@ -27812,10 +27727,10 @@
    "say": "Thanks.",
    "sources": [
     "a1_en_b1_v2_d4/d4_c05",
+    "a1_en_b1_v2_d4/d4_p3/review",
     "a1_en_b1_v2_d5/d5_p2/review",
     "a1_en_b2_d2/u2d2_c06",
-    "a1_en_b2_d4_2/u2d4_c09/review",
-    "a1_en_b2_d5_2/u2d5_c12/review"
+    "a1_en_b2_d4_2/u2d4_c09/review"
    ]
   },
   {
