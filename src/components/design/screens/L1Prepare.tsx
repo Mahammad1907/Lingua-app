@@ -47,9 +47,14 @@ const HEAD = 0.25, HEAD_GAP = 8;
 const FACE = 40, BUBBLE_MIN = 92;
 /** How far a thing's foot stands in from the counter's edge (L1 ITEM_SINK) and the tag's gap under it. */
 const ITEM_SINK = 16, TAG_GAP = 2;
-/** On the tray (tray_plate, 128 pt): every thing keeps its own place (its counter order), TRAY_STEP apart, at
- *  TRAY_SCALE of its counter size — a 46 pt cup on L1's plate is the reference. */
-const TRAY_W = 128, TRAY_STEP = 27, TRAY_CUP = 28;
+/** On the tray (tray_plate, 128 pt; owner 19 Dec 2026: natural size, no small icons, a contact shadow on the tray): the
+ *  things keep their counter sizes to each other (PREP_ART.w), the tallest (the tea cup with its steam) TRAY_ITEM_H high
+ *  — the room between the tray's foot and the tag row (measured: the tags end ≥ 76 pt over the scene's bottom; a foot at
+ *  TRAY_FOOT + 55 = 72). Those on it stand side by side in counter order, TRAY_GAP apart, centred on the plate; only when
+ *  they would be wider than TRAY_FIT (the plate's flat part) are they scaled down together (two never are: the widest
+ *  pair, sandwich + salad, is 117 pt). */
+const TRAY_W = 128, TRAY_ITEM_H = 55, TRAY_FOOT = 8 + 9, TRAY_GAP = 2, TRAY_FIT = 120;
+const TRAY_K = TRAY_ITEM_H / Math.max(...Object.values(PREP_ART).map(a => a.w * a.ratio));
 
 export type PrepMarks = Record<string, 'correct' | 'wrong'>;
 
@@ -95,7 +100,15 @@ export function PrepareBoard({ task, picks, onToggle, shown, heard, speakingLine
   const opts = task.options as PrepItem[];
   const slot = (k: number) => (w * (k + 0.5)) / opts.length;
   const counterAt = (k: number, item: PrepItem) => ({ cx: slot(k), bottom: table.top - table.dip(slot(k)) - ITEM_SINK, w: figW * PREP_ART[item].w });
-  const trayAt = (k: number, item: PrepItem) => ({ cx: w / 2 + (k - (opts.length - 1) / 2) * TRAY_STEP, bottom: 8 + 9, w: TRAY_CUP * PREP_ART[item].w / 0.31 });
+  const onTray = opts.filter(i => picks.includes(i));
+  const trayW = onTray.map(i => PREP_ART[i].w * TRAY_K);
+  const trayTotal = trayW.reduce((a, b) => a + b, 0) + TRAY_GAP * Math.max(0, onTray.length - 1);
+  const trayS = Math.min(1, TRAY_FIT / Math.max(1, trayTotal));
+  const trayAt = (item: PrepItem) => {
+    const j = onTray.indexOf(item);
+    const left = w / 2 - (trayTotal * trayS) / 2 + trayW.slice(0, j).reduce((a, b) => a + (b + TRAY_GAP) * trayS, 0);
+    return { cx: left + (trayW[j] * trayS) / 2, bottom: TRAY_FOOT, w: trayW[j] * trayS };
+  };
   const name = resolveNames(`{${customer}}`);
   const custLines = lines.filter(l => l.from !== 'other').map(l => l.text);
 
@@ -143,13 +156,15 @@ export function PrepareBoard({ task, picks, onToggle, shown, heard, speakingLine
       </View>
       <View style={p.side}>{disabled ? null : <AllPill all={all} onAll={onAll} />}</View>
     </View>
-    {/* The things: on the counter, or on the tray. One picture each that moves between the two (L1 GiveItem: 300 ms arc,
-        the contact shadow only on the counter); a thing Kömək turned off fades. */}
+    {/* The things: on the counter, or on the tray. One picture each that moves between the two (L1 GiveItem: 300 ms arc);
+        the contact shadow on both, so `owner` is never '' (GiveItem's “on the plate, no shadow” is L1 “Kimə?”'s). When a
+        thing is put on or taken off the tray, the others there move over in the same arc (the owner names how many stand
+        on it), never jump. A thing Kömək turned off fades. */}
     {w > 0 ? opts.map((item, k) => {
       const off = !shown.includes(item), on = picks.includes(item);
       const a = PREP_ART[item];
       return <View key={item} pointerEvents="none" style={[StyleSheet.absoluteFill, off && { opacity: 1 - scene.offOpacity }]}>
-        <GiveItem src={'src' in a ? a.src : 0} ratio={a.ratio} id={`${id}${k}`} owner={on ? '' : 'counter'} rest={on ? trayAt(k, item) : counterAt(k, item)}>
+        <GiveItem src={'src' in a ? a.src : 0} ratio={a.ratio} id={`${id}${k}`} owner={on ? `tray${onTray.length}` : 'counter'} rest={on ? trayAt(item) : counterAt(k, item)}>
           {'remote' in a ? <RemoteImage id={a.remote} style={StyleSheet.absoluteFill} /> : undefined}
         </GiveItem>
       </View>;
