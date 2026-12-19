@@ -18,8 +18,13 @@ import { DenseFit } from '../parts';
 import { Avatar } from '../TaskScreens';
 import { d } from '../theme';
 
-/** The photo's places and the people in it (the R1 guests' figures, 388×545 each, waist-up). */
-const PLACE = { party: require('../../../../assets/screens/r1/bg_party_room.webp'), cafe: TABLE_PLACE.cafe } as const;
+/** The photo's places and the people in it (the R1 guests' figures, 388×545 each, waist-up). `party_group` is a whole
+ *  photo with its people in it (the owner's party_photo, 1024×683: İlora, Lamir and the young man with curly hair) —
+ *  no figure stands over it. */
+const PLACE = { party: require('../../../../assets/screens/r1/bg_party_room.webp'), cafe: TABLE_PLACE.cafe, party_group: require('../../../../assets/art/scenes/party_photo.webp') } as const;
+/** Where the photo is cut when the box is wider than it: the places keep their upper part; the group photo keeps the
+ *  faces (their middle stands at ≈ 25 % of its height). */
+const PLACE_AT: Record<keyof typeof PLACE, string> = { party: '18%', cafe: '18%', party_group: '22%' };
 const FIGURE = {
   curly: require('../../../../assets/screens/r1/curly_neutral.webp'),
   glasses: require('../../../../assets/screens/r1/glasses_neutral.webp'),
@@ -40,7 +45,7 @@ function Photo({ place, people }: { place: PostPlace; people: PostFigure[] }) {
   const h = Math.max(PHOTO_MIN, Math.round(PHOTO_H * Math.max(art, ART_MIN)));
   const figH = h * FIG_SHARE, figW = figH * FIG_RATIO;
   return <View onLayout={onArt} style={[p.photo, { height: h }]} accessibilityRole="image" accessibilityLabel="Şəkil">
-    <Image source={PLACE[place]} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: '18%' }} accessible={false} />
+    <Image source={PLACE[place]} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={{ top: PLACE_AT[place] }} accessible={false} />
     {people.map((f, i) => <View key={f} style={{ position: 'absolute', bottom: 0, height: figH, width: figW, left: `${(FIG_AT[people.length]?.[i] ?? 0.5) * 100}%`, marginLeft: -figW / 2 }}>
       <Image source={FIGURE[f]} style={StyleSheet.absoluteFill} contentFit="contain" contentPosition="bottom" accessible={false} />
     </View>)}

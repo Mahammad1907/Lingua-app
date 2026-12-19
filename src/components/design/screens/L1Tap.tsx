@@ -60,8 +60,8 @@ export function TapBoard({ task, choice, onPick, shown, heard, speaking, onPlay,
     <Image source={R1_PROPS.desk} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
     <View style={t.device} onLayout={e => setDevW(e.nativeEvent.layout.width)}>
       <View style={[t.screen, { marginTop: PHONE.inTop * k - PHONE_TUCK, marginBottom: PHONE.inBot * k - PHONE_TUCK, marginHorizontal: PHONE.side * k - PHONE_TUCK, borderRadius: PHONE.radius * k }]}>
-        <View style={[t.bar, dense && { paddingVertical: 6, marginBottom: 4 }]}><Text style={t.barTitle}>{tap.group}</Text><Text style={t.barSub}>{tap.members} nəfər</Text></View>
-        <View style={{ gap: dense ? 3 : 5, paddingHorizontal: 8, paddingBottom: 6 }}>
+        <View style={[t.bar, dense && { paddingVertical: 4, marginBottom: 2 }]}><Text style={t.barTitle}>{tap.group}</Text><Text style={t.barSub}>{tap.members} nəfər</Text></View>
+        <View style={{ gap: dense ? 2 : 5, paddingHorizontal: 8, paddingBottom: dense ? 4 : 6 }}>
           {tap.targets.map(m => {
             const off = !shown.includes(m.label);
             const sel = choice === m.label;

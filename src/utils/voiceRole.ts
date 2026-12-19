@@ -19,7 +19,7 @@ export interface VoicedTask {
   /** V2 S3: the partner's lines (and branch lines) and each turn's repair line. */
   dialogue?: { steps: ({ kind: 'partner'; text: string; branches?: Record<string, string> } | { kind: 'learner'; repair?: string })[] };
   /** V2 S2: the partner's answer, thanks and repair. */
-  act?: { answer: string; thanks: string; repair: string };
+  act?: { answer: string; thanks: string; repair: string; /** Faza 2: the partner's first line, before the question. */ opener?: string };
   gap?: { speaker?: Who; before: string; after: string; voice?: SV };
   dialog?: Line[];
   chat?: { partner?: string; from: Who; lines: Line[]; reply?: string; voice?: SV };
@@ -109,6 +109,7 @@ export function voicedLines(task: VoicedTask): { role: VoiceRole; text: string }
   }
   // V2 S2 “Soruş və hazırla”: the partner's answer, thanks and repair (“Sorry?”) — the named partner's voice (replyBy).
   if (task.type === 'voice' && task.act) { add(counterpart, task.act.answer); add(counterpart, task.act.thanks); add(counterpart, task.act.repair); }
+  if (task.type === 'voice' && task.act?.opener) add(counterpart, task.act.opener); // Faza 2 S2.sec / S2.qeyd
   if (task.gap) add(task.gap.voice ?? roleOfWho(task.gap.speaker, ctx), `${task.gap.before} ${task.answer ?? ''}${/^[.,!?]/.test(task.gap.after) ? '' : ' '}${task.gap.after}`);
   for (const l of task.dialog || []) add(l.voice ?? roleOfWho(l.from, ctx), l.text);
   for (const l of task.chat?.lines || []) add(l.voice ?? roleOfWho(l.from, ctx), l.text);

@@ -77,7 +77,11 @@ export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli' | 'L1.kime'
   /** Faza 2 W1 (FAZA2_ISBOLGUSU §1, package D): W1.ilk — the learner writes the chat's first message; W1.iki — two
    *  timed messages (a 'two' task with a thread); W1.sekil — a caption under the learner's own photo; W1.forma — a
    *  registration form (a 'two' task with a form); W1.xeber — a message seen in one chat is passed on to someone else. */
-  | 'W1.ilk' | 'W1.iki' | 'W1.sekil' | 'W1.forma' | 'W1.xeber';
+  | 'W1.ilk' | 'W1.iki' | 'W1.sekil' | 'W1.forma' | 'W1.xeber'
+  /** Faza 2 (paket E): S2 “Soruş və seç” — ask, hear the hidden answer, choose the card it names (`act.pick`). */
+  | 'S2.sec'
+  /** Faza 2 (paket E): S2 “Soruş və qeyd et” — ask, hear the hidden answer, write it down (`act.note`). */
+  | 'S2.qeyd';
 /** The V2 S1 “Danış” modes (one screen, three ways the talk starts). */
 export const S1_MODES: readonly ScreenMode[] = ['S1.cavab', 'S1.basla', 'S1.novbe'];
 export const isS1 = (screen?: ScreenMode) => Boolean(screen && S1_MODES.includes(screen));
@@ -87,12 +91,12 @@ export const isW1Screen = (s?: ScreenMode) => Boolean(s && W1_SCREENS.includes(s
 /** V2 screens drawn as an interactive scene (people / board to act on): with room left on a tall phone they grow up to
  *  ART_GROW_MAX (owner, 17 Dec 2026). The chat screen W1 does not — its messages are text. */
 export const SCENE_SCREENS: readonly ScreenMode[] = ['R1.kime', 'R1.cavabsiz', 'L1.kime', 'S2.hazirla', 'L1.hazirla',
-  'R1.hara', 'R1.son'];
+  'R1.hara', 'R1.son', 'S2.sec', 'S2.qeyd'];
 /** How far a scene may grow (visual audit, owner 17 Dec 2026: no fixed 1.20 — as far as the composition allows). L1 gives
  *  the extra room to its people (while they stay sharp, PX_TARGET), the table and the wall; R1's cork board keeps the
  *  first trial limit until its own composition is checked. S2 (owner 18 Dec 2026: “use the empty space”) gives it to its
  *  table and the partner, who steps back rather than widen (askStage). */
-export const SCENE_GROW: Partial<Record<ScreenMode, number>> = { 'L1.kime': 1.6, 'S2.hazirla': 2.6, 'L1.hazirla': 1.6, 'L1.tap': 1.6 };
+export const SCENE_GROW: Partial<Record<ScreenMode, number>> = { 'L1.kime': 1.6, 'S2.hazirla': 2.6, 'L1.hazirla': 1.6, 'S2.sec': 2.6, 'S2.qeyd': 2.6, 'L1.tap': 1.6 };
 /** L1 “Kimə?” (V2, Dinlə və et): someone at the table, with the line they say in their own voice (AGENTS 22: the data
  *  names the voice, never a guess). `label` is the option the learner picks (an Azerbaijani name or “Kişi” / “Qadın”). */
 export interface GivePerson { label: string; art: GiveArt; voice: (typeof GIVE_ART_VOICE)[GiveArt]; line: string }
@@ -159,7 +163,7 @@ export interface ChoiceTask extends BaseTask {
   chatPick?: { group: string; members: number; lines: { from: Who; name: string; text: string; face?: 'bun' }[];
     /** R1 “Hara / hansı” (Faza 2, R1Post.tsx): the lines are comments under a photo `post`; `reply` is the poster's answer
      *  the learner puts under the comment it belongs to (the options are the comments). */
-    post?: { from: Who; name: string; photo: 'party' | 'cafe'; people: ('curly' | 'glasses' | 'bun')[] };
+    post?: { from: Who; name: string; photo: 'party' | 'cafe' | 'party_group'; people: ('curly' | 'glasses' | 'bun')[] };
     reply?: { from: Who; name: string; text: string } };
   /** R1 “Son vəziyyət” (Faza 2, R1Son.tsx): `from` writes `lines` (the learner's own line `mine`), changing their mind once;
    *  the options are the things on the counter (R1_SON_ITEMS keys), the answer the thing of the LAST plan. */
@@ -264,10 +268,21 @@ export interface AskActData {
   /** The answer (its words hidden until the act is done), the thanks after the right act and the repair (“Sorry?”) to a
    *  question that does not work — all in the partner's voice (`replyBy`). */
   answer: string; thanks: string; repair: string;
-  /** The drink in the cup, what can be added, and whether the partner wants it added (the answer decides). */
-  tray: { drink: 'coffee' | 'tea'; add: 'milk' | 'sugar'; right: 'plain' | 'added' };
+  /** The drink in the cup, what can be added, and whether the partner wants it added (the answer decides). S2.hazirla only. */
+  tray?: { drink: 'coffee' | 'tea'; add: 'milk' | 'sugar'; right: 'plain' | 'added' };
   /** The task's second line after the question (Azerbaijani; never the answer): listening, preparing, done. */
   steps: { listen: string; prepare: string; done: string };
+  /** Faza 2 S2.sec / S2.qeyd: the partner without a character of their own — their table picture (one face, one person)
+   *  and how the screen names them before the answer (never the answer itself: “Yeni tanış”, not her name). */
+  partner?: { art: 'bun' | 'cafeman' | 'glasses'; label: string };
+  /** Faza 2: the place picture behind the partner. */
+  place?: 'party' | 'cafe' | 'course' | 'office';
+  /** Faza 2: what the partner says first, before the question (“Hi!”, “It's Tbilisi.”) — never the answer. */
+  opener?: string;
+  /** S2.sec: the cards (the options, all alike until the answer is heard) and the one the answer names. */
+  pick?: { options: string[]; right: string };
+  /** S2.qeyd: the line the learner fills in (its label) and the letters it must get (letters only, any case). */
+  note?: { label: string; answer: string };
 }
 /** One learner turn of an S3 talk: graded like a voice answer of its own (rule, variants, Kömək examples); `parts` →
  *  “Bir hissə qaldı” inside the turn; `tags` (regex, flags iu) name what the answer did, for the partner's next line. */
@@ -291,7 +306,8 @@ export interface SituationSpec {
   replies?: { when: string; text: string }[];
   /** The parts the goal asks for (answer to the offer, the reason). An answer with only some of them is “Bir hissə qaldı!”:
    *  `done` for a part that is there (pattern, flags iu), `todo` for the one that is missing. */
-  parts: { pattern: string; done: string; todo: string;
+  /** Left out when the answer is one phrase (a greeting, a goodbye — Faza 3, Bölmə 1): there is nothing to hold back. */
+  parts?: { pattern: string; done: string; todo: string;
     /** Written (W1): the part's words without its grammar (“fine”). It matches but `pattern` does not → the part was
      *  written wrongly (“I fine”): a mistake, never “Bir hissə qaldı”. */ tried?: string }[];
 }

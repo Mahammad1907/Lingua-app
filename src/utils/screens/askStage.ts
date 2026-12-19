@@ -70,3 +70,25 @@ export function askStage(w: number, h: number, ratio: number, pose: boolean): As
     things: { cx, base: Math.round(edge + band * FRONT), given: Math.round(edge + band * GIVEN), unit: pw },
   };
 }
+
+// Faza 2 paket E (S2.sec / S2.qeyd, screens/S2Ask.tsx): the partner STANDS in a place, seen from the chest up (no table):
+// the bubble's column on one side, the partner's on the other, the zoom's growth inside it. Checked at every scene size
+// by check-screen-askact (“S2.sec / S2.qeyd layout”).
+/** The share of the table pose seen (from the top of the hair down to the chest): the belt (~0.85) and the hands (~0.9)
+ *  stay below the frame — never a hand resting on nothing (measured on table_bun / table_glasses / table_cafeman). */
+export const SEEN = 0.8;
+/** `ratio`: the table pose's width ÷ height (TABLE_RATIO); `right`: the partner stands on the right (S2.sec), else left. */
+export function partnerStage(w: number, h: number, ratio: number, right: boolean) {
+  const width = Math.max(BUBBLE_MIN, Math.min(BUBBLE_MAX, Math.round(w * BUBBLE_SHARE)));
+  const room = Math.max(1, w - EDGE * 2 - width - TAIL - 4);
+  const headRoom = Math.max(FIG_TOP, Math.round(h * HEAD_ROOM));
+  // As tall as the frame allows (SEEN of it in view), as narrow as the column needs with the zoom.
+  const ph = Math.max(1, Math.min(Math.round((h - headRoom) / SEEN), Math.floor(room / (ratio * ZOOM))));
+  const pw = Math.round(ph * ratio);
+  // The cut stays at SEEN: a narrower figure stands lower (more head room), never shows its hands.
+  const top = Math.round(h - ph * SEEN);
+  const colL = right ? w - EDGE - room : EDGE;
+  const cx = colL + room / 2;
+  const bubbleLeft = right ? EDGE : w - EDGE - width;
+  return { fig: { left: Math.round(cx - pw / 2), top, w: pw, h: ph, cx }, bubble: { left: bubbleLeft, top: Math.max(EDGE, Math.round(top + ph * 0.06)), width }, right };
+}
