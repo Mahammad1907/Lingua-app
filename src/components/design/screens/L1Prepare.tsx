@@ -90,7 +90,7 @@ export function PrepareBoard({ task, picks, onToggle, shown, heard, speakingLine
   // The Kafe işçisi: from the scene's top margin to the counter, growing past art 1 only while he stays sharp, and never so
   // wide that a bubble beside his head gets narrower than BUBBLE_MIN.
   const atOne = SCENE_H - 8 - TABLE_TOP;
-  const roomW = (w - 16 - FACE - 2 * HEAD_GAP - 2 * BUBBLE_MIN) / (2 * HEAD * TABLE_RATIO);
+  const roomW = Math.max(0, (w - 16 - FACE - 2 * HEAD_GAP - 2 * BUBBLE_MIN) / (2 * HEAD * TABLE_RATIO));
   const figH = Math.max(0, Math.min(height - 8 - top, Math.max(atOne, TABLE_PX / PX_TARGET), roomW));
   const figW = figH * TABLE_RATIO;
   // Standing where the two bubbles beside his head get the same width (the customer's also holds their face).

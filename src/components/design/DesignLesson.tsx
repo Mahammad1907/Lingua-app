@@ -872,18 +872,21 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     if (!overheard) return;
     const run = ++talkRun.current;
     const step = (i: number) => {
-      if (run !== talkRun.current || i >= overheard.people.length) return;
+      if (run !== talkRun.current || i >= overheard.people.length) { setTalkGap(false); return; }
       const p = overheard.people[i];
       speak(p.line, 0.85, false, p.voice, ok => {
         const at = sequence.current;
+        setTalkGap(false);
         if (!ok || i + 1 >= overheard.people.length) return;
         setTalkGap(true);
-        setTimeout(() => { setTalkGap(false); if (sequence.current === at) step(i + 1); }, TALK_GAP);
+        setTimeout(() => { if (sequence.current === at) step(i + 1); else setTalkGap(false); }, TALK_GAP);
       });
     };
     step(0);
   };
-  useEffect(() => () => { talkRun.current += 1; }, [cardKey]);
+  useEffect(() => () => { talkRun.current += 1; setTalkGap(false); }, [cardKey]);
+  // The gap stays set until the next line really plays, so the mic never opens while it loads.
+  useEffect(() => { if (playing) setTalkGap(false); }, [playing]);
 
   // New words go into “Lüğətim” the moment they are first taught (no duplicates).
   useEffect(() => {

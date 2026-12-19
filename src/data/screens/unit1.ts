@@ -121,7 +121,7 @@ const FINE_MISTAKES = (model: string, example: string): Variant[] => [
   { match: { pattern: String.raw`\bnot\s+(?:great|fine|good|well|ok(?:ay)?)\b` }, kind: 'situation', short: 'Əhvalın yaxşıdır. Öz halını de.',
     explain: ex(model, 'Əhvalın yaxşıdır. “not” isə “deyil” deməkdir: cümlən yaxşı olmadığını deyir.', "I'm fine — yaxşıyam.", example) },
   // Another state said with I'm (“I'm tired.”): the learner did answer with a state, only not the 😊 one (Sonnet review).
-  { match: { pattern: String.raw`^\s*(?:(?:hi|hello)[,!.]?\s+)?i(?:'m|’m|\s+am)\s+\w+` }, kind: 'situation', short: 'Əhvalın yaxşıdır. Onu de.',
+  { match: { pattern: String.raw`^\s*(?:(?:hi|hello)[,!.]?\s+)?i(?:'m|’m|\s+am)\s+(?:tired|sad|bad|sick|hungry|thirsty|busy|cold|hot)\b` }, kind: 'situation', short: 'Əhvalın yaxşıdır. Onu de.',
     explain: ex(model, 'Bu söhbətdə əhvalın yaxşıdır: 😊. Halını deyəndə bunu deyirsən.', "I'm fine — yaxşıyam.", example) },
   insteadOf('askFeeling', 'Səndən halını soruşdular. Öz halını de.',
     ex(model, '“How are you?” sənin halını soruşur. Cavabda öz halını deyirsən.', "How are you? — I'm fine, thanks.", example), 'reply'),
@@ -373,7 +373,7 @@ export const unit1Screens: Record<string, ScreenOverride> = {
   d4_c08: {
     type: 'voice', screen: 'S1.novbe', speaker: 'G', channel: 'face', title: 'Növbə sənindir', why: '{G:gen} sualına öz halını dedin.',
     hint: '{B} öz halını dedi. İndi növbə sənindir: sən də öz halını de.',
-    prompt: 'Kursda {G} əvvəl {B:abl}, sonra səndən halını soruşur.\nDinlə. Sənin əhvalın: 😊. Növbən gələndə öz halını de.',
+    prompt: 'Günorta fasilədə {G} əvvəl {B:abl}, sonra səndən halını soruşur.\nDinlə. Sənin əhvalın: 😊. Növbən gələndə öz halını de.',
     overheard: { place: 'course', people: [
       { label: '{G}', art: 'ilora', voice: 'girl', line: 'How are you?' },
       { label: '{B}', art: 'lamir', voice: 'boy', line: "I'm not great." },

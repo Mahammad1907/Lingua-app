@@ -260,9 +260,16 @@ const ADDRESS_LEAD = new RegExp(String.raw`^(\s*(?:hello|hi|hey|good\s+(?:mornin
 const ADDRESS_START = new RegExp(String.raw`^\s*${NAME}\s*[,!]\s+(?=\S)`, 'u');
 const ADDRESS_COMMA = new RegExp(String.raw`\s*,\s*${NAME}\s*(?=[,.!?]|$)`, 'gu');
 /** Plain forms of the name(s) the learner may call the partner of this task; empty when the task names no one. */
-export function partnerNames(task: Pick<VoiceLike, 'speaker' | 'replyBy'> & { chat?: { partner?: string } }): Set<string> {
+export function partnerNames(task: Pick<VoiceLike, 'speaker' | 'replyBy'> & { chat?: { partner?: string }; heard?: { name?: string }; situation?: { who?: string } }): Set<string> {
   const out = new Set<string>();
   if (task.chat?.partner) for (const n of nameVariants(resolveNames(task.chat.partner))) out.add(n);
+  // A named stranger (Nora on a heard card, a situation's speaker) is a partner only when the name is a known one:
+  // “Kafe işçisi” is a role, never an address.
+  const known = knownNames();
+  for (const who of [task.heard?.name, task.situation?.who]) if (who) {
+    const name = resolveNames(who);
+    if (known.has(plainName(name))) for (const n of nameVariants(name)) out.add(n);
+  }
   for (const who of [task.speaker, task.replyBy]) if (who && who in PARTNER_ROLE) {
     const c = CHARACTERS[PARTNER_ROLE[who as keyof typeof PARTNER_ROLE]];
     for (const n of nameVariants(c.az || c.temp || c.en)) out.add(n);
@@ -291,6 +298,7 @@ export function withoutAddress(value: string): { text: string; names: string[] }
 export function gradeText(task: Extract<DesignTask, { type: 'write' | 'voice' }>, value: string, voice = false, opts: { partial?: boolean; beTarget?: boolean } = {}): Graded {
   const asWritten = gradeTextAs(task, value, voice, opts);
   const partners = asWritten.status === 'correct' || asWritten.status === 'empty' ? undefined : partnerNames(task);
+  // A partial or wrong answer can turn correct once the name is set aside (“Hi, Lamir! I'm fine.”): that is intended.
   const bare = partners?.size ? withoutAddress(value) : undefined;
   if (!partners || !bare || !bare.text) return asWritten;
   const graded = gradeTextAs(task, bare.text, voice, opts);
