@@ -4,13 +4,13 @@
 //  • The café counter (bg_cafe_counter): the Kafe işçisi (the apron man, his table pose) behind its wooden top, the
 //    things on it in front of him, each with its English name on a tag (the menu: `salad` is the lesson's new word, so
 //    its tag carries the fresh-word mark). The customer (Lamir / Tessa) stands beside the learner, out of the picture:
-//    their bubble with their face is at the top left.
+//    their bubble with their face is at the top left of his head, his own bubble at its right (19 Dec 2026, H-3).
 //  • The order is ONE conversation: ▶ Hamısı plays the lines in order, each in its speaker's voice (dialog); the
 //    speaker's bubble turns purple, the Kafe işçisi's mouth moves only with his own recording. Nothing in English is
 //    heard or read of the dialog before the answer: the bubbles show only the sound line; the text opens after the check
 //    (or with Kömək's “Mətni göstər”).
 //  • Preparing: tap a thing (its picture moves to the learner's tray), tap it again to put it back; several may go.
-//  • A picture not on the phone (Bölmə 6 downloads; salad and sandwich wait for the owner's pictures): the tag alone
+//  • A picture not on the phone (Bölmə 6 downloads the salad and the sandwich; offline, or not arrived yet): the tag alone
 //    stays, it works the same, and one line says “Şəkil yüklənmədi.” — nothing blocks the task, nothing is graded by a
 //    picture (remoteImages.ts OFFLINE rule).
 import { Image } from 'expo-image';
@@ -38,10 +38,13 @@ const BUBBLE = 48, TAG_H = 26, DOCK = 80;
 /** The counter's top edge (the Kafe işçisi's fingertips) stands over the dock and the tag row; a grown scene gives it
  *  TABLE_SHARE of the extra height, at most TABLE_GROW (as L1: the rest goes to the person and the wall). */
 const TABLE_TOP = DOCK + TAG_H + 14, TABLE_SHARE = 0.15, TABLE_GROW = 30;
-/** Where the Kafe işçisi stands across the scene (right of the middle: the customer's bubble takes the top left). */
-const SERVER_X = 0.64;
-/** The top row is split here: the customer's bubble on the left, the Kafe işçisi's on the right. */
-const BUBBLE_SPLIT = 0.5;
+/** The Kafe işçisi's head across his picture (table_cafeman.webp, measured 19 Dec 2026: the hair's widest row 0.254–0.744
+ *  of the width; the head ends at 0.42 of the height, the shoulders start under it). The two bubbles stand beside his head,
+ *  not over it (owner, 19 Dec 2026, H-3: after the check he had shrunk to ~50 pt under the bubble row): the customer's on
+ *  his left, his own on his right, each pointing at its speaker; so he stands up to the scene's top margin. */
+const HEAD = 0.25, HEAD_GAP = 8;
+/** The customer's face (Avatar 34 + its 6 pt gap) left of their bubble, and the bubble's narrowest (p.bubble minWidth). */
+const FACE = 40, BUBBLE_MIN = 92;
 /** How far a thing's foot stands in from the counter's edge (L1 ITEM_SINK) and the tag's gap under it. */
 const ITEM_SINK = 16, TAG_GAP = 2;
 /** On the tray (tray_plate, 128 pt): every thing keeps its own place (its counter order), TRAY_STEP apart, at
@@ -79,11 +82,15 @@ export function PrepareBoard({ task, picks, onToggle, shown, heard, speakingLine
 
   // The counter: its top edge passes through the Kafe işçisi's fingertips where it lies lowest (TableScene tableUnder).
   const top = TABLE_TOP + Math.min(TABLE_GROW, Math.max(0, height - SCENE_H) * TABLE_SHARE);
-  // The Kafe işçisi: as tall as the room under his bubble allows, growing past art 1 only while he stays sharp.
-  const atOne = SCENE_H - 8 - BUBBLE - 10 - TABLE_TOP;
-  const figH = Math.max(0, Math.min(height - 8 - BUBBLE - 10 - top, atOne * Math.max(1, TABLE_PX / PX_TARGET / atOne)));
+  // The Kafe işçisi: from the scene's top margin to the counter, growing past art 1 only while he stays sharp, and never so
+  // wide that a bubble beside his head gets narrower than BUBBLE_MIN.
+  const atOne = SCENE_H - 8 - TABLE_TOP;
+  const roomW = (w - 16 - FACE - 2 * HEAD_GAP - 2 * BUBBLE_MIN) / (2 * HEAD * TABLE_RATIO);
+  const figH = Math.max(0, Math.min(height - 8 - top, Math.max(atOne, TABLE_PX / PX_TARGET), roomW));
   const figW = figH * TABLE_RATIO;
-  const cx = w * SERVER_X;
+  // Standing where the two bubbles beside his head get the same width (the customer's also holds their face).
+  const cx = w / 2 + FACE / 2;
+  const headL = cx - HEAD * figW - HEAD_GAP, headR = cx + HEAD * figW + HEAD_GAP;
   const table = tableUnder(w, top, cx - figW / 2 + HANDS_X[0] * figW, cx - figW / 2 + HANDS_X[1] * figW);
   const opts = task.options as PrepItem[];
   const slot = (k: number) => (w * (k + 0.5)) / opts.length;
@@ -98,14 +105,13 @@ export function PrepareBoard({ task, picks, onToggle, shown, heard, speakingLine
     {w > 0 ? <View pointerEvents="none" style={[p.server, { left: cx - figW / 2, width: figW, bottom: table.top - 1 }]}>
       <Person p={worker} text={worker.line} playing={workerOn} listening={speakingLine >= 0 && !workerOn} off={false} w={figW} h={figH} breathDelay={0} />
     </View> : null}
-    {/* His bubble: the right half of the top row (the customer's is the left half, so the two never meet when their
-        lines open), its tail pointing down at his head. */}
-    {w > 0 ? <View style={[p.serverBubble, { left: w * BUBBLE_SPLIT + 4 }]}>
-      <Bubble on={workerOn} heard={workerHeard} rate={rate} revealed={revealed} texts={[worker.line]} label={`${worker.label} — danışır`} tailX={cx - (w * BUBBLE_SPLIT + 4)} />
+    {/* His bubble: right of his head, its tail pointing at it (the customer's is left of it, so the two never meet). */}
+    {w > 0 ? <View style={[p.serverBubble, { left: headR }]}>
+      <Bubble on={workerOn} heard={workerHeard} rate={rate} revealed={revealed} texts={[worker.line]} label={`${worker.label} — danışır`} left />
     </View> : null}
     <TableFront w={w} table={table} />
     {/* The customer, beside the learner (out of the picture): their face and their bubble. */}
-    <View style={[p.customer, { width: w * BUBBLE_SPLIT - 12 }]}>
+    <View style={[p.customer, { width: Math.max(0, headL - 8) }]}>
       <Avatar who={customer} size={34} />
       <View style={{ flex: 1, minWidth: 0 }}>
         <Bubble on={custOn} heard={custHeard} rate={rate} revealed={revealed} texts={reaction ? [reaction] : custLines} label={`${name} — danışır`} left />
@@ -127,6 +133,16 @@ export function PrepareBoard({ task, picks, onToggle, shown, heard, speakingLine
         <TapText text={item} style={[p.tagText, state === 'on' && { color: d.surface }, state === 'ok' && { color: d.greenText }, state === 'bad' && { color: d.redText }]} freshOnly />
       </Pressable>;
     }) : null}
+    {/* After the check the tray stays (what was put on it is the answer); only the pills go. Drawn BEFORE the things, so a
+        thing put on the tray stands on the plate (19 Dec 2026: drawn after them, the plate hid all but their tops). */}
+    <View style={p.dock} pointerEvents="box-none">
+      <View style={[p.side, { alignItems: 'flex-start' }]}>{disabled ? null : <SpeedPill rate={rate} onRate={onRate} />}</View>
+      {/* The learner's tray (the owner's plate drawing, N3): the things put on it stand here. */}
+      <View accessible accessibilityLabel={picks.length ? `Sinidə: ${picks.map(x => PREP_ART[x as PrepItem]?.az ?? x).join(', ')}` : 'Sini boşdur'} style={p.tray}>
+        <Image source={TRAY_PLATE.src} style={[p.plate, { height: TRAY_W * TRAY_PLATE.ratio }]} contentFit="contain" accessible={false} />
+      </View>
+      <View style={p.side}>{disabled ? null : <AllPill all={all} onAll={onAll} />}</View>
+    </View>
     {/* The things: on the counter, or on the tray. One picture each that moves between the two (L1 GiveItem: 300 ms arc,
         the contact shadow only on the counter); a thing Kömək turned off fades. */}
     {w > 0 ? opts.map((item, k) => {
@@ -138,27 +154,18 @@ export function PrepareBoard({ task, picks, onToggle, shown, heard, speakingLine
         </GiveItem>
       </View>;
     }) : null}
-    {/* After the check the tray stays (what was put on it is the answer); only the pills go. */}
-    <View style={p.dock} pointerEvents="box-none">
-      <View style={[p.side, { alignItems: 'flex-start' }]}>{disabled ? null : <SpeedPill rate={rate} onRate={onRate} />}</View>
-      {/* The learner's tray (the owner's plate drawing, N3): the things put on it stand here. */}
-      <View accessible accessibilityLabel={picks.length ? `Sinidə: ${picks.map(x => PREP_ART[x as PrepItem]?.az ?? x).join(', ')}` : 'Sini boşdur'} style={p.tray}>
-        <Image source={TRAY_PLATE.src} style={[p.plate, { height: TRAY_W * TRAY_PLATE.ratio }]} contentFit="contain" accessible={false} />
-      </View>
-      <View style={p.side}>{disabled ? null : <AllPill all={all} onAll={onAll} />}</View>
-    </View>
   </View>;
 }
 
 /** A speaker's bubble: before the answer only the sound line (lit while they speak) and ✓ once all their lines were heard;
  *  after it, their lines. */
-function Bubble({ on, heard, rate, revealed, texts, label, left, tailX }: { on: boolean; heard: boolean; rate: number; revealed: boolean; texts: string[]; label: string; left?: boolean; /** px from the bubble's left */ tailX?: number }) {
-  return <View accessible accessibilityLabel={revealed ? `${label}: ${texts.join(' ')}` : label} style={[p.bubble, revealed && p.bubbleText, on && p.bubbleOn]}>
+function Bubble({ on, heard, rate, revealed, texts, label, left }: { on: boolean; heard: boolean; rate: number; revealed: boolean; texts: string[]; label: string; left?: boolean }) {
+  return <View accessible accessibilityLabel={revealed ? `${label}: ${texts.join(' ')}` : label} style={[p.bubble, revealed ? p.bubbleText : p.bubbleLine, on && p.bubbleOn]}>
     {revealed
       ? <View style={{ gap: 2, flex: 1, minWidth: 0 }}>{texts.map((t, i) => <Text key={i} style={[p.line, on && { color: d.surface }]}>{t}</Text>)}</View>
       : <View style={{ flex: 1, minWidth: 0 }}><GlowLine active={on} rate={rate} height={26} /></View>}
     {heard ? <Tick /> : null}
-    <View style={[p.tail, left ? p.tailLeft : null, tailX !== undefined ? { left: Math.max(16, tailX) } : null, on && (left ? p.tailLeftOn : p.tailOn)]} />
+    <View style={[p.tail, left ? p.tailLeft : null, on && (left ? p.tailLeftOn : p.tailOn)]} />
   </View>;
 }
 
@@ -176,10 +183,13 @@ const p = StyleSheet.create({
   server: { position: 'absolute', alignItems: 'center', justifyContent: 'flex-end' },
   serverBubble: { position: 'absolute', top: 8, right: 8 },
   customer: { position: 'absolute', left: 8, top: 8, flexDirection: 'row', alignItems: 'flex-start', gap: 6 },
-  bubble: { minHeight: BUBBLE, height: BUBBLE, minWidth: 92, alignSelf: 'stretch', borderRadius: 24, backgroundColor: d.surface, flexDirection: 'row', alignItems: 'center',
+  bubble: { minHeight: BUBBLE, minWidth: BUBBLE_MIN, alignSelf: 'stretch', borderRadius: 24, backgroundColor: d.surface, flexDirection: 'row', alignItems: 'center',
     paddingHorizontal: 12, shadowColor: d.shadow, shadowOpacity: .18, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
   bubbleOn: { backgroundColor: d.purple },
-  bubbleText: { height: undefined, paddingVertical: 6, paddingHorizontal: 10 },
+  // The sound line keeps the bubble at BUBBLE; the opened lines make it as tall as they need (a `height: undefined` over a
+  // fixed height stayed fixed on the web and cut the customer's two lines, 19 Dec 2026).
+  bubbleLine: { height: BUBBLE },
+  bubbleText: { paddingVertical: 6, paddingHorizontal: 10 },
   line: { color: d.ink, fontSize: 14, lineHeight: 18, ...font.extrabold, flexShrink: 1 },
   tail: { position: 'absolute', left: '50%', bottom: -7, marginLeft: -7, width: 0, height: 0, borderLeftWidth: 7, borderRightWidth: 7, borderTopWidth: 7,
     borderLeftColor: 'transparent', borderRightColor: 'transparent', borderTopColor: d.surface },

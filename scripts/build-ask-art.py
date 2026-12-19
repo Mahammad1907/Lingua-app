@@ -21,6 +21,7 @@ open mouth (shown while her own recording plays) and the closed eyes (the blinks
 pose's own scale (AGENTS 16): the mouth from the strongly changed pixels (> 24 on a channel), 2 px round them, feathered
 over 2 px more; the closed eyes the same way (the blink picture's faint re-drawn lighter skin, ≤ 24, stays out). All three are Bölmə 6's: images-remote/shared/table_tessa*.webp (ASK_POSE.F).
 The sugar cube (sugar_cube.png): trimmed to its alpha box; S2 drops it from the bowl into the tea (the motion is code).
+L1 “Hazırla” (u6d5_c08): salad_bowl.png and sandwich_plate.png (owner, 19 Dec 2026) trimmed to their alpha box, W wide.
   python3 scripts/build-ask-art.py          write the pictures and askArt.ts
   python3 scripts/build-ask-art.py --check  fail when askArt.ts or a picture is not what this script makes
 """
@@ -33,6 +34,7 @@ TEA = 'assets/screens/l1/tea_cup.webp'
 NEW = os.path.join(ROOT, 'docs/ekran-v2/vizual/chatgpt/yeni')
 TESSA = os.path.join(NEW, 'table_tessa.png')
 CUBE = os.path.join(NEW, 'sugar_cube.png')
+PREP = ('salad_bowl', 'sandwich_plate')   # L1 “Hazırla”'s downloaded things (prepArt.ts)
 CUBE_W = 96                  # the cube is drawn ≤ 0.2 of the cup (≤ 16 pt): 96 px is ≥ 6 px/pt
 CHANGED, GROW, FEATHER = 24, 5, 5   # a changed pixel (> 24 on a channel); the layer: 2 px round it (MaxFilter 5), 2 px feathered
 # Where the two layers may differ from the pose (measured 18 Dec 2026, owner's files): anything outside is an error.
@@ -219,6 +221,14 @@ def build():
     cube = cube.crop(cube.getchannel('A').getbbox())
     cube = cube.resize((CUBE_W, round(cube.size[1] * CUBE_W / cube.size[0])), Image.LANCZOS)
     files[f'{OUT}/sugar_cube.webp'] = (webp(cube, 90), cube.size)
+    # L1 “Hazırla” (Faza 1, u6d5_c08; the owner's pictures, 19 Dec 2026): the salad bowl and the sandwich plate on the café
+    # counter, trimmed to their alpha box (their bottom is the bowl's / plate's own foot: no shadow drawn in, the contact
+    # shadow is code) and sized as the cups. prepArt.ts takes their ratio from these sizes.
+    for name in PREP:
+        im = Image.open(os.path.join(NEW, f'{name}.png')).convert('RGBA')
+        if im.size != (1024, 1024): sys.exit(f'build-ask-art: {name}.png is {im.size}, not (1024, 1024)')
+        im = sized(im.crop(im.getchannel('A').getbbox()))
+        files[f'{OUT}/{name}.webp'] = (webp(im), im.size)
     lines = [
         '// Made by scripts/build-ask-art.py — do not edit by hand.',
         '// V2 S2 “Soruş və hazırla”: the approved illustrations (props_coffee.webp crops, the L1 tea cup) and the points the',
