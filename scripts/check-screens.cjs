@@ -403,6 +403,10 @@ const NEW_CONTENT = {
   u6d2_c07: 'S2.hazirla (owner, 17 Dec 2026, v3/S2_plan.md): the choice card becomes a spoken question and an act (voice + act).',
   // Faza 2 W1 (owner approved coding 19 Dec 2026, FAZA2_ISBOLGUSU; CSV plan; waiting — SCREENS_WAITING):
   d1_c04: 'W1.ilk (Faza 2): the reply to a 👋 becomes the first message in an empty chat; review in the course group chat.',
+  d1_c10: 'W1.iki (Faza 2): the two-message thread on the W1 screen; new task text and time pills, review with Lamir, order kind.',
+  d2_c03: 'W1.sekil (Faza 2): the choice “Düzgün cümləni seç” becomes a caption the learner writes under their picture (write + photo).',
+  u2d5_c05: 'W1.forma (Faza 2): the registration form on the W1 screen, stamped when right; new task text; review swap = meaning.',
+  u3d5a_c10: 'W1.xeber (Faza 2): the word tiles become a written message passing a group-chat line on (I’m → She’s) to Lamir.',
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
 const SAME_CONTENT = { 'W1.sesli': [[], []], 'W1.cavab': [[], []], 'W1.qaralama': [[], []], 'S1.cavab': [S1_NEW_TEXT, S1_NEW_KEYS], 'S1.basla': [S1_NEW_TEXT, S1_NEW_KEYS], 'S3.budaq': [S3_NEW_TEXT, S3_NEW_KEYS] };

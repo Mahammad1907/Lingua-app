@@ -15,4 +15,8 @@ export const SCREENS_ON: Record<number, boolean> = { 1: true, 6: true };
 export const SCREENS_WAITING: ReadonlySet<string> = new Set<string>([
   // Faza 2 W1 (package D, 19 Dec 2026): each waits for the owner's mockup approval.
   'd1_c04',
+  'd1_c10',
+  'd2_c03',
+  'u2d5_c05',
+  'u3d5a_c10',
 ]);
