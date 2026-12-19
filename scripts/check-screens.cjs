@@ -457,6 +457,11 @@ const NEW_CONTENT = {
   d2_c03: 'W1.sekil (Faza 2): the choice “Düzgün cümləni seç” becomes a caption the learner writes under their picture (write + photo).',
   u2d5_c05: 'W1.forma (Faza 2): the registration form on the W1 screen, stamped when right; new task text; review swap = meaning.',
   u3d5a_c10: 'W1.xeber (Faza 2): the word tiles become a written message passing a group-chat line on (I’m → She’s) to Lamir.',
+  // Faza 3 (owner, 19 Dec 2026 — Bölmə 1 onto the existing modes; group d1–d3, unit1_d1d3.ts):
+  d1_c07a: 'S1.basla (owner, 19 Dec 2026, Faza 3): the choice “Oxu və seç” becomes saying goodbye first to Lamir face to face.',
+  d1_p2: 'S1.basla pool (owner, 19 Dec 2026, Faza 3): the choice “Nə deyirsən?” becomes saying it first, face to face.',
+  d3_c13: 'R1.cavabsiz (owner, 19 Dec 2026, Faza 3): the match card becomes the unanswered message in the course chat.',
+  d3_p2: 'W1.sesli pool (owner, 19 Dec 2026, Faza 3): the choice “Cavab ver” becomes Nora’s voice message answered in writing.',
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
 const SAME_CONTENT = { 'W1.sesli': [[], []], 'W1.cavab': [[], []], 'W1.qaralama': [[], []], 'S1.cavab': [S1_NEW_TEXT, S1_NEW_KEYS], 'S1.basla': [S1_NEW_TEXT, S1_NEW_KEYS], 'S3.budaq': [S3_NEW_TEXT, S3_NEW_KEYS] };
@@ -985,7 +990,7 @@ const voice = voiceLesson.cards.find(c => c.type === 'voice');
 const saved = SCREEN_OVERRIDES[unit1];
 SCREEN_OVERRIDES[unit1] = { [voice.id]: kime };
 try {
-  const fake = withScreens(voiceLesson, { [unit1]: true });
+  const fake = withScreens(voiceLesson, { [unit1]: true }, new Set()); // made-up override: nothing waits
   assert.equal(fake.cards.find(c => c.id === voice.id).type, 'drag', 'sınaq override-ı tətbiq olunmalıdır');
   assert.ok(L.lessonTaskIds(fake).optional.includes(voice.id), 'səs kartının yerinə gələn kart könüllü qalmalıdır (T4 B)');
   assert.deepEqual(L.lessonTaskIds(fake), L.lessonTaskIds(voiceLesson), 'irəliləmə köhnə kartla eyni qalmalıdır');
@@ -1032,7 +1037,8 @@ function sceneProblems(places, strangers, lessons) {
   return out;
 }
 // Checked on the lessons with every unit switched on: a unit switched off simply shows no V2 card (and no scene).
-const onLessons = rawDesignLessons.map(l => withScreens(l, allOn));
+// Waiting overrides too (SCREENS_WAITING): their scenes and faces are checked before they are let in.
+const onLessons = rawDesignLessons.map(l => withScreens(l, allOn, new Set()));
 errors.push(...sceneProblems(SPEAK_PLACE, SPEAK_STRANGER, onLessons));
 {
   const bad = (what, places, strangers, needle) => assert.ok(sceneProblems(places, strangers, onLessons).some(e => e.includes(needle)), `${what} (“${needle}” gözlənilirdi)`);

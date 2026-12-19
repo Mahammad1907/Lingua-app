@@ -265,7 +265,8 @@ export interface SituationSpec {
   replies?: { when: string; text: string }[];
   /** The parts the goal asks for (answer to the offer, the reason). An answer with only some of them is “Bir hissə qaldı!”:
    *  `done` for a part that is there (pattern, flags iu), `todo` for the one that is missing. */
-  parts: { pattern: string; done: string; todo: string;
+  /** Left out when the answer is one phrase (a greeting, a goodbye — Faza 3, Bölmə 1): there is nothing to hold back. */
+  parts?: { pattern: string; done: string; todo: string;
     /** Written (W1): the part's words without its grammar (“fine”). It matches but `pattern` does not → the part was
      *  written wrongly (“I fine”): a mistake, never “Bir hissə qaldı”. */ tried?: string }[];
 }
