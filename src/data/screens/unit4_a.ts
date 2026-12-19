@@ -56,15 +56,31 @@ const sameCavab: Record<string, ScreenOverride> = {
 // ── New content (NEW_CONTENT in check-screens) ──
 
 // W1.forma u4d6_c12: the old guest list (FormSheet) on the W1 screen, as the u2d5_c05 pilot; fields, rules and
-// explanations are the old card's. An age with “have” / “years” is the typical slip (AGE_MISTAKES, literal / missing).
-const ageSlips = (field: string): Variant[] => AGE_MISTAKES.map((v, i) => ({ ...v, field, kind: i === 0 ? 'literal' as const : 'missing' as const }));
+// explanations are the old card's. An age with “have” / “years” is the typical slip (the AGE_MISTAKES patterns, literal
+// / missing), explained for the person the age belongs to — never with the learner's own “I'm” sentence.
+const ageSlipsOf = (p: 'He' | 'She', age: string, field?: string): Variant[] => {
+  const a = `${p}'s ${age}.`, f = field ? { field } : {};
+  return [
+    { ...f, match: AGE_MISTAKES[0].match, kind: 'literal', short: `Yaş “var” ilə yox, ${p}’s ilə deyilir.`,
+      explain: ex(a, `“Onun yaşı var” sözbəsöz tərcümə olunmur — ingiliscə yaşı ${p}’s + yaş ilə deyirik.`, `${a} — düzdür; “yaşı var” kimi tərcümə — olmur.`, `How old is ${p.toLowerCase()}? — ${a}`) },
+    { ...f, match: AGE_MISTAKES[1].match, kind: 'missing', short: 'Yaşı demək kifayətdir.',
+      explain: ex(a, 'Ya yalnız yaşı de, ya da “years old” birlikdə.', `${a} — düzdür; ${p}'s ${age} years. — olmur.`, `${p}'s ${age} years old.`) },
+  ];
+};
 const c612 = card<TwoTask>('u4d6_c12');
+// Main: Tessa's parents' ages are canon (mother 50, father 55) — given in the task, never invented; the review keeps
+// “uydura bilərsən” (the learner's own grandparents).
+const NUM = (w: string, d: string) => String.raw`^(?:(?:he|she)(?:'?s|\s+is)\s+)?(?:${w}|${d})(?:\s+years\s+old)?\s*[.!]?$`;
+const tessaParents = c612.fields.map(f => f.id === 'u4d6_c12a'
+  ? { ...f, rule: { ...f.rule, answers: ['50'], pattern: NUM('fifty', '50') } }
+  : { ...f, rule: { ...f.rule, answers: ['55'], pattern: NUM('fifty[- ]five', '55') } });
 const guestList: ScreenOverride = {
-  type: 'two', screen: 'W1.forma', title: c612.title, why: c612.why, hint: c612.hint, form: c612.form, fields: c612.fields, prompt: c612.prompt,
-  variants: [...ageSlips('u4d6_c12a'), ...ageSlips('u4d6_c12b'), ...c612.variants],
+  type: 'two', screen: 'W1.forma', title: c612.title, why: c612.why, hint: c612.hint, form: c612.form, fields: tessaParents,
+  prompt: '{F:gen} anası əlli, atası əlli beş yaşındadır.\nAd günü qonaqlarının siyahısına onların yaşını yaz.',
+  variants: [...ageSlipsOf('She', 'fifty', 'u4d6_c12a'), ...ageSlipsOf('He', 'fifty-five', 'u4d6_c12b'), ...c612.variants],
   review: {
     screen: 'W1.forma', title: c612.review.title, why: c612.review.why, hint: c612.review.hint, form: c612.review.form, fields: c612.review.fields,
-    prompt: c612.review.prompt, variants: [...ageSlips('u4d6_c12a'), ...ageSlips('u4d6_c12b'), ...c612.review.variants],
+    prompt: c612.review.prompt, variants: [...ageSlipsOf('She', 'sixty', 'u4d6_c12a'), ...ageSlipsOf('He', 'sixty-five', 'u4d6_c12b'), ...c612.review.variants],
   },
 };
 
@@ -104,11 +120,12 @@ const END = String.raw`[\s.!]*`;
 const APOS = `['’]`;
 
 // W1.cavab b4_d4_p1 (“Cavab ver”): the learner's photo with their mother is on their page; Tessa asks (her recording).
-// “Yes, she is.” is a natural answer too. Review: İlora and the photo with the father.
+// “Yes, she is.”, “Yes, she's my mother.” and “Yes, this is my mother.” are natural answers too (a bare “Yes, it's.” stays
+// the apostrophe mistake). Review: İlora and the photo with the father.
 const p41 = card<ChoiceTask>('b4_d4_p1');
 const yesItIs = (he: 'he' | 'she', who: string) => said(
-  String.raw`^yes\s*,?\s*(?:it|${he})\s+is${END}(?:(?:${he}${APOS}?s|${he}\s+is|this\s+is)\s+my\s+${who}${END})?$`,
-  'Yes, it is.', `Yes, it is. ${he === 'he' ? 'He' : 'She'}'s my ${who}.`);
+  String.raw`^yes\s*,?\s*(?:(?:it|${he})\s+is${END}(?:(?:${he}${APOS}?s|${he}\s+is|this\s+is)\s+my\s+${who}${END})?|(?:it|${he}|this)(?:${APOS}s|\s+is)\s+my\s+${who}${END})$`,
+  'Yes, it is.', `Yes, it is. ${he === 'he' ? 'He' : 'She'}'s my ${who}.`, `Yes, ${he}'s my ${who}.`, `Yes, this is my ${who}.`);
 const onlyYes = (who: string, line: string): Variant => ({ match: { words: ['yes', 'yeah'] }, kind: 'missing', short: 'Tam qısa cavab ver: Yes, it is.',
   explain: ex('Yes, it is.', 'Təkcə “yes” azdır. Qısa cavab tam olur: Yes, it is.', `${line} — Yes, it is.`, `Yes, it is. ${who}`) });
 const notNo = (line: string): Variant => ({ match: { pattern: String.raw`^no\b` }, kind: 'situation', short: 'Şəkildəki həqiqətən odur — “bəli” de.',
@@ -132,7 +149,7 @@ const photoCheck: ScreenOverride = {
 };
 
 // W1.ilk b4_d4_p3 (“Nə soruşursan?”): Tessa put her family photos on her page; in one there is a woman the learner does
-// not know. The learner opens the chat; Tessa answers in her own recording. Review: Lamir, a man (his recording).
+// not know. The learner opens the chat; Tessa answers in her own recording. Review: Lamir, a man — his brother (his recording).
 const p43 = card<ChoiceTask>('b4_d4_p3');
 const whoRule = (p: 'he' | 'she') => said(String.raw`^(?:(?:hi|hello)\s*[,!.]?\s*)?who(?:${APOS}?s|\s+is)\s+(?:${p}|this)\s*[?!.]*$`,
   `Who's ${p}?`, `Hi! Who's ${p}?`);
@@ -147,7 +164,7 @@ const askWho: ScreenOverride = {
   review: {
     screen: 'W1.ilk', title: 'İlk mesaj', why: p43.review.why, hint: p43.review.hint, placeholder: 'Mesajını yaz',
     prompt: '{B} öz səhifəsində ailə şəkillərini paylaşıb. Bir şəkildə tanımadığın kişi var.\nİlk mesajı sən yaz: onun kim olduğunu soruş.',
-    chat: { partner: '{B}', from: 'B', lines: [], reply: 'This is my father.' }, rule: whoRule('he'),
+    chat: { partner: '{B}', from: 'B', lines: [], reply: 'This is my brother.' }, rule: whoRule('he'),
     variants: [...fromOptions(p43.review.variants, [
       { option: "Who's she?", pattern: String.raw`\bwho(?:${APOS}?s|\s+is)\s+she\b`, kind: 'pronoun' },
       { option: 'Is this your mother?', pattern: String.raw`\bmother\b`, kind: 'meaning' }]),
@@ -169,13 +186,13 @@ const p52Slips = (vs: ChoiceTask['variants'], yes: string, no: string, both: str
   { option: none, pattern: String.raw`\b(?:don${APOS}?t|do\s+not)\s+have\s+a\s+${yes}\b`, kind: 'situation' }]);
 const familyFacts: ScreenOverride = {
   type: 'write', screen: 'W1.cavab', title: 'Cavab yaz', why: p52.why, hint: 'Kimin var, kimin yoxdur? İkisini də bir mesajda yaz.', placeholder: 'Mesajını yaz',
-  prompt: '{F} çatda ailəsindən yazdı. Sən də öz ailəndən yaz.\nSənin bacın var, qardaşın yoxdur.',
+  prompt: '{F} çatda ailəsindən yazdı. Sən də öz ailəndən yaz.\nTutaq ki, bacın var, qardaşın yoxdur.',
   chat: tessa('I have a son. His name is Leo.', '😊'), rule: haveNot('sister', 'brother'),
   variants: [halfOnly('sister', 'brother'), ...p52Slips(p52.variants, 'sister', 'brother', 'I have a sister, but I have a brother.', "I don't have a sister, but I don't have a brother."),
     other('Bacın var, qardaşın yoxdur — ikisini də de.', ex("I have a sister, but I don't have a brother.", 'Var — I have; yoxdur — I don’t have.', 'I have — məndə var; I don’t have — məndə yoxdur.', "I have a sister, but I don't have a brother."))],
   review: {
     screen: 'W1.cavab', title: 'Cavab yaz', why: p52.review.why, hint: 'Kimin var, kimin yoxdur? İkisini də bir mesajda yaz.', placeholder: 'Mesajını yaz',
-    prompt: '{B} çatda ailəsindən yazdı. Sən də öz ailəndən yaz.\nSənin oğlun var, qızın yoxdur.',
+    prompt: '{B} çatda ailəsindən yazdı. Sən də öz ailəndən yaz.\nTutaq ki, oğlun var, qızın yoxdur.',
     chat: { partner: '{B}', from: 'B', lines: [{ from: 'B', text: 'I have a brother and a sister.' }], reply: '👍' }, rule: haveNot('son', 'daughter'),
     variants: [halfOnly('son', 'daughter'), ...p52Slips(p52.review.variants, 'son', 'daughter', 'I have a son, but I have a daughter.', "I don't have a son, but I don't have a daughter."),
       other('Oğlun var, qızın yoxdur — ikisini də de.', ex("I have a son, but I don't have a daughter.", 'Var — I have; yoxdur — I don’t have.', 'I have — məndə var; I don’t have — məndə yoxdur.', "I have a son, but I don't have a daughter."))],
@@ -195,14 +212,14 @@ const ageBack: ScreenOverride = {
   type: 'write', screen: 'W1.sesli', title: 'Səsli mesaja yaz', why: p62.why, hint: 'Düşün: bacın haqqında yazırsan, özün haqqında yox.', placeholder: 'Cavabını yaz',
   prompt: 'Bacının şəklini kurs yoldaşına göndərdin. O, səsli mesaj göndərdi.\nBacın otuz yaşındadır. Ona cavab yaz.', audio: 'How old is she?',
   chat: { ...COURSE, lines: [], reply: '👍' }, rule: ageRule('she', 'thirty', '30'),
-  variants: [...AGE_MISTAKES.map((v, i) => ({ ...v, kind: i === 0 ? 'literal' as const : 'missing' as const })),
+  variants: [...ageSlipsOf('She', 'thirty'),
     ...p62Slips(p62.variants, "He's", String.raw`^he(?:${APOS}?s|\s+is)\b`, 'thirty'),
     other('Bacının yaşını de.', ex("She's thirty.", 'Qadının yaşını She’s + yaş ilə deyirsən.', 'He’s [yaş] — kişi; She’s [yaş] — qadın.', "She's thirty."))],
   review: {
     screen: 'W1.sesli', title: 'Səsli mesaja yaz', why: p62.review.why, hint: 'Düşün: qardaşın haqqında yazırsan, özün haqqında yox.', placeholder: 'Cavabını yaz',
     prompt: 'Qardaşının şəklini {B:dat} göndərdin. O, səsli mesaj göndərdi.\nQardaşın iyirmi yaşındadır. Ona cavab yaz.', audio: 'How old is he?', heard: { who: 'B' },
     chat: { partner: '{B}', from: 'B', lines: [], reply: '👍' }, rule: ageRule('he', 'twenty', '20'),
-    variants: [...AGE_MISTAKES.map((v, i) => ({ ...v, kind: i === 0 ? 'literal' as const : 'missing' as const })),
+    variants: [...ageSlipsOf('He', 'twenty'),
       ...p62Slips(p62.review.variants, "She's", String.raw`^she(?:${APOS}?s|\s+is)\b`, 'twenty'),
       other('Qardaşının yaşını de.', ex("He's twenty.", 'Kişinin yaşını He’s + yaş ilə deyirsən.', 'He’s [yaş] — kişi; She’s [yaş] — qadın.', "He's twenty."))],
   },
