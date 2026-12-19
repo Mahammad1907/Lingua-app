@@ -50,7 +50,23 @@
     "Email, please.",
     "Can you spell it, please?",
     "Hi! What's your email?",
-    "Excuse me, what's your email? Thanks!"
+    "Excuse me, what's your email? Thanks!",
+    "Nine, eight, seven, six.",
+    "Eight, zero, six, nine.",
+    "H, K, G.",
+    "D, O, H.",
+    "It's R-I-G-A.",
+    "It's L-O-N-D-O-N.",
+    "Twelve, eleven.",
+    "Fifteen, nineteen.",
+    "Thirty, thirteen.",
+    "Fifty, fifteen.",
+    "M, T, V.",
+    "F, X.",
+    "C, N, N.",
+    "B, B, C.",
+    "Hello, Mr. Guliyev!",
+    "Hello, Ms. Hasanova!"
   ],
   "strangerM": [
     "Cheese?",
@@ -61,6 +77,7 @@
     "Hi! How are you?",
     "Hi! What's your name?",
     "What's your phone number?",
-    "Hi! What's your phone number?"
+    "Hi! What's your phone number?",
+    "Hello, Ms. Hasanova!"
   ]
 }

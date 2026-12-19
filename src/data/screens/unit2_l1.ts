@@ -5,13 +5,16 @@
 // Kafe işçisi (strangerM) — no new audio, no new picture, no Tessa in Bölmə 1–3 (AGENTS 26). Tasks that need a new
 // picture (Y01, Y03, Y06–Y10, Y13) are not written here (HAZIRLIQ §2.1).
 import { lesson1a } from '../unit2/lesson1a';
+import { lesson1b } from '../unit2/lesson1b';
+import { lesson3c } from '../unit2/lesson3c';
+import { lesson7b } from '../unit2/lesson7b';
 import { lesson2, lesson2Part2 } from '../unit2/lesson2';
-import { lesson3aPart2 } from '../unit2/lesson3a';
+import { lesson3a, lesson3aPart2 } from '../unit2/lesson3a';
 import { lesson3b, lesson3bPart2 } from '../unit2/lesson3b';
-import { lesson4Part2 } from '../unit2/lesson4';
-import { lesson5 } from '../unit2/lesson5';
+import { lesson4, lesson4Part2 } from '../unit2/lesson4';
+import { lesson5, lesson5Part2 } from '../unit2/lesson5';
 import { lesson6, lesson6Part2 } from '../unit2/lesson6';
-import { lesson7aPart2 } from '../unit2/lesson7a';
+import { lesson7a, lesson7aPart2 } from '../unit2/lesson7a';
 import { lesson8 } from '../unit2/lesson8';
 import { ex, other, pick } from '../unit1/build';
 import { said } from '../unit2/shared';
@@ -20,7 +23,7 @@ type PacketRule = WriteTask['rule'];
 import type { ScreenOverride } from './index';
 import { cars } from './l1Faza2';
 
-const LESSONS: DesignLesson[] = [lesson1a, lesson2, lesson2Part2, lesson3aPart2, lesson3b, lesson3bPart2, lesson4Part2, lesson5, lesson6, lesson6Part2, lesson7aPart2, lesson8];
+const LESSONS: DesignLesson[] = [lesson1a, lesson1b, lesson3a, lesson3c, lesson4, lesson5Part2, lesson7a, lesson7b, lesson2, lesson2Part2, lesson3aPart2, lesson3b, lesson3bPart2, lesson4Part2, lesson5, lesson6, lesson6Part2, lesson7aPart2, lesson8];
 type Old<T> = T & { review: Omit<T, 'id' | 'number' | 'type'> };
 function old<T extends WriteTask | ChoiceTask>(id: string): Old<T> {
   for (const l of LESSONS) for (const c of [...l.cards, ...(l.pool ?? [])]) if (c.id === id) return c as unknown as Old<T>;
@@ -192,6 +195,72 @@ export const unit2L1Screens: Record<string, ScreenOverride> = {
     return task as unknown as ScreenOverride;
   })(),
 
+  // Faza 4 G3, 2-ci addım (19 Dec 2026): tasks first planned at the bus stop / airport / lockers / hotel. A seated table pose
+  // cannot stand at a bus stop or a locker (AGENTS 25), so the video stays at the course, café or office and the situation
+  // says what the woman tells (a code, a short number, a channel).
+  u2d1b_c07: caption('u2d1b_c07', {
+    title: 'Altyazı yaz', hint: 'Hər rəqəmi eşidən kimi yaz; lazım olsa, yavaş dinlə.', placeholder: 'Altyazını yaz', rule: digits('9876'),
+    prompt: 'Həmkarın ofisdən video göndərib, avtobus bileti üçün qısa nömrəni deyir.\nVideoya altyazı yaz: nömrəni rəqəmlərlə.',
+    video: VIDEO.colleague('office', 'Həmkarının videosu'),
+  }, {
+    title: 'Altyazı yaz', hint: 'Hər rəqəmi eşidən kimi yaz; lazım olsa, yavaş dinlə.', placeholder: 'Altyazını yaz', rule: digits('8069'),
+    prompt: 'Nora kursdan video çəkib, binanın qapı kodunu deyir.\nVideoya altyazı yaz: nömrəni rəqəmlərlə.',
+    video: VIDEO.nora('course', 'Noranın videosu'),
+  }),
+  u2d3c_c05: caption('u2d3c_c05', {
+    title: 'Altyazı yaz', hint: 'Hər hərfi eşidən kimi yaz; ilk hərf “aş” deyil.', placeholder: 'Altyazını yaz', rule: letters('HKG'),
+    prompt: 'Nora kafedən video çəkib, Honkonq hava limanının kodunu hərf-hərf deyir.\nVideoya altyazı yaz: hərfləri bitişik.',
+    video: VIDEO.nora('cafe', 'Noranın videosu'),
+  }, {
+    title: 'Altyazı yaz', hint: 'Hər hərfi eşidən kimi yaz; ortadakı hərfə diqqətlə qulaq as.', placeholder: 'Altyazını yaz', rule: letters('DOH'),
+    prompt: 'Həmkarın ofisdən video göndərib, Doha hava limanının kodunu hərf-hərf deyir.\nVideoya altyazı yaz: hərfləri bitişik.',
+    video: VIDEO.colleague('office', 'Həmkarının videosu'),
+  }),
+  u2d4_c05: caption('u2d4_c05', {
+    title: 'Altyazı yaz', hint: 'Hər hərfi eşidən kimi yaz; “ci” və “cey” fərqinə qulaq as.', placeholder: 'Altyazını yaz', rule: letters('RIGA'),
+    prompt: 'Həmkarın videoda qonağın gəldiyi şəhəri hərf-hərf deyir.\nVideoya altyazı yaz: şəhəri.',
+    video: VIDEO.colleague('office', 'Ofis videosu'),
+  }, {
+    title: 'Altyazı yaz', hint: 'Hər hərfi eşidən kimi yaz; “el” və “en” fərqinə qulaq as.', placeholder: 'Altyazını yaz', rule: letters('LONDON'),
+    prompt: 'Nora kursdan video çəkib, yeni tələbənin şəhərini hərf-hərf deyir.\nVideoya altyazı yaz: şəhəri.',
+    video: VIDEO.nora('course', 'Noranın videosu'),
+  }),
+  u2d7a_c05: caption('u2d7a_c05', {
+    title: 'Altyazı yaz', hint: 'Hər sözü eşidəndə iki rəqəm yaz.', placeholder: 'Altyazını yaz', rule: digits('1211'),
+    prompt: 'Nora kursdan video çəkib, idman zalındakı dolabının kodunu deyir.\nVideoya altyazı yaz: nömrəni rəqəmlərlə.',
+    video: VIDEO.nora('course', 'Noranın videosu'),
+  }, {
+    title: 'Altyazı yaz', hint: 'Hər sözü eşidəndə iki rəqəm yaz.', placeholder: 'Altyazını yaz', rule: digits('1519'),
+    prompt: 'Həmkarın ofisdən video göndərib, ofis qapısının kodunu deyir.\nVideoya altyazı yaz: nömrəni rəqəmlərlə.',
+    video: VIDEO.colleague('office', 'Ofis videosu'),
+  }),
+  u2d7b_c05: caption('u2d7b_c05', {
+    title: 'Altyazı yaz', hint: 'Vurğuya qulaq as: hansı söz əvvəldən, hansı sondan güclüdür?', placeholder: 'Altyazını yaz', rule: digits('3013'),
+    prompt: 'Həmkarın kafedən video göndərib, idman zalındakı dolabının kodunu deyir.\nVideoya altyazı yaz: nömrəni rəqəmlərlə.',
+    video: VIDEO.colleague('cafe', 'Kafe videosu'),
+  }, {
+    title: 'Altyazı yaz', hint: 'Vurğuya qulaq as: hansı söz əvvəldən, hansı sondan güclüdür?', placeholder: 'Altyazını yaz', rule: digits('5015'),
+    prompt: 'Nora kursdan video çəkib, hovuzun qapı kodunu deyir.\nVideoya altyazı yaz: nömrəni rəqəmlərlə.',
+    video: VIDEO.nora('course', 'Noranın videosu'),
+  }),
+  u2d3a_c06: caption('u2d3a_c06', {
+    title: 'Altyazı yaz', hint: 'Hər hərfi eşidən kimi yaz; “ti” və “vi” fərqinə qulaq as.', placeholder: 'Altyazını yaz', rule: letters('MTV'),
+    prompt: 'Həmkarın ofisdən video göndərib, musiqi kanalının adını hərf-hərf deyir.\nVideoya altyazı yaz: hərfləri bitişik.',
+    video: VIDEO.colleague('office', 'Həmkarının videosu'),
+  }, {
+    title: 'Altyazı yaz', hint: 'Hər hərfi eşidən kimi yaz; “es” və “eks” fərqinə qulaq as.', placeholder: 'Altyazını yaz', rule: letters('FX'),
+    prompt: 'Nora kafedən video çəkib, televiziya kanalının adını hərf-hərf deyir.\nVideoya altyazı yaz: hərfləri bitişik.',
+    video: VIDEO.nora('cafe', 'Noranın videosu'),
+  }),
+  u2d3b_c15: caption('u2d3b_c15', {
+    title: 'Altyazı yaz', hint: 'Hər hərfi eşidən kimi yaz; “si” və “ci” fərqinə qulaq as.', placeholder: 'Altyazını yaz', rule: letters('CNN'),
+    prompt: 'Nora kursdan video çəkib, xəbər kanalının adını hərf-hərf deyir.\nVideoya altyazı yaz: hərfləri bitişik.',
+    video: VIDEO.nora('course', 'Noranın videosu'),
+  }, {
+    title: 'Altyazı yaz', hint: 'Hər hərfi eşidən kimi yaz; “bi” və “pi” fərqinə qulaq as.', placeholder: 'Altyazını yaz', rule: letters('BBC'),
+    prompt: 'Həmkarın ofisdən video göndərib, başqa xəbər kanalının adını hərf-hərf deyir.\nVideoya altyazı yaz: hərfləri bitişik.',
+    video: VIDEO.colleague('office', 'Həmkarının videosu'),
+  }),
   // ── L1.tap “Kim soruşur?” (4): people at the table, or voice messages in a group chat. ──
   u2d2_c03: tapOver('u2d2_c03', {
     title: 'Kim soruşur?', why: PHONE_Q, hint: 'Hər birini sonuna qədər dinlə: kim nömrəni istəyir?',
@@ -260,6 +329,31 @@ export const unit2L1Screens: Record<string, ScreenOverride> = {
     variants: [
       pick('Kafe işçisi', 'Kafe işçisi telefon nömrəni soruşur. E-poçtu soruşan başqasıdır.', ex("Nora — Hi! What's your email?", 'Kafe işçisi “phone number” dedi: nömrəni soruşur. Nora isə “email” deyir.', "What's your email? — e-poçt; What's your phone number? — nömrə.", "Hi! What's your email?"), 'hearing'),
       pick('{B}', '{B} halını soruşur. E-poçtu soruşan başqasıdır.', ex("Nora — Hi! What's your email?", '{B} “How are you?” dedi: halını soruşur. Nora isə “email” deyir.', "How are you? — hal; What's your email? — e-poçt.", "Hi! What's your email?"), 'hearing'),
+    ],
+  }),
+  // u2d5_c15 (coordinator, 19 Dec 2026: L1.tap table instead of L1.kime — the one greeted is not on the board): two new
+  // teachers come in; the learner taps who greets the man (Mr.) / the woman (Ms.). The same skill as the old card.
+  u2d5_c15: tapOver('u2d5_c15', {
+    title: 'Kimə salam verir?', why: 'Mr. — kişiyə, Ms. — qadına müraciətdir.', hint: 'Hər birini dinlə: soyaddan əvvəlki sözə qulaq as.',
+    prompt: 'Kafeyə kursun iki yeni müəllimi girir: bir kişi və bir qadın.\nMasadakılardan kim kişi müəllimə salam verir? Dinlə və ona toxun.',
+    tap: { stage: 'table', place: 'cafe', react: '', narrowNote: 'Soyaddan əvvəl nə deyilir? Diqqətlə dinlə.', targets: [
+      T('Kafe işçisi', 'cafeman', 'Hello, Ms. Hasanova!'), T('{G}', 'ilora', 'Hi!'), T('Qadın', 'glasses', 'Hello, Mr. Guliyev!'),
+    ] },
+    options: ['Kafe işçisi', '{G}', 'Qadın'], answer: 'Qadın', fewerDrop: ['{G}'],
+    variants: [
+      pick('Kafe işçisi', 'Kafe işçisi “Ms.” deyir: qadın müəllimə müraciət edir.', ex('Qadın — Hello, Mr. Guliyev!', '“Ms.” qadına deyilir. Qadın isə “Mr.” deyir — kişi müəllimə salam verir.', 'Mr. Guliyev — kişi; Ms. Hasanova — qadın.', 'Hello, Mr. Guliyev!'), 'hearing'),
+      pick('{G}', '{G} yalnız “Hi!” deyir: müəllimə yox, dosta salamdır.', ex('Qadın — Hello, Mr. Guliyev!', 'Mr. və soyad rəsmi müraciətdir. Qadın “Mr.” deyir — kişi müəllimə salam verir.', 'Hello, Mr. Guliyev! — rəsmi; Hi! — dosta.', 'Hello, Mr. Guliyev!'), 'hearing'),
+    ],
+  }, {
+    why: 'Ms. — qadına, Mr. — kişiyə müraciətdir.', hint: 'Hər birini dinlə: soyaddan əvvəlki sözə qulaq as.',
+    prompt: 'Kursa iki yeni müəllim gəlib: bir kişi və bir qadın.\nMasadakılardan kim qadın müəllimə salam verir? Dinlə və ona toxun.',
+    tap: { stage: 'table', place: 'course', react: '', narrowNote: 'Soyaddan əvvəl nə deyilir? Diqqətlə dinlə.', targets: [
+      T('{B}', 'lamir', 'Hello!'), T('Nora', 'bun', 'Hello, Ms. Hasanova!'), T('Qadın', 'glasses', 'Hello, Mr. Guliyev!'),
+    ] },
+    options: ['{B}', 'Nora', 'Qadın'], answer: 'Nora', fewerDrop: ['{B}'],
+    variants: [
+      pick('{B}', '{B} yalnız “Hello!” deyir: soyad və müraciət yoxdur.', ex('Nora — Hello, Ms. Hasanova!', 'Nora “Ms.” deyir — qadın müəllimə salam verir.', 'Ms. Hasanova — qadın; Mr. Guliyev — kişi.', 'Hello, Ms. Hasanova!'), 'hearing'),
+      pick('Qadın', 'Qadın “Mr.” deyir: kişi müəllimə müraciət edir.', ex('Nora — Hello, Ms. Hasanova!', '“Mr.” kişiyə deyilir. Nora isə “Ms.” deyir — qadın müəllimə salam verir.', 'Ms. Hasanova — qadın; Mr. Guliyev — kişi.', 'Hello, Ms. Hasanova!'), 'hearing'),
     ],
   }),
   u2d8_c03: tapOver('u2d8_c03', {

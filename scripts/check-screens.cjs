@@ -561,6 +561,14 @@ const NEW_CONTENT = {
   u2d8_c03: 'L1.tap chat (review: table): “what does she ask?” becomes tapping the voice message that asks your last name.',
   u2d3a_c15: 'L1.ferq pool: the letter-reading match becomes the train car the announcement names (match → choice).',
   u2d3b_c13: 'L1.ferq pool: the same audio and explanations; the letter options become the train’s cars.',
+  u2d1b_c07: 'L1.qeyd: the keypad becomes a video subtitle at the office / course (a table pose cannot stand at the bus stop, AGENTS 25).',
+  u2d3c_c05: 'L1.qeyd: the letter tiles become a video subtitle (airport codes said in a café / office video).',
+  u2d4_c05: 'L1.qeyd: the letter tiles become a video subtitle (a spelled city).',
+  u2d7a_c05: 'L1.qeyd: the keypad becomes a video subtitle (a locker / door code said in a video).',
+  u2d7b_c05: 'L1.qeyd: the keypad becomes a video subtitle (thirty / thirteen code said in a video).',
+  u2d3a_c06: 'L1.qeyd: the letter tiles become a video subtitle (a TV channel said in a video).',
+  u2d3b_c15: 'L1.qeyd: the letter tiles become a video subtitle (a news channel said in a video).',
+  u2d5_c15: 'L1.tap table (coordinator 19 Dec 2026, instead of L1.kime): tapping who greets the man (Mr.) / the woman (Ms.) teacher.',
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
 const SAME_CONTENT = { 'W1.sesli': [[], []], 'W1.cavab': [[], []], 'W1.qaralama': [[], []], 'S1.cavab': [S1_NEW_TEXT, S1_NEW_KEYS], 'S1.basla': [S1_NEW_TEXT, S1_NEW_KEYS], 'S3.budaq': [S3_NEW_TEXT, S3_NEW_KEYS] };
