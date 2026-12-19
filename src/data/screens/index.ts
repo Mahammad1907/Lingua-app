@@ -6,6 +6,10 @@ import { SCREENS_ON, SCREENS_WAITING } from '../../config/screensPilot';
 import type { DesignLesson, DesignTask, ReviewOf } from '../designLessonTypes';
 import { unit1Screens } from './unit1';
 import { unit6Screens } from './unit6';
+import { unit1D13Screens } from './unit1_d1d3';
+import { unit1D56Screens } from './unit1_d5d6';
+import { unit1D78Screens } from './unit1_d7d8';
+import { W1_FAZA2 } from './w1Faza2';
 import { l1Unit1Screens } from './l1Faza2';
 
 /** An override: the new task without what the old card decides, and its retry version — always present (TEX-3: the
@@ -14,7 +18,12 @@ type Override<T> = T extends DesignTask ? Omit<T, 'id' | 'number' | 'hintAssists
 export type ScreenOverride = Override<DesignTask>;
 type Switch = Record<number, boolean>;
 
-export const SCREEN_OVERRIDES: Record<number, Record<string, ScreenOverride>> = { 1: unit1Screens, 6: unit6Screens };
+export const SCREEN_OVERRIDES: Record<number, Record<string, ScreenOverride>> = {
+  1: { ...unit1Screens, ...unit1D13Screens, ...unit1D56Screens, ...unit1D78Screens },
+  6: unit6Screens,
+};
+// Faza 2 W1 (package D): its overrides join their unit's list (units 2 and 3 get a list of their own; switched off).
+for (const [u, list] of Object.entries(W1_FAZA2)) SCREEN_OVERRIDES[+u] = { ...SCREEN_OVERRIDES[+u], ...list };
 // Faza 2 package A (L1): its own file, added to its unit (one line per package, so parallel packages never touch the same line).
 SCREEN_OVERRIDES[1] = { ...SCREEN_OVERRIDES[1], ...l1Unit1Screens };
 

@@ -67,16 +67,25 @@ export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli' | 'L1.kime'
   /** Faza 2 (package A): L1 “Tap” — several lines are heard, the learner taps the one the task asks for (TapBoard). */
   | 'L1.tap'
   /** Faza 2 (package A): L1 “Qeyd et” — one line is heard in a video, the learner writes it as the subtitle (CaptionBoard). */
-  | 'L1.qeyd';
+  | 'L1.qeyd'
+  /** Faza 2 (package B): R1 “Hara / hansı” — put the poster's reply under the comment it answers (R1Post.tsx). */
+  | 'R1.hara'
+  /** Faza 2 (package B): R1 “Son vəziyyət” — read the messages, put on the tray what the last one asks for (R1Son.tsx). */
+  | 'R1.son'
+  /** Faza 2 W1 (FAZA2_ISBOLGUSU §1, package D): W1.ilk — the learner writes the chat's first message; W1.iki — two
+   *  timed messages (a 'two' task with a thread); W1.sekil — a caption under the learner's own photo; W1.forma — a
+   *  registration form (a 'two' task with a form); W1.xeber — a message seen in one chat is passed on to someone else. */
+  | 'W1.ilk' | 'W1.iki' | 'W1.sekil' | 'W1.forma' | 'W1.xeber';
 /** The V2 S1 “Danış” modes (one screen, three ways the talk starts). */
 export const S1_MODES: readonly ScreenMode[] = ['S1.cavab', 'S1.basla', 'S1.novbe'];
 export const isS1 = (screen?: ScreenMode) => Boolean(screen && S1_MODES.includes(screen));
 /** The W1 “Yaz” screens: a chat, the answer typed and sent with ↑ (no Yoxla). */
-export const W1_SCREENS: readonly ScreenMode[] = ['W1.sesli', 'W1.cavab', 'W1.qaralama'];
+export const W1_SCREENS: readonly ScreenMode[] = ['W1.sesli', 'W1.cavab', 'W1.qaralama', 'W1.ilk', 'W1.iki', 'W1.sekil', 'W1.forma', 'W1.xeber'];
 export const isW1Screen = (s?: ScreenMode) => Boolean(s && W1_SCREENS.includes(s));
 /** V2 screens drawn as an interactive scene (people / board to act on): with room left on a tall phone they grow up to
  *  ART_GROW_MAX (owner, 17 Dec 2026). The chat screen W1 does not — its messages are text. */
-export const SCENE_SCREENS: readonly ScreenMode[] = ['R1.kime', 'R1.cavabsiz', 'L1.kime', 'S2.hazirla', 'L1.hazirla'];
+export const SCENE_SCREENS: readonly ScreenMode[] = ['R1.kime', 'R1.cavabsiz', 'L1.kime', 'S2.hazirla', 'L1.hazirla',
+  'R1.hara', 'R1.son'];
 /** How far a scene may grow (visual audit, owner 17 Dec 2026: no fixed 1.20 — as far as the composition allows). L1 gives
  *  the extra room to its people (while they stay sharp, PX_TARGET), the table and the wall; R1's cork board keeps the
  *  first trial limit until its own composition is checked. S2 (owner 18 Dec 2026: “use the empty space”) gives it to its
@@ -140,7 +149,14 @@ export interface ChoiceTask extends BaseTask {
   prepare?: { place: 'cafe'; answers: string[]; thanks: { from: Who; text: string }; narrowNote: string };
   /** R1 “Cavabsız qalan” (V2): a group chat; the options are the message texts (tap a message). */
   /** `face`: the pictured person's chat face (FACES, measured head box) — Nora is `bun`, one face, one person (18 Dec 2026). */
-  chatPick?: { group: string; members: number; lines: { from: Who; name: string; text: string; face?: 'bun' }[] };
+  chatPick?: { group: string; members: number; lines: { from: Who; name: string; text: string; face?: 'bun' }[];
+    /** R1 “Hara / hansı” (Faza 2, R1Post.tsx): the lines are comments under a photo `post`; `reply` is the poster's answer
+     *  the learner puts under the comment it belongs to (the options are the comments). */
+    post?: { from: Who; name: string; photo: 'party' | 'cafe'; people: ('curly' | 'glasses' | 'bun')[] };
+    reply?: { from: Who; name: string; text: string } };
+  /** R1 “Son vəziyyət” (Faza 2, R1Son.tsx): `from` writes `lines` (the learner's own line `mine`), changing their mind once;
+   *  the options are the things on the counter (R1_SON_ITEMS keys), the answer the thing of the LAST plan. */
+  lastPick?: { from: Who; name: string; place: 'cafe' | 'office'; lines: { mine?: true; text: string }[] };
   /** “Vərəqdə işarələ” (Bölmə 6, 12 Dec 2026, approved mockup): a printed order sheet; every option is a checkbox and
    *  `answers` are ALL the options to tick (`answer` = the same, joined with ', ', in option order). Graded per option
    *  (gradeSheet): variants with `field` = the option explain a wrong tick or a missed one. */
@@ -181,6 +197,9 @@ export interface WriteTask extends BaseTask {
   tiles?: string[];
   /** A code-drawn photo the partner sent (26 Nov 2026): shown instead of describing it in the task line. */
   photo?: PhotoSpec;
+  /** V2 W1.xeber: the message the learner saw in another chat (that chat's name, who wrote it, its text). It stays on
+   *  screen above the chat the learner writes in; it is text, never sounded. */
+  relay?: { place: string; from: string; text: string };
   /** Emoji keys beside the word tiles (Bölmə 6, 12 Dec 2026, approved mockup). One may be added to the reply; it is
    *  never graded. */
   emoji?: string[];
@@ -189,7 +208,8 @@ export interface WriteTask extends BaseTask {
   caption?: { place: 'course' | 'cafe' | 'office'; art: GiveArt; voice: GivePerson['voice']; title: string };
 }
 /** `from`: who sent it (name slots allowed). `shows`: what the picture shows — for the image to be added later. */
-export interface PhotoSpec { from: string; who?: Who; shows: string }
+export interface PhotoSpec { from: string; who?: Who; shows: string;
+  /** V2 W1.sekil: the picture itself — a key of PHOTO_ART (src/data/screens/photoArt.ts, existing HD art only). */ art?: string }
 export interface TwoField { id: string; label: string; placeholder: string; rule: PacketRule; purpose: string; empty: string }
 /** `form` = “Formanı doldur” (Bölmə 2): the fields are shown as a printed registration form with this heading. */
 export interface TwoTask extends BaseTask { type: 'two'; fields: TwoField[]; form?: { title: string; subtitle?: string };

@@ -1498,13 +1498,14 @@ export function LetterBoard({ letters, picked, onPick, onRemove, disabled, mark,
 }
 
 /** “Formanı doldur”: a printed registration form — header band, numbered rows with a line to write on. */
-export function FormSheet({ title, subtitle, cover, children }: { title: string; subtitle?: string; cover?: ImageSource | number; children: ReactNode }) {
+export function FormSheet({ title, subtitle, cover, stamp, children }: { title: string; subtitle?: string; cover?: ImageSource | number; /** V2 W1.forma: shown on the header once the form is accepted */ stamp?: string; children: ReactNode }) {
   const dense = useContext(DenseFit);
   // With a picture (2 Dec 2026): the picture is the form's top, the title sits on it — no separate purple bar.
   return <View style={[n.form, shadow]}>
     {cover ? <View style={{ paddingTop: dense ? 8 : 12 }}><PictureBand source={cover} title={title} subtitle={subtitle} /></View> : <View style={[n.formHead, dense && { paddingVertical: 8 }]}>
       <Icon name="doc" size={22} color="#fff" />
       <View style={{ flex: 1 }}><Text style={n.formTitle}>{title}</Text>{subtitle ? <Text style={n.formSub}>{subtitle}</Text> : null}</View>
+      {stamp ? <View style={n.formStamp} accessibilityLabel={stamp}><Icon name="check" size={14} color={d.greenText} /><Text style={n.formStampText}>{stamp}</Text></View> : null}
     </View>}
     <View style={[n.formBody, dense && { padding: 10, gap: 6 }]}>{children}</View>
   </View>;
@@ -1528,6 +1529,8 @@ const n = StyleSheet.create({
   letter: { width: 54, height: 54, borderRadius: 16, backgroundColor: '#fff', borderWidth: 1.5, borderColor: d.borderStrong, alignItems: 'center', justifyContent: 'center', ...shadow },
   letterUsed: { backgroundColor: d.surface, borderColor: d.border, shadowOpacity: 0, elevation: 0 },
   letterText: { color: d.purple, fontSize: 26, ...font.extrabold },
+  formStamp: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#fff', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+  formStampText: { color: d.greenText, fontSize: 13, ...font.extrabold },
   form: { borderRadius: 22, backgroundColor: '#fff', overflow: 'hidden', borderWidth: 1, borderColor: d.border },
   formHead: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: d.purple, paddingHorizontal: 16, paddingVertical: 12 },
   formTitle: { color: '#fff', fontSize: 19, letterSpacing: .5, ...font.extrabold },

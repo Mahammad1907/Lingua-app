@@ -12,9 +12,15 @@ export const SCREENS_ON: Record<number, boolean> = { 1: true, 6: true };
  *  images came on 18 Dec 2026; it is out now.) Taking an id out of this set is the same as turning a unit on: rebuild
  *  and run check-all (above). check-screens checks the waiting overrides with every other one. */
 /** Faza 1 (18 Dec 2026): every new override waits here until the owner accepts the phase (FAZA1_PILOT_PLANI §6). */
-export const SCREENS_WAITING: ReadonlySet<string> = new Set<string>([
-  // Faza 2 package A (L1): waits for the owner (FAZA2_ISBOLGUSU §2).
-  'd3_c05',
-  'd1_c07b',
-  'd5_c02',
-]);
+/** Faza 3 (19 Dec 2026): Bölmə 1 lesson groups being moved onto V2 wait here until their group is checked. One line
+ *  per group agent (parallel work, no shared line). */
+const F3_D13: string[] = [];
+const F3_D56: string[] = [];
+const F3_D78: string[] = [];
+/** Faza 2 (19 Dec 2026): the pilots of the new modes wait until the owner accepts the mode. One line per package. */
+const F2_A: string[] = ['d3_c05', 'd1_c07b', 'd5_c02']; // L1.tap, L1.qeyd, L1.tap masa (package A)
+const F2_B: string[] = ['d8_c13', 'u6d8_c10']; // R1.hara, R1.son
+const F2_C: string[] = [];
+const F2_D: string[] = ['d1_c04', 'd1_c10', 'd2_c03', 'u2d5_c05', 'u3d5a_c10']; // W1 (package D)
+const F2_E: string[] = [];
+export const SCREENS_WAITING: ReadonlySet<string> = new Set<string>([...F3_D13, ...F3_D56, ...F3_D78, ...F2_A, ...F2_B, ...F2_C, ...F2_D, ...F2_E]);

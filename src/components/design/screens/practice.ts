@@ -38,7 +38,14 @@ export const PRACTICE: Record<ScreenMode, boolean> = { 'R1.kime': true, 'R1.cava
   'L1.hazirla': true,
   // Faza 2 (package A): L1 “Tap” as L1 “Kimə?”; L1 “Qeyd et” as the W1 written screens.
   'L1.tap': true,
-  'L1.qeyd': true };
+  'L1.qeyd': true,
+  // R1 “Hara / hansı” (Faza 2): as R1 “Cavabsız qalan” — the reply goes back to its place, a practice miss marks the comment.
+  'R1.hara': true,
+  // R1 “Son vəziyyət” (Faza 2): a practice miss puts the right thing on the tray.
+  'R1.son': true,
+  // Faza 2 W1: a written message in a chat practises like W1.cavab; the two-field screens (W1.iki thread, W1.forma)
+  // keep the old two-field flow, which has no practice try.
+  'W1.ilk': true, 'W1.sekil': true, 'W1.xeber': true, 'W1.iki': false, 'W1.forma': false };
 
 /** The learner's sentence with the checker's spelling fixes (“im fine” → “I'm fine”), to be read aloud as a model. */
 export function fixSpelling(text: string, fixes?: { before: string; after: string }[]): string {

@@ -59,6 +59,8 @@ import { DragBoard, MenuBoard, OrderSheet, ProfileCard, ScenePlaceBoard, SortBoa
 import { TableFace, TableTwo, TalkingFace } from './TalkingFace';
 import { TALKING_PILOT } from '../../config/talkingPilot';
 import { ChatPickBoard, NotesBoard } from './screens/R1Boards';
+import { PostReplyBoard } from './screens/R1Post';
+import { LastPickBoard } from './screens/R1Son';
 import { GiveBoard } from './screens/L1Boards';
 import { PrepareBoard } from './screens/L1Prepare';
 import { TapBoard } from './screens/L1Tap';
@@ -73,6 +75,7 @@ import { storeArgs } from '../../utils/screens/askAct';
 const GIVE_ITEM_ACC: Record<NonNullable<ChoiceTask['give']>['item'], string> = { tea: 'Çayı', water: 'Suyu' };
 import { ROOM_PLACES } from '../../data/scenePlaces';
 import { PhotoCard } from './PhotoCard';
+import { RelayCard } from './screens/W1Relay';
 import { ordinal } from '../../utils/ordinal';
 import { CALL_KIND_LABEL, callSpeaker, listenChannel, liveChatWrongReact, speakerLabel, taskOriginOrder } from '../../utils/liveChat';
 import { isEnglish, ExplainSheet, MenuPopover, ReportSheet, ResultPanel } from './LessonSheets';
@@ -1718,9 +1721,11 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         onActive={en => { setActiveRow(en); if (pairs[en]) setPairs(p => { const { [en]: _gone, ...rest } = p; return rest; }); setNotice(''); }}
         onPlace={az => { const target = activeRow && !pairs[activeRow] ? activeRow : task.rows.find(r => !pairs[r.en])?.en; if (!target) return;
           setPairs(p => ({ ...p, [target]: az })); setNotice(''); setActiveRow(task.rows.find(r => r.en !== target && !pairs[r.en])?.en ?? ''); }} /> : null}
+      {/* V2 W1.xeber: the message seen in another chat stays above the chat the learner writes in. */}
+      {task.type === 'write' && task.relay ? <RelayCard relay={task.relay} onWord={lookUp} /> : null}
       {chat ? <ChatThread partner={chat.partner} from={chat.from} lines={chat.lines} onSay={say} onSayMine={sayN} onWord={lookUp} placeholder={tiles ? 'Sözlərə toxun…' : 'Sənin cavabın…'}
         // V2 W1.sesli: the voice message is the chat's first message; its words show only after the answer (W1_06).
-        note={w1 && audio ? <AudioPanel playing={playing} onPlay={() => speak(audio, 0.85, hearFirst)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, hearFirst); }}
+        note={task.type === 'write' && task.screen === 'W1.sekil' && task.photo ? <PhotoCard photo={task.photo} mine /> : w1 && audio ? <AudioPanel playing={playing} onPlay={() => speak(audio, 0.85, hearFirst)} rate={rate} onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio, 0.85, hearFirst); }}
           // No avatar or name in the card: the chat header already shows who sent it (the row was cut off at 360–390 pt).
           name={chat.partner} sub="Səsli mesaj" seconds={Math.round(audio.split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 0.8)}
           // Its words: after the check, or at once with “İndi dinləyə bilmirəm” / “Mətnlə davam et” (then a note says so).
@@ -1742,7 +1747,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
           extra={task.type === 'write' && task.emoji ? <EmojiKeys emoji={task.emoji} value={emoji} disabled={locked.current} onPick={setEmoji} /> : undefined} /> : null}
       </ChatThread> : null}
       {/* Tile task without a chat (e.g. “Mesaj yaz”): the picked words and the tray are the whole screen (20 Nov 2026). */}
-      {task.type === 'write' && task.photo ? <PhotoCard photo={task.photo} /> : null}
+      {task.type === 'write' && task.photo && task.screen !== 'W1.sekil' ? <PhotoCard photo={task.photo} /> : null}
       {task.type === 'write' && tiles && !chat ? <View style={{ gap: dense ? 8 : 16 }}>
         <View style={[s.transcript, dense && { padding: 8 }]}><PickedChips tiles={tiles} picked={picked} disabled={locked.current} placeholder="Sözlərə toxun…" onRemove={i => pickTiles(picked.filter(x => x !== i))} /></View>
         <TileTray tiles={tiles} picked={picked} disabled={locked.current} onSay={sayN} onPick={i => pickTiles([...picked, i])} />
@@ -1754,7 +1759,15 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       {task.type === 'drag' && task.guests ? <NotesBoard task={task} placed={pairs} marks={v2Marks(single?.rows)} disabled={Boolean(result && result.kind !== 'unverified')}
         fixed={placeShown ? task.helpPlace : undefined} meanings={meaningShown ? Object.fromEntries(task.chips.map(c => [c, meaningOf(c) ?? ''])) : undefined} mixed={practice.stage > 0}
         onChange={p => { setPairs(p); setNotice(''); if (result?.kind === 'unverified') setResult(null); }} /> : null}
-      {task.type === 'choice' && task.chatPick ? <ChatPickBoard task={task} choice={choice} shown={(narrowed && fewerOptions(task)) || task.options}
+      {task.type === 'choice' && task.chatPick?.post ? <PostReplyBoard task={task} choice={choice} shown={(narrowed && fewerOptions(task)) || task.options}
+        mark={single ? (single.status === 'correct' || practiceShown ? 'correct' : single.status === 'wrong' ? 'wrong' : undefined) : undefined}
+        rightMark={practiceShown || (single?.status === 'wrong' && !hidePlaces) ? task.answer : undefined} disabled={Boolean(result && result.kind !== 'unverified')}
+        onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
+      {task.type === 'choice' && task.lastPick ? <LastPickBoard task={task} choice={choice} shown={(narrowed && fewerOptions(task)) || task.options}
+        mark={single ? (single.status === 'correct' || practiceShown ? 'correct' : single.status === 'wrong' ? 'wrong' : undefined) : undefined}
+        rightMark={practiceShown || (single?.status === 'wrong' && !hidePlaces) ? task.answer : undefined} disabled={Boolean(result && result.kind !== 'unverified')}
+        onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
+      {task.type === 'choice' && task.chatPick && !task.chatPick.post ? <ChatPickBoard task={task} choice={choice} shown={(narrowed && fewerOptions(task)) || task.options}
         mark={single ? (single.status === 'correct' || practiceShown ? 'correct' : single.status === 'wrong' ? 'wrong' : undefined) : undefined} disabled={Boolean(result && result.kind !== 'unverified')}
         onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
       {task.type === 'drag' && !task.scene && !task.boxes && !task.guests ? <DragBoard task={task} placed={pairs} marks={single?.rows} disabled={Boolean(result && result.kind !== 'unverified')}
@@ -1789,7 +1802,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         mark={single ? (single.status === 'correct' ? 'correct' : single.status === 'wrong' && !practiceShown ? 'wrong' : undefined) : undefined}
         rightMark={practiceShown || (single?.status === 'wrong' && !hidePlaces) ? task.answer : undefined} disabled={Boolean(result && result.kind !== 'unverified')}
         onPick={o => { setChoice(o); if (result?.kind === 'unverified') setResult(null); }} /> : null}
-      {(task.type === 'choice' && !task.gap && !spotsShown && !task.sheet && !task.menu && !task.chatPick && !task.give && !task.prepare && !task.tap) ? <View style={[s.gap, dense && s.gapDense, dense && callTask && { gap: 5 }]}>{((narrowed && fewerOptions(task)) || task.options).map(o => <ChoiceOption key={o} label={o} selected={choice === o} disabled={Boolean(result && result.kind !== 'unverified')} compact={dense && callTask}
+      {(task.type === 'choice' && !task.gap && !spotsShown && !task.sheet && !task.menu && !task.chatPick && !task.give && !task.prepare && !task.lastPick && !task.tap) ? <View style={[s.gap, dense && s.gapDense, dense && callTask && { gap: 5 }]}>{((narrowed && fewerOptions(task)) || task.options).map(o => <ChoiceOption key={o} label={o} selected={choice === o} disabled={Boolean(result && result.kind !== 'unverified')} compact={dense && callTask}
         renderLabel={freshHere.size && o.split(/\s+/).some(w => freshHere.has(freshKey(freshBare(w)))) ? st => <TapText text={o} style={st} onWord={lookUp} freshOnly /> : undefined}
         state={single ? (choice === o ? (single.status === 'correct' ? 'correct' : single.status === 'wrong' ? 'wrong' : undefined) : single.status === 'wrong' && o === task.answer ? 'correct' : undefined) : undefined}
         onPress={() => { if (sayOption(o)) sayN(o); setChoice(o); if (result?.kind === 'unverified') setResult(null); }} />)}</View> : null}
@@ -1953,8 +1966,12 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       // V2 R1 (reading): a wrong check gives the direction only, never the answer (R1_plan, frame R1_08).
       // After a right answer the notes can be heard (narrator); the chat's messages are not read.
       const listen = task.type === 'drag' && task.guests ? task.chips.filter(english) : task.type === 'choice' && task.chatPick ? []
+        // R1 “Son vəziyyət” (Faza 2): as the R1 chat — the messages are not read.
+        : task.type === 'choice' && task.lastPick ? []
         : task.type === 'drag' && task.scene && task.say ? task.people.map(p => task.say?.[p.id] ?? '').filter(english)
         : liveChatTask && task.type === 'match' ? task.rows.map(r => r.az).filter(english)
+        // W1.iki (Faza 2): as on W1, no mint card — each sent message in the timeline has its own ▶ (ChatTimeline).
+        : parts && task.type === 'two' && task.screen === 'W1.iki' ? []
         : parts ? parts.map(p => p.mine ?? '').filter(english)
         // S1 “Danış” (18 Dec 2026, 360×640: the mint card under the same sentence in the learner's bubble left the scene a
         // 100 pt strip): as on W1, no mint card — the learner's bubble carries its own ▶ (SituationTalk onSayMine).
@@ -2171,7 +2188,7 @@ function IntroView({ card, title, size }: { card: IntroCard; title: string; size
 
 function TwoFields({ task, values, onChange, graded, keep }: { task: TwoTask; values: Record<string, string>; onChange: (id: string, v: string) => void; graded?: TwoGraded; keep?: TwoGraded['fields'] }) {
   const dense = useContext(DenseFit);
-  if (task.form) return <FormSheet title={task.form.title} subtitle={task.form.subtitle} cover={sceneImage(task.scenes)}>{task.fields.map((f, i) => {
+  if (task.form) return <FormSheet title={task.form.title} subtitle={task.form.subtitle} cover={sceneImage(task.scenes)} stamp={task.screen === 'W1.forma' && graded?.status === 'correct' ? 'Qəbul olundu' : undefined}>{task.fields.map((f, i) => {
     const kept = keep?.[f.id]?.status === 'correct';
     const status = graded?.fields[f.id]?.status ?? (kept ? 'correct' : undefined);
     // Compact (30 Nov 2026, screen check: forms were up to 200 pt too tall): the label sits beside its field.
