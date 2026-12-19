@@ -40,6 +40,7 @@ for (const [u, list] of Object.entries(askModeScreens)) SCREEN_OVERRIDES[+u] = {
 SCREEN_OVERRIDES[2] = { ...SCREEN_OVERRIDES[2], ...unit2W1Screens };
 // Faza 4 G3 (L1): Bölmə 2's L1 tasks (unit2_l1.ts), all waiting in SCREENS_WAITING.
 SCREEN_OVERRIDES[2] = { ...SCREEN_OVERRIDES[2], ...unit2L1Screens };
+import { unit2SScreens } from './unit2_s'; SCREEN_OVERRIDES[2] = { ...SCREEN_OVERRIDES[2], ...unit2SScreens }; // Faza 4 G4 (S): Bölmə 2 speaking
 
 /** The unit's overrides when its switch is on, without the ones still waiting (SCREENS_WAITING). */
 const overridesOf = (lesson: DesignLesson, on: Switch, waiting: ReadonlySet<string>) => {
