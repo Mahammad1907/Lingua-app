@@ -213,7 +213,8 @@ export interface WriteTask extends BaseTask {
   /** “Dialoqu tamamla” / “Mesaj yaz”: the task is shown as a short chat; the learner's reply is the last bubble. */
   chat?: { partner: string; from: Who; lines: ChatLine[]; /** the stranger partner's voice (reply) */ voice?: StrangerVoice;
     /** V2: the partner's face in the chat header (a figure of the app's art, assets/screens/r1); none → the neutral circle.
-     *  Named per task, never for every unnamed person at once (Codex W1-2). */ face?: 'bun';
+     *  Named per task, never for every unnamed person at once (Codex W1-2). `glasses`: the unnamed woman with glasses
+     *  (owner, 19 Dec 2026: Bölmə 1's new acquaintance — the same person as R1's guest, under one label). */ face?: 'bun' | 'glasses';
     /** V2 W1 group chat (Faza 2 pilots): the header as the approved R1 group chat shows it — the group's name and “N nəfər”,
      *  no picture — and the reaction (`reply`) comes from one member with their own face and name, as in R1's rows. */
     group?: { members: number; replyBy: { from: Who; name: string; face?: 'bun' | 'glasses' | 'cafeman' } };
@@ -240,7 +241,8 @@ export interface TwoField { id: string; label: string; placeholder: string; rule
 export interface TwoTask extends BaseTask { type: 'two'; fields: TwoField[]; form?: { title: string; subtitle?: string };
   /** “İki mesajı özün yaz” as a chat timeline (25 Nov 2026): one time pill per field, the partner's opening lines, and
    *  optional reactions per field shown after a correct check (Dərs 1: emoji; later: taught words). */
-  thread?: { partner: string; from: Who; lines: ChatLine[]; pills: string[]; replies?: string[]; voice?: StrangerVoice } }
+  thread?: { partner: string; from: Who; lines: ChatLine[]; pills: string[]; replies?: string[]; voice?: StrangerVoice;
+    /** V2 W1.iki: the partner's face (as WriteTask chat.face); none → the neutral circle or the character's portrait. */ face?: 'bun' | 'glasses' } }
 export interface VoiceTask extends BaseTask {
   type: 'voice';
   /** What the counterpart says before the learner answers. Absent = the learner speaks first. */

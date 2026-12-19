@@ -650,6 +650,11 @@ Səhv görəndə ekranın şəklini çək, hamısı bitəndə bir dəfədə gön
 ---
 
 ## 2. Açıq işlər (Claude edəcək)
+- [ ] **🆕 19 Dek — köhnə ekranda qalan 8 tapşırıq (sahib: “hələlik köhnə ekranda qalsın, sonradan uyğun həll üçün siyahıda saxla”).** Faza 4-də hazır V2 rejimlərinə uyğun gəlmədi:
+  - W1 “Sualı qur” kafel kartları (W1.cavab kafel qəbul etmir, K1 sözbəsöz saxlamanı tələb edir): u2d2_c04, u2d5_c07, u2d6_c05, u2d7b_c13;
+  - S tapşırıqları: u2d6_c15, u2d1b_c10, u2d1a_c10, u2d5_c17.
+  - Eyni səbəbdən Bölmə 3-də: u3d3a_c10, u3d6_c09 (W1 kafel kartları).
+- [ ] **🆕 19 Dek — u2d4_c03 (gözləyən) 360×640-da şəkil 57%-ə kiçilir** — açılmadan əvvəl düzəlməlidir.
 - [ ] **🆕 19 Dek — sonrakı iş: pool tapşırıqlarının sığma yoxlaması avtomatlaşdırılsın.** `audit-fit` yalnız `lesson.cards`-ı açır (`lessonFlow`), pool tapşırıqlarını yox. Faza 2/3 pool-ları (d1_p2, d3_p2, d5_p1–p3, d6_p3, d8_p1) bu dəfə ekran şəkli ilə əl ilə yoxlandı (360×640, hamısı sığır). Pilot təqdimatını gecikdirməmək üçün sonraya qaldı.
 - [x] **19 Dek — web export-da şrift yolu:** səbəb layihələr arasında ortaq Metro keşidir. `expo export --clear` ilə yol düzgündür; CI hər dəfə təmiz quraşdırır. `audit-fit` indi şrift faylı export-da tapılmasa dayanır.
 - [x] **🆕 Faza 1 buraxılış addımları (19 Dek edildi):** (1) `check-taught` “d4_c08 və d4_c11 eyni ekran növüdür (situation), dalbadal gəlir” deyəcək — sahibin qərarı lazımdır (aşağıda, §3); (2) `scripts/lib/voice-identity-known.json`: u6d5_c08-in iki “Sure. Anything else?” `ok` girişi strangerF → strangerM (eyni danışan, Kafe işçisi; səs indi datadan), d4_c08@review Noranın “I'm not great.” (strangerF, Nora = bun) üçün `ok` girişi səbəbi ilə — rəyçi razıdır, açılmamış sətir üçün indi yazılmır (AGENTS 22.5); (3) salat/sendviç şəkilləri (`ready:true`) və `REMOTE_IMAGES_BASE`; (4) tam check-all + `screens-switch-test` + fit.

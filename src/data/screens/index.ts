@@ -14,6 +14,8 @@ import { W1_FAZA2 } from './w1Faza2';
 import { unit2PackC } from './unit2c';
 import { l1Unit1Screens, l1Unit2Screens } from './l1Faza2';
 import { askModeScreens } from './askModes';
+import { unit2W1Screens } from './unit2_w1';
+import { unit2L1Screens } from './unit2_l1';
 
 /** An override: the new task without what the old card decides, and its retry version — always present (TEX-3: the
  *  end-of-lesson retry of a V2 card is a V2 card too, never the old card's review). */
@@ -34,6 +36,11 @@ SCREEN_OVERRIDES[1] = { ...SCREEN_OVERRIDES[1], ...l1Unit1Screens };
 SCREEN_OVERRIDES[2] = { ...SCREEN_OVERRIDES[2], ...l1Unit2Screens };
 // Faza 2 paket E (S2.sec, S2.qeyd): added to their units' lists (askModes.ts).
 for (const [u, list] of Object.entries(askModeScreens)) SCREEN_OVERRIDES[+u] = { ...SCREEN_OVERRIDES[+u], ...list };
+// Faza 4 G1 (W1): Bölmə 2's W1 tasks (unit2_w1.ts; switched off, every id waits).
+SCREEN_OVERRIDES[2] = { ...SCREEN_OVERRIDES[2], ...unit2W1Screens };
+// Faza 4 G3 (L1): Bölmə 2's L1 tasks (unit2_l1.ts), all waiting in SCREENS_WAITING.
+SCREEN_OVERRIDES[2] = { ...SCREEN_OVERRIDES[2], ...unit2L1Screens };
+import { unit2SScreens } from './unit2_s'; SCREEN_OVERRIDES[2] = { ...SCREEN_OVERRIDES[2], ...unit2SScreens }; // Faza 4 G4 (S): Bölmə 2 speaking
 
 /** The unit's overrides when its switch is on, without the ones still waiting (SCREENS_WAITING). */
 const overridesOf = (lesson: DesignLesson, on: Switch, waiting: ReadonlySet<string>) => {
