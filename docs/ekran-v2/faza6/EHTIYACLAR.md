@@ -56,7 +56,7 @@ Bölmə 4 səsi **tətbiqin içindədir** (AGENTS 16, Bölmə 1–4). `check-rem
 - **Foto #6 “tanımadığın kişi”:** adsız portret F10 #7 (yüngül saqqal MUVEQQETI-ə uyğun); Ali deyil.
 - **Öyrənənin üzü yoxdur.** `d8_c04` “sən və qardaşın”, `d4_c12` “ata, ana, baba, sən” foto tapşırıqlarında öyrənən çəkilmir (boz siluet qadağandır, AGENTS 25): şəkildə yalnız qohumlar var; situasiya mətni “sən çəkmisən”-ə uyğunlaşır.
 - **`d3_c05` “Elvin” → “Murad”.** Köhnə kodda (`lesson3.ts:64`) “qardaşın (Elvin)” yazılıb; K2 qərarı: öyrənənin qardaşı Murad, Elvin yalnız Tessanın qardaşıdır.
-- **Lala → Lina.** CSV `d8_c07`-də öyrənənin bacısı “Lala” yazır; sahib qərarı (15 Dek, ACIQ KAN-12): **Lina**. Elvinin həyat yoldaşı Lala qalır (bir ad — bir insan). Öyrənənin bacısının adı yalnız ad kartında yazılır (səs yoxdur); İloranın review bacısı başqa addır (Sabina).
+- **Lala → Lina.** CSV `d8_c07`-də öyrənənin bacısı “Lala” yazır; sahib qərarı (15 Dek, ACIQ KAN-12): **Lina**. Elvinin həyat yoldaşı Lala qalır (bir ad — bir insan). Öyrənənin bacısının adı yalnız ad kartında yazılır (səs yoxdur); Review-da bu sətri İlora demir (İloranın bacısı təsdiqlənmiş fakt deyil): onu `u4d8_c07`-dəki “Yeni tanış qadın” deyir — Sabina artıq onun bacısıdır (mövcud kart, strangerF).
 - **Məzmun uyğunsuzluqları (kod mərhələsində düzəlir, sual yoxdur):** `d8_c05` situasiyası “qardaşın şəkli”, səs sətri isə “This is my sister. Her name is A-N-N-A.” (qardaş ↔ bacı); `d6_c10` bacı 16 yaş, `d8_c14` bacı ağ xalatda həkim (bir tapşırıqda yaş, digərində peşə: bacı portreti iki variantda hazırlanır, F08 #3/#4); öyrənənin ailə faktları tapşırıq daxili hesab olunur, kanona yazılmır (`PERSONAJ_YADDASI` §3.3 qaydası).
 - **Bayraq** (`d7_c03` “Türkiyə bayrağı” və b.): mövcud SVG bayraq nişanı (`FlagBadge` ortaq komponent), şəkildə bayraq çəkilmir (AGENTS 24: nişan interfeysdir). Şəhər fonları üçün Faza 5-in `city_postcards_5` (Z04) və `bg_club_wall_map` (Z03) faylları işlənir: onlar gəlməsə `d2b_c03`, `d7_c03` gözləyir (asılılıq).
 - **Tessanın masa pozası (S2) bu fazada lazım deyil:** 5 S2 tapşırığında (`d1_c09`, `d4_c11`, `d5_c09`, `d6_c09`, `d6_c15`) tərəf adsız qadın və ya İlora; onların masa pozaları (`l1/table_ilora`, `table_glasses`, `table_bun`) tətbiqdədir. `table_tessa` yalnız U6 yüklənəndir.
@@ -289,7 +289,7 @@ Mətn heç bir uyğun səsdə tətbiqdə yoxdur. “Oh, nice!” və “Oh, than
 | 7 | girl | “Are you from Baku?” | 17.3 | `d4_c07` |
 | 8 | girl | “OK!” | 9.8 | `d4_c11` |
 | 9 | girl | “Oh, nice! 😋” | 13.2 | `d2a_c07`, `d4_c15` |
-| 10 | girl | “This is my sister. Her name is Sabina.” | 35.9 | `d8_c07` |
+| 10 | strangerF | “This is my sister. Her name is Sabina.” | 35.9 | `d8_c07` |
 | 11 | girl | “Yes, it is.” | 13.2 | `d4_c11` |
 | 12 | strangerF | “Great!” | 13.2 | `b4_d5_p1` |
 | 13 | strangerF | “Hi, Nigar!” | 13.2 | `d3_c09` |
@@ -307,7 +307,7 @@ Mətn heç bir uyğun səsdə tətbiqdə yoxdur. “Oh, nice!” və “Oh, than
 
 Cəmi 24 sətir ≈ 670 KB.
 
-Qeyd: `d3_drag`-da eyni cümlə iki dəfə yazılır: əsas variantda `friend` (Tessa), review variantında `strangerF` (qonşu qadın, ad: Nigar/Rauf) — hər biri ayrı fayl. Sətir 10: İloranın bacısı (review) **Sabina** — “Lina” öyrənənin bacısıdır, “bir ad — bir insan” (Lala Elvinin həyat yoldaşıdır; “Sabina” kod mərhələsində ad təkrarı yoxlanır). Sətir 3 (`Kamal`) Lamirin qardaşıdır; `check-character-facts` Lamirin “qardaşım yoxdur” deməsini qadağan edir, deməli uyğundur.
+Qeyd: `d3_drag`-da eyni cümlə iki dəfə yazılır: əsas variantda `friend` (Tessa), review variantında `strangerF` (qonşu qadın, ad: Nigar/Rauf) — hər biri ayrı fayl. Sətir 10: review-da danışan **İlora deyil**, `u4d8_c07`-dəki “Yeni tanış qadın”dır (strangerF; bacısı Sabina mövcud kartdadır), İloraya bacı verilmir; — “Lina” öyrənənin bacısıdır, “bir ad — bir insan” (Lala Elvinin həyat yoldaşıdır; “Sabina” kod mərhələsində ad təkrarı yoxlanır). Sətir 3 (`Kamal`) Lamirin qardaşıdır; `check-character-facts` Lamirin “qardaşım yoxdur” deməsini qadağan edir, deməli uyğundur.
 
 ### 3.2 Tessa səsində var, adsız səs yoxdur (30 sətir; 2-si düzəliş, 28-i qərar)
 - **2 sətir** (`d2b_c16` “Hi! This is my son.”, `d6_c13` “Who's she? How old is she?”): situasiyada Tessa özü yazır → səs `friend`, **fayl var, 0 KB**. (`d3_c13` “Is she your sister?”, `d8_c09` “Do you have a son?”, `d7_c05` “She's a teacher.” də qismən Tessadır; aşağıdakı cədvəldə qalıb, çünki həmin sətrin başqa tapşırığı adsız tanışdır.)
@@ -398,4 +398,4 @@ Yazıdan sonra `process-audio.py` ⚠ göstərməməli, `check-voice-identity` y
 Verilib: **Q1 = A məhdud** (portretlər 19, §2.2a; qohum üzləri yalnız fotoda, adsız, səssiz, hekayəsiz), **Q2** = Bölmə 3–4 uzaqdan şəkil, toxunma/cavab şəkilləri tətbiqdə (§2.2b), **Q3** = tam səs (§3.5).
 Açıq qalan real sahib qərarı **yoxdur**. Koordinasiya məsələləri (qərar deyil): (a) uzaqdan sistem və onun bölmə limiti başqa agentdə hazır olana qədər F04, F11, F12 və göstərmə portretləri tətbiqdə yox, `ready: false` olur (0,67 MB); (b) Faza 5 Z03/Z04 gec gəlsə `d2b_c03`, `d7_c03` gözləyir; (c) ChatGPT prompt F01–F14 sahibə təqdim olunmalıdır (şəkillər sahibdən gəlir; “bayaqkı şəkillər hazırdır” qeydi koordinatordan gəlib, `docs/ekran-v2/vizual/chatgpt/yeni/`-də Faza 6 adlı (F01–F14) PNG bu sənədin yoxlama anında `chatgpt/yeni/`-də yox idi; orada yalnız Faza 4–5 faylları var).
 
-Qalanı (Tessa Bölmə 4-də, Tural → adsız portret, Lala → Lina (öyrənənin bacısı; İloranın bacısı Sabina), kişi → qadın, bayraq SVG, S2 masa pozası, fotoların kompozisiyası, adsız adların mövcud üzlərə bağlanması) §1.2 qaydaları ilə həll olunur.
+Qalanı (Tessa Bölmə 4-də, Tural → adsız portret, Lala → Lina (öyrənənin bacısı; Sabina — `u4d8_c07`-dəki tanış qadının bacısı, İloranın yox), kişi → qadın, bayraq SVG, S2 masa pozası, fotoların kompozisiyası, adsız adların mövcud üzlərə bağlanması) §1.2 qaydaları ilə həll olunur.
