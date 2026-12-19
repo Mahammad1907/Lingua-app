@@ -24,11 +24,13 @@ const F2_C: string[] = ['d2_c08' /* S1.ozun */, 'd7_c13' /* S3.temir */, 'd1_c11
 const F2_D: string[] = ['d1_c04', 'd1_c10', 'd2_c03', 'u2d5_c05', 'u3d5a_c10']; // W1 (package D)
 const F2_E: string[] = ['d3_c10']; // S2.sec (S2.qeyd u2d4_c12 held: askModes.ts s2QeydHeld)
 // Faza 5 B (L1, S)
-const F5_B: string[] = ['u3d4_c16', 'u3d5b_c11', 'u3d6_c05', 'u3d8_c09', 'u3d2b_c13', 'u3d4_c07', 'u3d2b_c07', 'b3_d4_p2', 'b3_d8_p1'];
+const F5_B: string[] = ['u3d4_c16', 'u3d5b_c11', 'u3d6_c05', 'u3d8_c09', 'u3d4_c07', 'b3_d4_p2'];
 // Faza 4 G1 (W1)
 const F4_G1: string[] = ['u2d1b_c12', 'u2d7b_c16', 'u2d8_c12', 'u2d1a_c11', 'u2d7a_c10', 'u2d8_c08',
   'u2d1b_c09', 'u2d7a_c09', 'u2d3b_c17', 'u2d6_c12', 'u2d8_c10', 'u2d2_c13',
   'b2_d2_p2', 'b2_d5_p3', 'b2_d6_p1', 'b2_d6_p2', 'b2_d8_p2', 'u2d1b_c11'];
 // Faza 4 G3 (L1)
 const F4_G3: string[] = ['u2d1a_c07', 'u2d2_c08', 'u2d3b_c05', 'u2d4_c11', 'u2d5_c11', 'u2d6_c14', 'u2d6_c09', 'u2d7a_c14', 'u2d8_c04', 'u2d8_c06', 'u2d3a_c14', 'u2d3b_c14', 'u2d2_c03', 'u2d2_c16', 'u2d6_c03', 'u2d8_c03', 'u2d3a_c15', 'u2d3b_c13'];
-export const SCREENS_WAITING: ReadonlySet<string> = new Set<string>([...F3_D13, ...F3_D56, ...F3_D78, ...F2_A, ...F2_B, ...F2_C, ...F2_D, ...F2_E, ...F4_G1, ...F4_G3, ...F5_B]);
+// Faza 4 G4 (S)
+const F4_G4: string[] = ['u2d2_c15', 'u2d3b_c11', 'u2d3b_c16', 'b2_d6_p3', 'u2d3c_c11', 'u2d4_c03', 'u2d5_c12', 'u2d8_c09', 'u2d8_c13'];
+export const SCREENS_WAITING: ReadonlySet<string> = new Set<string>([...F3_D13, ...F3_D56, ...F3_D78, ...F2_A, ...F2_B, ...F2_C, ...F2_D, ...F2_E, ...F4_G1, ...F4_G3, ...F4_G4, ...F5_B]);

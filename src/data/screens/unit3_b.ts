@@ -7,7 +7,7 @@
 // exist yet (EHTIYACLAR §2.2), so the situations moved there.
 import { unit3Lessons } from '../unit3';
 import { ex, goal, other } from '../unit1/build';
-import type { DesignTask, Variant, VoiceTask, WriteTask } from '../designLessonTypes';
+import type { DesignTask, Variant, VoiceTask } from '../designLessonTypes';
 import type { ScreenOverride } from './index';
 
 type Old<T> = T & { review: Omit<T, 'id' | 'number' | 'type'> };
@@ -50,13 +50,16 @@ function talkOver(id: string, main: { prompt: string; reason: string; close: str
 }
 type LearnerTurn = { kind: 'learner'; id: string; rule: VoiceTask['rule']; variants: Variant[]; samples: string[]; hint: string; reasonLit?: boolean };
 /** More Kömək examples for the old first turn (each graded right by the old rule). */
-const SAMPLES: Record<string, string[]> = { u3d2b_c13: ["I'm from Baku. And you?"], u3d4_c07: ["No, I'm not. I'm from Azerbaijan."] };
+const SAMPLES: Record<string, string[]> = { u3d4_c07: ["No, I'm not. I'm from Azerbaijan."] };
 // The goodbye turn (as unit1 talkOver): the role card says the learner is in a hurry.
 const BYE: LearnerTurn = {
   kind: 'learner', id: 'bye', rule: goal(['farewell'], ['Bye!', 'Goodbye!']), samples: ['Bye!', 'Goodbye!'], reasonLit: true,
   hint: 'Rol kartına bax: tələsirsən. Söhbəti necə bitirərsən?',
   variants: [other('Tələsirsən — söhbəti bitirmək lazımdır.', ex('Bye! / Goodbye!', 'Tələsəndə söhbəti sağollaşaraq bitirirsən.', 'Bye! — gedəndə deyilir.', 'Goodbye!'))],
 };
+// One face, one person (owner via coordinator, 19 Dec 2026): the woman with glasses has no canon origin — she only
+// asks and reacts, never says where she is from. Cards whose partner must state a country (u3d2b_c13, b3_d8_p1,
+// u3d2b_c07) stay on the old screen until a partner with a canon origin can be pictured there.
 // u3d4_c07: after “No, I'm not.” she asks where the learner is from (the old card's reaction): the learner says it.
 const FROM_EX = (model: string) => ex(model, 'Haradan olduğunu “I’m from” ilə deyirsən, sonra ölkənin və ya şəhərin adı gəlir.', "I'm from Azerbaijan. — Azərbaycandanam.", "I'm from Baku.");
 const SAY_FROM: LearnerTurn = {
@@ -76,10 +79,6 @@ function poolSpeak(from: string, v: { title: string; why: string; hint: string }
   const base = { screen: 'S1.cavab' as const, ...v, rule: o.rule, variants: o.variants };
   return { type: 'voice', ...base, ...main, review: { ...base, ...review } } as ScreenOverride;
 }
-const askBack: NonNullable<VoiceTask['situation']>['parts'] = [
-  { pattern: String.raw`\bfrom\b`, done: 'Haradan olduğunu dedin.', todo: 'Haradan olduğunu de.' },
-  { pattern: String.raw`\b(?:and\s+you|where\s+are\s+you\s+from)\b`, done: 'Ondan da soruşdun.', todo: 'Ondan da soruş.' },
-];
 
 export const unit3PackB: Record<string, ScreenOverride> = {
   // ── S1.cavab “Cavab ver”: the woman with glasses asks face to face (her table pose, her own recordings). ──
@@ -101,10 +100,6 @@ export const unit3PackB: Record<string, ScreenOverride> = {
     face('Qız Bakıdandır, tanış soruşur.\nŞəhərini və millətini de.', ["She's from Baku. She's Azerbaijani.", 'She is from Baku. She is Azerbaijani.'])),
 
   // ── S3.budaq “Mini dialoq”: the same woman, a short talk; the old card is its first turn. ──
-  // u3d2b_c13: she asks, the learner answers and asks back, she says where she is from, the learner has to go.
-  u3d2b_c13: talkOver('u3d2b_c13',
-    { prompt: 'Kafedə yeni tanış qadın səninlə danışır.\nHər dediyinə cavab ver.', reason: 'Sən avtobusa tələsirsən ⏰', close: 'Bye!' },
-    { prompt: 'Dərsdən sonra kafedəsən. Yeni tanış qadın səninlə danışır.\nHər dediyinə cavab ver.', reason: 'Sən dərsə tələsirsən ⏰', close: 'Bye!' }),
   // u3d4_c07: “Are you from …?” — no; she asks where from (the old reaction), the learner says it, she is pleased.
   u3d4_c07: talkOver('u3d4_c07',
     { prompt: 'Kursda yeni tanış qadın səninlə danışır. Sən Türkiyədən deyilsən.\nHər dediyinə cavab ver.', reason: 'Fasilədir, vaxtın var ☕', close: 'Oh, nice!', next: SAY_FROM },
@@ -115,24 +110,5 @@ export const unit3PackB: Record<string, ScreenOverride> = {
   b3_d4_p2: poolSpeak('u3d4_c07', { title: 'Cavab ver', why: 'Xeyr cavabı No, I’m not. deyilir.', hint: 'Sən o ölkədən deyilsən — “xeyr” cavabını xatırla.' },
     { ...face('Kursda yeni tanış qadın sənə baxıb soruşur. Sən Rusiyadan deyilsən.\nQısa cavab ver.', ["No, I'm not.", "No, I'm not. I'm from Azerbaijan."]), audio: 'Are you from Russia?', reply: 'Oh, OK!' },
     { ...face('Kafedə yeni tanış qadın sənə yaxınlaşıb soruşur. Sən Gürcüstandan deyilsən.\nQısa cavab ver.', ["No, I'm not.", "No, I'm not. I'm from Baku."]), audio: 'Are you from Georgia?', reply: 'Oh, sorry!' }),
-  // b3_d8_p1: she asks where the learner is from; the answer and the question back (u3d2b_c13's rule and explanations).
-  b3_d8_p1: poolSpeak('u3d2b_c13', { title: 'Cavab ver və soruş', why: 'Haradan olduğunu dedin və ondan da soruşdun.', hint: 'Əvvəl öz cavabını de, sonra qısa geri sualı əlavə et.' },
-    { ...face('Kafedə yeni tanış qadın səninlə danışır. Sən Bakıdansan.\nCavab ver və ondan da soruş.', ["I'm from Baku. And you?", "I'm from Baku. Where are you from?"], askBack), audio: 'Hello! Where are you from?', reply: "I'm from France." },
-    { ...face('Kursda yeni tanış qadın səninlə danışır. Sən Azərbaycandansan.\nCavab ver və ondan da soruş.', ["I'm from Azerbaijan. And you?", "I'm from Azerbaijan. Where are you from?"], askBack), audio: 'Hi! Where are you from?', reply: "I'm from Russia." }),
 
-  // ── L1.qeyd “Altyazı yaz” (CSV): the old “Dinlə və yaz” card's audio, rule and explanations; the line is said in a video. ──
-  u3d2b_c07: (() => {
-    const { id: _id, number: _n, hintAssists: _h, review: oldReview, ...rest } = oldCard<WriteTask>('u3d2b_c07');
-    const heard = { who: 'other' as const, sub: 'Videoda yeni tanış', voice: 'strangerF' as const };
-    return {
-      ...rest, screen: 'L1.qeyd', title: 'Altyazı yaz', heard,
-      prompt: 'Yeni tanış qadın kafedə video çəkib, özünü təqdim edir.\n“from”dan sonra eşitdiyini altyazıya yaz.',
-      caption: { place: 'cafe', art: 'glasses', voice: 'strangerF', title: 'Kafe videosu' },
-      review: {
-        ...oldReview, screen: 'L1.qeyd', title: 'Altyazı yaz', heard,
-        prompt: 'Yeni tanış qadın kursda video çəkib, özünü təqdim edir.\n“from”dan sonra eşitdiyini altyazıya yaz.',
-        caption: { place: 'course', art: 'glasses', voice: 'strangerF', title: 'Kurs videosu' },
-      },
-    } as ScreenOverride;
-  })(),
 };

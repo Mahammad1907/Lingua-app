@@ -32,14 +32,18 @@ export const SPEAK_PLACE: Record<string, keyof typeof TABLE_PLACE> = {
   'u3d6_c05@review': 'course',
   'u3d8_c09': 'course',
   'u3d8_c09@review': 'cafe',
-  'u3d2b_c13': 'cafe',
-  'u3d2b_c13@review': 'cafe',
   'u3d4_c07': 'course',
   'u3d4_c07@review': 'course',
   b3_d4_p2: 'course',
   'b3_d4_p2@review': 'cafe',
-  b3_d8_p1: 'cafe',
-  'b3_d8_p1@review': 'course',
+  // Faza 4 G4 (S), Bölmə 2 (unit2_s.ts): Nora (bun) at the course / café; the registrar (glasses) at the course's office.
+  u2d2_c15: 'course', 'u2d2_c15@review': 'office',
+  u2d8_c13: 'cafe', 'u2d8_c13@review': 'course',
+  u2d4_c03: 'office', 'u2d4_c03@review': 'course',
+  u2d3c_c11: 'office', 'u2d3c_c11@review': 'office', // S3: S3Talk takes the main card's place for both versions
+  u2d8_c09: 'course', 'u2d8_c09@review': 'course',
+  u2d5_c12: 'course', 'u2d5_c12@review': 'course',
+  b2_d6_p3: 'cafe', 'b2_d6_p3@review': 'course',
 };
 
 /** A partner without a character of their own, drawn at the table: the pose (TABLE_ART) for the card. Their voice must
@@ -61,14 +65,18 @@ export const SPEAK_STRANGER: Record<string, StrangerArt> = {
   'u3d6_c05@review': 'glasses',
   'u3d8_c09': 'glasses',
   'u3d8_c09@review': 'glasses',
-  'u3d2b_c13': 'glasses',
-  'u3d2b_c13@review': 'glasses',
   'u3d4_c07': 'glasses',
   'u3d4_c07@review': 'glasses',
   b3_d4_p2: 'glasses',
   'b3_d4_p2@review': 'glasses',
-  b3_d8_p1: 'glasses',
-  'b3_d8_p1@review': 'glasses',
+  // Faza 4 G4 (S), Bölmə 2: Nora is the bun face; the woman with glasses is “Yeni tanış” (she works at the course's registration desk).
+  u2d2_c15: 'bun', 'u2d2_c15@review': 'glasses',
+  u2d8_c13: 'bun', 'u2d8_c13@review': 'bun',
+  u2d4_c03: 'glasses', 'u2d4_c03@review': 'glasses',
+  u2d3c_c11: 'glasses', 'u2d3c_c11@review': 'glasses',
+  u2d8_c09: 'glasses', 'u2d8_c09@review': 'glasses',
+  u2d5_c12: 'glasses', 'u2d5_c12@review': 'glasses',
+  b2_d6_p3: 'bun', 'b2_d6_p3@review': 'bun',
 };
 
 /** The voice of the stranger pictured on card `key` (`id` or `id@review`): their picture's own voice. The screen data
