@@ -68,7 +68,7 @@ const brandCall: ScreenOverride = {
   type: 'voice', screen: 'S1.sekil', channel: 'phone', speaker: 'B',
   title: 'Markanı de', why: 'B-M-W: W — “dabəlyu”.',
   hint: 'Hərfləri kartdakı sıra ilə bir-bir de. Sonuncu hərf üç hecadır.',
-  prompt: '{B} ofisin parkinqindadır, sənə zəng edir: mühafizəçi maşının markasını soruşur. Maşının kartı səndədir.\nMarkanı ona hərf-hərf de.',
+  prompt: '{B} zəng edir: mühafizəçi maşının markasını soruşur.\nKartdakı markanı hərf-hərf de.',
   audio: 'Hi!', reply: 'Thank you!',
   rule: { answers: [said(BMW)], pattern: code(...BMW) },
   situation: { who: '{B}', samples: [said(BMW), `It's ${said(BMW)}`] },
@@ -82,7 +82,7 @@ const brandCall: ScreenOverride = {
     screen: 'S1.sekil', channel: 'phone', speaker: 'G',
     title: 'Tətbiqi de', why: 'G-P-S: G — “ci”.',
     hint: 'Hərfləri kartdakı sıra ilə bir-bir de. İlk hərfin oxunuşuna diqqət et.',
-    prompt: '{G} taksidədir, sürücü yolu tapmır. {G} sənə zəng edir: telefonda hansı tətbiqi açsınlar? Tətbiqin adı səndəki kartdadır.\nOnu ona hərf-hərf de.',
+    prompt: '{G} taksidən zəng edir: sürücü yolu tapmır.\nKartdakı tətbiqin adını hərf-hərf de.',
     audio: 'Hello!', reply: 'Thanks!',
     rule: { answers: [said(GPS)], pattern: code(...GPS) },
     situation: { who: '{G}', samples: [said(GPS), `It's ${said(GPS)}`] },
@@ -106,7 +106,7 @@ const doorCode: ScreenOverride = {
   type: 'voice', screen: 'S1.sekil', channel: 'phone', speaker: 'B',
   title: 'Kodu de', why: 'Hər hərfin ingiliscə adını dedin.',
   hint: 'Hərfləri kartdakı sıra ilə bir-bir de. Hərfləri Azərbaycan əlifbasındakı kimi oxuma.',
-  prompt: '{B} idman zalının qapısındadır, sənə zəng edir. Qapının kodu yalnız səndəki kartdadır.\nKodu ona ingiliscə de.',
+  prompt: '{B} idman zalının qapısından zəng edir. Kod yalnız səndəki kartdadır.\nKodu ingiliscə de.',
   audio: 'Hello!', reply: 'Thanks!',
   rule: { answers: [said(CWB)], pattern: code(...CWB) },
   situation: { who: '{B}', samples: [said(CWB), `It's ${said(CWB)}`] },
@@ -120,7 +120,7 @@ const doorCode: ScreenOverride = {
     screen: 'S1.sekil', channel: 'phone', speaker: 'G',
     title: 'Kodu de', why: 'Hər hərfin ingiliscə adını dedin.',
     hint: 'Hərfləri kartdakı sıra ilə bir-bir de. İlk hərfin oxunuşuna diqqət et.',
-    prompt: '{G} yeni binasının qapısındadır, sənə zəng edir. Kod kartı səndədir.\nKodu ona ingiliscə de.',
+    prompt: '{G} yeni binasının qapısından zəng edir. Kod kartı səndədir.\nKodu ingiliscə de.',
     audio: 'Hi!', reply: 'Thank you!',
     rule: { answers: [said(WCG)], pattern: code(...WCG) },
     situation: { who: '{G}', samples: [said(WCG), `It's ${said(WCG)}`] },
@@ -151,12 +151,12 @@ const emailTo = (name: string): Pick<VoiceTask, 'rule' | 'situation' | 'variants
 const emailAsked: ScreenOverride = {
   type: 'voice', screen: 'S1.cavab', channel: 'face', voice: strangerVoice('b2_d6_p3'),
   title: 'E-poçtunu de', why: '@ işarəsini “at” dedin.', hint: 'Ünvandakı işarələri səslə necə deyirsən?',
-  prompt: 'Kafedə Nora sənə dərs faylını göndərmək istəyir. Sənin e-poçtun: five@mail.com.\nOnu dinlə və cavab ver.',
+  prompt: 'Kafedə Nora fayl göndərəcək. Sənin e-poçtun: five@mail.com.\nOnu dinlə və cavab ver.',
   audio: "Hi! What's your email?", reply: 'Thanks!', ...emailTo('five'),
   review: {
     screen: 'S1.cavab', channel: 'face', voice: strangerVoice('b2_d6_p3@review'),
     title: 'E-poçtunu de', why: '@ işarəsini “at” dedin.', hint: 'Ünvandakı işarələri səslə necə deyirsən?',
-    prompt: 'Kursda Nora sənə iş faylını göndərmək istəyir. Sənin iş e-poçtun: seven@mail.com.\nOnu dinlə və cavab ver.',
+    prompt: 'Kursda Nora fayl göndərəcək. Sənin iş e-poçtun: seven@mail.com.\nOnu dinlə və cavab ver.',
     audio: "What's your email?", reply: 'Thanks!', ...emailTo('seven'),
   },
 } as ScreenOverride;
@@ -170,7 +170,7 @@ const SPELL_RULE = 'How do you spell it? — hərf-hərf de; More slowly, please
 const spellCity: ScreenOverride = {
   type: 'voice', screen: 'S1.cavab', channel: 'face', voice: strangerVoice('u2d4_c03'),
   title: 'Hərf-hərf de', why: '“spell” — hərf-hərf demək.', hint: 'Sualın sonundakı yeni sözə qulaq as.',
-  prompt: 'Kursun qeydiyyatındasan, qeydiyyatçı formanı doldurur. Şəhərinin adını dedin.\nOnu dinlə və cavab ver.',
+  prompt: 'Qeydiyyatçıya şəhərini dedin.\nOnu dinlə və cavab ver.',
   audio: 'Baku? How do you spell it?', reply: 'Thanks!',
   rule: { answers: ["It's B-A-K-U."], pattern: BAKU_SPELLED },
   situation: { who: 'Qeydiyyatçı', samples: ["It's B-A-K-U.", 'B-A-K-U.'] },
@@ -181,7 +181,7 @@ const spellCity: ScreenOverride = {
   review: {
     screen: 'S1.cavab', channel: 'face', voice: strangerVoice('u2d4_c03@review'),
     title: 'Hərf-hərf de', why: '“spell” — hərf-hərf demək.', hint: 'Sualın sonundakı sözlərə qulaq as.',
-    prompt: 'Ertəsi gün qeydiyyatçı siyahını yoxlayır. Soyadını dedin, o yaxşı eşitmədi.\nOnu dinlə və cavab ver (istəsən, uydurma soyad).',
+    prompt: 'Qeydiyyatçı soyadını eşitmədi.\nCavab ver (istəsən, uydurma soyad).',
     audio: 'Sorry? Can you spell it, please?', reply: 'OK, thank you!',
     rule: own(NAME_SPELLED, "It's A-L-I-Y-E-V."),
     situation: { who: 'Qeydiyyatçı', samples: ["It's A-L-I-Y-E-V.", "It's H-A-S-A-N-O-V-A."] },
@@ -195,10 +195,10 @@ export const unit2SScreens: Record<string, ScreenOverride> = {
   // ── Dərs 2 (2-ci hissə) ──
   // u2d2_c15: Nora (the bun face) tells her number at the course; review: the registrar says the course office's number.
   u2d2_c15: speakSame('u2d2_c15', {
-    prompt: 'Kursda Nora telefon nömrəsini deyir, sən onu qeyd edirsən.\nNömrəni təkrar et və düz olduğunu soruş.',
+    prompt: 'Nora nömrəsini deyir.\nTəkrar et, düzdürmü — soruş.',
     situation: { who: 'Nora', samples: ['055 219 03 88? Is that right?', 'Zero five five, two one nine, zero three, eight eight? Is that right?'] },
   }, {
-    prompt: 'Qeydiyyatçı kursun ofis nömrəsini deyir, sən onu qeyd edirsən.\nNömrəni təkrar et və düz olduğunu soruş.',
+    prompt: 'Qeydiyyatçı kursun nömrəsini deyir.\nTəkrar et, düzdürmü — soruş.',
     situation: { who: 'Qeydiyyatçı', samples: ['070 339 10 25? Is that right?', 'Zero seven oh, three three nine, one oh, two five? Is that right?'] },
   }),
   // ── Dərs 3b ── (CSV: S1.sekil; the guard and the driver have no face of their own — Lamir and İlora call instead)
@@ -222,10 +222,10 @@ export const unit2SScreens: Record<string, ScreenOverride> = {
   b2_d6_p3: emailAsked,
   // u2d8_c13: Nora asks your age at the café, you tell yours and ask back; review: at the course, filling in a form.
   u2d8_c13: speakSame('u2d8_c13', {
-    prompt: 'Axşam kafedə Nora ilə oturmusan, o sənə sual verir.\nCavab ver və eyni sualı ona da ver (istəsən, uydurma yaş de).',
+    prompt: 'Kafedə Nora sual verir.\nCavab ver, sualı ona da ver (uydurma yaş da olar).',
     situation: { who: 'Nora', samples: ["I'm twenty-five. And you?", "I'm thirty. And you?"] },
   }, {
-    prompt: 'Kursda Nora üzvlük formasını doldurur və sənə sual verir.\nCavab ver və eyni sualı ona da ver (istəsən, uydurma yaş de).',
+    prompt: 'Kursda Nora sual verir.\nCavab ver, sualı ona da ver (uydurma yaş da olar).',
     situation: { who: 'Nora', samples: ["I'm twenty-five. And you?", "I'm thirty. And you?"] },
   }),
 };
