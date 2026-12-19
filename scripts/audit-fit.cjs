@@ -43,7 +43,20 @@ else if (!dist || !fs.existsSync(path.join(dist, 'index.html'))) {
   process.exit(2);
 } else run().catch(e => { console.error(e); process.exit(2); });
 
+/** The app's fonts must load in the export (19 Dec 2026): a stale Metro cache once wrote font addresses that did not exist
+ *  (`/assets/__tslow/...`), the browser fell back to a serif font and every fit result was measured with the wrong font.
+ *  Every font the pages ask for must be in the export, or the check stops (never a silent wrong measure). */
+function fontsPresent(root) {
+  const html = fs.readdirSync(root).filter(f => f.endsWith('.html')).map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
+  const urls = [...new Set([...html.matchAll(/["'(](\/[^"'()]+\.(?:ttf|otf|woff2?))/g)].map(m => m[1]))];
+  const missing = urls.filter(u => !fs.existsSync(path.join(root, decodeURIComponent(u))));
+  if (!urls.length) { console.error('Şrift yoxdur: export-un HTML-ində heç bir şrift ünvanı tapılmadı.'); process.exit(2); }
+  if (missing.length) { console.error(`Şrift export-da yoxdur (${missing.length}): ${missing.slice(0, 3).join(', ')} — Metro keşini təmizləyin (expo export --clear).`); process.exit(2); }
+  return urls.length;
+}
+
 async function run() {
+  console.log(`Şriftlər: ${fontsPresent(path.resolve(dist))} fayl export-dadır.`);
   let chromium;
   try { ({ chromium } = require('playwright')); } catch { console.error('playwright yoxdur: npm install --no-save playwright'); process.exit(2); }
   const server = serve(path.resolve(dist));

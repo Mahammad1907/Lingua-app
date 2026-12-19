@@ -399,7 +399,9 @@ function s2ModeProblems(mode, t0) {
   if (!a.partner?.label?.trim()) out.push(`${mode}: act.partner.label yoxdur`);
   if (!a.place) out.push(`${mode}: act.place yoxdur`);
   if (t.audio || t.repeat || t.situation || t.reply || t.dialogue || a.tray) out.push(`${mode}: audio / repeat / situation / reply / dialogue / tray olmur (ilk sətir act.opener-dir)`);
-  for (const k of ['answer', 'thanks', 'repair']) if (!a[k]?.trim()) out.push(`act.${k} yoxdur`);
+  for (const k of ['answer', 'repair']) if (!a[k]?.trim()) out.push(`act.${k} yoxdur`);
+  // An empty thanks is a silent smile (d3_c10, owner 19 Dec 2026); a missing one or only spaces is a mistake.
+  if (typeof a.thanks !== 'string' || (a.thanks !== '' && !a.thanks.trim())) out.push('act.thanks yoxdur (səssiz gülüş üçün boş sətir)');
   for (const k of ['listen', 'prepare', 'done']) if (!a.steps?.[k]?.trim()) out.push(`act.steps.${k} yoxdur`);
   if (voice) for (const x of [a.opener, a.answer, a.thanks, a.repair].filter(Boolean)) {
     if (!voicedLines(t).some(l => l.text === x && l.role === voice)) out.push(`“${x}” ${voice} səsi ilə deyilmir`);

@@ -276,7 +276,8 @@ export interface VoiceTask extends BaseTask {
 /** S2: the named partner's answer is a fixed canon fact (never seeded); the tray holds the drink and one thing to add. */
 export interface AskActData {
   /** The answer (its words hidden until the act is done), the thanks after the right act and the repair (“Sorry?”) to a
-   *  question that does not work — all in the partner's voice (`replyBy`). */
+   *  question that does not work — all in the partner's voice (`replyBy`). An empty `thanks` (S2.sec / S2.qeyd) = no line:
+   *  the partner only smiles (d3_c10: “Thanks” is not taught yet; owner, 19 Dec 2026). */
   answer: string; thanks: string; repair: string;
   /** The drink in the cup, what can be added, and whether the partner wants it added (the answer decides). S2.hazirla only. */
   tray?: { drink: 'coffee' | 'tea'; add: 'milk' | 'sugar'; right: 'plain' | 'added' };

@@ -207,7 +207,7 @@ export function useS2Act(o: {
     if (p.key === key && p.speaking && p.line === st.partnerLine) return;
     const text = st.partnerLine === 'answer' ? task.act.answer : st.partnerLine === 'repair' ? task.act.repair : task.act.thanks;
     const my = ++line.current;
-    if (o.audit) { watch.current = null; apply([{ type: 'partnerEnd' }]); return; } // screen check: silent, the scene moves on at once
+    if (o.audit || !text) { watch.current = null; apply([{ type: 'partnerEnd' }]); return; } // screen check: silent, the scene moves on at once
     const w: LineWatch = { token: my, at: Date.now(), sawPlaying: false, ended: false };
     watch.current = w;
     o.sayLine(text, 0.85, heard => { if (my !== line.current || w.ended) return; w.ended = true; apply([{ type: heard ? 'partnerEnd' : 'partnerFail' }]); });
@@ -510,7 +510,7 @@ function S2TableStage({ t, playing, recording, rate, onRate, keyboard }: StagePr
   // The bubble: the partner's words stay closed until the end (or opened when their audio failed); “Sorry?” is no secret.
   const open = st.phase === 'done' || st.answerShown;
   const bubble = speaking || st.phase === 'act' || st.phase === 'check' || st.phase === 'done';
-  const showText = st.partnerLine === 'repair' && speaking ? act.repair : open ? (st.phase === 'done' ? `${act.answer} ${act.thanks}` : act.answer) : '';
+  const showText = st.partnerLine === 'repair' && speaking ? act.repair : open ? (st.phase === 'done' ? `${act.answer} ${act.thanks}`.trim() : act.answer) : '';
   const smile = st.actOk && st.phase === 'done'; // after “Oh, thanks!” (its mouth moves while it plays)
   // A picture not on the phone (offline, not downloaded yet): the buttons still prepare the drink — say so, never block.
   const noPictures = (st.phase === 'act' || st.phase === 'check') && !(hasCup && hasAdd);

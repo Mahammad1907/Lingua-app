@@ -73,7 +73,9 @@ function askAndAct(): ScreenOverride {
  *  ordered — what was heard decides, so every mistake is `hearing`. */
 /** R1 “Son vəziyyət” (u6d8_c10): the explanation of every wrong thing — the last plan counts. */
 const SON_A = ex('tea', '{F} əvvəl qəhvə istədi, sonra yazdı: Oh, sorry! Tea, please. Sonra “That’s all, thanks.” yazdı: başqa heç nə lazım deyil.', 'Oh, sorry! — fikrini dəyişir; That’s all — bu qədər.', 'Tea, please.');
-const SON_B = ex('salad', '{B} əvvəl sendviç istədi, sonra yazdı: Oh, sorry! No sandwich. A salad, please. Sonra “That’s all, thanks.” yazdı: başqa heç nə lazım deyil.', 'Oh, sorry! — fikrini dəyişir; That’s all — bu qədər.', 'Can I have a salad, please?');
+// Review (owner, 19 Dec 2026: not the main version's template again): the learner offers, Lamir says yes, then changes
+// his mind — the offer is off, a salad instead.
+const SON_B = ex('salad', 'Sən sendviç təklif etdin, {B} “Yes, please!” yazdı. Sonra fikrini dəyişdi: Oh, sorry! No sandwich. Can I have a salad, please?', 'Oh, sorry! — fikrini dəyişir; No sandwich — sendviç yox.', 'Can I have a salad, please?');
 const item = (field: string, short: string, explain: Explanation): Variant => ({ field, ...other(short, explain, 'hearing') });
 const PREP_A = ex('salad', '{B} salat istədi, sonra kafe işçisinin “Anything else?” sualına “That’s all, thanks.” dedi: başqa heç nə lazım deyil.', 'Anything else? — Başqa nəsə?; That’s all, thanks. — Bu qədər, sağ ol.', "Anything else? — That's all, thanks.");
 const PREP_B = ex('sandwich', '{F} sendviç istədi, sonra kafe işçisinin “Anything else?” sualına “That’s all, thanks.” dedi: başqa heç nə lazım deyil.', 'Anything else? — Başqa nəsə?; That’s all, thanks. — Bu qədər, sağ ol.', "Anything else? — That's all, thanks.");
@@ -147,7 +149,7 @@ export const unit6Screens: Record<string, ScreenOverride> = {
   u6d5_c08: prepareOrder(),
   // R1 “Son vəziyyət” (Faza 2, package B; CSV u6d8_c10): the old “Söhbəti sırala” becomes Tessa's chat — she changes her
   // mind once — and the counter: the learner puts on the tray only her last order (R1Son.tsx; existing pictures only).
-  // Review: Lamir at the office café, the food changes. Nothing is heard before the answer. Waits in SCREENS_WAITING.
+  // Review: Lamir at the office café; another pattern — the learner offers, he says yes, then changes his mind. Nothing is heard before the answer. Waits in SCREENS_WAITING.
   u6d8_c10: {
     type: 'choice', screen: 'R1.son', title: 'Son sifariş',
     why: '{F} əvvəl qəhvə istədi, sonra fikrini dəyişdi: Oh, sorry! Tea, please.',
@@ -166,18 +168,18 @@ export const unit6Screens: Record<string, ScreenOverride> = {
     ],
     review: {
       screen: 'R1.son', title: 'Son sifariş',
-      why: '{B} əvvəl sendviç istədi, sonra fikrini dəyişdi: Oh, sorry! No sandwich. A salad, please.',
+      why: '{B} əvvəl sendviçə razı oldu, sonra fikrini dəyişdi: Oh, sorry! No sandwich. Can I have a salad, please?',
       hint: '{B} fikrini bir dəfə dəyişir. Sonrakı mesajlara diqqət et.',
       prompt: 'Ofisin kafesində kassadasan, {B} masada qalır. O sənə yazır.\n{B:gen} son sifarişini oxu və siniyə qoy.',
       lastPick: { from: 'B', name: '{B}', place: 'office', lines: [
-        { text: 'A sandwich, please. 🥪' }, { text: 'Oh, sorry! No sandwich. A salad, please. 🥗' }, { mine: true, text: 'Anything else?' }, { text: "That's all, thanks. 😊" },
+        { mine: true, text: 'Sandwich? 🥪' }, { text: 'Yes, please! 😊' }, { text: 'Oh, sorry! No sandwich. Can I have a salad, please? 🥗' }, { mine: true, text: 'Sure!' },
       ] },
       options: ['salad', 'tea', 'sandwich', 'coffee'], answer: 'salad',
       fewerDrop: ['tea', 'coffee'],
       variants: [
         pick('sandwich', '{B} sonra fikrini dəyişdi. Son mesajlara bax.', SON_B, 'meaning'),
-        pick('tea', '{B} çay istəmədi. That’s all — başqa heç nə.', SON_B, 'meaning'),
-        pick('coffee', '{B} qəhvə istəmədi. That’s all — başqa heç nə.', SON_B, 'meaning'),
+        pick('tea', '{B} çay istəmədi. Yalnız salat istədi.', SON_B, 'meaning'),
+        pick('coffee', '{B} qəhvə istəmədi. Yalnız salat istədi.', SON_B, 'meaning'),
       ],
     },
   },

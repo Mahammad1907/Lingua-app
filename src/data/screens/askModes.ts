@@ -23,9 +23,9 @@ function askName(): ScreenOverride {
   const old = oldCard(lesson3, 'd3_c10');
   const act = (place: 'party' | 'course', options: string[], done: string) => ({
     partner: { art: 'bun' as const, label: 'Yeni tanış' }, place, opener: 'Hi!',
-    answer: "I'm Nora. Nice to meet you!", thanks: 'Nice to meet you.', repair: 'Hi!',
-    // “Thanks” is not taught by Dərs 3 (check-taught, 19 Dec 2026): her taught line in her own recorded voice. TEMPORARY —
-    // it repeats her answer; the owner decides (a smile with no line, or another taught line) — docs/YOXLAMA_VE_ISLER.md.
+    answer: "I'm Nora. Nice to meet you!", thanks: '', repair: 'Hi!',
+    // She takes her card with a silent smile (owner, 19 Dec 2026): “Thanks” is not taught by Dərs 3, and repeating her
+    // answer was not natural. An empty `thanks` = no line, only the smile (S2Act).
     pick: { options, right: 'Nora' },
     steps: { listen: 'Dinlə: yeni tanış nə deyir?', prepare: 'Dinlədin. İndi onun kartını ver.', done },
   });
