@@ -103,6 +103,8 @@ for (const [id, f] of used) assert.ok(entries[id], `${path.relative(ROOT, f)}: �
   ];
   // Where a Bölmə 3–4 downloaded picture may be shown: only behind a scene, never as what is tapped or answered from.
   // Empty until Faza 5 shows the first one (its place-background file goes here, after a check that it only decorates).
+  // TODO (later rule): when SCENE_FILES gets a shared data file (e.g. a place-background registry), no MECHANIC_FILES
+  // file may import it — otherwise a tap/answer screen could show a Bölmə 3–4 downloaded picture through it.
   const SCENE_FILES = [];
   for (const f of MECHANIC_FILES) assert.ok(fs.existsSync(path.join(ROOT, f)), `${f}: mexanika faylı yoxdur — siyahını yenilə (adı dəyişibsə yenisini yaz)`);
   for (const f of SCENE_FILES) assert.ok(!MECHANIC_FILES.includes(f), `${f}: həm mexanika, həm dekor faylı ola bilməz`);
@@ -118,7 +120,7 @@ for (const [id, f] of used) assert.ok(entries[id], `${path.relative(ROOT, f)}: �
       assert.ok(SCENE_FILES.includes(rel), `${rel}: “${id}” Bölmə 3–4-ün yüklənən şəklidir — yalnız SCENE_FILES-dəki dekor faylları göstərə bilər (toxunulan/cavab verilən şəkil tətbiqin içindədir)`);
     }
     // A screen file that shows downloaded pictures is classified (a new mechanic cannot slip past the list).
-    if (/\b(?:RemoteImage|useRemoteImage)\b/.test(t) && rel.startsWith('src/components/') && !/RemoteImage\.tsx$/.test(rel)) {
+    if (/\b(?:RemoteImage|useRemoteImage|remoteImageUri)\b/.test(t) && rel.startsWith('src/components/') && !/RemoteImage\.tsx$/.test(rel)) {
       assert.ok(MECHANIC_FILES.includes(rel) || SCENE_FILES.includes(rel), `${rel}: yüklənən şəkil göstərir — MECHANIC_FILES və ya SCENE_FILES siyahısına yaz (check-remote-images 8)`);
     }
   }
@@ -300,6 +302,7 @@ const behaviour = (() => {
     R = fresh(); net.serve = async url => local(url);
     await R.prefetchUnitImages(unit);
     assert.ok(net.requests.every(u => want.some(id => u === `${base}/${id}.webp`)), `Bölmə ${unit}: başqa bölmənin şəkli yüklənməməlidir`);
+    assert.equal(net.requests.length, want.length, `Bölmə ${unit}: bölmənin hər hazır şəkli bir dəfə yüklənməlidir (${net.requests.length} sorğu, ${want.length} şəkil)`);
    }
   };
   return run().then(() => `yükləmə/keş/internetsiz işləyir (${unitsWithPictures.map(u => `Bölmə ${u}: ${ready.filter(id => entries[id].units.includes(u)).length} şəkil`).join(', ')}${live ? ', canlı: REMOTE_IMAGES_BASE-dən, baytlar eynidir' : ''})`)
