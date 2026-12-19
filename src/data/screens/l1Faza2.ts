@@ -23,10 +23,11 @@ const HOW_Q = 'How are you? — Necəsən?';
 
 export const l1Unit1Screens: Record<string, ScreenOverride> = {
   // L1.tap “Səsli mesajlar” (old “Sözü tamamla” What's ___ name?): three voice messages in the course's group chat, one asks
-  // your name. Two of the senders are not in your contacts yet (a number, no name), the third is Lamir, so the face never
+  // your name. Main: Ali and Nora are not in your contacts yet (a number, no name), the third is Lamir, so the face never
   // tells who asks. Owner, 19 Dec 2026: no two senders with one voice — the one who says “Bye!” is Ali (the curly face,
-  // his own voice strangerM2, the same number in both chats); the asker is Nora (main) / the woman with glasses (review),
-  // each with her own number. NEW content (check-screens NEW_CONTENT): the old card was a written gap. Kömək: 1 the hint,
+  // his own voice strangerM2, the same number in both chats). The asker: Nora (main, a number) / the woman with glasses
+  // (review): she is the learner's saved contact since Dərs 1 (W1.ilk / W1.iki), so her name in the list is “Yeni tanış”.
+  // NEW content (check-screens NEW_CONTENT): the old card was a written gap. Kömək: 1 the hint,
   // 2 one message goes dark (Lamir's / İlora's greeting), 3 “Mətni göstər”. The review: another chat (the gym), another
   // asker and place in the list, other distractors.
   d3_c05: {
@@ -53,17 +54,17 @@ export const l1Unit1Screens: Record<string, ScreenOverride> = {
       hint: 'Hər mesajı sonuna qədər dinlə: kim sual verir?',
       prompt: 'İdman zalının qrup çatına üç səsli mesaj gəlib.\nBiri sənin adını öyrənmək istəyir. Dinlə və onun mesajına toxun.',
       tap: { stage: 'chat', group: 'İdman zalı', members: 30, react: '👋', narrowNote: 'Səsdə sual varmı? Diqqətlə dinlə.', targets: [
-        { label: '+994 70 268 95 31', who: 'other', face: 'glasses', voice: 'strangerF', line: "Hello! What's your name?" },
+        { label: 'Yeni tanış', who: 'other', face: 'glasses', voice: 'strangerF', line: "Hello! What's your name?" },
         { label: '{G}', who: 'G', voice: 'girl', line: 'Hi!' },
         { label: '+994 50 417 23 86', who: 'other', face: 'curly', voice: 'strangerM2', line: 'Bye!' },
       ] },
-      options: ['+994 70 268 95 31', '{G}', '+994 50 417 23 86'], answer: '+994 70 268 95 31',
+      options: ['Yeni tanış', '{G}', '+994 50 417 23 86'], answer: 'Yeni tanış',
       fewerDrop: ['{G}'],
       variants: [
         pick('{G}', '{G} yalnız salam verir. Adını soruşan başqasıdır.',
-          ex("+994 70 268 95 31 — Hello! What's your name?", '{G} “Hi!” deyir: bu salamdır. “What’s your name?” isə sənin adını soruşur.', NAME_Q, "Hello! What's your name?"), 'hearing'),
+          ex("Yeni tanış — Hello! What's your name?", '{G} “Hi!” deyir: bu salamdır. “What’s your name?” isə sənin adını soruşur.', NAME_Q, "Hello! What's your name?"), 'hearing'),
         pick('+994 50 417 23 86', 'Bu mesajda sağollaşırlar. Adını soruşan başqasıdır.',
-          ex("+994 70 268 95 31 — Hello! What's your name?", '“Bye!” sağollaşmadır. “What’s your name?” isə sənin adını soruşur.', NAME_Q, "Hello! What's your name?"), 'hearing'),
+          ex("Yeni tanış — Hello! What's your name?", '“Bye!” sağollaşmadır. “What’s your name?” isə sənin adını soruşur.', NAME_Q, "Hello! What's your name?"), 'hearing'),
       ],
     },
   },
