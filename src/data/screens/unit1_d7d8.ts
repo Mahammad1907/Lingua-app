@@ -116,4 +116,147 @@ export const unit1D78Screens: Record<string, ScreenOverride> = {
     type: 'write', ...dontTask('{G} sənə emojilərdən ibarət qəribə bir mesaj yazdı.\nOna cavab yaz.', { partner: '{G}', from: 'G', lines: [{ from: 'G', text: '🦒🚲🍕❓' }], reply: '😄' }),
     review: dontTask('Axşam {B} sənə emojilərdən ibarət uzun bir mesaj yazdı.\nOna cavab yaz.', { partner: '{B}', from: 'B', lines: [{ from: 'B', text: '🐙🎻🌵🚀❓' }], reply: '😂' }),
   },
+
+  // ── Dərs 8 ──
+  // W1.sesli d8_c04: on his way to the party Lamir sends a voice message; the review: İlora after the party.
+  d8_c04: {
+    type: 'write', ...thanksBackTask('{B} ziyafətə gəlir və yoldan sənə səsli mesaj göndərdi.\nSənin əhvalın: 😊. Cavab yaz, sonra sualı ona qaytar.', 'Hello! How are you?',
+      { partner: '{B}', from: 'B', lines: [], reply: '👍' }, ["I'm fine, thanks. And you?", "I'm OK, thanks. And you?"], '{B}'),
+    review: thanksBackTask('Ziyafətdən sonra axşam {G} sənə səsli mesaj göndərdi.\nSənin əhvalın: 🙂. Cavab yaz, sonra sualı ona qaytar.', 'Hi! How are you?',
+      { partner: '{G}', from: 'G', lines: [], reply: '😊' }, ["I'm OK, thanks. And you?", "I'm fine, thanks. And you?"], '{G}'),
+  },
+  // L1 “Kimə?” d8_c05 (old “Kim nə dedi?” Excuse me / Sorry / No problem): the course break; the one who calls you
+  // (Excuse me) gets the tea. The map had Tessa (`friend`): Nora instead (canon, 19 Dec 2026). The review: friends at the
+  // café, water, another order and target.
+  d8_c05: {
+    type: 'choice', screen: 'L1.kime', title: 'Çayı ona ver',
+    why: 'Excuse me — diqqət çəkmək üçündür.', hint: 'Hər sözü sonuna qədər dinlə.',
+    prompt: 'Kursda fasilədir, çay səndədir.\nBiri səni çağırır. Dinlə və çayı ona ver.',
+    give: { place: 'course', item: 'tea', thanks: 'Thank you!', narrowNote: 'Üzr istəmək və çağırmaq başqa sözlərdir. Diqqətlə dinlə.', people: [
+      { label: '{G}', art: 'ilora', voice: 'girl', line: 'Sorry!' },
+      { label: 'Nora', art: 'bun', voice: 'strangerF', line: 'Thanks!' },
+      { label: '{B}', art: 'lamir', voice: 'boy', line: 'Excuse me.' },
+    ] },
+    options: ['{G}', 'Nora', '{B}'], answer: '{B}', fewerDrop: ['Nora'],
+    variants: [
+      pick('{G}', '{G} üzr istəyir. Səni çağıran başqasıdır.',
+        ex('{B} — Excuse me.', '{G} “Sorry!” deyir: bu, üzrdür. {B} “Excuse me” deyir: diqqətini çəkir, səni çağırır.', 'Excuse me — diqqət; Sorry — üzr.', 'Excuse me.'), 'hearing'),
+      pick('Nora', 'Nora təşəkkür edir. Səni çağıran başqasıdır.',
+        ex('{B} — Excuse me.', 'Nora “Thanks!” deyir: bu, təşəkkürdür. {B} “Excuse me” deyir: diqqətini çəkir, səni çağırır.', 'Excuse me — diqqət; Thanks — təşəkkür.', 'Excuse me.'), 'hearing'),
+    ],
+    review: {
+      title: 'Suyu ona ver', screen: 'L1.kime',
+      why: 'Excuse me — diqqət çəkmək üçündür.', hint: 'Hər sözü sonuna qədər dinlə.',
+      prompt: 'Kafedə dostlarınla oturmusan, su səndədir.\nBiri səni çağırır. Dinlə və suyu ona ver.',
+      give: { place: 'cafe', item: 'water', thanks: 'Thank you!', narrowNote: 'Üzr istəmək və çağırmaq başqa sözlərdir. Diqqətlə dinlə.', people: [
+        { label: 'Nora', art: 'bun', voice: 'strangerF', line: 'Sorry!' },
+        { label: '{G}', art: 'ilora', voice: 'girl', line: 'Excuse me.' },
+        { label: '{B}', art: 'lamir', voice: 'boy', line: 'Thanks!' },
+      ] },
+      options: ['Nora', '{G}', '{B}'], answer: '{G}', fewerDrop: ['{B}'],
+      variants: [
+        pick('Nora', 'Nora üzr istəyir. Səni çağıran başqasıdır.',
+          ex('{G} — Excuse me.', 'Nora “Sorry!” deyir: bu, üzrdür. {G} “Excuse me” deyir: diqqətini çəkir, səni çağırır.', 'Excuse me — diqqət; Sorry — üzr.', 'Excuse me.'), 'hearing'),
+        pick('{B}', '{B} təşəkkür edir. Səni çağıran başqasıdır.',
+          ex('{G} — Excuse me.', '{B} “Thanks!” deyir: bu, təşəkkürdür. {G} “Excuse me” deyir: diqqətini çəkir, səni çağırır.', 'Excuse me — diqqət; Thanks — təşəkkür.', 'Excuse me.'), 'hearing'),
+      ],
+    },
+  },
+  // R1 “Kimə?” d8_c06 (old “Səhnədə tap” Goodbye / Hello): the party at your home (d8_c12) — the cards you will say to the
+  // guests. The existing R1 cut-outs: Nora (bun), Ali (curly — the same guest as d4_c02) and the guest with glasses; no
+  // new picture (the map's G2 scene is not needed). The review: the party ends, another order and other cards.
+  d8_c06: {
+    type: 'drag', screen: 'R1.kime', title: 'Kartları qonaqlara ver',
+    why: 'Gələnə salam, gedənə sağollaşma, təşəkkürə cavab.',
+    hint: 'Qonağa bax: gəlir, gedir, yoxsa sənə nəsə deyir?',
+    prompt: 'Ziyafət sənin evindədir. Qonaqlara nə deyəcəyini kartlara yazmısan.\nHər kartı uyğun qonağa ver.',
+    people: [{ id: 'nora', label: 'Nora' }, { id: 'ali', label: 'Ali' }, { id: 'glasses', label: 'Ad kartı boş olan qonaq' }],
+    guests: { nora: { art: 'bun', door: 'in' }, ali: { art: 'curly', says: 'Bye!' }, glasses: { art: 'glasses', blankBadge: true, says: 'Thank you!' } },
+    chips: ["You're welcome.", 'Hello!', 'Goodbye!'],
+    answers: { nora: 'Hello!', ali: 'Goodbye!', glasses: "You're welcome." },
+    helpPlace: 'nora',
+    variants: [
+      fieldOf('nora', 'Nora qapıdan indicə girir. Gələnə ilk deyilən söz lazımdır.',
+        ex('Nora — Hello!', 'Gələn qonağı əvvəl salamlayırlar.', 'Hello! — gələnə ilk söz.', 'Hello!'), 'reply'),
+      fieldOf('ali', 'Ali “Bye!” deyir: gedir. Gedənə sağollaşırlar.',
+        ex('Ali — Goodbye!', 'Gedən qonağa sağollaşma sözü deyilir.', 'Goodbye! — görüşənədək.', 'Goodbye!'), 'reply'),
+      fieldOf('glasses', 'Bu qonaq sənə təşəkkür edir. Təşəkkürə cavab verilir.',
+        ex('Ad kartı boş olan qonaq — You’re welcome.', '“Thank you!” sözünə “You’re welcome.” ilə cavab verilir.', 'Thank you! — You’re welcome.', "Thank you! — You're welcome."), 'reply'),
+    ],
+    review: {
+      title: 'Kartları qonaqlara ver', screen: 'R1.kime',
+      why: 'Gedənə sağollaşma, üzrə və xoş sözə cavab.',
+      hint: 'Qonağa bax: gedir, üzr istəyir, yoxsa xoş söz deyir?',
+      prompt: 'Ziyafət bitir. Qonaqlara nə deyəcəyini yenə kartlara yazmısan.\nHər kartı uyğun qonağa ver.',
+      people: [{ id: 'glasses', label: 'Ad kartı boş olan qonaq' }, { id: 'ali', label: 'Ali' }, { id: 'nora', label: 'Nora' }],
+      guests: { glasses: { art: 'glasses', blankBadge: true, says: 'Nice to meet you!' }, ali: { art: 'curly', door: 'out' }, nora: { art: 'bun', says: 'Sorry!' } },
+      chips: ['No problem.', 'Goodbye!', 'You too!'],
+      answers: { glasses: 'You too!', ali: 'Goodbye!', nora: 'No problem.' },
+      helpPlace: 'ali',
+      variants: [
+        fieldOf('glasses', 'Bu qonaq xoş söz deyib. Xoş sözə qısa cavab verilir.',
+          ex('Ad kartı boş olan qonaq — You too!', '“Nice to meet you!” sözünə “You too!” ilə cavab verilir.', 'You too! — mən də.', 'You too!'), 'reply'),
+        fieldOf('ali', 'Ali çantası ilə qapıdan çıxır. Gedənə sağollaşırlar.',
+          ex('Ali — Goodbye!', 'Gedən qonağa sağollaşma sözü deyilir.', 'Goodbye! — görüşənədək.', 'Goodbye!'), 'reply'),
+        fieldOf('nora', 'Nora üzr istəyir. Üzrə sakit cavab verilir.',
+          ex('Nora — No problem.', '“Sorry!” sözünə “No problem.” ilə cavab verilir.', 'Sorry! — No problem.', 'Sorry! — No problem.'), 'reply'),
+      ],
+    },
+  },
+  // W1.cavab d8_c09: the old card word for word, now a chat; the two parts give “Bir hissə qaldı”; after a right answer the
+  // partner writes the message again with spaces (text, taught words).
+  d8_c09: writeOver(lesson8, 'd8_c09', 'W1.cavab', { parts: helpParts, chat: { ...oldCard<WriteTask>(lesson8, 'd8_c09').chat!, reply: "Hi! What's your name?" } },
+    { parts: helpParts, chat: { ...oldCard<WriteTask>(lesson8, 'd8_c09').review.chat!, reply: 'Hi! How are you?' } }),
+  // R1 “Cavabsız qalan” d8_c08 (old “Söhbəti sırala”): İlora's chat with a new guest after the party — she answered the name
+  // question only. The review: Lamir and a new classmate — the classmate left Lamir's question unanswered. No new names.
+  d8_c08: {
+    type: 'choice', screen: 'R1.cavabsiz', title: 'Cavabsız qalan sual',
+    why: 'Yeni qonaq “How are you?” soruşdu, amma {G} ona cavab verməyib.',
+    hint: 'Hər suala kim cavab verib, yoxla.',
+    prompt: '{G} ziyafətdə tanış olduğu qonaqla yazışır.\nBir sual cavabsız qalıb. Onu tap və toxun.',
+    chatPick: { group: 'Yeni qonaq', members: 2, lines: [
+      { from: 'other', name: 'Yeni qonaq', text: 'Hi! How are you?' },
+      { from: 'other', name: 'Yeni qonaq', text: "What's your name?" },
+      { from: 'G', name: '{G}', text: 'Hello! My name is {NE:G}. Nice to meet you!' },
+    ] },
+    options: ['Hi! How are you?', "What's your name?", 'Hello! My name is {NE:G}. Nice to meet you!'], answer: 'Hi! How are you?',
+    fewerDrop: ['Hello! My name is {NE:G}. Nice to meet you!'],
+    variants: [
+      pick("What's your name?", '{G} adını deyib: bu suala cavab var.', ex('Yeni qonaq — Hi! How are you?', '{G} öz adını yazıb: ad sualına cavab verib. “How are you?” sualına isə cavab yoxdur.', 'How are you? — necəsən? Cavab gözləyir.', 'How are you?'), 'reply'),
+      pick('Hello! My name is {NE:G}. Nice to meet you!', '{G:gen} mesajı cavabdır, sual deyil.', ex('Yeni qonaq — Hi! How are you?', '{G:gen} mesajı ad sualına cavabdır. Cavabsız qalan yeni qonağın “How are you?” sualıdır.', 'How are you? — necəsən? Cavab gözləyir.', 'How are you?'), 'reply'),
+    ],
+    review: {
+      title: 'Cavabsız qalan sual', screen: 'R1.cavabsiz',
+      why: '{B} “How are you?” soruşdu, amma yeni yoldaş ona cavab verməyib.',
+      hint: 'Hər suala kim cavab verib, yoxla.',
+      prompt: 'Kursdan sonra {B} yeni yoldaşla yazışır.\nBir sual cavabsız qalıb. Onu tap və toxun.',
+      chatPick: { group: 'Yeni yoldaş', members: 2, lines: [
+        { from: 'other', name: 'Yeni yoldaş', text: "Hi! What's your name?" },
+        { from: 'B', name: '{B}', text: "Hi! I'm {NE:B}. How are you?" },
+        { from: 'other', name: 'Yeni yoldaş', text: 'Nice to meet you!' },
+      ] },
+      options: ["Hi! What's your name?", "Hi! I'm {NE:B}. How are you?", 'Nice to meet you!'], answer: "Hi! I'm {NE:B}. How are you?",
+      fewerDrop: ['Nice to meet you!'],
+      variants: [
+        pick("Hi! What's your name?", '{B} adını deyib: bu suala cavab var.', ex("{B} — Hi! I'm {NE:B}. How are you?", '{B} öz adını yazıb: ad sualına cavab verib. Onun “How are you?” sualına isə yoldaşı cavab verməyib.', 'How are you? — necəsən? Cavab gözləyir.', 'How are you?'), 'reply'),
+        pick('Nice to meet you!', 'Bu, sual deyil — xoş sözdür.', ex("{B} — Hi! I'm {NE:B}. How are you?", 'Yoldaşı “Nice to meet you!” yazıb, amma {B:gen} “How are you?” sualına cavab verməyib.', 'How are you? — necəsən? Cavab gözləyir.', 'How are you?'), 'reply'),
+      ],
+    },
+  },
+  // S1 “Danış” d8_c12: the party at your home ends, İlora thanks you and leaves; she answers “Bye!” in her own voice. The
+  // review: after class you gave her notebook back (the close face both times — no doorway scene).
+  d8_c12: speakOver(lesson8, 'd8_c12', 'S1.cavab', {
+    prompt: 'Ziyafət sənin evindədir və artıq bitir. {G} qapıdadır, evə gedir.\nOna cavab ver.', channel: 'face', reply: 'Bye!',
+    situation: { who: '{G}', parts: byeParts, samples: ["You're welcome. Bye!", "You're welcome. Goodbye!"] },
+  }, {
+    prompt: 'Dərsdən sonra {G:dat} dəftərini qaytardın. İndi o, evə gedir.\nOna cavab ver.', channel: 'face', reply: 'Goodbye!',
+    situation: { who: '{G}', parts: byeParts, samples: ["You're welcome. Goodbye!", "You're welcome. Bye!"] },
+  }),
+  // Pool d8_p1: İlora writes after class; the review: Lamir in the evening (the pool comes after the lesson: OK is taught).
+  d8_p1: {
+    type: 'write', ...backTask('Dərsdən sonra {G} sənə yazdı.\nSənin əhvalın: 😊. Cavab yaz, sonra sualı ona qaytar.',
+      { partner: '{G}', from: 'G', lines: [{ from: 'G', text: 'Hi! How are you?' }], reply: '😊' }, ["I'm fine, thanks. And you?", "I'm OK. And you?"]),
+    review: backTask('Axşam {B} sənə yazdı.\nSənin əhvalın: 🙂. Cavab yaz, sonra sualı ona qaytar.',
+      { partner: '{B}', from: 'B', lines: [{ from: 'B', text: 'Hello! How are you?' }], reply: '👍' }, ["I'm OK, thanks. And you?", "I'm fine, thanks. And you?"]),
+  },
 };

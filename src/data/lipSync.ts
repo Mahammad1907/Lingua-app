@@ -344,7 +344,7 @@ export const LIP_SYNC: Record<string, Partial<Record<LipRole, string>>> = {
   "She's my grandmother.": { boy: 'X1A2E3A4B3X2B5O2B6X1' },
   "She's my mother.": { friend: 'X2B2E3O2A2O3A3B7X3' },
   "Sorry! Where are you?": { boy: 'X1B5A4B2E2X9O2B2O2A2B2E3B4X1' },
-  "Sorry!": { girl: 'X4A5B2E3B2X3', boy: 'X1B4O4B2E5X1' },
+  "Sorry!": { girl: 'X4A5B2E3B2X3', boy: 'X1B4O4B2E5X1', strangerF: 'X1B2A4B2E4X2' },
   "Sorry, I don't have a book.": { girl: 'X15B3A3O2E7X1B1X10A3B6A3O3X1O4X5' },
   "Sorry, I don't have a charger.": { girl: 'X2B2A2O3E2X1A5B2A3B2X1B14X3', boy: 'X1B7E3X5B12X2A2O4B9X4' },
   "Sorry? I don't understand.": { boy: 'X1B5O2B2E2X3B5O3B7X1B6X4' },

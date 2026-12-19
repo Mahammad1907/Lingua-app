@@ -78,8 +78,8 @@ Dərs 2–8-də şəkilsiz də işləyən quruluş seçildi: “Səhnədə tap�
 |---|---|---|---|---|---|
 | 5.1 | Dərs 6, kart 6 · Səhnədə tap | Kafe: solda kitab oxuyan qız, ortada qəhvəni yerə tökən oğlan, sağda pəncərədən baxan adam; qutu 1.55 nisbətindədir, kənar 6% kəsilə bilər | qız, oğlan, 1 neytral | `assets/lessons/d6/cafe-spill.webp` · `d6/cafe-spill` |✅ |
 | 5.2 | Dərs 6, kart 6 təkrar | Avtobus dayanacağı: solda gözləyən oğlan, ortada yol soruşmaq istəyən qız, sağda telefonla danışan adam | qız, oğlan, 1 neytral | `assets/lessons/d6/bus-stop.webp` · `d6/bus-stop` |✅ |
-| 5.3 | Dərs 8, kart 6 · Səhnədə tap | Ziyafət: solda tort kəsən qız, ortada musiqiyə qulaq asan adam, sağda qapıdan çıxan oğlan | qız, oğlan, 1 neytral | `assets/lessons/d8/party.webp` · `d8/party` |✅ |
-| 5.4 | Dərs 8, kart 6 təkrar | Ziyafətin girişi: solda paltosunu geyinən oğlan, ortada yenicə girən qız, sağda masada oturan adam | qız, oğlan, 1 neytral | `assets/lessons/d8/party-door.webp` · `d8/party-door` |✅ |
+| 5.3 | Dərs 8, kart 6 · Səhnədə tap | Ziyafət: solda tort kəsən qız, ortada musiqiyə qulaq asan adam, sağda qapıdan çıxan oğlan | qız, oğlan, 1 neytral | `assets/lessons/d8/party.webp` · `d8/party` (V2 `d8_c06` R1.kime açıq olanda istifadə olunmur, Faza 3) |✅ |
+| 5.4 | Dərs 8, kart 6 təkrar | Ziyafətin girişi: solda paltosunu geyinən oğlan, ortada yenicə girən qız, sağda masada oturan adam | qız, oğlan, 1 neytral | `assets/lessons/d8/party-door.webp` · `d8/party-door` (V2 `d8_c06` R1.kime açıq olanda istifadə olunmur, Faza 3) |✅ |
 | 5.5 | Dərs 2–8 · “Yeni söz” kartları | Hər yeni ifadə üçün bir şəkil (istəyə bağlı; şəkilsiz də işləyir) | — | `assets/lessons/dN/word-*.webp` | sonra |
 
 Şəkil gələndə `src/config/sceneImages.ts`-ə bir sətir əlavə olunur (məs. `'d6/cafe-spill': require('../../assets/lessons/d6/cafe-spill.webp')`).
