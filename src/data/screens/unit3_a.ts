@@ -96,7 +96,7 @@ const doDraft = (yes: boolean, lang: string): Variant[] => {
 };
 const doRule = (yes: boolean, lang: string): WriteTask['rule'] => yes
   ? { answers: ['Yes, I do.', `Yes, I do. I speak ${lang}.`], pattern: String.raw`^yes\s*,?\s*i\s+do${END}(?:\s*i\s+speak\s+(?:a\s+little\s+)?${lang.toLowerCase()}${END})?$` }
-  : { answers: ["No, I don't."], pattern: String.raw`^no\s*,?\s*i\s+(?:don(?:'|’)?t|do\s+not)${END}(?:\s*sorry${END})?$` };
+  : { answers: ["No, I don't.", `No, I don't speak ${lang}.`], pattern: String.raw`^no\s*,?\s*i\s+(?:don(?:'|’)?t|do\s+not)(?:\s+speak\s+${lang.toLowerCase()})?${END}(?:\s*sorry${END})?$` };
 
 // ── W1.ilk (the learner opens the chat) ──
 const firstTask = (title: string, why: string, hint: string, prompt: string, chat: Chat, rule: WriteTask['rule'], variants: Variant[]): W =>
@@ -165,7 +165,7 @@ const meToo = (example: string): Variant[] => [
     explain: ex('Me too!', 'Azərbaycanca “mən də” deyirik, ingiliscə Me too.', 'Me too! — düzdür; I too. — olmur.', example) },
   other('Qısa yaz: sən də oradansan.', ex('Me too!', 'Eyni şeyi sən də deyə bilərsənsə, Me too deyirsən.', 'Me too! — mən də.', example)),
 ];
-const meTooRule: WriteTask['rule'] = { answers: ['Me too!', 'Me too.'], pattern: String.raw`${GREET}me\s+too${END}(?:\s*nice\s+to\s+meet\s+you${END})?$` };
+const meTooRule: WriteTask['rule'] = { answers: ['Me too!', 'Me too.'], pattern: String.raw`${GREET}(?:me\s*,?\s+too|i(?:'m|’m|\s+am)\s+from\s+(?:the\s+)?\p{L}+\s+too)${END}(?:\s*nice\s+to\s+meet\s+you${END})?$` };
 const YES_AM = String.raw`^yes\s*,?\s*i\s+am${END}`;
 const yesAm = (place: string, example: string): Variant[] => [
   { match: { pattern: String.raw`^yes\s*,?\s*i(?:'m|’m)\s*[.!]?$` }, kind: 'be', short: 'Qısa cavabın sonunda I’m olmur.',
@@ -192,7 +192,7 @@ const really = (example: string): Variant[] => [
 ];
 const reallyRule: WriteTask['rule'] = { answers: ['Really?', 'Really? Nice!'], pattern: String.raw`^really\s*[?!]*(?:\s*nice(?:\s+to\s+meet\s+you)?\s*!?)?$` };
 const liveRule: WriteTask['rule'] = { answers: ['I live in Baku.', "I'm from Azerbaijan, but I live in Baku."],
-  pattern: String.raw`^(?:(?:hi|hello)[,!.]?\s+)?(?:i(?:'m|’m|\s+am)\s+from\s+\p{L}+\s*[.,]?\s*(?:but\s+)?)?i\s+live\s+in\s+(?:baku|azerbaijan)${END}(?:\s*and\s+you\s*\??)?$` };
+  pattern: String.raw`^(?:(?:hi|hello)[,!.]?\s+)?(?:i(?:'m|’m|\s+am)\s+from\s+\p{L}+\s*[.,]?\s*(?:but\s+)?)?i\s+live\s+in\s+(?:baku|azerbaijan)(?:\s+too)?${END}(?:\s*and\s+you\s*\??)?$` };
 const liveMistakes = (example: string): Variant[] => [
   { match: { pattern: String.raw`\blive\s+(?!in\b)(?:at\s+)?(?:baku|azerbaijan)\b` }, kind: 'preposition', short: 'Şəhərdən əvvəl “in” gəlir.',
     explain: ex('I live in Baku.', 'Şəhərdə yaşayırsan — “in”: Bakıda.', 'I live in Baku. — düzdür; I live Baku. — olmur.', example) },
@@ -307,7 +307,7 @@ export const unit3AScreens: Record<string, ScreenOverride> = {
       { text: "I'm from Turkey. I'm Turkey.", kind: 'meaning' }, nationRule('Turkey', 'Turkish'), nationDraft('Turkey', 'Turkish', "I'm from Turkey. I'm Turkish.")),
     review: draftTask('Qaralamanı düzəlt', 'Azerbaijan — ölkə, Azerbaijani — millət.', 'Birinci cümlə ölkəni deyir, ikinci cümlə başqa şeyi.',
       'Qatarda qonşu sərnişinlə tanış oldun, o sənə yazır.\nCavabını yazmısan, amma qaralamada bir səhv var. Düzəlt və göndər.',
-      { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: "I'm from Georgia. I'm Georgian. And you?" }], reply: '😊' },
+      { partner: 'Yeni qonaq', from: 'other', lines: [{ from: 'other', text: "I'm from Georgia. I'm Georgian. And you?" }], reply: '😊' },
       { text: "I'm from Azerbaijan. I'm Azerbaijan.", kind: 'meaning' }, nationRule('Azerbaijan', 'Azerbaijani'), nationDraft('Azerbaijan', 'Azerbaijani', "I'm from Azerbaijan. I'm Azerbaijani.")),
   },
   // R1.kime u3d3a_c07 (old “Kim nə dedi?” nationality meanings): at the hostel reception your replies are on cards; Ali
@@ -406,7 +406,7 @@ export const unit3AScreens: Record<string, ScreenOverride> = {
     helpPlace: 'ali',
     variants: [
       fieldOf('nora', 'Nora “Are you from Baku?” soruşur. Sən Bakıdansan — qısa “bəli”.',
-        ex('Nora — Yes, I am.', 'Are you [ölkə / millət] ? sualına qısa cavab: Yes, I am.', 'Yes, I am. — bəli; No, I’m not. — xeyr.', 'Are you from Baku? — Yes, I am.'), 'reply'),
+        ex('Nora — Yes, I am.', 'Are you [ölkə / millət]? sualına qısa cavab: Yes, I am.', 'Yes, I am. — bəli; No, I’m not. — xeyr.', 'Are you from Baku? — Yes, I am.'), 'reply'),
       fieldOf('ali', 'Ali haradan olduğunu soruşur. Ona yerini de.',
         ex("Ali — I'm from Baku.", 'Where are you from? sualına bəli/xeyr ilə cavab verilmir: yeri deyirsən.', "Where are you from? — I'm from Baku.", "Where are you from? — I'm from Baku."), 'reply'),
       fieldOf('glasses', 'Bu qonaq türk olub-olmadığını soruşur. Sən türk deyilsən.',
@@ -433,24 +433,25 @@ export const unit3AScreens: Record<string, ScreenOverride> = {
     },
   },
   // R1.kime u3d4_c13 (old “Söhbəti sırala” Are you from Turkey? — No … Really? Me too!): your cards for the hostel kitchen:
-  // a short no, a surprise (Nora is from Baku too) and a greeting. Review: the train carriage, other lines.
+  // a surprise (Ali is from Turkey — his canon), a short no and a greeting. Nora and the woman with glasses get no fact.
+  // Review: the train carriage, other lines.
   u3d4_c13: {
     type: 'drag', screen: 'R1.kime', title: 'Kartları ver',
     why: 'Təəccübə Really?, Are you [ölkə / millət]? sualına qısa cavab, gələnə salam.',
     hint: 'Hər adamın sözünü sonuna qədər oxu.',
     prompt: 'Hostelin mətbəxindəsən. Sən azərbaycanlısan, Bakıdansan.\nCavablarını kartlara yazmısan. Hər kartı uyğun adama ver.',
     people: [{ id: 'ali', label: 'Ali' }, { id: 'nora', label: 'Nora' }, { id: 'glasses', label: 'Yeni tanış' }],
-    guests: { ali: { art: 'curly', says: 'Hi! Are you from Turkey?' }, nora: { art: 'bun', says: "I'm from Baku too!" }, glasses: { art: 'glasses', door: 'in' } },
+    guests: { ali: { art: 'curly', says: "I'm from Turkey!" }, nora: { art: 'bun', door: 'in' }, glasses: { art: 'glasses', says: 'Hi! Are you from Turkey?' } },
     chips: ["No, I'm not.", 'Really?', 'Hello!'],
-    answers: { ali: "No, I'm not.", nora: 'Really?', glasses: 'Hello!' },
-    helpPlace: 'ali',
+    answers: { ali: 'Really?', nora: 'Hello!', glasses: "No, I'm not." },
+    helpPlace: 'nora',
     variants: [
-      fieldOf('ali', 'Ali Türkiyədən olub-olmadığını soruşur. Sən oradan deyilsən.',
-        ex("Ali — No, I'm not.", 'Are you from Turkey? sualına qısa “xeyr”: No, I’m not.', "No, I'm not. — xeyr; Yes, I am. — bəli.", "Are you from Turkey? — No, I'm not."), 'reply'),
-      fieldOf('nora', 'Nora da Bakıdandır — gözləmədiyin xəbərdir. Təəccüblə cavab ver.',
-        ex('Nora — Really?', '“too” — “də”: o da Bakıdandır. Gözləmədiyin şeyə Really? deyirsən.', 'Really? — təəccüb; Me too! — mən də.', "I'm from Baku too! — Really?"), 'reply'),
-      fieldOf('glasses', 'Bu qonaq mətbəxə indicə girir. Gələnə ilk deyilən söz lazımdır.',
-        ex('Yeni tanış — Hello!', 'Gələn adamı əvvəl salamlayırlar.', 'Hello! — gələnə ilk söz.', 'Hello!'), 'reply'),
+      fieldOf('ali', 'Ali Türkiyədəndir — bu sənin üçün yeni xəbərdir. Təəccüblə cavab ver.',
+        ex('Ali — Really?', 'Gözləmədiyin xəbərə Really? deyirsən.', 'Really? — təəccüb; Me too! — mən də.', "I'm from Turkey! — Really?"), 'reply'),
+      fieldOf('nora', 'Nora mətbəxə indicə girir. Gələnə ilk deyilən söz lazımdır.',
+        ex('Nora — Hello!', 'Gələn adamı əvvəl salamlayırlar.', 'Hello! — gələnə ilk söz.', 'Hello!'), 'reply'),
+      fieldOf('glasses', 'Bu qonaq Türkiyədən olub-olmadığını soruşur. Sən oradan deyilsən.',
+        ex("Yeni tanış — No, I'm not.", 'Are you from Turkey? sualına qısa “xeyr”: No, I’m not.', "No, I'm not. — xeyr; Yes, I am. — bəli.", "Are you from Turkey? — No, I'm not."), 'reply'),
     ],
     review: {
       title: 'Kartları ver', screen: 'R1.kime',
@@ -458,17 +459,17 @@ export const unit3AScreens: Record<string, ScreenOverride> = {
       hint: 'Hər adamın sözünü sonuna qədər oxu.',
       prompt: 'Qatar vaqonunda yol yoldaşlarınla tanış olursan. Sən azərbaycanlısan, Bakıdansan.\nCavablarını kartlara yazmısan. Hər kartı uyğun adama ver.',
       people: [{ id: 'glasses', label: 'Yeni tanış' }, { id: 'ali', label: 'Ali' }, { id: 'nora', label: 'Nora' }],
-      guests: { glasses: { art: 'glasses', says: 'Excuse me. Are you from Baku?' }, ali: { art: 'curly', says: 'Nice to meet you!' }, nora: { art: 'bun', says: "I'm from Baku too!" } },
+      guests: { glasses: { art: 'glasses', says: 'Excuse me. Are you from Baku?' }, ali: { art: 'curly', says: "I'm from Turkey." }, nora: { art: 'bun', says: 'Nice to meet you!' } },
       chips: ['You too!', 'Yes, I am.', 'Really?'],
-      answers: { glasses: 'Yes, I am.', ali: 'You too!', nora: 'Really?' },
-      helpPlace: 'ali',
+      answers: { glasses: 'Yes, I am.', ali: 'Really?', nora: 'You too!' },
+      helpPlace: 'nora',
       variants: [
         fieldOf('glasses', 'Bu qonaq Bakıdan olub-olmadığını soruşur. Sən Bakıdansan.',
           ex('Yeni tanış — Yes, I am.', 'Are you from Baku? sualına qısa “bəli”: Yes, I am.', 'Yes, I am. — bəli; Really? — təəccüb.', 'Are you from Baku? — Yes, I am.'), 'reply'),
-        fieldOf('ali', 'Ali xoş söz deyir. Xoş sözə qısa cavab verilir.',
-          ex('Ali — You too!', '“Nice to meet you!” sözünə “You too!” ilə cavab verilir.', 'You too! — sənə də; Really? — təəccüb.', 'Nice to meet you! — You too!'), 'reply'),
-        fieldOf('nora', 'Nora da Bakıdandır — gözləmədiyin xəbərdir. Təəccüblə cavab ver.',
-          ex('Nora — Really?', '“too” — “də”: o da Bakıdandır. Gözləmədiyin şeyə Really? deyirsən.', 'Really? — təəccüb; You too! — sənə də.', "I'm from Baku too! — Really?"), 'reply'),
+        fieldOf('ali', 'Ali Türkiyədəndir — bu sənin üçün yeni xəbərdir. Təəccüblə cavab ver.',
+        ex('Ali — Really?', 'Gözləmədiyin xəbərə Really? deyirsən.', 'Really? — təəccüb; You too! — sənə də.', "I'm from Turkey. — Really?"), 'reply'),
+        fieldOf('nora', 'Nora xoş söz deyir. Xoş sözə qısa cavab verilir.',
+          ex('Nora — You too!', '“Nice to meet you!” sözünə “You too!” ilə cavab verilir.', 'You too! — sənə də; Really? — təəccüb.', 'Nice to meet you! — You too!'), 'reply'),
       ],
     },
   },
@@ -542,7 +543,7 @@ export const unit3AScreens: Record<string, ScreenOverride> = {
   // W1.ilk u3d7_c05 (old tiles “Do you speak Russian?”): you write first to Lamir; review: the language club's group chat.
   u3d7_c05: {
     type: 'write', ...firstTask('İlk mesaj', 'Danışmaq haqqında sual “Do” ilə başlayır.', 'Bu dərsin sualı hansı kiçik sözlə başlayır?',
-      'Sabah kursa rus qonaq gəlir. {B} rusca bilirmi? Bilmirsən.\nİlk mesajı sən yaz: ondan soruş.',
+      'Sabah kursa rus qonaq gəlir. {B} rusca bilirmi? Bunu bilmirsən.\nİlk mesajı sən yaz: ondan soruş.',
       { partner: '{B}', from: 'B', lines: [], reply: 'Yes, I do. 👍' },
       askRule(String.raw`do\s+you\s+speak\s+russian`, ['Do you speak Russian?']), speakAsk('Russian', 'Russia', 'Do you speak Russian? — Yes, I do.')),
     review: firstTask('İlk mesaj', 'Danışmaq haqqında sual “Do” ilə başlayır.', 'Bu dərsin sualı hansı kiçik sözlə başlayır?',
@@ -555,7 +556,7 @@ export const unit3AScreens: Record<string, ScreenOverride> = {
   u3d7_c07: {
     type: 'choice', screen: 'R1.cavabsiz', title: 'Cavabsız qalan sual',
     why: '{B} “Do you speak Turkish?” soruşdu, amma ona heç kim cavab verməyib.',
-    hint: 'Hər suala kim cavab verib, yoxla. “No, I’m not.” hansı suala cavabdır?',
+    hint: 'Hər suala kim cavab verib, yoxla.',
     prompt: 'Dil mübadiləsi masasının çatında suallar var.\nBir sual cavabsız qalıb. Onu tap və toxun.',
     chatPick: { group: 'Dil masası', members: 4, lines: [
       { from: 'B', name: '{B}', text: 'Do you speak Turkish?' },
@@ -571,7 +572,7 @@ export const unit3AScreens: Record<string, ScreenOverride> = {
     review: {
       title: 'Cavabsız qalan sual', screen: 'R1.cavabsiz',
       why: 'Yeni qonaq “Are you from Iran?” soruşdu, amma ona heç kim cavab verməyib.',
-      hint: 'Hər suala kim cavab verib, yoxla. “No, I don’t.” hansı suala cavabdır?',
+      hint: 'Hər suala kim cavab verib, yoxla.',
       prompt: 'Hostelin mətbəxinin çatında suallar var.\nBir sual cavabsız qalıb. Onu tap və toxun.',
       chatPick: { group: 'Mətbəx', members: 4, lines: [
         N('Ali', 'Do you speak French?'),
@@ -709,7 +710,7 @@ export const unit3AScreens: Record<string, ScreenOverride> = {
       'Rol oyunu: sən Türkiyədənsən. Yeni dostun çatda soruşur.\nQısa cavab yaz.',
       { partner: 'Yeni dost', from: 'other', lines: [{ from: 'other', text: 'Are you from Turkey?' }], reply: 'Nice!' },
       { answers: ['Yes, I am.', "Yes, I am. I'm Turkish."], pattern: String.raw`${YES_AM}(?:\s*i(?:'m|’m|\s+am)\s+(?:from\s+(?:turkey|istanbul)|turkish)${END})?$` }, yesAm('Türkiyədənsən', 'Are you from Turkey? — Yes, I am.')),
-    review: replyTask('Qısa cavab yaz', 'Bəli cavabı Yes, I am. deyilir.', 'Həm cavabın bəli olduğunu, həm də kimin haqqında yazdığını yoxla.',
+    review: replyTask('Qısa cavab yaz', 'Bəli cavabı Yes, I am. deyilir.', 'Sualdakı yer sənin yerindirmi? Cavabını öz adından ver.',
       'Rol oyunu: sən Gürcüstandansan. Hostel çatda soruşur.\nQısa cavab yaz.',
       { partner: 'Hostel', from: 'other', lines: [{ from: 'other', text: 'Hello! Are you from Georgia?' }], reply: '👍' },
       { answers: ['Yes, I am.', "Yes, I am. I'm Georgian."], pattern: String.raw`${YES_AM}(?:\s*i(?:'m|’m|\s+am)\s+(?:from\s+(?:georgia|tbilisi)|georgian)${END})?$` }, yesAm('Gürcüstandansan', 'Are you from Georgia? — Yes, I am.')),
@@ -736,7 +737,7 @@ export const unit3AScreens: Record<string, ScreenOverride> = {
   b3_d6_p1: {
     type: 'write', ...replyTask('Cavab yaz', 'Harada yaşadığını I live in ilə deyirsən.', 'Sual yaşadığın yeri soruşur.',
       'Səyahət qrupunun çatında yeni tanış yazır. Sən Bakıda yaşayırsan.\nOna cavab yaz.',
-      { partner: 'Yeni tanış', from: 'other', lines: [{ from: 'other', text: 'Hello! I live in London. And you?' }], reply: 'Nice!' }, liveRule, liveMistakes('I live in London. And you? — I live in Baku.')),
+      { partner: 'Səyahətçi', from: 'other', lines: [{ from: 'other', text: 'Hello! I live in London. And you?' }], reply: 'Nice!' }, liveRule, liveMistakes('I live in London. And you? — I live in Baku.')),
     review: replyTask('Cavab yaz', 'Harada yaşadığını I live in ilə deyirsən.', 'Sual haradan olduğunu yox, harada yaşadığını soruşur.',
       'Dil kursunun çatında yeni tələbə yazır. Sən Bakıda yaşayırsan.\nOna cavab yaz.',
       { partner: 'Yeni tələbə', from: 'other', lines: [{ from: 'other', text: "Hi! I'm from Turkey, but I live in Baku. Where do you live?" }], reply: '😊' }, liveRule, liveMistakes('Where do you live? — I live in Baku.')),
@@ -763,11 +764,11 @@ export const unit3AScreens: Record<string, ScreenOverride> = {
   },
   // b3_d8_p1: answer and ask back; review: the hostel, “What country”.
   b3_d8_p1: {
-    type: 'write', ...replyTask('Cavab yaz', 'Haradan olduğunu dedin və sualı qaytardın.', 'Həm sualı cavablandır, həm də söhbəti ona ötür.',
+    type: 'write', ...replyTask('Cavab yaz', 'Haradan olduğunu dedin və sualı qaytardın.', 'Həm sualı cavablandır, həm də sualı ona qaytar.',
       'Dil klubunun çatında yeni üzv sənə yazır. Sən Bakıdansan.\nCavab yaz və onun da haradan olduğunu öyrən.',
       { partner: 'Yeni üzv', from: 'other', lines: [{ from: 'other', text: 'Hello! Where are you from?' }], reply: "I'm from Paris. 😊" },
       returnRule(String.raw`baku|azerbaijan`, ["I'm from Baku. And you?", "Hi! I'm from Baku. Where are you from?"]), returnMistakes("I'm from Baku. And you?", "Where are you from? — I'm from Baku. And you?")),
-    review: replyTask('Cavab yaz', 'Haradan olduğunu dedin və sualı qaytardın.', 'Həm sualı cavablandır, həm də söhbəti ona ötür.',
+    review: replyTask('Cavab yaz', 'Haradan olduğunu dedin və sualı qaytardın.', 'Həm sualı cavablandır, həm də sualı ona qaytar.',
       'Hostelin çatında yeni qonaq sənə yazır. Sən Azərbaycandansan.\nCavab yaz və onun da haradan olduğunu öyrən.',
       { partner: 'Yeni qonaq', from: 'other', lines: [{ from: 'other', text: 'Hi! What country are you from?' }], reply: "I'm from Iran. 🙂" },
       returnRule(String.raw`azerbaijan|baku`, ["I'm from Azerbaijan. And you?"]), returnMistakes("I'm from Azerbaijan. And you?", "What country are you from? — I'm from Azerbaijan. And you?")),
