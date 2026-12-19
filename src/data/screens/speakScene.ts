@@ -43,7 +43,7 @@ export const SPEAK_STRANGER: Record<string, StrangerArt> = {
   'd4_c12@review': 'cafeman',
   d3_c11: 'bun', // Nora (strangerF), “Nice to meet you!” (Faza 3, Dərs 3)
   'd3_c11@review': 'bun',
-  // Faza 4 G4 (S), Bölmə 2: Nora is the bun face; the woman with glasses is the course's registrar (“Qeydiyyatçı”).
+  // Faza 4 G4 (S), Bölmə 2: Nora is the bun face; the woman with glasses is “Yeni tanış” (she works at the course's registration desk).
   u2d2_c15: 'bun', 'u2d2_c15@review': 'glasses',
   u2d8_c13: 'bun', 'u2d8_c13@review': 'bun',
   u2d4_c03: 'glasses', 'u2d4_c03@review': 'glasses',

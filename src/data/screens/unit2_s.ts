@@ -2,7 +2,7 @@
 // need no new picture and no new recording (docs/ekran-v2/faza4/HAZIRLIQ.md §5). Every id waits in SCREENS_WAITING
 // (src/config/screensPilot.ts, “Faza 4 G4 (S)”) until the group is checked; unit 2's switch stays off.
 // The cast (AGENTS 26; no Tessa in Bölmə 1–3): Lamir and İlora on the phone (their own recordings); Nora is the bun face
-// (strangerF); the woman with glasses (strangerF) is, in Bölmə 2, the course's registrar — “Qeydiyyatçı” on every card
+// (strangerF); the woman with glasses (strangerF) is, in Bölmə 2, “Yeni tanış” (Bölmə 1–2, owner via the main session, 19 Dec 2026), who works at the course's registration desk
 // (one face, one person). Every line below already exists in its speaker's voice (src/data/audioFiles.ts).
 import { lesson2Part2 } from '../unit2/lesson2';
 import { lesson3b } from '../unit2/lesson3b';
@@ -44,7 +44,7 @@ function spellTalk(id: string, main: Spell, review: Spell): ScreenOverride {
   const talk = (c: Omit<VoiceTask, 'id' | 'number' | 'type'>, x: Spell) => ({
     prompt: x.prompt, reply: undefined, voice: strangerVoice(id), screen: 'S3.budaq' as const,
     dialogue: {
-      role: { name: 'Qeydiyyatçı', mood: 'Əhvalın: 😊', reason: x.reason },
+      role: { name: 'Yeni tanış', mood: 'Əhvalın: 😊', reason: x.reason },
       steps: [
         { kind: 'partner' as const, text: c.audio! },
         { kind: 'learner' as const, id: 'answer', rule: c.rule, variants: c.variants, samples: x.samples, repair: c.audio!, hint: c.hint! },
@@ -170,10 +170,10 @@ const SPELL_RULE = 'How do you spell it? — hərf-hərf de; More slowly, please
 const spellCity: ScreenOverride = {
   type: 'voice', screen: 'S1.cavab', channel: 'face', voice: strangerVoice('u2d4_c03'),
   title: 'Hərf-hərf de', why: '“spell” — hərf-hərf demək.', hint: 'Sualın sonundakı yeni sözə qulaq as.',
-  prompt: 'Qeydiyyatçıya şəhərini dedin.\nOnu dinlə və cavab ver.',
+  prompt: 'Yeni tanış formanı doldurur, şəhərini dedin.\nOnu dinlə və cavab ver.',
   audio: 'Baku? How do you spell it?', reply: 'Thanks!',
   rule: { answers: ["It's B-A-K-U."], pattern: BAKU_SPELLED },
-  situation: { who: 'Qeydiyyatçı', samples: ["It's B-A-K-U.", 'B-A-K-U.'] },
+  situation: { who: 'Yeni tanış', samples: ["It's B-A-K-U.", 'B-A-K-U.'] },
   variants: [
     { match: { pattern: WORD_ONLY }, kind: 'situation', short: 'Adı artıq dedin — indi hərfləri de.', explain: ex("It's B-A-K-U.", 'O, adı təkrar edir və “spell” deyir — hərfləri istəyir.', SPELL_RULE, "Baku? How do you spell it? — It's B-A-K-U.") },
     other('Şəhərin adını hərf-hərf de.', ex("It's B-A-K-U.", '“How do you spell it?” — sözün hərflərini soruşur.', SPELL_RULE, "It's B-A-K-U.")),
@@ -181,10 +181,10 @@ const spellCity: ScreenOverride = {
   review: {
     screen: 'S1.cavab', channel: 'face', voice: strangerVoice('u2d4_c03@review'),
     title: 'Hərf-hərf de', why: '“spell” — hərf-hərf demək.', hint: 'Sualın sonundakı sözlərə qulaq as.',
-    prompt: 'Qeydiyyatçı soyadını eşitmədi.\nCavab ver (istəsən, uydurma soyad).',
+    prompt: 'Yeni tanış soyadını eşitmədi.\nCavab ver (istəsən, uydurma soyad).',
     audio: 'Sorry? Can you spell it, please?', reply: 'OK, thank you!',
     rule: own(NAME_SPELLED, "It's A-L-I-Y-E-V."),
-    situation: { who: 'Qeydiyyatçı', samples: ["It's A-L-I-Y-E-V.", "It's H-A-S-A-N-O-V-A."] },
+    situation: { who: 'Yeni tanış', samples: ["It's A-L-I-Y-E-V.", "It's H-A-S-A-N-O-V-A."] },
     variants: [
       other('Soyadını hərf-hərf de.', ex("It's A-L-I-Y-E-V.", '“Can you spell it, please?” — hərfləri istəyir.', 'Can you spell it, please? — hərf-hərf; Thank you! — təşəkkür.', "It's H-A-S-A-N-O-V-A.")),
     ],
@@ -198,26 +198,26 @@ export const unit2SScreens: Record<string, ScreenOverride> = {
     prompt: 'Nora nömrəsini deyir.\nTəkrar et, düzdürmü — soruş.',
     situation: { who: 'Nora', samples: ['055 219 03 88? Is that right?', 'Zero five five, two one nine, zero three, eight eight? Is that right?'] },
   }, {
-    prompt: 'Qeydiyyatçı kursun nömrəsini deyir.\nTəkrar et, düzdürmü — soruş.',
-    situation: { who: 'Qeydiyyatçı', samples: ['070 339 10 25? Is that right?', 'Zero seven oh, three three nine, one oh, two five? Is that right?'] },
+    prompt: 'Yeni tanış kursun nömrəsini deyir.\nTəkrar et, düzdürmü — soruş.',
+    situation: { who: 'Yeni tanış', samples: ['070 339 10 25? Is that right?', 'Zero seven oh, three three nine, one oh, two five? Is that right?'] },
   }),
   // ── Dərs 3b ── (CSV: S1.sekil; the guard and the driver have no face of their own — Lamir and İlora call instead)
   u2d3b_c11: brandCall,
   u2d3b_c16: doorCode, // pool card
   // ── Dərs 3c ──
   u2d3c_c11: spellTalk('u2d3c_c11',
-    { prompt: 'Kursun qeydiyyatındasan, qeydiyyatçı formanı doldurur.\nHər dediyinə cavab ver: adını hərf-hərf de (Ş → SH, Ə → A).', reason: 'Sən dərsə tələsirsən ⏰', samples: ["It's N-A-D-I-A.", 'N-A-D-I-A.'], thanks: 'Thanks!', bye: 'Bye!' },
-    { prompt: 'Ertəsi gün qeydiyyatçı siyahıda adını yoxlayır.\nHər dediyinə cavab ver: adını hərf-hərf de (Ş → SH, Ə → A).', reason: 'Sən avtobusa tələsirsən ⏰', samples: ["It's N-A-D-I-A.", 'N-A-D-I-A.'], thanks: 'OK, thank you!', bye: 'Goodbye!' }),
+    { prompt: 'Yeni tanışın kursun qeydiyyatında işləyir, formanı doldurur.\nHər dediyinə cavab ver: adını hərf-hərf de (Ş → SH, Ə → A).', reason: 'Sən dərsə tələsirsən ⏰', samples: ["It's N-A-D-I-A.", 'N-A-D-I-A.'], thanks: 'Thanks!', bye: 'Bye!' },
+    { prompt: 'Ertəsi gün yeni tanışın siyahıda adını yoxlayır.\nHər dediyinə cavab ver: adını hərf-hərf de (Ş → SH, Ə → A).', reason: 'Sən avtobusa tələsirsən ⏰', samples: ["It's N-A-D-I-A.", 'N-A-D-I-A.'], thanks: 'OK, thank you!', bye: 'Goodbye!' }),
   // ── Dərs 5 (2-ci hissə) ── the registrar asks the last name (old: a teacher; review: a hotel) — any last name.
   u2d5_c12: spellTalk('u2d5_c12',
-    { prompt: 'Kursun qeydiyyatındasan, qeydiyyatçı formanı doldurur.\nHər dediyinə cavab ver (istəsən, uydurma soyad).', reason: 'Sən dərsə tələsirsən ⏰', samples: ['My last name is Aliyeva.', "It's Hasanov."], thanks: 'Thanks!', bye: 'Bye!' },
-    { prompt: 'Ertəsi gün qeydiyyatçı siyahını yoxlayır.\nHər dediyinə cavab ver (istəsən, uydurma soyad).', reason: 'Sən avtobusa tələsirsən ⏰', samples: ["It's Mammadova.", 'My last name is Guliyev.'], thanks: 'OK, thank you!', bye: 'Goodbye!' }),
+    { prompt: 'Yeni tanışın kursun qeydiyyatında işləyir, formanı doldurur.\nHər dediyinə cavab ver (istəsən, uydurma soyad).', reason: 'Sən dərsə tələsirsən ⏰', samples: ['My last name is Aliyeva.', "It's Hasanov."], thanks: 'Thanks!', bye: 'Bye!' },
+    { prompt: 'Ertəsi gün yeni tanışın siyahını yoxlayır.\nHər dediyinə cavab ver (istəsən, uydurma soyad).', reason: 'Sən avtobusa tələsirsən ⏰', samples: ["It's Mammadova.", 'My last name is Guliyev.'], thanks: 'OK, thank you!', bye: 'Goodbye!' }),
   // ── Dərs 4 (2-ci hissə) ──
   u2d4_c03: spellCity,
   // ── Dərs 8 ──
   u2d8_c09: spellTalk('u2d8_c09',
-    { prompt: 'Kursun qeydiyyatındasan, qeydiyyatçı yeni formanı doldurur.\nHər dediyinə cavab ver: soyadını hərf-hərf de (Ş → SH, Ə → A).', reason: 'Sən dərsə tələsirsən ⏰', samples: ['My last name is M-A-double M-A-D-O-V-A.', "It's A-L-I-Y-E-V."], thanks: 'Thanks!', bye: 'Bye!' },
-    { prompt: 'Qeydiyyatçı formada adını da yazmaq istəyir.\nHər dediyinə cavab ver: adını hərf-hərf de (Ş → SH, Ə → A).', reason: 'Sən avtobusa tələsirsən ⏰', samples: ["It's N-A-D-I-A.", 'N-A-D-I-A.'], thanks: 'OK, thank you!', bye: 'Goodbye!' }),
+    { prompt: 'Yeni tanışın kursun qeydiyyatında yeni formanı doldurur.\nHər dediyinə cavab ver: soyadını hərf-hərf de (Ş → SH, Ə → A).', reason: 'Sən dərsə tələsirsən ⏰', samples: ['My last name is M-A-double M-A-D-O-V-A.', "It's A-L-I-Y-E-V."], thanks: 'Thanks!', bye: 'Bye!' },
+    { prompt: 'Yeni tanışın formada adını da yazmaq istəyir.\nHər dediyinə cavab ver: adını hərf-hərf de (Ş → SH, Ə → A).', reason: 'Sən avtobusa tələsirsən ⏰', samples: ["It's N-A-D-I-A.", 'N-A-D-I-A.'], thanks: 'OK, thank you!', bye: 'Goodbye!' }),
   // b2_d6_p3 (pool of Dərs 6, 2-ci hissə)
   b2_d6_p3: emailAsked,
   // u2d8_c13: Nora asks your age at the café, you tell yours and ask back; review: at the course, filling in a form.
