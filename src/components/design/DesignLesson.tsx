@@ -65,6 +65,7 @@ import { PREP_SERVER } from '../../data/screens/prepArt';
 import { answerLine, fixSpelling, offersPractice, PRACTICE_NOTE, revealed, usePractice } from './screens/practice';
 import { S3Dock, S3Result, S3Stage, useS3Talk } from './screens/S3Talk';
 import { S2DoLine, S2Footer, S2Stage, s2Sheet, useS2Act } from './screens/S2Act';
+import { S2NoteField } from './screens/S2Ask';
 import { storeArgs } from '../../utils/screens/askAct';
 
 /** L1 “Yoxlanmadı” line: the given item in the accusative (a new item type must add its word here — the type checker asks). */
@@ -559,7 +560,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
     // without this the header jumped back to full size under the panel.
     // S2 (owner 18 Dec 2026: the scene must not jump): its result panels come and go mid-card; when one closes the scene goes
     // back to the size it had grown to on this card (if that no longer fits, the steps below shrink it as always).
-    const regrow = sceneScreen && task && 'screen' in task && task.screen === 'S2.hazirla' && grownArt.current.card === cardKey ? { art: grownArt.current.art, grown: true } : {};
+    const regrow = sceneScreen && task && 'screen' in task && task.screen?.startsWith('S2.') && grownArt.current.card === cardKey ? { art: grownArt.current.art, grown: true } : {};
     if (viewport.h > was.h + 2 && was.h > 0 && (was.kb || was.snug === chromeSnug)) {
       fitReset.current = true;
       setFitS(fitNow.snug ? { ...freshFit, card: cardKey, snug: true, ...regrow } : { card: '', ...freshFit });
@@ -596,7 +597,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
       const mode = task && 'screen' in task ? task.screen : undefined;
       // The panel went (retry): the next panel may grow the pictures again (the same once-per-panel rule each time).
       if (!panelOpen.current && f.resGrown) { setF({ resGrown: false }); return; }
-      if (panelOpen.current && !f.resGrown && mode !== 'S2.hazirla') {
+      if (panelOpen.current && !f.resGrown && !mode?.startsWith('S2.')) {
         const full = pics.current.card === cardKey ? Object.values(pics.current.h).reduce((a, b) => a + b, 0) : 0;
         const cap = sceneScreen ? (mode && SCENE_GROW[mode]) ?? ART_GROW_MAX : 1;
         const want = full > 0 ? Math.floor(((avail - (natural - full * f.art)) / full) * 100) / 100 : 0;
@@ -1622,6 +1623,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
           onSend={s2.send} sendDisabled={!s2.aux.text.trim()} />
         <Text style={[ds.small, { textAlign: 'center' }]}>{s2.aux.msg || 'Yazılı sual danışıq kimi sayılmır.'}</Text>
       </View> : null}
+      {s2 ? <S2NoteField t={s2} /> : null}
       {overheard && s1Channel === 'face' ? <TableTwo arts={[overheard.people[0].art, overheard.people[1].art]} voices={[overheard.people[0].voice, overheard.people[1].voice]}
           lines={[reaction || overheard.people[0].line, overheard.people[1].line]} playing={playing} smile={faceSmile} place={TABLE_PLACE[overheard.place]} keyboard={keyboardOpen} />
         : place && sitter ? <TableFace who={sitter} text={s1 ? faceLine : audio!} playing={playing} smile={s1 ? faceSmile : single?.status === 'correct'} place={place} keyboard={keyboardOpen} listening={voiceBusy} />
@@ -2226,6 +2228,7 @@ function kindOf(task: { type: string; chat?: unknown; scene?: unknown; mode?: st
   // S1 and S3 are speaking (Danışıq), S2 acts on what it hears (Situasiya) — owner's S1→S3→S2 task, 17 Dec 2026.
   if (isS1(task.screen as never) || task.screen === 'S3.budaq') return { kind: 'Danışıq', icon: 'mic' };
   if (task.screen === 'S2.hazirla') return { kind: 'Situasiya', icon: 'mic' };
+  if (task.screen === 'S2.sec' || task.screen === 'S2.qeyd') return { kind: 'Situasiya', icon: 'mic' }; // Faza 2: S2 as S2.hazirla
   if (listening && task.callKind) return { kind: 'Zəng', icon: 'phone' };
   if (listening) return { kind: 'Dinləmə', icon: 'play' };
   switch (task.type) {

@@ -26070,6 +26070,16 @@
    ]
   },
   {
+   "id": "strangerF_e981693012",
+   "role": "strangerF",
+   "text": "I'm Nora. Nice to meet you!",
+   "say": "I'm Nora. Nice to meet you.",
+   "sources": [
+    "a1_en_b1_v2_d3/d3_c10",
+    "a1_en_b1_v2_d3/d3_c10/review"
+   ]
+  },
+  {
    "id": "strangerF_8ae33be17d",
    "role": "strangerF",
    "text": "I'm not great.",

@@ -338,6 +338,62 @@ const SCREEN_RULES_MORE = {
   },
 };
 Object.assign(SCREEN_RULES, SCREEN_RULES_MORE);
+// Faza 2 paket E (askModes.ts): S2.sec / S2.qeyd — S2's ask / answer turn with a pictured stranger (act.partner) standing in
+// a place; the act is a card to give (pick) or a line to fill (note).
+Object.assign(SCREEN_RULES, { 'S2.sec': t => s2ModeProblems('S2.sec', t), 'S2.qeyd': t => s2ModeProblems('S2.qeyd', t) });
+/** Letters only, one case (S2Act noteLetters). */
+const noteLetters = v => String(v ?? '').toUpperCase().replace(/[^\p{L}]/gu, '');
+function s2ModeProblems(mode, t0) {
+  if (t0.type !== 'voice') return [`${mode} = voice`];
+  const t = resolveNames(t0);
+  const out = [];
+  const a = t.act;
+  if (!a) return [`${mode}-da act yoxdur`];
+  // A pictured stranger (one face, one person): their picture, its own voice on every line, a mouth timeline for each.
+  if (t0.replyBy || t0.speaker) out.push(`${mode}: şəkildəki adsız tanış danışır — replyBy / speaker olmur`);
+  const voice = a.partner && GIVE_ART_VOICE[a.partner.art];
+  if (!voice || !/^stranger/.test(voice)) out.push(`${mode}: act.partner şəkli (bun / cafeman / glasses) yoxdur`);
+  else if (t0.voice !== voice) out.push(`${mode}: səs şəklin öz səsi deyil (${t0.voice ?? 'yoxdur'} ≠ ${voice})`);
+  if (!a.partner?.label?.trim()) out.push(`${mode}: act.partner.label yoxdur`);
+  if (!a.place) out.push(`${mode}: act.place yoxdur`);
+  if (t.audio || t.repeat || t.situation || t.reply || t.dialogue || a.tray) out.push(`${mode}: audio / repeat / situation / reply / dialogue / tray olmur (ilk sətir act.opener-dir)`);
+  for (const k of ['answer', 'thanks', 'repair']) if (!a[k]?.trim()) out.push(`act.${k} yoxdur`);
+  for (const k of ['listen', 'prepare', 'done']) if (!a.steps?.[k]?.trim()) out.push(`act.steps.${k} yoxdur`);
+  if (voice) for (const x of [a.opener, a.answer, a.thanks, a.repair].filter(Boolean)) {
+    if (!voicedLines(t).some(l => l.text === x && l.role === voice)) out.push(`“${x}” ${voice} səsi ilə deyilmir`);
+    if (!(SCENE_LIPS[voice] ?? []).includes(x)) out.push(`“${x}” lipsync-scene.json-da (${voice}) yoxdur — ağız tərpənməz`);
+  }
+  // The act follows the answer: the card the answer names (and no other), or the letters the answer spells.
+  let secret = '';
+  if (mode === 'S2.sec') {
+    const p = a.pick, opts = (p?.options ?? []).map(o => resolveNames(o));
+    if (!p) out.push('S2.sec: act.pick yoxdur');
+    else {
+      secret = resolveNames(p.right);
+      if (opts.length < 3 || opts.length > 4 || new Set(opts).size !== opts.length) out.push('S2.sec: 3–4 fərqli kart');
+      if (!opts.includes(secret)) out.push('S2.sec: düz kart seçimlərin arasında deyil');
+      const named = opts.filter(o => new RegExp(`\\b${o}\\b`, 'iu').test(a.answer));
+      if (named.length !== 1 || named[0] !== secret) out.push(`S2.sec: cavab (“${a.answer}”) yalnız düz kartı adlandırmalıdır (${named.join(', ') || 'heç birini'})`);
+    }
+  } else {
+    const n = a.note;
+    if (!n?.label?.trim() || !noteLetters(n?.answer)) out.push('S2.qeyd: act.note (label, answer) yoxdur');
+    else {
+      secret = n.answer;
+      const said = a.answer.replace(/^It's\s*/i, '').replace(/[.!?]+$/, '');
+      if (!/^(?:\p{L}-)+\p{L}$/u.test(said) || noteLetters(said) !== noteLetters(n.answer)) out.push(`S2.qeyd: cavab (“${a.answer}”) qeydin hərflərini (${n.answer}) demir`);
+    }
+  }
+  // Nothing on the screen before the act gives the answer away: the task text, the hint, the step lines, the partner's
+  // label (“Yeni tanış”, never her name), and the first line said before the question (S2.sec: never the name).
+  const shown = [t.prompt, t.hint, a.steps?.listen, a.steps?.prepare, a.partner?.label].join(' ').toLowerCase();
+  for (const x of [a.answer, ...t.rule.answers, secret].filter(Boolean)) if (shown.includes(x.toLowerCase().replace(/[.!?]+$/, ''))) out.push(`ekran mətni cavabı verir: “${x}”`);
+  const spelled = a.answer.replace(/^It's\s*/i, '').replace(/[.!?]+$/, '');
+  if (a.opener && secret && (mode === 'S2.sec' ? a.opener.toLowerCase().includes(secret.toLowerCase()) : a.opener.includes(spelled)))
+    out.push(`act.opener cavabı verir: “${a.opener}”`);
+  for (const x of t.rule.answers) { const g = L.gradeText(t, x, false, {}); if (g.status !== 'correct') out.push(`nümunə “${x}” düz sayılmır (${g.status})`); }
+  return out;
+}
 /** W1.cavab / W1.qaralama: a written reply to a TEXT message in a chat (no voice message, nothing heard first). */
 function w1TextProblems(mode, t0) {
   if (t0.type !== 'write') return [`${mode} = write`];
@@ -399,6 +455,10 @@ const NEW_CONTENT = {
   d4_c08: 'S1.novbe (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the “Dinlə və təkrarla” drill becomes your turn after two people talk.',
   u6d5_c08: 'L1.hazirla (owner, 18 Dec 2026, Faza 1 — FAZA1_PILOT_PLANI §1): the dialog gap becomes a heard order put on the tray.',
   u6d2_c07: 'S2.hazirla (owner, 17 Dec 2026, v3/S2_plan.md): the choice card becomes a spoken question and an act (voice + act).',
+  // Faza 2 paket E (owner approved Faza 2 coding, 19 Dec 2026; FAZA2_ISBOLGUSU §2): the old voice card's rule, hint and
+  // explanations stay word for word; the partner now answers and the learner acts on it. Waits in SCREENS_WAITING.
+  d3_c10: 'S2.sec (Faza 2, 19 Dec 2026, FAZA2_ISBOLGUSU §2): the name question is answered and the right name card given (voice + act.pick).',
+  u2d4_c12: 'S2.qeyd (Faza 2, 19 Dec 2026, FAZA2_ISBOLGUSU §2): the spelling request is answered and the letters written down (voice + act.note).',
 };
 /** W1 / S1 / S3 screens whose override keeps the old card's content (sameContentProblems): free text fields, new keys. */
 const SAME_CONTENT = { 'W1.sesli': [[], []], 'W1.cavab': [[], []], 'W1.qaralama': [[], []], 'S1.cavab': [S1_NEW_TEXT, S1_NEW_KEYS], 'S1.basla': [S1_NEW_TEXT, S1_NEW_KEYS], 'S3.budaq': [S3_NEW_TEXT, S3_NEW_KEYS] };
@@ -881,7 +941,8 @@ sharedFails('screen-siz override tutulmalıdır', { [id0]: { ...kime, screen: un
 }
 // Switch rules: a broken withScreens must be caught (it changes a card without override / loses the progress).
 {
-  const raw = rawDesignLessons.find(l => (l.unit ?? 1) === Number(unit1) && l.cards.some(c => list1[c.id]));
+  // A lesson with an override that is swapped in (one whose overrides all wait — Faza 2 d3_c10 — changes nothing to catch).
+  const raw = rawDesignLessons.find(l => (l.unit ?? 1) === Number(unit1) && l.cards.some(c => list1[c.id] && !SCREENS_WAITING.has(c.id)));
   const catches = (what, ws, needle) => assert.ok(switchProblems(raw, allOn, ws).some(e => e.includes(needle)), `${what} (“${needle}”)`);
   assert.equal(switchProblems(raw, allOn).length, 0, 'düzgün withScreens keçməlidir');
   catches('override olmayan kartı dəyişən withScreens', (l, on) => { const a = withScreens(l, on); return { ...a, cards: a.cards.map(c => list1[c.id] ? c : { ...c }) }; }, 'override olmayan kart dəyişib');
@@ -1048,6 +1109,32 @@ errors.push(...facePeople(onLessons, SPEAK_STRANGER));
   fails('kanona zidd cavab tutulmalıdır', { ...t2, act: { ...t2.act, answer: 'Yes, I do.', tray: { ...t2.act.tray, right: 'added' } } }, 'S2 kanonu');
   fails('kanona zidd təkrar (İlora şəkər) tutulmalıdır', { ...t2, ...t2.review, act: { ...t2.review.act, answer: 'Yes, I do.', tray: { ...t2.review.act.tray, right: 'added' } } }, 'S2 kanonu: G sugar sevmir');
   fails('kanonda olmayan cüt tutulmalıdır', { ...t2, replyBy: 'B' }, 'S2_CANON-da yoxdur');
+}
+// Faza 2 paket E: S2.sec (d3_c10) and S2.qeyd (u2d4_c12) — both versions pass; broken copies fail on their own rule.
+{
+  const { askModeScreens } = require('../src/data/screens/askModes.ts');
+  const sec = { ...askModeScreens[1].d3_c10, id: 'd3_c10', number: 10 }, qeyd = { ...askModeScreens[2].u2d4_c12, id: 'u2d4_c12', number: 12 };
+  for (const [what, x] of [['S2.sec d3_c10', sec], ['S2.sec d3_c10 review', { ...sec, ...sec.review }], ['S2.qeyd u2d4_c12', qeyd], ['S2.qeyd u2d4_c12 review', { ...qeyd, ...qeyd.review }]])
+    assert.deepEqual(screenProblems('test', x), [], `${what} qaydaları keçir`);
+  assert.ok(SCREENS_WAITING.has('d3_c10') && SCREENS_WAITING.has('u2d4_c12'), 'Faza 2 S2 pilotları SCREENS_WAITING-də gözləyir');
+  // Canon (owner 19 Dec 2026, BIRTALK §1.15): no Tessa before Bölmə 4 — no 'F' partner and no friend voice in these cards.
+  for (const x of [sec, sec.review, qeyd, qeyd.review]) assert.ok(x.voice !== 'friend' && x.replyBy !== 'F' && !JSON.stringify(x).includes('{F'), 'Bölmə 1–3 S2: Tessa yoxdur');
+  const act = (x, patch) => ({ ...x, act: { ...x.act, ...patch } });
+  fails('S2.sec: adını verən yazı tutulmalıdır', { ...sec, prompt: 'Ziyafətdə Nora ilə tanış ol.\nKartını ona ver.' }, 'ekran mətni cavabı verir');
+  fails('S2.sec: adla çağırılan tanış tutulmalıdır', act(sec, { partner: { art: 'bun', label: 'Nora' } }), 'ekran mətni cavabı verir');
+  fails('S2.sec: adı deyən ilk sətir tutulmalıdır', act(sec, { opener: "Hi! I'm Nora." }), 'act.opener cavabı verir');
+  fails('S2.sec: cavaba uyğun olmayan kart tutulmalıdır', act(sec, { pick: { ...sec.act.pick, right: '{NE:G}' } }), 'yalnız düz kartı');
+  fails('S2.sec: seçimlərdə olmayan kart tutulmalıdır', act(sec, { pick: { options: ['{NE:B}', '{NE:G}', 'Mina'], right: 'Nora' } }), 'düz kart seçimlərin arasında deyil');
+  fails('S2.sec: başqa səslə danışan şəkil tutulmalıdır', { ...sec, voice: 'strangerM' }, 'şəklin öz səsi deyil');
+  fails('S2.sec: personaj (replyBy) tutulmalıdır', { ...sec, replyBy: 'G' }, 'replyBy / speaker olmur');
+  fails('S2.sec: ağzı tərpənməyən sətir tutulmalıdır', act(sec, { thanks: 'Thank you!' }), 'lipsync-scene.json');
+  fails('S2.sec: şəkilsiz tanış tutulmalıdır', act(sec, { partner: undefined }), 'act.partner şəkli');
+  fails('S2.sec: sualdan əvvəl səs (audio) tutulmalıdır', { ...sec, audio: 'Hi!' }, 'ilk sətir act.opener-dir');
+  fails('S2.qeyd: hərfləri deməyən cavab tutulmalıdır', act(qeyd, { answer: "It's Tbilisi." }), 'qeydin hərflərini');
+  fails('S2.qeyd: hərfləri deyən ilk sətir tutulmalıdır', act(qeyd, { opener: "It's T-B-I-L-I-S-I." }), 'act.opener cavabı verir');
+  fails('S2.qeyd: cavabı yazan tapşırıq mətni tutulmalıdır', { ...qeyd, prompt: 'Həmkarın Tbilisi şəhərindəndir.\nYaz.' }, 'ekran mətni cavabı verir');
+  fails('S2.qeyd: qeydsiz S2.qeyd tutulmalıdır', act(qeyd, { note: undefined }), 'act.note');
+  fails('S2.qeyd: voice olmayan tutulmalıdır', { ...qeyd, type: 'write' }, 'S2.qeyd = voice');
 }
   fails('dialoqsuz S3 tutulmalıdır', { ...s3, dialogue: undefined }, 'dialogue yoxdur');
   fails('audio ilə başlamayan dialoq tutulmalıdır', step(0, { text: 'Hello!' }), 'ilk sətir audio-dur');
