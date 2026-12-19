@@ -12,6 +12,7 @@ import { unit1D78Screens } from './unit1_d7d8';
 import { unit1PackC } from './unit1c';
 import { W1_FAZA2 } from './w1Faza2';
 import { unit2PackC } from './unit2c';
+import { askModeScreens } from './askModes';
 
 /** An override: the new task without what the old card decides, and its retry version — always present (TEX-3: the
  *  end-of-lesson retry of a V2 card is a V2 card too, never the old card's review). */
@@ -27,6 +28,8 @@ export const SCREEN_OVERRIDES: Record<number, Record<string, ScreenOverride>> = 
 for (const [u, list] of Object.entries(W1_FAZA2)) SCREEN_OVERRIDES[+u] = { ...SCREEN_OVERRIDES[+u], ...list };
 // Faza 2 paket C: S1.sekil (u2d3a_c04) joins unit 2's list (switched off, and the pilot waits).
 SCREEN_OVERRIDES[2] = { ...SCREEN_OVERRIDES[2], ...unit2PackC };
+// Faza 2 paket E (S2.sec, S2.qeyd): added to their units' lists (askModes.ts).
+for (const [u, list] of Object.entries(askModeScreens)) SCREEN_OVERRIDES[+u] = { ...SCREEN_OVERRIDES[+u], ...list };
 
 /** The unit's overrides when its switch is on, without the ones still waiting (SCREENS_WAITING). */
 const overridesOf = (lesson: DesignLesson, on: Switch, waiting: ReadonlySet<string>) => {

@@ -608,6 +608,20 @@ function layoutTests() {
   const stage = sa.slice(sa.indexOf('export function S2Stage'), sa.indexOf('// ───────────── the panel and the footer'));
   assert.ok(!stage.includes('s.strip'), 'S2Stage: yaşıl təsdiq səhnənin üstündə çəkilməməlidir (tapşırıq sətrinin yerindədir, S2DoLine)');
   assert.ok(src('src/components/design/DesignLesson.tsx').includes('<S2DoLine key={i} t={s2} text={l}'), 'DesignLesson: S2-nin “soruş” sətri S2DoLine ilə göstərilməlidir');
+  // Faza 2 S2.sec / S2.qeyd (askStage partnerStage): standing partner, chest up — at every scene size, partner right and
+  // left: the bubble's column never reaches the partner (zoom included), the head is in the frame, the hands stay below it.
+  for (const right of [true, false]) for (let w = 300; w <= 400; w += 4) for (let h = 112; h <= 650; h += 3) {
+    const g = L.partnerStage(w, h, RATIO, right); n++;
+    const at = `partnerStage(${w}, ${h}, ${right ? 'sağ' : 'sol'})`;
+    const grow = (g.fig.w * (L.ZOOM - 1)) / 2, figL = g.fig.left - grow, figR = g.fig.left + g.fig.w + grow;
+    const bL = g.bubble.left - (right ? 0 : L.TAIL), bR = g.bubble.left + g.bubble.width + (right ? L.TAIL : 0);
+    assert.ok(bR <= figL || bL >= figR, `${at}: səs balonu personajın sütununa girir`);
+    assert.ok(figL >= 0 && figR <= w, `${at}: personaj (zoom ilə) səhnədən çıxır`);
+    assert.ok(g.fig.top >= L.FIG_TOP - 1, `${at}: baş səhnənin üstündən kəsilir`);
+    assert.ok(h - g.fig.top <= g.fig.h * L.SEEN + 1, `${at}: əllər kadrda görünür (SEEN-dən aşağı)`);
+  }
+  { const g = L.partnerStage(350, 300, RATIO, true); const bad = { ...g, bubble: { ...g.bubble, left: g.fig.left } };
+    assert.ok(!(bad.bubble.left + bad.bubble.width + L.TAIL <= bad.fig.left), 'the broken partner layout must fail the bubble rule'); }
   passed.push('layout/offline');
   return n;
 }

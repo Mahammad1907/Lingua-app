@@ -14,13 +14,13 @@ export const SCREENS_ON: Record<number, boolean> = { 1: true, 6: true };
 /** Faza 1 (18 Dec 2026): every new override waits here until the owner accepts the phase (FAZA1_PILOT_PLANI §6). */
 /** Faza 3 (19 Dec 2026): Bölmə 1 lesson groups being moved onto V2 wait here until their group is checked. One line
  *  per group agent (parallel work, no shared line). */
-const F3_D13: string[] = [];
-const F3_D56: string[] = [];
-const F3_D78: string[] = [];
+const F3_D13: string[] = ['d1_c05', 'd1_c07a', 'd1_c08', 'd1_c11a', 'd1_p2', 'd3_c11', 'd3_c12', 'd3_c13', 'd3_p2'];
+const F3_D56: string[] = ['d5_c06', 'd5_c07', 'd5_c10', 'd5_c11', 'd5_c12', 'd5_c13', 'd5_p1', 'd5_p2', 'd5_p3', 'd6_c02', 'd6_c06', 'd6_c08', 'd6_c10', 'd6_c11', 'd6_c12', 'd6_p3'];
+const F3_D78: string[] = ['d7_c11', 'd7_c08', 'd8_c04', 'd8_c05', 'd8_c06', 'd8_c09', 'd8_c08', 'd8_c12', 'd8_p1'];
 /** Faza 2 (19 Dec 2026): the pilots of the new modes wait until the owner accepts the mode. One line per package. */
 const F2_A: string[] = [];
 const F2_B: string[] = ['d8_c13', 'u6d8_c10']; // R1.hara, R1.son
 const F2_C: string[] = ['d2_c08' /* S1.ozun */, 'd7_c13' /* S3.temir */, 'd1_c11b' /* S3.baslat */, 'u2d3a_c04' /* S1.sekil */]; // S1 / S3 (package C)
 const F2_D: string[] = ['d1_c04', 'd1_c10', 'd2_c03', 'u2d5_c05', 'u3d5a_c10']; // W1 (package D)
-const F2_E: string[] = [];
+const F2_E: string[] = ['d3_c10', 'u2d4_c12']; // S2.sec, S2.qeyd
 export const SCREENS_WAITING: ReadonlySet<string> = new Set<string>([...F3_D13, ...F3_D56, ...F3_D78, ...F2_A, ...F2_B, ...F2_C, ...F2_D, ...F2_E]);

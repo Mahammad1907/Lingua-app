@@ -1,10 +1,20 @@
 {
-  "_why": "Lines a pictured stranger says on a V2 screen (S1 table scene, S3) — their mouth moves with the voice, so they need a timeline too. Only these lines: every stranger line would add ~30 KB of text the app does not use. A line is added here when a screen draws its speaker (check-screens checks that every pictured stranger line is listed). 18 Dec 2026: the pictured stranger is the café's waiter (strangerM); the bun face is Nora and says no stranger line. The office colleague (glasses, strangerF) says “Milk?” on S1 u6d4_c08@review. 18 Dec 2026 (Faza 0 canlılıq): L1 “Kimə?” draws Nora (bun, strangerF) at the table — her lines and her “Thanks!” move her mouth too. Faza 1 (18 Dec): L1 “Hazırla” draws the Kafe işçisi (cafeman, strangerM) behind the counter — his “Sure. Anything else?”.",
+  "_why": "Lines a pictured stranger says on a V2 screen (S1 table scene, S3) — their mouth moves with the voice, so they need a timeline too. Only these lines: every stranger line would add ~30 KB of text the app does not use. A line is added here when a screen draws its speaker (check-screens checks that every pictured stranger line is listed). 18 Dec 2026: the pictured stranger is the café's waiter (strangerM); the bun face is Nora and says no stranger line. The office colleague (glasses, strangerF) says “Milk?” on S1 u6d4_c08@review. 18 Dec 2026 (Faza 0 canlılıq): L1 “Kimə?” draws Nora (bun, strangerF) at the table — her lines and her “Thanks!” move her mouth too. Faza 1 (18 Dec): L1 “Hazırla” draws the Kafe işçisi (cafeman, strangerM) behind the counter — his “Sure. Anything else?”. Faza 3 (19 Dec 2026): Nora (bun, strangerF) says “Nice to meet you!” at the table on S1 d3_c11 Faza 2 paket E (19 Dec): S2.sec / S2.qeyd stand a pictured stranger in a place (Nora / the colleague: strangerF) — their first line, answer, thanks and repair.",
   "strangerF": [
     "Milk?",
     "I'm fine, thanks.",
     "I'm not great.",
-    "Thanks!"
+    "Thanks!",
+    "Tea, please.",
+    "Nice to meet you!",
+    "Sorry!",
+    "Hi!",
+    "I'm Nora. Nice to meet you!",
+    "It's Tbilisi.",
+    "It's T-B-I-L-I-S-I.",
+    "Sorry?",
+    "It's Guliyeva.",
+    "It's G-U-L-I-Y-E-V-A."
   ],
   "strangerM": [
     "Cheese?",

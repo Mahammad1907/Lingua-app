@@ -43,6 +43,8 @@ export const PRACTICE: Record<ScreenMode, boolean> = { 'R1.kime': true, 'R1.cava
   // Faza 2 W1: a written message in a chat practises like W1.cavab; the two-field screens (W1.iki thread, W1.forma)
   // keep the old two-field flow, which has no practice try.
   'W1.ilk': true, 'W1.sekil': true, 'W1.xeber': true, 'W1.iki': false, 'W1.forma': false,
+  // Faza 2 paket E: S2.sec / S2.qeyd — as S2.hazirla (the wrong act is practice inside askAct).
+  'S2.sec': false, 'S2.qeyd': false,
   'S1.ozun': false, 'S1.sekil': false, 'S3.temir': false, 'S3.baslat': false };
 
 /** The learner's sentence with the checker's spelling fixes (“im fine” → “I'm fine”), to be read aloud as a model. */
