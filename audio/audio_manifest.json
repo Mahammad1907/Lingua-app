@@ -19193,7 +19193,9 @@
    "sources": [
     "a1_en_b2_d1a/u2d1a_c09/review",
     "a1_en_b6_d5/u6d5_c08",
-    "a1_en_b6_d5/u6d5_c08/review"
+    "a1_en_b6_d5/u6d5_c08/review",
+    "a1_en_b6_d8/u6d8_c10",
+    "a1_en_b6_d8/u6d8_c10/review"
    ]
   },
   {
@@ -19456,7 +19458,8 @@
    "text": "Thank you! — You're welcome!",
    "say": "Thank you. You're welcome.",
    "sources": [
-    "a1_en_b1_v2_d5/d5_p2"
+    "a1_en_b1_v2_d5/d5_p2",
+    "a1_en_b1_v2_d8/d8_c13/review"
    ]
   },
   {

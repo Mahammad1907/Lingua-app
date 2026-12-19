@@ -409,4 +409,46 @@ export const unit1Screens: Record<string, ScreenOverride> = {
   d4_c12: voiceOver('d4_c12', 'S3.budaq',
     talkOver('d4_c12', 'Yeni kafe işçisi ilə indicə adlarınızı dediniz.\nHər dediyinə cavab ver.', { name: 'Kafe işçisi', mood: 'Əhvalın: 😊', reason: 'Sən dərsə tələsirsən ⏰' }, false),
     talkOver('d4_c12', 'Dərsdən sonra kafedəsən. Yeni işçi ilə indicə adlarınızı dediniz.\nHər dediyinə cavab ver.', { name: 'Kafe işçisi', mood: 'Əhvalın: 😊', reason: 'Sən avtobusa tələsirsən ⏰' }, true)),
+  // R1 “Hara / hansı” (Faza 2, package B; CSV d8_c13): the old “Cavab cütü” match becomes the poster's reply put under
+  // the comment it answers (R1Post.tsx). The existing cast only (AGENTS 26; no Tessa before Bölmə 4, no Ali / Murad —
+  // BIRTALK §2 16a): Lamir posts and replies; the young man with curly hair (unnamed, in the photo: he met Lamir there),
+  // İlora (thanks) and Nora (“Sorry! 😢”: she was not there) comment. The photo: the owner's `party_photo` (İlora, Lamir and
+  // him — all three, so it points at no one comment; it replaced the party room with only the curly young man). Nothing is heard before the
+  // answer. Waits in SCREENS_WAITING.
+  d8_c13: {
+    type: 'choice', screen: 'R1.hara', title: 'Cavabı şərhə apar',
+    why: 'You too! xoş sözə cavabdır: Nice to meet you! — You too!',
+    hint: 'You too! hansı xoş sözə cavab olur? Dərs 3-ü xatırla.',
+    prompt: '{B} ziyafətin şəklini çata qoydu, altında üç şərh var.\n{B:gen} cavabı hansı şərhə aiddir? O şərhə toxun.',
+    chatPick: { group: 'Ziyafət', members: 4, lines: [
+      { from: 'G', name: '{G}', text: 'Thank you! 🎉' },
+      { from: 'other', name: 'Qıvrımsaç oğlan', text: 'Nice to meet you! 🙂' },
+      { from: 'other', name: 'Nora', text: 'Sorry! 😢' },
+    ], post: { from: 'B', name: '{B}', photo: 'party_group', people: [] }, reply: { from: 'B', name: '{B}', text: 'You too!' } },
+    options: ['Thank you! 🎉', 'Nice to meet you! 🙂', 'Sorry! 😢'], answer: 'Nice to meet you! 🙂',
+    // Kömək: Nora's comment goes dark — the two polite words stay to think about.
+    fewerDrop: ['Sorry! 😢'],
+    variants: [
+      pick('Thank you! 🎉', 'Təşəkkürə başqa cavab verilir.', ex('Qıvrımsaç oğlan — Nice to meet you! 🙂', "Təşəkkürə You're welcome deyilir. You too! isə xoş sözə cavabdır.", "Thank you! — You're welcome. Nice to meet you! — You too!", 'Nice to meet you! — You too!'), 'reply'),
+      pick('Sorry! 😢', 'Üzrə başqa cavab verilir.', ex('Qıvrımsaç oğlan — Nice to meet you! 🙂', 'Üzrə No problem deyilir. You too! isə xoş sözə cavabdır.', 'Sorry! — No problem. Nice to meet you! — You too!', 'Nice to meet you! — You too!'), 'reply'),
+    ],
+    review: {
+      title: 'Cavabı şərhə apar', screen: 'R1.hara',
+      // Another person, place and pair (CSV review): İlora's café photo (the glasses guest), the thanks → You're welcome.
+      why: "You're welcome təşəkkürə cavabdır: Thank you! — You're welcome!",
+      hint: "You're welcome! hansı sözə cavab olur? Dərs 5-i xatırla.",
+      prompt: '{G} kafedə çəkdiyi şəkli çata qoydu, altında üç şərh var.\n{G:gen} cavabı hansı şərhə aiddir? O şərhə toxun.',
+      chatPick: { group: 'Kurs', members: 4, lines: [
+        { from: 'other', name: 'Nora', text: 'How are you? 🙂' },
+        { from: 'other', name: 'Qıvrımsaç oğlan', text: 'Sorry! 😢' },
+        { from: 'B', name: '{B}', text: 'Thank you! 🎉' },
+      ], post: { from: 'G', name: '{G}', photo: 'cafe', people: ['glasses'] }, reply: { from: 'G', name: '{G}', text: "You're welcome!" } },
+      options: ['How are you? 🙂', 'Sorry! 😢', 'Thank you! 🎉'], answer: 'Thank you! 🎉',
+      fewerDrop: ['How are you? 🙂'],
+      variants: [
+        pick('How are you? 🙂', 'Hal sualına başqa cavab verilir.', ex('{B} — Thank you! 🎉', "How are you? sualına halını deyirsən. You're welcome! isə təşəkkürə cavabdır.", "How are you? — I'm fine. Thank you! — You're welcome!", "Thank you! — You're welcome!"), 'reply'),
+        pick('Sorry! 😢', 'Üzrə başqa cavab verilir.', ex('{B} — Thank you! 🎉', "Üzrə No problem deyilir. You're welcome! isə təşəkkürə cavabdır.", "Sorry! — No problem. Thank you! — You're welcome!", "Thank you! — You're welcome!"), 'reply'),
+      ],
+    },
+  },
 };

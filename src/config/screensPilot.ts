@@ -17,6 +17,10 @@ export const SCREENS_ON: Record<number, boolean> = { 1: true, 6: true };
 const F3_D13: string[] = [];
 const F3_D56: string[] = [];
 const F3_D78: string[] = [];
-/** Faza 2 paket C (S1 / S3 modes): every pilot waits until the owner accepts it. */
-const F2_C: string[] = ['d2_c08' /* S1.ozun */, 'd7_c13' /* S3.temir */, 'd1_c11b' /* S3.baslat */];
-export const SCREENS_WAITING: ReadonlySet<string> = new Set<string>([...F3_D13, ...F3_D56, ...F3_D78, ...F2_C]);
+/** Faza 2 (19 Dec 2026): the pilots of the new modes wait until the owner accepts the mode. One line per package. */
+const F2_A: string[] = [];
+const F2_B: string[] = ['d8_c13', 'u6d8_c10']; // R1.hara, R1.son
+const F2_C: string[] = ['d2_c08' /* S1.ozun */, 'd7_c13' /* S3.temir */, 'd1_c11b' /* S3.baslat */]; // S1 / S3 (package C)
+const F2_D: string[] = ['d1_c04', 'd1_c10', 'd2_c03', 'u2d5_c05', 'u3d5a_c10']; // W1 (package D)
+const F2_E: string[] = [];
+export const SCREENS_WAITING: ReadonlySet<string> = new Set<string>([...F3_D13, ...F3_D56, ...F3_D78, ...F2_A, ...F2_B, ...F2_C, ...F2_D, ...F2_E]);
