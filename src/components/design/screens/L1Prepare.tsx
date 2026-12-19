@@ -11,7 +11,7 @@
 //    (or with Kömək's “Mətni göstər”).
 //  • Preparing: tap a thing (its picture moves to the learner's tray), tap it again to put it back; several may go.
 //  • A picture not on the phone (Bölmə 6 downloads the salad and the sandwich; offline, or not arrived yet): the tag alone
-//    stays, it works the same, and one line says “Şəkil yüklənmədi.” — nothing blocks the task, nothing is graded by a
+//    stays, it works the same, and one line says “Yüklənir…”, then “Şəkil yüklənmədi.” once the download really failed — nothing blocks the task, nothing is graded by a
 //    picture (remoteImages.ts OFFLINE rule).
 import { Image } from 'expo-image';
 import { useId, useState } from 'react';
@@ -22,7 +22,7 @@ import { GIVE_ART_VOICE } from '../../../data/screens/giveArt';
 import { PREP_ART, PREP_SERVER, type PrepItem } from '../../../data/screens/prepArt';
 import { TABLE_PLACE, TABLE_PX, TABLE_RATIO, TRAY_PLATE } from '../../../data/screens/tableArt';
 import { resolveNames } from '../../../config/characters';
-import { useRemoteImage } from '../../../utils/remoteImages';
+import { PICTURE_FAILED, PICTURE_LOADING, useRemoteImage, useRemoteImagesFailed } from '../../../utils/remoteImages';
 import { ART_MIN, PX_TARGET, useArtFit, useArtLayout } from '../fit';
 import GlowLine from '../GlowLine';
 import { SpeedPill } from '../parts';
@@ -189,8 +189,10 @@ function NoPicture({ items, top }: { items: PrepItem[]; top: number }) {
   // One hook per downloaded thing of PREP_ART (a fixed list), whatever this counter holds.
   const salad = useRemoteImage(PREP_ART.salad.remote), sandwich = useRemoteImage(PREP_ART.sandwich.remote);
   const have: Partial<Record<PrepItem, string | undefined>> = { salad, sandwich };
-  if (items.every(i => !('remote' in PREP_ART[i]) || have[i])) return null;
-  return <View style={[p.noPic, { top }]} accessibilityLiveRegion="polite"><Text style={p.noPicText} numberOfLines={1}>Şəkil yüklənmədi.</Text></View>;
+  const missing = items.flatMap(i => { const art = PREP_ART[i]; return 'remote' in art && !have[i] ? [art.remote] : []; }).join(' ');
+  const failed = useRemoteImagesFailed(missing);
+  if (!missing) return null;
+  return <View style={[p.noPic, { top }]} accessibilityLiveRegion="polite"><Text style={p.noPicText} numberOfLines={1}>{failed ? PICTURE_FAILED : PICTURE_LOADING}</Text></View>;
 }
 
 const p = StyleSheet.create({

@@ -23,6 +23,9 @@ const tries = new Map<string, number>();
 const lastTry = new Map<string, number>();
 const running = new Map<number, Promise<void>>();
 const inflight = new Map<string, Promise<void>>();
+/** Pictures whose last download failed (offline, server error) and that are not on the phone: the screen says
+ *  “Şəkil yüklənmədi.” for them; before the first answer it says “Yüklənir…” (owner, 19 Dec 2026). */
+const failed = new Set<string>();
 const listeners = new Set<() => void>();
 let version = 0;
 const notify = () => { version++; listeners.forEach(l => l()); };
@@ -83,7 +86,8 @@ async function downloadOnce(id: string): Promise<void> {
 function download(id: string): Promise<void> {
   const busy = inflight.get(id);
   if (busy) return busy;
-  const job = downloadOnce(id).then(notify).finally(() => { inflight.delete(id); notifyBusy(); });
+  const job = downloadOnce(id).then(() => { failed.delete(id); notify(); }, e => { failed.add(id); throw e; })
+    .finally(() => { inflight.delete(id); notifyBusy(); });
   inflight.set(id, job);
   notifyBusy();
   return job;
@@ -143,6 +147,16 @@ export function useRemoteImagesComing(ids: string): boolean {
   const get = () => ids.split(' ').some(id => inflight.has(id));
   return useSyncExternalStore(subscribeBusy, get, get);
 }
+
+/** The line a screen shows while some of its pictures (ids separated by spaces, only the missing ones) are not on the
+ *  phone: “Yüklənir…” until a download has really failed, then “Şəkil yüklənmədi.” (owner, 19 Dec 2026). Once one has
+ *  failed, a later retry does not switch it back to “Yüklənir…” (no flicker offline every RETRY_MS). */
+export function useRemoteImagesFailed(ids: string): boolean {
+  const get = () => ids.split(' ').some(id => failed.has(id));
+  return useSyncExternalStore(subscribeBusy, get, get);
+}
+export const PICTURE_LOADING = 'Yüklənir…';
+export const PICTURE_FAILED = 'Şəkil yüklənmədi.';
 
 /** Changes whenever a download finishes or a file is discarded (a picture that broke may be whole again). */
 export const remoteImagesVersion = () => version;

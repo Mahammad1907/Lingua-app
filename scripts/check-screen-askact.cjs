@@ -603,7 +603,7 @@ function layoutTests() {
   for (const [name, part] of [['S2Footer', footer], ['useS2Act', ctl], ['askAct.ts', act]])
     for (const pic of ['useHas', 'hasCup', 'hasAdd', 'RemoteImage', 'remoteImage', 'useRemoteImage'])
       assert.ok(!part.includes(pic), `${name}: “${pic}” — hazırlama/qiymət şəklin olub-olmamasından asılı olmamalıdır (internetsiz kart keçilməlidir)`);
-  assert.ok(/noPictures = \(st\.phase === 'act' \|\| st\.phase === 'check'\) && !\(hasCup && hasAdd\)/.test(sa) && sa.includes('Şəkil yüklənmədi. Düymələrlə hazırla.'),
+  assert.ok(/noPictures = \(st\.phase === 'act' \|\| st\.phase === 'check'\) && !\(hasCup && hasAdd\)/.test(sa) && sa.includes('{picsFailed ? PICTURE_FAILED : PICTURE_LOADING} Düymələrlə hazırla.'),
     'S2Stage: şəkil yoxdursa hazırlama vaxtı sakit qeyd göstərilməlidir');
   const stage = sa.slice(sa.indexOf('export function S2Stage'), sa.indexOf('// ───────────── the panel and the footer'));
   assert.ok(!stage.includes('s.strip'), 'S2Stage: yaşıl təsdiq səhnənin üstündə çəkilməməlidir (tapşırıq sətrinin yerindədir, S2DoLine)');

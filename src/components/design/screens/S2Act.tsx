@@ -37,7 +37,7 @@ import { Text } from '../../AppText';
 import { withNames } from '../../../config/characters';
 import type { AskActData, VoiceTask } from '../../../data/designLessonTypes';
 import { ASK_ADD, ASK_CUBE, ASK_CUP, ASK_POSE, type ArtSrc, type PoseLayer } from '../../../data/screens/askArt';
-import { remoteImageComing, useRemoteImage, useRemoteImagesComing } from '../../../utils/remoteImages';
+import { PICTURE_FAILED, PICTURE_LOADING, remoteImageComing, useRemoteImage, useRemoteImagesComing, useRemoteImagesFailed } from '../../../utils/remoteImages';
 import { RemoteImage } from '../RemoteImage';
 import { TABLE_ART, TABLE_PLACE, TABLE_RATIO } from '../../../data/screens/tableArt';
 import { TALKING_FACES } from '../../../data/talkingFaces';
@@ -454,6 +454,7 @@ export function S2Stage({ t, playing, recording, rate, onRate, keyboard }: { t: 
   const smile = st.actOk && st.phase === 'done'; // after “Oh, thanks!” (its mouth moves while it plays)
   // A picture not on the phone (offline, not downloaded yet): the buttons still prepare the drink — say so, never block.
   const noPictures = (st.phase === 'act' || st.phase === 'check') && !(hasCup && hasAdd);
+  const picsFailed = useRemoteImagesFailed([remoteOf(cupArt.src), remoteOf(cupArt.mixed), remoteOf(addArt.src)].filter(Boolean).join(' '));
   return <View testID="s2-scene" style={[s.scene, { height: h }]} onLayout={e => { setW(e.nativeEvent.layout.width); if (!keyboard) report?.(rid, e.nativeEvent.layout.height / Math.max(art, 0.01)); }}>
     <Image source={act.tray.drink === 'coffee' ? TABLE_PLACE.cafe : TABLE_PLACE.course} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
     {w > 0 ? <Animated.View style={[StyleSheet.absoluteFill, { transformOrigin: [L.fig.left + L.fig.w / 2, L.fig.top + L.fig.originY, 0] }, zoomStyle]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
@@ -481,7 +482,7 @@ export function S2Stage({ t, playing, recording, rate, onRate, keyboard }: { t: 
       {hasAdd ? <Animated.View style={[{ position: 'absolute', left: addL, top: addT, width: aw, height: ah }, adderStyle]}><Art src={addArt.src} /></Animated.View> : null}
     </View> : null}
     {w > 0 && noPictures ? <View style={[s.noPic, { top: h - EDGE - NO_PIC_H }]} accessibilityLiveRegion="polite">
-      <Text style={s.noPicText} numberOfLines={2}>Şəkil yüklənmədi. Düymələrlə hazırla.</Text>
+      <Text style={s.noPicText} numberOfLines={2}>{picsFailed ? PICTURE_FAILED : PICTURE_LOADING} Düymələrlə hazırla.</Text>
     </View> : null}
     {w > 0 && bubble ? <View style={[s.bubble, { left: L.bubble.left, top: L.bubble.top, width: L.bubble.width }]} accessibilityLabel={showText ? `${t.name()}: ${showText}` : `${t.name()} danışır`}>
       <Text style={s.bubbleName} numberOfLines={1}>{t.name()}</Text>
