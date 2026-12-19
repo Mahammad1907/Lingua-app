@@ -22,5 +22,5 @@ const F2_A: string[] = [];
 const F2_B: string[] = ['d8_c13', 'u6d8_c10']; // R1.hara, R1.son
 const F2_C: string[] = [];
 const F2_D: string[] = ['d1_c04', 'd1_c10', 'd2_c03', 'u2d5_c05', 'u3d5a_c10']; // W1 (package D)
-const F2_E: string[] = [];
+const F2_E: string[] = ['d3_c10', 'u2d4_c12']; // S2.sec, S2.qeyd
 export const SCREENS_WAITING: ReadonlySet<string> = new Set<string>([...F3_D13, ...F3_D56, ...F3_D78, ...F2_A, ...F2_B, ...F2_C, ...F2_D, ...F2_E]);

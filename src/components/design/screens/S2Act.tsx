@@ -54,11 +54,14 @@ import { SoundButton } from '../TaskScreens';
 import { FaceLayers, KEYBOARD_FACE_H, ListenLayers, SCENE_FACE_H, useFace } from '../TalkingFace';
 import { HANDS_X, TableFront, tableUnder } from './TableScene';
 import { PRACTICE_NOTE } from './practice';
+import { S2PartnerStage } from './S2Ask';
 import Icon from '../Icons';
 import { d, font, scene, talk as tk } from '../theme';
 
 type Partner = 'G' | 'B' | 'F';
-type ActTask = VoiceTask & { act: AskActData; replyBy: Partner };
+/** S2.hazirla: a named partner (replyBy) at the table; Faza 2 S2.sec / S2.qeyd: a pictured partner without a character
+ *  (act.partner) standing in a place (S2Ask.tsx). */
+type ActTask = VoiceTask & { act: AskActData; replyBy?: Partner };
 const ROLE = { G: 'girl', B: 'boy', F: 'friend' } as const;
 /** The act's two choices: give the drink as it is, or with the thing added. */
 const PLAIN = 'plain', ADDED = 'added';
@@ -78,8 +81,21 @@ const TILT = { milk: -38, sugar: -22 } as const, CUBES = 2, CUBE_OF_CUP = 0.17, 
 
 export const isActTask = (t: unknown): t is ActTask => {
   const v = t as VoiceTask | null;
-  return Boolean(v && v.type === 'voice' && v.screen === 'S2.hazirla' && v.act && (v.replyBy === 'G' || v.replyBy === 'B' || v.replyBy === 'F'));
+  if (v && v.type === 'voice' && (v.screen === 'S2.sec' || v.screen === 'S2.qeyd')) return Boolean(v.act?.partner && (v.screen === 'S2.sec' ? v.act.pick : v.act.note));
+  return Boolean(v && v.type === 'voice' && v.screen === 'S2.hazirla' && v.act?.tray && (v.replyBy === 'G' || v.replyBy === 'B' || v.replyBy === 'F'));
 };
+/** S2.qeyd's two act choices: the note matches the letters heard, or it does not. */
+const NOTE_OK = 'note', NOTE_OTHER = 'other';
+/** Letters only, one case: what a note is compared by (“t-b-i lisi” = “TBILISI”). */
+export const noteLetters = (v: string) => v.toUpperCase().replace(/[^\p{L}]/gu, '');
+/** The reducer's act choices for the task's mode. */
+const specOf = (task: ActTask) => task.screen === 'S2.sec' && task.act.pick ? { taskId: task.id, choices: task.act.pick.options, rightChoice: task.act.pick.right }
+  : task.screen === 'S2.qeyd' ? { taskId: task.id, choices: [NOTE_OK, NOTE_OTHER], rightChoice: NOTE_OK }
+  : { taskId: task.id, choices: [PLAIN, ADDED], rightChoice: task.act.tray?.right === 'added' ? ADDED : PLAIN };
+/** What the practice panel asks to do again, and the line when the answer was not heard, per mode. */
+const DO_AGAIN = { 'S2.sec': 'kartı ver', 'S2.qeyd': 'yaz', 'S2.hazirla': 'hazırla' } as const;
+const NOT_HEARD = { 'S2.sec': 'Cavabı eşitmədən kartı vermə.', 'S2.qeyd': 'Cavabı eşitmədən yazma.', 'S2.hazirla': 'Cavabı eşitmədən hazırlama.' } as const;
+const modeOf = (t: { task: ActTask }) => (t.task.screen === 'S2.sec' || t.task.screen === 'S2.qeyd' ? t.task.screen : 'S2.hazirla');
 
 type Aux = {
   typing: boolean; text: string;
@@ -93,8 +109,12 @@ type Aux = {
   poured: boolean;
   /** The learner's last recording (“Özünü dinlə”). */
   take: string;
+  /** Faza 2: the partner's first line (act.opener) is being said — the question waits for its end. */
+  opening: boolean;
+  /** S2.qeyd: what the learner has written on the line. */
+  note: string;
 };
-const freshAux = (): Aux => ({ typing: false, text: '', msg: '', said: '', graded: null, poured: false, take: '' });
+const freshAux = (): Aux => ({ typing: false, text: '', msg: '', said: '', graded: null, poured: false, take: '', opening: false, note: '' });
 type Box = { key: string; st: AskActState; aux: Aux };
 type WithoutSeq<T> = T extends unknown ? Omit<T, 'seq'> : never;
 type Act = WithoutSeq<AskActAction>;
@@ -115,7 +135,7 @@ export function useS2Act(o: {
 }) {
   const task = isActTask(o.task) ? o.task : null;
   const key = task ? `${o.cardKey}|${task.id}` : '';
-  const initial = useMemo(() => (task ? initAskAct({ taskId: task.id, choices: [PLAIN, ADDED], rightChoice: task.act.tray.right === 'added' ? ADDED : PLAIN }) : null), [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  const initial = useMemo(() => (task ? initAskAct(specOf(task)) : null), [key]); // eslint-disable-line react-hooks/exhaustive-deps
   const [box, setBox] = useState<Box | null>(null);
   const cur: Box | null = box && box.key === key ? box : initial ? { key, st: initial, aux: freshAux() } : null;
   const st = cur?.st ?? null, aux = cur?.aux ?? freshAux();
@@ -131,11 +151,28 @@ export function useS2Act(o: {
   const setAux = (patch: Partial<Aux>) => apply([], () => patch);
 
   // intro → ask at once (the partner speaks only after the question).
+  // Faza 2 (S2.sec / S2.qeyd): a partner with a first line (act.opener) says it, then the question opens — at its end,
+  // heard or not (stopped, failed, never started): the card never waits on a sound.
+  const opened = useRef({ key: '', saw: false, done: false });
+  const openNow = () => { if (opened.current.key !== key || opened.current.done) return; opened.current.done = true; apply([{ type: 'start' }], () => ({ opening: false })); };
   useEffect(() => {
     if (!task) return;
-    const id = setTimeout(() => apply([{ type: 'start' }]), o.audit ? 0 : START_DELAY);
-    return () => clearTimeout(id);
+    const opener = task.act.opener;
+    if (!opener || o.audit) {
+      const id = setTimeout(() => apply([{ type: 'start' }]), o.audit ? 0 : START_DELAY);
+      return () => clearTimeout(id);
+    }
+    opened.current = { key, saw: false, done: false };
+    setAux({ opening: true });
+    const id = setTimeout(() => o.sayLine(opener, 0.85, () => openNow()), START_DELAY);
+    const guard = setTimeout(() => { if (!opened.current.saw) openNow(); }, START_DELAY + LINE_START_LIMIT);
+    return () => { clearTimeout(id); clearTimeout(guard); opened.current.done = true; };
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!aux.opening || opened.current.key !== key) return;
+    if (o.playing) { opened.current.saw = true; return; }
+    if (opened.current.saw) openNow(); // cut off (another sound, leaving): the question opens
+  }, [o.playing, aux.opening]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The take is deleted with the card.
   const take = useRef('');
@@ -224,12 +261,22 @@ export function useS2Act(o: {
     apply([{ type: 'tech' }], () => ({ msg: text }));
   };
   const give = () => { o.stopAudio(); apply([{ type: 'act', choice: aux.poured ? ADDED : PLAIN }]); };
+  /** S2.sec: the card given (one of act.pick.options). */
+  const choose = (option: string) => { o.stopAudio(); apply([{ type: 'act', choice: option }]); };
+  /** S2.qeyd: the line written — right when its letters are the answer's (practice otherwise, as a wrong act). */
+  const sendNote = () => {
+    if (!task?.act.note || !noteLetters(aux.note)) return;
+    o.stopAudio();
+    apply([{ type: 'act', choice: noteLetters(aux.note) === noteLetters(task.act.note.answer) ? NOTE_OK : NOTE_OTHER }]);
+  };
 
   return task && st ? {
     task, st, aux, act: task.act, cardKey: key,
     /** The partner's name in a case, for the buttons and lines (“Tessaya”). */
-    name: (kind: 'nom' | 'dat' = 'nom') => withNames(kind === 'dat' ? `{${task.replyBy}:dat}` : `{${task.replyBy}}`),
-    ask, onFinal, onRecording, onMicMessage, setAux, give,
+    name: (kind: 'nom' | 'dat' = 'nom') => (task.replyBy ? withNames(kind === 'dat' ? `{${task.replyBy}:dat}` : `{${task.replyBy}}`) : task.act.partner?.label ?? ''),
+    ask, onFinal, onRecording, onMicMessage, setAux, give, choose, sendNote,
+    /** Faza 2: the partner's first line again (▶ on the bubble while the question is open). */
+    replayOpener: () => { if (task.act.opener && st.phase === 'ask' && !st.partnerSpeaking) o.sayLine(task.act.opener, 0.85); },
     send: () => ask(aux.text, false),
     write: () => setAux({ typing: true, text: '', msg: '' }),
     speak: () => setAux({ typing: false, text: '', msg: '' }),
@@ -360,15 +407,21 @@ export function S2DoLine({ t, text, style }: { t: S2Controller | null; text: str
 
 /** The scene: the place, the partner (zoomed a little while they speak), the table with the cup and the thing to add,
  *  the partner's bubble in its own column (words closed until the end, or opened when their audio failed). */
-export function S2Stage({ t, playing, recording, rate, onRate, keyboard }: { t: S2Controller; playing: boolean; /** the learner is recording the question */ recording: boolean; rate: number; onRate: () => void; keyboard: boolean }) {
-  const { st, aux, act, task } = t;
+type StageProps = { t: S2Controller; playing: boolean; /** the learner is recording the question */ recording: boolean; rate: number; onRate: () => void; keyboard: boolean };
+export function S2Stage(p: StageProps) {
+  // Faza 2: S2.sec / S2.qeyd stand the partner in a place of their own (S2Ask.tsx) — another place, camera and arrangement.
+  return p.t.task.screen === 'S2.hazirla' ? <S2TableStage {...p} /> : <S2PartnerStage {...p} />;
+}
+function S2TableStage({ t, playing, recording, rate, onRate, keyboard }: StageProps) {
+  const { st, aux, task } = t;
+  const act = { ...t.act, tray: t.act.tray! }; // S2.hazirla always has its tray (isActTask)
   const art = useArtFit();
   const report = useContext(ArtReport); const rid = useId();
   useEffect(() => () => report?.(rid, 0), [report, rid]);
   useEffect(() => { if (keyboard) report?.(rid, 0); }, [keyboard, report, rid]);
   const [w, setW] = useState(0);
   const h = keyboard ? KEYBOARD_FACE_H : Math.round(SCENE_FACE_H * art);
-  const own = poseOf(task.replyBy), layers = layersOf(task.replyBy);
+  const own = poseOf(task.replyBy!), layers = layersOf(task.replyBy!);
   const speaking = st.partnerSpeaking;
   // A downloaded pose and its mouth / eye layers: all three on the phone, or the table waits without her while any of them
   // is still coming (at most POSE_WAIT_MS, never past her first line); then, if they did not all come, the talking portrait
@@ -458,7 +511,7 @@ export function S2Stage({ t, playing, recording, rate, onRate, keyboard }: { t: 
   return <View testID="s2-scene" style={[s.scene, { height: h }]} onLayout={e => { setW(e.nativeEvent.layout.width); if (!keyboard) report?.(rid, e.nativeEvent.layout.height / Math.max(art, 0.01)); }}>
     <Image source={act.tray.drink === 'coffee' ? TABLE_PLACE.cafe : TABLE_PLACE.course} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
     {w > 0 ? <Animated.View style={[StyleSheet.absoluteFill, { transformOrigin: [L.fig.left + L.fig.w / 2, L.fig.top + L.fig.originY, 0] }, zoomStyle]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <PartnerFigure who={task.replyBy} pose={pose} ready={ready || standIn} box={L.fig} text={lineText} playing={playing && speaking} smile={smile} listening={recording && st.phase === 'ask'} />
+      <PartnerFigure who={task.replyBy!} pose={pose} ready={ready || standIn} box={L.fig} text={lineText} playing={playing && speaking} smile={smile} listening={recording && st.phase === 'ask'} />
     </Animated.View> : null}
     {/* The owner's table edge dips towards the sides (TABLE_FRONT.dip): the edge passes through the lower hand's fingertips,
         never under them (review 18 Dec: the right hand hung over the wood) — as S1 and S3. */}
@@ -502,6 +555,7 @@ export function S2Stage({ t, playing, recording, rate, onRate, keyboard }: { t: 
 /** The panel's line in words for the current step. */
 function dockLine(t: S2Controller, recording: boolean): { text: string; muted?: boolean; lit?: boolean } {
   const { st, aux, act, task } = t;
+  if (aux.opening) return { text: 'Dinlə…', muted: true };
   if (st.phase === 'answer') return { text: act.steps.listen, muted: true };
   if (st.phase === 'check') return { text: act.steps.done, muted: true };
   if (aux.msg) return { text: aux.msg };
@@ -539,7 +593,7 @@ export function S2Footer({ t, playing, recording, onBusy, suspended, snug, onNex
     actions={<Capsule small label="Davam et" onPress={t.continueOn} disabled={st.partnerSpeaking} />} {...panel} />;
   // A wrong act: practice only — the grey panel, never red, nothing stored.
   if (st.phase === 'check' && st.actPractice) return <ResultPanel tone="neutral" title="Bir də dinlə"
-    short={`${t.name()} nə dedi? Yenidən dinlə və hazırla.\n${PRACTICE_NOTE}`}
+    short={`${t.name()} nə dedi? Yenidən dinlə və ${DO_AGAIN[modeOf(t)]}.\n${PRACTICE_NOTE}`}
     actions={<View style={s.row}>
       <Capsule small icon="play" label="Yenidən dinlə" onPress={t.replay} disabled={st.partnerSpeaking} />
       {st.answerFailed && !st.answerShown ? <Capsule small icon="doc" label="Mətni göstər" onPress={t.showAnswer} /> : null}
@@ -548,13 +602,20 @@ export function S2Footer({ t, playing, recording, onBusy, suspended, snug, onNex
   if (st.phase === 'act') {
     const ready = canAct(st);
     if (!ready && !st.partnerSpeaking) return hold(<View style={s.failBox} accessibilityLiveRegion="polite">
-      <Text style={[s.labelText, s.center]}>Səs çalınmadı. Cavabı eşitmədən hazırlama.</Text>
+      <Text style={[s.labelText, s.center]}>Səs çalınmadı. {NOT_HEARD[modeOf(t)]}</Text>
       <View style={s.row}>
         <Capsule small icon="retry" label="Yenidən dinlə" onPress={t.replay} />
         {st.answerFailed ? <Capsule small icon="doc" label="Mətni göstər" onPress={t.showAnswer} /> : null}
       </View>
     </View>);
-    const addLabel = act.tray.add === 'milk' ? 'Süd qat' : 'Şəkər qat';
+    // Faza 2 S2.sec: the cards, all alike (nothing says which one the answer names); S2.qeyd: the line is written in the
+    // card's field (S2NoteField, above the footer) — the footer keeps only the step's line.
+    if (t.task.screen === 'S2.sec' && act.pick) return hold(<View style={{ gap: snug ? 4 : 8 }}>
+      <Text style={[s.labelText, s.center, !ready && s.labelMuted]}>{ready ? act.steps.prepare : 'Dinlə…'}</Text>
+      <View style={s.row}>{act.pick.options.map(x => <Capsule key={x} label={withNames(x)} onPress={() => t.choose(x)} disabled={!ready} />)}</View>
+    </View>);
+    if (t.task.screen === 'S2.qeyd') return hold(<Text style={[s.labelText, s.center, !ready && s.labelMuted]}>{ready ? act.steps.prepare : 'Dinlə…'}</Text>);
+    const addLabel = act.tray?.add === 'milk' ? 'Süd qat' : 'Şəkər qat';
     return hold(<View style={{ gap: snug ? 4 : 8 }}>
       <Text style={[s.labelText, s.center, !ready && s.labelMuted]}>{ready ? act.steps.prepare : 'Dinlə…'}</Text>
       {/* The two ways look alike (same size, same tone): nothing here says which one fits the answer. */}
