@@ -67,6 +67,7 @@ import { PREP_SERVER } from '../../data/screens/prepArt';
 import { answerLine, fixSpelling, offersPractice, PRACTICE_NOTE, revealed, usePractice } from './screens/practice';
 import { S3Dock, S3Result, S3Stage, useS3Talk } from './screens/S3Talk';
 import { S3_SCREENS } from '../../utils/screens/dialogueTurn';
+import { S1Shown } from './screens/S1Shown';
 import { S2DoLine, S2Footer, S2Stage, s2Sheet, useS2Act } from './screens/S2Act';
 import { storeArgs } from '../../utils/screens/askAct';
 
@@ -858,7 +859,7 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
 
   // V2 S1 “Danış” (v3/S1_plan c.1): the partner's line plays once by itself when the card opens; the mic stays locked
   // while it plays. Cancelled when the card changes first (no sound from a card already left).
-  const sAuto = task?.type === 'voice' && (task.screen === 'S1.cavab' || task.screen === 'S1.ozun') && !task.repeat ? task.audio : undefined;
+  const sAuto = task?.type === 'voice' && (task.screen === 'S1.cavab' || task.screen === 'S1.ozun' || task.screen === 'S1.sekil') && !task.repeat ? task.audio : undefined;
   useEffect(() => {
     if (!sAuto || audit) return;
     const id = setTimeout(() => speak(sAuto, 0.85), 450);
@@ -1642,6 +1643,10 @@ export default function DesignLesson({ source, audit, onExit }: { source: Lesson
         title={partnerShown ? <View style={{ gap: 2 }}>{overheard.people.map(p => <Text key={p.label} style={s.talkLine}><Text style={s.talkWho}>{resolveNames(p.label)}: </Text>
           <TapText text={p.line} style={s.talkLine} onWord={lookUp} /></Text>)}</View> : undefined}
         seconds={Math.round(overheard.people.map(p => p.line).join(' ').split(/\s+/).filter(Boolean).length * 0.55 / 0.85 + 1.2)} /> : null}
+      {/* S1.sekil (Faza 2 C): the picture only the learner has, above the call — the marks they read out. Under a wrong
+          answer's panel it goes (the panel shows the right marks; at 360×640 the card no longer fit without scrolling);
+          it comes back when the panel is pulled down or on the next try. */}
+      {s1 && task.type === 'voice' && task.shown && !(single && single.status !== 'correct' && !collapsed) ? <S1Shown shown={task.shown} label={`Şəkil: ${task.shown.marks.join(' ')}`} /> : null}
       {/* S1 phone call (owner's S1 task, 17 Dec 2026): no face — the shared call card; its words only after the check. */}
       {voiceBubble && s1Channel === 'phone' ? <CallPanel playing={playing} heard onPlay={() => speak(audio!, 0.85)} rate={rate}
         onRate={() => { const n = nextOf(rate); setRate(n); rateRef.current = n; speak(audio!, 0.85); }}

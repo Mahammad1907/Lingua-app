@@ -66,6 +66,8 @@ export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli' | 'L1.kime'
   | 'L1.hazirla'
   /** Faza 2 paket C: S1.ozun — the learner says something true about themself (their own name, age, country…). */
   | 'S1.ozun'
+  /** Faza 2 paket C: S1.sekil — the learner says what is on a picture only they have (a code card on a phone call). */
+  | 'S1.sekil'
   /** Faza 2 paket C: S3.temir — the partner speaks too fast, the learner asks again; S3.baslat — the learner opens and closes the talk. */
   | 'S3.temir' | 'S3.baslat'
   /** Faza 2 (package B): R1 “Hara / hansı” — put the poster's reply under the comment it answers (R1Post.tsx). */
@@ -78,7 +80,7 @@ export type ScreenMode = 'R1.kime' | 'R1.cavabsiz' | 'W1.sesli' | 'L1.kime'
   | 'W1.ilk' | 'W1.iki' | 'W1.sekil' | 'W1.forma' | 'W1.xeber';
 /** The V2 S1 “Danış” modes (one screen, three ways the talk starts). */
 export const S1_MODES: readonly ScreenMode[] = ['S1.cavab', 'S1.basla', 'S1.novbe',
-  'S1.ozun'];
+  'S1.ozun', 'S1.sekil'];
 export const isS1 = (screen?: ScreenMode) => Boolean(screen && S1_MODES.includes(screen));
 /** The W1 “Yaz” screens: a chat, the answer typed and sent with ↑ (no Yoxla). */
 export const W1_SCREENS: readonly ScreenMode[] = ['W1.sesli', 'W1.cavab', 'W1.qaralama', 'W1.ilk', 'W1.iki', 'W1.sekil', 'W1.forma', 'W1.xeber'];
@@ -237,6 +239,9 @@ export interface VoiceTask extends BaseTask {
    *  (it is the task's `speaker`, who then turns to the learner and says `reply`), people[1] answers. Each line in the
    *  voice the data names (AGENTS 22); the heard lines never are the learner's answer (AGENTS 21, check-screens). */
   overheard?: { place: 'course' | 'cafe'; people: [GivePerson, GivePerson] };
+  /** V2 S1.sekil “Şəkildən de” (Faza 2 C): a picture only the learner has (the partner cannot see it), with the marks
+   *  written into its boxes — the learner says what is on it. `art` names a picture of SHOWN_ART (the shared library). */
+  shown?: { art: 'codeCard'; marks: string[] };
 }
 /** S2: the named partner's answer is a fixed canon fact (never seeded); the tray holds the drink and one thing to add. */
 export interface AskActData {

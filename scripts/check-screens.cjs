@@ -443,6 +443,7 @@ const NEW_CONTENT = {
   // Faza 2 paket C (owner approved Faza 2, 19 Dec 2026; CSV BUTUN_640_TAPSIRIQ_XERITESI) — wait in SCREENS_WAITING.
   d7_c13: 'S3.temir (Faza 2 C, 19 Dec 2026): “İndi başa düşdün” becomes a fast line, a repair (or a direct answer) and the old card as turn 2.',
   d1_c11b: 'S3.baslat (Faza 2 C, 19 Dec 2026): “Sağollaşmanı sən başlat” becomes a talk the learner opens and closes; the old card is turn 2.',
+  u2d3a_c04: 'S1.sekil (Faza 2 C, 19 Dec 2026): matching letters to their readings becomes reading a code card out on a phone call (match → voice).',
   // Faza 2 W1 (owner approved coding 19 Dec 2026, FAZA2_ISBOLGUSU; CSV plan; waiting — SCREENS_WAITING):
   d1_c04: 'W1.ilk (Faza 2): the reply to a 👋 becomes the first message in an empty chat; review in the course group chat.',
   d1_c10: 'W1.iki (Faza 2): the two-message thread on the W1 screen; new task text and time pills, review with Lamir, order kind.',
@@ -475,6 +476,28 @@ Object.assign(SCREEN_RULES, {
     const fill = x => x.replace(OWN_SLOT, 'Leyla');
     const tf = { ...t, rule: { ...t.rule, answers: t.rule.answers.map(fill) }, ...(t.situation ? { situation: { ...t.situation, samples: (t.situation.samples ?? []).map(fill) } } : {}) };
     return [...out, ...s1Common(t0, tf, 'S1.ozun')];
+  },
+  // S1.sekil “Şəkildən de”: a picture only the learner has (shown, a library prop with marks in its boxes) on a phone call
+  // with a named character; the learner reads the marks out. The task text never lists them (the picture does), the
+  // marks fit the picture's boxes, the order matters (a code), and the partner thanks them in their own voice.
+  'S1.sekil'(t0) {
+    if (t0.type !== 'voice') return ['S1.sekil = voice'];
+    const t = resolveNames(t0);
+    const out = [];
+    if (!t.audio) out.push('S1.sekil-də tərəf əvvəl danışır (audio yoxdur)');
+    if (t.overheard || t.dialogue || t.act) out.push('S1.sekil: overheard / dialogue / act olmaz');
+    if (!['G', 'B'].includes(t.speaker)) out.push('S1.sekil: tərəf personajdır (speaker), adı datada yazılır');
+    if (t.channel !== 'phone') out.push('S1.sekil: tərəf şəkli görmür — zəng kanalı (phone)');
+    if (!t.reply) out.push('S1.sekil: tərəf təşəkkür edir (reply)');
+    const sh = t.shown;
+    if (!sh || sh.art !== 'codeCard') return [...out, 'S1.sekil: shown (codeCard) yoxdur'];
+    if (!sh.marks.length || sh.marks.length > 4 || sh.marks.some(m => !/^[A-Z0-9]$/.test(m))) out.push('S1.sekil: kod kartında 1–4 xanaya bir hərf / rəqəm');
+    const marks = sh.marks.join(', ');
+    if (L.gradeText(t, `${marks}.`, true, {}).status !== 'correct') out.push(`S1.sekil: kartdakı “${marks}” düz sayılmır`);
+    if (sh.marks.length > 1 && L.gradeText(t, `${[...sh.marks].reverse().join(', ')}.`, true, {}).status === 'correct') out.push('S1.sekil: başqa sıra düz sayılır (kodun sırası var)');
+    const words = (t.prompt + ' ' + (t.hint ?? '')).split(/[^A-Za-z]+/);
+    if (sh.marks.length > 1 && sh.marks.every(m => words.includes(m))) out.push('tapşırıq mətni / ipucu kodu verir');
+    return [...out, ...s1Common(t0, t, 'S1.sekil')];
   },
 });
 /** S3 with a character as the partner (S3.temir, S3.baslat): the shared talk rules — İlora or Lamir named in the data, every
@@ -1312,6 +1335,24 @@ errors.push(...facePeople(onLessons, SPEAK_STRANGER));
   assert.equal(asked.line?.text, 'How are you?', 'xahişdən sonra yavaş təkrar');
   assert.ok(asked.line?.rate < 0.8, 'yavaş təkrar öz sürəti ilə');
   assert.ok(D.validateDialogue({ turns: [{ kind: 'learner', id: 'a', skipOn: 'x' }, { kind: 'partner', speaker: 'P', text: 'Bye!' }] }).length > 0, 'ilk növbə buraxıla bilməz');
+}
+// Faza 2 paket C: S1.sekil u2d3a_c04 (unit 2, switched off; waits) — its rule passes, broken copies fail.
+{
+  const o = SCREEN_OVERRIDES[2]?.u2d3a_c04;
+  assert.equal(o?.screen, 'S1.sekil', 'u2d3a_c04 S1.sekil override-dur');
+  const sk = { ...o, id: 'u2d3a_c04', number: 4 };
+  assert.deepEqual(screenProblems('u2d3a_c04', sk), [], 'u2d3a_c04 S1.sekil qaydalarını ödəməlidir');
+  assert.deepEqual(screenProblems('u2d3a_c04 (təkrar)', { ...sk, ...o.review }), [], 'u2d3a_c04 təkrarı S1.sekil qaydalarını ödəməlidir');
+  assert.ok(SCREENS_WAITING.has('u2d3a_c04'), 'u2d3a_c04 SCREENS_WAITING-dədir');
+  fails('şəkilsiz S1.sekil tutulmalıdır', { ...sk, shown: undefined }, 'shown (codeCard) yoxdur');
+  fails('üz-üzə S1.sekil tutulmalıdır', { ...sk, channel: 'face' }, 'zəng kanalı');
+  fails('kodu yazan mətn tutulmalıdır', { ...sk, prompt: sk.prompt + ' (F L X N)' }, 'kodu verir');
+  fails('sırasız kod tutulmalıdır', { ...sk, rule: { ...sk.rule, pattern: '^[flxn,\\s.]+$' } }, 'başqa sıra');
+  fails('kartla uyğun olmayan cavab tutulmalıdır', { ...sk, shown: { art: 'codeCard', marks: ['M', 'L', 'X', 'N'] } }, 'düz sayılmır');
+  fails('beş xanalı kod tutulmalıdır', { ...sk, shown: { art: 'codeCard', marks: ['F', 'L', 'X', 'N', 'S'] } }, '1–4 xanaya');
+  fails('təşəkkürsüz S1.sekil tutulmalıdır', { ...sk, reply: undefined }, 'reply');
+  assert.ok(L.gradeText(sk, 'F L X N', true, {}).status === 'correct' && L.gradeText(sk, "It's FLXN", true, {}).status === 'correct', 'boşluqsuz və It\'s ilə də düzdür');
+  assert.notEqual(L.gradeText(sk, 'F, L, xe, N.', false, {}).status, 'correct', 'xe düz deyil');
 }
 W1F2.tests({ screenProblems, overrides: SCREEN_OVERRIDES, withScreens, rawDesignLessons, allOn });
 
