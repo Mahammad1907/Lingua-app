@@ -50,13 +50,13 @@ Hamısı **PNG, şəffaf** (fon yazılıbsa “fon”), mətnsiz, ortaq kitabxan
 | # | Fayl | Ölçü | Paket / rejim (pilot ID) | Nə göstərir |
 |---|---|---|---|---|
 | 1 | `bg_cafe_door` | 1024×1536 fon | C S3.baslat (`d1_c11b`) | kafe qapısı bayırdan, qapı yarıaçıq, işıq |
-| 2 | `video_still_cafe` | 1536×1024 fon | A L1.qeyd (`d1_c07b`) | dostun videosundan kadr: kafe işçisi qadın (bun) kameraya danışır |
+| 2 | `video_still_cafe` | 1536×1024 fon | A L1.qeyd (`d1_c07b`) | dostun videosundan kadr: kafedə eynəkli yaşlı qadın (köməkçi, strangerF — “Bye!”) kameraya danışır; topuzlu qadın Noradır, Kafe işçisi kişidir |
 | 3 | `lift_interior` | 1024×1536 fon | A L1.qerar (`u2d1a_c05`) | otel lifti içi, divarda yazısız 4 dairəvi düymə |
 | 4 | `train_3cars` | 1536×512 şəffaf | A L1.ferq (`u2d3a_c12`) | yanlardan 3 eyni vaqon, yazısız qapı lövhələri |
 | 5 | `buses_3` | 1536×512 şəffaf | B R1.son (`u2d1b_c08`) | 3 avtobus yanlardan, boş marşrut lövhəsi |
 | 6 | `code_card_blank` | 768×512 şəffaf | C S1.sekil (`u2d3a_c04`) | boş kod kartı (yazısız, xanalı) |
 | 7 | `form_sheet_blank` | 768×1024 şəffaf | D W1.forma (`u2d5_c05`) | boş qeydiyyat forması (yazısız xətlər, xanalar) |
-| 8 | `party_photo` | 1024×683 fon | B R1.hara (`d8_c13`) | çatda paylaşılan ziyafət şəkli: İlora, Lamir, Tessa |
+| 8 | `party_photo` | 1024×683 fon | B R1.hara (`d8_c13`) | çatda paylaşılan ziyafət şəkli: İlora, Lamir və qıvrımsaç gənc (köməkçi) — Tessa Bölmə 4-dən (kanon) |
 
 Pilotu şəkil istəməyənlər: L1.tap `d3_c05` (UI), S1.ozun `d2_c08` (`bg_course_lounge`), S1.otur `u3d5a_c11` (`18-Train` mənbəyi), W1.ilk `d1_c04`, W1.iki `d1_c10`, W1.sekil `d2_c03` (`ilora_smile`), W1.xeber `u3d5a_c10` (UI), S2.sec `d3_c10`, S2.qeyd `u2d4_c12` (`16-Hotel` mənbəyi).
 
@@ -114,17 +114,24 @@ Pilotu şəkil istəməyənlər: L1.tap `d3_c05` (UI), S1.ozun `d2_c08` (`bg_cou
 - **D2 (həcm):** U1–U4 faylları tətbiqə (W1 qaydası kimi), yoxsa yüklənən sistemə? Təklif: U2–U4 yüklənən, ≈0,5 MB.
 - **D3 (bayraq):** `flags_8` ChatGPT ümumi qaydasında “bayraq yoxdur”u pozur. Bayraq dəqiqliyi Claude tərəfindən rəngə görə yoxlanır. Razısınızmı?
 
+## Kanon: Tessa yalnız Bölmə 4-dən (BIRTALK §1.15; Codex yoxlaması, 19 Dek)
+- Bölmə 1–3 şəkillərində Tessa yoxdur. Onun yerinə dərsə uyğun mövcud personaj: İlora, Lamir və ya adsız köməkçilər — Kafe işçisi (strangerM), eynəkli yaşlı qadın (strangerF), qıvrımsaç gənc (strangerM). Topuzlu qadın Noradır (bir ad — bir adam): yalnız Nora kimi.
+- Bir ad — bir adam: `video_still_cafe` (d1_c07b) adsız qadını topuzlu Nora deyil, eynəkli qadındır.
+- Düzəldildi: `party_photo` (d8_c13), `d1_c07a` (tessa_bye çıxarıldı), G2 `scene_party_door`, G3a `scene_cafe_three_phone`, G3b `scene_cafe_spill`. Səhnədəki adam danışanın səsinə uyğundur (G3a: “Please.” — strangerF qadın; G3b: kişi strangerM).
+- Siyahıda Bölmə 1–3 üçün başqa Tessa yoxdur (yoxlandı). #37 `scenes_u5_cast` Bölmə 5-dir — Tessa qalır.
+- **CSV-də də (təklif sütunları):** Bölmə 1–3-ün 42 tapşırıq və 32 pool/review sətrində Tessa və ya `friend:` səsi (Tessanın səsi) təklif olunub. Tətbiqdə bu gün Bölmə 1–3-də Tessa səsi yoxdur (manifest yoxlandı). Köçürmə agentləri bu sətirləri kanona görə dəyişir, `friend` səsi işlətmir.
+
 ## 4. Promptlar
 
-**Ümumi başlanğıc** (hər ChatGPT söhbətinin 1-ci mesajı): `docs/ekran-v2/vizual/SEKIL_SORGUSU_FAZA0.md` “Ümumi başlanğıc” blokunu eynilə yapışdır, 3 kanon vərəqi (`docs/2d/ilora.png, lamir.png, tessa.png`) əlavə et. Yalnız **#22 (bayraq)** üçün blokdakı “flags” sözünü silib əvəzinə “Flags are allowed in this prompt only” yaz. Mətn: “no text, no numbers, no flags” hər prompta daxildir. **İstinad üslubu:** fon üçün `assets/screens/l1/bg_cafe_counter.webp` və `bg_course_lounge.webp`; şəffaf əşya üçün `docs/ekran-v2/vizual/chatgpt/props_coffee.webp`, `props_paper.webp`, `hd2/20-Props.png`; köməkçilər üçün `hd2/13-Helpers.png`. Hazır PNG `docs/ekran-v2/vizual/chatgpt/yeni/<ad>.png`. Hər şəkilin **sonuna** yapışdır: `Same flat 2D vector storybook style, thin warm outline, soft cel shading, light from upper left, palette navy / orange / lavender / cream. No text, letters, numbers, logos or watermark. Calm, adult, friendly. Draw as large and sharp as you can.` (aşağıda “STYLE” kimi göstərilir.) Fon üçün: “background scene, no people, lower-middle left calm for a character”.
+**Ümumi başlanğıc** (hər ChatGPT söhbətinin 1-ci mesajı): `docs/ekran-v2/vizual/SEKIL_SORGUSU_FAZA0.md` “Ümumi başlanğıc” blokunu eynilə yapışdır, kanon vərəqlərini əlavə et: Bölmə 1–3 şəkilləri üçün yalnız `docs/2d/ilora.png`, `lamir.png` (+ köməkçilər `hd2/13-Helpers.png`); `tessa.png` yalnız Bölmə 4+ şəkillərində. Yalnız **#22 (bayraq)** üçün blokdakı “flags” sözünü silib əvəzinə “Flags are allowed in this prompt only” yaz. Mətn: “no text, no numbers, no flags” hər prompta daxildir. **İstinad üslubu:** fon üçün `assets/screens/l1/bg_cafe_counter.webp` və `bg_course_lounge.webp`; şəffaf əşya üçün `docs/ekran-v2/vizual/chatgpt/props_coffee.webp`, `props_paper.webp`, `hd2/20-Props.png`; köməkçilər üçün `hd2/13-Helpers.png`. Hazır PNG `docs/ekran-v2/vizual/chatgpt/yeni/<ad>.png`. Hər şəkilin **sonuna** yapışdır: `Same flat 2D vector storybook style, thin warm outline, soft cel shading, light from upper left, palette navy / orange / lavender / cream. No text, letters, numbers, logos or watermark. Calm, adult, friendly. Draw as large and sharp as you can.` (aşağıda “STYLE” kimi göstərilir.) Fon üçün: “background scene, no people, lower-middle left calm for a character”.
 
 **1 `bg_cafe_door`** (1024×1536 fon; istinad `bg_cafe_counter.webp`, `15-Apartment.png`)
 ```
 Background scene: the glass front door of a small cosy cafe seen from the street at eye level, door slightly open with warm light inside, a doormat, one small potted plant, a blank hanging sign with no writing, a blurred street behind. No people. Keep the lower-middle area calm. STYLE
 ```
-**2 `video_still_cafe`** (1536×1024 fon; istinad `hd2/13-Helpers.png`, `chatgpt/sehne/p1_bun_talk.png`)
+**2 `video_still_cafe`** (1536×1024 fon; istinad `hd2/13-Helpers.png`, `assets/screens/r1/glasses_neutral.webp`)
 ```
-A still frame from a friend's phone video: the woman with a low bun and teal blouse (existing cast, bun helper) speaks to the camera, medium close-up, chest up, slightly off-centre, soft cafe background with blur, mouth gently open as in conversation. No subtitle bar, no icons, no text. STYLE
+A still frame from a friend's phone video: the older woman with glasses (grey bob with a light streak, round dark glasses, mustard cardigan, cream top, small gold necklace; exact 13-Helpers look) speaks to the camera, medium close-up, chest up, slightly off-centre, soft cafe background with blur, mouth gently open as in conversation. No subtitle bar, no icons, no text. STYLE
 ```
 **3 `lift_interior`** (1024×1536 fon; istinad `16-Hotel.png`)
 ```
@@ -146,9 +153,9 @@ A blank white code card, slightly tilted 3°, with a thin navy border and an emp
 ```
 A blank registration form on a clipboard seen from above: a coloured header bar, 5 empty fill-in lines and 2 empty checkbox squares, no text, no letters. Transparent background. STYLE
 ```
-**8 `party_photo`** (1024×683 fon; istinad `bg_party_room.webp`, 3 kanon vərəqi)
+**8 `party_photo`** (1024×683 fon; istinad `bg_party_room.webp`, kanon vərəqləri `ilora.png`, `lamir.png` + `hd2/13-Helpers.png`, `assets/screens/r1/curly_neutral.webp`)
 ```
-A candid photo-like illustration of a party room: Ilora, Lamir and Tessa (exact canon) standing close, smiling, Tessa holding a small cup, party lights behind. Natural hands with five fingers, feet not cut, same scale as the references. STYLE
+A candid photo-like illustration of a party room: Ilora and Lamir (exact canon) and the young man with curly hair (red-brown curly hair, dark denim jacket, cream T-shirt; exact 13-Helpers look) standing close, smiling, the young man holding a small cup, party lights behind. Natural hands with five fingers, feet not cut, same scale as the references. STYLE
 ```
 **9 `bg_street_ask`** (1024×1536 fon; istinad `bg_cafe_counter.webp`)
 ```
@@ -202,7 +209,7 @@ Background scene: <MƏZMUN>, no people, soft depth, warm light, lower-middle cal
 | Qrup | Tapşırıq | Vizual |
 |---|---|---|
 | d1–d3 | `d1_c03, d1_c05, d1_c08, d1_c11a, d2_c04, d2_c10, d3_c02, d3_c04, d3_c09, d3_c12, d3_c13` | UI (çat, səsli mesaj, “Özünü dinlə”, rəngli dairə avatar); şəkil yoxdur |
-| d1–d3 | `d1_c07a` S1.basla | `bg_cafe_door` (Faza 2 #1) + `ilora_bye`, `tessa_bye`, `lamir_bye` pozaları (cut/); qapıdan çıxan Lamir, masada əl yelləyən İlora və Tessa |
+| d1–d3 | `d1_c07a` S1.basla | `bg_cafe_door` (Faza 2 #1) + `ilora_bye`, `lamir_bye` pozaları (cut/); masada əl yelləyən İlora və Lamir (qapıdan çıxan öyrənənin özüdür). Tessa yoxdur (Bölmə 4-dən) |
 | d1–d3 | `d2_c06, d3_c07, d3_c11` | `bg_course_lounge` / `bg_party_room` + `lamir_*`, `ilora_*` pozaları |
 | d1–d3 | `d2_c09` (+ pool `d2_p2`) | `bg_course_lounge` (qeydiyyat üçün sonradan Faza 2 #12 `bg_registration_desk`); ad kartı `name_tag_blank` |
 | d1–d3 | `d2_c05` L1.kime | `doorway_night` + `bg_party_room`, ad kartı `name_tag_blank`; palto → **G7** |
@@ -221,9 +228,9 @@ Background scene: <MƏZMUN>, no people, soft depth, warm light, lower-middle cal
 
 | # | Fayl | Ölçü | Tapşırıq | Nə göstərir |
 |---|---|---|---|---|
-| G2 | `scene_party_door` | 1024×1536 fon | d8_c06 R1.kime (d2_c05, d8_c12 də) | ziyafətin qapısı: Lamir paltosunu geyinir, masada bir köməkçi oturub, Tessa yenicə içəri girir |
-| G3a | `scene_cafe_three_phone` | 1024×1536 fon | d5_c06 R1.kime | kafe masası: İlora, Lamir, Tessa; Lamir telefonu İloraya qaytarır, masada boş fincan |
-| G3b | `scene_cafe_spill` | 1024×1536 fon | d6_c06 R1.kime (d6_c07 mövcud fon) | kafe: Lamirin qaldırılmış əli, Tessanın fincanı, İlora yaxında |
+| G2 | `scene_party_door` | 1024×1536 fon | d8_c06 R1.kime (d2_c05, d8_c12 də) | ziyafətin qapısı: Lamir paltosunu geyinir, masada qıvrımsaç gənc (köməkçi) oturub, İlora yenicə içəri girir |
+| G3a | `scene_cafe_three_phone` | 1024×1536 fon | d5_c06 R1.kime | kafe masası: İlora, Lamir və eynəkli yaşlı qadın (köməkçi, strangerF — “Please.”); Lamir telefonu İloraya qaytarır, qadının qarşısında boş fincan |
+| G3b | `scene_cafe_spill` | 1024×1536 fon | d6_c06 R1.kime (d6_c07 mövcud fon) | kafe: Lamirin qaldırılmış əli, qıvrımsaç gəncin (köməkçi, strangerM) fincanı, İlora yaxında |
 | G4 | `bg_cafe_4tables` | 1024×1536 fon | d5_c08 L1.hazirla | kafe yuxarıdan-önə, 4 ayrı boş masa, piştaxta tərəfdə (sini yeri) |
 | G5 | `tourist_card_foreign` | 768×768 şəffaf | d7_c07 S1.novbe | turist kartı və telefon ekranı; ingilis əlifbası olmayan uydurma naxış |
 | G6 | `comic_course_4` | 1536×1536 (4 kvadrat) | d7_c09 R1.kime | 4 kadr: Lamir sürətlə danışır, İlora çaşır, yavaş təkrar, anlayır (balonsuz) |
@@ -235,17 +242,17 @@ Asılılıqlar: G-lərdən əvvəl Faza 2 P1–P2-dəki #1 `bg_cafe_door` və P3
 
 Ümumi başlanğıc və STYLE yuxarıdakı kimi.
 
-**G2 `scene_party_door`** (istinad `bg_party_room.webp`, `doorway_night.webp`, 3 kanon + `hd2/13-Helpers.png`)
+**G2 `scene_party_door`** (istinad `bg_party_room.webp`, `doorway_night.webp`, kanon `ilora.png`, `lamir.png` + `hd2/13-Helpers.png`, `assets/screens/r1/curly_neutral.webp`)
 ```
-Background scene with characters: the entrance area of a party room seen from inside, a coat rack and a door on the left. Lamir (canon) puts on his coat near the door, one helper man in a denim jacket sits at a small table in the middle, Tessa (canon) is just stepping in through the door. Three clearly separate people, natural anatomy, hands and feet fully drawn, no text. STYLE
+Background scene with characters: the entrance area of a party room seen from inside, a coat rack and a door on the left. Lamir (canon) puts on his coat near the door, the young man with curly hair (red-brown curly hair, dark denim jacket, cream T-shirt; exact 13-Helpers look) sits at a small table in the middle, Ilora (canon) is just stepping in through the door. Three clearly separate people, natural anatomy, hands and feet fully drawn, no text. STYLE
 ```
-**G3a `scene_cafe_three_phone`** (istinad `bg_cafe_counter.webp`, 3 kanon)
+**G3a `scene_cafe_three_phone`** (istinad `bg_cafe_counter.webp`, kanon `ilora.png`, `lamir.png` + `hd2/13-Helpers.png`, `assets/screens/r1/glasses_neutral.webp`)
 ```
-A cafe table seen at a slight 3/4 angle: Ilora, Lamir and Tessa (canon) sitting around it, Lamir hands a phone back to Ilora, an empty cup in front of Tessa. Natural seated anatomy, hands with five fingers, legs under the table consistent. No text. STYLE
+A cafe table seen at a slight 3/4 angle: Ilora and Lamir (canon) and the older woman with glasses (grey bob with a light streak, round dark glasses, mustard cardigan, cream top, small gold necklace; exact 13-Helpers look) sitting around it, Lamir hands a phone back to Ilora, an empty cup in front of the woman with glasses. Natural seated anatomy, hands with five fingers, legs under the table consistent. No text. STYLE
 ```
-**G3b `scene_cafe_spill`** (eyni istinadlar)
+**G3b `scene_cafe_spill`** (istinad `bg_cafe_counter.webp`, kanon `ilora.png`, `lamir.png` + `hd2/13-Helpers.png`, `assets/screens/r1/curly_neutral.webp`)
 ```
-A cafe from a low side angle: Lamir with a raised hand in an apologetic gesture, Tessa holding a cup, Ilora a step away watching. A small coffee splash on the floor only, nobody soaked. No text. STYLE
+A cafe from a low side angle: Lamir with a raised hand in an apologetic gesture, the young man with curly hair (red-brown curly hair, dark denim jacket, cream T-shirt; exact 13-Helpers look) holding a cup, Ilora a step away watching. A small coffee splash on the floor only, nobody soaked. No text. STYLE
 ```
 **G4 `bg_cafe_4tables`** (istinad `bg_cafe_counter.webp`)
 ```
